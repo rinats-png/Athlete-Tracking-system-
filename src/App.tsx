@@ -164,6 +164,7 @@ const router = createBrowserRouter([
       { path: 'plan/neu', element: screen(() => import('@/features/plan/PlanPreviewScreen'), 'PlanPreviewScreen') },
       { path: 'plan/block', element: screen(() => import('@/features/plan/BlockScreen'), 'BlockScreen') },
       { path: 'plan/heute', element: screen(() => import('@/features/plan/SessionPlayerScreen'), 'SessionPlayerScreen') },
+      { path: 'suche', element: screen(() => import('@/features/search/SearchScreen'), 'SearchScreen') },
       { path: 'plan/start', element: screen(() => import('@/features/plan/TrainingStartScreen'), 'TrainingStartScreen') },
       { path: 'plan/frei', element: screen(() => import('@/features/plan/FreeTraining'), 'FreePlayerScreen') },
       { path: 'plan/frei/katalog', element: screen(() => import('@/features/plan/FreeTraining'), 'FreeCatalogScreen') },

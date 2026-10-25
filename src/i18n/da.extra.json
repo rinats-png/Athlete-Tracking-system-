@@ -2242,6 +2242,7 @@
     "title": "Nyt i KYDON:",
     "close": "Forstået",
     "items": {
+      "search": "Søg: luppen øverst finder sportsgrene, tests, pas, planer og øvelser, for eksempel »Norwegian 4×4«, »Cooper« eller »Judo«. Eller vælg, hvad du vil træne: udholdenhed, VO2max, styrke, styrkeudholdenhed, gribestyrke og mere. Et pas, du har fundet, starter du direkte.",
       "sensitive": "Helbredsrelaterede oplysninger — søvn, stress, puls, kropsfedt, gener — synkroniserer KYDON nu kun med dit udtrykkelige samtykke. Uden bliver de på enheden. Du beslutter det i profilen under »Data«.",
       "account": "Konto og synkronisering: KYDON synkroniserer nu af sig selv med din konto. Dine data er sikret på servere i EU og opdateret på alle dine enheder. Du kan slå det fra i profilen — først ser du, hvad der så ikke længere virker.",
       "design": "Nyt design: kort af matteret glas med niveauer, monotal til måleværdier og roligere overgange — lyst og mørkt.",
@@ -4364,6 +4365,44 @@
       "retestIn_other": "om {{count}} dage",
       "view": "Se",
       "done": "Færdig"
+    }
+  },
+  "search": {
+    "eyebrow": "Søg",
+    "title": "Find det, du vil træne",
+    "intro": "Sportsgren, test, pas eller træningsmål: ét felt til det hele.",
+    "label": "Søgeord",
+    "placeholder": "Søg sportsgren, test, pas eller mål",
+    "focusLabel": "Hvad vil du træne?",
+    "hint": "Skriv et navn, for eksempel Norwegian 4×4, Cooper eller Judo, eller vælg et mål.",
+    "none": "Intet fundet. Prøv et andet ord eller et mål.",
+    "loadingSessions": "Passene indlæses …",
+    "count": "Resultater: {{count}}",
+    "showAll": "Vis alle {{count}}",
+    "measure": "Mål",
+    "sessionSub": "{{plan}} · uge {{week}}",
+    "sportSub": "Kernetests: {{count}}",
+    "kind": {
+      "session": "Pas",
+      "test": "Tests",
+      "sport": "Sportsgrene",
+      "plan": "Planer",
+      "exercise": "Øvelser"
+    },
+    "focus": {
+      "endurance": "Udholdenhed",
+      "vo2max": "VO2max",
+      "threshold": "Tærskel",
+      "max_strength": "Styrke",
+      "strength_endurance": "Styrkeudholdenhed",
+      "power": "Eksplosivitet",
+      "speed": "Hurtighed",
+      "agility": "Smidighed",
+      "grip": "Gribestyrke",
+      "core": "Core",
+      "hypertrophy": "Muskelopbygning",
+      "mobility": "Bevægelighed",
+      "conditioning": "Kondition"
     }
   }
 }

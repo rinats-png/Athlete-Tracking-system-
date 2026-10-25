@@ -2242,6 +2242,7 @@
     "title": "Nouveau chez KYDON :",
     "close": "Compris",
     "items": {
+      "search": "Recherche : la loupe en haut trouve sports, tests, séances, plans et exercices, par exemple « Norwegian 4×4 », « Cooper » ou « Judo ». Ou choisis ce que tu veux entraîner : endurance, VO2max, force, endurance de force, force de préhension et plus. Une séance trouvée se lance directement.",
       "sensitive": "Les données liées à la santé — sommeil, stress, pouls, masse grasse, troubles — ne sont plus synchronisées qu’avec ton consentement explicite. Sans lui, elles restent sur l’appareil. Tu peux décider dans le profil, sous « Données ».",
       "account": "Compte et synchronisation : KYDON se synchronise désormais tout seul avec ton compte. Tes données sont sauvegardées sur des serveurs dans l’UE et à jour sur tous tes appareils. Tu peux la désactiver dans le profil — tu vois d’abord ce qui ne fonctionnera plus.",
       "design": "Nouveau design : cartes en verre dépoli avec des niveaux, chiffres en mono pour les valeurs mesurées et transitions plus calmes — clair et sombre.",
@@ -4364,6 +4365,44 @@
       "retestIn_other": "dans {{count}} jours",
       "view": "Voir",
       "done": "Terminé"
+    }
+  },
+  "search": {
+    "eyebrow": "Recherche",
+    "title": "Trouver ce que tu veux entraîner",
+    "intro": "Sport, test, séance ou objectif : un seul champ pour tout.",
+    "label": "Terme de recherche",
+    "placeholder": "Chercher un sport, un test, une séance ou un objectif",
+    "focusLabel": "Que veux-tu entraîner ?",
+    "hint": "Tape un nom, par exemple Norwegian 4×4, Cooper ou Judo, ou choisis un objectif.",
+    "none": "Aucun résultat. Essaie un autre terme ou un objectif.",
+    "loadingSessions": "Chargement des séances …",
+    "count": "Résultats : {{count}}",
+    "showAll": "Afficher les {{count}}",
+    "measure": "Mesurer",
+    "sessionSub": "{{plan}} · semaine {{week}}",
+    "sportSub": "Tests clés : {{count}}",
+    "kind": {
+      "session": "Séances",
+      "test": "Tests",
+      "sport": "Sports",
+      "plan": "Plans",
+      "exercise": "Exercices"
+    },
+    "focus": {
+      "endurance": "Endurance",
+      "vo2max": "VO2max",
+      "threshold": "Seuil",
+      "max_strength": "Force",
+      "strength_endurance": "Endurance de force",
+      "power": "Puissance",
+      "speed": "Vitesse",
+      "agility": "Agilité",
+      "grip": "Force de préhension",
+      "core": "Gainage",
+      "hypertrophy": "Prise de muscle",
+      "mobility": "Mobilité",
+      "conditioning": "Conditionnement"
     }
   }
 }

@@ -19,6 +19,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { PhotoCard, Segments, Thumb } from '@/components/ui/PhotoCard'
 import { testImageUrl } from '@/data/testImages'
+import { SearchEntry } from '@/features/search/SearchEntry'
 
 type Filter = TestCategory | 'all'
 
@@ -163,6 +164,8 @@ export function TestCatalogScreen() {
           <Segments total={core.length} done={core.filter((c) => lastByTest.has(c.slug)).length} className="mt-2" />
         </PhotoCard>
       )}
+
+      <SearchEntry testId="tests-search" className="mb-4" />
 
       <div className="mb-4">
         <SportSelector />

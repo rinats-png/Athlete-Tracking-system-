@@ -2242,6 +2242,7 @@
     "title": "Novedades en KYDON:",
     "close": "Entendido",
     "items": {
+      "search": "Búsqueda: la lupa de arriba encuentra deportes, tests, sesiones, planes y ejercicios, por ejemplo «Norwegian 4×4», «Cooper» o «Judo». O elige qué quieres entrenar: resistencia, VO2max, fuerza, resistencia a la fuerza, fuerza de agarre y más. Una sesión encontrada se inicia directamente.",
       "sensitive": "Los datos relacionados con la salud (sueño, estrés, pulso, grasa corporal, molestias) ahora solo se sincronizan con tu consentimiento explícito. Sin él se quedan en el dispositivo. Puedes decidirlo en el perfil, en «Datos».",
       "account": "Cuenta y sincronización: KYDON ahora se sincroniza solo con tu cuenta. Tus datos están guardados en servidores de la UE y al día en todos tus dispositivos. Puedes desactivarlo en el perfil; antes verás lo que deja de funcionar.",
       "design": "Nuevo diseño: tarjetas de cristal esmerilado con niveles, cifras mono para los valores medidos y transiciones más calmadas — claro y oscuro.",
@@ -4364,6 +4365,44 @@
       "retestIn_other": "en {{count}} días",
       "view": "Ver",
       "done": "Listo"
+    }
+  },
+  "search": {
+    "eyebrow": "Búsqueda",
+    "title": "Encuentra lo que quieres entrenar",
+    "intro": "Deporte, test, sesión u objetivo: un solo campo para todo.",
+    "label": "Término de búsqueda",
+    "placeholder": "Buscar deporte, test, sesión u objetivo",
+    "focusLabel": "¿Qué quieres entrenar?",
+    "hint": "Escribe un nombre, por ejemplo Norwegian 4×4, Cooper o Judo, o elige un objetivo.",
+    "none": "No se encontró nada. Prueba otro término u objetivo.",
+    "loadingSessions": "Cargando sesiones …",
+    "count": "Resultados: {{count}}",
+    "showAll": "Mostrar los {{count}}",
+    "measure": "Medir",
+    "sessionSub": "{{plan}} · semana {{week}}",
+    "sportSub": "Tests clave: {{count}}",
+    "kind": {
+      "session": "Sesiones",
+      "test": "Tests",
+      "sport": "Deportes",
+      "plan": "Planes",
+      "exercise": "Ejercicios"
+    },
+    "focus": {
+      "endurance": "Resistencia",
+      "vo2max": "VO2max",
+      "threshold": "Umbral",
+      "max_strength": "Fuerza",
+      "strength_endurance": "Resistencia a la fuerza",
+      "power": "Potencia",
+      "speed": "Velocidad",
+      "agility": "Agilidad",
+      "grip": "Fuerza de agarre",
+      "core": "Core",
+      "hypertrophy": "Hipertrofia",
+      "mobility": "Movilidad",
+      "conditioning": "Acondicionamiento"
     }
   }
 }

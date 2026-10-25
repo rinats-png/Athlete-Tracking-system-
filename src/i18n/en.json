@@ -2105,5 +2105,8 @@
     "freeSub": "No plan, still saved — even without Plus.",
     "freeLabel": "No plan",
     "otherDays": "Other days and more options"
+  },
+  "search": {
+    "open": "Search"
   }
 }

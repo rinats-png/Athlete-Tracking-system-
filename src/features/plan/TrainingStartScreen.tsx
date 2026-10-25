@@ -13,6 +13,7 @@ import { planMode } from '@/domain/planMode'
 import { openToDo, type Occurrence } from '@/domain/trainingBlock'
 import { AREA_IMAGES, sessionImage } from '@/data/visuals'
 import { sessionName } from '@/features/plan/planText'
+import { SearchEntry } from '@/features/search/SearchEntry'
 
 /**
  * Training starten: ein Ort für alles, was man heute tun kann.
@@ -77,6 +78,7 @@ export function TrainingStartScreen() {
   return (
     <div data-testid="training-start">
       <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('start.title')} image={AREA_IMAGES.training} />
+      <SearchEntry testId="start-search" className="mb-4" />
 
       <Panel className="mb-4" data-testid="start-plan">
         {block && todo ? (

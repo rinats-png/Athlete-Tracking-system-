@@ -2242,6 +2242,7 @@
     "title": "Nieuw bij KYDON:",
     "close": "Begrepen",
     "items": {
+      "search": "Zoeken: het vergrootglas bovenaan vindt sporten, tests, trainingen, plannen en oefeningen, bijvoorbeeld „Norwegian 4×4”, „Cooper” of „Judo”. Of kies wat je wilt trainen: uithoudingsvermogen, VO2max, kracht, krachtuithoudingsvermogen, grijpkracht en meer. Een gevonden training start je direct.",
       "sensitive": "Gezondheidsgerelateerde gegevens — slaap, stress, hartslag, vetpercentage, klachten — synchroniseert KYDON alleen nog met je uitdrukkelijke toestemming. Zonder blijven ze op het apparaat. Je beslist in je profiel onder ‘Gegevens’.",
       "account": "Account en synchronisatie: KYDON synchroniseert nu vanzelf met je account. Je gegevens zijn geback-upt op servers in de EU en actueel op al je apparaten. Uitschakelen kan in je profiel — je ziet eerst wat dan niet meer werkt.",
       "design": "Nieuw ontwerp: matglazen kaarten met lagen, monocijfers voor meetwaarden en rustigere overgangen — licht en donker.",
@@ -4364,6 +4365,44 @@
       "retestIn_other": "over {{count}} dagen",
       "view": "Bekijken",
       "done": "Klaar"
+    }
+  },
+  "search": {
+    "eyebrow": "Zoeken",
+    "title": "Vind wat je wilt trainen",
+    "intro": "Sport, test, training of trainingsdoel: één veld voor alles.",
+    "label": "Zoekterm",
+    "placeholder": "Zoek sport, test, training of doel",
+    "focusLabel": "Wat wil je trainen?",
+    "hint": "Typ een naam, bijvoorbeeld Norwegian 4×4, Cooper of Judo, of kies een doel.",
+    "none": "Niets gevonden. Probeer een andere term of een doel.",
+    "loadingSessions": "Trainingen worden geladen …",
+    "count": "Resultaten: {{count}}",
+    "showAll": "Alle {{count}} tonen",
+    "measure": "Meten",
+    "sessionSub": "{{plan}} · week {{week}}",
+    "sportSub": "Kerntests: {{count}}",
+    "kind": {
+      "session": "Trainingen",
+      "test": "Tests",
+      "sport": "Sporten",
+      "plan": "Plannen",
+      "exercise": "Oefeningen"
+    },
+    "focus": {
+      "endurance": "Uithoudingsvermogen",
+      "vo2max": "VO2max",
+      "threshold": "Drempel",
+      "max_strength": "Kracht",
+      "strength_endurance": "Krachtuithoudingsvermogen",
+      "power": "Explosieve kracht",
+      "speed": "Snelheid",
+      "agility": "Wendbaarheid",
+      "grip": "Grijpkracht",
+      "core": "Romp",
+      "hypertrophy": "Spieropbouw",
+      "mobility": "Mobiliteit",
+      "conditioning": "Conditie"
     }
   }
 }

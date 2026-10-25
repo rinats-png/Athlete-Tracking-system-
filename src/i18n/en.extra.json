@@ -2242,6 +2242,7 @@
     "title": "New in KYDON:",
     "close": "Got it",
     "items": {
+      "search": "Search: the magnifier at the top finds sports, tests, workouts, plans and exercises, for example “Norwegian 4×4”, “Cooper” or “Judo”. Or pick what you want to train: endurance, VO2max, strength, strength endurance, grip strength and more. You can start a workout you found right away.",
       "sensitive": "Health-related details — sleep, stress, heart rate, body fat, complaints — are now synced only with your explicit consent. Without it they stay on the device. You can decide in your profile under “Data”.",
       "account": "Account and sync: KYDON now syncs with your account on its own. Your data is backed up on servers in the EU and up to date on all your devices. You can turn this off in your profile — you will see first what stops working.",
       "design": "New design: frosted-glass cards with layers, mono digits for measured values and calmer transitions — light and dark.",
@@ -4364,6 +4365,44 @@
       "retestIn_other": "in {{count}} days",
       "view": "View",
       "done": "Done"
+    }
+  },
+  "search": {
+    "eyebrow": "Search",
+    "title": "Find what you want to train",
+    "intro": "Sport, test, workout or training goal: one field for everything.",
+    "label": "Search term",
+    "placeholder": "Search sport, test, workout or goal",
+    "focusLabel": "What do you want to train?",
+    "hint": "Type a name, for example Norwegian 4×4, Cooper or Judo, or pick a goal.",
+    "none": "Nothing found. Try another term or a goal.",
+    "loadingSessions": "Loading workouts …",
+    "count": "Results: {{count}}",
+    "showAll": "Show all {{count}}",
+    "measure": "Measure",
+    "sessionSub": "{{plan}} · week {{week}}",
+    "sportSub": "Core tests: {{count}}",
+    "kind": {
+      "session": "Workouts",
+      "test": "Tests",
+      "sport": "Sports",
+      "plan": "Plans",
+      "exercise": "Exercises"
+    },
+    "focus": {
+      "endurance": "Endurance",
+      "vo2max": "VO2max",
+      "threshold": "Threshold",
+      "max_strength": "Strength",
+      "strength_endurance": "Strength endurance",
+      "power": "Power",
+      "speed": "Speed",
+      "agility": "Agility",
+      "grip": "Grip strength",
+      "core": "Core",
+      "hypertrophy": "Muscle building",
+      "mobility": "Mobility",
+      "conditioning": "Conditioning"
     }
   }
 }

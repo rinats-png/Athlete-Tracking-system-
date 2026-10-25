@@ -2105,5 +2105,8 @@
     "freeSub": "Uten plan, lagres — også uten Plus.",
     "freeLabel": "Uten plan",
     "otherDays": "Andre dager og flere veier"
+  },
+  "search": {
+    "open": "Søk"
   }
 }

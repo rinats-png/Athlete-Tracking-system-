@@ -2105,5 +2105,8 @@
     "freeSub": "Zonder plan, wordt opgeslagen — ook zonder Plus.",
     "freeLabel": "Zonder plan",
     "otherDays": "Andere dagen en meer mogelijkheden"
+  },
+  "search": {
+    "open": "Zoeken"
   }
 }

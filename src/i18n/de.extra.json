@@ -2242,6 +2242,7 @@
     "title": "Neu bei KYDON:",
     "close": "Verstanden",
     "items": {
+      "search": "Suche: Die Lupe oben findet Sportarten, Tests, Trainings, Pläne und Übungen, zum Beispiel «Norwegian 4×4», «Cooper» oder «Judo». Oder du wählst, was du trainieren willst: Ausdauer, VO2max, Kraft, Kraftausdauer, Griffkraft und mehr. Ein gefundenes Training startest du direkt.",
       "sensitive": "Gesundheitsnahe Angaben — Schlaf, Stress, Puls, Körperfett, Beschwerden — gleicht KYDON nur noch mit deiner ausdrücklichen Einwilligung ab. Ohne sie bleiben sie auf dem Gerät. Entscheiden kannst du im Profil unter «Daten».",
       "account": "Konto und Abgleich: KYDON gleicht jetzt mit deinem Konto von selbst ab. Deine Daten sind auf Servern in der EU gesichert und auf jedem deiner Geräte aktuell. Ausschalten kannst du das im Profil — vorher siehst du, was dann nicht mehr geht.",
       "design": "Neues Design: Milchglas-Karten mit Ebenen, Mono-Ziffern für Messwerte und ruhigere Übergänge — hell und dunkel.",
@@ -4364,6 +4365,44 @@
       "retestIn_other": "in {{count}} Tagen",
       "view": "Ansehen",
       "done": "Fertig"
+    }
+  },
+  "search": {
+    "eyebrow": "Suche",
+    "title": "Finden, was du trainieren willst",
+    "intro": "Sportart, Test, Training oder Trainingsziel: ein Feld für alles.",
+    "label": "Suchbegriff",
+    "placeholder": "Sportart, Test, Training oder Ziel suchen",
+    "focusLabel": "Was willst du trainieren?",
+    "hint": "Tippe einen Namen, zum Beispiel Norwegian 4×4, Cooper oder Judo, oder wähle ein Ziel.",
+    "none": "Nichts gefunden. Versuch einen anderen Begriff oder ein Ziel.",
+    "loadingSessions": "Trainings werden geladen …",
+    "count": "Treffer: {{count}}",
+    "showAll": "Alle {{count}} zeigen",
+    "measure": "Messen",
+    "sessionSub": "{{plan}} · Woche {{week}}",
+    "sportSub": "Kerntests: {{count}}",
+    "kind": {
+      "session": "Trainings",
+      "test": "Tests",
+      "sport": "Sportarten",
+      "plan": "Pläne",
+      "exercise": "Übungen"
+    },
+    "focus": {
+      "endurance": "Ausdauer",
+      "vo2max": "VO2max",
+      "threshold": "Schwelle",
+      "max_strength": "Kraft",
+      "strength_endurance": "Kraftausdauer",
+      "power": "Schnellkraft",
+      "speed": "Schnelligkeit",
+      "agility": "Wendigkeit",
+      "grip": "Griffkraft",
+      "core": "Rumpf",
+      "hypertrophy": "Muskelaufbau",
+      "mobility": "Beweglichkeit",
+      "conditioning": "Kondition"
     }
   }
 }

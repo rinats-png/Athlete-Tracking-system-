@@ -300,6 +300,7 @@ ein zweiter gebaut.
 | Athleten zählen, Frist | SQL `my_coach_status()`; Anzeige `src/domain/upgrade.ts` |
 | Sperren in der Oberfläche | `<Gate feature=…>` (`src/features/billing/Gate.tsx`) |
 | Tests, Protokolle, Wertung | `src/data/testCatalog*.ts`, `testProcedure.ts` |
+| Suche über Sportarten, Tests, Einheiten, Pläne, Übungen | `src/domain/search.ts` (`searchAll`); Trainingsziele und ihre Zuordnung `src/data/searchFocus.ts`; Bildschirm `/suche` |
 | Referenzwerte und Quellen | `src/data/referenceModel.ts`, `references*.ts` |
 | Einordnung, Profil, Score | `src/lib/scoring.ts`, `src/domain/performanceScore.ts` |
 | Veränderung gegen Messfehler | `src/domain/change.ts` |

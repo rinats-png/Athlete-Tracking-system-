@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { openDemo, openGuest } from "./helpers";
 
-const ROUTES = ["/", "/tests", "/verlauf", "/profil", "/analyse", "/diagnostik/neu", "/bericht"];
+const ROUTES = ["/", "/tests", "/verlauf", "/profil", "/analyse", "/diagnostik/neu", "/bericht", "/suche?q=kraft"];
 
 /**
  * Keine Seite darf seitlich aus dem Bildschirm laufen.

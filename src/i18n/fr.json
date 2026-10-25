@@ -2105,5 +2105,8 @@
     "freeSub": "Sans plan, enregistré — même sans Plus.",
     "freeLabel": "Sans plan",
     "otherDays": "Autres jours et autres options"
+  },
+  "search": {
+    "open": "Rechercher"
   }
 }

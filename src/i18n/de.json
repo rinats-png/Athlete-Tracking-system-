@@ -2105,5 +2105,8 @@
     "freeSub": "Ohne Plan, wird gespeichert — auch ohne Plus.",
     "freeLabel": "Ohne Plan",
     "otherDays": "Andere Tage und weitere Wege"
+  },
+  "search": {
+    "open": "Suchen"
   }
 }

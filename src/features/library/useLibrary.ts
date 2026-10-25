@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { loadExercises, loadExerciseText, loadPlanWeeks, loadProgramIndex } from '@/data/library'
+import { PLAN_IDS, loadExercises, loadExerciseText, loadPlanWeeks, loadProgramIndex } from '@/data/library'
 import type { ExerciseText, LibraryExercise, PlanWeek, ProgramIndex } from '@/domain/libraryTypes'
 
 /** Lädt Übungsdatenbank und Programmindex nach; `null`, solange sie unterwegs sind. */
@@ -31,6 +31,25 @@ export function usePlanWeeks(planId: string | undefined): PlanWeek[] | null | un
     }
   }, [planId])
   return weeks
+}
+
+/**
+ * Die Wochen aller Pläne (für die Suche über die Einheiten); `null`, solange
+ * sie unterwegs sind. Rund 0,5 MB, einmal geladen und danach im Cache.
+ */
+export function useAllPlanWeeks(enabled = true): Record<string, PlanWeek[]> | null {
+  const [all, setAll] = useState<Record<string, PlanWeek[]> | null>(null)
+  useEffect(() => {
+    if (!enabled) return
+    let live = true
+    void Promise.all(PLAN_IDS.map(async (id) => [id, await loadPlanWeeks(id)] as const)).then((pairs) => {
+      if (live) setAll(Object.fromEntries(pairs.filter((p): p is readonly [string, PlanWeek[]] => p[1] != null)))
+    })
+    return () => {
+      live = false
+    }
+  }, [enabled])
+  return all
 }
 
 /** Texte einer Übung; `undefined` beim Laden, `null` wenn es keine gibt. */

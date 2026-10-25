@@ -2105,5 +2105,8 @@
     "freeSub": "Utan plan, sparas — även utan Plus.",
     "freeLabel": "Utan plan",
     "otherDays": "Andra dagar och fler vägar"
+  },
+  "search": {
+    "open": "Sök"
   }
 }

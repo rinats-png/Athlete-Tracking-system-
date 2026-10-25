@@ -125,6 +125,30 @@ Speichern (`logFreeSession`) legt eine Einheit im Tagebuch an (Last, Notiz
 `frei:<Name>`) und ein Workout im Trainingslog (Sätze mit Wiederholungen).
 Kein Block wird verändert.
 
+## Suche (25. Oktober 2026)
+
+Anlass: Das Norwegian 4×4 stand als Einheit im 10-km-Plan, war aber nur
+über «Katalog → Plan → Woche» zu erreichen. Die Suche (`/suche`, Lupe in der
+Kopfzeile, Feld oben in «Training starten» und im Testbereich) findet in
+einem Feld:
+
+- **Einheiten** aus allen Plänen, je Plan einmal mit der Dosis ihrer ersten
+  Woche. «Starten» baut sie wie der Katalog (`librarySession`) und führt in
+  den freien Player. Hinweise «fachlich ungeprüft» und «nur Deutsch» stehen
+  über der Gruppe. Ohne Trainingsbereich im Bau (`VITE_TRAINING_PLAN`) gibt
+  es keine Einheiten, Pläne und Übungen in der Suche.
+- **Tests**, **Sportarten**, **Pläne** und **Übungen**.
+
+Gesucht wird nach Namen (auch «4x4», «4 x 4», «VO₂max»), nach Sportart
+(«Judo» findet auch die Judo-Tests und den Grappling-Plan) und nach
+Trainingsziel. Ziele sind ein Wort im Feld («Griffkraft») oder ein Chip.
+Die Zuordnung steht in `src/data/searchFocus.ts`: Tests über ihre Kategorie
+plus eine Ergänzungsliste (VO2max, Schwelle, Griff, Rumpf), Einheiten über
+ihre Vorlage, Übungen über Kategorie und Bewegungsmuster, Pläne über ihr
+Ziel und ihre Einheiten. Die Zuordnung ist eine Einordnung zum Finden, keine
+Wirkungsaussage; sie gehört wie die Regeln zum fachlichen Review.
+Prüffall: `tests/search.spec.ts`.
+
 ## Offene Bereiche (nachzureichen)
 
 | # | Bereich | Was fehlt | Wer |
