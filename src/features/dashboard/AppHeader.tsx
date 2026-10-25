@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Search } from 'lucide-react'
 import { AthleteSwitcher } from '@/features/coach/AthleteSwitcher'
 import { NAV_ITEMS, type NavItem, type NavKey } from './BottomNav'
+import { ActionOrb } from '@/components/signature/ActionOrb'
 import { cn } from '@/lib/utils'
 
 /**
@@ -79,6 +80,8 @@ export function AppHeader({
             <Search size={20} aria-hidden />
           </Link>
           <AthleteSwitcher />
+          {/* Ab lg die Schnellaktion der Kopfzeile; auf dem Telefon sitzt sie in der Leiste unten. */}
+          <ActionOrb placement="header" />
           <span
             className="hidden border border-line px-2 py-1 font-display text-[10px] font-semibold tracking-[0.14em] uppercase text-ink-muted sm:inline-block"
             title={t(mode === 'demo' ? 'badges.demoHint' : 'badges.ownHint')}

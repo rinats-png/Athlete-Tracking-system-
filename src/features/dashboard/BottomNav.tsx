@@ -306,7 +306,10 @@ export function BottomNav({
           onPointerDown={grab}
           onTouchStart={grab}
           onWheel={grab}
-          className="nav-dock pointer-events-auto absolute inset-0 snap-x snap-mandatory overflow-x-auto overflow-y-hidden"
+          // Rechts bleibt Platz für den Plus-Knopf (`ActionOrb`): er sitzt in der
+          // Leiste, nicht über dem Inhalt. Ab 600 px liegt er im Rand neben
+          // der auf max-w-md begrenzten Leiste.
+          className="nav-dock pointer-events-auto absolute inset-y-0 left-0 right-0 max-[600px]:right-[76px] snap-x snap-mandatory overflow-x-auto overflow-y-hidden"
           style={{ maskImage: edgeMask, WebkitMaskImage: edgeMask }}
         >
           <div className="flex h-full w-max items-end gap-[10px] px-[calc(50%-23px)] pb-[26px]">

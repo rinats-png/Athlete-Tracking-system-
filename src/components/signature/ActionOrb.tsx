@@ -15,12 +15,21 @@ import { cn } from '@/lib/utils'
  * ist kein Schnellzugriff mehr — und alles, was hier fehlt, steht ohnehin
  * einen Tipp weiter in der Diagnostik.
  *
+ * PLATZ: Der Knopf überdeckt nie Inhalt. Als schwebender Knopf über dem
+ * Inhalt lag er über den Treffern der Listen (Suche) und verdeckte dort den
+ * rechten «Start»-Knopf. Jetzt sitzt er dort, wo ohnehin kein Inhalt ist:
+ *
+ *   dock    auf dem Telefon in der Navigationsleiste unten rechts; das Dock
+ *           daneben ist um seine Breite schmaler (`BottomNav`). Der Fächer
+ *           öffnet sich nach oben und liegt nur offen über dem Inhalt.
+ *   header  ab lg in der Kopfzeile; der Fächer öffnet sich nach unten.
+ *
  * ZUR BEDIENBARKEIT: der Fächer ist ein Menü mit echtem Fokus, schliesst
  * auf Escape und bei einem Klick daneben, und jede Aktion ist ein Knopf mit
  * sichtbarer Beschriftung — nicht nur ein Symbol. Ein Symbolfächer ohne
  * Text ist für den, der ihn zum ersten Mal sieht, ein Rätsel.
  */
-export function ActionOrb() {
+export function ActionOrb({ placement = 'dock' }: { placement?: 'dock' | 'header' }) {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
@@ -50,32 +59,42 @@ export function ActionOrb() {
     { key: 'session', icon: Plus, to: '/diagnostik/neu' },
   ] as const
 
+  const header = placement === 'header'
+
   return (
     <div
       ref={root}
+      data-placement={placement}
       className={cn(
         // Ein schwebender Knopf im Ausdruck ist ein Fleck auf dem Papier.
         'no-print',
-        'fixed right-4 z-50',
-        // Über der schwebenden Leiste, nicht darauf: die Leiste ist
-        // 60 px hoch und schwebt selbst 10 px über dem sicheren Bereich.
-        'bottom-[calc(var(--bottom-nav-h)+env(safe-area-inset-bottom)+22px)]',
-        'lg:bottom-[calc(env(safe-area-inset-bottom)+22px)]',
+        header
+          ? // Kopfzeile: nur ab lg, dort trägt sie die Navigation.
+            'relative hidden lg:block'
+          : // Leiste: auf Höhe der Schiene (84 px über dem sicheren Bereich),
+            // mittig in ihr — nicht über dem Inhalt. Die Schiene ist 84 px
+            // hoch, der Knopf 56 px: 14 px Luft oben und unten.
+            'fixed right-3 z-50 bottom-[calc(env(safe-area-inset-bottom)+14px)] lg:hidden',
       )}
     >
       <ul
         id={menuId}
         hidden={!open}
-        className="mb-3 flex flex-col items-end gap-2"
+        className={cn(
+          'flex flex-col items-end gap-2',
+          // Offen liegt der Fächer über dem Inhalt: das ist gewollt und
+          // dauert nur, bis man wählt, daneben tippt oder Escape drückt.
+          header ? 'absolute top-full right-0 mt-2 w-max' : 'mb-3',
+        )}
       >
         {actions.map((action, i) => (
           <li
             key={action.key}
             style={{
-              // Gestaffelt, von unten nach oben: der Fächer öffnet sich aus
-              // dem Orb heraus, statt als Block zu erscheinen.
+              // Gestaffelt, vom Knopf weg: der Fächer öffnet sich aus dem
+              // Orb heraus, statt als Block zu erscheinen.
               animation: `rise var(--motion-base) var(--ease-out) backwards`,
-              animationDelay: `${(actions.length - 1 - i) * 45}ms`,
+              animationDelay: `${(header ? i : actions.length - 1 - i) * 45}ms`,
             }}
           >
             <button
@@ -104,14 +123,16 @@ export function ActionOrb() {
         aria-label={open ? t('actionOrb.close') : t('actionOrb.open')}
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          'flex size-14 items-center justify-center rounded-pill',
-          'bg-accent text-accent-ink shadow-elev-3',
+          'flex items-center justify-center rounded-pill',
+          header ? 'size-11' : 'size-14',
+          'bg-accent text-accent-ink',
+          header ? 'shadow-elev-1' : 'shadow-elev-3',
           'transition-transform duration-[var(--motion-base)] ease-[var(--ease-out)]',
           'active:scale-95',
           open && 'rotate-45',
         )}
       >
-        <Plus size={24} strokeWidth={2.2} aria-hidden />
+        <Plus size={header ? 22 : 24} strokeWidth={2.2} aria-hidden />
       </button>
     </div>
   )
