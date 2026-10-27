@@ -126,3 +126,8 @@ Was daraus wurde, nach Prüfung gegen den Bestand:
   Werte aus Messsystemen ein.
 - **Andere HRV-Kennzahlen (SDNN, pNN50, Poincaré):** nicht gebaut; RMSSD ist die
   Kennzahl für Erholung im Verlauf, der Mehrwert wäre gering.
+- **Dienst- und Behördenstandards (Polizei, Militär):** abgelehnt
+  (Auftraggeber, 27. Oktober 2026). Die Werte sind nicht wissenschaftlich
+  hergeleitet und intern meist nicht belegt. KYDON bildet sie weder als Tabelle
+  noch als Eingabe ab; Einsatzprofile messen gegen die eigene Streuung wie jede
+  andere Disziplin.
