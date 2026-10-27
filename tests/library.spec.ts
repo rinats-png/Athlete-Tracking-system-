@@ -90,6 +90,40 @@ test.describe('Programmbibliothek', () => {
     expect(positions).toBe(2089)
   })
 
+  test('weitere Grenzen: Pause und Prozent des 1RM jeder Position liegen in ihrer Regel', async () => {
+    const { auditPlan, parsePct1rm, checkDoseExtra } = await import('../src/domain/library')
+    expect(parsePct1rm('70 % 1RM')).toEqual({ min: 70, max: 70 })
+    expect(parsePct1rm('72,5 % 1RM')).toEqual({ min: 72.5, max: 72.5 })
+    expect(parsePct1rm('60–65 % 1RM')).toEqual({ min: 60, max: 65 })
+    expect(parsePct1rm('60–65 %')).toBeNull()
+    expect(parsePct1rm(null)).toBeNull()
+    const rule = { dose_bounds: { rest_s: [90, 300], intensity_pct_1rm: [75, 90] } } as never
+    const item = { kind: 'exercise', rest_s: 60, intensity: '95 % 1RM' } as never
+    expect(checkDoseExtra(item, rule).map((f) => f.field)).toEqual(['rest_s', 'intensity_pct_1rm'])
+    for (const p of index.plans) {
+      const a = auditPlan(p, weeksOf(p.plan_id), index, exercises)
+      expect(a.findings, `${p.plan_id}: ${JSON.stringify(a.findings.slice(0, 3))}`).toEqual([])
+    }
+  })
+
+  test('Entlastungs- und Taperwochen: RPE unter der Obergrenze; Umfang gegenüber den Regeln als Befund', async () => {
+    const { auditDeload } = await import('../src/domain/library')
+    const found: Record<string, string[]> = {}
+    for (const p of index.plans) {
+      const d = auditDeload(p, weeksOf(p.plan_id), index)
+      expect(d.filter((x) => x.kind === 'rpe'), `${p.plan_id}: RPE`).toEqual([])
+      const vol = d.filter((x) => x.kind === 'volume_share')
+      if (vol.length) found[p.plan_id] = vol.map((x) => `W${x.week}=${x.value}`)
+    }
+    // Befund für den Seed-Autor (docs/trainingsbibliothek.md, Bereich 7): diese Entlastungswochen
+    // liegen mit ihrem Umfang (Sätze) außerhalb des Bandes ihrer Regel. Ändert der Seed sich,
+    // schlägt dieser Fall an und die Liste wird neu bewertet — sie wird nicht stillschweigend gepflegt.
+    expect(found).toEqual({
+      PLN_HYROX_PERF_12W: ['W4=0.94', 'W8=0.94', 'W12=0.84'],
+      PLN_PL_PEAK_8W: ['W8=0.29'],
+    })
+  })
+
   test('alle Regeln ungeprüft → kein Plan gilt als geprüft; Quellen nur mit DOI', async () => {
     const { planReviewed } = await import('../src/domain/library')
     for (const r of index.methodRules) {

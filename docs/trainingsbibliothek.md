@@ -187,8 +187,8 @@ Prüffall: `tests/supersetRotation.spec.ts`.
 | 4 | Übersetzung der Inhalte | 128 Übungen, 16 Pläne, 37 Regeln nur Deutsch | nach Freigabe |
 | 5 | Sportzuordnungen der Übungen | v4.1: Sporttransfer-Entwurf je Übung (aus Bewegungsmustern, EXTRAPOLATED, ungeprüft) im Übungsdetail; geprüfte Recherche je Übung/Sportart fehlt | Redaktion |
 | 6 | Breite der Bibliothek | 16 Pläne in voller Tiefe; 424 Katalog-Programme des Gesamtmasters noch nicht materialisiert; Kampfsport nur Grappling Base + Striking Conditioning | Autor des Seeds |
-| 7 | Deload-/Taperwochen | v4.1 bringt eigene Grenzen (TS5, K6, L7); der Prüffall prüft Entlastungswochen noch nicht gegen sie | Bau |
-| 8 | Prüflücke | v4.1 ergänzt Grenz-Schlüssel (u. a. TS9 `distance_m`/`work_s`); Prüffall auf die neuen Schlüssel noch nicht erweitert | Bau |
+| 7 | Deload-/Taperwochen | Prüffall steht (`auditDeload`, 27.10.): RPE gegen die Obergrenze, Umfang (Sätze) gegen das Band von TS5. **Befund für den Seed-Autor:** HYROX Performance 12 W (W4 0,94, W8 0,94, W12 0,84 des Normalumfangs, Band 0,5–0,7) und Powerlifting Peak 8 W (W8 0,29, unter dem Band). Umfang aus Sätzen ist eine Näherung (Toleranz 0,05); bei Laufplänen mit K6/L7 besteht der Umfang aus Strecke und Zeit und wird nicht geprüft | Autor des Seeds |
+| 8 | Prüflücke | erledigt: `distance_m` und `work_s`/`holds_s` waren schon im Prüffall; neu Pause (`rest_s`/`pause_s`) und Prozent des 1RM (`intensity_pct_1rm`/`load_pct_1rm`), jeweils gegen die Regel der Position. Kein Befund. Nicht geprüft: Kontakte, Runden, Intervalle und Prozent HFmax (Konditionierung hat im Seed keine Zahlen je Position) | — |
 | 9 | Adaptive Anpassung | nur für Bibliothekspläne; eigene und berechnete Pläne haben keine Regelgrenzen je Position → nur manuelle Änderung | Entscheidung |
 | 10 | KYDON-Coach | Bewertungstor vorhanden; Empfehlung eines Bibliotheksplans nach bestandenem Tor, 6 Pflichttests je Profil und Höchstalter je Test fehlen | Entscheidung + Bau |
 | 11 | Erfassbare Werte im Player | erledigt (Satz-Log, siehe oben). Offen: Zeit-/Streckensätze erscheinen nicht im Trainingslog (es kennt nur kg × Wdh.) | — |

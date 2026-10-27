@@ -88,6 +88,91 @@ export function checkDose(item: PlanExerciseItem, rule: MethodRule): DoseViolati
   return out
 }
 
+/**
+ * Weitere Grenzen der Regeln, gegen die geprüft wird: Pause und Intensität in
+ * Prozent des 1RM. Getrennt von `checkDose`, weil hier Befunde für den
+ * Seed-Autor entstehen, kein Fehler im Bau: wie sich eine Pause oder eine
+ * Prozentangabe zu einer Grenze verhält, hängt an der Methode und gehört zum
+ * fachlichen Review (offener Bereich 8).
+ */
+export interface DoseFinding {
+  field: 'rest_s' | 'intensity_pct_1rm'
+  value: number
+  bounds: [number, number]
+}
+
+/** «70 % 1RM», «72,5 % 1RM», «Opener (≈92 % 1RM)» → 70; «60–65 %» ohne 1RM-Angabe zählt nicht. */
+export function parsePct1rm(raw: string | null | undefined): { min: number; max: number } | null {
+  if (!raw || !/1\s*RM|NRM/i.test(raw) && !/rm\b/i.test(raw)) return null
+  const m = raw.replace(',', '.').match(/(\d+(?:\.\d+)?)\s*(?:[–-]\s*(\d+(?:\.\d+)?))?\s*%/)
+  if (!m) return null
+  const a = Number(m[1])
+  return { min: a, max: m[2] != null ? Number(m[2]) : a }
+}
+
+export function checkDoseExtra(item: PlanExerciseItem, rule: MethodRule): DoseFinding[] {
+  const out: DoseFinding[] = []
+  const b = rule.dose_bounds
+  const rest = range(b.rest_s) ?? range(b.pause_s)
+  if (item.rest_s != null && rest && (item.rest_s < rest[0] || item.rest_s > rest[1])) out.push({ field: 'rest_s', value: item.rest_s, bounds: rest })
+  const pct = parsePct1rm(item.intensity)
+  const pctBound = range(b.intensity_pct_1rm) ?? range(b.load_pct_1rm)
+  if (pct && pctBound && (pct.min < pctBound[0] || pct.max > pctBound[1])) out.push({ field: 'intensity_pct_1rm', value: pct.min < pctBound[0] ? pct.min : pct.max, bounds: pctBound })
+  return out
+}
+
+/**
+ * Entlastungs- und Taperwochen (`reduced`) gegen die Regeln, die der Plan dafür
+ * nennt (Deload TS5, Tapering K6 und L7). Zwei Prüfungen:
+ *
+ *  - RPE jeder Übung nicht über der Obergrenze der genannten Regeln;
+ *  - Umfang (Sätze aller Übungen) gegenüber dem Mittel der Arbeitswochen, nur bei
+ *    Plänen mit TS5 (`volume_share_of_normal`); K6/L7 geben die Kürzung in
+ *    Prozent des Umfangs an, der bei Laufplänen aus Strecke und Zeit besteht,
+ *    nicht aus Sätzen. Bei Plänen mit K6 oder L7 zusätzlich gilt deren Band.
+ *
+ * Der Umfang aus Sätzen ist eine Näherung; die Toleranz steht in
+ * `DELOAD_SHARE_TOLERANCE`. Das Ergebnis sind Befunde, kein Urteil.
+ */
+export const DELOAD_RULES = ['MR_TS5', 'MR_K6', 'MR_L7'] as const
+export const DELOAD_SHARE_TOLERANCE = 0.05
+
+export interface DeloadFinding {
+  week: number
+  kind: 'rpe' | 'volume_share'
+  value: number
+  bounds: [number, number]
+  ruleIds: string[]
+}
+
+export function auditDeload(plan: PlanHead, weeks: PlanWeek[], index: ProgramIndex): DeloadFinding[] {
+  const listed = (DELOAD_RULES as readonly string[]).filter((id) => plan.method_rule_ids.includes(id))
+  if (listed.length === 0) return []
+  const rules = listed.map((id) => index.methodRules.find((r) => r.rule_id === id)).filter((r): r is MethodRule => !!r)
+  const setsOf = (w: PlanWeek) => w.sessions.reduce((n, s) => n + s.items.reduce((m, it) => m + (it.kind === 'exercise' ? (it.sets ?? 0) : 0), 0), 0)
+  const work = weeks.filter((w) => !w.reduced)
+  const mean = work.length ? work.reduce((n, w) => n + setsOf(w), 0) / work.length : 0
+  const out: DeloadFinding[] = []
+  for (const w of weeks.filter((x) => x.reduced)) {
+    const rpeCap = Math.max(...rules.map((r) => range(r.dose_bounds.rpe)?.[1] ?? -Infinity))
+    const worst = Math.max(-Infinity, ...w.sessions.flatMap((s) => s.items.flatMap((it) => (it.kind === 'exercise' && it.rpe != null ? [it.rpe] : []))))
+    if (Number.isFinite(rpeCap) && worst > rpeCap) out.push({ week: w.week, kind: 'rpe', value: worst, bounds: [0, rpeCap], ruleIds: listed })
+    if (listed.includes('MR_TS5') && mean > 0) {
+      const share = setsOf(w) / mean
+      const bands: [number, number][] = []
+      const ts5 = range(rules.find((r) => r.rule_id === 'MR_TS5')?.dose_bounds.volume_share_of_normal)
+      if (ts5) bands.push(ts5)
+      for (const r of rules.filter((x) => x.rule_id !== 'MR_TS5')) {
+        const cut = range(r.dose_bounds.volume_reduction_pct)
+        if (cut) bands.push([1 - cut[1] / 100, 1 - cut[0] / 100])
+      }
+      const ok = bands.some(([lo, hi]) => share >= lo - DELOAD_SHARE_TOLERANCE && share <= hi + DELOAD_SHARE_TOLERANCE)
+      if (bands.length && !ok) out.push({ week: w.week, kind: 'volume_share', value: Math.round(share * 100) / 100, bounds: bands[0], ruleIds: listed })
+    }
+  }
+  return out
+}
+
 const AUTONOMY_RANK: Record<Autonomy, number> = { AUTO_WITH_RULES: 0, COACH_SENSITIVE: 1, COACH_TEMPLATE: 2, COACH_ONLY: 3 }
 
 /** Strengste Autonomie-Decke der Methoden eines Plans. */
@@ -111,6 +196,10 @@ export interface PlanAudit {
   autonomyTooLoose: boolean
   /** Regeln des Plans ohne Studienquelle. */
   unsourcedRules: string[]
+  /** Weitere Grenzen (Pause, Prozent des 1RM) in Arbeitswochen: Befunde für den Seed-Autor. */
+  findings: { week: number; session: string; exerciseId: string; ruleId: string; finding: DoseFinding }[]
+  /** Entlastungs- und Taperwochen gegen Deload-/Taper-Regeln. */
+  deload: DeloadFinding[]
 }
 
 /**
@@ -131,6 +220,8 @@ export function auditPlan(plan: PlanHead, weeks: PlanWeek[], index: ProgramIndex
     templateMismatches: [],
     autonomyTooLoose: AUTONOMY_RANK[plan.autonomy] < AUTONOMY_RANK[strictestAutonomy(plan, index.methodRules)],
     unsourcedRules: plan.method_rule_ids.filter((id) => !(rules.get(id)?.evidence_refs?.length)),
+    findings: [],
+    deload: auditDeload(plan, weeks, index),
   }
   for (const w of weeks) {
     for (const s of w.sessions) {
@@ -146,6 +237,7 @@ export function auditPlan(plan: PlanHead, weeks: PlanWeek[], index: ProgramIndex
         const rule = ruleId ? rules.get(ruleId) : undefined
         if (!rule || !ruleId) continue
         for (const v of checkDose(item, rule)) audit.violations.push({ week: w.week, session: s.name, exerciseId: item.exercise_id, ruleId, violation: v })
+        for (const f of checkDoseExtra(item, rule)) audit.findings.push({ week: w.week, session: s.name, exerciseId: item.exercise_id, ruleId, finding: f })
       }
     }
   }
