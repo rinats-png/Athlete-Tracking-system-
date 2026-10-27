@@ -2293,7 +2293,11 @@
     "source": {
       "strava": "Strava",
       "garmin": "Garmin Connect",
-      "other": "annan lista"
+      "other": "annan lista",
+      "fit": "FIT-fil från klockan",
+      "gpx": "GPX-fil",
+      "tcx": "TCX-fil",
+      "files": "klockfiler"
     },
     "sport": {
       "run": "Löpning",
@@ -2321,9 +2325,12 @@
     "import": {
       "title": "Importera aktiviteter",
       "why": "Filen läses bara på din enhet. Inget sparas förrän du bekräftar.",
-      "choose": "Välj CSV-fil",
-      "formats": "Strava: activities.csv från dataexporten. Garmin Connect: aktiviteter som CSV. Andra listor med datum, typ, sträcka och tid fungerar också.",
-      "unreadable": "Filen gick inte att läsa: inga aktiviteter med läsbart datum hittades."
+      "choose": "Välj fil",
+      "formats": "Klockfiler: FIT, GPX eller TCX, även flera samtidigt. Listor: Strava activities.csv från dataexporten, Garmin Connect som CSV eller andra listor med datum, typ, sträcka och tid.",
+      "unreadable": "Filen gick inte att läsa: inga aktiviteter med läsbart datum hittades.",
+      "fileFailed": "{{name}}: {{reason}}",
+      "moreFailed_one": "… och {{count}} fil till",
+      "moreFailed_other": "… och {{count}} filer till"
     },
     "added_one": "1 nytt pass importerat.",
     "added_other": "{{count}} nya pass importerade.",
@@ -2541,6 +2548,15 @@
         "title": "Sko i bruk",
         "text": "{{name}} har {{km}} km. Från ungefär 600 till 800 km lönar det sig att kontrollera skicket."
       }
+    },
+    "fileError": {
+      "too_large": "för stor (högst 15 MB)",
+      "unknown_format": "ingen FIT-, GPX- eller TCX-fil",
+      "corrupt": "skadad eller ofullständig",
+      "no_activity": "innehåller ingen aktivitet",
+      "no_time": "utan tidsstämplar, längden går inte att bestämma",
+      "out_of_range": "orimlig starttid (före 2000 eller i framtiden)",
+      "unsafe_xml": "innehåller deklarationer som av säkerhetsskäl inte läses"
     }
   },
   "coachToday": {

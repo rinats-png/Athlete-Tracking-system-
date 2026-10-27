@@ -2293,7 +2293,11 @@
     "source": {
       "strava": "Strava",
       "garmin": "Garmin Connect",
-      "other": "other list"
+      "other": "other list",
+      "fit": "watch FIT file",
+      "gpx": "GPX file",
+      "tcx": "TCX file",
+      "files": "watch files"
     },
     "sport": {
       "run": "Run",
@@ -2321,9 +2325,12 @@
     "import": {
       "title": "Import activities",
       "why": "The file is read on your device only. Nothing is kept until you confirm.",
-      "choose": "Choose CSV file",
-      "formats": "Strava: activities.csv from the data export. Garmin Connect: activities as CSV. Other lists with date, type, distance and time work too.",
-      "unreadable": "This file could not be read: no activities with a readable date found."
+      "choose": "Choose file",
+      "formats": "Watch files: FIT, GPX or TCX, several at once. Lists: Strava activities.csv from the data export, Garmin Connect as CSV, or other lists with date, type, distance and time.",
+      "unreadable": "This file could not be read: no activities with a readable date found.",
+      "fileFailed": "{{name}}: {{reason}}",
+      "moreFailed_one": "… and {{count}} more file",
+      "moreFailed_other": "… and {{count}} more files"
     },
     "added_one": "1 new session imported.",
     "added_other": "{{count}} new sessions imported.",
@@ -2541,6 +2548,15 @@
         "title": "Shoe in use",
         "text": "{{name}} has {{km}} km. From about 600 to 800 km it is worth checking its condition."
       }
+    },
+    "fileError": {
+      "too_large": "too large (15 MB at most)",
+      "unknown_format": "not a FIT, GPX or TCX file",
+      "corrupt": "damaged or incomplete",
+      "no_activity": "contains no activity",
+      "no_time": "no timestamps, so the duration cannot be determined",
+      "out_of_range": "implausible start time (before 2000 or in the future)",
+      "unsafe_xml": "contains declarations that are not read for security reasons"
     }
   },
   "coachToday": {

@@ -2293,7 +2293,11 @@
     "source": {
       "strava": "Strava",
       "garmin": "Garmin Connect",
-      "other": "otra lista"
+      "other": "otra lista",
+      "fit": "archivo FIT del reloj",
+      "gpx": "archivo GPX",
+      "tcx": "archivo TCX",
+      "files": "archivos del reloj"
     },
     "sport": {
       "run": "Carrera",
@@ -2321,9 +2325,12 @@
     "import": {
       "title": "Importar actividades",
       "why": "El archivo se lee solo en tu dispositivo. No se guarda nada hasta que lo confirmes.",
-      "choose": "Elegir archivo CSV",
-      "formats": "Strava: activities.csv de la exportación de datos. Garmin Connect: actividades como CSV. Otras listas con fecha, tipo, distancia y tiempo también sirven.",
-      "unreadable": "No se pudo leer este archivo: no se encontraron actividades con fecha legible."
+      "choose": "Elegir archivo",
+      "formats": "Archivos del reloj: FIT, GPX o TCX, varios a la vez. Listas: activities.csv de la exportación de Strava, Garmin Connect en CSV u otras listas con fecha, tipo, distancia y tiempo.",
+      "unreadable": "No se pudo leer este archivo: no se encontraron actividades con fecha legible.",
+      "fileFailed": "{{name}}: {{reason}}",
+      "moreFailed_one": "… y {{count}} archivo más",
+      "moreFailed_other": "… y {{count}} archivos más"
     },
     "added_one": "1 sesión nueva importada.",
     "added_other": "{{count}} sesiones nuevas importadas.",
@@ -2541,6 +2548,15 @@
         "title": "Zapatilla en uso",
         "text": "{{name}} lleva {{km}} km. A partir de unos 600 a 800 km conviene revisar su estado."
       }
+    },
+    "fileError": {
+      "too_large": "demasiado grande (15 MB como máximo)",
+      "unknown_format": "no es un archivo FIT, GPX o TCX",
+      "corrupt": "dañado o incompleto",
+      "no_activity": "no contiene ninguna actividad",
+      "no_time": "sin marcas de tiempo; no se puede determinar la duración",
+      "out_of_range": "hora de inicio inverosímil (antes de 2000 o en el futuro)",
+      "unsafe_xml": "contiene declaraciones que no se leen por motivos de seguridad"
     }
   },
   "coachToday": {

@@ -18,7 +18,7 @@ import { FOCUS_HARD_LIMIT, FOCUS_NOTE_MAX } from '@/domain/trainingFocus'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 42
+export const CURRENT_SCHEMA_VERSION = 43
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -206,7 +206,8 @@ const profileSchema = z.object({
  */
 const activitySchema = z.object({
   id: z.string().min(1).max(160),
-  source: z.enum(['strava', 'garmin', 'other']),
+  /** CSV-Export (strava, garmin, other) oder eine einzelne Uhrdatei (fit, gpx, tcx; ab Version 43). */
+  source: z.enum(['strava', 'garmin', 'other', 'fit', 'gpx', 'tcx']),
   startedAt: isoDate,
   day: dayString,
   hour: z.number().int().min(0).max(23),
@@ -640,12 +641,24 @@ const diaryEntrySchema = z.object({
  * keine «geplanten» Werte: das Log hält fest, was war. Ein Plan ist etwas
  * anderes und steht nicht im Bestand (§81).
  */
+/**
+ * Satzart: Aufwärmsatz oder Drop-Satz. Fehlt das Feld, ist es ein Arbeitssatz —
+ * so bleiben alle Sätze vor Version 43 und alle Stellen, die Sätze bauen,
+ * gültig, ohne dass jede ein «work» mitschreiben muss.
+ */
+const setKindSchema = z.enum(['warmup', 'drop']).optional()
+
 const workoutSetSchema = z.object({
   id: z.string().min(1),
   weightKg: finite.min(0).max(1000),
   reps: z.number().int().min(1).max(100),
   /** Reps in Reserve, 0–5. Null: nicht eingeschätzt — dann rechnet der e1RM mit 0. */
   rir: z.number().int().min(0).max(5).nullable().default(null),
+  /**
+   * Satzart (ab Version 43). Aufwärmsätze zählen weder ins Volumen noch in den
+   * e1RM; ein Drop-Satz ist ein Arbeitssatz mit reduzierter Last direkt danach.
+   */
+  kind: setKindSchema,
 })
 
 const workoutExerciseSchema = z.object({
@@ -672,6 +685,8 @@ const workoutSchema = z.object({
   rpe: z.number().int().min(1).max(10).nullable().default(null),
   diarySessionId: z.string().nullable().default(null),
   note: z.string().max(500).default(''),
+  /** Woher die Einheit stammt: in der App erfasst oder aus Strong/Hevy übernommen (ab Version 43). */
+  origin: z.enum(['strong', 'hevy']).optional(),
   createdAt: isoDate,
   updatedAt: isoDate,
 })
@@ -768,6 +783,7 @@ const planSetLogSchema = z.object({
   rpe: finite.min(1).max(10).nullable().default(null),
   durationS: z.number().int().min(0).max(36_000).nullable().default(null),
   distanceM: z.number().int().min(0).max(100_000).nullable().default(null),
+  kind: setKindSchema,
 })
 const planSwapSchema = z.object({
   part: z.number().int().min(0).max(11),
@@ -2040,6 +2056,14 @@ export const MIGRATIONS: Migration[] = [
         })),
       })),
     }),
+  },
+  {
+    from: 42,
+    to: 43,
+    describe: 'Satzart je Satz (Aufwärmen, Drop; fehlt = Arbeitssatz), Herkunft je Trainingseinheit (Strong, Hevy; fehlt = App), Uhrdateien (fit, gpx, tcx) als Aktivitätsquelle',
+    // Alle drei Felder sind neu und optional bzw. nur erweitert: Bestehende
+    // Einträge bleiben, was sie waren. Die Migration hebt nur den Stand an.
+    run: (data: any) => ({ ...data, version: 43 }),
   },
 ]
 

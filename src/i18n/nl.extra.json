@@ -2293,7 +2293,11 @@
     "source": {
       "strava": "Strava",
       "garmin": "Garmin Connect",
-      "other": "andere lijst"
+      "other": "andere lijst",
+      "fit": "FIT-bestand van het horloge",
+      "gpx": "GPX-bestand",
+      "tcx": "TCX-bestand",
+      "files": "horlogebestanden"
     },
     "sport": {
       "run": "Hardlopen",
@@ -2321,9 +2325,12 @@
     "import": {
       "title": "Activiteiten importeren",
       "why": "Het bestand wordt alleen op je apparaat gelezen. Er wordt niets bewaard tot je bevestigt.",
-      "choose": "CSV-bestand kiezen",
-      "formats": "Strava: activities.csv uit de data-export. Garmin Connect: activiteiten als CSV. Andere lijsten met datum, type, afstand en tijd werken ook.",
-      "unreadable": "Dit bestand kon niet worden gelezen: geen activiteiten met leesbare datum gevonden."
+      "choose": "Bestand kiezen",
+      "formats": "Horlogebestanden: FIT, GPX of TCX, ook meerdere tegelijk. Lijsten: Strava activities.csv uit de data-export, Garmin Connect als CSV of andere lijsten met datum, type, afstand en tijd.",
+      "unreadable": "Dit bestand kon niet worden gelezen: geen activiteiten met leesbare datum gevonden.",
+      "fileFailed": "{{name}}: {{reason}}",
+      "moreFailed_one": "… en nog {{count}} bestand",
+      "moreFailed_other": "… en nog {{count}} bestanden"
     },
     "added_one": "1 nieuwe training geïmporteerd.",
     "added_other": "{{count}} nieuwe trainingen geïmporteerd.",
@@ -2541,6 +2548,15 @@
         "title": "Schoen in gebruik",
         "text": "{{name}} heeft {{km}} km. Vanaf ongeveer 600 tot 800 km is het verstandig de staat te bekijken."
       }
+    },
+    "fileError": {
+      "too_large": "te groot (maximaal 15 MB)",
+      "unknown_format": "geen FIT-, GPX- of TCX-bestand",
+      "corrupt": "beschadigd of onvolledig",
+      "no_activity": "bevat geen activiteit",
+      "no_time": "zonder tijdstempels; de duur valt niet te bepalen",
+      "out_of_range": "onwaarschijnlijke starttijd (voor 2000 of in de toekomst)",
+      "unsafe_xml": "bevat declaraties die om veiligheidsredenen niet worden gelezen"
     }
   },
   "coachToday": {

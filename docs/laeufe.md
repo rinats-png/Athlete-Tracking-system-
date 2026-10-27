@@ -26,6 +26,26 @@ Marke, Netzaufruf oder fremdes Design.
 | 3 | Anzeige: Form-Kurve, Wochenumfang, Ringe, Skyline, Rennprognose, ein Befund | ✅ |
 | 4 | Freiwilliges Rennwetter mit Einwilligung, Datenschutz anpassen (Rechtstext nur nach Freigabe) | ✅ gebaut, verborgen bis zur Freigabe |
 
+## Uhrdateien: FIT, GPX, TCX (27. Oktober 2026)
+
+Neben dem CSV-Export liest der Import einzelne Dateien der Uhr, auch viele auf
+einmal (`src/domain/activityFiles.ts`). Heraus kommt dieselbe Aktivität wie
+beim CSV; doppelte Einheiten (dieselbe Datei zweimal) zählen einmal.
+
+| Datei | Zeit | Strecke | Puls | Weiteres |
+|---|---|---|---|---|
+| FIT | Bewegungszeit (`total_timer_time`) und Gesamtzeit | vom Gerät | Mittel und Spitze vom Gerät | Anstieg, Kalorien, Kadenz vom Gerät; Trail über die Unter-Sportart |
+| TCX | Bewegungszeit aus den Runden, Gesamtzeit aus erstem und letztem Trackpunkt | Summe der Runden | Mittel nach Rundendauer gewichtet, Spitze | Kalorien, Kadenz |
+| GPX | nur Gesamtzeit (keine Bewegungszeit in GPX) | Grosskreis-Abstände der Punkte | aus der Garmin-Erweiterung | kein Anstieg: aus GPS-Höhen wäre er eine Schätzung |
+
+Sicherheit: FIT mit Grenzprüfung jedes Versatzes und Prüfsumme; GPX und TCX
+ohne XML-Parser, ohne Entitäten, DOCTYPE wird abgewiesen. Vorbild und
+FIT-Testdateien: GymCoach (MIT), siehe `docs/fremdquellen.md`.
+
+Damit ist die Entscheidung «kein FIT/GPX» aus `docs/gap-analysis.md` (§1, Nr. 2)
+für den Dateiimport aufgehoben (Auftrag vom 27.10.2026). Anbindungen an
+Garmin, Polar oder Strava über deren Schnittstellen bleiben weiter aussen vor.
+
 ## Stufe 1: was gebaut ist
 
 - `src/domain/activityImport.ts` (rein): Spalten über Namen in Deutsch und Englisch erkannt; bei doppelten Namen

@@ -2293,7 +2293,11 @@
     "source": {
       "strava": "Strava",
       "garmin": "Garmin Connect",
-      "other": "anden liste"
+      "other": "anden liste",
+      "fit": "FIT-fil fra uret",
+      "gpx": "GPX-fil",
+      "tcx": "TCX-fil",
+      "files": "urfiler"
     },
     "sport": {
       "run": "Løb",
@@ -2321,9 +2325,12 @@
     "import": {
       "title": "Importer aktiviteter",
       "why": "Filen læses kun på din enhed. Intet gemmes, før du bekræfter.",
-      "choose": "Vælg CSV-fil",
-      "formats": "Strava: activities.csv fra dataeksporten. Garmin Connect: aktiviteter som CSV. Andre lister med dato, type, distance og tid virker også.",
-      "unreadable": "Filen kunne ikke læses: fandt ingen aktiviteter med læsbar dato."
+      "choose": "Vælg fil",
+      "formats": "Urfiler: FIT, GPX eller TCX, også flere ad gangen. Lister: Strava activities.csv fra dataeksporten, Garmin Connect som CSV eller andre lister med dato, type, distance og tid.",
+      "unreadable": "Filen kunne ikke læses: fandt ingen aktiviteter med læsbar dato.",
+      "fileFailed": "{{name}}: {{reason}}",
+      "moreFailed_one": "… og {{count}} fil mere",
+      "moreFailed_other": "… og {{count}} filer mere"
     },
     "added_one": "1 ny træning importeret.",
     "added_other": "{{count}} nye træninger importeret.",
@@ -2541,6 +2548,15 @@
         "title": "Sko i brug",
         "text": "{{name}} har {{km}} km. Fra omkring 600 til 800 km kan det betale sig at tjekke stand."
       }
+    },
+    "fileError": {
+      "too_large": "for stor (højst 15 MB)",
+      "unknown_format": "ikke en FIT-, GPX- eller TCX-fil",
+      "corrupt": "beskadiget eller ufuldstændig",
+      "no_activity": "indeholder ingen aktivitet",
+      "no_time": "uden tidsstempler, varigheden kan ikke bestemmes",
+      "out_of_range": "usandsynligt starttidspunkt (før 2000 eller i fremtiden)",
+      "unsafe_xml": "indeholder erklæringer, der af sikkerhedshensyn ikke læses"
     }
   },
   "coachToday": {

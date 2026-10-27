@@ -8,7 +8,7 @@ Abschnitte A–R) gegen den Code auf `claude/sports-diagnostics-pwa-jnqy42`.
 | # | Frage | Entscheidung |
 |---|---|---|
 | 1 | Architektur | **Lokal zuerst bleibt.** Die Spezifikation gilt als fachlicher Bauplan, nicht als Technikvorgabe. Kein Monorepo, kein tRPC, keine Worker, keine Server-Tabelle `derived_metrics` als Quelle der Wahrheit. |
-| 2 | Sensordaten / Integrationen | **Vorerst weg.** Kein Garmin, Polar, Apple Health, Health Connect, Strava, kein FIT/GPX. Damit entfallen Decoupling, CP/W′, VO₂max-Schätzung und Power-Kurven. |
+| 2 | Sensordaten / Integrationen | **Vorerst weg.** Kein Garmin, Polar, Apple Health, Health Connect, Strava, kein FIT/GPX. *(27.10.2026: FIT, GPX und TCX als Datei-Import gebaut, `docs/laeufe.md`.)* Damit entfallen Decoupling, CP/W′, VO₂max-Schätzung und Power-Kurven. |
 | 3 | KYDON Analyst (LLM) | **Ohne KI.** Alles bleibt deterministisch. |
 | 4 | Sport-Engines | **HYROX und Kampfsport zuerst.** |
 | 5 | Bodybuilding / PED / Supplements | **Keine PED-Protokolle.** Supplemente höchstens als Freitext. |

@@ -2293,7 +2293,11 @@
     "source": {
       "strava": "Strava",
       "garmin": "Garmin Connect",
-      "other": "andere Liste"
+      "other": "andere Liste",
+      "fit": "FIT-Datei der Uhr",
+      "gpx": "GPX-Datei",
+      "tcx": "TCX-Datei",
+      "files": "Dateien der Uhr"
     },
     "sport": {
       "run": "Lauf",
@@ -2321,9 +2325,12 @@
     "import": {
       "title": "Aktivitäten importieren",
       "why": "Die Datei wird nur auf deinem Gerät gelesen. Übernommen wird erst, wenn du es bestätigst.",
-      "choose": "CSV-Datei wählen",
-      "formats": "Strava: activities.csv aus dem Datenexport. Garmin Connect: Aktivitäten als CSV. Andere Listen mit Datum, Typ, Strecke und Zeit gehen ebenfalls.",
-      "unreadable": "Diese Datei ließ sich nicht lesen: keine Aktivitäten mit lesbarem Datum gefunden."
+      "choose": "Datei wählen",
+      "formats": "Uhrdateien: FIT, GPX oder TCX, auch mehrere auf einmal. Listen: Strava activities.csv aus dem Datenexport, Garmin Connect als CSV oder andere Listen mit Datum, Typ, Strecke und Zeit.",
+      "unreadable": "Diese Datei ließ sich nicht lesen: keine Aktivitäten mit lesbarem Datum gefunden.",
+      "fileFailed": "{{name}}: {{reason}}",
+      "moreFailed_one": "… und {{count}} weitere Datei",
+      "moreFailed_other": "… und {{count}} weitere Dateien"
     },
     "added_one": "1 neue Einheit übernommen.",
     "added_other": "{{count}} neue Einheiten übernommen.",
@@ -2541,6 +2548,15 @@
         "title": "Schuh im Einsatz",
         "text": "{{name}} hat {{km}} km. Ab etwa 600 bis 800 km lohnt ein Blick auf den Zustand."
       }
+    },
+    "fileError": {
+      "too_large": "zu groß (höchstens 15 MB)",
+      "unknown_format": "keine FIT-, GPX- oder TCX-Datei",
+      "corrupt": "beschädigt oder unvollständig",
+      "no_activity": "enthält keine Aktivität",
+      "no_time": "ohne Zeitangaben, die Dauer lässt sich nicht bestimmen",
+      "out_of_range": "Startzeit unplausibel (vor 2000 oder in der Zukunft)",
+      "unsafe_xml": "enthält Deklarationen, die aus Sicherheitsgründen nicht gelesen werden"
     }
   },
   "coachToday": {

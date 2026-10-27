@@ -18,7 +18,8 @@ import { parseCsv, type CsvTable } from '@/lib/csvImport'
 export const ACTIVITY_IMPORT_VERSION = '1.0.0'
 
 export type ActivitySport = 'run' | 'trail' | 'bike' | 'strength' | 'hike' | 'swim' | 'other'
-export type ActivitySource = 'strava' | 'garmin' | 'other'
+/** Herkunft: ein CSV-Export (Strava, Garmin, andere) oder eine einzelne Datei der Uhr (`activityFiles.ts`). */
+export type ActivitySource = 'strava' | 'garmin' | 'other' | 'fit' | 'gpx' | 'tcx'
 
 export interface ParsedActivity {
   id: string
@@ -47,7 +48,8 @@ export interface ParsedActivity {
 export type ColumnRoleKey = 'date' | 'type' | 'name' | 'distance' | 'moving' | 'elapsed' | 'avgHr' | 'maxHr' | 'elev' | 'gear' | 'calories' | 'cadence'
 
 export interface ImportReport {
-  source: ActivitySource
+  /** Bei mehreren Uhrdateien verschiedener Art: 'files'. */
+  source: ActivitySource | 'files'
   timeZone: string
   activities: ParsedActivity[]
   /** Zeilen ohne lesbares Datum. */

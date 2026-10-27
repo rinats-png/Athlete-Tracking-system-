@@ -2293,7 +2293,11 @@
     "source": {
       "strava": "Strava",
       "garmin": "Garmin Connect",
-      "other": "autre liste"
+      "other": "autre liste",
+      "fit": "fichier FIT de la montre",
+      "gpx": "fichier GPX",
+      "tcx": "fichier TCX",
+      "files": "fichiers de la montre"
     },
     "sport": {
       "run": "Course",
@@ -2321,9 +2325,12 @@
     "import": {
       "title": "Importer des activités",
       "why": "Le fichier est lu uniquement sur ton appareil. Rien n'est conservé avant ta confirmation.",
-      "choose": "Choisir un fichier CSV",
-      "formats": "Strava : activities.csv de l'export de données. Garmin Connect : activités en CSV. D'autres listes avec date, type, distance et durée fonctionnent aussi.",
-      "unreadable": "Ce fichier n'a pas pu être lu : aucune activité avec une date lisible."
+      "choose": "Choisir un fichier",
+      "formats": "Fichiers de montre : FIT, GPX ou TCX, plusieurs à la fois. Listes : activities.csv de l'export Strava, Garmin Connect en CSV, ou toute liste avec date, type, distance et durée.",
+      "unreadable": "Ce fichier n'a pas pu être lu : aucune activité avec une date lisible.",
+      "fileFailed": "{{name}} : {{reason}}",
+      "moreFailed_one": "… et {{count}} autre fichier",
+      "moreFailed_other": "… et {{count}} autres fichiers"
     },
     "added_one": "1 nouvelle séance importée.",
     "added_other": "{{count}} nouvelles séances importées.",
@@ -2541,6 +2548,15 @@
         "title": "Chaussure en service",
         "text": "{{name}} compte {{km}} km. À partir de 600 à 800 km environ, un coup d'œil à son état s'impose."
       }
+    },
+    "fileError": {
+      "too_large": "trop volumineux (15 Mo au maximum)",
+      "unknown_format": "ce n'est pas un fichier FIT, GPX ou TCX",
+      "corrupt": "endommagé ou incomplet",
+      "no_activity": "ne contient aucune activité",
+      "no_time": "sans horodatage, la durée ne peut pas être déterminée",
+      "out_of_range": "heure de début peu plausible (avant 2000 ou dans le futur)",
+      "unsafe_xml": "contient des déclarations non lues pour des raisons de sécurité"
     }
   },
   "coachToday": {
