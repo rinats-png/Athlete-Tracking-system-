@@ -116,7 +116,7 @@ function TodayWithData() {
                   <ReviewChip block={block} session={plan.open.session} onImage testId="today-unreviewed" />
                 </Suspense>
               </span>
-              <Link to="/plan/heute" data-testid="today-go" className="mt-3 flex min-h-14 items-center justify-center gap-2 rounded-pill bg-[#7FE5B5] text-[17px] font-semibold text-[#08231A]">
+              <Link to="/plan/heute?auto=1" data-testid="today-go" className="mt-3 flex min-h-14 items-center justify-center gap-2 rounded-pill bg-[#7FE5B5] text-[17px] font-semibold text-[#08231A]">
                 <Play size={18} aria-hidden fill="currentColor" />
                 {t('quickStart.start')}
               </Link>

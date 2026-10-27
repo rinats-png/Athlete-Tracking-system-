@@ -141,6 +141,17 @@ export function ClockScreen() {
     navigate('/plan/fertig', { state: s })
   }
 
+  // Aus «Training starten» (`go=1`): gleich loslegen, die Uhr füllt den Schirm.
+  // Ton und Sprache gibt das System erst nach dem ersten Tipp frei — jeder
+  // Tipp auf die Bühne holt das nach (`unlockCues`).
+  const autoGo = useRef(params.get('go') === '1')
+  useEffect(() => {
+    if (!autoGo.current || run.workout || run.conflict) return
+    autoGo.current = false
+    start()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [run.workout, run.conflict])
+
   // --- Einstellen ---------------------------------------------------------------
   if (!run.workout) {
     const total = clockPhases(spec).reduce((s, p) => s + p.durationS, 0)
@@ -204,7 +215,7 @@ export function ClockScreen() {
   // «+10 s»: die laufende Phase verlängern, nie über ihren Anfang hinaus.
   const rewindMs = state?.phase ? Math.min(10_000, Math.max(0, (elapsed - state.phase.startS) * 1000)) : 0
   return (
-    <div data-testid="clock-run" data-phase={state?.done ? 'done' : state?.warn ? 'warn' : state?.phase?.kind} className="fixed inset-0 z-[60] isolate flex flex-col bg-[#0B100E] px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#E9EFEB]">
+    <div data-testid="clock-run" data-phase={state?.done ? 'done' : state?.warn ? 'warn' : state?.phase?.kind} onPointerDown={() => unlockCues()} className="fixed inset-0 z-[60] isolate flex flex-col bg-[#0B100E] px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#E9EFEB]">
       <StageBackdrop image={clockImage(data?.preset)} tint={phaseTint(state)} />
       <div className="flex items-center justify-between gap-2">
         <Link to="/plan" aria-label={t('workout.minimize')} className="grid size-11 place-items-center rounded-full bg-black/25"><X size={20} aria-hidden /></Link>

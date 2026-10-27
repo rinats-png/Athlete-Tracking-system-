@@ -101,4 +101,28 @@ test.describe('Start: Bildschirm', () => {
     await page.getByTestId('player-done').click()
     await expect(page).toHaveURL(/\/plan\/fertig/)
   })
+
+  test('«Training starten» bei einer Laufeinheit öffnet sofort die Vollbild-Uhr mit den Zahlen des Plans', async ({ page, context }) => {
+    await context.grantPermissions(['geolocation'])
+    const today = new Date().toISOString().slice(0, 10)
+    const monday = (() => {
+      const d = new Date()
+      const wd = ((d.getUTCDay() + 6) % 7) + 1
+      return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - (wd - 1))).toISOString().slice(0, 10)
+    })()
+    const p = index.plans.find((x) => x.plan_id === 'PLN_RUN5K_PERF_8W')!
+    const block = materializePlan(p, weeksOf(p.plan_id), index, exercises, { id: 'b-run', startDay: monday, now: new Date().toISOString(), disciplineId: null })
+    const o = occurrences(block, today).find((x) => x.date >= today && x.session.blocks.some((b) => b.type === 'library_conditioning' && /800 m/.test(b.description)))!
+    await openDemo(page)
+    await page.evaluate((b) => {
+      localStorage.removeItem('kydon.workout.active.v1')
+      const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      d.athletes[0].trainingBlocks = [b]
+      localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+    }, block)
+    await page.goto(`/plan/heute?s=${encodeURIComponent(o.session.id)}&d=${o.planned}&auto=1`, { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('run-active')).toBeVisible()
+    await expect(page.getByTestId('run-phase')).toContainText('1')
+    await expect(page.getByTestId('run-time')).toBeVisible()
+  })
 })

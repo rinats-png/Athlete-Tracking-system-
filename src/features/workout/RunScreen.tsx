@@ -164,6 +164,17 @@ export function RunScreen() {
     navigate('/plan/fertig', { state: s })
   }
 
+  // Aus «Training starten» (`go=1`): gleich loslegen, die Uhr füllt den Schirm.
+  // Ton und Sprache gibt das System erst nach dem ersten Tipp frei — jeder
+  // Tipp auf die Bühne holt das nach (`unlockCues`).
+  const autoGo = useRef(params.get('go') === '1')
+  useEffect(() => {
+    if (!autoGo.current || run.workout || run.conflict) return
+    autoGo.current = false
+    start()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [run.workout, run.conflict])
+
   // --- Einstellen ---------------------------------------------------------------
   if (!run.workout || !data) {
     const field = (k: keyof RunIntervalSpec, label: string) => (
@@ -221,7 +232,7 @@ export function RunScreen() {
   const tint = r.phase === 'work' ? 'rgba(20,90,71,.9)' : r.phase === 'done' ? 'rgba(11,16,14,.94)' : r.phase === 'rest' ? 'rgba(11,16,14,.92)' : 'rgba(12,30,24,.9)'
 
   return (
-    <div data-testid="run-active" data-phase={r.phase} className="fixed inset-0 z-[60] isolate flex flex-col overflow-y-auto bg-[#0B100E] px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#E9EFEB]">
+    <div data-testid="run-active" data-phase={r.phase} onPointerDown={() => unlockCues()} className="fixed inset-0 z-[60] isolate flex flex-col overflow-y-auto bg-[#0B100E] px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#E9EFEB]">
       <StageBackdrop image={RUN_IMAGE} tint={tint} />
       <div className="flex items-center justify-between gap-2">
         <Link to="/plan" aria-label={t('workout.minimize')} className="grid size-11 place-items-center rounded-full bg-black/25"><X size={18} aria-hidden /></Link>

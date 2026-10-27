@@ -93,7 +93,11 @@ export function SessionPlayerScreen() {
   const planSubs = index?.plans.find((p) => p.plan_id === block?.libraryPlanId)?.substitutions ?? {}
   const [log, setLog] = useState<{ sets: SetLogEntry[]; swaps: Swap[] }>({ sets: [], swaps: [] })
   const path = session && occurrence ? `/plan/heute?s=${encodeURIComponent(session.id)}&d=${occurrence.planned}` : null
-  const run = useWorkoutSession({ kind: 'plan', title: session ? sessionName(session, t) : '', path })
+  // «Training starten» (Heute, Training) mit `auto=1`: eine reine Lauf- oder
+  // Intervalleinheit geht ohne Umweg auf die Vollbild-Uhr (Lauf/Rundenuhr mit
+  // den Zahlen des Plans); zurück kommt man in den Player zum Abschluss.
+  const direct = params.get('auto') === '1' && session != null && !session.blocks.some((b) => b.type === 'library_exercise' || b.type === 'strength' || b.type === 'exercise') ? startSuggestions(session)[0] ?? null : null
+  const run = useWorkoutSession({ kind: 'plan', title: session ? sessionName(session, t) : '', path, autoStart: direct == null })
   const saved = run.workout?.data as { logger?: SetLoggerState } | null
   const [initial] = useState<SetLoggerState | null>(() => saved?.logger ?? null)
 
@@ -115,6 +119,23 @@ export function SessionPlayerScreen() {
   // Zurück aus Lauf oder Rundenuhr: gemessene Dauer und Anstrengung übernehmen; gespeichert wird hier.
   const location = useLocation()
   const fromWorkout = (location.state as { fromWorkout?: { durationMin: number; rpe: number; distanceM: number | null; rounds?: number | null; reps?: number | null } } | null)?.fromWorkout ?? null
+  useEffect(() => {
+    if (!direct || !session || !occurrence) return
+    const backTo = `/plan/heute?s=${encodeURIComponent(session.id)}&d=${occurrence.planned}`
+    const q = new URLSearchParams({ back: backTo, plan: direct.planText, go: '1' })
+    if (direct.kind === 'run_intervals') {
+      q.set('reps', String(direct.reps))
+      q.set('workM', String(direct.workM))
+      if (direct.restS != null) q.set('restS', String(direct.restS))
+    } else if (direct.kind === 'clock_intervals') {
+      q.set('rounds', String(direct.rounds))
+      q.set('workS', String(direct.workS))
+      q.set('restS', String(direct.restS))
+    }
+    navigate(`${direct.kind === 'clock_intervals' ? '/plan/uhr' : '/plan/lauf'}?${q}`, { replace: true })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [direct?.kind, session?.id])
+
   useEffect(() => {
     if (!fromWorkout) return
     setMinutes(fromWorkout.durationMin)

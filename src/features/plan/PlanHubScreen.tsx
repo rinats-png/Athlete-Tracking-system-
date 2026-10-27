@@ -82,7 +82,7 @@ export function PlanHubScreen() {
           <div className="mb-3 rounded-[20px] bg-[#101A18] p-4 text-[#E9EFEB]" data-testid="hub-start-card">
             <p className="label-tag !text-[#7FE5B5]">{todays ? `${t('planHub.today')}${typeof view?.week === 'number' && block ? ` · ${t('planHub.weekOf', { week: view.week, weeks: block.weeks, phase: t(`plan.phase.${block.phase}`) })}` : ''}` : t('quickStart.freeLabel')}</p>
             <p className="mt-1 font-display text-[28px] leading-none font-bold">{todays ? sessionName(todays, t) : t('quickStart.freeTitle')}</p>
-            <Link to={todays ? '/plan/heute' : '/plan/frei/neu'} data-testid="hub-go" className="mt-3 flex min-h-14 items-center justify-center gap-2 rounded-pill bg-[#7FE5B5] text-[17px] font-semibold text-[#08231A]">
+            <Link to={todays ? '/plan/heute?auto=1' : '/plan/frei/neu'} data-testid="hub-go" className="mt-3 flex min-h-14 items-center justify-center gap-2 rounded-pill bg-[#7FE5B5] text-[17px] font-semibold text-[#08231A]">
               <Play size={18} aria-hidden fill="currentColor" /> {t('quickStart.start')}
             </Link>
             <Link to="/plan/start" data-testid="hub-start-training" className="mt-1 flex min-h-11 items-center justify-center text-[13px] text-[#A9B7B0] underline underline-offset-2">
