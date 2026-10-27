@@ -1,0 +1,9 @@
+# Umgebung, Modelle und Videos bleiben lokal
+.venv/
+modelle/
+eingang/
+ausgabe/
+*.mp4
+*.mov
+*.zip
+*.onnx
