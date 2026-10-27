@@ -5,7 +5,8 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { InfoNote } from '@/components/ui/InfoNote'
 import { sessionImage } from '@/data/visuals'
-import { Play, Timer, X } from 'lucide-react'
+import { Maximize2, Pause as PauseIcon, Play, SkipForward, Timer, X } from 'lucide-react'
+import { HoldButton, LAND_BIG, LAND_HIDE, LockButton, LockLayer, Segments, StageBackdrop } from '@/features/workout/Stage'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { findOpenOccurrence, openOccurrencesOn } from '@/domain/trainingBlock'
 import { syncAssignedCompletions } from '@/lib/assignSync'
@@ -107,6 +108,9 @@ export function SessionPlayerScreen() {
   const [hr, setHr] = useState<HrSummary | null>(null)
   const [feedback, setFeedback] = useState<number | null>(null)
   const [pain, setPain] = useState(false)
+  // Vollbild der Intervalle (Ansatz A): öffnet beim Start, ✕ führt zurück in die Einheit.
+  const [stage, setStage] = useState(false)
+  const [locked, setLocked] = useState(false)
 
   // Zurück aus Lauf oder Rundenuhr: gemessene Dauer und Anstrengung übernehmen; gespeichert wird hier.
   const location = useLocation()
@@ -164,8 +168,23 @@ export function SessionPlayerScreen() {
       unlockCues()
       if (startedAt.current == null) startedAt.current = Date.now()
       endAt.current = Date.now() + remaining * 1000
+      setStage(true)
     }
     setRunning((r) => !r)
+  }
+  /** Nächster Schritt sofort (Rest des laufenden überspringen). */
+  const skipStep = () => {
+    const next = step + 1
+    if (next >= steps.length) {
+      setRunning(false)
+      setRemaining(0)
+      return
+    }
+    if (steps[next].kind === 'work') cueWork()
+    else cueRest()
+    setStep(next)
+    setRemaining(steps[next].seconds)
+    endAt.current = Date.now() + steps[next].seconds * 1000
   }
   const back = `/plan/heute?s=${encodeURIComponent(session.id)}&d=${occurrence.planned}`
   const starts = startSuggestions(session)
@@ -287,7 +306,7 @@ export function SessionPlayerScreen() {
             }}
           />
           <SessionWhy session={session} block={block} />
-          {steps.length > 0 && (
+          {steps.length > 0 && !stage && (
             <div className="mt-4 text-center" data-testid="player-timer">
               <p className="label-tag">{current ? t(current.kind === 'work' ? 'player.work' : 'player.rest', { index: current.index, of: current.of }) : ''}</p>
               <p className="readout text-[56px] leading-none" aria-live="off" data-testid="player-clock">{mmss(remaining)}</p>
@@ -295,8 +314,48 @@ export function SessionPlayerScreen() {
                 <button type="button" onClick={toggle} data-testid="player-toggle" className="min-h-11 rounded-pill bg-accent px-6 text-[13px] font-semibold text-accent-ink">
                   {running ? t('player.pause') : t('player.start')}
                 </button>
+                <button type="button" onClick={() => setStage(true)} data-testid="player-stage-open" className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-line px-4 text-[13px]">
+                  <Maximize2 size={15} aria-hidden />{t('stage.fullscreen')}
+                </button>
               </div>
               <p className="mt-2 text-[12px] text-ink-secondary">{t('player.stepOf', { step: step + 1, of: steps.length })}</p>
+            </div>
+          )}
+          {steps.length > 0 && stage && (
+            <div data-testid="player-stage" data-phase={current?.kind ?? 'done'} className="fixed inset-0 z-[60] isolate flex flex-col bg-[#0B100E] px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#E9EFEB]">
+              <StageBackdrop image={sessionImage(session)} tint={finished ? 'rgba(11,16,14,.94)' : current?.kind === 'work' ? (remaining <= 5 && running ? 'rgba(58,42,14,.93)' : 'rgba(20,90,71,.9)') : 'rgba(11,16,14,.92)'} />
+              <div className="flex items-center justify-between gap-2">
+                <button type="button" onClick={() => setStage(false)} aria-label={t('stage.toCard')} data-testid="player-stage-close" className="grid size-11 place-items-center rounded-full bg-black/25"><X size={20} aria-hidden /></button>
+                <div className="min-w-0 flex-1 px-1">
+                  <p className="label-tag truncate !text-[#C8F3DF]">{sessionName(session, t)}</p>
+                  <p className="text-[12.5px] text-white/70">{t('player.stepOf', { step: step + 1, of: steps.length })}</p>
+                </div>
+                <LockButton onLock={() => setLocked(true)} />
+              </div>
+              {current && <Segments className={`mt-3 ${LAND_HIDE}`} total={current.of} done={current.kind === 'rest' ? current.index : current.index - 1} current={current.kind === 'work' ? current.index - 1 : null} />}
+              <div className="my-auto text-center">
+                <p className="font-display text-[clamp(30px,9vw,44px)] leading-none font-bold text-[#F7D99A]">{finished ? t('player.allDone') : current ? t(current.kind === 'work' ? 'player.work' : 'player.rest', { index: current.index, of: current.of }) : ''}</p>
+                <p className={`font-display text-[clamp(120px,48vw,280px)] leading-[0.9] font-bold tracking-tight tabular-nums ${LAND_BIG}`} aria-live="off" data-testid="player-clock">{mmss(remaining)}</p>
+                {!running && !finished && <p className="mt-2 text-[16px] font-semibold">{t('workout.paused')}</p>}
+                {steps[step + 1] && <p className={`mt-2 text-[15px] text-[#C8F3DF] ${LAND_HIDE}`}>{steps[step + 1].kind === 'rest' ? t('stage.thenRest', { time: mmss(steps[step + 1].seconds) }) : t('stage.thenWork', { time: mmss(steps[step + 1].seconds) })}</p>}
+              </div>
+              <div className={LAND_HIDE}>
+                <div className="flex items-center justify-between px-4">
+                  <span className="size-16" />
+                  <button type="button" onClick={toggle} disabled={finished} aria-label={running ? t('player.pause') : t('player.start')} data-testid="player-toggle" className="grid size-24 place-items-center rounded-full bg-[#E9EFEB] text-[#0B100E] disabled:opacity-40">
+                    {running ? <PauseIcon size={34} aria-hidden /> : <Play size={34} aria-hidden />}
+                  </button>
+                  <button type="button" onClick={skipStep} disabled={finished} aria-label={t('workout.clock.skip')} data-testid="player-skip" className="grid size-16 place-items-center rounded-full bg-white/12 disabled:opacity-40"><SkipForward size={22} aria-hidden /></button>
+                </div>
+                {running ? (
+                  <HoldButton onDone={() => { setRunning(false); setStage(false); setTimeout(() => document.querySelector('[data-testid="player-finish"]')?.scrollIntoView({ block: 'start' }), 50) }} testId="player-stage-finish-hold" className="mt-4 min-h-12 w-full rounded-pill border border-white/25 text-[15px] text-[#C8F3DF]">
+                    {t('stage.holdToFinish')}
+                  </HoldButton>
+                ) : (
+                  <button type="button" onClick={() => { setStage(false); setTimeout(() => document.querySelector('[data-testid="player-finish"]')?.scrollIntoView({ block: 'start' }), 50) }} data-testid="player-stage-finish" className="mt-4 min-h-14 w-full rounded-pill bg-[#7FE5B5] text-[17px] font-semibold text-[#08231A]">{t('workout.finish')}</button>
+                )}
+              </div>
+              {locked && <LockLayer onUnlock={() => setLocked(false)} />}
             </div>
           )}
         </div>

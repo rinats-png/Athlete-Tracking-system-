@@ -61,6 +61,8 @@ test.describe('Live-Puls: Bildschirm', () => {
     await expect(page.getByTestId('live-hr')).toBeVisible()
     // Handeingabe zählt erst, wenn die Uhr läuft.
     await page.getByTestId('player-toggle').click()
+    // Zurück aus dem Vollbild in die Einheit; die Uhr läuft weiter.
+    await page.getByTestId('player-stage-close').click()
     for (const v of ['160', '175', '172']) {
       await page.getByTestId('hr-manual').fill(v)
       await page.getByTestId('hr-manual-add').click()

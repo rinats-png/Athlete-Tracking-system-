@@ -201,8 +201,11 @@ test.describe('Block: Bildschirme', () => {
     await expect(page.getByTestId('session-player')).toBeVisible()
     await expect(page.getByTestId('player-clock')).toHaveText('4:00')
     await page.getByTestId('player-toggle').click()
+    // Start öffnet die Intervalle im Vollbild (Ansatz A).
+    await expect(page.getByTestId('player-stage')).toBeVisible()
     await expect.poll(async () => (await page.getByTestId('player-clock').innerText())).not.toBe('4:00')
     await page.getByTestId('player-toggle').click()
+    await page.getByTestId('player-stage-close').click()
     await page.getByTestId('player-rpe-8').click()
     await page.getByTestId('player-done').click()
     // Erst die Zusammenfassung, «Fertig» führt zum Block.
