@@ -3989,7 +3989,29 @@
       "distanceM": "m"
     },
     "tick": "Set {{n}} klart",
-    "add": "Lägg till set"
+    "add": "Lägg till set",
+    "kind": {
+      "work": "Arbetsset",
+      "warmup": "Uppvärmning",
+      "drop": "Dropset"
+    },
+    "kindShort": {
+      "warmup": "U",
+      "drop": "D"
+    },
+    "kindLabel": "Settyp",
+    "menu": "Set {{n}}: alternativ",
+    "copy": "Kopiera",
+    "delete": "Ta bort",
+    "deleted": "Set {{n}} borttaget.",
+    "undo": "Ångra",
+    "plates": {
+      "perSide": "Per sida: {{plates}}",
+      "belowBar": "Lättare än stången",
+      "barOnly": "Bara stången",
+      "rest": "{{rest}} kg utan passande vikt",
+      "bar": "Stång {{kg}} kg"
+    }
   },
   "fit": {
     "match": "Passar {{sport}}",
@@ -4447,6 +4469,9 @@
       "added_one": "{{count}} pass hämtat.",
       "added_other": "{{count}} pass hämtade.",
       "addedNone": "Inget nytt: alla pass fanns redan."
+    },
+    "editor": {
+      "kind": "Set {{n}}: {{kind}} – byt settyp"
     }
   }
 }

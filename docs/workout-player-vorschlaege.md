@@ -1,6 +1,11 @@
 # Workout-Player in KYDON: Ist-Stand, Mobbin-Vorbilder, Technik und Vorschläge
 
-Stand 13.10.2026. Bestandsaufnahme und Vorschläge, noch nichts davon gebaut. Vor dem Bau die Punkte unter «Vor dem Bau zu klären» entscheiden (CLAUDE.md §21).
+Stand 13.10.2026. Bestandsaufnahme und Vorschläge, noch nichts davon gebaut.
+
+*Nachtrag 27.10.2026:* Im Satz-Log gebaut: Menü an der Satznummer mit Satzart
+(Arbeitssatz, Aufwärmen, Drop), Satz kopieren, Satz löschen mit «Rückgängig»;
+Scheiben je Seite für Langhantelübungen im Fokus, Stange 20/15/10 kg (Vorbild
+openGym/GymCoach, `docs/fremdquellen.md`). Vor dem Bau die Punkte unter «Vor dem Bau zu klären» entscheiden (CLAUDE.md §21).
 
 **Kurz:** Einen Player gibt es, mit Satz-Log, Pausenuhr, Intervalluhr, Brustgurt-Puls und Feedback. Er liegt aber zwei Ebenen tief im Bereich «Plan», heisst nirgends «Workout» und verhält sich während des Trainings schwach:
 - Er hält den Bildschirm nicht wach.

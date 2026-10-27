@@ -3989,7 +3989,29 @@
       "distanceM": "m"
     },
     "tick": "Set {{n}} gedaan",
-    "add": "Set toevoegen"
+    "add": "Set toevoegen",
+    "kind": {
+      "work": "Werkset",
+      "warmup": "Opwarming",
+      "drop": "Dropset"
+    },
+    "kindShort": {
+      "warmup": "O",
+      "drop": "D"
+    },
+    "kindLabel": "Settype",
+    "menu": "Set {{n}}: opties",
+    "copy": "Kopiëren",
+    "delete": "Verwijderen",
+    "deleted": "Set {{n}} verwijderd.",
+    "undo": "Ongedaan maken",
+    "plates": {
+      "perSide": "Per kant: {{plates}}",
+      "belowBar": "Lichter dan de stang",
+      "barOnly": "Alleen de stang",
+      "rest": "{{rest}} kg zonder passende schijf",
+      "bar": "Stang {{kg}} kg"
+    }
   },
   "fit": {
     "match": "Past bij {{sport}}",
@@ -4447,6 +4469,9 @@
       "added_one": "{{count}} training overgenomen.",
       "added_other": "{{count}} trainingen overgenomen.",
       "addedNone": "Niets nieuws: alle trainingen waren er al."
+    },
+    "editor": {
+      "kind": "Set {{n}}: {{kind}} – settype wijzigen"
     }
   }
 }

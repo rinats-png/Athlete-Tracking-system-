@@ -36,7 +36,7 @@ export function workoutFromSets(
       sets: list
         .sort((a, b) => a.set - b.set)
         .slice(0, 20)
-        .map((s) => ({ id: ctx.newId(), weightKg: s.weightKg ?? 0, reps: s.reps as number, rir: s.rir != null && s.rir <= 5 ? s.rir : null })),
+        .map((s) => ({ id: ctx.newId(), weightKg: s.weightKg ?? 0, reps: s.reps as number, rir: s.rir != null && s.rir <= 5 ? s.rir : null, ...(s.kind ? { kind: s.kind } : {}) })),
     }
   })
   return { id: ctx.id, day: ctx.day, title: ctx.title.slice(0, 60), exercises, durationMin: null, rpe: null, diarySessionId: ctx.diarySessionId, note: '', createdAt: ctx.now, updatedAt: ctx.now }
@@ -58,5 +58,5 @@ export function lastSetsFor(exerciseId: string, blocks: StoredTrainingBlock[]): 
   return best
 }
 
-/** Volumen eines Satz-Logs: Summe Gewicht × Wiederholungen (nur Sätze mit beidem). */
-export const setVolumeKg = (sets: SetLogEntry[]): number => Math.round(sets.reduce((sum, s) => sum + (s.weightKg != null && s.reps != null ? s.weightKg * s.reps : 0), 0))
+/** Volumen eines Satz-Logs: Summe Gewicht × Wiederholungen (nur Arbeitssätze mit beidem; Aufwärmen zählt nicht). */
+export const setVolumeKg = (sets: SetLogEntry[]): number => Math.round(sets.reduce((sum, s) => sum + (s.kind !== 'warmup' && s.weightKg != null && s.reps != null ? s.weightKg * s.reps : 0), 0))

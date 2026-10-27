@@ -3989,7 +3989,29 @@
       "distanceM": "m"
     },
     "tick": "Satz {{n}} erledigt",
-    "add": "Satz hinzufügen"
+    "add": "Satz hinzufügen",
+    "kind": {
+      "work": "Arbeitssatz",
+      "warmup": "Aufwärmen",
+      "drop": "Drop-Satz"
+    },
+    "kindShort": {
+      "warmup": "A",
+      "drop": "D"
+    },
+    "kindLabel": "Satzart",
+    "menu": "Satz {{n}}: Optionen",
+    "copy": "Kopieren",
+    "delete": "Löschen",
+    "deleted": "Satz {{n}} gelöscht.",
+    "undo": "Rückgängig",
+    "plates": {
+      "perSide": "Je Seite: {{plates}}",
+      "belowBar": "Leichter als die Stange",
+      "barOnly": "Nur die Stange",
+      "rest": "{{rest}} kg ohne passende Scheibe",
+      "bar": "Stange {{kg}} kg"
+    }
   },
   "fit": {
     "match": "Passt zu {{sport}}",
@@ -4447,6 +4469,9 @@
       "added_one": "{{count}} Einheit übernommen.",
       "added_other": "{{count}} Einheiten übernommen.",
       "addedNone": "Nichts Neues: alle Einheiten waren schon da."
+    },
+    "editor": {
+      "kind": "Satz {{n}}: {{kind}} – Satzart wechseln"
     }
   }
 }

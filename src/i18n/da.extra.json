@@ -3989,7 +3989,29 @@
       "distanceM": "m"
     },
     "tick": "Sæt {{n}} færdigt",
-    "add": "Tilføj sæt"
+    "add": "Tilføj sæt",
+    "kind": {
+      "work": "Arbejdssæt",
+      "warmup": "Opvarmning",
+      "drop": "Dropsæt"
+    },
+    "kindShort": {
+      "warmup": "O",
+      "drop": "D"
+    },
+    "kindLabel": "Sættype",
+    "menu": "Sæt {{n}}: valg",
+    "copy": "Kopiér",
+    "delete": "Slet",
+    "deleted": "Sæt {{n}} slettet.",
+    "undo": "Fortryd",
+    "plates": {
+      "perSide": "Pr. side: {{plates}}",
+      "belowBar": "Lettere end stangen",
+      "barOnly": "Kun stangen",
+      "rest": "{{rest}} kg uden passende skive",
+      "bar": "Stang {{kg}} kg"
+    }
   },
   "fit": {
     "match": "Passer til {{sport}}",
@@ -4447,6 +4469,9 @@
       "added_one": "{{count}} træning hentet.",
       "added_other": "{{count}} træninger hentet.",
       "addedNone": "Intet nyt: alle træninger var der allerede."
+    },
+    "editor": {
+      "kind": "Sæt {{n}}: {{kind}} – skift sættype"
     }
   }
 }

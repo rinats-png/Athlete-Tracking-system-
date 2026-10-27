@@ -136,7 +136,16 @@ export function WorkoutEditor({
                 const est = e1rm(set)
                 return (
                   <li key={set.id} className="grid gap-2 px-3 py-2 sm:grid-cols-[2rem_6.5rem_7.5rem_1fr_auto] sm:items-end">
-                    <span className="readout pt-1 text-[12px] text-ink-muted">{i + 1}</span>
+                    {/* Satzart: Antippen wechselt Arbeitssatz → Aufwärmen → Drop. Aufwärmen zählt nicht ins Volumen und nicht in den e1RM. */}
+                    <button
+                      type="button"
+                      onClick={() => patchSet(ex.id, set.id, { kind: set.kind == null ? 'warmup' : set.kind === 'warmup' ? 'drop' : undefined })}
+                      aria-label={t('training.editor.kind', { n: i + 1, kind: t(`setlog.kind.${set.kind ?? 'work'}`) })}
+                      data-testid={`workout-kind-${i}`}
+                      className="readout min-h-11 min-w-9 self-start rounded-md border border-line px-1 pt-1 text-[12px] text-ink-muted"
+                    >
+                      {set.kind ? t(`setlog.kindShort.${set.kind}`) : i + 1}
+                    </button>
                     <label className="text-[12px]">
                       <span className="label-tag">kg</span>
                       <input

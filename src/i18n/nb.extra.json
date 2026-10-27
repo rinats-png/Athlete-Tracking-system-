@@ -3989,7 +3989,29 @@
       "distanceM": "m"
     },
     "tick": "Sett {{n}} ferdig",
-    "add": "Legg til sett"
+    "add": "Legg til sett",
+    "kind": {
+      "work": "Arbeidssett",
+      "warmup": "Oppvarming",
+      "drop": "Dropsett"
+    },
+    "kindShort": {
+      "warmup": "O",
+      "drop": "D"
+    },
+    "kindLabel": "Setttype",
+    "menu": "Sett {{n}}: valg",
+    "copy": "Kopier",
+    "delete": "Slett",
+    "deleted": "Sett {{n}} slettet.",
+    "undo": "Angre",
+    "plates": {
+      "perSide": "Per side: {{plates}}",
+      "belowBar": "Lettere enn stanga",
+      "barOnly": "Bare stanga",
+      "rest": "{{rest}} kg uten passende skive",
+      "bar": "Stang {{kg}} kg"
+    }
   },
   "fit": {
     "match": "Passer for {{sport}}",
@@ -4447,6 +4469,9 @@
       "added_one": "{{count}} økt hentet.",
       "added_other": "{{count}} økter hentet.",
       "addedNone": "Ingenting nytt: alle øktene var der allerede."
+    },
+    "editor": {
+      "kind": "Sett {{n}}: {{kind}} – bytt setttype"
     }
   }
 }

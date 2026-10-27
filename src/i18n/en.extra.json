@@ -3989,7 +3989,29 @@
       "distanceM": "m"
     },
     "tick": "Set {{n}} done",
-    "add": "Add set"
+    "add": "Add set",
+    "kind": {
+      "work": "Working set",
+      "warmup": "Warm-up",
+      "drop": "Drop set"
+    },
+    "kindShort": {
+      "warmup": "W",
+      "drop": "D"
+    },
+    "kindLabel": "Set type",
+    "menu": "Set {{n}}: options",
+    "copy": "Copy",
+    "delete": "Delete",
+    "deleted": "Set {{n}} deleted.",
+    "undo": "Undo",
+    "plates": {
+      "perSide": "Per side: {{plates}}",
+      "belowBar": "Lighter than the bar",
+      "barOnly": "Bar only",
+      "rest": "{{rest}} kg without a matching plate",
+      "bar": "Bar {{kg}} kg"
+    }
   },
   "fit": {
     "match": "Fits {{sport}}",
@@ -4447,6 +4469,9 @@
       "added_one": "{{count}} session imported.",
       "added_other": "{{count}} sessions imported.",
       "addedNone": "Nothing new: all sessions were already there."
+    },
+    "editor": {
+      "kind": "Set {{n}}: {{kind}} – change set type"
     }
   }
 }

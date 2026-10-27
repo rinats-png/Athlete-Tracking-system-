@@ -3989,7 +3989,29 @@
       "distanceM": "m"
     },
     "tick": "Série {{n}} faite",
-    "add": "Ajouter une série"
+    "add": "Ajouter une série",
+    "kind": {
+      "work": "Série de travail",
+      "warmup": "Échauffement",
+      "drop": "Série dégressive"
+    },
+    "kindShort": {
+      "warmup": "É",
+      "drop": "D"
+    },
+    "kindLabel": "Type de série",
+    "menu": "Série {{n}} : options",
+    "copy": "Copier",
+    "delete": "Supprimer",
+    "deleted": "Série {{n}} supprimée.",
+    "undo": "Annuler",
+    "plates": {
+      "perSide": "Par côté : {{plates}}",
+      "belowBar": "Plus léger que la barre",
+      "barOnly": "Barre seule",
+      "rest": "{{rest}} kg sans disque adapté",
+      "bar": "Barre {{kg}} kg"
+    }
   },
   "fit": {
     "match": "Adapté à : {{sport}}",
@@ -4447,6 +4469,9 @@
       "added_one": "{{count}} séance importée.",
       "added_other": "{{count}} séances importées.",
       "addedNone": "Rien de nouveau : toutes les séances étaient déjà là."
+    },
+    "editor": {
+      "kind": "Série {{n}} : {{kind}} – changer le type"
     }
   }
 }

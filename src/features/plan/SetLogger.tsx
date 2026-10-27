@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Camera, Check, Minus, Plus, Repeat2, X } from 'lucide-react'
+import { Camera, Check, Copy, Minus, Plus, Repeat2, Trash2, X } from 'lucide-react'
 import { firstNumber, setFieldsFor, substituteOptions, type SetField } from '@/domain/library'
 import { lastSetsFor, type SetLogEntry } from '@/domain/setLog'
 import type { LibraryExercise } from '@/domain/libraryTypes'
@@ -12,6 +12,9 @@ import { libraryExerciseImage } from '@/data/visuals'
 import { patternForExercise } from '@/domain/repCounter'
 import { RestRing } from '@/features/workout/RestRing'
 import { cueCount, cueDone } from '@/lib/workoutCues'
+import { BAR_WEIGHTS_KG, plateLine, plateLoad } from '@/domain/plates'
+import { formatNumber } from '@/lib/format'
+import { useLocale } from '@/features/shared/useLocale'
 
 // Die Kameraerkennung (MediaPipe) wird erst geladen, wenn jemand sie öffnet.
 const CameraCounter = lazy(() => import('@/features/workout/CameraCounter'))
@@ -34,6 +37,13 @@ const CameraCounter = lazy(() => import('@/features/workout/CameraCounter'))
  * über den ganzen Bildschirm, mit ±15 s und Ton bei 3-2-1 und am Ende.
  * Übungen mit zählbarem Bewegungsmuster bieten «Kamera zählt» an.
  *
+ * WERKZEUGE JE SATZ (Vorbild openGym, eigene Umsetzung): Die Satznummer
+ * öffnet ein kleines Menü — Satzart (Arbeitssatz, Aufwärmen, Drop), Satz
+ * kopieren, Satz löschen mit «Rückgängig». Aufwärmsätze zählen im
+ * Trainingslog nicht ins Volumen und nicht in den e1RM (`domain/training.ts`).
+ * Bei Langhantelübungen zeigt der Fokus die Scheiben je Seite
+ * (`domain/plates.ts`); die Stange (20, 15, 10 kg) merkt sich das Gerät.
+ *
  * Fortsetzen: der Zustand (Zeilen, Tausch, Pausenende) geht über `onChange`
  * an den Player, der ihn als laufende Einheit sichert, und kommt über
  * `initial` zurück.
@@ -51,6 +61,19 @@ export interface Swap {
 export interface Row {
   done: boolean
   values: Partial<Record<SetField, number | null>>
+  /** Satzart; fehlt = Arbeitssatz. */
+  kind?: 'warmup' | 'drop'
+}
+
+/** Stange für die Scheibenrechnung: eine Gerätevorliebe, kein Datum über den Athleten. */
+const BAR_KEY = 'kydon.barKg'
+const readBar = (): number => {
+  try {
+    const v = Number(localStorage.getItem(BAR_KEY))
+    return (BAR_WEIGHTS_KG as readonly number[]).includes(v) ? v : 20
+  } catch {
+    return 20
+  }
 }
 
 export interface SetLoggerState {
@@ -127,6 +150,10 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
   const [restTotal, setRestTotal] = useState(initial?.restTotal ?? 0)
   const [now, setNow] = useState(() => Date.now())
   const [camera, setCamera] = useState(autoCamera)
+  const [menu, setMenu] = useState<{ i: number; n: number } | null>(null)
+  const [undo, setUndo] = useState<{ i: number; n: number; row: Row } | null>(null)
+  const [barKg, setBarKg] = useState(readBar)
+  const locale = useLocale()
   const restored = useRef(initial != null && Object.keys(initial.rows).length > 0)
 
   const byId = useMemo(() => new Map((exercises ?? []).map((e) => [e.id, e])), [exercises])
@@ -174,7 +201,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
       const c = current(i, p)
       ;(rows[i] ?? []).forEach((r, n) => {
         if (!r.done) return
-        sets.push({ part: i, exerciseId: c.id, name: c.name.slice(0, 120) || '—', set: n + 1, reps: r.values.reps ?? null, weightKg: r.values.weightKg ?? null, rir: r.values.rir ?? null, rpe: r.values.rpe ?? null, durationS: r.values.durationS ?? null, distanceM: r.values.distanceM ?? null })
+        sets.push({ part: i, exerciseId: c.id, name: c.name.slice(0, 120) || '—', set: n + 1, reps: r.values.reps ?? null, weightKg: r.values.weightKg ?? null, rir: r.values.rir ?? null, rpe: r.values.rpe ?? null, durationS: r.values.durationS ?? null, distanceM: r.values.distanceM ?? null, ...(r.kind ? { kind: r.kind } : {}) })
       })
     }
     onChange({ sets, swaps, logger: { rows, swaps, restEnd, restTotal } })
@@ -202,6 +229,13 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
     return () => clearInterval(id)
   }, [restEnd])
 
+  // «Rückgängig» steht sechs Sekunden, dann ist der Satz endgültig weg.
+  useEffect(() => {
+    if (!undo) return
+    const id = setTimeout(() => setUndo(null), 6000)
+    return () => clearTimeout(id)
+  }, [undo])
+
   if (parts.length === 0) return null
 
   const setValue = (i: number, n: number, f: SetField, v: string) =>
@@ -227,6 +261,39 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
     const last = list[list.length - 1]
     return { ...r, [i]: [...list, { done: false, values: { ...(last?.values ?? {}) } }] }
   })
+  const setKind = (i: number, n: number, kind: Row['kind']) =>
+    setRows((r) => ({ ...r, [i]: r[i].map((row, k) => (k === n ? { ...row, kind } : row)) }))
+  /** Satz kopieren: dieselben Zahlen, offen, direkt darunter. */
+  const copySet = (i: number, n: number) =>
+    setRows((r) => {
+      const list = r[i] ?? []
+      if (list.length >= 20) return r
+      return { ...r, [i]: [...list.slice(0, n + 1), { done: false, values: { ...list[n].values }, kind: list[n].kind }, ...list.slice(n + 1)] }
+    })
+  const deleteSet = (i: number, n: number) => {
+    const row = rows[i]?.[n]
+    if (!row) return
+    setRows((r) => ({ ...r, [i]: r[i].filter((_, k) => k !== n) }))
+    setUndo({ i, n, row })
+    setMenu(null)
+  }
+  const restoreSet = () => {
+    if (!undo) return
+    setRows((r) => {
+      const list = r[undo.i] ?? []
+      return { ...r, [undo.i]: [...list.slice(0, undo.n), undo.row, ...list.slice(undo.n)] }
+    })
+    setUndo(null)
+  }
+  const cycleBar = () => {
+    const next = BAR_WEIGHTS_KG[(BAR_WEIGHTS_KG.indexOf(barKg as (typeof BAR_WEIGHTS_KG)[number]) + 1) % BAR_WEIGHTS_KG.length]
+    setBarKg(next)
+    try {
+      localStorage.setItem(BAR_KEY, String(next))
+    } catch {
+      /* ohne Speicher gilt die Wahl bis zum Neuladen */
+    }
+  }
   const pick = (i: number, p: Part, e: LibraryExercise) => {
     if (p.type !== 'library_exercise') return
     setSwaps((s) => [...s.filter((x) => x.part !== i), ...(e.id === p.exerciseId ? [] : [{ part: i, from: p.exerciseId, fromName: p.name, to: e.id, toName: e.name, keep: false }])])
@@ -262,6 +329,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
         summary: [values.weightKg != null ? `${values.weightKg} kg` : null, values.reps != null ? `× ${values.reps}` : null].filter(Boolean).join(' '),
         last: lastSet ? t('workout.focus.last', { value: [lastSet.weightKg != null ? `${lastSet.weightKg} kg` : '', lastSet.reps != null ? `× ${lastSet.reps}` : '', lastSet.durationS != null ? `${lastSet.durationS} s` : ''].filter(Boolean).join(' ') }) : null,
         countable: fieldsOf(i, p).includes('reps') ? patternForExercise(ex?.patterns) : null,
+        barbell: fieldsOf(i, p).includes('weightKg') && (ex?.equipment ?? []).includes('eq_barbell'),
+        kind: list[n].kind,
         swappable: p.type === 'library_exercise' && exercises != null,
       }
     }
@@ -292,7 +361,10 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
             </div>
           </div>
           <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
-            <span className="label-tag !text-accent-text" data-testid="setlog-focus-set">{t('workout.focus.set', { n: focus.n + 1, of: focus.of })}</span>
+            <span className="label-tag !text-accent-text" data-testid="setlog-focus-set">
+              {t('workout.focus.set', { n: focus.n + 1, of: focus.of })}
+              {focus.kind && ` · ${t(`setlog.kind.${focus.kind}`)}`}
+            </span>
             {focus.target && <span className="label-tag">{t('workout.focus.target', { target: focus.target })}</span>}
           </div>
           <div className={cn('mt-3 grid gap-3', focus.fields.length > 1 ? 'grid-cols-2' : 'grid-cols-1')}>
@@ -311,6 +383,21 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
               )
             })}
           </div>
+          {focus.barbell && (() => {
+            const kg = rows[focus.i]?.[focus.n]?.values.weightKg ?? null
+            if (kg == null || kg <= 0) return null
+            const load = plateLoad(kg, barKg)
+            const fmt = (v: number) => formatNumber(v, locale, v % 1 === 0 ? 0 : 2)
+            return (
+              <p className="mt-2.5 flex flex-wrap items-center gap-x-2 text-[13px]" data-testid="setlog-plates">
+                <span className="text-ink-secondary">{load.perSide.length > 0 ? t('setlog.plates.perSide', { plates: plateLine(load, fmt) }) : kg < barKg ? t('setlog.plates.belowBar') : t('setlog.plates.barOnly')}</span>
+                {load.remainderKg > 0 && <span className="text-warning">{t('setlog.plates.rest', { rest: fmt(load.remainderKg) })}</span>}
+                <button type="button" onClick={cycleBar} data-testid="setlog-bar" className="min-h-11 text-[12px] text-accent-text underline underline-offset-2">
+                  {t('setlog.plates.bar', { kg: barKg })}
+                </button>
+              </p>
+            )
+          })()}
           {focus.last && <p className="mt-2.5 text-[13px] text-ink-secondary">{focus.last}</p>}
           <div className="mt-3 flex flex-wrap gap-2">
             {focus.countable && (
@@ -406,9 +493,20 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
                   </tr>
                 </thead>
                 <tbody>
-                  {(rows[i] ?? []).map((r, n) => (
+                  {(rows[i] ?? []).flatMap((r, n) => [
                     <tr key={n} className={cn(r.done && 'text-accent-text')}>
-                      <td className="py-1 font-semibold">{n + 1}</td>
+                      <td className="py-1 font-semibold">
+                        <button
+                          type="button"
+                          onClick={() => setMenu(menu?.i === i && menu.n === n ? null : { i, n })}
+                          aria-expanded={menu?.i === i && menu.n === n}
+                          aria-label={t('setlog.menu', { n: n + 1 })}
+                          data-testid={`setlog-menu-${i}-${n}`}
+                          className={cn('grid min-h-11 min-w-9 place-items-center rounded-md', r.kind && 'text-[12px] text-ink-secondary')}
+                        >
+                          {r.kind ? t(`setlog.kindShort.${r.kind}`) : n + 1}
+                        </button>
+                      </td>
                       {fields.map((f) => (
                         <td key={f} className="py-1 pr-1.5">
                           <input type="number" inputMode="decimal" min={LIMITS[f].min} max={LIMITS[f].max} step={LIMITS[f].step} value={r.values[f] ?? ''} onChange={(e) => setValue(i, n, f, e.target.value)} aria-label={`${t('setlog.set')} ${n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-${i}-${n}-${f}`} className="min-h-11 w-full min-w-0 rounded-md border border-line bg-surface px-2 text-[16px]" />
@@ -419,11 +517,34 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
                           {r.done ? <Check size={18} aria-hidden /> : <X size={14} aria-hidden className="opacity-30" />}
                         </button>
                       </td>
-                    </tr>
-                  ))}
+                    </tr>,
+                    menu?.i === i && menu.n === n ? (
+                      <tr key={`${n}-menu`}>
+                        <td colSpan={fields.length + 2} className="pb-2">
+                          <div className="flex flex-wrap gap-1.5 rounded-md bg-surface-raised p-2" data-testid={`setlog-menu-open-${i}-${n}`}>
+                            <div role="group" aria-label={t('setlog.kindLabel')} className="flex flex-wrap gap-1.5">
+                              {([undefined, 'warmup', 'drop'] as const).map((k) => (
+                                <button key={k ?? 'work'} type="button" aria-pressed={r.kind === k} onClick={() => setKind(i, n, k)} data-testid={`setlog-kind-${i}-${n}-${k ?? 'work'}`} className={cn('min-h-11 rounded-pill border px-3 text-[12px]', r.kind === k ? 'border-accent bg-accent-quiet font-semibold text-accent-text' : 'border-line')}>
+                                  {t(`setlog.kind.${k ?? 'work'}`)}
+                                </button>
+                              ))}
+                            </div>
+                            <button type="button" onClick={() => { copySet(i, n); setMenu(null) }} disabled={(rows[i] ?? []).length >= 20} data-testid={`setlog-copy-${i}-${n}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-line px-3 text-[12px] disabled:opacity-45"><Copy size={13} aria-hidden />{t('setlog.copy')}</button>
+                            <button type="button" onClick={() => deleteSet(i, n)} data-testid={`setlog-delete-${i}-${n}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-line px-3 text-[12px]"><Trash2 size={13} aria-hidden />{t('setlog.delete')}</button>
+                          </div>
+                        </td>
+                      </tr>
+                    ) : null,
+                  ])}
                 </tbody>
               </table>
               <button type="button" onClick={() => addSet(i)} data-testid={`setlog-add-${i}`} className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-[13px] text-accent-text"><Plus size={14} aria-hidden />{t('setlog.add')}</button>
+              {undo?.i === i && (
+                <p className="mt-1 flex items-center gap-3 text-[13px]" role="status" data-testid={`setlog-undo-${i}`}>
+                  {t('setlog.deleted', { n: undo.n + 1 })}
+                  <button type="button" onClick={restoreSet} className="min-h-11 font-semibold text-accent-text underline underline-offset-2">{t('setlog.undo')}</button>
+                </p>
+              )}
             </li>
           )
         })}
