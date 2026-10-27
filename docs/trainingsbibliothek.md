@@ -125,6 +125,23 @@ Speichern (`logFreeSession`) legt eine Einheit im Tagebuch an (Last, Notiz
 `frei:<Name>`) und ein Workout im Trainingslog (Sätze mit Wiederholungen).
 Kein Block wird verändert.
 
+## Start aus der geplanten Einheit (27. Oktober 2026)
+
+Der Player zeigt oben «Training starten». Aus der Beschreibung einer
+Bibliotheks-Einheit liest `domain/sessionStart.ts`, womit gestartet wird:
+
+- «6 × 800 m, Pause 400 m Trab» → Lauf-Tracker mit Intervallen nach Strecke,
+  Wiederholungen und Strecke vorgegeben. Eine Pause nach Strecke hat keine
+  Zeit; sie bleibt einstellbar, der Plantext steht daneben.
+- «6 × 30 s zügig / 90 s locker», «3 × 6 min, Pause 2 min» → Rundenuhr mit
+  Intervallen.
+- Dauerläufe → freier Lauf. Rundenuhr und Lauf stehen immer zur Wahl.
+
+Nach dem Beenden geht es zurück in den Player; Dauer, Anstrengung und
+Strecke sind übernommen, eingetragen wird dort — einmal. Lauf und Uhr legen
+dann keinen eigenen Tagebucheintrag an (sonst zählte die Last doppelt).
+Prüffall: `tests/sessionStart.spec.ts`.
+
 ## Suche (25. Oktober 2026)
 
 Anlass: Das Norwegian 4×4 stand als Einheit im 10-km-Plan, war aber nur

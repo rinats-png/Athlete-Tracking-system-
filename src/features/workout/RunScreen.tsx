@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Flag, Pause, Play, X } from 'lucide-react'
 import { advanceRun, formatPace, lapRun, normalizeIntervals, paceSPerKm, RUN_LIMITS, startRun, tickRun, type RunIntervalSpec, type RunState } from '@/domain/runTrack'
 import { measuredMinutes, workoutElapsedS } from '@/domain/activeWorkout'
+import { safeBack } from '@/domain/sessionStart'
 import { formatClock } from '@/domain/workoutClock'
 import type { HrSummary } from '@/domain/liveHr'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -35,6 +36,8 @@ const PATH = '/plan/lauf'
 interface RunData {
   intervals: RunIntervalSpec | null
   run: RunState
+  /** Rückweg in den Player, wenn aus einer geplanten Einheit gestartet. Steht in der laufenden Einheit, damit er ein Neuladen übersteht. */
+  back?: string | null
 }
 
 export function RunScreen() {
@@ -42,8 +45,17 @@ export function RunScreen() {
   const locale = useLocale()
   const navigate = useNavigate()
   const { data: app, logFreeSession, importActivities } = useAppData()
-  const [mode, setMode] = useState<'free' | 'intervals'>('free')
-  const [spec, setSpec] = useState<RunIntervalSpec>({ reps: 6, workM: 400, restS: 90 })
+  // Aus dem Player gestartet: Vorgaben der geplanten Einheit, Rückweg, Plantext.
+  const [params] = useSearchParams()
+  const back = safeBack((readActiveWorkout()?.data as RunData | undefined)?.back ?? params.get('back'))
+  const planText = params.get('plan')?.slice(0, 200) ?? null
+  const preReps = Number(params.get('reps'))
+  const [mode, setMode] = useState<'free' | 'intervals'>(preReps > 0 ? 'intervals' : 'free')
+  const [spec, setSpec] = useState<RunIntervalSpec>(() => ({
+    reps: preReps > 0 ? preReps : 6,
+    workM: Number(params.get('workM')) > 0 ? Number(params.get('workM')) : 400,
+    restS: Number(params.get('restS')) > 0 ? Number(params.get('restS')) : 90,
+  }))
   const title = mode === 'intervals' ? t('workout.run.intervalsTitle', { reps: spec.reps, m: spec.workM }) : t('workout.run.freeTitle')
   const run = useWorkoutSession({ kind: 'run', title, path: PATH, autoStart: false })
   const data = (run.workout?.data as RunData | null) ?? null
@@ -116,7 +128,7 @@ export function RunScreen() {
   const start = () => {
     unlockCues()
     const intervals = mode === 'intervals' ? normalizeIntervals(spec) : null
-    run.start({ intervals, run: startRun(intervals) } satisfies RunData)
+    run.start({ intervals, run: startRun(intervals), back } satisfies RunData)
   }
   const resume = () => {
     // Nach der Pause neu ansetzen: die Strecke, die ohne Uhr zurückgelegt wurde, zählt nicht.
@@ -130,11 +142,16 @@ export function RunScreen() {
     const moving = Math.round(workoutElapsedS(run.workout, now))
     const day = new Date().toISOString().slice(0, 10)
     const startedAt = new Date(run.workout.startedAt).toISOString()
-    logFreeSession({ day, title: run.workout.title, durationMin, rpe, kind: 'endurance' })
+    // Aus dem Player: die Einheit trägt dort die Last — hier kein zweiter Tagebucheintrag.
+    if (!back) logFreeSession({ day, title: run.workout.title, durationMin, rpe, kind: 'endurance' })
     if (data.run.distanceM >= 10) {
       importActivities([{ id: `kydon-run-${run.workout.startedAt}`, source: 'other', startedAt, day, hour: new Date(run.workout.startedAt).getHours(), sport: 'run', name: run.workout.title, distanceM: Math.round(data.run.distanceM), movingS: moving, elapsedS: Math.round((now - run.workout.startedAt) / 1000), avgHr: hr?.avg ?? null, maxHr: hr?.max ?? null, elevM: null, gear: null, calories: null, cadence: null }])
     }
     run.clear()
+    if (back) {
+      navigate(back, { state: { fromWorkout: { durationMin, rpe, distanceM: data.run.distanceM >= 10 ? Math.round(data.run.distanceM) : null } } })
+      return
+    }
     const s: SummaryState = { title: run.workout.title, kind: 'run', durationMin, rpe, hr: hr ? { avg: hr.avg, max: hr.max } : null, summary: null, distanceM: data.run.distanceM >= 10 ? data.run.distanceM : null, rounds: null, splits: data.run.splits, back: '/plan' }
     navigate('/plan/fertig', { state: s })
   }
@@ -149,9 +166,10 @@ export function RunScreen() {
     )
     return (
       <div data-testid="run-setup">
-        <Link to="/plan" className="mb-2 inline-flex min-h-11 items-center gap-1 text-[13px] text-accent-text"><X size={16} aria-hidden />{t('workout.close')}</Link>
+        <Link to={back ?? '/plan'} className="mb-2 inline-flex min-h-11 items-center gap-1 text-[13px] text-accent-text"><X size={16} aria-hidden />{t('workout.close')}</Link>
         <h1 className="font-display text-[34px] leading-none font-bold">{t('workout.run.title')}</h1>
         <p className="mt-1 text-[14px] text-ink-secondary">{t('workout.run.intro')}</p>
+        {planText && <p className="mt-3 rounded-xl border border-accent px-3 py-2 text-[13px]" data-testid="run-plan">{t('workout.fromPlan', { text: planText })}</p>}
         {run.conflict && <div className="mt-4"><WorkoutConflict other={run.conflict} onReplace={start} /></div>}
         <div className="mt-4 flex gap-2" role="group" aria-label={t('workout.run.mode')}>
           {(['free', 'intervals'] as const).map((m) => (
@@ -238,7 +256,7 @@ export function RunScreen() {
         )}
       </div>
       {r.phase === 'free' && !paused && <p className="mt-3 text-center text-[12px] text-ink-muted">{t('workout.run.finishHint')}</p>}
-      {finishing && <FinishSheet onSave={save} onDiscard={() => { run.clear(); navigate('/plan') }} onCancel={() => setFinishing(false)} />}
+      {finishing && <FinishSheet onSave={save} onDiscard={() => { run.clear(); navigate(back ?? '/plan') }} onCancel={() => setFinishing(false)} />}
     </div>
   )
 }

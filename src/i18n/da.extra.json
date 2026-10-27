@@ -3187,7 +3187,15 @@
     "allDone": "Alle trin er gjort.",
     "minutes": "Varighed i minutter",
     "rpe": "Anstrengelse (RPE 1–10)",
-    "save": "Registrer session"
+    "save": "Registrer session",
+    "startTitle": "Start træning",
+    "startRunIntervals": "Start intervaller: {{reps}} × {{m}} m",
+    "startClockIntervals": "Start intervalur: {{rounds}} × {{s}} s",
+    "startRun": "Start løb",
+    "startClock": "Rundeur",
+    "fromWorkout": "Overført: {{min}} min og din anstrengelse. Tjek og registrér nedenfor.",
+    "fromWorkoutDist": "Overført: {{min}} min, {{km}} km og din anstrengelse. Tjek og registrér nedenfor.",
+    "startNote": "Bagefter kommer du tilbage hertil; passet registreres her, én gang."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4434,7 +4442,8 @@
       "retestIn_other": "om {{count}} dage",
       "view": "Se",
       "done": "Færdig"
-    }
+    },
+    "fromPlan": "Fra din plan: {{text}}"
   },
   "search": {
     "eyebrow": "Søg",

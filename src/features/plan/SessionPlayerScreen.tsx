@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { InfoNote } from '@/components/ui/InfoNote'
 import { sessionImage } from '@/data/visuals'
-import { X } from 'lucide-react'
+import { Play, Timer, X } from 'lucide-react'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { findOpenOccurrence, openOccurrencesOn } from '@/domain/trainingBlock'
 import { syncAssignedCompletions } from '@/lib/assignSync'
@@ -28,6 +28,7 @@ import { cueDone, cueRest, cueWork, unlockCues } from '@/lib/workoutCues'
 import type { SummaryState } from '@/features/workout/WorkoutSummaryScreen'
 import { useLibrary } from '@/features/library/useLibrary'
 import type { SetLogEntry } from '@/domain/setLog'
+import { startSuggestions, type StartSuggestion } from '@/domain/sessionStart'
 
 /**
  * Session Player: führt durch die Einheit des Tages. Läuft ohne Netz. Für
@@ -107,6 +108,16 @@ export function SessionPlayerScreen() {
   const [feedback, setFeedback] = useState<number | null>(null)
   const [pain, setPain] = useState(false)
 
+  // Zurück aus Lauf oder Rundenuhr: gemessene Dauer und Anstrengung übernehmen; gespeichert wird hier.
+  const location = useLocation()
+  const fromWorkout = (location.state as { fromWorkout?: { durationMin: number; rpe: number; distanceM: number | null } } | null)?.fromWorkout ?? null
+  useEffect(() => {
+    if (!fromWorkout) return
+    setMinutes(fromWorkout.durationMin)
+    setRpe(fromWorkout.rpe)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.key])
+
   useEffect(() => {
     setStep(0)
     setRunning(false)
@@ -155,6 +166,28 @@ export function SessionPlayerScreen() {
       endAt.current = Date.now() + remaining * 1000
     }
     setRunning((r) => !r)
+  }
+  const back = `/plan/heute?s=${encodeURIComponent(session.id)}&d=${occurrence.planned}`
+  const starts = startSuggestions(session)
+  const startHref = (x: StartSuggestion): string => {
+    const q = new URLSearchParams({ back, plan: x.planText })
+    if (x.kind === 'run_intervals') {
+      q.set('reps', String(x.reps))
+      q.set('workM', String(x.workM))
+      if (x.restS != null) q.set('restS', String(x.restS))
+      return `/plan/lauf?${q}`
+    }
+    if (x.kind === 'clock_intervals') {
+      q.set('rounds', String(x.rounds))
+      q.set('workS', String(x.workS))
+      q.set('restS', String(x.restS))
+      return `/plan/uhr?${q}`
+    }
+    return `/plan/lauf?${q}`
+  }
+  // Die Einheit im Player gibt den Platz frei, solange noch kein Satz erfasst ist — sonst fragt der Lauf, was gelten soll.
+  const leave = () => {
+    if (log.sets.length === 0) run.clear()
   }
   const elapsedMin = startedAt.current ? Math.max(1, Math.round((Date.now() - startedAt.current) / 60000)) : null
   const current = steps[step]
@@ -216,6 +249,26 @@ export function SessionPlayerScreen() {
           ))}
         </div>
       )}
+      <Panel className="mb-4" data-testid="player-start">
+        <div className="space-y-2 px-4 py-4">
+          <p className="label-tag">{t('player.startTitle')}</p>
+          {starts.map((x, i) => (
+            <Link key={i} to={startHref(x)} onClick={leave} data-testid={`player-start-${x.kind}`} className="flex min-h-14 items-center gap-3 rounded-pill bg-accent px-5 text-[15px] font-semibold text-accent-ink">
+              <Play size={18} aria-hidden />
+              <span className="flex-1">
+                {x.kind === 'run_intervals' ? t('player.startRunIntervals', { reps: x.reps, m: x.workM }) : x.kind === 'clock_intervals' ? t('player.startClockIntervals', { rounds: x.rounds, s: x.workS }) : t('player.startRun')}
+              </span>
+            </Link>
+          ))}
+          <div className="flex flex-wrap gap-2">
+            <Link to={`/plan/uhr?${new URLSearchParams({ back })}`} onClick={leave} data-testid="player-start-clock" className="inline-flex min-h-11 items-center gap-2 rounded-pill border border-line px-4 text-[13px]"><Timer size={15} aria-hidden />{t('player.startClock')}</Link>
+            <Link to={`/plan/lauf?${new URLSearchParams({ back })}`} onClick={leave} data-testid="player-start-run" className="inline-flex min-h-11 items-center gap-2 rounded-pill border border-line px-4 text-[13px]"><Play size={15} aria-hidden />{t('player.startRun')}</Link>
+          </div>
+          {fromWorkout && <p className="text-[13px] text-accent-text" data-testid="player-from-workout">{fromWorkout.distanceM ? t('player.fromWorkoutDist', { min: fromWorkout.durationMin, km: (fromWorkout.distanceM / 1000).toFixed(2).replace('.', ',') }) : t('player.fromWorkout', { min: fromWorkout.durationMin })}</p>}
+          <p className="text-[11px] text-ink-muted">{t('player.startNote')}</p>
+        </div>
+      </Panel>
+
       <Panel className="mb-4">
         <div className="px-4 py-4">
           {occurrence.date !== today && <p className="mb-2 text-[12px] text-ink-secondary" data-testid="player-other-day">{t('start.countsFor', { date: `${occurrence.date.slice(8, 10)}.${occurrence.date.slice(5, 7)}.` })}</p>}

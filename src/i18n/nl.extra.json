@@ -3187,7 +3187,15 @@
     "allDone": "Alle stappen zijn gedaan.",
     "minutes": "Duur in minuten",
     "rpe": "Inspanning (RPE 1–10)",
-    "save": "Training vastleggen"
+    "save": "Training vastleggen",
+    "startTitle": "Training starten",
+    "startRunIntervals": "Intervallen starten: {{reps}} × {{m}} m",
+    "startClockIntervals": "Intervaltimer starten: {{rounds}} × {{s}} s",
+    "startRun": "Loop starten",
+    "startClock": "Rondetimer",
+    "fromWorkout": "Overgenomen: {{min}} min en je inspanning. Controleer en registreer hieronder.",
+    "fromWorkoutDist": "Overgenomen: {{min}} min, {{km}} km en je inspanning. Controleer en registreer hieronder.",
+    "startNote": "Daarna kom je hier terug; de training wordt hier geregistreerd, één keer."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4434,7 +4442,8 @@
       "retestIn_other": "over {{count}} dagen",
       "view": "Bekijken",
       "done": "Klaar"
-    }
+    },
+    "fromPlan": "Uit je plan: {{text}}"
   },
   "search": {
     "eyebrow": "Zoeken",

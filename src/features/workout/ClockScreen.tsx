@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Pause, Play, SkipForward, Volume2, VolumeX, X } from 'lucide-react'
 import { CLOCK_LIMITS, CLOCK_PRESETS, clockAt, clockCues, clockPhases, formatClock, normalizeClock, type ClockSpec, type ClockState } from '@/domain/workoutClock'
 import { workoutElapsedS, measuredMinutes } from '@/domain/activeWorkout'
 import { planMode } from '@/domain/planMode'
+import { safeBack } from '@/domain/sessionStart'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { cueCount, cueDone, cueRest, cueWarn, cueWork, setVoiceEnabled, speak, unlockCues, voiceEnabled } from '@/lib/workoutCues'
 import { useLocale } from '@/features/shared/useLocale'
 import { cn } from '@/lib/utils'
+import { readActiveWorkout } from '@/lib/activeWorkout'
 import { useWorkoutSession } from './useWorkoutSession'
 import { WorkoutConflict } from './WorkoutConflict'
 import { FinishSheet } from './FinishSheet'
@@ -35,6 +37,8 @@ interface ClockData {
   preset: Preset
   amrapRounds: number
   punches: number[]
+  /** Rückweg in den Player, wenn aus einer geplanten Einheit gestartet. */
+  back?: string | null
 }
 
 const phaseBg = (s: ClockState | null) =>
@@ -45,8 +49,17 @@ export function ClockScreen() {
   const locale = useLocale()
   const navigate = useNavigate()
   const { logFreeSession } = useAppData()
-  const [preset, setPreset] = useState<Preset>('boxing')
-  const [spec, setSpec] = useState<ClockSpec>(CLOCK_PRESETS.boxing)
+  // Aus dem Player gestartet: Intervalle der geplanten Einheit, Rückweg, Plantext.
+  const [params] = useSearchParams()
+  const back = safeBack((readActiveWorkout()?.data as ClockData | undefined)?.back ?? params.get('back'))
+  const planText = params.get('plan')?.slice(0, 200) ?? null
+  const fromPlan = Number(params.get('rounds')) > 0 && Number(params.get('workS')) > 0
+  const [preset, setPreset] = useState<Preset>(fromPlan ? 'intervals' : 'boxing')
+  const [spec, setSpec] = useState<ClockSpec>(() =>
+    fromPlan
+      ? normalizeClock({ ...CLOCK_PRESETS.intervals, rounds: Number(params.get('rounds')), workS: Number(params.get('workS')), restS: Math.max(0, Number(params.get('restS')) || 0) })
+      : CLOCK_PRESETS.boxing,
+  )
   const title = t(`workout.clock.preset.${preset}`)
   const run = useWorkoutSession({ kind: 'clock', title, path: PATH, autoStart: false })
   const data = (run.workout?.data as ClockData | null) ?? null
@@ -86,7 +99,7 @@ export function ClockScreen() {
 
   const start = () => {
     unlockCues()
-    run.start({ spec: normalizeClock(spec), preset, amrapRounds: 0, punches: [] } satisfies ClockData)
+    run.start({ spec: normalizeClock(spec), preset, amrapRounds: 0, punches: [], back } satisfies ClockData)
   }
   const setField = (k: keyof typeof CLOCK_LIMITS, v: number) => setSpec((s) => ({ ...s, [k]: v }))
   const pick = (p: Preset) => {
@@ -101,8 +114,13 @@ export function ClockScreen() {
     if (!run.workout || !active) return
     const durationMin = measuredMinutes(run.workout, Date.now())
     const rounds = active.kind === 'amrap' ? (data?.amrapRounds ?? 0) : Math.max(0, state?.done ? active.rounds : (state?.round ?? 1) - (state?.phase?.kind === 'work' ? 1 : 0))
-    logFreeSession({ day: new Date().toISOString().slice(0, 10), title: run.workout.title, durationMin, rpe, kind: 'endurance' })
+    // Aus dem Player: die Einheit trägt dort die Last — hier kein zweiter Tagebucheintrag.
+    if (!back) logFreeSession({ day: new Date().toISOString().slice(0, 10), title: run.workout.title, durationMin, rpe, kind: 'endurance' })
     run.clear()
+    if (back) {
+      navigate(back, { state: { fromWorkout: { durationMin, rpe, distanceM: null } } })
+      return
+    }
     const s: SummaryState = { title: run.workout.title, kind: 'clock', durationMin, rpe, hr: null, summary: null, distanceM: null, rounds, back: '/plan' }
     navigate('/plan/fertig', { state: s })
   }
@@ -128,9 +146,10 @@ export function ClockScreen() {
     )
     return (
       <div data-testid="clock-setup">
-        <Link to="/plan" className="mb-2 inline-flex min-h-11 items-center gap-1 text-[13px] text-accent-text"><X size={16} aria-hidden />{t('workout.close')}</Link>
+        <Link to={back ?? '/plan'} className="mb-2 inline-flex min-h-11 items-center gap-1 text-[13px] text-accent-text"><X size={16} aria-hidden />{t('workout.close')}</Link>
         <h1 className="font-display text-[34px] leading-none font-bold">{t('workout.clock.title')}</h1>
         <p className="mt-1 text-[14px] text-ink-secondary">{t('workout.clock.intro')}</p>
+        {planText && <p className="mt-3 rounded-xl border border-accent px-3 py-2 text-[13px]" data-testid="clock-plan">{t('workout.fromPlan', { text: planText })}</p>}
         {run.conflict && <div className="mt-4"><WorkoutConflict other={run.conflict} onReplace={start} /></div>}
         <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={t('workout.clock.presets')}>
           {PRESETS.map((p) => (
@@ -209,7 +228,7 @@ export function ClockScreen() {
           </>
         )}
       </div>
-      {finishing && <FinishSheet onSave={save} onDiscard={() => { run.clear(); navigate('/plan') }} onCancel={() => setFinishing(false)} />}
+      {finishing && <FinishSheet onSave={save} onDiscard={() => { run.clear(); navigate(back ?? '/plan') }} onCancel={() => setFinishing(false)} />}
     </div>
   )
 }

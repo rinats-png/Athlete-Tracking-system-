@@ -3187,7 +3187,15 @@
     "allDone": "Toutes les étapes sont faites.",
     "minutes": "Durée en minutes",
     "rpe": "Effort (RPE 1–10)",
-    "save": "Enregistrer la séance"
+    "save": "Enregistrer la séance",
+    "startTitle": "Démarrer l'entraînement",
+    "startRunIntervals": "Démarrer les intervalles : {{reps}} × {{m}} m",
+    "startClockIntervals": "Démarrer le minuteur : {{rounds}} × {{s}} s",
+    "startRun": "Démarrer la course",
+    "startClock": "Minuteur de rounds",
+    "fromWorkout": "Repris : {{min}} min et ton effort. Vérifie et enregistre ci-dessous.",
+    "fromWorkoutDist": "Repris : {{min}} min, {{km}} km et ton effort. Vérifie et enregistre ci-dessous.",
+    "startNote": "Ensuite tu reviens ici ; la séance est enregistrée ici, une seule fois."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4434,7 +4442,8 @@
       "retestIn_other": "dans {{count}} jours",
       "view": "Voir",
       "done": "Terminé"
-    }
+    },
+    "fromPlan": "De ton plan : {{text}}"
   },
   "search": {
     "eyebrow": "Recherche",

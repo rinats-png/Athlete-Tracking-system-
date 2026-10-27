@@ -3187,7 +3187,15 @@
     "allDone": "Todos los pasos están hechos.",
     "minutes": "Duración en minutos",
     "rpe": "Esfuerzo (RPE 1–10)",
-    "save": "Registrar sesión"
+    "save": "Registrar sesión",
+    "startTitle": "Empezar entrenamiento",
+    "startRunIntervals": "Empezar intervalos: {{reps}} × {{m}} m",
+    "startClockIntervals": "Empezar temporizador: {{rounds}} × {{s}} s",
+    "startRun": "Empezar carrera",
+    "startClock": "Temporizador de rondas",
+    "fromWorkout": "Recogido: {{min}} min y tu esfuerzo. Revisa y registra abajo.",
+    "fromWorkoutDist": "Recogido: {{min}} min, {{km}} km y tu esfuerzo. Revisa y registra abajo.",
+    "startNote": "Después vuelves aquí; la sesión se registra aquí, una sola vez."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4434,7 +4442,8 @@
       "retestIn_other": "en {{count}} días",
       "view": "Ver",
       "done": "Listo"
-    }
+    },
+    "fromPlan": "De tu plan: {{text}}"
   },
   "search": {
     "eyebrow": "Búsqueda",

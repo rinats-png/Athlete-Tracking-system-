@@ -3187,7 +3187,15 @@
     "allDone": "Alle Schritte sind durch.",
     "minutes": "Dauer in Minuten",
     "rpe": "Anstrengung (RPE 1–10)",
-    "save": "Einheit eintragen"
+    "save": "Einheit eintragen",
+    "startTitle": "Training starten",
+    "startRunIntervals": "Intervalle starten: {{reps}} × {{m}} m",
+    "startClockIntervals": "Intervalluhr starten: {{rounds}} × {{s}} s",
+    "startRun": "Lauf starten",
+    "startClock": "Rundenuhr",
+    "fromWorkout": "Übernommen: {{min}} min und deine Anstrengung. Prüfen und unten eintragen.",
+    "fromWorkoutDist": "Übernommen: {{min}} min, {{km}} km und deine Anstrengung. Prüfen und unten eintragen.",
+    "startNote": "Danach geht es hierher zurück; eingetragen wird die Einheit hier, einmal."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4434,7 +4442,8 @@
       "retestIn_other": "in {{count}} Tagen",
       "view": "Ansehen",
       "done": "Fertig"
-    }
+    },
+    "fromPlan": "Aus deinem Plan: {{text}}"
   },
   "search": {
     "eyebrow": "Suche",

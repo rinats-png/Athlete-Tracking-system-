@@ -3187,7 +3187,15 @@
     "allDone": "Alla steg är klara.",
     "minutes": "Längd i minuter",
     "rpe": "Ansträngning (RPE 1–10)",
-    "save": "Registrera pass"
+    "save": "Registrera pass",
+    "startTitle": "Starta träning",
+    "startRunIntervals": "Starta intervaller: {{reps}} × {{m}} m",
+    "startClockIntervals": "Starta intervallklocka: {{rounds}} × {{s}} s",
+    "startRun": "Starta löpning",
+    "startClock": "Rondklocka",
+    "fromWorkout": "Överfört: {{min}} min och din ansträngning. Kontrollera och registrera nedan.",
+    "fromWorkoutDist": "Överfört: {{min}} min, {{km}} km och din ansträngning. Kontrollera och registrera nedan.",
+    "startNote": "Efteråt kommer du tillbaka hit; passet registreras här, en gång."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4434,7 +4442,8 @@
       "retestIn_other": "om {{count}} dagar",
       "view": "Visa",
       "done": "Klar"
-    }
+    },
+    "fromPlan": "Från din plan: {{text}}"
   },
   "search": {
     "eyebrow": "Sök",

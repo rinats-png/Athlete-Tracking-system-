@@ -3187,7 +3187,15 @@
     "allDone": "All steps are done.",
     "minutes": "Duration in minutes",
     "rpe": "Effort (RPE 1–10)",
-    "save": "Log session"
+    "save": "Log session",
+    "startTitle": "Start training",
+    "startRunIntervals": "Start intervals: {{reps}} × {{m}} m",
+    "startClockIntervals": "Start interval timer: {{rounds}} × {{s}} s",
+    "startRun": "Start run",
+    "startClock": "Round timer",
+    "fromWorkout": "Taken over: {{min}} min and your effort. Check and log below.",
+    "fromWorkoutDist": "Taken over: {{min}} min, {{km}} km and your effort. Check and log below.",
+    "startNote": "You come back here afterwards; the session is logged here, once."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4434,7 +4442,8 @@
       "retestIn_other": "in {{count}} days",
       "view": "View",
       "done": "Done"
-    }
+    },
+    "fromPlan": "From your plan: {{text}}"
   },
   "search": {
     "eyebrow": "Search",
