@@ -4580,5 +4580,81 @@
       "less": "{{field}} weniger",
       "more": "{{field}} mehr"
     }
+  },
+  "ownAdapt": {
+    "mark": "Eigene Grenzen, keine geprüfte Regel. Die Stufen ±10/20/30 sind ein Änderungswunsch aus dem Produktkonzept, keine Studienregel. Einheiten aus einer Regel bleiben in deren Spanne; eigene Einheiten in den Grenzen, die du festlegst – sonst höchstens ±30 % um den ursprünglich geplanten Wert (Kappung ohne Regel).",
+    "manualNote": "Die Prozentzahl ist ein Wunsch, kein Multiplikator: ±10 ändert Wiederholungen um eins, ±20 einen Satz, ±30 zwei Sätze; Intervalle ändern die Wiederholungen, reine Dauer-Einheiten die Minuten. Nur für kommende Termine.",
+    "boundsTitle": "Eigene Grenzen je Position",
+    "boundsNote": "Leer gelassen gilt die Kappung ohne Regel (±{{pct}} % um den ursprünglichen Wert). Die Grenzen bleiben auf diesem Gerät.",
+    "min": "min.",
+    "max": "max.",
+    "none": "Keine Änderung möglich: {{n}} Positionen stehen an ihrer Grenze, {{open}} haben keine Spanne in ihrer Regel.",
+    "preview": "{{n}} Änderungen; {{limit}} Positionen bleiben, weil sie an ihrer Grenze stehen.",
+    "bound": {
+      "rule": "Spanne der Regel «{{rule}}» {{min}}–{{max}}, ungeprüft",
+      "own": "eigene Grenze {{min}}–{{max}}, keine geprüfte Regel",
+      "cap": "Kappung ohne Regel {{min}}–{{max}}"
+    },
+    "noRuleRange": "{{n}} Positionen aus Regeln bleiben, weil ihre Regel dafür keine Spanne nennt (keine Dosis ohne Regel)."
+  },
+  "coachRec": {
+    "title": "KYDON-Coach: passender Plan",
+    "subtitle": "Aus Sportart, Ziel und Phase, größter belegter Lücke, Zeit und Gerät",
+    "testsTitle": "Pflichttests des Profils ({{n}})",
+    "test": {
+      "ok": "vor {{days}} Tagen (höchstens {{max}})",
+      "stale": "zu alt: {{days}} Tage (höchstens {{max}})",
+      "missing": "nicht gemessen"
+    },
+    "maxAgeNote": "Höchstalter einer Messung: {{days}} Tage, je Test hinterlegbar – eine Produkteinstellung (wie das Bewertungstor), kein Normwert.",
+    "meta": "{{weeks}} Wochen · {{n}} Einheiten je Woche · {{level}}",
+    "why": "Warum dieser Plan",
+    "notFitting": "Was nicht passt",
+    "reason": {
+      "fit_match": "Für deine Sportart gebaut (Zuordnung des Programm-Katalogs).",
+      "fit_supports": "Trainiert eine Fähigkeit, die deine Sportart stark verlangt.",
+      "gap": "Zielt auf deine größte belegte Lücke: {{dimension}} (Einordnung, keine Wirkungsaussage).",
+      "phase_event": "Passt zur Phase vor dem Wettkampf (noch {{weeks}} Wochen).",
+      "phase_base": "Passt zu einer Aufbau- oder Grundlagenphase (kein Wettkampf in den nächsten 12 Wochen).",
+      "phase_other": "Gedacht für eine andere Phase als deine jetzige.",
+      "too_long": "Dauert {{weeks}} Wochen, bis zum Wettkampf sind es {{left}}.",
+      "time_ok": "{{n}} Einheiten je Woche – du hast {{have}} angegeben.",
+      "time_over": "Braucht {{n}} Einheiten je Woche, du hast {{have}} angegeben.",
+      "gear_ok": "Alle Übungen gehen mit den Geräten, die du hier angegeben hast.",
+      "gear_missing": "Für {{n}} Übungen fehlt hier das Gerät (Ersatz im Training möglich).",
+      "level_beginner": "Einsteigerplan – passend zu weniger als einem Jahr Trainingsalter.",
+      "level_high": "Für Fortgeschrittene; du hast weniger als ein Jahr Trainingsalter angegeben."
+    },
+    "reviewed": "Alle Regeln des Plans sind fachlich geprüft.",
+    "unreviewed": "Fachlich ungeprüft – Testphase: {{n}} von {{total}} Regeln sind noch nicht geprüft (nur im Vorschaumodus sichtbar).",
+    "open": "Plan ansehen",
+    "alternatives": "Weitere passende Pläne",
+    "noAuto": "KYDON übernimmt nichts von selbst: übernommen wird erst auf der Seite des Plans, mit deinem Tipp.",
+    "status": {
+      "gate_closed": "Erst nach bestandenem Bewertungstor empfiehlt KYDON einen Plan.",
+      "tests_missing": "Für eine Empfehlung braucht jeder Pflichttest eine Messung innerhalb seines Höchstalters.",
+      "no_plan": "Für deine Sportart gibt es in der Bibliothek noch keinen passenden Plan.",
+      "unreviewed_hidden": "Passende Pläne gibt es, aber ihre Regeln sind fachlich noch ungeprüft. Sie erscheinen erst nach der Prüfung."
+    }
+  },
+  "reaction": {
+    "device": "Gerät: {{device}}",
+    "sameDevice": "Vergleichbar sind nur Messungen auf diesem Gerät: {{n}} von {{all}} bisherigen.",
+    "start": "Test starten ({{p}} Übung, {{n}} gewertet)",
+    "again": "Noch einmal",
+    "measuring": "Bildwiederholrate wird gemessen …",
+    "practice": "Übung {{n}} von {{of}}",
+    "trial": "Durchgang {{n}} von {{of}}",
+    "box": "Feld {{n}}",
+    "note": {
+      "early": "Zu früh – Fehlstart, der Durchgang beginnt neu.",
+      "wrong": "Falsches Feld – zählt als Fehler.",
+      "slow": "Nicht getippt – Durchgang ausgelassen."
+    },
+    "aborted": "Abgebrochen nach {{n}} Fehlstarts in Folge – kein Ergebnis.",
+    "result": "Median {{median}} ms, Streuung {{sd}} ms ({{valid}} von {{of}} gültig). Die Werte stehen im Formular; speichern wie gewohnt.",
+    "tooFew": "Zu wenige gültige Durchgänge ({{valid}} von {{of}}) – kein Ergebnis. Bitte noch einmal.",
+    "discarded": "Verworfen: {{early}} Fehlstarts, {{fast}} unter 100 ms, {{slow}} ausgelassen, {{wrong}} falsch, {{out}} Ausreißer.",
+    "noNorms": "Millisekunden am Bildschirm hängen am Gerät (Bildwiederholrate, Touch). Darum keine Bewertung gegen Normen und kein Vergleich mit anderen Geräten; schneller oder langsamer heißt es nur über deinem eigenen Messfehler."
   }
 }

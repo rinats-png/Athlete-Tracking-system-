@@ -457,7 +457,13 @@
     "load1Kg": "Ekstra belastning 1",
     "sjHeight1Cm": "Squat jump med belastning 1",
     "load2Kg": "Ekstra belastning 2",
-    "sjHeight2Cm": "Squat jump med belastning 2"
+    "sjHeight2Cm": "Squat jump med belastning 2",
+    "rtMedianMs": "Median reaktionstid",
+    "rtSdMs": "Spredning (standardafvigelse)",
+    "rtValidTrials": "Gyldige forsøg",
+    "rtFalseStarts": "Tyvstarter",
+    "rtErrors": "Fejl (forkert felt)",
+    "refreshHz": "Opdateringshastighed"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",

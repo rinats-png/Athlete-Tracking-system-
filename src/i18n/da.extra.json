@@ -4580,5 +4580,81 @@
       "less": "{{field}} mindre",
       "more": "{{field}} mere"
     }
+  },
+  "ownAdapt": {
+    "mark": "Egne grænser, ingen kontrolleret regel. Trinnene ±10/20/30 er et ændringsønske fra produktkonceptet, ikke en studieregel. Pas fra en regel bliver inden for dens interval; egne pas inden for de grænser, du sætter – ellers højst ±30 % omkring den oprindeligt planlagte værdi (loft uden regel).",
+    "manualNote": "Procenten er et ønske, ikke en multiplikator: ±10 ændrer gentagelser med én, ±20 ét sæt, ±30 to sæt; intervaller ændrer gentagelserne, rene varighedspas minutterne. Kun for kommende datoer.",
+    "boundsTitle": "Egne grænser pr. position",
+    "boundsNote": "Står feltet tomt, gælder loftet uden regel (±{{pct}} % omkring den oprindelige værdi). Grænserne bliver på denne enhed.",
+    "min": "min.",
+    "max": "maks.",
+    "none": "Ingen ændring mulig: {{n}} positioner er ved deres grænse, {{open}} har intet interval i deres regel.",
+    "preview": "{{n}} ændringer; {{limit}} positioner bliver, fordi de er ved deres grænse.",
+    "bound": {
+      "rule": "interval for reglen »{{rule}}« {{min}}–{{max}}, ikke kontrolleret",
+      "own": "egen grænse {{min}}–{{max}}, ingen kontrolleret regel",
+      "cap": "loft uden regel {{min}}–{{max}}"
+    },
+    "noRuleRange": "{{n}} positioner fra regler bliver, fordi deres regel ikke angiver et interval (ingen dosis uden regel)."
+  },
+  "coachRec": {
+    "title": "KYDON-coach: passende plan",
+    "subtitle": "Ud fra sportsgren, mål og fase, største målte hul, tid og udstyr",
+    "testsTitle": "Obligatoriske test i profilen ({{n}})",
+    "test": {
+      "ok": "for {{days}} dage siden (højst {{max}})",
+      "stale": "for gammel: {{days}} dage (højst {{max}})",
+      "missing": "ikke målt"
+    },
+    "maxAgeNote": "Højeste alder for en måling: {{days}} dage, kan sættes pr. test – en produktindstilling (som vurderingsporten), ikke en norm.",
+    "meta": "{{weeks}} uger · {{n}} pas pr. uge · {{level}}",
+    "why": "Hvorfor denne plan",
+    "notFitting": "Hvad der ikke passer",
+    "reason": {
+      "fit_match": "Bygget til din sportsgren (programkatalogets tildeling).",
+      "fit_supports": "Træner en evne, som din sportsgren kræver meget.",
+      "gap": "Sigter mod dit største målte hul: {{dimension}} (indplacering, ikke et løfte om effekt).",
+      "phase_event": "Passer til fasen før konkurrencen ({{weeks}} uger tilbage).",
+      "phase_base": "Passer til en opbygnings- eller grundfase (ingen konkurrence de næste 12 uger).",
+      "phase_other": "Beregnet til en anden fase end din nuværende.",
+      "too_long": "Varer {{weeks}} uger; konkurrencen er om {{left}}.",
+      "time_ok": "{{n}} pas pr. uge – du har angivet {{have}}.",
+      "time_over": "Kræver {{n}} pas pr. uge; du har angivet {{have}}.",
+      "gear_ok": "Alle øvelser kan laves med det udstyr, du har angivet her.",
+      "gear_missing": "Til {{n}} øvelser mangler udstyret her (erstatning mulig under træningen).",
+      "level_beginner": "Begynderplan – passer til under et års træningsalder.",
+      "level_high": "For øvede; du har angivet under et års træningsalder."
+    },
+    "reviewed": "Alle planens regler er fagligt kontrolleret.",
+    "unreviewed": "Ikke fagligt kontrolleret – testfase: {{n}} af {{total}} regler er endnu ikke kontrolleret (kun synlig i forhåndsvisning).",
+    "open": "Se plan",
+    "alternatives": "Andre passende planer",
+    "noAuto": "KYDON overtager intet af sig selv: en plan tages først i brug på dens side, med dit tryk.",
+    "status": {
+      "gate_closed": "KYDON anbefaler først en plan, når vurderingsporten er bestået.",
+      "tests_missing": "En anbefaling kræver, at hver obligatorisk test har en måling inden for sin højeste alder.",
+      "no_plan": "Biblioteket har endnu ingen passende plan til din sportsgren.",
+      "unreviewed_hidden": "Der findes passende planer, men deres regler er endnu ikke kontrolleret. De vises efter kontrollen."
+    }
+  },
+  "reaction": {
+    "device": "Enhed: {{device}}",
+    "sameDevice": "Kun målinger på denne enhed kan sammenlignes: {{n}} af {{all}} indtil nu.",
+    "start": "Start test ({{p}} øvelse, {{n}} tæller)",
+    "again": "Igen",
+    "measuring": "Opdateringshastighed måles …",
+    "practice": "Øvelse {{n}} af {{of}}",
+    "trial": "Forsøg {{n}} af {{of}}",
+    "box": "Felt {{n}}",
+    "note": {
+      "early": "For tidligt – tyvstart, forsøget starter forfra.",
+      "wrong": "Forkert felt – tæller som fejl.",
+      "slow": "Intet tryk – forsøg sprunget over."
+    },
+    "aborted": "Afbrudt efter {{n}} tyvstarter i træk – intet resultat.",
+    "result": "Median {{median}} ms, spredning {{sd}} ms ({{valid}} af {{of}} gyldige). Værdierne står i formularen; gem som sædvanligt.",
+    "tooFew": "For få gyldige forsøg ({{valid}} af {{of}}) – intet resultat. Prøv igen.",
+    "discarded": "Kasseret: {{early}} tyvstarter, {{fast}} under 100 ms, {{slow}} sprunget over, {{wrong}} forkerte, {{out}} afvigere.",
+    "noNorms": "Millisekunder på en skærm afhænger af enheden (opdateringshastighed, touch). Derfor ingen vurdering mod normer og ingen sammenligning med andre enheder; hurtigere eller langsommere kun ud over din egen målefejl."
   }
 }

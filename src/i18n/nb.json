@@ -457,7 +457,13 @@
     "load1Kg": "Tilleggslast 1",
     "sjHeight1Cm": "Squat jump med last 1",
     "load2Kg": "Tilleggslast 2",
-    "sjHeight2Cm": "Squat jump med last 2"
+    "sjHeight2Cm": "Squat jump med last 2",
+    "rtMedianMs": "Median reaksjonstid",
+    "rtSdMs": "Spredning (standardavvik)",
+    "rtValidTrials": "Gyldige forsøk",
+    "rtFalseStarts": "Tyvstarter",
+    "rtErrors": "Feil (feil felt)",
+    "refreshHz": "Oppdateringsfrekvens"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",

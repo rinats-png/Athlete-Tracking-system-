@@ -4580,5 +4580,81 @@
       "less": "{{field}} moins",
       "more": "{{field}} plus"
     }
+  },
+  "ownAdapt": {
+    "mark": "Tes propres limites, pas une règle vérifiée. Les paliers ±10/20/30 sont une demande de modification issue du concept produit, pas une règle d’étude. Les séances issues d’une règle restent dans sa plage ; tes propres séances dans les limites que tu fixes – sinon au plus ±30 % autour de la valeur prévue au départ (plafond sans règle).",
+    "manualNote": "Le pourcentage est un souhait, pas un multiplicateur : ±10 change les répétitions d’une unité, ±20 une série, ±30 deux séries ; les intervalles changent les répétitions, les séances en durée seule les minutes. Uniquement pour les dates à venir.",
+    "boundsTitle": "Tes limites par position",
+    "boundsNote": "Laissé vide, le plafond sans règle s’applique (±{{pct}} % autour de la valeur d’origine). Les limites restent sur cet appareil.",
+    "min": "min",
+    "max": "max",
+    "none": "Aucune modification possible : {{n}} positions sont à leur limite, {{open}} n’ont pas de plage dans leur règle.",
+    "preview": "{{n}} modifications ; {{limit}} positions restent, car elles sont à leur limite.",
+    "bound": {
+      "rule": "plage de la règle « {{rule}} » {{min}}–{{max}}, non vérifiée",
+      "own": "limite propre {{min}}–{{max}}, pas une règle vérifiée",
+      "cap": "plafond sans règle {{min}}–{{max}}"
+    },
+    "noRuleRange": "{{n}} positions issues de règles restent, car leur règle n’indique pas de plage (pas de dose sans règle)."
+  },
+  "coachRec": {
+    "title": "Coach KYDON : plan adapté",
+    "subtitle": "D’après le sport, l’objectif et la phase, le plus grand écart mesuré, le temps et le matériel",
+    "testsTitle": "Tests obligatoires du profil ({{n}})",
+    "test": {
+      "ok": "il y a {{days}} jours (au plus {{max}})",
+      "stale": "trop ancien : {{days}} jours (au plus {{max}})",
+      "missing": "non mesuré"
+    },
+    "maxAgeNote": "Ancienneté maximale d’une mesure : {{days}} jours, réglable par test – un paramètre du produit (comme la porte d’évaluation), pas une norme.",
+    "meta": "{{weeks}} semaines · {{n}} séances par semaine · {{level}}",
+    "why": "Pourquoi ce plan",
+    "notFitting": "Ce qui ne correspond pas",
+    "reason": {
+      "fit_match": "Conçu pour ton sport (attribution du catalogue de programmes).",
+      "fit_supports": "Entraîne une qualité que ton sport exige fortement.",
+      "gap": "Vise ton plus grand écart mesuré : {{dimension}} (classement, pas une promesse d’effet).",
+      "phase_event": "Correspond à la phase avant la compétition (encore {{weeks}} semaines).",
+      "phase_base": "Correspond à une phase de base ou de développement (pas de compétition dans les 12 prochaines semaines).",
+      "phase_other": "Prévu pour une autre phase que la tienne actuellement.",
+      "too_long": "Dure {{weeks}} semaines ; la compétition est dans {{left}}.",
+      "time_ok": "{{n}} séances par semaine – tu as indiqué {{have}}.",
+      "time_over": "Demande {{n}} séances par semaine ; tu as indiqué {{have}}.",
+      "gear_ok": "Tous les exercices sont faisables avec le matériel indiqué ici.",
+      "gear_missing": "Le matériel manque ici pour {{n}} exercices (remplacement possible à l’entraînement).",
+      "level_beginner": "Plan débutant – adapté à moins d’un an d’ancienneté d’entraînement.",
+      "level_high": "Pour confirmés ; tu as indiqué moins d’un an d’entraînement."
+    },
+    "reviewed": "Toutes les règles du plan ont été vérifiées par un expert.",
+    "unreviewed": "Non vérifié – phase de test : {{n}} règles sur {{total}} ne sont pas encore vérifiées (visible seulement en mode aperçu).",
+    "open": "Voir le plan",
+    "alternatives": "Autres plans adaptés",
+    "noAuto": "KYDON ne reprend rien tout seul : un plan n’est adopté que sur sa page, d’un appui de ta part.",
+    "status": {
+      "gate_closed": "KYDON ne recommande un plan qu’après le passage de la porte d’évaluation.",
+      "tests_missing": "Pour une recommandation, chaque test obligatoire doit avoir une mesure dans son ancienneté maximale.",
+      "no_plan": "La bibliothèque n’a pas encore de plan adapté à ton sport.",
+      "unreviewed_hidden": "Des plans adaptés existent, mais leurs règles ne sont pas encore vérifiées. Ils apparaîtront après vérification."
+    }
+  },
+  "reaction": {
+    "device": "Appareil : {{device}}",
+    "sameDevice": "Seules les mesures sur cet appareil sont comparables : {{n}} sur {{all}} jusqu’ici.",
+    "start": "Démarrer le test ({{p}} d’essai, {{n}} comptés)",
+    "again": "Recommencer",
+    "measuring": "Mesure de la fréquence d’affichage …",
+    "practice": "Essai {{n}} sur {{of}}",
+    "trial": "Essai compté {{n}} sur {{of}}",
+    "box": "Case {{n}}",
+    "note": {
+      "early": "Trop tôt – faux départ, l’essai recommence.",
+      "wrong": "Mauvaise case – compte comme une erreur.",
+      "slow": "Pas d’appui – essai manqué."
+    },
+    "aborted": "Interrompu après {{n}} faux départs consécutifs – pas de résultat.",
+    "result": "Médiane {{median}} ms, dispersion {{sd}} ms ({{valid}} sur {{of}} valides). Les valeurs sont dans le formulaire ; enregistre comme d’habitude.",
+    "tooFew": "Trop peu d’essais valides ({{valid}} sur {{of}}) – pas de résultat. Recommence.",
+    "discarded": "Écartés : {{early}} faux départs, {{fast}} sous 100 ms, {{slow}} manqués, {{wrong}} erronés, {{out}} valeurs aberrantes.",
+    "noNorms": "Les millisecondes à l’écran dépendent de l’appareil (fréquence d’affichage, tactile). Donc pas d’évaluation par rapport à des normes ni de comparaison avec d’autres appareils ; plus rapide ou plus lent seulement au-delà de ta propre erreur de mesure."
   }
 }

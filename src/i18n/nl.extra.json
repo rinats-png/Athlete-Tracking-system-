@@ -4580,5 +4580,81 @@
       "less": "{{field}} minder",
       "more": "{{field}} meer"
     }
+  },
+  "ownAdapt": {
+    "mark": "Eigen grenzen, geen gecontroleerde regel. De stappen ±10/20/30 zijn een wijzigingswens uit het productconcept, geen studieregel. Sessies uit een regel blijven binnen het bereik ervan; eigen sessies binnen de grenzen die jij vastlegt – anders hooguit ±30% rond de oorspronkelijk geplande waarde (begrenzing zonder regel).",
+    "manualNote": "Het percentage is een wens, geen vermenigvuldiger: ±10 verandert de herhalingen met één, ±20 één set, ±30 twee sets; intervallen veranderen de herhalingen, sessies met alleen duur de minuten. Alleen voor komende data.",
+    "boundsTitle": "Eigen grenzen per positie",
+    "boundsNote": "Leeg gelaten geldt de begrenzing zonder regel (±{{pct}}% rond de oorspronkelijke waarde). De grenzen blijven op dit apparaat.",
+    "min": "min.",
+    "max": "max.",
+    "none": "Geen wijziging mogelijk: {{n}} posities staan op hun grens, {{open}} hebben geen bereik in hun regel.",
+    "preview": "{{n}} wijzigingen; {{limit}} posities blijven, omdat ze op hun grens staan.",
+    "bound": {
+      "rule": "bereik van regel ‘{{rule}}’ {{min}}–{{max}}, niet gecontroleerd",
+      "own": "eigen grens {{min}}–{{max}}, geen gecontroleerde regel",
+      "cap": "begrenzing zonder regel {{min}}–{{max}}"
+    },
+    "noRuleRange": "{{n}} posities uit regels blijven, omdat hun regel er geen bereik voor noemt (geen dosis zonder regel)."
+  },
+  "coachRec": {
+    "title": "KYDON-coach: passend plan",
+    "subtitle": "Op basis van sport, doel en fase, grootste gemeten tekort, tijd en materiaal",
+    "testsTitle": "Verplichte tests van het profiel ({{n}})",
+    "test": {
+      "ok": "{{days}} dagen geleden (hooguit {{max}})",
+      "stale": "te oud: {{days}} dagen (hooguit {{max}})",
+      "missing": "niet gemeten"
+    },
+    "maxAgeNote": "Maximale leeftijd van een meting: {{days}} dagen, per test in te stellen – een productinstelling (zoals de beoordelingspoort), geen norm.",
+    "meta": "{{weeks}} weken · {{n}} sessies per week · {{level}}",
+    "why": "Waarom dit plan",
+    "notFitting": "Wat niet past",
+    "reason": {
+      "fit_match": "Gebouwd voor jouw sport (toewijzing van de programmacatalogus).",
+      "fit_supports": "Traint een vermogen dat jouw sport sterk vraagt.",
+      "gap": "Richt zich op je grootste gemeten tekort: {{dimension}} (indeling, geen effectclaim).",
+      "phase_event": "Past bij de fase voor de wedstrijd (nog {{weeks}} weken).",
+      "phase_base": "Past bij een opbouw- of basisfase (geen wedstrijd in de komende 12 weken).",
+      "phase_other": "Bedoeld voor een andere fase dan je huidige.",
+      "too_long": "Duurt {{weeks}} weken; de wedstrijd is over {{left}}.",
+      "time_ok": "{{n}} sessies per week – je gaf {{have}} op.",
+      "time_over": "Vraagt {{n}} sessies per week; je gaf {{have}} op.",
+      "gear_ok": "Alle oefeningen kunnen met het materiaal dat je hier hebt opgegeven.",
+      "gear_missing": "Voor {{n}} oefeningen ontbreekt hier het materiaal (vervanging mogelijk tijdens de training).",
+      "level_beginner": "Beginnersplan – past bij minder dan een jaar trainingservaring.",
+      "level_high": "Voor gevorderden; je gaf minder dan een jaar trainingservaring op."
+    },
+    "reviewed": "Alle regels van het plan zijn vakkundig gecontroleerd.",
+    "unreviewed": "Nog niet gecontroleerd – testfase: {{n}} van {{total}} regels zijn nog niet gecontroleerd (alleen zichtbaar in voorbeeldmodus).",
+    "open": "Plan bekijken",
+    "alternatives": "Andere passende plannen",
+    "noAuto": "KYDON neemt niets vanzelf over: een plan wordt pas op de planpagina overgenomen, met jouw tik.",
+    "status": {
+      "gate_closed": "KYDON beveelt pas een plan aan als de beoordelingspoort gehaald is.",
+      "tests_missing": "Voor een aanbeveling heeft elke verplichte test een meting binnen zijn maximale leeftijd nodig.",
+      "no_plan": "De bibliotheek heeft nog geen passend plan voor jouw sport.",
+      "unreviewed_hidden": "Er zijn passende plannen, maar hun regels zijn nog niet gecontroleerd. Ze verschijnen na de controle."
+    }
+  },
+  "reaction": {
+    "device": "Apparaat: {{device}}",
+    "sameDevice": "Alleen metingen op dit apparaat zijn vergelijkbaar: {{n}} van {{all}} tot nu toe.",
+    "start": "Test starten ({{p}} oefenen, {{n}} geteld)",
+    "again": "Opnieuw",
+    "measuring": "Verversingsfrequentie wordt gemeten …",
+    "practice": "Oefening {{n}} van {{of}}",
+    "trial": "Poging {{n}} van {{of}}",
+    "box": "Vak {{n}}",
+    "note": {
+      "early": "Te vroeg – valse start, de poging begint opnieuw.",
+      "wrong": "Verkeerd vak – telt als fout.",
+      "slow": "Niet getikt – poging overgeslagen."
+    },
+    "aborted": "Afgebroken na {{n}} valse starts op rij – geen resultaat.",
+    "result": "Mediaan {{median}} ms, spreiding {{sd}} ms ({{valid}} van {{of}} geldig). De waarden staan in het formulier; sla op zoals altijd.",
+    "tooFew": "Te weinig geldige pogingen ({{valid}} van {{of}}) – geen resultaat. Probeer het opnieuw.",
+    "discarded": "Verworpen: {{early}} valse starts, {{fast}} onder 100 ms, {{slow}} overgeslagen, {{wrong}} fout, {{out}} uitschieters.",
+    "noNorms": "Milliseconden op een scherm hangen af van het apparaat (verversingsfrequentie, touch). Daarom geen beoordeling tegen normen en geen vergelijking met andere apparaten; sneller of langzamer alleen boven je eigen meetfout."
   }
 }

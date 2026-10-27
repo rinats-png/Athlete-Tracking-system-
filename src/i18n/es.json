@@ -457,7 +457,13 @@
     "load1Kg": "Carga adicional 1",
     "sjHeight1Cm": "Squat jump con carga 1",
     "load2Kg": "Carga adicional 2",
-    "sjHeight2Cm": "Squat jump con carga 2"
+    "sjHeight2Cm": "Squat jump con carga 2",
+    "rtMedianMs": "Tiempo de reacción mediano",
+    "rtSdMs": "Dispersión (desviación estándar)",
+    "rtValidTrials": "Intentos válidos",
+    "rtFalseStarts": "Salidas en falso",
+    "rtErrors": "Errores (casilla equivocada)",
+    "refreshHz": "Frecuencia de refresco"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",

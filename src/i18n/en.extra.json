@@ -4580,5 +4580,81 @@
       "less": "{{field}} less",
       "more": "{{field}} more"
     }
+  },
+  "ownAdapt": {
+    "mark": "Your own limits, not a reviewed rule. The ±10/20/30 steps are a change request from the product concept, not a study rule. Sessions from a rule stay within its range; your own sessions within the limits you set – otherwise at most ±30% around the originally planned value (cap without a rule).",
+    "manualNote": "The percentage is a request, not a multiplier: ±10 changes reps by one, ±20 one set, ±30 two sets; intervals change the repetitions, duration-only sessions the minutes. Upcoming dates only.",
+    "boundsTitle": "Your own limits per item",
+    "boundsNote": "If left empty, the cap without a rule applies (±{{pct}}% around the original value). The limits stay on this device.",
+    "min": "min",
+    "max": "max",
+    "none": "No change possible: {{n}} items are at their limit, {{open}} have no range in their rule.",
+    "preview": "{{n}} changes; {{limit}} items stay because they are at their limit.",
+    "bound": {
+      "rule": "range of rule “{{rule}}” {{min}}–{{max}}, unreviewed",
+      "own": "own limit {{min}}–{{max}}, not a reviewed rule",
+      "cap": "cap without a rule {{min}}–{{max}}"
+    },
+    "noRuleRange": "{{n}} items from rules stay because their rule gives no range for them (no dose without a rule)."
+  },
+  "coachRec": {
+    "title": "KYDON coach: matching plan",
+    "subtitle": "From sport, goal and phase, largest measured gap, time and equipment",
+    "testsTitle": "Required tests of the profile ({{n}})",
+    "test": {
+      "ok": "{{days}} days ago (at most {{max}})",
+      "stale": "too old: {{days}} days (at most {{max}})",
+      "missing": "not measured"
+    },
+    "maxAgeNote": "Maximum age of a measurement: {{days}} days, configurable per test – a product setting (like the assessment gate), not a norm.",
+    "meta": "{{weeks}} weeks · {{n}} sessions per week · {{level}}",
+    "why": "Why this plan",
+    "notFitting": "What does not fit",
+    "reason": {
+      "fit_match": "Built for your sport (programme catalogue assignment).",
+      "fit_supports": "Trains an ability your sport strongly demands.",
+      "gap": "Targets your largest measured gap: {{dimension}} (classification, not a claim of effect).",
+      "phase_event": "Fits the phase before your competition ({{weeks}} weeks left).",
+      "phase_base": "Fits a build or base phase (no competition in the next 12 weeks).",
+      "phase_other": "Meant for a different phase than your current one.",
+      "too_long": "Lasts {{weeks}} weeks; your competition is in {{left}}.",
+      "time_ok": "{{n}} sessions per week – you entered {{have}}.",
+      "time_over": "Needs {{n}} sessions per week; you entered {{have}}.",
+      "gear_ok": "All exercises work with the equipment you entered here.",
+      "gear_missing": "Equipment is missing here for {{n}} exercises (substitution possible in training).",
+      "level_beginner": "Beginner plan – suits less than one year of training age.",
+      "level_high": "For advanced athletes; you entered less than one year of training age."
+    },
+    "reviewed": "All rules of the plan have been reviewed by an expert.",
+    "unreviewed": "Not yet reviewed – test phase: {{n}} of {{total}} rules are not reviewed yet (visible in preview mode only).",
+    "open": "View plan",
+    "alternatives": "Other matching plans",
+    "noAuto": "KYDON takes nothing over on its own: a plan is only adopted on its page, with your tap.",
+    "status": {
+      "gate_closed": "KYDON recommends a plan only after the assessment gate is passed.",
+      "tests_missing": "For a recommendation, each required test needs a measurement within its maximum age.",
+      "no_plan": "The library has no matching plan for your sport yet.",
+      "unreviewed_hidden": "Matching plans exist, but their rules have not been reviewed yet. They will appear after review."
+    }
+  },
+  "reaction": {
+    "device": "Device: {{device}}",
+    "sameDevice": "Only measurements on this device are comparable: {{n}} of {{all}} so far.",
+    "start": "Start test ({{p}} practice, {{n}} scored)",
+    "again": "Run again",
+    "measuring": "Measuring refresh rate …",
+    "practice": "Practice {{n}} of {{of}}",
+    "trial": "Trial {{n}} of {{of}}",
+    "box": "Box {{n}}",
+    "note": {
+      "early": "Too early – false start, the trial restarts.",
+      "wrong": "Wrong box – counts as an error.",
+      "slow": "No tap – trial skipped."
+    },
+    "aborted": "Stopped after {{n}} false starts in a row – no result.",
+    "result": "Median {{median}} ms, spread {{sd}} ms ({{valid}} of {{of}} valid). The values are in the form; save as usual.",
+    "tooFew": "Too few valid trials ({{valid}} of {{of}}) – no result. Please try again.",
+    "discarded": "Discarded: {{early}} false starts, {{fast}} under 100 ms, {{slow}} skipped, {{wrong}} wrong, {{out}} outliers.",
+    "noNorms": "Milliseconds on a screen depend on the device (refresh rate, touch). So there is no rating against norms and no comparison with other devices; faster or slower is only stated beyond your own measurement error."
   }
 }

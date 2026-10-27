@@ -457,7 +457,13 @@
     "load1Kg": "Extra last 1",
     "sjHeight1Cm": "Squat jump met last 1",
     "load2Kg": "Extra last 2",
-    "sjHeight2Cm": "Squat jump met last 2"
+    "sjHeight2Cm": "Squat jump met last 2",
+    "rtMedianMs": "Mediane reactietijd",
+    "rtSdMs": "Spreiding (standaardafwijking)",
+    "rtValidTrials": "Geldige pogingen",
+    "rtFalseStarts": "Valse starts",
+    "rtErrors": "Fouten (verkeerd vak)",
+    "refreshHz": "Verversingsfrequentie"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",

@@ -457,7 +457,13 @@
     "load1Kg": "Zusatzlast 1",
     "sjHeight1Cm": "Squat Jump mit Last 1",
     "load2Kg": "Zusatzlast 2",
-    "sjHeight2Cm": "Squat Jump mit Last 2"
+    "sjHeight2Cm": "Squat Jump mit Last 2",
+    "rtMedianMs": "Median Reaktionszeit",
+    "rtSdMs": "Streuung (Standardabweichung)",
+    "rtValidTrials": "Gültige Durchgänge",
+    "rtFalseStarts": "Fehlstarts",
+    "rtErrors": "Fehler (falsches Feld)",
+    "refreshHz": "Bildwiederholrate"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
