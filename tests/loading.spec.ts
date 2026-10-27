@@ -173,7 +173,9 @@ test.describe("Grösse des Startpakets", () => {
   // Ausrüstung, Einordnung). Durchführungsvorschriften, Skizzen und die
   // Übersetzungen werden nachgeladen. Bewusst mit dem Auftraggeber
   // abgestimmt statt still angehoben.
-  const BUDGET_KB = 1100;
+  // 1100 → 1500 (27.10.2026, Auftraggeber): Puffer für den Ausbau. Grosse
+  // Teile (Muskelkarte, Skizzen, Bibliothek) bleiben trotzdem nachgeladen.
+  const BUDGET_KB = 1500;
 
   test(`das Hauptpaket bleibt unter ${BUDGET_KB} KB`, () => {
     const dir = new URL("../dist/assets/", import.meta.url);

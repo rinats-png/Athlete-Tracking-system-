@@ -18,7 +18,7 @@ import { FOCUS_HARD_LIMIT, FOCUS_NOTE_MAX } from '@/domain/trainingFocus'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 43
+export const CURRENT_SCHEMA_VERSION = 44
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -704,13 +704,20 @@ const planIntensitySchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('percent_1rm'), min: finite, max: finite }),
   z.object({ type: z.literal('max_effort') }),
 ])
+/**
+ * Supersatz (ab Version 44): Übungen derselben Gruppe wechseln sich Satz um
+ * Satz ab, die Pause kommt erst nach der Runde. Fehlt das Feld, steht die
+ * Übung für sich.
+ */
+const supersetSchema = z.enum(['A', 'B', 'C', 'D', 'E', 'F']).optional()
+
 const planPartSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('interval'), modality: z.enum(['run', 'bike', 'row', 'ski', 'mixed']), repetitions: z.number().int().min(1).max(100), workSeconds: z.number().int().min(1).max(7200), recoverySeconds: z.number().int().min(0).max(7200), intensity: planIntensitySchema }),
   z.object({ type: z.literal('sprint_repeats'), sets: z.number().int().min(1).max(20), repetitions: z.number().int().min(1).max(50), distanceM: z.number().int().min(1).max(1000), maxRecoverySeconds: z.number().int().min(0).max(600) }),
   z.object({ type: z.literal('strength'), exerciseKey: z.string().nullable(), sets: z.number().int().min(1).max(20).nullable(), reps: z.number().int().min(1).max(100).nullable(), maxRepsPerSet: z.number().int().min(1).max(100).nullable(), loadTarget: planIntensitySchema }),
   z.object({ type: z.literal('jumps'), note: z.literal('plyometric') }),
   /** Eigene Übung einer eigenen Einheit: Name als Momentaufnahme, Last als Freitext des Menschen. */
-  z.object({ type: z.literal('exercise'), exerciseKey: z.string().max(60).nullable().default(null), name: z.string().min(1).max(60), sets: z.number().int().min(1).max(20), reps: z.number().int().min(1).max(100).nullable().default(null), load: z.string().max(30).default('') }),
+  z.object({ type: z.literal('exercise'), exerciseKey: z.string().max(60).nullable().default(null), name: z.string().min(1).max(60), sets: z.number().int().min(1).max(20), reps: z.number().int().min(1).max(100).nullable().default(null), load: z.string().max(30).default(''), superset: supersetSchema }),
   /**
    * Position eines Bibliotheksplans (Programm-Seed v4): Übung der
    * Übungsdatenbank mit Dosis als Momentaufnahme. `ruleId` ist die
@@ -730,6 +737,7 @@ const planPartSchema = z.discriminatedUnion('type', [
     role: z.enum(['primary', 'accessory']),
     ruleId: z.string().max(40).nullable(),
     note: z.string().max(200).default(''),
+    superset: supersetSchema,
   }),
   z.object({
     type: z.literal('library_conditioning'),
@@ -887,6 +895,12 @@ const trainingBlockSchema = z.object({
    */
   moves: z.array(z.object({ sessionId: z.string().min(1).max(80), from: dayString, to: dayString, at: isoDate })).max(400).default([]),
   status: z.enum(['active', 'closed']).default('active'),
+  /**
+   * Rotation statt Wochentage (ab Version 44): Die Einheiten folgen einander
+   * in ihrer Reihenfolge (`day` ist dann die Stelle in der Reihe), egal an
+   * welchem Wochentag trainiert wird. Fehlt das Feld, gelten die Wochentage.
+   */
+  rotation: z.boolean().optional(),
   createdAt: isoDate,
   updatedAt: isoDate,
 })
@@ -2065,6 +2079,13 @@ export const MIGRATIONS: Migration[] = [
     // Einträge bleiben, was sie waren. Die Migration hebt nur den Stand an.
     run: (data: any) => ({ ...data, version: 43 }),
   },
+  {
+    from: 43,
+    to: 44,
+    describe: 'Supersatz je Übung einer Einheit (fehlt = für sich), Rotation statt Wochentage je Block (fehlt = Wochentage)',
+    // Beide Felder sind neu und optional; bestehende Pläne bleiben unverändert.
+    run: (data: any) => ({ ...data, version: 44 }),
+  },
 ]
 
 export interface LoadReport {
@@ -2260,7 +2281,7 @@ export function parseStoredData(raw: unknown): ParseOutcome {
 function core(schema: z.ZodTypeAny): z.ZodTypeAny {
   let s = schema
   while (s instanceof z.ZodDefault || s instanceof z.ZodOptional || s instanceof z.ZodNullable) {
-    s = s._def.innerType
+    s = s._def.innerType as z.ZodTypeAny
   }
   return s
 }
@@ -2309,7 +2330,9 @@ function salvage(
       if (parsed.success) kept.push(parsed.data)
       else reject(report, kind, `${owner}/${entryId(entry, index)}`, firstIssue(parsed.error), entry)
     })
-    const max: number | undefined = shape._def.maxLength?.value
+    // zod 4: die Höchstzahl steht als Prüfung «max_length» am Schema.
+    const maxCheck = (shape._zod.def.checks ?? []).map((c) => c._zod.def as { check?: string; maximum?: number }).find((d) => d.check === 'max_length')
+    const max: number | undefined = maxCheck?.maximum
     if (max != null && kept.length > max) {
       for (const [index, entry] of kept.slice(max).entries()) {
         reject(report, kind, `${owner}/${entryId(entry, max + index)}`, `mehr als ${max} Einträge`, entry)

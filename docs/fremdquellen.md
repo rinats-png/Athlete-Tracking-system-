@@ -38,7 +38,7 @@ Projekts selbst gelesen, nicht aus GitHub-Metadaten übernommen.*
 
 | Quelle | Lizenz | Was KYDON daraus gelernt hat |
 |---|---|---|
-| openGym | AGPL-3.0 | Satzarten (Aufwärmen, Drop), Satz kopieren, Löschen mit Rückgängig, Hantel-Beladung, Import aus Strong/Hevy/FitNotes, Muskelkarte nach Volumen |
+| openGym | AGPL-3.0 | Satzarten (Aufwärmen, Drop), Satz kopieren, Löschen mit Rückgängig, Hantel-Beladung, Import aus Strong/Hevy/FitNotes, Muskelkarte nach Volumen, Supersätze, Rotation statt Wochentage |
 | wger | AGPL-3.0 | Routine-Modell (Tag → Platz → Eintrag, Werte je Durchgang) als Vorbild für Progression |
 | FitTrackee | AGPL-3.0 | Datei-Import als eigene, geprüfte Pipeline |
 | kloppy | BSD-3-Clause | Muster «viele Anbieter → ein Modell»: CSV-Export und Uhrdateien ergeben dieselbe `ParsedActivity` |
@@ -69,5 +69,5 @@ Projekts selbst gelesen, nicht aus GitHub-Metadaten übernommen.*
   Quelle für einen deutschen Lebensmittelkern.
 - **USDA FoodData Central.** Die Pipeline ist gebaut, braucht aber Zugang zu
   `fdc.nal.usda.gov` (in der Entwicklungsumgebung gesperrt).
-- **Impressum.** Die Hinweise liegen in `/third-party-notices.txt`. Ein Link aus
-  dem Impressum ist eine Änderung am Rechtstext und wartet auf Freigabe.
+- **Impressum.** Erledigt (27. Oktober 2026, freigegeben): Das Impressum nennt
+  die Open-Source-Bausteine und verlinkt `/third-party-notices.txt`.

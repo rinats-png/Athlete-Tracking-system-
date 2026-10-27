@@ -671,8 +671,8 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     primaryUnit: 's',
     fields: [seconds(30, 900), { key: 'loadKg', type: 'number', unit: 'kg', required: true, min: 5, max: 60, step: 0.5 }, ...HR_RPE],
     protocol: { mode: 'stopwatch', targetDistanceM: 100 },
-    requiresBodyWeight: false,
-    derivedMetrics: [],
+    requiresBodyWeight: true,  // Katalog-Vorschlag B: Kennzahl Last je Körpergewicht
+    derivedMetrics: ['load_relative'],
     sortOrder: 961,
     name: { de: 'Sandbag Lunges 100 m', en: 'Sandbag lunges 100 m' },
     shortName: { de: 'Sandbag Lunges', en: 'Sandbag lunges' },
@@ -737,7 +737,7 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     primaryUnit: 's',
     fields: [seconds(5, 180), { key: 'loadKg', type: 'number', unit: 'kg', required: true, min: 30, max: 120, step: 1 }, RPE],
     protocol: { mode: 'stopwatch', targetDistanceM: 20 },
-    requiresBodyWeight: false,
+    requiresBodyWeight: true,  // Katalog-Vorschlag B: Kennzahl Last je Körpergewicht
     derivedMetrics: ['load_relative'],
     sortOrder: 964,
     name: { de: 'Personenrettung ziehen (20 m)', en: 'Casualty drag (20 m)' },

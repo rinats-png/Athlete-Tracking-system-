@@ -15,7 +15,8 @@ import { testImageUrl } from '@/data/testImages'
 import { goalImage, intentImage, libraryExerciseImage } from '@/data/visuals'
 import { INTENT_OF_TEMPLATE, librarySession } from '@/domain/library'
 import { planMode } from '@/domain/planMode'
-import { exerciseDocs, groupHits, planDocs, searchAll, sessionDocs, sportDocs, testDocs, type SearchDoc, type SearchKind } from '@/domain/search'
+import { exerciseDocs, focusFit, groupHits, planDocs, searchAll, sessionDocs, sportDocs, sportFocusRoles, testDocs, type SearchDoc, type SearchKind } from '@/domain/search'
+import { useAppData } from '@/lib/store/AppDataProvider'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 
@@ -29,6 +30,11 @@ import { cn } from '@/lib/utils'
  *
  * Eingabe und Ziel stehen in der Adresse (`?q=`, `?ziel=`), damit der Weg
  * zurück aus einem Test oder einer Einheit die Suche wieder zeigt.
+ *
+ * EINORDNUNG je Übung und Einheit: wofür sie gedacht ist (ihre Ziele) und, ist
+ * eine Sportart gewählt, ob deren Testprofil dieses Ziel misst — als Kern-
+ * oder Zusatztest oder gar nicht (`sportFocusRoles`). Das ist eine Aussage
+ * über das Profil, nicht über die Wirkung der Übung.
  */
 const PREVIEW = 6
 const freeId = () => `free-${Date.now().toString(36)}`
@@ -41,6 +47,26 @@ export function SearchScreen() {
   const query = params.get('q') ?? ''
   const chip = (TRAINING_FOCI as readonly string[]).includes(params.get('ziel') ?? '') ? (params.get('ziel') as TrainingFocus) : null
   const [open, setOpen] = useState<Partial<Record<SearchKind, boolean>>>({})
+  const { data } = useAppData()
+  const discipline = DISCIPLINES.find((d) => d.id === data.profile.disciplineId) ?? null
+  const roles = useMemo(() => sportFocusRoles(discipline, TEST_CATALOG), [discipline])
+  /** «Ziel: Griffkraft · Rumpf» und, mit Sportart, was deren Profil davon misst. */
+  const fitLines = (doc: SearchDoc) => {
+    if (doc.focus.length === 0) return null
+    const names = (fs: string[]) => fs.map((f) => t(`search.focus.${f}`)).join(' · ')
+    const fit = focusFit(doc.focus, roles)
+    const sport = discipline ? pick(discipline.name, locale) : null
+    return (
+      <span className="mt-0.5 block text-[12px] text-ink-muted" data-testid={`search-fit-${doc.id}`}>
+        {t('search.fit.goals', { list: names(doc.focus) })}
+        {sport && (fit.core.length > 0
+          ? ` · ${t('search.fit.core', { sport, list: names(fit.core) })}`
+          : fit.optional.length > 0
+            ? ` · ${t('search.fit.optional', { sport, list: names(fit.optional) })}`
+            : ` · ${t('search.fit.none', { sport })}`)}
+      </span>
+    )
+  }
 
   const planOn = planMode(import.meta.env?.VITE_TRAINING_PLAN) !== 'off'
   const { exercises, index } = useLibrary(planOn)
@@ -74,13 +100,14 @@ export function SearchScreen() {
   }
 
   const name = (doc: SearchDoc) => (typeof doc.name === 'string' ? doc.name : pick(doc.name, locale))
-  const linkRow = (to: string, testId: string, thumb: ReactNode, title: string, sub: string) => (
+  const linkRow = (to: string, testId: string, thumb: ReactNode, title: string, sub: string, extra: ReactNode = null) => (
     <li key={testId}>
       <Link to={to} data-testid={testId} className="flex min-h-16 items-center gap-3 px-4 py-2 transition-colors hover:bg-accent-quiet">
         {thumb}
         <span className="min-w-0 flex-1">
           <span className="block text-[14px] font-medium">{title}</span>
           {sub && <span className="mt-0.5 block text-[12px] text-ink-secondary">{sub}</span>}
+          {extra}
         </span>
         <ChevronRight size={16} aria-hidden className="shrink-0 text-ink-muted" />
       </Link>
@@ -97,6 +124,7 @@ export function SearchScreen() {
             <span className="min-w-0 flex-1">
               <span className="block text-[14px] font-medium">{name(doc)}</span>
               <span className="mt-0.5 block text-[12px] text-ink-secondary">{t('search.sessionSub', { plan: s.planTitle, week: s.week })}</span>
+              {fitLines(doc)}
             </span>
             <button
               type="button"
@@ -142,7 +170,7 @@ export function SearchScreen() {
       }
       case 'exercise': {
         const e = exercises?.find((x) => x.id === doc.id)
-        return linkRow(`/plan/uebungen/${doc.id}`, `search-exercise-${doc.id}`, <Thumb src={libraryExerciseImage(doc.id)} />, name(doc), e?.section ?? '')
+        return linkRow(`/plan/uebungen/${doc.id}`, `search-exercise-${doc.id}`, <Thumb src={libraryExerciseImage(doc.id)} />, name(doc), e?.section ?? '', fitLines(doc))
       }
     }
   }

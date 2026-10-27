@@ -86,7 +86,7 @@ function TodayWithData() {
     if (!block) return null
     const open = openOccurrencesOn(block, day)[0] ?? null
     const missed = missedOccurrences(block, day).at(-1) ?? null
-    const upcoming = occurrences(block).find((o) => !o.done && o.date > day) ?? null
+    const upcoming = occurrences(block, day).find((o) => !o.done && o.date > day) ?? null
     return { open, missed, upcoming }
   }, [block, day])
   const shortDay = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale, { weekday: 'short', day: 'numeric', timeZone: 'UTC' })

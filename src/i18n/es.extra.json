@@ -444,7 +444,10 @@
           "licence": "Dominio público (obra de una agencia federal de EE. UU.); se solicita atribución.",
           "quality": "Valores analizados con fecha de datos por entrada. Referidos al mercado estadounidense — irrelevante en alimentos crudos, no en procesados."
         }
-      }
+      },
+      "openSource": "Componentes de código abierto",
+      "openSourceIntro": "Código y datos de otros proyectos que usa KYDON, con sus licencias.",
+      "openSourceLink": "Ver avisos y textos de licencia"
     },
     "privacy": {
       "title": "Privacidad"
@@ -3450,7 +3453,9 @@
       "unknown_session": "Sesión no encontrada.",
       "no_name": "Indica un nombre.",
       "too_many": "Una sesión admite como máximo diez partes.",
-      "bad_sets": "Series o repeticiones fuera de rango."
+      "bad_sets": "Series o repeticiones fuera de rango.",
+      "not_linkable": "Solo se pueden enlazar ejercicios con series.",
+      "no_letter": "Las seis superseries (A–F) ya están en uso."
     },
     "ex": {
       "search": "Buscar o escribir un ejercicio",
@@ -3459,7 +3464,13 @@
       "reps": "Rep.",
       "load": "Carga (texto)",
       "add": "Añadir ejercicio"
-    }
+    },
+    "link": "En superserie con el ejercicio anterior",
+    "unlink": "Quitar superserie",
+    "rotation": "Rotación en lugar de días de la semana",
+    "rotationWhy": "Sesión A, B, C … una tras otra, entrenes el día que entrenes. La siguiente es siempre la próxima de la rotación.",
+    "slot": "Sesión {{letter}}",
+    "slotLabel": "Posición en la rotación"
   },
   "gate": {
     "title": "¿Listo para una propuesta de plan?",
@@ -4016,7 +4027,8 @@
       "title": "Vista previa · sin revisar: ¿hora de subir la carga?",
       "why": "En tus últimas {{n}} sesiones, la última serie superó el objetivo ({{target}}) en al menos {{over}} repeticiones: {{reps}}. Cuánto subir lo decides tú.",
       "source": "Regla 2 por 2, NSCA (Haff & Triplett 2016). Aún sin revisión experta."
-    }
+    },
+    "superset": "Superserie {{letter}}"
   },
   "fit": {
     "match": "Encaja con {{sport}}",
@@ -4446,6 +4458,12 @@
       "hypertrophy": "Hipertrofia",
       "mobility": "Movilidad",
       "conditioning": "Acondicionamiento"
+    },
+    "fit": {
+      "goals": "Objetivo: {{list}}",
+      "core": "{{sport}} lo mide en un test principal ({{list}})",
+      "optional": "{{sport}} lo mide en un test complementario ({{list}})",
+      "none": "{{sport}}: ningún test para esto en el perfil"
     }
   },
   "training": {

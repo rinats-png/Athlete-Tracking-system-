@@ -277,3 +277,30 @@ export function searchAll(docs: SearchDoc[], query: string, chips: TrainingFocus
 export function groupHits(hits: SearchHit[]): { kind: SearchKind; hits: SearchHit[] }[] {
   return SEARCH_KINDS.map((kind) => ({ kind, hits: hits.filter((h) => h.doc.kind === kind) })).filter((g) => g.hits.length > 0)
 }
+
+/**
+ * Was misst die gewählte Sportart? Je Ziel die Rolle des Tests im Profil
+ * (Kern vor Zusatz). Daraus sagt die Suche bei einer Übung oder Einheit
+ * sachlich, ob ihr Ziel in der eigenen Sportart gemessen wird — keine
+ * Aussage über Wirkung, nur über das Testprofil.
+ */
+export function sportFocusRoles(discipline: Discipline | null | undefined, tests: TestDefinition[]): Partial<Record<TrainingFocus, 'core' | 'optional'>> {
+  const out: Partial<Record<TrainingFocus, 'core' | 'optional'>> = {}
+  if (!discipline) return out
+  const bySlug = new Map(tests.map((t) => [t.slug, t]))
+  for (const dt of discipline.tests) {
+    const test = bySlug.get(dt.slug)
+    if (!test) continue
+    for (const f of testFoci(test)) if (out[f] !== 'core') out[f] = dt.role
+  }
+  return out
+}
+
+/** Ziele einer Übung oder Einheit, geteilt nach ihrer Rolle in der Sportart. */
+export function focusFit(focus: TrainingFocus[], roles: Partial<Record<TrainingFocus, 'core' | 'optional'>>): { core: TrainingFocus[]; optional: TrainingFocus[]; none: TrainingFocus[] } {
+  return {
+    core: focus.filter((f) => roles[f] === 'core'),
+    optional: focus.filter((f) => roles[f] === 'optional'),
+    none: focus.filter((f) => roles[f] == null),
+  }
+}

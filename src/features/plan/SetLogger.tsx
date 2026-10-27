@@ -16,6 +16,7 @@ import { BAR_WEIGHTS_KG, plateLine, plateLoad } from '@/domain/plates'
 import { PROGRESSION_RULES } from '@/data/progressionRules'
 import { progressionVisible, recentLastSets, suggestsIncrease, targetRepsOf } from '@/domain/progression'
 import { planMode } from '@/domain/planMode'
+import { nextPart, restAfter, supersetGroups } from '@/domain/superset'
 import { formatNumber } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
 
@@ -50,6 +51,9 @@ const CameraCounter = lazy(() => import('@/features/workout/CameraCounter'))
  * PROGRESSION (nur Vorschau, solange ungeprüft): Spricht die 2-für-2-Regel
  * (`data/progressionRules.ts`) für eine höhere Last, steht das als Hinweis
  * mit Bedingung und Quelle im Fokus — ohne Betrag, ohne die Zahl zu ändern.
+ *
+ * SUPERSÄTZE (`domain/superset.ts`): Übungen mit demselben Buchstaben wechseln
+ * sich im Fokus Satz um Satz ab; die Pause startet erst, wenn die Runde voll ist.
  *
  * Fortsetzen: der Zustand (Zeilen, Tausch, Pausenende) geht über `onChange`
  * an den Player, der ihn als laufende Einheit sichert, und kommt über
@@ -164,6 +168,17 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
   const restored = useRef(initial != null && Object.keys(initial.rows).length > 0)
 
   const byId = useMemo(() => new Map((exercises ?? []).map((e) => [e.id, e])), [exercises])
+  const groups = useMemo(() => supersetGroups(session.blocks), [session.blocks])
+  /** Offene und erledigte Sätze je Position, für Abwechseln und Pause im Supersatz. */
+  const counts = (r: Record<number, Row[]>) => {
+    const open: Record<number, number> = {}
+    const done: Record<number, number> = {}
+    for (const [k, list] of Object.entries(r)) {
+      open[Number(k)] = list.filter((x) => !x.done).length
+      done[Number(k)] = list.filter((x) => x.done).length
+    }
+    return { open, done }
+  }
   const parts = session.blocks.map((p, i) => ({ p, i })).filter(({ p }) => loggable(p))
 
   const current = (i: number, p: Part): { id: string | null; name: string } => {
@@ -254,9 +269,15 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
    */
   const tick = (i: number, n: number, p: Part, startRest = false) => {
     const was = rows[i]?.[n]?.done
+    const next = { ...rows, [i]: rows[i].map((row, k) => (k === n ? { ...row, done: !row.done } : row)) }
     setRows((r) => ({ ...r, [i]: r[i].map((row, k) => (k === n ? { ...row, done: !row.done } : row)) }))
     const rest = restOf(p) ?? DEFAULT_REST_S
-    if (startRest && !was && rest) {
+    // Im Supersatz geht es ohne Pause zur nächsten Übung der Runde.
+    const roundDone = (() => {
+      const c = counts(next)
+      return restAfter(i, groups, c.open, c.done)
+    })()
+    if (startRest && !was && rest && roundDone) {
       setNow(Date.now())
       setRestTotal(rest)
       setRestEnd(Date.now() + rest * 1000)
@@ -311,7 +332,10 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
 
   // Der nächste offene Satz: erste Übung mit offenem Satz, dort der erste offene.
   const focus = (() => {
+    const c = counts(rows)
+    const target = nextPart(parts.map(({ i }) => i), groups, c.open, c.done)
     for (const [k, { p, i }] of parts.entries()) {
+      if (i !== target) continue
       const list = rows[i] ?? []
       const n = list.findIndex((r) => !r.done)
       if (n < 0) continue
@@ -346,6 +370,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
           return suggestsIncrease(rule, recent, target) ? { rule, target: target as number, recent } : null
         })(),
         kind: list[n].kind,
+        superset: groups.get(i) ?? null,
         swappable: p.type === 'library_exercise' && exercises != null,
       }
     }
@@ -371,7 +396,10 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
           <div className="mt-3 flex items-center gap-3">
             {focus.image && <img src={focus.image} alt="" decoding="async" className="size-16 shrink-0 rounded-xl object-cover" />}
             <div className="min-w-0">
-              <p className="label-tag">{t('workout.focus.exercise', { n: focus.order, of: parts.length })}</p>
+              <p className="label-tag">
+                {t('workout.focus.exercise', { n: focus.order, of: parts.length })}
+                {focus.superset && <span className="ml-2 rounded-pill bg-accent-quiet px-2 text-accent-text" data-testid="setlog-focus-superset">{t('setlog.superset', { letter: focus.superset })}</span>}
+              </p>
               <p className="font-display text-[30px] leading-none font-bold" data-testid="setlog-focus-name">{focus.name}</p>
             </div>
           </div>
@@ -470,7 +498,10 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
             <li key={i} className="rounded-md border border-line p-3" data-testid={`setlog-part-${i}`}>
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="font-display text-[15px] font-bold" data-testid={`setlog-name-${i}`}>{c.name}</p>
+                  <p className="font-display text-[15px] font-bold" data-testid={`setlog-name-${i}`}>
+                    {groups.get(i) && <span className="mr-2 rounded-pill bg-accent-quiet px-2 align-middle text-[11px] text-accent-text" data-testid={`setlog-superset-${i}`}>{t('setlog.superset', { letter: groups.get(i) })}</span>}
+                    {c.name}
+                  </p>
                   <p className="text-[12px] text-ink-secondary">{p.type === 'library_exercise' ? blockText({ ...p, name: c.name }, t).split(': ').slice(1).join(': ') : p.type === 'exercise' ? blockText(p, t) : ''}</p>
                   {sw && <p className="mt-1 text-[12px] text-accent-text" data-testid={`setlog-swapped-${i}`}>{t('setlog.swappedFrom', { name: sw.fromName })}</p>}
                   {last && <p className="mt-1 text-[12px] text-ink-muted" data-testid={`setlog-last-${i}`}>{t('setlog.last', { day: `${last.day.slice(8, 10)}.${last.day.slice(5, 7)}.`, sets: last.sets.map((s) => [s.weightKg != null ? `${s.weightKg} kg` : '', s.reps != null ? `× ${s.reps}` : '', s.durationS != null ? `${s.durationS} s` : ''].filter(Boolean).join(' ')).join(' · ') })}</p>}

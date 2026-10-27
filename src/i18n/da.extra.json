@@ -444,7 +444,10 @@
           "licence": "Offentligt ejendom (værk af en amerikansk føderal myndighed); kildeangivelse ønskes.",
           "quality": "Analyserede værdier med datastand pr. post. Baseret på det amerikanske marked — uden betydning for råvarer, ikke for forarbejdede fødevarer."
         }
-      }
+      },
+      "openSource": "Open source-komponenter",
+      "openSourceIntro": "Kode og data fra andre projekter, som KYDON bruger, med deres licenser.",
+      "openSourceLink": "Vis meddelelser og licenstekster"
     },
     "privacy": {
       "title": "Privatliv"
@@ -3450,7 +3453,9 @@
       "unknown_session": "Sessionen blev ikke fundet.",
       "no_name": "Angiv et navn.",
       "too_many": "En session rummer højst ti dele.",
-      "bad_sets": "Sæt eller gentagelser er uden for området."
+      "bad_sets": "Sæt eller gentagelser er uden for området.",
+      "not_linkable": "Kun øvelser med sæt kan kobles.",
+      "no_letter": "Alle seks supersæt (A–F) er i brug."
     },
     "ex": {
       "search": "Søg eller skriv en øvelse",
@@ -3459,7 +3464,13 @@
       "reps": "Gentagelser",
       "load": "Belastning (tekst)",
       "add": "Tilføj øvelse"
-    }
+    },
+    "link": "Som supersæt med øvelsen før",
+    "unlink": "Fjern supersæt",
+    "rotation": "Rækkefølge i stedet for ugedage",
+    "rotationWhy": "Træning A, B, C … efter hinanden, uanset hvilken dag du træner. Den næste er altid den næste i rækken.",
+    "slot": "Træning {{letter}}",
+    "slotLabel": "Plads i rækken"
   },
   "gate": {
     "title": "Klar til et planforslag?",
@@ -4016,7 +4027,8 @@
       "title": "Forhåndsvisning · ikke gennemgået: tid til mere vægt?",
       "why": "I dine seneste {{n}} træninger lå du i sidste sæt mindst {{over}} gentagelser over målet ({{target}}): {{reps}}. Hvor meget du øger, bestemmer du.",
       "source": "2-for-2-reglen, NSCA (Haff & Triplett 2016). Endnu ikke fagligt gennemgået."
-    }
+    },
+    "superset": "Supersæt {{letter}}"
   },
   "fit": {
     "match": "Passer til {{sport}}",
@@ -4446,6 +4458,12 @@
       "hypertrophy": "Muskelopbygning",
       "mobility": "Bevægelighed",
       "conditioning": "Kondition"
+    },
+    "fit": {
+      "goals": "Mål: {{list}}",
+      "core": "{{sport}} måler dette i en kernetest ({{list}})",
+      "optional": "{{sport}} måler dette i en ekstra test ({{list}})",
+      "none": "{{sport}}: ingen test for dette i profilen"
     }
   },
   "training": {

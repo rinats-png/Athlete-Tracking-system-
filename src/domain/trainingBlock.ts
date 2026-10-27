@@ -135,8 +135,18 @@ export interface Occurrence {
   done: boolean
 }
 
-/** Alle Termine des Blocks, nach Datum sortiert (gestrichene fehlen). */
-export function occurrences(block: StoredTrainingBlock): Occurrence[] {
+/**
+ * Alle Termine des Blocks, nach Datum sortiert (gestrichene fehlen).
+ *
+ * ROTATION (`block.rotation`, Schema 44): Die Einheiten folgen einander in
+ * ihrer Reihenfolge (`day` = Stelle in der Reihe), nicht nach Wochentagen.
+ * Erledigtes liegt an seinem Trainingstag; das Offene beginnt mit der
+ * nächsten Einheit der Reihe frühestens heute (`today`) bzw. am Tag nach dem
+ * letzten Training und verteilt sich gleichmässig über die Woche. In einer
+ * Rotation gibt es deshalb nichts «Verpasstes» und nichts zu verschieben.
+ */
+export function occurrences(block: StoredTrainingBlock, today?: string): Occurrence[] {
+  if (block.rotation) return rotationOccurrences(block, today)
   const moves = block.moves ?? []
   const out: Occurrence[] = []
   for (let week = 1; week <= block.weeks; week++) {
@@ -150,8 +160,39 @@ export function occurrences(block: StoredTrainingBlock): Occurrence[] {
   return out.sort((a, b) => a.date.localeCompare(b.date) || a.session.day - b.session.day)
 }
 
+/** Rotation: Reihenfolge Woche für Woche, darin nach Stelle; Erledigtes der Reihe nach zugeordnet. */
+function rotationOccurrences(block: StoredTrainingBlock, today?: string): Occurrence[] {
+  const seq: { session: StoredPlannedSession; week: number }[] = []
+  for (let week = 1; week <= block.weeks; week++) {
+    for (const session of [...block.sessions].sort((a, b) => a.day - b.day)) {
+      if (!session.removed && sessionInWeek(session, week, block.weeks)) seq.push({ session, week })
+    }
+  }
+  const taken = new Set<number>()
+  const out: Occurrence[] = []
+  for (const c of [...block.completions].sort((a, b) => a.day.localeCompare(b.day))) {
+    const k = seq.findIndex((x, i) => !taken.has(i) && x.session.id === c.sessionId)
+    if (k < 0) continue
+    taken.add(k)
+    out.push({ session: seq[k].session, week: seq[k].week, planned: c.planDay ?? c.day, date: c.day, moved: false, done: true })
+  }
+  const last = out.reduce((m, o) => (o.date > m ? o.date : m), addDays(block.startDay, -1))
+  let anchor = addDays(last, 1)
+  if (anchor < block.startDay) anchor = block.startDay
+  if (today && anchor < today) anchor = today
+  const perWeek = Math.max(1, seq.filter((x) => x.week === 1).length)
+  let n = 0
+  seq.forEach((x, i) => {
+    if (taken.has(i)) return
+    const date = addDays(anchor, Math.round((n * 7) / perWeek))
+    n++
+    out.push({ session: x.session, week: x.week, planned: date, date, moved: false, done: false })
+  })
+  return out.sort((a, b) => a.date.localeCompare(b.date) || a.session.day - b.session.day)
+}
+
 /** Termine an einem Kalendertag. */
-export const occurrencesOn = (block: StoredTrainingBlock, date: string): Occurrence[] => occurrences(block).filter((o) => o.date === date)
+export const occurrencesOn = (block: StoredTrainingBlock, date: string): Occurrence[] => occurrences(block, date).filter((o) => o.date === date)
 
 /** Offene Termine an einem Tag (aktiver Block). */
 export function openOccurrencesOn(block: StoredTrainingBlock, today: string): Occurrence[] {
@@ -167,7 +208,7 @@ export function openSessionsOn(block: StoredTrainingBlock, today: string): Store
 /** Verpasste Termine: vor heute, nicht erledigt. Sie lassen sich nachholen (verschieben), nie stillschweigend. */
 export function missedOccurrences(block: StoredTrainingBlock, today: string): Occurrence[] {
   if (block.status !== 'active') return []
-  return occurrences(block).filter((o) => !o.done && o.date < today)
+  return occurrences(block, today).filter((o) => !o.done && o.date < today)
 }
 
 /**
@@ -178,7 +219,7 @@ export function missedOccurrences(block: StoredTrainingBlock, today: string): Oc
 export function openToDo(block: StoredTrainingBlock, today: string, horizonDays = 14): { today: Occurrence[]; missed: Occurrence[]; upcoming: Occurrence[] } {
   if (block.status !== 'active') return { today: [], missed: [], upcoming: [] }
   const limit = addDays(today, horizonDays)
-  const open = occurrences(block).filter((o) => !o.done)
+  const open = occurrences(block, today).filter((o) => !o.done)
   return {
     today: open.filter((o) => o.date === today),
     missed: open.filter((o) => o.date < today).reverse(),
@@ -189,6 +230,8 @@ export function openToDo(block: StoredTrainingBlock, today: string, horizonDays 
 /** Einen offenen Termin finden (für den Player: «diese Einheit jetzt»). */
 export function findOpenOccurrence(block: StoredTrainingBlock, sessionId: string, planned: string): Occurrence | null {
   if (block.status !== 'active') return null
+  // In der Rotation hängt das Datum am Trainingstag: die nächste offene Einheit dieser Art gilt.
+  if (block.rotation) return occurrences(block, planned).find((o) => o.session.id === sessionId && !o.done) ?? null
   return occurrences(block).find((o) => o.session.id === sessionId && o.planned === planned && !o.done) ?? null
 }
 
@@ -224,6 +267,8 @@ export function moveWarnings(block: StoredTrainingBlock, sessionId: string, plan
  * geplanten Tag löscht die Verschiebung.
  */
 export function moveOccurrence(block: StoredTrainingBlock, sessionId: string, planned: string, to: string, today: string, now: string): { ok: true; block: StoredTrainingBlock } | { ok: false; error: MoveError } {
+  // Rotation: Termine folgen dem Training, da gibt es nichts zu verschieben.
+  if (block.rotation) return { ok: false, error: 'unknown_occurrence' }
   const all = occurrences(block)
   const self = all.find((o) => o.session.id === sessionId && o.planned === planned)
   if (!self) return { ok: false, error: 'unknown_occurrence' }
@@ -251,6 +296,12 @@ export function weekChecks(block: StoredTrainingBlock, today: string): WeekCheck
   return Array.from({ length: upTo }, (_, i) => {
     const week = i + 1
     const inWeek = active.filter((s) => sessionInWeek(s, week, block.weeks))
+    if (block.rotation) {
+      // Rotation: erledigt ist, was in dieser Kalenderwoche des Blocks trainiert wurde.
+      const from = sessionDate(block, week, 1)
+      const to = sessionDate(block, week, 7)
+      return { week, planned: inWeek.length, done: Math.min(inWeek.length, block.completions.filter((c) => c.day >= from && c.day <= to).length) }
+    }
     const done = inWeek.filter((s) => isDone(block, s.id, sessionDate(block, week, s.day))).length
     return { week, planned: inWeek.length, done }
   })
@@ -337,8 +388,8 @@ export interface CalendarDay {
 }
 
 /** `count` Kalendertage ab `from`, je mit ihren Terminen — unabhängig von Blockwochen. */
-export function calendarDays(block: StoredTrainingBlock, from: string, count: number): CalendarDay[] {
-  const all = occurrences(block)
+export function calendarDays(block: StoredTrainingBlock, from: string, count: number, today?: string): CalendarDay[] {
+  const all = occurrences(block, today)
   return Array.from({ length: count }, (_, i) => {
     const date = dayStr(dayNum(from) + i)
     return { weekday: weekdayOf(date), date, items: all.filter((o) => o.date === date) }
@@ -495,4 +546,11 @@ export function removeExercise(block: StoredTrainingBlock, sessionId: string, in
   const s = block.sessions.find((x) => x.id === sessionId)
   if (!s || s.kind !== 'own' || !s.blocks[index] || s.blocks[index].type !== 'exercise') return { ok: false, error: 'unknown_session' }
   return { ok: true, block: { ...block, updatedAt: now, sessions: block.sessions.map((x) => (x.id === sessionId ? { ...x, blocks: x.blocks.filter((_, i) => i !== index) } : x)) } }
+}
+
+/** Rotation ein- oder ausschalten (eigener Plan). Erledigtes bleibt, wie es ist. */
+export function setRotation(block: StoredTrainingBlock, on: boolean, now: string): StoredTrainingBlock {
+  if (Boolean(block.rotation) === on) return block
+  const { rotation: _drop, ...rest } = block
+  return { ...(on ? { ...rest, rotation: true } : rest), moves: on ? [] : block.moves, updatedAt: now }
 }

@@ -82,7 +82,7 @@ export function PlanCalendarScreen() {
 
   const end = blockEndDay(block)
   const shown = anchor ?? (today < block.startDay ? block.startDay : today > end ? end : today)
-  const all = occurrences(block)
+  const all = occurrences(block, today)
   const picked = all.find((o) => keyOf(o) === pickedKey) ?? null
   const missed = missedOccurrences(block, today)
   const isMissed = (o: Occurrence) => !o.done && o.date < today
@@ -189,7 +189,7 @@ export function PlanCalendarScreen() {
     d.setUTCMonth(d.getUTCMonth() - 1)
     return d.toISOString().slice(0, 10)
   })()
-  const monthDays = calendarDays(block, monthStart, Math.ceil((Date.parse(`${nextMonth}T00:00:00Z`) - Date.parse(`${monthStart}T00:00:00Z`)) / 86_400_000 / 7) * 7)
+  const monthDays = calendarDays(block, monthStart, Math.ceil((Date.parse(`${nextMonth}T00:00:00Z`) - Date.parse(`${monthStart}T00:00:00Z`)) / 86_400_000 / 7) * 7, today)
 
   return (
     <div data-testid="plan-calendar">
@@ -229,7 +229,7 @@ export function PlanCalendarScreen() {
             <p className="text-center font-display text-[16px] font-bold" data-testid="cal-week">{weekLabel}<span className="block text-[12px] font-normal text-ink-secondary">{dm(monday)}–{dm(addDays(monday, 6))}</span></p>
             <button type="button" aria-label={t('cal.next')} onClick={() => setAnchor(addDays(monday, 7))} data-testid="cal-next" className="min-h-11 min-w-11"><ChevronRight size={20} /></button>
           </div>
-          <ul className="space-y-2">{calendarDays(block, monday, 7).map(dayCell)}</ul>
+          <ul className="space-y-2">{calendarDays(block, monday, 7, today).map(dayCell)}</ul>
         </>
       )}
 

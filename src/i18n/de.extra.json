@@ -444,7 +444,10 @@
           "licence": "Gemeinfrei (Werk einer US-Bundesbehörde); Namensnennung erbeten.",
           "quality": "Analysierte Werte mit Datenstand je Eintrag. Auf den US-Markt bezogen — bei Rohware unerheblich, bei verarbeiteten Lebensmitteln nicht."
         }
-      }
+      },
+      "openSource": "Open-Source-Bausteine",
+      "openSourceIntro": "Code und Daten anderer Projekte, die KYDON verwendet, mit ihren Lizenzen.",
+      "openSourceLink": "Hinweise und Lizenztexte anzeigen"
     },
     "privacy": {
       "title": "Datenschutz"
@@ -3450,7 +3453,9 @@
       "unknown_session": "Einheit nicht gefunden.",
       "no_name": "Bitte einen Namen angeben.",
       "too_many": "Mehr als zehn Teile gehen in einer Einheit nicht.",
-      "bad_sets": "Sätze oder Wiederholungen liegen außerhalb des Bereichs."
+      "bad_sets": "Sätze oder Wiederholungen liegen außerhalb des Bereichs.",
+      "not_linkable": "Nur Übungen mit Sätzen lassen sich verbinden.",
+      "no_letter": "Alle sechs Supersätze (A–F) sind vergeben."
     },
     "ex": {
       "search": "Übung suchen oder eintragen",
@@ -3459,7 +3464,13 @@
       "reps": "Wdh.",
       "load": "Last (Text)",
       "add": "Übung hinzufügen"
-    }
+    },
+    "link": "Mit der Übung davor als Supersatz",
+    "unlink": "Supersatz lösen",
+    "rotation": "Reihenfolge statt Wochentage",
+    "rotationWhy": "Einheit A, B, C … nacheinander, egal an welchem Tag du trainierst. Die nächste Einheit ist immer die nächste der Reihe.",
+    "slot": "Einheit {{letter}}",
+    "slotLabel": "Stelle in der Reihe"
   },
   "gate": {
     "title": "Bereit für den Planvorschlag?",
@@ -4016,7 +4027,8 @@
       "title": "Vorschau · ungeprüft: Zeit für mehr Last?",
       "why": "In den letzten {{n}} Einheiten lagst du im letzten Satz je mindestens {{over}} Wiederholungen über dem Ziel ({{target}}): {{reps}}. Um wie viel du steigerst, entscheidest du.",
       "source": "2-für-2-Regel, NSCA (Haff & Triplett 2016). Fachlich noch nicht geprüft."
-    }
+    },
+    "superset": "Supersatz {{letter}}"
   },
   "fit": {
     "match": "Passt zu {{sport}}",
@@ -4446,6 +4458,12 @@
       "hypertrophy": "Muskelaufbau",
       "mobility": "Beweglichkeit",
       "conditioning": "Kondition"
+    },
+    "fit": {
+      "goals": "Ziel: {{list}}",
+      "core": "{{sport}} misst das im Kerntest ({{list}})",
+      "optional": "{{sport}} misst das im Zusatztest ({{list}})",
+      "none": "{{sport}}: kein Test dafür im Profil"
     }
   },
   "training": {

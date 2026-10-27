@@ -444,7 +444,10 @@
           "licence": "Public domain (work of a US federal agency); attribution requested.",
           "quality": "Analysed values with a data date per entry. Based on the US market — irrelevant for raw foods, not for processed ones."
         }
-      }
+      },
+      "openSource": "Open-source components",
+      "openSourceIntro": "Code and data from other projects that KYDON uses, with their licences.",
+      "openSourceLink": "Show notices and licence texts"
     },
     "privacy": {
       "title": "Privacy"
@@ -3450,7 +3453,9 @@
       "unknown_session": "Session not found.",
       "no_name": "Please give a name.",
       "too_many": "A session holds at most ten parts.",
-      "bad_sets": "Sets or reps are out of range."
+      "bad_sets": "Sets or reps are out of range.",
+      "not_linkable": "Only exercises with sets can be linked.",
+      "no_letter": "All six supersets (A–F) are in use."
     },
     "ex": {
       "search": "Search or enter an exercise",
@@ -3459,7 +3464,13 @@
       "reps": "Reps",
       "load": "Load (text)",
       "add": "Add exercise"
-    }
+    },
+    "link": "Superset with the exercise before",
+    "unlink": "Remove superset",
+    "rotation": "Rotation instead of weekdays",
+    "rotationWhy": "Session A, B, C … one after another, whatever day you train. The next session is always the next in the rotation.",
+    "slot": "Session {{letter}}",
+    "slotLabel": "Position in the rotation"
   },
   "gate": {
     "title": "Ready for a plan proposal?",
@@ -4016,7 +4027,8 @@
       "title": "Preview · unreviewed: time for more load?",
       "why": "In your last {{n}} sessions your final set was at least {{over}} reps above the target ({{target}}): {{reps}}. How much to add is your call.",
       "source": "2-for-2 rule, NSCA (Haff & Triplett 2016). Not yet reviewed by an expert."
-    }
+    },
+    "superset": "Superset {{letter}}"
   },
   "fit": {
     "match": "Fits {{sport}}",
@@ -4446,6 +4458,12 @@
       "hypertrophy": "Muscle building",
       "mobility": "Mobility",
       "conditioning": "Conditioning"
+    },
+    "fit": {
+      "goals": "Goal: {{list}}",
+      "core": "{{sport}} measures this in a core test ({{list}})",
+      "optional": "{{sport}} measures this in an optional test ({{list}})",
+      "none": "{{sport}}: no test for this in the profile"
     }
   },
   "training": {

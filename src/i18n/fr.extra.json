@@ -444,7 +444,10 @@
           "licence": "Domaine public (œuvre d'une agence fédérale américaine) ; attribution demandée.",
           "quality": "Valeurs analysées avec une date par entrée. Rapportées au marché américain — sans importance pour les produits bruts, pas pour les transformés."
         }
-      }
+      },
+      "openSource": "Composants open source",
+      "openSourceIntro": "Code et données d’autres projets utilisés par KYDON, avec leurs licences.",
+      "openSourceLink": "Afficher les mentions et les licences"
     },
     "privacy": {
       "title": "Confidentialité"
@@ -3450,7 +3453,9 @@
       "unknown_session": "Séance introuvable.",
       "no_name": "Indique un nom.",
       "too_many": "Une séance contient dix parties au maximum.",
-      "bad_sets": "Séries ou répétitions hors limites."
+      "bad_sets": "Séries ou répétitions hors limites.",
+      "not_linkable": "Seuls les exercices avec des séries peuvent être liés.",
+      "no_letter": "Les six supersets (A–F) sont déjà utilisés."
     },
     "ex": {
       "search": "Chercher ou saisir un exercice",
@@ -3459,7 +3464,13 @@
       "reps": "Rép.",
       "load": "Charge (texte)",
       "add": "Ajouter l’exercice"
-    }
+    },
+    "link": "En superset avec l’exercice précédent",
+    "unlink": "Retirer le superset",
+    "rotation": "Rotation au lieu des jours de la semaine",
+    "rotationWhy": "Séance A, B, C … l’une après l’autre, quel que soit le jour d’entraînement. La suivante est toujours la prochaine de la rotation.",
+    "slot": "Séance {{letter}}",
+    "slotLabel": "Position dans la rotation"
   },
   "gate": {
     "title": "Prêt pour une proposition de plan ?",
@@ -4016,7 +4027,8 @@
       "title": "Aperçu · non vérifié : temps d’augmenter la charge ?",
       "why": "Lors de tes {{n}} dernières séances, ta dernière série dépassait l’objectif ({{target}}) d’au moins {{over}} répétitions : {{reps}}. L’augmentation, c’est toi qui la choisis.",
       "source": "Règle du 2 pour 2, NSCA (Haff & Triplett 2016). Pas encore vérifiée par un expert."
-    }
+    },
+    "superset": "Superset {{letter}}"
   },
   "fit": {
     "match": "Adapté à : {{sport}}",
@@ -4446,6 +4458,12 @@
       "hypertrophy": "Prise de muscle",
       "mobility": "Mobilité",
       "conditioning": "Conditionnement"
+    },
+    "fit": {
+      "goals": "Objectif : {{list}}",
+      "core": "{{sport}} le mesure dans un test clé ({{list}})",
+      "optional": "{{sport}} le mesure dans un test complémentaire ({{list}})",
+      "none": "{{sport}} : aucun test pour cela dans le profil"
     }
   },
   "training": {

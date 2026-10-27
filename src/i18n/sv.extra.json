@@ -444,7 +444,10 @@
           "licence": "Fri (verk av en amerikansk federal myndighet); erkännande önskas.",
           "quality": "Analyserade värden med datum per post. Avser den amerikanska marknaden — ovidkommande för råvaror, inte för bearbetade livsmedel."
         }
-      }
+      },
+      "openSource": "Komponenter med öppen källkod",
+      "openSourceIntro": "Kod och data från andra projekt som KYDON använder, med deras licenser.",
+      "openSourceLink": "Visa meddelanden och licenstexter"
     },
     "privacy": {
       "title": "Integritet"
@@ -3450,7 +3453,9 @@
       "unknown_session": "Passet hittades inte.",
       "no_name": "Ange ett namn.",
       "too_many": "Ett pass rymmer högst tio delar.",
-      "bad_sets": "Set eller repetitioner ligger utanför intervallet."
+      "bad_sets": "Set eller repetitioner ligger utanför intervallet.",
+      "not_linkable": "Bara övningar med set kan kopplas.",
+      "no_letter": "Alla sex superset (A–F) används redan."
     },
     "ex": {
       "search": "Sök eller skriv en övning",
@@ -3459,7 +3464,13 @@
       "reps": "Rep.",
       "load": "Belastning (text)",
       "add": "Lägg till övning"
-    }
+    },
+    "link": "Som superset med övningen innan",
+    "unlink": "Ta bort superset",
+    "rotation": "Ordning i stället för veckodagar",
+    "rotationWhy": "Pass A, B, C … efter varandra, oavsett vilken dag du tränar. Nästa pass är alltid nästa i ordningen.",
+    "slot": "Pass {{letter}}",
+    "slotLabel": "Plats i ordningen"
   },
   "gate": {
     "title": "Redo för ett planförslag?",
@@ -4016,7 +4027,8 @@
       "title": "Förhandsvisning · ej granskad: dags för mer vikt?",
       "why": "Under dina senaste {{n}} pass låg du i sista setet minst {{over}} repetitioner över målet ({{target}}): {{reps}}. Hur mycket du ökar bestämmer du.",
       "source": "2-för-2-regeln, NSCA (Haff & Triplett 2016). Ännu inte fackgranskad."
-    }
+    },
+    "superset": "Superset {{letter}}"
   },
   "fit": {
     "match": "Passar {{sport}}",
@@ -4446,6 +4458,12 @@
       "hypertrophy": "Muskeluppbyggnad",
       "mobility": "Rörlighet",
       "conditioning": "Kondition"
+    },
+    "fit": {
+      "goals": "Mål: {{list}}",
+      "core": "{{sport}} mäter detta i ett kärntest ({{list}})",
+      "optional": "{{sport}} mäter detta i ett tilläggstest ({{list}})",
+      "none": "{{sport}}: inget test för detta i profilen"
     }
   },
   "training": {

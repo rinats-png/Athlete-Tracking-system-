@@ -149,6 +149,34 @@ Ziel und ihre Einheiten. Die Zuordnung ist eine Einordnung zum Finden, keine
 Wirkungsaussage; sie gehört wie die Regeln zum fachlichen Review.
 Prüffall: `tests/search.spec.ts`.
 
+**Ziel und Sportart je Treffer (27. Oktober 2026).** Unter Einheiten und
+Übungen steht, für welche Ziele sie eingeordnet sind («Ziele: Griffkraft,
+Rumpf»). Ist im Profil eine Sportart gewählt, steht dazu, ob deren
+Testprofil das Ziel misst: im Kerntest, als Zusatztest oder nicht
+(`sportFocusRoles`, `focusFit` in `src/domain/search.ts`). Das ist eine
+Aussage über das Testprofil der Sportart, keine Wirkungsaussage über die
+Übung. Prüffall: `tests/catalogProposal.spec.ts`.
+
+## Supersätze und Rotation (27. Oktober 2026, Schema 44)
+
+Vorbild openGym (AGPL, nur Idee, eigene Umsetzung).
+
+- **Supersatz.** Im eigenen Plan verbindet «Mit vorheriger verbinden» eine
+  Übung mit der darüber; die Gruppe bekommt einen Buchstaben (A–F, Feld
+  `superset` am Planteil). Ein Buchstabe allein gilt nicht. Im Player
+  wechseln die Übungen einer Gruppe Satz für Satz ab; der Pausenring läuft
+  erst, wenn die Runde durch ist (`src/domain/superset.ts`).
+- **Rotation statt Wochentage.** Ein Schalter im eigenen Plan
+  (`rotation` am Block): Die Einheiten laufen als Reihe A, B, C … ohne
+  festen Tag. Die nächste offene Einheit ist ab heute dran, die folgenden
+  verteilen sich nach Einheiten je Woche. Nichts gilt als verpasst, nichts
+  wird verschoben; Training an einem beliebigen Tag schiebt die Reihe
+  weiter. Die Wochenprüfung zählt Erledigtes je Kalenderwoche. Ausschalten
+  stellt die Wochentage wieder her (`occurrences` in
+  `src/domain/trainingBlock.ts`).
+
+Prüffall: `tests/supersetRotation.spec.ts`.
+
 ## Offene Bereiche (nachzureichen)
 
 | # | Bereich | Was fehlt | Wer |

@@ -52,7 +52,7 @@ export function PlanHubScreen() {
     const strengths = [...new Set(block.sessions.filter((s) => !s.removed).map((s) => s.evidenceStrength).filter((x): x is NonNullable<typeof x> => x != null))]
     const monday = mondayOf(today)
     const sunday = addDays(monday, 6)
-    const week7 = occurrences(block).filter((o) => o.date >= monday && o.date <= sunday).sort((a, b) => a.date.localeCompare(b.date))
+    const week7 = occurrences(block, today).filter((o) => o.date >= monday && o.date <= sunday).sort((a, b) => a.date.localeCompare(b.date))
     const first = block.sessions.find((s) => !s.removed)
     const image = first ? sessionImage(first) : intentImage(null)
     return { week, current, open, intents, strengths, week7, image, endsIn: daysTo(blockEndDay(block), new Date()) }

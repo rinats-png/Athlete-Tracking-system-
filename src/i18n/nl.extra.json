@@ -444,7 +444,10 @@
           "licence": "Publiek domein (werk van een Amerikaanse federale instantie); naamsvermelding gevraagd.",
           "quality": "Geanalyseerde waarden met datum per vermelding. Gericht op de Amerikaanse markt — niet van belang bij rauwe producten, wel bij bewerkte."
         }
-      }
+      },
+      "openSource": "Opensourceonderdelen",
+      "openSourceIntro": "Code en gegevens van andere projecten die KYDON gebruikt, met hun licenties.",
+      "openSourceLink": "Vermeldingen en licentieteksten tonen"
     },
     "privacy": {
       "title": "Privacy"
@@ -3450,7 +3453,9 @@
       "unknown_session": "Training niet gevonden.",
       "no_name": "Geef een naam op.",
       "too_many": "Een training bevat maximaal tien onderdelen.",
-      "bad_sets": "Sets of herhalingen liggen buiten het bereik."
+      "bad_sets": "Sets of herhalingen liggen buiten het bereik.",
+      "not_linkable": "Alleen oefeningen met sets kunnen worden gekoppeld.",
+      "no_letter": "Alle zes supersets (A–F) zijn in gebruik."
     },
     "ex": {
       "search": "Oefening zoeken of invoeren",
@@ -3459,7 +3464,13 @@
       "reps": "Herh.",
       "load": "Gewicht (tekst)",
       "add": "Oefening toevoegen"
-    }
+    },
+    "link": "Als superset met de oefening ervoor",
+    "unlink": "Superset opheffen",
+    "rotation": "Volgorde in plaats van weekdagen",
+    "rotationWhy": "Training A, B, C … na elkaar, op welke dag je ook traint. De volgende is altijd de volgende in de reeks.",
+    "slot": "Training {{letter}}",
+    "slotLabel": "Plaats in de reeks"
   },
   "gate": {
     "title": "Klaar voor een planvoorstel?",
@@ -4016,7 +4027,8 @@
       "title": "Voorbeeld · ongecontroleerd: tijd voor meer gewicht?",
       "why": "In je laatste {{n}} trainingen zat je in de laatste set telkens minstens {{over}} herhalingen boven het doel ({{target}}): {{reps}}. Hoeveel je verhoogt, bepaal je zelf.",
       "source": "2-voor-2-regel, NSCA (Haff & Triplett 2016). Nog niet inhoudelijk gecontroleerd."
-    }
+    },
+    "superset": "Superset {{letter}}"
   },
   "fit": {
     "match": "Past bij {{sport}}",
@@ -4446,6 +4458,12 @@
       "hypertrophy": "Spieropbouw",
       "mobility": "Mobiliteit",
       "conditioning": "Conditie"
+    },
+    "fit": {
+      "goals": "Doel: {{list}}",
+      "core": "{{sport}} meet dit in een kerntest ({{list}})",
+      "optional": "{{sport}} meet dit in een aanvullende test ({{list}})",
+      "none": "{{sport}}: geen test hiervoor in het profiel"
     }
   },
   "training": {

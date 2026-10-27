@@ -63,9 +63,25 @@ Literatur-Messfehler.
 - Alle neuen Zuordnungen sind Zusatztests. Die Rolle aus der Tabelle steht im
   `documentLabel` („Mastertabelle v2 (Kern)“). Kerntests ändern, was ein
   vollständiges Profil ist — das Hochstufen ist eine eigene Entscheidung.
+- **Nr. 91 ist im Katalog zwei Tests** (27.10.2026): der Labortest
+  `force_velocity_jump_profile` («… (Messsystem)», fertiges Profil aus einem
+  Messsystem, bei Karate) und der Feldtest `fv_profile_jump` (Sprunghöhen mit
+  und ohne Last, Rechnung nach Samozino; Fussball, Basketball, Sprint, Karate).
+  Kein Zusammenlegen: andere Methode, andere Messunsicherheit, gespeicherte
+  Ergebnisse hängen an der Kennung.
+- **Körpergewicht nötig** (`requiresBodyWeight`) gilt nur, wenn eine Kennzahl
+  ohne Körpergewicht nicht berechenbar ist (`load_relative`, VO₂max nach
+  Buchheit). Deshalb gesetzt bei `casualty_drag_20m` und `sandbag_lunges_100m`
+  (dort zusätzlich `load_relative`). Nicht gesetzt, obwohl die Tabelle «ja»
+  sagt: `drop_jump_rsi`, `bosco_jump_60s`, `plyo_push_up_10s`,
+  `pistol_squat_test`, `dips_max_reps`, `inverted_row_max_reps` (keine
+  Kennzahl braucht das Körpergewicht), `seated_med_ball_throw` (Relativweite
+  ohne Quelle), `force_velocity_jump_profile` (Pmax wird in W/kg eingegeben).
 
 ## Offen
 
+- Labortest F-v-Profil: Die Anleitung sagt «CMJ mit Zusatzlast», Samozinos
+  Methode ist für Squat Jumps beschrieben. Fachlich prüfen (Regelprüfprozess).
 - Samozino-Optimum nach Originalgleichung (Anhang Samozino 2012) prüfen.
 - Normwerte, wo es sie gibt (Burpee: Podstawski 2019; Y-Balance: Plisky 2021;
   3MT: Kramer 2020), nach Prüfung des Volltexts aufnehmen.

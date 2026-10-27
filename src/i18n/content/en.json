@@ -8834,5 +8834,13 @@
   "Markers, tape measure, stopwatch or timing gates": {
     "en": "Markers, tape measure, stopwatch or timing gates",
     "de": "Markierungen, Massband, Stoppuhr oder Lichtschranke"
+  },
+  "Force-velocity jump profile (measurement system)": {
+    "en": "Force-velocity jump profile (measurement system)",
+    "de": "Kraft-Geschwindigkeits-Sprungprofil (Messsystem)"
+  },
+  "F-v profile (measurement system)": {
+    "en": "F-v profile (measurement system)",
+    "de": "F-v-Profil (Messsystem)"
   }
 }
