@@ -72,7 +72,11 @@ hellere Flächen. Varianten in `mockups-neu/ruhig/helligkeit/`:
 | C · Tiefgrün | #123129 → #0B1A16 | #15302A | Markenfarbe trägt den Grund |
 | D · Hell + dunkler Sport | #F2F5F3 | weiß; Einheit, Timer, Workout dunkel | Alltag hell, Training im Fokus |
 
-Empfehlung: **A oder C als Dunkel-Thema** und **D als Hell-Thema**; der
+**Entschieden (Auftraggeber, 27.10.): A für Dunkel, D für Hell.** Umgesetzt
+in `src/styles/theme.css` (Flächen, Linien, Atmosphäre; Kontrastprüfung
+`tests/contrast.spec.ts` grün), Aufnahmen in `mockups-neu/farben/`.
+
+Ursprüngliche Empfehlung: A oder C als Dunkel-Thema und D als Hell-Thema; der
 Wechsel folgt der Geräteeinstellung (gibt es schon). Workout und Timer
 bleiben in jedem Fall dunkel: dort zählt Kontrast auf Abstand.
 

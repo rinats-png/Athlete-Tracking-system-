@@ -9,6 +9,7 @@ Stand: 27. Oktober 2026
 
 ## Beschlossen (eine Zeile: was und warum)
 
+- Farben: Dunkel = A «Lichtschein», Hell = D «hell, Sport dunkel» (Auftraggeber, 27.10.; umgesetzt).
 - Vollbild-Workout: Ansatz A + C mit Querformat und Sperre; Migration 46 für das Ergebnis; Sportfoto, wo eine Übung kein Foto hat (Auftraggeber, 27.10.).
 - Keine Dienst- oder Behördenstandards (Polizei, Militär): nicht wissenschaftlich hergeleitet (Auftraggeber, 27.10.).
 - Startpaket-Grenze 1500 KB: Puffer für den Ausbau (Auftraggeber, 27.10.).
@@ -24,7 +25,7 @@ Stand: 27. Oktober 2026
 | Hantel: Detektor trainieren oder Marker an der Scheibe? | bestimmt, wie die Hantelgeschwindigkeit gemessen wird |
 | Fußaufsatzwinkel mit Rang «Orientierung» statt «gemessen»? | Studienlage zeigt schwache Übereinstimmung (Boise State, 2026) |
 | Reaktionszeit als eigener Test (mit Geräteangabe, ohne Bewertung)? | im Check-in abgelehnt, Entscheidung offen |
-| Ruhiges Design: Helligkeit A/B/C/D wählen; Navigation (4 Bereiche + Start, «Mehr» hinter Avatar) ok? Titelfotos weg? | Entwurf und Regeln in `docs/design-ruhig.md` |
+| Ruhiges Design: Navigation (4 Bereiche + Start, «Mehr» hinter Avatar) ok? Titelfotos weg? | Entwurf und Regeln in `docs/design-ruhig.md` |
 | Pages/Actions bei privatem Repo prüfen | GitHub Pages braucht dafür einen bezahlten Plan; Actions-Minuten zählen |
 
 ## Wartet auf mich
