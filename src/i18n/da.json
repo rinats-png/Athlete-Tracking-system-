@@ -1289,7 +1289,9 @@
     "test": "Gennemfør en test",
     "result": "Indtast et resultat",
     "import": "Importér fra et regneark",
-    "session": "Opret en session"
+    "session": "Opret en session",
+    "training": "Start træning",
+    "timer": "Timer"
   },
   "spectrum": {
     "higherBetter": "højere er bedre",
@@ -2104,7 +2106,8 @@
     "freeTitle": "Fri træning",
     "freeSub": "Uden plan, gemmes — også uden Plus.",
     "freeLabel": "Uden plan",
-    "otherDays": "Andre dage og flere veje"
+    "otherDays": "Andre dage og flere veje",
+    "timer": "Timer"
   },
   "search": {
     "open": "Søg"

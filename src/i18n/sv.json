@@ -1289,7 +1289,9 @@
     "test": "Genomför ett test",
     "result": "Ange ett resultat",
     "import": "Importera från ett kalkylblad",
-    "session": "Skapa ett tillfälle"
+    "session": "Skapa ett tillfälle",
+    "training": "Starta träning",
+    "timer": "Timer"
   },
   "spectrum": {
     "higherBetter": "högre är bättre",
@@ -2104,7 +2106,8 @@
     "freeTitle": "Fri träning",
     "freeSub": "Utan plan, sparas — även utan Plus.",
     "freeLabel": "Utan plan",
-    "otherDays": "Andra dagar och fler vägar"
+    "otherDays": "Andra dagar och fler vägar",
+    "timer": "Timer"
   },
   "search": {
     "open": "Sök"

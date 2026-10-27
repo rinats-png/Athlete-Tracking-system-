@@ -4537,5 +4537,16 @@
       "more": "mycket",
       "relative": "I förhållande till din mest belastade muskel den här veckan, inget mål."
     }
+  },
+  "quickTimer": {
+    "title": "Timer",
+    "close": "Stäng timern (fortsätter)",
+    "countdown": "Nedräkning",
+    "stopwatch": "Stoppur",
+    "done": "Tiden är ute",
+    "pause": "Pausa",
+    "resume": "Fortsätt",
+    "stop": "Stoppa timern",
+    "toClock": "Rondklocka: ronder, Tabata, EMOM, AMRAP, intervaller"
   }
 }

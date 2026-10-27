@@ -4537,5 +4537,16 @@
       "more": "veel",
       "relative": "Gemeten aan je meest belaste spier van deze week, geen streefwaarde."
     }
+  },
+  "quickTimer": {
+    "title": "Timer",
+    "close": "Timer sluiten (loopt door)",
+    "countdown": "Aftellen",
+    "stopwatch": "Stopwatch",
+    "done": "Tijd om",
+    "pause": "Pauzeren",
+    "resume": "Verder",
+    "stop": "Timer stoppen",
+    "toClock": "Rondetimer: rondes, Tabata, EMOM, AMRAP, intervallen"
   }
 }

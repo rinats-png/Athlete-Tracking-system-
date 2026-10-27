@@ -4537,5 +4537,16 @@
       "more": "mye",
       "relative": "Målt mot den mest belastede muskelen din denne uka, ikke et mål."
     }
+  },
+  "quickTimer": {
+    "title": "Timer",
+    "close": "Lukk timeren (går videre)",
+    "countdown": "Nedtelling",
+    "stopwatch": "Stoppeklokke",
+    "done": "Tiden er ute",
+    "pause": "Pause",
+    "resume": "Fortsett",
+    "stop": "Stopp timeren",
+    "toClock": "Rundeklokke: runder, Tabata, EMOM, AMRAP, intervaller"
   }
 }

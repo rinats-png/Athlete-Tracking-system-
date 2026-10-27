@@ -4537,5 +4537,16 @@
       "more": "beaucoup",
       "relative": "Par rapport à ton muscle le plus sollicité cette semaine, pas un objectif."
     }
+  },
+  "quickTimer": {
+    "title": "Minuteur",
+    "close": "Fermer le minuteur (il continue)",
+    "countdown": "Compte à rebours",
+    "stopwatch": "Chronomètre",
+    "done": "Temps écoulé",
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "stop": "Arrêter le minuteur",
+    "toClock": "Minuteur de rounds : rounds, Tabata, EMOM, AMRAP, intervalles"
   }
 }

@@ -4537,5 +4537,16 @@
       "more": "mucho",
       "relative": "Relativo a tu músculo más trabajado esta semana, no es un objetivo."
     }
+  },
+  "quickTimer": {
+    "title": "Temporizador",
+    "close": "Cerrar temporizador (sigue corriendo)",
+    "countdown": "Cuenta atrás",
+    "stopwatch": "Cronómetro",
+    "done": "Tiempo",
+    "pause": "Pausa",
+    "resume": "Seguir",
+    "stop": "Parar temporizador",
+    "toClock": "Temporizador de rondas: rondas, Tabata, EMOM, AMRAP, intervalos"
   }
 }

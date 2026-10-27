@@ -4537,5 +4537,16 @@
       "more": "viel",
       "relative": "Gemessen an deinem meistbelasteten Muskel dieser Woche, kein Zielwert."
     }
+  },
+  "quickTimer": {
+    "title": "Timer",
+    "close": "Timer schliessen (läuft weiter)",
+    "countdown": "Countdown",
+    "stopwatch": "Stoppuhr",
+    "done": "Zeit um",
+    "pause": "Anhalten",
+    "resume": "Weiter",
+    "stop": "Timer beenden",
+    "toClock": "Rundenuhr: Runden, Tabata, EMOM, AMRAP, Intervalle"
   }
 }

@@ -1289,7 +1289,9 @@
     "test": "Réaliser un test",
     "result": "Saisir un résultat",
     "import": "Importer depuis un tableur",
-    "session": "Créer une session"
+    "session": "Créer une session",
+    "training": "Démarrer l'entraînement",
+    "timer": "Minuteur"
   },
   "spectrum": {
     "higherBetter": "plus haut est mieux",
@@ -2104,7 +2106,8 @@
     "freeTitle": "Entraînement libre",
     "freeSub": "Sans plan, enregistré — même sans Plus.",
     "freeLabel": "Sans plan",
-    "otherDays": "Autres jours et autres options"
+    "otherDays": "Autres jours et autres options",
+    "timer": "Minuteur"
   },
   "search": {
     "open": "Rechercher"

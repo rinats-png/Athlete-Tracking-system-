@@ -4537,5 +4537,16 @@
       "more": "meget",
       "relative": "I forhold til din mest belastede muskel denne uge, ikke et mål."
     }
+  },
+  "quickTimer": {
+    "title": "Timer",
+    "close": "Luk timer (kører videre)",
+    "countdown": "Nedtælling",
+    "stopwatch": "Stopur",
+    "done": "Tiden er gået",
+    "pause": "Pause",
+    "resume": "Fortsæt",
+    "stop": "Stop timer",
+    "toClock": "Rundeur: runder, Tabata, EMOM, AMRAP, intervaller"
   }
 }

@@ -251,7 +251,7 @@ test.describe('Action Orb', () => {
     // Beschriftet, nicht nur Symbol: ein Symbolfächer ist beim ersten Mal
     // ein Rätsel.
     await expect(page.getByRole('button', { name: 'Test durchführen' })).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Aus Tabelle übernehmen' })).toBeVisible()
+    await expect(page.getByTestId('orb-timer').filter({ visible: true })).toBeVisible()
 
     await page.keyboard.press('Escape')
     await expect(page.getByRole('button', { name: 'Test durchführen' })).toBeHidden()

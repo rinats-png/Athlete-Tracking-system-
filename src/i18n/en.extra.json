@@ -4537,5 +4537,16 @@
       "more": "more",
       "relative": "Relative to your most-trained muscle this week, not a target."
     }
+  },
+  "quickTimer": {
+    "title": "Timer",
+    "close": "Close timer (keeps running)",
+    "countdown": "Countdown",
+    "stopwatch": "Stopwatch",
+    "done": "Time's up",
+    "pause": "Pause",
+    "resume": "Resume",
+    "stop": "Stop timer",
+    "toClock": "Round timer: rounds, Tabata, EMOM, AMRAP, intervals"
   }
 }

@@ -1289,7 +1289,9 @@
     "test": "Test uitvoeren",
     "result": "Resultaat invoeren",
     "import": "Importeren uit een spreadsheet",
-    "session": "Sessie aanmaken"
+    "session": "Sessie aanmaken",
+    "training": "Training starten",
+    "timer": "Timer"
   },
   "spectrum": {
     "higherBetter": "hoger is beter",
@@ -2104,7 +2106,8 @@
     "freeTitle": "Vrije training",
     "freeSub": "Zonder plan, wordt opgeslagen — ook zonder Plus.",
     "freeLabel": "Zonder plan",
-    "otherDays": "Andere dagen en meer mogelijkheden"
+    "otherDays": "Andere dagen en meer mogelijkheden",
+    "timer": "Timer"
   },
   "search": {
     "open": "Zoeken"

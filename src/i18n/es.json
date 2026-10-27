@@ -1289,7 +1289,9 @@
     "test": "Realizar un test",
     "result": "Introducir un resultado",
     "import": "Importar desde hoja de cálculo",
-    "session": "Crear una sesión"
+    "session": "Crear una sesión",
+    "training": "Empezar entrenamiento",
+    "timer": "Temporizador"
   },
   "spectrum": {
     "higherBetter": "más alto es mejor",
@@ -2104,7 +2106,8 @@
     "freeTitle": "Entrenamiento libre",
     "freeSub": "Sin plan, se guarda — también sin Plus.",
     "freeLabel": "Sin plan",
-    "otherDays": "Otros días y más opciones"
+    "otherDays": "Otros días y más opciones",
+    "timer": "Temporizador"
   },
   "search": {
     "open": "Buscar"

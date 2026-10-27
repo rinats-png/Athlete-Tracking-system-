@@ -1289,7 +1289,9 @@
     "test": "Run a test",
     "result": "Enter a result",
     "import": "Import from a spreadsheet",
-    "session": "Create a session"
+    "session": "Create a session",
+    "training": "Start training",
+    "timer": "Timer"
   },
   "spectrum": {
     "higherBetter": "higher is better",
@@ -2104,7 +2106,8 @@
     "freeTitle": "Free training",
     "freeSub": "No plan, still saved — even without Plus.",
     "freeLabel": "No plan",
-    "otherDays": "Other days and more options"
+    "otherDays": "Other days and more options",
+    "timer": "Timer"
   },
   "search": {
     "open": "Search"

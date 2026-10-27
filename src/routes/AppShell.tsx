@@ -15,6 +15,7 @@ import { WhatsNewDialog } from '@/features/whatsNew/WhatsNewDialog'
 import { useAutoSync } from '@/features/shared/useAutoSync'
 import { SyncAttentionNotice } from '@/features/shared/SyncAttentionNotice'
 import { useActiveWorkout } from '@/lib/activeWorkout'
+import { useQuickTimer, useQuickTimerOpen } from '@/lib/quickTimer'
 
 // Nur nachgeladen, wenn beim Laden etwas zu melden war — das Startpaket
 // bleibt so unter seiner Grenze (tests/loading.spec.ts).
@@ -24,6 +25,9 @@ const DataLoadNotice = lazy(() =>
 
 // «Training läuft»: nur nachgeladen, wenn eine Einheit läuft.
 const ActiveWorkoutBar = lazy(() => Promise.all([import('@/features/workout/ActiveWorkoutBar'), loadExtra()]).then(([m]) => m))
+
+// Timer für überall: nur nachgeladen, wenn er läuft oder geöffnet wird.
+const QuickTimerPanel = lazy(() => Promise.all([import('@/features/workout/QuickTimerPanel'), loadExtra()]).then(([m]) => m))
 
 /**
  * App-Hülle: Kopfzeile, Inhalt, Navigationsleiste.
@@ -44,6 +48,8 @@ export function AppShell() {
   usePageTracking(pathname)
   const { mode, storageBlocked, role, loadReport } = useAppData()
   const workout = useActiveWorkout()
+  const timer = useQuickTimer()
+  const [timerOpen, setTimerOpen] = useQuickTimerOpen()
   // Auf dem eigenen Bildschirm der Einheit (und in der Zusammenfassung) braucht es die Leiste nicht.
   const showWorkout = workout != null && !pathname.startsWith(workout.path.split('?')[0]) && pathname !== '/plan/fertig'
   const items = navItemsFor(role)
@@ -113,6 +119,11 @@ export function AppShell() {
       </main>
 
       <WhatsNewDialog />
+      {(timer || timerOpen) && (
+        <Suspense fallback={null}>
+          <QuickTimerPanel timer={timer} open={timerOpen} onOpen={() => setTimerOpen(true)} onClose={() => setTimerOpen(false)} />
+        </Suspense>
+      )}
       <ActionOrb />
       <BottomNav active={dockActive} items={dock} onNavigate={(key) => navigate(pathForNavKey(key))} />
     </div>

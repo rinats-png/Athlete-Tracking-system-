@@ -1,7 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { ClipboardList, Plus, Table, Target } from 'lucide-react'
+import { ClipboardList, Dumbbell, Plus, Target, Timer } from 'lucide-react'
+import { planEnabled } from '@/domain/planMode'
+import { openQuickTimer } from '@/lib/quickTimer'
 import { cn } from '@/lib/utils'
 
 /**
@@ -11,9 +13,11 @@ import { cn } from '@/lib/utils'
  * Schliessen in den Orb zurück. Die Bewegung ist die Aussage: die Aktionen
  * KOMMEN aus diesem Knopf, sie erscheinen nicht daneben.
  *
- * Bewusst vier Einträge und keine acht. Ein Fächer, den man lesen muss,
+ * Bewusst fünf Einträge und keine acht. Ein Fächer, den man lesen muss,
  * ist kein Schnellzugriff mehr — und alles, was hier fehlt, steht ohnehin
- * einen Tipp weiter in der Diagnostik.
+ * einen Tipp weiter. Oben, wie in jeder Trainings-App: «Training starten»
+ * und der Timer, der auf jedem Bildschirm läuft (27. Oktober 2026). «Aus
+ * Tabelle übernehmen» steht dafür im Profil.
  *
  * PLATZ: Der Knopf überdeckt nie Inhalt. Als schwebender Knopf über dem
  * Inhalt lag er über den Treffern der Listen (Suche) und verdeckte dort den
@@ -53,11 +57,12 @@ export function ActionOrb({ placement = 'dock' }: { placement?: 'dock' | 'header
   }, [open])
 
   const actions = [
+    ...(planEnabled() ? [{ key: 'training', icon: Dumbbell, to: '/plan/start' }] : []),
+    { key: 'timer', icon: Timer, to: null },
     { key: 'test', icon: ClipboardList, to: '/diagnostik' },
     { key: 'result', icon: Target, to: '/tests' },
-    { key: 'import', icon: Table, to: '/profil/import' },
     { key: 'session', icon: Plus, to: '/diagnostik/neu' },
-  ] as const
+  ] as const satisfies readonly { key: string; icon: typeof Plus; to: string | null }[]
 
   const header = placement === 'header'
 
@@ -74,7 +79,8 @@ export function ActionOrb({ placement = 'dock' }: { placement?: 'dock' | 'header
           : // Leiste: auf Höhe der Schiene (84 px über dem sicheren Bereich),
             // mittig in ihr — nicht über dem Inhalt. Die Schiene ist 84 px
             // hoch, der Knopf 56 px: 14 px Luft oben und unten.
-            'fixed right-3 z-50 bottom-[calc(env(safe-area-inset-bottom)+14px)] lg:hidden',
+            // Spalte rechtsbündig: der Knopf bleibt unter dem Fächer an seinem Platz, auch wenn eine Aktion breiter ist.
+            'fixed right-3 z-50 bottom-[calc(env(safe-area-inset-bottom)+14px)] flex flex-col items-end lg:hidden',
       )}
     >
       <ul
@@ -101,8 +107,10 @@ export function ActionOrb({ placement = 'dock' }: { placement?: 'dock' | 'header
               type="button"
               onClick={() => {
                 setOpen(false)
-                navigate(action.to)
+                if (action.to) navigate(action.to)
+                else openQuickTimer()
               }}
+              data-testid={`orb-${action.key}`}
               className={cn(
                 'flex min-h-11 items-center gap-2.5 rounded-pill border border-line px-4 py-2',
                 'bg-glass-strong text-[14px] shadow-elev-2 backdrop-blur-xl',
