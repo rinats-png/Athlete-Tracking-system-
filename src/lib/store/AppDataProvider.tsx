@@ -177,6 +177,8 @@ export interface AppDataValue {
   logFreeSession: (input: { day: string; title: string; durationMin: number; rpe: number; kind: 'strength' | 'endurance'; sets?: StoredPlanCompletion['sets'] }) => void
   /** Aktivitäten aus einem Import übernehmen; schon vorhandene (gleiche Kennung) bleiben, wie sie sind. Gibt die Zahl neuer zurück. */
   importActivities: (list: StoredActivity[]) => number
+  /** Einheiten aus Strong/Hevy übernehmen; schon vorhandene (gleiche Kennung) bleiben unberührt. Gibt die Zahl der neuen zurück. */
+  importWorkouts: (list: Omit<StoredWorkout, 'createdAt' | 'updatedAt'>[]) => number
   /** Alle importierten Aktivitäten des aktiven Athleten löschen. */
   clearActivities: () => void
   activities: StoredActivity[]
@@ -734,6 +736,17 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             a.id === current.activeAthleteId ? { ...a, activities: [...a.activities, ...fresh].sort((x, y) => x.startedAt.localeCompare(y.startedAt)) } : a,
           ),
         })
+        return fresh.length
+      },
+      importWorkouts: (list) => {
+        const current = storeRef.current
+        const active = current.athletes.find((a) => a.id === current.activeAthleteId)
+        const have = new Set((active?.workouts ?? []).map((w) => w.id))
+        const now = new Date().toISOString()
+        // Ohne Dauer und RPE entsteht keine Tagebuch-Einheit: die Last käme sonst aus einer Schätzung.
+        const fresh: StoredWorkout[] = list.filter((w) => !have.has(w.id)).map((w) => ({ ...w, diarySessionId: null, createdAt: now, updatedAt: now }))
+        if (fresh.length === 0) return 0
+        commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, workouts: [...a.workouts, ...fresh] } : a)) })
         return fresh.length
       },
       clearActivities: () => {

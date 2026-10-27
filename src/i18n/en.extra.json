@@ -4420,5 +4420,33 @@
       "mobility": "Mobility",
       "conditioning": "Conditioning"
     }
+  },
+  "training": {
+    "import": {
+      "title": "Import from Strong or Hevy",
+      "why": "Your sets from another app. The file is read on your device only; nothing is kept until you confirm.",
+      "choose": "Choose CSV export",
+      "formats": "Strong: Settings → Export data. Hevy: Profile → Settings → Export data (workouts).",
+      "unreadable": "This file is not a Strong or Hevy export, or it contains no sets with repetitions.",
+      "source": {
+        "strong": "Strong",
+        "hevy": "Hevy"
+      },
+      "summary": "{{source}}: {{n}} sessions with {{sets}} sets from {{from}} to {{to}}",
+      "pounds": "Weights in pounds, converted to kilograms.",
+      "matched_one": "{{count}} exercise matched to a catalogue exercise",
+      "matched_other": "{{count}} exercises matched to catalogue exercises",
+      "unmatched_one": "{{count}} exercise stays custom (name not unique in the catalogue)",
+      "unmatched_other": "{{count}} exercises stay custom (name not unique in the catalogue)",
+      "noReps_one": "{{count}} set without repetitions (time or distance) not imported.",
+      "noReps_other": "{{count}} sets without repetitions (time or distance) not imported.",
+      "invalid_one": "{{count}} row without a readable date or with impossible values skipped.",
+      "invalid_other": "{{count}} rows without a readable date or with impossible values skipped.",
+      "trimmed_one": "{{count}} set or exercise above the limit of 20 per session trimmed.",
+      "trimmed_other": "{{count}} sets or exercises above the limit of 20 per session trimmed.",
+      "added_one": "{{count}} session imported.",
+      "added_other": "{{count}} sessions imported.",
+      "addedNone": "Nothing new: all sessions were already there."
+    }
   }
 }

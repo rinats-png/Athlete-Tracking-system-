@@ -7,7 +7,8 @@ Herkunft, Lizenz und Nutzung jeder Quelle: docs/fremdquellen.md im Repository.
 --------------------------------------------------------------------
 1. GymCoach — https://github.com/gymcoach-app/gymcoach
    Genutzt als Vorlage für: Leser für FIT-, GPX- und TCX-Dateien
-   (src/domain/activityFiles.ts).
+   (src/domain/activityFiles.ts), Leser für Strong- und Hevy-Exporte
+   (src/domain/workoutImport.ts).
    Der Code wurde für KYDON neu geschrieben und angepasst; Aufbau,
    Sicherheitsregeln und Testdaten stammen aus GymCoach.
 
@@ -32,3 +33,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+--------------------------------------------------------------------
+2. free-exercise-db — https://github.com/yuhonas/free-exercise-db
+   Genutzt für: englische Übungsnamen als Suchwörter
+   (src/data/exerciseAliases.ts). Gemeinfrei (Unlicense); ein Hinweis ist
+   nicht verlangt und steht hier der Nachvollziehbarkeit halber.

@@ -4420,5 +4420,33 @@
       "mobility": "Rörlighet",
       "conditioning": "Kondition"
     }
+  },
+  "training": {
+    "import": {
+      "title": "Hämta från Strong eller Hevy",
+      "why": "Dina set från en annan app. Filen läses bara på din enhet; inget sparas förrän du bekräftar.",
+      "choose": "Välj CSV-export",
+      "formats": "Strong: Inställningar → Exportera data. Hevy: Profil → Inställningar → Exportera data (pass).",
+      "unreadable": "Filen är ingen export från Strong eller Hevy, eller så innehåller den inga set med repetitioner.",
+      "source": {
+        "strong": "Strong",
+        "hevy": "Hevy"
+      },
+      "summary": "{{source}}: {{n}} pass med {{sets}} set från {{from}} till {{to}}",
+      "pounds": "Vikter i pund, omräknade till kilogram.",
+      "matched_one": "{{count}} övning kopplad till en katalogövning",
+      "matched_other": "{{count}} övningar kopplade till katalogövningar",
+      "unmatched_one": "{{count}} övning förblir fri (namnet inte entydigt i katalogen)",
+      "unmatched_other": "{{count}} övningar förblir fria (namnet inte entydigt i katalogen)",
+      "noReps_one": "{{count}} set utan repetitioner (tid eller sträcka) hämtades inte.",
+      "noReps_other": "{{count}} set utan repetitioner (tid eller sträcka) hämtades inte.",
+      "invalid_one": "{{count}} rad utan läsbart datum eller med omöjliga värden hoppades över.",
+      "invalid_other": "{{count}} rader utan läsbart datum eller med omöjliga värden hoppades över.",
+      "trimmed_one": "{{count}} set eller övning över gränsen på 20 per pass togs bort.",
+      "trimmed_other": "{{count}} set eller övningar över gränsen på 20 per pass togs bort.",
+      "added_one": "{{count}} pass hämtat.",
+      "added_other": "{{count}} pass hämtade.",
+      "addedNone": "Inget nytt: alla pass fanns redan."
+    }
   }
 }

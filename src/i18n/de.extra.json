@@ -4420,5 +4420,33 @@
       "mobility": "Beweglichkeit",
       "conditioning": "Kondition"
     }
+  },
+  "training": {
+    "import": {
+      "title": "Aus Strong oder Hevy übernehmen",
+      "why": "Deine Sätze aus einer anderen App. Die Datei wird nur auf deinem Gerät gelesen; übernommen wird erst, wenn du es bestätigst.",
+      "choose": "CSV-Export wählen",
+      "formats": "Strong: Einstellungen → Daten exportieren. Hevy: Profil → Einstellungen → Daten exportieren (Workouts).",
+      "unreadable": "Diese Datei ist kein Export von Strong oder Hevy, oder sie enthält keine Sätze mit Wiederholungen.",
+      "source": {
+        "strong": "Strong",
+        "hevy": "Hevy"
+      },
+      "summary": "{{source}}: {{n}} Einheiten mit {{sets}} Sätzen vom {{from}} bis {{to}}",
+      "pounds": "Gewichte in Pfund, in Kilogramm umgerechnet.",
+      "matched_one": "{{count}} Übung einer Katalogübung zugeordnet",
+      "matched_other": "{{count}} Übungen Katalogübungen zugeordnet",
+      "unmatched_one": "{{count}} Übung bleibt frei (Name nicht eindeutig im Katalog)",
+      "unmatched_other": "{{count}} Übungen bleiben frei (Name nicht eindeutig im Katalog)",
+      "noReps_one": "{{count}} Satz ohne Wiederholungen (Zeit oder Strecke) nicht übernommen.",
+      "noReps_other": "{{count}} Sätze ohne Wiederholungen (Zeit oder Strecke) nicht übernommen.",
+      "invalid_one": "{{count}} Zeile ohne lesbares Datum oder mit unmöglichen Werten übersprungen.",
+      "invalid_other": "{{count}} Zeilen ohne lesbares Datum oder mit unmöglichen Werten übersprungen.",
+      "trimmed_one": "{{count}} Satz oder Übung über der Grenze von 20 je Einheit gekürzt.",
+      "trimmed_other": "{{count}} Sätze oder Übungen über der Grenze von 20 je Einheit gekürzt.",
+      "added_one": "{{count}} Einheit übernommen.",
+      "added_other": "{{count}} Einheiten übernommen.",
+      "addedNone": "Nichts Neues: alle Einheiten waren schon da."
+    }
   }
 }

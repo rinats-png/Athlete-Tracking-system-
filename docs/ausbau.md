@@ -170,6 +170,14 @@ Zeitreihe wie ein Sprint oder ein Cooper-Test, mit demselben Fehlerband.
 
 → *Plus*
 
+
+**Import und Satzarten (27. Oktober 2026).** Das Trainingslog übernimmt
+Exporte aus Strong und Hevy (`src/domain/workoutImport.ts`): Vorschau mit
+offener Zuordnung der Übungen, freie Übung bei nicht eindeutigem Namen, kein
+zweites Anlegen bei erneutem Import. Sätze tragen eine Satzart (Aufwärmen,
+Drop; Schema 43); Aufwärmsätze zählen weder ins Volumen noch in den e1RM noch
+in die Sätze je Muskel. Englische Namen (`src/data/exerciseAliases.ts`) gelten
+auch in der Übungssuche und in der Suche über alles.
 ### S3 · Cockpit und Decision-Log
 
 *Höchste Zahlungsbereitschaft.*

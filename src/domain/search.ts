@@ -20,6 +20,7 @@ import type { TestDefinition } from '@/data/testCatalog'
 import type { Discipline } from '@/data/sportProfiles'
 import type { LibraryExercise, PlanHead, PlanWeek } from '@/domain/libraryTypes'
 import { DIMS_OF_GOAL, GOALS_OF_DISCIPLINE, fold } from '@/domain/library'
+import { aliasesOfRegistryExercise } from '@/data/exerciseAliases'
 import {
   EXTRA_FOCI_OF_PLAN_GOAL,
   EXTRA_TEST_FOCI,
@@ -50,6 +51,8 @@ export interface SearchDoc {
   /** Normalisierter Begleittext: Plan, Sportarten, Inhalt der Einheit. */
   secondary: string
   focus: TrainingFocus[]
+  /** Weitere Namen, je für sich normalisiert: Trifft die Eingabe einen genau, zählt das wie der Name selbst. */
+  aliases?: string[]
   /** Nur bei Einheiten: wo sie im Plan steht, damit der Player sie bauen kann. */
   session?: { planId: string; planTitle: string; goal: string; template: string; week: number; index: number }
   /** Nur bei Tests: die Sportarten, zu denen er gehört. */
@@ -145,9 +148,11 @@ export function exerciseDocs(exercises: LibraryExercise[]): SearchDoc[] {
     kind: 'exercise',
     id: e.id,
     name: e.name,
-    primary: normalizeSearch(e.name),
+    // Mit englischen und weiteren Namen: «bench press» findet das Bankdrücken auch auf Deutsch.
+    primary: normalizeSearch([e.name, ...aliasesOfRegistryExercise(e.id)].join(' ')),
     secondary: normalizeSearch(e.section),
     focus: exerciseFoci(e),
+    aliases: aliasesOfRegistryExercise(e.id).map(normalizeSearch),
   }))
 }
 
@@ -243,7 +248,7 @@ export function scoreDoc(doc: SearchDoc, query: string, queryFoci: TrainingFocus
     else if (focusOfQuery(w).some((f) => doc.focus.includes(f))) score += 10
     else return null
   }
-  if (doc.primary === q) score += 100
+  if (doc.primary === q || doc.aliases?.includes(q)) score += 100
   else if (doc.primary.startsWith(q)) score += 50
   else if (name.includes(` ${q}`)) score += 25
   return score

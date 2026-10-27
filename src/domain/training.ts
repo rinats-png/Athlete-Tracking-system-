@@ -19,6 +19,11 @@ import type { TrendPoint } from '@/types/domain'
  *   vergleich   nennt es «Plateau prüfen» — hier heisst es nur, was es ist:
  *               «unverändert», mit Zahl.
  *
+ * AUFWÄRMSÄTZE (Satzart `warmup`, ab Schema 43) zählen nirgends: nicht im
+ * Volumen, nicht als Satz je Muskel, nicht im e1RM. Sie stehen im Log, damit
+ * die Einheit vollständig ist, sind aber keine Arbeit im Sinn von v4.
+ * Drop-Sätze sind Arbeitssätze und zählen.
+ *
  * Ein e1RM ist eine SCHÄTZUNG, kein Messwert. Er steht deshalb nicht im
  * Leistungsprofil neben einem gemessenen 1RM und bekommt keine Referenz —
  * zwei Zahlen mit demselben Namen und verschiedener Herkunft wären ein
@@ -35,16 +40,22 @@ export function e1rm(set: Pick<StoredWorkoutSet, 'weightKg' | 'reps' | 'rir'>): 
   return set.weightKg * (1 + effort / 30)
 }
 
+/** Arbeitssatz: alles ausser Aufwärmen. Ein Satz ohne Satzart ist ein Arbeitssatz. */
+export function isWorkSet(set: Pick<StoredWorkoutSet, 'kind'>): boolean {
+  return set.kind !== 'warmup'
+}
+
 export function setVolume(set: Pick<StoredWorkoutSet, 'weightKg' | 'reps'>): number {
   return set.weightKg * set.reps
 }
 
 export function workoutVolume(workout: Pick<StoredWorkout, 'exercises'>): number {
-  return workout.exercises.reduce((sum, ex) => sum + ex.sets.reduce((s, set) => s + setVolume(set), 0), 0)
+  return workout.exercises.reduce((sum, ex) => sum + ex.sets.filter(isWorkSet).reduce((s, set) => s + setVolume(set), 0), 0)
 }
 
+/** Arbeitssätze einer Einheit. */
 export function workoutSetCount(workout: Pick<StoredWorkout, 'exercises'>): number {
-  return workout.exercises.reduce((sum, ex) => sum + ex.sets.length, 0)
+  return workout.exercises.reduce((sum, ex) => sum + ex.sets.filter(isWorkSet).length, 0)
 }
 
 /**
@@ -53,8 +64,8 @@ export function workoutSetCount(workout: Pick<StoredWorkout, 'exercises'>): numb
  * Sätze zählen weiter als Sätze (Volumen je Muskel, Arbeitssätze), nur
  * nicht als Bestwert.
  */
-export function hasLoad(set: Pick<StoredWorkoutSet, 'weightKg'>): boolean {
-  return set.weightKg > 0
+export function hasLoad(set: Pick<StoredWorkoutSet, 'weightKg' | 'kind'>): boolean {
+  return set.weightKg > 0 && isWorkSet(set)
 }
 
 /** Bester e1RM einer Übung innerhalb einer Einheit, oder null ohne belastete Sätze. */
@@ -117,7 +128,7 @@ export function setsPerMuscle(workouts: StoredWorkout[], endDay: string, days = 
     for (const ex of w.exercises) {
       const def = exerciseByKey(ex.exerciseKey)
       if (!def) continue
-      out[def.muscle] += ex.sets.length
+      out[def.muscle] += ex.sets.filter(isWorkSet).length
     }
   }
   return out

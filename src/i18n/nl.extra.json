@@ -4420,5 +4420,33 @@
       "mobility": "Mobiliteit",
       "conditioning": "Conditie"
     }
+  },
+  "training": {
+    "import": {
+      "title": "Overnemen uit Strong of Hevy",
+      "why": "Je sets uit een andere app. Het bestand wordt alleen op je apparaat gelezen; er wordt pas iets bewaard als je het bevestigt.",
+      "choose": "CSV-export kiezen",
+      "formats": "Strong: Instellingen → Gegevens exporteren. Hevy: Profiel → Instellingen → Gegevens exporteren (workouts).",
+      "unreadable": "Dit bestand is geen export van Strong of Hevy, of het bevat geen sets met herhalingen.",
+      "source": {
+        "strong": "Strong",
+        "hevy": "Hevy"
+      },
+      "summary": "{{source}}: {{n}} trainingen met {{sets}} sets van {{from}} tot {{to}}",
+      "pounds": "Gewichten in pond, omgerekend naar kilogram.",
+      "matched_one": "{{count}} oefening gekoppeld aan een catalogusoefening",
+      "matched_other": "{{count}} oefeningen gekoppeld aan catalogusoefeningen",
+      "unmatched_one": "{{count}} oefening blijft vrij (naam niet eenduidig in de catalogus)",
+      "unmatched_other": "{{count}} oefeningen blijven vrij (naam niet eenduidig in de catalogus)",
+      "noReps_one": "{{count}} set zonder herhalingen (tijd of afstand) niet overgenomen.",
+      "noReps_other": "{{count}} sets zonder herhalingen (tijd of afstand) niet overgenomen.",
+      "invalid_one": "{{count}} regel zonder leesbare datum of met onmogelijke waarden overgeslagen.",
+      "invalid_other": "{{count}} regels zonder leesbare datum of met onmogelijke waarden overgeslagen.",
+      "trimmed_one": "{{count}} set of oefening boven de grens van 20 per training ingekort.",
+      "trimmed_other": "{{count}} sets of oefeningen boven de grens van 20 per training ingekort.",
+      "added_one": "{{count}} training overgenomen.",
+      "added_other": "{{count}} trainingen overgenomen.",
+      "addedNone": "Niets nieuws: alle trainingen waren er al."
+    }
   }
 }

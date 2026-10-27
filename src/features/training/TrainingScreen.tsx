@@ -28,6 +28,7 @@ import { pick } from '@/i18n/pick'
 import { WorkoutEditor } from './WorkoutEditor'
 import { MuscleBars } from './MuscleBars'
 import { E1rmTrend } from './E1rmTrend'
+import { WorkoutImportPanel } from './WorkoutImportPanel'
 
 function blank(day: string): StoredWorkout {
   const now = new Date().toISOString()
@@ -187,6 +188,8 @@ export function TrainingScreen() {
             </div>
             <MuscleBars sets={muscles} />
           </Panel>
+
+          <WorkoutImportPanel />
 
           <Panel>
             <div className="px-4 py-3">

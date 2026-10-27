@@ -4420,5 +4420,33 @@
       "mobility": "Movilidad",
       "conditioning": "Acondicionamiento"
     }
+  },
+  "training": {
+    "import": {
+      "title": "Importar desde Strong o Hevy",
+      "why": "Tus series de otra app. El archivo solo se lee en tu dispositivo; no se guarda nada hasta que lo confirmes.",
+      "choose": "Elegir exportación CSV",
+      "formats": "Strong: Ajustes → Exportar datos. Hevy: Perfil → Ajustes → Exportar datos (entrenamientos).",
+      "unreadable": "Este archivo no es una exportación de Strong o Hevy, o no contiene series con repeticiones.",
+      "source": {
+        "strong": "Strong",
+        "hevy": "Hevy"
+      },
+      "summary": "{{source}}: {{n}} sesiones con {{sets}} series del {{from}} al {{to}}",
+      "pounds": "Pesos en libras, convertidos a kilogramos.",
+      "matched_one": "{{count}} ejercicio asignado a un ejercicio del catálogo",
+      "matched_other": "{{count}} ejercicios asignados a ejercicios del catálogo",
+      "unmatched_one": "{{count}} ejercicio queda libre (nombre no inequívoco en el catálogo)",
+      "unmatched_other": "{{count}} ejercicios quedan libres (nombre no inequívoco en el catálogo)",
+      "noReps_one": "{{count}} serie sin repeticiones (tiempo o distancia) no importada.",
+      "noReps_other": "{{count}} series sin repeticiones (tiempo o distancia) no importadas.",
+      "invalid_one": "{{count}} fila sin fecha legible o con valores imposibles omitida.",
+      "invalid_other": "{{count}} filas sin fecha legible o con valores imposibles omitidas.",
+      "trimmed_one": "{{count}} serie o ejercicio por encima del límite de 20 por sesión recortado.",
+      "trimmed_other": "{{count}} series o ejercicios por encima del límite de 20 por sesión recortados.",
+      "added_one": "{{count}} sesión importada.",
+      "added_other": "{{count}} sesiones importadas.",
+      "addedNone": "Nada nuevo: todas las sesiones ya estaban."
+    }
   }
 }

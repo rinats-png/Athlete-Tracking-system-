@@ -107,6 +107,12 @@ test.describe('Suche: Fachlogik', () => {
     expect(groups).toEqual(['session', 'test', 'sport', 'plan'].filter((k) => groups.includes(k as never)))
   })
 
+  test('Englische Namen: «deadlift», «military press», «bench press» finden die Übung', () => {
+    expect(ids('deadlift')).toContain('exercise:EX_STR_BAR_003_KREUZHEBEN')
+    expect(ids('military press')).toContain('exercise:EX_STR_BAR_007_UBERKOPFDRUCKEN')
+    expect(ids('bench press').filter((x) => x.startsWith('exercise:'))[0]).toBe('exercise:EX_STR_BAR_005_BANKDRUCKEN')
+  })
+
   test('Leere Eingabe ohne Ziel zeigt nichts; Unsinn findet nichts', () => {
     expect(searchAll(docs, '')).toHaveLength(0)
     expect(searchAll(docs, '   ')).toHaveLength(0)

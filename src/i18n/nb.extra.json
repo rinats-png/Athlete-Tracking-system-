@@ -4420,5 +4420,33 @@
       "mobility": "Bevegelighet",
       "conditioning": "Kondisjon"
     }
+  },
+  "training": {
+    "import": {
+      "title": "Hent fra Strong eller Hevy",
+      "why": "Settene dine fra en annen app. Filen leses bare på enheten din; ingenting lagres før du bekrefter.",
+      "choose": "Velg CSV-eksport",
+      "formats": "Strong: Innstillinger → Eksporter data. Hevy: Profil → Innstillinger → Eksporter data (økter).",
+      "unreadable": "Filen er ikke en eksport fra Strong eller Hevy, eller den inneholder ingen sett med repetisjoner.",
+      "source": {
+        "strong": "Strong",
+        "hevy": "Hevy"
+      },
+      "summary": "{{source}}: {{n}} økter med {{sets}} sett fra {{from}} til {{to}}",
+      "pounds": "Vekter i pund, regnet om til kilogram.",
+      "matched_one": "{{count}} øvelse koblet til en katalogøvelse",
+      "matched_other": "{{count}} øvelser koblet til katalogøvelser",
+      "unmatched_one": "{{count}} øvelse forblir fri (navnet er ikke entydig i katalogen)",
+      "unmatched_other": "{{count}} øvelser forblir frie (navnet er ikke entydig i katalogen)",
+      "noReps_one": "{{count}} sett uten repetisjoner (tid eller distanse) ble ikke hentet.",
+      "noReps_other": "{{count}} sett uten repetisjoner (tid eller distanse) ble ikke hentet.",
+      "invalid_one": "{{count}} rad uten lesbar dato eller med umulige verdier hoppet over.",
+      "invalid_other": "{{count}} rader uten lesbar dato eller med umulige verdier hoppet over.",
+      "trimmed_one": "{{count}} sett eller øvelse over grensen på 20 per økt fjernet.",
+      "trimmed_other": "{{count}} sett eller øvelser over grensen på 20 per økt fjernet.",
+      "added_one": "{{count}} økt hentet.",
+      "added_other": "{{count}} økter hentet.",
+      "addedNone": "Ingenting nytt: alle øktene var der allerede."
+    }
   }
 }
