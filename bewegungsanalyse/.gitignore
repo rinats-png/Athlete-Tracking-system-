@@ -7,3 +7,6 @@ ausgabe/
 *.mov
 *.zip
 *.onnx
+*.npz
+__pycache__/
+.pytest_cache/
