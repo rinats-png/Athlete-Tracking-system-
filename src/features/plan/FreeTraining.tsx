@@ -15,7 +15,7 @@ import type { SetLogEntry } from '@/domain/setLog'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
 import { AREA_IMAGES, goalImage, libraryExerciseImage, sessionImage } from '@/data/visuals'
 import { useLibrary, usePlanWeeks } from '@/features/library/useLibrary'
-import { GermanOnlyNote, UnreviewedBanner } from '@/features/library/bits'
+import { UnreviewedBanner } from '@/features/library/bits'
 import { SetLogger, type SetLoggerState, type Swap } from '@/features/plan/SetLogger'
 import { useWorkoutSession } from '@/features/workout/useWorkoutSession'
 import { WorkoutConflict } from '@/features/workout/WorkoutConflict'
@@ -70,7 +70,6 @@ export function FreeCatalogScreen() {
     <div data-testid="free-catalog">
       <ScreenHeader eyebrow={t('start.title')} title={t('free.catalogTitle')} intro={t('free.catalogIntro')} />
       <UnreviewedBanner />
-      <GermanOnlyNote />
       {!plan ? (
         <ul className="divide-y divide-line border-y border-line">
           {index.plans.map((p) => (
@@ -142,7 +141,6 @@ export function FreeBuildScreen() {
   return (
     <div data-testid="free-build">
       <ScreenHeader eyebrow={t('start.title')} title={t('free.buildTitle')} intro={t('free.buildIntro')} />
-      <GermanOnlyNote />
       <Panel className="mb-4">
         <div className="space-y-3 px-4 py-4">
           <label className="block text-[13px]">

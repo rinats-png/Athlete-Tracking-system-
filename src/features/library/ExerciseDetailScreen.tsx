@@ -9,7 +9,7 @@ import { resolveByName, substitutes } from '@/domain/library'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
 import { exerciseImageUrl } from '@/data/exerciseImages'
 import { useExerciseText, useLibrary } from './useLibrary'
-import { CoachPill, ComplexityDot, GermanOnlyNote } from './bits'
+import { CoachPill, ComplexityDot } from './bits'
 
 /**
  * Übungsdetail: der kanonische Datensatz der Übungsdatenbank. Ausführung als
@@ -41,7 +41,6 @@ export function ExerciseDetailScreen() {
   return (
     <div data-testid="exercise-detail">
       <ScreenHeader eyebrow={t(`lib.cat.${e.category}`)} title={e.name} intro={e.section} image={img} />
-      <GermanOnlyNote />
       <div className="mb-4 flex flex-wrap items-center gap-2 text-[12px]">
         <span className="inline-flex items-center gap-1.5 rounded-pill border border-line px-3 py-1"><ComplexityDot level={e.complexity} />{t(`lib.complexity.${e.complexity}`)}</span>
         <CoachPill gate={e.coachGate} />

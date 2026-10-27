@@ -20,6 +20,8 @@ export type StartSuggestion =
 
 const RUN_MODALITIES = /^(LAUFEN|LAUF|LAUFEN_ODER_RAD|WETTKAMPF)$/
 const num = (s: string) => Number(s.replace(',', '.'))
+// «Pause» in den acht Sprachen der Bibliothek (die Beschreibung kommt übersetzt, `domain/libraryI18n`).
+const PAUSE = /(?:Pause|rest|récup(?:ération)?|repos|pausa|descanso|pauze|rust|hvile|vila|paus)\s*(\d+(?:[.,]\d+)?)\s*(s|sek|min)\b/i
 const seconds = (v: string, unit: string) => Math.round(num(v) * (unit.startsWith('min') ? 60 : 1))
 
 /** Reine Lesart einer Beschreibung; `modality` entscheidet zwischen Lauf und Uhr. */
@@ -31,14 +33,14 @@ export function parseConditioning(description: string, modality: string, duratio
   const dist = text.match(/(\d+)\s*[×x]\s*(\d+(?:[.,]\d+)?)\s*(m|km)\b/i)
   if (dist && isRun) {
     const workM = Math.round(num(dist[2]) * (dist[3].toLowerCase() === 'km' ? 1000 : 1))
-    const pause = text.match(/Pause\s*(\d+(?:[.,]\d+)?)\s*(s|sek|min)\b/i)
+    const pause = text.match(PAUSE)
     return { kind: 'run_intervals', reps: Number(dist[1]), workM, restS: pause ? seconds(pause[1], pause[2].toLowerCase()) : null, planText: text }
   }
 
   // N × X s|min … / Y s|min  oder  N × X min …, Pause Y min
   const timed = text.match(/(\d+)\s*[×x]\s*(\d+(?:[.,]\d+)?)\s*(s|sek|min)\b/i)
   if (timed) {
-    const rest = text.match(/\/\s*(\d+(?:[.,]\d+)?)\s*(s|sek|min)\b/i) ?? text.match(/Pause\s*(\d+(?:[.,]\d+)?)\s*(s|sek|min)\b/i)
+    const rest = text.match(/\/\s*(\d+(?:[.,]\d+)?)\s*(s|sek|min)\b/i) ?? text.match(PAUSE)
     const workS = seconds(timed[2], timed[3].toLowerCase())
     // «je 2×30 s» bei Mobilität ist keine Intervalluhr.
     if (workS >= 5 && !/^MOBILIT/.test(modality)) return { kind: 'clock_intervals', rounds: Number(timed[1]), workS, restS: rest ? seconds(rest[1], rest[2].toLowerCase()) : 0, planText: text }

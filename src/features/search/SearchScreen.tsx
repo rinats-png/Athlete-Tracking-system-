@@ -7,7 +7,7 @@ import { Thumb } from '@/components/ui/PhotoCard'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAllPlanWeeks, useLibrary } from '@/features/library/useLibrary'
-import { GermanOnlyNote, UnreviewedBanner } from '@/features/library/bits'
+import { UnreviewedBanner } from '@/features/library/bits'
 import { TEST_CATALOG, getTest } from '@/data/testCatalog'
 import { DISCIPLINES } from '@/data/sportProfiles'
 import { TRAINING_FOCI, type TrainingFocus } from '@/data/searchFocus'
@@ -228,7 +228,6 @@ export function SearchScreen() {
             {g.kind === 'session' && (
               <div className="px-4">
                 <UnreviewedBanner testId="search-unreviewed" />
-                <GermanOnlyNote />
               </div>
             )}
             <ul className="divide-y divide-line">{shown.map((h) => row(h.doc))}</ul>

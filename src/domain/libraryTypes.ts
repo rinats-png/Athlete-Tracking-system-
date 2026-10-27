@@ -125,6 +125,8 @@ export interface PlanHead {
   session_template_ids: string[]
   sessionCount: number
   reducedWeeks: number[]
+  /** Einstieg oder Fortgeschritten — Kennung aus dem Generator, unabhängig von der Sprache von `level`. */
+  levelClass: 'beginner' | 'advanced'
 }
 
 export interface PlanExerciseItem {

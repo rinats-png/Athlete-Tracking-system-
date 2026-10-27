@@ -32,7 +32,7 @@ danach im Service-Worker-Cache: offline nutzbar.
 
 | Thema | Entscheidung |
 |---|---|
-| Sprachen | Oberfläche in 8 Sprachen; Inhalte (Übungs-, Plan-, Regeltexte) vorerst Deutsch mit sichtbarem Hinweis — bewusste Ausnahme von Regel 10 bis zur fachlichen Freigabe |
+| Sprachen | Oberfläche und Inhalte (Übungs-, Plan-, Regeltexte) in 8 Sprachen (seit 27.10., siehe «Übersetzung der Inhalte»); bis dahin galten die Inhalte als bewusste Ausnahme von Regel 10 |
 | Sichtbarkeit | Produktion bleibt im Vorschaumodus; jeder Plan trägt sichtbar «fachlich ungeprüft – Testphase» |
 | Übungskatalog | zusammengeführt: Datenbank ist Hauptkatalog, alte Kennungen bleiben gültig, Varianten ohne Gegenstück bleiben als «Weitere» |
 | Übernehmen | Jeder Plan ist frei wählbar, für Athleten wie Trainer (Entscheidung 9. Oktober 2026; vorher Sperre «nur über Trainer» nach Autonomie des Seeds). Klein am Plan: «Passt zu …» (Seed-Zuordnung Sportart → Ziel), «Unterstützt …» (Plan trainiert eine Fähigkeit, die das Sportprofil ≥ 0,7 gewichtet), «Anderer Schwerpunkt». Läuft ein Block, beendet ein zweiter Tipp ihn und startet den neuen |
@@ -113,8 +113,8 @@ Termin ab (`domain/freeSession.ts`). Es gibt drei Wege:
 - **Etwas eintragen:** öffnet den Editor des Trainingslogs (`/training?neu=1`).
 - **Aus dem Katalog:** eine Einheit aus einem fertigen Plan, Woche wählbar,
   ohne den Plan zu übernehmen (`librarySession`). Inhalt und Dosis sind die
-  des Plans, die Kennung ist eigen. Hinweise «fachlich ungeprüft» und «nur
-  Deutsch» wie in der Bibliothek.
+  des Plans, die Kennung ist eigen. Hinweis «fachlich ungeprüft» wie in der
+  Bibliothek.
 - **Selbst zusammenstellen:** Name, höchstens 12 Übungen aus der
   Übungsdatenbank, je Übung Sätze und Wiederholungen oder Zeit
   (`customSession`). Keine Regel, keine Dosisvorgabe.
@@ -151,8 +151,8 @@ einem Feld:
 
 - **Einheiten** aus allen Plänen, je Plan einmal mit der Dosis ihrer ersten
   Woche. «Starten» baut sie wie der Katalog (`librarySession`) und führt in
-  den freien Player. Hinweise «fachlich ungeprüft» und «nur Deutsch» stehen
-  über der Gruppe. Ohne Trainingsbereich im Bau (`VITE_TRAINING_PLAN`) gibt
+  den freien Player. Der Hinweis «fachlich ungeprüft» steht über der
+  Gruppe. Ohne Trainingsbereich im Bau (`VITE_TRAINING_PLAN`) gibt
   es keine Einheiten, Pläne und Übungen in der Suche.
 - **Tests**, **Sportarten**, **Pläne** und **Übungen**.
 
@@ -201,7 +201,7 @@ Prüffall: `tests/supersetRotation.spec.ts`.
 | 1 | Fachliche Prüfung | Alle 37 Methodenregeln stehen auf `DRAFT_UNREVIEWED`; erst ein Review (Name, Datum, Volltext) macht Pläne «geprüft» | Fachexperte |
 | 2 | Quellen | v4.1: `MR_L6` auf Rønnestad & Mujika 2014 korrigiert, K1/K2/K5 auf RELATED, Taper-Quelle mit Autoren. Weiter offen: 18 Regeln ohne Studienquelle (H1–H4, TS5, TS9, TS11, TS13–16, TS25–29, K3, K8) | Autor des Seeds |
 | 3 | Messfehler der neuen Tests | v4.1 nennt je Test einen typischen Messfehler aus der Literatur (Hopkins 2000, ungeprüft) — angezeigt, aber nicht zum Urteilen benutzt; «besser/schlechter» weiter nur mit eigenem Messfehler (Regel 7) | Fachexperte |
-| 4 | Übersetzung der Inhalte | 128 Übungen, 16 Pläne, 37 Regeln nur Deutsch | nach Freigabe |
+| 4 | Übersetzung der Inhalte | erledigt (27.10.): alle sichtbaren Texte der 128 Übungen, 16 Pläne, 37 Regeln und 10 Seed-Tests in en, fr, es, nl, da, sv, nb (1 982 Texte je Sprache). Welche Felder sichtbar sind, steht nur in `domain/libraryI18n.ts`; Tabellen je Sprache und Bereich unter `src/data/library/i18n/<sprache>/` (Schlüssel = Prüfsumme des deutschen Texts, nachgeladen, nicht im Startpaket; fehlt ein Eintrag, bleibt Deutsch). Nicht übersetzt: Quellen, Autoren, DOIs, Kennungen, Zahlen. `node scripts/libraryI18n.mjs` zeigt Lücken (`missing`) und prüft Zahlen/Kennungen (`check`); `tests/libraryI18n.spec.ts` sichert Vollständigkeit, gleiche Zahlen und dieselbe Fachlogik in jeder Sprache. Ändert sich der Seed, fehlen die geänderten Texte, bis sie nachübersetzt sind. Offen: fachliche Durchsicht durch Muttersprachler | Redaktion |
 | 5 | Sportzuordnungen der Übungen | v4.1: Sporttransfer-Entwurf je Übung (aus Bewegungsmustern, EXTRAPOLATED, ungeprüft) im Übungsdetail; geprüfte Recherche je Übung/Sportart fehlt | Redaktion |
 | 6 | Breite der Bibliothek | 16 Pläne in voller Tiefe; 424 Katalog-Programme des Gesamtmasters noch nicht materialisiert; Kampfsport nur Grappling Base + Striking Conditioning | Autor des Seeds |
 | 7 | Deload-/Taperwochen | Prüffall steht (`auditDeload`, 27.10.): RPE gegen die Obergrenze, Umfang (Sätze) gegen das Band von TS5. **Befund für den Seed-Autor:** HYROX Performance 12 W (W4 0,94, W8 0,94, W12 0,84 des Normalumfangs, Band 0,5–0,7) und Powerlifting Peak 8 W (W8 0,29, unter dem Band). Umfang aus Sätzen ist eine Näherung (Toleranz 0,05); bei Laufplänen mit K6/L7 besteht der Umfang aus Strecke und Zeit und wird nicht geprüft | Autor des Seeds |
