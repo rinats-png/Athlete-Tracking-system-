@@ -2,9 +2,11 @@ import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ReviewMark, useReviewState } from '@/features/plan/ReviewMark'
-import { CalendarRange, Check, ClipboardList, Flag, Library, MessageSquareText, Play, Timer } from 'lucide-react'
+import { CalendarRange, Check, ClipboardList, Flag, Library, MessageSquareText, Play, Timer, TrendingUp, Users } from 'lucide-react'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { Panel } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { InfoNote } from '@/components/ui/InfoNote'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -93,14 +95,16 @@ export function PlanHubScreen() {
 
       {!block || !view ? (
         <Panel className="mb-4" data-testid="hub-empty">
-          <div className="space-y-3 px-4 py-4">
-            <h2 className="font-display text-[20px] font-bold">{t('planHub.empty.title')}</h2>
-            <p className="text-[14px] text-ink-secondary">{t('planHub.empty.body')}</p>
-            <div className="flex flex-wrap items-center gap-3">
-              <Link to="/plan/programme" data-testid="hub-ready" className="inline-flex min-h-11 items-center rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink">
+          <div className="px-4 py-4">
+            <div className="flex items-center gap-1">
+              <h2 className="text-[17px] font-semibold">{t('planHub.empty.title')}</h2>
+              <InfoNote text={t('planHub.empty.body')} title={t('planHub.empty.title')} className="ml-2" />
+            </div>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <Link to="/plan/programme" data-testid="hub-ready" className="inline-flex min-h-11 items-center rounded-pill bg-accent px-5 text-[14px] font-semibold text-accent-ink">
                 {t('planHub.empty.ready')}
               </Link>
-              <Link to="/plan/waehlen" data-testid="hub-choose" className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">
+              <Link to="/plan/waehlen" data-testid="hub-choose" className="inline-flex min-h-11 items-center rounded-pill bg-surface-raised px-4 text-[14px] font-semibold">
                 {t('planHub.empty.otherWays')}
               </Link>
             </div>
@@ -212,28 +216,15 @@ export function PlanHubScreen() {
           </PhotoCard>
         </Link>
       </nav>
-      <p className="mb-4 flex flex-wrap gap-x-5">
-        <Link to="/plan/entwicklung" data-testid="hub-to-development" className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('dev.link')}</Link>
-        {role === 'coach' && planAssignEnabled() && (
-          <Link to="/plan/zuweisen" data-testid="hub-to-assign" className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('assign.link')}</Link>
-        )}
-      </p>
-
-      <div className="grid grid-cols-4 gap-2" data-testid="hub-shortcuts">
-        {(
-          [
-            ['/plan/block', CalendarRange, 'plan'],
-            ['/diagnostik', ClipboardList, 'tests'],
-            ['/training', Library, 'library'],
-            ['/fragen', MessageSquareText, 'ask'],
-          ] as const
-        ).map(([to, Icon, key]) => (
-          <Link key={key} to={to} className="flex min-h-14 flex-col items-center justify-center gap-1 rounded-md border border-line bg-surface px-1 py-2 text-[11px] text-ink-secondary hover:bg-surface-sunken">
-            <Icon size={16} aria-hidden />
-            {t(`planHub.shortcut.${key}`)}
-          </Link>
-        ))}
-      </div>
+      {/* Weitere Wege als ruhige Zeilen (statt Linkzeile und Kachelknöpfen). */}
+      <RowGroup title={t('planHub.more')} testId="hub-shortcuts">
+        <Row to="/plan/entwicklung" testId="hub-to-development" lead={<RowThumb><TrendingUp aria-hidden /></RowThumb>} title={t('dev.link')} />
+        <Row to="/plan/block" lead={<RowThumb><CalendarRange aria-hidden /></RowThumb>} title={t('planHub.shortcut.plan')} />
+        <Row to="/diagnostik" lead={<RowThumb><ClipboardList aria-hidden /></RowThumb>} title={t('planHub.shortcut.tests')} />
+        <Row to="/training" lead={<RowThumb><Library aria-hidden /></RowThumb>} title={t('planHub.shortcut.library')} />
+        <Row to="/fragen" lead={<RowThumb><MessageSquareText aria-hidden /></RowThumb>} title={t('planHub.shortcut.ask')} />
+        {role === 'coach' && planAssignEnabled() && <Row to="/plan/zuweisen" testId="hub-to-assign" lead={<RowThumb><Users aria-hidden /></RowThumb>} title={t('assign.link')} />}
+      </RowGroup>
     </div>
   )
 }

@@ -1040,7 +1040,9 @@
     "openCount_other": "{{count}} tester åpne",
     "testCount_one": "{{count}} test",
     "testCount_other": "{{count}} tester",
-    "openSport": "Åpne idrett"
+    "openSport": "Åpne idrett",
+    "search": "Søk test, idrett eller mål",
+    "measured": "{{n}} av {{of}} målt"
   },
   "sport": {
     "eyebrow": "Idrett",
@@ -2063,7 +2065,8 @@
       "MODERATE": "middels",
       "LOW": "lav",
       "INSUFFICIENT": "utilstrekkelig"
-    }
+    },
+    "linksTitle": "Mer"
   },
   "checkin": {
     "eyebrow": "I dag",

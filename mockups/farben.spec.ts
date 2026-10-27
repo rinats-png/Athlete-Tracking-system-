@@ -9,7 +9,7 @@ import { openDemo } from '../tests/helpers'
  * Aufruf: VITE_TRAINING_PLAN=preview npx playwright test -c playwright.mockups.config.ts mockups/farben.spec.ts
  */
 const OUT = process.env.SHOTS ?? 'mockups-neu/farben'
-const SCREENS: [string, string][] = [['heute', '/'], ['training', '/plan'], ['test', '/diagnostik'], ['woche', '/woche']]
+const SCREENS: [string, string][] = [['heute', '/'], ['training', '/plan'], ['test', '/diagnostik'], ['leistung', '/performance'], ['mehr', '/mehr'], ['woche', '/woche']]
 
 for (const scheme of ['dark', 'light'] as const) {
   test(`Farben ${scheme}`, async ({ page }) => {

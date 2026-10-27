@@ -1,8 +1,6 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ChevronRight } from 'lucide-react'
-import { Panel, PanelHeader } from '@/components/ui/Panel'
+import { Row, RowGroup } from '@/components/ui/Row'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { navPick, navSoundEnabled, primeNavSound, setNavSoundEnabled } from '@/lib/navSound'
@@ -76,19 +74,9 @@ export function MoreScreen() {
             .filter((i) => i.key !== 'weeklyReport' || role === 'coach')
           if (items.length === 0) return null
           return (
-            <Panel key={group.key} data-testid={`more-${group.key}`}>
-              <PanelHeader title={t(`more.group.${group.key}`)} />
-              <ul className="px-2 pb-2">
-                {items.map((item) => (
-                  <li key={item.key}>
-                    <Link to={item.to} className="flex min-h-12 items-center gap-3 rounded-md px-2 text-[14px] hover:bg-surface-sunken">
-                      <span className="flex-1">{t(`more.item.${item.key}`)}</span>
-                      <ChevronRight size={16} aria-hidden className="text-ink-muted" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </Panel>
+            <RowGroup key={group.key} testId={`more-${group.key}`} title={t(`more.group.${group.key}`)}>
+              {items.map((item) => <Row key={item.key} to={item.to} title={t(`more.item.${item.key}`)} />)}
+            </RowGroup>
           )
         })}
       </div>
@@ -101,12 +89,11 @@ function SettingsPanel() {
   const { t } = useTranslation()
   const [sound, setSound] = useState(navSoundEnabled)
   return (
-    <Panel data-testid="more-settings">
-      <PanelHeader title={t('more.settings.title')} />
-      <label className="flex min-h-12 items-center gap-3 px-4 pb-3 text-[14px]">
+    <RowGroup testId="more-settings" title={t('more.settings.title')}>
+      <label className="flex min-h-14 items-center gap-3 py-3 text-[16px]">
         <span className="flex-1">
           {t('more.settings.navSound')}
-          <span className="block text-[12px] text-ink-muted">{t('more.settings.navSoundHint')}</span>
+          <span className="block text-[13px] text-ink-secondary">{t('more.settings.navSoundHint')}</span>
         </span>
         <input
           type="checkbox"
@@ -124,6 +111,6 @@ function SettingsPanel() {
           className="size-5 accent-[var(--accent)]"
         />
       </label>
-    </Panel>
+    </RowGroup>
   )
 }

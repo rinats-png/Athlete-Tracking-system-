@@ -1040,7 +1040,9 @@
     "openCount_other": "{{count}} tests open",
     "testCount_one": "{{count}} test",
     "testCount_other": "{{count}} tests",
-    "openSport": "Sport openen"
+    "openSport": "Sport openen",
+    "search": "Zoek test, sport of doel",
+    "measured": "{{n}} van {{of}} gemeten"
   },
   "sport": {
     "eyebrow": "Sport",
@@ -2063,7 +2065,8 @@
       "MODERATE": "gemiddeld",
       "LOW": "laag",
       "INSUFFICIENT": "onvoldoende"
-    }
+    },
+    "linksTitle": "Meer"
   },
   "checkin": {
     "eyebrow": "Vandaag",

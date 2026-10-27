@@ -1040,7 +1040,9 @@
     "openCount_other": "{{count}} Tests offen",
     "testCount_one": "{{count}} Test",
     "testCount_other": "{{count}} Tests",
-    "openSport": "Sport öffnen"
+    "openSport": "Sport öffnen",
+    "search": "Test, Sportart oder Ziel suchen",
+    "measured": "{{n}} von {{of}} gemessen"
   },
   "sport": {
     "eyebrow": "Sportart",
@@ -2063,7 +2065,8 @@
       "MODERATE": "mittel",
       "LOW": "gering",
       "INSUFFICIENT": "unzureichend"
-    }
+    },
+    "linksTitle": "Weiter"
   },
   "checkin": {
     "eyebrow": "Heute",

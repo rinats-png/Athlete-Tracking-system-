@@ -1,8 +1,9 @@
 import { useMemo } from 'react'
-import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ShieldCheck } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
+import { InfoNote } from '@/components/ui/InfoNote'
+import { Row as UiRow, RowGroup } from '@/components/ui/Row'
 import { RadarProfile } from '@/components/charts/RadarProfile'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
@@ -69,7 +70,7 @@ export function PerformanceScreen() {
           {today.coverage && today.coverage.stale.length > 0 && (
             <p className="px-4 pb-2 text-[12px] text-ink-secondary">{t('performance.basis.stale', { count: today.coverage.stale.length })}</p>
           )}
-          <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('performance.basis.noTotal')}</p>
+          <InfoNote text={t('performance.basis.noTotal')} className="px-4" />
         </Panel>
 
         <Panel>
@@ -90,7 +91,7 @@ export function PerformanceScreen() {
                   {d.status === 'referenced' ? (
                     <span className="readout text-[18px]">P{Math.round(d.score ?? 0)}</span>
                   ) : (
-                    <span className="rounded-pill border border-line px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.1em] text-ink-secondary uppercase">
+                    <span className="rounded-md bg-surface-raised px-2 py-0.5 text-[12px] text-ink-secondary">
                       {t(`performance.status.${d.status}`)}
                     </span>
                   )}
@@ -161,24 +162,16 @@ export function PerformanceScreen() {
           </Card>
         </div>
 
-        <Panel className="lg:col-span-2">
-          <ul className="grid gap-px bg-line sm:grid-cols-4">
-            {(
-              [
-                ['/verlauf', 'history'],
-                ['/analyse', 'analysis'],
-                ['/bericht', 'report'],
-                ['/uebersicht', 'overview'],
-              ] as const
-            ).map(([to, key]) => (
-              <li key={key} className="bg-surface">
-                <Link to={to} className="flex min-h-12 items-center px-4 text-[14px] text-accent-text underline-offset-2 hover:underline">
-                  {t(`performance.links.${key}`)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Panel>
+        <RowGroup className="lg:col-span-2" title={t('performance.linksTitle')}>
+          {(
+            [
+              ['/verlauf', 'history'],
+              ['/analyse', 'analysis'],
+              ['/bericht', 'report'],
+              ['/uebersicht', 'overview'],
+            ] as const
+          ).map(([to, key]) => <UiRow key={key} to={to} title={t(`performance.links.${key}`)} />)}
+        </RowGroup>
       </div>
     </div>
   )
