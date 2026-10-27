@@ -534,6 +534,12 @@ def _gelenk_kosten(tt, h, tk, breite, schwelle, rueckwaerts, beste):
         return beste
     A = np.stack([d[luft], d[luft] ** 2], 1) if luft.sum() >= 3 else d[luft][:, None]
     koef, *_ = np.linalg.lstsq(A, h[luft], rcond=None)
+    # Die Anflugkurve muss im ganzen Fenster steigen (vom Boden weg gesehen);
+    # sonst bildet die Parabel „flach, dann steigend“ nach und der Knick
+    # wandert zu spät. Dann nur die Gerade.
+    if len(koef) == 2 and koef[1] < 0 and -koef[0] / (2 * koef[1]) < breite:
+        A = d[luft][:, None]
+        koef, *_ = np.linalg.lstsq(A, h[luft], rcond=None)
     if koef[0] <= 0:
         return beste
     sse = float(np.sum((h[luft] - A @ koef) ** 2) + np.sum(h[boden] ** 2))
