@@ -4036,7 +4036,13 @@
       "why": "In den letzten {{n}} Einheiten lagst du im letzten Satz je mindestens {{over}} Wiederholungen über dem Ziel ({{target}}): {{reps}}. Um wie viel du steigerst, entscheidest du.",
       "source": "2-für-2-Regel, NSCA (Haff & Triplett 2016). Fachlich noch nicht geprüft."
     },
-    "superset": "Supersatz {{letter}}"
+    "superset": "Supersatz {{letter}}",
+    "gear": "Was hast du hier?",
+    "gearNone": "Nichts gewählt: alle Ersatzübungen.",
+    "gearAll": "Alle Ersatzübungen gehen mit deinen Geräten.",
+    "gearHidden_one": "{{count}} Ersatzübung ausgeblendet, das Gerät fehlt.",
+    "gearHidden_other": "{{count}} Ersatzübungen ausgeblendet, das Gerät fehlt.",
+    "gearClear": "Auswahl aufheben"
   },
   "fit": {
     "match": "Passt zu {{sport}}",

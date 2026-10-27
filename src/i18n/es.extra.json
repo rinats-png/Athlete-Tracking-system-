@@ -4036,7 +4036,13 @@
       "why": "En tus últimas {{n}} sesiones, la última serie superó el objetivo ({{target}}) en al menos {{over}} repeticiones: {{reps}}. Cuánto subir lo decides tú.",
       "source": "Regla 2 por 2, NSCA (Haff & Triplett 2016). Aún sin revisión experta."
     },
-    "superset": "Superserie {{letter}}"
+    "superset": "Superserie {{letter}}",
+    "gear": "¿Qué tienes aquí?",
+    "gearNone": "Nada elegido: todos los ejercicios de sustitución.",
+    "gearAll": "Todas las sustituciones funcionan con tu material.",
+    "gearHidden_one": "{{count}} sustitución oculta, falta el material.",
+    "gearHidden_other": "{{count}} sustituciones ocultas, falta el material.",
+    "gearClear": "Quitar selección"
   },
   "fit": {
     "match": "Encaja con {{sport}}",

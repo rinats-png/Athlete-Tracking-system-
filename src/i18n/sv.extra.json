@@ -4036,7 +4036,13 @@
       "why": "Under dina senaste {{n}} pass låg du i sista setet minst {{over}} repetitioner över målet ({{target}}): {{reps}}. Hur mycket du ökar bestämmer du.",
       "source": "2-för-2-regeln, NSCA (Haff & Triplett 2016). Ännu inte fackgranskad."
     },
-    "superset": "Superset {{letter}}"
+    "superset": "Superset {{letter}}",
+    "gear": "Vad har du här?",
+    "gearNone": "Inget valt: alla ersättningsövningar.",
+    "gearAll": "Alla ersättningar fungerar med din utrustning.",
+    "gearHidden_one": "{{count}} ersättning dold, utrustning saknas.",
+    "gearHidden_other": "{{count}} ersättningar dolda, utrustning saknas.",
+    "gearClear": "Rensa val"
   },
   "fit": {
     "match": "Passar {{sport}}",

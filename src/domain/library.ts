@@ -353,6 +353,22 @@ export function filterExercises(list: LibraryExercise[], f: ExerciseFilter): Lib
 const COMPLEXITY_RANK: Record<Complexity, number> = { LOW: 0, MODERATE: 1, HIGH: 2 }
 
 /**
+ * Geht die Übung mit dem, was da ist? Körpergewicht ist immer da. Eine leere
+ * Auswahl heisst «nicht angegeben» und filtert nichts — sonst stünde nach dem
+ * ersten Öffnen kein einziger Ersatz mehr da.
+ *
+ * Die Geräteliste der Übungsdatenbank nennt fast immer ALTERNATIVEN (Face
+ * Pull: Kabel oder Band; Farmers Walk: Kurzhanteln oder Kettlebells). Darum
+ * genügt eines. Zwei Übungen brauchen zusätzlich ein Zubehör (Step-up den
+ * Kasten, Mid-Thigh Pull das Rack); dort ist der Filter zu großzügig — er
+ * zeigt dann eine Übung, die nicht geht, statt eine zu verstecken, die geht.
+ */
+export function hasGear(e: Pick<LibraryExercise, 'equipment'>, available: string[]): boolean {
+  if (available.length === 0) return true
+  return e.equipment.some((q) => q === 'eq_bodyweight' || available.includes(q))
+}
+
+/**
  * Ersatzübungen nach der Kette der Übungsdatenbank (Kap. 19): erst gleiches
  * Bewegungsmuster, dann vorhandenes Gerät, dann nicht komplexer, dann ohne
  * zusätzliche Belastungshinweise. Ein Muskel allein macht keinen Ersatz.
@@ -362,7 +378,7 @@ export function substitutes(target: LibraryExercise, list: LibraryExercise[], av
   const shared = (e: LibraryExercise) => e.patterns.filter((p) => target.patterns.includes(p)).length
   return list
     .filter((e) => e.id !== target.id && shared(e) > 0)
-    .filter((e) => available.length === 0 || e.equipment.every((q) => q === 'eq_bodyweight' || available.includes(q)))
+    .filter((e) => hasGear(e, available))
     .map((e) => ({
       e,
       score:
@@ -383,7 +399,8 @@ export function substitutes(target: LibraryExercise, list: LibraryExercise[], av
  */
 export function substituteOptions(target: LibraryExercise, list: LibraryExercise[], planSubs: Record<string, string[]> = {}, available: string[] = []): { exercise: LibraryExercise; fromPlan: boolean }[] {
   const allowed = (e: LibraryExercise) => e.coachGate !== 'COACH_REQUIRED' || target.coachGate === 'COACH_REQUIRED'
-  const fromPlan = (planSubs[target.id] ?? []).map((id) => list.find((e) => e.id === id)).filter((e): e is LibraryExercise => e != null && allowed(e))
+  // Auch die Ersatzübungen des Plans brauchen ihr Gerät: ein Tausch auf die Langhantel hilft ohne Langhantel nicht.
+  const fromPlan = (planSubs[target.id] ?? []).map((id) => list.find((e) => e.id === id)).filter((e): e is LibraryExercise => e != null && allowed(e) && hasGear(e, available))
   const chain = substitutes(target, list, available, 8).filter((e) => allowed(e) && !fromPlan.some((p) => p.id === e.id))
   return [...fromPlan.map((exercise) => ({ exercise, fromPlan: true })), ...chain.slice(0, 5).map((exercise) => ({ exercise, fromPlan: false }))]
 }

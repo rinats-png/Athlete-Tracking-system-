@@ -108,6 +108,21 @@ test.describe('Satz-Log und Ersatz: Fachlogik', () => {
     if (goblet.coachGate !== 'COACH_REQUIRED') for (const o of opts) expect(o.exercise.coachGate).not.toBe('COACH_REQUIRED')
   })
 
+  test('Gerätefilter: nur Ersatz mit vorhandenem Gerät; Alternativen genügen; leer filtert nichts; Plan-Ersatz ebenso', async () => {
+    const { substituteOptions, hasGear } = await import('../src/domain/library')
+    const squat = exercises.find((e) => e.id === 'EX_STR_BAR_001_KNIEBEUGE')!
+    const all = substituteOptions(squat, exercises, {})
+    expect(substituteOptions(squat, exercises, {}, [])).toEqual(all)
+    const kb = substituteOptions(squat, exercises, { EX_STR_BAR_001_KNIEBEUGE: ['EX_STR_BAR_002_FRONTKNIEBEUGE'] }, ['eq_kettlebell'])
+    // Frontkniebeuge braucht die Langhantel: auch als Plan-Ersatz nicht ohne.
+    expect(kb.some((o) => o.exercise.id === 'EX_STR_BAR_002_FRONTKNIEBEUGE')).toBe(false)
+    for (const o of kb) expect(o.exercise.equipment.some((q) => q === 'eq_bodyweight' || q === 'eq_kettlebell'), o.exercise.id).toBe(true)
+    // Goblet Squat: Kurzhantel ODER Kettlebell.
+    expect(hasGear({ equipment: ['eq_dumbbell', 'eq_kettlebell'] }, ['eq_kettlebell'])).toBe(true)
+    expect(hasGear({ equipment: ['eq_bodyweight'] }, ['eq_sled'])).toBe(true)
+    expect(hasGear({ equipment: ['eq_barbell'] }, ['eq_dumbbell'])).toBe(false)
+  })
+
   test('Satz-Log → Trainingslog: Sätze mit Wiederholungen und (ab Schema 45) auf Zeit, alte Kennung wo es eine gibt, ohne Dauer und RPE', async () => {
     const { workoutFromSets } = await import('../src/domain/setLog')
     let n = 0
@@ -182,6 +197,13 @@ test.describe('Bildschirme', () => {
     await expect(page.getByTestId('set-logger')).toBeVisible()
     await expect(page.getByTestId('setlog-part-0')).toBeVisible()
     await page.getByTestId('setlog-swap-0').click()
+    // Gerätefilter: nur Kettlebell gewählt → Langhantel-Ersatz verschwindet, Auswahl bleibt auf dem Gerät gespeichert.
+    await expect(page.getByTestId('setlog-gear-note-0')).toContainText('Nichts gewählt')
+    await page.getByTestId('setlog-gear-eq_kettlebell').click()
+    await expect(page.getByTestId('setlog-gear-note-0')).toContainText('ausgeblendet')
+    await expect(page.locator('[data-testid="setlog-option-EX_STR_BAR_002_FRONTKNIEBEUGE"]')).toHaveCount(0)
+    expect(await page.evaluate(() => localStorage.getItem('kydon.gear.v1'))).toBe('["eq_kettlebell"]')
+    await page.getByTestId('setlog-gear-clear-0').click()
     const option = page.locator('[data-testid^="setlog-option-"]').first()
     const toId = ((await option.getAttribute('data-testid')) as string).replace('setlog-option-', '')
     await option.click()

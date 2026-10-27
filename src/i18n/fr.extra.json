@@ -4036,7 +4036,13 @@
       "why": "Lors de tes {{n}} dernières séances, ta dernière série dépassait l’objectif ({{target}}) d’au moins {{over}} répétitions : {{reps}}. L’augmentation, c’est toi qui la choisis.",
       "source": "Règle du 2 pour 2, NSCA (Haff & Triplett 2016). Pas encore vérifiée par un expert."
     },
-    "superset": "Superset {{letter}}"
+    "superset": "Superset {{letter}}",
+    "gear": "Qu'as-tu ici ?",
+    "gearNone": "Rien de choisi : tous les exercices de remplacement.",
+    "gearAll": "Tous les remplacements fonctionnent avec ton matériel.",
+    "gearHidden_one": "{{count}} remplacement masqué, matériel manquant.",
+    "gearHidden_other": "{{count}} remplacements masqués, matériel manquant.",
+    "gearClear": "Effacer la sélection"
   },
   "fit": {
     "match": "Adapté à : {{sport}}",

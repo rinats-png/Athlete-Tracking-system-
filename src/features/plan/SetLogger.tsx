@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Camera, Check, Copy, Minus, Plus, Repeat2, Trash2, X } from 'lucide-react'
 import { firstNumber, setFieldsFor, substituteOptions, type SetField } from '@/domain/library'
+import { readGear, writeGear } from '@/features/plan/gear'
 import { lastSetsFor, type SetLogEntry } from '@/domain/setLog'
 import type { LibraryExercise } from '@/domain/libraryTypes'
 import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/localStore'
@@ -157,6 +158,11 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
   const [swaps, setSwaps] = useState<Swap[]>(initial?.swaps ?? [])
   const [rows, setRows] = useState<Record<number, Row[]>>(initial?.rows ?? {})
   const [picking, setPicking] = useState<number | null>(null)
+  const [gear, setGearState] = useState<string[]>(readGear)
+  const setGear = (next: string[]) => {
+    setGearState(next)
+    writeGear(next)
+  }
   const [restEnd, setRestEnd] = useState<number | null>(initial?.restEnd != null && initial.restEnd > Date.now() ? initial.restEnd : null)
   const [restTotal, setRestTotal] = useState(initial?.restTotal ?? 0)
   const [now, setNow] = useState(() => Date.now())
@@ -493,7 +499,11 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
           const fields = fieldsOf(i, p)
           const target = p.type === 'library_exercise' ? byId.get(p.exerciseId) : undefined
           const last = c.id ? lastSetsFor(c.id, blocks) : null
-          const options = target && exercises ? substituteOptions(target, exercises, planSubs) : []
+          const options = target && exercises ? substituteOptions(target, exercises, planSubs, gear) : []
+          const unfiltered = target && exercises && gear.length > 0 ? substituteOptions(target, exercises, planSubs) : options
+          const hidden = unfiltered.filter((o) => !options.some((x) => x.exercise.id === o.exercise.id)).length
+          // Zur Auswahl stehen die Geräte, die bei dieser Übung und ihren Ersatzübungen vorkommen, und die schon gewählten.
+          const gearChoices = [...new Set([...(target?.equipment ?? []), ...unfiltered.flatMap((o) => o.exercise.equipment), ...gear])].filter((q) => q !== 'eq_bodyweight').sort()
           return (
             <li key={i} className="rounded-md border border-line p-3" data-testid={`setlog-part-${i}`}>
               <div className="flex items-start justify-between gap-2">
@@ -516,6 +526,22 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
               {picking === i && (
                 <div className="mt-2 rounded-md bg-surface-raised p-2" data-testid={`setlog-options-${i}`}>
                   <p className="mb-1 px-1 text-[12px] text-ink-secondary">{t('setlog.swapNote')}</p>
+                  {gearChoices.length > 0 && (
+                    <div className="mb-2 px-1" data-testid={`setlog-gear-${i}`}>
+                      <p className="label-tag">{t('setlog.gear')}</p>
+                      <div className="mt-1 flex flex-wrap gap-1.5">
+                        {gearChoices.map((q) => (
+                          <button key={q} type="button" aria-pressed={gear.includes(q)} onClick={() => setGear(gear.includes(q) ? gear.filter((x) => x !== q) : [...gear, q])} data-testid={`setlog-gear-${q}`} className={cn('min-h-9 rounded-pill border px-3 text-[12px]', gear.includes(q) ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line text-ink-secondary')}>
+                            {t(`lib.eq.${q}`)}
+                          </button>
+                        ))}
+                      </div>
+                      <p className="mt-1 text-[11px] text-ink-muted" data-testid={`setlog-gear-note-${i}`}>
+                        {gear.length === 0 ? t('setlog.gearNone') : hidden > 0 ? t('setlog.gearHidden', { count: hidden }) : t('setlog.gearAll')}
+                        {gear.length > 0 && <button type="button" onClick={() => setGear([])} className="ml-2 underline underline-offset-2" data-testid={`setlog-gear-clear-${i}`}>{t('setlog.gearClear')}</button>}
+                      </p>
+                    </div>
+                  )}
                   {options.length === 0 ? <p className="px-1 text-[13px] text-ink-secondary">{t('setlog.noOptions')}</p> : (
                     <ul>
                       {options.map(({ exercise: e, fromPlan }) => (

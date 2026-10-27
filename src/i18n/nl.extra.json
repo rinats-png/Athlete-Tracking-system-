@@ -4036,7 +4036,13 @@
       "why": "In je laatste {{n}} trainingen zat je in de laatste set telkens minstens {{over}} herhalingen boven het doel ({{target}}): {{reps}}. Hoeveel je verhoogt, bepaal je zelf.",
       "source": "2-voor-2-regel, NSCA (Haff & Triplett 2016). Nog niet inhoudelijk gecontroleerd."
     },
-    "superset": "Superset {{letter}}"
+    "superset": "Superset {{letter}}",
+    "gear": "Wat heb je hier?",
+    "gearNone": "Niets gekozen: alle vervangende oefeningen.",
+    "gearAll": "Alle vervangers werken met je materiaal.",
+    "gearHidden_one": "{{count}} vervanger verborgen, materiaal ontbreekt.",
+    "gearHidden_other": "{{count}} vervangers verborgen, materiaal ontbreekt.",
+    "gearClear": "Selectie wissen"
   },
   "fit": {
     "match": "Past bij {{sport}}",

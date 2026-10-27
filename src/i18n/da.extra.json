@@ -4036,7 +4036,13 @@
       "why": "I dine seneste {{n}} træninger lå du i sidste sæt mindst {{over}} gentagelser over målet ({{target}}): {{reps}}. Hvor meget du øger, bestemmer du.",
       "source": "2-for-2-reglen, NSCA (Haff & Triplett 2016). Endnu ikke fagligt gennemgået."
     },
-    "superset": "Supersæt {{letter}}"
+    "superset": "Supersæt {{letter}}",
+    "gear": "Hvad har du her?",
+    "gearNone": "Intet valgt: alle erstatningsøvelser.",
+    "gearAll": "Alle erstatninger virker med dit udstyr.",
+    "gearHidden_one": "{{count}} erstatning skjult, udstyr mangler.",
+    "gearHidden_other": "{{count}} erstatninger skjult, udstyr mangler.",
+    "gearClear": "Ryd valg"
   },
   "fit": {
     "match": "Passer til {{sport}}",
