@@ -7,6 +7,14 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 27. Oktober 2026
 
+## Beschlossen (eine Zeile: was und warum)
+
+- Keine Dienst- oder Behördenstandards (Polizei, Militär): nicht wissenschaftlich hergeleitet (Auftraggeber, 27.10.).
+- Startpaket-Grenze 1500 KB: Puffer für den Ausbau (Auftraggeber, 27.10.).
+- Reaktionszeit nicht im Check-in: Millisekundenwerte hängen am Gerät, Check-in bleibt Selbsteinschätzung (Doktrin §4/§82).
+- Sprung per Kamera nur als Analyse einer Zeitlupenaufnahme: Live-Kamera mit 30 Bildern ist unbelegt, Flugzeit aus Zeitlupe ist gegen Kraftplatten geprüft.
+- Analysewerkzeug `laufanalyse/` lebt außerhalb der App (Python, lokal): Modell- und Datenlizenzen sind für Produkt unklar.
+
 ## Wartet auf dich
 
 | Was | Warum |
@@ -16,7 +24,6 @@ Stand: 27. Oktober 2026
 | Fußaufsatzwinkel mit Rang «Orientierung» statt «gemessen»? | Studienlage zeigt schwache Übereinstimmung (Boise State, 2026) |
 | Reaktionszeit als eigener Test (mit Geräteangabe, ohne Bewertung)? | im Check-in abgelehnt, Entscheidung offen |
 | Pages/Actions bei privatem Repo prüfen | GitHub Pages braucht dafür einen bezahlten Plan; Actions-Minuten zählen |
-| Notion-«Context Playbook» | `notion.site` ist in dieser Umgebung gesperrt; Inhalt als Text oder PDF hochladen |
 
 ## Wartet auf mich
 
