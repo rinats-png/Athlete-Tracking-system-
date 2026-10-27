@@ -194,11 +194,11 @@ Prüffall: `tests/supersetRotation.spec.ts`.
 | 11 | Erfassbare Werte im Player | erledigt (Satz-Log, siehe oben). Offen: Zeit-/Streckensätze erscheinen nicht im Trainingslog (es kennt nur kg × Wdh.) | — |
 | 12 | Ersatz im Player | erledigt (Ersatz im Training, siehe oben). Offen: Gerätefilter (welche Geräte der Athlet hat) gibt es noch nicht | Entscheidung + Bau |
 | 13 | Medien | openGym-Medien gesperrt (Rechte ungeklärt); nur 35 Übungen haben Bilder (aus dem alten Katalog) | Rechteklärung |
-| 14 | Trainer-Zuweisung von Bibliotheksplänen | Coach-Pläne übernimmt der Trainer selbst; Zuweisung an Athleten nutzt den bestehenden Weg, Bibliothekspläne darin ungetestet | Bau |
+| 14 | Trainer-Zuweisung von Bibliotheksplänen | erledigt (27.10.): Prüffall über alle 16 Pläne (`tests/planLibraryAssign.spec.ts`). Gefunden und behoben: Bibliotheksübungen kamen als leere Einheiten an, Absichten wie METCON/MOBILITY/GPP wurden übersprungen. Beim Empfänger ist es eine eigene Einheit ohne Evidenz | — |
 | 15 | Olympisches Gewichtheben, Bodybuilding (Wettkampf) | im Seed bewusst nicht aufgenommen | Re-Evaluation |
 | 16 | 800 m / 1500 m | nutzen die 5-km-/10-km-Pläne als Basis, nicht disziplinspezifisch | Seed |
 | 17 | Verschiebungen beim Trainer | Die Rückmeldung einer Zuweisung (`plan_assignments`) meldet nur «erledigt» je Einheit und Tag; verschobene Termine und Sätze erscheinen dort nicht | Entscheidung (Freigabe Athlet) + Server |
-| 18 | Blockansicht | zeigt Einheiten je Blockwoche nach Plan; verschobene Termine sieht man im Kalender, Heute und Player | Bau |
+| 18 | Blockansicht | erledigt (27.10.): jede Einheit zeigt ihr Datum, «verschoben vom …», erledigt/offen/verpasst; Reihenfolge-Pläne zeigen «Einheit A» | — |
 | 19 | Uhrzeit und Erinnerung | Termine sind ganztägig; Uhrzeit, Push-Erinnerung am Trainingstag und Abgleich mit dem Gerätekalender (zwei Richtungen) fehlen | Entscheidung + Bau |
-| 20 | Wettkämpfe und Tests im Kalender | nur der Wettkampftermin des Blocks erscheint; fällige Nachmessungen, Testtage und mehrere Wettkämpfe fehlen | Bau |
+| 20 | Wettkämpfe und Tests im Kalender | erledigt (27.10.): Plankalender zeigt Wettkampf aus dem Profil, Testtage, Diagnostiktermine und fällige Nachmessungen (`domain/calendarEvents.ts`). Mehrere Wettkämpfe gibt es im Profil nicht, nur einen | — |
 | 21 | Verfügbarkeit | keine Sperrtage (Urlaub, Krankheit) und keine Wochenvorlage «an welchen Tagen kann ich» für automatisches Umplanen | Entscheidung + Bau |

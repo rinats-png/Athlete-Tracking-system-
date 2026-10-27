@@ -78,3 +78,41 @@ test.describe('Anlässe: Bildschirm', () => {
     await expect(page.getByTestId(`cal-mev-${today}`)).toBeVisible()
   })
 })
+
+test.describe('Blockansicht: Termine mit Datum', () => {
+  test.skip(!['preview', 'on'].includes(process.env.VITE_TRAINING_PLAN ?? ''), 'Trainingsbereich in diesem Bau aus')
+
+  test('verschobene Einheit zeigt ihr Datum und «verschoben vom»; Reihenfolge-Plan zeigt «Einheit A»', async ({ page }) => {
+    const { createOwnBlock, addOwnSession, moveOccurrence, occurrences, setRotation } = await import('../src/domain/trainingBlock')
+    const now = new Date().toISOString()
+    const today = now.slice(0, 10)
+    let b = createOwnBlock({ id: 'b', name: 'Plan', family: null, disciplineId: null, phase: 'BUILD', weeks: 4, startDay: today, now })
+    for (const [id, day, title] of [['s1', 1, 'Push'], ['s2', 2, 'Pull']] as const) {
+      const r = addOwnSession(b, { id, day, intent: 'MAX_STRENGTH', title, note: '', minutes: 60, weekFrom: 1, weekTo: 1, highIntensity: false }, now)
+      if (r.ok) b = r.block
+    }
+    b = { ...b, startDay: today }
+    const o = occurrences(b, today).find((x) => x.session.id === 's2')!
+    const target = new Date(Date.parse(`${o.planned}T00:00:00Z`) + 3 * 86_400_000).toISOString().slice(0, 10)
+    const moved = moveOccurrence(b, 's2', o.planned, target, today, now)
+    if (!moved.ok) throw new Error(moved.error)
+    await openDemo(page)
+    await page.evaluate((block) => {
+      const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      d.athletes[0].trainingBlocks = [block]
+      localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+    }, moved.block)
+    await page.goto('/plan/block', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('block-date-s2')).toContainText('verschoben vom')
+    await expect(page.getByTestId('block-moved-s2')).toBeVisible()
+    await expect(page.getByTestId('block-moved-s1')).toHaveCount(0)
+
+    await page.evaluate((block) => {
+      const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      d.athletes[0].trainingBlocks = [block]
+      localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+    }, setRotation(b, true, now))
+    await page.goto('/plan/block', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('block-session-s1')).toContainText('Einheit A')
+  })
+})

@@ -6,7 +6,7 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { blockEndDay, blockReport, blockWeek, nextBlockSuggestion, openSessionsOn, overrideSession, sessionInWeek, shownBlock, weekChecks } from '@/domain/trainingBlock'
+import { blockEndDay, blockReport, blockWeek, nextBlockSuggestion, occurrences, openSessionsOn, overrideSession, sessionInWeek, shownBlock, weekChecks } from '@/domain/trainingBlock'
 import { AdjustPanel } from '@/features/library/AdjustPanel'
 import { planAssignEnabled } from '@/lib/planAssign'
 import { AssignmentShares } from '@/features/plan/AssignmentShares'
@@ -51,6 +51,9 @@ export function BlockScreen() {
   const d = (x: string) => formatDate(`${x}T12:00:00Z`, locale)
   const discipline = disciplineById(block.disciplineId ?? '')
   const open = openSessionsOn(block, today)
+  const dm = (x: string) => `${x.slice(8, 10)}.${x.slice(5, 7)}.`
+  const dated = occurrences(block, today)
+  const slot = (s: StoredPlannedSession) => (block.rotation ? t('own.slot', { letter: String.fromCharCode(64 + s.day) }) : t(`plan.day.${s.day}`))
   const next = report.finished ? nextBlockSuggestion(block, report) : null
 
   const apply = (s: StoredPlannedSession, change: { day?: number; removed?: boolean }) => {
@@ -121,10 +124,22 @@ export function BlockScreen() {
           {[...block.sessions].filter((s) => !block.libraryPlanId || sessionInWeek(s, shownWeek, block.weeks)).sort((a, b) => a.day - b.day).map((s) => (
             <li key={s.id} className={cn('border-t border-line px-4 py-3 first:border-t-0', s.removed && 'opacity-60')} data-testid={`block-session-${s.id}`}>
               <p className="font-display text-[15px] font-bold">
-                {t(`plan.day.${s.day}`)} · {sessionName(s, t)}
+                {slot(s)} · {sessionName(s, t)}
                 {s.removed && <span className="ml-2 text-[12px] font-normal text-ink-muted">{t('block.removed')}</span>}
               </p>
               <p className="text-[12px] text-ink-secondary">{sessionSource(s, t)}</p>
+              {(() => {
+                // Wann die Einheit in dieser Woche wirklich dran ist: verschobene Termine, Erledigtes, Verpasstes.
+                const o = s.removed ? null : dated.find((x) => x.session.id === s.id && x.week === shownWeek)
+                if (!o) return null
+                return (
+                  <p className="mt-0.5 flex flex-wrap gap-x-2 text-[12px] text-ink-secondary" data-testid={`block-date-${s.id}`}>
+                    <span>{d(o.date)}</span>
+                    {o.moved && <span className="text-accent-text" data-testid={`block-moved-${s.id}`}>{t('cal.movedFrom', { date: dm(o.planned) })}</span>}
+                    {o.done ? <span>{t('cal.done')}</span> : o.date < today ? <span className="text-warning">{t('cal.missed')}</span> : <span>{t('cal.open')}</span>}
+                  </p>
+                )
+              })()}
               {s.blocks.map((b, i) => (
                 <p key={i} className="mt-1 text-[14px]">{blockText(b, t)}</p>
               ))}

@@ -35,11 +35,12 @@ Stand: 27. Oktober 2026
 | RepDB | Lizenz neu lesen, Repo ist jetzt privat |
 | Vollständiger Testlauf (rund 1800 Tests) | nach den Änderungen vom 27.10. nur die betroffenen Bereiche gelaufen |
 
-## Aus `docs/trainingsbibliothek.md` («Offene Bereiche»), von mir baubar
+## Aus `docs/trainingsbibliothek.md` («Offene Bereiche»)
 
-- Ohne Entscheidung: 7 (Entlastung/Taper gegen Grenzen prüfen), 8 (Prüffall um neue Grenz-Schlüssel), 14 (Zuweisung von Bibliotheksplänen testen), 18 (Blockansicht mit verschobenen Terminen), 20 (Wettkämpfe und Nachmessungen im Kalender).
-- Mit deiner Entscheidung: 4 (Inhalte in 8 Sprachen), 9 (adaptive Anpassung für eigene Pläne), 10 (Planempfehlung nach dem Tor), 11 (Zeit-/Streckensätze ins Log), 12 (Gerätefilter), 17 (Verschiebungen beim Trainer), 19 (Uhrzeit und Erinnerung).
+- Erledigt am 27.10.: 7, 8, 14, 18, 20.
+- Mit deiner Entscheidung baubar: 4 (Inhalte in 8 Sprachen), 9 (adaptive Anpassung für eigene Pläne), 10 (Planempfehlung nach dem Tor), 11 (Zeit-/Streckensätze ins Log), 12 (Gerätefilter), 17 (Verschiebungen beim Trainer), 19 (Uhrzeit und Erinnerung).
 - Nur bei Rechteklärung: 13 (Medien).
+- Befund an den Seed-Autor (Bereich 7): Entlastungswochen von HYROX Performance 12 W und Powerlifting Peak 8 W liegen außerhalb des Bandes ihrer Regel.
 
 ## Nicht in meiner Hand
 
