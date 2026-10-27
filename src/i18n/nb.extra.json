@@ -3681,7 +3681,6 @@
     "loading": "Biblioteket lastes …",
     "notFound": "Ikke funnet",
     "notFoundBody": "Oppføringen finnes ikke i biblioteket.",
-    "germanOnly": "Innholdet i treningsbiblioteket finnes foreløpig bare på tysk. Oversettelser kommer etter faglig gjennomgang.",
     "unreviewed": "Ikke faglig gjennomgått ennå – testfase. Doseringene kommer fra regler som ingen gjennomgang har godkjent ennå. Avklar med en trener ved tvil.",
     "filter": {
       "pattern": "Bevegelsesmønster",

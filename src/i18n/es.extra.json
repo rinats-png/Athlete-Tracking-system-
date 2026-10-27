@@ -3681,7 +3681,6 @@
     "loading": "Cargando biblioteca …",
     "notFound": "No encontrado",
     "notFoundBody": "Esta entrada no existe en la biblioteca.",
-    "germanOnly": "Por ahora, el contenido de la biblioteca solo está en alemán. Las traducciones llegarán tras la revisión experta.",
     "unreviewed": "Sin revisión experta – fase de prueba. Las dosis proceden de reglas que aún no ha aprobado ninguna revisión. En caso de duda, consúltalo con un entrenador.",
     "filter": {
       "pattern": "Patrón de movimiento",

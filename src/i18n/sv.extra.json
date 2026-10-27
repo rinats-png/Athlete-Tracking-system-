@@ -3681,7 +3681,6 @@
     "loading": "Biblioteket laddas …",
     "notFound": "Hittades inte",
     "notFoundBody": "Posten finns inte i biblioteket.",
-    "germanOnly": "Innehållet i träningsbiblioteket finns just nu bara på tyska. Översättningar kommer efter fackgranskningen.",
     "unreviewed": "Ännu inte fackgranskat – testfas. Doseringar kommer från regler som ingen granskning har godkänt ännu. Stäm av med en tränare om du är osäker.",
     "filter": {
       "pattern": "Rörelsemönster",

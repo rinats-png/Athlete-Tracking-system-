@@ -52,7 +52,7 @@ Stand: 27. Oktober 2026
 
 - Erledigt am 27.10.: 7, 8, 9, 10, 11, 12, 14, 18, 20.
 - Gebaut am 27.10. (Schema 47), Server noch nicht eingespielt: 17 (Verschiebungen und Sätze beim Trainer), 19 (Uhrzeit und Erinnerung).
-- In Arbeit: 4 (Inhalte in 8 Sprachen). Folgeschritt zu entscheiden: webcal-Abo des Plankalenders (`docs/kalender-erinnerung.md`).
+- Erledigt am 27.10. auch 4 (Inhalte der Bibliothek in 8 Sprachen; fachliches Gegenlesen durch Muttersprachler steht aus, Wall-Ball «Kurzhantel-Ball» → Seed-Autor). Folgeschritt zu entscheiden: webcal-Abo des Plankalenders (`docs/kalender-erinnerung.md`).
 - Nur bei Rechteklärung: 13 (Medien).
 - Befund an den Seed-Autor (Bereich 7): Entlastungswochen von HYROX Performance 12 W und Powerlifting Peak 8 W liegen außerhalb des Bandes ihrer Regel.
 
