@@ -17,15 +17,17 @@ Stand: 27. Oktober 2026
 - Reaktionszeit als eigener Test (Einfach- und Wahlreaktion am Bildschirm), mit Geräteangabe, ohne Normen, Vergleich nur am selben Gerät (Auftraggeber, 27.10.; gebaut, `docs/reaktionszeit.md`).
 - Bereiche 9 (Anpassung eigener/berechneter Pläne) und 10 (KYDON-Coach) freigegeben und gebaut ohne Schemaänderung (Auftraggeber, 27.10.; `docs/trainingsbibliothek.md`).
 - Sprung per Kamera nur als Analyse einer Zeitlupenaufnahme: Live-Kamera mit 30 Bildern ist unbelegt, Flugzeit aus Zeitlupe ist gegen Kraftplatten geprüft.
-- Analysewerkzeug `laufanalyse/` lebt außerhalb der App (Python, lokal): Modell- und Datenlizenzen sind für Produkt unklar.
+- Analysewerkzeug `bewegungsanalyse/` (vorher `laufanalyse/`) lebt außerhalb der App (Python, lokal): Modell- und Datenlizenzen sind für Produkt unklar.
+- Fußaufsatzwinkel: Rang «gemessen (markerlos, Fehler ±x°)», x aus der künstlichen Prüfung bei Bildrate und Rauschen des Videos, Klasse nur mit Unsicherheitsband (Auftraggeber, 27.10.; gebaut).
+- Hantelweg über Detektor statt Marker; ohne frei lizenziertes Modell klassisch (Kreis/Ellipse + Kalman) plus Rezept zum Feinjustieren (Auftraggeber, 27.10.; gebaut, `bewegungsanalyse/README.md`).
 
 ## Wartet auf dich
 
 | Was | Warum |
 |---|---|
 | Laufvideo (Seitenansicht, Hüfthöhe, ab 5 s, wenn möglich 120/240 fps) | Schritt 2 der Laufanalyse; ohne Clip keine echte Messung |
-| Hantel: Detektor trainieren oder Marker an der Scheibe? | bestimmt, wie die Hantelgeschwindigkeit gemessen wird |
-| Fußaufsatzwinkel mit Rang «Orientierung» statt «gemessen»? | Studienlage zeigt schwache Übereinstimmung (Boise State, 2026) |
+| Hantelvideo (Seitenansicht, Achse zur Kamera) und gelabelte Bilder für den Detektor | klassischer Detektor nur an gerenderten Scheiben geprüft; Feintuning-Rezept wartet auf Daten |
+| Roboflow-Datensätze (CC BY 4.0 laut Suchergebnis) freigeben/prüfen | aus dieser Umgebung nicht erreichbar, Lizenz nicht am Original gelesen |
 | Pflichttests: Profile mit weniger als 6 Kerntests ergänzen oder so lassen? | Coach nutzt die Kerntests (2–6 je Profil), erfindet keine |
 | Höchstalter je Test: in der Oberfläche einstellbar machen? | heute 120 Tage, je Test nur im Code (`coachSettings.ts`) |
 | Ruhiges Design: Navigation (4 Bereiche + Start, «Mehr» hinter Avatar) ok? Titelfotos weg? | Entwurf und Regeln in `docs/design-ruhig.md` |
@@ -37,7 +39,7 @@ Stand: 27. Oktober 2026
 | Was | Stand |
 |---|---|
 | Vollbild-Workout, Rest: Intervallblöcke der Regel im Player als Vollbild; Runden aus Uhr/Lauf in die Player-Einheit | A + C, Querformat, Sperre, Ergebnis (Schema 46) gebaut am 27.10. |
-| Bewegungsanalyse: gemeinsamer Kern, Lauf, Sprung (Ordner `laufanalyse/` → `bewegungsanalyse/`) | Umgebung steht, Modelle geladen, Prüfung am künstlichen Modell noch nicht gebaut |
+| Bewegungsanalyse: Lauf, Hantel, Sprung in `bewegungsanalyse/` | Kern, Messketten, künstliche Prüfung und pytest gebaut (27.10.); offen: Abgleich an echtem Video (Schritt 4, zweite Hälfte), Halbautomatik der Fersen-/Zehenprüfung am Einzelbild |
 | Sprung per Kamera in KYDON | nur als Analyse einer Zeitlupenaufnahme, nach Prüfung gegen Kraftplatte/Sprungmatte |
 | Lizenz des Posenmodells klären (Halpe, Body7) | vor jeder Nutzung in KYDON; MediaPipe (Apache 2.0) läuft dort bereits |
 | RepDB | Lizenz neu lesen, Repo ist jetzt privat |
