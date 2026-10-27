@@ -2045,11 +2045,16 @@
       "days_other": "om {{count}} dage",
       "none": "Ingen konkurrence registreret.",
       "set": "Registrér konkurrence",
-      "open": "Ændr konkurrence"
+      "open": "Ændr konkurrence",
+      "daysShort_one": "{{count}} d",
+      "daysShort_other": "{{count}} d"
     },
     "week": {
       "link": "Se din uge"
-    }
+    },
+    "confidenceLabel": "Datagrundlag",
+    "coverageLabel": "Kernetests",
+    "nextTitle": "Det næste"
   },
   "performance": {
     "confidence": "Datapålidelighed: {{level}}",
@@ -2087,7 +2092,14 @@
         "unavailable": "Ingen forbindelse lige nu. Dit check-in er gemt, men ikke delt.",
         "failed": "Delingen lykkedes ikke. Dit check-in er gemt."
       }
-    }
+    },
+    "rowSub": "3 spørgsmål · 15 sekunder",
+    "open": "Start",
+    "edit": "Ret",
+    "next": "Videre",
+    "back": "Tilbage",
+    "step": "{{n}} af {{of}}",
+    "done": "Færdig"
   },
   "syncAttention": {
     "signedOut": "Dit login er udløbet. Du kan stadig måle på denne enhed; synkronisering sker først efter et nyt login.",
@@ -2111,5 +2123,9 @@
   },
   "search": {
     "open": "Søg"
+  },
+  "sheet": {
+    "close": "Luk",
+    "infoTitle": "Forklaring"
   }
 }

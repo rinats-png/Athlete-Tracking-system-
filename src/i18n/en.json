@@ -2045,11 +2045,16 @@
       "days_other": "in {{count}} days",
       "none": "No competition entered.",
       "set": "Add competition",
-      "open": "Change competition"
+      "open": "Change competition",
+      "daysShort_one": "{{count}} d",
+      "daysShort_other": "{{count}} d"
     },
     "week": {
       "link": "View your week"
-    }
+    },
+    "confidenceLabel": "Data basis",
+    "coverageLabel": "Core tests",
+    "nextTitle": "Up next"
   },
   "performance": {
     "confidence": "Data confidence: {{level}}",
@@ -2087,7 +2092,14 @@
         "unavailable": "No connection right now. Your check-in is saved, just not shared.",
         "failed": "Sharing did not work. Your check-in is saved."
       }
-    }
+    },
+    "rowSub": "3 questions · 15 seconds",
+    "open": "Start",
+    "edit": "Change",
+    "next": "Next",
+    "back": "Back",
+    "step": "{{n}} of {{of}}",
+    "done": "Done"
   },
   "syncAttention": {
     "signedOut": "Your sign-in has expired. Measuring continues on this device; syncing resumes after you sign in again.",
@@ -2111,5 +2123,9 @@
   },
   "search": {
     "open": "Search"
+  },
+  "sheet": {
+    "close": "Close",
+    "infoTitle": "Explanation"
   }
 }

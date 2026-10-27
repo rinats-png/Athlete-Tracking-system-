@@ -2045,11 +2045,16 @@
       "days_other": "en {{count}} días",
       "none": "Ninguna competición registrada.",
       "set": "Registrar competición",
-      "open": "Cambiar competición"
+      "open": "Cambiar competición",
+      "daysShort_one": "{{count}} d",
+      "daysShort_other": "{{count}} d"
     },
     "week": {
       "link": "Ver tu semana"
-    }
+    },
+    "confidenceLabel": "Base de datos",
+    "coverageLabel": "Tests clave",
+    "nextTitle": "A continuación"
   },
   "performance": {
     "confidence": "Fiabilidad de los datos: {{level}}",
@@ -2087,7 +2092,14 @@
         "unavailable": "Sin conexión ahora. Tu check-in está guardado, pero no compartido.",
         "failed": "No se pudo compartir. Tu check-in está guardado."
       }
-    }
+    },
+    "rowSub": "3 preguntas · 15 segundos",
+    "open": "Empezar",
+    "edit": "Cambiar",
+    "next": "Siguiente",
+    "back": "Atrás",
+    "step": "{{n}} de {{of}}",
+    "done": "Listo"
   },
   "syncAttention": {
     "signedOut": "Tu sesión ha caducado. Sigues midiendo en este dispositivo; la sincronización se reanuda al iniciar sesión de nuevo.",
@@ -2111,5 +2123,9 @@
   },
   "search": {
     "open": "Buscar"
+  },
+  "sheet": {
+    "close": "Cerrar",
+    "infoTitle": "Explicación"
   }
 }

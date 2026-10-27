@@ -2045,11 +2045,16 @@
       "days_other": "dans {{count}} jours",
       "none": "Aucune compétition saisie.",
       "set": "Saisir une compétition",
-      "open": "Modifier la compétition"
+      "open": "Modifier la compétition",
+      "daysShort_one": "{{count}} j",
+      "daysShort_other": "{{count}} j"
     },
     "week": {
       "link": "Voir ta semaine"
-    }
+    },
+    "confidenceLabel": "Base de données",
+    "coverageLabel": "Tests clés",
+    "nextTitle": "À suivre"
   },
   "performance": {
     "confidence": "Fiabilité des données : {{level}}",
@@ -2087,7 +2092,14 @@
         "unavailable": "Pas de connexion pour le moment. Ton check-in est enregistré, mais pas partagé.",
         "failed": "Le partage n'a pas fonctionné. Ton check-in est enregistré."
       }
-    }
+    },
+    "rowSub": "3 questions · 15 secondes",
+    "open": "Commencer",
+    "edit": "Modifier",
+    "next": "Suivant",
+    "back": "Retour",
+    "step": "{{n}} sur {{of}}",
+    "done": "Terminé"
   },
   "syncAttention": {
     "signedOut": "Ta connexion a expiré. La mesure continue sur cet appareil ; la synchronisation reprend après une nouvelle connexion.",
@@ -2111,5 +2123,9 @@
   },
   "search": {
     "open": "Rechercher"
+  },
+  "sheet": {
+    "close": "Fermer",
+    "infoTitle": "Explication"
   }
 }

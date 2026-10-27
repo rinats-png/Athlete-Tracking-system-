@@ -9,7 +9,7 @@ export function CheckInScreen() {
     <div data-testid="checkin-screen">
       <ScreenHeader eyebrow={t('checkin.eyebrow')} title={t('checkin.screenTitle')} intro={t('checkin.intro')} />
       <div className="max-w-xl">
-        <CheckInPanel />
+        <CheckInPanel autoOpen />
       </div>
     </div>
   )

@@ -1,7 +1,8 @@
-import { useId, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Info } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { Sheet, SheetText } from './Sheet'
 
 /**
  * Grundfläche des Systems.
@@ -60,24 +61,20 @@ export function PanelHeader({
 }) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
-  const id = useId()
+  // Ruhiges Design: der Titel ist ein Satz, keine Versal-Kennung; keine
+  // Trennlinie unter dem Kopf — Abstand trennt. Die Erklärung liegt im Blatt.
   return (
-    <div
-      className={cn(
-        'flex items-start justify-between gap-4 border-b border-line px-4 py-3',
-        className,
-      )}
-    >
+    <div className={cn('flex items-start justify-between gap-4 px-4 pt-4 pb-2', className)}>
       <div className="min-w-0">
         <div className="flex items-center gap-1">
-          <h2 className="label-tag">{title}</h2>
+          <h2 className="text-[17px] leading-snug font-semibold text-ink">{title}</h2>
           {note && (
             <button
               type="button"
               aria-expanded={open}
-              aria-controls={open ? id : undefined}
+              aria-haspopup="dialog"
               aria-label={t('look.info')}
-              onClick={() => setOpen((o) => !o)}
+              onClick={() => setOpen(true)}
               data-testid="panel-info"
               className={cn('-my-3 inline-flex size-11 shrink-0 items-center justify-center rounded-pill', open ? 'text-accent-text' : 'text-ink-muted')}
             >
@@ -87,14 +84,14 @@ export function PanelHeader({
         </div>
         {subtitle && (
           // Kein `truncate`: der Untertitel erklärt, was die Fläche zeigt.
-          // Abgeschnitten wäre die Erklärung weg — und die Nichtumbruch-Regel
-          // machte den Text zugleich zur breitesten Stelle der Seite.
-          <p className="mt-1 text-[13px] leading-snug text-ink-secondary">{subtitle}</p>
+          <p className="mt-0.5 text-[13px] leading-snug text-ink-secondary">{subtitle}</p>
         )}
-        {note && open && (
-          <p id={id} className="mt-1 max-w-[62ch] text-[13px] leading-snug text-ink-secondary">
-            {note}
-          </p>
+        {note && (
+          <Sheet open={open} onClose={() => setOpen(false)} title={title} testId="info-sheet">
+            <SheetText>
+              <p>{note}</p>
+            </SheetText>
+          </Sheet>
         )}
       </div>
       {action && <div className="shrink-0">{action}</div>}

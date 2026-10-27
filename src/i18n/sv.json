@@ -2045,11 +2045,16 @@
       "days_other": "om {{count}} dagar",
       "none": "Ingen tävling inlagd.",
       "set": "Lägg in tävling",
-      "open": "Ändra tävling"
+      "open": "Ändra tävling",
+      "daysShort_one": "{{count}} d",
+      "daysShort_other": "{{count}} d"
     },
     "week": {
       "link": "Se din vecka"
-    }
+    },
+    "confidenceLabel": "Dataunderlag",
+    "coverageLabel": "Kärntester",
+    "nextTitle": "Härnäst"
   },
   "performance": {
     "confidence": "Datatillförlitlighet: {{level}}",
@@ -2087,7 +2092,14 @@
         "unavailable": "Ingen uppkoppling just nu. Din incheckning är sparad, men inte delad.",
         "failed": "Delningen lyckades inte. Din incheckning är sparad."
       }
-    }
+    },
+    "rowSub": "3 frågor · 15 sekunder",
+    "open": "Starta",
+    "edit": "Ändra",
+    "next": "Nästa",
+    "back": "Tillbaka",
+    "step": "{{n}} av {{of}}",
+    "done": "Klar"
   },
   "syncAttention": {
     "signedOut": "Din inloggning har gått ut. Du kan fortsätta mäta på den här enheten; synkningen sker först efter en ny inloggning.",
@@ -2111,5 +2123,9 @@
   },
   "search": {
     "open": "Sök"
+  },
+  "sheet": {
+    "close": "Stäng",
+    "infoTitle": "Förklaring"
   }
 }

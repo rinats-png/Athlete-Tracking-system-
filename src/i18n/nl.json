@@ -2045,11 +2045,16 @@
       "days_other": "over {{count}} dagen",
       "none": "Geen wedstrijd ingevoerd.",
       "set": "Wedstrijd invoeren",
-      "open": "Wedstrijd wijzigen"
+      "open": "Wedstrijd wijzigen",
+      "daysShort_one": "{{count}} d",
+      "daysShort_other": "{{count}} d"
     },
     "week": {
       "link": "Bekijk je week"
-    }
+    },
+    "confidenceLabel": "Databasis",
+    "coverageLabel": "Kerntests",
+    "nextTitle": "Hierna"
   },
   "performance": {
     "confidence": "Betrouwbaarheid van de gegevens: {{level}}",
@@ -2087,7 +2092,14 @@
         "unavailable": "Nu geen verbinding. Je check-in is opgeslagen, maar niet gedeeld.",
         "failed": "Delen is niet gelukt. Je check-in is opgeslagen."
       }
-    }
+    },
+    "rowSub": "3 vragen · 15 seconden",
+    "open": "Starten",
+    "edit": "Wijzigen",
+    "next": "Verder",
+    "back": "Terug",
+    "step": "{{n}} van {{of}}",
+    "done": "Klaar"
   },
   "syncAttention": {
     "signedOut": "Je aanmelding is verlopen. Meten gaat door op dit apparaat; synchroniseren pas na opnieuw inloggen.",
@@ -2111,5 +2123,9 @@
   },
   "search": {
     "open": "Zoeken"
+  },
+  "sheet": {
+    "close": "Sluiten",
+    "infoTitle": "Uitleg"
   }
 }

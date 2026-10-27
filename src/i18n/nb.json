@@ -2045,11 +2045,16 @@
       "days_other": "om {{count}} dager",
       "none": "Ingen konkurranse registrert.",
       "set": "Registrer konkurranse",
-      "open": "Endre konkurranse"
+      "open": "Endre konkurranse",
+      "daysShort_one": "{{count}} d",
+      "daysShort_other": "{{count}} d"
     },
     "week": {
       "link": "Se uken din"
-    }
+    },
+    "confidenceLabel": "Datagrunnlag",
+    "coverageLabel": "Kjernetester",
+    "nextTitle": "Neste"
   },
   "performance": {
     "confidence": "Datapålitelighet: {{level}}",
@@ -2087,7 +2092,14 @@
         "unavailable": "Ingen tilkobling akkurat nå. Innsjekken din er lagret, men ikke delt.",
         "failed": "Delingen lyktes ikke. Innsjekken din er lagret."
       }
-    }
+    },
+    "rowSub": "3 spørsmål · 15 sekunder",
+    "open": "Start",
+    "edit": "Endre",
+    "next": "Videre",
+    "back": "Tilbake",
+    "step": "{{n}} av {{of}}",
+    "done": "Ferdig"
   },
   "syncAttention": {
     "signedOut": "Innloggingen din er utløpt. Du kan fortsatt måle på denne enheten; synkronisering skjer først etter ny innlogging.",
@@ -2111,5 +2123,9 @@
   },
   "search": {
     "open": "Søk"
+  },
+  "sheet": {
+    "close": "Lukk",
+    "infoTitle": "Forklaring"
   }
 }

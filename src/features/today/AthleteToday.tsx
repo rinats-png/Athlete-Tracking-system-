@@ -1,11 +1,9 @@
 import { lazy, Suspense, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowDown, ArrowUp, ChevronRight, Flag, ShieldCheck } from 'lucide-react'
-import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { ImageCard } from '@/components/ui/ImageCard'
+import { ArrowDown, ArrowUp, CalendarDays, Flag, TrendingUp } from 'lucide-react'
+import { Disclosure, Row, RowGroup, RowThumb, Stat } from '@/components/ui/Row'
 import { PhotoCard } from '@/components/ui/PhotoCard'
-import { InfoNote } from '@/components/ui/InfoNote'
 import { sessionName } from '@/features/plan/planText'
 import { planMode } from '@/domain/planMode'
 import { missedOccurrences, occurrences, openOccurrencesOn } from '@/domain/trainingBlock'
@@ -21,7 +19,7 @@ import { axisLabel } from '@/data/profileAxes'
 import { disciplineById } from '@/data/sportProfiles'
 import { getTest } from '@/data/testCatalog'
 import { testImageUrl } from '@/data/testImages'
-import { formatDate, formatNumber } from '@/lib/format'
+import { formatNumber } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 
@@ -90,20 +88,15 @@ function TodayWithData() {
     return { open, missed, upcoming }
   }, [block, day])
   const shortDay = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale, { weekday: 'short', day: 'numeric', timeZone: 'UTC' })
-  const row = 'flex min-h-13 items-center gap-3 py-2'
 
   return (
     <div data-testid="athlete-today">
-      <header className="mb-4">
-        <p className="label-tag">{pick(discipline?.name, locale) ?? t('athleteToday.eyebrow')}</p>
-        <h1 className="mt-1 font-display text-[30px] leading-tight font-bold sm:text-[36px]">{t(`athleteToday.greeting.${greeting}`, { name: name ? `, ${name}` : '' })}</h1>
-        <p className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-ink-secondary">
-          <span className={cn('inline-flex items-center gap-1.5', confidenceTone(today.confidence.level))} data-testid="today-confidence">
-            <ShieldCheck size={14} aria-hidden />
-            {t('athleteToday.confidence', { level: t(`performance.level.${today.confidence.level}`) })}
-          </span>
-          {today.coverage && <span data-testid="today-coverage">{t('athleteToday.coverage', { measured: today.coverage.measured, total: today.coverage.total })}</span>}
+      <header className="mb-5">
+        <p className="text-[13px] text-ink-secondary">
+          {new Date().toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' })}
+          {discipline && ` · ${pick(discipline.name, locale)}`}
         </p>
+        <h1 className="mt-1 font-display text-[32px] leading-tight font-bold sm:text-[38px]">{t(`athleteToday.greeting.${greeting}`, { name: name ? `, ${name}` : '' })}</h1>
       </header>
 
       <div className="grid gap-4 lg:grid-cols-2">
@@ -152,131 +145,102 @@ function TodayWithData() {
           </Suspense>
         </div>
 
-        {/* Zeitleiste: verpasst, als Nächstes, Wettkampf. */}
-        <Panel data-testid="today-timeline" className="lg:col-span-2">
-          <ul className="divide-y divide-line px-4">
-            {plan?.missed && (
-              <li>
-                <Link to="/plan/kalender" className={row} data-testid="tl-missed">
-                  <span className="readout w-16 shrink-0 whitespace-nowrap text-[12px] text-ink-secondary">{shortDay(plan.missed.date)}</span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[14px] text-warning">{sessionName(plan.missed.session, t)}</span>
-                    <span className="block text-[12px] text-ink-secondary">{t('look.today.missed')}</span>
-                  </span>
-                  <ChevronRight size={16} aria-hidden className="text-ink-muted" />
-                </Link>
-              </li>
-            )}
-            {plan?.upcoming && (
-              <li>
-                <Link to="/plan/kalender" className={row} data-testid="tl-next">
-                  <span className="readout w-16 shrink-0 whitespace-nowrap text-[12px] text-ink-secondary">{shortDay(plan.upcoming.date)}</span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[14px]">{sessionName(plan.upcoming.session, t)}</span>
-                    <span className="block text-[12px] text-ink-secondary">
-                      {t(`plan.intent.${plan.upcoming.session.primaryIntent}`)}
-                      {plan.upcoming.session.plannedDurationMin != null && ` · ${t('athleteToday.session.minutes', { minutes: plan.upcoming.session.plannedDurationMin })}`}
-                    </span>
-                  </span>
-                  <ChevronRight size={16} aria-hidden className="text-ink-muted" />
-                </Link>
-              </li>
-            )}
-            <li>
-              <Link to="/profil" className={row} data-testid="today-event">
-                <span className="readout w-16 shrink-0 whitespace-nowrap text-[12px] text-ink-secondary">{today.event ? shortDay(today.event.on) : <Flag size={15} aria-hidden />}</span>
-                <span className="min-w-0 flex-1">
-                  {today.event ? (
-                    <>
-                      <span className="block truncate text-[14px]">{today.event.name || t('athleteToday.event.unnamed')}</span>
-                      <span className="block text-[12px] text-ink-secondary">
-                        {t('athleteToday.event.title')} · {t('athleteToday.event.days', { count: today.event.daysLeft })} · {formatDate(`${today.event.on}T12:00:00Z`, locale)}
-                      </span>
-                    </>
-                  ) : (
-                    <span className="block text-[14px] text-ink-secondary">{t('athleteToday.event.set')}</span>
-                  )}
-                </span>
-                <ChevronRight size={16} aria-hidden className="text-ink-muted" />
-              </Link>
-            </li>
-          </ul>
-        </Panel>
+        {/* Drei Kennzahlen statt Sätzen (ruhiges Design): Datenlage, Kerntests, Wettkampf. */}
+        <div className="grid grid-cols-3 gap-2 lg:col-span-2">
+          <div data-testid="today-confidence">
+            <Stat value={<span className={confidenceTone(today.confidence.level)}>{t(`performance.level.${today.confidence.level}`)}</span>} label={t('athleteToday.confidenceLabel')} to="/performance" />
+          </div>
+          <div data-testid="today-coverage">
+            <Stat value={today.coverage ? `${today.coverage.measured}/${today.coverage.total}` : '–'} label={t('athleteToday.coverageLabel')} to="/diagnostik" />
+          </div>
+          <div data-testid="today-event">
+            <Stat value={today.event ? t('athleteToday.event.daysShort', { count: today.event.daysLeft }) : <Flag size={22} aria-hidden />} label={today.event ? `${today.event.name || t('athleteToday.event.unnamed')} · ${new Date(`${today.event.on}T12:00:00Z`).toLocaleDateString(locale, { day: 'numeric', month: 'short', timeZone: 'UTC' })}` : t('athleteToday.event.set')} to="/profil" />
+          </div>
+        </div>
 
-        <Panel float data-testid="today-changes" className="lg:col-span-2">
-          <PanelHeader
-            title={t('athleteToday.changes.title')}
-            action={
-              <Link to="/verlauf" className="inline-flex min-h-11 min-w-11 items-center justify-end text-[12px] text-accent-text underline underline-offset-2">
-                {t('athleteToday.changes.all')}
-              </Link>
-            }
-          />
+        {/* Veränderungen: eine Zeile je Test, der Messfehler als Etikett; antippen erklärt. */}
+        <RowGroup
+          testId="today-changes"
+          className="lg:col-span-2"
+          title={t('athleteToday.changes.title')}
+          action={<Link to="/verlauf" className="inline-flex min-h-11 items-center text-[14px] text-accent-text">{t('athleteToday.changes.all')}</Link>}
+        >
           {today.changes.length === 0 ? (
-            <p className="px-4 pb-4 text-[14px] text-ink-secondary">{t('athleteToday.changes.none')}</p>
+            <p className="py-4 text-[14px] text-ink-secondary">{t('athleteToday.changes.none')}</p>
           ) : (
-            <ul className="grid gap-px bg-line sm:grid-cols-3">
-              {today.changes.map((c) => {
-                const v = c.report.verdict
-                const Icon = v === 'better' ? ArrowUp : v === 'worse' ? ArrowDown : null
-                const tone = v === 'better' ? 'text-accent-text' : v === 'worse' ? 'text-critical' : 'text-ink-secondary'
-                return (
-                  <li key={c.slug} className="bg-surface px-4 py-3" data-testid={`change-${c.slug}`}>
-                    <p className="truncate text-[12px] text-ink-secondary">{testName(c.slug)}</p>
-                    <p className={cn('mt-1 flex items-center gap-1.5 readout text-[22px] font-light', tone)}>
-                      {Icon && <Icon size={18} aria-hidden />}
-                      {c.report.changePercent != null ? `${c.report.changePercent > 0 ? '+' : ''}${formatNumber(c.report.changePercent, locale, 1)} %` : '–'}
-                    </p>
-                    <p className="mt-0.5 text-[11px] text-ink-muted">{t(`athleteToday.changes.verdict.${v}`)}</p>
-                  </li>
-                )
-              })}
-            </ul>
+            today.changes.map((c) => {
+              const v = c.report.verdict
+              const Icon = v === 'better' ? ArrowUp : v === 'worse' ? ArrowDown : null
+              const tone = v === 'better' ? 'text-accent-text' : v === 'worse' ? 'text-critical' : 'text-ink'
+              const unsure = v === 'unknown_error' || v === 'within_noise'
+              return (
+                <Disclosure
+                  key={c.slug}
+                  testId={`change-${c.slug}`}
+                  title={testName(c.slug)}
+                  value={
+                    <span className="inline-flex items-center gap-2">
+                      {unsure && <span className="rounded-md bg-surface-raised px-1.5 py-0.5 text-[11px] font-semibold text-ink-secondary" title={t(`athleteToday.changes.verdict.${v}`)}>± ?</span>}
+                      <span className={cn('inline-flex items-center gap-1 font-display text-[22px] leading-none font-bold', tone)}>
+                        {Icon && <Icon size={16} aria-hidden />}
+                        {c.report.changePercent != null ? `${c.report.changePercent > 0 ? '+' : ''}${formatNumber(c.report.changePercent, locale, 1)} %` : '–'}
+                      </span>
+                    </span>
+                  }
+                >
+                  <p className="text-[14px] text-ink-secondary">{t(`athleteToday.changes.verdict.${v}`)} · {t('athleteToday.changes.sub')}</p>
+                  <Link to="/verlauf" className="mt-2 inline-flex min-h-11 items-center rounded-pill bg-surface-raised px-4 text-[14px] font-semibold">{t('athleteToday.changes.all')}</Link>
+                </Disclosure>
+              )
+            })
           )}
-          <InfoNote text={t('athleteToday.changes.sub')} className="px-4 pb-2" />
-        </Panel>
+        </RowGroup>
 
-        <ImageCard image={testImageUrl(today.nextTest?.slug ?? 'countermovement_jump')} data-testid="today-gap" className="lg:col-span-2">
-          <div className="px-4 py-4">
-            <p className="label-tag">{t('athleteToday.gap.title')}</p>
-            {today.gap ? (
-              <>
-                <p className="mt-1 font-display text-[26px] leading-tight font-bold">{axisLabel(today.gap.axisId, t, locale)}</p>
-                <p className="mt-0.5 text-[13px] text-ink-secondary">{t('look.today.percentile', { score: Math.round(today.gap.score ?? 0) })}</p>
-                <InfoNote text={t('athleteToday.gap.body', { score: Math.round(today.gap.score ?? 0) })} />
-              </>
-            ) : (
-              <p className="mt-1 max-w-[52ch] text-[14px] leading-relaxed text-ink-secondary">{t('athleteToday.gap.none')}</p>
-            )}
-            <Link to="/performance" className="inline-flex min-h-11 items-center gap-1 text-[13px] text-accent-text">
-              {t('athleteToday.gap.open')} <ChevronRight size={15} aria-hidden />
-            </Link>
-          </div>
-        </ImageCard>
+        <CheckInPanel className="lg:col-span-2" />
 
-        <ImageCard image={today.nextTest ? testImageUrl(today.nextTest.slug) : null} data-testid="today-next">
-          <div className="px-4 py-4">
-            <p className="label-tag">{t('athleteToday.next.title')}</p>
-            {nextTest && today.nextTest ? (
-              <>
-                <p className="mt-1 font-display text-[22px] leading-tight font-bold">{pick(nextTest.name, locale)}</p>
-                <p className="mt-1 max-w-[34ch] text-[12px] text-ink-secondary">{t(`overview.reasons.${today.nextTest.reasons[0] ?? 'core'}`)}</p>
-                <Link to={`/tests/${today.nextTest.slug}`} className="mt-1 inline-flex min-h-11 items-center gap-1 text-[13px] text-accent-text">
-                  {t('athleteToday.next.open')} <ChevronRight size={15} aria-hidden />
-                </Link>
-              </>
-            ) : (
-              <p className="mt-1 text-[14px] text-ink-secondary">{t('athleteToday.next.none')}</p>
-            )}
-          </div>
-        </ImageCard>
-
-        <CheckInPanel />
-
-        <Link to="/woche" data-testid="today-week-link" className="flex min-h-14 items-center justify-between gap-3 rounded-lg border border-line px-4 text-[14px] hover:bg-surface-sunken lg:col-span-2">
-          <span>{t('athleteToday.week.link')}</span>
-          <ChevronRight size={16} aria-hidden className="text-ink-muted" />
-        </Link>
+        {/* Als Nächstes: verpasst, nächste Einheit, nächster Test, größte Lücke, Woche — als Zeilen. */}
+        <RowGroup testId="today-timeline" className="lg:col-span-2" title={t('athleteToday.nextTitle')}>
+          {plan?.missed && (
+            <Row
+              to="/plan/kalender"
+              testId="tl-missed"
+              lead={<RowThumb image={sessionImage(plan.missed.session)} />}
+              title={<span className="text-warning">{sessionName(plan.missed.session, t)}</span>}
+              sub={`${shortDay(plan.missed.date)} · ${t('look.today.missed')}`}
+            />
+          )}
+          {plan?.upcoming && (
+            <Row
+              to="/plan/kalender"
+              testId="tl-next"
+              lead={<RowThumb image={sessionImage(plan.upcoming.session)} />}
+              title={sessionName(plan.upcoming.session, t)}
+              sub={[shortDay(plan.upcoming.date), t(`plan.intent.${plan.upcoming.session.primaryIntent}`), plan.upcoming.session.plannedDurationMin != null ? t('athleteToday.session.minutes', { minutes: plan.upcoming.session.plannedDurationMin }) : null].filter(Boolean).join(' · ')}
+            />
+          )}
+          <Row
+            to={today.nextTest ? `/tests/${today.nextTest.slug}` : '/diagnostik'}
+            testId="today-next"
+            lead={<RowThumb image={today.nextTest ? testImageUrl(today.nextTest.slug) : null} />}
+            title={nextTest ? pick(nextTest.name, locale) : t('athleteToday.next.none')}
+            sub={nextTest && today.nextTest ? `${t('athleteToday.next.title')} · ${t(`overview.reasons.${today.nextTest.reasons[0] ?? 'core'}`)}` : t('athleteToday.next.title')}
+          />
+          <Disclosure
+            testId="today-gap"
+            lead={<RowThumb><TrendingUp aria-hidden /></RowThumb>}
+            title={today.gap ? axisLabel(today.gap.axisId, t, locale) : t('athleteToday.gap.title')}
+            sub={today.gap ? `${t('athleteToday.gap.title')} · ${t('look.today.percentile', { score: Math.round(today.gap.score ?? 0) })}` : t('athleteToday.gap.title')}
+          >
+            <p className="max-w-[60ch] text-[14px] leading-relaxed text-ink-secondary">{today.gap ? t('athleteToday.gap.body', { score: Math.round(today.gap.score ?? 0) }) : t('athleteToday.gap.none')}</p>
+            <Link to="/performance" className="mt-2 inline-flex min-h-11 items-center rounded-pill bg-surface-raised px-4 text-[14px] font-semibold">{t('athleteToday.gap.open')}</Link>
+          </Disclosure>
+          <Row
+            to="/woche"
+            testId="today-week-link"
+            lead={<RowThumb><CalendarDays aria-hidden /></RowThumb>}
+            title={t('athleteToday.week.link')}
+          />
+        </RowGroup>
       </div>
     </div>
   )

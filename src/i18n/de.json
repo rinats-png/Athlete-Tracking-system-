@@ -2045,11 +2045,16 @@
       "days_other": "in {{count}} Tagen",
       "none": "Kein Wettkampf eingetragen.",
       "set": "Wettkampf eintragen",
-      "open": "Wettkampf ändern"
+      "open": "Wettkampf ändern",
+      "daysShort_one": "{{count}} T",
+      "daysShort_other": "{{count}} T"
     },
     "week": {
       "link": "Deine Woche ansehen"
-    }
+    },
+    "confidenceLabel": "Datenlage",
+    "coverageLabel": "Kerntests",
+    "nextTitle": "Als Nächstes"
   },
   "performance": {
     "confidence": "Datenlage: {{level}}",
@@ -2087,7 +2092,14 @@
         "unavailable": "Gerade keine Verbindung. Dein Check-in ist gespeichert, nur nicht geteilt.",
         "failed": "Das Teilen hat nicht geklappt. Dein Check-in ist gespeichert."
       }
-    }
+    },
+    "rowSub": "3 Fragen · 15 Sekunden",
+    "open": "Starten",
+    "edit": "Ändern",
+    "next": "Weiter",
+    "back": "Zurück",
+    "step": "{{n}} von {{of}}",
+    "done": "Fertig"
   },
   "syncAttention": {
     "signedOut": "Deine Anmeldung ist abgelaufen. Gemessen wird weiter auf diesem Gerät, abgeglichen erst nach einer neuen Anmeldung.",
@@ -2111,5 +2123,9 @@
   },
   "search": {
     "open": "Suchen"
+  },
+  "sheet": {
+    "close": "Schließen",
+    "infoTitle": "Erklärung"
   }
 }

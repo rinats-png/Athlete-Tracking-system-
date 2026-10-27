@@ -1,0 +1,102 @@
+import { useId, useState, type ReactNode } from 'react'
+import { Link } from 'react-router-dom'
+import { ChevronDown, ChevronRight } from 'lucide-react'
+import { cn } from '@/lib/utils'
+
+/**
+ * Bausteine des ruhigen Designs (docs/design-ruhig.md): Listen sind Zeilen
+ * mit EINEM Wert rechts; was mehr erklärt, klappt auf.
+ */
+
+const rowClass = 'flex min-h-14 w-full items-center gap-3 py-3 text-left'
+
+/** Kleines Bild oder Symbol links in einer Zeile. */
+export function RowThumb({ image, children }: { image?: string | null; children?: ReactNode }) {
+  if (image) return <img src={image} alt="" decoding="async" className="size-11 shrink-0 rounded-xl object-cover" />
+  return <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-raised text-ink-secondary [&_svg]:size-5">{children}</span>
+}
+
+function RowBody({ title, sub, value, lead, chevron }: { title: ReactNode; sub?: ReactNode; value?: ReactNode; lead?: ReactNode; chevron: ReactNode }) {
+  return (
+    <>
+      {lead}
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[16px] text-ink">{title}</span>
+        {sub && <span className="mt-0.5 block text-[13px] leading-snug text-ink-secondary">{sub}</span>}
+      </span>
+      {value != null && <span className="shrink-0 text-right text-[14px] text-ink-secondary">{value}</span>}
+      {chevron}
+    </>
+  )
+}
+
+/** Eine Zeile, die irgendwohin führt (Link) oder etwas tut (Knopf). */
+export function Row({ to, onClick, title, sub, value, lead, testId, className }: {
+  to?: string
+  onClick?: () => void
+  title: ReactNode
+  sub?: ReactNode
+  value?: ReactNode
+  lead?: ReactNode
+  testId?: string
+  className?: string
+}) {
+  const chevron = to || onClick ? <ChevronRight size={18} aria-hidden className="shrink-0 text-ink-muted" /> : null
+  const body = <RowBody title={title} sub={sub} value={value} lead={lead} chevron={chevron} />
+  if (to) return <Link to={to} data-testid={testId} className={cn(rowClass, className)}>{body}</Link>
+  if (onClick) return <button type="button" onClick={onClick} data-testid={testId} className={cn(rowClass, className)}>{body}</button>
+  return <div data-testid={testId} className={cn(rowClass, className)}>{body}</div>
+}
+
+/** Zeilen in einer ruhigen Fläche, getrennt durch feine Linien. */
+export function RowGroup({ title, children, className, testId, action }: { title?: string; children: ReactNode; className?: string; testId?: string; action?: ReactNode }) {
+  return (
+    <section className={cn('min-w-0', className)} data-testid={testId}>
+      {(title || action) && (
+        <div className="mb-2 flex items-baseline justify-between gap-3 px-1">
+          {title && <h2 className="text-[17px] font-semibold text-ink">{title}</h2>}
+          {action}
+        </div>
+      )}
+      <div className="panel divide-y divide-line px-4">{children}</div>
+    </section>
+  )
+}
+
+/** Aufklappfeld: Titel (und Wert) sichtbar, Inhalt erst nach Antippen. */
+export function Disclosure({ title, sub, value, lead, children, defaultOpen = false, testId }: {
+  title: ReactNode
+  sub?: ReactNode
+  value?: ReactNode
+  lead?: ReactNode
+  children: ReactNode
+  defaultOpen?: boolean
+  testId?: string
+}) {
+  const [open, setOpen] = useState(defaultOpen)
+  const id = useId()
+  return (
+    <div data-testid={testId}>
+      <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)} className={rowClass} data-testid={testId ? `${testId}-toggle` : undefined}>
+        <RowBody title={title} sub={sub} value={value} lead={lead} chevron={<ChevronDown size={18} aria-hidden className={cn('shrink-0 text-ink-muted transition-transform', open && 'rotate-180')} />} />
+      </button>
+      {open && (
+        <div id={id} className="pb-4">
+          {children}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** Kennzahl-Kachel des ruhigen Designs: große Zahl, kleines Wort. */
+export function Stat({ value, label, testId, to }: { value: ReactNode; label: string; testId?: string; to?: string }) {
+  const inner = (
+    <>
+      <span className="block font-display text-[26px] leading-none font-bold text-ink">{value}</span>
+      <span className="mt-1 block truncate text-[12px] text-ink-secondary">{label}</span>
+    </>
+  )
+  const cls = 'panel block min-w-0 px-3.5 py-3'
+  return to ? <Link to={to} className={cls} data-testid={testId}>{inner}</Link> : <div className={cls} data-testid={testId}>{inner}</div>
+}
