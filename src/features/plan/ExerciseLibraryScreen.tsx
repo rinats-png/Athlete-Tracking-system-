@@ -13,7 +13,6 @@ import { cn } from '@/lib/utils'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { LEGACY_TO_REGISTRY } from '@/data/library/legacyExerciseMap'
 import { ExerciseDatabase } from '@/features/library/ExerciseDatabase'
-import { GermanOnlyNote } from '@/features/library/bits'
 import { useLibrary } from '@/features/library/useLibrary'
 
 /**
@@ -63,7 +62,6 @@ export function ExerciseLibraryScreen() {
       />
       {tab === 'db' ? (
         <>
-          <GermanOnlyNote />
           {exercises ? <ExerciseDatabase exercises={exercises} /> : <p className="text-[14px] text-ink-secondary" data-testid="lib-loading">{t('lib.loading')}</p>}
         </>
       ) : (

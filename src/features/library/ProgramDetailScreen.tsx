@@ -13,7 +13,7 @@ import { newId } from '@/lib/store/localStore'
 import { cn } from '@/lib/utils'
 import { SEED_TEST_TO_SLUG } from '@/data/library/testMap'
 import { useLibrary, usePlanWeeks } from './useLibrary'
-import { FitTag, GermanOnlyNote, UnreviewedBanner, useMySport } from './bits'
+import { FitTag, UnreviewedBanner, useMySport } from './bits'
 
 const field = 'mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]'
 
@@ -71,7 +71,6 @@ export function ProgramDetailScreen() {
       </PhotoCard>
       <div className="-mt-2 mb-3"><FitTag fit={planFit(plan.goal, discipline)} sport={sport} testId="prog-fit" /></div>
       <UnreviewedBanner />
-      <GermanOnlyNote />
       <Panel float className="mb-4 border-accent" data-testid="prog-adopt">
         <div className="space-y-3 px-4 py-4">
           <label className="block text-[13px]"><span className="label-tag">{t('prog.start')}</span><input type="date" value={startDay} min={today} onChange={(e) => setStartDay(e.target.value || today)} className={field} data-testid="prog-start" /></label>

@@ -106,6 +106,9 @@ const planHead = (p) => {
     ...head,
     sessionCount: weekly.reduce((n, w) => n + w.sessions.length, 0),
     reducedWeeks: weekly.filter((w) => w.reduced).map((w) => w.week),
+    // Stufe als Kennung: `level` ist Text und wird übersetzt, die Einordnung
+    // darf nicht am deutschen Wort hängen.
+    levelClass: String(head.level ?? '').startsWith('Einsteiger') ? 'beginner' : 'advanced',
   }
 }
 

@@ -40,3 +40,16 @@ export async function loadExerciseText(category: string, id: string): Promise<Ex
   if (!load) return null
   return (await load()).default[id] ?? null
 }
+
+const tableFiles = import.meta.glob<{ default: Record<string, string> }>('./i18n/*/*.json')
+
+/**
+ * Übersetzungstabelle eines Bereichs (`exercises`, `index`, `plans`,
+ * `texts_<KAT>`) für eine Sprache; `null` für Deutsch oder wenn es keine
+ * gibt. Je Sprache und Bereich ein eigener Baustein, nachgeladen.
+ */
+export async function loadLibraryTable(lang: string, area: string): Promise<Record<string, string> | null> {
+  const load = tableFiles[`./i18n/${lang}/${area}.json`]
+  if (!load) return null
+  return (await load()).default
+}

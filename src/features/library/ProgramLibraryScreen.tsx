@@ -10,7 +10,7 @@ import { PLAN_TEMPLATES } from '@/data/planTemplates'
 import { goalImage } from '@/data/visuals'
 import { cn } from '@/lib/utils'
 import { useLibrary } from './useLibrary'
-import { FitTag, GermanOnlyNote, UnreviewedBanner, useMySport } from './bits'
+import { FitTag, UnreviewedBanner, useMySport } from './bits'
 
 /**
  * Fertige Pläne: alle an einem Ort — die 16 Pläne der Programmbibliothek und
@@ -41,7 +41,7 @@ export function ProgramLibraryScreen() {
       key: p.plan_id,
       to: `/plan/programme/${p.plan_id}`,
       title: p.title,
-      meta: `${t('prog.metaShort', { weeks: p.weeks, days: p.sessions_per_week })} · ${p.level.startsWith('Einsteiger') ? t('prog.levels.beginner') : t('prog.levels.advanced')}`,
+      meta: `${t('prog.metaShort', { weeks: p.weeks, days: p.sessions_per_week })} · ${t(`prog.levels.${p.levelClass}`)}`,
       goal: p.goal,
       fit: planFit(p.goal, discipline),
     }))
@@ -67,7 +67,6 @@ export function ProgramLibraryScreen() {
     <div data-testid="program-library">
       <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('prog.title')} />
       <UnreviewedBanner />
-      <GermanOnlyNote />
       <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label={t('prog.goal')}>
         <button type="button" aria-pressed={goal == null && !fitting} onClick={() => { setGoal(null); setFitting(false) }} className={chip(goal == null && !fitting)} data-testid="prog-goal-all">{t('tpl.goal.all')}</button>
         {discipline && <button type="button" aria-pressed={fitting} onClick={() => setFitting(!fitting)} className={chip(fitting)} data-testid="prog-fitting">{t('fit.filter', { sport })}</button>}
