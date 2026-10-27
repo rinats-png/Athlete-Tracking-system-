@@ -1,6 +1,6 @@
 # Fremdquellen: was KYDON von anderen Projekten nimmt, und was nicht
 
-*Stand: 27. Oktober 2026. Grundlage: Prüfung von 30 öffentlichen Repositories
+*Stand: 27. Oktober 2026 (Nachtrag Tactical-Analyse am selben Tag). Grundlage: Prüfung von 30 öffentlichen Repositories
 (Analyse «KYDON Top 30 Repoanalyse»). Jede Lizenz wurde in der Datei des
 Projekts selbst gelesen, nicht aus GitHub-Metadaten übernommen.*
 
@@ -71,3 +71,58 @@ Projekts selbst gelesen, nicht aus GitHub-Metadaten übernommen.*
   `fdc.nal.usda.gov` (in der Entwicklungsumgebung gesperrt).
 - **Impressum.** Erledigt (27. Oktober 2026, freigegeben): Das Impressum nennt
   die Open-Source-Bausteine und verlinkt `/third-party-notices.txt`.
+
+## 6. Tactical-Analyse (27. Oktober 2026)
+
+Grundlage: «KYDON Tactical» (30 Repositories zu Leistungsdiagnostik und
+Tactical Human Performance). Lizenz und README jedes Projekts wurden in den
+Dateien selbst gelesen; das Analysedokument führt viele als «Repo prüfen».
+Das Repository ist seit dem 27. Oktober 2026 privat; das ändert nichts daran,
+was ohne Lizenz kopiert werden darf.
+
+| Quelle | Lizenz (Datei) | Einordnung |
+|---|---|---|
+| Kinemotion | MIT | Vorbild: Flugzeit-Methode, Grenzen offen genannt («pre-validation», nur Verlauf beim selben Athleten) |
+| JumpMetrics (force-plate-jump-analyses) | MIT | zurückgestellt: Kraftplatten-Import erst bei echtem Bedarf |
+| MVESPA | MIT | Belegquelle für Messgrenzen der Smartphone-Sprungmessung |
+| pyHRV | BSD-3 | Vorbild: weitere HRV-Kennzahlen (Formeln sind Lehrbuchwissen) |
+| NeuroKit2 | MIT | Vorbild: Artefaktkorrektur |
+| DUSK | MIT | Vorbild: Wahlreaktionstest (10 Durchgänge); Tremor, Sprache, «Cleared for Duty» und Blockchain-Pass bewusst nicht |
+| ACFT, Pull-up-Standards-Data | MIT | Vorbild: Ablauf, Trennung amtlicher Schwellen von Trainingsstufen; Punktetabellen nicht eingebaut (ändern sich, Regel 6) |
+| Sports2D, Pose2Sim | BSD-3 | Python-Labor-Werkzeug; kein Bestandteil der PWA |
+| OpenSim, Pyomeca | Apache-2.0 | Labor; kein Bestandteil |
+| ezc3d | MIT | Labor-Dateiformat; kein Bedarf |
+| Open Movement | Software BSD-2, Hardware CC BY 3.0 | Format der Axivity-Sensoren; zurückgestellt |
+| Open Force Plate | GPL-3 (Software), CERN-OHL-S (Hardware) | nur Idee; Projekt ist unkalibriert |
+| Liftosaur | AGPL-3.0 | nur Idee |
+| AI Monitoring System | MIT | heuristische Gewichte; nicht übernommen |
+| Monitoring Athletes Performance | Apache-2.0 | Fitness/Ermüdung/Form hat KYDON schon (`runMetrics.ts`) |
+| OpenCap Monocular | PolyForm Noncommercial | **gesperrt** (nicht kommerziell) |
+| actipy | Oxford «Academic Use Licence» | **gesperrt** (nur Hochschulforschung) |
+| SPL Open Data | CC BY-NC-SA 4.0 | **gesperrt** (nicht kommerziell) |
+| Human Assessment Module | Copyright INESC TEC, keine offene Lizenz | **gesperrt** |
+| awesome-military-fitness-standards | nur Badge «CC BY 4.0», keine Lizenzdatei | nicht kopiert; Standards immer gegen die amtliche Quelle |
+| Military-Load-Carriage-Prediction, Counter-Movement-Jump, police_fitness, usmc-pft, athlete-monitoring-ontology, OpenRideAnalytics, DTMLFERPSHM | keine Lizenzdatei | nichts kopiert; Verletzungsvorhersage widerspricht der Doktrin |
+
+Was daraus wurde, nach Prüfung gegen den Bestand:
+
+- **Lastmarsch:** gibt es schon (`loaded_march`, Last, Strecke, Puls, RPE, Last je
+  Körpergewicht). Nichts nachzubauen.
+- **Mindestgruppengröße:** gibt es in den Gruppenauswertungen schon
+  (`MIN_FOR_SPREAD`, `PATTERN_MIN_ATHLETES` = 4). Eine Einheitenansicht mit
+  anonymen Aggregaten für Leitungen gibt es nicht; wird sie gebaut, gilt die
+  Schwelle dort ebenfalls.
+- **Reaktionszeit im Check-in:** zurückgestellt. Millisekundenwerte hängen am
+  Gerät (siehe `documentCoverage.ts`, Stroop-Test ohne validierte Reizsoftware
+  ausgeschlossen), und der Check-in ist laut Doktrin §4/§82 eine
+  Selbsteinschätzung ohne Bereitschaftsurteil. Eine Messung darin ändert seinen
+  Charakter; Entscheidung des Auftraggebers.
+- **Sprunghöhe aus der Flugzeit per Video:** zurückgestellt bis zur Validierung.
+  Bei 30 Bildern je Sekunde ist ein Bild gut 33 ms; bei einer Flugzeit von
+  0,5 s sind das rund 10 % Fehler in der Höhe je Bild Abweichung, und die
+  Verarbeitung auf dem Telefon liefert nicht gleichmäßig Bilder. Kinemotion
+  nennt sich selbst «pre-validation». Vorher braucht es einen Vergleich mit
+  Kraftplatte oder Sprungmatte (Vorbild: MVESPA). Bis dahin trägt der CMJ-Test
+  Werte aus Messsystemen ein.
+- **Andere HRV-Kennzahlen (SDNN, pNN50, Poincaré):** nicht gebaut; RMSSD ist die
+  Kennzahl für Erholung im Verlauf, der Mehrwert wäre gering.
