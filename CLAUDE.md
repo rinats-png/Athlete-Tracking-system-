@@ -9,6 +9,7 @@ Deutsch, im Stil der umgebenden Dateien.
 
 ## Zuerst lesen
 
+- **[docs/offen.md](docs/offen.md)** — was noch offen ist und was auf wen wartet. Am Anfang jeder Sitzung lesen; am Ende jeder Antwort dem Nutzer die offenen Punkte kurz nennen und die Datei nachführen.
 - **[docs/architecture.md](docs/architecture.md)** — verbindlich, besonders:
   - §16 Zuständigkeiten: jede Aufgabe hat genau einen Ort
   - §17 Grenzen: was darf was importieren / aufrufen
