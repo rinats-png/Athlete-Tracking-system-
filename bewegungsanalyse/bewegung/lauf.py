@@ -298,7 +298,7 @@ def analysiere_lauf(t: np.ndarray, P_bild: np.ndarray, C: np.ndarray,
 
     # ---- Schrittfrequenz aus allen Aufsätzen beider Füße ----------------
     tic = np.array(sorted(sch["t_aufsatz"] for sch in schritte if np.isfinite(sch["t_aufsatz"])))
-    spm = _schrittfrequenz(np.array(sorted(sch["t_grob"] for sch in schritte)), tic)
+    spm = _schrittfrequenz(grob, tic)
 
     # ---- kameranahes Bein, Wertung ---------------------------------------
     zuv_bein = {s: float(np.nanmean(C[:, H.BEINPUNKTE[s]])) for s in "LR"}
@@ -379,9 +379,11 @@ def _standbewegung(t, Q, s, t_grob, T, steht, noise_px):
         return None, None
     p = Q[:, H.GROSSZEHE[s]]
     beste = None
+    dt_bild = float(np.median(np.diff(t)))
+    breite = max(0.3 * T, 2.2 * dt_bild)          # mindestens drei Bilder
     for a in j:
-        w = j[(t[j] >= t[a]) & (t[j] <= t[a] + 0.3 * T)]
-        if len(w) < 3 or t[w[-1]] - t[w[0]] < 0.25 * T:
+        w = j[(t[j] >= t[a]) & (t[j] <= t[a] + breite)]
+        if len(w) < 3 or t[w[-1]] - t[w[0]] < 0.8 * breite - dt_bild:
             continue
         q = p[w]
         q = q[np.all(np.isfinite(q), axis=1)]
@@ -484,7 +486,7 @@ def _bodenkontakt_laeufe(h, schwelle, tt=None, max_luecke=0.0):
 
 
 def _gelenk_fit(tt, h, a, schwelle, fenster_s, rueckwaerts=True):
-    """Knickpunkt-Fit: h = 0 am Boden, davor (bzw. danach) h = v*d + k*d^2 mit
+    """Knickpunkt-Fit: h = 0 am Boden, davor (bzw. danach) h = v*d mit
     d = Abstand zum Knick. Der Knickzeitpunkt wird zwischen den Bildern auf
     0,25 ms gesucht; benutzt werden die echten Bildzeitpunkte. Das nutzt die
     Höhe UND die Geschwindigkeit des Fußes beim Anflug, ohne eine Schwelle
@@ -530,14 +532,15 @@ def _gelenk_kosten(tt, h, tk, breite, schwelle, rueckwaerts, beste):
         d = tt - tk
     luft &= np.isfinite(h)
     boden &= np.isfinite(h)
-    if luft.sum() < 1:
+    # Der Luftteil muss wirklich Luft enthalten (sonst „passt“ eine flache
+    # Gerade durch lauter Bodenbilder und der Knick rutscht beliebig spät)
+    if luft.sum() < 1 or np.sum(h[luft] > schwelle) < 1:
         return beste
+    # Gerade durch den Knick (keine Parabel: eine Parabel kann „flach, dann
+    # steigend“ nachbilden und den Knick in den Boden- oder Luftteil schieben)
     A = np.stack([d[luft], d[luft] ** 2], 1) if luft.sum() >= 3 else d[luft][:, None]
     koef, *_ = np.linalg.lstsq(A, h[luft], rcond=None)
-    # Die Anflugkurve muss im ganzen Fenster steigen (vom Boden weg gesehen);
-    # sonst bildet die Parabel „flach, dann steigend“ nach und der Knick
-    # wandert zu spät. Dann nur die Gerade.
-    if len(koef) == 2 and koef[1] < 0 and -koef[0] / (2 * koef[1]) < breite:
+    if len(koef) == 2 and (koef[1] > 0 or -koef[0] / (2 * koef[1] - 1e-12) < breite):
         A = d[luft][:, None]
         koef, *_ = np.linalg.lstsq(A, h[luft], rcond=None)
     if koef[0] <= 0:
@@ -602,7 +605,11 @@ def _stand_messen(t, Q, sch, T, schwelle, fussw, opt):
         laeufe = [(a, b) for a, b in _bodenkontakt_laeufe(h, schwelle, tt, 0.12 * T) if such[a] and a > 0]
         if not laeufe:
             continue
-        a, b = max(laeufe, key=lambda ab: tt[ab[1]] - tt[ab[0]])
+        # frühester Lauf, der lang genug für einen Bodenkontakt ist (ein kurzer
+        # Ausreißer über der Schwelle teilt sonst den Kontakt, und der längere,
+        # spätere Teil würde gewählt)
+        lang = [ab for ab in laeufe if tt[ab[1]] - tt[ab[0]] >= 0.2 * T]
+        a, b = min(lang) if lang else max(laeufe, key=lambda ab: tt[ab[1]] - tt[ab[0]])
         t0 = _gelenk_fit(tt, h, a, schwelle, opt.anflug_anteil * T, rueckwaerts=True)
         kand.append((t0, name, a, b))
     if not kand:
@@ -835,29 +842,35 @@ def _werte(t, Q, C, sch, T, fussw_roh, opt):
     sch["zuversicht"] = float(np.min(np.mean(C[j - 1:j + 1][:, pkt], axis=0)))
 
 
-def _schrittfrequenz(t_grob, tic):
+def _schrittfrequenz(grob, tic):
     """Schritte je Minute aus den Aufsätzen BEIDER Füße.
 
-    Gemessen wird die Steigung einer Geraden durch die Aufsatzzeiten über der
-    laufenden Schrittnummer (Lücken bekommen ihre Nummer über den Abstand).
-    Als Zeitpunkte dienen die beckenrelativen Aufsätze (Zeni): sie liegen auf
-    einer geglätteten Kurve und streuen weniger als die bildgenauen
-    Aufsätze; ein fester Versatz zwischen den Beinen ändert die Steigung nicht.
+    Je Bein: Gerade durch die beckenrelativen Aufsatzzeiten (Zeni) über der
+    laufenden Doppelschritt-Nummer (Lücken bekommen ihre Nummer über den
+    Abstand). Die Steigung ist die Doppelschrittzeit; beide Beine werden nach
+    Anzahl gewichtet gemittelt, Schritte/min = 2 × 60 / Doppelschrittzeit.
+    Die beckenrelativen Zeiten liegen auf einer geglätteten Kurve und streuen
+    weniger als die bildgenauen Aufsätze.
     """
-    def regression(ts):
+    def doppelschritt(ts):
         ts = np.sort(np.asarray(ts, float))
         if len(ts) < 3:
             return np.nan, 0
         d = np.median(np.diff(ts))
         k = np.round((ts - ts[0]) / d)
         if len(set(k)) < len(k):
-            return np.nan, len(ts)
-        return 60.0 / np.polyfit(k, ts, 1)[0], len(ts)
-    wert, n = regression(t_grob)
-    methode = "Gerade durch die beckenrelativen Aufsätze (Zeni) beider Füße"
-    if not np.isfinite(wert):
-        wert, n = regression(tic)
-        methode = "Gerade durch die bildgenauen Aufsätze beider Füße"
+            return np.nan, 0
+        return float(np.polyfit(k, ts, 1)[0]), len(ts)
+    werte = [doppelschritt([tg for tg, s in grob if s == seite]) for seite in "LR"]
+    werte = [(w, n) for w, n in werte if np.isfinite(w)]
+    if werte:
+        dz = sum(w * n for w, n in werte) / sum(n for _, n in werte)
+        wert = 120.0 / dz
+        n = sum(n for _, n in werte)
+        methode = "Gerade durch die beckenrelativen Aufsätze (Zeni), je Bein, beide Beine gemittelt"
+    else:
+        wert, n = np.nan, len(tic)
+        methode = "nicht bestimmbar"
     d = np.diff(np.sort(tic)) if len(tic) > 1 else np.array([np.nan])
     return {"wert": float(wert), "n_aufsaetze": int(n), "methode": methode,
             "streuung_abstand_ms": float(np.std(d) * 1000)}

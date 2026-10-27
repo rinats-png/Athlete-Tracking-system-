@@ -38,7 +38,7 @@ class HantelOptionen:
     min_hub_m: float = 0.15          # kleinster Hub, der als Wiederholung zählt
     max_hand_abstand_m: float = 0.6  # Scheibenmitte höchstens so weit von den Handgelenken
     messrauschen_px: float = 1.5
-    beschleunigung_ms2: float = 8.0  # Prozessrauschen des Kalman-Filters
+    beschleunigung_ms2: float = 25.0  # Prozessrauschen des Kalman-Filters
     detektor_onnx: str | None = None
 
 
@@ -269,8 +269,9 @@ def verfolge_scheibe(t, bilder, opt: HantelOptionen, handgelenke=None, personenk
 class _OnnxDetektor:
     """Hülle für ein feinjustiertes Modell (training/hantelscheibe_feintuning.py).
 
-    Erwartet ein ONNX mit Eingang 1x3xHxW (float, 0..1) und Ausgängen
-    boxes (N,4 xyxy), labels (N), scores (N) – so exportiert torchvision.
+    Erwartet ein ONNX mit Eingang 3xHxW oder 1x3xHxW (float, RGB, 0..1) und
+    Ausgängen boxes (N,4 xyxy), labels (N), scores (N) – so exportiert
+    torchvision (training/hantelscheibe_feintuning.py).
     UNGEPRÜFT: es gibt noch kein trainiertes Modell.
     """
 
@@ -278,9 +279,12 @@ class _OnnxDetektor:
         import onnxruntime as ort
         self.s = ort.InferenceSession(str(pfad), providers=["CPUExecutionProvider"])
         self.name = self.s.get_inputs()[0].name
+        self.rang = len(self.s.get_inputs()[0].shape)
 
     def __call__(self, bild):
-        x = bild[..., ::-1].astype(np.float32).transpose(2, 0, 1)[None] / 255.0
+        x = np.ascontiguousarray(bild[..., ::-1].astype(np.float32).transpose(2, 0, 1)) / 255.0
+        if self.rang == 4:
+            x = x[None]
         boxes, labels, scores = self.s.run(None, {self.name: x})[:3]
         out = []
         for b, s in zip(boxes, scores):
@@ -335,15 +339,18 @@ def werte_hantel(verfolgung: dict, opt: HantelOptionen) -> dict:
             o = u + int(np.argmax(yi[u:ende]))
             if yi[o] - yi[u] < opt.min_hub_m:
                 continue
-        # konzentrische Phase: vy von <=0 auf >0 nahe dem unteren Punkt, zurück auf <=0 oben
-        i0 = u
-        while i0 + 1 < o and not (vy[i0] <= 0 < vy[i0 + 1]):
-            i0 += 1
-        i1 = o
-        while i1 - 1 > u and not (vy[i1 - 1] > 0 >= vy[i1]):
-            i1 -= 1
-        ts = _nulldurchgang(t, vy, i0 + 1)
-        te = _nulldurchgang(t, vy, i1)
+        # konzentrische Phase: um die höchste Aufwärtsgeschwindigkeit herum die
+        # nächsten Nulldurchgänge davor und danach. (Vom oberen Umkehrpunkt aus
+        # rückwärts zu suchen, fände in einer Pause oben einen Rausch-Nulldurchgang.)
+        ip = u + int(np.nanargmax(vy[u:o + 1]))
+        i0 = ip
+        while i0 - 1 >= u and vy[i0 - 1] > 0:
+            i0 -= 1
+        i1 = ip
+        while i1 + 1 < len(vy) and vy[i1 + 1] > 0:
+            i1 += 1
+        ts = _nulldurchgang(t, vy, i0)
+        te = _nulldurchgang(t, vy, i1 + 1)
         if te <= ts:
             ts, te = t[u], t[o]
         ys, ye = np.interp(ts, t, yi), np.interp(te, t, yi)

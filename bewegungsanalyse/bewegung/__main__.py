@@ -80,10 +80,66 @@ def lauf(args):
              "personen": {"bilder_mit_mehreren": wahl["bilder_mit_mehreren_personen"],
                           "hoechstzahl": wahl["hoechstzahl_personen"]}}
     B.schreibe(ordner / "bericht", daten, md)
+    _pruefbilder(h264, ordner, t, erg)
     if not args.ohne_video:
         _overlay_lauf(h264, ordner, info, t, P, C, K, erg, ein)
     print(f"Fertig: {ordner}")
+    print("Bitte ansehen (Schritt 4, zweite Hälfte): ausgabe/…/aufsatz_pruefbilder/ – berührt der Schuh "
+          "im berechneten Bild den Boden, und mit dem Teil des Fußes, den die Zahl behauptet?")
     return 0
+
+
+def _pruefbilder(h264, ordner, t, erg, anzahl=3, umfeld=4):
+    """Schritt 4, zweite Hälfte: Für drei gewertete Aufsätze die vier Bilder
+    davor und danach in voller Auflösung, auf den Fuß zugeschnitten, als
+    Bogen speichern – zum Ansehen, nicht zum Rechnen."""
+    from PIL import Image, ImageDraw
+    from .overlay import _schrift, _SANS
+    gew = sorted([x for x in erg["schritte"] if x["gewertet"]], key=lambda x: -x["zuversicht"])[:anzahl]
+    if not gew:
+        return
+    s = erg["kameranah"]
+    Qb = G.zurueck_ins_bild(erg["punkte_norm"], erg["richtung"])
+    ziel = ordner / "aufsatz_pruefbilder"
+    ziel.mkdir(exist_ok=True)
+    wunsch = {}
+    for k, x in enumerate(gew):
+        i = int(np.searchsorted(t, x["t_aufsatz"]))
+        for j in range(max(0, i - umfeld), min(len(t), i + umfeld)):
+            wunsch.setdefault(j, []).append(k)
+    ausschnitte = {k: [] for k in range(len(gew))}
+    for j, tj, bild in V.bilder(h264):
+        if j not in wunsch:
+            continue
+        for k in wunsch[j]:
+            pk = np.array([Qb[j, H.FERSE[s]], Qb[j, H.GROSSZEHE[s]], Qb[j, H.KNOECHEL[s]]])
+            pk = pk[np.all(np.isfinite(pk), axis=1)]
+            if not len(pk):
+                continue
+            m = np.mean(pk, axis=0)
+            r = max(60.0, 1.2 * float(np.ptp(pk[:, 0])) + 40.0)
+            x0, y0 = int(max(m[0] - r, 0)), int(max(m[1] - r, 0))
+            x1, y1 = int(min(m[0] + r, bild.shape[1])), int(min(m[1] + r, bild.shape[0]))
+            if x1 - x0 < 10 or y1 - y0 < 10:
+                continue
+            ausschnitte[k].append((j, tj, bild[y0:y1, x0:x1, ::-1].copy()))
+    schrift = _schrift(_SANS, 18)
+    for k, x in enumerate(gew):
+        teile = ausschnitte[k]
+        if not teile:
+            continue
+        h = max(a[2].shape[0] for a in teile)
+        w = max(a[2].shape[1] for a in teile)
+        bogen = Image.new("RGB", (w * len(teile), h + 50), (20, 22, 28))
+        d = ImageDraw.Draw(bogen)
+        for n, (j, tj, a) in enumerate(teile):
+            bogen.paste(Image.fromarray(a), (n * w, 50))
+            dt = 1000 * (tj - x["t_aufsatz"])
+            d.text((n * w + 6, 4), f"Bild {j}", font=schrift, fill=(240, 240, 240))
+            d.text((n * w + 6, 26), f"{dt:+.0f} ms", font=schrift,
+                   fill=(90, 230, 210) if abs(dt) < 0.5 * 1000 * float(np.median(np.diff(t))) else (170, 170, 170))
+        bogen.save(ziel / f"aufsatz_{k + 1}_t{x['t_aufsatz']:.3f}s_{x['aufsatz_punkt'].replace(' ', '_')}"
+                          f"_{x['aufsatzwinkel']:+.1f}grad.png")
 
 
 def _overlay_lauf(h264, ordner, info, t, P, C, K, erg, ein):
