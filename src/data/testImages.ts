@@ -165,6 +165,9 @@ export const TEST_IMAGE_NUMBER: Record<string, number> = {
  * Aufbereitung wie oben (Beschnitt auf 1536×930, 1024 px, WebP 0,8).
  */
 export const SLUG_IMAGE_KEYS: ReadonlySet<string> = new Set([
+  // Reaktionstests: schematisch, vorläufig (docs/reaktionszeit.md).
+  'reaction_simple_tap',
+  'reaction_choice_tap',
   'assault_bike_10min_cal',
   'bear_complex',
   'brick_bike_run',

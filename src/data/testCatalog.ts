@@ -31,6 +31,7 @@ import { EXTENDED_TESTS } from './testCatalogExtended'
 import { LIBRARY_TESTS } from './testCatalogLibrary'
 import { PROGRAM_TESTS } from './testCatalogProgram'
 import { FIELD_V2_TESTS } from './testCatalogFieldV2'
+import { REACTION_TESTS } from './testCatalogReaction'
 import { vo2maxFromBeepTest, vo2maxFromCooper } from '@/lib/metrics'
 import { deriveRowing } from './testDeriveShared'
 
@@ -452,6 +453,8 @@ const TEST_BLUEPRINTS: TestBlueprint[] = [
   ...PROGRAM_TESTS,
   // Feldtests aus der Mastertabelle v2; Formeln in domain/fieldPhysiology.ts.
   ...FIELD_V2_TESTS,
+  // Reaktionszeit am Bildschirm, gerätegebunden, ohne Achse und ohne Normen.
+  ...REACTION_TESTS,
 ]
 
 /**

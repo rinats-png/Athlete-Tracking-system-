@@ -1,5 +1,6 @@
 import { getTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
+import { sameDevice } from '@/domain/reactionTime'
 
 /**
  * Ist eine Veränderung echt — oder Rauschen?
@@ -152,6 +153,13 @@ export function typicalErrorOfSeries(values: number[]): number | null {
  */
 export function changeReport(results: StoredResult[], result: StoredResult): ChangeReport {
   const test = getTest(result.testSlug)
+  // Gerätegebundene Tests (`deviceBound: 'critical'`, z. B. Reaktionszeit am
+  // Bildschirm): verglichen wird nur mit Messungen auf demselben Gerät
+  // (`context.equipment`), und auch der Messfehler stammt nur von dort. Ein
+  // anderes Gerät ist eine andere Messung, kein Fortschritt und kein Rückschritt.
+  if (test?.deviceBound === 'critical') {
+    results = results.filter((r) => r.testSlug !== result.testSlug || r.id === result.id || sameDevice(r.context?.equipment, result.context?.equipment))
+  }
   const series = results
     .filter((r) => r.testSlug === result.testSlug && r.score != null)
     .sort((a, b) => a.performedAt.localeCompare(b.performedAt))

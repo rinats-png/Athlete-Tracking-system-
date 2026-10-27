@@ -1698,3 +1698,52 @@ export const OBSERVATION_PROCEDURES: Record<string, LibraryProcedure> = {
     scoring: bi("kcal/day; keine allgemeine Athletennorm in Quelle.", "kcal/day; no general athlete norm in the source."),
   },
 }
+
+/**
+ * Reaktionszeit am Bildschirm (`testCatalogReaction.ts`). Verfahren angelehnt
+ * an die Deary-Liewald-Aufgabe; Grenzen für Fehlstart, Auslassung und
+ * Ausreißer sind Festlegungen der App (`domain/reactionTime.ts`).
+ */
+const REACTION_ORIGIN = 'Deary, Liewald & Nissan (2011), Behavior Research Methods 43(1):258–268, doi:10.3758/s13428-010-0024-1 — angelehnt, eigene Umsetzung für Touch'
+const reactionCommon = {
+  prepare: [
+    bi("Immer dasselbe Gerät verwenden; Helligkeit hoch, Energiesparmodus aus, andere Apps schließen.", "Always use the same device; brightness high, power saving off, close other apps."),
+    bi("Gerät fest auflegen oder halten, ruhig sitzen, mit demselben Finger tippen.", "Rest or hold the device firmly, sit still, tap with the same finger."),
+  ],
+  valid: [
+    bi("Getippt nach dem Erscheinen des Zeichens, frühestens nach 100 ms und spätestens nach 2 s.", "Tapped after the sign appears, no sooner than 100 ms and no later than 2 s."),
+    bi("Ein Ergebnis gibt es erst mit mindestens der Hälfte gültiger Durchgänge.", "A result requires at least half of the trials to be valid."),
+  ],
+  abort: [
+    bi("Unterbrechung, Anruf, Benachrichtigung oder Wechsel der App: Test neu starten.", "Interruption, call, notification or app switch: restart the test."),
+    bi("Zehn Fehlstarts in Folge: Abbruch ohne Ergebnis.", "Ten false starts in a row: stop without a result."),
+  ],
+  standardise: [
+    bi("Gleiches Gerät, gleicher Browser, gleiche Haltung, gleiche Hand und gleicher Finger.", "Same device, same browser, same posture, same hand and same finger."),
+    bi("Ähnliche Tageszeit und ähnlicher Zustand (nicht direkt nach hartem Training).", "Similar time of day and similar state (not straight after hard training)."),
+  ],
+  origin: REACTION_ORIGIN,
+  setup: bi("Bildschirm des eigenen Geräts. Die App misst die Bildwiederholrate und speichert sie mit der Geräteangabe.", "Screen of your own device. The app measures the refresh rate and stores it with the device description."),
+}
+
+LIBRARY_PROCEDURES.reaction_simple_tap = {
+  ...reactionCommon,
+  goal: bi("Einfachreaktion: wie schnell auf ein erwartetes Zeichen getippt wird.", "Simple reaction: how quickly you tap in response to an expected sign."),
+  steps: [
+    bi("Finger über dem Feld halten.", "Hold your finger above the box."),
+    bi("Nach 1–3 s (zufällig) erscheint das Zeichen: sofort tippen.", "After 1–3 s (random) the sign appears: tap immediately."),
+    bi("8 Übungsdurchgänge, dann 20 gewertete.", "8 practice trials, then 20 scored ones."),
+  ],
+  scoring: bi("Median und Standardabweichung der gültigen Zeiten in ms; Ausreißer (mehr als 3 robuste Streuungen vom Median) zählen nicht. Keine Normen: Vergleich nur mit eigenen Messungen auf demselben Gerät.", "Median and standard deviation of valid times in ms; outliers (more than 3 robust spreads from the median) do not count. No norms: comparison only with your own measurements on the same device."),
+}
+
+LIBRARY_PROCEDURES.reaction_choice_tap = {
+  ...reactionCommon,
+  goal: bi("Wahlreaktion: wie schnell und richtig auf eines von vier Feldern getippt wird.", "Choice reaction: how quickly and correctly you tap one of four boxes."),
+  steps: [
+    bi("Finger zwischen den Durchgängen in der Mitte über den vier Feldern halten.", "Between trials, hold your finger in the middle above the four boxes."),
+    bi("Nach 1–3 s (zufällig) erscheint das Zeichen in einem Feld: dieses Feld sofort antippen.", "After 1–3 s (random) the sign appears in one box: tap that box immediately."),
+    bi("8 Übungsdurchgänge, dann 40 gewertete; jedes Feld kommt gleich oft.", "8 practice trials, then 40 scored ones; each box appears equally often."),
+  ],
+  scoring: bi("Median und Standardabweichung der richtigen Antworten in ms, dazu die Zahl der Fehler; Ausreißer zählen nicht. Keine Normen: Vergleich nur mit eigenen Messungen auf demselben Gerät.", "Median and standard deviation of correct responses in ms, plus the number of errors; outliers do not count. No norms: comparison only with your own measurements on the same device."),
+}

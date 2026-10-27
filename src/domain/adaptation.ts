@@ -52,6 +52,13 @@ export function reviewFeedback(block: StoredTrainingBlock, today: string): Feedb
 
 export type Change = ValidatedPlanAdjustment['changes'][number]
 
+/**
+ * Teil-Index, der in einer Änderung «die Einheit selbst» meint (ihre geplante
+ * Dauer, eigene Pläne). Eine Einheit hat höchstens 12 Teile (0–11), das
+ * Speicherformat der Änderung erlaubt 0–12: 12 ist darum frei und eindeutig.
+ */
+export const SESSION_PART = 12
+
 export interface Proposal {
   pct: IntentPct
   changes: Change[]
@@ -118,13 +125,19 @@ export function applyAdjustment(block: StoredTrainingBlock, p: Proposal, meta: {
   const sessions = block.sessions.map((s) => {
     const cs = bySession.get(s.id)
     if (!cs) return s
+    const whole = cs.find((x) => x.part === SESSION_PART && x.field === 'durationMin')
     return {
       ...s,
+      ...(whole ? { plannedDurationMin: Number(whole.to) } : {}),
       blocks: s.blocks.map((part, i) => {
         const c = cs.find((x) => x.part === i)
         if (!c) return part
         if (part.type === 'library_exercise' && (c.field === 'rpe' || c.field === 'sets')) return { ...part, [c.field]: Number(c.to) }
         if (part.type === 'library_conditioning' && c.field === 'durationMin') return { ...part, durationMin: Number(c.to) }
+        // Eigene und berechnete Pläne (ownAdaptation.ts): Sätze und Wiederholungen.
+        if ((part.type === 'exercise' || part.type === 'strength') && (c.field === 'sets' || c.field === 'reps')) return { ...part, [c.field]: Number(c.to) }
+        if (part.type === 'interval' && c.field === 'reps') return { ...part, repetitions: Number(c.to) }
+        if (part.type === 'sprint_repeats' && (c.field === 'sets' || c.field === 'reps')) return c.field === 'sets' ? { ...part, sets: Number(c.to) } : { ...part, repetitions: Number(c.to) }
         if (part.type === 'library_exercise' && c.field === 'exercise') {
           const [exerciseId, ...name] = c.to.split('|')
           return { ...part, exerciseId, name: name.join('|') || part.name }

@@ -73,6 +73,7 @@ export type EquipmentId =
   | 'isometric_rig'
   | 'force_sensor'
   | 'trap_bar'
+  | 'screen_device'
 
 export interface EquipmentItem {
   id: EquipmentId
@@ -328,6 +329,12 @@ export const EQUIPMENT: EquipmentItem[] = [
     id: 'trap_bar',
     name: { de: "Hex-/Trap-Bar", en: "Hex/trap bar" },
     keywords: ["trap-bar", "hex-", "trap bar", "hex/"],
+  },
+  {
+    // Reaktionstests am Bildschirm: das eigene Gerät ist die Ausrüstung (und Teil des Messwerts).
+    id: 'screen_device',
+    name: { de: 'Telefon, Tablet oder Computer', en: 'Phone, tablet or computer' },
+    keywords: ['telefon', 'tablet', 'computer', 'phone'],
   },
 ]
 

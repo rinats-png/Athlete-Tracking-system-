@@ -977,4 +977,21 @@ export const TEST_CLASSIFICATION: Record<string, TestClassification> = {
     dimensionMetrics: { agility: 'durationSeconds' },
     direction: 'lower_is_better',
   },
+  /*
+   * Reaktionszeit am Bildschirm: BEWUSST OHNE ACHSE (`NO_AXIS_TESTS`). Die
+   * Millisekunden hängen am Gerät; auf einer Achse gingen sie in Perzentil,
+   * Radar und Bestwert ein — auch über Gerätewechsel hinweg. `dimension` ist
+   * nur die Überschrift im Katalog.
+   */
+  reaction_simple_tap: { category: 'speed', dimension: 'agility', dimensionMetrics: {}, direction: 'lower_is_better' },
+  reaction_choice_tap: { category: 'speed', dimension: 'agility', dimensionMetrics: {}, direction: 'lower_is_better' },
+}
+
+/**
+ * Tests, die absichtlich auf keine Profilachse einzahlen. Jeder Eintrag
+ * braucht einen Grund; `tests/classification.spec.ts` lässt nur diese aus.
+ */
+export const NO_AXIS_TESTS: Record<string, string> = {
+  reaction_simple_tap: 'gerätegebunden, keine Normen: Vergleich nur mit eigenen Messungen auf demselben Gerät',
+  reaction_choice_tap: 'gerätegebunden, keine Normen: Vergleich nur mit eigenen Messungen auf demselben Gerät',
 }

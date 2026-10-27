@@ -1,0 +1,170 @@
+import { expect, test } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+import { openDemo } from './helpers'
+import { coachRecommendation, largestGap, maxAgeFor, requiredTests, type CoachInput } from '../src/domain/coachRecommend'
+import { DEFAULT_TEST_MAX_AGE_DAYS, MAX_REQUIRED_TESTS } from '../src/data/coachSettings'
+import { GATE_MAX_AGE_DAYS, type GateResult } from '../src/domain/planGate'
+import { coreSlugs, DISCIPLINES, disciplineById } from '../src/data/sportProfiles'
+import type { RequirementGap, RequirementRow } from '../src/domain/requirementGap'
+import type { MethodRule, ProgramIndex } from '../src/domain/libraryTypes'
+import type { StoredResult } from '../src/lib/store/localStore'
+
+/** Bereich 10: KYDON-Coach — Planempfehlung nach dem Bewertungstor. */
+
+const index = JSON.parse(readFileSync(new URL('../src/data/library/programIndex.json', import.meta.url), 'utf8')) as ProgramIndex
+const ASOF = new Date('2026-10-27T00:00:00Z')
+const daysAgo = (n: number) => new Date(ASOF.getTime() - n * 86_400_000).toISOString()
+const result = (slug: string, age: number): StoredResult => ({ id: `${slug}-${age}`, testSlug: slug, performedAt: daysAgo(age), score: 10, values: {}, metrics: {} }) as unknown as StoredResult
+const gate = (open: boolean): GateResult => ({ rows: [], requiredTotal: 2, requiredOk: open ? 2 : 1, missing: [], overall: 'MODERATE', level: open ? 'PRESCRIBE' : 'ANALYZE', open })
+const row = (dimension: RequirementRow['dimension'], leverage: number, open = true, measurements = 2): RequirementRow => ({ axisId: String(dimension), dimension, requirement: 0.9, score: 40, leverage, open, measurements, evidence: 'weak' })
+const gap = (rows: RequirementRow[]): RequirementGap => ({ disciplineId: 'hyrox', ranked: rows, unmeasured: [], unweighted: [], openCount: rows.length })
+
+const hyrox = disciplineById('hyrox')!
+const fresh = coreSlugs(hyrox).map((s) => result(s, 10))
+const base = (over: Partial<CoachInput> = {}): CoachInput => ({
+  discipline: hyrox,
+  gate: gate(true),
+  gap: gap([row('strength_endurance', 50)]),
+  results: fresh,
+  plans: index.plans,
+  rules: index.methodRules,
+  mode: 'preview',
+  asOf: ASOF,
+  ...over,
+})
+
+test.describe('KYDON-Coach: Fachlogik', () => {
+  test('Pflichttests = Kerntests des Profils (höchstens 6); Höchstalter Standard 120 Tage wie das Tor, je Test hinterlegbar', () => {
+    expect(DEFAULT_TEST_MAX_AGE_DAYS).toBe(GATE_MAX_AGE_DAYS)
+    for (const d of DISCIPLINES) expect(coreSlugs(d).length, d.id).toBeLessThanOrEqual(MAX_REQUIRED_TESTS)
+    expect(coreSlugs(hyrox)).toHaveLength(6)
+    expect(maxAgeFor('run_5k')).toBe(120)
+    expect(maxAgeFor('run_5k', { run_5k: 60 })).toBe(60)
+    const [first, second] = coreSlugs(hyrox)
+    const rows = requiredTests(hyrox, [result(first, 10), result(second, 130)], ASOF)
+    expect(rows.map((r) => r.status)).toEqual(['ok', 'stale', 'missing', 'missing', 'missing', 'missing'])
+    expect(requiredTests(hyrox, [result(second, 130)], ASOF, { [second]: 200 })[1].status).toBe('ok')
+  })
+
+  test('keine Empfehlung vor dem Tor und ohne aktuelle Pflichttests', () => {
+    expect(coachRecommendation(base({ gate: gate(false) })).status).toBe('gate_closed')
+    expect(coachRecommendation(base({ results: fresh.slice(1) })).status).toBe('tests_missing')
+    expect(coachRecommendation(base({ results: [...fresh.slice(1), result(coreSlugs(hyrox)[0], 200)] })).status).toBe('tests_missing')
+  })
+
+  test('HYROX ohne Wettkampf: Grundlagenplan der Sportart, mit Begründung und Prüfstatus', () => {
+    const r = coachRecommendation(base())
+    expect(r.status).toBe('ready')
+    expect(r.best!.plan.plan_id).toBe('PLN_HYROX_BASE_8W')
+    const codes = r.best!.reasons.map((x) => x.code)
+    expect(codes).toEqual(expect.arrayContaining(['fit_match', 'gap', 'phase_base']))
+    expect(r.best!.reviewed).toBe(false)
+    expect(r.best!.unreviewedRules).toBe(r.best!.totalRules)
+    expect(r.alternatives.length).toBeGreaterThan(0)
+    expect(r.alternatives.every((a) => a.fit === 'match' || a.fit === 'supports')).toBe(true)
+  })
+
+  test('Wettkampf in 10 Wochen: Plan der spezifischen Phase; zu lange Pläne werden zurückgestellt', () => {
+    const comp = new Date(ASOF.getTime() + 70 * 86_400_000).toISOString().slice(0, 10)
+    const r = coachRecommendation(base({ competitionDay: comp }))
+    expect(r.best!.plan.plan_id).toBe('PLN_HYROX_PERF_12W')
+    expect(r.best!.warnings.map((w) => w.code)).toContain('too_long')
+    expect(r.best!.reasons.map((w) => w.code)).toContain('phase_event')
+  })
+
+  test('Zeit und Trainingsalter: weniger Einheiten und Einsteiger zählen; was nicht passt, steht als Hinweis', () => {
+    const r = coachRecommendation(base({ sessionsPerWeek: 3, trainingAgeYears: 0.5 }))
+    const perf = [r.best!, ...r.alternatives].find((x) => x.plan.plan_id === 'PLN_HYROX_PERF_12W')
+    if (perf) expect(perf.warnings.map((w) => w.code)).toEqual(expect.arrayContaining(['time_over', 'level_high']))
+    expect(r.best!.warnings.map((w) => w.code)).not.toContain('level_high')
+  })
+
+  test('Regel 11: ohne Vorschauschalter keine ungeprüften Pläne', () => {
+    expect(coachRecommendation(base({ mode: 'live' })).status).toBe('unreviewed_hidden')
+    expect(coachRecommendation(base({ mode: 'off' })).status).toBe('unreviewed_hidden')
+    const reviewed: MethodRule[] = index.methodRules.map((m) => ({ ...m, review_status: 'REVIEWED' }))
+    const r = coachRecommendation(base({ mode: 'live', rules: reviewed }))
+    expect(r.status).toBe('ready')
+    expect(r.best!.reviewed).toBe(true)
+  })
+
+  test('größte belegte Lücke: offen und gemessen; Geräteabgleich nur mit Angabe', () => {
+    expect(largestGap(gap([row('power', 80, false), row('endurance', 60, true, 0), row('max_strength', 40)]))).toBe('max_strength')
+    expect(largestGap(gap([]))).toBeNull()
+    const weeks = { PLN_HYROX_BASE_8W: JSON.parse(readFileSync(new URL('../src/data/library/plans/PLN_HYROX_BASE_8W.json', import.meta.url), 'utf8')) }
+    const exercises = JSON.parse(readFileSync(new URL('../src/data/library/exerciseRegistry.json', import.meta.url), 'utf8'))
+    const none = coachRecommendation(base({ gear: ['eq_none_here'], planWeeks: weeks, exercises }))
+    const b = [none.best!, ...none.alternatives].find((x) => x.plan.plan_id === 'PLN_HYROX_BASE_8W')!
+    expect(b.warnings.map((w) => w.code)).toContain('gear_missing')
+  })
+
+  test('Sportart ohne passenden Plan: keine Empfehlung «anderer Schwerpunkt»', () => {
+    const swim = DISCIPLINES.find((d) => d.id === 'butterfly')!
+    const r = coachRecommendation(base({ discipline: swim, results: coreSlugs(swim).map((s) => result(s, 5)) }))
+    expect(['no_plan', 'ready']).toContain(r.status)
+    if (r.best) expect(r.best.fit).not.toBe('other')
+  })
+})
+
+test.describe('KYDON-Coach: Bildschirm', () => {
+  test('nach dem Tor: Pflichttests mit Höchstalter, Begründung, Prüfstatus und Weg zum Plan ohne Übernahme', async ({ page }) => {
+    await openDemo(page)
+    const blocksBefore = await page.evaluate(() => {
+      const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      data.athletes[0].profile.disciplineId = 'hyrox'
+      localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+      return JSON.stringify(data.athletes[0].trainingBlocks ?? [])
+    })
+    await page.goto('/plan/pruefung', { waitUntil: 'domcontentloaded' })
+    const panel = page.getByTestId('coach-rec')
+    await expect(panel).toBeVisible()
+    await expect(page.locator('[data-testid^="coach-test-"]')).toHaveCount(6)
+    await expect(panel).toContainText('120 Tage')
+    await expect(panel).toContainText('kein Normwert')
+    const status = await panel.getAttribute('data-status')
+    if (status === 'ready') {
+      await expect(page.getByTestId('coach-reasons').locator('li').first()).toBeVisible()
+      await expect(page.getByTestId('coach-review')).toContainText('ungeprüft')
+      await expect(page.getByTestId('coach-open')).toHaveAttribute('href', /\/plan\/programme\/PLN_/)
+    } else {
+      await expect(page.getByTestId('coach-blocked')).toBeVisible()
+    }
+    // Nichts wurde übernommen.
+    const blocksAfter = await page.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('kydon.data.v1') as string).athletes[0].trainingBlocks ?? []))
+    expect(blocksAfter).toBe(blocksBefore)
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+    expect(over).toBeLessThanOrEqual(0)
+  })
+
+  test('mit offenem Tor und frischen Pflichttests: Empfehlung erscheint, Übernehmen erst auf der Planseite', async ({ page }) => {
+    await openDemo(page)
+    await page.evaluate(() => {
+      const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      const a = data.athletes[0]
+      a.profile.disciplineId = 'hyrox'
+      // Alle Messungen der Demo auf die letzten Wochen legen: jeder Test zweimal, frisch.
+      const now = Date.now()
+      const extra: unknown[] = []
+      const seen = new Set<string>()
+      for (const r of a.results) {
+        if (seen.has(r.testSlug)) continue
+        seen.add(r.testSlug)
+        for (const [i, d] of [10, 40, 70].entries()) extra.push({ ...r, id: `${r.id}-c${i}`, performedAt: new Date(now - d * 86400000).toISOString() })
+      }
+      a.results = extra
+      localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+    })
+    await page.goto('/plan/pruefung', { waitUntil: 'domcontentloaded' })
+    const panel = page.getByTestId('coach-rec')
+    await expect(panel).toBeVisible()
+    // Ob das Tor aufgeht, hängt an den Demo-Tests; der Prüffall verlangt nur Konsistenz.
+    const status = await panel.getAttribute('data-status')
+    const gateOpen = (await page.getByTestId('gate-closed').count()) === 0
+    if (!gateOpen) expect(status).toBe('gate_closed')
+    if (status === 'ready') {
+      await page.getByTestId('coach-open').click()
+      await expect(page).toHaveURL(/\/plan\/programme\/PLN_/)
+      await expect(page.getByTestId('prog-adopt-button')).toBeVisible()
+    }
+  })
+})

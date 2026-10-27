@@ -192,6 +192,15 @@ Spalte «Bild»: `T<Nr>` = Bild vorhanden (nur bei Bedarf ersetzen), **fehlt** =
 | `multiple_jump_test` | Multiple-Jump-Test (10 Sprünge) / Multiple jump test (10 jumps) | Feld | Jump mat or measurement system / Force plate; Force plate/jump mat. | Reactive jumping ability and repeated explosive performance. — App standard: 10 continuous maximal two-legged jumps. → Keep ground contact as short as possible, jump height maximal. → Hands on hips. → Record all 10 jumps. | T101 |
 | `deadlift_3rm_aft` | Kreuzheben 3RM (AFT-MDL) / 3-repetition maximum deadlift (AFT MDL) | Feld | Hex/trap bar; Hex/trap bar and official loads. | Maximal triple lifting performance according to the AFT standard. — Use the official AFT MDL setup. → Complete three consecutive valid repetitions with the chosen load. | T115 |
 
+Nachtrag 27.10.2026 — Reaktionstests am Bildschirm (`docs/reaktionszeit.md`). Heute ein
+**vorläufiges, schematisches** Bild (`S_<slug>.webp`, nicht im Stil «Particle Athlete»); bitte
+ersetzen:
+
+| Schlüssel | Name | Aufbau | Motiv | Bild |
+|---|---|---|---|---|
+| `reaction_simple_tap` | Einfachreaktion am Bildschirm / Simple reaction time on screen | Telefon im Querformat auf dem Tisch, ein Feld leuchtet grün | Athlet sitzend, Zeigefinger über dem Bildschirm, Moment des Tippens | vorläufig (`S_reaction_simple_tap.webp`) |
+| `reaction_choice_tap` | Wahlreaktion am Bildschirm (4 Felder) / Choice reaction time on screen (4 boxes) | Telefon oder Tablet, vier Felder, eines leuchtet grün | wie oben, Finger über der Mitte, Blick auf das leuchtende Feld | vorläufig (`S_reaction_choice_tap.webp`) |
+
 ## 5. Beobachtungswerte (40)
 
 Werte, die erfasst, aber nicht bewertet werden (Screening, Sensor, Körper, Erholung). Motive zeigen die Erhebung, nie ein Ergebnis oder eine Bewertung. Ohne Vorschrift steht nur Schlüssel, Gruppe und Einheit; das Motiv leitet sich dann aus dem Namen ab.

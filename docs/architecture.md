@@ -322,6 +322,9 @@ ein zweiter gebaut.
 | Rechtelage der Referenzquellen | Feld `license` in `referenceModel.ts`; offene Fälle `docs/referenzlizenzen.md` |
 | Verbindung zum Brustgurt (Bluetooth) | `src/lib/bluetooth/heartRate.ts` (Web Bluetooth; nativ später Capacitor-Plugin, docs/native-app.md) |
 | HRV-Rechnung (Paket lesen, Artefakte, RMSSD) | `src/domain/hrv.ts`; Gurtliste `src/data/heartRateStraps.ts` |
+| Anpassung eigener und berechneter Pläne (Grenzen, Kappung ohne Regel) | `src/domain/ownAdaptation.ts`; Übernahme/Rücknahme `src/domain/adaptation.ts`; eigene Grenzen auf dem Gerät `src/lib/ownBounds.ts` |
+| Planempfehlung nach dem Bewertungstor (KYDON-Coach), Pflichttests, Höchstalter | `src/domain/coachRecommend.ts`; Einstellungen `src/data/coachSettings.ts` |
+| Reaktionszeit am Bildschirm (Reizfolge, Auswertung, Geräteangabe) | `src/domain/reactionTime.ts`; Tests `src/data/testCatalogReaction.ts` |
 
 ## 17. Grenzen: was darf was berühren
 
