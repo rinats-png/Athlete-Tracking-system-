@@ -81,3 +81,11 @@ Das Cron-Geheimnis kommt aus dem Vault bzw. aus den Secrets der Auslieferung, ni
 - Der Server erfährt nur, DASS ein Angebot da ist. Die Nachricht nennt weder Trainer noch Plan noch Inhalt («Neuer Plan wartet») und führt auf `/plan`. Höchstens eine Meldung je Athlet und Stunde; was dazwischen liegt, wandert in den nächsten Lauf. Die Aktivitätsmeldung an Trainer ignoriert diese Ereignisse (`kind in ('result','entry')`).
 - **Einzuspielen, in dieser Reihenfolge:** `20261005100000_plan_assignments.sql`, dann `20261005110000_push_plan_offer.sql`, danach die Funktion `push` neu ausliefern (`supabase functions deploy push`). Ohne die Funktion bleibt das Ereignis liegen (Aufräumen nach 7 Tagen); ohne die Migration gibt es das Thema nicht.
 - **Rechtstext:** beim Einspielen einen Satz in den Abschnitt «Push-Benachrichtigungen» und «Pläne vom Trainer» der Datenschutzerklärung aufnehmen (Hinweis auf ein Angebot, ohne Namen und Inhalt, nur mit eingeschaltetem Thema). Nicht geschehen: Rechtstexte ändere ich nur auf deine Anweisung.
+
+## Erinnerung an Trainingstermine (Aktion `training`, Schema 47)
+
+- Kein neues Thema: läuft unter «Termine» (`agenda`). Kommt nur, wenn der Athlet am Plan «Am Trainingstag erinnern» einschaltet.
+- Die App meldet die nächsten Erinnerungszeitpunkte (höchstens 20, 14 Tage voraus) in `push_training` (eigene Zeilen, RLS mit WITH CHECK, höchstens 20 je Konto per Auslöser). Nur Zeitpunkte, kein Inhalt. Die Liste wird bei jeder Änderung ersetzt; Push aus löscht sie.
+- pg_cron alle zehn Minuten (Versatz 3): Aktion `training` schickt je Konto eine arme Nachricht («Training heute — öffne KYDON», Ziel `/plan/heute`) für erreichte Zeitpunkte, die höchstens zwei Stunden alt sind, und löscht alle erreichten.
+- Ohne Push erinnert die App nur lokal und nur, solange sie offen ist. Einzelheiten und Grenzen: [kalender-erinnerung.md](kalender-erinnerung.md).
+- **Einspielen:** Migration `20261027110000_push_training.sql`, danach `supabase functions deploy push`. **Rechtstext:** im Abschnitt Push ergänzen, dass für die Trainingserinnerung die Zeitpunkte an den Server gehen — nicht geschehen, nur auf Anweisung.

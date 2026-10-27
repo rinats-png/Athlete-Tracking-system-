@@ -3397,7 +3397,8 @@
       "past": "Impossible de déplacer dans le passé.",
       "out_of_range": "Au plus deux semaines après la fin du bloc.",
       "two_key": "Il y a déjà une séance clé ce jour-là — l’app n’en accepte pas deux le même jour.",
-      "unknown_occurrence": "Date introuvable."
+      "unknown_occurrence": "Date introuvable.",
+      "bad_time": "Cette heure n’est pas valide."
     },
     "link": "Calendrier",
     "movedFrom": "déplacée du {{date}}",
@@ -3434,7 +3435,35 @@
       "retest": "{{n}} nouvelle mesure due",
       "retestOverdue": "{{n}} nouvelle mesure en retard"
     },
-    "evNote": "À côté des séances : compétition, journées de tests, rendez-vous diagnostic et nouvelles mesures dues."
+    "evNote": "À côté des séances : compétition, journées de tests, rendez-vous diagnostic et nouvelles mesures dues.",
+    "time": {
+      "at": "{{time}}",
+      "none": "toute la journée",
+      "clear": "Sans heure",
+      "occurrence": "Heure de cette séance",
+      "pickTarget": "{{intent}} : choisis le jour cible ou change seulement l’heure."
+    },
+    "remind": {
+      "title": "Heure et rappel",
+      "blockTime": "Heure par défaut pour toutes les séances",
+      "sessionTime": "Heure de cette séance",
+      "inheritAt": "Par défaut : {{time}}",
+      "toggle": "Me rappeler les jours d’entraînement",
+      "lead": "Délai",
+      "lead0": "à l’heure",
+      "leadN": "{{n}} min avant",
+      "dayAt": "Séances sans heure : rappel à",
+      "viaPush": "Push activé : le rappel arrive aussi quand l’app est fermée. Le serveur ne connaît que les horaires, ni la séance ni son contenu.",
+      "viaLocal": "Push désactivé : le rappel ne s’affiche que tant que KYDON est ouvert. Active le push pour être rappelé app fermée.",
+      "denied": "Les notifications sont bloquées dans le navigateur. Le rappel ne passe alors que par le calendrier de l’appareil (export avec alarme).",
+      "unsupported": "Cet appareil ne peut pas afficher de notifications depuis le navigateur. Utilise l’export vers le calendrier avec alarme.",
+      "askPermission": "Autoriser les notifications",
+      "pushLink": "Configurer le push",
+      "icsNote": "« Ajouter au calendrier » reprend l’heure et le rappel. L’export est un instantané : exporte à nouveau après des modifications dans KYDON. Les modifications faites dans le calendrier ne reviennent pas dans KYDON.",
+      "notifyTitle": "Entraînement aujourd’hui",
+      "notifyBody": "Une séance est prévue aujourd’hui.",
+      "notifyBodyAt": "Entraînement à {{time}}."
+    }
   },
   "own": {
     "tag": "Séance perso",
@@ -3585,7 +3614,10 @@
     "unreadable": "Ce plan est illisible. Il n’a pas été accepté.",
     "sharesTitle": "Partage avec ton entraîneur",
     "sharesSub": "Ce que l’entraîneur peut voir de ce plan.",
-    "minor": "Tu as moins de 18 ans. N’accepte le plan que si tes parents ont donné leur accord ; ton entraîneur le clarifie avec eux. Tu ne peux pas partager ton pouls."
+    "minor": "Tu as moins de 18 ans. N’accepte le plan que si tes parents ont donné leur accord ; ton entraîneur le clarifie avec eux. Tu ne peux pas partager ton pouls.",
+    "shareDetails": "Déplacements et séries : ton entraîneur voit quand tu déplaces une séance (jour, heure) et les séries que tu saisis",
+    "detailsNote": "Activé par défaut avec « Fait ». Le désactiver arrête les envois futurs et supprime ce que ton entraîneur voyait déjà.",
+    "detailsFailed": "Le plan est accepté, mais « Déplacements et séries » n’a pas pu être désactivé. Désactive-le sur le plan dès que tu es reconnecté."
   },
   "assign": {
     "off": "Attribuer un plan",
@@ -3616,7 +3648,13 @@
       "declined": "Refusé",
       "withdrawn": "Retiré"
     },
-    "consent": "Je confirme : l’athlète est majeur, ou je dispose du consentement de ses représentants légaux (confirmé dans l’app ou obtenu par écrit)."
+    "consent": "Je confirme : l’athlète est majeur, ou je dispose du consentement de ses représentants légaux (confirmé dans l’app ou obtenu par écrit).",
+    "sharesDetails": "Déplacements et séries {{details}}.",
+    "plannedOn": "prévue le {{date}}",
+    "setsOf": "{{name}} : {{sets}}",
+    "moves": "Séances déplacées",
+    "noMoves": "Aucun déplacement.",
+    "moveLine": "{{from}} → {{to}}"
   },
   "lib": {
     "save": "Enregistrer comme modèle",

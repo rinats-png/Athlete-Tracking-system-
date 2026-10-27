@@ -3397,7 +3397,8 @@
       "past": "Niets kan naar het verleden verplaatst worden.",
       "out_of_range": "Hoogstens twee weken na het einde van het blok.",
       "two_key": "Er staat al een sleutelsessie op die dag — twee op één dag neemt de app niet aan.",
-      "unknown_occurrence": "Datum niet gevonden."
+      "unknown_occurrence": "Datum niet gevonden.",
+      "bad_time": "Deze tijd is ongeldig."
     },
     "link": "Kalender",
     "movedFrom": "verplaatst van {{date}}",
@@ -3434,7 +3435,35 @@
       "retest": "{{n}} hermeting gepland",
       "retestOverdue": "{{n}} hermeting te laat"
     },
-    "evNote": "Naast de trainingen: wedstrijd, testdagen, diagnostische afspraken en hermetingen die aan de beurt zijn."
+    "evNote": "Naast de trainingen: wedstrijd, testdagen, diagnostische afspraken en hermetingen die aan de beurt zijn.",
+    "time": {
+      "at": "{{time}} uur",
+      "none": "hele dag",
+      "clear": "Zonder tijd",
+      "occurrence": "Tijd van deze training",
+      "pickTarget": "{{intent}}: kies de doeldag of wijzig alleen de tijd."
+    },
+    "remind": {
+      "title": "Tijd en herinnering",
+      "blockTime": "Standaardtijd voor alle trainingen",
+      "sessionTime": "Tijd van deze training",
+      "inheritAt": "Standaard: {{time}} uur",
+      "toggle": "Herinner me op trainingsdagen",
+      "lead": "Van tevoren",
+      "lead0": "op het tijdstip",
+      "leadN": "{{n}} min van tevoren",
+      "dayAt": "Trainingen zonder tijd: herinneren om",
+      "viaPush": "Push staat aan: de herinnering komt ook als de app gesloten is. De server kent alleen de tijdstippen, niet de training of de inhoud.",
+      "viaLocal": "Push staat uit: herinneringen verschijnen alleen zolang KYDON open is. Zet push aan om ook bij een gesloten app herinnerd te worden.",
+      "denied": "Meldingen zijn in de browser geblokkeerd. Een herinnering werkt dan alleen via de agenda van het apparaat (export met alarm).",
+      "unsupported": "Dit apparaat kan geen meldingen tonen vanuit de browser. Gebruik de export naar de agenda met alarm.",
+      "askPermission": "Meldingen toestaan",
+      "pushLink": "Push instellen",
+      "icsNote": "“Naar agenda” neemt tijd en herinnering mee. De export is een momentopname: exporteer opnieuw na wijzigingen in KYDON. Wijzigingen in de agenda komen niet terug in KYDON.",
+      "notifyTitle": "Training vandaag",
+      "notifyBody": "Vandaag staat een training gepland.",
+      "notifyBodyAt": "Training om {{time}} uur."
+    }
   },
   "own": {
     "tag": "Eigen training",
@@ -3585,7 +3614,10 @@
     "unreadable": "Dit plan is niet te lezen. Het is niet geaccepteerd.",
     "sharesTitle": "Delen met je trainer",
     "sharesSub": "Wat de trainer van dit plan mag zien.",
-    "minor": "Je bent jonger dan 18. Accepteer het plan alleen als je ouders hebben ingestemd; je trainer regelt dat met hen. Je hartslag kun je niet delen."
+    "minor": "Je bent jonger dan 18. Accepteer het plan alleen als je ouders hebben ingestemd; je trainer regelt dat met hen. Je hartslag kun je niet delen.",
+    "shareDetails": "Verplaatsingen en sets: je trainer ziet wanneer je een training verplaatst (dag, tijd) en de sets die je per training vastlegt",
+    "detailsNote": "Standaard aan samen met “Gedaan”. Uitzetten stopt toekomstige meldingen en wist wat je trainer al kon zien.",
+    "detailsFailed": "Het plan is aangenomen, maar “Verplaatsingen en sets” kon niet worden uitgezet. Zet het uit bij het plan zodra je weer verbonden bent."
   },
   "assign": {
     "off": "Plan toewijzen",
@@ -3616,7 +3648,13 @@
       "declined": "Afgewezen",
       "withdrawn": "Ingetrokken"
     },
-    "consent": "Ik bevestig: de atleet is meerderjarig, of ik heb de toestemming van de wettelijke vertegenwoordigers (bevestigd in de app of schriftelijk verkregen)."
+    "consent": "Ik bevestig: de atleet is meerderjarig, of ik heb de toestemming van de wettelijke vertegenwoordigers (bevestigd in de app of schriftelijk verkregen).",
+    "sharesDetails": "Verplaatsingen en sets {{details}}.",
+    "plannedOn": "gepland {{date}}",
+    "setsOf": "{{name}}: {{sets}}",
+    "moves": "Verplaatste trainingen",
+    "noMoves": "Geen verplaatsingen.",
+    "moveLine": "{{from}} → {{to}}"
   },
   "lib": {
     "save": "Opslaan als sjabloon",

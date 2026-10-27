@@ -1,4 +1,5 @@
 import { getSupabase, isSupabaseConfigured } from './client'
+import { parseReportedSets, type ReportedMove, type ReportedSet } from '@/domain/assignmentReport'
 
 /**
  * Zugewiesene Pläne über das Netz (Migration 20261005100000_plan_assignments).
@@ -18,6 +19,11 @@ export interface Assignment {
   shareDone: boolean
   shareResults: boolean
   shareHr: boolean
+  /**
+   * «Verschiebungen und Sätze an den Trainer melden» (Migration 20261027100000).
+   * `false` auch dann, wenn der Server die Spalte noch nicht kennt.
+   */
+  shareDetails: boolean
   createdAt: string
   /** Nur beim Athleten gelesen; der Trainer braucht ihn nicht zurück. */
   payload?: unknown
@@ -38,6 +44,10 @@ export interface ProgressRow {
   rpe: number | null
   avgHr: number | null
   maxHr: number | null
+  /** Geplanter Tag, wenn an einem anderen Tag trainiert wurde (nur mit Freigabe «Verschiebungen und Sätze»). */
+  plannedDay: string | null
+  /** Erfasste Sätze (nur mit derselben Freigabe). */
+  sets: ReportedSet[]
 }
 
 type Client = NonNullable<Awaited<ReturnType<typeof getSupabase>>>
@@ -54,15 +64,30 @@ async function ready(): Promise<Ready> {
 
 const fail = (reason: 'unavailable' | 'not_signed_in' | 'failed'): { ok: false; reason: typeof reason } => ({ ok: false, reason })
 
-type Row = { id: string; athlete_id: string; name: string; status: AssignmentStatus; share_done: boolean; share_results: boolean; share_hr: boolean; created_at: string; payload?: unknown }
-const toAssignment = (r: Row, withPayload: boolean): Assignment => ({ id: r.id, athleteId: r.athlete_id, name: r.name, status: r.status, shareDone: r.share_done, shareResults: r.share_results, shareHr: r.share_hr, createdAt: r.created_at, ...(withPayload ? { payload: r.payload } : {}) })
+type Row = { id: string; athlete_id: string; name: string; status: AssignmentStatus; share_done: boolean; share_results: boolean; share_hr: boolean; share_details?: boolean; created_at: string; payload?: unknown }
+const toAssignment = (r: Row, withPayload: boolean): Assignment => ({ id: r.id, athleteId: r.athlete_id, name: r.name, status: r.status, shareDone: r.share_done, shareResults: r.share_results, shareHr: r.share_hr, shareDetails: r.share_details === true, createdAt: r.created_at, ...(withPayload ? { payload: r.payload } : {}) })
+
+const COLUMNS = 'id, athlete_id, name, status, share_done, share_results, share_hr, created_at'
+
+/**
+ * Zuweisungen lesen, mit der Freigabe «Verschiebungen und Sätze». Kennt der
+ * Server die Spalte noch nicht (Migration nicht eingespielt), noch einmal
+ * ohne sie — sonst fiele die ganze Liste aus.
+ */
+async function selectAssignments(supabase: Client, columns: string, filter: (q: any) => any, limit: number): Promise<Row[] | null> {
+  for (const cols of [`${columns}, share_details`, columns]) {
+    const { data, error } = await filter(supabase.from('plan_assignments').select(cols)).order('created_at', { ascending: false }).limit(limit)
+    if (!error && Array.isArray(data)) return data as Row[]
+  }
+  return null
+}
 
 /** Athlet: Zuweisungen an mich (Angebote und angenommene). */
 export async function fetchMyAssignments(): Promise<AssignResult<Assignment[]>> {
   const r = await ready()
   if (!r.supabase) return fail(r.error)
-  const { data, error } = await r.supabase.from('plan_assignments').select('id, athlete_id, name, status, share_done, share_results, share_hr, created_at, payload').in('status', ['offered', 'accepted']).order('created_at', { ascending: false }).limit(20)
-  return error || !Array.isArray(data) ? fail('failed') : { ok: true, value: (data as Row[]).map((x) => toAssignment(x, true)) }
+  const rows = await selectAssignments(r.supabase, `${COLUMNS}, payload`, (q) => q.in('status', ['offered', 'accepted']), 20)
+  return rows ? { ok: true, value: rows.map((x) => toAssignment(x, true)) } : fail('failed')
 }
 
 export async function respondAssignment(id: string, accept: boolean, shares: Shares): Promise<AssignResult<boolean>> {
@@ -79,11 +104,42 @@ export async function setShares(id: string, shares: Shares): Promise<AssignResul
   return error ? fail('failed') : { ok: true, value: data === true }
 }
 
-export async function reportCompletion(id: string, c: { key: string; day: string; durationMin: number; rpe: number; avgHr: number | null; maxHr: number | null }): Promise<AssignResult<boolean>> {
+/**
+ * Erledigte Einheit melden. `details` (geplanter Tag, Sätze) nur mit der
+ * Freigabe «Verschiebungen und Sätze»; ohne sie geht der alte Aufruf raus,
+ * den auch ein Server ohne Migration 20261027100000 versteht.
+ */
+export async function reportCompletion(id: string, c: { key: string; day: string; durationMin: number; rpe: number; avgHr: number | null; maxHr: number | null }, details?: { plannedDay: string | null; sets: ReportedSet[] }): Promise<AssignResult<boolean>> {
   const r = await ready()
   if (!r.supabase) return fail(r.error)
-  const { data, error } = await r.supabase.rpc('report_plan_completion', { p_id: id, p_key: c.key, p_day: c.day, p_duration: c.durationMin, p_rpe: c.rpe, p_avg: c.avgHr, p_max: c.maxHr })
+  const base = { p_id: id, p_key: c.key, p_day: c.day, p_duration: c.durationMin, p_rpe: c.rpe, p_avg: c.avgHr, p_max: c.maxHr }
+  const { data, error } = await r.supabase.rpc('report_plan_completion', details ? { ...base, p_planned: details.plannedDay, p_sets: details.sets } : base)
   return error ? fail('failed') : { ok: true, value: data === true }
+}
+
+/** Athlet: Freigabe «Verschiebungen und Sätze» ein/aus. Aus löscht auf dem Server, was schon gemeldet war. */
+export async function setDetailsShare(id: string, on: boolean): Promise<AssignResult<boolean>> {
+  const r = await ready()
+  if (!r.supabase) return fail(r.error)
+  const { data, error } = await r.supabase.rpc('set_plan_assignment_details', { p_id: id, p_on: on })
+  return error ? fail('failed') : { ok: true, value: data === true }
+}
+
+/** Athlet: alle Verschiebungen des Blocks melden (ersetzt die vorige Liste). */
+export async function reportMoves(id: string, moves: ReportedMove[]): Promise<AssignResult<boolean>> {
+  const r = await ready()
+  if (!r.supabase) return fail(r.error)
+  const { data, error } = await r.supabase.rpc('report_plan_moves', { p_id: id, p_moves: moves })
+  return error ? fail('failed') : { ok: true, value: data === true }
+}
+
+/** Trainer: verschobene Termine einer Zuweisung (nur mit Freigabe «Verschiebungen und Sätze»). */
+export async function fetchMoves(id: string): Promise<AssignResult<ReportedMove[]>> {
+  const r = await ready()
+  if (!r.supabase) return fail(r.error)
+  const { data, error } = await r.supabase.rpc('coach_plan_moves', { p_id: id })
+  if (error || !Array.isArray(data)) return fail('failed')
+  return { ok: true, value: (data as { session_key: string; from_day: string; to_day: string; time: string | null }[]).map((x) => ({ key: x.session_key, from: x.from_day, to: x.to_day, time: x.time ?? null })) }
 }
 
 /** Trainer: die mit mir aktiv verbundenen Athleten, die ein Konto haben. */
@@ -104,8 +160,8 @@ export async function fetchLinkedAthletes(): Promise<AssignResult<LinkedAthlete[
 export async function fetchCoachAssignments(): Promise<AssignResult<Assignment[]>> {
   const r = await ready()
   if (!r.supabase) return fail(r.error)
-  const { data, error } = await r.supabase.from('plan_assignments').select('id, athlete_id, name, status, share_done, share_results, share_hr, created_at').order('created_at', { ascending: false }).limit(50)
-  return error || !Array.isArray(data) ? fail('failed') : { ok: true, value: (data as Row[]).map((x) => toAssignment(x, false)) }
+  const rows = await selectAssignments(r.supabase, COLUMNS, (q) => q, 50)
+  return rows ? { ok: true, value: rows.map((x) => toAssignment(x, false)) } : fail('failed')
 }
 
 /** `consentAttested`: der Trainer bestätigt, dass der Athlet volljährig ist oder die Einwilligung der Eltern vorliegt. */
@@ -128,5 +184,5 @@ export async function fetchProgress(id: string): Promise<AssignResult<ProgressRo
   if (!r.supabase) return fail(r.error)
   const { data, error } = await r.supabase.rpc('coach_plan_progress', { p_id: id })
   if (error || !Array.isArray(data)) return fail('failed')
-  return { ok: true, value: (data as { session_key: string; day: string; duration_min: number | null; rpe: number | null; avg_hr: number | null; max_hr: number | null }[]).map((x) => ({ key: x.session_key, day: x.day, durationMin: x.duration_min, rpe: x.rpe, avgHr: x.avg_hr, maxHr: x.max_hr })) }
+  return { ok: true, value: (data as { session_key: string; day: string; duration_min: number | null; rpe: number | null; avg_hr: number | null; max_hr: number | null; planned_day?: string | null; sets?: unknown }[]).map((x) => ({ key: x.session_key, day: x.day, durationMin: x.duration_min, rpe: x.rpe, avgHr: x.avg_hr, maxHr: x.max_hr, plannedDay: x.planned_day ?? null, sets: parseReportedSets(x.sets) })) }
 }

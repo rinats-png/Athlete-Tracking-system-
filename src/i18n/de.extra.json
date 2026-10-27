@@ -3397,7 +3397,8 @@
       "past": "In die Vergangenheit lässt sich nichts verschieben.",
       "out_of_range": "Höchstens zwei Wochen nach Blockende.",
       "two_key": "An diesem Tag liegt schon eine Schlüsseleinheit — zwei an einem Tag nimmt die App nicht an.",
-      "unknown_occurrence": "Termin nicht gefunden."
+      "unknown_occurrence": "Termin nicht gefunden.",
+      "bad_time": "Diese Uhrzeit ist ungültig."
     },
     "link": "Kalender",
     "movedFrom": "verschoben vom {{date}}",
@@ -3434,7 +3435,35 @@
       "retest": "{{n}} Nachmessung fällig",
       "retestOverdue": "{{n}} Nachmessung überfällig"
     },
-    "evNote": "Neben den Einheiten stehen Wettkampf, Testtage, Diagnostiktermine und fällige Nachmessungen."
+    "evNote": "Neben den Einheiten stehen Wettkampf, Testtage, Diagnostiktermine und fällige Nachmessungen.",
+    "time": {
+      "at": "{{time}} Uhr",
+      "none": "ganztägig",
+      "clear": "Ohne Uhrzeit",
+      "occurrence": "Uhrzeit dieses Termins",
+      "pickTarget": "{{intent}}: Zieltag wählen oder nur die Uhrzeit ändern."
+    },
+    "remind": {
+      "title": "Uhrzeit und Erinnerung",
+      "blockTime": "Standard-Uhrzeit für alle Einheiten",
+      "sessionTime": "Uhrzeit dieser Einheit",
+      "inheritAt": "Standard: {{time}} Uhr",
+      "toggle": "Am Trainingstag erinnern",
+      "lead": "Vorlauf",
+      "lead0": "zur Uhrzeit",
+      "leadN": "{{n}} Min. vorher",
+      "dayAt": "Termine ohne Uhrzeit: erinnern um",
+      "viaPush": "Push ist an: Die Erinnerung kommt auch bei geschlossener App. Der Server erfährt dafür nur die Zeitpunkte, keine Einheit und keinen Inhalt.",
+      "viaLocal": "Push ist aus: Erinnert wird nur, solange KYDON geöffnet ist. Für Erinnerungen bei geschlossener App Push einschalten.",
+      "denied": "Benachrichtigungen sind im Browser gesperrt. Eine Erinnerung geht dann nur über den Gerätekalender (Export mit Alarm).",
+      "unsupported": "Dieses Gerät kann aus dem Browser nicht benachrichtigen. Nutze den Export in den Gerätekalender mit Alarm.",
+      "askPermission": "Benachrichtigungen erlauben",
+      "pushLink": "Push einstellen",
+      "icsNote": "«In den Gerätekalender» übernimmt Uhrzeit und Erinnerung. Der Export ist eine Momentaufnahme: nach Änderungen in KYDON erneut exportieren. Änderungen im Gerätekalender kommen nicht zurück in KYDON.",
+      "notifyTitle": "Training heute",
+      "notifyBody": "Heute steht eine Trainingseinheit an.",
+      "notifyBodyAt": "Training um {{time}} Uhr."
+    }
   },
   "own": {
     "tag": "Eigene Einheit",
@@ -3585,7 +3614,10 @@
     "unreadable": "Dieser Plan lässt sich nicht lesen. Er wurde nicht angenommen.",
     "sharesTitle": "Freigaben an deinen Trainer",
     "sharesSub": "Was der Trainer von diesem Plan sehen darf.",
-    "minor": "Du bist unter 18. Nimm den Plan nur an, wenn deine Eltern zugestimmt haben; das klärt dein Trainer mit ihnen. Den Puls kannst du nicht freigeben."
+    "minor": "Du bist unter 18. Nimm den Plan nur an, wenn deine Eltern zugestimmt haben; das klärt dein Trainer mit ihnen. Den Puls kannst du nicht freigeben.",
+    "shareDetails": "Verschiebungen und Sätze: der Trainer sieht, wenn du einen Termin verlegst (Tag, Uhrzeit), und die Sätze, die du je Einheit erfasst",
+    "detailsNote": "Mit «Erledigt» standardmäßig an. Ausschalten stoppt künftige Meldungen und löscht beim Trainer, was schon gemeldet war.",
+    "detailsFailed": "Der Plan ist angenommen, aber «Verschiebungen und Sätze» ließ sich nicht ausschalten. Schalte es am Plan aus, sobald du wieder verbunden bist."
   },
   "assign": {
     "off": "Plan zuweisen",
@@ -3616,7 +3648,13 @@
       "declined": "Abgelehnt",
       "withdrawn": "Zurückgezogen"
     },
-    "consent": "Ich bestätige: Der Athlet ist volljährig, oder die Einwilligung der Erziehungsberechtigten liegt mir vor (in der App bestätigt oder schriftlich eingeholt)."
+    "consent": "Ich bestätige: Der Athlet ist volljährig, oder die Einwilligung der Erziehungsberechtigten liegt mir vor (in der App bestätigt oder schriftlich eingeholt).",
+    "sharesDetails": "Verschiebungen und Sätze {{details}}.",
+    "plannedOn": "geplant {{date}}",
+    "setsOf": "{{name}}: {{sets}}",
+    "moves": "Verschobene Termine",
+    "noMoves": "Keine Verschiebungen.",
+    "moveLine": "{{from}} → {{to}}"
   },
   "lib": {
     "save": "Als Vorlage speichern",

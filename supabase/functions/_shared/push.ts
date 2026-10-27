@@ -132,6 +132,32 @@ export function agendaPayload(kind: AgendaKind, locale: string): PushPayload {
   return { title: t.title, body: t.body, url: kind === 'competition' ? '/' : '/diagnostik/termine', tag: `kydon-agenda-${kind}` }
 }
 
+const TRAINING: Record<string, { title: string; body: string }> = {
+  de: { title: 'Training heute', body: 'Heute steht eine Trainingseinheit an. Öffne KYDON für den Plan.' },
+  en: { title: 'Training today', body: 'A training session is planned for today. Open KYDON for the plan.' },
+  fr: { title: "Entraînement aujourd'hui", body: "Une séance d'entraînement est prévue aujourd'hui. Ouvre KYDON pour le plan." },
+  es: { title: 'Entrenamiento hoy', body: 'Hoy tienes una sesión de entrenamiento. Abre KYDON para ver el plan.' },
+  nl: { title: 'Training vandaag', body: 'Vandaag staat een training gepland. Open KYDON voor het plan.' },
+  sv: { title: 'Träning i dag', body: 'I dag är ett träningspass planerat. Öppna KYDON för planen.' },
+  da: { title: 'Træning i dag', body: 'I dag er der planlagt en træning. Åbn KYDON for planen.' },
+  nb: { title: 'Trening i dag', body: 'I dag er det planlagt en treningsøkt. Åpne KYDON for planen.' },
+}
+
+/**
+ * Erinnerung an eine Trainingseinheit (Aktion `training`). Absichtlich arm:
+ * keine Einheit, keine Uhrzeit, kein Plan — der Server kennt sie nicht.
+ */
+export function trainingPayload(locale: string): PushPayload {
+  const t = TRAINING[lang(locale)]
+  return { title: t.title, body: t.body, url: '/plan/heute', tag: 'kydon-training' }
+}
+
+/** Fällige Trainingserinnerungen: erreicht und höchstens `maxAgeMs` alt (ältere verfallen ohne Nachricht). */
+export function dueTraining<T extends { user_id: string; due_at: string }>(rows: readonly T[], now: Date, maxAgeMs = 2 * 3_600_000): string[] {
+  const t = now.getTime()
+  return [...new Set(rows.filter((r) => { const d = Date.parse(r.due_at); return d <= t && t - d <= maxAgeMs }).map((r) => r.user_id))]
+}
+
 export function releasePayload(locale: string): PushPayload {
   const t = RELEASE[lang(locale)]
   return { title: t.title, body: t.body, url: '/', tag: 'kydon-release' }

@@ -3397,7 +3397,8 @@
       "past": "Inget kan flyttas bakåt i tiden.",
       "out_of_range": "Högst två veckor efter blockets slut.",
       "two_key": "Det finns redan ett nyckelpass den dagen — appen tar inte två samma dag.",
-      "unknown_occurrence": "Datumet hittades inte."
+      "unknown_occurrence": "Datumet hittades inte.",
+      "bad_time": "Den här tiden är ogiltig."
     },
     "link": "Kalender",
     "movedFrom": "flyttat från {{date}}",
@@ -3434,7 +3435,35 @@
       "retest": "{{n}} ommätning ska göras",
       "retestOverdue": "{{n}} ommätning försenad"
     },
-    "evNote": "Vid sidan av passen: tävling, testdagar, diagnostiktillfällen och ommätningar som ska göras."
+    "evNote": "Vid sidan av passen: tävling, testdagar, diagnostiktillfällen och ommätningar som ska göras.",
+    "time": {
+      "at": "kl. {{time}}",
+      "none": "heldag",
+      "clear": "Utan klockslag",
+      "occurrence": "Tid för detta pass",
+      "pickTarget": "{{intent}}: välj måldag eller ändra bara tiden."
+    },
+    "remind": {
+      "title": "Tid och påminnelse",
+      "blockTime": "Standardtid för alla pass",
+      "sessionTime": "Tid för detta pass",
+      "inheritAt": "Standard: kl. {{time}}",
+      "toggle": "Påminn mig på träningsdagar",
+      "lead": "Förvarning",
+      "lead0": "vid tiden",
+      "leadN": "{{n}} min före",
+      "dayAt": "Pass utan tid: påminn kl.",
+      "viaPush": "Push är på: påminnelsen kommer även när appen är stängd. Servern får bara veta tidpunkterna, inte passet eller innehållet.",
+      "viaLocal": "Push är av: påminnelser visas bara medan KYDON är öppen. Slå på push för att påminnas när appen är stängd.",
+      "denied": "Aviseringar är blockerade i webbläsaren. En påminnelse fungerar då bara via enhetens kalender (export med alarm).",
+      "unsupported": "Den här enheten kan inte visa aviseringar från webbläsaren. Använd exporten till kalendern med alarm.",
+      "askPermission": "Tillåt aviseringar",
+      "pushLink": "Ställ in push",
+      "icsNote": "”Till kalendern” tar med tid och påminnelse. Exporten är en ögonblicksbild: exportera igen efter ändringar i KYDON. Ändringar i enhetens kalender kommer inte tillbaka till KYDON.",
+      "notifyTitle": "Träning i dag",
+      "notifyBody": "I dag är ett träningspass planerat.",
+      "notifyBodyAt": "Träning kl. {{time}}."
+    }
   },
   "own": {
     "tag": "Eget pass",
@@ -3585,7 +3614,10 @@
     "unreadable": "Den här planen går inte att läsa. Den togs inte emot.",
     "sharesTitle": "Delning med din tränare",
     "sharesSub": "Vad tränaren får se av den här planen.",
-    "minor": "Du är under 18. Ta bara emot planen om dina föräldrar har samtyckt; din tränare klarar det med dem. Du kan inte dela din puls."
+    "minor": "Du är under 18. Ta bara emot planen om dina föräldrar har samtyckt; din tränare klarar det med dem. Du kan inte dela din puls.",
+    "shareDetails": "Flyttar och set: tränaren ser när du flyttar ett pass (dag, tid) och de set du loggar per pass",
+    "detailsNote": "På som standard tillsammans med ”Klart”. Stänger du av det stoppas framtida rapporter och det tränaren redan kunde se raderas.",
+    "detailsFailed": "Planen är accepterad, men ”Flyttar och set” gick inte att stänga av. Stäng av det vid planen när du är uppkopplad igen."
   },
   "assign": {
     "off": "Tilldela plan",
@@ -3616,7 +3648,13 @@
       "declined": "Avvisad",
       "withdrawn": "Återkallad"
     },
-    "consent": "Jag bekräftigar: idrottaren är myndig, eller så har jag vårdnadshavarnas samtycke (bekräftat i appen eller inhämtat skriftligt)."
+    "consent": "Jag bekräftigar: idrottaren är myndig, eller så har jag vårdnadshavarnas samtycke (bekräftat i appen eller inhämtat skriftligt).",
+    "sharesDetails": "Flyttar och set {{details}}.",
+    "plannedOn": "planerat {{date}}",
+    "setsOf": "{{name}}: {{sets}}",
+    "moves": "Flyttade pass",
+    "noMoves": "Inga flyttar.",
+    "moveLine": "{{from}} → {{to}}"
   },
   "lib": {
     "save": "Spara som mall",

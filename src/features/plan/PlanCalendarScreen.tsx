@@ -10,9 +10,12 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { planMode } from '@/domain/planMode'
 import { calendarEvents, type CalendarEvent } from '@/domain/calendarEvents'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
-import { addDays, blockEndDay, blockWeek, calendarDays, calendarWeek, missedOccurrences, mondayOf, moveOccurrence, moveWarnings, occurrences, overrideSession, weekdayOf, type CalendarDay, type Occurrence } from '@/domain/trainingBlock'
+import { addDays, blockEndDay, blockWeek, calendarDays, calendarWeek, missedOccurrences, mondayOf, moveOccurrence, moveWarnings, occurrences, overrideSession, resetOccurrence, weekdayOf, type CalendarDay, type Occurrence } from '@/domain/trainingBlock'
 import { sessionName } from '@/features/plan/planText'
 import { buildPlanIcs } from '@/lib/export/ics'
+import { deviceTimeZone, localInstant } from '@/lib/trainingReminders'
+import { syncAssignedMoves } from '@/lib/assignSync'
+import type { StoredTrainingBlock } from '@/lib/store/localStore'
 import { downloadFile } from '@/lib/export/csv'
 import { cn } from '@/lib/utils'
 
@@ -61,6 +64,7 @@ function Card({ o, picked, missed, onPick }: { o: Occurrence; picked: boolean; m
     >
       <span className="flex items-center gap-2 font-display text-[14px] font-bold">
         {o.done && <Check size={14} aria-label={t('cal.done')} />}
+        {o.time && <span className="readout text-accent-text" data-testid={`cal-time-${s.id}`}>{o.time}</span>}
         {sessionName(s, t)}
       </span>
       <span className="mt-1 flex flex-wrap gap-1.5 text-[11px] text-ink-secondary">
@@ -76,7 +80,12 @@ function Card({ o, picked, missed, onPick }: { o: Occurrence; picked: boolean; m
 
 export function PlanCalendarScreen() {
   const { t } = useTranslation()
-  const { trainingBlocks, saveTrainingBlock, testDays, data } = useAppData()
+  const { trainingBlocks, saveTrainingBlock: saveLocal, testDays, data } = useAppData()
+  // Zugewiesener Block: Verschiebungen dem Trainer melden, wenn der Athlet es freigegeben hat (Bereich 17).
+  const saveTrainingBlock = (b: StoredTrainingBlock) => {
+    saveLocal(b)
+    if (b.assignmentId) void syncAssignedMoves(b).catch(() => undefined)
+  }
   const block = trainingBlocks.find((b) => b.status === 'active') ?? null
   const review = useReviewState(block)
   const today = todayStr()
@@ -87,6 +96,8 @@ export function PlanCalendarScreen() {
   const [series, setSeries] = useState(false)
   const [reason, setReason] = useState('')
   const [error, setError] = useState<string | null>(null)
+  /** Uhrzeit für den gewählten Termin: `undefined` = unverändert, '' = ohne Uhrzeit. */
+  const [timeDraft, setTimeDraft] = useState<string | undefined>(undefined)
 
   if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
   if (!block) return <EmptyState title={t('cal.title')} body={t('cal.noBlock')} action={<Link to="/plan/waehlen" className="text-accent-text underline">{t('planHub.empty.cta')}</Link>} />
@@ -105,6 +116,7 @@ export function PlanCalendarScreen() {
     setSeries(false)
     setReason('')
     setError(null)
+    setTimeDraft(undefined)
   }
   const choose = (o: Occurrence) => {
     if (keyOf(o) === pickedKey) return reset()
@@ -116,15 +128,24 @@ export function PlanCalendarScreen() {
     setTarget(date)
     setError(null)
   }
+  const timeValue = timeDraft === undefined ? undefined : timeDraft === '' ? null : timeDraft
+  const timeChanged = picked != null && timeValue !== undefined && timeValue !== picked.time
   const confirm = () => {
-    if (!picked || target == null) return
+    if (!picked || (target == null && !timeChanged)) return
     const now = new Date().toISOString()
+    if (target == null) {
+      // Nur die Uhrzeit dieses Termins.
+      const r = moveOccurrence(block, picked.session.id, picked.planned, picked.date, today, now, timeValue)
+      if (!r.ok) return setError(t(`cal.err.${r.error}`))
+      saveTrainingBlock(r.block)
+      return reset()
+    }
     if (series) {
       const r = overrideSession(block, picked.session.id, { day: weekdayOf(target) }, reason, now)
       if (!r.ok) return setError(t(`cal.err.${r.error}`))
       saveTrainingBlock(r.block)
     } else {
-      const r = moveOccurrence(block, picked.session.id, picked.planned, target, today, now)
+      const r = moveOccurrence(block, picked.session.id, picked.planned, target, today, now, timeValue)
       if (!r.ok) return setError(t(`cal.err.${r.error}`))
       saveTrainingBlock(r.block)
     }
@@ -139,9 +160,7 @@ export function PlanCalendarScreen() {
   }
   const unmove = () => {
     if (!picked) return
-    const r = moveOccurrence(block, picked.session.id, picked.planned, picked.planned, today, new Date().toISOString())
-    if (!r.ok) return setError(t(`cal.err.${r.error}`))
-    saveTrainingBlock(r.block)
+    saveTrainingBlock(resetOccurrence(block, picked.session.id, picked.planned, new Date().toISOString()))
     reset()
   }
   const dropOn = (date: string, key: string) => {
@@ -152,8 +171,10 @@ export function PlanCalendarScreen() {
     pickTarget(date)
   }
   const exportIcs = () => {
-    const events = all.filter((o) => !o.done && o.date >= today).map((o) => ({ uid: `${block.id}-${o.session.id}-${o.planned}`, date: o.date, title: sessionName(o.session, t), description: [t(`plan.intent.${o.session.primaryIntent}`), o.session.plannedDurationMin != null ? t('cal.minutes', { n: o.session.plannedDurationMin }) : ''].filter(Boolean).join(' · ') }))
-    downloadFile('kydon-trainingsplan.ics', buildPlanIcs(events), 'text/calendar')
+    // Uhrzeit und Erinnerung (Schema 47): Termine mit Uhrzeit als Zeitpunkt, Alarm nach der Erinnerung des Blocks.
+    const alarm = block.reminder ? { minutesBefore: block.reminder.leadMin, dayAt: block.reminder.dayAt } : null
+    const events = all.filter((o) => !o.done && o.date >= today).map((o) => ({ uid: `${block.id}-${o.session.id}-${o.planned}`, date: o.date, title: sessionName(o.session, t), description: [t(`plan.intent.${o.session.primaryIntent}`), o.session.plannedDurationMin != null ? t('cal.minutes', { n: o.session.plannedDurationMin }) : ''].filter(Boolean).join(' · '), start: o.time ? localInstant(o.date, o.time) : null, durationMin: o.session.plannedDurationMin, alarm }))
+    downloadFile('kydon-trainingsplan.ics', buildPlanIcs(events, new Date(), deviceTimeZone()), 'text/calendar')
   }
 
   const monday = mondayOf(shown)
@@ -324,7 +345,7 @@ export function PlanCalendarScreen() {
             {picked && (
               <p className="text-[14px]">
                 {target == null
-                  ? t('cal.pickTarget', { intent: sessionName(picked.session, t) })
+                  ? t(block.rotation ? 'cal.pickTarget' : 'cal.time.pickTarget', { intent: sessionName(picked.session, t) })
                   : series
                     ? t('cal.moveSeriesTo', { intent: sessionName(picked.session, t), day: t(`plan.day.${weekdayOf(target)}`) })
                     : <><span className="font-semibold">{sessionName(picked.session, t)}</span> {dm(picked.date)} <MoveRight size={14} aria-hidden className="inline" /> {t(`plan.day.${weekdayOf(target)}`)} {dm(target)}</>}
@@ -341,6 +362,13 @@ export function PlanCalendarScreen() {
                 {warnings.map((w) => <li key={w} className="flex items-start gap-2"><AlertTriangle size={14} aria-hidden className="mt-0.5 shrink-0 text-warning" />{t(`cal.warn.${w}`)}</li>)}
               </ul>
             )}
+            {picked && !picked.done && !series && !block.rotation && (
+              <label className="flex flex-wrap items-center gap-2 text-[13px]">
+                <span className="label-tag">{t('cal.time.occurrence')}</span>
+                <input type="time" value={timeDraft ?? picked.time ?? ''} onChange={(e) => { setTimeDraft(e.target.value); setError(null) }} data-testid="cal-time-input" className="min-h-11 rounded-md border border-line bg-surface px-3 text-[16px]" />
+                {(timeDraft ?? picked.time ?? '') !== '' && <button type="button" onClick={() => setTimeDraft('')} data-testid="cal-time-clear" className="min-h-11 px-2 text-[12px] text-ink-secondary underline underline-offset-2">{t('cal.time.clear')}</button>}
+              </label>
+            )}
             {picked && target != null && series && (
               <label className="block text-[13px]">
                 <span className="label-tag">{t('block.reason')}</span>
@@ -348,9 +376,9 @@ export function PlanCalendarScreen() {
               </label>
             )}
             <div className="flex flex-wrap gap-2">
-              {picked && target != null && <button type="button" data-testid="cal-confirm" onClick={confirm} className="min-h-11 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink">{t('cal.confirm')}</button>}
+              {picked && (target != null || timeChanged) && <button type="button" data-testid="cal-confirm" onClick={confirm} className="min-h-11 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink">{t('cal.confirm')}</button>}
               {picked && !picked.done && <Link to={`/plan/heute?s=${encodeURIComponent(picked.session.id)}&d=${picked.planned}`} data-testid="cal-do-now" className="inline-flex min-h-11 items-center rounded-pill border border-accent px-4 text-[13px] font-semibold text-accent-text">{t('start.doNow')}</Link>}
-              {picked?.moved && !series && <button type="button" data-testid="cal-unmove" onClick={unmove} className="min-h-11 rounded-pill border border-line px-4 text-[13px]">{t('cal.unmove', { date: dm(picked.planned) })}</button>}
+              {picked && !series && (block.moves ?? []).some((m) => m.sessionId === picked.session.id && m.from === picked.planned) && <button type="button" data-testid="cal-unmove" onClick={unmove} className="min-h-11 rounded-pill border border-line px-4 text-[13px]">{t('cal.unmove', { date: dm(picked.planned) })}</button>}
               <button type="button" onClick={reset} data-testid="cal-cancel" className="min-h-11 px-3 text-[13px] text-ink-secondary underline underline-offset-2">{t('cal.cancel')}</button>
             </div>
             {error && <p role="alert" className="text-[13px] text-accent-text" data-testid="cal-error">{error}</p>}

@@ -3397,7 +3397,8 @@
       "past": "No se puede mover al pasado.",
       "out_of_range": "Como máximo dos semanas después del bloque.",
       "two_key": "Ese día ya hay una sesión clave; la app no acepta dos el mismo día.",
-      "unknown_occurrence": "Fecha no encontrada."
+      "unknown_occurrence": "Fecha no encontrada.",
+      "bad_time": "Esta hora no es válida."
     },
     "link": "Calendario",
     "movedFrom": "movida del {{date}}",
@@ -3434,7 +3435,35 @@
       "retest": "{{n}} repetición de medición pendiente",
       "retestOverdue": "{{n}} repetición de medición atrasada"
     },
-    "evNote": "Junto a las sesiones: competición, días de pruebas, citas de diagnóstico y repeticiones de medición pendientes."
+    "evNote": "Junto a las sesiones: competición, días de pruebas, citas de diagnóstico y repeticiones de medición pendientes.",
+    "time": {
+      "at": "{{time}}",
+      "none": "todo el día",
+      "clear": "Sin hora",
+      "occurrence": "Hora de esta sesión",
+      "pickTarget": "{{intent}}: elige el día de destino o cambia solo la hora."
+    },
+    "remind": {
+      "title": "Hora y recordatorio",
+      "blockTime": "Hora predeterminada para todas las sesiones",
+      "sessionTime": "Hora de esta sesión",
+      "inheritAt": "Predeterminada: {{time}}",
+      "toggle": "Recordarme los días de entrenamiento",
+      "lead": "Antelación",
+      "lead0": "a la hora",
+      "leadN": "{{n}} min antes",
+      "dayAt": "Sesiones sin hora: recordar a las",
+      "viaPush": "Push activado: el recordatorio llega también con la app cerrada. El servidor solo conoce las horas, no la sesión ni su contenido.",
+      "viaLocal": "Push desactivado: el recordatorio solo aparece mientras KYDON está abierto. Activa el push para recibirlo con la app cerrada.",
+      "denied": "Las notificaciones están bloqueadas en el navegador. El recordatorio solo funciona entonces con el calendario del dispositivo (exportar con alarma).",
+      "unsupported": "Este dispositivo no puede mostrar notificaciones desde el navegador. Usa la exportación al calendario con alarma.",
+      "askPermission": "Permitir notificaciones",
+      "pushLink": "Configurar push",
+      "icsNote": "«Añadir al calendario» incluye hora y recordatorio. La exportación es una instantánea: vuelve a exportar tras cambios en KYDON. Los cambios en el calendario del dispositivo no vuelven a KYDON.",
+      "notifyTitle": "Entrenamiento hoy",
+      "notifyBody": "Hoy tienes una sesión de entrenamiento.",
+      "notifyBodyAt": "Entrenamiento a las {{time}}."
+    }
   },
   "own": {
     "tag": "Sesión propia",
@@ -3585,7 +3614,10 @@
     "unreadable": "Este plan no se puede leer. No se ha aceptado.",
     "sharesTitle": "Compartir con tu entrenador",
     "sharesSub": "Lo que el entrenador puede ver de este plan.",
-    "minor": "Eres menor de 18 años. Acepta el plan solo si tus padres están de acuerdo; tu entrenador lo aclara con ellos. No puedes compartir tu pulso."
+    "minor": "Eres menor de 18 años. Acepta el plan solo si tus padres están de acuerdo; tu entrenador lo aclara con ellos. No puedes compartir tu pulso.",
+    "shareDetails": "Cambios y series: tu entrenador ve cuándo mueves una sesión (día, hora) y las series que registras",
+    "detailsNote": "Activado por defecto junto con «Hecho». Desactivarlo detiene los envíos futuros y borra lo que tu entrenador ya veía.",
+    "detailsFailed": "El plan se ha aceptado, pero «Cambios y series» no se pudo desactivar. Desactívalo en el plan en cuanto vuelvas a tener conexión."
   },
   "assign": {
     "off": "Asignar plan",
@@ -3616,7 +3648,13 @@
       "declined": "Rechazado",
       "withdrawn": "Retirado"
     },
-    "consent": "Confirmo: el atleta es mayor de edad, o dispongo del consentimiento de sus tutores legales (confirmado en la app o obtenido por escrito)."
+    "consent": "Confirmo: el atleta es mayor de edad, o dispongo del consentimiento de sus tutores legales (confirmado en la app o obtenido por escrito).",
+    "sharesDetails": "Cambios y series {{details}}.",
+    "plannedOn": "prevista el {{date}}",
+    "setsOf": "{{name}}: {{sets}}",
+    "moves": "Sesiones movidas",
+    "noMoves": "Sin cambios.",
+    "moveLine": "{{from}} → {{to}}"
   },
   "lib": {
     "save": "Guardar como plantilla",

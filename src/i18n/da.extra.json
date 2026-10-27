@@ -3397,7 +3397,8 @@
       "past": "Intet kan flyttes til fortiden.",
       "out_of_range": "Højst to uger efter blokkens afslutning.",
       "two_key": "Der er allerede et nøglepas den dag — appen accepterer ikke to samme dag.",
-      "unknown_occurrence": "Datoen blev ikke fundet."
+      "unknown_occurrence": "Datoen blev ikke fundet.",
+      "bad_time": "Dette klokkeslæt er ugyldigt."
     },
     "link": "Kalender",
     "movedFrom": "flyttet fra {{date}}",
@@ -3434,7 +3435,35 @@
       "retest": "{{n}} gentest forfalden snart",
       "retestOverdue": "{{n}} gentest overskredet"
     },
-    "evNote": "Ved siden af træningspassene: konkurrence, testdage, diagnostiske aftaler og gentests, der skal tages."
+    "evNote": "Ved siden af træningspassene: konkurrence, testdage, diagnostiske aftaler og gentests, der skal tages.",
+    "time": {
+      "at": "kl. {{time}}",
+      "none": "hele dagen",
+      "clear": "Uden klokkeslæt",
+      "occurrence": "Tidspunkt for denne træning",
+      "pickTarget": "{{intent}}: vælg måldagen eller skift kun klokkeslættet."
+    },
+    "remind": {
+      "title": "Klokkeslæt og påmindelse",
+      "blockTime": "Standardtidspunkt for alle træninger",
+      "sessionTime": "Tidspunkt for denne træning",
+      "inheritAt": "Standard: kl. {{time}}",
+      "toggle": "Mind mig om på træningsdage",
+      "lead": "Varsel",
+      "lead0": "på tidspunktet",
+      "leadN": "{{n}} min. før",
+      "dayAt": "Træninger uden klokkeslæt: påmind kl.",
+      "viaPush": "Push er slået til: påmindelsen kommer også, når appen er lukket. Serveren kender kun tidspunkterne, ikke træningen eller indholdet.",
+      "viaLocal": "Push er slået fra: påmindelser vises kun, mens KYDON er åben. Slå push til for at blive mindet, når appen er lukket.",
+      "denied": "Notifikationer er blokeret i browseren. En påmindelse virker så kun via enhedens kalender (eksport med alarm).",
+      "unsupported": "Denne enhed kan ikke vise notifikationer fra browseren. Brug eksporten til kalenderen med alarm.",
+      "askPermission": "Tillad notifikationer",
+      "pushLink": "Indstil push",
+      "icsNote": "“Til kalender” medtager klokkeslæt og påmindelse. Eksporten er et øjebliksbillede: eksportér igen efter ændringer i KYDON. Ændringer i enhedens kalender kommer ikke tilbage til KYDON.",
+      "notifyTitle": "Træning i dag",
+      "notifyBody": "I dag er der planlagt en træning.",
+      "notifyBodyAt": "Træning kl. {{time}}."
+    }
   },
   "own": {
     "tag": "Egen session",
@@ -3585,7 +3614,10 @@
     "unreadable": "Denne plan kan ikke læses. Den blev ikke taget imod.",
     "sharesTitle": "Deling med din træner",
     "sharesSub": "Hvad træneren må se af denne plan.",
-    "minor": "Du er under 18. Tag kun imod planen, hvis dine forældre har givet samtykke; din træner afklarer det med dem. Du kan ikke dele din puls."
+    "minor": "Du er under 18. Tag kun imod planen, hvis dine forældre har givet samtykke; din træner afklarer det med dem. Du kan ikke dele din puls.",
+    "shareDetails": "Flytninger og sæt: din træner ser, når du flytter en træning (dag, klokkeslæt), og de sæt, du registrerer",
+    "detailsNote": "Som standard slået til sammen med “Gennemført”. Slår du det fra, stopper fremtidige meldinger, og det, træneren allerede kunne se, slettes.",
+    "detailsFailed": "Planen er accepteret, men “Flytninger og sæt” kunne ikke slås fra. Slå det fra ved planen, når du er online igen."
   },
   "assign": {
     "off": "Tildel plan",
@@ -3616,7 +3648,13 @@
       "declined": "Afvist",
       "withdrawn": "Trukket tilbage"
     },
-    "consent": "Jeg bekræfter: atleten er myndig, eller jeg har samtykke fra de værger (bekræftet i appen eller indhentet skriftligt)."
+    "consent": "Jeg bekræfter: atleten er myndig, eller jeg har samtykke fra de værger (bekræftet i appen eller indhentet skriftligt).",
+    "sharesDetails": "Flytninger og sæt {{details}}.",
+    "plannedOn": "planlagt {{date}}",
+    "setsOf": "{{name}}: {{sets}}",
+    "moves": "Flyttede træninger",
+    "noMoves": "Ingen flytninger.",
+    "moveLine": "{{from}} → {{to}}"
   },
   "lib": {
     "save": "Gem som skabelon",

@@ -9,7 +9,8 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { planAssignEnabled } from '@/lib/planAssign'
 import { planMode } from '@/domain/planMode'
 import { exportPlan } from '@/domain/planFile'
-import { fetchCoachAssignments, fetchLinkedAthletes, fetchProgress, offerAssignment, withdrawAssignment, type Assignment, type LinkedAthlete, type ProgressRow } from '@/lib/supabase/planAssign'
+import { fetchCoachAssignments, fetchLinkedAthletes, fetchMoves, fetchProgress, offerAssignment, withdrawAssignment, type Assignment, type LinkedAthlete, type ProgressRow } from '@/lib/supabase/planAssign'
+import { setsByExercise, type ReportedMove, type ReportedSet } from '@/domain/assignmentReport'
 import { cn } from '@/lib/utils'
 
 /**
@@ -29,7 +30,7 @@ export function AssignScreen() {
   const [name, setName] = useState(block?.name ?? '')
   const [consent, setConsent] = useState(false)
   const [state, setState] = useState<'idle' | 'sent' | 'failed' | 'unavailable'>('idle')
-  const [progress, setProgress] = useState<{ id: string; rows: ProgressRow[] } | null>(null)
+  const [progress, setProgress] = useState<{ id: string; rows: ProgressRow[]; moves: ReportedMove[] } | null>(null)
 
   const reload = () => void fetchCoachAssignments().then((r) => r.ok && setAssignments(r.value))
   useEffect(() => {
@@ -40,6 +41,16 @@ export function AssignScreen() {
 
   if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off' || !planAssignEnabled()) return <EmptyState title={t('plan.title')} body={t('assign.off')} />
   const nameOf = (id: string) => athletes?.find((a) => a.athleteId === id)?.name || t('assign.athlete')
+  const dm = (d: string) => `${d.slice(8, 10)}.${d.slice(5, 7)}.`
+  const sessionLabel = (key: string) => t('assign.sessionN', { n: Number(key.split('-').pop()) + 1 })
+  const setText = (s: ReportedSet) => [s.reps != null ? (s.weightKg != null ? `${s.reps} × ${s.weightKg} kg` : `${s.reps}×`) : s.weightKg != null ? `${s.weightKg} kg` : '', s.durationS != null ? `${s.durationS} s` : '', s.distanceM != null ? `${s.distanceM} m` : ''].filter(Boolean).join(' ') || '–'
+  const openProgress = async (a: Assignment) => {
+    const r = await fetchProgress(a.id)
+    if (!r.ok) return
+    // Verschiebungen nur mit der Freigabe «Verschiebungen und Sätze»; ohne sie fragt die App nicht.
+    const m = a.shareDetails ? await fetchMoves(a.id) : null
+    setProgress({ id: a.id, rows: r.value, moves: m?.ok ? m.value : [] })
+  }
 
   const send = async () => {
     if (!block || !target) return
@@ -99,10 +110,11 @@ export function AssignScreen() {
                     {a.status === 'accepted' && (
                       <p className="mt-1 text-[12px] text-ink-secondary" data-testid={`assignment-shares-${a.id}`}>
                         {t('assign.shares', { done: t(a.shareDone ? 'assign.yes' : 'assign.no'), results: t(a.shareResults ? 'assign.yes' : 'assign.no'), hr: t(a.shareHr ? 'assign.yes' : 'assign.no') })}
+                        {' '}{t('assign.sharesDetails', { details: t(a.shareDone && a.shareDetails ? 'assign.yes' : 'assign.no') })}
                       </p>
                     )}
                     <div className="mt-2 flex flex-wrap gap-2">
-                      {a.status === 'accepted' && a.shareDone && <button type="button" data-testid={`assignment-progress-${a.id}`} onClick={() => void fetchProgress(a.id).then((r) => r.ok && setProgress({ id: a.id, rows: r.value }))} className="min-h-11 rounded-pill border border-line px-4 text-[13px]">{t('assign.progress')}</button>}
+                      {a.status === 'accepted' && a.shareDone && <button type="button" data-testid={`assignment-progress-${a.id}`} onClick={() => void openProgress(a)} className="min-h-11 rounded-pill border border-line px-4 text-[13px]">{t('assign.progress')}</button>}
                       {(a.status === 'offered' || a.status === 'accepted') && <button type="button" data-testid={`assignment-withdraw-${a.id}`} onClick={() => void withdrawAssignment(a.id).then(reload)} className="min-h-11 px-3 text-[13px] text-accent-text underline underline-offset-2">{t('assign.withdraw')}</button>}
                     </div>
                     {progress?.id === a.id && (
@@ -110,14 +122,36 @@ export function AssignScreen() {
                         {progress.rows.length === 0 && <li className="text-ink-secondary">{t('assign.noProgress')}</li>}
                         {progress.rows.map((r) => (
                           <li key={`${r.key}-${r.day}`} className="border-t border-line py-1.5">
-                            {r.day} · {t('assign.sessionN', { n: Number(r.key.split('-').pop()) + 1 })}
+                            {r.day} · {sessionLabel(r.key)}
+                            {r.plannedDay && <span data-testid={`progress-planned-${r.key}`}>{` · ${t('assign.plannedOn', { date: dm(r.plannedDay) })}`}</span>}
                             {r.durationMin != null && ` · ${t('cal.minutes', { n: r.durationMin })}`}
                             {r.rpe != null && ` · RPE ${r.rpe}`}
                             {r.avgHr != null && ` · Ø ${r.avgHr}`}
                             {r.maxHr != null && ` · max ${r.maxHr}`}
+                            {r.sets.length > 0 && (
+                              <ul className="mt-1 text-[12px] text-ink-secondary" data-testid={`progress-sets-${r.key}`}>
+                                {setsByExercise(r.sets).map((g, i) => (
+                                  <li key={i}>{t('assign.setsOf', { name: g.name, sets: g.sets.map(setText).join(' · ') })}</li>
+                                ))}
+                              </ul>
+                            )}
                           </li>
                         ))}
                       </ul>
+                    )}
+                    {progress?.id === a.id && a.shareDetails && (
+                      <div className="mt-2 text-[13px]" data-testid={`moves-${a.id}`}>
+                        <p className="label-tag">{t('assign.moves')}</p>
+                        {progress.moves.length === 0 && <p className="text-ink-secondary">{t('assign.noMoves')}</p>}
+                        <ul>
+                          {progress.moves.map((m) => (
+                            <li key={`${m.key}-${m.from}`} className="border-t border-line py-1.5">
+                              {sessionLabel(m.key)}: {m.from === m.to ? dm(m.from) : t('assign.moveLine', { from: dm(m.from), to: dm(m.to) })}
+                              {m.time && ` · ${t('cal.time.at', { time: m.time })}`}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     )}
                   </li>
                 ))}

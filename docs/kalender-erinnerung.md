@@ -1,0 +1,119 @@
+# Kalender, Uhrzeit und Erinnerung
+
+Stand: 27. Oktober 2026 (Schema 47). Gehört zu [trainingsbibliothek.md](trainingsbibliothek.md)
+(Bereich 19) und [push.md](push.md).
+
+## Uhrzeit
+
+Ein Termin ist ganztägig, solange niemand eine Uhrzeit setzt — die App
+erfindet keine. Gesetzt wird sie an drei Stellen, die nächste gewinnt:
+
+| Ort | Feld | Wo in der App |
+|---|---|---|
+| Termin | `moves[].time` (auch ohne Tageswechsel: `to` = `from`) | Plankalender: Termin antippen → «Uhrzeit dieses Termins» |
+| Einheit | `sessions[].time` (alle Termine der Einheit) | Blockansicht: «Uhrzeit dieser Einheit» |
+| Block | `defaultTime` | Blockansicht: «Uhrzeit und Erinnerung» → Standard-Uhrzeit |
+
+`time: null` an einem Termin heißt «an diesem Tag ganztägig», auch wenn der
+Block eine Standard-Uhrzeit hat. Eine Termin-Uhrzeit, die der geerbten
+entspricht, wird nicht eigens gespeichert. «Zurück auf …» setzt Tag und
+Uhrzeit des Termins auf den Plan zurück (`resetOccurrence`).
+
+Gezeigt wird die Uhrzeit im Plankalender (vor dem Namen), in der Blockansicht
+(neben dem Datum) und auf «Heute» (Startkarte und «Als Nächstes»). Am selben
+Tag stehen Termine nach Uhrzeit; ganztägige zuerst.
+
+Alle Uhrzeiten sind Ortszeit des Geräts («Wanduhr»). Die Fachlogik
+(`domain/trainingBlock.ts`, `domain/trainingReminder.ts`) rechnet nur mit
+«YYYY-MM-DD» und «HH:MM»; erst `lib/trainingReminders.ts` macht daraus einen
+Zeitpunkt.
+
+## Erinnerung am Trainingstag
+
+Am Block ein- und ausschaltbar (`reminder: { leadMin, dayAt }`):
+
+- Termin mit Uhrzeit: `leadMin` Minuten vorher (0, 15, 30, 60, 120; das kann
+  am Vorabend sein).
+- Termin ohne Uhrzeit: am Trainingstag um `dayAt` (Vorgabe 08:00).
+- Nur offene Termine ab jetzt; Erledigtes und Vergangenes erinnert nicht.
+
+Wie sie ankommt, sagt die App am Schalter offen:
+
+| Lage | Weg | Grenze |
+|---|---|---|
+| Push auf dem Gerät an | Die App meldet die nächsten Zeitpunkte (höchstens 20, 14 Tage voraus) an `push_training`. Die Edge Function `push` (Aktion `training`, alle 10 Minuten) schickt «Training heute — öffne KYDON», Thema «Termine». | Bis zu 10 Minuten später als eingestellt. Ein Zeitpunkt, der älter als 2 Stunden ist, verfällt ohne Nachricht. Liegen mehr als 14 Tage ohne Öffnen der App dazwischen, fehlen die späteren Zeitpunkte. |
+| Push aus, Benachrichtigungen erlaubt | Die App stellt Zeitgeber für die nächsten 24 Stunden und zeigt die Nachricht über den Service Worker. | **Nur solange KYDON (der Tab bzw. die installierte App) offen ist.** |
+| Benachrichtigungen gesperrt oder vom Gerät nicht unterstützt | Keine Nachricht aus der App. | Bleibt der Alarm im Gerätekalender (Export unten). |
+
+**Was ohne Server nicht geht:** Eine Web-App kann sich nicht selbst zu einer
+Uhrzeit wecken. Ein Service Worker läuft nur auf ein Ereignis hin (Push,
+Abruf); einen Wecker gibt es im Web nicht (die frühere «Notification
+Triggers»-Erprobung in Chrome wurde eingestellt, Periodic Background Sync ist
+nicht zeitgenau und nur in Chromium). Deshalb: zuverlässig bei geschlossener
+App nur mit Push über den Server — oder mit dem Alarm im Gerätekalender.
+Auf dem iPhone geht Push nur aus der installierten App (ab iOS 16.4).
+
+**Was der Server erfährt:** nur die Zeitpunkte der nächsten Erinnerungen —
+keine Einheit, kein Plan, kein Name. Die Nachricht ist arm und gleich für alle.
+Push aus löscht die Zeilen (`disablePush`), Erinnerung aus ebenso.
+
+## Gerätekalender
+
+«In den Gerätekalender» (Plankalender) schreibt die offenen Termine als `.ics`:
+
+- Ohne Uhrzeit: ganztägig (`DTSTART;VALUE=DATE`), wie bisher.
+- Mit Uhrzeit: als Zeitpunkt in UTC (`DTSTART:…Z`), umgerechnet aus der
+  Ortszeit des Geräts; Dauer aus den geplanten Minuten, sonst 60. Der Kalender
+  zeigt den Termin in seiner Ortszeit. `X-WR-TIMEZONE` nennt die Zeitzone des
+  Geräts. Bewusst kein `TZID` mit eigener `VTIMEZONE`: die Zeitzonenregeln
+  müsste die App selbst erzeugen (keine Bibliothek); ein UTC-Zeitpunkt ist
+  ohne sie eindeutig.
+- Mit Erinnerung am Block: `VALARM` — `leadMin` vor dem Beginn bzw. um
+  `dayAt` am Tag des ganztägigen Termins.
+- Die UID hängt am geplanten Termin: ein erneuter Import ersetzt einen
+  verschobenen Termin, statt ihn zu verdoppeln (wenn der Kalender UIDs achtet).
+
+**Abgleich in zwei Richtungen ist nicht möglich.** Eine PWA hat keinen Zugriff
+auf den Kalender des Geräts (es gibt keine Kalender-API im Web). Der Export ist
+eine Momentaufnahme: nach Änderungen in KYDON erneut exportieren; was im
+Gerätekalender verschoben wird, kommt nicht zurück. Ein Zugriff auf Google-
+oder Microsoft-Kalender ginge nur über deren Konten-API (OAuth, Server,
+Einwilligung) — nicht gebaut, eigene Entscheidung.
+
+## Folgeschritt: abonnierbarer Kalender (webcal), nicht gebaut
+
+Ein abonnierter Kalender (`webcal://…`) wird vom Gerätekalender selbst
+regelmäßig neu geladen — Änderungen in KYDON kämen ohne erneuten Export an
+(eine Richtung). Dafür bräuchte es:
+
+1. **Termine auf dem Server.** Heute liegen Plan und Termine dort nur im
+   abgeglichenen Dokument des Athleten (`athlete_documents`, ohne Abgleich gar
+   nicht). Die Edge Function müsste daraus die Termine rechnen (Kopie von
+   `occurrences` in `_shared`, eine zweite Rechnung derselben Sache — §19.9)
+   oder die App legt eine eigene Tabelle `calendar_feed_events` an (Datum,
+   Uhrzeit, Titel; RLS: eigene Zeilen).
+2. **Geheimer Token je Konto** (Tabelle `calendar_feed_tokens`, nur der
+   SHA-256 gespeichert, RLS eigene Zeilen, erneuerbar und widerrufbar). Die
+   Adresse ist dann selbst das Geheimnis: wer sie kennt, sieht die Termine.
+   Kalenderdienste (Google, Apple) laden sie von ihren Servern.
+3. **Edge Function `calendar-feed`** ohne JWT (Kalender senden keinen),
+   prüft den Token, liefert `text/calendar`, begrenzt Abrufe.
+4. **Datenschutz:** Titel der Einheiten gehen an den Kalenderdienst des
+   Nutzers (Google/Apple/Microsoft). Text der Datenschutzerklärung nötig.
+
+Umfang: zwei Tabellen, eine Edge Function, Token-Verwaltung in der App,
+Rechtstext. Bewusst nicht halb gebaut; Entscheidung des Auftraggebers.
+
+## Prüffall
+
+`tests/kalenderErinnerung.spec.ts`: Vererbung und Reihenfolge der Uhrzeit,
+Verschieben mit Uhrzeit, Erinnerungszeitpunkte (auch über Mitternacht),
+Kalenderdatei (UTC, Dauer, VALARM, Zeilenlänge), Migration 46 → 47, Push-Text
+und Fälligkeit, Bildschirme (Block, Kalender, Heute, Export).
+
+## Einspielen
+
+1. Migration `supabase/migrations/20261027110000_push_training.sql`.
+2. Edge Function `push` neu ausliefern (`supabase functions deploy push`).
+3. Datenschutzerklärung, Abschnitt Push: «Zeitpunkte der Trainingserinnerung»
+   ergänzen — Rechtstext, nur nach Freigabe.

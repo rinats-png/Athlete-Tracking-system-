@@ -3397,7 +3397,8 @@
       "past": "Ingenting kan flyttes til fortiden.",
       "out_of_range": "Høyst to uker etter blokkslutt.",
       "two_key": "Det er allerede en nøkkeløkt den dagen — appen godtar ikke to samme dag.",
-      "unknown_occurrence": "Fant ikke datoen."
+      "unknown_occurrence": "Fant ikke datoen.",
+      "bad_time": "Dette klokkeslettet er ugyldig."
     },
     "link": "Kalender",
     "movedFrom": "flyttet fra {{date}}",
@@ -3434,7 +3435,35 @@
       "retest": "{{n}} ny måling skal tas",
       "retestOverdue": "{{n}} ny måling er forsinket"
     },
-    "evNote": "Ved siden av øktene: konkurranse, testdager, diagnostikktimer og nye målinger som skal tas."
+    "evNote": "Ved siden av øktene: konkurranse, testdager, diagnostikktimer og nye målinger som skal tas.",
+    "time": {
+      "at": "kl. {{time}}",
+      "none": "hele dagen",
+      "clear": "Uten klokkeslett",
+      "occurrence": "Tidspunkt for denne økta",
+      "pickTarget": "{{intent}}: velg måldag eller endre bare klokkeslettet."
+    },
+    "remind": {
+      "title": "Klokkeslett og påminnelse",
+      "blockTime": "Standardtidspunkt for alle økter",
+      "sessionTime": "Tidspunkt for denne økta",
+      "inheritAt": "Standard: kl. {{time}}",
+      "toggle": "Minn meg på treningsdager",
+      "lead": "Varsel",
+      "lead0": "på tidspunktet",
+      "leadN": "{{n}} min før",
+      "dayAt": "Økter uten klokkeslett: minn på kl.",
+      "viaPush": "Push er på: påminnelsen kommer også når appen er lukket. Serveren får bare vite tidspunktene, ikke økta eller innholdet.",
+      "viaLocal": "Push er av: påminnelser vises bare mens KYDON er åpen. Slå på push for å bli minnet på når appen er lukket.",
+      "denied": "Varsler er blokkert i nettleseren. En påminnelse fungerer da bare via enhetens kalender (eksport med alarm).",
+      "unsupported": "Denne enheten kan ikke vise varsler fra nettleseren. Bruk eksporten til kalenderen med alarm.",
+      "askPermission": "Tillat varsler",
+      "pushLink": "Still inn push",
+      "icsNote": "«Til kalenderen» tar med klokkeslett og påminnelse. Eksporten er et øyeblikksbilde: eksporter på nytt etter endringer i KYDON. Endringer i enhetens kalender kommer ikke tilbake til KYDON.",
+      "notifyTitle": "Trening i dag",
+      "notifyBody": "I dag er det planlagt en treningsøkt.",
+      "notifyBodyAt": "Trening kl. {{time}}."
+    }
   },
   "own": {
     "tag": "Egen økt",
@@ -3585,7 +3614,10 @@
     "unreadable": "Denne planen kan ikke leses. Den ble ikke tatt imot.",
     "sharesTitle": "Deling med treneren din",
     "sharesSub": "Hva treneren får se av denne planen.",
-    "minor": "Du er under 18. Ta bare imot planen hvis foreldrene dine har samtykket; treneren din avklarer det med dem. Du kan ikke dele pulsen din."
+    "minor": "Du er under 18. Ta bare imot planen hvis foreldrene dine har samtykket; treneren din avklarer det med dem. Du kan ikke dele pulsen din.",
+    "shareDetails": "Flyttinger og sett: treneren ser når du flytter en økt (dag, klokkeslett) og settene du registrerer per økt",
+    "detailsNote": "På som standard sammen med «Fullført». Slår du det av, stopper fremtidige meldinger, og det treneren allerede kunne se, slettes.",
+    "detailsFailed": "Planen er godtatt, men «Flyttinger og sett» kunne ikke slås av. Slå det av ved planen når du er tilkoblet igjen."
   },
   "assign": {
     "off": "Tildel plan",
@@ -3616,7 +3648,13 @@
       "declined": "Avslått",
       "withdrawn": "Trukket tilbake"
     },
-    "consent": "Jeg bekrefter: utøveren er myndig, eller jeg har samtykke fra de foresatte (bekreftet i appen eller innhentet skriftlig)."
+    "consent": "Jeg bekrefter: utøveren er myndig, eller jeg har samtykke fra de foresatte (bekreftet i appen eller innhentet skriftlig).",
+    "sharesDetails": "Flyttinger og sett {{details}}.",
+    "plannedOn": "planlagt {{date}}",
+    "setsOf": "{{name}}: {{sets}}",
+    "moves": "Flyttede økter",
+    "noMoves": "Ingen flyttinger.",
+    "moveLine": "{{from}} → {{to}}"
   },
   "lib": {
     "save": "Lagre som mal",
