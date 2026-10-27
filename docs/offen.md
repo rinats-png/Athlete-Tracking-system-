@@ -35,10 +35,16 @@ Stand: 27. Oktober 2026
 | RepDB | Lizenz neu lesen, Repo ist jetzt privat |
 | Vollständiger Testlauf (rund 1800 Tests) | nach den Änderungen vom 27.10. nur die betroffenen Bereiche gelaufen |
 
+## Aus `docs/trainingsbibliothek.md` («Offene Bereiche»), von mir baubar
+
+- Ohne Entscheidung: 7 (Entlastung/Taper gegen Grenzen prüfen), 8 (Prüffall um neue Grenz-Schlüssel), 14 (Zuweisung von Bibliotheksplänen testen), 18 (Blockansicht mit verschobenen Terminen), 20 (Wettkämpfe und Nachmessungen im Kalender).
+- Mit deiner Entscheidung: 4 (Inhalte in 8 Sprachen), 9 (adaptive Anpassung für eigene Pläne), 10 (Planempfehlung nach dem Tor), 11 (Zeit-/Streckensätze ins Log), 12 (Gerätefilter), 17 (Verschiebungen beim Trainer), 19 (Uhrzeit und Erinnerung).
+- Nur bei Rechteklärung: 13 (Medien).
+
 ## Nicht in meiner Hand
 
 | Was | Wer |
 |---|---|
 | Fachliche Prüfung der 2-für-2-Regel und der 37 Methodenregeln | Fachexperte |
 | USDA-/BLS-Daten | Netzfreigabe für `fdc.nal.usda.gov` und Lizenzfrage BLS |
-| Weitere offene Bereiche | Liste in `docs/trainingsbibliothek.md` («Offene Bereiche», 20 Punkte) |
+| Offene Bereiche 1, 3, 5, 6, 15, 16 (Fachprüfung, Messfehler, Redaktion, Seed-Inhalt) | Fachexperte bzw. Autor des Seeds; Einordnung siehe Antwort vom 27.10. |
