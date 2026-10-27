@@ -157,7 +157,9 @@ export function changeReport(results: StoredResult[], result: StoredResult): Cha
   // Bildschirm): verglichen wird nur mit Messungen auf demselben Gerät
   // (`context.equipment`), und auch der Messfehler stammt nur von dort. Ein
   // anderes Gerät ist eine andere Messung, kein Fortschritt und kein Rückschritt.
-  if (test?.deviceBound === 'critical') {
+  // Ohne Geräteangabe an der Messung (ältere Ergebnisse, Tests ohne
+  // Pflichtangabe) bleibt es beim Vergleich über alle Messungen wie bisher.
+  if (test?.deviceBound === 'critical' && (result.context?.equipment ?? '').trim() !== '') {
     results = results.filter((r) => r.testSlug !== result.testSlug || r.id === result.id || sameDevice(r.context?.equipment, result.context?.equipment))
   }
   const series = results
