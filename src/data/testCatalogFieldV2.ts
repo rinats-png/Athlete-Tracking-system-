@@ -215,7 +215,7 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
       de: 'Pendellauf über 40 m nach Tonsignal: 30 s laufen, 15 s gehen. Start bei 8 km/h, jede Stufe 0,5 km/h schneller. Ergebnis ist die Geschwindigkeit der letzten vollständig gelaufenen Stufe.',
       en: 'Shuttle run over 40 m to an audio signal: 30 s running, 15 s walking. Start at 8 km/h, each stage 0.5 km/h faster. The result is the speed of the last completed stage.',
     },
-    equipmentIds: [['cones'], ['tape_measure'], ['audio_protocol']],
+    equipmentIds: [['cones'], ['measured_course'], ['audio_protocol']],
     equipment: { de: '40 m markierte Strecke, Audio-Protokoll', en: '40 m marked course, audio protocol' },
   },
   {
@@ -543,7 +543,7 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
       de: 'Stütz am Barren mit gestreckten Armen. Absenken, bis die Oberarme waagerecht sind, dann vollständig hochdrücken. Ohne Pause bis zum Abbruch.',
       en: 'Support on parallel bars with straight arms. Lower until the upper arms are horizontal, then press up fully. Without pausing until failure.',
     },
-    equipmentIds: [['counter']],
+    equipmentIds: [['dip_station']],
     equipment: { de: 'Barren oder Dip-Station', en: 'Parallel bars or dip station' },
   },
   {

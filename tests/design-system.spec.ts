@@ -20,7 +20,9 @@ test.describe('Farbwelt bleibt', () => {
     // Mondlicht: Tinte, Jade, Moos, Nebelweiss — Mondstein: Nebel, tiefes Jade, kühle Tinte.
     // Angehoben am 16.09.2026: die frühere Silberfamilie war chromaarm und
     // las sich auf beiden Gründen als Grau. Hue gleich, Chroma höher.
-    for (const hex of ['#0B1014', '#7FE5B5', '#5E9B57', '#F2F7F8', '#EAF1F0', '#1E7D63', '#101A18']) {
+    // Ruhiges Design (27.10.2026, docs/design-ruhig.md «Helligkeit»): die
+    // Gründe sind jetzt dunkel A (#0E1513, Fläche #1C2622) und hell D (#F2F5F3).
+    for (const hex of ['#0E1513', '#1C2622', '#F2F5F3', '#7FE5B5', '#5E9B57', '#F2F7F8', '#1E7D63', '#101A18']) {
       expect(css, `${hex} fehlt`).toContain(hex)
     }
   })

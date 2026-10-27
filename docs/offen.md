@@ -19,6 +19,8 @@ Stand: 27. Oktober 2026
 - Sprung per Kamera nur als Analyse einer Zeitlupenaufnahme: Live-Kamera mit 30 Bildern ist unbelegt, Flugzeit aus Zeitlupe ist gegen Kraftplatten geprüft.
 - Analysewerkzeug `bewegungsanalyse/` (vorher `laufanalyse/`) lebt außerhalb der App (Python, lokal): Modell- und Datenlizenzen sind für Produkt unklar.
 - Fußaufsatzwinkel: Rang «gemessen (markerlos, Fehler ±x°)», x aus der künstlichen Prüfung bei Bildrate und Rauschen des Videos, Klasse nur mit Unsicherheitsband (Auftraggeber, 27.10.; gebaut).
+- Ruhiges Design umgesetzt: Navigation vom alten Design, Titelfotos klein in der Zeile, Vollbild auch für Intervallblöcke; «Training starten» bei Lauf-/Intervalleinheiten öffnet direkt die Uhr (Auftraggeber, 27.10.).
+- Gesamtprüflauf 27.10.: 1906 grün; danach Palettenprüfung auf A/D umgestellt, Ausrüstungskennungen von 11 älteren Tests an ihren Text angeglichen (neue Kennung «Barren oder Dip-Station»), push.spec unter Last wackelig, einzeln 3× grün.
 - Hantelweg über Detektor statt Marker; ohne frei lizenziertes Modell klassisch (Kreis/Ellipse + Kalman) plus Rezept zum Feinjustieren (Auftraggeber, 27.10.; gebaut, `bewegungsanalyse/README.md`).
 
 ## Wartet auf dich
@@ -30,7 +32,6 @@ Stand: 27. Oktober 2026
 | Roboflow-Datensätze (CC BY 4.0 laut Suchergebnis) freigeben/prüfen | aus dieser Umgebung nicht erreichbar, Lizenz nicht am Original gelesen |
 | Pflichttests: Profile mit weniger als 6 Kerntests ergänzen oder so lassen? | Coach nutzt die Kerntests (2–6 je Profil), erfindet keine |
 | Höchstalter je Test: in der Oberfläche einstellbar machen? | heute 120 Tage, je Test nur im Code (`coachSettings.ts`) |
-| Ruhiges Design: Navigation (4 Bereiche + Start, «Mehr» hinter Avatar) ok? Titelfotos weg? | Entwurf und Regeln in `docs/design-ruhig.md` |
 | Pages/Actions bei privatem Repo prüfen | GitHub Pages braucht dafür einen bezahlten Plan; Actions-Minuten zählen |
 | Migrationen `20261027100000_plan_assignment_details.sql` und `20261027110000_push_training.sql` einspielen, Funktion `push` ausliefern; Datenschutztext (Zeitpunkte der Trainingserinnerung, Verschiebungen und Sätze an den Trainer) | Bereiche 17 und 19; App-Teil liegt mit Schema 47 bereit |
 
@@ -38,15 +39,12 @@ Stand: 27. Oktober 2026
 
 | Was | Stand |
 |---|---|
-| Vollbild-Workout, Rest: Intervallblöcke der Regel im Player als Vollbild; Runden aus Uhr/Lauf in die Player-Einheit | A + C, Querformat, Sperre, Ergebnis (Schema 46) gebaut am 27.10. |
 | Bewegungsanalyse: Lauf, Hantel, Sprung in `bewegungsanalyse/` | Kern, Messketten, künstliche Prüfung und pytest gebaut (27.10.); offen: Abgleich an echtem Video (Schritt 4, zweite Hälfte), Halbautomatik der Fersen-/Zehenprüfung am Einzelbild |
 | Sprung per Kamera in KYDON | nur als Analyse einer Zeitlupenaufnahme, nach Prüfung gegen Kraftplatte/Sprungmatte |
 | Lizenz des Posenmodells klären (Halpe, Body7) | vor jeder Nutzung in KYDON; MediaPipe (Apache 2.0) läuft dort bereits |
 | RepDB | Lizenz neu lesen, Repo ist jetzt privat |
 | Eigene Grenzen (Bereich 9) ins Schema übernehmen | liegen bis dahin auf dem Gerät (`kydon.ownBounds.v1`); wartet auf freie Schemaversion (47 belegt) |
 | Reaktionszeit: Messfehler je Gerät auch in Verlauf, Analyse, Jahresrückblick; Volltext Deary-Liewald gegenlesen; Bild im Stil | `docs/reaktionszeit.md`, Abschnitt «Offen» |
-| Prüffall `equipment.spec.ts` «was als Kennung steht, steht auch im Text»: 11 ältere Tests ohne Stichwort im Text | vorbestehend, nicht Teil der Änderung vom 27.10. |
-| Vollständiger Testlauf (rund 1800 Tests) | nach den Änderungen vom 27.10. nur die betroffenen Bereiche gelaufen |
 
 ## Aus `docs/trainingsbibliothek.md` («Offene Bereiche»)
 

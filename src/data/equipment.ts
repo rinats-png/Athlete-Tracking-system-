@@ -74,6 +74,7 @@ export type EquipmentId =
   | 'force_sensor'
   | 'trap_bar'
   | 'screen_device'
+  | 'dip_station'
 
 export interface EquipmentItem {
   id: EquipmentId
@@ -90,7 +91,7 @@ export const EQUIPMENT: EquipmentItem[] = [
   {
     id: 'stopwatch',
     name: { de: 'Stoppuhr', en: 'Stopwatch' },
-    keywords: ['stoppuhr', 'zeitmesser', 'uhr'],
+    keywords: ['stoppuhr', 'zeitmesser', 'uhr', 'zeitmessung', 'timing'],
   },
   {
     id: 'measured_course',
@@ -105,6 +106,7 @@ export const EQUIPMENT: EquipmentItem[] = [
       'strecke',
       'route',
       'lane',
+      'gps',
     ],
   },
   {
@@ -149,7 +151,7 @@ export const EQUIPMENT: EquipmentItem[] = [
   {
     id: 'pull_up_bar',
     name: { de: 'Klimmzugstange', en: 'Pull-up bar' },
-    keywords: ['klimmzugstange', 'pull-up bar'],
+    keywords: ['klimmzugstange', 'pull-up bar', 'ringe', 'rings'],
   },
   {
     id: 'added_load',
@@ -166,6 +168,12 @@ export const EQUIPMENT: EquipmentItem[] = [
       'dip belt',
       'pack',
       'weights',
+      'zusatzlast',
+      'added load',
+      'sandsack',
+      'sandbag',
+      'rettungspuppe',
+      'rescue dummy',
     ],
   },
   {
@@ -258,12 +266,12 @@ export const EQUIPMENT: EquipmentItem[] = [
     name: { de: 'Audio-Protokoll', en: 'Audio protocol' },
     keywords: ['audio'],
   },
-  { id: 'wall_ball', name: { de: 'Wall Ball', en: 'Wall ball' }, keywords: ['wall ball'] },
+  { id: 'wall_ball', name: { de: 'Wall Ball', en: 'Wall ball' }, keywords: ['wall ball', 'medizinball', 'medicine ball'] },
   { id: 'counter', name: { de: 'Zähler', en: 'Counter' }, keywords: ['zähler', 'counter'] },
   {
     id: 'open_space',
     name: { de: 'Ebene Fläche', en: 'Level ground' },
-    keywords: ['ebener boden', 'freie fläche', 'level ground'],
+    keywords: ['ebener boden', 'freie fläche', 'level ground', 'ebene fläche', 'level surface'],
   },
   {
     id: 'gi',
@@ -278,7 +286,7 @@ export const EQUIPMENT: EquipmentItem[] = [
   {
     id: 'bench',
     name: { de: "Bank oder Liege", en: "Bench or treatment table" },
-    keywords: ["bank", "liege", "bench", "table"],
+    keywords: ["bank", "liege", "bench", "table", "box"],
   },
   {
     id: 'timing_gates',
@@ -336,6 +344,7 @@ export const EQUIPMENT: EquipmentItem[] = [
     name: { de: 'Telefon, Tablet oder Computer', en: 'Phone, tablet or computer' },
     keywords: ['telefon', 'tablet', 'computer', 'phone'],
   },
+  { id: 'dip_station', name: { de: 'Barren oder Dip-Station', en: 'Parallel bars or dip station' }, keywords: ['barren', 'dip-station', 'parallel bars', 'dip station'] },
 ]
 
 export const EQUIPMENT_BY_ID = new Map(EQUIPMENT.map((item) => [item.id, item]))
