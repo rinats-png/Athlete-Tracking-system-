@@ -14,6 +14,8 @@ Stand: 27. Oktober 2026
 - Keine Dienst- oder Behördenstandards (Polizei, Militär): nicht wissenschaftlich hergeleitet (Auftraggeber, 27.10.).
 - Startpaket-Grenze 1500 KB: Puffer für den Ausbau (Auftraggeber, 27.10.).
 - Reaktionszeit nicht im Check-in: Millisekundenwerte hängen am Gerät, Check-in bleibt Selbsteinschätzung (Doktrin §4/§82).
+- Reaktionszeit als eigener Test (Einfach- und Wahlreaktion am Bildschirm), mit Geräteangabe, ohne Normen, Vergleich nur am selben Gerät (Auftraggeber, 27.10.; gebaut, `docs/reaktionszeit.md`).
+- Bereiche 9 (Anpassung eigener/berechneter Pläne) und 10 (KYDON-Coach) freigegeben und gebaut ohne Schemaänderung (Auftraggeber, 27.10.; `docs/trainingsbibliothek.md`).
 - Sprung per Kamera nur als Analyse einer Zeitlupenaufnahme: Live-Kamera mit 30 Bildern ist unbelegt, Flugzeit aus Zeitlupe ist gegen Kraftplatten geprüft.
 - Analysewerkzeug `laufanalyse/` lebt außerhalb der App (Python, lokal): Modell- und Datenlizenzen sind für Produkt unklar.
 
@@ -24,7 +26,8 @@ Stand: 27. Oktober 2026
 | Laufvideo (Seitenansicht, Hüfthöhe, ab 5 s, wenn möglich 120/240 fps) | Schritt 2 der Laufanalyse; ohne Clip keine echte Messung |
 | Hantel: Detektor trainieren oder Marker an der Scheibe? | bestimmt, wie die Hantelgeschwindigkeit gemessen wird |
 | Fußaufsatzwinkel mit Rang «Orientierung» statt «gemessen»? | Studienlage zeigt schwache Übereinstimmung (Boise State, 2026) |
-| Reaktionszeit als eigener Test (mit Geräteangabe, ohne Bewertung)? | im Check-in abgelehnt, Entscheidung offen |
+| Pflichttests: Profile mit weniger als 6 Kerntests ergänzen oder so lassen? | Coach nutzt die Kerntests (2–6 je Profil), erfindet keine |
+| Höchstalter je Test: in der Oberfläche einstellbar machen? | heute 120 Tage, je Test nur im Code (`coachSettings.ts`) |
 | Ruhiges Design: Navigation (4 Bereiche + Start, «Mehr» hinter Avatar) ok? Titelfotos weg? | Entwurf und Regeln in `docs/design-ruhig.md` |
 | Pages/Actions bei privatem Repo prüfen | GitHub Pages braucht dafür einen bezahlten Plan; Actions-Minuten zählen |
 
@@ -37,12 +40,15 @@ Stand: 27. Oktober 2026
 | Sprung per Kamera in KYDON | nur als Analyse einer Zeitlupenaufnahme, nach Prüfung gegen Kraftplatte/Sprungmatte |
 | Lizenz des Posenmodells klären (Halpe, Body7) | vor jeder Nutzung in KYDON; MediaPipe (Apache 2.0) läuft dort bereits |
 | RepDB | Lizenz neu lesen, Repo ist jetzt privat |
+| Eigene Grenzen (Bereich 9) ins Schema übernehmen | liegen bis dahin auf dem Gerät (`kydon.ownBounds.v1`); wartet auf freie Schemaversion (47 belegt) |
+| Reaktionszeit: Messfehler je Gerät auch in Verlauf, Analyse, Jahresrückblick; Volltext Deary-Liewald gegenlesen; Bild im Stil | `docs/reaktionszeit.md`, Abschnitt «Offen» |
+| Prüffall `equipment.spec.ts` «was als Kennung steht, steht auch im Text»: 11 ältere Tests ohne Stichwort im Text | vorbestehend, nicht Teil der Änderung vom 27.10. |
 | Vollständiger Testlauf (rund 1800 Tests) | nach den Änderungen vom 27.10. nur die betroffenen Bereiche gelaufen |
 
 ## Aus `docs/trainingsbibliothek.md` («Offene Bereiche»)
 
-- Erledigt am 27.10.: 7, 8, 11, 12, 14, 18, 20.
-- Mit deiner Entscheidung baubar: 4 (Inhalte in 8 Sprachen), 9 (adaptive Anpassung für eigene Pläne), 10 (Planempfehlung nach dem Tor), 17 (Verschiebungen beim Trainer), 19 (Uhrzeit und Erinnerung).
+- Erledigt am 27.10.: 7, 8, 9, 10, 11, 12, 14, 18, 20.
+- Mit deiner Entscheidung baubar: 4 (Inhalte in 8 Sprachen), 17 (Verschiebungen beim Trainer), 19 (Uhrzeit und Erinnerung).
 - Nur bei Rechteklärung: 13 (Medien).
 - Befund an den Seed-Autor (Bereich 7): Entlastungswochen von HYROX Performance 12 W und Powerlifting Peak 8 W liegen außerhalb des Bandes ihrer Regel.
 

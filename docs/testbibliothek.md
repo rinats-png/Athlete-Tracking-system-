@@ -32,7 +32,9 @@ Quelle: «Standardisierte Testbibliothek für die App», Protokollversion 1.0, 1
 - **Doppelte Einträge** sind ein Test für mehrere Disziplinen (z. B. VO₂max, Judogi-Klimmzug).
 - **Geräte- und Labortests** bleiben Tests (`setting: 'lab'`, `deviceBound`), sind aber nie
   Voraussetzung für ein Profil. Screening-, Monitoring- und Sensorwerte (Balance, Beweglichkeit,
-  Reaktionszeit, Atemdruck) sind Beobachtungswerte: erfasst, nicht bewertet.
+  Reaktionszeit, Atemdruck) sind Beobachtungswerte: erfasst, nicht bewertet. Reaktionszeit
+  am Bildschirm gibt es zusätzlich als eigenen Test, gerätegebunden und ohne Achse
+  ([reaktionszeit.md](reaktionszeit.md)).
 - **Nicht übernommen:** SCAT3 (ärztlich, §82), ANT (lizenzierte Software), Roundhouse-Kinematik
   (3D-Analyse); PVT und Stroop (validierte Reizsoftware), VISA-A (lizenzierter Fragebogen).
 - **Fußball** war gesperrt (`BLOCKED_DISCIPLINES`); der Auftraggeber hat die Sperre mit Welle 3

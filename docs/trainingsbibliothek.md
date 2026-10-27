@@ -1,6 +1,6 @@
 # Trainingsbibliothek (Übungsdatenbank v1.1 + Programm-Seed v4.1)
 
-Stand: 9. Oktober 2026 (Seed v4.1, Kalender, Satz-Log, Ersatz). Gehört zu [training-engine.md](training-engine.md).
+Stand: 27. Oktober 2026 (Seed v4.1, Kalender, Satz-Log, Ersatz; Anpassung eigener Pläne, KYDON-Coach). Gehört zu [training-engine.md](training-engine.md).
 
 ## Quellen im Repo
 
@@ -49,6 +49,89 @@ danach im Service-Worker-Cache: offline nutzbar.
 - Nur künftige, nicht erledigte Einheiten, keine Entlastungswochen; was die
   Regelgrenze sprengen würde, bleibt. Übernehmen → neue Planversion mit
   Änderungsliste; die letzte lässt sich zurücknehmen.
+
+## Anpassung eigener und berechneter Pläne (27. Oktober 2026, Bereich 9)
+
+**Woher ±10/20/30 kommt.** Nicht aus einer Studie: aus dem Produktkonzept
+(KYDON Trainingsplan-Gesamtmaster v3, Abschnitt E «±10/20/30 %», §10.4
+«Manuelle Änderung», §11 «Adaptive Review»: Skala 1–5, frühester Review nach
+3 Tagen, «Änderungswunsch, kein Multiplikator»). Welche Stellgröße sich bewegt,
+ist eine Produktfestlegung von KYDON (`adaptation.ts`). Die Mechanik ist damit
+**keine Trainingsregel mit Quelle** im Sinne von Regel 11; sie dosiert nie
+selbst, sondern bleibt in Grenzen, die anderswo herkommen. So steht es auch im
+Bildschirm: «Eigene Grenzen, keine geprüfte Regel».
+
+**Grenzen** (`src/domain/ownAdaptation.ts`):
+
+| Einheit | Grenze |
+|---|---|
+| aus einer Regel des Registers (berechneter Plan) | nur die Spanne der Regel (`prescription`, z. B. Maximalkraft 2–3 Sätze). Nennt die Regel keine Spanne, bleibt die Position. Eigene Grenzen gelten hier nicht — Abweichen von der Regel geht über den Coach Override mit Grund |
+| eigene Einheit, Grenze gesetzt | die Spanne, die der Mensch je Position festlegt («eigene Grenze, keine geprüfte Regel») |
+| eigene Einheit, keine Grenze | **Kappung ohne Regel**: höchstens ±30 % um den ursprünglich geplanten Wert (Planversion 1). 30 % ist der größte einzelne Wunsch; mehrere Anpassungen entfernen sich so nicht weiter vom Plan als ein größter Wunsch. Produktfestlegung |
+| offene Einheit | bleibt (keine Dosis) |
+
+**Stellgröße** (Stufe n = |Wunsch|/10, je Position genau eine): Übung mit Sätzen
+und Wiederholungen n = 1 → Wiederholungen ±1, n = 2 → Sätze ±1, n = 3 → Sätze ±2;
+Intervalle → Wiederholungen ±n; wiederholte Sprints n = 1 → Wiederholungen ±1,
+sonst Sätze ±(n−1); eigene Einheit nur mit Dauer → Dauer ±n·10 %.
+
+**Ablauf** wie bei Bibliotheksplänen: Rückmeldung 1–5 und Schmerz im Player,
+Vorschlag aus dem Review (frühestens 3 Tage, ab 2 Rückmeldungen), eigener
+Wunsch, Vorschau mit Vorher/Nachher und der Grenze je Änderung, erst
+«Übernehmen» legt eine neue Planversion an, die letzte ist rücknehmbar.
+Schmerz in 14 Tagen sperrt jede Steigerung. Eine eigene Einheit gilt für
+mehrere Wochen; die Änderung gilt für ihre kommenden Termine, Einheiten mit
+abgelaufener letzter Woche bleiben, erledigte Termine behalten ihr Satz-Log.
+
+**Speicher, ohne Schemaänderung.** Die Änderungsliste nutzt das vorhandene
+Format (`adjustments`, Felder `sets`/`reps`/`durationMin`); die Dauer der
+Einheit selbst steht als Teil 12 (`SESSION_PART`; Teile sind 0–11, das Format
+erlaubt 0–12). Die eigenen Grenzen liegen **auf dem Gerät**
+(`kydon.ownBounds.v1`, `src/lib/ownBounds.ts`), je Block, höchstens 20 Blöcke:
+auf einem anderen Gerät gilt bis zur erneuten Eingabe die Kappung — nie «keine
+Grenze». Ins Schema gehören sie erst, wenn Version 47 frei ist.
+
+Prüffall: `tests/ownAdaptation.spec.ts`.
+
+## KYDON-Coach (27. Oktober 2026, Bereich 10)
+
+Nach bestandenem Bewertungstor (`/plan/pruefung`, `domain/planGate.ts`)
+empfiehlt KYDON **einen Bibliotheksplan** und nennt bis zu zwei weitere
+(`src/domain/coachRecommend.ts`, Bildschirm `CoachRecommendation` unter dem
+Tor). Deterministisch, ohne Sprachmodell.
+
+- **Voraussetzung:** Tor offen **und** jeder Pflichttest hat eine Messung
+  innerhalb seines Höchstalters. Sonst steht da, was fehlt.
+- **Pflichttests je Profil:** die Kerntests der Sportart (`role: 'core'`) —
+  dieselbe Quelle wie «5 von 6 Kerntests» auf Heute. Höchstens 6
+  (`MAX_REQUIRED_TESTS`). Nicht jedes Profil hat 6: 11 Profile haben 6, 11
+  haben 5, 14 haben 4, 9 haben 3, 8 haben 2. Es wird keiner erfunden, um auf 6
+  zu kommen — ob Profile ergänzt werden sollen, ist eine Entscheidung.
+- **Höchstalter je Test** (`src/data/coachSettings.ts`): Standard **120 Tage**
+  — gleich der Grenze des Tors (sonst sagten Tor und Empfehlung über dieselbe
+  Messung Verschiedenes), und genug für einen 8–12-Wochen-Plan samt Messung am
+  Blockende. **Produkteinstellung, kein Normwert**, im Bildschirm so
+  gekennzeichnet. Je Test hinterlegbar über `TEST_MAX_AGE_DAYS` (Slug → Tage,
+  Grund daneben); die Fachlogik nimmt zusätzlich Abweichungen als Parameter.
+- **Auswahl:** Sportart (`planFit`: für die Sportart gebaut vor «unterstützt»,
+  «anderer Schwerpunkt» nie) → größte belegte Lücke (offene, gemessene Achse
+  mit größtem Hebel; Plan, dessen Ziel diese Fähigkeit trainiert, vor) →
+  Hinweise: Phase (Wettkampf in ≤ 12 Wochen → spezifische Phase, sonst
+  Aufbau; falsche Phase zählt doppelt), Plan länger als die Zeit bis zum
+  Wettkampf, Einheiten je Woche gegen Profil, Gerät am Ort gegen die Übungen
+  des Plans, Trainingsalter unter einem Jahr → Einsteiger. Alles
+  Produktfestlegungen, Teil des Reviews.
+- **Erklärung:** «Warum dieser Plan» und «Was nicht passt» als Liste.
+- **Prüfstatus (Regel 11):** geprüft erst, wenn alle Regeln des Plans geprüft
+  sind; ungeprüfte Pläne empfiehlt der Coach nur im Vorschaumodus und sagt
+  «fachlich ungeprüft – Testphase: n von m Regeln».
+- **Nichts ohne Bestätigung:** «Plan ansehen» führt auf die Seite des Plans;
+  übernommen wird dort mit eigenem Tipp (bei laufendem Block mit Rückfrage).
+- Das Tor ist jetzt auch für Sportarten mit Bibliotheksplänen ohne
+  Pilotfamilie erreichbar (z. B. Laufen, Powerlifting); «Plan berechnen» gibt
+  es dort weiterhin nicht.
+
+Prüffall: `tests/coachRecommend.spec.ts`.
 
 ## Kalender, Satz-Log, Ersatz (Schema 42)
 
@@ -206,8 +289,8 @@ Prüffall: `tests/supersetRotation.spec.ts`.
 | 6 | Breite der Bibliothek | 16 Pläne in voller Tiefe; 424 Katalog-Programme des Gesamtmasters noch nicht materialisiert; Kampfsport nur Grappling Base + Striking Conditioning | Autor des Seeds |
 | 7 | Deload-/Taperwochen | Prüffall steht (`auditDeload`, 27.10.): RPE gegen die Obergrenze, Umfang (Sätze) gegen das Band von TS5. **Befund für den Seed-Autor:** HYROX Performance 12 W (W4 0,94, W8 0,94, W12 0,84 des Normalumfangs, Band 0,5–0,7) und Powerlifting Peak 8 W (W8 0,29, unter dem Band). Umfang aus Sätzen ist eine Näherung (Toleranz 0,05); bei Laufplänen mit K6/L7 besteht der Umfang aus Strecke und Zeit und wird nicht geprüft | Autor des Seeds |
 | 8 | Prüflücke | erledigt: `distance_m` und `work_s`/`holds_s` waren schon im Prüffall; neu Pause (`rest_s`/`pause_s`) und Prozent des 1RM (`intensity_pct_1rm`/`load_pct_1rm`), jeweils gegen die Regel der Position. Kein Befund. Nicht geprüft: Kontakte, Runden, Intervalle und Prozent HFmax (Konditionierung hat im Seed keine Zahlen je Position) | — |
-| 9 | Adaptive Anpassung | nur für Bibliothekspläne; eigene und berechnete Pläne haben keine Regelgrenzen je Position → nur manuelle Änderung | Entscheidung |
-| 10 | KYDON-Coach | Bewertungstor vorhanden; Empfehlung eines Bibliotheksplans nach bestandenem Tor, 6 Pflichttests je Profil und Höchstalter je Test fehlen | Entscheidung + Bau |
+| 9 | Adaptive Anpassung | erledigt (27.10.): eigene und berechnete Pläne haben dieselbe Mechanik; Grenzen aus der Regel (berechnet), vom Menschen je Position oder Kappung ohne Regel ±30 % — siehe «Anpassung eigener und berechneter Pläne». Grenzen liegen auf dem Gerät (kein Schemafeld) | — |
+| 10 | KYDON-Coach | erledigt (27.10.): Empfehlung eines Bibliotheksplans nach bestandenem Tor, Pflichttests = Kerntests des Profils (höchstens 6), Höchstalter je Test (Standard 120 Tage, Produkteinstellung) — siehe «KYDON-Coach». Offen: Profile mit weniger als 6 Kerntests, Höchstalter in der Oberfläche einstellbar | — |
 | 11 | Erfassbare Werte im Player | erledigt (27.10., Schema 45): Sätze auf Zeit oder Strecke gehen aus dem Player ins Trainingslog, lassen sich im Editor erfassen (Wdh. / Zeit / Strecke) und kommen aus Strong (Sekunden) und Hevy (Sekunden, km, Meilen) mit. Sie zählen als Arbeitssatz je Muskel, nicht ins Volumen in kg·Wdh und nicht in den e1RM. Strecke aus Strong nicht, weil die Datei ihre Einheit nicht nennt | — |
 | 12 | Ersatz im Player | erledigt (27.10.): Gerätefilter im Ersatz. «Was hast du hier?» mit den Geräten, die bei der Übung und ihren Ersatzübungen vorkommen; gespeichert auf dem Gerät (Eigenschaft des Ortes, wie im Testkatalog). Gilt auch für die Ersatzübungen des Plans. Eines der genannten Geräte genügt (die Liste nennt Alternativen); bei Step-up und Mid-Thigh Pull fehlt das Zubehör in der Prüfung, dort zeigt der Filter eher zu viel als zu wenig | — |
 | 13 | Medien | openGym-Medien gesperrt (Rechte ungeklärt); nur 35 Übungen haben Bilder (aus dem alten Katalog) | Rechteklärung |

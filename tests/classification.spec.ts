@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { TEST_CATALOG, type TestDefinition, type TestField } from '../src/data/testCatalog'
-import { TEST_CLASSIFICATION } from '../src/data/testClassification'
+import { NO_AXIS_TESTS, TEST_CLASSIFICATION } from '../src/data/testClassification'
 import { deriveMetrics } from '../src/lib/metrics/derive'
 import { PERFORMANCE_DIMENSIONS } from '../src/types/domain'
 
@@ -51,10 +51,14 @@ test.describe('Einordnung der Tests', () => {
     expect(orphans).toEqual([])
   })
 
-  test('jeder Test zahlt auf mindestens eine Achse ein', () => {
+  test('jeder Test zahlt auf mindestens eine Achse ein (Ausnahmen nur mit Grund)', () => {
     const without = TEST_CATALOG.filter(
-      (t) => Object.keys(t.dimensionMetrics).length === 0,
+      (t) => Object.keys(t.dimensionMetrics).length === 0 && !NO_AXIS_TESTS[t.slug],
     ).map((t) => t.slug)
+    for (const [slug, reason] of Object.entries(NO_AXIS_TESTS)) {
+      expect(reason.trim(), slug).not.toBe('')
+      expect(Object.keys(TEST_CLASSIFICATION[slug]?.dimensionMetrics ?? { x: 1 }), slug).toEqual([])
+    }
     expect(without).toEqual([])
   })
 

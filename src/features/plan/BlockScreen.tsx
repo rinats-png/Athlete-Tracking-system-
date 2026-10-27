@@ -8,6 +8,8 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { blockEndDay, blockReport, blockWeek, nextBlockSuggestion, occurrences, openSessionsOn, overrideSession, sessionInWeek, shownBlock, weekChecks } from '@/domain/trainingBlock'
 import { AdjustPanel } from '@/features/library/AdjustPanel'
+import { OwnAdjustPanel } from '@/features/plan/OwnAdjustPanel'
+import { ownAdaptationApplies } from '@/domain/ownAdaptation'
 import { planAssignEnabled } from '@/lib/planAssign'
 import { AssignmentShares } from '@/features/plan/AssignmentShares'
 import { PlanExportButton, SaveTemplateButton } from '@/features/plan/PlanFileTools'
@@ -117,6 +119,7 @@ export function BlockScreen() {
       </Panel>
 
       {block.libraryPlanId && !readOnly && <AdjustPanel block={block} />}
+      {!readOnly && ownAdaptationApplies(block) && <OwnAdjustPanel block={block} />}
 
       <Panel className="mb-4" data-testid="block-sessions">
         <PanelHeader title={block.libraryPlanId ? t('adapt.sessionsOfWeek', { n: shownWeek }) : t('block.sessions')} />

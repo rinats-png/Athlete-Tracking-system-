@@ -29,6 +29,7 @@ import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
 import { testImageUrl } from '@/data/testImages'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { ReactionRunner } from './ReactionRunner'
 
 /**
  * Geführte Testdurchführung.
@@ -240,6 +241,19 @@ export function TestRunScreen() {
           </p>
 
           <ProcedureDetails test={test} />
+
+          {/* Reaktionszeit: der Ablauf am Bildschirm füllt die Werte und die Geräteangabe. */}
+          {(test.slug === 'reaction_simple_tap' || test.slug === 'reaction_choice_tap') && (
+            <ReactionRunner
+              mode={test.slug === 'reaction_choice_tap' ? 'choice' : 'simple'}
+              slug={test.slug}
+              results={data.results}
+              onResult={(o) => {
+                setValues((current) => ({ ...current, ...o.values }))
+                setMeasurementContext((c) => ({ ...c, equipment: o.device }))
+              }}
+            />
+          )}
 
           {(test.protocol.mode === 'countdown' || test.protocol.mode === 'amrap') &&
             test.protocol.durationSeconds != null && (

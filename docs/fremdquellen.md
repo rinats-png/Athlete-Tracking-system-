@@ -116,7 +116,8 @@ Was daraus wurde, nach Prüfung gegen den Bestand:
   Gerät (siehe `documentCoverage.ts`, Stroop-Test ohne validierte Reizsoftware
   ausgeschlossen), und der Check-in ist laut Doktrin §4/§82 eine
   Selbsteinschätzung ohne Bereitschaftsurteil. Eine Messung darin ändert seinen
-  Charakter; Entscheidung des Auftraggebers.
+  Charakter; Entscheidung des Auftraggebers. Seit 27.10. eigener Test
+  (`docs/reaktionszeit.md`), nicht im Check-in.
 - **Sprunghöhe aus der Flugzeit per Video:** zurückgestellt bis zur Validierung.
   Bei 30 Bildern je Sekunde ist ein Bild gut 33 ms; bei einer Flugzeit von
   0,5 s sind das rund 10 % Fehler in der Höhe je Bild Abweichung, und die
