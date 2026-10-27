@@ -108,7 +108,7 @@ test.describe('Satz-Log und Ersatz: Fachlogik', () => {
     if (goblet.coachGate !== 'COACH_REQUIRED') for (const o of opts) expect(o.exercise.coachGate).not.toBe('COACH_REQUIRED')
   })
 
-  test('Satz-Log → Trainingslog: nur Sätze mit Wiederholungen, alte Kennung wo es eine gibt, ohne Dauer und RPE', async () => {
+  test('Satz-Log → Trainingslog: Sätze mit Wiederholungen und (ab Schema 45) auf Zeit, alte Kennung wo es eine gibt, ohne Dauer und RPE', async () => {
     const { workoutFromSets } = await import('../src/domain/setLog')
     let n = 0
     const w = workoutFromSets(
@@ -121,11 +121,13 @@ test.describe('Satz-Log und Ersatz: Fachlogik', () => {
       { id: 'w', day: '2026-10-05', title: 'Kraft', diarySessionId: 'd', now: 'n', newId: () => `i${n++}`, legacyOf: (id) => (id === 'EX_STR_BAR_001_KNIEBEUGE' ? 'back_squat' : undefined) },
     )
     expect(w).toMatchObject({ durationMin: null, rpe: null, diarySessionId: 'd' })
-    expect(w!.exercises).toHaveLength(2)
+    expect(w!.exercises).toHaveLength(3)
     expect(w!.exercises[0]).toMatchObject({ exerciseKey: 'back_squat', customName: '' })
     expect(w!.exercises[0].sets[1].rir).toBeNull()
-    expect(w!.exercises[1]).toMatchObject({ exerciseKey: 'custom', customName: 'Neu' })
-    expect(w!.exercises[1].sets[0].weightKg).toBe(0)
+    expect(w!.exercises[1]).toMatchObject({ exerciseKey: 'custom', customName: 'Plank' })
+    expect(w!.exercises[1].sets[0]).toMatchObject({ reps: null, durationS: 45 })
+    expect(w!.exercises[2]).toMatchObject({ exerciseKey: 'custom', customName: 'Neu' })
+    expect(w!.exercises[2].sets[0].weightKg).toBe(0)
   })
 
   test('Ersatz übernehmen: künftige Einheiten tauschen, Dosis und Regel bleiben, neue Version, rücknehmbar', async () => {

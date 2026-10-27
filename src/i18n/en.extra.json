@@ -4491,8 +4491,8 @@
       "matched_other": "{{count}} exercises matched to catalogue exercises",
       "unmatched_one": "{{count}} exercise stays custom (name not unique in the catalogue)",
       "unmatched_other": "{{count}} exercises stay custom (name not unique in the catalogue)",
-      "noReps_one": "{{count}} set without repetitions (time or distance) not imported.",
-      "noReps_other": "{{count}} sets without repetitions (time or distance) not imported.",
+      "noReps_one": "{{count}} set without reps, time or distance not imported.",
+      "noReps_other": "{{count}} sets without reps, time or distance not imported.",
       "invalid_one": "{{count}} row without a readable date or with impossible values skipped.",
       "invalid_other": "{{count}} rows without a readable date or with impossible values skipped.",
       "trimmed_one": "{{count}} set or exercise above the limit of 20 per session trimmed.",
@@ -4502,7 +4502,15 @@
       "addedNone": "Nothing new: all sessions were already there."
     },
     "editor": {
-      "kind": "Set {{n}}: {{kind}} – change set type"
+      "kind": "Set {{n}}: {{kind}} – change set type",
+      "modeLabel": "Set type",
+      "mode": {
+        "reps": "Reps",
+        "time": "Time",
+        "distance": "Distance"
+      },
+      "seconds": "Seconds",
+      "meters": "Metres"
     },
     "map": {
       "front": "Front",

@@ -4491,8 +4491,8 @@
       "matched_other": "{{count}} øvelser koblet til katalogøvelser",
       "unmatched_one": "{{count}} øvelse forbliver fri (navnet er ikke entydigt i kataloget)",
       "unmatched_other": "{{count}} øvelser forbliver frie (navnet er ikke entydigt i kataloget)",
-      "noReps_one": "{{count}} sæt uden gentagelser (tid eller distance) blev ikke hentet.",
-      "noReps_other": "{{count}} sæt uden gentagelser (tid eller distance) blev ikke hentet.",
+      "noReps_one": "{{count}} sæt uden gentagelser, tid eller distance ikke overført.",
+      "noReps_other": "{{count}} sæt uden gentagelser, tid eller distance ikke overført.",
       "invalid_one": "{{count}} række uden læsbar dato eller med umulige værdier sprunget over.",
       "invalid_other": "{{count}} rækker uden læsbar dato eller med umulige værdier sprunget over.",
       "trimmed_one": "{{count}} sæt eller øvelse over grænsen på 20 pr. træning fjernet.",
@@ -4502,7 +4502,15 @@
       "addedNone": "Intet nyt: alle træninger var der allerede."
     },
     "editor": {
-      "kind": "Sæt {{n}}: {{kind}} – skift sættype"
+      "kind": "Sæt {{n}}: {{kind}} – skift sættype",
+      "modeLabel": "Sættype",
+      "mode": {
+        "reps": "Gent.",
+        "time": "Tid",
+        "distance": "Distance"
+      },
+      "seconds": "Sekunder",
+      "meters": "Meter"
     },
     "map": {
       "front": "Forside",

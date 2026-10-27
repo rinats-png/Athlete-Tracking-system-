@@ -18,7 +18,7 @@ import { FOCUS_HARD_LIMIT, FOCUS_NOTE_MAX } from '@/domain/trainingFocus'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 44
+export const CURRENT_SCHEMA_VERSION = 45
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -651,7 +651,17 @@ const setKindSchema = z.enum(['warmup', 'drop']).optional()
 const workoutSetSchema = z.object({
   id: z.string().min(1),
   weightKg: finite.min(0).max(1000),
-  reps: z.number().int().min(1).max(100),
+  /**
+   * Wiederholungen. Ab Version 45 null bei einem Satz auf Zeit oder Strecke
+   * (Plank 60 s, Farmers Walk 40 m) — dann trägt `durationS` oder `distanceM`
+   * den Satz. Ein Satz ohne alle drei entsteht nicht (`domain/setLog.ts`,
+   * Import, Editor).
+   */
+  reps: z.number().int().min(1).max(100).nullable(),
+  /** Dauer des Satzes in Sekunden (ab Version 45). */
+  durationS: z.number().int().min(1).max(36000).nullable().optional(),
+  /** Strecke des Satzes in Metern (ab Version 45). */
+  distanceM: finite.min(1).max(100000).nullable().optional(),
   /** Reps in Reserve, 0–5. Null: nicht eingeschätzt — dann rechnet der e1RM mit 0. */
   rir: z.number().int().min(0).max(5).nullable().default(null),
   /**
@@ -2085,6 +2095,13 @@ export const MIGRATIONS: Migration[] = [
     describe: 'Supersatz je Übung einer Einheit (fehlt = für sich), Rotation statt Wochentage je Block (fehlt = Wochentage)',
     // Beide Felder sind neu und optional; bestehende Pläne bleiben unverändert.
     run: (data: any) => ({ ...data, version: 44 }),
+  },
+  {
+    from: 44,
+    to: 45,
+    describe: 'Sätze auf Zeit oder Strecke im Trainingslog: Wiederholungen dürfen fehlen, dafür Dauer (s) oder Strecke (m)',
+    // Bestehende Sätze haben alle Wiederholungen; die neuen Felder sind optional.
+    run: (data: any) => ({ ...data, version: 45 }),
   },
 ]
 

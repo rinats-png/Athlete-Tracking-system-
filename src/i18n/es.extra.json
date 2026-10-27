@@ -4491,8 +4491,8 @@
       "matched_other": "{{count}} ejercicios asignados a ejercicios del catálogo",
       "unmatched_one": "{{count}} ejercicio queda libre (nombre no inequívoco en el catálogo)",
       "unmatched_other": "{{count}} ejercicios quedan libres (nombre no inequívoco en el catálogo)",
-      "noReps_one": "{{count}} serie sin repeticiones (tiempo o distancia) no importada.",
-      "noReps_other": "{{count}} series sin repeticiones (tiempo o distancia) no importadas.",
+      "noReps_one": "{{count}} serie sin repeticiones, tiempo ni distancia no importada.",
+      "noReps_other": "{{count}} series sin repeticiones, tiempo ni distancia no importadas.",
       "invalid_one": "{{count}} fila sin fecha legible o con valores imposibles omitida.",
       "invalid_other": "{{count}} filas sin fecha legible o con valores imposibles omitidas.",
       "trimmed_one": "{{count}} serie o ejercicio por encima del límite de 20 por sesión recortado.",
@@ -4502,7 +4502,15 @@
       "addedNone": "Nada nuevo: todas las sesiones ya estaban."
     },
     "editor": {
-      "kind": "Serie {{n}}: {{kind}} – cambiar el tipo"
+      "kind": "Serie {{n}}: {{kind}} – cambiar el tipo",
+      "modeLabel": "Tipo de serie",
+      "mode": {
+        "reps": "Rep.",
+        "time": "Tiempo",
+        "distance": "Distancia"
+      },
+      "seconds": "Segundos",
+      "meters": "Metros"
     },
     "map": {
       "front": "Frente",

@@ -4491,8 +4491,8 @@
       "matched_other": "{{count}} oefeningen gekoppeld aan catalogusoefeningen",
       "unmatched_one": "{{count}} oefening blijft vrij (naam niet eenduidig in de catalogus)",
       "unmatched_other": "{{count}} oefeningen blijven vrij (naam niet eenduidig in de catalogus)",
-      "noReps_one": "{{count}} set zonder herhalingen (tijd of afstand) niet overgenomen.",
-      "noReps_other": "{{count}} sets zonder herhalingen (tijd of afstand) niet overgenomen.",
+      "noReps_one": "{{count}} set zonder herhalingen, tijd of afstand niet overgenomen.",
+      "noReps_other": "{{count}} sets zonder herhalingen, tijd of afstand niet overgenomen.",
       "invalid_one": "{{count}} regel zonder leesbare datum of met onmogelijke waarden overgeslagen.",
       "invalid_other": "{{count}} regels zonder leesbare datum of met onmogelijke waarden overgeslagen.",
       "trimmed_one": "{{count}} set of oefening boven de grens van 20 per training ingekort.",
@@ -4502,7 +4502,15 @@
       "addedNone": "Niets nieuws: alle trainingen waren er al."
     },
     "editor": {
-      "kind": "Set {{n}}: {{kind}} – settype wijzigen"
+      "kind": "Set {{n}}: {{kind}} – settype wijzigen",
+      "modeLabel": "Soort set",
+      "mode": {
+        "reps": "Herh.",
+        "time": "Tijd",
+        "distance": "Afstand"
+      },
+      "seconds": "Seconden",
+      "meters": "Meter"
     },
     "map": {
       "front": "Voorkant",

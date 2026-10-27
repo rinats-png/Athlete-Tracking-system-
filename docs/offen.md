@@ -37,8 +37,8 @@ Stand: 27. Oktober 2026
 
 ## Aus `docs/trainingsbibliothek.md` («Offene Bereiche»)
 
-- Erledigt am 27.10.: 7, 8, 14, 18, 20.
-- Mit deiner Entscheidung baubar: 4 (Inhalte in 8 Sprachen), 9 (adaptive Anpassung für eigene Pläne), 10 (Planempfehlung nach dem Tor), 11 (Zeit-/Streckensätze ins Log), 12 (Gerätefilter), 17 (Verschiebungen beim Trainer), 19 (Uhrzeit und Erinnerung).
+- Erledigt am 27.10.: 7, 8, 11, 14, 18, 20.
+- Mit deiner Entscheidung baubar: 4 (Inhalte in 8 Sprachen), 9 (adaptive Anpassung für eigene Pläne), 10 (Planempfehlung nach dem Tor), 12 (Gerätefilter), 17 (Verschiebungen beim Trainer), 19 (Uhrzeit und Erinnerung).
 - Nur bei Rechteklärung: 13 (Medien).
 - Befund an den Seed-Autor (Bereich 7): Entlastungswochen von HYROX Performance 12 W und Powerlifting Peak 8 W liegen außerhalb des Bandes ihrer Regel.
 

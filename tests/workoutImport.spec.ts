@@ -50,12 +50,14 @@ test.describe('Strong/Hevy: Lesen', () => {
     expect(push.exercises.find((e) => e.customName === 'Zercher Squat')?.exerciseKey).toBe('custom')
     expect(push.exercises.find((e) => e.exerciseKey === 'cable_fly')).toBeTruthy()
     expect(r.unmatched).toEqual(['Zercher Squat'])
-    expect(r.skippedNoReps).toBe(1)
+    // Plank 60 s: ab Schema 45 ein Satz auf Zeit, ohne Wiederholungen.
+    expect(push.exercises.find((e) => e.exerciseKey === 'plank')?.sets.map((s) => [s.reps, s.durationS])).toEqual([[null, 60]])
+    expect(r.skippedNoReps).toBe(0)
     expect(r.skippedInvalid).toBe(1)
     expect(r.workouts[1].exercises.map((e) => e.exerciseKey)).toEqual(['pull_up', 'deadlift'])
   })
 
-  test('Hevy: Pfund → kg, Aufwärm- und Drop-Satz, Laufband ohne Wiederholungen bleibt draussen', () => {
+  test('Hevy: Pfund → kg, Aufwärm- und Drop-Satz, Laufband mit Zeit und Strecke (Meilen → m)', () => {
     const r = parseWorkoutExport(HEVY)!
     expect(r.source).toBe('hevy')
     expect(r.fromPounds).toBe(true)
@@ -70,8 +72,9 @@ test.describe('Strong/Hevy: Lesen', () => {
     ])
     // RPE 8,5 → RIR 2 (gerundet aus 1,5).
     expect(squat.sets[1].rir).toBe(2)
-    expect(w.exercises.map((e) => e.exerciseKey)).toEqual(['back_squat', 'leg_press'])
-    expect(r.skippedNoReps).toBe(1)
+    expect(w.exercises.map((e) => e.exerciseKey)).toEqual(['back_squat', 'leg_press', 'treadmill'])
+    expect(w.exercises[2].sets.map((s) => [s.reps, s.durationS, s.distanceM])).toEqual([[null, 600, 1931]])
+    expect(r.skippedNoReps).toBe(0)
   })
 
   test('derselbe Export zweimal ergibt dieselben Kennungen', () => {
@@ -156,5 +159,53 @@ test.describe('Strong/Hevy: Bildschirm', () => {
     await choose()
     await page.getByTestId('workout-import-apply').click()
     await expect(page.getByTestId('workout-import-added')).toContainText('Nichts Neues')
+  })
+})
+
+test.describe('Sätze auf Zeit oder Strecke (Schema 45)', () => {
+  test('Satz-Log → Trainingslog: Halten und Tragen gehen mit, ohne Volumen und ohne e1RM, zählen aber als Satz', async () => {
+    const { workoutFromSets } = await import('../src/domain/setLog')
+    const { workoutVolume, workoutSetCount, hasLoad, isTimedSet, exerciseSummary } = await import('../src/domain/training')
+    const base = { rir: null, rpe: null, reps: null, durationS: null, distanceM: null, weightKg: null }
+    let n = 0
+    const w = workoutFromSets(
+      [
+        { ...base, part: 0, exerciseId: 'EX_A', name: 'Unterarmstütz', set: 1, durationS: 60 },
+        { ...base, part: 1, exerciseId: 'EX_B', name: 'Farmers Walk', set: 1, weightKg: 32, distanceM: 40 },
+        { ...base, part: 2, exerciseId: 'EX_C', name: 'Kniebeuge', set: 1, weightKg: 100, reps: 5 },
+        { ...base, part: 3, exerciseId: 'EX_D', name: 'Leer', set: 1 },
+      ],
+      { id: 'w', day: '2026-10-27', title: 'Mix', diarySessionId: 'd', now: '2026-10-27T10:00:00Z', newId: () => `i${n++}`, legacyOf: () => undefined },
+    )!
+    expect(w.exercises.map((e) => e.sets.map((s) => [s.reps, s.durationS ?? null, s.distanceM ?? null]))).toEqual([[[null, 60, null]], [[null, null, 40]], [[5, null, null]]])
+    expect(workoutVolume(w)).toBe(500)
+    expect(workoutSetCount(w)).toBe(3)
+    expect(w.exercises[1].sets.every((s) => !hasLoad(s) && isTimedSet(s))).toBe(true)
+    // Bestwerte nur aus Sätzen mit Last UND Wiederholungen.
+    expect(exerciseSummary([w]).map((e) => e.customName)).toEqual(['Kniebeuge'])
+  })
+
+  test('Schema 45: Bestand aus 44 lädt; ein Satz auf Zeit ist gültig', async () => {
+    const { parseStoredData, emptyData, CURRENT_SCHEMA_VERSION } = await import('../src/lib/store/schema')
+    const r = parseStoredData({ ...emptyData(), version: 44 } as never)
+    expect(r.report.migratedFrom).toBe(44)
+    expect(r.data?.version).toBe(CURRENT_SCHEMA_VERSION)
+    const data = emptyData() as never as { athletes: { workouts: unknown[] }[] }
+    data.athletes[0].workouts = [{ id: 'w', day: '2026-10-27', title: 'Halten', exercises: [{ id: 'e', exerciseKey: 'plank', customName: '', sets: [{ id: 's', weightKg: 0, reps: null, durationS: 60, rir: null }] }], durationMin: null, rpe: null, diarySessionId: null, note: '', createdAt: '2026-10-27T10:00:00.000Z', updatedAt: '2026-10-27T10:00:00.000Z' }]
+    const parsed = parseStoredData(data as never)
+    expect(parsed.data?.athletes[0].workouts[0].exercises[0].sets[0]).toMatchObject({ reps: null, durationS: 60 })
+  })
+
+  test('Editor: Satz auf Zeit umstellen und speichern', async ({ page }) => {
+    await openGuest(page)
+    await page.goto('/plan/start', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('start-log').click()
+    await page.getByTestId('workout-editor').waitFor()
+    await page.getByRole('searchbox').first().fill('Plank')
+    await page.getByRole('option').first().click()
+    await page.getByTestId('set-mode-time').first().click()
+    await page.getByTestId('set-time').first().fill('75')
+    await expect(page.getByTestId('set-time').first()).toHaveValue('75')
+    await expect(page.getByTestId('set-mode-time').first()).toHaveAttribute('aria-checked', 'true')
   })
 })

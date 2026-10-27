@@ -4491,8 +4491,8 @@
       "matched_other": "{{count}} övningar kopplade till katalogövningar",
       "unmatched_one": "{{count}} övning förblir fri (namnet inte entydigt i katalogen)",
       "unmatched_other": "{{count}} övningar förblir fria (namnet inte entydigt i katalogen)",
-      "noReps_one": "{{count}} set utan repetitioner (tid eller sträcka) hämtades inte.",
-      "noReps_other": "{{count}} set utan repetitioner (tid eller sträcka) hämtades inte.",
+      "noReps_one": "{{count}} set utan repetitioner, tid eller sträcka inte överfört.",
+      "noReps_other": "{{count}} set utan repetitioner, tid eller sträcka inte överförda.",
       "invalid_one": "{{count}} rad utan läsbart datum eller med omöjliga värden hoppades över.",
       "invalid_other": "{{count}} rader utan läsbart datum eller med omöjliga värden hoppades över.",
       "trimmed_one": "{{count}} set eller övning över gränsen på 20 per pass togs bort.",
@@ -4502,7 +4502,15 @@
       "addedNone": "Inget nytt: alla pass fanns redan."
     },
     "editor": {
-      "kind": "Set {{n}}: {{kind}} – byt settyp"
+      "kind": "Set {{n}}: {{kind}} – byt settyp",
+      "modeLabel": "Typ av set",
+      "mode": {
+        "reps": "Rep.",
+        "time": "Tid",
+        "distance": "Sträcka"
+      },
+      "seconds": "Sekunder",
+      "meters": "Meter"
     },
     "map": {
       "front": "Framsida",

@@ -123,6 +123,8 @@ interface Row {
   order: number
   weightKg: number
   reps: number | null
+  durationS: number | null
+  distanceM: number | null
   rir: number | null
   kind: 'warmup' | 'drop' | undefined
 }
@@ -168,6 +170,8 @@ export function parseWorkoutExport(text: string): WorkoutImportReport | null {
       unit: find('weight unit'),
       reps: find('reps'),
       rpe: find('rpe'),
+      // Strong: «Seconds» ist eindeutig. «Distance» trägt die Einheit des Nutzers ohne eigene Spalte — nicht übernommen.
+      seconds: find('seconds'),
     }
     const header = col.weight >= 0 ? table.headers[col.weight].toLowerCase() : ''
     for (const r of table.rows.slice(0, MAX_ROWS)) {
@@ -191,6 +195,8 @@ export function parseWorkoutExport(text: string): WorkoutImportReport | null {
         order: num(orderRaw) ?? 0,
         weightKg: lbs ? w * LB : w,
         reps: num(r[col.reps]),
+        durationS: col.seconds >= 0 ? num(r[col.seconds]) : null,
+        distanceM: null,
         // RIR-basierte RPE-Skala (Zourdos et al. 2016, J Strength Cond Res 30:267–275):
         // RPE 10 = 0 Wiederholungen in Reserve, RPE 9 = 1 … Unter RPE 5 ist die Skala nicht über RIR definiert.
         rir: rpe != null && rpe >= 5 && rpe <= 10 ? Math.round(10 - rpe) : null,
@@ -208,6 +214,9 @@ export function parseWorkoutExport(text: string): WorkoutImportReport | null {
       reps: find('reps'),
       rpe: find('rpe'),
       type: find('set_type'),
+      seconds: find('duration_seconds'),
+      km: find('distance_km'),
+      miles: find('distance_miles', 'distance_mi'),
     }
     for (const r of table.rows.slice(0, MAX_ROWS)) {
       const when = readWorkoutTime(r[col.start])
@@ -229,6 +238,8 @@ export function parseWorkoutExport(text: string): WorkoutImportReport | null {
         order: num(r[col.order]) ?? 0,
         weightKg: kg ?? (lb != null ? lb * LB : 0),
         reps: num(r[col.reps]),
+        durationS: col.seconds >= 0 ? num(r[col.seconds]) : null,
+        distanceM: col.km >= 0 && num(r[col.km]) != null ? (num(r[col.km]) as number) * 1000 : col.miles >= 0 && num(r[col.miles]) != null ? (num(r[col.miles]) as number) * 1609.344 : null,
         rir: rpe != null && rpe >= 5 && rpe <= 10 ? Math.round(10 - rpe) : null,
         kind: type === 'warmup' ? 'warmup' : type === 'dropset' ? 'drop' : undefined,
       })
@@ -238,11 +249,15 @@ export function parseWorkoutExport(text: string): WorkoutImportReport | null {
   // Einheiten: gleicher Tag, gleiche Startzeit, gleicher Titel.
   const groups = new Map<string, Row[]>()
   for (const row of rows) {
-    if (row.reps == null || row.reps < 1) {
+    // Ein Satz trägt Wiederholungen, Zeit oder Strecke (ab Schema 45).
+    const hasReps = row.reps != null && row.reps >= 1
+    const hasTime = row.durationS != null && row.durationS >= 1 && row.durationS <= 36000
+    const hasDist = row.distanceM != null && row.distanceM >= 1 && row.distanceM <= 100000
+    if (!hasReps && !hasTime && !hasDist) {
       skippedNoReps++
       continue
     }
-    if (row.reps > 100 || row.weightKg < 0 || row.weightKg > 1000) {
+    if ((row.reps != null && row.reps > 100) || row.weightKg < 0 || row.weightKg > 1000) {
       skippedInvalid++
       continue
     }
@@ -278,7 +293,10 @@ export function parseWorkoutExport(text: string): WorkoutImportReport | null {
           return {
             id: `${id}:${i}:${j}`,
             weightKg: Math.round(s.weightKg * 100) / 100,
-            reps: Math.round(s.reps as number),
+            reps: s.reps != null && s.reps >= 1 ? Math.round(s.reps) : null,
+            // Zeit und Strecke nur bei Sätzen ohne Wiederholungen; beide, wenn beide da sind (Laufband: 1,2 mi in 600 s).
+            ...(!(s.reps != null && s.reps >= 1) && s.durationS != null && s.durationS >= 1 && s.durationS <= 36000 ? { durationS: Math.round(s.durationS) } : {}),
+            ...(!(s.reps != null && s.reps >= 1) && s.distanceM != null && s.distanceM >= 1 && s.distanceM <= 100000 ? { distanceM: Math.round(s.distanceM) } : {}),
             rir: s.rir != null && s.rir >= 0 && s.rir <= 5 ? s.rir : null,
             ...(s.kind ? { kind: s.kind } : {}),
           }

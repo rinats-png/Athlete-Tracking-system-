@@ -29,6 +29,8 @@ import { cn } from '@/lib/utils'
  * Was hier NICHT steht: Vorgaben. Kein «3 × 8», kein «nächste Woche +2,5
  * kg». Der Editor hält fest, was war (§81).
  */
+type SetMode = 'reps' | 'time' | 'distance'
+
 export function WorkoutEditor({
   initial,
   onSave,
@@ -68,7 +70,11 @@ export function WorkoutEditor({
   const removeSet = (exId: string, setId: string) =>
     updateExercise(exId, (e) => ({ ...e, sets: e.sets.filter((s) => s.id !== setId) }))
 
-  const canSave = workout.exercises.some((e) => e.sets.some((s) => s.weightKg > 0 || s.reps > 0))
+  const canSave = workout.exercises.some((e) => e.sets.some((s) => s.weightKg > 0 || (s.reps ?? 0) > 0 || (s.durationS ?? 0) > 0 || (s.distanceM ?? 0) > 0))
+  // Wiederholungen, Zeit oder Strecke: genau eins trägt den Satz.
+  const modeOf = (set: StoredWorkoutSet): SetMode => (set.reps != null ? 'reps' : set.durationS != null ? 'time' : 'distance')
+  const switchMode = (exId: string, set: StoredWorkoutSet, mode: SetMode) =>
+    patchSet(exId, set.id, mode === 'reps' ? { reps: 8, durationS: null, distanceM: null } : mode === 'time' ? { reps: null, durationS: set.durationS ?? 30, distanceM: null } : { reps: null, durationS: null, distanceM: set.distanceM ?? 20 })
 
   return (
     <div className="space-y-4" data-testid="workout-editor">
@@ -161,12 +167,19 @@ export function WorkoutEditor({
                       />
                     </label>
                     <div className="text-[12px]">
-                      <span className="label-tag">{t('training.editor.reps')}</span>
+                      <div className="flex gap-1" role="radiogroup" aria-label={`${t('training.editor.set')} ${i + 1}: ${t('training.editor.modeLabel')}`}>
+                        {(['reps', 'time', 'distance'] as const).map((m) => (
+                          <button key={m} type="button" role="radio" aria-checked={modeOf(set) === m} data-testid={`set-mode-${m}`} onClick={() => modeOf(set) !== m && switchMode(ex.id, set, m)} className={cn('rounded-pill border px-2 py-0.5 text-[11px]', modeOf(set) === m ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line text-ink-secondary')}>
+                            {t(`training.editor.mode.${m}`)}
+                          </button>
+                        ))}
+                      </div>
+                      {set.reps != null ? (
                       <div className="mt-1 flex items-stretch border border-line bg-surface">
                         <button
                           type="button"
                           aria-label={`${t('training.editor.set')} ${i + 1}: ${t('training.editor.fewerReps')}`}
-                          onClick={() => patchSet(ex.id, set.id, { reps: Math.max(1, set.reps - 1) })}
+                          onClick={() => patchSet(ex.id, set.id, { reps: Math.max(1, (set.reps ?? 1) - 1) })}
                           className="min-h-11 w-10 text-ink-secondary hover:bg-accent-quiet"
                         >
                           <Minus size={14} aria-hidden className="mx-auto" />
@@ -177,12 +190,28 @@ export function WorkoutEditor({
                         <button
                           type="button"
                           aria-label={`${t('training.editor.set')} ${i + 1}: ${t('training.editor.moreReps')}`}
-                          onClick={() => patchSet(ex.id, set.id, { reps: Math.min(100, set.reps + 1) })}
+                          onClick={() => patchSet(ex.id, set.id, { reps: Math.min(100, (set.reps ?? 0) + 1) })}
                           className="min-h-11 w-10 text-ink-secondary hover:bg-accent-quiet"
                         >
                           <Plus size={14} aria-hidden className="mx-auto" />
                         </button>
                       </div>
+                      ) : (
+                        <input
+                          type="number"
+                          inputMode="numeric"
+                          min={1}
+                          max={modeOf(set) === 'time' ? 36000 : 100000}
+                          aria-label={`${t('training.editor.set')} ${i + 1}: ${t(modeOf(set) === 'time' ? 'training.editor.seconds' : 'training.editor.meters')}`}
+                          data-testid={`set-${modeOf(set)}`}
+                          value={(modeOf(set) === 'time' ? set.durationS : set.distanceM) ?? ''}
+                          onChange={(e) => {
+                            const v = Math.max(1, Math.round(Number(e.target.value) || 1))
+                            patchSet(ex.id, set.id, modeOf(set) === 'time' ? { durationS: Math.min(36000, v) } : { distanceM: Math.min(100000, v) })
+                          }}
+                          className="readout mt-1 min-h-11 w-full border border-line bg-surface px-2 text-[16px]"
+                        />
+                      )}
                     </div>
                     <TapScale
                       label={`${t('training.editor.set')} ${i + 1}: RIR`}
@@ -193,7 +222,7 @@ export function WorkoutEditor({
                     />
                     <div className="flex items-end justify-between gap-2 sm:flex-col sm:items-end">
                       <p className="readout text-[12px] text-ink-secondary" data-testid="set-e1rm">
-                        {set.weightKg > 0 ? (
+                        {set.weightKg > 0 && set.reps != null ? (
                           <>
                             e1RM {formatNumber(est, locale, 1)} kg
                             {set.reps > E1RM_RELIABLE_MAX_REPS && <span className="ml-1 text-ink-muted">{t('training.editor.e1rmUnsure')}</span>}

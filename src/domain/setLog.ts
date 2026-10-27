@@ -3,14 +3,15 @@ import type { StoredPlanCompletion, StoredTrainingBlock, StoredWorkout } from '@
 /**
  * Satz-Log des Session Players → Trainingslog.
  *
- * Der Player hält fest, was je Satz war (Parametervertrag der Übung). Sätze mit
- * Wiederholungen gehen zusätzlich als Workout ins Trainingslog, damit Verlauf
+ * Der Player hält fest, was je Satz war (Parametervertrag der Übung). Die Sätze
+ * gehen zusätzlich als Workout ins Trainingslog, damit Verlauf, Muskelkarte
  * und e1RM sie sehen — verbunden über `diarySessionId` mit der Tagebuch-
  * Einheit, die die Last trägt. Das Workout trägt darum weder Dauer noch RPE:
  * die Last entsteht an genau einer Stelle (Schicht S2).
  *
- * Zeit- und Streckensätze (Halten, Lauf, Schlitten) bleiben nur im Plan:
- * das Trainingslog kennt Gewicht × Wiederholungen, mehr nicht.
+ * Seit Schema 45 gehen auch Zeit- und Streckensätze mit (Halten, Tragen,
+ * Schlitten): ohne Wiederholungen, mit Dauer oder Strecke. Sie zählen als
+ * Arbeitssatz je Muskel, aber nicht ins Volumen in kg·Wdh und nicht in den e1RM.
  */
 
 export type SetLogEntry = StoredPlanCompletion['sets'][number]
@@ -19,7 +20,11 @@ export function workoutFromSets(
   sets: SetLogEntry[],
   ctx: { id: string; day: string; title: string; diarySessionId: string; now: string; newId: () => string; legacyOf: (exerciseId: string) => string | undefined },
 ): StoredWorkout | null {
-  const usable = sets.filter((s) => s.reps != null && s.reps >= 1 && s.reps <= 100)
+  const repsOk = (s: SetLogEntry) => s.reps != null && s.reps >= 1 && s.reps <= 100
+  const timeOk = (s: SetLogEntry) => s.durationS != null && s.durationS >= 1 && s.durationS <= 36000
+  const distOk = (s: SetLogEntry) => s.distanceM != null && s.distanceM >= 1 && s.distanceM <= 100000
+  // Ein Satz zählt mit Wiederholungen, mit Zeit oder mit Strecke (ab Schema 45).
+  const usable = sets.filter((s) => repsOk(s) || timeOk(s) || distOk(s))
   if (usable.length === 0) return null
   const groups = new Map<string, SetLogEntry[]>()
   for (const s of usable) {
@@ -36,7 +41,7 @@ export function workoutFromSets(
       sets: list
         .sort((a, b) => a.set - b.set)
         .slice(0, 20)
-        .map((s) => ({ id: ctx.newId(), weightKg: s.weightKg ?? 0, reps: s.reps as number, rir: s.rir != null && s.rir <= 5 ? s.rir : null, ...(s.kind ? { kind: s.kind } : {}) })),
+        .map((s) => ({ id: ctx.newId(), weightKg: s.weightKg ?? 0, reps: repsOk(s) ? (s.reps as number) : null, ...(!repsOk(s) && timeOk(s) ? { durationS: Math.round(s.durationS as number) } : {}), ...(!repsOk(s) && distOk(s) ? { distanceM: Math.round(s.distanceM as number) } : {}), rir: s.rir != null && s.rir <= 5 ? s.rir : null, ...(s.kind ? { kind: s.kind } : {}) })),
     }
   })
   return { id: ctx.id, day: ctx.day, title: ctx.title.slice(0, 60), exercises, durationMin: null, rpe: null, diarySessionId: ctx.diarySessionId, note: '', createdAt: ctx.now, updatedAt: ctx.now }

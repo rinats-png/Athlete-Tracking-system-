@@ -4491,8 +4491,8 @@
       "matched_other": "{{count}} Übungen Katalogübungen zugeordnet",
       "unmatched_one": "{{count}} Übung bleibt frei (Name nicht eindeutig im Katalog)",
       "unmatched_other": "{{count}} Übungen bleiben frei (Name nicht eindeutig im Katalog)",
-      "noReps_one": "{{count}} Satz ohne Wiederholungen (Zeit oder Strecke) nicht übernommen.",
-      "noReps_other": "{{count}} Sätze ohne Wiederholungen (Zeit oder Strecke) nicht übernommen.",
+      "noReps_one": "{{count}} Satz ohne Wiederholungen, Zeit oder Strecke nicht übernommen.",
+      "noReps_other": "{{count}} Sätze ohne Wiederholungen, Zeit oder Strecke nicht übernommen.",
       "invalid_one": "{{count}} Zeile ohne lesbares Datum oder mit unmöglichen Werten übersprungen.",
       "invalid_other": "{{count}} Zeilen ohne lesbares Datum oder mit unmöglichen Werten übersprungen.",
       "trimmed_one": "{{count}} Satz oder Übung über der Grenze von 20 je Einheit gekürzt.",
@@ -4502,7 +4502,15 @@
       "addedNone": "Nichts Neues: alle Einheiten waren schon da."
     },
     "editor": {
-      "kind": "Satz {{n}}: {{kind}} – Satzart wechseln"
+      "kind": "Satz {{n}}: {{kind}} – Satzart wechseln",
+      "modeLabel": "Art des Satzes",
+      "mode": {
+        "reps": "Wdh.",
+        "time": "Zeit",
+        "distance": "Strecke"
+      },
+      "seconds": "Sekunden",
+      "meters": "Meter"
     },
     "map": {
       "front": "Vorderseite",

@@ -35,7 +35,8 @@ export const E1RM_RELIABLE_MAX_REPS = 12
 
 /** Epley mit RIR. Ein Satz mit 1 Wdh bei RIR 0 IST der 1RM — dann keine Formel. */
 export function e1rm(set: Pick<StoredWorkoutSet, 'weightKg' | 'reps' | 'rir'>): number {
-  const effort = set.reps + (set.rir ?? 0)
+  // Sätze auf Zeit oder Strecke haben keine Wiederholungen; `hasLoad` lässt sie nicht hierher.
+  const effort = (set.reps ?? 0) + (set.rir ?? 0)
   if (effort <= 1) return set.weightKg
   return set.weightKg * (1 + effort / 30)
 }
@@ -45,8 +46,9 @@ export function isWorkSet(set: Pick<StoredWorkoutSet, 'kind'>): boolean {
   return set.kind !== 'warmup'
 }
 
+/** Gewicht × Wiederholungen. Ein Satz auf Zeit oder Strecke hat kein Volumen in kg·Wdh. */
 export function setVolume(set: Pick<StoredWorkoutSet, 'weightKg' | 'reps'>): number {
-  return set.weightKg * set.reps
+  return set.weightKg * (set.reps ?? 0)
 }
 
 export function workoutVolume(workout: Pick<StoredWorkout, 'exercises'>): number {
@@ -64,8 +66,14 @@ export function workoutSetCount(workout: Pick<StoredWorkout, 'exercises'>): numb
  * Sätze zählen weiter als Sätze (Volumen je Muskel, Arbeitssätze), nur
  * nicht als Bestwert.
  */
-export function hasLoad(set: Pick<StoredWorkoutSet, 'weightKg' | 'kind'>): boolean {
-  return set.weightKg > 0 && isWorkSet(set)
+export function hasLoad(set: Pick<StoredWorkoutSet, 'weightKg' | 'kind' | 'reps'>): boolean {
+  // Ein e1RM braucht Last UND Wiederholungen: ein Farmers Walk mit 2 × 32 kg über 40 m hat keinen.
+  return set.weightKg > 0 && set.reps != null && isWorkSet(set)
+}
+
+/** Satz auf Zeit oder Strecke statt Wiederholungen (ab Schema 45). */
+export function isTimedSet(set: Pick<StoredWorkoutSet, 'reps' | 'durationS' | 'distanceM'>): boolean {
+  return set.reps == null && ((set.durationS ?? 0) > 0 || (set.distanceM ?? 0) > 0)
 }
 
 /** Bester e1RM einer Übung innerhalb einer Einheit, oder null ohne belastete Sätze. */

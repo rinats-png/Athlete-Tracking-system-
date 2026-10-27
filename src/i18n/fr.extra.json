@@ -4491,8 +4491,8 @@
       "matched_other": "{{count}} exercices associés à des exercices du catalogue",
       "unmatched_one": "{{count}} exercice reste libre (nom non univoque dans le catalogue)",
       "unmatched_other": "{{count}} exercices restent libres (nom non univoque dans le catalogue)",
-      "noReps_one": "{{count}} série sans répétitions (durée ou distance) non importée.",
-      "noReps_other": "{{count}} séries sans répétitions (durée ou distance) non importées.",
+      "noReps_one": "{{count}} série sans répétitions, durée ni distance non importée.",
+      "noReps_other": "{{count}} séries sans répétitions, durée ni distance non importées.",
       "invalid_one": "{{count}} ligne sans date lisible ou avec des valeurs impossibles ignorée.",
       "invalid_other": "{{count}} lignes sans date lisible ou avec des valeurs impossibles ignorées.",
       "trimmed_one": "{{count}} série ou exercice au-delà de la limite de 20 par séance retiré.",
@@ -4502,7 +4502,15 @@
       "addedNone": "Rien de nouveau : toutes les séances étaient déjà là."
     },
     "editor": {
-      "kind": "Série {{n}} : {{kind}} – changer le type"
+      "kind": "Série {{n}} : {{kind}} – changer le type",
+      "modeLabel": "Type de série",
+      "mode": {
+        "reps": "Rép.",
+        "time": "Durée",
+        "distance": "Distance"
+      },
+      "seconds": "Secondes",
+      "meters": "Mètres"
     },
     "map": {
       "front": "Face avant",
