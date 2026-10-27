@@ -4472,6 +4472,16 @@
     },
     "editor": {
       "kind": "Sæt {{n}}: {{kind}} – skift sættype"
+    },
+    "map": {
+      "front": "Forside",
+      "back": "Bagside",
+      "region_one": "{{name}}: {{count}} arbejdssæt denne uge",
+      "region_other": "{{name}}: {{count}} arbejdssæt denne uge",
+      "hint": "Tryk på et område for antallet.",
+      "less": "lidt",
+      "more": "meget",
+      "relative": "I forhold til din mest belastede muskel denne uge, ikke et mål."
     }
   }
 }

@@ -4472,6 +4472,16 @@
     },
     "editor": {
       "kind": "Série {{n}} : {{kind}} – changer le type"
+    },
+    "map": {
+      "front": "Face avant",
+      "back": "Face arrière",
+      "region_one": "{{name}} : {{count}} série de travail cette semaine",
+      "region_other": "{{name}} : {{count}} séries de travail cette semaine",
+      "hint": "Touche une zone pour voir le nombre.",
+      "less": "peu",
+      "more": "beaucoup",
+      "relative": "Par rapport à ton muscle le plus sollicité cette semaine, pas un objectif."
     }
   }
 }

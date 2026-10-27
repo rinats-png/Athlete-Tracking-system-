@@ -31,6 +31,7 @@ Projekts selbst gelesen, nicht aus GitHub-Metadaten übernommen.*
 | GymCoach | MIT | Leser für FIT, GPX, TCX: Aufbau, Sicherheitsregeln, FIT-Testdateien (mit dem Garmin-FIT-SDK erzeugt) | `src/domain/activityFiles.ts`, `tests/activityFiles.spec.ts` |
 | GymCoach | MIT | Spalten und Formate der Strong- und Hevy-Exporte | `src/domain/workoutImport.ts` |
 | GymCoach | MIT | Hantel-Beladung (Scheiben je Seite) | `src/domain/plates.ts` |
+| MuscleMap (Melih Colpan) | MIT | Körperumrisse vorn/hinten, männlich/weiblich, für die Muskelkarte | `src/data/bodyMapPaths.ts`, `src/features/training/MuscleMap.tsx` |
 | free-exercise-db | Unlicense (gemeinfrei) | Englische Übungsnamen als Suchwörter und für die Zuordnung beim Import | `src/data/exerciseAliases.ts` |
 
 ## 3. Als Vorbild genutzt, kein Code

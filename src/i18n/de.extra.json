@@ -4472,6 +4472,16 @@
     },
     "editor": {
       "kind": "Satz {{n}}: {{kind}} – Satzart wechseln"
+    },
+    "map": {
+      "front": "Vorderseite",
+      "back": "Rückseite",
+      "region_one": "{{name}}: {{count}} Arbeitssatz diese Woche",
+      "region_other": "{{name}}: {{count}} Arbeitssätze diese Woche",
+      "hint": "Fläche antippen für die Zahl.",
+      "less": "wenig",
+      "more": "viel",
+      "relative": "Gemessen an deinem meistbelasteten Muskel dieser Woche, kein Zielwert."
     }
   }
 }

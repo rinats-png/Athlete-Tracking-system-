@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { lazy, Suspense, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowRight, Pencil, Plus, Trash2 } from 'lucide-react'
@@ -30,6 +30,9 @@ import { MuscleBars } from './MuscleBars'
 import { E1rmTrend } from './E1rmTrend'
 import { WorkoutImportPanel } from './WorkoutImportPanel'
 
+// Die Körperumrisse (rund 100 KB) kommen erst, wenn die Karte gezeigt wird.
+const MuscleMap = lazy(() => import('./MuscleMap'))
+
 function blank(day: string): StoredWorkout {
   const now = new Date().toISOString()
   return { id: newId(), day, title: '', exercises: [], durationMin: null, rpe: null, diarySessionId: null, note: '', createdAt: now, updatedAt: now }
@@ -54,7 +57,7 @@ const workoutImage = (w: StoredWorkout) => w.exercises.map((x) => exerciseImageU
 export function TrainingScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { workouts, saveWorkout, deleteWorkout, role } = useAppData()
+  const { workouts, saveWorkout, deleteWorkout, role, data } = useAppData()
   const today = toDay(new Date())
   // `?neu=1` (aus «Training starten → Etwas eintragen») öffnet gleich den Editor.
   const [params] = useSearchParams()
@@ -187,6 +190,11 @@ export function TrainingScreen() {
               <StatTile label={t('training.week.volume')} value={formatNumber(weekVolume, locale, 0)} unit="kg·Wdh" />
             </div>
             <MuscleBars sets={muscles} />
+            {weekSets > 0 && (
+              <Suspense fallback={null}>
+                <MuscleMap sets={muscles} sex={data.profile.sex} />
+              </Suspense>
+            )}
           </Panel>
 
           <WorkoutImportPanel />

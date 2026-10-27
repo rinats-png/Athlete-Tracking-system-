@@ -4472,6 +4472,16 @@
     },
     "editor": {
       "kind": "Set {{n}}: {{kind}} – byt settyp"
+    },
+    "map": {
+      "front": "Framsida",
+      "back": "Baksida",
+      "region_one": "{{name}}: {{count}} arbetsset den här veckan",
+      "region_other": "{{name}}: {{count}} arbetsset den här veckan",
+      "hint": "Tryck på ett område för antalet.",
+      "less": "lite",
+      "more": "mycket",
+      "relative": "I förhållande till din mest belastade muskel den här veckan, inget mål."
     }
   }
 }

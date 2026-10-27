@@ -4472,6 +4472,16 @@
     },
     "editor": {
       "kind": "Set {{n}}: {{kind}} – change set type"
+    },
+    "map": {
+      "front": "Front",
+      "back": "Back",
+      "region_one": "{{name}}: {{count}} working set this week",
+      "region_other": "{{name}}: {{count}} working sets this week",
+      "hint": "Tap an area for the number.",
+      "less": "less",
+      "more": "more",
+      "relative": "Relative to your most-trained muscle this week, not a target."
     }
   }
 }

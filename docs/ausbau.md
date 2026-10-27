@@ -178,6 +178,11 @@ zweites Anlegen bei erneutem Import. Sätze tragen eine Satzart (Aufwärmen,
 Drop; Schema 43); Aufwärmsätze zählen weder ins Volumen noch in den e1RM noch
 in die Sätze je Muskel. Englische Namen (`src/data/exerciseAliases.ts`) gelten
 auch in der Übungssuche und in der Suche über alles.
+
+**Muskelkarte.** Unter den Balken «Diese Woche» zeigt eine Körperkarte (vorn,
+hinten; Umriss nach Geschlecht im Profil) dieselben Arbeitssätze je Muskel.
+Gefärbt relativ zum meistbelasteten Muskel der Woche, ohne Zielbereich; die
+Zahl steht in den Balken und beim Antippen. Umrisse: MuscleMap (MIT).
 ### S3 · Cockpit und Decision-Log
 
 *Höchste Zahlungsbereitschaft.*

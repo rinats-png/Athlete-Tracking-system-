@@ -4472,6 +4472,16 @@
     },
     "editor": {
       "kind": "Set {{n}}: {{kind}} – settype wijzigen"
+    },
+    "map": {
+      "front": "Voorkant",
+      "back": "Achterkant",
+      "region_one": "{{name}}: {{count}} werkset deze week",
+      "region_other": "{{name}}: {{count}} werksets deze week",
+      "hint": "Tik op een vlak voor het aantal.",
+      "less": "weinig",
+      "more": "veel",
+      "relative": "Gemeten aan je meest belaste spier van deze week, geen streefwaarde."
     }
   }
 }
