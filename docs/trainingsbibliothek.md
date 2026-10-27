@@ -1,6 +1,6 @@
 # Trainingsbibliothek (Übungsdatenbank v1.1 + Programm-Seed v4.1)
 
-Stand: 9. Oktober 2026 (Seed v4.1, Kalender, Satz-Log, Ersatz). Gehört zu [training-engine.md](training-engine.md).
+Stand: 27. Oktober 2026 (Uhrzeit, Erinnerung, Meldungen an den Trainer, Schema 47); Grundlage 9. Oktober 2026 (Seed v4.1, Kalender, Satz-Log, Ersatz). Gehört zu [training-engine.md](training-engine.md).
 
 ## Quellen im Repo
 
@@ -73,7 +73,8 @@ geplanter Tag → neuer Tag); zurück auf den geplanten Tag löscht sie.
   hält ihn fest, wenn an einem anderen Tag trainiert wurde. Wochenprüfung
   und Bericht zählen darum richtig.
 - Export: «In den Gerätekalender» schreibt die offenen Termine als `.ics`
-  (ganztägig — die App kennt keine Uhrzeit und erfindet keine).
+  (ganztägig, solange keine Uhrzeit gesetzt ist — die App erfindet keine;
+  ab Schema 47 mit Uhrzeit und Alarm, siehe unten).
 
 **Satz-Log.** Im Player hat jede Übung (Bibliothek, Regel-Kraft, eigene) eine
 Zeile je Satz. Welche Felder (höchstens drei), sagt der Parametervertrag der
@@ -194,6 +195,48 @@ Vorbild openGym (AGPL, nur Idee, eigene Umsetzung).
 
 Prüffall: `tests/supersetRotation.spec.ts`.
 
+## Uhrzeit, Erinnerung, Meldungen an den Trainer (27. Oktober 2026, Schema 47)
+
+**Uhrzeit (Bereich 19).** Termine bekommen optional eine Uhrzeit: Standard am
+Block (`defaultTime`), je Einheit (`sessions[].time`) und je Termin
+(`moves[].time`, auch ohne Tageswechsel). Plankalender, Blockansicht und
+«Heute» zeigen sie. **Erinnerung** am Block (`reminder`: Vorlauf vor der
+Uhrzeit, Tageszeit für ganztägige Termine): mit Push über den Server
+(neue Tabelle `push_training`, nur Zeitpunkte, Aktion `training` der Funktion
+`push`), sonst lokal und nur bei offener App. **Gerätekalender:** der Export
+schreibt Uhrzeiten als UTC-Zeitpunkt und `VALARM`. Zwei Richtungen gehen in
+einer PWA nicht; ein abonnierbarer Kalender (webcal) ist als Folgeschritt
+beschrieben. Alles Weitere: [kalender-erinnerung.md](kalender-erinnerung.md).
+
+**Verschiebungen und Sätze beim Trainer (Bereich 17).** Neue vierte Freigabe
+an der Zuweisung: «Verschiebungen und Sätze an den Trainer melden». Mit ihr
+meldet der Block je erledigter Einheit den geplanten Tag und die erfassten
+Sätze (Name, Wdh., Gewicht, Zeit, Strecke, RPE/RIR — ohne Gerätekennungen,
+`domain/assignmentReport.ts`) und alle verschobenen Termine (von → nach,
+Uhrzeit). Der Trainer sieht sie unter «Fortschritt» (Zuweisen).
+
+- Vorgabe: an für neue Zuweisungen, nur wirksam mit «erledigt»; beim Annehmen
+  abwählbar, am Plan jederzeit schaltbar, mit Hinweis. Bestehende Zuweisungen
+  stehen auf aus (ihrer Freigabe fehlte diese Erweiterung).
+- Ausschalten stoppt künftige Meldungen (der Server verwirft sie zusätzlich)
+  und löscht die gemeldeten Verschiebungen, Sätze und geplanten Tage.
+- Server: Migration `20261027100000_plan_assignment_details.sql` — Spalte
+  `share_details`, Spalten `planned_day`/`sets` an den Ergebnissen, Tabelle
+  `plan_assignment_moves` mit RLS (Athlet liest eigene, keine
+  Schreibrichtlinie), Funktionen `set_plan_assignment_details`,
+  `report_plan_moves`, `coach_plan_moves`, erweitert `report_plan_completion`
+  (alter Aufruf bleibt gültig) und `coach_plan_progress`. Trainer liest nur
+  bei aktiver Verknüpfung und aktueller Freigabe.
+- Kennt der Server die Spalte noch nicht, liest die App die Zuweisungen
+  ohne sie und meldet nichts Zusätzliches.
+
+**Ergebnis an der Plan-Erledigung.** `completions[]` hat optional `rounds`,
+`reps`, `distanceM` (Grenzen wie die Tagebuch-Einheit, Schema 46);
+`completePlannedSession({ …, result })` nimmt sie an
+(`completionResultFields`). Die Oberfläche dazu folgt.
+
+Prüffall: `tests/kalenderErinnerung.spec.ts`.
+
 ## Offene Bereiche (nachzureichen)
 
 | # | Bereich | Was fehlt | Wer |
@@ -214,8 +257,8 @@ Prüffall: `tests/supersetRotation.spec.ts`.
 | 14 | Trainer-Zuweisung von Bibliotheksplänen | erledigt (27.10.): Prüffall über alle 16 Pläne (`tests/planLibraryAssign.spec.ts`). Gefunden und behoben: Bibliotheksübungen kamen als leere Einheiten an, Absichten wie METCON/MOBILITY/GPP wurden übersprungen. Beim Empfänger ist es eine eigene Einheit ohne Evidenz | — |
 | 15 | Olympisches Gewichtheben, Bodybuilding (Wettkampf) | im Seed bewusst nicht aufgenommen | Re-Evaluation |
 | 16 | 800 m / 1500 m | nutzen die 5-km-/10-km-Pläne als Basis, nicht disziplinspezifisch | Seed |
-| 17 | Verschiebungen beim Trainer | Die Rückmeldung einer Zuweisung (`plan_assignments`) meldet nur «erledigt» je Einheit und Tag; verschobene Termine und Sätze erscheinen dort nicht | Entscheidung (Freigabe Athlet) + Server |
+| 17 | Verschiebungen beim Trainer | gebaut (27.10., Schema 47): Freigabe «Verschiebungen und Sätze» (Vorgabe an, abschaltbar, löscht), geplanter Tag, Sätze und verschobene Termine beim Trainer. **Offen:** Migration `20261027100000_plan_assignment_details.sql` einspielen (vor dem Ausliefern der App, sonst bleibt die Freigabe aus); Satz in der Datenschutzerklärung («Pläne vom Trainer») | Einspielen + Rechtstext |
 | 18 | Blockansicht | erledigt (27.10.): jede Einheit zeigt ihr Datum, «verschoben vom …», erledigt/offen/verpasst; Reihenfolge-Pläne zeigen «Einheit A» | — |
-| 19 | Uhrzeit und Erinnerung | Termine sind ganztägig; Uhrzeit, Push-Erinnerung am Trainingstag und Abgleich mit dem Gerätekalender (zwei Richtungen) fehlen | Entscheidung + Bau |
+| 19 | Uhrzeit und Erinnerung | gebaut (27.10., Schema 47): Uhrzeit je Block/Einheit/Termin, Erinnerung per Push (`push_training`) oder lokal bei offener App, Kalenderexport mit Uhrzeit und Alarm. **Offen:** Migration `20261027110000_push_training.sql` und Funktion `push` einspielen; Rechtstext (Zeitpunkte an den Server); zwei Richtungen mit dem Gerätekalender gehen in einer PWA nicht; webcal-Abo als Folgeschritt beschrieben ([kalender-erinnerung.md](kalender-erinnerung.md)) | Einspielen + Entscheidung (webcal) |
 | 20 | Wettkämpfe und Tests im Kalender | erledigt (27.10.): Plankalender zeigt Wettkampf aus dem Profil, Testtage, Diagnostiktermine und fällige Nachmessungen (`domain/calendarEvents.ts`). Mehrere Wettkämpfe gibt es im Profil nicht, nur einen | — |
 | 21 | Verfügbarkeit | keine Sperrtage (Urlaub, Krankheit) und keine Wochenvorlage «an welchen Tagen kann ich» für automatisches Umplanen | Entscheidung + Bau |

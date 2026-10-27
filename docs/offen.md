@@ -27,6 +27,7 @@ Stand: 27. Oktober 2026
 | Reaktionszeit als eigener Test (mit Geräteangabe, ohne Bewertung)? | im Check-in abgelehnt, Entscheidung offen |
 | Ruhiges Design: Navigation (4 Bereiche + Start, «Mehr» hinter Avatar) ok? Titelfotos weg? | Entwurf und Regeln in `docs/design-ruhig.md` |
 | Pages/Actions bei privatem Repo prüfen | GitHub Pages braucht dafür einen bezahlten Plan; Actions-Minuten zählen |
+| Migrationen `20261027100000_plan_assignment_details.sql` und `20261027110000_push_training.sql` einspielen, Funktion `push` ausliefern; Datenschutztext (Zeitpunkte der Trainingserinnerung, Verschiebungen und Sätze an den Trainer) | Bereiche 17 und 19; App-Teil liegt mit Schema 47 bereit |
 
 ## Wartet auf mich
 
@@ -42,7 +43,8 @@ Stand: 27. Oktober 2026
 ## Aus `docs/trainingsbibliothek.md` («Offene Bereiche»)
 
 - Erledigt am 27.10.: 7, 8, 11, 12, 14, 18, 20.
-- Mit deiner Entscheidung baubar: 4 (Inhalte in 8 Sprachen), 9 (adaptive Anpassung für eigene Pläne), 10 (Planempfehlung nach dem Tor), 17 (Verschiebungen beim Trainer), 19 (Uhrzeit und Erinnerung).
+- Gebaut am 27.10. (Schema 47), Server noch nicht eingespielt: 17 (Verschiebungen und Sätze beim Trainer), 19 (Uhrzeit und Erinnerung).
+- Mit deiner Entscheidung baubar: 4 (Inhalte in 8 Sprachen), 9 (adaptive Anpassung für eigene Pläne), 10 (Planempfehlung nach dem Tor), webcal-Abo des Plankalenders (Folgeschritt, `docs/kalender-erinnerung.md`).
 - Nur bei Rechteklärung: 13 (Medien).
 - Befund an den Seed-Autor (Bereich 7): Entlastungswochen von HYROX Performance 12 W und Powerlifting Peak 8 W liegen außerhalb des Bandes ihrer Regel.
 

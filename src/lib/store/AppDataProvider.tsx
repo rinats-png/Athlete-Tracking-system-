@@ -49,6 +49,7 @@ import {
   type StoredPlanCompletion,
 } from './localStore'
 import { workoutFromSets } from '@/domain/setLog'
+import { completionResultFields } from '@/domain/workoutResult'
 import { applySubstitution } from '@/domain/adaptation'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
 import { AUDIT_LIMIT, emptyAthlete, type DiaryOptionalField } from './schema'
@@ -172,7 +173,7 @@ export interface AppDataValue {
   saveTrainingBlock: (block: StoredTrainingBlock) => void
   deleteTrainingBlock: (id: string) => void
   /** Eine geplante Einheit als erledigt eintragen: Block und Tagebuch (Last) in einem Schritt. */
-  completePlannedSession: (input: { blockId: string; sessionId: string; day: string; durationMin: number; rpe: number; kind: 'strength' | 'endurance'; hr?: { avg: number; max: number } | null; feedback?: number | null; pain?: boolean; planDay?: string | null; sets?: StoredPlanCompletion['sets']; swaps?: StoredPlanCompletion['swaps']; title?: string; substitutions?: { from: string; fromName: string; to: string; toName: string }[] }) => void
+  completePlannedSession: (input: { blockId: string; sessionId: string; day: string; durationMin: number; rpe: number; kind: 'strength' | 'endurance'; hr?: { avg: number; max: number } | null; feedback?: number | null; pain?: boolean; planDay?: string | null; sets?: StoredPlanCompletion['sets']; swaps?: StoredPlanCompletion['swaps']; title?: string; substitutions?: { from: string; fromName: string; to: string; toName: string }[]; result?: { rounds?: number | null; reps?: number | null; distanceM?: number | null } | null }) => void
   /** Freies Training (ohne Termin im Plan): Einheit ins Tagebuch, Sätze ins Trainingslog. Hakt keinen Termin ab. */
   logFreeSession: (input: { day: string; title: string; durationMin: number; rpe: number; kind: 'strength' | 'endurance'; sets?: StoredPlanCompletion['sets']; result?: { rounds?: number; reps?: number; distanceM?: number }; note?: string }) => void
   /** Aktivitäten aus einem Import übernehmen; schon vorhandene (gleiche Kennung) bleiben, wie sie sind. Gibt die Zahl neuer zurück. */
@@ -801,7 +802,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const current = storeRef.current
         commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, trainingBlocks: a.trainingBlocks.filter((b) => b.id !== id) } : a)) })
       },
-      completePlannedSession: ({ blockId, sessionId, day, durationMin, rpe, kind, hr, feedback, pain, planDay, sets, swaps, title, substitutions }) => {
+      completePlannedSession: ({ blockId, sessionId, day, durationMin, rpe, kind, hr, feedback, pain, planDay, sets, swaps, title, substitutions, result }) => {
         const current = storeRef.current
         const now = new Date().toISOString()
         commitStore({
@@ -817,7 +818,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             const diary = existing
               ? a.diary.map((e) => (e.day === day ? { ...e, sessions: [...e.sessions, session], updatedAt: now } : e))
               : [...a.diary, { id: newId(), day, weightKg: null, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [session], note: '', createdAt: now, updatedAt: now }]
-            const completion = { sessionId, day, durationMin, rpe, diarySessionId, avgHr: hr?.avg ?? null, maxHr: hr?.max ?? null, feedback: feedback ?? null, pain: pain ?? false, planDay: planned === day ? null : planned, sets: (sets ?? []).slice(0, 160), swaps: (swaps ?? []).slice(0, 12) }
+            const completion = { sessionId, day, durationMin, rpe, diarySessionId, avgHr: hr?.avg ?? null, maxHr: hr?.max ?? null, feedback: feedback ?? null, pain: pain ?? false, planDay: planned === day ? null : planned, sets: (sets ?? []).slice(0, 160), swaps: (swaps ?? []).slice(0, 12), ...completionResultFields(result) }
             // Sätze mit Wiederholungen auch ins Trainingslog (Verlauf, e1RM); die Last bleibt beim Tagebuch.
             const workout = workoutFromSets(completion.sets, { id: newId(), day, title: title ?? '', diarySessionId, now, newId, legacyOf: (id) => REGISTRY_TO_LEGACY[id] })
             // Ersatz «auch künftig»: in den folgenden Einheiten tauschen, als neue Planversion (rücknehmbar).

@@ -6,10 +6,11 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { blockEndDay, blockReport, blockWeek, nextBlockSuggestion, occurrences, openSessionsOn, overrideSession, sessionInWeek, shownBlock, weekChecks } from '@/domain/trainingBlock'
+import { blockEndDay, blockReport, blockWeek, nextBlockSuggestion, occurrences, openSessionsOn, overrideSession, sessionInWeek, setSessionTime, shownBlock, weekChecks } from '@/domain/trainingBlock'
 import { AdjustPanel } from '@/features/library/AdjustPanel'
 import { planAssignEnabled } from '@/lib/planAssign'
 import { AssignmentShares } from '@/features/plan/AssignmentShares'
+import { TimeReminderPanel } from '@/features/plan/TimeReminderPanel'
 import { PlanExportButton, SaveTemplateButton } from '@/features/plan/PlanFileTools'
 import { SessionWhy } from '@/features/plan/SessionWhy'
 import { blockText, sessionName, sessionSource, verdictLine } from '@/features/plan/planText'
@@ -93,6 +94,7 @@ export function BlockScreen() {
       )}
 
       {!readOnly && <AssignmentShares block={block} />}
+      {!readOnly && <TimeReminderPanel block={block} />}
 
       <Panel className="mb-4" data-testid="block-week">
         {readOnly && <p className="px-4 pt-3 text-[12px] text-ink-secondary" data-testid="block-closed">{t('block.closedNote')}</p>}
@@ -135,11 +137,19 @@ export function BlockScreen() {
                 return (
                   <p className="mt-0.5 flex flex-wrap gap-x-2 text-[12px] text-ink-secondary" data-testid={`block-date-${s.id}`}>
                     <span>{d(o.date)}</span>
+                    {o.time && <span data-testid={`block-time-${s.id}`}>{t('cal.time.at', { time: o.time })}</span>}
                     {o.moved && <span className="text-accent-text" data-testid={`block-moved-${s.id}`}>{t('cal.movedFrom', { date: dm(o.planned) })}</span>}
                     {o.done ? <span>{t('cal.done')}</span> : o.date < today ? <span className="text-warning">{t('cal.missed')}</span> : <span>{t('cal.open')}</span>}
                   </p>
                 )
               })()}
+              {!readOnly && !s.removed && (
+                <label className="mt-1 flex flex-wrap items-center gap-2 text-[12px] text-ink-secondary">
+                  <span>{t('cal.remind.sessionTime')}</span>
+                  <input type="time" value={s.time ?? ''} onChange={(e) => { const r = setSessionTime(block, s.id, e.target.value === '' ? null : e.target.value, new Date().toISOString()); if (r.ok) saveTrainingBlock(r.block) }} data-testid={`block-session-time-${s.id}`} className="min-h-11 rounded-md border border-line bg-surface px-2 text-[16px]" />
+                  {!s.time && <span>{block.defaultTime ? t('cal.remind.inheritAt', { time: block.defaultTime }) : t('cal.time.none')}</span>}
+                </label>
+              )}
               {s.blocks.map((b, i) => (
                 <p key={i} className="mt-1 text-[14px]">{blockText(b, t)}</p>
               ))}

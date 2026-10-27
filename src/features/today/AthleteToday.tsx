@@ -113,6 +113,7 @@ function TodayWithData() {
             <PhotoCard image={sessionImage(plan.open.session)} className="min-h-[250px] p-4" data-testid="today-start">
               <span className="label-tag">
                 {t('look.today.label')}
+                {plan.open.time && <span data-testid="today-time">{` · ${t('cal.time.at', { time: plan.open.time })}`}</span>}
                 {plan.open.session.plannedDurationMin != null && ` · ${t('athleteToday.session.minutes', { minutes: plan.open.session.plannedDurationMin })}`}
               </span>
               <span className="mt-1 font-display text-[34px] leading-none font-bold">{sessionName(plan.open.session, t)}</span>
@@ -174,6 +175,7 @@ function TodayWithData() {
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[14px]">{sessionName(plan.upcoming.session, t)}</span>
                     <span className="block text-[12px] text-ink-secondary">
+                      {plan.upcoming.time && `${t('cal.time.at', { time: plan.upcoming.time })} · `}
                       {t(`plan.intent.${plan.upcoming.session.primaryIntent}`)}
                       {plan.upcoming.session.plannedDurationMin != null && ` · ${t('athleteToday.session.minutes', { minutes: plan.upcoming.session.plannedDurationMin })}`}
                     </span>

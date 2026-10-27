@@ -78,3 +78,23 @@ export function clockRoundsDone(spec: ClockSpec, state: ClockState | null, amrap
   if (state.done) return spec.rounds
   return Math.max(0, state.round - (state.phase?.kind === 'work' || state.phase?.kind === 'prep' ? 1 : 0))
 }
+
+/**
+ * Ergebnis an der Plan-Erledigung (Schema 47): dieselben Felder und Grenzen
+ * wie an der Tagebuch-Einheit. Werte außerhalb werden in die Grenzen gebracht,
+ * Unbrauchbares und Leeres fällt weg (leer = nicht erfasst).
+ */
+export function completionResultFields(r: { rounds?: unknown; reps?: unknown; distanceM?: unknown } | null | undefined): { rounds?: number; reps?: number; distanceM?: number } {
+  if (!r) return {}
+  const clamp = (v: unknown, max: number, int: boolean): number | null => {
+    if (v == null || v === '') return null
+    const n = Number(v)
+    if (!Number.isFinite(n)) return null
+    const c = Math.min(max, Math.max(0, n))
+    return int ? Math.round(c) : c
+  }
+  const rounds = clamp(r.rounds, 1000, true)
+  const reps = clamp(r.reps, 100000, true)
+  const distanceM = clamp(r.distanceM, 1_000_000, false)
+  return { ...(rounds != null ? { rounds } : {}), ...(reps != null ? { reps } : {}), ...(distanceM != null ? { distanceM } : {}) }
+}

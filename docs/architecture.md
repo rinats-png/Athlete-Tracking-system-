@@ -309,6 +309,7 @@ ein zweiter gebaut.
 | Texte der Inhalte (Testnamen …) | `{ de, en }` im Datenmodul + `src/i18n/content/<lang>.json` |
 | Gesundheitsdaten verschlüsseln | `src/lib/health/crypto.ts` |
 | Erinnerungen versenden | Edge Function `push` + Cron |
+| Termine eines Blocks (Datum, Uhrzeit, Verschiebung) und Erinnerungszeitpunkte | `src/domain/trainingBlock.ts` (`occurrences`), `src/domain/trainingReminder.ts`; Ortszeit → Zeitpunkt nur in `src/lib/trainingReminders.ts` |
 | Farben, Flächen, Tiefe | `src/styles/theme.css` (Tokens) |
 | Vertrag einer abgeleiteten Kennzahl (Stichprobe, Konfidenz, Warnungen, Fassung) | `src/domain/metricContract.ts` → `buildMetric()` |
 | Hinweise (Regeln, Belege, Sperrfristen, Zustand) | `src/domain/insightEngine.ts` (`INSIGHT_RULES`); Zustand in `athlete.insightState` |

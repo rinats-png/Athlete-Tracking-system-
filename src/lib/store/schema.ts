@@ -18,7 +18,7 @@ import { FOCUS_HARD_LIMIT, FOCUS_NOTE_MAX } from '@/domain/trainingFocus'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 46
+export const CURRENT_SCHEMA_VERSION = 47
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -36,6 +36,9 @@ const isoDate = z
 const dayString = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/, 'Erwartet YYYY-MM-DD')
+
+/** Uhrzeit «HH:MM» (24 Stunden, Ortszeit des Geräts), ab Version 47 für Trainingstermine. */
+const timeString = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/)
 
 /**
  * Leistungsniveau. Grob und ehrlich gestuft: feinere Abstufungen liessen sich
@@ -791,6 +794,8 @@ const plannedSessionSchema = z.object({
   coachModified: z.boolean().default(false),
   coachModificationReason: z.string().max(200).nullable().default(null),
   removed: z.boolean().default(false),
+  /** Uhrzeit der Einheit (ab Version 47), gilt für alle ihre Termine; fehlt = Standard des Blocks bzw. ganztägig. */
+  time: timeString.nullable().optional(),
 })
 /**
  * Ein erfasster Satz im Session Player. `part` ist die Position der Übung in
@@ -839,6 +844,14 @@ const planCompletionSchema = z.object({
   sets: z.array(planSetLogSchema).max(160).default([]),
   /** Übungen, die in dieser Einheit ersetzt wurden (nur heute). */
   swaps: z.array(planSwapSchema).max(12).default([]),
+  /**
+   * Ergebnis der Einheit (ab Version 47), gleiche Grenzen wie an der
+   * Tagebuch-Einheit (Version 46, `domain/workoutResult.ts`): Runden,
+   * Wiederholungen gesamt, Strecke in Metern. Leer = nicht erfasst.
+   */
+  rounds: z.number().int().min(0).max(1000).nullish(),
+  reps: z.number().int().min(0).max(100000).nullish(),
+  distanceM: finite.min(0).max(1_000_000).nullish(),
 })
 /**
  * Eine übernommene Anpassung eines Bibliotheksplans: was sich änderte, unter
@@ -910,8 +923,10 @@ const trainingBlockSchema = z.object({
    * Verschobene Termine einzelner Einheiten (Kalender): die Einheit, die am
    * geplanten Tag `from` stand, liegt jetzt auf `to`. Gilt nur für diesen einen
    * Termin; die Serie bleibt. Ohne Grund — der Athlet plant seine Woche selbst.
+   * Ab Version 47 kann ein Eintrag auch nur die Uhrzeit dieses Termins ändern
+   * (`to` = `from`, `time` gesetzt); `time: null` heißt «an diesem Tag ohne Uhrzeit».
    */
-  moves: z.array(z.object({ sessionId: z.string().min(1).max(80), from: dayString, to: dayString, at: isoDate })).max(400).default([]),
+  moves: z.array(z.object({ sessionId: z.string().min(1).max(80), from: dayString, to: dayString, at: isoDate, time: timeString.nullable().optional() })).max(400).default([]),
   status: z.enum(['active', 'closed']).default('active'),
   /**
    * Rotation statt Wochentage (ab Version 44): Die Einheiten folgen einander
@@ -919,6 +934,15 @@ const trainingBlockSchema = z.object({
    * welchem Wochentag trainiert wird. Fehlt das Feld, gelten die Wochentage.
    */
   rotation: z.boolean().optional(),
+  /** Standard-Uhrzeit aller Einheiten des Blocks (ab Version 47); fehlt = ganztägig. */
+  defaultTime: timeString.nullable().optional(),
+  /**
+   * Erinnerung am Trainingstag (ab Version 47): `leadMin` Minuten vor der
+   * Uhrzeit des Termins; Termine ohne Uhrzeit um `dayAt`. Fehlt = keine
+   * Erinnerung. Wie sie ankommt (Push oder nur bei offener App), steht in
+   * docs/kalender-erinnerung.md.
+   */
+  reminder: z.object({ leadMin: z.number().int().min(0).max(720), dayAt: timeString }).nullable().optional(),
   createdAt: isoDate,
   updatedAt: isoDate,
 })
@@ -2117,6 +2141,13 @@ export const MIGRATIONS: Migration[] = [
     describe: 'Ergebnis an der Tagebuch-Einheit: Runden, Wiederholungen, Strecke (Abschluss nach Uhr, Lauf, Kamera)',
     // Bestehende Einheiten haben kein Ergebnis; die neuen Felder sind optional.
     run: (data: any) => ({ ...data, version: 46 }),
+  },
+  {
+    from: 46,
+    to: 47,
+    describe: 'Uhrzeit je Block, Einheit und Termin, Erinnerung am Trainingstag; Ergebnis (Runden, Wiederholungen, Strecke) an der Plan-Erledigung',
+    // Alle Felder sind neu und optional: bestehende Termine bleiben ganztägig, ohne Erinnerung, ohne Ergebnis.
+    run: (data: any) => ({ ...data, version: 47 }),
   },
 ]
 

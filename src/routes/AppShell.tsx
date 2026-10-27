@@ -11,6 +11,7 @@ import { usePageTracking } from '@/features/shared/usePageTracking'
 import { AnalyticsConsentStrip } from '@/features/shared/AnalyticsConsent'
 import { AdminBar } from '@/features/admin/AdminLink'
 import { usePushDueSync } from '@/features/push/usePushDueSync'
+import { useTrainingReminders } from '@/features/push/useTrainingReminders'
 import { WhatsNewDialog } from '@/features/whatsNew/WhatsNewDialog'
 import { useAutoSync } from '@/features/shared/useAutoSync'
 import { SyncAttentionNotice } from '@/features/shared/SyncAttentionNotice'
@@ -44,6 +45,7 @@ export function AppShell() {
   const { pathname } = useLocation()
   useOverdueNotice()
   usePushDueSync()
+  useTrainingReminders()
   const syncAttention = useAutoSync()
   usePageTracking(pathname)
   const { mode, storageBlocked, role, loadReport } = useAppData()

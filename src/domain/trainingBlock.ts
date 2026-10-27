@@ -133,7 +133,18 @@ export interface Occurrence {
   date: string
   moved: boolean
   done: boolean
+  /**
+   * Uhrzeit «HH:MM» (Ortszeit) oder `null` = ganztägig (ab Schema 47). Reihenfolge:
+   * Uhrzeit dieses Termins (`moves[].time`), der Einheit (`session.time`), des Blocks (`defaultTime`).
+   */
+  time: string | null
 }
+
+/** Uhrzeit, die ein Termin ohne eigene Angabe erbt: die der Einheit, sonst die des Blocks. */
+export const inheritedTime = (block: Pick<StoredTrainingBlock, 'defaultTime'>, session: Pick<StoredPlannedSession, 'time'>): string | null => session.time ?? block.defaultTime ?? null
+
+/** Gültige Uhrzeit «HH:MM» (24 Stunden)? */
+export const isTime = (v: unknown): v is string => typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v)
 
 /**
  * Alle Termine des Blocks, nach Datum sortiert (gestrichene fehlen).
@@ -154,11 +165,16 @@ export function occurrences(block: StoredTrainingBlock, today?: string): Occurre
       if (session.removed || !sessionInWeek(session, week, block.weeks)) continue
       const planned = sessionDate(block, week, session.day)
       const move = moves.find((m) => m.sessionId === session.id && m.from === planned)
-      out.push({ session, week, planned, date: move?.to ?? planned, moved: move != null, done: isDone(block, session.id, planned) != null })
+      const date = move?.to ?? planned
+      const time = move && move.time !== undefined ? move.time : inheritedTime(block, session)
+      out.push({ session, week, planned, date, moved: date !== planned, done: isDone(block, session.id, planned) != null, time })
     }
   }
-  return out.sort((a, b) => a.date.localeCompare(b.date) || a.session.day - b.session.day)
+  return out.sort(byDateTime)
 }
+
+/** Nach Tag, dann Uhrzeit (ganztägig zuerst), dann Stelle in der Woche. */
+const byDateTime = (a: Occurrence, b: Occurrence) => a.date.localeCompare(b.date) || (a.time ?? '').localeCompare(b.time ?? '') || a.session.day - b.session.day
 
 /** Rotation: Reihenfolge Woche für Woche, darin nach Stelle; Erledigtes der Reihe nach zugeordnet. */
 function rotationOccurrences(block: StoredTrainingBlock, today?: string): Occurrence[] {
@@ -174,7 +190,7 @@ function rotationOccurrences(block: StoredTrainingBlock, today?: string): Occurr
     const k = seq.findIndex((x, i) => !taken.has(i) && x.session.id === c.sessionId)
     if (k < 0) continue
     taken.add(k)
-    out.push({ session: seq[k].session, week: seq[k].week, planned: c.planDay ?? c.day, date: c.day, moved: false, done: true })
+    out.push({ session: seq[k].session, week: seq[k].week, planned: c.planDay ?? c.day, date: c.day, moved: false, done: true, time: inheritedTime(block, seq[k].session) })
   }
   const last = out.reduce((m, o) => (o.date > m ? o.date : m), addDays(block.startDay, -1))
   let anchor = addDays(last, 1)
@@ -186,9 +202,9 @@ function rotationOccurrences(block: StoredTrainingBlock, today?: string): Occurr
     if (taken.has(i)) return
     const date = addDays(anchor, Math.round((n * 7) / perWeek))
     n++
-    out.push({ session: x.session, week: x.week, planned: date, date, moved: false, done: false })
+    out.push({ session: x.session, week: x.week, planned: date, date, moved: false, done: false, time: inheritedTime(block, x.session) })
   })
-  return out.sort((a, b) => a.date.localeCompare(b.date) || a.session.day - b.session.day)
+  return out.sort(byDateTime)
 }
 
 /** Termine an einem Kalendertag. */
@@ -238,7 +254,7 @@ export function findOpenOccurrence(block: StoredTrainingBlock, sessionId: string
 /** Wie weit ein Termin nach Blockende noch liegen darf: zwei Wochen zum Nachholen. */
 export const MOVE_GRACE_DAYS = 14
 
-export type MoveError = 'unknown_occurrence' | 'done' | 'past' | 'out_of_range' | 'two_key' | 'nothing_changed'
+export type MoveError = 'unknown_occurrence' | 'done' | 'past' | 'out_of_range' | 'two_key' | 'nothing_changed' | 'bad_time'
 export type MoveWarning = 'key_adjacent' | 'event_close' | 'crowded' | 'outside_block'
 
 /**
@@ -265,21 +281,70 @@ export function moveWarnings(block: StoredTrainingBlock, sessionId: string, plan
  * zwei Wochen nach Blockende. Gesperrt sind nur Erledigtes, die Vergangenheit
  * und zwei Schlüsseleinheiten an einem Tag (Planungsregel 1). Zurück auf den
  * geplanten Tag löscht die Verschiebung.
+ *
+ * Uhrzeit (ab Schema 47): `time` setzt die Uhrzeit dieses einen Termins
+ * («HH:MM» oder `null` = ganztägig); fehlt der Wert, bleibt die bisherige.
+ * Nur die Uhrzeit zu ändern (`to` = jetziger Tag) ist erlaubt. Entspricht sie
+ * der geerbten Uhrzeit (Einheit, Block), wird sie nicht eigens gespeichert.
  */
-export function moveOccurrence(block: StoredTrainingBlock, sessionId: string, planned: string, to: string, today: string, now: string): { ok: true; block: StoredTrainingBlock } | { ok: false; error: MoveError } {
+export function moveOccurrence(block: StoredTrainingBlock, sessionId: string, planned: string, to: string, today: string, now: string, time?: string | null): { ok: true; block: StoredTrainingBlock } | { ok: false; error: MoveError } {
   // Rotation: Termine folgen dem Training, da gibt es nichts zu verschieben.
   if (block.rotation) return { ok: false, error: 'unknown_occurrence' }
+  if (time != null && !isTime(time)) return { ok: false, error: 'bad_time' }
   const all = occurrences(block)
   const self = all.find((o) => o.session.id === sessionId && o.planned === planned)
   if (!self) return { ok: false, error: 'unknown_occurrence' }
   if (self.done) return { ok: false, error: 'done' }
-  if (to === self.date) return { ok: false, error: 'nothing_changed' }
+  const timeChanged = time !== undefined && time !== self.time
+  if (to === self.date && !timeChanged) return { ok: false, error: 'nothing_changed' }
   if (to < today) return { ok: false, error: 'past' }
   if (dayNum(to) > dayNum(blockEndDay(block)) + MOVE_GRACE_DAYS) return { ok: false, error: 'out_of_range' }
-  if (self.session.highIntensity && all.some((o) => o !== self && o.date === to && o.session.highIntensity)) return { ok: false, error: 'two_key' }
-  const rest = (block.moves ?? []).filter((m) => !(m.sessionId === sessionId && m.from === planned))
-  const moves = to === planned ? rest : [...rest, { sessionId, from: planned, to, at: now }]
+  if (to !== self.date && self.session.highIntensity && all.some((o) => o !== self && o.date === to && o.session.highIntensity)) return { ok: false, error: 'two_key' }
+  const old = (block.moves ?? []).find((m) => m.sessionId === sessionId && m.from === planned)
+  const rest = (block.moves ?? []).filter((m) => m !== old)
+  // Eigene Uhrzeit nur, wo sie von der geerbten abweicht.
+  const wanted = time !== undefined ? time : old?.time
+  const ownTime = wanted !== undefined && wanted !== inheritedTime(block, self.session) ? { time: wanted } : {}
+  const moves = to === planned && !('time' in ownTime) ? rest : [...rest, { sessionId, from: planned, to, at: now, ...ownTime }]
   return { ok: true, block: { ...block, moves: moves.slice(-400), updatedAt: now } }
+}
+
+/** Einen Termin ganz auf den Plan zurücksetzen: geplanter Tag, geerbte Uhrzeit. */
+export function resetOccurrence(block: StoredTrainingBlock, sessionId: string, planned: string, now: string): StoredTrainingBlock {
+  const moves = (block.moves ?? []).filter((m) => !(m.sessionId === sessionId && m.from === planned))
+  return moves.length === (block.moves ?? []).length ? block : { ...block, moves, updatedAt: now }
+}
+
+export type TimeResult = { ok: true; block: StoredTrainingBlock } | { ok: false; error: 'bad_time' | 'unknown_session' }
+
+/**
+ * Uhrzeit einer Einheit setzen (alle ihre Termine; `null` = Standard des
+ * Blocks). Kein Grund nötig: die Uhrzeit ändert weder Tag noch Dosis.
+ * Termine mit eigener Uhrzeit (`moves[].time`) behalten sie.
+ */
+export function setSessionTime(block: StoredTrainingBlock, sessionId: string, time: string | null, now: string): TimeResult {
+  if (time != null && !isTime(time)) return { ok: false, error: 'bad_time' }
+  if (!block.sessions.some((s) => s.id === sessionId)) return { ok: false, error: 'unknown_session' }
+  const sessions = block.sessions.map((s) => {
+    if (s.id !== sessionId) return s
+    const { time: _drop, ...rest } = s
+    return time == null ? rest : { ...rest, time }
+  })
+  return { ok: true, block: { ...block, sessions, updatedAt: now } }
+}
+
+/** Standard-Uhrzeit des Blocks (`null` = ganztägig). */
+export function setBlockTime(block: StoredTrainingBlock, time: string | null, now: string): TimeResult {
+  if (time != null && !isTime(time)) return { ok: false, error: 'bad_time' }
+  const { defaultTime: _drop, ...rest } = block
+  return { ok: true, block: { ...(time == null ? rest : { ...rest, defaultTime: time }), updatedAt: now } }
+}
+
+/** Erinnerung am Trainingstag ein (Vorlauf in Minuten, Uhrzeit für Termine ohne Uhrzeit) oder aus (`null`). */
+export function setReminder(block: StoredTrainingBlock, reminder: { leadMin: number; dayAt: string } | null, now: string): TimeResult {
+  if (reminder && (!isTime(reminder.dayAt) || !Number.isInteger(reminder.leadMin) || reminder.leadMin < 0 || reminder.leadMin > 720)) return { ok: false, error: 'bad_time' }
+  const { reminder: _drop, ...rest } = block
+  return { ok: true, block: { ...(reminder ? { ...rest, reminder: { leadMin: reminder.leadMin, dayAt: reminder.dayAt } } : rest), updatedAt: now } }
 }
 
 export interface WeekCheck {

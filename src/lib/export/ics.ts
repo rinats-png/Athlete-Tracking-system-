@@ -108,25 +108,49 @@ export function buildIcs(due: DueTest[], locale: AppLocale, now: Date = new Date
 }
 
 /**
- * Trainingstermine als Kalenderdatei (Plankalender). Ganztägig wie oben: die
- * App kennt keine Uhrzeit des Trainings und erfindet keine. Die UID hängt am
+ * Trainingstermine als Kalenderdatei (Plankalender). Die UID hängt am
  * geplanten Termin, damit ein erneuter Import einen verschobenen Termin
  * ersetzt statt verdoppelt.
+ *
+ * UHRZEIT (ab Schema 47): Ein Termin ohne Uhrzeit bleibt ganztägig — die App
+ * erfindet keine. Hat er eine, steht er als Zeitpunkt in UTC in der Datei
+ * (`DTSTART:…Z`), umgerechnet aus der Ortszeit des Geräts (`start`). So ist
+ * er in jedem Kalender eindeutig, auch ohne mitgelieferte Zeitzonenregeln
+ * (VTIMEZONE); der Kalender zeigt ihn in seiner Ortszeit. `X-WR-TIMEZONE`
+ * nennt zusätzlich die Zeitzone des Geräts. Dauer: geplante Minuten, sonst 60.
+ *
+ * ERINNERUNG: `alarm.minutesBefore` vor einem Termin mit Uhrzeit,
+ * `alarm.dayAt` («HH:MM») am Tag eines ganztägigen Termins (VALARM).
  */
-export function buildPlanIcs(events: { uid: string; date: string; title: string; description: string }[], now: Date = new Date()): string {
+export interface PlanIcsEvent {
+  uid: string
+  date: string
+  title: string
+  description: string
+  /** Beginn als Zeitpunkt (aus Tag + Uhrzeit in Ortszeit); fehlt = ganztägig. */
+  start?: Date | null
+  durationMin?: number | null
+  alarm?: { minutesBefore: number; dayAt: string } | null
+}
+
+export function buildPlanIcs(events: PlanIcsEvent[], now: Date = new Date(), timeZone?: string): string {
   const lines: string[] = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//KYDON//Training Plan//DE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH']
+  if (timeZone) lines.push(fold(`X-WR-TIMEZONE:${timeZone}`))
   for (const e of events) {
-    lines.push(
-      'BEGIN:VEVENT',
-      fold(`UID:${e.uid}@kydon-plan`),
-      `DTSTAMP:${stamp(now)}`,
-      `DTSTART;VALUE=DATE:${e.date.replace(/-/g, '')}`,
-      `DTEND;VALUE=DATE:${plusOneDay(e.date).replace(/-/g, '')}`,
-      fold(`SUMMARY:${escape(e.title)}`),
-      fold(`DESCRIPTION:${escape(e.description)}`),
-      'TRANSP:TRANSPARENT',
-      'END:VEVENT',
-    )
+    const timed = e.start != null && !Number.isNaN(e.start.getTime())
+    lines.push('BEGIN:VEVENT', fold(`UID:${e.uid}@kydon-plan`), `DTSTAMP:${stamp(now)}`)
+    if (timed) {
+      const end = new Date(e.start!.getTime() + Math.max(1, e.durationMin ?? 60) * 60_000)
+      lines.push(`DTSTART:${stamp(e.start!)}`, `DTEND:${stamp(end)}`)
+    } else {
+      lines.push(`DTSTART;VALUE=DATE:${e.date.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${plusOneDay(e.date).replace(/-/g, '')}`)
+    }
+    lines.push(fold(`SUMMARY:${escape(e.title)}`), fold(`DESCRIPTION:${escape(e.description)}`), timed ? 'TRANSP:OPAQUE' : 'TRANSP:TRANSPARENT')
+    if (e.alarm) {
+      const trigger = timed ? (e.alarm.minutesBefore > 0 ? `-PT${e.alarm.minutesBefore}M` : 'PT0S') : `PT${Number(e.alarm.dayAt.slice(0, 2))}H${Number(e.alarm.dayAt.slice(3, 5))}M`
+      lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', `TRIGGER;RELATED=START:${trigger}`, fold(`DESCRIPTION:${escape(e.title)}`), 'END:VALARM')
+    }
+    lines.push('END:VEVENT')
   }
   lines.push('END:VCALENDAR')
   return `${lines.join('\r\n')}\r\n`
