@@ -38,7 +38,8 @@ def vorbereiten(eingabe: str | Path, ziel: str | Path, max_hoehe: int | None = N
         vf.insert(0, f"scale=-2:'min({max_hoehe},ih)'")
     befehl = [ffmpeg_pfad(), "-y", "-loglevel", "error", "-i", str(eingabe),
               "-map", "0:v:0", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "14",
-              "-fps_mode", "passthrough", "-vf", ",".join(vf), str(ziel)]
+              "-fps_mode", "passthrough", "-enc_time_base", "demux", "-video_track_timescale", "90000",
+              "-vf", ",".join(vf), str(ziel)]
     subprocess.run(befehl, check=True)
     return ziel
 

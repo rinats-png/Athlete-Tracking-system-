@@ -253,12 +253,20 @@ def analysiere_lauf(t: np.ndarray, P_bild: np.ndarray, C: np.ndarray,
     schwelle = 0.04 * beinlaenge
     schritte = []
     for t_grob, s in grob:
+        bew, fen = _standbewegung(t, Q, s, t_grob, T, steht, rausch_grob)
         sch = {"t_grob": t_grob, "seite": s, "boden_winkel": startwinkel(t_grob),
-               "bewegung_winkel": _standbewegung(t, Q, s, t_grob, T, steht, rausch_grob)}
+               "bewegung_winkel": bew, "stand_fenster": fen}
         if _stand_messen(t, Q, sch, T, schwelle, fussw_roh[s], opt):
             schritte.append(sch)
     if len(schritte) < 2:
         return {"fehler": "Zu wenige Bodenkontakte erkannt.", "richtung": richtung}
+    # Wanderrichtung über die Nachbarschritte (±3) mitteln: die Kamera dreht
+    # langsam, das Rauschen eines einzelnen Schritts nicht
+    bew = [x["bewegung_winkel"] for x in schritte]
+    for k, sch in enumerate(schritte):
+        nb = [b for b in bew[max(0, k - 3):k + 4] if b is not None]
+        sch["bewegung_winkel"] = float(np.median(nb)) if len(nb) >= max(2, len(bew[max(0, k - 3):k + 4]) // 2) else None
+    _drift_mitteln(schritte)
     # Rauschen und Schwelle aus Durchgang 1, dann den flachen Stand mit der
     # richtigen Schwelle noch einmal suchen (Bodenrichtung = Startwert).
     rest = np.concatenate([x["rest"] for x in schritte if len(x["rest"])] or [np.array([])])
@@ -272,6 +280,7 @@ def analysiere_lauf(t: np.ndarray, P_bild: np.ndarray, C: np.ndarray,
     # Bodenlinie neu – die flachen Fenster bleiben dabei fest. (Würde man sie
     # mitwandern lassen, schaukelt sich ein Fehler auf: falsche Bodenlinie ->
     # Fenster rutscht ins Fersenheben -> Bodenlinie noch schiefer.)
+    _drift_mitteln(schritte)
     boden_info = _bodenlinie(schritte, beinlaenge, opt.stativ)
     for sch in schritte:
         sch["flach_fest"] = True
@@ -329,6 +338,15 @@ def analysiere_lauf(t: np.ndarray, P_bild: np.ndarray, C: np.ndarray,
     return ergebnis
 
 
+def _drift_mitteln(schritte):
+    """Senkrechte Drift der Standlinie über die Nachbarschritte (±3) mitteln."""
+    b = [x.get("drift_lokal", np.nan) for x in schritte]
+    for k, sch in enumerate(schritte):
+        nb = [v for v in b[max(0, k - 3):k + 4] if np.isfinite(v)]
+        if nb:
+            sch["drift_gemittelt"] = float(np.median(nb))
+
+
 def _steht_maske(t, Q, T):
     """Je Bild: welcher Fuß steht (wahrscheinlich)? Der schwingende Fuß ist im
     Bild immer schneller vorn als der stehende – unabhängig davon, ob die
@@ -342,7 +360,8 @@ def _steht_maske(t, Q, T):
 
 
 def _standbewegung(t, Q, s, t_grob, T, steht, noise_px):
-    """Richtung, in der der stehende Fuß durchs Bild wandert (Grad), oder None.
+    """(Richtung, in der der stehende Fuß durchs Bild wandert (Grad) oder None,
+        Bildindizes des Standfensters der Großzehe oder None).
 
     Zieht die Kamera mit, wandert ein Fuß am Boden entlang der Bodenlinie
     durchs Bild. Senkrecht dazu gemessen bleibt seine Höhe im Stand
@@ -357,7 +376,7 @@ def _standbewegung(t, Q, s, t_grob, T, steht, noise_px):
     m = (t >= t_grob - 0.1 * T) & (t <= t_grob + 0.8 * T) & steht[s]
     j = np.where(m)[0]
     if len(j) < 3:
-        return None
+        return None, None
     p = Q[:, H.GROSSZEHE[s]]
     beste = None
     for a in j:
@@ -370,14 +389,14 @@ def _standbewegung(t, Q, s, t_grob, T, steht, noise_px):
             continue
         richt, _, rest = G.gerade_tls(q)
         if beste is None or rest < beste[0]:
-            beste = (rest, richt, q)
+            beste = (rest, richt, q, w)
     if beste is None:
-        return None
-    _, richt, q = beste
+        return None, None
+    _, richt, q, w = beste
     spanne = float(np.ptp((q - q.mean(0)) @ richt))
     if spanne < 20 * max(noise_px, 1.0):
-        return None
-    return float(np.degrees(np.arctan2(richt[1], richt[0])))
+        return None, w
+    return float(np.degrees(np.arctan2(richt[1], richt[0]))), w
 
 
 def _laufender_median(t, y, halbbreite):
@@ -475,10 +494,14 @@ def _gelenk_fit(tt, h, a, schwelle, fenster_s, rueckwaerts=True):
     breite = max(fenster_s, 3.5 * dt_bild)
     # Suchbereich: zwei Bilder vor dem ersten Bodenbild bis 0,1 Schrittzeit
     # danach (zwischen Schwelle und 0 kann der Fuß noch in der Luft sein)
+    # Der Fuß kann unter der Schwelle noch in der Luft sein (langsamer
+    # Anflug, Rauschen): deshalb reicht der Suchbereich weit hinter das erste
+    # Bodenbild (bzw. vor das letzte).
+    weit = max(1.5 * fenster_s, 4 * dt_bild)
     if rueckwaerts:
-        lo_t, hi_t = tt[max(a - 2, 0)], min(tt[a] + 0.4 * fenster_s, tt[-1])
+        lo_t, hi_t = tt[max(a - 2, 0)], min(tt[a] + weit, tt[-1])
     else:
-        lo_t, hi_t = max(tt[a] - 0.4 * fenster_s, tt[0]), tt[min(a + 2, n - 1)]
+        lo_t, hi_t = max(tt[a] - weit, tt[0]), tt[min(a + 2, n - 1)]
     beste = None
     grob_raster = np.arange(lo_t, hi_t + 1e-9, 0.002)
     for durchgang in (0, 1):
@@ -499,11 +522,11 @@ def _gelenk_kosten(tt, h, tk, breite, schwelle, rueckwaerts, beste):
     """Fehlerquadratsumme des Knickmodells für einen Knickzeitpunkt tk."""
     if rueckwaerts:
         luft = (tt < tk) & (tt >= tk - breite)
-        boden = (tt >= tk) & (tt <= tk + breite) & (h <= schwelle)
+        boden = (tt >= tk) & (tt <= tk + breite)
         d = tk - tt
     else:
         luft = (tt > tk) & (tt <= tk + breite)
-        boden = (tt <= tk) & (tt >= tk - breite) & (h <= schwelle)
+        boden = (tt <= tk) & (tt >= tk - breite)
         d = tt - tk
     luft &= np.isfinite(h)
     boden &= np.isfinite(h)
@@ -522,45 +545,50 @@ def _gelenk_kosten(tt, h, tk, breite, schwelle, rueckwaerts, beste):
 def _stand_messen(t, Q, sch, T, schwelle, fussw, opt):
     """Bodenkontakt eines Schritts bildgenau aus der Höhe von Ferse und Zehe.
 
-    Höhe = Abstand entlang der Bodennormalen zur „Bodenspur“. Die Bodenspur ist
-    das laufende untere Viertel des jeweils tiefsten Fußpunkts beider Füße
-    (±0,75 Schrittzeiten): im Stand liegt immer ein Fuß am Boden, also folgt
-    sie dem Boden im Bild – und damit auch einem senkrechten Kameraschwenk –,
-    ohne ein Weltsystem zu brauchen.
+    Höhe = Abstand entlang der Höhenrichtung n_h zur Standlinie DIESES Fußes.
+    Die Standlinie ist die Lage der Großzehe im Stand (Fenster, in dem sie am
+    geradesten wandert), als Gerade über die Zeit: So wird eine langsame
+    senkrechte Kameradrift mitgeführt. Ihre Steigung wird über die
+    Nachbarschritte gemittelt (die Kamera driftet langsam, das Rauschen eines
+    Schritts nicht).
+    n_h steht senkrecht auf der Wanderrichtung des stehenden Fußes, wenn die
+    Kamera mitzieht, sonst senkrecht auf der Bodenlinie.
     """
     s = sch["seite"]
     g = G.richtung_aus_winkel(sch["boden_winkel"])
-    # Höhenrichtung: senkrecht zur Wanderung des stehenden Fußes, wenn die
-    # Kamera mitzieht; sonst senkrecht zur Bodenlinie
     bw_h = sch.get("bewegung_winkel")
     n_h = G.normale(G.richtung_aus_winkel(bw_h if bw_h is not None else sch["boden_winkel"]))
     tg = sch["t_grob"]
+    fenster = sch.get("stand_fenster")
+    if fenster is None or len(fenster) < 2:
+        return False
     lo = np.searchsorted(t, tg - 1.3 * T)
     hi = np.searchsorted(t, tg + 1.6 * T)
     idx = np.arange(lo, hi)
     if len(idx) < 6:
         return False
     tt = t[idx]
-    qa = {}
-    # Höhe: Ferse und Großzehe (die Zehenspitze berührt den Boden; die
-    # Fußmitte aus Groß- und Kleinzehe dient nur für den Winkel)
-    for seite in "LR":
-        qa[("F", seite)] = Q[idx, H.FERSE[seite]] @ n_h
-        qa[("Z", seite)] = Q[idx, H.GROSSZEHE[seite]] @ n_h
-    stapel = np.stack(list(qa.values()))
-    tief = np.full(stapel.shape[1], np.nan)
-    da = np.any(np.isfinite(stapel), axis=0)
-    tief[da] = np.nanmin(stapel[:, da], axis=0)
-    spur = _untere_huelle(tt, tief)
-    hf = qa[("F", s)] - spur
-    hz = qa[("Z", s)] - spur
-    # Standniveau je Punkt: Median der unteren 30 % im Bereich um den Aufsatz
-    m = (tt >= tg - 0.45 * T) & (tt <= tg + 1.0 * T)
-    for h in (hf, hz):
-        w = h[m & np.isfinite(h)]
-        if len(w) < 3:
-            return False
-        h -= np.median(w[w <= np.percentile(w, 30)])
+    q_f = Q[idx, H.FERSE[s]] @ n_h
+    q_z = Q[idx, H.GROSSZEHE[s]] @ n_h
+    qw = Q[fenster, H.GROSSZEHE[s]] @ n_h
+    tw = t[fenster]
+    ok = np.isfinite(qw)
+    if ok.sum() < 2:
+        return False
+    t_ref = float(np.mean(tw[ok]))
+    b_lokal = float(np.polyfit(tw[ok] - t_ref, qw[ok], 1)[0]) if ok.sum() >= 3 else 0.0
+    sch["drift_lokal"] = b_lokal
+    b = sch.get("drift_gemittelt", b_lokal)
+    a = float(np.mean(qw[ok] - b * (tw[ok] - t_ref)))
+    linie = a + b * (tt - t_ref)
+    hz = q_z - linie
+    hf = q_f - linie
+    # Ferse: eigenes Standniveau (Median der unteren 30 % um den Aufsatz)
+    m = (tt >= tg - 0.45 * T) & (tt <= tg + 1.0 * T) & np.isfinite(hf)
+    if m.sum() < 3:
+        return False
+    w = hf[m]
+    hf = hf - np.median(w[w <= np.percentile(w, 30)])
     # Bodenkontakt der Zehe: längster Lauf am Boden, der im Suchbereich beginnt
     such = (tt >= tg - 0.45 * T) & (tt <= tg + 0.6 * T)
     kand = []
@@ -574,6 +602,12 @@ def _stand_messen(t, Q, sch, T, schwelle, fussw, opt):
     if not kand:
         return False
     t_ic, name, _, _ = min(kand)
+    if len(kand) == 2:
+        # Setzen Ferse und Zehe (fast) gleichzeitig auf, wäre das Minimum
+        # zweier verrauschter Schätzungen systematisch zu früh: dann mitteln.
+        dt_bild = float(np.median(np.diff(tt)))
+        if abs(kand[0][0] - kand[1][0]) < 1.5 * dt_bild:
+            t_ic, name = 0.5 * (kand[0][0] + kand[1][0]), "Ferse und Zehe"
     sch["t_aufsatz"] = float(t_ic)
     sch["aufsatz_punkt"] = name
     # Abdruck: Ende des Bodenlaufs der Zehe
@@ -884,7 +918,7 @@ def nach_json(erg: dict) -> dict:
         if isinstance(x, dict):
             return {k: sauber(v) for k, v in x.items()
                     if k not in ("punkte_norm", "kurven", "t", "getauscht", "hoehen_idx",
-                                 "hoehe_ferse", "hoehe_zehe", "rest", "flach_idx", "hoehen_t", "g")}
+                                 "hoehe_ferse", "hoehe_zehe", "rest", "flach_idx", "hoehen_t", "g", "stand_fenster")}
         if isinstance(x, (list, tuple)):
             return [sauber(v) for v in x]
         if isinstance(x, np.ndarray):

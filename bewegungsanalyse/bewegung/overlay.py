@@ -76,7 +76,7 @@ class Zeichner:
         self.f_klein = _schrift(_SANS, 17 * k)
         self.f_klein_fett = _schrift(_SANS_FETT, 17 * k)
         self.f_text = _schrift(_SANS, 24 * k)
-        self.f_wert = _schrift(_MONO, 46 * k)
+        self.f_wert = _schrift(_MONO, 40 * k)
         self.f_mono = _schrift(_MONO, 22 * k)
         self.f_mono_klein = _schrift(_MONO, 18 * k)
 
@@ -168,7 +168,11 @@ class Zeichner:
         for (x, y, dx, dy) in ((x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)):
             d.line([(x, y), (x + dx * L, y)], fill=f, width=b)
             d.line([(x, y), (x, y + dy * L)], fill=f, width=b)
-        self.gesperrt(d, (x0, y0 - 24 * self.k), text, self.f_klein, WEISS + (220,))
+        if text:
+            bt = self.breite_gesperrt(d, text, self.f_klein)
+            tx = float(np.clip(x0, self.rand, self.W - self.rand - bt))
+            ty = float(np.clip(y0 - 24 * self.k, self.rand, self.H - self.rand))
+            self.gesperrt(d, (tx, ty), text, self.f_klein, WEISS + (220,))
 
     def skelett(self, ebene, segmente, gelenke):
         """segmente: Liste ((p, q), farbe); gelenke: Liste p. Zweimal je Strich."""
@@ -213,8 +217,8 @@ class Zeichner:
         for kc in kacheln:
             tb = self.breite_gesperrt(d, kc["titel"], self.f_klein)
             rb = self.breite_gesperrt(d, kc["rang"], self.f_klein_fett)
-            zweizeilig = tb + rb + 30 * k > w - 34 * k
-            h = int((92 + (20 if zweizeilig else 0)) * k)
+            zweizeilig = tb + rb + 24 * k > w - 38 * k
+            h = int((80 + (20 if zweizeilig else 0)) * k)
             if y + h > unten_frei:
                 break
             farbe = kc["rang_farbe"]
@@ -229,7 +233,7 @@ class Zeichner:
                 wy = y + 32 * k
             d.text((x0 + 22 * k, wy), kc["wert"], font=self.f_wert, fill=WEISS)
             wb = d.textlength(kc["wert"], font=self.f_wert)
-            d.text((x0 + 30 * k + wb, wy + 22 * k), kc["einheit"], font=self.f_klein, fill=GRAU)
+            d.text((x0 + 30 * k + wb, wy + 19 * k), kc["einheit"], font=self.f_klein, fill=GRAU)
             y += h + abstand
         return y
 
@@ -237,7 +241,7 @@ class Zeichner:
                  y_beschriftung=""):
         """Verlaufsdiagramm unten über die Breite; Satz und Kleingedrucktes IN der Platte."""
         k, m = self.k, self.rand
-        h = int(300 * k)
+        h = self.diagramm_hoehe()
         y0 = self.H - m - h
         self.platte(ebene, (m, y0, self.W - m, self.H - m))
         d = ImageDraw.Draw(ebene)
@@ -246,7 +250,7 @@ class Zeichner:
             bw = self.breite_gesperrt(d, y_beschriftung, self.f_klein)
             self.gesperrt(d, (self.W - m - 22 * k - bw, y0 + 12 * k), y_beschriftung, self.f_klein, GRAU)
         fx0, fx1 = m + 22 * k, self.W - m - 22 * k
-        fy0, fy1 = y0 + 40 * k, y0 + 180 * k
+        fy0, fy1 = y0 + 40 * k, y0 + h - 120 * k
         gut = np.isfinite(y)
         if gut.sum() >= 2:
             lo, hi = np.nanpercentile(y, 1), np.nanpercentile(y, 99)
@@ -268,10 +272,14 @@ class Zeichner:
                               outline=(10, 10, 12, 255), width=max(1, int(1.5 * k)))
             xc = X(t_jetzt)
             d.line([(xc, fy0 - 4 * k), (xc, fy1 + 4 * k)], fill=AKZENT + (255,), width=max(1, int(2 * k)))
-        d.text((m + 22 * k, y0 + 194 * k), satz, font=self.f_text, fill=WEISS)
+        d.text((m + 22 * k, y0 + h - 106 * k), satz, font=self.f_text, fill=WEISS)
         for j, z in enumerate(klein[:3]):
-            d.text((m + 22 * k, y0 + (230 + 22 * j) * k), z, font=self.f_klein, fill=GRAU)
+            d.text((m + 22 * k, y0 + h - (72 - 22 * j) * k), z, font=self.f_klein, fill=GRAU)
         return y0
+
+    def diagramm_hoehe(self) -> int:
+        """Höhe der Diagrammplatte; im Querformat flacher, damit die Füße frei bleiben."""
+        return int(min(300 * self.k, 0.22 * self.H))
 
     def auflegen(self, bild_bgr: np.ndarray, ebene: Image.Image) -> np.ndarray:
         grund = Image.fromarray(bild_bgr[..., ::-1]).convert("RGBA")
