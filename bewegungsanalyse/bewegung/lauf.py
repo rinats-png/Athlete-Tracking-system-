@@ -44,6 +44,7 @@ class LaufOptionen:
     anflug_anteil: float = 0.15           # Fenster der Anflug-Geraden
     min_bildrate_kontaktzeit: float = 100.0
     fusstausch_reparieren: bool = True    # nur für die Prüfung abschaltbar
+    stativ: bool = False                  # Kamera stand fest (Bodenlinie über mehrere Schritte)
 
 
 # ---------------------------------------------------------------------------
@@ -235,6 +236,10 @@ def analysiere_lauf(t: np.ndarray, P_bild: np.ndarray, C: np.ndarray,
     fussw_roh = {s: G.winkel_gegen_boden(_fussmitte(Q, s) - Q[:, H.FERSE[s]], np.array([1.0, 0.0]))
                  for s in "LR"}
 
+    # ---- Wanderung des stehenden Fußes im Bild (nur für die Höhen) ------
+    steht = _steht_maske(t, Q, T)
+    rausch_grob = float(np.nanmedian(np.abs(np.diff(Q[:, H.GROSSZEHE["L"], 1], 2)))) / 2.0
+
     # ---- Startwert der Bodenlinie: häufigster Fußwinkel ------------------
     # Ein Fuß liegt rund ein Drittel der Zeit flach und still; der häufigste
     # Winkel der Fußlinie (beide Füße, gleitend über ±1,5 s) ist deshalb ein
@@ -248,21 +253,32 @@ def analysiere_lauf(t: np.ndarray, P_bild: np.ndarray, C: np.ndarray,
     schwelle = 0.04 * beinlaenge
     schritte = []
     for t_grob, s in grob:
-        sch = {"t_grob": t_grob, "seite": s, "boden_winkel": startwinkel(t_grob)}
+        sch = {"t_grob": t_grob, "seite": s, "boden_winkel": startwinkel(t_grob),
+               "bewegung_winkel": _standbewegung(t, Q, s, t_grob, T, steht, rausch_grob)}
         if _stand_messen(t, Q, sch, T, schwelle, fussw_roh[s], opt):
             schritte.append(sch)
     if len(schritte) < 2:
         return {"fehler": "Zu wenige Bodenkontakte erkannt.", "richtung": richtung}
-    sigma_fuss = float("nan")
-    for durchgang in range(3):
-        boden_info = _bodenlinie(schritte, beinlaenge)
-        rest = np.concatenate([x["rest"] for x in schritte if len(x["rest"])] or [np.array([])])
-        sigma_fuss = float(np.sqrt(np.mean(rest**2))) if len(rest) else float("nan")
-        schwelle = max(3 * sigma_fuss if np.isfinite(sigma_fuss) else 0.0, 0.01 * beinlaenge)
-        schritte = [sch for sch in schritte
-                    if _stand_messen(t, Q, sch, T, schwelle, fussw_roh[sch["seite"]], opt)]
-        if len(schritte) < 2:
-            return {"fehler": "Zu wenige Bodenkontakte erkannt.", "richtung": richtung}
+    # Rauschen und Schwelle aus Durchgang 1, dann den flachen Stand mit der
+    # richtigen Schwelle noch einmal suchen (Bodenrichtung = Startwert).
+    rest = np.concatenate([x["rest"] for x in schritte if len(x["rest"])] or [np.array([])])
+    sigma_fuss = float(np.sqrt(np.mean(rest**2))) if len(rest) else float("nan")
+    schwelle = max(3 * sigma_fuss if np.isfinite(sigma_fuss) else 0.0, 0.01 * beinlaenge)
+    schritte = [sch for sch in schritte
+                if _stand_messen(t, Q, sch, T, schwelle, fussw_roh[sch["seite"]], opt)]
+    if len(schritte) < 2:
+        return {"fehler": "Zu wenige Bodenkontakte erkannt.", "richtung": richtung}
+    # Bodenlinie aus den flachen Ständen; danach Aufsatz und Abdruck mit der
+    # Bodenlinie neu – die flachen Fenster bleiben dabei fest. (Würde man sie
+    # mitwandern lassen, schaukelt sich ein Fehler auf: falsche Bodenlinie ->
+    # Fenster rutscht ins Fersenheben -> Bodenlinie noch schiefer.)
+    boden_info = _bodenlinie(schritte, beinlaenge, opt.stativ)
+    for sch in schritte:
+        sch["flach_fest"] = True
+    schritte = [sch for sch in schritte
+                if _stand_messen(t, Q, sch, T, schwelle, fussw_roh[sch["seite"]], opt)]
+    if len(schritte) < 2:
+        return {"fehler": "Zu wenige Bodenkontakte erkannt.", "richtung": richtung}
     for sch in schritte:
         _werte(t, Q, C, sch, T, fussw_roh[sch["seite"]], opt)
     boden_info["rauschen_hoehe_px"] = sigma_fuss
@@ -313,6 +329,69 @@ def analysiere_lauf(t: np.ndarray, P_bild: np.ndarray, C: np.ndarray,
     return ergebnis
 
 
+def _steht_maske(t, Q, T):
+    """Je Bild: welcher Fuß steht (wahrscheinlich)? Der schwingende Fuß ist im
+    Bild immer schneller vorn als der stehende – unabhängig davon, ob die
+    Kamera steht oder mitzieht."""
+    vx = {}
+    for s in "LR":
+        x = S.lokal_polynom(t, Q[:, H.GROSSZEHE[s], 0], 0.05 * T)
+        vx[s] = np.gradient(x, t)
+    links = vx["L"] < vx["R"]
+    return {"L": links, "R": ~links}
+
+
+def _standbewegung(t, Q, s, t_grob, T, steht, noise_px):
+    """Richtung, in der der stehende Fuß durchs Bild wandert (Grad), oder None.
+
+    Zieht die Kamera mit, wandert ein Fuß am Boden entlang der Bodenlinie
+    durchs Bild. Senkrecht dazu gemessen bleibt seine Höhe im Stand
+    konstant – genau das braucht die Höhe für Aufsatz und Abdruck. Steht die
+    Kamera, wandert er nicht (None), dann gilt die Bodenlinie.
+
+    Gemessen an der Großzehe (liegt bis zum Abdruck am Boden). Gesucht wird im
+    Bereich um den groben Aufsatz das Fenster (0,3 Schrittzeiten), in dem die
+    Zehe am geradesten wandert: Am Boden ist ihre Bildbahn eine Gerade, beim
+    Absenken oder Abheben nicht.
+    """
+    m = (t >= t_grob - 0.1 * T) & (t <= t_grob + 0.8 * T) & steht[s]
+    j = np.where(m)[0]
+    if len(j) < 3:
+        return None
+    p = Q[:, H.GROSSZEHE[s]]
+    beste = None
+    for a in j:
+        w = j[(t[j] >= t[a]) & (t[j] <= t[a] + 0.3 * T)]
+        if len(w) < 3 or t[w[-1]] - t[w[0]] < 0.25 * T:
+            continue
+        q = p[w]
+        q = q[np.all(np.isfinite(q), axis=1)]
+        if len(q) < 3:
+            continue
+        richt, _, rest = G.gerade_tls(q)
+        if beste is None or rest < beste[0]:
+            beste = (rest, richt, q)
+    if beste is None:
+        return None
+    _, richt, q = beste
+    spanne = float(np.ptp((q - q.mean(0)) @ richt))
+    if spanne < 20 * max(noise_px, 1.0):
+        return None
+    return float(np.degrees(np.arctan2(richt[1], richt[0])))
+
+
+def _laufender_median(t, y, halbbreite):
+    out = np.full_like(y, np.nan)
+    for i, ti in enumerate(t):
+        lo = np.searchsorted(t, ti - halbbreite, "left")
+        hi = np.searchsorted(t, ti + halbbreite, "right")
+        w = y[lo:hi]
+        w = w[np.isfinite(w)]
+        if len(w):
+            out[i] = np.median(w)
+    return out
+
+
 def _doppelte_entfernen(schritte, T):
     aus = []
     for sch in sorted(schritte, key=lambda x: (x["seite"], x["t_aufsatz"] if np.isfinite(x["t_aufsatz"]) else 1e9)):
@@ -321,6 +400,29 @@ def _doppelte_entfernen(schritte, T):
             continue
         aus.append(sch)
     return sorted(aus, key=lambda x: x["t_aufsatz"] if np.isfinite(x["t_aufsatz"]) else 1e9)
+
+
+def _untere_huelle(tt, y, ordnung=1, durchgaenge=6):
+    """Gerade (über die Zeit) entlang der unteren Hülle von y.
+
+    y ist der jeweils tiefste Fußpunkt beider Füße. Im Stand liegt er am
+    Boden, im Flug darüber. Eine Gerade durch die unteren Punkte folgt also
+    dem Boden im Bild – einschließlich einer gleichmäßigen Drift der Kamera
+    und des Rests eines Kameraschwenks – über das kurze Fenster eines Schritts.
+    """
+    m = np.isfinite(y)
+    if m.sum() < 4:
+        return np.full_like(y, np.nanmedian(y))
+    x = tt - tt.mean()
+    for _ in range(durchgaenge):
+        k = np.polyfit(x[m], y[m], ordnung)
+        r = y - np.polyval(k, x)
+        grenze = np.percentile(r[m], 40)
+        m_neu = np.isfinite(y) & (r <= grenze)
+        if m_neu.sum() < 4:
+            break
+        m = m_neu
+    return np.polyval(np.polyfit(x[m], y[m], ordnung), x)
 
 
 def _laufendes_perzentil(t, y, halbbreite, q):
@@ -428,7 +530,10 @@ def _stand_messen(t, Q, sch, T, schwelle, fussw, opt):
     """
     s = sch["seite"]
     g = G.richtung_aus_winkel(sch["boden_winkel"])
-    n = G.normale(g)
+    # Höhenrichtung: senkrecht zur Wanderung des stehenden Fußes, wenn die
+    # Kamera mitzieht; sonst senkrecht zur Bodenlinie
+    bw_h = sch.get("bewegung_winkel")
+    n_h = G.normale(G.richtung_aus_winkel(bw_h if bw_h is not None else sch["boden_winkel"]))
     tg = sch["t_grob"]
     lo = np.searchsorted(t, tg - 1.3 * T)
     hi = np.searchsorted(t, tg + 1.6 * T)
@@ -440,13 +545,13 @@ def _stand_messen(t, Q, sch, T, schwelle, fussw, opt):
     # Höhe: Ferse und Großzehe (die Zehenspitze berührt den Boden; die
     # Fußmitte aus Groß- und Kleinzehe dient nur für den Winkel)
     for seite in "LR":
-        qa[("F", seite)] = Q[idx, H.FERSE[seite]] @ n
-        qa[("Z", seite)] = Q[idx, H.GROSSZEHE[seite]] @ n
+        qa[("F", seite)] = Q[idx, H.FERSE[seite]] @ n_h
+        qa[("Z", seite)] = Q[idx, H.GROSSZEHE[seite]] @ n_h
     stapel = np.stack(list(qa.values()))
     tief = np.full(stapel.shape[1], np.nan)
     da = np.any(np.isfinite(stapel), axis=0)
     tief[da] = np.nanmin(stapel[:, da], axis=0)
-    spur = _laufendes_perzentil(tt, tief, 0.75 * T, 25)
+    spur = _untere_huelle(tt, tief)
     hf = qa[("F", s)] - spur
     hz = qa[("Z", s)] - spur
     # Standniveau je Punkt: Median der unteren 30 % im Bereich um den Aufsatz
@@ -479,9 +584,13 @@ def _stand_messen(t, Q, sch, T, schwelle, fussw, opt):
         if b < len(tt) - 1:
             t_ab = _gelenk_fit(tt, hz, b, schwelle, opt.anflug_anteil * T, rueckwaerts=False)
     sch["t_abdruck"] = float(t_ab) if np.isfinite(t_ab) else np.nan
+    fw = fussw[idx]
+    if sch.get("flach_fest"):
+        w = np.searchsorted(idx, sch["flach_idx"])
+        _hoehen_merken(sch, tt, hf, hz, schwelle, g)
+        return True
     # flacher Stand: beide Punkte am Boden, 15–55 % der Schrittzeit nach Aufsatz,
     # Fenster mit der kleinsten Streuung des Fußwinkels (WICHTIG 3)
-    fw = fussw[idx]
     beide = np.isfinite(hf) & np.isfinite(hz) & (hf <= schwelle) & (hz <= schwelle) & np.isfinite(fw)
     bereich = (tt >= t_ic + opt.flach_von * T) & (tt <= t_ic + opt.flach_bis * T)
     kandidat = np.where(bereich & beide)[0]
@@ -512,12 +621,16 @@ def _stand_messen(t, Q, sch, T, schwelle, fussw, opt):
         sch["rest"] = r * np.sqrt(len(w) / (len(w) - 1))
     else:
         sch["rest"] = np.array([])
+    _hoehen_merken(sch, tt, hf, hz, schwelle, g)
+    return True
+
+
+def _hoehen_merken(sch, tt, hf, hz, schwelle, g):
     sch["hoehen_t"] = tt
     sch["hoehe_ferse"] = hf
     sch["hoehe_zehe"] = hz
     sch["schwelle_px"] = schwelle
     sch["g"] = g
-    return True
 
 
 def _anflug_null(tt, h, a, schwelle, fenster_s, rueckwaerts=True):
@@ -558,8 +671,10 @@ def _modus(w, breite=2.0):
     """Gipfel der Verteilung (Histogramm 0,25°, Gauß-Glättung `breite` Grad)."""
     if len(w) < 5:
         return 0.0
-    w = np.clip(w, -60, 60)
-    kanten = np.arange(-60, 60.25, 0.25)
+    w = w[np.abs(w) <= 45]
+    if len(w) < 5:
+        return 0.0
+    kanten = np.arange(-45, 45.25, 0.25)
     h, _ = np.histogram(w, kanten)
     x = np.arange(-4 * breite, 4 * breite + 0.25, 0.25)
     kern = np.exp(-0.5 * (x / breite) ** 2)
@@ -568,15 +683,20 @@ def _modus(w, breite=2.0):
     return float(0.5 * (kanten[i] + kanten[i + 1]))
 
 
-def _bodenlinie(schritte, beinlaenge):
-    """Bodenrichtung je Schritt.
+def _bodenlinie(schritte, beinlaenge, stativ=False):
+    """Bodenrichtung je Schritt aus den Kontaktpunkten.
 
-    Kamera steht (Kontaktpunkte der Nachbarschritte ±3 streuen weit und liegen
-    auf einer Geraden): Gerade durch die Kontaktpunkte (Ferse und Großzehe im
-    flachen Stand). Sonst (Kamera zieht mit): Fußlinie im flachen Stand, als
-    Gerade über die Zeit durch die Nachbarschritte ±3 gelegt – so folgt die
-    Linie einer langsam kippenden Kamera, und das Rauschen einzelner Schritte
-    mittelt sich heraus.
+    Standard: Linie durch die Kontaktpunkte Ferse und Zehen im flachen Stand
+    (WICHTIG 3), als Gerade über die Zeit durch die Nachbarschritte ±3 gelegt –
+    so folgt sie einer langsam kippenden Kamera, und das Rauschen einzelner
+    Schritte mittelt sich heraus. Unempfindlich gegen jede Kamerabewegung.
+    Sie enthält aber den Versatz der Fußlinie (Schuhsprengung, Lage der
+    Keypoints an Ferse und Zehe), der in Schienbein- und Rumpfwinkel eingeht.
+
+    Nur mit Stativ (opt.stativ): Gerade durch die Kontaktpunkte MEHRERER
+    Schritte (±3), wenn sie weit genug streuen und auf einer Geraden liegen.
+    Das ist frei vom Fußlinien-Versatz, wäre aber bei einer Kamera, die sich
+    während des Durchlaufs hebt oder senkt, schief – deshalb nicht Standard.
     """
     methoden = []
     neu = []
@@ -590,8 +710,9 @@ def _bodenlinie(schritte, beinlaenge):
             richt, _, rest = G.gerade_tls(pts)
             proj = (pts - pts.mean(0)) @ richt
             spanne = float(proj.max() - proj.min())
-        if richt is not None and spanne > 1.2 * beinlaenge and rest < 0.02 * beinlaenge:
-            neu.append((float(np.degrees(np.arctan2(richt[1], richt[0]))), "Kontaktpunkte"))
+        if stativ and richt is not None and spanne > 1.2 * beinlaenge and rest < 0.02 * beinlaenge:
+            neu.append((float(np.degrees(np.arctan2(richt[1], richt[0]))),
+                        "Kontaktpunkte mehrerer Schritte (Stativ)"))
         else:
             tt = ts[max(0, k - 3):k + 4]
             ww = np.array([x["fusslinie_flach"] for x in nb])

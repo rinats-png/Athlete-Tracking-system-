@@ -152,7 +152,9 @@ class _Fussbahn:
         v1 = np.array([self.p.anflug_vx, self.p.anflug_vy])
         w1 = self.p.anflug_drehung
         f = _hermite(s, f0, v0, f1, v1, d)
-        phi = _hermite(s, phi0, w0, phi1, w1, d)
+        # Fußwinkel im Schwung: ohne die Drehrate des Abdrucks fortzuschreiben
+        # (sonst schwingt der Fuß unnatürlich weit nach unten durch)
+        phi = _hermite(s, phi0, 0.0, phi1, w1, d)
         f = f + np.array([0.0, 0.10 * np.sin(np.pi * s) ** 2])
         return f, float(phi), False
 
