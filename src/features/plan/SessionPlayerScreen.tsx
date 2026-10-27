@@ -275,6 +275,7 @@ export function SessionPlayerScreen() {
           {occurrence.moved && <p className="mb-2 text-[12px] text-ink-secondary" data-testid="player-moved">{t('cal.movedFrom', { date: `${occurrence.planned.slice(8, 10)}.${occurrence.planned.slice(5, 7)}.` })}</p>}
           {session.blocks.map((b, i) => (b.type === 'library_exercise' || b.type === 'strength' || b.type === 'exercise' ? null : <p key={i} className="text-[14px]">{blockText(b, t)}</p>))}
           <SetLogger
+            elapsedS={run.workout ? run.elapsedS : null}
             session={session}
             exercises={exercises}
             planSubs={planSubs}

@@ -1,7 +1,28 @@
 # Vollbild-Workout: die Uhr dominiert
 
-Stand: 27. Oktober 2026 · **Plan, noch nicht gebaut.** Entscheidung über den
-Ansatz steht aus (siehe unten, «Offen»).
+Stand: 27. Oktober 2026 · **Gebaut: Ansatz A + C, mit Querformat und
+Sperre** (Entscheidung des Auftraggebers, 27.10.). Migration v46 und Sportfoto
+als Ersatzbild nach Empfehlung. Aufnahmen: `mockups-neu/vollbild-timer/app/`.
+
+## Umsetzung (Stand des Codes)
+
+| Teil | Wo |
+|---|---|
+| Ergebnis (Runden, Wdh gesamt, Strecke), Runden aus der Uhr | `src/domain/workoutResult.ts` |
+| Schema 46: `rounds`, `reps`, `distanceM` an der Tagebuch-Einheit | `src/lib/store/schema.ts` |
+| Bühne: Gedrückthalten, Sperre, Segmente, Kennzahlen, Querformat | `src/features/workout/Stage.tsx` |
+| «Ergebnis eintragen» (vorausgefüllt, «gemessen», Notiz, RPE Pflicht) | `src/features/workout/FinishSheet.tsx` |
+| Rundenuhr im Vollbild (+10 s, Pause, Weiter, danach …) | `src/features/workout/ClockScreen.tsx` |
+| Lauf im Vollbild | `src/features/workout/RunScreen.tsx` |
+| Kraft: Karte (C) → «Vollbild» oder nach links wischen → Satz (A) | `src/features/plan/SetLogger.tsx`, `src/features/workout/SetStage.tsx` |
+| Pause im Vollbild mit Laufzeit und Bild der nächsten Übung | `src/features/workout/RestRing.tsx` |
+| Prüffälle | `tests/vollbild.spec.ts`, `tests/workoutResult.spec.ts` |
+
+Beenden während die Uhr läuft nur durch Gedrückthalten; in der Pause oder
+am Ende reicht ein Tipp. Mit Tastatur oder Vorlesehilfe löst der Knopf
+sofort aus. Der Player behält seinen eigenen Abschluss (Rückmeldung,
+Schmerz, Sätze); Runden aus Uhr oder Lauf im Player gehen dort (noch) nicht
+in die Einheit ein, nur Dauer, RPE und Strecke.
 
 ## Auftrag
 
@@ -135,7 +156,7 @@ gibt; auf iOS reicht `fixed inset-0` in der installierten PWA.
 
 ## Offen
 
-- Welcher Ansatz: A (empfohlen), B, C oder A + C?
-- Migration v46 für Runden/Wdh/Strecke an der Tagebuch-Einheit: ja oder
-  die Variante ohne Migration?
-- Bild bei Übungen ohne eigenes Foto: Sportfoto der Sportart, oder kein Bild?
+- Runden/Wdh aus Uhr und Lauf auch in die Player-Einheit übernehmen
+  (bräuchte Felder an der Plan-Erledigung, also eine weitere Migration).
+- Die geplante Einheit selbst (Intervallblöcke der Regel) läuft noch mit der
+  kleinen Uhr im Player; Vollbild dafür wäre der nächste Schritt.

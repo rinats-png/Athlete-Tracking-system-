@@ -52,6 +52,8 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
     setData: (data: unknown) => patch((w) => ({ ...w, data })),
     /** Den Start vorziehen (Phase überspringen): die Uhr rechnet nur aus Start und Pausen. */
     shiftStart: (ms: number) => patch((w) => ({ ...w, startedAt: w.startedAt - Math.max(0, ms) })),
+    /** Uhr zurückdrehen (Rundenuhr «+10 s»): nie vor den Start der Einheit. */
+    rewind: (ms: number) => patch((w) => ({ ...w, startedAt: Math.min(w.startedAt + Math.max(0, ms), (w.pausedAt ?? Date.now()) - w.pausedMs) })),
     pause: () => patch((w) => pauseWorkout(w, Date.now())),
     resume: () => patch((w) => resumeWorkout(w, Date.now())),
     /** Gespeichert oder verworfen: der Zwischenstand verschwindet. */

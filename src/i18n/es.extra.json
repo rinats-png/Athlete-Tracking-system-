@@ -4425,7 +4425,7 @@
       "hr": "Pulso medio / máx.",
       "compare": "Respecto a la última vez",
       "e1rm": "{{name}} · e1RM {{value}} kg",
-      "reps": "{{name}} · {{value}} rep.",
+      "reps": "Rep.",
       "first": "La primera vez con este ejercicio — a partir de ahora hay comparación.",
       "unknown_one": "La última vez {{previous}}. Error de medición aún desconocido: falta {{count}} sesión para un veredicto.",
       "unknown_other": "La última vez {{previous}}. Error de medición aún desconocido: faltan {{count}} sesiones para un veredicto.",
@@ -4548,5 +4548,37 @@
     "resume": "Seguir",
     "stop": "Parar temporizador",
     "toClock": "Temporizador de rondas: rondas, Tabata, EMOM, AMRAP, intervalos"
+  },
+  "stage": {
+    "locked": "Bloqueado – mantén para desbloquear",
+    "lock": "Bloquear pantalla",
+    "holdToFinish": "Terminar – mantén pulsado",
+    "thenRest": "luego {{time}} de descanso",
+    "thenWork": "luego {{time}} de trabajo",
+    "left": "quedan {{time}}",
+    "round": "Asalto",
+    "rounds": "Rondas",
+    "punches": "Golpes",
+    "total": "Total",
+    "plus10": "10 segundos más",
+    "duration": "Duración",
+    "lastSplit": "Vuelta {{n}} · {{m}} m · {{time}} · {{pace}} /km",
+    "splitsN": "{{n}} vueltas",
+    "toCard": "Volver a la tarjeta",
+    "fullscreen": "Pantalla completa",
+    "nextExercise": "Siguiente: {{name}}",
+    "result": {
+      "title": "Anotar resultado",
+      "eyebrow": "Hecho · {{title}}",
+      "rounds": "Rondas",
+      "repsPerRound": "Rep. por ronda",
+      "extraReps": "Rep. extra",
+      "distanceM": "Distancia",
+      "measured": "medido",
+      "optional": "opcional",
+      "note": "Nota – ¿cómo fue?",
+      "less": "{{field}} menos",
+      "more": "{{field}} más"
+    }
   }
 }

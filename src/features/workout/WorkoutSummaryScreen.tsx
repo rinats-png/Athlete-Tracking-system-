@@ -31,6 +31,8 @@ export interface SummaryState {
   summary: SessionSummary | null
   distanceM: number | null
   rounds: number | null
+  /** Wiederholungen gesamt aus dem Abschluss (ab Schema 46). */
+  reps?: number | null
   splits?: Split[]
   back: string
 }
@@ -53,6 +55,7 @@ export function WorkoutSummaryScreen() {
     ...(s.distanceM != null ? [{ label: t('workout.summary.distance'), value: `${formatNumber(s.distanceM / 1000, locale, 2)} km`, testId: 'summary-distance' }] : []),
     ...(s.distanceM != null ? [{ label: t('workout.summary.pace'), value: `${formatPace(paceSPerKm(s.distanceM, s.durationMin * 60))} /km`, testId: 'summary-pace' }] : []),
     ...(s.rounds != null ? [{ label: t('workout.summary.rounds'), value: String(s.rounds), testId: 'summary-rounds' }] : []),
+    ...(s.reps != null ? [{ label: t('workout.summary.reps'), value: String(s.reps), testId: 'summary-reps' }] : []),
     ...(s.hr ? [{ label: t('workout.summary.hr'), value: `${s.hr.avg}/${s.hr.max}`, testId: 'summary-hr' }] : []),
   ]
 

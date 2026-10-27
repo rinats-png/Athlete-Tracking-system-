@@ -4425,7 +4425,7 @@
       "hr": "Puls gns. / maks.",
       "compare": "Sammenlignet med sidste gang",
       "e1rm": "{{name}} · e1RM {{value}} kg",
-      "reps": "{{name}} · {{value}} gent.",
+      "reps": "Gent.",
       "first": "Første gang med denne øvelse — fra nu af er der en sammenligning.",
       "unknown_one": "Sidste gang {{previous}}. Målefejl endnu ukendt: {{count}} pas mere til en vurdering.",
       "unknown_other": "Sidste gang {{previous}}. Målefejl endnu ukendt: {{count}} pas mere til en vurdering.",
@@ -4548,5 +4548,37 @@
     "resume": "Fortsæt",
     "stop": "Stop timer",
     "toClock": "Rundeur: runder, Tabata, EMOM, AMRAP, intervaller"
+  },
+  "stage": {
+    "locked": "Låst – hold for at låse op",
+    "lock": "Lås skærmen",
+    "holdToFinish": "Afslut – hold nede",
+    "thenRest": "derefter {{time}} pause",
+    "thenWork": "derefter {{time}} arbejde",
+    "left": "{{time}} tilbage",
+    "round": "Omgang",
+    "rounds": "Omgange",
+    "punches": "Slag",
+    "total": "I alt",
+    "plus10": "10 sekunder mere",
+    "duration": "Varighed",
+    "lastSplit": "Omgang {{n}} · {{m}} m · {{time}} · {{pace}} /km",
+    "splitsN": "{{n}} omg.",
+    "toCard": "Tilbage til kortet",
+    "fullscreen": "Fuld skærm",
+    "nextExercise": "Næste: {{name}}",
+    "result": {
+      "title": "Indtast resultat",
+      "eyebrow": "Færdig · {{title}}",
+      "rounds": "Omgange",
+      "repsPerRound": "Gent. pr. omgang",
+      "extraReps": "Ekstra gent.",
+      "distanceM": "Distance",
+      "measured": "målt",
+      "optional": "valgfrit",
+      "note": "Note – hvordan gik det?",
+      "less": "{{field}} mindre",
+      "more": "{{field}} mere"
+    }
   }
 }

@@ -4425,7 +4425,7 @@
       "hr": "Hartslag gem. / max",
       "compare": "Ten opzichte van vorige keer",
       "e1rm": "{{name}} · e1RM {{value}} kg",
-      "reps": "{{name}} · {{value}} herh.",
+      "reps": "Herh.",
       "first": "De eerste keer met deze oefening — vanaf nu is er een vergelijking.",
       "unknown_one": "Vorige keer {{previous}}. Meetfout nog onbekend: nog {{count}} sessie tot een oordeel.",
       "unknown_other": "Vorige keer {{previous}}. Meetfout nog onbekend: nog {{count}} sessies tot een oordeel.",
@@ -4548,5 +4548,37 @@
     "resume": "Verder",
     "stop": "Timer stoppen",
     "toClock": "Rondetimer: rondes, Tabata, EMOM, AMRAP, intervallen"
+  },
+  "stage": {
+    "locked": "Vergrendeld – vasthouden om te ontgrendelen",
+    "lock": "Scherm vergrendelen",
+    "holdToFinish": "Beëindigen – ingedrukt houden",
+    "thenRest": "daarna {{time}} rust",
+    "thenWork": "daarna {{time}} werk",
+    "left": "nog {{time}}",
+    "round": "Ronde",
+    "rounds": "Rondes",
+    "punches": "Stoten",
+    "total": "Totaal",
+    "plus10": "10 seconden meer",
+    "duration": "Duur",
+    "lastSplit": "Ronde {{n}} · {{m}} m · {{time}} · {{pace}} /km",
+    "splitsN": "{{n}} rondes",
+    "toCard": "Terug naar de kaart",
+    "fullscreen": "Volledig scherm",
+    "nextExercise": "Volgende: {{name}}",
+    "result": {
+      "title": "Resultaat invullen",
+      "eyebrow": "Klaar · {{title}}",
+      "rounds": "Rondes",
+      "repsPerRound": "Herh. per ronde",
+      "extraReps": "Extra herh.",
+      "distanceM": "Afstand",
+      "measured": "gemeten",
+      "optional": "optioneel",
+      "note": "Notitie – hoe ging het?",
+      "less": "{{field}} minder",
+      "more": "{{field}} meer"
+    }
   }
 }

@@ -5,6 +5,8 @@ import { Flag, Pause, Play, X } from 'lucide-react'
 import { advanceRun, formatPace, lapRun, normalizeIntervals, paceSPerKm, RUN_LIMITS, startRun, tickRun, type RunIntervalSpec, type RunState } from '@/domain/runTrack'
 import { measuredMinutes, workoutElapsedS } from '@/domain/activeWorkout'
 import { safeBack } from '@/domain/sessionStart'
+import { resultFields, totalReps, type WorkoutResult } from '@/domain/workoutResult'
+import { RUN_IMAGE } from '@/data/visuals'
 import { formatClock } from '@/domain/workoutClock'
 import type { HrSummary } from '@/domain/liveHr'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -17,6 +19,7 @@ import { cn } from '@/lib/utils'
 import { useWorkoutSession } from './useWorkoutSession'
 import { WorkoutConflict } from './WorkoutConflict'
 import { FinishSheet } from './FinishSheet'
+import { HoldButton, LAND_BIG, LAND_HIDE, LockButton, LockLayer, Segments, StageBackdrop, StageChip } from './Stage'
 import type { SummaryState } from './WorkoutSummaryScreen'
 
 /**
@@ -65,6 +68,7 @@ export function RunScreen() {
   const [hr, setHr] = useState<HrSummary | null>(null)
   const [voice, setVoice] = useState(voiceEnabled)
   const [finishing, setFinishing] = useState(false)
+  const [locked, setLocked] = useState(false)
   const prev = useRef<RunState | null>(null)
 
   // Standort beobachten, solange die Einheit läuft.
@@ -135,24 +139,28 @@ export function RunScreen() {
     if (data) run.setData({ ...data, run: { ...data.run, last: null } })
     run.resume()
   }
-  const save = (rpe: number) => {
+  const save = (rpe: number, extra?: { result: WorkoutResult; note: string }) => {
     if (!run.workout || !data) return
     const now = Date.now()
     const durationMin = measuredMinutes(run.workout, now)
     const moving = Math.round(workoutElapsedS(run.workout, now))
     const day = new Date().toISOString().slice(0, 10)
     const startedAt = new Date(run.workout.startedAt).toISOString()
+    // Die Strecke im Abschluss gilt (korrigiert oder gemessen); unter 10 m ist keine.
+    const measuredM = data.run.distanceM >= 10 ? Math.round(data.run.distanceM) : null
+    const distanceM = extra?.result.distanceM != null ? (extra.result.distanceM >= 10 ? extra.result.distanceM : null) : measuredM
+    const result = extra ? { ...extra.result, distanceM } : null
     // Aus dem Player: die Einheit trägt dort die Last — hier kein zweiter Tagebucheintrag.
-    if (!back) logFreeSession({ day, title: run.workout.title, durationMin, rpe, kind: 'endurance' })
-    if (data.run.distanceM >= 10) {
-      importActivities([{ id: `kydon-run-${run.workout.startedAt}`, source: 'other', startedAt, day, hour: new Date(run.workout.startedAt).getHours(), sport: 'run', name: run.workout.title, distanceM: Math.round(data.run.distanceM), movingS: moving, elapsedS: Math.round((now - run.workout.startedAt) / 1000), avgHr: hr?.avg ?? null, maxHr: hr?.max ?? null, elevM: null, gear: null, calories: null, cadence: null }])
+    if (!back) logFreeSession({ day, title: run.workout.title, durationMin, rpe, kind: 'endurance', result: result ? resultFields(result) : distanceM != null ? { distanceM } : undefined, note: extra?.note })
+    if (distanceM != null) {
+      importActivities([{ id: `kydon-run-${run.workout.startedAt}`, source: 'other', startedAt, day, hour: new Date(run.workout.startedAt).getHours(), sport: 'run', name: run.workout.title, distanceM, movingS: moving, elapsedS: Math.round((now - run.workout.startedAt) / 1000), avgHr: hr?.avg ?? null, maxHr: hr?.max ?? null, elevM: null, gear: null, calories: null, cadence: null }])
     }
     run.clear()
     if (back) {
-      navigate(back, { state: { fromWorkout: { durationMin, rpe, distanceM: data.run.distanceM >= 10 ? Math.round(data.run.distanceM) : null } } })
+      navigate(back, { state: { fromWorkout: { durationMin, rpe, distanceM } } })
       return
     }
-    const s: SummaryState = { title: run.workout.title, kind: 'run', durationMin, rpe, hr: hr ? { avg: hr.avg, max: hr.max } : null, summary: null, distanceM: data.run.distanceM >= 10 ? data.run.distanceM : null, rounds: null, splits: data.run.splits, back: '/plan' }
+    const s: SummaryState = { title: run.workout.title, kind: 'run', durationMin, rpe, hr: hr ? { avg: hr.avg, max: hr.max } : null, summary: null, distanceM, rounds: result?.rounds ?? null, reps: result ? totalReps(result) : null, splits: data.run.splits, back: '/plan' }
     navigate('/plan/fertig', { state: s })
   }
 
@@ -209,63 +217,73 @@ export function RunScreen() {
   const progress = r.phase === 'work' && spec2 ? Math.min(1, segM / spec2.workM) : null
   const km = (m: number) => formatNumber(m / 1000, locale, 2)
 
+  const repsDone = spec2 ? (r.phase === 'done' ? spec2.reps : Math.max(0, r.rep - (r.phase === 'work' ? 1 : 0))) : null
+  const tint = r.phase === 'work' ? 'rgba(20,90,71,.9)' : r.phase === 'done' ? 'rgba(11,16,14,.94)' : r.phase === 'rest' ? 'rgba(11,16,14,.92)' : 'rgba(12,30,24,.9)'
+
   return (
-    <div data-testid="run-active" data-phase={r.phase} className="scope-dark -mx-4 -mt-5 min-h-dvh bg-plane px-4 pt-4 pb-40 text-ink sm:mx-0 sm:mt-0 sm:rounded-2xl">
+    <div data-testid="run-active" data-phase={r.phase} className="fixed inset-0 z-[60] isolate flex flex-col overflow-y-auto bg-[#0B100E] px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#E9EFEB]">
+      <StageBackdrop image={RUN_IMAGE} tint={tint} />
       <div className="flex items-center justify-between gap-2">
-        <Link to="/plan" aria-label={t('workout.minimize')} className="grid size-11 place-items-center rounded-full border border-line"><X size={18} aria-hidden /></Link>
-        <span className="label-tag">{run.workout.title}</span>
-        <span className={cn('label-tag', gps === 'ok' ? '!text-accent-text' : gps === 'off' ? '!text-warning' : '')} data-testid="run-gps">{t(`workout.run.gps_${gps}`)}</span>
+        <Link to="/plan" aria-label={t('workout.minimize')} className="grid size-11 place-items-center rounded-full bg-black/25"><X size={18} aria-hidden /></Link>
+        <div className="min-w-0 flex-1 px-1">
+          <p className="label-tag truncate !text-[#C8F3DF]">{run.workout.title}</p>
+          <p className={cn('text-[12.5px]', gps === 'ok' ? 'text-[#7FE5B5]' : gps === 'off' ? 'text-[#F2C46D]' : 'text-white/70')} data-testid="run-gps">{t(`workout.run.gps_${gps}`)}</p>
+        </div>
+        <LockButton onLock={() => setLocked(true)} />
       </div>
-      <div className={cn('mt-4 rounded-3xl px-5 pt-4 pb-4', r.phase === 'rest' ? 'border border-line bg-surface' : 'bg-[#1E7D63] text-white')}>
-        <div className="flex justify-between gap-2"><span className="label-tag !text-current opacity-80">{label}</span>{r.phase === 'work' && spec2 && <span className="label-tag !text-current opacity-80">{spec2.workM} m</span>}</div>
-        <p className="readout font-display text-[clamp(84px,30vw,128px)] leading-none font-bold" data-testid="run-time">{formatClock(big)}</p>
+      {spec2 && <Segments className={cn('mt-3', LAND_HIDE)} total={spec2.reps} done={repsDone ?? 0} current={r.phase === 'work' || r.phase === 'rest' ? r.rep - 1 : null} />}
+      <div className="my-auto text-center">
+        <p className="font-display text-[clamp(28px,8vw,40px)] leading-none font-bold text-[#F7D99A]" data-testid="run-phase">{label}</p>
+        <p className={cn('font-display leading-[0.9] font-bold tracking-tight tabular-nums', formatClock(big).length <= 4 ? 'text-[clamp(110px,46vw,260px)]' : 'text-[clamp(96px,36vw,240px)]', LAND_BIG)} data-testid="run-time" aria-live="off">{formatClock(big)}</p>
         {progress != null && (
-          <>
-            <div className="mt-2 h-2.5 overflow-hidden rounded-pill bg-white/25"><div className="h-full bg-white" style={{ width: `${progress * 100}%` }} /></div>
-            <div className="mt-1.5 flex justify-between text-[13px] opacity-85"><span>{Math.round(segM)} m</span><span>{t('workout.run.left', { m: Math.max(0, Math.round((spec2?.workM ?? 0) - segM)) })}</span></div>
-          </>
+          <div className={cn('mx-auto mt-3 max-w-sm', LAND_HIDE)}>
+            <div className="h-2.5 overflow-hidden rounded-pill bg-white/20"><div className="h-full bg-[#7FE5B5]" style={{ width: `${progress * 100}%` }} /></div>
+            <div className="mt-1.5 flex justify-between text-[13px] text-white/80"><span>{Math.round(segM)} m</span><span>{t('workout.run.left', { m: Math.max(0, Math.round((spec2?.workM ?? 0) - segM)) })}</span></div>
+          </div>
         )}
-        {paused && <p className="mt-2 text-[15px] font-semibold">{t('workout.paused')}</p>}
+        {paused && <p className="mt-2 text-[16px] font-semibold">{t('workout.paused')}</p>}
+        {r.splits.length > 0 && (() => {
+          const x = r.splits[r.splits.length - 1]
+          return <p className={cn('mt-2 text-[13px] text-white/70', LAND_HIDE)} data-testid="run-splits">{t('stage.lastSplit', { n: x.index, m: Math.round(x.distanceM), time: formatClock(x.seconds), pace: formatPace(paceSPerKm(x.distanceM, x.seconds)) })}</p>
+        })()}
       </div>
-      <div className="mt-3 grid grid-cols-2 gap-2.5">
-        <Tile label={t('workout.run.pace')} value={`${formatPace(paceSPerKm(r.phase === 'free' ? r.distanceM : segM, r.phase === 'free' ? elapsed : segS))}`} unit="/km" testId="run-pace" />
-        <Tile label={t('workout.run.distance')} value={gps === 'off' && r.distanceM === 0 ? '–' : km(r.distanceM)} unit="km" testId="run-distance" />
-        <Tile label={t('workout.run.total')} value={formatClock(elapsed)} testId="run-total" />
-        <Tile label={t('workout.run.splitsN')} value={String(r.splits.length)} testId="run-splits-n" />
+      <div className={cn('flex gap-2', LAND_HIDE)}>
+        <StageChip value={formatPace(paceSPerKm(r.phase === 'free' ? r.distanceM : segM, r.phase === 'free' ? elapsed : segS))} label={`${t('workout.run.pace')} /km`} testId="run-pace" />
+        <StageChip value={gps === 'off' && r.distanceM === 0 ? '–' : km(r.distanceM)} label={`${t('workout.run.distance')} km`} testId="run-distance" />
+        <StageChip value={formatClock(elapsed)} label={t('workout.run.total')} testId="run-total" />
       </div>
-      {r.splits.length > 0 && (
-        <ul className="mt-3 text-[13px]" data-testid="run-splits">
-          {r.splits.slice(-4).map((x, i) => (
-            <li key={i} className="flex justify-between border-t border-line py-2">
-              <span>{x.index} · {Math.round(x.distanceM)} m</span>
-              <span className="readout text-ink-secondary">{formatClock(x.seconds)} · {formatPace(paceSPerKm(x.distanceM, x.seconds))} /km</span>
-            </li>
-          ))}
-        </ul>
-      )}
-      <div className="mt-4"><LiveHr hrMax={app.profile.maxHr} target={null} running={!paused} onSummary={setHr} /></div>
-
-      <div className="fixed inset-x-4 bottom-[calc(var(--bottom-nav-h,0px)+env(safe-area-inset-bottom)+0.75rem)] z-[55] mx-auto grid max-w-xl grid-cols-[1fr_1.4fr] gap-2.5">
-        <button type="button" onClick={() => (paused ? resume() : run.pause())} data-testid="run-pause" className="flex min-h-16 items-center justify-center gap-2 rounded-pill border border-line bg-plane text-[17px] font-semibold">
-          {paused ? <Play size={18} aria-hidden /> : <Pause size={18} aria-hidden />}{paused ? t('workout.resume') : t('workout.pause')}
-        </button>
-        {paused || r.phase === 'done' || r.phase !== 'free' ? (
-          <button type="button" onClick={() => setFinishing(true)} data-testid="run-finish" className="min-h-16 rounded-pill bg-accent text-[17px] font-semibold text-accent-ink">{t('workout.finish')}</button>
+      <div className={cn('scope-dark mt-2', LAND_HIDE)}><LiveHr hrMax={app.profile.maxHr} target={null} running={!paused} onSummary={setHr} /></div>
+      <div className={cn('mt-3', LAND_HIDE)}>
+        <div className="flex items-center justify-between px-4">
+          {r.phase === 'free' && !paused ? (
+            <button type="button" onClick={() => run.setData({ ...data, run: lapRun(r, elapsed) })} aria-label={t('workout.run.lap')} data-testid="run-lap" className="grid size-16 place-items-center rounded-full bg-white/12"><span className="flex flex-col items-center text-[12px] leading-none font-semibold"><Flag size={18} aria-hidden /><span className="mt-1">{t('workout.run.lap')}</span></span></button>
+          ) : <span className="size-16" />}
+          <button type="button" onClick={() => (paused ? resume() : run.pause())} aria-label={paused ? t('workout.resume') : t('workout.pause')} data-testid="run-pause" className="grid size-24 place-items-center rounded-full bg-[#E9EFEB] text-[#0B100E]">
+            {paused ? <Play size={34} aria-hidden /> : <Pause size={34} aria-hidden />}
+          </button>
+          <span className="grid size-16 place-items-center text-center text-[12px] text-white/70" data-testid="run-splits-n">{t('stage.splitsN', { n: r.splits.length })}</span>
+        </div>
+        {paused || r.phase === 'done' ? (
+          <button type="button" onClick={() => setFinishing(true)} data-testid="run-finish" className="mt-4 min-h-14 w-full rounded-pill bg-[#7FE5B5] text-[17px] font-semibold text-[#08231A]">{t('workout.finish')}</button>
         ) : (
-          <button type="button" onClick={() => run.setData({ ...data, run: lapRun(r, elapsed) })} data-testid="run-lap" className="flex min-h-16 items-center justify-center gap-2 rounded-pill bg-accent text-[17px] font-semibold text-accent-ink"><Flag size={18} aria-hidden />{t('workout.run.lap')}</button>
+          <HoldButton onDone={() => { run.pause(); setFinishing(true) }} testId="run-finish-hold" className="mt-4 min-h-12 w-full rounded-pill border border-white/25 text-[15px] text-[#C8F3DF]">
+            {t('stage.holdToFinish')}
+          </HoldButton>
         )}
       </div>
-      {r.phase === 'free' && !paused && <p className="mt-3 text-center text-[12px] text-ink-muted">{t('workout.run.finishHint')}</p>}
-      {finishing && <FinishSheet onSave={save} onDiscard={() => { run.clear(); navigate(back ?? '/plan') }} onCancel={() => setFinishing(false)} />}
-    </div>
-  )
-}
-
-function Tile({ label, value, unit, testId }: { label: string; value: string; unit?: string; testId: string }) {
-  return (
-    <div className="rounded-2xl border border-line bg-surface px-4 py-3" data-testid={testId}>
-      <p className="label-tag">{label}</p>
-      <p className="readout mt-1 font-display text-[36px] leading-none font-bold">{value}{unit && <span className="ml-1 text-[16px] text-ink-secondary">{unit}</span>}</p>
+      {locked && <LockLayer onUnlock={() => setLocked(false)} />}
+      {finishing && (
+        <FinishSheet
+          title={run.workout.title}
+          stats={[{ label: t('stage.duration'), value: formatClock(elapsed), testId: 'finish-stat-duration' }, { label: t('workout.run.distance'), value: `${km(r.distanceM)} km` }, ...(r.distanceM >= 10 ? [{ label: t('workout.run.pace'), value: `${formatPace(paceSPerKm(r.distanceM, elapsed))}` }] : [])]}
+          fields={spec2 ? ['rounds', 'distanceM'] : ['distanceM']}
+          initial={{ rounds: repsDone, distanceM: r.distanceM >= 10 ? Math.round(r.distanceM) : null }}
+          measured={[...(spec2 ? (['rounds'] as const) : []), ...(r.distanceM >= 10 ? (['distanceM'] as const) : [])]}
+          onSave={save}
+          onDiscard={() => { run.clear(); navigate(back ?? '/plan') }}
+          onCancel={() => setFinishing(false)}
+        />
+      )}
     </div>
   )
 }

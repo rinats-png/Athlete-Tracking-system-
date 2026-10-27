@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Camera, Check, Copy, Minus, Plus, Repeat2, Trash2, X } from 'lucide-react'
+import { Camera, Check, Copy, Maximize2, Minus, Plus, Repeat2, Trash2, X } from 'lucide-react'
 import { firstNumber, setFieldsFor, substituteOptions, type SetField } from '@/domain/library'
 import { readGear, writeGear } from '@/features/plan/gear'
 import { lastSetsFor, type SetLogEntry } from '@/domain/setLog'
@@ -9,9 +9,10 @@ import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/loca
 import { ComplexityDot } from '@/features/library/bits'
 import { blockText } from '@/features/plan/planText'
 import { cn } from '@/lib/utils'
-import { libraryExerciseImage } from '@/data/visuals'
+import { libraryExerciseImage, sessionImage } from '@/data/visuals'
 import { patternForExercise } from '@/domain/repCounter'
 import { RestRing } from '@/features/workout/RestRing'
+import { SetStage } from '@/features/workout/SetStage'
 import { cueCount, cueDone } from '@/lib/workoutCues'
 import { BAR_WEIGHTS_KG, plateLine, plateLoad } from '@/domain/plates'
 import { PROGRESSION_RULES } from '@/data/progressionRules'
@@ -93,6 +94,8 @@ export interface SetLoggerState {
   swaps: Swap[]
   restEnd: number | null
   restTotal: number
+  /** Vollbild (Ansatz A) statt Karte (Ansatz C); übersteht Neuladen. */
+  stage?: boolean
 }
 
 /** Die zwei Felder, die der Fokus gross zeigt (das dritte bleibt in der Liste). */
@@ -140,7 +143,7 @@ const LIMITS: Record<SetField, { min: number; max: number; step: number }> = {
   distanceM: { min: 0, max: 100000, step: 1 },
 }
 
-export function SetLogger({ session, exercises, planSubs, blocks, onChange, canKeep = true, initial = null, autoCamera = false }: {
+export function SetLogger({ session, exercises, planSubs, blocks, onChange, canKeep = true, initial = null, autoCamera = false, elapsedS = null }: {
   session: StoredPlannedSession
   /** Übungsdatenbank; `null`, solange sie lädt (dann gelten Standardfelder, Ersatz wartet). */
   exercises: LibraryExercise[] | null
@@ -153,6 +156,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
   initial?: SetLoggerState | null
   /** Kamera gleich öffnen (Schnellstart «Kamera»). */
   autoCamera?: boolean
+  /** Laufzeit der Einheit (oben in Vollbild und Pause). */
+  elapsedS?: number | null
 }) {
   const { t } = useTranslation()
   const [swaps, setSwaps] = useState<Swap[]>(initial?.swaps ?? [])
@@ -167,6 +172,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
   const [restTotal, setRestTotal] = useState(initial?.restTotal ?? 0)
   const [now, setNow] = useState(() => Date.now())
   const [camera, setCamera] = useState(autoCamera)
+  const [stage, setStage] = useState(initial?.stage ?? false)
+  const swipeX = useRef<number | null>(null)
   const [menu, setMenu] = useState<{ i: number; n: number } | null>(null)
   const [undo, setUndo] = useState<{ i: number; n: number; row: Row } | null>(null)
   const [barKg, setBarKg] = useState(readBar)
@@ -232,9 +239,9 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
         sets.push({ part: i, exerciseId: c.id, name: c.name.slice(0, 120) || '—', set: n + 1, reps: r.values.reps ?? null, weightKg: r.values.weightKg ?? null, rir: r.values.rir ?? null, rpe: r.values.rpe ?? null, durationS: r.values.durationS ?? null, distanceM: r.values.distanceM ?? null, ...(r.kind ? { kind: r.kind } : {}) })
       })
     }
-    onChange({ sets, swaps, logger: { rows, swaps, restEnd, restTotal } })
+    onChange({ sets, swaps, logger: { rows, swaps, restEnd, restTotal, stage } })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rows, swaps, restEnd, restTotal])
+  }, [rows, swaps, restEnd, restTotal, stage])
 
   const beeped = useRef<number | null>(null)
   useEffect(() => {
@@ -376,6 +383,12 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
           return suggestsIncrease(rule, recent, target) ? { rule, target: target as number, recent } : null
         })(),
         kind: list[n].kind,
+        doneInPart: list.filter((r) => r.done).length,
+        // Die nächste Übung mit offenen Sätzen (für «Nächste: …» im Vollbild).
+        nextName: (() => {
+          const after = [...parts.slice(k + 1), ...parts.slice(0, k)].find(({ i: j }) => (rows[j] ?? []).some((r) => !r.done))
+          return after ? current(after.i, after.p).name : null
+        })(),
         superset: groups.get(i) ?? null,
         swappable: p.type === 'library_exercise' && exercises != null,
       }
@@ -391,7 +404,18 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
       </div>
       <p className="mb-3 text-[12px] text-ink-secondary">{t('setlog.note')}</p>
       {focus ? (
-        <div data-testid="setlog-focus" className="mb-4 rounded-2xl border border-line bg-surface p-4">
+        <div
+          data-testid="setlog-focus"
+          className="mb-4 rounded-2xl border border-line bg-surface p-4"
+          // Nach links wischen öffnet das Vollbild (Ansatz C → A).
+          onTouchStart={(e) => { swipeX.current = e.touches[0]?.clientX ?? null }}
+          onTouchEnd={(e) => {
+            const x0 = swipeX.current
+            swipeX.current = null
+            const x1 = e.changedTouches[0]?.clientX
+            if (x0 != null && x1 != null && x0 - x1 > 70) setStage(true)
+          }}
+        >
           <div className="flex gap-1" aria-hidden>
             {parts.map(({ i }) => {
               const list = rows[i] ?? []
@@ -458,6 +482,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
             </div>
           )}
           <div className="mt-3 flex flex-wrap gap-2">
+            <button type="button" onClick={() => setStage(true)} data-testid="setlog-stage-open" className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-line px-4 text-[13px]"><Maximize2 size={15} aria-hidden />{t('stage.fullscreen')}</button>
             {focus.countable && (
               <button type="button" onClick={() => setCamera(true)} data-testid="setlog-camera" className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-line px-4 text-[13px]"><Camera size={15} aria-hidden />{t('workout.camera.chip')}</button>
             )}
@@ -476,7 +501,37 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
           </button>
         </div>
       )}
-      {restEnd != null && <RestRing leftS={restLeft} totalS={restTotal} next={focus ? `${focus.name} · ${t('workout.focus.set', { n: focus.n + 1, of: focus.of })}${focus.summary ? ` · ${focus.summary}` : ''}` : null} onAdjust={(d) => setRestEnd((e) => (e == null ? e : Math.max(Date.now() + 1000, e + d * 1000)))} onSkip={() => setRestEnd(null)} />}
+      {stage && focus && restEnd == null && (() => {
+        const all = fieldsOf(focus.i, focus.p)
+        const bigField = all.find((f) => f === 'reps') ?? all.find((f) => f === 'durationS' || f === 'distanceM') ?? all[0]
+        const smallField = all.includes('weightKg') && bigField !== 'weightKg' ? 'weightKg' : null
+        const values = rows[focus.i]?.[focus.n]?.values ?? {}
+        return (
+          <SetStage
+            name={focus.name}
+            order={focus.order}
+            ofParts={parts.length}
+            setN={focus.n + 1}
+            setOf={focus.of}
+            doneSets={focus.doneInPart}
+            target={focus.target}
+            kindLabel={focus.kind ? t(`setlog.kind.${focus.kind}`) : null}
+            image={focus.image ?? sessionImage(session)}
+            big={{ field: bigField, value: values[bigField] ?? null }}
+            small={smallField ? { field: smallField, value: values[smallField] ?? null } : null}
+            step={STEP}
+            last={focus.last}
+            countable={!!focus.countable}
+            nextName={focus.nextName}
+            elapsedS={elapsedS}
+            onValue={(f, v) => setValue(focus.i, focus.n, f, String(v))}
+            onDone={() => tick(focus.i, focus.n, focus.p, true)}
+            onCamera={() => setCamera(true)}
+            onClose={() => setStage(false)}
+          />
+        )
+      })()}
+      {restEnd != null && <RestRing leftS={restLeft} totalS={restTotal} next={focus ? `${focus.name} · ${t('workout.focus.set', { n: focus.n + 1, of: focus.of })}${focus.summary ? ` · ${focus.summary}` : ''}` : null} nextImage={focus ? (focus.image ?? sessionImage(session)) : null} elapsedS={elapsedS} onAdjust={(d) => setRestEnd((e) => (e == null ? e : Math.max(Date.now() + 1000, e + d * 1000)))} onSkip={() => setRestEnd(null)} />}
       {camera && focus && (
         <Suspense fallback={null}>
           <CameraCounter

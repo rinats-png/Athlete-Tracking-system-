@@ -58,6 +58,24 @@ und ein schwebender Plus-Knopf, Formulare stehen dauerhaft offen.
 
 Keine neue Bibliothek, keine Schemaänderung.
 
+## Helligkeit (Rückmeldung 27.10.: «zu dunkel»)
+
+Der Entwurf lag fast auf Schwarz (#0B100E), die Karten (#151B19) setzen sich
+kaum ab. Das alte Design wirkt heller durch den grünen Schein oben und
+hellere Flächen. Varianten in `mockups-neu/ruhig/helligkeit/`:
+
+| Variante | Grund | Karten | Wirkung |
+|---|---|---|---|
+| Jetzt | #0B100E | #151B19 | schwer, wenig Tiefe |
+| A · Lichtschein | #0E1513 + grüner Schein oben | #1C2622 | wie das alte Design, nur ruhiger |
+| B · Graphit | #161E1B | #222C28 + feine Kante | kein Schwarz, neutral |
+| C · Tiefgrün | #123129 → #0B1A16 | #15302A | Markenfarbe trägt den Grund |
+| D · Hell + dunkler Sport | #F2F5F3 | weiß; Einheit, Timer, Workout dunkel | Alltag hell, Training im Fokus |
+
+Empfehlung: **A oder C als Dunkel-Thema** und **D als Hell-Thema**; der
+Wechsel folgt der Geräteeinstellung (gibt es schon). Workout und Timer
+bleiben in jedem Fall dunkel: dort zählt Kontrast auf Abstand.
+
 ## Offen
 
 - Passt die Navigation (4 Bereiche + Start, «Mehr» hinter dem Avatar)?

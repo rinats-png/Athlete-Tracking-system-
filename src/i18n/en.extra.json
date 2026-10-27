@@ -4425,7 +4425,7 @@
       "hr": "HR avg / max",
       "compare": "Compared with last time",
       "e1rm": "{{name}} · e1RM {{value}} kg",
-      "reps": "{{name}} · {{value}} reps",
+      "reps": "Reps",
       "first": "The first time with this exercise — from now on there is a comparison.",
       "unknown_one": "Last time {{previous}}. Measurement error not yet known: {{count}} more session until a verdict.",
       "unknown_other": "Last time {{previous}}. Measurement error not yet known: {{count}} more sessions until a verdict.",
@@ -4548,5 +4548,37 @@
     "resume": "Resume",
     "stop": "Stop timer",
     "toClock": "Round timer: rounds, Tabata, EMOM, AMRAP, intervals"
+  },
+  "stage": {
+    "locked": "Locked – hold to unlock",
+    "lock": "Lock screen",
+    "holdToFinish": "Finish – press and hold",
+    "thenRest": "then {{time}} rest",
+    "thenWork": "then {{time}} work",
+    "left": "{{time}} left",
+    "round": "Round",
+    "rounds": "Rounds",
+    "punches": "Punches",
+    "total": "Total",
+    "plus10": "10 seconds more",
+    "duration": "Duration",
+    "lastSplit": "Lap {{n}} · {{m}} m · {{time}} · {{pace}} /km",
+    "splitsN": "{{n}} laps",
+    "toCard": "Back to card",
+    "fullscreen": "Full screen",
+    "nextExercise": "Next: {{name}}",
+    "result": {
+      "title": "Enter result",
+      "eyebrow": "Done · {{title}}",
+      "rounds": "Rounds",
+      "repsPerRound": "Reps per round",
+      "extraReps": "Extra reps",
+      "distanceM": "Distance",
+      "measured": "measured",
+      "optional": "optional",
+      "note": "Note – how did it go?",
+      "less": "{{field}} less",
+      "more": "{{field}} more"
+    }
   }
 }

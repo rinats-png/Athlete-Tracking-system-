@@ -4425,7 +4425,7 @@
       "hr": "Puls Ø / max",
       "compare": "Gegenüber dem letzten Mal",
       "e1rm": "{{name}} · e1RM {{value}} kg",
-      "reps": "{{name}} · {{value}} Wdh",
+      "reps": "Wdh",
       "first": "Das erste Mal mit dieser Übung — ab jetzt gibt es einen Vergleich.",
       "unknown_one": "Letztes Mal {{previous}}. Messfehler noch unbekannt: noch {{count}} Einheit bis zum Urteil.",
       "unknown_other": "Letztes Mal {{previous}}. Messfehler noch unbekannt: noch {{count}} Einheiten bis zum Urteil.",
@@ -4548,5 +4548,37 @@
     "resume": "Weiter",
     "stop": "Timer beenden",
     "toClock": "Rundenuhr: Runden, Tabata, EMOM, AMRAP, Intervalle"
+  },
+  "stage": {
+    "locked": "Gesperrt – zum Entsperren halten",
+    "lock": "Bildschirm sperren",
+    "holdToFinish": "Beenden – gedrückt halten",
+    "thenRest": "danach {{time}} Pause",
+    "thenWork": "danach {{time}} Arbeit",
+    "left": "noch {{time}}",
+    "round": "Runde",
+    "rounds": "Runden",
+    "punches": "Schläge",
+    "total": "Gesamt",
+    "plus10": "10 Sekunden mehr",
+    "duration": "Dauer",
+    "lastSplit": "Runde {{n}} · {{m}} m · {{time}} · {{pace}} /km",
+    "splitsN": "{{n}} Rd.",
+    "toCard": "Zurück zur Karte",
+    "fullscreen": "Vollbild",
+    "nextExercise": "Nächste: {{name}}",
+    "result": {
+      "title": "Ergebnis eintragen",
+      "eyebrow": "Fertig · {{title}}",
+      "rounds": "Runden",
+      "repsPerRound": "Wdh je Runde",
+      "extraReps": "Zusätzliche Wdh",
+      "distanceM": "Strecke",
+      "measured": "gemessen",
+      "optional": "optional",
+      "note": "Notiz – wie lief es?",
+      "less": "{{field}} weniger",
+      "more": "{{field}} mehr"
+    }
   }
 }

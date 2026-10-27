@@ -4425,7 +4425,7 @@
       "hr": "Puls snitt / max",
       "compare": "Jämfört med förra gången",
       "e1rm": "{{name}} · e1RM {{value}} kg",
-      "reps": "{{name}} · {{value}} rep.",
+      "reps": "Rep.",
       "first": "Första gången med den här övningen — från och med nu finns en jämförelse.",
       "unknown_one": "Förra gången {{previous}}. Mätfelet ännu okänt: {{count}} pass kvar till en bedömning.",
       "unknown_other": "Förra gången {{previous}}. Mätfelet ännu okänt: {{count}} pass kvar till en bedömning.",
@@ -4548,5 +4548,37 @@
     "resume": "Fortsätt",
     "stop": "Stoppa timern",
     "toClock": "Rondklocka: ronder, Tabata, EMOM, AMRAP, intervaller"
+  },
+  "stage": {
+    "locked": "Låst – håll för att låsa upp",
+    "lock": "Lås skärmen",
+    "holdToFinish": "Avsluta – håll intryckt",
+    "thenRest": "sedan {{time}} vila",
+    "thenWork": "sedan {{time}} arbete",
+    "left": "{{time}} kvar",
+    "round": "Rond",
+    "rounds": "Ronder",
+    "punches": "Slag",
+    "total": "Totalt",
+    "plus10": "10 sekunder till",
+    "duration": "Tid",
+    "lastSplit": "Varv {{n}} · {{m}} m · {{time}} · {{pace}} /km",
+    "splitsN": "{{n}} varv",
+    "toCard": "Tillbaka till kortet",
+    "fullscreen": "Helskärm",
+    "nextExercise": "Nästa: {{name}}",
+    "result": {
+      "title": "Fyll i resultat",
+      "eyebrow": "Klart · {{title}}",
+      "rounds": "Ronder",
+      "repsPerRound": "Rep. per rond",
+      "extraReps": "Extra rep.",
+      "distanceM": "Sträcka",
+      "measured": "mätt",
+      "optional": "valfritt",
+      "note": "Anteckning – hur gick det?",
+      "less": "{{field}} mindre",
+      "more": "{{field}} mer"
+    }
   }
 }

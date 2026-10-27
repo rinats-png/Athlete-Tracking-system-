@@ -82,6 +82,23 @@ export function sessionImage(session: { primaryIntent: string; blocks: ReadonlyA
   return intentImage(session.primaryIntent)
 }
 
+/** Hintergrund der Rundenuhr je Vorlage (Vollbild, abgedunkelt). */
+const CLOCK_IMAGE: Record<string, string> = {
+  boxing: 'S_combat_rounds.webp',
+  mma: 'S_combat_rounds.webp',
+  grappling: 'S_grappling_circuit_5min.webp',
+  tabata: 'S_fatigue_circuit_4x30s.webp',
+  emom: 'S_cindy_20min_amrap.webp',
+  amrap: 'S_cindy_20min_amrap.webp',
+  intervals: 'S_repeated_sprint_bike.webp',
+}
+
+export function clockImage(preset: string | null | undefined): string {
+  return img((preset && CLOCK_IMAGE[preset]) || 'S_fatigue_circuit_4x30s.webp')
+}
+
+export const RUN_IMAGE = img('S_run_5k.webp')
+
 /** Kacheln des Plan-Hubs. */
 export const HUB_IMAGES = {
   programs: img('S_clean_and_jerk_1rm.webp'),

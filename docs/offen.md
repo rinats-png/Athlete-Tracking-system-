@@ -9,6 +9,7 @@ Stand: 27. Oktober 2026
 
 ## Beschlossen (eine Zeile: was und warum)
 
+- Vollbild-Workout: Ansatz A + C mit Querformat und Sperre; Migration 46 für das Ergebnis; Sportfoto, wo eine Übung kein Foto hat (Auftraggeber, 27.10.).
 - Keine Dienst- oder Behördenstandards (Polizei, Militär): nicht wissenschaftlich hergeleitet (Auftraggeber, 27.10.).
 - Startpaket-Grenze 1500 KB: Puffer für den Ausbau (Auftraggeber, 27.10.).
 - Reaktionszeit nicht im Check-in: Millisekundenwerte hängen am Gerät, Check-in bleibt Selbsteinschätzung (Doktrin §4/§82).
@@ -23,14 +24,14 @@ Stand: 27. Oktober 2026
 | Hantel: Detektor trainieren oder Marker an der Scheibe? | bestimmt, wie die Hantelgeschwindigkeit gemessen wird |
 | Fußaufsatzwinkel mit Rang «Orientierung» statt «gemessen»? | Studienlage zeigt schwache Übereinstimmung (Boise State, 2026) |
 | Reaktionszeit als eigener Test (mit Geräteangabe, ohne Bewertung)? | im Check-in abgelehnt, Entscheidung offen |
-| Vollbild-Workout: Ansatz A, B oder C? Migration v46 (Runden/Wdh/Strecke) ja? Bild ohne Übungsfoto? | Plan und Mockups in `docs/vollbild-workout.md`; Bau startet nach deiner Wahl |
-| Ruhiges Design: Navigation (4 Bereiche + Start, «Mehr» hinter Avatar) ok? Titelfotos weg? Reihenfolge zum Vollbild-Workout? | Entwurf und Regeln in `docs/design-ruhig.md` |
+| Ruhiges Design: Helligkeit A/B/C/D wählen; Navigation (4 Bereiche + Start, «Mehr» hinter Avatar) ok? Titelfotos weg? | Entwurf und Regeln in `docs/design-ruhig.md` |
 | Pages/Actions bei privatem Repo prüfen | GitHub Pages braucht dafür einen bezahlten Plan; Actions-Minuten zählen |
 
 ## Wartet auf mich
 
 | Was | Stand |
 |---|---|
+| Vollbild-Workout, Rest: Intervallblöcke der Regel im Player als Vollbild; Runden aus Uhr/Lauf in die Player-Einheit | A + C, Querformat, Sperre, Ergebnis (Schema 46) gebaut am 27.10. |
 | Bewegungsanalyse: gemeinsamer Kern, Lauf, Sprung (Ordner `laufanalyse/` → `bewegungsanalyse/`) | Umgebung steht, Modelle geladen, Prüfung am künstlichen Modell noch nicht gebaut |
 | Sprung per Kamera in KYDON | nur als Analyse einer Zeitlupenaufnahme, nach Prüfung gegen Kraftplatte/Sprungmatte |
 | Lizenz des Posenmodells klären (Halpe, Body7) | vor jeder Nutzung in KYDON; MediaPipe (Apache 2.0) läuft dort bereits |

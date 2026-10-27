@@ -18,7 +18,7 @@ import { FOCUS_HARD_LIMIT, FOCUS_NOTE_MAX } from '@/domain/trainingFocus'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 45
+export const CURRENT_SCHEMA_VERSION = 46
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -589,6 +589,14 @@ const diarySessionSchema = z.object({
   massAfterKg: finite.min(20).max(400).nullish(),
   /** Energie in der Einheit: 1 leer … 5 voll. Selbstauskunft (Fuel Stufe 2). */
   energyFeel: z.number().int().min(1).max(5).nullish(),
+  /**
+   * Ergebnis der Einheit (ab Version 46, `domain/workoutResult.ts`): Runden
+   * (Rundenuhr, AMRAP), Wiederholungen gesamt, Strecke in Metern. Gemessen
+   * vorausgefüllt, im Abschluss korrigierbar. Leer = nicht erfasst.
+   */
+  rounds: z.number().int().min(0).max(1000).nullish(),
+  reps: z.number().int().min(0).max(100000).nullish(),
+  distanceM: finite.min(0).max(1_000_000).nullish(),
 })
 
 /**
@@ -2102,6 +2110,13 @@ export const MIGRATIONS: Migration[] = [
     describe: 'Sätze auf Zeit oder Strecke im Trainingslog: Wiederholungen dürfen fehlen, dafür Dauer (s) oder Strecke (m)',
     // Bestehende Sätze haben alle Wiederholungen; die neuen Felder sind optional.
     run: (data: any) => ({ ...data, version: 45 }),
+  },
+  {
+    from: 45,
+    to: 46,
+    describe: 'Ergebnis an der Tagebuch-Einheit: Runden, Wiederholungen, Strecke (Abschluss nach Uhr, Lauf, Kamera)',
+    // Bestehende Einheiten haben kein Ergebnis; die neuen Felder sind optional.
+    run: (data: any) => ({ ...data, version: 46 }),
   },
 ]
 

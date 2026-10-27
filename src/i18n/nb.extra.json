@@ -4425,7 +4425,7 @@
       "hr": "Puls snitt / maks",
       "compare": "Sammenlignet med forrige gang",
       "e1rm": "{{name}} · e1RM {{value}} kg",
-      "reps": "{{name}} · {{value}} rep.",
+      "reps": "Rep.",
       "first": "Første gang med denne øvelsen — fra nå av finnes en sammenligning.",
       "unknown_one": "Forrige gang {{previous}}. Målefeil ennå ukjent: {{count}} økt til før en vurdering.",
       "unknown_other": "Forrige gang {{previous}}. Målefeil ennå ukjent: {{count}} økter til før en vurdering.",
@@ -4548,5 +4548,37 @@
     "resume": "Fortsett",
     "stop": "Stopp timeren",
     "toClock": "Rundeklokke: runder, Tabata, EMOM, AMRAP, intervaller"
+  },
+  "stage": {
+    "locked": "Låst – hold for å låse opp",
+    "lock": "Lås skjermen",
+    "holdToFinish": "Avslutt – hold inne",
+    "thenRest": "deretter {{time}} pause",
+    "thenWork": "deretter {{time}} arbeid",
+    "left": "{{time}} igjen",
+    "round": "Runde",
+    "rounds": "Runder",
+    "punches": "Slag",
+    "total": "Totalt",
+    "plus10": "10 sekunder til",
+    "duration": "Varighet",
+    "lastSplit": "Runde {{n}} · {{m}} m · {{time}} · {{pace}} /km",
+    "splitsN": "{{n}} runder",
+    "toCard": "Tilbake til kortet",
+    "fullscreen": "Fullskjerm",
+    "nextExercise": "Neste: {{name}}",
+    "result": {
+      "title": "Legg inn resultat",
+      "eyebrow": "Ferdig · {{title}}",
+      "rounds": "Runder",
+      "repsPerRound": "Rep. per runde",
+      "extraReps": "Ekstra rep.",
+      "distanceM": "Distanse",
+      "measured": "målt",
+      "optional": "valgfritt",
+      "note": "Notat – hvordan gikk det?",
+      "less": "{{field}} mindre",
+      "more": "{{field}} mer"
+    }
   }
 }

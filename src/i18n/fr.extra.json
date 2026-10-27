@@ -4425,7 +4425,7 @@
       "hr": "Pouls moy. / max",
       "compare": "Par rapport à la dernière fois",
       "e1rm": "{{name}} · e1RM {{value}} kg",
-      "reps": "{{name}} · {{value}} rép.",
+      "reps": "Rép.",
       "first": "La première fois avec cet exercice — désormais il y aura une comparaison.",
       "unknown_one": "La dernière fois {{previous}}. Erreur de mesure encore inconnue : encore {{count}} séance avant un verdict.",
       "unknown_other": "La dernière fois {{previous}}. Erreur de mesure encore inconnue : encore {{count}} séances avant un verdict.",
@@ -4548,5 +4548,37 @@
     "resume": "Reprendre",
     "stop": "Arrêter le minuteur",
     "toClock": "Minuteur de rounds : rounds, Tabata, EMOM, AMRAP, intervalles"
+  },
+  "stage": {
+    "locked": "Verrouillé – maintenir pour déverrouiller",
+    "lock": "Verrouiller l’écran",
+    "holdToFinish": "Terminer – maintenir appuyé",
+    "thenRest": "puis {{time}} de repos",
+    "thenWork": "puis {{time}} d’effort",
+    "left": "reste {{time}}",
+    "round": "Round",
+    "rounds": "Rounds",
+    "punches": "Coups",
+    "total": "Total",
+    "plus10": "10 secondes de plus",
+    "duration": "Durée",
+    "lastSplit": "Tour {{n}} · {{m}} m · {{time}} · {{pace}} /km",
+    "splitsN": "{{n}} tours",
+    "toCard": "Retour à la carte",
+    "fullscreen": "Plein écran",
+    "nextExercise": "Suivant : {{name}}",
+    "result": {
+      "title": "Saisir le résultat",
+      "eyebrow": "Terminé · {{title}}",
+      "rounds": "Rounds",
+      "repsPerRound": "Rép. par round",
+      "extraReps": "Rép. en plus",
+      "distanceM": "Distance",
+      "measured": "mesuré",
+      "optional": "facultatif",
+      "note": "Note – comment ça s’est passé ?",
+      "less": "{{field}} moins",
+      "more": "{{field}} plus"
+    }
   }
 }
