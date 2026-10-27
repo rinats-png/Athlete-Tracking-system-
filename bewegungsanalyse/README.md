@@ -83,7 +83,66 @@ liest und schreibt PyAV (`av`).
 
 ## Gemessene Fehler (künstliche Prüfung, 27.10.2026)
 
-ERGEBNISSE_EINFÜGEN
+Je Bildrate 24 Durchläufe à 8 s mit zufälligen Parametern (160–190 Schritte/min,
+Aufsatzwinkel −10 … +20°, Rumpf 0–12°, Tempo 2,8–4,5 m/s, Kontaktanteil
+0,6–0,8, Anflug des Fußes zufällig, Fersen-Keypoint 0–1,5 cm über der Sohle,
+Kamera steht oder zieht mit, kippt −6 … +6° und driftet, Laufrichtung links
+oder rechts, Phasenlage zufällig). Rauschen 3 px auf jedem Punkt, 4,5 px auf
+den Fußpunkten, bei rund 386 px Beinlänge (≈ 1,2 % der Beinlänge für die
+Fußpunkte). Abgleich gegen die wahren Aufsätze (nicht gefundene zählen nicht
+in die Winkelfehler, stehen aber in „gefunden“). Neu erzeugen:
+`python -m bewegung pruefung` → `ausgabe/pruefung.md|json`.
+
+| Bildrate | Aufsätze gefunden | Fußaufsatzwinkel je Schritt: Bias / RMSE / 95 % | Mittel eines Beins 95 % | Aufsatzzeit Bias / RMSE | Schienbein RMSE | Kniebeugung Bias / RMSE | Schrittfrequenz RMSE / max | Rumpf Bias / RMSE | Kontaktzeit Bias / RMSE |
+|---|---|---|---|---|---|---|---|---|---|
+| 30 | 536/571 | 0,5° / 8,1° / 13,5° | 4,6° | -14 / 33 ms | 6,6° | 6,4° / 11,0° | 0,35 / 0,89 | -1,8° / 2,2° | -8 / 49 ms |
+| 60 | 538/563 | 0,2° / 6,2° / 10,6° | 5,3° | -14 / 27 ms | 7,2° | 2,9° / 8,5° | 0,20 / 0,51 | -1,9° / 2,3° | 2 / 33 ms |
+| 120 | 531/558 | 0,1° / 3,4° / 6,9° | 2,3° | -11 / 22 ms | 5,7° | 3,4° / 7,3° | 0,30 / 1,02 | -1,8° / 2,0° | -4 / 35 ms |
+| 240 | 547/572 | -0,5° / 3,6° / 7,0° | 4,2° | -6 / 19 ms | 6,2° | 1,4° / 6,8° | 0,23 / 0,76 | -1,8° / 2,1° | -4 / 28 ms |
+
+Doppeltes Rauschen (6 px Körper, 9 px Fuß), 60 B/s: Fußaufsatzwinkel RMSE 9,8°, 95 % 20,2°.
+
+### Bodenlinie mit den wahren Aufsatzzeitpunkten
+
+- Kamera um 0° gekippt: Abweichung Bias -0,35°, RMSE 0,88°
+- Kamera um 5° gekippt: Abweichung Bias -0,33°, RMSE 0,81°
+- Kamera um 15° gekippt: Abweichung Bias -0,25°, RMSE 0,79°
+
+### Fußpunkt-Reparatur
+
+- 30 % der Bilder absichtlich vertauscht: Zuordnung danach zu 100.0 % (schlechtester Lauf) konsistent.
+- Schrittfrequenz ohne Reparatur 177,3, mit 171,5, wahr 171,4 /min.
+
+### Spiegelprobe
+
+- Größte relative Abweichung gespiegelt/ungespiegelt: 4.5e-11 %; Richtung gedreht erkannt: ja.
+
+### Vorzeichen
+
+- Bestanden: ja (Ferse 15,2°/15,2°, flach 0,3°/0,4°, Vorfuß -9,8°/-9,8°; Schienbein Fuß weit vorn 18,9° > unter der Hüfte -8,7°)
+
+### Sprung (Flugzeit)
+
+- 60 B/s: Flugzeit Bias -4,9 ms, RMSE 5,8 ms; Höhe RMSE 0,64 cm
+- 120 B/s: Flugzeit Bias -2,0 ms, RMSE 4,4 ms; Höhe RMSE 0,59 cm
+- 240 B/s: Flugzeit Bias -3,4 ms, RMSE 4,3 ms; Höhe RMSE 0,49 cm
+
+### Hantel (gerenderte Scheibe)
+
+- Mittlere konzentrische Geschwindigkeit: Bias -2,4 %, RMSE 2,7 %
+- Weg RMSE 0,7 cm; seitliche Spanne RMSE 0,2 cm; Maßstab Bias 1,1 %
+
+Lesart: Der Fußaufsatzwinkel ist je Schritt bei 120/240 Bildern/s auf rund
+±7° (95 %) genau, bei 30/60 Bildern/s nur auf ±11–14°; das Mittel eines Beins
+über einen Clip auf ±2–5°. Bei doppeltem Rauschen verdoppelt sich der Fehler.
+Der Abstand der Klassengrenzen (−1,6° / 8,0°) ist 9,6° – eine Klasse ist aus
+einem einzelnen Schritt also nie belegbar, aus dem Mittel eines Clips oft.
+Die Ziele aus der Vorgabe (Schrittfrequenz < 0,1/min im Mittel, Bodenlinie
+0,3°, Rumpf < 0,5°) werden bei diesem Rauschen NICHT erreicht: Schrittfrequenz
+0,2–0,35/min RMSE, Bodenlinie mit wahren Aufsätzen 0,8° RMSE, Rumpf −1,8° Bias
+(Fußlinien-Versatz, siehe Grenzen). Rauschfrei sind Aufsatz und Winkel
+bildgenau (Prüfung beim Bau: 0–1 ms, < 1°).
+
 
 Was die Prüfung NICHT kann (Vorgabe Schritt 4): Wie der Fuß kurz vor dem
 Aufsatz bewegt wird, steht im künstlichen Modell so, wie es hineingeschrieben
