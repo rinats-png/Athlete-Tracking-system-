@@ -3418,7 +3418,15 @@
       "event_close": "Tæt på konkurrencen — hårde pas lige før koster friskhed.",
       "crowded": "Der ligger allerede to pas den dag.",
       "outside_block": "Dagen ligger uden for blokken; ugetjek og rapport tæller stadig passet."
-    }
+    },
+    "ev": {
+      "competition": "Konkurrence",
+      "test_day": "Testdag",
+      "assessment": "Diagnostisk aftale",
+      "retest": "{{n}} gentest forfalden snart",
+      "retestOverdue": "{{n}} gentest overskredet"
+    },
+    "evNote": "Ved siden af træningspassene: konkurrence, testdage, diagnostiske aftaler og gentests, der skal tages."
   },
   "own": {
     "tag": "Egen session",

@@ -3418,7 +3418,15 @@
       "event_close": "Nær konkurransen — harde økter rett før koster friskhet.",
       "crowded": "Det er allerede to økter denne dagen.",
       "outside_block": "Dagen ligger utenfor blokken; ukesjekk og rapport teller likevel økten."
-    }
+    },
+    "ev": {
+      "competition": "Konkurranse",
+      "test_day": "Testdag",
+      "assessment": "Diagnostikktime",
+      "retest": "{{n}} ny måling skal tas",
+      "retestOverdue": "{{n}} ny måling er forsinket"
+    },
+    "evNote": "Ved siden av øktene: konkurranse, testdager, diagnostikktimer og nye målinger som skal tas."
   },
   "own": {
     "tag": "Egen økt",

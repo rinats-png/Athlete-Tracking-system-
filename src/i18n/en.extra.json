@@ -3418,7 +3418,15 @@
       "event_close": "Close to the competition — hard sessions right before cost freshness.",
       "crowded": "There are already two sessions on this day.",
       "outside_block": "The day lies outside the block; weekly check and report still count the session."
-    }
+    },
+    "ev": {
+      "competition": "Competition",
+      "test_day": "Test day",
+      "assessment": "Assessment",
+      "retest": "{{n}} retest due",
+      "retestOverdue": "{{n}} retest overdue"
+    },
+    "evNote": "Next to the sessions: competition, test days, assessments and retests that are due."
   },
   "own": {
     "tag": "Own session",

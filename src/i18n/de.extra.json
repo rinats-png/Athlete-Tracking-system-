@@ -3418,7 +3418,15 @@
       "event_close": "Nah am Wettkampf — harte Einheiten kurz davor kosten Frische.",
       "crowded": "An diesem Tag liegen schon zwei Einheiten.",
       "outside_block": "Der Tag liegt außerhalb des Blocks; Wochenprüfung und Bericht zählen die Einheit trotzdem."
-    }
+    },
+    "ev": {
+      "competition": "Wettkampf",
+      "test_day": "Testtag",
+      "assessment": "Diagnostiktermin",
+      "retest": "{{n}} Nachmessung fällig",
+      "retestOverdue": "{{n}} Nachmessung überfällig"
+    },
+    "evNote": "Neben den Einheiten stehen Wettkampf, Testtage, Diagnostiktermine und fällige Nachmessungen."
   },
   "own": {
     "tag": "Eigene Einheit",

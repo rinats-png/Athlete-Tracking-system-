@@ -3418,7 +3418,15 @@
       "event_close": "Dicht bij de wedstrijd — zware sessies vlak ervoor kosten frisheid.",
       "crowded": "Op deze dag staan al twee sessies.",
       "outside_block": "De dag ligt buiten het blok; weekcontrole en verslag tellen de sessie toch mee."
-    }
+    },
+    "ev": {
+      "competition": "Wedstrijd",
+      "test_day": "Testdag",
+      "assessment": "Diagnostische afspraak",
+      "retest": "{{n}} hermeting gepland",
+      "retestOverdue": "{{n}} hermeting te laat"
+    },
+    "evNote": "Naast de trainingen: wedstrijd, testdagen, diagnostische afspraken en hermetingen die aan de beurt zijn."
   },
   "own": {
     "tag": "Eigen training",

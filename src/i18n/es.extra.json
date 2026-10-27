@@ -3418,7 +3418,15 @@
       "event_close": "Cerca de la competición: sesiones duras justo antes restan frescura.",
       "crowded": "Ese día ya hay dos sesiones.",
       "outside_block": "El día está fuera del bloque; la revisión semanal y el informe cuentan igualmente la sesión."
-    }
+    },
+    "ev": {
+      "competition": "Competición",
+      "test_day": "Día de pruebas",
+      "assessment": "Cita de diagnóstico",
+      "retest": "{{n}} repetición de medición pendiente",
+      "retestOverdue": "{{n}} repetición de medición atrasada"
+    },
+    "evNote": "Junto a las sesiones: competición, días de pruebas, citas de diagnóstico y repeticiones de medición pendientes."
   },
   "own": {
     "tag": "Sesión propia",

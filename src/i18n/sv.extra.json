@@ -3418,7 +3418,15 @@
       "event_close": "Nära tävlingen — hårda pass strax innan kostar fräschör.",
       "crowded": "Den dagen finns redan två pass.",
       "outside_block": "Dagen ligger utanför blocket; veckokontroll och rapport räknar ändå passet."
-    }
+    },
+    "ev": {
+      "competition": "Tävling",
+      "test_day": "Testdag",
+      "assessment": "Diagnostiktillfälle",
+      "retest": "{{n}} ommätning ska göras",
+      "retestOverdue": "{{n}} ommätning försenad"
+    },
+    "evNote": "Vid sidan av passen: tävling, testdagar, diagnostiktillfällen och ommätningar som ska göras."
   },
   "own": {
     "tag": "Eget pass",

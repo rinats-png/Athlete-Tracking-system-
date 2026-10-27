@@ -3418,7 +3418,15 @@
       "event_close": "Proche de la compétition — une séance dure juste avant coûte de la fraîcheur.",
       "crowded": "Il y a déjà deux séances ce jour-là.",
       "outside_block": "Le jour est hors du bloc ; le contrôle hebdo et le bilan comptent quand même la séance."
-    }
+    },
+    "ev": {
+      "competition": "Compétition",
+      "test_day": "Journée de tests",
+      "assessment": "Rendez-vous diagnostic",
+      "retest": "{{n}} nouvelle mesure due",
+      "retestOverdue": "{{n}} nouvelle mesure en retard"
+    },
+    "evNote": "À côté des séances : compétition, journées de tests, rendez-vous diagnostic et nouvelles mesures dues."
   },
   "own": {
     "tag": "Séance perso",

@@ -8,6 +8,8 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { ReviewMark, useReviewState } from '@/features/plan/ReviewMark'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { planMode } from '@/domain/planMode'
+import { calendarEvents, type CalendarEvent } from '@/domain/calendarEvents'
+import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { addDays, blockEndDay, blockWeek, calendarDays, calendarWeek, missedOccurrences, mondayOf, moveOccurrence, moveWarnings, occurrences, overrideSession, weekdayOf, type CalendarDay, type Occurrence } from '@/domain/trainingBlock'
 import { sessionName } from '@/features/plan/planText'
 import { buildPlanIcs } from '@/lib/export/ics'
@@ -30,6 +32,15 @@ type View = (typeof VIEWS)[number]
 const todayStr = () => new Date().toISOString().slice(0, 10)
 const dm = (d: string) => `${d.slice(8, 10)}.${d.slice(5, 7)}.`
 const keyOf = (o: Pick<Occurrence, 'session' | 'planned'>) => `${o.session.id}|${o.planned}`
+
+/** Ein Anlass neben den Einheiten: Wettkampf, Testtag, Diagnostiktermin, fällige Nachmessung. */
+function EventChip({ e }: { e: CalendarEvent }) {
+  const { t } = useTranslation()
+  const text = e.kind === 'retest' ? t(e.overdue ? 'cal.ev.retestOverdue' : 'cal.ev.retest', { n: e.count }) : e.label ? `${t(`cal.ev.${e.kind}`)}: ${e.label}` : t(`cal.ev.${e.kind}`)
+  const to = e.kind === 'test_day' ? `/trainer/testtag/${e.ref}` : e.kind === 'assessment' ? `/diagnostik/${e.ref}` : e.kind === 'retest' ? '/verlauf/erinnerungen' : null
+  const cls = cn('inline-flex min-h-9 items-center rounded-pill border px-3 text-[12px]', e.kind === 'competition' ? 'border-warning text-warning' : e.overdue ? 'border-warning' : 'border-accent text-accent-text')
+  return to ? <Link to={to} data-testid={`cal-ev-${e.kind}`} className={cls}>{text}</Link> : <span data-testid={`cal-ev-${e.kind}`} className={cls}>{text}</span>
+}
 
 function Card({ o, picked, missed, onPick }: { o: Occurrence; picked: boolean; missed: boolean; onPick: () => void }) {
   const { t } = useTranslation()
@@ -65,7 +76,7 @@ function Card({ o, picked, missed, onPick }: { o: Occurrence; picked: boolean; m
 
 export function PlanCalendarScreen() {
   const { t } = useTranslation()
-  const { trainingBlocks, saveTrainingBlock } = useAppData()
+  const { trainingBlocks, saveTrainingBlock, testDays, data } = useAppData()
   const block = trainingBlocks.find((b) => b.status === 'active') ?? null
   const review = useReviewState(block)
   const today = todayStr()
@@ -146,6 +157,7 @@ export function PlanCalendarScreen() {
   }
 
   const monday = mondayOf(shown)
+  const eventSources = { competition: data.profile.competition, testDays, assessments: data.assessments, results: data.results, settings: reminderSettingsOf(data.profile) }
   const week = blockWeek(block, monday)
   const weekLabel = typeof week === 'number' ? t('cal.weekOf', { n: week, of: block.weeks }) : week === 'before' ? t('cal.beforeBlock') : t('cal.afterBlock')
   const warnings = picked && target && !series ? moveWarnings(block, picked.session.id, picked.planned, target) : []
@@ -171,6 +183,7 @@ export function PlanCalendarScreen() {
           </button>
         )}
       </div>
+      {(events.get(c.date) ?? []).length > 0 && <div className="mb-1.5 flex flex-wrap gap-1.5" data-testid={`cal-events-${c.date}`}>{(events.get(c.date) ?? []).map((e) => <EventChip key={`${e.kind}${e.ref ?? ''}`} e={e} />)}</div>}
       <div className="space-y-1.5">
         {c.items.length === 0 ? <p className="text-[12px] text-ink-muted">{t('cal.rest')}</p> : c.items.map((o) => <Card key={keyOf(o)} o={o} picked={keyOf(o) === pickedKey} missed={isMissed(o)} onPick={() => choose(o)} />)}
       </div>
@@ -190,6 +203,10 @@ export function PlanCalendarScreen() {
     return d.toISOString().slice(0, 10)
   })()
   const monthDays = calendarDays(block, monthStart, Math.ceil((Date.parse(`${nextMonth}T00:00:00Z`) - Date.parse(`${monthStart}T00:00:00Z`)) / 86_400_000 / 7) * 7, today)
+
+  const rangeFrom = view === 'month' ? monthStart : monday
+  const rangeTo = view === 'month' ? addDays(monthStart, monthDays.length - 1) : addDays(monday, 6)
+  const events = calendarEvents(eventSources, rangeFrom, rangeTo, today, block.eventDay)
 
   return (
     <div data-testid="plan-calendar">
@@ -253,10 +270,11 @@ export function PlanCalendarScreen() {
                   onDragOver={(e) => e.preventDefault()}
                   onDrop={(e) => dropOn(c.date, e.dataTransfer.getData('text/plain'))}
                   onClick={() => (canTarget ? pickTarget(c.date) : (setAnchor(c.date), setView('week')))}
-                  aria-label={`${t(`plan.day.${c.weekday}`)} ${c.date}${c.items.length ? ` · ${c.items.length}` : ''}`}
+                  aria-label={`${t(`plan.day.${c.weekday}`)} ${c.date}${c.items.length ? ` · ${c.items.length}` : ''}${(events.get(c.date) ?? []).map((e) => ` · ${t(`cal.ev.${e.kind}`)}`).join('')}`}
                   className={cn('flex min-h-14 flex-col items-center justify-between rounded-md border p-1 text-[11px]', c.date === today ? 'border-accent' : 'border-line', !inMonth && 'opacity-40', target === c.date && 'bg-accent-quiet', canTarget && 'border-dashed')}
                 >
                   <span className={cn(block.eventDay === c.date && 'font-bold text-warning')}>{c.date.slice(8, 10)}</span>
+                  {(events.get(c.date) ?? []).length > 0 && <span className="flex gap-0.5" data-testid={`cal-mev-${c.date}`}>{(events.get(c.date) ?? []).map((e) => <span key={`${e.kind}${e.ref ?? ''}`} className={cn('h-1.5 w-1.5', e.kind === 'competition' ? 'bg-warning' : 'bg-accent')} aria-hidden />)}</span>}
                   <span className="flex flex-wrap justify-center gap-0.5">
                     {c.items.map((o) => <span key={keyOf(o)} className={cn('h-2 w-2 rounded-full', o.done ? 'bg-accent' : isMissed(o) ? 'border border-warning' : 'border border-accent', o.session.highIntensity && !o.done && 'bg-accent/40')} />)}
                   </span>
