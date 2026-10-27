@@ -4011,6 +4011,11 @@
       "barOnly": "Alleen de stang",
       "rest": "{{rest}} kg zonder passende schijf",
       "bar": "Stang {{kg}} kg"
+    },
+    "progression": {
+      "title": "Voorbeeld · ongecontroleerd: tijd voor meer gewicht?",
+      "why": "In je laatste {{n}} trainingen zat je in de laatste set telkens minstens {{over}} herhalingen boven het doel ({{target}}): {{reps}}. Hoeveel je verhoogt, bepaal je zelf.",
+      "source": "2-voor-2-regel, NSCA (Haff & Triplett 2016). Nog niet inhoudelijk gecontroleerd."
     }
   },
   "fit": {

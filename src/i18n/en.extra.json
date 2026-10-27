@@ -4011,6 +4011,11 @@
       "barOnly": "Bar only",
       "rest": "{{rest}} kg without a matching plate",
       "bar": "Bar {{kg}} kg"
+    },
+    "progression": {
+      "title": "Preview · unreviewed: time for more load?",
+      "why": "In your last {{n}} sessions your final set was at least {{over}} reps above the target ({{target}}): {{reps}}. How much to add is your call.",
+      "source": "2-for-2 rule, NSCA (Haff & Triplett 2016). Not yet reviewed by an expert."
     }
   },
   "fit": {

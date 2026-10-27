@@ -4011,6 +4011,11 @@
       "barOnly": "Solo la barra",
       "rest": "{{rest}} kg sin disco adecuado",
       "bar": "Barra {{kg}} kg"
+    },
+    "progression": {
+      "title": "Vista previa · sin revisar: ¿hora de subir la carga?",
+      "why": "En tus últimas {{n}} sesiones, la última serie superó el objetivo ({{target}}) en al menos {{over}} repeticiones: {{reps}}. Cuánto subir lo decides tú.",
+      "source": "Regla 2 por 2, NSCA (Haff & Triplett 2016). Aún sin revisión experta."
     }
   },
   "fit": {

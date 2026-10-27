@@ -4011,6 +4011,11 @@
       "barOnly": "Nur die Stange",
       "rest": "{{rest}} kg ohne passende Scheibe",
       "bar": "Stange {{kg}} kg"
+    },
+    "progression": {
+      "title": "Vorschau · ungeprüft: Zeit für mehr Last?",
+      "why": "In den letzten {{n}} Einheiten lagst du im letzten Satz je mindestens {{over}} Wiederholungen über dem Ziel ({{target}}): {{reps}}. Um wie viel du steigerst, entscheidest du.",
+      "source": "2-für-2-Regel, NSCA (Haff & Triplett 2016). Fachlich noch nicht geprüft."
     }
   },
   "fit": {

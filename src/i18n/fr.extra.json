@@ -4011,6 +4011,11 @@
       "barOnly": "Barre seule",
       "rest": "{{rest}} kg sans disque adapté",
       "bar": "Barre {{kg}} kg"
+    },
+    "progression": {
+      "title": "Aperçu · non vérifié : temps d’augmenter la charge ?",
+      "why": "Lors de tes {{n}} dernières séances, ta dernière série dépassait l’objectif ({{target}}) d’au moins {{over}} répétitions : {{reps}}. L’augmentation, c’est toi qui la choisis.",
+      "source": "Règle du 2 pour 2, NSCA (Haff & Triplett 2016). Pas encore vérifiée par un expert."
     }
   },
   "fit": {

@@ -4011,6 +4011,11 @@
       "barOnly": "Bare stanga",
       "rest": "{{rest}} kg uten passende skive",
       "bar": "Stang {{kg}} kg"
+    },
+    "progression": {
+      "title": "Forhåndsvisning · ikke gjennomgått: tid for mer vekt?",
+      "why": "De siste {{n}} øktene dine lå du i siste sett minst {{over}} repetisjoner over målet ({{target}}): {{reps}}. Hvor mye du øker, bestemmer du.",
+      "source": "2-for-2-regelen, NSCA (Haff & Triplett 2016). Ennå ikke faglig gjennomgått."
     }
   },
   "fit": {

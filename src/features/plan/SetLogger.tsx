@@ -13,6 +13,9 @@ import { patternForExercise } from '@/domain/repCounter'
 import { RestRing } from '@/features/workout/RestRing'
 import { cueCount, cueDone } from '@/lib/workoutCues'
 import { BAR_WEIGHTS_KG, plateLine, plateLoad } from '@/domain/plates'
+import { PROGRESSION_RULES } from '@/data/progressionRules'
+import { progressionVisible, recentLastSets, suggestsIncrease, targetRepsOf } from '@/domain/progression'
+import { planMode } from '@/domain/planMode'
 import { formatNumber } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
 
@@ -43,6 +46,10 @@ const CameraCounter = lazy(() => import('@/features/workout/CameraCounter'))
  * Trainingslog nicht ins Volumen und nicht in den e1RM (`domain/training.ts`).
  * Bei Langhantelübungen zeigt der Fokus die Scheiben je Seite
  * (`domain/plates.ts`); die Stange (20, 15, 10 kg) merkt sich das Gerät.
+ *
+ * PROGRESSION (nur Vorschau, solange ungeprüft): Spricht die 2-für-2-Regel
+ * (`data/progressionRules.ts`) für eine höhere Last, steht das als Hinweis
+ * mit Bedingung und Quelle im Fokus — ohne Betrag, ohne die Zahl zu ändern.
  *
  * Fortsetzen: der Zustand (Zeilen, Tausch, Pausenende) geht über `onChange`
  * an den Player, der ihn als laufende Einheit sichert, und kommt über
@@ -330,6 +337,14 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
         last: lastSet ? t('workout.focus.last', { value: [lastSet.weightKg != null ? `${lastSet.weightKg} kg` : '', lastSet.reps != null ? `× ${lastSet.reps}` : '', lastSet.durationS != null ? `${lastSet.durationS} s` : ''].filter(Boolean).join(' ') }) : null,
         countable: fieldsOf(i, p).includes('reps') ? patternForExercise(ex?.patterns) : null,
         barbell: fieldsOf(i, p).includes('weightKg') && (ex?.equipment ?? []).includes('eq_barbell'),
+        // Nur für den ersten Satz der Übung: der Hinweis gilt der Einheit, nicht jedem Satz.
+        progression: (() => {
+          const rule = PROGRESSION_RULES[0]
+          const target = targetRepsOf(reps)
+          if (n !== 0 || !c.id || !fieldsOf(i, p).includes('weightKg') || !progressionVisible(rule, planMode(import.meta.env?.VITE_TRAINING_PLAN))) return null
+          const recent = recentLastSets(c.id, blocks, rule.consecutiveSessions)
+          return suggestsIncrease(rule, recent, target) ? { rule, target: target as number, recent } : null
+        })(),
         kind: list[n].kind,
         swappable: p.type === 'library_exercise' && exercises != null,
       }
@@ -399,6 +414,15 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
             )
           })()}
           {focus.last && <p className="mt-2.5 text-[13px] text-ink-secondary">{focus.last}</p>}
+          {focus.progression && (
+            <div className="mt-3 rounded-xl border border-accent/50 bg-accent-quiet px-3 py-2 text-[13px]" data-testid="setlog-progression">
+              <p className="font-semibold">{t('setlog.progression.title')}</p>
+              <p className="mt-0.5 text-ink-secondary">
+                {t('setlog.progression.why', { n: focus.progression.rule.consecutiveSessions, over: focus.progression.rule.repsOverTarget, target: focus.progression.target, reps: focus.progression.recent.map((r) => r.reps).join(' · ') })}
+              </p>
+              <p className="mt-1 text-[11px] text-ink-muted">{t('setlog.progression.source')}</p>
+            </div>
+          )}
           <div className="mt-3 flex flex-wrap gap-2">
             {focus.countable && (
               <button type="button" onClick={() => setCamera(true)} data-testid="setlog-camera" className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-line px-4 text-[13px]"><Camera size={15} aria-hidden />{t('workout.camera.chip')}</button>

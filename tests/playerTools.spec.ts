@@ -112,3 +112,65 @@ test.describe('Satz-Log: Bildschirm', () => {
     expect(over).toBeLessThanOrEqual(0)
   })
 })
+
+test.describe('Progression: 2-für-2-Regel', () => {
+  test('Fachlogik: Ziel, letzte Arbeitssätze, Bedingung, Sichtbarkeit, Register', async () => {
+    const { targetRepsOf, recentLastSets, suggestsIncrease, progressionVisible } = await import('../src/domain/progression')
+    const { PROGRESSION_RULES, PROGRESSION_SOURCES } = await import('../src/data/progressionRules')
+    const rule = PROGRESSION_RULES[0]
+    expect(targetRepsOf('6–8')).toBe(8)
+    expect(targetRepsOf('5')).toBe(5)
+    expect(targetRepsOf('30 s')).toBeNull()
+    expect(targetRepsOf(null)).toBeNull()
+    const set = (n: number, reps: number, kind?: 'warmup') => ({ part: 0, exerciseId: 'X', name: 'X', set: n, reps, weightKg: 100, rir: null, rpe: null, durationS: null, distanceM: null, ...(kind ? { kind } : {}) })
+    const blocks = [{ completions: [
+      { day: '2026-10-20', sets: [set(1, 12, 'warmup'), set(2, 8), set(3, 10)] },
+      { day: '2026-10-23', sets: [set(1, 10), set(2, 11)] },
+      { day: '2026-10-13', sets: [set(1, 5)] },
+    ] }] as never
+    expect(recentLastSets('X', blocks, 2)).toEqual([{ day: '2026-10-23', reps: 11 }, { day: '2026-10-20', reps: 10 }])
+    expect(suggestsIncrease(rule, recentLastSets('X', blocks, 2), 8)).toBe(true)
+    expect(suggestsIncrease(rule, recentLastSets('X', blocks, 2), 9)).toBe(false)
+    expect(suggestsIncrease(rule, [{ reps: 12 }], 8)).toBe(false)
+    expect(progressionVisible(rule, 'preview')).toBe(true)
+    expect(progressionVisible(rule, 'live')).toBe(false)
+    expect(progressionVisible(rule, 'off')).toBe(false)
+    // Gate wie beim Regelregister: Quelle vorhanden, Grenzen genannt, ungeprüft.
+    for (const r of PROGRESSION_RULES) {
+      expect(r.evidence.sourceIds.every((s) => PROGRESSION_SOURCES[s])).toBe(true)
+      expect(r.evidence.limitations.length).toBeGreaterThan(0)
+      expect(r.review.state).toBe('unreviewed')
+    }
+  })
+
+  test('Bildschirm (Vorschau): nach zwei Einheiten über dem Ziel steht der Hinweis, ohne Betrag', async ({ page }) => {
+    test.skip(process.env.VITE_TRAINING_PLAN !== 'preview', 'nur im Vorschaubau sichtbar')
+    const { materializePlan } = await import('../src/domain/library')
+    const { moveOccurrence, occurrences } = await import('../src/domain/trainingBlock')
+    const { targetRepsOf } = await import('../src/domain/progression')
+    const p = index.plans.find((x) => x.plan_id === 'PLN_STR_BASE_8W')!
+    let block = materializePlan(p, weeksOf(p.plan_id), index, exercises, { id: 'b-lib', startDay: mondayOfToday(), now: new Date().toISOString(), disciplineId: null })
+    const o = occurrences(block).find((x) => x.week === 1 && (x.session.blocks[0] as { exerciseId?: string }).exerciseId === 'EX_STR_BAR_001_KNIEBEUGE')!
+    if (o.date !== today()) {
+      const r = moveOccurrence(block, o.session.id, o.planned, today(), today(), new Date().toISOString())
+      if (!r.ok) throw new Error(r.error)
+      block = r.block
+    }
+    const target = targetRepsOf((o.session.blocks[0] as { reps: string }).reps)!
+    const done = (day: string) => ({ sessionId: 'frueher', day, durationMin: 50, rpe: 7, diarySessionId: null, avgHr: null, maxHr: null, feedback: null, pain: false, planDay: null, swaps: [], sets: [
+      { part: 0, exerciseId: 'EX_STR_BAR_001_KNIEBEUGE', name: 'Kniebeuge', set: 1, reps: target + 2, weightKg: 100, rir: null, rpe: null, durationS: null, distanceM: null },
+    ] })
+    const past = (d: number) => new Date(Date.now() - d * 86_400_000).toISOString().slice(0, 10)
+    block = { ...block, completions: [done(past(7)), done(past(4))] }
+    await openDemo(page)
+    await page.evaluate((b) => {
+      const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      d.athletes[0].trainingBlocks = [b]
+      localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+    }, block)
+    await page.goto('/plan/heute', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('setlog-progression')).toContainText('ungeprüft')
+    await expect(page.getByTestId('setlog-progression')).toContainText(`(${target})`)
+    await expect(page.getByTestId('setlog-progression')).toContainText('NSCA')
+  })
+})

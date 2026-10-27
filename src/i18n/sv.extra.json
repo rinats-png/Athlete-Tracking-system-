@@ -4011,6 +4011,11 @@
       "barOnly": "Bara stången",
       "rest": "{{rest}} kg utan passande vikt",
       "bar": "Stång {{kg}} kg"
+    },
+    "progression": {
+      "title": "Förhandsvisning · ej granskad: dags för mer vikt?",
+      "why": "Under dina senaste {{n}} pass låg du i sista setet minst {{over}} repetitioner över målet ({{target}}): {{reps}}. Hur mycket du ökar bestämmer du.",
+      "source": "2-för-2-regeln, NSCA (Haff & Triplett 2016). Ännu inte fackgranskad."
     }
   },
   "fit": {
