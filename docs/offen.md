@@ -23,6 +23,7 @@ Stand: 27. Oktober 2026
 | Hantel: Detektor trainieren oder Marker an der Scheibe? | bestimmt, wie die Hantelgeschwindigkeit gemessen wird |
 | Fußaufsatzwinkel mit Rang «Orientierung» statt «gemessen»? | Studienlage zeigt schwache Übereinstimmung (Boise State, 2026) |
 | Reaktionszeit als eigener Test (mit Geräteangabe, ohne Bewertung)? | im Check-in abgelehnt, Entscheidung offen |
+| Vollbild-Workout: Ansatz A, B oder C? Migration v46 (Runden/Wdh/Strecke) ja? Bild ohne Übungsfoto? | Plan und Mockups in `docs/vollbild-workout.md`; Bau startet nach deiner Wahl |
 | Pages/Actions bei privatem Repo prüfen | GitHub Pages braucht dafür einen bezahlten Plan; Actions-Minuten zählen |
 
 ## Wartet auf mich
