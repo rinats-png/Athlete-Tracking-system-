@@ -5,7 +5,7 @@ Wird am Ende jeder Antwort in einer Zeile pro Punkt wiederholt und hier
 nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 `docs/entscheidungen.md`.
 
-Stand: 27. Oktober 2026
+Stand: 28. Oktober 2026
 
 ## Beschlossen (eine Zeile: was und warum)
 
@@ -22,6 +22,7 @@ Stand: 27. Oktober 2026
 - Ruhiges Design umgesetzt: Navigation vom alten Design, Titelfotos klein in der Zeile, Vollbild auch für Intervallblöcke; «Training starten» bei Lauf-/Intervalleinheiten öffnet direkt die Uhr (Auftraggeber, 27.10.).
 - Gesamtprüflauf 27.10.: 1906 grün; danach Palettenprüfung auf A/D umgestellt, Ausrüstungskennungen von 11 älteren Tests an ihren Text angeglichen (neue Kennung «Barren oder Dip-Station»), push.spec unter Last wackelig, einzeln 3× grün.
 - Hantelweg über Detektor statt Marker; ohne frei lizenziertes Modell klassisch (Kreis/Ellipse + Kalman) plus Rezept zum Feinjustieren (Auftraggeber, 27.10.; gebaut, `bewegungsanalyse/README.md`).
+- «Training starten» F1–F7 (Auftraggeber, 28.10.; gebaut ohne Schemaänderung, `docs/training-starten.md` → «Umsetzung»): ein Hauptknopf, Blatt je Art, Vollbild für alle Arten, Gesamtzeit oben mittig, Fehler Thruster-Bild/0 kg behoben, vergessene Sitzung nach 3 h ins Trainingslog gesichert (ohne RPE), «mit Karte starten» unter Profil → Training; Zielpace aus Test nur nach Riegel und nur in der Vorschau.
 
 ## Wartet auf dich
 
@@ -33,6 +34,9 @@ Stand: 27. Oktober 2026
 | Pflichttests: Profile mit weniger als 6 Kerntests ergänzen oder so lassen? | Coach nutzt die Kerntests (2–6 je Profil), erfindet keine |
 | Höchstalter je Test: in der Oberfläche einstellbar machen? | heute 120 Tage, je Test nur im Code (`coachSettings.ts`) |
 | Pages/Actions bei privatem Repo prüfen | GitHub Pages braucht dafür einen bezahlten Plan; Actions-Minuten zählen |
+| Vergessene Sitzung ohne RPE auch ins Tagebuch (Last)? | heute nur Trainingslog mit Dauer und Sätzen; Tagebuch verlangt RPE — «nicht erfasst» bräuchte Migration 48 |
+| Zeit-Vollbild über 3 h ohne Tipp (langes Indoor-Rad) | wird nach der 3-h-Regel beendet; Ausnahme bis zur geplanten Dauer? |
+| Zielpace aus Test fachlich prüfen (Riegel, `data/paceRules.ts`) und ggf. eine belegte Trainingstempo-Regel (Schwelle, CS-Anteil) liefern | bis dahin nur Vorschau, nur 1,5–42,2 km |
 | Migrationen `20261027100000_plan_assignment_details.sql` und `20261027110000_push_training.sql` einspielen, Funktion `push` ausliefern; Datenschutztext (Zeitpunkte der Trainingserinnerung, Verschiebungen und Sätze an den Trainer) | Bereiche 17 und 19; App-Teil liegt mit Schema 47 bereit |
 
 ## Wartet auf mich
