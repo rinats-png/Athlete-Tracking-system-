@@ -163,6 +163,21 @@ const dist = (q: Tracks, a: number, b: number, i: number) => Math.hypot(q.x[a][i
 const pelvisX = (q: Tracks, i: number) => 0.5 * (q.x[MP.hip.L][i] + q.x[MP.hip.R][i])
 const range = (a: number, b: number) => Array.from({ length: Math.max(0, b - a) }, (_, k) => a + k)
 
+/** Ableitung über ungleichmäßige Zeitpunkte (wie NumPy `gradient`: innen zweiter Ordnung, am Rand einseitig). */
+function gradient(t: Float64Array, y: Float64Array): Float64Array {
+  const n = y.length
+  const out = new Float64Array(n).fill(NaN)
+  if (n < 2) return out
+  out[0] = (y[1] - y[0]) / (t[1] - t[0])
+  out[n - 1] = (y[n - 1] - y[n - 2]) / (t[n - 1] - t[n - 2])
+  for (let i = 1; i < n - 1; i++) {
+    const hd = t[i] - t[i - 1]
+    const hs = t[i + 1] - t[i]
+    out[i] = (hs * hs * y[i + 1] + (hd * hd - hs * hs) * y[i] - hd * hd * y[i - 1]) / (hs * hd * (hd + hs))
+  }
+  return out
+}
+
 /** Winkel der Fußlinie Ferse → Fußspitze gegen die Bildwaagerechte (normiert: vorn/oben), Grad. */
 function footAngles(q: Tracks, s: Side): Float64Array {
   const n = q.x[0].length
@@ -614,23 +629,60 @@ function approachValue(t: Float64Array, y: Float64Array, tq: number, T: number, 
 }
 
 /**
- * Schritte je Minute aus den groben (beckenrelativen) Aufsätzen beider Füße:
- * je Bein eine Gerade über die laufende Doppelschritt-Nummer, beide Beine
- * nach Anzahl gewichtet. Robust auch bei 30 Bildern/s, weil die groben
- * Zeitpunkte auf einer geglätteten Kurve liegen.
+ * Doppelschrittzeit eines Beins: Gerade durch die Aufsatzzeiten über der
+ * laufenden Doppelschritt-Nummer. Die Nummern kommen aus einem Raster
+ * (Abstand `guess`); gewählt wird der Anker, auf dessen Raster die meisten
+ * Aufsätze liegen (±¼ Doppelschritt). Was nicht darauf liegt – ein doppelt
+ * oder falsch erkannter Aufsatz –, fällt heraus, statt die Nummerierung zu
+ * verderben. (Abweichung von lauf.py: dort bricht ein doppelt nummerierter
+ * Aufsatz die Rechnung für das ganze Bein ab.)
  */
-export function cadenceFromContacts(coarse: { t: number; side: Side }[]): { value: number; contacts: number } {
+function strideOfLeg(ts: number[], guess: number): { stride: number; n: number } | null {
+  if (ts.length < 3 || !(guess > 0)) return null
+  let d = guess
+  let best: { k: number[]; t: number[] } | null = null
+  for (let round = 0; round < 2; round++) {
+    best = null
+    let bestCost = Infinity
+    for (const anchor of ts) {
+      const byK = new Map<number, number>()
+      for (const x of ts) {
+        const k = Math.round((x - anchor) / d)
+        const r = Math.abs(x - anchor - k * d)
+        if (r >= 0.25 * d) continue
+        const prev = byK.get(k)
+        if (prev == null || r < Math.abs(prev - anchor - k * d)) byK.set(k, x)
+      }
+      const k = [...byK.keys()]
+      const cost = -k.length + 1e-3 * k.reduce((sum, kk) => sum + Math.abs((byK.get(kk) as number) - anchor - kk * d), 0) / d
+      if (cost < bestCost) {
+        bestCost = cost
+        best = { k, t: k.map((kk) => byK.get(kk) as number) }
+      }
+    }
+    if (!best || best.k.length < 3) return null
+    const km = mean(best.k)
+    const c = polyfit(best.k.map((x) => x - km), best.t, 1)
+    if (!c || !(c[1] > 0)) return null
+    d = c[1]
+  }
+  return best ? { stride: d, n: best.k.length } : null
+}
+
+/**
+ * Schritte je Minute aus den groben (beckenrelativen) Aufsätzen beider Füße:
+ * je Bein die Doppelschrittzeit (siehe `strideOfLeg`), beide Beine nach
+ * Anzahl gewichtet. Robust auch bei 30 Bildern/s, weil die groben Zeitpunkte
+ * auf einer geglätteten Kurve liegen. `strideGuess`: erwartete
+ * Doppelschrittzeit (aus der Hauptfrequenz), sonst der Median der Abstände.
+ */
+export function cadenceFromContacts(coarse: { t: number; side: Side }[], strideGuess?: number): { value: number; contacts: number } {
   const perLeg = SIDES.map((side) => {
     const ts = coarse.filter((c) => c.side === side).map((c) => c.t).sort((a, b) => a - b)
-    if (ts.length < 3) return null
-    const d = median(ts.slice(1).map((x, i) => x - ts[i]))
-    const k = ts.map((x) => Math.round((x - ts[0]) / d))
-    if (new Set(k).size < k.length) return null
-    const km = mean(k)
-    const c = polyfit(k.map((x) => x - km), ts, 1)
-    return c ? { stride: c[1], n: ts.length } : null
-  }).filter((x): x is { stride: number; n: number } => x != null && x.stride > 0)
-  if (!perLeg.length) return { value: NaN, contacts: coarse.length }
+    const guess = strideGuess ?? median(ts.slice(1).map((x, i) => x - ts[i]))
+    return strideOfLeg(ts, guess)
+  }).filter((x): x is { stride: number; n: number } => x != null)
+  if (!perLeg.length) return { value: NaN, contacts: 0 }
   const n = perLeg.reduce((a, b) => a + b.n, 0)
   const stride = perLeg.reduce((a, b) => a + b.stride * b.n, 0) / n
   return { value: 120 / stride, contacts: n }
@@ -706,7 +758,7 @@ export function analyzeGait(
   const vx = Object.fromEntries(
     SIDES.map((s) => {
       const x = localPolynomial(t, q.x[MP.toe[s]], 0.05 * T)
-      return [s, Float64Array.from({ length: N }, (_, i) => (i === 0 || i === N - 1 ? NaN : (x[i + 1] - x[i - 1]) / (t[i + 1] - t[i - 1])))]
+      return [s, gradient(t, x)]
     }),
   ) as Record<Side, Float64Array>
   const stands = { L: range(0, N).map((i) => vx.L[i] < vx.R[i]), R: range(0, N).map((i) => !(vx.L[i] < vx.R[i])) }
@@ -776,7 +828,7 @@ export function analyzeGait(
   }
   dedup.sort((a, b) => key(a) - key(b))
 
-  const cadence = cadenceFromContacts(coarse)
+  const cadence = cadenceFromContacts(coarse, 2 * T)
   const legVis = Object.fromEntries(SIDES.map((s) => [s, mean(LEG[s].flatMap((p) => Array.from(vis[p])))])) as Record<Side, number>
   const nearSide: Side = legVis.L >= legVis.R ? 'L' : 'R'
   const out: GaitStep[] = dedup.map((st) => {
