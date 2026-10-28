@@ -85,7 +85,9 @@ export default defineConfig({
         // ersten Ansehen gespeichert und danach offline gezeigt.
         // Kameraerkennung (rund 19 MB) ebenso: erst beim ersten Öffnen laden,
         // danach offline. Wer die Kamera nie nutzt, lädt sie nie.
-        globIgnores: ['testbilder/**', 'mediapipe/**', 'models/**'],
+        // Die Ansagen (8 Sprachen × 2 Stimmen, rund 5 MB) ebenso: geladen wird
+        // nur Sprache und Stimme, die jemand nutzt, beim ersten Start.
+        globIgnores: ['testbilder/**', 'mediapipe/**', 'models/**', 'voice/**'],
         runtimeCaching: [
           {
             urlPattern: ({ url }: { url: URL }) => url.pathname.startsWith('/mediapipe/') || url.pathname.startsWith('/models/'),
@@ -93,6 +95,14 @@ export default defineConfig({
             options: {
               cacheName: 'pose',
               expiration: { maxEntries: 8, maxAgeSeconds: 60 * 60 * 24 * 365 },
+            },
+          },
+          {
+            urlPattern: ({ url }: { url: URL }) => url.pathname.startsWith('/voice/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'voice',
+              expiration: { maxEntries: 400, maxAgeSeconds: 60 * 60 * 24 * 365 },
             },
           },
           {

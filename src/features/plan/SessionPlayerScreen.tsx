@@ -25,7 +25,7 @@ import { measuredMinutes } from '@/domain/activeWorkout'
 import { formatClock } from '@/domain/workoutClock'
 import { summarizeSession } from '@/domain/workoutSummary'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
-import { cueDone, cueRest, cueWork, unlockCues } from '@/lib/workoutCues'
+import { announce, cueDone, cueRest, cueWork, unlockCues } from '@/lib/workoutCues'
 import type { SummaryState } from '@/features/workout/WorkoutSummaryScreen'
 import { useLibrary } from '@/features/library/useLibrary'
 import type { SetLogEntry } from '@/domain/setLog'
@@ -189,10 +189,16 @@ export function SessionPlayerScreen() {
           setRunning(false)
           setRemaining(0)
           cueDone()
+          announce({ phrase: 'done' }, t('workout.clock.say.done'), locale)
           return i
         }
-        if (steps[next].kind === 'work') cueWork()
-        else cueRest()
+        if (steps[next].kind === 'work') {
+          cueWork()
+          announce({ phrase: 'go' }, t('workout.clock.say.go'), locale)
+        } else {
+          cueRest()
+          announce({ phrase: 'rest' }, t('workout.clock.say.rest'), locale)
+        }
         endAt.current = Date.now() + steps[next].seconds * 1000
         setRemaining(steps[next].seconds)
         return next
@@ -207,7 +213,7 @@ export function SessionPlayerScreen() {
   const toggle = (openStage = true) => {
     if (steps.length === 0) return
     if (!running) {
-      unlockCues()
+      unlockCues(locale)
       if (startedAt.current == null) startedAt.current = Date.now()
       endAt.current = Date.now() + remaining * 1000
       if (openStage) setStage(true)

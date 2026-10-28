@@ -759,7 +759,12 @@
     "training": {
       "title": "Training",
       "startCard": "Start with the card",
-      "startCardHint": "For coaches, tablets or kiosks: strength and timers open in the card instead of full screen."
+      "startCardHint": "For coaches, tablets or kiosks: strength and timers open in the card instead of full screen.",
+      "voiceKind": "Announcement voice",
+      "voiceF": "Female voice",
+      "voiceM": "Male voice",
+      "voiceSystem": "Device voice",
+      "voiceHint": "The female and male voices are built into the app and sound the same on every device. Anything they do not cover is spoken by the device voice."
     }
   },
   "assessments": {
@@ -4413,7 +4418,8 @@
         "go": "Go",
         "rest": "Rest",
         "warn": "Last {{count}} seconds",
-        "done": "Done"
+        "done": "Done",
+        "lastRound": "Last round"
       }
     },
     "punch": {
@@ -4506,6 +4512,9 @@
       "open": "Open training log",
       "close": "Close notice",
       "note": "Saved automatically: ended after 3 hours without input, time up to the last input."
+    },
+    "say": {
+      "restOver": "Rest is over"
     }
   },
   "search": {

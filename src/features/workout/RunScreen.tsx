@@ -11,7 +11,7 @@ import { RUN_IMAGE } from '@/data/visuals'
 import { formatClock } from '@/domain/workoutClock'
 import type { HrSummary } from '@/domain/liveHr'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { cueDone, cueRest, cueWarn, cueWork, setVoiceEnabled, speak, unlockCues, voiceEnabled } from '@/lib/workoutCues'
+import { announce, cueDone, cueRest, cueWarn, cueWork, setVoiceEnabled, unlockCues, voiceEnabled } from '@/lib/workoutCues'
 import { readActiveWorkout } from '@/lib/activeWorkout'
 import { formatNumber } from '@/lib/format'
 import { LiveHr } from '@/features/plan/LiveHr'
@@ -143,26 +143,26 @@ export function RunScreen() {
     if (before.phase !== data.run.phase) {
       if (data.run.phase === 'rest') {
         cueRest()
-        speak(t('workout.run.say.rest', { n: data.run.rep }), locale)
+        announce({ phrase: 'jogRest' }, t('workout.run.say.rest', { n: data.run.rep }), locale)
       } else if (data.run.phase === 'work') {
         cueWork()
-        speak(t('workout.run.say.work', { n: data.run.rep }), locale)
+        announce({ interval: data.run.rep }, t('workout.run.say.work', { n: data.run.rep }), locale)
       } else if (data.run.phase === 'done') {
         cueDone()
-        speak(t('workout.run.say.done'), locale)
+        announce({ phrase: 'allIntervals' }, t('workout.run.say.done'), locale)
       }
     } else if (data.run.phase === 'work') {
       const leftBefore = spec.workM - (before.distanceM - before.segStartM)
       const left = spec.workM - (data.run.distanceM - data.run.segStartM)
       if (leftBefore > 100 && left <= 100 && spec.workM > 150) {
         cueWarn()
-        speak(t('workout.run.say.last100'), locale)
+        announce({ phrase: 'last100' }, t('workout.run.say.last100'), locale)
       }
     }
   })
 
   const start = () => {
-    unlockCues()
+    unlockCues(locale)
     const intervals = mode === 'intervals' ? normalizeIntervals(spec) : null
     run.start({ intervals, run: startRun(intervals), back, target: targetOf(params) } satisfies RunData)
   }

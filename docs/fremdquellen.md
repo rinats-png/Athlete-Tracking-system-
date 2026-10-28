@@ -33,6 +33,7 @@ Projekts selbst gelesen, nicht aus GitHub-Metadaten übernommen.*
 | GymCoach | MIT | Hantel-Beladung (Scheiben je Seite) | `src/domain/plates.ts` |
 | MuscleMap (Melih Colpan) | MIT | Körperumrisse vorn/hinten, männlich/weiblich, für die Muskelkarte | `src/data/bodyMapPaths.ts`, `src/features/training/MuscleMap.tsx` |
 | free-exercise-db | Unlicense (gemeinfrei) | Englische Übungsnamen als Suchwörter und für die Zuordnung beim Import | `src/data/exerciseAliases.ts` |
+| ElevenLabs (erzeugt, Stimmen «Stephanie v2» und «Justin Harris» aus der Stimmbibliothek) | kommerzielle Nutzung auf bezahltem Plan laut Nutzungsbedingungen | Ansagen beim Training, 8 Sprachen × 2 Stimmen (docs/stimmen.md) | `public/voice/`, `src/lib/voiceClips.ts` |
 
 ## 3. Als Vorbild genutzt, kein Code
 

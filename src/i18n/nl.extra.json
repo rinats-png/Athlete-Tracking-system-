@@ -759,7 +759,12 @@
     "training": {
       "title": "Training",
       "startCard": "Starten met de kaart",
-      "startCardHint": "Voor trainers, tablet of kiosk: kracht en klokken openen in de kaart in plaats van op volledig scherm."
+      "startCardHint": "Voor trainers, tablet of kiosk: kracht en klokken openen in de kaart in plaats van op volledig scherm.",
+      "voiceKind": "Stem van de aankondigingen",
+      "voiceF": "Vrouwenstem",
+      "voiceM": "Mannenstem",
+      "voiceSystem": "Stem van het apparaat",
+      "voiceHint": "De vrouwen- en mannenstem zijn in de app ingebouwd en klinken op elk apparaat hetzelfde. Wat ze niet dekken, spreekt de stem van het apparaat uit."
     }
   },
   "assessments": {
@@ -4413,7 +4418,8 @@
         "go": "Start",
         "rest": "Rust",
         "warn": "Laatste {{count}} seconden",
-        "done": "Gehaald"
+        "done": "Gehaald",
+        "lastRound": "Laatste ronde"
       }
     },
     "punch": {
@@ -4506,6 +4512,9 @@
       "open": "Naar het trainingslogboek",
       "close": "Melding sluiten",
       "note": "Automatisch opgeslagen: na 3 uur zonder invoer beëindigd, tijd tot de laatste invoer."
+    },
+    "say": {
+      "restOver": "Pauze voorbij"
     }
   },
   "search": {

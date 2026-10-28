@@ -759,7 +759,12 @@
     "training": {
       "title": "Entrenamiento",
       "startCard": "Empezar con la tarjeta",
-      "startCardHint": "Para entrenadores, tabletas o quioscos: fuerza y cronómetros se abren en la tarjeta en lugar de pantalla completa."
+      "startCardHint": "Para entrenadores, tabletas o quioscos: fuerza y cronómetros se abren en la tarjeta en lugar de pantalla completa.",
+      "voiceKind": "Voz de los avisos",
+      "voiceF": "Voz femenina",
+      "voiceM": "Voz masculina",
+      "voiceSystem": "Voz del dispositivo",
+      "voiceHint": "Las voces femenina y masculina están integradas en la app y suenan igual en cualquier dispositivo. Lo que no cubren lo dice la voz del dispositivo."
     }
   },
   "assessments": {
@@ -4413,7 +4418,8 @@
         "go": "Ya",
         "rest": "Descanso",
         "warn": "Últimos {{count}} segundos",
-        "done": "Hecho"
+        "done": "Hecho",
+        "lastRound": "Última ronda"
       }
     },
     "punch": {
@@ -4506,6 +4512,9 @@
       "open": "Abrir el registro",
       "close": "Cerrar aviso",
       "note": "Guardada automáticamente: terminada tras 3 horas sin entradas, tiempo hasta la última entrada."
+    },
+    "say": {
+      "restOver": "Se acabó el descanso"
     }
   },
   "search": {

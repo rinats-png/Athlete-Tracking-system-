@@ -33,6 +33,11 @@ export function prepareEndSignal(): void {
   }
 }
 
+/** Der freigeschaltete Audiokontext (für die Ansagen, `voiceClips.ts`); vorher null. */
+export function audioContext(): AudioContext | null {
+  return context
+}
+
 const BEEP_HZ = 880
 const BEEP_SECONDS = 0.18
 const BEEP_GAIN = 0.15

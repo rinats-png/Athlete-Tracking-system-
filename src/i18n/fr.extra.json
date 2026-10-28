@@ -759,7 +759,12 @@
     "training": {
       "title": "Entraînement",
       "startCard": "Démarrer avec la carte",
-      "startCardHint": "Pour coachs, tablettes ou kiosques : force et chronos s’ouvrent dans la carte au lieu du plein écran."
+      "startCardHint": "Pour coachs, tablettes ou kiosques : force et chronos s’ouvrent dans la carte au lieu du plein écran.",
+      "voiceKind": "Voix des annonces",
+      "voiceF": "Voix féminine",
+      "voiceM": "Voix masculine",
+      "voiceSystem": "Voix de l’appareil",
+      "voiceHint": "Les voix féminine et masculine sont intégrées à l’app et sonnent pareil sur chaque appareil. Ce qu’elles ne couvrent pas est lu par la voix de l’appareil."
     }
   },
   "assessments": {
@@ -4413,7 +4418,8 @@
         "go": "Go",
         "rest": "Récup",
         "warn": "Dernières {{count}} secondes",
-        "done": "Terminé"
+        "done": "Terminé",
+        "lastRound": "Dernier tour"
       }
     },
     "punch": {
@@ -4506,6 +4512,9 @@
       "open": "Ouvrir le journal",
       "close": "Fermer l’avis",
       "note": "Enregistrée automatiquement : terminée après 3 heures sans saisie, durée jusqu’à la dernière saisie."
+    },
+    "say": {
+      "restOver": "Fin du repos"
     }
   },
   "search": {

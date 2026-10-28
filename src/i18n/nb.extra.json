@@ -759,7 +759,12 @@
     "training": {
       "title": "Trening",
       "startCard": "Start med kortet",
-      "startCardHint": "For trenere, nettbrett eller kiosk: styrke og klokker åpnes i kortet i stedet for fullskjerm."
+      "startCardHint": "For trenere, nettbrett eller kiosk: styrke og klokker åpnes i kortet i stedet for fullskjerm.",
+      "voiceKind": "Stemme for kunngjøringer",
+      "voiceF": "Kvinnestemme",
+      "voiceM": "Mannsstemme",
+      "voiceSystem": "Enhetens stemme",
+      "voiceHint": "Kvinne- og mannsstemmen er bygget inn i appen og høres likt ut på alle enheter. Det de ikke dekker, leses opp av enhetens stemme."
     }
   },
   "assessments": {
@@ -4413,7 +4418,8 @@
         "go": "Kjør",
         "rest": "Pause",
         "warn": "Siste {{count}} sekunder",
-        "done": "Fullført"
+        "done": "Fullført",
+        "lastRound": "Siste runde"
       }
     },
     "punch": {
@@ -4506,6 +4512,9 @@
       "open": "Til treningsloggen",
       "close": "Lukk meldingen",
       "note": "Lagret automatisk: avsluttet etter 3 timer uten inndata, tid til siste inndata."
+    },
+    "say": {
+      "restOver": "Pausen er over"
     }
   },
   "search": {

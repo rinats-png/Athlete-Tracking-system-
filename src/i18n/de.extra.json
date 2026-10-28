@@ -759,7 +759,12 @@
     "training": {
       "title": "Training",
       "startCard": "Mit Karte starten",
-      "startCardHint": "Für Trainer, Tablet oder Kiosk: Kraft und Uhren öffnen in der Karte statt im Vollbild."
+      "startCardHint": "Für Trainer, Tablet oder Kiosk: Kraft und Uhren öffnen in der Karte statt im Vollbild.",
+      "voiceKind": "Stimme der Ansagen",
+      "voiceF": "Frauenstimme",
+      "voiceM": "Männerstimme",
+      "voiceSystem": "Stimme des Geräts",
+      "voiceHint": "Die Frauen- und die Männerstimme sind in die App eingebaut und klingen auf jedem Gerät gleich. Was sie nicht abdecken, spricht die Stimme des Geräts."
     }
   },
   "assessments": {
@@ -4413,7 +4418,8 @@
         "go": "Los",
         "rest": "Pause",
         "warn": "Letzte {{count}} Sekunden",
-        "done": "Geschafft"
+        "done": "Geschafft",
+        "lastRound": "Letzte Runde"
       }
     },
     "punch": {
@@ -4506,6 +4512,9 @@
       "open": "Zum Trainingslog",
       "close": "Hinweis schließen",
       "note": "Automatisch gesichert: nach 3 Stunden ohne Eingabe beendet, Zeit bis zur letzten Eingabe."
+    },
+    "say": {
+      "restOver": "Pause vorbei"
     }
   },
   "search": {

@@ -759,7 +759,12 @@
     "training": {
       "title": "Träning",
       "startCard": "Starta med kortet",
-      "startCardHint": "För tränare, surfplatta eller kiosk: styrka och klockor öppnas i kortet i stället för helskärm."
+      "startCardHint": "För tränare, surfplatta eller kiosk: styrka och klockor öppnas i kortet i stället för helskärm.",
+      "voiceKind": "Röst för utrop",
+      "voiceF": "Kvinnoröst",
+      "voiceM": "Mansröst",
+      "voiceSystem": "Enhetens röst",
+      "voiceHint": "Kvinno- och mansrösten är inbyggda i appen och låter likadant på alla enheter. Det de inte täcker läses upp av enhetens röst."
     }
   },
   "assessments": {
@@ -4413,7 +4418,8 @@
         "go": "Kör",
         "rest": "Vila",
         "warn": "Sista {{count}} sekunderna",
-        "done": "Klart"
+        "done": "Klart",
+        "lastRound": "Sista rundan"
       }
     },
     "punch": {
@@ -4506,6 +4512,9 @@
       "open": "Till träningsloggen",
       "close": "Stäng meddelandet",
       "note": "Sparat automatiskt: avslutat efter 3 timmar utan inmatning, tid fram till sista inmatningen."
+    },
+    "say": {
+      "restOver": "Vilan är slut"
     }
   },
   "search": {

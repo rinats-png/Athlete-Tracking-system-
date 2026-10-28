@@ -1,4 +1,5 @@
 import { playTone, prepareEndSignal, vibrate } from '@/lib/endSignal'
+import { playCue, preloadVoice, type Cue } from '@/lib/voiceClips'
 
 /**
  * Signale während des Trainings: Ton, Vibration, Ansage.
@@ -8,8 +9,9 @@ import { playTone, prepareEndSignal, vibrate } from '@/lib/endSignal'
  * Ton und Vibration, die Ansage zusätzlich und abschaltbar.
  *
  * Alles läuft auf dem Gerät und ohne Netz: Töne werden gerechnet, Ansagen
- * spricht die Sprachausgabe des Systems (`speechSynthesis`). Fehlt eine
- * Stimme in der Sprache, bleibt es bei Ton und Vibration.
+ * kommen aus den fest eingebauten Stimmen (`voiceClips.ts`, docs/stimmen.md).
+ * Was die nicht können, spricht die Sprachausgabe des Systems
+ * (`speechSynthesis`); fehlt auch die, bleibt es bei Ton und Vibration.
  *
  * iOS erlaubt Ton und Sprache nur, wenn sie einmal aus einer Berührung heraus
  * freigeschaltet wurden: `unlockCues` gehört deshalb in den Startknopf.
@@ -32,8 +34,9 @@ export function setVoiceEnabled(on: boolean): void {
   }
 }
 
-export function unlockCues(): void {
+export function unlockCues(locale?: string): void {
   prepareEndSignal()
+  if (locale && voiceEnabled()) preloadVoice(locale)
   try {
     // Eine leere Äusserung schaltet die Sprachausgabe auf iOS frei.
     if ('speechSynthesis' in window) window.speechSynthesis.speak(new SpeechSynthesisUtterance(''))
@@ -54,6 +57,17 @@ export function speak(text: string, lang: string): void {
   } catch {
     // keine Stimme: Ton und Vibration bleiben
   }
+}
+
+/**
+ * Ansage: zuerst die eingebaute Stimme, sonst `text` über die Systemstimme.
+ * `text` ist derselbe Satz in der Sprache der Oberfläche (i18n).
+ */
+export function announce(cue: Cue, text: string, lang: string): void {
+  if (!voiceEnabled()) return
+  void playCue(cue, lang).then((ok) => {
+    if (!ok) speak(text, lang)
+  })
 }
 
 /** Kurzer Ton für «3, 2, 1». */

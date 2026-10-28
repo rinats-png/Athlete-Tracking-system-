@@ -9,7 +9,7 @@ import { safeBack } from '@/domain/sessionStart'
 import { clockRoundsDone, resultFields, totalReps, type WorkoutResult } from '@/domain/workoutResult'
 import { clockImage } from '@/data/visuals'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { cueCount, cueDone, cueRest, cueWarn, cueWork, setVoiceEnabled, speak, unlockCues, voiceEnabled } from '@/lib/workoutCues'
+import { announce, cueCount, cueDone, cueRest, cueWarn, cueWork, setVoiceEnabled, unlockCues, voiceEnabled } from '@/lib/workoutCues'
 import { useLocale } from '@/features/shared/useLocale'
 import { cn } from '@/lib/utils'
 import { readActiveWorkout } from '@/lib/activeWorkout'
@@ -94,25 +94,27 @@ export function ClockScreen() {
       if (cue.kind === 'count') cueCount()
       if (cue.kind === 'warn') {
         cueWarn()
-        speak(t('workout.clock.say.warn', { count: active.warnS }), locale)
+        announce({ lastSeconds: active.warnS }, t('workout.clock.say.warn', { count: active.warnS }), locale)
       }
       if (cue.kind === 'phase' && cue.phase === 'work') {
         cueWork()
-        speak(active.kind === 'amrap' ? t('workout.clock.say.go') : t('workout.clock.say.round', { n: cue.round }), locale)
+        if (active.kind === 'amrap' || cue.round === 1) announce({ phrase: 'go' }, t('workout.clock.say.go'), locale)
+        else if (cue.round === active.rounds) announce({ phrase: 'lastRound' }, t('workout.clock.say.lastRound'), locale)
+        else announce({ round: cue.round }, t('workout.clock.say.round', { n: cue.round }), locale)
       }
       if (cue.kind === 'phase' && cue.phase === 'rest') {
         cueRest()
-        speak(t('workout.clock.say.rest'), locale)
+        announce({ phrase: 'rest' }, t('workout.clock.say.rest'), locale)
       }
       if (cue.kind === 'done') {
         cueDone()
-        speak(t('workout.clock.say.done'), locale)
+        announce({ phrase: 'done' }, t('workout.clock.say.done'), locale)
       }
     }
   })
 
   const start = () => {
-    unlockCues()
+    unlockCues(locale)
     run.start({ spec: normalizeClock(spec), preset, amrapRounds: 0, punches: [], back } satisfies ClockData)
   }
   const setField = (k: keyof typeof CLOCK_LIMITS, v: number) => setSpec((s) => ({ ...s, [k]: v }))

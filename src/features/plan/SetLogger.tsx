@@ -14,7 +14,7 @@ import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
 import { patternForExercise } from '@/domain/repCounter'
 import { RestRing } from '@/features/workout/RestRing'
 import { SetStage } from '@/features/workout/SetStage'
-import { cueCount, cueDone } from '@/lib/workoutCues'
+import { announce, cueCount, cueDone } from '@/lib/workoutCues'
 import { BAR_WEIGHTS_KG, plateLine, plateLoad } from '@/domain/plates'
 import { PROGRESSION_RULES } from '@/data/progressionRules'
 import { progressionVisible, recentLastSets, suggestsIncrease, targetRepsOf } from '@/domain/progression'
@@ -317,6 +317,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         beeped.current = null
         setRestEnd(null)
         cueDone()
+        announce({ phrase: 'restOver' }, t('workout.say.restOver'), locale)
       }
     }, 200)
     return () => clearInterval(id)
