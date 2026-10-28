@@ -15,15 +15,23 @@ import type { DisciplineTest } from './sportProfiles'
  * `documentLabel`; das Hochstufen zum Kerntest ist eine eigene Entscheidung
  * je Disziplin.
  *
+ * HOCHSTUFUNG (Entscheidung des Auftraggebers, 28.10.2026): Profile mit
+ * weniger als sechs Kerntests werden ergänzt, weil der KYDON-Coach die
+ * Kerntests als Pflichttests nutzt (höchstens sechs, `coachSettings.ts`).
+ * Ergänzt wird nur, was die Tabelle für GENAU DIESE Disziplin als «Kern»
+ * nennt — siehe `PROMOTED_CORE` unten. Eine «Zusatz»-Nennung, eine Ergänzung
+ * mit eigenem Grund oder eine Nennung der Testbibliothek reicht nicht: dort
+ * sagt die Quelle selbst, dass der Test das Profil nicht trägt.
+ *
  * Eigene Datei, weil die Herkunft eine andere ist als die der ursprünglichen
  * Disziplinen — wer fragt, woher eine Zuordnung stammt, liest es hier ab.
  * Nur Typen werden importiert, sonst liefe der Import im Kreis
  * (siehe `sportProfilesAdditions.ts`).
  */
 
-const v2 = (slug: string, tableRole: 'Kern' | 'Zusatz'): DisciplineTest => ({
+const v2 = (slug: string, tableRole: 'Kern' | 'Zusatz', core = false): DisciplineTest => ({
   slug,
-  role: 'optional',
+  role: core ? 'core' : 'optional',
   provenance: 'master_table',
   documentLabel: `Mastertabelle v2 (${tableRole})`,
 })
@@ -89,8 +97,51 @@ add('shuttle_4x10m', ['firefighter', 'ems', 'police'], ['military', 'special_for
 add('fv_profile_jump', [], ['football', 'basketball', 'sprint_athletics', 'karate'])
 
 /**
- * Die Zusatztests einer Disziplin aus der Mastertabelle v2, ohne die, die
- * sie schon führt — eine Zuordnung zweimal hiesse, derselbe Test zählte
+ * Zum Kerntest hochgestufte Zuordnungen (Entscheidung des Auftraggebers vom
+ * 28.10.2026, «Pflichttests»). Regel, ohne Ausnahme:
+ *  1. nur Profile mit weniger als sechs Kerntests;
+ *  2. nur Tests, die diese Tabelle für genau diese Disziplin als «Kern»
+ *     nennt (Beleg: der `add`-Aufruf oben, erste Liste) — die Rolle steht
+ *     weiter im `documentLabel` («Mastertabelle v2 (Kern)»);
+ *  3. nur Feldtests (kein Kerntest, den nur ein Labor durchführen kann);
+ *  4. höchstens bis sechs Kerntests; gibt es mehr Kandidaten als Plätze,
+ *     entscheidet die Reihenfolge der Tabelle (Reihenfolge der `add`-Aufrufe).
+ *     Die übrigen bleiben Zusatztests und stehen in
+ *     `docs/trainingsbibliothek.md` («KYDON-Coach»).
+ * Nicht hochgestuft, obwohl die Tabelle «Kern» nennt: 800 m und 1500 m. Deren
+ * Kernsatz stammt aus dem Sportarten-Entscheid v4 (Gesamtmaster v3, Kap.
+ * 8.1/8.2) und ist dort festgehalten (`tests/library.spec.ts`); eine zweite
+ * Quelle in denselben Kernsatz zu mischen ist eine eigene Entscheidung.
+ * `tests/sportProfilesCore.spec.ts` hält Regel und Liste fest.
+ */
+export const PROMOTED_CORE: Record<string, string[]> = {
+  boxing: ['seated_med_ball_throw'],
+  karate: ['plyo_push_up_10s'],
+  general_fitness: ['gpp_circuit', 'pistol_squat_test'],
+  run_5k_discipline: ['critical_speed_run'],
+  run_10k_discipline: ['critical_speed_run'],
+  trail_running: ['wall_sit_hold'],
+  ultramarathon: ['vt1_talk_test'],
+  triathlon_ironman: ['vt1_talk_test'],
+  special_forces: ['weighted_pull_up_1rm'],
+  basketball: ['ift_30_15'],
+  handball: ['ift_30_15', 'seated_med_ball_throw'],
+  volleyball: ['drop_jump_rsi'],
+  rugby: ['illinois_agility', 'bronco_shuttle_1200m'],
+  long_jump: ['drop_jump_rsi', 'five_bound_test'],
+  sprint_athletics: ['flying_sprint_20m', 'drop_jump_rsi'],
+  rowing: ['row_500m', 'inverted_row_max_reps'],
+  football: ['illinois_agility', 'run_5min_mas', 'ift_30_15', 'copenhagen_adductor_hold'],
+}
+
+/** Die Rolle, die die Mastertabelle v2 einem Test in einer Disziplin gibt (für die Prüfung). */
+export function masterV2Role(disciplineId: string, slug: string): 'Kern' | 'Zusatz' | null {
+  return RAW[disciplineId]?.find(([s]) => s === slug)?.[1] ?? null
+}
+
+/**
+ * Die Tests einer Disziplin aus der Mastertabelle v2 (Zusatztests, die
+ * hochgestuften als Kerntests), ohne die, die sie schon führt — eine Zuordnung zweimal hiesse, derselbe Test zählte
  * doppelt.
  */
 export function masterV2Tests(disciplineId: string, existing: DisciplineTest[]): DisciplineTest[] {
@@ -99,7 +150,7 @@ export function masterV2Tests(disciplineId: string, existing: DisciplineTest[]):
   for (const [slug, role] of RAW[disciplineId] ?? []) {
     if (have.has(slug)) continue
     have.add(slug)
-    out.push(v2(slug, role))
+    out.push(v2(slug, role, role === 'Kern' && (PROMOTED_CORE[disciplineId] ?? []).includes(slug)))
   }
   return out
 }
