@@ -270,7 +270,7 @@ grant execute on function public.coach_plan_progress(uuid) to authenticated;
 
 -- --- Trainer: Verschiebungen lesen --------------------------------------------
 create or replace function public.coach_plan_moves(p_id uuid)
-returns table (session_key text, from_day date, to_day date, time text)
+returns table (session_key text, from_day date, to_day date, "time" text)
 language sql
 stable
 security definer
