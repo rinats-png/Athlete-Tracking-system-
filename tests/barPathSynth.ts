@@ -171,7 +171,7 @@ export function synthBarVideo(params: SynthParams = {}): SynthVideo {
     fillEllipse(img, W, H, px, py, r * ab, r, 30)
     strokeEllipse(img, W, H, px, py, r * 0.92 * ab, r * 0.92, Math.max(1, 3 * k), 55)
     fillEllipse(img, W, H, px, py, r * 0.12 * ab, r * 0.12, 190)
-    let out = img
+    let out: Float32Array = img
     if (p.blur && i > 0 && i < n - 1) {
       const v = (Math.abs(cy[i + 1] - cy[i - 1]) / 2) * 0.5 // halbe Belichtung
       const kk = Math.max(1, Math.round(v))

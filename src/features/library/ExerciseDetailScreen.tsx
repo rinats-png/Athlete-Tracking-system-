@@ -1,9 +1,11 @@
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { AlertTriangle, ExternalLink } from 'lucide-react'
+import { AlertTriangle, ExternalLink, Video } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { Row, RowThumb } from '@/components/ui/Row'
+import { barPathSuits } from '@/domain/barPath'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { resolveByName, substitutes } from '@/domain/library'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
@@ -53,6 +55,11 @@ export function ExerciseDetailScreen() {
           <ul className="space-y-1 text-ink-secondary">{e.caution.map((c) => <li key={c}>{t(`lib.caution.${c}`)}</li>)}</ul>
           <p className="mt-1 text-[12px] text-ink-muted">{t('lib.cautionNote')}</p>
         </div>
+      )}
+
+      {/* Langhantelübung mit senkrechtem Hantelweg: Messung aus einem Video (E3). */}
+      {barPathSuits(e) && (
+        <Row to={`/plan/hantelweg?ex=${encodeURIComponent(e.id)}`} testId="ex-bar-path" className="mb-4" lead={<RowThumb><Video aria-hidden /></RowThumb>} title={t('barPath.entry')} sub={t('barPath.entrySub')} />
       )}
 
       <div className="grid gap-4 lg:grid-cols-2">

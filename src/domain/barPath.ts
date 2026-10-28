@@ -953,7 +953,6 @@ export interface BarPathResult {
 }
 
 export interface AnalyzeOptions {
-  plateM?: number
   /** Kleinster senkrechter Hub, der als Wiederholung zählt (m). */
   minTravelM?: number
 }
