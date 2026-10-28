@@ -102,7 +102,7 @@ test.describe('Start: Bildschirm', () => {
     await expect(page).toHaveURL(/\/plan\/fertig/)
   })
 
-  test('«Training starten» bei einer Laufeinheit öffnet sofort die Vollbild-Uhr mit den Zahlen des Plans', async ({ page, context }) => {
+  test('«Training starten» bei einer Laufeinheit: Einstellungsblatt mit den Zahlen des Plans, «Start» öffnet die Vollbild-Uhr', async ({ page, context }) => {
     await context.grantPermissions(['geolocation'])
     const today = new Date().toISOString().slice(0, 10)
     const monday = (() => {
@@ -121,6 +121,9 @@ test.describe('Start: Bildschirm', () => {
       localStorage.setItem('kydon.data.v1', JSON.stringify(d))
     }, block)
     await page.goto(`/plan/heute?s=${encodeURIComponent(o.session.id)}&d=${o.planned}&auto=1`, { waitUntil: 'domcontentloaded' })
+    // Laufintervalle haben ein Blatt (docs/training-starten.md): vorausgefüllt, «Start» übernimmt ohne Änderung.
+    await expect(page.getByTestId('start-sheet-reps')).toHaveValue(/^[1-9][0-9]?$/)
+    await page.getByTestId('start-sheet-go').click()
     await expect(page.getByTestId('run-active')).toBeVisible()
     await expect(page.getByTestId('run-phase')).toContainText('1')
     await expect(page.getByTestId('run-time')).toBeVisible()

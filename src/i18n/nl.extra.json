@@ -755,6 +755,11 @@
       "hint": "Optioneel: hoeveel sessies en hoeveel belasting je per week voorneemt. Jij stelt het in, KYDON stelt er geen voor.",
       "sessions": "Doel sessies",
       "load": "Doel belasting"
+    },
+    "training": {
+      "title": "Training",
+      "startCard": "Starten met de kaart",
+      "startCardHint": "Voor trainers, tablet of kiosk: kracht en klokken openen in de kaart in plaats van op volledig scherm."
     }
   },
   "assessments": {
@@ -3195,7 +3200,9 @@
     "startClock": "Rondetimer",
     "fromWorkout": "Overgenomen: {{min}} min en je inspanning. Controleer en registreer hieronder.",
     "fromWorkoutDist": "Overgenomen: {{min}} min, {{km}} km en je inspanning. Controleer en registreer hieronder.",
-    "startNote": "Daarna kom je hier terug; de training wordt hier geregistreerd, één keer."
+    "startNote": "Daarna kom je hier terug; de training wordt hier geregistreerd, één keer.",
+    "goNext": "Verder: volgend blok",
+    "goOn": "Verder op volledig scherm"
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4324,7 +4331,8 @@
       "less": "Minder {{field}}",
       "more": "Meer {{field}}",
       "done": "Set klaar",
-      "allDone": "Alle sets vastgelegd. Rond hieronder af."
+      "allDone": "Alle sets vastgelegd. Rond hieronder af.",
+      "adjust": "{{field}} met − en + wijzigen"
     },
     "rest": {
       "title": "Rust",
@@ -4447,7 +4455,18 @@
         "rest": "Dribbelpauze",
         "last100": "Nog honderd meter",
         "done": "Alle intervallen gehaald"
-      }
+      },
+      "targetSeg": "Doel {{time}} per stuk",
+      "targetPace": "Doel {{pace}} /km",
+      "toGoDist": "nog {{km}} km",
+      "restKind": {
+        "jog": "Dribbelen",
+        "walk": "Wandelen",
+        "stand": "Stilstaan"
+      },
+      "subSwitch": "Wisselen tussen tempo en afstand",
+      "segDone": "Stuk klaar (zonder locatie)",
+      "segDoneShort": "Klaar"
     },
     "summary": {
       "title": "Samenvatting",
@@ -4480,7 +4499,14 @@
       "view": "Bekijken",
       "done": "Klaar"
     },
-    "fromPlan": "Uit je plan: {{text}}"
+    "fromPlan": "Uit je plan: {{text}}",
+    "forgotten": {
+      "title": "Vergeten training opgeslagen: {{title}}",
+      "body": "Na 3 uur zonder invoer beëindigd en met {{min}} min (tot de laatste invoer) in het trainingslogboek opgeslagen. De inspanning ontbreekt – vul die daar aan, dan telt de training mee in de belasting.",
+      "open": "Naar het trainingslogboek",
+      "close": "Melding sluiten",
+      "note": "Automatisch opgeslagen: na 3 uur zonder invoer beëindigd, tijd tot de laatste invoer."
+    }
   },
   "search": {
     "eyebrow": "Zoeken",
@@ -4693,5 +4719,41 @@
     "tooFew": "Te weinig geldige pogingen ({{valid}} van {{of}}) – geen resultaat. Probeer het opnieuw.",
     "discarded": "Verworpen: {{early}} valse starts, {{fast}} onder 100 ms, {{slow}} overgeslagen, {{wrong}} fout, {{out}} uitschieters.",
     "noNorms": "Milliseconden op een scherm hangen af van het apparaat (verversingsfrequentie, touch). Daarom geen beoordeling tegen normen en geen vergelijking met andere apparaten; sneller of langzamer alleen boven je eigen meetfout."
+  },
+  "startSheet": {
+    "eyebrow": "Voor de start",
+    "close": "Sluiten zonder te starten",
+    "onlyToday": "Geldt alleen voor deze training; het plan blijft zoals het is.",
+    "sets": "Sets",
+    "restS": "Pauze (sec)",
+    "restKind": "Soort pauze",
+    "target": "Doel",
+    "mode": {
+      "pace": "Doeltempo",
+      "seg": "Doeltijd per stuk",
+      "dur": "Doelduur",
+      "dist": "Doelafstand"
+    },
+    "field": {
+      "pace": "Doeltempo (min:s per km)",
+      "seg": "Doeltijd per stuk (min:s)",
+      "dur": "Doelduur (minuten)",
+      "dist": "Doelafstand (km)"
+    },
+    "fromPlan": "Plan: {{pace}} /km",
+    "fromLast": "Vorige keer: {{pace}} /km",
+    "fromTest": "Uit test: {{pace}} /km",
+    "testWhy": "Wedstrijdtempo over deze afstand, voorspeld uit {{test}} van {{day}}.",
+    "unit": {
+      "watt": "Doelvermogen (watt)",
+      "split_500": "Doeltijd per 500 m (min:s)",
+      "split_100": "Doeltijd per 100 m (min:s)"
+    },
+    "sub": {
+      "watt": "Doel {{value}} W",
+      "split_500": "Doel {{value}} /500 m",
+      "split_100": "Doel {{value}} /100 m"
+    },
+    "go": "Start"
   }
 }

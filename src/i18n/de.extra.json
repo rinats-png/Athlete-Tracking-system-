@@ -755,6 +755,11 @@
       "hint": "Optional: wie viele Einheiten und wie viel Last du dir pro Woche vornimmst. Du legst es fest, KYDON schlägt keines vor.",
       "sessions": "Ziel Einheiten",
       "load": "Ziel Last"
+    },
+    "training": {
+      "title": "Training",
+      "startCard": "Mit Karte starten",
+      "startCardHint": "Für Trainer, Tablet oder Kiosk: Kraft und Uhren öffnen in der Karte statt im Vollbild."
     }
   },
   "assessments": {
@@ -3195,7 +3200,9 @@
     "startClock": "Rundenuhr",
     "fromWorkout": "Übernommen: {{min}} min und deine Anstrengung. Prüfen und unten eintragen.",
     "fromWorkoutDist": "Übernommen: {{min}} min, {{km}} km und deine Anstrengung. Prüfen und unten eintragen.",
-    "startNote": "Danach geht es hierher zurück; eingetragen wird die Einheit hier, einmal."
+    "startNote": "Danach geht es hierher zurück; eingetragen wird die Einheit hier, einmal.",
+    "goNext": "Weiter: nächster Block",
+    "goOn": "Weiter im Vollbild"
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4324,7 +4331,8 @@
       "less": "{{field}} weniger",
       "more": "{{field}} mehr",
       "done": "Satz fertig",
-      "allDone": "Alle Sätze erfasst. Unten abschließen."
+      "allDone": "Alle Sätze erfasst. Unten abschließen.",
+      "adjust": "{{field}} mit − und + ändern"
     },
     "rest": {
       "title": "Pause",
@@ -4447,7 +4455,18 @@
         "rest": "Trabpause",
         "last100": "Noch hundert Meter",
         "done": "Alle Intervalle geschafft"
-      }
+      },
+      "targetSeg": "Ziel {{time}} je Abschnitt",
+      "targetPace": "Ziel {{pace}} /km",
+      "toGoDist": "noch {{km}} km",
+      "restKind": {
+        "jog": "Traben",
+        "walk": "Gehen",
+        "stand": "Stehen"
+      },
+      "subSwitch": "Zwischen Pace und Strecke wechseln",
+      "segDone": "Abschnitt fertig (ohne Standort)",
+      "segDoneShort": "Fertig"
     },
     "summary": {
       "title": "Zusammenfassung",
@@ -4480,7 +4499,14 @@
       "view": "Ansehen",
       "done": "Fertig"
     },
-    "fromPlan": "Aus deinem Plan: {{text}}"
+    "fromPlan": "Aus deinem Plan: {{text}}",
+    "forgotten": {
+      "title": "Vergessene Einheit gesichert: {{title}}",
+      "body": "Nach 3 Stunden ohne Eingabe beendet und mit {{min}} min (bis zur letzten Eingabe) ins Trainingslog gesichert. Die Anstrengung fehlt – trag sie dort nach, dann zählt die Einheit in die Belastung.",
+      "open": "Zum Trainingslog",
+      "close": "Hinweis schließen",
+      "note": "Automatisch gesichert: nach 3 Stunden ohne Eingabe beendet, Zeit bis zur letzten Eingabe."
+    }
   },
   "search": {
     "eyebrow": "Suche",
@@ -4693,5 +4719,41 @@
     "tooFew": "Zu wenige gültige Durchgänge ({{valid}} von {{of}}) – kein Ergebnis. Bitte noch einmal.",
     "discarded": "Verworfen: {{early}} Fehlstarts, {{fast}} unter 100 ms, {{slow}} ausgelassen, {{wrong}} falsch, {{out}} Ausreißer.",
     "noNorms": "Millisekunden am Bildschirm hängen am Gerät (Bildwiederholrate, Touch). Darum keine Bewertung gegen Normen und kein Vergleich mit anderen Geräten; schneller oder langsamer heißt es nur über deinem eigenen Messfehler."
+  },
+  "startSheet": {
+    "eyebrow": "Vor dem Start",
+    "close": "Schließen, ohne zu starten",
+    "onlyToday": "Gilt nur für diese Einheit; der Plan bleibt, wie er ist.",
+    "sets": "Sätze",
+    "restS": "Pause (Sek.)",
+    "restKind": "Pausenart",
+    "target": "Zielvorgabe",
+    "mode": {
+      "pace": "Zielpace",
+      "seg": "Zielzeit je Abschnitt",
+      "dur": "Zieldauer",
+      "dist": "Zielstrecke"
+    },
+    "field": {
+      "pace": "Zielpace (min:s je km)",
+      "seg": "Zielzeit je Abschnitt (min:s)",
+      "dur": "Zieldauer (Minuten)",
+      "dist": "Zielstrecke (km)"
+    },
+    "fromPlan": "Plan: {{pace}} /km",
+    "fromLast": "Letztes Mal: {{pace}} /km",
+    "fromTest": "Aus Test: {{pace}} /km",
+    "testWhy": "Wettkampftempo über diese Strecke, vorhergesagt aus {{test}} vom {{day}}.",
+    "unit": {
+      "watt": "Zielleistung (Watt)",
+      "split_500": "Zielzeit je 500 m (min:s)",
+      "split_100": "Zielzeit je 100 m (min:s)"
+    },
+    "sub": {
+      "watt": "Ziel {{value}} W",
+      "split_500": "Ziel {{value}} /500 m",
+      "split_100": "Ziel {{value}} /100 m"
+    },
+    "go": "Start"
   }
 }

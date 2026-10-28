@@ -1,7 +1,7 @@
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { AppHeader } from '@/features/dashboard/AppHeader'
 import { BottomNav, dockItemsFor, navItemsFor, navKeyForPath, pathForNavKey } from '@/features/dashboard/BottomNav'
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { loadExtra } from '@/i18n'
 import { ActionOrb } from '@/components/signature/ActionOrb'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -17,6 +17,8 @@ import { useAutoSync } from '@/features/shared/useAutoSync'
 import { SyncAttentionNotice } from '@/features/shared/SyncAttentionNotice'
 import { useActiveWorkout } from '@/lib/activeWorkout'
 import { useQuickTimer, useQuickTimerOpen } from '@/lib/quickTimer'
+import { useForgottenWorkout } from '@/features/workout/useForgottenWorkout'
+import { onAutoSavedChange, readAutoSaved } from '@/lib/workoutPrefs'
 
 // Nur nachgeladen, wenn beim Laden etwas zu melden war — das Startpaket
 // bleibt so unter seiner Grenze (tests/loading.spec.ts).
@@ -26,6 +28,9 @@ const DataLoadNotice = lazy(() =>
 
 // «Training läuft»: nur nachgeladen, wenn eine Einheit läuft.
 const ActiveWorkoutBar = lazy(() => Promise.all([import('@/features/workout/ActiveWorkoutBar'), loadExtra()]).then(([m]) => m))
+
+// Vergessene Einheit gesichert (3-h-Regel): nur nachgeladen, wenn es etwas zu melden gibt.
+const ForgottenNotice = lazy(() => Promise.all([import('@/features/workout/ForgottenNotice'), loadExtra()]).then(([m]) => m))
 
 // Timer für überall: nur nachgeladen, wenn er läuft oder geöffnet wird.
 const QuickTimerPanel = lazy(() => Promise.all([import('@/features/workout/QuickTimerPanel'), loadExtra()]).then(([m]) => m))
@@ -50,6 +55,9 @@ export function AppShell() {
   usePageTracking(pathname)
   const { mode, storageBlocked, role, loadReport } = useAppData()
   const workout = useActiveWorkout()
+  useForgottenWorkout()
+  const [autoSaved, setAutoSaved] = useState(() => readAutoSaved() != null)
+  useEffect(() => onAutoSavedChange(() => setAutoSaved(readAutoSaved() != null)), [])
   const timer = useQuickTimer()
   const [timerOpen, setTimerOpen] = useQuickTimerOpen()
   // Auf dem eigenen Bildschirm der Einheit (und in der Zusammenfassung) braucht es die Leiste nicht.
@@ -112,6 +120,11 @@ export function AppShell() {
         <SyncAttentionNotice attention={syncAttention} />
         <AdminBar />
         <AnalyticsConsentStrip />
+        {autoSaved && (
+          <Suspense fallback={null}>
+            <ForgottenNotice />
+          </Suspense>
+        )}
         <Outlet />
         {showWorkout && (
           <Suspense fallback={null}>

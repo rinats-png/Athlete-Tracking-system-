@@ -755,6 +755,11 @@
       "hint": "Facultatif : combien de séances et quelle charge tu prévois par semaine. Tu le fixes, KYDON n'en propose aucun.",
       "sessions": "Objectif séances",
       "load": "Objectif charge"
+    },
+    "training": {
+      "title": "Entraînement",
+      "startCard": "Démarrer avec la carte",
+      "startCardHint": "Pour coachs, tablettes ou kiosques : force et chronos s’ouvrent dans la carte au lieu du plein écran."
     }
   },
   "assessments": {
@@ -3195,7 +3200,9 @@
     "startClock": "Minuteur de rounds",
     "fromWorkout": "Repris : {{min}} min et ton effort. Vérifie et enregistre ci-dessous.",
     "fromWorkoutDist": "Repris : {{min}} min, {{km}} km et ton effort. Vérifie et enregistre ci-dessous.",
-    "startNote": "Ensuite tu reviens ici ; la séance est enregistrée ici, une seule fois."
+    "startNote": "Ensuite tu reviens ici ; la séance est enregistrée ici, une seule fois.",
+    "goNext": "Suite : bloc suivant",
+    "goOn": "Continuer en plein écran"
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4324,7 +4331,8 @@
       "less": "{{field}} en moins",
       "more": "{{field}} en plus",
       "done": "Série terminée",
-      "allDone": "Toutes les séries sont saisies. Termine en bas."
+      "allDone": "Toutes les séries sont saisies. Termine en bas.",
+      "adjust": "Modifier {{field}} avec − et +"
     },
     "rest": {
       "title": "Récupération",
@@ -4447,7 +4455,18 @@
         "rest": "Récup trottinée",
         "last100": "Encore cent mètres",
         "done": "Tous les intervalles terminés"
-      }
+      },
+      "targetSeg": "Objectif {{time}} par fraction",
+      "targetPace": "Objectif {{pace}} /km",
+      "toGoDist": "encore {{km}} km",
+      "restKind": {
+        "jog": "Trottiner",
+        "walk": "Marcher",
+        "stand": "Arrêt"
+      },
+      "subSwitch": "Basculer entre allure et distance",
+      "segDone": "Fraction terminée (sans position)",
+      "segDoneShort": "Fini"
     },
     "summary": {
       "title": "Résumé",
@@ -4480,7 +4499,14 @@
       "view": "Voir",
       "done": "Terminé"
     },
-    "fromPlan": "De ton plan : {{text}}"
+    "fromPlan": "De ton plan : {{text}}",
+    "forgotten": {
+      "title": "Séance oubliée enregistrée : {{title}}",
+      "body": "Terminée après 3 heures sans saisie et enregistrée dans le journal d’entraînement avec {{min}} min (jusqu’à la dernière saisie). L’effort manque – ajoute-le là-bas pour que la séance compte dans la charge.",
+      "open": "Ouvrir le journal",
+      "close": "Fermer l’avis",
+      "note": "Enregistrée automatiquement : terminée après 3 heures sans saisie, durée jusqu’à la dernière saisie."
+    }
   },
   "search": {
     "eyebrow": "Recherche",
@@ -4693,5 +4719,41 @@
     "tooFew": "Trop peu d’essais valides ({{valid}} sur {{of}}) – pas de résultat. Recommence.",
     "discarded": "Écartés : {{early}} faux départs, {{fast}} sous 100 ms, {{slow}} manqués, {{wrong}} erronés, {{out}} valeurs aberrantes.",
     "noNorms": "Les millisecondes à l’écran dépendent de l’appareil (fréquence d’affichage, tactile). Donc pas d’évaluation par rapport à des normes ni de comparaison avec d’autres appareils ; plus rapide ou plus lent seulement au-delà de ta propre erreur de mesure."
+  },
+  "startSheet": {
+    "eyebrow": "Avant le départ",
+    "close": "Fermer sans démarrer",
+    "onlyToday": "Vaut pour cette séance seulement ; le plan ne change pas.",
+    "sets": "Séries",
+    "restS": "Récup (s)",
+    "restKind": "Type de récup",
+    "target": "Objectif",
+    "mode": {
+      "pace": "Allure cible",
+      "seg": "Temps cible par fraction",
+      "dur": "Durée cible",
+      "dist": "Distance cible"
+    },
+    "field": {
+      "pace": "Allure cible (min:s par km)",
+      "seg": "Temps cible par fraction (min:s)",
+      "dur": "Durée cible (minutes)",
+      "dist": "Distance cible (km)"
+    },
+    "fromPlan": "Plan : {{pace}} /km",
+    "fromLast": "Dernière fois : {{pace}} /km",
+    "fromTest": "D’après le test : {{pace}} /km",
+    "testWhy": "Allure de compétition sur cette distance, prédite à partir de {{test}} du {{day}}.",
+    "unit": {
+      "watt": "Puissance cible (watts)",
+      "split_500": "Temps cible par 500 m (min:s)",
+      "split_100": "Temps cible par 100 m (min:s)"
+    },
+    "sub": {
+      "watt": "Objectif {{value}} W",
+      "split_500": "Objectif {{value}} /500 m",
+      "split_100": "Objectif {{value}} /100 m"
+    },
+    "go": "Démarrer"
   }
 }

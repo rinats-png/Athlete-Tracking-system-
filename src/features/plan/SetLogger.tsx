@@ -3,13 +3,14 @@ import { useTranslation } from 'react-i18next'
 import { Camera, Check, Copy, Maximize2, Minus, Plus, Repeat2, Trash2, X } from 'lucide-react'
 import { firstNumber, setFieldsFor, substituteOptions, type SetField } from '@/domain/library'
 import { readGear, writeGear } from '@/features/plan/gear'
-import { lastSetsFor, type SetLogEntry } from '@/domain/setLog'
+import { carryForward, lastSetsAnywhere, type SetLogEntry } from '@/domain/setLog'
 import type { LibraryExercise } from '@/domain/libraryTypes'
-import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/localStore'
+import type { StoredPlannedSession, StoredTrainingBlock, StoredWorkout } from '@/lib/store/localStore'
 import { ComplexityDot } from '@/features/library/bits'
 import { blockText } from '@/features/plan/planText'
 import { cn } from '@/lib/utils'
-import { libraryExerciseImage, sessionImage } from '@/data/visuals'
+import { exerciseStageImage } from '@/data/visuals'
+import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
 import { patternForExercise } from '@/domain/repCounter'
 import { RestRing } from '@/features/workout/RestRing'
 import { SetStage } from '@/features/workout/SetStage'
@@ -60,6 +61,13 @@ const CameraCounter = lazy(() => import('@/features/workout/CameraCounter'))
  * Fortsetzen: der Zustand (Zeilen, Tausch, Pausenende) geht über `onChange`
  * an den Player, der ihn als laufende Einheit sichert, und kommt über
  * `initial` zurück.
+ *
+ * TRAINING STARTEN (docs/training-starten.md): `startStage` öffnet gleich das
+ * Vollbild (A4); `overrides` übernimmt die Werte des Einstellungsblatts nur
+ * für diese Einheit (A3). Vorbelegt wird vom letzten Satz dieser Übung — in
+ * dieser Einheit (`carryForward`), sonst vom letzten Mal aus Plan UND
+ * Trainingslog (`lastSetsAnywhere`), sonst aus dem Plan (A7). Bild nur der
+ * aktuellen Übung, sonst ein neutrales Sportbild (`exerciseStageImage`).
  */
 
 type Part = StoredPlannedSession['blocks'][number]
@@ -76,7 +84,12 @@ export interface Row {
   values: Partial<Record<SetField, number | null>>
   /** Satzart; fehlt = Arbeitssatz. */
   kind?: 'warmup' | 'drop'
+  /** Von Hand geändert: dann übernimmt die Zeile nichts vom vorigen Satz. */
+  edited?: boolean
 }
+
+/** Werte des Einstellungsblatts je Position (nur für diese Einheit). */
+export type SetOverrides = Record<number, { weightKg?: number | null; reps?: number | null; sets?: number }>
 
 /** Stange für die Scheibenrechnung: eine Gerätevorliebe, kein Datum über den Athleten. */
 const BAR_KEY = 'kydon.barKg'
@@ -113,11 +126,11 @@ const plannedSets = (p: Part) => (p.type === 'library_exercise' || p.type === 's
 const plannedReps = (p: Part): string | null => (p.type === 'library_exercise' ? p.reps : p.type === 'strength' || p.type === 'exercise' ? (p.reps != null ? String(p.reps) : null) : null)
 const restOf = (p: Part) => (p.type === 'library_exercise' ? p.restS : null)
 
-function seed(p: Part, fields: SetField[], last: SetLogEntry[] | undefined): Row[] {
+function seed(p: Part, fields: SetField[], last: SetLogEntry[] | undefined, override?: SetOverrides[number]): Row[] {
   const reps = plannedReps(p)
   const n = firstNumber(reps)
   const timeUnit = reps != null && /\d\s*(s|sek|sec|min)\b/i.test(reps)
-  return Array.from({ length: Math.min(20, plannedSets(p)) }, (_, i) => {
+  const rows = Array.from({ length: Math.min(20, override?.sets ?? plannedSets(p)) }, (_, i) => {
     const prev = last?.find((s) => s.set === i + 1) ?? last?.[last.length - 1]
     const values: Row['values'] = {}
     for (const f of fields) {
@@ -129,6 +142,25 @@ function seed(p: Part, fields: SetField[], last: SetLogEntry[] | undefined): Row
     }
     return { done: false, values }
   })
+  return override ? applyOverride(rows, override) : rows
+}
+
+/** Werte des Blatts auf offene, nicht von Hand geänderte Zeilen legen; Satzzahl angleichen. */
+function applyOverride(rows: Row[], o: SetOverrides[number]): Row[] {
+  let list = rows.map((r) => {
+    if (r.done || r.edited) return r
+    const values = { ...r.values }
+    if (o.weightKg !== undefined && 'weightKg' in values) values.weightKg = o.weightKg
+    if (o.reps !== undefined && 'reps' in values && o.reps != null) values.reps = o.reps
+    return { ...r, values }
+  })
+  if (o.sets != null) {
+    const want = Math.min(20, Math.max(1, o.sets))
+    while (list.length < want) list = [...list, { done: false, values: { ...(list[list.length - 1]?.values ?? {}) } }]
+    // Kürzen nur um offene Zeilen am Ende — erledigte Sätze bleiben.
+    while (list.length > want && !list[list.length - 1].done) list = list.slice(0, -1)
+  }
+  return list
 }
 
 /** Schritt der ±-Knöpfe im Fokus. */
@@ -143,8 +175,16 @@ const LIMITS: Record<SetField, { min: number; max: number; step: number }> = {
   distanceM: { min: 0, max: 100000, step: 1 },
 }
 
-export function SetLogger({ session, exercises, planSubs, blocks, onChange, canKeep = true, initial = null, autoCamera = false, elapsedS = null }: {
+export function SetLogger({ session, exercises, planSubs, blocks, workouts = [], onChange, canKeep = true, initial = null, autoCamera = false, elapsedS = null, startStage = false, overrides = null, stageRequest = 0 }: {
   session: StoredPlannedSession
+  /** Trainingslog, für «letztes Mal» auch aus freiem Training. */
+  workouts?: StoredWorkout[]
+  /** Gleich im Vollbild beginnen (Training starten, A4); ein gesicherter Stand geht vor. */
+  startStage?: boolean
+  /** Werte des Einstellungsblatts (A3). */
+  overrides?: SetOverrides | null
+  /** Jede neue Zahl öffnet das Vollbild (Start aus dem Blatt oder «Training starten» im Player). */
+  stageRequest?: number
   /** Übungsdatenbank; `null`, solange sie lädt (dann gelten Standardfelder, Ersatz wartet). */
   exercises: LibraryExercise[] | null
   planSubs: Record<string, string[]>
@@ -172,7 +212,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
   const [restTotal, setRestTotal] = useState(initial?.restTotal ?? 0)
   const [now, setNow] = useState(() => Date.now())
   const [camera, setCamera] = useState(autoCamera)
-  const [stage, setStage] = useState(initial?.stage ?? false)
+  const [stage, setStage] = useState(initial?.stage ?? startStage)
   const swipeX = useRef<number | null>(null)
   const [menu, setMenu] = useState<{ i: number; n: number } | null>(null)
   const [undo, setUndo] = useState<{ i: number; n: number; row: Row } | null>(null)
@@ -201,6 +241,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
     if (p.type === 'exercise') return { id: null, name: p.name }
     return { id: null, name: blockText(p, t) }
   }
+  /** Letztes Mal dieser Übung (Plan und Trainingslog). */
+  const lastOf = (id: string | null, name: string) => (id ? lastSetsAnywhere(id, name, blocks, workouts, (x) => REGISTRY_TO_LEGACY[x]) : null)
   const fieldsOf = (i: number, p: Part): SetField[] => {
     const id = current(i, p).id
     const e = id ? byId.get(id) : undefined
@@ -221,7 +263,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
       for (const { p, i } of parts) {
         const id = current(i, p).id
         ids[i] = id
-        next[i] = before && before[i] === id && old[i] ? old[i] : seed(p, fieldsOf(i, p), id ? lastSetsFor(id, blocks)?.sets : undefined)
+        next[i] = before && before[i] === id && old[i] ? old[i] : seed(p, fieldsOf(i, p), lastOf(id, current(i, p).name)?.sets, overrides?.[i])
       }
       return next
     })
@@ -242,6 +284,22 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
     onChange({ sets, swaps, logger: { rows, swaps, restEnd, restTotal, stage } })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rows, swaps, restEnd, restTotal, stage])
+
+  // Werte des Einstellungsblatts, die erst nach dem Anlegen der Zeilen kommen (Blatt über der Karte).
+  useEffect(() => {
+    if (stageRequest > 0) setStage(true)
+  }, [stageRequest])
+
+  const appliedOverrides = useRef<SetOverrides | null>(overrides)
+  useEffect(() => {
+    if (!overrides || appliedOverrides.current === overrides) return
+    appliedOverrides.current = overrides
+    setRows((r) => {
+      const next = { ...r }
+      for (const [k, o] of Object.entries(overrides)) if (next[Number(k)]) next[Number(k)] = applyOverride(next[Number(k)], o)
+      return next
+    })
+  }, [overrides])
 
   const beeped = useRef<number | null>(null)
   useEffect(() => {
@@ -274,7 +332,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
   if (parts.length === 0) return null
 
   const setValue = (i: number, n: number, f: SetField, v: string) =>
-    setRows((r) => ({ ...r, [i]: r[i].map((row, k) => (k === n ? { ...row, values: { ...row.values, [f]: v === '' ? null : Math.min(LIMITS[f].max, Math.max(LIMITS[f].min, Number(v))) } } : row)) }))
+    setRows((r) => ({ ...r, [i]: r[i].map((row, k) => (k === n ? { ...row, edited: true, values: { ...row.values, [f]: v === '' ? null : Math.min(LIMITS[f].max, Math.max(LIMITS[f].min, Number(v))) } } : row)) }))
   /**
    * Haken setzen oder lösen. Die Pause startet nur aus dem Fokus («Satz
    * fertig»): die Liste ist zum Nachtragen da, und wer nachträgt, will keinen
@@ -283,7 +341,11 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
   const tick = (i: number, n: number, p: Part, startRest = false) => {
     const was = rows[i]?.[n]?.done
     const next = { ...rows, [i]: rows[i].map((row, k) => (k === n ? { ...row, done: !row.done } : row)) }
-    setRows((r) => ({ ...r, [i]: r[i].map((row, k) => (k === n ? { ...row, done: !row.done } : row)) }))
+    // Erledigt: die offenen Folgesätze übernehmen Gewicht und Wdh dieses Satzes (A7).
+    setRows((r) => {
+      const list = r[i].map((row, k) => (k === n ? { ...row, done: !row.done } : row))
+      return { ...r, [i]: was ? list : carryForward(list, n) }
+    })
     const rest = restOf(p) ?? DEFAULT_REST_S
     // Im Supersatz geht es ohne Pause zur nächsten Übung der Runde.
     const roundDone = (() => {
@@ -355,7 +417,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
       const c = current(i, p)
       const fields = focusFields(fieldsOf(i, p))
       const ex = c.id ? byId.get(c.id) : undefined
-      const last = c.id ? lastSetsFor(c.id, blocks) : null
+      const last = lastOf(c.id, c.name)
       const lastSet = last?.sets.find((x) => x.set === n + 1) ?? last?.sets.at(-1)
       const reps = plannedReps(p)
       const values = list[n].values
@@ -367,7 +429,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
         order: k + 1,
         name: c.name,
         fields,
-        image: c.id ? libraryExerciseImage(c.id) : null,
+        // Nur das Bild DIESER Übung, sonst ein neutrales Sportbild (A7).
+        image: exerciseStageImage(c.id ?? (p.type === 'strength' || p.type === 'exercise' ? p.exerciseKey : null)),
         target: [reps, p.type === 'library_exercise' && p.rpe != null ? `RPE ${p.rpe}` : null].filter(Boolean).join(' · ') || null,
         targetReps: firstNumber(reps),
         summary: [values.weightKg != null ? `${values.weightKg} kg` : null, values.reps != null ? `× ${values.reps}` : null].filter(Boolean).join(' '),
@@ -516,22 +579,20 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
             doneSets={focus.doneInPart}
             target={focus.target}
             kindLabel={focus.kind ? t(`setlog.kind.${focus.kind}`) : null}
-            image={focus.image ?? sessionImage(session)}
+            image={focus.image}
             big={{ field: bigField, value: values[bigField] ?? null }}
             small={smallField ? { field: smallField, value: values[smallField] ?? null } : null}
             step={STEP}
             last={focus.last}
-            countable={!!focus.countable}
             nextName={focus.nextName}
             elapsedS={elapsedS}
             onValue={(f, v) => setValue(focus.i, focus.n, f, String(v))}
             onDone={() => tick(focus.i, focus.n, focus.p, true)}
-            onCamera={() => setCamera(true)}
             onClose={() => setStage(false)}
           />
         )
       })()}
-      {restEnd != null && <RestRing leftS={restLeft} totalS={restTotal} next={focus ? `${focus.name} · ${t('workout.focus.set', { n: focus.n + 1, of: focus.of })}${focus.summary ? ` · ${focus.summary}` : ''}` : null} nextImage={focus ? (focus.image ?? sessionImage(session)) : null} elapsedS={elapsedS} onAdjust={(d) => setRestEnd((e) => (e == null ? e : Math.max(Date.now() + 1000, e + d * 1000)))} onSkip={() => setRestEnd(null)} />}
+      {restEnd != null && <RestRing leftS={restLeft} totalS={restTotal} next={focus ? `${focus.name} · ${t('workout.focus.set', { n: focus.n + 1, of: focus.of })}${focus.summary ? ` · ${focus.summary}` : ''}` : null} nextImage={focus ? focus.image : null} elapsedS={elapsedS} onAdjust={(d) => setRestEnd((e) => (e == null ? e : Math.max(Date.now() + 1000, e + d * 1000)))} onSkip={() => setRestEnd(null)} />}
       {camera && focus && (
         <Suspense fallback={null}>
           <CameraCounter
@@ -553,7 +614,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange, canK
           const sw = swaps.find((s) => s.part === i)
           const fields = fieldsOf(i, p)
           const target = p.type === 'library_exercise' ? byId.get(p.exerciseId) : undefined
-          const last = c.id ? lastSetsFor(c.id, blocks) : null
+          const last = lastOf(c.id, c.name)
           const options = target && exercises ? substituteOptions(target, exercises, planSubs, gear) : []
           const unfiltered = target && exercises && gear.length > 0 ? substituteOptions(target, exercises, planSubs) : options
           const hidden = unfiltered.filter((o) => !options.some((x) => x.exercise.id === o.exercise.id)).length

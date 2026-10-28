@@ -26,6 +26,7 @@ import { summarizeSession } from '@/domain/workoutSummary'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
 import { blockText, diaryKindOf, sessionName, sessionSource } from '@/features/plan/planText'
 import { cn } from '@/lib/utils'
+import { startWithCard } from '@/lib/workoutPrefs'
 
 /**
  * Freies Training: Einheiten ohne Termin im Plan (`domain/freeSession.ts`).
@@ -213,6 +214,7 @@ export function FreePlayerScreen() {
   const [log, setLog] = useState<{ sets: SetLogEntry[]; swaps: Swap[] }>({ sets: [], swaps: [] })
   const [minutes, setMinutes] = useState<number | null>(null)
   const [rpe, setRpe] = useState<number | null>(null)
+  const [card] = useState(startWithCard)
   const run = useWorkoutSession({ kind: 'free', title: session ? sessionName(session, t) : '', path: session ? '/plan/frei' : null, data: session ? { session } : undefined })
 
   if (off()) return <EmptyState title={t('plan.title')} body={t('plan.off')} />
@@ -255,11 +257,15 @@ export function FreePlayerScreen() {
             planSubs={{}}
             blocks={trainingBlocks}
             canKeep={false}
+            workouts={workouts}
             initial={resumed?.logger ?? null}
             autoCamera={navState?.camera === true && !resumed}
+            // Training starten (A4): gleich im Vollbild, ausser mit «mit Karte starten» oder Kamera.
+            startStage={!card && navState?.camera !== true}
             onChange={(next) => {
               setLog(next)
-              if (run.workout) run.setData({ session, logger: next.logger })
+              // Sätze mit im Zwischenstand: gesichert, falls die Einheit vergessen wird (A8).
+              if (run.workout) run.setData({ session, logger: next.logger, sets: next.sets })
             }}
           />
         </div>

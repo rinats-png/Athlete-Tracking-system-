@@ -165,6 +165,9 @@ test.describe('Bildschirme', () => {
     await page.getByTestId('free-search').fill('Goblet')
     await page.getByTestId('free-add-EX_KB_082_GOBLET_SQUAT').click()
     await page.getByTestId('free-build-start').click()
+    // Start öffnet das Vollbild (A4); ✕ führt in die Karte, dort wird hier weitergeprüft.
+    await expect(page.getByTestId('setlog-stage')).toBeVisible()
+    await page.getByTestId('setlog-stage-close').click()
     await expect(page.getByTestId('player-elapsed')).toBeVisible()
     await expect(page.getByTestId('setlog-focus-set')).toContainText('1')
     await page.getByTestId('setlog-focus-plus-reps').click()
@@ -232,6 +235,8 @@ test.describe('Bildschirme', () => {
     // 20 m in gut drei Sekunden: ein glaubwürdiger Schritt (schneller wäre ein Sprung im Signal).
     await page.waitForTimeout(3200)
     await context.setGeolocation({ latitude: 48.1 + 20 / 111_195, longitude: 11.5, accuracy: 5 })
+    // Eine Nebenzahl (A6): ein Tipp wechselt von der Pace auf die Strecke.
+    await page.getByTestId('run-sub').click()
     await expect(page.getByTestId('run-distance')).toContainText(/0[,.]02/)
     await page.getByTestId('run-pause').click()
     await page.getByTestId('run-finish').click()

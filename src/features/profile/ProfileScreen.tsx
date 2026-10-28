@@ -12,6 +12,7 @@ import { CoachPlanPanel } from '@/features/billing/CoachPlanPanel'
 import { TeamPanel } from '@/features/coach/TeamPanel'
 import { AccountPanel } from '@/features/auth/AccountPanel'
 import { SyncPanel } from './SyncPanel'
+import { TrainingSettings } from './TrainingSettings'
 import { downloadFile } from '@/lib/export/csv'
 import { useTranslation } from 'react-i18next'
 import { Download, ShieldCheck, Trash2, Upload } from 'lucide-react'
@@ -305,6 +306,8 @@ export function ProfileScreen() {
               <LanguageToggle />
             </div>
           </Panel>
+
+          <TrainingSettings />
 
           <Panel>
             <PanelHeader title={t('profile.data')} />

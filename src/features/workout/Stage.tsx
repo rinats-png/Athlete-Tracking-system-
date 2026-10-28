@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Lock, Unlock } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Lock, Unlock, X } from 'lucide-react'
+import { formatClock } from '@/domain/workoutClock'
 import { cn } from '@/lib/utils'
 
 /**
@@ -108,6 +110,36 @@ export function Segments({ total, done, current, className }: { total: number; d
       {Array.from({ length: total }, (_, i) => (
         <span key={i} className={cn('h-1.5 flex-1 rounded-pill', i < done ? 'bg-[#7FE5B5]' : i === current ? 'bg-[#F2C46D]' : 'bg-white/15')} />
       ))}
+    </div>
+  )
+}
+
+/**
+ * Gesamtzeit der Einheit (docs/training-starten.md, A5): in jedem Vollbild
+ * oben mittig, feste Lage und Größe — zwischen ✕ und Sperre der Kopfzeile.
+ */
+export function StageTotal({ seconds, testId = 'stage-total' }: { seconds: number; testId?: string }) {
+  const { t } = useTranslation()
+  return (
+    <p data-testid={testId} className="readout inline-flex h-10 min-w-[5.5rem] items-center justify-center gap-1 rounded-xl bg-black/35 px-3 font-display text-[22px] leading-none font-bold tabular-nums">
+      <span className="sr-only">{t('stage.total')} </span>
+      {formatClock(seconds)}
+    </p>
+  )
+}
+
+/** Kopfzeile jeder Bühne: links ✕, mittig die Gesamtzeit, rechts die Sperre. */
+export function StageHeader({ onClose, closeLabel, closeTestId, elapsedS, onLock, totalTestId }: { onClose: (() => void) | string; closeLabel: string; closeTestId?: string; elapsedS: number | null; onLock: () => void; totalTestId?: string }) {
+  const cls = 'grid size-11 shrink-0 place-items-center rounded-full bg-black/30'
+  return (
+    <div className="relative z-10 grid grid-cols-[2.75rem_1fr_2.75rem] items-center gap-2">
+      {typeof onClose === 'string' ? (
+        <Link to={onClose} aria-label={closeLabel} data-testid={closeTestId} className={cls}><X size={20} aria-hidden /></Link>
+      ) : (
+        <button type="button" onClick={onClose} aria-label={closeLabel} data-testid={closeTestId} className={cls}><X size={20} aria-hidden /></button>
+      )}
+      <div className="flex justify-center">{elapsedS != null && <StageTotal seconds={elapsedS} testId={totalTestId} />}</div>
+      <LockButton onLock={onLock} />
     </div>
   )
 }

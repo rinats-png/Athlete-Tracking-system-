@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Flag, Pause, Play, X } from 'lucide-react'
-import { advanceRun, formatPace, lapRun, normalizeIntervals, paceSPerKm, RUN_LIMITS, startRun, tickRun, type RunIntervalSpec, type RunState } from '@/domain/runTrack'
+import { advanceRun, finishSegmentByHand, formatPace, lapRun, normalizeIntervals, paceSPerKm, RUN_LIMITS, startRun, tickRun, type RunIntervalSpec, type RunState } from '@/domain/runTrack'
+import { segmentTargetS } from '@/domain/targetPace'
 import { measuredMinutes, workoutElapsedS } from '@/domain/activeWorkout'
 import { safeBack } from '@/domain/sessionStart'
 import { resultFields, totalReps, type WorkoutResult } from '@/domain/workoutResult'
@@ -19,7 +20,7 @@ import { cn } from '@/lib/utils'
 import { useWorkoutSession } from './useWorkoutSession'
 import { WorkoutConflict } from './WorkoutConflict'
 import { FinishSheet } from './FinishSheet'
-import { HoldButton, LAND_BIG, LAND_HIDE, LockButton, LockLayer, Segments, StageBackdrop, StageChip } from './Stage'
+import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, StageBackdrop, StageHeader } from './Stage'
 import type { SummaryState } from './WorkoutSummaryScreen'
 
 /**
@@ -41,6 +42,35 @@ interface RunData {
   run: RunState
   /** Rückweg in den Player, wenn aus einer geplanten Einheit gestartet. Steht in der laufenden Einheit, damit er ein Neuladen übersteht. */
   back?: string | null
+  /** Zielwerte aus dem Einstellungsblatt (docs/training-starten.md): nur für diese Einheit. */
+  target?: RunTarget | null
+}
+
+/** Zielpace (s/km) oder Zielzeit je Abschnitt; beim Dauerlauf Zieldauer oder Zielstrecke; Pausenart. */
+export interface RunTarget {
+  paceS: number | null
+  segS: number | null
+  durMin: number | null
+  distM: number | null
+  rest: 'jog' | 'walk' | 'stand' | null
+}
+
+const num = (v: string | null, lo: number, hi: number): number | null => {
+  const n = Number(v)
+  return v != null && v !== '' && Number.isFinite(n) && n >= lo && n <= hi ? Math.round(n) : null
+}
+
+/** Zielwerte aus der Adresse (vom Einstellungsblatt); Unbrauchbares bleibt leer. */
+function targetOf(params: URLSearchParams): RunTarget | null {
+  const rest = params.get('rest')
+  const x: RunTarget = {
+    paceS: num(params.get('pace'), 120, 1200),
+    segS: num(params.get('segS'), 5, 7200),
+    durMin: num(params.get('durMin'), 1, 600),
+    distM: num(params.get('distM'), 100, 100000),
+    rest: rest === 'jog' || rest === 'walk' || rest === 'stand' ? rest : null,
+  }
+  return Object.values(x).some((v) => v != null) ? x : null
 }
 
 export function RunScreen() {
@@ -69,6 +99,7 @@ export function RunScreen() {
   const [voice, setVoice] = useState(voiceEnabled)
   const [finishing, setFinishing] = useState(false)
   const [locked, setLocked] = useState(false)
+  const [sub, setSub] = useState<'pace' | 'distance'>('pace')
   const prev = useRef<RunState | null>(null)
 
   // Standort beobachten, solange die Einheit läuft.
@@ -85,7 +116,8 @@ export function RunScreen() {
         const t = workoutElapsedS(cur, Date.now())
         const next = advanceRun(d.run, { t, lat: pos.coords.latitude, lon: pos.coords.longitude, accuracyM: pos.coords.accuracy }, d.intervals)
         setGps(pos.coords.accuracy <= 30 ? 'ok' : 'weak')
-        if (next !== d.run) run.setData({ ...d, run: next })
+        // Nur zurückgelegte Strecke zählt als Aktivität (3-h-Regel), nicht ein liegendes Telefon.
+        if (next !== d.run) run.setData({ ...d, run: next }, { activity: next.distanceM - d.run.distanceM >= 5 })
       },
       () => setGps('off'),
       { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 },
@@ -98,7 +130,7 @@ export function RunScreen() {
   useEffect(() => {
     if (!data || paused || !data.intervals || data.run.phase !== 'rest') return
     const next = tickRun(data.run, elapsed, data.intervals)
-    if (next.phase !== data.run.phase) run.setData({ ...data, run: next })
+    if (next.phase !== data.run.phase) run.setData({ ...data, run: next }, { activity: false })
   })
 
   // Signale beim Wechsel von Arbeit, Pause und Ende; «noch 100 m».
@@ -132,7 +164,7 @@ export function RunScreen() {
   const start = () => {
     unlockCues()
     const intervals = mode === 'intervals' ? normalizeIntervals(spec) : null
-    run.start({ intervals, run: startRun(intervals), back } satisfies RunData)
+    run.start({ intervals, run: startRun(intervals), back, target: targetOf(params) } satisfies RunData)
   }
   const resume = () => {
     // Nach der Pause neu ansetzen: die Strecke, die ohne Uhr zurückgelegt wurde, zählt nicht.
@@ -231,57 +263,74 @@ export function RunScreen() {
   const repsDone = spec2 ? (r.phase === 'done' ? spec2.reps : Math.max(0, r.rep - (r.phase === 'work' ? 1 : 0))) : null
   const tint = r.phase === 'work' ? 'rgba(20,90,71,.9)' : r.phase === 'done' ? 'rgba(11,16,14,.94)' : r.phase === 'rest' ? 'rgba(11,16,14,.92)' : 'rgba(12,30,24,.9)'
 
+  const target = data.target ?? null
+  // Zielzeit des Abschnitts: von Hand gesetzt oder aus Zielpace × Strecke.
+  const segTarget = spec2 ? (target?.segS ?? segmentTargetS(target?.paceS ?? null, spec2.workM)) : null
+  const targetLine = r.phase === 'work' && segTarget != null ? t('workout.run.targetSeg', { time: formatClock(segTarget) }) : target?.paceS != null ? t('workout.run.targetPace', { pace: formatPace(target.paceS) }) : null
+  // Dauerlauf mit Zieldauer oder Zielstrecke: was noch fehlt.
+  const toGo = r.phase === 'free' && target?.distM != null ? t('workout.run.toGoDist', { km: km(Math.max(0, target.distM - r.distanceM)) }) : r.phase === 'free' && target?.durMin != null ? t('stage.left', { time: formatClock(Math.max(0, target.durMin * 60 - elapsed)) }) : null
+  const restWord = r.phase === 'rest' && target?.rest ? t(`workout.run.restKind.${target.rest}`) : null
+  // Ohne Standort: Abschnitt von Hand beenden (Strecke bekannt → Pace, F4).
+  const byHand = gps === 'off' && r.phase === 'work' && spec2 != null && !paused
+  const pace = paceSPerKm(r.phase === 'free' ? r.distanceM : segM, r.phase === 'free' ? elapsed : segS)
+
   return (
     <div data-testid="run-active" data-phase={r.phase} onPointerDown={() => unlockCues()} className="fixed inset-0 z-[60] isolate flex flex-col overflow-y-auto bg-[#0B100E] px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#E9EFEB]">
       <StageBackdrop image={RUN_IMAGE} tint={tint} />
-      <div className="flex items-center justify-between gap-2">
-        <Link to="/plan" aria-label={t('workout.minimize')} className="grid size-11 place-items-center rounded-full bg-black/25"><X size={18} aria-hidden /></Link>
-        <div className="min-w-0 flex-1 px-1">
-          <p className="label-tag truncate !text-[#C8F3DF]">{run.workout.title}</p>
-          <p className={cn('text-[12.5px]', gps === 'ok' ? 'text-[#7FE5B5]' : gps === 'off' ? 'text-[#F2C46D]' : 'text-white/70')} data-testid="run-gps">{t(`workout.run.gps_${gps}`)}</p>
-        </div>
-        <LockButton onLock={() => setLocked(true)} />
-      </div>
-      {spec2 && <Segments className={cn('mt-3', LAND_HIDE)} total={spec2.reps} done={repsDone ?? 0} current={r.phase === 'work' || r.phase === 'rest' ? r.rep - 1 : null} />}
-      <div className="my-auto text-center">
-        <p className="font-display text-[clamp(28px,8vw,40px)] leading-none font-bold text-[#F7D99A]" data-testid="run-phase">{label}</p>
-        <p className={cn('font-display leading-[0.9] font-bold tracking-tight tabular-nums', formatClock(big).length <= 4 ? 'text-[clamp(110px,46vw,260px)]' : 'text-[clamp(96px,36vw,240px)]', LAND_BIG)} data-testid="run-time" aria-live="off">{formatClock(big)}</p>
-        {progress != null && (
-          <div className={cn('mx-auto mt-3 max-w-sm', LAND_HIDE)}>
-            <div className="h-2.5 overflow-hidden rounded-pill bg-white/20"><div className="h-full bg-[#7FE5B5]" style={{ width: `${progress * 100}%` }} /></div>
-            <div className="mt-1.5 flex justify-between text-[13px] text-white/80"><span>{Math.round(segM)} m</span><span>{t('workout.run.left', { m: Math.max(0, Math.round((spec2?.workM ?? 0) - segM)) })}</span></div>
-          </div>
-        )}
-        {paused && <p className="mt-2 text-[16px] font-semibold">{t('workout.paused')}</p>}
-        {r.splits.length > 0 && (() => {
-          const x = r.splits[r.splits.length - 1]
-          return <p className={cn('mt-2 text-[13px] text-white/70', LAND_HIDE)} data-testid="run-splits">{t('stage.lastSplit', { n: x.index, m: Math.round(x.distanceM), time: formatClock(x.seconds), pace: formatPace(paceSPerKm(x.distanceM, x.seconds)) })}</p>
-        })()}
-      </div>
-      <div className={cn('flex gap-2', LAND_HIDE)}>
-        <StageChip value={formatPace(paceSPerKm(r.phase === 'free' ? r.distanceM : segM, r.phase === 'free' ? elapsed : segS))} label={`${t('workout.run.pace')} /km`} testId="run-pace" />
-        <StageChip value={gps === 'off' && r.distanceM === 0 ? '–' : km(r.distanceM)} label={`${t('workout.run.distance')} km`} testId="run-distance" />
-        <StageChip value={formatClock(elapsed)} label={t('workout.run.total')} testId="run-total" />
-      </div>
-      <div className={cn('scope-dark mt-2', LAND_HIDE)}><LiveHr hrMax={app.profile.maxHr} target={null} running={!paused} onSummary={setHr} /></div>
-      <div className={cn('mt-3', LAND_HIDE)}>
-        <div className="flex items-center justify-between px-4">
-          {r.phase === 'free' && !paused ? (
-            <button type="button" onClick={() => run.setData({ ...data, run: lapRun(r, elapsed) })} aria-label={t('workout.run.lap')} data-testid="run-lap" className="grid size-16 place-items-center rounded-full bg-white/12"><span className="flex flex-col items-center text-[12px] leading-none font-semibold"><Flag size={18} aria-hidden /><span className="mt-1">{t('workout.run.lap')}</span></span></button>
-          ) : <span className="size-16" />}
-          <button type="button" onClick={() => (paused ? resume() : run.pause())} aria-label={paused ? t('workout.resume') : t('workout.pause')} data-testid="run-pause" className="grid size-24 place-items-center rounded-full bg-[#E9EFEB] text-[#0B100E]">
-            {paused ? <Play size={34} aria-hidden /> : <Pause size={34} aria-hidden />}
+      <div data-testid="run-stage-main" className="flex min-h-[calc(100dvh-2.5rem)] shrink-0 flex-col">
+        <StageHeader onClose="/plan" closeLabel={t('workout.minimize')} elapsedS={elapsed} totalTestId="run-total" onLock={() => setLocked(true)} />
+        <p className={cn('mt-2 truncate text-center text-[13px]', LAND_HIDE)}>
+          <span className="text-[#C8F3DF]">{run.workout.title}</span>
+          <span className={cn('ml-2', gps === 'ok' ? 'text-[#7FE5B5]' : gps === 'off' ? 'text-[#F2C46D]' : 'text-white/70')} data-testid="run-gps">{t(`workout.run.gps_${gps}`)}</span>
+        </p>
+        {spec2 && <Segments className={cn('mt-3', LAND_HIDE)} total={spec2.reps} done={repsDone ?? 0} current={r.phase === 'work' || r.phase === 'rest' ? r.rep - 1 : null} />}
+        <div className="my-auto text-center">
+          <p className="font-display text-[clamp(28px,8vw,40px)] leading-none font-bold text-[#F7D99A]" data-testid="run-phase">{label}{restWord ? ` · ${restWord}` : ''}</p>
+          <p className={cn('font-display leading-[0.9] font-bold tracking-tight tabular-nums', formatClock(big).length <= 4 ? 'text-[clamp(110px,46vw,260px)]' : 'text-[clamp(96px,36vw,240px)]', LAND_BIG)} data-testid="run-time" aria-live="off">{formatClock(big)}</p>
+          {progress != null && (
+            <div className={cn('mx-auto mt-3 max-w-sm', LAND_HIDE)}>
+              <div className="h-2.5 overflow-hidden rounded-pill bg-white/20"><div className="h-full bg-[#7FE5B5]" style={{ width: `${progress * 100}%` }} /></div>
+              <div className="mt-1.5 flex justify-between text-[13px] text-white/80"><span>{Math.round(segM)} m</span><span>{t('workout.run.left', { m: Math.max(0, Math.round((spec2?.workM ?? 0) - segM)) })}</span></div>
+            </div>
+          )}
+          {/* Eine Nebenzahl (A6): Pace; ein Tipp wechselt auf die Strecke. */}
+          <button type="button" onClick={() => setSub(sub === 'pace' ? 'distance' : 'pace')} data-testid="run-sub" aria-label={t('workout.run.subSwitch')} className={cn('mx-auto mt-3 flex min-h-11 items-baseline justify-center gap-2 rounded-2xl px-4', LAND_HIDE)}>
+            {sub === 'pace' ? (
+              <span className="readout font-display text-[34px] leading-none font-bold" data-testid="run-pace">{formatPace(pace)}<span className="ml-1 text-[14px] font-normal text-white/70">/km</span></span>
+            ) : (
+              <span className="readout font-display text-[34px] leading-none font-bold" data-testid="run-distance">{gps === 'off' && r.distanceM === 0 ? '–' : km(r.distanceM)}<span className="ml-1 text-[14px] font-normal text-white/70">km</span></span>
+            )}
           </button>
-          <span className="grid size-16 place-items-center text-center text-[12px] text-white/70" data-testid="run-splits-n">{t('stage.splitsN', { n: r.splits.length })}</span>
+          {(targetLine || toGo) && <p className={cn('mt-1 text-[14px] text-[#C8F3DF]', LAND_HIDE)} data-testid="run-target">{[targetLine, toGo].filter(Boolean).join(' · ')}</p>}
+          {paused && <p className="mt-2 text-[16px] font-semibold">{t('workout.paused')}</p>}
+          {r.splits.length > 0 && (() => {
+            const x = r.splits[r.splits.length - 1]
+            return <p className={cn('mt-2 text-[13px] text-white/70', LAND_HIDE)} data-testid="run-splits">{t('stage.lastSplit', { n: x.index, m: Math.round(x.distanceM), time: formatClock(x.seconds), pace: formatPace(paceSPerKm(x.distanceM, x.seconds)) })}</p>
+          })()}
         </div>
-        {paused || r.phase === 'done' ? (
-          <button type="button" onClick={() => setFinishing(true)} data-testid="run-finish" className="mt-4 min-h-14 w-full rounded-pill bg-[#7FE5B5] text-[17px] font-semibold text-[#08231A]">{t('workout.finish')}</button>
-        ) : (
-          <HoldButton onDone={() => { run.pause(); setFinishing(true) }} testId="run-finish-hold" className="mt-4 min-h-12 w-full rounded-pill border border-white/25 text-[15px] text-[#C8F3DF]">
-            {t('stage.holdToFinish')}
-          </HoldButton>
-        )}
+        <div className={cn('mt-3', LAND_HIDE)}>
+          <div className="flex items-center justify-between px-4">
+            {byHand ? (
+              <button type="button" onClick={() => spec2 && run.setData({ ...data, run: finishSegmentByHand(r, elapsed, spec2) })} aria-label={t('workout.run.segDone')} data-testid="run-seg-done" className="grid size-16 place-items-center rounded-full bg-white/12"><span className="flex flex-col items-center text-[11px] leading-none font-semibold"><Flag size={18} aria-hidden /><span className="mt-1">{t('workout.run.segDoneShort')}</span></span></button>
+            ) : r.phase === 'free' && !paused ? (
+              <button type="button" onClick={() => run.setData({ ...data, run: lapRun(r, elapsed) })} aria-label={t('workout.run.lap')} data-testid="run-lap" className="grid size-16 place-items-center rounded-full bg-white/12"><span className="flex flex-col items-center text-[12px] leading-none font-semibold"><Flag size={18} aria-hidden /><span className="mt-1">{t('workout.run.lap')}</span></span></button>
+            ) : <span className="size-16" />}
+            <button type="button" onClick={() => (paused ? resume() : run.pause())} aria-label={paused ? t('workout.resume') : t('workout.pause')} data-testid="run-pause" className="grid size-24 place-items-center rounded-full bg-[#E9EFEB] text-[#0B100E]">
+              {paused ? <Play size={34} aria-hidden /> : <Pause size={34} aria-hidden />}
+            </button>
+            <span className="grid size-16 place-items-center text-center text-[12px] text-white/70" data-testid="run-splits-n">{t('stage.splitsN', { n: r.splits.length })}</span>
+          </div>
+          {paused || r.phase === 'done' ? (
+            <button type="button" onClick={() => setFinishing(true)} data-testid="run-finish" className="mt-4 min-h-14 w-full rounded-pill bg-[#7FE5B5] text-[17px] font-semibold text-[#08231A]">{t('workout.finish')}</button>
+          ) : (
+            <HoldButton onDone={() => { run.pause(); setFinishing(true) }} testId="run-finish-hold" className="mt-4 min-h-12 w-full rounded-pill border border-white/25 text-[15px] text-[#C8F3DF]">
+              {t('stage.holdToFinish')}
+            </HoldButton>
+          )}
+        </div>
       </div>
+      {/* Puls unter dem Falz: Gurt verbinden oder von Hand eintragen, ohne die Bühne zu füllen. */}
+      <div className={cn('scope-dark mt-4', LAND_HIDE)}><LiveHr hrMax={app.profile.maxHr} target={null} running={!paused} onSummary={setHr} /></div>
       {locked && <LockLayer onUnlock={() => setLocked(false)} />}
       {finishing && (
         <FinishSheet
