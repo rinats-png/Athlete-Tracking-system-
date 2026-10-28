@@ -58,7 +58,7 @@ Stand: 28. Oktober 2026
 |---|---|
 | Bewegungsanalyse: Lauf, Hantel, Sprung in `bewegungsanalyse/` | Kern, Messketten, künstliche Prüfung und pytest gebaut (27.10.); offen: Abgleich an echtem Video (Schritt 4, zweite Hälfte), Halbautomatik der Fersen-/Zehenprüfung am Einzelbild |
 | Sprung per Kamera in KYDON | nur als Analyse einer Zeitlupenaufnahme, nach Prüfung gegen Kraftplatte/Sprungmatte |
-| Laufanalyse App (E2): Abgleich an echtem Video, Zeitlupe im Browser prüfen, Rechenzeit des Fehlerbands auf älteren Telefonen; MediaPipe-Eintrag in `public/third-party-notices.txt`, Model Card «lite»/«full» am Original | `docs/laufanalyse-app.md`, Abschnitt «Offen» |
+| Laufanalyse App (E2): Abgleich an echtem Video, Zeitlupe im Browser prüfen, Rechenzeit des Fehlerbands auf älteren Telefonen; Model Card «lite»/«full» am Original | `docs/laufanalyse-app.md`, Abschnitt «Offen» |
 | Lizenz des Posenmodells klären (Halpe, Body7) | vor jeder Nutzung in KYDON; MediaPipe (Apache 2.0) läuft dort bereits |
 | RepDB | Lizenz neu lesen, Repo ist jetzt privat |
 | Eigene Grenzen (Bereich 9) und Höchstalter des Coachs ins Schema übernehmen | liegen bis dahin auf dem Gerät (`kydon.ownBounds.v1`, `kydon.coachMaxAge.v1`); wartet auf freie Schemaversion (paralleler Strang) |
