@@ -16,7 +16,7 @@ export interface PaceRule {
   id: string
   version: string
   title: string
-  /** Riegels Ermüdungsexponent. */
+  /** Riegels Ermüdungsexponent ohne Gruppenangabe (Näherung); je Gruppe `RIEGEL_EXPONENTS`. */
   exponent: number
   /** Gültige Zielstrecken in Metern (Bereich der Quelldaten). */
   minM: number
@@ -32,13 +32,15 @@ export interface PaceRule {
  * Angabe bestätigt über PubMed (PMID 7235349; Am Sci 69(3):285–290, ohne
  * DOI) und JSTOR (stable/27850427). Der Volltext war aus dieser Umgebung
  * nicht erreichbar.
- * ABWEICHUNG, nicht im Code geändert: Riegels Tabelle 1 nennt je Gruppe eigene
- * Exponenten — Lauf Männer 1,07732, Frauen 1,08283, Männer über 40 1,05352
- * (wiedergegeben bei Drake 2022, bioRxiv 10.1101/2022.08.31.506028). 1,06 ist
- * die gebräuchliche Näherung (u. a. Riegel in Runner's World 1977) und liegt
- * im Bereich der Tabelle, steht aber so nicht im Aufsatz von 1981. Welcher
- * Wert gelten soll, ist eine fachliche Entscheidung (docs/offen.md); der
- * Prüfstatus bleibt «ungeprüft». Bestätigt (Sekundärquellen): Gültigkeit für
+ * EXPONENT JE GRUPPE (Entscheidung des Auftraggebers, 28.10.2026): Riegels
+ * Tabelle 1 nennt je Gruppe eigene Exponenten — Lauf Männer 1,07732, Frauen
+ * 1,08283, Männer über 40 1,05352 (wiedergegeben bei Drake 2022, bioRxiv
+ * 10.1101/2022.08.31.506028; Volltext von 1981 nicht gelesen). Diese Werte
+ * gelten jetzt (`RIEGEL_EXPONENTS`, Wahl in `domain/riegel.ts`). Für Frauen
+ * über 40 nennt die Tabelle keine eigene Gruppe: es gilt der Wert der Frauen.
+ * Ohne Angabe des Geschlechts (oder «divers») bleibt 1,06, die gebräuchliche
+ * Näherung (u. a. Riegel in Runner's World 1977), die im Bereich der Tabelle
+ * liegt. Der Prüfstatus bleibt «ungeprüft». Bestätigt (Sekundärquellen): Gültigkeit für
  * etwa 3,5–230 min Belastungsdauer — 1500 m bis Marathon passt dazu, ein
  * Marathon über knapp 4 h liegt am Rand.
  */
@@ -51,10 +53,20 @@ export const PACE_SOURCES: Record<string, TrainingSource> = {
   },
 }
 
+/** Riegels Ermüdungsexponenten für den Lauf je Gruppe (Tabelle 1, 1981); `unknown` = gebräuchliche Näherung. */
+export const RIEGEL_EXPONENTS = {
+  men: 1.07732,
+  women: 1.08283,
+  men_over_40: 1.05352,
+  unknown: 1.06,
+} as const
+
+export type RiegelGroup = keyof typeof RIEGEL_EXPONENTS
+
 export const PACE_RULES: PaceRule[] = [
   {
     id: 'riegel_race_pace',
-    version: '1.0.0',
+    version: '1.1.0',
     title: 'Wettkampftempo nach Riegel',
     exponent: 1.06,
     minM: 1500,
@@ -68,7 +80,7 @@ export const PACE_RULES: PaceRule[] = [
         'Aus Weltrekorden abgeleitet; für einzelne Menschen eine grobe Vorhersage, die mit der Streckenlänge ungenauer wird.',
         'Vorhersage des Wettkampftempos über die Zielstrecke, keine Trainingsvorgabe; kürzere Abschnitte als 1500 m bekommen keinen Wert.',
         'Gilt nur für Laufzeittests auf ebener, vermessener Strecke (Cooper, 1,5 Meilen, 5 km).',
-        'Riegels Tabelle (1981) nennt je Gruppe eigene Exponenten (Lauf Männer 1,077, Frauen 1,083); 1,06 ist die gebräuchliche Näherung. Gültig für etwa 3,5–230 min Belastungsdauer.',
+        'Exponent je Gruppe aus Riegels Tabelle (1981): Männer 1,077, Frauen 1,083, Männer über 40 1,054; Frauen über 40 ohne eigene Gruppe (Wert der Frauen); ohne Angabe des Geschlechts 1,06 (gebräuchliche Näherung). Gültig für etwa 3,5–230 min Belastungsdauer.',
       ],
     },
     review: { state: 'unreviewed' },

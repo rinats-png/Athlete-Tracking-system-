@@ -1,4 +1,6 @@
+import { RIEGEL_EXPONENTS } from '@/data/paceRules'
 import type { StoredActivity } from '@/lib/store/localStore'
+import { riegelTime } from './riegel'
 
 /**
  * Kennzahlen aus importierten Aktivitäten (docs/laeufe.md, Stufe 2).
@@ -8,7 +10,7 @@ import type { StoredActivity } from '@/lib/store/localStore'
  *   VDOT: Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels'
  *     Running Formula — VO2 aus Geschwindigkeit, Anteil aus der Dauer.
  *   Prognose über Distanzen: Riegel (1981), Athletic Records and Human
- *     Endurance, Exponent 1,06.
+ *     Endurance, Exponent je Gruppe (`riegel.ts`), ohne Angabe 1,06.
  *   Fitness und Ermüdung als gleitende Mittel (42 und 7 Tage), Form als
  *     Differenz: Banister et al. (1975), Impulse-Response-Modell; Zeitkonstanten
  *     wie in der Trainingspraxis üblich.
@@ -75,8 +77,8 @@ export function timeForVdot(vdot: number, distanceM: number): number {
   return Math.round(((lo + hi) / 2) * 60)
 }
 
-/** Riegel: t2 = t1 · (d2 / d1)^1,06. */
-export const riegel = (t1: number, d1: number, d2: number): number => Math.round(t1 * Math.pow(d2 / d1, 1.06))
+/** Riegel: t2 = t1 · (d2 / d1)^k; k je Gruppe (`riegel.ts`), Vorgabe die Näherung 1,06. */
+export const riegel = (t1: number, d1: number, d2: number, exponent: number = RIEGEL_EXPONENTS.unknown): number => riegelTime(t1, d1, d2, exponent)
 
 /** Tempo (s/km) aus einem Anteil des VDOT an der Sauerstoffaufnahme. */
 export function paceAtVo2Fraction(vdot: number, fraction: number): number {
@@ -137,7 +139,7 @@ export interface RacePrediction {
   high: number
 }
 
-export function predictions(acts: StoredActivity[], today: string): { vdot: VdotEvidence; list: RacePrediction[]; baseRaceId: string | null } | null {
+export function predictions(acts: StoredActivity[], today: string, exponent: number = RIEGEL_EXPONENTS.unknown): { vdot: VdotEvidence; list: RacePrediction[]; baseRaceId: string | null } | null {
   const vdot = currentVdot(acts, today)
   if (!vdot) return null
   const races = raceActivities(acts, today)
@@ -145,7 +147,7 @@ export function predictions(acts: StoredActivity[], today: string): { vdot: Vdot
   const list = (Object.keys(RACE_DISTANCES) as RaceKey[]).map((key) => {
     const d = RACE_DISTANCES[key]
     const vt = timeForVdot(vdot.vdot, d)
-    const rt = base && seconds(base) ? riegel(seconds(base)!, base.distanceM!, d) : null
+    const rt = base && seconds(base) ? riegel(seconds(base)!, base.distanceM!, d, exponent) : null
     const both = [vt, rt].filter((x): x is number => x != null)
     return { key, distanceM: d, vdotTime: vt, riegelTime: rt, low: Math.min(...both), high: Math.max(...both) }
   })
@@ -639,13 +641,14 @@ export interface RunMetrics {
 }
 
 /** `restHr` fehlt: 50 und als «angenommen» gekennzeichnet. */
-export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: number | null } = {}): RunMetrics | null {
+/** `riegelExponent`: Exponent der Gruppe (`riegel.ts`); fehlt er, die Näherung 1,06. */
+export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: number | null; riegelExponent?: number } = {}): RunMetrics | null {
   const today = todayOf(acts)
   if (!today) return null
   const restHr = opts.restHr ?? 50
   const thr = thresholdHr(acts)
   const series = dailySeries(acts, { restHr, thresholdHr: thr?.hr ?? null }, today)
-  const pred = predictions(acts, today)
+  const pred = predictions(acts, today, opts.riegelExponent)
   const marathon = pred?.list.find((p) => p.key === 'marathon')
   const marathonPace = marathon ? marathon.vdotTime / 42.195 : null
   return {

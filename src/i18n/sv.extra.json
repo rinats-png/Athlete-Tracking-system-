@@ -5001,6 +5001,14 @@
     "fromLast": "Förra gången: {{pace}} /km",
     "fromTest": "Från test: {{pace}} /km",
     "testWhy": "Tävlingstempo över den här distansen, förutsagt från {{test}} den {{day}}.",
+    "riegelGroup": "Exponent {{exp}} ({{group}}).",
+    "decimal": ",",
+    "riegel": {
+      "men": "män",
+      "women": "kvinnor",
+      "men_over_40": "män 40+",
+      "unknown": "kön ej angivet, approximation"
+    },
     "unit": {
       "watt": "Måleffekt (watt)",
       "split_500": "Måltid per 500 m (min:s)",

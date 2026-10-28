@@ -125,7 +125,7 @@ Beschreibung (`kydon.workout.targets.v1`).
 **Zielpace aus Test (F1).** Belegt ist nur Riegels Zeitvorhersage (Formel-
 register `run_race_riegel`): aus dem jüngsten Laufzeittest (Cooper, 1,5
 Meilen, 5 km; höchstens 365 Tage alt) das Wettkampftempo über die
-Zielstrecke, nur für 1,5–42,2 km (Bereich der Quelldaten). Quelle Riegel
+Zielstrecke, nur für 1,5–42,2 km (Bereich der Quelldaten), mit dem Exponent je Gruppe nach Riegels Tabelle (Männer 1,07732, Frauen 1,08283, Männer ab 40 1,05352; Frauen ab 40 ohne eigene Gruppe → Wert der Frauen; ohne Geschlechtsangabe 1,06), Entscheidung des Auftraggebers vom 28.10.2026; das Blatt nennt Exponent und Gruppe. Quelle Riegel
 (1981), Evidenz niedrig, **fachlich ungeprüft** — darum nur im
 Vorschaubau, mit Quelle, Evidenz und Prüfstatus im Blatt. Kürzere
 Abschnitte (z. B. 800 m) bekommen keinen Wert; eine Regel «Intervalle bei

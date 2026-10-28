@@ -84,7 +84,7 @@ Stand: 28. Oktober 2026
 
 - Erledigt: 800 m (`run_3min_all_out`, `flying_sprint_20m`) und 1500 m (`critical_speed_run`, `run_5min_mas`) mit den «Kern»-Nennungen der Mastertabelle v2 auf je 6 Kerntests ergänzt; einen eigenen 800-/1500-m-Zeitlauf nennt die Tabelle nicht, keiner angelegt. Damit ist die Zeile «Pflichttests, Rest» oben für 800/1500 m erledigt; «Zusatz»-Hochstufung bleibt offen (30 Profile unter 6).
 - Quellenprüfung (Befunde: `docs/quellenpruefung.md`, letzter Abschnitt); Prüfstatus überall unverändert «ungeprüft».
-- Wartet auf dich/Fachexperte: Riegel-Exponent — 1,06 (gebräuchlich) steht so nicht im Aufsatz von 1981 (Tabelle: Männer 1,077, Frauen 1,083, Männer > 40 1,054); behalten oder nach Gruppe wählen?
+- Erledigt am 28.10.: Riegel-Exponent je Gruppe (Männer 1,077, Frauen 1,083, Männer ab 40 1,054; Frauen ab 40 → Frauen; ohne Geschlecht 1,06) in Zielpace und Läufe-Prognose (`domain/riegel.ts`, `tests/riegel.spec.ts`). Prüfstatus bleibt «ungeprüft»; Volltext 1981 nicht gelesen.
 - Wartet auf mich: Laufanalyse-Aufnahmehinweis um «höchstens etwa 4 m Abstand» ergänzen (Model Card, 8 Sprachen).
 - Netzfreigabe nötig für Volltexte: powerlifting.sport (IPF-PDF), link.springer.com (Deary-Liewald, Abstand 1–3 s), jstor.org (Riegel).
 

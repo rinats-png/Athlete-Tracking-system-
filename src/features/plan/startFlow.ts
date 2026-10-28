@@ -12,6 +12,8 @@ import { getTest } from '@/data/testCatalog'
 import { pick } from '@/i18n/pick'
 import type { AppLocale } from '@/i18n/locales'
 import { planMode } from '@/domain/planMode'
+import { riegelExponent, riegelGroup } from '@/domain/riegel'
+import { ageFromBirthDate } from '@/lib/format'
 import { progressionVisible, recentLastSets, suggestsIncrease, targetRepsOf } from '@/domain/progression'
 import type { StoredPlannedSession, StoredResult, StoredTrainingBlock, StoredWorkout } from '@/lib/store/localStore'
 import { readTargets } from '@/lib/workoutPrefs'
@@ -96,12 +98,13 @@ export function runDefaults(s: StartSuggestion & { kind: 'run_intervals' | 'run_
   return { reps: null, workM: null, restS: null, rest: null, mode, value }
 }
 
-export function paceOffers(s: StartSuggestion & { kind: 'run_intervals' | 'run_free' }, results: StoredResult[], locale: AppLocale, today: string): PaceOffers {
+export function paceOffers(s: StartSuggestion & { kind: 'run_intervals' | 'run_free' }, results: StoredResult[], locale: AppLocale, today: string, profile?: { sex: string | null; birthDate: string | null }): PaceOffers {
   const last = readTargets(targetKey('run', s.planText))
   const targetM = s.kind === 'run_intervals' ? s.workM : distanceFromPlan(s.planText)
   const trials = results.map(timeTrialOf).filter((x) => x != null)
-  const fromTest = paceFromTest(trials, targetM, PACE_RULES[0], planMode(import.meta.env?.VITE_TRAINING_PLAN), today)
-  const test = fromTest ? { paceSPerKm: fromTest.paceSPerKm, day: fromTest.trial.day, testName: (() => { const def = getTest(fromTest.trial.testSlug); return def ? pick(def.name, locale) : fromTest.trial.testSlug })() } : null
+  const group = riegelGroup(profile?.sex, ageFromBirthDate(profile?.birthDate ?? null, new Date(`${today}T12:00:00Z`)))
+  const fromTest = paceFromTest(trials, targetM, PACE_RULES[0], planMode(import.meta.env?.VITE_TRAINING_PLAN), today, riegelExponent(group))
+  const test = fromTest ? { paceSPerKm: fromTest.paceSPerKm, day: fromTest.trial.day, group, exponent: fromTest.exponent, testName: (() => { const def = getTest(fromTest.trial.testSlug); return def ? pick(def.name, locale) : fromTest.trial.testSlug })() } : null
   return { plan: targetFromPlan('pace_km', s.planText), last: last?.mode === 0 ? (last.value ?? null) : null, test }
 }
 

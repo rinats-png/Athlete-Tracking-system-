@@ -5001,6 +5001,14 @@
     "fromLast": "Última vez: {{pace}} /km",
     "fromTest": "Según test: {{pace}} /km",
     "testWhy": "Ritmo de competición en esta distancia, previsto a partir de {{test}} del {{day}}.",
+    "riegelGroup": "Exponente {{exp}} ({{group}}).",
+    "decimal": ",",
+    "riegel": {
+      "men": "hombres",
+      "women": "mujeres",
+      "men_over_40": "hombres de 40 o más",
+      "unknown": "sin sexo indicado, aproximación"
+    },
     "unit": {
       "watt": "Potencia objetivo (vatios)",
       "split_500": "Tiempo objetivo por 500 m (min:s)",

@@ -5001,6 +5001,14 @@
     "fromLast": "Forrige gang: {{pace}} /km",
     "fromTest": "Fra test: {{pace}} /km",
     "testWhy": "Konkurransetempo over denne distansen, forutsagt fra {{test}} den {{day}}.",
+    "riegelGroup": "Eksponent {{exp}} ({{group}}).",
+    "decimal": ",",
+    "riegel": {
+      "men": "menn",
+      "women": "kvinner",
+      "men_over_40": "menn 40+",
+      "unknown": "kjønn ikke oppgitt, tilnærming"
+    },
     "unit": {
       "watt": "Måleffekt (watt)",
       "split_500": "Måltid per 500 m (min:s)",

@@ -5001,6 +5001,14 @@
     "fromLast": "Vorige keer: {{pace}} /km",
     "fromTest": "Uit test: {{pace}} /km",
     "testWhy": "Wedstrijdtempo over deze afstand, voorspeld uit {{test}} van {{day}}.",
+    "riegelGroup": "Exponent {{exp}} ({{group}}).",
+    "decimal": ",",
+    "riegel": {
+      "men": "mannen",
+      "women": "vrouwen",
+      "men_over_40": "mannen 40+",
+      "unknown": "geen geslacht opgegeven, benadering"
+    },
     "unit": {
       "watt": "Doelvermogen (watt)",
       "split_500": "Doeltijd per 500 m (min:s)",

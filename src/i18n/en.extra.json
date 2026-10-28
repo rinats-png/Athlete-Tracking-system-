@@ -5001,6 +5001,14 @@
     "fromLast": "Last time: {{pace}} /km",
     "fromTest": "From test: {{pace}} /km",
     "testWhy": "Race pace over this distance, predicted from {{test}} on {{day}}.",
+    "riegelGroup": "Exponent {{exp}} ({{group}}).",
+    "decimal": ".",
+    "riegel": {
+      "men": "men",
+      "women": "women",
+      "men_over_40": "men 40+",
+      "unknown": "no sex given, approximation"
+    },
     "unit": {
       "watt": "Target power (watts)",
       "split_500": "Target time per 500 m (min:s)",

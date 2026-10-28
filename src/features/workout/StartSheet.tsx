@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Play, X } from 'lucide-react'
-import { PACE_RULES, PACE_SOURCES } from '@/data/paceRules'
+import { PACE_RULES, PACE_SOURCES, type RiegelGroup } from '@/data/paceRules'
 import { formatMinSec, formatTarget, parseRunTarget, parseTarget, type RunTargetMode, type TargetUnit } from '@/domain/targetPace'
 import type { SheetPart, StartKind } from '@/domain/trainingStart'
 import { cn } from '@/lib/utils'
@@ -48,7 +48,7 @@ export type SheetResult =
 export interface PaceOffers {
   plan: number | null
   last: number | null
-  test: { paceSPerKm: number; testName: string; day: string } | null
+  test: { paceSPerKm: number; testName: string; day: string; group?: RiegelGroup; exponent?: number } | null
 }
 
 export function StartSheet({ title, kind, parts, progression, run, paceOffers, cyclic, onStart, onClose }: {
@@ -169,7 +169,7 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
                   </div>
                   {paceOffers.test && (
                     <p className="text-[11px] text-ink-muted" data-testid="start-sheet-pace-why">
-                      {t('startSheet.testWhy', { test: paceOffers.test.testName, day: `${paceOffers.test.day.slice(8, 10)}.${paceOffers.test.day.slice(5, 7)}.${paceOffers.test.day.slice(0, 4)}` })} {source.citation} · {t('plan.evidence.strength', { level: t(`plan.strength.${rule.evidence.strength}`) })} · <span className="font-semibold text-warning" data-testid="start-sheet-pace-review">{rule.review.state === 'reviewed' ? t('plan.review.reviewed', { name: rule.review.reviewer, date: rule.review.reviewedOn }) : t('plan.review.unreviewed')}</span>
+                      {t('startSheet.testWhy', { test: paceOffers.test.testName, day: `${paceOffers.test.day.slice(8, 10)}.${paceOffers.test.day.slice(5, 7)}.${paceOffers.test.day.slice(0, 4)}` })} {paceOffers.test.group && paceOffers.test.exponent != null && <span data-testid="start-sheet-pace-group">{t('startSheet.riegelGroup', { exp: paceOffers.test.exponent.toFixed(3).replace('.', t('startSheet.decimal')), group: t(`startSheet.riegel.${paceOffers.test.group}`) })} </span>}{source.citation} · {t('plan.evidence.strength', { level: t(`plan.strength.${rule.evidence.strength}`) })} · <span className="font-semibold text-warning" data-testid="start-sheet-pace-review">{rule.review.state === 'reviewed' ? t('plan.review.reviewed', { name: rule.review.reviewer, date: rule.review.reviewedOn }) : t('plan.review.unreviewed')}</span>
                     </p>
                   )}
                 </div>

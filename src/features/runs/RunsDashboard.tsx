@@ -8,7 +8,8 @@ import { computeRunMetrics, raceOutlook, shiftDay, weekStart, zoneBounds, type R
 import { findFinding, findInsights, type Insight } from '@/domain/runFinding'
 import { forecastWindow, msToKmh, type Place, type RaceWeather } from '@/domain/raceWeather'
 import { findPlaces, METEO_ATTRIBUTION, raceDayWeather, raceWeatherEnabled } from '@/lib/openMeteo'
-import { formatDate, formatNumber } from '@/lib/format'
+import { ageFromBirthDate, formatDate, formatNumber } from '@/lib/format'
+import { riegelExponent, riegelGroup } from '@/domain/riegel'
 import type { StoredActivity } from '@/lib/store/localStore'
 import type { AppLocale } from '@/i18n/locales'
 
@@ -37,7 +38,8 @@ const monthName = (locale: AppLocale, ym: string) => new Intl.DateTimeFormat(loc
 export function RunsDashboard({ activities }: { activities: StoredActivity[] }) {
   const { t } = useTranslation()
   const { data } = useAppData()
-  const m = useMemo(() => computeRunMetrics(activities, { restHr: data.profile.restingHr ?? null }), [activities, data.profile.restingHr])
+  const exponent = riegelExponent(riegelGroup(data.profile.sex, ageFromBirthDate(data.profile.birthDate)))
+  const m = useMemo(() => computeRunMetrics(activities, { restHr: data.profile.restingHr ?? null, riegelExponent: exponent }), [activities, data.profile.restingHr, exponent])
   if (!m || m.totals.runs === 0) return null
   return (
     <div data-testid="runs-dashboard">

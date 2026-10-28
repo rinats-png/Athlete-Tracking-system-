@@ -5001,6 +5001,14 @@
     "fromLast": "Letztes Mal: {{pace}} /km",
     "fromTest": "Aus Test: {{pace}} /km",
     "testWhy": "Wettkampftempo über diese Strecke, vorhergesagt aus {{test}} vom {{day}}.",
+    "riegelGroup": "Exponent {{exp}} ({{group}}).",
+    "decimal": ",",
+    "riegel": {
+      "men": "Männer",
+      "women": "Frauen",
+      "men_over_40": "Männer ab 40",
+      "unknown": "ohne Geschlechtsangabe, Näherung"
+    },
     "unit": {
       "watt": "Zielleistung (Watt)",
       "split_500": "Zielzeit je 500 m (min:s)",

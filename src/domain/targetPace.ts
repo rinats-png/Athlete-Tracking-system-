@@ -138,19 +138,20 @@ export const paceRuleVisible = (rule: PaceRule, mode: PlanMode): boolean => mode
 const dayDiff = (a: string, b: string) => (Date.parse(`${a}T00:00:00Z`) - Date.parse(`${b}T00:00:00Z`)) / 86_400_000
 
 /**
- * Zielpace aus dem jüngsten Laufzeittest (Riegel: t2 = t1 · (d2/d1)^1,06),
+ * Zielpace aus dem jüngsten Laufzeittest (Riegel: t2 = t1 · (d2/d1)^k, k je
+ * Gruppe aus `riegel.ts`; ohne Angabe die Näherung der Regel),
  * als Wettkampftempo über die Zielstrecke. Null, wenn die Regel in diesem
  * Bau nicht gilt, die Strecke ausserhalb der Quelldaten liegt oder kein Test
  * jung genug ist.
  */
-export function paceFromTest(trials: TimeTrial[], targetM: number | null, rule: PaceRule, mode: PlanMode, today: string): { paceSPerKm: number; trial: TimeTrial } | null {
+export function paceFromTest(trials: TimeTrial[], targetM: number | null, rule: PaceRule, mode: PlanMode, today: string, exponent: number = rule.exponent): { paceSPerKm: number; trial: TimeTrial; exponent: number } | null {
   if (!paceRuleVisible(rule, mode) || targetM == null || targetM < rule.minM || targetM > rule.maxM) return null
   const fresh = trials.filter((x) => dayDiff(today, x.day) >= 0 && dayDiff(today, x.day) <= rule.maxAgeDays).sort((a, b) => b.day.localeCompare(a.day))
   const trial = fresh[0]
   if (!trial) return null
-  const t2 = trial.seconds * (targetM / trial.distanceM) ** rule.exponent
+  const t2 = trial.seconds * (targetM / trial.distanceM) ** exponent
   const pace = Math.round((t2 / targetM) * 1000)
-  return clampTarget('pace_km', pace) != null ? { paceSPerKm: pace, trial } : null
+  return clampTarget('pace_km', pace) != null ? { paceSPerKm: pace, trial, exponent } : null
 }
 
 /** Strecke eines Dauerlaufs aus dem Plan («10 km», «8000 m»); sonst null. */
