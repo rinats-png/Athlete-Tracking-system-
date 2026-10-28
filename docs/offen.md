@@ -9,6 +9,9 @@ Stand: 28. Oktober 2026
 
 ## Beschlossen (eine Zeile: was und warum)
 
+- Ansagen mit fest eingebauter Frauen- und Männerstimme in 8 Sprachen (Auftraggeber, 28.10.; gebaut, `docs/stimmen.md`).
+- Bewegungsanalyse: Weg E1–E3 freigegeben (Auftraggeber, 28.10.); in Arbeit.
+
 - Farben: Dunkel = A «Lichtschein», Hell = D «hell, Sport dunkel» (Auftraggeber, 27.10.; umgesetzt).
 - Vollbild-Workout: Ansatz A + C mit Querformat und Sperre; Migration 46 für das Ergebnis; Sportfoto, wo eine Übung kein Foto hat (Auftraggeber, 27.10.).
 - Keine Dienst- oder Behördenstandards (Polizei, Militär): nicht wissenschaftlich hergeleitet (Auftraggeber, 27.10.).
@@ -31,7 +34,6 @@ Stand: 28. Oktober 2026
 
 | Was | Warum |
 |---|---|
-| Bewegungsanalyse: Weg freigeben (E1 Übungsregeln als Daten, E2 Lauf in der App, E3 Hantel mit Maßstab; Python-Werkzeug wird Prüfstand) | Vorschlag vom 28.10. nach Abgleich zweier Repo-Sammlungen; Lizenzen geprüft (AGPL/GPL/nicht-kommerziell und Repos ohne Lizenz ausgeschlossen) |
 | Laufvideo (Seitenansicht, Hüfthöhe, ab 5 s, wenn möglich 120/240 fps) | Schritt 2 der Laufanalyse; ohne Clip keine echte Messung |
 | Hantelvideo (Seitenansicht, Achse zur Kamera) und gelabelte Bilder für den Detektor | klassischer Detektor nur an gerenderten Scheiben geprüft; Feintuning-Rezept wartet auf Daten |
 | Roboflow-Datensätze (CC BY 4.0 laut Suchergebnis) freigeben/prüfen | aus dieser Umgebung nicht erreichbar, Lizenz nicht am Original gelesen |
@@ -40,7 +42,8 @@ Stand: 28. Oktober 2026
 | Vergessene Sitzung ohne RPE auch ins Tagebuch (Last)? | heute nur Trainingslog mit Dauer und Sätzen; Tagebuch verlangt RPE — «nicht erfasst» bräuchte Migration 48 |
 | Zeit-Vollbild über 3 h ohne Tipp (langes Indoor-Rad) | wird nach der 3-h-Regel beendet; Ausnahme bis zur geplanten Dauer? |
 | Zielpace aus Test fachlich prüfen (Riegel, `data/paceRules.ts`) und ggf. eine belegte Trainingstempo-Regel (Schwelle, CS-Anteil) liefern | bis dahin nur Vorschau, nur 1,5–42,2 km |
-| Migrationen `20261027100000_plan_assignment_details.sql` und `20261027110000_push_training.sql` einspielen, Funktion `push` ausliefern; Datenschutztext (Zeitpunkte der Trainingserinnerung, Verschiebungen und Sätze an den Trainer) | Bereiche 17 und 19; App-Teil liegt mit Schema 47 bereit |
+| Bestätigung der Rückfrage von Supabase beim Einspielen der Migration `20261027100000_plan_assignment_details.sql` (danach `20261027110000_push_training.sql`, Funktion `push`) | freigegeben 28.10.; Live-Stand geprüft (keine Abweichung); Rückfrage zweimal ohne Antwort abgelaufen; Datenschutztext schon ergänzt (28.10.) |
+| webcal-Abo: echtes Abo (Server kennt den Plan) oder kostenlos ohne Server (a: «Kalender aktualisieren» mit fester Termin-Kennung, b: Push-Erinnerung) | Erklärung am 28.10.; Empfehlung a + b |
 
 ## Wartet auf mich
 
