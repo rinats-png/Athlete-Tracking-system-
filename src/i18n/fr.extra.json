@@ -4644,6 +4644,7 @@
       "missing": "non mesuré"
     },
     "maxAgeNote": "Ancienneté maximale d’une mesure : {{days}} jours, réglable par test – un paramètre du produit (comme la porte d’évaluation), pas une norme.",
+    "maxAgeOpen": "Régler l’ancienneté maximale",
     "meta": "{{weeks}} semaines · {{n}} séances par semaine · {{level}}",
     "why": "Pourquoi ce plan",
     "notFitting": "Ce qui ne correspond pas",
@@ -4672,6 +4673,26 @@
       "tests_missing": "Pour une recommandation, chaque test obligatoire doit avoir une mesure dans son ancienneté maximale.",
       "no_plan": "La bibliothèque n’a pas encore de plan adapté à ton sport.",
       "unreviewed_hidden": "Des plans adaptés existent, mais leurs règles ne sont pas encore vérifiées. Ils apparaîtront après vérification."
+    }
+  },
+  "coachMaxAge": {
+    "title": "Ancienneté maximale des mesures",
+    "intro": "Ancienneté maximale d’une mesure pour que le coach l’utilise. C’est un paramètre du produit, pas une norme. Autorisé : de {{min}} à {{max}} jours. Le réglage ne vaut que sur cet appareil.",
+    "defaultTitle": "Par défaut",
+    "allTests": "Tous les tests",
+    "perTestTitle": "Par test obligatoire",
+    "otherTitle": "Autres tests avec une valeur propre",
+    "days": "{{n}} jours",
+    "ownDefault": "Votre valeur par défaut (produit : {{n}} jours)",
+    "inputLabel": "Jours ({{min}}–{{max}})",
+    "reset": "Réinitialiser",
+    "resetAll": "Tout remettre à {{n}} jours",
+    "gateNote": "S’applique à la recommandation du coach. La porte d’évaluation continue de vérifier avec {{gate}} jours.",
+    "source": {
+      "test": "Votre valeur pour ce test",
+      "product_test": "Valeur prévue pour ce test",
+      "default": "Votre valeur par défaut pour tous les tests",
+      "product": "Valeur par défaut du produit"
     }
   },
   "reaction": {

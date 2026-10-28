@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -7,7 +7,9 @@ import type { GateResult } from '@/domain/planGate'
 import type { RequirementGap } from '@/domain/requirementGap'
 import type { PlanMode } from '@/domain/planMode'
 import type { Discipline } from '@/data/sportProfiles'
-import { DEFAULT_TEST_MAX_AGE_DAYS } from '@/data/coachSettings'
+import { effectiveDefault, type MaxAgeSettings } from '@/domain/testMaxAge'
+import { readMaxAgeSettings, writeMaxAgeSettings } from '@/lib/coachMaxAge'
+import { CoachMaxAgeSheet } from '@/features/plan/CoachMaxAgeSheet'
 import { getTest } from '@/data/testCatalog'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
@@ -27,6 +29,12 @@ export function CoachRecommendation({ discipline, gate, gap, mode }: { disciplin
   const { exercises, index } = useLibrary()
   const gear = useMemo(() => readGear(), [])
   const planWeeks = useAllPlanWeeks(gear.length > 0)
+  const [maxAge, setMaxAge] = useState<MaxAgeSettings>(() => readMaxAgeSettings())
+  const [maxAgeOpen, setMaxAgeOpen] = useState(false)
+  const changeMaxAge = (next: MaxAgeSettings) => {
+    setMaxAge(next)
+    writeMaxAgeSettings(next)
+  }
 
   const result = useMemo(() => {
     if (!index) return null
@@ -45,8 +53,9 @@ export function CoachRecommendation({ discipline, gate, gap, mode }: { disciplin
       gear,
       planWeeks,
       exercises,
+      maxAge,
     })
-  }, [index, discipline, gate, gap, data.results, data.profile, mode, gear, planWeeks, exercises])
+  }, [index, discipline, gate, gap, data.results, data.profile, mode, gear, planWeeks, exercises, maxAge])
 
   if (!result) return null
   const testName = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
@@ -88,13 +97,17 @@ export function CoachRecommendation({ discipline, gate, gap, mode }: { disciplin
         <p className="label-tag">{t('coachRec.testsTitle', { n: result.tests.length })}</p>
         <ul className="mt-1 text-[13px]" data-testid="coach-tests">
           {result.tests.map((r) => (
-            <li key={r.slug} className="flex justify-between gap-3 py-1" data-testid={`coach-test-${r.slug}`} data-status={r.status}>
+            <li key={r.slug} className="flex justify-between gap-3 py-1" data-testid={`coach-test-${r.slug}`} data-status={r.status} data-max={r.maxAgeDays}>
               <span>{testName(r.slug)}</span>
               <span className="text-ink-secondary">{t(`coachRec.test.${r.status}`, { days: r.ageDays ?? 0, max: r.maxAgeDays })}</span>
             </li>
           ))}
         </ul>
-        <p className="mt-1 text-[11px] text-ink-muted">{t('coachRec.maxAgeNote', { days: DEFAULT_TEST_MAX_AGE_DAYS })}</p>
+        <p className="mt-1 text-[11px] text-ink-muted">{t('coachRec.maxAgeNote', { days: effectiveDefault(maxAge) })}</p>
+        <button type="button" data-testid="coach-maxage-open" onClick={() => setMaxAgeOpen(true)} className="mt-1 inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">
+          {t('coachRec.maxAgeOpen')}
+        </button>
+        <CoachMaxAgeSheet open={maxAgeOpen} onClose={() => setMaxAgeOpen(false)} settings={maxAge} onChange={changeMaxAge} slugs={result.tests.map((r) => r.slug)} />
       </div>
       {result.status === 'ready' && result.best ? (
         <>

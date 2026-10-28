@@ -8,6 +8,7 @@ import { coreSlugs, DISCIPLINES, disciplineById } from '../src/data/sportProfile
 import type { RequirementGap, RequirementRow } from '../src/domain/requirementGap'
 import type { MethodRule, ProgramIndex } from '../src/domain/libraryTypes'
 import type { StoredResult } from '../src/lib/store/localStore'
+import { MAX_AGE_MAX_DAYS, MAX_AGE_MIN_DAYS, clampMaxAge, cleanMaxAgeSettings, effectiveDefault, resolveMaxAge, withDefaultMaxAge, withTestMaxAge } from '../src/domain/testMaxAge'
 
 /** Bereich 10: KYDON-Coach — Planempfehlung nach dem Bewertungstor. */
 
@@ -44,6 +45,40 @@ test.describe('KYDON-Coach: Fachlogik', () => {
     const rows = requiredTests(hyrox, [result(first, 10), result(second, 130)], ASOF)
     expect(rows.map((r) => r.status)).toEqual(['ok', 'stale', 'missing', 'missing', 'missing', 'missing'])
     expect(requiredTests(hyrox, [result(second, 130)], ASOF, { [second]: 200 })[1].status).toBe('ok')
+  })
+
+  test('Höchstalter einstellbar: Grenzen 14–730 Tage, Auflösung Test vor Produktwert je Test vor eigenem Standard vor Produktstandard', () => {
+    expect([MAX_AGE_MIN_DAYS, MAX_AGE_MAX_DAYS]).toEqual([14, 730])
+    expect(clampMaxAge(3)).toBe(14)
+    expect(clampMaxAge(5000)).toBe(730)
+    expect(clampMaxAge(89.6)).toBe(90)
+    expect(clampMaxAge('60')).toBe(60)
+    expect(clampMaxAge('')).toBeNull()
+    expect(clampMaxAge('abc')).toBeNull()
+    expect(clampMaxAge(Number.NaN)).toBeNull()
+    expect(cleanMaxAgeSettings(null)).toEqual({ defaultDays: null, perTest: {} })
+    expect(cleanMaxAgeSettings({ defaultDays: 1, perTest: { run_5k: 9999, 'BAD KEY': 30, cmj: 'x' } })).toEqual({ defaultDays: 14, perTest: { run_5k: 730 } })
+    const none = cleanMaxAgeSettings(undefined)
+    expect(resolveMaxAge('run_5k', none)).toEqual({ days: DEFAULT_TEST_MAX_AGE_DAYS, source: 'product' })
+    expect(effectiveDefault(none)).toBe(120)
+    const def = withDefaultMaxAge(none, 90)
+    expect(resolveMaxAge('run_5k', def)).toEqual({ days: 90, source: 'default' })
+    // Ein Produktwert je Test (mit Grund im Code) geht dem allgemeinen eigenen Standard vor, ein eigener Wert je Test allem.
+    expect(resolveMaxAge('run_5k', def, { run_5k: 200 })).toEqual({ days: 200, source: 'product_test' })
+    const own = withTestMaxAge(def, 'run_5k', 45)
+    expect(resolveMaxAge('run_5k', own, { run_5k: 200 })).toEqual({ days: 45, source: 'test' })
+    expect(withTestMaxAge(own, 'run_5k', null).perTest).toEqual({})
+    expect(withDefaultMaxAge(own, null).defaultDays).toBeNull()
+    // Der Coach rechnet mit der Einstellung; ein Parameter je Test geht ihr vor.
+    const [first, second] = coreSlugs(hyrox)
+    expect(maxAgeFor('countermovement_jump', {}, own)).toBe(90)
+    expect(maxAgeFor('run_5k', {}, own)).toBe(45)
+    expect(maxAgeFor('run_5k', { run_5k: 60 }, own)).toBe(60)
+    const rows = requiredTests(hyrox, [result(first, 100), result(second, 100)], ASOF, {}, withTestMaxAge(withDefaultMaxAge(none, 60), second, 150))
+    expect(rows.slice(0, 2).map((r) => [r.status, r.maxAgeDays])).toEqual([['stale', 60], ['ok', 150]])
+    const twentyDays = coreSlugs(hyrox).map((s) => result(s, 20))
+    expect(coachRecommendation(base({ results: twentyDays })).status).toBe('ready')
+    expect(coachRecommendation(base({ results: twentyDays, maxAge: withDefaultMaxAge(none, 14) })).status).toBe('tests_missing')
   })
 
   test('keine Empfehlung vor dem Tor und ohne aktuelle Pflichttests', () => {
@@ -132,6 +167,57 @@ test.describe('KYDON-Coach: Bildschirm', () => {
     // Nichts wurde übernommen.
     const blocksAfter = await page.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('kydon.data.v1') as string).athletes[0].trainingBlocks ?? []))
     expect(blocksAfter).toBe(blocksBefore)
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+    expect(over).toBeLessThanOrEqual(0)
+  })
+
+  test('Höchstalter einstellen: Standard für alle Tests, je Test überschreiben, zurücksetzen; bleibt auf dem Gerät', async ({ page }) => {
+    await openDemo(page)
+    await page.evaluate(() => {
+      const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      data.athletes[0].profile.disciplineId = 'hyrox'
+      localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+      localStorage.removeItem('kydon.coachMaxAge.v1')
+    })
+    await page.goto('/plan/pruefung', { waitUntil: 'domcontentloaded' })
+    const panel = page.getByTestId('coach-rec')
+    await expect(panel).toContainText('120 Tage')
+    const first = (await page.locator('[data-testid^="coach-test-"]').first().getAttribute('data-testid'))!.replace('coach-test-', '')
+    await page.getByTestId('coach-maxage-open').click()
+    const sheet = page.getByTestId('maxage-sheet')
+    await expect(sheet).toBeVisible()
+    await expect(sheet).toContainText('kein Normwert')
+    await expect(sheet).toContainText('14 bis 730 Tage')
+    // Standard für alle Tests: 60 Tage (Eingabe außerhalb der Grenzen wird auf die Grenze gesetzt).
+    await page.getByTestId('maxage-default-toggle').click()
+    await page.getByTestId('maxage-default-input').fill('5')
+    await page.getByTestId('maxage-default-input').press('Enter')
+    await expect(page.getByTestId('maxage-default-toggle')).toContainText('14 Tage')
+    await page.getByTestId('maxage-default-input').fill('60')
+    await page.getByTestId('maxage-default-input').press('Enter')
+    await expect(page.getByTestId('maxage-default-toggle')).toContainText('60 Tage')
+    await expect(page.getByTestId(`maxage-test-${first}-toggle`)).toContainText('60 Tage')
+    // Je Test überschreiben.
+    await page.getByTestId(`maxage-test-${first}-toggle`).click()
+    await page.getByTestId(`maxage-test-${first}-input`).fill('200')
+    await page.getByTestId(`maxage-test-${first}-input`).press('Enter')
+    await expect(page.getByTestId(`maxage-test-${first}-toggle`)).toContainText('200 Tage')
+    await expect(page.getByTestId(`maxage-test-${first}-toggle`)).toContainText('Eigener Wert')
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.coachMaxAge.v1') as string))).toEqual({ defaultDays: 60, perTest: { [first]: 200 } })
+    await page.getByTestId('maxage-sheet-close').click()
+    await expect(panel).toContainText('60 Tage')
+    await expect(page.getByTestId(`coach-test-${first}`)).toHaveAttribute('data-max', '200')
+    // Bleibt nach dem Neuladen.
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('coach-rec')).toContainText('60 Tage')
+    // Zurücksetzen: erst der Test, dann alles.
+    await page.getByTestId('coach-maxage-open').click()
+    await page.getByTestId(`maxage-test-${first}-toggle`).click()
+    await page.getByTestId(`maxage-test-${first}-reset`).click()
+    await expect(page.getByTestId(`maxage-test-${first}-toggle`)).toContainText('60 Tage')
+    await page.getByTestId('maxage-reset-all').click()
+    await expect(page.getByTestId('maxage-default-toggle')).toContainText('120 Tage')
+    expect(await page.evaluate(() => localStorage.getItem('kydon.coachMaxAge.v1'))).toBeNull()
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(over).toBeLessThanOrEqual(0)
   })

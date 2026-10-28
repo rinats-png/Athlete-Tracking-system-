@@ -4644,6 +4644,7 @@
       "missing": "ikke målt"
     },
     "maxAgeNote": "Høyeste alder for en måling: {{days}} dager, kan settes per test – en produktinnstilling (som vurderingsporten), ikke en norm.",
+    "maxAgeOpen": "Still inn høyeste alder",
     "meta": "{{weeks}} uker · {{n}} økter per uke · {{level}}",
     "why": "Hvorfor denne planen",
     "notFitting": "Hva som ikke passer",
@@ -4672,6 +4673,26 @@
       "tests_missing": "En anbefaling krever at hver obligatoriske test har en måling innenfor sin høyeste alder.",
       "no_plan": "Biblioteket har ennå ingen passende plan for idretten din.",
       "unreviewed_hidden": "Det finnes passende planer, men reglene deres er ennå ikke kontrollert. De vises etter kontrollen."
+    }
+  },
+  "coachMaxAge": {
+    "title": "Høyeste alder for målinger",
+    "intro": "Hvor gammel en måling høyst kan være for at coachen bruker den. Det er en produktinnstilling, ikke en norm. Tillatt: {{min}} til {{max}} dager. Innstillingen gjelder bare på denne enheten.",
+    "defaultTitle": "Standard",
+    "allTests": "Alle tester",
+    "perTestTitle": "Per obligatorisk test",
+    "otherTitle": "Andre tester med egen verdi",
+    "days": "{{n}} dager",
+    "ownDefault": "Din standard (produkt: {{n}} dager)",
+    "inputLabel": "Dager ({{min}}–{{max}})",
+    "reset": "Tilbakestill",
+    "resetAll": "Tilbakestill alt til {{n}} dager",
+    "gateNote": "Gjelder coachens anbefaling. Vurderingsporten sjekker fortsatt med {{gate}} dager.",
+    "source": {
+      "test": "Din verdi for denne testen",
+      "product_test": "Forhåndsvalg for denne testen",
+      "default": "Din standard for alle tester",
+      "product": "Produktets standard"
     }
   },
   "reaction": {

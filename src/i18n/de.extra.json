@@ -4643,7 +4643,8 @@
       "stale": "zu alt: {{days}} Tage (höchstens {{max}})",
       "missing": "nicht gemessen"
     },
-    "maxAgeNote": "Höchstalter einer Messung: {{days}} Tage, je Test hinterlegbar – eine Produkteinstellung (wie das Bewertungstor), kein Normwert.",
+    "maxAgeNote": "Höchstalter einer Messung: {{days}} Tage, je Test einstellbar – eine Produkteinstellung (wie das Bewertungstor), kein Normwert.",
+    "maxAgeOpen": "Höchstalter einstellen",
     "meta": "{{weeks}} Wochen · {{n}} Einheiten je Woche · {{level}}",
     "why": "Warum dieser Plan",
     "notFitting": "Was nicht passt",
@@ -4672,6 +4673,26 @@
       "tests_missing": "Für eine Empfehlung braucht jeder Pflichttest eine Messung innerhalb seines Höchstalters.",
       "no_plan": "Für deine Sportart gibt es in der Bibliothek noch keinen passenden Plan.",
       "unreviewed_hidden": "Passende Pläne gibt es, aber ihre Regeln sind fachlich noch ungeprüft. Sie erscheinen erst nach der Prüfung."
+    }
+  },
+  "coachMaxAge": {
+    "title": "Höchstalter der Messungen",
+    "intro": "Wie alt eine Messung höchstens sein darf, damit der Coach sie nutzt. Das ist eine Produkteinstellung, kein Normwert. Erlaubt sind {{min}} bis {{max}} Tage. Die Einstellung gilt nur auf diesem Gerät.",
+    "defaultTitle": "Standard",
+    "allTests": "Alle Tests",
+    "perTestTitle": "Je Pflichttest",
+    "otherTitle": "Weitere Tests mit eigenem Wert",
+    "days": "{{n}} Tage",
+    "ownDefault": "Eigener Standard (Produkt: {{n}} Tage)",
+    "inputLabel": "Tage ({{min}}–{{max}})",
+    "reset": "Zurücksetzen",
+    "resetAll": "Alles auf {{n}} Tage zurücksetzen",
+    "gateNote": "Gilt für die Empfehlung des Coachs. Das Bewertungstor prüft weiter mit {{gate}} Tagen.",
+    "source": {
+      "test": "Eigener Wert für diesen Test",
+      "product_test": "Vorgabe für diesen Test",
+      "default": "Dein Standard für alle Tests",
+      "product": "Standard des Produkts"
     }
   },
   "reaction": {

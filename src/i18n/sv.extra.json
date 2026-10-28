@@ -4644,6 +4644,7 @@
       "missing": "inte uppmätt"
     },
     "maxAgeNote": "Högsta ålder för en mätning: {{days}} dagar, kan anges per test – en produktinställning (som bedömningsgrinden), ingen norm.",
+    "maxAgeOpen": "Ställ in högsta ålder",
     "meta": "{{weeks}} veckor · {{n}} pass per vecka · {{level}}",
     "why": "Varför den här planen",
     "notFitting": "Vad som inte passar",
@@ -4672,6 +4673,26 @@
       "tests_missing": "För en rekommendation behöver varje obligatoriskt test en mätning inom sin högsta ålder.",
       "no_plan": "Biblioteket har ännu ingen passande plan för din idrott.",
       "unreviewed_hidden": "Det finns passande planer, men deras regler är ännu inte granskade. De visas efter granskningen."
+    }
+  },
+  "coachMaxAge": {
+    "title": "Högsta ålder för mätningar",
+    "intro": "Hur gammal en mätning högst får vara för att coachen ska använda den. Det är en produktinställning, ingen norm. Tillåtet: {{min}} till {{max}} dagar. Inställningen gäller bara på den här enheten.",
+    "defaultTitle": "Standard",
+    "allTests": "Alla tester",
+    "perTestTitle": "Per obligatoriskt test",
+    "otherTitle": "Andra tester med eget värde",
+    "days": "{{n}} dagar",
+    "ownDefault": "Din standard (produkt: {{n}} dagar)",
+    "inputLabel": "Dagar ({{min}}–{{max}})",
+    "reset": "Återställ",
+    "resetAll": "Återställ allt till {{n}} dagar",
+    "gateNote": "Gäller coachens rekommendation. Bedömningsgrinden kontrollerar fortfarande med {{gate}} dagar.",
+    "source": {
+      "test": "Ditt värde för det här testet",
+      "product_test": "Förval för det här testet",
+      "default": "Din standard för alla tester",
+      "product": "Produktens standard"
     }
   },
   "reaction": {

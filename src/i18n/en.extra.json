@@ -4644,6 +4644,7 @@
       "missing": "not measured"
     },
     "maxAgeNote": "Maximum age of a measurement: {{days}} days, configurable per test – a product setting (like the assessment gate), not a norm.",
+    "maxAgeOpen": "Set maximum age",
     "meta": "{{weeks}} weeks · {{n}} sessions per week · {{level}}",
     "why": "Why this plan",
     "notFitting": "What does not fit",
@@ -4672,6 +4673,26 @@
       "tests_missing": "For a recommendation, each required test needs a measurement within its maximum age.",
       "no_plan": "The library has no matching plan for your sport yet.",
       "unreviewed_hidden": "Matching plans exist, but their rules have not been reviewed yet. They will appear after review."
+    }
+  },
+  "coachMaxAge": {
+    "title": "Maximum age of measurements",
+    "intro": "How old a measurement may be at most for the coach to use it. This is a product setting, not a norm. Allowed: {{min}} to {{max}} days. The setting applies on this device only.",
+    "defaultTitle": "Default",
+    "allTests": "All tests",
+    "perTestTitle": "Per required test",
+    "otherTitle": "Other tests with their own value",
+    "days": "{{n}} days",
+    "ownDefault": "Your default (product: {{n}} days)",
+    "inputLabel": "Days ({{min}}–{{max}})",
+    "reset": "Reset",
+    "resetAll": "Reset everything to {{n}} days",
+    "gateNote": "Applies to the coach recommendation. The assessment gate still checks with {{gate}} days.",
+    "source": {
+      "test": "Your value for this test",
+      "product_test": "Preset for this test",
+      "default": "Your default for all tests",
+      "product": "Product default"
     }
   },
   "reaction": {

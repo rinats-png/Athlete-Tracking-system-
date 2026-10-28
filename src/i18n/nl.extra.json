@@ -4644,6 +4644,7 @@
       "missing": "niet gemeten"
     },
     "maxAgeNote": "Maximale leeftijd van een meting: {{days}} dagen, per test in te stellen – een productinstelling (zoals de beoordelingspoort), geen norm.",
+    "maxAgeOpen": "Maximale leeftijd instellen",
     "meta": "{{weeks}} weken · {{n}} sessies per week · {{level}}",
     "why": "Waarom dit plan",
     "notFitting": "Wat niet past",
@@ -4672,6 +4673,26 @@
       "tests_missing": "Voor een aanbeveling heeft elke verplichte test een meting binnen zijn maximale leeftijd nodig.",
       "no_plan": "De bibliotheek heeft nog geen passend plan voor jouw sport.",
       "unreviewed_hidden": "Er zijn passende plannen, maar hun regels zijn nog niet gecontroleerd. Ze verschijnen na de controle."
+    }
+  },
+  "coachMaxAge": {
+    "title": "Maximale leeftijd van metingen",
+    "intro": "Hoe oud een meting maximaal mag zijn om door de coach gebruikt te worden. Dit is een productinstelling, geen norm. Toegestaan: {{min}} tot {{max}} dagen. De instelling geldt alleen op dit apparaat.",
+    "defaultTitle": "Standaard",
+    "allTests": "Alle tests",
+    "perTestTitle": "Per verplichte test",
+    "otherTitle": "Andere tests met een eigen waarde",
+    "days": "{{n}} dagen",
+    "ownDefault": "Eigen standaard (product: {{n}} dagen)",
+    "inputLabel": "Dagen ({{min}}–{{max}})",
+    "reset": "Terugzetten",
+    "resetAll": "Alles terugzetten naar {{n}} dagen",
+    "gateNote": "Geldt voor de aanbeveling van de coach. De beoordelingspoort controleert verder met {{gate}} dagen.",
+    "source": {
+      "test": "Eigen waarde voor deze test",
+      "product_test": "Voorgegeven voor deze test",
+      "default": "Jouw standaard voor alle tests",
+      "product": "Standaard van het product"
     }
   },
   "reaction": {

@@ -21,6 +21,10 @@
  * Je Test hinterlegbar: ein Eintrag in `TEST_MAX_AGE_DAYS` (Slug → Tage)
  * ersetzt den Standard für diesen Test. Leer heißt: überall 120 Tage. Wer
  * einen Eintrag ergänzt, schreibt den Grund daneben.
+ *
+ * In der Oberfläche einstellbar (seit 28.10.2026): Standard für alle Tests
+ * und je Test, 14–730 Tage, auf dem Gerät gespeichert. Auflösung und Grenzen
+ * in `domain/testMaxAge.ts`; die Werte hier sind die Vorgaben dahinter.
  */
 export const DEFAULT_TEST_MAX_AGE_DAYS = 120
 
@@ -31,6 +35,8 @@ export const TEST_MAX_AGE_DAYS: Record<string, number> = {}
  * `sportProfiles.ts`), dieselbe Quelle wie «5 von 6 Kerntests» auf Heute.
  * Höchstens sechs — so viele trägt das umfangreichste Profil; Profile mit
  * weniger Kerntests haben entsprechend weniger Pflichttests (es wird keiner
- * erfunden, um auf sechs zu kommen).
+ * erfunden, um auf sechs zu kommen). Ergänzt wurde nur, was die Mastertabelle
+ * v2 für die Disziplin als «Kern» nennt (`PROMOTED_CORE` in
+ * `sportProfilesMasterV2.ts`, 28.10.2026).
  */
 export const MAX_REQUIRED_TESTS = 6

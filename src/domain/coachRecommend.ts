@@ -1,5 +1,6 @@
 import { coreSlugs, type Discipline } from '@/data/sportProfiles'
-import { DEFAULT_TEST_MAX_AGE_DAYS, MAX_REQUIRED_TESTS, TEST_MAX_AGE_DAYS } from '@/data/coachSettings'
+import { MAX_REQUIRED_TESTS } from '@/data/coachSettings'
+import { EMPTY_MAX_AGE, resolveMaxAge, type MaxAgeSettings } from '@/domain/testMaxAge'
 import { DIMS_OF_GOAL, FIT_ORDER, hasGear, planFit, planReviewed, type PlanFit } from '@/domain/library'
 import type { LibraryExercise, MethodRule, PlanHead, PlanWeek } from '@/domain/libraryTypes'
 import type { GateResult } from '@/domain/planGate'
@@ -22,7 +23,8 @@ import type { PerformanceDimension } from '@/types/domain'
  *  1. das Bewertungstor ist offen (`planGate.ts`, Stufe VERORDNEN);
  *  2. jeder Pflichttest des Profils (die Kerntests der Sportart, höchstens
  *     sechs) hat eine Messung, die nicht älter ist als sein Höchstalter
- *     (`data/coachSettings.ts`, Produkteinstellung, kein Normwert).
+ *     (`data/coachSettings.ts`, Produkteinstellung, kein Normwert; in der
+ *     Oberfläche einstellbar, Auflösung in `domain/testMaxAge.ts`).
  *
  * Auswahl (Rangfolge, jede Stufe eine Produktfestlegung, Teil des Reviews):
  *  1. Sportart: Plan für diese Sportart gebaut (`match`) vor Plan, der eine
@@ -125,24 +127,26 @@ export interface CoachInput {
   exercises?: LibraryExercise[] | null
   /** Abweichendes Höchstalter je Test (sonst `TEST_MAX_AGE_DAYS`, dann der Standard). */
   maxAgeOverrides?: Record<string, number>
+  /** Eingestelltes Höchstalter (Standard und je Test, `domain/testMaxAge.ts`). */
+  maxAge?: MaxAgeSettings
 }
 
 const DAY = 86_400_000
 
-export function maxAgeFor(slug: string, overrides: Record<string, number> = {}): number {
-  const v = overrides[slug] ?? TEST_MAX_AGE_DAYS[slug]
-  return v != null && Number.isFinite(v) && v > 0 ? v : DEFAULT_TEST_MAX_AGE_DAYS
+/** Höchstalter eines Tests: Abweichung als Parameter vor der Einstellung (`resolveMaxAge`). */
+export function maxAgeFor(slug: string, overrides: Record<string, number> = {}, settings: MaxAgeSettings = EMPTY_MAX_AGE): number {
+  return resolveMaxAge(slug, { ...settings, perTest: { ...settings.perTest, ...overrides } }).days
 }
 
 /** Pflichttests des Profils mit Aktualität. */
-export function requiredTests(discipline: Pick<Discipline, 'tests'>, results: StoredResult[], asOf: Date, overrides: Record<string, number> = {}): RequiredTestRow[] {
+export function requiredTests(discipline: Pick<Discipline, 'tests'>, results: StoredResult[], asOf: Date, overrides: Record<string, number> = {}, settings: MaxAgeSettings = EMPTY_MAX_AGE): RequiredTestRow[] {
   return coreSlugs(discipline as Discipline)
     .slice(0, MAX_REQUIRED_TESTS)
     .map((slug) => {
       const own = results.filter((r) => r.testSlug === slug && r.score != null)
       const latest = own.reduce<string | null>((a, r) => (a == null || r.performedAt > a ? r.performedAt : a), null)
       const ageDays = latest ? Math.floor((asOf.getTime() - Date.parse(latest)) / DAY) : null
-      const maxAgeDays = maxAgeFor(slug, overrides)
+      const maxAgeDays = maxAgeFor(slug, overrides, settings)
       const status: TestFreshness = latest == null ? 'missing' : (ageDays ?? 0) > maxAgeDays ? 'stale' : 'ok'
       return { slug, status, latest, ageDays, maxAgeDays }
     })
@@ -175,7 +179,7 @@ export function missingGear(weeks: PlanWeek[], exercises: LibraryExercise[], gea
 }
 
 export function coachRecommendation(input: CoachInput): CoachResult {
-  const tests = requiredTests(input.discipline, input.results, input.asOf, input.maxAgeOverrides)
+  const tests = requiredTests(input.discipline, input.results, input.asOf, input.maxAgeOverrides, input.maxAge)
   const gapDim = largestGap(input.gap)
   const base = { tests, gap: gapDim, best: null, alternatives: [] as PlanRecommendation[] }
   if (!input.gate.open) return { ...base, status: 'gate_closed' }
