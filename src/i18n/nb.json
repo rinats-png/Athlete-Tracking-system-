@@ -1562,7 +1562,8 @@
         "mobility": "Bevegelighet",
         "other": "Annet"
       },
-      "toTraining": "Sett i treningsloggen"
+      "toTraining": "Sett i treningsloggen",
+      "rpeNotRecorded": "RPE ikke registrert"
     },
     "more": {
       "title": "Registrer mer",

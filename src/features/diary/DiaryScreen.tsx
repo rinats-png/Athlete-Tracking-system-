@@ -251,8 +251,9 @@ export function DiaryScreen() {
                   className="inline-flex items-center gap-2 rounded-pill border border-line bg-surface-sunken py-1 pr-1 pl-3 text-[13px]"
                 >
                   <span>
-                    {t(`diary.sessions.kinds.${s.kind}`)} · {s.durationMin} min · RPE {s.rpe}
-                    <span className="readout ml-2 text-ink-muted">{sessionLoad(s)} AU</span>
+                    {t(`diary.sessions.kinds.${s.kind}`)} · {s.durationMin} min ·{' '}
+                    {s.rpe == null ? <span data-testid="session-rpe-missing">{t('diary.sessions.rpeNotRecorded')}</span> : `RPE ${s.rpe}`}
+                    {s.rpe != null && <span className="readout ml-2 text-ink-muted">{sessionLoad(s)} AU</span>}
                     {s.carbsG != null && (
                       <span className="readout ml-2 text-ink-muted" data-testid="session-carbs">
                         {t('fueling.chip.carbs', { perHour: formatNumber(sessionFueling(s, day).carbsPerHour, locale, 0) })}

@@ -143,7 +143,7 @@ test.describe('Uhrzeit: Fachlogik', () => {
 
   test('Schema 47: Uhrzeiten, Erinnerung und Ergebnis an der Erledigung bleiben; alter Stand wird angehoben; ungültige Uhrzeit wird abgewiesen', async () => {
     const { emptyData, parseStoredData, CURRENT_SCHEMA_VERSION } = await import('../src/lib/store/schema')
-    expect(CURRENT_SCHEMA_VERSION).toBe(47)
+    expect(CURRENT_SCHEMA_VERSION).toBeGreaterThanOrEqual(47)
     const d = emptyData() as any
     const block = { ...mk({ defaultTime: '18:00', reminder: { leadMin: 60, dayAt: '08:00' }, moves: [{ sessionId: 'e', from: '2026-10-09', to: '2026-10-10', at: '2026-10-06T10:00:00.000Z', time: '07:00' }] }), completions: [{ ...doneOn('a', '2026-10-05'), rounds: 12, reps: 125, distanceM: 4200 }] } as any
     block.sessions[0].time = '06:30'
@@ -161,7 +161,7 @@ test.describe('Uhrzeit: Fachlogik', () => {
     const up = parseStoredData(old)
     expect(up.report.migratedFrom).toBe(46)
     expect(up.report.rejected).toEqual([])
-    expect(up.data!.version).toBe(47)
+    expect(up.data!.version).toBe(CURRENT_SCHEMA_VERSION)
     const ub = up.data!.athletes[0].trainingBlocks[0]
     expect(ub.defaultTime).toBeUndefined()
     expect(ub.reminder).toBeUndefined()

@@ -116,7 +116,7 @@ test.describe('Anpassung eigener Pläne', () => {
     expect(v3.sessions).toEqual(b.sessions)
   })
 
-  test('Bildschirm: Kennzeichnung, Grenzen auf dem Gerät, Vorschau, Übernehmen und Zurücknehmen', async ({ page }) => {
+  test('Bildschirm: Kennzeichnung, Grenzen am Block, Vorschau, Übernehmen und Zurücknehmen', async ({ page }) => {
     const { openDemo } = await import('./helpers')
     await openDemo(page)
     const start = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10)
@@ -132,8 +132,13 @@ test.describe('Anpassung eigener Pläne', () => {
     await page.getByTestId('own-bounds').locator('summary').click()
     await page.getByTestId('own-bound-s1:0-sets-max').fill('6')
     await page.getByTestId('own-bound-s1:0-sets-min').fill('3')
-    const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.ownBounds.v1') as string))
-    expect(stored['own-b']['s1:0'].sets).toEqual([3, 6])
+    // Ab Schema 48 am Block im Bestand, nicht mehr auf dem Gerät.
+    const stored = await page.evaluate(() => {
+      const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      return { block: data.athletes.find((a: { id: string }) => a.id === data.activeAthleteId).trainingBlocks.find((b: { id: string }) => b.id === 'own-b'), legacy: localStorage.getItem('kydon.ownBounds.v1') }
+    })
+    expect(stored.block.ownBounds['s1:0'].sets).toEqual([3, 6])
+    expect(stored.legacy).toBeNull()
     await page.getByTestId('own-adjust-30').click()
     const items = page.getByTestId('own-adjust-changes').locator('li')
     await expect(items.first()).toContainText('3 → 5')

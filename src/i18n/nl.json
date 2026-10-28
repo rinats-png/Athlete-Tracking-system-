@@ -1562,7 +1562,8 @@
         "mobility": "Mobiliteit",
         "other": "Overig"
       },
-      "toTraining": "Sets in het trainingslogboek"
+      "toTraining": "Sets in het trainingslogboek",
+      "rpeNotRecorded": "RPE niet ingevuld"
     },
     "more": {
       "title": "Meer bijhouden",

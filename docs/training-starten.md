@@ -159,12 +159,14 @@ die letzte Aktivität; beim Lauf zählt zurückgelegte Strecke, nicht ein
 liegendes Telefon. Nach 3 h ohne Aktivität (geprüft beim Öffnen, bei
 Rückkehr in den Vordergrund und jede Minute) wird die Einheit beendet und
 mit der Zeit bis zur letzten Aktivität und den erfassten Sätzen ins
-**Trainingslog** gesichert. Eine Anstrengung (RPE) wird nicht erfunden;
-Tagebuch und Last verlangen sie (Schema), darum entsteht dort erst etwas,
-wenn sie im Trainingslog nachgetragen wird. Eine geplante Einheit bleibt
-offen. Ohne Satz und unter einer Minute wird nur beendet. Die Leiste zeigt
-nie mehr als die erfasste Zeit; ein Hinweis nennt, was gesichert wurde.
-Keine Schemaänderung (Version bleibt 47).
+**Trainingslog** gesichert. Eine Anstrengung (RPE) wird nicht erfunden: ab
+Schema 48 entsteht zusätzlich eine Tagebuch-Einheit mit RPE «nicht erfasst»
+(`rpe: null` plus `rpeNotRecorded: true`, nie 0) und darum ohne Last
+(`sessionLoad` = 0, Anzeige «RPE nicht erfasst»). Wird die RPE im
+Trainingslog nachgetragen, ersetzt dieselbe Tagebuch-Einheit sie samt Last.
+Eine geplante Einheit bleibt offen. Ohne Satz und unter einer Minute wird nur
+beendet. Die Leiste zeigt nie mehr als die erfasste Zeit; ein Hinweis nennt,
+was gesichert wurde.
 
 **F7.** Der freie Timer bleibt eigener Eintrag unter «Training»
 (`quick-timer` in den Schnellstarts) und steht nicht im Startweg.
@@ -174,8 +176,6 @@ unverändert (fest eingebaute Stimmen, F5, laufen getrennt).
 
 ### Offen
 
-- Vergessene Sitzung ohne RPE ins Tagebuch (Last) bräuchte eine RPE «nicht
-  erfasst» im Schema (Migration 48) — zur Entscheidung.
 - Ein Zeit-Vollbild, das über drei Stunden ohne einen Tipp läuft (langes
   Radtraining drinnen), wird nach der Regel beendet; ggf. Ausnahme bis zur
   geplanten Dauer.

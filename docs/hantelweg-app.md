@@ -50,12 +50,17 @@ Bildrate, Scheibe in px, Maßstabsfehler) erscheinen nur im Vorschaubau
 
 - Das Video wird als `blob:`-Adresse lokal geöffnet, nie hochgeladen, nie
   gespeichert; beim Verlassen wird die Adresse freigegeben.
-- **Nichts wird gespeichert, auch keine Kennzahlen** (Entscheidung: keine
-  Schemaänderung). Gründe: ungeprüfte Werte gehören nicht in den Verlauf;
-  ein Verlauf verführt zum Vergleich zwischen Tagen, den Regel 7 erst nach
-  Kenntnis des Messfehlers erlaubt; parallele Stränge brauchen die nächste
-  Schemaversion. Wird das Verfahren geprüft, kann ein Feld am Satz
-  (`mcv`, `velocityLossPct`) mit Migration folgen.
+- **Ab Schema 48 auf Wunsch die Zusammenfassung** (Knopf «Zusammenfassung
+  speichern», `barPathEntry` in `src/domain/barPath.ts`, Liste
+  `src/features/motion/MotionEntryList.tsx`): Wiederholungen, relatives
+  Tempo je Wiederholung, Tempoverlust mit Band und Messfehler-Urteil,
+  Bildrate, Scheibendurchmesser, Übung; m/s nur, wenn sie gezeigt werden
+  durften (Vorschau oder geprüft). Nie Bahn, Bild oder Video. Jeder Eintrag
+  trägt fest `unvalidated: true` und `analysisVersion`
+  (`BAR_PATH_ANALYSIS_VERSION`). Die Liste zeigt die letzten 10 Einträge mit
+  Datum, löschbar, **ohne Vergleich zwischen Tagen** (Regel 7: der
+  Messfehler aus echten Sätzen fehlt). Ein Feld am Satz (`mcv`) bleibt
+  offen bis zur Prüfung gegen ein Messgerät.
 
 ## Messkette (`src/domain/barPath.ts`, rein)
 

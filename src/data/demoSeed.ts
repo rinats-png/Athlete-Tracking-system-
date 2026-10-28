@@ -544,6 +544,8 @@ export function buildDemoData(): StoredData {
         focuses: DEMO_FOCUSES,
         audit: [],
         insightState: [],
+        motionEntries: [],
+        coachMaxAge: { defaultDays: null, perTest: {} },
         createdAt: new Date().toISOString(),
       },
     ],

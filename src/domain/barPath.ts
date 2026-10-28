@@ -42,6 +42,7 @@
 
 import type { ReviewState } from '@/domain/trainingTypes'
 import type { PlanMode } from '@/domain/planMode'
+import type { StoredMotionEntry } from '@/lib/store/localStore'
 
 // ---------------------------------------------------------------------------
 // Bilder
@@ -1208,4 +1209,51 @@ function quantile(v: number[], q: number): number {
 function std(v: number[]): number {
   const m = v.reduce((a, b) => a + b, 0) / v.length
   return Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / v.length)
+}
+
+// ---------------------------------------------------------------------------
+// Speichern der Zusammenfassung (ab Schema 48)
+// ---------------------------------------------------------------------------
+
+/**
+ * Fassung dieser Auswertung. Jeder gespeicherte Eintrag trägt sie. Erhöhen,
+ * wenn sich an Erkennung, Glättung oder Fehlerband etwas ändert, das Werte
+ * verschiebt.
+ */
+export const BAR_PATH_ANALYSIS_VERSION = '1.0.0'
+
+export type BarPathEntry = Extract<StoredMotionEntry, { kind: 'bar_path' }>
+
+/**
+ * Was von einer Hantelweg-Auswertung gespeichert wird: Wiederholungen,
+ * relatives Tempo je Wiederholung und Tempoverlust im Satz mit Band — keine
+ * Bahn, kein Bild. m/s nur, wenn absolute Werte gezeigt werden durften
+ * (`absoluteVisible`), sonst leer. Fest «nicht validiert».
+ */
+export function barPathEntry(
+  result: BarPathResult,
+  ctx: { id: string; now: string; exerciseId: string | null; plateCm: number | null; withAbsolute: boolean },
+): BarPathEntry {
+  const r1 = (v: number) => Math.round(v * 10) / 10
+  const loss = result.velocityLoss
+  return {
+    id: ctx.id,
+    kind: 'bar_path',
+    measuredAt: ctx.now,
+    unvalidated: true,
+    analysisVersion: BAR_PATH_ANALYSIS_VERSION,
+    createdAt: ctx.now,
+    barPath: {
+      exerciseId: ctx.exerciseId ? ctx.exerciseId.slice(0, 60) : null,
+      fps: Number.isFinite(result.fps) ? r1(result.fps) : 0,
+      reps: Math.min(100, result.reps.length),
+      relativePct: result.reps.slice(0, 100).map((r) => r1(Math.max(0, r.relativePct))),
+      velocityLoss:
+        loss && Number.isFinite(loss.percent) && Number.isFinite(loss.bandPct)
+          ? { percent: r1(loss.percent), bandPct: r1(Math.max(0, loss.bandPct)), withinNoise: loss.withinNoise }
+          : null,
+      meanVelocity: ctx.withAbsolute ? result.reps.slice(0, 100).map((r) => Math.round(Math.max(0, r.meanVelocity) * 100) / 100) : [],
+      plateCm: ctx.plateCm,
+    },
+  }
 }

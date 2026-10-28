@@ -79,3 +79,20 @@ Stand: 28. Oktober 2026
 | Fachliche Prüfung der 2-für-2-Regel und der 37 Methodenregeln | Fachexperte |
 | USDA-/BLS-Daten | Netzfreigabe für `fdc.nal.usda.gov` und Lizenzfrage BLS |
 | Offene Bereiche 1, 3, 5, 6, 15, 16 (Fachprüfung, Messfehler, Redaktion, Seed-Inhalt) | Fachexperte bzw. Autor des Seeds; Einordnung siehe Antwort vom 27.10. |
+
+## Schema 48 (28.10.)
+
+Gebaut: Lauf- und Hantelanalyse speichern auf Wunsch die Zusammenfassung (nur
+Kennzahlen, fest «nicht validiert», mit Fassung der Auswertung, Liste ohne
+Vergleich); eigene Grenzen am Block und Höchstalter des Coachs je Athlet im
+Bestand (alte Gerätewerte `kydon.ownBounds.v1`/`kydon.coachMaxAge.v1` beim
+ersten Laden übernommen und entfernt); vergessene Einheit auch ins Tagebuch
+mit RPE «nicht erfasst» (null + Kennzeichen, keine Last). Damit erledigt:
+«Laufanalyse: Werte speichern?», «Vergessene Sitzung ohne RPE auch ins
+Tagebuch?», «Eigene Grenzen und Höchstalter ins Schema übernehmen» (beim
+Zusammenführen oben streichen).
+
+| Was | Warum |
+|---|---|
+| Datenschutzerklärung: Satz zu gespeicherten Lauf-/Hantel-Kennzahlen (Abgleich wie übrige Athletendaten, keine Videos) | Rechtstext nur nach Rückfrage; `src/features/legal/texts.ts` liegt gerade bei einem anderen Strang |
+| Ältere App-Fassungen (Schema 47) im Abgleich verwerfen die neuen Felder beim Zurückschreiben des Athletendokuments | gilt für jede Schemaänderung; erst nach Update aller Geräte unkritisch |

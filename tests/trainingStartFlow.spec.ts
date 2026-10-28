@@ -325,8 +325,16 @@ test.describe('Training starten: Bildschirme', () => {
     await expect(page.getByTestId('active-workout-bar')).toHaveCount(0)
     expect(await page.evaluate(() => localStorage.getItem('kydon.workout.active.v1'))).toBeNull()
     const w = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') as string).athletes[0].workouts.at(-1))
-    expect(w).toMatchObject({ title: 'Kraft frei', durationMin: 50, rpe: null, diarySessionId: null })
+    expect(w).toMatchObject({ title: 'Kraft frei', durationMin: 50, rpe: null })
     expect(w.exercises[0].sets[0]).toMatchObject({ reps: 5, weightKg: 60 })
+    // Ab Schema 48 auch im Tagebuch: Dauer ja, RPE ausdrücklich «nicht erfasst» (null + Kennzeichen, nie 0), keine Last.
+    expect(typeof w.diarySessionId).toBe('string')
+    const session = await page.evaluate((id) => {
+      const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      for (const e of data.athletes[0].diary) for (const s of e.sessions) if (s.id === id) return { ...s, day: e.day }
+      return null
+    }, w.diarySessionId)
+    expect(session).toMatchObject({ durationMin: 50, rpe: null, rpeNotRecorded: true, day: w.day })
     await page.getByTestId('forgotten-close').click()
     await expect(page.getByTestId('forgotten-notice')).toHaveCount(0)
   })

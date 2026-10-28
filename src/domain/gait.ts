@@ -43,6 +43,7 @@ import {
   std,
   valueAt,
 } from './gaitSignals'
+import type { StoredMotionEntry } from '@/lib/store/localStore'
 
 /** Ein Körperpunkt in Bildpixeln (x nach rechts, y nach unten), Sichtbarkeit 0..1. */
 export interface GaitPoint {
@@ -1008,4 +1009,47 @@ export function gaitReport(
   }
 
   return { frameRate: a.frameRate, duration: a.duration, cadence, contactTime, footStrike, stepLength, warnings, nearSide: a.nearSide }
+}
+
+// ---------------------------------------------------------------------------
+// Speichern der Zusammenfassung (ab Schema 48)
+// ---------------------------------------------------------------------------
+
+/**
+ * Fassung dieser Auswertung. Jeder gespeicherte Eintrag trägt sie, damit ein
+ * Wert später seiner Rechnung zugeordnet werden kann. Erhöhen, wenn sich an
+ * der Messkette oder am Fehlerband etwas ändert, das Werte verschiebt.
+ */
+export const GAIT_ANALYSIS_VERSION = '1.0.0'
+
+export type GaitEntry = Extract<StoredMotionEntry, { kind: 'gait' }>
+
+const r1 = (v: number) => Math.round(v * 10) / 10
+const r2 = (v: number) => Math.round(v * 100) / 100
+
+/**
+ * Was von einer Laufanalyse gespeichert wird: nur die gezeigten Kennzahlen
+ * mit ihrem Fehlerband — kein Video, kein Bild, keine Körperpunkte. Was nicht
+ * gezeigt wurde, bleibt leer (null), nie 0. Fest «nicht validiert».
+ */
+export function gaitEntry(report: GaitReport, ctx: { id: string; now: string; speedKmh: number | null }): GaitEntry {
+  const { cadence, contactTime, footStrike, stepLength } = report
+  return {
+    id: ctx.id,
+    kind: 'gait',
+    measuredAt: ctx.now,
+    unvalidated: true,
+    analysisVersion: GAIT_ANALYSIS_VERSION,
+    createdAt: ctx.now,
+    gait: {
+      frameRate: r1(report.frameRate),
+      durationS: r1(report.duration),
+      speedKmh: ctx.speedKmh != null && ctx.speedKmh > 0 ? r1(ctx.speedKmh) : null,
+      cadence: cadence.shown ? { value: r1(cadence.value), band: r1(cadence.band), contacts: cadence.contacts } : null,
+      contactTimeMs: contactTime.shown ? { value: Math.round(contactTime.valueMs), band: Math.round(contactTime.bandMs), n: contactTime.n } : null,
+      footStrike: footStrike.shown ? { value: r1(footStrike.angle), band: r1(footStrike.band), n: footStrike.n, cls: footStrike.cls, between: footStrike.between } : null,
+      stepLengthM: stepLength.shown ? { value: r2(stepLength.value), band: r2(stepLength.band) } : null,
+      warnings: [...report.warnings],
+    },
+  }
 }

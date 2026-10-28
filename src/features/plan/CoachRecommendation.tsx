@@ -8,7 +8,6 @@ import type { RequirementGap } from '@/domain/requirementGap'
 import type { PlanMode } from '@/domain/planMode'
 import type { Discipline } from '@/data/sportProfiles'
 import { effectiveDefault, type MaxAgeSettings } from '@/domain/testMaxAge'
-import { readMaxAgeSettings, writeMaxAgeSettings } from '@/lib/coachMaxAge'
 import { CoachMaxAgeSheet } from '@/features/plan/CoachMaxAgeSheet'
 import { getTest } from '@/data/testCatalog'
 import { pick } from '@/i18n/pick'
@@ -25,16 +24,13 @@ import { readGear } from '@/features/plan/gear'
 export function CoachRecommendation({ discipline, gate, gap, mode }: { discipline: Discipline; gate: GateResult; gap: RequirementGap; mode: PlanMode }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data } = useAppData()
+  const { data, coachMaxAge: maxAge, saveCoachMaxAge } = useAppData()
   const { exercises, index } = useLibrary()
   const gear = useMemo(() => readGear(), [])
   const planWeeks = useAllPlanWeeks(gear.length > 0)
-  const [maxAge, setMaxAge] = useState<MaxAgeSettings>(() => readMaxAgeSettings())
+  // Höchstalter je Athlet im Bestand (ab Schema 48; vorher `kydon.coachMaxAge.v1`).
   const [maxAgeOpen, setMaxAgeOpen] = useState(false)
-  const changeMaxAge = (next: MaxAgeSettings) => {
-    setMaxAge(next)
-    writeMaxAgeSettings(next)
-  }
+  const changeMaxAge = (next: MaxAgeSettings) => saveCoachMaxAge(next)
 
   const result = useMemo(() => {
     if (!index) return null

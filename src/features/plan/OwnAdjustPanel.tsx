@@ -2,11 +2,10 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { applyAdjustment, INTENT_STEPS, reviewFeedback, revertLast, SESSION_PART, type IntentPct } from '@/domain/adaptation'
-import { ownPositions, proposeOwnAdjustment, type OwnBounds, type OwnField } from '@/domain/ownAdaptation'
+import { cleanBounds, ownPositions, proposeOwnAdjustment, type OwnBounds, type OwnField } from '@/domain/ownAdaptation'
 import { TRAINING_RULES } from '@/data/trainingRules'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId, type StoredTrainingBlock } from '@/lib/store/localStore'
-import { readOwnBounds, writeOwnBounds } from '@/lib/ownBounds'
 import { blockText, sessionName } from '@/features/plan/planText'
 import { cn } from '@/lib/utils'
 
@@ -18,10 +17,13 @@ import { cn } from '@/lib/utils'
  */
 export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
   const { t } = useTranslation()
-  const { saveTrainingBlock } = useAppData()
+  const { saveTrainingBlock, saveOwnBounds } = useAppData()
   const today = new Date().toISOString().slice(0, 10)
   const review = useMemo(() => reviewFeedback(block, today), [block, today])
-  const [bounds, setBounds] = useState<OwnBounds>(() => readOwnBounds(block.id))
+  // Eigene Grenzen liegen ab Schema 48 am Block (`ownBounds`). Hier lokal
+  // gehalten, damit eine halb eingetippte Spanne nicht verschwindet; gespeichert
+  // wird bereinigt (`cleanBounds` in `saveOwnBounds`).
+  const [bounds, setBounds] = useState<OwnBounds>(() => cleanBounds(block.ownBounds ?? {}))
   const [pct, setPct] = useState<IntentPct | null>(null)
   const [source, setSource] = useState<'feedback' | 'manual'>('manual')
   const proposal = useMemo(() => (pct != null ? proposeOwnAdjustment(block, pct, { today, bounds, rules: TRAINING_RULES }) : null), [pct, block, today, bounds])
@@ -41,7 +43,7 @@ export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
     if (Number.isNaN(r[0]) && Number.isNaN(r[1])) delete next[key][field]
     else next[key][field] = r
     setBounds(next)
-    writeOwnBounds(block.id, next)
+    saveOwnBounds(block.id, next)
   }
   const accept = () => {
     if (!proposal || proposal.changes.length === 0) return

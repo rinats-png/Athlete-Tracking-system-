@@ -2281,7 +2281,7 @@
     "eyebrow": "Training",
     "title": "Loopanalyse",
     "intro": "Pasfrequentie, grondcontact en voetlanding uit een video van opzij – geanalyseerd op dit apparaat.",
-    "privacy": "De video blijft op het apparaat en wordt nergens geüpload. Er wordt niets opgeslagen, ook de waarden niet: ze staan alleen hier.",
+    "privacy": "De video blijft op het apparaat en wordt nergens geüpload. Je kunt alleen de kengetallen opslaan (knop hieronder), nooit de video of beelden.",
     "again": "Nieuwe video",
     "cancel": "Annuleren",
     "recordButton": "Video opnemen",
@@ -4670,7 +4670,7 @@
     "fromPlan": "Uit je plan: {{text}}",
     "forgotten": {
       "title": "Vergeten training opgeslagen: {{title}}",
-      "body": "Na 3 uur zonder invoer beëindigd en met {{min}} min (tot de laatste invoer) in het trainingslogboek opgeslagen. De inspanning ontbreekt – vul die daar aan, dan telt de training mee in de belasting.",
+      "body": "Na 3 uur zonder invoer beëindigd en met {{min}} min (tot de laatste invoer) in het trainingslog opgeslagen, in het dagboek met „RPE niet ingevuld”. Vul de inspanning in het trainingslog aan, dan telt de training mee in de belasting.",
       "open": "Naar het trainingslogboek",
       "close": "Melding sluiten",
       "note": "Automatisch opgeslagen: na 3 uur zonder invoer beëindigd, tijd tot de laatste invoer."
@@ -4819,7 +4819,7 @@
     "mark": "Eigen grenzen, geen gecontroleerde regel. De stappen ±10/20/30 zijn een wijzigingswens uit het productconcept, geen studieregel. Sessies uit een regel blijven binnen het bereik ervan; eigen sessies binnen de grenzen die jij vastlegt – anders hooguit ±30% rond de oorspronkelijk geplande waarde (begrenzing zonder regel).",
     "manualNote": "Het percentage is een wens, geen vermenigvuldiger: ±10 verandert de herhalingen met één, ±20 één set, ±30 twee sets; intervallen veranderen de herhalingen, sessies met alleen duur de minuten. Alleen voor komende data.",
     "boundsTitle": "Eigen grenzen per positie",
-    "boundsNote": "Leeg gelaten geldt de begrenzing zonder regel (±{{pct}}% rond de oorspronkelijke waarde). De grenzen blijven op dit apparaat.",
+    "boundsNote": "Leeg gelaten geldt de begrenzing zonder regel (±{{pct}}% rond de oorspronkelijke waarde). De grenzen worden met het plan opgeslagen.",
     "min": "min.",
     "max": "max.",
     "none": "Geen wijziging mogelijk: {{n}} posities staan op hun grens, {{open}} hebben geen bereik in hun regel.",
@@ -4874,7 +4874,7 @@
   },
   "coachMaxAge": {
     "title": "Maximale leeftijd van metingen",
-    "intro": "Hoe oud een meting maximaal mag zijn om door de coach gebruikt te worden. Dit is een productinstelling, geen norm. Toegestaan: {{min}} tot {{max}} dagen. De instelling geldt alleen op dit apparaat.",
+    "intro": "Hoe oud een meting maximaal mag zijn om door de coach gebruikt te worden. Dit is een productinstelling, geen norm. Toegestaan: {{min}} tot {{max}} dagen. De instelling geldt voor deze persoon en wordt met diens gegevens opgeslagen.",
     "defaultTitle": "Standaard",
     "allTests": "Alle tests",
     "perTestTitle": "Per verplichte test",
@@ -4924,7 +4924,7 @@
       "plate": "De hele schijf blijft de hele set in beeld.",
       "fps": "Film indien mogelijk met 60 beelden per seconde."
     },
-    "privacy": "De video blijft op je toestel. Hij wordt niet geüpload en niet opgeslagen; ook de resultaten worden niet opgeslagen.",
+    "privacy": "De video blijft op je apparaat en wordt niet geüpload of opgeslagen. Je kunt alleen de kengetallen opslaan (knop hierboven), nooit de video of de baan.",
     "record": "Opnemen",
     "choose": "Video kiezen",
     "loading": "Video wordt geladen …",
@@ -5012,5 +5012,27 @@
       "split_100": "Doel {{value}} /100 m"
     },
     "go": "Start"
+  },
+  "motionLog": {
+    "title": "Opgeslagen analyses",
+    "save": "Samenvatting opslaan",
+    "saved": "Opgeslagen",
+    "saveNote": "Alleen de kengetallen worden opgeslagen, met datum – geen video, geen beeld, geen lichaams- of baanpunten. Elke invoer is gemarkeerd als „niet gevalideerd”; invoeren worden niet met elkaar vergeleken.",
+    "unvalidated": "niet gevalideerd",
+    "version": "Analyse {{version}}",
+    "delete": "Invoer verwijderen",
+    "fps": "{{fps}} beelden/s",
+    "gait": {
+      "cadence": "{{value}} ± {{band}} passen/min",
+      "contact": "Contact {{value}} ± {{band}} ms",
+      "strike": "Voetlanding {{value}} ± {{band}}°",
+      "step": "Pas {{value}} ± {{band}} m"
+    },
+    "bar": {
+      "reps": "Herhalingen: {{n}}",
+      "loss": "Snelheidsverlies −{{percent}} % (±{{band}})",
+      "lossNoise": "Snelheidsverlies binnen de meetfout (±{{band}})",
+      "velocity": "m/s, niet gecontroleerd: {{values}}"
+    }
   }
 }
