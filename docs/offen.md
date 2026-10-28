@@ -31,6 +31,7 @@ Stand: 28. Oktober 2026
 
 | Was | Warum |
 |---|---|
+| Bewegungsanalyse: Weg freigeben (E1 Übungsregeln als Daten, E2 Lauf in der App, E3 Hantel mit Maßstab; Python-Werkzeug wird Prüfstand) | Vorschlag vom 28.10. nach Abgleich zweier Repo-Sammlungen; Lizenzen geprüft (AGPL/GPL/nicht-kommerziell und Repos ohne Lizenz ausgeschlossen) |
 | Laufvideo (Seitenansicht, Hüfthöhe, ab 5 s, wenn möglich 120/240 fps) | Schritt 2 der Laufanalyse; ohne Clip keine echte Messung |
 | Hantelvideo (Seitenansicht, Achse zur Kamera) und gelabelte Bilder für den Detektor | klassischer Detektor nur an gerenderten Scheiben geprüft; Feintuning-Rezept wartet auf Daten |
 | Roboflow-Datensätze (CC BY 4.0 laut Suchergebnis) freigeben/prüfen | aus dieser Umgebung nicht erreichbar, Lizenz nicht am Original gelesen |
