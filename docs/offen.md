@@ -31,6 +31,7 @@ Stand: 28. Oktober 2026
 - Kamera E1 «Übungsregeln als Daten» (Auftraggeber, 28.10.; gebaut ohne Schemaänderung, `docs/kamera-zaehler.md`): 20 Regeln im Katalog, Merkmale je Wiederholung als Messwert, einziges Urteil Wettkampftiefe Kniebeuge (IPF, ungeprüft → nur Vorschau), Aufstellhilfe (Körper im Bild, Ansicht), Ansage der Wiederholungszahl.
 - Laufanalyse in der App (E2, Auftraggeber 28.10.; gebaut, `docs/laufanalyse-app.md`): Messkette Lauf auf MediaPipe «full», nur auf dem Gerät, nichts gespeichert (Schema bleibt 47); Kontaktzeit und Fußaufsatz erst ab 100 Bildern/s, Schrittlänge nur mit Geschwindigkeit; `bewegungsanalyse/` ist Prüfstand.
 - «Training starten» F1–F7 (Auftraggeber, 28.10.; gebaut ohne Schemaänderung, `docs/training-starten.md` → «Umsetzung»): ein Hauptknopf, Blatt je Art, Vollbild für alle Arten, Gesamtzeit oben mittig, Fehler Thruster-Bild/0 kg behoben, vergessene Sitzung nach 3 h ins Trainingslog gesichert (ohne RPE), «mit Karte starten» unter Profil → Training; Zielpace aus Test nur nach Riegel und nur in der Vorschau.
+- Hantelweg in der App (E3, Auftraggeber 28.10.; gebaut, `docs/hantelweg-app.md`): Kreis-Hough + Ellipse + Kalman/RTS in TypeScript auf dem Gerät; Bahn, Wiederholungen, relatives Tempo immer, m/s nur Vorschau und «ungeprüft»; nichts gespeichert, keine Schemaänderung.
 
 ## Wartet auf dich
 
@@ -38,6 +39,7 @@ Stand: 28. Oktober 2026
 |---|---|
 | Laufvideo (Seitenansicht, Hüfthöhe, ab 5 s, wenn möglich 120/240 fps) | Schritt 2 der Laufanalyse; ohne Clip keine echte Messung – auch die App-Laufanalyse (E2) ist nur künstlich geprüft |
 | Laufanalyse: Werte speichern? | heute nur Anzeige; Speichern bräuchte Migration 48 und einen Messfehler aus echten Videos (`docs/laufanalyse-app.md`) |
+| Hantel-m/s gegen ein Messgerät prüfen (Linearwegaufnehmer, echte Sätze), dann `review` in `src/data/barPathValidation.ts` setzen; erst danach Kennzahlen am Satz speichern (Migration) | bis dahin m/s nur in der Vorschau, Fehlerband nur aus künstlicher Prüfung |
 | Hantelvideo (Seitenansicht, Achse zur Kamera) und gelabelte Bilder für den Detektor | klassischer Detektor nur an gerenderten Scheiben geprüft; Feintuning-Rezept wartet auf Daten |
 | Roboflow-Datensätze (CC BY 4.0 laut Suchergebnis) freigeben/prüfen | aus dieser Umgebung nicht erreichbar, Lizenz nicht am Original gelesen |
 | Pflichttests, Rest: 800 m/1500 m mit den «Kern»-Tests der Mastertabelle v2 ergänzen (Kernsatz heute aus Gesamtmaster v3)? «Zusatz»-Nennungen je Profil hochstufen? | 32 Profile bleiben belegt unter 6 (Liste in `docs/trainingsbibliothek.md`); ohne Entscheidung bleibt es dabei |
