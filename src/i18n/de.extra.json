@@ -2272,6 +2272,114 @@
     "mealsLink": "Mahlzeiten, Tagesbedarf und Verpflegung in Einheiten",
     "nutritionLink": "Regel deiner Disziplin, Plan für Einheit und Wettkampf, Supplemente"
   },
+  "gait": {
+    "eyebrow": "Training",
+    "title": "Laufanalyse",
+    "intro": "Schrittfrequenz, Bodenkontakt und Fußaufsatz aus einem Video von der Seite – ausgewertet auf diesem Gerät.",
+    "privacy": "Das Video bleibt auf dem Gerät und wird nirgends hochgeladen. Gespeichert wird nichts, auch die Kennzahlen nicht: Sie stehen nur hier.",
+    "again": "Neues Video",
+    "cancel": "Abbrechen",
+    "recordButton": "Video aufnehmen",
+    "chooseButton": "Video wählen",
+    "fpsLabel": "Bilder je Sekunde",
+    "entry": {
+      "title": "Laufanalyse per Video",
+      "sub": "Schrittfrequenz, Bodenkontakt, Fußaufsatz – auf dem Gerät"
+    },
+    "record": {
+      "title": "So gelingt die Aufnahme",
+      "side": "Von der Seite filmen, Laufrichtung quer durchs Bild",
+      "hip": "Kamera auf Hüfthöhe, ganzer Körper mit Füßen im Bild",
+      "tripod": "Telefon fest (Stativ oder abgelegt), nur eine Person im Bild",
+      "length": "Mindestens {{seconds}} s gleichmäßig laufen; ausgewertet werden höchstens {{max}} s",
+      "fps": "Wenn möglich Zeitlupe mit 120 oder 240 Bildern/s",
+      "fpsWhy": "Kontaktzeit und Fußaufsatz gibt es erst ab {{fps}} Bildern/s; darunter nur die Schrittfrequenz."
+    },
+    "speed": {
+      "label": "Geschwindigkeit (optional)",
+      "why": "Vom Laufband oder der Uhr (GPS). Nur damit lässt sich die Schrittlänge rechnen; ohne Angabe bleibt sie weg."
+    },
+    "progress": {
+      "model": "Erkennung wird geladen …",
+      "reading": "Video wird Bild für Bild gelesen …",
+      "band": "Fehlerband wird berechnet …",
+      "onDevice": "Alles läuft auf diesem Gerät, auch ohne Netz, sobald die Erkennung einmal geladen ist."
+    },
+    "error": {
+      "unreadable": "Das Video ließ sich nicht lesen.",
+      "model": "Die Erkennung ließ sich nicht laden.",
+      "no_person": "Im Video wurde keine Person erkannt.",
+      "too_few_frames": "Zu wenige Bilder mit erkannter Person.",
+      "no_motion": "Keine Laufbewegung erkannt.",
+      "too_few_contacts": "Zu wenige Bodenkontakte erkannt.",
+      "hint": "Seitlich, auf Hüfthöhe, ganzer Körper im Bild und mindestens 5 s Lauf helfen am meisten."
+    },
+    "result": {
+      "title": "Ergebnis"
+    },
+    "cadence": {
+      "unit": "Schritte/min",
+      "title": "Schrittfrequenz",
+      "sub": "Fehler ±{{band}}/min (95 %), aus {{n}} Aufsätzen beider Beine"
+    },
+    "contact": {
+      "title": "Kontaktzeit",
+      "sub": "Mittel aus {{n}} Kontakten des kameranahen Beins, Rohwert"
+    },
+    "strike": {
+      "title": "Fußaufsatzwinkel",
+      "sub": "je Schritt ±{{step}}°, {{n}} Schritte",
+      "between": "Grenzbereich {{a}}/{{b}}",
+      "class": {
+        "forefoot": "Vorfuß",
+        "midfoot": "Mittelfuß",
+        "rearfoot": "Ferse"
+      }
+    },
+    "step": {
+      "title": "Schrittlänge",
+      "sub": "aus Geschwindigkeit und Schrittfrequenz; der Fehler der Geschwindigkeit kommt hinzu"
+    },
+    "omit": {
+      "frame_rate": "Nicht gezeigt: braucht mindestens {{min}} Bilder/s, dieses Video hat {{fps}}.",
+      "seek_timing": "Nicht gezeigt: Dieser Browser liefert keine Bildzeitpunkte.",
+      "too_few_contacts": "Nicht gezeigt: zu wenige sicher erkannte Kontakte.",
+      "no_speed": "Nur mit Geschwindigkeit (Laufband oder GPS) – oben eintragen."
+    },
+    "how": {
+      "open": "Wie gemessen",
+      "title": "Wie gemessen wird",
+      "chain": "Die Erkennung findet je Bild 33 Körperpunkte. Aus der Ferse relativ zum Becken kommen die Aufsätze (Zeni 2008), aus beiden Beinen die Schrittfrequenz. Bodenkontakt und Abdruck kommen aus der Höhe von Ferse und Fußspitze über dem Boden, zwischen zwei Bildern genau; der Fußaufsatzwinkel ist die Fußlinie beim Aufsatz gegen dieselbe Linie im flachen Stand (Altman & Davis 2012).",
+      "band": "Das Fehlerband kommt aus einer künstlichen Prüfung: Dieselbe Rechnung läuft an einem künstlichen Läufer mit der Bildrate und dem Rauschen dieses Videos, dessen wahre Werte bekannt sind. Gezeigt wird die Abweichung, unter der 95 % liegen.",
+      "limits": "Das ist eine Untergrenze: Der Fehler der Erkennung gegenüber einem Markersystem kommt hinzu, und die Kette ist noch nicht an echten Videos mit Referenzmessung geprüft. Nur die Seitenebene ist messbar, nur das kameranahe Bein wird gewertet. Kein Wert hier ist eine Bewertung; die Klasse beschreibt den Aufsatz, sie sagt nicht, was besser wäre.",
+      "sources": "Quellen: Zeni JA et al. (2008) Gait Posture 27:710–714. Altman AR, Davis IS (2012) Gait Posture 35:298–300 (Klassengrenzen −1,6° und 8,0°)."
+    },
+    "warn": {
+      "title": "Zur Aufnahme",
+      "short": "Kürzer als 5 s: die Werte stehen auf wenigen Schritten.",
+      "oblique": "Die Kamera steht schräg zur Laufrichtung; Winkel werden zu klein.",
+      "uncertain_legs": "Das Bein ist in vielen Bildern unsicher erkannt (Licht, Verdeckung, Abstand).",
+      "feet_swapped": "Links und rechts wurden oft vertauscht erkannt und korrigiert.",
+      "seek_timing": "Bildzeitpunkte nur geschätzt (Suchschritte, 30 je Sekunde).",
+      "dropped_frames": "Beim Lesen wurden Bilder übersprungen."
+    },
+    "video": {
+      "title": "Video",
+      "fps": "Bildrate",
+      "timingFrame": "aus den Zeitstempeln der Bilder",
+      "timingSeek": "aus Suchschritten geschätzt",
+      "duration": "Ausgewertet",
+      "contacts": "Kontakte gefunden / gewertet",
+      "contactsSub": "gewertet: kameranahes Bein, sicher erkannt",
+      "near": "Kameranahes Bein",
+      "side": {
+        "L": "links",
+        "R": "rechts"
+      },
+      "band": "Künstliche Prüfung",
+      "bandText": "{{runs}} künstliche Läufe mit {{fps}} Bildern/s und {{noise}} px Rauschen; {{found}} von {{expected}} Aufsätzen gefunden."
+    }
+  },
   "runs": {
     "eyebrow": "Analyse",
     "title": "Läufe",

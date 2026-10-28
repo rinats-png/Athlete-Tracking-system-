@@ -2272,6 +2272,114 @@
     "mealsLink": "Måltider, dagsbehov och intag under pass",
     "nutritionLink": "Regeln för din gren, plan för pass och tävling, kosttillskott"
   },
+  "gait": {
+    "eyebrow": "Träning",
+    "title": "Löpanalys",
+    "intro": "Stegfrekvens, markkontakt och fotisättning från en video från sidan – analyserad på den här enheten.",
+    "privacy": "Videon stannar på enheten och laddas aldrig upp. Inget sparas, inte ens värdena: de visas bara här.",
+    "again": "Ny video",
+    "cancel": "Avbryt",
+    "recordButton": "Spela in video",
+    "chooseButton": "Välj video",
+    "fpsLabel": "bilder per sekund",
+    "entry": {
+      "title": "Löpanalys med video",
+      "sub": "Stegfrekvens, markkontakt, fotisättning – på enheten"
+    },
+    "record": {
+      "title": "Så lyckas inspelningen",
+      "side": "Filma från sidan, löpriktningen tvärs genom bilden",
+      "hip": "Kameran i höfthöjd, hela kroppen med fötter i bild",
+      "tripod": "Telefonen står still (stativ eller nedlagd), bara en person i bild",
+      "length": "Spring jämnt i minst {{seconds}} s; högst {{max}} s analyseras",
+      "fps": "Helst slow motion med 120 eller 240 bilder/s",
+      "fpsWhy": "Kontakttid och fotisättning först från {{fps}} bilder/s; därunder bara stegfrekvensen."
+    },
+    "speed": {
+      "label": "Hastighet (valfri)",
+      "why": "Från löpbandet eller klockan (GPS). Bara med den kan steglängden räknas ut; utan den utelämnas den."
+    },
+    "progress": {
+      "model": "Igenkänningen laddas …",
+      "reading": "Videon läses bild för bild …",
+      "band": "Felmarginalen beräknas …",
+      "onDevice": "Allt sker på den här enheten, även offline när igenkänningen väl har laddats."
+    },
+    "error": {
+      "unreadable": "Videon kunde inte läsas.",
+      "model": "Igenkänningen kunde inte laddas.",
+      "no_person": "Ingen person upptäcktes i videon.",
+      "too_few_frames": "För få bilder med en upptäckt person.",
+      "no_motion": "Ingen löprörelse upptäcktes.",
+      "too_few_contacts": "För få markkontakter upptäcktes.",
+      "hint": "Från sidan, i höfthöjd, hela kroppen i bild och minst 5 s löpning hjälper mest."
+    },
+    "result": {
+      "title": "Resultat"
+    },
+    "cadence": {
+      "unit": "steg/min",
+      "title": "Stegfrekvens",
+      "sub": "Fel ±{{band}}/min (95 %), från {{n}} isättningar med båda benen"
+    },
+    "contact": {
+      "title": "Kontakttid",
+      "sub": "Medel av {{n}} kontakter med benet närmast kameran, råvärde"
+    },
+    "strike": {
+      "title": "Fotisättningsvinkel",
+      "sub": "per steg ±{{step}}°, {{n}} steg",
+      "between": "Gränsområde {{a}}/{{b}}",
+      "class": {
+        "forefoot": "Framfot",
+        "midfoot": "Mellanfot",
+        "rearfoot": "Häl"
+      }
+    },
+    "step": {
+      "title": "Steglängd",
+      "sub": "från hastighet och stegfrekvens; hastighetens fel tillkommer"
+    },
+    "omit": {
+      "frame_rate": "Visas inte: kräver minst {{min}} bilder/s, den här videon har {{fps}}.",
+      "seek_timing": "Visas inte: den här webbläsaren ger inga tidsstämplar för bilderna.",
+      "too_few_contacts": "Visas inte: för få säkert upptäckta kontakter.",
+      "no_speed": "Bara med hastighet (löpband eller GPS) – fyll i ovan."
+    },
+    "how": {
+      "open": "Så mäts det",
+      "title": "Så mäts det",
+      "chain": "Igenkänningen hittar 33 kroppspunkter per bild. Isättningarna kommer från hälen i förhållande till bäckenet (Zeni 2008), stegfrekvensen från båda benen. Markkontakt och frånskjut kommer från hälens och fotspetsens höjd över marken, exakt mellan två bilder; fotisättningsvinkeln är fotlinjen vid isättning mot samma linje i platt stående (Altman & Davis 2012).",
+      "band": "Felmarginalen kommer från ett konstgjort test: samma beräkning körs på en konstgjord löpare med den här videons bildfrekvens och brus, vars sanna värden är kända. Visas gör den avvikelse som 95 % ligger under.",
+      "limits": "Det är en nedre gräns: igenkänningens fel mot ett markörsystem tillkommer, och kedjan är ännu inte prövad på riktiga videor med referensmätning. Bara sidoplanet är mätbart, bara benet närmast kameran räknas. Inget värde här är ett omdöme; klassen beskriver isättningen, den säger inte vad som vore bättre.",
+      "sources": "Källor: Zeni JA et al. (2008) Gait Posture 27:710–714. Altman AR, Davis IS (2012) Gait Posture 35:298–300 (klassgränser −1,6° och 8,0°)."
+    },
+    "warn": {
+      "title": "Om inspelningen",
+      "short": "Kortare än 5 s: värdena vilar på få steg.",
+      "oblique": "Kameran står snett mot löpriktningen; vinklar blir för små.",
+      "uncertain_legs": "Benet upptäcks osäkert i många bilder (ljus, skymning, avstånd).",
+      "feet_swapped": "Vänster och höger upptäcktes ofta förväxlade och rättades.",
+      "seek_timing": "Tidsstämplar bara uppskattade (söksteg, 30 per sekund).",
+      "dropped_frames": "Bilder hoppades över vid läsningen."
+    },
+    "video": {
+      "title": "Video",
+      "fps": "Bildfrekvens",
+      "timingFrame": "från bildernas tidsstämplar",
+      "timingSeek": "uppskattad från söksteg",
+      "duration": "Analyserat",
+      "contacts": "Kontakter hittade / räknade",
+      "contactsSub": "räknade: benet närmast kameran, säkert upptäckt",
+      "near": "Ben närmast kameran",
+      "side": {
+        "L": "vänster",
+        "R": "höger"
+      },
+      "band": "Konstgjort test",
+      "bandText": "{{runs}} konstgjorda lopp med {{fps}} bilder/s och {{noise}} px brus; {{found}} av {{expected}} isättningar hittade."
+    }
+  },
   "runs": {
     "eyebrow": "Analys",
     "title": "Löpning",

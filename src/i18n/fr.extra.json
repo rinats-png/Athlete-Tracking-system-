@@ -2272,6 +2272,114 @@
     "mealsLink": "Repas, besoin quotidien et apport pendant les séances",
     "nutritionLink": "Règle de ta discipline, plan pour une séance et la compétition, compléments"
   },
+  "gait": {
+    "eyebrow": "Entraînement",
+    "title": "Analyse de course",
+    "intro": "Cadence, contact au sol et attaque du pied à partir d'une vidéo de profil – analysées sur cet appareil.",
+    "privacy": "La vidéo reste sur l'appareil et n'est jamais envoyée. Rien n'est enregistré, pas même les valeurs : elles ne s'affichent qu'ici.",
+    "again": "Nouvelle vidéo",
+    "cancel": "Annuler",
+    "recordButton": "Filmer",
+    "chooseButton": "Choisir une vidéo",
+    "fpsLabel": "images par seconde",
+    "entry": {
+      "title": "Analyse de course en vidéo",
+      "sub": "Cadence, contact au sol, attaque du pied – sur l'appareil"
+    },
+    "record": {
+      "title": "Pour une bonne prise de vue",
+      "side": "Filmer de profil, la course traverse l'image",
+      "hip": "Caméra à hauteur de hanche, corps entier avec les pieds dans l'image",
+      "tripod": "Téléphone fixe (trépied ou posé), une seule personne dans l'image",
+      "length": "Courir régulièrement au moins {{seconds}} s ; au plus {{max}} s sont analysées",
+      "fps": "Si possible, ralenti à 120 ou 240 images/s",
+      "fpsWhy": "Temps de contact et attaque du pied à partir de {{fps}} images/s ; en dessous, seulement la cadence."
+    },
+    "speed": {
+      "label": "Vitesse (facultatif)",
+      "why": "Du tapis de course ou de la montre (GPS). Seule elle permet de calculer la longueur de pas ; sans elle, celle-ci n'est pas affichée."
+    },
+    "progress": {
+      "model": "Chargement de la détection …",
+      "reading": "Lecture de la vidéo image par image …",
+      "band": "Calcul de la marge d'erreur …",
+      "onDevice": "Tout se fait sur cet appareil, même hors ligne une fois la détection chargée."
+    },
+    "error": {
+      "unreadable": "La vidéo n'a pas pu être lue.",
+      "model": "La détection n'a pas pu être chargée.",
+      "no_person": "Aucune personne détectée dans la vidéo.",
+      "too_few_frames": "Trop peu d'images avec une personne détectée.",
+      "no_motion": "Aucun mouvement de course détecté.",
+      "too_few_contacts": "Trop peu de contacts au sol détectés.",
+      "hint": "De profil, à hauteur de hanche, corps entier dans l'image et au moins 5 s de course : c'est ce qui aide le plus."
+    },
+    "result": {
+      "title": "Résultat"
+    },
+    "cadence": {
+      "unit": "pas/min",
+      "title": "Cadence",
+      "sub": "Erreur ±{{band}}/min (95 %), sur {{n}} contacts des deux jambes"
+    },
+    "contact": {
+      "title": "Temps de contact",
+      "sub": "Moyenne de {{n}} contacts de la jambe côté caméra, valeur brute"
+    },
+    "strike": {
+      "title": "Angle d'attaque du pied",
+      "sub": "par pas ±{{step}}°, {{n}} pas",
+      "between": "Zone limite {{a}}/{{b}}",
+      "class": {
+        "forefoot": "Avant-pied",
+        "midfoot": "Médio-pied",
+        "rearfoot": "Talon"
+      }
+    },
+    "step": {
+      "title": "Longueur de pas",
+      "sub": "à partir de la vitesse et de la cadence ; l'erreur de la vitesse s'y ajoute"
+    },
+    "omit": {
+      "frame_rate": "Non affiché : il faut au moins {{min}} images/s, cette vidéo en a {{fps}}.",
+      "seek_timing": "Non affiché : ce navigateur ne fournit pas l'horodatage des images.",
+      "too_few_contacts": "Non affiché : trop peu de contacts détectés de façon fiable.",
+      "no_speed": "Seulement avec la vitesse (tapis ou GPS) – à saisir ci-dessus."
+    },
+    "how": {
+      "open": "Méthode",
+      "title": "Comment c'est mesuré",
+      "chain": "La détection trouve 33 points du corps par image. Les contacts viennent du talon par rapport au bassin (Zeni 2008), la cadence des deux jambes. Contact au sol et décollement viennent de la hauteur du talon et de la pointe du pied au-dessus du sol, précis entre deux images ; l'angle d'attaque est la ligne du pied au contact comparée à la même ligne pied à plat (Altman & Davis 2012).",
+      "band": "La marge d'erreur vient d'un contrôle synthétique : le même calcul tourne sur un coureur synthétique avec la fréquence d'images et le bruit de cette vidéo, dont les vraies valeurs sont connues. On affiche l'écart sous lequel restent 95 %.",
+      "limits": "C'est une borne inférieure : l'erreur de la détection face à un système à marqueurs s'y ajoute, et la chaîne n'a pas encore été vérifiée sur de vraies vidéos avec référence. Seul le plan sagittal est mesurable, seule la jambe côté caméra est comptée. Aucune valeur ici n'est un jugement ; la classe décrit l'attaque, elle ne dit pas ce qui serait mieux.",
+      "sources": "Sources : Zeni JA et al. (2008) Gait Posture 27:710–714. Altman AR, Davis IS (2012) Gait Posture 35:298–300 (limites des classes −1,6° et 8,0°)."
+    },
+    "warn": {
+      "title": "À propos de l'enregistrement",
+      "short": "Moins de 5 s : les valeurs reposent sur peu de pas.",
+      "oblique": "La caméra est de biais par rapport à la course ; les angles sont trop petits.",
+      "uncertain_legs": "La jambe est mal détectée sur de nombreuses images (lumière, masquage, distance).",
+      "feet_swapped": "Gauche et droite ont souvent été inversées puis corrigées.",
+      "seek_timing": "Horodatage des images seulement estimé (pas de recherche, 30 par seconde).",
+      "dropped_frames": "Des images ont été sautées pendant la lecture."
+    },
+    "video": {
+      "title": "Vidéo",
+      "fps": "Fréquence d'images",
+      "timingFrame": "d'après l'horodatage des images",
+      "timingSeek": "estimée par pas de recherche",
+      "duration": "Analysé",
+      "contacts": "Contacts trouvés / comptés",
+      "contactsSub": "comptés : jambe côté caméra, détectée de façon fiable",
+      "near": "Jambe côté caméra",
+      "side": {
+        "L": "gauche",
+        "R": "droite"
+      },
+      "band": "Contrôle synthétique",
+      "bandText": "{{runs}} courses synthétiques à {{fps}} images/s et {{noise}} px de bruit ; {{found}} contacts trouvés sur {{expected}}."
+    }
+  },
   "runs": {
     "eyebrow": "Analyse",
     "title": "Courses",

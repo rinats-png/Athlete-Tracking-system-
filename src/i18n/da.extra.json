@@ -2272,6 +2272,114 @@
     "mealsLink": "Måltider, dagsbehov og indtag i træninger",
     "nutritionLink": "Reglen for din disciplin, plan for træning og konkurrence, kosttilskud"
   },
+  "gait": {
+    "eyebrow": "Træning",
+    "title": "Løbeanalyse",
+    "intro": "Skridtfrekvens, jordkontakt og fodisæt fra en video fra siden – analyseret på denne enhed.",
+    "privacy": "Videoen bliver på enheden og uploades ingen steder. Intet gemmes, heller ikke tallene: de vises kun her.",
+    "again": "Ny video",
+    "cancel": "Annuller",
+    "recordButton": "Optag video",
+    "chooseButton": "Vælg video",
+    "fpsLabel": "billeder pr. sekund",
+    "entry": {
+      "title": "Løbeanalyse via video",
+      "sub": "Skridtfrekvens, jordkontakt, fodisæt – på enheden"
+    },
+    "record": {
+      "title": "Sådan lykkes optagelsen",
+      "side": "Film fra siden, løberetning på tværs af billedet",
+      "hip": "Kamera i hoftehøjde, hele kroppen med fødder i billedet",
+      "tripod": "Telefonen står fast (stativ eller lagt ned), kun én person i billedet",
+      "length": "Løb jævnt i mindst {{seconds}} s; højst {{max}} s analyseres",
+      "fps": "Helst slowmotion med 120 eller 240 billeder/s",
+      "fpsWhy": "Kontakttid og fodisæt først fra {{fps}} billeder/s; derunder kun skridtfrekvensen."
+    },
+    "speed": {
+      "label": "Hastighed (valgfri)",
+      "why": "Fra løbebåndet eller uret (GPS). Kun med den kan skridtlængden beregnes; uden den udelades den."
+    },
+    "progress": {
+      "model": "Genkendelsen indlæses …",
+      "reading": "Videoen læses billede for billede …",
+      "band": "Fejlmargin beregnes …",
+      "onDevice": "Alt kører på denne enhed, også offline, når genkendelsen først er indlæst."
+    },
+    "error": {
+      "unreadable": "Videoen kunne ikke læses.",
+      "model": "Genkendelsen kunne ikke indlæses.",
+      "no_person": "Der blev ikke genkendt nogen person i videoen.",
+      "too_few_frames": "For få billeder med en genkendt person.",
+      "no_motion": "Ingen løbebevægelse genkendt.",
+      "too_few_contacts": "For få jordkontakter genkendt.",
+      "hint": "Fra siden, i hoftehøjde, hele kroppen i billedet og mindst 5 s løb hjælper mest."
+    },
+    "result": {
+      "title": "Resultat"
+    },
+    "cadence": {
+      "unit": "skridt/min",
+      "title": "Skridtfrekvens",
+      "sub": "Fejl ±{{band}}/min (95 %), fra {{n}} isæt med begge ben"
+    },
+    "contact": {
+      "title": "Kontakttid",
+      "sub": "Gennemsnit af {{n}} kontakter med benet nærmest kameraet, råværdi"
+    },
+    "strike": {
+      "title": "Fodisætsvinkel",
+      "sub": "pr. skridt ±{{step}}°, {{n}} skridt",
+      "between": "Grænseområde {{a}}/{{b}}",
+      "class": {
+        "forefoot": "Forfod",
+        "midfoot": "Mellemfod",
+        "rearfoot": "Hæl"
+      }
+    },
+    "step": {
+      "title": "Skridtlængde",
+      "sub": "fra hastighed og skridtfrekvens; hastighedens fejl kommer oveni"
+    },
+    "omit": {
+      "frame_rate": "Ikke vist: kræver mindst {{min}} billeder/s, denne video har {{fps}}.",
+      "seek_timing": "Ikke vist: denne browser giver ingen tidsstempler for billederne.",
+      "too_few_contacts": "Ikke vist: for få sikkert genkendte kontakter.",
+      "no_speed": "Kun med hastighed (løbebånd eller GPS) – indtast ovenfor."
+    },
+    "how": {
+      "open": "Sådan måles",
+      "title": "Sådan måles der",
+      "chain": "Genkendelsen finder 33 kropspunkter pr. billede. Isættene kommer fra hælen i forhold til bækkenet (Zeni 2008), skridtfrekvensen fra begge ben. Jordkontakt og afsæt kommer fra højden af hæl og fodspids over jorden, præcist mellem to billeder; fodisætsvinklen er fodlinjen ved isæt mod samme linje i flad stand (Altman & Davis 2012).",
+      "band": "Fejlmarginen kommer fra en kunstig prøve: samme beregning kører på en kunstig løber med denne videos billedfrekvens og støj, hvis sande værdier kendes. Vist er den afvigelse, som 95 % ligger under.",
+      "limits": "Det er en nedre grænse: genkendelsens fejl i forhold til et markørsystem kommer oveni, og kæden er endnu ikke afprøvet på rigtige videoer med referencemåling. Kun sideplanet kan måles, kun benet nærmest kameraet tæller. Ingen værdi her er en vurdering; klassen beskriver isættet, den siger ikke, hvad der ville være bedre.",
+      "sources": "Kilder: Zeni JA et al. (2008) Gait Posture 27:710–714. Altman AR, Davis IS (2012) Gait Posture 35:298–300 (klassegrænser −1,6° og 8,0°)."
+    },
+    "warn": {
+      "title": "Om optagelsen",
+      "short": "Kortere end 5 s: værdierne bygger på få skridt.",
+      "oblique": "Kameraet står skråt på løberetningen; vinkler bliver for små.",
+      "uncertain_legs": "Benet er usikkert genkendt i mange billeder (lys, tildækning, afstand).",
+      "feet_swapped": "Venstre og højre blev ofte genkendt byttet om og rettet.",
+      "seek_timing": "Tidsstempler kun anslået (søgetrin, 30 pr. sekund).",
+      "dropped_frames": "Der blev sprunget billeder over under læsningen."
+    },
+    "video": {
+      "title": "Video",
+      "fps": "Billedfrekvens",
+      "timingFrame": "fra billedernes tidsstempler",
+      "timingSeek": "anslået ud fra søgetrin",
+      "duration": "Analyseret",
+      "contacts": "Kontakter fundet / talt",
+      "contactsSub": "talt: benet nærmest kameraet, sikkert genkendt",
+      "near": "Ben nærmest kameraet",
+      "side": {
+        "L": "venstre",
+        "R": "højre"
+      },
+      "band": "Kunstig prøve",
+      "bandText": "{{runs}} kunstige løb med {{fps}} billeder/s og {{noise}} px støj; {{found}} af {{expected}} isæt fundet."
+    }
+  },
   "runs": {
     "eyebrow": "Analyse",
     "title": "Løb",
