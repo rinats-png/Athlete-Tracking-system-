@@ -3483,6 +3483,41 @@
       }
     }
   },
+  "calFeed": {
+    "title": "Abonner på kalender",
+    "intro": "Dine træningspas som abonnement i Apple-, Google- eller Outlook-kalenderen. Kun én vej: ændringer i KYDON kommer af sig selv, ændringer i kalenderen kommer ikke tilbage. Kalenderen henter selv igen med få timers mellemrum; Google kan bruge op til 24 timer.",
+    "secret": "Alle, der kender adressen, kan se dine træningspas. Del den ikke; «Forny adresse» gør den gamle ugyldig.",
+    "needAccount": "Abonnementet kræver en konto og forbindelse: dine træningspas ligger så på vores server, så din kalender kan hente dem. Plan og måling på enheden virker stadig offline.",
+    "offline": "Uden forbindelse kan abonnementet ikke slås til eller ændres.",
+    "titles": "Titel i kalenderen",
+    "titleNeutral": "Neutral: «Træning»",
+    "titleNamed": "Med passets navn",
+    "titlesNote": "Abonnementet indeholder kun dag, klokkeslæt, varighed og titel — ingen noter, ingen værdier, ingen helbredsdata.",
+    "neutralTitle": "Træning",
+    "enable": "Slå abonnement til",
+    "active": "Abonnement slået til",
+    "address": "Abonnementets adresse",
+    "open": "Åbn i kalender",
+    "copy": "Kopiér adresse",
+    "copied": "Adresse kopieret.",
+    "copyFailed": "Kopiering lykkedes ikke — markér adressen ovenfor og kopiér den.",
+    "googleHint": "Google Kalender: «Andre kalendere» → «Fra webadresse» og indsæt adressen.",
+    "lost": "Abonnementet er slået til, men denne enhed kender ikke adressen (anden enhed eller lager ryddet). «Forny adresse» laver en ny; den gamle bliver ugyldig.",
+    "updated": "Sidst sendt: {{time}}",
+    "renew": "Forny adresse",
+    "renewConfirm": "Lav en ny adresse? Den gamle holder straks op med at virke; du skal tilføje abonnementet igen i din kalender.",
+    "stop": "Afslut abonnement",
+    "stopConfirm": "Afslut abonnementet? Dine træningspas slettes fra serveren. Fjern den abonnerede kalender i din kalender-app.",
+    "cancel": "Annuller",
+    "err": {
+      "unavailable": "Ingen server sat op — abonnementet findes ikke her.",
+      "offline": "Det går ikke uden forbindelse lige nu.",
+      "not_signed_in": "Log venligst ind.",
+      "too_large": "Planen er for stor til abonnementet (over 512 KB).",
+      "missing": "Der er ikke længere et abonnement på serveren. Slå det til igen.",
+      "failed": "Det lykkedes ikke. Prøv igen senere."
+    }
+  },
   "cal": {
     "title": "Plankalender",
     "intro": "Dine pas med dato. Tryk eller træk og vælg en dag — flyt enkelte pas frit, også mellem uger.",

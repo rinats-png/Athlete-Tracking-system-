@@ -1,6 +1,6 @@
 # Kalender, Uhrzeit und Erinnerung
 
-Stand: 28. Oktober 2026 (Kalenderdatei mit TZID); 27. Oktober 2026 (Schema 47). Gehört zu [trainingsbibliothek.md](trainingsbibliothek.md)
+Stand: 28. Oktober 2026 (Kalenderdatei mit TZID, Kalender-Abo); 27. Oktober 2026 (Schema 47). Gehört zu [trainingsbibliothek.md](trainingsbibliothek.md)
 (Bereich 19) und [push.md](push.md).
 
 ## Uhrzeit
@@ -104,29 +104,88 @@ Gerätekalender verschoben wird, kommt nicht zurück. Ein Zugriff auf Google-
 oder Microsoft-Kalender ginge nur über deren Konten-API (OAuth, Server,
 Einwilligung) — nicht gebaut, eigene Entscheidung.
 
-## Folgeschritt: abonnierbarer Kalender (webcal), nicht gebaut
+## Kalender-Abo (webcal), gebaut
 
-Ein abonnierter Kalender (`webcal://…`) wird vom Gerätekalender selbst
-regelmäßig neu geladen — Änderungen in KYDON kämen ohne erneuten Export an
-(eine Richtung). Dafür bräuchte es:
+Entscheidung des Auftraggebers (28.10.): echtes Abo, eine Richtung. Ein
+abonnierter Kalender (`webcal://…`) lädt selbst nach — Änderungen in KYDON
+kommen ohne erneuten Export an; was im Kalender verschoben wird, kommt nicht
+zurück.
 
-1. **Termine auf dem Server.** Heute liegen Plan und Termine dort nur im
-   abgeglichenen Dokument des Athleten (`athlete_documents`, ohne Abgleich gar
-   nicht). Die Edge Function müsste daraus die Termine rechnen (Kopie von
-   `occurrences` in `_shared`, eine zweite Rechnung derselben Sache — §19.9)
-   oder die App legt eine eigene Tabelle `calendar_feed_events` an (Datum,
-   Uhrzeit, Titel; RLS: eigene Zeilen).
-2. **Geheimer Token je Konto** (Tabelle `calendar_feed_tokens`, nur der
-   SHA-256 gespeichert, RLS eigene Zeilen, erneuerbar und widerrufbar). Die
-   Adresse ist dann selbst das Geheimnis: wer sie kennt, sieht die Termine.
-   Kalenderdienste (Google, Apple) laden sie von ihren Servern.
-3. **Edge Function `calendar-feed`** ohne JWT (Kalender senden keinen),
-   prüft den Token, liefert `text/calendar`, begrenzt Abrufe.
-4. **Datenschutz:** Titel der Einheiten gehen an den Kalenderdienst des
-   Nutzers (Google/Apple/Microsoft). Text der Datenschutzerklärung nötig.
+**Der Server rechnet keine Termine (§19.9).** Die App rechnet den
+Kalendertext wie beim Export (`occurrences` → `buildPlanIcs`) und legt ihn
+fertig ab; die Edge Function liefert ihn nur aus.
 
-Umfang: zwei Tabellen, eine Edge Function, Token-Verwaltung in der App,
-Rechtstext. Bewusst nicht halb gebaut; Entscheidung des Auftraggebers.
+| Teil | Ort |
+|---|---|
+| Tabelle `calendar_feeds` (eine Zeile je Konto: `token_hash`, `ics` ≤ 512 KB, `updated_at`, `last_fetch_at`) | `supabase/migrations/20261028100000_calendar_feed.sql` |
+| Auslieferung, ohne JWT | Edge Function `supabase/functions/calendar-feed` |
+| Reine Hilfen der Funktion (Schlüsselform, Hash, Drosselung, Kopfzeilen) | `supabase/functions/_shared/calendarFeed.ts` |
+| Schlüssel, Hash, Adressen, Titelwahl, Fingerabdruck, Hoch-/Nachladen | `src/lib/supabase/calendarFeed.ts` |
+| Gerätezustand `kydon.calendarFeed.v1` (Schlüssel im Klartext, Titelwahl, letzter Fingerabdruck) | `src/lib/supabase/calendarFeedState.ts` |
+| Termine des aktiven Blocks → Kalendereinträge | `src/features/plan/calendarFeedEvents.ts` |
+| Abschnitt «Kalender abonnieren» | `src/features/plan/CalendarFeedPanel.tsx` (im Plankalender) |
+| Nachführen bei Planänderung (auch nach Abgleich) | `src/features/plan/useCalendarFeedRefresh.ts` (App-Hülle) |
+
+**Schlüssel.** 32 Byte aus `crypto.getRandomValues`, base64url (43 Zeichen).
+Der Server bekommt nur den SHA-256 (`token_hash`, Hex). Den Klartext hält nur
+das Gerät, damit die Adresse wieder angezeigt werden kann. Geht er verloren
+(Speicher geleert, anderes Gerät), sieht die App das Abo auf dem Server
+(«besteht, Adresse unbekannt») und bietet «Adresse erneuern» an.
+«Adresse erneuern» schreibt einen neuen Hash in dieselbe Zeile — die alte
+Adresse ist sofort ungültig. «Abo beenden» löscht die Zeile; die
+Kontolöschung nimmt sie über den Fremdschlüssel mit.
+
+**Adresse.** `webcal://<projekt>.supabase.co/functions/v1/calendar-feed?t=<token>`
+(«In Kalender öffnen») und dieselbe mit `https://` zum Kopieren (Google:
+«Weitere Kalender» → «Per URL»). Die Funktion nimmt auch die Pfadform
+`/calendar-feed/<token>.ics`.
+
+**Was im Abo steht.** Alle Termine des aktiven Blocks (auch Erledigtes und
+Vergangenes: ein Abo ersetzt bei jedem Laden den Inhalt), Tag, Uhrzeit mit
+TZID, Dauer, Alarm der Block-Erinnerung (nur offene Termine). Titel nach
+Einstellung «Titel im Kalender»: neutral «Training» ohne Beschreibung
+(Vorgabe) oder Name der Einheit mit Intention und Dauer. Nie Notizen, Werte,
+Gesundheitsdaten. Die Neutralisierung ersetzt Titel und Beschreibung in den
+Daten vor `buildPlanIcs` (`feedEvents`); `ics.ts` bleibt unverändert. Die
+Kennung je Termin ist dieselbe wie beim Export.
+
+**Nachführen.** Beim Öffnen des Plankalenders und 15 s nach jeder Änderung
+am Plan (auch durch den Abgleich) rechnet die App den Text neu. Übertragen
+wird nur, wenn sich der Fingerabdruck (SHA-256 ohne `DTSTAMP`) geändert hat,
+und höchstens einmal je Minute. Nur das Gerät, auf dem das Abo eingeschaltet
+wurde (oder das es als bestehend erkannt hat), führt nach; ohne Konto, ohne
+Netz und in der Demo passiert nichts. Messen und Plan bleiben netzfrei.
+
+**Edge Function `calendar-feed`.** GET/HEAD; Schlüsselform prüfen, Hash
+bilden, Zeile laden, `text/calendar; charset=utf-8` mit
+`Cache-Control: private, max-age=900`, schwachem `ETag` aus `updated_at`
+(→ 304), `nosniff`, CSP `default-src 'none'; sandbox`. Unbekannt oder falsch
+geformt → 404 ohne Hinweis. Drosselung: je Schlüssel-Hash höchstens eine
+Datenbankabfrage je Minute und Instanz — wer früher fragt, bekommt dieselbe
+Antwort (auch «unbekannt») aus dem Zwischenspeicher. `last_fetch_at` höchstens
+alle 15 Minuten. Der Schlüssel wird nie protokolliert. Nach «Abo beenden» kann
+eine laufende Instanz höchstens noch eine Minute lang die alte Antwort geben.
+
+**Grenzen, offen benannt.** Kalenderdienste laden in eigenem Takt: Apple
+etwa stündlich bis täglich (einstellbar), Google bis zu 24 Stunden. Ob ein
+Kalender `VALARM` aus einem Abo übernimmt, entscheidet er selbst (Google
+nicht). Wer die Adresse kennt, sieht die Termine — die App sagt das am
+Abschnitt.
+
+**Einspielen** (Hauptagent bzw. Auftraggeber; hier nicht eingespielt):
+
+1. Migration `supabase/migrations/20261028100000_calendar_feed.sql` im
+   SQL-Editor ausführen (oder `supabase db push`).
+2. Funktion ohne JWT-Prüfung ausliefern:
+   `supabase functions deploy calendar-feed --no-verify-jwt`
+   (eine `supabase/config.toml` gibt es im Repo nicht; im Dashboard
+   «Enforce JWT verification» für `calendar-feed` aus).
+3. Nach dem Ausliefern prüfen: Abruf mit unbekanntem Schlüssel → 404;
+   Abruf mit echtem Schlüssel → `Content-Type: text/calendar` (Supabase
+   schreibt bei Edge Functions einzelne Inhaltstypen um — falls dort
+   `text/plain` ankommt, die Pfadform `.ics` probieren und hier nachtragen).
+4. Datenschutzerklärung, Abschnitt «Kalender-Abo» (de/en in
+   `src/features/legal/texts.ts`) — Rechtstext, Freigabe des Auftraggebers.
 
 ## Prüffall
 
@@ -136,6 +195,13 @@ Kalenderdatei (TZID und VTIMEZONE für Berlin, New York, Sydney, Tokio,
 Kolkata; Ende über die Umstellung; ganztägig DATE; ohne Zone UTC; Dauer,
 VALARM, Zeilenlänge), Migration 46 → 47, Push-Text
 und Fälligkeit, Bildschirme (Block, Kalender, Heute, Export).
+
+`tests/calendarFeed.spec.ts`: Schlüsselform und Hash (App und `_shared`
+gleich), Adressen, Pfad- und Abfrageform, neutrale Titel, Fingerabdruck und
+Drosselung, Zwischenspeicher und Kopfzeilen der Funktion, Migration (RLS,
+nur Hash, Grenze), Abschnitt im Plankalender ohne Konto (Hinweis) und mit
+Konto (nur Hash und neutraler Text gehen hinaus, erneuern, beenden,
+«Adresse unbekannt»).
 
 ## Einspielen
 

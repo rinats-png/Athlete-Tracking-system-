@@ -79,3 +79,14 @@ Stand: 28. Oktober 2026
 | Fachliche Prüfung der 2-für-2-Regel und der 37 Methodenregeln | Fachexperte |
 | USDA-/BLS-Daten | Netzfreigabe für `fdc.nal.usda.gov` und Lizenzfrage BLS |
 | Offene Bereiche 1, 3, 5, 6, 15, 16 (Fachprüfung, Messfehler, Redaktion, Seed-Inhalt) | Fachexperte bzw. Autor des Seeds; Einordnung siehe Antwort vom 27.10. |
+
+## Kalender-Abo (webcal), gebaut 28.10.
+
+Entscheidung des Auftraggebers: echtes Abo (die Zeile «webcal-Abo: echtes Abo … oder kostenlos ohne Server» unter «Wartet auf dich» ist damit entschieden). Gebaut ohne Schemaänderung im Client; Einzelheiten `docs/kalender-erinnerung.md` → «Kalender-Abo (webcal), gebaut».
+
+| Was | Stand |
+|---|---|
+| Migration `supabase/migrations/20261028100000_calendar_feed.sql` einspielen | steht aus (SQL-Editor) |
+| Edge Function `calendar-feed` mit `--no-verify-jwt` ausliefern, danach Abruf prüfen (404 unbekannt, `text/calendar` bekannt) | steht aus |
+| Datenschutzerklärung, Abschnitt «Kalender-Abo» (de/en) freigeben | Text steht in `src/features/legal/texts.ts`, Freigabe des Auftraggebers |
+| An echten Kalendern prüfen (Apple, Google «Per URL», Outlook): Laden, Aktualisieren, neutrale Titel, Uhrzeit mit TZID | nach dem Ausliefern |

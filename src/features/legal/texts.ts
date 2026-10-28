@@ -161,6 +161,16 @@ const privacyDe: LegalDocument = {
       ],
     },
     {
+      heading: 'Kalender-Abo (nur wenn du es einschaltest)',
+      body: [
+        'Im Plankalender kannst du «Kalender abonnieren» einschalten. Dann legen wir die Termine deines aktiven Plans als Kalenderdatei in deinem Konto ab, damit dein Kalender (etwa Apple, Google oder Microsoft) sie selbst abholen kann. Rechtsgrundlage ist die Erfüllung des Nutzungsvertrags auf deinen Wunsch (Art. 6 Abs. 1 lit. b DSGVO).',
+        'Gespeichert werden nur Tag, Uhrzeit und Dauer der Termine, eine Erinnerung, falls du sie am Plan eingestellt hast, und als Titel «Training» — oder, wenn du es so wählst, der Name der Einheit. Keine Notizen, keine Messwerte, keine Gesundheitsdaten. Dazu der Zeitpunkt des letzten Abrufs.',
+        'Die Adresse des Abos enthält einen geheimen Zufallsschlüssel. Bei uns liegt davon nur ein Prüfwert (SHA-256), aus dem sich der Schlüssel nicht zurückrechnen lässt; den Schlüssel selbst kennt nur dein Gerät. Wer die Adresse kennt, kann die Termine abrufen — gib sie nicht weiter. «Adresse erneuern» macht die alte sofort ungültig.',
+        'Abgeholt werden die Termine vom Kalenderdienst, den du wählst, von dessen Servern aus. Was dieser Dienst damit tut, regeln seine eigenen Bedingungen; wir geben die Daten nur auf seine Anfrage mit dem Schlüssel heraus.',
+        '«Abo beenden» löscht die Kalenderdatei und den Prüfwert sofort, ebenso die Löschung deines Kontos.',
+      ],
+    },
+    {
       heading: 'Was die App nicht tut',
       body: [
         'Keine Cookies zu Werbe- oder Analysezwecken. Die App setzt überhaupt keine Cookies; der Anmeldezustand liegt im lokalen Speicher.',
@@ -307,6 +317,16 @@ const privacyEn: LegalDocument = {
         'Never counted: measurements, diary and training content, nutrition entries, email address, name — and nothing from the health layer, not even that you open it. The IP address and browser identifier are not stored; the table has no column for them.',
         'The events live in our own database at Supabase (see «Recipients») — there is no other recipient. Only the operator can view them. They are deleted automatically after 90 days.',
         'Withdrawal: «No» in your profile. The session identifier is deleted immediately and nothing more is counted. Events already recorded expire after 90 days; on request we delete them sooner.',
+      ],
+    },
+    {
+      heading: 'Calendar subscription (only if you turn it on)',
+      body: [
+        'In the plan calendar you can turn on «Subscribe to calendar». We then store the sessions of your active plan as a calendar file in your account so that your calendar (for example Apple, Google or Microsoft) can fetch them itself. The legal basis is performance of the user agreement at your request (Art. 6(1)(b) GDPR).',
+        'Only the day, time and duration of the sessions are stored, a reminder if you set one on the plan, and as title «Training» — or, if you choose so, the session name. No notes, no measurements, no health data. In addition, the time of the last fetch.',
+        'The subscription address contains a secret random key. We only keep a check value of it (SHA-256) from which the key cannot be recovered; only your device knows the key itself. Anyone who knows the address can fetch the sessions — do not share it. «Renew address» makes the old one invalid immediately.',
+        'The sessions are fetched by the calendar service you choose, from its servers. What that service does with them is governed by its own terms; we only hand out the data when it asks with the key.',
+        '«End subscription» deletes the calendar file and the check value immediately, as does deleting your account.',
       ],
     },
     {

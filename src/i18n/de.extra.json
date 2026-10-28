@@ -3483,6 +3483,41 @@
       }
     }
   },
+  "calFeed": {
+    "title": "Kalender abonnieren",
+    "intro": "Deine Termine als Abo im Kalender von Apple, Google oder Outlook. Eine Richtung: Änderungen in KYDON kommen von selbst an, Änderungen im Kalender nicht zurück. Der Kalender lädt selbst alle paar Stunden nach; Google kann bis zu 24 Stunden brauchen.",
+    "secret": "Wer die Adresse kennt, sieht deine Termine. Gib sie nicht weiter; «Adresse erneuern» macht die alte ungültig.",
+    "needAccount": "Das Abo braucht ein Konto und Netz: Die Termine liegen dann auf unserem Server, damit dein Kalender sie abholen kann. Plan und Messen auf dem Gerät gehen weiter ohne Netz.",
+    "offline": "Ohne Netz lässt sich das Abo nicht einschalten oder ändern.",
+    "titles": "Titel im Kalender",
+    "titleNeutral": "Neutral: «Training»",
+    "titleNamed": "Mit Namen der Einheit",
+    "titlesNote": "Im Abo stehen nur Tag, Uhrzeit, Dauer und der Titel — keine Notizen, keine Werte, keine Gesundheitsdaten.",
+    "neutralTitle": "Training",
+    "enable": "Abo einschalten",
+    "active": "Abo eingeschaltet",
+    "address": "Adresse des Abos",
+    "open": "In Kalender öffnen",
+    "copy": "Adresse kopieren",
+    "copied": "Adresse kopiert.",
+    "copyFailed": "Kopieren ging nicht — Adresse oben markieren und kopieren.",
+    "googleHint": "Google Kalender: «Weitere Kalender» → «Per URL» und die Adresse einfügen.",
+    "lost": "Das Abo ist eingeschaltet, aber dieses Gerät kennt die Adresse nicht (anderes Gerät oder Speicher geleert). «Adresse erneuern» erzeugt eine neue; die alte wird ungültig.",
+    "updated": "Zuletzt übertragen: {{time}}",
+    "renew": "Adresse erneuern",
+    "renewConfirm": "Neue Adresse erzeugen? Die alte geht sofort nicht mehr; im Kalender musst du das Abo neu anlegen.",
+    "stop": "Abo beenden",
+    "stopConfirm": "Abo beenden? Die Termine werden vom Server gelöscht. Den abonnierten Kalender entfernst du in deiner Kalender-App.",
+    "cancel": "Abbrechen",
+    "err": {
+      "unavailable": "Kein Server eingerichtet — das Abo geht hier nicht.",
+      "offline": "Ohne Netz geht das gerade nicht.",
+      "not_signed_in": "Bitte melde dich an.",
+      "too_large": "Der Plan ist für das Abo zu groß (über 512 KB).",
+      "missing": "Auf dem Server gibt es kein Abo mehr. Schalte es neu ein.",
+      "failed": "Hat nicht geklappt. Bitte später noch einmal."
+    }
+  },
   "cal": {
     "title": "Plankalender",
     "intro": "Deine Einheiten mit Datum. Antippen oder ziehen, dann einen Tag wählen — einzelne Termine frei verschieben, auch über Wochen.",

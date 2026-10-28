@@ -3483,6 +3483,41 @@
       }
     }
   },
+  "calFeed": {
+    "title": "Agenda abonneren",
+    "intro": "Je trainingen als abonnement in de agenda van Apple, Google of Outlook. Eén richting: wijzigingen in KYDON komen vanzelf aan, wijzigingen in de agenda komen niet terug. De agenda laadt zelf om de paar uur opnieuw; Google kan tot 24 uur nodig hebben.",
+    "secret": "Wie het adres kent, ziet je trainingen. Deel het niet; «Adres vernieuwen» maakt het oude ongeldig.",
+    "needAccount": "Het abonnement heeft een account en verbinding nodig: je trainingen staan dan op onze server, zodat je agenda ze kan ophalen. Plan en meten op het apparaat werken gewoon offline.",
+    "offline": "Zonder verbinding kan het abonnement niet worden ingeschakeld of gewijzigd.",
+    "titles": "Titel in de agenda",
+    "titleNeutral": "Neutraal: «Training»",
+    "titleNamed": "Met de naam van de training",
+    "titlesNote": "In het abonnement staan alleen dag, tijd, duur en de titel — geen notities, geen waarden, geen gezondheidsgegevens.",
+    "neutralTitle": "Training",
+    "enable": "Abonnement inschakelen",
+    "active": "Abonnement ingeschakeld",
+    "address": "Adres van het abonnement",
+    "open": "Openen in agenda",
+    "copy": "Adres kopiëren",
+    "copied": "Adres gekopieerd.",
+    "copyFailed": "Kopiëren lukte niet — selecteer het adres hierboven en kopieer het.",
+    "googleHint": "Google Agenda: «Andere agenda's» → «Via URL» en plak het adres.",
+    "lost": "Het abonnement staat aan, maar dit apparaat kent het adres niet (ander apparaat of opslag gewist). «Adres vernieuwen» maakt een nieuw adres; het oude wordt ongeldig.",
+    "updated": "Laatst verstuurd: {{time}}",
+    "renew": "Adres vernieuwen",
+    "renewConfirm": "Nieuw adres maken? Het oude werkt meteen niet meer; je moet het abonnement opnieuw toevoegen in je agenda.",
+    "stop": "Abonnement beëindigen",
+    "stopConfirm": "Abonnement beëindigen? Je trainingen worden van de server verwijderd. Verwijder de geabonneerde agenda in je agenda-app.",
+    "cancel": "Annuleren",
+    "err": {
+      "unavailable": "Geen server ingesteld — het abonnement is hier niet beschikbaar.",
+      "offline": "Dit lukt nu niet zonder verbinding.",
+      "not_signed_in": "Log in, alsjeblieft.",
+      "too_large": "Het plan is te groot voor het abonnement (meer dan 512 KB).",
+      "missing": "Er is geen abonnement meer op de server. Schakel het opnieuw in.",
+      "failed": "Dat lukte niet. Probeer het later nog eens."
+    }
+  },
   "cal": {
     "title": "Plankalender",
     "intro": "Je sessies met datum. Tik of sleep en kies een dag — verplaats losse sessies vrij, ook over weken heen.",

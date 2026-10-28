@@ -3483,6 +3483,41 @@
       }
     }
   },
+  "calFeed": {
+    "title": "Prenumerera på kalender",
+    "intro": "Dina pass som prenumeration i Apples, Googles eller Outlooks kalender. Bara åt ett håll: ändringar i KYDON kommer av sig själva, ändringar i kalendern kommer inte tillbaka. Kalendern laddar själv om med några timmars mellanrum; Google kan behöva upp till 24 timmar.",
+    "secret": "Den som känner till adressen ser dina pass. Dela den inte; «Förnya adress» gör den gamla ogiltig.",
+    "needAccount": "Prenumerationen kräver ett konto och uppkoppling: dina pass ligger då på vår server så att din kalender kan hämta dem. Plan och mätning på enheten fungerar fortfarande offline.",
+    "offline": "Utan uppkoppling kan prenumerationen inte slås på eller ändras.",
+    "titles": "Titel i kalendern",
+    "titleNeutral": "Neutral: «Träning»",
+    "titleNamed": "Med passets namn",
+    "titlesNote": "Prenumerationen innehåller bara dag, tid, längd och titel — inga anteckningar, inga värden, inga hälsodata.",
+    "neutralTitle": "Träning",
+    "enable": "Slå på prenumeration",
+    "active": "Prenumeration påslagen",
+    "address": "Prenumerationens adress",
+    "open": "Öppna i kalender",
+    "copy": "Kopiera adress",
+    "copied": "Adressen kopierad.",
+    "copyFailed": "Kopieringen fungerade inte — markera adressen ovan och kopiera den.",
+    "googleHint": "Google Kalender: «Andra kalendrar» → «Från webbadress» och klistra in adressen.",
+    "lost": "Prenumerationen är påslagen, men den här enheten känner inte till adressen (annan enhet eller rensad lagring). «Förnya adress» skapar en ny; den gamla blir ogiltig.",
+    "updated": "Senast skickad: {{time}}",
+    "renew": "Förnya adress",
+    "renewConfirm": "Skapa en ny adress? Den gamla slutar fungera direkt; du måste lägga till prenumerationen igen i din kalender.",
+    "stop": "Avsluta prenumeration",
+    "stopConfirm": "Avsluta prenumerationen? Dina pass raderas från servern. Ta bort den prenumererade kalendern i din kalenderapp.",
+    "cancel": "Avbryt",
+    "err": {
+      "unavailable": "Ingen server inställd — prenumerationen finns inte här.",
+      "offline": "Det går inte utan uppkoppling just nu.",
+      "not_signed_in": "Logga in, tack.",
+      "too_large": "Planen är för stor för prenumerationen (över 512 KB).",
+      "missing": "Det finns ingen prenumeration på servern längre. Slå på den igen.",
+      "failed": "Det fungerade inte. Försök igen senare."
+    }
+  },
   "cal": {
     "title": "Plankalender",
     "intro": "Dina pass med datum. Tryck eller dra och välj en dag — flytta enskilda pass fritt, även mellan veckor.",

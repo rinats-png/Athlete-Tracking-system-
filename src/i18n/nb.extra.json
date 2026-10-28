@@ -3483,6 +3483,41 @@
       }
     }
   },
+  "calFeed": {
+    "title": "Abonner på kalender",
+    "intro": "Øktene dine som abonnement i Apple-, Google- eller Outlook-kalenderen. Bare én vei: endringer i KYDON kommer av seg selv, endringer i kalenderen kommer ikke tilbake. Kalenderen laster selv inn på nytt med noen timers mellomrom; Google kan bruke opptil 24 timer.",
+    "secret": "Alle som kjenner adressen, ser øktene dine. Ikke del den; «Forny adresse» gjør den gamle ugyldig.",
+    "needAccount": "Abonnementet krever en konto og nett: øktene dine ligger da på serveren vår, slik at kalenderen din kan hente dem. Plan og måling på enheten fungerer fortsatt uten nett.",
+    "offline": "Uten nett kan abonnementet ikke slås på eller endres.",
+    "titles": "Tittel i kalenderen",
+    "titleNeutral": "Nøytral: «Trening»",
+    "titleNamed": "Med navnet på økten",
+    "titlesNote": "Abonnementet inneholder bare dag, klokkeslett, varighet og tittel — ingen notater, ingen verdier, ingen helsedata.",
+    "neutralTitle": "Trening",
+    "enable": "Slå på abonnement",
+    "active": "Abonnement slått på",
+    "address": "Abonnementets adresse",
+    "open": "Åpne i kalender",
+    "copy": "Kopier adresse",
+    "copied": "Adressen er kopiert.",
+    "copyFailed": "Kopieringen fungerte ikke — merk adressen over og kopier den.",
+    "googleHint": "Google Kalender: «Andre kalendere» → «Fra nettadresse» og lim inn adressen.",
+    "lost": "Abonnementet er slått på, men denne enheten kjenner ikke adressen (annen enhet eller tømt lagring). «Forny adresse» lager en ny; den gamle blir ugyldig.",
+    "updated": "Sist sendt: {{time}}",
+    "renew": "Forny adresse",
+    "renewConfirm": "Lage en ny adresse? Den gamle slutter å virke med en gang; du må legge til abonnementet på nytt i kalenderen.",
+    "stop": "Avslutt abonnement",
+    "stopConfirm": "Avslutte abonnementet? Øktene dine slettes fra serveren. Fjern den abonnerte kalenderen i kalenderappen din.",
+    "cancel": "Avbryt",
+    "err": {
+      "unavailable": "Ingen server satt opp — abonnementet finnes ikke her.",
+      "offline": "Det går ikke uten nett akkurat nå.",
+      "not_signed_in": "Logg inn, takk.",
+      "too_large": "Planen er for stor for abonnementet (over 512 KB).",
+      "missing": "Det finnes ikke lenger noe abonnement på serveren. Slå det på igjen.",
+      "failed": "Det gikk ikke. Prøv igjen senere."
+    }
+  },
   "cal": {
     "title": "Plankalender",
     "intro": "Øktene dine med dato. Trykk eller dra og velg en dag — flytt enkeltøkter fritt, også mellom uker.",

@@ -3483,6 +3483,41 @@
       }
     }
   },
+  "calFeed": {
+    "title": "S’abonner au calendrier",
+    "intro": "Tes séances en abonnement dans le calendrier Apple, Google ou Outlook. Dans un seul sens : les changements dans KYDON arrivent d’eux-mêmes, ceux faits dans le calendrier ne reviennent pas. Le calendrier se recharge seul toutes les quelques heures ; Google peut mettre jusqu’à 24 heures.",
+    "secret": "Quiconque connaît l’adresse voit tes séances. Ne la partage pas ; «Renouveler l’adresse» rend l’ancienne invalide.",
+    "needAccount": "L’abonnement nécessite un compte et une connexion : tes séances sont alors stockées sur notre serveur pour que ton calendrier puisse les récupérer. Le plan et les mesures sur l’appareil fonctionnent toujours hors ligne.",
+    "offline": "Sans connexion, l’abonnement ne peut être ni activé ni modifié.",
+    "titles": "Titre dans le calendrier",
+    "titleNeutral": "Neutre : «Entraînement»",
+    "titleNamed": "Avec le nom de la séance",
+    "titlesNote": "L’abonnement ne contient que le jour, l’heure, la durée et le titre — pas de notes, pas de valeurs, pas de données de santé.",
+    "neutralTitle": "Entraînement",
+    "enable": "Activer l’abonnement",
+    "active": "Abonnement activé",
+    "address": "Adresse de l’abonnement",
+    "open": "Ouvrir dans le calendrier",
+    "copy": "Copier l’adresse",
+    "copied": "Adresse copiée.",
+    "copyFailed": "La copie n’a pas fonctionné — sélectionne l’adresse ci-dessus et copie-la.",
+    "googleHint": "Google Agenda : «Autres agendas» → «À partir de l’URL» et colle l’adresse.",
+    "lost": "L’abonnement est activé, mais cet appareil ne connaît pas l’adresse (autre appareil ou stockage effacé). «Renouveler l’adresse» en crée une nouvelle ; l’ancienne devient invalide.",
+    "updated": "Dernier envoi : {{time}}",
+    "renew": "Renouveler l’adresse",
+    "renewConfirm": "Créer une nouvelle adresse ? L’ancienne cesse aussitôt de fonctionner ; tu dois ajouter à nouveau l’abonnement dans ton calendrier.",
+    "stop": "Arrêter l’abonnement",
+    "stopConfirm": "Arrêter l’abonnement ? Tes séances sont supprimées du serveur. Retire le calendrier abonné dans ton application de calendrier.",
+    "cancel": "Annuler",
+    "err": {
+      "unavailable": "Aucun serveur configuré — l’abonnement n’est pas disponible ici.",
+      "offline": "Impossible sans connexion pour le moment.",
+      "not_signed_in": "Connecte-toi, s’il te plaît.",
+      "too_large": "Le plan est trop volumineux pour l’abonnement (plus de 512 Ko).",
+      "missing": "Il n’y a plus d’abonnement sur le serveur. Active-le à nouveau.",
+      "failed": "Cela n’a pas fonctionné. Réessaie plus tard."
+    }
+  },
   "cal": {
     "title": "Calendrier du plan",
     "intro": "Tes séances avec leur date. Touche ou fais glisser, puis choisis un jour — déplace librement une séance, même d’une semaine à l’autre.",
