@@ -13,7 +13,7 @@ import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { addDays, blockEndDay, blockWeek, calendarDays, calendarWeek, missedOccurrences, mondayOf, moveOccurrence, moveWarnings, occurrences, overrideSession, resetOccurrence, weekdayOf, type CalendarDay, type Occurrence } from '@/domain/trainingBlock'
 import { sessionName } from '@/features/plan/planText'
 import { buildPlanIcs } from '@/lib/export/ics'
-import { deviceTimeZone, localInstant } from '@/lib/trainingReminders'
+import { deviceTimeZone } from '@/lib/trainingReminders'
 import { syncAssignedMoves } from '@/lib/assignSync'
 import type { StoredTrainingBlock } from '@/lib/store/localStore'
 import { downloadFile } from '@/lib/export/csv'
@@ -171,9 +171,9 @@ export function PlanCalendarScreen() {
     pickTarget(date)
   }
   const exportIcs = () => {
-    // Uhrzeit und Erinnerung (Schema 47): Termine mit Uhrzeit als Zeitpunkt, Alarm nach der Erinnerung des Blocks.
+    // Uhrzeit und Erinnerung (Schema 47): Termine mit Uhrzeit als Wanduhrzeit mit TZID der Gerätezeitzone, Alarm nach der Erinnerung des Blocks.
     const alarm = block.reminder ? { minutesBefore: block.reminder.leadMin, dayAt: block.reminder.dayAt } : null
-    const events = all.filter((o) => !o.done && o.date >= today).map((o) => ({ uid: `${block.id}-${o.session.id}-${o.planned}`, date: o.date, title: sessionName(o.session, t), description: [t(`plan.intent.${o.session.primaryIntent}`), o.session.plannedDurationMin != null ? t('cal.minutes', { n: o.session.plannedDurationMin }) : ''].filter(Boolean).join(' · '), start: o.time ? localInstant(o.date, o.time) : null, durationMin: o.session.plannedDurationMin, alarm }))
+    const events = all.filter((o) => !o.done && o.date >= today).map((o) => ({ uid: `${block.id}-${o.session.id}-${o.planned}`, date: o.date, title: sessionName(o.session, t), description: [t(`plan.intent.${o.session.primaryIntent}`), o.session.plannedDurationMin != null ? t('cal.minutes', { n: o.session.plannedDurationMin }) : ''].filter(Boolean).join(' · '), time: o.time ?? null, durationMin: o.session.plannedDurationMin, alarm }))
     downloadFile('kydon-trainingsplan.ics', buildPlanIcs(events, new Date(), deviceTimeZone()), 'text/calendar')
   }
 

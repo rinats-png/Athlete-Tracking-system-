@@ -1,6 +1,7 @@
 import { getTest } from '@/data/testCatalog'
 import type { DueTest } from '@/domain/reminders'
 import type { AppLocale } from '@/types/domain'
+import { isValidTimeZone, vtimezone, zonedInstant, zonedStamp } from '@/lib/export/timeZone'
 
 /**
  * Fälligkeitstermine als Kalenderdatei.
@@ -45,7 +46,7 @@ function fold(line: string): string {
 
 /** Sonderzeichen nach RFC 5545 maskieren. */
 function escape(text: string): string {
-  return text.replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n')
+  return text.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n')
 }
 
 function stamp(date: Date): string {
@@ -112,42 +113,66 @@ export function buildIcs(due: DueTest[], locale: AppLocale, now: Date = new Date
  * geplanten Termin, damit ein erneuter Import einen verschobenen Termin
  * ersetzt statt verdoppelt.
  *
- * UHRZEIT (ab Schema 47): Ein Termin ohne Uhrzeit bleibt ganztägig — die App
- * erfindet keine. Hat er eine, steht er als Zeitpunkt in UTC in der Datei
- * (`DTSTART:…Z`), umgerechnet aus der Ortszeit des Geräts (`start`). So ist
- * er in jedem Kalender eindeutig, auch ohne mitgelieferte Zeitzonenregeln
- * (VTIMEZONE); der Kalender zeigt ihn in seiner Ortszeit. `X-WR-TIMEZONE`
- * nennt zusätzlich die Zeitzone des Geräts. Dauer: geplante Minuten, sonst 60.
+ * UHRZEIT (ab Schema 47): Ein Termin ohne Uhrzeit bleibt ganztägig
+ * (`DTSTART;VALUE=DATE`) — die App erfindet keine. Hat er eine, steht er als
+ * Wanduhrzeit in der Zeitzone des Geräts in der Datei
+ * (`DTSTART;TZID=Europe/Berlin:20261009T183000`), mit dem zugehörigen
+ * `VTIMEZONE`-Block (RFC 5545, 3.6.5; erzeugt aus der Zeitzonendatenbank des
+ * Geräts, `timeZone.ts`). So bleibt 18:00 auch 18:00, wenn der Kalender in
+ * einer anderen Zone geöffnet oder der Termin über eine Zeitumstellung
+ * hinweg verschoben wird. Ist die Zeitzone unbekannt (kein `Intl`), steht der
+ * Termin wie zuvor als Zeitpunkt in UTC (`DTSTART:…Z`), umgerechnet aus der
+ * Ortszeit des Geräts. `X-WR-TIMEZONE` nennt die Zone zusätzlich (für
+ * Kalender, die nur diese Angabe lesen). Dauer: geplante Minuten, sonst 60;
+ * das Ende wird über den Zeitpunkt gerechnet, stimmt also auch über eine
+ * Umstellung hinweg.
  *
  * ERINNERUNG: `alarm.minutesBefore` vor einem Termin mit Uhrzeit,
  * `alarm.dayAt` («HH:MM») am Tag eines ganztägigen Termins (VALARM).
  */
 export interface PlanIcsEvent {
   uid: string
+  /** Tag «YYYY-MM-DD» (Ortszeit). */
   date: string
   title: string
   description: string
-  /** Beginn als Zeitpunkt (aus Tag + Uhrzeit in Ortszeit); fehlt = ganztägig. */
-  start?: Date | null
+  /** Wanduhrzeit «HH:MM» in der Zeitzone des Geräts; fehlt = ganztägig. */
+  time?: string | null
   durationMin?: number | null
   alarm?: { minutesBefore: number; dayAt: string } | null
 }
 
+const TIME = /^([01]\d|2[0-3]):[0-5]\d$/
+
 export function buildPlanIcs(events: PlanIcsEvent[], now: Date = new Date(), timeZone?: string): string {
   const lines: string[] = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//KYDON//Training Plan//DE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH']
+  const zone = isValidTimeZone(timeZone) ? timeZone : null
   if (timeZone) lines.push(fold(`X-WR-TIMEZONE:${timeZone}`))
+  const timed = events.filter((e) => e.time != null && TIME.test(e.time))
+  if (zone && timed.length > 0) {
+    const years = timed.map((e) => Number(e.date.slice(0, 4)))
+    lines.push(...vtimezone(zone, Math.min(...years), Math.max(...years)).map(fold))
+  }
   for (const e of events) {
-    const timed = e.start != null && !Number.isNaN(e.start.getTime())
+    const hasTime = e.time != null && TIME.test(e.time)
     lines.push('BEGIN:VEVENT', fold(`UID:${e.uid}@kydon-plan`), `DTSTAMP:${stamp(now)}`)
-    if (timed) {
-      const end = new Date(e.start!.getTime() + Math.max(1, e.durationMin ?? 60) * 60_000)
-      lines.push(`DTSTART:${stamp(e.start!)}`, `DTEND:${stamp(end)}`)
+    if (hasTime) {
+      const minutes = Math.max(1, e.durationMin ?? 60)
+      if (zone) {
+        const start = zonedInstant(e.date, e.time!, zone)
+        const end = start + minutes * 60_000
+        lines.push(fold(`DTSTART;TZID=${zone}:${zonedStamp(start, zone)}`), fold(`DTEND;TZID=${zone}:${zonedStamp(end, zone)}`))
+      } else {
+        // Ohne bekannte Zone: Zeitpunkt in UTC aus der Ortszeit des Geräts.
+        const start = new Date(`${e.date}T${e.time}:00`)
+        lines.push(`DTSTART:${stamp(start)}`, `DTEND:${stamp(new Date(start.getTime() + minutes * 60_000))}`)
+      }
     } else {
       lines.push(`DTSTART;VALUE=DATE:${e.date.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${plusOneDay(e.date).replace(/-/g, '')}`)
     }
-    lines.push(fold(`SUMMARY:${escape(e.title)}`), fold(`DESCRIPTION:${escape(e.description)}`), timed ? 'TRANSP:OPAQUE' : 'TRANSP:TRANSPARENT')
+    lines.push(fold(`SUMMARY:${escape(e.title)}`), fold(`DESCRIPTION:${escape(e.description)}`), hasTime ? 'TRANSP:OPAQUE' : 'TRANSP:TRANSPARENT')
     if (e.alarm) {
-      const trigger = timed ? (e.alarm.minutesBefore > 0 ? `-PT${e.alarm.minutesBefore}M` : 'PT0S') : `PT${Number(e.alarm.dayAt.slice(0, 2))}H${Number(e.alarm.dayAt.slice(3, 5))}M`
+      const trigger = hasTime ? (e.alarm.minutesBefore > 0 ? `-PT${e.alarm.minutesBefore}M` : 'PT0S') : `PT${Number(e.alarm.dayAt.slice(0, 2))}H${Number(e.alarm.dayAt.slice(3, 5))}M`
       lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', `TRIGGER;RELATED=START:${trigger}`, fold(`DESCRIPTION:${escape(e.title)}`), 'END:VALARM')
     }
     lines.push('END:VEVENT')

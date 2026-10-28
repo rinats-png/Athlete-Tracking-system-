@@ -1,6 +1,6 @@
 # Kalender, Uhrzeit und Erinnerung
 
-Stand: 27. Oktober 2026 (Schema 47). Gehört zu [trainingsbibliothek.md](trainingsbibliothek.md)
+Stand: 28. Oktober 2026 (Kalenderdatei mit TZID); 27. Oktober 2026 (Schema 47). Gehört zu [trainingsbibliothek.md](trainingsbibliothek.md)
 (Bereich 19) und [push.md](push.md).
 
 ## Uhrzeit
@@ -62,12 +62,36 @@ Push aus löscht die Zeilen (`disablePush`), Erinnerung aus ebenso.
 «In den Gerätekalender» (Plankalender) schreibt die offenen Termine als `.ics`:
 
 - Ohne Uhrzeit: ganztägig (`DTSTART;VALUE=DATE`), wie bisher.
-- Mit Uhrzeit: als Zeitpunkt in UTC (`DTSTART:…Z`), umgerechnet aus der
-  Ortszeit des Geräts; Dauer aus den geplanten Minuten, sonst 60. Der Kalender
-  zeigt den Termin in seiner Ortszeit. `X-WR-TIMEZONE` nennt die Zeitzone des
-  Geräts. Bewusst kein `TZID` mit eigener `VTIMEZONE`: die Zeitzonenregeln
-  müsste die App selbst erzeugen (keine Bibliothek); ein UTC-Zeitpunkt ist
-  ohne sie eindeutig.
+- Mit Uhrzeit (seit 28.10., Entscheidung des Auftraggebers): als
+  Wanduhrzeit in der Zeitzone des Geräts mit `TZID`
+  (`DTSTART;TZID=Europe/Berlin:20261009T183000`, ebenso `DTEND`) und dem
+  zugehörigen `VTIMEZONE`-Block (RFC 5545, 3.6.5) vor den Terminen. Vorher
+  stand hier ein UTC-Zeitpunkt; mit TZID bleibt 18:00 auch 18:00, wenn der
+  Kalender in einer anderen Zone geöffnet oder der Termin dort über eine
+  Zeitumstellung hinweg verschoben wird.
+  - Zone: `Intl.DateTimeFormat().resolvedOptions().timeZone`
+    (`deviceTimeZone`).
+  - `VTIMEZONE` ohne Bibliothek (`src/lib/export/timeZone.ts`): die Regeln
+    liest die App aus der Zeitzonendatenbank des Geräts über `Intl`; sie
+    sucht die Umstellungen in den Jahren der Termine (Tagesschritte, dann auf
+    die Minute genau) und schreibt je Umstellung einen `STANDARD`- bzw.
+    `DAYLIGHT`-Teil mit festem `DTSTART` (Ortszeit vor der Umstellung),
+    `TZOFFSETFROM`/`TZOFFSETTO`, ohne `RRULE` — dazu einen Anfangsteil zum
+    1. Januar des ersten Jahres. `DAYLIGHT` heißt: größerer Abstand als der
+    kleinste im Zeitraum (stimmt auch auf der Südhalbkugel). Zonen ohne
+    Umstellung bekommen einen einzigen `STANDARD`-Teil.
+  - Dauer aus den geplanten Minuten, sonst 60; das Ende wird über den
+    Zeitpunkt gerechnet und stimmt auch in der Nacht der Umstellung (01:30 +
+    120 min am 25.10. in Berlin = 02:30 Winterzeit). Eine Uhrzeit, die es
+    wegen der Umstellung nicht gibt, rückt um die Lücke nach vorn.
+  - Ohne bekannte Zone (kein `Intl`, unbekannter Name): wie bisher als
+    Zeitpunkt in UTC (`DTSTART:…Z`) aus der Ortszeit des Geräts.
+  - `X-WR-TIMEZONE` nennt die Zone zusätzlich (für Kalender, die nur diese
+    Angabe lesen).
+- Ganztägige Termine und die Kalenderdatei der Nachmessungen
+  (`buildIcs`, nur ganztägig) bleiben `DATE` ohne Zeitzone.
+- `;` in Titel und Beschreibung wird jetzt nach RFC 5545 maskiert (`\;`);
+  vorher stand es unmaskiert in der Datei.
 - Mit Erinnerung am Block: `VALARM` — `leadMin` vor dem Beginn bzw. um
   `dayAt` am Tag des ganztägigen Termins.
 - Die UID hängt am geplanten Termin: ein erneuter Import ersetzt einen
@@ -108,7 +132,9 @@ Rechtstext. Bewusst nicht halb gebaut; Entscheidung des Auftraggebers.
 
 `tests/kalenderErinnerung.spec.ts`: Vererbung und Reihenfolge der Uhrzeit,
 Verschieben mit Uhrzeit, Erinnerungszeitpunkte (auch über Mitternacht),
-Kalenderdatei (UTC, Dauer, VALARM, Zeilenlänge), Migration 46 → 47, Push-Text
+Kalenderdatei (TZID und VTIMEZONE für Berlin, New York, Sydney, Tokio,
+Kolkata; Ende über die Umstellung; ganztägig DATE; ohne Zone UTC; Dauer,
+VALARM, Zeilenlänge), Migration 46 → 47, Push-Text
 und Fälligkeit, Bildschirme (Block, Kalender, Heute, Export).
 
 ## Einspielen

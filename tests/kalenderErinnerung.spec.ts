@@ -86,25 +86,59 @@ test.describe('Uhrzeit: Fachlogik', () => {
     expect(upcomingReminders({ ...r.block, status: 'closed' }, '2026-10-06T00:00')).toEqual([])
   })
 
-  test('Kalenderdatei: Uhrzeit als Zeitpunkt in UTC mit Dauer, Alarm vor der Uhrzeit; ganztägig mit Alarm zur Tageszeit; Zeitzone genannt', async () => {
+  test('Kalenderdatei: Uhrzeit als Wanduhrzeit mit TZID und VTIMEZONE, Dauer, Alarm vor der Uhrzeit; ganztägig mit Alarm zur Tageszeit', async () => {
     const { buildPlanIcs } = await import('../src/lib/export/ics')
     const ics = buildPlanIcs(
       [
-        { uid: 'b-e-2026-10-09', date: '2026-10-09', title: 'Lauf', description: 'x', start: new Date('2026-10-09T16:30:00Z'), durationMin: 45, alarm: { minutesBefore: 30, dayAt: '08:00' } },
-        { uid: 'b-a-2026-10-12', date: '2026-10-12', title: 'Kraft', description: 'y', start: null, alarm: { minutesBefore: 30, dayAt: '07:45' } },
+        { uid: 'b-e-2026-10-09', date: '2026-10-09', title: 'Lauf', description: 'x', time: '18:30', durationMin: 45, alarm: { minutesBefore: 30, dayAt: '08:00' } },
+        { uid: 'b-a-2026-10-12', date: '2026-10-12', title: 'Kraft', description: 'y', time: null, alarm: { minutesBefore: 30, dayAt: '07:45' } },
         { uid: 'b-k-2026-10-14', date: '2026-10-14', title: 'Ohne', description: 'z' },
+        // Über die Umstellung: 01:30 Sommerzeit + 120 min = 02:30 Winterzeit (eine Stunde «doppelt»).
+        { uid: 'b-n-2026-10-25', date: '2026-10-25', title: 'Nacht; spät', description: 'n', time: '01:30', durationMin: 120 },
       ],
       new Date('2026-10-01T00:00:00Z'),
       'Europe/Berlin',
     )
     expect(ics).toContain('X-WR-TIMEZONE:Europe/Berlin\r\n')
-    expect(ics).toContain('DTSTART:20261009T163000Z\r\nDTEND:20261009T171500Z')
+    expect(ics).toContain('DTSTART;TZID=Europe/Berlin:20261009T183000\r\nDTEND;TZID=Europe/Berlin:20261009T191500')
+    expect(ics).toContain('DTSTART;TZID=Europe/Berlin:20261025T013000\r\nDTEND;TZID=Europe/Berlin:20261025T023000')
+    expect(ics).not.toMatch(/DTSTART:\d{8}T\d{6}Z/)
+    // VTIMEZONE (RFC 5545, 3.6.5): genau einer, vor den Terminen, mit beiden Umstellungen 2026.
+    expect(ics.match(/BEGIN:VTIMEZONE/g)).toHaveLength(1)
+    expect(ics.indexOf('BEGIN:VTIMEZONE')).toBeLessThan(ics.indexOf('BEGIN:VEVENT'))
+    expect(ics).toContain('BEGIN:VTIMEZONE\r\nTZID:Europe/Berlin\r\n')
+    expect(ics).toContain('BEGIN:DAYLIGHT\r\nDTSTART:20260329T020000\r\nTZOFFSETFROM:+0100\r\nTZOFFSETTO:+0200\r\nEND:DAYLIGHT')
+    expect(ics).toContain('BEGIN:STANDARD\r\nDTSTART:20261025T030000\r\nTZOFFSETFROM:+0200\r\nTZOFFSETTO:+0100\r\nEND:STANDARD')
+    // Ganztägig bleibt DATE.
+    expect(ics).toContain('DTSTART;VALUE=DATE:20261012\r\nDTEND;VALUE=DATE:20261013')
     expect(ics).toContain('TRIGGER;RELATED=START:-PT30M')
-    expect(ics).toContain('DTSTART;VALUE=DATE:20261012')
     expect(ics).toContain('TRIGGER;RELATED=START:PT7H45M')
+    expect(ics).toContain('SUMMARY:Nacht\\; spät')
     expect(ics.match(/BEGIN:VALARM/g)).toHaveLength(2)
-    expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(3)
+    expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(4)
     expect(ics.split('\r\n').every((l) => new TextEncoder().encode(l).length <= 75)).toBe(true)
+  })
+
+  test('Kalenderdatei: andere Zonen (Südhalbkugel, ohne Umstellung, halbe Stunden); ohne Uhrzeit kein VTIMEZONE; ohne Zone UTC', async () => {
+    const { buildPlanIcs } = await import('../src/lib/export/ics')
+    const ev = (date: string, time: string | null) => ({ uid: `u-${date}`, date, title: 'T', description: '', time, durationMin: 60 })
+    const ny = buildPlanIcs([ev('2026-03-10', '07:00')], new Date('2026-01-01T00:00:00Z'), 'America/New_York')
+    expect(ny).toContain('DTSTART;TZID=America/New_York:20260310T070000\r\nDTEND;TZID=America/New_York:20260310T080000')
+    expect(ny).toContain('BEGIN:DAYLIGHT\r\nDTSTART:20260308T020000\r\nTZOFFSETFROM:-0500\r\nTZOFFSETTO:-0400')
+    const syd = buildPlanIcs([ev('2026-04-04', '18:00')], new Date('2026-01-01T00:00:00Z'), 'Australia/Sydney')
+    // Südhalbkugel: Januar ist Sommerzeit (+1100), im April wird auf +1000 (Standard) umgestellt.
+    expect(syd).toContain('BEGIN:DAYLIGHT\r\nDTSTART:')
+    expect(syd).toContain('TZOFFSETFROM:+1100\r\nTZOFFSETTO:+1000\r\nEND:STANDARD')
+    const tokyo = buildPlanIcs([ev('2026-07-01', '06:00')], new Date('2026-01-01T00:00:00Z'), 'Asia/Tokyo')
+    expect(tokyo.match(/BEGIN:(STANDARD|DAYLIGHT)/g)).toEqual(['BEGIN:STANDARD'])
+    expect(tokyo).toContain('TZOFFSETFROM:+0900\r\nTZOFFSETTO:+0900')
+    const india = buildPlanIcs([ev('2026-07-01', '06:00')], new Date('2026-01-01T00:00:00Z'), 'Asia/Kolkata')
+    expect(india).toContain('TZOFFSETTO:+0530')
+    expect(buildPlanIcs([ev('2026-07-01', null)], new Date(), 'Europe/Berlin')).not.toContain('VTIMEZONE')
+    // Unbekannte Zone: Zeitpunkt in UTC aus der Ortszeit (wie vor der Umstellung).
+    const none = buildPlanIcs([ev('2026-07-01', '06:00')], new Date('2026-01-01T00:00:00Z'), 'Mars/Olympus')
+    expect(none).not.toContain('VTIMEZONE')
+    expect(none).toMatch(/DTSTART:20260\d{3}T\d{6}Z/)
   })
 
   test('Schema 47: Uhrzeiten, Erinnerung und Ergebnis an der Erledigung bleiben; alter Stand wird angehoben; ungültige Uhrzeit wird abgewiesen', async () => {
@@ -323,8 +357,9 @@ test.describe('Uhrzeit: Bildschirme', () => {
     await page.getByTestId('cal-confirm').click()
     const [download] = await Promise.all([page.waitForEvent('download'), page.getByTestId('cal-ics').click()])
     const text = readFileSync((await download.path()) as string, 'utf8')
-    const expected = await page.evaluate((d) => new Date(`${d}T20:00:00`).toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', today)
-    expect(text).toContain(`DTSTART:${expected}`)
+    const zone = await page.evaluate(() => Intl.DateTimeFormat().resolvedOptions().timeZone)
+    expect(text).toContain(`DTSTART;TZID=${zone}:${today.replace(/-/g, '')}T200000`)
+    expect(text).toContain(`BEGIN:VTIMEZONE\r\nTZID:${zone}\r\n`)
     expect(text).toContain('TRIGGER;RELATED=START:-PT15M')
     expect(text).toContain('TRIGGER;RELATED=START:PT8H0M')
   })
