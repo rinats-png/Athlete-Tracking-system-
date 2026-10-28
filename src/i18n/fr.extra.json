@@ -4366,7 +4366,8 @@
       "check": {
         "body": "Corps visible",
         "light": "Lumière suffisante",
-        "still": "Téléphone immobile"
+        "still": "Téléphone immobile",
+        "view": "Bon angle de vue"
       },
       "ok": "OK",
       "waiting": "pas encore",
@@ -4383,6 +4384,59 @@
         "hinge": "Flexion de hanche",
         "push": "Pousser",
         "pull": "Tirer"
+      },
+      "setupHint": {
+        "side": "{{name}} : place-toi de profil par rapport à la caméra, corps entier dans l'image.",
+        "front": "{{name}} : place-toi face à la caméra, corps entier dans l'image."
+      },
+      "missing": "Hors de l'image : {{parts}}",
+      "part": {
+        "nose": "Tête",
+        "shoulder": "Épaules",
+        "elbow": "Coudes",
+        "wrist": "Mains",
+        "hip": "Hanches",
+        "knee": "Genoux",
+        "ankle": "Pieds"
+      },
+      "viewWrong": {
+        "side": "La caméra ne te voit pas de profil. Tourne-toi de côté.",
+        "front": "La caméra ne te voit pas de face. Tourne-toi vers la caméra."
+      },
+      "viewUnclear": "Angle pas encore reconnu — épaules et hanches dans l'image.",
+      "startAnyway": "Compter sans les coches",
+      "viewLabel": {
+        "side": "filmer de profil",
+        "front": "filmer de face"
+      },
+      "ex": {
+        "sit_up": "Sit-up",
+        "crunch": "Crunch",
+        "jumping_jack": "Jumping jack"
+      },
+      "rom": "Amplitude {{deg}}°",
+      "phases": "excentrique {{ecc}} s · concentrique {{con}} s",
+      "phasesPlain": "aller {{a}} s · retour {{b}} s",
+      "lastRep": "Dernière rép. : {{text}}",
+      "tally": "{{feature}} : {{yes}} sur {{of}} rép.",
+      "feature": {
+        "depthReached": "Hanches plus basses que les genoux",
+        "noseAboveWrists": "Nez au-dessus des mains",
+        "wristsOverhead": "Mains au-dessus de la tête",
+        "flight": "Pieds décollés du sol"
+      },
+      "criterionTally": "{{criterion}} : atteinte sur {{yes}} de {{of}} rép.",
+      "criterion": {
+        "ipf_squat_depth": "Profondeur selon la règle de compétition IPF"
+      },
+      "unreviewed": "Règle non vérifiée · aperçu",
+      "say": {
+        "ready": "Prêt. Je compte.",
+        "count": "{{count}}",
+        "target": "{{count}}. Objectif atteint.",
+        "criterion": {
+          "ipf_squat_depth": "{{count}}. Profondeur de compétition non atteinte."
+        }
       }
     },
     "clock": {

@@ -4366,7 +4366,8 @@
       "check": {
         "body": "Kroppen synlig",
         "light": "Nok lys",
-        "still": "Telefonen står stille"
+        "still": "Telefonen står stille",
+        "view": "Riktig vinkel"
       },
       "ok": "oppfylt",
       "waiting": "ikke ennå",
@@ -4383,6 +4384,59 @@
         "hinge": "Hoftebøy",
         "push": "Press",
         "pull": "Trekk"
+      },
+      "setupHint": {
+        "side": "{{name}}: stå med siden mot kameraet, hele kroppen i bildet.",
+        "front": "{{name}}: stå med ansiktet mot kameraet, hele kroppen i bildet."
+      },
+      "missing": "Ikke i bildet: {{parts}}",
+      "part": {
+        "nose": "Hode",
+        "shoulder": "Skuldre",
+        "elbow": "Albuer",
+        "wrist": "Hender",
+        "hip": "Hofte",
+        "knee": "Knær",
+        "ankle": "Føtter"
+      },
+      "viewWrong": {
+        "side": "Kameraet ser deg ikke fra siden. Snu siden mot kameraet.",
+        "front": "Kameraet ser deg ikke forfra. Snu ansiktet mot kameraet."
+      },
+      "viewUnclear": "Vinkelen er ikke gjenkjent ennå — skuldre og hofte i bildet.",
+      "startAnyway": "Tell uten haker",
+      "viewLabel": {
+        "side": "film fra siden",
+        "front": "film forfra"
+      },
+      "ex": {
+        "sit_up": "Sit-up",
+        "crunch": "Crunch",
+        "jumping_jack": "Spreller"
+      },
+      "rom": "Bevegelsesutslag {{deg}}°",
+      "phases": "eksentrisk {{ecc}} s · konsentrisk {{con}} s",
+      "phasesPlain": "ut {{a}} s · tilbake {{b}} s",
+      "lastRep": "Siste rep: {{text}}",
+      "tally": "{{feature}}: {{yes}} av {{of}} rep",
+      "feature": {
+        "depthReached": "Hofte lavere enn kne",
+        "noseAboveWrists": "Nese over hendene",
+        "wristsOverhead": "Hender over hodet",
+        "flight": "Føtter fra gulvet"
+      },
+      "criterionTally": "{{criterion}}: nådd i {{yes}} av {{of}} rep",
+      "criterion": {
+        "ipf_squat_depth": "Dybde etter IPFs konkurranseregel"
+      },
+      "unreviewed": "Regel ikke gjennomgått · forhåndsvisning",
+      "say": {
+        "ready": "Klar. Jeg teller med.",
+        "count": "{{count}}",
+        "target": "{{count}}. Målet nådd.",
+        "criterion": {
+          "ipf_squat_depth": "{{count}}. Konkurransedybde ikke nådd."
+        }
       }
     },
     "clock": {

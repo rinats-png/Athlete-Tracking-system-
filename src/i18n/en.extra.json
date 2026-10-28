@@ -4366,7 +4366,8 @@
       "check": {
         "body": "Body visible",
         "light": "Enough light",
-        "still": "Phone is still"
+        "still": "Phone is still",
+        "view": "Right view"
       },
       "ok": "met",
       "waiting": "not yet",
@@ -4383,6 +4384,59 @@
         "hinge": "Hip hinge",
         "push": "Push",
         "pull": "Pull"
+      },
+      "setupHint": {
+        "side": "{{name}}: stand side-on to the camera, whole body in frame.",
+        "front": "{{name}}: face the camera, whole body in frame."
+      },
+      "missing": "Not in frame: {{parts}}",
+      "part": {
+        "nose": "Head",
+        "shoulder": "Shoulders",
+        "elbow": "Elbows",
+        "wrist": "Hands",
+        "hip": "Hips",
+        "knee": "Knees",
+        "ankle": "Feet"
+      },
+      "viewWrong": {
+        "side": "The camera does not see you from the side. Turn side-on to the camera.",
+        "front": "The camera does not see you from the front. Turn to face the camera."
+      },
+      "viewUnclear": "View not recognised yet — get shoulders and hips in frame.",
+      "startAnyway": "Count without checks",
+      "viewLabel": {
+        "side": "film from the side",
+        "front": "film from the front"
+      },
+      "ex": {
+        "sit_up": "Sit-up",
+        "crunch": "Crunch",
+        "jumping_jack": "Jumping jack"
+      },
+      "rom": "Range {{deg}}°",
+      "phases": "eccentric {{ecc}} s · concentric {{con}} s",
+      "phasesPlain": "out {{a}} s · back {{b}} s",
+      "lastRep": "Last rep: {{text}}",
+      "tally": "{{feature}}: {{yes}} of {{of}} reps",
+      "feature": {
+        "depthReached": "Hips below knees",
+        "noseAboveWrists": "Nose above hands",
+        "wristsOverhead": "Hands above head",
+        "flight": "Feet off the ground"
+      },
+      "criterionTally": "{{criterion}}: reached in {{yes}} of {{of}} reps",
+      "criterion": {
+        "ipf_squat_depth": "Depth per IPF competition rule"
+      },
+      "unreviewed": "Rule not reviewed · preview",
+      "say": {
+        "ready": "Ready. I'm counting.",
+        "count": "{{count}}",
+        "target": "{{count}}. Target reached.",
+        "criterion": {
+          "ipf_squat_depth": "{{count}}. Competition depth not reached."
+        }
       }
     },
     "clock": {

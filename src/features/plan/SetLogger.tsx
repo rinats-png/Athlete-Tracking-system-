@@ -11,7 +11,7 @@ import { blockText } from '@/features/plan/planText'
 import { cn } from '@/lib/utils'
 import { exerciseStageImage } from '@/data/visuals'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
-import { patternForExercise } from '@/domain/repCounter'
+import { cameraRuleFor } from '@/domain/repCounter'
 import { RestRing } from '@/features/workout/RestRing'
 import { SetStage } from '@/features/workout/SetStage'
 import { announce, cueCount, cueDone } from '@/lib/workoutCues'
@@ -436,7 +436,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         targetReps: firstNumber(reps),
         summary: [values.weightKg != null ? `${values.weightKg} kg` : null, values.reps != null ? `× ${values.reps}` : null].filter(Boolean).join(' '),
         last: lastSet ? t('workout.focus.last', { value: [lastSet.weightKg != null ? `${lastSet.weightKg} kg` : '', lastSet.reps != null ? `× ${lastSet.reps}` : '', lastSet.durationS != null ? `${lastSet.durationS} s` : ''].filter(Boolean).join(' ') }) : null,
-        countable: fieldsOf(i, p).includes('reps') ? patternForExercise(ex?.patterns) : null,
+        countable: fieldsOf(i, p).includes('reps') ? cameraRuleFor(c.id, ex?.patterns) : null,
         barbell: fieldsOf(i, p).includes('weightKg') && (ex?.equipment ?? []).includes('eq_barbell'),
         // Nur für den ersten Satz der Übung: der Hinweis gilt der Einheit, nicht jedem Satz.
         progression: (() => {
@@ -597,7 +597,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       {camera && focus && (
         <Suspense fallback={null}>
           <CameraCounter
-            pattern={focus.countable as NonNullable<typeof focus.countable>}
+            rule={focus.countable as NonNullable<typeof focus.countable>}
             name={focus.name}
             target={focus.targetReps}
             onClose={() => setCamera(false)}
