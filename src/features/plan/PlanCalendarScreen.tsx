@@ -19,6 +19,7 @@ import { deviceTimeZone } from '@/lib/trainingReminders'
 import { syncAssignedMoves } from '@/lib/assignSync'
 import type { StoredTrainingBlock } from '@/lib/store/localStore'
 import { downloadFile } from '@/lib/export/csv'
+import { CalendarFeedPanel } from '@/features/plan/CalendarFeedPanel'
 import { cn } from '@/lib/utils'
 
 /**
@@ -354,6 +355,9 @@ export function PlanCalendarScreen() {
           </ul>
         </Panel>
       )}
+
+      {/* Kalender-Abo (webcal): eine Richtung, braucht Konto und Netz. */}
+      <CalendarFeedPanel block={block} />
 
       {/*
         Das Verschiebe-Feld klebt knapp über der Navigationsleiste (am Desktop,

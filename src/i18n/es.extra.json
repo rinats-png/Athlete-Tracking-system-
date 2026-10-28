@@ -3486,6 +3486,41 @@
       }
     }
   },
+  "calFeed": {
+    "title": "Suscribirse al calendario",
+    "intro": "Tus sesiones como suscripción en el calendario de Apple, Google u Outlook. En un solo sentido: los cambios en KYDON llegan solos, los cambios en el calendario no vuelven. El calendario se recarga solo cada pocas horas; Google puede tardar hasta 24 horas.",
+    "secret": "Quien conozca la dirección ve tus sesiones. No la compartas; «Renovar dirección» invalida la anterior.",
+    "needAccount": "La suscripción necesita una cuenta y conexión: tus sesiones se guardan entonces en nuestro servidor para que tu calendario pueda recogerlas. El plan y las mediciones en el dispositivo siguen funcionando sin conexión.",
+    "offline": "Sin conexión no se puede activar ni cambiar la suscripción.",
+    "titles": "Título en el calendario",
+    "titleNeutral": "Neutro: «Entrenamiento»",
+    "titleNamed": "Con el nombre de la sesión",
+    "titlesNote": "La suscripción solo contiene día, hora, duración y título — sin notas, sin valores, sin datos de salud.",
+    "neutralTitle": "Entrenamiento",
+    "enable": "Activar suscripción",
+    "active": "Suscripción activada",
+    "address": "Dirección de la suscripción",
+    "open": "Abrir en el calendario",
+    "copy": "Copiar dirección",
+    "copied": "Dirección copiada.",
+    "copyFailed": "No se pudo copiar — selecciona la dirección de arriba y cópiala.",
+    "googleHint": "Google Calendar: «Otros calendarios» → «Desde URL» y pega la dirección.",
+    "lost": "La suscripción está activada, pero este dispositivo no conoce la dirección (otro dispositivo o almacenamiento borrado). «Renovar dirección» crea una nueva; la anterior deja de ser válida.",
+    "updated": "Último envío: {{time}}",
+    "renew": "Renovar dirección",
+    "renewConfirm": "¿Crear una dirección nueva? La anterior deja de funcionar al instante; tendrás que añadir de nuevo la suscripción en tu calendario.",
+    "stop": "Terminar suscripción",
+    "stopConfirm": "¿Terminar la suscripción? Tus sesiones se borran del servidor. Elimina el calendario suscrito en tu app de calendario.",
+    "cancel": "Cancelar",
+    "err": {
+      "unavailable": "No hay servidor configurado — la suscripción no está disponible aquí.",
+      "offline": "Ahora mismo no funciona sin conexión.",
+      "not_signed_in": "Inicia sesión, por favor.",
+      "too_large": "El plan es demasiado grande para la suscripción (más de 512 KB).",
+      "missing": "Ya no hay suscripción en el servidor. Actívala de nuevo.",
+      "failed": "No ha funcionado. Inténtalo más tarde."
+    }
+  },
   "cal": {
     "title": "Calendario del plan",
     "intro": "Tus sesiones con fecha. Toca o arrastra y elige un día: mueve sesiones sueltas libremente, incluso entre semanas.",

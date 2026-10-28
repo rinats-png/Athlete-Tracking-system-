@@ -3486,6 +3486,41 @@
       }
     }
   },
+  "calFeed": {
+    "title": "Subscribe to calendar",
+    "intro": "Your sessions as a subscription in Apple, Google or Outlook calendar. One way only: changes in KYDON arrive by themselves, changes in the calendar do not come back. The calendar reloads on its own every few hours; Google can take up to 24 hours.",
+    "secret": "Anyone who knows the address can see your sessions. Do not share it; «Renew address» makes the old one invalid.",
+    "needAccount": "The subscription needs an account and a connection: your sessions are then stored on our server so your calendar can fetch them. Plan and measuring on the device keep working offline.",
+    "offline": "Without a connection the subscription cannot be turned on or changed.",
+    "titles": "Title in the calendar",
+    "titleNeutral": "Neutral: «Training»",
+    "titleNamed": "With the session name",
+    "titlesNote": "The subscription only contains day, time, duration and the title — no notes, no values, no health data.",
+    "neutralTitle": "Training",
+    "enable": "Turn on subscription",
+    "active": "Subscription on",
+    "address": "Subscription address",
+    "open": "Open in calendar",
+    "copy": "Copy address",
+    "copied": "Address copied.",
+    "copyFailed": "Copying did not work — select the address above and copy it.",
+    "googleHint": "Google Calendar: «Other calendars» → «From URL» and paste the address.",
+    "lost": "The subscription is on, but this device does not know the address (other device or storage cleared). «Renew address» creates a new one; the old one becomes invalid.",
+    "updated": "Last sent: {{time}}",
+    "renew": "Renew address",
+    "renewConfirm": "Create a new address? The old one stops working immediately; you need to add the subscription again in your calendar.",
+    "stop": "End subscription",
+    "stopConfirm": "End subscription? Your sessions are deleted from the server. Remove the subscribed calendar in your calendar app.",
+    "cancel": "Cancel",
+    "err": {
+      "unavailable": "No server configured — the subscription is not available here.",
+      "offline": "This does not work without a connection right now.",
+      "not_signed_in": "Please sign in.",
+      "too_large": "The plan is too large for the subscription (over 512 KB).",
+      "missing": "There is no subscription on the server any more. Turn it on again.",
+      "failed": "That did not work. Please try again later."
+    }
+  },
   "cal": {
     "title": "Plan calendar",
     "intro": "Your sessions with dates. Tap or drag, then pick a day — move single sessions freely, even across weeks.",

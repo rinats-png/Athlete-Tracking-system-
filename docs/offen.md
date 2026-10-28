@@ -46,7 +46,6 @@ Stand: 28. Oktober 2026
 | Kamera: IPF-Tiefenregel am Volltext gegenlesen und prüfen lassen (Name, Datum); weitere Technikgrenzen nur mit Quelle (z. B. Klimmzug-Streckung, Bankdrücken) | bis dahin Tiefe nur im Vorschaubau, alles andere nur als Messwert (`src/data/cameraExercises.ts`) |
 | Kamera-Zähler an echten Aufnahmen prüfen (je Übung ein kurzes Video, seitlich/von vorn) | Zählung und Merkmale bisher nur an synthetischen Körperpunkten geprüft |
 | Zielpace aus Test fachlich prüfen (Riegel, `data/paceRules.ts`) und ggf. eine belegte Trainingstempo-Regel (Schwelle, CS-Anteil) liefern | bis dahin nur Vorschau, nur 1,5–42,2 km |
-| webcal-Abo (echtes Abo, Entscheidung des Auftraggebers 28.10.: bauen) | in Arbeit; Variante a und b gebaut |
 
 ## Wartet auf mich
 
@@ -63,7 +62,7 @@ Stand: 28. Oktober 2026
 
 - Erledigt am 27.10.: 7, 8, 9, 10, 11, 12, 14, 18, 20.
 - Gebaut am 27.10. (Schema 47), Server noch nicht eingespielt: 17 (Verschiebungen und Sätze beim Trainer), 19 (Uhrzeit und Erinnerung).
-- Erledigt am 27.10. auch 4 (Inhalte der Bibliothek in 8 Sprachen; fachliches Gegenlesen durch Muttersprachler steht aus, Wall-Ball «Kurzhantel-Ball» → Seed-Autor). webcal-Abo: entschieden (bauen), in Arbeit.
+- Erledigt am 27.10. auch 4 (Inhalte der Bibliothek in 8 Sprachen; fachliches Gegenlesen durch Muttersprachler steht aus, Wall-Ball «Kurzhantel-Ball» → Seed-Autor). webcal-Abo: gebaut 28.10. (Abschnitt unten).
 - Nur bei Rechteklärung: 13 (Medien).
 - Befund an den Seed-Autor (Bereich 7): Entlastungswochen von HYROX Performance 12 W und Powerlifting Peak 8 W liegen außerhalb des Bandes ihrer Regel.
 
@@ -114,3 +113,14 @@ gestrichen).
 - Offen: belegter Messfehler (TEM/SWC) für Reaktionszeit am Touch-Bildschirm aus der Literatur — keiner hinterlegt, nichts erfunden; bis dahin «keine Aussage» unter vier Messungen auf demselben Gerät.
 - Offen: Trainernachweis (`coachProof.ts`), Hinweise (`insightEngine.ts`) und Fragen an KYDON nehmen bei Reaktionszeit den Messfehler jetzt vom jüngsten Gerät, vergleichen erste/letzte Messung aber noch nicht gerätegetrennt.
 - Offen (Rechtstext, Freigabe): Datenschutzerklärung de/en um «Kamera und Video (nur auf dem Gerät)» ergänzt (Stand 28.10.2026 belassen) — bitte gegenlesen (die übrigen Sprachen lesen die englische Fassung).
+
+## Kalender-Abo (webcal), gebaut 28.10.
+
+Entscheidung des Auftraggebers: echtes Abo (die Zeile «webcal-Abo: echtes Abo … oder kostenlos ohne Server» unter «Wartet auf dich» ist damit entschieden). Gebaut ohne Schemaänderung im Client; Einzelheiten `docs/kalender-erinnerung.md` → «Kalender-Abo (webcal), gebaut».
+
+| Was | Stand |
+|---|---|
+| Migration `supabase/migrations/20261028100000_calendar_feed.sql` einspielen | steht aus (SQL-Editor) |
+| Edge Function `calendar-feed` mit `--no-verify-jwt` ausliefern, danach Abruf prüfen (404 unbekannt, `text/calendar` bekannt) | steht aus |
+| Datenschutzerklärung, Abschnitt «Kalender-Abo» (de/en) freigeben | Text steht in `src/features/legal/texts.ts`, Freigabe des Auftraggebers |
+| An echten Kalendern prüfen (Apple, Google «Per URL», Outlook): Laden, Aktualisieren, neutrale Titel, Uhrzeit mit TZID | nach dem Ausliefern |
