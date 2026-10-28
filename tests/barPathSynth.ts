@@ -25,6 +25,8 @@ export interface SynthParams {
   fps?: number
   /** Zeitversatz des ersten Bildes (0 … 1/fps). */
   phase?: number
+  /** Schwankung der Bildzeitpunkte in ms (variable Bildrate wie bei Telefonen), gleichverteilt ±. */
+  jitterMs?: number
   /** Drehung der Hantelachse zur Kamera in Grad (Ellipse). */
   tiltDeg?: number
   noise?: number
@@ -128,6 +130,7 @@ export function synthBarVideo(params: SynthParams = {}): SynthVideo {
     height: 360,
     fps: 60,
     phase: 0,
+    jitterMs: 0,
     tiltDeg: 15,
     noise: 6,
     blur: true,
@@ -138,7 +141,7 @@ export function synthBarVideo(params: SynthParams = {}): SynthVideo {
   const R = rng(p.seed)
   const { end } = barTrajectory(p, [0])
   const n = Math.floor((end + 0.5) * p.fps)
-  const t = Array.from({ length: n }, (_, i) => p.phase + i / p.fps)
+  const t = Array.from({ length: n }, (_, i) => p.phase + i / p.fps + (i > 0 ? (R.next() * 2 - 1) * p.jitterMs * 1e-3 : 0))
   const traj = barTrajectory(p, t)
   const W = p.width
   const H = p.height
