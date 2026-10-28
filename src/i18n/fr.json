@@ -1165,7 +1165,12 @@
     "emptyTitle": "Pas encore d'historique",
     "emptyBody": "Dès que des résultats existent, l'évolution par test apparaît ici.",
     "observations": "Observations",
-    "observationsHint": "Récupération, environnement, capteurs, corps — enregistrés, pas évalués."
+    "observationsHint": "Récupération, environnement, capteurs, corps — enregistrés, pas évalués.",
+    "withinNoise": "Aucun changement établi",
+    "noVerdict": "Pas de conclusion",
+    "errorBasis": "Ton erreur de mesure : {{error}} %, établi à partir de {{detect}} %",
+    "errorUnknown": "Erreur de mesure encore inconnue (à partir de 4 mesures) – donc ni meilleur ni moins bon.",
+    "deviceOnly": "Uniquement les mesures sur cet appareil : {{device}}. Les autres appareils mesurent différemment et ne sont pas comparés."
   },
   "calendar": {
     "eyebrow": "Historique",
@@ -1285,7 +1290,8 @@
     "cardSentenceNone": "Aucun changement au-delà de ta propre variation. Et aucun d'inventé.",
     "cardProven": "établi",
     "cardWithinNoise": "dans la variation",
-    "cardProfile": "Profil"
+    "cardProfile": "Profil",
+    "noVerdict": "Pas de conclusion pour {{count}} autres tests : ton erreur de mesure y est encore inconnue (à partir de 4 mesures ; pour le temps de réaction, sur le même appareil)."
   },
   "orb": {
     "alt": "Profil de performance sous forme de figure : valeur {{score}}, d'après {{rated}} axes sur {{total}} avec référence sourcée.",

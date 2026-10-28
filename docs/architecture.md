@@ -310,6 +310,7 @@ ein zweiter gebaut.
 | Gesundheitsdaten verschlüsseln | `src/lib/health/crypto.ts` |
 | Erinnerungen versenden | Edge Function `push` + Cron |
 | Termine eines Blocks (Datum, Uhrzeit, Verschiebung) und Erinnerungszeitpunkte | `src/domain/trainingBlock.ts` (`occurrences`), `src/domain/trainingReminder.ts`; Ortszeit → Zeitpunkt nur in `src/lib/trainingReminders.ts` |
+| Kalenderdatei des Plans (UID, SEQUENCE, Absagen, «Plan seit Export geändert») | `src/lib/export/ics.ts` (`buildPlanIcs`), `src/lib/export/icsSync.ts` (`planExport`); Merkzettel `src/lib/calendarExport.ts` (`kydon.calendar.export.v1`) |
 | Farben, Flächen, Tiefe | `src/styles/theme.css` (Tokens) |
 | Vertrag einer abgeleiteten Kennzahl (Stichprobe, Konfidenz, Warnungen, Fassung) | `src/domain/metricContract.ts` → `buildMetric()` |
 | Hinweise (Regeln, Belege, Sperrfristen, Zustand) | `src/domain/insightEngine.ts` (`INSIGHT_RULES`); Zustand in `athlete.insightState` |

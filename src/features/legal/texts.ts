@@ -64,6 +64,12 @@ const privacyDe: LegalDocument = {
       ],
     },
     {
+      heading: 'Kamera und Video (nur auf dem Gerät)',
+      body: [
+        'Kamerazählung, Laufanalyse und Hantelweg werten Kamerabilder und Videos ausschliesslich auf deinem Gerät aus. Nichts davon wird hochgeladen — weder an uns noch an Dritte; auch das Erkennungsmodell liefert die App selbst mit. Gespeichert werden höchstens Kennzahlen (z. B. Wiederholungen, Winkel, Tempo), keine Bilder und kein Video. Gespeicherte Kennzahlen behandelt die App wie deine übrigen Messwerte (siehe «Was auf deinem Gerät liegt» und «Abgleich mit deinem Konto»).',
+      ],
+    },
+    {
       heading: 'Konto und Anmeldung',
       body: [
         'Für die Anmeldung verarbeiten wir deine E-Mail-Adresse, einen kryptografischen Hash deines Passworts sowie Zeitpunkt der Registrierung und der letzten Anmeldung. Dein Passwort im Klartext wird weder gespeichert noch an uns übertragen; es geht verschlüsselt an den Anmeldedienst und wird dort als Hash abgelegt.',
@@ -215,6 +221,12 @@ const privacyEn: LegalDocument = {
       body: [
         'Your measurements, profile, notes, training focuses and evidence photos are stored first in your browser (localStorage and IndexedDB). That is why measuring works offline. This data is yours.',
         'If you clear your browser data, the app restores at your next sign-in whatever was synced with your account. If you have turned sync off, the export is your only backup; that is why the app reminds you of it.',
+      ],
+    },
+    {
+      heading: 'Camera and video (on the device only)',
+      body: [
+        'Camera rep counting, running analysis and bar path analyse camera images and videos exclusively on your device. None of it is uploaded — neither to us nor to third parties; the app also ships the detection model itself. At most key figures are stored (e.g. repetitions, angles, velocity) — no images and no video. Stored key figures are treated like your other measurements (see «What lives on your device» and «Sync with your account»).',
       ],
     },
     {

@@ -1,5 +1,5 @@
 import type { StoredWorkout } from '@/lib/store/localStore'
-import { forgottenElapsedS, type ActiveWorkout } from './activeWorkout'
+import { forgottenAssumedPlanned, forgottenElapsedS, type ActiveWorkout } from './activeWorkout'
 import { workoutFromSets, type SetLogEntry } from './setLog'
 
 /**
@@ -14,10 +14,18 @@ import { workoutFromSets, type SetLogEntry } from './setLog'
  *
  * Kein Satz und weniger als eine Minute: nichts zu sichern, nur beenden.
  *
+ * Lange geplante Einheit (über drei Stunden, `activeWorkout.ts`): gesichert
+ * erst nach geplanter Dauer + Puffer, mit der Zeit bis zur geplanten Dauer,
+ * wenn bis dahin nichts angetippt wurde — die Notiz sagt dann, dass die Zeit
+ * angenommen ist (`notePlanned`).
+ *
  * Rein: Zeit, Kennungen und Notiz werden übergeben.
  */
-export function forgottenWorkout(w: ActiveWorkout, ctx: { id: string; now: string; newId: () => string; legacyOf: (exerciseId: string) => string | undefined; note: string }): StoredWorkout | null {
-  const seconds = forgottenElapsedS(w)
+export function forgottenWorkout(w: ActiveWorkout, ctx: { id: string; now: string; newId: () => string; legacyOf: (exerciseId: string) => string | undefined; note: string; notePlanned?: string }): StoredWorkout | null {
+  const nowMs = Date.parse(ctx.now)
+  const at = Number.isFinite(nowMs) ? nowMs : undefined
+  const seconds = forgottenElapsedS(w, at)
+  const note = forgottenAssumedPlanned(w, at) && ctx.notePlanned ? ctx.notePlanned : ctx.note
   const sets = setsOf(w.data)
   if (sets.length === 0 && seconds < 60) return null
   const day = new Date(w.lastActiveAt ?? w.startedAt).toISOString().slice(0, 10)
@@ -31,7 +39,7 @@ export function forgottenWorkout(w: ActiveWorkout, ctx: { id: string; now: strin
     durationMin,
     rpe: null,
     diarySessionId: null,
-    note: ctx.note.slice(0, 500),
+    note: note.slice(0, 500),
     createdAt: ctx.now,
     updatedAt: ctx.now,
   }

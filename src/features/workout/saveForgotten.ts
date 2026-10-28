@@ -1,5 +1,5 @@
 import i18n from 'i18next'
-import type { ActiveWorkout } from '@/domain/activeWorkout'
+import { forgottenAssumedPlanned, type ActiveWorkout } from '@/domain/activeWorkout'
 import { forgottenWorkout, setsOf } from '@/domain/forgottenWorkout'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
 import { loadExtra } from '@/i18n'
@@ -16,14 +16,16 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
   const cur = readActiveWorkout()
   if (!cur || cur.startedAt !== w.startedAt || cur.path !== w.path) return
   await loadExtra()
+  const now = new Date()
   const entry = forgottenWorkout(cur, {
     id: newId(),
-    now: new Date().toISOString(),
+    now: now.toISOString(),
     newId,
     legacyOf: (id) => REGISTRY_TO_LEGACY[id],
     note: i18n.t('workout.forgotten.note'),
+    notePlanned: i18n.t('workout.forgotten.notePlanned', { min: cur.plannedMin ?? 0 }),
   })
   if (entry) saveWorkout(entry)
   writeActiveWorkout(null)
-  if (entry) writeAutoSaved({ title: cur.title, minutes: entry.durationMin ?? 0, sets: setsOf(cur.data).length })
+  if (entry) writeAutoSaved({ title: cur.title, minutes: entry.durationMin ?? 0, sets: setsOf(cur.data).length, planned: forgottenAssumedPlanned(cur, now.getTime()) })
 }

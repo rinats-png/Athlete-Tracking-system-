@@ -80,6 +80,20 @@ test.describe('Die Datenschutzerklärung beschreibt, was der Code tut', () => {
     expect(text).toContain('nie hinter einer Bezahlschranke')
   })
 
+  test('sie sagt, dass Kamera und Video nur auf dem Gerät ausgewertet und höchstens Kennzahlen gespeichert werden', () => {
+    const de = privacyDocument('de')
+    const en = privacyDocument('en')
+    const deText = de.sections.flatMap((s) => s.body).join(' ')
+    const enText = en.sections.flatMap((s) => s.body).join(' ')
+    expect(deText).toContain('Kamerazählung, Laufanalyse und Hantelweg werten Kamerabilder und Videos ausschliesslich auf deinem Gerät aus')
+    expect(deText).toContain('Nichts davon wird hochgeladen')
+    expect(deText).toContain('Gespeichert werden höchstens Kennzahlen')
+    expect(deText).toContain('keine Bilder und kein Video')
+    expect(enText).toContain('exclusively on your device. None of it is uploaded')
+    expect(enText).toContain('no images and no video')
+    expect(de.updated).toBe('Stand: 28. Oktober 2026')
+  })
+
   test('sie behauptet keine Cookies, weil die App keine setzt', async ({ page }) => {
     const text = privacyDocument('de')
       .sections.flatMap((s) => s.body)

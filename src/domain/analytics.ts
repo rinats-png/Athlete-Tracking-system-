@@ -3,7 +3,8 @@ import { lookupPercentile } from '@/domain/benchmark'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { assessQuality } from '@/domain/dataQuality'
 import { coveredDimensions } from '@/domain/assessment'
-import { judgeChange, typicalErrorPercent } from '@/domain/change'
+import { comparableDevice, comparableResults, judgeChange, typicalErrorPercent, type ChangeJudgement } from '@/domain/change'
+import { sameDevice } from '@/domain/reactionTime'
 import type { PerformanceDimension } from '@/types/domain'
 import type { StoredAssessment, AthleteData, StoredResult } from '@/lib/store/localStore'
 
@@ -45,6 +46,11 @@ export interface Trend {
   spanDays: number
   firstPerformedAt: string | null
   lastPerformedAt: string | null
+  /**
+   * Gerätegebundener Test: das Gerät, auf dessen Messungen sich Trend und
+   * Messfehler beziehen (`comparableDevice`); sonst null.
+   */
+  device: string | null
 }
 
 /** Ab wie vielen Messungen eine Regression überhaupt etwas aussagt. */
@@ -61,6 +67,7 @@ const emptyTrend = (points: number): Trend => ({
   spanDays: 0,
   firstPerformedAt: null,
   lastPerformedAt: null,
+  device: null,
 })
 
 /**
@@ -81,11 +88,11 @@ const emptyTrend = (points: number): Trend => ({
  */
 export function testTrend(results: StoredResult[], testSlug: string): Trend {
   const test = getTest(testSlug)
-  const series = results
-    .filter((r) => r.testSlug === testSlug && r.score != null)
-    .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+  // Gerätegebundene Tests: nur die Messungen auf einem Gerät (change.ts).
+  const device = comparableDevice(results, testSlug)
+  const series = comparableResults(results, testSlug, device)
 
-  if (!test || series.length < MIN_TREND_POINTS) return emptyTrend(series.length)
+  if (!test || series.length < MIN_TREND_POINTS) return { ...emptyTrend(series.length), device }
 
   const t0 = new Date(series[0].performedAt).getTime()
   const days = series.map((r) => (new Date(r.performedAt).getTime() - t0) / 86_400_000)
@@ -93,14 +100,14 @@ export function testTrend(results: StoredResult[], testSlug: string): Trend {
 
   const spanDays = days[days.length - 1]
   // Alle Messungen am selben Tag: kein Zeitverlauf, also kein Trend.
-  if (spanDays <= 0) return emptyTrend(series.length)
+  if (spanDays <= 0) return { ...emptyTrend(series.length), device }
 
   const n = days.length
   const meanX = days.reduce((a, b) => a + b, 0) / n
   const meanY = values.reduce((a, b) => a + b, 0) / n
   const sxx = days.reduce((sum, x) => sum + (x - meanX) ** 2, 0)
   const sxy = days.reduce((sum, x, i) => sum + (x - meanX) * (values[i] - meanY), 0)
-  if (sxx === 0 || meanY === 0) return emptyTrend(series.length)
+  if (sxx === 0 || meanY === 0) return { ...emptyTrend(series.length), device }
 
   const slopePerDay = sxy / sxx
   const syy = values.reduce((sum, y) => sum + (y - meanY) ** 2, 0)
@@ -113,7 +120,7 @@ export function testTrend(results: StoredResult[], testSlug: string): Trend {
   const percentPer30Days = Math.round(directed * 100) / 100
   const changeOverSpanPercent = Math.round(((directed * spanDays) / 30) * 10) / 10
 
-  const typical = typicalErrorPercent(results, testSlug)
+  const typical = typicalErrorPercent(results, testSlug, device)
   const { verdict, detectablePercent } = judgeChange(changeOverSpanPercent, typical)
   const label: TrendLabel =
     verdict === 'better'
@@ -135,6 +142,7 @@ export function testTrend(results: StoredResult[], testSlug: string): Trend {
     spanDays: Math.round(spanDays),
     firstPerformedAt: series[0].performedAt,
     lastPerformedAt: series[series.length - 1].performedAt,
+    device,
   }
 }
 
@@ -147,6 +155,8 @@ export interface BaselineComparison {
   /** Richtungsbereinigt: positiv heisst besser geworden. */
   changePercent: number | null
   daysBetween: number
+  /** Gerätegebundener Test: nur Messungen auf diesem Gerät (change.ts); sonst null. */
+  device: string | null
 }
 
 /**
@@ -167,11 +177,13 @@ export function baselineComparisons(results: StoredResult[]): BaselineComparison
   }
 
   const out: BaselineComparison[] = []
-  for (const [testSlug, list] of bySlug) {
-    if (list.length < 2) continue
+  for (const [testSlug] of bySlug) {
     const test = getTest(testSlug)
     if (!test) continue
-    const sorted = [...list].sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+    // Gerätegebundene Tests: erste und letzte Messung auf demselben Gerät.
+    const device = comparableDevice(results, testSlug)
+    const sorted = comparableResults(results, testSlug, device)
+    if (sorted.length < 2) continue
     const baseline = sorted[0]
     const current = sorted[sorted.length - 1]
     const from = baseline.score as number
@@ -190,6 +202,7 @@ export function baselineComparisons(results: StoredResult[]): BaselineComparison
         (new Date(current.performedAt).getTime() - new Date(baseline.performedAt).getTime()) /
           86_400_000,
       ),
+      device,
     })
   }
   return out.sort((a, b) => (b.changePercent ?? 0) - (a.changePercent ?? 0))
@@ -204,6 +217,12 @@ export interface AssessmentComparisonRow {
   changePercent: number | null
   /** Nur in einem der beiden Termine gemessen — nicht vergleichbar. */
   onlyIn: 'before' | 'after' | null
+  /** Gerätegebundener Test auf zwei verschiedenen Geräten gemessen — nicht vergleichbar. */
+  otherDevice: boolean
+  /** Eigener Messfehler (change.ts), am Gerät der späteren Messung; null = unbekannt. */
+  typicalErrorPercent: number | null
+  /** Urteil gegen den Messfehler; null ohne Veränderung. */
+  verdict: ChangeJudgement | null
 }
 
 /**
@@ -228,11 +247,18 @@ export function compareAssessments(
       const b = before.find((r) => r.testSlug === testSlug) ?? null
       const a = after.find((r) => r.testSlug === testSlug) ?? null
 
+      // Gerätegebunden (Reaktionszeit am Bildschirm): zwei Geräte sind zwei Messungen, kein Verlauf.
+      const critical = test?.deviceBound === 'critical'
+      const devB = (b?.context?.equipment ?? '').trim()
+      const devA = (a?.context?.equipment ?? '').trim()
+      const otherDevice = critical && b != null && a != null && (devA !== '' || devB !== '') && !sameDevice(devB, devA)
+
       let changePercent: number | null = null
-      if (test && b?.score != null && a?.score != null && b.score !== 0) {
+      if (test && !otherDevice && b?.score != null && a?.score != null && b.score !== 0) {
         const raw = ((a.score - b.score) / Math.abs(b.score)) * 100
         changePercent = Math.round((test.direction === 'lower_is_better' ? -raw : raw) * 10) / 10
       }
+      const typical = changePercent == null ? null : typicalErrorPercent(data.results, testSlug, critical ? devA || null : null)
 
       return {
         testSlug,
@@ -240,6 +266,9 @@ export function compareAssessments(
         after: a,
         changePercent,
         onlyIn: b && !a ? 'before' : a && !b ? 'after' : null,
+        otherDevice,
+        typicalErrorPercent: typical,
+        verdict: changePercent == null ? null : judgeChange(changePercent, typical).verdict,
       }
     })
     .sort((x, y) => (y.changePercent ?? -Infinity) - (x.changePercent ?? -Infinity))

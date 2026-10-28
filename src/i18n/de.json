@@ -1165,7 +1165,12 @@
     "emptyTitle": "Noch kein Verlauf",
     "emptyBody": "Sobald Ergebnisse da sind, erscheint hier die Entwicklung je Test.",
     "observations": "Beobachtungswerte",
-    "observationsHint": "Erholung, Umgebung, Sensorik, Körper — erfasst, nicht bewertet."
+    "observationsHint": "Erholung, Umgebung, Sensorik, Körper — erfasst, nicht bewertet.",
+    "withinNoise": "Keine belegte Veränderung",
+    "noVerdict": "Keine Aussage",
+    "errorBasis": "Dein Messfehler: {{error}} %, belegt ab {{detect}} %",
+    "errorUnknown": "Messfehler noch unbekannt (ab 4 Messungen) – darum weder besser noch schlechter.",
+    "deviceOnly": "Nur Messungen auf diesem Gerät: {{device}}. Andere Geräte messen anders und werden nicht verglichen."
   },
   "calendar": {
     "eyebrow": "Verlauf",
@@ -1285,7 +1290,8 @@
     "cardSentenceNone": "Keine Veränderung über der eigenen Schwankung. Und keine erfunden.",
     "cardProven": "belegt",
     "cardWithinNoise": "innerhalb der Schwankung",
-    "cardProfile": "Profil"
+    "cardProfile": "Profil",
+    "noVerdict": "Bei {{count}} weiteren Tests keine Aussage: dein Messfehler ist dort noch unbekannt (ab 4 Messungen; bei der Reaktionszeit auf demselben Gerät)."
   },
   "orb": {
     "alt": "Leistungsprofil als Form: Wert {{score}}, aus {{rated}} von {{total}} Achsen mit belegter Referenz.",

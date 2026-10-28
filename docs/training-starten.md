@@ -166,6 +166,22 @@ offen. Ohne Satz und unter einer Minute wird nur beendet. Die Leiste zeigt
 nie mehr als die erfasste Zeit; ein Hinweis nennt, was gesichert wurde.
 Keine Schemaänderung (Version bleibt 47).
 
+**Ausnahme lange Einheit (28.10.2026).** Ist eine Einheit länger als drei
+Stunden geplant (`plannedDurationMin`, z. B. Rad drinnen im Zeit-Vollbild,
+bei dem man nichts antippt), greift das automatische Sichern erst nach
+geplanter Dauer + 60 min Puffer seit dem Start (`LONG_SESSION_BUFFER_MIN`,
+`forgottenAfterMs` in `src/domain/activeWorkout.ts`); die 3 h ohne Aktivität
+gelten zusätzlich weiter. Puffer: Ein-/Ausfahren, Verpflegungs- und
+Toilettenpausen, später Beginn nach «Start» liegen im Bereich von Minuten bis
+etwa einer halben Stunde; eine volle Stunde darüber ohne Tipp ist eher
+vergessen als trainiert — Produktfestlegung, keine Studie. Gesichert wird
+dann die Zeit bis zur letzten Aktivität, mindestens aber die Laufzeit bis zur
+geplanten Dauer (nie darüber, Pausen abgezogen) — sonst verschwände genau die
+Einheit ohne Tipp mit null Minuten. Eintrag und Hinweis nennen die Zeit
+«angenommen, bitte prüfen». Die geplante Dauer trägt der Player in den
+Zwischenstand ein (`plannedMin`, `kydon.workout.active.v1`, kein
+Schemafeld). Prüffall `tests/langeEinheit.spec.ts`.
+
 **F7.** Der freie Timer bleibt eigener Eintrag unter «Training»
 (`quick-timer` in den Schnellstarts) und steht nicht im Startweg.
 
@@ -176,9 +192,6 @@ unverändert (fest eingebaute Stimmen, F5, laufen getrennt).
 
 - Vergessene Sitzung ohne RPE ins Tagebuch (Last) bräuchte eine RPE «nicht
   erfasst» im Schema (Migration 48) — zur Entscheidung.
-- Ein Zeit-Vollbild, das über drei Stunden ohne einen Tipp läuft (langes
-  Radtraining drinnen), wird nach der Regel beendet; ggf. Ausnahme bis zur
-  geplanten Dauer.
 - Zielpace aus Test für Abschnitte unter 1,5 km und als Trainingstempo
   (Schwelle, CS-Anteile) erst mit belegter, geprüfter Regel.
 - Ansage des Zielwerts bzw. der Abschnittszeit — mit den fest eingebauten

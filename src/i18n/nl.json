@@ -1165,7 +1165,12 @@
     "emptyTitle": "Nog geen historie",
     "emptyBody": "Zodra resultaten bestaan, verschijnt hier de ontwikkeling per test.",
     "observations": "Observaties",
-    "observationsHint": "Herstel, omgeving, sensoren, lichaam — vastgelegd, niet beoordeeld."
+    "observationsHint": "Herstel, omgeving, sensoren, lichaam — vastgelegd, niet beoordeeld.",
+    "withinNoise": "Geen aangetoonde verandering",
+    "noVerdict": "Geen uitspraak",
+    "errorBasis": "Jouw meetfout: {{error}} %, aangetoond vanaf {{detect}} %",
+    "errorUnknown": "Meetfout nog onbekend (vanaf 4 metingen) – dus niet beter en niet slechter.",
+    "deviceOnly": "Alleen metingen op dit apparaat: {{device}}. Andere apparaten meten anders en worden niet vergeleken."
   },
   "calendar": {
     "eyebrow": "Historie",
@@ -1285,7 +1290,8 @@
     "cardSentenceNone": "Geen verandering boven je eigen variatie. En geen verzonnen.",
     "cardProven": "aangetoond",
     "cardWithinNoise": "binnen variatie",
-    "cardProfile": "Profiel"
+    "cardProfile": "Profiel",
+    "noVerdict": "Bij {{count}} andere tests geen uitspraak: je meetfout is daar nog onbekend (vanaf 4 metingen; bij reactietijd op hetzelfde apparaat)."
   },
   "orb": {
     "alt": "Prestatieprofiel als vorm: waarde {{score}}, uit {{rated}} van {{total}} assen met een gedocumenteerde referentie.",

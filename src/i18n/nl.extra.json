@@ -966,7 +966,10 @@
       "after": "alleen na gemeten"
     },
     "beyondNoise": "boven je variatie van {{error}} %",
-    "withinNoise": "binnen je variatie van {{error}} %"
+    "withinNoise": "binnen je variatie van {{error}} %",
+    "noVerdict": "geen uitspraak – meetfout nog onbekend",
+    "deviceOnly": "alleen metingen op {{device}}",
+    "otherDevice": "ander apparaat – niet vergelijkbaar"
   },
   "result": {
     "eyebrow": "Evaluatie",
@@ -3583,6 +3586,13 @@
       "notifyTitle": "Training vandaag",
       "notifyBody": "Vandaag staat een training gepland.",
       "notifyBodyAt": "Training om {{time}} uur."
+    },
+    "sync": {
+      "title": "Plan gewijzigd sinds de laatste export",
+      "note": "Je agenda toont nog de oude stand. ‘Agenda bijwerken’ downloadt een nieuw bestand – open het daarna (bijv. bij Downloads), anders verandert er niets in je agenda. Bestaande afspraken worden vervangen in plaats van verdubbeld; geschrapte verschijnen als geannuleerd.",
+      "update": "Agenda bijwerken",
+      "done": "Bestand gemaakt. Open het nu zodat je agenda de afspraken overneemt – bij een nieuwe export vervangt hij bestaande afspraken in plaats van ze te verdubbelen.",
+      "cancelled": "Als geannuleerd meegeleverd: {{count}}."
     }
   },
   "own": {
@@ -4673,7 +4683,9 @@
       "body": "Na 3 uur zonder invoer beëindigd en met {{min}} min (tot de laatste invoer) in het trainingslogboek opgeslagen. De inspanning ontbreekt – vul die daar aan, dan telt de training mee in de belasting.",
       "open": "Naar het trainingslogboek",
       "close": "Melding sluiten",
-      "note": "Automatisch opgeslagen: na 3 uur zonder invoer beëindigd, tijd tot de laatste invoer."
+      "note": "Automatisch opgeslagen: na 3 uur zonder invoer beëindigd, tijd tot de laatste invoer.",
+      "bodyPlanned": "Langer dan 3 uur gepland: pas na de geplande duur plus 1 uur zonder invoer beëindigd en met {{min}} min in het trainingslog opgeslagen – de tijd tot de geplande duur is aangenomen, controleer dit. De inspanning ontbreekt – vul die daar aan, dan telt de training mee in de belasting.",
+      "notePlanned": "Automatisch opgeslagen: gepland {{min}} min, na de geplande duur plus 1 uur zonder invoer beëindigd; tijd tot de geplande duur aangenomen – controleer dit."
     },
     "say": {
       "restOver": "Pauze voorbij"

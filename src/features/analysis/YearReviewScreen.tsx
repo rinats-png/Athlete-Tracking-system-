@@ -180,6 +180,14 @@ export function YearReviewScreen() {
                 })}
               </p>
             )}
+            {/* Ohne bekannten Messfehler kein Urteil (Regel 7) — gesagt, nicht verschwiegen. */}
+            {review.changes.some((c) => c.proven === null) && (
+              <p className="mt-2 text-[13px] text-ink-muted" data-testid="year-no-verdict">
+                {t('year.noVerdict', {
+                  count: review.changes.filter((c) => c.proven === null).length,
+                })}
+              </p>
+            )}
           </div>
         </Panel>
       </div>

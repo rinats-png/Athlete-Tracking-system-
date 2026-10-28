@@ -1165,7 +1165,12 @@
     "emptyTitle": "Ingen historik endnu",
     "emptyBody": "Så snart der findes resultater, vises udviklingen pr. test her.",
     "observations": "Observationer",
-    "observationsHint": "Restitution, omgivelser, sensorer, krop — registreret, ikke vurderet."
+    "observationsHint": "Restitution, omgivelser, sensorer, krop — registreret, ikke vurderet.",
+    "withinNoise": "Ingen påvist ændring",
+    "noVerdict": "Intet udsagn",
+    "errorBasis": "Din målefejl: {{error}} %, påvist fra {{detect}} %",
+    "errorUnknown": "Målefejlen er endnu ukendt (fra 4 målinger) – derfor hverken bedre eller dårligere.",
+    "deviceOnly": "Kun målinger på denne enhed: {{device}}. Andre enheder måler anderledes og sammenlignes ikke."
   },
   "calendar": {
     "eyebrow": "Historik",
@@ -1285,7 +1290,8 @@
     "cardSentenceNone": "Ingen ændring ud over din egen variation. Og ingen opfundet.",
     "cardProven": "påvist",
     "cardWithinNoise": "inden for variation",
-    "cardProfile": "Profil"
+    "cardProfile": "Profil",
+    "noVerdict": "Intet udsagn for {{count}} andre tests: din målefejl er der endnu ukendt (fra 4 målinger; for reaktionstid på samme enhed)."
   },
   "orb": {
     "alt": "Præstationsprofil som form: værdi {{score}}, fra {{rated}} af {{total}} akser med kildebelagt reference.",

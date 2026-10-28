@@ -966,7 +966,10 @@
       "after": "mesuré après seulement"
     },
     "beyondNoise": "au-delà de ta variation de {{error}} %",
-    "withinNoise": "dans ta variation de {{error}} %"
+    "withinNoise": "dans ta variation de {{error}} %",
+    "noVerdict": "pas de conclusion – erreur de mesure encore inconnue",
+    "deviceOnly": "uniquement les mesures sur {{device}}",
+    "otherDevice": "autre appareil – non comparable"
   },
   "result": {
     "eyebrow": "Évaluation",
@@ -3583,6 +3586,13 @@
       "notifyTitle": "Entraînement aujourd’hui",
       "notifyBody": "Une séance est prévue aujourd’hui.",
       "notifyBodyAt": "Entraînement à {{time}}."
+    },
+    "sync": {
+      "title": "Plan modifié depuis le dernier export",
+      "note": "Ton calendrier affiche encore l’ancienne version. « Mettre à jour le calendrier » télécharge un nouveau fichier – ouvre-le ensuite (p. ex. dans Téléchargements), sinon rien ne change dans le calendrier. Les rendez-vous existants sont remplacés au lieu d’être dupliqués ; les séances supprimées apparaissent comme annulées.",
+      "update": "Mettre à jour le calendrier",
+      "done": "Fichier créé. Ouvre-le maintenant pour que ton calendrier reprenne les rendez-vous – lors d’un nouvel export, il remplace les rendez-vous existants au lieu de les dupliquer.",
+      "cancelled": "Inclus comme annulés : {{count}}."
     }
   },
   "own": {
@@ -4673,7 +4683,9 @@
       "body": "Terminée après 3 heures sans saisie et enregistrée dans le journal d’entraînement avec {{min}} min (jusqu’à la dernière saisie). L’effort manque – ajoute-le là-bas pour que la séance compte dans la charge.",
       "open": "Ouvrir le journal",
       "close": "Fermer l’avis",
-      "note": "Enregistrée automatiquement : terminée après 3 heures sans saisie, durée jusqu’à la dernière saisie."
+      "note": "Enregistrée automatiquement : terminée après 3 heures sans saisie, durée jusqu’à la dernière saisie.",
+      "bodyPlanned": "Prévue pour plus de 3 heures : terminée seulement après la durée prévue plus 1 heure sans saisie et enregistrée dans le journal d’entraînement avec {{min}} min – le temps jusqu’à la durée prévue est supposé, à vérifier. L’effort manque – ajoute-le là-bas, la séance comptera alors dans la charge.",
+      "notePlanned": "Enregistrée automatiquement : prévue {{min}} min, terminée après la durée prévue plus 1 heure sans saisie ; temps jusqu’à la durée prévue supposé – à vérifier."
     },
     "say": {
       "restOver": "Fin du repos"

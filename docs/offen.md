@@ -79,3 +79,12 @@ Stand: 28. Oktober 2026
 | Fachliche Prüfung der 2-für-2-Regel und der 37 Methodenregeln | Fachexperte |
 | USDA-/BLS-Daten | Netzfreigabe für `fdc.nal.usda.gov` und Lizenzfrage BLS |
 | Offene Bereiche 1, 3, 5, 6, 15, 16 (Fachprüfung, Messfehler, Redaktion, Seed-Inhalt) | Fachexperte bzw. Autor des Seeds; Einordnung siehe Antwort vom 27.10. |
+
+## Agent B, 28.10. (Kalender a, lange Einheit, Reaktionszeit-Messfehler, Datenschutz Kamera)
+
+- Erledigt: «Kalender aktualisieren» ohne Server (Variante a: feste UID, SEQUENCE/LAST-MODIFIED, Absagen als `STATUS:CANCELLED`, Hinweis im Plankalender; Merkzettel `kydon.calendar.export.v1` auf dem Gerät, `docs/kalender-erinnerung.md`) — damit ist die webcal-Zeile oben für Variante a entschieden; Push-Erinnerung (b) gab es schon.
+- Erledigt: Zeit-Vollbild über 3 h — Ausnahme bis geplante Dauer + 60 min (Puffer begründet in `src/domain/activeWorkout.ts`); gesicherte Zeit dann bis zur geplanten Dauer, als «angenommen» benannt (`docs/training-starten.md`).
+- Erledigt: Reaktionszeit-Messfehler je Gerät in Verlauf, Analyse, Jahresrückblick, Terminvergleich; Verlauf urteilt jetzt für alle Tests gegen den Messfehler.
+- Offen: belegter Messfehler (TEM/SWC) für Reaktionszeit am Touch-Bildschirm aus der Literatur — keiner hinterlegt, nichts erfunden; bis dahin «keine Aussage» unter vier Messungen auf demselben Gerät.
+- Offen: Trainernachweis (`coachProof.ts`), Hinweise (`insightEngine.ts`) und Fragen an KYDON nehmen bei Reaktionszeit den Messfehler jetzt vom jüngsten Gerät, vergleichen erste/letzte Messung aber noch nicht gerätegetrennt.
+- Offen (Rechtstext, Freigabe): Datenschutzerklärung de/en um «Kamera und Video (nur auf dem Gerät)» ergänzt (Stand 28.10.2026 belassen) — bitte gegenlesen (die übrigen Sprachen lesen die englische Fassung).
