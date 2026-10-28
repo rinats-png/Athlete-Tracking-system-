@@ -2299,6 +2299,7 @@
       "side": "Van opzij filmen, looprichting dwars door het beeld",
       "hip": "Camera op heuphoogte, hele lichaam met voeten in beeld",
       "tripod": "Telefoon vast (statief of neergelegd), maar één persoon in beeld",
+      "distance": "Loop hooguit ongeveer 4 m van de camera",
       "length": "Minstens {{seconds}} s gelijkmatig lopen; hooguit {{max}} s wordt geanalyseerd",
       "fps": "Zo mogelijk slow motion met 120 of 240 beelden/s",
       "fpsWhy": "Contacttijd en voetlanding pas vanaf {{fps}} beelden/s; daaronder alleen de pasfrequentie."

@@ -2299,6 +2299,7 @@
       "side": "Grabar de lado, la carrera cruza la imagen",
       "hip": "Cámara a la altura de la cadera, cuerpo entero con los pies en la imagen",
       "tripod": "Teléfono fijo (trípode o apoyado), solo una persona en la imagen",
+      "distance": "Corre a no más de unos 4 m de la cámara",
       "length": "Correr de forma constante al menos {{seconds}} s; se analizan como máximo {{max}} s",
       "fps": "Si es posible, cámara lenta a 120 o 240 fotogramas/s",
       "fpsWhy": "Tiempo de contacto y apoyo del pie a partir de {{fps}} fotogramas/s; por debajo, solo la cadencia."

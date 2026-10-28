@@ -2299,6 +2299,7 @@
       "side": "Filma från sidan, löpriktningen tvärs genom bilden",
       "hip": "Kameran i höfthöjd, hela kroppen med fötter i bild",
       "tripod": "Telefonen står still (stativ eller nedlagd), bara en person i bild",
+      "distance": "Spring högst cirka 4 m från kameran",
       "length": "Spring jämnt i minst {{seconds}} s; högst {{max}} s analyseras",
       "fps": "Helst slow motion med 120 eller 240 bilder/s",
       "fpsWhy": "Kontakttid och fotisättning först från {{fps}} bilder/s; därunder bara stegfrekvensen."

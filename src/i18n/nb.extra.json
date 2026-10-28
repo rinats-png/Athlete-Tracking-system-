@@ -2299,6 +2299,7 @@
       "side": "Film fra siden, løperetningen på tvers av bildet",
       "hip": "Kamera i hoftehøyde, hele kroppen med føtter i bildet",
       "tripod": "Telefonen står fast (stativ eller lagt ned), bare én person i bildet",
+      "distance": "Løp maks. ca. 4 m fra kameraet",
       "length": "Løp jevnt i minst {{seconds}} s; høyst {{max}} s analyseres",
       "fps": "Helst sakte film med 120 eller 240 bilder/s",
       "fpsWhy": "Kontakttid og fotisett først fra {{fps}} bilder/s; under det bare skrittfrekvensen."

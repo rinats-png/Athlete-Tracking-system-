@@ -2299,6 +2299,7 @@
       "side": "Von der Seite filmen, Laufrichtung quer durchs Bild",
       "hip": "Kamera auf Hüfthöhe, ganzer Körper mit Füßen im Bild",
       "tripod": "Telefon fest (Stativ oder abgelegt), nur eine Person im Bild",
+      "distance": "Höchstens etwa 4 m von der Kamera entfernt laufen",
       "length": "Mindestens {{seconds}} s gleichmäßig laufen; ausgewertet werden höchstens {{max}} s",
       "fps": "Wenn möglich Zeitlupe mit 120 oder 240 Bildern/s",
       "fpsWhy": "Kontaktzeit und Fußaufsatz gibt es erst ab {{fps}} Bildern/s; darunter nur die Schrittfrequenz."

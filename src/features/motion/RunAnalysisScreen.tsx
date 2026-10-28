@@ -191,6 +191,8 @@ function Start({ onFile, speedKmh, onSpeed }: { onFile: (f: File) => void; speed
         <Row title={t('gait.record.side')} />
         <Row title={t('gait.record.hip')} />
         <Row title={t('gait.record.tripod')} />
+        {/* Einsatzgrenze laut Model Card BlazePose GHUM 3D (docs/laufanalyse-app.md). */}
+        <Row title={t('gait.record.distance')} />
         <Row title={t('gait.record.length', { seconds: 5, max: VIDEO_MAX_SECONDS })} />
         <Row title={t('gait.record.fps')} sub={t('gait.record.fpsWhy', { fps: GAIT_MIN_FPS.contact })} />
       </RowGroup>

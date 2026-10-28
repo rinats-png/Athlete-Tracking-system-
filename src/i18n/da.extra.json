@@ -2299,6 +2299,7 @@
       "side": "Film fra siden, løberetning på tværs af billedet",
       "hip": "Kamera i hoftehøjde, hele kroppen med fødder i billedet",
       "tripod": "Telefonen står fast (stativ eller lagt ned), kun én person i billedet",
+      "distance": "Løb højst ca. 4 m fra kameraet",
       "length": "Løb jævnt i mindst {{seconds}} s; højst {{max}} s analyseres",
       "fps": "Helst slowmotion med 120 eller 240 billeder/s",
       "fpsWhy": "Kontakttid og fodisæt først fra {{fps}} billeder/s; derunder kun skridtfrekvensen."

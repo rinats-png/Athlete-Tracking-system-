@@ -2299,6 +2299,7 @@
       "side": "Film from the side, running across the frame",
       "hip": "Camera at hip height, whole body including feet in frame",
       "tripod": "Phone fixed (tripod or set down), only one person in frame",
+      "distance": "Run no more than about 4 m from the camera",
       "length": "Run steadily for at least {{seconds}} s; at most {{max}} s are analysed",
       "fps": "If possible, slow motion at 120 or 240 frames/s",
       "fpsWhy": "Contact time and foot strike need at least {{fps}} frames/s; below that, only cadence."

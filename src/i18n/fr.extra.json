@@ -2299,6 +2299,7 @@
       "side": "Filmer de profil, la course traverse l'image",
       "hip": "Caméra à hauteur de hanche, corps entier avec les pieds dans l'image",
       "tripod": "Téléphone fixe (trépied ou posé), une seule personne dans l'image",
+      "distance": "Courir à environ 4 m au plus de la caméra",
       "length": "Courir régulièrement au moins {{seconds}} s ; au plus {{max}} s sont analysées",
       "fps": "Si possible, ralenti à 120 ou 240 images/s",
       "fpsWhy": "Temps de contact et attaque du pied à partir de {{fps}} images/s ; en dessous, seulement la cadence."
