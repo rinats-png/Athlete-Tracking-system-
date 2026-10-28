@@ -241,7 +241,7 @@ export function SessionPlayerScreen() {
   function begin() {
     if (!session || !plan) return
     const setsLeft = openSets != null && openSets > 0
-    if ((plan.target === 'sets' || plan.kind === 'mixed') && openSets === 0 && plan.suggestion) return launchNext()
+    if ((plan.target === 'sets' || plan.kind === 'mixed') && openSets === 0 && log.sets.length > 0 && plan.suggestion) return launchNext()
     if (plan.target === 'sets' || plan.kind === 'mixed') {
       // Schon begonnen: zurück ins Vollbild, ohne Blatt.
       if (log.sets.length > 0 || (setsLeft && overrides)) return openSetStage()
@@ -363,7 +363,7 @@ export function SessionPlayerScreen() {
           {/* A1: genau ein Hauptknopf. Die übrigen Wege stehen klein darunter. */}
           <button type="button" onClick={begin} disabled={plan != null && (plan.target === 'sets' || plan.kind === 'mixed') && hasLoad == null} data-testid="player-go" className="flex min-h-14 w-full items-center justify-center gap-2 rounded-pill bg-accent px-5 text-[17px] font-semibold text-accent-ink disabled:opacity-60">
             <Play size={18} aria-hidden fill="currentColor" />
-            {plan?.kind === 'mixed' && openSets === 0 && plan.suggestion ? t('player.goNext') : log.sets.length > 0 ? t('player.goOn') : t('player.startTitle')}
+            {plan?.kind === 'mixed' && openSets === 0 && log.sets.length > 0 && plan.suggestion ? t('player.goNext') : log.sets.length > 0 ? t('player.goOn') : t('player.startTitle')}
           </button>
           {starts.map((x, i) => (
             <Link key={i} to={startHref(x, back)} onClick={leave} data-testid={`player-start-${x.kind}`} className="flex min-h-11 items-center gap-3 rounded-pill border border-line px-5 text-[14px]">
