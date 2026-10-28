@@ -49,7 +49,6 @@ Stand: 28. Oktober 2026
 | Kamera: IPF-Tiefenregel am Volltext gegenlesen und prüfen lassen (Name, Datum); weitere Technikgrenzen nur mit Quelle (z. B. Klimmzug-Streckung, Bankdrücken) | bis dahin Tiefe nur im Vorschaubau, alles andere nur als Messwert (`src/data/cameraExercises.ts`) |
 | Kamera-Zähler an echten Aufnahmen prüfen (je Übung ein kurzes Video, seitlich/von vorn) | Zählung und Merkmale bisher nur an synthetischen Körperpunkten geprüft |
 | Zielpace aus Test fachlich prüfen (Riegel, `data/paceRules.ts`) und ggf. eine belegte Trainingstempo-Regel (Schwelle, CS-Anteil) liefern | bis dahin nur Vorschau, nur 1,5–42,2 km |
-| Bestätigung der Rückfrage von Supabase beim Einspielen der Migration `20261027100000_plan_assignment_details.sql` (danach `20261027110000_push_training.sql`, Funktion `push`) | freigegeben 28.10.; Live-Stand geprüft (keine Abweichung); Rückfrage zweimal ohne Antwort abgelaufen; Datenschutztext schon ergänzt (28.10.) |
 | webcal-Abo: echtes Abo (Server kennt den Plan) oder kostenlos ohne Server (a: «Kalender aktualisieren» mit fester Termin-Kennung, b: Push-Erinnerung) | Erklärung am 28.10.; Empfehlung a + b |
 
 ## Wartet auf mich
@@ -88,3 +87,8 @@ Stand: 28. Oktober 2026
 - Wartet auf mich: Laufanalyse-Aufnahmehinweis um «höchstens etwa 4 m Abstand» ergänzen (Model Card, 8 Sprachen).
 - Netzfreigabe nötig für Volltexte: powerlifting.sport (IPF-PDF), link.springer.com (Deary-Liewald, Abstand 1–3 s), jstor.org (Riegel).
 
+## Live eingespielt am 28.10.2026
+
+- Funktion `push` Version 3 (Aktion `training`) ausgeliefert.
+- Migrationen `20261027100000_plan_assignment_details.sql` und `20261027110000_push_training.sql` vom Auftraggeber im SQL-Editor eingespielt (vorher lokal gegen Postgres 16 geprüft; Fehler `time` in RETURNS TABLE behoben). Geprüft: Tabellen `plan_assignment_moves`, `push_training` mit RLS, Spalte `share_details`, vier neue Funktionen, Cron `push-training` (`3-59/10 * * * *`).
+- Sicherheitsberater danach: nichts Neues zu den neuen Tabellen; die Hinweise «security definer für angemeldete Nutzer» sind das gewollte Muster (Prüfung im Funktionsrumpf). Offen beim Auftraggeber: «Leaked Password Protection» in Supabase Auth einschalten (Dashboard → Authentication → Passwords).
