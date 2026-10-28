@@ -120,7 +120,7 @@ Entscheidung des Auftraggebers: echtes Abo (die Zeile «webcal-Abo: echtes Abo �
 
 | Was | Stand |
 |---|---|
-| Migration `supabase/migrations/20261028100000_calendar_feed.sql` einspielen | steht aus (SQL-Editor) |
-| Edge Function `calendar-feed` mit `--no-verify-jwt` ausliefern, danach Abruf prüfen (404 unbekannt, `text/calendar` bekannt) | steht aus |
+| Migration `supabase/migrations/20261028100000_calendar_feed.sql` einspielen | erledigt 28.10. (SQL-Editor; geprüft: RLS, 4 Richtlinien, Auslöser, anon ohne Zugriff) |
+| Edge Function `calendar-feed` ausliefern, danach Abruf prüfen (404 unbekannt, `text/calendar` bekannt) | ausgeliefert 28.10. (Version 1, ohne JWT); Abruf aus der Arbeitsumgebung gesperrt — mit dem ersten echten Abo prüfen |
 | Datenschutzerklärung, Abschnitt «Kalender-Abo» (de/en) freigeben | Text steht in `src/features/legal/texts.ts`, Freigabe des Auftraggebers |
 | An echten Kalendern prüfen (Apple, Google «Per URL», Outlook): Laden, Aktualisieren, neutrale Titel, Uhrzeit mit TZID | nach dem Ausliefern |
