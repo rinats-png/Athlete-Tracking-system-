@@ -1087,20 +1087,35 @@ export function analyzeBarPath(track: PlateTrack, opts: AnalyzeOptions = {}): Ba
     const u = e.i
     const o = nextTop.i
     if (yM[o] - yM[u] < minTravel) continue
-    // Konzentrische Phase: um die höchste Aufwärtsgeschwindigkeit herum bis zur
-    // Schwelle (3 % der Spitze) davor und danach (vgl. hantel.py werte_hantel).
+    // Konzentrische Phase: um die höchste Aufwärtsgeschwindigkeit herum
+    // (wie hantel.py werte_hantel; vom oberen Umkehrpunkt rückwärts zu suchen
+    // fände in einer Pause oben einen Rausch-Nulldurchgang). Beginn und Ende
+    // NICHT am Nulldurchgang selbst: dort ist die Geschwindigkeit flach, und
+    // schon kleines Rauschen oder das Nachlaufen der Glättung beim abrupten
+    // Halt oben verschiebt ihn um mehrere Bilder (gemessen: Ende ~15 ms zu
+    // spät, Bias −3 %). Stattdessen die Flanke zwischen 5 % und 25 % der
+    // Spitze linear bis null verlängert — dort ist sie steil und gut bestimmt.
     let ip = u
     for (let i = u; i <= o; i++) if (vy[i] > vy[ip]) ip = i
     const peak = vy[ip]
     if (!(peak > 0)) continue
-    const level = 0.03 * peak
+    const lo = 0.05 * peak
+    const hi = 0.25 * peak
     let a = ip
-    while (a - 1 >= u && vy[a - 1] > level) a--
+    while (a - 1 >= u && vy[a - 1] > lo) a--
     let b = ip
-    while (b + 1 < vy.length && vy[b + 1] > level) b++
-    let ts = crossing(t, vy, a, level)
-    let te = crossing(t, vy, b + 1, level)
-    if (!(te > ts)) {
+    while (b + 1 < vy.length && vy[b + 1] > lo) b++
+    let aHi = ip
+    while (aHi - 1 >= a && vy[aHi - 1] > hi) aHi--
+    let bHi = ip
+    while (bHi + 1 <= b && vy[bHi + 1] > hi) bHi++
+    const tsLo = crossing(t, vy, a, lo)
+    const tsHi = crossing(t, vy, aHi, hi)
+    const teLo = crossing(t, vy, b + 1, lo)
+    const teHi = crossing(t, vy, bHi + 1, hi)
+    let ts = tsLo - ((tsHi - tsLo) * lo) / (hi - lo)
+    let te = teLo + ((teLo - teHi) * lo) / (hi - lo)
+    if (!(te > ts) || !Number.isFinite(ts) || !Number.isFinite(te)) {
       ts = t[u]
       te = t[o]
     }
