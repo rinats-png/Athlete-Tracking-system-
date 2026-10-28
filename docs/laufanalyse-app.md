@@ -1,0 +1,136 @@
+# Laufanalyse in der App (E2)
+
+Stand 28.10.2026. Freigegeben vom Auftraggeber am 28.10.2026 als Teil des
+Wegs der Bewegungsanalyse (E1 Übungsregeln, **E2 Lauf in der App**, E3 Hantel;
+das Python-Werkzeug wird Prüfstand).
+
+## Was es tut
+
+Ein Video von der Seite aufnehmen oder wählen (`/training/laufanalyse`,
+Einstieg im Trainingslog und unter Analyse → Läufe). Die App liest es Bild für
+Bild auf dem Gerät, erkennt je Bild 33 Körperpunkte und rechnet daraus:
+
+| Wert | Gezeigt, wenn | Fehlerband |
+|---|---|---|
+| Schrittfrequenz (Schritte/min) | mindestens 3 Aufsätze je Bein | 95 % der Abweichung je Durchlauf, künstliche Prüfung |
+| Kontaktzeit (ms) | ab 100 Bildern/s, echte Bildzeitpunkte, ≥ 3 gewertete Kontakte | 95 % der Abweichung des Mittels je Durchlauf, mit der Streuung der Kontakte verrechnet |
+| Fußaufsatzwinkel (°) und Klasse | ab 100 Bildern/s, echte Bildzeitpunkte, ≥ 3 gewertete Kontakte | wie Kontaktzeit; Klasse nur, wenn das ganze Band in einer Klasse liegt, sonst «Grenzbereich A/B» |
+| Schrittlänge (m) | nur mit eingegebener Geschwindigkeit (Laufband, GPS) | aus dem Fehler der Frequenz; der Fehler der Geschwindigkeit kommt hinzu (gesagt) |
+
+Was die Bildrate nicht trägt, steht als Zeile da – mit dem Grund
+(«braucht mindestens 100 Bilder/s, dieses Video hat 30»), nie als Zahl.
+
+**Warum 100 Bilder/s für den Fußaufsatz:** In der künstlichen Prüfung liegt
+der Fehler je Schritt bei 30/60 Bildern/s bei rund ±11–14° (95 %), größer als
+der Abstand der Klassengrenzen (9,6°). Kontaktzeit: Schwelle aus `lauf.py`
+(`min_bildrate_kontaktzeit`).
+
+**Keine Wertung.** Die Klassen nach Altman & Davis 2012 (−1,6° / 8,0°)
+beschreiben den Aufsatz; es gibt keine Norm, kein «gut/schlecht», keine
+Empfehlung (Regel 6, Doktrin). Ein Vergleich zweier Messungen liefe nur über
+`src/domain/change.ts` (Regel 7) – dafür fehlt noch der Messfehler aus echten
+Videos, deshalb gibt es keinen.
+
+## Entscheidung: nichts speichern
+
+Die Kennzahlen werden nur angezeigt, nicht gespeichert. Gründe:
+
+1. Speichern hieße Schemamigration (Version 47 → 48). Parallel laufen andere
+   Stränge, die ebenfalls auf eine freie Schemaversion warten
+   (`docs/offen.md`); eine weitere Version jetzt würde kollidieren.
+2. Gespeicherte Werte laden zum Vergleich über die Zeit ein. Der braucht einen
+   Messfehler, der an echten Videos gegen eine Referenz bestimmt ist (Regel 7).
+   Die künstliche Prüfung ist nur eine Untergrenze.
+3. Datensparsamkeit: Video und Punktfolgen verlassen das Gerät nie und bleiben
+   nur im Speicher, solange der Bildschirm offen ist.
+
+Wenn gespeichert werden soll: Migration in `src/lib/store/schema.ts`, Version
++1, Store-Methode, Prüffall – und vorher der Abgleich an echtem Video.
+
+## Aufbau
+
+| Datei | Aufgabe |
+|---|---|
+| `src/domain/gaitSignals.ts` | Glättung über ungleichmäßige Zeitpunkte (Savitzky-Golay zweiseitig), Hampel, Lücken, Hauptfrequenz, Hilfen (aus `signale.py`) |
+| `src/domain/gait.ts` | Messkette Lauf (aus `lauf.py`) und `gaitReport`: was gezeigt wird, was mit welchem Grund nicht |
+| `src/domain/gaitSynthetic.ts` | künstlicher Läufer (aus `synthetik.py`), Prüfung und Fehlerband je Video (aus `pruefung.py`) |
+| `src/lib/pose.ts` | `loadVideoPoseDetector('full' \| 'lite')`, runningMode VIDEO (additiv zum Kamerazähler) |
+| `src/lib/videoPose.ts` | Video Bild für Bild: `requestVideoFrameCallback` mit `mediaTime`, sonst Suchschritte (1/30 s) |
+| `src/features/motion/RunAnalysisScreen.tsx` | Bildschirm |
+| `tests/gait.spec.ts` | Prüffälle (rein) und Bildschirm |
+
+### Messkette (wie `lauf.py`, auf MediaPipe-Punkten)
+
+1. Richtung aus Nase vor Schultermitte (MediaPipe hat keinen Hals), Ersatz Fußspitze vor Ferse.
+2. Fußpunkt-Reparatur über Bahn und Anatomie; getauscht werden nur Knöchel, Ferse, Fußspitze.
+3. Punkte unter Sichtbarkeit 0,3 fehlen; Hampel; Lücken bis ¼ Schrittzeit überbrückt.
+4. Grobe Aufsätze beckenrelativ (Zeni 2008).
+5. Feiner Aufsatz und Abdruck als Knickpunkt «Anflug-Gerade → Höhe 0» zwischen den Bildern, Höhe über der Standlinie des eigenen Fußes.
+6. Bodenlinie aus der Fußlinie im flachen Stand (die Stativ-Variante ist nicht übertragen).
+7. Fußaufsatzwinkel: Fußlinie Ferse (29/30) → Fußspitze (31/32) im Aufsatz gegen dieselbe Linie im flachen Stand (Altman & Davis 2012). Statt der Mitte aus Groß- und Kleinzehe die Fußspitze, weil MediaPipe keine Kleinzehe hat.
+8. Gewertet wird nur das kameranahe Bein, Kontakte mit Sichtbarkeit ≥ 0,75.
+9. Schrittfrequenz aus den groben Aufsätzen beider Beine. **Abweichung von `lauf.py`:** Die Doppelschritt-Nummern kommen aus einem Raster (Abstand aus der Hauptfrequenz); Aufsätze, die nicht darauf liegen, fallen heraus, statt die Rechnung für das ganze Bein abzubrechen. Bei 30 Bildern/s brach sonst gelegentlich ein Bein weg (Fehler bis 4,5/min).
+10. Fehlerband: dieselbe Kette am künstlichen Läufer mit Bildrate und gemessenem Fußpunkt-Rauschen des Videos (2 Probeläufe zum Eichen des Rauschens, 8 Läufe à 8 s; auf dem Gerät einige Sekunden).
+
+### Abgleich mit dem Prüfstand
+
+Am selben künstlichen Läufer liefern App und `lauf.py` dieselben
+Aufsatzzeiten je Schritt (Abweichung < 1 µs, 24 von 24 Schritten):
+
+```bash
+GAIT_EXPORT=/tmp/lauf.json npx playwright test tests/gait.spec.ts -g Prüfstand --project=phone
+cd bewegungsanalyse && python -m bewegung.app_abgleich /tmp/lauf.json
+```
+
+### Künstliche Prüfung der App-Kette (28.10.2026)
+
+Je Bildrate 12 zufällige Läufer (Bereiche wie `pruefung.py`), Rauschen 3 px,
+Fußpunkte 4,5 px:
+
+| Bildrate | Aufsätze gefunden | Fußaufsatz je Schritt 95 % | Mittel eines Beins 95 % | Schrittfrequenz größter Fehler |
+|---|---|---|---|---|
+| 30 | 273/287 | 11,3° | 6,9° | 0,82/min |
+| 60 | 272/287 | 10,4° | 2,9° | 0,70/min |
+| 120 | 275/290 | 7,3° | 1,9° | 0,51/min |
+| 240 | 267/275 | 8,2° | 2,8° | 0,52/min |
+
+Das ist eine **Untergrenze**: Der Fehler der Posenerkennung gegenüber einem
+Markersystem kommt hinzu; wie der Fuß kurz vor dem Aufsatz wirklich bewegt
+wird, steht im künstlichen Modell so, wie es hineingeschrieben wurde.
+
+## Zeitstempel und Bildrate
+
+- `requestVideoFrameCallback`: das Video wird nach jedem Bild angehalten,
+  ausgewertet, weitergespielt; `mediaTime` ist der Zeitstempel in der Datei
+  (auch variable Bildrate). Übersprungene Bilder zählt `presentedFrames`;
+  über 5 % gibt es einen Hinweis.
+- Ohne diese Schnittstelle: Suchschritte von 1/30 s. Dann sind die Zeitpunkte
+  geschätzt, Kontaktzeit und Fußaufsatz werden ausgelassen.
+- Ausgewertet werden höchstens die ersten 15 s.
+- Offen: ob Zeitlupenvideos (iPhone 120/240 Bilder/s) im Browser mit allen
+  Bildern abgespielt werden – das zeigt erst ein echter Clip.
+
+## Auslieferung, Lizenz, Datenschutz
+
+- Modell `public/models/pose_landmarker_full.task` (9,4 MB, float16, SHA-256
+  `4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad`), bezogen
+  am 28.10.2026 von
+  `storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/`.
+  MediaPipe Pose Landmarker, Apache 2.0 (Auftrag); wie beim Modell «lite» die
+  Bedingungen der Model Card vor dem Livegang am Original bestätigen.
+- Nicht im Startpaket, nicht im Vorab-Zwischenspeicher (`globIgnores:
+  models/**`); geladen erst, wenn ein Video ausgewertet wird, danach offline
+  (`runtimeCaching` «pose»). Der Bildschirm selbst ist ein eigener Chunk.
+- Kein Netz zur Laufzeit außer Modell und WebAssembly von der eigenen Herkunft.
+- Das Video ist eine lokale Datei (Objekt-URL, wird freigegeben); nichts wird
+  hochgeladen oder gespeichert.
+- RTMPose/Halpe (Prüfstand) ist **nicht** in der App: Lizenz der Gewichte ungeklärt.
+
+## Offen
+
+- Abgleich an echten Videos (Seitenansicht, 120/240 Bilder/s), am besten gegen
+  ein Referenzsystem; erst danach Messfehler für Vergleiche und ggf. Speichern.
+- Model Card von «full» (und «lite») am Original lesen; Eintrag in
+  `public/third-party-notices.txt` für MediaPipe (Bibliothek und Modelle) fehlt noch.
+- Rechenzeit des Fehlerbands auf älteren Telefonen messen (Node: 0,6 s bei
+  30 Bildern/s, 3 s bei 240).

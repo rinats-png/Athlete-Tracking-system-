@@ -2277,6 +2277,114 @@
     "mealsLink": "Comidas, necesidad diaria y aporte durante las sesiones",
     "nutritionLink": "Regla de tu disciplina, plan para una sesión y la competición, suplementos"
   },
+  "gait": {
+    "eyebrow": "Entrenamiento",
+    "title": "Análisis de carrera",
+    "intro": "Cadencia, contacto con el suelo y apoyo del pie a partir de un vídeo lateral, analizado en este dispositivo.",
+    "privacy": "El vídeo se queda en el dispositivo y no se sube a ningún sitio. No se guarda nada, ni siquiera los valores: solo se muestran aquí.",
+    "again": "Nuevo vídeo",
+    "cancel": "Cancelar",
+    "recordButton": "Grabar vídeo",
+    "chooseButton": "Elegir vídeo",
+    "fpsLabel": "fotogramas por segundo",
+    "entry": {
+      "title": "Análisis de carrera por vídeo",
+      "sub": "Cadencia, contacto con el suelo, apoyo del pie – en el dispositivo"
+    },
+    "record": {
+      "title": "Cómo grabar",
+      "side": "Grabar de lado, la carrera cruza la imagen",
+      "hip": "Cámara a la altura de la cadera, cuerpo entero con los pies en la imagen",
+      "tripod": "Teléfono fijo (trípode o apoyado), solo una persona en la imagen",
+      "length": "Correr de forma constante al menos {{seconds}} s; se analizan como máximo {{max}} s",
+      "fps": "Si es posible, cámara lenta a 120 o 240 fotogramas/s",
+      "fpsWhy": "Tiempo de contacto y apoyo del pie a partir de {{fps}} fotogramas/s; por debajo, solo la cadencia."
+    },
+    "speed": {
+      "label": "Velocidad (opcional)",
+      "why": "De la cinta o del reloj (GPS). Solo con ella se calcula la longitud de paso; sin ella, no se muestra."
+    },
+    "progress": {
+      "model": "Cargando la detección …",
+      "reading": "Leyendo el vídeo fotograma a fotograma …",
+      "band": "Calculando el margen de error …",
+      "onDevice": "Todo se hace en este dispositivo, incluso sin conexión una vez cargada la detección."
+    },
+    "error": {
+      "unreadable": "No se pudo leer el vídeo.",
+      "model": "No se pudo cargar la detección.",
+      "no_person": "No se detectó ninguna persona en el vídeo.",
+      "too_few_frames": "Muy pocos fotogramas con una persona detectada.",
+      "no_motion": "No se detectó movimiento de carrera.",
+      "too_few_contacts": "Se detectaron muy pocos contactos con el suelo.",
+      "hint": "Lo que más ayuda: de lado, a la altura de la cadera, cuerpo entero en la imagen y al menos 5 s de carrera."
+    },
+    "result": {
+      "title": "Resultado"
+    },
+    "cadence": {
+      "unit": "pasos/min",
+      "title": "Cadencia",
+      "sub": "Error ±{{band}}/min (95 %), de {{n}} apoyos de ambas piernas"
+    },
+    "contact": {
+      "title": "Tiempo de contacto",
+      "sub": "Media de {{n}} contactos de la pierna cercana a la cámara, valor bruto"
+    },
+    "strike": {
+      "title": "Ángulo de apoyo del pie",
+      "sub": "por paso ±{{step}}°, {{n}} pasos",
+      "between": "Zona límite {{a}}/{{b}}",
+      "class": {
+        "forefoot": "Antepié",
+        "midfoot": "Mediopié",
+        "rearfoot": "Talón"
+      }
+    },
+    "step": {
+      "title": "Longitud de paso",
+      "sub": "a partir de la velocidad y la cadencia; se suma el error de la velocidad"
+    },
+    "omit": {
+      "frame_rate": "No se muestra: requiere al menos {{min}} fotogramas/s, este vídeo tiene {{fps}}.",
+      "seek_timing": "No se muestra: este navegador no da las marcas de tiempo de los fotogramas.",
+      "too_few_contacts": "No se muestra: muy pocos contactos detectados con fiabilidad.",
+      "no_speed": "Solo con velocidad (cinta o GPS): introdúcela arriba."
+    },
+    "how": {
+      "open": "Cómo se mide",
+      "title": "Cómo se mide",
+      "chain": "La detección encuentra 33 puntos del cuerpo por fotograma. Los apoyos salen del talón respecto a la pelvis (Zeni 2008), la cadencia de ambas piernas. El contacto y el despegue salen de la altura del talón y la punta del pie sobre el suelo, con precisión entre fotogramas; el ángulo de apoyo es la línea del pie al contacto frente a la misma línea con el pie plano (Altman & Davis 2012).",
+      "band": "El margen de error procede de una prueba sintética: el mismo cálculo se aplica a un corredor sintético con la frecuencia de imagen y el ruido de este vídeo, cuyos valores reales se conocen. Se muestra la desviación por debajo de la cual queda el 95 %.",
+      "limits": "Es un límite inferior: se suma el error de la detección frente a un sistema de marcadores, y la cadena aún no se ha comprobado con vídeos reales y medición de referencia. Solo se mide el plano sagital y solo cuenta la pierna cercana a la cámara. Ningún valor es una valoración; la clase describe el apoyo, no dice qué sería mejor.",
+      "sources": "Fuentes: Zeni JA et al. (2008) Gait Posture 27:710–714. Altman AR, Davis IS (2012) Gait Posture 35:298–300 (límites de clase −1,6° y 8,0°)."
+    },
+    "warn": {
+      "title": "Sobre la grabación",
+      "short": "Menos de 5 s: los valores se basan en pocos pasos.",
+      "oblique": "La cámara está en diagonal a la carrera; los ángulos salen demasiado pequeños.",
+      "uncertain_legs": "La pierna se detecta con inseguridad en muchos fotogramas (luz, ocultación, distancia).",
+      "feet_swapped": "Izquierda y derecha se detectaron a menudo intercambiadas y se corrigieron.",
+      "seek_timing": "Marcas de tiempo solo estimadas (pasos de búsqueda, 30 por segundo).",
+      "dropped_frames": "Se saltaron fotogramas durante la lectura."
+    },
+    "video": {
+      "title": "Vídeo",
+      "fps": "Frecuencia de imagen",
+      "timingFrame": "de las marcas de tiempo de los fotogramas",
+      "timingSeek": "estimada con pasos de búsqueda",
+      "duration": "Analizado",
+      "contacts": "Contactos encontrados / contados",
+      "contactsSub": "contados: pierna cercana a la cámara, detectada con fiabilidad",
+      "near": "Pierna cercana a la cámara",
+      "side": {
+        "L": "izquierda",
+        "R": "derecha"
+      },
+      "band": "Prueba sintética",
+      "bandText": "{{runs}} carreras sintéticas a {{fps}} fotogramas/s y {{noise}} px de ruido; {{found}} de {{expected}} apoyos encontrados."
+    }
+  },
   "runs": {
     "eyebrow": "Análisis",
     "title": "Carreras",

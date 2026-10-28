@@ -5,6 +5,26 @@ und bei jeder Zahl sagt, wie gut sie belegt ist. Es läuft lokal, gehört nicht
 zur App und wird nicht ausgeliefert (Modell- und Datenlizenzen sind für ein
 Produkt ungeklärt, siehe unten).
 
+## Rolle: Prüfstand (seit 28.10.2026)
+
+Die Messkette Lauf läuft seit E2 auch in der App – in TypeScript auf den
+Punkten von MediaPipe Pose (Apache 2.0), siehe `docs/laufanalyse-app.md`.
+Dieses Werkzeug ist dafür der **Prüfstand**:
+
+- Es bleibt die Referenz der Rechnung. Änderungen an der Kette werden hier
+  zuerst gemacht und mit `python -m bewegung pruefung` geprüft, dann in
+  `src/domain/gait.ts` übertragen.
+- `bewegung/app_abgleich.py` rechnet einen Lauf der App (MediaPipe-Punkte,
+  ins Halpe26-Format gelegt) mit `lauf.py` nach. Am künstlichen Läufer
+  stimmen die Aufsatzzeiten je Schritt überein (< 1 µs):
+  `GAIT_EXPORT=/tmp/lauf.json npx playwright test tests/gait.spec.ts -g Prüfstand --project=phone`,
+  dann `python -m bewegung.app_abgleich /tmp/lauf.json`.
+- RTMPose/Halpe und YOLOX bleiben hier; nichts davon geht in die App, solange
+  die Lizenz der Gewichte ungeklärt ist.
+- Einzige gewollte Abweichung der App: die Schrittfrequenz verwirft grobe
+  Aufsätze, die nicht auf dem Doppelschritt-Raster liegen (statt das Bein
+  abzubrechen).
+
 ## Aufruf
 
 ```bash
@@ -56,6 +76,7 @@ liest und schreibt PyAV (`av`).
 | `bewegung/synthetik.py` | künstlicher Läufer, Sprung, gerenderte Hantelscheibe |
 | `bewegung/pruefung.py` | künstliche Prüfung (Schritt 4), auch das Fehlerband je Video |
 | `training/hantelscheibe_feintuning.py` | Rezept zum Feinjustieren eines Scheibendetektors (ungeprüft, wartet auf Daten) |
+| `bewegung/app_abgleich.py` | Prüfstand: Lauf der App (MediaPipe) mit `lauf.py` nachrechnen |
 | `tests/` | pytest |
 
 ## Messkette Lauf (Vorgabe Schritte 1–6, WICHTIG 0–6, Entscheidungen vom 27.10.)

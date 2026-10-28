@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Upload } from 'lucide-react'
+import { Upload, Video } from 'lucide-react'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -84,6 +85,11 @@ export function RunsScreen() {
       <AnalysisTabs active="runs" />
 
       <RunsDashboard activities={activities} />
+
+      {/* Laufform aus einem Video (docs/laufanalyse-app.md) */}
+      <RowGroup testId="runs-gait-link" className="mb-4">
+        <Row to="/training/laufanalyse" title={t('gait.entry.title')} sub={t('gait.entry.sub')} lead={<RowThumb><Video aria-hidden /></RowThumb>} />
+      </RowGroup>
 
       <Panel className="mb-4" data-testid="runs-import">
         <PanelHeader title={t('runs.import.title')} subtitle={t('runs.import.why')} />

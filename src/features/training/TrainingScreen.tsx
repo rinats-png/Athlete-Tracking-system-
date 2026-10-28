@@ -1,7 +1,8 @@
 import { lazy, Suspense, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, Pencil, Plus, Trash2 } from 'lucide-react'
+import { ArrowRight, Pencil, Plus, Trash2, Video } from 'lucide-react'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { StatTile } from '@/components/ui/StatTile'
@@ -198,6 +199,11 @@ export function TrainingScreen() {
           </Panel>
 
           <WorkoutImportPanel />
+
+          {/* Laufanalyse aus einem Video (docs/laufanalyse-app.md) */}
+          <RowGroup testId="training-gait-link">
+            <Row to="/training/laufanalyse" title={t('gait.entry.title')} sub={t('gait.entry.sub')} lead={<RowThumb><Video aria-hidden /></RowThumb>} />
+          </RowGroup>
 
           <Panel>
             <div className="px-4 py-3">

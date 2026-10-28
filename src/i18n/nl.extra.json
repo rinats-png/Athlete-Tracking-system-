@@ -2277,6 +2277,114 @@
     "mealsLink": "Maaltijden, dagbehoefte en inname tijdens trainingen",
     "nutritionLink": "Regel voor jouw discipline, plan voor een training en wedstrijd, supplementen"
   },
+  "gait": {
+    "eyebrow": "Training",
+    "title": "Loopanalyse",
+    "intro": "Pasfrequentie, grondcontact en voetlanding uit een video van opzij – geanalyseerd op dit apparaat.",
+    "privacy": "De video blijft op het apparaat en wordt nergens geüpload. Er wordt niets opgeslagen, ook de waarden niet: ze staan alleen hier.",
+    "again": "Nieuwe video",
+    "cancel": "Annuleren",
+    "recordButton": "Video opnemen",
+    "chooseButton": "Video kiezen",
+    "fpsLabel": "beelden per seconde",
+    "entry": {
+      "title": "Loopanalyse via video",
+      "sub": "Pasfrequentie, grondcontact, voetlanding – op het apparaat"
+    },
+    "record": {
+      "title": "Zo lukt de opname",
+      "side": "Van opzij filmen, looprichting dwars door het beeld",
+      "hip": "Camera op heuphoogte, hele lichaam met voeten in beeld",
+      "tripod": "Telefoon vast (statief of neergelegd), maar één persoon in beeld",
+      "length": "Minstens {{seconds}} s gelijkmatig lopen; hooguit {{max}} s wordt geanalyseerd",
+      "fps": "Zo mogelijk slow motion met 120 of 240 beelden/s",
+      "fpsWhy": "Contacttijd en voetlanding pas vanaf {{fps}} beelden/s; daaronder alleen de pasfrequentie."
+    },
+    "speed": {
+      "label": "Snelheid (optioneel)",
+      "why": "Van de loopband of het horloge (gps). Alleen daarmee is de paslengte te berekenen; zonder blijft die weg."
+    },
+    "progress": {
+      "model": "Herkenning wordt geladen …",
+      "reading": "Video wordt beeld voor beeld gelezen …",
+      "band": "Foutmarge wordt berekend …",
+      "onDevice": "Alles gebeurt op dit apparaat, ook offline zodra de herkenning eenmaal geladen is."
+    },
+    "error": {
+      "unreadable": "De video kon niet worden gelezen.",
+      "model": "De herkenning kon niet worden geladen.",
+      "no_person": "Geen persoon herkend in de video.",
+      "too_few_frames": "Te weinig beelden met een herkende persoon.",
+      "no_motion": "Geen loopbeweging herkend.",
+      "too_few_contacts": "Te weinig grondcontacten herkend.",
+      "hint": "Van opzij, op heuphoogte, hele lichaam in beeld en minstens 5 s lopen helpen het meest."
+    },
+    "result": {
+      "title": "Resultaat"
+    },
+    "cadence": {
+      "unit": "passen/min",
+      "title": "Pasfrequentie",
+      "sub": "Fout ±{{band}}/min (95 %), uit {{n}} landingen van beide benen"
+    },
+    "contact": {
+      "title": "Contacttijd",
+      "sub": "Gemiddelde van {{n}} contacten van het been dicht bij de camera, ruwe waarde"
+    },
+    "strike": {
+      "title": "Voetlandingshoek",
+      "sub": "per pas ±{{step}}°, {{n}} passen",
+      "between": "Grensgebied {{a}}/{{b}}",
+      "class": {
+        "forefoot": "Voorvoet",
+        "midfoot": "Middenvoet",
+        "rearfoot": "Hiel"
+      }
+    },
+    "step": {
+      "title": "Paslengte",
+      "sub": "uit snelheid en pasfrequentie; de fout van de snelheid komt erbij"
+    },
+    "omit": {
+      "frame_rate": "Niet getoond: vraagt minstens {{min}} beelden/s, deze video heeft {{fps}}.",
+      "seek_timing": "Niet getoond: deze browser levert geen tijdstempels van de beelden.",
+      "too_few_contacts": "Niet getoond: te weinig betrouwbaar herkende contacten.",
+      "no_speed": "Alleen met snelheid (loopband of gps) – hierboven invullen."
+    },
+    "how": {
+      "open": "Hoe gemeten",
+      "title": "Hoe er gemeten wordt",
+      "chain": "De herkenning vindt per beeld 33 lichaamspunten. De landingen komen uit de hiel ten opzichte van het bekken (Zeni 2008), de pasfrequentie uit beide benen. Grondcontact en afzet komen uit de hoogte van hiel en voetpunt boven de grond, tot tussen twee beelden nauwkeurig; de voetlandingshoek is de voetlijn bij de landing ten opzichte van dezelfde lijn bij platte stand (Altman & Davis 2012).",
+      "band": "De foutmarge komt uit een kunstmatige test: dezelfde berekening loopt op een kunstmatige loper met de beeldfrequentie en ruis van deze video, waarvan de echte waarden bekend zijn. Getoond wordt de afwijking waaronder 95 % blijft.",
+      "limits": "Dat is een ondergrens: de fout van de herkenning ten opzichte van een markersysteem komt erbij, en de keten is nog niet aan echte video's met referentiemeting getoetst. Alleen het zijaanzicht is meetbaar, alleen het been dicht bij de camera telt. Geen waarde hier is een oordeel; de klasse beschrijft de landing, ze zegt niet wat beter zou zijn.",
+      "sources": "Bronnen: Zeni JA et al. (2008) Gait Posture 27:710–714. Altman AR, Davis IS (2012) Gait Posture 35:298–300 (klassengrenzen −1,6° en 8,0°)."
+    },
+    "warn": {
+      "title": "Over de opname",
+      "short": "Korter dan 5 s: de waarden steunen op weinig passen.",
+      "oblique": "De camera staat schuin op de looprichting; hoeken worden te klein.",
+      "uncertain_legs": "Het been is in veel beelden onzeker herkend (licht, bedekking, afstand).",
+      "feet_swapped": "Links en rechts werden vaak verwisseld herkend en gecorrigeerd.",
+      "seek_timing": "Tijdstempels alleen geschat (zoekstappen, 30 per seconde).",
+      "dropped_frames": "Bij het lezen zijn beelden overgeslagen."
+    },
+    "video": {
+      "title": "Video",
+      "fps": "Beeldfrequentie",
+      "timingFrame": "uit de tijdstempels van de beelden",
+      "timingSeek": "geschat uit zoekstappen",
+      "duration": "Geanalyseerd",
+      "contacts": "Contacten gevonden / geteld",
+      "contactsSub": "geteld: been dicht bij de camera, betrouwbaar herkend",
+      "near": "Been dicht bij de camera",
+      "side": {
+        "L": "links",
+        "R": "rechts"
+      },
+      "band": "Kunstmatige test",
+      "bandText": "{{runs}} kunstmatige lopen met {{fps}} beelden/s en {{noise}} px ruis; {{found}} van {{expected}} landingen gevonden."
+    }
+  },
   "runs": {
     "eyebrow": "Analyse",
     "title": "Hardlopen",

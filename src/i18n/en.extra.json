@@ -2277,6 +2277,114 @@
     "mealsLink": "Meals, daily need and fuelling in sessions",
     "nutritionLink": "Your discipline's rule, plan for a session and competition, supplements"
   },
+  "gait": {
+    "eyebrow": "Training",
+    "title": "Running analysis",
+    "intro": "Cadence, ground contact and foot strike from a side-view video – analysed on this device.",
+    "privacy": "The video stays on the device and is never uploaded. Nothing is saved, not even the figures: they are shown only here.",
+    "again": "New video",
+    "cancel": "Cancel",
+    "recordButton": "Record video",
+    "chooseButton": "Choose video",
+    "fpsLabel": "frames per second",
+    "entry": {
+      "title": "Running analysis from video",
+      "sub": "Cadence, ground contact, foot strike – on the device"
+    },
+    "record": {
+      "title": "How to record",
+      "side": "Film from the side, running across the frame",
+      "hip": "Camera at hip height, whole body including feet in frame",
+      "tripod": "Phone fixed (tripod or set down), only one person in frame",
+      "length": "Run steadily for at least {{seconds}} s; at most {{max}} s are analysed",
+      "fps": "If possible, slow motion at 120 or 240 frames/s",
+      "fpsWhy": "Contact time and foot strike need at least {{fps}} frames/s; below that, only cadence."
+    },
+    "speed": {
+      "label": "Speed (optional)",
+      "why": "From the treadmill or your watch (GPS). Only with it can step length be calculated; without it, it is left out."
+    },
+    "progress": {
+      "model": "Loading detection …",
+      "reading": "Reading the video frame by frame …",
+      "band": "Calculating the error band …",
+      "onDevice": "Everything runs on this device, even offline once the detection has been loaded."
+    },
+    "error": {
+      "unreadable": "The video could not be read.",
+      "model": "The detection could not be loaded.",
+      "no_person": "No person was detected in the video.",
+      "too_few_frames": "Too few frames with a detected person.",
+      "no_motion": "No running movement detected.",
+      "too_few_contacts": "Too few ground contacts detected.",
+      "hint": "Side view, hip height, whole body in frame and at least 5 s of running help most."
+    },
+    "result": {
+      "title": "Result"
+    },
+    "cadence": {
+      "unit": "steps/min",
+      "title": "Cadence",
+      "sub": "Error ±{{band}}/min (95 %), from {{n}} contacts of both legs"
+    },
+    "contact": {
+      "title": "Contact time",
+      "sub": "Mean of {{n}} contacts of the leg nearer the camera, raw value"
+    },
+    "strike": {
+      "title": "Foot strike angle",
+      "sub": "per step ±{{step}}°, {{n}} steps",
+      "between": "Borderline {{a}}/{{b}}",
+      "class": {
+        "forefoot": "Forefoot",
+        "midfoot": "Midfoot",
+        "rearfoot": "Rearfoot"
+      }
+    },
+    "step": {
+      "title": "Step length",
+      "sub": "from speed and cadence; the error of the speed adds to it"
+    },
+    "omit": {
+      "frame_rate": "Not shown: needs at least {{min}} frames/s, this video has {{fps}}.",
+      "seek_timing": "Not shown: this browser does not provide frame timestamps.",
+      "too_few_contacts": "Not shown: too few reliably detected contacts.",
+      "no_speed": "Only with speed (treadmill or GPS) – enter it above."
+    },
+    "how": {
+      "open": "How it is measured",
+      "title": "How it is measured",
+      "chain": "The detection finds 33 body points per frame. Foot contacts come from the heel relative to the pelvis (Zeni 2008), cadence from both legs. Ground contact and toe-off come from the height of heel and toe above the ground, resolved between frames; the foot strike angle is the foot line at contact against the same line in flat stance (Altman & Davis 2012).",
+      "band": "The error band comes from a synthetic check: the same calculation runs on a synthetic runner with this video's frame rate and noise, whose true values are known. Shown is the deviation that 95 % stay within.",
+      "limits": "This is a lower bound: the detection's error against a marker system adds to it, and the chain has not yet been checked on real videos against a reference. Only the sagittal plane is measurable, only the leg nearer the camera is scored. No value here is a rating; the class describes the strike, it does not say what would be better.",
+      "sources": "Sources: Zeni JA et al. (2008) Gait Posture 27:710–714. Altman AR, Davis IS (2012) Gait Posture 35:298–300 (class limits −1.6° and 8.0°)."
+    },
+    "warn": {
+      "title": "About the recording",
+      "short": "Shorter than 5 s: the values rest on few steps.",
+      "oblique": "The camera is at an angle to the running direction; angles come out too small.",
+      "uncertain_legs": "The leg is detected uncertainly in many frames (light, occlusion, distance).",
+      "feet_swapped": "Left and right were often detected swapped and corrected.",
+      "seek_timing": "Frame timestamps only estimated (seek steps, 30 per second).",
+      "dropped_frames": "Frames were skipped while reading."
+    },
+    "video": {
+      "title": "Video",
+      "fps": "Frame rate",
+      "timingFrame": "from the frame timestamps",
+      "timingSeek": "estimated from seek steps",
+      "duration": "Analysed",
+      "contacts": "Contacts found / scored",
+      "contactsSub": "scored: leg nearer the camera, reliably detected",
+      "near": "Leg nearer the camera",
+      "side": {
+        "L": "left",
+        "R": "right"
+      },
+      "band": "Synthetic check",
+      "bandText": "{{runs}} synthetic runs at {{fps}} frames/s and {{noise}} px noise; {{found}} of {{expected}} contacts found."
+    }
+  },
   "runs": {
     "eyebrow": "Analysis",
     "title": "Runs",

@@ -196,6 +196,9 @@ const router = createBrowserRouter([
       // Die Schranken sitzen an der Route, nicht im Bildschirm: so kann kein
       // Bildschirm sie vergessen, und ohne Bezahlweg rendern sie nur den Inhalt.
       { path: 'training', element: <Gate feature="trainingLog">{screen(() => import('@/features/training/TrainingScreen'), 'TrainingScreen')}</Gate> },
+      // Laufanalyse aus einem Video (docs/laufanalyse-app.md): alles auf dem Gerät,
+      // ohne Bezahlschranke — sie misst, sie empfiehlt nichts.
+      { path: 'training/laufanalyse', element: screen(() => import('@/features/motion/RunAnalysisScreen'), 'RunAnalysisScreen') },
       { path: 'cockpit', element: <Gate feature="decisionLog">{screen(() => import('@/features/cockpit/CockpitScreen'), 'CockpitScreen')}</Gate> },
       { path: 'ernaehrung', element: <Gate feature="nutrition">{screen(() => import('@/features/nutrition/NutritionScreen'), 'NutritionScreen')}</Gate> },
       { path: 'fuel', element: <Gate feature="nutrition">{screen(() => import('@/features/fuel/FuelScreen'), 'FuelScreen')}</Gate> },
