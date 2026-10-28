@@ -5,7 +5,7 @@ Wird am Ende jeder Antwort in einer Zeile pro Punkt wiederholt und hier
 nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 `docs/entscheidungen.md`.
 
-Stand: 27. Oktober 2026
+Stand: 28. Oktober 2026
 
 ## Beschlossen (eine Zeile: was und warum)
 
@@ -21,6 +21,9 @@ Stand: 27. Oktober 2026
 - Fußaufsatzwinkel: Rang «gemessen (markerlos, Fehler ±x°)», x aus der künstlichen Prüfung bei Bildrate und Rauschen des Videos, Klasse nur mit Unsicherheitsband (Auftraggeber, 27.10.; gebaut).
 - Ruhiges Design umgesetzt: Navigation vom alten Design, Titelfotos klein in der Zeile, Vollbild auch für Intervallblöcke; «Training starten» bei Lauf-/Intervalleinheiten öffnet direkt die Uhr (Auftraggeber, 27.10.).
 - Gesamtprüflauf 27.10.: 1906 grün; danach Palettenprüfung auf A/D umgestellt, Ausrüstungskennungen von 11 älteren Tests an ihren Text angeglichen (neue Kennung «Barren oder Dip-Station»), push.spec unter Last wackelig, einzeln 3× grün.
+- Pflichttests (Auftraggeber, 28.10.; erledigt): Profile unter 6 Kerntests mit den «Kern»-Nennungen der Mastertabelle v2 ergänzt (17 Profile, nur Feldtests, höchstens bis 6) — nichts erfunden; 32 Profile bleiben belegt unter 6, Liste in `docs/trainingsbibliothek.md` («KYDON-Coach»).
+- Höchstalter je Test (Auftraggeber, 28.10.; erledigt): unter der Coach-Empfehlung einstellbar (Standard und je Test, zurücksetzbar, 14–730 Tage), auf dem Gerät (`kydon.coachMaxAge.v1`), ohne Schemaänderung.
+- Kalenderdatei: TZID statt UTC (Auftraggeber, 28.10.; erledigt): Termine mit Uhrzeit als Wanduhrzeit mit `TZID` der Gerätezeitzone und `VTIMEZONE` (RFC 5545), ganztägig bleibt `DATE`.
 - Hantelweg über Detektor statt Marker; ohne frei lizenziertes Modell klassisch (Kreis/Ellipse + Kalman) plus Rezept zum Feinjustieren (Auftraggeber, 27.10.; gebaut, `bewegungsanalyse/README.md`).
 
 ## Wartet auf dich
@@ -30,8 +33,7 @@ Stand: 27. Oktober 2026
 | Laufvideo (Seitenansicht, Hüfthöhe, ab 5 s, wenn möglich 120/240 fps) | Schritt 2 der Laufanalyse; ohne Clip keine echte Messung |
 | Hantelvideo (Seitenansicht, Achse zur Kamera) und gelabelte Bilder für den Detektor | klassischer Detektor nur an gerenderten Scheiben geprüft; Feintuning-Rezept wartet auf Daten |
 | Roboflow-Datensätze (CC BY 4.0 laut Suchergebnis) freigeben/prüfen | aus dieser Umgebung nicht erreichbar, Lizenz nicht am Original gelesen |
-| Pflichttests: Profile mit weniger als 6 Kerntests ergänzen oder so lassen? | Coach nutzt die Kerntests (2–6 je Profil), erfindet keine |
-| Höchstalter je Test: in der Oberfläche einstellbar machen? | heute 120 Tage, je Test nur im Code (`coachSettings.ts`) |
+| Pflichttests, Rest: 800 m/1500 m mit den «Kern»-Tests der Mastertabelle v2 ergänzen (Kernsatz heute aus Gesamtmaster v3)? «Zusatz»-Nennungen je Profil hochstufen? | 32 Profile bleiben belegt unter 6 (Liste in `docs/trainingsbibliothek.md`); ohne Entscheidung bleibt es dabei |
 | Pages/Actions bei privatem Repo prüfen | GitHub Pages braucht dafür einen bezahlten Plan; Actions-Minuten zählen |
 | Migrationen `20261027100000_plan_assignment_details.sql` und `20261027110000_push_training.sql` einspielen, Funktion `push` ausliefern; Datenschutztext (Zeitpunkte der Trainingserinnerung, Verschiebungen und Sätze an den Trainer) | Bereiche 17 und 19; App-Teil liegt mit Schema 47 bereit |
 
@@ -43,7 +45,7 @@ Stand: 27. Oktober 2026
 | Sprung per Kamera in KYDON | nur als Analyse einer Zeitlupenaufnahme, nach Prüfung gegen Kraftplatte/Sprungmatte |
 | Lizenz des Posenmodells klären (Halpe, Body7) | vor jeder Nutzung in KYDON; MediaPipe (Apache 2.0) läuft dort bereits |
 | RepDB | Lizenz neu lesen, Repo ist jetzt privat |
-| Eigene Grenzen (Bereich 9) ins Schema übernehmen | liegen bis dahin auf dem Gerät (`kydon.ownBounds.v1`); wartet auf freie Schemaversion (47 belegt) |
+| Eigene Grenzen (Bereich 9) und Höchstalter des Coachs ins Schema übernehmen | liegen bis dahin auf dem Gerät (`kydon.ownBounds.v1`, `kydon.coachMaxAge.v1`); wartet auf freie Schemaversion (paralleler Strang) |
 | Reaktionszeit: Messfehler je Gerät auch in Verlauf, Analyse, Jahresrückblick; Volltext Deary-Liewald gegenlesen; Bild im Stil | `docs/reaktionszeit.md`, Abschnitt «Offen» |
 
 ## Aus `docs/trainingsbibliothek.md` («Offene Bereiche»)

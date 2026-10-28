@@ -1,6 +1,6 @@
 # Trainingsbibliothek (Übungsdatenbank v1.1 + Programm-Seed v4.1)
 
-Stand: 27. Oktober 2026 (Anpassung eigener Pläne, KYDON-Coach; Uhrzeit, Erinnerung, Meldungen an den Trainer, Schema 47); Grundlage 9. Oktober 2026 (Seed v4.1, Kalender, Satz-Log, Ersatz). Gehört zu [training-engine.md](training-engine.md).
+Stand: 28. Oktober 2026 (Pflichttests ergänzt, Höchstalter einstellbar, Kalenderdatei mit TZID); 27. Oktober 2026 (Anpassung eigener Pläne, KYDON-Coach; Uhrzeit, Erinnerung, Meldungen an den Trainer, Schema 47); Grundlage 9. Oktober 2026 (Seed v4.1, Kalender, Satz-Log, Ersatz). Gehört zu [training-engine.md](training-engine.md).
 
 ## Quellen im Repo
 
@@ -104,15 +104,87 @@ Tor). Deterministisch, ohne Sprachmodell.
   innerhalb seines Höchstalters. Sonst steht da, was fehlt.
 - **Pflichttests je Profil:** die Kerntests der Sportart (`role: 'core'`) —
   dieselbe Quelle wie «5 von 6 Kerntests» auf Heute. Höchstens 6
-  (`MAX_REQUIRED_TESTS`). Nicht jedes Profil hat 6: 11 Profile haben 6, 11
-  haben 5, 14 haben 4, 9 haben 3, 8 haben 2. Es wird keiner erfunden, um auf 6
-  zu kommen — ob Profile ergänzt werden sollen, ist eine Entscheidung.
+  (`MAX_REQUIRED_TESTS`). **Ergänzt am 28.10.** (Entscheidung des
+  Auftraggebers): Profile unter 6 Kerntests bekommen die Tests, die die
+  **Mastertabelle v2 für genau diese Disziplin als «Kern»** nennt
+  (`PROMOTED_CORE` in `src/data/sportProfilesMasterV2.ts`; Beleg ist der
+  `add`-Aufruf der Tabelle, die Rolle steht weiter im `documentLabel`), nur
+  Feldtests, höchstens bis 6, bei mehr Kandidaten in Tabellenreihenfolge.
+  Nicht hochgestuft: «Zusatz»-Nennungen, Ergänzungen mit eigenem Grund und
+  Nennungen der Testbibliothek — dort sagt die Quelle selbst, dass der Test
+  das Profil nicht trägt (`tests/documentCoverage.spec.ts`: eine Ergänzung
+  trägt nie ein Profil). Verteilung danach: 21 Profile haben 6, 11 haben 5,
+  9 haben 4, 5 haben 3, 7 haben 2 (vorher 11/11/14/9/8). Prüffall:
+  `tests/sportProfilesCore.spec.ts`. Die Hochstufungen:
+
+  | Profil | neu Kerntest (Mastertabelle v2, «Kern») | jetzt |
+  |---|---|---|
+  | Boxen | Medizinballstoß sitzend (`seated_med_ball_throw`) | 6 |
+  | Karate | Plyo-Liegestütz 10 s (`plyo_push_up_10s`) | 6 |
+  | Allgemeine Fitness | `gpp_circuit`, `pistol_squat_test` | 6 |
+  | 5 km | `critical_speed_run` | 5 |
+  | 10 km | `critical_speed_run` | 4 |
+  | Trailrunning | `wall_sit_hold` | 5 |
+  | Ultramarathon | `vt1_talk_test` | 4 |
+  | Ironman (Langdistanz) | `vt1_talk_test` | 6 |
+  | Spezialeinheiten | `weighted_pull_up_1rm` | 4 |
+  | Basketball | `ift_30_15` | 6 |
+  | Handball | `ift_30_15`, `seated_med_ball_throw` | 6 |
+  | Volleyball | `drop_jump_rsi` | 5 |
+  | Rugby | `illinois_agility`, `bronco_shuttle_1200m` | 6 |
+  | Weitsprung | `drop_jump_rsi`, `five_bound_test` | 6 |
+  | Sprint / Schnellkraft | `flying_sprint_20m`, `drop_jump_rsi` | 6 |
+  | Rudern | `row_500m`, `inverted_row_max_reps` | 5 |
+  | Fußball | `illinois_agility`, `run_5min_mas`, `ift_30_15`, `copenhagen_adductor_hold` | 6 |
+
+  Mehr «Kern»-Kandidaten als Plätze (bleiben Zusatztests): Boxen
+  `plyo_push_up_10s`, Allgemeine Fitness `burpee_test_3min`, Sprint / Schnellkraft
+  `single_leg_hamstring_bridge`, Fußball `single_leg_hamstring_bridge`.
+
+  **Belegt nur N Kerntests** — nicht aufgefüllt, weil keine Quelle einen
+  weiteren Test für diese Disziplin als Kern nennt (die Zahlen in Klammern:
+  Kandidaten, die die Mastertabelle nur als «Zusatz» bzw. die Testbibliothek
+  nennt; sie hochzustufen wäre eine eigene Entscheidung je Profil):
+
+  | Profil | Kerntests | warum nicht 6 |
+  |---|---|---|
+  | 800 m, 1500 m | 4 | Kernsatz aus dem Sportarten-Entscheid v4 (Gesamtmaster v3, Kap. 8.1/8.2, `tests/library.spec.ts`). Die Mastertabelle v2 nennt als Kern 800 m: `run_3min_all_out`, `flying_sprint_20m`; 1500 m: `critical_speed_run`, `run_5min_mas` — zwei Quellen in einem Kernsatz zu mischen ist eine Entscheidung |
+  | Muay Thai, Taekwondo, Ju-Jutsu | 5 | nur «Zusatz» (9 / 7 / 5); Taekwondo dazu Testbibliothek (2) |
+  | Functional Fitness | 5 | nur «Zusatz» (16) |
+  | 5 km, Trailrunning | 5 | nach der Ergänzung kein weiterer «Kern» (Zusatz 4 / 5) |
+  | Triathlon Sprint, Olympisch, 70.3 | 5 | nur «Zusatz» (je 1); Sprint/Olympisch dazu Testbibliothek (2) |
+  | Volleyball, Rudern | 5 | nach der Ergänzung kein weiterer «Kern» (Zusatz 6 / 5) |
+  | Pencak Silat, Fechten | 4 | nur «Zusatz» (2 / 4), Testbibliothek (2 / 3) |
+  | 10 km, Ultramarathon | 4 | nach der Ergänzung kein weiterer «Kern» (Zusatz 4 / 1) |
+  | Straßenrennen (Rad) | 4 | nur «Zusatz» (2), Testbibliothek (1) |
+  | Spezialeinheiten | 4 | nach der Ergänzung kein weiterer «Kern» (Zusatz 14) |
+  | Cricket | 4 | nur «Zusatz» (6) |
+  | Halbmarathon | 3 | nur «Zusatz» (3) |
+  | Mountainbike, Gravel | 3 | nur «Zusatz» (je 2) |
+  | Freistil | 3 | nur «Zusatz» (1), Testbibliothek (1) |
+  | Kraftdreikampf | 3 | nur «Zusatz» (7); die drei Wettkampflifts sind das Profil |
+  | Marathon | 2 | nur «Zusatz» (4), Testbibliothek (1) |
+  | Zeitfahren | 2 | kein Kandidat außer Testbibliothek (1) |
+  | Bahnradsport, Brust, Schmetterling, Freiwasser | 2 | kein Kandidat |
+  | Rücken | 2 | nur «Zusatz» (1) |
+
 - **Höchstalter je Test** (`src/data/coachSettings.ts`): Standard **120 Tage**
   — gleich der Grenze des Tors (sonst sagten Tor und Empfehlung über dieselbe
   Messung Verschiedenes), und genug für einen 8–12-Wochen-Plan samt Messung am
   Blockende. **Produkteinstellung, kein Normwert**, im Bildschirm so
-  gekennzeichnet. Je Test hinterlegbar über `TEST_MAX_AGE_DAYS` (Slug → Tage,
-  Grund daneben); die Fachlogik nimmt zusätzlich Abweichungen als Parameter.
+  gekennzeichnet. Je Test im Code hinterlegbar über `TEST_MAX_AGE_DAYS` (Slug →
+  Tage, Grund daneben). **Seit 28.10. in der Oberfläche einstellbar:** unter
+  der Empfehlung «Höchstalter einstellen» (Blatt im ruhigen Design) —
+  Standard für alle Tests und je Pflichttest überschreiben, je Wert und
+  insgesamt zurücksetzen; Grenzen 14–730 Tage (Eingaben außerhalb werden auf
+  die Grenze gesetzt). Auflösung (`src/domain/testMaxAge.ts`, rein): eigener
+  Wert des Tests → Produktwert des Tests → eigener Standard → 120 Tage. Das
+  Tor rechnet weiter mit 120 Tagen; das Blatt sagt es. Gespeichert auf dem
+  Gerät (`kydon.coachMaxAge.v1`, `src/lib/coachMaxAge.ts`), nicht im
+  Bestand: eine Einstellung zur Empfehlung, keine Messung; eine Schemaversion
+  war wegen eines parallelen Strangs nicht frei (wie bei den eigenen
+  Grenzen). Auf einem anderen Gerät gilt bis zur erneuten Eingabe der
+  Standard des Produkts.
 - **Auswahl:** Sportart (`planFit`: für die Sportart gebaut vor «unterstützt»,
   «anderer Schwerpunkt» nie) → größte belegte Lücke (offene, gemessene Achse
   mit größtem Hebel; Plan, dessen Ziel diese Fähigkeit trainiert, vor) →
@@ -131,7 +203,8 @@ Tor). Deterministisch, ohne Sprachmodell.
   Pilotfamilie erreichbar (z. B. Laufen, Powerlifting); «Plan berechnen» gibt
   es dort weiterhin nicht.
 
-Prüffall: `tests/coachRecommend.spec.ts`.
+Prüffälle: `tests/coachRecommend.spec.ts` (auch Höchstalter: Fachlogik und Blatt),
+`tests/sportProfilesCore.spec.ts` (Ergänzung der Kerntests).
 
 ## Kalender, Satz-Log, Ersatz (Schema 42)
 
@@ -287,7 +360,8 @@ Block (`defaultTime`), je Einheit (`sessions[].time`) und je Termin
 Uhrzeit, Tageszeit für ganztägige Termine): mit Push über den Server
 (neue Tabelle `push_training`, nur Zeitpunkte, Aktion `training` der Funktion
 `push`), sonst lokal und nur bei offener App. **Gerätekalender:** der Export
-schreibt Uhrzeiten als UTC-Zeitpunkt und `VALARM`. Zwei Richtungen gehen in
+schreibt Uhrzeiten als Wanduhrzeit mit `TZID` der Gerätezeitzone samt
+`VTIMEZONE` (seit 28.10.; vorher UTC) und `VALARM`. Zwei Richtungen gehen in
 einer PWA nicht; ein abonnierbarer Kalender (webcal) ist als Folgeschritt
 beschrieben. Alles Weitere: [kalender-erinnerung.md](kalender-erinnerung.md).
 
@@ -333,7 +407,7 @@ Prüffall: `tests/kalenderErinnerung.spec.ts`.
 | 7 | Deload-/Taperwochen | Prüffall steht (`auditDeload`, 27.10.): RPE gegen die Obergrenze, Umfang (Sätze) gegen das Band von TS5. **Befund für den Seed-Autor:** HYROX Performance 12 W (W4 0,94, W8 0,94, W12 0,84 des Normalumfangs, Band 0,5–0,7) und Powerlifting Peak 8 W (W8 0,29, unter dem Band). Umfang aus Sätzen ist eine Näherung (Toleranz 0,05); bei Laufplänen mit K6/L7 besteht der Umfang aus Strecke und Zeit und wird nicht geprüft | Autor des Seeds |
 | 8 | Prüflücke | erledigt: `distance_m` und `work_s`/`holds_s` waren schon im Prüffall; neu Pause (`rest_s`/`pause_s`) und Prozent des 1RM (`intensity_pct_1rm`/`load_pct_1rm`), jeweils gegen die Regel der Position. Kein Befund. Nicht geprüft: Kontakte, Runden, Intervalle und Prozent HFmax (Konditionierung hat im Seed keine Zahlen je Position) | — |
 | 9 | Adaptive Anpassung | erledigt (27.10.): eigene und berechnete Pläne haben dieselbe Mechanik; Grenzen aus der Regel (berechnet), vom Menschen je Position oder Kappung ohne Regel ±30 % — siehe «Anpassung eigener und berechneter Pläne». Grenzen liegen auf dem Gerät (kein Schemafeld) | — |
-| 10 | KYDON-Coach | erledigt (27.10.): Empfehlung eines Bibliotheksplans nach bestandenem Tor, Pflichttests = Kerntests des Profils (höchstens 6), Höchstalter je Test (Standard 120 Tage, Produkteinstellung) — siehe «KYDON-Coach». Offen: Profile mit weniger als 6 Kerntests, Höchstalter in der Oberfläche einstellbar | — |
+| 10 | KYDON-Coach | erledigt (27.10.): Empfehlung eines Bibliotheksplans nach bestandenem Tor, Pflichttests = Kerntests des Profils (höchstens 6), Höchstalter je Test (Standard 120 Tage, Produkteinstellung) — siehe «KYDON-Coach». Erledigt 28.10.: Profile unter 6 Kerntests mit «Kern»-Nennungen der Mastertabelle v2 ergänzt (17 Profile); Höchstalter in der Oberfläche einstellbar. Offen: 32 Profile bleiben belegt unter 6 (Liste unter «KYDON-Coach»), Hochstufung von «Zusatz»-Nennungen und 800/1500 m wäre je Profil zu entscheiden | Entscheidung |
 | 11 | Erfassbare Werte im Player | erledigt (27.10., Schema 45): Sätze auf Zeit oder Strecke gehen aus dem Player ins Trainingslog, lassen sich im Editor erfassen (Wdh. / Zeit / Strecke) und kommen aus Strong (Sekunden) und Hevy (Sekunden, km, Meilen) mit. Sie zählen als Arbeitssatz je Muskel, nicht ins Volumen in kg·Wdh und nicht in den e1RM. Strecke aus Strong nicht, weil die Datei ihre Einheit nicht nennt | — |
 | 12 | Ersatz im Player | erledigt (27.10.): Gerätefilter im Ersatz. «Was hast du hier?» mit den Geräten, die bei der Übung und ihren Ersatzübungen vorkommen; gespeichert auf dem Gerät (Eigenschaft des Ortes, wie im Testkatalog). Gilt auch für die Ersatzübungen des Plans. Eines der genannten Geräte genügt (die Liste nennt Alternativen); bei Step-up und Mid-Thigh Pull fehlt das Zubehör in der Prüfung, dort zeigt der Filter eher zu viel als zu wenig | — |
 | 13 | Medien | openGym-Medien gesperrt (Rechte ungeklärt); nur 35 Übungen haben Bilder (aus dem alten Katalog) | Rechteklärung |
