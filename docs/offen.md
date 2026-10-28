@@ -25,14 +25,15 @@ Stand: 28. Oktober 2026
 - Höchstalter je Test (Auftraggeber, 28.10.; erledigt): unter der Coach-Empfehlung einstellbar (Standard und je Test, zurücksetzbar, 14–730 Tage), auf dem Gerät (`kydon.coachMaxAge.v1`), ohne Schemaänderung.
 - Kalenderdatei: TZID statt UTC (Auftraggeber, 28.10.; erledigt): Termine mit Uhrzeit als Wanduhrzeit mit `TZID` der Gerätezeitzone und `VTIMEZONE` (RFC 5545), ganztägig bleibt `DATE`.
 - Hantelweg über Detektor statt Marker; ohne frei lizenziertes Modell klassisch (Kreis/Ellipse + Kalman) plus Rezept zum Feinjustieren (Auftraggeber, 27.10.; gebaut, `bewegungsanalyse/README.md`).
+- Laufanalyse in der App (E2, Auftraggeber 28.10.; gebaut, `docs/laufanalyse-app.md`): Messkette Lauf auf MediaPipe «full», nur auf dem Gerät, nichts gespeichert (Schema bleibt 47); Kontaktzeit und Fußaufsatz erst ab 100 Bildern/s, Schrittlänge nur mit Geschwindigkeit; `bewegungsanalyse/` ist Prüfstand.
 - «Training starten» F1–F7 (Auftraggeber, 28.10.; gebaut ohne Schemaänderung, `docs/training-starten.md` → «Umsetzung»): ein Hauptknopf, Blatt je Art, Vollbild für alle Arten, Gesamtzeit oben mittig, Fehler Thruster-Bild/0 kg behoben, vergessene Sitzung nach 3 h ins Trainingslog gesichert (ohne RPE), «mit Karte starten» unter Profil → Training; Zielpace aus Test nur nach Riegel und nur in der Vorschau.
 
 ## Wartet auf dich
 
 | Was | Warum |
 |---|---|
-| Bewegungsanalyse: Weg freigeben (E1 Übungsregeln als Daten, E2 Lauf in der App, E3 Hantel mit Maßstab; Python-Werkzeug wird Prüfstand) | Vorschlag vom 28.10. nach Abgleich zweier Repo-Sammlungen; Lizenzen geprüft (AGPL/GPL/nicht-kommerziell und Repos ohne Lizenz ausgeschlossen) |
-| Laufvideo (Seitenansicht, Hüfthöhe, ab 5 s, wenn möglich 120/240 fps) | Schritt 2 der Laufanalyse; ohne Clip keine echte Messung |
+| Laufvideo (Seitenansicht, Hüfthöhe, ab 5 s, wenn möglich 120/240 fps) | Schritt 2 der Laufanalyse; ohne Clip keine echte Messung – auch die App-Laufanalyse (E2) ist nur künstlich geprüft |
+| Laufanalyse: Werte speichern? | heute nur Anzeige; Speichern bräuchte Migration 48 und einen Messfehler aus echten Videos (`docs/laufanalyse-app.md`) |
 | Hantelvideo (Seitenansicht, Achse zur Kamera) und gelabelte Bilder für den Detektor | klassischer Detektor nur an gerenderten Scheiben geprüft; Feintuning-Rezept wartet auf Daten |
 | Roboflow-Datensätze (CC BY 4.0 laut Suchergebnis) freigeben/prüfen | aus dieser Umgebung nicht erreichbar, Lizenz nicht am Original gelesen |
 | Pflichttests, Rest: 800 m/1500 m mit den «Kern»-Tests der Mastertabelle v2 ergänzen (Kernsatz heute aus Gesamtmaster v3)? «Zusatz»-Nennungen je Profil hochstufen? | 32 Profile bleiben belegt unter 6 (Liste in `docs/trainingsbibliothek.md`); ohne Entscheidung bleibt es dabei |
@@ -48,6 +49,7 @@ Stand: 28. Oktober 2026
 |---|---|
 | Bewegungsanalyse: Lauf, Hantel, Sprung in `bewegungsanalyse/` | Kern, Messketten, künstliche Prüfung und pytest gebaut (27.10.); offen: Abgleich an echtem Video (Schritt 4, zweite Hälfte), Halbautomatik der Fersen-/Zehenprüfung am Einzelbild |
 | Sprung per Kamera in KYDON | nur als Analyse einer Zeitlupenaufnahme, nach Prüfung gegen Kraftplatte/Sprungmatte |
+| Laufanalyse App (E2): Abgleich an echtem Video, Zeitlupe im Browser prüfen, Rechenzeit des Fehlerbands auf älteren Telefonen; MediaPipe-Eintrag in `public/third-party-notices.txt`, Model Card «lite»/«full» am Original | `docs/laufanalyse-app.md`, Abschnitt «Offen» |
 | Lizenz des Posenmodells klären (Halpe, Body7) | vor jeder Nutzung in KYDON; MediaPipe (Apache 2.0) läuft dort bereits |
 | RepDB | Lizenz neu lesen, Repo ist jetzt privat |
 | Eigene Grenzen (Bereich 9) und Höchstalter des Coachs ins Schema übernehmen | liegen bis dahin auf dem Gerät (`kydon.ownBounds.v1`, `kydon.coachMaxAge.v1`); wartet auf freie Schemaversion (paralleler Strang) |

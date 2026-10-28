@@ -1,3 +1,4 @@
+import { writeFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { openDemo } from './helpers'
 import { analyzeGait, cadenceFromContacts, gaitReport, MP, strikeClass, type GaitErrorBand, type GaitPoint, type Side } from '../src/domain/gait'
@@ -182,6 +183,19 @@ test.describe('Laufanalyse: was gezeigt wird', () => {
     const still: GaitPoint[] = Array.from({ length: 33 }, (_, j) => ({ x: 500 + j, y: 400 + 10 * j, v: 0.9 }))
     expect(analyzeGait(t, t.map(() => still)).ok).toBe(false)
     expect(analyzeGait(t.slice(0, 10), t.slice(0, 10).map(() => still))).toEqual({ ok: false, reason: 'too_few_frames' })
+  })
+})
+
+test.describe('Laufanalyse: Prüfstand', () => {
+  // Nur auf Wunsch: schreibt einen künstlichen Lauf samt Ergebnis der App, den
+  // bewegungsanalyse/bewegung/app_abgleich.py mit lauf.py nachrechnet.
+  test('Prüfstand: Export für den Abgleich mit lauf.py', () => {
+    const file = process.env.GAIT_EXPORT
+    test.skip(!file, 'GAIT_EXPORT nicht gesetzt')
+    const d = syntheticRunner({ frameRate: 60, noisePx: 3, seed: 9, stepsPerMin: 182.5 })
+    const e = analyzeGait(d.t, d.frames)
+    if (!e.ok) throw new Error('Analyse scheiterte')
+    writeFileSync(file as string, JSON.stringify({ t: d.t, frames: d.frames, truth: d.truth, app: { cadence: e.cadence.value, steps: e.steps } }))
   })
 })
 

@@ -42,7 +42,13 @@ umgesetzt mit dem Workout-Player (`docs/workout-player-vorschlaege.md`).
 - Modell `public/models/pose_landmarker_lite.task` (5,8 MB, float16,
   SHA-256 `59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a`),
   bezogen von storage.googleapis.com/mediapipe-models.
-- **Offen vor dem Livegang:** die Lizenz der Modelldatei an der Model Card
+- Laufanalyse aus Video (`docs/laufanalyse-app.md`): Modell
+  `public/models/pose_landmarker_full.task` (9,4 MB, float16, SHA-256
+  `4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad`), bezogen
+  am 28.10.2026 von storage.googleapis.com/mediapipe-models, MediaPipe,
+  Apache 2.0. Geladen erst beim Auswerten eines Videos; gleicher Ort, gleicher
+  Zwischenspeicher wie «lite».
+- **Offen vor dem Livegang:** die Lizenz der Modelldateien an der Model Card
   bestätigen (die Bibliothek ist Apache-2.0; die Modellkarte nennt ihre
   Bedingungen eigens).
 - Beides liegt nicht im Vorab-Zwischenspeicher; beim ersten Öffnen geladen,

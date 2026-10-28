@@ -32,6 +32,7 @@ Projekts selbst gelesen, nicht aus GitHub-Metadaten übernommen.*
 | GymCoach | MIT | Spalten und Formate der Strong- und Hevy-Exporte | `src/domain/workoutImport.ts` |
 | GymCoach | MIT | Hantel-Beladung (Scheiben je Seite) | `src/domain/plates.ts` |
 | MuscleMap (Melih Colpan) | MIT | Körperumrisse vorn/hinten, männlich/weiblich, für die Muskelkarte | `src/data/bodyMapPaths.ts`, `src/features/training/MuscleMap.tsx` |
+| MediaPipe Pose Landmarker (Google) | Apache 2.0 (Bibliothek `@mediapipe/tasks-vision`; Modelle «lite» und «full», Model Card vor dem Livegang am Original bestätigen) | Posenerkennung auf dem Gerät: Kamerazähler, Laufanalyse aus Video | `src/lib/pose.ts`, `public/models/`, `docs/kamera-zaehler.md`, `docs/laufanalyse-app.md` |
 | free-exercise-db | Unlicense (gemeinfrei) | Englische Übungsnamen als Suchwörter und für die Zuordnung beim Import | `src/data/exerciseAliases.ts` |
 
 ## 3. Als Vorbild genutzt, kein Code

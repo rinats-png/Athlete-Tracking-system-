@@ -327,6 +327,7 @@ ein zweiter gebaut.
 | Planempfehlung nach dem Bewertungstor (KYDON-Coach), Pflichttests, Höchstalter | `src/domain/coachRecommend.ts`; Einstellungen `src/data/coachSettings.ts` |
 | Reaktionszeit am Bildschirm (Reizfolge, Auswertung, Geräteangabe) | `src/domain/reactionTime.ts`; Tests `src/data/testCatalogReaction.ts` |
 | Training starten: Art, Blatt, Startweg je Einheit; Zielwerte (Pace, Watt, Split), Zielpace aus Test | `src/domain/trainingStart.ts`, `src/domain/targetPace.ts`; Ableitungsregel `src/data/paceRules.ts` |
+| Laufanalyse aus Video (Messkette, Fehlerband, was gezeigt wird) | `src/domain/gait.ts`, Signale `src/domain/gaitSignals.ts`, künstlicher Läufer `src/domain/gaitSynthetic.ts`; Video Bild für Bild `src/lib/videoPose.ts`; Referenz der Rechnung `bewegungsanalyse/` (Prüfstand) |
 | Vergessene Einheit (3-h-Regel, letzte Aktivität, Sicherung) | `src/domain/activeWorkout.ts`, `src/domain/forgottenWorkout.ts`; ausgelöst in `src/features/workout/useForgottenWorkout.ts` |
 
 ## 17. Grenzen: was darf was berühren
