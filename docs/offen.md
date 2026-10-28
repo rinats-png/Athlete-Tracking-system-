@@ -38,13 +38,11 @@ Stand: 28. Oktober 2026
 | Was | Warum |
 |---|---|
 | Laufvideo (Seitenansicht, Hüfthöhe, ab 5 s, wenn möglich 120/240 fps) | Schritt 2 der Laufanalyse; ohne Clip keine echte Messung – auch die App-Laufanalyse (E2) ist nur künstlich geprüft |
-| Laufanalyse: Werte speichern? | heute nur Anzeige; Speichern bräuchte Migration 48 und einen Messfehler aus echten Videos (`docs/laufanalyse-app.md`) |
 | Hantel-m/s gegen ein Messgerät prüfen (Linearwegaufnehmer, echte Sätze), dann `review` in `src/data/barPathValidation.ts` setzen; erst danach Kennzahlen am Satz speichern (Migration) | bis dahin m/s nur in der Vorschau, Fehlerband nur aus künstlicher Prüfung |
 | Hantelvideo (Seitenansicht, Achse zur Kamera) und gelabelte Bilder für den Detektor | klassischer Detektor nur an gerenderten Scheiben geprüft; Feintuning-Rezept wartet auf Daten |
 | Roboflow-Datensätze (CC BY 4.0 laut Suchergebnis) freigeben/prüfen | aus dieser Umgebung nicht erreichbar, Lizenz nicht am Original gelesen |
 | Pflichttests, Rest: 800 m/1500 m mit den «Kern»-Tests der Mastertabelle v2 ergänzen (Kernsatz heute aus Gesamtmaster v3)? «Zusatz»-Nennungen je Profil hochstufen? | 32 Profile bleiben belegt unter 6 (Liste in `docs/trainingsbibliothek.md`); ohne Entscheidung bleibt es dabei |
 | Pages/Actions bei privatem Repo prüfen | GitHub Pages braucht dafür einen bezahlten Plan; Actions-Minuten zählen |
-| Vergessene Sitzung ohne RPE auch ins Tagebuch (Last)? | heute nur Trainingslog mit Dauer und Sätzen; Tagebuch verlangt RPE — «nicht erfasst» bräuchte Migration 48 |
 | Zeit-Vollbild über 3 h ohne Tipp (langes Indoor-Rad) | wird nach der 3-h-Regel beendet; Ausnahme bis zur geplanten Dauer? |
 | Kamera: IPF-Tiefenregel am Volltext gegenlesen und prüfen lassen (Name, Datum); weitere Technikgrenzen nur mit Quelle (z. B. Klimmzug-Streckung, Bankdrücken) | bis dahin Tiefe nur im Vorschaubau, alles andere nur als Messwert (`src/data/cameraExercises.ts`) |
 | Kamera-Zähler an echten Aufnahmen prüfen (je Übung ein kurzes Video, seitlich/von vorn) | Zählung und Merkmale bisher nur an synthetischen Körperpunkten geprüft |
@@ -60,7 +58,6 @@ Stand: 28. Oktober 2026
 | Laufanalyse App (E2): Abgleich an echtem Video, Zeitlupe im Browser prüfen, Rechenzeit des Fehlerbands auf älteren Telefonen; Model Card «lite»/«full» am Original | `docs/laufanalyse-app.md`, Abschnitt «Offen» |
 | Lizenz des Posenmodells klären (Halpe, Body7) | vor jeder Nutzung in KYDON; MediaPipe (Apache 2.0) läuft dort bereits |
 | RepDB | Lizenz neu lesen, Repo ist jetzt privat |
-| Eigene Grenzen (Bereich 9) und Höchstalter des Coachs ins Schema übernehmen | liegen bis dahin auf dem Gerät (`kydon.ownBounds.v1`, `kydon.coachMaxAge.v1`); wartet auf freie Schemaversion (paralleler Strang) |
 | Reaktionszeit: Messfehler je Gerät auch in Verlauf, Analyse, Jahresrückblick; Volltext Deary-Liewald gegenlesen; Bild im Stil | `docs/reaktionszeit.md`, Abschnitt «Offen» |
 
 ## Aus `docs/trainingsbibliothek.md` («Offene Bereiche»)
@@ -92,3 +89,20 @@ Stand: 28. Oktober 2026
 - Funktion `push` Version 3 (Aktion `training`) ausgeliefert.
 - Migrationen `20261027100000_plan_assignment_details.sql` und `20261027110000_push_training.sql` vom Auftraggeber im SQL-Editor eingespielt (vorher lokal gegen Postgres 16 geprüft; Fehler `time` in RETURNS TABLE behoben). Geprüft: Tabellen `plan_assignment_moves`, `push_training` mit RLS, Spalte `share_details`, vier neue Funktionen, Cron `push-training` (`3-59/10 * * * *`).
 - Sicherheitsberater danach: nichts Neues zu den neuen Tabellen; die Hinweise «security definer für angemeldete Nutzer» sind das gewollte Muster (Prüfung im Funktionsrumpf). Offen beim Auftraggeber: «Leaked Password Protection» in Supabase Auth einschalten (Dashboard → Authentication → Passwords).
+
+## Schema 48 (28.10.)
+
+Gebaut: Lauf- und Hantelanalyse speichern auf Wunsch die Zusammenfassung (nur
+Kennzahlen, fest «nicht validiert», mit Fassung der Auswertung, Liste ohne
+Vergleich); eigene Grenzen am Block und Höchstalter des Coachs je Athlet im
+Bestand (alte Gerätewerte `kydon.ownBounds.v1`/`kydon.coachMaxAge.v1` beim
+ersten Laden übernommen und entfernt); vergessene Einheit auch ins Tagebuch
+mit RPE «nicht erfasst» (null + Kennzeichen, keine Last). Damit erledigt:
+«Laufanalyse: Werte speichern?», «Vergessene Sitzung ohne RPE auch ins
+Tagebuch?», «Eigene Grenzen und Höchstalter ins Schema übernehmen» (oben
+gestrichen).
+
+| Was | Warum |
+|---|---|
+| Datenschutzerklärung: Satz zu gespeicherten Lauf-/Hantel-Kennzahlen (Abgleich wie übrige Athletendaten, keine Videos) | Rechtstext nur nach Rückfrage; `src/features/legal/texts.ts` liegt gerade bei einem anderen Strang |
+| Ältere App-Fassungen (Schema 47) im Abgleich verwerfen die neuen Felder beim Zurückschreiben des Athletendokuments | gilt für jede Schemaänderung; erst nach Update aller Geräte unkritisch |

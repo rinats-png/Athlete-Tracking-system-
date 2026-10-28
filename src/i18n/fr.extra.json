@@ -2281,7 +2281,7 @@
     "eyebrow": "Entraînement",
     "title": "Analyse de course",
     "intro": "Cadence, contact au sol et attaque du pied à partir d'une vidéo de profil – analysées sur cet appareil.",
-    "privacy": "La vidéo reste sur l'appareil et n'est jamais envoyée. Rien n'est enregistré, pas même les valeurs : elles ne s'affichent qu'ici.",
+    "privacy": "La vidéo reste sur l'appareil et n'est jamais envoyée. Tu peux enregistrer uniquement les valeurs (bouton ci-dessous), jamais la vidéo ni les images.",
     "again": "Nouvelle vidéo",
     "cancel": "Annuler",
     "recordButton": "Filmer",
@@ -4670,7 +4670,7 @@
     "fromPlan": "De ton plan : {{text}}",
     "forgotten": {
       "title": "Séance oubliée enregistrée : {{title}}",
-      "body": "Terminée après 3 heures sans saisie et enregistrée dans le journal d’entraînement avec {{min}} min (jusqu’à la dernière saisie). L’effort manque – ajoute-le là-bas pour que la séance compte dans la charge.",
+      "body": "Terminée après 3 heures sans saisie et enregistrée dans le journal d’entraînement avec {{min}} min (jusqu’à la dernière saisie), dans le journal quotidien avec « RPE non saisi ». Ajoute l’effort dans le journal d’entraînement pour que la séance compte dans la charge.",
       "open": "Ouvrir le journal",
       "close": "Fermer l’avis",
       "note": "Enregistrée automatiquement : terminée après 3 heures sans saisie, durée jusqu’à la dernière saisie."
@@ -4819,7 +4819,7 @@
     "mark": "Tes propres limites, pas une règle vérifiée. Les paliers ±10/20/30 sont une demande de modification issue du concept produit, pas une règle d’étude. Les séances issues d’une règle restent dans sa plage ; tes propres séances dans les limites que tu fixes – sinon au plus ±30 % autour de la valeur prévue au départ (plafond sans règle).",
     "manualNote": "Le pourcentage est un souhait, pas un multiplicateur : ±10 change les répétitions d’une unité, ±20 une série, ±30 deux séries ; les intervalles changent les répétitions, les séances en durée seule les minutes. Uniquement pour les dates à venir.",
     "boundsTitle": "Tes limites par position",
-    "boundsNote": "Laissé vide, le plafond sans règle s’applique (±{{pct}} % autour de la valeur d’origine). Les limites restent sur cet appareil.",
+    "boundsNote": "Laissé vide, le plafond sans règle s’applique (±{{pct}} % autour de la valeur d’origine). Les limites sont enregistrées avec le plan.",
     "min": "min",
     "max": "max",
     "none": "Aucune modification possible : {{n}} positions sont à leur limite, {{open}} n’ont pas de plage dans leur règle.",
@@ -4874,7 +4874,7 @@
   },
   "coachMaxAge": {
     "title": "Ancienneté maximale des mesures",
-    "intro": "Ancienneté maximale d’une mesure pour que le coach l’utilise. C’est un paramètre du produit, pas une norme. Autorisé : de {{min}} à {{max}} jours. Le réglage ne vaut que sur cet appareil.",
+    "intro": "Ancienneté maximale d’une mesure pour que le coach l’utilise. C’est un paramètre du produit, pas une norme. Autorisé : de {{min}} à {{max}} jours. Le réglage vaut pour cette personne et est enregistré avec ses données.",
     "defaultTitle": "Par défaut",
     "allTests": "Tous les tests",
     "perTestTitle": "Par test obligatoire",
@@ -4924,7 +4924,7 @@
       "plate": "Le disque reste entièrement dans l'image pendant toute la série.",
       "fps": "Filme à 60 images par seconde si possible."
     },
-    "privacy": "La vidéo reste sur ton appareil. Elle n'est ni envoyée ni enregistrée ; les résultats ne sont pas enregistrés non plus.",
+    "privacy": "La vidéo reste sur ton appareil ; elle n'est ni envoyée ni enregistrée. Tu peux enregistrer uniquement les valeurs (bouton ci-dessus), jamais la vidéo ni la trajectoire.",
     "record": "Filmer",
     "choose": "Choisir une vidéo",
     "loading": "Chargement de la vidéo …",
@@ -5020,5 +5020,27 @@
       "split_100": "Objectif {{value}} /100 m"
     },
     "go": "Démarrer"
+  },
+  "motionLog": {
+    "title": "Analyses enregistrées",
+    "save": "Enregistrer le résumé",
+    "saved": "Enregistré",
+    "saveNote": "Seules les valeurs sont enregistrées, avec la date – ni vidéo, ni image, ni points du corps ou de la trajectoire. Chaque entrée est marquée « non validé » ; les entrées ne sont pas comparées entre elles.",
+    "unvalidated": "non validé",
+    "version": "Analyse {{version}}",
+    "delete": "Supprimer l'entrée",
+    "fps": "{{fps}} images/s",
+    "gait": {
+      "cadence": "{{value}} ± {{band}} pas/min",
+      "contact": "Contact {{value}} ± {{band}} ms",
+      "strike": "Pose du pied {{value}} ± {{band}}°",
+      "step": "Pas {{value}} ± {{band}} m"
+    },
+    "bar": {
+      "reps": "Répétitions : {{n}}",
+      "loss": "Perte de vitesse −{{percent}} % (±{{band}})",
+      "lossNoise": "Perte de vitesse dans l'erreur de mesure (±{{band}})",
+      "velocity": "m/s, non vérifié : {{values}}"
+    }
   }
 }

@@ -2281,7 +2281,7 @@
     "eyebrow": "Entrenamiento",
     "title": "Análisis de carrera",
     "intro": "Cadencia, contacto con el suelo y apoyo del pie a partir de un vídeo lateral, analizado en este dispositivo.",
-    "privacy": "El vídeo se queda en el dispositivo y no se sube a ningún sitio. No se guarda nada, ni siquiera los valores: solo se muestran aquí.",
+    "privacy": "El vídeo se queda en el dispositivo y nunca se sube. Solo puedes guardar los valores (botón de abajo), nunca el vídeo ni imágenes.",
     "again": "Nuevo vídeo",
     "cancel": "Cancelar",
     "recordButton": "Grabar vídeo",
@@ -4670,7 +4670,7 @@
     "fromPlan": "De tu plan: {{text}}",
     "forgotten": {
       "title": "Sesión olvidada guardada: {{title}}",
-      "body": "Terminada tras 3 horas sin entradas y guardada en el registro de entrenamiento con {{min}} min (hasta la última entrada). Falta el esfuerzo: añádelo allí y la sesión contará en la carga.",
+      "body": "Terminada tras 3 horas sin entrada y guardada en el registro de entrenamiento con {{min}} min (hasta la última entrada), en el diario con «RPE no registrado». Añade el esfuerzo en el registro de entrenamiento y la sesión contará en la carga.",
       "open": "Abrir el registro",
       "close": "Cerrar aviso",
       "note": "Guardada automáticamente: terminada tras 3 horas sin entradas, tiempo hasta la última entrada."
@@ -4819,7 +4819,7 @@
     "mark": "Límites propios, no una regla revisada. Los pasos ±10/20/30 son un deseo de cambio del concepto del producto, no una regla de estudio. Las sesiones de una regla se quedan en su rango; las tuyas, en los límites que fijes – si no, como máximo ±30 % del valor planificado originalmente (tope sin regla).",
     "manualNote": "El porcentaje es un deseo, no un multiplicador: ±10 cambia las repeticiones en una, ±20 una serie, ±30 dos series; los intervalos cambian las repeticiones, las sesiones solo de duración los minutos. Solo para fechas próximas.",
     "boundsTitle": "Límites propios por posición",
-    "boundsNote": "Si se deja vacío, rige el tope sin regla (±{{pct}} % del valor original). Los límites se quedan en este dispositivo.",
+    "boundsNote": "Si se deja vacío, rige el tope sin regla (±{{pct}} % del valor original). Los límites se guardan con el plan.",
     "min": "mín.",
     "max": "máx.",
     "none": "No es posible ningún cambio: {{n}} posiciones están en su límite, {{open}} no tienen rango en su regla.",
@@ -4874,7 +4874,7 @@
   },
   "coachMaxAge": {
     "title": "Antigüedad máxima de las mediciones",
-    "intro": "Antigüedad máxima de una medición para que el coach la use. Es un ajuste del producto, no una norma. Permitido: de {{min}} a {{max}} días. El ajuste solo vale en este dispositivo.",
+    "intro": "Antigüedad máxima de una medición para que el coach la use. Es un ajuste del producto, no una norma. Permitido: de {{min}} a {{max}} días. El ajuste vale para esta persona y se guarda con sus datos.",
     "defaultTitle": "Predeterminado",
     "allTests": "Todos los tests",
     "perTestTitle": "Por test obligatorio",
@@ -4924,7 +4924,7 @@
       "plate": "El disco entero permanece en la imagen durante toda la serie.",
       "fps": "Si puedes, graba a 60 fotogramas por segundo."
     },
-    "privacy": "El vídeo se queda en tu dispositivo. No se sube ni se guarda; los resultados tampoco se guardan.",
+    "privacy": "El vídeo se queda en tu dispositivo; no se sube ni se guarda. Solo puedes guardar los valores (botón de arriba), nunca el vídeo ni la trayectoria.",
     "record": "Grabar",
     "choose": "Elegir vídeo",
     "loading": "Cargando vídeo …",
@@ -5020,5 +5020,27 @@
       "split_100": "Objetivo {{value}} /100 m"
     },
     "go": "Empezar"
+  },
+  "motionLog": {
+    "title": "Análisis guardados",
+    "save": "Guardar resumen",
+    "saved": "Guardado",
+    "saveNote": "Solo se guardan los valores, con la fecha: ni vídeo, ni imagen, ni puntos del cuerpo o de la trayectoria. Cada entrada se marca como «no validado»; las entradas no se comparan entre sí.",
+    "unvalidated": "no validado",
+    "version": "Análisis {{version}}",
+    "delete": "Eliminar entrada",
+    "fps": "{{fps}} imágenes/s",
+    "gait": {
+      "cadence": "{{value}} ± {{band}} pasos/min",
+      "contact": "Contacto {{value}} ± {{band}} ms",
+      "strike": "Apoyo del pie {{value}} ± {{band}}°",
+      "step": "Paso {{value}} ± {{band}} m"
+    },
+    "bar": {
+      "reps": "Repeticiones: {{n}}",
+      "loss": "Pérdida de velocidad −{{percent}} % (±{{band}})",
+      "lossNoise": "Pérdida de velocidad dentro del error de medida (±{{band}})",
+      "velocity": "m/s, sin verificar: {{values}}"
+    }
   }
 }

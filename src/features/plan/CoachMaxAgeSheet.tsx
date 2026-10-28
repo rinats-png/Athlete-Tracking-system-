@@ -12,7 +12,7 @@ import { useLocale } from '@/features/shared/useLocale'
 /**
  * Höchstalter der Messungen einstellen (KYDON-Coach): Standard für alle Tests
  * und je Pflichttest, jeweils zurücksetzbar. Grenzen und Auflösung rechnet
- * `domain/testMaxAge.ts`; gespeichert wird vom Aufrufer (`lib/coachMaxAge.ts`).
+ * `domain/testMaxAge.ts`; gespeichert wird vom Aufrufer im Bestand (`saveCoachMaxAge`, ab Schema 48).
  */
 export function CoachMaxAgeSheet({ open, onClose, settings, onChange, slugs }: {
   open: boolean

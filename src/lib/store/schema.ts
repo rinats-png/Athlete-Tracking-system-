@@ -18,7 +18,7 @@ import { FOCUS_HARD_LIMIT, FOCUS_NOTE_MAX } from '@/domain/trainingFocus'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 47
+export const CURRENT_SCHEMA_VERSION = 48
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -574,8 +574,16 @@ const diarySessionSchema = z.object({
   id: z.string().min(1),
   kind: z.enum(['strength', 'endurance', 'sport', 'mobility', 'other']).default('other'),
   durationMin: z.number().int().min(1).max(600),
-  /** Session-RPE 1–10 (Borg CR-10). Ganze Zahlen — Zehntel wären Scheingenauigkeit. */
-  rpe: z.number().int().min(1).max(10),
+  /**
+   * Session-RPE 1–10 (Borg CR-10). Ganze Zahlen — Zehntel wären Scheingenauigkeit.
+   * Ab Version 48 null, wenn die Anstrengung ausdrücklich NICHT erfasst wurde
+   * (`rpeNotRecorded`, etwa eine vergessene Einheit, die nach 3 h gesichert
+   * wurde). Nie 0: eine fehlende Angabe ist keine leichte Einheit. Ohne RPE
+   * gibt es keine Session-Last (`domain/diary.ts`).
+   */
+  rpe: z.number().int().min(1).max(10).nullable(),
+  /** Kennzeichen «RPE nicht erfasst» (ab Version 48); nur zusammen mit `rpe: null`. */
+  rpeNotRecorded: z.literal(true).optional(),
   note: z.string().max(200).default(''),
   /**
    * Fueling während der Einheit (Schicht S4, Ausbau 26.09.2026). Alles
@@ -895,6 +903,14 @@ const planTemplateSchema = z.object({
   weeks: z.number().int().min(1).max(26),
   versions: z.array(planTemplateVersionSchema).min(1).max(5),
 })
+/** [von, bis] einer eigenen Grenze; die fachliche Prüfung macht `cleanBounds`. */
+const ownRangeSchema = z.tuple([finite, finite])
+const ownBoundEntrySchema = z.object({
+  sets: ownRangeSchema.optional(),
+  reps: ownRangeSchema.optional(),
+  durationMin: ownRangeSchema.optional(),
+})
+
 const trainingBlockSchema = z.object({
   id: z.string().min(1),
   /** `null` bei eigenen Plänen einer Sportart ohne Pilotfamilie. */
@@ -943,6 +959,14 @@ const trainingBlockSchema = z.object({
    * docs/kalender-erinnerung.md.
    */
   reminder: z.object({ leadMin: z.number().int().min(0).max(720), dayAt: timeString }).nullable().optional(),
+  /**
+   * Eigene Grenzen je Position für die Anpassung eigener Pläne (ab Version 48,
+   * `domain/ownAdaptation.ts`, bereinigt mit `cleanBounds`). Schlüssel
+   * «Einheit:Position», je Feld [von, bis]. Fehlt = Kappung ohne Regel.
+   * Bis Version 47 lag das auf dem Gerät (`kydon.ownBounds.v1`) und wird beim
+   * ersten Laden übernommen (`lib/store/legacySettings.ts`).
+   */
+  ownBounds: z.record(z.string().max(100), ownBoundEntrySchema).optional(),
   createdAt: isoDate,
   updatedAt: isoDate,
 })
@@ -1335,6 +1359,77 @@ const insightStateSchema = z.object({
   cooldownUntil: dayString.nullable().default(null),
 })
 
+/**
+ * Gespeicherte Zusammenfassung einer Bewegungsanalyse aus Video (ab Version 48):
+ * Laufanalyse (`domain/gait.ts`) oder Hantelweg (`domain/barPath.ts`).
+ *
+ * NUR KENNZAHLEN: kein Video, kein Bild, keine Körper- oder Bahnpunkte. Jeder
+ * Eintrag trägt fest `unvalidated: true` — die Verfahren sind nur künstlich
+ * geprüft, nicht gegen ein Messgerät — und die Fassung der Auswertung, damit
+ * ein Wert später seiner Rechnung zugeordnet werden kann. Gezeigt wird er nur
+ * mit Datum; es gibt keinen Vergleich zwischen Einträgen (Regel 7), solange
+ * kein Messfehler aus echten Videos vorliegt.
+ */
+const bandValue = z.object({ value: finite, band: finite.min(0) })
+const gaitSummarySchema = z.object({
+  frameRate: finite.min(0).max(2000),
+  durationS: finite.min(0).max(600),
+  /** Eingegebene Geschwindigkeit (Laufband, GPS), sonst null. */
+  speedKmh: finite.min(0).max(60).nullable().default(null),
+  cadence: bandValue.extend({ contacts: z.number().int().min(0).max(10000) }).nullable().default(null),
+  contactTimeMs: bandValue.extend({ n: z.number().int().min(0).max(10000) }).nullable().default(null),
+  footStrike: bandValue
+    .extend({
+      n: z.number().int().min(0).max(10000),
+      cls: z.enum(['forefoot', 'midfoot', 'rearfoot']).nullable().default(null),
+      between: z.tuple([z.enum(['forefoot', 'midfoot', 'rearfoot']), z.enum(['forefoot', 'midfoot', 'rearfoot'])]).nullable().default(null),
+    })
+    .nullable()
+    .default(null),
+  stepLengthM: bandValue.nullable().default(null),
+  warnings: z.array(z.string().max(40)).max(10).default([]),
+})
+const barPathSummarySchema = z.object({
+  /** Übung aus der Bibliothek, wenn der Bildschirm von einer Übung aus geöffnet wurde. */
+  exerciseId: z.string().max(60).nullable().default(null),
+  fps: finite.min(0).max(2000),
+  reps: z.number().int().min(0).max(100),
+  /** Tempo je Wiederholung relativ zur schnellsten (%), skalenfrei. */
+  relativePct: z.array(finite.min(0).max(1000)).max(100).default([]),
+  velocityLoss: z.object({ percent: finite, bandPct: finite.min(0), withinNoise: z.boolean() }).nullable().default(null),
+  /**
+   * Mittlere konzentrische Geschwindigkeit je Wiederholung (m/s) — nur, wenn
+   * absolute Werte überhaupt gezeigt werden durften (Vorschau oder geprüft),
+   * sonst leer. Ungeprüft wie der ganze Eintrag.
+   */
+  meanVelocity: z.array(finite.min(0).max(20)).max(100).default([]),
+  plateCm: finite.min(20).max(60).nullable().default(null),
+})
+const motionEntryBase = {
+  id: z.string().min(1),
+  /** Zeitpunkt der Auswertung. */
+  measuredAt: isoDate,
+  /** Fest: das Verfahren ist nicht gegen ein Messgerät geprüft. */
+  unvalidated: z.literal(true),
+  /** Fassung der Auswertung (`GAIT_ANALYSIS_VERSION`, `BAR_PATH_ANALYSIS_VERSION`). */
+  analysisVersion: z.string().min(1).max(20),
+  createdAt: isoDate,
+}
+const motionEntrySchema = z.discriminatedUnion('kind', [
+  z.object({ ...motionEntryBase, kind: z.literal('gait'), gait: gaitSummarySchema }),
+  z.object({ ...motionEntryBase, kind: z.literal('bar_path'), barPath: barPathSummarySchema }),
+])
+
+/**
+ * Höchstalter je Test für den KYDON-Coach (ab Version 48,
+ * `domain/testMaxAge.ts`, bereinigt mit `cleanMaxAgeSettings`). Bis Version 47
+ * auf dem Gerät (`kydon.coachMaxAge.v1`), beim ersten Laden übernommen.
+ */
+const coachMaxAgeSchema = z.object({
+  defaultDays: z.number().int().min(1).max(3650).nullable().default(null),
+  perTest: z.record(z.string().max(80), z.number().int().min(1).max(3650)).default({}),
+})
+
 const athleteSchema = z.object({
   id: z.string().min(1),
   name: z.string().max(120).default(''),
@@ -1416,6 +1511,10 @@ const athleteSchema = z.object({
   audit: z.array(auditSchema).default([]),
   /** Was mit den Hinweisen der Insight Engine geschehen ist (bestätigt, verworfen, Sperrfrist). */
   insightState: z.array(insightStateSchema).max(500).default([]),
+  /** Gespeicherte Zusammenfassungen von Lauf- und Hantelanalysen (ab Version 48), höchstens 200. */
+  motionEntries: z.array(motionEntrySchema).max(200).default([]),
+  /** Eingestelltes Höchstalter je Test für den KYDON-Coach (ab Version 48). */
+  coachMaxAge: coachMaxAgeSchema.default(() => ({ defaultDays: null, perTest: {} })),
   createdAt: isoDate,
 })
 
@@ -1465,6 +1564,8 @@ export type ValidatedWorkoutExercise = z.infer<typeof workoutExerciseSchema>
 export type ValidatedWorkoutSet = z.infer<typeof workoutSetSchema>
 export type ValidatedDecision = z.infer<typeof decisionSchema>
 export type ValidatedInsightState = z.infer<typeof insightStateSchema>
+export type ValidatedMotionEntry = z.infer<typeof motionEntrySchema>
+export type ValidatedCoachMaxAge = z.infer<typeof coachMaxAgeSchema>
 export type ValidatedCockpit = z.infer<typeof cockpitThresholdsSchema>
 export type ValidatedMeal = z.infer<typeof mealSchema>
 export type ValidatedMealItem = z.infer<typeof mealItemSchema>
@@ -2149,6 +2250,25 @@ export const MIGRATIONS: Migration[] = [
     // Alle Felder sind neu und optional: bestehende Termine bleiben ganztägig, ohne Erinnerung, ohne Ergebnis.
     run: (data: any) => ({ ...data, version: 47 }),
   },
+  {
+    from: 47,
+    to: 48,
+    describe: 'Gespeicherte Bewegungsanalysen (Lauf, Hantelweg; nur Kennzahlen, «nicht validiert»), eigene Grenzen am Block, Höchstalter des Coachs am Athleten, RPE «nicht erfasst» an der Tagebuch-Einheit',
+    // Neue Listen und Einstellungen beginnen leer; bestehende Tagebuch-Einheiten
+    // behalten ihre RPE. Die Werte, die bis Version 47 auf dem Gerät lagen
+    // (`kydon.ownBounds.v1`, `kydon.coachMaxAge.v1`), übernimmt der Ladeweg
+    // (`lib/store/legacySettings.ts`): eine Migration sieht nur den Bestand,
+    // nicht den übrigen Gerätespeicher, und eine Importdatei hat ihn nicht.
+    run: (data: any) => ({
+      ...data,
+      version: 48,
+      athletes: (data.athletes ?? []).map((athlete: any) => ({
+        ...athlete,
+        motionEntries: athlete.motionEntries ?? [],
+        coachMaxAge: athlete.coachMaxAge ?? { defaultDays: null, perTest: {} },
+      })),
+    }),
+  },
 ]
 
 export interface LoadReport {
@@ -2220,6 +2340,8 @@ export function emptyAthlete(id = 'athlete-1'): ValidatedAthlete {
     focuses: [],
     audit: [],
     insightState: [],
+    motionEntries: [],
+    coachMaxAge: { defaultDays: null, perTest: {} },
     createdAt: new Date().toISOString(),
   }
 }

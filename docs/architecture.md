@@ -323,13 +323,14 @@ ein zweiter gebaut.
 | Rechtelage der Referenzquellen | Feld `license` in `referenceModel.ts`; offene Fälle `docs/referenzlizenzen.md` |
 | Verbindung zum Brustgurt (Bluetooth) | `src/lib/bluetooth/heartRate.ts` (Web Bluetooth; nativ später Capacitor-Plugin, docs/native-app.md) |
 | HRV-Rechnung (Paket lesen, Artefakte, RMSSD) | `src/domain/hrv.ts`; Gurtliste `src/data/heartRateStraps.ts` |
-| Anpassung eigener und berechneter Pläne (Grenzen, Kappung ohne Regel) | `src/domain/ownAdaptation.ts`; Übernahme/Rücknahme `src/domain/adaptation.ts`; eigene Grenzen auf dem Gerät `src/lib/ownBounds.ts` |
-| Planempfehlung nach dem Bewertungstor (KYDON-Coach), Pflichttests, Höchstalter | `src/domain/coachRecommend.ts`; Einstellungen `src/data/coachSettings.ts` |
+| Anpassung eigener und berechneter Pläne (Grenzen, Kappung ohne Regel) | `src/domain/ownAdaptation.ts`; Übernahme/Rücknahme `src/domain/adaptation.ts`; eigene Grenzen am Block (`ownBounds`, ab Schema 48; Übernahme vom Gerät `src/lib/store/legacySettings.ts`) |
+| Planempfehlung nach dem Bewertungstor (KYDON-Coach), Pflichttests, Höchstalter | `src/domain/coachRecommend.ts`; Einstellungen `src/data/coachSettings.ts`; eingestelltes Höchstalter je Athlet im Bestand (`coachMaxAge`, ab Schema 48) |
 | Reaktionszeit am Bildschirm (Reizfolge, Auswertung, Geräteangabe) | `src/domain/reactionTime.ts`; Tests `src/data/testCatalogReaction.ts` |
 | Hantelweg aus Video (Scheibe finden, Kalman/RTS, Wiederholungen, m/s, Fehlerband, Freigabe) | `src/domain/barPath.ts`; Prüfstatus `src/data/barPathValidation.ts`; Videobilder lesen `src/lib/videoFrames.ts`; Bildschirm `src/features/motion/BarPathScreen.tsx` (docs/hantelweg-app.md) |
 | Training starten: Art, Blatt, Startweg je Einheit; Zielwerte (Pace, Watt, Split), Zielpace aus Test | `src/domain/trainingStart.ts`, `src/domain/targetPace.ts`; Ableitungsregel `src/data/paceRules.ts` |
 | Laufanalyse aus Video (Messkette, Fehlerband, was gezeigt wird) | `src/domain/gait.ts`, Signale `src/domain/gaitSignals.ts`, künstlicher Läufer `src/domain/gaitSynthetic.ts`; Video Bild für Bild `src/lib/videoPose.ts`; Referenz der Rechnung `bewegungsanalyse/` (Prüfstand) |
-| Vergessene Einheit (3-h-Regel, letzte Aktivität, Sicherung) | `src/domain/activeWorkout.ts`, `src/domain/forgottenWorkout.ts`; ausgelöst in `src/features/workout/useForgottenWorkout.ts` |
+| Vergessene Einheit (3-h-Regel, letzte Aktivität, Sicherung; Tagebuch mit RPE «nicht erfasst» ab Schema 48) | `src/domain/activeWorkout.ts`, `src/domain/forgottenWorkout.ts`; ausgelöst in `src/features/workout/useForgottenWorkout.ts`; Tagebuch-Einheit `saveWorkout(…, { rpeNotRecorded })` |
+| Gespeicherte Zusammenfassung einer Bewegungsanalyse (nur Kennzahlen, «nicht validiert», Fassung) | `gaitEntry` in `src/domain/gait.ts`, `barPathEntry` in `src/domain/barPath.ts`; Store `motionEntries`; Liste `src/features/motion/MotionEntryList.tsx` |
 | Kamera-Zählregeln je Übung (Winkel, Ansicht, Bedingungen, Technikurteile mit Quelle) | `src/data/cameraExercises.ts`; Zählwerk `src/domain/repCounter.ts`; Glättung von Messreihen `src/domain/smoothing.ts` |
 
 ## 17. Grenzen: was darf was berühren

@@ -2281,7 +2281,7 @@
     "eyebrow": "Träning",
     "title": "Löpanalys",
     "intro": "Stegfrekvens, markkontakt och fotisättning från en video från sidan – analyserad på den här enheten.",
-    "privacy": "Videon stannar på enheten och laddas aldrig upp. Inget sparas, inte ens värdena: de visas bara här.",
+    "privacy": "Videon stannar på enheten och laddas aldrig upp. Du kan bara spara nyckeltalen (knappen nedan), aldrig videon eller bilder.",
     "again": "Ny video",
     "cancel": "Avbryt",
     "recordButton": "Spela in video",
@@ -4670,7 +4670,7 @@
     "fromPlan": "Från din plan: {{text}}",
     "forgotten": {
       "title": "Glömt pass sparat: {{title}}",
-      "body": "Avslutat efter 3 timmar utan inmatning och sparat i träningsloggen med {{min}} min (fram till sista inmatningen). Ansträngningen saknas – lägg till den där, så räknas passet in i belastningen.",
+      "body": "Avslutat efter 3 timmar utan inmatning och sparat i träningsloggen med {{min}} min (fram till sista inmatningen), i dagboken med ”RPE inte registrerad”. Fyll i ansträngningen i träningsloggen så räknas passet in i belastningen.",
       "open": "Till träningsloggen",
       "close": "Stäng meddelandet",
       "note": "Sparat automatiskt: avslutat efter 3 timmar utan inmatning, tid fram till sista inmatningen."
@@ -4819,7 +4819,7 @@
     "mark": "Egna gränser, ingen granskad regel. Stegen ±10/20/30 är en ändringsönskan från produktkonceptet, inte en studieregel. Pass från en regel stannar inom dess intervall; egna pass inom de gränser du sätter – annars högst ±30 % kring det ursprungligen planerade värdet (tak utan regel).",
     "manualNote": "Procenten är en önskan, ingen multiplikator: ±10 ändrar repetitionerna med en, ±20 ett set, ±30 två set; intervaller ändrar repetitionerna, rena tidspass minuterna. Endast för kommande datum.",
     "boundsTitle": "Egna gränser per position",
-    "boundsNote": "Lämnas tomt gäller taket utan regel (±{{pct}} % kring det ursprungliga värdet). Gränserna stannar på den här enheten.",
+    "boundsNote": "Lämnas tomt gäller taket utan regel (±{{pct}} % kring det ursprungliga värdet). Gränserna sparas med planen.",
     "min": "min",
     "max": "max",
     "none": "Ingen ändring möjlig: {{n}} positioner är vid sin gräns, {{open}} har inget intervall i sin regel.",
@@ -4874,7 +4874,7 @@
   },
   "coachMaxAge": {
     "title": "Högsta ålder för mätningar",
-    "intro": "Hur gammal en mätning högst får vara för att coachen ska använda den. Det är en produktinställning, ingen norm. Tillåtet: {{min}} till {{max}} dagar. Inställningen gäller bara på den här enheten.",
+    "intro": "Hur gammal en mätning högst får vara för att coachen ska använda den. Det är en produktinställning, ingen norm. Tillåtet: {{min}} till {{max}} dagar. Inställningen gäller för den här personen och sparas med personens data.",
     "defaultTitle": "Standard",
     "allTests": "Alla tester",
     "perTestTitle": "Per obligatoriskt test",
@@ -4924,7 +4924,7 @@
       "plate": "Hela skivan stannar i bild under hela setet.",
       "fps": "Filma med 60 bilder per sekund om du kan."
     },
-    "privacy": "Videon stannar på din enhet. Den laddas inte upp och sparas inte; resultaten sparas inte heller.",
+    "privacy": "Videon stannar på din enhet och varken laddas upp eller sparas. Du kan bara spara nyckeltalen (knappen ovan), aldrig videon eller banan.",
     "record": "Spela in",
     "choose": "Välj video",
     "loading": "Läser in video …",
@@ -5020,5 +5020,27 @@
       "split_100": "Mål {{value}} /100 m"
     },
     "go": "Starta"
+  },
+  "motionLog": {
+    "title": "Sparade analyser",
+    "save": "Spara sammanfattning",
+    "saved": "Sparat",
+    "saveNote": "Bara nyckeltalen sparas, med datum – ingen video, ingen bild, inga kropps- eller banpunkter. Varje post är märkt ”inte validerad”; posterna jämförs inte med varandra.",
+    "unvalidated": "inte validerad",
+    "version": "Analys {{version}}",
+    "delete": "Radera post",
+    "fps": "{{fps}} bilder/s",
+    "gait": {
+      "cadence": "{{value}} ± {{band}} steg/min",
+      "contact": "Kontakt {{value}} ± {{band}} ms",
+      "strike": "Fotisättning {{value}} ± {{band}}°",
+      "step": "Steg {{value}} ± {{band}} m"
+    },
+    "bar": {
+      "reps": "Repetitioner: {{n}}",
+      "loss": "Hastighetsförlust −{{percent}} % (±{{band}})",
+      "lossNoise": "Hastighetsförlust inom mätfelet (±{{band}})",
+      "velocity": "m/s, ej kontrollerat: {{values}}"
+    }
   }
 }

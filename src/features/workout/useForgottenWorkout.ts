@@ -23,7 +23,7 @@ export function useForgottenWorkout(): void {
       if (busy || !w || !isForgotten(w, Date.now())) return
       busy = true
       void import('./saveForgotten')
-        .then((m) => m.saveForgotten(w, (x) => save.current(x)))
+        .then((m) => m.saveForgotten(w, (x, opts) => save.current(x, opts)))
         .finally(() => {
           busy = false
         })

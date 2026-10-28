@@ -1562,7 +1562,8 @@
         "mobility": "Beweglichkeit",
         "other": "Sonstiges"
       },
-      "toTraining": "Sätze im Trainingslog"
+      "toTraining": "Sätze im Trainingslog",
+      "rpeNotRecorded": "RPE nicht erfasst"
     },
     "more": {
       "title": "Mehr erfassen",

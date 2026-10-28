@@ -10,10 +10,13 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useLibrary } from '@/features/library/useLibrary'
 import { planMode } from '@/domain/planMode'
-import { absoluteVisible, type BarPathHint } from '@/domain/barPath'
+import { absoluteVisible, barPathEntry, type BarPathHint } from '@/domain/barPath'
 import { BAR_PATH_VALIDATION } from '@/data/barPathValidation'
 import { openVideoFile, type VideoHandle } from '@/lib/videoFrames'
+import { useAppData } from '@/lib/store/AppDataProvider'
+import { newId } from '@/lib/store/localStore'
 import { firstFrame, runBarPath, runSize, type BarPathRun } from './barPathRun'
+import { MotionEntryList, MotionSaveButton } from './MotionEntryList'
 
 /**
  * Hantelweg aus einem Video (E3, docs/hantelweg-app.md).
@@ -23,9 +26,11 @@ import { firstFrame, runBarPath, runSize, type BarPathRun } from './barPathRun'
  * Absolute Werte (m/s, cm) nur im Vorschaubau und als «ungeprüft», bis das
  * Verfahren gegen ein Messgerät geprüft ist (`data/barPathValidation.ts`).
  *
- * Kein Video verlässt das Gerät, nichts wird gespeichert — auch die
- * Kennzahlen nicht: ungeprüfte Werte gehören nicht in den Verlauf, und ein
- * Vergleich zwischen Tagen bräuchte erst den Messfehler (Regel 7).
+ * Kein Video verlässt das Gerät. Auf Wunsch wird die Zusammenfassung
+ * gespeichert (ab Schema 48, `barPathEntry`): Wiederholungen, relatives Tempo,
+ * Tempoverlust mit Band, m/s nur wenn gezeigt — fest «nicht validiert», mit
+ * der Fassung der Auswertung; nie Bahn oder Bild. Die Liste zeigt Werte mit
+ * Datum, ohne Vergleich zwischen Tagen (Regel 7): dafür fehlt der Messfehler.
  */
 
 type Phase =
@@ -45,6 +50,8 @@ export function BarPathScreen() {
   const exerciseId = params.get('ex')
   const { exercises } = useLibrary()
   const exerciseName = exerciseId ? exercises?.find((e) => e.id === exerciseId)?.name ?? null : null
+  const nameOf = (id: string) => exercises?.find((e) => e.id === id)?.name ?? null
+  const { motionEntries, saveMotionEntry, deleteMotionEntry } = useAppData()
 
   const [phase, setPhase] = useState<Phase>({ kind: 'idle' })
   const [tap, setTap] = useState<{ x: number; y: number } | null>(null)
@@ -194,7 +201,19 @@ export function BarPathScreen() {
       )}
 
       {phase.kind === 'done' && (
-        <Result run={phase.run} showAbsolute={showAbsolute} num={num} onAgain={reset} />
+        <Result
+          run={phase.run}
+          showAbsolute={showAbsolute}
+          num={num}
+          onAgain={reset}
+          onSave={(run) => saveMotionEntry(barPathEntry(run.result, { id: newId(), now: new Date().toISOString(), exerciseId, plateCm: plateM != null ? Math.round(plateM * 1000) / 10 : null, withAbsolute: showAbsolute }))}
+        />
+      )}
+
+      {(phase.kind === 'idle' || phase.kind === 'done' || phase.kind === 'error') && (
+        <div className="mt-6">
+          <MotionEntryList entries={motionEntries} kind="bar_path" onDelete={deleteMotionEntry} exerciseName={nameOf} />
+        </div>
       )}
     </div>
   )
@@ -266,8 +285,9 @@ function TapFrame({ still, width, height, tap, onTap, children }: { still: Image
   )
 }
 
-function Result({ run, showAbsolute, num, onAgain }: { run: BarPathRun; showAbsolute: boolean; num: (v: number, d: number) => string; onAgain: () => void }) {
+function Result({ run, showAbsolute, num, onAgain, onSave }: { run: BarPathRun; showAbsolute: boolean; num: (v: number, d: number) => string; onAgain: () => void; onSave: (run: BarPathRun) => void }) {
   const { t } = useTranslation()
+  const [saved, setSaved] = useState(false)
   const { result } = run
   const hints: (BarPathHint | 'tapMissed')[] = [...(run.tapMissed ? (['tapMissed'] as const) : []), ...result.hints]
   const points = result.path.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')
@@ -351,6 +371,16 @@ function Result({ run, showAbsolute, num, onAgain }: { run: BarPathRun; showAbso
         </Panel>
       )}
 
+      {result.reps.length > 0 && (
+        <MotionSaveButton
+          saved={saved}
+          testId="bar-path-save"
+          onSave={() => {
+            onSave(run)
+            setSaved(true)
+          }}
+        />
+      )}
       <p className="text-[12px] text-ink-muted">{t('barPath.privacy')}</p>
       <Button variant="outline" size="lg" onClick={onAgain} data-testid="bar-path-again">{t('barPath.again')}</Button>
     </div>

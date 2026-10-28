@@ -1,4 +1,5 @@
 import { OFF_NOTICE } from '@/lib/offNotice'
+import { mergeLegacySettings, readLegacySettings, removeLegacySettings } from './legacySettings'
 import {
   CURRENT_SCHEMA_VERSION,
   emptyData,
@@ -26,6 +27,8 @@ import {
   type ValidatedWorkoutSet,
   type ValidatedDecision,
   type ValidatedInsightState,
+  type ValidatedMotionEntry,
+  type ValidatedCoachMaxAge,
   type ValidatedCockpit,
   type ValidatedMeal,
   type ValidatedMealItem,
@@ -104,6 +107,9 @@ export type StoredWorkoutExercise = ValidatedWorkoutExercise
 export type StoredWorkoutSet = ValidatedWorkoutSet
 export type StoredDecision = ValidatedDecision
 export type StoredInsightState = ValidatedInsightState
+/** Gespeicherte Lauf- oder Hantelanalyse: nur Kennzahlen, fest «nicht validiert» (ab Version 48). */
+export type StoredMotionEntry = ValidatedMotionEntry
+export type StoredCoachMaxAge = ValidatedCoachMaxAge
 export type StoredCockpit = ValidatedCockpit
 export type StoredMeal = ValidatedMeal
 export type StoredMealItem = ValidatedMealItem
@@ -168,11 +174,14 @@ export function loadData(): LoadResult {
     }
   }
 
-  const { data, report } = parseStoredData(parsedJson)
+  const parsed = parseStoredData(parsedJson)
+  const report = parsed.report
+  let data = parsed.data
   if (report.quarantine.length > 0) quarantineLater(report.quarantine)
   // Neuere Fassung: nicht «abwesend» — sonst spränge die (ältere)
   // Zweitschrift ein und das nächste Speichern überschriebe den Bestand.
   writeLocked = report.fromNewerVersion
+  if (data && !writeLocked) data = adoptLegacySettings(data)
   return {
     data: data ?? emptyData(),
     report,
@@ -180,6 +189,24 @@ export function loadData(): LoadResult {
     absent: data == null && !report.fromNewerVersion,
     locked: writeLocked,
   }
+}
+
+/**
+ * Eigene Grenzen und Höchstalter, die bis Schema 47 auf dem Gerät lagen, in
+ * den Bestand übernehmen (`legacySettings.ts`). Die alten Schlüssel fallen
+ * erst weg, wenn der Bestand mit ihnen gespeichert ist — scheitert das
+ * Speichern, bleiben sie für den nächsten Start liegen.
+ */
+function adoptLegacySettings(data: StoredData): StoredData {
+  const legacy = readLegacySettings()
+  if (!legacy) return data
+  const merged = mergeLegacySettings(data, legacy)
+  if (!merged.changed) {
+    removeLegacySettings()
+    return data
+  }
+  if (saveData(merged.data)) removeLegacySettings()
+  return merged.data
 }
 
 /**

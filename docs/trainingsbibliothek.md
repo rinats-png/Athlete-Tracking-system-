@@ -86,10 +86,12 @@ abgelaufener letzter Woche bleiben, erledigte Termine behalten ihr Satz-Log.
 **Speicher, ohne Schemaänderung.** Die Änderungsliste nutzt das vorhandene
 Format (`adjustments`, Felder `sets`/`reps`/`durationMin`); die Dauer der
 Einheit selbst steht als Teil 12 (`SESSION_PART`; Teile sind 0–11, das Format
-erlaubt 0–12). Die eigenen Grenzen liegen **auf dem Gerät**
-(`kydon.ownBounds.v1`, `src/lib/ownBounds.ts`), je Block, höchstens 20 Blöcke:
-auf einem anderen Gerät gilt bis zur erneuten Eingabe die Kappung — nie «keine
-Grenze». Ins Schema gehören sie erst, wenn Version 47 frei ist.
+erlaubt 0–12). Die eigenen Grenzen liegen ab Schema 48 **am Block**
+(`trainingBlocks[].ownBounds`, bereinigt mit `cleanBounds`, Store-Methode
+`saveOwnBounds`) und gehen mit dem Bestand auf andere Geräte. Bis Schema 47
+lagen sie auf dem Gerät (`kydon.ownBounds.v1`); der Ladeweg übernimmt sie
+einmal und entfernt den alten Schlüssel (`src/lib/store/legacySettings.ts`).
+Fehlen sie, gilt die Kappung — nie «keine Grenze».
 
 Prüffall: `tests/ownAdaptation.spec.ts`.
 
@@ -181,12 +183,12 @@ Tor). Deterministisch, ohne Sprachmodell.
   insgesamt zurücksetzen; Grenzen 14–730 Tage (Eingaben außerhalb werden auf
   die Grenze gesetzt). Auflösung (`src/domain/testMaxAge.ts`, rein): eigener
   Wert des Tests → Produktwert des Tests → eigener Standard → 120 Tage. Das
-  Tor rechnet weiter mit 120 Tagen; das Blatt sagt es. Gespeichert auf dem
-  Gerät (`kydon.coachMaxAge.v1`, `src/lib/coachMaxAge.ts`), nicht im
-  Bestand: eine Einstellung zur Empfehlung, keine Messung; eine Schemaversion
-  war wegen eines parallelen Strangs nicht frei (wie bei den eigenen
-  Grenzen). Auf einem anderen Gerät gilt bis zur erneuten Eingabe der
-  Standard des Produkts.
+  Tor rechnet weiter mit 120 Tagen; das Blatt sagt es. Gespeichert ab Schema
+  48 im Bestand, je Athlet (`athletes[].coachMaxAge`, Store-Methode
+  `saveCoachMaxAge`). Bis Schema 47 lag es auf dem Gerät
+  (`kydon.coachMaxAge.v1`); der Ladeweg übernimmt den Wert einmal für jeden
+  Athleten ohne eigenen Wert und entfernt den alten Schlüssel
+  (`src/lib/store/legacySettings.ts`).
 - **Auswahl:** Sportart (`planFit`: für die Sportart gebaut vor «unterstützt»,
   «anderer Schwerpunkt» nie) → größte belegte Lücke (offene, gemessene Achse
   mit größtem Hebel; Plan, dessen Ziel diese Fähigkeit trainiert, vor) →

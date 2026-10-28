@@ -1562,7 +1562,8 @@
         "mobility": "Movilidad",
         "other": "Otro"
       },
-      "toTraining": "Series en el registro de entrenamiento"
+      "toTraining": "Series en el registro de entrenamiento",
+      "rpeNotRecorded": "RPE no registrado"
     },
     "more": {
       "title": "Registrar más",

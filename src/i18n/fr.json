@@ -1562,7 +1562,8 @@
         "mobility": "Mobilité",
         "other": "Autre"
       },
-      "toTraining": "Séries dans le journal d'entraînement"
+      "toTraining": "Séries dans le journal d'entraînement",
+      "rpeNotRecorded": "RPE non saisi"
     },
     "more": {
       "title": "Suivre davantage",

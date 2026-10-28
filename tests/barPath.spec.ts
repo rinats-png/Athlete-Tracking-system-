@@ -222,7 +222,7 @@ test.describe('Hantelweg: Bildschirm', () => {
     await page.getByTestId('hub-to-bar-path').click()
     await expect(page).toHaveURL(/\/plan\/hantelweg$/)
     await expect(page.getByTestId('bar-path-setup')).toContainText('Hantelachse')
-    await expect(page.getByTestId('bar-path-privacy')).toContainText('nicht gespeichert')
+    await expect(page.getByTestId('bar-path-privacy')).toContainText('weder hochgeladen noch gespeichert')
     const before = await page.evaluate(() => localStorage.getItem('kydon.data.v1'))
     await page.getByTestId('bar-path-choose-input').setInputFiles({ name: 'kein-video.mp4', mimeType: 'video/mp4', buffer: Buffer.from('kein Video') })
     await expect(page.getByTestId('bar-path-error')).toBeVisible({ timeout: 20_000 })
@@ -334,7 +334,28 @@ test.describe('Hantelweg: Bildschirm', () => {
     const cells = await page.getByTestId('bar-path-abs-1').locator('td').allInnerTexts()
     expect(Math.abs(Number(cells[3]) - 60)).toBeLessThanOrEqual(3)
     expect(Math.abs(Number(cells[1].split(' ')[0].replace(',', '.')) - 0.85)).toBeLessThan(0.08)
-    // Nichts gespeichert.
+    // Ohne Tipp auf «speichern» nichts gespeichert.
     expect(await page.evaluate(() => localStorage.getItem('kydon.data.v1'))).toBe(before)
+    // Speichern (ab Schema 48): nur Kennzahlen, fest «nicht validiert», mit Fassung; m/s nur, weil der Vorschaubau sie zeigt.
+    await page.getByTestId('bar-path-save').click()
+    await expect(page.getByTestId('bar-path-save')).toBeDisabled()
+    const stored = await page.evaluate(() => {
+      const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      return data.athletes.find((a: { id: string }) => a.id === data.activeAthleteId).motionEntries
+    })
+    expect(stored).toHaveLength(1)
+    expect(stored[0]).toMatchObject({ kind: 'bar_path', unvalidated: true, analysisVersion: '1.0.0', barPath: { reps: 2, plateCm: 45 } })
+    expect(stored[0].barPath.meanVelocity).toHaveLength(2)
+    expect(Object.keys(stored[0].barPath)).not.toContain('path')
+    const list = page.getByTestId('motion-list-bar_path')
+    await expect(list.getByTestId('motion-entry')).toHaveCount(1)
+    await expect(list).toContainText('nicht validiert')
+    await expect(list).toContainText('Wiederholungen: 2')
+    await list.getByTestId('motion-entry-delete').click()
+    await expect(list).toHaveCount(0)
+    expect(await page.evaluate(() => {
+      const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      return data.athletes.find((a: { id: string }) => a.id === data.activeAthleteId).motionEntries.length
+    })).toBe(0)
   })
 })

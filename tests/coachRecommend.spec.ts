@@ -171,7 +171,7 @@ test.describe('KYDON-Coach: Bildschirm', () => {
     expect(over).toBeLessThanOrEqual(0)
   })
 
-  test('Höchstalter einstellen: Standard für alle Tests, je Test überschreiben, zurücksetzen; bleibt auf dem Gerät', async ({ page }) => {
+  test('Höchstalter einstellen: Standard für alle Tests, je Test überschreiben, zurücksetzen; im Bestand je Athlet', async ({ page }) => {
     await openDemo(page)
     await page.evaluate(() => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
@@ -203,7 +203,12 @@ test.describe('KYDON-Coach: Bildschirm', () => {
     await page.getByTestId(`maxage-test-${first}-input`).press('Enter')
     await expect(page.getByTestId(`maxage-test-${first}-toggle`)).toContainText('200 Tage')
     await expect(page.getByTestId(`maxage-test-${first}-toggle`)).toContainText('Eigener Wert')
-    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.coachMaxAge.v1') as string))).toEqual({ defaultDays: 60, perTest: { [first]: 200 } })
+    // Ab Schema 48 je Athlet im Bestand, nicht mehr auf dem Gerät.
+    expect(await page.evaluate(() => {
+      const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      return data.athletes.find((a: { id: string }) => a.id === data.activeAthleteId).coachMaxAge
+    })).toEqual({ defaultDays: 60, perTest: { [first]: 200 } })
+    expect(await page.evaluate(() => localStorage.getItem('kydon.coachMaxAge.v1'))).toBeNull()
     await page.getByTestId('maxage-sheet-close').click()
     await expect(panel).toContainText('60 Tage')
     await expect(page.getByTestId(`coach-test-${first}`)).toHaveAttribute('data-max', '200')
@@ -217,7 +222,10 @@ test.describe('KYDON-Coach: Bildschirm', () => {
     await expect(page.getByTestId(`maxage-test-${first}-toggle`)).toContainText('60 Tage')
     await page.getByTestId('maxage-reset-all').click()
     await expect(page.getByTestId('maxage-default-toggle')).toContainText('120 Tage')
-    expect(await page.evaluate(() => localStorage.getItem('kydon.coachMaxAge.v1'))).toBeNull()
+    expect(await page.evaluate(() => {
+      const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      return data.athletes.find((a: { id: string }) => a.id === data.activeAthleteId).coachMaxAge
+    })).toEqual({ defaultDays: null, perTest: {} })
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(over).toBeLessThanOrEqual(0)
   })

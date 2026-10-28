@@ -2281,7 +2281,7 @@
     "eyebrow": "Training",
     "title": "Running analysis",
     "intro": "Cadence, ground contact and foot strike from a side-view video – analysed on this device.",
-    "privacy": "The video stays on the device and is never uploaded. Nothing is saved, not even the figures: they are shown only here.",
+    "privacy": "The video stays on the device and is never uploaded. You can save only the figures (button below), never the video or images.",
     "again": "New video",
     "cancel": "Cancel",
     "recordButton": "Record video",
@@ -4670,7 +4670,7 @@
     "fromPlan": "From your plan: {{text}}",
     "forgotten": {
       "title": "Forgotten session saved: {{title}}",
-      "body": "Ended after 3 hours without input and saved to the training log with {{min}} min (up to the last input). Effort is missing – add it there and the session counts towards your load.",
+      "body": "Ended after 3 hours without input and saved to the training log with {{min}} min (up to the last input), in the diary with “RPE not recorded”. Add the effort in the training log and the session counts towards your load.",
       "open": "Open training log",
       "close": "Close notice",
       "note": "Saved automatically: ended after 3 hours without input, time up to the last input."
@@ -4819,7 +4819,7 @@
     "mark": "Your own limits, not a reviewed rule. The ±10/20/30 steps are a change request from the product concept, not a study rule. Sessions from a rule stay within its range; your own sessions within the limits you set – otherwise at most ±30% around the originally planned value (cap without a rule).",
     "manualNote": "The percentage is a request, not a multiplier: ±10 changes reps by one, ±20 one set, ±30 two sets; intervals change the repetitions, duration-only sessions the minutes. Upcoming dates only.",
     "boundsTitle": "Your own limits per item",
-    "boundsNote": "If left empty, the cap without a rule applies (±{{pct}}% around the original value). The limits stay on this device.",
+    "boundsNote": "If left empty, the cap without a rule applies (±{{pct}}% around the original value). The limits are saved with the plan.",
     "min": "min",
     "max": "max",
     "none": "No change possible: {{n}} items are at their limit, {{open}} have no range in their rule.",
@@ -4874,7 +4874,7 @@
   },
   "coachMaxAge": {
     "title": "Maximum age of measurements",
-    "intro": "How old a measurement may be at most for the coach to use it. This is a product setting, not a norm. Allowed: {{min}} to {{max}} days. The setting applies on this device only.",
+    "intro": "How old a measurement may be at most for the coach to use it. This is a product setting, not a norm. Allowed: {{min}} to {{max}} days. The setting applies to this person and is saved with their data.",
     "defaultTitle": "Default",
     "allTests": "All tests",
     "perTestTitle": "Per required test",
@@ -4924,7 +4924,7 @@
       "plate": "Keep the whole plate in the frame for the whole set.",
       "fps": "Film at 60 frames per second if you can."
     },
-    "privacy": "The video stays on your device. It is neither uploaded nor saved; the results are not saved either.",
+    "privacy": "The video stays on your device and is neither uploaded nor saved. You can save only the figures (button above), never the video or the path.",
     "record": "Record",
     "choose": "Choose video",
     "loading": "Loading video …",
@@ -5020,5 +5020,27 @@
       "split_100": "Target {{value}} /100 m"
     },
     "go": "Start"
+  },
+  "motionLog": {
+    "title": "Saved analyses",
+    "save": "Save summary",
+    "saved": "Saved",
+    "saveNote": "Only the figures are saved, with the date – no video, no image, no body or path points. Every entry is marked “not validated”; entries are not compared with each other.",
+    "unvalidated": "not validated",
+    "version": "Analysis {{version}}",
+    "delete": "Delete entry",
+    "fps": "{{fps}} frames/s",
+    "gait": {
+      "cadence": "{{value}} ± {{band}} steps/min",
+      "contact": "Contact {{value}} ± {{band}} ms",
+      "strike": "Foot strike {{value}} ± {{band}}°",
+      "step": "Step {{value}} ± {{band}} m"
+    },
+    "bar": {
+      "reps": "Reps: {{n}}",
+      "loss": "Velocity loss −{{percent}} % (±{{band}})",
+      "lossNoise": "Velocity loss within measurement error (±{{band}})",
+      "velocity": "m/s, unverified: {{values}}"
+    }
   }
 }

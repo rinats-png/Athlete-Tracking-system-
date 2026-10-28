@@ -2281,7 +2281,7 @@
     "eyebrow": "Training",
     "title": "Laufanalyse",
     "intro": "Schrittfrequenz, Bodenkontakt und Fußaufsatz aus einem Video von der Seite – ausgewertet auf diesem Gerät.",
-    "privacy": "Das Video bleibt auf dem Gerät und wird nirgends hochgeladen. Gespeichert wird nichts, auch die Kennzahlen nicht: Sie stehen nur hier.",
+    "privacy": "Das Video bleibt auf dem Gerät und wird nirgends hochgeladen. Speichern kannst du nur die Kennzahlen (Knopf unten), nie das Video oder Bilder.",
     "again": "Neues Video",
     "cancel": "Abbrechen",
     "recordButton": "Video aufnehmen",
@@ -4670,7 +4670,7 @@
     "fromPlan": "Aus deinem Plan: {{text}}",
     "forgotten": {
       "title": "Vergessene Einheit gesichert: {{title}}",
-      "body": "Nach 3 Stunden ohne Eingabe beendet und mit {{min}} min (bis zur letzten Eingabe) ins Trainingslog gesichert. Die Anstrengung fehlt – trag sie dort nach, dann zählt die Einheit in die Belastung.",
+      "body": "Nach 3 Stunden ohne Eingabe beendet und mit {{min}} min (bis zur letzten Eingabe) ins Trainingslog gesichert, im Tagebuch mit «RPE nicht erfasst». Trag die Anstrengung im Trainingslog nach, dann zählt die Einheit in die Belastung.",
       "open": "Zum Trainingslog",
       "close": "Hinweis schließen",
       "note": "Automatisch gesichert: nach 3 Stunden ohne Eingabe beendet, Zeit bis zur letzten Eingabe."
@@ -4819,7 +4819,7 @@
     "mark": "Eigene Grenzen, keine geprüfte Regel. Die Stufen ±10/20/30 sind ein Änderungswunsch aus dem Produktkonzept, keine Studienregel. Einheiten aus einer Regel bleiben in deren Spanne; eigene Einheiten in den Grenzen, die du festlegst – sonst höchstens ±30 % um den ursprünglich geplanten Wert (Kappung ohne Regel).",
     "manualNote": "Die Prozentzahl ist ein Wunsch, kein Multiplikator: ±10 ändert Wiederholungen um eins, ±20 einen Satz, ±30 zwei Sätze; Intervalle ändern die Wiederholungen, reine Dauer-Einheiten die Minuten. Nur für kommende Termine.",
     "boundsTitle": "Eigene Grenzen je Position",
-    "boundsNote": "Leer gelassen gilt die Kappung ohne Regel (±{{pct}} % um den ursprünglichen Wert). Die Grenzen bleiben auf diesem Gerät.",
+    "boundsNote": "Leer gelassen gilt die Kappung ohne Regel (±{{pct}} % um den ursprünglichen Wert). Die Grenzen werden mit dem Plan gespeichert.",
     "min": "min.",
     "max": "max.",
     "none": "Keine Änderung möglich: {{n}} Positionen stehen an ihrer Grenze, {{open}} haben keine Spanne in ihrer Regel.",
@@ -4874,7 +4874,7 @@
   },
   "coachMaxAge": {
     "title": "Höchstalter der Messungen",
-    "intro": "Wie alt eine Messung höchstens sein darf, damit der Coach sie nutzt. Das ist eine Produkteinstellung, kein Normwert. Erlaubt sind {{min}} bis {{max}} Tage. Die Einstellung gilt nur auf diesem Gerät.",
+    "intro": "Wie alt eine Messung höchstens sein darf, damit der Coach sie nutzt. Das ist eine Produkteinstellung, kein Normwert. Erlaubt sind {{min}} bis {{max}} Tage. Die Einstellung gilt für diese Person und wird mit ihren Daten gespeichert.",
     "defaultTitle": "Standard",
     "allTests": "Alle Tests",
     "perTestTitle": "Je Pflichttest",
@@ -4924,7 +4924,7 @@
       "plate": "Die ganze Scheibe bleibt im ganzen Satz im Bild.",
       "fps": "Wenn möglich mit 60 Bildern pro Sekunde filmen."
     },
-    "privacy": "Das Video bleibt auf deinem Gerät. Es wird weder hochgeladen noch gespeichert; auch die Ergebnisse werden nicht gespeichert.",
+    "privacy": "Das Video bleibt auf deinem Gerät und wird weder hochgeladen noch gespeichert. Speichern kannst du nur die Kennzahlen (Knopf oben), nie das Video oder die Bahn.",
     "record": "Aufnehmen",
     "choose": "Video wählen",
     "loading": "Video wird geladen …",
@@ -5020,5 +5020,27 @@
       "split_100": "Ziel {{value}} /100 m"
     },
     "go": "Start"
+  },
+  "motionLog": {
+    "title": "Gespeicherte Auswertungen",
+    "save": "Zusammenfassung speichern",
+    "saved": "Gespeichert",
+    "saveNote": "Gespeichert werden nur die Kennzahlen mit Datum – kein Video, kein Bild, keine Körper- oder Bahnpunkte. Jeder Eintrag ist als «nicht validiert» gekennzeichnet; Einträge werden nicht miteinander verglichen.",
+    "unvalidated": "nicht validiert",
+    "version": "Auswertung {{version}}",
+    "delete": "Eintrag löschen",
+    "fps": "{{fps}} Bilder/s",
+    "gait": {
+      "cadence": "{{value}} ± {{band}} Schritte/min",
+      "contact": "Kontakt {{value}} ± {{band}} ms",
+      "strike": "Fußaufsatz {{value}} ± {{band}}°",
+      "step": "Schritt {{value}} ± {{band}} m"
+    },
+    "bar": {
+      "reps": "Wiederholungen: {{n}}",
+      "loss": "Tempoverlust −{{percent}} % (±{{band}})",
+      "lossNoise": "Tempoverlust im Messfehler (±{{band}})",
+      "velocity": "m/s, ungeprüft: {{values}}"
+    }
   }
 }

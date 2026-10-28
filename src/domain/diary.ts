@@ -21,9 +21,20 @@ import type { StoredDiaryEntry, StoredDiarySession } from '@/lib/store/localStor
  * dasselbe. Deshalb gibt es hier keinen Vergleich zwischen Athleten.
  */
 
-/** Session-Last nach Foster: Dauer in Minuten mal Session-RPE (1–10). */
+/**
+ * Session-Last nach Foster: Dauer in Minuten mal Session-RPE (1–10).
+ *
+ * RPE «nicht erfasst» (`rpe: null`, ab Version 48, etwa eine vergessene
+ * Einheit): keine Last — 0 hier heisst «nicht zählbar», nicht «leicht». Die
+ * Anzeige nennt solche Einheiten ausdrücklich (`isRpeMissing`).
+ */
 export function sessionLoad(session: Pick<StoredDiarySession, 'durationMin' | 'rpe'>): number {
-  return session.durationMin * session.rpe
+  return session.rpe == null ? 0 : session.durationMin * session.rpe
+}
+
+/** Ob die Anstrengung dieser Einheit nicht erfasst ist (dann keine Last). */
+export function isRpeMissing(session: Pick<StoredDiarySession, 'rpe'>): boolean {
+  return session.rpe == null
 }
 
 /** Last eines Tages: Summe aller Einheiten. Ohne Einheit: 0 — das ist eine echte Null. */

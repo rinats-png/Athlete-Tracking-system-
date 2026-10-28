@@ -2281,7 +2281,7 @@
     "eyebrow": "Trening",
     "title": "Løpeanalyse",
     "intro": "Skrittfrekvens, bakkekontakt og fotisett fra en video fra siden – analysert på denne enheten.",
-    "privacy": "Videoen blir på enheten og lastes ikke opp noe sted. Ingenting lagres, heller ikke tallene: de vises bare her.",
+    "privacy": "Videoen blir på enheten og lastes aldri opp. Du kan bare lagre nøkkeltallene (knappen nedenfor), aldri videoen eller bilder.",
     "again": "Ny video",
     "cancel": "Avbryt",
     "recordButton": "Ta opp video",
@@ -4670,7 +4670,7 @@
     "fromPlan": "Fra planen din: {{text}}",
     "forgotten": {
       "title": "Glemt økt lagret: {{title}}",
-      "body": "Avsluttet etter 3 timer uten inndata og lagret i treningsloggen med {{min}} min (til siste inndata). Anstrengelsen mangler – legg den til der, så teller økten med i belastningen.",
+      "body": "Avsluttet etter 3 timer uten inndata og lagret i treningsloggen med {{min}} min (frem til siste inndata), i dagboken med «RPE ikke registrert». Legg inn anstrengelsen i treningsloggen, så teller økten med i belastningen.",
       "open": "Til treningsloggen",
       "close": "Lukk meldingen",
       "note": "Lagret automatisk: avsluttet etter 3 timer uten inndata, tid til siste inndata."
@@ -4819,7 +4819,7 @@
     "mark": "Egne grenser, ingen kontrollert regel. Trinnene ±10/20/30 er et endringsønske fra produktkonseptet, ikke en studieregel. Økter fra en regel holder seg innenfor dens intervall; egne økter innenfor grensene du setter – ellers høyst ±30 % rundt den opprinnelig planlagte verdien (tak uten regel).",
     "manualNote": "Prosenten er et ønske, ikke en multiplikator: ±10 endrer repetisjoner med én, ±20 ett sett, ±30 to sett; intervaller endrer repetisjonene, rene varighetsøkter minuttene. Bare for kommende datoer.",
     "boundsTitle": "Egne grenser per posisjon",
-    "boundsNote": "Står feltet tomt, gjelder taket uten regel (±{{pct}} % rundt den opprinnelige verdien). Grensene blir på denne enheten.",
+    "boundsNote": "Står feltet tomt, gjelder taket uten regel (±{{pct}} % rundt den opprinnelige verdien). Grensene lagres sammen med planen.",
     "min": "min.",
     "max": "maks.",
     "none": "Ingen endring mulig: {{n}} posisjoner er ved grensen sin, {{open}} har ikke noe intervall i regelen sin.",
@@ -4874,7 +4874,7 @@
   },
   "coachMaxAge": {
     "title": "Høyeste alder for målinger",
-    "intro": "Hvor gammel en måling høyst kan være for at coachen bruker den. Det er en produktinnstilling, ikke en norm. Tillatt: {{min}} til {{max}} dager. Innstillingen gjelder bare på denne enheten.",
+    "intro": "Hvor gammel en måling høyst kan være for at coachen bruker den. Det er en produktinnstilling, ikke en norm. Tillatt: {{min}} til {{max}} dager. Innstillingen gjelder for denne personen og lagres med personens data.",
     "defaultTitle": "Standard",
     "allTests": "Alle tester",
     "perTestTitle": "Per obligatorisk test",
@@ -4924,7 +4924,7 @@
       "plate": "Hele skiven blir i bildet gjennom hele settet.",
       "fps": "Film med 60 bilder per sekund hvis du kan."
     },
-    "privacy": "Videoen blir på enheten din. Den blir verken lastet opp eller lagret; resultatene lagres heller ikke.",
+    "privacy": "Videoen blir på enheten din og verken lastes opp eller lagres. Du kan bare lagre nøkkeltallene (knappen over), aldri videoen eller banen.",
     "record": "Ta opp",
     "choose": "Velg video",
     "loading": "Laster inn video …",
@@ -5020,5 +5020,27 @@
       "split_100": "Mål {{value}} /100 m"
     },
     "go": "Start"
+  },
+  "motionLog": {
+    "title": "Lagrede analyser",
+    "save": "Lagre sammendrag",
+    "saved": "Lagret",
+    "saveNote": "Bare nøkkeltallene lagres, med dato – ingen video, intet bilde, ingen kropps- eller banepunkter. Hver oppføring er merket «ikke validert»; oppføringene sammenlignes ikke med hverandre.",
+    "unvalidated": "ikke validert",
+    "version": "Analyse {{version}}",
+    "delete": "Slett oppføring",
+    "fps": "{{fps}} bilder/s",
+    "gait": {
+      "cadence": "{{value}} ± {{band}} skritt/min",
+      "contact": "Kontakt {{value}} ± {{band}} ms",
+      "strike": "Fotisetting {{value}} ± {{band}}°",
+      "step": "Skritt {{value}} ± {{band}} m"
+    },
+    "bar": {
+      "reps": "Repetisjoner: {{n}}",
+      "loss": "Hastighetstap −{{percent}} % (±{{band}})",
+      "lossNoise": "Hastighetstap innenfor målefeilen (±{{band}})",
+      "velocity": "m/s, ikke kontrollert: {{values}}"
+    }
   }
 }

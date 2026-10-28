@@ -7,10 +7,11 @@ import { workoutFromSets, type SetLogEntry } from './setLog'
  *
  * Nach drei Stunden ohne Aktivität wird die laufende Einheit beendet und mit
  * der bis zur letzten Aktivität erfassten Zeit ins Trainingslog geschrieben:
- * Dauer und erfasste Sätze. Eine Anstrengung (RPE) wird NICHT erfunden —
- * darum entsteht keine Tagebuch-Einheit und keine Last. Wer die RPE im
- * Trainingslog nachträgt, bekommt die Einheit samt Last ins Tagebuch
- * (`saveWorkout` legt sie dann an). Eine geplante Einheit bleibt offen.
+ * Dauer und erfasste Sätze. Eine Anstrengung (RPE) wird NICHT erfunden: Ab
+ * Version 48 entsteht eine Tagebuch-Einheit mit RPE «nicht erfasst» (null
+ * plus Kennzeichen, nie 0) und darum ohne Last (`saveWorkout` mit
+ * `rpeNotRecorded`). Wer die RPE im Trainingslog nachträgt, bekommt an
+ * derselben Stelle die Einheit samt Last. Eine geplante Einheit bleibt offen.
  *
  * Kein Satz und weniger als eine Minute: nichts zu sichern, nur beenden.
  *

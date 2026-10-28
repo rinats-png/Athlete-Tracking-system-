@@ -11,8 +11,11 @@ import { AREA_IMAGES } from '@/data/visuals'
 import { formatNumber } from '@/lib/format'
 import { loadVideoPoseDetector } from '@/lib/pose'
 import { openVideo, readVideoPoses, VIDEO_MAX_SECONDS, type VideoPoses } from '@/lib/videoPose'
-import { analyzeGait, GAIT_MIN_FPS, gaitReport, type GaitAnalysis, type GaitErrorBand, type GaitReport } from '@/domain/gait'
+import { analyzeGait, GAIT_MIN_FPS, gaitEntry, gaitReport, type GaitAnalysis, type GaitErrorBand, type GaitReport } from '@/domain/gait'
 import { errorBandForVideo } from '@/domain/gaitSynthetic'
+import { useAppData } from '@/lib/store/AppDataProvider'
+import { newId } from '@/lib/store/localStore'
+import { MotionEntryList, MotionSaveButton } from './MotionEntryList'
 
 /**
  * Laufanalyse aus einem Video (docs/laufanalyse-app.md).
@@ -22,10 +25,11 @@ import { errorBandForVideo } from '@/domain/gaitSynthetic'
  * Fehlerband aus der künstlichen Prüfung bei Bildrate und Rauschen dieses
  * Videos (`domain/gaitSynthetic.ts`) → Ergebnis.
  *
- * NICHTS WIRD GESPEICHERT: Das Video bleibt eine lokale Datei, die Kennzahlen
- * stehen nur auf diesem Bildschirm. Gespeichert würde erst mit einer
- * Schemamigration und einem Messfehler für Vergleiche (Regel 2 und 7); beides
- * wartet auf die Prüfung an echtem Video.
+ * GESPEICHERT WIRD NUR AUF WUNSCH UND NUR DIE ZUSAMMENFASSUNG (ab Schema 48):
+ * die gezeigten Kennzahlen mit Fehlerband, fest «nicht validiert», mit der
+ * Fassung der Auswertung (`gaitEntry`). Video, Bilder und Körperpunkte nie.
+ * Die Liste darunter zeigt Werte mit Datum, ohne Vergleich (Regel 7) — der
+ * Messfehler aus echten Videos fehlt noch.
  */
 type Phase =
   | { step: 'idle' }
@@ -43,6 +47,7 @@ export function RunAnalysisScreen() {
   const [phase, setPhase] = useState<Phase>({ step: 'idle' })
   const [speedKmh, setSpeedKmh] = useState<number | null>(null)
   const [howOpen, setHowOpen] = useState(false)
+  const { motionEntries, saveMotionEntry, deleteMotionEntry } = useAppData()
   const videoRef = useRef<HTMLVideoElement>(null)
   const abortRef = useRef<AbortController | null>(null)
   const releaseRef = useRef<(() => void) | null>(null)
@@ -147,8 +152,17 @@ export function RunAnalysisScreen() {
       )}
 
       {phase.step === 'done' && (
-        <Result phase={phase} speedKmh={speedKmh} onSpeed={setSpeedKmh} onAgain={reset} onHow={() => setHowOpen(true)} />
+        <Result
+          phase={phase}
+          speedKmh={speedKmh}
+          onSpeed={setSpeedKmh}
+          onAgain={reset}
+          onHow={() => setHowOpen(true)}
+          onSave={(report) => saveMotionEntry(gaitEntry(report, { id: newId(), now: new Date().toISOString(), speedKmh }))}
+        />
       )}
+
+      {!busy && <MotionEntryList entries={motionEntries} kind="gait" onDelete={deleteMotionEntry} />}
 
       <p className="text-[12px] text-ink-muted" data-testid="gait-privacy">{t('gait.privacy')}</p>
 
@@ -216,12 +230,13 @@ function Progress({ phase, onCancel }: { phase: Phase; onCancel: () => void }) {
   )
 }
 
-function Result({ phase, speedKmh, onSpeed, onAgain, onHow }: {
+function Result({ phase, speedKmh, onSpeed, onAgain, onHow, onSave }: {
   phase: Extract<Phase, { step: 'done' }>
   speedKmh: number | null
   onSpeed: (v: number | null) => void
   onAgain: () => void
   onHow: () => void
+  onSave: (report: GaitReport) => void
 }) {
   const { t } = useTranslation()
   const locale = useLocale()
@@ -236,6 +251,8 @@ function Result({ phase, speedKmh, onSpeed, onAgain, onHow }: {
   const pm = (v: number, b: number, f: (x: number) => string) => `${f(v)} ± ${f(b)}`
   const omitted = (reason: string) => t(`gait.omit.${reason}`, { fps: n0(report.frameRate), min: GAIT_MIN_FPS.contact })
   const scored = analysis.steps.filter((s) => s.scored).length
+  // Gespeichert gilt für genau diesen Stand; eine neue Geschwindigkeit ergibt einen neuen.
+  const [savedFor, setSavedFor] = useState<GaitReport | null>(null)
 
   return (
     <>
@@ -296,6 +313,15 @@ function Result({ phase, speedKmh, onSpeed, onAgain, onHow }: {
           </p>
         </Disclosure>
       </RowGroup>
+
+      <MotionSaveButton
+        saved={savedFor === report}
+        testId="gait-save"
+        onSave={() => {
+          onSave(report)
+          setSavedFor(report)
+        }}
+      />
 
       <Button variant="outline" size="md" onClick={onAgain} data-testid="gait-again">
         <RotateCcw size={14} aria-hidden />

@@ -10,8 +10,11 @@ import { writeAutoSaved } from '@/lib/workoutPrefs'
 /**
  * Sichert eine vergessene Einheit ins Trainingslog und beendet sie
  * (`useForgottenWorkout`). Nur nachgeladen, wenn es dazu kommt.
+ *
+ * Ab Version 48 entsteht dazu eine Tagebuch-Einheit mit RPE «nicht erfasst»
+ * (`rpeNotRecorded`): die Dauer steht im Tagebuch, eine Last nicht.
  */
-export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWorkout) => void): Promise<void> {
+export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWorkout, opts?: { rpeNotRecorded?: boolean }) => void): Promise<void> {
   // Inzwischen gespeichert oder ersetzt: nichts tun.
   const cur = readActiveWorkout()
   if (!cur || cur.startedAt !== w.startedAt || cur.path !== w.path) return
@@ -23,7 +26,7 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
     legacyOf: (id) => REGISTRY_TO_LEGACY[id],
     note: i18n.t('workout.forgotten.note'),
   })
-  if (entry) saveWorkout(entry)
+  if (entry) saveWorkout(entry, { rpeNotRecorded: true })
   writeActiveWorkout(null)
   if (entry) writeAutoSaved({ title: cur.title, minutes: entry.durationMin ?? 0, sets: setsOf(cur.data).length })
 }

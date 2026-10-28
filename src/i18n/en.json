@@ -1562,7 +1562,8 @@
         "mobility": "Mobility",
         "other": "Other"
       },
-      "toTraining": "Sets in the training log"
+      "toTraining": "Sets in the training log",
+      "rpeNotRecorded": "RPE not recorded"
     },
     "more": {
       "title": "Track more",

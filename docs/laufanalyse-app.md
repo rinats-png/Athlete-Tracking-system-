@@ -31,21 +31,29 @@ Empfehlung (Regel 6, Doktrin). Ein Vergleich zweier Messungen liefe nur über
 `src/domain/change.ts` (Regel 7) – dafür fehlt noch der Messfehler aus echten
 Videos, deshalb gibt es keinen.
 
-## Entscheidung: nichts speichern
+## Speichern (ab Schema 48)
 
-Die Kennzahlen werden nur angezeigt, nicht gespeichert. Gründe:
+Bis Schema 47 wurden die Kennzahlen nur angezeigt. Ab Schema 48 kann der
+Nutzer nach einer Auswertung die **Zusammenfassung** speichern (Knopf
+«Zusammenfassung speichern», `gaitEntry` in `src/domain/gait.ts`, Liste
+`src/features/motion/MotionEntryList.tsx`, Store `motionEntries` am Athleten):
 
-1. Speichern hieße Schemamigration (Version 47 → 48). Parallel laufen andere
-   Stränge, die ebenfalls auf eine freie Schemaversion warten
-   (`docs/offen.md`); eine weitere Version jetzt würde kollidieren.
-2. Gespeicherte Werte laden zum Vergleich über die Zeit ein. Der braucht einen
-   Messfehler, der an echten Videos gegen eine Referenz bestimmt ist (Regel 7).
-   Die künstliche Prüfung ist nur eine Untergrenze.
-3. Datensparsamkeit: Video und Punktfolgen verlassen das Gerät nie und bleiben
-   nur im Speicher, solange der Bildschirm offen ist.
+- nur die gezeigten Kennzahlen mit Fehlerband (Schrittfrequenz, Kontaktzeit,
+  Fußaufsatz mit Klasse oder Grenzbereich, Schrittlänge), Bildrate, Dauer,
+  eingegebene Geschwindigkeit und Hinweise; was nicht gezeigt wurde, bleibt
+  leer (null), nie 0;
+- **nie** Video, Bilder oder Körperpunkte;
+- jeder Eintrag trägt fest `unvalidated: true` und `analysisVersion`
+  (`GAIT_ANALYSIS_VERSION`), damit ein Wert seiner Rechnung zugeordnet
+  bleibt;
+- die Liste zeigt die letzten 10 Einträge mit Datum, löschbar, **ohne
+  Vergleich** zwischen Einträgen (Regel 7): der Messfehler aus echten Videos
+  fehlt noch, die künstliche Prüfung ist nur eine Untergrenze.
 
-Wenn gespeichert werden soll: Migration in `src/lib/store/schema.ts`, Version
-+1, Store-Methode, Prüffall – und vorher der Abgleich an echtem Video.
+Die Einträge liegen im Bestand des Athleten und gehen mit dem Abgleich an
+den Server wie die übrigen Athletendaten (keine Gesundheitsdaten nach
+Art. 9). Ob die Datenschutzerklärung dazu einen Satz braucht, ist offen
+(`docs/offen.md`).
 
 ## Aufbau
 
