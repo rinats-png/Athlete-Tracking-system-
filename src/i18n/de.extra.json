@@ -4361,7 +4361,8 @@
       "check": {
         "body": "Körper sichtbar",
         "light": "Licht ausreichend",
-        "still": "Telefon steht still"
+        "still": "Telefon steht still",
+        "view": "Richtige Ansicht"
       },
       "ok": "erfüllt",
       "waiting": "noch nicht",
@@ -4378,6 +4379,59 @@
         "hinge": "Hüftbeugen",
         "push": "Drücken",
         "pull": "Ziehen"
+      },
+      "setupHint": {
+        "side": "{{name}}: seitlich zur Kamera stellen, ganzer Körper im Bild.",
+        "front": "{{name}}: mit dem Gesicht zur Kamera stellen, ganzer Körper im Bild."
+      },
+      "missing": "Nicht im Bild: {{parts}}",
+      "part": {
+        "nose": "Kopf",
+        "shoulder": "Schultern",
+        "elbow": "Ellbogen",
+        "wrist": "Hände",
+        "hip": "Hüfte",
+        "knee": "Knie",
+        "ankle": "Füße"
+      },
+      "viewWrong": {
+        "side": "Die Kamera sieht dich nicht von der Seite. Dreh dich seitlich zur Kamera.",
+        "front": "Die Kamera sieht dich nicht von vorn. Dreh dich mit dem Gesicht zur Kamera."
+      },
+      "viewUnclear": "Ansicht noch nicht erkannt — Schultern und Hüfte ins Bild.",
+      "startAnyway": "Ohne Haken zählen",
+      "viewLabel": {
+        "side": "seitlich filmen",
+        "front": "von vorn filmen"
+      },
+      "ex": {
+        "sit_up": "Sit-up",
+        "crunch": "Crunch",
+        "jumping_jack": "Hampelmann"
+      },
+      "rom": "Umfang {{deg}}°",
+      "phases": "exzentrisch {{ecc}} s · konzentrisch {{con}} s",
+      "phasesPlain": "hin {{a}} s · zurück {{b}} s",
+      "lastRep": "Letzte Wdh: {{text}}",
+      "tally": "{{feature}}: {{yes}} von {{of}} Wdh",
+      "feature": {
+        "depthReached": "Hüfte tiefer als Knie",
+        "noseAboveWrists": "Nase über den Händen",
+        "wristsOverhead": "Hände über dem Kopf",
+        "flight": "Füße vom Boden"
+      },
+      "criterionTally": "{{criterion}}: {{yes}} von {{of}} Wdh erreicht",
+      "criterion": {
+        "ipf_squat_depth": "Tiefe nach IPF-Wettkampfregel"
+      },
+      "unreviewed": "Regel ungeprüft · Vorschau",
+      "say": {
+        "ready": "Bereit. Ich zähle mit.",
+        "count": "{{count}}",
+        "target": "{{count}}. Ziel erreicht.",
+        "criterion": {
+          "ipf_squat_depth": "{{count}}. Tiefe nach Wettkampfregel nicht erreicht."
+        }
       }
     },
     "clock": {

@@ -56,7 +56,14 @@ export const MIN_AMPLITUDE_DEG = 35
  * beugen zuerst, keine Bedingungen, keine Urteile.
  */
 const PATTERN_ANGLE: Record<RepPattern, AngleId> = { squat: 'knee', hinge: 'hip', push: 'elbow', pull: 'elbow' }
+const patternRules = new Map<RepPattern, CameraExercise>()
+/** Immer dasselbe Objekt je Muster (die Kamera startet neu, wenn sich die Regel ändert). */
 export function patternRule(pattern: RepPattern): CameraExercise {
+  let r = patternRules.get(pattern)
+  if (!r) patternRules.set(pattern, (r = makePatternRule(pattern)))
+  return r
+}
+function makePatternRule(pattern: RepPattern): CameraExercise {
   return {
     id: `pattern_${pattern}`,
     view: 'any',

@@ -4361,7 +4361,8 @@
       "check": {
         "body": "Kroppen er synlig",
         "light": "Nok lys",
-        "still": "Telefonen står stille"
+        "still": "Telefonen står stille",
+        "view": "Rigtig vinkel"
       },
       "ok": "opfyldt",
       "waiting": "ikke endnu",
@@ -4378,6 +4379,59 @@
         "hinge": "Hoftebøj",
         "push": "Pres",
         "pull": "Træk"
+      },
+      "setupHint": {
+        "side": "{{name}}: stil dig med siden til kameraet, hele kroppen i billedet.",
+        "front": "{{name}}: stil dig med ansigtet mod kameraet, hele kroppen i billedet."
+      },
+      "missing": "Ikke i billedet: {{parts}}",
+      "part": {
+        "nose": "Hoved",
+        "shoulder": "Skuldre",
+        "elbow": "Albuer",
+        "wrist": "Hænder",
+        "hip": "Hofte",
+        "knee": "Knæ",
+        "ankle": "Fødder"
+      },
+      "viewWrong": {
+        "side": "Kameraet ser dig ikke fra siden. Drej dig med siden til kameraet.",
+        "front": "Kameraet ser dig ikke forfra. Drej dig med ansigtet mod kameraet."
+      },
+      "viewUnclear": "Vinklen er ikke genkendt endnu — skuldre og hofte i billedet.",
+      "startAnyway": "Tæl uden flueben",
+      "viewLabel": {
+        "side": "film fra siden",
+        "front": "film forfra"
+      },
+      "ex": {
+        "sit_up": "Sit-up",
+        "crunch": "Crunch",
+        "jumping_jack": "Sprællemand"
+      },
+      "rom": "Bevægeudslag {{deg}}°",
+      "phases": "excentrisk {{ecc}} s · koncentrisk {{con}} s",
+      "phasesPlain": "ud {{a}} s · tilbage {{b}} s",
+      "lastRep": "Sidste gentagelse: {{text}}",
+      "tally": "{{feature}}: {{yes}} af {{of}} gent.",
+      "feature": {
+        "depthReached": "Hofte lavere end knæ",
+        "noseAboveWrists": "Næse over hænderne",
+        "wristsOverhead": "Hænder over hovedet",
+        "flight": "Fødder fri af gulvet"
+      },
+      "criterionTally": "{{criterion}}: nået i {{yes}} af {{of}} gent.",
+      "criterion": {
+        "ipf_squat_depth": "Dybde efter IPF-konkurrenceregel"
+      },
+      "unreviewed": "Regel ikke gennemgået · forhåndsvisning",
+      "say": {
+        "ready": "Klar. Jeg tæller med.",
+        "count": "{{count}}",
+        "target": "{{count}}. Mål nået.",
+        "criterion": {
+          "ipf_squat_depth": "{{count}}. Konkurrencedybde ikke nået."
+        }
       }
     },
     "clock": {

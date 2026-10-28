@@ -1,19 +1,35 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, Loader2, X } from 'lucide-react'
-import { bodyVisible, patternAngle, startReps, stepReps, velocityLossPercent, type Landmark, type RepPattern, type RepState } from '@/domain/repCounter'
+import { criterionVisible, estimateView, featureTally, finishCounter, missingPoints, startCounter, startReps, stepCounter, velocityLossPercent, viewMatches, type CounterState, type Landmark, type RepState } from '@/domain/repCounter'
+import type { BodyPoint, CameraExercise } from '@/data/cameraExercises'
+import { planMode } from '@/domain/planMode'
 import { loadPoseDetector, type PoseDetector } from '@/lib/pose'
 import { useWakeLock } from '@/lib/useWakeLock'
-import { cueCount, unlockCues } from '@/lib/workoutCues'
+import { cueCount, speak, unlockCues } from '@/lib/workoutCues'
 import { cn } from '@/lib/utils'
+import { formatNumber } from '@/lib/format'
+import { useLocale } from '@/features/shared/useLocale'
+import { Row } from '@/components/ui/Row'
 
 /**
  * Kamera zählt mit (Mockups «Vorher: aufstellen und prüfen», «Die Kamera
  * zählt mit»).
  *
- * Ablauf: Kamera freigeben → drei Haken (ganzer Körper sichtbar, genug Licht,
- * Telefon steht still) → zählen. Die Zahl ist ein Vorschlag: −1/+1 korrigiert
- * sie, «Satz fertig» übernimmt sie ins Satz-Log. Der Mensch entscheidet.
+ * Ablauf: Kamera freigeben → Aufstellhilfe (ganzer Körper im Bild, richtige
+ * Ansicht laut Regel, genug Licht, Telefon steht still) → zählen. Die Zahl
+ * ist ein Vorschlag: −1/+1 korrigiert sie, «Satz fertig» übernimmt sie ins
+ * Satz-Log. Der Mensch entscheidet. Wer die Haken nicht abwarten will,
+ * zählt ohne sie.
+ *
+ * Was gezählt und mitgemessen wird, steht im Regelkatalog
+ * (`data/cameraExercises.ts`); gezählt wird in `domain/repCounter.ts`.
+ * Merkmale je Wiederholung sind Messwerte; ein Urteil nur, wo ein
+ * Kriterium mit Quelle sichtbar ist (Vorschau oder geprüft). Gespeichert
+ * wird davon nichts — nur die Wiederholungszahl geht ins Satz-Log.
+ *
+ * Ansage: die Wiederholungszahl über die Sprachausgabe (`speak`), abschaltbar
+ * wie alle Ansagen im Training.
  *
  * Kein Bild wird gespeichert oder verschickt (`lib/pose.ts`). Das Video wird
  * gespiegelt angezeigt; gerechnet wird auf dem Original.
@@ -31,22 +47,37 @@ const MIN_BRIGHTNESS = 45
 /** Bewegung des Hüftmittelpunkts je Bild, über der das Telefon nicht still steht. */
 const MAX_JITTER = 0.02
 
-export default function CameraCounter({ pattern, name, target, onSet, onClose }: {
-  pattern: RepPattern
+type Checks = { body: boolean; view: boolean; light: boolean; still: boolean; missing: BodyPoint[]; seen: 'side' | 'front' | 'unclear' }
+const NO_CHECKS: Checks = { body: false, view: false, light: false, still: false, missing: [], seen: 'unclear' }
+const sameChecks = (a: Checks, b: Checks) => a.body === b.body && a.view === b.view && a.light === b.light && a.still === b.still && a.seen === b.seen && a.missing.join() === b.missing.join()
+
+export default function CameraCounter({ rule, name, target, onSet, onClose }: {
+  rule: CameraExercise
   name: string
   target: number | null
   onSet: (reps: number) => void
   onClose: () => void
 }) {
   const { t } = useTranslation()
+  const locale = useLocale()
   const video = useRef<HTMLVideoElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const [stage, setStage] = useState<Stage>('loading')
-  const [checks, setChecks] = useState({ body: false, light: false, still: false })
+  const [checks, setChecks] = useState<Checks>(NO_CHECKS)
   const [reps, setReps] = useState<RepState>(startReps)
   const [adjust, setAdjust] = useState(0)
   const stageRef = useRef<Stage>('loading')
   stageRef.current = stage
+  const counter = useRef<CounterState>(startCounter(rule))
+  // Texte für die Ansage aus der Schleife heraus (ohne die Schleife neu zu starten).
+  const sayRef = useRef<(n: number, missed: string | null) => void>(() => {})
+  sayRef.current = (n, missed) => speak(missed ? t(`workout.camera.say.criterion.${missed}`, { count: n }) : target != null && n === target ? t('workout.camera.say.target', { count: n }) : t('workout.camera.say.count', { count: n }), locale)
+  const readyRef = useRef<() => void>(() => {})
+  readyRef.current = () => speak(t('workout.camera.say.ready'), locale)
+  const mode = planMode(import.meta.env?.VITE_TRAINING_PLAN)
+  const criteria = rule.criteria.filter((c) => criterionVisible(c, mode))
+  const criteriaRef = useRef(criteria)
+  criteriaRef.current = criteria
   useWakeLock(stage === 'setup' || stage === 'counting')
 
   useEffect(() => {
@@ -56,7 +87,7 @@ export default function CameraCounter({ pattern, name, target, onSet, onClose }:
     let stopped = false
     let readySince: number | null = null
     let lastHip: { x: number; y: number } | null = null
-    let state = startReps()
+    counter.current = startCounter(rule)
     const sampler = document.createElement('canvas')
     sampler.width = 32
     sampler.height = 24
@@ -115,26 +146,34 @@ export default function CameraCounter({ pattern, name, target, onSet, onClose }:
           lm = null
         }
         draw(lm)
+        const aspect = (v.videoWidth || 4) / (v.videoHeight || 3)
         if (stageRef.current === 'setup') {
           const hip = lm?.[23] && lm?.[24] ? { x: (lm[23].x + lm[24].x) / 2, y: (lm[23].y + lm[24].y) / 2 } : null
           const still = hip != null && lastHip != null && Math.hypot(hip.x - lastHip.x, hip.y - lastHip.y) < MAX_JITTER
           lastHip = hip
-          const next = { body: bodyVisible(pattern, lm), light: brightness(v) >= MIN_BRIGHTNESS, still }
-          setChecks((c) => (c.body === next.body && c.light === next.light && c.still === next.still ? c : next))
-          if (next.body && next.light && next.still) {
+          const missing = missingPoints(rule, lm)
+          const seen = estimateView(lm, aspect)
+          const next: Checks = { body: missing.length === 0, view: viewMatches(rule.view, seen), light: brightness(v) >= MIN_BRIGHTNESS, still, missing, seen }
+          setChecks((c) => (sameChecks(c, next) ? c : next))
+          if (next.body && next.view && next.light && next.still) {
             readySince ??= now
             if (now - readySince >= READY_MS) {
               cueCount()
+              readyRef.current()
               setStage('counting')
             }
           } else readySince = null
         } else if (stageRef.current === 'counting') {
-          const before = state.reps.length
-          state = stepReps(state, now / 1000, lm ? patternAngle(pattern, lm) : null)
-          if (state.reps.length !== before) {
+          const before = counter.current.reps.reps.length
+          counter.current = stepCounter(counter.current, now / 1000, lm, aspect)
+          const after = counter.current.reps.reps
+          if (after.length !== before) {
             cueCount()
-            setReps(state)
+            const last = after[after.length - 1]
+            sayRef.current(after.length, criteriaRef.current.find((c) => last.features[c.feature] === false)?.id ?? null)
           }
+          // Merkmale «danach» ändern die letzte Wiederholung noch: Anzeige nachziehen.
+          setReps((r) => (r.reps === counter.current.reps.reps ? r : counter.current.reps))
         }
       }
       raf = requestAnimationFrame(loop)
@@ -175,9 +214,39 @@ export default function CameraCounter({ pattern, name, target, onSet, onClose }:
       cancelAnimationFrame(raf)
       stream?.getTracks().forEach((tr) => tr.stop())
     }
-  }, [pattern])
+  }, [rule])
 
   const count = Math.max(0, reps.reps.length + adjust)
+  const finish = () => {
+    unlockCues()
+    // Was noch im Glättungsfenster steckt, zählt mit.
+    const n = finishCounter(counter.current).reps.reps.length
+    onSet(Math.max(0, n + adjust))
+  }
+  const startAnyway = () => {
+    unlockCues()
+    cueCount()
+    readyRef.current()
+    setStage('counting')
+  }
+  const last = reps.reps.at(-1)
+  const fmt = (v: number) => formatNumber(v, locale, 1)
+  const lastLine = last
+    ? [
+        t('workout.camera.rom', { deg: last.romDeg }),
+        last.eccentricS != null && last.concentricS != null
+          ? t('workout.camera.phases', { ecc: fmt(last.eccentricS), con: fmt(last.concentricS) })
+          : t('workout.camera.phasesPlain', { a: fmt(last.phase1S), b: fmt(last.upS) }),
+      ].join(' · ')
+    : null
+  const judged = new Set(criteria.map((c) => c.feature))
+  const featureLines = rule.conditions
+    .filter((c) => !judged.has(c.feature))
+    .map((c) => ({ id: c.feature, tally: featureTally(reps.reps, c.feature) }))
+    .filter((f) => f.tally.of > 0)
+  const criterionLines = criteria.map((c) => ({ id: c.id, unreviewed: c.review.state !== 'reviewed', tally: featureTally(reps.reps, c.feature) })).filter((c) => c.tally.of > 0)
+  const viewHint = rule.view === 'any' ? null : checks.seen === 'unclear' ? t('workout.camera.viewUnclear') : t(`workout.camera.viewWrong.${rule.view}`)
+  const setupHint = rule.id.startsWith('pattern_') ? t(`workout.camera.hint.${rule.id.slice('pattern_'.length)}`, { name }) : t(`workout.camera.setupHint.${rule.view}`, { name })
   const loss = velocityLossPercent(reps.reps)
   const maxSpeed = Math.max(1, ...reps.reps.map((r) => r.speed))
   const bars = Math.max(target ?? 0, reps.reps.length, 1)
@@ -207,18 +276,28 @@ export default function CameraCounter({ pattern, name, target, onSet, onClose }:
       )}
 
       {stage === 'setup' && (
-        <div className="relative mt-auto px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]" data-testid="camera-setup">
-          <p className="font-display text-[30px] leading-none font-bold">{t('workout.camera.setupTitle')}</p>
-          <p className="mt-1 text-[14px] text-[#A9B7B0]">{t(`workout.camera.hint.${pattern}`, { name })}</p>
-          <ul className="mt-3 grid gap-2 text-[15px]">
-            {(['body', 'light', 'still'] as const).map((k) => (
-              <li key={k} className="flex min-h-12 items-center justify-between rounded-xl border border-[#222D29] bg-[#141B18]/90 px-4" data-testid={`camera-check-${k}`} data-ok={checks[k]}>
-                <span>{t(`workout.camera.check.${k}`)}</span>
-                {checks[k] ? <Check size={18} className="text-[#7FE5B5]" aria-label={t('workout.camera.ok')} /> : <span className="text-[#F2C46D]" aria-label={t('workout.camera.waiting')}>…</span>}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3 text-[12px] text-[#A9B7B0]">{t('workout.camera.privacy')}</p>
+        <div className="relative mt-auto px-3 pb-[max(1rem,env(safe-area-inset-bottom))]" data-testid="camera-setup">
+          <div className="rounded-2xl bg-surface px-4 pt-4 pb-3 text-ink">
+            <p className="text-[20px] font-semibold">{t('workout.camera.setupTitle')}</p>
+            <p className="mt-1 text-[14px] text-ink-secondary">{setupHint}</p>
+            <div className="mt-2 divide-y divide-line">
+              {(['body', 'view', 'light', 'still'] as const)
+                .filter((k) => k !== 'view' || rule.view !== 'any')
+                .map((k) => (
+                  <Row
+                    key={k}
+                    testId={`camera-check-${k}`}
+                    title={t(`workout.camera.check.${k}`)}
+                    sub={checks[k] ? undefined : k === 'body' && checks.missing.length > 0 ? t('workout.camera.missing', { parts: checks.missing.map((p) => t(`workout.camera.part.${p}`)).join(', ') }) : k === 'view' ? viewHint : undefined}
+                    value={checks[k] ? <Check size={18} className="text-accent-text" aria-label={t('workout.camera.ok')} /> : <span className="text-ink-muted" aria-label={t('workout.camera.waiting')}>…</span>}
+                  />
+                ))}
+            </div>
+            <div className="mt-2 flex items-center justify-between gap-3">
+              <p className="text-[12px] text-ink-secondary">{t('workout.camera.privacy')}</p>
+              <button type="button" onClick={startAnyway} data-testid="camera-start-anyway" className="min-h-11 shrink-0 rounded-pill border border-line px-4 text-[13px]">{t('workout.camera.startAnyway')}</button>
+            </div>
+          </div>
         </div>
       )}
 
@@ -240,13 +319,23 @@ export default function CameraCounter({ pattern, name, target, onSet, onClose }:
                 )}
               </div>
               <p className="mt-2 text-[13px] text-[#A9B7B0]" data-testid="camera-loss">{loss != null ? t('workout.camera.loss', { percent: loss }) : t('workout.camera.lossNone')}</p>
+              {lastLine && <p className="mt-1 text-[13px] text-[#A9B7B0]" data-testid="camera-last">{t('workout.camera.lastRep', { text: lastLine })}</p>}
+              {featureLines.map((f) => (
+                <p key={f.id} className="mt-1 text-[13px] text-[#A9B7B0]" data-testid={`camera-feature-${f.id}`}>{t('workout.camera.tally', { feature: t(`workout.camera.feature.${f.id}`), yes: f.tally.yes, of: f.tally.of })}</p>
+              ))}
+              {criterionLines.map((c) => (
+                <p key={c.id} className="mt-1 text-[13px] text-[#E9EFEB]" data-testid={`camera-criterion-${c.id}`}>
+                  {t('workout.camera.criterionTally', { criterion: t(`workout.camera.criterion.${c.id}`), yes: c.tally.yes, of: c.tally.of })}
+                  {c.unreviewed && <span className="ml-1.5 text-[#F2C46D]">{t('workout.camera.unreviewed')}</span>}
+                </p>
+              ))}
             </div>
             <div className="mt-3 grid grid-cols-[1fr_1.4fr] gap-2.5">
               <div className="grid grid-cols-2 gap-1.5">
                 <button type="button" onClick={() => setAdjust((a) => a - 1)} disabled={count === 0} className="min-h-16 rounded-pill border border-[#222D29] bg-black/60 text-[16px] font-semibold disabled:opacity-40">−1</button>
                 <button type="button" onClick={() => setAdjust((a) => a + 1)} className="min-h-16 rounded-pill border border-[#222D29] bg-black/60 text-[16px] font-semibold">+1</button>
               </div>
-              <button type="button" onClick={() => { unlockCues(); onSet(count) }} disabled={count === 0} data-testid="camera-done" className="flex min-h-16 items-center justify-center gap-2 rounded-pill bg-[#7FE5B5] text-[17px] font-semibold text-[#08231A] disabled:opacity-50">
+              <button type="button" onClick={finish} disabled={count === 0} data-testid="camera-done" className="flex min-h-16 items-center justify-center gap-2 rounded-pill bg-[#7FE5B5] text-[17px] font-semibold text-[#08231A] disabled:opacity-50">
                 <Check size={20} aria-hidden />{t('workout.focus.done')}
               </button>
             </div>

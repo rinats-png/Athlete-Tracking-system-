@@ -4361,7 +4361,8 @@
       "check": {
         "body": "Cuerpo visible",
         "light": "Luz suficiente",
-        "still": "Teléfono quieto"
+        "still": "Teléfono quieto",
+        "view": "Vista correcta"
       },
       "ok": "cumplido",
       "waiting": "todavía no",
@@ -4378,6 +4379,59 @@
         "hinge": "Bisagra de cadera",
         "push": "Empuje",
         "pull": "Tracción"
+      },
+      "setupHint": {
+        "side": "{{name}}: colócate de lado a la cámara, cuerpo entero en la imagen.",
+        "front": "{{name}}: colócate de frente a la cámara, cuerpo entero en la imagen."
+      },
+      "missing": "Fuera de la imagen: {{parts}}",
+      "part": {
+        "nose": "Cabeza",
+        "shoulder": "Hombros",
+        "elbow": "Codos",
+        "wrist": "Manos",
+        "hip": "Cadera",
+        "knee": "Rodillas",
+        "ankle": "Pies"
+      },
+      "viewWrong": {
+        "side": "La cámara no te ve de lado. Gírate de lado a la cámara.",
+        "front": "La cámara no te ve de frente. Gírate hacia la cámara."
+      },
+      "viewUnclear": "Vista aún no reconocida: hombros y cadera en la imagen.",
+      "startAnyway": "Contar sin comprobaciones",
+      "viewLabel": {
+        "side": "grabar de lado",
+        "front": "grabar de frente"
+      },
+      "ex": {
+        "sit_up": "Abdominal (sit-up)",
+        "crunch": "Crunch",
+        "jumping_jack": "Jumping jack"
+      },
+      "rom": "Recorrido {{deg}}°",
+      "phases": "excéntrico {{ecc}} s · concéntrico {{con}} s",
+      "phasesPlain": "ida {{a}} s · vuelta {{b}} s",
+      "lastRep": "Última rep.: {{text}}",
+      "tally": "{{feature}}: {{yes}} de {{of}} rep.",
+      "feature": {
+        "depthReached": "Cadera por debajo de la rodilla",
+        "noseAboveWrists": "Nariz por encima de las manos",
+        "wristsOverhead": "Manos por encima de la cabeza",
+        "flight": "Pies despegados del suelo"
+      },
+      "criterionTally": "{{criterion}}: alcanzada en {{yes}} de {{of}} rep.",
+      "criterion": {
+        "ipf_squat_depth": "Profundidad según la regla de competición IPF"
+      },
+      "unreviewed": "Regla sin revisar · vista previa",
+      "say": {
+        "ready": "Listo. Voy contando.",
+        "count": "{{count}}",
+        "target": "{{count}}. Objetivo alcanzado.",
+        "criterion": {
+          "ipf_squat_depth": "{{count}}. Profundidad de competición no alcanzada."
+        }
       }
     },
     "clock": {

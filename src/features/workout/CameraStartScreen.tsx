@@ -3,27 +3,38 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Camera, X } from 'lucide-react'
 import { Thumb } from '@/components/ui/PhotoCard'
-import { patternForExercise } from '@/domain/repCounter'
+import { cameraOnlyId, cameraOnlyRules, cameraRuleFor } from '@/domain/repCounter'
+import type { CameraExercise } from '@/data/cameraExercises'
 import { customSession } from '@/domain/freeSession'
 import { libraryExerciseImage } from '@/data/visuals'
 import { useLibrary } from '@/features/library/useLibrary'
 
 /**
- * Schnellstart «Kamera»: eine Übung wählen, deren Bewegungsmuster die
- * Kamera zählen kann (Kniebeuge, Hüftbeugen, Drücken, Ziehen). Daraus wird
- * ein freies Training mit drei Sätzen; der Player öffnet die Kamera sofort.
+ * Schnellstart «Kamera»: eine Übung wählen, für die es eine Zählregel gibt
+ * (Regelkatalog `data/cameraExercises.ts`, sonst das Bewegungsmuster der
+ * Übungsdatenbank). Dazu die Übungen, die nur der Katalog kennt (Sit-up,
+ * Crunch, Hampelmann). Daraus wird ein freies Training mit drei Sätzen; der
+ * Player öffnet die Kamera sofort.
  */
 export function CameraStartScreen() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { exercises } = useLibrary()
   const [query, setQuery] = useState('')
-  const countable = useMemo(() => (exercises ?? []).filter((e) => patternForExercise(e.patterns) != null && e.parameters.some((p) => p.startsWith('reps') || p.endsWith('_or_reps'))), [exercises])
+  const countable = useMemo(() => {
+    const lib = (exercises ?? [])
+      .filter((e) => e.parameters.some((p) => p.startsWith('reps') || p.endsWith('_or_reps')))
+      .map((e) => ({ id: e.id, name: e.name, rule: cameraRuleFor(e.id, e.patterns) }))
+      .filter((e): e is { id: string; name: string; rule: CameraExercise } => e.rule != null)
+    const own = cameraOnlyRules().map((r) => ({ id: cameraOnlyId(r.id), name: t(`workout.camera.ex.${r.id}`), rule: r }))
+    return exercises ? [...lib, ...own] : []
+  }, [exercises, t])
   const hits = useMemo(() => {
     const q = query.trim().toLowerCase()
     const list = q.length >= 2 ? countable.filter((e) => e.name.toLowerCase().includes(q)) : countable
-    return list.slice(0, 30)
+    return list.slice(0, 40)
   }, [countable, query])
+  const label = (rule: CameraExercise) => (rule.view === 'any' ? t(`workout.camera.pattern.${rule.id.slice('pattern_'.length)}`) : t(`workout.camera.viewLabel.${rule.view}`))
 
   const start = (id: string, name: string) => {
     const session = customSession(`free-${Date.now().toString(36)}`, name, [{ exerciseId: id, name, sets: 3, reps: null }])
@@ -47,7 +58,7 @@ export function CameraStartScreen() {
               <Thumb src={libraryExerciseImage(e.id)} className="size-10" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[15px]">{e.name}</span>
-                <span className="block text-[12px] text-ink-secondary">{t(`workout.camera.pattern.${patternForExercise(e.patterns)}`)}</span>
+                <span className="block text-[12px] text-ink-secondary">{label(e.rule)}</span>
               </span>
               <Camera size={18} aria-hidden className="text-accent-text" />
             </button>

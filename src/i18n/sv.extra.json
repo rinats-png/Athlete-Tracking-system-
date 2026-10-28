@@ -4361,7 +4361,8 @@
       "check": {
         "body": "Kroppen syns",
         "light": "Tillräckligt ljus",
-        "still": "Telefonen står still"
+        "still": "Telefonen står still",
+        "view": "Rätt vinkel"
       },
       "ok": "uppfyllt",
       "waiting": "inte än",
@@ -4378,6 +4379,59 @@
         "hinge": "Höftfällning",
         "push": "Press",
         "pull": "Drag"
+      },
+      "setupHint": {
+        "side": "{{name}}: ställ dig med sidan mot kameran, hela kroppen i bild.",
+        "front": "{{name}}: ställ dig med ansiktet mot kameran, hela kroppen i bild."
+      },
+      "missing": "Inte i bild: {{parts}}",
+      "part": {
+        "nose": "Huvud",
+        "shoulder": "Axlar",
+        "elbow": "Armbågar",
+        "wrist": "Händer",
+        "hip": "Höft",
+        "knee": "Knän",
+        "ankle": "Fötter"
+      },
+      "viewWrong": {
+        "side": "Kameran ser dig inte från sidan. Vänd sidan mot kameran.",
+        "front": "Kameran ser dig inte framifrån. Vänd ansiktet mot kameran."
+      },
+      "viewUnclear": "Vinkeln är inte igenkänd än — axlar och höft i bild.",
+      "startAnyway": "Räkna utan bockar",
+      "viewLabel": {
+        "side": "filma från sidan",
+        "front": "filma framifrån"
+      },
+      "ex": {
+        "sit_up": "Sit-up",
+        "crunch": "Crunch",
+        "jumping_jack": "Hampelmanhopp"
+      },
+      "rom": "Rörelseomfång {{deg}}°",
+      "phases": "excentrisk {{ecc}} s · koncentrisk {{con}} s",
+      "phasesPlain": "bort {{a}} s · tillbaka {{b}} s",
+      "lastRep": "Senaste rep: {{text}}",
+      "tally": "{{feature}}: {{yes}} av {{of}} rep",
+      "feature": {
+        "depthReached": "Höft lägre än knä",
+        "noseAboveWrists": "Näsa över händerna",
+        "wristsOverhead": "Händer över huvudet",
+        "flight": "Fötter från golvet"
+      },
+      "criterionTally": "{{criterion}}: nått i {{yes}} av {{of}} rep",
+      "criterion": {
+        "ipf_squat_depth": "Djup enligt IPF:s tävlingsregel"
+      },
+      "unreviewed": "Regel ej granskad · förhandsvisning",
+      "say": {
+        "ready": "Klar. Jag räknar.",
+        "count": "{{count}}",
+        "target": "{{count}}. Målet nått.",
+        "criterion": {
+          "ipf_squat_depth": "{{count}}. Tävlingsdjup inte nått."
+        }
       }
     },
     "clock": {

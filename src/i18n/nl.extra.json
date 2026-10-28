@@ -4361,7 +4361,8 @@
       "check": {
         "body": "Lichaam zichtbaar",
         "light": "Genoeg licht",
-        "still": "Telefoon staat stil"
+        "still": "Telefoon staat stil",
+        "view": "Juiste kijkrichting"
       },
       "ok": "in orde",
       "waiting": "nog niet",
@@ -4378,6 +4379,59 @@
         "hinge": "Heupscharnier",
         "push": "Duwen",
         "pull": "Trekken"
+      },
+      "setupHint": {
+        "side": "{{name}}: ga zijwaarts naar de camera staan, hele lichaam in beeld.",
+        "front": "{{name}}: ga met je gezicht naar de camera staan, hele lichaam in beeld."
+      },
+      "missing": "Niet in beeld: {{parts}}",
+      "part": {
+        "nose": "Hoofd",
+        "shoulder": "Schouders",
+        "elbow": "Ellebogen",
+        "wrist": "Handen",
+        "hip": "Heupen",
+        "knee": "Knieën",
+        "ankle": "Voeten"
+      },
+      "viewWrong": {
+        "side": "De camera ziet je niet van opzij. Draai je zijwaarts naar de camera.",
+        "front": "De camera ziet je niet van voren. Draai je met je gezicht naar de camera."
+      },
+      "viewUnclear": "Kijkrichting nog niet herkend — schouders en heupen in beeld.",
+      "startAnyway": "Tellen zonder vinkjes",
+      "viewLabel": {
+        "side": "van opzij filmen",
+        "front": "van voren filmen"
+      },
+      "ex": {
+        "sit_up": "Sit-up",
+        "crunch": "Crunch",
+        "jumping_jack": "Jumping jack"
+      },
+      "rom": "Bewegingsuitslag {{deg}}°",
+      "phases": "excentrisch {{ecc}} s · concentrisch {{con}} s",
+      "phasesPlain": "heen {{a}} s · terug {{b}} s",
+      "lastRep": "Laatste herh.: {{text}}",
+      "tally": "{{feature}}: {{yes}} van {{of}} herh.",
+      "feature": {
+        "depthReached": "Heup lager dan knie",
+        "noseAboveWrists": "Neus boven de handen",
+        "wristsOverhead": "Handen boven het hoofd",
+        "flight": "Voeten van de grond"
+      },
+      "criterionTally": "{{criterion}}: gehaald in {{yes}} van {{of}} herh.",
+      "criterion": {
+        "ipf_squat_depth": "Diepte volgens IPF-wedstrijdregel"
+      },
+      "unreviewed": "Regel niet gecontroleerd · voorbeeld",
+      "say": {
+        "ready": "Klaar. Ik tel mee.",
+        "count": "{{count}}",
+        "target": "{{count}}. Doel gehaald.",
+        "criterion": {
+          "ipf_squat_depth": "{{count}}. Wedstrijddiepte niet gehaald."
+        }
       }
     },
     "clock": {
