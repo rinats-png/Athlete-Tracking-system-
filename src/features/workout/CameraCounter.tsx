@@ -6,7 +6,7 @@ import type { BodyPoint, CameraExercise } from '@/data/cameraExercises'
 import { planMode } from '@/domain/planMode'
 import { loadPoseDetector, type PoseDetector } from '@/lib/pose'
 import { useWakeLock } from '@/lib/useWakeLock'
-import { cueCount, speak, unlockCues } from '@/lib/workoutCues'
+import { announce, cueCount, speak, unlockCues } from '@/lib/workoutCues'
 import { cn } from '@/lib/utils'
 import { formatNumber } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
@@ -71,7 +71,12 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
   const counter = useRef<CounterState>(startCounter(rule))
   // Texte für die Ansage aus der Schleife heraus (ohne die Schleife neu zu starten).
   const sayRef = useRef<(n: number, missed: string | null) => void>(() => {})
-  sayRef.current = (n, missed) => speak(missed ? t(`workout.camera.say.criterion.${missed}`, { count: n }) : target != null && n === target ? t('workout.camera.say.target', { count: n }) : t('workout.camera.say.count', { count: n }), locale)
+  // Die Zahl kommt aus der eingebauten Stimme; «Ziel erreicht» und Tiefenhinweis spricht die Systemstimme (docs/stimmen.md).
+  sayRef.current = (n, missed) => {
+    if (missed) speak(t(`workout.camera.say.criterion.${missed}`, { count: n }), locale)
+    else if (target != null && n === target) speak(t('workout.camera.say.target', { count: n }), locale)
+    else announce({ number: n }, t('workout.camera.say.count', { count: n }), locale)
+  }
   const readyRef = useRef<() => void>(() => {})
   readyRef.current = () => speak(t('workout.camera.say.ready'), locale)
   const mode = planMode(import.meta.env?.VITE_TRAINING_PLAN)
@@ -218,13 +223,13 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
 
   const count = Math.max(0, reps.reps.length + adjust)
   const finish = () => {
-    unlockCues()
+    unlockCues(locale)
     // Was noch im Glättungsfenster steckt, zählt mit.
     const n = finishCounter(counter.current).reps.reps.length
     onSet(Math.max(0, n + adjust))
   }
   const startAnyway = () => {
-    unlockCues()
+    unlockCues(locale)
     cueCount()
     readyRef.current()
     setStage('counting')
