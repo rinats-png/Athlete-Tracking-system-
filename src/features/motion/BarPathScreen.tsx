@@ -151,7 +151,7 @@ export function BarPathScreen() {
         <div className="space-y-4">
           <Panel className="overflow-hidden">
             <PanelHeader title={t('barPath.tapTitle')} note={t('barPath.tapHint')} />
-            <TapFrame still={phase.still} width={phase.width} height={phase.height} tap={tap} onTap={phase.kind === 'ready' ? setTap : undefined} />
+            {phase.kind === 'ready' ? <TapFrame still={phase.still} width={phase.width} height={phase.height} tap={tap} onTap={setTap} /> : <VideoMount video={phase.handle.video} />}
             <div className="flex min-h-11 items-center justify-between gap-3 px-4 py-2 text-[13px] text-ink-secondary">
               <span>{tap ? t('barPath.tapSet') : t('barPath.tapHint')}</span>
               {tap && phase.kind === 'ready' && <button type="button" onClick={() => setTap(null)} className="min-h-11 shrink-0 text-accent-text underline underline-offset-2">{t('barPath.tapClear')}</button>}
@@ -198,6 +198,25 @@ export function BarPathScreen() {
       )}
     </div>
   )
+}
+
+/**
+ * Das Video läuft während der Auswertung sichtbar (verlangsamt): Browser
+ * liefern Bild-Rückrufe nur für dargestellte Videos, und man sieht, was
+ * gerade gerechnet wird.
+ */
+function VideoMount({ video }: { video: HTMLVideoElement }) {
+  const box = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    video.className = 'block h-auto w-full rounded-xl'
+    el.appendChild(video)
+    return () => {
+      if (video.parentElement === el) el.removeChild(video)
+    }
+  }, [video])
+  return <div ref={box} data-testid="bar-path-video" />
 }
 
 function FilePick({ label, icon, capture, onFile, testId }: { label: string; icon: React.ReactNode; capture?: boolean; onFile: (f: File | undefined) => void; testId: string }) {

@@ -13,6 +13,10 @@
  *    verloren und die Oberfläche bleibt flüssig. Fehlen trotzdem Bilder
  *    (`presentedFrames` springt), wird langsamer abgespielt.
  *  - sonst Suchen in festen Schritten (`seek`), 30 Bilder je Sekunde.
+ *
+ * Für den Bild-Rückruf sollte das `<video>` sichtbar im Dokument hängen:
+ * Browser stellen Bilder eines losgelösten oder unsichtbaren Videos teils
+ * nicht dar (dann kommt kein Rückruf, und der Wächter beendet das Lesen).
  */
 
 export interface VideoHandle {
@@ -71,6 +75,16 @@ export async function openVideoFile(file: Blob): Promise<VideoHandle> {
   video.src = url
   try {
     await once(video, 'loadeddata', 15000)
+    if (!Number.isFinite(video.duration)) {
+      // WebM aus MediaRecorder trägt oft keine Dauer: ans Ende springen, dann ist sie bekannt.
+      const known = once(video, 'durationchange', 5000).catch(() => undefined)
+      video.currentTime = 1e101
+      await known
+      const back = once(video, 'seeked', 5000).catch(() => undefined)
+      video.currentTime = 0
+      await back
+    }
+    if (!video.videoWidth || !video.videoHeight) throw new Error('no video track')
   } catch (e) {
     URL.revokeObjectURL(url)
     throw e
@@ -83,6 +97,7 @@ export async function openVideoFile(file: Blob): Promise<VideoHandle> {
     duration: Number.isFinite(video.duration) ? video.duration : 0,
     close: () => {
       video.pause()
+      video.remove()
       video.removeAttribute('src')
       video.load()
       URL.revokeObjectURL(url)
@@ -151,7 +166,7 @@ export async function eachFrame(
     video.currentTime = 0
     await seeked
   }
-  let rate = 0.5
+  let rate = 1
   video.playbackRate = rate
   return new Promise<ReadResult>((resolve, reject) => {
     let frames = 0

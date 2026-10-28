@@ -236,4 +236,105 @@ test.describe('Hantelweg: Bildschirm', () => {
     await expect(page).toHaveURL(/\/plan\/hantelweg\?ex=EX_STR_BAR_001_KNIEBEUGE/)
     await expect(page.getByTestId('bar-path-exercise')).toBeVisible()
   })
+
+  test('ganzer Weg im Browser: Video (WebM aus dem Canvas) → Auswertung → Bahn, Wiederholungen, m/s nur als ungeprüft', async ({ page }) => {
+    test.setTimeout(180_000)
+    await openDemo(page)
+    await page.goto('/plan/hantelweg')
+    await expect(page.getByTestId('bar-path-setup')).toBeVisible()
+    const before = await page.evaluate(() => localStorage.getItem('kydon.data.v1'))
+    // Eine Scheibe, zwei Wiederholungen, in Echtzeit auf ein Canvas gezeichnet und mit MediaRecorder aufgenommen.
+    await page.evaluate(async () => {
+      const W = 640, H = 360, r = 34
+      const c = document.createElement('canvas')
+      c.width = W
+      c.height = H
+      const ctx = c.getContext('2d')!
+      const yAt = (t: number) => {
+        // oben 120 px, Hub 90 px: Pause, Exzentrik 1 s, Konzentrik 0,7 s, Pause, Exzentrik 1 s, Konzentrik 1 s
+        const seg = [[0.5, 0], [1, 1], [0.7, -1], [0.4, 0], [1, 1], [1, -1], [0.6, 0]] as const
+        let t0 = 0
+        let pos = 0
+        for (const [d, dir] of seg) {
+          if (t < t0 + d) {
+            const s = (t - t0) / d
+            return 120 + 90 * (dir === 0 ? pos : dir === 1 ? (1 - Math.cos(Math.PI * s)) / 2 : (1 + Math.cos(Math.PI * s)) / 2)
+          }
+          t0 += d
+          pos = dir === 1 ? 1 : dir === -1 ? 0 : pos
+        }
+        return 120
+      }
+      const total = 5.2
+      const draw = (t: number) => {
+        ctx.fillStyle = 'rgb(130,130,130)'
+        ctx.fillRect(0, 0, W, H)
+        ctx.fillStyle = 'rgb(40,40,40)'
+        ctx.beginPath()
+        ctx.arc(80, 270, r * 0.7, 0, 2 * Math.PI)
+        ctx.fill()
+        const y = yAt(t)
+        ctx.fillStyle = 'rgb(180,180,180)'
+        ctx.fillRect(0, y - 3, 330, 6)
+        ctx.fillStyle = 'rgb(30,30,30)'
+        ctx.beginPath()
+        ctx.ellipse(320, y, r * 0.97, r, 0, 0, 2 * Math.PI)
+        ctx.fill()
+        ctx.fillStyle = 'rgb(190,190,190)'
+        ctx.beginPath()
+        ctx.arc(320, y, r * 0.12, 0, 2 * Math.PI)
+        ctx.fill()
+      }
+      draw(0)
+      const stream = c.captureStream(60)
+      const rec = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp8', videoBitsPerSecond: 6_000_000 })
+      const parts: Blob[] = []
+      rec.ondataavailable = (e) => parts.push(e.data)
+      const stopped = new Promise((res) => (rec.onstop = res))
+      rec.start()
+      const start = performance.now()
+      await new Promise<void>((done) => {
+        const tick = () => {
+          const t = (performance.now() - start) / 1000
+          draw(t)
+          if (t < total) requestAnimationFrame(tick)
+          else done()
+        }
+        requestAnimationFrame(tick)
+      })
+      rec.stop()
+      await stopped
+      const file = new File(parts, 'satz.webm', { type: 'video/webm' })
+      const input = document.querySelector('[data-testid="bar-path-choose-input"]') as HTMLInputElement
+      const dt = new DataTransfer()
+      dt.items.add(file)
+      input.files = dt.files
+      input.dispatchEvent(new Event('change', { bubbles: true }))
+    })
+    // Scheibe im ersten Bild antippen (Mitte bei 320/120 von 640×360).
+    const frame = page.getByTestId('bar-path-frame')
+    await expect(frame).toBeVisible({ timeout: 30_000 })
+    const box = (await frame.boundingBox())!
+    await frame.click({ position: { x: box.width * 0.5, y: box.height * (120 / 360) } })
+    await expect(page.getByText('Scheibe markiert.')).toBeVisible()
+    await page.getByTestId('bar-path-analyze').click()
+    await expect(page.getByTestId('bar-path-result')).toBeVisible({ timeout: 150_000 })
+    await expect(page.getByTestId('bar-path-reps')).toContainText('2')
+    // Gezeichnet: Konzentrik 0,7 s und 1,0 s → Tempoverlust 30 % (Echtzeitaufnahme: Zeitpunkte schwanken etwas).
+    const loss = Number((await page.getByTestId('bar-path-loss').innerText()).match(/(\d+)\s*%/)![1])
+    expect(loss).toBeGreaterThan(22)
+    expect(loss).toBeLessThan(38)
+    await expect(page.getByTestId('bar-path-line')).toBeAttached()
+    await expect(page.locator('[data-hint="tapMissed"]')).toHaveCount(0)
+    await expect(page.getByTestId('bar-path-tempo')).toContainText('100')
+    // Vorschaubau: m/s erscheinen, aber als ungeprüft gekennzeichnet und mit Fehlerband.
+    await expect(page.getByTestId('bar-path-absolute')).toContainText('ungeprüft')
+    await expect(page.getByTestId('bar-path-abs-1')).toContainText('±')
+    // Weg 90 px bei 68 px Scheibe = 0,45 m → 60 cm; Mittel 0,6 m / 0,7 s ≈ 0,85 m/s.
+    const cells = await page.getByTestId('bar-path-abs-1').locator('td').allInnerTexts()
+    expect(Math.abs(Number(cells[3]) - 60)).toBeLessThanOrEqual(3)
+    expect(Math.abs(Number(cells[1].split(' ')[0].replace(',', '.')) - 0.85)).toBeLessThan(0.08)
+    // Nichts gespeichert.
+    expect(await page.evaluate(() => localStorage.getItem('kydon.data.v1'))).toBe(before)
+  })
 })
