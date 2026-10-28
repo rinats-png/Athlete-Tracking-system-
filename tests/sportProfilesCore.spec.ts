@@ -47,14 +47,14 @@ test.describe('Kerntests: Ergänzung aus der Mastertabelle v2', () => {
     }
   })
 
-  test('Regel vollständig angewandt: unter sechs bleibt kein belegter «Kern»-Kandidat übrig (außer 800 m/1500 m, Sportarten-Entscheid v4)', () => {
+  test('Regel vollständig angewandt: unter sechs bleibt kein belegter «Kern»-Kandidat übrig', () => {
     const kept: string[] = []
     for (const d of DISCIPLINES) {
       const core = coreSlugs(d)
       const left = d.tests.filter((t) => t.role === 'optional' && t.documentLabel === V2_KERN && (getTest(t.slug)?.setting ?? 'field') === 'field')
       if (core.length < MAX_REQUIRED_TESTS && left.length > 0) kept.push(d.id)
     }
-    expect(kept.sort()).toEqual(['run_1500m', 'run_800m'])
+    expect(kept).toEqual([])
     // Mehr Kandidaten als Plätze: die Tabellenreihenfolge entscheidet, der Rest bleibt Zusatztest.
     expect(coreSlugs(disciplineById('football')!)).toEqual(['sprint_20m', 'countermovement_jump', 'illinois_agility', 'run_5min_mas', 'ift_30_15', 'copenhagen_adductor_hold'])
     expect(disciplineById('football')!.tests.find((t) => t.slug === 'single_leg_hamstring_bridge')?.role).toBe('optional')
@@ -65,6 +65,24 @@ test.describe('Kerntests: Ergänzung aus der Mastertabelle v2', () => {
   test('Verteilung der Kerntests ist gezählt (darf sich ändern, aber nie unbemerkt)', () => {
     const hist: Record<number, number> = {}
     for (const d of DISCIPLINES) hist[coreSlugs(d).length] = (hist[coreSlugs(d).length] ?? 0) + 1
-    expect(hist).toEqual({ 2: 7, 3: 5, 4: 9, 5: 11, 6: 21 })
+    expect(hist).toEqual({ 2: 7, 3: 5, 4: 7, 5: 11, 6: 23 })
+  })
+
+  test('800 m und 1500 m: Kernsatz aus dem Gesamtmaster v3 vorn, dahinter die «Kern»-Nennungen der Tabelle', () => {
+    const gesamt = /^Gesamtmaster v3, 8\.\d/
+    const expected: Record<string, [string[], string[]]> = {
+      run_800m: [['sprint_30m', 'run_1000m', 'cooper_12min', 'repeated_sprint_ability'], ['run_3min_all_out', 'flying_sprint_20m']],
+      run_1500m: [['cooper_12min', 'threshold_run_30min', 'run_1000m', 'sprint_30m'], ['critical_speed_run', 'run_5min_mas']],
+    }
+    for (const [id, [old, added]] of Object.entries(expected)) {
+      const d = disciplineById(id)!
+      expect(coreSlugs(d), id).toEqual([...old, ...added])
+      for (const slug of old) expect(d.tests.find((t) => t.slug === slug)?.documentLabel, `${id} → ${slug}`).toMatch(gesamt)
+      for (const slug of added) expect(masterV2Role(id, slug), `${id} → ${slug}`).toBe('Kern')
+      // «Zusatz»-Nennungen der Tabelle bleiben Zusatztests.
+      for (const t of d.tests.filter((x) => x.documentLabel === 'Mastertabelle v2 (Zusatz)')) expect(t.role, `${id} → ${t.slug}`).toBe('optional')
+    }
+    // Einen eigenen 800-m- oder 1500-m-Zeitlauf nennt die Tabelle nicht: es gibt keinen, und keiner wurde erfunden.
+    for (const slug of ['run_800m', 'run_1500m']) expect(getTest(slug), slug).toBeUndefined()
   })
 })

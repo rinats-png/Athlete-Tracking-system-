@@ -125,11 +125,25 @@ export interface CameraExercise {
   libraryIds: string[]
 }
 
+/*
+ * QUELLENPRÜFUNG ONLINE (28.10.2026, docs/quellenpruefung.md):
+ * IPF Technical Rules Book, Squat, «Rules of Performance»: «… the lifter must
+ * bend the knees and lower the body until the top surface of the legs at the
+ * hip joint is lower than the top of the knees.» — gleichlautend in den
+ * Fassungen 2021, 2024 und 2026 (Suchauszüge; die PDFs selbst waren aus
+ * dieser Umgebung nicht erreichbar). Aktuelle Fassung: Technical Rules Book
+ * 2026 (Datei vom 1. Januar 2026; laut Schiedsrichterunterlage der IPF gültig
+ * ab 1. März 2026, Änderung betrifft die Hantelablage, nicht die Tiefe).
+ * Bestätigt: die Grenze «Oberseite der Beine am Hüftgelenk tiefer als
+ * Oberkante der Knie». Abweichung korrigiert: `rule` sagte «Hüftfalte» — das
+ * ist die übliche Trainersprache, nicht der Wortlaut. `fullTextChecked` und
+ * `review` bleiben, bis jemand das PDF gelesen und fachlich abgezeichnet hat.
+ */
 export const CAMERA_SOURCES: Record<string, TrainingSource> = {
   ipf_technical_rules: {
     id: 'ipf_technical_rules',
     citation:
-      'International Powerlifting Federation: Technical Rules Book, Abschnitt «Squat» — die Hüftfalte (Oberseite der Beine am Hüftgelenk) muss tiefer liegen als die Oberkante der Knie.',
+      'International Powerlifting Federation (2026). Technical Rules Book, Abschnitt «Squat», Rules of Performance — die Oberseite der Beine am Hüftgelenk muss tiefer liegen als die Oberkante der Knie.',
     url: 'https://www.powerlifting.sport/rules/codes/info/technical-rules',
     fullTextChecked: false,
   },
@@ -146,13 +160,13 @@ export const IPF_SQUAT_DEPTH: TechniqueCriterion = {
   version: '1.0.0',
   feature: 'depthReached',
   sourceId: 'ipf_technical_rules',
-  rule: 'Wettkampfkniebeuge: Hüftfalte unter der Oberkante der Knie.',
+  rule: 'Wettkampfkniebeuge: Oberseite der Beine am Hüftgelenk tiefer als die Oberkante der Knie (IPF, Wortlaut «top surface of the legs at the hip joint is lower than the top of the knees»).',
   approximation: 'Hüftpunkt der Erkennung tiefer im Bild als der Kniepunkt (seitliche Ansicht).',
   limitations: [
     'Wettkampfregel des Kraftdreikampfs, keine Aussage über Gesundheit oder Trainingswirkung.',
-    'Hüft- und Kniepunkt sind Gelenkmitten, nicht Hüftfalte und Knieoberkante; die Abweichung ist nicht vermessen.',
+    'Hüft- und Kniepunkt sind Gelenkmitten, nicht Oberseite der Beine am Hüftgelenk und Knieoberkante; die Abweichung ist nicht vermessen.',
     'Nur seitlich und mit aufrechtem Telefon; eine geneigte Kamera verschiebt die Grenze.',
-    'Wortlaut der Regel nicht am Volltext gegengelesen.',
+    'Wortlaut am 28.10.2026 nur aus Suchauszügen der Fassungen 2021/2024/2026 bestätigt; das PDF selbst ist nicht gelesen.',
   ],
   review: { state: 'unreviewed' },
 }

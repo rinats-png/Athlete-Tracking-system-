@@ -363,7 +363,9 @@ test('Sportarten-Entscheid v4: Muay Thai, 800 m, 1500 m mit Kerntests aus dem Ge
     expect(d, id).toBeTruthy()
     const core = d.tests.filter((t) => t.role === 'core')
     expect(core.length, id).toBeGreaterThanOrEqual(4)
-    for (const t of core) expect(t.documentLabel, `${id} ${t.slug}`).toMatch(/^Gesamtmaster v3, 8\.\d/)
+    // Hinter dem Kernsatz aus dem Gesamtmaster dürfen nur «Kern»-Nennungen der Mastertabelle v2 stehen (sportProfilesCore.spec.ts).
+    for (const t of core) expect(t.documentLabel, `${id} ${t.slug}`).toMatch(/^(Gesamtmaster v3, 8\.\d|Mastertabelle v2 \(Kern\)$)/)
+    expect(core.filter((t) => t.documentLabel?.startsWith('Gesamtmaster')).length, id).toBeGreaterThanOrEqual(4)
   }
   expect(DISCIPLINES.find((d) => d.id === 'muay_thai')!.dimensionWeights).toEqual({ strength_endurance: 1, power: 0.9, endurance: 0.8, agility: 0.6, relative_strength: 0.6 })
   for (const slug of ['strength_5rm', 'strength_3rm', 'strength_10rm', 'hyrox_half_sim', 'gpp_circuit', 'hr_recovery_60s', 'opener_simulation']) expect(getTest(slug), slug).toBeTruthy()

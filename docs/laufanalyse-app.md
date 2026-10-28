@@ -116,8 +116,27 @@ wird, steht im künstlichen Modell so, wie es hineingeschrieben wurde.
   `4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad`), bezogen
   am 28.10.2026 von
   `storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/`.
-  MediaPipe Pose Landmarker, Apache 2.0 (Auftrag); wie beim Modell «lite» die
-  Bedingungen der Model Card vor dem Livegang am Original bestätigen.
+  MediaPipe Pose Landmarker, Apache 2.0.
+  **Model Card am Original gelesen (28.10.2026):** «Model Card BlazePose GHUM
+  3D», Google, Datum 16. April 2021, für «lite», «full» und «heavy»
+  (`https://storage.googleapis.com/mediapipe-assets/Model%20Card%20BlazePose%20GHUM%203D.pdf`,
+  verlinkt aus dem Pose-Landmarker-Leitfaden von Google AI Edge). Bestätigt:
+  **«Licensed under Apache License, Version 2.0»**. Einsatzgrenzen laut Karte
+  (gelten hier): nur eine Person; **nicht weiter als etwa 4 m (14 ft) von der
+  Kamera**; Kopf muss sichtbar sein; keine Anwendungen, die metrisch genaue
+  Tiefe brauchen (z ist «up to scale», aus synthetischen GHUM-Daten); «not
+  intended for human life-critical decisions»; Qualität sinkt bei wenig Licht,
+  Rauschen und Bewegung («jittering»). Bewertung: PDJ (= PCK@0,2 des
+  Rumpfdurchmessers, nur 2D) an 1400 Telefonfotos aus 14 Weltregionen, aus
+  derselben Quelle wie die Trainingsdaten: «lite» 87,0 %, «full» 91,8 %
+  (Spanne 89,2–94,0 %), «heavy» 94,2 %; nach Hauttyp «full» 85,9–92,9 %, nach
+  Geschlecht 91,2–93,4 %. Keine Bewertung an Läufern, Seitenansicht oder
+  Zeitlupe — die Messgenauigkeit unserer Kennzahlen folgt daraus nicht.
+  Auffällig: In der Karte widerspricht die Lite-Geschlechtsangabe im Text
+  (Mittel 83,7 %) ihrer eigenen Tabelle (87,6 %).
+  **Folge für die Laufanalyse:** Die Grenze «etwa 4 m» steht noch nicht im
+  Aufnahmehinweis (Seitenansicht über mehrere Schritte verleitet zu größerem
+  Abstand) — offen, weil der Hinweis in 8 Sprachen geändert werden muss.
 - Nicht im Startpaket, nicht im Vorab-Zwischenspeicher (`globIgnores:
   models/**`); geladen erst, wenn ein Video ausgewertet wird, danach offline
   (`runtimeCaching` «pose»). Der Bildschirm selbst ist ein eigener Chunk.
@@ -130,7 +149,8 @@ wird, steht im künstlichen Modell so, wie es hineingeschrieben wurde.
 
 - Abgleich an echten Videos (Seitenansicht, 120/240 Bilder/s), am besten gegen
   ein Referenzsystem; erst danach Messfehler für Vergleiche und ggf. Speichern.
-- Model Card von «full» (und «lite») am Original lesen; Eintrag in
-  `public/third-party-notices.txt` für MediaPipe (Bibliothek und Modelle) fehlt noch.
+- Model Card gelesen (28.10., siehe «Auslieferung, Lizenz, Datenschutz»),
+  Eintrag in `public/third-party-notices.txt` vorhanden. Offen: Abstand
+  «höchstens etwa 4 m» in den Aufnahmehinweis (8 Sprachen).
 - Rechenzeit des Fehlerbands auf älteren Telefonen messen (Node: 0,6 s bei
   30 Bildern/s, 3 s bei 240).

@@ -109,6 +109,13 @@ aufgenommen, durch den ganzen Bildschirm (Tipp, Auswertung, Ergebnis):
 Gegenlicht, mehrere nebeneinander), Kompression echter Telefonvideos,
 Perspektive außerhalb der Scheibenebene. Deshalb bleibt m/s ungeprüft.
 
+## Lizenz
+
+Der Hantelweg nutzt **kein** MediaPipe-Modell: Kreis-Hough, Ellipse und
+Kalman/RTS sind eigener Code ohne Modelldatei. Der Eintrag in
+`public/third-party-notices.txt` nannte den Hantelweg bei MediaPipe; am
+28.10.2026 berichtigt.
+
 ## Offen
 
 - Prüfung gegen ein Messgerät (Linearwegaufnehmer) an echten Sätzen; danach

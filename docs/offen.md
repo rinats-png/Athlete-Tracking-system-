@@ -79,3 +79,12 @@ Stand: 28. Oktober 2026
 | Fachliche Prüfung der 2-für-2-Regel und der 37 Methodenregeln | Fachexperte |
 | USDA-/BLS-Daten | Netzfreigabe für `fdc.nal.usda.gov` und Lizenzfrage BLS |
 | Offene Bereiche 1, 3, 5, 6, 15, 16 (Fachprüfung, Messfehler, Redaktion, Seed-Inhalt) | Fachexperte bzw. Autor des Seeds; Einordnung siehe Antwort vom 27.10. |
+
+## Agent C, 28.10.: Kerntests 800/1500 m und Quellenprüfung online
+
+- Erledigt: 800 m (`run_3min_all_out`, `flying_sprint_20m`) und 1500 m (`critical_speed_run`, `run_5min_mas`) mit den «Kern»-Nennungen der Mastertabelle v2 auf je 6 Kerntests ergänzt; einen eigenen 800-/1500-m-Zeitlauf nennt die Tabelle nicht, keiner angelegt. Damit ist die Zeile «Pflichttests, Rest» oben für 800/1500 m erledigt; «Zusatz»-Hochstufung bleibt offen (30 Profile unter 6).
+- Quellenprüfung (Befunde: `docs/quellenpruefung.md`, letzter Abschnitt); Prüfstatus überall unverändert «ungeprüft».
+- Wartet auf dich/Fachexperte: Riegel-Exponent — 1,06 (gebräuchlich) steht so nicht im Aufsatz von 1981 (Tabelle: Männer 1,077, Frauen 1,083, Männer > 40 1,054); behalten oder nach Gruppe wählen?
+- Wartet auf mich: Laufanalyse-Aufnahmehinweis um «höchstens etwa 4 m Abstand» ergänzen (Model Card, 8 Sprachen).
+- Netzfreigabe nötig für Volltexte: powerlifting.sport (IPF-PDF), link.springer.com (Deary-Liewald, Abstand 1–3 s), jstor.org (Riegel).
+

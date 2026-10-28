@@ -70,8 +70,10 @@ SOFTWARE.
 --------------------------------------------------------------------
 4. MediaPipe (Google) — https://github.com/google-ai-edge/mediapipe
    Genutzt: Bibliothek @mediapipe/tasks-vision und die Posenmodelle
-   «pose_landmarker_lite» und «pose_landmarker_full» für die Kamerazählung,
-   die Laufanalyse und den Hantelweg. Läuft nur auf dem Gerät.
+   «pose_landmarker_lite» und «pose_landmarker_full» für die Kamerazählung
+   und die Laufanalyse. Läuft nur auf dem Gerät. Die Modelle stehen laut
+   «Model Card BlazePose GHUM 3D» (Google, 16.04.2021) ebenfalls unter der
+   Apache License, Version 2.0.
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.

@@ -77,12 +77,14 @@ Grenze dafür gibt es nicht, weil keine Quelle sie nennt.
 ### Technikurteile nur mit Quelle (Regel 6 und 11)
 
 Einziges Urteil heute: **Wettkampftiefe der Kniebeuge** nach den IPF
-Technical Rules (Hüftfalte unter der Oberkante der Knie), angenähert als
+Technical Rules («top surface of the legs at the hip joint is lower than the
+top of the knees»; gleichlautend in den Fassungen 2021, 2024 und 2026 laut
+Online-Prüfung vom 28.10.2026, `docs/quellenpruefung.md`), angenähert als
 «Hüftpunkt tiefer als Kniepunkt» in der Seitenansicht. Quelle in
-`CAMERA_SOURCES`, Volltext **nicht** gegengelesen, Prüfstatus `unreviewed`
+`CAMERA_SOURCES`, PDF selbst **nicht** gelesen, Prüfstatus `unreviewed`
 → sichtbar nur im Vorschaubau (`criterionVisible`, gleiches Tor wie die
 Progressionsregeln), mit dem Zusatz «Regel ungeprüft · Vorschau».
-Grenzen stehen im Datensatz: Gelenkmitten statt Hüftfalte/Knieoberkante,
+Grenzen stehen im Datensatz: Gelenkmitten statt Oberseite der Beine am Hüftgelenk/Knieoberkante,
 Kamera muss aufrecht und seitlich stehen, Wettkampfregel und keine Aussage
 über Gesundheit oder Trainingswirkung. Für alle anderen Merkmale gilt: kein
 Urteil, nur der Messwert.
@@ -165,9 +167,12 @@ MIT/BSD-lizenzierten Kandidaten) wurde kein Code gelesen oder kopiert —
   am 28.10.2026 von storage.googleapis.com/mediapipe-models, MediaPipe,
   Apache 2.0. Geladen erst beim Auswerten eines Videos; gleicher Ort, gleicher
   Zwischenspeicher wie «lite».
-- **Offen vor dem Livegang:** die Lizenz der Modelldateien an der Model Card
-  bestätigen (die Bibliothek ist Apache-2.0; die Modellkarte nennt ihre
-  Bedingungen eigens).
+- Lizenz der Modelldateien an der Model Card bestätigt (28.10.2026): «Model
+  Card BlazePose GHUM 3D» (Google, 16.04.2021, gilt für «lite», «full»,
+  «heavy») nennt «Licensed under Apache License, Version 2.0». Einsatzgrenzen
+  und Bewertungsdaten der Karte stehen in `docs/laufanalyse-app.md`
+  («Auslieferung, Lizenz, Datenschutz»); für den Zähler wichtig: eine Person,
+  höchstens etwa 4 m Abstand, Kopf sichtbar.
 - Beides liegt nicht im Vorab-Zwischenspeicher; beim ersten Öffnen geladen,
   danach offline (`runtimeCaching` «pose»).
 

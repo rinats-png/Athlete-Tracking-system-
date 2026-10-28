@@ -43,6 +43,12 @@ Tastatur**. Daraus folgt für KYDON:
   gewertete Wahlreaktionen, zufälliger Abstand 1–3 s) folgen der Beschreibung
   der Aufgabe. **Vor einer fachlichen Freigabe im Volltext gegenlesen**
   (geprüft wurde nur das Abstract).
+- Online-Prüfung 28.10.2026 (`docs/quellenpruefung.md`): Angabe über PubMed
+  bestätigt (PMID 21287123, kein PMC-Volltext). Bestätigt aus Auszügen des
+  Aufsatzes: Einfachreaktion 8 Übungs- und 20 Testdurchgänge, Wahlreaktion 8
+  und 40. Der Abstand 1–3 s ist nur aus Sekundärquellen belegt (Handbuch der
+  Inquisit-Fassung: «target delays 1000–3000 ms»), nicht aus dem Aufsatz
+  selbst — bleibt zum Gegenlesen offen. Keine Abweichung im Code.
 - Abgrenzung: PVT und Stroop bleiben ausgeschlossen (`documentCoverage.ts`):
   dort würde eine Handy-Näherung Zahlen liefern, die wie Werte eines
   validierten Verfahrens aussehen. Dieser Test gibt sich nicht als DL-Aufgabe

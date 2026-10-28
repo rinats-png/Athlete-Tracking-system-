@@ -108,10 +108,14 @@ add('fv_profile_jump', [], ['football', 'basketball', 'sprint_athletics', 'karat
  *     entscheidet die Reihenfolge der Tabelle (Reihenfolge der `add`-Aufrufe).
  *     Die übrigen bleiben Zusatztests und stehen in
  *     `docs/trainingsbibliothek.md` («KYDON-Coach»).
- * Nicht hochgestuft, obwohl die Tabelle «Kern» nennt: 800 m und 1500 m. Deren
+ * 800 m und 1500 m (Auftrag «Kerntests 800 m und 1500 m», 28.10.2026): ihr
  * Kernsatz stammt aus dem Sportarten-Entscheid v4 (Gesamtmaster v3, Kap.
- * 8.1/8.2) und ist dort festgehalten (`tests/library.spec.ts`); eine zweite
- * Quelle in denselben Kernsatz zu mischen ist eine eigene Entscheidung.
+ * 8.1/8.2, vier Tests) und bleibt unverändert vorn; dahinter stehen nach
+ * derselben Regel die «Kern»-Nennungen der Tabelle — 800 m:
+ * `run_3min_all_out`, `flying_sprint_20m`; 1500 m: `critical_speed_run`,
+ * `run_5min_mas`. Damit sind beide bei sechs. Einen eigenen 800-m- oder
+ * 1500-m-Zeitlauf als Test nennt die Tabelle nicht (1500 m kommt nur als
+ * Teilstrecke von `critical_speed_run` vor); deshalb gibt es keinen.
  * `tests/sportProfilesCore.spec.ts` hält Regel und Liste fest.
  */
 export const PROMOTED_CORE: Record<string, string[]> = {
@@ -132,6 +136,8 @@ export const PROMOTED_CORE: Record<string, string[]> = {
   sprint_athletics: ['flying_sprint_20m', 'drop_jump_rsi'],
   rowing: ['row_500m', 'inverted_row_max_reps'],
   football: ['illinois_agility', 'run_5min_mas', 'ift_30_15', 'copenhagen_adductor_hold'],
+  run_800m: ['run_3min_all_out', 'flying_sprint_20m'],
+  run_1500m: ['critical_speed_run', 'run_5min_mas'],
 }
 
 /** Die Rolle, die die Mastertabelle v2 einem Test in einer Disziplin gibt (für die Prüfung). */

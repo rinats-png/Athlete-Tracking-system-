@@ -27,11 +27,26 @@ export interface PaceRule {
   review: ReviewState
 }
 
+/*
+ * QUELLENPRÜFUNG ONLINE (28.10.2026, docs/quellenpruefung.md):
+ * Angabe bestätigt über PubMed (PMID 7235349; Am Sci 69(3):285–290, ohne
+ * DOI) und JSTOR (stable/27850427). Der Volltext war aus dieser Umgebung
+ * nicht erreichbar.
+ * ABWEICHUNG, nicht im Code geändert: Riegels Tabelle 1 nennt je Gruppe eigene
+ * Exponenten — Lauf Männer 1,07732, Frauen 1,08283, Männer über 40 1,05352
+ * (wiedergegeben bei Drake 2022, bioRxiv 10.1101/2022.08.31.506028). 1,06 ist
+ * die gebräuchliche Näherung (u. a. Riegel in Runner's World 1977) und liegt
+ * im Bereich der Tabelle, steht aber so nicht im Aufsatz von 1981. Welcher
+ * Wert gelten soll, ist eine fachliche Entscheidung (docs/offen.md); der
+ * Prüfstatus bleibt «ungeprüft». Bestätigt (Sekundärquellen): Gültigkeit für
+ * etwa 3,5–230 min Belastungsdauer — 1500 m bis Marathon passt dazu, ein
+ * Marathon über knapp 4 h liegt am Rand.
+ */
 export const PACE_SOURCES: Record<string, TrainingSource> = {
   riegel_1981: {
     id: 'riegel_1981',
     citation: 'Riegel PS (1981). Athletic Records and Human Endurance. American Scientist 69(3): 285–290.',
-    url: null,
+    url: 'https://www.jstor.org/stable/27850427',
     fullTextChecked: false,
   },
 }
@@ -53,6 +68,7 @@ export const PACE_RULES: PaceRule[] = [
         'Aus Weltrekorden abgeleitet; für einzelne Menschen eine grobe Vorhersage, die mit der Streckenlänge ungenauer wird.',
         'Vorhersage des Wettkampftempos über die Zielstrecke, keine Trainingsvorgabe; kürzere Abschnitte als 1500 m bekommen keinen Wert.',
         'Gilt nur für Laufzeittests auf ebener, vermessener Strecke (Cooper, 1,5 Meilen, 5 km).',
+        'Riegels Tabelle (1981) nennt je Gruppe eigene Exponenten (Lauf Männer 1,077, Frauen 1,083); 1,06 ist die gebräuchliche Näherung. Gültig für etwa 3,5–230 min Belastungsdauer.',
       ],
     },
     review: { state: 'unreviewed' },
