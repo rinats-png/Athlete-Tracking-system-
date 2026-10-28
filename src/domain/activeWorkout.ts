@@ -34,12 +34,21 @@ export interface ActiveWorkout {
   restEnd: number | null
   /** Was der jeweilige Bildschirm zum Fortsetzen braucht; er prüft es selbst. */
   data: unknown
+  /**
+   * Letzte Aktivität (Eingabe, Satz, Pause, Weiter). Fehlt bei älteren
+   * Zwischenständen: dann gilt der Start. Grundlage der 3-h-Regel.
+   */
+  lastActiveAt?: number
 }
 
 export const WORKOUT_KINDS: readonly WorkoutKind[] = ['plan', 'free', 'run', 'clock', 'camera']
 
-/** Nach so vielen Stunden fragt die App, ob die Einheit verworfen werden soll. */
-export const STALE_HOURS = 12
+/**
+ * Vergessene Einheit (docs/training-starten.md, A8/F3): nach so vielen
+ * Stunden ohne Aktivität wird sie mit der bis zur letzten Aktivität
+ * erfassten Zeit gesichert und beendet.
+ */
+export const FORGOTTEN_HOURS = 3
 
 const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
 
@@ -61,11 +70,17 @@ export function parseActiveWorkout(raw: unknown): ActiveWorkout | null {
     pausedAt: (o.pausedAt as number | null) ?? null,
     restEnd: (o.restEnd as number | null) ?? null,
     data: o.data ?? null,
+    ...(num(o.lastActiveAt) ? { lastActiveAt: o.lastActiveAt } : {}),
   }
 }
 
 export function startWorkout(input: { kind: WorkoutKind; title: string; path: string; now: number; data?: unknown }): ActiveWorkout {
-  return { v: 1, kind: input.kind, title: input.title.slice(0, 80), path: input.path, startedAt: input.now, pausedMs: 0, pausedAt: null, restEnd: null, data: input.data ?? null }
+  return { v: 1, kind: input.kind, title: input.title.slice(0, 80), path: input.path, startedAt: input.now, pausedMs: 0, pausedAt: null, restEnd: null, data: input.data ?? null, lastActiveAt: input.now }
+}
+
+/** Aktivität vermerken (nie rückwärts). */
+export function touchWorkout(w: ActiveWorkout, now: number): ActiveWorkout {
+  return { ...w, lastActiveAt: Math.max(w.lastActiveAt ?? w.startedAt, now) }
 }
 
 /** Laufzeit in Sekunden ohne Pausen. */
@@ -81,8 +96,21 @@ export function resumeWorkout(w: ActiveWorkout, now: number): ActiveWorkout {
   return w.pausedAt == null ? w : { ...w, pausedMs: w.pausedMs + Math.max(0, now - w.pausedAt), pausedAt: null }
 }
 
-export function isStale(w: ActiveWorkout, now: number): boolean {
-  return now - w.startedAt > STALE_HOURS * 3_600_000
+/** Letzte Aktivität; ältere Zwischenstände ohne Feld: der Start. */
+export const lastActivity = (w: Pick<ActiveWorkout, 'startedAt' | 'lastActiveAt'>): number => w.lastActiveAt ?? w.startedAt
+
+/** Seit {@link FORGOTTEN_HOURS} Stunden keine Aktivität? */
+export function isForgotten(w: Pick<ActiveWorkout, 'startedAt' | 'lastActiveAt'>, now: number): boolean {
+  return now - lastActivity(w) >= FORGOTTEN_HOURS * 3_600_000
+}
+
+/**
+ * Erfasste Zeit einer vergessenen Einheit: Laufzeit bis zur letzten
+ * Aktivität (eine laufende Pause davor zählt nicht mit).
+ */
+export function forgottenElapsedS(w: Pick<ActiveWorkout, 'startedAt' | 'pausedMs' | 'pausedAt' | 'lastActiveAt'>): number {
+  const end = Math.min(lastActivity(w), w.pausedAt ?? Number.POSITIVE_INFINITY)
+  return Math.max(0, (end - w.startedAt - w.pausedMs) / 1000)
 }
 
 /** Gemessene Dauer in ganzen Minuten für das Tagebuch (1..600). */

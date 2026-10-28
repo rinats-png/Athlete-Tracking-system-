@@ -755,6 +755,11 @@
       "hint": "Valgfritt: hvor mange økter og hvor mye belastning du planlegger per uke. Du bestemmer, KYDON foreslår ingenting.",
       "sessions": "Mål økter",
       "load": "Mål belastning"
+    },
+    "training": {
+      "title": "Trening",
+      "startCard": "Start med kortet",
+      "startCardHint": "For trenere, nettbrett eller kiosk: styrke og klokker åpnes i kortet i stedet for fullskjerm."
     }
   },
   "assessments": {
@@ -3195,7 +3200,9 @@
     "startClock": "Rundeklokke",
     "fromWorkout": "Overført: {{min}} min og anstrengelsen din. Sjekk og registrer nedenfor.",
     "fromWorkoutDist": "Overført: {{min}} min, {{km}} km og anstrengelsen din. Sjekk og registrer nedenfor.",
-    "startNote": "Etterpå kommer du tilbake hit; økten registreres her, én gang."
+    "startNote": "Etterpå kommer du tilbake hit; økten registreres her, én gang.",
+    "goNext": "Videre: neste blokk",
+    "goOn": "Fortsett i fullskjerm"
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4324,7 +4331,8 @@
       "less": "Mindre {{field}}",
       "more": "Mer {{field}}",
       "done": "Sett ferdig",
-      "allDone": "Alle sett er registrert. Avslutt nedenfor."
+      "allDone": "Alle sett er registrert. Avslutt nedenfor.",
+      "adjust": "Endre {{field}} med − og +"
     },
     "rest": {
       "title": "Pause",
@@ -4447,7 +4455,18 @@
         "rest": "Joggepause",
         "last100": "Hundre meter igjen",
         "done": "Alle intervaller fullført"
-      }
+      },
+      "targetSeg": "Mål {{time}} per drag",
+      "targetPace": "Mål {{pace}} /km",
+      "toGoDist": "{{km}} km igjen",
+      "restKind": {
+        "jog": "Jogge",
+        "walk": "Gå",
+        "stand": "Stå"
+      },
+      "subSwitch": "Bytt mellom tempo og distanse",
+      "segDone": "Drag ferdig (uten posisjon)",
+      "segDoneShort": "Ferdig"
     },
     "summary": {
       "title": "Oppsummering",
@@ -4480,7 +4499,14 @@
       "view": "Vis",
       "done": "Ferdig"
     },
-    "fromPlan": "Fra planen din: {{text}}"
+    "fromPlan": "Fra planen din: {{text}}",
+    "forgotten": {
+      "title": "Glemt økt lagret: {{title}}",
+      "body": "Avsluttet etter 3 timer uten inndata og lagret i treningsloggen med {{min}} min (til siste inndata). Anstrengelsen mangler – legg den til der, så teller økten med i belastningen.",
+      "open": "Til treningsloggen",
+      "close": "Lukk meldingen",
+      "note": "Lagret automatisk: avsluttet etter 3 timer uten inndata, tid til siste inndata."
+    }
   },
   "search": {
     "eyebrow": "Søk",
@@ -4714,5 +4740,41 @@
     "tooFew": "For få gyldige forsøk ({{valid}} av {{of}}) – ikke noe resultat. Prøv igjen.",
     "discarded": "Forkastet: {{early}} tyvstarter, {{fast}} under 100 ms, {{slow}} hoppet over, {{wrong}} feil, {{out}} uteliggere.",
     "noNorms": "Millisekunder på en skjerm avhenger av enheten (oppdateringsfrekvens, touch). Derfor ingen vurdering mot normer og ingen sammenligning med andre enheter; raskere eller tregere bare utover din egen målefeil."
+  },
+  "startSheet": {
+    "eyebrow": "Før start",
+    "close": "Lukk uten å starte",
+    "onlyToday": "Gjelder bare denne økten; planen forblir som den er.",
+    "sets": "Sett",
+    "restS": "Pause (sek)",
+    "restKind": "Type pause",
+    "target": "Mål",
+    "mode": {
+      "pace": "Måltempo",
+      "seg": "Måltid per drag",
+      "dur": "Målvarighet",
+      "dist": "Måldistanse"
+    },
+    "field": {
+      "pace": "Måltempo (min:s per km)",
+      "seg": "Måltid per drag (min:s)",
+      "dur": "Målvarighet (minutter)",
+      "dist": "Måldistanse (km)"
+    },
+    "fromPlan": "Plan: {{pace}} /km",
+    "fromLast": "Forrige gang: {{pace}} /km",
+    "fromTest": "Fra test: {{pace}} /km",
+    "testWhy": "Konkurransetempo over denne distansen, forutsagt fra {{test}} den {{day}}.",
+    "unit": {
+      "watt": "Måleffekt (watt)",
+      "split_500": "Måltid per 500 m (min:s)",
+      "split_100": "Måltid per 100 m (min:s)"
+    },
+    "sub": {
+      "watt": "Mål {{value}} W",
+      "split_500": "Mål {{value}} /500 m",
+      "split_100": "Mål {{value}} /100 m"
+    },
+    "go": "Start"
   }
 }

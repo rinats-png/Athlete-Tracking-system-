@@ -755,6 +755,11 @@
       "hint": "Optional: how many sessions and how much load you plan per week. You set it, KYDON suggests none.",
       "sessions": "Target sessions",
       "load": "Target load"
+    },
+    "training": {
+      "title": "Training",
+      "startCard": "Start with the card",
+      "startCardHint": "For coaches, tablets or kiosks: strength and timers open in the card instead of full screen."
     }
   },
   "assessments": {
@@ -3195,7 +3200,9 @@
     "startClock": "Round timer",
     "fromWorkout": "Taken over: {{min}} min and your effort. Check and log below.",
     "fromWorkoutDist": "Taken over: {{min}} min, {{km}} km and your effort. Check and log below.",
-    "startNote": "You come back here afterwards; the session is logged here, once."
+    "startNote": "You come back here afterwards; the session is logged here, once.",
+    "goNext": "Next: following block",
+    "goOn": "Continue full screen"
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4324,7 +4331,8 @@
       "less": "Less {{field}}",
       "more": "More {{field}}",
       "done": "Set done",
-      "allDone": "All sets logged. Finish below."
+      "allDone": "All sets logged. Finish below.",
+      "adjust": "Change {{field}} with − and +"
     },
     "rest": {
       "title": "Rest",
@@ -4447,7 +4455,18 @@
         "rest": "Jog recovery",
         "last100": "One hundred metres to go",
         "done": "All intervals done"
-      }
+      },
+      "targetSeg": "Target {{time}} per segment",
+      "targetPace": "Target {{pace}} /km",
+      "toGoDist": "{{km}} km to go",
+      "restKind": {
+        "jog": "Jog",
+        "walk": "Walk",
+        "stand": "Stand"
+      },
+      "subSwitch": "Switch between pace and distance",
+      "segDone": "Segment done (no location)",
+      "segDoneShort": "Done"
     },
     "summary": {
       "title": "Summary",
@@ -4480,7 +4499,14 @@
       "view": "View",
       "done": "Done"
     },
-    "fromPlan": "From your plan: {{text}}"
+    "fromPlan": "From your plan: {{text}}",
+    "forgotten": {
+      "title": "Forgotten session saved: {{title}}",
+      "body": "Ended after 3 hours without input and saved to the training log with {{min}} min (up to the last input). Effort is missing – add it there and the session counts towards your load.",
+      "open": "Open training log",
+      "close": "Close notice",
+      "note": "Saved automatically: ended after 3 hours without input, time up to the last input."
+    }
   },
   "search": {
     "eyebrow": "Search",
@@ -4714,5 +4740,41 @@
     "tooFew": "Too few valid trials ({{valid}} of {{of}}) – no result. Please try again.",
     "discarded": "Discarded: {{early}} false starts, {{fast}} under 100 ms, {{slow}} skipped, {{wrong}} wrong, {{out}} outliers.",
     "noNorms": "Milliseconds on a screen depend on the device (refresh rate, touch). So there is no rating against norms and no comparison with other devices; faster or slower is only stated beyond your own measurement error."
+  },
+  "startSheet": {
+    "eyebrow": "Before you start",
+    "close": "Close without starting",
+    "onlyToday": "Applies to this session only; the plan stays as it is.",
+    "sets": "Sets",
+    "restS": "Rest (sec)",
+    "restKind": "Type of rest",
+    "target": "Target",
+    "mode": {
+      "pace": "Target pace",
+      "seg": "Target time per segment",
+      "dur": "Target duration",
+      "dist": "Target distance"
+    },
+    "field": {
+      "pace": "Target pace (min:s per km)",
+      "seg": "Target time per segment (min:s)",
+      "dur": "Target duration (minutes)",
+      "dist": "Target distance (km)"
+    },
+    "fromPlan": "Plan: {{pace}} /km",
+    "fromLast": "Last time: {{pace}} /km",
+    "fromTest": "From test: {{pace}} /km",
+    "testWhy": "Race pace over this distance, predicted from {{test}} on {{day}}.",
+    "unit": {
+      "watt": "Target power (watts)",
+      "split_500": "Target time per 500 m (min:s)",
+      "split_100": "Target time per 100 m (min:s)"
+    },
+    "sub": {
+      "watt": "Target {{value}} W",
+      "split_500": "Target {{value}} /500 m",
+      "split_100": "Target {{value}} /100 m"
+    },
+    "go": "Start"
   }
 }

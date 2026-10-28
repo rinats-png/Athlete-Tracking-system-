@@ -755,6 +755,11 @@
       "hint": "Valfritt: hur många pass och hur mycket belastning du planerar per vecka. Du bestämmer, KYDON föreslår inget.",
       "sessions": "Mål pass",
       "load": "Mål belastning"
+    },
+    "training": {
+      "title": "Träning",
+      "startCard": "Starta med kortet",
+      "startCardHint": "För tränare, surfplatta eller kiosk: styrka och klockor öppnas i kortet i stället för helskärm."
     }
   },
   "assessments": {
@@ -3195,7 +3200,9 @@
     "startClock": "Rondklocka",
     "fromWorkout": "Överfört: {{min}} min och din ansträngning. Kontrollera och registrera nedan.",
     "fromWorkoutDist": "Överfört: {{min}} min, {{km}} km och din ansträngning. Kontrollera och registrera nedan.",
-    "startNote": "Efteråt kommer du tillbaka hit; passet registreras här, en gång."
+    "startNote": "Efteråt kommer du tillbaka hit; passet registreras här, en gång.",
+    "goNext": "Vidare: nästa block",
+    "goOn": "Fortsätt i helskärm"
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4324,7 +4331,8 @@
       "less": "Mindre {{field}}",
       "more": "Mer {{field}}",
       "done": "Set klart",
-      "allDone": "Alla set loggade. Avsluta nedan."
+      "allDone": "Alla set loggade. Avsluta nedan.",
+      "adjust": "Ändra {{field}} med − och +"
     },
     "rest": {
       "title": "Vila",
@@ -4447,7 +4455,18 @@
         "rest": "Joggvila",
         "last100": "Hundra meter kvar",
         "done": "Alla intervaller klara"
-      }
+      },
+      "targetSeg": "Mål {{time}} per intervall",
+      "targetPace": "Mål {{pace}} /km",
+      "toGoDist": "{{km}} km kvar",
+      "restKind": {
+        "jog": "Jogga",
+        "walk": "Gå",
+        "stand": "Stå"
+      },
+      "subSwitch": "Växla mellan tempo och distans",
+      "segDone": "Intervall klart (utan position)",
+      "segDoneShort": "Klar"
     },
     "summary": {
       "title": "Sammanfattning",
@@ -4480,7 +4499,14 @@
       "view": "Visa",
       "done": "Klar"
     },
-    "fromPlan": "Från din plan: {{text}}"
+    "fromPlan": "Från din plan: {{text}}",
+    "forgotten": {
+      "title": "Glömt pass sparat: {{title}}",
+      "body": "Avslutat efter 3 timmar utan inmatning och sparat i träningsloggen med {{min}} min (fram till sista inmatningen). Ansträngningen saknas – lägg till den där, så räknas passet in i belastningen.",
+      "open": "Till träningsloggen",
+      "close": "Stäng meddelandet",
+      "note": "Sparat automatiskt: avslutat efter 3 timmar utan inmatning, tid fram till sista inmatningen."
+    }
   },
   "search": {
     "eyebrow": "Sök",
@@ -4714,5 +4740,41 @@
     "tooFew": "För få giltiga försök ({{valid}} av {{of}}) – inget resultat. Försök igen.",
     "discarded": "Bortsorterat: {{early}} tjuvstarter, {{fast}} under 100 ms, {{slow}} överhoppade, {{wrong}} fel, {{out}} avvikare.",
     "noNorms": "Millisekunder på en skärm beror på enheten (uppdateringsfrekvens, touch). Därför ingen bedömning mot normer och ingen jämförelse med andra enheter; snabbare eller långsammare bara utöver ditt eget mätfel."
+  },
+  "startSheet": {
+    "eyebrow": "Före start",
+    "close": "Stäng utan att starta",
+    "onlyToday": "Gäller bara det här passet; planen förblir som den är.",
+    "sets": "Set",
+    "restS": "Vila (sek)",
+    "restKind": "Typ av vila",
+    "target": "Mål",
+    "mode": {
+      "pace": "Måltempo",
+      "seg": "Måltid per intervall",
+      "dur": "Mållängd",
+      "dist": "Måldistans"
+    },
+    "field": {
+      "pace": "Måltempo (min:s per km)",
+      "seg": "Måltid per intervall (min:s)",
+      "dur": "Mållängd (minuter)",
+      "dist": "Måldistans (km)"
+    },
+    "fromPlan": "Plan: {{pace}} /km",
+    "fromLast": "Förra gången: {{pace}} /km",
+    "fromTest": "Från test: {{pace}} /km",
+    "testWhy": "Tävlingstempo över den här distansen, förutsagt från {{test}} den {{day}}.",
+    "unit": {
+      "watt": "Måleffekt (watt)",
+      "split_500": "Måltid per 500 m (min:s)",
+      "split_100": "Måltid per 100 m (min:s)"
+    },
+    "sub": {
+      "watt": "Mål {{value}} W",
+      "split_500": "Mål {{value}} /500 m",
+      "split_100": "Mål {{value}} /100 m"
+    },
+    "go": "Starta"
   }
 }

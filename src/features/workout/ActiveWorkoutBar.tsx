@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import type { ActiveWorkout } from '@/domain/activeWorkout'
-import { workoutElapsedS } from '@/domain/activeWorkout'
+import { forgottenElapsedS, isForgotten, workoutElapsedS } from '@/domain/activeWorkout'
 import { formatClock } from '@/domain/workoutClock'
 import { useTicker } from './useTicker'
 
@@ -14,7 +14,8 @@ import { useTicker } from './useTicker'
 export default function ActiveWorkoutBar({ workout }: { workout: ActiveWorkout }) {
   const { t } = useTranslation()
   const now = useTicker(true, 1000)
-  const elapsed = workoutElapsedS(workout, now)
+  // Vergessen (3 h ohne Aktivität): keine Stundenzahlen weiter, nur die erfasste Zeit — gesichert wird gleich (`useForgottenWorkout`).
+  const elapsed = isForgotten(workout, now) ? forgottenElapsedS(workout) : workoutElapsedS(workout, now)
   const rest = workout.restEnd != null && workout.restEnd > now ? Math.ceil((workout.restEnd - now) / 1000) : null
   const restFromLogger = (() => {
     const d = workout.data as { logger?: { restEnd?: number | null } } | null

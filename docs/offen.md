@@ -25,6 +25,7 @@ Stand: 28. Oktober 2026
 - Höchstalter je Test (Auftraggeber, 28.10.; erledigt): unter der Coach-Empfehlung einstellbar (Standard und je Test, zurücksetzbar, 14–730 Tage), auf dem Gerät (`kydon.coachMaxAge.v1`), ohne Schemaänderung.
 - Kalenderdatei: TZID statt UTC (Auftraggeber, 28.10.; erledigt): Termine mit Uhrzeit als Wanduhrzeit mit `TZID` der Gerätezeitzone und `VTIMEZONE` (RFC 5545), ganztägig bleibt `DATE`.
 - Hantelweg über Detektor statt Marker; ohne frei lizenziertes Modell klassisch (Kreis/Ellipse + Kalman) plus Rezept zum Feinjustieren (Auftraggeber, 27.10.; gebaut, `bewegungsanalyse/README.md`).
+- «Training starten» F1–F7 (Auftraggeber, 28.10.; gebaut ohne Schemaänderung, `docs/training-starten.md` → «Umsetzung»): ein Hauptknopf, Blatt je Art, Vollbild für alle Arten, Gesamtzeit oben mittig, Fehler Thruster-Bild/0 kg behoben, vergessene Sitzung nach 3 h ins Trainingslog gesichert (ohne RPE), «mit Karte starten» unter Profil → Training; Zielpace aus Test nur nach Riegel und nur in der Vorschau.
 
 ## Wartet auf dich
 
@@ -35,6 +36,9 @@ Stand: 28. Oktober 2026
 | Roboflow-Datensätze (CC BY 4.0 laut Suchergebnis) freigeben/prüfen | aus dieser Umgebung nicht erreichbar, Lizenz nicht am Original gelesen |
 | Pflichttests, Rest: 800 m/1500 m mit den «Kern»-Tests der Mastertabelle v2 ergänzen (Kernsatz heute aus Gesamtmaster v3)? «Zusatz»-Nennungen je Profil hochstufen? | 32 Profile bleiben belegt unter 6 (Liste in `docs/trainingsbibliothek.md`); ohne Entscheidung bleibt es dabei |
 | Pages/Actions bei privatem Repo prüfen | GitHub Pages braucht dafür einen bezahlten Plan; Actions-Minuten zählen |
+| Vergessene Sitzung ohne RPE auch ins Tagebuch (Last)? | heute nur Trainingslog mit Dauer und Sätzen; Tagebuch verlangt RPE — «nicht erfasst» bräuchte Migration 48 |
+| Zeit-Vollbild über 3 h ohne Tipp (langes Indoor-Rad) | wird nach der 3-h-Regel beendet; Ausnahme bis zur geplanten Dauer? |
+| Zielpace aus Test fachlich prüfen (Riegel, `data/paceRules.ts`) und ggf. eine belegte Trainingstempo-Regel (Schwelle, CS-Anteil) liefern | bis dahin nur Vorschau, nur 1,5–42,2 km |
 | Migrationen `20261027100000_plan_assignment_details.sql` und `20261027110000_push_training.sql` einspielen, Funktion `push` ausliefern; Datenschutztext (Zeitpunkte der Trainingserinnerung, Verschiebungen und Sätze an den Trainer) | Bereiche 17 und 19; App-Teil liegt mit Schema 47 bereit |
 
 ## Wartet auf mich

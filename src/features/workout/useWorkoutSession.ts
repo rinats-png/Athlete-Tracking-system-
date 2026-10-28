@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react'
-import { pauseWorkout, resumeWorkout, startWorkout, workoutElapsedS, type ActiveWorkout, type WorkoutKind } from '@/domain/activeWorkout'
+import { pauseWorkout, resumeWorkout, startWorkout, touchWorkout, workoutElapsedS, type ActiveWorkout, type WorkoutKind } from '@/domain/activeWorkout'
 import { readActiveWorkout, useActiveWorkout, writeActiveWorkout } from '@/lib/activeWorkout'
 import { useWakeLock } from '@/lib/useWakeLock'
 import { useTicker } from './useTicker'
@@ -14,6 +14,10 @@ import { useTicker } from './useTicker'
  * der Bildschirm fragt, ob weitermachen oder verwerfen.
  *
  * Solange die Einheit läuft und nicht pausiert ist, bleibt der Bildschirm wach.
+ *
+ * AKTIVITÄT (3-h-Regel, `domain/activeWorkout.ts`): jede Änderung über diesen
+ * Hook und jeder Tipp auf den Bildschirm der Einheit (höchstens alle 30 s
+ * vermerkt) zählt als letzte Aktivität.
  */
 export function useWorkoutSession(input: { kind: WorkoutKind; title: string; path: string | null; data?: unknown; autoStart?: boolean }) {
   const active = useActiveWorkout()
@@ -35,10 +39,30 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
   useWakeLock(running)
   const now = useTicker(mine != null, 500)
 
-  const patch = useCallback((fn: (w: ActiveWorkout) => ActiveWorkout) => {
+  const patch = useCallback((fn: (w: ActiveWorkout) => ActiveWorkout, activity = true) => {
     const cur = readActiveWorkout()
-    if (cur && input.path != null && cur.path === input.path) writeActiveWorkout(fn(cur))
+    if (cur && input.path != null && cur.path === input.path) writeActiveWorkout(activity ? touchWorkout(fn(cur), Date.now()) : fn(cur))
   }, [input.path])
+
+  // Tippen oder Tasten auf dem Bildschirm der Einheit zählt als Aktivität.
+  const mineNow = mine != null
+  useEffect(() => {
+    if (!mineNow) return
+    let last = 0
+    const touch = () => {
+      const n = Date.now()
+      if (n - last < 30_000) return
+      last = n
+      const cur = readActiveWorkout()
+      if (cur && input.path != null && cur.path === input.path) writeActiveWorkout(touchWorkout(cur, n))
+    }
+    window.addEventListener('pointerdown', touch, true)
+    window.addEventListener('keydown', touch, true)
+    return () => {
+      window.removeEventListener('pointerdown', touch, true)
+      window.removeEventListener('keydown', touch, true)
+    }
+  }, [mineNow, input.path])
 
   return {
     workout: mine,
@@ -49,7 +73,8 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
       if (input.path == null) return
       writeActiveWorkout(startWorkout({ kind: input.kind, title: input.title, path: input.path, now: Date.now(), data }))
     },
-    setData: (data: unknown) => patch((w) => ({ ...w, data })),
+    /** Zwischenstand ersetzen; `activity: false` für Automatik (Standortpunkt ohne Strecke, Phasenwechsel nach Zeit). */
+    setData: (data: unknown, opts?: { activity?: boolean }) => patch((w) => ({ ...w, data }), opts?.activity ?? true),
     /** Den Start vorziehen (Phase überspringen): die Uhr rechnet nur aus Start und Pausen. */
     shiftStart: (ms: number) => patch((w) => ({ ...w, startedAt: w.startedAt - Math.max(0, ms) })),
     /** Uhr zurückdrehen (Rundenuhr «+10 s»): nie vor den Start der Einheit. */

@@ -131,6 +131,22 @@ export function lapRun(state: RunState, t: number): RunState {
   return { ...state, t: Math.max(state.t, t), splits: [...state.splits, { kind: 'lap', index, distanceM: state.distanceM - state.segStartM, seconds: Math.max(0, t - state.segStartT) }], segStartM: state.distanceM, segStartT: t }
 }
 
+/**
+ * Abschnitt von Hand beenden (ohne Standort, docs/training-starten.md F4):
+ * die Strecke des Abschnitts ist aus dem Plan bekannt, die Zeit gestoppt —
+ * daraus ergibt sich die Pace des Abschnitts. Die Strecke zählt nur, soweit
+ * der Standort sie nicht schon gemessen hat.
+ */
+export function finishSegmentByHand(state: RunState, t: number, intervals: RunIntervalSpec): RunState {
+  if (state.phase !== 'work') return state
+  const spec = normalizeIntervals(intervals)
+  const seconds = Math.max(0, t - state.segStartT)
+  const distanceM = Math.max(state.distanceM, state.segStartM + spec.workM)
+  const last = state.rep >= spec.reps
+  const split: Split = { kind: 'work', index: state.rep, distanceM: spec.workM, seconds }
+  return { ...state, t: Math.max(state.t, t), distanceM, splits: [...state.splits, split], phase: last ? 'done' : spec.restS > 0 ? 'rest' : 'work', rep: last || spec.restS > 0 ? state.rep : state.rep + 1, segStartM: distanceM, segStartT: t }
+}
+
 /** Tempo in Sekunden je Kilometer; null unter 50 m oder 10 s (zu wenig für eine Aussage). */
 export function paceSPerKm(distanceM: number, seconds: number): number | null {
   if (distanceM < 50 || seconds < 10) return null

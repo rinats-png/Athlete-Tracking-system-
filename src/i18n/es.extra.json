@@ -755,6 +755,11 @@
       "hint": "Opcional: cuántas sesiones y cuánta carga te propones por semana. Lo fijas tú, KYDON no propone ninguno.",
       "sessions": "Objetivo sesiones",
       "load": "Objetivo carga"
+    },
+    "training": {
+      "title": "Entrenamiento",
+      "startCard": "Empezar con la tarjeta",
+      "startCardHint": "Para entrenadores, tabletas o quioscos: fuerza y cronómetros se abren en la tarjeta en lugar de pantalla completa."
     }
   },
   "assessments": {
@@ -3195,7 +3200,9 @@
     "startClock": "Temporizador de rondas",
     "fromWorkout": "Recogido: {{min}} min y tu esfuerzo. Revisa y registra abajo.",
     "fromWorkoutDist": "Recogido: {{min}} min, {{km}} km y tu esfuerzo. Revisa y registra abajo.",
-    "startNote": "Después vuelves aquí; la sesión se registra aquí, una sola vez."
+    "startNote": "Después vuelves aquí; la sesión se registra aquí, una sola vez.",
+    "goNext": "Sigue: siguiente bloque",
+    "goOn": "Seguir en pantalla completa"
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4324,7 +4331,8 @@
       "less": "Menos {{field}}",
       "more": "Más {{field}}",
       "done": "Serie hecha",
-      "allDone": "Todas las series registradas. Termina abajo."
+      "allDone": "Todas las series registradas. Termina abajo.",
+      "adjust": "Cambiar {{field}} con − y +"
     },
     "rest": {
       "title": "Descanso",
@@ -4447,7 +4455,18 @@
         "rest": "Pausa trotando",
         "last100": "Quedan cien metros",
         "done": "Todos los intervalos hechos"
-      }
+      },
+      "targetSeg": "Objetivo {{time}} por tramo",
+      "targetPace": "Objetivo {{pace}} /km",
+      "toGoDist": "faltan {{km}} km",
+      "restKind": {
+        "jog": "Trotar",
+        "walk": "Caminar",
+        "stand": "De pie"
+      },
+      "subSwitch": "Cambiar entre ritmo y distancia",
+      "segDone": "Tramo terminado (sin ubicación)",
+      "segDoneShort": "Listo"
     },
     "summary": {
       "title": "Resumen",
@@ -4480,7 +4499,14 @@
       "view": "Ver",
       "done": "Listo"
     },
-    "fromPlan": "De tu plan: {{text}}"
+    "fromPlan": "De tu plan: {{text}}",
+    "forgotten": {
+      "title": "Sesión olvidada guardada: {{title}}",
+      "body": "Terminada tras 3 horas sin entradas y guardada en el registro de entrenamiento con {{min}} min (hasta la última entrada). Falta el esfuerzo: añádelo allí y la sesión contará en la carga.",
+      "open": "Abrir el registro",
+      "close": "Cerrar aviso",
+      "note": "Guardada automáticamente: terminada tras 3 horas sin entradas, tiempo hasta la última entrada."
+    }
   },
   "search": {
     "eyebrow": "Búsqueda",
@@ -4714,5 +4740,41 @@
     "tooFew": "Muy pocos intentos válidos ({{valid}} de {{of}}) – sin resultado. Inténtalo de nuevo.",
     "discarded": "Descartados: {{early}} salidas en falso, {{fast}} por debajo de 100 ms, {{slow}} omitidos, {{wrong}} erróneos, {{out}} valores atípicos.",
     "noNorms": "Los milisegundos en pantalla dependen del dispositivo (frecuencia de refresco, táctil). Por eso no hay valoración frente a normas ni comparación con otros dispositivos; más rápido o más lento solo por encima de tu propio error de medición."
+  },
+  "startSheet": {
+    "eyebrow": "Antes de empezar",
+    "close": "Cerrar sin empezar",
+    "onlyToday": "Solo vale para esta sesión; el plan no cambia.",
+    "sets": "Series",
+    "restS": "Descanso (s)",
+    "restKind": "Tipo de descanso",
+    "target": "Objetivo",
+    "mode": {
+      "pace": "Ritmo objetivo",
+      "seg": "Tiempo objetivo por tramo",
+      "dur": "Duración objetivo",
+      "dist": "Distancia objetivo"
+    },
+    "field": {
+      "pace": "Ritmo objetivo (min:s por km)",
+      "seg": "Tiempo objetivo por tramo (min:s)",
+      "dur": "Duración objetivo (minutos)",
+      "dist": "Distancia objetivo (km)"
+    },
+    "fromPlan": "Plan: {{pace}} /km",
+    "fromLast": "Última vez: {{pace}} /km",
+    "fromTest": "Según test: {{pace}} /km",
+    "testWhy": "Ritmo de competición en esta distancia, previsto a partir de {{test}} del {{day}}.",
+    "unit": {
+      "watt": "Potencia objetivo (vatios)",
+      "split_500": "Tiempo objetivo por 500 m (min:s)",
+      "split_100": "Tiempo objetivo por 100 m (min:s)"
+    },
+    "sub": {
+      "watt": "Objetivo {{value}} W",
+      "split_500": "Objetivo {{value}} /500 m",
+      "split_100": "Objetivo {{value}} /100 m"
+    },
+    "go": "Empezar"
   }
 }

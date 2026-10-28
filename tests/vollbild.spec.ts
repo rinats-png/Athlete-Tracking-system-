@@ -74,13 +74,13 @@ test.describe('Vollbild-Workout', () => {
     if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/vollbild-quer.png` })
   })
 
-  test('Kraft: Karte → Vollbild, Satz fertig → Pause mit Laufzeit → nächster Satz im Vollbild, übersteht Neuladen, ✕ zurück zur Karte', async ({ page }) => {
+  test('Kraft: Start → Vollbild, Satz fertig → Pause mit Laufzeit → nächster Satz im Vollbild, übersteht Neuladen, ✕ zurück zur Karte', async ({ page }) => {
     await openDemo(page)
     await page.goto('/plan/frei/neu', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('free-search').fill('Goblet')
     await page.getByTestId('free-add-EX_KB_082_GOBLET_SQUAT').click()
     await page.getByTestId('free-build-start').click()
-    await page.getByTestId('setlog-stage-open').click()
+    // Kraft startet im Vollbild (docs/training-starten.md, A4); die Karte ist der Weg zum Bearbeiten.
     await expect(page.getByTestId('setlog-stage')).toBeVisible()
     await expect(page.getByTestId('setlog-stage-set')).toContainText('1')
     await page.getByTestId('setlog-stage-plus-reps').click()

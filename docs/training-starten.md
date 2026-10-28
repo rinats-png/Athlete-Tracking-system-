@@ -80,3 +80,106 @@ reduzieren».
   (weiblich und männlich, 8 Sprachen), siehe `docs/stimmen.md`.
 - **F6** Einstellung «mit Karte starten» (für Trainer/Tablet/Kiosk).
 - **F7** Freier Timer bleibt eigener Eintrag unter «Training».
+
+## Umsetzung (Stand 28.10.2026)
+
+| Teil | Wo |
+|---|---|
+| Art, Blatt, Ziel je Einheit (Tabelle oben); Vorbelegung Kraftblatt | `src/domain/trainingStart.ts` (`startPlanOf`, `strengthSheet`) |
+| Zielwerte: Eingabe, Plan, Abschnittszeit, Pace aus bekannter Strecke, Pausenart, Zielpace aus Test | `src/domain/targetPace.ts` |
+| Ableitung Zielpace aus Test: Quelle, Evidenz, Prüfstatus | `src/data/paceRules.ts` |
+| 3-h-Regel: letzte Aktivität, vergessen, erfasste Zeit | `src/domain/activeWorkout.ts`; Eintrag `src/domain/forgottenWorkout.ts` |
+| «Letztes Mal» aus Plan und Trainingslog; Folgesätze vom letzten Satz | `src/domain/setLog.ts` (`lastSetsAnywhere`, `carryForward`) |
+| Abschnitt von Hand beenden ohne Standort (F4) | `src/domain/runTrack.ts` (`finishSegmentByHand`) |
+| Einstellungsblatt (ein Blatt, «Start» unten, nur diese Einheit) | `src/features/workout/StartSheet.tsx`; Quellen sammeln `src/features/plan/startFlow.ts` |
+| Ein Hauptknopf, Startweg je Art, Zeit-Vollbild | `src/features/plan/SessionPlayerScreen.tsx`, `src/features/workout/TimeStage.tsx` |
+| Gesamtzeit oben mittig (Kopf ✕ · Zeit · Sperre) | `StageTotal`, `StageHeader` in `src/features/workout/Stage.tsx` |
+| Satz-Vollbild reduziert, Bild nur der aktuellen Übung | `src/features/workout/SetStage.tsx`, `exerciseStageImage` in `src/data/visuals.ts` |
+| Vergessene Einheit sichern, Hinweis | `src/features/workout/useForgottenWorkout.ts`, `saveForgotten.ts`, `ForgottenNotice.tsx` |
+| «mit Karte starten», Ansagen | `src/features/profile/TrainingSettings.tsx`, `src/lib/workoutPrefs.ts` |
+| Prüffälle | `tests/trainingStartFlow.spec.ts` (neu); angepasst `trainingStart`, `sessionStart`, `vollbild`, `workout` |
+
+**Startweg.** «Training starten» (Heute, Training: `/plan/heute?auto=1`;
+im Player der Knopf `player-go`) → Blatt, wo die Tabelle eines vorsieht →
+«Start» → Vollbild. Das sind zwei Tipps mit Blatt, einer ohne. Kraft und
+gemischt: Satz-Vollbild; nach dem letzten Satz führt derselbe Knopf zum
+nächsten Block («Weiter: nächster Block», Lauf oder Uhr mit den Zahlen des
+Plans). Laufintervalle und Dauerlauf: Lauf-Vollbild mit Zielwerten.
+Rundenuhr: ohne Blatt direkt. Intervallblöcke der Regel: Schrittuhr im
+Player-Vollbild. Mobilität, Technik, Erholung: Zeit-Vollbild ohne Blatt.
+Rad, Rudern, Schwimmen: Blatt mit einem Zielwert, dann Zeit-Vollbild mit
+dem Ziel als Nebenzahl. Freies Kraft-Training aus Katalog oder «Kraft frei»
+startet ebenfalls im Vollbild (ohne Blatt: es gibt keinen Plan, Werte vom
+letzten Mal). Wer den Player ohne `auto=1` öffnet (Kalender, Link), sieht
+die Karte; die übrigen Startwege stehen dort klein unter dem Hauptknopf.
+
+**Blatt.** Vorbelegung Plan → letztes Mal → leer. Kraft: Gewicht vom
+letzten Arbeitssatz dieser Übung (Plan nennt keine kg), Wdh. und Sätze aus
+dem Plan; Progressionshinweis (2-für-2) nur, wo die Regel in diesem Bau
+gilt. Werte gehen als `overrides` in das Satz-Log dieser Einheit, der Plan
+bleibt. Lauf: Anzahl, Strecke, Pause, Pausenart (aus «Trab» vorbelegt),
+Zielpace oder Zielzeit je Abschnitt; Dauerlauf Zielpace, Zieldauer oder
+Zielstrecke. Die zuletzt gewählten Zielwerte merkt sich das Gerät je
+Beschreibung (`kydon.workout.targets.v1`).
+
+**Zielpace aus Test (F1).** Belegt ist nur Riegels Zeitvorhersage (Formel-
+register `run_race_riegel`): aus dem jüngsten Laufzeittest (Cooper, 1,5
+Meilen, 5 km; höchstens 365 Tage alt) das Wettkampftempo über die
+Zielstrecke, nur für 1,5–42,2 km (Bereich der Quelldaten). Quelle Riegel
+(1981), Evidenz niedrig, **fachlich ungeprüft** — darum nur im
+Vorschaubau, mit Quelle, Evidenz und Prüfstatus im Blatt. Kürzere
+Abschnitte (z. B. 800 m) bekommen keinen Wert; eine Regel «Intervalle bei
+x % der kritischen Geschwindigkeit» ist nicht belegt hinterlegt und wurde
+nicht erfunden. Ohne Test: Plan oder freie Eingabe.
+
+**Vollbild (A4–A6).** Kopf überall gleich: ✕, Gesamtzeit mittig, Sperre;
+im Zeit-Vollbild ist die Gesamtzeit selbst die Hauptzahl. Höchstens sechs
+Bedienelemente: Satz-Vollbild ✕, Sperre, −, +, Nebenzahl (Tipp lässt −/+
+das Gewicht verstellen), «Satz fertig»; Kamera, Scheibenrechner und
+Verlauf nur in der Karte. Rundenuhr ✕, Sperre, +10 s, Pause, Weiter
+(AMRAP: Runde zählen), Beenden; der Ton-Schalter liegt vor dem Start und
+unter Profil → Training. Lauf ✕, Sperre, Runde bzw. «Abschnitt fertig»,
+Pause, Nebenzahl (Tipp: Pace ↔ Strecke), Beenden; Puls unter dem Falz.
+Name höchstens zwei Zeilen, im Supersatz nur die aktuelle Übung.
+
+**A7 (Fehler Front Squat → Thruster).** Ursache Bild: die Bühne fiel bei
+einer Übung ohne Foto auf `sessionImage` zurück, und das ist die ERSTE
+bebilderte Übung der Einheit — in «Hybrid-Kraft» Kurzhantel-Bankdrücken.
+Jetzt: Foto der aktuellen Übung oder das neutrale Sportbild
+(`NEUTRAL_SPORT_IMAGE`). Ursache Gewicht: «letztes Mal» las nur erledigte
+Planeinheiten; Sätze aus freiem Training (Trainingslog) fehlten, das Feld
+blieb leer und −/+ begann bei 0. Jetzt Plan und Trainingslog (0 kg im Log
+heißt dort «nicht erfasst» und wird nicht übernommen), und nach jedem
+erledigten Satz übernehmen die offenen Folgesätze Gewicht und Wdh., solange
+sie nicht von Hand geändert wurden.
+
+**A8/F3 (vergessene Sitzung).** Jede Eingabe, jeder Satz, Pause/Weiter und
+jeder Tipp auf den Bildschirm der Einheit (höchstens alle 30 s) vermerkt
+die letzte Aktivität; beim Lauf zählt zurückgelegte Strecke, nicht ein
+liegendes Telefon. Nach 3 h ohne Aktivität (geprüft beim Öffnen, bei
+Rückkehr in den Vordergrund und jede Minute) wird die Einheit beendet und
+mit der Zeit bis zur letzten Aktivität und den erfassten Sätzen ins
+**Trainingslog** gesichert. Eine Anstrengung (RPE) wird nicht erfunden;
+Tagebuch und Last verlangen sie (Schema), darum entsteht dort erst etwas,
+wenn sie im Trainingslog nachgetragen wird. Eine geplante Einheit bleibt
+offen. Ohne Satz und unter einer Minute wird nur beendet. Die Leiste zeigt
+nie mehr als die erfasste Zeit; ein Hinweis nennt, was gesichert wurde.
+Keine Schemaänderung (Version bleibt 47).
+
+**F7.** Der freie Timer bleibt eigener Eintrag unter «Training»
+(`quick-timer` in den Schnellstarts) und steht nicht im Startweg.
+
+**Ansagen.** Keine neuen Sprachansagen; `src/lib/workoutCues.ts` ist
+unverändert (fest eingebaute Stimmen, F5, laufen getrennt).
+
+### Offen
+
+- Vergessene Sitzung ohne RPE ins Tagebuch (Last) bräuchte eine RPE «nicht
+  erfasst» im Schema (Migration 48) — zur Entscheidung.
+- Ein Zeit-Vollbild, das über drei Stunden ohne einen Tipp läuft (langes
+  Radtraining drinnen), wird nach der Regel beendet; ggf. Ausnahme bis zur
+  geplanten Dauer.
+- Zielpace aus Test für Abschnitte unter 1,5 km und als Trainingstempo
+  (Schwelle, CS-Anteile) erst mit belegter, geprüfter Regel.
+- Ansage des Zielwerts bzw. der Abschnittszeit — mit den fest eingebauten
+  Stimmen (F5).

@@ -148,6 +148,8 @@ test.describe('Bildschirme', () => {
     await page.getByTestId('free-build-start').click()
     await expect(page.getByTestId('free-player')).toBeVisible()
     await expect(page.getByTestId('free-player')).toContainText('Beine frei')
+    // Start öffnet das Satz-Vollbild (docs/training-starten.md, A4); nachgetragen wird in der Karte (✕).
+    await page.getByTestId('setlog-stage-close').click()
     await page.getByTestId('setlog-0-0-reps').fill('10')
     await page.getByTestId('setlog-tick-0-0').click()
     await page.getByTestId('free-minutes').fill('40')

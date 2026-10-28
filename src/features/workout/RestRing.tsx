@@ -1,8 +1,7 @@
 import { useTranslation } from 'react-i18next'
-import { Timer } from 'lucide-react'
 import { formatClock } from '@/domain/workoutClock'
 import { cn } from '@/lib/utils'
-import { LAND_BIG, LAND_HIDE } from './Stage'
+import { LAND_BIG, LAND_HIDE, StageTotal } from './Stage'
 
 /**
  * Satzpause als Ring (Mockup «Pause als Ring», Vollbild-Ansatz A): aus dem
@@ -28,13 +27,11 @@ export function RestRing({ leftS, totalS, next, nextImage = null, elapsedS = nul
   const frac = totalS > 0 ? Math.min(1, Math.max(0, leftS / totalS)) : 0
   return (
     <div role="dialog" aria-modal="false" aria-label={t('workout.rest.title')} data-testid="setlog-rest" className="fixed inset-0 z-[70] flex flex-col items-center bg-[#0B100E] px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-[#E9EFEB]">
-      <div className={cn('flex w-full max-w-md items-center justify-between', LAND_HIDE)}>
-        <span className="size-11" />
-        <p className="label-tag !text-[#7FE5B5]">{t('workout.rest.title')}</p>
-        {elapsedS != null ? (
-          <span className="readout inline-flex min-h-9 items-center gap-1 rounded-xl bg-white/10 px-3 font-display text-[18px] font-bold" data-testid="rest-elapsed"><Timer size={15} aria-hidden />{formatClock(elapsedS)}</span>
-        ) : <span className="size-11" />}
+      {/* Gesamtzeit oben mittig (A5), an derselben Stelle wie im Satz-Vollbild. */}
+      <div className="flex h-11 w-full max-w-md items-center justify-center">
+        {elapsedS != null && <StageTotal seconds={elapsedS} testId="rest-elapsed" />}
       </div>
+      <p className={cn('mt-2 label-tag !text-[#7FE5B5]', LAND_HIDE)}>{t('workout.rest.title')}</p>
       <div className="relative my-auto grid size-[min(330px,82vw,62vh)] place-items-center">
         <svg viewBox="0 0 100 100" className="absolute inset-0 size-full -rotate-90" aria-hidden>
           <circle cx="50" cy="50" r={r} fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="4.5" />
