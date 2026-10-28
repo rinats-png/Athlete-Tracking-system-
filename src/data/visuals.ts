@@ -71,6 +71,22 @@ export function libraryExerciseImage(exerciseId: string): string | null {
   return legacy ? exerciseImageUrl(legacy) : exerciseImageUrl(exerciseId)
 }
 
+/**
+ * Neutrales Sportbild (Athlet auf der Bank, keine Übung): Ersatz im Vollbild,
+ * wo die aktuelle Übung kein Foto hat (docs/training-starten.md, A7).
+ */
+export const NEUTRAL_SPORT_IMAGE = img('S_srpe_load_au.webp')
+
+/**
+ * Bild für die Bühne einer Übung: ihr eigenes Foto oder das neutrale
+ * Sportbild — nie das Foto einer anderen Übung der Einheit. (Früher fiel die
+ * Bühne auf `sessionImage` zurück, also auf die ERSTE bebilderte Übung: bei
+ * «Front Squat → Thruster» ohne Foto erschien so Kurzhantel-Bankdrücken.)
+ */
+export function exerciseStageImage(exerciseId: string | null): string {
+  return (exerciseId ? libraryExerciseImage(exerciseId) : null) ?? NEUTRAL_SPORT_IMAGE
+}
+
 /** Bild einer geplanten Einheit: die erste bebilderte Übung, sonst die Absicht. */
 export function sessionImage(session: { primaryIntent: string; blocks: ReadonlyArray<{ type: string; exerciseId?: string }> }): string {
   for (const b of session.blocks) {
