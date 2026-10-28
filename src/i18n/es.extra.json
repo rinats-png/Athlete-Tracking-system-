@@ -966,7 +966,10 @@
       "after": "medido solo después"
     },
     "beyondNoise": "por encima de tu variación del {{error}} %",
-    "withinNoise": "dentro de tu variación del {{error}} %"
+    "withinNoise": "dentro de tu variación del {{error}} %",
+    "noVerdict": "sin conclusión: error de medición aún desconocido",
+    "deviceOnly": "solo mediciones en {{device}}",
+    "otherDevice": "otro dispositivo: no comparable"
   },
   "result": {
     "eyebrow": "Valoración",
@@ -3583,6 +3586,13 @@
       "notifyTitle": "Entrenamiento hoy",
       "notifyBody": "Hoy tienes una sesión de entrenamiento.",
       "notifyBodyAt": "Entrenamiento a las {{time}}."
+    },
+    "sync": {
+      "title": "El plan ha cambiado desde la última exportación",
+      "note": "Tu calendario todavía muestra la versión anterior. «Actualizar calendario» descarga un archivo nuevo: ábrelo después (p. ej. en Descargas); si no, nada cambia en el calendario. Las citas existentes se sustituyen en lugar de duplicarse; las sesiones eliminadas aparecen como canceladas.",
+      "update": "Actualizar calendario",
+      "done": "Archivo creado. Ábrelo ahora para que tu calendario adopte las citas: en una nueva exportación sustituye las citas existentes en lugar de duplicarlas.",
+      "cancelled": "Incluidas como canceladas: {{count}}."
     }
   },
   "own": {
@@ -4673,7 +4683,9 @@
       "body": "Terminada tras 3 horas sin entrada y guardada en el registro de entrenamiento con {{min}} min (hasta la última entrada), en el diario con «RPE no registrado». Añade el esfuerzo en el registro de entrenamiento y la sesión contará en la carga.",
       "open": "Abrir el registro",
       "close": "Cerrar aviso",
-      "note": "Guardada automáticamente: terminada tras 3 horas sin entradas, tiempo hasta la última entrada."
+      "note": "Guardada automáticamente: terminada tras 3 horas sin entradas, tiempo hasta la última entrada.",
+      "bodyPlanned": "Planificada para más de 3 horas: finalizada solo tras la duración prevista más 1 hora sin entradas y guardada en el registro de entrenamiento con {{min}} min; el tiempo hasta la duración prevista es supuesto, revísalo. Falta el esfuerzo: añádelo allí y la sesión contará en la carga.",
+      "notePlanned": "Guardada automáticamente: prevista {{min}} min, finalizada tras la duración prevista más 1 hora sin entradas; tiempo hasta la duración prevista supuesto, revísalo."
     },
     "say": {
       "restOver": "Se acabó el descanso"

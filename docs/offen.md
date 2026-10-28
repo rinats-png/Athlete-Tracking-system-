@@ -43,11 +43,10 @@ Stand: 28. Oktober 2026
 | Roboflow-Datensätze (CC BY 4.0 laut Suchergebnis) freigeben/prüfen | aus dieser Umgebung nicht erreichbar, Lizenz nicht am Original gelesen |
 | Pflichttests, Rest: 800 m/1500 m mit den «Kern»-Tests der Mastertabelle v2 ergänzen (Kernsatz heute aus Gesamtmaster v3)? «Zusatz»-Nennungen je Profil hochstufen? | 32 Profile bleiben belegt unter 6 (Liste in `docs/trainingsbibliothek.md`); ohne Entscheidung bleibt es dabei |
 | Pages/Actions bei privatem Repo prüfen | GitHub Pages braucht dafür einen bezahlten Plan; Actions-Minuten zählen |
-| Zeit-Vollbild über 3 h ohne Tipp (langes Indoor-Rad) | wird nach der 3-h-Regel beendet; Ausnahme bis zur geplanten Dauer? |
 | Kamera: IPF-Tiefenregel am Volltext gegenlesen und prüfen lassen (Name, Datum); weitere Technikgrenzen nur mit Quelle (z. B. Klimmzug-Streckung, Bankdrücken) | bis dahin Tiefe nur im Vorschaubau, alles andere nur als Messwert (`src/data/cameraExercises.ts`) |
 | Kamera-Zähler an echten Aufnahmen prüfen (je Übung ein kurzes Video, seitlich/von vorn) | Zählung und Merkmale bisher nur an synthetischen Körperpunkten geprüft |
 | Zielpace aus Test fachlich prüfen (Riegel, `data/paceRules.ts`) und ggf. eine belegte Trainingstempo-Regel (Schwelle, CS-Anteil) liefern | bis dahin nur Vorschau, nur 1,5–42,2 km |
-| webcal-Abo: echtes Abo (Server kennt den Plan) oder kostenlos ohne Server (a: «Kalender aktualisieren» mit fester Termin-Kennung, b: Push-Erinnerung) | Erklärung am 28.10.; Empfehlung a + b |
+| webcal-Abo (echtes Abo, Entscheidung des Auftraggebers 28.10.: bauen) | in Arbeit; Variante a und b gebaut |
 
 ## Wartet auf mich
 
@@ -64,7 +63,7 @@ Stand: 28. Oktober 2026
 
 - Erledigt am 27.10.: 7, 8, 9, 10, 11, 12, 14, 18, 20.
 - Gebaut am 27.10. (Schema 47), Server noch nicht eingespielt: 17 (Verschiebungen und Sätze beim Trainer), 19 (Uhrzeit und Erinnerung).
-- Erledigt am 27.10. auch 4 (Inhalte der Bibliothek in 8 Sprachen; fachliches Gegenlesen durch Muttersprachler steht aus, Wall-Ball «Kurzhantel-Ball» → Seed-Autor). Folgeschritt zu entscheiden: webcal-Abo des Plankalenders (`docs/kalender-erinnerung.md`).
+- Erledigt am 27.10. auch 4 (Inhalte der Bibliothek in 8 Sprachen; fachliches Gegenlesen durch Muttersprachler steht aus, Wall-Ball «Kurzhantel-Ball» → Seed-Autor). webcal-Abo: entschieden (bauen), in Arbeit.
 - Nur bei Rechteklärung: 13 (Medien).
 - Befund an den Seed-Autor (Bereich 7): Entlastungswochen von HYROX Performance 12 W und Powerlifting Peak 8 W liegen außerhalb des Bandes ihrer Regel.
 
@@ -106,3 +105,12 @@ gestrichen).
 |---|---|
 | Datenschutzerklärung: Satz zu gespeicherten Lauf-/Hantel-Kennzahlen (Abgleich wie übrige Athletendaten, keine Videos) | Rechtstext nur nach Rückfrage; `src/features/legal/texts.ts` liegt gerade bei einem anderen Strang |
 | Ältere App-Fassungen (Schema 47) im Abgleich verwerfen die neuen Felder beim Zurückschreiben des Athletendokuments | gilt für jede Schemaänderung; erst nach Update aller Geräte unkritisch |
+
+## Agent B, 28.10. (Kalender a, lange Einheit, Reaktionszeit-Messfehler, Datenschutz Kamera)
+
+- Erledigt: «Kalender aktualisieren» ohne Server (Variante a: feste UID, SEQUENCE/LAST-MODIFIED, Absagen als `STATUS:CANCELLED`, Hinweis im Plankalender; Merkzettel `kydon.calendar.export.v1` auf dem Gerät, `docs/kalender-erinnerung.md`) — damit ist die webcal-Zeile oben für Variante a entschieden; Push-Erinnerung (b) gab es schon.
+- Erledigt: Zeit-Vollbild über 3 h — Ausnahme bis geplante Dauer + 60 min (Puffer begründet in `src/domain/activeWorkout.ts`); gesicherte Zeit dann bis zur geplanten Dauer, als «angenommen» benannt (`docs/training-starten.md`).
+- Erledigt: Reaktionszeit-Messfehler je Gerät in Verlauf, Analyse, Jahresrückblick, Terminvergleich; Verlauf urteilt jetzt für alle Tests gegen den Messfehler.
+- Offen: belegter Messfehler (TEM/SWC) für Reaktionszeit am Touch-Bildschirm aus der Literatur — keiner hinterlegt, nichts erfunden; bis dahin «keine Aussage» unter vier Messungen auf demselben Gerät.
+- Offen: Trainernachweis (`coachProof.ts`), Hinweise (`insightEngine.ts`) und Fragen an KYDON nehmen bei Reaktionszeit den Messfehler jetzt vom jüngsten Gerät, vergleichen erste/letzte Messung aber noch nicht gerätegetrennt.
+- Offen (Rechtstext, Freigabe): Datenschutzerklärung de/en um «Kamera und Video (nur auf dem Gerät)» ergänzt (Stand 28.10.2026 belassen) — bitte gegenlesen (die übrigen Sprachen lesen die englische Fassung).

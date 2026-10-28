@@ -966,7 +966,10 @@
       "after": "measured after only"
     },
     "beyondNoise": "beyond your {{error}} % variation",
-    "withinNoise": "within your {{error}} % variation"
+    "withinNoise": "within your {{error}} % variation",
+    "noVerdict": "no statement – measurement error not yet known",
+    "deviceOnly": "only measurements on {{device}}",
+    "otherDevice": "different device – not comparable"
   },
   "result": {
     "eyebrow": "Evaluation",
@@ -3583,6 +3586,13 @@
       "notifyTitle": "Training today",
       "notifyBody": "A training session is planned for today.",
       "notifyBodyAt": "Training at {{time}}."
+    },
+    "sync": {
+      "title": "Plan changed since the last export",
+      "note": "Your device calendar still shows the old version. «Update calendar» downloads a new file – open it afterwards (e.g. from Downloads), otherwise nothing changes in your calendar. Existing events are replaced instead of duplicated; removed ones show as cancelled.",
+      "update": "Update calendar",
+      "done": "File created. Open it now so your calendar takes over the events – on a later export it replaces existing events instead of duplicating them.",
+      "cancelled": "Included as cancelled: {{count}}."
     }
   },
   "own": {
@@ -4673,7 +4683,9 @@
       "body": "Ended after 3 hours without input and saved to the training log with {{min}} min (up to the last input), in the diary with “RPE not recorded”. Add the effort in the training log and the session counts towards your load.",
       "open": "Open training log",
       "close": "Close notice",
-      "note": "Saved automatically: ended after 3 hours without input, time up to the last input."
+      "note": "Saved automatically: ended after 3 hours without input, time up to the last input.",
+      "bodyPlanned": "Planned for more than 3 hours: ended only after the planned duration plus 1 hour without input and saved to the training log with {{min}} min – the time up to the planned duration is assumed, please check. The effort is missing – add it there and the session counts towards your load.",
+      "notePlanned": "Saved automatically: planned {{min}} min, ended after the planned duration plus 1 hour without input; time up to the planned duration assumed – please check."
     },
     "say": {
       "restOver": "Rest is over"

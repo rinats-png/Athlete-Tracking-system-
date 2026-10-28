@@ -966,7 +966,10 @@
       "after": "kun målt efter"
     },
     "beyondNoise": "ud over din variation på {{error}} %",
-    "withinNoise": "inden for din variation på {{error}} %"
+    "withinNoise": "inden for din variation på {{error}} %",
+    "noVerdict": "intet udsagn – målefejl endnu ukendt",
+    "deviceOnly": "kun målinger på {{device}}",
+    "otherDevice": "anden enhed – ikke sammenlignelig"
   },
   "result": {
     "eyebrow": "Evaluering",
@@ -3583,6 +3586,13 @@
       "notifyTitle": "Træning i dag",
       "notifyBody": "I dag er der planlagt en træning.",
       "notifyBodyAt": "Træning kl. {{time}}."
+    },
+    "sync": {
+      "title": "Planen er ændret siden sidste eksport",
+      "note": "Din kalender viser stadig den gamle version. »Opdater kalender« henter en ny fil – åbn den bagefter (fx under Overførsler), ellers ændres intet i kalenderen. Eksisterende aftaler erstattes i stedet for at blive fordoblet; fjernede vises som aflyst.",
+      "update": "Opdater kalender",
+      "done": "Fil oprettet. Åbn den nu, så din kalender overtager aftalerne – ved en ny eksport erstatter den eksisterende aftaler i stedet for at fordoble dem.",
+      "cancelled": "Medtaget som aflyst: {{count}}."
     }
   },
   "own": {
@@ -4673,7 +4683,9 @@
       "body": "Afsluttet efter 3 timer uden input og gemt i træningsloggen med {{min}} min (frem til sidste input), i dagbogen med »RPE ikke registreret«. Tilføj anstrengelsen i træningsloggen, så tæller træningen med i belastningen.",
       "open": "Til træningsloggen",
       "close": "Luk besked",
-      "note": "Gemt automatisk: afsluttet efter 3 timer uden input, tid til sidste input."
+      "note": "Gemt automatisk: afsluttet efter 3 timer uden input, tid til sidste input.",
+      "bodyPlanned": "Planlagt til mere end 3 timer: først afsluttet efter den planlagte varighed plus 1 time uden input og gemt i træningsloggen med {{min}} min – tiden op til den planlagte varighed er antaget, tjek den. Anstrengelsen mangler – tilføj den der, så tæller træningen med i belastningen.",
+      "notePlanned": "Gemt automatisk: planlagt {{min}} min, afsluttet efter den planlagte varighed plus 1 time uden input; tid op til den planlagte varighed antaget – tjek den."
     },
     "say": {
       "restOver": "Pausen er slut"

@@ -95,14 +95,27 @@ Tastatur**. Daraus folgt für KYDON:
   7): `changeReport` vergleicht bei gerätegebundenen Tests nur mit der letzten
   Messung auf demselben Gerät und schätzt den Messfehler nur aus diesen
   Messungen (ab vier Messungen).
+- **Auch Verlauf, Analyse und Jahresrückblick** (28.10.2026) rechnen bei
+  gerätegebundenen Tests nur mit den Messungen auf dem Gerät der jüngsten
+  Messung (`comparableDevice`, `comparableResults` in `change.ts`):
+  `typicalErrorPercent`, `testTrend`, `baselineComparisons`, `yearReview`;
+  der Terminvergleich (`compareAssessments`) zeigt bei zwei Geräten «anderes
+  Gerät – nicht vergleichbar». Einen Messfehler aus der Literatur gibt es für
+  diese Tests nicht; solange der eigene unbekannt ist (unter vier Messungen
+  auf dem Gerät), steht in Verlauf und Analyse «keine Aussage», im
+  Jahresrückblick die Zahl der Tests ohne Aussage. Verlauf und Analyse nennen
+  das Gerät. Der Verlauf urteilt seither für **alle** Tests gegen den
+  Messfehler (`judgeChange`), nicht mehr nach dem Vorzeichen; die Analyse
+  färbt eine Veränderung nur, wenn sie darüber liegt. Prüffall
+  `tests/reaktionMessfehler.spec.ts`.
 
 ## Offen
 
 - Volltext der Quelle gegenlesen (Durchgänge, Abstand, Übungsdurchgänge).
-- Andere Stellen, die den Messfehler über alle Messungen eines Tests rechnen
-  (`typicalErrorPercent` in Verlauf, Analyse, Jahresrückblick, Trainernachweis),
-  trennen noch nicht nach Gerät. Für den Reaktionstest wirkt das nur, wenn
-  jemand auf mehreren Geräten misst; gehört in einen eigenen Schritt.
+- Ein **belegter Messfehler aus der Literatur** (TEM/SWC für Touch am
+  Telefon) ist nicht hinterlegt und wird nicht erfunden. Bis dahin gilt nur
+  der eigene Messfehler ab vier Messungen auf demselben Gerät; vorher steht
+  «keine Aussage».
 - Bild: vorläufig schematisch (`S_reaction_simple_tap.webp`,
   `S_reaction_choice_tap.webp`), nicht im Stil «Particle Athlete»; Eintrag im
   Bildauftrag.

@@ -118,7 +118,8 @@ export function SessionPlayerScreen() {
   const plan = session ? startPlanOf(session, hasLoad ?? true) : null
   // Lauf und Rundenuhr führen ihre eigene Einheit: der Player startet dann nicht selbst.
   const elsewhere = auto && (plan?.target === 'run' || plan?.target === 'clock')
-  const run = useWorkoutSession({ kind: 'plan', title: session ? sessionName(session, t) : '', path, autoStart: !elsewhere })
+  // Geplante Dauer: über drei Stunden verschiebt sie das automatische Sichern (domain/activeWorkout.ts).
+  const run = useWorkoutSession({ kind: 'plan', title: session ? sessionName(session, t) : '', path, autoStart: !elsewhere, plannedMin: session?.plannedDurationMin ?? null })
   const saved = run.workout?.data as { logger?: SetLoggerState } | null
   const [initial] = useState<SetLoggerState | null>(() => saved?.logger ?? null)
 

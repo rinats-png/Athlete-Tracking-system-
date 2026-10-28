@@ -1,6 +1,6 @@
 # Kalender, Uhrzeit und Erinnerung
 
-Stand: 28. Oktober 2026 (Kalenderdatei mit TZID); 27. Oktober 2026 (Schema 47). Gehört zu [trainingsbibliothek.md](trainingsbibliothek.md)
+Stand: 28. Oktober 2026 (Kalenderdatei mit TZID; Kalender aktualisieren ohne Server); 27. Oktober 2026 (Schema 47). Gehört zu [trainingsbibliothek.md](trainingsbibliothek.md)
 (Bereich 19) und [push.md](push.md).
 
 ## Uhrzeit
@@ -96,15 +96,56 @@ Push aus löscht die Zeilen (`disablePush`), Erinnerung aus ebenso.
   `dayAt` am Tag des ganztägigen Termins.
 - Die UID hängt am geplanten Termin: ein erneuter Import ersetzt einen
   verschobenen Termin, statt ihn zu verdoppeln (wenn der Kalender UIDs achtet).
+  Dazu `SEQUENCE`, `LAST-MODIFIED` und `STATUS` (Abschnitt «Kalender
+  aktualisieren»).
+
+## Kalender aktualisieren (Variante a, ohne Server; 28.10.2026)
+
+Entscheidung des Auftraggebers zwischen webcal-Abo (Server) und «ohne
+Server»: Variante a. Die App bietet nach einer Planänderung eine neue Datei
+an; der Gerätekalender ersetzt damit die bestehenden Termine.
+
+- **Feste UID** je Termin, nie zufällig (`planEventUid`,
+  `src/lib/export/icsSync.ts`): Wochentagsplan `Block-Einheit-Plantermin`
+  (wie bisher, ein verschobener Termin behält sie), Rotation
+  `Block-Einheit-w<Woche>` (dort wandert der Plantermin mit dem heutigen Tag).
+- **SEQUENCE** steigt nur, wenn sich der sichtbare Inhalt ändert (Tag,
+  Uhrzeit, Dauer, Titel, Beschreibung, Alarm); **LAST-MODIFIED** ist der
+  Zeitpunkt dieser Änderung, `DTSTAMP` der Export. `STATUS:CONFIRMED` für
+  offene Termine.
+- **Gestrichene Einheiten** (Override «entfernen», gelöschte eigene Einheit,
+  neuer Block statt des alten): ein früher exportierter, noch kommender
+  Termin, den es im Plan nicht mehr gibt, geht als `STATUS:CANCELLED` mit
+  erhöhter `SEQUENCE` und ohne Alarm mit — bei jedem weiteren Export
+  unverändert, bis sein Tag vorbei ist. Erledigtes und Vergangenes wird nie
+  abgesagt.
+- **Merkzettel** auf dem Gerät (`kydon.calendar.export.v1`,
+  `src/lib/calendarExport.ts`): je exportierter UID Fingerabdruck des
+  Inhalts, Zähler, Änderungszeitpunkt und der Termin selbst (für die Absage).
+  Kein Schemafeld, kein Abgleich: er beschreibt, was in DIESEM
+  Gerätekalender steht. Fehlt er (anderes Gerät, privater Modus), beginnt der
+  Zähler bei 0; die UIDs bleiben gleich, nur Absagen kennt die App dann nicht.
+- **In der App** (Plankalender): weicht der Plan vom Merkzettel ab, steht
+  oben «Plan geändert seit dem letzten Export» mit Erklärung und dem Knopf
+  «Kalender aktualisieren» (lädt die Datei neu). Die Erklärung sagt, dass man
+  die Datei danach öffnen muss — sonst ändert sich im Kalender nichts. Ohne
+  früheren Export erscheint kein Hinweis.
+- **Grenze:** Ob ein Kalender beim erneuten Öffnen ersetzt statt
+  verdoppelt, entscheidet der Kalender. RFC 5545 sieht es über UID und
+  SEQUENCE vor; einzelne Dienste (Web-Import mancher Anbieter) übernehmen
+  bekannte UIDs beim Import nicht neu. Das ist ohne Abo nicht zu lösen und
+  steht nicht als Versprechen in der App.
+- Prüffall: `tests/kalenderAktualisieren.spec.ts`.
 
 **Abgleich in zwei Richtungen ist nicht möglich.** Eine PWA hat keinen Zugriff
 auf den Kalender des Geräts (es gibt keine Kalender-API im Web). Der Export ist
-eine Momentaufnahme: nach Änderungen in KYDON erneut exportieren; was im
-Gerätekalender verschoben wird, kommt nicht zurück. Ein Zugriff auf Google-
+eine Momentaufnahme: nach Änderungen in KYDON erneut exportieren («Kalender
+aktualisieren», oben); was im Gerätekalender verschoben wird, kommt nicht
+zurück. Ein Zugriff auf Google-
 oder Microsoft-Kalender ginge nur über deren Konten-API (OAuth, Server,
 Einwilligung) — nicht gebaut, eigene Entscheidung.
 
-## Folgeschritt: abonnierbarer Kalender (webcal), nicht gebaut
+## Folgeschritt: abonnierbarer Kalender (webcal), nicht gebaut (Variante a gewählt, 28.10.)
 
 Ein abonnierter Kalender (`webcal://…`) wird vom Gerätekalender selbst
 regelmäßig neu geladen — Änderungen in KYDON kämen ohne erneuten Export an

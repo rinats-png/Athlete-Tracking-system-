@@ -129,6 +129,14 @@ export function buildIcs(due: DueTest[], locale: AppLocale, now: Date = new Date
  *
  * ERINNERUNG: `alarm.minutesBefore` vor einem Termin mit Uhrzeit,
  * `alarm.dayAt` («HH:MM») am Tag eines ganztägigen Termins (VALARM).
+ *
+ * ERNEUTER IMPORT («Kalender aktualisieren», ohne Server): Die UID ist fest
+ * je Termin (aus Block-, Einheiten- und Plantermin abgeleitet, nie zufällig),
+ * `SEQUENCE` steigt mit jeder inhaltlichen Änderung, `LAST-MODIFIED` nennt
+ * deren Zeitpunkt (`icsSync.ts`). So ersetzt ein Kalender, der UIDs achtet,
+ * den bestehenden Termin, statt ihn zu verdoppeln. Gestrichene Einheiten
+ * gehen als `STATUS:CANCELLED` (ohne Alarm) mit, damit sie dort verschwinden
+ * bzw. als abgesagt erscheinen.
  */
 export interface PlanIcsEvent {
   uid: string
@@ -140,6 +148,12 @@ export interface PlanIcsEvent {
   time?: string | null
   durationMin?: number | null
   alarm?: { minutesBefore: number; dayAt: string } | null
+  /** Änderungszähler (RFC 5545, 3.8.7.4); fehlt = 0. */
+  sequence?: number
+  /** Zeitpunkt der letzten inhaltlichen Änderung (ISO); fehlt = ohne LAST-MODIFIED. */
+  lastModified?: string | null
+  /** Gestrichen: als abgesagt mitliefern. */
+  cancelled?: boolean
 }
 
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/
@@ -155,7 +169,9 @@ export function buildPlanIcs(events: PlanIcsEvent[], now: Date = new Date(), tim
   }
   for (const e of events) {
     const hasTime = e.time != null && TIME.test(e.time)
-    lines.push('BEGIN:VEVENT', fold(`UID:${e.uid}@kydon-plan`), `DTSTAMP:${stamp(now)}`)
+    lines.push('BEGIN:VEVENT', fold(`UID:${e.uid}@kydon-plan`), `DTSTAMP:${stamp(now)}`, `SEQUENCE:${Math.max(0, Math.floor(e.sequence ?? 0))}`)
+    if (e.lastModified && Number.isFinite(Date.parse(e.lastModified))) lines.push(`LAST-MODIFIED:${stamp(new Date(e.lastModified))}`)
+    lines.push(e.cancelled ? 'STATUS:CANCELLED' : 'STATUS:CONFIRMED')
     if (hasTime) {
       const minutes = Math.max(1, e.durationMin ?? 60)
       if (zone) {
@@ -171,7 +187,7 @@ export function buildPlanIcs(events: PlanIcsEvent[], now: Date = new Date(), tim
       lines.push(`DTSTART;VALUE=DATE:${e.date.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${plusOneDay(e.date).replace(/-/g, '')}`)
     }
     lines.push(fold(`SUMMARY:${escape(e.title)}`), fold(`DESCRIPTION:${escape(e.description)}`), hasTime ? 'TRANSP:OPAQUE' : 'TRANSP:TRANSPARENT')
-    if (e.alarm) {
+    if (e.alarm && !e.cancelled) {
       const trigger = hasTime ? (e.alarm.minutesBefore > 0 ? `-PT${e.alarm.minutesBefore}M` : 'PT0S') : `PT${Number(e.alarm.dayAt.slice(0, 2))}H${Number(e.alarm.dayAt.slice(3, 5))}M`
       lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', `TRIGGER;RELATED=START:${trigger}`, fold(`DESCRIPTION:${escape(e.title)}`), 'END:VALARM')
     }

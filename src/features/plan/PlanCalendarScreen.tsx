@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { AlertTriangle, CalendarArrowDown, Check, ChevronLeft, ChevronRight, MoveRight } from 'lucide-react'
+import { AlertTriangle, CalendarArrowDown, CalendarSync, Check, ChevronLeft, ChevronRight, MoveRight } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -12,7 +12,9 @@ import { calendarEvents, type CalendarEvent } from '@/domain/calendarEvents'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { addDays, blockEndDay, blockWeek, calendarDays, calendarWeek, missedOccurrences, mondayOf, moveOccurrence, moveWarnings, occurrences, overrideSession, resetOccurrence, weekdayOf, type CalendarDay, type Occurrence } from '@/domain/trainingBlock'
 import { sessionName } from '@/features/plan/planText'
-import { buildPlanIcs } from '@/lib/export/ics'
+import { buildPlanIcs, type PlanIcsEvent } from '@/lib/export/ics'
+import { exportPending, planEventUid, planExport } from '@/lib/export/icsSync'
+import { readExportRecord, writeExportRecord } from '@/lib/calendarExport'
 import { deviceTimeZone } from '@/lib/trainingReminders'
 import { syncAssignedMoves } from '@/lib/assignSync'
 import type { StoredTrainingBlock } from '@/lib/store/localStore'
@@ -98,6 +100,8 @@ export function PlanCalendarScreen() {
   const [error, setError] = useState<string | null>(null)
   /** Uhrzeit für den gewählten Termin: `undefined` = unverändert, '' = ohne Uhrzeit. */
   const [timeDraft, setTimeDraft] = useState<string | undefined>(undefined)
+  /** Gerade exportiert (Hinweis «Datei öffnen»); zugleich Anlass, den Merkzettel neu zu lesen. */
+  const [exported, setExported] = useState<{ changed: number; cancelled: number } | null>(null)
 
   if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
   if (!block) return <EmptyState title={t('cal.title')} body={t('cal.noBlock')} action={<Link to="/plan/waehlen" className="text-accent-text underline">{t('planHub.empty.cta')}</Link>} />
@@ -170,11 +174,20 @@ export function PlanCalendarScreen() {
     setSeries(false)
     pickTarget(date)
   }
+  // Kalenderdatei (Schema 47: Uhrzeit als Wanduhrzeit mit TZID der Gerätezeitzone, Alarm nach der Erinnerung des Blocks).
+  // Feste UID je Termin, SEQUENCE/LAST-MODIFIED aus dem Merkzettel des letzten Exports (lib/export/icsSync.ts).
+  const uidOf = (o: Occurrence) => planEventUid(block.id, o.session.id, o.planned, o.week, block.rotation === true)
+  const alarm = block.reminder ? { minutesBefore: block.reminder.leadMin, dayAt: block.reminder.dayAt } : null
+  const icsEvents: PlanIcsEvent[] = all.filter((o) => !o.done && o.date >= today).map((o) => ({ uid: uidOf(o), date: o.date, title: sessionName(o.session, t), description: [t(`plan.intent.${o.session.primaryIntent}`), o.session.plannedDurationMin != null ? t('cal.minutes', { n: o.session.plannedDurationMin }) : ''].filter(Boolean).join(' · '), time: o.time ?? null, durationMin: o.session.plannedDurationMin, alarm }))
+  const keepUids = new Set(all.map(uidOf))
+  const lastExport = readExportRecord()
+  const pending = exportPending(icsEvents, keepUids, lastExport, today)
   const exportIcs = () => {
-    // Uhrzeit und Erinnerung (Schema 47): Termine mit Uhrzeit als Wanduhrzeit mit TZID der Gerätezeitzone, Alarm nach der Erinnerung des Blocks.
-    const alarm = block.reminder ? { minutesBefore: block.reminder.leadMin, dayAt: block.reminder.dayAt } : null
-    const events = all.filter((o) => !o.done && o.date >= today).map((o) => ({ uid: `${block.id}-${o.session.id}-${o.planned}`, date: o.date, title: sessionName(o.session, t), description: [t(`plan.intent.${o.session.primaryIntent}`), o.session.plannedDurationMin != null ? t('cal.minutes', { n: o.session.plannedDurationMin }) : ''].filter(Boolean).join(' · '), time: o.time ?? null, durationMin: o.session.plannedDurationMin, alarm }))
-    downloadFile('kydon-trainingsplan.ics', buildPlanIcs(events, new Date(), deviceTimeZone()), 'text/calendar')
+    const now = new Date()
+    const plan = planExport(icsEvents, keepUids, readExportRecord(), today, now.toISOString())
+    downloadFile('kydon-trainingsplan.ics', buildPlanIcs(plan.events, now, deviceTimeZone()), 'text/calendar')
+    writeExportRecord(plan.record)
+    setExported({ changed: plan.changed, cancelled: plan.cancelled })
   }
 
   const monday = mondayOf(shown)
@@ -242,6 +255,21 @@ export function PlanCalendarScreen() {
         <button type="button" onClick={() => setAnchor(today)} data-testid="cal-today" className="min-h-11 rounded-pill border border-line px-4 text-[13px]">{t('cal.today')}</button>
         <button type="button" onClick={exportIcs} data-testid="cal-ics" className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-line px-4 text-[13px]"><CalendarArrowDown size={16} aria-hidden />{t('cal.ics')}</button>
       </div>
+
+      {pending && (
+        <Panel className="mb-3 border-accent" data-testid="cal-sync">
+          <PanelHeader title={t('cal.sync.title')} />
+          <div className="px-4 pb-4">
+            <p className="mb-3 text-[13px] text-ink-secondary">{t('cal.sync.note')}</p>
+            <button type="button" onClick={exportIcs} data-testid="cal-sync-update" className="inline-flex min-h-11 items-center gap-1.5 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink"><CalendarSync size={16} aria-hidden />{t('cal.sync.update')}</button>
+          </div>
+        </Panel>
+      )}
+      {exported && !pending && (
+        <p role="status" className="mb-3 text-[12px] text-ink-secondary" data-testid="cal-sync-done">
+          {t('cal.sync.done')}{exported.cancelled > 0 ? ` ${t('cal.sync.cancelled', { count: exported.cancelled })}` : ''}
+        </p>
+      )}
 
       {missed.length > 0 && (
         <Panel className="mb-3 border-warning" data-testid="cal-missed">

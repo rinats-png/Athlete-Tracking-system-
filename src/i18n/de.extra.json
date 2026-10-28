@@ -966,7 +966,10 @@
       "after": "nur nachher gemessen"
     },
     "beyondNoise": "über deiner Schwankung von {{error}} %",
-    "withinNoise": "im Bereich deiner Schwankung von {{error}} %"
+    "withinNoise": "im Bereich deiner Schwankung von {{error}} %",
+    "noVerdict": "keine Aussage – Messfehler noch unbekannt",
+    "deviceOnly": "nur Messungen auf {{device}}",
+    "otherDevice": "anderes Gerät – nicht vergleichbar"
   },
   "result": {
     "eyebrow": "Auswertung",
@@ -3583,6 +3586,13 @@
       "notifyTitle": "Training heute",
       "notifyBody": "Heute steht eine Trainingseinheit an.",
       "notifyBodyAt": "Training um {{time}} Uhr."
+    },
+    "sync": {
+      "title": "Plan geändert seit dem letzten Export",
+      "note": "Dein Gerätekalender zeigt noch den alten Stand. «Kalender aktualisieren» lädt eine neue Datei – öffne sie danach (z. B. unter Downloads), sonst ändert sich im Kalender nichts. Bestehende Termine werden ersetzt statt verdoppelt, gestrichene erscheinen als abgesagt.",
+      "update": "Kalender aktualisieren",
+      "done": "Datei erstellt. Öffne sie jetzt, damit dein Kalender die Termine übernimmt – bei einem erneuten Export ersetzt er bestehende Termine, statt sie zu verdoppeln.",
+      "cancelled": "Als abgesagt mitgeliefert: {{count}}."
     }
   },
   "own": {
@@ -4673,7 +4683,9 @@
       "body": "Nach 3 Stunden ohne Eingabe beendet und mit {{min}} min (bis zur letzten Eingabe) ins Trainingslog gesichert, im Tagebuch mit «RPE nicht erfasst». Trag die Anstrengung im Trainingslog nach, dann zählt die Einheit in die Belastung.",
       "open": "Zum Trainingslog",
       "close": "Hinweis schließen",
-      "note": "Automatisch gesichert: nach 3 Stunden ohne Eingabe beendet, Zeit bis zur letzten Eingabe."
+      "note": "Automatisch gesichert: nach 3 Stunden ohne Eingabe beendet, Zeit bis zur letzten Eingabe.",
+      "bodyPlanned": "Länger als 3 Stunden geplant: erst nach der geplanten Dauer plus 1 Stunde ohne Eingabe beendet und mit {{min}} min ins Trainingslog gesichert – die Zeit bis zur geplanten Dauer ist angenommen, bitte prüfen. Die Anstrengung fehlt – trag sie dort nach, dann zählt die Einheit in die Belastung.",
+      "notePlanned": "Automatisch gesichert: geplant {{min}} min, nach der geplanten Dauer plus 1 Stunde ohne Eingabe beendet; Zeit bis zur geplanten Dauer angenommen – bitte prüfen."
     },
     "say": {
       "restOver": "Pause vorbei"

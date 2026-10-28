@@ -966,7 +966,10 @@
       "after": "mätt bara efter"
     },
     "beyondNoise": "bortom din variation på {{error}} %",
-    "withinNoise": "inom din variation på {{error}} %"
+    "withinNoise": "inom din variation på {{error}} %",
+    "noVerdict": "inget utlåtande – mätfelet ännu okänt",
+    "deviceOnly": "endast mätningar på {{device}}",
+    "otherDevice": "annan enhet – inte jämförbar"
   },
   "result": {
     "eyebrow": "Utvärdering",
@@ -3583,6 +3586,13 @@
       "notifyTitle": "Träning i dag",
       "notifyBody": "I dag är ett träningspass planerat.",
       "notifyBodyAt": "Träning kl. {{time}}."
+    },
+    "sync": {
+      "title": "Planen har ändrats sedan senaste exporten",
+      "note": "Din kalender visar fortfarande den gamla versionen. ”Uppdatera kalender” laddar ner en ny fil – öppna den sedan (t.ex. under Hämtade filer), annars ändras ingenting i kalendern. Befintliga händelser ersätts i stället för att dubbleras; strukna visas som inställda.",
+      "update": "Uppdatera kalender",
+      "done": "Filen är skapad. Öppna den nu så att kalendern tar över händelserna – vid en ny export ersätter den befintliga händelser i stället för att dubblera dem.",
+      "cancelled": "Medskickade som inställda: {{count}}."
     }
   },
   "own": {
@@ -4673,7 +4683,9 @@
       "body": "Avslutat efter 3 timmar utan inmatning och sparat i träningsloggen med {{min}} min (fram till sista inmatningen), i dagboken med ”RPE inte registrerad”. Fyll i ansträngningen i träningsloggen så räknas passet in i belastningen.",
       "open": "Till träningsloggen",
       "close": "Stäng meddelandet",
-      "note": "Sparat automatiskt: avslutat efter 3 timmar utan inmatning, tid fram till sista inmatningen."
+      "note": "Sparat automatiskt: avslutat efter 3 timmar utan inmatning, tid fram till sista inmatningen.",
+      "bodyPlanned": "Planerat för mer än 3 timmar: avslutat först efter den planerade tiden plus 1 timme utan inmatning och sparat i träningsloggen med {{min}} min – tiden fram till den planerade längden är antagen, kontrollera den. Ansträngningen saknas – fyll i den där, så räknas passet in i belastningen.",
+      "notePlanned": "Sparat automatiskt: planerat {{min}} min, avslutat efter den planerade tiden plus 1 timme utan inmatning; tid fram till den planerade längden antagen – kontrollera den."
     },
     "say": {
       "restOver": "Vilan är slut"

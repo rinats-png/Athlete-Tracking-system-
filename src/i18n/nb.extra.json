@@ -966,7 +966,10 @@
       "after": "bare målt etter"
     },
     "beyondNoise": "utover din variasjon på {{error}} %",
-    "withinNoise": "innenfor din variasjon på {{error}} %"
+    "withinNoise": "innenfor din variasjon på {{error}} %",
+    "noVerdict": "ingen vurdering – målefeil ennå ukjent",
+    "deviceOnly": "bare målinger på {{device}}",
+    "otherDevice": "annen enhet – ikke sammenlignbar"
   },
   "result": {
     "eyebrow": "Vurdering",
@@ -3583,6 +3586,13 @@
       "notifyTitle": "Trening i dag",
       "notifyBody": "I dag er det planlagt en treningsøkt.",
       "notifyBodyAt": "Trening kl. {{time}}."
+    },
+    "sync": {
+      "title": "Planen er endret siden forrige eksport",
+      "note": "Kalenderen din viser fortsatt den gamle versjonen. «Oppdater kalender» laster ned en ny fil – åpne den etterpå (f.eks. under Nedlastinger), ellers endres ingenting i kalenderen. Eksisterende avtaler erstattes i stedet for å dobles; strøkne vises som avlyst.",
+      "update": "Oppdater kalender",
+      "done": "Filen er laget. Åpne den nå så kalenderen tar over avtalene – ved en ny eksport erstatter den eksisterende avtaler i stedet for å doble dem.",
+      "cancelled": "Tatt med som avlyst: {{count}}."
     }
   },
   "own": {
@@ -4673,7 +4683,9 @@
       "body": "Avsluttet etter 3 timer uten inndata og lagret i treningsloggen med {{min}} min (frem til siste inndata), i dagboken med «RPE ikke registrert». Legg inn anstrengelsen i treningsloggen, så teller økten med i belastningen.",
       "open": "Til treningsloggen",
       "close": "Lukk meldingen",
-      "note": "Lagret automatisk: avsluttet etter 3 timer uten inndata, tid til siste inndata."
+      "note": "Lagret automatisk: avsluttet etter 3 timer uten inndata, tid til siste inndata.",
+      "bodyPlanned": "Planlagt for mer enn 3 timer: avsluttet først etter planlagt varighet pluss 1 time uten inntasting og lagret i treningsloggen med {{min}} min – tiden fram til planlagt varighet er antatt, kontroller den. Anstrengelsen mangler – legg den inn der, så teller økten med i belastningen.",
+      "notePlanned": "Lagret automatisk: planlagt {{min}} min, avsluttet etter planlagt varighet pluss 1 time uten inntasting; tid fram til planlagt varighet antatt – kontroller den."
     },
     "say": {
       "restOver": "Pausen er over"

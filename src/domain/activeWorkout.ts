@@ -39,6 +39,12 @@ export interface ActiveWorkout {
    * Zwischenständen: dann gilt der Start. Grundlage der 3-h-Regel.
    */
   lastActiveAt?: number
+  /**
+   * Geplante Dauer der Einheit in Minuten (aus dem Plan), sonst fehlt sie.
+   * Über {@link FORGOTTEN_HOURS} Stunden verschiebt sie die 3-h-Regel
+   * ({@link forgottenAfterMs}).
+   */
+  plannedMin?: number
 }
 
 export const WORKOUT_KINDS: readonly WorkoutKind[] = ['plan', 'free', 'run', 'clock', 'camera']
@@ -49,6 +55,26 @@ export const WORKOUT_KINDS: readonly WorkoutKind[] = ['plan', 'free', 'run', 'cl
  * erfassten Zeit gesichert und beendet.
  */
 export const FORGOTTEN_HOURS = 3
+
+/**
+ * Puffer nach der geplanten Dauer einer langen Einheit (über
+ * {@link FORGOTTEN_HOURS} Stunden geplant, z. B. Radtraining drinnen im
+ * Zeit-Vollbild, bei dem man nichts antippt).
+ *
+ * WARUM 60 MINUTEN: Eine lange Ausdauereinheit überzieht ihre geplante
+ * Dauer üblicherweise um Ein- und Ausfahren, Verpflegungs- und Toiletten-
+ * pausen und einen Start, der nach dem Tipp auf «Start» erst später
+ * wirklich beginnt — das liegt im Bereich von Minuten bis etwa einer halben
+ * Stunde. Eine volle Stunde darüber ohne einen einzigen Tipp ist eher
+ * vergessen als trainiert. Zugleich bleibt sie unter den drei Stunden der
+ * Grundregel: eine vergessene lange Einheit läuft so nie länger nach als
+ * eine vergessene kurze. Eine Produktfestlegung, keine Trainingsregel und
+ * keine Studie (docs/training-starten.md, A8).
+ */
+export const LONG_SESSION_BUFFER_MIN = 60
+
+/** Höchste geplante Dauer, die ein Zwischenstand tragen darf (24 h). */
+const MAX_PLANNED_MIN = 24 * 60
 
 const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
 
@@ -71,11 +97,15 @@ export function parseActiveWorkout(raw: unknown): ActiveWorkout | null {
     restEnd: (o.restEnd as number | null) ?? null,
     data: o.data ?? null,
     ...(num(o.lastActiveAt) ? { lastActiveAt: o.lastActiveAt } : {}),
+    ...(validPlannedMin(o.plannedMin) ? { plannedMin: o.plannedMin } : {}),
   }
 }
 
-export function startWorkout(input: { kind: WorkoutKind; title: string; path: string; now: number; data?: unknown }): ActiveWorkout {
-  return { v: 1, kind: input.kind, title: input.title.slice(0, 80), path: input.path, startedAt: input.now, pausedMs: 0, pausedAt: null, restEnd: null, data: input.data ?? null, lastActiveAt: input.now }
+/** Geplante Dauer in Minuten, 1..24 h. */
+export const validPlannedMin = (v: unknown): v is number => num(v) && v >= 1 && v <= MAX_PLANNED_MIN
+
+export function startWorkout(input: { kind: WorkoutKind; title: string; path: string; now: number; data?: unknown; plannedMin?: number | null }): ActiveWorkout {
+  return { v: 1, kind: input.kind, title: input.title.slice(0, 80), path: input.path, startedAt: input.now, pausedMs: 0, pausedAt: null, restEnd: null, data: input.data ?? null, lastActiveAt: input.now, ...(validPlannedMin(input.plannedMin) ? { plannedMin: input.plannedMin } : {}) }
 }
 
 /** Aktivität vermerken (nie rückwärts). */
@@ -99,18 +129,56 @@ export function resumeWorkout(w: ActiveWorkout, now: number): ActiveWorkout {
 /** Letzte Aktivität; ältere Zwischenstände ohne Feld: der Start. */
 export const lastActivity = (w: Pick<ActiveWorkout, 'startedAt' | 'lastActiveAt'>): number => w.lastActiveAt ?? w.startedAt
 
-/** Seit {@link FORGOTTEN_HOURS} Stunden keine Aktivität? */
-export function isForgotten(w: Pick<ActiveWorkout, 'startedAt' | 'lastActiveAt'>, now: number): boolean {
-  return now - lastActivity(w) >= FORGOTTEN_HOURS * 3_600_000
+/** Ist die Einheit über {@link FORGOTTEN_HOURS} Stunden geplant (Ausnahme der 3-h-Regel)? */
+export const isLongPlanned = (w: Pick<ActiveWorkout, 'plannedMin'>): boolean => validPlannedMin(w.plannedMin) && w.plannedMin > FORGOTTEN_HOURS * 60
+
+/**
+ * Ab wann nach dem Start eine lange geplante Einheit frühestens als vergessen
+ * gilt: geplante Dauer + {@link LONG_SESSION_BUFFER_MIN} (gemessen an der
+ * Uhr seit dem Start, Pausen eingeschlossen — eine pausierte, vergessene
+ * Einheit soll nicht ewig liegen). Ohne Ausnahme: null.
+ */
+export function forgottenAfterMs(w: Pick<ActiveWorkout, 'plannedMin'>): number | null {
+  return isLongPlanned(w) ? ((w.plannedMin as number) + LONG_SESSION_BUFFER_MIN) * 60_000 : null
+}
+
+/**
+ * Vergessen? Grundregel: seit {@link FORGOTTEN_HOURS} Stunden keine
+ * Aktivität. Ausnahme: ist die Einheit länger als drei Stunden geplant,
+ * greift das automatische Speichern zusätzlich erst nach geplanter Dauer +
+ * Puffer seit dem Start — eine vierstündige Radeinheit im Zeit-Vollbild
+ * ohne Tipp wird also nicht nach drei Stunden beendet.
+ */
+export function isForgotten(w: Pick<ActiveWorkout, 'startedAt' | 'lastActiveAt' | 'plannedMin'>, now: number): boolean {
+  if (now - lastActivity(w) < FORGOTTEN_HOURS * 3_600_000) return false
+  const after = forgottenAfterMs(w)
+  return after == null || now - w.startedAt >= after
 }
 
 /**
  * Erfasste Zeit einer vergessenen Einheit: Laufzeit bis zur letzten
  * Aktivität (eine laufende Pause davor zählt nicht mit).
+ *
+ * Lange geplante Einheit (Ausnahme oben): mindestens die Laufzeit bis zur
+ * geplanten Dauer, nie darüber. Grund: genau diese Einheiten laufen ohne
+ * Tipp (Zeit-Vollbild, Rad drinnen) — die letzte Aktivität wäre dort der
+ * Start und die Einheit verschwände mit null Minuten. Die geplante Dauer ist
+ * die eigene Angabe des Plans, sie wird nie überschritten und im Eintrag als
+ * angenommen benannt (`forgottenAssumedPlanned`).
  */
-export function forgottenElapsedS(w: Pick<ActiveWorkout, 'startedAt' | 'pausedMs' | 'pausedAt' | 'lastActiveAt'>): number {
-  const end = Math.min(lastActivity(w), w.pausedAt ?? Number.POSITIVE_INFINITY)
-  return Math.max(0, (end - w.startedAt - w.pausedMs) / 1000)
+export function forgottenElapsedS(w: Pick<ActiveWorkout, 'startedAt' | 'pausedMs' | 'pausedAt' | 'lastActiveAt' | 'plannedMin'>, now?: number): number {
+  const byActivity = Math.max(0, (Math.min(lastActivity(w), w.pausedAt ?? Number.POSITIVE_INFINITY) - w.startedAt - w.pausedMs) / 1000)
+  if (!isLongPlanned(w)) return byActivity
+  const planned = (w.plannedMin as number) * 60
+  // Laufzeit ohne Pausen bis jetzt (bzw. bis zur laufenden Pause); ohne `now`: unbegrenzt.
+  const running = now == null && w.pausedAt == null ? planned : workoutElapsedS(w, now ?? w.pausedAt ?? 0)
+  return Math.max(byActivity, Math.min(running, planned))
+}
+
+/** Hat die gesicherte Zeit die geplante Dauer angenommen (statt bis zur letzten Aktivität)? */
+export function forgottenAssumedPlanned(w: Pick<ActiveWorkout, 'startedAt' | 'pausedMs' | 'pausedAt' | 'lastActiveAt' | 'plannedMin'>, now?: number): boolean {
+  if (!isLongPlanned(w)) return false
+  return forgottenElapsedS(w, now) > forgottenElapsedS({ ...w, plannedMin: undefined }, now)
 }
 
 /** Gemessene Dauer in ganzen Minuten für das Tagebuch (1..600). */

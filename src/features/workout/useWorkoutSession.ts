@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react'
-import { pauseWorkout, resumeWorkout, startWorkout, touchWorkout, workoutElapsedS, type ActiveWorkout, type WorkoutKind } from '@/domain/activeWorkout'
+import { pauseWorkout, resumeWorkout, startWorkout, touchWorkout, validPlannedMin, workoutElapsedS, type ActiveWorkout, type WorkoutKind } from '@/domain/activeWorkout'
 import { readActiveWorkout, useActiveWorkout, writeActiveWorkout } from '@/lib/activeWorkout'
 import { useWakeLock } from '@/lib/useWakeLock'
 import { useTicker } from './useTicker'
@@ -19,7 +19,7 @@ import { useTicker } from './useTicker'
  * Hook und jeder Tipp auf den Bildschirm der Einheit (höchstens alle 30 s
  * vermerkt) zählt als letzte Aktivität.
  */
-export function useWorkoutSession(input: { kind: WorkoutKind; title: string; path: string | null; data?: unknown; autoStart?: boolean }) {
+export function useWorkoutSession(input: { kind: WorkoutKind; title: string; path: string | null; data?: unknown; autoStart?: boolean; plannedMin?: number | null }) {
   const active = useActiveWorkout()
   const mine = active && input.path != null && active.path === input.path ? active : null
   const conflict = active != null && mine == null
@@ -32,8 +32,16 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
     if (started.current || input.path == null || input.autoStart === false) return
     started.current = true
     if (readActiveWorkout()) return
-    writeActiveWorkout(startWorkout({ kind: input.kind, title: input.title, path: input.path, now: Date.now(), data: input.data }))
-  }, [input.kind, input.title, input.path, input.data, input.autoStart])
+    writeActiveWorkout(startWorkout({ kind: input.kind, title: input.title, path: input.path, now: Date.now(), data: input.data, plannedMin: input.plannedMin }))
+  }, [input.kind, input.title, input.path, input.data, input.autoStart, input.plannedMin])
+
+  // Geplante Dauer nachtragen (Zwischenstand von vorher oder Plan erst später geladen) — keine Aktivität.
+  const plannedMin = validPlannedMin(input.plannedMin) ? input.plannedMin : undefined
+  useEffect(() => {
+    if (plannedMin == null || input.path == null) return
+    const cur = readActiveWorkout()
+    if (cur && cur.path === input.path && cur.plannedMin !== plannedMin) writeActiveWorkout({ ...cur, plannedMin })
+  }, [plannedMin, input.path])
 
   const running = mine != null && mine.pausedAt == null
   useWakeLock(running)
@@ -71,7 +79,7 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
     now,
     start: (data?: unknown) => {
       if (input.path == null) return
-      writeActiveWorkout(startWorkout({ kind: input.kind, title: input.title, path: input.path, now: Date.now(), data }))
+      writeActiveWorkout(startWorkout({ kind: input.kind, title: input.title, path: input.path, now: Date.now(), data, plannedMin: input.plannedMin }))
     },
     /** Zwischenstand ersetzen; `activity: false` für Automatik (Standortpunkt ohne Strecke, Phasenwechsel nach Zeit). */
     setData: (data: unknown, opts?: { activity?: boolean }) => patch((w) => ({ ...w, data }), opts?.activity ?? true),
@@ -89,7 +97,7 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
     /** Eine andere laufende Einheit verwerfen und diese starten. */
     replace: (data?: unknown) => {
       if (input.path == null) return
-      writeActiveWorkout(startWorkout({ kind: input.kind, title: input.title, path: input.path, now: Date.now(), data }))
+      writeActiveWorkout(startWorkout({ kind: input.kind, title: input.title, path: input.path, now: Date.now(), data, plannedMin: input.plannedMin }))
     },
   }
 }

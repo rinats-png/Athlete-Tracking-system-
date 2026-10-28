@@ -1165,7 +1165,12 @@
     "emptyTitle": "No history yet",
     "emptyBody": "As soon as results exist, the development per test appears here.",
     "observations": "Observations",
-    "observationsHint": "Recovery, environment, sensors, body — recorded, not rated."
+    "observationsHint": "Recovery, environment, sensors, body — recorded, not rated.",
+    "withinNoise": "No proven change",
+    "noVerdict": "No statement",
+    "errorBasis": "Your measurement error: {{error}} %, proven from {{detect}} %",
+    "errorUnknown": "Measurement error not yet known (from 4 measurements) – so neither better nor worse.",
+    "deviceOnly": "Only measurements on this device: {{device}}. Other devices measure differently and are not compared."
   },
   "calendar": {
     "eyebrow": "History",
@@ -1285,7 +1290,8 @@
     "cardSentenceNone": "No change beyond your own variation. And none invented.",
     "cardProven": "proven",
     "cardWithinNoise": "within variation",
-    "cardProfile": "Profile"
+    "cardProfile": "Profile",
+    "noVerdict": "No statement for {{count}} more tests: your measurement error there is not yet known (from 4 measurements; for reaction time on the same device)."
   },
   "orb": {
     "alt": "Performance profile as a shape: value {{score}}, from {{rated}} of {{total}} axes with a sourced reference.",

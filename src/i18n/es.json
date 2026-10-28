@@ -1165,7 +1165,12 @@
     "emptyTitle": "Aún sin historial",
     "emptyBody": "En cuanto haya resultados, aquí aparece la evolución por test.",
     "observations": "Observaciones",
-    "observationsHint": "Recuperación, entorno, sensores, cuerpo — registrado, no valorado."
+    "observationsHint": "Recuperación, entorno, sensores, cuerpo — registrado, no valorado.",
+    "withinNoise": "Sin cambio demostrado",
+    "noVerdict": "Sin conclusión",
+    "errorBasis": "Tu error de medición: {{error}} %, demostrado a partir de {{detect}} %",
+    "errorUnknown": "Error de medición aún desconocido (a partir de 4 mediciones): por eso ni mejor ni peor.",
+    "deviceOnly": "Solo mediciones en este dispositivo: {{device}}. Otros dispositivos miden de otra forma y no se comparan."
   },
   "calendar": {
     "eyebrow": "Historial",
@@ -1285,7 +1290,8 @@
     "cardSentenceNone": "Ningún cambio por encima de tu propia variación. Y ninguno inventado.",
     "cardProven": "demostrado",
     "cardWithinNoise": "dentro de la variación",
-    "cardProfile": "Perfil"
+    "cardProfile": "Perfil",
+    "noVerdict": "Sin conclusión en {{count}} tests más: tu error de medición ahí aún es desconocido (a partir de 4 mediciones; en el tiempo de reacción, en el mismo dispositivo)."
   },
   "orb": {
     "alt": "Perfil de rendimiento como forma: valor {{score}}, de {{rated}} de {{total}} ejes con referencia documentada.",

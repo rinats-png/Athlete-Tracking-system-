@@ -1165,7 +1165,12 @@
     "emptyTitle": "Ingen historik ännu",
     "emptyBody": "Så snart resultat finns visas utvecklingen per test här.",
     "observations": "Observationer",
-    "observationsHint": "Återhämtning, miljö, sensorer, kropp — registrerat, inte bedömt."
+    "observationsHint": "Återhämtning, miljö, sensorer, kropp — registrerat, inte bedömt.",
+    "withinNoise": "Ingen belagd förändring",
+    "noVerdict": "Inget utlåtande",
+    "errorBasis": "Ditt mätfel: {{error}} %, belagt från {{detect}} %",
+    "errorUnknown": "Mätfelet är ännu okänt (från 4 mätningar) – därför varken bättre eller sämre.",
+    "deviceOnly": "Endast mätningar på den här enheten: {{device}}. Andra enheter mäter annorlunda och jämförs inte."
   },
   "calendar": {
     "eyebrow": "Historik",
@@ -1285,7 +1290,8 @@
     "cardSentenceNone": "Ingen förändring bortom din egen variation. Och ingen påhittad.",
     "cardProven": "belagt",
     "cardWithinNoise": "inom variationen",
-    "cardProfile": "Profil"
+    "cardProfile": "Profil",
+    "noVerdict": "Inget utlåtande för {{count}} andra tester: ditt mätfel där är ännu okänt (från 4 mätningar; för reaktionstid på samma enhet)."
   },
   "orb": {
     "alt": "Prestationsprofil som form: värde {{score}}, från {{rated}} av {{total}} axlar med källbelagd referens.",
