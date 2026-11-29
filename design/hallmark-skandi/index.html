@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Separater KYDON-Designentwurf: vorhandene Farben und Schriften, skandinavisch reduziert. Nur Beispieldaten, keine Verbindung zur App.">
+  <meta name="color-scheme" content="light dark">
+  <title>KYDON | Designvorschau</title>
+  <link rel="stylesheet" href="preview.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt</a>
+  <div class="preview-bar">
+    <span>Designvorschau <strong>Beispieldaten</strong></span>
+    <span class="preview-note">Keine Verbindung zur App</span>
+    <label class="state-control">Ansicht
+      <span class="select-wrap"><select id="state-select" name="preview-state"><option value="full">Beispiel</option><option value="empty">Leer</option><option value="loading">Laden</option><option value="error">Fehler</option></select></span>
+    </label>
+  </div>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Bereiche der Designvorschau">
+      <a href="#heute" class="wordmark" aria-label="KYDON, Heute">KYDON<span>Leistungsdiagnostik</span></a>
+      <nav id="side-nav" aria-label="Alle Bereiche">
+        <a href="#heute" class="nav-link" aria-current="page" data-screen="heute"><span data-icon="home"></span>Heute</a>
+        <a href="#training" class="nav-link" data-screen="training"><span data-icon="training"></span>Training</a>
+        <a href="#testen" class="nav-link" data-screen="testen"><span data-icon="test"></span>Testen</a>
+        <a href="#leistung" class="nav-link" data-screen="leistung"><span data-icon="chart"></span>Leistung</a>
+        <a href="#bewegung" class="nav-link" data-screen="bewegung"><span data-icon="motion"></span>Bewegung</a>
+        <a href="#kalender" class="nav-link" data-screen="kalender"><span data-icon="calendar"></span>Kalender</a>
+        <span class="nav-separator" aria-hidden="true"></span>
+        <a href="#fuel" class="nav-link" data-screen="fuel"><span data-icon="fuel"></span>Fuel</a>
+        <a href="#tagebuch" class="nav-link" data-screen="tagebuch"><span data-icon="book"></span>Tagebuch</a>
+        <a href="#gesundheit" class="nav-link" data-screen="gesundheit"><span data-icon="heart"></span>Gesundheit</a>
+        <a href="#trainer" class="nav-link" data-screen="trainer"><span data-icon="people"></span>Trainer</a>
+        <a href="#bibliothek" class="nav-link" data-screen="bibliothek"><span data-icon="library"></span>Bibliothek</a>
+        <a href="#mehr" class="nav-link" data-screen="mehr"><span data-icon="more"></span>Mehr</a>
+      </nav>
+      <div class="sidebar-foot"><span class="profile-letter" aria-hidden="true">B</span><div>Beispielprofil<small>Athlet</small></div><button type="button" class="icon-button" data-route="mehr" aria-label="Profil öffnen"><span data-icon="settings"></span></button></div>
+    </aside>
+    <div class="workspace">
+      <header class="app-topbar">
+        <a class="mobile-brand" href="#heute" aria-label="KYDON, Heute">KYDON</a>
+        <span class="topbar-context" id="context-label">Dein Training im Zusammenhang</span>
+        <div class="topbar-tools">
+          <button type="button" class="icon-button" data-action="search" aria-label="Bereiche durchsuchen"><span data-icon="search"></span></button>
+          <button type="button" class="theme-button" id="theme-toggle" aria-label="Dunkles Erscheinungsbild aktivieren"><span data-icon="moon"></span><span id="theme-label">Dunkel</span></button>
+          <button type="button" class="profile-button" data-route="mehr" aria-label="Beispielprofil öffnen">B</button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1">
+        <section id="screen" aria-label="Heute">
+          <div class="screen-heading"><div><h1>Heute</h1><p>Ein klarer Blick auf deinen nächsten Schritt.</p></div><time datetime="2026-11-29" class="quiet-date">Sonntag, 29. November</time></div>
+          <div class="overview-grid">
+            <article class="session-surface scope-dark"><div class="session-top"><span class="plain-label">Nächste Einheit</span><span data-icon="training"></span></div><h2>Kraft &amp;<br>Beweglichkeit</h2><p>Dein geplanter Trainingsblock im Beispiel.</p><dl class="session-meta"><div><dt>Dauer</dt><dd>45 <small>min</small></dd></div><div><dt>Übungen</dt><dd>4</dd></div><div><dt>Woche</dt><dd>2 <small>von 4</small></dd></div></dl><button type="button" class="button primary" data-route="training">Einheit ansehen</button></article>
+            <article class="measurement-surface"><div class="section-head"><h2>Dein letzter Messpunkt</h2><button type="button" class="icon-button" data-dialog="messfehler" aria-label="Messfehler erklären"><span data-icon="info"></span></button></div><p class="plain-label">Countermovement Jump</p><div class="measurement-value">36,8 <span>cm</span></div><p class="measurement-caption">Beispielmessung vom 26. November</p><svg class="history-chart" viewBox="0 0 420 148" role="img" aria-label="Beispielverlauf Sprunghöhe: 35,2, 36,1 und 36,8 Zentimeter. Keine Aussage über Verbesserung."><line class="chart-grid" x1="18" y1="28" x2="402" y2="28"/><line class="chart-grid" x1="18" y1="74" x2="402" y2="74"/><line class="chart-grid" x1="18" y1="120" x2="402" y2="120"/><polyline class="chart-line" points="22,96 210,65 398,41"/><circle class="chart-point" cx="22" cy="96" r="5"/><circle class="chart-point" cx="210" cy="65" r="5"/><circle class="chart-point" cx="398" cy="41" r="5"/></svg><div class="chart-labels"><span>12. Nov.</span><span>19. Nov.</span><span>26. Nov.</span></div><p class="evidence-note"><span data-icon="info"></span>Messfehler nicht hinterlegt. Veränderung nicht bewertet.</p><a href="#leistung" class="text-link">Messreihe öffnen</a></article>
+          </div>
+          <section class="next-section"><div class="section-head"><h2>Als Nächstes</h2><a href="#kalender" class="text-link">Woche ansehen</a></div><div class="action-list"><a href="#testen" class="action-row"><span class="row-icon" data-icon="test"></span><div><strong>Eine Messung, die weiterhilft</strong><span>Test wählen und unter gleichen Bedingungen wiederholen.</span></div><span data-icon="chevron"></span></a><div class="action-row"><span class="row-icon" data-icon="heart"></span><span class="row-copy"><strong>Wie fühlst du dich heute?</strong><span>Freiwillige Selbsteinschätzung, kein Leistungsurteil.</span></span><button type="button" class="icon-button" data-dialog="checkin" aria-label="Check-in öffnen"><span data-icon="chevron"></span></button></div><a href="#tagebuch" class="action-row"><span class="row-icon" data-icon="book"></span><div><strong>Training festhalten</strong><span>Belastung und persönliche Notizen ergänzen.</span></div><span data-icon="chevron"></span></a></div></section>
+        </section>
+        <noscript><p class="notice">Die Startansicht ist ohne JavaScript sichtbar. Für die klickbare Designvorschau muss JavaScript aktiviert sein.</p></noscript>
+        <footer class="content-footer"><span>Beispielprofil, keine echten Gesundheitsdaten</span><button type="button" class="text-button" data-dialog="entwurf">Über diesen Entwurf</button></footer>
+      </main>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="Hauptbereiche">
+    <a href="#heute" data-screen="heute" aria-current="page"><span data-icon="home"></span><span>Heute</span></a>
+    <a href="#training" data-screen="training"><span data-icon="training"></span><span>Training</span></a>
+    <a href="#testen" data-screen="testen"><span data-icon="test"></span><span>Testen</span></a>
+    <a href="#leistung" data-screen="leistung"><span data-icon="chart"></span><span>Leistung</span></a>
+    <a href="#mehr" data-screen="mehr"><span data-icon="more"></span><span>Mehr</span></a>
+  </nav>
+  <dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title">Details</h2><button type="button" class="icon-button" data-action="close-dialog" aria-label="Dialog schließen"><span data-icon="close"></span></button></div><div id="dialog-content"></div></dialog>
+  <div class="sr-only" aria-live="polite" id="announcer"></div>
+</body>
+</html>

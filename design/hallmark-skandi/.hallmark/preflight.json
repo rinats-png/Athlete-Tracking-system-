@@ -1,0 +1,35 @@
+{
+  "scanned": "2026-11-29",
+  "scope": "app",
+  "genre": "modern-minimal",
+  "theme": "brand",
+  "baseline": "d951eec986f17c9cc47ac6e58dae4c9903deb5af",
+  "hallmark": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+  "findings": {
+    "fonts": "src/styles/theme.css:110-112; Saira Condensed, IBM Plex Sans, IBM Plex Mono. Unveränderte bestehende WOFF2.",
+    "palette": "src/styles/theme.css:64-108 und 209-250; Mondstein hell/Mondlicht dunkel, Jade.",
+    "motion": "Reduzierte Bewegung; Entwurf respektiert prefers-reduced-motion. Kein neues Animationspaket.",
+    "spacing": "Vorhandene Radien src/styles/theme.css:156-160; ruhigere Abstände im isolierten Entwurf.",
+    "framework": "Vorhandene React/TypeScript/Vite-PWA; Vorschau bewusst ohne Produktintegration in HTML/CSS/JS.",
+    "navigation": "src/features/dashboard/BottomNav.tsx geprüft. Neue Navigation ist Entwurfsvariante; Routen-/Rollenabgleich vor Integration nötig.",
+    "productRun": "Produktive App und Backend nicht abgenommen. Gepinnte Typprüfung grün; isolierte Vorschau im Browser geprüft."
+  },
+  "preserve": [
+    "Originale Farben und Schriftrollen",
+    "Dunkle Trainingsansicht",
+    "Sichtbare Messgrenzen, Datenlücken und Prüfstatus",
+    "Vorhandene Funktionen, Rollen und acht Sprachen bei späterer Integration"
+  ],
+  "introduce": [
+    "Ruhigere Gewichtung und Abstände",
+    "Eine klare Hauptaktion je Hauptansicht",
+    "Zwölf isolierte Hauptansichten und Demo-Timer",
+    "Explizite Beispiel-, Leer-, Lade- und Fehlerzustände"
+  ],
+  "data": "Ausschließlich synthetische Beispieldaten; Gelenkschema kein Messergebnis",
+  "waivers": [
+    "Originale Hex-Farbwerte statt Umstellung in ein fremdes Farbsystem; Bestandstreue ist ausdrücklicher Nutzerwunsch.",
+    "Dritte bestehende Schriftfamilie nur für Zahlenrollen; keine neue Markenschrift.",
+    "Managed Browser-Prüfung statt zusätzlichem Puppeteer-Renderprozess; statischer Original-Linter getrennt ausgewiesen."
+  ]
+}

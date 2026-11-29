@@ -124,3 +124,13 @@ Entscheidung des Auftraggebers: echtes Abo (die Zeile «webcal-Abo: echtes Abo �
 | Edge Function `calendar-feed` ausliefern, danach Abruf prüfen (404 unbekannt, `text/calendar` bekannt) | ausgeliefert 28.10. (Version 1, ohne JWT); Abruf aus der Arbeitsumgebung gesperrt — mit dem ersten echten Abo prüfen |
 | Datenschutzerklärung, Abschnitt «Kalender-Abo» (de/en) freigeben | Text steht in `src/features/legal/texts.ts`, Freigabe des Auftraggebers |
 | An echten Kalendern prüfen (Apple, Google «Per URL», Outlook): Laden, Aktualisieren, neutrale Titel, Uhrzeit mit TZID | nach dem Ausliefern |
+
+## Vorbereitung für den späteren Wiederanlauf (29. November 2026)
+
+Der Einstieg liegt in [wiederanlauf.md](wiederanlauf.md), der eigenständige
+Designentwurf in [Hallmark/Skandi](../design/hallmark-skandi/README.md).
+Vorbereitung und Beispieldesign sind getrennt vom Produkt. Umsetzung,
+Datenmigration und Deployment haben damit **nicht begonnen**. Die bestehende
+Arbeitsliste bleibt maßgeblich; keine offenen Fach- oder Betriebsnachweise
+werden durch diese Vorbereitung als erledigt behandelt.
+

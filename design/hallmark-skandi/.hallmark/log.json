@@ -1,0 +1,37 @@
+[
+  {
+    "date": "2026-11-29",
+    "scope": "app",
+    "theme": "brand",
+    "genre": "modern-minimal",
+    "prompt": "Separater minimalistischer, skandinavisch reduzierter KYDON-Entwurf mit vorhandenen Farben und Schriften; keine Produktintegration.",
+    "shape": "app screen",
+    "signature": "Dunkler Trainingsfokus neben nachvollziehbarem Messpunkt; Aussagegrenzen bleiben am Wert.",
+    "fingerprint": "Bestehende KYDON-Token / ruhige Zeilen / zwölf Hauptbereiche / Hell-Dunkel / synthetische Daten",
+    "sources": {
+      "kydon": "d951eec986f17c9cc47ac6e58dae4c9903deb5af",
+      "hallmark": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92"
+    },
+    "checks": {
+      "syntax": "bestanden",
+      "static": {
+        "files": 2,
+        "fail": 0,
+        "reflex": 0,
+        "warn": 0,
+        "render": false
+      },
+      "browser": "Zwölf Bereiche; 1440/375 Pixel, zusätzlich gezielte 320/768-Fälle; Suche, Dialog, Fokus, Zustände, Timer, Hell/Dunkel.",
+      "independentReview": "Freigabe im begrenzten Entwurfsumfang nach Korrektur von Fokus und mobilen Diagrammtexten.",
+      "notProven": [
+        "Vollständige WCAG-Konformität",
+        "Physische Geräte",
+        "Fachliche Messvalidierung",
+        "Produktive Funktionen und Backend",
+        "Funktionsgleichheit aller Rollen/Detailmasken"
+      ]
+    },
+    "integration": "Nicht begonnen",
+    "deployment": "Nicht erfolgt"
+  }
+]
