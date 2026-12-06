@@ -1,4 +1,5 @@
 import type { StoredPlannedSession } from '@/lib/store/localStore'
+import { parseAmount } from './library'
 import { startSuggestions, type StartSuggestion } from './sessionStart'
 
 /**
@@ -74,6 +75,8 @@ export function startPlanOf(session: Pick<StoredPlannedSession, 'blocks'>, hasLo
 }
 
 /** Was das Kraftblatt je Übung zeigt: Gewicht, Wiederholungen, Sätze. */
+type StartValueSource = 'plan' | 'last' | 'empty' | 'default'
+
 export interface SheetPart {
   part: number
   name: string
@@ -82,6 +85,10 @@ export interface SheetPart {
   sets: number
   /** Ob die Übung eine Last trägt (sonst kein Gewichtsfeld). */
   load: boolean
+  /** Vorgabe, die sich nicht als einzelne Wiederholungszahl eingeben lässt. */
+  planQuantity?: string
+  measured?: boolean
+  sources?: Partial<Record<'weightKg' | 'reps' | 'sets', StartValueSource>>
 }
 
 /**
@@ -104,22 +111,27 @@ export function strengthSheet(
     }
     started = true
     const x = info(i)
-    const planReps = p.type === 'library_exercise' ? firstInt(p.reps) : p.type === 'strength' || p.type === 'exercise' ? p.reps : null
-    const timed = p.type === 'library_exercise' && p.reps != null && /\d\s*(s|sek|sec|min)\b/i.test(p.reps)
+    const raw = p.type === 'library_exercise' ? p.reps : null
+    const amount = parseAmount(raw)
+    const measured = amount != null && amount.kind !== 'reps'
+    const numericPlanReps = p.type === 'strength' || p.type === 'exercise' ? p.reps : null
+    const planReps = amount?.kind === 'reps' ? amount.min : numericPlanReps
     const planSets = p.type === 'library_exercise' || p.type === 'strength' || p.type === 'exercise' ? p.sets : null
     out.push({
       part: i,
       name: x.name,
       load: x.load,
+      measured,
+      planQuantity: amount?.kind !== 'reps' ? raw ?? undefined : undefined,
       weightKg: x.load ? (x.last?.weightKg ?? null) : null,
-      reps: timed ? null : (planReps ?? x.last?.reps ?? null),
+      reps: measured ? null : (planReps ?? x.last?.reps ?? null),
       sets: Math.min(20, Math.max(1, planSets ?? x.last?.sets ?? 1)),
+      sources: {
+        weightKg: x.load && x.last?.weightKg != null ? 'last' : 'empty',
+        reps: measured ? 'empty' : planReps != null ? 'plan' : x.last?.reps != null ? 'last' : 'empty',
+        sets: planSets != null ? 'plan' : x.last?.sets != null ? 'last' : 'default',
+      },
     })
   }
   return out
-}
-
-const firstInt = (s: string | null): number | null => {
-  const m = s?.match(/\d+/)
-  return m ? Number(m[0]) : null
 }

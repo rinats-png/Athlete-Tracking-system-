@@ -1,4 +1,26 @@
 {
+  "terraAuth": {
+    "showPassword": "Afficher les caractères",
+    "hidePassword": "Masquer les caractères"
+  },
+  "terra": {
+    "loading": "Chargement…",
+    "routeError": "Cette page est indisponible pour le moment",
+    "routeErrorHint": "Réessaie ou retourne à Aujourd’hui.",
+    "retry": "Réessayer",
+    "offline": "Hors ligne · Les fonctions réseau sont temporairement indisponibles.",
+    "resume": "Reprendre la séance",
+    "testNav": "Tests",
+    "rest": "Jour de repos prévu",
+    "calendar": "Ouvrir le calendrier",
+    "latest": "Dernière mesure",
+    "startValue": "Valeur de départ",
+    "measurementDetails": "Voir la mesure",
+    "noMeasurement": "Ta première mesure apparaîtra ici.",
+    "reduceMotion": "Réduire les animations",
+    "reduceMotionHint": "En plus du réglage système",
+    "navSoundHint": "Deux sons discrets à la sélection."
+  },
   "app": {
     "name": "Kydon",
     "tagline": "Diagnostic de performance",
@@ -1202,8 +1224,10 @@
   "change": {
     "title": "Variation",
     "first": "C'est ta première mesure dans ce test. À partir de la deuxième, la variation apparaît ici.",
-    "sincePrevious": "par rapport à la mesure d'il y a {{days}} jours",
-    "unknownError": "On ne sait pas encore à quel point tes valeurs varient d'un jour à l'autre dans ce test. Après {{count}} mesures de plus, l'app pourra dire si un changement dépasse cette variation.",
+    "sincePrevious_one": "par rapport à la mesure d’il y a {{count}} jour",
+    "sincePrevious_other": "par rapport à la mesure d'il y a {{count}} jours",
+    "unknownError_one": "On ne sait pas encore à quel point tes valeurs varient d'un jour à l'autre dans ce test. Après {{count}} mesure de plus, l’app pourra dire si un changement dépasse cette variation.",
+    "unknownError_other": "On ne sait pas encore à quel point tes valeurs varient d'un jour à l'autre dans ce test. Après {{count}} mesures de plus, l'app pourra dire si un changement dépasse cette variation.",
     "verdict": {
       "better": "C'est plus qu'il n'en faut pour établir un changement réel : avec ta variation habituelle de {{error}} % dans ce test (d'après {{points}} mesures), il compte à partir de {{detectable}} %. L'amélioration tient.",
       "worse": "C'est plus qu'il n'en faut pour établir un changement réel : avec ta variation habituelle de {{error}} % (d'après {{points}} mesures), il compte à partir de {{detectable}} %. Le recul n'est donc pas du bruit de mesure.",

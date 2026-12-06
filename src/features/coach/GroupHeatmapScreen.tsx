@@ -64,7 +64,7 @@ function GroupBlock({ group }: { group: HeatmapGroup }) {
   return (
     <div className="mb-6" data-testid="heatmap-group">
       {group.patterns.length > 0 ? (
-        <Panel ticked float className="mb-3">
+        <Panel className="scope-dark kydon-stage mb-5">
           <PanelHeader title={t('coachDash.heatmap.pattern')} />
           <ul className="space-y-2 px-4 py-3">
             {group.patterns.map((column) => (
@@ -84,7 +84,7 @@ function GroupBlock({ group }: { group: HeatmapGroup }) {
         </p>
       )}
 
-      <Panel>
+      <Panel className="scope-stone kydon-data">
         <PanelHeader
           title={pick(discipline?.name, locale) ?? t('coachDash.heatmap.general')}
           subtitle={t('coachDash.heatmap.athletes', { count: group.athletes.length })}

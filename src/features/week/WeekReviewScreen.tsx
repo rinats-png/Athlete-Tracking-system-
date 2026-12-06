@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { InfoNote } from '@/components/ui/InfoNote'
-import { ImageCard } from '@/components/ui/ImageCard'
 import { Thumb } from '@/components/ui/PhotoCard'
 import { AREA_IMAGES } from '@/data/visuals'
 import { testImageUrl } from '@/data/testImages'
@@ -36,7 +35,7 @@ export function WeekReviewScreen() {
     <div data-testid="week-review">
       <ScreenHeader eyebrow={t('week.range', { from: d(review.from), to: d(review.to) })} title={t('week.title')} image={AREA_IMAGES.week} />
       <div className="grid gap-4 lg:grid-cols-2">
-        <Panel float data-testid="week-load">
+        <Panel className="scope-stone kydon-data" data-testid="week-load">
           <PanelHeader title={t('week.load.title')} />
           <div className="px-4 pb-4">
             <p className="readout text-[34px] font-light leading-none">
@@ -54,18 +53,18 @@ export function WeekReviewScreen() {
         <Panel data-testid="week-activity">
           <PanelHeader title={t('week.activity.title')} />
           <dl className="px-4 pb-4 text-[14px]">
-            <div className="flex justify-between border-t border-line py-2 first:border-t-0">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-line py-2 first:border-t-0">
               <dt className="text-ink-secondary">{t('week.activity.checkins')}</dt>
               <dd className="readout">{t('week.activity.of7', { count: review.checkinDays })}</dd>
             </div>
-            <div className="flex justify-between border-t border-line py-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-line py-2">
               <dt className="text-ink-secondary">{t('week.activity.results')}</dt>
               <dd className="readout">{review.results}</dd>
             </div>
           </dl>
         </Panel>
 
-        <ImageCard image={win ? testImageUrl(win.slug) : null} data-testid="week-win">
+        <Panel className={win ? 'scope-dark kydon-stage' : undefined} data-testid="week-win">
           <PanelHeader title={t('week.win.title')} />
           <div className="px-4 pb-4">
             {win ? (
@@ -80,7 +79,7 @@ export function WeekReviewScreen() {
               <p className="text-[14px] text-ink-secondary">{t('week.win.none')}</p>
             )}
           </div>
-        </ImageCard>
+        </Panel>
 
         <Panel data-testid="week-review-due">
           <PanelHeader title={t('week.due.title')} />

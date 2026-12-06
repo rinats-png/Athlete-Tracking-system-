@@ -1,9 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowRight } from 'lucide-react'
-import { PanelHeader } from '@/components/ui/Panel'
-import { ImageCard } from '@/components/ui/ImageCard'
-import { sessionImage } from '@/data/visuals'
+import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { planEnabled } from '@/domain/planMode'
 import { openSessionsOn } from '@/domain/trainingBlock'
@@ -23,21 +21,23 @@ export function FuelPlanned({ day }: { day: string }) {
   const sessions = block ? openSessionsOn(block, day) : []
   if (sessions.length === 0) return null
   return (
-    <ImageCard image={sessionImage(sessions[0])} lift className="mb-4" data-testid="fuel-planned">
+    <Panel className="scope-stone kydon-data mb-5" data-testid="fuel-planned">
       <PanelHeader title={t('fuelPlan.title')} note={t('fuelPlan.sub')} />
-      <ul className="px-4 pb-1">
+      <ul className="divide-y divide-line px-4 pb-1">
         {sessions.map((s) => (
-          <li key={s.id} className="border-t border-line py-2 text-[14px] first:border-t-0" data-testid={`fuel-planned-${s.id}`}>
-            {sessionName(s, t)}
-            {s.plannedDurationMin != null && <span className="text-ink-secondary"> · {t('cal.minutes', { n: s.plannedDurationMin })}</span>}
-            {s.highIntensity && <span className="text-ink-secondary"> · {t('cal.key')}</span>}
+          <li key={s.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3 text-[15px]" data-testid={`fuel-planned-${s.id}`}>
+            <span className="font-semibold">{sessionName(s, t)}</span>
+            <span className="flex flex-wrap gap-x-3 text-[14px] text-ink-secondary">
+              {s.plannedDurationMin != null && <span className="tabular-nums">{t('cal.minutes', { n: s.plannedDurationMin })}</span>}
+              {s.highIntensity && <span>{t('cal.key')}</span>}
+            </span>
           </li>
         ))}
       </ul>
-      <Link to="/plan/heute" data-testid="fuel-to-player" className="flex items-center justify-between gap-3 border-t border-line px-4 py-3 text-[14px]">
+      <Link to="/plan/heute" data-testid="fuel-to-player" className="flex min-h-12 items-center justify-between gap-3 border-t border-line px-4 py-3 text-[14px] text-accent-text">
         {t('fuelPlan.toPlayer')}
-        <ArrowRight size={18} aria-hidden />
+        <ArrowRight size={18} aria-hidden className="shrink-0" />
       </Link>
-    </ImageCard>
+    </Panel>
   )
 }

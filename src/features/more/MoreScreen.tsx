@@ -4,6 +4,7 @@ import { Row, RowGroup } from '@/components/ui/Row'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { navPick, navSoundEnabled, primeNavSound, setNavSoundEnabled } from '@/lib/navSound'
+import { useTheme } from '@/lib/theme'
 
 /**
  * Mehr — alles, was nicht zu den fünf Hauptbereichen gehört (Produktdoktrin §6).
@@ -12,7 +13,7 @@ import { navPick, navSoundEnabled, primeNavSound, setNavSoundEnabled } from '@/l
  * dieselbe Adresse wie vorher. Für Trainer stehen die Messbereiche mit
  * dabei, weil dort der Testkatalog nicht mehr in der Leiste liegt.
  */
-const GROUPS: { key: string; items: { key: string; to: string }[] }[] = [
+const GROUPS: { key: string; items: { key: string; to: string; label?: string }[] }[] = [
   {
     key: 'measure',
     items: [
@@ -44,6 +45,9 @@ const GROUPS: { key: string; items: { key: string; to: string }[] }[] = [
       { key: 'cockpit', to: '/cockpit' },
       { key: 'fuel', to: '/fuel' },
       { key: 'hrv', to: '/hrv-messung' },
+      { key: 'health', to: '/gesundheit', label: 'nav.short.dockHealth' },
+      { key: 'peakweek', to: '/peakweek', label: 'nav.short.dockPeakWeek' },
+      { key: 'shares', to: '/freigaben', label: 'nav.short.dockShares' },
     ],
   },
   {
@@ -64,7 +68,7 @@ export function MoreScreen() {
   const { role } = useAppData()
   return (
     <div data-testid="more-screen">
-      <ScreenHeader eyebrow={t('more.eyebrow')} title={t('more.title')} intro={t('more.intro')} />
+      <ScreenHeader eyebrow="" title={t('more.title')} />
       <div className="grid gap-4 lg:grid-cols-2">
         <SettingsPanel />
         {GROUPS.map((group) => {
@@ -75,7 +79,7 @@ export function MoreScreen() {
           if (items.length === 0) return null
           return (
             <RowGroup key={group.key} testId={`more-${group.key}`} title={t(`more.group.${group.key}`)}>
-              {items.map((item) => <Row key={item.key} to={item.to} title={t(`more.item.${item.key}`)} />)}
+              {items.map((item) => <Row key={item.key} to={item.to} title={t(item.label ?? `more.item.${item.key}`)} />)}
             </RowGroup>
           )
         })}
@@ -87,13 +91,14 @@ export function MoreScreen() {
 /** Geräte-Einstellungen. In der Leiste heißt diese Seite deshalb «Einstellungen». */
 function SettingsPanel() {
   const { t } = useTranslation()
+  const { reduceMotion, setReduceMotion } = useTheme()
   const [sound, setSound] = useState(navSoundEnabled)
   return (
     <RowGroup testId="more-settings" title={t('more.settings.title')}>
       <label className="flex min-h-14 items-center gap-3 py-3 text-[16px]">
         <span className="flex-1">
           {t('more.settings.navSound')}
-          <span className="block text-[13px] text-ink-secondary">{t('more.settings.navSoundHint')}</span>
+          <span className="block text-[13px] text-ink-secondary">{t('terra.navSoundHint')}</span>
         </span>
         <input
           type="checkbox"
@@ -110,6 +115,14 @@ function SettingsPanel() {
           }}
           className="size-5 accent-[var(--accent)]"
         />
+      </label>
+      <label className="flex min-h-14 items-center gap-3 py-3 text-[16px]">
+        <span className="flex-1">
+          {t('terra.reduceMotion')}
+          <span className="block text-[13px] text-ink-secondary">{t('terra.reduceMotionHint')}</span>
+        </span>
+        <input type="checkbox" role="switch" checked={reduceMotion} onChange={(event) => setReduceMotion(event.target.checked)}
+          data-testid="reduce-motion" className="size-5 shrink-0 accent-[var(--accent)]" />
       </label>
     </RowGroup>
   )

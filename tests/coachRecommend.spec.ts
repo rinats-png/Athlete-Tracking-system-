@@ -99,19 +99,28 @@ test.describe('KYDON-Coach: Fachlogik', () => {
     expect(r.alternatives.every((a) => a.fit === 'match' || a.fit === 'supports')).toBe(true)
   })
 
-  test('Wettkampf in 10 Wochen: Plan der spezifischen Phase; zu lange Pläne werden zurückgestellt', () => {
+  test('Wettkampf in 10 Wochen: der spezifische Zwölf-Wochen-Plan wird sichtbar ausgeschlossen', () => {
     const comp = new Date(ASOF.getTime() + 70 * 86_400_000).toISOString().slice(0, 10)
     const r = coachRecommendation(base({ competitionDay: comp }))
-    expect(r.best!.plan.plan_id).toBe('PLN_HYROX_PERF_12W')
-    expect(r.best!.warnings.map((w) => w.code)).toContain('too_long')
-    expect(r.best!.reasons.map((w) => w.code)).toContain('phase_event')
+    expect(r.best?.plan.plan_id).toBe('PLN_HYROX_BASE_8W')
+    expect(r.alternatives.some((p) => p.plan.plan_id === 'PLN_HYROX_PERF_12W')).toBe(false)
+    const perf = r.excluded.find((p) => p.plan.plan_id === 'PLN_HYROX_PERF_12W')!
+    expect(perf.warnings).toContainEqual({ code: 'too_long', params: { weeks: 12, left: 10 } })
+    expect(perf.reasons.map((w) => w.code)).toContain('phase_event')
   })
 
-  test('Zeit und Trainingsalter: weniger Einheiten und Einsteiger zählen; was nicht passt, steht als Hinweis', () => {
-    const r = coachRecommendation(base({ sessionsPerWeek: 3, trainingAgeYears: 0.5 }))
-    const perf = [r.best!, ...r.alternatives].find((x) => x.plan.plan_id === 'PLN_HYROX_PERF_12W')
-    if (perf) expect(perf.warnings.map((w) => w.code)).toEqual(expect.arrayContaining(['time_over', 'level_high']))
+  test('Wochenbudget schließt aus und die Sprache der Niveauanzeige ändert die Auswahl nicht', () => {
+    const r = coachRecommendation(base({
+      sessionsPerWeek: 3, trainingAgeYears: 0.5,
+      plans: index.plans.map((plan) => ({ ...plan, level: 'Display text in another language' })),
+    }))
+    const perf = r.excluded.find((x) => x.plan.plan_id === 'PLN_HYROX_PERF_12W')
+    expect(perf?.warnings.map((w) => w.code)).toEqual(expect.arrayContaining(['time_over', 'level_high']))
     expect(r.best!.warnings.map((w) => w.code)).not.toContain('level_high')
+    expect(r.best!.reasons.map((w) => w.code)).toContain('level_beginner')
+    const noDays = coachRecommendation(base({ sessionsPerWeek: 0 }))
+    expect(noDays).toMatchObject({ status: 'no_eligible_plan', best: null, alternatives: [] })
+    expect(noDays.excluded.every((item) => item.warnings.some((reason) => reason.code === 'time_over'))).toBe(true)
   })
 
   test('Regel 11: ohne Vorschauschalter keine ungeprüften Pläne', () => {
@@ -129,8 +138,17 @@ test.describe('KYDON-Coach: Fachlogik', () => {
     const weeks = { PLN_HYROX_BASE_8W: JSON.parse(readFileSync(new URL('../src/data/library/plans/PLN_HYROX_BASE_8W.json', import.meta.url), 'utf8')) }
     const exercises = JSON.parse(readFileSync(new URL('../src/data/library/exerciseRegistry.json', import.meta.url), 'utf8'))
     const none = coachRecommendation(base({ gear: ['eq_none_here'], planWeeks: weeks, exercises }))
-    const b = [none.best!, ...none.alternatives].find((x) => x.plan.plan_id === 'PLN_HYROX_BASE_8W')!
+    expect(none).toMatchObject({ status: 'no_eligible_plan', best: null, alternatives: [] })
+    const b = none.excluded.find((x) => x.plan.plan_id === 'PLN_HYROX_BASE_8W')!
     expect(b.warnings.map((w) => w.code)).toContain('gear_missing')
+    expect(none.excluded.find((x) => x.plan.plan_id === 'PLN_HYROX_PERF_12W')?.warnings.map((w) => w.code)).toContain('gear_unknown')
+  })
+
+  test('Wettkampftermin: eine Woche passt erst mit sieben vollen Tagen', () => {
+    const plan = index.plans.find((p) => p.plan_id === 'PLN_HYROX_BASE_8W')!
+    const input = base({ plans: [plan] })
+    expect(coachRecommendation({ ...input, competitionDay: '2026-12-21' }).status).toBe('no_eligible_plan')
+    expect(coachRecommendation({ ...input, competitionDay: '2026-12-22' }).status).toBe('ready')
   })
 
   test('Sportart ohne passenden Plan: keine Empfehlung «anderer Schwerpunkt»', () => {

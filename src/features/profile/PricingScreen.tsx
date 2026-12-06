@@ -82,7 +82,7 @@ export function PricingScreen() {
       <BillingStatus />
 
       {/* --- Der kostenlose Kern ------------------------------------------ */}
-      <Panel float>
+      <Panel className="scope-stone kydon-data">
         <PanelHeader title={t('pricing.freeTitle')} subtitle={t('pricing.freeSubtitle')} />
         <div className="px-4 py-3">
           <p className="max-w-[62ch] text-[13px] leading-relaxed text-ink-secondary">
@@ -100,7 +100,7 @@ export function PricingScreen() {
       </Panel>
 
       {/* --- Einzelnutzung ------------------------------------------------- */}
-      <h2 className="font-display mt-8 mb-1 text-[19px] font-bold">{t('pricing.athleteTitle')}</h2>
+      <h2 className="mt-9 mb-2 text-[20px] font-semibold">{t('pricing.athleteTitle')}</h2>
       <p className="mb-3 max-w-[62ch] text-[13px] leading-relaxed text-ink-secondary">
         {t('pricing.athleteIntro')}
       </p>
@@ -118,7 +118,7 @@ export function PricingScreen() {
       </div>
 
       {/* --- Trainer ------------------------------------------------------- */}
-      <h2 className="font-display mt-8 mb-1 text-[19px] font-bold">{t('pricing.coachTitle')}</h2>
+      <h2 className="mt-9 mb-2 text-[20px] font-semibold">{t('pricing.coachTitle')}</h2>
       <p className="mb-3 max-w-[62ch] text-[13px] leading-relaxed text-ink-secondary">
         {t('pricing.coachIntro')} {t('pricing.coachCounting')} {t('pricing.coachUpgrade')}
       </p>
@@ -152,7 +152,7 @@ export function PricingScreen() {
       )}
 
       {/* --- Vereine und Einrichtungen ------------------------------------ */}
-      <h2 className="font-display mt-8 mb-1 text-[19px] font-bold">
+      <h2 className="mt-9 mb-2 text-[20px] font-semibold">
         {t('pricing.institutionTitle')}
       </h2>
       <p className="mb-3 max-w-[62ch] text-[13px] leading-relaxed text-ink-secondary">
@@ -206,7 +206,7 @@ function AthletePlanCard({
   const monthlyYear = yearlyCostOfMonthly(plan)
 
   return (
-    <Panel float={plan.id === 'plus' || highlight} data-testid={`plan-${plan.id}`}>
+    <Panel className={plan.id === 'plus' || highlight ? 'scope-stone kydon-data' : undefined} data-testid={`plan-${plan.id}`}>
       <PanelHeader
         title={pick(plan.name, locale)}
         subtitle={

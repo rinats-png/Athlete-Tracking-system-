@@ -1,9 +1,8 @@
-import { Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { Outlet, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
 import { AppHeader } from '@/features/dashboard/AppHeader'
-import { BottomNav, dockItemsFor, navItemsFor, navKeyForPath, pathForNavKey } from '@/features/dashboard/BottomNav'
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { BottomNav, navItemsFor, navKeyForPath, pathForNavKey } from '@/features/dashboard/BottomNav'
+import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { loadExtra } from '@/i18n'
-import { ActionOrb } from '@/components/signature/ActionOrb'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { useTranslation } from 'react-i18next'
 import { useOverdueNotice } from '@/features/shared/useOverdueNotice'
@@ -20,6 +19,7 @@ import { useActiveWorkout } from '@/lib/activeWorkout'
 import { useQuickTimer, useQuickTimerOpen } from '@/lib/quickTimer'
 import { useForgottenWorkout } from '@/features/workout/useForgottenWorkout'
 import { onAutoSavedChange, readAutoSaved } from '@/lib/workoutPrefs'
+import { prefersReducedMotion } from '@/lib/theme'
 
 // Nur nachgeladen, wenn beim Laden etwas zu melden war — das Startpaket
 // bleibt so unter seiner Grenze (tests/loading.spec.ts).
@@ -36,6 +36,17 @@ const ForgottenNotice = lazy(() => Promise.all([import('@/features/workout/Forgo
 // Timer für überall: nur nachgeladen, wenn er läuft oder geöffnet wird.
 const QuickTimerPanel = lazy(() => Promise.all([import('@/features/workout/QuickTimerPanel'), loadExtra()]).then(([m]) => m))
 
+function subscribeConnection(update: () => void) {
+  window.addEventListener('online', update)
+  window.addEventListener('offline', update)
+  return () => {
+    window.removeEventListener('online', update)
+    window.removeEventListener('offline', update)
+  }
+}
+
+const isOnline = () => navigator.onLine
+
 /**
  * App-Hülle: Kopfzeile, Inhalt, Navigationsleiste.
  *
@@ -47,8 +58,30 @@ const QuickTimerPanel = lazy(() => Promise.all([import('@/features/workout/Quick
  */
 export function AppShell() {
   const { t } = useTranslation()
+  const online = useSyncExternalStore(subscribeConnection, isOnline)
   const navigate = useNavigate()
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
+  const navigationType = useNavigationType()
+  const main = useRef<HTMLElement>(null)
+  const previousPath = useRef(pathname)
+  useEffect(() => {
+    if (previousPath.current === pathname) return
+    previousPath.current = pathname
+    const content = main.current
+    if (!content || hash || navigationType === 'POP') return
+    window.scrollTo(0, 0)
+    // Ein automatisch fokussiertes Eingabefeld oder Blatt behält seinen Fokus.
+    if (!content.contains(document.activeElement) && !document.activeElement?.closest('[role="dialog"]')) {
+      content.focus({ preventScroll: true })
+    }
+    if (prefersReducedMotion() || !content.animate) return
+    const style = getComputedStyle(content)
+    const animation = content.animate([{ opacity: .9 }, { opacity: 1 }], {
+      duration: parseFloat(style.getPropertyValue('--motion-route')),
+      easing: style.getPropertyValue('--ease-out').trim(),
+    })
+    return () => animation.cancel()
+  }, [pathname, hash, navigationType])
   useOverdueNotice()
   usePushDueSync()
   useTrainingReminders()
@@ -66,8 +99,6 @@ export function AppShell() {
   const showWorkout = workout != null && !pathname.startsWith(workout.path.split('?')[0]) && pathname !== '/plan/fertig'
   const items = navItemsFor(role)
   const active = navKeyForPath(pathname, role)
-  const dock = dockItemsFor(role)
-  const dockActive = navKeyForPath(pathname, role, dock)
   // Der Kiosk-Modus ist ein eigener Raum: keine Kopfzeile, keine Leiste, kein Fächer.
   const kiosk = pathname.startsWith('/trainer/kiosk')
   if (kiosk) {
@@ -79,7 +110,7 @@ export function AppShell() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="kydon-shell" data-workout-visible={showWorkout || undefined}>
       {/* Ohne diesen Sprung tabbt sich jemand auf JEDER Seite erneut durch
           die gesamte Navigation, bevor er beim Inhalt ankommt. Sichtbar wird
           er erst, wenn er den Fokus hat — für alle anderen ist er nicht da. */}
@@ -93,27 +124,22 @@ export function AppShell() {
         mode={mode}
         active={active}
         items={items}
+        hasActiveWorkout={workout != null}
         onNavigate={(key) => navigate(pathForNavKey(key))}
       />
 
       <main
         id="main"
-        className={
-          // Die fixierte Leiste nimmt keinen Platz im Fluss ein — hier wird er
-          // reserviert, damit der letzte Inhalt nicht darunter liegt.
-          // Seitliche sichere Bereiche: im Querformat liegen sonst die ersten
-          // Zeichen jeder Zeile unter der abgerundeten Ecke.
-          'mx-auto w-full max-w-6xl flex-1 py-5 ' +
-          'pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] ' +
-          'sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] ' +
-          'pb-[calc(var(--bottom-nav-h)+env(safe-area-inset-bottom)+1.5rem)] lg:pb-8'
-        }
+        ref={main}
+        tabIndex={-1}
+        className="kydon-content"
       >
         {storageBlocked && (
           <p className="mb-4 border-l-2 border-critical bg-critical/10 px-3 py-2 text-[13px] text-ink-secondary">
             {t('storage.blocked')}
           </p>
         )}
+        {!online && <p role="status" className="mb-4 border-l-2 border-line-strong px-3 py-2 text-sm text-ink-secondary">{t('terra.offline')}</p>}
         {(loadReport.migratedFrom != null || loadReport.fromNewerVersion || loadReport.rejected.length > 0) && (
           <Suspense fallback={null}>
             <DataLoadNotice />
@@ -141,8 +167,7 @@ export function AppShell() {
           <QuickTimerPanel timer={timer} open={timerOpen} onOpen={() => setTimerOpen(true)} onClose={() => setTimerOpen(false)} />
         </Suspense>
       )}
-      <ActionOrb />
-      <BottomNav active={dockActive} items={dock} onNavigate={(key) => navigate(pathForNavKey(key))} />
+      <BottomNav active={active} items={items} onNavigate={(key) => navigate(pathForNavKey(key))} />
     </div>
   )
 }

@@ -174,41 +174,33 @@ export function OverviewScreen() {
         </Link>
       )}
 
-      {/*
-       * Das Leistungsprofil als Orb — das Signature-Element. Darunter die
-       * drei bestbelegten Achsen als versetzte Wertkarten: die Versetzung
-       * ist kontrolliert (feste Offsets), nicht zufällig, damit die Gruppe
-       * lebendig wirkt und trotzdem lesbar bleibt.
-       */}
-      <section className="rise mb-4">
-        <PerformanceOrb axes={axes} score={score} />
+      <div className="kydon-workbench mb-6">
+        <section className="space-y-4">
+          {next && nextTest && (
+            <NextTestCard
+              title={pick(nextTest.name, locale)}
+              reasons={next.reasons.slice(0, 2).map((reason) => t(`overview.reasons.${reason}`))}
+              to={`/tests/${nextTest.slug}/details`}
+            />
+          )}
+          <ul className="grid gap-2 min-[450px]:grid-cols-3">
+            {topAxes.map((axis) => (
+              <li key={axis.axisId} className="min-w-0">
+                <ValueCard
+                  label={axisLabel(axis.axisId, t, locale)}
+                  value={axis.score == null ? '—' : formatNumber(axis.score, locale, 0)}
+                  delta={axis.score == null ? t('overview.axisNoRatingShort') : undefined}
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
 
-        <ul className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
-          {topAxes.map((axis, i) => (
-            <li key={axis.axisId} style={{ marginTop: [4, 22, 0][i] ?? 0 }}>
-              <ValueCard
-                className="rise"
-                style={{ ['--rise-delay' as string]: `${150 + i * 90}ms` }}
-                label={axisLabel(axis.axisId, t, locale)}
-                value={axis.score == null ? '—' : formatNumber(axis.score, locale, 0)}
-                delta={axis.score == null ? t('overview.axisNoRatingShort') : undefined}
-              />
-            </li>
-          ))}
-        </ul>
-
-        <ScoreSummary score={score} axes={axes} />
-      </section>
-
-      {next && nextTest && (
-        <NextTestCard
-          className="rise mb-4"
-          style={{ ['--rise-delay' as string]: '420ms' }}
-          title={pick(nextTest.name, locale)}
-          reasons={next.reasons.slice(0, 2).map((r) => t(`overview.reasons.${r}`))}
-          to={`/tests/${nextTest.slug}`}
-        />
-      )}
+        <section className="kydon-data scope-stone">
+          <PerformanceOrb axes={axes} score={score} />
+          <ScoreSummary score={score} axes={axes} />
+        </section>
+      </div>
 
       <Suspense fallback={null}>
         <InsightsSummary className="rise mb-4" style={{ ['--rise-delay' as string]: '480ms' }} />

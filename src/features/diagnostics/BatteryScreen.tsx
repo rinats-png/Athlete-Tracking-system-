@@ -81,12 +81,14 @@ export function BatteryScreen() {
       </Button>
       <ScreenHeader eyebrow={t('battery.eyebrow')} title={pick(battery.name, locale)} intro={pick(battery.description, locale) ?? pick(rationaleFor(battery.slug.replace(/^discipline:/, '')), locale) ?? ''} />
 
-      <Panel ticked className="max-w-2xl">
+      <Panel className="scope-stone">
         <PanelHeader
           title={t('battery.progress', { done: doneCount, total: rows.length })}
           subtitle={t('battery.duration', { minutes: battery.durationMinutes })}
         />
-        <div role="progressbar" aria-valuenow={doneCount} aria-valuemin={0} aria-valuemax={rows.length} className="h-1.5 w-full bg-line">
+        <div role="progressbar" aria-valuenow={doneCount} aria-valuemin={0} aria-valuemax={Math.max(1, rows.length)}
+          aria-label={t('battery.progress', { done: doneCount, total: rows.length })}
+          className="h-1.5 w-full overflow-hidden bg-line">
           <div className="h-full bg-accent" style={{ width: `${(doneCount / Math.max(1, rows.length)) * 100}%` }} />
         </div>
         <ul className="divide-y divide-line">
@@ -101,7 +103,7 @@ export function BatteryScreen() {
                   <Circle size={18} className="shrink-0 text-ink-muted" aria-label={t('battery.open')} />
                 )}
                 <span className="min-w-0 flex-1">
-                  <Link to={`/tests/${testSlug}/details`} className="block truncate text-[14px] font-medium hover:underline">
+                  <Link to={`/tests/${testSlug}/details`} className="flex min-h-11 items-center text-sm font-medium hover:underline">
                     {pick(test.name, locale)}
                   </Link>
                   <span className="block text-[11px] text-ink-muted">

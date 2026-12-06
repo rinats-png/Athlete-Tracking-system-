@@ -70,16 +70,16 @@ export function GateNotice({ feature, compact = false }: { feature: PlanFeature;
   }
 
   return (
-    <Panel float data-testid={`gate-${feature}`}>
-      <PanelHeader title={t('billing.partOf', { plan: name })} subtitle={price} />
-      <div className="px-4 py-3 text-[13px] leading-relaxed">
+    <Panel className="scope-stone kydon-data max-w-[42rem]" data-testid={`gate-${feature}`}>
+      <PanelHeader title={t('billing.partOf', { plan: name })} subtitle={price} action={<Lock size={19} aria-hidden className="text-accent-text" />} />
+      <div className="px-4 py-3 text-[15px] leading-relaxed">
         <p className="max-w-[62ch] text-ink-secondary">{extraReady ? t(`pricing.feature.${feature}`) : ''}</p>
         <p className="mt-2 max-w-[62ch] text-ink-muted">{t('billing.dataStays')}</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Button asChild variant="primary" size="sm">
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button asChild variant="primary" size="md">
             <Link to={`/preise?plan=${planId ?? ''}`}>{t('billing.unlock')}</Link>
           </Button>
-          <Button asChild variant="ghost" size="sm">
+          <Button asChild variant="ghost" size="md">
             <Link to="/preise">{t('billing.allPlans')}</Link>
           </Button>
         </div>

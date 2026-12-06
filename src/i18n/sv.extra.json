@@ -1,4 +1,24 @@
 {
+  "terraPlanning": {
+    "source": {
+      "plan": "Från planen",
+      "last": "Senaste passet",
+      "empty": "Inget mål",
+      "default": "Startvärde"
+    },
+    "moveUp": "Flytta upp",
+    "moveDown": "Flytta ned",
+    "removed": "{{exercise}} borttagen",
+    "undo": "Ångra",
+    "noEligiblePlan": "Ingen tillgänglig plan passar dina uppgifter.",
+    "gearUnknown": "Utrustningskraven för den här planen kunde inte kontrolleras.",
+    "plansUnavailable": "Biblioteket kunde inte laddas. Kontrollera anslutningen och ladda om sidan.",
+    "catalogSearch": "Sök efter planer"
+  },
+  "terraDiagnostics": {
+    "catalogSearch": "Sök efter tester",
+    "catalogNoResults": "Inga tester matchar sökningen."
+  },
   "observation": {
     "title": "Observationer",
     "intro": "Siffror som inte är prestation: återhämtning, miljö, sensorer, kropp, screening. De registreras och visas över tid — men bedöms aldrig och räknas aldrig in i prestationsprofilen.",

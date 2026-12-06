@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ChevronRight, Minus, Plus, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, ChevronRight, GripVertical, Minus, Plus, X } from 'lucide-react'
+import { Button } from '@/components/ui/Button'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Thumb } from '@/components/ui/PhotoCard'
@@ -13,7 +14,7 @@ import { librarySession } from '@/domain/library'
 import { canStartCustom, customSession, MAX_FREE_EXERCISES, type FreePick } from '@/domain/freeSession'
 import type { SetLogEntry } from '@/domain/setLog'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
-import { AREA_IMAGES, goalImage, libraryExerciseImage, sessionImage } from '@/data/visuals'
+import { goalImage, libraryExerciseImage } from '@/data/visuals'
 import { useLibrary, usePlanWeeks } from '@/features/library/useLibrary'
 import { UnreviewedBanner } from '@/features/library/bits'
 import { SetLogger, type SetLoggerState, type Swap } from '@/features/plan/SetLogger'
@@ -27,6 +28,7 @@ import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
 import { blockText, diaryKindOf, sessionName, sessionSource } from '@/features/plan/planText'
 import { cn } from '@/lib/utils'
 import { startWithCard } from '@/lib/workoutPrefs'
+import './terra-planning.css'
 
 /**
  * Freies Training: Einheiten ohne Termin im Plan (`domain/freeSession.ts`).
@@ -51,14 +53,14 @@ const off = () => planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off'
 export function FreeCatalogScreen() {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const { exercises, index } = useLibrary()
+  const { exercises, index, exerciseError, indexError } = useLibrary()
   const [planId, setPlanId] = useState<string | null>(null)
   const [week, setWeek] = useState(1)
   const weeks = usePlanWeeks(planId ?? undefined)
   const plan = index?.plans.find((p) => p.plan_id === planId) ?? null
 
   if (off()) return <EmptyState title={t('plan.title')} body={t('plan.off')} />
-  if (!index || !exercises) return <p className="text-[14px] text-ink-secondary" data-testid="lib-loading">{t('lib.loading')}</p>
+  if (!index || !exercises) return <p role="status" className="text-sm text-ink-secondary" data-testid="lib-loading">{t(indexError || exerciseError ? 'terraPlanning.plansUnavailable' : 'lib.loading')}</p>
 
   const start = (i: number) => {
     if (!plan || !weeks) return
@@ -68,11 +70,11 @@ export function FreeCatalogScreen() {
   const sessions = weeks?.find((w) => w.week === week)?.sessions ?? []
 
   return (
-    <div data-testid="free-catalog">
+    <div className="planning-layout" data-testid="free-catalog">
       <ScreenHeader eyebrow={t('start.title')} title={t('free.catalogTitle')} intro={t('free.catalogIntro')} />
       <UnreviewedBanner />
       {!plan ? (
-        <ul className="divide-y divide-line border-y border-line">
+        <ul className="panel divide-y divide-line px-4">
           {index.plans.map((p) => (
             <li key={p.plan_id}>
               <button type="button" onClick={() => { setPlanId(p.plan_id); setWeek(1) }} data-testid={`free-plan-${p.plan_id}`} className="flex min-h-16 w-full items-center gap-3 py-3 text-left">
@@ -97,6 +99,7 @@ export function FreeCatalogScreen() {
               </select>
             </label>
             {weeks === undefined && <p className="mt-3 text-[14px] text-ink-secondary">{t('lib.loading')}</p>}
+            {weeks === null && <p role="status" className="mt-3 text-sm text-ink-secondary">{t('terraPlanning.plansUnavailable')}</p>}
             <ul className="mt-2 divide-y divide-line">
               {sessions.map((s, i) => (
                 <li key={`${week}-${i}`} className="flex min-h-16 items-center gap-3 py-2">
@@ -119,11 +122,13 @@ export function FreeCatalogScreen() {
 export function FreeBuildScreen() {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const { exercises } = useLibrary()
+  const { exercises, exerciseError } = useLibrary()
   // Vorbelegt, damit «Kraft frei» ohne Tippen startet: Übung wählen, los.
   const [title, setTitle] = useState(() => t('free.defaultTitle'))
   const [query, setQuery] = useState('')
   const [picks, setPicks] = useState<FreePick[]>([])
+  const [removed, setRemoved] = useState<{ exercise: FreePick; index: number } | null>(null)
+  const [dragging, setDragging] = useState<string | null>(null)
 
   const hits = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -133,66 +138,106 @@ export function FreeBuildScreen() {
 
   if (off()) return <EmptyState title={t('plan.title')} body={t('plan.off')} />
 
-  const update = (i: number, patch: Partial<FreePick>) => setPicks(picks.map((p, j) => (j === i ? { ...p, ...patch } : p)))
+  const update = (i: number, patch: Partial<FreePick>) => setPicks((entries) => entries.map((p, j) => j === i ? { ...p, ...patch } : p))
+  const move = (id: string, to: number) => setPicks((entries) => {
+    const from = entries.findIndex((entry) => entry.exerciseId === id)
+    if (from < 0 || from === to || to < 0 || to >= entries.length) return entries
+    const next = [...entries]
+    next.splice(to, 0, ...next.splice(from, 1))
+    return next
+  })
+  const undo = () => {
+    if (!removed || picks.length >= MAX_FREE_EXERCISES || picks.some((entry) => entry.exerciseId === removed.exercise.exerciseId)) return
+    const next = [...picks]
+    next.splice(removed.index, 0, removed.exercise)
+    setPicks(next)
+    setRemoved(null)
+  }
   const start = () => {
     if (!canStartCustom(title, picks)) return
     navigate('/plan/frei', { state: { session: customSession(freeId(), title, picks) } })
   }
 
   return (
-    <div data-testid="free-build">
+    <div className="planning-layout" data-testid="free-build">
       <ScreenHeader eyebrow={t('start.title')} title={t('free.buildTitle')} intro={t('free.buildIntro')} />
-      <Panel className="mb-4">
-        <div className="space-y-3 px-4 py-4">
-          <label className="block text-[13px]">
-            <span className="label-tag">{t('free.name')}</span>
-            <input value={title} maxLength={60} onChange={(e) => setTitle(e.target.value)} data-testid="free-name" className={field} />
-          </label>
-          <label className="block text-[13px]">
-            <span className="label-tag">{t('free.search')}</span>
-            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} disabled={picks.length >= MAX_FREE_EXERCISES} data-testid="free-search" className={field} />
-          </label>
-          {!exercises && <p className="text-[13px] text-ink-secondary">{t('lib.loading')}</p>}
-          {hits.length > 0 && (
-            <ul className="divide-y divide-line rounded-md border border-line" data-testid="free-hits">
-              {hits.map((e) => (
-                <li key={e.id}>
-                  <button type="button" onClick={() => { setPicks([...picks, { exerciseId: e.id, name: e.name, sets: 3, reps: null }]); setQuery('') }} data-testid={`free-add-${e.id}`} className="flex min-h-12 w-full items-center gap-3 px-3 py-1.5 text-left text-[14px]">
-                    <Thumb src={libraryExerciseImage(e.id)} className="size-9" />
-                    <span className="min-w-0 flex-1 truncate">{e.name}</span>
-                    <Plus size={16} aria-hidden className="text-accent-text" />
-                  </button>
+      <div className="planning-pair mb-4">
+        <Panel>
+          <div className="space-y-3 px-4 py-4">
+            <label className="block text-[13px]">
+              <span className="label-tag">{t('free.name')}</span>
+              <input value={title} maxLength={60} onChange={(e) => setTitle(e.target.value)} data-testid="free-name" className={field} />
+            </label>
+            <label className="block text-[13px]">
+              <span className="label-tag">{t('free.search')}</span>
+              <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} disabled={picks.length >= MAX_FREE_EXERCISES} data-testid="free-search" className={field} />
+            </label>
+            {!exercises && <p role="status" className="text-sm text-ink-secondary">{t(exerciseError ? 'terraPlanning.plansUnavailable' : 'lib.loading')}</p>}
+            {exercises && query.trim().length >= 2 && hits.length === 0 && <p role="status" className="text-sm text-ink-secondary">{t('exlib.none')}</p>}
+            {hits.length > 0 && (
+              <ul className="divide-y divide-line rounded-md border border-line" data-testid="free-hits">
+                {hits.map((e) => (
+                  <li key={e.id}>
+                    <button type="button" onClick={() => { setPicks([...picks, { exerciseId: e.id, name: e.name, sets: 3, reps: null }]); setQuery('') }} data-testid={`free-add-${e.id}`} className="flex min-h-12 w-full items-center gap-3 px-3 py-1.5 text-left text-[14px]">
+                      <Thumb src={libraryExerciseImage(e.id)} className="size-9" />
+                      <span className="min-w-0 flex-1 truncate">{e.name}</span>
+                      <Plus size={16} aria-hidden className="text-accent-text" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </Panel>
+
+        <Panel data-testid="free-picks">
+          <PanelHeader title={t('free.exercises')} />
+          <div className="px-4 pb-4">
+            {picks.length === 0 && <p className="text-[14px] text-ink-secondary">{t('free.empty')}</p>}
+            <ul className="divide-y divide-line">
+              {picks.map((p, i) => (
+                <li key={p.exerciseId} className="planning-routine-item" data-testid={`free-pick-${p.exerciseId}`}
+                  onDragOver={(e) => { if (dragging) e.preventDefault() }}
+                  onDrop={(e) => { e.preventDefault(); if (dragging) move(dragging, i); setDragging(null) }}>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <span draggable={picks.length > 1} aria-hidden="true" className="grid min-h-11 w-7 shrink-0 cursor-grab place-items-center text-ink-muted"
+                        onDragStart={(e) => { e.dataTransfer.setData('text/plain', p.exerciseId); setDragging(p.exerciseId) }}
+                        onDragEnd={() => setDragging(null)}>
+                        <GripVertical size={17} />
+                      </span>
+                      <p className="text-base font-semibold">{p.name}</p>
+                    </div>
+                    <button type="button" aria-label={`${t('free.remove')}: ${p.name}`} onClick={() => { setRemoved({ exercise: p, index: i }); setPicks((entries) => entries.filter((entry) => entry.exerciseId !== p.exerciseId)) }} className="inline-flex size-11 shrink-0 items-center justify-center text-ink-muted"><X size={16} aria-hidden /></button>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {picks.length > 1 && <div className="flex">
+                      <Button type="button" variant="ghost" size="icon" aria-label={`${t('terraPlanning.moveUp')}: ${p.name}`} disabled={i === 0} onClick={() => move(p.exerciseId, i - 1)}><ArrowUp size={16} aria-hidden /></Button>
+                      <Button type="button" variant="ghost" size="icon" aria-label={`${t('terraPlanning.moveDown')}: ${p.name}`} disabled={i === picks.length - 1} onClick={() => move(p.exerciseId, i + 1)}><ArrowDown size={16} aria-hidden /></Button>
+                    </div>}
+                  <span className="flex items-center gap-1" role="group" aria-label={t('free.sets')}>
+                    <button type="button" aria-label={t('free.fewer')} onClick={() => update(i, { sets: Math.max(1, p.sets - 1) })} className="inline-flex size-11 items-center justify-center rounded-pill border border-line"><Minus size={14} aria-hidden /></button>
+                    <span className="readout w-14 text-center text-[13px]" data-testid={`free-sets-${i}`}>{t('free.setsN', { n: p.sets })}</span>
+                    <button type="button" aria-label={t('free.more')} onClick={() => update(i, { sets: Math.min(20, p.sets + 1) })} className="inline-flex size-11 items-center justify-center rounded-pill border border-line"><Plus size={14} aria-hidden /></button>
+                  </span>
+                  <input value={p.reps ?? ''} maxLength={20} placeholder={t('free.reps')} aria-label={t('free.reps')} onChange={(e) => update(i, { reps: e.target.value || null })} data-testid={`free-reps-${i}`} className="min-h-11 w-24 rounded-md border border-line bg-surface px-3 text-[16px]" />
+                  </div>
                 </li>
               ))}
             </ul>
-          )}
-        </div>
-      </Panel>
-
-      <Panel className="mb-4" data-testid="free-picks">
-        <PanelHeader title={t('free.exercises')} subtitle={`${picks.length} / ${MAX_FREE_EXERCISES}`} />
-        <div className="px-4 pb-4">
-          {picks.length === 0 && <p className="text-[14px] text-ink-secondary">{t('free.empty')}</p>}
-          <ul className="divide-y divide-line">
-            {picks.map((p, i) => (
-              <li key={p.exerciseId} className="flex flex-wrap items-center gap-2 py-2">
-                <span className="min-w-0 flex-1 basis-40 text-[14px]">{p.name}</span>
-                <span className="flex items-center gap-1" role="group" aria-label={t('free.sets')}>
-                  <button type="button" aria-label={t('free.fewer')} onClick={() => update(i, { sets: Math.max(1, p.sets - 1) })} className="inline-flex size-11 items-center justify-center rounded-pill border border-line"><Minus size={14} aria-hidden /></button>
-                  <span className="readout w-14 text-center text-[13px]" data-testid={`free-sets-${i}`}>{t('free.setsN', { n: p.sets })}</span>
-                  <button type="button" aria-label={t('free.more')} onClick={() => update(i, { sets: Math.min(20, p.sets + 1) })} className="inline-flex size-11 items-center justify-center rounded-pill border border-line"><Plus size={14} aria-hidden /></button>
-                </span>
-                <input value={p.reps ?? ''} maxLength={20} placeholder={t('free.reps')} aria-label={t('free.reps')} onChange={(e) => update(i, { reps: e.target.value || null })} data-testid={`free-reps-${i}`} className="min-h-11 w-24 rounded-md border border-line bg-surface px-3 text-[16px]" />
-                <button type="button" aria-label={t('free.remove')} onClick={() => setPicks(picks.filter((_, j) => j !== i))} className="inline-flex size-11 items-center justify-center text-ink-muted"><X size={16} aria-hidden /></button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Panel>
-
-      <button type="button" onClick={start} disabled={!canStartCustom(title, picks)} data-testid="free-build-start" className="min-h-11 rounded-pill bg-accent px-6 text-[13px] font-semibold text-accent-ink disabled:opacity-45">
-        {t('free.start')}
-      </button>
+            {removed && !picks.some((entry) => entry.exerciseId === removed.exercise.exerciseId) && (
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-md bg-surface-raised px-3 text-sm" role="status">
+                <span>{t('terraPlanning.removed', { exercise: removed.exercise.name })}</span>
+                <Button type="button" variant="ghost" disabled={picks.length >= MAX_FREE_EXERCISES} onClick={undo}>{t('terraPlanning.undo')}</Button>
+              </div>
+            )}
+          </div>
+        </Panel>
+      </div>
+      <div className="planning-builder-actions panel">
+        <p className="text-sm text-ink-secondary" role="status">{t('free.exercises')} <span className="readout text-ink">{picks.length}/{MAX_FREE_EXERCISES}</span></p>
+        <Button type="button" onClick={start} disabled={!canStartCustom(title, picks)} data-testid="free-build-start" variant="primary">{t('free.start')}</Button>
+      </div>
     </div>
   )
 }
@@ -204,24 +249,24 @@ export function FreePlayerScreen() {
   const { trainingBlocks, logFreeSession, workouts } = useAppData()
   const navState = location.state as { session?: StoredPlannedSession; camera?: boolean } | null
   const fromNav = navState?.session ?? null
-  const [resumed] = useState(() => {
+  const resumed = useMemo(() => {
     const raw = readActiveWorkout()
     const d = raw?.kind === 'free' ? (raw.data as { session?: StoredPlannedSession; logger?: SetLoggerState } | null) : null
     return d?.session && Array.isArray(d.session.blocks) && (!fromNav || fromNav.id === d.session.id) ? d : null
-  })
+  }, [fromNav, location.key])
   const session = fromNav ?? resumed?.session ?? null
   const { exercises } = useLibrary(session != null)
   const [log, setLog] = useState<{ sets: SetLogEntry[]; swaps: Swap[] }>({ sets: [], swaps: [] })
   const [minutes, setMinutes] = useState<number | null>(null)
   const [rpe, setRpe] = useState<number | null>(null)
   const [card] = useState(startWithCard)
-  const run = useWorkoutSession({ kind: 'free', title: session ? sessionName(session, t) : '', path: session ? '/plan/frei' : null, data: session ? { session } : undefined })
+  const run = useWorkoutSession({ kind: 'free', title: session ? sessionName(session, t) : '', path: session ? '/plan/frei' : null, data: session ? { session } : undefined, instanceId: session?.id })
 
   if (off()) return <EmptyState title={t('plan.title')} body={t('plan.off')} />
   if (!session) return <EmptyState title={t('free.eyebrow')} body={t('free.lost')} action={<Link to="/plan/start" className="inline-flex min-h-11 items-center text-accent-text underline">{t('start.title')}</Link>} />
 
   const save = () => {
-    if (rpe == null) return
+    if (rpe == null || run.conflict) return
     const today = new Date().toISOString().slice(0, 10)
     const durationMin = Math.min(600, Math.max(1, minutes ?? (run.workout ? measuredMinutes(run.workout, Date.now()) : 30)))
     const summary = summarizeSession(log.sets, workouts, (id) => REGISTRY_TO_LEGACY[id])
@@ -232,25 +277,24 @@ export function FreePlayerScreen() {
   }
 
   return (
-    <div data-testid="free-player" className="scope-dark -mx-4 -mt-5 min-h-dvh px-4 pb-8 sm:mx-0 sm:mt-0 sm:min-h-0 sm:rounded-2xl sm:px-6">
-      <div className="relative -mx-4 h-[220px] overflow-hidden sm:-mx-6 sm:rounded-t-2xl">
-        <img src={session.blocks.length ? sessionImage(session) : AREA_IMAGES.training} alt="" decoding="async" className="size-full object-cover" />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(0deg, var(--plane) 4%, rgba(11,16,20,.25) 60%, rgba(11,16,20,.6))' }} />
-        <Link to="/plan/start" aria-label={t('look.player.close')} className="absolute top-3 left-2 inline-flex size-11 items-center justify-center rounded-pill text-ink">
+    <div data-testid="free-player" className="scope-dark terra-workout-card -mx-4 -mt-5 min-h-dvh px-4 pb-8 sm:mx-0 sm:mt-0 sm:min-h-0 sm:rounded-2xl sm:px-6">
+      <div className="terra-workout-card-top">
+        <Link to="/plan/start" aria-label={t('look.player.close')} className="terra-stage-control">
           <X size={20} aria-hidden />
         </Link>
+        {run.workout && <p className="readout text-[14px] text-ink-secondary" data-testid="player-elapsed">{t('workout.running', { time: formatClock(run.elapsedS) })}</p>}
       </div>
-      <header className="relative -mt-16 mb-4">
-        {run.workout && <p className="label-tag mb-1 !text-accent-text" data-testid="player-elapsed">{t('workout.running', { time: formatClock(run.elapsedS) })}</p>}
+      <header className="mb-5">
         <span className="label-tag">{t('free.eyebrow')} · {sessionSource(session, t)}</span>
-        <h1 className="mt-1 font-display text-[36px] leading-none font-bold">{sessionName(session, t)}</h1>
+        <h1 className="mt-1 text-[clamp(1.75rem,5vw,2.4rem)] leading-tight font-bold">{sessionName(session, t)}</h1>
         <p className="mt-2 text-[12px] text-ink-secondary">{t('free.noSlot')}</p>
       </header>
       {run.conflict && <WorkoutConflict other={run.conflict} onReplace={() => run.replace({ session })} />}
       <Panel className="mb-4">
         <div className="px-4 py-4">
           {session.blocks.map((b, i) => (b.type === 'library_exercise' || b.type === 'strength' || b.type === 'exercise' ? null : <p key={i} className="text-[14px]">{blockText(b, t)}</p>))}
-          <SetLogger
+          {!run.conflict && <SetLogger
+            key={session.id}
             elapsedS={run.workout ? run.elapsedS : null}
             session={session}
             exercises={exercises}
@@ -265,14 +309,14 @@ export function FreePlayerScreen() {
             onChange={(next) => {
               setLog(next)
               // Sätze mit im Zwischenstand: gesichert, falls die Einheit vergessen wird (A8).
-              if (run.workout) run.setData({ session, logger: next.logger, sets: next.sets })
+              run.setData({ session, logger: next.logger, sets: next.sets })
             }}
-          />
+          />}
         </div>
       </Panel>
       <Panel data-testid="free-finish">
         <PanelHeader title={t('player.finish')} />
-        <div className="space-y-3 px-4 pb-4">
+        <div className="scope-stone space-y-3 px-4 pb-4">
           <label className="block text-[13px]">
             <span className="label-tag">{t('player.minutes')}</span>
             <input type="number" inputMode="numeric" min={1} max={600} value={minutes ?? ''} placeholder={run.workout ? String(measuredMinutes(run.workout, run.now)) : undefined} onChange={(e) => setMinutes(e.target.value === '' ? null : Number(e.target.value))} data-testid="free-minutes" className="mt-1.5 min-h-11 w-28 rounded-md border border-line bg-surface px-3 text-[16px]" />
@@ -287,7 +331,7 @@ export function FreePlayerScreen() {
               ))}
             </div>
           </div>
-          <button type="button" data-testid="free-save" disabled={rpe == null} onClick={save} className="min-h-11 rounded-pill bg-accent px-6 text-[13px] font-semibold text-accent-ink disabled:opacity-45">
+          <button type="button" data-testid="free-save" disabled={rpe == null || !!run.conflict} onClick={save} className="terra-stage-primary">
             {t('free.save')}
           </button>
         </div>

@@ -21,6 +21,8 @@ import type { StoredTrainingBlock } from '@/lib/store/localStore'
 import { downloadFile } from '@/lib/export/csv'
 import { CalendarFeedPanel } from '@/features/plan/CalendarFeedPanel'
 import { cn } from '@/lib/utils'
+import { useLocale } from '@/features/shared/useLocale'
+import './terra-planning.css'
 
 /**
  * Plankalender: die Einheiten des Blocks mit echtem Datum — Woche, Monat, Phase.
@@ -63,7 +65,7 @@ function Card({ o, picked, missed, onPick }: { o: Occurrence; picked: boolean; m
       aria-pressed={picked}
       data-testid={`cal-session-${s.id}`}
       data-planned={o.planned}
-      className={cn('w-full rounded-md border px-3 py-2 text-left', picked ? 'border-accent bg-accent-quiet' : 'border-line bg-surface-raised', o.done && 'opacity-70', missed && 'border-dashed border-warning')}
+      className={cn('min-h-11 w-full rounded-md border px-3 py-2 text-left', picked ? 'border-accent bg-accent-quiet' : 'border-line bg-surface-raised', o.done && 'opacity-70', missed && 'border-dashed border-warning')}
     >
       <span className="flex items-center gap-2 font-display text-[14px] font-bold">
         {o.done && <Check size={14} aria-label={t('cal.done')} />}
@@ -83,6 +85,7 @@ function Card({ o, picked, missed, onPick }: { o: Occurrence; picked: boolean; m
 
 export function PlanCalendarScreen() {
   const { t } = useTranslation()
+  const locale = useLocale()
   const { trainingBlocks, saveTrainingBlock: saveLocal, testDays, data } = useAppData()
   // Zugewiesener Block: Verschiebungen dem Trainer melden, wenn der Athlet es freigegeben hat (Bereich 17).
   const saveTrainingBlock = (b: StoredTrainingBlock) => {
@@ -105,13 +108,12 @@ export function PlanCalendarScreen() {
   const [exported, setExported] = useState<{ changed: number; cancelled: number } | null>(null)
 
   if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
-  if (!block) return <EmptyState title={t('cal.title')} body={t('cal.noBlock')} action={<Link to="/plan/waehlen" className="text-accent-text underline">{t('planHub.empty.cta')}</Link>} />
 
-  const end = blockEndDay(block)
-  const shown = anchor ?? (today < block.startDay ? block.startDay : today > end ? end : today)
-  const all = occurrences(block, today)
+  const end = block ? blockEndDay(block) : today
+  const shown = anchor ?? (block && today < block.startDay ? block.startDay : today > end ? end : today)
+  const all = block ? occurrences(block, today) : []
   const picked = all.find((o) => keyOf(o) === pickedKey) ?? null
-  const missed = missedOccurrences(block, today)
+  const missed = block ? missedOccurrences(block, today) : []
   const isMissed = (o: Occurrence) => !o.done && o.date < today
   const recurring = picked != null && picked.session.weekFrom !== picked.session.weekTo
 
@@ -136,7 +138,7 @@ export function PlanCalendarScreen() {
   const timeValue = timeDraft === undefined ? undefined : timeDraft === '' ? null : timeDraft
   const timeChanged = picked != null && timeValue !== undefined && timeValue !== picked.time
   const confirm = () => {
-    if (!picked || (target == null && !timeChanged)) return
+    if (!block || !picked || (target == null && !timeChanged)) return
     const now = new Date().toISOString()
     if (target == null) {
       // Nur die Uhrzeit dieses Termins.
@@ -158,13 +160,14 @@ export function PlanCalendarScreen() {
     reset()
   }
   const catchUp = (o: Occurrence) => {
+    if (!block) return
     const r = moveOccurrence(block, o.session.id, o.planned, today, today, new Date().toISOString())
     if (!r.ok) return setError(t(`cal.err.${r.error}`))
     saveTrainingBlock(r.block)
     setAnchor(today)
   }
   const unmove = () => {
-    if (!picked) return
+    if (!block || !picked) return
     saveTrainingBlock(resetOccurrence(block, picked.session.id, picked.planned, new Date().toISOString()))
     reset()
   }
@@ -177,8 +180,8 @@ export function PlanCalendarScreen() {
   }
   // Kalenderdatei (Schema 47: Uhrzeit als Wanduhrzeit mit TZID der Gerätezeitzone, Alarm nach der Erinnerung des Blocks).
   // Feste UID je Termin, SEQUENCE/LAST-MODIFIED aus dem Merkzettel des letzten Exports (lib/export/icsSync.ts).
-  const uidOf = (o: Occurrence) => planEventUid(block.id, o.session.id, o.planned, o.week, block.rotation === true)
-  const alarm = block.reminder ? { minutesBefore: block.reminder.leadMin, dayAt: block.reminder.dayAt } : null
+  const uidOf = (o: Occurrence) => planEventUid(block?.id ?? '', o.session.id, o.planned, o.week, block?.rotation === true)
+  const alarm = block?.reminder ? { minutesBefore: block.reminder.leadMin, dayAt: block.reminder.dayAt } : null
   const icsEvents: PlanIcsEvent[] = all.filter((o) => !o.done && o.date >= today).map((o) => ({ uid: uidOf(o), date: o.date, title: sessionName(o.session, t), description: [t(`plan.intent.${o.session.primaryIntent}`), o.session.plannedDurationMin != null ? t('cal.minutes', { n: o.session.plannedDurationMin }) : ''].filter(Boolean).join(' · '), time: o.time ?? null, durationMin: o.session.plannedDurationMin, alarm }))
   const keepUids = new Set(all.map(uidOf))
   const lastExport = readExportRecord()
@@ -193,37 +196,45 @@ export function PlanCalendarScreen() {
 
   const monday = mondayOf(shown)
   const eventSources = { competition: data.profile.competition, testDays, assessments: data.assessments, results: data.results, settings: reminderSettingsOf(data.profile) }
-  const week = blockWeek(block, monday)
-  const weekLabel = typeof week === 'number' ? t('cal.weekOf', { n: week, of: block.weeks }) : week === 'before' ? t('cal.beforeBlock') : t('cal.afterBlock')
-  const warnings = picked && target && !series ? moveWarnings(block, picked.session.id, picked.planned, target) : []
+  const week = block ? blockWeek(block, monday) : null
+  const weekLabel = typeof week === 'number' && block ? t('cal.weekOf', { n: week, of: block.weeks }) : week == null ? t('cal.v.week') : week === 'before' ? t('cal.beforeBlock') : t('cal.afterBlock')
+  const warnings = block && picked && target && !series ? moveWarnings(block, picked.session.id, picked.planned, target) : []
 
-  const dayCell = (c: CalendarDay) => (
-    <li
-      key={c.date}
-      data-testid={`cal-day-${c.weekday}`}
-      data-date={c.date}
-      onDragOver={(e) => e.preventDefault()}
-      onDrop={(e) => dropOn(c.date, e.dataTransfer.getData('text/plain'))}
-      className={cn('rounded-md border border-line p-2', c.date === today && 'border-accent', target === c.date && 'bg-accent-quiet')}
-    >
-      <div className="mb-1.5 flex items-center justify-between gap-2">
-        <span className="label-tag">
-          {t(`plan.day.${c.weekday}`)} · {dm(c.date)}
-          {c.date === today && <span className="ml-1.5 text-accent-text">{t('cal.today')}</span>}
-          {block.eventDay === c.date && <span className="ml-1.5 text-warning" data-testid="cal-event">{t('cal.event')}</span>}
-        </span>
-        {picked && picked.date !== c.date && c.date >= today && (
-          <button type="button" data-testid={`cal-move-${c.weekday}`} aria-pressed={target === c.date} onClick={() => pickTarget(c.date)} className={cn('min-h-9 rounded-pill border px-3 text-[12px]', target === c.date ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')}>
-            {t('cal.moveHere')}
-          </button>
-        )}
-      </div>
-      {(events.get(c.date) ?? []).length > 0 && <div className="mb-1.5 flex flex-wrap gap-1.5" data-testid={`cal-events-${c.date}`}>{(events.get(c.date) ?? []).map((e) => <EventChip key={`${e.kind}${e.ref ?? ''}`} e={e} />)}</div>}
-      <div className="space-y-1.5">
-        {c.items.length === 0 ? <p className="text-[12px] text-ink-muted">{t('cal.rest')}</p> : c.items.map((o) => <Card key={keyOf(o)} o={o} picked={keyOf(o) === pickedKey} missed={isMissed(o)} onPick={() => choose(o)} />)}
-      </div>
-    </li>
-  )
+  const dayCell = (c: CalendarDay) => {
+    const dayEvents = events.get(c.date) ?? []
+    return (
+      <li
+        key={c.date}
+        data-testid={`cal-day-${c.weekday}`}
+        data-date={c.date}
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={(e) => dropOn(c.date, e.dataTransfer.getData('text/plain'))}
+        className={cn('planning-calendar-day', target === c.date && 'bg-accent-quiet')}
+        aria-current={c.date === today ? 'date' : undefined}
+      >
+        <div className="planning-calendar-date">
+          <time dateTime={c.date} className="readout text-base font-semibold">{dm(c.date)}</time>
+          <span className="text-xs text-ink-secondary">{t(`plan.day.${c.weekday}`)}</span>
+          {c.date === today && <span className="font-semibold text-accent-text">{t('cal.today')}</span>}
+          {block?.eventDay === c.date && <span className="text-warning" data-testid="cal-event">{t('cal.event')}</span>}
+        </div>
+        <div className="min-w-0 space-y-2">
+          {picked && picked.date !== c.date && c.date >= today && (
+            <button type="button" data-testid={`cal-move-${c.weekday}`} aria-pressed={target === c.date} onClick={() => pickTarget(c.date)} className={cn('min-h-11 rounded-md border px-3 text-[12px]', target === c.date ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')}>
+              {t('cal.moveHere')}
+            </button>
+          )}
+          {dayEvents.length > 0 && (
+            <div className="flex flex-wrap gap-1.5" data-testid={`cal-events-${c.date}`}>
+              {dayEvents.map((e) => <EventChip key={`${e.kind}${e.ref ?? ''}`} e={e} />)}
+            </div>
+          )}
+          {block && c.items.length === 0 && dayEvents.length === 0 && <p className="text-xs text-ink-muted">{t('cal.rest')}</p>}
+          {c.items.map((o) => <Card key={keyOf(o)} o={o} picked={keyOf(o) === pickedKey} missed={isMissed(o)} onPick={() => choose(o)} />)}
+        </div>
+      </li>
+    )
+  }
 
   const monthFirst = `${shown.slice(0, 7)}-01`
   const monthStart = mondayOf(monthFirst)
@@ -237,24 +248,33 @@ export function PlanCalendarScreen() {
     d.setUTCMonth(d.getUTCMonth() - 1)
     return d.toISOString().slice(0, 10)
   })()
-  const monthDays = calendarDays(block, monthStart, Math.ceil((Date.parse(`${nextMonth}T00:00:00Z`) - Date.parse(`${monthStart}T00:00:00Z`)) / 86_400_000 / 7) * 7, today)
+  const days = (from: string, count: number) => block ? calendarDays(block, from, count, today) : Array.from({ length: count }, (_, i): CalendarDay => {
+    const date = addDays(from, i)
+    return { date, weekday: weekdayOf(date), items: [] }
+  })
+  const monthDays = days(monthStart, Math.ceil((Date.parse(`${nextMonth}T00:00:00Z`) - Date.parse(`${monthStart}T00:00:00Z`)) / 86_400_000 / 7) * 7)
 
   const rangeFrom = view === 'month' ? monthStart : monday
   const rangeTo = view === 'month' ? addDays(monthStart, monthDays.length - 1) : addDays(monday, 6)
-  const events = calendarEvents(eventSources, rangeFrom, rangeTo, today, block.eventDay)
+  const events = calendarEvents(eventSources, rangeFrom, rangeTo, today, block?.eventDay)
 
   return (
-    <div data-testid="plan-calendar">
+    <div className="planning-layout" data-testid="plan-calendar">
       <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('cal.title')} intro={t('cal.intro')} />
-      <div className="mb-3"><ReviewMark state={review} testId="cal-unreviewed" /></div>
+      {block ? <div className="mb-3"><ReviewMark state={review} testId="cal-unreviewed" /></div> : (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3" data-testid="cal-no-block">
+          <p className="text-sm text-ink-secondary">{t('cal.noBlock')}</p>
+          <Link to="/plan/waehlen" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent-text">{t('planHub.empty.cta')}</Link>
+        </div>
+      )}
       <div className="mb-3 flex flex-wrap items-center gap-2" role="group" aria-label={t('cal.view')}>
-        {VIEWS.map((v) => (
+        {VIEWS.filter((v) => block || v !== 'phase').map((v) => (
           <button key={v} type="button" aria-pressed={view === v} data-testid={`cal-view-${v}`} onClick={() => setView(v)} className={cn('min-h-11 rounded-pill border px-4 text-[13px]', view === v ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')}>
             {t(`cal.v.${v}`)}
           </button>
         ))}
         <button type="button" onClick={() => setAnchor(today)} data-testid="cal-today" className="min-h-11 rounded-pill border border-line px-4 text-[13px]">{t('cal.today')}</button>
-        <button type="button" onClick={exportIcs} data-testid="cal-ics" className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-line px-4 text-[13px]"><CalendarArrowDown size={16} aria-hidden />{t('cal.ics')}</button>
+        {block && <button type="button" onClick={exportIcs} data-testid="cal-ics" className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-line px-4 text-[13px]"><CalendarArrowDown size={16} aria-hidden />{t('cal.ics')}</button>}
       </div>
 
       {pending && (
@@ -296,7 +316,7 @@ export function PlanCalendarScreen() {
             <p className="text-center font-display text-[16px] font-bold" data-testid="cal-week">{weekLabel}<span className="block text-[12px] font-normal text-ink-secondary">{dm(monday)}–{dm(addDays(monday, 6))}</span></p>
             <button type="button" aria-label={t('cal.next')} onClick={() => setAnchor(addDays(monday, 7))} data-testid="cal-next" className="min-h-11 min-w-11"><ChevronRight size={20} /></button>
           </div>
-          <ul className="space-y-2">{calendarDays(block, monday, 7, today).map(dayCell)}</ul>
+          <ul className="planning-calendar-agenda panel">{days(monday, 7).map(dayCell)}</ul>
         </>
       )}
 
@@ -304,7 +324,7 @@ export function PlanCalendarScreen() {
         <div data-testid="cal-month">
           <div className="mb-3 flex items-center justify-between">
             <button type="button" aria-label={t('cal.prevMonth')} onClick={() => setAnchor(prevMonth)} data-testid="cal-prev-month" className="min-h-11 min-w-11"><ChevronLeft size={20} /></button>
-            <p className="font-display text-[16px] font-bold" data-testid="cal-month-label">{new Date(`${monthFirst}T00:00:00Z`).toLocaleDateString(undefined, { month: 'long', year: 'numeric', timeZone: 'UTC' })}</p>
+            <p className="font-display text-[16px] font-bold" data-testid="cal-month-label">{new Date(`${monthFirst}T00:00:00Z`).toLocaleDateString(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' })}</p>
             <button type="button" aria-label={t('cal.nextMonth')} onClick={() => setAnchor(nextMonth)} data-testid="cal-next-month" className="min-h-11 min-w-11"><ChevronRight size={20} /></button>
           </div>
           <div className="mb-1 grid grid-cols-7 gap-1 text-center text-[11px] text-ink-secondary">{[1, 2, 3, 4, 5, 6, 7].map((d) => <span key={d}>{t(`plan.day.${d}`)}</span>)}</div>
@@ -320,10 +340,11 @@ export function PlanCalendarScreen() {
                   onDragOver={(e) => e.preventDefault()}
                   onDrop={(e) => dropOn(c.date, e.dataTransfer.getData('text/plain'))}
                   onClick={() => (canTarget ? pickTarget(c.date) : (setAnchor(c.date), setView('week')))}
+                  aria-current={c.date === today ? 'date' : undefined}
                   aria-label={`${t(`plan.day.${c.weekday}`)} ${c.date}${c.items.length ? ` · ${c.items.length}` : ''}${(events.get(c.date) ?? []).map((e) => ` · ${t(`cal.ev.${e.kind}`)}`).join('')}`}
                   className={cn('flex min-h-14 flex-col items-center justify-between rounded-md border p-1 text-[11px]', c.date === today ? 'border-accent' : 'border-line', !inMonth && 'opacity-40', target === c.date && 'bg-accent-quiet', canTarget && 'border-dashed')}
                 >
-                  <span className={cn(block.eventDay === c.date && 'font-bold text-warning')}>{c.date.slice(8, 10)}</span>
+                  <span className={cn(block?.eventDay === c.date && 'font-bold text-warning')}>{c.date.slice(8, 10)}</span>
                   {(events.get(c.date) ?? []).length > 0 && <span className="flex gap-0.5" data-testid={`cal-mev-${c.date}`}>{(events.get(c.date) ?? []).map((e) => <span key={`${e.kind}${e.ref ?? ''}`} className={cn('h-1.5 w-1.5', e.kind === 'competition' ? 'bg-warning' : 'bg-accent')} aria-hidden />)}</span>}
                   <span className="flex flex-wrap justify-center gap-0.5">
                     {c.items.map((o) => <span key={keyOf(o)} className={cn('h-2 w-2 rounded-full', o.done ? 'bg-accent' : isMissed(o) ? 'border border-warning' : 'border border-accent', o.session.highIntensity && !o.done && 'bg-accent/40')} />)}
@@ -336,7 +357,7 @@ export function PlanCalendarScreen() {
         </div>
       )}
 
-      {view === 'phase' && (
+      {view === 'phase' && block && (
         <Panel data-testid="cal-phase">
           <PanelHeader title={t(`plan.phase.${block.phase}`)} />
           <ul>
@@ -357,7 +378,7 @@ export function PlanCalendarScreen() {
       )}
 
       {/* Kalender-Abo (webcal): eine Richtung, braucht Konto und Netz. */}
-      <CalendarFeedPanel block={block} />
+      {block && <CalendarFeedPanel block={block} />}
 
       {/*
         Das Verschiebe-Feld klebt knapp über der Navigationsleiste (am Desktop,
@@ -370,7 +391,7 @@ export function PlanCalendarScreen() {
         zusammen mit `bottom-24` schob das das Feld fest um 96 px nach oben —
         über die letzte Monatszeile, genau die Tage, die man antippen will.
       */}
-      {(picked || error) && (
+      {block && (picked || error) && (
         <div className="sticky bottom-[calc(var(--bottom-nav-h)+env(safe-area-inset-bottom)+0.5rem)] z-10 mt-4 lg:bottom-4 [@media(max-height:560px)]:static" data-testid="cal-move-frame">
         <Panel float className="border-accent" data-testid="cal-move">
           <div className="space-y-2 px-4 py-4">

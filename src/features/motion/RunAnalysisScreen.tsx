@@ -133,7 +133,7 @@ export function RunAnalysisScreen() {
       <ScreenHeader eyebrow={t('gait.eyebrow')} title={t('gait.title')} intro={t('gait.intro')} image={AREA_IMAGES.runs} />
 
       {/* Vorschau des Videos während der Auswertung; das Bild bleibt auf dem Gerät. */}
-      <video ref={videoRef} muted playsInline aria-hidden className={phase.step === 'reading' ? 'mx-auto max-h-56 rounded-2xl bg-black' : 'hidden'} />
+      <video ref={videoRef} muted playsInline aria-hidden className={phase.step === 'reading' ? 'scope-dark mx-auto max-h-56 max-w-full rounded-lg bg-surface-sunken' : 'hidden'} />
 
       {phase.step === 'idle' && <Start onFile={run} speedKmh={speedKmh} onSpeed={setSpeedKmh} />}
 
@@ -196,13 +196,13 @@ function Start({ onFile, speedKmh, onSpeed }: { onFile: (f: File) => void; speed
         <Row title={t('gait.record.length', { seconds: 5, max: VIDEO_MAX_SECONDS })} />
         <Row title={t('gait.record.fps')} sub={t('gait.record.fpsWhy', { fps: GAIT_MIN_FPS.contact })} />
       </RowGroup>
-      <div className="grid grid-cols-2 gap-2">
-        <label className="flex min-h-[76px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl bg-surface px-2 py-2.5 text-center text-[13px] font-semibold" data-testid="gait-record">
+      <div className="scope-dark kydon-stage grid grid-cols-1 gap-3 p-3 sm:grid-cols-2">
+        <label className="flex min-h-[76px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-md border border-line-strong bg-surface px-3 py-3 text-center text-[14px] font-semibold focus-within:outline-2 focus-within:outline-focus" data-testid="gait-record">
           <Camera size={20} aria-hidden className="text-accent-text" />
           {t('gait.recordButton')}
           <input type="file" accept="video/*" capture="environment" className="sr-only" onChange={pick} />
         </label>
-        <label className="flex min-h-[76px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl bg-surface px-2 py-2.5 text-center text-[13px] font-semibold" data-testid="gait-choose">
+        <label className="flex min-h-[76px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-md border border-line-strong bg-surface px-3 py-3 text-center text-[14px] font-semibold focus-within:outline-2 focus-within:outline-focus" data-testid="gait-choose">
           <Film size={20} aria-hidden className="text-accent-text" />
           {t('gait.chooseButton')}
           <input type="file" accept="video/*" className="sr-only" onChange={pick} data-testid="gait-file" />
@@ -219,10 +219,10 @@ function Progress({ phase, onCancel }: { phase: Phase; onCancel: () => void }) {
   const share = phase.step === 'reading' || phase.step === 'band' ? phase.share : 0
   const label = phase.step === 'model' ? t('gait.progress.model') : phase.step === 'reading' ? t('gait.progress.reading') : t('gait.progress.band')
   return (
-    <section className="panel px-4 py-4" data-testid="gait-progress" aria-live="polite">
+    <section className="scope-dark kydon-stage panel px-4 py-4" data-testid="gait-progress" aria-live="polite">
       <p className="text-[15px] text-ink">{label}</p>
-      <div className="mt-3 h-1.5 overflow-hidden rounded-pill bg-surface-sunken" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(share * 100)} aria-label={label}>
-        <div className="h-full bg-accent transition-[width]" style={{ width: `${Math.round(share * 100)}%` }} />
+      <div className="mt-3 h-1.5 overflow-hidden rounded-pill bg-surface-sunken" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={phase.step === 'model' ? undefined : Math.round(share * 100)} aria-label={label}>
+        <div className="h-full bg-accent" style={{ width: `${Math.round(share * 100)}%` }} />
       </div>
       <p className="mt-2 text-[12px] text-ink-muted">{t('gait.progress.onDevice')}</p>
       <div className="mt-3">
@@ -258,7 +258,7 @@ function Result({ phase, speedKmh, onSpeed, onAgain, onHow, onSave }: {
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-2" data-testid="gait-stats">
+      <div className="scope-stone kydon-data grid grid-cols-2 gap-2 p-3" data-testid="gait-stats">
         <Stat value={report.cadence.shown ? n0(report.cadence.value) : '—'} label={t('gait.cadence.unit')} testId="gait-cadence" />
         <Stat value={n0(report.frameRate)} label={t('gait.fpsLabel')} testId="gait-fps" />
       </div>

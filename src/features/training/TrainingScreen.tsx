@@ -30,6 +30,7 @@ import { WorkoutEditor } from './WorkoutEditor'
 import { MuscleBars } from './MuscleBars'
 import { E1rmTrend } from './E1rmTrend'
 import { WorkoutImportPanel } from './WorkoutImportPanel'
+import '../plan/terra-planning.css'
 
 // Die Körperumrisse (rund 100 KB) kommen erst, wenn die Karte gezeigt wird.
 const MuscleMap = lazy(() => import('./MuscleMap'))
@@ -85,7 +86,7 @@ export function TrainingScreen() {
     t('training.untitled')
 
   return (
-    <>
+    <div className="planning-layout">
       <ScreenHeader
         eyebrow={t('training.eyebrow')}
         title={t('training.title')}
@@ -114,7 +115,7 @@ export function TrainingScreen() {
         </Panel>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
+      <div className="planning-log">
         <div className="space-y-4">
           <Panel>
             <PanelHeader title={t('training.list.title')} note={t('training.list.why')} />
@@ -125,8 +126,8 @@ export function TrainingScreen() {
                 {sorted.map((w) => (
                   <li key={w.id} className="flex items-center justify-between gap-3 px-4 py-3">
                     <Thumb src={workoutImage(w)} />
-                    <button type="button" className="min-w-0 flex-1 text-left" onClick={() => setEditing(w)} aria-label={`${t('training.list.edit')}: ${nameOf(w)}`}>
-                      <p className="truncate font-display text-[15px] font-bold uppercase tracking-[0.04em]">{nameOf(w)}</p>
+                    <button type="button" className="min-h-11 min-w-0 flex-1 text-left" onClick={() => setEditing(w)} aria-label={`${t('training.list.edit')}: ${nameOf(w)}`}>
+                      <p className="break-words text-base font-semibold">{nameOf(w)}</p>
                       <p className="text-[12px] text-ink-muted">
                         {formatDate(`${w.day}T12:00:00Z`, locale)} · {t('training.list.sets', { count: workoutSetCount(w) })} ·{' '}
                         <span className="readout">{formatNumber(workoutVolume(w), locale, 0)}</span> kg·Wdh
@@ -184,7 +185,7 @@ export function TrainingScreen() {
         </div>
 
         <div className="space-y-4">
-          <Panel>
+          <Panel className="scope-stone bg-surface">
             <PanelHeader title={t('training.week.title')} note={t('training.week.why')} />
             <div className="grid grid-cols-2 divide-x divide-line">
               <StatTile label={t('training.week.sets')} value={String(weekSets)} />
@@ -226,6 +227,6 @@ export function TrainingScreen() {
           </Panel>
         </div>
       </div>
-    </>
+    </div>
   )
 }

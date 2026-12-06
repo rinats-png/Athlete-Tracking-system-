@@ -1,4 +1,26 @@
 {
+  "terraAuth": {
+    "showPassword": "Mostrar caracteres",
+    "hidePassword": "Ocultar caracteres"
+  },
+  "terra": {
+    "loading": "Cargando…",
+    "routeError": "Esta página no está disponible ahora",
+    "routeErrorHint": "Inténtalo de nuevo o vuelve a Hoy.",
+    "retry": "Volver a intentar",
+    "offline": "Sin conexión · Las funciones de red no están disponibles temporalmente.",
+    "resume": "Reanudar entrenamiento",
+    "testNav": "Pruebas",
+    "rest": "Día de descanso previsto",
+    "calendar": "Abrir calendario",
+    "latest": "Última medición",
+    "startValue": "Valor inicial",
+    "measurementDetails": "Ver medición",
+    "noMeasurement": "Aquí aparecerá tu primera medición.",
+    "reduceMotion": "Reducir movimiento",
+    "reduceMotionHint": "Además de la configuración del sistema",
+    "navSoundHint": "Dos tonos suaves al elegir."
+  },
   "app": {
     "name": "Kydon",
     "tagline": "Diagnóstico del rendimiento",
@@ -1202,8 +1224,10 @@
   "change": {
     "title": "Cambio",
     "first": "Esta es tu primera medición en este test. A partir de la segunda aparece aquí el cambio.",
-    "sincePrevious": "frente a la medición de hace {{days}} días",
-    "unknownError": "Aún no se sabe cuánto varían tus valores en este test de un día a otro. Tras {{count}} mediciones más, la app podrá decir si un cambio supera esa variación.",
+    "sincePrevious_one": "respecto a la medición de hace {{count}} día",
+    "sincePrevious_other": "frente a la medición de hace {{count}} días",
+    "unknownError_one": "Aún no se sabe cuánto varían tus valores en este test de un día a otro. Tras {{count}} medición más, la app podrá decir si un cambio supera esa variación.",
+    "unknownError_other": "Aún no se sabe cuánto varían tus valores en este test de un día a otro. Tras {{count}} mediciones más, la app podrá decir si un cambio supera esa variación.",
     "verdict": {
       "better": "Es más de lo necesario para constatar un cambio real: con tu variación habitual del {{error}} % en este test (de {{points}} mediciones), cuenta a partir del {{detectable}} %. La mejora se sostiene.",
       "worse": "Es más de lo necesario para constatar un cambio real: con tu variación habitual del {{error}} % (de {{points}} mediciones), cuenta a partir del {{detectable}} %. El descenso no es ruido de medición.",

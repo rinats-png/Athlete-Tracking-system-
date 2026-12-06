@@ -97,7 +97,7 @@ export function HistoryHome() {
       {/* Die Journey steht vor den Zahlen: sie beantwortet «was ist
           passiert», die Kurve darunter «wie genau». */}
       {nodes.length >= 2 && (
-        <Panel float className="rise mb-4">
+        <Panel className="scope-stone mb-4">
           <PanelHeader title={t('journey.title')} note={t('journey.hint')} />
           <PerformanceJourney nodes={nodes} className="px-4 pt-4 pb-5" />
         </Panel>
@@ -105,7 +105,7 @@ export function HistoryHome() {
 
       {/* Die gemessenen Tests als Bildreihe: antippen wählt die Kurve. */}
       {measured.length > 1 && (
-        <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label={t('historyHome.chooseTest')} data-testid="history-thumbs">
+        <div className="mb-3 flex gap-2 overflow-x-auto rounded-md border border-line bg-surface p-2" role="group" aria-label={t('historyHome.chooseTest')} data-testid="history-thumbs">
           {measured.slice(0, 12).map((m) => (
             <button
               key={m.slug}

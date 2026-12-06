@@ -47,37 +47,12 @@ export function CoachToday() {
     <div data-testid="coach-today">
       <header className="mb-4">
         <p className="label-tag">{t('coachToday.eyebrow')}</p>
-        <h1 className="mt-1 font-display text-[30px] leading-tight font-bold sm:text-[36px]">{data.branding.organisation || t('coachToday.title')}</h1>
+        <h1 className="kydon-title mt-1">{data.branding.organisation || t('coachToday.title')}</h1>
         <p className="mt-1 text-[14px] text-ink-secondary">{t('coachToday.week', { from: d(today.week.from), to: d(today.week.to) })}</p>
       </header>
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Panel float data-testid="today-status" className="lg:col-span-2">
-          <PanelHeader title={t('coachToday.status.title')} subtitle={t('coachToday.status.athletes', { count: status.total })} />
-          <div className="grid grid-cols-3 gap-px bg-line">
-            {(
-              [
-                ['current', CheckCircle2, status.current, 'var(--accent)'],
-                ['review', Eye, status.review, 'var(--warning)'],
-                ['overdue', CalendarClock, status.overdue, 'var(--line-strong)'],
-              ] as const
-            ).map(([key, Icon, n, color]) => (
-              <div key={key} className="bg-surface px-3 py-3" data-testid={`status-${key}`}>
-                <div className="flex items-center gap-2">
-                  <Icon size={20} aria-hidden style={{ color }} />
-                  <span className="readout text-[26px] font-light leading-none">{n}</span>
-                </div>
-                <p className="mt-1 text-[12px] text-ink-secondary">{t(`coachToday.status.${key}`)}</p>
-                <div className="mt-2 h-1.5 rounded-pill bg-surface-sunken" aria-hidden>
-                  <i className="block h-full rounded-pill" style={{ width: share(n), background: color }} />
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className="px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('coachToday.status.note')}</p>
-        </Panel>
-
-        <Panel data-testid="today-priority">
+      <div className="grid items-start gap-5 lg:grid-cols-2">
+        <Panel className="scope-dark kydon-stage" data-testid="today-priority">
           <PanelHeader
             title={t('coachToday.priority.title')}
             subtitle={today.priority.length > 0 ? t('coachToday.priority.flagged', { count: today.priority.length }) : undefined}
@@ -109,8 +84,33 @@ export function CoachToday() {
           )}
         </Panel>
 
+        <Panel data-testid="today-status" className="scope-stone kydon-data">
+          <PanelHeader title={t('coachToday.status.title')} subtitle={t('coachToday.status.athletes', { count: status.total })} />
+          <div className="grid grid-cols-3 gap-px bg-line">
+            {(
+              [
+                ['current', CheckCircle2, status.current, 'var(--accent)'],
+                ['review', Eye, status.review, 'var(--warning)'],
+                ['overdue', CalendarClock, status.overdue, 'var(--line-strong)'],
+              ] as const
+            ).map(([key, Icon, n, color]) => (
+              <div key={key} className="bg-surface px-3 py-3" data-testid={`status-${key}`}>
+                <div className="flex items-center gap-2">
+                  <Icon size={20} aria-hidden style={{ color }} />
+                  <span className="readout text-[26px] font-medium leading-none">{n}</span>
+                </div>
+                <p className="mt-1 text-[12px] text-ink-secondary">{t(`coachToday.status.${key}`)}</p>
+                <div className="mt-2 h-1.5 rounded-pill bg-surface-sunken" aria-hidden>
+                  <i className="block h-full rounded-pill" style={{ width: share(n), background: color }} />
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('coachToday.status.note')}</p>
+        </Panel>
+
         {today.matrix && (
-          <Panel data-testid="today-matrix">
+          <Panel className="scope-stone kydon-data" data-testid="today-matrix">
             <PanelHeader
               title={t('coachToday.matrix.title')}
               subtitle={t('coachToday.matrix.sub')}

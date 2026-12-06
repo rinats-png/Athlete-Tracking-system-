@@ -105,7 +105,7 @@ function Dashboard() {
     <div className="space-y-4" data-testid="analytics-dashboard">
       <header>
         <p className="label-tag">Admin</p>
-        <h1 className="font-display text-[28px] leading-tight font-bold sm:text-[34px]">Nutzungsstatistik</h1>
+        <h1 className="kydon-title">Nutzungsstatistik</h1>
         <p className="mt-1.5 max-w-[70ch] text-[14px] leading-relaxed text-ink-secondary">
           Nur Ereignisse von Menschen, die eingewilligt haben. Nichts aus der Gesundheitsschicht, keine Messwerte, keine
           IP-Adressen. Alles älter als 90 Tage ist gelöscht.
@@ -135,7 +135,7 @@ function Dashboard() {
         </p>
       )}
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4" data-testid="metric-cards">
+      <div className="scope-stone kydon-data grid grid-cols-2 gap-3 p-3 lg:grid-cols-4" data-testid="metric-cards">
         <Metric label="Ereignisse" value={summary?.total_events} />
         <Metric label="Aktive Personen" value={summary?.unique_people} hint="Konten und Sitzungen ohne Konto" />
         <Metric label="Davon angemeldet" value={summary?.signed_in_people} />

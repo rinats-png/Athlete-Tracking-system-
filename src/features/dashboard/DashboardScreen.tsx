@@ -214,7 +214,7 @@ export function DashboardScreen() {
               />
             }
           />
-          <div className="bg-display px-3 pt-3 text-white/90">
+          <div className="scope-dark bg-display px-3 pt-3 text-ink">
             <BodyHero axes={current} mode={mode} locale={locale} index={index} />
           </div>
         </Panel>

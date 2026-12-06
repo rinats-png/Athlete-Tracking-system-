@@ -232,11 +232,11 @@ export function AssessmentCreateScreen() {
 
       <ScreenHeader eyebrow={t('diag.eyebrow')} title={t('assessments.newTitle')} intro={t('assessments.newIntro')} />
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+      <div className="grid items-start gap-4 md:grid-cols-2 lg:grid-cols-5">
         <div className="min-w-0 space-y-4 md:col-span-2 lg:col-span-3">
           {discipline ? (
             <>
-              <Panel>
+              <Panel className="scope-stone">
                 <PanelHeader
                   title={t('assessments.forSport', { sport: pick(discipline.name, locale) })}
                   subtitle={pick(rationaleFor(discipline.id), locale) ?? ''}

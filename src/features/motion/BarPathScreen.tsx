@@ -136,7 +136,7 @@ export function BarPathScreen() {
 
       {(phase.kind === 'idle' || phase.kind === 'loading' || phase.kind === 'error') && (
         <div className="space-y-4">
-          <Panel data-testid="bar-path-setup">
+          <Panel className="scope-stone kydon-data" data-testid="bar-path-setup">
             <PanelHeader title={t('barPath.setup.title')} />
             <ul className="space-y-2 px-4 pb-4 text-[14px]">
               {(['side', 'axis', 'plate', 'fps'] as const).map((k, i) => (
@@ -144,7 +144,7 @@ export function BarPathScreen() {
               ))}
             </ul>
           </Panel>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <FilePick testId="bar-path-record" capture icon={<Camera size={18} aria-hidden />} label={t('barPath.record')} onFile={onFile} />
             <FilePick testId="bar-path-choose" icon={<Film size={18} aria-hidden />} label={t('barPath.choose')} onFile={onFile} />
           </div>
@@ -156,7 +156,7 @@ export function BarPathScreen() {
 
       {(phase.kind === 'ready' || phase.kind === 'running') && (
         <div className="space-y-4">
-          <Panel className="overflow-hidden">
+          <Panel className="scope-dark kydon-stage overflow-hidden">
             <PanelHeader title={t('barPath.tapTitle')} note={t('barPath.tapHint')} />
             {phase.kind === 'ready' ? <TapFrame still={phase.still} width={phase.width} height={phase.height} tap={tap} onTap={setTap} /> : <VideoMount video={phase.handle.video} />}
             <div className="flex min-h-11 items-center justify-between gap-3 px-4 py-2 text-[13px] text-ink-secondary">
@@ -175,7 +175,7 @@ export function BarPathScreen() {
                 disabled={phase.kind !== 'ready'}
                 aria-invalid={plateM == null}
                 data-testid="bar-path-plate"
-                className="block min-h-11 w-28 rounded-md border border-line bg-surface px-3 text-[16px]"
+                className="block min-h-11 w-28 rounded-md border border-line-strong bg-surface px-3 text-[16px]"
               />
               <span className="text-ink-secondary">cm</span>
             </span>
@@ -189,7 +189,7 @@ export function BarPathScreen() {
           ) : (
             <div className="space-y-2" aria-live="polite">
               <div className="h-2 overflow-hidden rounded-pill bg-surface-raised" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={phase.progress}>
-                <div className="h-full bg-accent transition-[width]" style={{ width: `${phase.progress}%` }} />
+                <div className="h-full bg-accent" style={{ width: `${phase.progress}%` }} />
               </div>
               <div className="flex items-center justify-between text-[13px] text-ink-secondary">
                 <span data-testid="bar-path-progress">{t('barPath.analyzing', { percent: phase.progress })}</span>
@@ -299,7 +299,7 @@ function Result({ run, showAbsolute, num, onAgain, onSave }: { run: BarPathRun; 
   const loss = result.velocityLoss
   return (
     <div className="space-y-4" data-testid="bar-path-result">
-      <Panel className="overflow-hidden">
+      <Panel className="scope-dark kydon-stage overflow-hidden">
         <PanelHeader title={t('barPath.result.path')} />
         <TapFrame still={run.still} width={run.width} height={run.height} tap={null}>
           {points && <polyline points={points} fill="none" stroke="var(--accent)" strokeWidth={stroke} strokeLinejoin="round" strokeLinecap="round" data-testid="bar-path-line" />}
@@ -309,13 +309,13 @@ function Result({ run, showAbsolute, num, onAgain, onSave }: { run: BarPathRun; 
         </TapFrame>
       </Panel>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="scope-stone kydon-data grid grid-cols-2 gap-3 p-3">
         <Stat value={result.reps.length} label={t('barPath.result.reps')} testId="bar-path-reps" />
         <Stat value={loss && !loss.withinNoise ? `−${num(loss.percent, 0)} %` : '–'} label={t('barPath.result.lossLabel')} testId="bar-path-loss" />
       </div>
 
       {result.reps.length > 0 && (
-        <Panel data-testid="bar-path-tempo">
+        <Panel className="scope-stone kydon-data" data-testid="bar-path-tempo">
           <PanelHeader title={t('barPath.result.tempo')} subtitle={t('barPath.result.estimate')} />
           <ul className="space-y-2 px-4 pb-4">
             {result.reps.map((r) => (

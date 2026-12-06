@@ -1,6 +1,8 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState, type ComponentType } from 'react'
-import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
+import { createBrowserRouter, Link, Navigate, RouterProvider } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { AppShell } from '@/routes/AppShell'
+import { Button } from '@/components/ui/Button'
 import { OverviewScreen } from '@/features/overview/OverviewScreen'
 import { AthleteToday } from '@/features/today/AthleteToday'
 import { DiagnosticsHub } from '@/features/diagnostics/DiagnosticsHub'
@@ -88,6 +90,29 @@ import { Gate } from '@/features/billing/Gate'
  * alles Übrige wird nachgeladen. Offline bleibt es trotzdem verfügbar: der
  * Service Worker legt die Teilpakete beim ersten Besuch mit ab.
  */
+function RouteLoading() {
+  const { t } = useTranslation()
+  return (
+    <div role="status" aria-busy="true" className="min-h-[40vh] py-6 text-sm text-ink-secondary">
+      {t('terra.loading')}
+    </div>
+  )
+}
+
+function RouteFailed() {
+  const { t } = useTranslation()
+  return (
+    <main className="mx-auto grid min-h-dvh max-w-md content-center gap-4 px-5 py-10">
+      <h1 className="kydon-title">{t('terra.routeError')}</h1>
+      <p className="text-ink-secondary">{t('terra.routeErrorHint')}</p>
+      <div className="flex flex-wrap gap-2">
+        <Button type="button" variant="primary" onClick={() => window.location.reload()}>{t('terra.retry')}</Button>
+        <Button asChild><Link to="/">{t('nav.athleteToday')}</Link></Button>
+      </div>
+    </main>
+  )
+}
+
 function screen<T extends Record<string, ComponentType>>(
   load: () => Promise<T>,
   name: keyof T & string,
@@ -100,9 +125,7 @@ function screen<T extends Record<string, ComponentType>>(
     })),
   )
   return (
-    // Ohne sichtbaren Platzhalter: die Teilpakete sind klein, und ein
-    // aufblitzender Ladehinweis wäre unruhiger als ein kurzer Moment Leere.
-    <Suspense fallback={<div aria-busy="true" className="min-h-[50vh]" />}>
+    <Suspense fallback={<RouteLoading />}>
       <Lazy />
     </Suspense>
   )
@@ -120,6 +143,7 @@ const router = createBrowserRouter([
   {
     path: '/',
     element: <AppShell />,
+    errorElement: <RouteFailed />,
     children: [
       { index: true, element: <HomeRoute /> },
       { path: 'diagnostik', element: <DiagnosticsHub /> },

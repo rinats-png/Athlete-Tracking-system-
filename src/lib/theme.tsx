@@ -10,6 +10,8 @@ interface ThemeContextValue {
   resolved: 'light' | 'dark'
   setPreference: (next: ThemePreference) => void
   toggle: () => void
+  reduceMotion: boolean
+  setReduceMotion: (enabled: boolean) => void
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null)
@@ -27,9 +29,27 @@ function systemPrefersDark(): boolean {
   return window.matchMedia('(prefers-color-scheme: dark)').matches
 }
 
+function readReducedMotion(): boolean {
+  try {
+    return localStorage.getItem('kydon.reduceMotion') === 'on'
+  } catch {
+    return false
+  }
+}
+
+/** Für gemalte oder mit JavaScript gesteuerte Darstellungen. CSS prüft beide Quellen direkt. */
+export function prefersReducedMotion(): boolean {
+  return typeof window !== 'undefined' && (
+    document.documentElement.dataset.reducedMotion === 'true' ||
+    Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+  )
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [preference, setPreferenceState] = useState<ThemePreference>(readStored)
   const [systemDark, setSystemDark] = useState(systemPrefersDark)
+  const [reduceMotion, setReduceMotion] = useState(readReducedMotion)
+  const resolved = preference === 'system' ? (systemDark ? 'dark' : 'light') : preference
 
   useEffect(() => {
     const media = window.matchMedia('(prefers-color-scheme: dark)')
@@ -40,21 +60,30 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const root = document.documentElement
+    root.dataset.systemTheme = systemDark ? 'dark' : 'light'
     if (preference === 'system') {
       root.removeAttribute('data-theme')
     } else {
       root.setAttribute('data-theme', preference)
     }
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content',
+      getComputedStyle(root).getPropertyValue('--plane').trim())
     try {
       if (preference === 'system') localStorage.removeItem(STORAGE_KEY)
       else localStorage.setItem(STORAGE_KEY, preference)
     } catch {
       /* Speicher nicht verfügbar — Auswahl gilt dann nur für diese Sitzung. */
     }
-  }, [preference])
+  }, [preference, systemDark])
 
-  const resolved: 'light' | 'dark' =
-    preference === 'system' ? (systemDark ? 'dark' : 'light') : preference
+  useEffect(() => {
+    if (reduceMotion) document.documentElement.dataset.reducedMotion = 'true'
+    else delete document.documentElement.dataset.reducedMotion
+    try {
+      if (reduceMotion) localStorage.setItem('kydon.reduceMotion', 'on')
+      else localStorage.removeItem('kydon.reduceMotion')
+    } catch { /* Die Einstellung bleibt in dieser Sitzung wirksam. */ }
+  }, [reduceMotion])
 
   const setPreference = useCallback((next: ThemePreference) => setPreferenceState(next), [])
   const toggle = useCallback(
@@ -63,8 +92,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   )
 
   const value = useMemo(
-    () => ({ preference, resolved, setPreference, toggle }),
-    [preference, resolved, setPreference, toggle],
+    () => ({ preference, resolved, setPreference, toggle, reduceMotion, setReduceMotion }),
+    [preference, resolved, setPreference, toggle, reduceMotion],
   )
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>

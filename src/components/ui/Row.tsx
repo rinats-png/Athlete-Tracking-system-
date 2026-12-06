@@ -21,10 +21,10 @@ function RowBody({ title, sub, value, lead, chevron }: { title: ReactNode; sub?:
     <>
       {lead}
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[16px] text-ink">{title}</span>
+        <span className="block break-words text-[16px] text-ink">{title}</span>
         {sub && <span className="mt-0.5 block text-[13px] leading-snug text-ink-secondary">{sub}</span>}
       </span>
-      {value != null && <span className="shrink-0 text-right text-[14px] text-ink-secondary">{value}</span>}
+      {value != null && <span className="max-w-[46%] shrink-0 break-words text-right text-[14px] text-ink-secondary">{value}</span>}
       {chevron}
     </>
   )
@@ -81,7 +81,7 @@ export function Disclosure({ title, sub, value, lead, children, defaultOpen = fa
         <RowBody title={title} sub={sub} value={value} lead={lead} chevron={<ChevronDown size={18} aria-hidden className={cn('shrink-0 text-ink-muted transition-transform', open && 'rotate-180')} />} />
       </button>
       {open && (
-        <div id={id} className="pb-4">
+          <div id={id} className="kydon-disclosure pb-4">
           {children}
         </div>
       )}

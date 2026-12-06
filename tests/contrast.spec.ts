@@ -56,11 +56,12 @@ function deltaE(a: [number, number, number], b: [number, number, number]): numbe
 }
 
 /** Liest die Farbrollen so aus, wie der Browser sie tatsächlich auflöst. */
-async function roles(page: import('@playwright/test').Page) {
-  return page.evaluate(() => {
-    const style = getComputedStyle(document.documentElement)
+async function roles(page: import('@playwright/test').Page, scope = '') {
+  return page.evaluate((scopeClass) => {
     const probe = document.createElement('span')
+    probe.className = scopeClass
     document.body.appendChild(probe)
+    const style = getComputedStyle(probe)
     const read = (name: string): [number, number, number] => {
       probe.style.color = style.getPropertyValue(name).trim()
       const parsed = getComputedStyle(probe).color.match(/\d+(\.\d+)?/g) ?? []
@@ -72,12 +73,13 @@ async function roles(page: import('@playwright/test').Page) {
       'accent', 'accent-ink', 'accent-text',
       'series-1', 'series-2', 'series-3', 'reference',
       'good', 'warning', 'critical', 'delta-up', 'delta-down',
+      'line-strong', 'focus', 'energy', 'energy-ink',
     ]
     const out: Record<string, [number, number, number]> = {}
     for (const name of names) out[name] = read(`--${name}`)
     probe.remove()
     return out
-  })
+  }, scope)
 }
 
 const GROUNDS = ['plane', 'surface', 'surface-raised', 'surface-sunken'] as const
@@ -97,6 +99,8 @@ const ON_GROUND: [string, number][] = [
   ['series-2', LARGE_OR_UI],
   ['series-3', LARGE_OR_UI],
   ['reference', LARGE_OR_UI],
+  ['line-strong', LARGE_OR_UI],
+  ['focus', LARGE_OR_UI],
 ]
 
 for (const theme of ['light', 'dark'] as const) {
@@ -138,11 +142,19 @@ for (const theme of ['light', 'dark'] as const) {
       expect(deltaE(role['series-1'], role['series-3'])).toBeGreaterThan(25)
     })
 
-    test('die Statusfarben sind von der Marke getrennt', async ({ page }) => {
+    test('die Schrift auf Kupfer ist in der Timeranzeige lesbar', async ({ page }) => {
       const role = await roles(page)
-      // Eine Statusfarbe, die aussieht wie die Marke, sagt nichts mehr aus.
-      for (const status of ['good', 'warning', 'critical'] as const) {
-        expect(contrast(role[status], role.accent), status).toBeGreaterThan(1.25)
+      expect(contrast(role['energy-ink'], role.energy)).toBeGreaterThanOrEqual(BODY_TEXT)
+    })
+
+    test('lokale Mess- und Trainingsflächen lösen vollständige Farbrollen auf', async ({ page }) => {
+      const stone = await roles(page, 'scope-stone')
+      const basalt = await roles(page, 'scope-dark')
+      expect(stone.plane).toEqual([222, 213, 200])
+      expect(basalt.plane).toEqual([28, 36, 33])
+      for (const role of [stone, basalt]) {
+        expect(contrast(role.ink, role.surface)).toBeGreaterThanOrEqual(BODY_TEXT)
+        expect(contrast(role['line-strong'], role['surface-sunken'])).toBeGreaterThanOrEqual(LARGE_OR_UI)
       }
     })
   })

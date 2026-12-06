@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Camera, Check, Copy, Maximize2, Minus, Plus, Repeat2, Trash2, X } from 'lucide-react'
-import { firstNumber, setFieldsFor, substituteOptions, type SetField } from '@/domain/library'
+import { Camera, Check, Copy, Maximize2, Minus, Plus, Repeat2, Timer, Trash2, X } from 'lucide-react'
+import { parseAmount, setFieldsFor, substituteOptions, type SetField } from '@/domain/library'
 import { readGear, writeGear } from '@/features/plan/gear'
 import { carryForward, lastSetsAnywhere, type SetLogEntry } from '@/domain/setLog'
 import type { LibraryExercise } from '@/domain/libraryTypes'
@@ -22,6 +22,7 @@ import { planMode } from '@/domain/planMode'
 import { nextPart, restAfter, supersetGroups } from '@/domain/superset'
 import { formatNumber } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
+import { formatClock } from '@/domain/workoutClock'
 
 // Die Kameraerkennung (MediaPipe) wird erst geladen, wenn jemand sie öffnet.
 const CameraCounter = lazy(() => import('@/features/workout/CameraCounter'))
@@ -107,6 +108,8 @@ export interface SetLoggerState {
   swaps: Swap[]
   restEnd: number | null
   restTotal: number
+  restPausedAt?: number | null
+  restMinimized?: boolean
   /** Vollbild (Ansatz A) statt Karte (Ansatz C); übersteht Neuladen. */
   stage?: boolean
 }
@@ -125,17 +128,17 @@ const loggable = (p: Part) => p.type === 'library_exercise' || p.type === 'stren
 const plannedSets = (p: Part) => (p.type === 'library_exercise' || p.type === 'strength' || p.type === 'exercise' ? (p.sets ?? 1) : 1)
 const plannedReps = (p: Part): string | null => (p.type === 'library_exercise' ? p.reps : p.type === 'strength' || p.type === 'exercise' ? (p.reps != null ? String(p.reps) : null) : null)
 const restOf = (p: Part) => (p.type === 'library_exercise' ? p.restS : null)
+const plannedAmount = (p: Part) => parseAmount(plannedReps(p)?.replace(/(\d\s*)(?:sek|sec)\b/i, '$1s'))
 
 function seed(p: Part, fields: SetField[], last: SetLogEntry[] | undefined, override?: SetOverrides[number]): Row[] {
-  const reps = plannedReps(p)
-  const n = firstNumber(reps)
-  const timeUnit = reps != null && /\d\s*(s|sek|sec|min)\b/i.test(reps)
+  const amount = plannedAmount(p)
   const rows = Array.from({ length: Math.min(20, override?.sets ?? plannedSets(p)) }, (_, i) => {
     const prev = last?.find((s) => s.set === i + 1) ?? last?.[last.length - 1]
     const values: Row['values'] = {}
     for (const f of fields) {
-      if (f === 'reps') values.reps = timeUnit ? null : n
-      else if (f === 'durationS') values.durationS = timeUnit && n != null ? (/min/i.test(reps ?? '') ? n * 60 : n) : null
+      if (f === 'reps') values.reps = amount?.kind === 'reps' ? amount.min : null
+      else if (f === 'durationS') values.durationS = amount?.kind === 'seconds' ? amount.min : null
+      else if (f === 'distanceM') values.distanceM = amount?.kind === 'distance_m' ? amount.min : null
       else if (f === 'weightKg') values.weightKg = prev?.weightKg ?? null
       else if (f === 'rpe') values.rpe = p.type === 'library_exercise' ? p.rpe : null
       else values[f] = null
@@ -208,8 +211,11 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
     setGearState(next)
     writeGear(next)
   }
-  const [restEnd, setRestEnd] = useState<number | null>(initial?.restEnd != null && initial.restEnd > Date.now() ? initial.restEnd : null)
+  const [restEnd, setRestEnd] = useState<number | null>(initial?.restEnd != null && initial.restEnd > (initial.restPausedAt ?? Date.now()) ? initial.restEnd : null)
   const [restTotal, setRestTotal] = useState(initial?.restTotal ?? 0)
+  const [restPausedAt, setRestPausedAt] = useState<number | null>(initial?.restPausedAt ?? null)
+  const [restMinimized, setRestMinimized] = useState(initial?.restMinimized ?? false)
+  const [confirmed, setConfirmed] = useState<{ part: number; before: Row[]; after: Row[] } | null>(null)
   const [now, setNow] = useState(() => Date.now())
   const [camera, setCamera] = useState(autoCamera)
   const [stage, setStage] = useState(initial?.stage ?? startStage)
@@ -246,7 +252,11 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   const fieldsOf = (i: number, p: Part): SetField[] => {
     const id = current(i, p).id
     const e = id ? byId.get(id) : undefined
-    return e ? setFieldsFor(e.parameters) : p.type === 'library_exercise' ? ['weightKg', 'reps', 'rpe'] : LEGACY_FIELDS
+    const fields: SetField[] = e ? setFieldsFor(e.parameters) : p.type === 'library_exercise' ? ['weightKg', 'reps', 'rpe'] : LEGACY_FIELDS
+    const amount = plannedAmount(p)
+    if (!amount || amount.kind === 'reps') return fields
+    const doseField: SetField = amount.kind === 'seconds' ? 'durationS' : 'distanceM'
+    return [doseField, ...fields.filter((f) => f !== 'durationS' && f !== 'distanceM' && f !== 'reps')].slice(0, 3)
   }
 
   // Neue Einheit oder getauschte Übung: Zeilen neu anlegen (mit dem, was beim letzten Mal war).
@@ -257,13 +267,14 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   const key = parts.map(({ p, i }) => `${i}:${current(i, p).id}:${fieldsOf(i, p).join(',')}`).join('|')
   useEffect(() => {
     const before = seededFor.current?.session === session.id ? seededFor.current.ids : null
-    const ids: Record<number, string | null> = {}
+    const ids = Object.fromEntries(parts.map(({ p, i }) => [i, current(i, p).id]))
     setRows((old) => {
       const next: Record<number, Row[]> = {}
       for (const { p, i } of parts) {
-        const id = current(i, p).id
-        ids[i] = id
-        next[i] = before && before[i] === id && old[i] ? old[i] : seed(p, fieldsOf(i, p), lastOf(id, current(i, p).name)?.sets, overrides?.[i])
+        const id = ids[i]
+        const name = current(i, p).name
+        const fresh = seed(p, fieldsOf(i, p), lastOf(id, name)?.sets, overrides?.[i])
+        next[i] = before && before[i] === id && old[i] ? old[i].map((row, n) => row.done ? row : { ...row, values: { ...fresh[n]?.values, ...row.values } }) : fresh
       }
       return next
     })
@@ -273,6 +284,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   }, [session.id, key])
 
   useEffect(() => {
+    if (parts.some(({ i }) => rows[i] == null)) return
     const sets: SetLogEntry[] = []
     for (const { p, i } of parts) {
       const c = current(i, p)
@@ -281,9 +293,9 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         sets.push({ part: i, exerciseId: c.id, name: c.name.slice(0, 120) || '—', set: n + 1, reps: r.values.reps ?? null, weightKg: r.values.weightKg ?? null, rir: r.values.rir ?? null, rpe: r.values.rpe ?? null, durationS: r.values.durationS ?? null, distanceM: r.values.distanceM ?? null, ...(r.kind ? { kind: r.kind } : {}) })
       })
     }
-    onChange({ sets, swaps, logger: { rows, swaps, restEnd, restTotal, stage } })
+    onChange({ sets, swaps, logger: { rows, swaps, restEnd, restTotal, restPausedAt, restMinimized, stage } })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rows, swaps, restEnd, restTotal, stage])
+  }, [rows, swaps, restEnd, restTotal, restPausedAt, restMinimized, stage])
 
   // Werte des Einstellungsblatts, die erst nach dem Anlegen der Zeilen kommen (Blatt über der Karte).
   useEffect(() => {
@@ -302,26 +314,33 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   }, [overrides])
 
   const beeped = useRef<number | null>(null)
+  const clearRest = () => {
+    setRestEnd(null)
+    setRestPausedAt(null)
+    setRestMinimized(false)
+  }
   useEffect(() => {
-    if (restEnd == null) return
+    if (restEnd == null || restPausedAt != null) return
     const id = setInterval(() => {
       const n = Date.now()
       setNow(n)
       const left = Math.ceil((restEnd - n) / 1000)
       // 3-2-1 als kurzer Ton, am Ende ein deutliches Signal (auch ohne Vibration auf iOS).
-      if (left >= 1 && left <= 3 && beeped.current !== left) {
+      if (!document.hidden && left >= 1 && left <= 3 && beeped.current !== left) {
         beeped.current = left
         cueCount()
       }
       if (n >= restEnd) {
         beeped.current = null
-        setRestEnd(null)
-        cueDone()
-        announce({ phrase: 'restOver' }, t('workout.say.restOver'), locale)
+        clearRest()
+        if (!document.hidden) {
+          cueDone()
+          announce({ phrase: 'restOver' }, t('workout.say.restOver'), locale)
+        }
       }
     }, 200)
     return () => clearInterval(id)
-  }, [restEnd])
+  }, [restEnd, restPausedAt, t, locale])
 
   // «Rückgängig» steht sechs Sekunden, dann ist der Satz endgültig weg.
   useEffect(() => {
@@ -340,13 +359,15 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
    * Ring vor den übrigen Zeilen.
    */
   const tick = (i: number, n: number, p: Part, startRest = false) => {
-    const was = rows[i]?.[n]?.done
-    const next = { ...rows, [i]: rows[i].map((row, k) => (k === n ? { ...row, done: !row.done } : row)) }
+    const before = rows[i]
+    const was = before?.[n]?.done
+    if (was == null || (startRest && restEnd != null)) return
+    const checked = before.map((row, k) => (k === n ? { ...row, done: !row.done } : row))
+    const after = was ? checked : carryForward(checked, n)
+    const next = { ...rows, [i]: after }
     // Erledigt: die offenen Folgesätze übernehmen Gewicht und Wdh dieses Satzes (A7).
-    setRows((r) => {
-      const list = r[i].map((row, k) => (k === n ? { ...row, done: !row.done } : row))
-      return { ...r, [i]: was ? list : carryForward(list, n) }
-    })
+    setRows(next)
+    setConfirmed(startRest && !was ? { part: i, before, after } : null)
     const rest = restOf(p) ?? DEFAULT_REST_S
     // Im Supersatz geht es ohne Pause zur nächsten Übung der Runde.
     const roundDone = (() => {
@@ -354,9 +375,13 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       return restAfter(i, groups, c.open, c.done)
     })()
     if (startRest && !was && rest && roundDone) {
-      setNow(Date.now())
+      const currentTime = Date.now()
+      beeped.current = null
+      setNow(currentTime)
       setRestTotal(rest)
-      setRestEnd(Date.now() + rest * 1000)
+      setRestPausedAt(null)
+      setRestMinimized(false)
+      setRestEnd(currentTime + rest * 1000)
     }
   }
   const addSet = (i: number) => setRows((r) => {
@@ -403,7 +428,27 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
     setSwaps((s) => [...s.filter((x) => x.part !== i), ...(e.id === p.exerciseId ? [] : [{ part: i, from: p.exerciseId, fromName: p.name, to: e.id, toName: e.name, keep: false }])])
     setPicking(null)
   }
-  const restLeft = restEnd != null ? Math.max(0, Math.ceil((restEnd - now) / 1000)) : 0
+  const restLeft = restEnd != null ? Math.max(0, Math.ceil((restEnd - (restPausedAt ?? now)) / 1000)) : 0
+  const undoConfirmed = confirmed && rows[confirmed.part] === confirmed.after ? () => {
+    setRows((r) => ({ ...r, [confirmed.part]: confirmed.before }))
+    setConfirmed(null)
+    clearRest()
+  } : undefined
+  const toggleRest = () => {
+    if (restEnd == null) return
+    const currentTime = Date.now()
+    setNow(currentTime)
+    if (restPausedAt != null) setRestEnd(restEnd + (currentTime - restPausedAt))
+    setRestPausedAt(restPausedAt == null ? currentTime : null)
+  }
+  const adjustRest = (deltaS: number) => {
+    if (restEnd == null) return
+    const restartAt = restPausedAt ?? Date.now()
+    const adjusted = Math.max(restartAt + 1000, restEnd + deltaS * 1000)
+    setNow(Date.now())
+    setRestTotal(Math.max(1, restTotal + (adjusted - restEnd) / 1000))
+    setRestEnd(adjusted)
+  }
   const doneCount = Object.values(rows).flat().filter((r) => r.done).length
 
   // Der nächste offene Satz: erste Übung mit offenem Satz, dort der erste offene.
@@ -421,6 +466,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       const last = lastOf(c.id, c.name)
       const lastSet = last?.sets.find((x) => x.set === n + 1) ?? last?.sets.at(-1)
       const reps = plannedReps(p)
+      const amount = plannedAmount(p)
       const values = list[n].values
       return {
         p,
@@ -433,7 +479,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         // Nur das Bild DIESER Übung, sonst ein neutrales Sportbild (A7).
         image: exerciseStageImage(c.id ?? (p.type === 'strength' || p.type === 'exercise' ? p.exerciseKey : null)),
         target: [reps, p.type === 'library_exercise' && p.rpe != null ? `RPE ${p.rpe}` : null].filter(Boolean).join(' · ') || null,
-        targetReps: firstNumber(reps),
+        targetReps: amount?.kind === 'reps' ? amount.min : null,
         summary: [values.weightKg != null ? `${values.weightKg} kg` : null, values.reps != null ? `× ${values.reps}` : null].filter(Boolean).join(' '),
         last: lastSet ? t('workout.focus.last', { value: [lastSet.weightKg != null ? `${lastSet.weightKg} kg` : '', lastSet.reps != null ? `× ${lastSet.reps}` : '', lastSet.durationS != null ? `${lastSet.durationS} s` : ''].filter(Boolean).join(' ') }) : null,
         countable: fieldsOf(i, p).includes('reps') ? cameraRuleFor(c.id, ex?.patterns) : null,
@@ -461,12 +507,18 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   })()
 
   return (
-    <section className="mt-4" data-testid="set-logger" aria-label={t('setlog.title')}>
+    <section className="terra-workout-log mt-4" data-testid="set-logger" aria-label={t('setlog.title')}>
       <div className="mb-2 flex items-center justify-between">
         <h3 className="font-display text-[16px] font-bold">{t('setlog.title')}</h3>
         <span className="text-[12px] text-ink-secondary" data-testid="setlog-count">{t('setlog.count', { n: doneCount })}</span>
       </div>
       <p className="mb-3 text-[12px] text-ink-secondary">{t('setlog.note')}</p>
+      {restEnd != null && restMinimized && (
+        <button type="button" className="terra-stage-control mb-3 w-full justify-start" onClick={() => setRestMinimized(false)} data-testid="rest-restore">
+          <Timer size={18} className="text-energy" aria-hidden />{t('workout.bar.rest', { time: formatClock(restLeft) })}
+          {restPausedAt != null && <span className="text-ink-secondary">· {t('workout.paused')}</span>}
+        </button>
+      )}
       {focus ? (
         <div
           data-testid="setlog-focus"
@@ -504,7 +556,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
             </span>
             {focus.target && <span className="label-tag">{t('workout.focus.target', { target: focus.target })}</span>}
           </div>
-          <div className={cn('mt-3 grid gap-3', focus.fields.length > 1 ? 'grid-cols-2' : 'grid-cols-1')}>
+          <div className={cn('scope-stone mt-3 grid gap-3 rounded-xl border border-line p-3', focus.fields.length > 1 ? 'grid-cols-2' : 'grid-cols-1')}>
             {focus.fields.map((f) => {
               const v = rows[focus.i]?.[focus.n]?.values[f] ?? null
               const step = STEP[f]
@@ -558,9 +610,9 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       ) : doneCount > 0 ? (
         <p className="mb-4 rounded-2xl border border-accent bg-accent-quiet px-4 py-3 text-[14px]" data-testid="setlog-all-done">{t('workout.focus.allDone')}</p>
       ) : null}
-      {focus && (
+      {focus && restEnd == null && (
         <div className="sticky bottom-[calc(var(--bottom-nav-h,0px)+env(safe-area-inset-bottom)+0.75rem)] z-[55] mb-4">
-          <button type="button" onClick={() => tick(focus.i, focus.n, focus.p, true)} data-testid="setlog-done-set" className="flex min-h-16 w-full items-center justify-center gap-2 rounded-pill bg-accent text-[19px] font-semibold text-accent-ink shadow-lg">
+          <button type="button" onClick={(event) => { if (event.detail <= 1) tick(focus.i, focus.n, focus.p, true) }} data-testid="setlog-done-set" className="terra-stage-primary">
             <Check size={22} aria-hidden />{t('workout.focus.done')}
           </button>
         </div>
@@ -593,7 +645,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
           />
         )
       })()}
-      {restEnd != null && <RestRing leftS={restLeft} totalS={restTotal} next={focus ? `${focus.name} · ${t('workout.focus.set', { n: focus.n + 1, of: focus.of })}${focus.summary ? ` · ${focus.summary}` : ''}` : null} nextImage={focus ? focus.image : null} elapsedS={elapsedS} onAdjust={(d) => setRestEnd((e) => (e == null ? e : Math.max(Date.now() + 1000, e + d * 1000)))} onSkip={() => setRestEnd(null)} />}
+      {restEnd != null && !restMinimized && <RestRing leftS={restLeft} totalS={restTotal} paused={restPausedAt != null} next={focus ? `${focus.name} · ${t('workout.focus.set', { n: focus.n + 1, of: focus.of })}${focus.summary ? ` · ${focus.summary}` : ''}` : null} nextImage={focus ? focus.image : null} elapsedS={elapsedS} onAdjust={adjustRest} onPause={toggleRest} onSkip={clearRest} onClose={() => setRestMinimized(true)} onUndo={undoConfirmed} />}
       {camera && focus && (
         <Suspense fallback={null}>
           <CameraCounter

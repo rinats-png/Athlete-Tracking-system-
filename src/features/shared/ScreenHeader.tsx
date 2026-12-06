@@ -34,13 +34,13 @@ export function ScreenHeader({
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   return (
-    <header className={cn('mb-5 flex flex-wrap items-center justify-between gap-3', className)} data-testid={image ? 'screen-hero' : undefined}>
+    <header className={cn('mb-6 flex flex-wrap items-center justify-between gap-3', className)} data-testid={image ? 'screen-hero' : undefined}>
       {art}
       {image && <img src={image} alt="" decoding="async" className="size-14 shrink-0 rounded-2xl object-cover" data-testid="screen-thumb" />}
       <div className="min-w-0 flex-1">
         <span className="text-[13px] text-ink-secondary">{eyebrow}</span>
         <div className="flex items-center gap-1">
-          <h1 className="font-display text-[32px] leading-none font-bold sm:text-[38px]">{title}</h1>
+          <h1 className="kydon-title">{title}</h1>
           {intro && (
             <button
               type="button"

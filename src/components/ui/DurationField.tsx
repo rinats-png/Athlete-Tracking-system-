@@ -63,7 +63,7 @@ export function DurationField({
             setMinutes(e.target.value)
             push(e.target.value, seconds)
           }}
-          className="readout h-11 w-full border border-line bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
+          className="readout h-11 min-w-0 w-full rounded-soft border border-line-strong bg-surface-sunken px-3 text-[16px] focus:border-accent"
         />
         <span className="readout text-ink-muted">:</span>
         <input
@@ -78,7 +78,7 @@ export function DurationField({
             setSeconds(e.target.value)
             push(minutes, e.target.value)
           }}
-          className="readout h-11 w-full border border-line bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
+          className="readout h-11 min-w-0 w-full rounded-soft border border-line-strong bg-surface-sunken px-3 text-[16px] focus:border-accent"
         />
       </div>
       {errors.length > 0 && (

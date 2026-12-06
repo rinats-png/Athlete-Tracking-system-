@@ -68,35 +68,33 @@ export function DiagnosticsHub() {
 
       <Link
         to={main ? `/sport/${main.id}` : '/profil'}
-        className="relative block min-h-[170px] overflow-hidden rounded-[var(--radius-card)] bg-[#0B100E] p-4 text-[#E9EFEB]"
+        className="scope-stone group grid min-h-44 overflow-hidden rounded-[var(--radius)] border border-line bg-surface sm:grid-cols-[1.2fr_0.8fr]"
         data-testid="diag-my-sport"
       >
-        <img src={mainImage} alt="" decoding="async" className="absolute inset-0 size-full object-cover opacity-55" />
-        <span className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(11,16,14,.1), rgba(11,16,14,.9))' }} aria-hidden />
-        <span className="relative flex h-full min-h-[138px] flex-col justify-end">
-          <span className="text-[13px] text-[#C8F3DF]">{main ? t('diag.mySportHint', { sport: pick(main.name, locale) }) : t('diag.noSportHint')}</span>
-          <span className="font-display text-[30px] leading-none font-bold">{t('diag.mySport')}</span>
+        <span className="flex flex-col justify-center p-5 sm:p-7">
+          <span className="text-sm text-accent-text">{main ? t('diag.mySportHint', { sport: pick(main.name, locale) }) : t('diag.noSportHint')}</span>
+          <span className="mt-1 text-[30px] leading-tight font-semibold tracking-[-0.045em] group-hover:underline">{t('diag.mySport')}</span>
           {main && (
-            <span className="mt-3 flex items-center gap-3">
-              <span className="h-1.5 flex-1 overflow-hidden rounded-pill bg-white/20"><span className="block h-full bg-[#7FE5B5]" style={{ width: `${mainSlugs.length ? (mainMeasured / mainSlugs.length) * 100 : 0}%` }} /></span>
-              <span className="text-[13px]">{t('diag.measured', { n: mainMeasured, of: mainSlugs.length })}</span>
+            <span className="mt-4 flex flex-wrap items-center gap-3">
+              <progress max={Math.max(1, mainSlugs.length)} value={mainMeasured} aria-label={t('diag.measured', { n: mainMeasured, of: mainSlugs.length })} className="h-1.5 min-w-20 flex-1 accent-[var(--accent)]" />
+              <span className="text-xs text-ink-secondary">{t('diag.measured', { n: mainMeasured, of: mainSlugs.length })}</span>
             </span>
           )}
         </span>
+        <span className="relative hidden min-h-44 bg-surface-sunken sm:block">
+          <img src={mainImage} alt="" decoding="async" className="absolute inset-0 size-full object-cover" />
+        </span>
       </Link>
 
-      <ul className="mt-3 grid grid-cols-2 gap-3">
+      <ul className="mt-3 grid grid-cols-2 gap-3 xl:grid-cols-4">
         {AREAS.map((area) => {
           const Icon = AREA_ICONS[area]
           return (
             <li key={area}>
-              <Link to={`/diagnostik/bereich/${area}`} className="block" data-testid={`diag-area-${area}`}>
-                <span className="relative block h-28 overflow-hidden rounded-2xl bg-[#0B100E]">
-                  <img src={AREA_IMAGE[area]} alt="" decoding="async" className="size-full object-cover opacity-80" />
-                  <span className="absolute top-2.5 left-2.5 grid size-8 place-items-center rounded-full bg-black/40 text-[#E9EFEB]"><Icon size={16} aria-hidden /></span>
-                </span>
-                <span className="mt-2 block text-[15px] font-semibold">{t(`diag.areas.${area}`)}</span>
-                <span className="block text-[12.5px] text-ink-secondary">{t(`diag.areaHints.${area}`)}</span>
+              <Link to={`/diagnostik/bereich/${area}`} className="group flex h-full flex-col items-start rounded-[var(--radius)] border border-line bg-surface p-4 hover:border-line-strong" data-testid={`diag-area-${area}`}>
+                <span className="grid size-10 place-items-center rounded-md bg-accent-quiet text-accent-text"><Icon size={20} aria-hidden /></span>
+                <span className="mt-3 text-[15px] font-semibold group-hover:underline">{t(`diag.areas.${area}`)}</span>
+                <span className="mt-1 text-sm leading-snug text-ink-secondary">{t(`diag.areaHints.${area}`)}</span>
               </Link>
             </li>
           )

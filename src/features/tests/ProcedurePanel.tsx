@@ -25,7 +25,7 @@ export function ProcedurePanel({ test }: { test: TestDefinition }) {
   const { source } = procedureFor(test)
 
   return (
-    <Panel>
+    <Panel className="scope-stone">
       <PanelHeader
         title={t('procedure.title')}
         subtitle={t('procedure.intro')}
@@ -50,7 +50,7 @@ export function ProcedureDetails({ test }: { test: TestDefinition }) {
 
   return (
     <details className="border-t border-line">
-      <summary className="cursor-pointer px-4 py-2.5 text-[13px] font-semibold">
+      <summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-semibold">
         {t('procedure.title')}
         {source === 'generic' && <span className="label-tag ml-2">{t('procedure.genericTag')}</span>}
       </summary>
@@ -81,6 +81,7 @@ export function ProcedureContent({ procedure, image }: { procedure: TestProcedur
       {image && <TestImage id={image.id} name={image.name} />}
       <dl className="divide-y divide-line border-t border-line">
         {procedure.setup && <Block label={t('procedure.setup')} items={[procedure.setup]} locale={locale} />}
+        <Block label={t('procedure.prepare')} items={procedure.prepare} locale={locale} />
         {procedure.steps && procedure.steps.length > 0 && (
           <Steps label={t('procedure.steps')} items={procedure.steps} locale={locale} />
         )}
@@ -88,7 +89,6 @@ export function ProcedureContent({ procedure, image }: { procedure: TestProcedur
         {procedure.distanceSpec && (
           <Block label={t('procedure.distance')} items={[procedure.distanceSpec]} locale={locale} />
         )}
-        <Block label={t('procedure.prepare')} items={procedure.prepare} locale={locale} />
         <Block label={t('procedure.attempts')} items={procedure.attempts ? [procedure.attempts] : []} locale={locale} />
         <Block label={t('procedure.valid')} items={procedure.valid} locale={locale} />
         <Block label={t('procedure.abort')} items={procedure.abort} locale={locale} />
@@ -128,7 +128,7 @@ function Block({
     <div className="px-4 py-3">
       <dt className="label-tag">{label}</dt>
       <dd className="mt-1.5">
-        <ul className="space-y-1.5 text-[13px] leading-relaxed text-ink-secondary">
+        <ul className="space-y-1.5 text-sm leading-relaxed text-ink-secondary">
           {items.map((item, i) => (
             <li key={i} className="flex gap-2">
               <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[var(--line-strong)]" />

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Utensils } from 'lucide-react'
 import { Panel } from '@/components/ui/Panel'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { AREA_IMAGES } from '@/data/visuals'
@@ -26,16 +26,17 @@ export function FuelScreen() {
     <>
       <ScreenHeader eyebrow={t('fuel.eyebrow')} title={t('fuel.title')} intro={t('fuel.intro')} image={AREA_IMAGES.fuel} />
       <FuelPlanned day={today} />
-      <FuelHub day={today} weightKg={weight ?? null} />
-      <Panel lift className="mb-4">
-        <Link to="/ernaehrung" data-testid="fuel-to-nutrition" className="flex items-center justify-between gap-3 px-4 py-3 text-[14px]">
-          <span>
-            <span className="label-tag block">{t('fuel.mealsLabel')}</span>
-            {t('fuel.mealsLink')}
+      <Panel className="mb-5">
+        <Link to="/ernaehrung" data-testid="fuel-to-nutrition" className="flex min-h-16 items-center gap-3 px-4 py-3 hover:bg-surface-sunken">
+          <Utensils size={20} aria-hidden className="shrink-0 text-accent-text" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-[13px] text-ink-secondary">{t('fuel.mealsLabel')}</span>
+            <span className="block text-[15px] font-semibold">{t('fuel.mealsLink')}</span>
           </span>
-          <ArrowRight size={18} aria-hidden />
+          <ArrowRight size={18} aria-hidden className="shrink-0" />
         </Link>
       </Panel>
+      <FuelHub day={today} weightKg={weight ?? null} />
     </>
   )
 }

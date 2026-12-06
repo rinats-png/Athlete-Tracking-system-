@@ -89,11 +89,11 @@ export function KioskScreen() {
   const exit = () => navigate(dayPlan ? `/trainer/testtag/${dayPlan.id}` : '/trainer/testtag')
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-4 pb-8 pt-[max(1rem,env(safe-area-inset-top))]" data-testid="kiosk">
-      <header className="flex items-center justify-between gap-3 py-3">
+    <div className="mx-auto flex min-h-dvh max-w-4xl flex-col gap-3 px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))]" data-testid="kiosk">
+      <header className="scope-dark kydon-stage flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
         <div className="min-w-0">
           <p className="label-tag">{t('kiosk.title')}</p>
-          <p className="truncate font-display text-[22px] leading-tight font-bold">{test ? `${pick(test.name, locale)} · ${test.primaryUnit}` : t('kiosk.chooseTest')}</p>
+          <p className="text-[22px] leading-tight font-semibold">{test ? `${pick(test.name, locale)} · ${test.primaryUnit}` : t('kiosk.chooseTest')}</p>
         </div>
         <Button variant="outline" size="md" onClick={exit} data-testid="kiosk-exit">
           <X size={16} aria-hidden />
@@ -102,10 +102,10 @@ export function KioskScreen() {
       </header>
 
       {!test && (
-        <div className="space-y-3" data-testid="kiosk-setup">
+        <div className="kydon-data scope-stone space-y-3 p-4 sm:p-6" data-testid="kiosk-setup">
           <label className="block">
             <span className="label-tag">{t('table.test')}</span>
-            <select className="mt-1 min-h-14 w-full border border-line bg-surface px-3 text-[16px]" value={slug} onChange={(e) => setSlug(e.target.value)} data-testid="kiosk-test">
+            <select className="mt-1 min-h-14 w-full rounded-md border border-line-strong bg-surface px-3 text-[16px]" value={slug} onChange={(e) => setSlug(e.target.value)} data-testid="kiosk-test">
               <option value="">{t('group.chooseTest')}</option>
               {TEST_CATALOG.filter((e) => kioskSupported(e.slug)).map((e) => (
                 <option key={e.slug} value={e.slug}>{pick(e.name, locale)}</option>
@@ -114,7 +114,7 @@ export function KioskScreen() {
           </label>
           <label className="block">
             <span className="label-tag">{t('group.day')}</span>
-            <input type="date" className="mt-1 min-h-14 w-full border border-line bg-surface px-3 text-[16px]" value={day} onChange={(e) => setDay(e.target.value)} />
+            <input type="date" className="mt-1 min-h-14 w-full rounded-md border border-line-strong bg-surface px-3 text-[16px]" value={day} onChange={(e) => setDay(e.target.value)} />
           </label>
           <p className="text-[12px] text-ink-muted">{t('kiosk.supportedNote')}</p>
         </div>
@@ -127,9 +127,8 @@ export function KioskScreen() {
       {test && kioskSupported(slug) && (
         <>
           {/* Das Testbild als Band: erkennbar aus der Distanz, ohne Text. */}
-          <div className="relative mb-3 h-28 overflow-hidden rounded-xl" aria-hidden data-testid="kiosk-photo">
+          <div className="relative mb-3 h-24 overflow-hidden rounded-lg sm:h-32" aria-hidden data-testid="kiosk-photo">
             <img src={testImageUrl(slug) ?? AREA_IMAGES.testDay} alt="" decoding="async" className="size-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[rgba(7,10,13,.55)] to-transparent" />
           </div>
           <div className="mb-3" aria-live="polite">
             <div className="flex items-center justify-between text-[13px] text-ink-secondary">
@@ -182,8 +181,8 @@ export function KioskScreen() {
           )}
 
           {selectedAthlete && (
-            <section data-testid="kiosk-entry" aria-label={selectedAthlete.name}>
-              <p className="font-display text-[34px] leading-tight font-bold" data-testid="kiosk-athlete-name">{selectedAthlete.name || t('group.unnamed')}</p>
+            <section className="scope-stone kydon-data p-4 sm:p-6" data-testid="kiosk-entry" aria-label={selectedAthlete.name}>
+              <p className="break-words text-[28px] leading-tight font-semibold sm:text-[34px]" data-testid="kiosk-athlete-name">{selectedAthlete.name || t('group.unnamed')}</p>
               <ul className="mt-3 space-y-3">
                 {fields.map((f, i) => {
                   const isBest = bestIdx === i
@@ -202,14 +201,14 @@ export function KioskScreen() {
                           aria-label={`${t('kiosk.attempt', { n: i + 1 })} (${test.primaryUnit})`}
                           value={f.text}
                           onChange={(e) => setFields((cur) => cur.map((x, j) => (j === i ? { ...x, text: e.target.value } : x)))}
-                          className={cn('min-h-16 w-full min-w-0 flex-1 border border-line bg-surface px-4 text-[30px] readout', invalid && 'line-through opacity-60')}
+                          className={cn('readout min-h-16 w-full min-w-0 flex-1 rounded-md border border-line-strong bg-surface px-3 text-[30px]', invalid && 'line-through opacity-60')}
                           data-testid={`kiosk-input-${i + 1}`}
                         />
                         <button
                           type="button"
                           aria-pressed={invalid}
                           onClick={() => setFields((cur) => cur.map((x, j) => (j === i ? { ...x, valid: !x.valid } : x)))}
-                          className={cn('min-h-16 min-w-24 rounded-md border px-3 text-[14px]', invalid ? 'border-ink-secondary bg-surface-sunken' : 'border-line')}
+                          className={cn('min-h-16 min-w-20 max-w-[52%] rounded-md border px-2 text-[14px] leading-tight break-words', invalid ? 'border-ink-secondary bg-surface-sunken' : 'border-line-strong')}
                           data-testid={`kiosk-invalid-${i + 1}`}
                         >
                           {t('kiosk.markInvalid')}
@@ -233,7 +232,7 @@ export function KioskScreen() {
         </>
       )}
 
-      <p className="mt-auto pt-6 text-[11px] text-ink-muted">{t('kiosk.offline')}</p>
+      <p className="mt-auto pt-4 text-[13px] text-ink-secondary">{t('kiosk.offline')}</p>
     </div>
   )
 }

@@ -1,4 +1,24 @@
 {
+  "terraPlanning": {
+    "source": {
+      "plan": "From the plan",
+      "last": "Last workout",
+      "empty": "No target",
+      "default": "Starting value"
+    },
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "removed": "{{exercise}} removed",
+    "undo": "Undo",
+    "noEligiblePlan": "None of the available plans fit your settings.",
+    "gearUnknown": "Equipment requirements for this plan could not be checked.",
+    "plansUnavailable": "The library could not load. Check your connection and reload the page.",
+    "catalogSearch": "Search plans"
+  },
+  "terraDiagnostics": {
+    "catalogSearch": "Search tests",
+    "catalogNoResults": "No tests match this search."
+  },
   "observation": {
     "title": "Observations",
     "intro": "Numbers that are not performance: recovery, environment, sensors, body, screening. They are recorded and shown over time — but never rated and never counted into the performance profile.",

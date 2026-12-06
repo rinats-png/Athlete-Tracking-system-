@@ -1,4 +1,24 @@
 {
+  "terraPlanning": {
+    "source": {
+      "plan": "Del plan",
+      "last": "Último entrenamiento",
+      "empty": "Sin objetivo",
+      "default": "Valor inicial"
+    },
+    "moveUp": "Mover hacia arriba",
+    "moveDown": "Mover hacia abajo",
+    "removed": "{{exercise}} se ha quitado",
+    "undo": "Deshacer",
+    "noEligiblePlan": "Ningún plan disponible se ajusta a tus datos.",
+    "gearUnknown": "No se pudieron comprobar los requisitos de material de este plan.",
+    "plansUnavailable": "No se pudo cargar la biblioteca. Comprueba tu conexión y vuelve a cargar la página.",
+    "catalogSearch": "Buscar planes"
+  },
+  "terraDiagnostics": {
+    "catalogSearch": "Buscar pruebas",
+    "catalogNoResults": "No hay pruebas que coincidan con esta búsqueda."
+  },
   "observation": {
     "title": "Observaciones",
     "intro": "Cifras que no son rendimiento: recuperación, entorno, sensores, cuerpo, cribado. Se registran y se muestran en el tiempo — pero nunca se valoran ni entran en el perfil de rendimiento.",

@@ -118,13 +118,13 @@ export function DiaryScreen() {
       />
 
       {/* --- Der Tag -------------------------------------------------- */}
-      <Panel ticked float className="mb-4">
+      <Panel className="scope-stone kydon-data mb-5">
         <div className="flex items-center justify-between gap-2 border-b border-line px-2 py-2">
           <Button variant="ghost" size="icon" aria-label={t('diary.prevDay')} onClick={() => setDay(shift(day, -1))}>
             <ChevronLeft size={18} aria-hidden />
           </Button>
           <div className="text-center">
-            <p className="font-display text-[18px] font-bold uppercase tracking-[0.06em]">
+            <p className="text-[18px] font-semibold">
               {day === today ? t('diary.today') : day === shift(today, -1) ? t('diary.yesterday') : formatDate(`${day}T12:00:00Z`, locale)}
             </p>
             {day !== today && (

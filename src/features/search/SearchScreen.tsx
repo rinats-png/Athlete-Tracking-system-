@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ChevronRight, Medal, Search } from 'lucide-react'
+import { Check, ChevronRight, Medal, Search } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Thumb } from '@/components/ui/PhotoCard'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -179,9 +179,9 @@ export function SearchScreen() {
     <div data-testid="search-screen">
       <ScreenHeader eyebrow={t('search.eyebrow')} title={t('search.title')} intro={t('search.intro')} />
 
-      <label className="mb-3 block">
+      <label className="mb-4 block">
         <span className="sr-only">{t('search.label')}</span>
-        <span className="flex min-h-12 items-center gap-2 rounded-md border border-line bg-surface px-3 focus-within:border-accent">
+        <span className="flex min-h-14 items-center gap-3 rounded-md border border-line-strong bg-surface px-4 focus-within:outline-2 focus-within:outline-focus">
           <Search size={18} aria-hidden className="shrink-0 text-ink-muted" />
           <input
             type="search"
@@ -196,54 +196,60 @@ export function SearchScreen() {
         </span>
       </label>
 
-      <p className="label-tag mb-1.5">{t('search.focusLabel')}</p>
-      <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t('search.focusLabel')} data-testid="search-foci">
-        {TRAINING_FOCI.map((f) => (
-          <button
-            key={f}
-            type="button"
-            aria-pressed={chip === f}
-            onClick={() => setParam('ziel', chip === f ? null : f)}
-            data-testid={`search-focus-${f}`}
-            className={cn('min-h-11 rounded-pill border px-3 text-[13px]', chip === f ? 'border-accent bg-accent-quiet font-semibold text-accent-text' : 'border-line text-ink-secondary')}
-          >
-            {t(`search.focus.${f}`)}
-          </button>
-        ))}
-      </div>
-
-      {!active && <p className="text-[14px] text-ink-secondary" data-testid="search-hint">{t('search.hint')}</p>}
-
-      {active && groups.length === 0 && !sessionsLoading && (
-        <p className="text-[14px] text-ink-secondary" data-testid="search-none">{t('search.none')}</p>
-      )}
-
-      {sessionsLoading && <p className="mb-3 text-[13px] text-ink-muted" data-testid="search-loading">{t('search.loadingSessions')}</p>}
-
-      {groups.map((g) => {
-        const shown = open[g.kind] ? g.hits : g.hits.slice(0, PREVIEW)
-        return (
-          <Panel key={g.kind} className="mb-4" data-testid={`search-group-${g.kind}`}>
-            <PanelHeader title={t(`search.kind.${g.kind}`)} subtitle={t('search.count', { count: g.hits.length })} />
-            {g.kind === 'session' && (
-              <div className="px-4">
-                <UnreviewedBanner testId="search-unreviewed" />
-              </div>
-            )}
-            <ul className="divide-y divide-line">{shown.map((h) => row(h.doc))}</ul>
-            {g.hits.length > PREVIEW && !open[g.kind] && (
+      <div className="kydon-workbench items-start gap-5">
+        <section className="scope-stone kydon-data px-4 py-4">
+          <p className="mb-2 text-[15px] font-semibold">{t('search.focusLabel')}</p>
+          <div className="flex flex-wrap gap-2" role="group" aria-label={t('search.focusLabel')} data-testid="search-foci">
+            {TRAINING_FOCI.map((f) => (
               <button
+                key={f}
                 type="button"
-                onClick={() => setOpen((o) => ({ ...o, [g.kind]: true }))}
-                data-testid={`search-more-${g.kind}`}
-                className="inline-flex min-h-11 items-center px-4 text-[13px] text-accent-text underline underline-offset-2"
+                aria-pressed={chip === f}
+                onClick={() => setParam('ziel', chip === f ? null : f)}
+                data-testid={`search-focus-${f}`}
+                className={cn('inline-flex min-h-11 items-center gap-1.5 rounded-md border px-3 text-[14px]', chip === f ? 'border-accent bg-accent-quiet font-semibold text-accent-text' : 'border-line-strong text-ink-secondary')}
               >
-                {t('search.showAll', { count: g.hits.length })}
+                {chip === f && <Check size={15} aria-hidden />}
+                {t(`search.focus.${f}`)}
               </button>
-            )}
-          </Panel>
-        )
-      })}
+            ))}
+          </div>
+        </section>
+        <div className="min-w-0">
+          {!active && <p className="text-[14px] text-ink-secondary" data-testid="search-hint">{t('search.hint')}</p>}
+
+          {active && groups.length === 0 && !sessionsLoading && (
+            <p className="text-[14px] text-ink-secondary" data-testid="search-none">{t('search.none')}</p>
+          )}
+
+          {sessionsLoading && <p className="mb-3 text-[13px] text-ink-muted" data-testid="search-loading">{t('search.loadingSessions')}</p>}
+
+          {groups.map((g) => {
+            const shown = open[g.kind] ? g.hits : g.hits.slice(0, PREVIEW)
+            return (
+              <Panel key={g.kind} className="mb-4" data-testid={`search-group-${g.kind}`}>
+                <PanelHeader title={t(`search.kind.${g.kind}`)} subtitle={t('search.count', { count: g.hits.length })} />
+                {g.kind === 'session' && (
+                  <div className="px-4">
+                    <UnreviewedBanner testId="search-unreviewed" />
+                  </div>
+                )}
+                <ul className="divide-y divide-line">{shown.map((h) => row(h.doc))}</ul>
+                {g.hits.length > PREVIEW && !open[g.kind] && (
+                  <button
+                    type="button"
+                    onClick={() => setOpen((o) => ({ ...o, [g.kind]: true }))}
+                    data-testid={`search-more-${g.kind}`}
+                    className="inline-flex min-h-11 items-center px-4 text-[13px] text-accent-text underline underline-offset-2"
+                  >
+                    {t('search.showAll', { count: g.hits.length })}
+                  </button>
+                )}
+              </Panel>
+            )
+          })}
+        </div>
+      </div>
     </div>
   )
 }

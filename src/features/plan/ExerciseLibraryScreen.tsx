@@ -14,6 +14,7 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { LEGACY_TO_REGISTRY } from '@/data/library/legacyExerciseMap'
 import { ExerciseDatabase } from '@/features/library/ExerciseDatabase'
 import { useLibrary } from '@/features/library/useLibrary'
+import './terra-planning.css'
 
 /**
  * Übungsbibliothek: die kuratierte Übungsdatenbank (128, v1.1) als erster
@@ -35,7 +36,7 @@ export function ExerciseLibraryScreen() {
   const lang = i18n.language.startsWith('de') ? 'de' : 'en'
   const entries = useMemo(() => searchLibrary(query, customExercises, muscle, lang).filter((e) => !e.key || !LEGACY_TO_REGISTRY[e.key]), [query, customExercises, muscle, lang])
   const [tab, setTab] = useState<'db' | 'mine'>('db')
-  const { exercises } = useLibrary()
+  const { exercises, exerciseError } = useLibrary()
 
   if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
 
@@ -48,7 +49,7 @@ export function ExerciseLibraryScreen() {
   }
 
   return (
-    <div data-testid="exercise-library">
+    <div className="planning-layout" data-testid="exercise-library">
       <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('exlib.title')} intro={t('exlib.intro')} />
       <SegmentedControl
         className="mb-4"
@@ -62,7 +63,7 @@ export function ExerciseLibraryScreen() {
       />
       {tab === 'db' ? (
         <>
-          {exercises ? <ExerciseDatabase exercises={exercises} /> : <p className="text-[14px] text-ink-secondary" data-testid="lib-loading">{t('lib.loading')}</p>}
+          {exercises ? <ExerciseDatabase exercises={exercises} /> : <p role="status" className="text-sm text-ink-secondary" data-testid="lib-loading">{t(exerciseError ? 'terraPlanning.plansUnavailable' : 'lib.loading')}</p>}
         </>
       ) : (
       <>

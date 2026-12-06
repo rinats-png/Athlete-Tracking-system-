@@ -99,17 +99,17 @@ export function PunchCounter({ running, round, counts, onCount }: { running: boo
 
   if (stage === 'off')
     return (
-      <button type="button" onClick={() => setStage('calibrating')} data-testid="punch-enable" className="col-span-2 min-h-12 rounded-2xl border border-dashed border-white/25 text-[14px]">
+      <button type="button" onClick={() => setStage('calibrating')} data-testid="punch-enable" className="col-span-2 min-h-12 rounded-2xl border border-dashed border-line-strong text-[14px]">
         {t('workout.punch.enable')}
       </button>
     )
   return (
-    <div className="col-span-2 rounded-2xl bg-white/10 px-4 py-3 text-left" data-testid="punch-counter">
-      <p className="label-tag !text-[#CDB98A]">{t('workout.punch.title')}</p>
+    <div className="col-span-2 rounded-2xl border border-line bg-surface px-4 py-3 text-left" data-testid="punch-counter">
+      <p className="label-tag !text-energy">{t('workout.punch.title')}</p>
       {stage === 'denied' && <p className="mt-1 text-[14px]">{t('workout.punch.denied')}</p>}
       {stage === 'calibrating' && <p className="mt-1 text-[14px]">{t('workout.punch.calibrate', { n: probe })}</p>}
       {stage === 'on' && <p className="readout font-display text-[36px] leading-none font-bold">{live}</p>}
-      <p className="mt-0.5 text-[11px] text-[#CDB98A]">{t('workout.punch.estimate')}</p>
+      <p className="mt-0.5 text-[11px] text-energy">{t('workout.punch.estimate')}</p>
     </div>
   )
 }

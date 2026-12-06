@@ -99,7 +99,7 @@ export function Timer({ seconds }: { seconds: number }) {
             cy="80"
             r={R}
             fill="none"
-            stroke="var(--surface-sunken)"
+            stroke="var(--line-strong)"
             strokeWidth="6"
           />
           <circle
@@ -107,20 +107,17 @@ export function Timer({ seconds }: { seconds: number }) {
             cy="80"
             r={R}
             fill="none"
-            stroke="var(--accent)"
+            stroke={running ? "var(--energy)" : "var(--accent)"}
             strokeWidth="6"
             strokeLinecap="round"
             strokeDasharray={CIRC}
             strokeDashoffset={CIRC * (1 - left)}
-            style={{
-              // Ohne Übergang springt der Ring im Takt des Intervalls von
-              // 200 ms — mit ihm läuft er durch.
-              transition: running ? 'stroke-dashoffset 200ms linear' : 'none',
-            }}
+            className={running ? 'motion-safe:transition-[stroke-dashoffset] motion-safe:duration-200 motion-safe:ease-linear' : undefined}
           />
         </svg>
         <output
-          aria-live="polite"
+          role="timer"
+          aria-label={t('tests.timer')}
           className={
             'readout absolute inset-0 flex items-center justify-center text-[46px] leading-none font-bold tabular-nums ' +
             (done ? 'text-accent-text' : '')
@@ -129,7 +126,10 @@ export function Timer({ seconds }: { seconds: number }) {
           {formatDuration(Math.ceil(remaining))}
         </output>
       </div>
-      <div className="flex gap-2">
+      <p role="status" className={done ? 'text-sm font-medium text-accent-text' : 'sr-only'}>
+        {done ? t('quickTimer.done') : ''}
+      </p>
+      <div className="flex flex-wrap justify-center gap-2">
         {running ? (
           <Button variant="outline" size="sm" onClick={pause}>
             <Pause size={14} aria-hidden />

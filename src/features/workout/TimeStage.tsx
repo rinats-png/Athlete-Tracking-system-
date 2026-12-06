@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Pause, Play } from 'lucide-react'
 import { formatClock } from '@/domain/workoutClock'
 import { cn } from '@/lib/utils'
-import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, StageBackdrop, StageHeader } from './Stage'
+import { HoldButton, LAND_HIDE, STAGE_CONTROL, STAGE_END, STAGE_FRAME, STAGE_PRIMARY, STAGE_READOUT, LockLayer, StageBackdrop, StageHeader } from './Stage'
 
 /**
  * Zeit-Vollbild (docs/training-starten.md, «Arten und Einstellungen»): für
@@ -27,26 +27,26 @@ export function TimeStage({ title, image, elapsedS, paused, sub, onPause, onResu
   const { t } = useTranslation()
   const [locked, setLocked] = useState(false)
   return (
-    <div data-testid="time-stage" data-paused={paused ? 'true' : 'false'} className="fixed inset-0 z-[60] isolate flex flex-col bg-[#0B100E] px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#E9EFEB]">
-      <StageBackdrop image={image} tint="rgba(12,30,24,.9)" />
-      <StageHeader onClose={onClose} closeLabel={t('stage.toCard')} closeTestId="time-stage-close" elapsedS={null} onLock={() => setLocked(true)} />
-      <p className={cn('mt-2 line-clamp-2 text-center font-display text-[22px] leading-tight font-bold text-[#C8F3DF]', LAND_HIDE)}>{title}</p>
-      <div className="my-auto text-center">
-        <p className="label-tag !text-[#F7D99A]">{t('stage.total')}</p>
-        <p className={cn('font-display text-[clamp(100px,36vw,240px)] leading-[0.9] font-bold tracking-tight tabular-nums', LAND_BIG)} data-testid="time-stage-total" aria-live="off">{formatClock(elapsedS)}</p>
-        {sub && <p className={cn('mt-2 font-display text-[28px] leading-none font-bold text-[#F7D99A]', LAND_HIDE)} data-testid="time-stage-sub">{sub}</p>}
+    <div data-testid="time-stage" data-paused={paused ? 'true' : 'false'} className={STAGE_FRAME}>
+      <StageBackdrop image={image} />
+      <StageHeader onClose={onClose} closeLabel={t('stage.toCard')} closeTestId="time-stage-close" elapsedS={null} onLock={() => setLocked(true)} locked={locked} />
+      <p className={cn('mt-2 line-clamp-2 text-center font-display text-[22px] leading-tight font-bold text-ink-secondary', LAND_HIDE)}>{title}</p>
+      <div className="terra-stage-center">
+        <p className="terra-stage-phase">{t('stage.total')}</p>
+        <p className={cn(STAGE_READOUT, formatClock(elapsedS).length > 5 && 'terra-stage-readout--long')} data-testid="time-stage-total" aria-live="off">{formatClock(elapsedS)}</p>
+        {sub && <p className={cn('mt-2 font-display text-[28px] leading-none font-bold text-energy', LAND_HIDE)} data-testid="time-stage-sub">{sub}</p>}
         {paused && <p className="mt-2 text-[16px] font-semibold">{t('workout.paused')}</p>}
       </div>
-      <div className={LAND_HIDE}>
-        <div className="flex justify-center">
-          <button type="button" onClick={paused ? onResume : onPause} aria-label={paused ? t('workout.resume') : t('workout.pause')} data-testid="time-stage-pause" className="grid size-24 place-items-center rounded-full bg-[#E9EFEB] text-[#0B100E]">
-            {paused ? <Play size={34} aria-hidden /> : <Pause size={34} aria-hidden />}
+      <div className={cn('terra-stage-footer', LAND_HIDE)} inert={locked}>
+        <div className="terra-stage-transport">
+          <button type="button" onClick={paused ? onResume : onPause} aria-label={paused ? t('workout.resume') : t('workout.pause')} data-testid="time-stage-pause" className={STAGE_CONTROL} data-primary-control="true">
+            {paused ? <Play size={23} aria-hidden /> : <Pause size={23} aria-hidden />}
           </button>
         </div>
         {paused ? (
-          <button type="button" onClick={onFinish} data-testid="time-stage-finish" className="mt-4 min-h-14 w-full rounded-pill bg-[#7FE5B5] text-[17px] font-semibold text-[#08231A]">{t('workout.finish')}</button>
+          <button type="button" onClick={onFinish} data-testid="time-stage-finish" className={STAGE_PRIMARY}>{t('workout.finish')}</button>
         ) : (
-          <HoldButton onDone={onFinish} testId="time-stage-finish-hold" className="mt-4 min-h-12 w-full rounded-pill border border-white/25 text-[15px] text-[#C8F3DF]">
+          <HoldButton onDone={onFinish} testId="time-stage-finish-hold" className={STAGE_END}>
             {t('stage.holdToFinish')}
           </HoldButton>
         )}

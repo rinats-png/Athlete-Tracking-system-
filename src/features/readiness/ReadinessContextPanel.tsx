@@ -47,7 +47,7 @@ export function ReadinessContextPanel({ className, compact = false }: { classNam
           : t('readinessCtx.noMarkers')
 
   return (
-    <Panel className={className} data-testid="readiness-context">
+    <Panel className={cn('scope-stone kydon-data', className)} data-testid="readiness-context">
       <PanelHeader title={t('readinessCtx.title')} subtitle={headline} />
       {assessed.length > 0 && (
         <ul className="divide-y divide-line">
@@ -93,9 +93,9 @@ function ComponentRow({ c, locale }: { c: ReadinessComponent; locale: ReturnType
   const unit = scale ? '' : c.unit
   return (
     <li className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-[13px]" data-component={c.key} data-status={c.status}>
-      <span>
-        <span className="block">{t(`readinessCtx.component.${c.key}`)}</span>
-        <span className="block text-[11px] text-ink-muted">
+      <span className="min-w-0">
+        <span className="block text-[14px] font-medium">{t(`readinessCtx.component.${c.key}`)}</span>
+        <span className="block text-[12px] text-ink-muted">
           {t('readinessCtx.usual', { median: value(c.baselineMedian), unit })}
         </span>
       </span>

@@ -15,7 +15,7 @@ export function PhotoCard({
   ...rest
 }: React.HTMLAttributes<HTMLDivElement> & { image: string | null }) {
   return (
-    <div className={cn('photo-card', className)} {...rest}>
+    <div className={cn('photo-card scope-dark', className)} {...rest}>
       {image && <img src={image} alt="" loading="lazy" decoding="async" className="photo-card__img" />}
       {children}
     </div>
@@ -27,7 +27,7 @@ export function Segments({ total, done, current, className }: { total: number; d
   return (
     <span className={cn('flex gap-[3px]', className)} aria-hidden>
       {Array.from({ length: total }, (_, i) => (
-        <i key={i} className={cn('h-1 flex-1 rounded-pill', i < done ? 'bg-[#7FE5B5]' : i === current ? 'bg-[#3FBF93]' : 'bg-white/25')} />
+        <i key={i} className={cn('h-1 flex-1 rounded-pill', i < done ? 'bg-accent' : i === current ? 'bg-energy' : 'bg-line')} />
       ))}
     </span>
   )

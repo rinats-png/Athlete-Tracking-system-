@@ -18,6 +18,7 @@ import { EQUIPMENT, PLAN_TEMPLATES, templateById, type Equipment, type PlanTempl
 import { cn } from '@/lib/utils'
 import { GOAL_OF_FAMILY, planFit } from '@/domain/library'
 import { FitTag, useMySport } from '@/features/library/bits'
+import './terra-planning.css'
 
 /**
  * Planbibliothek, Plan-Detail und «Plan anpassen» (Trainingsbereich Etappe 2).
@@ -55,7 +56,7 @@ export function PlanLibraryScreen() {
   // Alle Vorlagen, die der eigenen Sportfamilie zuerst; jede ist frei wählbar.
   const list = PLAN_TEMPLATES.filter((x) => goal === 'all' || x.goal === goal).sort((a, b) => Number(b.family === family) - Number(a.family === family))
   return (
-    <div data-testid="plan-library">
+    <div className="planning-layout" data-testid="plan-library">
       <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('tpl.libraryTitle')} intro={t('tpl.libraryIntroAll')} />
       <MyTemplates />
       <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t('tpl.goalLabel')}>
@@ -68,10 +69,10 @@ export function PlanLibraryScreen() {
       {list.length === 0 ? (
         <p className="text-[14px] text-ink-secondary" data-testid="tpl-none">{t('tpl.none')}</p>
       ) : (
-        <ul className="space-y-3">
+        <ul className="planning-pair">
           {list.map((x) => (
             <li key={x.id}>
-              <Link to={`/plan/vorlagen/${x.id}`} data-testid={`tpl-card-${x.id}`} className="block rounded-lg border border-line bg-surface-raised p-4">
+              <Link to={`/plan/vorlagen/${x.id}`} data-testid={`tpl-card-${x.id}`} className="panel block h-full p-4">
                 <p className="font-display text-[17px] font-bold">{t(`tpl.t.${x.id}.name`)}</p>
                 <p className="mt-1 text-[13px] text-ink-secondary">{t(`tpl.t.${x.id}.sum`)}</p>
                 <FitTag fit={planFit(GOAL_OF_FAMILY[x.family], discipline)} sport={sport} testId={`tpl-fit-${x.id}`} />
@@ -96,7 +97,7 @@ function SlotRow({ tpl, slot }: { tpl: PlanTemplate; slot: PlanTemplate['slots']
   const rule = slot.ruleId ? TRAINING_RULES.find((r) => r.id === slot.ruleId) : null
   return (
     <li className="border-t border-line px-4 py-3 first:border-t-0" data-testid={`tpl-slot-${slot.key}`}>
-      <p className="font-display text-[15px] font-bold">
+      <p className="text-base font-semibold">
         {t(`plan.intent.${slot.intent}`)}
         <span className="ml-2 text-[12px] font-normal text-ink-muted"><WeeksText from={slot.weekFrom} to={slot.weekTo} weeks={tpl.weeks} /></span>
       </p>
@@ -118,7 +119,7 @@ export function PlanTemplateDetailScreen() {
   if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <Off />
   if (!tpl) return <EmptyState title={t('tpl.libraryTitle')} body={t('tpl.unknown')} />
   return (
-    <div data-testid="plan-template">
+    <div className="planning-layout" data-testid="plan-template">
       <ScreenHeader eyebrow={t('tpl.libraryTitle')} title={t(`tpl.t.${tpl.id}.name`)} intro={t(`tpl.t.${tpl.id}.sum`)} />
       <div className="mb-4 flex flex-wrap gap-2">
         <Chip tone="accent">{t('tpl.unreviewed')}</Chip>
@@ -201,59 +202,61 @@ export function PlanTemplateFitScreen() {
   }
 
   return (
-    <div data-testid="plan-fit">
+    <div className="planning-layout" data-testid="plan-fit">
       <ScreenHeader eyebrow={t(`tpl.t.${tpl.id}.name`)} title={t('tpl.fit.title')} intro={t('tpl.fit.intro')} />
-      <Panel className="mb-4">
-        <div className="space-y-4 px-4 py-4">
-          <DayChips label={t('plan.days.available')} value={available} onChange={setAvailable} testId="fit-available" />
-          <DayChips label={t('plan.days.hard')} value={hard} onChange={setHard} testId="fit-hard" />
-          <div role="group" aria-label={t('tpl.fit.equipment')} data-testid="fit-equipment">
-            <span className="label-tag">{t('tpl.fit.equipment')}</span>
-            <div className="mt-1.5 flex flex-wrap gap-2">
-              {EQUIPMENT.map((e) => {
-                const on = equipment.includes(e)
-                return (
-                  <button key={e} type="button" aria-pressed={on} data-testid={`fit-equipment-${e}`} onClick={() => setEquipment(on ? equipment.filter((x) => x !== e) : [...equipment, e])} className={cn('min-h-11 rounded-pill border px-3 text-[13px]', on ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')}>
-                    {t(`tpl.equipment.${e}`)}
-                  </button>
-                )
-              })}
+      <div className="planning-pair mb-4">
+        <Panel>
+          <div className="space-y-4 px-4 py-4">
+            <DayChips label={t('plan.days.available')} value={available} onChange={setAvailable} testId="fit-available" />
+            <DayChips label={t('plan.days.hard')} value={hard} onChange={setHard} testId="fit-hard" />
+            <div role="group" aria-label={t('tpl.fit.equipment')} data-testid="fit-equipment">
+              <span className="label-tag">{t('tpl.fit.equipment')}</span>
+              <div className="mt-1.5 flex flex-wrap gap-2">
+                {EQUIPMENT.map((e) => {
+                  const on = equipment.includes(e)
+                  return (
+                    <button key={e} type="button" aria-pressed={on} data-testid={`fit-equipment-${e}`} onClick={() => setEquipment(on ? equipment.filter((x) => x !== e) : [...equipment, e])} className={cn('min-h-11 rounded-pill border px-3 text-[13px]', on ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')}>
+                      {t(`tpl.equipment.${e}`)}
+                    </button>
+                  )
+                })}
+              </div>
             </div>
+            <div className="grid grid-cols-2 gap-3">
+              <label className="block text-[13px]">
+                <span className="label-tag">{t('tpl.fit.start')}</span>
+                <input type="date" value={startDay} onChange={(e) => setStartDay(e.target.value)} data-testid="fit-start" className="mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]" />
+              </label>
+              <label className="block text-[13px]">
+                <span className="label-tag">{t('tpl.fit.event')}</span>
+                <input type="date" value={eventDay} onChange={(e) => setEventDay(e.target.value)} data-testid="fit-event" className="mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]" />
+              </label>
+            </div>
+            {fit.tooShort && <p className="text-[13px] text-accent-text" data-testid="fit-tooshort">{t('tpl.fit.tooShort', { weeks: tpl.weeks })}</p>}
+            <p className="text-[12px] text-ink-secondary" data-testid="fit-startinfo">{t('tpl.fit.startsOn', { day: fit.startDay })}</p>
           </div>
-          <div className="grid grid-cols-2 gap-3">
-            <label className="block text-[13px]">
-              <span className="label-tag">{t('tpl.fit.start')}</span>
-              <input type="date" value={startDay} onChange={(e) => setStartDay(e.target.value)} data-testid="fit-start" className="mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]" />
-            </label>
-            <label className="block text-[13px]">
-              <span className="label-tag">{t('tpl.fit.event')}</span>
-              <input type="date" value={eventDay} onChange={(e) => setEventDay(e.target.value)} data-testid="fit-event" className="mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]" />
-            </label>
-          </div>
-          {fit.tooShort && <p className="text-[13px] text-accent-text" data-testid="fit-tooshort">{t('tpl.fit.tooShort', { weeks: tpl.weeks })}</p>}
-          <p className="text-[12px] text-ink-secondary" data-testid="fit-startinfo">{t('tpl.fit.startsOn', { day: fit.startDay })}</p>
-        </div>
-      </Panel>
+        </Panel>
 
-      <Panel className="mb-4" data-testid="fit-sessions">
-        <PanelHeader title={t('plan.sessions.title')} />
-        {fit.sessions.length === 0 ? (
-          <p className="px-4 pb-4 text-[14px]">{t('plan.sessions.none')}</p>
-        ) : (
-          <ul>
-            {fit.sessions.map((s) => (
-              <li key={s.id} className="border-t border-line px-4 py-3 first:border-t-0" data-testid={`fit-session-${s.id}`}>
-                <p className="font-display text-[15px] font-bold">
-                  {t(`plan.day.${s.day}`)} · {t(`plan.intent.${s.primaryIntent}`)}
-                  <span className="ml-2 text-[12px] font-normal text-ink-muted"><WeeksText from={s.weekFrom} to={s.weekTo} weeks={tpl.weeks} /></span>
-                </p>
-                <p className="text-[12px] text-ink-secondary">{s.ruleId ? t(`plan.rules.${s.ruleId}.title`) : t('tpl.openDose')}</p>
-                {s.blocks.map((b, i) => <p key={i} className="mt-1 text-[14px]">{blockText(b, t)}</p>)}
-              </li>
-            ))}
-          </ul>
-        )}
-      </Panel>
+        <Panel data-testid="fit-sessions">
+          <PanelHeader title={t('plan.sessions.title')} />
+          {fit.sessions.length === 0 ? (
+            <p className="px-4 pb-4 text-[14px]">{t('plan.sessions.none')}</p>
+          ) : (
+            <ul>
+              {fit.sessions.map((s) => (
+                <li key={s.id} className="border-t border-line px-4 py-3 first:border-t-0" data-testid={`fit-session-${s.id}`}>
+                  <p className="text-base font-semibold">
+                    {t(`plan.day.${s.day}`)} · {t(`plan.intent.${s.primaryIntent}`)}
+                    <span className="ml-2 text-[12px] font-normal text-ink-muted"><WeeksText from={s.weekFrom} to={s.weekTo} weeks={tpl.weeks} /></span>
+                  </p>
+                  <p className="text-[12px] text-ink-secondary">{s.ruleId ? t(`plan.rules.${s.ruleId}.title`) : t('tpl.openDose')}</p>
+                  {s.blocks.map((b, i) => <p key={i} className="mt-1 text-[14px]">{blockText(b, t)}</p>)}
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
+      </div>
 
       {fit.skipped.length > 0 && (
         <Panel className="mb-4" data-testid="fit-skipped">

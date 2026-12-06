@@ -46,57 +46,56 @@ export function AskScreen() {
   return (
     <div data-testid="ask-screen">
       <ScreenHeader eyebrow={t('ask.eyebrow')} title={t('ask.title')} intro={t('ask.intro')} />
-      <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t('ask.title')}>
-        {QUESTIONS.map((q) => (
-          <button
-            key={q.key}
-            type="button"
-            data-testid={`ask-q-${q.key}`}
-            aria-pressed={question === q.key}
-            onClick={() => setQuestion(q.key)}
-            className={cn('min-h-11 rounded-pill border px-4 text-[13px]', question === q.key ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line hover:bg-surface-sunken')}
-          >
-            {t(`ask.q.${q.key}`)}
-          </button>
-        ))}
-      </div>
-
-      {needsTest && (
-        <div className="mb-4">
-          {tests.length === 0 ? (
-            <p className="text-[13px] text-ink-secondary">{t('ask.noTests')}</p>
-          ) : (
-            <label className="flex flex-wrap items-center gap-2 text-[13px]">
-              <span className="text-ink-secondary">{t('ask.chooseTest')}</span>
-              <select data-testid="ask-test" value={testSlug ?? ''} onChange={(e) => setSlug(e.target.value)} className="min-h-11 rounded-md border border-line bg-surface px-3">
-                {tests.map((s) => (
-                  <option key={s} value={s}>
-                    {name(s)}
-                  </option>
-                ))}
-              </select>
-            </label>
+      <div className="kydon-workbench items-start gap-4">
+        <Panel className="min-w-0 overflow-hidden">
+          <div className="grid grid-cols-2 gap-px bg-line lg:grid-cols-1" role="group" aria-label={t('ask.title')}>
+            {QUESTIONS.map((q) => (
+              <button
+                key={q.key}
+                type="button"
+                data-testid={`ask-q-${q.key}`}
+                aria-pressed={question === q.key}
+                onClick={() => setQuestion(q.key)}
+                className={cn(
+                  'flex min-h-12 w-full items-center px-3 py-2 text-left text-[14px] last:odd:col-span-2 focus-visible:-outline-offset-2 lg:px-4 lg:last:odd:col-span-1',
+                  question === q.key ? 'bg-accent-quiet font-semibold text-accent-text' : 'bg-surface hover:bg-surface-sunken',
+                )}
+              >
+                {t(`ask.q.${q.key}`)}
+              </button>
+            ))}
+          </div>
+        </Panel>
+        <Panel className="scope-stone kydon-data min-w-0" data-testid="ask-answer">
+          <PanelHeader title={t(`ask.q.${question}`)} />
+          {needsTest && (
+            <div className="px-4 py-3">
+              {tests.length === 0 ? (
+                <p className="text-[14px] text-ink-secondary">{t('ask.noTests')}</p>
+              ) : (
+                <label className="grid max-w-md gap-1 text-[14px]">
+                  <span className="text-ink-secondary">{t('ask.chooseTest')}</span>
+                  <select data-testid="ask-test" value={testSlug ?? ''} onChange={(e) => setSlug(e.target.value)} className="min-h-11 w-full rounded-md border border-line-strong bg-surface px-3">
+                    {tests.map((s) => <option key={s} value={s}>{name(s)}</option>)}
+                  </select>
+                </label>
+              )}
+            </div>
           )}
-        </div>
-      )}
-
-      <Panel data-testid="ask-answer">
-        <PanelHeader title={t(`ask.q.${question}`)} />
-        <ul className="space-y-2 px-4 pb-3 text-[14px] leading-relaxed">
-          {result.facts.map((f, i) => (
-            <li key={`${f.key}-${i}`}>{text(f)}</li>
-          ))}
-        </ul>
-        {!result.empty && <PhraseButton kind="answer" facts={result.facts} />}
-        {result.link && (
-          <p className="px-4 pb-3">
-            <Link to={result.link} className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">
-              {t('ask.details')}
-            </Link>
-          </p>
-        )}
-        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('ask.note')}</p>
-      </Panel>
+          <ul className="space-y-2 px-4 pb-3 text-[15px] leading-relaxed" aria-live="polite">
+            {result.facts.map((f, i) => <li key={`${f.key}-${i}`}>{text(f)}</li>)}
+          </ul>
+          {!result.empty && <PhraseButton kind="answer" facts={result.facts} />}
+          {result.link && (
+            <p className="px-4 pb-3">
+              <Link to={result.link} className="inline-flex min-h-11 items-center text-[14px] text-accent-text underline underline-offset-2">
+                {t('ask.details')}
+              </Link>
+            </p>
+          )}
+          <p className="border-t border-line px-4 py-3 text-[13px] text-ink-secondary">{t('ask.note')}</p>
+        </Panel>
+      </div>
     </div>
   )
 }

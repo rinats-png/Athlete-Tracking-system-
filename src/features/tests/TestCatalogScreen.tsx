@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight, Search } from 'lucide-react'
+import { Button } from '@/components/ui/Button'
+import { nextTests } from '@/domain/nextTest'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { TEST_CATALOG, getTest, type TestDefinition } from '@/data/testCatalog'
@@ -17,7 +19,7 @@ import type { TestCategory } from '@/types/domain'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { PhotoCard, Segments, Thumb } from '@/components/ui/PhotoCard'
+import { Segments, Thumb } from '@/components/ui/PhotoCard'
 import { testImageUrl } from '@/data/testImages'
 import { SearchEntry } from '@/features/search/SearchEntry'
 
@@ -52,11 +54,12 @@ export function TestCatalogScreen() {
   // Aus einer laufenden Diagnostik heraus geöffnet: der Termin wird an den
   // Test weitergereicht, sonst landet das Ergebnis ausserhalb des Termins.
   const assessmentId = searchParams.get('diagnostik')
-  const assessmentQuery = assessmentId ? `?diagnostik=${assessmentId}` : ''
+  const assessmentQuery = assessmentId ? `?diagnostik=${encodeURIComponent(assessmentId)}` : ''
 
   const { t } = useTranslation()
   const locale = useLocale()
   const [filter, setFilter] = useState<Filter>('all')
+  const [query, setQuery] = useState('')
   const [owned, setOwned] = useState<Set<EquipmentId>>(() => readOwnedEquipment())
   const { data } = useAppData()
 
@@ -68,6 +71,7 @@ export function TestCatalogScreen() {
   const lastByTest = useMemo(() => {
     const map = new Map<string, string>()
     for (const result of data.results) {
+      if (result.score == null) continue
       const seen = map.get(result.testSlug)
       if (!seen || result.performedAt > seen) map.set(result.testSlug, result.performedAt)
     }
@@ -101,6 +105,33 @@ export function TestCatalogScreen() {
     [filter, disciplineSlugs, owned],
   )
 
+  const normalize = (value: string) => value.toLocaleLowerCase(locale).normalize('NFD').replace(/\p{Diacritic}/gu, '')
+  const terms = normalize(query.trim()).split(/\s+/).filter(Boolean)
+  const matches = (test: TestDefinition) => {
+    if (terms.length === 0) return true
+    const text = normalize([
+      pick(test.name, locale), test.name.de, test.name.en, pick(test.summary, locale),
+      pick(test.equipment, locale), t(`dimensions.${test.dimension}`), test.slug,
+    ].join(' '))
+    return terms.every((term) => text.includes(term))
+  }
+  const visibleCore = core.filter(matches)
+  const visibleOptional = optional.filter(matches)
+  const visibleRest = rest.filter(matches)
+  const matchCount = visibleCore.length + visibleOptional.length + visibleRest.length
+  const recommendation = useMemo(() => {
+    if (!discipline || assessmentId) return null
+    const suggestions = nextTests({ ...data.profile, results: data.results })
+    for (const suggestion of suggestions) {
+      const test = getTest(suggestion.slug)
+      if (!test || test.setting === 'lab' || !disciplineSlugs.has(test.slug)) continue
+      if (!suggestion.reasons.some((reason) => reason === 'never_measured' || reason === 'overdue' || reason === 'questionable_last' || reason === 'feeds_weak_axis')) continue
+      const available = test.equipmentIds.length === 0 || (owned.size > 0 && canPerform(test.equipmentIds, owned))
+      if (available) return { test, reasons: suggestion.reasons }
+    }
+    return null
+  }, [assessmentId, discipline, disciplineSlugs, data.profile, data.results, owned])
+
   const row = (test: TestDefinition) => {
     const last = lastByTest.get(test.slug)
     const origin = discipline ? provenanceOf(discipline.id, test.slug) : 'unknown'
@@ -108,7 +139,7 @@ export function TestCatalogScreen() {
     return (
       <li key={test.slug}>
         <Link
-          to={`/tests/${test.slug}${assessmentQuery}`}
+          to={`/tests/${test.slug}/details${assessmentQuery}`}
           // min-h-16 hält die Zeile über der 44-px-Grenze, auch wenn der Name
           // nur einzeilig ist.
           className="flex min-h-16 items-center gap-3 px-4 py-3 transition-colors hover:bg-accent-quiet"
@@ -116,7 +147,8 @@ export function TestCatalogScreen() {
           <Thumb src={testImageUrl(test.slug)} />
           <div className="min-w-0 flex-1">
             <p className="font-medium">{pick(test.name, locale)}</p>
-            <p className="mt-0.5 text-[12px] text-ink-muted">
+            <p className="mt-0.5 text-sm text-ink-secondary">{pick(test.summary, locale)}</p>
+            <p className="mt-1 text-[12px] text-ink-muted">
               {t(`dimensions.${test.dimension}`)}
               {origin === 'document' && ` · ${t('assessments.fromDocument')}`}
               {origin === 'addition' && ` · ${t('assessments.addedForDiscipline')}`}
@@ -138,15 +170,13 @@ export function TestCatalogScreen() {
           </div>
           <ChevronRight size={16} className="shrink-0 text-ink-muted" aria-hidden />
         </Link>
-        {/* Der Weg zur Detailseite liegt neben dem Weg zur Messung und nicht
-            dahinter: wer wissen will, wie ein Test geht, will ihn nicht schon
-            starten. */}
+
         <div className="-mt-1 px-4 pb-2">
           <Link
-            to={`/tests/${test.slug}/details`}
+            to={`/tests/${test.slug}${assessmentQuery}`}
             className="inline-flex min-h-11 items-center text-[12px] text-ink-muted underline-offset-2 hover:text-ink hover:underline"
           >
-            {t('testDetail.open')}
+            {t('testInfo.run')}
           </Link>
         </div>
       </li>
@@ -158,14 +188,29 @@ export function TestCatalogScreen() {
       <ScreenHeader eyebrow={t('nav.tests')} title={t('tests.title')} intro={t('tests.intro')} />
 
       {discipline && core.length > 0 && (
-        <PhotoCard image={testImageUrl(core[0].slug)} className="mb-4 min-h-[150px] gap-1 p-4" data-testid="tests-hero">
-          <span className="label-tag">{pick(discipline.name, locale)}</span>
-          <span className="font-display text-[26px] leading-none font-bold">{t('look.tests.measured', { measured: core.filter((c) => lastByTest.has(c.slug)).length, total: core.length })}</span>
-          <Segments total={core.length} done={core.filter((c) => lastByTest.has(c.slug)).length} className="mt-2" />
-        </PhotoCard>
+        <section className="scope-stone mb-4 rounded-[var(--radius)] border border-line bg-surface p-5 sm:p-6" data-testid="tests-hero">
+          <h2 className="text-xl font-semibold">{pick(discipline.name, locale)}</h2>
+          <p className="mt-2 text-sm text-ink-secondary">{t('look.tests.measured', { measured: core.filter((c) => lastByTest.has(c.slug)).length, total: core.length })}</p>
+          <Segments total={core.length} done={core.filter((c) => lastByTest.has(c.slug)).length} className="mt-3" />
+        </section>
       )}
 
-      <SearchEntry testId="tests-search" className="mb-4" />
+      <div className="mb-4 flex flex-wrap items-end gap-3">
+        <label className="min-w-[14rem] flex-1">
+          <span className="mb-1.5 block text-sm font-medium">{t('terraDiagnostics.catalogSearch')}</span>
+          <span className="relative block">
+            <Search size={17} aria-hidden className="pointer-events-none absolute top-3.5 left-3 text-ink-muted" />
+            <input type="search" className="min-h-12 w-full rounded-md border border-line-strong bg-surface py-2 pr-3 pl-10 text-base"
+              value={query} onChange={(event) => setQuery(event.target.value)} />
+          </span>
+        </label>
+        <SearchEntry testId="tests-search" />
+      </div>
+      {terms.length > 0 && (
+        <p role="status" className="mb-4 text-sm text-ink-secondary">
+          {matchCount > 0 ? t('tests.count', { count: matchCount }) : t('terraDiagnostics.catalogNoResults')}
+        </p>
+      )}
 
       <div className="mb-4">
         <SportSelector />
@@ -173,23 +218,38 @@ export function TestCatalogScreen() {
 
       <EquipmentFilter owned={owned} onChange={setOwned} locale={locale} />
 
+      {recommendation && terms.length === 0 && (
+        <section className="scope-stone my-4 flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius)] border border-accent/40 bg-surface p-4 sm:p-5">
+          <div className="min-w-0">
+            <p className="label-tag">{t('performance.cards.next')}</p>
+            <h2 className="mt-1 text-xl leading-tight font-semibold">{pick(recommendation.test.name, locale)}</h2>
+            <p className="mt-1 text-sm text-ink-secondary">{recommendation.reasons.map((reason) => t(`overview.reasons.${reason}`)).join(' · ')}</p>
+          </div>
+          <Button asChild size="sm">
+            <Link to={`/tests/${recommendation.test.slug}/details`}>{t('testDetail.open')}</Link>
+          </Button>
+        </section>
+      )}
+
       {discipline && (
         <>
-          <Panel className="mb-4">
+          {(visibleCore.length > 0 || terms.length === 0) && (
+          <Panel className="scope-stone mb-4">
             <PanelHeader
               title={t('tests.coreFor', { sport: pick(discipline.name, locale) })}
               subtitle={pick(rationaleFor(discipline.id), locale) ?? ''}
             />
-            <ul className="divide-y divide-line">{core.map(row)}</ul>
+            <ul className="divide-y divide-line">{visibleCore.map(row)}</ul>
           </Panel>
+          )}
 
-          {optional.length > 0 && (
+          {visibleOptional.length > 0 && (
             <Panel className="mb-4">
               <PanelHeader
                 title={t('tests.optionalFor', { sport: pick(discipline.name, locale) })}
                 note={t('tests.optionalHint')}
               />
-              <ul className="divide-y divide-line">{optional.map(row)}</ul>
+              <ul className="divide-y divide-line">{visibleOptional.map(row)}</ul>
             </Panel>
           )}
         </>
@@ -200,8 +260,8 @@ export function TestCatalogScreen() {
           title={discipline ? t('tests.otherTests') : t('tests.catalog')}
           subtitle={
             owned.size > 0
-              ? t('tests.equipmentDoable', { count: rest.length })
-              : t('tests.count', { count: rest.length })
+              ? t('tests.equipmentDoable', { count: visibleRest.length })
+              : t('tests.count', { count: visibleRest.length })
           }
         />
         <div className="-mx-px overflow-x-auto border-b border-line px-4 py-3">
@@ -216,12 +276,12 @@ export function TestCatalogScreen() {
             }))}
           />
         </div>
-        {rest.length === 0 ? (
+        {visibleRest.length === 0 ? (
           <p className="px-4 py-6 text-[13px] text-ink-secondary">
-            {t('tests.equipmentNoneDoable')}
+            {terms.length > 0 ? t('terraDiagnostics.catalogNoResults') : t('tests.equipmentNoneDoable')}
           </p>
         ) : (
-          <ul className="divide-y divide-line">{rest.map(row)}</ul>
+          <ul className="divide-y divide-line">{visibleRest.map(row)}</ul>
         )}
       </Panel>
     </>

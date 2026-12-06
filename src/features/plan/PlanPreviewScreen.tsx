@@ -21,6 +21,7 @@ import { disciplineById } from '@/data/sportProfiles'
 import { pick } from '@/i18n/pick'
 import type { Phase } from '@/domain/trainingTypes'
 import type { PerformanceDimension } from '@/types/domain'
+import './terra-planning.css'
 
 /**
  * Trainingsplan, Vorschau (docs/training-engine.md). Nur mit Bau-Schalter.
@@ -74,7 +75,7 @@ export function PlanPreviewScreen() {
 
   const testName = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
   return (
-    <div data-testid="plan-preview">
+    <div className="planning-layout" data-testid="plan-preview">
       <ScreenHeader eyebrow={t('plan.eyebrow')} title={t('plan.title')} intro={t('plan.intro')} />
       {mode === 'preview' && (
         <p className="mb-4 rounded-md border border-line bg-accent-quiet px-3 py-2 text-[13px]" data-testid="plan-preview-banner">
@@ -82,78 +83,80 @@ export function PlanPreviewScreen() {
         </p>
       )}
 
-      <Panel className="mb-4" data-testid="plan-inputs">
-        <PanelHeader title={pick(discipline?.name, locale) ?? ''} />
-        <div className="space-y-4 px-4 pb-4">
-          <label className="block text-[13px]">
-            <span className="label-tag">{t('plan.phase.label')}</span>
-            <select data-testid="plan-phase" value={phase} onChange={(e) => setPhase(e.target.value as Phase)} className="mt-1.5 block min-h-11 rounded-md border border-line bg-surface px-3 text-[16px]">
-              {PHASES.map((p) => (
-                <option key={p} value={p}>
-                  {t(`plan.phase.${p}`)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <DayChips label={t('plan.days.available')} value={available} onChange={setAvailable} testId="plan-available" />
-          <DayChips label={t('plan.days.hard')} value={hard} onChange={setHard} testId="plan-hard" />
-          <p className="text-[12px] text-ink-secondary">{profile.maxHr != null ? t('plan.hr.known') : t('plan.hr.unknown')}</p>
-        </div>
-      </Panel>
+      <div className="planning-pair mb-4">
+        <Panel data-testid="plan-inputs">
+          <PanelHeader title={pick(discipline?.name, locale) ?? ''} />
+          <div className="space-y-4 px-4 pb-4">
+            <label className="block text-[13px]">
+              <span className="label-tag">{t('plan.phase.label')}</span>
+              <select data-testid="plan-phase" value={phase} onChange={(e) => setPhase(e.target.value as Phase)} className="mt-1.5 block min-h-11 rounded-md border border-line bg-surface px-3 text-[16px]">
+                {PHASES.map((p) => (
+                  <option key={p} value={p}>
+                    {t(`plan.phase.${p}`)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <DayChips label={t('plan.days.available')} value={available} onChange={setAvailable} testId="plan-available" />
+            <DayChips label={t('plan.days.hard')} value={hard} onChange={setHard} testId="plan-hard" />
+            <p className="text-[12px] text-ink-secondary">{profile.maxHr != null ? t('plan.hr.known') : t('plan.hr.unknown')}</p>
+          </div>
+        </Panel>
 
-      <Panel className="mb-4" data-testid="plan-sessions">
-        <PanelHeader title={t('plan.sessions.title')} subtitle={t('plan.budget', { used: plan.highIntensityUsed, max: HIGH_INTENSITY_BUDGET })} />
-        {plan.sessions.length === 0 ? (
-          <p className="px-4 pb-4 text-[14px] text-ink-secondary" data-testid="plan-none">
-            {t('plan.sessions.none')}
-          </p>
-        ) : (
-          <ul>
-            {plan.sessions.map((s) => {
-              const rule = TRAINING_RULES.find((r) => r.id === s.ruleId)!
-              return (
-                <li key={s.id} className="border-t border-line px-4 py-3 first:border-t-0" data-testid={`plan-session-${s.day}`}>
-                  <p className="font-display text-[15px] font-bold">
-                    {t('plan.session.line', { day: t(`plan.day.${s.day}`), intent: t(`plan.intent.${s.primaryIntent}`) })}
-                  </p>
-                  <p className="text-[12px] text-ink-secondary">{t(`plan.rules.${rule.id}.title`)}</p>
-                  {s.blocks.map((b, i) => (
-                    <p key={i} className="mt-1 text-[14px]">
-                      {blockText(b as StoredPlannedSession['blocks'][number], t)}
+        <Panel data-testid="plan-sessions">
+          <PanelHeader title={t('plan.sessions.title')} subtitle={t('plan.budget', { used: plan.highIntensityUsed, max: HIGH_INTENSITY_BUDGET })} />
+          {plan.sessions.length === 0 ? (
+            <p className="px-4 pb-4 text-[14px] text-ink-secondary" data-testid="plan-none">
+              {t('plan.sessions.none')}
+            </p>
+          ) : (
+            <ul>
+              {plan.sessions.map((s) => {
+                const rule = TRAINING_RULES.find((r) => r.id === s.ruleId)!
+                return (
+                  <li key={s.id} className="border-t border-line px-4 py-3 first:border-t-0" data-testid={`plan-session-${s.day}`}>
+                    <p className="text-base font-semibold">
+                      {t('plan.session.line', { day: t(`plan.day.${s.day}`), intent: t(`plan.intent.${s.primaryIntent}`) })}
                     </p>
-                  ))}
-                  {s.plannedDurationMin != null && <p className="text-[12px] text-ink-muted">{t('plan.session.minutes', { count: s.plannedDurationMin })}</p>}
-                  <div className="mt-2 flex flex-wrap gap-1.5">
-                    {[t('plan.evidence.strength', { level: t(`plan.strength.${s.evidenceStrength}`) }), t('plan.evidence.specificity', { level: t(`plan.specificity.${s.evidenceSpecificity}`) }), rule.review.state === 'reviewed' ? t('plan.review.reviewed', { name: rule.review.reviewer, date: rule.review.reviewedOn }) : t('plan.review.unreviewed')].map((b) => (
-                      <span key={b} className="rounded-pill border border-line px-2.5 py-0.5 text-[11px] text-ink-secondary">
-                        {b}
-                      </span>
+                    <p className="text-[12px] text-ink-secondary">{t(`plan.rules.${rule.id}.title`)}</p>
+                    {s.blocks.map((b, i) => (
+                      <p key={i} className="mt-1 text-[14px]">
+                        {blockText(b as StoredPlannedSession['blocks'][number], t)}
+                      </p>
                     ))}
-                  </div>
-                  <details className="mt-2 text-[12px] text-ink-secondary">
-                    <summary className="min-h-11 cursor-pointer py-2" data-testid="plan-evidence-open">
-                      {t('plan.evidence.open')}
-                    </summary>
-                    <p className="font-medium">{t('plan.limits')}</p>
-                    <ul className="list-disc pl-5">
-                      {rule.evidence.limitations.map((_, i) => (
-                        <li key={i}>{t(`plan.rules.${rule.id}.limit${i}`)}</li>
+                    {s.plannedDurationMin != null && <p className="text-[12px] text-ink-muted">{t('plan.session.minutes', { count: s.plannedDurationMin })}</p>}
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {[t('plan.evidence.strength', { level: t(`plan.strength.${s.evidenceStrength}`) }), t('plan.evidence.specificity', { level: t(`plan.specificity.${s.evidenceSpecificity}`) }), rule.review.state === 'reviewed' ? t('plan.review.reviewed', { name: rule.review.reviewer, date: rule.review.reviewedOn }) : t('plan.review.unreviewed')].map((b) => (
+                        <span key={b} className="rounded-pill border border-line px-2.5 py-0.5 text-[11px] text-ink-secondary">
+                          {b}
+                        </span>
                       ))}
-                    </ul>
-                    <p className="mt-2 font-medium">{t('plan.sources')}</p>
-                    <ul className="list-disc pl-5">
-                      {rule.evidence.sourceIds.map((id) => {
-                        const src = TRAINING_SOURCES[id]
-                        return <li key={id}>{src.url ? <a href={src.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{src.citation}</a> : src.citation}</li>
-                      })}
-                    </ul>
-                  </details>
-                </li>
-              )
-            })}
-          </ul>
-        )}
-      </Panel>
+                    </div>
+                    <details className="mt-2 text-[12px] text-ink-secondary">
+                      <summary className="min-h-11 cursor-pointer py-2" data-testid="plan-evidence-open">
+                        {t('plan.evidence.open')}
+                      </summary>
+                      <p className="font-medium">{t('plan.limits')}</p>
+                      <ul className="list-disc pl-5">
+                        {rule.evidence.limitations.map((_, i) => (
+                          <li key={i}>{t(`plan.rules.${rule.id}.limit${i}`)}</li>
+                        ))}
+                      </ul>
+                      <p className="mt-2 font-medium">{t('plan.sources')}</p>
+                      <ul className="list-disc pl-5">
+                        {rule.evidence.sourceIds.map((id) => {
+                          const src = TRAINING_SOURCES[id]
+                          return <li key={id}>{src.url ? <a href={src.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{src.citation}</a> : src.citation}</li>
+                        })}
+                      </ul>
+                    </details>
+                  </li>
+                )
+              })}
+            </ul>
+          )}
+        </Panel>
+      </div>
 
       {plan.notes.length > 0 && (
         <Panel className="mb-4" data-testid="plan-notes">

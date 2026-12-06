@@ -134,3 +134,10 @@ Datenmigration und Deployment haben damit **nicht begonnen**. Die bestehende
 Arbeitsliste bleibt maßgeblich; keine offenen Fach- oder Betriebsnachweise
 werden durch diese Vorbereitung als erledigt behandelt.
 
+
+## TERRA-Integration (6. Dezember 2026)
+
+- Die TERRA-Integration liegt im Entwicklungsbranch `design/kydon-terra`. Stand, Nachweise und Grenzen stehen in [TERRA-Integration](kydon-terra-integration.md).
+- Fachlich offen bleiben die Qualitätsbewertung direkt gezählter Wiederholungen und die gerätegebundene Aussage im Rückgangshinweis. Beide Fälle sind reproduziert. Medizinische, sportfachliche und rechtliche Freigaben aus der Bestandsliste gelten weiter.
+- Physische Geräte mit Audio, Wake Lock, Kamera, Sensoren und Screenreader prüfen. Echte Konten für Trainerfreigaben, Rechte, Sync und Zahlungen separat prüfen.
+- Der Abhängigkeits-Audit meldet offene Befunde in den bestehenden Paketen. Abhängigkeiten wurden im Designauftrag nicht geändert.

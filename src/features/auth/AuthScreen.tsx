@@ -1,8 +1,7 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowRight, Check, Eye, EyeOff, Activity } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
-import { FORMED_SECONDS, ParticleGate, type GatePhase } from '@/components/signature/ParticleGate'
 import { isSupabaseConfigured } from '@/lib/supabase/client'
 import {
   MIN_PASSWORD_LENGTH,
@@ -24,138 +23,94 @@ const SensitiveConsentField = lazy(() =>
   Promise.all([import('@/features/shared/SensitiveConsent'), loadExtra()]).then(([m]) => ({ default: m.SensitiveConsentField })),
 )
 
-/**
- * Das Tor.
- *
- * DER ABLAUF, DEN DIESER BILDSCHIRM TRÄGT:
- *
- *   Partikel als Kugel  →  sie wandern auf den Umriss der Fläche  →  die
- *   Anmeldung steht  →  nach dem Absenden zerfällt der Umriss wieder in
- *   Partikel  →  danach übernimmt die Sequenz.
- *
- * OHNE KONTO KEIN ZUGANG. Die Anmeldung läuft gegen den Dienst; ein Konto
- * nur auf dem Gerät gibt es nicht mehr. Ist kein Dienst hinterlegt (ein Bau
- * ohne `VITE_SUPABASE_*`), sagt die Fläche das und lässt niemanden durch —
- * eine Anmeldung, die nichts prüft, wäre eine Sperre ohne Zweck und
- * zugleich eine Einladung, ein Passwort einzutippen, das anderswo etwas
- * bewacht.
- *
- * Die Partikel zeichnen nur den Rahmen. Das Formular darüber ist gewöhnliches
- * DOM mit Beschriftungen und Tastaturbedienung — Eingabefelder aus Partikeln
- * wären weder bedienbar noch vorlesbar.
- */
-
-function prefersReducedMotion(): boolean {
-  if (typeof window === 'undefined' || !window.matchMedia) return false
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-}
-
 type Pane = 'signin' | 'register'
 type Step = 'role' | 'plan' | 'details'
 
 export function AuthScreen({ onSignedIn }: { onSignedIn: (account: Account) => void }) {
   const { t } = useTranslation()
-  const cardRef = useRef<HTMLDivElement>(null)
-  const [phase, setPhase] = useState<GatePhase>('gather')
   const [pane, setPane] = useState<Pane>('signin')
-  /*
-   * Der Inhalt erscheint ERST, wenn die Punkte den Umriss erreicht haben.
-   *
-   * Stünde das Formular schon da, während die Punkte noch fliegen, sammelten
-   * sie sich nur um etwas Fertiges herum — die Anmeldung setzt sich dann
-   * nicht aus ihnen zusammen, sie bekommt einen Rahmen dazu. Der Unterschied
-   * ist der ganze Entwurf.
-   *
-   * Bei reduzierter Bewegung steht beides sofort: dort gibt es keine
-   * Wanderung, auf die zu warten wäre.
-   */
-  const [formed, setFormed] = useState(() => prefersReducedMotion())
-  useEffect(() => {
-    if (formed) return
-    const timer = window.setTimeout(() => setFormed(true), FORMED_SECONDS * 1000)
-    return () => window.clearTimeout(timer)
-  }, [formed])
+  const configured = isSupabaseConfigured()
 
-  /**
-   * Erst zerfallen, dann weitergeben. Die Auflösung ist kein Schmuck nach der
-   * Anmeldung, sondern der Übergang in die Sequenz — deshalb wartet der
-   * Aufrufer sie ab.
-   */
   const leave = (account: Account) => {
     writeAccount(account)
-    setPhase('scatter')
-    window.setTimeout(() => onSignedIn(account), 1150)
+    onSignedIn(account)
   }
 
-  const leaving = phase === 'scatter'
-
   return (
-    <main className="relative flex min-h-dvh items-center justify-center overflow-hidden px-4 py-10">
-      <ParticleGate phase={phase} targetRef={cardRef} />
-
-      <div
-        ref={cardRef}
-        // Der Inhalt verschwindet beim Zerfall etwas früher als die Punkte:
-        // sonst stünde Schrift in einem Rahmen, den es nicht mehr gibt.
-        className={`relative w-full max-w-[26rem] transition-opacity duration-700 ${
-          leaving || !formed ? 'opacity-0' : 'opacity-100'
-        }`}
-        // Solange die Fläche unsichtbar ist, ist sie auch nicht bedienbar:
-        // ein Feld, in das man tippen kann, ohne es zu sehen, wäre eine Falle.
-        inert={!formed || leaving}
-        // Für Prüfungen und Aufnahmen: der Zustand des Übergangs ist von
-        // aussen ablesbar, ohne auf eine Zeitspanne zu wetten.
-        data-state={leaving ? 'leaving' : formed ? 'formed' : 'forming'}
-      >
-        <div className="px-6 py-8 sm:px-8">
+    <main className="mx-auto grid min-h-dvh max-w-5xl content-center gap-8 px-4 py-8 sm:px-8 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-16">
+      <header className="flex items-start gap-3 lg:flex-col lg:gap-6">
+        <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-accent-quiet text-accent-text lg:size-16">
+          <Activity aria-hidden />
+        </span>
+        <div>
           <p className="label-tag">{t('auth.eyebrow')}</p>
-          <h1 className="font-display mt-2 text-[30px] leading-none font-bold tracking-[0.1em] uppercase">
-            KYDON
-          </h1>
-          <p className="mt-2 max-w-[36ch] text-[13px] leading-relaxed text-ink-secondary">
-            {t('auth.claim')}
-          </p>
+          <h1 className="mt-1 text-[36px] leading-none font-semibold tracking-[-0.06em] lg:text-[70px]">KYDON</h1>
+          <p className="mt-2 max-w-[32ch] text-sm leading-relaxed text-ink-secondary lg:mt-4 lg:text-base">{t('auth.claim')}</p>
+        </div>
+      </header>
 
-          <div
-            role="status"
-            className={`mt-4 border-l-2 px-3 py-2 text-[12px] leading-relaxed text-ink-secondary ${
-              isSupabaseConfigured() ? 'border-accent bg-accent-quiet' : 'border-warning bg-warning/10'
-            }`}
-          >
-            {isSupabaseConfigured() ? t('auth.backendNote') : t('auth.noBackend')}
-          </div>
+      <section data-state="formed" className="scope-stone rounded-[var(--radius)] border border-line bg-surface px-5 py-5 sm:px-8 sm:py-7">
+        <div className="grid grid-cols-2 gap-2 rounded-md bg-surface-sunken p-1" role="tablist" aria-label={t('auth.eyebrow')}
+          onKeyDown={(event) => {
+            if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+            event.preventDefault()
+            const next = event.key === 'Home' ? 'signin' : event.key === 'End' ? 'register' : (pane === 'signin' ? 'register' : 'signin')
+            setPane(next)
+            event.currentTarget.querySelector<HTMLButtonElement>(`#auth-${next}-tab`)?.focus()
+          }}>
+          <Button type="button" className="min-w-0" role="tab" id="auth-signin-tab" tabIndex={pane === 'signin' ? 0 : -1} aria-controls="auth-pane" variant={pane === 'signin' ? 'primary' : 'ghost'} aria-selected={pane === 'signin'} onClick={() => setPane('signin')}>
+            {t('auth.signIn')}
+          </Button>
+          <Button type="button" className="min-w-0" role="tab" id="auth-register-tab" tabIndex={pane === 'register' ? 0 : -1} aria-controls="auth-pane" variant={pane === 'register' ? 'primary' : 'ghost'} aria-selected={pane === 'register'} onClick={() => setPane('register')}>
+            {t('auth.register')}
+          </Button>
+        </div>
 
-          <div className="mt-5 flex gap-2" role="tablist" aria-label={t('auth.eyebrow')}>
-            <Button
-              type="button"
-              role="tab"
-              size="sm"
-              variant={pane === 'signin' ? 'primary' : 'outline'}
-              aria-selected={pane === 'signin'}
-              onClick={() => setPane('signin')}
-            >
-              {t('auth.signIn')}
-            </Button>
-            <Button
-              type="button"
-              role="tab"
-              size="sm"
-              variant={pane === 'register' ? 'primary' : 'outline'}
-              aria-selected={pane === 'register'}
-              onClick={() => setPane('register')}
-            >
-              {t('auth.register')}
-            </Button>
-          </div>
+        <p role="status" className={`mt-4 rounded-md px-3 py-2 text-sm leading-relaxed text-ink-secondary ${configured ? 'bg-accent-quiet' : 'bg-warning/10'}`}>
+          {configured ? t('auth.backendNote') : t('auth.noBackend')}
+        </p>
 
+        <div id="auth-pane" role="tabpanel" aria-labelledby={pane === 'signin' ? 'auth-signin-tab' : 'auth-register-tab'}>
           {pane === 'signin' ? <SignInPane onDone={leave} /> : <RegisterPane onDone={leave} />}
         </div>
-      </div>
+      </section>
     </main>
   )
 }
 
-const field = 'w-full border border-line bg-surface-sunken px-3 py-2 text-[16px]'
+const field = 'w-full min-h-12 rounded-md border border-line-strong bg-surface-sunken px-3 py-2 text-[16px]'
+
+function PasswordField({ value, onChange, register = false }: {
+  value: string
+  onChange: (value: string) => void
+  register?: boolean
+}) {
+  const { t } = useTranslation()
+  const id = useId()
+  const [visible, setVisible] = useState(false)
+  const Icon = visible ? EyeOff : Eye
+
+  return (
+    <div>
+      <label htmlFor={id} className="label-tag">{t('auth.password')}</label>
+      <div className="relative">
+        <input id={id} className={`${field} pr-12`} type={visible ? 'text' : 'password'}
+          autoComplete={register ? 'new-password' : 'current-password'} required
+          minLength={register ? MIN_PASSWORD_LENGTH : undefined}
+          aria-describedby={`${id}-hint`} value={value} onChange={(event) => onChange(event.target.value)} />
+        <button type="button" className="absolute inset-y-0 right-0 grid min-w-12 place-items-center rounded-md text-ink-secondary hover:bg-accent-quiet"
+          aria-label={t(visible ? 'terraAuth.hidePassword' : 'terraAuth.showPassword')}
+          onClick={() => setVisible((previous) => !previous)}>
+          <Icon size={19} aria-hidden />
+        </button>
+      </div>
+      <p id={`${id}-hint`} className="mt-1 text-xs leading-relaxed text-ink-muted">
+        {register && <>{t('auth.passwordRule', { count: MIN_PASSWORD_LENGTH })}{' '}</>}
+        {t('auth.passwordNotStored')}
+      </p>
+    </div>
+  )
+}
 
 /**
  * Fehler des Anmeldedienstes in einen Satz übersetzen.
@@ -219,20 +174,7 @@ function SignInPane({ onDone }: { onDone: (account: Account) => void }) {
           onChange={(e) => setEmail(e.target.value)}
         />
       </label>
-      <label className="block">
-        <span className="label-tag">{t('auth.password')}</span>
-        <input
-          className={field}
-          type="password"
-          autoComplete="current-password"
-          required
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-        <span className="mt-1 block text-[11px] leading-relaxed text-ink-muted">
-          {t('auth.passwordNotStored')}
-        </span>
-      </label>
+      <PasswordField value={password} onChange={setPassword} />
 
       {error && (
         <p role="alert" className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed">
@@ -478,21 +420,7 @@ function RegisterDetails({
           onChange={(e) => setEmail(e.target.value)}
         />
       </label>
-      <label className="block">
-        <span className="label-tag">{t('auth.password')}</span>
-        <input
-          className={field}
-          type="password"
-          autoComplete="new-password"
-          required
-          minLength={MIN_PASSWORD_LENGTH}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-        <span className="mt-1 block text-[11px] leading-relaxed text-ink-muted">
-          {t('auth.passwordRule', { count: MIN_PASSWORD_LENGTH })} {t('auth.passwordNotStored')}
-        </span>
-      </label>
+      <PasswordField value={password} onChange={setPassword} register />
 
       <Suspense fallback={null}>
         <SensitiveConsentField role={role} value={sensitive} onChange={setSensitive} />

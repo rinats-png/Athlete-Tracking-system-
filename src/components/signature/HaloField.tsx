@@ -1,3 +1,4 @@
+import { prefersReducedMotion } from '@/lib/theme'
 import { useEffect, useRef } from 'react'
 import { cn } from '@/lib/utils'
 
@@ -141,11 +142,6 @@ function bake(size: number, count: number, dark: boolean): HTMLCanvasElement {
     ctx.fillRect(px, py, dot, dot)
   }
   return canvas
-}
-
-function prefersReducedMotion(): boolean {
-  if (typeof window === 'undefined' || !window.matchMedia) return false
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
 export function HaloField({ className }: { className?: string }) {

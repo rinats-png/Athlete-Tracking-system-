@@ -1,4 +1,26 @@
 {
+  "terraAuth": {
+    "showPassword": "Tekens tonen",
+    "hidePassword": "Tekens verbergen"
+  },
+  "terra": {
+    "loading": "Bezig met laden…",
+    "routeError": "Deze pagina is momenteel niet beschikbaar",
+    "routeErrorHint": "Probeer het opnieuw of ga terug naar Vandaag.",
+    "retry": "Opnieuw proberen",
+    "offline": "Offline · Netwerkfuncties zijn tijdelijk niet beschikbaar.",
+    "resume": "Training hervatten",
+    "testNav": "Tests",
+    "rest": "Geplande rustdag",
+    "calendar": "Agenda openen",
+    "latest": "Laatste meting",
+    "startValue": "Beginwaarde",
+    "measurementDetails": "Meting bekijken",
+    "noMeasurement": "Je eerste meting verschijnt hier.",
+    "reduceMotion": "Beweging verminderen",
+    "reduceMotionHint": "Naast je systeeminstelling",
+    "navSoundHint": "Twee zachte tonen bij een keuze."
+  },
   "app": {
     "name": "Kydon",
     "tagline": "Prestatiediagnostiek",
@@ -1202,8 +1224,10 @@
   "change": {
     "title": "Verandering",
     "first": "Dit is je eerste meting in deze test. Vanaf de tweede verschijnt hier de verandering.",
-    "sincePrevious": "ten opzichte van de meting {{days}} dagen geleden",
-    "unknownError": "Hoeveel je waarden in deze test van dag tot dag variëren is nog niet bekend. Na {{count}} metingen meer kan de app zeggen of een verandering die variatie overstijgt.",
+    "sincePrevious_one": "ten opzichte van de meting van {{count}} dag geleden",
+    "sincePrevious_other": "ten opzichte van de meting {{count}} dagen geleden",
+    "unknownError_one": "Hoeveel je waarden in deze test van dag tot dag variëren is nog niet bekend. Na {{count}} meting meer kan de app zeggen of een verandering die variatie overstijgt.",
+    "unknownError_other": "Hoeveel je waarden in deze test van dag tot dag variëren is nog niet bekend. Na {{count}} metingen meer kan de app zeggen of een verandering die variatie overstijgt.",
     "verdict": {
       "better": "Dat is meer dan nodig om een werkelijke verandering vast te stellen: bij je gebruikelijke variatie van {{error}} % in deze test (uit {{points}} metingen) telt het vanaf {{detectable}} %. De verbetering houdt stand.",
       "worse": "Dat is meer dan nodig om een werkelijke verandering vast te stellen: bij je gebruikelijke variatie van {{error}} % (uit {{points}} metingen) telt het vanaf {{detectable}} %. De daling is dus geen meetruis.",

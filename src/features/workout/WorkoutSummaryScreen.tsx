@@ -11,6 +11,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { formatNumber } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { cn } from '@/lib/utils'
+import './workout-terra.css'
 
 /**
  * Nach dem Speichern (Mockup «Was hat sich wirklich verändert?»).
@@ -53,7 +54,7 @@ export function WorkoutSummaryScreen() {
     { label: t('workout.summary.duration'), value: formatClock(s.durationMin * 60), testId: 'summary-duration' },
     ...(s.summary && s.summary.sets > 0 ? [{ label: t('workout.summary.sets'), value: String(s.summary.sets), testId: 'summary-sets' }] : []),
     ...(s.distanceM != null ? [{ label: t('workout.summary.distance'), value: `${formatNumber(s.distanceM / 1000, locale, 2)} km`, testId: 'summary-distance' }] : []),
-    ...(s.distanceM != null ? [{ label: t('workout.summary.pace'), value: `${formatPace(paceSPerKm(s.distanceM, s.durationMin * 60))} /km`, testId: 'summary-pace' }] : []),
+    ...(s.kind === 'run' && s.distanceM != null ? [{ label: t('workout.summary.pace'), value: `${formatPace(paceSPerKm(s.distanceM, s.durationMin * 60))} /km`, testId: 'summary-pace' }] : []),
     ...(s.rounds != null ? [{ label: t('workout.summary.rounds'), value: String(s.rounds), testId: 'summary-rounds' }] : []),
     ...(s.reps != null ? [{ label: t('workout.summary.reps'), value: String(s.reps), testId: 'summary-reps' }] : []),
     ...(s.hr ? [{ label: t('workout.summary.hr'), value: `${s.hr.avg}/${s.hr.max}`, testId: 'summary-hr' }] : []),
@@ -62,12 +63,12 @@ export function WorkoutSummaryScreen() {
   return (
     <div data-testid="workout-summary" className="pb-24">
       <p className="label-tag !text-accent-text">{t('workout.summary.saved', { date: new Date().toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short' }) })}</p>
-      <h1 className="mt-1 font-display text-[34px] leading-none font-bold">{s.title}</h1>
-      <div className="mt-4 grid grid-cols-3 gap-2">
-        {tiles.slice(0, 6).map((x) => (
-          <div key={x.testId} className="rounded-xl bg-surface px-3 py-2.5" data-testid={x.testId}>
+      <h1 className="mt-1 text-[clamp(1.75rem,5vw,2.4rem)] leading-tight font-bold">{s.title}</h1>
+      <div className="terra-workout-facts mt-5">
+        {tiles.map((x) => (
+          <div key={x.testId} className="rounded-xl border border-line bg-surface px-3 py-3" data-testid={x.testId}>
             <p className="label-tag !text-[10px]">{x.label}</p>
-            <p className="readout mt-1 font-display text-[26px] leading-none font-bold">{x.value}</p>
+            <p className="readout mt-1 text-[24px] leading-tight font-semibold">{x.value}</p>
           </div>
         ))}
       </div>
@@ -106,7 +107,7 @@ export function WorkoutSummaryScreen() {
       )}
 
       <div className="fixed inset-x-4 bottom-[calc(var(--bottom-nav-h,0px)+env(safe-area-inset-bottom)+0.75rem)] z-[55] mx-auto max-w-xl">
-        <Link to={s.back} data-testid="summary-done" className="flex min-h-15 items-center justify-center rounded-pill bg-ink text-[17px] font-semibold text-plane">{t('workout.summary.done')}</Link>
+        <Link to={s.back} data-testid="summary-done" className="terra-stage-primary">{t('workout.summary.done')}</Link>
       </div>
     </div>
   )

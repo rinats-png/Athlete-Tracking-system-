@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Play } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -12,6 +12,7 @@ import { ratingContextOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { describeTest } from '@/domain/testModel'
 import { rateResult } from '@/domain/rating'
+import { comparableDevice, comparableResults } from '@/domain/change'
 import { EQUIPMENT_BY_ID } from '@/data/equipment'
 import { ProcedurePanel } from './ProcedurePanel'
 import { testImageUrl } from '@/data/testImages'
@@ -33,6 +34,9 @@ import { pick } from '@/i18n/pick'
  */
 export function TestDetailScreen() {
   const { slug = '' } = useParams()
+  const [searchParams] = useSearchParams()
+  const assessmentId = searchParams.get('diagnostik')
+  const query = assessmentId ? `?diagnostik=${encodeURIComponent(assessmentId)}` : ''
   const { t } = useTranslation()
   const locale = useLocale()
   const { data } = useAppData()
@@ -57,13 +61,14 @@ export function TestDetailScreen() {
   const { test } = model
   const latest = history[0] ?? null
   const rating = latest ? rateResult(latest, context) : null
-  const points = [...history].reverse().map((r) => ({ performedAt: r.performedAt, value: r.score as number }))
+  const device = comparableDevice(history, slug)
+  const points = comparableResults(history, slug, device).map((r) => ({ performedAt: r.performedAt, value: r.score as number }))
   const duration = test.protocol.durationSeconds != null ? formatDuration(test.protocol.durationSeconds) : t('testInfo.durationOpen')
 
   return (
     <>
       <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2">
-        <Link to="/diagnostik">
+        <Link to={assessmentId ? `/tests${query}` : "/diagnostik"}>
           <ArrowLeft size={14} aria-hidden />
           {t('diag.eyebrow')}
         </Link>
@@ -75,7 +80,7 @@ export function TestDetailScreen() {
         image={testImageUrl(test.slug)}
         action={
           <Button asChild variant="primary">
-            <Link to={`/tests/${test.slug}`}>
+            <Link to={`/tests/${test.slug}${query}`}>
               <Play size={14} strokeWidth={2.5} aria-hidden />
               {t('testInfo.run')}
             </Link>
@@ -83,9 +88,9 @@ export function TestDetailScreen() {
         }
       />
 
-      <div className="grid gap-4 lg:grid-cols-5">
-        <div className="space-y-4 lg:col-span-3">
-          <Panel>
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-5">
+        <div className="min-w-0 space-y-4 lg:col-span-3">
+          <Panel className="scope-stone">
             <PanelHeader title={t('testInfo.protocol')} />
             <p className="px-4 py-3 text-[14px] leading-relaxed text-ink-secondary">{pick(test.instructions, locale)}</p>
             <dl className="grid grid-cols-2 gap-x-4 gap-y-2 border-t border-line px-4 py-3 text-[13px] sm:grid-cols-4">
@@ -105,41 +110,17 @@ export function TestDetailScreen() {
             {model.sports.length > 0 && (
               <div className="border-t border-line px-4 py-3">
                 <span className="label-tag">{t('testInfo.sports')}</span>
-                <p className="mt-1 text-[13px] text-ink-secondary">
-                  {model.sports.map((s) => (
-                    <Link key={s.disciplineId} to={`/sport/${s.disciplineId}`} className="mr-2 underline-offset-2 hover:underline">
-                      {pick(s.name, locale)}
-                    </Link>
+                <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[13px] text-ink-secondary">
+                  {model.sports.map((sport) => (
+                    <li key={sport.disciplineId} className="max-w-full">
+                      <Link to={`/sport/${sport.disciplineId}`} className="inline-block [overflow-wrap:anywhere] underline-offset-2 hover:underline">
+                        {pick(sport.name, locale)}
+                      </Link>
+                    </li>
                   ))}
-                </p>
+                </ul>
               </div>
             )}
-            {/* «Es gibt keine Norm» und «die Norm gibt es, sie ist nicht
-                eingepflegt» sind zwei verschiedene Aussagen. Die zweite führt
-                weiter — und sie braucht eine nachprüfbare Quelle. Sie steht
-                auch dann da, wenn der Test über eine abgeleitete Kennzahl
-                schon eingeordnet werden kann: die Lücke im Test selbst
-                bleibt davon unberührt. */}
-            {gapsForTest(test.slug).map((gap) => (
-              <div key={gap.subject} className="border-t border-line px-4 py-3">
-                <span className="label-tag">{t('testInfo.knownGap')}</span>
-                <p className="mt-1 text-[13px] font-medium">{gap.subject}</p>
-                <p className="mt-1 text-[12px] leading-relaxed text-ink-secondary">{gap.reason}</p>
-                {gap.source && (
-                  <p className="mt-1.5 text-[12px] text-ink-muted">
-                    {gap.source.study} ·{' '}
-                    <a
-                      href={`https://doi.org/${gap.source.doi}`}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="underline underline-offset-2"
-                    >
-                      doi:{gap.source.doi}
-                    </a>
-                  </p>
-                )}
-              </div>
-            ))}
           </Panel>
 
           <ProcedurePanel test={test} />
@@ -178,11 +159,38 @@ export function TestDetailScreen() {
 
           <Panel>
             <PanelHeader title={t('testInfo.science')} subtitle={t('testInfo.scienceHint')} />
+            {/* «Es gibt keine Norm» und «die Norm gibt es, sie ist nicht
+                eingepflegt» sind zwei verschiedene Aussagen. Die zweite führt
+                weiter — und sie braucht eine nachprüfbare Quelle. Sie steht
+                auch dann da, wenn der Test über eine abgeleitete Kennzahl
+                schon eingeordnet werden kann: die Lücke im Test selbst
+                bleibt davon unberührt. */}
+            {gapsForTest(test.slug).map((gap) => (
+              <div key={gap.subject} className="border-t border-line px-4 py-3">
+                <span className="label-tag">{t('testInfo.knownGap')}</span>
+                <p className="mt-1 text-[13px] font-medium">{gap.subject}</p>
+                <p className="mt-1 text-[12px] leading-relaxed text-ink-secondary">{gap.reason}</p>
+                {gap.source && (
+                  <p className="mt-1.5 text-[12px] text-ink-muted">
+                    {gap.source.study} ·{' '}
+                    <a
+                      href={`https://doi.org/${gap.source.doi}`}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="underline underline-offset-2"
+                    >
+                      doi:{gap.source.doi}
+                    </a>
+                  </p>
+                )}
+              </div>
+            ))}
+
             {model.references.length === 0 ? (
               <p className="px-4 py-3 text-[13px] text-ink-secondary">{t('testInfo.noScience')}</p>
             ) : (
 
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={t('testInfo.science')}>
                 <table className="w-full min-w-[640px] border-collapse text-[12px]">
                   <thead>
                     <tr className="border-b border-line text-left">
@@ -202,7 +210,7 @@ export function TestDetailScreen() {
           </Panel>
         </div>
 
-        <div className="space-y-4 lg:col-span-2">
+        <div className="min-w-0 space-y-4 lg:col-span-2">
           <Panel ticked>
             <PanelHeader title={t('testInfo.standing')} action={rating && <RatingWord level={rating.level} />} />
             {latest == null ? (
@@ -224,12 +232,19 @@ export function TestDetailScreen() {
             )}
           </Panel>
 
-          {points.length >= 2 && (
+          {history.length >= 2 && (
             <Panel>
               <PanelHeader title={t('testInfo.history')} subtitle={test.primaryUnit} />
-              <div className="px-2 py-3">
-                <TrendChart points={points} unit={test.primaryUnit} locale={locale} label={pick(test.name, locale)} showFit />
-              </div>
+              {device && (
+                <p className="px-4 pb-2 text-sm text-ink-secondary">
+                  {t('reaction.sameDevice', { n: points.length, all: history.length })}
+                </p>
+              )}
+              {points.length >= 2 && (
+                <div className="px-2 py-3">
+                  <TrendChart points={points} unit={test.primaryUnit} locale={locale} label={pick(test.name, locale)} showFit />
+                </div>
+              )}
               <Button asChild variant="ghost" size="sm" className="m-2">
                 <Link to={`/verlauf/test/${test.slug}`}>{t('result.toHistory')}</Link>
               </Button>

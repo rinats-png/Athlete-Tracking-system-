@@ -117,7 +117,7 @@ export function ReportScreen() {
   let sectionNo = 0
 
   return (
-    <div className="report mx-auto max-w-[820px]">
+    <div className="report mx-auto max-w-[880px]">
       {/* Bedienleiste — im Druck ausgeblendet. */}
       <div className="no-print mb-5 flex flex-wrap items-center gap-2">
         <Button asChild variant="ghost" size="sm" className="-ml-2">
@@ -207,7 +207,7 @@ export function ReportScreen() {
             las sich das Deckblatt wie ein Formular, und der Mensch, um den es
             geht, kam als Kleingedrucktes vor.
           */}
-          <h1 className="label-tag">
+          <h1 className="kydon-title">
             {assessment
               ? (assessment.title ?? t('report.assessmentTitle'))
               : t('report.profileTitle')}

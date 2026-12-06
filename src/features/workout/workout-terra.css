@@ -1,0 +1,477 @@
+/* TERRA. Bühne für Kraft, Zeit und Ausdauer auf denselben Basalt-Rollen. */
+
+.terra-workout-stage {
+  --stage-inset: clamp(1rem, 3.5vw, 2rem);
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow-x: clip;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: var(--plane);
+  padding: max(1rem, env(safe-area-inset-top)) max(var(--stage-inset), env(safe-area-inset-right)) max(1.25rem, env(safe-area-inset-bottom)) max(var(--stage-inset), env(safe-area-inset-left));
+}
+
+.terra-workout-stage > :not(.terra-stage-backdrop, .terra-stage-lock) {
+  width: min(100%, 42rem);
+  margin-inline: auto;
+}
+
+.terra-stage-header {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
+  align-items: center;
+  gap: .75rem;
+  min-height: 2.75rem;
+  padding-bottom: .75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.terra-stage-total {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  min-width: 5.5rem;
+  border-radius: .65rem;
+  padding: .25rem .75rem;
+  color: var(--ink);
+  background: var(--surface-sunken);
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.terra-stage-control,
+.terra-stage-primary,
+.terra-stage-end {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  box-sizing: border-box;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: .75rem;
+  padding: .5rem .85rem;
+  color: var(--ink);
+  background: var(--surface);
+  text-align: center;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.terra-stage-control:active {
+  background: var(--surface-raised);
+}
+
+.terra-stage-control[aria-pressed='true'] {
+  border-color: var(--accent-text);
+  background: var(--accent-quiet);
+}
+
+.terra-stage-primary {
+  width: 100%;
+  min-height: 3.5rem;
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  background: var(--accent);
+  font-size: 1.04rem;
+}
+
+.terra-stage-end {
+  width: 100%;
+  min-height: 3rem;
+  color: var(--ink-secondary);
+  background: var(--surface-sunken);
+}
+
+.terra-workout-stage :is(button, a, input):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.terra-workout-stage :is(button, a):disabled {
+  opacity: .48;
+}
+
+.terra-stage-transport {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: .75rem;
+}
+
+.terra-stage-transport .terra-stage-control {
+  min-height: 3.25rem;
+  min-width: 3.25rem;
+}
+
+.terra-stage-transport [data-primary-control] {
+  flex: 1 1 9rem;
+  max-width: 16rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.terra-stage-lock {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 1rem 1rem max(1.5rem, env(safe-area-inset-bottom));
+}
+
+.terra-stage-unlock {
+  min-height: 3.25rem;
+  max-width: 25rem;
+  color: var(--ink);
+}
+
+.terra-stage-chip {
+  flex: 1;
+  min-width: 0;
+  border-radius: .8rem;
+  border: 1px solid var(--line);
+  padding: .65rem .8rem;
+  background: var(--surface);
+  color: var(--ink);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.terra-stage-backdrop {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -10;
+  height: min(32rem, 64dvh);
+  overflow: clip;
+  pointer-events: none;
+  mask-image: linear-gradient(var(--ink), transparent);
+}
+
+.terra-stage-backdrop img {
+  opacity: .14;
+  filter: saturate(.62);
+}
+
+.terra-stage-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: .85rem;
+  row-gap: .2rem;
+  color: var(--ink-secondary);
+  font-size: .88rem;
+}
+
+.terra-stage-center {
+  display: grid;
+  justify-items: center;
+  gap: .55rem;
+  margin-block: auto;
+  padding-block: 1.25rem;
+  color: var(--ink);
+  text-align: center;
+}
+
+.terra-stage-phase {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.8rem;
+  border-radius: .5rem;
+  padding: .2rem .65rem;
+  color: var(--ink);
+  background: var(--surface-raised);
+  text-wrap: balance;
+  font-size: clamp(.95rem, 2vw, 1.2rem);
+  font-weight: 600;
+}
+
+[data-phase='rest'] .terra-stage-phase,
+[data-phase='warn'] .terra-stage-phase {
+  color: var(--energy-ink);
+  background: var(--energy);
+}
+
+.terra-stage-readout {
+  max-width: 100%;
+  color: var(--ink);
+  font-size: clamp(3.55rem, 18vw, 7rem);
+  line-height: .96;
+  letter-spacing: -.05em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.terra-stage-readout--long {
+  font-size: clamp(2.65rem, 12.5vw, 5.8rem);
+}
+
+.terra-stage-footer {
+  display: grid;
+  gap: .65rem;
+  justify-items: stretch;
+  margin-top: .75rem;
+}
+
+.terra-set-context {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: .85rem;
+  align-items: center;
+  margin-top: .85rem;
+}
+
+.terra-set-context img {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: .75rem;
+  object-fit: cover;
+}
+
+.terra-set-context h2 {
+  color: var(--ink);
+  font-size: clamp(1.28rem, 5vw, 1.9rem);
+  line-height: 1.16;
+  text-wrap: balance;
+  font-weight: 700;
+}
+
+.terra-set-parameters {
+  display: grid;
+  gap: .65rem;
+  align-content: center;
+  justify-items: center;
+  box-sizing: border-box;
+  margin-block: auto;
+  border-radius: 1.25rem;
+  padding: clamp(.9rem, 4vw, 1.6rem);
+  color: var(--ink);
+  background: var(--surface);
+  text-align: center;
+}
+
+.terra-set-parameters > :first-child {
+  color: var(--ink-secondary);
+  font-size: .9rem;
+}
+
+.terra-set-values {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) 3rem;
+  gap: .5rem;
+  align-items: center;
+  width: min(100%, 26rem);
+}
+
+.terra-set-readout {
+  color: var(--ink);
+  font-size: clamp(3.15rem, 14vw, 6rem);
+  line-height: 1;
+  letter-spacing: -.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.terra-rest-dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, clamp(13rem, 59vw, 20rem));
+  aspect-ratio: 1;
+  margin-block: .4rem;
+}
+
+.terra-rest-dial .terra-stage-readout {
+  font-size: clamp(3rem, 13vw, 5.25rem);
+}
+
+.terra-rest-dial svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.terra-workout-log :is(input, select) {
+  border-color: var(--line-strong);
+}
+
+.terra-workout-log table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.terra-workout-log th,
+.terra-workout-log td {
+  min-width: 0;
+}
+
+@media (min-width: 48rem) {
+  .terra-set-context {
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .terra-set-context img {
+    width: 6rem;
+    height: 5rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .terra-workout-stage {
+    padding-top: max(.45rem, env(safe-area-inset-top));
+    padding-bottom: max(.5rem, env(safe-area-inset-bottom));
+  }
+
+  .terra-stage-header {
+    padding-bottom: .4rem;
+  }
+
+  .terra-stage-center {
+    padding-block: .25rem;
+  }
+
+  .terra-stage-readout {
+    font-size: clamp(3.2rem, 30dvh, 8rem);
+  }
+
+  .terra-stage-readout--long {
+    font-size: clamp(2.75rem, 24dvh, 6rem);
+  }
+
+  .terra-rest-dial {
+    width: min(91%, 41dvh, 12rem);
+    margin-block: 0;
+  }
+
+  .terra-rest-dial .terra-stage-readout {
+    font-size: clamp(1.7rem, 11dvh, 3.2rem);
+  }
+
+  .terra-rest-stage .terra-stage-footer {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: .3rem .6rem;
+  }
+
+  .terra-rest-stage .terra-stage-transport {
+    flex-wrap: nowrap;
+    gap: .25rem;
+  }
+
+  .terra-rest-stage [data-testid='rest-undo-set'] {
+    order: 1;
+    grid-column: 1 / -1;
+  }
+
+  .terra-set-parameters {
+    gap: .35rem;
+    padding: .6rem .8rem;
+  }
+
+  .terra-set-context {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    margin-top: .35rem;
+  }
+
+  .terra-set-context img {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .terra-set-context h2 {
+    font-size: clamp(1.05rem, 3vw, 1.35rem);
+  }
+
+  .terra-set-readout {
+    font-size: clamp(2.35rem, 13dvh, 4.25rem);
+  }
+
+  .terra-set-weight {
+    margin-top: 0;
+  }
+
+  .terra-set-stage > .terra-stage-footer {
+    position: sticky;
+    bottom: 0;
+    padding: .25rem 0;
+    background: var(--plane);
+  }
+
+  .terra-stage-footer {
+    margin-top: .35rem;
+  }
+}
+
+.terra-rest-stage {
+  z-index: 70;
+}
+
+.terra-run-main {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  min-height: calc(100dvh - max(1rem, env(safe-area-inset-top)) - max(1.25rem, env(safe-area-inset-bottom)));
+}
+
+.terra-workout-launch {
+  position: sticky;
+  bottom: calc(var(--bottom-nav-h, 0px) + env(safe-area-inset-bottom) + .75rem);
+  z-index: 40;
+}
+
+@media (max-height: 540px) {
+  .terra-workout-launch {
+    position: static;
+  }
+}
+
+.terra-workout-card {
+  background: var(--plane);
+}
+
+.terra-workout-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  padding: .8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.terra-stage-primary:disabled {
+  opacity: .48;
+}
+
+.terra-workout-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: .55rem;
+}
+
+.terra-workout-result-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .55rem;
+  min-height: 3.75rem;
+  border-bottom: 1px solid var(--line);
+  padding: .5rem 0;
+}

@@ -5,8 +5,8 @@ import { navItemsFor, navKeyForPath, NAV_ITEMS } from '../src/features/dashboard
 /** Neuer Trainingsbereich, Etappe 1: Navigation mit sechs Tabs, Hub, Weg zum Plan. */
 
 test.describe('Navigation: Fachlogik', () => {
-  test('mit Trainingsbereich sechs Tabs, Plan an dritter Stelle; Pfade führen auf den richtigen Tab', () => {
-    expect(NAV_ITEMS.map((i) => i.key)).toEqual(['athleteToday', 'athleteTest', 'athletePlan', 'athletePerformance', 'fuel', 'athleteMore'])
+  test('mit Trainingsbereich fünf Tabs, Plan an zweiter Stelle; Pfade führen auf den richtigen Tab', () => {
+    expect(NAV_ITEMS.map((i) => i.key)).toEqual(['athleteToday', 'athletePlan', 'athleteTest', 'athletePerformance', 'athleteMore'])
     expect(navKeyForPath('/plan', 'solo', NAV_ITEMS)).toBe('athletePlan')
     expect(navKeyForPath('/plan/block', 'solo', NAV_ITEMS)).toBe('athletePlan')
     expect(navKeyForPath('/plan/heute', 'solo', NAV_ITEMS)).toBe('athletePlan')
@@ -14,8 +14,8 @@ test.describe('Navigation: Fachlogik', () => {
     expect(navKeyForPath('/performance', 'solo', NAV_ITEMS)).toBe('athletePerformance')
     expect(navKeyForPath('/diagnostik', 'solo', NAV_ITEMS)).toBe('athleteTest')
   })
-  test('ohne Bau-Schalter (hier: kein Vite-Umfeld) bleibt die Leiste bei fünf Tabs in der alten Reihenfolge', () => {
-    expect(navItemsFor('solo').map((i) => i.key)).toEqual(['athleteToday', 'athletePerformance', 'athleteTest', 'fuel', 'athleteMore'])
+  test('ohne Bau-Schalter fehlt nur der Plan', () => {
+    expect(navItemsFor('solo').map((i) => i.key)).toEqual(['athleteToday', 'athleteTest', 'athletePerformance', 'athleteMore'])
     expect(navItemsFor('coach')).toHaveLength(5)
   })
 })

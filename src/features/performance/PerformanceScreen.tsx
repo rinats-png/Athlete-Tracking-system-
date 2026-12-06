@@ -1,4 +1,7 @@
 import { useMemo } from 'react'
+import { Link } from 'react-router-dom'
+import { Button } from '@/components/ui/Button'
+import { GoalBlock } from '@/features/shared/GoalBlock'
 import { useTranslation } from 'react-i18next'
 import { ShieldCheck } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -39,13 +42,49 @@ export function PerformanceScreen() {
   const best = today.strongest
   const change = today.changes.find((c) => c.report.verdict === 'better' || c.report.verdict === 'worse') ?? null
   const nextTest = today.nextTest ? getTest(today.nextTest.slug) : null
+  const goalTests = Object.keys(profile.testGoals).filter((slug) => getTest(slug))
 
   return (
     <div data-testid="performance-screen">
       <ScreenHeader eyebrow={pick(discipline?.name, locale) ?? t('performance.eyebrow')} title={t('performance.title')} intro={t('performance.intro')} />
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <Panel float data-testid="perf-basis">
+        <div className="grid gap-3 sm:grid-cols-2 lg:col-span-2">
+          <Card title={t('performance.cards.change')} testId="perf-change">
+            {change ? (
+              <>
+                <p className="font-display text-[22px] leading-tight font-bold">{pick(getTest(change.slug)?.name, locale) ?? change.slug}</p>
+                <p className="text-[12px] text-ink-secondary">{t(`athleteToday.changes.verdict.${change.report.verdict}`)}</p>
+              </>
+            ) : (
+              <p className="text-[13px] text-ink-secondary">{t('performance.cards.changeNone')}</p>
+            )}
+          </Card>
+          <Card title={t('performance.cards.next')} testId="perf-next">
+            {nextTest && today.nextTest ? (
+              <>
+                <p className="font-display text-[22px] leading-tight font-bold">{pick(nextTest.name, locale)}</p>
+                <p className="text-[12px] text-ink-secondary">{t(`overview.reasons.${today.nextTest.reasons[0] ?? 'core'}`)}</p>
+                <Button asChild size="sm" className="mt-3">
+                  <Link to={`/tests/${nextTest.slug}/details`}>{t('testDetail.open')}</Link>
+                </Button>
+              </>
+            ) : (
+              <p className="text-[13px] text-ink-secondary">{t('performance.cards.none')}</p>
+            )}
+          </Card>
+        </div>
+        {goalTests.length > 0 && (
+          <Panel className="scope-stone lg:col-span-2">
+            {goalTests.map((slug) => (
+              <div key={slug}>
+                <PanelHeader title={pick(getTest(slug)?.name, locale) ?? slug} />
+                <GoalBlock testSlug={slug} />
+              </div>
+            ))}
+          </Panel>
+        )}
+        <Panel className="scope-stone" data-testid="perf-basis">
           <PanelHeader
             title={t('performance.basis.title')}
             action={
@@ -138,26 +177,6 @@ export function PerformanceScreen() {
               </>
             ) : (
               <p className="text-[13px] text-ink-secondary">{t('performance.cards.gapNone')}</p>
-            )}
-          </Card>
-          <Card title={t('performance.cards.change')} testId="perf-change">
-            {change ? (
-              <>
-                <p className="font-display text-[22px] leading-tight font-bold">{pick(getTest(change.slug)?.name, locale) ?? change.slug}</p>
-                <p className="text-[12px] text-ink-secondary">{t(`athleteToday.changes.verdict.${change.report.verdict}`)}</p>
-              </>
-            ) : (
-              <p className="text-[13px] text-ink-secondary">{t('performance.cards.changeNone')}</p>
-            )}
-          </Card>
-          <Card title={t('performance.cards.next')} testId="perf-next">
-            {nextTest && today.nextTest ? (
-              <>
-                <p className="font-display text-[22px] leading-tight font-bold">{pick(nextTest.name, locale)}</p>
-                <p className="text-[12px] text-ink-secondary">{t(`overview.reasons.${today.nextTest.reasons[0] ?? 'core'}`)}</p>
-              </>
-            ) : (
-              <p className="text-[13px] text-ink-secondary">{t('performance.cards.none')}</p>
             )}
           </Card>
         </div>

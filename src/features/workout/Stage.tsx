@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Lock, Unlock, X } from 'lucide-react'
 import { formatClock } from '@/domain/workoutClock'
 import { cn } from '@/lib/utils'
+import './workout-terra.css'
 
 /**
  * Bausteine der Vollbild-Bühne (docs/vollbild-workout.md, Ansatz A): die Uhr
@@ -22,19 +23,25 @@ import { cn } from '@/lib/utils'
 export const LAND_HIDE = '[@media(orientation:landscape)_and_(max-height:540px)]:hidden'
 /** Die große Zahl im Querformat: nach der Höhe bemessen. */
 export const LAND_BIG = '[@media(orientation:landscape)_and_(max-height:540px)]:text-[min(62vh,40vw)]'
+export const STAGE_FRAME = 'scope-dark terra-workout-stage'
+export const STAGE_READOUT = 'readout terra-stage-readout'
+export const STAGE_CONTROL = 'terra-stage-control'
+export const STAGE_PRIMARY = 'terra-stage-primary'
+export const STAGE_END = 'terra-stage-end'
 
 /**
  * Knopf, der erst nach Gedrückthalten auslöst (Beenden, Entsperren). Ein
  * Fortschrittsbalken füllt sich. Mit Tastatur oder Vorlesehilfe (Klick ohne
  * Zeiger) löst er sofort aus — dort gibt es keinen Fehltipp mit Schweiß.
  */
-export function HoldButton({ onDone, children, className, testId, ms = 900, fillClass = 'bg-white/25' }: {
+export function HoldButton({ onDone, children, className, testId, ms = 900, fillClass = 'bg-energy/30', buttonRef }: {
   onDone: () => void
   children: ReactNode
   className?: string
   testId?: string
   ms?: number
   fillClass?: string
+  buttonRef?: Ref<HTMLButtonElement>
 }) {
   const [progress, setProgress] = useState(0)
   const timer = useRef<number | null>(null)
@@ -57,12 +64,19 @@ export function HoldButton({ onDone, children, className, testId, ms = 900, fill
   useEffect(() => stop, [])
   return (
     <button
+      ref={buttonRef}
       type="button"
       data-testid={testId}
       onPointerDown={(e) => {
+        if (e.button !== 0 || timer.current != null) return
         e.currentTarget.setPointerCapture?.(e.pointerId)
         startAt.current = performance.now()
         timer.current = requestAnimationFrame(tick)
+      }}
+      onPointerMove={(e) => {
+        if (timer.current == null) return
+        const { left, right, top, bottom } = e.currentTarget.getBoundingClientRect()
+        if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom) stop()
       }}
       onPointerUp={stop}
       onPointerCancel={stop}
@@ -74,7 +88,7 @@ export function HoldButton({ onDone, children, className, testId, ms = 900, fill
       }}
       className={cn('relative overflow-hidden select-none [-webkit-touch-callout:none]', className)}
     >
-      <span aria-hidden className={cn('absolute inset-y-0 left-0', fillClass)} style={{ width: `${progress * 100}%` }} />
+      <span aria-hidden className={cn('pointer-events-none absolute inset-0 origin-left', fillClass)} style={{ transform: `scaleX(${progress})` }} />
       <span className="relative">{children}</span>
     </button>
   )
@@ -83,9 +97,15 @@ export function HoldButton({ onDone, children, className, testId, ms = 900, fill
 /** Sperrfläche: fängt jeden Tipp ab, entsperrt nur durch Gedrückthalten. */
 export function LockLayer({ onUnlock }: { onUnlock: () => void }) {
   const { t } = useTranslation()
+  const button = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    const previous = document.activeElement as HTMLElement | null
+    button.current?.focus({ preventScroll: true })
+    return () => { if (previous?.isConnected) previous.focus({ preventScroll: true }) }
+  }, [])
   return (
-    <div className="fixed inset-0 z-[85] flex items-end justify-center px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]" data-testid="stage-lock" onPointerDown={(e) => e.stopPropagation()}>
-      <HoldButton onDone={onUnlock} testId="stage-unlock" className="flex min-h-13 w-full max-w-md items-center justify-center rounded-pill bg-black/45 px-5 text-[15px] font-semibold text-white backdrop-blur">
+    <div className="terra-stage-lock" data-testid="stage-lock" role="dialog" aria-modal="true" aria-label={t('stage.locked')} onKeyDown={(e) => { if (e.key === 'Tab') e.preventDefault() }} onPointerDown={(e) => e.stopPropagation()}>
+      <HoldButton onDone={onUnlock} buttonRef={button} testId="stage-unlock" className="terra-stage-end terra-stage-unlock">
         <span className="inline-flex items-center gap-2"><Lock size={16} aria-hidden />{t('stage.locked')}</span>
       </HoldButton>
     </div>
@@ -96,7 +116,7 @@ export function LockLayer({ onUnlock }: { onUnlock: () => void }) {
 export function LockButton({ onLock }: { onLock: () => void }) {
   const { t } = useTranslation()
   return (
-    <button type="button" onClick={onLock} aria-label={t('stage.lock')} data-testid="stage-lock-btn" className="grid size-11 place-items-center rounded-full bg-black/25">
+    <button type="button" onClick={onLock} aria-label={t('stage.lock')} data-testid="stage-lock-btn" className={STAGE_CONTROL}>
       <Unlock size={18} aria-hidden />
     </button>
   )
@@ -108,7 +128,7 @@ export function Segments({ total, done, current, className }: { total: number; d
   return (
     <div className={cn('flex gap-1', className)} aria-hidden>
       {Array.from({ length: total }, (_, i) => (
-        <span key={i} className={cn('h-1.5 flex-1 rounded-pill', i < done ? 'bg-[#7FE5B5]' : i === current ? 'bg-[#F2C46D]' : 'bg-white/15')} />
+        <span key={i} className={cn('h-1.5 flex-1 rounded-pill', i < done ? 'bg-accent' : i === current ? 'bg-energy' : 'bg-line')} />
       ))}
     </div>
   )
@@ -121,7 +141,7 @@ export function Segments({ total, done, current, className }: { total: number; d
 export function StageTotal({ seconds, testId = 'stage-total' }: { seconds: number; testId?: string }) {
   const { t } = useTranslation()
   return (
-    <p data-testid={testId} className="readout inline-flex h-10 min-w-[5.5rem] items-center justify-center gap-1 rounded-xl bg-black/35 px-3 font-display text-[22px] leading-none font-bold tabular-nums">
+    <p data-testid={testId} className="readout terra-stage-total">
       <span className="sr-only">{t('stage.total')} </span>
       {formatClock(seconds)}
     </p>
@@ -129,14 +149,13 @@ export function StageTotal({ seconds, testId = 'stage-total' }: { seconds: numbe
 }
 
 /** Kopfzeile jeder Bühne: links ✕, mittig die Gesamtzeit, rechts die Sperre. */
-export function StageHeader({ onClose, closeLabel, closeTestId, elapsedS, onLock, totalTestId }: { onClose: (() => void) | string; closeLabel: string; closeTestId?: string; elapsedS: number | null; onLock: () => void; totalTestId?: string }) {
-  const cls = 'grid size-11 shrink-0 place-items-center rounded-full bg-black/30'
+export function StageHeader({ onClose, closeLabel, closeTestId, elapsedS, onLock, totalTestId, locked = false }: { onClose: (() => void) | string; closeLabel: string; closeTestId?: string; elapsedS: number | null; onLock: () => void; totalTestId?: string; locked?: boolean }) {
   return (
-    <div className="relative z-10 grid grid-cols-[2.75rem_1fr_2.75rem] items-center gap-2">
+    <div className="terra-stage-header" inert={locked}>
       {typeof onClose === 'string' ? (
-        <Link to={onClose} aria-label={closeLabel} data-testid={closeTestId} className={cls}><X size={20} aria-hidden /></Link>
+        <Link to={onClose} aria-label={closeLabel} data-testid={closeTestId} className={STAGE_CONTROL}><X size={20} aria-hidden /></Link>
       ) : (
-        <button type="button" onClick={onClose} aria-label={closeLabel} data-testid={closeTestId} className={cls}><X size={20} aria-hidden /></button>
+        <button type="button" onClick={onClose} aria-label={closeLabel} data-testid={closeTestId} className={STAGE_CONTROL}><X size={20} aria-hidden /></button>
       )}
       <div className="flex justify-center">{elapsedS != null && <StageTotal seconds={elapsedS} testId={totalTestId} />}</div>
       <LockButton onLock={onLock} />
@@ -147,19 +166,18 @@ export function StageHeader({ onClose, closeLabel, closeTestId, elapsedS, onLock
 /** Kleine Kennzahl unter der großen Uhr. */
 export function StageChip({ value, label, testId }: { value: string; label: string; testId?: string }) {
   return (
-    <div className="flex-1 rounded-2xl bg-white/10 px-3 py-2 text-center" data-testid={testId}>
-      <p className="readout font-display text-[26px] leading-none font-bold">{value}</p>
-      <p className="mt-1 text-[11px] tracking-[0.08em] text-white/70 uppercase">{label}</p>
+    <div className="terra-stage-chip" data-testid={testId}>
+      <p className="readout text-[22px] leading-none font-medium">{value}</p>
+      <p className="mt-1 text-[12px] text-ink-secondary">{label}</p>
     </div>
   )
 }
 
 /** Abgedunkeltes Bild hinter der Uhr; die Phasenfarbe liegt darüber. */
-export function StageBackdrop({ image, tint }: { image: string | null; tint: string }) {
+export function StageBackdrop({ image }: { image: string | null }) {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-      {image && <img src={image} alt="" decoding="async" className="size-full object-cover opacity-35" />}
-      <div className="absolute inset-0 transition-colors" style={{ background: tint }} />
+    <div aria-hidden className="terra-stage-backdrop">
+      {image && <img src={image} alt="" decoding="async" className="size-full object-cover" />}
     </div>
   )
 }

@@ -38,8 +38,8 @@ export function AreaScreen() {
       <ScreenHeader eyebrow={t('diag.eyebrow')} title={t(`diag.areaTitle.${key}`)} intro={t('diag.areaIntro')} />
 
       {main && (
-        <section className="mb-6">
-          <h2 className="label-tag mb-2">
+        <section className="scope-stone mb-6 rounded-[var(--radius)] border border-line bg-surface p-4">
+          <h2 className="mb-3 text-lg leading-tight font-semibold">
             {t('diag.forYourSport')} · {pick(main.name, locale)}
           </h2>
           {own.length === 0 ? (
@@ -55,7 +55,7 @@ export function AreaScreen() {
       )}
 
       <section>
-        <h2 className="label-tag mb-2">{t('diag.allInArea')}</h2>
+        <h2 className="mb-3 text-lg leading-tight font-semibold">{t('diag.allInArea')}</h2>
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {rest.map((test) => (
             <TestCard key={test.slug} slug={test.slug} results={data.results} context={context} reminders={reminders} />

@@ -91,12 +91,12 @@ export function AssessmentSummaryScreen() {
         </p>
       )}
 
-      <Panel>
+      <Panel className="scope-stone">
         <PanelHeader title={t('assessments.results')} note={t('assessments.resultsHint')} />
         {results.length === 0 ? (
           <p className="px-4 py-6 text-[14px] text-ink-secondary">{t('assessments.noResults')}</p>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} aria-label={t('assessments.results')}>
             <table className="w-full min-w-[560px] text-[13px]">
               <thead>
                 <tr className="border-b border-line text-left text-ink-muted">

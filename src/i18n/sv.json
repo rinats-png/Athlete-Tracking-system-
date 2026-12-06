@@ -1,4 +1,26 @@
 {
+  "terraAuth": {
+    "showPassword": "Visa tecken",
+    "hidePassword": "Dölj tecken"
+  },
+  "terra": {
+    "loading": "Laddar …",
+    "routeError": "Sidan är inte tillgänglig just nu",
+    "routeErrorHint": "Försök igen eller gå tillbaka till I dag.",
+    "retry": "Försök igen",
+    "offline": "Offline · Nätverksfunktionerna är tillfälligt otillgängliga.",
+    "resume": "Fortsätt passet",
+    "testNav": "Tester",
+    "rest": "Planerad vilodag",
+    "calendar": "Öppna kalendern",
+    "latest": "Senaste mätning",
+    "startValue": "Startvärde",
+    "measurementDetails": "Visa mätning",
+    "noMeasurement": "Din första mätning visas här.",
+    "reduceMotion": "Minska rörelse",
+    "reduceMotionHint": "Utöver systeminställningen",
+    "navSoundHint": "Två diskreta toner vid val."
+  },
   "app": {
     "name": "Kydon",
     "tagline": "Prestationsdiagnostik",
@@ -1202,8 +1224,10 @@
   "change": {
     "title": "Förändring",
     "first": "Det här är din första mätning i testet. Från den andra visas förändringen här.",
-    "sincePrevious": "mot mätningen för {{days}} dagar sedan",
-    "unknownError": "Hur mycket dina värden i det här testet varierar från dag till dag är inte känt ännu. Efter {{count}} mätningar till kan appen säga om en förändring överstiger den variationen.",
+    "sincePrevious_one": "jämfört med mätningen för {{count}} dag sedan",
+    "sincePrevious_other": "mot mätningen för {{count}} dagar sedan",
+    "unknownError_one": "Hur mycket dina värden i det här testet varierar från dag till dag är inte känt ännu. Efter {{count}} mätning till kan appen säga om en förändring överstiger den variationen.",
+    "unknownError_other": "Hur mycket dina värden i det här testet varierar från dag till dag är inte känt ännu. Efter {{count}} mätningar till kan appen säga om en förändring överstiger den variationen.",
     "verdict": {
       "better": "Det är mer än vad som krävs för att belägga en verklig förändring: med din vanliga variation på {{error}} % i testet (från {{points}} mätningar) räknas det från {{detectable}} %. Förbättringen håller.",
       "worse": "Det är mer än vad som krävs för att belägga en verklig förändring: med din vanliga variation på {{error}} % (från {{points}} mätningar) räknas det från {{detectable}} %. Nedgången är alltså inget mätbrus.",

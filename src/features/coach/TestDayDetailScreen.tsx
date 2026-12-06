@@ -70,8 +70,8 @@ export function TestDayDetailScreen() {
         }
       />
 
-      {/* --- Laufplan ------------------------------------------------- */}
-      <Panel className="mb-4">
+      {/* Laufplan */}
+      <Panel className="scope-stone kydon-data mb-5">
         <PanelHeader title={t('testDay.plan')} note={t('testDay.planHint')} />
         <div className="overflow-x-auto">
           <table className="w-full min-w-[520px] border-collapse text-[13px]">
@@ -172,14 +172,14 @@ export function TestDayDetailScreen() {
       </Panel>
 
       {/* --- Stationen mit Fortschritt --------------------------------- */}
-      <Panel className="mb-4 no-print">
+      <Panel className="scope-dark kydon-stage mb-5 no-print">
         <PanelHeader title={t('testDay.stations')} note={t('testDay.sheetsHint')} />
         <ul className="divide-y divide-line">
           {plan.stations.map((station) => {
             const state = progress.find((p) => p.slug === station.slug)
             const done = state != null && state.planned > 0 && state.measured === state.planned
             return (
-              <li key={station.slug} className="flex items-center justify-between gap-3 px-4 py-3">
+              <li key={station.slug} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
                 <div>
                   <p className="text-[14px] font-medium">
                     <span className="readout mr-2">{station.number}</span>

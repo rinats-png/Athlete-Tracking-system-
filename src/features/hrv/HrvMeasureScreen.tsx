@@ -200,7 +200,7 @@ export function HrvMeasureScreen() {
           </div>
         </Panel>
       ) : (
-        <Panel ticked float className="mb-4" data-testid="hrv-measure">
+        <Panel className="scope-stone kydon-data mb-5" data-testid="hrv-measure">
           <PanelHeader title={t('hrv.protocol.title')} note={t('hrv.protocol.subtitle')} />
           {phase === 'idle' && (
             <div className="space-y-4 px-4 py-4">

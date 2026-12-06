@@ -41,12 +41,12 @@ export function BriefScreen() {
   return (
     <div data-testid="monday-brief">
       <ScreenHeader eyebrow={t('brief.eyebrow')} title={t('brief.title')} intro={t('brief.range', { from: d(brief.from), to: d(brief.to) })} />
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid items-start gap-5 lg:grid-cols-2">
         <Panel data-testid="brief-form">
           <PanelHeader title={t('brief.form.title')} />
           <p className="px-4 pb-4 text-[14px]">{t('brief.form.text', { level: t(`performance.level.${String(form.params.level)}`) })}</p>
         </Panel>
-        <Panel data-testid="brief-finding">
+        <Panel className="scope-dark kydon-stage" data-testid="brief-finding">
           <PanelHeader title={t('brief.finding.title')} />
           <p className="px-4 pb-4 text-[14px]">
             {finding
@@ -54,7 +54,7 @@ export function BriefScreen() {
               : t('brief.finding.none')}
           </p>
         </Panel>
-        <Panel data-testid="brief-load">
+        <Panel className="scope-stone kydon-data" data-testid="brief-load">
           <PanelHeader title={t('brief.load.title')} />
           <div className="px-4 pb-4 text-[14px]">
             <p>{load.key === 'load' ? t('brief.load.compare', { week: num(load.params.week, 0), mean: num(load.params.mean, 0) }) : t('brief.load.noBaseline', { week: num(load.params.week, 0) })}</p>

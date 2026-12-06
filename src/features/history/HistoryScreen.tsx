@@ -60,7 +60,7 @@ export function HistoryScreen() {
       <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
           <span className="label-tag">{t('nav.history')}</span>
-          <h1 className="mt-1 font-display text-[30px] leading-none font-bold sm:text-[38px]">
+          <h1 className="mt-1 text-[32px] leading-[1.08] font-semibold tracking-[-0.045em] sm:text-[43px]">
             {t('history.title')}
           </h1>
           <p className="mt-1.5 text-[13px] text-ink-secondary">
@@ -88,7 +88,7 @@ export function HistoryScreen() {
 
       <div className="grid gap-4 lg:grid-cols-5">
         {activeTest && points.length >= 2 && (
-          <Panel className="lg:col-span-5">
+          <Panel className="scope-stone lg:col-span-5">
             <PanelHeader
               title={t('dashboard.trend')}
               subtitle={`${pick(activeTest.name, locale)} · ${activeTest.primaryUnit}`}
@@ -98,7 +98,7 @@ export function HistoryScreen() {
                     aria-label={t('history.chooseTest')}
                     value={activeSlug ?? ''}
                     onChange={(e) => setSelectedSlug(e.target.value)}
-                    className="h-11 max-w-[190px] border border-line bg-surface-sunken px-2 text-[16px]"
+                    className="min-h-11 max-w-full rounded-md border border-line-strong bg-surface-sunken px-2 text-[16px]"
                   >
                     {trendable.map((test) => (
                       <option key={test.slug} value={test.slug}>
@@ -111,7 +111,7 @@ export function HistoryScreen() {
             />
             <div className="px-2 py-3">
               <TrendChart
-            showFit
+                showFit
                 points={points}
                 unit={activeTest.primaryUnit}
                 locale={locale}
@@ -135,7 +135,7 @@ export function HistoryScreen() {
               return (
                 <li key={result.id} className="flex items-center gap-3 px-4 py-2.5">
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[13px]">{pick(test?.name, locale) ?? result.testSlug}</p>
+                    <p className="text-sm leading-snug">{pick(test?.name, locale) ?? result.testSlug}</p>
                     <p className="text-[11px] text-ink-muted">
                       {formatDate(result.performedAt, locale)}
                     </p>

@@ -35,17 +35,12 @@ import type { PerformanceDimension } from '@/types/domain'
  *     trainiert (`DIMS_OF_GOAL`), gehen vor. Die Zuordnung Ziel → Fähigkeit
  *     ist eine Einordnung, keine Wirkungsaussage.
  *  3. Ziel/Phase: mit Wettkampf in höchstens 12 Wochen Pläne für die
- *     spezifische Phase, sonst Aufbau-/Grundlagenpläne; ein Plan, der länger
- *     dauert als die Zeit bis zum Wettkampf, wird zurückgestellt.
- *  4. Zeit: Einheiten je Woche des Plans gegen die Angabe im Profil.
- *  5. Gerät: Übungen des Plans gegen die Geräte, die hier angegeben sind
- *     (`features/plan/gear.ts`); ohne Angabe kein Filter.
- *  6. Trainingsalter unter einem Jahr: Einsteigerpläne vor Fortgeschrittenen.
- * Was nicht passt, steht als Hinweis da — nichts wird still verworfen außer
- * «anderer Schwerpunkt». Bei gleicher Sportart und Lücke entscheidet die
- * Summe der Hinweise; eine falsche Phase wiegt doppelt (ein Plan für die
- * richtige Phase, der etwas zu lang ist, geht einem Plan für die falsche
- * Phase vor).
+ *     spezifische Phase, sonst Aufbau-/Grundlagenpläne.
+ *  4. Trainingsalter unter einem Jahr: Einsteigerpläne vor Fortgeschrittenen.
+ * Ein Plan wird vor dem Ranking ausgeschlossen, wenn die Laufzeit, die
+ * Einheiten je Woche oder die Pflichtausstattung nicht zu den Angaben passen.
+ * Bei gleicher Sportart und Lücke entscheidet die Anzahl der übrigen Hinweise;
+ * eine falsche Phase wiegt doppelt.
  *
  * Prüfstatus (Regel 11): Ein Plan ist erst geprüft, wenn alle seine Regeln
  * geprüft sind (`planReviewed`). Ungeprüfte Pläne empfiehlt der Coach nur im
@@ -76,6 +71,7 @@ export type ReasonCode =
   | 'time_over'
   | 'gear_ok'
   | 'gear_missing'
+  | 'gear_unknown'
   | 'level_beginner'
   | 'level_high'
 
@@ -97,7 +93,7 @@ export interface PlanRecommendation {
   totalRules: number
 }
 
-export type CoachStatus = 'ready' | 'gate_closed' | 'tests_missing' | 'no_plan' | 'unreviewed_hidden'
+export type CoachStatus = 'ready' | 'gate_closed' | 'tests_missing' | 'no_plan' | 'no_eligible_plan' | 'unreviewed_hidden'
 
 export interface CoachResult {
   status: CoachStatus
@@ -106,6 +102,7 @@ export interface CoachResult {
   gap: PerformanceDimension | null
   best: PlanRecommendation | null
   alternatives: PlanRecommendation[]
+  excluded: PlanRecommendation[]
 }
 
 export interface CoachInput {
@@ -122,7 +119,7 @@ export interface CoachInput {
   competitionDay?: string | null
   /** Geräte am Ort (`eq_…`); leer = nicht angegeben. */
   gear?: string[]
-  /** Wochen der Pläne und Übungsdatenbank für den Geräteabgleich; fehlen sie, entfällt er. */
+  /** Wochen und Übungen für den Abgleich bei angegebener Ausstattung. */
   planWeeks?: Record<string, PlanWeek[]> | null
   exercises?: LibraryExercise[] | null
   /** Abweichendes Höchstalter je Test (sonst `TEST_MAX_AGE_DAYS`, dann der Standard). */
@@ -132,6 +129,7 @@ export interface CoachInput {
 }
 
 const DAY = 86_400_000
+const HARD_CONSTRAINTS: ReadonlySet<ReasonCode> = new Set(['too_long', 'time_over', 'gear_missing', 'gear_unknown'])
 
 /** Höchstalter eines Tests: Abweichung als Parameter vor der Einstellung (`resolveMaxAge`). */
 export function maxAgeFor(slug: string, overrides: Record<string, number> = {}, settings: MaxAgeSettings = EMPTY_MAX_AGE): number {
@@ -181,13 +179,14 @@ export function missingGear(weeks: PlanWeek[], exercises: LibraryExercise[], gea
 export function coachRecommendation(input: CoachInput): CoachResult {
   const tests = requiredTests(input.discipline, input.results, input.asOf, input.maxAgeOverrides, input.maxAge)
   const gapDim = largestGap(input.gap)
-  const base = { tests, gap: gapDim, best: null, alternatives: [] as PlanRecommendation[] }
+  const base = { tests, gap: gapDim, best: null, alternatives: [] as PlanRecommendation[], excluded: [] as PlanRecommendation[] }
   if (!input.gate.open) return { ...base, status: 'gate_closed' }
   if (tests.length === 0 || tests.some((t) => t.status !== 'ok')) return { ...base, status: 'tests_missing' }
 
   const today = input.asOf.toISOString().slice(0, 10)
-  const weeksToEvent = input.competitionDay && input.competitionDay >= today ? Math.ceil((Date.parse(`${input.competitionDay}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / (7 * DAY)) : null
-  const wanted: 'event' | 'base' = weeksToEvent != null && weeksToEvent <= EVENT_PHASE_WEEKS ? 'event' : 'base'
+  const daysToEvent = input.competitionDay && input.competitionDay >= today ? (Date.parse(`${input.competitionDay}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / DAY : null
+  const weeksToEvent = daysToEvent != null ? Math.floor(daysToEvent / 7) : null
+  const wanted: 'event' | 'base' = daysToEvent != null && daysToEvent <= EVENT_PHASE_WEEKS * 7 ? 'event' : 'base'
   const gear = input.gear ?? []
 
   const candidates: (PlanRecommendation & { penalty: number })[] = []
@@ -202,17 +201,20 @@ export function coachRecommendation(input: CoachInput): CoachResult {
     if (pc === 'all' || pc === wanted) reasons.push({ code: wanted === 'event' ? 'phase_event' : 'phase_base', params: { weeks: weeksToEvent ?? 0 } })
     else warnings.push({ code: 'phase_other', params: { weeks: weeksToEvent ?? 0 } })
     if (weeksToEvent != null && plan.weeks > weeksToEvent) warnings.push({ code: 'too_long', params: { weeks: plan.weeks, left: weeksToEvent } })
-    if (input.sessionsPerWeek != null && input.sessionsPerWeek > 0) {
+    if (input.sessionsPerWeek != null) {
       if (plan.sessions_per_week <= input.sessionsPerWeek) reasons.push({ code: 'time_ok', params: { n: plan.sessions_per_week, have: input.sessionsPerWeek } })
       else warnings.push({ code: 'time_over', params: { n: plan.sessions_per_week, have: input.sessionsPerWeek } })
     }
     const weeks = input.planWeeks?.[plan.plan_id]
-    if (gear.length > 0 && weeks && input.exercises) {
-      const m = missingGear(weeks, input.exercises, gear)
-      if (m === 0) reasons.push({ code: 'gear_ok', params: {} })
-      else warnings.push({ code: 'gear_missing', params: { n: m } })
+    if (gear.length > 0) {
+      if (!weeks?.length || !input.exercises?.length) warnings.push({ code: 'gear_unknown', params: {} })
+      else {
+        const m = missingGear(weeks, input.exercises, gear)
+        if (m === 0) reasons.push({ code: 'gear_ok', params: {} })
+        else warnings.push({ code: 'gear_missing', params: { n: m } })
+      }
     }
-    const beginnerPlan = /^einsteiger/i.test(plan.level)
+    const beginnerPlan = plan.levelClass === 'beginner'
     if (input.trainingAgeYears != null && input.trainingAgeYears < 1) {
       if (beginnerPlan) reasons.push({ code: 'level_beginner', params: {} })
       else warnings.push({ code: 'level_high', params: {} })
@@ -224,7 +226,10 @@ export function coachRecommendation(input: CoachInput): CoachResult {
   // Regel 11: ungeprüfte Pläne nur hinter dem Vorschauschalter.
   const shown = input.mode === 'preview' ? candidates : candidates.filter((c) => c.reviewed)
   if (shown.length === 0) return { ...base, status: 'unreviewed_hidden' }
-  shown.sort((a, b) => FIT_ORDER[a.fit] - FIT_ORDER[b.fit] || Number(b.trainsGap) - Number(a.trainsGap) || a.penalty - b.penalty || a.plan.plan_id.localeCompare(b.plan.plan_id))
   const strip = ({ penalty: _p, ...r }: PlanRecommendation & { penalty: number }): PlanRecommendation => r
-  return { ...base, status: 'ready', best: strip(shown[0]), alternatives: shown.slice(1, 3).map(strip) }
+  const suitable = shown.filter((c) => !c.warnings.some((w) => HARD_CONSTRAINTS.has(w.code)))
+  const excluded = shown.filter((c) => c.warnings.some((w) => HARD_CONSTRAINTS.has(w.code))).map(strip)
+  if (suitable.length === 0) return { ...base, status: 'no_eligible_plan', excluded }
+  suitable.sort((a, b) => FIT_ORDER[a.fit] - FIT_ORDER[b.fit] || Number(b.trainsGap) - Number(a.trainsGap) || a.penalty - b.penalty || a.plan.plan_id.localeCompare(b.plan.plan_id))
+  return { ...base, status: 'ready', best: strip(suitable[0]), alternatives: suitable.slice(1, 3).map(strip), excluded }
 }

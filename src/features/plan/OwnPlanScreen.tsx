@@ -17,6 +17,7 @@ import { exerciseImageUrl } from '@/data/exerciseImages'
 import type { ImportReport } from '@/domain/planFile'
 import { PlanExportButton, PlanImportButton, SaveTemplateButton } from '@/features/plan/PlanFileTools'
 import { cn } from '@/lib/utils'
+import './terra-planning.css'
 
 /**
  * Eigener Plan (Trainingsbereich Etappe 4): Name, Länge, Phase, dann Einheiten
@@ -129,7 +130,7 @@ export function OwnPlanScreen() {
 
   if (!block) {
     return (
-      <div data-testid="own-create">
+      <div className="planning-layout" data-testid="own-create">
         <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('own.title')} intro={t('own.intro')} />
         <Panel>
           <div className="space-y-4 px-4 py-4">
@@ -156,7 +157,7 @@ export function OwnPlanScreen() {
   const slot = (n: number) => (block.rotation ? t('own.slot', { letter: String.fromCharCode(64 + n) }) : t(`plan.day.${n}`))
   const sorted = [...block.sessions].filter((s) => !s.removed).sort((a, b) => a.day - b.day || a.weekFrom - b.weekFrom)
   return (
-    <div data-testid="own-plan">
+    <div className="planning-layout" data-testid="own-plan">
       <ScreenHeader eyebrow={t('planHub.eyebrow')} title={block.name || t('own.title')} intro={t('own.note')} />
       {imported && <p className="mb-3 rounded-md border border-line bg-accent-quiet px-3 py-2 text-[13px]" data-testid="plan-import-report">{t('file.report', { ...imported })}</p>}
       {message && <p role="alert" className="mb-3 rounded-md border border-line bg-accent-quiet px-3 py-2 text-[13px]" data-testid="own-message">{message}</p>}
@@ -171,60 +172,61 @@ export function OwnPlanScreen() {
         </label>
       </Panel>
 
-      <Panel className="mb-4" data-testid="own-add">
-        <PanelHeader title={t('own.addTitle')} />
-        <div className="space-y-3 px-4 pb-4">
-          <label className="block text-[13px]"><span className="label-tag">{t('own.intent')}</span>
-            <select value={intent} onChange={(e) => setIntent(e.target.value)} data-testid="own-intent" className={field}>{INTENTS.map((i) => <option key={i} value={i}>{t(`plan.intent.${i}`)}</option>)}</select>
-          </label>
-          <label className="block text-[13px]"><span className="label-tag">{t('own.sessionTitle')}</span><input value={title} maxLength={60} onChange={(e) => setTitle(e.target.value)} data-testid="own-title" className={field} /></label>
-          <div className="grid grid-cols-3 gap-3">
-            <label className="block text-[13px]"><span className="label-tag">{block.rotation ? t('own.slotLabel') : t('own.day')}</span>
-              <select value={day} onChange={(e) => setDay(Number(e.target.value))} data-testid="own-day" className={field}>{[1, 2, 3, 4, 5, 6, 7].map((n) => <option key={n} value={n}>{slot(n)}</option>)}</select>
+      <div className="planning-pair mb-4">
+        <Panel data-testid="own-add">
+          <PanelHeader title={t('own.addTitle')} />
+          <div className="space-y-3 px-4 pb-4">
+            <label className="block text-[13px]"><span className="label-tag">{t('own.intent')}</span>
+              <select value={intent} onChange={(e) => setIntent(e.target.value)} data-testid="own-intent" className={field}>{INTENTS.map((i) => <option key={i} value={i}>{t(`plan.intent.${i}`)}</option>)}</select>
             </label>
-            <label className="block text-[13px]"><span className="label-tag">{t('own.fromWeek')}</span><input type="number" min={1} max={block.weeks} value={from} onChange={(e) => setFrom(Number(e.target.value))} data-testid="own-from" className={field} /></label>
-            <label className="block text-[13px]"><span className="label-tag">{t('own.toWeek')}</span><input type="number" min={1} max={block.weeks} value={to ?? ''} placeholder={String(block.weeks)} onChange={(e) => setTo(e.target.value === '' ? null : Number(e.target.value))} data-testid="own-to" className={field} /></label>
+            <label className="block text-[13px]"><span className="label-tag">{t('own.sessionTitle')}</span><input value={title} maxLength={60} onChange={(e) => setTitle(e.target.value)} data-testid="own-title" className={field} /></label>
+            <div className="grid grid-cols-3 gap-3">
+              <label className="block text-[13px]"><span className="label-tag">{block.rotation ? t('own.slotLabel') : t('own.day')}</span>
+                <select value={day} onChange={(e) => setDay(Number(e.target.value))} data-testid="own-day" className={field}>{[1, 2, 3, 4, 5, 6, 7].map((n) => <option key={n} value={n}>{slot(n)}</option>)}</select>
+              </label>
+              <label className="block text-[13px]"><span className="label-tag">{t('own.fromWeek')}</span><input type="number" min={1} max={block.weeks} value={from} onChange={(e) => setFrom(Number(e.target.value))} data-testid="own-from" className={field} /></label>
+              <label className="block text-[13px]"><span className="label-tag">{t('own.toWeek')}</span><input type="number" min={1} max={block.weeks} value={to ?? ''} placeholder={String(block.weeks)} onChange={(e) => setTo(e.target.value === '' ? null : Number(e.target.value))} data-testid="own-to" className={field} /></label>
+            </div>
+            <label className="block text-[13px]"><span className="label-tag">{t('own.minutes')}</span><input type="number" min={1} max={600} value={minutes} onChange={(e) => setMinutes(e.target.value)} data-testid="own-minutes" className={field} /></label>
+            <label className="block text-[13px]"><span className="label-tag">{t('own.noteLabel')}</span><input value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} data-testid="own-note" className={field} /></label>
+            <button type="button" data-testid="own-add-button" onClick={() => apply(addOwnSession(block, { id: newId(), day, intent, title, note, minutes: minutes ? Number(minutes) : null, weekFrom: from, weekTo: to, highIntensity: false }, now()))} className="min-h-11 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink">
+              {t('own.add')}
+            </button>
           </div>
-          <label className="block text-[13px]"><span className="label-tag">{t('own.minutes')}</span><input type="number" min={1} max={600} value={minutes} onChange={(e) => setMinutes(e.target.value)} data-testid="own-minutes" className={field} /></label>
-          <label className="block text-[13px]"><span className="label-tag">{t('own.noteLabel')}</span><input value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} data-testid="own-note" className={field} /></label>
-          <button type="button" data-testid="own-add-button" onClick={() => apply(addOwnSession(block, { id: newId(), day, intent, title, note, minutes: minutes ? Number(minutes) : null, weekFrom: from, weekTo: to, highIntensity: false }, now()))} className="min-h-11 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink">
-            {t('own.add')}
-          </button>
-        </div>
-      </Panel>
+        </Panel>
 
-      <Panel className="mb-4" data-testid="own-list">
-        <PanelHeader title={t('own.listTitle')} />
-        {sorted.length === 0 ? (
-          <p className="px-4 pb-4 text-[14px] text-ink-secondary">{t('own.none')}</p>
-        ) : (
-          <ul>
-            {sorted.map((s) => (
-              <li key={s.id} className="border-t border-line px-4 py-3 first:border-t-0" data-testid={`own-session-${s.id}`}>
-                <p className="font-display text-[15px] font-bold">{slot(s.day)} · {sessionName(s, t)}</p>
-                <p className="text-[12px] text-ink-secondary">
-                  {sessionSource(s, t)}
-                  {s.plannedDurationMin != null && ` · ${t('cal.minutes', { n: s.plannedDurationMin })}`}
-                  {(s.weekFrom !== 1 || s.weekTo != null) && ` · ${s.weekFrom}–${s.weekTo ?? block.weeks}`}
-                </p>
-                {s.note && <p className="mt-1 text-[13px]">{s.note}</p>}
-                {s.kind === 'own' && <Exercises block={block} session={s} onResult={apply} />}
-                <div className="mt-2 flex flex-wrap items-center gap-2">
-                  <label className="text-[12px]">
-                    <span className="sr-only">{t('own.duplicateTo')}</span>
-                    <select data-testid={`own-dup-${s.id}`} value="" onChange={(e) => e.target.value && apply(duplicateSession(block, s.id, Number(e.target.value), newId(), now()))} className="min-h-11 rounded-md border border-line bg-surface px-2 text-[14px]">
-                      <option value="">{t('own.duplicateTo')}</option>
-                      {[1, 2, 3, 4, 5, 6, 7].filter((n) => n !== s.day).map((n) => <option key={n} value={n}>{slot(n)}</option>)}
-                    </select>
-                  </label>
-                  {s.kind === 'own' && <button type="button" data-testid={`own-del-${s.id}`} onClick={() => apply(deleteOwnSession(block, s.id, now()))} className="min-h-11 px-3 text-[13px] text-accent-text underline underline-offset-2">{t('own.delete')}</button>}
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Panel>
-
+        <Panel data-testid="own-list">
+          <PanelHeader title={t('own.listTitle')} />
+          {sorted.length === 0 ? (
+            <p className="px-4 pb-4 text-[14px] text-ink-secondary">{t('own.none')}</p>
+          ) : (
+            <ul>
+              {sorted.map((s) => (
+                <li key={s.id} className="border-t border-line px-4 py-3 first:border-t-0" data-testid={`own-session-${s.id}`}>
+                  <p className="text-base font-semibold">{slot(s.day)} · {sessionName(s, t)}</p>
+                  <p className="text-[12px] text-ink-secondary">
+                    {sessionSource(s, t)}
+                    {s.plannedDurationMin != null && ` · ${t('cal.minutes', { n: s.plannedDurationMin })}`}
+                    {(s.weekFrom !== 1 || s.weekTo != null) && ` · ${s.weekFrom}–${s.weekTo ?? block.weeks}`}
+                  </p>
+                  {s.note && <p className="mt-1 text-[13px]">{s.note}</p>}
+                  {s.kind === 'own' && <Exercises block={block} session={s} onResult={apply} />}
+                  <div className="mt-2 flex flex-wrap items-center gap-2">
+                    <label className="text-[12px]">
+                      <span className="sr-only">{t('own.duplicateTo')}</span>
+                      <select data-testid={`own-dup-${s.id}`} value="" onChange={(e) => e.target.value && apply(duplicateSession(block, s.id, Number(e.target.value), newId(), now()))} className="min-h-11 rounded-md border border-line bg-surface px-2 text-[14px]">
+                        <option value="">{t('own.duplicateTo')}</option>
+                        {[1, 2, 3, 4, 5, 6, 7].filter((n) => n !== s.day).map((n) => <option key={n} value={n}>{slot(n)}</option>)}
+                      </select>
+                    </label>
+                    {s.kind === 'own' && <button type="button" data-testid={`own-del-${s.id}`} onClick={() => apply(deleteOwnSession(block, s.id, now()))} className="min-h-11 px-3 text-[13px] text-accent-text underline underline-offset-2">{t('own.delete')}</button>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
+      </div>
       <Panel className="mb-4" data-testid="own-copyweek">
         <PanelHeader title={t('own.copyWeek')} />
         <div className="flex flex-wrap items-end gap-3 px-4 pb-4">

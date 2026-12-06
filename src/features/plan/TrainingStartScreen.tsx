@@ -11,9 +11,10 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { planMode } from '@/domain/planMode'
 import { openToDo, type Occurrence } from '@/domain/trainingBlock'
-import { AREA_IMAGES, sessionImage } from '@/data/visuals'
+import { sessionImage } from '@/data/visuals'
 import { sessionName } from '@/features/plan/planText'
 import { SearchEntry } from '@/features/search/SearchEntry'
+import './terra-planning.css'
 
 /**
  * Training starten: ein Ort für alles, was man heute tun kann.
@@ -57,8 +58,8 @@ export function TrainingStartScreen() {
   const group = (key: 'today' | 'missed' | 'upcoming', list: Occurrence[]) =>
     list.length > 0 && (
       <div data-testid={`start-${key}`}>
-        <p className="label-tag px-4 pt-3">{t(`start.${key}`)}</p>
-        <ul className="divide-y divide-line px-4">{list.map((o) => row(o, key === 'today'))}</ul>
+        <h2 className="px-4 pt-3 text-base font-semibold">{t(`start.${key}`)}</h2>
+        <ul className="divide-y divide-line px-4">{list.map((o, index) => row(o, key === 'today' && index === 0))}</ul>
       </div>
     )
   const way = (to: string, testId: string, Icon: typeof Library, key: 'log' | 'catalog' | 'build') => (
@@ -76,36 +77,37 @@ export function TrainingStartScreen() {
   const nothing = !todo || todo.today.length + todo.missed.length + todo.upcoming.length === 0
 
   return (
-    <div data-testid="training-start">
-      <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('start.title')} image={AREA_IMAGES.training} />
-      <SearchEntry testId="start-search" className="mb-4" />
+    <div className="planning-layout" data-testid="training-start">
+      <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('start.title')} />
+      <div className="planning-pair mb-4">
+        <Panel data-testid="start-plan">
+          {block && todo ? (
+            <>
+              {review === 'unreviewed' && <div className="px-4 pt-3"><ReviewMark state={review} testId="start-unreviewed" /></div>}
+              {group('today', todo.today)}
+              {group('missed', todo.missed)}
+              {group('upcoming', todo.upcoming)}
+              {nothing && <p className="px-4 py-3 text-[14px] text-ink-secondary">{t('start.allDone')}</p>}
+              <p className="px-4 pb-3 text-[12px] text-ink-muted">{t('start.countsHint')}</p>
+            </>
+          ) : (
+            <div className="space-y-2 px-4 py-3" data-testid="start-no-block">
+              <p className="text-[14px] text-ink-secondary">{t('start.none')}</p>
+              <Link to="/plan/programme" className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('planHub.empty.ready')}</Link>
+            </div>
+          )}
+        </Panel>
 
-      <Panel className="mb-4" data-testid="start-plan">
-        {block && todo ? (
-          <>
-            {review === 'unreviewed' && <div className="px-4 pt-3"><ReviewMark state={review} testId="start-unreviewed" /></div>}
-            {group('today', todo.today)}
-            {group('missed', todo.missed)}
-            {group('upcoming', todo.upcoming)}
-            {nothing && <p className="px-4 py-3 text-[14px] text-ink-secondary">{t('start.allDone')}</p>}
-            <p className="px-4 pb-3 text-[12px] text-ink-muted">{t('start.countsHint')}</p>
-          </>
-        ) : (
-          <div className="space-y-2 px-4 py-3" data-testid="start-no-block">
-            <p className="text-[14px] text-ink-secondary">{t('start.none')}</p>
-            <Link to="/plan/programme" className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('planHub.empty.ready')}</Link>
-          </div>
-        )}
-      </Panel>
-
-      <Panel data-testid="start-free">
-        <p className="label-tag px-4 pt-3">{t('start.free')}</p>
-        <ul className="divide-y divide-line">
-          {way('/training?neu=1', 'start-log', PenLine, 'log')}
-          {way('/plan/frei/katalog', 'start-catalog', Library, 'catalog')}
-          {way('/plan/frei/neu', 'start-build', Wrench, 'build')}
-        </ul>
-      </Panel>
+        <Panel data-testid="start-free">
+          <h2 className="px-4 pt-3 text-base font-semibold">{t('start.free')}</h2>
+          <ul className="divide-y divide-line">
+            {way('/training?neu=1', 'start-log', PenLine, 'log')}
+            {way('/plan/frei/katalog', 'start-catalog', Library, 'catalog')}
+            {way('/plan/frei/neu', 'start-build', Wrench, 'build')}
+          </ul>
+        </Panel>
+      </div>
+      <SearchEntry testId="start-search" />
     </div>
   )
 }

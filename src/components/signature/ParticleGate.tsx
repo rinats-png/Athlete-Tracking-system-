@@ -1,3 +1,4 @@
+import { prefersReducedMotion } from '@/lib/theme'
 import { useEffect, useRef } from 'react'
 
 /**
@@ -102,11 +103,6 @@ function build(): Particle[] {
 function palette(el: HTMLElement): [string, string] {
   const style = getComputedStyle(el)
   return [style.getPropertyValue('--ink').trim(), style.getPropertyValue('--accent-text').trim()]
-}
-
-function prefersReducedMotion(): boolean {
-  if (typeof window === 'undefined' || !window.matchMedia) return false
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
 /** Weiche Beschleunigung und weiches Auslaufen, wie überall im System. */

@@ -90,7 +90,7 @@ export function TestDayScreen() {
       />
 
       {open && (
-        <Panel className="mb-4">
+        <Panel className="scope-stone kydon-data mb-5">
           <PanelHeader title={t('testDay.new')} />
           <div className="grid gap-3 px-4 py-3 sm:grid-cols-2">
             <label className="text-[13px]">
@@ -99,7 +99,7 @@ export function TestDayScreen() {
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
+                className="mt-1 min-h-11 w-full rounded-md border border-line-strong bg-surface px-3 text-[14px]"
               />
             </label>
             <label className="text-[13px]">
@@ -108,7 +108,7 @@ export function TestDayScreen() {
                 type="date"
                 value={plannedOn}
                 onChange={(e) => setPlannedOn(e.target.value)}
-                className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
+                className="mt-1 min-h-11 w-full rounded-md border border-line-strong bg-surface px-3 text-[14px]"
               />
             </label>
             <label className="text-[13px]">
@@ -116,7 +116,7 @@ export function TestDayScreen() {
               <select
                 value={batterySlug}
                 onChange={(e) => setBatterySlug(e.target.value)}
-                className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
+                className="mt-1 min-h-11 w-full rounded-md border border-line-strong bg-surface px-3 text-[14px]"
               >
                 <option value="">{t('testDay.batteryFree')}</option>
                 {TEST_BATTERIES.map((b) => (
@@ -134,7 +134,7 @@ export function TestDayScreen() {
                 max={120}
                 value={stationMinutes}
                 onChange={(e) => setStationMinutes(Number(e.target.value) || 20)}
-                className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
+                className="mt-1 min-h-11 w-full rounded-md border border-line-strong bg-surface px-3 text-[14px]"
               />
             </label>
             <label className="text-[13px]">
@@ -144,7 +144,7 @@ export function TestDayScreen() {
                 value={startTime}
                 onChange={(e) => setStartTime(e.target.value)}
                 data-testid="testday-start-time"
-                className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
+                className="mt-1 min-h-11 w-full rounded-md border border-line-strong bg-surface px-3 text-[14px]"
               />
             </label>
             <label className="text-[13px]">
@@ -156,7 +156,7 @@ export function TestDayScreen() {
                 value={breakMinutes}
                 onChange={(e) => setBreakMinutes(Math.max(0, Math.min(60, Number(e.target.value) || 0)))}
                 data-testid="testday-break"
-                className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
+                className="mt-1 min-h-11 w-full rounded-md border border-line-strong bg-surface px-3 text-[14px]"
               />
             </label>
           </div>

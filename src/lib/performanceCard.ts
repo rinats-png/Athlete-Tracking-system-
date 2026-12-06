@@ -1,3 +1,4 @@
+import terra from '../../design/terra/tokens.json'
 /**
  * Die Karte zum Weitergeben.
  *
@@ -52,21 +53,19 @@ export interface CardContent {
 export const CARD_WIDTH = 1080
 export const CARD_HEIGHT = 1350
 
-/* Die Karte wird gezeichnet, nicht gestylt — deshalb stehen die Farben hier
-   als Werte. Es sind die Töne von Mondstein: kühle Tinte, tiefes Silbergrün,
-   silbriger Nebel. Die Karte ist immer hell, auch wenn die App dunkel steht:
-   sie wird weitergegeben und oft gedruckt. */
-const INK = '#101A18'
-const INK_SECONDARY = '#41544F'
-const MUTED = '#4B5E5A'
-const PAPER = '#EAF1F0'
-const SURFACE = '#FFFFFF'
-const LINE = '#C3D2CF'
-const GRID = '#D3E0DE'
-const ACCENT = '#1E7D63'
-const ACCENT_GLOW = '#3FBF93'
-const GOOD = '#0A6E0A'
-const CRITICAL = '#B3261E'
+/* Die teilbare Karte nutzt Kalkstein unabhängig vom App-Theme. */
+const stone = terra.themes.light
+const INK = stone.ink
+const INK_SECONDARY = stone.secondary
+const MUTED = stone.muted
+const PAPER = stone.bg
+const SURFACE = stone.paper
+const LINE = stone.line
+const GRID = stone.line
+const ACCENT = stone.primary
+const ACCENT_GLOW = stone.data
+const GOOD = stone.good
+const CRITICAL = stone.bad
 
 /* Dieselbe Schriftlogik wie in theme.css: die Anzeige-Schrift ist eine
    Kondensschrift, Zahlen laufen in Mono. Ist die Schrift auf dem Gerät nicht
@@ -82,13 +81,7 @@ export function drawPerformanceCard(canvas: HTMLCanvasElement, content: CardCont
   const h = canvas.height
   const m = 72 // Rand
 
-  // Grund: Nebel mit einem silbrigen Aufblühen oben — nie eine flache Farbe.
   ctx.fillStyle = PAPER
-  ctx.fillRect(0, 0, w, h)
-  const glow = ctx.createRadialGradient(w / 2, h * 0.12, 0, w / 2, h * 0.12, w * 0.7)
-  glow.addColorStop(0, 'rgba(255,255,255,0.85)')
-  glow.addColorStop(1, 'rgba(255,255,255,0)')
-  ctx.fillStyle = glow
   ctx.fillRect(0, 0, w, h)
 
   // Kopfzeile: Mono-Marke links, Wortmarke rechts.

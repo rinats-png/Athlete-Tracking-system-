@@ -65,9 +65,10 @@ export default defineConfig({
         lang: 'de',
         start_url: '/',
         display: 'standalone',
-        orientation: 'portrait',
-        background_color: '#F2F5F3',
-        theme_color: '#F2F5F3',
+        // Vollbildtraining ist auch in der installierten App quer bedienbar.
+        orientation: 'any',
+        background_color: '#DED5C8',
+        theme_color: '#DED5C8',
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },

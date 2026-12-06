@@ -1,4 +1,24 @@
 {
+  "terraPlanning": {
+    "source": {
+      "plan": "Fra planen",
+      "last": "Siste økt",
+      "empty": "Ikke angitt",
+      "default": "Startverdi"
+    },
+    "moveUp": "Flytt opp",
+    "moveDown": "Flytt ned",
+    "removed": "{{exercise}} fjernet",
+    "undo": "Angre",
+    "noEligiblePlan": "Ingen tilgjengelige planer passer med opplysningene dine.",
+    "gearUnknown": "Utstyrskravene for denne planen kunne ikke kontrolleres.",
+    "plansUnavailable": "Biblioteket kunne ikke lastes inn. Sjekk tilkoblingen og last inn siden på nytt.",
+    "catalogSearch": "Søk etter planer"
+  },
+  "terraDiagnostics": {
+    "catalogSearch": "Søk etter tester",
+    "catalogNoResults": "Ingen tester samsvarer med søket."
+  },
   "observation": {
     "title": "Observasjoner",
     "intro": "Tall som ikke er prestasjon: restitusjon, miljø, sensorer, kropp, screening. De registreres og vises over tid — men vurderes aldri og telles aldri inn i prestasjonsprofilen.",

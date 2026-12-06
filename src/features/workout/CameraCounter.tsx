@@ -93,6 +93,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
     let readySince: number | null = null
     let lastHip: { x: number; y: number } | null = null
     counter.current = startCounter(rule)
+    const overlayColor = canvas.current ? getComputedStyle(canvas.current).getPropertyValue('--series-1').trim() : ''
     const sampler = document.createElement('canvas')
     sampler.width = 32
     sampler.height = 24
@@ -124,8 +125,10 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
       const ox = (c.width - vw * scale) / 2
       const oy = (c.height - vh * scale) / 2
       const px = (p: Landmark) => [c.width - (ox + p.x * vw * scale), oy + p.y * vh * scale] as const
-      ctx.strokeStyle = '#7FE5B5'
-      ctx.fillStyle = '#7FE5B5'
+      if (overlayColor) {
+        ctx.strokeStyle = overlayColor
+        ctx.fillStyle = overlayColor
+      }
       ctx.lineWidth = 4
       ctx.lineCap = 'round'
       for (const [a, b] of BONES) {
@@ -257,13 +260,13 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
   const bars = Math.max(target ?? 0, reps.reps.length, 1)
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={t('workout.camera.title')} data-testid="camera-counter" className="fixed inset-0 z-[60] flex flex-col bg-[#0B100E] text-[#E9EFEB]">
+    <div role="dialog" aria-modal="true" aria-label={t('workout.camera.title')} data-testid="camera-counter" className="scope-dark fixed inset-0 z-[60] flex flex-col bg-plane text-ink">
       <video ref={video} playsInline muted className={cn('absolute inset-0 size-full -scale-x-100 object-cover', stage === 'counting' ? 'brightness-[.6]' : 'brightness-[.65] saturate-50')} />
       <canvas ref={canvas} className="pointer-events-none absolute inset-0 size-full" aria-hidden />
 
       <div className="relative flex items-center justify-between gap-2 px-4 pt-[max(1rem,env(safe-area-inset-top))]">
-        <button type="button" onClick={onClose} aria-label={t('workout.camera.close')} className="grid size-11 place-items-center rounded-full bg-black/50"><X size={20} aria-hidden /></button>
-        <span className="rounded-pill bg-black/60 px-3 py-1.5 text-[12px] text-[#A9B7B0]">{t('workout.camera.onDevice')}</span>
+        <button type="button" onClick={onClose} aria-label={t('workout.camera.close')} className="grid size-11 place-items-center rounded-full bg-surface/90"><X size={20} aria-hidden /></button>
+        <span className="rounded-pill bg-surface/90 px-3 py-1.5 text-[12px] text-ink-secondary">{t('workout.camera.onDevice')}</span>
       </div>
 
       {stage === 'loading' && (
@@ -275,8 +278,8 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
       {(stage === 'denied' || stage === 'unsupported') && (
         <div className="relative m-auto max-w-sm px-6 text-center" data-testid="camera-unavailable">
           <p className="text-[16px] font-semibold">{t(stage === 'denied' ? 'workout.camera.denied' : 'workout.camera.unsupported')}</p>
-          <p className="mt-2 text-[14px] text-[#A9B7B0]">{t('workout.camera.fallback')}</p>
-          <button type="button" onClick={onClose} className="mt-4 min-h-12 rounded-pill bg-[#7FE5B5] px-6 font-semibold text-[#08231A]">{t('workout.camera.back')}</button>
+          <p className="mt-2 text-[14px] text-ink-secondary">{t('workout.camera.fallback')}</p>
+          <button type="button" onClick={onClose} className="mt-4 min-h-12 rounded-pill bg-accent px-6 font-semibold text-accent-ink">{t('workout.camera.back')}</button>
         </div>
       )}
 
@@ -309,38 +312,38 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
       {stage === 'counting' && (
         <>
           <div className="pointer-events-none absolute top-24 right-5 text-right">
-            <p className="readout font-display text-[clamp(110px,36vw,160px)] leading-none font-bold drop-shadow-[0_4px_24px_rgba(0,0,0,.6)]" data-testid="camera-count" aria-live="polite">{count}</p>
-            {target != null && <p className="label-tag !text-[#E9EFEB]">{t('workout.camera.ofTarget', { target })}</p>}
+            <p className="readout font-display text-[clamp(110px,36vw,160px)] leading-none font-bold rounded-md bg-plane/80 px-3" data-testid="camera-count" aria-live="polite">{count}</p>
+            {target != null && <p className="label-tag !text-ink">{t('workout.camera.ofTarget', { target })}</p>}
           </div>
           <div className="relative mt-auto px-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
-            <div className="rounded-2xl bg-[#0B100E]/90 px-4 py-3">
+            <div className="rounded-2xl bg-surface/90 px-4 py-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="label-tag !text-[#A9B7B0]">{t('workout.camera.tempo')}</span>
-                <span className="label-tag !text-[#F2C46D]">{t('workout.camera.estimate')}</span>
+                <span className="label-tag !text-ink-secondary">{t('workout.camera.tempo')}</span>
+                <span className="label-tag !text-energy">{t('workout.camera.estimate')}</span>
               </div>
               <div className="mt-2 flex h-16 items-end gap-1.5" aria-hidden>
                 {Array.from({ length: bars }, (_, i) => reps.reps[i]).map((r, i) =>
-                  r ? <span key={i} className="flex-1 rounded-t-md rounded-b-sm bg-[#7FE5B5]" style={{ height: `${Math.max(12, (r.speed / maxSpeed) * 100)}%` }} /> : <span key={i} className="h-full flex-1 rounded-t-md rounded-b-sm border-2 border-dashed border-[#222D29]" />,
+                  r ? <span key={i} className="flex-1 rounded-t-md rounded-b-sm bg-accent" style={{ height: `${Math.max(12, (r.speed / maxSpeed) * 100)}%` }} /> : <span key={i} className="h-full flex-1 rounded-t-md rounded-b-sm border-2 border-dashed border-line-strong" />,
                 )}
               </div>
-              <p className="mt-2 text-[13px] text-[#A9B7B0]" data-testid="camera-loss">{loss != null ? t('workout.camera.loss', { percent: loss }) : t('workout.camera.lossNone')}</p>
-              {lastLine && <p className="mt-1 text-[13px] text-[#A9B7B0]" data-testid="camera-last">{t('workout.camera.lastRep', { text: lastLine })}</p>}
+              <p className="mt-2 text-[13px] text-ink-secondary" data-testid="camera-loss">{loss != null ? t('workout.camera.loss', { percent: loss }) : t('workout.camera.lossNone')}</p>
+              {lastLine && <p className="mt-1 text-[13px] text-ink-secondary" data-testid="camera-last">{t('workout.camera.lastRep', { text: lastLine })}</p>}
               {featureLines.map((f) => (
-                <p key={f.id} className="mt-1 text-[13px] text-[#A9B7B0]" data-testid={`camera-feature-${f.id}`}>{t('workout.camera.tally', { feature: t(`workout.camera.feature.${f.id}`), yes: f.tally.yes, of: f.tally.of })}</p>
+                <p key={f.id} className="mt-1 text-[13px] text-ink-secondary" data-testid={`camera-feature-${f.id}`}>{t('workout.camera.tally', { feature: t(`workout.camera.feature.${f.id}`), yes: f.tally.yes, of: f.tally.of })}</p>
               ))}
               {criterionLines.map((c) => (
-                <p key={c.id} className="mt-1 text-[13px] text-[#E9EFEB]" data-testid={`camera-criterion-${c.id}`}>
+                <p key={c.id} className="mt-1 text-[13px] text-ink" data-testid={`camera-criterion-${c.id}`}>
                   {t('workout.camera.criterionTally', { criterion: t(`workout.camera.criterion.${c.id}`), yes: c.tally.yes, of: c.tally.of })}
-                  {c.unreviewed && <span className="ml-1.5 text-[#F2C46D]">{t('workout.camera.unreviewed')}</span>}
+                  {c.unreviewed && <span className="ml-1.5 text-energy">{t('workout.camera.unreviewed')}</span>}
                 </p>
               ))}
             </div>
             <div className="mt-3 grid grid-cols-[1fr_1.4fr] gap-2.5">
               <div className="grid grid-cols-2 gap-1.5">
-                <button type="button" onClick={() => setAdjust((a) => a - 1)} disabled={count === 0} className="min-h-16 rounded-pill border border-[#222D29] bg-black/60 text-[16px] font-semibold disabled:opacity-40">−1</button>
-                <button type="button" onClick={() => setAdjust((a) => a + 1)} className="min-h-16 rounded-pill border border-[#222D29] bg-black/60 text-[16px] font-semibold">+1</button>
+                <button type="button" onClick={() => setAdjust((a) => a - 1)} disabled={count === 0} className="min-h-16 rounded-pill border border-line-strong bg-surface/90 text-[16px] font-semibold disabled:opacity-40">−1</button>
+                <button type="button" onClick={() => setAdjust((a) => a + 1)} className="min-h-16 rounded-pill border border-line-strong bg-surface/90 text-[16px] font-semibold">+1</button>
               </div>
-              <button type="button" onClick={finish} disabled={count === 0} data-testid="camera-done" className="flex min-h-16 items-center justify-center gap-2 rounded-pill bg-[#7FE5B5] text-[17px] font-semibold text-[#08231A] disabled:opacity-50">
+              <button type="button" onClick={finish} disabled={count === 0} data-testid="camera-done" className="flex min-h-16 items-center justify-center gap-2 rounded-pill bg-accent text-[17px] font-semibold text-accent-ink disabled:opacity-50">
                 <Check size={20} aria-hidden />{t('workout.focus.done')}
               </button>
             </div>

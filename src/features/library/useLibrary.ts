@@ -16,7 +16,10 @@ const memo = new Map<string, Promise<unknown>>()
 function cached<T>(key: string, make: () => Promise<T>): Promise<T> {
   let p = memo.get(key) as Promise<T> | undefined
   if (!p) {
-    p = make()
+    p = make().catch((error: unknown) => {
+      memo.delete(key)
+      throw error
+    })
     memo.set(key, p)
   }
   return p
@@ -47,20 +50,24 @@ function useLang(): string {
 }
 
 /** Lädt Übungsdatenbank und Programmindex nach; `null`, solange sie unterwegs sind. */
-export function useLibrary(enabled = true): { exercises: LibraryExercise[] | null; index: ProgramIndex | null } {
+export function useLibrary(enabled = true): { exercises: LibraryExercise[] | null; index: ProgramIndex | null; exerciseError: boolean; indexError: boolean } {
   const lang = useLang()
   const [exercises, setExercises] = useState<LibraryExercise[] | null>(null)
   const [index, setIndex] = useState<ProgramIndex | null>(null)
+  const [exerciseError, setExerciseError] = useState(false)
+  const [indexError, setIndexError] = useState(false)
   useEffect(() => {
     if (!enabled) return
     let live = true
-    void exercisesIn(lang).then((e) => live && setExercises(e))
-    void indexIn(lang).then((i) => live && setIndex(i))
+    setExerciseError(false)
+    setIndexError(false)
+    void exercisesIn(lang).then((e) => live && setExercises(e)).catch(() => live && setExerciseError(true))
+    void indexIn(lang).then((i) => live && setIndex(i)).catch(() => live && setIndexError(true))
     return () => {
       live = false
     }
   }, [enabled, lang])
-  return { exercises, index }
+  return { exercises, index, exerciseError, indexError }
 }
 
 /** Wochen eines Plans; `undefined` beim Laden, `null` wenn es den Plan nicht gibt. */
@@ -71,7 +78,7 @@ export function usePlanWeeks(planId: string | undefined): PlanWeek[] | null | un
     let live = true
     setWeeks(undefined)
     if (!planId) return setWeeks(null)
-    void weeksIn(lang, planId).then((w) => live && setWeeks(w))
+    void weeksIn(lang, planId).then((w) => live && setWeeks(w)).catch(() => live && setWeeks(null))
     return () => {
       live = false
     }
@@ -89,7 +96,7 @@ export function useAllPlanWeeks(enabled = true): Record<string, PlanWeek[]> | nu
   useEffect(() => {
     if (!enabled) return
     let live = true
-    void Promise.all(PLAN_IDS.map(async (id) => [id, await weeksIn(lang, id)] as const)).then((pairs) => {
+    void Promise.all(PLAN_IDS.map(async (id) => [id, await weeksIn(lang, id).catch(() => null)] as const)).then((pairs) => {
       if (live) setAll(Object.fromEntries(pairs.filter((p): p is readonly [string, PlanWeek[]] => p[1] != null)))
     })
     return () => {
@@ -107,7 +114,7 @@ export function useExerciseText(category: string | undefined, id: string | undef
     let live = true
     setText(undefined)
     if (!category || !id) return
-    void textIn(lang, category, id).then((x) => live && setText(x))
+    void textIn(lang, category, id).then((x) => live && setText(x)).catch(() => live && setText(null))
     return () => {
       live = false
     }

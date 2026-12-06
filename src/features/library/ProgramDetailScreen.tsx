@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { ExternalLink } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
-import { PhotoCard } from '@/components/ui/PhotoCard'
+import { Button } from '@/components/ui/Button'
 import { goalImage } from '@/data/visuals'
 import { materializePlan, nextMonday, planFit } from '@/domain/library'
 import type { MethodRule } from '@/domain/libraryTypes'
@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils'
 import { SEED_TEST_TO_SLUG } from '@/data/library/testMap'
 import { useLibrary, usePlanWeeks } from './useLibrary'
 import { FitTag, UnreviewedBanner, useMySport } from './bits'
+import '../plan/terra-planning.css'
 
 const field = 'mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]'
 
@@ -39,7 +40,7 @@ export function ProgramDetailScreen() {
   const active = trainingBlocks.find((b) => b.status === 'active') ?? null
   const { discipline, name: sport } = useMySport()
   const [replace, setReplace] = useState(false)
-  const { index, exercises } = useLibrary()
+  const { index, exercises, indexError, exerciseError } = useLibrary()
   const weeks = usePlanWeeks(id)
   const plan = index?.plans.find((p) => p.plan_id === id) ?? null
   const [week, setWeek] = useState(1)
@@ -48,37 +49,51 @@ export function ProgramDetailScreen() {
   const rules = useMemo(() => (plan && index ? plan.method_rule_ids.map((r) => index.methodRules.find((x) => x.rule_id === r)).filter((r): r is MethodRule => !!r) : []), [plan, index])
   const names = useMemo(() => new Map((exercises ?? []).map((e) => [e.id, e.name])), [exercises])
 
-  if (!index || weeks === undefined || !exercises) return <p className="text-[14px] text-ink-secondary" data-testid="lib-loading">{t('lib.loading')}</p>
-  if (!plan || !weeks) return <EmptyState title={t('lib.notFound')} body={t('lib.notFoundBody')} />
+  if (indexError || exerciseError) return <p role="status" className="text-sm text-ink-secondary">{t('terraPlanning.plansUnavailable')}</p>
+  if (!index || weeks === undefined || !exercises) return <p role="status" className="text-sm text-ink-secondary" data-testid="lib-loading">{t('lib.loading')}</p>
+  if (!plan) return <EmptyState title={t('lib.notFound')} body={t('lib.notFoundBody')} />
+  if (!weeks?.length) return <p role="status" className="text-sm text-ink-secondary">{t('terraPlanning.plansUnavailable')}</p>
 
   const tests = plan.retest.test_ids.map((tid) => index.tests.find((x) => x.test_id === tid)).filter((x): x is NonNullable<typeof x> => !!x)
   const current = weeks.find((w) => w.week === week) ?? weeks[0]
   const adopt = () => {
     // Laufender Block: erst beim zweiten Tipp beenden — er bleibt als abgeschlossen zur Ansicht.
     if (active && !replace) return setReplace(true)
-    if (active) saveTrainingBlock({ ...active, status: 'closed' })
     const block = materializePlan(plan, weeks, index, exercises, { id: newId(), startDay: nextMonday(startDay), now: new Date().toISOString(), disciplineId: data.profile.disciplineId ?? null })
+    if (active) saveTrainingBlock({ ...active, status: 'closed' })
     saveTrainingBlock(block)
     navigate('/plan/block')
   }
 
   return (
-    <div data-testid="program-detail">
-      <PhotoCard image={goalImage(plan.goal)} className="mb-4 min-h-[170px] gap-1 p-4" data-testid="prog-hero">
-        <span className="label-tag">{t(`prog.goals.${plan.goal}`)}</span>
-        <h1 className="font-display text-[30px] leading-none font-bold">{plan.title}</h1>
-        <span className="text-[13px] text-[#B9CCC7]">{t('prog.meta', { weeks: plan.weeks, days: plan.sessions_per_week, sessions: plan.sessionCount })}</span>
-      </PhotoCard>
-      <div className="-mt-2 mb-3"><FitTag fit={planFit(plan.goal, discipline)} sport={sport} testId="prog-fit" /></div>
-      <UnreviewedBanner />
-      <Panel float className="mb-4 border-accent" data-testid="prog-adopt">
-        <div className="space-y-3 px-4 py-4">
-          <label className="block text-[13px]"><span className="label-tag">{t('prog.start')}</span><input type="date" value={startDay} min={today} onChange={(e) => setStartDay(e.target.value || today)} className={field} data-testid="prog-start" /></label>
-          <p className="text-[12px] text-ink-secondary">{t('prog.startNote', { day: nextMonday(startDay) })}</p>
-          {replace && <p className="text-[13px]" data-testid="prog-replace-note">{t('prog.replaceNote')}</p>}
-          <button type="button" onClick={adopt} data-testid="prog-adopt-button" className="min-h-11 w-full rounded-pill bg-accent px-5 text-[14px] font-semibold text-accent-ink">{t(active ? (replace ? 'prog.replaceConfirm' : 'prog.replaceButton') : 'prog.adoptButton')}</button>
+    <div className="planning-layout" data-testid="program-detail">
+      <header className="planning-feature mb-4" data-testid="prog-hero">
+        <div className="planning-feature-copy">
+          <p className="planning-kicker">{t(`prog.goals.${plan.goal}`)}</p>
+          <h1 className="text-3xl font-semibold leading-tight tracking-tight">{plan.title}</h1>
+          <p className="text-sm text-ink-secondary">{t('prog.meta', { weeks: plan.weeks, days: plan.sessions_per_week, sessions: plan.sessionCount })}</p>
+          <FitTag fit={planFit(plan.goal, discipline)} sport={sport} testId="prog-fit" />
         </div>
-      </Panel>
+        <img className="planning-feature-image" src={goalImage(plan.goal)} alt="" decoding="async" />
+      </header>
+      <UnreviewedBanner />
+      <div className="planning-pair mb-4">
+        <Panel data-testid="prog-adopt">
+          <div className="space-y-3 px-4 py-4">
+            <label className="block text-sm font-medium">{t('prog.start')}<input type="date" value={startDay} min={today} onChange={(e) => setStartDay(e.target.value || today)} className={field} data-testid="prog-start" /></label>
+            <p className="text-sm text-ink-secondary">{t('prog.startNote', { day: nextMonday(startDay) })}</p>
+            {replace && <p className="text-sm" role="status" data-testid="prog-replace-note">{t('prog.replaceNote')}</p>}
+            <div className="flex flex-wrap gap-2">
+              <Button type="button" onClick={adopt} variant="primary" data-testid="prog-adopt-button">{t(active ? (replace ? 'prog.replaceConfirm' : 'prog.replaceButton') : 'prog.adoptButton')}</Button>
+              {replace && <Button type="button" variant="ghost" onClick={() => setReplace(false)}>{t('actions.cancel')}</Button>}
+            </div>
+          </div>
+        </Panel>
+        <dl className="panel divide-y divide-line px-4">
+          <div className="space-y-1 py-3"><dt className="text-sm font-semibold">{t('lib.equipment')}</dt><dd className="text-sm text-ink-secondary">{plan.equipment_required.join(', ')}</dd></div>
+          <div className="space-y-1 py-3"><dt className="text-sm font-semibold">{t('prog.retest')}</dt><dd className="text-sm text-ink-secondary">{plan.retest.timing}</dd></div>
+        </dl>
+      </div>
 
       <Panel className="mt-4" data-testid="prog-weeks">
         <PanelHeader title={t('prog.weekView')} />
@@ -125,7 +140,6 @@ export function ProgramDetailScreen() {
           <div className="space-y-2 px-4 pb-4 text-[14px]">
             <p><span className="label-tag">{t('prog.level')}</span><br />{plan.level}</p>
             <p><span className="label-tag">{t('prog.prerequisites')}</span><br />{plan.prerequisites}</p>
-            <p><span className="label-tag">{t('lib.equipment')}</span><br />{plan.equipment_required.join(', ')}</p>
             <p><span className="label-tag">{t('prog.autonomy')}</span><br />{t(`prog.autonomyLevel.${plan.autonomy}`)}{plan.autonomy_reason ? ` — ${plan.autonomy_reason}` : ''}</p>
             {plan.fuel_note && <p><span className="label-tag">{t('prog.fuel')}</span><br />{plan.fuel_note}</p>}
           </div>

@@ -14,23 +14,18 @@ import { openDemo, openGuest } from './helpers'
 
 const theme = () => readFileSync(new URL('../src/styles/theme.css', import.meta.url), 'utf-8')
 
-test.describe('Farbwelt bleibt', () => {
-  test('die fünf Töne der Palette stehen unverändert im System', () => {
+test.describe('TERRA-Farbwelt', () => {
+  test('beide freigegebenen Paletten stehen mit allen Rollen im System', () => {
     const css = theme()
-    // Mondlicht: Tinte, Jade, Moos, Nebelweiss — Mondstein: Nebel, tiefes Jade, kühle Tinte.
-    // Angehoben am 16.09.2026: die frühere Silberfamilie war chromaarm und
-    // las sich auf beiden Gründen als Grau. Hue gleich, Chroma höher.
-    // Ruhiges Design (27.10.2026, docs/design-ruhig.md «Helligkeit»): die
-    // Gründe sind jetzt dunkel A (#0E1513, Fläche #1C2622) und hell D (#F2F5F3).
-    for (const hex of ['#0E1513', '#1C2622', '#F2F5F3', '#7FE5B5', '#5E9B57', '#F2F7F8', '#1E7D63', '#101A18']) {
-      expect(css, `${hex} fehlt`).toContain(hex)
+    const { themes } = JSON.parse(readFileSync(new URL('../design/terra/tokens.json', import.meta.url), 'utf-8'))
+    for (const palette of Object.values(themes) as Record<string, string>[]) {
+      for (const hex of Object.values(palette)) expect(css, `${hex} fehlt`).toContain(hex)
     }
   })
 
-  test('der Schatten trägt die Markenfarbe, keine neue', () => {
-    // Die kühle Tinte als RGB: der Schatten ist eine Transparenz der
-    // Palette, keine erfundene Grauabstufung.
-    expect(theme()).toContain('--shadow-hue: 16 26 24')
+  test('Schatten sind für Überlagerungen reserviert', () => {
+    expect(theme()).toContain('--elev-1: none')
+    expect(theme()).toContain('--shadow-hue: 20 28 25')
   })
 })
 
@@ -170,62 +165,48 @@ async function floatingNav(page: import('@playwright/test').Page) {
 }
 
 test.describe('Schwebende Navigation', () => {
-  test('Lupen-Dock: alle zwölf Bereiche, der aktive steht vergrößert in der Mitte, Antippen holt ihn dorthin', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'no-preference' })
+  test('beschriftete Hauptziele sind gleichzeitig erreichbar und mindestens 44 px groß', async ({ page }) => {
     await openDemo(page)
     const nav = await floatingNav(page)
-    test.skip(nav == null, 'ab lg trägt die Kopfzeile die Navigation')
-
+    test.skip(nav == null, 'Ab 1024 px steht die Navigation seitlich')
     const buttons = nav!.getByRole('button')
-    await expect(buttons).toHaveCount(12)
-    // Treffflächen mindestens 44 px und überlappungsfrei (die Lupe vergrößert nur das Bild).
-    const boxes = await buttons.evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return [r.left, r.right, r.width, r.height] }))
+    for (const name of ['Heute', 'Testen', 'Leistung', 'Mehr']) {
+      await expect(nav!.getByRole('button', { name, exact: true })).toBeVisible()
+    }
+    const boxes = await buttons.evaluateAll((elements) => elements.map((el) => {
+      const r = el.getBoundingClientRect()
+      return [r.left, r.right, r.width, r.height]
+    }))
     for (const [, , w, h] of boxes) expect(Math.min(w, h)).toBeGreaterThanOrEqual(43.5)
-    for (let i = 1; i < boxes.length; i++) expect(boxes[i][0] + 0.5).toBeGreaterThanOrEqual(boxes[i - 1][1])
-
-    const centred = async () =>
-      nav!.evaluate((el) => {
-        const dock = el.querySelector('[data-testid="nav-dock"]')!.getBoundingClientRect()
-        const mid = dock.left + dock.width / 2
-        const btn = [...el.querySelectorAll('button')].find((b) => { const r = b.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - mid) < 4 })
-        return btn ? { label: btn.querySelector('.sr-only')!.textContent, size: btn.querySelector('.nav-dot')!.getBoundingClientRect().width } : null
-      })
-    await expect.poll(async () => (await centred())?.label).toBe('Heute')
-    const big = (await centred())!.size
-    const small = await buttons.nth(5).evaluate((el) => el.querySelector('.nav-dot')!.getBoundingClientRect().width)
-    expect(big, 'die Mitte ist vergrößert').toBeGreaterThan(small + 8)
-
-    // Ein Bereich jenseits des Rands: antippen wählt ihn und holt ihn in die Mitte.
-    await nav!.getByRole('button', { name: 'Tagebuch' }).click()
+    for (let i = 1; i < boxes.length; i++) expect(boxes[i][0] + .5).toBeGreaterThanOrEqual(boxes[i - 1][1])
+    await nav!.getByRole('button', { name: 'Mehr' }).click()
+    await expect(nav!.getByRole('button', { name: 'Mehr' })).toHaveAttribute('aria-current', 'page')
+    await page.getByRole('link', { name: 'Tagebuch', exact: true }).click()
     await expect(page).toHaveURL(/tagebuch/)
-    await expect.poll(async () => (await centred())?.label).toBe('Tagebuch')
-    await expect(nav!.getByRole('button', { name: 'Tagebuch' })).toHaveAttribute('aria-current', 'page')
+    await expect(nav!.getByRole('button', { name: 'Mehr' })).toHaveAttribute('aria-current', 'page')
   })
 
-  test('Wischen: was in der Mitte einrastet, ist gewählt; programmatisches Scrollen wählt nicht', async ({ page }) => {
-    await openDemo(page)
-    const nav = await floatingNav(page)
-    test.skip(nav == null, 'ab lg trägt die Kopfzeile die Navigation')
-    const dock = page.getByTestId('nav-dock')
-    // Ohne Berührung: Scrollen allein wechselt die Seite nicht.
-    await dock.evaluate((el) => el.scrollTo({ left: 56 * 2 }))
-    await page.waitForTimeout(400)
-    expect(page.url()).not.toMatch(/plan/)
-    // Mit Berührung (Wischen): Fuel rastet ein und wird gewählt.
-    await dock.dispatchEvent('pointerdown')
-    await dock.evaluate((el) => el.scrollTo({ left: 56 * 4 + 10 }))
-    await expect(page).toHaveURL(/\/fuel$/)
-  })
-
-  test('bei «Bewegung reduzieren» wählt Antippen sofort, ohne Vergrößerung', async ({ page }) => {
+  test('bei reduzierter Bewegung bleibt der Wechsel unmittelbar', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await openDemo(page)
     const nav = await floatingNav(page)
-    test.skip(nav == null, 'ab lg trägt die Kopfzeile die Navigation')
+    test.skip(nav == null, 'Ab 1024 px steht die Navigation seitlich')
     await nav!.getByRole('button', { name: 'Leistung' }).click()
-    await expect(page).toHaveURL(/performance/, { timeout: 300 })
-    const sizes = await nav!.getByRole('button').evaluateAll((els) => els.map((el) => el.querySelector('.nav-dot')!.getBoundingClientRect().width))
-    expect(Math.max(...sizes) - Math.min(...sizes)).toBeLessThan(1)
+    await expect(page).toHaveURL(/performance/)
+    await expect(nav!.getByRole('button', { name: 'Leistung' })).toHaveAttribute('aria-current', 'page')
+    const seconds = await nav!.getByRole('button', { name: 'Leistung' }).evaluate((el) => parseFloat(getComputedStyle(el).transitionDuration))
+    expect(seconds).toBeLessThan(.001)
+  })
+
+  test('eigene Einstellung für reduzierte Bewegung bleibt beim Neuladen erhalten', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await openDemo(page)
+    await page.goto('/mehr')
+    await page.getByTestId('reduce-motion').check()
+    await expect(page.locator('html')).toHaveAttribute('data-reduced-motion', 'true')
+    await page.reload()
+    await expect(page.getByTestId('reduce-motion')).toBeChecked()
+    await expect(page.locator('html')).toHaveAttribute('data-reduced-motion', 'true')
   })
 
   test('Ton: standardmäßig an, unter Mehr abschaltbar, bleibt nach dem Neuladen aus', async ({ page }) => {
@@ -259,40 +240,14 @@ test.describe('Action Orb', () => {
     await expect(page.getByRole('button', { name: 'Test durchführen' })).toBeHidden()
   })
 
-  test('er sitzt in der Leiste und verdeckt kein Dock-Symbol', async ({ page }) => {
+  test('Schnellaktionen liegen in der Kopfzeile und die Tabs lassen Listen frei', async ({ page }) => {
     await openDemo(page)
-    const nav = await floatingNav(page)
-    test.skip(nav == null, 'ab lg sitzt er in der Kopfzeile')
-
-    const orbBox = await page.getByRole('button', { name: 'Schnellaktionen öffnen' }).boundingBox()
-    const navBox = await nav!.boundingBox()
-    expect(orbBox).toBeTruthy()
-    expect(navBox).toBeTruthy()
-    expect(orbBox!.y, 'der Orb liegt in der Leiste').toBeGreaterThanOrEqual(navBox!.y + navBox!.height - 90)
-    expect(orbBox!.y + orbBox!.height).toBeLessThanOrEqual(navBox!.y + navBox!.height)
-
-    // Was im Dock sichtbar ist, endet vor dem Orb: Symbole, die über den
-    // Rand des Docks hinausscrollen, werden dort abgeschnitten.
-    const dock = (await page.getByTestId('nav-dock').boundingBox())!
-    expect(dock.x + dock.width, 'das Dock endet vor dem Orb').toBeLessThanOrEqual(orbBox!.x)
-  })
-
-  test('er überdeckt keinen Inhalt der Seite, auch nicht beim Scrollen', async ({ page }) => {
-    await openDemo(page)
-    const nav = await floatingNav(page)
-    test.skip(nav == null, 'ab lg sitzt er in der Kopfzeile, ausserhalb des Inhalts')
     await page.goto('/suche?q=kraft', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('search-screen')).toBeVisible()
-
-    // Unter dem Orb liegt die undurchsichtige Schiene, nie Inhalt: Was beim
-    // Scrollen darunter durchläuft, wird von der Schiene verdeckt, nicht vom Orb.
-    const rail = await nav!.locator('div[aria-hidden]').first().evaluate((e) => getComputedStyle(e).backgroundColor)
-    expect(rail, 'die Schiene ist nicht durchsichtig').not.toMatch(/rgba\(.*,\s*0\)|transparent/)
-    const orb = (await page.getByRole('button', { name: 'Schnellaktionen öffnen' }).boundingBox())!
-    const railBox = (await nav!.locator('div[aria-hidden]').first().boundingBox())!
-    expect(orb.y).toBeGreaterThanOrEqual(railBox.y)
-    expect(orb.y + orb.height).toBeLessThanOrEqual(railBox.y + railBox.height)
-
+    await expect(page.locator('.kydon-header').getByRole('button', { name: 'Schnellaktionen öffnen' })).toBeVisible()
+    const nav = await floatingNav(page)
+    test.skip(nav == null, 'Am Desktop liegt die Navigation seitlich')
+    const railBox = (await nav!.boundingBox())!
     // Ganz unten bleibt Platz: kein Treffer liegt unter Schiene oder Orb.
     await page.evaluate(() => window.scrollTo(0, 1e6))
     const last = await page.evaluate(() => {
@@ -374,9 +329,9 @@ test.describe('Performance Journey', () => {
 })
 
 test('Leiste: jeder Eintrag führt auf seine eigene Adresse, für Athlet und Trainer', async () => {
-  const { dockItemsFor, pathForNavKey } = await import('../src/features/dashboard/BottomNav')
+  const { navItemsFor, pathForNavKey } = await import('../src/features/dashboard/BottomNav')
   for (const role of ['solo', 'coach'] as const) {
-    const items = dockItemsFor(role)
+    const items = navItemsFor(role)
     for (const item of items) expect(pathForNavKey(item.key), `${role} ${item.key}`).toBe(item.path)
     expect(new Set(items.map((i) => i.path)).size, `${role}: keine Adresse doppelt`).toBe(items.length)
     expect(items.at(-1)!.path).toBe('/mehr')

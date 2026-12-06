@@ -6,6 +6,7 @@ import { loadExtra } from '@/i18n'
 import { readActiveWorkout, writeActiveWorkout } from '@/lib/activeWorkout'
 import { newId, type StoredWorkout } from '@/lib/store/localStore'
 import { writeAutoSaved } from '@/lib/workoutPrefs'
+import { plannedHandoff } from './useWorkoutSession'
 
 /**
  * Sichert eine vergessene Einheit ins Trainingslog und beendet sie
@@ -20,15 +21,17 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
   if (!cur || cur.startedAt !== w.startedAt || cur.path !== w.path) return
   await loadExtra()
   const now = new Date()
-  const entry = forgottenWorkout(cur, {
+  const parent = plannedHandoff(cur)
+  const source = parent ? { ...parent, lastActiveAt: cur.lastActiveAt ?? cur.startedAt } : cur
+  const entry = forgottenWorkout(source, {
     id: newId(),
     now: now.toISOString(),
     newId,
     legacyOf: (id) => REGISTRY_TO_LEGACY[id],
     note: i18n.t('workout.forgotten.note'),
-    notePlanned: i18n.t('workout.forgotten.notePlanned', { min: cur.plannedMin ?? 0 }),
+    notePlanned: i18n.t('workout.forgotten.notePlanned', { min: source.plannedMin ?? 0 }),
   })
   if (entry) saveWorkout(entry, { rpeNotRecorded: true })
   writeActiveWorkout(null)
-  if (entry) writeAutoSaved({ title: cur.title, minutes: entry.durationMin ?? 0, sets: setsOf(cur.data).length, planned: forgottenAssumedPlanned(cur, now.getTime()) })
+  if (entry) writeAutoSaved({ title: source.title, minutes: entry.durationMin ?? 0, sets: setsOf(source.data).length, planned: forgottenAssumedPlanned(source, now.getTime()) })
 }

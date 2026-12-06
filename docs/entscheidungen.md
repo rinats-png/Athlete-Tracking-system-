@@ -200,3 +200,7 @@ Muay Thai fehlt im Katalog der App. Eine neue Disziplin braucht Anforderungshöh
 ## Wie du antwortest
 
 Am einfachsten: diese Datei kopieren, Kreuze setzen, zurückschicken, oder mir im Chat eine Nummer und die Antwort nennen («B3: Pulsfreigabe unter 18 aus»). Ich setze danach um, was sich im Code lösen lässt, und lege zu jedem Punkt, der eine Fachperson oder einen Anwalt braucht, eine Prüfliste an.
+
+## TERRA, 6. Dezember 2026
+
+Der Auftraggeber hat TERRA zur Integration im Entwicklungsbranch freigegeben. Kalkstein und Basalt ersetzen die bisherige visuelle Palette. Die bestehende reduzierte und geräteabhängige Darstellung bleibt auswählbar. Im Trainingsvollbild gilt Basalt. Mehr nimmt die Ziele auf, die aus den fünf festen Athleten-Tabs herauswandern. Ablauf, Gültigkeit, wissenschaftliche Grenzen, Zugang und Speicherung richten sich weiterhin nach den bestehenden Verträgen. [Spezifikation](kydon-terra-design-system.md) · [Integration](kydon-terra-integration.md)

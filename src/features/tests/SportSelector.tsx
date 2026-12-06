@@ -6,6 +6,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { SPORT_CATEGORIES, DISCIPLINES, disciplineById, coreSlugs } from '@/data/sportProfiles'
 import { cn } from '@/lib/utils'
 import { SportArt } from '@/components/signature/SportArt'
+import { useLocale } from '@/features/shared/useLocale'
 import { pick } from '@/i18n/pick'
 
 /**
@@ -30,9 +31,9 @@ import { pick } from '@/i18n/pick'
  * Leute tatsächlich gehen.
  */
 export function SportSelector({ compact = false }: { compact?: boolean }) {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const { data, saveProfile } = useAppData()
-  const lang = i18n.language.startsWith('en') ? 'en' : 'de'
+  const lang = useLocale()
   const selected = data.profile.disciplineId ? disciplineById(data.profile.disciplineId) : undefined
 
   // Bei getroffener Wahl bleibt die Liste zu — sie hat ihren Zweck erfüllt.
@@ -43,10 +44,10 @@ export function SportSelector({ compact = false }: { compact?: boolean }) {
     const needle = query.trim().toLowerCase()
     if (!needle) return DISCIPLINES
     return DISCIPLINES.filter((d) => {
-      const haystack = [d.name.de, d.name.en, ...(d.aliases ?? [])].join(' ').toLowerCase()
+      const haystack = [pick(d.name, lang), d.name.de, d.name.en, ...(d.aliases ?? [])].join(' ').toLowerCase()
       return haystack.includes(needle)
     })
-  }, [query])
+  }, [lang, query])
 
   const choose = (id: string) => {
     const discipline = disciplineById(id)
@@ -62,13 +63,13 @@ export function SportSelector({ compact = false }: { compact?: boolean }) {
     return (
       <div
         className={cn(
-          'flex flex-wrap items-center justify-between gap-3 border border-line bg-plane px-4 py-3',
+          'flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius)] border border-line bg-surface px-4 py-3',
           compact && 'py-2.5',
         )}
       >
         <div className="min-w-0">
           <span className="label-tag">{t('tests.yourSport')}</span>
-          <p className="mt-0.5 font-display text-[20px] leading-none font-bold uppercase">
+          <p className="mt-1 text-xl leading-tight font-semibold">
             {pick(selected.name, lang)}
           </p>
         </div>
@@ -80,13 +81,13 @@ export function SportSelector({ compact = false }: { compact?: boolean }) {
   }
 
   return (
-    <div className="border border-line bg-plane">
+    <div className="overflow-hidden rounded-[var(--radius)] border border-line bg-surface">
       <div className="border-b border-line px-4 py-3">
         <span className="label-tag">{t('tests.chooseSport')}</span>
         <p className="mt-1 text-[13px] leading-snug text-ink-secondary">
           {t('tests.chooseSportHint')}
         </p>
-        <label className="mt-2.5 flex h-11 items-center gap-2 border border-line bg-surface-sunken px-3">
+        <label className="mt-2.5 flex h-11 items-center gap-2 rounded-md border border-line-strong bg-surface-sunken px-3">
           <Search size={15} className="shrink-0 text-ink-muted" aria-hidden />
           <span className="sr-only">{t('tests.searchSport')}</span>
           <input

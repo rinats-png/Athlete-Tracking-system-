@@ -23,22 +23,44 @@ export function Sheet({ open, onClose, title, children, testId = 'sheet', classN
   const { t } = useTranslation()
   const id = useId()
   const box = useRef<HTMLDivElement>(null)
+  const close = useRef(onClose)
+  close.current = onClose
   useEffect(() => {
     if (!open) return
+    const dialog = box.current
+    if (!dialog) return
     const before = document.activeElement as HTMLElement | null
-    box.current?.focus()
+    dialog.focus()
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+      // Bei einem verschachtelten Blatt ist nur das aktive Blatt zuständig.
+      if (!dialog.contains(document.activeElement)) return
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        close.current()
+      }
+      if (e.key !== 'Tab') return
+      const buttons = Array.from(dialog.querySelectorAll<HTMLElement>(
+        'a[href], button, input, select, textarea, summary, [tabindex]',
+      )).filter((entry) => entry.tabIndex >= 0 && !entry.matches(':disabled') && entry.getClientRects().length > 0)
+      const first = buttons[0]
+      const last = buttons.at(-1)
+      if (e.shiftKey && (document.activeElement === dialog || document.activeElement === first)) {
+        e.preventDefault()
+        last?.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first?.focus()
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => {
       window.removeEventListener('keydown', onKey)
-      before?.focus?.()
+      if (before?.isConnected) before.focus({ preventScroll: true })
     }
-  }, [open, onClose])
+  }, [open])
   if (!open) return null
   return createPortal(
-    <div className="fixed inset-0 z-[95] flex items-end justify-center bg-black/50 sm:items-center" onClick={onClose}>
+    <div data-kydon-sheet className="fixed inset-0 z-[95] flex items-end justify-center bg-black/50 sm:items-center" onClick={onClose}>
       <div
         ref={box}
         role="dialog"
@@ -47,11 +69,11 @@ export function Sheet({ open, onClose, title, children, testId = 'sheet', classN
         tabIndex={-1}
         data-testid={testId}
         onClick={(e) => e.stopPropagation()}
-        className={cn('max-h-[88dvh] w-full max-w-lg overflow-y-auto rounded-t-[28px] bg-surface px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-ink shadow-2xl outline-none sm:rounded-[28px]', className)}
+        className={cn('kydon-sheet max-h-[88dvh] w-full max-w-lg overflow-y-auto overscroll-contain bg-surface px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-ink shadow-elev-3 outline-none', className)}
       >
         <div className="mx-auto mb-3 h-1.5 w-10 rounded-pill bg-line-strong/60" aria-hidden />
         <div className="flex items-start justify-between gap-3">
-          {title ? <h2 id={id} className="font-display text-[26px] leading-tight font-bold">{title}</h2> : <span />}
+          {title ? <h2 id={id} className="text-[22px] leading-tight font-bold">{title}</h2> : <span />}
           <button type="button" onClick={onClose} aria-label={t('sheet.close')} data-testid={`${testId}-close`} className="-mt-1 -mr-2 grid size-11 shrink-0 place-items-center rounded-full text-ink-secondary">
             <X size={20} aria-hidden />
           </button>

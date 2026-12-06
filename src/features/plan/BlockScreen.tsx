@@ -23,6 +23,7 @@ import { formatDate } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
+import './terra-planning.css'
 
 /**
  * Aktiver Trainingsblock: Wochenprüfung, Einheiten mit Coach Override (Grund
@@ -74,7 +75,7 @@ export function BlockScreen() {
   const verdictText = (m: (typeof report.metrics)[number]): string => verdictLine(m, report.finished, t, locale)
 
   return (
-    <div data-testid="plan-block">
+    <div className="planning-layout" data-testid="plan-block">
       <ScreenHeader
         eyebrow={t('block.eyebrow')}
         title={t('block.title')}
@@ -98,7 +99,7 @@ export function BlockScreen() {
       {!readOnly && <AssignmentShares block={block} />}
       {!readOnly && <TimeReminderPanel block={block} />}
 
-      <Panel className="mb-4" data-testid="block-week">
+      <Panel className="scope-stone mb-4 bg-surface" data-testid="block-week">
         {readOnly && <p className="px-4 pt-3 text-[12px] text-ink-secondary" data-testid="block-closed">{t('block.closedNote')}</p>}
         <PanelHeader title={typeof week === 'number' ? t('block.week', { week, weeks: block.weeks }) : week === 'before' ? t('block.before', { day: d(block.startDay) }) : t('block.after')} />
         <ul className="px-4 pb-3 text-[14px]">
@@ -128,7 +129,7 @@ export function BlockScreen() {
         <ul>
           {[...block.sessions].filter((s) => !block.libraryPlanId || sessionInWeek(s, shownWeek, block.weeks)).sort((a, b) => a.day - b.day).map((s) => (
             <li key={s.id} className={cn('border-t border-line px-4 py-3 first:border-t-0', s.removed && 'opacity-60')} data-testid={`block-session-${s.id}`}>
-              <p className="font-display text-[15px] font-bold">
+              <p className="text-base font-semibold">
                 {slot(s)} · {sessionName(s, t)}
                 {s.removed && <span className="ml-2 text-[12px] font-normal text-ink-muted">{t('block.removed')}</span>}
               </p>
@@ -176,7 +177,7 @@ export function BlockScreen() {
                     <span className="label-tag">{t('block.reason')}</span>
                     <input type="text" maxLength={200} value={reason} onChange={(e) => setReason(e.target.value)} data-testid="block-edit-reason" className="mt-1.5 min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]" />
                   </label>
-                  {error && <p className="text-[12px] text-red-600" data-testid="block-edit-error">{t(`block.error.${error}`)}</p>}
+                  {error && <p className="text-xs text-critical" role="alert" data-testid="block-edit-error">{t(`block.error.${error}`)}</p>}
                   <div className="flex flex-wrap gap-2">
                     <button type="button" data-testid="block-edit-move" onClick={() => apply(s, { day })} className="min-h-11 rounded-pill border border-line px-4 text-[13px]">{t('block.move')}</button>
                     <button type="button" data-testid="block-edit-remove" onClick={() => apply(s, { removed: !s.removed })} className="min-h-11 rounded-pill border border-line px-4 text-[13px]">{s.removed ? t('block.restore') : t('block.remove')}</button>

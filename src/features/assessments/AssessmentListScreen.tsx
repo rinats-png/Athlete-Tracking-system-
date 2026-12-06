@@ -57,7 +57,7 @@ export function AssessmentListScreen() {
           }
         />
       ) : (
-        <Panel>
+        <Panel className="scope-stone">
           <PanelHeader title={t('assessments.all')} subtitle={t('assessments.count', { count: assessments.length })} />
           <ul>
             {assessments.map((assessment) => {

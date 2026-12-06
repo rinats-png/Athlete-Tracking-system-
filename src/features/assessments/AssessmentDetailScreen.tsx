@@ -79,9 +79,9 @@ export function AssessmentDetailScreen() {
         </Link>
       </Button>
 
-      <header className="mb-4">
+      <header className="scope-stone mb-4 rounded-[var(--radius)] border border-line bg-surface p-5 sm:p-6">
         <span className="label-tag">{t(`assessments.status.${assessment.status}`)}</span>
-        <h1 className="mt-1 font-display text-[28px] leading-tight font-bold sm:text-[34px]">
+        <h1 className="mt-1 text-[32px] leading-[1.08] font-semibold tracking-[-0.045em] sm:text-[42px]">
           {assessment.title ?? formatDate(assessment.performedOn, locale)}
         </h1>
         <p className="mt-1.5 text-[14px] text-ink-secondary">
@@ -101,7 +101,7 @@ export function AssessmentDetailScreen() {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-label={t('assessments.progress')}
-        className="mb-4 h-1.5 w-full bg-line"
+        className="mb-4 h-1.5 w-full overflow-hidden rounded-full bg-line"
       >
         <div className="h-full bg-accent transition-[width]" style={{ width: `${progress.percent}%` }} />
       </div>
@@ -128,7 +128,7 @@ export function AssessmentDetailScreen() {
       )}
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-        <Panel className="md:col-span-2 lg:col-span-3">
+        <Panel className="scope-stone md:col-span-2 lg:col-span-3">
           <PanelHeader title={t('assessments.plan')} note={t('assessments.planHint')} />
           <ul>
             {rows.map((slug) => {
@@ -144,11 +144,15 @@ export function AssessmentDetailScreen() {
                       <Circle size={18} className="shrink-0 text-ink-muted" aria-hidden />
                     )}
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[14px] font-medium">{pick(test.name, locale)}</span>
+                      <span className="block text-sm font-medium">{pick(test.name, locale)}</span>
                       <span className="block text-[11px] text-ink-muted">
                         {t(`dimensions.${test.dimension}`)}
                         {progress.additional.includes(slug) && ` · ${t('assessments.unplanned')}`}
                       </span>
+                      <Link to={`/tests/${slug}/details?diagnostik=${encodeURIComponent(assessment.id)}`}
+                        className="inline-flex min-h-11 items-center text-xs text-accent-text underline underline-offset-4">
+                        {t('testDetail.open')}
+                      </Link>
                     </span>
                     {result ? (
                       <span className="readout shrink-0 text-[14px] tabular-nums">

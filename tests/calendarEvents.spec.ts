@@ -77,6 +77,27 @@ test.describe('Anlässe: Bildschirm', () => {
     await page.getByTestId('cal-view-month').click()
     await expect(page.getByTestId(`cal-mev-${today}`)).toBeVisible()
   })
+
+  test('Wettkampf und Testtag erscheinen auch ohne laufenden Trainingsblock', async ({ page }) => {
+    await openDemo(page)
+    const today = await page.evaluate(() => {
+      const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      const stamp = new Date().toISOString()
+      const today = stamp.slice(0, 10)
+      d.athletes[0].trainingBlocks = []
+      d.athletes[0].profile.competition = { name: 'Meisterschaft', on: today }
+      d.testDays = [{ id: 'td-1', title: 'Saisonstart', plannedOn: today, batterySlug: null, testSlugs: [], athleteIds: [], stationMinutes: 20, startTime: null, breakMinutes: 0, createdAt: stamp, updatedAt: stamp }]
+      localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+      return today
+    })
+    await page.goto('/plan/kalender', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('cal-no-block')).toBeVisible()
+    await expect(page.getByTestId('cal-ev-competition')).toContainText('Meisterschaft')
+    await expect(page.getByTestId('cal-ev-test_day')).toContainText('Saisonstart')
+    await expect(page.getByTestId('cal-view-phase')).toHaveCount(0)
+    await page.getByTestId('cal-view-month').click()
+    await expect(page.getByTestId(`cal-mev-${today}`)).toBeVisible()
+  })
 })
 
 test.describe('Blockansicht: Termine mit Datum', () => {

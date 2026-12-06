@@ -1,4 +1,24 @@
 {
+  "terraPlanning": {
+    "source": {
+      "plan": "Du plan",
+      "last": "Dernière séance",
+      "empty": "Sans objectif",
+      "default": "Valeur de départ"
+    },
+    "moveUp": "Déplacer vers le haut",
+    "moveDown": "Déplacer vers le bas",
+    "removed": "{{exercise}} retiré",
+    "undo": "Annuler",
+    "noEligiblePlan": "Aucun plan disponible ne correspond à tes critères.",
+    "gearUnknown": "Les besoins en matériel de ce plan n’ont pas pu être vérifiés.",
+    "plansUnavailable": "La bibliothèque n’a pas pu être chargée. Vérifie ta connexion et recharge la page.",
+    "catalogSearch": "Rechercher un plan"
+  },
+  "terraDiagnostics": {
+    "catalogSearch": "Rechercher des tests",
+    "catalogNoResults": "Aucun test ne correspond à cette recherche."
+  },
   "observation": {
     "title": "Observations",
     "intro": "Des chiffres qui ne sont pas de la performance : récupération, environnement, capteurs, corps, dépistage. Ils sont enregistrés et affichés dans le temps — mais jamais évalués et jamais comptés dans le profil de performance.",

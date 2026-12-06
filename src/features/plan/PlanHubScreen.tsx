@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ReviewMark, useReviewState } from '@/features/plan/ReviewMark'
-import { CalendarRange, Check, ClipboardList, Flag, Library, MessageSquareText, Play, Timer, TrendingUp, Users, Video } from 'lucide-react'
+import { CalendarRange, Check, ClipboardList, Dumbbell, Flag, Library, ListPlus, MessageSquareText, Play, Timer, TrendingUp, Users, Video } from 'lucide-react'
 import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { Panel } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -14,8 +14,8 @@ import { planMode } from '@/domain/planMode'
 import { planAssignEnabled } from '@/lib/planAssign'
 import { PlanOffersPanel } from '@/features/plan/PlanOffersPanel'
 import { addDays, blockEndDay, blockWeek, mondayOf, occurrences, openSessionsOn, sessionInWeek, weekChecks } from '@/domain/trainingBlock'
-import { PhotoCard, Segments } from '@/components/ui/PhotoCard'
-import { HUB_IMAGES, intentImage, sessionImage } from '@/data/visuals'
+import { Button } from '@/components/ui/Button'
+import { sessionImage } from '@/data/visuals'
 import { sessionName } from '@/features/plan/planText'
 import { daysTo } from '@/domain/weeklyPlan'
 import { getTest } from '@/data/testCatalog'
@@ -23,16 +23,8 @@ import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 import { QuickStarts } from '@/features/today/QuickStarts'
 
-/**
- * Training-Hub (Tab «Training», bis 13.10.2026 «Plan»): in drei Sekunden
- * erkennen, was heute dran ist, wo man im Block steht und worauf er zielt.
- *
- * Ganz oben der Start (Mockup Variante C): die Einheit von heute mit einem
- * grossen Knopf — ohne Plan das freie Training —, darunter die vier
- * Schnellstarts. Dann der Plan als Bildkarte, die Woche als Liste mit
- * Startknöpfen, die Begründung aufklappbar, vier Wege als Bildkacheln.
- */
-const chipDark = 'inline-flex min-h-6 items-center gap-1 rounded-pill bg-white/12 px-2.5 py-0.5 text-[11px] text-[#DCE7E4]'
+import './terra-planning.css'
+
 const chip = 'inline-flex min-h-6 items-center gap-1 rounded-pill border border-line px-2.5 py-0.5 text-[11px] text-ink-secondary'
 
 export function PlanHubScreen() {
@@ -55,9 +47,7 @@ export function PlanHubScreen() {
     const monday = mondayOf(today)
     const sunday = addDays(monday, 6)
     const week7 = occurrences(block, today).filter((o) => o.date >= monday && o.date <= sunday).sort((a, b) => a.date.localeCompare(b.date))
-    const first = block.sessions.find((s) => !s.removed)
-    const image = first ? sessionImage(first) : intentImage(null)
-    return { week, current, open, intents, strengths, week7, image, endsIn: daysTo(blockEndDay(block), new Date()) }
+    return { week, current, open, intents, strengths, week7, endsIn: daysTo(blockEndDay(block), new Date()) }
   }, [block, today])
 
   if (mode === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
@@ -68,29 +58,33 @@ export function PlanHubScreen() {
   const weekday = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale, { weekday: 'short', timeZone: 'UTC' })
   const retestName = block?.retestMetrics[0] ? pick(getTest(block.retestMetrics[0])?.name, locale) ?? block.retestMetrics[0] : null
 
-  const tile = 'min-h-[110px] p-3'
+  const todays = view?.open[0] ?? null
   return (
-    <div data-testid="plan-hub">
+    <div className="planning-layout" data-testid="plan-hub">
       <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('planHub.title')} intro={competition ? t('planHub.competition', { name: competition.name || t('planHub.competitionUnnamed') }) : undefined} />
 
       <PlanOffersPanel />
 
-      {/* Immer zuerst: Training starten — die Einheit von heute oder frei, ein Tipp. */}
-      {(() => {
-        const todays = view?.open[0] ?? null
-        return (
-          <div className="mb-3 rounded-[20px] bg-[#101A18] p-4 text-[#E9EFEB]" data-testid="hub-start-card">
-            <p className="label-tag !text-[#7FE5B5]">{todays ? `${t('planHub.today')}${typeof view?.week === 'number' && block ? ` · ${t('planHub.weekOf', { week: view.week, weeks: block.weeks, phase: t(`plan.phase.${block.phase}`) })}` : ''}` : t('quickStart.freeLabel')}</p>
-            <p className="mt-1 font-display text-[28px] leading-none font-bold">{todays ? sessionName(todays, t) : t('quickStart.freeTitle')}</p>
-            <Link to={todays ? '/plan/heute?auto=1' : '/plan/frei/neu'} data-testid="hub-go" className="mt-3 flex min-h-14 items-center justify-center gap-2 rounded-pill bg-[#7FE5B5] text-[17px] font-semibold text-[#08231A]">
-              <Play size={18} aria-hidden fill="currentColor" /> {t('quickStart.start')}
-            </Link>
-            <Link to="/plan/start" data-testid="hub-start-training" className="mt-1 flex min-h-11 items-center justify-center text-[13px] text-[#A9B7B0] underline underline-offset-2">
-              {t('quickStart.otherDays')}
-            </Link>
+      <section className="planning-feature mb-4" data-testid="hub-start-card">
+        <div className="planning-feature-copy">
+          <p className="planning-kicker">{todays ? t('planHub.today') : t('quickStart.freeLabel')}</p>
+          <h2>{todays ? sessionName(todays, t) : t('quickStart.freeTitle')}</h2>
+          {todays && typeof view?.week === 'number' && block && (
+            <p className="text-sm text-ink-secondary">{t('planHub.weekOf', { week: view.week, weeks: block.weeks, phase: t(`plan.phase.${block.phase}`) })}</p>
+          )}
+          <div className="planning-feature-actions">
+            <Button asChild size="lg" variant="primary">
+              <Link to={todays ? '/plan/heute?auto=1' : '/plan/frei/neu'} data-testid="hub-go">
+                <Play size={18} aria-hidden /> {t('quickStart.start')}
+              </Link>
+            </Button>
+            <Button asChild variant="ghost">
+              <Link to="/plan/start" data-testid="hub-start-training">{t('quickStart.otherDays')}</Link>
+            </Button>
           </div>
-        )
-      })()}
+        </div>
+        {todays && <img className="planning-feature-image" src={sessionImage(todays)} alt="" decoding="async" />}
+      </section>
       <QuickStarts className="mb-4" />
 
       {!block || !view ? (
@@ -111,31 +105,30 @@ export function PlanHubScreen() {
           </div>
         </Panel>
       ) : (
-        <>
-          {/* Der laufende Plan als Bild: Woche, Fortschritt, Termine. */}
-          <PhotoCard image={view.image} className="mb-4 min-h-[180px] gap-1 p-4" data-testid="hub-block">
+        <div className="planning-dashboard">
+          <section className="planning-cycle panel" data-testid="hub-block">
             <span className="label-tag" data-testid="hub-week">
               {typeof view.week === 'number' ? t('planHub.weekOf', { week: view.week, weeks: block.weeks, phase: t(`plan.phase.${block.phase}`) }) : view.week === 'before' ? t('planHub.notStarted') : t('planHub.over')}
             </span>
             <h2 className="font-display text-[26px] leading-tight font-bold">{intentText(view.intents.slice(0, 2))}</h2>
-            <Segments total={block.weeks} done={typeof view.week === 'number' ? view.week - 1 : view.week === 'after' ? block.weeks : 0} current={typeof view.week === 'number' ? view.week - 1 : undefined} className="mt-1" />
+            <progress className="planning-progress" aria-label={t('planHub.shortcut.plan')} max={Math.max(1, block.weeks)} value={typeof view.week === 'number' ? view.week - 1 : view.week === 'after' ? block.weeks : 0} />
             <span className="mt-2 flex flex-wrap gap-1.5" data-testid="hub-retest">
-              <span className={chipDark}>
+              <span className={chip}>
                 <Timer size={12} aria-hidden /> {retestName ? `${retestName} · ` : ''}{t('planHub.retestIn', { count: Math.max(0, view.endsIn) })}
               </span>
               {toGo != null && toGo >= 0 && (
-                <span className={chipDark}>
+                <span className={chip}>
                   <Flag size={12} aria-hidden /> {t('planHub.competitionIn', { count: toGo })}
                 </span>
               )}
-              <ReviewMark state={review} onImage testId="hub-unreviewed" />
+              <ReviewMark state={review} testId="hub-unreviewed" />
             </span>
-          </PhotoCard>
+          </section>
 
           {/* Diese Woche: jede Einheit mit Bild und Stand. */}
-          <Panel className="mb-4" data-testid="hub-weekcount">
-            <div className="flex items-baseline justify-between px-4 pt-3">
-              <span className="label-tag">{t('planHub.thisWeek')}</span>
+          <Panel className="planning-week" data-testid="hub-weekcount">
+            <div className="flex items-baseline justify-between px-4 pt-4">
+              <h2 className="text-base font-semibold">{t('planHub.thisWeek')}</h2>
               <span className="readout text-[13px] text-ink-secondary">
                 {view.current?.done ?? 0} {t('planHub.ofCount', { count: view.current?.planned ?? 0 })}
               </span>
@@ -171,7 +164,7 @@ export function PlanHubScreen() {
             </ul>
           </Panel>
 
-          <details className="panel mb-4 min-w-0" data-testid="hub-why">
+          <details className="planning-why panel min-w-0" data-testid="hub-why">
             <summary className="flex min-h-12 cursor-pointer list-none flex-wrap items-center gap-2 px-4 py-2">
               <span className="font-display text-[15px] font-bold">{t('planHub.why.title')}</span>
               <span className="flex flex-wrap gap-1.5" data-testid="hub-goal">
@@ -190,33 +183,15 @@ export function PlanHubScreen() {
               </Link>
             </div>
           </details>
-        </>
+        </div>
       )}
 
-      {/* Vier Wege als Bildkacheln. */}
-      <nav className="mb-4 grid grid-cols-2 gap-2.5" aria-label={t('planHub.more')} data-testid="hub-links">
-        <Link to="/plan/programme" data-testid="hub-to-programs">
-          <PhotoCard image={HUB_IMAGES.programs} className={tile}>
-            <span className="font-display text-[18px] leading-tight font-bold">{t('prog.title')}</span>
-          </PhotoCard>
-        </Link>
-        <Link to="/plan/uebungen" data-testid="hub-to-exercises">
-          <PhotoCard image={HUB_IMAGES.exercises} className={tile}>
-            <span className="font-display text-[18px] leading-tight font-bold">{t('look.hub.exercises')}</span>
-          </PhotoCard>
-        </Link>
-        <Link to="/plan/eigen" data-testid="hub-to-own">
-          <PhotoCard image={HUB_IMAGES.own} className={tile}>
-            <span className="font-display text-[18px] leading-tight font-bold">{t('look.hub.own')}</span>
-          </PhotoCard>
-        </Link>
-        <Link to="/plan/kalender" data-testid="hub-to-calendar">
-          <PhotoCard image={HUB_IMAGES.calendar} className={tile}>
-            <span className="font-display text-[18px] leading-tight font-bold">{t('cal.link')}</span>
-          </PhotoCard>
-        </Link>
-      </nav>
-      {/* Weitere Wege als ruhige Zeilen (statt Linkzeile und Kachelknöpfen). */}
+      <RowGroup className="mb-4" testId="hub-links">
+        <Row to="/plan/programme" testId="hub-to-programs" lead={<RowThumb><Library aria-hidden /></RowThumb>} title={t('prog.title')} />
+        <Row to="/plan/uebungen" testId="hub-to-exercises" lead={<RowThumb><Dumbbell aria-hidden /></RowThumb>} title={t('look.hub.exercises')} />
+        <Row to="/plan/eigen" testId="hub-to-own" lead={<RowThumb><ListPlus aria-hidden /></RowThumb>} title={t('look.hub.own')} />
+        <Row to="/plan/kalender" testId="hub-to-calendar" lead={<RowThumb><CalendarRange aria-hidden /></RowThumb>} title={t('cal.link')} />
+      </RowGroup>
       <RowGroup title={t('planHub.more')} testId="hub-shortcuts">
         <Row to="/plan/entwicklung" testId="hub-to-development" lead={<RowThumb><TrendingUp aria-hidden /></RowThumb>} title={t('dev.link')} />
         <Row to="/plan/hantelweg" testId="hub-to-bar-path" lead={<RowThumb><Video aria-hidden /></RowThumb>} title={t('barPath.entry')} sub={t('barPath.entrySub')} />

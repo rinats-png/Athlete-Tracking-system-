@@ -71,7 +71,7 @@ export function SportModuleScreen() {
         {t('sportModule.scope')}
       </p>
 
-      <Panel data-testid="sport-module">
+      <Panel className="scope-stone" data-testid="sport-module">
         <PanelHeader
           title={t('sportModule.figures')}
           subtitle={t('sportModule.coverage', { measured: readout.measured, total: readout.metrics.length })}

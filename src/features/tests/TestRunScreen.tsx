@@ -21,7 +21,8 @@ import { consentStatus } from '@/domain/consent'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { deriveMetrics } from '@/lib/metrics/derive'
-import { ageFromBirthDate, formatNumber } from '@/lib/format'
+import { ageFromBirthDate } from '@/lib/format'
+import { formatMetricValue } from '@/lib/resultView'
 import { formulaFor } from '@/domain/formulaRegistry'
 import { hasErrors, issuesFor, validateTestInput } from '@/domain/validation'
 import type { AttemptSelection, ProtocolInfo, ValidatedContext } from '@/lib/store/schema'
@@ -139,6 +140,11 @@ export function TestRunScreen() {
     )
   }
 
+  const reactionMode = slug === 'reaction_simple_tap' ? 'simple' : slug === 'reaction_choice_tap' ? 'choice' : null
+  const timerSeconds = test.protocol.mode === 'countdown' || test.protocol.mode === 'amrap'
+    ? test.protocol.durationSeconds ?? null
+    : null
+
   // Eine Quelle für alle Regeln: dieselbe Funktion prüft auch beim Import.
   const issues = validateTestInput(test, { ...values, ...numericValues }, {
     bodyWeightKg: bodyWeightAt(`${performedOn}T12:00:00.000Z`),
@@ -233,51 +239,46 @@ export function TestRunScreen() {
 
       <ScreenHeader eyebrow={t(`dimensions.${test.dimension}`)} title={pick(test.name, locale) ?? test.slug} intro={pick(test.summary, locale)} image={testImageUrl(test.slug)} />
 
-      <div className="grid gap-4 lg:grid-cols-5">
-        <Panel className="lg:col-span-3">
-          <PanelHeader title={t('tests.protocol')} subtitle={pick(test.equipment, locale)} />
-          <p className="px-4 py-3 text-[14px] leading-relaxed text-ink-secondary">
-            {pick(test.instructions, locale)}
-          </p>
-
-          <ProcedureDetails test={test} />
-
-          {/* Reaktionszeit: der Ablauf am Bildschirm füllt die Werte und die Geräteangabe. */}
-          {(test.slug === 'reaction_simple_tap' || test.slug === 'reaction_choice_tap') && (
-            <ReactionRunner
-              mode={test.slug === 'reaction_choice_tap' ? 'choice' : 'simple'}
-              slug={test.slug}
-              results={data.results}
-              onResult={(o) => {
-                setValues((current) => ({ ...current, ...o.values }))
-                setMeasurementContext((c) => ({ ...c, equipment: o.device }))
-              }}
-            />
+      <div className="grid items-start gap-4 lg:grid-cols-5">
+        <div className="space-y-4 lg:col-span-3">
+          {(reactionMode || timerSeconds != null || stageField) && (
+            <Panel className="scope-stone">
+              {reactionMode && (
+                <ReactionRunner
+                  mode={reactionMode}
+                  slug={test.slug}
+                  results={data.results}
+                  onResult={(output) => {
+                    setValues((current) => ({ ...current, ...output.values }))
+                    setMeasurementContext((current) => ({ ...current, equipment: output.device }))
+                  }}
+                />
+              )}
+              {timerSeconds != null && (
+                <div className="px-4 py-4">
+                  <Timer seconds={timerSeconds} />
+                </div>
+              )}
+              {stageField && (
+                <StageCounter
+                  value={values[stageField.key] ?? null}
+                  step={stageField.step ?? 1}
+                  min={stageField.min ?? 1}
+                  max={stageField.max ?? 99}
+                  label={t(`fields.${stageField.key}`)}
+                  onChange={(next) => setValues((current) => ({ ...current, [stageField.key]: next }))}
+                />
+              )}
+            </Panel>
           )}
+          <Panel>
+            <PanelHeader title={t('tests.protocol')} subtitle={pick(test.equipment, locale)} />
+            <p className="px-4 py-3 text-sm leading-relaxed text-ink-secondary">{pick(test.instructions, locale)}</p>
+            <ProcedureDetails test={test} />
+          </Panel>
+        </div>
 
-          {(test.protocol.mode === 'countdown' || test.protocol.mode === 'amrap') &&
-            test.protocol.durationSeconds != null && (
-              <div className="border-t border-line px-4 py-4">
-                <Timer seconds={test.protocol.durationSeconds} />
-              </div>
-            )}
-
-          {/* Stufentests zählen mit, statt die Endstufe erst hinterher
-              abzufragen. Das Feld im Formular bleibt: wer den Wert schon
-              kennt, trägt ihn dort ein. */}
-          {stageField && (
-            <StageCounter
-              value={values[stageField.key] ?? null}
-              step={stageField.step ?? 1}
-              min={stageField.min ?? 1}
-              max={stageField.max ?? 99}
-              label={t(`fields.${stageField.key}`)}
-              onChange={(next) => setValues((current) => ({ ...current, [stageField.key]: next }))}
-            />
-          )}
-        </Panel>
-
-        <Panel className="lg:col-span-2">
+        <Panel className="scope-stone lg:col-span-2">
           <PanelHeader title={t('tests.enterResult')} />
           <div className="space-y-4 px-4 py-4">
             <label className="block">
@@ -374,7 +375,7 @@ export function TestRunScreen() {
                             </span>
                           ) : null}
                         </span>
-                        <span className="readout">{formatNumber(preview[key], locale, 2)}</span>
+                        <span className="readout">{formatMetricValue(key, preview[key], locale, 2)}</span>
                       </li>
                     ))}
                 </ul>

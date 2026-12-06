@@ -6,7 +6,7 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { InfoNote } from '@/components/ui/InfoNote'
 import { sessionImage } from '@/data/visuals'
 import { Maximize2, Pause as PauseIcon, Play, SkipForward, Timer, X } from 'lucide-react'
-import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, StageBackdrop, StageHeader } from '@/features/workout/Stage'
+import { HoldButton, LAND_HIDE, LockLayer, Segments, StageBackdrop, StageHeader, STAGE_CONTROL, STAGE_END, STAGE_FRAME, STAGE_PRIMARY, STAGE_READOUT } from '@/features/workout/Stage'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { findOpenOccurrence, openOccurrencesOn } from '@/domain/trainingBlock'
 import { syncAssignedCompletions } from '@/lib/assignSync'
@@ -19,7 +19,7 @@ import { trainingPlanMode } from '@/features/plan/PlanPreviewScreen'
 import { cn } from '@/lib/utils'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
 import { SetLogger, type SetLoggerState, type Swap } from '@/features/plan/SetLogger'
-import { useWorkoutSession } from '@/features/workout/useWorkoutSession'
+import { useWorkoutSession, type WorkoutBlockResult } from '@/features/workout/useWorkoutSession'
 import { WorkoutConflict } from '@/features/workout/WorkoutConflict'
 import { measuredMinutes } from '@/domain/activeWorkout'
 import { formatClock } from '@/domain/workoutClock'
@@ -68,6 +68,23 @@ interface Step {
   of: number
 }
 
+interface IntervalPosition {
+  step: number
+  /** Absolute Grenze während eines laufenden Abschnitts. */
+  deadline: number | null
+  /** Eingefrorene, noch verfügbare Zeit, wenn der Abschnitt pausiert ist. */
+  remainingMs: number
+  stage: boolean
+}
+
+interface PlayerData {
+  logger?: SetLoggerState
+  sets?: SetLogEntry[]
+  interval?: IntervalPosition
+  timeStage?: { sub: string | null; open: boolean }
+  fromWorkout?: WorkoutBlockResult
+}
+
 function stepsOf(session: StoredPlannedSession): Step[] {
   const out: Step[] = []
   for (const b of session.blocks) {
@@ -86,7 +103,18 @@ function targetOf(session: StoredPlannedSession): { min: number; max: number } |
   return null
 }
 
-const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, Math.ceil(s % 60)) % 60).padStart(2, '0')}`
+const mmss = (s: number) => formatClock(Math.ceil(s))
+
+function intervalAt(position: IntervalPosition, steps: Step[], now: number): IntervalPosition {
+  if (position.deadline == null || steps.length === 0 || position.deadline > now) return position
+  let step = position.step
+  let deadline = position.deadline
+  while (deadline <= now && step < steps.length - 1) {
+    step += 1
+    deadline += steps[step].seconds * 1000
+  }
+  return deadline <= now ? { ...position, step, deadline: null, remainingMs: 0 } : { ...position, step, deadline }
+}
 
 export function SessionPlayerScreen() {
   const { t } = useTranslation()
@@ -120,38 +148,40 @@ export function SessionPlayerScreen() {
   const elsewhere = auto && (plan?.target === 'run' || plan?.target === 'clock')
   // Geplante Dauer: über drei Stunden verschiebt sie das automatische Sichern (domain/activeWorkout.ts).
   const run = useWorkoutSession({ kind: 'plan', title: session ? sessionName(session, t) : '', path, autoStart: !elsewhere, plannedMin: session?.plannedDurationMin ?? null })
-  const saved = run.workout?.data as { logger?: SetLoggerState } | null
-  const [initial] = useState<SetLoggerState | null>(() => saved?.logger ?? null)
+  const saved = run.workout?.data as PlayerData | null
 
   const steps = useMemo(() => (session ? stepsOf(session) : []), [session])
-  const [step, setStep] = useState(0)
-  const [running, setRunning] = useState(false)
-  const [remaining, setRemaining] = useState(0)
-  const endAt = useRef(0)
-  const startedAt = useRef<number | null>(null)
+  const storedInterval = saved?.interval ?? null
+  const interval = intervalAt(storedInterval ?? { step: 0, deadline: null, remainingMs: (steps[0]?.seconds ?? 0) * 1000, stage: false }, steps, run.now)
+  const step = interval.step
+  const running = interval.deadline != null
+  const remaining = Math.max(0, interval.deadline == null ? interval.remainingMs : interval.deadline - run.now) / 1000
+  const stage = interval.stage
+  const updateInterval = (next: IntervalPosition, activity = true) => run.updateData<PlayerData>((d) => ({ ...d, interval: next }), { activity })
+  const setStage = (openStage: boolean) => updateInterval({ ...interval, stage: openStage })
   const [rpe, setRpe] = useState<number | null>(null)
   const [minutes, setMinutes] = useState<number | null>(null)
   const [hr, setHr] = useState<HrSummary | null>(null)
   const [feedback, setFeedback] = useState<number | null>(null)
   const [pain, setPain] = useState(false)
   // Vollbild der Intervalle (Ansatz A): öffnet beim Start, ✕ führt zurück in die Einheit.
-  const [stage, setStage] = useState(false)
   const [locked, setLocked] = useState(false)
   // Training starten: Blatt, Werte des Blatts, Satz-Vollbild, Zeit-Vollbild.
   const [sheet, setSheet] = useState(false)
   const [overrides, setOverrides] = useState<SetOverrides | null>(null)
   const [stageRequest, setStageRequest] = useState(0)
-  const [timeStage, setTimeStage] = useState(false)
-  const [timeSub, setTimeSub] = useState<string | null>(null)
+  const timeStage = saved?.timeStage?.open ?? false
+  const timeSub = saved?.timeStage?.sub ?? null
+  const setTimeStage = (open: boolean, sub = timeSub) => run.updateData<PlayerData>((d) => ({ ...d, timeStage: { open, sub } }))
   const [openSets, setOpenSets] = useState<number | null>(null)
   const begun = useRef(false)
 
   // Zurück aus Lauf oder Rundenuhr: gemessene Dauer und Anstrengung übernehmen; gespeichert wird hier.
   const location = useLocation()
-  const fromWorkout = (location.state as { fromWorkout?: { durationMin: number; rpe: number; distanceM: number | null; rounds?: number | null; reps?: number | null } } | null)?.fromWorkout ?? null
+  const fromWorkout = saved?.fromWorkout ?? (location.state as { fromWorkout?: WorkoutBlockResult } | null)?.fromWorkout ?? null
   // Mit `auto=1` einmal je Öffnen starten — bei Kraft erst, wenn die Übungsdatenbank weiß, welche Übung eine Last trägt.
   useEffect(() => {
-    if (!auto || begun.current || !session || !plan || fromWorkout) return
+    if (!auto || begun.current || !session || !plan || fromWorkout || saved?.interval || saved?.timeStage) return
     if ((plan.target === 'sets' || plan.kind === 'mixed') && hasLoad == null) return
     begun.current = true
     begin()
@@ -160,80 +190,63 @@ export function SessionPlayerScreen() {
 
   useEffect(() => {
     if (!fromWorkout) return
-    setMinutes(fromWorkout.durationMin)
+    if (!saved?.fromWorkout) setMinutes(fromWorkout.durationMin)
     setRpe(fromWorkout.rpe)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.key])
 
   useEffect(() => {
-    setStep(0)
-    setRunning(false)
-    setRemaining(steps[0]?.seconds ?? 0)
-    startedAt.current = null
     // Leer = die gemessene Dauer (steht als Platzhalter im Feld).
-    setMinutes(null)
+    if (!fromWorkout) setMinutes(null)
     setHr(null)
-  }, [session?.id, steps])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session?.id])
+
+  const lastPhase = useRef(storedInterval ? `${interval.step}|${running}` : null)
 
   useEffect(() => {
-    if (!running) return
-    const id = setInterval(() => {
-      const left = (endAt.current - Date.now()) / 1000
-      if (left > 0) {
-        setRemaining(left)
-        return
+    if (!storedInterval || storedInterval === interval) return
+    const phaseKey = `${step}|${running}`
+    if (phaseKey !== lastPhase.current && !document.hidden) {
+      if (!running) {
+        cueDone()
+        announce({ phrase: 'done' }, t('workout.clock.say.done'), locale)
+      } else if (steps[step].kind === 'work') {
+        cueWork()
+        announce({ phrase: 'go' }, t('workout.clock.say.go'), locale)
+      } else {
+        cueRest()
+        announce({ phrase: 'rest' }, t('workout.clock.say.rest'), locale)
       }
-      // Nächster Schritt: Ton und Vibration (iOS kennt nur den Ton).
-      setStep((i) => {
-        const next = i + 1
-        if (next >= steps.length) {
-          setRunning(false)
-          setRemaining(0)
-          cueDone()
-          announce({ phrase: 'done' }, t('workout.clock.say.done'), locale)
-          return i
-        }
-        if (steps[next].kind === 'work') {
-          cueWork()
-          announce({ phrase: 'go' }, t('workout.clock.say.go'), locale)
-        } else {
-          cueRest()
-          announce({ phrase: 'rest' }, t('workout.clock.say.rest'), locale)
-        }
-        endAt.current = Date.now() + steps[next].seconds * 1000
-        setRemaining(steps[next].seconds)
-        return next
-      })
-    }, 250)
-    return () => clearInterval(id)
-  }, [running, steps])
+    }
+    lastPhase.current = phaseKey
+    updateInterval(interval, false)
+  })
 
   if (trainingPlanMode() === 'off' || !block) return <EmptyState title={t('player.title')} body={t('player.noBlock')} action={<Link to="/plan/block" className="inline-flex min-h-11 items-center text-accent-text underline">{t('player.toBlock')}</Link>} />
   if (!session || !occurrence) return <EmptyState title={t('player.title')} body={t('player.none')} action={<Link to="/plan/block" className="inline-flex min-h-11 items-center text-accent-text underline">{t('player.toBlock')}</Link>} />
 
   const toggle = (openStage = true) => {
-    if (steps.length === 0) return
+    if (steps.length === 0 || remaining <= 0 || run.conflict) return
     if (!running) {
       unlockCues(locale)
-      if (startedAt.current == null) startedAt.current = Date.now()
-      endAt.current = Date.now() + remaining * 1000
-      if (openStage) setStage(true)
+      updateInterval({ ...interval, deadline: Date.now() + interval.remainingMs, stage: openStage || stage })
+    } else {
+      updateInterval({ ...interval, deadline: null, remainingMs: Math.max(0, (interval.deadline ?? Date.now()) - Date.now()) })
     }
-    setRunning((r) => !r)
   }
   /** Nächster Schritt sofort (Rest des laufenden überspringen). */
   const skipStep = () => {
     const next = step + 1
     if (next >= steps.length) {
-      setRunning(false)
-      setRemaining(0)
+      updateInterval({ ...interval, deadline: null, remainingMs: 0 })
+      cueDone()
       return
     }
     if (steps[next].kind === 'work') cueWork()
     else cueRest()
-    setStep(next)
-    setRemaining(steps[next].seconds)
-    endAt.current = Date.now() + steps[next].seconds * 1000
+    const remainingMs = steps[next].seconds * 1000
+    updateInterval({ ...interval, step: next, remainingMs, deadline: running ? Date.now() + remainingMs : null })
   }
   const back = `/plan/heute?s=${encodeURIComponent(session.id)}&d=${occurrence.planned}`
   const starts = startSuggestions(session)
@@ -246,7 +259,8 @@ export function SessionPlayerScreen() {
    * der Art. Gemischt: nach dem Kraftblock führt derselbe Knopf zum nächsten Block.
    */
   function begin() {
-    if (!session || !plan) return
+    if (!session || !plan || run.conflict) return
+    if (fromWorkout && (plan.kind === 'mixed' || plan.target === 'clock' || plan.target === 'run')) return focusFinish()
     const setsLeft = openSets != null && openSets > 0
     if ((plan.target === 'sets' || plan.kind === 'mixed') && openSets === 0 && log.sets.length > 0 && plan.suggestion) return launchNext()
     if (plan.target === 'sets' || plan.kind === 'mixed') {
@@ -267,8 +281,7 @@ export function SessionPlayerScreen() {
     if (!card) setStageRequest((n) => n + 1)
   }
   function openTimeStage(sub: string | null) {
-    setTimeSub(sub)
-    if (!card) setTimeStage(true)
+    if (!run.conflict) setTimeStage(!card, sub)
   }
   /** Gemischt, Kraftblock fertig: der nächste Block (Lauf oder Uhr mit den Zahlen des Plans). */
   function launchNext() {
@@ -303,13 +316,17 @@ export function SessionPlayerScreen() {
     leave()
     navigate(startHref(x, `/plan/heute?s=${encodeURIComponent(session.id)}&d=${occurrence.planned}`, extra), { replace: auto })
   }
-  const elapsedMin = startedAt.current ? Math.max(1, Math.round((Date.now() - startedAt.current) / 60000)) : null
   const current = steps[step]
   const finished = steps.length > 0 && step === steps.length - 1 && !running && remaining === 0
+  const focusFinish = () => requestAnimationFrame(() => document.querySelector('[data-testid="player-finish"]')?.scrollIntoView({ block: 'start' }))
+  const openFinish = () => {
+    updateInterval({ ...interval, stage: false, deadline: null, remainingMs: interval.deadline == null ? interval.remainingMs : Math.max(0, interval.deadline - Date.now()) })
+    focusFinish()
+  }
 
   const done = () => {
-    if (rpe == null) return
-    const durationMin = Math.min(600, Math.max(1, minutes ?? (run.workout ? measuredMinutes(run.workout, Date.now()) : null) ?? elapsedMin ?? 30))
+    if (rpe == null || run.conflict) return
+    const durationMin = Math.min(600, Math.max(1, minutes ?? (run.workout ? measuredMinutes(run.workout, Date.now()) : null) ?? 30))
     const summary = summarizeSession(log.sets, workouts, (id) => REGISTRY_TO_LEGACY[id])
     const planDay = occurrence.planned === today ? null : occurrence.planned
     const swaps = log.swaps.map(({ part, from, to, toName }) => ({ part, from, to, toName }))
@@ -334,24 +351,26 @@ export function SessionPlayerScreen() {
     // Zugewiesener Block: Fortschritt nachmelden (best effort, ohne Netz geht es später).
     if (block.assignmentId) void syncAssignedCompletions({ ...block, completions: [...block.completions, { sessionId: session.id, day: today, durationMin, rpe, diarySessionId: null, avgHr: hr?.avg ?? null, maxHr: hr?.max ?? null, feedback, pain, planDay, sets: log.sets, swaps }] })
     run.clear()
-    const state: SummaryState = { title: sessionName(session, t), kind: 'strength', durationMin, rpe, hr: hr ? { avg: hr.avg, max: hr.max } : null, summary, distanceM: null, rounds: null, back: '/plan/block' }
+    const state: SummaryState = {
+      title: sessionName(session, t), kind: 'strength', durationMin, rpe,
+      hr: hr ? { avg: hr.avg, max: hr.max } : null, summary,
+      distanceM: fromWorkout?.distanceM ?? null, rounds: fromWorkout?.rounds ?? null, reps: fromWorkout?.reps ?? null,
+      back: '/plan/block',
+    }
     navigate('/plan/fertig', { state })
   }
 
   return (
-    <div data-testid="session-player" className="scope-dark -mx-4 -mt-5 min-h-dvh px-4 pb-8 sm:mx-0 sm:mt-0 sm:min-h-0 sm:rounded-2xl sm:px-6">
-      {/* Fotokopf: die erste bebilderte Übung der Einheit, läuft in den dunklen Grund aus. */}
-      <div className="relative -mx-4 h-[220px] overflow-hidden sm:-mx-6 sm:rounded-t-2xl">
-        <img src={sessionImage(session)} alt="" decoding="async" className="size-full object-cover" />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(0deg, var(--plane) 4%, rgba(11,16,20,.25) 60%, rgba(11,16,20,.6))' }} />
-        <Link to="/plan" aria-label={t('look.player.close')} className="absolute top-3 left-2 inline-flex size-11 items-center justify-center rounded-pill text-ink">
+    <div data-testid="session-player" className="scope-dark terra-workout-card -mx-4 -mt-5 min-h-dvh px-4 pb-8 sm:mx-0 sm:mt-0 sm:min-h-0 sm:rounded-2xl sm:px-6">
+      <div className="terra-workout-card-top">
+        <Link to="/plan" aria-label={t('look.player.close')} className={STAGE_CONTROL}>
           <X size={20} aria-hidden />
         </Link>
+        {run.workout && <p className="readout text-[14px] text-ink-secondary" data-testid="player-elapsed">{t('workout.running', { time: formatClock(run.elapsedS) })}</p>}
       </div>
-      <header className="relative -mt-16 mb-4">
-        {run.workout && <p className="label-tag mb-1 !text-accent-text" data-testid="player-elapsed">{t('workout.running', { time: formatClock(run.elapsedS) })}</p>}
+      <header className="mb-5">
         <span className="label-tag">{t('player.eyebrow')} · {sessionSource(session, t)}</span>
-        <h1 className="mt-1 font-display text-[36px] leading-none font-bold">{sessionName(session, t)}</h1>
+        <h1 className="mt-1 text-[clamp(1.75rem,5vw,2.4rem)] leading-tight font-bold">{sessionName(session, t)}</h1>
         <span className="mt-2 block"><ReviewMark state={review} testId="player-unreviewed" /></span>
         <InfoNote text={t('player.intro')} />
       </header>
@@ -368,9 +387,9 @@ export function SessionPlayerScreen() {
       <Panel className="mb-4" data-testid="player-start">
         <div className="space-y-2 px-4 py-4">
           {/* A1: genau ein Hauptknopf. Die übrigen Wege stehen klein darunter. */}
-          <button type="button" onClick={begin} disabled={plan != null && (plan.target === 'sets' || plan.kind === 'mixed') && hasLoad == null} data-testid="player-go" className="flex min-h-14 w-full items-center justify-center gap-2 rounded-pill bg-accent px-5 text-[17px] font-semibold text-accent-ink disabled:opacity-60">
+          <button type="button" onClick={begin} disabled={!!run.conflict || (plan != null && (plan.target === 'sets' || plan.kind === 'mixed') && hasLoad == null)} data-testid="player-go" className={STAGE_PRIMARY}>
             <Play size={18} aria-hidden fill="currentColor" />
-            {plan?.kind === 'mixed' && openSets === 0 && log.sets.length > 0 && plan.suggestion ? t('player.goNext') : log.sets.length > 0 ? t('player.goOn') : t('player.startTitle')}
+            {fromWorkout ? t('player.finish') : plan?.kind === 'mixed' && openSets === 0 && log.sets.length > 0 && plan.suggestion ? t('player.goNext') : log.sets.length > 0 ? t('player.goOn') : t('player.startTitle')}
           </button>
           {starts.map((x, i) => (
             <Link key={i} to={startHref(x, back)} onClick={leave} data-testid={`player-start-${x.kind}`} className="flex min-h-11 items-center gap-3 rounded-pill border border-line px-5 text-[14px]">
@@ -394,30 +413,31 @@ export function SessionPlayerScreen() {
           {occurrence.date !== today && <p className="mb-2 text-[12px] text-ink-secondary" data-testid="player-other-day">{t('start.countsFor', { date: `${occurrence.date.slice(8, 10)}.${occurrence.date.slice(5, 7)}.` })}</p>}
           {occurrence.moved && <p className="mb-2 text-[12px] text-ink-secondary" data-testid="player-moved">{t('cal.movedFrom', { date: `${occurrence.planned.slice(8, 10)}.${occurrence.planned.slice(5, 7)}.` })}</p>}
           {session.blocks.map((b, i) => (b.type === 'library_exercise' || b.type === 'strength' || b.type === 'exercise' ? null : <p key={i} className="text-[14px]">{blockText(b, t)}</p>))}
-          <SetLogger
+          {!run.conflict && <SetLogger
+            key={path}
             elapsedS={run.workout ? run.elapsedS : null}
             session={session}
             exercises={exercises}
             planSubs={planSubs}
             blocks={trainingBlocks}
             workouts={workouts}
-            initial={initial}
+            initial={saved?.logger ?? null}
             overrides={overrides}
             stageRequest={stageRequest}
             onChange={(next) => {
               setLog(next)
               setOpenSets(Object.values(next.logger.rows).flat().filter((r) => !r.done).length)
               // Die erfassten Sätze stehen mit im Zwischenstand: gesichert, falls die Einheit vergessen wird (A8).
-              if (run.workout) run.setData({ logger: next.logger, sets: next.sets })
+              run.updateData<PlayerData>((d) => ({ ...d, logger: next.logger, sets: next.sets }))
             }}
-          />
+          />}
           <SessionWhy session={session} block={block} />
           {steps.length > 0 && !stage && (
             <div className="mt-4 text-center" data-testid="player-timer">
               <p className="label-tag">{current ? t(current.kind === 'work' ? 'player.work' : 'player.rest', { index: current.index, of: current.of }) : ''}</p>
               <p className="readout text-[56px] leading-none" aria-live="off" data-testid="player-clock">{mmss(remaining)}</p>
               <div className="mt-3 flex justify-center gap-2">
-                <button type="button" onClick={() => toggle()} data-testid="player-toggle" className="min-h-11 rounded-pill bg-accent px-6 text-[13px] font-semibold text-accent-ink">
+                <button type="button" onClick={() => toggle()} disabled={finished} data-testid="player-toggle" className="min-h-11 rounded-xl bg-accent px-6 text-[13px] font-semibold text-accent-ink disabled:opacity-45">
                   {running ? t('player.pause') : t('player.start')}
                 </button>
                 <button type="button" onClick={() => setStage(true)} data-testid="player-stage-open" className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-line px-4 text-[13px]">
@@ -428,31 +448,31 @@ export function SessionPlayerScreen() {
             </div>
           )}
           {steps.length > 0 && stage && (
-            <div data-testid="player-stage" data-phase={current?.kind ?? 'done'} className="fixed inset-0 z-[60] isolate flex flex-col bg-[#0B100E] px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#E9EFEB]">
-              <StageBackdrop image={sessionImage(session)} tint={finished ? 'rgba(11,16,14,.94)' : current?.kind === 'work' ? (remaining <= 5 && running ? 'rgba(58,42,14,.93)' : 'rgba(20,90,71,.9)') : 'rgba(11,16,14,.92)'} />
-              <StageHeader onClose={() => setStage(false)} closeLabel={t('stage.toCard')} closeTestId="player-stage-close" elapsedS={run.workout ? run.elapsedS : null} totalTestId="player-stage-total" onLock={() => setLocked(true)} />
-              <p className={`mt-2 truncate text-center text-[13px] text-[#C8F3DF] ${LAND_HIDE}`}>{sessionName(session, t)} · {t('player.stepOf', { step: step + 1, of: steps.length })}</p>
+            <div data-testid="player-stage" data-phase={finished ? 'done' : running && current?.kind === 'work' && remaining <= 5 ? 'warn' : current?.kind} className={STAGE_FRAME}>
+              <StageBackdrop image={sessionImage(session)} />
+              <StageHeader onClose={() => setStage(false)} closeLabel={t('stage.toCard')} closeTestId="player-stage-close" elapsedS={run.workout ? run.elapsedS : null} totalTestId="player-stage-total" onLock={() => setLocked(true)} locked={locked} />
+              <p className={`mt-2 truncate text-center text-[13px] text-ink-secondary ${LAND_HIDE}`}>{sessionName(session, t)} · {t('player.stepOf', { step: step + 1, of: steps.length })}</p>
               {current && <Segments className={`mt-3 ${LAND_HIDE}`} total={current.of} done={current.kind === 'rest' ? current.index : current.index - 1} current={current.kind === 'work' ? current.index - 1 : null} />}
-              <div className="my-auto text-center">
-                <p className="font-display text-[clamp(30px,9vw,44px)] leading-none font-bold text-[#F7D99A]">{finished ? t('player.allDone') : current ? t(current.kind === 'work' ? 'player.work' : 'player.rest', { index: current.index, of: current.of }) : ''}</p>
-                <p className={`font-display text-[clamp(120px,48vw,280px)] leading-[0.9] font-bold tracking-tight tabular-nums ${LAND_BIG}`} aria-live="off" data-testid="player-clock">{mmss(remaining)}</p>
-                {!running && !finished && <p className="mt-2 text-[16px] font-semibold">{t('workout.paused')}</p>}
-                {steps[step + 1] && <p className={`mt-2 text-[15px] text-[#C8F3DF] ${LAND_HIDE}`}>{steps[step + 1].kind === 'rest' ? t('stage.thenRest', { time: mmss(steps[step + 1].seconds) }) : t('stage.thenWork', { time: mmss(steps[step + 1].seconds) })}</p>}
+              <div className="terra-stage-center">
+                <p className="terra-stage-phase">{finished ? t('player.allDone') : current ? t(current.kind === 'work' ? 'player.work' : 'player.rest', { index: current.index, of: current.of }) : ''}</p>
+                <p className={cn(STAGE_READOUT, mmss(remaining).length > 5 && 'terra-stage-readout--long')} aria-live="off" data-testid="player-clock">{mmss(remaining)}</p>
+                {storedInterval && !running && !finished && <p className="text-[15px] font-semibold">{t('workout.paused')}</p>}
+                {steps[step + 1] && <p className={`text-[15px] text-ink-secondary ${LAND_HIDE}`}>{steps[step + 1].kind === 'rest' ? t('stage.thenRest', { time: mmss(steps[step + 1].seconds) }) : t('stage.thenWork', { time: mmss(steps[step + 1].seconds) })}</p>}
               </div>
-              <div className={LAND_HIDE}>
-                <div className="flex items-center justify-between px-4">
-                  <span className="size-16" />
-                  <button type="button" onClick={() => toggle()} disabled={finished} aria-label={running ? t('player.pause') : t('player.start')} data-testid="player-toggle" className="grid size-24 place-items-center rounded-full bg-[#E9EFEB] text-[#0B100E] disabled:opacity-40">
-                    {running ? <PauseIcon size={34} aria-hidden /> : <Play size={34} aria-hidden />}
+              <div className={cn('terra-stage-footer', LAND_HIDE)} inert={locked}>
+                <div className="terra-stage-transport">
+                  <button type="button" onClick={() => toggle()} disabled={finished} aria-label={running ? t('player.pause') : t('player.start')} data-testid="player-toggle" className={STAGE_CONTROL} data-primary-control="true">
+                    {running ? <PauseIcon size={24} aria-hidden /> : <Play size={24} aria-hidden />}
+                    {running ? t('player.pause') : t('player.start')}
                   </button>
-                  <button type="button" onClick={skipStep} disabled={finished} aria-label={t('workout.clock.skip')} data-testid="player-skip" className="grid size-16 place-items-center rounded-full bg-white/12 disabled:opacity-40"><SkipForward size={22} aria-hidden /></button>
+                  <button type="button" onClick={skipStep} disabled={finished} aria-label={t('workout.clock.skip')} data-testid="player-skip" className={STAGE_CONTROL}><SkipForward size={22} aria-hidden /></button>
                 </div>
                 {running ? (
-                  <HoldButton onDone={() => { setRunning(false); setStage(false); setTimeout(() => document.querySelector('[data-testid="player-finish"]')?.scrollIntoView({ block: 'start' }), 50) }} testId="player-stage-finish-hold" className="mt-4 min-h-12 w-full rounded-pill border border-white/25 text-[15px] text-[#C8F3DF]">
+                  <HoldButton onDone={openFinish} testId="player-stage-finish-hold" className={STAGE_END}>
                     {t('stage.holdToFinish')}
                   </HoldButton>
                 ) : (
-                  <button type="button" onClick={() => { setStage(false); setTimeout(() => document.querySelector('[data-testid="player-finish"]')?.scrollIntoView({ block: 'start' }), 50) }} data-testid="player-stage-finish" className="mt-4 min-h-14 w-full rounded-pill bg-[#7FE5B5] text-[17px] font-semibold text-[#08231A]">{t('workout.finish')}</button>
+                  <button type="button" onClick={openFinish} data-testid="player-stage-finish" className={STAGE_PRIMARY}>{t('workout.finish')}</button>
                 )}
               </div>
               {locked && <LockLayer onUnlock={() => setLocked(false)} />}
@@ -493,14 +513,14 @@ export function SessionPlayerScreen() {
           sub={timeSub}
           onPause={() => run.pause()}
           onResume={() => run.resume()}
-          onFinish={() => { run.pause(); setTimeStage(false); setTimeout(() => document.querySelector('[data-testid="player-finish"]')?.scrollIntoView({ block: 'start' }), 50) }}
+          onFinish={() => { run.pause(); setTimeStage(false); focusFinish() }}
           onClose={() => setTimeStage(false)}
         />
       )}
 
       <Panel data-testid="player-finish">
         <PanelHeader title={t('player.finish')} subtitle={finished ? t('player.allDone') : undefined} />
-        <div className="space-y-3 px-4 pb-4">
+        <div className="scope-stone space-y-3 px-4 pb-4">
           <label className="block text-[13px]">
             <span className="label-tag">{t('player.minutes')}</span>
             <input type="number" inputMode="numeric" min={1} max={600} value={minutes ?? ''} placeholder={run.workout ? String(measuredMinutes(run.workout, run.now)) : undefined} onChange={(e) => setMinutes(e.target.value === '' ? null : Number(e.target.value))} data-testid="player-minutes" className="mt-1.5 min-h-11 w-28 rounded-md border border-line bg-surface px-3 text-[16px]" />

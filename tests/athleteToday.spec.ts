@@ -84,7 +84,7 @@ test.describe('Fachlogik', () => {
 })
 
 test('Navigation des Athleten: fünf Bereiche, alte Adressen führen auf den richtigen', () => {
-  expect(NAV_ITEMS.map((i) => i.key)).toEqual(['athleteToday', 'athleteTest', 'athletePlan', 'athletePerformance', 'fuel', 'athleteMore'])
+  expect(NAV_ITEMS.map((i) => i.key)).toEqual(['athleteToday', 'athletePlan', 'athleteTest', 'athletePerformance', 'athleteMore'])
   expect(navKeyForPath('/')).toBe('athleteToday')
   expect(navKeyForPath('/verlauf')).toBe('athletePerformance')
   expect(navKeyForPath('/analyse/laeufe')).toBe('athletePerformance')
@@ -105,7 +105,7 @@ test('Bildschirm: Heute zeigt Veränderung, Lücke und nächsten Test; ohne Rohs
   expect(text).not.toMatch(/\b(bereit|Risiko|Streak)\b/i)
   expect(text).not.toMatch(/\d\s?% bereit/)
   const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
-  for (const label of ['Heute', 'Leistung', 'Test', 'Fuel', 'Einstellungen']) await expect(nav.getByRole('button', { name: label })).toBeVisible()
+  for (const label of ['Heute', 'Leistung', 'Testen', 'Mehr']) await expect(nav.getByRole('button', { name: label })).toBeVisible()
 })
 
 test('Bildschirm: Leistung zeigt Datenbasis, Dimensionen und die vier Karten, ohne Gesamtwert', async ({ page }) => {
@@ -135,9 +135,10 @@ test('Bildschirm: kein seitliches Überlaufen, hell und dunkel', async ({ page }
   }
 })
 
-test('der klassische Einstieg bleibt: ohne Messung zeigt Heute den geführten Einstieg', async ({ page }) => {
+test('ohne Messung führt die Hauptaktion von Heute zum passenden Test', async ({ page }) => {
   const { openGuest } = await import('./helpers')
   await openGuest(page)
-  await expect(page.getByTestId('athlete-today')).toHaveCount(0)
-  await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
+  await expect(page.getByTestId('athlete-today')).toBeVisible()
+  await expect(page.getByTestId('today-primary')).toHaveAttribute('href', /^\/(tests\/[^/]+\/details|diagnostik)$/)
+  await expect(page.getByText('Hier erscheint dein erster Messwert.')).toBeVisible()
 })

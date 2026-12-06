@@ -52,9 +52,9 @@ test.describe('Fachlogik', () => {
 })
 
 test.describe('Navigation nach Rolle', () => {
-  test('Trainer und Athleten haben je fünf Bereiche, mit Trainingsbereich (Bau-Schalter) je sechs', () => {
+  test('Trainer haben separate Hauptziele und der Plan folgt dem Bau-Schalter', () => {
     expect(COACH_NAV_ITEMS.map((i) => i.key)).toEqual(['coachToday', 'coachAthletes', 'coachPlan', 'coachTest', 'coachTeam', 'coachMore'])
-    expect(NAV_ITEMS).toHaveLength(6)
+    expect(NAV_ITEMS).toHaveLength(5)
     // Ohne Bau-Schalter (hier: kein Vite-Umfeld) bleibt es bei den fünf der Doktrin.
     expect(navItemsFor('coach').map((i) => i.key)).toEqual(['coachToday', 'coachAthletes', 'coachTest', 'coachTeam', 'coachMore'])
     expect(navKeyForPath('/plan/zuweisen', 'coach', COACH_NAV_ITEMS)).toBe('coachPlan')
@@ -68,7 +68,7 @@ test.describe('Navigation nach Rolle', () => {
     expect(navKeyForPath('/trainer/team', 'coach')).toBe('coachTeam')
     expect(navKeyForPath('/mehr', 'coach')).toBe('coachMore')
     expect(navKeyForPath('/datenschutz', 'coach')).toBe('coachMore')
-    expect(navKeyForPath('/fuel', 'solo')).toBe('fuel')
+    expect(navKeyForPath('/fuel', 'solo')).toBe('athleteMore')
   })
 })
 
@@ -94,8 +94,8 @@ async function asCoach(page: import('@playwright/test').Page) {
 test('Bildschirm: Trainer sieht Heute mit Teamstatus, Priorität und sechs Bereichen (mit Trainingsbereich)', async ({ page }) => {
   await asCoach(page)
   const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
-  await expect(nav.getByRole('button')).toHaveCount(10)
-  for (const label of ['Heute', 'Athleten', 'Training', 'Test', 'Team', 'Wochenbericht', 'Fragen', 'Analyse', 'Profil', 'Einstellungen']) await expect(nav.getByRole('button', { name: label })).toBeVisible()
+  await expect(nav.getByRole('button')).toHaveCount(6)
+  for (const label of ['Heute', 'Athleten', 'Training', 'Test', 'Team', 'Mehr']) await expect(nav.getByRole('button', { name: label })).toBeVisible()
   const nums = await Promise.all(['current', 'review', 'overdue'].map(async (k) => Number(await page.getByTestId(`status-${k}`).locator('.readout').innerText())))
   expect(nums.reduce((a, b) => a + b, 0)).toBe(5)
   await expect(page.getByTestId('today-priority')).toBeVisible()
@@ -111,7 +111,7 @@ test('Bildschirm: Team, Einstellungen (Mehr) und Athleten sind über die Leiste 
   const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
   await nav.getByRole('button', { name: 'Team' }).click()
   await expect(page.getByTestId('team-hub')).toBeVisible()
-  await nav.getByRole('button', { name: 'Einstellungen' }).click()
+  await nav.getByRole('button', { name: 'Mehr' }).click()
   await expect(page.getByTestId('more-screen')).toBeVisible()
   await expect(page.getByTestId('more-measure')).toBeVisible()
   await nav.getByRole('button', { name: 'Athleten' }).click()
@@ -134,7 +134,7 @@ test('Bildschirm: kein seitliches Überlaufen, hell und dunkel', async ({ page }
   }
 })
 
-test('Athleten sehen alle ihre Bereiche in der Leiste', async ({ page }) => {
+test('Athleten sehen die fünf beschrifteten Hauptziele', async ({ page }) => {
   await openDemo(page)
-  await expect(page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button')).toHaveCount(12)
+  await expect(page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button')).toHaveCount(5)
 })

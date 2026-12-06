@@ -62,14 +62,14 @@ test.describe('Vollbild-Workout', () => {
     expect(session.note).toContain('Burpees')
   })
 
-  test('Querformat: nur Phase und Zahl', async ({ page }) => {
+  test('Querformat: Phase, Zahl und Weiter bleiben bedienbar', async ({ page }) => {
     await openDemo(page)
     await page.goto('/plan/uhr', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('clock-start').click()
     await page.setViewportSize({ width: 844, height: 390 })
     await expect(page.getByTestId('clock-time')).toBeVisible()
     await expect(page.getByTestId('clock-phase')).toBeVisible()
-    await expect(page.getByTestId('clock-skip')).toBeHidden()
+    await expect(page.getByTestId('clock-skip')).toBeInViewport()
     await expect(page.getByTestId('clock-chip-round')).toBeHidden()
     if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/vollbild-quer.png` })
   })

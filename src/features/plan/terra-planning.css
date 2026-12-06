@@ -1,0 +1,226 @@
+.planning-layout {
+  container: planning / inline-size;
+}
+
+.planning-feature {
+  display: grid;
+  gap: var(--space-4);
+  align-items: center;
+  padding: clamp(20px, 5cqi, 36px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent-quiet) 58%, var(--surface));
+}
+
+.planning-feature-copy {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.planning-feature h2 {
+  font-size: clamp(1.75rem, 5cqi, 2.5rem);
+  font-weight: 650;
+  letter-spacing: -.035em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.planning-kicker {
+  color: var(--accent-text);
+  font-size: .8125rem;
+  font-weight: 650;
+}
+
+.planning-feature-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+  margin-block-start: var(--space-2);
+}
+
+.planning-feature-image {
+  display: none;
+  width: 100%;
+  height: 100%;
+  max-height: 180px;
+  min-height: 120px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+.planning-dashboard {
+  display: grid;
+  grid-template-areas: "cycle" "week" "why";
+  gap: var(--space-4);
+  margin-block-end: var(--space-4);
+}
+
+.planning-cycle {
+  grid-area: cycle;
+  padding: var(--space-4);
+}
+
+.planning-week { grid-area: week; }
+.planning-why { grid-area: why; }
+
+.planning-progress {
+  display: block;
+  width: 100%;
+  height: .4rem;
+  margin-block: var(--space-3);
+  border: 0;
+  border-radius: 9999px;
+  appearance: none;
+  accent-color: var(--accent);
+  background: var(--surface-raised);
+}
+
+.planning-progress::-webkit-progress-bar {
+  border-radius: 9999px;
+  background: var(--surface-raised);
+}
+
+.planning-progress::-webkit-progress-value {
+  border-radius: 9999px;
+  background: var(--accent);
+}
+
+.planning-progress::-moz-progress-bar {
+  border-radius: 9999px;
+  background: var(--accent);
+}
+
+.planning-catalog,
+.planning-pair {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.planning-catalog :is(h2,h3),
+.planning-pair :is(h2,h3) {
+  overflow-wrap: anywhere;
+}
+
+.planning-route-options .panel {
+  padding-inline: var(--space-4);
+}
+
+.planning-route-options a > span + span > span:first-child {
+  white-space: normal;
+}
+
+.planning-route-options .row {
+  min-height: 5rem;
+}
+
+@container planning (min-width: 640px) {
+  .planning-feature:has(.planning-feature-image) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .planning-feature-image { display: block; }
+  .planning-dashboard { grid-template-areas: "cycle week" "why week"; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+  .planning-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .planning-catalog { grid-template-columns: minmax(12rem, 1fr) minmax(0, 2.3fr); }
+}
+
+@media (max-width: 360px) {
+  .planning-feature-actions { display: grid; width: 100%; }
+}
+
+.planning-calendar-agenda { padding-inline: var(--space-4); }
+
+.planning-calendar-day {
+  display: grid;
+  grid-template-columns: minmax(3.75rem, 17%) minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+  min-height: 4.5rem;
+  padding-block: var(--space-4);
+}
+
+.planning-calendar-day + .planning-calendar-day { border-block-start: 1px solid var(--line); }
+
+.planning-calendar-date {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  padding-inline-start: var(--space-2);
+  font-size: .75rem;
+  border-inline-start: 2px solid transparent;
+}
+
+.planning-calendar-day[aria-current="date"] .planning-calendar-date { border-inline-start-color: var(--accent); }
+
+.kydon-sheet.planning-start-sheet {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+.planning-start-sheet > div:last-child {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.planning-start-content {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-1) var(--space-1) var(--space-4);
+}
+
+.planning-start-actions {
+  flex: 0 0 auto;
+  padding-block: var(--space-3) max(var(--space-4), env(safe-area-inset-bottom));
+  border-block-start: 1px solid var(--line);
+}
+
+@media (max-width: 360px) {
+  .planning-start-content label { overflow-wrap: anywhere; }
+}
+
+@container planning (min-width: 420px) and (max-width: 639px) {
+  .planning-exercise-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.planning-routine-item {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  padding-block: var(--space-2);
+}
+
+.planning-log { display: grid; gap: var(--space-4); align-items: start; }
+
+@container planning (min-width: 720px) {
+  .planning-log { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+}
+
+.planning-start-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(5.5rem, 100%), 1fr));
+  gap: var(--space-2);
+}
+
+.planning-builder-actions {
+  position: sticky;
+  z-index: 4;
+  bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + var(--space-2));
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-4);
+}
+
+@media (min-width: 64rem) {
+  .planning-builder-actions { bottom: var(--space-4); }
+}
+
+@media (max-height: 480px) {
+  .planning-builder-actions { position: static; }
+}

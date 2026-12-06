@@ -89,26 +89,11 @@ export function SportScreen() {
           {t('diag.eyebrow')}
         </Link>
       </Button>
-      {/* Das Motiv der Sportart als Kopfbild: das Gesicht liegt oben im
-          Bild, deshalb der hohe Ausschnitt. Der Verlauf führt in den Grund,
-          damit der Titel darunter nicht an einer harten Kante steht. */}
-      <div className="relative -mx-4 mb-4 sm:mx-0 sm:overflow-hidden sm:rounded-[var(--radius)]">
-        <SportArt
-          disciplineId={sport.id}
-          categoryId={sport.categoryId}
-          className="aspect-[16/9] w-full sm:aspect-[21/9]"
-          position="50% 22%"
-        />
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3"
-          style={{ background: 'linear-gradient(to bottom, transparent, var(--plane))' }}
-        />
-      </div>
       <ScreenHeader
         eyebrow={isMain ? t('sport.isMain') : t('sport.isAdditional')}
         title={pick(sport.name, locale)}
         intro={pick(rationaleFor(sport.id), locale) ?? ''}
+        art={<SportArt disciplineId={sport.id} categoryId={sport.categoryId} className="size-16 shrink-0 rounded-[var(--radius-md)] sm:size-20" position="50% 22%" />}
         action={
           !isMain && (
             <Button
@@ -131,7 +116,24 @@ export function SportScreen() {
         }
       />
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <section className="scope-stone mb-4 rounded-[var(--radius)] border border-line bg-surface p-4 sm:p-5">
+        <h2 className="text-lg font-semibold">{t('sport.recommended')}</h2>
+        <p className="mb-2 text-[12px] text-ink-muted">{t('sport.recommendedHint')}</p>
+        <div className="grid gap-3 md:grid-cols-3">
+          {recommended.map((suggestion) => (
+            <TestCard
+              key={suggestion.slug}
+              slug={suggestion.slug}
+              results={data.results}
+              context={context}
+              reminders={reminders}
+              reason={suggestion.reasons.slice(0, 2).map((r) => t(`overview.reasons.${r}`)).join(' ')}
+            />
+          ))}
+        </div>
+      </section>
+
+      <div className="grid items-start gap-4 lg:grid-cols-2">
         <Panel>
           <PanelHeader title={t('sport.standing')} />
           {standing.length === 0 ? (
@@ -145,7 +147,7 @@ export function SportScreen() {
                   <li key={result.id}>
                     <Link to={`/ergebnis/${result.id}`} className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-accent-quiet">
                       <span className="min-w-0">
-                        <span className="block truncate text-[14px] font-medium">{pick(test.name, locale)}</span>
+                        <span className="block text-sm leading-snug font-medium">{pick(test.name, locale)}</span>
                         <span className="block text-[11px] text-ink-muted">{formatDate(result.performedAt, locale)}</span>
                       </span>
                       <span className="flex shrink-0 items-center gap-3">
@@ -167,22 +169,7 @@ export function SportScreen() {
         </Panel>
       </div>
 
-      <section className="mt-6">
-        <h2 className="label-tag">{t('sport.recommended')}</h2>
-        <p className="mb-2 text-[12px] text-ink-muted">{t('sport.recommendedHint')}</p>
-        <div className="grid gap-3 md:grid-cols-3">
-          {recommended.map((suggestion) => (
-            <TestCard
-              key={suggestion.slug}
-              slug={suggestion.slug}
-              results={data.results}
-              context={context}
-              reminders={reminders}
-              reason={suggestion.reasons.slice(0, 2).map((r) => t(`overview.reasons.${r}`)).join(' ')}
-            />
-          ))}
-        </div>
-      </section>
+
 
       <section className="mt-6">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">

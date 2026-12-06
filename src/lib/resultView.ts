@@ -1,6 +1,6 @@
 import { getTest } from '@/data/testCatalog'
 import { deltaPercent, isPersonalBest } from '@/lib/scoring'
-import { formatMeasurement, type UnitSystem } from '@/lib/format'
+import { formatMeasurement, formatNumber, type UnitSystem } from '@/lib/format'
 import type { AppLocale, TestSummary } from '@/types/domain'
 import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
@@ -12,11 +12,21 @@ const METRIC_UNITS: Record<string, string> = {
   relative_strength_bw: '× KG',
   sinclair_points: 'Sinclair',
   avg_pace_s_per_500m: 's/500m',
+  avg_pace_s_per_km: 's/km',
+  avg_velocity_m_s: 'm/s',
   avg_power_w: 'W',
   watts_per_kg: 'W/kg',
+  peak_power_w: 'W',
+  peak_power_w_per_kg: 'W/kg',
+  load_relative: '× KG',
   total_reps: 'Wdh.',
   reps_per_minute: '/min',
   calories_per_minute: 'kcal/min',
+}
+
+export function formatMetricValue(key: string, value: number, locale: AppLocale, digits: number): string {
+  const unit = METRIC_UNITS[key]
+  return `${formatNumber(value, locale, digits)}${unit ? `\u00a0${unit}` : ''}`
 }
 
 /** Übersetzt gespeicherte Ergebnisse in die Darstellungsform der Listen. */

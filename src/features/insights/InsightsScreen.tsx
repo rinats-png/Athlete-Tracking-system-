@@ -44,7 +44,7 @@ export function InsightsScreen() {
         <EmptyState title={t('hints.emptyTitle')} body={t('hints.emptyBody')} />
       ) : (
         groups.map((g) => (
-          <Panel key={g.category} className="mb-4" data-testid={`hints-${g.category}`}>
+          <Panel key={g.category} className="mb-5" data-testid={`hints-${g.category}`}>
             <PanelHeader title={t(`hints.category.${g.category}`)} />
             <ul className="divide-y divide-line">
               {g.items.map((insight) => (

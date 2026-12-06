@@ -1,10 +1,8 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight, ClipboardList, FileText, Grid2X2, Settings2, Users } from 'lucide-react'
 import { Panel } from '@/components/ui/Panel'
-import { ImageCard } from '@/components/ui/ImageCard'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { testImageUrl } from '@/data/testImages'
 
 /**
  * Team — die Gruppensicht des Trainers an einer Stelle (Produktdoktrin §6).
@@ -13,10 +11,10 @@ import { testImageUrl } from '@/data/testImages'
  * Nachweis gab es schon; sie stehen jetzt nebeneinander statt verstreut.
  */
 const TOOLS = [
-  { key: 'heatmap', to: '/trainer/heatmap', image: 'repeated_sprint_bike' },
-  { key: 'compare', to: '/trainer/vergleich', image: 'sprint_30m' },
-  { key: 'report', to: '/trainer/gruppenbericht', image: 'countermovement_jump' },
-  { key: 'proof', to: '/trainer/nachweis', image: 'shuttle_5_10_5' },
+  { key: 'heatmap', to: '/trainer/heatmap', icon: Grid2X2 },
+  { key: 'compare', to: '/trainer/vergleich', icon: Users },
+  { key: 'report', to: '/trainer/gruppenbericht', icon: FileText },
+  { key: 'proof', to: '/trainer/nachweis', icon: ClipboardList },
 ] as const
 
 export function TeamHub() {
@@ -24,24 +22,31 @@ export function TeamHub() {
   return (
     <div data-testid="team-hub">
       <ScreenHeader eyebrow={t('teamHub.eyebrow')} title={t('teamHub.title')} intro={t('teamHub.intro')} />
-      <div className="grid gap-4 sm:grid-cols-2">
-        {TOOLS.map((tool) => (
-          <Link key={tool.key} to={tool.to} className="block">
-            <ImageCard image={testImageUrl(tool.image)} lift>
-              <div className="flex min-h-28 flex-col justify-center px-4 py-4">
-                <p className="font-display text-[20px] font-bold">{t(`teamHub.tool.${tool.key}.title`)}</p>
-                <p className="mt-1 max-w-[28ch] text-[13px] text-ink-secondary">{t(`teamHub.tool.${tool.key}.body`)}</p>
-              </div>
-            </ImageCard>
+      <div className="kydon-workbench items-start gap-4">
+        <Panel>
+          <ul className="divide-y divide-line">
+            {TOOLS.map(({ key, to, icon: Icon }) => (
+              <li key={key}>
+                <Link to={to} className="flex min-h-16 items-center gap-3 px-4 py-3 hover:bg-surface-sunken">
+                  <Icon size={20} aria-hidden className="shrink-0 text-accent-text" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[15px] font-semibold">{t(`teamHub.tool.${key}.title`)}</span>
+                    <span className="mt-1 block text-[13px] text-ink-secondary">{t(`teamHub.tool.${key}.body`)}</span>
+                  </span>
+                  <ChevronRight size={16} aria-hidden className="shrink-0 text-ink-muted" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+        <Panel className="scope-stone kydon-data">
+          <Link to="/profil" className="flex min-h-14 items-center gap-3 px-4 py-3 text-[15px] font-semibold">
+            <Settings2 size={20} aria-hidden className="shrink-0 text-accent-text" />
+            <span className="min-w-0 flex-1">{t('teamHub.manage')}</span>
+            <ChevronRight size={16} aria-hidden className="shrink-0 text-ink-muted" />
           </Link>
-        ))}
+        </Panel>
       </div>
-      <Panel className="mt-4">
-        <Link to="/profil" className="flex min-h-12 items-center gap-3 px-4 text-[14px]">
-          <span className="flex-1">{t('teamHub.manage')}</span>
-          <ChevronRight size={16} aria-hidden className="text-ink-muted" />
-        </Link>
-      </Panel>
     </div>
   )
 }

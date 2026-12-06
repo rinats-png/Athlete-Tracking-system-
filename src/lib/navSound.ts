@@ -1,6 +1,5 @@
 /**
- * Ton der Navigationsleiste: leises Rasten beim Durchwischen, zwei
- * aufsteigende Töne bei der Auswahl, ein dumpfer Ton am Anschlag.
+ * Ton der Navigationsleiste: zwei kurze, aufsteigende Töne bei der Auswahl.
  *
  * Die Töne werden mit Web Audio erzeugt — keine Dateien, nichts zu laden,
  * funktioniert ohne Netz. Der AudioContext entsteht erst bei der ersten
@@ -63,18 +62,8 @@ function blip(freq: number, dur: number, vol: number, type: OscillatorType) {
   osc.stop(t + dur + 0.02)
 }
 
-/** Rasten: ein Symbol zieht unter der Lupe vorbei; schneller = heller. */
-export function navTick(speed = 0) {
-  blip(1400 + Math.min(Math.abs(speed), 30) * 25, 0.035, 0.05, 'triangle')
-}
-
 /** Auswahl: zwei Töne aufwärts. */
 export function navPick() {
   blip(660, 0.09, 0.12, 'sine')
   setTimeout(() => blip(990, 0.12, 0.09, 'sine'), 60)
-}
-
-/** Anschlag am Ende der Leiste. */
-export function navEdge() {
-  blip(180, 0.12, 0.1, 'sine')
 }

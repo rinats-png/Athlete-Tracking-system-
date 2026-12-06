@@ -184,7 +184,7 @@ export function DpaScreen() {
     <DocumentScreen document={dpaDocument(locale)}>
       <Panel className="mt-4" data-testid="dpa-acceptance">
         <PanelHeader title={t('legal.dpa.acceptTitle')} subtitle={t('legal.dpa.version', { version: DPA_VERSION })} />
-        <div className="space-y-2 px-4 py-3 text-[13px] leading-relaxed">
+        <div className="space-y-3 px-4 py-4 text-[15px] leading-relaxed sm:px-6">
           {account?.role !== 'coach' ? (
             <p className="text-ink-secondary">{t('legal.dpa.coachOnly')}</p>
           ) : current ? (
@@ -235,11 +235,11 @@ function DocumentScreen({
     <Frame title={document.title} intro={document.intro}>
       <LanguageNote />
       <p className="readout mb-4 text-[12px] text-ink-muted">{document.updated}</p>
-      <div className="space-y-4">
+      <div className="space-y-5">
         {document.sections.map((section) => (
           <Panel key={section.heading}>
             <PanelHeader title={section.heading} />
-            <div className="space-y-2 px-4 py-3 text-[13px] leading-relaxed">
+            <div className="space-y-3 px-4 py-4 text-[15px] leading-relaxed sm:px-6">
               {section.body.filter(Boolean).map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}

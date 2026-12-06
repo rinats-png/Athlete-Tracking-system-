@@ -1,4 +1,24 @@
 {
+  "terraPlanning": {
+    "source": {
+      "plan": "Aus dem Plan",
+      "last": "Letztes Training",
+      "empty": "Keine Vorgabe",
+      "default": "Startwert"
+    },
+    "moveUp": "Nach oben verschieben",
+    "moveDown": "Nach unten verschieben",
+    "removed": "{{exercise}} entfernt",
+    "undo": "Rückgängig",
+    "noEligiblePlan": "Kein verfügbarer Plan passt zu deinen Angaben.",
+    "gearUnknown": "Die Geräte für diesen Plan konnten nicht abgeglichen werden.",
+    "plansUnavailable": "Die Bibliothek konnte nicht geladen werden. Prüfe deine Verbindung und lade die Seite erneut.",
+    "catalogSearch": "Plan suchen"
+  },
+  "terraDiagnostics": {
+    "catalogSearch": "Tests durchsuchen",
+    "catalogNoResults": "Für diese Suche wurden keine Tests gefunden."
+  },
   "observation": {
     "title": "Beobachtungswerte",
     "intro": "Zahlen, die keine Leistung sind: Erholung, Umgebung, Sensorik, Körper, Screening. Sie werden erfasst und im Verlauf gezeigt — aber nie bewertet und nie im Leistungsprofil verrechnet.",

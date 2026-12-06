@@ -1,3 +1,4 @@
+import { prefersReducedMotion } from '@/lib/theme'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { HaloField } from '@/components/signature/HaloField'
@@ -11,48 +12,13 @@ import { formatNumber } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import type { AppLocale } from '@/i18n/locales'
 
-/**
- * Die Intro-Sequenz beim Öffnen der App.
- *
- * Die Choreografie folgt der Vorlage: die Szene kommt unscharf herein und
- * zieht scharf (blurIn), die Messpunkte erscheinen versetzt, die Balken
- * laufen ein, dann geht sie wieder unscharf hinaus (blurOut). Darunter der
- * wechselnde Systemtext, darüber die Zählung der Szenen. Am Ende die
- * Wortmarke mit dem Leitsatz.
- *
- * KEINE FIGUR MEHR. Vorher stand hier eine gezeichnete Person, je Szene
- * anders angeschnitten. Sie behauptete einen Körper, der nicht der des
- * Betrachters ist, und stand als Bild vor Zahlen, die zu ihr nicht gehören.
- * An ihrer Stelle steht jetzt die Partikelsphäre der Vorlage.
- *
- * ZWEI ANPASSUNGEN GEGENÜBER DER VORLAGE, jede aus einem Grund:
- *
- * 1. DIE ZAHLEN SIND ECHT. Die Vorlage trägt erfundene Werte («Impakt
- *    1.240 N»). Wer die App öffnet, sähe Zahlen, die aussehen wie seine
- *    eigenen — das darf nicht sein. Die Callouts kommen deshalb aus dem
- *    Bestand; ohne Messungen zeigen sie, WAS gemessen wird, ohne Zahl.
- *    Aus demselben Grund fehlt der Ladezähler «000 % … 100 %»: es lädt
- *    nichts. Rechts oben steht stattdessen die Szene, bei der die Sequenz
- *    gerade ist — eine Zahl, die stimmt.
- *
- * 2. DIE LÄNGE. Die Vorlage läuft rund 14 Sekunden und dann in einer
- *    Schleife weiter. Als Start einer App, die jemand zehnmal die Woche
- *    öffnet, um einen Wert einzutragen, wäre das eine Zumutung. Drei Szenen,
- *    zusammen gut fünf Sekunden, einmal je Sitzung — und jederzeit
- *    abbrechbar.
- */
-
-/** Zeiten der Vorlage, gekürzt. Summe je Szene: 1,43 s. */
-const ENTER = 500
-const HOLD = 550
-const EXIT = 380
-const GAP = 80
-const FINALE_HOLD = 1400
-
-function prefersReducedMotion(): boolean {
-  if (typeof window === 'undefined' || !window.matchMedia) return false
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-}
+/** Kurze, überspringbare Signatur nach der Anmeldung. Die Werte kommen aus
+ * dem Gerätebestand, und System- oder App-Vorliebe können Bewegung reduzieren. */
+const ENTER = 220
+const HOLD = 480
+const EXIT = 120
+const GAP = 40
+const FINALE_HOLD = 520
 
 export function IntroSequence({ onDone }: { onDone: () => void }) {
   const { t } = useTranslation()
@@ -110,7 +76,7 @@ export function IntroSequence({ onDone }: { onDone: () => void }) {
     // Leitsatz erscheint kurz, dann ist die App da.
     if (prefersReducedMotion() || scenes.length === 0) {
       setIndex(scenes.length)
-      timers.current.push(window.setTimeout(finish, 900))
+      timers.current.push(window.setTimeout(finish, FINALE_HOLD))
       return () => timers.current.forEach(clearTimeout)
     }
 
@@ -139,7 +105,7 @@ export function IntroSequence({ onDone }: { onDone: () => void }) {
 
   /** Abbrechen: überall tippen, Escape, oder der Knopf. */
   useEffect(() => {
-    const onKey = () => finish()
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') finish() }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -157,9 +123,10 @@ export function IntroSequence({ onDone }: { onDone: () => void }) {
       className="fixed inset-0 z-[60] flex flex-col overflow-hidden bg-plane text-ink"
       onPointerDown={finish}
       role="dialog"
+      aria-modal="true"
       aria-label={t('intro.label')}
     >
-      <HaloField className="opacity-80" />
+      <HaloField className="opacity-30" />
 
       {/* Kopfzeile der Vorlage. Rechts steht, bei welcher Szene die Sequenz
           ist — kein Ladebalken, sondern eine Zahl, die stimmt. */}
@@ -183,7 +150,7 @@ export function IntroSequence({ onDone }: { onDone: () => void }) {
          */}
         <ParticleSphere
           className={cn(
-            'absolute aspect-square h-[52vh] max-h-[86vw] transition-opacity duration-500',
+            'absolute aspect-square h-[52vh] max-h-[86vw] transition-opacity duration-[var(--motion-route)]',
             atFinale ? 'opacity-0' : 'opacity-100',
           )}
         />
@@ -214,12 +181,12 @@ export function IntroSequence({ onDone }: { onDone: () => void }) {
         <div
           className={cn(
             'absolute inset-0 flex flex-col items-center justify-center px-6 text-center',
-            'transition-opacity duration-[900ms]',
+            'transition-opacity duration-[var(--motion-route)]',
             atFinale ? 'opacity-100' : 'pointer-events-none opacity-0',
           )}
         >
           <p className="font-display text-[clamp(34px,9vw,84px)] leading-none font-extrabold tracking-[0.42em] indent-[0.42em] uppercase">
-            BASE<span className="text-accent-text">LINE</span>
+            KYDON
           </p>
           <p className="mt-4 text-[clamp(10px,2.6vw,14px)] tracking-[0.34em] indent-[0.34em] text-ink-muted uppercase">
             {t('intro.tagline')}
@@ -235,6 +202,7 @@ export function IntroSequence({ onDone }: { onDone: () => void }) {
 
       <button
         type="button"
+        autoFocus
         onClick={finish}
         className="mx-auto mb-[max(1rem,env(safe-area-inset-bottom))] min-h-11 rounded-pill px-5 text-[12px] tracking-[0.14em] text-ink-muted uppercase"
       >
@@ -261,7 +229,7 @@ function Callout({
   return (
     <span
       className={cn(
-        'absolute flex items-center gap-2.5 transition-[opacity,transform] duration-[450ms]',
+        'absolute flex items-center gap-2.5 transition-[opacity,transform] duration-[var(--motion-control)]',
         side === 'right' ? 'top-[18%] right-[2%] sm:right-[-9%]' : 'bottom-[16%] left-[2%] flex-row-reverse sm:left-[-7%]',
         active ? 'translate-y-0 opacity-100' : 'translate-y-1.5 opacity-0',
       )}
@@ -290,10 +258,10 @@ function Callout({
           className="h-[2px] w-12 overflow-hidden rounded-pill bg-accent-quiet sm:w-20"
         >
           <span
-            className="block h-full rounded-pill bg-accent-glow transition-[width] duration-[800ms] ease-[var(--ease-out)]"
+            className="block h-full rounded-pill bg-accent-glow transition-[width] duration-[var(--motion-chart)] ease-[var(--ease-out)]"
             style={{
               width: active && callout.fill != null ? `${Math.round(callout.fill)}%` : '0%',
-              transitionDelay: `${delay + 250}ms`,
+              transitionDelay: `${delay}ms`,
             }}
           />
         </span>

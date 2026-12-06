@@ -2,9 +2,8 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Search } from 'lucide-react'
 import { AthleteSwitcher } from '@/features/coach/AthleteSwitcher'
-import { NAV_ITEMS, type NavItem, type NavKey } from './BottomNav'
+import { NAV_ITEMS, Navigation, type NavItem, type NavKey } from './BottomNav'
 import { ActionOrb } from '@/components/signature/ActionOrb'
-import { cn } from '@/lib/utils'
 
 /**
  * Kopfzeile der App-Hülle. Bleibt beim Scrollen stehen, weil die
@@ -22,12 +21,14 @@ export function AppHeader({
   active = 'athleteToday',
   onNavigate,
   items = NAV_ITEMS,
+  hasActiveWorkout = false,
 }: {
   /** 'own' = eigener Bestand, mit dem Konto abgeglichen; 'demo' = mitgelieferter Beispielsatz. */
   mode: 'own' | 'demo'
   active?: NavKey
   onNavigate?: (key: NavKey) => void
   items?: readonly NavItem[]
+  hasActiveWorkout?: boolean
 }) {
   const { t } = useTranslation()
 
@@ -36,38 +37,12 @@ export function AppHeader({
   // Kameraaussparung. Ohne diese Abstände sitzt die Marke unter der Uhrzeit
   // und der Athletenumschalter halb hinter der Notch.
   return (
-    <header
-      className="sticky top-0 z-20 border-b border-line bg-plane/92 pt-[env(safe-area-inset-top)] backdrop-blur-sm"
-    >
-      <div className="mx-auto flex max-w-6xl items-center gap-3 py-3 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]">
-        <Wordmark />
-        <div className="hidden min-w-0 flex-1 sm:block">
-
-          {/* Ab lg übernimmt die Kopfzeile die Navigation von der Leiste.
-              Unterhalb bleibt die Leiste zuständig — so gibt es auf jeder
-              Breite genau eine sichtbare Navigation. */}
-          <nav aria-label={t('nav.primary')} className="hidden lg:block">
-            <ul className="flex items-center gap-1">
-              {items.map(({ key }) => (
-                <li key={key}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate?.(key)}
-                    aria-current={active === key ? 'page' : undefined}
-                    className={cn(
-                      'flex min-h-11 items-center rounded-[2px] px-3 font-display text-[12px] font-semibold tracking-[0.1em] uppercase transition-colors',
-                      active === key
-                        ? 'text-ink'
-                        : 'text-ink-muted hover:text-ink',
-                    )}
-                  >
-                    {t(`nav.${key}`)}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
+    <header className="kydon-header">
+      <div className="kydon-header__content">
+        <Link to="/" className="inline-flex min-h-11 items-center rounded-soft" aria-label="KYDON">
+          <Wordmark />
+        </Link>
+        <Navigation items={items} active={active} onNavigate={onNavigate} desktop />
         <div className="ml-auto flex items-center gap-2">
           {/* Suche: Sportart, Test, Training oder Ziel — von jedem Bildschirm aus. */}
           <Link
@@ -75,15 +50,14 @@ export function AppHeader({
             aria-label={t('search.open')}
             title={t('search.open')}
             data-testid="header-search"
-            className="inline-flex size-11 items-center justify-center rounded-pill text-ink-muted transition-colors hover:text-ink"
+            className="kydon-button size-11 text-ink-secondary hover:bg-surface"
           >
             <Search size={20} aria-hidden />
           </Link>
           <AthleteSwitcher />
-          {/* Ab lg die Schnellaktion der Kopfzeile; auf dem Telefon sitzt sie in der Leiste unten. */}
-          <ActionOrb placement="header" />
+          <ActionOrb hasActiveWorkout={hasActiveWorkout} />
           <span
-            className="hidden border border-line px-2 py-1 font-display text-[10px] font-semibold tracking-[0.14em] uppercase text-ink-muted sm:inline-block"
+            className="hidden rounded-soft bg-surface px-2 py-1 text-[12px] font-medium text-ink-secondary sm:inline-block"
             title={t(mode === 'demo' ? 'badges.demoHint' : 'badges.ownHint')}
           >
             {t(mode === 'demo' ? 'badges.demo' : 'badges.own')}
@@ -112,10 +86,7 @@ function Wordmark() {
           strokeLinecap="square"
         />
       </svg>
-      <span className="flex flex-col leading-none">
-        <span className="font-display text-[19px] font-bold uppercase tracking-[0.16em]">Kydon</span>
-        <span className="label-tag mt-0.5 text-[9px] tracking-[0.18em]">Performance Diagnostics</span>
-      </span>
+      <span className="font-display text-[24px] leading-none font-bold tracking-[0.12em]">KYDON</span>
     </div>
   )
 }

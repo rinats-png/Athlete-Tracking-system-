@@ -75,7 +75,7 @@ export function CheckInPanel({ className, autoOpen = false }: { className?: stri
           {savedAny ? t('checkin.edit') : t('checkin.open')}
         </button>
       </div>
-      <Sheet open={open} onClose={() => setOpen(false)} title={done ? t('checkin.saved') : undefined} testId="checkin-panel">
+      <Sheet open={open} onClose={() => setOpen(false)} title={t(done ? 'checkin.saved' : 'checkin.screenTitle')} testId="checkin-panel">
         {!done ? (
           <div>
             <div className="flex gap-1.5" aria-hidden>

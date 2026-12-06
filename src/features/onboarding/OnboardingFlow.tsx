@@ -1,3 +1,4 @@
+import { useLocale } from '@/features/shared/useLocale'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, ArrowRight, Check, Plus, Upload, X } from 'lucide-react'
@@ -90,8 +91,8 @@ interface Draft {
 }
 
 export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
-  const { t, i18n } = useTranslation()
-  const lang = i18n.language.startsWith('en') ? 'en' : 'de'
+  const { t } = useTranslation()
+  const lang = useLocale()
   const { data, role, setRole, addAthlete, saveProfile, saveBiometric, recordResult, saveAssessment } =
     useAppData()
 
@@ -284,12 +285,15 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
   }
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-4 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6">
-      <header className="shrink-0 border-b-2 border-ink pb-4">
+    <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-4 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6">
+      <header className="shrink-0 pb-4">
         <span className="label-tag">
           {t('onboarding.stepOf', { step: clamped + 1, total: steps.length })}
         </span>
-        <h1 className="mt-1.5 font-display text-[30px] leading-none font-bold uppercase sm:text-[40px]">
+        <progress value={clamped + 1} max={steps.length}
+          aria-label={t('onboarding.stepOf', { step: clamped + 1, total: steps.length })}
+          className="mt-2 block h-1.5 w-full overflow-hidden rounded-full accent-[var(--accent)]" />
+        <h1 className="mt-2 text-[34px] leading-[1.08] font-semibold tracking-[-0.045em] sm:text-[45px]">
           {t(`onboarding.${step}.title`)}
         </h1>
         <p className="mt-2.5 max-w-[56ch] text-[14px] leading-relaxed text-ink-secondary">
@@ -297,7 +301,7 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
         </p>
       </header>
 
-      <div className="mt-4 flex min-h-0 flex-1 flex-col">
+      <div className="scope-stone mt-2 flex min-h-0 flex-col rounded-[var(--radius)] border border-line bg-surface p-4 sm:p-6">
         {step === 'intro' && <IntroStep />}
 
         {step === 'role' && (
@@ -309,7 +313,7 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
                   aria-pressed={role === option}
                   onClick={() => setRole(option)}
                   className={cn(
-                    'flex min-h-24 w-full flex-col items-start gap-1 border px-4 py-3 text-left transition-colors',
+                    'flex min-h-24 w-full flex-col items-start gap-1 rounded-md border px-4 py-3 text-left transition-colors',
                     role === option
                       ? 'border-accent bg-accent-quiet'
                       : 'border-line hover:bg-accent-quiet',
@@ -337,7 +341,7 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
                 vollständige Sportartenlisten übereinander sind lang, und
                 dieselbe Sportart stünde zweimal da. */}
             {draft.disciplineId ? (
-              <div className="flex flex-wrap items-center justify-between gap-3 border border-accent bg-accent-quiet px-4 py-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-accent bg-accent-quiet px-4 py-3">
                 <span className="text-[15px]">
                   <span className="label-tag block">{t('onboarding.sport.main')}</span>
                   {pick(disciplineById(draft.disciplineId)?.name, lang)}
@@ -403,7 +407,7 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
                     aria-pressed={active}
                     onClick={() => patch({ goalKey: active ? null : key })}
                     className={cn(
-                      'flex min-h-12 w-full items-center justify-between gap-3 border px-4 py-3 text-left text-[15px] transition-colors',
+                      'flex min-h-12 w-full items-center justify-between gap-3 rounded-md border px-4 py-3 text-left text-[15px] transition-colors',
                       active ? 'border-accent bg-accent-quiet' : 'border-line hover:bg-accent-quiet',
                     )}
                   >
@@ -565,7 +569,7 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
         )}
       </div>
 
-      <footer className="mt-4 flex shrink-0 items-center justify-between gap-3 border-t border-line pt-4">
+      <footer className="sticky bottom-0 z-10 mt-4 flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-line bg-plane pt-4 pb-2">
         <Button variant="ghost" onClick={back} disabled={clamped === 0}>
           <ArrowLeft size={15} aria-hidden />
           {t('onboarding.back')}
@@ -773,8 +777,8 @@ function PlanStep({
   coach: boolean
   saveAssessment: ReturnType<typeof useAppData>['saveAssessment']
 }) {
-  const { t, i18n } = useTranslation()
-  const lang = i18n.language.startsWith('en') ? 'en' : 'de'
+  const { t } = useTranslation()
+  const lang = useLocale()
   const { data, saveProfile } = useAppData()
   const discipline = draft.disciplineId ? disciplineById(draft.disciplineId) : undefined
 
@@ -797,7 +801,7 @@ function PlanStep({
     const today = new Date().toISOString().slice(0, 10)
     saveAssessment({
       id,
-      title: discipline ? discipline.name.de : t('onboarding.plan.firstTitle'),
+      title: discipline ? pick(discipline.name, lang) : t('onboarding.plan.firstTitle'),
       batterySlug: null,
       performedOn: today,
       status: 'in_progress',
@@ -829,10 +833,10 @@ function PlanStep({
   }
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-4 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6">
-      <header className="shrink-0 border-b-2 border-ink pb-4">
+    <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-4 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6">
+      <header className="shrink-0 pb-4">
         <span className="label-tag">{t('onboarding.result.eyebrow')}</span>
-        <h1 className="mt-1.5 font-display text-[30px] leading-none font-bold uppercase sm:text-[40px]">
+        <h1 className="mt-2 text-[34px] leading-[1.08] font-semibold tracking-[-0.045em] sm:text-[45px]">
           {discipline
             ? t('onboarding.result.title', { sport: pick(discipline.name, lang) })
             : t('onboarding.result.titleGeneral')}
@@ -847,15 +851,15 @@ function PlanStep({
       <div className="mt-4 space-y-4">
         {!coach && (
           <>
-            <section className="panel panel-ticked">
+            <section className="panel scope-stone">
               <h2 className="label-tag border-b border-line px-4 py-3">{t('onboarding.result.start')}</h2>
               <ul>{profile.recommendedStart.map((entry, i) => row(entry, i + 1))}</ul>
             </section>
             {profile.further.length > 0 && (
-              <section className="panel">
-                <h2 className="label-tag border-b border-line px-4 py-3">{t('onboarding.result.further')}</h2>
-                <ul>{profile.further.map((entry) => row(entry))}</ul>
-              </section>
+              <details className="panel">
+                <summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-medium">{t('onboarding.result.further')}</summary>
+                <ul className="border-t border-line">{profile.further.map((entry) => row(entry))}</ul>
+              </details>
             )}
           </>
         )}

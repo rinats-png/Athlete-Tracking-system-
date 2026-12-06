@@ -44,7 +44,7 @@ export function HealthScreen() {
     <>
       <ScreenHeader eyebrow={t('health.eyebrow')} title={t('health.title')} intro={t('health.intro')} image={AREA_IMAGES.health} />
 
-      <p role="note" className="mb-4 border-l-2 border-line-strong px-3 py-2 text-[13px] leading-relaxed text-ink-secondary" data-testid="health-scope">
+      <p role="note" className="scope-stone kydon-data mb-5 max-w-[75ch] px-4 py-3 text-[14px] leading-relaxed text-ink-secondary" data-testid="health-scope">
         {t('health.scope')}
       </p>
 

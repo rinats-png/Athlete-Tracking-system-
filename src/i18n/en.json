@@ -1,4 +1,26 @@
 {
+  "terraAuth": {
+    "showPassword": "Show characters",
+    "hidePassword": "Hide characters"
+  },
+  "terra": {
+    "loading": "Loading…",
+    "routeError": "This page is currently unavailable",
+    "routeErrorHint": "Try again or return to Today.",
+    "retry": "Try again",
+    "offline": "Offline · Network features are temporarily unavailable.",
+    "resume": "Resume workout",
+    "testNav": "Tests",
+    "rest": "Scheduled rest day",
+    "calendar": "Open calendar",
+    "latest": "Latest measurement",
+    "startValue": "Starting value",
+    "measurementDetails": "View measurement",
+    "noMeasurement": "Your first measurement will appear here.",
+    "reduceMotion": "Reduce motion",
+    "reduceMotionHint": "In addition to your system setting",
+    "navSoundHint": "Two quiet tones on selection."
+  },
   "app": {
     "name": "Kydon",
     "tagline": "Performance diagnostics",
@@ -1202,8 +1224,10 @@
   "change": {
     "title": "Change",
     "first": "This is your first measurement in this test. From the second one on, the change appears here.",
-    "sincePrevious": "against the measurement {{days}} days ago",
-    "unknownError": "How much your values in this test vary from day to day is not known yet. After {{count}} more measurements the app can tell whether a change exceeds that variation.",
+    "sincePrevious_one": "against the measurement {{count}} day ago",
+    "sincePrevious_other": "against the measurement {{count}} days ago",
+    "unknownError_one": "How much your values in this test vary from day to day is not known yet. After {{count}} more measurement the app can tell whether a change exceeds that variation.",
+    "unknownError_other": "How much your values in this test vary from day to day is not known yet. After {{count}} more measurements the app can tell whether a change exceeds that variation.",
     "verdict": {
       "better": "That is more than needed to establish a real change: with your usual variation of {{error}} % in this test (from {{points}} measurements), it counts from {{detectable}} %. The improvement holds.",
       "worse": "That is more than needed to establish a real change: with your usual variation of {{error}} % (from {{points}} measurements), it counts from {{detectable}} %. So the drop is not measurement noise.",

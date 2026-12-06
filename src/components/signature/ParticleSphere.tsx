@@ -1,3 +1,4 @@
+import { prefersReducedMotion } from '@/lib/theme'
 import { useEffect, useRef } from 'react'
 import { cn } from '@/lib/utils'
 
@@ -51,11 +52,6 @@ function build(): Point[] {
     })
   }
   return points
-}
-
-function prefersReducedMotion(): boolean {
-  if (typeof window === 'undefined' || !window.matchMedia) return false
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
 export function ParticleSphere({ className }: { className?: string }) {

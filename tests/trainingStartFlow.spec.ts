@@ -61,11 +61,21 @@ test.describe('Training starten: Fachlogik', () => {
     const session = { blocks: [libEx(THRUSTER, 'Thruster', 5, '6'), libEx(BENCH_DB, 'KH-Bank', 4, '8–10'), cond('LAUFEN', '4 × 400 m'), libEx('EX_BW_044_BURPEE', 'Burpee', 3, '12')] }
     const parts = strengthSheet(session, (i) => ({ name: `p${i}`, load: i !== 3, last: i === 0 ? { weightKg: 40, reps: 5, sets: 4 } : null }), true)
     expect(parts.map((p) => p.part)).toEqual([0, 1])
-    expect(parts[0]).toMatchObject({ weightKg: 40, reps: 6, sets: 5, load: true })
-    expect(parts[1]).toMatchObject({ weightKg: null, reps: 8, sets: 4 })
+    expect(parts[0]).toMatchObject({ weightKg: 40, reps: 6, sets: 5, load: true, sources: { weightKg: 'last', reps: 'plan', sets: 'plan' } })
+    expect(parts[1]).toMatchObject({ weightKg: null, reps: 8, sets: 4, sources: { weightKg: 'empty' } })
     const all = strengthSheet(session, (i) => ({ name: `p${i}`, load: i !== 3, last: null }), false)
     expect(all.map((p) => p.part)).toEqual([0, 1, 3])
     expect(all[2]).toMatchObject({ load: false, weightKg: null })
+    const quantities = strengthSheet({ blocks: [
+      libEx('sample-hold', 'Plank', 3, '30 s'),
+      libEx('sample-carry', 'Farmers Walk', 4, '30 m'),
+      libEx('sample-max', 'Klimmzug', 3, 'AMRAP−2'),
+    ] }, () => ({ name: 'Probe', load: false, last: null }), false)
+    expect(quantities).toEqual(expect.arrayContaining([
+      expect.objectContaining({ measured: true, reps: null, planQuantity: '30 s' }),
+      expect.objectContaining({ measured: true, reps: null, planQuantity: '30 m' }),
+      expect.objectContaining({ measured: false, reps: null, planQuantity: 'AMRAP−2' }),
+    ]))
   })
 
   test('Zielwerte: Eingabe, Plan, Abschnittszeit, Pace aus bekannter Strecke', () => {
@@ -229,6 +239,11 @@ test.describe('Training starten: Bildschirme', () => {
     await expect(page.getByTestId('start-sheet-reps-0')).toHaveValue('6')
     await expect(page.getByTestId('start-sheet-sets-0')).toHaveValue('5')
     await expect(page.getByTestId('start-sheet-weight-0')).toHaveValue('40')
+    await expect(page.getByTestId('start-sheet-part-0')).toContainText('Letztes Training')
+    await expect(page.getByTestId('start-sheet-part-0')).toContainText('Aus dem Plan')
+    const carry = page.getByTestId('start-sheet').locator('li').filter({ hasText: 'Farmers Walk' })
+    await expect(carry).toContainText('30 m')
+    await expect(carry.getByRole('spinbutton', { name: /Wdh/ })).toHaveCount(0)
     // Nur der erste Kraftblock, nur diese Einheit.
     await page.getByTestId('start-sheet-sets-0').fill('3')
     if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/start-blatt-kraft.png` })

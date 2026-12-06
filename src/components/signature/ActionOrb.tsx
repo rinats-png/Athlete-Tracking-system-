@@ -1,52 +1,28 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { ClipboardList, Dumbbell, Plus, Target, Timer } from 'lucide-react'
+import { ClipboardList, Dumbbell, Plus, Target, Timer, X } from 'lucide-react'
 import { planEnabled } from '@/domain/planMode'
 import { openQuickTimer } from '@/lib/quickTimer'
-import { cn } from '@/lib/utils'
 
-/**
- * Der Action Orb — die eine Schnellaktion, überall erreichbar.
- *
- * Beim Antippen fächern die Aktionen nach oben auf und ziehen sich beim
- * Schliessen in den Orb zurück. Die Bewegung ist die Aussage: die Aktionen
- * KOMMEN aus diesem Knopf, sie erscheinen nicht daneben.
- *
- * Bewusst fünf Einträge und keine acht. Ein Fächer, den man lesen muss,
- * ist kein Schnellzugriff mehr — und alles, was hier fehlt, steht ohnehin
- * einen Tipp weiter. Oben, wie in jeder Trainings-App: «Training starten»
- * und der Timer, der auf jedem Bildschirm läuft (27. Oktober 2026). «Aus
- * Tabelle übernehmen» steht dafür im Profil.
- *
- * PLATZ: Der Knopf überdeckt nie Inhalt. Als schwebender Knopf über dem
- * Inhalt lag er über den Treffern der Listen (Suche) und verdeckte dort den
- * rechten «Start»-Knopf. Jetzt sitzt er dort, wo ohnehin kein Inhalt ist:
- *
- *   dock    auf dem Telefon in der Navigationsleiste unten rechts; das Dock
- *           daneben ist um seine Breite schmaler (`BottomNav`). Der Fächer
- *           öffnet sich nach oben und liegt nur offen über dem Inhalt.
- *   header  ab lg in der Kopfzeile; der Fächer öffnet sich nach unten.
- *
- * ZUR BEDIENBARKEIT: der Fächer ist ein Menü mit echtem Fokus, schliesst
- * auf Escape und bei einem Klick daneben, und jede Aktion ist ein Knopf mit
- * sichtbarer Beschriftung — nicht nur ein Symbol. Ein Symbolfächer ohne
- * Text ist für den, der ihn zum ersten Mal sieht, ein Rätsel.
- */
-export function ActionOrb({ placement = 'dock' }: { placement?: 'dock' | 'header' }) {
+/** Vorhandene Schnellaktionen in der Kopfzeile, unterhalb der Hauptnavigation. */
+export function ActionOrb({ hasActiveWorkout = false }: { hasActiveWorkout?: boolean }) {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
   const root = useRef<HTMLDivElement>(null)
+  const toggle = useRef<HTMLButtonElement>(null)
   const menuId = useId()
 
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false)
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setOpen(false)
+      toggle.current?.focus()
     }
-    const onPointer = (e: PointerEvent) => {
-      if (!root.current?.contains(e.target as Node)) setOpen(false)
+    const onPointer = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) setOpen(false)
     }
     document.addEventListener('keydown', onKey)
     document.addEventListener('pointerdown', onPointer)
@@ -57,91 +33,48 @@ export function ActionOrb({ placement = 'dock' }: { placement?: 'dock' | 'header
   }, [open])
 
   const actions = [
-    ...(planEnabled() ? [{ key: 'training', icon: Dumbbell, to: '/plan/start' }] : []),
+    ...(planEnabled() && !hasActiveWorkout ? [{ key: 'training', icon: Dumbbell, to: '/plan/start' }] : []),
     { key: 'timer', icon: Timer, to: null },
     { key: 'test', icon: ClipboardList, to: '/diagnostik' },
     { key: 'result', icon: Target, to: '/tests' },
     { key: 'session', icon: Plus, to: '/diagnostik/neu' },
-  ] as const satisfies readonly { key: string; icon: typeof Plus; to: string | null }[]
-
-  const header = placement === 'header'
+  ] as const
 
   return (
-    <div
-      ref={root}
-      data-placement={placement}
-      className={cn(
-        // Ein schwebender Knopf im Ausdruck ist ein Fleck auf dem Papier.
-        'no-print',
-        header
-          ? // Kopfzeile: nur ab lg, dort trägt sie die Navigation.
-            'relative hidden lg:block'
-          : // Leiste: auf Höhe der Schiene (84 px über dem sicheren Bereich),
-            // mittig in ihr — nicht über dem Inhalt. Die Schiene ist 84 px
-            // hoch, der Knopf 56 px: 14 px Luft oben und unten.
-            // Spalte rechtsbündig: der Knopf bleibt unter dem Fächer an seinem Platz, auch wenn eine Aktion breiter ist.
-            'fixed right-3 z-50 bottom-[calc(env(safe-area-inset-bottom)+14px)] flex flex-col items-end lg:hidden',
-      )}
-    >
-      <ul
-        id={menuId}
-        hidden={!open}
-        className={cn(
-          'flex flex-col items-end gap-2',
-          // Offen liegt der Fächer über dem Inhalt: das ist gewollt und
-          // dauert nur, bis man wählt, daneben tippt oder Escape drückt.
-          header ? 'absolute top-full right-0 mt-2 w-max' : 'mb-3',
-        )}
-      >
-        {actions.map((action, i) => (
-          <li
-            key={action.key}
-            style={{
-              // Gestaffelt, vom Knopf weg: der Fächer öffnet sich aus dem
-              // Orb heraus, statt als Block zu erscheinen.
-              animation: `rise var(--motion-base) var(--ease-out) backwards`,
-              animationDelay: `${(header ? i : actions.length - 1 - i) * 45}ms`,
-            }}
-          >
-            <button
-              type="button"
-              onClick={() => {
-                setOpen(false)
-                if (action.to) navigate(action.to)
-                else openQuickTimer()
-              }}
-              data-testid={`orb-${action.key}`}
-              className={cn(
-                'flex min-h-11 items-center gap-2.5 rounded-pill border border-line px-4 py-2',
-                'bg-glass-strong text-[14px] shadow-elev-2 backdrop-blur-xl',
-                'transition-transform duration-[var(--motion-fast)] active:scale-[0.97]',
-              )}
-            >
-              <action.icon size={16} className="text-accent-text" aria-hidden />
-              {t(`actionOrb.${action.key}`)}
-            </button>
-          </li>
-        ))}
-      </ul>
-
+    <div ref={root} className="relative no-print" data-placement="header">
       <button
+        ref={toggle}
         type="button"
         aria-expanded={open}
         aria-controls={menuId}
         aria-label={open ? t('actionOrb.close') : t('actionOrb.open')}
-        onClick={() => setOpen((v) => !v)}
-        className={cn(
-          'flex items-center justify-center rounded-pill',
-          header ? 'size-11' : 'size-14',
-          'bg-accent text-accent-ink',
-          header ? 'shadow-elev-1' : 'shadow-elev-3',
-          'transition-transform duration-[var(--motion-base)] ease-[var(--ease-out)]',
-          'active:scale-95',
-          open && 'rotate-45',
-        )}
+        onClick={() => setOpen((value) => !value)}
+        className="kydon-button size-11 border border-line-strong hover:bg-surface-raised"
       >
-        <Plus size={header ? 22 : 24} strokeWidth={2.2} aria-hidden />
+        {open ? <X size={20} aria-hidden /> : <Plus size={20} aria-hidden />}
       </button>
+      {open && (
+        <ul id={menuId} className="kydon-menu absolute top-full right-0 mt-2 w-max max-w-[75vw]">
+          {actions.map(({ key, icon: Icon, to }) => (
+            <li key={key}>
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false)
+                  toggle.current?.focus()
+                  if (to) navigate(to)
+                  else openQuickTimer()
+                }}
+                data-testid={`orb-${key}`}
+                className="kydon-button w-full justify-start gap-2.5 px-3 text-left hover:bg-accent-quiet"
+              >
+                <Icon size={17} className="shrink-0 text-accent-text" aria-hidden />
+                {t(`actionOrb.${key}`)}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   )
 }

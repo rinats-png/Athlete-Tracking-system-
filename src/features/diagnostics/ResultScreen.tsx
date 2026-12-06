@@ -22,7 +22,7 @@ import { nextTests } from '@/domain/nextTest'
 import { changeReport, missingForError, type ChangeReport } from '@/domain/change'
 import { formulaFor } from '@/domain/formulaRegistry'
 import { formatDate, formatNumber } from '@/lib/format'
-import { formatResultValue } from '@/lib/resultView'
+import { formatMetricValue, formatResultValue } from '@/lib/resultView'
 import { preparePhoto, type PhotoError } from '@/lib/photo'
 import { EditResultPanel } from './EditResultPanel'
 import type { ReferenceComparison } from '@/data/references'
@@ -90,17 +90,17 @@ export function ResultScreen() {
       <ScreenHeader eyebrow={t('result.eyebrow')} title={pick(test.name, locale)} intro={t('result.measuredOn', { date: formatDate(result.performedAt, locale) })} />
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <Panel ticked float className="rise">
+        <Panel className="scope-stone lg:col-span-2">
           <PanelHeader title={t('result.yourValue')} />
           <div className="px-4 py-5">
             {/* Der Messwert ist der Held der Oberfläche — vor Überschrift,
                 Symbol und Fläche. Deshalb diese Grösse. */}
-            <p className="readout text-[64px] leading-[0.95] font-bold tabular-nums sm:text-[72px]">
+            <p className="readout text-[clamp(2.2rem,7vw,4.4rem)] leading-[1.05] font-semibold tabular-nums">
               {formatResultValue(result, locale)}
             </p>
             {rating.metricKey && rating.metricKey !== test.primaryMetric && value(rating.metricKey) != null && (
               <p className="mt-2 text-[13px] text-ink-secondary">
-                {t(`metrics.${rating.metricKey}`)}: <span className="readout">{formatNumber(value(rating.metricKey)!, locale, 1)}</span>
+                {t(`metrics.${rating.metricKey}`)}: <span className="readout">{formatMetricValue(rating.metricKey, value(rating.metricKey)!, locale, 1)}</span>
               </p>
             )}
             {quality && quality.status !== 'valid' && (
@@ -120,7 +120,7 @@ export function ResultScreen() {
                           <span className="ml-1 text-[10px] uppercase">{t('tests.provisional')}</span>
                         )}
                       </dt>
-                      <dd className="readout text-right">{formatNumber(result.metrics[key], locale, 2)}</dd>
+                      <dd className="readout text-right">{formatMetricValue(key, result.metrics[key], locale, 2)}</dd>
                     </div>
                   ))}
               </dl>
@@ -139,6 +139,26 @@ export function ResultScreen() {
           <div className="border-t border-line px-4 py-2">
             <EditResultPanel result={result} />
           </div>
+      <div className="flex flex-wrap items-center gap-2 border-t border-line px-4 py-4">
+        {nextTest && (
+          <Button asChild variant="primary" size="sm">
+            <Link to={`/tests/${nextTest.slug}/details`}>
+              {t('result.next')}: {pick(nextTest.name, locale)}
+              <ArrowRight size={13} aria-hidden />
+            </Link>
+          </Button>
+        )}
+        <ShareLine result={result} test={test} rating={rating} />
+        <Button asChild variant="outline" size="sm">
+          <Link to={`/verlauf/test/${test.slug}`}>{t('result.toHistory')}</Link>
+        </Button>
+        <Button asChild variant="outline" size="sm">
+          <Link to={`/tests/${test.slug}`}>
+            <Play size={13} aria-hidden />
+            {t('result.again')}
+          </Link>
+        </Button>
+      </div>
         </Panel>
 
         <Panel>
@@ -158,7 +178,7 @@ export function ResultScreen() {
               // «34,2 ± 2,8» und niemand wüsste, was womit verglichen wird.
               valueLabel={
                 rating.metricKey && rating.metricKey !== test.primaryMetric && value(rating.metricKey) != null
-                  ? `${formatNumber(value(rating.metricKey)!, locale, 1)} (${t(`metrics.${rating.metricKey}`)})`
+                  ? `${formatMetricValue(rating.metricKey, value(rating.metricKey)!, locale, 1)} (${t(`metrics.${rating.metricKey}`)})`
                   : formatResultValue(result, locale)
               }
             />
@@ -212,26 +232,7 @@ export function ResultScreen() {
         </Panel>
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-2">
-        <ShareLine result={result} test={test} rating={rating} />
-        <Button asChild variant="outline" size="sm">
-          <Link to={`/verlauf/test/${test.slug}`}>{t('result.toHistory')}</Link>
-        </Button>
-        <Button asChild variant="outline" size="sm">
-          <Link to={`/tests/${test.slug}`}>
-            <Play size={13} aria-hidden />
-            {t('result.again')}
-          </Link>
-        </Button>
-        {nextTest && (
-          <Button asChild variant="primary" size="sm">
-            <Link to={`/tests/${nextTest.slug}`}>
-              {t('result.next')}: {pick(nextTest.name, locale)}
-              <ArrowRight size={13} aria-hidden />
-            </Link>
-          </Button>
-        )}
-      </div>
+
     </>
   )
 }
@@ -419,15 +420,17 @@ function ChangeBlock({ change, missing }: { change: ChangeReport; missing: numbe
   return (
     <div className="border-t border-line px-4 py-3">
       <span className="label-tag">{t('change.title')}</span>
-      <p className="mt-1 flex items-baseline gap-2">
-        <span className={`readout text-[22px] tabular-nums ${tone}`}>{signed}</span>
-        <span className="text-[12px] text-ink-muted">
-          {t('change.sincePrevious', { days: change.daysSincePrevious ?? 0 })}
-        </span>
-      </p>
+      {change.changePercent != null && change.daysSincePrevious != null && (
+        <p className="mt-1 flex items-baseline gap-2">
+          <span className={`readout text-[22px] tabular-nums ${tone}`}>{signed}</span>
+          <span className="text-[12px] text-ink-muted">
+            {t('change.sincePrevious', { count: change.daysSincePrevious })}
+          </span>
+        </p>
+      )}
       <p className="mt-1 text-[13px] leading-relaxed text-ink-secondary">
         {change.typicalErrorPercent == null
-          ? t('change.unknownError', { count: missing })
+          ? (missing > 0 ? t('change.unknownError', { count: missing }) : t('change.verdict.unknown_error'))
           : t(`change.verdict.${change.verdict}`, {
               error: formatNumber(change.typicalErrorPercent, locale, 1),
               detectable: formatNumber(change.detectablePercent ?? 0, locale, 1),

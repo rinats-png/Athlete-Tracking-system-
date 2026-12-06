@@ -83,8 +83,15 @@ export function ProfileScreen() {
         art={profileDiscipline && <SportArt disciplineId={profileDiscipline.id} categoryId={profileDiscipline.categoryId} className="float size-16 shrink-0 rounded-[var(--radius-md)]" />}
       />
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Panel>
+      <div role="navigation" className="mb-4 flex flex-wrap gap-2" aria-label={t('profile.title')}>
+        <a href="#profile-person" className="inline-flex min-h-11 items-center rounded-md border border-line bg-surface px-3 text-sm hover:bg-accent-quiet">{t('profile.person')}</a>
+        <a href="#profile-appearance" className="inline-flex min-h-11 items-center rounded-md border border-line bg-surface px-3 text-sm hover:bg-accent-quiet">{t('profile.appearance')}</a>
+        <a href="#profile-data" className="inline-flex min-h-11 items-center rounded-md border border-line bg-surface px-3 text-sm hover:bg-accent-quiet">{t('profile.data')}</a>
+      </div>
+
+      <div className="grid items-start gap-4 lg:grid-cols-2">
+        <div className="min-w-0 space-y-4">
+          <Panel className="scope-stone scroll-mt-24" id="profile-person">
           <PanelHeader title={t('profile.person')} subtitle={t('profile.personHint')} />
           <div className="space-y-4 px-4 py-4">
             <label className="block">
@@ -93,7 +100,7 @@ export function ProfileScreen() {
                 value={data.profile.firstName}
                 onChange={(e) => saveProfile({ firstName: e.target.value })}
                 autoComplete="off"
-                className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
+                className="mt-1.5 min-h-11 w-full rounded-md border border-line-strong bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
               />
             </label>
 
@@ -123,7 +130,7 @@ export function ProfileScreen() {
                 value={data.profile.birthDate ?? ''}
                 max={new Date().toISOString().slice(0, 10)}
                 onChange={(e) => saveProfile({ birthDate: e.target.value || null })}
-                className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+                className="mt-1.5 min-h-11 w-full rounded-md border border-line-strong bg-surface-sunken px-3 text-[16px]"
               />
               {age != null && (
                 <span className="mt-1 block text-[11px] text-ink-muted">
@@ -160,9 +167,11 @@ export function ProfileScreen() {
               step={1}
             />
           </div>
-        </Panel>
+          </Panel>
 
-        <div className="space-y-4">
+          <SportsPanel />
+          <GoalPanel />
+
           <Panel>
             <PanelHeader title={t('profile.bodyWeight')} note={t('profile.bodyWeightHint')} />
             <div className="space-y-3 px-4 py-4">
@@ -223,7 +232,7 @@ export function ProfileScreen() {
                     data.profile.competition &&
                     saveProfile({ competition: { ...data.profile.competition, name: e.target.value } })
                   }
-                  className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px] disabled:opacity-50"
+                  className="mt-1.5 min-h-11 w-full rounded-md border border-line-strong bg-surface-sunken px-3 text-[16px] disabled:opacity-50"
                 />
               </label>
               <label className="block">
@@ -238,7 +247,7 @@ export function ProfileScreen() {
                         : null,
                     })
                   }
-                  className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+                  className="mt-1.5 min-h-11 w-full rounded-md border border-line-strong bg-surface-sunken px-3 text-[16px]"
                 />
               </label>
             </div>
@@ -297,9 +306,14 @@ export function ProfileScreen() {
             </ul>
           </Panel>
 
-          <AdminLink />
+        </div>
 
-          <Panel>
+        <div className="min-w-0 space-y-4">
+          <AdminLink />
+          <AccountPanel />
+          <SyncPanel />
+
+          <Panel className="scope-stone scroll-mt-24" id="profile-appearance">
             <PanelHeader title={t('profile.appearance')} />
             <div className="flex flex-wrap items-center gap-3 px-4 py-4">
               <ThemeToggle />
@@ -309,7 +323,7 @@ export function ProfileScreen() {
 
           <TrainingSettings />
 
-          <Panel>
+          <Panel className="scroll-mt-24" id="profile-data">
             <PanelHeader title={t('profile.data')} />
             <div className="space-y-3 px-4 py-4">
               <AnalyticsConsentSetting />
@@ -461,10 +475,6 @@ export function ProfileScreen() {
             </div>
           </Panel>
 
-          <SportsPanel />
-
-          <GoalPanel />
-
           <Panel>
             <PanelHeader title={t('historyHome.reminders')} />
             <div className="flex flex-wrap gap-2 px-4 py-3">
@@ -484,10 +494,6 @@ export function ProfileScreen() {
           <TrainingFocuses locale={locale} />
 
           <AthleteNotes locale={locale} />
-
-          <AccountPanel />
-
-          <SyncPanel />
 
           <CoachSettings locale={locale} />
 

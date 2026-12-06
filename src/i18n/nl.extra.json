@@ -1,4 +1,24 @@
 {
+  "terraPlanning": {
+    "source": {
+      "plan": "Uit het plan",
+      "last": "Laatste training",
+      "empty": "Geen doel",
+      "default": "Beginwaarde"
+    },
+    "moveUp": "Omhoog verplaatsen",
+    "moveDown": "Omlaag verplaatsen",
+    "removed": "{{exercise}} verwijderd",
+    "undo": "Ongedaan maken",
+    "noEligiblePlan": "Geen beschikbaar plan past bij je gegevens.",
+    "gearUnknown": "De apparatuur voor dit plan kon niet worden gecontroleerd.",
+    "plansUnavailable": "De bibliotheek kon niet worden geladen. Controleer je verbinding en herlaad de pagina.",
+    "catalogSearch": "Zoek een plan"
+  },
+  "terraDiagnostics": {
+    "catalogSearch": "Tests zoeken",
+    "catalogNoResults": "Geen tests gevonden voor deze zoekopdracht."
+  },
   "observation": {
     "title": "Observaties",
     "intro": "Getallen die geen prestatie zijn: herstel, omgeving, sensoren, lichaam, screening. Ze worden vastgelegd en in de tijd getoond — maar nooit beoordeeld en nooit meegeteld in het prestatieprofiel.",

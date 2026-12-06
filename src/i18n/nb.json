@@ -1,4 +1,26 @@
 {
+  "terraAuth": {
+    "showPassword": "Vis tegn",
+    "hidePassword": "Skjul tegn"
+  },
+  "terra": {
+    "loading": "Laster …",
+    "routeError": "Siden er ikke tilgjengelig akkurat nå",
+    "routeErrorHint": "Prøv på nytt, eller gå tilbake til I dag.",
+    "retry": "Prøv på nytt",
+    "offline": "Frakoblet · Nettfunksjoner er midlertidig utilgjengelige.",
+    "resume": "Fortsett økten",
+    "testNav": "Tester",
+    "rest": "Planlagt hviledag",
+    "calendar": "Åpne kalenderen",
+    "latest": "Siste måling",
+    "startValue": "Utgangsverdi",
+    "measurementDetails": "Vis målingen",
+    "noMeasurement": "Den første målingen din vises her.",
+    "reduceMotion": "Reduser bevegelse",
+    "reduceMotionHint": "I tillegg til systeminnstillingen",
+    "navSoundHint": "To dempede toner ved valg."
+  },
   "app": {
     "name": "Kydon",
     "tagline": "Prestasjonsdiagnostikk",
@@ -1202,8 +1224,10 @@
   "change": {
     "title": "Endring",
     "first": "Dette er din første måling i denne testen. Fra den andre vises endringen her.",
-    "sincePrevious": "mot målingen for {{days}} dager siden",
-    "unknownError": "Hvor mye verdiene dine i denne testen varierer fra dag til dag, er ikke kjent ennå. Etter {{count}} målinger til kan appen si om en endring overstiger den variasjonen.",
+    "sincePrevious_one": "mot målingen for {{count}} dag siden",
+    "sincePrevious_other": "mot målingen for {{count}} dager siden",
+    "unknownError_one": "Hvor mye verdiene dine i denne testen varierer fra dag til dag, er ikke kjent ennå. Etter {{count}} måling til kan appen si om en endring overstiger den variasjonen.",
+    "unknownError_other": "Hvor mye verdiene dine i denne testen varierer fra dag til dag, er ikke kjent ennå. Etter {{count}} målinger til kan appen si om en endring overstiger den variasjonen.",
     "verdict": {
       "better": "Det er mer enn det som trengs for å fastslå en reell endring: med din vanlige variasjon på {{error}} % i denne testen (fra {{points}} målinger) teller det fra {{detectable}} %. Framgangen holder.",
       "worse": "Det er mer enn det som trengs for å fastslå en reell endring: med din vanlige variasjon på {{error}} % (fra {{points}} målinger) teller det fra {{detectable}} %. Nedgangen er altså ikke målestøy.",

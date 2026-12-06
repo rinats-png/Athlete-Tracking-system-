@@ -44,7 +44,7 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
 
   return (
     <>
-      <div className="mb-4 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
+      <div className="scope-stone kydon-data mb-5 grid grid-cols-2 divide-x divide-line overflow-hidden lg:grid-cols-4">
         <Stat label={t('coachDash.athletes')} value={summary.athletes} />
         <Stat label={t('coachDash.thisMonth')} value={summary.assessmentsThisMonth} />
         <Stat
@@ -70,10 +70,10 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
             </Button>
           }
         />
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] text-[13px]">
-            <thead>
-              <tr className="border-b border-line text-left text-ink-muted">
+        <div className="overflow-hidden">
+          <table className="block w-full text-[13px] xl:table" role="table">
+            <thead className="sr-only xl:not-sr-only xl:table-header-group" role="rowgroup">
+              <tr className="border-b border-line text-left text-ink-muted" role="row">
                 <th scope="col" className="px-4 py-2 font-medium">{t('coachDash.name')}</th>
                 <th scope="col" className="px-4 py-2 font-medium">{t('dashboard.overall')}</th>
                 <th scope="col" className="px-4 py-2 font-medium">{t('analysis.trend')}</th>
@@ -83,7 +83,7 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
                 <th scope="col" className="px-4 py-2 font-medium">{t('coachDash.attention')}</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="block xl:table-row-group" role="rowgroup">
               {visible.map((row) => (
                 <Row
                   key={row.id}
@@ -124,12 +124,13 @@ function Row({
     row.trend === 'improving' ? ArrowUp : row.trend === 'declining' ? ArrowDown : Minus
 
   return (
-    <tr className={cn('border-b border-line last:border-b-0', active && 'bg-accent/8')}>
-      <th scope="row" className="px-4 py-2.5 text-left font-normal">
+    <tr className={cn('grid grid-cols-2 gap-y-1 border-b border-line p-3 last:border-b-0 xl:table-row', active && 'bg-accent-quiet')} role="row">
+      <th scope="row" role="rowheader" className="col-span-2 block px-1 pb-1 text-left font-normal xl:table-cell xl:px-4 xl:py-2.5">
         <button
           type="button"
           onClick={onSelect}
-          className="min-h-11 text-left underline-offset-2 hover:underline"
+          aria-current={active ? 'true' : undefined}
+          className="min-h-11 text-left text-[15px] font-semibold underline-offset-2 hover:underline xl:text-[13px]"
         >
           {row.name || t('coach.unnamed')}
         </button>
@@ -137,7 +138,8 @@ function Row({
           {t('coachDash.results', { count: row.resultCount })}
         </span>
       </th>
-      <td className="px-4 py-2.5">
+      <td role="cell" className="min-w-0 px-1 py-1 break-words xl:px-4 xl:py-2.5">
+        <span className="block text-[12px] text-ink-muted xl:hidden" aria-hidden>{t('dashboard.overall')}</span>
         <span className="readout tabular-nums">
           {row.overall == null ? '—' : Math.round(row.overall)}
         </span>
@@ -145,7 +147,8 @@ function Row({
           {t('dashboard.overallNote', { confidence: row.confidence })}
         </span>
       </td>
-      <td className="px-4 py-2.5">
+      <td role="cell" className="min-w-0 px-1 py-1 break-words xl:px-4 xl:py-2.5">
+        <span className="block text-[12px] text-ink-muted xl:hidden" aria-hidden>{t('analysis.trend')}</span>
         {/* Richtung über Symbol UND Text — nie über Farbe allein. */}
         <span
           className={cn(
@@ -160,13 +163,16 @@ function Row({
             : t(`analysis.trendLabel.${row.trend}`)}
         </span>
       </td>
-      <td className="px-4 py-2.5">
+      <td role="cell" className="min-w-0 px-1 py-1 break-words xl:px-4 xl:py-2.5">
+        <span className="block text-[12px] text-ink-muted xl:hidden" aria-hidden>{t('dashboard.primaryLimiter')}</span>
         {row.primaryLimiter ? t(`dimensions.${row.primaryLimiter}`) : '—'}
       </td>
-      <td className="px-4 py-2.5 tabular-nums">
+      <td role="cell" className="min-w-0 px-1 py-1 break-words xl:px-4 xl:py-2.5">
+        <span className="block text-[12px] text-ink-muted xl:hidden" aria-hidden>{t('coachDash.lastAssessment')}</span>
         {row.lastAssessmentOn ? formatDate(row.lastAssessmentOn, locale) : '—'}
       </td>
-      <td className="px-4 py-2.5">
+      <td role="cell" className="min-w-0 px-1 py-1 break-words xl:px-4 xl:py-2.5">
+        <span className="block text-[12px] text-ink-muted xl:hidden" aria-hidden>{t('focus.title')}</span>
         {row.openFocuses === 0 ? (
           <span className="text-[12px] text-ink-muted">—</span>
         ) : (
@@ -177,7 +183,8 @@ function Row({
           </span>
         )}
       </td>
-      <td className="px-4 py-2.5">
+      <td role="cell" className="min-w-0 px-1 py-1 break-words xl:px-4 xl:py-2.5">
+        <span className="block text-[12px] text-ink-muted xl:hidden" aria-hidden>{t('coachDash.attention')}</span>
         {row.attention.length === 0 ? (
           <span className="text-[12px] text-ink-muted">—</span>
         ) : (
@@ -205,11 +212,11 @@ function Stat({
   tone?: 'neutral' | 'good' | 'warn'
 }) {
   return (
-    <div className="bg-plane px-4 py-3">
+    <div className="min-w-0 border-b border-line px-4 py-3 lg:border-b-0">
       <span className="label-tag">{label}</span>
       <p
         className={cn(
-          'readout mt-1 font-display text-[26px] leading-none font-bold tabular-nums',
+          'readout mt-1 text-[24px] leading-none font-medium tabular-nums',
           tone === 'good' && 'text-accent-text',
           tone === 'warn' && value > 0 && 'text-warning',
         )}

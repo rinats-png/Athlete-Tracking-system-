@@ -1,4 +1,26 @@
 {
+  "terraAuth": {
+    "showPassword": "Zeichen anzeigen",
+    "hidePassword": "Zeichen ausblenden"
+  },
+  "terra": {
+    "loading": "Wird geladen …",
+    "routeError": "Diese Seite ist gerade nicht verfügbar",
+    "routeErrorHint": "Versuche es erneut oder geh zurück zu Heute.",
+    "retry": "Erneut versuchen",
+    "offline": "Offline · Netzwerkfunktionen sind vorübergehend nicht verfügbar.",
+    "resume": "Training fortsetzen",
+    "testNav": "Testen",
+    "rest": "Ruhetag laut Plan",
+    "calendar": "Kalender öffnen",
+    "latest": "Letzte Messung",
+    "startValue": "Ausgangswert",
+    "measurementDetails": "Messung ansehen",
+    "noMeasurement": "Hier erscheint dein erster Messwert.",
+    "reduceMotion": "Bewegung reduzieren",
+    "reduceMotionHint": "Zusätzlich zur Systemeinstellung",
+    "navSoundHint": "Zwei leise Töne bei der Auswahl."
+  },
   "app": {
     "name": "Kydon",
     "tagline": "Leistungsdiagnose",
@@ -1202,8 +1224,10 @@
   "change": {
     "title": "Veränderung",
     "first": "Das ist deine erste Messung in diesem Test. Ab der zweiten steht hier die Veränderung.",
-    "sincePrevious": "gegenüber der Messung vor {{days}} Tagen",
-    "unknownError": "Wie stark deine Werte in diesem Test von Tag zu Tag schwanken, ist noch nicht bekannt. Ab {{count}} weiteren Messungen kann die App sagen, ob eine Veränderung grösser ist als diese Schwankung.",
+    "sincePrevious_one": "gegenüber der Messung vor {{count}} Tag",
+    "sincePrevious_other": "gegenüber der Messung vor {{count}} Tagen",
+    "unknownError_one": "Wie stark deine Werte in diesem Test von Tag zu Tag schwanken, ist noch nicht bekannt. Noch {{count}} weitere Messung, dann kann die App sagen, ob eine Veränderung grösser ist als diese Schwankung.",
+    "unknownError_other": "Wie stark deine Werte in diesem Test von Tag zu Tag schwanken, ist noch nicht bekannt. Ab {{count}} weiteren Messungen kann die App sagen, ob eine Veränderung grösser ist als diese Schwankung.",
     "verdict": {
       "better": "Das ist mehr als nötig, um eine echte Veränderung nachzuweisen: bei deiner üblichen Schwankung von {{error}} % in diesem Test (aus {{points}} Messungen) zählt ab {{detectable}} %. Die Verbesserung ist belegt.",
       "worse": "Das ist mehr als nötig, um eine echte Veränderung nachzuweisen: bei deiner üblichen Schwankung von {{error}} % (aus {{points}} Messungen) zählt ab {{detectable}} %. Der Rückgang liegt also nicht am Messrauschen.",

@@ -47,8 +47,8 @@ export function NumberField({
       </label>
       <div
         className={cn(
-          'mt-1.5 flex items-center border bg-surface-sunken focus-within:border-accent',
-          errors.length > 0 ? 'border-critical' : 'border-line',
+          'mt-1.5 flex items-center rounded-soft border bg-surface-sunken focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--focus)]',
+          errors.length > 0 ? 'border-critical' : 'border-line-strong',
         )}
       >
         <input

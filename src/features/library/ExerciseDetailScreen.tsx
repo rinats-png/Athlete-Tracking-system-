@@ -12,6 +12,7 @@ import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
 import { exerciseImageUrl } from '@/data/exerciseImages'
 import { useExerciseText, useLibrary } from './useLibrary'
 import { CoachPill, ComplexityDot } from './bits'
+import '../plan/terra-planning.css'
 
 /**
  * Übungsdetail: der kanonische Datensatz der Übungsdatenbank. Ausführung als
@@ -23,12 +24,12 @@ import { CoachPill, ComplexityDot } from './bits'
 export function ExerciseDetailScreen() {
   const { id } = useParams()
   const { t } = useTranslation()
-  const { exercises } = useLibrary()
+  const { exercises, exerciseError } = useLibrary()
   const e = exercises?.find((x) => x.id === id) ?? null
   const subs = useMemo(() => (e && exercises ? substitutes(e, exercises) : []), [e, exercises])
   const text = useExerciseText(e?.category, e?.id)
 
-  if (!exercises) return <p className="text-[14px] text-ink-secondary" data-testid="lib-loading">{t('lib.loading')}</p>
+  if (!exercises) return <p role="status" className="text-sm text-ink-secondary" data-testid="lib-loading">{t(exerciseError ? 'terraPlanning.plansUnavailable' : 'lib.loading')}</p>
   if (!e) return <EmptyState title={t('lib.notFound')} body={t('lib.notFoundBody')} />
   if (text === undefined) return <p className="text-[14px] text-ink-secondary" data-testid="lib-loading">{t('lib.loading')}</p>
   const x = text ?? { steps: [], cues: '', errors: '', muscles: '', abilities: '', sportsNote: '', transfer: '', sources: [], sportTransfer: null }
@@ -41,7 +42,7 @@ export function ExerciseDetailScreen() {
   }
 
   return (
-    <div data-testid="exercise-detail">
+    <div className="planning-layout" data-testid="exercise-detail">
       <ScreenHeader eyebrow={t(`lib.cat.${e.category}`)} title={e.name} intro={e.section} image={img} />
       <div className="mb-4 flex flex-wrap items-center gap-2 text-[12px]">
         <span className="inline-flex items-center gap-1.5 rounded-pill border border-line px-3 py-1"><ComplexityDot level={e.complexity} />{t(`lib.complexity.${e.complexity}`)}</span>
@@ -62,13 +63,13 @@ export function ExerciseDetailScreen() {
         <Row to={`/plan/hantelweg?ex=${encodeURIComponent(e.id)}`} testId="ex-bar-path" className="mb-4" lead={<RowThumb><Video aria-hidden /></RowThumb>} title={t('barPath.entry')} sub={t('barPath.entrySub')} />
       )}
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="planning-pair">
         <Panel data-testid="ex-steps">
           <PanelHeader title={t('lib.execution')} />
           <div className="px-4 pb-4">
             <ol className="space-y-2 text-[14px]">
               {x.steps.map((s, i) => (
-                <li key={i} className="flex gap-3"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-accent-quiet text-[12px] text-accent-text">{i + 1}</span><span>{s}</span></li>
+                <li key={i} className="flex gap-3 border-b border-line pb-2 last:border-b-0"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-accent-quiet text-[12px] text-accent-text">{i + 1}</span><span>{s}</span></li>
               ))}
             </ol>
             {x.cues && <p className="mt-3 text-[13px]"><span className="label-tag">{t('lib.cues')}</span><br />{x.cues}</p>}

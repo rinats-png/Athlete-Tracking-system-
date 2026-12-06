@@ -13,12 +13,18 @@ let exercises: Promise<LibraryExercise[]> | null = null
 let index: Promise<ProgramIndex> | null = null
 
 export function loadExercises(): Promise<LibraryExercise[]> {
-  exercises ??= import('./exerciseRegistry.json').then((m) => m.default as unknown as LibraryExercise[])
+  exercises ??= import('./exerciseRegistry.json').then((m) => m.default as unknown as LibraryExercise[]).catch((error: unknown) => {
+    exercises = null
+    throw error
+  })
   return exercises
 }
 
 export function loadProgramIndex(): Promise<ProgramIndex> {
-  index ??= import('./programIndex.json').then((m) => m.default as unknown as ProgramIndex)
+  index ??= import('./programIndex.json').then((m) => m.default as unknown as ProgramIndex).catch((error: unknown) => {
+    index = null
+    throw error
+  })
   return index
 }
 

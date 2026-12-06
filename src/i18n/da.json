@@ -1,4 +1,26 @@
 {
+  "terraAuth": {
+    "showPassword": "Vis tegn",
+    "hidePassword": "Skjul tegn"
+  },
+  "terra": {
+    "loading": "Indlæser …",
+    "routeError": "Siden er ikke tilgængelig lige nu",
+    "routeErrorHint": "Prøv igen, eller gå tilbage til I dag.",
+    "retry": "Prøv igen",
+    "offline": "Offline · Netværksfunktioner er midlertidigt utilgængelige.",
+    "resume": "Fortsæt træning",
+    "testNav": "Test",
+    "rest": "Planlagt hviledag",
+    "calendar": "Åbn kalender",
+    "latest": "Seneste måling",
+    "startValue": "Udgangsværdi",
+    "measurementDetails": "Vis måling",
+    "noMeasurement": "Din første måling vises her.",
+    "reduceMotion": "Reducer bevægelse",
+    "reduceMotionHint": "Ud over din systemindstilling",
+    "navSoundHint": "To bløde toner ved valg."
+  },
   "app": {
     "name": "Kydon",
     "tagline": "Præstationsdiagnostik",
@@ -1202,8 +1224,10 @@
   "change": {
     "title": "Ændring",
     "first": "Dette er din første måling i denne test. Fra den anden vises ændringen her.",
-    "sincePrevious": "mod målingen for {{days}} dage siden",
-    "unknownError": "Hvor meget dine værdier i denne test varierer fra dag til dag, vides endnu ikke. Efter {{count}} målinger mere kan appen sige, om en ændring overstiger den variation.",
+    "sincePrevious_one": "mod målingen for {{count}} dag siden",
+    "sincePrevious_other": "mod målingen for {{count}} dage siden",
+    "unknownError_one": "Hvor meget dine værdier i denne test varierer fra dag til dag, vides endnu ikke. Efter {{count}} måling mere kan appen sige, om en ændring overstiger den variation.",
+    "unknownError_other": "Hvor meget dine værdier i denne test varierer fra dag til dag, vides endnu ikke. Efter {{count}} målinger mere kan appen sige, om en ændring overstiger den variation.",
     "verdict": {
       "better": "Det er mere end nødvendigt for at fastslå en reel ændring: med din sædvanlige variation på {{error}} % i denne test (fra {{points}} målinger) tæller det fra {{detectable}} %. Fremgangen holder.",
       "worse": "Det er mere end nødvendigt for at fastslå en reel ændring: med din sædvanlige variation på {{error}} % (fra {{points}} målinger) tæller det fra {{detectable}} %. Faldet er altså ikke målestøj.",

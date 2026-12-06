@@ -1,4 +1,24 @@
 {
+  "terraPlanning": {
+    "source": {
+      "plan": "Fra planen",
+      "last": "Sidste træning",
+      "empty": "Intet mål",
+      "default": "Startværdi"
+    },
+    "moveUp": "Flyt op",
+    "moveDown": "Flyt ned",
+    "removed": "{{exercise}} fjernet",
+    "undo": "Fortryd",
+    "noEligiblePlan": "Ingen af de tilgængelige planer passer til dine oplysninger.",
+    "gearUnknown": "Det var ikke muligt at kontrollere planens udstyrskrav.",
+    "plansUnavailable": "Biblioteket kunne ikke indlæses. Kontrollér forbindelsen, og genindlæs siden.",
+    "catalogSearch": "Søg efter planer"
+  },
+  "terraDiagnostics": {
+    "catalogSearch": "Søg efter tests",
+    "catalogNoResults": "Ingen tests matcher denne søgning."
+  },
   "observation": {
     "title": "Observationer",
     "intro": "Tal, der ikke er præstation: restitution, omgivelser, sensorer, krop, screening. De registreres og vises over tid — men vurderes aldrig og indgår aldrig i præstationsprofilen.",
