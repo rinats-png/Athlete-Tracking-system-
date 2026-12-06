@@ -1,3 +1,4 @@
+import { EDITORIAL } from '@/data/atmosphereArt'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -68,7 +69,7 @@ export function DiagnosticsHub() {
 
       <Link
         to={main ? `/sport/${main.id}` : '/profil'}
-        className="scope-stone group grid min-h-44 overflow-hidden rounded-[var(--radius)] border border-line bg-surface sm:grid-cols-[1.2fr_0.8fr]"
+        className="mineral-surface group grid min-h-44 overflow-hidden rounded-[var(--radius)] border border-line bg-surface sm:grid-cols-[1.2fr_0.8fr]"
         data-testid="diag-my-sport"
       >
         <span className="flex flex-col justify-center p-5 sm:p-7">
@@ -76,7 +77,7 @@ export function DiagnosticsHub() {
           <span className="mt-1 text-[30px] leading-tight font-semibold tracking-[-0.045em] group-hover:underline">{t('diag.mySport')}</span>
           {main && (
             <span className="mt-4 flex flex-wrap items-center gap-3">
-              <progress max={Math.max(1, mainSlugs.length)} value={mainMeasured} aria-label={t('diag.measured', { n: mainMeasured, of: mainSlugs.length })} className="h-1.5 min-w-20 flex-1 accent-[var(--accent)]" />
+              <progress max={Math.max(1, mainSlugs.length)} value={mainMeasured} aria-label={t('diag.measured', { n: mainMeasured, of: mainSlugs.length })} className="h-1.5 min-w-20 flex-1" />
               <span className="text-xs text-ink-secondary">{t('diag.measured', { n: mainMeasured, of: mainSlugs.length })}</span>
             </span>
           )}
@@ -130,10 +131,10 @@ export function DiagnosticsHub() {
 
 /** Bild je Leistungsbereich (Kachel im Diagnostik-Einstieg). */
 const AREA_IMAGE: Record<Area, string> = {
-  strength: '/testbilder/U_deadlift.jpg',
-  endurance: '/testbilder/S_run_5k.webp',
-  power: '/testbilder/S_repeated_jump_15s.webp',
-  speed: '/testbilder/S_shuttle_5_10_5.webp',
+  strength: EDITORIAL.force,
+  endurance: EDITORIAL.endurance,
+  power: EDITORIAL.hybrid,
+  speed: EDITORIAL.endurance,
 }
 
 /** Sportkarte (Konzept §8): Name, Zahl der Tests, eigene Ergebnisse, offene Tests. */

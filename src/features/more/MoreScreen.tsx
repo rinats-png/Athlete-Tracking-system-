@@ -41,6 +41,7 @@ const GROUPS: { key: string; items: { key: string; to: string; label?: string }[
     items: [
       { key: 'diary', to: '/tagebuch' },
       { key: 'training', to: '/training' },
+      { key: 'competition', to: '/wettkampf', label: 'atmosphere.training.competition' },
       { key: 'load', to: '/belastung' },
       { key: 'cockpit', to: '/cockpit' },
       { key: 'fuel', to: '/fuel' },

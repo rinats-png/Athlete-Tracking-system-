@@ -1,4 +1,5 @@
 import { getTest, type TestDefinition } from '@/data/testCatalog'
+import type { EquipmentId } from '@/data/equipment'
 import { disciplineById } from '@/data/sportProfiles'
 import { axisById } from '@/data/profileAxes'
 import { referencesForTest } from '@/domain/testModel'
@@ -65,6 +66,17 @@ export interface NextTestInput {
 
 /** Nach wie vielen Tagen eine Messung als fällig gilt, wenn nichts anderes gesetzt ist. */
 export const DEFAULT_RETEST_DAYS = 42
+
+/** A suggestion must change a decision and be executable with confirmed equipment. */
+export function actionableTests(suggestions: NextTestSuggestion[], equipment?: EquipmentId[] | null): NextTestSuggestion[] {
+  const owned = equipment == null ? null : new Set(equipment)
+  return suggestions.filter((suggestion) => {
+    const test = getTest(suggestion.slug)
+    if (!test || test.setting === 'lab') return false
+    if (owned && !test.equipmentIds.every((group) => group.some((id) => owned.has(id)))) return false
+    return suggestion.reasons.some((reason) => reason === 'never_measured' || reason === 'overdue' || reason === 'questionable_last' || reason === 'feeds_weak_axis')
+  })
+}
 
 const WEIGHT = {
   never_measured: 3,

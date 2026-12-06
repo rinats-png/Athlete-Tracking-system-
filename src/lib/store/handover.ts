@@ -97,6 +97,11 @@ export function importAthlete(json: string, store: StoredData): HandoverOutcome 
   const taken = new Set(store.athletes.map((a) => a.id))
   const athlete: StoredAthlete = {
     ...incoming,
+    benchmarks: incoming.benchmarks ?? [],
+    competitionLab: incoming.competitionLab ?? null,
+    routines: incoming.routines ?? [],
+    routineHistory: incoming.routineHistory ?? [],
+    trainingContext: incoming.trainingContext ?? null,
     id: taken.has(incoming.id) ? newId() : incoming.id,
     // Ein übergebener Athlet ist nicht archiviert — sonst käme er an und
     // wäre unsichtbar.

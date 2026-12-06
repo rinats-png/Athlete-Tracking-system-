@@ -32,7 +32,7 @@ export function ConsentPanel() {
   const rows = allConsents(health)
 
   return (
-    <Panel className="scope-stone kydon-data" data-testid="health-consent">
+    <Panel className="mineral-surface kydon-data" data-testid="health-consent">
       <PanelHeader title={t('health.consent.title')} subtitle={t('health.consent.subtitle', { version: HEALTH_CONSENT_VERSION })} />
       <div className="px-4 py-3">
         <p className="max-w-[62ch] text-[13px] leading-relaxed text-ink-secondary">{t('health.consent.intro')}</p>

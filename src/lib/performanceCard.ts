@@ -1,4 +1,4 @@
-import terra from '../../design/terra/tokens.json'
+import atmosphere from '../../design/atmosphere/tokens.json'
 /**
  * Die Karte zum Weitergeben.
  *
@@ -54,18 +54,18 @@ export const CARD_WIDTH = 1080
 export const CARD_HEIGHT = 1350
 
 /* Die teilbare Karte nutzt Kalkstein unabhängig vom App-Theme. */
-const stone = terra.themes.light
-const INK = stone.ink
-const INK_SECONDARY = stone.secondary
-const MUTED = stone.muted
-const PAPER = stone.bg
-const SURFACE = stone.paper
-const LINE = stone.line
-const GRID = stone.line
-const ACCENT = stone.primary
-const ACCENT_GLOW = stone.data
-const GOOD = stone.good
-const CRITICAL = stone.bad
+const mineral = atmosphere.themes.light
+const INK = mineral.ink
+const INK_SECONDARY = mineral.secondary
+const MUTED = mineral.muted
+const PAPER = mineral.bg0
+const SURFACE = mineral.surface
+const LINE = mineral.line
+const GRID = mineral.line
+const ACCENT = mineral.accentText
+const ACCENT_GLOW = mineral.data
+const GOOD = mineral.good
+const CRITICAL = mineral.bad
 
 /* Dieselbe Schriftlogik wie in theme.css: die Anzeige-Schrift ist eine
    Kondensschrift, Zahlen laufen in Mono. Ist die Schrift auf dem Gerät nicht

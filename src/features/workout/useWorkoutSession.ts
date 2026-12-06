@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef } from 'react'
 import { parseActiveWorkout, pauseWorkout, resumeWorkout, startWorkout, touchWorkout, validPlannedMin, workoutElapsedS, type ActiveWorkout, type WorkoutKind } from '@/domain/activeWorkout'
 import { readActiveWorkout, useActiveWorkout, writeActiveWorkout } from '@/lib/activeWorkout'
 import { useWakeLock } from '@/lib/useWakeLock'
+import type { IntervalResult, TimedBlockOutcome } from '@/domain/timedBlockResult'
 import { useTicker } from './useTicker'
 
 export interface WorkoutBlockResult {
@@ -10,14 +11,20 @@ export interface WorkoutBlockResult {
   distanceM: number | null
   rounds?: number | null
   reps?: number | null
+  elapsedS?: number
+  timeCapReached?: boolean
+  outcome?: TimedBlockOutcome
+  intervals?: IntervalResult[]
 }
+
+const canHostBlock = (workout: ActiveWorkout | null) => workout?.kind === 'plan' || (workout?.kind === 'free' && workout.path === '/plan/frei')
 
 /** Das Haupttraining wird als Teil des einen laufenden Zwischenstands mitgeführt. */
 export function plannedHandoff(workout: ActiveWorkout): ActiveWorkout | null {
   if (workout.kind !== 'clock' && workout.kind !== 'run') return null
   const data = workout.data as { back?: string | null; parentWorkout?: unknown } | null
   const parent = parseActiveWorkout(data?.parentWorkout)
-  return parent?.kind === 'plan' && parent.path === data?.back ? parent : null
+  return parent && canHostBlock(parent) && parent.path === data?.back ? parent : null
 }
 
 /**
@@ -43,7 +50,7 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
     return input.instanceId == null || data?.session?.id === input.instanceId
   }, [input.path, input.instanceId])
   const mine = belongsHere(active) ? active : null
-  const matchesParent = (w: ActiveWorkout | null) => w?.kind === 'plan' && w.path === input.parentPath
+  const matchesParent = (w: ActiveWorkout | null) => canHostBlock(w) && w?.path === input.parentPath
   const conflict = active != null && mine == null && !matchesParent(active)
   const started = useRef(false)
 

@@ -225,8 +225,15 @@ export const SLUG_IMAGE_KEYS: ReadonlySet<string> = new Set([
   'weighted_pull_up_1rm',
 ])
 
-export function testImageUrl(key: string): string | null {
+export function archivedTestImageUrl(key: string): string | null {
   const n = TEST_IMAGE_NUMBER[key]
   if (n) return `/testbilder/T${String(n).padStart(3, '0')}.webp`
   return SLUG_IMAGE_KEYS.has(key) ? `/testbilder/S_${key}.webp` : null
+}
+
+// Technique imagery is published only after rights and protocol review.
+const REVIEWED_TEST_PHOTOS: Readonly<Record<string, string>> = {}
+
+export function testImageUrl(key: string): string | null {
+  return REVIEWED_TEST_PHOTOS[key] ?? null
 }

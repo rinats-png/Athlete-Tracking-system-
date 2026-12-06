@@ -36,10 +36,12 @@ export function ProgramDetailScreen() {
   const { id } = useParams()
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const { data, saveTrainingBlock, trainingBlocks } = useAppData()
+  const { activeAthleteId, data, activateTrainingBlock, trainingBlocks } = useAppData()
   const active = trainingBlocks.find((b) => b.status === 'active') ?? null
   const { discipline, name: sport } = useMySport()
-  const [replace, setReplace] = useState(false)
+  const [expectedReplacement, setExpectedReplacement] = useState<typeof active>(null)
+  const [adoptError, setAdoptError] = useState(false)
+  const replace = active != null && active === expectedReplacement
   const { index, exercises, indexError, exerciseError } = useLibrary()
   const weeks = usePlanWeeks(id)
   const plan = index?.plans.find((p) => p.plan_id === id) ?? null
@@ -57,11 +59,11 @@ export function ProgramDetailScreen() {
   const tests = plan.retest.test_ids.map((tid) => index.tests.find((x) => x.test_id === tid)).filter((x): x is NonNullable<typeof x> => !!x)
   const current = weeks.find((w) => w.week === week) ?? weeks[0]
   const adopt = () => {
+    setAdoptError(false)
     // Laufender Block: erst beim zweiten Tipp beenden — er bleibt als abgeschlossen zur Ansicht.
-    if (active && !replace) return setReplace(true)
+    if (active && !replace) return setExpectedReplacement(active)
     const block = materializePlan(plan, weeks, index, exercises, { id: newId(), startDay: nextMonday(startDay), now: new Date().toISOString(), disciplineId: data.profile.disciplineId ?? null })
-    if (active) saveTrainingBlock({ ...active, status: 'closed' })
-    saveTrainingBlock(block)
+    if (!activateTrainingBlock(block, activeAthleteId, active)) return setAdoptError(true)
     navigate('/plan/block')
   }
 
@@ -82,10 +84,12 @@ export function ProgramDetailScreen() {
           <div className="space-y-3 px-4 py-4">
             <label className="block text-sm font-medium">{t('prog.start')}<input type="date" value={startDay} min={today} onChange={(e) => setStartDay(e.target.value || today)} className={field} data-testid="prog-start" /></label>
             <p className="text-sm text-ink-secondary">{t('prog.startNote', { day: nextMonday(startDay) })}</p>
+            <p className="text-sm text-ink-secondary">{t('atmosphere.adoption.allWeeks')}</p>
+            {adoptError && <p role="alert" data-testid="prog-adopt-error" className="text-sm text-critical">{t('atmosphere.adoption.saveError')}</p>}
             {replace && <p className="text-sm" role="status" data-testid="prog-replace-note">{t('prog.replaceNote')}</p>}
             <div className="flex flex-wrap gap-2">
               <Button type="button" onClick={adopt} variant="primary" data-testid="prog-adopt-button">{t(active ? (replace ? 'prog.replaceConfirm' : 'prog.replaceButton') : 'prog.adoptButton')}</Button>
-              {replace && <Button type="button" variant="ghost" onClick={() => setReplace(false)}>{t('actions.cancel')}</Button>}
+              {replace && <Button type="button" variant="ghost" onClick={() => setExpectedReplacement(null)}>{t('actions.cancel')}</Button>}
             </div>
           </div>
         </Panel>

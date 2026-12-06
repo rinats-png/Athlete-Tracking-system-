@@ -62,4 +62,4 @@ export function startSuggestions(session: Pick<StoredPlannedSession, 'blocks'>):
 }
 
 /** Nur Rückwege in den Player sind erlaubt — kein offener Sprung irgendwohin. */
-export const safeBack = (back: string | null): string | null => (back && /^\/plan\/heute(\?[\w=&%.|:-]*)?$/.test(back) ? back : null)
+export const safeBack = (back: string | null): string | null => (back && (back === '/plan/frei' || /^\/plan\/heute(\?[\w=&%.|:-]*)?$/.test(back)) ? back : null)

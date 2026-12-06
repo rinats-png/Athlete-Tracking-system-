@@ -9,6 +9,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
 import { BenchmarkRow, percentileLabel } from '@/features/shared/BenchmarkRow'
 import { GoalBlock } from '@/features/shared/GoalBlock'
+import { GoalSignals } from '@/features/shared/GoalSignals'
 import { ReferenceSpectrum, type SpectrumMark } from '@/components/signature/ReferenceSpectrum'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf } from '@/features/shared/profileContext'
@@ -18,8 +19,8 @@ import { rateResult } from '@/domain/rating'
 import { GroupStandingPanel, MeaningPanel } from './MeaningPanel'
 import { MetricMeaning, ShareLine, TargetPanel } from './TargetAndShare'
 import { assessQuality } from '@/domain/dataQuality'
-import { nextTests } from '@/domain/nextTest'
-import { changeReport, missingForError, type ChangeReport } from '@/domain/change'
+import { actionableTests, nextTests } from '@/domain/nextTest'
+import { changeReport, MIN_POINTS_FOR_ERROR, type ChangeReport } from '@/domain/change'
 import { formulaFor } from '@/domain/formulaRegistry'
 import { formatDate, formatNumber } from '@/lib/format'
 import { formatMetricValue, formatResultValue } from '@/lib/resultView'
@@ -27,6 +28,7 @@ import { preparePhoto, type PhotoError } from '@/lib/photo'
 import { EditResultPanel } from './EditResultPanel'
 import type { ReferenceComparison } from '@/data/references'
 import { pick } from '@/i18n/pick'
+import { recordedMetric } from '@/lib/metrics/derive'
 
 /**
  * Die Ergebnisanalyse (Konzept §15–§18).
@@ -41,7 +43,7 @@ export function ResultScreen() {
   const { id = '' } = useParams()
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, setResultPhoto } = useAppData()
+  const { data, setResultPhoto, trainingContext } = useAppData()
   const result = data.results.find((r) => r.id === id) ?? null
   const test = result ? getTest(result.testSlug) : undefined
   const context = ratingContextOf(data.profile)
@@ -49,7 +51,7 @@ export function ResultScreen() {
   const quality = result ? assessQuality(result) : null
   const suggestions = useMemo(
     () =>
-      nextTests({
+      actionableTests(nextTests({
         disciplineId: data.profile.disciplineId,
         additionalDisciplineIds: data.profile.additionalDisciplineIds,
         goalKey: data.profile.goalKey,
@@ -57,8 +59,8 @@ export function ResultScreen() {
         birthDate: data.profile.birthDate,
         reminderIntervalDays: data.profile.reminderIntervalDays,
         results: data.results,
-      }),
-    [data.profile, data.results],
+      }), trainingContext?.testGear),
+    [data.profile, data.results, trainingContext],
   )
 
   if (!result || !test || !rating) {
@@ -77,7 +79,7 @@ export function ResultScreen() {
   const all = [...(primary ? [primary] : []), ...rating.alternatives]
   const next = suggestions.find((s) => s.slug !== test.slug) ?? null
   const nextTest = next ? getTest(next.slug) : null
-  const value = (key: string) => result.metrics[key] ?? result.values[key] ?? null
+  const value = (key: string) => recordedMetric(result, key)
 
   return (
     <>
@@ -90,7 +92,7 @@ export function ResultScreen() {
       <ScreenHeader eyebrow={t('result.eyebrow')} title={pick(test.name, locale)} intro={t('result.measuredOn', { date: formatDate(result.performedAt, locale) })} />
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <Panel className="scope-stone lg:col-span-2">
+        <Panel className="mineral-surface lg:col-span-2">
           <PanelHeader title={t('result.yourValue')} />
           <div className="px-4 py-5">
             {/* Der Messwert ist der Held der Oberfläche — vor Überschrift,
@@ -108,10 +110,10 @@ export function ResultScreen() {
                 {t('result.dataQuality')}: {t(`quality.status.${quality.status}`)} — {quality.reasons.map((r) => t(r)).join(' ')}
               </p>
             )}
-            {test.derivedMetrics.some((key) => result.metrics[key] != null) && (
+            {test.derivedMetrics.some((key) => value(key) != null) && (
               <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 border-t border-line pt-3 text-[12px]">
                 {test.derivedMetrics
-                  .filter((key) => result.metrics[key] != null)
+                  .filter((key) => value(key) != null)
                   .map((key) => (
                     <div key={key} className="contents">
                       <dt className="text-ink-muted">
@@ -120,7 +122,7 @@ export function ResultScreen() {
                           <span className="ml-1 text-[10px] uppercase">{t('tests.provisional')}</span>
                         )}
                       </dt>
-                      <dd className="readout text-right">{formatMetricValue(key, result.metrics[key], locale, 2)}</dd>
+                      <dd className="readout text-right">{formatMetricValue(key, value(key)!, locale, 2)}</dd>
                     </div>
                   ))}
               </dl>
@@ -128,7 +130,7 @@ export function ResultScreen() {
             {result.notes && <p className="mt-3 text-[12px] text-ink-secondary">{t('result.note')}: {result.notes}</p>}
             <ProtocolLine protocol={result.protocol} />
           </div>
-          <ChangeBlock change={change} missing={missingForError(data.results, result.testSlug, result.context?.equipment ?? null)} />
+          <ChangeBlock change={change} missing={Math.max(0, MIN_POINTS_FOR_ERROR - change.points)} />
           <GoalBlock testSlug={result.testSlug} />
           <PhotoBlock
             photo={result.photo}
@@ -141,7 +143,7 @@ export function ResultScreen() {
           </div>
       <div className="flex flex-wrap items-center gap-2 border-t border-line px-4 py-4">
         {nextTest && (
-          <Button asChild variant="primary" size="sm">
+          <Button asChild variant="ghost" size="sm">
             <Link to={`/tests/${nextTest.slug}/details`}>
               {t('result.next')}: {pick(nextTest.name, locale)}
               <ArrowRight size={13} aria-hidden />
@@ -160,6 +162,10 @@ export function ResultScreen() {
         </Button>
       </div>
         </Panel>
+
+        <div className="lg:col-span-2">
+          <GoalSignals profile={data.profile} results={data.results} testSlug={test.slug} evidence={result} />
+        </div>
 
         <Panel>
           <PanelHeader title={t('result.comparison')} subtitle={primary ? pick(primary.entry.cohortLabel, locale) : undefined} />
@@ -403,7 +409,7 @@ function ChangeBlock({ change, missing }: { change: ChangeReport; missing: numbe
     return (
       <div className="border-t border-line px-4 py-3">
         <span className="label-tag">{t('change.title')}</span>
-        <p className="mt-1 text-[13px] text-ink-secondary">{t('change.first')}</p>
+        <p className="mt-1 text-[13px] text-ink-secondary">{t(change.incompatibility ? `intelligence.state.${change.incompatibility}` : 'change.first')}</p>
       </div>
     )
   }

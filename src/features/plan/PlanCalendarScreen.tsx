@@ -44,8 +44,15 @@ const keyOf = (o: Pick<Occurrence, 'session' | 'planned'>) => `${o.session.id}|$
 /** Ein Anlass neben den Einheiten: Wettkampf, Testtag, Diagnostiktermin, fällige Nachmessung. */
 function EventChip({ e }: { e: CalendarEvent }) {
   const { t } = useTranslation()
-  const text = e.kind === 'retest' ? t(e.overdue ? 'cal.ev.retestOverdue' : 'cal.ev.retest', { n: e.count }) : e.label ? `${t(`cal.ev.${e.kind}`)}: ${e.label}` : t(`cal.ev.${e.kind}`)
-  const to = e.kind === 'test_day' ? `/trainer/testtag/${e.ref}` : e.kind === 'assessment' ? `/diagnostik/${e.ref}` : e.kind === 'retest' ? '/verlauf/erinnerungen' : null
+  const labelKey = e.kind === 'benchmark_retest' ? 'benchmarkTraining.retest' :
+    e.kind === 'pathway_retest' ? 'competitionLab.retestPlan' : `cal.ev.${e.kind}`
+  const text = e.kind === 'retest' ? t(e.overdue ? 'cal.ev.retestOverdue' : 'cal.ev.retest', { n: e.count }) :
+    [t(labelKey), e.label].filter(Boolean).join(' · ')
+  const to = {
+    test_day: `/trainer/testtag/${e.ref}`, assessment: `/diagnostik/${e.ref}`,
+    retest: '/verlauf/erinnerungen', benchmark_retest: `/plan/benchmarks?benchmark=${encodeURIComponent(e.ref ?? '')}`,
+    pathway_retest: `/plan/pfade#pathway-${encodeURIComponent(e.ref ?? '')}`, competition: null,
+  }[e.kind]
   const cls = cn('inline-flex min-h-9 items-center rounded-pill border px-3 text-[12px]', e.kind === 'competition' ? 'border-warning text-warning' : e.overdue ? 'border-warning' : 'border-accent text-accent-text')
   return to ? <Link to={to} data-testid={`cal-ev-${e.kind}`} className={cls}>{text}</Link> : <span data-testid={`cal-ev-${e.kind}`} className={cls}>{text}</span>
 }
@@ -86,7 +93,7 @@ function Card({ o, picked, missed, onPick }: { o: Occurrence; picked: boolean; m
 export function PlanCalendarScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { trainingBlocks, saveTrainingBlock: saveLocal, testDays, data } = useAppData()
+  const { trainingBlocks, saveTrainingBlock: saveLocal, testDays, data, benchmarks, competitionLab } = useAppData()
   // Zugewiesener Block: Verschiebungen dem Trainer melden, wenn der Athlet es freigegeben hat (Bereich 17).
   const saveTrainingBlock = (b: StoredTrainingBlock) => {
     saveLocal(b)
@@ -195,7 +202,13 @@ export function PlanCalendarScreen() {
   }
 
   const monday = mondayOf(shown)
-  const eventSources = { competition: data.profile.competition, testDays, assessments: data.assessments, results: data.results, settings: reminderSettingsOf(data.profile) }
+  const eventSources = {
+    competition: data.profile.competition, testDays, assessments: data.assessments, results: data.results,
+    settings: reminderSettingsOf(data.profile),
+    benchmarkRetests: benchmarks.flatMap((entry) => entry.retestOn ? [{ id: entry.id, date: entry.retestOn, title: entry.title }] : []),
+    pathwayRetests: competitionLab?.pathways.flatMap((entry) => entry.retestOn && !entry.retestedOn ?
+      [{ id: entry.id, date: entry.retestOn, title: entry.title }] : []),
+  }
   const week = block ? blockWeek(block, monday) : null
   const weekLabel = typeof week === 'number' && block ? t('cal.weekOf', { n: week, of: block.weeks }) : week == null ? t('cal.v.week') : week === 'before' ? t('cal.beforeBlock') : t('cal.afterBlock')
   const warnings = block && picked && target && !series ? moveWarnings(block, picked.session.id, picked.planned, target) : []

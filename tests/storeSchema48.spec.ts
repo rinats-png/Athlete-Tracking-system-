@@ -46,7 +46,6 @@ const barResult = {
 
 test.describe('Schema 48: Fachlogik', () => {
   test('Migration 47 → 48: neue Felder leer, bestehende RPE bleibt, nichts abgewiesen', () => {
-    expect(CURRENT_SCHEMA_VERSION).toBe(48)
     const old = emptyData() as any
     old.version = 47
     delete old.athletes[0].motionEntries
@@ -56,16 +55,16 @@ test.describe('Schema 48: Fachlogik', () => {
     const up = parseStoredData(old)
     expect(up.report.migratedFrom).toBe(47)
     expect(up.report.rejected).toEqual([])
-    expect(up.data!.version).toBe(48)
+    expect(up.data!.version).toBe(CURRENT_SCHEMA_VERSION)
     const a = up.data!.athletes[0]
     expect(a.motionEntries).toEqual([])
     expect(a.coachMaxAge).toEqual({ defaultDays: null, perTest: {} })
     expect(a.diary[0].sessions[0]).toMatchObject({ rpe: 6 })
     expect(a.diary[0].sessions[0].rpeNotRecorded).toBeUndefined()
     expect(a.trainingBlocks[0].ownBounds).toBeUndefined()
-    // Ein sehr alter Stand läuft durch die ganze Kette bis 48.
+    // Ein sehr alter Stand läuft durch die ganze Kette bis zum aktuellen Schema.
     const ancient = parseStoredData({ ...emptyData(), version: 30 })
-    expect(ancient.data!.version).toBe(48)
+    expect(ancient.data!.version).toBe(CURRENT_SCHEMA_VERSION)
   })
 
   test('RPE «nicht erfasst»: null mit Kennzeichen gültig, keine Last; 0 bleibt ungültig', () => {
@@ -158,7 +157,7 @@ test.describe('Schema 48: Gerät und Bildschirm', () => {
       bounds: localStorage.getItem('kydon.ownBounds.v1'),
       maxAge: localStorage.getItem('kydon.coachMaxAge.v1'),
     }))
-    expect(after.data.version).toBe(48)
+    expect(after.data.version).toBe(CURRENT_SCHEMA_VERSION)
     expect(after.data.athletes[0].trainingBlocks[0].ownBounds).toEqual({ 's1:0': { sets: [3, 6] } })
     expect(after.data.athletes[0].coachMaxAge).toEqual({ defaultDays: 60, perTest: { cooper_12min: 200 } })
     expect(after.bounds).toBeNull()

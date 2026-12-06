@@ -1,5 +1,6 @@
 import type { StoredResult } from '@/lib/store/localStore'
 import { getTest } from '@/data/testCatalog'
+import { comparableResults, deviceOf } from '@/domain/change'
 
 /**
  * Datenqualität je Ergebnis.
@@ -55,7 +56,7 @@ export function assessQuality(result: StoredResult): QualityAssessment {
   }
 
   const reps = result.values.reps
-  if (reps != null && reps > 10) {
+  if (test.derivedMetrics.includes('one_rm_kg') && (result.values.loadKg ?? 0) > 0 && reps != null && reps > 10) {
     reasons.push('quality.estimatedFromManyReps')
     status = 'questionable'
   }
@@ -78,8 +79,8 @@ function isMaximalTest(slug: string): boolean {
  * markiert — ein echter Leistungssprung sieht statistisch aus wie ein Tippfehler.
  */
 export function isOutlier(result: StoredResult, history: StoredResult[]): boolean {
-  const previous = history
-    .filter((r) => r.testSlug === result.testSlug && r.id !== result.id && r.score != null)
+  const previous = comparableResults(history, result.testSlug, deviceOf(result), result)
+    .filter((r) => r.id !== result.id && r.performedAt < result.performedAt)
     .map((r) => r.score as number)
 
   if (previous.length < 3 || result.score == null) return false

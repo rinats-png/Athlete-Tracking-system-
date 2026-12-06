@@ -8,6 +8,7 @@ import { Disclosure, Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { sessionName } from '@/features/plan/planText'
 import { planMode } from '@/domain/planMode'
 import { addDays, blockWeek, calendarDays, missedOccurrences, mondayOf, occurrences, openOccurrencesOn } from '@/domain/trainingBlock'
+import { TrainingPhoto } from '@/components/signature/TrainingPhoto'
 import { sessionImage } from '@/data/visuals'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -29,6 +30,7 @@ import { cn } from '@/lib/utils'
 const ReviewChip = lazy(() => import('@/features/plan/ReviewMark').then((m) => ({ default: m.ReviewChip })))
 // Die vier Schnellstarts ebenso; der Platzhalter hält ihre Höhe, damit nichts springt.
 const QuickStarts = lazy(() => import('./QuickStarts'))
+const GoalSignals = lazy(() => import('@/features/shared/GoalSignals').then((m) => ({ default: m.GoalSignals })))
 const quickFallback = (className: string) => <div className={`${className} h-[106px]`} aria-hidden />
 
 /** Fällige Aufgaben, persönliche Messpunkte und Termine aus dem Athletenbestand. */
@@ -39,10 +41,10 @@ export function confidenceTone(level: ConfidenceLevel): string {
 export function AthleteToday() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, workouts, trainingBlocks } = useAppData()
+  const { data, workouts, trainingBlocks, trainingContext } = useAppData()
   const activeWorkout = useActiveWorkout()
   const [selectedDay, setSelectedDay] = useState<string | null>(null)
-  const today = useMemo(() => athleteToday({ profile: data.profile, results: data.results, workouts }), [data.profile, data.results, workouts])
+  const today = useMemo(() => athleteToday({ profile: data.profile, results: data.results, workouts, trainingContext }), [data.profile, data.results, workouts, trainingContext])
   const discipline = disciplineById(data.profile.disciplineId)
   const hour = new Date().getHours()
   const greeting = hour < 11 ? 'morning' : hour < 18 ? 'day' : 'evening'
@@ -52,7 +54,8 @@ export function AthleteToday() {
 
   // Der Plan des Tages (aktiver Block): heute offen, zuletzt verpasst, als Nächstes.
   const day = new Date().toISOString().slice(0, 10)
-  const block = planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off' ? null : trainingBlocks.find((b) => b.status === 'active') ?? null
+  const plansEnabled = planMode(import.meta.env?.VITE_TRAINING_PLAN) !== 'off'
+  const block = plansEnabled ? trainingBlocks.find((b) => b.status === 'active') ?? null : null
   const plan = useMemo(() => {
     if (!block) return null
     const open = openOccurrencesOn(block, day)[0] ?? null
@@ -91,6 +94,8 @@ export function AthleteToday() {
               ? { title: pick(nextTest.name, locale), label: t('athleteToday.next.open'), link: `/tests/${nextTest.slug}/details` }
               : !today.hasData
                 ? { title: t('overview.startTests'), label: t('nav.diagnostics'), link: '/diagnostik' }
+                : !block && plansEnabled && discipline
+                  ? { title: t('atmosphereToday.prepareTraining'), label: t('nav.athletePlan'), link: '/plan' }
                 : { title: t('quickStart.freeTitle'), label: t('quickStart.start'), link: '/plan/frei/neu' }
 
   return (
@@ -102,6 +107,59 @@ export function AthleteToday() {
         </p>
         <h1 className="kydon-title">{t(`athleteToday.greeting.${greeting}`, { name: name ? `, ${name}` : '' })}</h1>
       </header>
+
+      <div className="kydon-workbench">
+        <section className="kydon-stage scope-dark relative isolate grid min-h-[12rem] content-end gap-3 overflow-hidden p-4 sm:p-6" data-testid="today-session">
+          <TrainingPhoto className="kydon-stage__art" />
+          <p className="text-[13px] font-medium text-accent-text">
+            {plan?.open && !activeWorkout ? t('look.today.label') : t('athleteToday.nextTitle')}
+            {plan?.open?.time && !activeWorkout && <span data-testid="today-time">{` · ${t('cal.time.at', { time: plan.open.time })}`}</span>}
+          </p>
+          <h2 className="text-[26px] leading-tight font-bold sm:text-[30px]">{action.title}</h2>
+          {plan?.open && !activeWorkout ? (
+            <div className="space-y-2 text-sm text-ink-secondary">
+              <p>{t(`plan.intent.${plan.open.session.primaryIntent}`)}
+                {plan.open.session.plannedDurationMin != null && ` · ${t('athleteToday.session.minutes', { minutes: plan.open.session.plannedDurationMin })}`}
+              </p>
+              <Suspense fallback={null}><ReviewChip block={block} session={plan.open.session} onImage testId="today-unreviewed" /></Suspense>
+            </div>
+          ) : nextTest && action.link.endsWith('/details') && today.nextTest ? (
+            <p className="text-sm text-ink-secondary">{t(`overview.reasons.${today.nextTest.reasons[0] ?? 'core'}`)}</p>
+          ) : null}
+          <Button asChild size="lg" variant="primary" className="mt-1 w-full sm:w-fit sm:justify-self-start">
+            <Link to={action.link} data-testid={action.link.startsWith('/plan/heute') ? 'today-go' : action.link === '/plan/frei/neu' ? 'today-start-training' : 'today-primary'}>
+              {action.link.startsWith('/plan/heute') ? <Play size={16} aria-hidden /> : <ArrowRight size={16} aria-hidden />}
+              {action.label}
+            </Link>
+          </Button>
+        </section>
+
+        <section className="kydon-data mineral-surface space-y-3" aria-labelledby="today-goal-title">
+          <h2 id="today-goal-title" className="text-lg font-semibold">{goalTest ? t('goal.title') : t('terra.latest')}</h2>
+          {goalTest ? (
+            <>
+              <p className="text-[13px] font-medium text-ink-secondary">{pick(goalTest.name, locale)}</p>
+              <dl className="grid grid-cols-3 gap-2">
+                {[{ label: t('terra.startValue'), value: goal ? goalValue(goal.start) : '–' },
+                  { label: t('terra.latest'), value: goal ? goalValue(goal.current) : '–' },
+                  { label: t('goal.title'), value: goalValue(data.profile.testGoals[goalTest.slug]) }].map(({ label, value }) => (
+                  <div key={label} className="min-w-0">
+                    <dt className="text-[12px] text-ink-secondary">{label}</dt>
+                    <dd className="readout break-words font-medium">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <Link to={`/verlauf/test/${goalTest.slug}`} className="kydon-button text-accent-text underline-offset-4 hover:underline">{t('athleteToday.changes.all')} <ArrowRight className="ml-1" size={16} aria-hidden /></Link>
+            </>
+          ) : lastResult ? (
+            <>
+              <p className="text-[13px] font-medium text-ink-secondary">{testName(lastResult.testSlug)}</p>
+              <p className="readout text-[clamp(1.7rem,5vw,2.4rem)] leading-tight font-medium">{formatResultValue(lastResult, locale, data.profile.unitSystem)}</p>
+              <Link to={`/ergebnis/${lastResult.id}`} className="kydon-button text-accent-text underline-offset-4 hover:underline">{t('terra.measurementDetails')} <ArrowRight className="ml-1" size={16} aria-hidden /></Link>
+            </>
+          ) : <p className="text-sm text-ink-secondary">{t('terra.noMeasurement')}</p>}
+        </section>
+      </div>
 
       <ol className="kydon-week" aria-label={t('athleteToday.week.link')}>
         {Array.from({ length: 7 }, (_, index) => {
@@ -136,60 +194,9 @@ export function AthleteToday() {
         )}
       </Sheet>
 
-      <div className="kydon-workbench">
-        <section className="kydon-stage scope-dark relative isolate grid min-h-[12rem] content-end gap-3 overflow-hidden p-4 sm:p-6" data-testid="today-session">
-          {plan?.open && !activeWorkout && (
-            <img src={sessionImage(plan.open.session) ?? undefined} alt="" decoding="async" className="kydon-stage__art" />
-          )}
-          <p className="text-[13px] font-medium text-accent-text">
-            {plan?.open && !activeWorkout ? t('look.today.label') : t('athleteToday.nextTitle')}
-            {plan?.open?.time && !activeWorkout && <span data-testid="today-time">{` · ${t('cal.time.at', { time: plan.open.time })}`}</span>}
-          </p>
-          <h2 className="text-[26px] leading-tight font-bold sm:text-[30px]">{action.title}</h2>
-          {plan?.open && !activeWorkout ? (
-            <div className="space-y-2 text-sm text-ink-secondary">
-              <p>{t(`plan.intent.${plan.open.session.primaryIntent}`)}
-                {plan.open.session.plannedDurationMin != null && ` · ${t('athleteToday.session.minutes', { minutes: plan.open.session.plannedDurationMin })}`}
-              </p>
-              <Suspense fallback={null}><ReviewChip block={block} session={plan.open.session} onImage testId="today-unreviewed" /></Suspense>
-            </div>
-          ) : nextTest && action.link.endsWith('/details') && today.nextTest ? (
-            <p className="text-sm text-ink-secondary">{t(`overview.reasons.${today.nextTest.reasons[0] ?? 'core'}`)}</p>
-          ) : null}
-          <Button asChild size="lg" variant="primary" className="mt-1 w-full sm:w-fit sm:justify-self-start">
-            <Link to={action.link} data-testid={action.link.startsWith('/plan/heute') ? 'today-go' : action.link === '/plan/frei/neu' ? 'today-start-training' : 'today-primary'}>
-              {action.link.startsWith('/plan/heute') ? <Play size={16} aria-hidden /> : <ArrowRight size={16} aria-hidden />}
-              {action.label}
-            </Link>
-          </Button>
-        </section>
-
-        <section className="kydon-data scope-stone space-y-3" aria-labelledby="today-goal-title">
-          <h2 id="today-goal-title" className="text-lg font-semibold">{goalTest ? t('goal.title') : t('terra.latest')}</h2>
-          {goalTest ? (
-            <>
-              <p className="text-[13px] font-medium text-ink-secondary">{pick(goalTest.name, locale)}</p>
-              <dl className="grid grid-cols-3 gap-2">
-                {[{ label: t('terra.startValue'), value: goal ? goalValue(goal.start) : '–' },
-                  { label: t('terra.latest'), value: goal ? goalValue(goal.current) : '–' },
-                  { label: t('goal.title'), value: goalValue(data.profile.testGoals[goalTest.slug]) }].map(({ label, value }) => (
-                  <div key={label} className="min-w-0">
-                    <dt className="text-[12px] text-ink-secondary">{label}</dt>
-                    <dd className="readout break-words font-medium">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <Link to={`/verlauf/test/${goalTest.slug}`} className="kydon-button text-accent-text underline-offset-4 hover:underline">{t('athleteToday.changes.all')} <ArrowRight className="ml-1" size={16} aria-hidden /></Link>
-            </>
-          ) : lastResult ? (
-            <>
-              <p className="text-[13px] font-medium text-ink-secondary">{testName(lastResult.testSlug)}</p>
-              <p className="readout text-[clamp(1.7rem,5vw,2.4rem)] leading-tight font-medium">{formatResultValue(lastResult, locale, data.profile.unitSystem)}</p>
-              <Link to={`/ergebnis/${lastResult.id}`} className="kydon-button text-accent-text underline-offset-4 hover:underline">{t('terra.measurementDetails')} <ArrowRight className="ml-1" size={16} aria-hidden /></Link>
-            </>
-          ) : <p className="text-sm text-ink-secondary">{t('terra.noMeasurement')}</p>}
-        </section>
-      </div>
+      {(goalTest || (discipline && data.results.length > 0)) && (
+        <Suspense fallback={null}><GoalSignals profile={data.profile} results={data.results} limit={2} /></Suspense>
+      )}
 
       <div className="kydon-workbench">
         <Suspense fallback={quickFallback('')}>
@@ -287,7 +294,7 @@ export function AthleteToday() {
       <RowGroup>
         <Row testId="today-confidence" to="/performance" title={t('athleteToday.confidenceLabel')} value={t(`performance.level.${today.confidence.level}`)} />
         <Row testId="today-coverage" to="/diagnostik" title={t('athleteToday.coverageLabel')} value={today.coverage ? `${today.coverage.measured}/${today.coverage.total}` : '–'} />
-        <Row testId="today-event" to="/profil" title={today.event?.name || t('athleteToday.event.set')} sub={today.event ? shortDay(today.event.on) : undefined} lead={<RowThumb><Flag aria-hidden /></RowThumb>} />
+        <Row testId="today-event" to={today.event ? '/wettkampf' : '/profil'} title={today.event?.name || t('athleteToday.event.set')} sub={today.event ? shortDay(today.event.on) : undefined} lead={<RowThumb><Flag aria-hidden /></RowThumb>} />
         <Row to="/uebersicht" title={t('nav.overview')} />
       </RowGroup>
     </div>

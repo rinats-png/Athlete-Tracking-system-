@@ -1,3 +1,5 @@
+import { useAppData } from '@/lib/store/AppDataProvider'
+import { updateTrainingGear } from '@/domain/trainingContext'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Camera, Check, Copy, Maximize2, Minus, Plus, Repeat2, Timer, Trash2, X } from 'lucide-react'
@@ -206,9 +208,16 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   const [swaps, setSwaps] = useState<Swap[]>(initial?.swaps ?? [])
   const [rows, setRows] = useState<Record<number, Row[]>>(initial?.rows ?? {})
   const [picking, setPicking] = useState<number | null>(null)
-  const [gear, setGearState] = useState<string[]>(readGear)
+  const { trainingContext, saveTrainingContext } = useAppData()
+  const [deviceGear, setDeviceGear] = useState(readGear)
+  const gear = trainingContext?.trainingGear ?? deviceGear
+  const filterGear = trainingContext?.trainingGear != null && gear.length === 0 ? ['eq_bodyweight'] : gear
   const setGear = (next: string[]) => {
-    setGearState(next)
+    if (trainingContext) {
+      saveTrainingContext(trainingContext.testGear == null ? { trainingGear: next } : updateTrainingGear(next, trainingContext.testGear))
+      return
+    }
+    setDeviceGear(next)
     writeGear(next)
   }
   const [restEnd, setRestEnd] = useState<number | null>(initial?.restEnd != null && initial.restEnd > (initial.restPausedAt ?? Date.now()) ? initial.restEnd : null)
@@ -556,7 +565,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
             </span>
             {focus.target && <span className="label-tag">{t('workout.focus.target', { target: focus.target })}</span>}
           </div>
-          <div className={cn('scope-stone mt-3 grid gap-3 rounded-xl border border-line p-3', focus.fields.length > 1 ? 'grid-cols-2' : 'grid-cols-1')}>
+          <div className={cn('mineral-surface mt-3 grid gap-3 rounded-xl border border-line p-3', focus.fields.length > 1 ? 'grid-cols-2' : 'grid-cols-1')}>
             {focus.fields.map((f) => {
               const v = rows[focus.i]?.[focus.n]?.values[f] ?? null
               const step = STEP[f]
@@ -668,8 +677,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
           const fields = fieldsOf(i, p)
           const target = p.type === 'library_exercise' ? byId.get(p.exerciseId) : undefined
           const last = lastOf(c.id, c.name)
-          const options = target && exercises ? substituteOptions(target, exercises, planSubs, gear) : []
-          const unfiltered = target && exercises && gear.length > 0 ? substituteOptions(target, exercises, planSubs) : options
+          const options = target && exercises ? substituteOptions(target, exercises, planSubs, filterGear) : []
+          const unfiltered = target && exercises && filterGear.length > 0 ? substituteOptions(target, exercises, planSubs) : options
           const hidden = unfiltered.filter((o) => !options.some((x) => x.exercise.id === o.exercise.id)).length
           // Zur Auswahl stehen die Geräte, die bei dieser Übung und ihren Ersatzübungen vorkommen, und die schon gewählten.
           const gearChoices = [...new Set([...(target?.equipment ?? []), ...unfiltered.flatMap((o) => o.exercise.equipment), ...gear])].filter((q) => q !== 'eq_bodyweight').sort()
@@ -706,7 +715,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                         ))}
                       </div>
                       <p className="mt-1 text-[11px] text-ink-muted" data-testid={`setlog-gear-note-${i}`}>
-                        {gear.length === 0 ? t('setlog.gearNone') : hidden > 0 ? t('setlog.gearHidden', { count: hidden }) : t('setlog.gearAll')}
+                        {filterGear.length === 0 ? t('setlog.gearNone') : hidden > 0 ? t('setlog.gearHidden', { count: hidden }) : t('setlog.gearAll')}
                         {gear.length > 0 && <button type="button" onClick={() => setGear([])} className="ml-2 underline underline-offset-2" data-testid={`setlog-gear-clear-${i}`}>{t('setlog.gearClear')}</button>}
                       </p>
                     </div>

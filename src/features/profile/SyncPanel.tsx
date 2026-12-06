@@ -175,7 +175,7 @@ export function SyncPanel() {
           onClick={(e) => {
             if (e.target === e.currentTarget) e.currentTarget.close()
           }}
-          className="m-auto w-[min(92vw,32rem)] rounded-panel border border-card-border bg-surface-raised p-0 text-ink shadow-elev-3 backdrop:bg-black/50"
+          className="m-auto w-[min(92vw,32rem)] rounded-panel border border-card-border bg-surface-raised p-0 text-ink shadow-elev-3 backdrop:bg-[var(--scrim)]"
         >
           <div className="px-5 pt-5 pb-3">
             <p className="label-tag">{t('sync.offDialog.eyebrow')}</p>

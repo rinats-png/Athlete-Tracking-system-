@@ -2167,5 +2167,8 @@
   "sheet": {
     "close": "Sluiten",
     "infoTitle": "Uitleg"
+  },
+  "atmosphereToday": {
+    "prepareTraining": "Bereid je training voor"
   }
 }

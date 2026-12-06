@@ -42,6 +42,30 @@ export interface PhraseFact {
   params: Record<string, string | number>
 }
 
+export const FACT_ORDER_VERSION = 'kydon-fact-order/1'
+
+export function factOrderIds(facts: readonly PhraseFact[]): string[] {
+  return facts.map((fact, index) => `${fact.key}:${index}`)
+}
+
+/** Die Auswahl kann vorhandene Aussagen umordnen. Ihre Inhalte bleiben lokal. */
+export function validateFactOrder(raw: unknown, facts: readonly PhraseFact[]): number[] | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+  if (Object.keys(raw).length !== 2 || !Object.hasOwn(raw, 'version') || !Object.hasOwn(raw, 'order')) return null
+  const { version, order } = raw as { version: unknown; order: unknown }
+  if (version !== FACT_ORDER_VERSION || !Array.isArray(order) || order.length !== facts.length || order.length === 0 || order.length > 24) return null
+  const expected = new Map(factOrderIds(facts).map((id, index) => [id, index]))
+  const indices: number[] = []
+  for (const id of order) {
+    if (typeof id !== 'string') return null
+    const index = expected.get(id)
+    if (index == null) return null
+    indices.push(index)
+    expected.delete(id)
+  }
+  return indices
+}
+
 /** Zeichenketten sind nur unter diesen Parameternamen erlaubt — Namen gehören nicht dazu. */
 const STRING_PARAMS = new Set(['slug', 'day', 'firstDay', 'lastDay', 'last', 'level', 'verdict', 'unit', 'template'])
 const KEY = /^[A-Za-z][A-Za-z0-9_]{0,31}$/
@@ -118,4 +142,12 @@ export function buildPrompt(kind: PhraseKind, locale: PhraseLocale, facts: Phras
   if (kind === 'brief') rules.push('Write a short weekly brief addressed to the athlete with "you".')
   if (kind === 'answer') rules.push('Answer the question the facts belong to in two to four sentences.')
   return { system: rules.join('\n'), user: JSON.stringify({ facts }) }
+}
+
+export function buildFactOrderPrompt(kind: PhraseKind, locale: PhraseLocale, facts: PhraseFact[]): { system: string; user: string } {
+  const ids = factOrderIds(facts)
+  return {
+    system: `Order the given facts for a clear ${kind === 'brief' ? 'weekly review' : 'answer'} in ${LANGUAGE_NAME[locale]}. Use only the exact fact IDs, each once. Return a JSON object with exactly two properties, "version" set to "${FACT_ORDER_VERSION}" and "order" as an array of fact IDs. Do not write prose or add fields.`,
+    user: JSON.stringify({ facts: facts.map((fact, index) => ({ id: ids[index], ...fact })) }),
+  }
 }

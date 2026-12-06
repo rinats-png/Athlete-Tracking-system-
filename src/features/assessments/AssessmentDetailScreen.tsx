@@ -79,7 +79,7 @@ export function AssessmentDetailScreen() {
         </Link>
       </Button>
 
-      <header className="scope-stone mb-4 rounded-[var(--radius)] border border-line bg-surface p-5 sm:p-6">
+      <header className="mineral-surface mb-4 rounded-[var(--radius)] border border-line bg-surface p-5 sm:p-6">
         <span className="label-tag">{t(`assessments.status.${assessment.status}`)}</span>
         <h1 className="mt-1 text-[32px] leading-[1.08] font-semibold tracking-[-0.045em] sm:text-[42px]">
           {assessment.title ?? formatDate(assessment.performedOn, locale)}
@@ -128,7 +128,7 @@ export function AssessmentDetailScreen() {
       )}
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-        <Panel className="scope-stone md:col-span-2 lg:col-span-3">
+        <Panel className="mineral-surface md:col-span-2 lg:col-span-3">
           <PanelHeader title={t('assessments.plan')} note={t('assessments.planHint')} />
           <ul>
             {rows.map((slug) => {

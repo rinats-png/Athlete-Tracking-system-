@@ -16,6 +16,8 @@ import { bandPosition, dailyFuelNeed, recentFueling, weeklyWeightRate, type Intr
 import type { Macros } from '@/domain/nutrition'
 import { formatDate, formatNumber } from '@/lib/format'
 import { cn } from '@/lib/utils'
+import type { StoredPlannedSession } from '@/lib/store/localStore'
+import { sessionName } from '@/features/plan/planText'
 
 function shift(day: string, delta: number): string {
   return new Date(Date.parse(`${day}T00:00:00Z`) + delta * 86_400_000).toISOString().slice(0, 10)
@@ -308,11 +310,13 @@ function FuelRulePanel({ weightKg }: { weightKg: number | null }) {
  * Disziplin, Plan, eigene Werte, Nahrungsergänzung. Die Ernährung behält den
  * Tagesbedarf, die Verpflegung je Einheit und das Gewichtsband.
  */
-export function FuelHub({ day, weightKg }: { day: string; weightKg: number | null }) {
+type FuelContext = { day: string; weightKg: number | null; sessions: readonly StoredPlannedSession[] }
+
+export function FuelHub({ day, weightKg, sessions }: FuelContext) {
   return (
     <>
       <FuelRulePanel weightKg={weightKg} />
-      <FuelPlanPanel day={day} weightKg={weightKg} />
+      <FuelPlanPanel day={day} weightKg={weightKg} sessions={sessions} />
       <FuelProfilePanel day={day} />
       <SupplementPanel />
     </>
@@ -327,13 +331,19 @@ const rangeText = (a: [number, number], locale: Parameters<typeof formatNumber>[
  * Plan entsteht aus den Angaben hier, der Regel der Disziplin und den eigenen
  * Werten aus dem Tagebuch.
  */
-function FuelPlanPanel({ day, weightKg }: { day: string; weightKg: number | null }) {
+function FuelPlanPanel({ day, weightKg, sessions }: FuelContext) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data, diary } = useAppData()
   const match = fuelRuleFor(data.profile.disciplineId)
   const [kind, setKind] = useState<SessionKind>('training')
-  const [durationMin, setDurationMin] = useState<number | null>(90)
+  const choices = sessions.filter((session) => session.plannedDurationMin != null)
+  const [sessionId, setSessionId] = useState<string>()
+  const chosenId = sessionId ?? (choices.length === 1 ? choices[0].id : '')
+  const chosen = kind === 'training' ? choices.find((session) => session.id === chosenId) : undefined
+  const [durations, setDurations] = useState<Partial<Record<SessionKind, number | null>>>({})
+  const manual = durations[kind]
+  const durationMin = manual !== undefined ? manual : chosen?.plannedDurationMin ?? (kind === 'race' || sessions.length === 0 ? 90 : null)
   const [hoursToNext, setHoursToNext] = useState<number | null>(null)
   const [lossKg, setLossKg] = useState<number | null>(null)
   const [bouts, setBouts] = useState<number | null>(4)
@@ -349,7 +359,7 @@ function FuelPlanPanel({ day, weightKg }: { day: string; weightKg: number | null
   const tournament = match.rule.tournament && kind === 'race' ? tournamentPlan({ bouts: bouts ?? 0, boutMin: boutMin ?? 0, gapMin: gapMin ?? 0 }) : null
 
   return (
-    <Panel className="mb-4" data-testid="fuel-plan">
+    <Panel className="mineral-surface kydon-data mb-4" data-testid="fuel-plan">
       <PanelHeader title={t('fueling.plan.title')} subtitle={t('fueling.plan.why')} />
       <div className="grid gap-3 px-4 py-3 sm:grid-cols-2">
         <div role="group" aria-label={t('fueling.plan.kind')} className="flex gap-2 sm:col-span-2">
@@ -359,7 +369,24 @@ function FuelPlanPanel({ day, weightKg }: { day: string; weightKg: number | null
             </Button>
           ))}
         </div>
-        <NumberField label={t('fueling.plan.duration')} unit="min" value={durationMin} onChange={setDurationMin} min={5} max={1440} step={5} />
+        {kind === 'training' && choices.length > 0 && (
+          <label className="grid gap-1 text-[14px]">
+            {t('fuelAtmosphere.plannedChoice')}
+            <select value={chosen?.id ?? ''} data-testid="fuel-planned-choice" className="min-h-11 rounded-md border border-line-strong bg-surface px-3 text-[16px]" onChange={(event) => {
+              setSessionId(event.target.value)
+              setDurations((current) => ({ ...current, training: undefined }))
+            }}>
+              <option value="">{t('fueling.plan.duration')}</option>
+              {choices.map((session) => (
+                <option key={session.id} value={session.id}>{sessionName(session, t)} · {t('cal.minutes', { n: session.plannedDurationMin })}{session.highIntensity ? ` · ${t('cal.key')}` : ''}</option>
+              ))}
+            </select>
+          </label>
+        )}
+        <div>
+          <NumberField label={t('fueling.plan.duration')} unit="min" value={durationMin} onChange={(value) => setDurations((current) => ({ ...current, [kind]: value }))} min={5} max={1440} step={1} />
+          {chosen && manual === undefined && <p className="mt-1 text-[13px] text-ink-secondary" data-testid="fuel-plan-duration-source">{t('fuelAtmosphere.planDurationSource')}</p>}
+        </div>
         <NumberField label={t('fueling.plan.hoursToNext')} unit="h" value={hoursToNext} onChange={setHoursToNext} min={0} max={168} step={1} />
         <NumberField label={t('fueling.plan.loss')} unit="kg" value={lossKg} onChange={setLossKg} min={0} max={10} step={0.1} />
         <div role="group" aria-label={t('fueling.context.conditions')} className="flex flex-wrap items-center gap-2 sm:col-span-2">

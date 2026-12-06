@@ -2167,5 +2167,8 @@
   "sheet": {
     "close": "Luk",
     "infoTitle": "Forklaring"
+  },
+  "atmosphereToday": {
+    "prepareTraining": "Gør din træning klar"
   }
 }

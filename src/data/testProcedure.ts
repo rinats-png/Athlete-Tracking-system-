@@ -1004,7 +1004,20 @@ export function procedureFor(test: TestDefinition): {
   if (library && isCompleteProcedure(library)) {
     return { procedure: withProtocolV1(test.slug, library), source: 'specific' }
   }
-  return { procedure: withProtocolV1(test.slug, GENERIC[test.protocol.mode]), source: 'generic' }
+  const generic = GENERIC[test.protocol.mode]
+  return {
+    procedure: withProtocolV1(test.slug, {
+      ...generic,
+      goal: library?.goal ?? test.summary,
+      setup: library?.setup ?? test.equipment,
+      steps: library?.steps?.length ? library.steps : [test.instructions],
+      timeSpec: library?.timeSpec,
+      distanceSpec: library?.distanceSpec,
+      scoring: library?.scoring,
+      attempts: test.protocol.mode === 'attempts' ? undefined : generic.attempts,
+    }),
+    source: 'generic',
+  }
 }
 
 /**

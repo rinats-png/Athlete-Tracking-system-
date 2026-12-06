@@ -70,7 +70,7 @@ export function GateNotice({ feature, compact = false }: { feature: PlanFeature;
   }
 
   return (
-    <Panel className="scope-stone kydon-data max-w-[42rem]" data-testid={`gate-${feature}`}>
+    <Panel className="mineral-surface kydon-data max-w-[42rem]" data-testid={`gate-${feature}`}>
       <PanelHeader title={t('billing.partOf', { plan: name })} subtitle={price} action={<Lock size={19} aria-hidden className="text-accent-text" />} />
       <div className="px-4 py-3 text-[15px] leading-relaxed">
         <p className="max-w-[62ch] text-ink-secondary">{extraReady ? t(`pricing.feature.${feature}`) : ''}</p>

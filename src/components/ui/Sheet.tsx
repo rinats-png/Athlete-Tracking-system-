@@ -60,7 +60,7 @@ export function Sheet({ open, onClose, title, children, testId = 'sheet', classN
   }, [open])
   if (!open) return null
   return createPortal(
-    <div data-kydon-sheet className="fixed inset-0 z-[95] flex items-end justify-center bg-black/50 sm:items-center" onClick={onClose}>
+    <div data-kydon-sheet className="fixed inset-0 z-[95] flex items-end justify-center bg-[var(--scrim)] sm:items-center" onClick={onClose}>
       <div
         ref={box}
         role="dialog"

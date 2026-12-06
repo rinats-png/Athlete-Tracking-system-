@@ -3,7 +3,7 @@ import { lookupPercentile } from '@/domain/benchmark'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { assessQuality } from '@/domain/dataQuality'
 import { coveredDimensions } from '@/domain/assessment'
-import { comparableDevice, comparableResults, judgeChange, typicalErrorPercent, type ChangeJudgement } from '@/domain/change'
+import { comparableDevice, comparableResults, deviceOf, judgeChange, measurementsComparable, typicalErrorPercent, type ChangeJudgement, type ChangeReport } from '@/domain/change'
 import { sameDevice } from '@/domain/reactionTime'
 import type { PerformanceDimension } from '@/types/domain'
 import type { StoredAssessment, AthleteData, StoredResult } from '@/lib/store/localStore'
@@ -219,6 +219,7 @@ export interface AssessmentComparisonRow {
   onlyIn: 'before' | 'after' | null
   /** Gerätegebundener Test auf zwei verschiedenen Geräten gemessen — nicht vergleichbar. */
   otherDevice: boolean
+  incompatibility: ChangeReport['incompatibility']
   /** Eigener Messfehler (change.ts), am Gerät der späteren Messung; null = unbekannt. */
   typicalErrorPercent: number | null
   /** Urteil gegen den Messfehler; null ohne Veränderung. */
@@ -249,16 +250,18 @@ export function compareAssessments(
 
       // Gerätegebunden (Reaktionszeit am Bildschirm): zwei Geräte sind zwei Messungen, kein Verlauf.
       const critical = test?.deviceBound === 'critical'
-      const devB = (b?.context?.equipment ?? '').trim()
-      const devA = (a?.context?.equipment ?? '').trim()
-      const otherDevice = critical && b != null && a != null && (devA !== '' || devB !== '') && !sameDevice(devB, devA)
+      const devA = a ? deviceOf(a) : null
+      const devB = b ? deviceOf(b) : null
+      const otherDevice = critical === true && b != null && a != null && !sameDevice(devA, devB)
+      const incompatibility = otherDevice ? (devA == null || devB == null ? 'missing_device' : 'different_device')
+        : b != null && a != null && !measurementsComparable(a, b) ? 'different_conditions' : null
 
       let changePercent: number | null = null
-      if (test && !otherDevice && b?.score != null && a?.score != null && b.score !== 0) {
+      if (test && !incompatibility && b?.score != null && a?.score != null && b.score !== 0) {
         const raw = ((a.score - b.score) / Math.abs(b.score)) * 100
         changePercent = Math.round((test.direction === 'lower_is_better' ? -raw : raw) * 10) / 10
       }
-      const typical = changePercent == null ? null : typicalErrorPercent(data.results, testSlug, critical ? devA || null : null)
+      const typical = changePercent == null || a == null ? null : typicalErrorPercent(data.results.filter((r) => r.performedAt <= a.performedAt), testSlug, devA)
 
       return {
         testSlug,
@@ -267,6 +270,7 @@ export function compareAssessments(
         changePercent,
         onlyIn: b && !a ? 'before' : a && !b ? 'after' : null,
         otherDevice,
+        incompatibility,
         typicalErrorPercent: typical,
         verdict: changePercent == null ? null : judgeChange(changePercent, typical).verdict,
       }

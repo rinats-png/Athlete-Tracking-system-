@@ -8,6 +8,8 @@ import { FuelPlanned } from '@/features/fuel/FuelPlanned'
 import { FuelHub } from '@/features/nutrition/FuelingPanels'
 import { entryOn, rollingMean, toDay } from '@/domain/diary'
 import { useAppData } from '@/lib/store/AppDataProvider'
+import { planEnabled } from '@/domain/planMode'
+import { openSessionsOn } from '@/domain/trainingBlock'
 
 /**
  * Fuel: Verpflegung, Flüssigkeit und Erholung nach Disziplin (docs/fuel.md).
@@ -18,14 +20,16 @@ import { useAppData } from '@/lib/store/AppDataProvider'
  */
 export function FuelScreen() {
   const { t } = useTranslation()
-  const { diary } = useAppData()
+  const { diary, trainingBlocks } = useAppData()
   const today = toDay(new Date())
   const weight = entryOn(diary, today)?.weightKg ?? rollingMean(diary, 'weightKg', today, 7).mean
+  const activeBlock = planEnabled() ? trainingBlocks.find((block) => block.status === 'active') : undefined
+  const sessions = activeBlock ? openSessionsOn(activeBlock, today) : []
 
   return (
     <>
       <ScreenHeader eyebrow={t('fuel.eyebrow')} title={t('fuel.title')} intro={t('fuel.intro')} image={AREA_IMAGES.fuel} />
-      <FuelPlanned day={today} />
+      <FuelPlanned sessions={sessions} />
       <Panel className="mb-5">
         <Link to="/ernaehrung" data-testid="fuel-to-nutrition" className="flex min-h-16 items-center gap-3 px-4 py-3 hover:bg-surface-sunken">
           <Utensils size={20} aria-hidden className="shrink-0 text-accent-text" />
@@ -36,7 +40,7 @@ export function FuelScreen() {
           <ArrowRight size={18} aria-hidden className="shrink-0" />
         </Link>
       </Panel>
-      <FuelHub day={today} weightKg={weight ?? null} />
+      <FuelHub day={today} weightKg={weight ?? null} sessions={sessions} />
     </>
   )
 }

@@ -9,6 +9,8 @@ import type { RequirementGap, RequirementRow } from '../src/domain/requirementGa
 import type { MethodRule, ProgramIndex } from '../src/domain/libraryTypes'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { MAX_AGE_MAX_DAYS, MAX_AGE_MIN_DAYS, clampMaxAge, cleanMaxAgeSettings, effectiveDefault, resolveMaxAge, withDefaultMaxAge, withTestMaxAge } from '../src/domain/testMaxAge'
+import { availableTrainingDays, updateTestGear, updateTrainingGear } from '../src/domain/trainingContext'
+import { EMPTY_TRAINING_CONTEXT } from '../src/lib/store/trainingContextSchema'
 
 /** Bereich 10: KYDON-Coach — Planempfehlung nach dem Bewertungstor. */
 
@@ -142,6 +144,26 @@ test.describe('KYDON-Coach: Fachlogik', () => {
     const b = none.excluded.find((x) => x.plan.plan_id === 'PLN_HYROX_BASE_8W')!
     expect(b.warnings.map((w) => w.code)).toContain('gear_missing')
     expect(none.excluded.find((x) => x.plan.plan_id === 'PLN_HYROX_PERF_12W')?.warnings.map((w) => w.code)).toContain('gear_unknown')
+  })
+
+  test('gemeinsamer Trainingsrahmen zählt Vereinseinheiten mit und erhält eindeutige Gerätekennungen', () => {
+    expect(availableTrainingDays({ ...EMPTY_TRAINING_CONTEXT, days: [1, 3, 5], fixedDays: [3] })).toEqual([1, 5])
+    expect(availableTrainingDays(EMPTY_TRAINING_CONTEXT)).toBeNull()
+    expect(updateTestGear(['barbell', 'rowing_erg', 'gi'], ['eq_skierg', 'eq_cable'])).toEqual({
+      testGear: ['barbell', 'rowing_erg', 'gi'], trainingGear: ['eq_cable', 'eq_barbell', 'eq_rowerg'],
+    })
+    expect(updateTrainingGear(['eq_skierg'], ['gi', 'rowing_erg']).testGear).toEqual(['gi', 'ski_erg'])
+  })
+
+  test('bestätigt leere Ausstattung und ein zu knappes Minutenbudget schließen passende Sportvorlagen aus', () => {
+    const plan = index.plans.find((p) => p.plan_id === 'PLN_HYROX_BASE_8W')!
+    const planWeeks = { [plan.plan_id]: JSON.parse(readFileSync(new URL('../src/data/library/plans/PLN_HYROX_BASE_8W.json', import.meta.url), 'utf8')) }
+    const exercises = JSON.parse(readFileSync(new URL('../src/data/library/exerciseRegistry.json', import.meta.url), 'utf8'))
+    const input = base({ plans: [plan], planWeeks, exercises })
+    expect(coachRecommendation({ ...input, gearKnown: false, gear: [] }).status).toBe('ready')
+    const unavailable = coachRecommendation({ ...input, gearKnown: true, gear: [], minutesPerSession: 5 })
+    expect(unavailable).toMatchObject({ status: 'no_eligible_plan', best: null })
+    expect(unavailable.excluded[0].warnings.map((warning) => warning.code)).toEqual(expect.arrayContaining(['gear_missing', 'minutes_over']))
   })
 
   test('Wettkampftermin: eine Woche passt erst mit sieben vollen Tagen', () => {

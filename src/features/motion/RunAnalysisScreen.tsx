@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Camera, Film, RotateCcw } from 'lucide-react'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -9,8 +10,9 @@ import { NumberField } from '@/components/ui/NumberField'
 import { Sheet, SheetText } from '@/components/ui/Sheet'
 import { AREA_IMAGES } from '@/data/visuals'
 import { formatNumber } from '@/lib/format'
-import { loadVideoPoseDetector } from '@/lib/pose'
-import { openVideo, readVideoPoses, VIDEO_MAX_SECONDS, type VideoPoses } from '@/lib/videoPose'
+import { loadVideoPoseDetector, type VideoPoseDetector } from '@/lib/pose'
+import { openVideoFile } from '@/lib/videoFrames'
+import { readVideoPoses, VIDEO_MAX_SECONDS, type VideoPoses } from '@/lib/videoPose'
 import { analyzeGait, GAIT_MIN_FPS, gaitEntry, gaitReport, type GaitAnalysis, type GaitErrorBand, type GaitReport } from '@/domain/gait'
 import { errorBandForVideo } from '@/domain/gaitSynthetic'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -33,6 +35,7 @@ import { MotionEntryList, MotionSaveButton } from './MotionEntryList'
  */
 type Phase =
   | { step: 'idle' }
+  | { step: 'opening' }
   | { step: 'model' }
   | { step: 'reading'; share: number }
   | { step: 'band'; share: number }
@@ -68,21 +71,26 @@ export function RunAnalysisScreen() {
     abortRef.current = ctrl
     const video = videoRef.current
     if (!video) return
-    setPhase({ step: 'model' })
-    let detector
+    setPhase({ step: 'opening' })
+    let release: (() => void) | null = null
+    let detector: VideoPoseDetector | null = null
     try {
-      detector = await loadVideoPoseDetector('full')
-    } catch {
-      if (!ctrl.signal.aborted) setPhase({ step: 'error', reason: 'model' })
-      return
-    }
-    try {
+      const handle = await openVideoFile(file, { video, signal: ctrl.signal })
+      release = handle.close
+      ctrl.signal.throwIfAborted()
+      releaseRef.current = release
+      setPhase({ step: 'model' })
+      detector = await loadVideoPoseDetector('full').catch(() => null)
+      ctrl.signal.throwIfAborted()
+      if (!detector) {
+        setPhase({ step: 'error', reason: 'model' })
+        return
+      }
       // Das Video ist während des Lesens sichtbar: manche Browser liefern
       // Bildrückrufe nur für ein gezeigtes Video.
       setPhase({ step: 'reading', share: 0 })
-      releaseRef.current = await openVideo(video, file, ctrl.signal)
       let last = 0
-      const poses = await readVideoPoses(video, detector, {
+      const poses = await readVideoPoses(handle, detector, {
         signal: ctrl.signal,
         onProgress: (share) => {
           if (share - last >= 0.02) {
@@ -91,11 +99,14 @@ export function RunAnalysisScreen() {
           }
         },
       })
-      releaseRef.current?.()
+      release()
       releaseRef.current = null
+      release = null
+      detector.close()
+      detector = null
       if (ctrl.signal.aborted) return
       if (poses.t.length < 24) {
-        setPhase({ step: 'error', reason: 'no_person' })
+        setPhase({ step: 'error', reason: poses.t.length === 0 ? 'no_person' : 'too_few_frames' })
         return
       }
       setPhase({ step: 'band', share: 0 })
@@ -116,6 +127,10 @@ export function RunAnalysisScreen() {
     } catch (e) {
       if (ctrl.signal.aborted || (e instanceof DOMException && e.name === 'AbortError')) return
       setPhase({ step: 'error', reason: 'unreadable' })
+    } finally {
+      release?.()
+      if (releaseRef.current === release) releaseRef.current = null
+      detector?.close()
     }
   }
 
@@ -126,7 +141,7 @@ export function RunAnalysisScreen() {
     setPhase({ step: 'idle' })
   }
 
-  const busy = phase.step === 'model' || phase.step === 'reading' || phase.step === 'band'
+  const busy = phase.step === 'opening' || phase.step === 'model' || phase.step === 'reading' || phase.step === 'band'
 
   return (
     <div data-testid="run-analysis" className="space-y-5">
@@ -141,7 +156,9 @@ export function RunAnalysisScreen() {
 
       {phase.step === 'error' && (
         <RowGroup testId="gait-error">
-          <Row title={t(`gait.error.${phase.reason}`)} sub={t('gait.error.hint')} />
+          <div role="alert">
+            <Row title={t(`gait.error.${phase.reason}`)} sub={t('gait.error.hint')} />
+          </div>
           <div className="py-3">
             <Button variant="outline" size="md" onClick={reset} data-testid="gait-retry">
               <RotateCcw size={14} aria-hidden />
@@ -165,6 +182,7 @@ export function RunAnalysisScreen() {
       {!busy && <MotionEntryList entries={motionEntries} kind="gait" onDelete={deleteMotionEntry} />}
 
       <p className="text-[12px] text-ink-muted" data-testid="gait-privacy">{t('gait.privacy')}</p>
+      {!busy && <Button asChild variant="ghost" size="md"><Link to="/plan/lauf" data-testid="gait-manual">{t('motionAtmosphere.trainingLog')}</Link></Button>}
 
       <Sheet open={howOpen} onClose={() => setHowOpen(false)} title={t('gait.how.title')} testId="gait-how">
         <SheetText>
@@ -194,7 +212,7 @@ function Start({ onFile, speedKmh, onSpeed }: { onFile: (f: File) => void; speed
         {/* Einsatzgrenze laut Model Card BlazePose GHUM 3D (docs/laufanalyse-app.md). */}
         <Row title={t('gait.record.distance')} />
         <Row title={t('gait.record.length', { seconds: 5, max: VIDEO_MAX_SECONDS })} />
-        <Row title={t('gait.record.fps')} sub={t('gait.record.fpsWhy', { fps: GAIT_MIN_FPS.contact })} />
+        <Row title={t('motionAtmosphere.captureRate')} sub={t('gait.record.fpsWhy', { fps: GAIT_MIN_FPS.contact })} />
       </RowGroup>
       <div className="scope-dark kydon-stage grid grid-cols-1 gap-3 p-3 sm:grid-cols-2">
         <label className="flex min-h-[76px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-md border border-line-strong bg-surface px-3 py-3 text-center text-[14px] font-semibold focus-within:outline-2 focus-within:outline-focus" data-testid="gait-record">
@@ -217,11 +235,12 @@ function Start({ onFile, speedKmh, onSpeed }: { onFile: (f: File) => void; speed
 function Progress({ phase, onCancel }: { phase: Phase; onCancel: () => void }) {
   const { t } = useTranslation()
   const share = phase.step === 'reading' || phase.step === 'band' ? phase.share : 0
-  const label = phase.step === 'model' ? t('gait.progress.model') : phase.step === 'reading' ? t('gait.progress.reading') : t('gait.progress.band')
+  const label = phase.step === 'opening' ? t('barPath.loading') : phase.step === 'model' ? t('gait.progress.model') : phase.step === 'reading' ? t('gait.progress.reading') : t('gait.progress.band')
+  const indeterminate = phase.step === 'opening' || phase.step === 'model'
   return (
     <section className="scope-dark kydon-stage panel px-4 py-4" data-testid="gait-progress" aria-live="polite">
       <p className="text-[15px] text-ink">{label}</p>
-      <div className="mt-3 h-1.5 overflow-hidden rounded-pill bg-surface-sunken" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={phase.step === 'model' ? undefined : Math.round(share * 100)} aria-label={label}>
+      <div className="mt-3 h-1.5 overflow-hidden rounded-pill bg-surface-sunken" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={indeterminate ? undefined : Math.round(share * 100)} aria-label={label}>
         <div className="h-full bg-accent" style={{ width: `${Math.round(share * 100)}%` }} />
       </div>
       <p className="mt-2 text-[12px] text-ink-muted">{t('gait.progress.onDevice')}</p>
@@ -243,7 +262,7 @@ function Result({ phase, speedKmh, onSpeed, onAgain, onHow, onSave }: {
   const { t } = useTranslation()
   const locale = useLocale()
   const { poses, analysis, band } = phase
-  const dropped = poses.dropped / Math.max(1, poses.dropped + poses.t.length)
+  const dropped = poses.dropped / Math.max(1, poses.dropped + poses.processed)
   const report: GaitReport = useMemo(
     () => gaitReport(analysis, band, { speedMs: speedKmh != null ? speedKmh / 3.6 : null, seekTiming: poses.timing === 'seek', droppedShare: dropped }),
     [analysis, band, speedKmh, poses.timing, dropped],
@@ -258,9 +277,9 @@ function Result({ phase, speedKmh, onSpeed, onAgain, onHow, onSave }: {
 
   return (
     <>
-      <div className="scope-stone kydon-data grid grid-cols-2 gap-2 p-3" data-testid="gait-stats">
+      <div className="mineral-surface kydon-data grid grid-cols-2 gap-2 p-3" data-testid="gait-stats">
         <Stat value={report.cadence.shown ? n0(report.cadence.value) : '—'} label={t('gait.cadence.unit')} testId="gait-cadence" />
-        <Stat value={n0(report.frameRate)} label={t('gait.fpsLabel')} testId="gait-fps" />
+        <Stat value={n0(report.frameRate)} label={t('motionAtmosphere.analysedRate')} testId="gait-fps" />
       </div>
 
       <RowGroup title={t('gait.result.title')} testId="gait-result" action={<button type="button" onClick={onHow} className="min-h-11 text-[13px] text-accent-text" data-testid="gait-how-open">{t('gait.how.open')}</button>}>
@@ -305,7 +324,10 @@ function Result({ phase, speedKmh, onSpeed, onAgain, onHow, onSave }: {
       )}
 
       <RowGroup title={t('gait.video.title')} testId="gait-video">
-        <Row title={t('gait.video.fps')} value={n1(report.frameRate)} sub={t(poses.timing === 'frame' ? 'gait.video.timingFrame' : 'gait.video.timingSeek')} />
+        <Row title={t('motionAtmosphere.analysedRate')} value={`${n1(report.frameRate)} fps`} sub={t(poses.timing === 'frame' ? 'gait.video.timingFrame' : 'gait.video.timingSeek')} />
+        <Row title={t('motionAtmosphere.recognizedFrames')} value={`${n0(poses.t.length)} / ${n0(poses.processed)}`} />
+        <Row title={t('motionAtmosphere.skippedFrames')} value={poses.timing === 'frame' ? n0(poses.dropped) : '—'} sub={t('motionAtmosphere.skippedFramesNote')} />
+        <Row title={t('motionAtmosphere.timeline')} />
         <Row title={t('gait.video.duration')} value={`${n1(report.duration)} s`} />
         <Row title={t('gait.video.contacts')} value={`${analysis.steps.length} / ${scored}`} sub={t('gait.video.contactsSub')} />
         <Row title={t('gait.video.near')} value={t(`gait.video.side.${analysis.nearSide}`)} />

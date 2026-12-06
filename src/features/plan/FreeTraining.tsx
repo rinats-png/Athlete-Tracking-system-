@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowDown, ArrowUp, ChevronRight, GripVertical, Minus, Plus, X } from 'lucide-react'
+import { useLocale } from '@/features/shared/useLocale'
+import { ArrowDown, ArrowUp, ChevronRight, Copy, GripVertical, Minus, Plus, X } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -11,7 +12,11 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { readActiveWorkout } from '@/lib/activeWorkout'
 import { planMode } from '@/domain/planMode'
 import { librarySession } from '@/domain/library'
-import { canStartCustom, customSession, MAX_FREE_EXERCISES, type FreePick } from '@/domain/freeSession'
+import { customSession, MAX_FREE_EXERCISES, type FreePick } from '@/domain/freeSession'
+import { CLOCK_LIMITS, CLOCK_PRESETS, isClockPreset, normalizeClock, oneClockRound, type ClockPreset } from '@/domain/workoutClock'
+import { MAX_ROUTINE_BLOCKS, routineBlockSeconds, routineClockBlock, routineReady, routineSession, type RoutineBlockDraft, type RoutineDraft, type RoutineTemplate } from '@/domain/freeRoutine'
+import { routineTemplateSchema } from '@/lib/store/routineTemplateSchema'
+import { RoutinePlayer, routineBlockTitle, workoutPresetKey } from './RoutinePlayer'
 import type { SetLogEntry } from '@/domain/setLog'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
 import { goalImage, libraryExerciseImage } from '@/data/visuals'
@@ -21,6 +26,7 @@ import { SetLogger, type SetLoggerState, type Swap } from '@/features/plan/SetLo
 import { useWorkoutSession } from '@/features/workout/useWorkoutSession'
 import { WorkoutConflict } from '@/features/workout/WorkoutConflict'
 import type { SummaryState } from '@/features/workout/WorkoutSummaryScreen'
+import { TimedBlockResults } from '@/features/workout/TimedBlockResults'
 import { measuredMinutes } from '@/domain/activeWorkout'
 import { formatClock } from '@/domain/workoutClock'
 import { summarizeSession } from '@/domain/workoutSummary'
@@ -123,13 +129,107 @@ export function FreeBuildScreen() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { exercises, exerciseError } = useLibrary()
-  // Vorbelegt, damit «Kraft frei» ohne Tippen startet: Übung wählen, los.
-  const [title, setTitle] = useState(() => t('free.defaultTitle'))
+  const { routines, routineHistory, saveRoutine, removeRoutine } = useAppData()
+  const locale = useLocale()
+  const nav = useLocation()
+  const seed = (nav.state as { routineDraft?: RoutineDraft } | null)?.routineDraft
+  const [title, setTitle] = useState(() => seed?.title ?? t('free.defaultTitle'))
+  const [blocks, setBlocks] = useState<RoutineBlockDraft[]>(() => seed?.blocks.length ? seed.blocks : [{ kind: 'strength', name: '', picks: [] }])
+  const [selection, setSelection] = useState(0)
+  const [savedId, setSavedId] = useState<string | null>(null)
+  const [announce, setAnnounce] = useState('')
+  const [removedBlock, setRemovedBlock] = useState<{ index: number; block: RoutineBlockDraft } | null>(null)
   const [query, setQuery] = useState('')
-  const [picks, setPicks] = useState<FreePick[]>([])
   const [removed, setRemoved] = useState<{ exercise: FreePick; index: number } | null>(null)
   const [dragging, setDragging] = useState<string | null>(null)
-
+  const block = blocks[selection]
+  const picks = block?.kind === 'strength' ? block.picks : []
+  const patchBlock = (updated: RoutineBlockDraft) => setBlocks((current) => current.map((item, index) => index === selection ? updated : item))
+  const setPicks = (update: FreePick[] | ((entries: FreePick[]) => FreePick[])) => {
+    if (block?.kind === 'strength') patchBlock({ ...block, picks: typeof update === 'function' ? update(block.picks) : update })
+  }
+  const choose = (index: number) => {
+    setSelection(index)
+    setQuery('')
+    setRemoved(null)
+  }
+  const addBlock = (format: string) => {
+    if (blocks.length >= MAX_ROUTINE_BLOCKS) return
+    const next: RoutineBlockDraft = format === 'run' ? { kind: 'run', name: '', targetM: null, targetMin: null }
+      : format === 'strength' || format === 'group' ? { kind: 'strength', name: '', picks: [], group: format === 'group' }
+      : ['warmup', 'mobility', 'technique', 'cooldown'].includes(format) ? { ...routineClockBlock('countdown'), name: t(`atmosphereWorkout.${format}`) }
+      : isClockPreset(format) ? routineClockBlock(format) : routineClockBlock('intervals')
+    if (blocks.length === 1 && block?.kind === 'strength' && !block.picks.length && !block.name) {
+      patchBlock(next)
+    } else {
+      setBlocks([...blocks, next])
+      choose(blocks.length)
+    }
+  }
+  const moveBlock = (index: number, to: number) => {
+    const next = [...blocks]
+    next.splice(to, 0, ...next.splice(index, 1))
+    setBlocks(next)
+    choose(to)
+  }
+  const duplicateBlock = (index: number) => {
+    if (blocks.length >= MAX_ROUTINE_BLOCKS) return
+    const next = [...blocks]
+    next.splice(index + 1, 0, blocks[index])
+    setBlocks(next)
+    choose(index + 1)
+  }
+  const removeBlock = (index: number) => {
+    setRemovedBlock({ index, block: blocks[index] })
+    const next = blocks.filter((_, n) => n !== index)
+    setBlocks(next)
+    choose(Math.max(0, Math.min(next.length - 1, index)))
+  }
+  const undoBlock = () => {
+    if (!removedBlock || blocks.length >= MAX_ROUTINE_BLOCKS) return
+    const next = [...blocks]
+    const index = Math.min(removedBlock.index, next.length)
+    next.splice(index, 0, removedBlock.block)
+    setBlocks(next)
+    setRemovedBlock(null)
+    choose(index)
+  }
+  const edit = (template: RoutineTemplate) => {
+    setTitle(template.title)
+    setBlocks(template.blocks)
+    setSavedId(template.id)
+    choose(0)
+    setAnnounce('')
+    setRemovedBlock(null)
+  }
+  const extraIntervalTasks = blocks.some((item) => item.kind === 'clock' && item.spec.kind === 'emom'
+    && item.intervalTasks?.slice(normalizeClock(item.spec).rounds).some((task) => task.trim()))
+  const draft = { title, blocks: blocks.map((item) => {
+    if (item.kind === 'clock') {
+      const spec = normalizeClock(item.spec)
+      return { ...item, spec, intervalTasks: item.intervalTasks?.slice(0, spec.rounds).map((task) => task.trim()) }
+    }
+    if (item.kind === 'run') return {
+      ...item,
+      targetM: item.targetM == null ? null : Math.min(100_000, Math.max(100, Math.round(item.targetM))),
+      targetMin: item.targetMin == null ? null : Math.min(600, Math.max(1, Math.round(item.targetMin))),
+    }
+    return item
+  }) }
+  const estimate = draft.blocks.map(routineBlockSeconds)
+  const allTimed = estimate.length > 0 && estimate.every((seconds) => seconds != null)
+  const estimatedS = estimate.reduce<number>((total, seconds) => total + (seconds ?? 0), 0)
+  const valid = !extraIntervalTasks && routineReady(draft)
+  const persist = () => {
+    const candidate = routineTemplateSchema.safeParse({ ...draft, id: savedId ?? freeId(), title: title.trim() })
+    if (!candidate.success || !valid) return
+    if (!saveRoutine(candidate.data)) {
+      setAnnounce(t('atmosphereWorkout.templateError'))
+      return
+    }
+    setSavedId(candidate.data.id)
+    setAnnounce(t('atmosphereWorkout.saved'))
+  }
   const hits = useMemo(() => {
     const q = query.trim().toLowerCase()
     if (!exercises || q.length < 2) return []
@@ -153,21 +253,107 @@ export function FreeBuildScreen() {
     setPicks(next)
     setRemoved(null)
   }
-  const start = () => {
-    if (!canStartCustom(title, picks)) return
-    navigate('/plan/frei', { state: { session: customSession(freeId(), title, picks) } })
+  const start = (input: RoutineDraft) => {
+    if (!routineReady(input)) return
+    const [first, second] = input.blocks
+    const id = freeId()
+    const simpleStrength = !second && first?.kind === 'strength' && !first.name && !first.group && first.picks.every((pick) => pick.weightKg == null && pick.restS == null)
+    const session = simpleStrength ? customSession(id, input.title, first.picks) : routineSession(id, input)
+    navigate('/plan/frei', { state: { session } })
   }
 
   return (
     <div className="planning-layout" data-testid="free-build">
-      <ScreenHeader eyebrow={t('start.title')} title={t('free.buildTitle')} intro={t('free.buildIntro')} />
-      <div className="planning-pair mb-4">
+      <ScreenHeader eyebrow={t('start.title')} title={t('atmosphereWorkout.title')} intro={t('atmosphereWorkout.intro')} />
+      <div className="mb-4 flex flex-wrap gap-2">
+        <Link to="/plan/importieren" className="inline-flex min-h-11 items-center rounded-pill border border-line px-4 text-sm text-accent-text">{t('workoutBoard.open')}</Link>
+      </div>
+      {routineHistory.length > 0 && <details className="panel mb-4 px-4 py-3" data-testid="routine-history">
+        <summary className="flex min-h-11 cursor-pointer items-center justify-between font-semibold">
+          {t('atmosphereWorkout.history')} <span className="readout text-sm text-ink-secondary">{routineHistory.length}</span>
+        </summary>
+        <ol className="divide-y divide-line">
+          {[...routineHistory].reverse().map((entry) => <li key={entry.id} className="py-2">
+            <details>
+              <summary className="flex min-h-11 cursor-pointer flex-wrap items-center justify-between gap-2 text-sm">
+                <span className="font-semibold">{entry.title}</span>
+                <span className="readout text-ink-secondary">{new Date(`${entry.day}T12:00:00`).toLocaleDateString(locale)} · {entry.durationMin} min</span>
+              </summary>
+              <TimedBlockResults blocks={entry.timedBlocks} />
+            </details>
+          </li>)}
+        </ol>
+      </details>}
+      {routines.length > 0 && <Panel className="mb-4" data-testid="routine-templates">
+        <PanelHeader title={t('atmosphereWorkout.templates')} />
+        <ul className="divide-y divide-line px-4 pb-4">
+          {routines.map((item) => <li key={item.id} className="flex flex-wrap items-center gap-2 py-2">
+            <span className="min-w-0 flex-1 font-semibold">{item.title}</span>
+            <Button type="button" onClick={() => start(item)}>{t('free.start')}</Button>
+            <Button type="button" variant="ghost" onClick={() => edit(item)}>{t('atmosphereWorkout.edit')}</Button>
+            <Button type="button" variant="ghost" aria-label={`${t('free.remove')} ${item.title}`} onClick={() => { removeRoutine(item.id); if (item.id === savedId) setSavedId(null) }}><X size={16} aria-hidden /></Button>
+          </li>)}
+        </ul>
+      </Panel>}
+      <Panel className="mb-4">
+        <div className="space-y-3 px-4 py-4">
+          <label className="block text-[13px]">
+            <span className="label-tag">{t('free.name')}</span>
+            <input value={title} maxLength={60} onChange={(e) => setTitle(e.target.value)} data-testid="free-name" className={field} />
+          </label>
+          <ol className="divide-y divide-line" aria-label={t('atmosphereWorkout.blocks')}>
+            {blocks.map((item, index) => <li key={index} className="flex flex-wrap items-center gap-1 py-1">
+              <button type="button" aria-current={index === selection ? 'true' : undefined} onClick={() => choose(index)} data-testid={`routine-block-${index}`} className={cn('min-h-11 flex-1 rounded-md px-2 text-left text-sm', index === selection && 'bg-accent-quiet font-semibold text-accent-text')}>
+                {index + 1}. {routineBlockTitle(item, t)}
+              </button>
+              <Button type="button" variant="ghost" size="icon" aria-label={`${t('terraPlanning.moveUp')} ${index + 1}`} disabled={index === 0} onClick={() => moveBlock(index, index - 1)}><ArrowUp size={16} aria-hidden /></Button>
+              <Button type="button" variant="ghost" size="icon" aria-label={`${t('terraPlanning.moveDown')} ${index + 1}`} disabled={index === blocks.length - 1} onClick={() => moveBlock(index, index + 1)}><ArrowDown size={16} aria-hidden /></Button>
+              <Button type="button" variant="ghost" size="icon" aria-label={`${t('atmosphereWorkout.duplicate')} ${index + 1}`} disabled={blocks.length >= MAX_ROUTINE_BLOCKS} onClick={() => duplicateBlock(index)}><Copy size={16} aria-hidden /></Button>
+              <Button type="button" variant="ghost" size="icon" aria-label={`${t('free.remove')} ${index + 1}`} onClick={() => removeBlock(index)}><X size={16} aria-hidden /></Button>
+            </li>)}
+          </ol>
+          <select aria-label={t('atmosphereWorkout.addBlock')} data-testid="routine-add-block" value="" disabled={blocks.length >= MAX_ROUTINE_BLOCKS} onChange={(e) => addBlock(e.target.value)} className={field}>
+            <option value="" disabled>{t('atmosphereWorkout.addBlock')}</option>
+            {['strength', 'group', 'run', 'warmup', 'mobility', 'technique', 'cooldown'].map((kind) => <option key={kind} value={kind}>{t(`atmosphereWorkout.${kind}`)}</option>)}
+            {(Object.keys(CLOCK_PRESETS) as ClockPreset[]).map((preset) => <option key={preset} value={preset}>{t(workoutPresetKey(preset))}</option>)}
+          </select>
+          {removedBlock && <div role="status" className="flex items-center justify-between gap-2 text-sm"><span>{t('terraPlanning.removed', { exercise: routineBlockTitle(removedBlock.block, t) })}</span><Button type="button" variant="ghost" onClick={undoBlock} disabled={blocks.length >= MAX_ROUTINE_BLOCKS}>{t('terraPlanning.undo')}</Button></div>}
+          {extraIntervalTasks && <p role="alert" className="text-sm text-warning">{t('atmosphereWorkout.intervalOverflow')}</p>}
+          {allTimed && <p className="text-sm text-ink-secondary">{t('atmosphereWorkout.estimate', { time: formatClock(estimatedS) })}</p>}
+        </div>
+      </Panel>
+      {block && <Panel className="mb-4">
+        <PanelHeader title={routineBlockTitle(block, t)} />
+        <div className="space-y-3 px-4 pb-4">
+          <label className="block text-[13px]">
+            <span className="label-tag">{t('atmosphereWorkout.blockName')}</span>
+            <input value={block.name} maxLength={80} data-testid="routine-block-name" onChange={(e) => patchBlock({ ...block, name: e.target.value })} className={field} />
+          </label>
+          {block.kind === 'strength' && <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" checked={block.group ?? false} onChange={(e) => patchBlock({ ...block, group: e.target.checked })} />{t('atmosphereWorkout.group')}</label>}
+          {block.kind === 'run' && <div className="grid grid-cols-2 gap-3">
+            <label className="text-sm">{t('atmosphereWorkout.distanceM')}<input type="number" min={100} max={100000} className={field} value={block.targetM ?? ''} onChange={(e) => patchBlock({ ...block, targetM: e.target.value ? Number(e.target.value) : null })} /></label>
+            <label className="text-sm">{t('player.minutes')}<input type="number" min={1} max={600} className={field} value={block.targetMin ?? ''} onChange={(e) => patchBlock({ ...block, targetMin: e.target.value ? Number(e.target.value) : null })} /></label>
+          </div>}
+          {block.kind === 'clock' && <div className="grid grid-cols-2 gap-3">
+            {(['workS', 'restS', 'rounds', 'warnS', 'prepS'] as const).filter((key) => key !== 'restS' || (!oneClockRound(block.spec.kind) && block.spec.kind !== 'emom')).filter((key) => key !== 'rounds' || !oneClockRound(block.spec.kind)).map((key) => {
+              const labels = { workS: block.spec.kind === 'fortime' ? 'atmosphereWorkout.capInput' : 'workout.clock.work', restS: 'workout.clock.rest', rounds: 'workout.clock.rounds', warnS: 'workout.clock.warn', prepS: 'workout.clock.prep' }
+              const min = key === 'workS' && block.spec.kind === 'fortime' ? 0 : CLOCK_LIMITS[key].min
+              return <label key={key} className="text-sm">{t(labels[key])}<input type="number" min={min} max={CLOCK_LIMITS[key].max} className={field} value={block.spec[key]} data-testid={`routine-clock-${key}`} onChange={(e) => patchBlock({ ...block, spec: { ...block.spec, [key]: Number(e.target.value) } })} /></label>
+            })}
+            <label className="col-span-2 text-sm">{t('atmosphereWorkout.tasks')}<textarea value={block.tasks ?? ''} maxLength={200} onChange={(e) => patchBlock({ ...block, tasks: e.target.value })} className={cn(field, 'py-2')} /></label>
+            {block.spec.kind === 'emom' && <label className="col-span-2 text-sm">
+              {t('atmosphereWorkout.intervalTasks')}
+              <textarea data-testid="routine-interval-tasks" value={block.intervalTasks?.join('\n') ?? ''} maxLength={CLOCK_LIMITS.rounds.max * 121 - 1} rows={3}
+                onChange={(e) => patchBlock({ ...block, intervalTasks: e.target.value.split('\n').slice(0, CLOCK_LIMITS.rounds.max).map((line) => line.slice(0, 120)) })}
+                className={cn(field, 'py-2')} />
+              <span className="mt-1 block text-ink-secondary">{t('atmosphereWorkout.intervalHelp')}</span>
+            </label>}
+          </div>}
+        </div>
+      </Panel>}
+      {block?.kind === 'strength' && <div className="planning-pair mb-4">
         <Panel>
           <div className="space-y-3 px-4 py-4">
-            <label className="block text-[13px]">
-              <span className="label-tag">{t('free.name')}</span>
-              <input value={title} maxLength={60} onChange={(e) => setTitle(e.target.value)} data-testid="free-name" className={field} />
-            </label>
             <label className="block text-[13px]">
               <span className="label-tag">{t('free.search')}</span>
               <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} disabled={picks.length >= MAX_FREE_EXERCISES} data-testid="free-search" className={field} />
@@ -221,6 +407,8 @@ export function FreeBuildScreen() {
                     <button type="button" aria-label={t('free.more')} onClick={() => update(i, { sets: Math.min(20, p.sets + 1) })} className="inline-flex size-11 items-center justify-center rounded-pill border border-line"><Plus size={14} aria-hidden /></button>
                   </span>
                   <input value={p.reps ?? ''} maxLength={20} placeholder={t('free.reps')} aria-label={t('free.reps')} onChange={(e) => update(i, { reps: e.target.value || null })} data-testid={`free-reps-${i}`} className="min-h-11 w-24 rounded-md border border-line bg-surface px-3 text-[16px]" />
+                  <input value={p.weightKg ?? ''} type="number" min={0} max={1000} step="any" inputMode="decimal" placeholder={t('atmosphereWorkout.weightKg')} aria-label={t('atmosphereWorkout.weightKg')} onChange={(e) => update(i, { weightKg: e.target.value === '' ? undefined : Math.min(1000, Math.max(0, Number(e.target.value))) })} className="min-h-11 w-24 rounded-md border border-line bg-surface px-3 text-[16px]" />
+                  <input value={p.restS ?? ''} type="number" min={0} max={900} inputMode="numeric" placeholder={t('atmosphereWorkout.restS')} aria-label={t('atmosphereWorkout.restS')} onChange={(e) => update(i, { restS: e.target.value === '' ? undefined : Math.round(Math.min(900, Math.max(0, Number(e.target.value)))) })} className="min-h-11 w-24 rounded-md border border-line bg-surface px-3 text-[16px]" />
                   </div>
                 </li>
               ))}
@@ -233,16 +421,27 @@ export function FreeBuildScreen() {
             )}
           </div>
         </Panel>
-      </div>
+      </div>}
       <div className="planning-builder-actions panel">
-        <p className="text-sm text-ink-secondary" role="status">{t('free.exercises')} <span className="readout text-ink">{picks.length}/{MAX_FREE_EXERCISES}</span></p>
-        <Button type="button" onClick={start} disabled={!canStartCustom(title, picks)} data-testid="free-build-start" variant="primary">{t('free.start')}</Button>
+        <p className="text-sm text-ink-secondary" role="status">{announce || t('atmosphereWorkout.blocks')} <span className="readout text-ink">{blocks.length}/{MAX_ROUTINE_BLOCKS}</span></p>
+        <Button type="button" onClick={persist} disabled={!valid} data-testid="routine-save-template" variant="outline">{t('atmosphereWorkout.saveTemplate')}</Button>
+        <Button type="button" onClick={() => start(draft)} disabled={!valid} data-testid="free-build-start" variant="primary">{t('free.start')}</Button>
       </div>
     </div>
   )
 }
 
 export function FreePlayerScreen() {
+  const location = useLocation()
+  const nav = location.state as { session?: ReturnType<typeof routineSession> } | null
+  const active = readActiveWorkout()
+  const resumed = active?.kind === 'free' ? (active.data as { session?: ReturnType<typeof routineSession> } | null)?.session : null
+  const session = nav?.session ?? resumed
+  if (session?.routine && !off()) return <RoutinePlayer key={session.id} session={session} />
+  return <LegacyFreePlayerScreen />
+}
+
+function LegacyFreePlayerScreen() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const location = useLocation()
@@ -316,7 +515,7 @@ export function FreePlayerScreen() {
       </Panel>
       <Panel data-testid="free-finish">
         <PanelHeader title={t('player.finish')} />
-        <div className="scope-stone space-y-3 px-4 pb-4">
+        <div className="mineral-surface space-y-3 px-4 pb-4">
           <label className="block text-[13px]">
             <span className="label-tag">{t('player.minutes')}</span>
             <input type="number" inputMode="numeric" min={1} max={600} value={minutes ?? ''} placeholder={run.workout ? String(measuredMinutes(run.workout, run.now)) : undefined} onChange={(e) => setMinutes(e.target.value === '' ? null : Number(e.target.value))} data-testid="free-minutes" className="mt-1.5 min-h-11 w-28 rounded-md border border-line bg-surface px-3 text-[16px]" />

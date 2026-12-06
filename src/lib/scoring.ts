@@ -4,6 +4,8 @@ import { GENERAL_AXIS_IDS, axisById } from '@/data/profileAxes'
 import { disciplineById } from '@/data/sportProfiles'
 import type { PerformanceDimension, RadarAxis, ScoreMode, Sex } from '@/types/domain'
 import type { StoredResult } from '@/lib/store/localStore'
+import { changeReport, comparableResults, deviceOf } from '@/domain/change'
+import { recordedMetric } from '@/lib/metrics/derive'
 
 /**
  * Welche Achsen ein Profil hat, hängt an der Disziplin.
@@ -66,7 +68,6 @@ function toMeasurements(results: StoredResult[], axisIds: string[]): Measurement
   for (const result of results) {
     const test = getTest(result.testSlug)
     if (!test) continue
-    const source = { ...result.values, ...result.metrics }
     const common = {
       testSlug: test.slug,
       performedAt: result.performedAt,
@@ -75,7 +76,7 @@ function toMeasurements(results: StoredResult[], axisIds: string[]): Measurement
     }
 
     for (const [dimension, metricKey] of Object.entries(test.dimensionMetrics)) {
-      const value = source[metricKey as string]
+      const value = recordedMetric(result, metricKey as string)
       if (value == null || !Number.isFinite(value)) continue
       out.push({
         ...common,
@@ -89,7 +90,7 @@ function toMeasurements(results: StoredResult[], axisIds: string[]): Measurement
 
     for (const axis of metricAxes) {
       if (axis!.source.kind !== 'metric') continue
-      const value = source[axis!.source.metricKey]
+      const value = recordedMetric(result, axis!.source.metricKey)
       if (value == null || !Number.isFinite(value)) continue
       out.push({
         ...common,
@@ -239,27 +240,14 @@ export function deltaPercent(
   results: StoredResult[],
   result: StoredResult,
 ): number | null {
-  const test = getTest(result.testSlug)
-  if (!test) return null
-
-  const history = results
-    .filter((r) => r.testSlug === result.testSlug && new Date(r.performedAt) < new Date(result.performedAt))
-    .sort((a, b) => new Date(b.performedAt).getTime() - new Date(a.performedAt).getTime())
-
-  const previous = history[0]
-  if (!previous || previous.score == null || result.score == null || previous.score === 0) return null
-
-  const raw = ((result.score - previous.score) / Math.abs(previous.score)) * 100
-  return Math.round((test.direction === 'lower_is_better' ? -raw : raw) * 10) / 10
+  return changeReport(results, result).changePercent
 }
 
 export function isPersonalBest(results: StoredResult[], result: StoredResult): boolean {
   const test = getTest(result.testSlug)
   if (!test || result.score == null) return false
-  const others = results.filter(
-    (r) => r.testSlug === result.testSlug && r.id !== result.id && r.score != null,
-  )
-  if (others.length === 0) return true
+  const others = comparableResults(results, result.testSlug, deviceOf(result), result).filter((r) => r.id !== result.id)
+  if (others.length === 0) return test.deviceBound !== 'critical'
   return test.direction === 'higher_is_better'
     ? others.every((r) => (r.score as number) <= (result.score as number))
     : others.every((r) => (r.score as number) >= (result.score as number))

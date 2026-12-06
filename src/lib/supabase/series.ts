@@ -95,9 +95,18 @@ export function stripHealth(athlete: StoredAthlete): StoredAthlete {
   }
 }
 
-/** Das Dokument OHNE Zeitreihen und OHNE Gesundheitsschicht — das, was in athlete_documents liegt. */
-export function stripSeries(athlete: StoredAthlete): StoredAthlete {
-  return stripHealth({ ...athlete, diary: [], workouts: [], decisions: [], meals: [], activities: [] })
+export const ATHLETE_DOCUMENT_SCHEMA_VERSION = 48
+
+/**
+ * Das Serverdokument behält das Format der vorigen ausgelieferten App.
+ * Der lokale Schemawechsel enthält nur gerätegebundene Funktionen.
+ */
+export function stripSeries(athlete: StoredAthlete) {
+  const {
+    benchmarks: _benchmarks, competitionLab: _competitionLab,
+    routines: _routines, routineHistory: _routineHistory, trainingContext: _trainingContext, ...document
+  } = stripHealth({ ...athlete, diary: [], workouts: [], decisions: [], meals: [], activities: [] })
+  return document
 }
 
 /** Alle Zeilen eines Athleten, so wie sie lokal liegen. */

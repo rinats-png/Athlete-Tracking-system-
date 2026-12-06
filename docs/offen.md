@@ -141,3 +141,10 @@ werden durch diese Vorbereitung als erledigt behandelt.
 - Fachlich offen bleiben die Qualitätsbewertung direkt gezählter Wiederholungen und die gerätegebundene Aussage im Rückgangshinweis. Beide Fälle sind reproduziert. Medizinische, sportfachliche und rechtliche Freigaben aus der Bestandsliste gelten weiter.
 - Physische Geräte mit Audio, Wake Lock, Kamera, Sensoren und Screenreader prüfen. Echte Konten für Trainerfreigaben, Rechte, Sync und Zahlungen separat prüfen.
 - Der Abhängigkeits-Audit meldet offene Befunde in den bestehenden Paketen. Abhängigkeiten wurden im Designauftrag nicht geändert.
+
+## ATMOSPHERE-Integration (6. Dezember 2026)
+
+- Aktueller Entwicklungsstand, Paketnachweise und externe Abnahme siehe [ATMOSPHERE-Integration](kydon-atmosphere-integration.md) und [Verifikation](atmosphere-verification.md).
+- Medienreview der einzelnen Übungen und Tests. Das [Medienregister](atmosphere-medien.csv) führt vorhandene historische Dateien und benötigte Perspektiven. Bei 72 Testverfahren ergänzt die App den vorhandenen individuellen Ablauf um den gekennzeichneten allgemeinen Rahmen. Ausführliche unabhängige Protokoll- und Literaturprüfung bleibt offen.
+- Lokale Bilderkennung, komplexe PDF-Scans, zusätzliche Wearable-Anbieter und wissenschaftlich geprüfte Wettkampfprognosen bedürfen weiterer Freigaben oder Implementierung. Lokaler Import, manuelle Zwischenzeiten, Testtage, Entwicklungsblöcke und Retests sind bereits verfügbar.
+- Echte Mehrgerätekonten, Gerätesensoren, Kamera unter unterschiedlichen Lichtbedingungen, Bildschirmlesegeräte und die Nutzungsprobe mit fünf Personen stehen aus. Die Auslieferungsfreigabe bleibt getrennt.

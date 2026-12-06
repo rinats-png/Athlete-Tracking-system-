@@ -185,7 +185,7 @@ export function TrainingScreen() {
         </div>
 
         <div className="space-y-4">
-          <Panel className="scope-stone bg-surface">
+          <Panel className="mineral-surface bg-surface">
             <PanelHeader title={t('training.week.title')} note={t('training.week.why')} />
             <div className="grid grid-cols-2 divide-x divide-line">
               <StatTile label={t('training.week.sets')} value={String(weekSets)} />

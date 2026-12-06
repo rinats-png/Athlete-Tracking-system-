@@ -1,4 +1,7 @@
 import { z } from 'zod'
+import { competitionLabSchema, workoutBenchmarkSchema } from './workoutBenchmarkSchema'
+import { routineResultSchema, routineTemplateSchema } from './routineTemplateSchema'
+import { trainingContextSchema } from './trainingContextSchema'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { FOCUS_HARD_LIMIT, FOCUS_NOTE_MAX } from '@/domain/trainingFocus'
 
@@ -18,7 +21,7 @@ import { FOCUS_HARD_LIMIT, FOCUS_NOTE_MAX } from '@/domain/trainingFocus'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 48
+export const CURRENT_SCHEMA_VERSION = 49
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -1454,6 +1457,12 @@ const athleteSchema = z.object({
    * die geteilten Zeilen auf dem Server. Eine Selbsteinschätzung, keine Messung.
    */
   shareCheckins: z.boolean().default(false),
+  /** ATMOSPHERE-Daten liegen auf dem Gerät. Der Export enthält sie. */
+  benchmarks: z.array(workoutBenchmarkSchema).max(24).default([]),
+  competitionLab: competitionLabSchema.nullable().default(null),
+  routines: z.array(routineTemplateSchema).max(40).default([]),
+  routineHistory: z.array(routineResultSchema).default([]),
+  trainingContext: trainingContextSchema.nullable().default(null),
   /** Trainingslog: Einheiten mit Sätzen (Schicht S2). */
   workouts: z.array(workoutSchema).default([]),
   trainingBlocks: z.array(trainingBlockSchema).default([]),
@@ -2269,6 +2278,23 @@ export const MIGRATIONS: Migration[] = [
       })),
     }),
   },
+  {
+    from: 48,
+    to: 49,
+    describe: 'Gerätelokale Trainingsroutinen, Trainingsprofil, Benchmarks und Wettkampfprotokolle',
+    run: (data: any) => ({
+      ...data,
+      version: 49,
+      athletes: (data.athletes ?? []).map((athlete: any) => ({
+        ...athlete,
+        benchmarks: athlete.benchmarks ?? [],
+        competitionLab: athlete.competitionLab ?? null,
+        routines: athlete.routines ?? [],
+        routineHistory: athlete.routineHistory ?? [],
+        trainingContext: athlete.trainingContext ?? null,
+      })),
+    }),
+  },
 ]
 
 export interface LoadReport {
@@ -2323,6 +2349,11 @@ export function emptyAthlete(id = 'athlete-1'): ValidatedAthlete {
     diary: [],
     diaryFields: [],
     workouts: [],
+    benchmarks: [],
+    competitionLab: null,
+    routines: [],
+    routineHistory: [],
+    trainingContext: null,
     trainingBlocks: [],
     planTemplates: [],
     customExercises: [],

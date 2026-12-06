@@ -27,8 +27,7 @@ test.describe('Reaktionszeit: Messfehler je Gerät (Fachlogik)', () => {
     expect(typicalErrorPercent(SERIES, 'reaction_simple_tap')).toBeNull()
     expect(missingForError(SERIES, 'reaction_simple_tap')).toBe(2)
     expect(typicalErrorPercent(SERIES, 'reaction_simple_tap', A)).not.toBeNull()
-    // Ohne Gerätetrennung (alle Messungen) wäre die Streuung vom Gerätewechsel aufgebläht.
-    expect(typicalErrorPercent(SERIES, 'reaction_simple_tap', null)!).toBeGreaterThan(typicalErrorPercent(SERIES, 'reaction_simple_tap', A)!)
+    expect(typicalErrorPercent(SERIES, 'reaction_simple_tap', null)).toBeNull()
     // Nicht gerätegebunden: keine Trennung, auch bei unterschiedlicher Geräteangabe.
     const sprint = SERIES.map((r) => ({ ...r, testSlug: 'cooper_12min' }) as StoredResult)
     expect(comparableDevice(sprint, 'cooper_12min')).toBeNull()

@@ -72,7 +72,7 @@ export function RecentTests({
                   <DeltaBadge
                     value={test.deltaPercent}
                     locale={locale}
-                    invert={test.direction === 'lower_is_better'}
+                    proven={test.deltaProven === true}
                     className="justify-end"
                   />
                 </td>

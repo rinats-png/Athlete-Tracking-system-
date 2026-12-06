@@ -1,5 +1,5 @@
 import { getTest } from '@/data/testCatalog'
-import { comparableResults, typicalErrorPercent, DETECTION_FACTOR } from '@/domain/change'
+import { comparableResults, deviceOf, judgeChange, typicalErrorPercent } from '@/domain/change'
 import type { StoredResult } from '@/lib/store/localStore'
 
 /**
@@ -12,7 +12,7 @@ import type { StoredResult } from '@/lib/store/localStore'
  *
  * Deshalb gilt hier dasselbe Mass wie am einzelnen Ergebnis: eine
  * Verbesserung zählt nur, wenn sie grösser ist als die eigene Streuung mal
- * {@link DETECTION_FACTOR}. Was darunter liegt, erscheint als «stabil», nicht
+ * der Vergleichsschwelle. Was darunter liegt, erscheint als «stabil», nicht
  * als Fortschritt.
  *
  * Ein persönlicher Bestwert dagegen ist ein Fakt und braucht kein Mass: die
@@ -69,10 +69,8 @@ export function yearReview(
     // Gerätegebundene Tests (Reaktionszeit am Bildschirm): erste und letzte
     // Messung des Jahres nur auf dem Gerät, auf dem auch der Messfehler
     // geschätzt wird (change.ts) — ein Gerätewechsel ist keine Entwicklung.
-    const comparable = new Set(comparableResults(results, testSlug).map((r) => r.id))
-    const list = all.filter((r) => comparable.has(r.id))
-    if (list.length < 2) continue
-    const sorted = [...list].sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+    const sorted = comparableResults(all, testSlug)
+    if (sorted.length < 2) continue
     const first = sorted[0].score as number
     const last = sorted[sorted.length - 1].score as number
     if (first === 0) continue
@@ -83,13 +81,15 @@ export function yearReview(
     // Das Mass kommt aus der GESAMTEN Historie, nicht nur aus dem Jahr: die
     // Streuung eines Tests ist eine Eigenschaft des Tests und des Athleten,
     // keine des Kalenders.
-    const error = typicalErrorPercent(results, testSlug)
+    const lastMeasurement = sorted[sorted.length - 1]
+    const history = results.filter((r) => r.performedAt <= lastMeasurement.performedAt)
+    const verdict = judgeChange(changePercent, typicalErrorPercent(history, testSlug, deviceOf(lastMeasurement))).verdict
     changes.push({
       testSlug,
       first,
       last,
       changePercent,
-      proven: error == null ? null : Math.abs(changePercent) > error * DETECTION_FACTOR,
+      proven: verdict === 'unknown_error' ? null : verdict === 'better' || verdict === 'worse',
     })
   }
   changes.sort((a, b) => Math.abs(b.changePercent) - Math.abs(a.changePercent))

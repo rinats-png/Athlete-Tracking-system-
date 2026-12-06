@@ -135,7 +135,7 @@ function Dashboard() {
         </p>
       )}
 
-      <div className="scope-stone kydon-data grid grid-cols-2 gap-3 p-3 lg:grid-cols-4" data-testid="metric-cards">
+      <div className="mineral-surface kydon-data grid grid-cols-2 gap-3 p-3 lg:grid-cols-4" data-testid="metric-cards">
         <Metric label="Ereignisse" value={summary?.total_events} />
         <Metric label="Aktive Personen" value={summary?.unique_people} hint="Konten und Sitzungen ohne Konto" />
         <Metric label="Davon angemeldet" value={summary?.signed_in_people} />

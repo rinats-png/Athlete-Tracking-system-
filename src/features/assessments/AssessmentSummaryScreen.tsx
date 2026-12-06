@@ -91,7 +91,7 @@ export function AssessmentSummaryScreen() {
         </p>
       )}
 
-      <Panel className="scope-stone">
+      <Panel className="mineral-surface">
         <PanelHeader title={t('assessments.results')} note={t('assessments.resultsHint')} />
         {results.length === 0 ? (
           <p className="px-4 py-6 text-[14px] text-ink-secondary">{t('assessments.noResults')}</p>

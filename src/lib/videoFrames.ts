@@ -9,14 +9,14 @@
  * Zeitstempel kommen aus dem Video selbst:
  *  - `requestVideoFrameCallback` (Chrome, Safari ab 15.4, Firefox ab 132):
  *    `mediaTime` je dargestelltem Bild. Das Video läuft verlangsamt und hält
- *    nach jedem Bild an, bis die Rechnung fertig ist; so gehen keine Bilder
- *    verloren und die Oberfläche bleibt flüssig. Fehlen trotzdem Bilder
- *    (`presentedFrames` springt), wird langsamer abgespielt.
+ *    nach jedem Rückruf an, bis die Rechnung fertig ist. Übersprungene
+ *    Präsentationen bleiben über `presentedFrames` sichtbar, und das Video
+ *    wird bei solchen Lücken langsamer abgespielt.
  *  - sonst Suchen in festen Schritten (`seek`), 30 Bilder je Sekunde.
  *
  * Für den Bild-Rückruf sollte das `<video>` sichtbar im Dokument hängen:
  * Browser stellen Bilder eines losgelösten oder unsichtbaren Videos teils
- * nicht dar (dann kommt kein Rückruf, und der Wächter beendet das Lesen).
+ * nicht dar (dann wird die Auswertung mit einem Fehler beendet).
  */
 
 export interface VideoHandle {
@@ -40,68 +40,64 @@ type FrameMeta = { mediaTime: number; presentedFrames: number }
 /** Ältere Browser kennen den Bild-Rückruf nicht (die DOM-Typen setzen ihn voraus). */
 const hasFrameCallback = (v: HTMLVideoElement): boolean => typeof (v as { requestVideoFrameCallback?: unknown }).requestVideoFrameCallback === 'function'
 
-function once(target: EventTarget, ok: string, timeoutMs: number, fail = 'error'): Promise<void> {
+function once(target: EventTarget, ok: string, timeoutMs: number, signal?: AbortSignal): Promise<void> {
+  signal?.throwIfAborted()
   return new Promise((resolve, reject) => {
-    const done = () => {
+    const cleanup = () => {
       clearTimeout(timer)
       target.removeEventListener(ok, onOk)
-      target.removeEventListener(fail, onFail)
+      target.removeEventListener('error', onError)
+      signal?.removeEventListener('abort', onAbort)
     }
-    const onOk = () => {
-      done()
-      resolve()
-    }
-    const onFail = () => {
-      done()
-      reject(new Error(fail))
-    }
-    const timer = setTimeout(() => {
-      done()
-      reject(new Error('timeout'))
-    }, timeoutMs)
+    const onOk = () => { cleanup(); resolve() }
+    const onError = () => { cleanup(); reject(new Error('unreadable')) }
+    const onAbort = () => { cleanup(); reject(signal?.reason) }
+    const timer = setTimeout(onError, timeoutMs)
     target.addEventListener(ok, onOk)
-    target.addEventListener(fail, onFail)
+    target.addEventListener('error', onError)
+    signal?.addEventListener('abort', onAbort, { once: true })
   })
 }
 
-/** Datei öffnen (nur lokal). Wirft, wenn der Browser das Format nicht abspielen kann. */
-export async function openVideoFile(file: Blob): Promise<VideoHandle> {
+async function seek(video: HTMLVideoElement, time: number, signal?: AbortSignal): Promise<void> {
+  signal?.throwIfAborted()
+  if (!video.seeking && video.readyState >= 2 && Math.abs(video.currentTime - time) <= 1e-4) return
+  const seeking = once(video, 'seeked', 8000, signal)
+  video.currentTime = time
+  await seeking
+}
+
+/** Öffnet eine lokale Datei in einem vorhandenen oder freien Videoelement. */
+export async function openVideoFile(file: Blob, { video = document.createElement('video'), signal }: { video?: HTMLVideoElement; signal?: AbortSignal } = {}): Promise<VideoHandle> {
+  signal?.throwIfAborted()
   const url = URL.createObjectURL(file)
-  const video = document.createElement('video')
+  const close = () => {
+    if (video.getAttribute('src') === url) {
+      video.pause()
+      video.removeAttribute('src')
+      video.load()
+    }
+    URL.revokeObjectURL(url)
+  }
   video.muted = true
   video.playsInline = true
   video.preload = 'auto'
-  video.setAttribute('playsinline', '')
-  video.src = url
   try {
-    await once(video, 'loadeddata', 15000)
+    const ready = once(video, 'loadeddata', 15000, signal)
+    video.src = url
+    await ready
+    if (!video.videoWidth || !video.videoHeight) throw new Error('no video track')
     if (!Number.isFinite(video.duration)) {
-      // WebM aus MediaRecorder trägt oft keine Dauer: ans Ende springen, dann ist sie bekannt.
-      const known = once(video, 'durationchange', 5000).catch(() => undefined)
+      // WebM aus MediaRecorder trägt teils erst nach dem Sprung ans Ende eine Dauer.
+      const known = once(video, 'durationchange', 5000, signal).catch(() => undefined)
       video.currentTime = 1e101
       await known
-      const back = once(video, 'seeked', 5000).catch(() => undefined)
-      video.currentTime = 0
-      await back
+      await seek(video, 0, signal)
     }
-    if (!video.videoWidth || !video.videoHeight) throw new Error('no video track')
-  } catch (e) {
-    URL.revokeObjectURL(url)
-    throw e
-  }
-  return {
-    video,
-    url,
-    width: video.videoWidth,
-    height: video.videoHeight,
-    duration: Number.isFinite(video.duration) ? video.duration : 0,
-    close: () => {
-      video.pause()
-      video.remove()
-      video.removeAttribute('src')
-      video.load()
-      URL.revokeObjectURL(url)
-    },
+    return { video, url, width: video.videoWidth, height: video.videoHeight, duration: Number.isFinite(video.duration) ? video.duration : 0, close }
+  } catch (error) {
+    close()
+    throw error
   }
 }
 
@@ -119,121 +115,143 @@ export function frameGrabber(video: HTMLVideoElement, width: number, height: num
 }
 
 /** Ein Bild zu einem Zeitpunkt (Suchen). */
-export async function frameAt(handle: VideoHandle, t: number, width: number, height: number): Promise<ImageData> {
+export async function frameAt(handle: VideoHandle, t: number, width: number, height: number, signal?: AbortSignal): Promise<ImageData> {
   const { video } = handle
   video.pause()
   const target = Math.max(0, Math.min(t, Math.max(0, handle.duration - 0.001)))
-  if (Math.abs(video.currentTime - target) > 1e-4 || video.readyState < 2) {
-    const seeked = once(video, 'seeked', 8000)
-    video.currentTime = target
-    await seeked
-  }
+  await seek(video, target, signal)
   return frameGrabber(video, width, height)()
 }
 
-/**
- * Jedes Bild des Videos der Reihe nach. `onFrame` darf asynchron sein; das
- * Video wartet. Abbruch über `signal`.
- */
-export async function eachFrame(
+type FrameReadOptions = { signal?: AbortSignal; onProgress?: (fraction: number) => void; maxSeconds?: number }
+
+export function eachFrame(
   handle: VideoHandle,
   width: number,
   height: number,
   onFrame: (t: number, image: ImageData, index: number) => void | Promise<void>,
-  opts: { signal?: AbortSignal; onProgress?: (fraction: number) => void } = {},
+  opts: FrameReadOptions = {},
 ): Promise<ReadResult> {
-  const { video } = handle
-  const grab = frameGrabber(video, width, height)
-  const duration = handle.duration
-  if (!hasFrameCallback(video)) {
-    // Ausweg ohne Bild-Rückruf: feste Schritte.
-    const step = 1 / 30
-    let n = 0
-    for (let t = 0; t < duration; t += step) {
-      if (opts.signal?.aborted) return { frames: n, dropped: 0, method: 'seek', aborted: true }
-      const seeked = once(video, 'seeked', 8000)
-      video.currentTime = t
-      await seeked
-      await onFrame(video.currentTime, grab(), n++)
-      opts.onProgress?.(duration ? t / duration : 0)
-    }
-    return { frames: n, dropped: 0, method: 'seek', aborted: false }
-  }
+  const grab = frameGrabber(handle.video, width, height)
+  return readFrames(handle, (t, index) => onFrame(t, grab(), index), opts)
+}
 
-  video.pause()
-  if (video.currentTime !== 0) {
-    const seeked = once(video, 'seeked', 8000)
-    video.currentTime = 0
-    await seeked
+/** Gemeinsamer Decoder-Takt für Bild- und Pose-Auswertung. Zeit in Sekunden der Datei. */
+export async function readFrames(
+  { video, duration }: VideoHandle,
+  onFrame: (mediaSeconds: number, index: number) => void | Promise<void>,
+  { signal, onProgress, maxSeconds }: FrameReadOptions = {},
+): Promise<ReadResult> {
+  const method = hasFrameCallback(video) ? 'frameCallback' : 'seek'
+  const end = Math.min(duration || Infinity, maxSeconds ?? Infinity)
+  let frames = 0
+  let dropped = 0
+  const result = (aborted: boolean): ReadResult => ({ frames, dropped, method, aborted })
+  const progress = (time: number) => {
+    if (Number.isFinite(end) && end > 0) onProgress?.(Math.min(1, time / end))
+  }
+  try {
+    video.pause()
+    await seek(video, 0, signal)
+    if (method === 'seek') {
+      if (!Number.isFinite(end)) throw new Error('unknown duration')
+      for (let time = 0; time < end; time += 1 / 30) {
+        await seek(video, time, signal)
+        await onFrame(time, frames++)
+        progress(time)
+      }
+      return result(Boolean(signal?.aborted))
+    }
+  } catch (error) {
+    if (signal?.aborted) return result(true)
+    throw error
   }
   let rate = 1
+  let canSlow = true
   video.playbackRate = rate
   return new Promise<ReadResult>((resolve, reject) => {
-    let frames = 0
-    let dropped = 0
-    let lastPresented = -1
+    let lastPresented: number | null = null
     let lastTime = -Infinity
     let busy = false
     let ended = false
     let finished = false
-    let watchdog: ReturnType<typeof setTimeout> | null = null
+    let frameId: number | undefined
+    let watchdog: ReturnType<typeof setTimeout> | undefined
+    const cleanup = () => {
+      finished = true
+      clearTimeout(watchdog)
+      if (frameId != null) video.cancelVideoFrameCallback?.(frameId)
+      video.removeEventListener('ended', onEnded)
+      video.removeEventListener('error', onError)
+      signal?.removeEventListener('abort', onAbort)
+      video.pause()
+    }
     const finish = (aborted = false) => {
       if (finished) return
-      finished = true
-      if (watchdog) clearTimeout(watchdog)
-      video.removeEventListener('ended', onEnded)
-      video.pause()
-      resolve({ frames, dropped, method: 'frameCallback', aborted })
+      cleanup()
+      resolve(result(aborted))
     }
-    const arm = () => {
-      if (watchdog) clearTimeout(watchdog)
-      // Kommt mehrere Sekunden kein Bild mehr (Ende ohne «ended», Decoder hängt), ist Schluss.
-      watchdog = setTimeout(() => finish(), 4000)
+    const fail = (error: unknown) => {
+      if (finished) return
+      cleanup()
+      reject(error)
     }
     const onEnded = () => {
       ended = true
       if (!busy) finish()
     }
+    const onError = () => fail(new Error('unreadable'))
+    const onAbort = () => finish(true)
+    const schedule = () => {
+      frameId = video.requestVideoFrameCallback(onVideoFrame)
+      watchdog = setTimeout(() => fail(new Error('decoder stalled')), 4000)
+      void video.play().catch(fail)
+    }
     const onVideoFrame = async (_now: number, meta: FrameMeta) => {
       if (finished) return
+      frameId = undefined
+      // Ein erneut präsentiertes Bild darf weder den Takt anhalten noch den
+      // Wächter verlängern. Manche Decoder liefern es nach jeder Spielpause.
+      if (meta.mediaTime <= lastTime) {
+        if (ended || video.ended) finish()
+        else frameId = video.requestVideoFrameCallback(onVideoFrame)
+        return
+      }
       video.pause()
-      if (watchdog) clearTimeout(watchdog)
+      clearTimeout(watchdog)
+      if (meta.mediaTime > end) return finish()
       busy = true
       try {
-        if (meta.mediaTime > lastTime) {
-          if (lastPresented >= 0 && meta.presentedFrames > lastPresented + 1) {
-            dropped += meta.presentedFrames - lastPresented - 1
-            if (rate > 0.125) {
-              rate /= 2
-              video.playbackRate = rate
+        if (lastPresented != null && meta.presentedFrames > lastPresented + 1) {
+          dropped += meta.presentedFrames - lastPresented - 1
+          if (canSlow && rate > 0.125) {
+            try {
+              video.playbackRate = rate / 2
+              rate = video.playbackRate
+            } catch {
+              // Einige Decoder unterstützen niedrige Raten nicht. Die Lücken bleiben gezählt.
+              canSlow = false
             }
           }
-          lastPresented = meta.presentedFrames
-          lastTime = meta.mediaTime
-          await onFrame(meta.mediaTime, grab(), frames++)
-          opts.onProgress?.(duration ? meta.mediaTime / duration : 0)
         }
-      } catch (e) {
-        finished = true
-        if (watchdog) clearTimeout(watchdog)
-        video.removeEventListener('ended', onEnded)
-        reject(e)
+        lastPresented = meta.presentedFrames
+        lastTime = meta.mediaTime
+        await onFrame(meta.mediaTime, frames++)
+        progress(meta.mediaTime)
+      } catch (error) {
+        fail(error)
         return
       } finally {
         busy = false
       }
-      if (opts.signal?.aborted) return finish(true)
-      if (ended || video.ended || (duration && meta.mediaTime >= duration - 1e-3)) return finish()
-      video.requestVideoFrameCallback(onVideoFrame)
-      arm()
-      video.play().catch(() => finish())
+      if (finished) return
+      if (ended || video.ended || meta.mediaTime >= end) finish()
+      else schedule()
     }
+    if (signal?.aborted) return finish(true)
     video.addEventListener('ended', onEnded)
-    video.requestVideoFrameCallback(onVideoFrame)
-    arm()
-    video.play().catch((e) => {
-      finished = true
-      reject(e)
-    })
+    video.addEventListener('error', onError)
+    signal?.addEventListener('abort', onAbort, { once: true })
+    schedule()
   })
 }

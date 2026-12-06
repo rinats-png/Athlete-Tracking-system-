@@ -18,6 +18,8 @@ import { kioskSupported } from '@/domain/kiosk'
 import { formatNumber } from '@/lib/format'
 import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
+import { toDay } from '@/domain/diary'
+import { stationContext, stationLink } from './stationContext'
 
 /**
  * Ein Test, alle Athleten nacheinander (Konzept §37).
@@ -46,17 +48,20 @@ export function GroupTestScreen() {
     const wanted = params.get('test')
     return wanted && getTest(wanted) ? wanted : ''
   })
-  const [day, setDay] = useState(
-    () => params.get('tag') ?? new Date().toISOString().slice(0, 10),
+  const [date, setDate] = useState(
+    () => params.get('tag') ?? toDay(new Date()),
   )
   const [entries, setEntries] = useState<Record<string, number | null>>({})
   const [written, setWritten] = useState<number | null>(null)
+  const [saveError, setSaveError] = useState(false)
 
   const test = slug ? getTest(slug) : undefined
-  const active = useMemo(() => athletes.filter((a) => !a.archived), [athletes])
+  const testDayId = params.get('testtag')
+  const { plan: dayPlan, day, performedAt, conflict } = stationContext(testDays, testDayId, slug, date)
+  const active = useMemo(() => athletes.filter((a) => !a.archived && (!dayPlan || dayPlan.athleteIds.includes(a.id))), [athletes, dayPlan])
   const stats = useMemo(
-    () => (written != null && slug ? groupStats(athletes, slug, day) : null),
-    [written, athletes, slug, day],
+    () => (written != null && slug && !conflict ? groupStats(active, slug, day) : null),
+    [written, active, slug, day, conflict],
   )
 
   if (role !== 'coach') {
@@ -73,37 +78,32 @@ export function GroupTestScreen() {
     )
   }
 
-  const filled = Object.values(entries).filter((v) => v != null).length
+  const permitted = (athlete: (typeof athletes)[number]) => consentStatus(athlete).mayRecord && billing.mayMeasure(athlete)
+  const allowed = new Set(active.filter(permitted).map((athlete) => athlete.id))
+  const filled = active.filter((athlete) => allowed.has(athlete.id) && entries[athlete.id] != null).length
 
   const save = () => {
-    if (!test) return
-    const performedAt = new Date(`${day}T12:00:00`).toISOString()
-    // Die Werte stehen in derselben Reihenfolge wie `athletes` — die Aktion
-    // schreibt athletenweise in EINEM Vorgang.
-    const values = athletes.map((athlete) => {
-      const value = entries[athlete.id]
-      // Bei einem nachweislich minderjaehrigen Athleten ohne Einwilligung
-      // wird nicht geschrieben — auch nicht "aus Versehen" im Zug einer
-      // Gruppe, wo es niemandem auffiele.
-      if (!consentStatus(athlete).mayRecord) return {}
-      // Nach abgelaufener Frist: neue Athleten erst nach dem Stufenwechsel.
-      // Wer im Abojahr schon gezählt ist, wird weiter gemessen.
-      if (!billing.mayMeasure(athlete)) return {}
-      return value == null ? {} : { [test.primaryMetric]: value }
-    })
+    if (!test || !performedAt || conflict || filled === 0) return
+    // Eine stabile Athletenkennung hält die Zuordnung auch beim Abgleich.
+    const values: Record<string, Record<string, number>> = Object.create(null)
+    for (const athleteId of allowed) {
+      const value = entries[athleteId]
+      if (value != null) values[athleteId] = { [test.primaryMetric]: value }
+    }
     // Die Bedingungen des Testtags gelten für jeden Wert dieses Tages. Ohne
     // sie stünde später an jedem Vergleich «Bedingungen unbekannt», obwohl
     // sie einmal erfasst wurden.
-    const dayPlan = testDays.find((d) => d.plannedOn === day && d.testSlugs.includes(test.slug))
-    setWritten(recordForGroup(test.slug, performedAt, values, dayPlan?.conditions))
+    const count = recordForGroup(test.slug, performedAt, values, dayPlan?.conditions)
+    setSaveError(count === 0)
+    if (count > 0) setWritten(count)
   }
 
   return (
     <>
       <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2">
-        <Link to="/trainer">
+        <Link to={dayPlan ? `/trainer/testtag/${encodeURIComponent(dayPlan.id)}` : '/trainer'}>
           <ArrowLeft size={14} aria-hidden />
-          {t('coachDash.title')}
+          {t(dayPlan ? 'testDay.title' : 'coachDash.title')}
         </Link>
       </Button>
       <ScreenHeader eyebrow={t('coachDash.title')} title={t('group.title')} intro={t('group.intro')} />
@@ -113,18 +113,20 @@ export function GroupTestScreen() {
         </div>
       )}
 
-      <Panel>
-        <PanelHeader title={t('group.station')} note={t('group.stationHint')} />
+      <Panel className="mineral-surface kydon-data">
+        <PanelHeader title={dayPlan?.title || t('group.station')} note={t('group.stationHint')} />
         <div className="grid gap-3 px-4 py-4 sm:grid-cols-2">
           <label className="block">
             <span className="label-tag">{t('table.test')}</span>
             <select
               className="mt-1 min-h-11 w-full border border-line bg-surface px-2 text-[14px]"
               value={slug}
+              disabled={testDayId != null}
               onChange={(e) => {
                 setSlug(e.target.value)
                 setEntries({})
                 setWritten(null)
+                setSaveError(false)
               }}
             >
               <option value="">{t('group.chooseTest')}</option>
@@ -141,28 +143,35 @@ export function GroupTestScreen() {
               type="date"
               className="mt-1 min-h-11 w-full border border-line bg-surface px-2 text-[16px]"
               value={day}
+              disabled={testDayId != null}
               onChange={(e) => {
-                setDay(e.target.value)
+                setDate(e.target.value)
+                setEntries({})
                 setWritten(null)
+                setSaveError(false)
               }}
             />
           </label>
         </div>
       </Panel>
 
-      {test && active.length === 0 && (
+      {conflict && (
+        <EmptyState title={t('testDay.title')} body={t('trainerAtmosphere.stationConflict')} action={<Button asChild variant="primary" size="md"><Link to="/trainer/testtag">{t('testDay.plural')}</Link></Button>} />
+      )}
+
+      {!conflict && test && !!performedAt && active.length === 0 && (
         <Panel className="mt-4">
           <p className="px-4 py-6 text-[14px] text-ink-secondary">{t('group.noAthletes')}</p>
         </Panel>
       )}
 
-      {test && kioskSupported(slug) && active.length > 0 && written == null && (
+      {!conflict && test && !!performedAt && kioskSupported(slug) && active.length > 0 && written == null && (
         <Button asChild variant="outline" size="md" className="mt-4">
-          <Link to={`/trainer/kiosk?test=${slug}&tag=${day}`} data-testid="group-to-kiosk">{t('group.toKiosk')}</Link>
+          <Link to={stationLink('kiosk', slug, day, dayPlan?.id)} data-testid="group-to-kiosk">{t('group.toKiosk')}</Link>
         </Button>
       )}
 
-      {test && active.length > 0 && written == null && (
+      {!conflict && test && !!performedAt && active.length > 0 && written == null && (
         <Panel className="mt-4">
           <PanelHeader
             title={`${pick(test.name, locale)} · ${test.primaryUnit}`}
@@ -175,7 +184,7 @@ export function GroupTestScreen() {
                   {athlete.name || t('group.unnamed')}
                 </span>
                 <div className="flex-1">
-                  <NumberField
+                  {allowed.has(athlete.id) ? <NumberField
                     label={athlete.name || t('group.unnamed')}
                     unit={test.primaryUnit}
                     value={entries[athlete.id] ?? null}
@@ -183,7 +192,7 @@ export function GroupTestScreen() {
                       setEntries((current) => ({ ...current, [athlete.id]: value }))
                     }
                     step={0.1}
-                  />
+                  /> : <p className="text-[13px] text-ink-secondary">{t('kiosk.blocked')}</p>}
                 </div>
               </li>
             ))}
@@ -197,6 +206,7 @@ export function GroupTestScreen() {
               {t('group.progress', { filled, total: active.length })}
             </span>
           </div>
+          {saveError && <p className="px-4 pb-4 text-[14px] text-warning" role="alert">{t('trainerAtmosphere.stationSaveError')}</p>}
         </Panel>
       )}
 

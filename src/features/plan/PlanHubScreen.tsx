@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ReviewMark, useReviewState } from '@/features/plan/ReviewMark'
-import { CalendarRange, Check, ClipboardList, Dumbbell, Flag, Library, ListPlus, MessageSquareText, Play, Timer, TrendingUp, Users, Video } from 'lucide-react'
+import { CalendarRange, Check, ClipboardList, Dumbbell, Flag, Library, ListPlus, MessageSquareText, Play, Timer, TrendingUp, Upload, Users, Video } from 'lucide-react'
 import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { Panel } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -50,7 +50,24 @@ export function PlanHubScreen() {
     return { week, current, open, intents, strengths, week7, endsIn: daysTo(blockEndDay(block), new Date()) }
   }, [block, today])
 
-  if (mode === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
+  const manualWorkspace = (
+    <RowGroup className="mb-4" title={t('atmosphere.training.workspace')} testId="hub-workspace">
+      <Row to="/plan/frei/neu" lead={<RowThumb><ListPlus aria-hidden /></RowThumb>} title={t('atmosphere.training.builder')} />
+      <Row to="/plan/importieren" lead={<RowThumb><Upload aria-hidden /></RowThumb>} title={t('workoutBoard.open')} />
+      <Row to="/plan/benchmarks" lead={<RowThumb><TrendingUp aria-hidden /></RowThumb>} title={t('atmosphere.training.benchmarks')} />
+      <Row to="/wettkampf" lead={<RowThumb><Flag aria-hidden /></RowThumb>} title={t('atmosphere.training.competition')} />
+      <Row to="/plan/pfade" lead={<RowThumb><ClipboardList aria-hidden /></RowThumb>} title={t('atmosphere.training.pathways')} />
+    </RowGroup>
+  )
+
+  if (mode === 'off') return (
+    <div className="space-y-4">
+      <ScreenHeader title={t('planHub.title')} eyebrow={t('planHub.eyebrow')} />
+      <QuickStarts />
+      {manualWorkspace}
+      <EmptyState title={t('plan.title')} body={t('plan.off')} />
+    </div>
+  )
 
   const competition = data.profile.competition
   const toGo = competition ? daysTo(competition.on, new Date()) : null
@@ -86,6 +103,7 @@ export function PlanHubScreen() {
         {todays && <img className="planning-feature-image" src={sessionImage(todays)} alt="" decoding="async" />}
       </section>
       <QuickStarts className="mb-4" />
+      {manualWorkspace}
 
       {!block || !view ? (
         <Panel className="mb-4" data-testid="hub-empty">
@@ -111,7 +129,7 @@ export function PlanHubScreen() {
               {typeof view.week === 'number' ? t('planHub.weekOf', { week: view.week, weeks: block.weeks, phase: t(`plan.phase.${block.phase}`) }) : view.week === 'before' ? t('planHub.notStarted') : t('planHub.over')}
             </span>
             <h2 className="font-display text-[26px] leading-tight font-bold">{intentText(view.intents.slice(0, 2))}</h2>
-            <progress className="planning-progress" aria-label={t('planHub.shortcut.plan')} max={Math.max(1, block.weeks)} value={typeof view.week === 'number' ? view.week - 1 : view.week === 'after' ? block.weeks : 0} />
+            <progress className="my-3 block h-1.5 w-full" aria-label={t('planHub.shortcut.plan')} max={Math.max(1, block.weeks)} value={typeof view.week === 'number' ? view.week - 1 : view.week === 'after' ? block.weeks : 0} />
             <span className="mt-2 flex flex-wrap gap-1.5" data-testid="hub-retest">
               <span className={chip}>
                 <Timer size={12} aria-hidden /> {retestName ? `${retestName} · ` : ''}{t('planHub.retestIn', { count: Math.max(0, view.endsIn) })}

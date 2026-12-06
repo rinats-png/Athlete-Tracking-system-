@@ -2167,5 +2167,8 @@
   "sheet": {
     "close": "Close",
     "infoTitle": "Explanation"
+  },
+  "atmosphereToday": {
+    "prepareTraining": "Prepare your training"
   }
 }

@@ -74,36 +74,23 @@ export interface VideoPoseDetector {
   close(): void
 }
 
-const loadingModel: Partial<Record<PoseModel, Promise<VideoPoseDetector>>> = {}
-
-export function loadVideoPoseDetector(model: PoseModel): Promise<VideoPoseDetector> {
-  const existing = loadingModel[model]
-  if (existing) return existing
-  const p = (async () => {
-    const { FilesetResolver, PoseLandmarker } = await import('@mediapipe/tasks-vision')
-    const fileset = await FilesetResolver.forVisionTasks('/mediapipe')
-    const options = (delegate: 'GPU' | 'CPU') => ({
-      baseOptions: { modelAssetPath: `/models/pose_landmarker_${model}.task`, delegate },
-      runningMode: 'VIDEO' as const,
-      numPoses: 1,
-    })
-    const landmarker = await PoseLandmarker.createFromOptions(fileset, options('GPU')).catch(() => PoseLandmarker.createFromOptions(fileset, options('CPU')))
-    return {
-      model,
-      detect(source, timeMs) {
-        const r = landmarker.detectForVideo(source, timeMs)
-        const first = r.landmarks?.[0]
-        return first ? first.map((q) => ({ x: q.x, y: q.y, visibility: q.visibility ?? 0 })) : null
-      },
-      close() {
-        landmarker.close()
-        delete loadingModel[model]
-      },
-    } satisfies VideoPoseDetector
-  })()
-  loadingModel[model] = p
-  p.catch(() => {
-    delete loadingModel[model]
+/** Jede Datei beginnt bei eigener Medienzeit und braucht einen frischen Modellzustand. */
+export async function loadVideoPoseDetector(model: PoseModel): Promise<VideoPoseDetector> {
+  const { FilesetResolver, PoseLandmarker } = await import('@mediapipe/tasks-vision')
+  const fileset = await FilesetResolver.forVisionTasks('/mediapipe')
+  const options = (delegate: 'GPU' | 'CPU') => ({
+    baseOptions: { modelAssetPath: `/models/pose_landmarker_${model}.task`, delegate },
+    runningMode: 'VIDEO' as const,
+    numPoses: 1,
   })
-  return p
+  const landmarker = await PoseLandmarker.createFromOptions(fileset, options('GPU')).catch(() => PoseLandmarker.createFromOptions(fileset, options('CPU')))
+  return {
+    model,
+    detect(source, timeMs) {
+      const r = landmarker.detectForVideo(source, timeMs)
+      const first = r.landmarks?.[0]
+      return first ? first.map((q) => ({ x: q.x, y: q.y, visibility: q.visibility ?? 0 })) : null
+    },
+    close: () => landmarker.close(),
+  }
 }

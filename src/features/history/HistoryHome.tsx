@@ -97,7 +97,7 @@ export function HistoryHome() {
       {/* Die Journey steht vor den Zahlen: sie beantwortet «was ist
           passiert», die Kurve darunter «wie genau». */}
       {nodes.length >= 2 && (
-        <Panel className="scope-stone mb-4">
+        <Panel className="mineral-surface mb-4">
           <PanelHeader title={t('journey.title')} note={t('journey.hint')} />
           <PerformanceJourney nodes={nodes} className="px-4 pt-4 pb-5" />
         </Panel>

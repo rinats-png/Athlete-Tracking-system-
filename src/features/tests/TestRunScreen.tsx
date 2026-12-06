@@ -242,7 +242,7 @@ export function TestRunScreen() {
       <div className="grid items-start gap-4 lg:grid-cols-5">
         <div className="space-y-4 lg:col-span-3">
           {(reactionMode || timerSeconds != null || stageField) && (
-            <Panel className="scope-stone">
+            <Panel className="mineral-surface">
               {reactionMode && (
                 <ReactionRunner
                   mode={reactionMode}
@@ -278,7 +278,7 @@ export function TestRunScreen() {
           </Panel>
         </div>
 
-        <Panel className="scope-stone lg:col-span-2">
+        <Panel className="mineral-surface lg:col-span-2">
           <PanelHeader title={t('tests.enterResult')} />
           <div className="space-y-4 px-4 py-4">
             <label className="block">

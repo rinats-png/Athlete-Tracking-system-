@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
@@ -31,28 +31,18 @@ export function readOwnedEquipment(): Set<EquipmentId> {
   }
 }
 
-export function writeOwnedEquipment(owned: Set<EquipmentId>) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([...owned]))
-  } catch {
-    // Ohne Speicher gilt die Auswahl nur für diese Sitzung. Das ist besser
-    // als ein Absturz beim Antippen eines Hakens.
-  }
-}
-
 interface EquipmentFilterProps {
   owned: Set<EquipmentId>
   onChange: (owned: Set<EquipmentId>) => void
+  onUnspecify: () => void
   locale: AppLocale
+  expanded?: boolean
+  known: boolean
 }
 
-export function EquipmentFilter({ owned, onChange, locale }: EquipmentFilterProps) {
+export function EquipmentFilter({ owned, onChange, onUnspecify, locale, expanded = false, known }: EquipmentFilterProps) {
   const { t } = useTranslation()
-  const [open, setOpen] = useState(false)
-
-  useEffect(() => {
-    writeOwnedEquipment(owned)
-  }, [owned])
+  const [open, setOpen] = useState(expanded)
 
   const toggle = (id: EquipmentId) => {
     const next = new Set(owned)
@@ -62,7 +52,7 @@ export function EquipmentFilter({ owned, onChange, locale }: EquipmentFilterProp
   }
 
   return (
-    <Panel className="mb-4">
+    <Panel className="mb-4 scroll-mt-24" id="test-equipment">
       <PanelHeader
         title={t('tests.equipmentFilter')}
         note={t('tests.equipmentFilterHint')}
@@ -98,6 +88,7 @@ export function EquipmentFilter({ owned, onChange, locale }: EquipmentFilterProp
                 {t('tests.equipmentClear')}
               </Button>
             )}
+            {known && <Button variant="ghost" className="mt-2" onClick={onUnspecify}>{t('atmosphere.context.unspecified')}</Button>}
           </>
         )}
       </div>

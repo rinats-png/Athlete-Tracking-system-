@@ -1,5 +1,6 @@
 import { confidenceScore } from '@/domain/analytics'
-import { changeReport, DETECTION_FACTOR, typicalErrorPercent, type ChangeVerdict } from '@/domain/change'
+import { changeReport, comparableResults, DETECTION_FACTOR, deviceOf, type ChangeVerdict } from '@/domain/change'
+import { sameDevice } from '@/domain/reactionTime'
 import { overdueTests, type ReminderSettings } from '@/domain/reminders'
 import { athleteToday, dataConfidence, recentChanges, type ConfidenceLevel } from '@/domain/performanceView'
 import { getTest } from '@/data/testCatalog'
@@ -79,15 +80,18 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
 
   switch (question) {
     case 'development': {
-      const s = slug ? series(results, slug) : []
-      if (!slug || s.length === 0) return base([fact('noMeasurements')], '/tests', true)
+      const measured = slug ? series(results, slug) : []
+      if (!slug || measured.length === 0) return base([fact('noMeasurements')], '/tests', true)
       const test = getTest(slug)
       const unit = test?.primaryUnit ?? ''
+      const last = measured[measured.length - 1]
+      const s = comparableResults(results, slug)
       const first = s[0]
-      const last = s[s.length - 1]
+      const rep = changeReport(results, last, 'baseline')
+      const single = fact('single', { value: last.score as number, unit, day: day(last.performedAt) })
+      if (rep.incompatibility) return base([single, fact('deviceComparisonUnavailable')], `/verlauf/test/${slug}`)
       const facts = [fact('count', { n: s.length, unit })]
-      if (s.length === 1) return base([...facts, fact('single', { value: last.score as number, unit, day: day(last.performedAt) })], `/verlauf/test/${slug}`)
-      const rep = changeReport(results, last)
+      if (!first || s.length === 1) return base([...facts, single], `/verlauf/test/${slug}`)
       facts.push(fact('firstLast', { first: first.score as number, last: last.score as number, unit, firstDay: day(first.performedAt), lastDay: day(last.performedAt) }))
       facts.push(...verdictFacts(rep.verdict, rep.changePercent, rep.detectablePercent))
       return base(facts, `/verlauf/test/${slug}`)
@@ -111,13 +115,13 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       if (!slug || s.length === 0) return base([fact('noMeasurements')], '/tests', true)
       const last = s[s.length - 1]
       const rep = changeReport(results, last)
-      const typical = typicalErrorPercent(results, slug)
+      if (rep.incompatibility) return base([fact('deviceComparisonUnavailable')], `/verlauf/test/${slug}`)
       if (rep.verdict === 'first') return base([fact('first')], `/verlauf/test/${slug}`)
-      if (rep.verdict === 'unknown_error') return base([fact('errorUnknown', { points: rep.points }), fact('change', { percent: rep.changePercent ?? 0 })], `/verlauf/test/${slug}`)
+      if (rep.verdict === 'unknown_error') return base([fact('errorUnknown', { points: rep.points }), ...verdictFacts(rep.verdict, rep.changePercent, rep.detectablePercent)], `/verlauf/test/${slug}`)
       if (rep.verdict === 'within_noise') {
         return base(
           [
-            fact('withinNoise', { percent: Math.abs(rep.changePercent ?? 0), detectable: rep.detectablePercent ?? 0, error: typical ?? 0, points: rep.points, factor: r1(DETECTION_FACTOR) }),
+            fact('withinNoise', { percent: Math.abs(rep.changePercent ?? 0), detectable: rep.detectablePercent ?? 0, error: rep.typicalErrorPercent ?? 0, points: rep.points, factor: r1(DETECTION_FACTOR) }),
           ],
           `/verlauf/test/${slug}`,
         )
@@ -146,6 +150,11 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
         const s = series(results, slugOf)
         if (s.length < 2) continue
         checked++
+        const latest = s[s.length - 1]
+        if (getTest(slugOf)?.deviceBound === 'critical' && s.some((measurement) => !sameDevice(deviceOf(latest), deviceOf(measurement)))) {
+          differing.push(fact('deviceComparisonUnavailable', { slug: slugOf }))
+          continue
+        }
         const combos = new Set(s.map((r) => [r.protocol.method ?? '', r.context.surface, r.context.equipment].join('|')))
         const known = [...combos].filter((c) => c.replace(/\|/g, '') !== '')
         if (known.length > 1) differing.push(fact('methodsDiffer', { slug: slugOf, n: known.length }))
@@ -166,6 +175,6 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
 function verdictFacts(verdict: ChangeVerdict, percent: number | null, detectable: number | null): Fact[] {
   if (verdict === 'better' || verdict === 'worse') return [fact('verdict', { verdict, percent: percent ?? 0, detectable: detectable ?? 0 })]
   if (verdict === 'within_noise') return [fact('verdictNoise', { percent: Math.abs(percent ?? 0), detectable: detectable ?? 0 })]
-  if (verdict === 'unknown_error') return [fact('verdictUnknown', { percent: percent ?? 0 })]
+  if (verdict === 'unknown_error' && percent != null) return [fact('verdictUnknown', { percent })]
   return []
 }

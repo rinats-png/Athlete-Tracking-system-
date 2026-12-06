@@ -68,6 +68,8 @@ export interface TestSummary {
   direction: ScoringDirection
   /** Veränderung gegenüber dem vorherigen Ergebnis desselben Tests, in Prozent. */
   deltaPercent: number | null
+  /** Die Veränderung überschreitet die persönliche Messstreuung. */
+  deltaProven?: boolean
   isPersonalBest: boolean
   rpe: number | null
   /** Abgeleitete Werte, z. B. { one_rm_kg: 165, relative_strength_bw: 1.94 } */

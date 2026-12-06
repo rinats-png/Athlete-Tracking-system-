@@ -15,7 +15,7 @@ import type { StoredAssessment, StoredResult, StoredTestDay } from '@/lib/store/
  * dem Tag, der längst vorbei ist: dort könnte man sie nicht mehr anfassen.
  */
 
-export type CalendarEventKind = 'competition' | 'test_day' | 'assessment' | 'retest'
+export type CalendarEventKind = 'competition' | 'test_day' | 'assessment' | 'retest' | 'benchmark_retest' | 'pathway_retest'
 
 export interface CalendarEvent {
   kind: CalendarEventKind
@@ -37,6 +37,8 @@ export interface CalendarEventSources {
   assessments: Pick<StoredAssessment, 'id' | 'title' | 'performedOn' | 'status' | 'nextAssessmentOn' | 'completedAt'>[]
   results: StoredResult[]
   settings: ReminderSettings
+  benchmarkRetests?: { id: string; date: string; title: string }[]
+  pathwayRetests?: { id: string; date: string; title: string }[]
 }
 
 const eventOf = (e: Partial<CalendarEvent> & Pick<CalendarEvent, 'kind' | 'date'>): CalendarEvent => ({
@@ -57,6 +59,12 @@ export function calendarEvents(src: CalendarEventSources, from: string, to: stri
 
   if (src.competition && src.competition.on !== blockEventDay) {
     all.push(eventOf({ kind: 'competition', date: src.competition.on, label: src.competition.name || null }))
+  }
+  for (const item of src.benchmarkRetests ?? []) {
+    all.push(eventOf({ kind: 'benchmark_retest', date: item.date, ref: item.id, label: item.title }))
+  }
+  for (const item of src.pathwayRetests ?? []) {
+    all.push(eventOf({ kind: 'pathway_retest', date: item.date, ref: item.id, label: item.title }))
   }
   for (const d of src.testDays) all.push(eventOf({ kind: 'test_day', date: d.plannedOn, ref: d.id, label: d.title || null }))
 

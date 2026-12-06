@@ -81,17 +81,21 @@ export function BarPathScreen() {
   const onFile = async (file: File | undefined) => {
     if (!file) return
     reset()
+    const ctrl = new AbortController()
+    abort.current = ctrl
     setPhase({ kind: 'loading' })
+    let handle: VideoHandle | null = null
     try {
-      const handle = await openVideoFile(file)
+      handle = await openVideoFile(file, { signal: ctrl.signal })
+      ctrl.signal.throwIfAborted()
       handleRef.current = handle
-      const still = await firstFrame(handle)
+      const still = await firstFrame(handle, ctrl.signal)
       const { width, height } = runSize(handle)
       setPhase({ kind: 'ready', handle, still, width, height })
     } catch {
-      handleRef.current?.close()
-      handleRef.current = null
-      setPhase({ kind: 'error' })
+      handle?.close()
+      if (handleRef.current === handle) handleRef.current = null
+      if (!ctrl.signal.aborted) setPhase({ kind: 'error' })
     }
   }
 
@@ -115,9 +119,17 @@ export function BarPathScreen() {
           }
         },
       })
+      if (abort.current !== ctrl) return
       if (!run) setPhase({ kind: 'ready', handle, still, width, height })
       else setPhase({ kind: 'done', handle, run })
     } catch {
+      if (abort.current !== ctrl) return
+      if (ctrl.signal.aborted) {
+        setPhase({ kind: 'ready', handle, still, width, height })
+        return
+      }
+      handle.close()
+      handleRef.current = null
       setPhase({ kind: 'error' })
     }
   }
@@ -136,7 +148,7 @@ export function BarPathScreen() {
 
       {(phase.kind === 'idle' || phase.kind === 'loading' || phase.kind === 'error') && (
         <div className="space-y-4">
-          <Panel className="scope-stone kydon-data" data-testid="bar-path-setup">
+          <Panel className="mineral-surface kydon-data" data-testid="bar-path-setup">
             <PanelHeader title={t('barPath.setup.title')} />
             <ul className="space-y-2 px-4 pb-4 text-[14px]">
               {(['side', 'axis', 'plate', 'fps'] as const).map((k, i) => (
@@ -148,9 +160,15 @@ export function BarPathScreen() {
             <FilePick testId="bar-path-record" capture icon={<Camera size={18} aria-hidden />} label={t('barPath.record')} onFile={onFile} />
             <FilePick testId="bar-path-choose" icon={<Film size={18} aria-hidden />} label={t('barPath.choose')} onFile={onFile} />
           </div>
-          {phase.kind === 'loading' && <p className="text-[14px] text-ink-secondary" aria-live="polite">{t('barPath.loading')}</p>}
+          {phase.kind === 'loading' && (
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-[14px] text-ink-secondary" role="status">{t('barPath.loading')}</p>
+              <Button variant="ghost" onClick={reset}>{t('barPath.cancel')}</Button>
+            </div>
+          )}
           {phase.kind === 'error' && <p className="text-[14px] text-warning" role="alert" data-testid="bar-path-error">{t('barPath.unreadable')}</p>}
           <p className="text-[12px] text-ink-muted" data-testid="bar-path-privacy">{t('barPath.privacy')}</p>
+          {phase.kind !== 'loading' && <Button asChild variant="ghost" size="md"><Link to="/plan/frei/neu" data-testid="bar-path-manual">{t('motionAtmosphere.trainingLog')}</Link></Button>}
         </div>
       )}
 
@@ -203,6 +221,7 @@ export function BarPathScreen() {
       {phase.kind === 'done' && (
         <Result
           run={phase.run}
+          video={phase.handle.video}
           showAbsolute={showAbsolute}
           num={num}
           onAgain={reset}
@@ -224,18 +243,23 @@ export function BarPathScreen() {
  * liefern Bild-Rückrufe nur für dargestellte Videos, und man sieht, was
  * gerade gerechnet wird.
  */
-function VideoMount({ video }: { video: HTMLVideoElement }) {
+function VideoMount({ video, controls = false }: { video: HTMLVideoElement; controls?: boolean }) {
   const box = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = box.current
     if (!el) return
     video.className = 'block h-auto w-full rounded-xl'
+    video.controls = controls
+    if (controls) {
+      video.playbackRate = 1
+      video.currentTime = 0
+    }
     el.appendChild(video)
     return () => {
       if (video.parentElement === el) el.removeChild(video)
     }
-  }, [video])
-  return <div ref={box} data-testid="bar-path-video" />
+  }, [video, controls])
+  return <div ref={box} data-testid={controls ? 'bar-path-playback' : 'bar-path-video'} />
 }
 
 function FilePick({ label, icon, capture, onFile, testId }: { label: string; icon: React.ReactNode; capture?: boolean; onFile: (f: File | undefined) => void; testId: string }) {
@@ -285,9 +309,10 @@ function TapFrame({ still, width, height, tap, onTap, children }: { still: Image
   )
 }
 
-function Result({ run, showAbsolute, num, onAgain, onSave }: { run: BarPathRun; showAbsolute: boolean; num: (v: number, d: number) => string; onAgain: () => void; onSave: (run: BarPathRun) => void }) {
+function Result({ run, video, showAbsolute, num, onAgain, onSave }: { run: BarPathRun; video: HTMLVideoElement; showAbsolute: boolean; num: (v: number, d: number) => string; onAgain: () => void; onSave: (run: BarPathRun) => void }) {
   const { t } = useTranslation()
   const [saved, setSaved] = useState(false)
+  const playback = useRef<HTMLDetailsElement>(null)
   const { result } = run
   const hints: (BarPathHint | 'tapMissed')[] = [...(run.tapMissed ? (['tapMissed'] as const) : []), ...result.hints]
   const points = result.path.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')
@@ -297,6 +322,15 @@ function Result({ run, showAbsolute, num, onAgain, onSave }: { run: BarPathRun; 
     return { n: r.index, x: p.x, y: p.y }
   })
   const loss = result.velocityLoss
+  const seek = (time: number) => {
+    const detail = playback.current
+    if (!detail) return
+    detail.open = true
+    video.pause()
+    video.playbackRate = 1
+    video.currentTime = time
+    detail.querySelector('summary')?.focus()
+  }
   return (
     <div className="space-y-4" data-testid="bar-path-result">
       <Panel className="scope-dark kydon-stage overflow-hidden">
@@ -307,20 +341,26 @@ function Result({ run, showAbsolute, num, onAgain, onSave }: { run: BarPathRun; 
             <circle key={b.n} cx={b.x} cy={b.y} r={stroke * 2} fill="var(--accent)" />
           ))}
         </TapFrame>
+        <details ref={playback} className="border-t border-line" id="bar-path-local-video">
+          <summary className="min-h-11 cursor-pointer px-4 py-3 text-[14px] font-medium">{t('motionAtmosphere.localVideo')}</summary>
+          <VideoMount video={video} controls />
+        </details>
       </Panel>
 
-      <div className="scope-stone kydon-data grid grid-cols-2 gap-3 p-3">
+      <div className="mineral-surface kydon-data grid grid-cols-2 gap-3 p-3">
         <Stat value={result.reps.length} label={t('barPath.result.reps')} testId="bar-path-reps" />
         <Stat value={loss && !loss.withinNoise ? `−${num(loss.percent, 0)} %` : '–'} label={t('barPath.result.lossLabel')} testId="bar-path-loss" />
       </div>
 
       {result.reps.length > 0 && (
-        <Panel className="scope-stone kydon-data" data-testid="bar-path-tempo">
+        <Panel className="mineral-surface kydon-data" data-testid="bar-path-tempo">
           <PanelHeader title={t('barPath.result.tempo')} subtitle={t('barPath.result.estimate')} />
           <ul className="space-y-2 px-4 pb-4">
             {result.reps.map((r) => (
               <li key={r.index} className="flex items-center gap-3 text-[13px]">
-                <span className="w-14 shrink-0 text-ink-secondary">{t('barPath.result.rep', { n: r.index })}</span>
+                <button type="button" className="min-h-11 shrink-0 text-left text-accent-text underline underline-offset-2" aria-controls="bar-path-local-video" aria-label={t('motionAtmosphere.seekRep', { n: r.index })} onClick={() => seek(r.startS)} data-testid={`bar-path-seek-${r.index}`}>
+                  {t('barPath.result.rep', { n: r.index })}
+                </button>
                 <span className="h-2 flex-1 overflow-hidden rounded-pill bg-surface-raised"><span className="block h-full rounded-pill bg-accent" style={{ width: `${Math.max(2, Math.min(100, r.relativePct))}%` }} /></span>
                 <span className="w-12 shrink-0 text-right tabular-nums">{num(r.relativePct, 0)} %</span>
               </li>
@@ -333,12 +373,21 @@ function Result({ run, showAbsolute, num, onAgain, onSave }: { run: BarPathRun; 
         </Panel>
       )}
 
-      {hints.length > 0 && (
+      {(hints.length > 0 || run.read.dropped > 0) && (
         <ul className="space-y-2" data-testid="bar-path-hints">
           {hints.map((h) => <li key={h} data-hint={h} className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px]">{t(`barPath.hint.${h}`)}</li>)}
-          {run.dropped > 0 && <li className="border-l-2 border-line px-3 py-2 text-[13px] text-ink-secondary">{t('barPath.hint.dropped', { count: run.dropped })}</li>}
+          {run.read.dropped > 0 && <li className="border-l-2 border-line px-3 py-2 text-[13px] text-ink-secondary">{t('barPath.hint.dropped', { count: run.read.dropped })}</li>}
         </ul>
       )}
+
+      <Panel data-testid="bar-path-video-quality">
+        <PanelHeader title={t('gait.video.title')} subtitle={t(run.read.method === 'seek' ? 'gait.video.timingSeek' : 'gait.video.timingFrame')} />
+        <dl className="space-y-2 px-4 pb-4 text-[14px]">
+          <div className="flex justify-between gap-3"><dt>{t('motionAtmosphere.processedFrames')}</dt><dd className="readout">{num(run.read.frames, 0)}</dd></div>
+          <div className="flex justify-between gap-3"><dt>{t('motionAtmosphere.skippedFrames')}</dt><dd className="readout">{run.read.method === 'seek' ? '—' : num(run.read.dropped, 0)}</dd></div>
+        </dl>
+        <p className="px-4 pb-4 text-[13px] text-ink-secondary">{t('motionAtmosphere.timeline')}</p>
+      </Panel>
 
       {showAbsolute && result.reps.length > 0 && (
         <Panel data-testid="bar-path-absolute">

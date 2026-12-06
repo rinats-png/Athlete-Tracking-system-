@@ -4,9 +4,19 @@ import { TEST_CATALOG } from '../src/data/testCatalog'
 import { LIBRARY_PROCEDURES, OBSERVATION_PROCEDURES } from '../src/data/testProcedureLibrary'
 import { OBSERVATIONS } from '../src/data/observations'
 import { existsSync } from 'node:fs'
-import { SLUG_IMAGE_KEYS, TEST_IMAGE_NUMBER, testImageUrl } from '../src/data/testImages'
+import { SLUG_IMAGE_KEYS, TEST_IMAGE_NUMBER, archivedTestImageUrl } from '../src/data/testImages'
 import { EQUIPMENT_BY_ID } from '../src/data/equipment'
 import { procedureFor } from '../src/data/testProcedure'
+
+test('jeder allgemeine Protokollrahmen enthält die vorhandene testbezogene Beschreibung', () => {
+  for (const test of TEST_CATALOG) {
+    const { procedure, source } = procedureFor(test)
+    if (source !== 'generic') continue
+    expect(procedure.setup?.de, test.slug).toBeTruthy()
+    expect(procedure.steps?.[0]?.de, test.slug).toBeTruthy()
+    expect(procedure.goal?.de, test.slug).toBeTruthy()
+  }
+})
 import { disciplineById } from '../src/data/sportProfiles'
 
 /**
@@ -55,7 +65,7 @@ test.describe('Testbibliothek — Daten', () => {
     const known = new Set([...TEST_CATALOG.map((t) => t.slug), ...OBSERVATIONS.map((o) => o.key)])
     for (const key of [...Object.keys(TEST_IMAGE_NUMBER), ...SLUG_IMAGE_KEYS]) {
       expect(known.has(key), `Bild für unbekannten Schlüssel ${key}`).toBe(true)
-      const url = testImageUrl(key)!
+      const url = archivedTestImageUrl(key)!
       expect(existsSync(`public${url}`), `${key}: ${url} fehlt`).toBe(true)
     }
   })
@@ -66,11 +76,11 @@ test.describe('Testbibliothek — Daten', () => {
     // Übungsbilder (U_<key>.jpg) gehören zu den Übungen, nicht zu den Tests; ihr Gleichlauf steht in exerciseImages.spec.ts.
     const unused = readdirSync('public/testbilder').filter((f) => !used.has(f) && !f.startsWith('U_'))
     expect(unused, `Bilder ohne Test: ${unused.join(', ')}`).toEqual([])
-    for (const key of Object.keys(procedures)) expect(testImageUrl(key), `${key}: Bild`).toBeTruthy()
+    for (const key of Object.keys(procedures)) expect(archivedTestImageUrl(key), `${key}: Bild`).toBeTruthy()
   })
 
   test('jeder aktive Test und Beobachtungswert hat jetzt ein Bild', () => {
-    const missing = [...TEST_CATALOG.map((t) => t.slug), ...OBSERVATIONS.filter((o) => !o.retired).map((o) => o.key)].filter((k) => !testImageUrl(k))
+    const missing = [...TEST_CATALOG.map((t) => t.slug), ...OBSERVATIONS.filter((o) => !o.retired).map((o) => o.key)].filter((k) => !archivedTestImageUrl(k))
     expect(missing).toEqual([])
   })
 

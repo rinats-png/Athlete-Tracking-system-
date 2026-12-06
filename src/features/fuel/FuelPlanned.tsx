@@ -2,9 +2,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowRight } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { useAppData } from '@/lib/store/AppDataProvider'
-import { planEnabled } from '@/domain/planMode'
-import { openSessionsOn } from '@/domain/trainingBlock'
+import type { StoredPlannedSession } from '@/lib/store/localStore'
 import { sessionName } from '@/features/plan/planText'
 
 /**
@@ -13,15 +11,11 @@ import { sessionName } from '@/features/plan/planText'
  * getrunken wird. Die Karte nennt nur, was im Plan steht (Name, Dauer, wo eine
  * Regel sie festlegt); sie rechnet keine Mengen und gibt keine Empfehlung.
  */
-export function FuelPlanned({ day }: { day: string }) {
+export function FuelPlanned({ sessions }: { sessions: readonly StoredPlannedSession[] }) {
   const { t } = useTranslation()
-  const { trainingBlocks } = useAppData()
-  if (!planEnabled()) return null
-  const block = trainingBlocks.find((b) => b.status === 'active')
-  const sessions = block ? openSessionsOn(block, day) : []
   if (sessions.length === 0) return null
   return (
-    <Panel className="scope-stone kydon-data mb-5" data-testid="fuel-planned">
+    <Panel className="mineral-surface kydon-data mb-5" data-testid="fuel-planned">
       <PanelHeader title={t('fuelPlan.title')} note={t('fuelPlan.sub')} />
       <ul className="divide-y divide-line px-4 pb-1">
         {sessions.map((s) => (

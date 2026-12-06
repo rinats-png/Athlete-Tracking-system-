@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { openFirstRun, openGuest } from './helpers'
+import { emptyData } from '../src/lib/store/schema'
 
 /**
  * Der Einstieg (Konzept §3): neun Schritte für den Einzelnutzer, ein
@@ -17,10 +18,17 @@ type Page = import('@playwright/test').Page
 const weiter = (page: Page) => page.getByRole('button', { name: 'Weiter' })
 
 /** Von Schritt 1 bis zu den Angaben zur Person. */
-async function bisPerson(page: Page) {
+async function bisSport(page: Page) {
   await weiter(page).click() // Was KYDON ist
   await page.getByRole('button', { name: /Für mich selbst/ }).click()
   await weiter(page).click() // Rolle
+}
+
+async function bisPerson(page: Page) {
+  await bisSport(page)
+  await page.getByRole('button', { name: /^Judo/ }).click()
+  await weiter(page).click()
+  await page.getByRole('button', { name: 'Überspringen' }).click()
 }
 
 async function fillProfile(page: Page) {
@@ -50,7 +58,7 @@ test.describe('Einstieg', () => {
   test('ohne Pflichtangaben geht es nicht weiter — und es steht, was fehlt', async ({ page }) => {
     await openFirstRun(page)
     await bisPerson(page)
-    await expect(page.getByText('Schritt 3 von 9')).toBeVisible()
+    await expect(page.getByText('Schritt 5 von 9')).toBeVisible()
     await expect(weiter(page)).toBeDisabled()
     await expect(page.getByText(/Es fehlt noch:/)).toContainText('Geschlecht')
     await fillProfile(page)
@@ -73,21 +81,20 @@ test.describe('Einstieg', () => {
 
   test('der ganze Weg endet mit einem angelegten Termin', async ({ page }) => {
     await openFirstRun(page)
-    await bisPerson(page)
-    await fillProfile(page)
-    await weiter(page).click()
-
-    // Schritt 4: Haupt- und weitere Sportarten in einem Schritt.
-    await expect(page.getByText('Schritt 4 von 9')).toBeVisible()
+    await bisSport(page)
+    await expect(page.getByText('Schritt 3 von 9')).toBeVisible()
     await expect(weiter(page)).toBeDisabled()
     await page.getByRole('button', { name: /^Judo/ }).click()
     await page.getByRole('button', { name: /^HYROX/ }).click()
     await expect(page.getByText('1 gewählt')).toBeVisible()
     await weiter(page).click()
 
-    // Schritt 5: Ziel.
-    await expect(page.getByText('Schritt 5 von 9')).toBeVisible()
+    await expect(page.getByText('Schritt 4 von 9')).toBeVisible()
     await page.getByRole('button', { name: 'Wettkampfvorbereitung' }).click()
+    await weiter(page).click()
+
+    await expect(page.getByText('Schritt 5 von 9')).toBeVisible()
+    await fillProfile(page)
     await weiter(page).click()
 
     // Schritt 6: wo gemessen wird.
@@ -104,11 +111,13 @@ test.describe('Einstieg', () => {
     // Schritt 8: vorhandene Werte.
     await expect(page.getByText('Schritt 8 von 9')).toBeVisible()
     await page.getByLabel(/Griffkraft/).fill('54')
+    await expect(weiter(page)).toBeDisabled()
+    await page.getByLabel('Datum der übernommenen Messungen').fill('2026-01-02')
     await weiter(page).click()
 
     // Schritt 9: der Startplan mit dem ersten Termin.
     await expect(page.getByRole('heading', { name: /Deine Judo-Diagnostik/ })).toBeVisible()
-    await expect(page.getByText('Zum Start empfohlen')).toBeVisible()
+    await expect(page.getByTestId('onboarding-next-action')).toContainText('Nächster')
     await page.getByRole('button', { name: 'Ersten Termin anlegen' }).click()
 
     await expect(page.getByRole('navigation', { name: 'Hauptnavigation' }).first()).toBeVisible()
@@ -128,24 +137,22 @@ test.describe('Einstieg', () => {
     expect(athlete.results.map((r: { testSlug: string }) => r.testSlug)).toEqual(['grip_strength'])
     expect(athlete.assessments, 'der Einstieg endet mit einem Termin').toHaveLength(1)
     expect(athlete.assessments[0].status).toBe('in_progress')
-    expect(athlete.assessments[0].plannedTestSlugs.length).toBeGreaterThan(0)
+    expect(athlete.assessments[0].plannedTestSlugs).toHaveLength(1)
 
-    const equipment = await page.evaluate(() => localStorage.getItem('kydon.equipment'))
-    expect(equipment, 'die Ortswahl füllt den Ausrüstungsfilter vor').toContain('barbell')
+    expect(athlete.trainingContext.testGear).toContain('barbell')
+    expect(athlete.trainingContext.trainingGear).toContain('eq_barbell')
   })
 
   test('der Einstieg lässt sich mitten drin unterbrechen und läuft weiter', async ({ page }) => {
     await openFirstRun(page)
-    await bisPerson(page)
-    await fillProfile(page)
-    await weiter(page).click()
+    await bisSport(page)
     await page.getByRole('button', { name: /^Marathon/ }).click()
     await weiter(page).click()
-    await expect(page.getByText('Schritt 5 von 9')).toBeVisible()
+    await expect(page.getByText('Schritt 4 von 9')).toBeVisible()
 
     await page.reload({ waitUntil: 'domcontentloaded' })
     await expect(
-      page.getByText('Schritt 5 von 9'),
+      page.getByText('Schritt 4 von 9'),
       'der frühere Ablauf begann nach einem Neuladen wieder von vorn',
     ).toBeVisible()
     const stored = await store(page)
@@ -153,14 +160,27 @@ test.describe('Einstieg', () => {
     expect(stored.athletes[0].profile.onboardingCompletedAt, 'noch nicht fertig').toBeNull()
   })
 
+  test('ein alter Zwischenspeicher vor der Sportwahl lässt die Sportwahl nicht aus', async ({ page }) => {
+    await openFirstRun(page)
+    await page.evaluate((store) => {
+      store.athletes[0].profile.onboardingStep = 2
+      store.athletes[0].profile.disciplineId = null
+      localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+    }, { ...emptyData(), version: 48 })
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect(page.getByText('Schritt 3 von 9')).toBeVisible()
+    await expect(page.getByRole('button', { name: /^Judo/ })).toBeVisible()
+    await expect(weiter(page)).toBeDisabled()
+  })
+
   test('die freiwilligen Schritte lassen sich überspringen', async ({ page }) => {
     await openFirstRun(page)
-    await bisPerson(page)
-    await fillProfile(page)
-    await weiter(page).click()
+    await bisSport(page)
     await page.getByRole('button', { name: /^Marathon/ }).click()
     await weiter(page).click()
     await page.getByRole('button', { name: 'Überspringen' }).click() // Ziel
+    await fillProfile(page)
+    await weiter(page).click() // Person
     await page.getByRole('button', { name: 'Überspringen' }).click() // Ausrüstung
     await weiter(page).click() // Rhythmus
     await page.getByRole('button', { name: 'Überspringen' }).click() // vorhandene Werte

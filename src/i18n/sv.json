@@ -2167,5 +2167,8 @@
   "sheet": {
     "close": "Stäng",
     "infoTitle": "Förklaring"
+  },
+  "atmosphereToday": {
+    "prepareTraining": "Förbered din träning"
   }
 }

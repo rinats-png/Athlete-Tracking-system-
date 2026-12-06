@@ -1,5 +1,5 @@
 import { getTest } from '@/data/testCatalog'
-import { changeReport, DETECTION_FACTOR, typicalErrorPercent } from '@/domain/change'
+import { changeReport, comparableResults, repeatedDecline } from '@/domain/change'
 import { overdueDecisions } from '@/domain/cockpit'
 import { assessQuality } from '@/domain/dataQuality'
 import { completeness, toDay } from '@/domain/diary'
@@ -240,12 +240,6 @@ const measurementQualityLow: InsightRule = {
 
 // --- Leistung ---------------------------------------------------------------------
 
-function seriesOf(results: StoredResult[], slug: string): StoredResult[] {
-  return results
-    .filter((r) => r.testSlug === slug && r.score != null)
-    .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
-}
-
 /**
  * Neue Bestleistung — nur, wenn die Messung als gültig gilt (Datenqualität)
  * und jung ist. Eine Bestleistung aus einem fragwürdigen Versuch zu feiern,
@@ -253,7 +247,7 @@ function seriesOf(results: StoredResult[], slug: string): StoredResult[] {
  */
 const performancePr: InsightRule = {
   id: 'performance_pr',
-  version: '1.0.0',
+  version: '1.0.1',
   category: 'performance',
   severity: 'info',
   cooldownDays: 14,
@@ -262,11 +256,12 @@ const performancePr: InsightRule = {
     const since = shift(ctx.today, -14)
     for (const slug of new Set(ctx.results.map((r) => r.testSlug))) {
       const test = getTest(slug)
-      const series = seriesOf(ctx.results, slug)
+      const series = comparableResults(ctx.results, slug)
       if (!test || series.length < 2) continue
       const latest = series[series.length - 1]
       if (latest.performedAt.slice(0, 10) < since || assessQuality(latest).status !== 'valid') continue
-      const earlier = series.slice(0, -1).map((r) => r.score as number)
+      const earlier = series.slice(0, -1).filter((r) => assessQuality(r).status === 'valid').map((r) => r.score as number)
+      if (earlier.length === 0) continue
       const lowerIsBetter = test.direction === 'lower_is_better'
       const best = lowerIsBetter ? Math.min(...earlier) : Math.max(...earlier)
       const isPr = lowerIsBetter ? (latest.score as number) < best : (latest.score as number) > best
@@ -276,7 +271,7 @@ const performancePr: InsightRule = {
         subject: slug,
         values: { previousBest: best, value: latest.score as number, verdict: change.verdict },
         evidence: [{ kind: 'result', id: latest.id, key: slug, value: latest.score as number, day: latest.performedAt.slice(0, 10) }],
-        whyNow: change.verdict === 'better' ? 'pr_beyond_noise' : 'pr_within_noise',
+        whyNow: change.verdict === 'better' ? 'pr_beyond_noise' : change.verdict === 'unknown_error' ? 'pr_unknown_error' : 'pr_within_noise',
         confidence: change.verdict === 'better' ? 0.9 : 0.4,
         link: { kind: 'test', target: slug },
       })
@@ -297,7 +292,7 @@ const performancePr: InsightRule = {
  */
 const performanceRegression: InsightRule = {
   id: 'performance_regression',
-  version: '1.1.0',
+  version: '1.1.1',
   category: 'performance',
   severity: 'notice',
   cooldownDays: 21,
@@ -305,27 +300,16 @@ const performanceRegression: InsightRule = {
     const hits: RuleHit[] = []
     for (const slug of new Set(ctx.results.map((r) => r.testSlug))) {
       const test = getTest(slug)
-      const series = seriesOf(ctx.results, slug).filter((r) => assessQuality(r).status === 'valid')
-      if (!test || series.length < 6) continue
-      const recent = series.slice(-2)
-      // Die Schwankung aus der Zeit DAVOR: ein echter Rückgang soll seine
-      // eigene Schwelle nicht anheben.
-      const typical = typicalErrorPercent(series.slice(0, -2), slug)
-      if (typical == null) continue
-      const detectable = typical * DETECTION_FACTOR
-      const baseline = series.slice(0, -2).map((r) => r.score as number)
-      const ref = baseline.slice().sort((a, b) => a - b)[Math.floor(baseline.length / 2)]
-      if (!ref) continue
-      const worseBy = (r: StoredResult) => {
-        const raw = (((r.score as number) - ref) / Math.abs(ref)) * 100
-        return test.direction === 'lower_is_better' ? raw : -raw
-      }
-      const drops = recent.map(worseBy)
-      if (!drops.every((d) => d > detectable)) continue
+      const comparable = comparableResults(ctx.results, slug)
+      if (comparable.length === 0 || assessQuality(comparable[comparable.length - 1]).status !== 'valid') continue
+      const series = comparable.filter((r) => assessQuality(r).status === 'valid')
+      if (!test) continue
+      const decline = repeatedDecline(series, test.direction === 'lower_is_better')
+      if (!decline) continue
       hits.push({
         subject: slug,
-        values: { change: -Math.round(Math.max(...drops) * 10) / 10, detectable: Math.round(detectable * 10) / 10 },
-        evidence: recent.map((r) => ({ kind: 'result' as const, id: r.id, key: slug, value: r.score as number, day: r.performedAt.slice(0, 10) })),
+        values: { change: decline.changePercent, detectable: decline.detectablePercent },
+        evidence: decline.recent.map((r) => ({ kind: 'result' as const, id: r.id, key: slug, value: r.score as number, day: r.performedAt.slice(0, 10) })),
         whyNow: 'two_declines_beyond_noise',
         confidence: series.length >= 7 ? 0.8 : 0.6,
         link: { kind: 'test', target: slug },

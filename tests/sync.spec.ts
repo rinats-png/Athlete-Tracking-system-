@@ -59,7 +59,7 @@ test.describe('Der Schreibvorgang', () => {
 
   test('ein Bestand aus einer neueren Fassung wird nicht heruntergerechnet', () => {
     const code = readFileSync('src/lib/supabase/sync.ts', 'utf8')
-    expect(code).toContain('row.schema_version > CURRENT_SCHEMA_VERSION')
+    expect(code).toContain('row.schema_version > ATHLETE_DOCUMENT_SCHEMA_VERSION')
   })
 
   test('geholte Athleten werden ergänzt, nicht ersetzt', () => {

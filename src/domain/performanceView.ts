@@ -1,7 +1,7 @@
 import { disciplineById, coreSlugs } from '@/data/sportProfiles'
 import { confidenceScore, RECENCY_FULL_DAYS } from '@/domain/analytics'
 import { changeReport, type ChangeReport } from '@/domain/change'
-import { nextTests, type NextTestSuggestion } from '@/domain/nextTest'
+import { actionableTests, nextTests, type NextTestSuggestion } from '@/domain/nextTest'
 import { requirementGap, type RequirementRow } from '@/domain/requirementGap'
 import { radarProfile } from '@/lib/scoring'
 import type { StoredAthlete, StoredResult, StoredWorkout } from '@/lib/store/localStore'
@@ -146,7 +146,7 @@ export interface AthleteToday {
 const dayOf = (d: Date) => d.toISOString().slice(0, 10)
 const dayNumber = (day: string) => Date.parse(`${day}T00:00:00Z`) / 86_400_000
 
-export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' | 'workouts'>, asOf: Date = new Date()): AthleteToday {
+export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' | 'workouts'> & Partial<Pick<StoredAthlete, 'trainingContext'>>, asOf: Date = new Date()): AthleteToday {
   const { profile, results } = athlete
   const scored = results.filter((r) => r.score != null)
   const axes = radarProfile(scored, 'population', asOf, profile.disciplineId)
@@ -175,7 +175,7 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
     changes: recentChanges(results),
     gap,
     strongest,
-    nextTest: suggestions[0] ?? null,
+    nextTest: actionableTests(suggestions, athlete.trainingContext?.testGear)[0] ?? null,
     event,
     workoutToday: athlete.workouts.find((w) => w.day === today) ?? null,
     dimensions: dimensionRows(axes, [...gapAll.ranked, ...gapAll.unmeasured, ...gapAll.unweighted], asOf),

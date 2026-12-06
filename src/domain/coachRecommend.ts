@@ -1,7 +1,7 @@
 import { coreSlugs, type Discipline } from '@/data/sportProfiles'
 import { MAX_REQUIRED_TESTS } from '@/data/coachSettings'
 import { EMPTY_MAX_AGE, resolveMaxAge, type MaxAgeSettings } from '@/domain/testMaxAge'
-import { DIMS_OF_GOAL, FIT_ORDER, hasGear, planFit, planReviewed, type PlanFit } from '@/domain/library'
+import { DIMS_OF_GOAL, FIT_ORDER, hasGear, PLAN_WEEKDAY, planFit, planReviewed, type PlanFit } from '@/domain/library'
 import type { LibraryExercise, MethodRule, PlanHead, PlanWeek } from '@/domain/libraryTypes'
 import type { GateResult } from '@/domain/planGate'
 import type { RequirementGap } from '@/domain/requirementGap'
@@ -72,6 +72,10 @@ export type ReasonCode =
   | 'gear_ok'
   | 'gear_missing'
   | 'gear_unknown'
+  | 'minutes_over'
+  | 'minutes_unknown'
+  | 'days_conflict'
+  | 'days_unknown'
   | 'level_beginner'
   | 'level_high'
 
@@ -117,8 +121,11 @@ export interface CoachInput {
   sessionsPerWeek?: number | null
   trainingAgeYears?: number | null
   competitionDay?: string | null
-  /** Geräte am Ort (`eq_…`); leer = nicht angegeben. */
+  /** Geräte am Ort (`eq_…`); ohne gearKnown gilt die bisherige leere Liste als unbekannt. */
   gear?: string[]
+  gearKnown?: boolean
+  minutesPerSession?: number | null
+  allowedDays?: number[] | null
   /** Wochen und Übungen für den Abgleich bei angegebener Ausstattung. */
   planWeeks?: Record<string, PlanWeek[]> | null
   exercises?: LibraryExercise[] | null
@@ -129,7 +136,7 @@ export interface CoachInput {
 }
 
 const DAY = 86_400_000
-const HARD_CONSTRAINTS: ReadonlySet<ReasonCode> = new Set(['too_long', 'time_over', 'gear_missing', 'gear_unknown'])
+const HARD_CONSTRAINTS: ReadonlySet<ReasonCode> = new Set(['too_long', 'time_over', 'gear_missing', 'gear_unknown', 'minutes_over', 'minutes_unknown', 'days_conflict', 'days_unknown'])
 
 /** Höchstalter eines Tests: Abweichung als Parameter vor der Einstellung (`resolveMaxAge`). */
 export function maxAgeFor(slug: string, overrides: Record<string, number> = {}, settings: MaxAgeSettings = EMPTY_MAX_AGE): number {
@@ -162,16 +169,21 @@ const phaseClass = (p: PlanHead): 'event' | 'base' | 'all' => {
 }
 
 /** Übungen des Plans, deren Gerät hier fehlt (je Übung einmal gezählt). */
-export function missingGear(weeks: PlanWeek[], exercises: LibraryExercise[], gear: string[]): number {
-  if (gear.length === 0) return 0
+export function missingGear(weeks: PlanWeek[], exercises: LibraryExercise[], gear: string[], known = gear.length > 0): number {
+  if (!known) return 0
   const byId = new Map(exercises.map((e) => [e.id, e]))
+  const available = ['eq_bodyweight', ...gear]
   const missing = new Set<string>()
   for (const w of weeks)
     for (const s of w.sessions)
       for (const it of s.items) {
-        if (it.kind !== 'exercise') continue
-        const e = byId.get(it.exercise_id)
-        if (e && !hasGear(e, gear)) missing.add(e.id)
+        if (it.kind === 'exercise') {
+          const e = byId.get(it.exercise_id)
+          if (!e || !hasGear(e, available)) missing.add(it.exercise_id)
+        } else {
+          if (it.modality === 'RUDERERGOMETER' && !available.includes('eq_rowerg')) missing.add(it.modality)
+          if (it.modality === 'ASSAULT_BIKE' && !available.includes('eq_airbike')) missing.add(it.modality)
+        }
       }
   return missing.size
 }
@@ -206,12 +218,29 @@ export function coachRecommendation(input: CoachInput): CoachResult {
       else warnings.push({ code: 'time_over', params: { n: plan.sessions_per_week, have: input.sessionsPerWeek } })
     }
     const weeks = input.planWeeks?.[plan.plan_id]
-    if (gear.length > 0) {
+    const sessions = weeks?.flatMap((week) => week.sessions) ?? []
+    if (input.allowedDays != null) {
+      const days = sessions.map((session) => PLAN_WEEKDAY[session.day])
+      const permitted = new Set(input.allowedDays)
+      if (!days.length || days.some((day) => day == null)) warnings.push({ code: 'days_unknown', params: {} })
+      if (days.some((day) => day != null && !permitted.has(day))) warnings.push({ code: 'days_conflict', params: {} })
+    }
+    if (input.gearKnown ?? gear.length > 0) {
       if (!weeks?.length || !input.exercises?.length) warnings.push({ code: 'gear_unknown', params: {} })
       else {
-        const m = missingGear(weeks, input.exercises, gear)
+        const m = missingGear(weeks, input.exercises, gear, true)
         if (m === 0) reasons.push({ code: 'gear_ok', params: {} })
         else warnings.push({ code: 'gear_missing', params: { n: m } })
+      }
+    }
+    if (input.minutesPerSession != null) {
+      const documentedMinutes = sessions.map((session) => session.items.reduce((total, item) =>
+        total + (item.kind === 'conditioning' ? item.duration_min ?? 0 : 0), 0))
+      const longest = Math.max(0, ...documentedMinutes)
+      if (longest > input.minutesPerSession) {
+        warnings.push({ code: 'minutes_over', params: { n: longest, have: input.minutesPerSession } })
+      } else if (!sessions.length || sessions.some((session) => !session.items.length || session.items.some((item) => item.kind !== 'conditioning' || item.duration_min == null))) {
+        warnings.push({ code: 'minutes_unknown', params: {} })
       }
     }
     const beginnerPlan = plan.levelClass === 'beginner'

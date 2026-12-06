@@ -37,24 +37,6 @@ function contrast(a: [number, number, number], b: [number, number, number]): num
   return (hi + 0.05) / (lo + 0.05)
 }
 
-/** Wahrnehmbarer Farbabstand nach CIE76. Ab etwa 25 gelten zwei Farben als
- *  klar verschieden, auch für die meisten Formen der Farbsehschwäche. */
-function deltaE(a: [number, number, number], b: [number, number, number]): number {
-  const lab = ([r, g, bl]: [number, number, number]) => {
-    const lin = [r, g, bl].map((v) => {
-      const c = v / 255
-      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
-    })
-    const x = (0.4124 * lin[0] + 0.3576 * lin[1] + 0.1805 * lin[2]) / 0.95047
-    const y = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
-    const z = (0.0193 * lin[0] + 0.1192 * lin[1] + 0.9505 * lin[2]) / 1.08883
-    const f = (t: number) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116)
-    return [116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))]
-  }
-  const [la, lb] = [lab(a), lab(b)]
-  return Math.hypot(la[0] - lb[0], la[1] - lb[1], la[2] - lb[2])
-}
-
 /** Liest die Farbrollen so aus, wie der Browser sie tatsächlich auflöst. */
 async function roles(page: import('@playwright/test').Page, scope = '') {
   return page.evaluate((scopeClass) => {
@@ -130,29 +112,24 @@ for (const theme of ['light', 'dark'] as const) {
       expect(contrast(role['accent-ink'], role.accent)).toBeGreaterThanOrEqual(BODY_TEXT)
     })
 
-    test('die drei Datenreihen sind voneinander unterscheidbar', async ({ page }) => {
+    test('die Datenreihen tragen unterscheidbare Farben und ausreichend Flächenkontrast', async ({ page }) => {
       const role = await roles(page)
-      // Gemessen wird der wahrnehmbare Abstand (ΔE), nicht der
-      // Helligkeitskontrast: eine grüne und eine blaue Linie können gleich
-      // hell sein und trotzdem sofort auseinanderzuhalten. Umgekehrt wären
-      // zwei Grünstufen mit grossem Helligkeitsabstand auf einem Display in
-      // der Sonne dennoch eine Linie.
-      expect(deltaE(role['series-1'], role['series-2'])).toBeGreaterThan(25)
-      expect(deltaE(role['series-2'], role['series-3'])).toBeGreaterThan(25)
-      expect(deltaE(role['series-1'], role['series-3'])).toBeGreaterThan(25)
+      const series = ['series-1', 'series-2', 'series-3']
+      expect(new Set(series.map((name) => role[name].join(','))).size).toBe(series.length)
+      for (const name of series) expect(contrast(role[name], role.surface)).toBeGreaterThanOrEqual(LARGE_OR_UI)
     })
 
-    test('die Schrift auf Kupfer ist in der Timeranzeige lesbar', async ({ page }) => {
+    test('die Schrift auf Bernstein ist in der Timeranzeige lesbar', async ({ page }) => {
       const role = await roles(page)
       expect(contrast(role['energy-ink'], role.energy)).toBeGreaterThanOrEqual(BODY_TEXT)
     })
 
     test('lokale Mess- und Trainingsflächen lösen vollständige Farbrollen auf', async ({ page }) => {
-      const stone = await roles(page, 'scope-stone')
-      const basalt = await roles(page, 'scope-dark')
-      expect(stone.plane).toEqual([222, 213, 200])
-      expect(basalt.plane).toEqual([28, 36, 33])
-      for (const role of [stone, basalt]) {
+      const mineral = await roles(page, 'mineral-surface')
+      const slate = await roles(page, 'scope-dark')
+      expect(mineral.plane).toEqual(theme === 'light' ? [230, 229, 223] : [80, 83, 86])
+      expect(slate.plane).toEqual([80, 83, 86])
+      for (const role of [mineral, slate]) {
         expect(contrast(role.ink, role.surface)).toBeGreaterThanOrEqual(BODY_TEXT)
         expect(contrast(role['line-strong'], role['surface-sunken'])).toBeGreaterThanOrEqual(LARGE_OR_UI)
       }

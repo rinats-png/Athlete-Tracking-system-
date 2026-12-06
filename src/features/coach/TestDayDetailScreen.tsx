@@ -16,6 +16,7 @@ import { formatDate } from '@/lib/format'
 import type { AppLocale } from '@/types/domain'
 import type { StoredTestDay } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
+import { stationLink } from './stationContext'
 
 /**
  * Ein Testtag in der Durchführung.
@@ -71,7 +72,7 @@ export function TestDayDetailScreen() {
       />
 
       {/* Laufplan */}
-      <Panel className="scope-stone kydon-data mb-5">
+      <Panel className="mineral-surface kydon-data mb-5">
         <PanelHeader title={t('testDay.plan')} note={t('testDay.planHint')} />
         <div className="overflow-x-auto">
           <table className="w-full min-w-[520px] border-collapse text-[13px]">
@@ -196,13 +197,13 @@ export function TestDayDetailScreen() {
                 <div className="flex flex-wrap justify-end gap-2">
                   {kioskSupported(station.slug) && (
                     <Button asChild variant="primary" size="sm">
-                      <Link to={`/trainer/kiosk?test=${station.slug}&tag=${day.plannedOn}`} data-testid={`kiosk-link-${station.slug}`}>
+                      <Link to={stationLink('kiosk', station.slug, day.plannedOn, day.id)} data-testid={`kiosk-link-${station.slug}`}>
                         {t('testDay.kiosk')}
                       </Link>
                     </Button>
                   )}
                   <Button asChild variant={done ? 'ghost' : 'outline'} size="sm">
-                    <Link to={`/trainer/gruppentest?test=${station.slug}&tag=${day.plannedOn}`}>
+                    <Link to={stationLink('gruppentest', station.slug, day.plannedOn, day.id)}>
                       {done && <Check size={14} aria-hidden />}
                       {t('testDay.capture')}
                     </Link>

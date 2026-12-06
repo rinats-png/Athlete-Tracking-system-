@@ -1,7 +1,7 @@
 import { getSupabase } from './client'
-import { CURRENT_SCHEMA_VERSION, parseAthlete } from '@/lib/store/schema'
+import { parseAthlete } from '@/lib/store/schema'
 import { isWriteLocked, type StoredAthlete, type StoredData } from '@/lib/store/localStore'
-import { carriesSeries, mergeSeries, planSeriesPush, stripSeries, type SeriesRow } from './series'
+import { ATHLETE_DOCUMENT_SCHEMA_VERSION, carriesSeries, mergeSeries, planSeriesPush, stripSeries, type SeriesRow } from './series'
 import { clearCarryChoice, readCarryChoice } from '@/lib/coachStatus'
 import { isBlankPlaceholder } from '@/lib/store/placeholder'
 import { planDeletions, type RemoteDocHead } from './deletions'
@@ -191,18 +191,27 @@ export async function syncOnce(
   if (readError) return fail('unknown')
 
   // --- 1a. Löschungen: Grabsteine anderer Geräte übernehmen, eigene schreiben ---
-  const deletions = planDeletions((rows ?? []) as RemoteDocHead[], store.athletes.map((a) => a.id), state.deleted)
+  const deletions = planDeletions(
+    (rows ?? []).filter((row) => row.schema_version <= ATHLETE_DOCUMENT_SCHEMA_VERSION) as RemoteDocHead[],
+    store.athletes.map((a) => a.id), state.deleted,
+  )
   const pendingDeleted = { ...state.deleted }
-  for (const id of deletions.clearPending) delete pendingDeleted[id]
+  const unsupported = new Set((rows ?? []).filter((row) => row.schema_version > ATHLETE_DOCUMENT_SCHEMA_VERSION).map((row) => row.athlete_id))
+  for (const id of deletions.clearPending) if (!unsupported.has(id)) delete pendingDeleted[id]
   for (const t of deletions.pushTombstones) {
-    const { error } = await supabase
+    const { data: removed, error } = await supabase
       .from('athlete_documents')
       .update({ deleted_at: t.at, device_id: device })
       .eq('owner_id', uid)
       .eq('athlete_id', t.id)
+      .lte('schema_version', ATHLETE_DOCUMENT_SCHEMA_VERSION)
+      .select('athlete_id')
+      .maybeSingle()
     if (error) return fail('unknown')
-    delete pendingDeleted[t.id]
-    pushed += 1
+    if (removed) {
+      delete pendingDeleted[t.id]
+      pushed += 1
+    }
   }
   if (deletions.dropLocally.length > 0) {
     onRemoteDelete(deletions.dropLocally)
@@ -224,7 +233,7 @@ export async function syncOnce(
      * kennt — und das wäre ein Datenverlust auf dem Server, den niemand
      * bemerkt.
      */
-    if (row.schema_version > CURRENT_SCHEMA_VERSION) continue
+    if (row.schema_version > ATHLETE_DOCUMENT_SCHEMA_VERSION) continue
     // Geprüft, nicht geglaubt: fehlende Felder bekommen ihre Vorgaben.
     const athlete = parseAthlete(row.document)
     if (!athlete) continue
@@ -258,7 +267,8 @@ export async function syncOnce(
 
   // Zeilen, die NICHT von diesem Gerät stammen, in den Bestand einarbeiten.
   // Eigene Zeilen kämen unverändert zurück — nur Arbeit, keine Information.
-  const foreign = remoteSeries.filter((r) => r.device_id !== device)
+  const foreign = remoteSeries.filter((r) => r.device_id !== device &&
+    !unsupported.has(r.athlete_id))
   if (foreign.length > 0) seriesPulled = onSeries(foreign)
 
   // --- 3. Dokumente schreiben -------------------------------------------------
@@ -266,7 +276,7 @@ export async function syncOnce(
     const row = remote.get(athlete.id)
     const expected = seen[athlete.id] ?? null
 
-    if (row && row.updated_at !== expected) {
+    if (row && (row.schema_version > ATHLETE_DOCUMENT_SCHEMA_VERSION || row.updated_at !== expected)) {
       // Fremder Stand: nicht schreiben, sondern melden.
       conflicts.push(athlete.id)
       continue
@@ -278,7 +288,7 @@ export async function syncOnce(
     const payload = {
       owner_id: uid,
       athlete_id: athlete.id,
-      schema_version: CURRENT_SCHEMA_VERSION,
+      schema_version: ATHLETE_DOCUMENT_SCHEMA_VERSION,
       document: stripSeries(shape(athlete)),
       device_id: device,
     }
@@ -312,6 +322,7 @@ export async function syncOnce(
       .eq('owner_id', uid)
       .eq('athlete_id', athlete.id)
       .eq('updated_at', expected as string)
+      .lte('schema_version', ATHLETE_DOCUMENT_SCHEMA_VERSION)
       .select('updated_at')
       .maybeSingle()
 
@@ -331,6 +342,7 @@ export async function syncOnce(
   // Streitfall, und sie zurückzuhalten hiesse, sie zu verlieren, wenn der
   // Konflikt zugunsten des Servers aufgelöst wird.
   for (const athlete of athletesNow) {
+    if (unsupported.has(athlete.id)) continue
     // Der Bestand nach dem Einarbeiten der fremden Zeilen — sonst würden
     // eben geholte Einträge gleich wieder hochgeschrieben.
     const merged = mergeSeries(athlete, foreign).athlete
@@ -392,6 +404,7 @@ export async function resolveWithLocal(athleteId: string): Promise<boolean> {
     .select('updated_at')
     .eq('owner_id', uid)
     .eq('athlete_id', athleteId)
+    .lte('schema_version', ATHLETE_DOCUMENT_SCHEMA_VERSION)
     .maybeSingle()
   if (!data?.updated_at) return false
 

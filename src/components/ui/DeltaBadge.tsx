@@ -18,11 +18,13 @@ export function DeltaBadge({
   value,
   locale,
   invert = false,
+  proven = true,
   className,
 }: {
   value: number | null
   locale: AppLocale
   invert?: boolean
+  proven?: boolean
   className?: string
 }) {
   if (value == null || !Number.isFinite(value)) {
@@ -38,7 +40,7 @@ export function DeltaBadge({
     <span
       className={cn(
         'readout inline-flex items-center gap-1 text-[12px]',
-        unchanged ? 'text-ink-muted' : improved ? 'text-delta-up' : 'text-delta-down',
+        unchanged || !proven ? 'text-ink-muted' : improved ? 'text-delta-up' : 'text-delta-down',
         className,
       )}
     >

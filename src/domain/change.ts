@@ -66,6 +66,7 @@ export interface ChangeReport {
   points: number
   daysSincePrevious: number | null
   previous: StoredResult | null
+  incompatibility: 'missing_device' | 'different_device' | 'different_conditions' | null
 }
 
 /** Das Urteil über eine Veränderung, ohne «erste Messung». */
@@ -94,7 +95,7 @@ export function judgeChange(
   return { verdict, detectablePercent: Math.round(threshold * 10) / 10 }
 }
 
-const empty = (verdict: ChangeVerdict, points: number): ChangeReport => ({
+const empty = (verdict: ChangeVerdict, points: number, incompatibility: ChangeReport['incompatibility'] = null): ChangeReport => ({
   verdict,
   changePercent: null,
   typicalErrorPercent: null,
@@ -102,6 +103,7 @@ const empty = (verdict: ChangeVerdict, points: number): ChangeReport => ({
   points,
   daysSincePrevious: null,
   previous: null,
+  incompatibility,
 })
 
 /**
@@ -121,7 +123,7 @@ export function typicalErrorPercent(results: StoredResult[], testSlug: string, d
 }
 
 /** Geräteangabe einer Messung (`context.equipment`), leer = null. */
-const deviceOf = (r: StoredResult): string | null => {
+export const deviceOf = (r: StoredResult): string | null => {
   const d = (r.context?.equipment ?? '').trim()
   return d === '' ? null : d
 }
@@ -129,14 +131,14 @@ const deviceOf = (r: StoredResult): string | null => {
 /**
  * Das Gerät, auf das sich Vergleich und Messfehler eines gerätegebundenen
  * Tests (`deviceBound: 'critical'`, z. B. Reaktionszeit am Bildschirm)
- * beziehen: das der jüngsten Messung mit Geräteangabe. Andere Tests und
- * Messreihen ganz ohne Geräteangabe: null (keine Trennung).
+ * beziehen: das der neuesten Messung. Fehlt die Angabe bei einem
+ * gerätegebundenen Test, steht noch keine Vergleichsreihe zur Verfügung.
  */
 export function comparableDevice(results: StoredResult[], testSlug: string): string | null {
   if (getTest(testSlug)?.deviceBound !== 'critical') return null
   let best: StoredResult | null = null
   for (const r of results) {
-    if (r.testSlug !== testSlug || r.score == null || deviceOf(r) == null) continue
+    if (r.testSlug !== testSlug || r.score == null) continue
     if (!best || r.performedAt > best.performedAt) best = r
   }
   return best ? deviceOf(best) : null
@@ -149,15 +151,29 @@ export function comparableDevice(results: StoredResult[], testSlug: string): str
  * «schneller» oder «langsamer» da (Regel 7), und der Messfehler enthielte
  * den Geräteunterschied.
  *
- * `device`: weggelassen = {@link comparableDevice}; `null` oder leer = keine
- * Trennung (Messung ohne Geräteangabe, wie vor der Geräteangabe).
+ * `device`: weggelassen = {@link comparableDevice}. Bei gerätegebundenen
+ * Tests ist eine Geräteangabe Voraussetzung für einen Vergleich. Ein Anker
+ * bindet die Bedingungen an eine gezielt betrachtete Messung.
  */
-export function comparableResults(results: StoredResult[], testSlug: string, device?: string | null): StoredResult[] {
-  const on = device === undefined ? comparableDevice(results, testSlug) : (device ?? '').trim() || null
-  const split = on != null && getTest(testSlug)?.deviceBound === 'critical'
-  return results
+export function comparableResults(results: StoredResult[], testSlug: string, device?: string | null, anchor?: StoredResult): StoredResult[] {
+  const on = device === undefined ? (anchor ? deviceOf(anchor) : comparableDevice(results, testSlug)) : (device ?? '').trim() || null
+  const split = getTest(testSlug)?.deviceBound === 'critical'
+  if (split && on == null) return []
+  const series = results
     .filter((r) => r.testSlug === testSlug && r.score != null && (!split || sameDevice(r.context?.equipment, on)))
     .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+  const latest = anchor ?? series[series.length - 1]
+  return latest ? series.filter((r) => measurementsComparable(latest, r)) : series
+}
+
+export function measurementsComparable(a: StoredResult, b: StoredResult): boolean {
+  if (a.testSlug !== b.testSlug) return false
+  if (getTest(a.testSlug)?.deviceBound === 'critical' && !sameDevice(deviceOf(a), deviceOf(b))) return false
+  return compatibleLabel(a.protocol?.method, b.protocol?.method) && compatibleLabel(a.context?.surface, b.context?.surface)
+}
+
+function compatibleLabel(a: string | null | undefined, b: string | null | undefined): boolean {
+  return (!a?.trim() && !b?.trim()) || sameDevice(a, b)
 }
 
 /**
@@ -182,33 +198,43 @@ export function typicalErrorOfSeries(values: number[]): number | null {
   return Number.isFinite(typical) ? Math.round(typical * 100) / 100 : null
 }
 
+/** Wiederholte Auffälligkeit nach der etablierten Hinweisregel. */
+export function repeatedDecline(series: StoredResult[], lowerIsBetter: boolean) {
+  if (series.length < MIN_POINTS_FOR_ERROR + 2) return null
+  const recent = series.slice(-2)
+  const before = series.slice(0, -2).map((r) => r.score as number)
+  const typical = typicalErrorOfSeries(before)
+  if (typical == null) return null
+  const detectable = typical * DETECTION_FACTOR
+  const reference = [...before].sort((a, b) => a - b)[Math.floor(before.length / 2)]
+  if (!reference) return null
+  const drops = recent.map((r) => (((r.score as number) - reference) / Math.abs(reference)) * (lowerIsBetter ? 100 : -100))
+  if (!drops.every((drop) => drop > detectable)) return null
+  return { recent, changePercent: -Math.round(Math.max(...drops) * 10) / 10, detectablePercent: Math.round(detectable * 10) / 10 }
+}
+
 /**
  * Die Einordnung einer einzelnen Messung gegenüber der Messung davor.
  *
  * `result` muss aus `results` stammen; verglichen wird mit der letzten
  * Messung desselben Tests, die davor liegt.
  */
-export function changeReport(results: StoredResult[], result: StoredResult): ChangeReport {
+export function changeReport(results: StoredResult[], result: StoredResult, reference: 'previous' | 'baseline' = 'previous'): ChangeReport {
   const test = getTest(result.testSlug)
-  // Gerätegebundene Tests (`deviceBound: 'critical'`, z. B. Reaktionszeit am
-  // Bildschirm): verglichen wird nur mit Messungen auf demselben Gerät
-  // (`context.equipment`), und auch der Messfehler stammt nur von dort. Ein
-  // anderes Gerät ist eine andere Messung, kein Fortschritt und kein Rückschritt.
-  // Ohne Geräteangabe an der Messung (ältere Ergebnisse, Tests ohne
-  // Pflichtangabe) bleibt es beim Vergleich über alle Messungen wie bisher.
-  if (test?.deviceBound === 'critical' && (result.context?.equipment ?? '').trim() !== '') {
-    results = results.filter((r) => r.testSlug !== result.testSlug || r.id === result.id || sameDevice(r.context?.equipment, result.context?.equipment))
-  }
-  const series = results
-    .filter((r) => r.testSlug === result.testSlug && r.score != null)
-    .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+  const history = [...results.filter((r) => r.id !== result.id && r.performedAt < result.performedAt), result]
+  const series = comparableResults(history, result.testSlug, deviceOf(result))
   if (!test || result.score == null) return empty('unknown_error', series.length)
+  if (test.deviceBound === 'critical' && deviceOf(result) == null) return empty('first', 0, 'missing_device')
 
-  const previous = [...series]
-    .reverse()
-    .find((r) => r.id !== result.id && r.performedAt < result.performedAt)
+  const prior = series.filter((r) => r.id !== result.id && r.performedAt < result.performedAt)
+  const previous = reference === 'baseline' ? prior[0] : prior[prior.length - 1]
   if (!previous || previous.score == null || previous.score === 0) {
-    return empty('first', series.length)
+    const older = history.filter((r) => r.id !== result.id && r.testSlug === result.testSlug && r.score != null)
+    if (older.length === 0 || previous) return empty('first', series.length)
+    if (test.deviceBound === 'critical' && !older.some((r) => sameDevice(deviceOf(r), deviceOf(result)))) {
+      return empty('first', series.length, older.some((r) => deviceOf(r) != null) ? 'different_device' : 'missing_device')
+    }
+    return empty('first', series.length, 'different_conditions')
   }
 
   const raw = ((result.score - previous.score) / Math.abs(previous.score)) * 100
@@ -219,7 +245,7 @@ export function changeReport(results: StoredResult[], result: StoredResult): Cha
       86_400_000,
   )
 
-  const typical = typicalErrorPercent(results, result.testSlug, test.deviceBound === 'critical' ? deviceOf(result) : null)
+  const typical = typicalErrorOfSeries(series.map((r) => r.score as number))
   const { verdict, detectablePercent } = judgeChange(changePercent, typical)
 
   return {
@@ -230,6 +256,7 @@ export function changeReport(results: StoredResult[], result: StoredResult): Cha
     points: series.length,
     daysSincePrevious,
     previous,
+    incompatibility: null,
   }
 }
 

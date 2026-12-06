@@ -19,12 +19,14 @@ export interface FreePick {
   sets: number
   /** Wiederholungen oder Dauer als Text, wie im Plan ("8", "30 s"); leer = frei. */
   reps: string | null
+  weightKg?: number
+  restS?: number
 }
 
 export const MAX_FREE_EXERCISES = 12
 
 /** Eine selbst zusammengestellte Einheit für heute. */
-export function customSession(id: string, title: string, picks: FreePick[]): StoredPlannedSession {
+export function customSession(id: string, title: string, picks: FreePick[], group = false): StoredPlannedSession {
   return {
     id: id.slice(0, 80),
     day: 1,
@@ -47,7 +49,8 @@ export function customSession(id: string, title: string, picks: FreePick[]): Sto
       sets: Math.min(20, Math.max(1, Math.round(p.sets))),
       reps: p.reps ? p.reps.slice(0, 40) : null,
       rpe: null,
-      restS: null,
+      restS: p.restS ?? null,
+      ...(group ? { superset: 'A' } : {}),
       intensity: null,
       intent: '',
       role: 'primary' as const,

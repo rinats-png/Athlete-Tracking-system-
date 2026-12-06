@@ -69,14 +69,16 @@ export interface HeartRateConnection {
 export async function connectHeartRate(
   onMeasurement: (m: HeartRateMeasurement) => void,
   onDisconnect: () => void,
+  signal?: AbortSignal,
 ): Promise<HeartRateConnection> {
   const bt = (navigator as unknown as BtNavigator).bluetooth
   if (!bt) throw new Error('bluetooth_unsupported')
   const device = await bt.requestDevice({ filters: [{ services: ['heart_rate'] }] })
+  signal?.throwIfAborted()
   if (!device.gatt) throw new Error('bluetooth_no_gatt')
   const server = await device.gatt.connect()
-  const service = await server.getPrimaryService('heart_rate')
-  const characteristic = await service.getCharacteristic('heart_rate_measurement')
+  let characteristic: BtCharacteristic | undefined
+  let closed = false
 
   const onValue = (event: Event) => {
     const view = (event.target as BtCharacteristic).value
@@ -87,22 +89,35 @@ export async function connectHeartRate(
       /* Ein kaputtes Paket wird übergangen — die Artefaktzählung sieht es als Lücke. */
     }
   }
-  const onGone = () => onDisconnect()
+  const disconnect = () => {
+    if (closed) return
+    closed = true
+    signal?.removeEventListener('abort', disconnect)
+    characteristic?.removeEventListener('characteristicvaluechanged', onValue)
+    device.removeEventListener('gattserverdisconnected', onGone)
+    if (characteristic && server.connected) void characteristic.stopNotifications().catch(() => {})
+    if (server.connected) server.disconnect()
+  }
+  const onGone = () => {
+    disconnect()
+    onDisconnect()
+  }
 
-  characteristic.addEventListener('characteristicvaluechanged', onValue)
-  device.addEventListener('gattserverdisconnected', onGone)
-  await characteristic.startNotifications()
-
-  let closed = false
-  return {
-    deviceName: device.name?.trim() || 'Bluetooth',
-    disconnect: () => {
-      if (closed) return
-      closed = true
-      characteristic.removeEventListener('characteristicvaluechanged', onValue)
-      device.removeEventListener('gattserverdisconnected', onGone)
-      void characteristic.stopNotifications().catch(() => {})
-      if (server.connected) server.disconnect()
-    },
+  try {
+    signal?.throwIfAborted()
+    signal?.addEventListener('abort', disconnect, { once: true })
+    const service = await server.getPrimaryService('heart_rate')
+    signal?.throwIfAborted()
+    characteristic = await service.getCharacteristic('heart_rate_measurement')
+    signal?.throwIfAborted()
+    characteristic.addEventListener('characteristicvaluechanged', onValue)
+    device.addEventListener('gattserverdisconnected', onGone)
+    await characteristic.startNotifications()
+    signal?.throwIfAborted()
+    if (closed || !server.connected) throw new Error('bluetooth_disconnected')
+    return { deviceName: device.name?.trim() || 'Bluetooth', disconnect }
+  } catch (error) {
+    disconnect()
+    throw error
   }
 }

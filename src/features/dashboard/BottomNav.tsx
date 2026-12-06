@@ -8,7 +8,7 @@ import { planEnabled } from '@/domain/planMode'
 /** Hauptbereiche mit ihren ursprünglichen Zielen und Deep Links. */
 export const NAV_ITEMS = [
   { key: 'athleteToday', icon: House, path: '/', alsoMatches: ['/uebersicht', '/checkin', '/woche'] },
-  { key: 'athletePlan', icon: CalendarRange, path: '/plan', alsoMatches: ['/training'] },
+  { key: 'athletePlan', icon: CalendarRange, path: '/plan', alsoMatches: ['/training', '/wettkampf'] },
   {
     key: 'athleteTest',
     icon: ClipboardList,
@@ -39,7 +39,7 @@ export const COACH_NAV_ITEMS = [
   { key: 'coachToday', icon: House, path: '/', alsoMatches: [] },
   { key: 'coachAthletes', icon: Users, path: '/trainer', alsoMatches: ['/cockpit'] },
   // Plan (Trainingsbereich Etappe 11): Block, Kalender, Vorlagen, Zuweisen. Nur mit Trainingsbereich.
-  { key: 'coachPlan', icon: CalendarRange, path: '/plan', alsoMatches: ['/training'] },
+  { key: 'coachPlan', icon: CalendarRange, path: '/plan', alsoMatches: ['/training', '/wettkampf'] },
   {
     key: 'coachTest',
     icon: ClipboardList,

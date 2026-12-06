@@ -84,7 +84,7 @@ export function CoachToday() {
           )}
         </Panel>
 
-        <Panel data-testid="today-status" className="scope-stone kydon-data">
+        <Panel data-testid="today-status" className="mineral-surface kydon-data">
           <PanelHeader title={t('coachToday.status.title')} subtitle={t('coachToday.status.athletes', { count: status.total })} />
           <div className="grid grid-cols-3 gap-px bg-line">
             {(
@@ -107,10 +107,11 @@ export function CoachToday() {
             ))}
           </div>
           <p className="px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('coachToday.status.note')}</p>
+          <p className="px-4 pb-3 text-[12px] leading-relaxed text-ink-secondary">{t('trainerAtmosphere.localStatus')}</p>
         </Panel>
 
         {today.matrix && (
-          <Panel className="scope-stone kydon-data" data-testid="today-matrix">
+          <Panel className="mineral-surface kydon-data" data-testid="today-matrix">
             <PanelHeader
               title={t('coachToday.matrix.title')}
               subtitle={t('coachToday.matrix.sub')}
@@ -340,7 +341,6 @@ function CopilotCard({ today }: { today: CoachTodayView }) {
                 />
                 <PhraseButton
                   kind="draft"
-                  name={d.name}
                   facts={[{ key: 'draft', params: { template: d.template, days: Number(d.params.days) } }]}
                   onText={(text) => setEdited((m) => ({ ...m, [d.athleteId]: text }))}
                 />

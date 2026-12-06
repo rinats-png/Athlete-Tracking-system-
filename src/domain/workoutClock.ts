@@ -14,11 +14,11 @@
  * Rein: kein React, kein Speicher, keine eigene Uhr — die Zeit wird übergeben.
  */
 
-export type ClockKind = 'rounds' | 'tabata' | 'emom' | 'amrap' | 'intervals'
+export type ClockKind = 'rounds' | 'tabata' | 'emom' | 'amrap' | 'intervals' | 'fortime' | 'countdown'
 
 export interface ClockSpec {
   kind: ClockKind
-  /** Arbeitszeit je Runde in Sekunden (AMRAP: Gesamtdauer). */
+  /** Arbeitszeit je Runde, bei For Time die Zeitgrenze (0 = ohne Grenze). */
   workS: number
   /** Pause zwischen den Runden in Sekunden (EMOM und AMRAP: 0). */
   restS: number
@@ -65,27 +65,40 @@ export const CLOCK_LIMITS = {
 } as const
 
 /** Gängige Formate als Startpunkt; jede Zahl bleibt änderbar. */
-export const CLOCK_PRESETS: Record<string, ClockSpec> = {
+export const CLOCK_PRESETS = {
   boxing: { kind: 'rounds', workS: 180, restS: 60, rounds: 12, warnS: 10, prepS: 10 },
   mma: { kind: 'rounds', workS: 300, restS: 60, rounds: 3, warnS: 10, prepS: 10 },
   grappling: { kind: 'rounds', workS: 360, restS: 60, rounds: 5, warnS: 10, prepS: 10 },
   tabata: { kind: 'tabata', workS: 20, restS: 10, rounds: 8, warnS: 3, prepS: 10 },
   emom: { kind: 'emom', workS: 60, restS: 0, rounds: 10, warnS: 5, prepS: 10 },
+  e2mom: { kind: 'emom', workS: 120, restS: 0, rounds: 6, warnS: 5, prepS: 10 },
+  e3mom: { kind: 'emom', workS: 180, restS: 0, rounds: 5, warnS: 5, prepS: 10 },
   amrap: { kind: 'amrap', workS: 720, restS: 0, rounds: 1, warnS: 10, prepS: 10 },
+  fortime: { kind: 'fortime', workS: 0, restS: 0, rounds: 1, warnS: 10, prepS: 10 },
+  stopwatch: { kind: 'fortime', workS: 0, restS: 0, rounds: 1, warnS: 0, prepS: 0 },
+  countdown: { kind: 'countdown', workS: 300, restS: 0, rounds: 1, warnS: 5, prepS: 0 },
   intervals: { kind: 'intervals', workS: 40, restS: 20, rounds: 10, warnS: 3, prepS: 10 },
+} satisfies Record<string, ClockSpec>
+
+export type ClockPreset = keyof typeof CLOCK_PRESETS
+
+export function isClockPreset(value: unknown): value is ClockPreset {
+  return typeof value === 'string' && Object.hasOwn(CLOCK_PRESETS, value)
 }
+
+export const oneClockRound = (kind: ClockKind) => kind === 'amrap' || kind === 'fortime' || kind === 'countdown'
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, Math.round(Number.isFinite(v) ? v : lo)))
 
-/** Eine Vorgabe in die erlaubten Grenzen bringen; EMOM und AMRAP haben keine Pause. */
+/** Eine Vorgabe in die erlaubten Grenzen bringen. */
 export function normalizeClock(spec: ClockSpec): ClockSpec {
-  const kind: ClockKind = (['rounds', 'tabata', 'emom', 'amrap', 'intervals'] as const).includes(spec.kind) ? spec.kind : 'rounds'
-  const workS = clamp(spec.workS, CLOCK_LIMITS.workS.min, CLOCK_LIMITS.workS.max)
+  const kind: ClockKind = (['rounds', 'tabata', 'emom', 'amrap', 'intervals', 'fortime', 'countdown'] as const).includes(spec.kind) ? spec.kind : 'rounds'
+  const workS = kind === 'fortime' && spec.workS === 0 ? 0 : clamp(spec.workS, CLOCK_LIMITS.workS.min, CLOCK_LIMITS.workS.max)
   return {
     kind,
     workS,
-    restS: kind === 'emom' || kind === 'amrap' ? 0 : clamp(spec.restS, CLOCK_LIMITS.restS.min, CLOCK_LIMITS.restS.max),
-    rounds: kind === 'amrap' ? 1 : clamp(spec.rounds, CLOCK_LIMITS.rounds.min, CLOCK_LIMITS.rounds.max),
+    restS: kind === 'emom' || oneClockRound(kind) ? 0 : clamp(spec.restS, CLOCK_LIMITS.restS.min, CLOCK_LIMITS.restS.max),
+    rounds: oneClockRound(kind) ? 1 : clamp(spec.rounds, CLOCK_LIMITS.rounds.min, CLOCK_LIMITS.rounds.max),
     warnS: Math.min(clamp(spec.warnS, CLOCK_LIMITS.warnS.min, CLOCK_LIMITS.warnS.max), Math.floor(workS / 2)),
     prepS: clamp(spec.prepS, CLOCK_LIMITS.prepS.min, CLOCK_LIMITS.prepS.max),
   }
@@ -111,7 +124,8 @@ export function clockPhases(input: ClockSpec): Phase[] {
   return out
 }
 
-export const clockTotalS = (spec: ClockSpec): number => clockPhases(spec).reduce((s, p) => s + p.durationS, 0)
+/** Null bedeutet: Die Stoppuhr zählt ohne Zeitgrenze. */
+export const clockTotalS = (spec: ClockSpec): number | null => spec.kind === 'fortime' && spec.workS === 0 ? null : clockPhases(spec).reduce((s, p) => s + p.durationS, 0)
 
 /** Zustand der Uhr nach `elapsedS` Sekunden Laufzeit (ohne Pausen des Nutzers). */
 export function clockAt(spec: ClockSpec, elapsedS: number): ClockState {
@@ -119,6 +133,9 @@ export function clockAt(spec: ClockSpec, elapsedS: number): ClockState {
   const phases = clockPhases(norm)
   const totalS = phases.reduce((s, p) => s + p.durationS, 0)
   const e = Math.max(0, elapsedS)
+  if (norm.kind === 'fortime' && norm.workS === 0 && e >= norm.prepS) {
+    return { phaseIndex: phases.length - 1, phase: phases.at(-1) ?? null, remainingS: 0, round: 1, warn: false, done: false, totalS, elapsedS: e }
+  }
   if (e >= totalS) {
     const last = phases[phases.length - 1] ?? null
     return { phaseIndex: phases.length - 1, phase: last, remainingS: 0, round: norm.rounds, warn: false, done: true, totalS, elapsedS: totalS }

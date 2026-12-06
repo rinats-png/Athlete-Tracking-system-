@@ -88,7 +88,7 @@ export function HistoryScreen() {
 
       <div className="grid gap-4 lg:grid-cols-5">
         {activeTest && points.length >= 2 && (
-          <Panel className="scope-stone lg:col-span-5">
+          <Panel className="mineral-surface lg:col-span-5">
             <PanelHeader
               title={t('dashboard.trend')}
               subtitle={`${pick(activeTest.name, locale)} · ${activeTest.primaryUnit}`}

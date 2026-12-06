@@ -330,6 +330,10 @@ test.describe('Hantelweg: Bildschirm', () => {
     // Vorschaubau: m/s erscheinen, aber als ungeprüft gekennzeichnet und mit Fehlerband.
     await expect(page.getByTestId('bar-path-absolute')).toContainText('ungeprüft')
     await expect(page.getByTestId('bar-path-abs-1')).toContainText('±')
+    await page.getByTestId('bar-path-seek-2').click()
+    const playback = page.getByTestId('bar-path-playback').locator('video')
+    await expect(playback).toBeVisible()
+    await expect.poll(() => playback.evaluate((video) => (video as HTMLVideoElement).currentTime)).toBeGreaterThan(2)
     // Weg 90 px bei 68 px Scheibe = 0,45 m → 60 cm; Mittel 0,6 m / 0,7 s ≈ 0,85 m/s.
     const cells = await page.getByTestId('bar-path-abs-1').locator('td').allInnerTexts()
     expect(Math.abs(Number(cells[3]) - 60)).toBeLessThanOrEqual(3)

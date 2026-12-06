@@ -39,7 +39,7 @@ export function TeamHub() {
             ))}
           </ul>
         </Panel>
-        <Panel className="scope-stone kydon-data">
+        <Panel className="mineral-surface kydon-data">
           <Link to="/profil" className="flex min-h-14 items-center gap-3 px-4 py-3 text-[15px] font-semibold">
             <Settings2 size={20} aria-hidden className="shrink-0 text-accent-text" />
             <span className="min-w-0 flex-1">{t('teamHub.manage')}</span>

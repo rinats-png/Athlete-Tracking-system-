@@ -116,7 +116,7 @@ export function SportScreen() {
         }
       />
 
-      <section className="scope-stone mb-4 rounded-[var(--radius)] border border-line bg-surface p-4 sm:p-5">
+      <section className="mineral-surface mb-4 rounded-[var(--radius)] border border-line bg-surface p-4 sm:p-5">
         <h2 className="text-lg font-semibold">{t('sport.recommended')}</h2>
         <p className="mb-2 text-[12px] text-ink-muted">{t('sport.recommendedHint')}</p>
         <div className="grid gap-3 md:grid-cols-3">

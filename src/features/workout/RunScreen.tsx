@@ -6,7 +6,7 @@ import { advanceRun, finishSegmentByHand, formatPace, lapRun, normalizeIntervals
 import { segmentTargetS } from '@/domain/targetPace'
 import { measuredMinutes, workoutElapsedS } from '@/domain/activeWorkout'
 import { safeBack } from '@/domain/sessionStart'
-import { resultFields, totalReps, type WorkoutResult } from '@/domain/workoutResult'
+import { resultFields, totalReps } from '@/domain/workoutResult'
 import { RUN_IMAGE } from '@/data/visuals'
 import { formatClock } from '@/domain/workoutClock'
 import type { HrSummary } from '@/domain/liveHr'
@@ -19,7 +19,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { cn } from '@/lib/utils'
 import { useWorkoutSession } from './useWorkoutSession'
 import { WorkoutConflict } from './WorkoutConflict'
-import { FinishSheet } from './FinishSheet'
+import { FinishSheet, type FinishWorkoutResult } from './FinishSheet'
 import { HoldButton, LAND_HIDE, STAGE_CONTROL, STAGE_END, STAGE_FRAME, STAGE_PRIMARY, STAGE_READOUT, LockLayer, Segments, StageBackdrop, StageHeader } from './Stage'
 import type { SummaryState } from './WorkoutSummaryScreen'
 
@@ -89,7 +89,7 @@ export function RunScreen() {
     workM: Number(params.get('workM')) > 0 ? Number(params.get('workM')) : 400,
     restS: Number(params.get('restS')) > 0 ? Number(params.get('restS')) : 90,
   }))
-  const title = mode === 'intervals' ? t('workout.run.intervalsTitle', { reps: spec.reps, m: spec.workM }) : t('workout.run.freeTitle')
+  const title = params.get('label')?.trim().slice(0, 80) || (mode === 'intervals' ? t('workout.run.intervalsTitle', { reps: spec.reps, m: spec.workM }) : t('workout.run.freeTitle'))
   const run = useWorkoutSession({ kind: 'run', title, path: PATH, autoStart: false, parentPath: back })
   const data = (run.workout?.data as RunData | null) ?? null
   const elapsed = run.workout ? workoutElapsedS(run.workout, run.now) : 0
@@ -171,7 +171,7 @@ export function RunScreen() {
     if (data) run.setData({ ...data, run: { ...data.run, last: null } })
     run.resume()
   }
-  const save = (rpe: number, extra?: { result: WorkoutResult; note: string }) => {
+  const save = (rpe: number, extra?: FinishWorkoutResult) => {
     if (!run.workout || !data) return
     const now = Date.now()
     const durationMin = measuredMinutes(run.workout, now)
@@ -188,7 +188,7 @@ export function RunScreen() {
       importActivities([{ id: `kydon-run-${run.workout.startedAt}`, source: 'other', startedAt, day, hour: new Date(run.workout.startedAt).getHours(), sport: 'run', name: run.workout.title, distanceM, movingS: moving, elapsedS: Math.round((now - run.workout.startedAt) / 1000), avgHr: hr?.avg ?? null, maxHr: hr?.max ?? null, elevM: null, gear: null, calories: null, cadence: null }])
     }
     if (back) {
-      const fromWorkout = { durationMin, rpe, distanceM, rounds: result?.rounds ?? null, reps: result ? totalReps(result) : null }
+      const fromWorkout = { durationMin, rpe, distanceM, elapsedS: moving, outcome: extra?.outcome, rounds: result?.rounds ?? null, reps: result ? totalReps(result) : null }
       run.returnToPlan(fromWorkout)
       navigate(back, { state: { fromWorkout } })
       return
@@ -232,7 +232,7 @@ export function RunScreen() {
           ))}
         </div>
         {mode === 'intervals' && (
-          <div className="scope-stone mt-4 grid grid-cols-3 gap-3 rounded-2xl border border-line p-4">
+          <div className="mineral-surface mt-4 grid grid-cols-3 gap-3 rounded-2xl border border-line p-4">
             {field('reps', t('workout.run.reps'))}
             {field('workM', t('workout.run.workM'))}
             {field('restS', t('workout.run.restS'))}
@@ -340,6 +340,7 @@ export function RunScreen() {
           fields={spec2 ? ['rounds', 'distanceM'] : ['distanceM']}
           initial={{ rounds: repsDone, distanceM: r.distanceM >= 10 ? Math.round(r.distanceM) : null }}
           measured={[...(spec2 ? (['rounds'] as const) : []), ...(r.distanceM >= 10 ? (['distanceM'] as const) : [])]}
+          scoring={back === '/plan/frei' ? { capReached: false } : undefined}
           onSave={save}
           onDiscard={() => { if (back) run.returnToPlan(); else run.clear(); navigate(back ?? '/plan') }}
           onCancel={() => setFinishing(false)}

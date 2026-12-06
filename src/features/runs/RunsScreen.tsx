@@ -92,7 +92,7 @@ export function RunsScreen() {
       </RowGroup>
 
       <div className="kydon-workbench mb-5">
-        <Panel className="scope-stone kydon-data" data-testid="runs-import">
+        <Panel className="mineral-surface kydon-data" data-testid="runs-import">
           <PanelHeader title={t('runs.import.title')} subtitle={t('runs.import.why')} />
           <div className="px-4 py-3">
             <label className="kydon-button inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-md border border-line-strong bg-surface px-4 py-2 text-[14px] font-semibold hover:bg-surface-raised focus-within:outline-2 focus-within:outline-focus">

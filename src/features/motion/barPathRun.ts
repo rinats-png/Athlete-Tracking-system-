@@ -10,7 +10,7 @@ import {
   type Anchor,
   type BarPathResult,
 } from '@/domain/barPath'
-import { eachFrame, frameAt, type VideoHandle } from '@/lib/videoFrames'
+import { eachFrame, frameAt, type ReadResult, type VideoHandle } from '@/lib/videoFrames'
 
 /**
  * Ablauf der Hantelweg-Auswertung: Bilder lesen (lib/videoFrames), rechnen
@@ -29,16 +29,16 @@ export interface BarPathRun {
   fromTap: boolean
   /** Ein Tipp war gesetzt, traf aber keine Scheibe. */
   tapMissed: boolean
-  dropped: number
+  read: ReadResult
 }
 
 /** Analysegröße eines Videos (längere Seite 640 px). */
 export const runSize = (h: VideoHandle) => analysisSize(h.width, h.height, 640)
 
 /** Erstes Bild für die Vorschau und das Antippen. */
-export async function firstFrame(h: VideoHandle): Promise<ImageData> {
+export async function firstFrame(h: VideoHandle, signal?: AbortSignal): Promise<ImageData> {
   const { width, height } = runSize(h)
-  return frameAt(h, 0, width, height)
+  return frameAt(h, 0, width, height, signal)
 }
 
 const yieldToUi = () => new Promise<void>((r) => setTimeout(r, 0))
@@ -48,7 +48,7 @@ export async function runBarPath(
   opts: { plateM: number; tap: { x: number; y: number } | null; signal?: AbortSignal; onProgress?: (fraction: number) => void },
 ): Promise<BarPathRun | null> {
   const { width, height } = runSize(h)
-  const still = await frameAt(h, 0, width, height)
+  const still = await frameAt(h, 0, width, height, opts.signal)
   let anchor: Anchor | null = null
   let tapMissed = false
   if (opts.tap) {
@@ -63,7 +63,7 @@ export async function runBarPath(
     for (let k = 0; k < n; k++) {
       if (opts.signal?.aborted) return null
       const t = (k / (n - 1)) * Math.max(0, h.duration - 0.05)
-      const img = await frameAt(h, t, width, height)
+      const img = await frameAt(h, t, width, height, opts.signal)
       samples.push({ t, fits: findPlates(toGray(img.data, width, height), rMin, rMax) })
       opts.onProgress?.(0.1 * ((k + 1) / n))
       await yieldToUi()
@@ -82,5 +82,5 @@ export async function runBarPath(
   )
   if (read.aborted) return null
   const result = analyzeBarPath(tracker.finish())
-  return { result, still, width, height, fromTap: !!opts.tap && !tapMissed, tapMissed, dropped: read.dropped }
+  return { result, still, width, height, fromTap: !!opts.tap && !tapMissed, tapMissed, read }
 }

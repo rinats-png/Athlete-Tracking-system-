@@ -35,7 +35,7 @@ export function WeekReviewScreen() {
     <div data-testid="week-review">
       <ScreenHeader eyebrow={t('week.range', { from: d(review.from), to: d(review.to) })} title={t('week.title')} image={AREA_IMAGES.week} />
       <div className="grid gap-4 lg:grid-cols-2">
-        <Panel className="scope-stone kydon-data" data-testid="week-load">
+        <Panel className="mineral-surface kydon-data" data-testid="week-load">
           <PanelHeader title={t('week.load.title')} />
           <div className="px-4 pb-4">
             <p className="readout text-[34px] font-light leading-none">

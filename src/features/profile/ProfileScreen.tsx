@@ -13,6 +13,7 @@ import { TeamPanel } from '@/features/coach/TeamPanel'
 import { AccountPanel } from '@/features/auth/AccountPanel'
 import { SyncPanel } from './SyncPanel'
 import { TrainingSettings } from './TrainingSettings'
+import { TrainingContextPanel } from './TrainingContextPanel'
 import { downloadFile } from '@/lib/export/csv'
 import { useTranslation } from 'react-i18next'
 import { Download, ShieldCheck, Trash2, Upload } from 'lucide-react'
@@ -91,7 +92,7 @@ export function ProfileScreen() {
 
       <div className="grid items-start gap-4 lg:grid-cols-2">
         <div className="min-w-0 space-y-4">
-          <Panel className="scope-stone scroll-mt-24" id="profile-person">
+          <Panel className="mineral-surface scroll-mt-24" id="profile-person">
           <PanelHeader title={t('profile.person')} subtitle={t('profile.personHint')} />
           <div className="space-y-4 px-4 py-4">
             <label className="block">
@@ -171,6 +172,7 @@ export function ProfileScreen() {
 
           <SportsPanel />
           <GoalPanel />
+          <TrainingContextPanel />
 
           <Panel>
             <PanelHeader title={t('profile.bodyWeight')} note={t('profile.bodyWeightHint')} />
@@ -313,7 +315,7 @@ export function ProfileScreen() {
           <AccountPanel />
           <SyncPanel />
 
-          <Panel className="scope-stone scroll-mt-24" id="profile-appearance">
+          <Panel className="mineral-surface scroll-mt-24" id="profile-appearance">
             <PanelHeader title={t('profile.appearance')} />
             <div className="flex flex-wrap items-center gap-3 px-4 py-4">
               <ThemeToggle />

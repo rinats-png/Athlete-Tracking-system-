@@ -118,7 +118,7 @@ export function DiaryScreen() {
       />
 
       {/* --- Der Tag -------------------------------------------------- */}
-      <Panel className="scope-stone kydon-data mb-5">
+      <Panel className="mineral-surface kydon-data mb-5">
         <div className="flex items-center justify-between gap-2 border-b border-line px-2 py-2">
           <Button variant="ghost" size="icon" aria-label={t('diary.prevDay')} onClick={() => setDay(shift(day, -1))}>
             <ChevronLeft size={18} aria-hidden />

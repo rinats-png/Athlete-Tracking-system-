@@ -196,7 +196,7 @@ export function OverviewScreen() {
           </ul>
         </section>
 
-        <section className="kydon-data scope-stone">
+        <section className="kydon-data mineral-surface">
           <PerformanceOrb axes={axes} score={score} />
           <ScoreSummary score={score} axes={axes} />
         </section>

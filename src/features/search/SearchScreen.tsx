@@ -197,7 +197,7 @@ export function SearchScreen() {
       </label>
 
       <div className="kydon-workbench items-start gap-5">
-        <section className="scope-stone kydon-data px-4 py-4">
+        <section className="mineral-surface kydon-data px-4 py-4">
           <p className="mb-2 text-[15px] font-semibold">{t('search.focusLabel')}</p>
           <div className="flex flex-wrap gap-2" role="group" aria-label={t('search.focusLabel')} data-testid="search-foci">
             {TRAINING_FOCI.map((f) => (

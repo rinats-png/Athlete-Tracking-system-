@@ -315,8 +315,8 @@ export function AnalysisDeepDive() {
                             <span className="text-[12px] text-ink-muted">
                               {t(`analysis.onlyIn.${row.onlyIn}`)}
                             </span>
-                          ) : row.otherDevice ? (
-                            <span className="text-[12px] text-ink-muted">{t('analysis.otherDevice')}</span>
+                          ) : row.incompatibility ? (
+                            <span className="text-[12px] text-ink-muted">{t(row.incompatibility === 'different_device' ? 'analysis.otherDevice' : `intelligence.state.${row.incompatibility}`)}</span>
                           ) : (
                             <>
                               <ChangeBadge value={row.changePercent} proven={row.verdict === 'better' || row.verdict === 'worse'} />

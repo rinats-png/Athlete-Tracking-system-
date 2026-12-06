@@ -11,6 +11,7 @@ import { getTest } from '@/data/testCatalog'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 import { PhraseButton } from '@/components/PhraseButton'
+import { GoalSignals } from '@/features/shared/GoalSignals'
 
 /**
  * Fragen an KYDON (Produktdoktrin §30): feste Fragen, deterministische
@@ -46,6 +47,7 @@ export function AskScreen() {
   return (
     <div data-testid="ask-screen">
       <ScreenHeader eyebrow={t('ask.eyebrow')} title={t('ask.title')} intro={t('ask.intro')} />
+      <div className="mb-4 empty:hidden"><GoalSignals profile={data.profile} results={data.results} /></div>
       <div className="kydon-workbench items-start gap-4">
         <Panel className="min-w-0 overflow-hidden">
           <div className="grid grid-cols-2 gap-px bg-line lg:grid-cols-1" role="group" aria-label={t('ask.title')}>
@@ -66,7 +68,7 @@ export function AskScreen() {
             ))}
           </div>
         </Panel>
-        <Panel className="scope-stone kydon-data min-w-0" data-testid="ask-answer">
+        <Panel className="mineral-surface kydon-data min-w-0" data-testid="ask-answer">
           <PanelHeader title={t(`ask.q.${question}`)} />
           {needsTest && (
             <div className="px-4 py-3">
@@ -85,7 +87,7 @@ export function AskScreen() {
           <ul className="space-y-2 px-4 pb-3 text-[15px] leading-relaxed" aria-live="polite">
             {result.facts.map((f, i) => <li key={`${f.key}-${i}`}>{text(f)}</li>)}
           </ul>
-          {!result.empty && <PhraseButton kind="answer" facts={result.facts} />}
+          {!result.empty && <PhraseButton key={`${locale}-${question}-${testSlug}`} kind="answer" facts={result.facts} renderFact={text} />}
           {result.link && (
             <p className="px-4 pb-3">
               <Link to={result.link} className="inline-flex min-h-11 items-center text-[14px] text-accent-text underline underline-offset-2">

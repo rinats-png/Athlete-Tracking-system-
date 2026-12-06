@@ -25,7 +25,7 @@ export function ProcedurePanel({ test }: { test: TestDefinition }) {
   const { source } = procedureFor(test)
 
   return (
-    <Panel className="scope-stone">
+    <Panel className="mineral-surface">
       <PanelHeader
         title={t('procedure.title')}
         subtitle={t('procedure.intro')}
@@ -62,7 +62,18 @@ export function ProcedureDetails({ test }: { test: TestDefinition }) {
 function ProcedureBody({ test }: { test: TestDefinition }) {
   const { procedure } = procedureFor(test)
   const locale = useLocale()
-  return <ProcedureContent procedure={procedure} image={{ id: test.slug, name: pick(test.name, locale) }} />
+  const { t } = useTranslation()
+  return (
+    <>
+      {test.protocol.attempts != null && (
+        <p className="border-t border-line px-4 py-3 text-sm text-ink-secondary">
+          <span className="mr-2 font-semibold">{t('testDetail.attempts')}</span>
+          <span className="readout">{test.protocol.attempts}</span>
+        </p>
+      )}
+      <ProcedureContent procedure={procedure} image={{ id: test.slug, name: pick(test.name, locale) }} />
+    </>
+  )
 }
 
 /** Der Inhalt einer Vorschrift — für Tests und für Beobachtungswerte gleich. */

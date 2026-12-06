@@ -97,7 +97,7 @@ export function AnalysisHome() {
       <AnalysisTabs active="profile" />
 
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3 md:items-start">
-        <Panel className="scope-stone kydon-data">
+        <Panel className="mineral-surface kydon-data">
           <PanelHeader title={t('overview.strengths')} />
           <ul className="divide-y divide-line">
             {shownStrengths.map((f) => (

@@ -15,7 +15,9 @@ import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { useAllPlanWeeks, useLibrary } from '@/features/library/useLibrary'
-import { readGear, writeGear } from '@/features/plan/gear'
+import { readGear } from '@/features/plan/gear'
+import { readOwnedEquipment } from '@/features/tests/EquipmentFilter'
+import { availableTrainingDays, updateTrainingGear } from '@/domain/trainingContext'
 import { formatDate } from '@/lib/format'
 
 /**
@@ -26,22 +28,28 @@ import { formatDate } from '@/lib/format'
 export function CoachRecommendation({ discipline, gate, gap, mode }: { discipline: Discipline; gate: GateResult; gap: RequirementGap; mode: PlanMode }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, coachMaxAge: maxAge, saveCoachMaxAge } = useAppData()
+  const { data, coachMaxAge: maxAge, saveCoachMaxAge, trainingContext, saveTrainingContext } = useAppData()
   const { exercises, index, exerciseError, indexError } = useLibrary()
-  const [gear, setGear] = useState(readGear)
-  const planWeeks = useAllPlanWeeks(gear.length > 0)
+  const [legacyGear] = useState(readGear)
+  const storedGear = trainingContext ? trainingContext.trainingGear : legacyGear.length ? legacyGear : null
+  const gear = useMemo(() => storedGear ?? [], [storedGear])
+  const days = useMemo(() => availableTrainingDays(trainingContext), [trainingContext])
+  const allowedDays = useMemo(() => days ?? (trainingContext?.fixedDays.length
+    ? [1, 2, 3, 4, 5, 6, 7].filter((day) => !trainingContext.fixedDays.includes(day)) : null), [days, trainingContext])
+  const verifyWeeks = storedGear != null || trainingContext?.minutes != null || allowedDays != null
+  const planWeeks = useAllPlanWeeks(verifyWeeks)
+  const sessionsPerWeek = days?.length ?? data.profile.sessionsPerWeek
   const equipment = useMemo(() => [...new Set([...(exercises ?? []).flatMap((e) => e.equipment), ...gear])].sort(), [exercises, gear])
   const toggleGear = (id: string) => {
     const next = gear.includes(id) ? gear.filter((entry) => entry !== id) : [...gear, id]
-    writeGear(next)
-    setGear(next)
+    saveTrainingContext(updateTrainingGear(next, trainingContext ? trainingContext.testGear ?? [] : [...readOwnedEquipment()]))
   }
   // Höchstalter je Athlet im Bestand (ab Schema 48; vorher `kydon.coachMaxAge.v1`).
   const [maxAgeOpen, setMaxAgeOpen] = useState(false)
   const changeMaxAge = (next: MaxAgeSettings) => saveCoachMaxAge(next)
 
   const result = useMemo(() => {
-    if (!index || (gate.open && gear.length > 0 && ((!exercises && !exerciseError) || !planWeeks))) return null
+    if (!index || (gate.open && ((storedGear != null && !exercises && !exerciseError) || (verifyWeeks && !planWeeks)))) return null
     return coachRecommendation({
       discipline,
       gate,
@@ -51,27 +59,30 @@ export function CoachRecommendation({ discipline, gate, gap, mode }: { disciplin
       rules: index.methodRules,
       mode,
       asOf: new Date(),
-      sessionsPerWeek: data.profile.sessionsPerWeek,
+      sessionsPerWeek,
       trainingAgeYears: data.profile.trainingAgeYears,
       competitionDay: data.profile.competition?.on ?? null,
       gear,
+      gearKnown: storedGear != null,
+      minutesPerSession: trainingContext?.minutes,
+      allowedDays,
       planWeeks,
       exercises,
       maxAge,
     })
-  }, [index, discipline, gate, gap, data.results, data.profile, mode, gear, planWeeks, exercises, exerciseError, maxAge])
+  }, [index, discipline, gate, gap, data.results, data.profile, mode, gear, storedGear, sessionsPerWeek, trainingContext?.minutes, allowedDays, verifyWeeks, planWeeks, exercises, exerciseError, maxAge])
 
   const { profile } = data
   const criteria = (
     <div className="border-t border-line px-4 py-3" data-testid="coach-criteria">
       <dl className="grid gap-3 text-sm sm:grid-cols-3">
         <div><dt className="font-semibold">{t('profile.goal')}</dt><dd className="text-ink-secondary">{profile.goal || (profile.goalKey ? t(`onboarding.goal.options.${profile.goalKey}`) : t('profile.noAnswer'))}</dd></div>
-        <div><dt className="font-semibold">{t('profile.sessionsPerWeek')}</dt><dd className="text-ink-secondary">{profile.sessionsPerWeek ?? t('profile.noAnswer')}</dd></div>
+        <div><dt className="font-semibold">{t('profile.sessionsPerWeek')}</dt><dd className="text-ink-secondary">{sessionsPerWeek ?? t('profile.noAnswer')}</dd></div>
         <div><dt className="font-semibold">{t('profile.competition.title')}</dt><dd className="text-ink-secondary">{profile.competition ? formatDate(`${profile.competition.on}T12:00:00Z`, locale) : t('profile.noAnswer')}</dd></div>
       </dl>
       <details className="mt-3">
         <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">
-          {t('lib.equipment')} · {gear.length || t('profile.noAnswer')}
+          {t('lib.equipment')} · {storedGear == null ? t('profile.noAnswer') : gear.length}
         </summary>
         <div className="flex flex-wrap gap-2" role="group" aria-label={t('lib.equipment')}>
           {equipment.map((id) => (
@@ -94,7 +105,9 @@ export function CoachRecommendation({ discipline, gate, gap, mode }: { disciplin
     </Panel>
   )
   const testName = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
-  const reasonText = (r: Reason) => r.code === 'gear_unknown' ? t('terraPlanning.gearUnknown') : t(`coachRec.reason.${r.code}`, { ...r.params, dimension: r.params.dimension ? t(`dimensions.${r.params.dimension}`) : '' })
+  const reasonText = (r: Reason) => r.code === 'gear_unknown' ? t('terraPlanning.gearUnknown')
+    : r.code === 'minutes_over' || r.code === 'minutes_unknown' || r.code === 'days_conflict' || r.code === 'days_unknown' ? t(`atmosphere.context.${r.code}`, r.params)
+    : t(`coachRec.reason.${r.code}`, { ...r.params, dimension: r.params.dimension ? t(`dimensions.${r.params.dimension}`) : '' })
 
   const card = (rec: PlanRecommendation, main: boolean) => (
     <div key={rec.plan.plan_id} className={main ? "planning-feature rounded-none border-x-0 px-4 py-4" : "border-t border-line px-4 py-3"} data-testid={main ? 'coach-best' : `coach-alt-${rec.plan.plan_id}`} data-plan={rec.plan.plan_id}>

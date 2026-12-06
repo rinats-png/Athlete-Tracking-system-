@@ -1,14 +1,13 @@
 # Fragen an KYDON und Coach Copilot (Etappe 5)
 
-Umsetzung von Produktdoktrin §28–§31. Stand: deterministische Werkzeugschicht,
-**kein Sprachmodell, kein Netz**.
+Umsetzung von Produktdoktrin §28–§31. Die Werkzeugschicht berechnet Antworten lokal. Die optionale Modellfunktion ordnet freigegebene Fakten für eigene Daten.
 
 ## Aufbau
 
 | Teil | Ort | Aufgabe |
 |---|---|---|
 | Fragen und Fakten | `src/domain/askKydon.ts` | `answer(frage, eingabe, stichtag)` liefert Fakten (Schlüssel plus Zahlen) |
-| Zahlenwächter | `src/domain/answerGuard.ts` | prüft, dass ein Text nur Zahlen aus den Fakten enthält |
+| Antwortvertrag | `supabase/functions/_shared/phrase.ts` | prüft die vollständige Reihenfolge gebundener Aussage-IDs |
 | Coach Copilot | `src/domain/coachCopilot.ts` | Wochenzusammenfassung und Entwürfe je markiertem Athleten |
 | Bildschirm | `src/features/ask/AskScreen.tsx` (`/fragen`, Eintrag in Mehr) | schreibt die Fakten in der Nutzersprache aus |
 | Trainer-Karte | `CopilotCard` in `src/features/coach/CoachToday.tsx` | Zusammenfassung, bearbeitbare Entwürfe, Kopieren |
@@ -28,21 +27,15 @@ vergleichbar sind · wie sicher die Datenlage ist. Freitext gibt es nicht.
 | belegt verändert | `recentChanges` (`domain/performanceView.ts`) |
 | überfällig | `overdueTests` (`domain/reminders.ts`) |
 | fehlt | `athleteToday` → Assessment Coverage als Anzahl |
-| vergleichbar | Protokoll, Untergrund, Gerät je Messung |
+| vergleichbar | `comparableResults` (`domain/change.ts`) prüft Gerät, Methode und Untergrund |
 | Datenlage | `dataConfidence`, `confidenceScore` |
 
 Jede Antwort nennt, woher sie kommt, und verlinkt auf die Details. Leere
 Antworten sagen, was fehlt; sie raten nicht.
 
-## Wie ein Sprachmodell später andocken dürfte
+## ATMOSPHERE-Antwortvertrag
 
-1. Es bekommt **nur die Fakten** einer Antwort, nie Rohdaten oder Namen.
-2. Es formuliert um; es erzeugt keine Zahl und keine Aussage, die nicht in den Fakten steht.
-3. Der Text geht durch `passesGuard`. Fällt er durch, gilt die feste Vorlage.
-4. Aufruf über eine Edge Function (Schlüssel nur im Vault), mit Monatsdeckel je Konto.
-
-Offen, bevor das gebaut wird: Anbieter, Region, Auftragsverarbeitung,
-Monatsdeckel. Bis dahin bleibt alles lokal.
+Der Client schickt nach einem bewussten Aufruf und gültiger Einwilligung die zulässigen Fakten mit der Vertragsversion `kydon-fact-order/1`. Client und Edge prüfen die Antwort als vollständige Reihenfolge der angebotenen Aussage-IDs. Gerendert werden die lokalen Vorlagen. In ihnen bleiben Zahlen, Richtung, Einheit, Unsicherheit und Beleg gebunden. Bei einem Fehler zeigt der Client die bestehende Auswertung. Der historische Zahlenwächter `passesGuard` kann Semantik nicht prüfen und wird für die Anzeige im neuen Client nicht verwendet. Der Vorschlag für eine zusätzliche Modellrolle steht in [Diagnose und Intelligence](kydon-atmosphere-intelligence.md).
 
 ## Coach Copilot
 
@@ -55,24 +48,19 @@ Trainer bearbeitet, kopiert und verschickt selbst.
 `tests/ask.spec.ts` (Fachlogik mit handgerechneten Werten, Wächter, Copilot,
 Bildschirm), `tests/doctrine.spec.ts` (keine Ratgeber- oder Kausalsprache).
 
-## Sprachmodell-Schicht (Etappe 7c, gebaut, aus bis zur Freigabe)
+## Vorhandene Sprachmodell-Schicht
 
 Entscheidungen des Inhabers: Anthropic-API in der EU-Region, nur Fakten ohne
-Namen, nur Pro, 30 Aufrufe je Konto und Monat. Umformuliert werden
-Montagsbrief, Antworten auf die sieben Fragen und Trainer-Nachrichtenentwürfe.
+Namen, nur Pro, 30 Aufrufe je Konto und Monat. Zugelassen sind Montagsbrief und Antworten auf Fragen zu eigenen Daten. Trainer-Nachrichtenentwürfe bleiben lokal bearbeitbar.
 
 | Teil | Ort |
 |---|---|
 | Regeln (was hinausgeht, Auftrag an das Modell, Grenze, Stufen) | `supabase/functions/_shared/phrase.ts` |
 | Edge Function | `supabase/functions/phrase/index.ts` |
 | Zähler mit RLS, Schreiben nur über `ai_usage_bump` | `supabase/migrations/20261004110000_ai_usage.sql` |
-| Client mit Zahlenwächter und Rückfall | `src/lib/supabase/phrase.ts`, `src/components/PhraseButton.tsx` |
+| Client mit Vertrag und Rückfall | `src/lib/supabase/phrase.ts`, `src/components/PhraseButton.tsx` |
 
-Ablauf: Fakten bereinigen (Namen und Freitext fliegen raus, auch die Funktion
-weist sie ab) → Funktion prüft Token, Stufe, Monatsgrenze → Anbieter →
-Zahlenwächter im Client → Anzeige. Jede Störung ergibt die feste Vorlage und
-einen Satz, warum. Entwürfe tragen nur den Platzhalter `{name}`; der Name wird
-erst in der App eingesetzt.
+Vor dem Anbieteraufruf bereinigen Client und Edge die Fakten. Die Edge prüft Konto, Stufe, Freigabe, Einwilligung und Monatsgrenze. Der neue Vertrag liefert eine validierte Auswahl für die lokale Anzeige. Bei Ausfall und bei einer älteren Serverantwort bleibt die feste Vorlage sichtbar.
 
 **Stand 5. Oktober 2026: in der Auslieferung EINGESCHALTET** (`netlify.toml`, Entscheidung des Inhabers, der AVV, Region, Datenschutztext und das Einrichten der Edge Function `phrase` selbst übernimmt). Ohne eingerichtete Funktion fällt jede Antwort auf die feste Vorlage zurück, ohne Fehler (`src/lib/supabase/phrase.ts`). Zurücknehmen: Zeile in `netlify.toml` entfernen. Ursprüngliche Vorgabe: `VITE_AI_PHRASE=on` (Bau). Produktiv aus, bis AVV, Region und
 Datenschutztext stehen.

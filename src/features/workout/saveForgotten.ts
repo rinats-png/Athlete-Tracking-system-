@@ -1,5 +1,5 @@
 import i18n from 'i18next'
-import { forgottenAssumedPlanned, type ActiveWorkout } from '@/domain/activeWorkout'
+import { forgottenAssumedPlanned, isForgotten, type ActiveWorkout } from '@/domain/activeWorkout'
 import { forgottenWorkout, setsOf } from '@/domain/forgottenWorkout'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
 import { loadExtra } from '@/i18n'
@@ -17,10 +17,12 @@ import { plannedHandoff } from './useWorkoutSession'
  */
 export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWorkout, opts?: { rpeNotRecorded?: boolean }) => void): Promise<void> {
   // Inzwischen gespeichert oder ersetzt: nichts tun.
-  const cur = readActiveWorkout()
-  if (!cur || cur.startedAt !== w.startedAt || cur.path !== w.path) return
+  const before = readActiveWorkout()
+  if (!before || before.startedAt !== w.startedAt || before.path !== w.path) return
   await loadExtra()
   const now = new Date()
+  const cur = readActiveWorkout()
+  if (!cur || cur.startedAt !== w.startedAt || cur.path !== w.path || !isForgotten(cur, now.getTime())) return
   const parent = plannedHandoff(cur)
   const source = parent ? { ...parent, lastActiveAt: cur.lastActiveAt ?? cur.startedAt } : cur
   const entry = forgottenWorkout(source, {

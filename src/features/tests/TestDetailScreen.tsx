@@ -90,7 +90,7 @@ export function TestDetailScreen() {
 
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-5">
         <div className="min-w-0 space-y-4 lg:col-span-3">
-          <Panel className="scope-stone">
+          <Panel className="mineral-surface">
             <PanelHeader title={t('testInfo.protocol')} />
             <p className="px-4 py-3 text-[14px] leading-relaxed text-ink-secondary">{pick(test.instructions, locale)}</p>
             <dl className="grid grid-cols-2 gap-x-4 gap-y-2 border-t border-line px-4 py-3 text-[13px] sm:grid-cols-4">

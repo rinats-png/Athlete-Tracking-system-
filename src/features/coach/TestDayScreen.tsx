@@ -90,7 +90,7 @@ export function TestDayScreen() {
       />
 
       {open && (
-        <Panel className="scope-stone kydon-data mb-5">
+        <Panel className="mineral-surface kydon-data mb-5">
           <PanelHeader title={t('testDay.new')} />
           <div className="grid gap-3 px-4 py-3 sm:grid-cols-2">
             <label className="text-[13px]">

@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ChevronRight, Search } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
-import { nextTests } from '@/domain/nextTest'
+import { actionableTests, nextTests } from '@/domain/nextTest'
+import { updateTestGear } from '@/domain/trainingContext'
+import { readGear } from '@/features/plan/gear'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { TEST_CATALOG, getTest, type TestDefinition } from '@/data/testCatalog'
@@ -50,6 +52,7 @@ const FILTERS: Filter[] = [
  * Stelle.
  */
 export function TestCatalogScreen() {
+  const { hash } = useLocation()
   const [searchParams] = useSearchParams()
   // Aus einer laufenden Diagnostik heraus geöffnet: der Termin wird an den
   // Test weitergereicht, sonst landet das Ergebnis ausserhalb des Termins.
@@ -60,8 +63,11 @@ export function TestCatalogScreen() {
   const locale = useLocale()
   const [filter, setFilter] = useState<Filter>('all')
   const [query, setQuery] = useState('')
-  const [owned, setOwned] = useState<Set<EquipmentId>>(() => readOwnedEquipment())
-  const { data } = useAppData()
+  const [initialEquipment] = useState(() => [...readOwnedEquipment()])
+  const { data, trainingContext, saveTrainingContext } = useAppData()
+  const testGear = trainingContext ? trainingContext.testGear : initialEquipment.length ? initialEquipment : null
+  const owned = useMemo(() => new Set(testGear), [testGear])
+  const setOwned = (next: Set<EquipmentId>) => saveTrainingContext(updateTestGear([...next], trainingContext ? trainingContext.trainingGear ?? [] : readGear()))
 
   const discipline = data.profile.disciplineId
     ? disciplineById(data.profile.disciplineId)
@@ -121,16 +127,13 @@ export function TestCatalogScreen() {
   const matchCount = visibleCore.length + visibleOptional.length + visibleRest.length
   const recommendation = useMemo(() => {
     if (!discipline || assessmentId) return null
-    const suggestions = nextTests({ ...data.profile, results: data.results })
+    const suggestions = actionableTests(nextTests({ ...data.profile, results: data.results }), testGear)
     for (const suggestion of suggestions) {
       const test = getTest(suggestion.slug)
-      if (!test || test.setting === 'lab' || !disciplineSlugs.has(test.slug)) continue
-      if (!suggestion.reasons.some((reason) => reason === 'never_measured' || reason === 'overdue' || reason === 'questionable_last' || reason === 'feeds_weak_axis')) continue
-      const available = test.equipmentIds.length === 0 || (owned.size > 0 && canPerform(test.equipmentIds, owned))
-      if (available) return { test, reasons: suggestion.reasons }
+      if (test) return { test, reasons: suggestion.reasons }
     }
     return null
-  }, [assessmentId, discipline, disciplineSlugs, data.profile, data.results, owned])
+  }, [assessmentId, discipline, data.profile, data.results, testGear])
 
   const row = (test: TestDefinition) => {
     const last = lastByTest.get(test.slug)
@@ -188,7 +191,7 @@ export function TestCatalogScreen() {
       <ScreenHeader eyebrow={t('nav.tests')} title={t('tests.title')} intro={t('tests.intro')} />
 
       {discipline && core.length > 0 && (
-        <section className="scope-stone mb-4 rounded-[var(--radius)] border border-line bg-surface p-5 sm:p-6" data-testid="tests-hero">
+        <section className="mineral-surface mb-4 rounded-[var(--radius)] border border-line bg-surface p-5 sm:p-6" data-testid="tests-hero">
           <h2 className="text-xl font-semibold">{pick(discipline.name, locale)}</h2>
           <p className="mt-2 text-sm text-ink-secondary">{t('look.tests.measured', { measured: core.filter((c) => lastByTest.has(c.slug)).length, total: core.length })}</p>
           <Segments total={core.length} done={core.filter((c) => lastByTest.has(c.slug)).length} className="mt-3" />
@@ -216,10 +219,10 @@ export function TestCatalogScreen() {
         <SportSelector />
       </div>
 
-      <EquipmentFilter owned={owned} onChange={setOwned} locale={locale} />
+      <EquipmentFilter owned={owned} onChange={setOwned} onUnspecify={() => saveTrainingContext({ testGear: null, trainingGear: null })} known={testGear != null} locale={locale} expanded={hash === '#test-equipment'} />
 
       {recommendation && terms.length === 0 && (
-        <section className="scope-stone my-4 flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius)] border border-accent/40 bg-surface p-4 sm:p-5">
+        <section className="mineral-surface my-4 flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius)] border border-accent/40 bg-surface p-4 sm:p-5">
           <div className="min-w-0">
             <p className="label-tag">{t('performance.cards.next')}</p>
             <h2 className="mt-1 text-xl leading-tight font-semibold">{pick(recommendation.test.name, locale)}</h2>
@@ -234,7 +237,7 @@ export function TestCatalogScreen() {
       {discipline && (
         <>
           {(visibleCore.length > 0 || terms.length === 0) && (
-          <Panel className="scope-stone mb-4">
+          <Panel className="mineral-surface mb-4">
             <PanelHeader
               title={t('tests.coreFor', { sport: pick(discipline.name, locale) })}
               subtitle={pick(rationaleFor(discipline.id), locale) ?? ''}

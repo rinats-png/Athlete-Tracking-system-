@@ -66,6 +66,7 @@ export function HrvMeasureScreen() {
   const beats = useRef<Beat[]>([])
   const start = useRef(0)
   const connection = useRef<HeartRateConnection | null>(null)
+  const request = useRef<AbortController | null>(null)
   const timer = useRef<number | null>(null)
 
   useEffect(() => {
@@ -81,6 +82,7 @@ export function HrvMeasureScreen() {
     stopTimer()
     connection.current?.disconnect()
     connection.current = null
+    request.current = null
     const r = analyzeHrv(beats.current)
     setResult(r)
     setFailure(beats.current.length === 0 ? 'no_rr' : null)
@@ -90,10 +92,14 @@ export function HrvMeasureScreen() {
   // Aufräumen beim Verlassen des Bildschirms.
   useEffect(() => () => {
     stopTimer()
+    request.current?.abort()
     connection.current?.disconnect()
   }, [])
 
   const begin = async () => {
+    if (request.current || support !== 'available') return
+    const ctrl = new AbortController()
+    request.current = ctrl
     setFailure(null)
     setResult(null)
     setSaved(false)
@@ -105,6 +111,7 @@ export function HrvMeasureScreen() {
     try {
       const conn = await connectHeartRate(
         (m) => {
+          if (request.current !== ctrl || !connection.current) return
           const at = Date.now() - start.current
           for (const rr of m.rr) beats.current.push({ at, rr })
           setBeatCount(beats.current.length)
@@ -112,15 +119,16 @@ export function HrvMeasureScreen() {
           setContact(m.contact)
         },
         () => {
-          // Verbindung verloren, bevor die Zeit um war.
-          if (timer.current != null) {
-            stopTimer()
-            connection.current = null
-            setFailure('lost')
-            setPhase('idle')
-          }
+          if (request.current !== ctrl) return
+          stopTimer()
+          request.current = null
+          connection.current = null
+          setFailure('lost')
+          setPhase('idle')
         },
+        ctrl.signal,
       )
+      if (request.current !== ctrl) return conn.disconnect()
       connection.current = conn
       setDevice(conn.deviceName)
       start.current = Date.now()
@@ -132,6 +140,8 @@ export function HrvMeasureScreen() {
         if (s >= duration) finish()
       }, 250)
     } catch (error) {
+      if (request.current !== ctrl || ctrl.signal.aborted) return
+      request.current = null
       const name = error instanceof Error ? error.name : ''
       setFailure(name === 'NotFoundError' || name === 'AbortError' ? 'cancelled' : 'failed')
       setPhase('idle')
@@ -140,6 +150,8 @@ export function HrvMeasureScreen() {
 
   const cancel = () => {
     stopTimer()
+    request.current?.abort()
+    request.current = null
     connection.current?.disconnect()
     connection.current = null
     setPhase('idle')
@@ -182,9 +194,13 @@ export function HrvMeasureScreen() {
         </Panel>
       )}
       {support === 'no_adapter' && (
-        <p className="mb-4 text-[13px] text-warning" data-testid="hrv-no-adapter">
-          {t('hrv.noAdapter')}
-        </p>
+        <Panel className="mb-4" data-testid="hrv-no-adapter">
+          <p className="px-4 pt-3 text-[14px] text-warning">{t('hrv.noAdapter')}</p>
+          <div className="flex flex-wrap gap-2 px-4 py-2">
+            <Button variant="outline" size="sm" onClick={() => void bluetoothSupport().then(setSupport)}>{t('hrv.again')}</Button>
+            <Button asChild variant="ghost" size="sm"><Link to="/beobachtung">{t('hrv.unsupported.manual')}</Link></Button>
+          </div>
+        </Panel>
       )}
 
       {!consent ? (
@@ -200,7 +216,7 @@ export function HrvMeasureScreen() {
           </div>
         </Panel>
       ) : (
-        <Panel className="scope-stone kydon-data mb-5" data-testid="hrv-measure">
+        <Panel className="mineral-surface kydon-data mb-5" data-testid="hrv-measure">
           <PanelHeader title={t('hrv.protocol.title')} note={t('hrv.protocol.subtitle')} />
           {phase === 'idle' && (
             <div className="space-y-4 px-4 py-4">
@@ -221,14 +237,20 @@ export function HrvMeasureScreen() {
                   {t(`hrv.failure.${failure}`)}
                 </p>
               )}
-              <Button variant="primary" size="md" onClick={begin} disabled={support === 'unsupported'}>
+              <Button variant="primary" size="md" onClick={begin} disabled={support !== 'available'}>
                 <Bluetooth size={15} aria-hidden />
                 {t('hrv.connect')}
               </Button>
+              {failure && <Link to="/beobachtung" className="inline-flex min-h-11 items-center text-[14px] text-accent-text underline underline-offset-2">{t('hrv.unsupported.manual')}</Link>}
             </div>
           )}
 
-          {phase === 'connecting' && <p className="px-4 py-6 text-[13px] text-ink-secondary">{t('hrv.connecting')}</p>}
+          {phase === 'connecting' && (
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-4">
+              <p role="status" className="text-[14px] text-ink-secondary">{t('hrv.connecting')}</p>
+              <Button variant="ghost" size="sm" onClick={cancel}>{t('hrv.cancel')}</Button>
+            </div>
+          )}
 
           {phase === 'measuring' && (
             <div className="px-4 py-5" data-testid="hrv-live">

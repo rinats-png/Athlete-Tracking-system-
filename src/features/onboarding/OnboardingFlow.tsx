@@ -11,13 +11,16 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { disciplineById } from '@/data/sportProfiles'
 import { getTest } from '@/data/testCatalog'
 import { EQUIPMENT_PRESETS, equipmentFor } from '@/data/equipmentPresets'
-import { writeOwnedEquipment } from '@/features/tests/EquipmentFilter'
 import { GOAL_KEYS, type GoalKey } from '@/lib/store/schema'
+import { EMPTY_TRAINING_CONTEXT, type TrainingContext } from '@/lib/store/trainingContextSchema'
+import { TrainingContextFields } from '@/features/profile/TrainingContextFields'
+import { updateTestGear } from '@/domain/trainingContext'
 import { PERFORMANCE_LEVELS, type PerformanceLevel, type Sex } from '@/types/domain'
 import { newId } from '@/lib/store/localStore'
+import type { StoredResult } from '@/lib/store/localStore'
 import { ageFromBirthDate } from '@/lib/format'
 import { ageClass } from '@/domain/ageClass'
-import { DEFAULT_RETEST_DAYS } from '@/domain/nextTest'
+import { actionableTests, DEFAULT_RETEST_DAYS, nextTests } from '@/domain/nextTest'
 import { buildDiagnosticProfile, type RankedTest } from '@/domain/diagnosticProfile'
 import { parseCsv, previewImport, suggestRoles } from '@/lib/csvImport'
 import { cn } from '@/lib/utils'
@@ -36,13 +39,13 @@ import { pick } from '@/i18n/pick'
  *
  *   1  Was KYDON ist — und was nicht (§82)
  *   2  Für dich oder für andere? — die Weiche Solo/Trainer
- *   3  Person       — Pflicht: Geschlecht, Geburtsdatum, Grösse, Gewicht
- *   4  Sportart     — eine Hauptsportart, dazu beliebig viele weitere
- *   5  Ziel
+ *   3  Sportart     — eine Hauptsportart, dazu beliebig viele weitere
+ *   4  Ziel
+ *   5  Voraussetzung für passende Referenzen und Trainingsplanung
  *   6  Wo du testest — füllt den Ausrüstungsfilter vor
  *   7  Wie oft      — Wiederholabstand und Erinnerungen
  *   8  Vorhandene Werte — eintragen oder aus einer Tabelle übernehmen
- *   9  Startplan    — drei Tests mit Begründung, dann der erste Termin
+ *   9  Startplan    — rangierte Vorschläge, dann die erste passende Messung
  *
  * Der Trainer bekommt einen kürzeren Weg: er richtet nicht sich selbst ein,
  * sondern seine Athleten. Ihn durch einen Fragebogen über seinen eigenen
@@ -58,7 +61,8 @@ import { pick } from '@/i18n/pick'
  * App sofort, und der Plan — der eigentliche Ertrag — erschiene nie.
  */
 
-const SOLO_STEPS = [
+// These numbers are persisted in existing backups, independent of display order.
+const SOLO_STORED_STEPS = [
   'intro',
   'role',
   'person',
@@ -69,6 +73,7 @@ const SOLO_STEPS = [
   'existing',
   'plan',
 ] as const
+const SOLO_STEPS = ['intro', 'role', 'sport', 'goal', 'person', 'equipment', 'rhythm', 'existing', 'plan'] as const
 const COACH_STEPS = ['intro', 'role', 'athletes', 'plan'] as const
 type Step = (typeof SOLO_STEPS)[number] | (typeof COACH_STEPS)[number]
 
@@ -84,19 +89,39 @@ interface Draft {
   additionalDisciplineIds: string[]
   goalKey: GoalKey | null
   presets: string[]
+  context: TrainingContext
   retestDays: number
   remindersEnabled: boolean
   existing: Record<string, number | null>
+  existingDay: string
   athleteNames: string[]
+}
+
+function firstTestSuggestions(draft: Draft, results: StoredResult[], reminderIntervalDays: Record<string, number> = {}) {
+  return actionableTests(nextTests({
+    disciplineId: draft.disciplineId,
+    additionalDisciplineIds: draft.additionalDisciplineIds,
+    goalKey: draft.goalKey,
+    sex: draft.sex,
+    birthDate: draft.birthDate || null,
+    reminderIntervalDays,
+    results,
+  }), draft.context.testGear)
 }
 
 export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
   const { t } = useTranslation()
   const lang = useLocale()
-  const { data, role, setRole, addAthlete, saveProfile, saveBiometric, recordResult, saveAssessment } =
+  const { data, role, setRole, addAthlete, saveProfile, saveBiometric, recordResult, saveAssessment, trainingContext, saveTrainingContext } =
     useAppData()
 
-  const [index, setIndex] = useState(() => data.profile.onboardingStep)
+  const [index, setIndex] = useState(() => {
+    if (role === 'coach') return data.profile.onboardingStep
+    const stored = SOLO_STORED_STEPS[data.profile.onboardingStep]
+    // In the old order the person step could be saved before choosing a sport.
+    if (stored === 'person' && data.profile.disciplineId == null) return SOLO_STEPS.indexOf('sport')
+    return stored ? SOLO_STEPS.indexOf(stored) : 0
+  })
   const [draft, setDraft] = useState<Draft>(() => ({
     sex: data.profile.sex,
     birthDate: data.profile.birthDate ?? '',
@@ -109,16 +134,20 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
     additionalDisciplineIds: data.profile.additionalDisciplineIds,
     goalKey: data.profile.goalKey,
     presets: [],
+    context: trainingContext ?? EMPTY_TRAINING_CONTEXT,
     retestDays: DEFAULT_RETEST_DAYS,
     remindersEnabled: false,
     existing: {},
+    existingDay: '',
     athleteNames: [],
   }))
   const [csvCount, setCsvCount] = useState<number | null>(null)
   const [csvRows, setCsvRows] = useState<{ day: string; testSlug: string; value: number }[]>([])
+  const [contextError, setContextError] = useState(false)
   const patch = (next: Partial<Draft>) => setDraft((d) => ({ ...d, ...next }))
 
   const steps = role === 'coach' ? COACH_STEPS : SOLO_STEPS
+  const storedIndex = (index: number) => role === 'coach' ? index : SOLO_STORED_STEPS.indexOf(SOLO_STEPS[index])
   const clamped = Math.min(index, steps.length - 1)
   const step: Step = steps[clamped]
   const age = ageFromBirthDate(draft.birthDate || null)
@@ -130,12 +159,14 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
     draft.weightKg == null && t('onboarding.profile.weight'),
   ].filter((x): x is string => typeof x === 'string')
 
+  const today = new Date().toISOString().slice(0, 10)
+  const hasManualValue = Object.values(draft.existing).some((value) => value != null)
   const canContinue =
     step === 'person'
       ? missing.length === 0
       : step === 'sport'
         ? draft.disciplineId != null
-        : true
+        : step === 'existing' ? !hasManualValue || (draft.existingDay !== '' && draft.existingDay <= today) : true
 
   /**
    * Tests, für die sich ein vorhandener Wert direkt eintragen lässt: genau
@@ -160,8 +191,8 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
   }, [draft.disciplineId, draft.sex, draft.birthDate])
 
   /** Was der Schritt gesammelt hat, sofort in den Bestand. */
-  const persist = (nextIndex: number) => {
-    const today = new Date().toISOString().slice(0, 10)
+  const persist = (nextIndex: number, skipped: boolean) => {
+    const onboardingStep = storedIndex(nextIndex)
     const discipline = draft.disciplineId ? disciplineById(draft.disciplineId) : undefined
 
     if (step === 'person') {
@@ -172,7 +203,7 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
         trainingAgeYears: draft.trainingAgeYears,
         sessionsPerWeek: draft.sessionsPerWeek,
         performanceLevel: draft.performanceLevel,
-        onboardingStep: nextIndex,
+        onboardingStep,
       })
       if (draft.weightKg != null) {
         saveBiometric({
@@ -189,48 +220,41 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
         disciplineId: discipline?.id ?? null,
         sportCategoryId: discipline?.categoryId ?? null,
         additionalDisciplineIds: draft.additionalDisciplineIds,
-        onboardingStep: nextIndex,
+        onboardingStep,
       })
       return
     }
     if (step === 'goal') {
-      saveProfile({ goalKey: draft.goalKey, onboardingStep: nextIndex })
+      saveProfile({ goalKey: skipped ? data.profile.goalKey : draft.goalKey, onboardingStep })
       return
     }
     if (step === 'equipment') {
-      // Die Ausrüstung gehört zum Ort, nicht zur Person (§50) — sie liegt
-      // deshalb neben dem Bestand und nicht im Profil.
-      writeOwnedEquipment(new Set(equipmentFor(draft.presets)))
-      saveProfile({ onboardingStep: nextIndex })
+      if (!skipped && !saveTrainingContext(draft.context)) return false
+      saveProfile({ onboardingStep })
       return
     }
     if (step === 'rhythm') {
-      const slugs = buildDiagnosticProfile({
-        disciplineId: draft.disciplineId,
-        sex: draft.sex,
-        birthDate: draft.birthDate || null,
-        results: [],
-      }).recommendedStart.map((entry) => entry.slug)
+      const slugs = firstTestSuggestions(draft, data.results).map((entry) => entry.slug)
       const intervals: Record<string, number> = { ...data.profile.reminderIntervalDays }
       for (const slug of slugs) intervals[slug] = draft.retestDays
       saveProfile({
         remindersEnabled: draft.remindersEnabled,
         reminderIntervalDays: intervals,
-        onboardingStep: nextIndex,
+        onboardingStep,
       })
       return
     }
     if (step === 'existing') {
-      for (const [slug, value] of Object.entries(draft.existing)) {
+      for (const [slug, value] of (!skipped && draft.existingDay ? Object.entries(draft.existing) : [])) {
         const test = getTest(slug)
         if (!test || value == null || !Number.isFinite(value)) continue
         recordResult({
           testSlug: slug,
-          performedAt: new Date(`${today}T12:00:00`).toISOString(),
+          performedAt: new Date(`${draft.existingDay}T12:00:00`).toISOString(),
           values: { [test.primaryMetric]: value },
         })
       }
-      for (const row of csvRows) {
+      for (const row of skipped ? [] : csvRows) {
         const test = getTest(row.testSlug)
         if (!test) continue
         recordResult({
@@ -241,20 +265,27 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
         })
       }
       setCsvRows([])
-      saveProfile({ onboardingStep: nextIndex })
+      saveProfile({ onboardingStep })
       return
     }
-    saveProfile({ onboardingStep: nextIndex })
+    saveProfile({ onboardingStep })
   }
 
-  const next = () => {
+  const next = (skipped = false) => {
     const nextIndex = Math.min(clamped + 1, steps.length - 1)
-    persist(nextIndex)
+    if (persist(nextIndex, skipped) === false) {
+      setContextError(true)
+      return
+    }
+    setContextError(false)
+    if (skipped && step === 'goal') patch({ goalKey: data.profile.goalKey })
+    if (skipped && step === 'equipment') patch({ context: trainingContext ?? EMPTY_TRAINING_CONTEXT })
+    if (step === 'existing') patch({ existing: {}, existingDay: '' })
     setIndex(nextIndex)
   }
   const back = () => {
     const prev = Math.max(0, clamped - 1)
-    saveProfile({ onboardingStep: prev })
+    saveProfile({ onboardingStep: storedIndex(prev) })
     setIndex(prev)
   }
 
@@ -292,7 +323,7 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
         </span>
         <progress value={clamped + 1} max={steps.length}
           aria-label={t('onboarding.stepOf', { step: clamped + 1, total: steps.length })}
-          className="mt-2 block h-1.5 w-full overflow-hidden rounded-full accent-[var(--accent)]" />
+          className="mt-2 block h-1.5 w-full overflow-hidden rounded-full" />
         <h1 className="mt-2 text-[34px] leading-[1.08] font-semibold tracking-[-0.045em] sm:text-[45px]">
           {t(`onboarding.${step}.title`)}
         </h1>
@@ -301,7 +332,7 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
         </p>
       </header>
 
-      <div className="scope-stone mt-2 flex min-h-0 flex-col rounded-[var(--radius)] border border-line bg-surface p-4 sm:p-6">
+      <div className="mineral-surface mt-2 flex min-h-0 flex-col rounded-[var(--radius)] border border-line bg-surface p-4 sm:p-6">
         {step === 'intro' && <IntroStep />}
 
         {step === 'role' && (
@@ -397,8 +428,10 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
         )}
 
         {step === 'goal' && (
+          <div className="space-y-3">
+          {draft.disciplineId && <p className="text-sm text-ink-secondary">{t('atmosphere.context.sportGoal', { sport: pick(disciplineById(draft.disciplineId)?.name, lang) })}</p>}
           <ul className="grid gap-2 sm:grid-cols-2">
-            {GOAL_KEYS.map((key) => {
+            {GOAL_KEYS.filter((key) => key !== 'hyrox' || draft.disciplineId === 'hyrox' || draft.additionalDisciplineIds.includes('hyrox') || draft.goalKey === 'hyrox').map((key) => {
               const active = draft.goalKey === key
               return (
                 <li key={key}>
@@ -418,6 +451,7 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
               )
             })}
           </ul>
+          </div>
         )}
 
         {step === 'equipment' && (
@@ -430,13 +464,16 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
                     <button
                       type="button"
                       aria-pressed={active}
-                      onClick={() =>
-                        patch({
-                          presets: active
+                      onClick={() => {
+                        const presets = active
                             ? draft.presets.filter((x) => x !== preset.id)
-                            : [...draft.presets, preset.id],
+                            : [...draft.presets, preset.id]
+                        const existing = (draft.context.testGear ?? []).filter((id) => !equipmentFor(draft.presets).includes(id))
+                        patch({
+                          presets,
+                          context: { ...draft.context, ...updateTestGear([...new Set([...existing, ...equipmentFor(presets)])], draft.context.trainingGear ?? []) },
                         })
-                      }
+                      }}
                       className={cn(
                         'flex min-h-20 w-full flex-col items-start gap-1 border px-4 py-3 text-left transition-colors',
                         active
@@ -456,6 +493,15 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
             <p className="text-[12px] leading-relaxed text-ink-muted">
               {t('onboarding.equipment.hint')}
             </p>
+            {contextError && <p role="alert" className="text-sm text-critical">{t('storage.blocked')}</p>}
+            <Button type="button" size="sm" onClick={() => patch({
+              presets: [],
+              context: { ...draft.context, testGear: null, trainingGear: null },
+            })}>{t('atmosphere.context.unspecified')}</Button>
+            <details className="rounded-md border border-line p-3">
+              <summary className="min-h-11 cursor-pointer py-2 text-sm font-medium">{t('atmosphere.context.title')}</summary>
+              <TrainingContextFields value={draft.context} onChange={(context) => patch({ context: { ...draft.context, ...context } })} />
+            </details>
           </div>
         )}
 
@@ -553,6 +599,12 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
                 })}
               </div>
             )}
+            {hasManualValue && (
+              <label className="block text-sm font-medium">
+                {t('atmosphere.context.existingDay')}
+                <input type="date" value={draft.existingDay} max={today} onChange={(event) => patch({ existingDay: event.target.value })} className="mt-1 block min-h-11 w-full rounded-md border border-line-strong bg-surface-sunken px-3 text-base" />
+              </label>
+            )}
             <p className="text-[12px] leading-relaxed text-ink-muted">
               {t('onboarding.existing.hint')}
             </p>
@@ -576,11 +628,11 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
         </Button>
         <div className="flex items-center gap-2">
           {(step === 'goal' || step === 'equipment' || step === 'existing') && (
-            <Button variant="ghost" onClick={next}>
+            <Button variant="ghost" onClick={() => next(true)}>
               {t('onboarding.skip')}
             </Button>
           )}
-          <Button variant="primary" onClick={next} disabled={!canContinue}>
+          <Button variant="primary" onClick={() => next()} disabled={!canContinue}>
             {t('onboarding.next')}
             <ArrowRight size={15} aria-hidden />
           </Button>
@@ -788,6 +840,8 @@ function PlanStep({
     birthDate: draft.birthDate || null,
     results: data.results,
   })
+  const first = firstTestSuggestions(draft, data.results, data.profile.reminderIntervalDays)[0]
+  const firstEntry = profile.ranked.find((entry) => entry.slug === first?.slug)
 
   const leave = (path: string) => {
     // Der Schrittstand geht zurück auf null: ein erneuter Durchlauf soll
@@ -797,6 +851,7 @@ function PlanStep({
   }
 
   const startAssessment = () => {
+    if (!first) return
     const id = newId()
     const today = new Date().toISOString().slice(0, 10)
     saveAssessment({
@@ -805,7 +860,7 @@ function PlanStep({
       batterySlug: null,
       performedOn: today,
       status: 'in_progress',
-      plannedTestSlugs: profile.recommendedStart.map((entry) => entry.slug),
+      plannedTestSlugs: [first.slug],
       readiness: null,
       nextAssessmentOn: null,
       createdAt: new Date().toISOString(),
@@ -851,14 +906,19 @@ function PlanStep({
       <div className="mt-4 space-y-4">
         {!coach && (
           <>
-            <section className="panel scope-stone">
-              <h2 className="label-tag border-b border-line px-4 py-3">{t('onboarding.result.start')}</h2>
-              <ul>{profile.recommendedStart.map((entry, i) => row(entry, i + 1))}</ul>
+            <section className="panel mineral-surface" data-testid="onboarding-next-action">
+              <h2 className="label-tag border-b border-line px-4 py-3">{t('athleteToday.next.title')}</h2>
+              {first && firstEntry ? (
+                <>
+                  <ul>{row(firstEntry)}</ul>
+                  <p className="border-t border-line px-4 py-3 text-sm text-ink-secondary">{t(`overview.reasons.${first.reasons[0]}`)}</p>
+                </>
+              ) : <p className="px-4 py-3 text-sm text-ink-secondary">{t('atmosphere.context.noTest')}</p>}
             </section>
-            {profile.further.length > 0 && (
+            {profile.ranked.length > 1 && (
               <details className="panel">
                 <summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-medium">{t('onboarding.result.further')}</summary>
-                <ul className="border-t border-line">{profile.further.map((entry) => row(entry))}</ul>
+                <ul className="border-t border-line">{profile.ranked.filter((entry) => entry.slug !== first?.slug).map((entry) => row(entry))}</ul>
               </details>
             )}
           </>
@@ -886,7 +946,7 @@ function PlanStep({
             <Button
               variant="primary"
               onClick={startAssessment}
-              disabled={profile.recommendedStart.length === 0}
+              disabled={!first}
             >
               {t('onboarding.plan.startFirst')}
               <ArrowRight size={15} aria-hidden />

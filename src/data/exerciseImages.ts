@@ -82,6 +82,13 @@ export const EXERCISE_IMAGE_KEYS: ReadonlySet<string> = new Set<string>([
 ])
 
 /** Adresse des Bildes, oder null ohne Bild. */
-export function exerciseImageUrl(key: string): string | null {
+export function archivedExerciseImageUrl(key: string): string | null {
   return EXERCISE_IMAGE_KEYS.has(key) ? `/testbilder/U_${key}.jpg` : null
+}
+
+// Exercise stills require subject match, usage rights and technical review.
+const REVIEWED_EXERCISE_PHOTOS: Readonly<Record<string, string>> = {}
+
+export function exerciseImageUrl(key: string): string | null {
+  return REVIEWED_EXERCISE_PHOTOS[key] ?? null
 }

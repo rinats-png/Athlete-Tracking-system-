@@ -44,7 +44,7 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
 
   return (
     <>
-      <div className="scope-stone kydon-data mb-5 grid grid-cols-2 divide-x divide-line overflow-hidden lg:grid-cols-4">
+      <div className="mineral-surface kydon-data mb-5 grid grid-cols-2 divide-x divide-line overflow-hidden lg:grid-cols-4">
         <Stat label={t('coachDash.athletes')} value={summary.athletes} />
         <Stat label={t('coachDash.thisMonth')} value={summary.assessmentsThisMonth} />
         <Stat

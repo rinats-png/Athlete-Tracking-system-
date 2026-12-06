@@ -520,7 +520,7 @@ export function SessionPlayerScreen() {
 
       <Panel data-testid="player-finish">
         <PanelHeader title={t('player.finish')} subtitle={finished ? t('player.allDone') : undefined} />
-        <div className="scope-stone space-y-3 px-4 pb-4">
+        <div className="mineral-surface space-y-3 px-4 pb-4">
           <label className="block text-[13px]">
             <span className="label-tag">{t('player.minutes')}</span>
             <input type="number" inputMode="numeric" min={1} max={600} value={minutes ?? ''} placeholder={run.workout ? String(measuredMinutes(run.workout, run.now)) : undefined} onChange={(e) => setMinutes(e.target.value === '' ? null : Number(e.target.value))} data-testid="player-minutes" className="mt-1.5 min-h-11 w-28 rounded-md border border-line bg-surface px-3 text-[16px]" />

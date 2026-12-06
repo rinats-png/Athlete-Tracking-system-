@@ -75,12 +75,12 @@ export function deriveMetrics(
   }
 
 
-  // Kraftmetriken gelten für jeden Test mit Last und Wiederholungen.
-  if (values.loadKg != null && values.reps != null) {
+  // Eine Wiederholungszahl wird nur bei den dafür vorgesehenen Tests zur Kraftschätzung.
+  if (test.derivedMetrics.includes('one_rm_kg') && values.loadKg != null && values.reps != null) {
     const oneRm = estimateOneRepMax(values.loadKg, values.reps, 'epley')
     put('one_rm_kg', oneRm)
-    if (ctx.bodyWeightKg) put('relative_strength_bw', relativeStrength(oneRm, ctx.bodyWeightKg))
-    if (ctx.bodyWeightKg && (ctx.sex === 'male' || ctx.sex === 'female')) {
+    if (test.derivedMetrics.includes('relative_strength_bw') && ctx.bodyWeightKg) put('relative_strength_bw', relativeStrength(oneRm, ctx.bodyWeightKg))
+    if (test.derivedMetrics.includes('sinclair_points') && ctx.bodyWeightKg && (ctx.sex === 'male' || ctx.sex === 'female')) {
       put('sinclair_points', sinclairPoints(oneRm, ctx.bodyWeightKg, ctx.sex))
     }
   } else if (
@@ -106,4 +106,10 @@ export function primaryValue(
 ): number | null {
   const candidate = metrics[test.primaryMetric] ?? values[test.primaryMetric]
   return candidate != null && Number.isFinite(candidate) ? candidate : null
+}
+
+/** Die frühere Altersannahme für den Beep-Test ist kein Messwert. */
+export function recordedMetric(result: { testSlug: string; ageYears: number | null; metrics: Record<string, number>; values: Record<string, number> }, key: string): number | null {
+  if (result.testSlug === 'beep_test_20m' && key === 'vo2max_ml_kg_min' && result.ageYears == null) return null
+  return result.metrics[key] ?? result.values[key] ?? null
 }

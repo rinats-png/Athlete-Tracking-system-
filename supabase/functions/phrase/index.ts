@@ -18,7 +18,7 @@
 // @ts-expect-error — Deno-Modulauflösung; diese Datei läuft nicht im Browser-Bau.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import { allowedOrigins, corsFor } from '../_shared/stripe.ts'
-import { AI_CONSENT_VERSION, buildPrompt, isKind, isLocale, MONTHLY_LIMIT, monthKey, PHRASE_KINDS_ENABLED, PHRASE_PRODUCTS, sanitizeFacts } from '../_shared/phrase.ts'
+import { AI_CONSENT_VERSION, buildFactOrderPrompt, buildPrompt, FACT_ORDER_VERSION, isKind, isLocale, MONTHLY_LIMIT, monthKey, PHRASE_KINDS_ENABLED, PHRASE_PRODUCTS, sanitizeFacts, validateFactOrder } from '../_shared/phrase.ts'
 
 // @ts-expect-error — Deno steht nur zur Laufzeit der Edge Function bereit.
 const env = (key: string): string => Deno.env.get(key) ?? ''
@@ -50,7 +50,7 @@ Deno.serve(async (req: Request) => {
   const userId: string | undefined = userData?.user?.id
   if (userError || !userId) return json(req, { error: 'unauthorized' }, 401)
 
-  let body: { kind?: unknown; locale?: unknown; facts?: unknown } = {}
+  let body: { kind?: unknown; locale?: unknown; facts?: unknown; responseVersion?: unknown } = {}
   try {
     body = await req.json()
   } catch {
@@ -58,6 +58,8 @@ Deno.serve(async (req: Request) => {
   }
   const facts = sanitizeFacts(body.facts)
   if (!isKind(body.kind) || !isLocale(body.locale) || !facts) return json(req, { error: 'bad_request' }, 400)
+  if (body.responseVersion != null && body.responseVersion !== FACT_ORDER_VERSION) return json(req, { error: 'bad_request' }, 400)
+  const structured = body.responseVersion === FACT_ORDER_VERSION
 
   const admin = createClient(url, serviceKey, { auth: { persistSession: false } })
 
@@ -86,7 +88,7 @@ Deno.serve(async (req: Request) => {
   if (bumpError) return json(req, { error: 'read_failed' }, 500)
   if (calls == null) return json(req, { error: 'limit_reached', limit: MONTHLY_LIMIT }, 429)
 
-  const { system, user } = buildPrompt(body.kind, body.locale, facts)
+  const { system, user } = structured ? buildFactOrderPrompt(body.kind, body.locale, facts) : buildPrompt(body.kind, body.locale, facts)
   let upstream: Response
   try {
     upstream = await fetch(`${baseUrl.replace(/\/$/, '')}/v1/messages`, {
@@ -101,5 +103,11 @@ Deno.serve(async (req: Request) => {
   const result = (await upstream.json()) as { content?: { type?: string; text?: string }[] }
   const text = (result.content ?? []).filter((c) => c.type === 'text').map((c) => c.text ?? '').join(' ').trim()
   if (!text || text.length > 1200) return json(req, { error: 'upstream_failed' }, 502)
+  if (structured) {
+    let selection: unknown
+    try { selection = JSON.parse(text) } catch { return json(req, { error: 'invalid_selection' }, 502) }
+    if (!validateFactOrder(selection, facts)) return json(req, { error: 'invalid_selection' }, 502)
+    return json(req, { selection, used: calls, limit: MONTHLY_LIMIT }, 200)
+  }
   return json(req, { text, used: calls, limit: MONTHLY_LIMIT }, 200)
 })

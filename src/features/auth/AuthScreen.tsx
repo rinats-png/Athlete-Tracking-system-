@@ -12,6 +12,7 @@ import {
 } from '@/lib/supabase/auth'
 import { plansForRole, writeAccount, type Account, type AccountRole } from './account'
 import { loadExtra } from '@/i18n'
+import { TrainingPhoto } from '@/components/signature/TrainingPhoto'
 
 /*
  * Die Einwilligung in den Abgleich gesundheitsnaher Angaben (Art. 9) wird
@@ -47,9 +48,10 @@ export function AuthScreen({ onSignedIn }: { onSignedIn: (account: Account) => v
           <h1 className="mt-1 text-[36px] leading-none font-semibold tracking-[-0.06em] lg:text-[70px]">KYDON</h1>
           <p className="mt-2 max-w-[32ch] text-sm leading-relaxed text-ink-secondary lg:mt-4 lg:text-base">{t('auth.claim')}</p>
         </div>
+        <TrainingPhoto className="hidden aspect-[3/2] w-full rounded-[var(--radius)] object-cover lg:block" />
       </header>
 
-      <section data-state="formed" className="scope-stone rounded-[var(--radius)] border border-line bg-surface px-5 py-5 sm:px-8 sm:py-7">
+      <section data-state="formed" className="mineral-surface rounded-[var(--radius)] border border-line bg-surface px-5 py-5 sm:px-8 sm:py-7">
         <div className="grid grid-cols-2 gap-2 rounded-md bg-surface-sunken p-1" role="tablist" aria-label={t('auth.eyebrow')}
           onKeyDown={(event) => {
             if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return

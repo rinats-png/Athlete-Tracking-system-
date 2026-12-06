@@ -14,10 +14,10 @@ import { openDemo, openGuest } from './helpers'
 
 const theme = () => readFileSync(new URL('../src/styles/theme.css', import.meta.url), 'utf-8')
 
-test.describe('TERRA-Farbwelt', () => {
+test.describe('ATMOSPHERE-Farbwelt', () => {
   test('beide freigegebenen Paletten stehen mit allen Rollen im System', () => {
     const css = theme()
-    const { themes } = JSON.parse(readFileSync(new URL('../design/terra/tokens.json', import.meta.url), 'utf-8'))
+    const { themes } = JSON.parse(readFileSync(new URL('../design/atmosphere/tokens.json', import.meta.url), 'utf-8'))
     for (const palette of Object.values(themes) as Record<string, string>[]) {
       for (const hex of Object.values(palette)) expect(css, `${hex} fehlt`).toContain(hex)
     }
@@ -25,7 +25,7 @@ test.describe('TERRA-Farbwelt', () => {
 
   test('Schatten sind für Überlagerungen reserviert', () => {
     expect(theme()).toContain('--elev-1: none')
-    expect(theme()).toContain('--shadow-hue: 20 28 25')
+    expect(theme()).toContain('--shadow-hue: 37 43 48')
   })
 })
 

@@ -266,8 +266,31 @@ test.describe('Programmbibliothek: Übernehmen', () => {
     const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') as string).athletes[0].trainingBlocks.find((b: any) => b.libraryPlanId === 'PLN_RUN5K_BASE_8W'))
     expect(stored.sessions).toHaveLength(24)
     expect(stored.sessions[0].kind).toBe('library')
+    await page.getByTestId('block-week-select').selectOption('8')
+    await expect(page.getByTestId('block-sessions').getByRole('heading', { name: /Woche 8/ })).toBeVisible()
+    await expect(page.locator('[data-testid^="block-edit-open-"]').first()).toBeVisible()
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(over).toBeLessThanOrEqual(0)
+  })
+
+  test('Speicherfehler bei Übernahme lässt den alten Block und alle Wochen intakt', async ({ page }) => {
+    const { openDemo } = await import('./helpers')
+    await openDemo(page)
+    await page.goto('/plan/programme/PLN_RUN5K_BASE_8W')
+    const button = page.getByTestId('prog-adopt-button')
+    const before = await page.evaluate(() => localStorage.getItem('kydon.data.v1'))
+    await page.evaluate(() => {
+      const original = Storage.prototype.setItem
+      Storage.prototype.setItem = function (key, value) {
+        if (key === 'kydon.data.v1') throw new DOMException('synthetic quota', 'QuotaExceededError')
+        return original.call(this, key, value)
+      }
+    })
+    await button.click()
+    if (await page.getByTestId('prog-replace-note').count()) await button.click()
+    await expect(page.getByTestId('prog-adopt-error')).toBeVisible()
+    await expect(page).toHaveURL(/\/plan\/programme\/PLN_RUN5K_BASE_8W$/)
+    expect(await page.evaluate(() => localStorage.getItem('kydon.data.v1'))).toBe(before)
   })
 })
 

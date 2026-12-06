@@ -47,7 +47,7 @@ export function ReadinessContextPanel({ className, compact = false }: { classNam
           : t('readinessCtx.noMarkers')
 
   return (
-    <Panel className={cn('scope-stone kydon-data', className)} data-testid="readiness-context">
+    <Panel className={cn('mineral-surface kydon-data', className)} data-testid="readiness-context">
       <PanelHeader title={t('readinessCtx.title')} subtitle={headline} />
       {assessed.length > 0 && (
         <ul className="divide-y divide-line">

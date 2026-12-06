@@ -38,7 +38,7 @@ export function AreaScreen() {
       <ScreenHeader eyebrow={t('diag.eyebrow')} title={t(`diag.areaTitle.${key}`)} intro={t('diag.areaIntro')} />
 
       {main && (
-        <section className="scope-stone mb-6 rounded-[var(--radius)] border border-line bg-surface p-4">
+        <section className="mineral-surface mb-6 rounded-[var(--radius)] border border-line bg-surface p-4">
           <h2 className="mb-3 text-lg leading-tight font-semibold">
             {t('diag.forYourSport')} · {pick(main.name, locale)}
           </h2>

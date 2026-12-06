@@ -35,7 +35,7 @@ export default function QuickTimerPanel({ timer, open, onOpen, onClose }: { time
   if (!open) {
     if (!timer) return null
     return (
-      <button type="button" onClick={onOpen} data-testid="quick-timer-pill" className={cn('fixed top-[calc(env(safe-area-inset-top)+4.75rem)] right-3 z-40 inline-flex min-h-11 items-center gap-2 rounded-pill px-4 text-[15px] font-semibold shadow-elev-2', done ? 'bg-warning text-[#1a1203]' : 'bg-accent text-accent-ink')}>
+      <button type="button" onClick={onOpen} data-testid="quick-timer-pill" className={cn('fixed top-[calc(env(safe-area-inset-top)+4.75rem)] right-3 z-40 inline-flex min-h-11 items-center gap-2 rounded-pill px-4 text-[15px] font-semibold shadow-elev-2', done ? 'border border-warning bg-surface-raised text-warning' : 'bg-accent text-accent-ink')}>
         <Timer size={16} aria-hidden />
         <span className="readout">{done ? t('quickTimer.done') : formatClock(Math.ceil(shown))}</span>
       </button>

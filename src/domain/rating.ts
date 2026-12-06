@@ -1,6 +1,7 @@
 import { getTest, type TestDefinition } from '@/data/testCatalog'
 import { compareToReferences, type ReferenceComparison } from '@/data/references'
 import { ageFromBirthDate } from '@/lib/format'
+import { recordedMetric } from '@/lib/metrics/derive'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { Sex } from '@/types/domain'
 
@@ -182,7 +183,7 @@ export function rateResult(result: StoredResult, context: RatingContext): Rating
    */
   const found: { comparison: ReferenceComparison; key: string }[] = []
   for (const key of metricKeysFor(test)) {
-    const value = result.metrics[key] ?? result.values[key] ?? null
+    const value = recordedMetric(result, key)
     if (value == null) continue
     for (const disciplineId of context.disciplineIds.length ? context.disciplineIds : [null]) {
       for (const comparison of compareToReferences(

@@ -355,6 +355,10 @@
     font-size: clamp(2.75rem, 24dvh, 6rem);
   }
 
+  .terra-workout-stage[data-interval-task] .terra-stage-readout {
+    font-size: clamp(2.75rem, 19dvh, 5rem);
+  }
+
   .terra-rest-dial {
     width: min(91%, 41dvh, 12rem);
     margin-block: 0;

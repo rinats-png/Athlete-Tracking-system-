@@ -495,3 +495,13 @@ Außerdem immer fragen vor:
 - Änderungen an RLS-Richtlinien oder an Edge Functions, die Geld bewegen;
 - neuen Abhängigkeiten (npm-Pakete) oder neuen externen Diensten;
 - Texten mit rechtlicher Wirkung (Rechtsseiten, Einwilligung, Preise).
+
+## 22. ATMOSPHERE im Entwicklungszweig
+
+Die bereits vorhandenen Routen, Fachmodule und Speicher-APIs tragen das neue Design. `src/styles/theme.css` definiert die aktiven neutralen Farb- und Motion-Rollen. Die Dateien unter `design/atmosphere/` sind die Abnahmereferenz. Layout, Primitives und Statuskontraste leiten ihre Rollen aus demselben Theme ab.
+
+Schema 49 ergänzt den lokalen Athletenbestand um Trainingskontext, Routinen und ihre tatsächliche Historie, eigene Benchmarks und Wettkampf-/Entwicklungsprotokolle. Der lokale Export enthält diese Daten. Die unveränderte Remote-Schnittstelle erhält weiterhin die dokumentierte Fassung 48 ohne die neuen Felder. Ein Remote-Pull führt diese Felder nur aus dem zugehörigen lokalen Bestand fort. Rohdateien aus dem Trainingsimport gehören nicht zu diesem Export.
+
+Der Routineneditor führt kombinierte Blöcke in die vorhandenen Satz-, Uhr- und Laufkomponenten. Eine erfolgreiche Zusammenfassung schreibt Logbuch, Tagebuch und lokale Blockhistorie gemeinsam. Das Ersetzen eines aktiven Bibliotheksplans prüft den sichtbar bestätigten vorherigen Block und speichert bisherigen und neuen Status in einem Schreibvorgang. Eine Planänderung erfolgt über die vorhandenen manuellen Vorschläge oder eine bestätigte Änderung.
+
+Eine Messung wird über die gemeinsame Vergleichbarkeitslogik ausgewertet. Das lokale Coaching verwendet diese Befunde und vorhandene Kataloge. Der optionale Modellvertrag ordnet zulässige geprüfte Fakten. Modelltexte werden im UI nicht als fachlich neue Aussage gerendert. Details zu Prüfstatus und noch nicht freigegebenen Änderungen stehen im [Intelligence-Bericht](kydon-atmosphere-intelligence.md).

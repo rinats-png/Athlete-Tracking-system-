@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Check, ChevronRight, X } from 'lucide-react'
@@ -10,11 +10,13 @@ import { useBilling } from '@/features/billing/BillingProvider'
 import { consentStatus } from '@/domain/consent'
 import { TEST_CATALOG, getTest } from '@/data/testCatalog'
 import { bestInputIndex, doneOnDay, kioskResult, kioskSupported, MAX_ATTEMPTS, nextOpen, type AttemptInput } from '@/domain/kiosk'
-import { formatNumber } from '@/lib/format'
+import { formatDate, formatNumber } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 import { testImageUrl } from '@/data/testImages'
 import { AREA_IMAGES } from '@/data/visuals'
+import { toDay } from '@/domain/diary'
+import { stationContext, stationLink } from './stationContext'
 
 /**
  * Kiosk-Modus (Produktdoktrin §16): ein Gerät an der Station.
@@ -42,21 +44,31 @@ export function KioskScreen() {
     const wanted = params.get('test')
     return wanted && getTest(wanted) ? wanted : ''
   })
-  const [day, setDay] = useState(() => params.get('tag') ?? new Date().toISOString().slice(0, 10))
+  const [date, setDate] = useState(() => params.get('tag') ?? toDay(new Date()))
   const [selected, setSelected] = useState<string | null>(null)
   const [fields, setFields] = useState(blank)
   const [flash, setFlash] = useState<string | null>(null)
+  const [saveError, setSaveError] = useState(false)
+  const [online, setOnline] = useState(() => navigator.onLine)
+
+  useEffect(() => {
+    const update = () => setOnline(navigator.onLine)
+    window.addEventListener('online', update)
+    window.addEventListener('offline', update)
+    return () => {
+      window.removeEventListener('online', update)
+      window.removeEventListener('offline', update)
+    }
+  }, [])
 
   const test = slug ? getTest(slug) : undefined
+  const { plan: dayPlan, day, performedAt, conflict } = stationContext(testDays, params.get('testtag'), slug, date)
   const roster = useMemo(() => {
-    const dayPlan = testDays.find((d) => d.plannedOn === day && d.testSlugs.includes(slug))
     const all = athletes.filter((a) => !a.archived)
     return dayPlan ? all.filter((a) => dayPlan.athleteIds.includes(a.id)) : all
-  }, [athletes, testDays, day, slug])
+  }, [athletes, dayPlan])
   const done = useMemo(() => doneOnDay(roster, slug, day), [roster, slug, day])
-  const order = useMemo(() => roster.map((a) => a.id), [roster])
   const selectedAthlete = roster.find((a) => a.id === selected) ?? null
-  const dayPlan = testDays.find((d) => d.plannedOn === day && d.testSlugs.includes(slug))
 
   if (role !== 'coach') {
     return <EmptyState title={t('group.soloTitle')} body={t('group.soloBody')} action={<Button asChild variant="primary" size="md"><Link to="/profil">{t('coachDash.switchMode')}</Link></Button>} />
@@ -71,17 +83,21 @@ export function KioskScreen() {
     setSelected(id)
     setFields(blank())
     setFlash(null)
+    setSaveError(false)
   }
 
+  const availableIds = roster.filter((athlete) => !blocked(athlete)).map((athlete) => athlete.id)
+  const nextId = nextOpen(availableIds, done, null)
+
   const save = () => {
-    if (!test || !selectedAthlete || !preview) return
-    const performedAt = new Date(`${day}T12:00:00`).toISOString()
+    if (!test || !selectedAthlete || !preview || conflict || !performedAt || blocked(selectedAthlete)) return
     const ok = recordKioskResult(selectedAthlete.id, slug, performedAt, preview, dayPlan?.conditions)
+    setSaveError(!ok)
     if (!ok) return
     const value = Object.values(preview.values)[0]
     setFlash(t('kiosk.saved', { name: selectedAthlete.name || t('group.unnamed'), value: formatNumber(value, locale, 2), unit: test.primaryUnit }))
     const nowDone = new Set(done).add(selectedAthlete.id)
-    const next = nextOpen(order.filter((id) => !blocked(roster.find((a) => a.id === id)!)), nowDone, selectedAthlete.id)
+    const next = nextOpen(availableIds, nowDone, selectedAthlete.id)
     setFields(blank())
     setSelected(next)
   }
@@ -90,19 +106,26 @@ export function KioskScreen() {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-4xl flex-col gap-3 px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))]" data-testid="kiosk">
-      <header className="scope-dark kydon-stage flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
+      <header className="scope-dark kydon-stage flex items-start justify-between gap-3 px-4 py-4 sm:px-6">
         <div className="min-w-0">
           <p className="label-tag">{t('kiosk.title')}</p>
-          <p className="text-[22px] leading-tight font-semibold">{test ? `${pick(test.name, locale)} · ${test.primaryUnit}` : t('kiosk.chooseTest')}</p>
+          <p className="break-words text-[22px] leading-tight font-semibold">{test ? `${pick(test.name, locale)} · ${test.primaryUnit}` : t('kiosk.chooseTest')}</p>
+          {dayPlan && performedAt && <p className="mt-1 break-words text-[13px] text-ink-secondary">{dayPlan.title || t('testDay.title')} · {formatDate(performedAt, locale)}</p>}
         </div>
-        <Button variant="outline" size="md" onClick={exit} data-testid="kiosk-exit">
+        <Button variant="outline" size="md" className="shrink-0" onClick={exit} data-testid="kiosk-exit">
           <X size={16} aria-hidden />
           {t('kiosk.exit')}
         </Button>
       </header>
 
-      {!test && (
-        <div className="kydon-data scope-stone space-y-3 p-4 sm:p-6" data-testid="kiosk-setup">
+      {!online && <p role="status" className="mineral-surface kydon-data text-[14px]" data-testid="kiosk-offline">{t('trainerAtmosphere.kioskOffline')}</p>}
+
+      {conflict && (
+        <EmptyState title={t('testDay.title')} body={t('trainerAtmosphere.stationConflict')} action={<Button asChild variant="primary" size="md"><Link to="/trainer/testtag">{t('testDay.plural')}</Link></Button>} />
+      )}
+
+      {!conflict && (!test || !performedAt) && (
+        <div className="kydon-data mineral-surface space-y-3 p-4 sm:p-6" data-testid="kiosk-setup">
           <label className="block">
             <span className="label-tag">{t('table.test')}</span>
             <select className="mt-1 min-h-14 w-full rounded-md border border-line-strong bg-surface px-3 text-[16px]" value={slug} onChange={(e) => setSlug(e.target.value)} data-testid="kiosk-test">
@@ -114,22 +137,22 @@ export function KioskScreen() {
           </label>
           <label className="block">
             <span className="label-tag">{t('group.day')}</span>
-            <input type="date" className="mt-1 min-h-14 w-full rounded-md border border-line-strong bg-surface px-3 text-[16px]" value={day} onChange={(e) => setDay(e.target.value)} />
+            <input type="date" className="mt-1 min-h-14 w-full rounded-md border border-line-strong bg-surface px-3 text-[16px]" value={date} onChange={(e) => setDate(e.target.value)} />
           </label>
           <p className="text-[12px] text-ink-muted">{t('kiosk.supportedNote')}</p>
         </div>
       )}
 
-      {test && !kioskSupported(slug) && (
-        <EmptyState title={t('kiosk.unsupportedTitle')} body={t('kiosk.unsupportedBody')} action={<Button asChild variant="primary" size="md"><Link to={`/trainer/gruppentest?test=${slug}&tag=${day}`}>{t('group.title')}</Link></Button>} />
+      {!conflict && performedAt && test && !kioskSupported(slug) && (
+        <EmptyState title={t('kiosk.unsupportedTitle')} body={t('kiosk.unsupportedBody')} action={<Button asChild variant="primary" size="md"><Link to={stationLink('gruppentest', slug, day, dayPlan?.id)}>{t('group.title')}</Link></Button>} />
       )}
 
-      {test && kioskSupported(slug) && (
+      {!conflict && performedAt && test && kioskSupported(slug) && (
         <>
           {/* Das Testbild als Band: erkennbar aus der Distanz, ohne Text. */}
-          <div className="relative mb-3 h-24 overflow-hidden rounded-lg sm:h-32" aria-hidden data-testid="kiosk-photo">
+          {!selectedAthlete && <div className="relative mb-3 h-24 overflow-hidden rounded-lg sm:h-32" aria-hidden data-testid="kiosk-photo">
             <img src={testImageUrl(slug) ?? AREA_IMAGES.testDay} alt="" decoding="async" className="size-full object-cover" />
-          </div>
+          </div>}
           <div className="mb-3" aria-live="polite">
             <div className="flex items-center justify-between text-[13px] text-ink-secondary">
               <span data-testid="kiosk-progress">{t('kiosk.progress', { done: done.size, total: roster.length })}</span>
@@ -152,7 +175,7 @@ export function KioskScreen() {
 
           {!selectedAthlete && roster.length > 0 && done.size < roster.length && (
             <>
-              <Button variant="primary" size="lg" className="mb-3 min-h-16 w-full text-[18px]" onClick={() => { const n = nextOpen(order.filter((id) => !blocked(roster.find((a) => a.id === id)!)), done, null); if (n) pick1(n) }} data-testid="kiosk-next-open">
+              <Button variant="primary" size="lg" className="mb-3 min-h-16 w-full text-[18px]" disabled={!nextId} onClick={() => { if (nextId) pick1(nextId) }} data-testid="kiosk-next-open">
                 {t('kiosk.nextOpen')}
                 <ChevronRight size={20} aria-hidden />
               </Button>
@@ -181,7 +204,7 @@ export function KioskScreen() {
           )}
 
           {selectedAthlete && (
-            <section className="scope-stone kydon-data p-4 sm:p-6" data-testid="kiosk-entry" aria-label={selectedAthlete.name}>
+            <section className="mineral-surface kydon-data p-4 sm:p-6" data-testid="kiosk-entry" aria-label={selectedAthlete.name}>
               <p className="break-words text-[28px] leading-tight font-semibold sm:text-[34px]" data-testid="kiosk-athlete-name">{selectedAthlete.name || t('group.unnamed')}</p>
               <ul className="mt-3 space-y-3">
                 {fields.map((f, i) => {
@@ -219,20 +242,21 @@ export function KioskScreen() {
                 })}
               </ul>
               <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                <Button variant="primary" size="lg" className="min-h-16 text-[18px]" disabled={!preview} onClick={save} data-testid="kiosk-save">
+                <Button variant="primary" size="lg" className="min-h-16 text-[18px]" disabled={!preview || blocked(selectedAthlete)} onClick={save} data-testid="kiosk-save">
                   {t('kiosk.saveNext')}
                 </Button>
                 <Button variant="outline" size="lg" className="min-h-16" onClick={() => setSelected(null)} data-testid="kiosk-back">
                   {t('kiosk.backToList')}
                 </Button>
               </div>
+              {saveError && <p className="mt-3 text-[14px] text-warning" role="alert">{t('trainerAtmosphere.stationSaveError')}</p>}
               <p className="mt-3 text-[12px] text-ink-muted">{t('kiosk.rule')}</p>
             </section>
           )}
         </>
       )}
 
-      <p className="mt-auto pt-4 text-[13px] text-ink-secondary">{t('kiosk.offline')}</p>
+      <p className="mt-auto pt-4 text-[13px] text-ink-secondary">{t('trainerAtmosphere.kioskLocal')}</p>
     </div>
   )
 }

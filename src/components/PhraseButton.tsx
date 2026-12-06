@@ -10,19 +10,18 @@ import { useEffect } from 'react'
 
 /**
  * «Als Text formulieren»: optionale Umformulierung der Fakten durch ein
- * Sprachmodell. Ohne Bau-Schalter erscheint nichts. Besteht der Text den
- * Zahlenwächter nicht oder fehlt Konto, Stufe oder Netz, bleibt die feste
- * Vorlage stehen und ein kurzer Satz sagt warum.
+ * Sprachmodell. Die App rendert die geordneten Fakten mit ihren eigenen
+ * Textvorlagen. Bei einer ungültigen Auswahl bleibt die ursprüngliche Ansicht.
  */
 export function PhraseButton({
   kind,
   facts,
-  name,
+  renderFact,
   onText,
 }: {
   kind: PhraseKind
   facts: Fact[]
-  name?: string
+  renderFact?: (fact: Fact) => string
   /** Statt das Ergebnis hier zu zeigen, den Text weitergeben (Entwurf im Textfeld). */
   onText?: (text: string) => void
 }) {
@@ -35,14 +34,14 @@ export function PhraseButton({
   // Nur eigene Daten: im Trainermodus sind es Daten der Athleten, für die der
   // Anbieter Unterauftragsverarbeiter wäre — gesperrt bis zum Nachtrag des
   // AV-Vertrags (docs/ki-einwilligung.md). Ebenso die Art `draft`.
-  if (!phraseEnabled() || role === 'coach' || !PHRASE_KINDS_ENABLED.includes(kind)) return null
+  if (!phraseEnabled() || role === 'coach' || !PHRASE_KINDS_ENABLED.includes(kind) || !renderFact) return null
   const run = async () => {
     if (aiConsentState() !== 'granted') {
       setAsking(true)
       return
     }
     setBusy(true)
-    const result = await phraseFacts(kind, (i18n.resolvedLanguage ?? i18n.language ?? 'de').slice(0, 2), facts, { name })
+    const result = await phraseFacts(kind, (i18n.resolvedLanguage ?? i18n.language ?? 'de').slice(0, 2), facts, renderFact)
     setBusy(false)
     setOutcome(result)
     if (result.source === 'model') onText?.(result.text)

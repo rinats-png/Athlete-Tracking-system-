@@ -475,9 +475,11 @@ export function ReportScreen() {
                   <td className="num">
                     {row.onlyIn
                       ? t(`analysis.onlyIn.${row.onlyIn}`)
-                      : row.changePercent == null
-                        ? '—'
-                        : `${row.changePercent > 0 ? '+' : ''}${row.changePercent.toFixed(1)} %`}
+                      : row.incompatibility
+                        ? t(`intelligence.state.${row.incompatibility}`)
+                        : row.changePercent == null
+                          ? '—'
+                          : `${row.changePercent > 0 ? '+' : ''}${row.changePercent.toFixed(1)} %`}
                   </td>
                 </tr>
               ))}

@@ -440,7 +440,7 @@ export function resolveByName(name: string, list: LibraryExercise[]): LibraryExe
 // Übernehmen: Bibliotheksplan → Trainingsblock
 // ---------------------------------------------------------------------------
 
-const DAY: Record<string, number> = { Mo: 1, Di: 2, Mi: 3, Do: 4, Fr: 5, Sa: 6, So: 7 }
+export const PLAN_WEEKDAY: Readonly<Partial<Record<string, number>>> = { Mo: 1, Di: 2, Mi: 3, Do: 4, Fr: 5, Sa: 6, So: 7 }
 /** Einheitenvorlage → Intention (Schlüssel `plan.intent.*`, gleiche Wörter wie in Hub, Kalender und Player). */
 export const INTENT_OF_TEMPLATE: Record<string, string> = {
   SES_AEROBIC_BASE: 'AEROBIC_BASE',
@@ -495,7 +495,7 @@ function toPlanned(plan: PlanHead, w: PlanWeek, i: number, s: PlanWeek['sessions
   const durations = s.items.flatMap((it) => (it.kind === 'conditioning' && it.duration_min != null ? [it.duration_min] : []))
   return {
     id: librarySessionId(plan.plan_id, w.week, i),
-    day: DAY[s.day] ?? 1,
+    day: PLAN_WEEKDAY[s.day] ?? 1,
     weekFrom: w.week,
     weekTo: w.week,
     kind: 'library',

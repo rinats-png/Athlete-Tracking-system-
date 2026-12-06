@@ -84,7 +84,7 @@ function GroupBlock({ group }: { group: HeatmapGroup }) {
         </p>
       )}
 
-      <Panel className="scope-stone kydon-data">
+      <Panel className="mineral-surface kydon-data">
         <PanelHeader
           title={pick(discipline?.name, locale) ?? t('coachDash.heatmap.general')}
           subtitle={t('coachDash.heatmap.athletes', { count: group.athletes.length })}

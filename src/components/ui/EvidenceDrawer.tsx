@@ -59,7 +59,7 @@ export function EvidenceDrawer({
         {t('evidence.drawer.open')}
       </button>
       {open && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-stretch sm:justify-end" onClick={close}>
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-[var(--scrim)] sm:items-stretch sm:justify-end" onClick={close}>
           <div
             role="dialog"
             aria-modal="true"

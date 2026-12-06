@@ -11,6 +11,8 @@ import { useLocale } from '@/features/shared/useLocale'
 import { formatNumber } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { cn } from '@/lib/utils'
+import { TimedBlockResults } from './TimedBlockResults'
+import type { RoutineResult } from '@/lib/store/routineTemplateSchema'
 import './workout-terra.css'
 
 /**
@@ -35,6 +37,9 @@ export interface SummaryState {
   /** Wiederholungen gesamt aus dem Abschluss (ab Schema 46). */
   reps?: number | null
   splits?: Split[]
+  elapsedS?: number
+  timeCapReached?: boolean
+  timedBlocks?: RoutineResult['timedBlocks']
   back: string
 }
 
@@ -51,7 +56,7 @@ export function WorkoutSummaryScreen() {
   const retestDay = block ? new Date(Date.parse(`${block.startDay}T00:00:00Z`) + block.weeks * 7 * 86_400_000).toISOString().slice(0, 10) : null
   const retestIn = retestDay ? Math.round((Date.parse(`${retestDay}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000) : null
   const tiles: { label: string; value: string; testId: string }[] = [
-    { label: t('workout.summary.duration'), value: formatClock(s.durationMin * 60), testId: 'summary-duration' },
+    { label: t('workout.summary.duration'), value: formatClock(s.elapsedS ?? s.durationMin * 60), testId: 'summary-duration' },
     ...(s.summary && s.summary.sets > 0 ? [{ label: t('workout.summary.sets'), value: String(s.summary.sets), testId: 'summary-sets' }] : []),
     ...(s.distanceM != null ? [{ label: t('workout.summary.distance'), value: `${formatNumber(s.distanceM / 1000, locale, 2)} km`, testId: 'summary-distance' }] : []),
     ...(s.kind === 'run' && s.distanceM != null ? [{ label: t('workout.summary.pace'), value: `${formatPace(paceSPerKm(s.distanceM, s.durationMin * 60))} /km`, testId: 'summary-pace' }] : []),
@@ -73,6 +78,13 @@ export function WorkoutSummaryScreen() {
         ))}
       </div>
 
+      {s.timeCapReached && <p className="mt-3 text-sm font-semibold text-warning">{t('atmosphereWorkout.capReached')}</p>}
+      {s.timedBlocks && s.timedBlocks.length > 0 && (
+        <Panel className="mt-4" data-testid="summary-blocks">
+          <PanelHeader title={t('atmosphereWorkout.blocks')} />
+          <TimedBlockResults blocks={s.timedBlocks} />
+        </Panel>
+      )}
       {s.summary && s.summary.exercises.length > 0 && (
         <Panel className="mt-4" data-testid="summary-compare">
           <PanelHeader title={t('workout.summary.compare')} />

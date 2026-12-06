@@ -1,5 +1,5 @@
 import { getTest } from '@/data/testCatalog'
-import { judgeChange, typicalErrorPercent } from '@/domain/change'
+import { comparableDevice, comparableResults, judgeChange, typicalErrorPercent } from '@/domain/change'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 
 /**
@@ -103,8 +103,9 @@ function changesFor(results: StoredResult[], from: number, to: number): ProofCha
   const out: ProofChange[] = []
   for (const [slug, list] of bySlug) {
     const test = getTest(slug)
-    if (!test || list.length < 2) continue
-    const series = [...list].sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+    const device = comparableDevice(list, slug)
+    const series = comparableResults(list, slug, device)
+    if (!test || series.length < 2) continue
     const first = series[0].score as number
     const last = series[series.length - 1].score as number
     if (first === 0) continue
@@ -112,7 +113,7 @@ function changesFor(results: StoredResult[], from: number, to: number): ProofCha
     const changePercent = Math.round((test.direction === 'lower_is_better' ? -raw : raw) * 10) / 10
     // Die Streuung aus der GESAMTEN Historie, nicht nur dem Fenster: mehr
     // Messungen, bessere Schätzung — und derselbe Wert wie am Ergebnis.
-    const typical = typicalErrorPercent(results, slug)
+    const typical = typicalErrorPercent(results.filter((r) => Date.parse(r.performedAt) <= to), slug, device)
     const judged = judgeChange(changePercent, typical).verdict
     const verdict: ProofVerdict = judged === 'better' ? 'gain' : judged === 'worse' ? 'drop' : judged
     out.push({

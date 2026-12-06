@@ -38,6 +38,7 @@ export function BlockScreen() {
   const readOnly = block?.status === 'closed'
   const today = new Date().toISOString().slice(0, 10)
   const [editing, setEditing] = useState<string | null>(null)
+  const [selectedWeek, setSelectedWeek] = useState<{ blockId: string; week: number } | null>(null)
   const [day, setDay] = useState(1)
   const [reason, setReason] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -49,8 +50,8 @@ export function BlockScreen() {
   if (!block || !report) return <EmptyState title={t('block.title')} body={t('block.none')} action={<Link to="/plan/waehlen" className="inline-flex min-h-11 items-center text-accent-text underline">{t('block.toPlan')}</Link>} />
 
   const week = blockWeek(block, today)
-  // Bibliothekspläne tragen jede Woche eigene Einheiten: gezeigt wird die laufende (vor dem Start Woche 1, danach die letzte).
-  const shownWeek = typeof week === 'number' ? week : week === 'before' ? 1 : block.weeks
+  const calendarWeek = typeof week === 'number' ? week : week === 'before' ? 1 : block.weeks
+  const shownWeek = selectedWeek?.blockId === block.id ? selectedWeek.week : calendarWeek
   const testName = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
   const d = (x: string) => formatDate(`${x}T12:00:00Z`, locale)
   const discipline = disciplineById(block.disciplineId ?? '')
@@ -99,7 +100,7 @@ export function BlockScreen() {
       {!readOnly && <AssignmentShares block={block} />}
       {!readOnly && <TimeReminderPanel block={block} />}
 
-      <Panel className="scope-stone mb-4 bg-surface" data-testid="block-week">
+      <Panel className="mineral-surface mb-4 bg-surface" data-testid="block-week">
         {readOnly && <p className="px-4 pt-3 text-[12px] text-ink-secondary" data-testid="block-closed">{t('block.closedNote')}</p>}
         <PanelHeader title={typeof week === 'number' ? t('block.week', { week, weeks: block.weeks }) : week === 'before' ? t('block.before', { day: d(block.startDay) }) : t('block.after')} />
         <ul className="px-4 pb-3 text-[14px]">
@@ -126,6 +127,18 @@ export function BlockScreen() {
 
       <Panel className="mb-4" data-testid="block-sessions">
         <PanelHeader title={block.libraryPlanId ? t('adapt.sessionsOfWeek', { n: shownWeek }) : t('block.sessions')} />
+        {block.libraryPlanId && (
+          <label className="flex items-center gap-3 border-t border-line px-4 py-2 text-sm">
+            {t('prog.weekView')}
+            <select value={shownWeek} onChange={(event) => {
+              setSelectedWeek({ blockId: block.id, week: Number(event.target.value) })
+              setEditing(null)
+              setError(null)
+            }} data-testid="block-week-select" className="min-h-11 rounded-md border border-line-strong bg-surface px-3 text-base">
+              {Array.from({ length: block.weeks }, (_, i) => <option key={i + 1} value={i + 1}>{t('adapt.weekShort', { n: i + 1 })}</option>)}
+            </select>
+          </label>
+        )}
         <ul>
           {[...block.sessions].filter((s) => !block.libraryPlanId || sessionInWeek(s, shownWeek, block.weeks)).sort((a, b) => a.day - b.day).map((s) => (
             <li key={s.id} className={cn('border-t border-line px-4 py-3 first:border-t-0', s.removed && 'opacity-60')} data-testid={`block-session-${s.id}`}>

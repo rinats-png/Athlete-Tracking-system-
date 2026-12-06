@@ -82,7 +82,7 @@ export function PricingScreen() {
       <BillingStatus />
 
       {/* --- Der kostenlose Kern ------------------------------------------ */}
-      <Panel className="scope-stone kydon-data">
+      <Panel className="mineral-surface kydon-data">
         <PanelHeader title={t('pricing.freeTitle')} subtitle={t('pricing.freeSubtitle')} />
         <div className="px-4 py-3">
           <p className="max-w-[62ch] text-[13px] leading-relaxed text-ink-secondary">
@@ -206,7 +206,7 @@ function AthletePlanCard({
   const monthlyYear = yearlyCostOfMonthly(plan)
 
   return (
-    <Panel className={plan.id === 'plus' || highlight ? 'scope-stone kydon-data' : undefined} data-testid={`plan-${plan.id}`}>
+    <Panel className={plan.id === 'plus' || highlight ? 'mineral-surface kydon-data' : undefined} data-testid={`plan-${plan.id}`}>
       <PanelHeader
         title={pick(plan.name, locale)}
         subtitle={

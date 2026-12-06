@@ -90,7 +90,7 @@ function LoadPanels({ summary }: { summary: LoadSummary }) {
         </div>
       </Panel>
 
-      <Panel className="scope-stone kydon-data mb-5" data-testid="load-weeks">
+      <Panel className="mineral-surface kydon-data mb-5" data-testid="load-weeks">
         <PanelHeader
           title={t('load.weeks.title')}
           subtitle={

@@ -59,7 +59,7 @@ export function SetStage({ name, order, ofParts, setN, setOf, doneSets, target, 
         </div>
       </div>
       <Segments className={cn('my-3', LAND_HIDE)} total={setOf} done={doneSets} current={setN - 1} />
-      <div className="terra-set-parameters scope-stone" inert={locked}>
+      <div className="terra-set-parameters mineral-surface" inert={locked}>
         <div className="w-full">
           <div className="terra-stage-context" data-testid="setlog-stage-set">
             <span className="font-semibold text-ink">{t('workout.focus.set', { n: setN, of: setOf })}</span>

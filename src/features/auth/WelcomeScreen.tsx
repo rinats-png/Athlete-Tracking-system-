@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Activity, ArrowRight, ShieldCheck } from 'lucide-react'
 import { useLocale } from '@/features/shared/useLocale'
 import { DISCIPLINES } from '@/data/sportProfiles'
-import { SportArt } from '@/components/signature/SportArt'
+import { TrainingPhoto } from '@/components/signature/TrainingPhoto'
 import { Button } from '@/components/ui/Button'
 import karteAnalyse from '@/assets/landing/karte-analyse.webp'
 import karteNorm from '@/assets/landing/karte-norm.webp'
@@ -49,7 +49,7 @@ export function WelcomeScreen({ onEnter }: { onEnter: (mode: 'own' | 'demo') => 
             </div>
           </div>
           <div className="relative min-h-52 overflow-hidden rounded-[var(--radius)] bg-surface-sunken sm:min-h-72 lg:min-h-96">
-            <SportArt disciplineId="judo" categoryId="combat" className="absolute inset-0 size-full object-cover" />
+            <TrainingPhoto priority className="absolute inset-0 size-full object-cover" />
           </div>
         </section>
 
@@ -58,13 +58,9 @@ export function WelcomeScreen({ onEnter }: { onEnter: (mode: 'own' | 'demo') => 
           <p className="mt-3 max-w-[66ch] text-sm leading-relaxed text-ink-secondary">{t('welcome.halo.aboutBody')}</p>
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
             {capabilities.map(({ key, image }) => (
-              <article key={key} className="scope-stone overflow-hidden rounded-[var(--radius)] border border-line bg-surface">
-                <div className="relative h-28 overflow-hidden bg-surface-sunken">
-                  {image
-                    ? <img src={image} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
-                    : <SportArt disciplineId="judo" categoryId="combat" className="size-full object-cover" />}
-                </div>
+              <article key={key} className="mineral-surface overflow-hidden rounded-[var(--radius)] border border-line bg-surface">
                 <div className="p-4 sm:p-5">
+                  {image && <img src={image} alt="" loading="lazy" decoding="async" className="mb-3 h-16 w-full rounded-md object-cover" />}
                   <h3 className="text-lg font-semibold">{t(`welcome.halo.cards.${key}.title`)}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-secondary">{t(`welcome.halo.cards.${key}.body`)}</p>
                 </div>
@@ -74,7 +70,7 @@ export function WelcomeScreen({ onEnter }: { onEnter: (mode: 'own' | 'demo') => 
         </section>
 
         <div className="mb-9 grid gap-3 md:grid-cols-2">
-          <section id="how" className="scope-stone rounded-[var(--radius)] border border-line bg-surface p-5 sm:p-7">
+          <section id="how" className="mineral-surface rounded-[var(--radius)] border border-line bg-surface p-5 sm:p-7">
             <h2 className="text-xl font-semibold">{t('welcome.halo.missionA')} {t('welcome.halo.missionB')}</h2>
             <p className="mt-2 max-w-[55ch] text-sm leading-relaxed text-ink-secondary">{t('welcome.halo.missionBody')}</p>
             <details className="mt-4 border-t border-line pt-2">
@@ -84,7 +80,7 @@ export function WelcomeScreen({ onEnter }: { onEnter: (mode: 'own' | 'demo') => 
               </ul>
             </details>
           </section>
-          <section id="privacy" className="scope-stone rounded-[var(--radius)] border border-line bg-surface p-5 sm:p-7">
+          <section id="privacy" className="mineral-surface rounded-[var(--radius)] border border-line bg-surface p-5 sm:p-7">
             <ShieldCheck className="mb-3 text-accent-text" size={21} aria-hidden />
             <h2 className="text-xl font-semibold">{t('welcome.halo.nav.privacy')}</h2>
             <p className="mt-2 max-w-[55ch] text-sm leading-relaxed text-ink-secondary">{t('welcome.privacy')}</p>

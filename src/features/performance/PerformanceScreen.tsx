@@ -2,6 +2,8 @@ import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/Button'
 import { GoalBlock } from '@/features/shared/GoalBlock'
+import { GoalSignals } from '@/features/shared/GoalSignals'
+import { MovementBalance } from '@/features/shared/MovementBalance'
 import { useTranslation } from 'react-i18next'
 import { ShieldCheck } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -31,9 +33,9 @@ import { cn } from '@/lib/utils'
 export function PerformanceScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, workouts } = useAppData()
+  const { data, workouts, trainingBlocks, trainingContext } = useAppData()
   const { profile, results } = data
-  const today = useMemo(() => athleteToday({ profile, results, workouts }), [profile, results, workouts])
+  const today = useMemo(() => athleteToday({ profile, results, workouts, trainingContext }), [profile, results, workouts, trainingContext])
   const axes = useMemo(() => radarProfile(results.filter((r) => r.score != null), 'population', new Date(), profile.disciplineId), [results, profile.disciplineId])
   const discipline = disciplineById(profile.disciplineId)
   const covered = today.dimensions.filter((d) => d.status === 'referenced').length
@@ -47,6 +49,8 @@ export function PerformanceScreen() {
   return (
     <div data-testid="performance-screen">
       <ScreenHeader eyebrow={pick(discipline?.name, locale) ?? t('performance.eyebrow')} title={t('performance.title')} intro={t('performance.intro')} />
+
+      <div className="mb-4 empty:hidden"><GoalSignals profile={profile} results={results} /></div>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="grid gap-3 sm:grid-cols-2 lg:col-span-2">
@@ -75,7 +79,7 @@ export function PerformanceScreen() {
           </Card>
         </div>
         {goalTests.length > 0 && (
-          <Panel className="scope-stone lg:col-span-2">
+          <Panel className="mineral-surface lg:col-span-2">
             {goalTests.map((slug) => (
               <div key={slug}>
                 <PanelHeader title={pick(getTest(slug)?.name, locale) ?? slug} />
@@ -84,7 +88,7 @@ export function PerformanceScreen() {
             ))}
           </Panel>
         )}
-        <Panel className="scope-stone" data-testid="perf-basis">
+        <Panel className="mineral-surface" data-testid="perf-basis">
           <PanelHeader
             title={t('performance.basis.title')}
             action={
@@ -192,6 +196,7 @@ export function PerformanceScreen() {
           ).map(([to, key]) => <UiRow key={key} to={to} title={t(`performance.links.${key}`)} />)}
         </RowGroup>
       </div>
+      <div className="mt-4"><MovementBalance workouts={workouts} blocks={trainingBlocks} /></div>
     </div>
   )
 }

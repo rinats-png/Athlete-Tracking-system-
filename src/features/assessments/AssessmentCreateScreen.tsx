@@ -236,7 +236,7 @@ export function AssessmentCreateScreen() {
         <div className="min-w-0 space-y-4 md:col-span-2 lg:col-span-3">
           {discipline ? (
             <>
-              <Panel className="scope-stone">
+              <Panel className="mineral-surface">
                 <PanelHeader
                   title={t('assessments.forSport', { sport: pick(discipline.name, locale) })}
                   subtitle={pick(rationaleFor(discipline.id), locale) ?? ''}

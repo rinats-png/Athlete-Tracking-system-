@@ -71,7 +71,7 @@ export function CockpitScreen() {
       <ScreenHeader eyebrow={t('cockpit.eyebrow')} title={t('cockpit.title')} intro={role === 'coach' ? t('cockpit.introCoach') : t('cockpit.intro')} />
 
       {/* --- Sieben gegen achtundzwanzig --------------------------------- */}
-      <Panel className="scope-stone kydon-data mb-5">
+      <Panel className="mineral-surface kydon-data mb-5">
         <PanelHeader title={t('cockpit.overview.title')} note={t('cockpit.overview.why')} />
         <div className="grid grid-cols-2 divide-x divide-y divide-line sm:grid-cols-4 sm:divide-y-0">
           <StatTile label={t('cockpit.overview.sleep')} value={formatNumber(overview.sleep.recent.mean, locale, 1)} unit="h" meta={pair(overview.sleep, 1)} />
@@ -145,7 +145,7 @@ export function CockpitScreen() {
       )}
 
       {/* --- Entscheidungen ---------------------------------------------- */}
-      <Panel className="scope-stone kydon-data mb-5">
+      <Panel className="mineral-surface kydon-data mb-5">
         <PanelHeader
           title={t('cockpit.log.title')}
           note={t('cockpit.log.why')}

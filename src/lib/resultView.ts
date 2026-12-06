@@ -1,9 +1,11 @@
 import { getTest } from '@/data/testCatalog'
-import { deltaPercent, isPersonalBest } from '@/lib/scoring'
+import { isPersonalBest } from '@/lib/scoring'
+import { changeReport } from '@/domain/change'
 import { formatMeasurement, formatNumber, type UnitSystem } from '@/lib/format'
 import type { AppLocale, TestSummary } from '@/types/domain'
 import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
+import { recordedMetric } from '@/lib/metrics/derive'
 
 /** Kurzformen der abgeleiteten Metriken für die Ergebnisliste. */
 const METRIC_UNITS: Record<string, string> = {
@@ -39,10 +41,11 @@ export function toSummaries(results: StoredResult[], locale: AppLocale): TestSum
       // Die aussagekräftigste abgeleitete Metrik als Zusatz unter dem Namen.
       const derived: TestSummary['derived'] = {}
       for (const key of test.derivedMetrics) {
-        const value = result.metrics[key]
+        const value = recordedMetric(result, key)
         if (value != null) derived[key] = { value, unit: METRIC_UNITS[key] ?? null }
       }
 
+      const change = changeReport(results, result)
       return {
         id: result.id,
         slug: test.slug,
@@ -53,7 +56,8 @@ export function toSummaries(results: StoredResult[], locale: AppLocale): TestSum
         value: result.score,
         unit: test.primaryUnit,
         direction: test.direction,
-        deltaPercent: deltaPercent(results, result),
+        deltaPercent: change.changePercent,
+        deltaProven: change.verdict === 'better' || change.verdict === 'worse',
         isPersonalBest: isPersonalBest(results, result),
         // Der Index-Signaturtyp liefert `number`, obwohl der Schlüssel fehlen
         // kann — deshalb hier ausdrücklich auf `number | null` festlegen.

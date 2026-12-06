@@ -1,10 +1,13 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
+import { TIMED_BLOCK_OUTCOMES, type TimedBlockOutcome } from '@/domain/timedBlockResult'
 import { useTranslation } from 'react-i18next'
 import { Minus, Plus } from 'lucide-react'
 import { clampResult, EMPTY_RESULT, RESULT_LIMITS, type WorkoutResult } from '@/domain/workoutResult'
 import { cn } from '@/lib/utils'
 import { Sheet } from '@/components/ui/Sheet'
 import './workout-terra.css'
+
+export type FinishWorkoutResult = { result: WorkoutResult; note: string; outcome?: TimedBlockOutcome }
 
 export type ResultField = 'rounds' | 'repsPerRound' | 'extraReps' | 'distanceM'
 
@@ -15,8 +18,8 @@ export type ResultField = 'rounds' | 'repsPerRound' | 'extraReps' | 'distanceM'
  * nur die Anstrengung (RPE 1–10), denn die Last im Tagebuch braucht sie.
  * Oder Verwerfen. Die Dauer ist die gemessene; sie steht oben.
  */
-export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fields = [], initial, measured = [] }: {
-  onSave: (rpe: number, extra: { result: WorkoutResult; note: string }) => void
+export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fields = [], initial, measured = [], scoring, details }: {
+  onSave: (rpe: number, extra: FinishWorkoutResult) => void
   onDiscard: () => void
   onCancel: () => void
   /** Name der Einheit über der Überschrift. */
@@ -28,12 +31,18 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
   initial?: Partial<WorkoutResult>
   /** Vorausgefüllte Felder, die aus einer Messung stammen. */
   measured?: ResultField[]
+  scoring?: { capReached: boolean }
+  details?: ReactNode
 }) {
   const { t } = useTranslation()
   const [rpe, setRpe] = useState<number | null>(null)
   const [confirmDiscard, setConfirmDiscard] = useState(false)
   const [result, setResult] = useState<WorkoutResult>(() => clampResult({ ...EMPTY_RESULT, ...initial }))
   const [note, setNote] = useState('')
+  const [outcome, setOutcome] = useState<TimedBlockOutcome>('unscored')
+  const allowedOutcomes = TIMED_BLOCK_OUTCOMES.filter((value) => scoring?.capReached
+    ? value === 'unscored' || value === 'capped' || value === 'dnf'
+    : value !== 'capped')
   const set = (k: ResultField, v: number | null) => setResult((r) => clampResult({ ...r, [k]: v }))
 
   const stepper = (k: Exclude<ResultField, 'distanceM'>) => {
@@ -65,7 +74,7 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
   }
 
   return (
-    <Sheet open onClose={onCancel} title={t('stage.result.title')} className="scope-stone terra-workout-result" testId="finish-sheet">
+    <Sheet open onClose={onCancel} title={t('stage.result.title')} className="mineral-surface terra-workout-result" testId="finish-sheet">
         {title && <p className="label-tag">{t('stage.result.eyebrow', { title })}</p>}
         {stats.length > 0 && (
           <div className="terra-workout-facts mt-3">
@@ -108,6 +117,16 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
             )}
           </div>
         )}
+        {details}
+        {scoring && <label className="mt-4 block">
+          <span className="label-tag">{t('atmosphereWorkout.scoreType')}</span>
+          <select value={outcome} onChange={(e) => {
+            const selected = allowedOutcomes.find((value) => value === e.target.value)
+            if (selected) setOutcome(selected)
+          }} data-testid="finish-outcome" className="mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-base">
+            {allowedOutcomes.map((value) => <option key={value} value={value}>{t(`atmosphereWorkout.outcome.${value}`)}</option>)}
+          </select>
+        </label>}
         <div role="radiogroup" aria-label={t('player.rpe')} className="mt-4">
           <span className="label-tag">{t('player.rpe')} *</span>
           <div className="mt-1.5 grid grid-cols-5 gap-1">
@@ -122,7 +141,7 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
           <span className="sr-only">{t('stage.result.note')}</span>
           <textarea value={note} maxLength={150} rows={2} onChange={(e) => setNote(e.target.value)} placeholder={t('stage.result.note')} data-testid="finish-note" className="block w-full rounded-2xl border border-line bg-surface-raised px-4 py-3 text-[15px]" />
         </label>
-        <button type="button" disabled={rpe == null} onClick={() => rpe != null && onSave(rpe, { result, note: note.trim() })} data-testid="finish-save" className="terra-stage-primary mt-4">{t('workout.save')}</button>
+        <button type="button" disabled={rpe == null} onClick={() => rpe != null && onSave(rpe, { result, note: note.trim(), outcome: scoring ? outcome : undefined })} data-testid="finish-save" className="terra-stage-primary mt-4">{t('workout.save')}</button>
         <div className="mt-2 flex justify-between gap-2">
           <button type="button" onClick={onCancel} data-testid="finish-continue" className="min-h-11 px-2 text-[14px] text-ink-secondary">{t('workout.continue')}</button>
           {confirmDiscard ? (
