@@ -1,0 +1,85 @@
+/* ATMOSPHERE — reference tokens. Map into the existing theme, no competing production source. */
+:root {
+  --atm-bg0: #E6E5DF;
+  --atm-bg1: #DDDEDA;
+  --atm-bg2: #D2D5D3;
+  --atm-surface: #ECEBE5;
+  --atm-raised: #F1F0EA;
+  --atm-sunken: #D3D6D4;
+  --atm-ink: #252B30;
+  --atm-secondary: #3E4548;
+  --atm-muted: #4F585B;
+  --atm-accent: #E5A76B;
+  --atm-on: #252B30;
+  --atm-accent-text: #804719;
+  --atm-line: #B8BDBB;
+  --atm-control: #687174;
+  --atm-data: #864919;
+  --atm-series2: #355B63;
+  --atm-series3: #65572E;
+  --atm-good: #245A38;
+  --atm-warn: #754B10;
+  --atm-bad: #942C24;
+  --atm-bg-gradient: linear-gradient(145deg, #E6E5DF 0%, #DDDEDA 55%, #D2D5D3 100%);
+  --atm-radius-input: 12px;
+  --atm-radius-card: 20px;
+  --atm-radius-sheet: 26px;
+  --atm-motion-press: 120ms;
+  --atm-motion-feedback: 160ms;
+  --atm-motion-control: 200ms;
+  --atm-motion-route: 220ms;
+  --atm-motion-sheet: 260ms;
+  --atm-motion-chart: 320ms;
+  --atm-ease: cubic-bezier(.2,.8,.2,1);
+  color-scheme: light;
+}
+:root[data-theme="dark"], .scope-dark {
+  --atm-bg0: #505356;
+  --atm-bg1: #42474A;
+  --atm-bg2: #34393D;
+  --atm-surface: #484D50;
+  --atm-raised: #53585B;
+  --atm-sunken: #363B3F;
+  --atm-ink: #ECE9E2;
+  --atm-secondary: #DDDCD5;
+  --atm-muted: #D1D1CB;
+  --atm-accent: #E5A76B;
+  --atm-on: #252B30;
+  --atm-accent-text: #F4C897;
+  --atm-line: #646A6C;
+  --atm-control: #A3A9A8;
+  --atm-data: #E5A76B;
+  --atm-series2: #BDCDD1;
+  --atm-series3: #D8D2AF;
+  --atm-good: #ACD9B7;
+  --atm-warn: #F4D18B;
+  --atm-bad: #FFD0BD;
+  --atm-bg-gradient: linear-gradient(145deg, #505356 0%, #42474A 48%, #34393D 100%);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    --atm-bg0: #505356;
+    --atm-bg1: #42474A;
+    --atm-bg2: #34393D;
+    --atm-surface: #484D50;
+    --atm-raised: #53585B;
+    --atm-sunken: #363B3F;
+    --atm-ink: #ECE9E2;
+    --atm-secondary: #DDDCD5;
+    --atm-muted: #D1D1CB;
+    --atm-accent: #E5A76B;
+    --atm-on: #252B30;
+    --atm-accent-text: #F4C897;
+    --atm-line: #646A6C;
+    --atm-control: #A3A9A8;
+    --atm-data: #E5A76B;
+    --atm-series2: #BDCDD1;
+    --atm-series3: #D8D2AF;
+    --atm-good: #ACD9B7;
+    --atm-warn: #F4D18B;
+    --atm-bad: #FFD0BD;
+    --atm-bg-gradient: linear-gradient(145deg, #505356 0%, #42474A 48%, #34393D 100%);
+    color-scheme: dark;
+  }
+}
