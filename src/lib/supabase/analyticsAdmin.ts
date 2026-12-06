@@ -13,13 +13,18 @@ export type AdminCheck = 'admin' | 'forbidden' | 'signed_out' | 'unavailable'
 
 export async function checkAdmin(): Promise<AdminCheck> {
   if (!isSupabaseConfigured()) return 'unavailable'
-  const supabase = await getSupabase()
-  if (!supabase) return 'unavailable'
-  const { data: auth } = await supabase.auth.getUser()
-  if (!auth.user) return 'signed_out'
-  const { data, error } = await supabase.rpc('is_analytics_admin')
-  if (error) return 'unavailable'
-  return data === true ? 'admin' : 'forbidden'
+  try {
+    const supabase = await getSupabase()
+    if (!supabase) return 'unavailable'
+    const { data: auth } = await supabase.auth.getUser()
+    if (!auth.user) return 'signed_out'
+    const { data, error } = await supabase.rpc('is_analytics_admin')
+    if (error) return 'unavailable'
+    return data === true ? 'admin' : 'forbidden'
+  } catch {
+    // Ein abgebrochener Abruf hat dieselbe Aussage wie eine Netzwerkstörung.
+    return 'unavailable'
+  }
 }
 
 export interface Range {

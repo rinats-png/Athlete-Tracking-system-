@@ -42,17 +42,19 @@ Die Kriterien A01–A18 aus dem [Mobbin-Handoff](kydon-mobbin-design-handoff.md)
 | A12 | Coach/Fakten bei echtem Browser-Netzwechsel geprüft. Chromium lud Heute nach echter Netztrennung vom installierten Service Worker neu und öffnete die Trainingsuhr offline. Live-Modellfehler und Anbieterlimits sind davon getrennt. |
 | A13 | Rollen- und Bedienwege mit lokalen Fixtures. Echte Einladungen, Serverfreigaben, Zustellung und Widerruf zwischen Konten brauchen eine isolierte Serverumgebung. |
 | A14 | Kiosk-Durchlauf mit drei Versuchen, Ungültigkeitsmarkierung und Übernahme des besten Versuchs. Die Behauptung einer abgeschlossenen echten Synchronisierung gehört nicht zu diesem Test. |
-| A15 | Smartphone, Tablet, Desktop und 844 × 390 im Vergleich und in Reflow-Proben. CMJ-Überlauf und verdeckte Aktionen im kurzen Querformat wurden reproduziert und korrigiert. |
+| A15 | Smartphone, Tablet, Desktop und 844 × 390 im Vergleich und in Reflow-Proben. CMJ-Überlauf bei schmalen Viewports einschließlich der 1024-Pixel-Seitenleiste und verdeckte Aktionen im kurzen Querformat wurden reproduziert und korrigiert. |
 | A16 | Acht Sprachwörterbücher, Farbkontrast, Tastaturnavigation, reduzierte Bewegung und lokaler Fokus geprüft. Linux-WebKit ist eine zweite Engine, kein Ersatz für VoiceOver, TalkBack und Safari auf physischen Geräten. |
 | A17 | Gleiches Inventar von 97 Router-Zuordnungen und 43 Funktionsbereichen. Die Vergleichsgalerie zeigt die Hauptfamilien. Der Routencheck unterscheidet einen aufgerufenen Screen und einen vollständigen Ablauf. |
 | A18 | Bestehende Berichte, Export-/Importwege, Konto, Preise und Recht bleiben über die jeweiligen Routen und Tore verfügbar. Echte Zahlungen und Kontolöschung sind in einer dafür vorgesehenen Sandbox zu prüfen. |
 
 ## Prüfpaket
 
-Die Vergleichsgalerie enthält 156 Bildpaare aus 26 Ansichten beziehungsweise Trainingszuständen, je sechs Kombinationen aus Gerät und Theme. Die Hauptmatrix verwendet den lokalen Vergleichsbau vom 6. Dezember, 16:16 UTC. Final neu aufgenommene Zustände und die verwendeten Builds sind im Bildmanifest getrennt gekennzeichnet. Die Galerie verlinkt auf die Originalauflösung.
+Die Vergleichsgalerie enthält 186 Bildpaare aus 31 Ansichten beziehungsweise Trainingszuständen, je sechs Kombinationen aus Gerät und Theme. Die Ausgangsmatrix verwendet den lokalen Vergleichsbau vom 6. Dezember, 16:16 UTC. Final neu aufgenommene Zustände und die verwendeten Builds sind im Bildmanifest getrennt gekennzeichnet. Die Galerie verlinkt auf die Originalauflösung.
 
 Im Downloadordner `KYDON-TERRA` liegen die Galerie unter `qa/vergleich.html`, die PDF-Übersicht, die Prüfprotokolle der Fachbereiche und die Nachläufe des integrierten Builds. Die Baseline enthält zusätzliche Testtag-, Kiosk- und Querformatzustände.
 
 Der integrierte Produktionsbau und die separate Typprüfung sind erfolgreich. Im Vorlauf bestanden 84 Chromium-Fälle für Navigation, Themes, Messprofil, Sprachwahl und Rollenansichten. Zusätzlich prüfte der Abschlussbuild die korrigierten CMJ-Details, den direkten Tabata-Start im Querformat, gemischtes Training mit Wiederaufnahme und einmaliger Speicherung sowie die Fokusführung im Wochendialog.
+
+Im letzten WebKit-Nachlauf passte das Testdetail bei 1024 × 768 in beiden Themes. Ein gezielt abgebrochener Aufruf der Adminprüfung ließ Heute bedienbar und öffnete keinen Adminzugang. Die Entscheidung über die Berechtigung bleibt beim Server.
 
 Die Abhängigkeitsprüfung meldet 15 Hinweise in der unveränderten Paketbasis, darunter eine hohe und drei kritische Einstufungen. `npm audit --audit-level=high` beendet sich daher mit Code 1. Der Policy-Check und die Geheimnissuche im Quellcode meldeten keine Befunde. Die Abhängigkeitsprüfung ist ein eigener offener Punkt für die Freigabe.

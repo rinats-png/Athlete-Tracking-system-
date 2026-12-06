@@ -121,7 +121,7 @@ export function TrendChart({
         viewBox={`0 0 ${W} ${H}`}
         width={W}
         height={H}
-        className="block"
+        className="block h-auto max-w-full"
         role="img"
         aria-label={label}
       >
