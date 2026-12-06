@@ -1,0 +1,37 @@
+{
+  "engine": "156.0.8078.79",
+  "viewport": "390×844, DPR 2, de-DE",
+  "compression": "gzip for text; binary assets as stored; body bytes without headers or TLS",
+  "entry": "assets/index-BJYXrvd8.js",
+  "entrySha256": "4742093a33f1bfc2c36d8f96958644a18e66cbb73dac90bb5cc631c0573e9672",
+  "entryBytes": {
+    "transmitted": 382900,
+    "uncompressed": 1274513
+  },
+  "offlineManifest": {
+    "responses": 420,
+    "uniqueUrls": 414,
+    "transmittedBodyBytes": 3902767,
+    "uncompressedBodyBytes": 10899912
+  },
+  "results": {
+    "loginVisible": {
+      "responses": 9,
+      "uniqueUrls": 9,
+      "transmittedBodyBytes": 474652,
+      "uncompressedBodyBytes": 1440261
+    },
+    "todayVisible": {
+      "responses": 19,
+      "uniqueUrls": 19,
+      "transmittedBodyBytes": 755708,
+      "uncompressedBodyBytes": 2047403
+    },
+    "loginAndOfflineCache": {
+      "responses": 420,
+      "uniqueUrls": 417,
+      "transmittedBodyBytes": 3911747,
+      "uncompressedBodyBytes": 10942200
+    }
+  }
+}

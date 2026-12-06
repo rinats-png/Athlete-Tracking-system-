@@ -1,0 +1,2416 @@
+{
+  "baseline": "a8cbe2a",
+  "sourceHead": "8e5ce6ae78390694ad9d9dc746bc3dc368feef7f",
+  "branch": "design/kydon-atmosphere",
+  "before": {
+    "declaredRoutes": 95,
+    "featureDirectories": 43,
+    "routes": [
+      {
+        "path": "/",
+        "line": 148,
+        "index": true,
+        "feature": "today / coach",
+        "component": "HomeRoute",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/diagnostik",
+        "line": 149,
+        "index": false,
+        "feature": "diagnostics",
+        "component": "DiagnosticsHub",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/diagnostik/bereich/:area",
+        "line": 150,
+        "index": false,
+        "feature": "diagnostics",
+        "component": "AreaScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/diagnostik/termine",
+        "line": 151,
+        "index": false,
+        "feature": "assessments",
+        "component": "AssessmentListScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/sport/:id",
+        "line": 152,
+        "index": false,
+        "feature": "diagnostics",
+        "component": "SportScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/batterie/:slug",
+        "line": 153,
+        "index": false,
+        "feature": "diagnostics",
+        "component": "BatteryScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/ergebnis/:id",
+        "line": 154,
+        "index": false,
+        "feature": "diagnostics",
+        "component": "ResultScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/diagnostik/neu",
+        "line": 155,
+        "index": false,
+        "feature": "assessments",
+        "component": "AssessmentCreateScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/diagnostik/:id",
+        "line": 156,
+        "index": false,
+        "feature": "assessments",
+        "component": "AssessmentDetailScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/diagnostik/:id/abschluss",
+        "line": 157,
+        "index": false,
+        "feature": "assessments",
+        "component": "AssessmentSummaryScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/tests",
+        "line": 158,
+        "index": false,
+        "feature": "tests",
+        "component": "TestCatalogScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/tests/:slug",
+        "line": 159,
+        "index": false,
+        "feature": "tests",
+        "component": "TestRunScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/tests/:slug/details",
+        "line": 160,
+        "index": false,
+        "feature": "tests",
+        "component": "TestDetailScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/verlauf",
+        "line": 161,
+        "index": false,
+        "feature": "history",
+        "component": "HistoryHome",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/verlauf/test/:slug",
+        "line": 162,
+        "index": false,
+        "feature": "history",
+        "component": "HistoryHome",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/verlauf/werte",
+        "line": 163,
+        "index": false,
+        "feature": "history",
+        "component": "HistoryScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/verlauf/kalender",
+        "line": 164,
+        "index": false,
+        "feature": "history",
+        "component": "CalendarScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/verlauf/erinnerungen",
+        "line": 165,
+        "index": false,
+        "feature": "history",
+        "component": "RemindersScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/analyse",
+        "line": 166,
+        "index": false,
+        "feature": "analysis",
+        "component": "AnalysisHome",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/analyse/laeufe",
+        "line": 167,
+        "index": false,
+        "feature": "runs",
+        "component": "RunsScreen",
+        "gate": "runAnalysis",
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/analyse/jahr",
+        "line": 168,
+        "index": false,
+        "feature": "analysis",
+        "component": "YearReviewScreen",
+        "gate": "yearReview",
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/community",
+        "line": 169,
+        "index": false,
+        "feature": "analysis",
+        "component": "CommunityScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/trainer",
+        "line": 170,
+        "index": false,
+        "feature": "coach",
+        "component": "CoachScreen",
+        "gate": null,
+        "role": "Trainerfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/trainer/team",
+        "line": 171,
+        "index": false,
+        "feature": "coach",
+        "component": "TeamHub",
+        "gate": null,
+        "role": "Trainerfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/fragen",
+        "line": 172,
+        "index": false,
+        "feature": "ask",
+        "component": "AskScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/brief",
+        "line": 173,
+        "index": false,
+        "feature": "brief",
+        "component": "BriefScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan",
+        "line": 174,
+        "index": false,
+        "feature": "plan",
+        "component": "PlanHubScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/waehlen",
+        "line": 175,
+        "index": false,
+        "feature": "plan",
+        "component": "PlanWayScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/vorlagen",
+        "line": 176,
+        "index": false,
+        "feature": "plan",
+        "component": "PlanTemplatesScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/vorlagen/:id",
+        "line": 177,
+        "index": false,
+        "feature": "plan",
+        "component": "PlanTemplatesScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/plan/vorlagen/:id/anpassen",
+        "line": 178,
+        "index": false,
+        "feature": "plan",
+        "component": "PlanTemplatesScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/plan/kalender",
+        "line": 179,
+        "index": false,
+        "feature": "plan",
+        "component": "PlanCalendarScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/eigen",
+        "line": 180,
+        "index": false,
+        "feature": "plan",
+        "component": "OwnPlanScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/pruefung",
+        "line": 181,
+        "index": false,
+        "feature": "plan",
+        "component": "PlanGateScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/zuweisen",
+        "line": 182,
+        "index": false,
+        "feature": "plan",
+        "component": "AssignScreen",
+        "gate": null,
+        "role": "Trainerfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/entwicklung",
+        "line": 183,
+        "index": false,
+        "feature": "plan",
+        "component": "DevelopmentScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/uebungen",
+        "line": 184,
+        "index": false,
+        "feature": "plan",
+        "component": "ExerciseLibraryScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/uebungen/:id",
+        "line": 185,
+        "index": false,
+        "feature": "library",
+        "component": "ExerciseDetailScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/plan/programme",
+        "line": 186,
+        "index": false,
+        "feature": "library",
+        "component": "ProgramLibraryScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/programme/:id",
+        "line": 187,
+        "index": false,
+        "feature": "library",
+        "component": "ProgramDetailScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/plan/neu",
+        "line": 188,
+        "index": false,
+        "feature": "plan",
+        "component": "PlanPreviewScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/block",
+        "line": 189,
+        "index": false,
+        "feature": "plan",
+        "component": "BlockScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/heute",
+        "line": 190,
+        "index": false,
+        "feature": "plan",
+        "component": "SessionPlayerScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/suche",
+        "line": 191,
+        "index": false,
+        "feature": "search",
+        "component": "SearchScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/start",
+        "line": 192,
+        "index": false,
+        "feature": "plan",
+        "component": "TrainingStartScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/frei",
+        "line": 193,
+        "index": false,
+        "feature": "plan",
+        "component": "FreeTraining",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/frei/katalog",
+        "line": 194,
+        "index": false,
+        "feature": "plan",
+        "component": "FreeTraining",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/frei/neu",
+        "line": 195,
+        "index": false,
+        "feature": "plan",
+        "component": "FreeTraining",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/uhr",
+        "line": 198,
+        "index": false,
+        "feature": "workout",
+        "component": "ClockScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/lauf",
+        "line": 199,
+        "index": false,
+        "feature": "workout",
+        "component": "RunScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/kamera",
+        "line": 200,
+        "index": false,
+        "feature": "workout",
+        "component": "CameraStartScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/hantelweg",
+        "line": 201,
+        "index": false,
+        "feature": "motion",
+        "component": "BarPathScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/fertig",
+        "line": 202,
+        "index": false,
+        "feature": "workout",
+        "component": "WorkoutSummaryScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/woche",
+        "line": 203,
+        "index": false,
+        "feature": "week",
+        "component": "WeekReviewScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/checkin",
+        "line": 204,
+        "index": false,
+        "feature": "today",
+        "component": "CheckInScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/performance",
+        "line": 205,
+        "index": false,
+        "feature": "performance",
+        "component": "PerformanceScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/uebersicht",
+        "line": 206,
+        "index": false,
+        "feature": "overview",
+        "component": "OverviewScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/mehr",
+        "line": 207,
+        "index": false,
+        "feature": "more",
+        "component": "MoreScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/trainer/gruppentest",
+        "line": 208,
+        "index": false,
+        "feature": "coach",
+        "component": "GroupTestScreen",
+        "gate": null,
+        "role": "Trainerfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/trainer/kiosk",
+        "line": 209,
+        "index": false,
+        "feature": "coach",
+        "component": "KioskScreen",
+        "gate": null,
+        "role": "Trainerfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/trainer/testtag",
+        "line": 210,
+        "index": false,
+        "feature": "coach",
+        "component": "TestDayScreen",
+        "gate": null,
+        "role": "Trainerfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/trainer/testtag/:id",
+        "line": 211,
+        "index": false,
+        "feature": "coach",
+        "component": "TestDayDetailScreen",
+        "gate": null,
+        "role": "Trainerfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/trainer/vergleich",
+        "line": 212,
+        "index": false,
+        "feature": "coach",
+        "component": "AthleteCompare",
+        "gate": null,
+        "role": "Trainerfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/trainer/wochenbericht",
+        "line": 213,
+        "index": false,
+        "feature": "coach",
+        "component": "WeeklyReportScreen",
+        "gate": null,
+        "role": "Trainerfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/trainer/gruppenbericht",
+        "line": 214,
+        "index": false,
+        "feature": "coach",
+        "component": "GroupReportScreen",
+        "gate": null,
+        "role": "Trainerfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/trainer/heatmap",
+        "line": 215,
+        "index": false,
+        "feature": "coach",
+        "component": "GroupHeatmapScreen",
+        "gate": "heatmap",
+        "role": "Trainerfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/trainer/nachweis",
+        "line": 216,
+        "index": false,
+        "feature": "coach",
+        "component": "CoachProofScreen",
+        "gate": null,
+        "role": "Trainerfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/bericht",
+        "line": 217,
+        "index": false,
+        "feature": "report",
+        "component": "ReportScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/hrv-messung",
+        "line": 218,
+        "index": false,
+        "feature": "hrv",
+        "component": "HrvMeasureScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/beobachtung",
+        "line": 219,
+        "index": false,
+        "feature": "observations",
+        "component": "ObservationScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/tagebuch",
+        "line": 220,
+        "index": false,
+        "feature": "diary",
+        "component": "DiaryScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/training",
+        "line": 223,
+        "index": false,
+        "feature": "training",
+        "component": "TrainingScreen",
+        "gate": "trainingLog",
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/training/laufanalyse",
+        "line": 226,
+        "index": false,
+        "feature": "motion",
+        "component": "RunAnalysisScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/cockpit",
+        "line": 227,
+        "index": false,
+        "feature": "cockpit",
+        "component": "CockpitScreen",
+        "gate": "decisionLog",
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/ernaehrung",
+        "line": 228,
+        "index": false,
+        "feature": "nutrition",
+        "component": "NutritionScreen",
+        "gate": "nutrition",
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/fuel",
+        "line": 229,
+        "index": false,
+        "feature": "fuel",
+        "component": "FuelScreen",
+        "gate": "nutrition",
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/gesundheit",
+        "line": 232,
+        "index": false,
+        "feature": "health",
+        "component": "HealthScreen",
+        "gate": "health",
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/peakweek",
+        "line": 233,
+        "index": false,
+        "feature": "health",
+        "component": "PeakWeekScreen",
+        "gate": "peakWeek",
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/sportmodul",
+        "line": 234,
+        "index": false,
+        "feature": "sport",
+        "component": "SportModuleScreen",
+        "gate": "sportModule",
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/freigaben",
+        "line": 239,
+        "index": false,
+        "feature": "health",
+        "component": "SharedWithMeScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/admin/analytics",
+        "line": 242,
+        "index": false,
+        "feature": "admin",
+        "component": "AnalyticsDashboard",
+        "gate": null,
+        "role": "Adminprüfung",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/einseiter",
+        "line": 243,
+        "index": false,
+        "feature": "report",
+        "component": "OnePagerScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/bericht/:id",
+        "line": 244,
+        "index": false,
+        "feature": "report",
+        "component": "ReportScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/sportanalyse",
+        "line": 245,
+        "index": false,
+        "feature": "sport",
+        "component": "SportAnalysisScreen",
+        "gate": "sportAnalysis",
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/belastung",
+        "line": 246,
+        "index": false,
+        "feature": "load",
+        "component": "LoadScreen",
+        "gate": "loadMonitoring",
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/hinweise",
+        "line": 247,
+        "index": false,
+        "feature": "insights",
+        "component": "InsightsScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/profil",
+        "line": 248,
+        "index": false,
+        "feature": "profile",
+        "component": "ProfileScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/team/beitreten",
+        "line": 249,
+        "index": false,
+        "feature": "coach",
+        "component": "JoinTeamScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/preise",
+        "line": 250,
+        "index": false,
+        "feature": "profile",
+        "component": "PricingScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/profil/import",
+        "line": 251,
+        "index": false,
+        "feature": "profile",
+        "component": "CsvImportScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/impressum",
+        "line": 254,
+        "index": false,
+        "feature": "legal",
+        "component": "LegalScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/datenschutz",
+        "line": 255,
+        "index": false,
+        "feature": "legal",
+        "component": "LegalScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/nutzungsbedingungen",
+        "line": 256,
+        "index": false,
+        "feature": "legal",
+        "component": "LegalScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/auftragsverarbeitung",
+        "line": 257,
+        "index": false,
+        "feature": "legal",
+        "component": "LegalScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/*",
+        "line": 258,
+        "index": false,
+        "feature": "Router",
+        "component": "Navigate",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Router-Fallback"
+      }
+    ]
+  },
+  "after": {
+    "declaredRoutes": 99,
+    "featureDirectories": 45,
+    "routes": [
+      {
+        "path": "/",
+        "line": 148,
+        "index": true,
+        "feature": "today / coach",
+        "component": "HomeRoute",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/diagnostik",
+        "line": 149,
+        "index": false,
+        "feature": "diagnostics",
+        "component": "DiagnosticsHub",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/diagnostik/bereich/:area",
+        "line": 150,
+        "index": false,
+        "feature": "diagnostics",
+        "component": "AreaScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/diagnostik/termine",
+        "line": 151,
+        "index": false,
+        "feature": "assessments",
+        "component": "AssessmentListScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/sport/:id",
+        "line": 152,
+        "index": false,
+        "feature": "diagnostics",
+        "component": "SportScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/batterie/:slug",
+        "line": 153,
+        "index": false,
+        "feature": "diagnostics",
+        "component": "BatteryScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/ergebnis/:id",
+        "line": 154,
+        "index": false,
+        "feature": "diagnostics",
+        "component": "ResultScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/diagnostik/neu",
+        "line": 155,
+        "index": false,
+        "feature": "assessments",
+        "component": "AssessmentCreateScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/diagnostik/:id",
+        "line": 156,
+        "index": false,
+        "feature": "assessments",
+        "component": "AssessmentDetailScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/diagnostik/:id/abschluss",
+        "line": 157,
+        "index": false,
+        "feature": "assessments",
+        "component": "AssessmentSummaryScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/tests",
+        "line": 158,
+        "index": false,
+        "feature": "tests",
+        "component": "TestCatalogScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/tests/:slug",
+        "line": 159,
+        "index": false,
+        "feature": "tests",
+        "component": "TestRunScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/tests/:slug/details",
+        "line": 160,
+        "index": false,
+        "feature": "tests",
+        "component": "TestDetailScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/verlauf",
+        "line": 161,
+        "index": false,
+        "feature": "history",
+        "component": "HistoryHome",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/verlauf/test/:slug",
+        "line": 162,
+        "index": false,
+        "feature": "history",
+        "component": "HistoryHome",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/verlauf/werte",
+        "line": 163,
+        "index": false,
+        "feature": "history",
+        "component": "HistoryScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/verlauf/kalender",
+        "line": 164,
+        "index": false,
+        "feature": "history",
+        "component": "CalendarScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/verlauf/erinnerungen",
+        "line": 165,
+        "index": false,
+        "feature": "history",
+        "component": "RemindersScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/analyse",
+        "line": 166,
+        "index": false,
+        "feature": "analysis",
+        "component": "AnalysisHome",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/analyse/laeufe",
+        "line": 167,
+        "index": false,
+        "feature": "runs",
+        "component": "RunsScreen",
+        "gate": "runAnalysis",
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/analyse/jahr",
+        "line": 168,
+        "index": false,
+        "feature": "analysis",
+        "component": "YearReviewScreen",
+        "gate": "yearReview",
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/community",
+        "line": 169,
+        "index": false,
+        "feature": "analysis",
+        "component": "CommunityScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/trainer",
+        "line": 170,
+        "index": false,
+        "feature": "coach",
+        "component": "CoachScreen",
+        "gate": null,
+        "role": "Trainerfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/trainer/team",
+        "line": 171,
+        "index": false,
+        "feature": "coach",
+        "component": "TeamHub",
+        "gate": null,
+        "role": "Trainerfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/fragen",
+        "line": 172,
+        "index": false,
+        "feature": "ask",
+        "component": "AskScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/brief",
+        "line": 173,
+        "index": false,
+        "feature": "brief",
+        "component": "BriefScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan",
+        "line": 174,
+        "index": false,
+        "feature": "plan",
+        "component": "PlanHubScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/importieren",
+        "line": 175,
+        "index": false,
+        "feature": "workoutImport",
+        "component": "WorkoutImportScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/benchmarks",
+        "line": 176,
+        "index": false,
+        "feature": "benchmarks",
+        "component": "WorkoutBenchmarksScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/pfade",
+        "line": 177,
+        "index": false,
+        "feature": "benchmarks",
+        "component": "PathwaysScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/wettkampf",
+        "line": 178,
+        "index": false,
+        "feature": "benchmarks",
+        "component": "CompetitionScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/waehlen",
+        "line": 179,
+        "index": false,
+        "feature": "plan",
+        "component": "PlanWayScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/vorlagen",
+        "line": 180,
+        "index": false,
+        "feature": "plan",
+        "component": "PlanTemplatesScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/vorlagen/:id",
+        "line": 181,
+        "index": false,
+        "feature": "plan",
+        "component": "PlanTemplatesScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/plan/vorlagen/:id/anpassen",
+        "line": 182,
+        "index": false,
+        "feature": "plan",
+        "component": "PlanTemplatesScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/plan/kalender",
+        "line": 183,
+        "index": false,
+        "feature": "plan",
+        "component": "PlanCalendarScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/eigen",
+        "line": 184,
+        "index": false,
+        "feature": "plan",
+        "component": "OwnPlanScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/pruefung",
+        "line": 185,
+        "index": false,
+        "feature": "plan",
+        "component": "PlanGateScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/zuweisen",
+        "line": 186,
+        "index": false,
+        "feature": "plan",
+        "component": "AssignScreen",
+        "gate": null,
+        "role": "Trainerfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/entwicklung",
+        "line": 187,
+        "index": false,
+        "feature": "plan",
+        "component": "DevelopmentScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/uebungen",
+        "line": 188,
+        "index": false,
+        "feature": "plan",
+        "component": "ExerciseLibraryScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/uebungen/:id",
+        "line": 189,
+        "index": false,
+        "feature": "library",
+        "component": "ExerciseDetailScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/plan/programme",
+        "line": 190,
+        "index": false,
+        "feature": "library",
+        "component": "ProgramLibraryScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/programme/:id",
+        "line": 191,
+        "index": false,
+        "feature": "library",
+        "component": "ProgramDetailScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/plan/neu",
+        "line": 192,
+        "index": false,
+        "feature": "plan",
+        "component": "PlanPreviewScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/block",
+        "line": 193,
+        "index": false,
+        "feature": "plan",
+        "component": "BlockScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/heute",
+        "line": 194,
+        "index": false,
+        "feature": "plan",
+        "component": "SessionPlayerScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/suche",
+        "line": 195,
+        "index": false,
+        "feature": "search",
+        "component": "SearchScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/start",
+        "line": 196,
+        "index": false,
+        "feature": "plan",
+        "component": "TrainingStartScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/frei",
+        "line": 197,
+        "index": false,
+        "feature": "plan",
+        "component": "FreeTraining",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/frei/katalog",
+        "line": 198,
+        "index": false,
+        "feature": "plan",
+        "component": "FreeTraining",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/frei/neu",
+        "line": 199,
+        "index": false,
+        "feature": "plan",
+        "component": "FreeTraining",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/uhr",
+        "line": 202,
+        "index": false,
+        "feature": "workout",
+        "component": "ClockScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/lauf",
+        "line": 203,
+        "index": false,
+        "feature": "workout",
+        "component": "RunScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/kamera",
+        "line": 204,
+        "index": false,
+        "feature": "workout",
+        "component": "CameraStartScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/hantelweg",
+        "line": 205,
+        "index": false,
+        "feature": "motion",
+        "component": "BarPathScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/plan/fertig",
+        "line": 206,
+        "index": false,
+        "feature": "workout",
+        "component": "WorkoutSummaryScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/woche",
+        "line": 207,
+        "index": false,
+        "feature": "week",
+        "component": "WeekReviewScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/checkin",
+        "line": 208,
+        "index": false,
+        "feature": "today",
+        "component": "CheckInScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/performance",
+        "line": 209,
+        "index": false,
+        "feature": "performance",
+        "component": "PerformanceScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/uebersicht",
+        "line": 210,
+        "index": false,
+        "feature": "overview",
+        "component": "OverviewScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/mehr",
+        "line": 211,
+        "index": false,
+        "feature": "more",
+        "component": "MoreScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/trainer/gruppentest",
+        "line": 212,
+        "index": false,
+        "feature": "coach",
+        "component": "GroupTestScreen",
+        "gate": null,
+        "role": "Trainerfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/trainer/kiosk",
+        "line": 213,
+        "index": false,
+        "feature": "coach",
+        "component": "KioskScreen",
+        "gate": null,
+        "role": "Trainerfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/trainer/testtag",
+        "line": 214,
+        "index": false,
+        "feature": "coach",
+        "component": "TestDayScreen",
+        "gate": null,
+        "role": "Trainerfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/trainer/testtag/:id",
+        "line": 215,
+        "index": false,
+        "feature": "coach",
+        "component": "TestDayDetailScreen",
+        "gate": null,
+        "role": "Trainerfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/trainer/vergleich",
+        "line": 216,
+        "index": false,
+        "feature": "coach",
+        "component": "AthleteCompare",
+        "gate": null,
+        "role": "Trainerfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/trainer/wochenbericht",
+        "line": 217,
+        "index": false,
+        "feature": "coach",
+        "component": "WeeklyReportScreen",
+        "gate": null,
+        "role": "Trainerfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/trainer/gruppenbericht",
+        "line": 218,
+        "index": false,
+        "feature": "coach",
+        "component": "GroupReportScreen",
+        "gate": null,
+        "role": "Trainerfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/trainer/heatmap",
+        "line": 219,
+        "index": false,
+        "feature": "coach",
+        "component": "GroupHeatmapScreen",
+        "gate": "heatmap",
+        "role": "Trainerfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/trainer/nachweis",
+        "line": 220,
+        "index": false,
+        "feature": "coach",
+        "component": "CoachProofScreen",
+        "gate": null,
+        "role": "Trainerfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/bericht",
+        "line": 221,
+        "index": false,
+        "feature": "report",
+        "component": "ReportScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/hrv-messung",
+        "line": 222,
+        "index": false,
+        "feature": "hrv",
+        "component": "HrvMeasureScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/beobachtung",
+        "line": 223,
+        "index": false,
+        "feature": "observations",
+        "component": "ObservationScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/tagebuch",
+        "line": 224,
+        "index": false,
+        "feature": "diary",
+        "component": "DiaryScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/training",
+        "line": 227,
+        "index": false,
+        "feature": "training",
+        "component": "TrainingScreen",
+        "gate": "trainingLog",
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/training/laufanalyse",
+        "line": 230,
+        "index": false,
+        "feature": "motion",
+        "component": "RunAnalysisScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/cockpit",
+        "line": 231,
+        "index": false,
+        "feature": "cockpit",
+        "component": "CockpitScreen",
+        "gate": "decisionLog",
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/ernaehrung",
+        "line": 232,
+        "index": false,
+        "feature": "nutrition",
+        "component": "NutritionScreen",
+        "gate": "nutrition",
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/fuel",
+        "line": 233,
+        "index": false,
+        "feature": "fuel",
+        "component": "FuelScreen",
+        "gate": "nutrition",
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/gesundheit",
+        "line": 236,
+        "index": false,
+        "feature": "health",
+        "component": "HealthScreen",
+        "gate": "health",
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/peakweek",
+        "line": 237,
+        "index": false,
+        "feature": "health",
+        "component": "PeakWeekScreen",
+        "gate": "peakWeek",
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/sportmodul",
+        "line": 238,
+        "index": false,
+        "feature": "sport",
+        "component": "SportModuleScreen",
+        "gate": "sportModule",
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/freigaben",
+        "line": 243,
+        "index": false,
+        "feature": "health",
+        "component": "SharedWithMeScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/admin/analytics",
+        "line": 246,
+        "index": false,
+        "feature": "admin",
+        "component": "AnalyticsDashboard",
+        "gate": null,
+        "role": "Adminprüfung",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/einseiter",
+        "line": 247,
+        "index": false,
+        "feature": "report",
+        "component": "OnePagerScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/bericht/:id",
+        "line": 248,
+        "index": false,
+        "feature": "report",
+        "component": "ReportScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Dynamischer Parameter"
+      },
+      {
+        "path": "/sportanalyse",
+        "line": 249,
+        "index": false,
+        "feature": "sport",
+        "component": "SportAnalysisScreen",
+        "gate": "sportAnalysis",
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/belastung",
+        "line": 250,
+        "index": false,
+        "feature": "load",
+        "component": "LoadScreen",
+        "gate": "loadMonitoring",
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/hinweise",
+        "line": 251,
+        "index": false,
+        "feature": "insights",
+        "component": "InsightsScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/profil",
+        "line": 252,
+        "index": false,
+        "feature": "profile",
+        "component": "ProfileScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/team/beitreten",
+        "line": 253,
+        "index": false,
+        "feature": "coach",
+        "component": "JoinTeamScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/preise",
+        "line": 254,
+        "index": false,
+        "feature": "profile",
+        "component": "PricingScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/profil/import",
+        "line": 255,
+        "index": false,
+        "feature": "profile",
+        "component": "CsvImportScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/impressum",
+        "line": 258,
+        "index": false,
+        "feature": "legal",
+        "component": "LegalScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/datenschutz",
+        "line": 259,
+        "index": false,
+        "feature": "legal",
+        "component": "LegalScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/nutzungsbedingungen",
+        "line": 260,
+        "index": false,
+        "feature": "legal",
+        "component": "LegalScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/auftragsverarbeitung",
+        "line": 261,
+        "index": false,
+        "feature": "legal",
+        "component": "LegalScreen",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Direkte Adresse"
+      },
+      {
+        "path": "/*",
+        "line": 262,
+        "index": false,
+        "feature": "Router",
+        "component": "Navigate",
+        "gate": null,
+        "role": "Athletenfixture",
+        "addresses": "Router-Fallback"
+      }
+    ]
+  },
+  "deletedRoutes": [],
+  "addedRoutes": [
+    "/plan/importieren",
+    "/plan/benchmarks",
+    "/plan/pfade",
+    "/wettkampf"
+  ],
+  "features": [
+    {
+      "feature": "admin",
+      "description": "Adminzugang, Nutzungsstatistik, Broadcast",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/admin/analytics"
+      ]
+    },
+    {
+      "feature": "analysis",
+      "description": "Leistungsanalyse, Jahresrückblick, Community",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/analyse",
+        "/analyse/jahr",
+        "/community"
+      ]
+    },
+    {
+      "feature": "ask",
+      "description": "Deterministische Frageansicht und Fakten",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/fragen"
+      ]
+    },
+    {
+      "feature": "assessments",
+      "description": "Diagnostiktermine und Abschluss",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/diagnostik/termine",
+        "/diagnostik/neu",
+        "/diagnostik/:id",
+        "/diagnostik/:id/abschluss"
+      ]
+    },
+    {
+      "feature": "auth",
+      "description": "Anmeldung, Konto, Startmodus",
+      "existed": true,
+      "present": true,
+      "routes": []
+    },
+    {
+      "feature": "benchmarks",
+      "description": "Workout-Protokolle, vergleichbare Versuche, Wettkampfprofile und Entwicklungsblöcke",
+      "existed": false,
+      "present": true,
+      "routes": [
+        "/plan/benchmarks",
+        "/plan/pfade",
+        "/wettkampf"
+      ]
+    },
+    {
+      "feature": "billing",
+      "description": "Stufen, Produkt- und Funktionszugang",
+      "existed": true,
+      "present": true,
+      "routes": []
+    },
+    {
+      "feature": "brief",
+      "description": "Montagsbrief",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/brief"
+      ]
+    },
+    {
+      "feature": "coach",
+      "description": "Trainer, Teams, Vergleich, Testtag und Kiosk",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/",
+        "/trainer",
+        "/trainer/team",
+        "/trainer/gruppentest",
+        "/trainer/kiosk",
+        "/trainer/testtag",
+        "/trainer/testtag/:id",
+        "/trainer/vergleich",
+        "/trainer/wochenbericht",
+        "/trainer/gruppenbericht",
+        "/trainer/heatmap",
+        "/trainer/nachweis",
+        "/team/beitreten"
+      ]
+    },
+    {
+      "feature": "cockpit",
+      "description": "Trainings- und Beobachtungsentscheidungen",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/cockpit"
+      ]
+    },
+    {
+      "feature": "dashboard",
+      "description": "Anwendungskopf und Navigation",
+      "existed": true,
+      "present": true,
+      "routes": []
+    },
+    {
+      "feature": "diagnostics",
+      "description": "Sportdiagnostik, Kategorien und Ergebnisse",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/diagnostik",
+        "/diagnostik/bereich/:area",
+        "/sport/:id",
+        "/batterie/:slug",
+        "/ergebnis/:id"
+      ]
+    },
+    {
+      "feature": "diary",
+      "description": "Tagebuch und Einheiten",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/tagebuch"
+      ]
+    },
+    {
+      "feature": "fuel",
+      "description": "Verpflegung, Wettkampf und Nährstoffhinweise",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/fuel"
+      ]
+    },
+    {
+      "feature": "health",
+      "description": "Gesundheit, Freigaben, Fotos und Peak Week",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/gesundheit",
+        "/peakweek",
+        "/freigaben"
+      ]
+    },
+    {
+      "feature": "history",
+      "description": "Verlauf, Werte, Kalender und Erinnerungen",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/verlauf",
+        "/verlauf/test/:slug",
+        "/verlauf/werte",
+        "/verlauf/kalender",
+        "/verlauf/erinnerungen"
+      ]
+    },
+    {
+      "feature": "hrv",
+      "description": "HRV-Messung und Historie",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/hrv-messung"
+      ]
+    },
+    {
+      "feature": "insights",
+      "description": "Hinweise und Methodenbelege",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/hinweise"
+      ]
+    },
+    {
+      "feature": "intro",
+      "description": "Startsequenz und reduzierte Bewegung",
+      "existed": true,
+      "present": true,
+      "routes": []
+    },
+    {
+      "feature": "legal",
+      "description": "Impressum, Datenschutz, Nutzungsbedingungen und Auftragsverarbeitung",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/impressum",
+        "/datenschutz",
+        "/nutzungsbedingungen",
+        "/auftragsverarbeitung"
+      ]
+    },
+    {
+      "feature": "library",
+      "description": "Programm- und Übungskatalog",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/plan/uebungen/:id",
+        "/plan/programme",
+        "/plan/programme/:id"
+      ]
+    },
+    {
+      "feature": "load",
+      "description": "Trainingsbelastung und Ermüdungsresistenz",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/belastung"
+      ]
+    },
+    {
+      "feature": "more",
+      "description": "Mehr und Einstellungen",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/mehr"
+      ]
+    },
+    {
+      "feature": "motion",
+      "description": "Lauf- und Hantelwegvideo",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/plan/hantelweg",
+        "/training/laufanalyse"
+      ]
+    },
+    {
+      "feature": "nutrition",
+      "description": "Ernährung und Mahlzeitenerfassung",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/ernaehrung"
+      ]
+    },
+    {
+      "feature": "observations",
+      "description": "Beobachtungswerte",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/beobachtung"
+      ]
+    },
+    {
+      "feature": "onboarding",
+      "description": "Sport, Ziel, Profil und Diagnostikeinstieg",
+      "existed": true,
+      "present": true,
+      "routes": []
+    },
+    {
+      "feature": "overview",
+      "description": "Erweiterte Übersicht",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/uebersicht"
+      ]
+    },
+    {
+      "feature": "performance",
+      "description": "Persönliches Leistungsprofil",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/performance"
+      ]
+    },
+    {
+      "feature": "plan",
+      "description": "Plan, Kalender, Empfehlungen und Kraftprotokoll",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/plan",
+        "/plan/waehlen",
+        "/plan/vorlagen",
+        "/plan/vorlagen/:id",
+        "/plan/vorlagen/:id/anpassen",
+        "/plan/kalender",
+        "/plan/eigen",
+        "/plan/pruefung",
+        "/plan/zuweisen",
+        "/plan/entwicklung",
+        "/plan/uebungen",
+        "/plan/neu",
+        "/plan/block",
+        "/plan/heute",
+        "/plan/start",
+        "/plan/frei",
+        "/plan/frei/katalog",
+        "/plan/frei/neu"
+      ]
+    },
+    {
+      "feature": "profile",
+      "description": "Profil, Import, Konto und Preise",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/profil",
+        "/preise",
+        "/profil/import"
+      ]
+    },
+    {
+      "feature": "push",
+      "description": "Lokale Anmeldung und Terminerinnerungen",
+      "existed": true,
+      "present": true,
+      "routes": []
+    },
+    {
+      "feature": "readiness",
+      "description": "Profilstatus und kontextbezogene Beobachtung",
+      "existed": true,
+      "present": true,
+      "routes": []
+    },
+    {
+      "feature": "report",
+      "description": "Persönliche und geteilte Berichte",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/bericht",
+        "/einseiter",
+        "/bericht/:id"
+      ]
+    },
+    {
+      "feature": "runs",
+      "description": "Laufübersicht und Laufimport",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/analyse/laeufe"
+      ]
+    },
+    {
+      "feature": "search",
+      "description": "Globale Suche",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/suche"
+      ]
+    },
+    {
+      "feature": "shared",
+      "description": "Gemeinsame Kopfzeilen, Belege und Anzeige",
+      "existed": true,
+      "present": true,
+      "routes": []
+    },
+    {
+      "feature": "sport",
+      "description": "Anforderungs- und Sportanalyse",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/sportmodul",
+        "/sportanalyse"
+      ]
+    },
+    {
+      "feature": "tests",
+      "description": "Testkatalog, Verfahren, Eingabe, Timer und Kamera",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/tests",
+        "/tests/:slug",
+        "/tests/:slug/details"
+      ]
+    },
+    {
+      "feature": "today",
+      "description": "Athleten-Heute und Check-in",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/",
+        "/checkin"
+      ]
+    },
+    {
+      "feature": "training",
+      "description": "Trainingshistorie und manuelle Erfassung",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/training"
+      ]
+    },
+    {
+      "feature": "week",
+      "description": "Wochenrückblick",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/woche"
+      ]
+    },
+    {
+      "feature": "whatsNew",
+      "description": "Versionshinweise",
+      "existed": true,
+      "present": true,
+      "routes": []
+    },
+    {
+      "feature": "workout",
+      "description": "Workout, Runden, Lauf, Sets, Varianten und aktiver Player",
+      "existed": true,
+      "present": true,
+      "routes": [
+        "/plan/uhr",
+        "/plan/lauf",
+        "/plan/kamera",
+        "/plan/fertig"
+      ]
+    },
+    {
+      "feature": "workoutImport",
+      "description": "Lokaler Text-, PDF- und Fotoimport mit Korrektur und bestätigter Übergabe",
+      "existed": false,
+      "present": true,
+      "routes": [
+        "/plan/importieren"
+      ]
+    }
+  ]
+}

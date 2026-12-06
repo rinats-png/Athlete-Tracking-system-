@@ -33,3 +33,7 @@ Eine manuelle Prognoseeingabe ist ein Ziel und wird als solches angezeigt. Zwisc
 - [Katalogweises Medienregister](atmosphere-medien.csv)
 
 Der ausgelieferte Prüfbericht und die Vorher-nachher-Galerie befinden sich zusätzlich im Abnahmepaket. Synthetische Daten und Ergebnisse sind an den jeweiligen Prüfbuild gebunden. Das Git-Bundle enthält den integrierten Entwicklungszweig, der PWA-Build wurde lokal erzeugt. Eine Produktionsauslieferung, ein Merge und Veröffentlichungen in App-Stores fanden nicht statt.
+
+## Unabhängige Prüfung und GitHub-Sicherung
+
+Die Sicherung des App-Commits `9bc198d` ist durch deklarierten Branchref, historische Nachweise und einen erneuten fokussierten Paketbuild-Lauf dokumentiert. Der anschließende Dokumentationsstand enthält die sechs Soll-Ist-Kategorien und konkrete Aufwände je Restpaket. [Abnahme zur unabhängigen Prüfung](atmosphere-abnahme/README.md)
