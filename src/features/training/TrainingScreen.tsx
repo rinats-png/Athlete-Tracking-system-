@@ -107,8 +107,9 @@ export function TrainingScreen() {
           <WorkoutEditor
             initial={editing}
             onSave={(w) => {
-              saveWorkout(w)
+              if (!saveWorkout(w)) return false
               setEditing(null)
+              return true
             }}
             onCancel={() => setEditing(null)}
           />

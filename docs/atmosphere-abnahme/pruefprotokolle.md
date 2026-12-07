@@ -2,6 +2,12 @@
 
 Die ursprüngliche Abnahme verwendet App-Commit `9bc198d431d158727341a9be8fe00dde968bff45` und das gebündelte Paket `index-BJYXrvd8.js`. Die folgenden Prüfläufe geben ihren jeweiligen Basis- und Buildstand an. Die neuen Tests verwenden synthetische Daten und lokale Prüfserver oder abgefangene Fixture-Antworten.
 
+## Tagebuch und unabhängiger Einsteigerweg ab `e39d95e`
+
+Der vorab geschriebene Tagebuchtest reproduzierte den dokumentierten Verlust beim Laden. Der gezielte Schemalauf nach der Korrektur bestand mit 5 von 5 Fällen. Im Chromium-Build bestanden danach alle vier neuen Browserinstanzen für die drei Trainingsschreibwege und die Altdatenwiederherstellung auf Phone und Desktop. [R16-Prüfbericht](r16-tagebuch.md)
+
+Der unabhängige Einsteigerlauf auf dem Ausgangsstand bestand 12 von 12 gezielten Browserfällen. Die Prüfung erfasst die bestehenden Profil- und Bestätigungsabläufe sowie die fehlende zusammenhängende Vorschau. [R03/R33-Prüfbericht](r03-einstieg.md)
+
 ## Weiterentwicklung ab `f1d034f` · Security Gate
 
 Die Läufe [47694372257](https://github.com/rinats-png/Athlete-Tracking-system-/actions/runs/47694372257) und [47695770749](https://github.com/rinats-png/Athlete-Tracking-system-/actions/runs/47695770749) scheiterten bei `npm audit --audit-level=high`. Der zweite Runner meldete sechs mittlere, einen hohen und einen kritischen Befund. Build, Suche im Build und Browsertests wurden danach übersprungen.
@@ -78,7 +84,7 @@ Im Integrationsbuild `index-BRmJqW4n.js` bestanden zusätzlich 136/136 Chromium-
 
 Die lokale Vollprüfung reproduzierte in `7273347` einen Fehler beim Ziehen auf einen Kalendertag. Das Bestätigungsfeld konnte beim Aufnehmen der Karte in die Zielzone ragen. Nach dem Öffnen erst bei erfolgreicher Ablage bestanden alle 22 gezielten Phone-/Desktop-Kalenderprüfungen im neu gebauten Client, einschließlich des unveränderten Drag-and-drop-Falls.
 
-Die Läufe überschneiden sich und werden nicht summiert. Eine isolierte Parserprobe nahm sechs synthetische Einheiten am selben Tag an und legte den Tagebuchtag nach einer siebten Einheit in Quarantäne ab. `logFreeSession`, `completePlannedSession` und `saveWorkout` können derzeit einen siebten Tagebuchverweis anhängen. Betroffen sind die aktive Tagebuchansicht, Verknüpfungen und die Belastungsanzeige. Der weitere R16-Abnahmepunkt umfasst eine atomare Behandlung für alle drei Schreibwege. [Arbeitsliste](offene-arbeit.md)
+Die Läufe überschneiden sich und werden nicht summiert. Eine isolierte Parserprobe nahm sechs synthetische Einheiten am selben Tag an und legte den Tagebuchtag nach einer siebten Einheit in Quarantäne ab. Die darauf folgende Korrektur und erneute Prüfung aller drei Schreibwege stehen im [R16-Prüfbericht](r16-tagebuch.md).
 
 ## Erneute Prüfung bei der GitHub-Sicherung
 

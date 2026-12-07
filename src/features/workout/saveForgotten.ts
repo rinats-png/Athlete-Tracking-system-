@@ -15,7 +15,7 @@ import { plannedHandoff } from './useWorkoutSession'
  * Ab Version 48 entsteht dazu eine Tagebuch-Einheit mit RPE «nicht erfasst»
  * (`rpeNotRecorded`): die Dauer steht im Tagebuch, eine Last nicht.
  */
-export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWorkout, opts?: { rpeNotRecorded?: boolean }) => void): Promise<void> {
+export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWorkout, opts?: { rpeNotRecorded?: boolean }) => boolean): Promise<void> {
   // Inzwischen gespeichert oder ersetzt: nichts tun.
   const before = readActiveWorkout()
   if (!before || before.startedAt !== w.startedAt || before.path !== w.path) return
@@ -33,7 +33,7 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
     note: i18n.t('workout.forgotten.note'),
     notePlanned: i18n.t('workout.forgotten.notePlanned', { min: source.plannedMin ?? 0 }),
   })
-  if (entry) saveWorkout(entry, { rpeNotRecorded: true })
+  if (entry && !saveWorkout(entry, { rpeNotRecorded: true })) return
   writeActiveWorkout(null)
   if (entry) writeAutoSaved({ title: source.title, minutes: entry.durationMin ?? 0, sets: setsOf(source.data).length, planned: forgottenAssumedPlanned(source, now.getTime()) })
 }

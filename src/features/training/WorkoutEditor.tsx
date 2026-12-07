@@ -37,12 +37,13 @@ export function WorkoutEditor({
   onCancel,
 }: {
   initial: StoredWorkout
-  onSave: (workout: StoredWorkout) => void
+  onSave: (workout: StoredWorkout) => boolean
   onCancel: () => void
 }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const [workout, setWorkout] = useState<StoredWorkout>(initial)
+  const [saveError, setSaveError] = useState(false)
   const [query, setQuery] = useState('')
   const [customName, setCustomName] = useState('')
   const hits = useMemo(() => searchExercises(query), [query])
@@ -332,8 +333,9 @@ export function WorkoutEditor({
         </p>
       </div>
 
+      {saveError && <p role="alert" data-testid="workout-editor-save-error" className="text-sm text-warning">{t('atmosphereWorkout.saveError')}</p>}
       <div className="flex gap-2">
-        <Button variant="primary" size="md" disabled={!canSave} onClick={() => onSave({ ...workout, updatedAt: new Date().toISOString() })}>
+        <Button variant="primary" size="md" disabled={!canSave} onClick={() => setSaveError(!onSave(workout))}>
           {t('training.editor.save')}
         </Button>
         <Button variant="ghost" size="md" onClick={onCancel}>

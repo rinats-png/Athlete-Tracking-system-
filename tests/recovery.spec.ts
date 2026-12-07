@@ -95,6 +95,69 @@ test.describe('Rettung je Bereich', () => {
 })
 
 test.describe('Quarantäne auf dem Gerät', () => {
+  test('ein eindeutig zugeordneter alter R16-Tag lässt sich aus einem geprüften Sicherungsentwurf wieder einlesen', async ({ page }) => {
+    const day = '2026-10-12'
+    const now = `${day}T12:00:00.000Z`
+    await page.clock.setFixedTime(new Date(now))
+    await openGuest(page)
+    const fixture = await page.evaluate(({ day, now }) => {
+      const current = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      const athlete = current.athletes[0]
+      athlete.notes = 'Aktuelle Notiz bleibt'
+      const raw = {
+        id: 'day-from-quarantine', day, weightKg: 80, note: 'Tag aus Quarantäne', createdAt: now, updatedAt: now,
+        sessions: Array.from({ length: 8 }, (_, i) => ({
+          id: `legacy-${i}`, kind: 'strength', durationMin: 10, rpe: i + 1, note: '',
+        })),
+      }
+      athlete.workouts = [{
+        id: 'legacy-workout', day, title: 'Erhaltenes Trainingslog', diarySessionId: raw.sessions[7].id,
+        durationMin: 10, rpe: 8, createdAt: now, updatedAt: now,
+      }]
+      const quarantined = [{
+        kind: 'diary', id: `${athlete.id}/${raw.id}`, reason: 'sessions: Too big: expected array to have <=6 items',
+        raw, savedAt: now, schemaVersion: 50,
+      }]
+      localStorage.setItem('kydon.data.v1', JSON.stringify(current))
+      localStorage.setItem('kydon.quarantine.v1', JSON.stringify(quarantined))
+      return { current, quarantined }
+    }, { day, now })
+
+    await page.goto('/tagebuch', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('diary-session')).toHaveCount(0)
+    const [candidate] = fixture.quarantined
+    // Nur für die synthetische, nachweislich vollständige und konfliktfreie Kopie.
+    const owner = fixture.current.athletes[0]
+    expect(candidate.id).toBe(`${owner.id}/${candidate.raw.id}`)
+    expect(owner.diary).toEqual([])
+    expect(owner.workouts[0]).toMatchObject({ day, diarySessionId: candidate.raw.sessions[7].id })
+    const draft = deep(fixture.current)
+    draft.athletes[0].diary.push(candidate.raw)
+    const checked = parseStoredData(draft)
+    expect(checked.report.quarantine).toEqual([])
+    expect(checked.data).not.toBeNull()
+
+    await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    await page.locator('input[type=file][accept="application/json"]').setInputFiles({
+      name: 'synthetische-wiederherstellung.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(checked.data)),
+    })
+    await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0].diary.length)).toBe(1)
+    await page.goto('/tagebuch', { waitUntil: 'domcontentloaded' })
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('diary-session')).toHaveCount(8)
+    await expect(page.getByText('Tageslast 360 AU')).toBeVisible()
+    const read = await page.evaluate(() => ({
+      main: JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0],
+      quarantine: JSON.parse(localStorage.getItem('kydon.quarantine.v1')!),
+    }))
+    expect(read.main.diary[0]).toMatchObject(candidate.raw)
+    expect(read.main.workouts[0]).toMatchObject(owner.workouts[0])
+    expect(read.main.notes).toBe('Aktuelle Notiz bleibt')
+    expect(read.quarantine).toEqual(fixture.quarantined)
+  })
+
   test('abgewiesene Einträge landen beim Laden in der Quarantäne, einmal — und die Meldung sagt es', async ({ page }) => {
     await openGuest(page)
     await page.evaluate(() => {

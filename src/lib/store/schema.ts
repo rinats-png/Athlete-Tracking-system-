@@ -22,7 +22,7 @@ import { FOCUS_HARD_LIMIT, FOCUS_NOTE_MAX } from '@/domain/trainingFocus'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 50
+export const CURRENT_SCHEMA_VERSION = 51
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -631,7 +631,7 @@ const diarySessionSchema = z.object({
  * null Stunden Schlaf (§89: leer ist nicht 0). Der Eintrag existiert schon,
  * wenn nur ein Feld gefüllt ist.
  */
-const diaryEntrySchema = z.object({
+export const diaryEntrySchema = z.object({
   id: z.string().min(1),
   day: dayString,
   weightKg: finite.min(20).max(400).nullable().default(null),
@@ -643,7 +643,8 @@ const diaryEntrySchema = z.object({
   steps: z.number().int().min(0).max(200000).nullable().default(null),
   /** Wie gut der Plan eingehalten wurde — Selbstauskunft, 1–5. */
   adherence: scale5.nullable().default(null),
-  sessions: z.array(diarySessionSchema).max(6).default([]),
+  // Trainingsabschlüsse können weitere Einheiten ergänzen. Die Eingabegrenzen gelten je Einheit.
+  sessions: z.array(diarySessionSchema).default([]),
   note: z.string().max(500).default(''),
   createdAt: isoDate,
   updatedAt: isoDate,
@@ -709,7 +710,7 @@ const workoutExerciseSchema = z.object({
  * `diarySessionId` verbunden: trägt sie Dauer und RPE, entsteht daraus die
  * Session-Last im Tagebuch — an genau einer Stelle, nicht an zweien.
  */
-const workoutSchema = z.object({
+export const workoutSchema = z.object({
   id: z.string().min(1),
   day: dayString,
   title: z.string().max(60).default(''),
@@ -915,7 +916,7 @@ const ownBoundEntrySchema = z.object({
   durationMin: ownRangeSchema.optional(),
 })
 
-const trainingBlockSchema = z.object({
+export const trainingBlockSchema = z.object({
   id: z.string().min(1),
   /** `null` bei eigenen Plänen einer Sportart ohne Pilotfamilie. */
   family: z.enum(['combat_grappling', 'combat_striking', 'hybrid']).nullable(),
@@ -2311,6 +2312,12 @@ export const MIGRATIONS: Migration[] = [
         externalTraining: [],
       })),
     }),
+  },
+  {
+    from: 50,
+    to: 51,
+    describe: 'Vollständige Tagebuchstage mit mehr als sechs Einheiten einlesen',
+    run: (data: any) => ({ ...data, version: 51 }),
   },
 ]
 

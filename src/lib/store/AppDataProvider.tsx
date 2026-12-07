@@ -63,7 +63,7 @@ import { competitionLabSchema, workoutBenchmarkSchema } from './workoutBenchmark
 import { EMPTY_TRAINING_CONTEXT, trainingContextSchema, type TrainingContext } from './trainingContextSchema'
 import { applySubstitution } from '@/domain/adaptation'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
-import { AUDIT_LIMIT, emptyAthlete, type DiaryOptionalField } from './schema'
+import { AUDIT_LIMIT, diaryEntrySchema, emptyAthlete, trainingBlockSchema, workoutSchema, type DiaryOptionalField } from './schema'
 import { isBlankPlaceholder } from './placeholder'
 import { isEmptyEntry } from '@/domain/diary'
 import { cleanBounds, type OwnBounds } from '@/domain/ownAdaptation'
@@ -99,6 +99,18 @@ const EMPTY_PROTOCOL: ProtocolInfo = {
   deviation: '',
   abortReason: '',
   invalidAttempts: [],
+}
+
+/** Legt eine geprüfte Einheit in genau einem Tagebuchstag ab. */
+function addDiarySession(diary: StoredDiaryEntry[], day: string, session: StoredDiarySession, now: string): StoredDiaryEntry[] | null {
+  const days = diary.filter((entry) => entry.day === day)
+  if (days.length > 1 || diary.some((entry) => entry.sessions.some((old) => old.id === session.id))) return null
+  const existing = days[0]
+  const entry = diaryEntrySchema.safeParse(existing
+    ? { ...existing, sessions: [...existing.sessions, session], updatedAt: now }
+    : { id: newId(), day, sessions: [session], createdAt: now, updatedAt: now })
+  if (!entry.success) return null
+  return existing ? diary.map((old) => old === existing ? entry.data : old) : [...diary, entry.data]
 }
 
 /**
@@ -189,7 +201,7 @@ export interface AppDataValue {
   trainingContext: TrainingContext | null
   saveTrainingContext: (patch: Partial<TrainingContext>) => boolean
   workouts: StoredWorkout[]
-  saveWorkout: (workout: StoredWorkout, opts?: { rpeNotRecorded?: boolean }) => void
+  saveWorkout: (workout: StoredWorkout, opts?: { rpeNotRecorded?: boolean }) => boolean
   /** Trainingsblöcke des aktiven Athleten (Training Engine). */
   trainingBlocks: StoredTrainingBlock[]
   /** Eigene Planvorlagen mit Versionen (Trainingsbereich Etappe 12). */
@@ -862,44 +874,43 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       saveWorkout: (workout, opts) => {
         const current = storeRef.current
+        const athlete = current.athletes.find((entry) => entry.id === current.activeAthleteId)
+        if (!athlete) return false
         const now = new Date().toISOString()
-        commitStore({
-          ...current,
-          athletes: current.athletes.map((a) => {
-            if (a.id !== current.activeAthleteId) return a
-            const previous = a.workouts.find((w) => w.id === workout.id) ?? null
-            const remaining = a.workouts.filter((w) => w.id !== workout.id)
-            // Bei Player-Einheiten liegen Dauer und RPE im verknüpften
-            // Tagebucheintrag. Eine reine Satzkorrektur erhält diese Einheit.
-            if (previous?.diarySessionId && previous.durationMin == null && previous.rpe == null
-              && workout.day === previous.day && workout.durationMin == null && workout.rpe == null
-              && opts?.rpeNotRecorded !== true) {
-              const saved = { ...workout, diarySessionId: previous.diarySessionId, updatedAt: now }
-              return { ...a, workouts: [...remaining, saved] }
-            }
-            const sessionId = workout.diarySessionId ?? previous?.diarySessionId ?? newId()
-            // RPE ausdrücklich «nicht erfasst»: beim Sichern einer vergessenen
-            // Einheit, und weiter, solange sie ohne RPE gespeichert wird.
-            const previousUnrated = !!previous?.diarySessionId && a.diary.some((e) => e.sessions.some((s) => s.id === previous.diarySessionId && s.rpeNotRecorded))
-            const unrated = workout.rpe == null && (opts?.rpeNotRecorded === true || previousUnrated)
-            const wantsSession = workout.durationMin != null && (workout.rpe != null || unrated)
-            // Die alte Tagebuch-Einheit weicht — auch wenn der Tag gewechselt hat.
-            let diary = a.diary.map((e) => ({ ...e, sessions: e.sessions.filter((s) => s.id !== sessionId) }))
-            if (wantsSession) {
-              const existing = diary.find((e) => e.day === workout.day)
-              const session: StoredDiarySession =
-                workout.rpe != null
-                  ? { id: sessionId, kind: 'strength', durationMin: workout.durationMin!, rpe: workout.rpe, note: workout.title.slice(0, 200) }
-                  : { id: sessionId, kind: 'strength', durationMin: workout.durationMin!, rpe: null, rpeNotRecorded: true, note: workout.title.slice(0, 200) }
-              diary = existing
-                ? diary.map((e) => (e.day === workout.day ? { ...e, sessions: [...e.sessions, session], updatedAt: now } : e))
-                : [...diary, { id: newId(), day: workout.day, weightKg: null, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [session], note: '', createdAt: now, updatedAt: now }]
-            }
-            diary = diary.filter((e) => !isEmptyEntry(e))
-            const saved: StoredWorkout = { ...workout, diarySessionId: wantsSession ? sessionId : null, updatedAt: now }
-            return { ...a, diary, workouts: [...remaining, saved] }
-          }),
-        })
+        const previous = athlete.workouts.find((entry) => entry.id === workout.id)
+        let diary = athlete.diary
+        let diarySessionId = previous?.diarySessionId ?? null
+        // Player-Einheiten führen Dauer und RPE am verknüpften Tagebucheintrag.
+        const onlySets = diarySessionId != null && previous?.durationMin == null && previous?.rpe == null
+          && workout.day === previous?.day && workout.durationMin == null && workout.rpe == null
+          && opts?.rpeNotRecorded !== true
+        if (!onlySets) {
+          const previousDay = diary.find((entry) => entry.sessions.some((session) => session.id === diarySessionId))
+          const previousSession = previousDay?.sessions.find((session) => session.id === diarySessionId)
+          const unrated = workout.rpe == null && (opts?.rpeNotRecorded === true || previousSession?.rpeNotRecorded === true)
+          if (previousDay) {
+            diary = diary.map((entry) => entry === previousDay
+              ? { ...entry, updatedAt: now, sessions: entry.sessions.filter((session) => session !== previousSession) }
+              : entry)
+          }
+          if (workout.durationMin != null && (workout.rpe != null || unrated)) {
+            diarySessionId ??= newId()
+            const updated = addDiarySession(diary, workout.day, {
+              ...previousSession, id: diarySessionId, kind: previousSession?.kind ?? 'strength',
+              durationMin: workout.durationMin, rpe: workout.rpe, rpeNotRecorded: unrated ? true : undefined,
+              note: workout.title.slice(0, 200),
+            }, now)
+            if (!updated) return false
+            diary = updated
+          } else {
+            diarySessionId = null
+          }
+          if (previousDay) diary = diary.filter((entry) => entry.id !== previousDay.id || !isEmptyEntry(entry))
+        }
+        const saved = workoutSchema.safeParse({ ...workout, diarySessionId, updatedAt: now })
+        if (!saved.success) return false
+        const workouts = [...athlete.workouts.filter((entry) => entry !== previous), saved.data]
+        return commitStore({ ...current, athletes: current.athletes.map((entry) => entry === athlete ? { ...entry, diary, workouts } : entry) }, true)
       },
       trainingBlocks: store.athletes.find((a) => a.id === store.activeAthleteId)?.trainingBlocks ?? [],
       planTemplates: store.athletes.find((a) => a.id === store.activeAthleteId)?.planTemplates ?? [],
@@ -942,29 +953,23 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const current = storeRef.current
         const athlete = current.athletes.find((a) => a.id === current.activeAthleteId)
         const block = athlete?.trainingBlocks.find((entry) => entry.id === blockId)
-        if (!block || block.status !== 'active') return false
+        if (!athlete || !block || block.status !== 'active') return false
         const planned = planDay ?? day
         if (!findOpenOccurrence(block, sessionId, planned)) return false
         if (block.completions.some((c) => c.sessionId === sessionId && (c.planDay ?? c.day) === planned)) return false
         const now = new Date().toISOString()
-        return commitStore({
-          ...current,
-          athletes: current.athletes.map((a) => {
-            if (a !== athlete) return a
-            const diarySessionId = newId()
-            const session = { id: diarySessionId, kind, durationMin, rpe, note: `plan:${sessionId}`.slice(0, 200) }
-            const existing = a.diary.find((e) => e.day === day)
-            const diary = existing
-              ? a.diary.map((e) => (e.day === day ? { ...e, sessions: [...e.sessions, session], updatedAt: now } : e))
-              : [...a.diary, { id: newId(), day, weightKg: null, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [session], note: '', createdAt: now, updatedAt: now }]
-            const completion = { sessionId, day, durationMin, rpe, diarySessionId, avgHr: hr?.avg ?? null, maxHr: hr?.max ?? null, feedback: feedback ?? null, pain: pain ?? false, planDay: planned === day ? null : planned, sets: (sets ?? []).slice(0, 160), swaps: (swaps ?? []).slice(0, 12), ...completionResultFields(result) }
-            // Sätze mit Wiederholungen auch ins Trainingslog (Verlauf, e1RM); die Last bleibt beim Tagebuch.
-            const workout = workoutFromSets(completion.sets, { id: newId(), day, title: title ?? '', diarySessionId, now, newId, legacyOf: (id) => REGISTRY_TO_LEGACY[id] })
-            // Ersatz «auch künftig»: in den folgenden Einheiten tauschen, als neue Planversion (rücknehmbar).
-            const withSubs = (b: StoredTrainingBlock) => (substitutions ?? []).reduce((acc, sub) => applySubstitution(acc, sub, { id: newId(), now, today: day }), b)
-            return { ...a, diary, workouts: workout ? [...a.workouts, workout] : a.workouts, trainingBlocks: a.trainingBlocks.map((b) => (b.id === blockId ? withSubs({ ...b, completions: [...b.completions, completion], updatedAt: now }) : b)) }
-          }),
-        }, true)
+        const diarySessionId = newId()
+        const diary = addDiarySession(athlete.diary, day, { id: diarySessionId, kind, durationMin, rpe, note: `plan:${sessionId}`.slice(0, 200) }, now)
+        if (!diary) return false
+        const completion = { sessionId, day, durationMin, rpe, diarySessionId, avgHr: hr?.avg ?? null, maxHr: hr?.max ?? null, feedback: feedback ?? null, pain: pain ?? false, planDay: planned === day ? null : planned, sets: (sets ?? []).slice(0, 160), swaps: (swaps ?? []).slice(0, 12), ...completionResultFields(result) }
+        // Sätze und Planabschluss werden gemeinsam mit dem Tagebuchstag gespeichert.
+        const workout = workoutFromSets(completion.sets, { id: newId(), day, title: title ?? '', diarySessionId, now, newId, legacyOf: (id) => REGISTRY_TO_LEGACY[id] })
+        if (workout && !workoutSchema.safeParse(workout).success) return false
+        const changed = (substitutions ?? []).reduce((acc, sub) => applySubstitution(acc, sub, { id: newId(), now, today: day }), { ...block, completions: [...block.completions, completion], updatedAt: now })
+        if (!trainingBlockSchema.safeParse(changed).success) return false
+        const trainingBlocks = athlete.trainingBlocks.map((entry) => entry === block ? changed : entry)
+        const workouts = workout ? [...athlete.workouts, workout] : athlete.workouts
+        return commitStore({ ...current, athletes: current.athletes.map((entry) => entry === athlete ? { ...entry, diary, trainingBlocks, workouts } : entry) }, true)
       },
       routines: store.athletes.find((a) => a.id === store.activeAthleteId)?.routines ?? [],
       routineVersions: store.athletes.find((a) => a.id === store.activeAthleteId)?.routineVersions ?? [],
@@ -1037,11 +1042,10 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         if (recorded && !recorded.success) return false
         const now = new Date().toISOString()
         const session = { id: diarySessionId, kind, durationMin, rpe, note: `frei:${title}${note?.trim() ? ` · ${note.trim()}` : ''}`.slice(0, 200), ...(result ?? {}) }
-        const existing = athlete.diary.find((e) => e.day === day)
-        const diary = existing
-          ? athlete.diary.map((e) => e.day === day ? { ...e, sessions: [...e.sessions, session], updatedAt: now } : e)
-          : [...athlete.diary, { id: newId(), day, weightKg: null, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [session], note: '', createdAt: now, updatedAt: now }]
+        const diary = addDiarySession(athlete.diary, day, session, now)
+        if (!diary) return false
         const workout = workoutFromSets(sets ?? [], { id: newId(), day, title, diarySessionId, now, newId, legacyOf: (id) => REGISTRY_TO_LEGACY[id] })
+        if (workout && !workoutSchema.safeParse(workout).success) return false
         return commitStore({
           ...current,
           athletes: current.athletes.map((a) => a === athlete ? {

@@ -12,6 +12,7 @@ import {
   window as diaryWindow,
 } from '../src/domain/diary'
 import type { StoredDiaryEntry } from '../src/lib/store/localStore'
+import { mergeSeries, seriesRows } from '../src/lib/supabase/series'
 
 /**
  * Das Tagebuch — Schicht S1 aus docs/ausbau.md.
@@ -117,6 +118,50 @@ test.describe('Rechnung, geprüft gegen den Testbericht v4.0.0', () => {
 })
 
 test.describe('Schema', () => {
+  test('sieben und acht protokollierte Einheiten bleiben beim Laden am selben Tag vollständig', () => {
+    const day = '2026-10-12'
+    for (const count of [7, 8]) {
+      const store = emptyData()
+      const sessions = Array.from({ length: count }, (_, index) => session(10 + index, index + 1))
+      store.athletes[0].diary = [entry(day, { weightKg: 80, note: 'Tagesnotiz', sessions })]
+
+      const loaded = parseStoredData(JSON.parse(JSON.stringify(store)))
+
+      expect(loaded.report.quarantine).toEqual([])
+      expect(loaded.data?.athletes[0].diary).toEqual(store.athletes[0].diary)
+      expect(loadSum(loaded.data!.athletes[0].diary, day, 1)).toBe(count === 7 ? 392 : 528)
+    }
+  })
+
+  test('Version 50 mit vorhandenem Rohwert und die v48-Chronik behalten dieselbe Tageszeile', () => {
+    const day = '2026-10-12'
+    const current = emptyData()
+    const fullDay = entry(day, { weightKg: 80, note: 'Tagesnotiz', sessions: Array.from({ length: 8 }, (_, i) => session(10 + i, 5)) })
+    current.athletes[0].diary = [fullDay]
+    const loaded = parseStoredData({ ...current, version: 50 })
+    expect(loaded.report).toMatchObject({ migratedFrom: 50, quarantine: [] })
+    expect(loaded.data?.version).toBe(CURRENT_SCHEMA_VERSION)
+    expect(loaded.data?.athletes[0].diary).toEqual([fullDay])
+
+    const rows = seriesRows(loaded.data!.athletes[0])
+    const first = mergeSeries(emptyData().athletes[0], rows)
+    const again = mergeSeries(first.athlete, rows)
+    expect(first).toMatchObject({ athlete: { diary: [fullDay] }, changed: 1 })
+    expect(again).toEqual({ athlete: first.athlete, changed: 0 })
+    expect(loadSum(again.athlete.diary, day, 1)).toBe(540)
+  })
+
+  test('auch in einem vollen Tag bleibt ungültige Anstrengung mit Rohwert in Quarantäne', () => {
+    const store = emptyData()
+    const sessions = Array.from({ length: 8 }, (_, i) => session(10 + i, i === 7 ? 11 : 5))
+    const fullDay = entry('2026-10-12', { note: 'Tagesnotiz', sessions })
+    store.athletes[0].diary = [fullDay]
+    const loaded = parseStoredData(store)
+    expect(loaded.data?.athletes[0].diary).toEqual([])
+    expect(loaded.report.quarantine).toEqual([expect.objectContaining({ kind: 'diary', raw: fullDay })])
+    expect(loaded.report.quarantine[0].reason).toContain('sessions.7.rpe')
+  })
+
   test('ein Bestand der Version 19 bekommt ein leeres Tagebuch — nicht ein erfundenes', () => {
     const old = { ...emptyData(), version: 19 } as any
     delete old.athletes[0].diary

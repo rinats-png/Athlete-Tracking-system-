@@ -27,7 +27,7 @@ const COUNTED: Partial<Record<keyof AppDataValue, (args: unknown[], result: unkn
   recordForGroup: (args, result) => ['group_test_recorded', { slug: String(args[0] ?? ''), athletes: typeof result === 'number' ? result : 0 }],
   deleteResult: () => ['result_deleted', {}],
   saveDiaryEntry: () => ['diary_saved', {}],
-  saveWorkout: () => ['workout_saved', {}],
+  saveWorkout: (_args, result) => result ? ['workout_saved', {}] : null,
   saveMeal: () => ['meal_saved', {}],
   saveDecision: () => ['decision_saved', {}],
   addObservation: (args) => ['observation_saved', { kind: String((args[0] as { key?: string })?.key ?? '') }],
