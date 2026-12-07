@@ -11,6 +11,7 @@ import { pick } from '@/i18n/pick'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { GOAL_KEYS, type GoalKey } from '@/lib/store/schema'
 import { cn } from '@/lib/utils'
+import { GoalFocusEditor } from './GoalFocusEditor'
 
 /** Ziel (Konzept §3, Schritt 5) — änderbar, abwählbar, ohne Folgen für Messwerte. */
 export function GoalPanel() {
@@ -66,6 +67,7 @@ export function GoalPanel() {
           </div>
         </div>
       )}
+      <GoalFocusEditor key={activeAthleteId} />
     </Panel>
   )
 }

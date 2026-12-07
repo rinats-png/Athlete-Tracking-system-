@@ -125,6 +125,7 @@ export interface CoachInput {
   gear?: string[]
   gearKnown?: boolean
   minutesPerSession?: number | null
+  dayMinutes?: readonly { day: number; minutes: number }[]
   allowedDays?: number[] | null
   /** Wochen und Übungen für den Abgleich bei angegebener Ausstattung. */
   planWeeks?: Record<string, PlanWeek[]> | null
@@ -200,6 +201,8 @@ export function coachRecommendation(input: CoachInput): CoachResult {
   const weeksToEvent = daysToEvent != null ? Math.floor(daysToEvent / 7) : null
   const wanted: 'event' | 'base' = daysToEvent != null && daysToEvent <= EVENT_PHASE_WEEKS * 7 ? 'event' : 'base'
   const gear = input.gear ?? []
+  const dayMinutes = new Map((input.dayMinutes ?? [])
+    .filter(({ day }) => input.allowedDays?.includes(day)).map(({ day, minutes }) => [day, minutes]))
 
   const candidates: (PlanRecommendation & { penalty: number })[] = []
   for (const plan of input.plans) {
@@ -233,14 +236,24 @@ export function coachRecommendation(input: CoachInput): CoachResult {
         else warnings.push({ code: 'gear_missing', params: { n: m } })
       }
     }
-    if (input.minutesPerSession != null) {
-      const documentedMinutes = sessions.map((session) => session.items.reduce((total, item) =>
-        total + (item.kind === 'conditioning' ? item.duration_min ?? 0 : 0), 0))
-      const longest = Math.max(0, ...documentedMinutes)
-      if (longest > input.minutesPerSession) {
-        warnings.push({ code: 'minutes_over', params: { n: longest, have: input.minutesPerSession } })
-      } else if (!sessions.length || sessions.some((session) => !session.items.length || session.items.some((item) => item.kind !== 'conditioning' || item.duration_min == null))) {
-        warnings.push({ code: 'minutes_unknown', params: {} })
+    if (input.minutesPerSession != null || dayMinutes.size > 0) {
+      if (!sessions.length) warnings.push({ code: 'minutes_unknown', params: {} })
+      else {
+        let unknown = false
+        let over: { n: number; have: number } | null = null
+        for (const session of sessions) {
+          const day = PLAN_WEEKDAY[session.day]
+          const budget = (day == null ? undefined : dayMinutes.get(day)) ?? input.minutesPerSession
+          if (budget == null) continue
+          const documentedMinutes = session.items.reduce((total, item) =>
+            total + (item.kind === 'conditioning' ? item.duration_min ?? 0 : 0), 0)
+          if (documentedMinutes > budget && (!over || documentedMinutes - budget > over.n - over.have)) {
+            over = { n: documentedMinutes, have: budget }
+          }
+          if (!session.items.length || session.items.some((item) => item.kind !== 'conditioning' || item.duration_min == null)) unknown = true
+        }
+        if (over) warnings.push({ code: 'minutes_over', params: over })
+        else if (unknown) warnings.push({ code: 'minutes_unknown', params: {} })
       }
     }
     const beginnerPlan = plan.levelClass === 'beginner'

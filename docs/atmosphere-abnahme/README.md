@@ -1,6 +1,6 @@
 # KYDON ATMOSPHERE · Abnahme zur unabhängigen Prüfung
 
-**Ausgangsstand der Abnahme:** `9bc198d431d158727341a9be8fe00dde968bff45` im Branch `design/kydon-atmosphere`. Die Soll-Ist-Matrix belegt die damalige Abnahme. Für den Fortschritt der Weiterentwicklung gelten die [Arbeitsliste R01–R38](offene-arbeit.md) und die neuen Abschnitte der [Prüfprotokolle](pruefprotokolle.md).
+**Ausgangsstand der Abnahme:** `9bc198d431d158727341a9be8fe00dde968bff45` im Branch `design/kydon-atmosphere`. Die Soll-Ist-Matrix weist Ausgangsbelege und die Weiterentwicklung ab `80781b6` aus. Den aktuellen Stand belegen die [Arbeitsliste R01–R38](offene-arbeit.md) und die neuen Abschnitte der [Prüfprotokolle](pruefprotokolle.md).
 
 ## Bericht und Prüfunterlagen
 
@@ -14,7 +14,7 @@
 | [Prüfprotokolle](pruefprotokolle.md) | Versionierte Buildbelege, ursprüngliche Prüfläufe, unabhängiger Wiederlauf und Grenzen |
 | [Unabhängige Regression R33](r33-regression.md) | Vorher-Vergleich, reproduzierte Testfehler und gezielt nachgeprüfte Korrekturen |
 | [Medienbericht](../kydon-atmosphere-medien.md) · [Medienregister](../atmosphere-medien.csv) | Herkunft, Verwendungszweck und ausstehende Freigaben |
-| [Lehrmedien-Pilot](medienpilot.md) | 20 Motive mit Vorbereitung für Aufnahme, Rechte und Fachprüfung |
+| [Lehrmedien-Pilot](medienpilot.md) · [Testprotokoll-Review](protokollreview.md) | Motive für Aufnahme, Rechte und Fachprüfung. Abgeleitetes Inventar für alle 160 Tests. |
 | [Sync-Vertrag und Prüfsetup](sync-vertrag.md) | Bestehender Abgleich, Verträglichkeit und Voraussetzungen für die Freigabe neuer Daten |
 | [Download- und Kaltstartmessung](downloadgroesse.md) | Archivgröße, gerenderter Erstaufruf und separat quantifizierter Offline-Cache |
 

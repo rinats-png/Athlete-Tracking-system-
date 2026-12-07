@@ -10,13 +10,23 @@
  */
 const AUTH_KEY = 'kydon.auth'
 
-export function hasStoredSession(): boolean {
+function storedSession() {
   try {
     const raw = localStorage.getItem(AUTH_KEY)
-    if (!raw) return false
-    const parsed = JSON.parse(raw) as { access_token?: unknown; refresh_token?: unknown } | null
-    return typeof parsed?.access_token === 'string' || typeof parsed?.refresh_token === 'string'
+    if (!raw) return null
+    const parsed = JSON.parse(raw) as { access_token?: unknown; refresh_token?: unknown; user?: { id?: unknown } } | null
+    return typeof parsed?.access_token === 'string' || typeof parsed?.refresh_token === 'string' ? parsed : null
   } catch {
-    return false
+    return null
   }
+}
+
+export function hasStoredSession(): boolean {
+  return storedSession() != null
+}
+
+/** Scope local UI or pending work to the account that created it. This is not authorization. */
+export function storedUserId(): string | null {
+  const id = storedSession()?.user?.id
+  return typeof id === 'string' && id.length > 0 ? id : null
 }

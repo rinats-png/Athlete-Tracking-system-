@@ -265,12 +265,20 @@ function scheduledMinutes(day: string, time: string | null, duration: number | n
   return [start, start + duration]
 }
 
+export type CalendarSlot = { date: string; time: string | null; durationMin: number | null }
+
+export function slotsOverlap(a: CalendarSlot, b: CalendarSlot): boolean {
+  const first = scheduledMinutes(a.date, a.time, a.durationMin)
+  const second = scheduledMinutes(b.date, b.time, b.durationMin)
+  return first != null && second != null && first[0] < second[1] && second[0] < first[1]
+}
+
 /**
  * Hinweise zu einem Zieltag, bevor jemand verschiebt — sie sperren nicht, sie
  * sagen, worauf zu achten ist: zwei harte Tage hintereinander, zu nah am
  * Wettkampf, ein voller Tag, ein Tag außerhalb des Blocks.
  */
-export function moveWarnings(block: StoredTrainingBlock, sessionId: string, planned: string, to: string, time?: string | null): MoveWarning[] {
+export function moveWarnings(block: StoredTrainingBlock, sessionId: string, planned: string, to: string, time?: string | null, external: CalendarSlot[] = []): MoveWarning[] {
   const all = occurrences(block)
   const self = all.find((o) => o.session.id === sessionId && o.planned === planned)
   if (!self) return []
@@ -281,11 +289,9 @@ export function moveWarnings(block: StoredTrainingBlock, sessionId: string, plan
   if (block.eventDay && dayNum(to) <= dayNum(block.eventDay) && near(block.eventDay, self.session.highIntensity ? 2 : 0)) out.push('event_close')
   if (others.filter((o) => o.date === to).length >= 2) out.push('crowded')
   if (to < block.startDay || to > blockEndDay(block)) out.push('outside_block')
-  const slot = scheduledMinutes(to, time === undefined ? self.time : time, self.session.plannedDurationMin)
-  if (slot && others.some((o) => {
-    const other = scheduledMinutes(o.date, o.time, o.session.plannedDurationMin)
-    return other && slot[0] < other[1] && other[0] < slot[1]
-  })) out.push('overlap')
+  const slot: CalendarSlot = { date: to, time: time === undefined ? self.time : time, durationMin: self.session.plannedDurationMin }
+  if (others.some((o) => slotsOverlap(slot, { date: o.date, time: o.time, durationMin: o.session.plannedDurationMin })) ||
+    external.some((entry) => slotsOverlap(slot, entry))) out.push('overlap')
   return out
 }
 

@@ -1,4 +1,5 @@
 import { getSupabase } from '@/lib/supabase/client'
+import { storedUserId } from '@/lib/supabase/session'
 import { AI_CONSENT_VERSION } from '../../supabase/functions/_shared/phrase'
 
 /**
@@ -13,37 +14,53 @@ import { AI_CONSENT_VERSION } from '../../supabase/functions/_shared/phrase'
  * Eine neue Fassung des Textes (AI_CONSENT_VERSION) gilt als «nicht gefragt».
  */
 
-const KEY = 'kydon.ai.consent.v1'
+const key = (accountId: string) => `kydon.ai.consent.v1.${accountId}`
 
 export type AiConsentState = 'granted' | 'withdrawn' | 'unset'
+type ConsentRecord = { state: AiConsentState; version: string; at: string; serverPending: boolean }
 
 const listeners = new Set<(s: AiConsentState) => void>()
+const sessionRecords = new Map<string, ConsentRecord | null>()
 
-export function aiConsentState(): AiConsentState {
+function consentRecord(accountId: string): ConsentRecord | null {
+  if (sessionRecords.has(accountId)) return sessionRecords.get(accountId) ?? null
   try {
-    const raw = localStorage.getItem(KEY)
-    if (!raw) return 'unset'
-    const v = JSON.parse(raw) as { state?: string; version?: string }
-    if (v.state === 'withdrawn') return 'withdrawn'
-    return v.state === 'granted' && v.version === AI_CONSENT_VERSION ? 'granted' : 'unset'
+    const raw = localStorage.getItem(key(accountId))
+    return raw ? JSON.parse(raw) as ConsentRecord | null : null
   } catch {
-    return 'unset'
+    return null
   }
 }
 
-function remember(state: AiConsentState, serverPending = false) {
+export function aiConsentState(accountId = storedUserId()): AiConsentState {
+  const record = accountId == null ? null : consentRecord(accountId)
+  if (record?.state === 'withdrawn') return 'withdrawn'
+  return record?.state === 'granted' && record.version === AI_CONSENT_VERSION ? 'granted' : 'unset'
+}
+
+function remember(accountId: string, state: AiConsentState, serverPending = false, at = new Date().toISOString()) {
+  const record = state === 'unset' ? null : { state, version: AI_CONSENT_VERSION, at, serverPending }
   try {
-    if (state === 'unset') localStorage.removeItem(KEY)
-    else localStorage.setItem(KEY, JSON.stringify({ state, version: AI_CONSENT_VERSION, at: new Date().toISOString(), serverPending }))
+    if (record == null) localStorage.removeItem(key(accountId))
+    else localStorage.setItem(key(accountId), JSON.stringify(record))
+    sessionRecords.delete(accountId)
   } catch {
-    /* ohne Speicher wird beim nächsten Mal wieder gefragt */
+    sessionRecords.set(accountId, record)
   }
-  for (const l of listeners) l(state)
+  if (storedUserId() === accountId) for (const l of listeners) l(state)
 }
 
 export function onAiConsentChange(listener: (s: AiConsentState) => void): () => void {
+  const onStorage = ({ key: changed }: StorageEvent) => {
+    const accountId = storedUserId()
+    if (!changed || changed === 'kydon.auth' || (accountId && changed === key(accountId))) listener(aiConsentState(accountId))
+  }
   listeners.add(listener)
-  return () => listeners.delete(listener)
+  window.addEventListener('storage', onStorage)
+  return () => {
+    listeners.delete(listener)
+    window.removeEventListener('storage', onStorage)
+  }
 }
 
 /**
@@ -51,20 +68,31 @@ export function onAiConsentChange(listener: (s: AiConsentState) => void): () => 
  * eine Einwilligung, die nur im Browser steht, liesse sich nicht belegen.
  */
 export async function grantAiConsent(ageConfirmed: boolean): Promise<boolean> {
-  if (!ageConfirmed) return false
+  const userId = storedUserId()
+  if (!ageConfirmed || !userId) return false
+  const at = new Date().toISOString()
+  const laterWithdrawal = () => {
+    const record = consentRecord(userId)
+    return record?.state === 'withdrawn' && record.at >= at ? record : null
+  }
   try {
     const supabase = await getSupabase()
     if (!supabase) return false
     const { data: auth } = await supabase.auth.getUser()
-    const userId = auth.user?.id
-    if (!userId) return false
+    if (auth.user?.id !== userId || storedUserId() !== userId || laterWithdrawal()) return false
     const { error } = await supabase.from('ai_consents').upsert(
-      { user_id: userId, version: AI_CONSENT_VERSION, granted_at: new Date().toISOString(), withdrawn_at: null, age_confirmed: true },
+      { user_id: userId, version: AI_CONSENT_VERSION, granted_at: at, withdrawn_at: null, age_confirmed: true },
       { onConflict: 'user_id' },
     )
     if (error) return false
-    remember('granted')
-    return true
+    const revoked = laterWithdrawal()
+    if (revoked) {
+      remember(userId, 'withdrawn', true, revoked.at)
+      void sendWithdrawal(userId, revoked.at)
+      return false
+    }
+    remember(userId, 'granted', false, at)
+    return storedUserId() === userId
   } catch {
     return false
   }
@@ -76,21 +104,29 @@ export async function grantAiConsent(ageConfirmed: boolean): Promise<boolean> {
  * Rückgabe: ob er auch auf dem Server steht.
  */
 export async function withdrawAiConsent(): Promise<boolean> {
-  remember('withdrawn', true)
-  const ok = await sendWithdrawal()
-  if (ok) remember('withdrawn', false)
-  return ok
+  const userId = storedUserId()
+  if (!userId) return false
+  const at = new Date().toISOString()
+  remember(userId, 'withdrawn', true, at)
+  return sendWithdrawal(userId, at)
 }
 
-async function sendWithdrawal(): Promise<boolean> {
+const withdrawing = (userId: string, at: string) => {
+  const record = consentRecord(userId)
+  return record?.state === 'withdrawn' && record.serverPending && record.at === at
+}
+
+async function sendWithdrawal(userId: string, at: string): Promise<boolean> {
   try {
     const supabase = await getSupabase()
     if (!supabase) return false
     const { data: auth } = await supabase.auth.getUser()
-    const userId = auth.user?.id
-    if (!userId) return false
-    const { error } = await supabase.from('ai_consents').update({ withdrawn_at: new Date().toISOString() }).eq('user_id', userId).is('withdrawn_at', null)
-    return !error
+    if (auth.user?.id !== userId || storedUserId() !== userId || !withdrawing(userId, at)) return false
+    const { error } = await supabase.from('ai_consents').update({ withdrawn_at: at })
+      .eq('user_id', userId).is('withdrawn_at', null).lte('granted_at', at)
+    if (error) return false
+    if (withdrawing(userId, at)) remember(userId, 'withdrawn', false, at)
+    return true
   } catch {
     return false
   }
@@ -98,16 +134,12 @@ async function sendWithdrawal(): Promise<boolean> {
 
 /** Ein Widerruf, der den Server noch nicht erreicht hat, wird nachgetragen. */
 export async function retryPendingWithdrawal(): Promise<void> {
-  try {
-    const raw = localStorage.getItem(KEY)
-    if (!raw || !(JSON.parse(raw) as { serverPending?: boolean }).serverPending) return
-  } catch {
-    return
-  }
-  if (await sendWithdrawal()) remember('withdrawn', false)
+  const userId = storedUserId()
+  const record = userId == null ? null : consentRecord(userId)
+  if (userId && record?.state === 'withdrawn' && record.serverPending) await sendWithdrawal(userId, record.at)
 }
 
 /** Der Server kennt keine gültige Einwilligung (neue Fassung, anderes Gerät): neu fragen. */
-export function forgetAiConsent(): void {
-  if (aiConsentState() === 'granted') remember('unset')
+export function forgetAiConsent(userId: string): void {
+  if (storedUserId() === userId && aiConsentState(userId) === 'granted') remember(userId, 'unset')
 }

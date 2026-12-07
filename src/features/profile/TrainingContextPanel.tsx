@@ -13,7 +13,7 @@ export function TrainingContextPanel() {
     <Panel>
       <PanelHeader title={t('atmosphere.context.title')} subtitle={t('atmosphere.context.body')} />
       <div className="space-y-3 px-4 py-4">
-        <TrainingContextFields value={trainingContext ?? EMPTY_TRAINING_CONTEXT} onChange={saveTrainingContext} />
+        <TrainingContextFields value={trainingContext ?? EMPTY_TRAINING_CONTEXT} onChange={saveTrainingContext} dailySlots />
         <Button asChild size="sm"><Link to="/tests#test-equipment">{t('tests.equipmentFilter')}</Link></Button>
       </div>
     </Panel>

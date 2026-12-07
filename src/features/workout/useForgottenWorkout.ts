@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { isForgotten } from '@/domain/activeWorkout'
-import { readActiveWorkout, onActiveWorkoutChange } from '@/lib/activeWorkout'
+import { HYROX_STATION_PATH, isForgotten, lastActivity, pauseWorkout } from '@/domain/activeWorkout'
+import { readActiveWorkout, onActiveWorkoutChange, writeActiveWorkout } from '@/lib/activeWorkout'
 import { useAppData } from '@/lib/store/AppDataProvider'
 
 /**
@@ -21,6 +21,15 @@ export function useForgottenWorkout(): void {
     const check = () => {
       const w = readActiveWorkout()
       if (busy || !w || !isForgotten(w, Date.now())) return
+      if (w.path === HYROX_STATION_PATH) {
+        // Bestätigte Zwischenzeiten bleiben als Entwurf für den Abschluss erhalten.
+        if (w.pausedAt == null) {
+          busy = true
+          writeActiveWorkout(pauseWorkout(w, lastActivity(w)))
+          busy = false
+        }
+        return
+      }
       busy = true
       void import('./saveForgotten')
         .then((m) => m.saveForgotten(w, (x, opts) => save.current(x, opts)))

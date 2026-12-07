@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/Button'
 import { aiConsentState, grantAiConsent, onAiConsentChange, retryPendingWithdrawal, withdrawAiConsent, type AiConsentState } from '@/lib/aiConsent'
 import { phraseEnabled } from '@/lib/supabase/phrase'
+import { storedUserId } from '@/lib/supabase/session'
 
 /**
  * Die Frage nach der Einwilligung — bevor zum ersten Mal etwas an den Anbieter
@@ -75,7 +76,7 @@ export function AiConsentSetting() {
     <div className="text-[13px] leading-relaxed" data-testid="ai-setting">
       <p className="font-medium">{t('aiConsent.settingTitle')}</p>
       <p className="mt-1 text-ink-muted" data-testid="ai-setting-state">{t(`aiConsent.state.${state}`)}</p>
-      {state === 'granted' ? (
+      {(state === 'granted' || (state === 'unset' && storedUserId() && !asking)) && (
         <Button
           type="button"
           variant="outline"
@@ -86,13 +87,14 @@ export function AiConsentSetting() {
         >
           {t('aiConsent.withdrawButton')}
         </Button>
-      ) : asking ? (
+      )}
+      {state !== 'granted' && (asking ? (
         <AiConsentPanel onDone={() => setAsking(false)} />
       ) : (
-        <Button type="button" variant="outline" size="sm" className="mt-2" data-testid="ai-ask" onClick={() => setAsking(true)}>
+        <Button type="button" variant="outline" size="sm" className="mr-2 mt-2" data-testid="ai-ask" onClick={() => setAsking(true)}>
           {t('aiConsent.grantButton')}
         </Button>
-      )}
+      ))}
       {serverMissed && state === 'withdrawn' && <p className="mt-2 text-ink-secondary">{t('aiConsent.withdrawnLocal')}</p>}
     </div>
   )

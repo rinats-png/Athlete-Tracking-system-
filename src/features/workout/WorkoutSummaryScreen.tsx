@@ -12,6 +12,8 @@ import { formatNumber } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { cn } from '@/lib/utils'
 import { TimedBlockResults } from './TimedBlockResults'
+import { RoutinePlanActual } from '@/features/plan/RoutineResultCard'
+import type { RoutineBlockDraft } from '@/domain/freeRoutine'
 import type { RoutineResult } from '@/lib/store/routineTemplateSchema'
 import './workout-terra.css'
 
@@ -41,6 +43,7 @@ export interface SummaryState {
   manualDuration?: boolean
   timeCapReached?: boolean
   timedBlocks?: RoutineResult['timedBlocks']
+  routinePlan?: { planned: RoutineBlockDraft[]; strengthBlocks: RoutineResult['strengthBlocks'] }
   back: string
 }
 
@@ -81,6 +84,10 @@ export function WorkoutSummaryScreen() {
       </div>
 
       {s.timeCapReached && <p className="mt-3 text-sm font-semibold text-warning">{t('atmosphereWorkout.capReached')}</p>}
+      {s.routinePlan && <Panel className="mt-4">
+        <PanelHeader title={t('atmosphereWorkout.routineCompare')} />
+        <RoutinePlanActual {...s.routinePlan} timedBlocks={s.timedBlocks ?? []} />
+      </Panel>}
       {s.timedBlocks && s.timedBlocks.length > 0 && (
         <Panel className="mt-4" data-testid="summary-blocks">
           <PanelHeader title={t('atmosphereWorkout.blocks')} />

@@ -1,7 +1,9 @@
 import { expect, test, type Page } from '@playwright/test'
-import { amendBenchmark, comparableAttempts, scoreFor, type BenchmarkAttempt, type BenchmarkProtocol, type WorkoutBenchmark } from '../src/domain/workoutBenchmarks'
+import { amendBenchmark, comparableAttempts, routineRetestProposal, scoreFor, type BenchmarkAttempt, type BenchmarkProtocol, type WorkoutBenchmark } from '../src/domain/workoutBenchmarks'
 import { HYROX_SEGMENTS, baselineFromSimulation, observedRaceTotal, type RaceBaseline } from '../src/domain/competitionLab'
+import { routineClockBlock, type RoutineTemplate, type RoutineVersion } from '../src/domain/freeRoutine'
 import { CURRENT_SCHEMA_VERSION, emptyData, parseAthlete, parseStoredData } from '../src/lib/store/schema'
+import type { RoutineResult } from '../src/lib/store/routineTemplateSchema'
 import { emptyCompetitionLab, workoutBenchmarkSchema } from '../src/lib/store/workoutBenchmarkSchema'
 import { ATHLETE_DOCUMENT_SCHEMA_VERSION, mergeSeries, stripSeries } from '../src/lib/supabase/series'
 import { EMPTY_TRAINING_CONTEXT } from '../src/lib/store/trainingContextSchema'
@@ -19,6 +21,14 @@ const makeAttempt = (day: number, patch: Partial<BenchmarkAttempt> = {}): Benchm
 const makeBenchmark = (attempts: BenchmarkAttempt[] = []): WorkoutBenchmark => ({
   id: 'benchmark-1', title: 'Teststrecke', disciplineId: null, retestOn: null, updatedAt: instant, protocols: [protocol], attempts,
 })
+const timedRoutine: RoutineTemplate = { id: 'timed-routine', title: 'Vergleich Timer', blocks: [routineClockBlock('fortime')] }
+const proposalVersion: RoutineVersion = { ...timedRoutine, id: 'timed-version', routineId: timedRoutine.id, ordinal: 1, createdAt: instant }
+const timedProtocol = { ...protocol, routine: timedRoutine }
+const timedResult: RoutineResult = {
+  id: 'timed-result', day: '2026-10-12', title: timedRoutine.title, durationMin: 1, rpe: 6, diarySessionId: 'timed-diary',
+  template: { routineId: timedRoutine.id, routineVersionId: proposalVersion.id },
+  timedBlocks: [{ blockIndex: 0, title: 'For Time', seconds: 64, outcome: 'rx', distanceM: null }],
+}
 
 test('Bestwerte und früherer Wert berücksichtigen Fassung, Variante, Bedingungen und Abschluss', () => {
   const ref = makeAttempt(7, { durationSeconds: 75 })
@@ -52,6 +62,23 @@ test('Nur eine Standardänderung erstellt eine neue Protokollversion', () => {
   expect(changed.protocols[1].routine?.blocks[0]).toMatchObject({ kind: 'run', targetM: 200 })
   expect(changed.protocols[0].routine).toBeNull()
   expect(changed.attempts[0].protocolVersion).toBe(1)
+})
+
+test('Retest-Vorschläge verlangen passendes Protokoll und ausdrücklich gewerteten Timer', () => {
+  const proposal = (method: BenchmarkProtocol, result: RoutineResult, version = proposalVersion) =>
+    routineRetestProposal(method, result, [version])
+  expect(proposal(timedProtocol, timedResult)).toMatchObject({
+    fields: { day: '2026-10-12', variant: 'standard', durationSeconds: 64 }, routineVersion: 1,
+  })
+  expect(proposal({ ...timedProtocol, capSeconds: 63 }, timedResult)).toBeNull()
+  expect(proposal({ ...timedProtocol, score: 'load' }, timedResult)).toBeNull()
+  expect(proposal({ ...timedProtocol, score: 'reps' }, timedResult)).toBeNull()
+  expect(proposal(timedProtocol, { ...timedResult, template: undefined })).toBeNull()
+  expect(proposal(timedProtocol, { ...timedResult, timedBlocks: [{ ...timedResult.timedBlocks[0], blockIndex: undefined }] })).toBeNull()
+  expect(proposal(timedProtocol, timedResult, { ...proposalVersion, blocks: [routineClockBlock('amrap')] })).toBeNull()
+  for (const outcome of ['unscored', 'capped', 'dnf'] as const) {
+    expect(proposal(timedProtocol, { ...timedResult, timedBlocks: [{ ...timedResult.timedBlocks[0], outcome }] })).toBeNull()
+  }
 })
 
 test('Rennsumme braucht alle tatsächlichen Wettkampfabschnitte aus einem Eintrag', () => {
@@ -119,6 +146,83 @@ async function enterBenchmarkApp(page: Page, path: string, store = emptyData(), 
   }, { initial: store, session: stubSession(), enableSync: sync })
   await page.goto(path, { waitUntil: 'domcontentloaded' })
 }
+
+test('Retest-Vorschlag wird bewusst übernommen, geprüft und separat gespeichert', async ({ page }) => {
+  const store = emptyData()
+  const athlete = store.athletes[0]
+  athlete.routines = [timedRoutine]
+  athlete.routineVersions = [proposalVersion]
+  athlete.routineHistory = [timedResult]
+  athlete.benchmarks = [{ ...makeBenchmark(), protocols: [timedProtocol] }]
+  await enterBenchmarkApp(page, '/plan/benchmarks', store)
+  await page.getByTestId('benchmark-new-attempt').click()
+  const form = page.getByTestId('benchmark-attempt')
+  const manual = form.locator('[name=durationSeconds]')
+  const source = form.locator('[name=workoutId]')
+  await manual.fill('66')
+  await source.selectOption('routine:timed-result')
+  const proposal = form.getByTestId('benchmark-retest-proposal')
+  await expect(proposal).toContainText('1:04')
+  await expect(manual).toHaveValue('66')
+  await proposal.getByRole('button', { name: 'Werte ins Formular übernehmen' }).click()
+  await expect(manual).toHaveValue('64')
+  await source.selectOption('')
+  await expect(manual).toHaveValue('66')
+  await source.selectOption('routine:timed-result')
+  await proposal.getByRole('button', { name: 'Werte ins Formular übernehmen' }).click()
+  await manual.fill('65')
+  await form.getByRole('button', { name: 'Speichern' }).click()
+  await expect(form).toHaveCount(0)
+  await expect(page.getByTestId('benchmark-best')).toContainText('1:05')
+  await expect(page.getByTestId('benchmark-history').getByRole('listitem')).toHaveCount(1)
+  await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
+  const timeline = page.getByTestId('activity-timeline')
+  await expect(timeline.getByRole('link', { name: /Teststrecke/ })).toHaveCount(1)
+  await timeline.getByRole('link', { name: /Teststrecke/ }).click()
+  await expect(page).toHaveURL(/\/plan\/benchmarks\?benchmark=benchmark-1&attempt=/)
+  await expect(page.getByTestId('benchmark-best')).toContainText('1:05')
+})
+
+test('Aktivitäten verbinden fünf Quellen und zeigen verknüpfte Einheiten einmal', async ({ page }) => {
+  const store = emptyData()
+  const day = '2026-10-12'
+  const athlete = parseAthlete({
+    ...store.athletes[0],
+    routines: [timedRoutine], routineVersions: [proposalVersion], routineHistory: [timedResult],
+    workouts: [{ id: 'linked-workout', title: 'Doppelte Satzansicht', day, diarySessionId: timedResult.diarySessionId, createdAt: instant, updatedAt: instant }],
+    activities: [{ id: 'imported-bike', source: 'gpx', startedAt: instant, day, hour: 10, sport: 'bike', name: 'Synthetische Radausfahrt', movingS: 3600 }],
+    diary: [{ id: 'day', day, createdAt: instant, updatedAt: instant, sessions: [
+      { id: timedResult.diarySessionId, kind: 'strength', durationMin: 20, rpe: 6 },
+      { id: 'manual-diary', kind: 'mobility', durationMin: 30, rpe: null },
+    ] }],
+    results: [{ id: 'timeline-test', testSlug: 'run_5k', performedAt: instant, createdAt: instant, values: {}, metrics: {}, score: 1200 }],
+    benchmarks: [makeBenchmark([makeAttempt(2)])],
+    competitionLab: { ...emptyCompetitionLab(), baselines: [{
+      id: 'timeline-baseline', day, title: 'Synthetische Zwischenzeit', season: '', format: '', division: '', resultId: null,
+      splits: [{ segment: 'run1', source: 'training', seconds: 100, distanceM: 500, loadKg: null, context: '' }],
+    }] },
+    motionEntries: [{ id: 'timeline-video', kind: 'bar_path', measuredAt: instant, createdAt: instant, analysisVersion: '1', unvalidated: true, barPath: { fps: 30, reps: 6 } }],
+  })
+  expect(athlete).not.toBeNull()
+  store.athletes[0] = athlete!
+  await enterBenchmarkApp(page, '/verlauf', store)
+  const timeline = page.getByTestId('activity-timeline')
+  const filter = timeline.getByRole('combobox', { name: 'Aktivitäten filtern' })
+  await expect(timeline.getByRole('listitem')).toHaveCount(7)
+  await expect(timeline.getByText('Doppelte Satzansicht')).toHaveCount(0)
+  await filter.selectOption('training')
+  await expect(timeline.getByRole('listitem')).toHaveCount(3)
+  await expect(timeline.getByRole('link', { name: /Synthetische Radausfahrt/ })).toHaveAttribute('href', '/analyse/laeufe')
+  await filter.selectOption('test')
+  await expect(timeline.getByRole('link')).toHaveAttribute('href', '/ergebnis/timeline-test')
+  await filter.selectOption('competition')
+  await expect(timeline.getByRole('link')).toHaveText(/Synthetische Zwischenzeit/)
+  await filter.selectOption('benchmark')
+  await expect(timeline.getByRole('link')).toHaveAttribute('href', '/plan/benchmarks?benchmark=benchmark-1&attempt=attempt-2')
+  await filter.selectOption('video')
+  await expect(timeline.getByRole('link')).toHaveAttribute('href', '/plan/hantelweg')
+  await expect(timeline.getByRole('link')).toHaveText(/nicht validiert/i)
+})
 
 test('Persönlichen Benchmark anlegen, Retest werten und über Neuladen behalten', async ({ page }) => {
   await enterBenchmarkApp(page, '/plan/benchmarks')

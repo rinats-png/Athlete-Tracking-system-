@@ -2,6 +2,16 @@ import type { TFunction } from 'i18next'
 import { formatNumber } from '@/lib/format'
 import type { MetricReport } from '@/domain/trainingBlock'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
+import type { RoutineBlockDraft } from '@/domain/freeRoutine'
+import type { ClockPreset } from '@/domain/workoutClock'
+
+export const workoutPresetKey = (preset: ClockPreset) => ['e2mom', 'e3mom', 'fortime', 'stopwatch', 'countdown'].includes(preset)
+  ? `atmosphereWorkout.preset.${preset}`
+  : `workout.clock.preset.${preset}`
+
+export function routineBlockTitle(block: RoutineBlockDraft, t: TFunction): string {
+  return block.name.trim() || t(block.kind === 'clock' ? workoutPresetKey(block.preset) : block.kind === 'strength' && block.group ? 'atmosphereWorkout.group' : `atmosphereWorkout.${block.kind}`)
+}
 
 /** Text eines Blocks einer Einheit; gleiche Wörter in Vorschau, Block und Player. */
 export function blockText(b: StoredPlannedSession['blocks'][number], t: TFunction): string {

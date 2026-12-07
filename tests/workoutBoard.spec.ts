@@ -198,6 +198,10 @@ test.describe('Workout board browser', () => {
     await fileInput.setInputFiles({ name: 'whiteboard.png', mimeType: 'image/png', buffer: onePixelPng })
     await expect(image).toBeVisible()
     await expect.poll(() => image.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBe(1)
+    if (await page.evaluate(() => !('TextDetector' in window))) {
+      await expect(page.getByText('Dieser Browser kann Bildtext hier nicht erkennen.', { exact: false })).toBeVisible()
+      await expect(page.getByTestId('workout-board-ocr')).toHaveCount(0)
+    }
     const enlarge = page.getByRole('button', { name: 'Bild vergrößern' })
     await enlarge.click()
     await expect(page.getByTestId('workout-board-photo-preview')).toBeVisible()
@@ -216,6 +220,97 @@ test.describe('Workout board browser', () => {
     await fileInput.setInputFiles({ name: 'whiteboard.txt', mimeType: 'text/plain', buffer: Buffer.from('Run 20 min') })
     await expect(source).toHaveValue('Run 20 min')
     await expect(page.getByTestId('workout-board-file-error')).toHaveCount(0)
+    await expect(page.getByTestId('workout-board-apply')).toBeDisabled()
+
+    await page.getByRole('button', { name: 'Datei entfernen' }).click()
+    await source.fill('Run 21 min')
+    await fileInput.setInputFiles({ name: 'replacement.pdf', mimeType: 'application/pdf', buffer: pdf('Run 22 min') })
+    const extraction = page.getByTestId('workout-board-extraction')
+    await expect(extraction).toContainText('Run 22 min')
+    await expect(source).toHaveValue('Run 21 min')
+    await extraction.getByRole('button', { name: 'Abbrechen' }).click()
+    await expect(extraction).toHaveCount(0)
+    await expect(source).toHaveValue('Run 21 min')
+  })
+
+  test('stages local recognition, preserves manual input and clears removed source data', async ({ page, context, browserName }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'TextDetector', {
+        configurable: true,
+        value: class {
+          detect() { return Promise.resolve([{ rawValue: 'Run 40 min' }, { rawValue: 'EMOM 8 min' }]) }
+        },
+      })
+    })
+    await openGuest(page)
+    await page.goto('/plan/importieren', { waitUntil: 'domcontentloaded' })
+    const source = page.getByTestId('workout-board-text')
+    await expect(source).toBeEditable({ timeout: 20_000 })
+    await expect(page.getByText('Kniebeuge (Back Squat)', { exact: false }).first()).toBeVisible({ timeout: 20_000 })
+    const before = await page.evaluate(() => localStorage.getItem('kydon.data.v1'))
+    const externalRequests: string[] = []
+    page.on('request', (request) => {
+      if (request.url().startsWith('http') && new URL(request.url()).origin !== new URL(page.url()).origin) externalRequests.push(request.url())
+    })
+    // WPE liefert mit setOffline auch bei einem vollständig lokalen File
+    // NotReadableError. HTTP(S) bleibt im Browserlauf trotzdem unterbrochen.
+    if (browserName === 'webkit') await context.route(/^https?:\/\//, (route) => route.abort('internetdisconnected'))
+    else await context.setOffline(true)
+    await page.getByTestId('workout-board-title').fill('Synthetisches OCR-Training')
+    await source.fill('Run 20 min')
+    await page.getByTestId('workout-board-file').setInputFiles({ name: 'board.png', mimeType: 'image/png', buffer: onePixelPng })
+    await page.getByTestId('workout-board-ocr').click()
+    const extraction = page.getByTestId('workout-board-extraction')
+    await expect(extraction).toContainText('Run 40 min')
+    await expect(source).toHaveValue('Run 20 min')
+    await page.getByRole('button', { name: 'Datei entfernen' }).click()
+    await expect(extraction).toHaveCount(0)
+    await expect(source).toHaveValue('Run 20 min')
+
+    await page.getByTestId('workout-board-file').setInputFiles({ name: 'board.png', mimeType: 'image/png', buffer: onePixelPng })
+    await page.getByTestId('workout-board-ocr').click()
+    await extraction.getByRole('button', { name: 'Ins Textfeld übernehmen' }).click()
+    await expect(source).toHaveValue('Run 40 min\nEMOM 8 min')
+    await source.fill('Run 41 min')
+    await page.getByTestId('workout-board-review').click()
+    await page.getByTestId('workout-board-confirm').check()
+    await expect(page.getByTestId('workout-board-apply')).toBeEnabled()
+    await page.getByRole('button', { name: 'Datei entfernen' }).click()
+    await expect(source).toHaveValue('')
+    await expect(page.getByTestId('workout-board-apply')).toBeDisabled()
+    expect(await page.evaluate(() => localStorage.getItem('kydon.data.v1'))).toEqual(before)
+    expect(externalRequests).toEqual([])
+  })
+
+  test('quarantines late OCR results after an attachment is replaced', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'TextDetector', {
+        configurable: true,
+        value: class {
+          detect() {
+            return new Promise((resolve) => {
+              Object.assign(window, { finishOcr: () => resolve([{ rawValue: 'Run 90 min' }]) })
+            })
+          }
+        },
+      })
+    })
+    await openGuest(page)
+    await page.goto('/plan/importieren', { waitUntil: 'domcontentloaded' })
+    const file = page.getByTestId('workout-board-file')
+    await file.setInputFiles({ name: 'board.png', mimeType: 'image/png', buffer: onePixelPng })
+    await page.getByTestId('workout-board-ocr').click()
+    await expect(page.getByText('Das Bild wird auf diesem Gerät gelesen …')).toBeVisible()
+    await file.setInputFiles({ name: 'board.txt', mimeType: 'text/plain', buffer: Buffer.from('Run 30 min') })
+    const source = page.getByTestId('workout-board-text')
+    await expect(source).toHaveValue('Run 30 min')
+    await page.evaluate(() => {
+      const { finishOcr } = window as Window & { finishOcr?: () => void }
+      if (!finishOcr) throw new Error('Die Erkennung wurde noch nicht gestartet')
+      finishOcr()
+    })
+    await expect(page.getByTestId('workout-board-extraction')).toHaveCount(0)
+    await expect(source).toHaveValue('Run 30 min')
     await expect(page.getByTestId('workout-board-apply')).toBeDisabled()
   })
 })

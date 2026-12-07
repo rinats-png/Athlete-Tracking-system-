@@ -1,5 +1,9 @@
 {
   "benchmarkTraining": {
+    "retestProposal": "Forslag fra din rutine · Version {{version}}",
+    "retestProposalHint": "Kontrollér værdien, varianten og de faktiske forhold, før du gemmer.",
+    "retestProposalUse": "Kopiér værdierne til formularen",
+    "retestProposalCopied": "Værdierne er klar til kontrol i formularen.",
     "title": "Personlige benchmarks",
     "intro": "Fastlæg protokollen, og sammenlign dine resultater under samme forhold.",
     "new": "Opret benchmark",
@@ -66,6 +70,13 @@
     }
   },
   "competitionLab": {
+    "stationPlayer": {
+      "title": "HYROX-stopur",
+      "help": "Registrér løbe- og stationstider under træningen. Kontrollér mellemtiderne, og tilføj de afstande eller vægte, du brugte, før du gemmer.",
+      "record": "Registrér mellemtid",
+      "skip": "Spring afsnit over",
+      "review": "Kontrollér mellemtider"
+    },
     "gearMissing": "Der mangler udstyr til denne testprotokol.",
     "intro": "Planlæg forberedelsen, og gem målinger og deres forhold.",
     "profile": "Konkurrenceprofil",
@@ -115,6 +126,15 @@
     "loggedSessions": "Pas registreret: {{count}}"
   },
   "workoutBoard": {
+    "ocrStart": "Genkend tekst på foto",
+    "ocrLoading": "Billedet læses på denne enhed …",
+    "ocrUnavailable": "Tekstgenkendelse er ikke tilgængelig i denne browser. Skriv teksten af fra forhåndsvisningen.",
+    "ocrEmpty": "Ingen tekst genkendt. Du kan skrive teksten af fra forhåndsvisningen.",
+    "ocrFailed": "Billedet kunne ikke læses pålideligt. Du kan indtaste teksten nedenfor.",
+    "ocrLimit": "Den genkendte tekst overskrider grænsen. Skriv de relevante linjer af fra forhåndsvisningen.",
+    "ocrReview": "Genkendt tekst. Kontrollér rækkefølge, enheder og alle tal.",
+    "fileReview": "Filens tekst kan erstatte det, du har indtastet.",
+    "useExtracted": "Brug i tekstfeltet",
     "open": "Importér træningspas",
     "sourceTitle": "Træningsgrundlag",
     "private": "Kildefilen og originalteksten bliver på denne enhed. Gennemgå indholdet for at åbne en redigerbar kladde.",
@@ -164,6 +184,21 @@
       "strength": "Styrkeblok",
       "clock": "Blok med tidtagning",
       "run": "Løbeblok"
+    }
+  },
+  "activityTimeline": {
+    "title": "Aktiviteter",
+    "filter": "Filtrér aktiviteter",
+    "empty": "Der er endnu ingen poster for dette valg.",
+    "more": "Vis ældre aktiviteter",
+    "imported": "Importeret",
+    "categories": {
+      "all": "Alle",
+      "training": "Træning",
+      "test": "Test",
+      "benchmark": "Benchmarks",
+      "competition": "Konkurrence",
+      "video": "Videoanalyse"
     }
   },
   "terraPlanning": {
@@ -3712,6 +3747,21 @@
     }
   },
   "cal": {
+    "external": {
+      "title": "Eksternt pas",
+      "add": "Tilføj eksternt pas",
+      "local": "Aftalen gemmes på denne enhed. Gennemført træning registreres i dagbogen.",
+      "name": "Passets navn",
+      "date": "Dato",
+      "time": "Tidspunkt",
+      "duration": "Varighed (min)",
+      "skip": "Spring passet over",
+      "skipped": "Sprunget over",
+      "copy": "Kopiér aftale",
+      "removed": "”{{title}}” blev fjernet.",
+      "conflict": "Overlapper med {{names}}.",
+      "saveError": "Aftalen kunne ikke gemmes."
+    },
     "title": "Plankalender",
     "intro": "Dine pas med dato. Tryk eller træk og vælg en dag — flyt enkelte pas frit, også mellem uger.",
     "view": "Visning",
@@ -5322,6 +5372,20 @@
     "sessions": "Træningspas om ugen"
   },
   "atmosphereWorkout": {
+    "routineImport": "Åbn skabelonfil",
+    "routineExport": "Gem skabelon som fil",
+    "routineImportError": "Filen indeholder ikke en understøttet KYDON-rutine.",
+    "routineSets_one": "{{count}} sæt",
+    "routineSets_other": "{{count}} sæt",
+    "routineVersion": "Version {{version}}",
+    "routineVersions": "Tidligere versioner",
+    "routineLoadVersion": "Åbn i editoren",
+    "routineOtherAthlete": "Dette pas tilhører en anden atletprofil. Vælg den profil for at fortsætte.",
+    "routineCompare": "Mål og resultater",
+    "routineTarget": "Mål",
+    "routineActual": "Registreret",
+    "changeRpe": "Redigér anstrengelse",
+    "rpeSaveError": "Ændringen kunne ikke gemmes.",
     "copyTemplate": "Kopiér skabelon",
     "copyName": "Kopi · {{name}}",
     "intervalOverflow": "Nogle opgaver ligger efter det sidste interval. Alle opgaver skal passe inden for de planlagte runder, før du kan gemme.",
@@ -5380,6 +5444,38 @@
       "fortime": "For Time",
       "stopwatch": "Stopur",
       "countdown": "Nedtælling"
+    }
+  },
+  "goalFocus": {
+    "changeHistoryLimit": "Ændringen vil overskride grænsen for versionshistorikken og kan ikke anvendes.",
+    "lastTest": "Seneste måling den {{date}}",
+    "saveError": "Dit mål kunne ikke gemmes. Prøv igen.",
+    "sessionTitle": "Dagens træning",
+    "planned": "Planlagt varighed",
+    "recorded": "Logget varighed",
+    "reportedFeedback": "Din oplevelse af belastningen: {{score}} ud af 5",
+    "title": "Træningsmål",
+    "hint": "Sæt målene i prioriteret rækkefølge. Du kan forbedre et resultat eller bevare din præstation. Rækkefølgen ændrer ikke din plan.",
+    "noSport": "Vælg først en sportsgren, eller sæt en målværdi for en test.",
+    "text": "Hvad vil du forbedre eller bevare?",
+    "suggest": "Find oplysninger i teksten",
+    "choose": "Vælg manuelt",
+    "review": "Gennemgå målet",
+    "whichTest": "Hvilken test vil du bruge til at følge målet?",
+    "whichIntent": "Hvad vil du opnå?",
+    "local": "Gennemgå dit valg. Din tekst bliver i formularen. Gem for at bekræfte det valgte mål.",
+    "intent": {
+      "improve": "Forbedre",
+      "maintain": "Bevare"
+    },
+    "moveUp": "Hæv prioriteten for {{test}}",
+    "moveDown": "Sænk prioriteten for {{test}}",
+    "remove": "Fjern {{test}}",
+    "dailySlots": "Tid for hver ugedag",
+    "dailySlotsHint": "En tom dag bruger det generelle tidsbudget. Dage, der allerede er optaget, er undtaget.",
+    "words": {
+      "improve": "forbedre|øge|hurtigere|stærkere",
+      "maintain": "bevare|fastholde|vedligeholde"
     }
   },
   "intelligence": {

@@ -1,5 +1,9 @@
 {
   "benchmarkTraining": {
+    "retestProposal": "Forslag fra rutinen din · Versjon {{version}}",
+    "retestProposalHint": "Kontroller verdien, varianten og de faktiske forholdene før du lagrer.",
+    "retestProposalUse": "Kopier verdiene inn i skjemaet",
+    "retestProposalCopied": "Verdiene er klare til gjennomgang i skjemaet.",
     "title": "Personlige referansetreninger",
     "intro": "Fastsett protokollen og sammenlign resultatene dine under like forhold.",
     "new": "Opprett referansetrening",
@@ -66,6 +70,13 @@
     }
   },
   "competitionLab": {
+    "stationPlayer": {
+      "title": "HYROX-stoppeklokke",
+      "help": "Registrer løpe- og stasjonstider under trening. Kontroller mellomtidene og legg til avstandene eller vektene du brukte før du lagrer.",
+      "record": "Registrer mellomtid",
+      "skip": "Hopp over del",
+      "review": "Kontroller mellomtider"
+    },
     "gearMissing": "Det mangler utstyr til denne testprotokollen.",
     "intro": "Planlegg forberedelsene og dokumenter målinger og forhold.",
     "profile": "Konkurranseprofil",
@@ -115,6 +126,15 @@
     "loggedSessions": "Økter registrert: {{count}}"
   },
   "workoutBoard": {
+    "ocrStart": "Gjenkjenn tekst i bildet",
+    "ocrLoading": "Bildet leses på denne enheten …",
+    "ocrUnavailable": "Tekstgjenkjenning er ikke tilgjengelig i denne nettleseren. Skriv av teksten fra forhåndsvisningen.",
+    "ocrEmpty": "Ingen tekst ble gjenkjent. Du kan skrive den av fra forhåndsvisningen.",
+    "ocrFailed": "Bildet kunne ikke leses pålitelig. Du kan skrive inn teksten nedenfor.",
+    "ocrLimit": "Den gjenkjente teksten overskrider grensen. Skriv av de relevante linjene fra forhåndsvisningen.",
+    "ocrReview": "Gjenkjent tekst. Kontroller rekkefølge, enheter og alle tall.",
+    "fileReview": "Teksten i filen kan erstatte det du har skrevet inn.",
+    "useExtracted": "Bruk i tekstfeltet",
     "open": "Importer treningsøkt",
     "sourceTitle": "Treningsgrunnlag",
     "private": "Kildefilen og originalteksten blir på denne enheten. Gå gjennom innholdet for å åpne et redigerbart utkast.",
@@ -164,6 +184,21 @@
       "strength": "Styrkeblokk",
       "clock": "Blokk med tidtaking",
       "run": "Løpeblokk"
+    }
+  },
+  "activityTimeline": {
+    "title": "Aktiviteter",
+    "filter": "Filtrer aktiviteter",
+    "empty": "Det finnes ennå ingen oppføringer for dette valget.",
+    "more": "Vis eldre aktiviteter",
+    "imported": "Importert",
+    "categories": {
+      "all": "Alle",
+      "training": "Trening",
+      "test": "Tester",
+      "benchmark": "Benchmarker",
+      "competition": "Konkurranse",
+      "video": "Videoanalyse"
     }
   },
   "terraPlanning": {
@@ -3712,6 +3747,21 @@
     }
   },
   "cal": {
+    "external": {
+      "title": "Ekstern økt",
+      "add": "Legg til ekstern økt",
+      "local": "Avtalen lagres på denne enheten. Gjennomførte økter registreres i dagboken.",
+      "name": "Navn på økten",
+      "date": "Dato",
+      "time": "Klokkeslett",
+      "duration": "Varighet (min)",
+      "skip": "Hopp over økten",
+      "skipped": "Hoppet over",
+      "copy": "Kopier avtalen",
+      "removed": "«{{title}}» ble fjernet.",
+      "conflict": "Overlapper med {{names}}.",
+      "saveError": "Avtalen kunne ikke lagres."
+    },
     "title": "Plankalender",
     "intro": "Øktene dine med dato. Trykk eller dra og velg en dag — flytt enkeltøkter fritt, også mellom uker.",
     "view": "Visning",
@@ -5322,6 +5372,20 @@
     "sessions": "Økter per uke"
   },
   "atmosphereWorkout": {
+    "routineImport": "Åpne malfil",
+    "routineExport": "Lagre malen som fil",
+    "routineImportError": "Filen inneholder ingen KYDON-rutine som støttes.",
+    "routineSets_one": "{{count}} sett",
+    "routineSets_other": "{{count}} sett",
+    "routineVersion": "Versjon {{version}}",
+    "routineVersions": "Tidligere versjoner",
+    "routineLoadVersion": "Åpne i redigering",
+    "routineOtherAthlete": "Denne økten tilhører en annen utøverprofil. Velg den profilen for å fortsette.",
+    "routineCompare": "Mål og resultater",
+    "routineTarget": "Mål",
+    "routineActual": "Registrert",
+    "changeRpe": "Endre anstrengelse",
+    "rpeSaveError": "Endringen kunne ikke lagres.",
     "copyTemplate": "Kopier mal",
     "copyName": "Kopi · {{name}}",
     "intervalOverflow": "Noen oppgaver ligger etter det siste intervallet. Alle oppgavene må passe i de planlagte rundene før du kan lagre.",
@@ -5380,6 +5444,38 @@
       "fortime": "For Time",
       "stopwatch": "Stoppeklokke",
       "countdown": "Nedtelling"
+    }
+  },
+  "goalFocus": {
+    "changeHistoryLimit": "Endringen vil overskride grensen for versjonshistorikken og kan ikke tas i bruk.",
+    "lastTest": "Siste måling {{date}}",
+    "saveError": "Målet ditt kunne ikke lagres. Prøv igjen.",
+    "sessionTitle": "Dagens trening",
+    "planned": "Planlagt varighet",
+    "recorded": "Registrert varighet",
+    "reportedFeedback": "Din vurdering av belastningen: {{score}} av 5",
+    "title": "Treningsmål",
+    "hint": "Sorter målene etter prioritet. Du kan forbedre et resultat eller opprettholde prestasjonen. Rekkefølgen endrer ikke planen.",
+    "noSport": "Velg først en idrett eller sett en målverdi for en test.",
+    "text": "Hva vil du forbedre eller opprettholde?",
+    "suggest": "Finn opplysninger i teksten",
+    "choose": "Velg manuelt",
+    "review": "Se over målet",
+    "whichTest": "Hvilken test vil du bruke til å følge målet?",
+    "whichIntent": "Hva vil du oppnå?",
+    "local": "Se over valget. Teksten blir i skjemaet. Lagre for å bekrefte målet.",
+    "intent": {
+      "improve": "Forbedre",
+      "maintain": "Opprettholde"
+    },
+    "moveUp": "Øk prioriteten for {{test}}",
+    "moveDown": "Senk prioriteten for {{test}}",
+    "remove": "Fjern {{test}}",
+    "dailySlots": "Tid per ukedag",
+    "dailySlotsHint": "En tom dag bruker det generelle tidsbudsjettet. Dager som allerede er opptatt, holdes utenfor.",
+    "words": {
+      "improve": "forbedre|øke|raskere|sterkere",
+      "maintain": "opprettholde|beholde|bevare"
     }
   },
   "intelligence": {

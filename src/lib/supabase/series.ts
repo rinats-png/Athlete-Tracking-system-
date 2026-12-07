@@ -110,7 +110,8 @@ export const ATHLETE_DOCUMENT_SCHEMA_VERSION = 48
 export function withoutLocalTraining(athlete: StoredAthlete) {
   const {
     benchmarks: _benchmarks, competitionLab: _competitionLab,
-    routines: _routines, routineHistory: _routineHistory, trainingContext: _trainingContext, ...document
+    routines: _routines, routineVersions: _routineVersions, routineHistory: _routineHistory,
+    externalTraining: _externalTraining, trainingContext: _trainingContext, ...document
   } = athlete
   return document
 }

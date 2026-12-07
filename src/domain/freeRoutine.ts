@@ -8,7 +8,9 @@ export type RoutineBlockDraft = StrengthRoutineBlock | ClockRoutineBlock | RunRo
 
 export type RoutineDraft = { title: string; blocks: RoutineBlockDraft[] }
 export type RoutineTemplate = RoutineDraft & { id: string }
-export type RoutineSession = ReturnType<typeof customSession> & { routine: RoutineBlockDraft[] }
+export type RoutineVersion = RoutineDraft & { id: string; routineId: string; ordinal: number; createdAt: string | null }
+export type RoutineVersionRef = { routineId: string; routineVersionId: string }
+export type RoutineSession = ReturnType<typeof customSession> & { routine: RoutineBlockDraft[]; template?: RoutineVersionRef; athleteId?: string }
 export const MAX_ROUTINE_BLOCKS = 12
 
 export function routineReady({ title, blocks }: RoutineDraft): boolean {
@@ -23,10 +25,22 @@ export function routineReady({ title, blocks }: RoutineDraft): boolean {
   return exercises <= 20
 }
 
-export function routineSession(id: string, draft: RoutineDraft): RoutineSession {
+export function latestRoutineVersion(versions: RoutineVersion[], routineId: string): RoutineVersion | undefined {
+  return versions.reduce<RoutineVersion | undefined>((latest, version) =>
+    version.routineId === routineId && (!latest || version.ordinal > latest.ordinal) ? version : latest, undefined)
+}
+
+/** Die geprüften Katalog- und Zeitfelder einer Vorlage sind geordnet und JSON-fähig. */
+export function sameRoutineDraft(a: RoutineDraft, b: RoutineDraft): boolean {
+  return a.title === b.title && JSON.stringify(a.blocks) === JSON.stringify(b.blocks)
+}
+
+export function routineSession(id: string, draft: RoutineDraft, athleteId: string, version?: RoutineVersion): RoutineSession {
   return {
     ...customSession(id, draft.title, []),
     routine: draft.blocks.map((block) => block.kind === 'clock' ? { ...block, spec: normalizeClock(block.spec) } : block),
+    athleteId,
+    ...(version && { template: { routineId: version.routineId, routineVersionId: version.id } }),
   }
 }
 

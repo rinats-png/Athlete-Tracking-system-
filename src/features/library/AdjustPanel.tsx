@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { applyAdjustment, INTENT_STEPS, proposeAdjustment, reviewFeedback, revertLast, type IntentPct, type Proposal } from '@/domain/adaptation'
+import { applyAdjustment, INTENT_STEPS, MAX_ADJUSTMENT_CHANGES, proposeAdjustment, reviewFeedback, revertLast, type IntentPct, type Proposal } from '@/domain/adaptation'
 import { AdjustmentRetest } from '@/features/plan/AdjustmentRetest'
 import { trainingPlanMode } from '@/features/plan/PlanPreviewScreen'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -42,7 +42,9 @@ export function AdjustPanel({ block }: { block: StoredTrainingBlock }) {
   }
   const accept = () => {
     if (!proposal) return
-    saveTrainingBlock(applyAdjustment(block, proposal, { id: newId(), now: new Date().toISOString(), source }))
+    const updated = applyAdjustment(block, proposal, { id: newId(), now: new Date().toISOString(), source })
+    if (updated === block) return
+    saveTrainingBlock(updated)
     setPct(null)
   }
 
@@ -74,6 +76,8 @@ export function AdjustPanel({ block }: { block: StoredTrainingBlock }) {
           <div className="rounded-md border border-line bg-surface-sunken px-3 py-3" data-testid="adjust-preview">
             {proposal.blocked ? (
               <p className="text-[13px]" data-testid="adjust-blocked">{t('adapt.blocked')}</p>
+            ) : proposal.changes.length > MAX_ADJUSTMENT_CHANGES || block.planVersion >= 999 ? (
+              <p role="status" className="text-sm">{t('goalFocus.changeHistoryLimit')}</p>
             ) : proposal.changes.length === 0 ? (
               <p className="text-[13px]" data-testid="adjust-none">
                 {proposal.atLimit > 0 || !proposal.noRuleRange ? t('adapt.none', { n: proposal.atLimit }) : t('ownAdapt.noRuleRange', { n: proposal.noRuleRange })}

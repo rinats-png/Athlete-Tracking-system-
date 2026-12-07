@@ -18,6 +18,7 @@ import { PerformanceJourney } from '@/components/signature/PerformanceJourney'
 import { formatDate, formatMeasurement, formatNumber } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
+import { ActivityTimeline } from './ActivityTimeline'
 
 type Range = '1m' | '3m' | '6m' | '1y' | 'all'
 const RANGES: Range[] = ['1m', '3m', '6m', '1y', 'all']
@@ -41,7 +42,7 @@ export function HistoryHome() {
   const { slug: routeSlug } = useParams()
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data } = useAppData()
+  const { data, activeAthleteId } = useAppData()
   const [range, setRange] = useState<Range>('all')
   const [selected, setSelected] = useState<string | null>(routeSlug ?? null)
   const nodes = useMemo(
@@ -71,8 +72,11 @@ export function HistoryHome() {
   }, [data.results, activeSlug, range, device])
   const error = activeSlug ? typicalErrorPercent(data.results, activeSlug, device) : null
 
+  const header = <ScreenHeader eyebrow={t('historyHome.eyebrow')} title={t('historyHome.title')} intro={t('historyHome.intro')} />
+  const timeline = !routeSlug && <ActivityTimeline key={activeAthleteId} />
+
   if (measured.length === 0) {
-    return <EmptyState title={t('historyHome.emptyTitle')} body={t('historyHome.emptyBody')} />
+    return <>{header}{timeline}<EmptyState title={t('historyHome.emptyTitle')} body={t('historyHome.emptyBody')} /></>
   }
 
   const first = points[0] ?? null
@@ -92,7 +96,8 @@ export function HistoryHome() {
 
   return (
     <>
-      <ScreenHeader eyebrow={t('historyHome.eyebrow')} title={t('historyHome.title')} intro={t('historyHome.intro')} />
+      {header}
+      {timeline}
 
       {/* Die Journey steht vor den Zahlen: sie beantwortet «was ist
           passiert», die Kurve darunter «wie genau». */}

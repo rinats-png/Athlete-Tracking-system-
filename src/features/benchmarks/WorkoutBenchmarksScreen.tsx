@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ClipboardCheck, Plus, Play, CalendarDays } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/Button'
 import { Sheet } from '@/components/ui/Sheet'
 import {
   BENCHMARK_SCORES, BENCHMARK_STATUSES, BENCHMARK_VARIANTS, amendBenchmark,
-  comparableAttempts, scoreFor, type BenchmarkAttempt, type BenchmarkProtocol, type WorkoutBenchmark,
+  comparableAttempts, routineRetestProposal, scoreFor, type BenchmarkAttempt, type BenchmarkProtocol, type WorkoutBenchmark,
 } from '@/domain/workoutBenchmarks'
 import { Field, areaStyle, asNumber, fieldStyle, formatDay, textValue } from './fields'
 
@@ -23,7 +23,7 @@ export function WorkoutBenchmarksScreen() {
 
 function WorkoutBenchmarksBody() {
   const { t } = useTranslation()
-  const { benchmarks, data, saveBenchmark, deleteBenchmark, workouts, routines, routineHistory } = useAppData()
+  const { benchmarks, data, saveBenchmark, deleteBenchmark, workouts, routines, routineHistory, routineVersions } = useAppData()
   const locale = useLocale()
   const [search] = useSearchParams()
   const [selectedId, setSelectedId] = useState<string | null>(search.get('benchmark'))
@@ -31,8 +31,11 @@ function WorkoutBenchmarksBody() {
   const [attemptEditor, setAttemptEditor] = useState<{ attempt: BenchmarkAttempt | null } | null>(null)
   const [deleteConfirm, setDeleteConfirm] = useState<WorkoutBenchmark | null>(null)
   const [feedback, setFeedback] = useState<'error' | 'saved' | null>(null)
-  const [compareId, setCompareId] = useState<string | null>(null)
+  const [compareId, setCompareId] = useState<string | null>(search.get('attempt'))
   const [sourceId, setSourceId] = useState('')
+  const [valuesCopied, setValuesCopied] = useState(false)
+  const attemptForm = useRef<HTMLFormElement>(null)
+  const copiedFields = useRef(new Map<string, { before: string; applied: string }>())
 
   const current = benchmarks.find((entry) => entry.id === selectedId) ?? benchmarks[0] ?? null
   const protocol = current?.protocols.at(-1)
@@ -42,7 +45,7 @@ function WorkoutBenchmarksBody() {
   const comparison = current && latest ? comparableAttempts(current, latest) : null
   const reference = current?.protocols.find((entry) => entry.version === latest?.protocolVersion)
 
-  const describeScore = (method: BenchmarkProtocol, entry: BenchmarkAttempt) => {
+  const describeScore = (method: BenchmarkProtocol, entry: Pick<BenchmarkAttempt, 'status' | 'durationSeconds' | 'reps' | 'rounds' | 'loadKg' | 'distanceM'>) => {
     const score = scoreFor(method, entry)
     if (!score) {
       return [
@@ -111,10 +114,42 @@ function WorkoutBenchmarksBody() {
   const editorProtocol = editorBenchmark?.protocols.at(-1)
   const editedAttempt = attemptEditor?.attempt
   const sourceRoutine = sourceId.startsWith('routine:') ? routineHistory.find((routine) => routine.id === sourceId.slice('routine:'.length)) : undefined
+  const proposal = !editedAttempt && protocol && sourceRoutine ? routineRetestProposal(protocol, sourceRoutine, routineVersions) : null
   const chooseAttempt = (attempt: BenchmarkAttempt | null) => {
     setFeedback(null)
+    setValuesCopied(false)
+    copiedFields.current.clear()
     setSourceId(attempt?.workoutId ? `workout:${attempt.workoutId}` : attempt?.routineResultId ? `routine:${attempt.routineResultId}` : '')
     setAttemptEditor({ attempt })
+  }
+
+  function attemptField(name: string) {
+    const field = attemptForm.current?.elements.namedItem(name)
+    return field instanceof HTMLInputElement || field instanceof HTMLSelectElement ? field : null
+  }
+
+  function changeAttemptSource(source: string) {
+    for (const [name, { before, applied }] of copiedFields.current) {
+      const field = attemptField(name)
+      if (field && field.value === applied) field.value = before
+    }
+    copiedFields.current.clear()
+    setValuesCopied(false)
+    setSourceId(source)
+  }
+
+  function useProposal() {
+    if (!proposal) return
+    for (const [name, value] of Object.entries(proposal.fields)) {
+      if (value == null) continue
+      const field = attemptField(name)
+      if (!field) continue
+      const copied = copiedFields.current.get(name)
+      const before = copied?.applied === field.value ? copied.before : field.value
+      field.value = String(value)
+      copiedFields.current.set(name, { before, applied: field.value })
+    }
+    setValuesCopied(true)
   }
 
   return (
@@ -239,7 +274,7 @@ function WorkoutBenchmarksBody() {
       </Sheet>
 
       <Sheet open={attemptEditor != null} onClose={() => setAttemptEditor(null)} title={t('benchmarkTraining.attemptAdd')} testId="benchmark-attempt">
-        <form className="grid gap-3" onSubmit={submitAttempt}>
+        <form ref={attemptForm} className="grid gap-3" onSubmit={submitAttempt}>
           <Field label={t('benchmarkTraining.date')}><input name="day" type="date" className={fieldStyle} defaultValue={editedAttempt?.day ?? new Date().toISOString().slice(0, 10)} required /></Field>
           <Field label={t('benchmarkTraining.standardConditions')}><input name="conditions" className={fieldStyle} defaultValue={editedAttempt?.conditions ?? protocol?.conditions ?? ''} maxLength={200} required /></Field>
           <Field label={t('benchmarkTraining.variantLabel')}><select name="variant" className={fieldStyle} defaultValue={editedAttempt?.variant ?? 'standard'}>
@@ -256,7 +291,7 @@ function WorkoutBenchmarksBody() {
             <Field label={t('benchmarkTraining.metric.load')}><input name="loadKg" type="number" className={fieldStyle} min={0} max={1000} step="any" defaultValue={editedAttempt?.loadKg ?? ''} /></Field>
             <Field label={t('benchmarkTraining.metric.distance')}><input name="distanceM" type="number" className={fieldStyle} min="0.01" max={250000} step="any" defaultValue={editedAttempt?.distanceM ?? ''} /></Field>
           </div>
-          <Field label={t('benchmarkTraining.linkWorkout')}><select name="workoutId" className={fieldStyle} value={sourceId} onChange={(event) => setSourceId(event.target.value)}>
+          <Field label={t('benchmarkTraining.linkWorkout')}><select name="workoutId" className={fieldStyle} value={sourceId} onChange={(event) => changeAttemptSource(event.target.value)}>
             <option value="">{t('benchmarkTraining.manual')}</option>
             {editedAttempt?.workoutId && !workouts.some((entry) => entry.id === editedAttempt.workoutId) &&
               <option value={`workout:${editedAttempt.workoutId}`}>{t('competitionLab.missing')}</option>}
@@ -278,6 +313,17 @@ function WorkoutBenchmarksBody() {
               block.distanceM == null ? null : `${formatNumber(block.distanceM, locale, 0)} m`,
             ].filter(Boolean).join(' · ')}</li>)}
           </ul>}
+          {proposal && protocol && sourceRoutine && (
+            <section className="space-y-2 rounded-soft border border-line p-3" data-testid="benchmark-retest-proposal">
+              <p className="font-semibold">{t('benchmarkTraining.retestProposal', { version: proposal.routineVersion })}</p>
+              <p className="text-sm text-ink-secondary">
+                {formatDay(proposal.fields.day, locale)} · {describeScore(protocol, { ...proposal.fields, loadKg: null })} · {t(`benchmarkTraining.variant.${proposal.fields.variant}`)}
+              </p>
+              <p className="text-sm text-ink-secondary">{t('benchmarkTraining.retestProposalHint')}</p>
+              <Button type="button" size="sm" onClick={useProposal}>{t('benchmarkTraining.retestProposalUse')}</Button>
+              {valuesCopied && <p role="status" className="text-sm text-ink-secondary">{t('benchmarkTraining.retestProposalCopied')}</p>}
+            </section>
+          )}
           {feedback === 'error' && <p className="text-critical" role="alert">{t('benchmarkTraining.error')}</p>}
           <Button type="submit" variant="primary">{t('benchmarkTraining.save')}</Button>
         </form>

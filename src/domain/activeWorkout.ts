@@ -48,6 +48,7 @@ export interface ActiveWorkout {
 }
 
 export const WORKOUT_KINDS: readonly WorkoutKind[] = ['plan', 'free', 'run', 'clock', 'camera']
+export const HYROX_STATION_PATH = '/plan/hyrox'
 
 /**
  * Vergessene Einheit (docs/training-starten.md, A8/F3): nach so vielen

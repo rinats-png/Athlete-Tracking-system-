@@ -11,10 +11,12 @@ import { loadExtra } from '@/i18n'
 import { formatDate, formatMeasurement, formatNumber } from '@/lib/format'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { ValidatedProfile } from '@/lib/store/schema'
+import type { GoalFocusEntry } from '@/domain/goalFocusModel'
 
 interface GoalSignalsProps {
   profile: GoalProfile & Partial<Pick<ValidatedProfile, 'unitSystem'>>
   results: StoredResult[]
+  goalFocus?: readonly GoalFocusEntry[]
   testSlug?: string
   evidence?: StoredResult
   limit?: number
@@ -22,15 +24,14 @@ interface GoalSignalsProps {
   readOnly?: boolean
 }
 
-export function GoalSignals({ profile, results, testSlug, evidence, limit, opposingOnly, readOnly }: GoalSignalsProps) {
+export function GoalSignals({ profile, results, goalFocus, testSlug, evidence, limit, opposingOnly, readOnly }: GoalSignalsProps) {
   const { t, i18n } = useTranslation()
   const locale = useLocale()
   useEffect(() => { void loadExtra(locale) }, [locale])
-  const { signals, opposingPair } = goalSignals(profile, results, { testSlug, evidence })
-  const prioritized = opposingPair && limit != null
-    ? [...opposingPair, ...signals.filter((signal) => !opposingPair.includes(signal))]
-    : signals
-  const visible = opposingOnly ? opposingPair ?? [] : prioritized.slice(0, limit)
+  const { signals, opposingPair } = goalSignals(profile, results, { testSlug, evidence, goalFocus })
+  const prioritized = new Set(signals.slice(0, limit))
+  for (const signal of opposingPair ?? []) prioritized.add(signal)
+  const visible = opposingOnly ? opposingPair ?? [] : [...prioritized]
   if (visible.length === 0 || !i18n.exists('intelligence.title')) return null
 
   const measure = (raw: number, unit: string) => {
@@ -57,6 +58,7 @@ export function GoalSignals({ profile, results, testSlug, evidence, limit, oppos
           return (
             <li key={signal.slug} data-testid={`goal-signal-${signal.slug}`} data-state={signal.state} className="px-4 pb-4 pt-3">
               {!ownResult && <h3 className="text-[15px] font-semibold">{pick(getTest(signal.slug)?.name, locale) ?? signal.slug}</h3>}
+              {signal.intent && <p className="text-[13px] text-accent-text">{t(`goalFocus.intent.${signal.intent}`)}</p>}
               <p className="text-sm font-medium">{t(`intelligence.state.${signal.state}`)}</p>
               <dl className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[13px] text-ink-secondary">
                 {!ownResult && measured != null && <div><dt>{t('intelligence.current')}</dt><dd className="readout">{measure(measured, signal.unit)}</dd></div>}

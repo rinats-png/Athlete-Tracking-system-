@@ -7,6 +7,48 @@ import { existsSync } from 'node:fs'
 import { SLUG_IMAGE_KEYS, TEST_IMAGE_NUMBER, archivedTestImageUrl } from '../src/data/testImages'
 import { EQUIPMENT_BY_ID } from '../src/data/equipment'
 import { procedureFor } from '../src/data/testProcedure'
+import { MEASUREMENT_METHODS, PROTOCOL_VERSION, protocolSpecFor } from '../src/data/protocolV1'
+import { describeTest } from '../src/domain/testModel'
+
+test('das Protokollinventar trennt Anleitung, versionierte Erfassung und Referenzen', async ({}, testInfo) => {
+  const rows = TEST_CATALOG.map((test) => {
+    const { procedure, source } = procedureFor(test)
+    const spec = protocolSpecFor(test.slug)
+    const model = describeTest(test.slug)!
+    const sections = ['prepare', 'valid', 'abort', 'standardise'] as const
+    for (const section of sections) {
+      for (const text of procedure[section]) {
+        expect(text.de.trim(), `${test.slug}: ${section} (de)`).toBeTruthy()
+        expect(text.en.trim(), `${test.slug}: ${section} (en)`).toBeTruthy()
+      }
+    }
+    if (spec) {
+      expect(spec.methods.length, `${test.slug}: Erfassungsmethode`).toBeGreaterThan(0)
+      for (const method of spec.methods) expect(MEASUREMENT_METHODS, test.slug).toContain(method)
+    }
+    return {
+      slug: test.slug,
+      category: test.category,
+      mode: test.protocol.mode,
+      setting: test.setting ?? 'field',
+      deviceBound: test.deviceBound ?? 'none',
+      procedureSource: source,
+      hasNumberedSteps: Boolean(procedure.steps?.length),
+      missingSections: sections.filter((section) => procedure[section].length === 0),
+      origin: procedure.origin ?? null,
+      captureVersion: spec ? PROTOCOL_VERSION : null,
+      captureMethods: spec?.methods ?? [],
+      primaryMetric: test.primaryMetric,
+      referenceGroups: model.references.length,
+    }
+  })
+  rows.sort((a, b) => a.procedureSource.localeCompare(b.procedureSource) || a.category.localeCompare(b.category) || a.slug.localeCompare(b.slug))
+  expect(new Set(rows.map(({ slug }) => slug)).size).toBe(TEST_CATALOG.length)
+  await testInfo.attach('protokollinventar.json', {
+    body: JSON.stringify(rows, null, 2),
+    contentType: 'application/json',
+  })
+})
 
 test('jeder allgemeine Protokollrahmen enthält die vorhandene testbezogene Beschreibung', () => {
   for (const test of TEST_CATALOG) {

@@ -70,6 +70,7 @@ export const DEFAULT_RETEST_DAYS = 42
 export type TestRecommendationContext = {
   testGear: readonly EquipmentId[] | null
   minutes: number | null
+  goalFocus?: readonly { testSlug: string }[]
 }
 export type TestConstraint = 'equipment' | 'time'
 
@@ -80,7 +81,7 @@ export function fixedTestDuration(test: TestDefinition): number | null {
   return durationSeconds
 }
 
-/** Die Reihenfolge bleibt der Diagnostik vorbehalten. Hier fallen nur unpassende Feldtests weg. */
+/** Unpassende Feldtests fallen vor einer möglichen persönlichen Priorisierung weg. */
 export function recommendFieldTests(suggestions: NextTestSuggestion[], context?: TestRecommendationContext | null) {
   const owned = context?.testGear == null ? null : new Set(context.testGear)
   const maxMinutes = context?.minutes
@@ -96,6 +97,10 @@ export function recommendFieldTests(suggestions: NextTestSuggestion[], context?:
     if (timeExceeded) constraints.add('time')
     return !equipmentMissing && !timeExceeded
   })
+  if (context?.goalFocus?.length) {
+    const priority = new Map(context.goalFocus.map(({ testSlug }, index) => [testSlug, index]))
+    options.sort((a, b) => (priority.get(a.slug) ?? priority.size) - (priority.get(b.slug) ?? priority.size))
+  }
   return { options, constraints: [...constraints] }
 }
 

@@ -1,5 +1,7 @@
 import { CURRENT_SCHEMA_VERSION, newId } from '@/lib/store/localStore'
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
+import { initialRoutineVersions, routineVersionSchema } from './routineTemplateSchema'
+import { externalTrainingSchema, MAX_EXTERNAL_TRAINING } from './externalTrainingSchema'
 
 /**
  * Übergabe eines einzelnen Athleten.
@@ -94,13 +96,20 @@ export function importAthlete(json: string, store: StoredData): HandoverOutcome 
   if (!envelope.athlete || typeof envelope.athlete !== 'object') return fail('no_athlete')
 
   const incoming = envelope.athlete
+  const routineVersions = routineVersionSchema.array().safeParse(
+    incoming.routineVersions ?? initialRoutineVersions(incoming.routines),
+  )
+  const externalTraining = externalTrainingSchema.array().max(MAX_EXTERNAL_TRAINING).safeParse(incoming.externalTraining ?? [])
+  if (!routineVersions.success || !externalTraining.success) return fail('unknown_format')
   const taken = new Set(store.athletes.map((a) => a.id))
   const athlete: StoredAthlete = {
     ...incoming,
     benchmarks: incoming.benchmarks ?? [],
     competitionLab: incoming.competitionLab ?? null,
     routines: incoming.routines ?? [],
+    routineVersions: routineVersions.data,
     routineHistory: incoming.routineHistory ?? [],
+    externalTraining: externalTraining.data,
     trainingContext: incoming.trainingContext ?? null,
     id: taken.has(incoming.id) ? newId() : incoming.id,
     // Ein übergebener Athlet ist nicht archiviert — sonst käme er an und

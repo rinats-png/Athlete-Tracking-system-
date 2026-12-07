@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useLocale } from '@/features/shared/useLocale'
-import { ArrowDown, ArrowUp, ChevronRight, Copy, GripVertical, Minus, Plus, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, ChevronRight, Copy, Download, GripVertical, Minus, Plus, Upload, X } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -15,9 +15,11 @@ import { planMode } from '@/domain/planMode'
 import { librarySession } from '@/domain/library'
 import { customSession, MAX_FREE_EXERCISES, type FreePick } from '@/domain/freeSession'
 import { CLOCK_LIMITS, CLOCK_PRESETS, isClockPreset, normalizeClock, oneClockRound, type ClockPreset } from '@/domain/workoutClock'
-import { MAX_ROUTINE_BLOCKS, routineBlockSeconds, routineClockBlock, routineReady, routineSession, type RoutineBlockDraft, type RoutineDraft, type RoutineTemplate } from '@/domain/freeRoutine'
-import { routineTemplateSchema } from '@/lib/store/routineTemplateSchema'
-import { RoutinePlayer, routineBlockTitle, workoutPresetKey } from './RoutinePlayer'
+import { MAX_ROUTINE_BLOCKS, latestRoutineVersion, routineBlockSeconds, routineClockBlock, routineReady, routineSession, sameRoutineDraft, type RoutineBlockDraft, type RoutineDraft, type RoutineTemplate, type RoutineVersion } from '@/domain/freeRoutine'
+import { MAX_ROUTINE_FILE_SIZE, exportRoutine, importRoutine, routineTemplateSchema } from '@/lib/store/routineTemplateSchema'
+import { downloadFile } from '@/lib/export/csv'
+import { RoutinePlayer } from './RoutinePlayer'
+import { RoutineResultCard } from './RoutineResultCard'
 import type { SetLogEntry } from '@/domain/setLog'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
 import { goalImage } from '@/data/visuals'
@@ -28,12 +30,11 @@ import { SetLogger, type SetLoggerState, type Swap } from '@/features/plan/SetLo
 import { useWorkoutSession } from '@/features/workout/useWorkoutSession'
 import { WorkoutConflict } from '@/features/workout/WorkoutConflict'
 import type { SummaryState } from '@/features/workout/WorkoutSummaryScreen'
-import { TimedBlockResults } from '@/features/workout/TimedBlockResults'
 import { measuredMinutes, workoutElapsedS } from '@/domain/activeWorkout'
 import { formatClock } from '@/domain/workoutClock'
 import { summarizeSession } from '@/domain/workoutSummary'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
-import { blockText, diaryKindOf, sessionName, sessionSource } from '@/features/plan/planText'
+import { blockText, diaryKindOf, routineBlockTitle, sessionName, sessionSource, workoutPresetKey } from '@/features/plan/planText'
 import { cn } from '@/lib/utils'
 import { startWithCard } from '@/lib/workoutPrefs'
 import './terra-planning.css'
@@ -128,10 +129,15 @@ export function FreeCatalogScreen() {
 }
 
 export function FreeBuildScreen() {
+  const { activeAthleteId } = useAppData()
+  return <FreeBuilder key={activeAthleteId} />
+}
+
+function FreeBuilder() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { exercises, exerciseError } = useLibrary()
-  const { routines, routineHistory, saveRoutine, removeRoutine } = useAppData()
+  const { activeAthleteId, routines, routineVersions, routineHistory, saveRoutine, removeRoutine } = useAppData()
   const locale = useLocale()
   const nav = useLocation()
   const seed = (nav.state as { routineDraft?: RoutineDraft } | null)?.routineDraft
@@ -142,6 +148,9 @@ export function FreeBuildScreen() {
   const [announce, setAnnounce] = useState('')
   const [removedBlock, setRemovedBlock] = useState<{ index: number; block: RoutineBlockDraft } | null>(null)
   const [removedTemplate, setRemovedTemplate] = useState<RoutineTemplate | null>(null)
+  const [importedDraft, setImportedDraft] = useState<RoutineDraft | null>(null)
+  const fileInput = useRef<HTMLInputElement>(null)
+  const fileRequest = useRef(0)
   const [pickerOpen, setPickerOpen] = useState(false)
   const [removed, setRemoved] = useState<{ exercise: FreePick; index: number } | null>(null)
   const [dragging, setDragging] = useState<string | null>(null)
@@ -197,13 +206,24 @@ export function FreeBuildScreen() {
     setRemovedBlock(null)
     choose(index)
   }
-  const edit = (template: RoutineTemplate) => {
+  const edit = (template: RoutineDraft, id: string | null = null) => {
     setTitle(template.title)
     setBlocks(template.blocks)
-    setSavedId(template.id)
+    setSavedId(id)
     choose(0)
     setAnnounce('')
     setRemovedBlock(null)
+  }
+  const readRoutineFile = async (file: File | undefined) => {
+    if (fileInput.current) fileInput.current.value = ''
+    if (!file) return
+    const request = ++fileRequest.current
+    setImportedDraft(null)
+    setAnnounce('')
+    const candidate = file.size <= MAX_ROUTINE_FILE_SIZE ? importRoutine(await file.text().catch(() => '')) : null
+    if (request !== fileRequest.current) return
+    if (candidate) setImportedDraft(candidate)
+    else setAnnounce(t('atmosphereWorkout.routineImportError'))
   }
   const duplicateTemplate = (template: RoutineTemplate) => {
     const saved = saveRoutine({ ...template, id: freeId(), title: t('atmosphereWorkout.copyName', { name: template.title }).slice(0, 60) })
@@ -265,13 +285,19 @@ export function FreeBuildScreen() {
     setPicks(next)
     setRemoved(null)
   }
-  const start = (input: RoutineDraft) => {
+  const start = (input: RoutineDraft, version?: RoutineVersion) => {
     if (!routineReady(input)) return
     const [first, second] = input.blocks
     const id = freeId()
     const simpleStrength = !second && first?.kind === 'strength' && !first.name && !first.group && first.picks.every((pick) => pick.weightKg == null && pick.restS == null)
-    const session = simpleStrength ? customSession(id, input.title, first.picks) : routineSession(id, input)
+    const session = simpleStrength && !version ? customSession(id, input.title, first.picks) : routineSession(id, input, activeAthleteId, version)
     navigate('/plan/frei', { state: { session } })
+  }
+  const startDraft = () => {
+    const normalized = routineTemplateSchema.safeParse({ ...draft, id: savedId ?? 'draft', title: title.trim() })
+    if (!normalized.success) return
+    const latest = savedId ? latestRoutineVersion(routineVersions, savedId) : undefined
+    start(normalized.data, latest && sameRoutineDraft(latest, normalized.data) ? latest : undefined)
   }
 
   return (
@@ -279,33 +305,56 @@ export function FreeBuildScreen() {
       <ScreenHeader eyebrow={t('start.title')} title={t('atmosphereWorkout.title')} intro={t('atmosphereWorkout.intro')} />
       <div className="mb-4 flex flex-wrap gap-2">
         <Link to="/plan/importieren" className="inline-flex min-h-11 items-center rounded-pill border border-line px-4 text-sm text-accent-text">{t('workoutBoard.open')}</Link>
+        <input ref={fileInput} hidden type="file" accept=".json,application/json" data-testid="routine-file-input" onChange={(event) => void readRoutineFile(event.target.files?.[0])} />
+        <Button type="button" variant="outline" onClick={() => fileInput.current?.click()}><Upload size={15} aria-hidden />{t('atmosphereWorkout.routineImport')}</Button>
       </div>
+      {importedDraft && <div className="panel mb-4 flex flex-wrap items-center gap-2 px-4 py-2" data-testid="routine-file-review">
+        <span role="status" className="min-w-0 flex-1 text-sm font-semibold">{importedDraft.title} · {t('atmosphereWorkout.blocks')} {importedDraft.blocks.length}</span>
+        <Button type="button" onClick={() => { edit(importedDraft); setImportedDraft(null) }}>{t('atmosphereWorkout.routineLoadVersion')}</Button>
+        <Button type="button" variant="ghost" onClick={() => setImportedDraft(null)}>{t('actions.cancel')}</Button>
+      </div>}
       {routineHistory.length > 0 && <details className="panel mb-4 px-4 py-3" data-testid="routine-history">
         <summary className="flex min-h-11 cursor-pointer items-center justify-between font-semibold">
           {t('atmosphereWorkout.history')} <span className="readout text-sm text-ink-secondary">{routineHistory.length}</span>
         </summary>
         <ol className="divide-y divide-line">
           {[...routineHistory].reverse().map((entry) => <li key={entry.id} className="py-2">
-            <details>
-              <summary className="flex min-h-11 cursor-pointer flex-wrap items-center justify-between gap-2 text-sm">
-                <span className="font-semibold">{entry.title}</span>
-                <span className="readout text-ink-secondary">{new Date(`${entry.day}T12:00:00`).toLocaleDateString(locale)} · {entry.durationMin} min</span>
-              </summary>
-              <TimedBlockResults blocks={entry.timedBlocks} />
-            </details>
+            <RoutineResultCard entry={entry} version={entry.template && routineVersions.find((version) =>
+              version.routineId === entry.template?.routineId && version.id === entry.template?.routineVersionId)} />
           </li>)}
         </ol>
       </details>}
       {(routines.length > 0 || removedTemplate) && <Panel className="mb-4" data-testid="routine-templates">
         <PanelHeader title={t('atmosphereWorkout.templates')} />
         <ul className="divide-y divide-line px-4 pb-4">
-          {routines.map((item) => <li key={item.id} className="flex flex-wrap items-center gap-2 py-2">
-            <span className="min-w-0 flex-1 font-semibold">{item.title}</span>
-            <Button type="button" onClick={() => start(item)}>{t('free.start')}</Button>
-            <Button type="button" variant="ghost" onClick={() => edit(item)}>{t('atmosphereWorkout.edit')}</Button>
-            <Button type="button" variant="ghost" aria-label={`${t('atmosphereWorkout.copyTemplate')}: ${item.title}`} onClick={() => duplicateTemplate(item)}><Copy size={16} aria-hidden /></Button>
-            <Button type="button" variant="ghost" aria-label={`${t('free.remove')} ${item.title}`} onClick={() => deleteTemplate(item)}><X size={16} aria-hidden /></Button>
-          </li>)}
+          {routines.map((item) => {
+            const versions = routineVersions.filter((version) => version.routineId === item.id).sort((a, b) => b.ordinal - a.ordinal)
+            const latest = versions[0]
+            return <li key={item.id} className="py-2" data-testid="routine-template">
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold">{item.title}</p>
+                  {latest && <p className="text-xs text-ink-secondary">{t('atmosphereWorkout.routineVersion', { version: latest.ordinal })}</p>}
+                </div>
+                <Button type="button" onClick={() => start(item, latest && sameRoutineDraft(latest, item) ? latest : undefined)}>{t('free.start')}</Button>
+                <Button type="button" variant="ghost" onClick={() => edit(item, item.id)}>{t('atmosphereWorkout.edit')}</Button>
+                <Button type="button" variant="ghost" aria-label={`${t('atmosphereWorkout.copyTemplate')}: ${item.title}`} onClick={() => duplicateTemplate(item)}><Copy size={16} aria-hidden /></Button>
+                <Button type="button" variant="ghost" aria-label={`${t('atmosphereWorkout.routineExport')}: ${item.title}`} onClick={() => downloadFile('kydon-routine.json', exportRoutine(item), 'application/json')}><Download size={16} aria-hidden /></Button>
+                <Button type="button" variant="ghost" aria-label={`${t('free.remove')} ${item.title}`} onClick={() => deleteTemplate(item)}><X size={16} aria-hidden /></Button>
+              </div>
+              {versions.length > 1 && <details className="mt-1 text-sm" data-testid="routine-version-history">
+                <summary className="inline-flex min-h-11 cursor-pointer items-center text-accent-text">{t('atmosphereWorkout.routineVersions')}</summary>
+                <ol className="divide-y divide-line border-t border-line">
+                  {versions.slice(1).map((version) => <li key={version.id} className="flex flex-wrap items-center justify-between py-1">
+                    <span>{t('atmosphereWorkout.routineVersion', { version: version.ordinal })} · {version.title}
+                      {version.createdAt && ` · ${new Date(version.createdAt).toLocaleDateString(locale)}`}
+                    </span>
+                    <Button type="button" variant="ghost" onClick={() => edit(version, item.id)}>{t('atmosphereWorkout.routineLoadVersion')}</Button>
+                  </li>)}
+                </ol>
+              </details>}
+            </li>
+          })}
         </ul>
         {removedTemplate && <div role="status" className="mx-4 mb-4 flex flex-wrap items-center justify-between gap-2 rounded-md bg-surface-raised px-3 text-sm">
           <span>{t('terraPlanning.removed', { exercise: removedTemplate.title })}</span>
@@ -427,18 +476,21 @@ export function FreeBuildScreen() {
       <div className="planning-builder-actions panel">
         <p className="text-sm text-ink-secondary" role="status">{announce || t('atmosphereWorkout.blocks')} <span className="readout text-ink">{blocks.length}/{MAX_ROUTINE_BLOCKS}</span></p>
         <Button type="button" onClick={persist} disabled={!valid} data-testid="routine-save-template" variant="outline">{t('atmosphereWorkout.saveTemplate')}</Button>
-        <Button type="button" onClick={() => start(draft)} disabled={!valid} data-testid="free-build-start" variant="primary">{t('free.start')}</Button>
+        <Button type="button" onClick={startDraft} disabled={!valid} data-testid="free-build-start" variant="primary">{t('free.start')}</Button>
       </div>
     </div>
   )
 }
 
 export function FreePlayerScreen() {
+  const { t } = useTranslation()
+  const { activeAthleteId } = useAppData()
   const location = useLocation()
   const nav = location.state as { session?: ReturnType<typeof routineSession> } | null
   const active = readActiveWorkout()
   const resumed = active?.kind === 'free' ? (active.data as { session?: ReturnType<typeof routineSession> } | null)?.session : null
   const session = nav?.session ?? resumed
+  if (session?.athleteId && session.athleteId !== activeAthleteId) return <EmptyState title={t('free.eyebrow')} body={t('atmosphereWorkout.routineOtherAthlete')} />
   if (session?.routine && !off()) return <RoutinePlayer key={session.id} session={session} />
   return <LegacyFreePlayerScreen />
 }

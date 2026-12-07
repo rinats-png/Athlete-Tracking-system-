@@ -1,5 +1,9 @@
 {
   "benchmarkTraining": {
+    "retestProposal": "Vorschlag aus deiner Routine · Fassung {{version}}",
+    "retestProposalHint": "Prüfe den Wert, die Variante und die tatsächlichen Bedingungen vor dem Speichern.",
+    "retestProposalUse": "Werte ins Formular übernehmen",
+    "retestProposalCopied": "Die Werte stehen zur Prüfung im Formular.",
     "title": "Persönliche Benchmarks",
     "intro": "Halte den Ablauf fest und vergleiche deine eigenen Ergebnisse unter gleichen Bedingungen.",
     "new": "Benchmark anlegen",
@@ -66,6 +70,13 @@
     }
   },
   "competitionLab": {
+    "stationPlayer": {
+      "title": "HYROX-Stoppuhr",
+      "help": "Erfasse Lauf- und Stationszeiten im Training. Vor dem Speichern kannst du Zeiten korrigieren und tatsächlich verwendete Strecken oder Lasten ergänzen.",
+      "record": "Zwischenzeit erfassen",
+      "skip": "Abschnitt überspringen",
+      "review": "Zwischenzeiten prüfen"
+    },
     "gearMissing": "Ausstattung für dieses Testprotokoll fehlt.",
     "intro": "Plane die Vorbereitung und halte echte Messungen sowie ihre Bedingungen fest.",
     "profile": "Wettkampfprofil",
@@ -115,6 +126,15 @@
     "loggedSessions": "Einheiten erfasst: {{count}}"
   },
   "workoutBoard": {
+    "ocrStart": "Foto-Text erkennen",
+    "ocrLoading": "Das Bild wird auf diesem Gerät gelesen …",
+    "ocrUnavailable": "Dieser Browser kann Bildtext hier nicht erkennen. Übertrage ihn unten aus der Vorschau.",
+    "ocrEmpty": "Kein Text erkannt. Du kannst ihn aus der Vorschau übertragen.",
+    "ocrFailed": "Das Bild konnte nicht zuverlässig gelesen werden. Du kannst den Text unten eingeben.",
+    "ocrLimit": "Der erkannte Text überschreitet das Limit. Übertrage relevante Zeilen aus der Vorschau.",
+    "ocrReview": "Bilderkennung – prüfe Reihenfolge, Einheiten und alle Zahlen.",
+    "fileReview": "Der Dateitext kann deine Eingabe ersetzen.",
+    "useExtracted": "Ins Textfeld übernehmen",
     "open": "Training importieren",
     "sourceTitle": "Trainingsvorlage",
     "private": "Datei und Originaltext bleiben auf diesem Gerät. Erst nach deiner Prüfung öffnet sich ein bearbeitbarer Entwurf.",
@@ -164,6 +184,21 @@
       "strength": "Kraftblock",
       "clock": "Timerblock",
       "run": "Laufblock"
+    }
+  },
+  "activityTimeline": {
+    "title": "Aktivitäten",
+    "filter": "Aktivitäten filtern",
+    "empty": "Für diese Auswahl gibt es noch keine Einträge.",
+    "more": "Ältere Aktivitäten anzeigen",
+    "imported": "Importiert",
+    "categories": {
+      "all": "Alle",
+      "training": "Training",
+      "test": "Tests",
+      "benchmark": "Benchmarks",
+      "competition": "Wettkampf",
+      "video": "Videoanalyse"
     }
   },
   "terraPlanning": {
@@ -3712,6 +3747,21 @@
     }
   },
   "cal": {
+    "external": {
+      "title": "Externe Einheit",
+      "add": "Externe Einheit hinzufügen",
+      "local": "Dieser Termin bleibt auf diesem Gerät. Tatsächliches Training wird im Tagebuch erfasst.",
+      "name": "Name der Einheit",
+      "date": "Datum",
+      "time": "Uhrzeit",
+      "duration": "Dauer (min)",
+      "skip": "Einheit auslassen",
+      "skipped": "Ausgelassen",
+      "copy": "Termin kopieren",
+      "removed": "„{{title}}“ wurde entfernt.",
+      "conflict": "Zeitliche Überschneidung mit {{names}}.",
+      "saveError": "Der Termin konnte nicht gespeichert werden."
+    },
     "title": "Plankalender",
     "intro": "Deine Einheiten mit Datum. Antippen oder ziehen, dann einen Tag wählen — einzelne Termine frei verschieben, auch über Wochen.",
     "view": "Ansicht",
@@ -5322,6 +5372,20 @@
     "sessions": "Einheiten pro Woche"
   },
   "atmosphereWorkout": {
+    "routineImport": "Vorlagendatei öffnen",
+    "routineExport": "Vorlage als Datei speichern",
+    "routineImportError": "Diese Datei enthält keine unterstützte KYDON-Routine.",
+    "routineSets_one": "{{count}} Satz",
+    "routineSets_other": "{{count}} Sätze",
+    "routineVersion": "Version {{version}}",
+    "routineVersions": "Frühere Versionen",
+    "routineLoadVersion": "In Editor laden",
+    "routineOtherAthlete": "Diese Einheit gehört zu einem anderen Athletenprofil. Wähle dieses Profil, um weiterzutrainieren.",
+    "routineCompare": "Vorgabe und Ergebnis",
+    "routineTarget": "Vorgabe",
+    "routineActual": "Protokolliert",
+    "changeRpe": "Anstrengung ändern",
+    "rpeSaveError": "Die Änderung konnte nicht gespeichert werden.",
     "copyTemplate": "Vorlage kopieren",
     "copyName": "Kopie · {{name}}",
     "intervalOverflow": "Einige Aufgaben liegen hinter dem letzten Intervall. Zum Speichern müssen alle Aufgaben in die geplanten Runden passen.",
@@ -5380,6 +5444,38 @@
       "fortime": "For Time",
       "stopwatch": "Stoppuhr",
       "countdown": "Countdown"
+    }
+  },
+  "goalFocus": {
+    "changeHistoryLimit": "Diese Änderung würde den Platz im Versionsverlauf überschreiten. Sie kann daher nicht übernommen werden.",
+    "lastTest": "Letzte Messung am {{date}}",
+    "saveError": "Das Ziel konnte nicht gespeichert werden. Versuche es erneut.",
+    "sessionTitle": "Dein heutiges Training",
+    "planned": "Dauer laut Plan",
+    "recorded": "Dauer laut Eintrag",
+    "reportedFeedback": "Deine Rückmeldung zur Belastung: {{score}} von 5",
+    "title": "Trainingsziele",
+    "hint": "Ordne deine Ziele nach Wichtigkeit. Du kannst einen Wert verbessern oder eine Leistung erhalten. Die Reihenfolge ändert deinen Plan nicht.",
+    "noSport": "Wähle zuerst eine Sportart oder setze einen Zielwert zu einem Test.",
+    "text": "Was möchtest du verbessern oder erhalten?",
+    "suggest": "Angaben erkennen",
+    "choose": "Manuell auswählen",
+    "review": "Ziel prüfen",
+    "whichTest": "Mit welchem Test willst du dein Ziel verfolgen?",
+    "whichIntent": "Was möchtest du erreichen?",
+    "local": "Überprüfe die Auswahl. Dein Text bleibt in diesem Formular. Erst Speichern übernimmt das ausgewählte Ziel.",
+    "intent": {
+      "improve": "Verbessern",
+      "maintain": "Erhalten"
+    },
+    "moveUp": "{{test}} höher priorisieren",
+    "moveDown": "{{test}} niedriger priorisieren",
+    "remove": "{{test}} entfernen",
+    "dailySlots": "Zeit je Wochentag",
+    "dailySlotsHint": "Ein leerer Tag übernimmt das allgemeine Zeitbudget. Bereits belegte Tage bleiben ausgenommen.",
+    "words": {
+      "improve": "verbessern|steigern|schneller|stärker",
+      "maintain": "erhalten|halten|beibehalten"
     }
   },
   "intelligence": {

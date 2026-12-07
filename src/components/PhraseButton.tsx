@@ -1,47 +1,65 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Fact } from '@/domain/askKydon'
 import { phraseEnabled, phraseFacts, type PhraseOutcome } from '@/lib/supabase/phrase'
 import { PHRASE_KINDS_ENABLED, type PhraseKind } from '../../supabase/functions/_shared/phrase'
-import { aiConsentState, retryPendingWithdrawal } from '@/lib/aiConsent'
+import { aiConsentState, onAiConsentChange, retryPendingWithdrawal } from '@/lib/aiConsent'
 import { AiConsentPanel } from '@/features/shared/AiConsent'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { useEffect } from 'react'
+import { storedUserId } from '@/lib/supabase/session'
 
 /**
  * «Als Text formulieren»: optionale Umformulierung der Fakten durch ein
  * Sprachmodell. Die App rendert die geordneten Fakten mit ihren eigenen
  * Textvorlagen. Bei einer ungültigen Auswahl bleibt die ursprüngliche Ansicht.
  */
-export function PhraseButton({
-  kind,
-  facts,
-  renderFact,
-  onText,
-}: {
+interface PhraseButtonProps {
   kind: PhraseKind
   facts: Fact[]
   renderFact?: (fact: Fact) => string
   /** Statt das Ergebnis hier zu zeigen, den Text weitergeben (Entwurf im Textfeld). */
   onText?: (text: string) => void
+}
+
+export function PhraseButton(props: PhraseButtonProps) {
+  const { activeAthleteId, role } = useAppData()
+  const { i18n } = useTranslation()
+  const accountId = useSyncExternalStore(onAiConsentChange, storedUserId)
+  // Trainer requests and draft models remain outside the approved profile.
+  if (!phraseEnabled() || role === 'coach' || !PHRASE_KINDS_ENABLED.includes(props.kind) || !props.renderFact) return null
+  const locale = (i18n.resolvedLanguage ?? i18n.language ?? 'de').slice(0, 2)
+  const factScope = JSON.stringify([accountId, activeAthleteId, locale, props.kind, props.facts])
+  return <ScopedPhraseButton key={factScope} {...props} renderFact={props.renderFact} locale={locale} accountId={accountId} />
+}
+
+function ScopedPhraseButton({ kind, facts, renderFact, onText, locale, accountId }: PhraseButtonProps & {
+  renderFact: NonNullable<PhraseButtonProps['renderFact']>
+  locale: string
+  accountId: string | null
 }) {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const [busy, setBusy] = useState(false)
   const [outcome, setOutcome] = useState<PhraseOutcome | null>(null)
   const [asking, setAsking] = useState(false)
-  const { role } = useAppData()
-  useEffect(() => void retryPendingWithdrawal(), [])
-  // Nur eigene Daten: im Trainermodus sind es Daten der Athleten, für die der
-  // Anbieter Unterauftragsverarbeiter wäre — gesperrt bis zum Nachtrag des
-  // AV-Vertrags (docs/ki-einwilligung.md). Ebenso die Art `draft`.
-  if (!phraseEnabled() || role === 'coach' || !PHRASE_KINDS_ENABLED.includes(kind) || !renderFact) return null
+  const mounted = useRef(false)
+  useEffect(() => {
+    mounted.current = true
+    void retryPendingWithdrawal()
+    const unsubscribe = onAiConsentChange((state) => { if (state !== 'granted') setOutcome(null) })
+    return () => {
+      mounted.current = false
+      unsubscribe()
+    }
+  }, [])
   const run = async () => {
+    if (!mounted.current || storedUserId() !== accountId) return
     if (aiConsentState() !== 'granted') {
       setAsking(true)
       return
     }
     setBusy(true)
-    const result = await phraseFacts(kind, (i18n.resolvedLanguage ?? i18n.language ?? 'de').slice(0, 2), facts, renderFact)
+    const result = await phraseFacts(kind, locale, facts, renderFact)
+    if (!mounted.current) return
     setBusy(false)
     setOutcome(result)
     if (result.source === 'model') onText?.(result.text)

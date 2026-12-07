@@ -133,7 +133,7 @@ export function WeeklyReportScreen() {
 
       {recipient === 'athlete' && (
         <div className="mt-4 empty:hidden print:hidden">
-          <GoalSignals profile={athlete.profile} results={athlete.results} opposingOnly readOnly />
+          <GoalSignals profile={athlete.profile} results={athlete.results} goalFocus={athlete.trainingContext?.goalFocus} opposingOnly readOnly />
         </div>
       )}
 

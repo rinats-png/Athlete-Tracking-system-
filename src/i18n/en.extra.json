@@ -1,5 +1,9 @@
 {
   "benchmarkTraining": {
+    "retestProposal": "Suggestion from your routine · Version {{version}}",
+    "retestProposalHint": "Check the value, variant and actual conditions before saving.",
+    "retestProposalUse": "Copy values into the form",
+    "retestProposalCopied": "The values are in the form for review.",
     "title": "Personal benchmarks",
     "intro": "Record the workout standard and compare your results under the same conditions.",
     "new": "Create benchmark",
@@ -66,6 +70,13 @@
     }
   },
   "competitionLab": {
+    "stationPlayer": {
+      "title": "HYROX stopwatch",
+      "help": "Record training run and station times. Review your splits and add the distances or loads you actually used before saving.",
+      "record": "Record split",
+      "skip": "Skip segment",
+      "review": "Review splits"
+    },
     "gearMissing": "Equipment for this test protocol is missing.",
     "intro": "Plan your preparation and record measured results with their conditions.",
     "profile": "Competition profile",
@@ -115,6 +126,15 @@
     "loggedSessions": "Sessions logged: {{count}}"
   },
   "workoutBoard": {
+    "ocrStart": "Recognise text in photo",
+    "ocrLoading": "Reading the image on this device …",
+    "ocrUnavailable": "Image text recognition is unavailable in this browser. Copy the text from the preview below.",
+    "ocrEmpty": "No text was recognised. You can copy it from the preview.",
+    "ocrFailed": "The image could not be read reliably. You can enter the text below.",
+    "ocrLimit": "The recognised text exceeds the limit. Copy the relevant lines from the preview.",
+    "ocrReview": "Recognised image text. Check the order, units and every number.",
+    "fileReview": "The file text can replace your entry.",
+    "useExtracted": "Use in the text field",
     "open": "Import workout",
     "sourceTitle": "Workout source",
     "private": "The source file and text stay on this device. Review your input to open an editable draft.",
@@ -164,6 +184,21 @@
       "strength": "Strength block",
       "clock": "Timer block",
       "run": "Run block"
+    }
+  },
+  "activityTimeline": {
+    "title": "Activity",
+    "filter": "Filter activity",
+    "empty": "There are no entries for this selection yet.",
+    "more": "Show older activity",
+    "imported": "Imported",
+    "categories": {
+      "all": "All",
+      "training": "Training",
+      "test": "Tests",
+      "benchmark": "Benchmarks",
+      "competition": "Competition",
+      "video": "Video analysis"
     }
   },
   "terraPlanning": {
@@ -3712,6 +3747,21 @@
     }
   },
   "cal": {
+    "external": {
+      "title": "External session",
+      "add": "Add external session",
+      "local": "This appointment stays on this device. Completed workouts are recorded in the diary.",
+      "name": "Session name",
+      "date": "Date",
+      "time": "Time",
+      "duration": "Duration (min)",
+      "skip": "Skip this session",
+      "skipped": "Skipped",
+      "copy": "Copy appointment",
+      "removed": "“{{title}}” was removed.",
+      "conflict": "Overlaps with {{names}}.",
+      "saveError": "The appointment could not be saved."
+    },
     "title": "Plan calendar",
     "intro": "Your sessions with dates. Tap or drag, then pick a day — move single sessions freely, even across weeks.",
     "view": "View",
@@ -5322,6 +5372,20 @@
     "sessions": "Sessions per week"
   },
   "atmosphereWorkout": {
+    "routineImport": "Open template file",
+    "routineExport": "Save template as file",
+    "routineImportError": "This file does not contain a supported KYDON routine.",
+    "routineSets_one": "{{count}} set",
+    "routineSets_other": "{{count}} sets",
+    "routineVersion": "Version {{version}}",
+    "routineVersions": "Earlier versions",
+    "routineLoadVersion": "Load in editor",
+    "routineOtherAthlete": "This session belongs to another athlete profile. Select that profile to resume the workout.",
+    "routineCompare": "Targets and results",
+    "routineTarget": "Target",
+    "routineActual": "Logged",
+    "changeRpe": "Change exertion",
+    "rpeSaveError": "The change could not be saved.",
     "copyTemplate": "Copy template",
     "copyName": "Copy · {{name}}",
     "intervalOverflow": "Some tasks fall after the last interval. To save, all tasks must fit within the planned rounds.",
@@ -5380,6 +5444,38 @@
       "fortime": "For Time",
       "stopwatch": "Stopwatch",
       "countdown": "Countdown"
+    }
+  },
+  "goalFocus": {
+    "changeHistoryLimit": "This change would exceed the version history limit and cannot be applied.",
+    "lastTest": "Last measurement on {{date}}",
+    "saveError": "Your goal could not be saved. Try again.",
+    "sessionTitle": "Your training today",
+    "planned": "Planned duration",
+    "recorded": "Logged duration",
+    "reportedFeedback": "Your feedback on the workload: {{score}} out of 5",
+    "title": "Training goals",
+    "hint": "Put goals in priority order. You can improve a result or maintain your performance. This order does not change your plan.",
+    "noSport": "Choose a sport first or set a target value for a test.",
+    "text": "What would you like to improve or maintain?",
+    "suggest": "Find details in my text",
+    "choose": "Choose manually",
+    "review": "Review goal",
+    "whichTest": "Which test will you use to track this goal?",
+    "whichIntent": "What would you like to achieve?",
+    "local": "Review the selection. Your text stays in this form. Saving applies the selected goal.",
+    "intent": {
+      "improve": "Improve",
+      "maintain": "Maintain"
+    },
+    "moveUp": "Raise priority for {{test}}",
+    "moveDown": "Lower priority for {{test}}",
+    "remove": "Remove {{test}}",
+    "dailySlots": "Time for each weekday",
+    "dailySlotsHint": "A blank day uses the general time budget. Days already blocked stay excluded.",
+    "words": {
+      "improve": "improve|increase|faster|stronger",
+      "maintain": "maintain|keep|preserve"
     }
   },
   "intelligence": {

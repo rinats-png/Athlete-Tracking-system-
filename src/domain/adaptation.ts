@@ -58,6 +58,8 @@ export type Change = ValidatedPlanAdjustment['changes'][number]
  * Speicherformat der Änderung erlaubt 0–12: 12 ist darum frei und eindeutig.
  */
 export const SESSION_PART = 12
+/** Per version, every applied difference must fit in the persisted change history. */
+export const MAX_ADJUSTMENT_CHANGES = 400
 
 export interface Proposal {
   pct: IntentPct
@@ -135,7 +137,7 @@ export function proposeAdjustment(block: StoredTrainingBlock, pct: IntentPct, ru
 
 /** Übernimmt einen Vorschlag: neue Planversion, Änderungsliste bleibt im Block (rekonstruierbar). */
 export function applyAdjustment(block: StoredTrainingBlock, p: Proposal, meta: { id: string; now: string; source: 'feedback' | 'manual' | 'substitution' }): StoredTrainingBlock {
-  if (p.changes.length === 0) return block
+  if (p.blocked || p.changes.length === 0 || p.changes.length > MAX_ADJUSTMENT_CHANGES || block.planVersion >= 999) return block
   const bySession = new Map<string, Change[]>()
   for (const c of p.changes) bySession.set(c.sessionId, [...(bySession.get(c.sessionId) ?? []), c])
   const sessions = block.sessions.map((s) => {
@@ -163,7 +165,7 @@ export function applyAdjustment(block: StoredTrainingBlock, p: Proposal, meta: {
     }
   })
   const toVersion = block.planVersion + 1
-  const entry: ValidatedPlanAdjustment = { id: meta.id, at: meta.now, fromVersion: block.planVersion, toVersion, source: meta.source, intentPct: p.pct, changes: p.changes.slice(0, 400) }
+  const entry: ValidatedPlanAdjustment = { id: meta.id, at: meta.now, fromVersion: block.planVersion, toVersion, source: meta.source, intentPct: p.pct, changes: p.changes }
   return { ...block, sessions, planVersion: toVersion, adjustments: [...block.adjustments, entry].slice(-40), updatedAt: meta.now }
 }
 

@@ -65,12 +65,13 @@ export function CoachRecommendation({ discipline, gate, gap, mode }: { disciplin
       gear,
       gearKnown: storedGear != null,
       minutesPerSession: trainingContext?.minutes,
+      dayMinutes: days == null ? undefined : trainingContext?.dayMinutes,
       allowedDays,
       planWeeks,
       exercises,
       maxAge,
     })
-  }, [index, discipline, gate, gap, data.results, data.profile, mode, gear, storedGear, sessionsPerWeek, trainingContext?.minutes, allowedDays, verifyWeeks, planWeeks, exercises, exerciseError, maxAge])
+  }, [index, discipline, gate, gap, data.results, data.profile, mode, gear, storedGear, sessionsPerWeek, trainingContext?.minutes, trainingContext?.dayMinutes, days, allowedDays, verifyWeeks, planWeeks, exercises, exerciseError, maxAge])
 
   const { profile } = data
   const criteria = (

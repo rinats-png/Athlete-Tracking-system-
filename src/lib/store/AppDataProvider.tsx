@@ -1,5 +1,7 @@
-import type { RoutineTemplate } from '@/domain/freeRoutine'
-import { routineResultSchema, routineTemplateSchema, type RoutineResult } from './routineTemplateSchema'
+import type { AppMode } from './appMode'
+import { latestRoutineVersion, sameRoutineDraft, type RoutineTemplate, type RoutineVersion } from '@/domain/freeRoutine'
+import { routineResultSchema, routineTemplateSchema, routineVersionSchema, type RoutineResult } from './routineTemplateSchema'
+import { externalTrainingSchema, MAX_EXTERNAL_TRAINING, type ExternalTraining } from './externalTrainingSchema'
 import { DERIVE_VERSION } from '@/domain/metricContract'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { clearBackup, recoverFromBackup, writeBackup } from './backup'
@@ -107,7 +109,6 @@ const EMPTY_PROTOCOL: ProtocolInfo = {
  * Schicht und nicht jedes Screens.
  */
 
-export type AppMode = 'own' | 'demo'
 
 export interface RecordResultInput {
   testSlug: string
@@ -204,10 +205,15 @@ export interface AppDataValue {
   completePlannedSession: (input: { blockId: string; sessionId: string; day: string; durationMin: number; rpe: number; kind: 'strength' | 'endurance'; hr?: { avg: number; max: number } | null; feedback?: number | null; pain?: boolean; planDay?: string | null; sets?: StoredPlanCompletion['sets']; swaps?: StoredPlanCompletion['swaps']; title?: string; substitutions?: { from: string; fromName: string; to: string; toName: string }[]; result?: { rounds?: number | null; reps?: number | null; distanceM?: number | null } | null }) => boolean
   /** Freies Training (ohne Termin im Plan): Einheit ins Tagebuch, Sätze ins Trainingslog. Hakt keinen Termin ab. */
   routines: RoutineTemplate[]
+  routineVersions: RoutineVersion[]
   routineHistory: RoutineResult[]
   saveRoutine: (routine: RoutineTemplate) => boolean
   removeRoutine: (id: string) => boolean
-  logFreeSession: (input: { day: string; title: string; durationMin: number; rpe: number; kind: 'strength' | 'endurance'; sets?: StoredPlanCompletion['sets']; result?: { rounds?: number; reps?: number; distanceM?: number }; note?: string; routineResult?: Pick<RoutineResult, 'id' | 'timedBlocks'> }) => boolean
+  externalTraining: ExternalTraining[]
+  saveExternalTraining: (entry: ExternalTraining, expected: ExternalTraining | null) => boolean
+  removeExternalTraining: (entry: ExternalTraining) => boolean
+  correctSessionRpe: (diarySessionId: string, rpe: number) => boolean
+  logFreeSession: (input: { day: string; title: string; durationMin: number; rpe: number; kind: 'strength' | 'endurance'; sets?: StoredPlanCompletion['sets']; result?: { rounds?: number; reps?: number; distanceM?: number }; note?: string; athleteId?: string; routineResult?: Pick<RoutineResult, 'id' | 'template' | 'strengthBlocks' | 'timedBlocks'> }) => boolean
   /** Aktivitäten aus einem Import übernehmen; schon vorhandene (gleiche Kennung) bleiben, wie sie sind. Gibt die Zahl neuer zurück. */
   importActivities: (list: StoredActivity[]) => number
   /** Einheiten aus Strong/Hevy übernehmen; schon vorhandene (gleiche Kennung) bleiben unberührt. Gibt die Zahl der neuen zurück. */
@@ -396,28 +402,6 @@ export interface AppDataValue {
 }
 
 const AppDataContext = createContext<AppDataValue | null>(null)
-
-const MODE_KEY = 'kydon.mode'
-
-export function readMode(): AppMode | null {
-  try {
-    const value = localStorage.getItem(MODE_KEY)
-    // «guest» ist der frühere Name des eigenen Bestands.
-    if (value === 'own' || value === 'guest') return 'own'
-    return value === 'demo' ? 'demo' : null
-  } catch {
-    return null
-  }
-}
-
-export function writeMode(mode: AppMode | null) {
-  try {
-    if (mode) localStorage.setItem(MODE_KEY, mode)
-    else localStorage.removeItem(MODE_KEY)
-  } catch {
-    /* Ohne Speicher gilt der Modus nur für diese Sitzung. */
-  }
-}
 
 export function AppDataProvider({ mode, children }: { mode: AppMode; children: React.ReactNode }) {
   /**
@@ -676,15 +660,16 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     [commitStore],
   )
 
-  const updateRoutines = useCallback((update: (routines: RoutineTemplate[]) => RoutineTemplate[] | null) => {
+  const updateRoutines = useCallback((update: (athlete: StoredAthlete) => Pick<StoredAthlete, 'routines' | 'routineVersions'> | null) => {
     const current = storeRef.current
     const athlete = current.athletes.find((a) => a.id === current.activeAthleteId)
     if (!athlete) return false
-    const routines = update(athlete.routines)
-    if (!routines) return false
+    const changed = update(athlete)
+    if (!changed) return false
+    if (changed === athlete) return true
     return commitStore({
       ...current,
-      athletes: current.athletes.map((a) => a === athlete ? { ...a, routines } : a),
+      athletes: current.athletes.map((a) => a === athlete ? { ...a, ...changed } : a),
     }, true)
   }, [commitStore])
 
@@ -982,18 +967,71 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         }, true)
       },
       routines: store.athletes.find((a) => a.id === store.activeAthleteId)?.routines ?? [],
+      routineVersions: store.athletes.find((a) => a.id === store.activeAthleteId)?.routineVersions ?? [],
       routineHistory: store.athletes.find((a) => a.id === store.activeAthleteId)?.routineHistory ?? [],
-      saveRoutine: (routine) => updateRoutines((routines) => {
+      saveRoutine: (routine) => updateRoutines((athlete) => {
         const parsed = routineTemplateSchema.safeParse(routine)
-        const remaining = routines.filter((entry) => entry.id !== routine.id)
-        return parsed.success && remaining.length < 40 ? [...remaining, parsed.data] : null
+        if (!parsed.success) return null
+        const remaining = athlete.routines.filter((entry) => entry.id !== routine.id)
+        if (remaining.length >= 40) return null
+        const latest = latestRoutineVersion(athlete.routineVersions, routine.id)
+        const routines = [...remaining, parsed.data]
+        if (latest && sameRoutineDraft(latest, parsed.data)) {
+          const head = athlete.routines.find((entry) => entry.id === routine.id)
+          return head && sameRoutineDraft(head, parsed.data) ? athlete : { routines, routineVersions: athlete.routineVersions }
+        }
+        const revision = routineVersionSchema.safeParse({
+          ...parsed.data, id: newId(), routineId: routine.id, ordinal: (latest?.ordinal ?? 0) + 1, createdAt: new Date().toISOString(),
+        })
+        return revision.success ? { routines, routineVersions: [...athlete.routineVersions, revision.data] } : null
       }),
-      removeRoutine: (id) => updateRoutines((routines) => routines.filter((entry) => entry.id !== id)),
-      logFreeSession: ({ day, title, durationMin, rpe, kind, sets, result, note, routineResult }) => {
+      removeRoutine: (id) => updateRoutines((athlete) => ({
+        routines: athlete.routines.filter((entry) => entry.id !== id), routineVersions: athlete.routineVersions,
+      })),
+      externalTraining: active.externalTraining,
+      saveExternalTraining: (entry, expected) => {
         const current = storeRef.current
         const athlete = current.athletes.find((a) => a.id === current.activeAthleteId)
-        if (!athlete) return false
+        const parsed = externalTrainingSchema.safeParse(entry)
+        if (!athlete || !parsed.success || (athlete.externalTraining.find((old) => old.id === entry.id) ?? null) !== expected) return false
+        const externalTraining = [...athlete.externalTraining.filter((old) => old !== expected), parsed.data]
+        if (externalTraining.length > MAX_EXTERNAL_TRAINING) return false
+        return commitStore({ ...current, athletes: current.athletes.map((a) => a === athlete ? { ...a, externalTraining } : a) }, true)
+      },
+      removeExternalTraining: (entry) => {
+        const current = storeRef.current
+        const athlete = current.athletes.find((a) => a.id === current.activeAthleteId)
+        if (!athlete?.externalTraining.includes(entry)) return false
+        const externalTraining = athlete.externalTraining.filter((old) => old !== entry)
+        return commitStore({ ...current, athletes: current.athletes.map((a) => a === athlete ? { ...a, externalTraining } : a) }, true)
+      },
+      correctSessionRpe: (diarySessionId, rpe) => {
+        const current = storeRef.current
+        const athlete = current.athletes.find((a) => a.id === current.activeAthleteId)
+        if (!athlete || !Number.isInteger(rpe) || rpe < 1 || rpe > 10) return false
+        const existing = athlete.diary.find((entry) => entry.sessions.some((session) => session.id === diarySessionId))
+        if (!existing) return false
+        const now = new Date().toISOString()
+        const diary = athlete.diary.map((entry) => entry === existing ? {
+          ...entry, updatedAt: now,
+          sessions: entry.sessions.map((session) => session.id === diarySessionId ? { ...session, rpe, rpeNotRecorded: undefined } : session),
+        } : entry)
+        const routineHistory = athlete.routineHistory.map((entry) => entry.diarySessionId === diarySessionId ? { ...entry, rpe } : entry)
+        // Manuell erfasste und vergessene Einheiten tragen ihre Dauer auch im Trainingslog.
+        const workouts = athlete.workouts.map((entry) => entry.diarySessionId === diarySessionId && entry.durationMin != null ? { ...entry, rpe, updatedAt: now } : entry)
+        const trainingBlocks = athlete.trainingBlocks.map((block) => block.completions.some((entry) => entry.diarySessionId === diarySessionId) ? {
+          ...block, updatedAt: now,
+          completions: block.completions.map((entry) => entry.diarySessionId === diarySessionId ? { ...entry, rpe } : entry),
+        } : block)
+        return commitStore({ ...current, athletes: current.athletes.map((a) => a === athlete ? { ...a, diary, routineHistory, trainingBlocks, workouts } : a) }, true)
+      },
+      logFreeSession: ({ day, title, durationMin, rpe, kind, sets, result, note, athleteId, routineResult }) => {
+        const current = storeRef.current
+        const athlete = current.athletes.find((a) => a.id === current.activeAthleteId)
+        if (!athlete || (athleteId && athleteId !== athlete.id)) return false
         if (routineResult && athlete.routineHistory.some((entry) => entry.id === routineResult.id)) return true
+        const template = routineResult?.template
+        if (template && !athlete.routineVersions.some((version) => version.routineId === template.routineId && version.id === template.routineVersionId)) return false
         const diarySessionId = newId()
         const recorded = routineResult ? routineResultSchema.safeParse({ ...routineResult, diarySessionId, day, title, durationMin, rpe }) : null
         if (recorded && !recorded.success) return false

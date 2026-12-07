@@ -173,6 +173,32 @@ test.describe('Im Bildschirm', () => {
     await expect(page.getByRole('radiogroup', { name: 'Stress' })).toBeVisible()
   })
 
+  test('geloggte Dauer bleibt erhalten, wenn die fehlende Anstrengung ergänzt wird', async ({ page }) => {
+    const day = '2026-10-12'
+    const now = `${day}T12:00:00.000Z`
+    await page.clock.setFixedTime(new Date(now))
+    await openDemo(page)
+    const diaryEntry = entry(day, { sessions: [{ id: 'to-correct', kind: 'strength', durationMin: 30, rpe: null, rpeNotRecorded: true, note: 'Gesichert' }] })
+    await page.evaluate(({ diaryEntry, now }) => {
+      const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      const athlete = store.athletes[0]
+      athlete.diary = [diaryEntry]
+      athlete.workouts = [{ id: 'workout-correction', day: diaryEntry.day, title: 'Gesichert', exercises: [], durationMin: 30, rpe: null, diarySessionId: 'to-correct', note: '', createdAt: now, updatedAt: now }]
+      localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+    }, { diaryEntry, now })
+    await page.goto('/tagebuch', { waitUntil: 'domcontentloaded' })
+    const row = page.getByTestId('diary-session')
+    await expect(row.getByTestId('session-rpe-missing')).toBeVisible()
+    await row.getByTestId('session-rpe-edit').click()
+    await row.getByTestId('session-rpe-value').selectOption('6')
+    await row.getByRole('button', { name: 'Speichern' }).click()
+    await expect(page.getByText('Tageslast 180 AU')).toBeVisible()
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0])
+    expect(saved.diary[0].sessions).toMatchObject([{ id: 'to-correct', durationMin: 30, rpe: 6 }])
+    expect(saved.diary[0].sessions[0]).not.toHaveProperty('rpeNotRecorded')
+    expect(saved.workouts).toMatchObject([{ id: 'workout-correction', diarySessionId: 'to-correct', durationMin: 30, rpe: 6 }])
+  })
+
   test('nichts wird bewertet', async ({ page }) => {
     await openDemo(page)
     await page.goto('/tagebuch', { waitUntil: 'domcontentloaded' })

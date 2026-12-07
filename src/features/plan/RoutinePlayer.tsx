@@ -1,14 +1,13 @@
 import { useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import type { TFunction } from 'i18next'
 import { ArrowRight, Play, X } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { measuredMinutes, workoutElapsedS } from '@/domain/activeWorkout'
 import { routineBlockSeconds, routineStrengthSession, timedBlockLink, type RoutineBlockDraft, type RoutineSession } from '@/domain/freeRoutine'
 import type { SetLogEntry } from '@/domain/setLog'
-import { formatClock, type ClockPreset } from '@/domain/workoutClock'
+import { formatClock } from '@/domain/workoutClock'
 import { completionResultFields } from '@/domain/workoutResult'
 import { summarizeSession } from '@/domain/workoutSummary'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
@@ -21,14 +20,7 @@ import type { SummaryState } from '@/features/workout/WorkoutSummaryScreen'
 import { readActiveWorkout } from '@/lib/activeWorkout'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { startWithCard } from '@/lib/workoutPrefs'
-
-export const workoutPresetKey = (preset: ClockPreset) => ['e2mom', 'e3mom', 'fortime', 'stopwatch', 'countdown'].includes(preset)
-  ? `atmosphereWorkout.preset.${preset}`
-  : `workout.clock.preset.${preset}`
-
-export function routineBlockTitle(block: RoutineBlockDraft, t: TFunction): string {
-  return block.name.trim() || t(block.kind === 'clock' ? workoutPresetKey(block.preset) : block.kind === 'strength' && block.group ? 'atmosphereWorkout.group' : `atmosphereWorkout.${block.kind}`)
-}
+import { routineBlockTitle } from './planText'
 
 type StrengthLog = { logger: SetLoggerState; sets: SetLogEntry[] }
 type Progress = {
@@ -105,22 +97,27 @@ export function RoutinePlayer({ session }: { session: RoutineSession }) {
       const measured = byBlock[index]
       if (!measured) return []
       return [{
+        blockIndex: index,
         title: routineBlockTitle(item, t), seconds: Math.min(36_000, Math.max(0, Math.round(measured.elapsedS ?? measured.durationMin * 60))),
         timeCapReached: measured.timeCapReached, outcome: measured.outcome, intervals: measured.intervals, distanceM: measured.distanceM, rounds: measured.rounds, reps: measured.reps,
       }]
     })
+    const strengthBlocks = session.routine.flatMap((item, blockIndex) => item.kind === 'strength' ? [{
+      blockIndex, completedSets: (current.logs[blockIndex]?.sets ?? []).filter((set) => set.kind !== 'warmup').length,
+    }] : [])
     const summary = summarizeSession(current.sets, workouts, (id) => REGISTRY_TO_LEGACY[id])
     const hasStrength = session.routine.some((item) => item.kind === 'strength')
     if (!logFreeSession({
       day: new Date().toISOString().slice(0, 10), title: session.title, durationMin, rpe,
       kind: hasStrength ? 'strength' : 'endurance', sets: current.sets, result, note: extra?.note,
-      routineResult: { id: session.id, timedBlocks },
+      athleteId: session.athleteId,
+      routineResult: { id: session.id, template: session.template, strengthBlocks, timedBlocks },
     })) {
       saving.current = false
       return false
     }
     run.clear()
-    const state: SummaryState = { title: session.title, kind: hasStrength ? 'strength' : 'clock', durationMin, elapsedS: workoutElapsedS(active, now), rpe, hr: null, summary, distanceM: result.distanceM ?? null, rounds: result.rounds ?? null, reps: result.reps, timedBlocks, back: '/plan' }
+    const state: SummaryState = { title: session.title, kind: hasStrength ? 'strength' : 'clock', durationMin, elapsedS: workoutElapsedS(active, now), rpe, hr: null, summary, distanceM: result.distanceM ?? null, rounds: result.rounds ?? null, reps: result.reps, timedBlocks, routinePlan: { planned: session.routine, strengthBlocks }, back: '/plan' }
     navigate('/plan/fertig', { state })
   }
 

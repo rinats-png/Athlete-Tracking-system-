@@ -32,4 +32,12 @@ Die Auswahl deckt Kraft, Körpergewicht, Sprung, Richtungswechsel, Lauf, Ergomet
 3. Fachreview pro Kennung und Bildfassung. Prüfen sind korrekte Variante, Gerät, sichtbare Phasen und Kontrollen im Protokoll. Fehlt ein Nachweis, bleibt die Datei aus der technischen App-Zuordnung heraus. R22 benötigt davon unabhängig eine Freigabe der Protokollinhalte.
 4. Alt-Text beschreibt für jedes eigenständige Bild das tatsächlich sichtbare Bewegungsmerkmal. Übersetzungen in acht Sprachen und Abnahme bei kleinem Zuschnitt, 200 % Zoom, Screenreader und Offlinebetrieb gehören zur Einbindung. Redaktionelle Bilder bleiben als Kontext gekennzeichnet.
 
-**Status.** Briefing vorbereitet. Aufnahme, Rechteprüfung sowie fachliche Freigabe sind offen. Dieses Paket stellt keine neuen Technikbilder in der App bereit.
+## Übergabe der Rechte- und Fachprüfung
+
+Je gelieferter Datei wird die Zeile im bestehenden Medienregister um Dateiname, Variante, datierten Rechtebeleg, vereinbarte Kanäle und Laufzeit, Personenfreigabe, Fachprüfung mit Version und Datum sowie die Prüfsumme ergänzt. Ablageorte für nicht öffentliche Rechtebelege werden als interne Vorgangsnummer referenziert. Zuschnitt, Kompression und jede fachlich relevante Bearbeitung gelten als eigene Fassung zur Sichtprüfung. Ein Kontextmotiv kann separat freigegeben werden. Für seine Verwendung in einem Test- oder Übungsschritt ist eine eigene Zuordnung erforderlich.
+
+In der App wird ein Technikmotiv zuerst über die genaue Übungskennung oder den Test-Slug zugeordnet. Die vorhandene Altkennung einer Übung bleibt als Fallback verfügbar. Vor einer Freigabe darüber muss dieselbe Variante für die betroffenen Kataloge belegt sein. Erklärende Bilder brauchen die Textalternative aus derselben Freigabe und ersetzen die bestehende Textanleitung nicht. Der Archivpfad bleibt ein separater Nachweis und wird durch die Freigabe eines neuen Motivs nicht zur Auslieferungsadresse.
+
+Der Registertest gleicht die IDs mit Übungsindex, Trainingslog, Testkatalog, Disziplinen und Programmindex ab. Er prüft Archivpfade und Dateigrößen, die Kennungen aller 20 Pilotmotive, verfügbare redaktionelle Fotografien und die gesperrte technische Ausgabe ungeprüfter Motive. Browserfälle prüfen die Textanleitung in einem Übungs- und einem Testdetail.
+
+**Status.** Briefing und technische Einbindung vorbereitet. Aufnahme, Rechteprüfung, fachliche Freigabe und die Einbindung der tatsächlich gelieferten Motive sind offen.

@@ -112,7 +112,7 @@ Die zentrale Dauerpalette steht im [Theme](../../src/styles/theme.css). Der Befu
 | 03 | Chip/Radio/Checkbox | 2 | Auswahlzustand und Rückmeldung vorhanden; Abdeckung je Komponente unvollständig. | R25, R33 |
 | 04 | Segmented Control | 3 | Steuerung vorhanden; Verschiebung und Inhaltsüberblendung nicht allgemein garantiert. | R25 |
 | 05 | Onboarding vor/zurück | 3 | Fortschritt und persistente Eingaben, differenzierte Richtungsanimation nicht umfassend. | R25 |
-| 06 | Routenwechsel | 3 | Übergangs-/Fokusrollen vorhanden; Scroll-Restoration und Tab-/Zurückkanten nicht überall geprüft. | R25, R33 |
+| 06 | Routenwechsel | 2 | Der Fade startet nach dem Laden des Zielinhalts. Tastaturnavigation fokussiert die Überschrift, Folgewechsel bricht den Fade ab. Geprüft sind 220 ms im optimierten Build, Reduced Motion aus App und System sowie Scrollwiederherstellung beim Browser-Zurück auf die bereits geladene Route. [Browserfälle](../../tests/routeMotion.spec.ts) | Kiosk-, Fehler- und kalte History-Routen separat abnehmen (R25, R33). |
 | 07 | Dock/Tab | 1 | Markierter aktiver Bereich ohne springendes Layout im geprüften Shell-/Navigationstest. | — |
 | 08 | Aufklappbarer Beleg | 2 | Disclosure mit nativen und vorhandenen Komponenten; alle Bewegungs-, Höhen- und Fokusvarianten offen. | R25, R33 |
 | 09 | Bottom Sheet/StartSheet öffnen | 2 | Shared Sheet mit Einblendung und Tastaturwegen, einzelne Fälle geprüft. Vollständige Fokus-/OS-Zurückmatrix offen. | R25, R26 |

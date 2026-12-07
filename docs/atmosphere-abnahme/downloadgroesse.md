@@ -1,5 +1,17 @@
 # Downloadgröße und erster PWA-Aufruf
 
+## Vergleich mit `80781b6`
+
+Anmeldung und Rechtstexte werden vor dem verzögert geladenen App-Bereich angezeigt. Nach der Anmeldung lädt die PWA weiterhin die vollständige Oberfläche. Workbox stellt auch die nachgelagerten Bausteine für späteren Offlinezugriff bereit. Die beiden Fixture-Builds wurden mit identischen Schaltern und Chromium 156 gemessen. Der Hash des vermessenen festgeschriebenen Builds `index-BukJznQa.js` steht im Rohdatensatz.
+
+| Kaltstart mit leerem Cache | `80781b6` | Integration | Veränderung |
+| --- | ---: | ---: | ---: |
+| Sichtbare Anmeldung, Worker separat blockiert | 479.397 B | 230.428 B | −52,0 % |
+| Sichtbares Heute mit vorbereiteter synthetischer Sitzung | 761.254 B | 771.939 B | +1,4 % |
+| Anmeldung mit vollständig installiertem Offline-Cache | 3.927.138 B | 4.004.747 B | +2,0 % |
+
+Die Anmeldeansicht braucht rund 249 kB weniger. Die beiden Messwerte nach Aufruf des App-Bereichs beziehungsweise vollständigem Offline-Download sind leicht gestiegen. Neue Funktionen und kleinere getrennte JS-Bausteine sind im Integrationsergebnis enthalten. Gemessen wurden Übertragungsgrößen im lokalen Browser. Für Startzeit im Mobilfunk, Gerätebedarf und ein endgültiges Offline-Budget fehlt eine separate Messung. [Rohwerte](downloadmessung-r36.json) · [R36](offene-arbeit.md)
+
 ## Wiederholung für `0f08202`
 
 Dasselbe Messskript prüfte den aktualisierten Build `index-1Lgr-tp4.js`. Chromium startete erneut mit leerem Cache, Deutsch und Gzip. Der Build enthielt die synthetischen Testschalter der Browserverifikation.

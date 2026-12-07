@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { AlertTriangle, CalendarArrowDown, CalendarSync, Check, ChevronLeft, ChevronRight, MoveRight } from 'lucide-react'
+import { AlertTriangle, CalendarArrowDown, CalendarSync, Check, ChevronLeft, ChevronRight, MoveRight, Plus } from 'lucide-react'
+import { Button } from '@/components/ui/Button'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
+import { Sheet } from '@/components/ui/Sheet'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { ReviewMark, useReviewState } from '@/features/plan/ReviewMark'
@@ -17,9 +19,11 @@ import { exportPending, planEventUid, planExport } from '@/lib/export/icsSync'
 import { readExportRecord, writeExportRecord } from '@/lib/calendarExport'
 import { deviceTimeZone, localNow } from '@/lib/trainingReminders'
 import { syncAssignedMoves } from '@/lib/assignSync'
-import type { StoredTrainingBlock } from '@/lib/store/localStore'
+import { newId, type StoredTrainingBlock } from '@/lib/store/localStore'
+import type { ExternalTraining } from '@/lib/store/externalTrainingSchema'
 import { downloadFile } from '@/lib/export/csv'
 import { CalendarFeedPanel } from '@/features/plan/CalendarFeedPanel'
+import { ExternalTrainingEditor } from '@/features/plan/ExternalTrainingEditor'
 import { cn } from '@/lib/utils'
 import { useLocale } from '@/features/shared/useLocale'
 import './terra-planning.css'
@@ -39,6 +43,7 @@ const VIEWS = ['week', 'month', 'phase'] as const
 type View = (typeof VIEWS)[number]
 const dm = (d: string) => `${d.slice(8, 10)}.${d.slice(5, 7)}.`
 const keyOf = (o: Pick<Occurrence, 'session' | 'planned'>) => `${o.session.id}|${o.planned}`
+type ExternalEdit = { initial: ExternalTraining; expected: ExternalTraining | null; athleteId: string }
 
 /** Ein Anlass neben den Einheiten: Wettkampf, Testtag, Diagnostiktermin, fällige Nachmessung. */
 function EventChip({ e }: { e: CalendarEvent }) {
@@ -92,7 +97,8 @@ function Card({ o, picked, missed, onPick }: { o: Occurrence; picked: boolean; m
 export function PlanCalendarScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { trainingBlocks, saveTrainingBlock: saveLocal, testDays, data, benchmarks, competitionLab } = useAppData()
+  const { activeAthleteId, trainingBlocks, saveTrainingBlock: saveLocal, testDays, data, benchmarks, competitionLab,
+    externalTraining, saveExternalTraining, removeExternalTraining } = useAppData()
   // Zugewiesener Block: Verschiebungen dem Trainer melden, wenn der Athlet es freigegeben hat (Bereich 17).
   const saveTrainingBlock = (b: StoredTrainingBlock) => {
     saveLocal(b)
@@ -113,12 +119,26 @@ export function PlanCalendarScreen() {
   const [timeDraft, setTimeDraft] = useState<string | undefined>(undefined)
   /** Gerade exportiert (Hinweis «Datei öffnen»); zugleich Anlass, den Merkzettel neu zu lesen. */
   const [exported, setExported] = useState<{ changed: number; cancelled: number } | null>(null)
+  const [externalEdit, setExternalEdit] = useState<ExternalEdit | null>(null)
+  const [externalUndo, setExternalUndo] = useState<{ entry: ExternalTraining; athleteId: string } | null>(null)
+  const [externalError, setExternalError] = useState(false)
 
   if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
 
   const end = block ? blockEndDay(block) : today
   const shown = anchor ?? (block && today < block.startDay ? block.startDay : today > end ? end : today)
   const all = block ? occurrences(block, today) : []
+  const edit = externalEdit?.athleteId === activeAthleteId ? externalEdit : null
+  const undo = externalUndo?.athleteId === activeAthleteId ? externalUndo.entry : null
+  const openExternal = (entry?: ExternalTraining) => {
+    reset()
+    setExternalEdit({ athleteId: activeAthleteId, expected: entry ?? null, initial: entry ?? {
+      id: newId(), title: '', date: shown, time: null, durationMin: null, skipped: false,
+    } })
+  }
+  const scheduledExternal = externalTraining.filter((entry) => !entry.skipped)
+  const externalOn = (day: string) => externalTraining.filter((entry) => entry.date === day)
+    .sort((a, b) => (a.time ?? '24:00').localeCompare(b.time ?? '24:00'))
   const picked = all.find((o) => keyOf(o) === pickedKey) ?? null
   const missed = block ? missedOccurrences(block, today) : []
   const isMissed = (o: Occurrence) => !o.done && o.date < today
@@ -212,11 +232,12 @@ export function PlanCalendarScreen() {
   const week = block ? blockWeek(block, monday) : null
   const weekLabel = typeof week === 'number' && block ? t('cal.weekOf', { n: week, of: block.weeks }) : week == null ? t('cal.v.week') : week === 'before' ? t('cal.beforeBlock') : t('cal.afterBlock')
   const warnings = block && picked && !series && (target != null || timeChanged)
-    ? moveWarnings(block, picked.session.id, picked.planned, target ?? picked.date, timeValue)
+    ? moveWarnings(block, picked.session.id, picked.planned, target ?? picked.date, timeValue, scheduledExternal)
     : []
 
   const dayCell = (c: CalendarDay) => {
     const dayEvents = events.get(c.date) ?? []
+    const external = externalOn(c.date)
     return (
       <li
         key={c.date}
@@ -244,8 +265,13 @@ export function PlanCalendarScreen() {
               {dayEvents.map((e) => <EventChip key={`${e.kind}${e.ref ?? ''}`} e={e} />)}
             </div>
           )}
-          {block && c.items.length === 0 && dayEvents.length === 0 && <p className="text-xs text-ink-muted">{t('cal.rest')}</p>}
+          {block && c.items.length === 0 && dayEvents.length === 0 && !external.some((entry) => !entry.skipped) && <p className="text-xs text-ink-muted">{t('cal.rest')}</p>}
           {c.items.map((o) => <Card key={keyOf(o)} o={o} picked={keyOf(o) === pickedKey} missed={isMissed(o)} onPick={() => choose(o)} />)}
+          {external.map((entry) => <button type="button" className={cn('block min-h-11 w-full rounded-md border border-line px-3 py-2 text-left', entry.skipped ? 'border-dashed text-ink-secondary' : 'bg-surface-raised')} key={entry.id}
+            data-testid="cal-external-entry" onClick={() => openExternal(entry)}>
+            <span className="block break-words text-sm font-semibold">{entry.time && <span className="readout mr-2 text-accent-text">{entry.time}</span>}{entry.title}</span>
+            <span className="mt-1 block text-xs text-ink-secondary">{[t('cal.external.title'), entry.durationMin != null ? t('cal.minutes', { n: entry.durationMin }) : null, entry.skipped ? t('cal.external.skipped') : null].filter(Boolean).join(' · ')}</span>
+          </button>)}
         </div>
       </li>
     )
@@ -290,8 +316,38 @@ export function PlanCalendarScreen() {
           </button>
         ))}
         <button type="button" onClick={() => setAnchor(today)} data-testid="cal-today" className="min-h-11 rounded-pill border border-line px-4 text-[13px]">{t('cal.today')}</button>
+        <Button type="button" variant="outline" data-testid="cal-external-new" onClick={() => openExternal()}><Plus size={16} aria-hidden />{t('cal.external.add')}</Button>
         {block && <button type="button" onClick={exportIcs} data-testid="cal-ics" className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-line px-4 text-[13px]"><CalendarArrowDown size={16} aria-hidden />{t('cal.ics')}</button>}
       </div>
+      {undo && <div className="panel mb-3 flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-sm" data-testid="cal-external-undo">
+        <p role="status">{t('cal.external.removed', { title: undo.title })}</p>
+        <Button type="button" variant="outline" onClick={() => {
+          if (!saveExternalTraining(undo, null)) return setExternalError(true)
+          setExternalUndo(null)
+        }}>{t('terraPlanning.undo')}</Button>
+        {externalError && <p role="alert" className="text-warning">{t('cal.external.saveError')}</p>}
+      </div>}
+      <Sheet open={edit != null} onClose={() => setExternalEdit(null)} title={t('cal.external.title')} testId="cal-external-editor">
+        {edit && <ExternalTrainingEditor key={edit.initial.id} initial={edit.initial} existing={edit.expected != null} scheduled={[
+          ...scheduledExternal.filter((entry) => entry.id !== edit.initial.id),
+          ...all.filter((entry) => !entry.done).map((entry) => ({
+            date: entry.date, time: entry.time, durationMin: entry.session.plannedDurationMin, title: sessionName(entry.session, t),
+          })),
+        ]} onSave={(entry) => {
+          if (!saveExternalTraining(entry, edit.expected)) return false
+          setAnchor(entry.date)
+          setView('week')
+          setExternalEdit(null)
+          return true
+        }} onCopy={(entry) => setExternalEdit({ athleteId: activeAthleteId, expected: null, initial: { ...entry, id: newId(), skipped: false } })}
+        onRemove={() => {
+          if (!edit.expected || !removeExternalTraining(edit.expected)) return false
+          setExternalError(false)
+          setExternalUndo({ entry: edit.expected, athleteId: activeAthleteId })
+          setExternalEdit(null)
+          return true
+        }} />}
+      </Sheet>
 
       {pending && (
         <Panel className="mb-3 border-accent" data-testid="cal-sync">
@@ -348,6 +404,7 @@ export function PlanCalendarScreen() {
             {monthDays.map((c) => {
               const inMonth = c.date.slice(0, 7) === monthFirst.slice(0, 7)
               const canTarget = picked != null && picked.date !== c.date && c.date >= today
+              const external = externalOn(c.date)
               return (
                 <button
                   key={c.date}
@@ -357,13 +414,14 @@ export function PlanCalendarScreen() {
                   onDrop={(e) => dropOn(c.date, e.dataTransfer.getData('text/plain'))}
                   onClick={() => (canTarget ? pickTarget(c.date) : (setAnchor(c.date), setView('week')))}
                   aria-current={c.date === today ? 'date' : undefined}
-                  aria-label={`${t(`plan.day.${c.weekday}`)} ${c.date}${c.items.length ? ` · ${c.items.length}` : ''}${(events.get(c.date) ?? []).map((e) => ` · ${t(`cal.ev.${e.kind}`)}`).join('')}`}
+                  aria-label={`${t(`plan.day.${c.weekday}`)} ${c.date}${c.items.length ? ` · ${c.items.length}` : ''}${(events.get(c.date) ?? []).map((e) => ` · ${t(`cal.ev.${e.kind}`)}`).join('')}${external.length ? ` · ${t('cal.external.title')}` : ''}`}
                   className={cn('flex min-h-14 flex-col items-center justify-between rounded-md border p-1 text-[11px]', c.date === today ? 'border-accent' : 'border-line', !inMonth && 'opacity-40', target === c.date && 'bg-accent-quiet', canTarget && 'border-dashed')}
                 >
                   <span className={cn(block?.eventDay === c.date && 'font-bold text-warning')}>{c.date.slice(8, 10)}</span>
                   {(events.get(c.date) ?? []).length > 0 && <span className="flex gap-0.5" data-testid={`cal-mev-${c.date}`}>{(events.get(c.date) ?? []).map((e) => <span key={`${e.kind}${e.ref ?? ''}`} className={cn('h-1.5 w-1.5', e.kind === 'competition' ? 'bg-warning' : 'bg-accent')} aria-hidden />)}</span>}
                   <span className="flex flex-wrap justify-center gap-0.5">
                     {c.items.map((o) => <span key={keyOf(o)} className={cn('h-2 w-2 rounded-full', o.done ? 'bg-accent' : isMissed(o) ? 'border border-warning' : 'border border-accent', o.session.highIntensity && !o.done && 'bg-accent/40')} />)}
+                    {external.map((entry) => <span key={entry.id} className={cn('size-2 border border-accent', !entry.skipped && 'bg-accent')} aria-hidden />)}
                   </span>
                 </button>
               )

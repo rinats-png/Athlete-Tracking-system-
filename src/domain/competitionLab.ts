@@ -10,6 +10,12 @@ export const SPLIT_SOURCES = ['race', 'training', 'estimate', 'substitute'] as c
 export type HyroxSegment = (typeof HYROX_SEGMENTS)[number]
 export type SplitSource = (typeof SPLIT_SOURCES)[number]
 
+export function hyroxSegmentLabelKey(segment: HyroxSegment) {
+  return segment === 'roxzone' || segment.startsWith('run')
+    ? `fields.${segment}Seconds`
+    : `sportAnalysis.station.${segment}`
+}
+
 export interface RaceSplit {
   segment: HyroxSegment
   source: SplitSource

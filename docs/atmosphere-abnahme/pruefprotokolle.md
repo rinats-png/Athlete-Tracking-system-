@@ -1,6 +1,6 @@
 # Prüfprotokolle und Provenienz
 
-App-Commit `9bc198d431d158727341a9be8fe00dde968bff45`. Erneute Prüfungen für die GitHub-Sicherung wurden an diesem Quellstand und am gebündelten Paket `index-BJYXrvd8.js` durchgeführt. Ältere Prüfbuilds und Vorher-Bilder bleiben mit ihrer tatsächlichen Herkunft bezeichnet. Tests verwenden synthetische Daten und beschränken den Netzwerkzugriff auf lokale Prüfserver.
+Die ursprüngliche Abnahme verwendet App-Commit `9bc198d431d158727341a9be8fe00dde968bff45` und das gebündelte Paket `index-BJYXrvd8.js`. Die folgenden Prüfläufe geben ihren jeweiligen Basis- und Buildstand an. Die neuen Tests verwenden synthetische Daten und lokale Prüfserver oder abgefangene Fixture-Antworten.
 
 ## Weiterentwicklung ab `f1d034f` · Security Gate
 
@@ -38,6 +38,45 @@ Die Desktop-Hälfte des ersten geteilten Browserlaufs deckte außerdem einen ver
 | R33 | Unabhängiger Vorherlauf 293 bestanden, vier Fehler und drei übersprungen. Fokussierte Wiederholungen prüften die Korrekturen und bestätigten auf der integrierten Fassung den geplanten Kraftstart, die Mehrfachauswahl und unterbrochenes Öffnen/Schließen. Details und verbleibende Reichweite stehen im [R33-Protokoll](r33-regression.md). |
 
 Die Prüfläufe überschneiden sich. Die Zahlen werden deshalb nicht addiert. Die statische Prüfung und der lokale Datenbanktest belegen keinen vollständigen Test mit realen Supabase-Konten. Die fachliche Medien-, Dosis- und Geräteabnahme bleibt gesondert sichtbar. [Arbeitsliste](offene-arbeit.md)
+
+## Einzelfallprüfung der 20 CI-Skips aus `80781b6`
+
+Die vier Chromium-Jobs auf GitHub meldeten insgesamt 4.272 bestandene Fälle und 20 Skips. Die folgende Zuordnung stammt aus den einzelnen Jobprotokollen. Jede Zeile benennt eine Testdefinition und alle dazu übersprungenen Profile. [GitHub-Lauf](https://github.com/rinats-png/Athlete-Tracking-system-/actions/runs/47757970802)
+
+| Fall | Profil und Anzahl | Prüfung der Skip-Bedingung |
+| --- | --- | --- |
+| Live-Autorisierung · Fremde Athleten in der Liste | Phone und Desktop · 2 | Erforderlich bis eine isolierte Supabase-Instanz mit zwei unabhängigen Testkonten verfügbar ist. |
+| Live-Autorisierung · Fremder Athlet per ID | Phone und Desktop · 2 | Erforderlich unter derselben Voraussetzung. Nur die Instanz kann die tatsächliche Richtlinie für diesen Zugriff prüfen. |
+| Live-Autorisierung · Ausweitung eigener Rechte | Phone und Desktop · 2 | Erforderlich unter derselben Voraussetzung. Der synthetische Dienst prüft ausschließlich die dafür modellierten Rollen. |
+| Live-Autorisierung · Lesen und Ändern fremder Messwerte | Phone und Desktop · 2 | Erforderlich unter derselben Voraussetzung. Die synthetische Prüfung belegt keinen Zugriff auf die Datenbankrichtlinie der Zielinstanz. |
+| Live-Autorisierung · Fremden synchronisierten Bestand abrufen | Phone und Desktop · 2 | Erforderlich unter derselben Voraussetzung. Benötigt zusätzlich einen synchronisierten synthetischen Bestand. |
+| Live-Autorisierung · Zugriff ohne Anmeldung | Phone und Desktop · 2 | Erforderlich, solange keine isolierte Zielinstanz bereitsteht. Der einzelne Fall bleibt Teil der Reihe mit zwei Testkonten. |
+| Laufanalyse · Export für den Python-Prüfstand | Phone und Desktop · 2 | Sinnvoll im allgemeinen CI-Lauf. Der Fall erzeugt eine Datei für einen separaten Python-Abgleich. Ohne gezieltes `GAIT_EXPORT` und einen Abgleich wäre der Export kein zusätzlicher Messnachweis. |
+| Navigation · Fußleiste am Rand bei jeder Scrollposition | Desktop · 1 | Berechtigt. Auf dieser Breite übernimmt die Kopfzeile. Der entsprechende Fall lief im Phone-Profil. Der allgemeine Sichtbarkeitstest gilt weiterhin für beide Profile. |
+| Navigation · Fußleiste bleibt bei Routenwechsel montiert | Desktop · 1 | Berechtigt aus demselben Layoutgrund. Der sichtbare Navigationszustand auf Desktop bleibt separat geprüft. |
+| Navigation · Keine von der Fußleiste verdeckte Bedienung | Desktop · 1 | Berechtigt aus demselben Layoutgrund. Der Fall prüft die tatsächliche Fußleiste auf Phone. |
+| Tablet · Dashboard mit zwei Spalten | Phone · 1 | Berechtigt. Diese Prüfung erzwingt im geeigneten Profil 810 Pixel und lief im Desktop-Job. Das Phone-Profil bleibt für das eigene Einspaltenlayout zuständig. |
+| Suche · Test- und Sporttreffer bei deaktiviertem Trainingsbereich | Phone und Desktop · 2 | Erforderlich, solange das allgemeine Browser-Gate das Preview-Feature aktiviert. Eine separate Prüfung muss Anwendung und Testprozess mit deaktiviertem Trainingsbereich bauen beziehungsweise starten. |
+
+Die 12 Live-Skips bleiben offen. Die UI- und Domänen-Fixtures belegen keinen erfolgreichen Lauf gegen zwei reale Testkonten und haben keine Verbindung zur Produktion. Die Ausnahmen für Navigation, Tablet, optionalen Export und den getrennten Trainingsschalter verändern den bestehenden Prüfumfang des Gates nicht.
+
+Die Suche bei deaktiviertem Trainingsbereich bestand in einem separaten Build von `80781b6` auf Phone und Desktop (2/2). Der Laufanalyse-Export bestand im isolierten Prüfstand (1/1). TypeScript und Python ermittelten für dieselbe synthetische Punktfolge je 24 Schritte. Die berechneten Aufsatzzeiten stimmen dabei in allen 24 Fällen auf unter 1 ms überein. Das ist ein Abgleich der beiden Implementierungen an einer synthetischen Folge.
+
+## Funktionsprüfung ab `80781b6`
+
+| Bereich | Tatsächlich ausgeführte Prüfung |
+| --- | --- |
+| R01/R02 | 22 Playwright-Logikfälle. Zehn Fälle für neues isoliertes Mehrgeräte-Vertragsmodell und zwölf bestehende Serienfälle. PostgreSQL 16 ohne externes Netzwerk mit unverändertem Team- und v48-Szenario für Rolle, Widerruf, Isolation und Kompatibilität. [Sync-Vertrag](sync-vertrag.md) |
+| R03/R05–R07/R09/R10 | 77 unterschiedliche Fälle über isolierte Chromium-Läufe, darunter Ask, Wochenreview und Profil. Drei letzte gezielte Fälle bestanden für früheren ungebundenen Eintrag, verspätete Bestätigung nach neuerem Widerruf und Kontowechsel mitten in einer Modellantwort. Modellantworten waren synthetisch. [Intelligence-Vertrag und Prüfungen](../kydon-atmosphere-intelligence.md) |
+| R11/R15/R36 | 39 Chromium-Phone-Fälle am isolierten Produktionsformat mit fokussierten Änderungen. Dazu gefilterte Vorlagen und Wochenvorschau, bestätigter Planwechsel, HYROX-Pause nach Reload, korrigierte Splitdaten, getrennter Kaltstart sowie installierter Offline-Reload einer Routine. [Downloadmessung](downloadgroesse.md) |
+| R12/R14/R16 | 2/2 lokale Kalender-/Versionsfälle mit Offline-Änderung, Überschneidung über Mitternacht und Rücknahme. Separat 17/17 Chromium-Fälle für Routinenversion, Plan-Ist, korrigiertes RPE, Export, ältere Sicherung und Wiederaufnahme. Vergleich mit dem Bestand beim endgültigen Abschluss und nach Reload zusätzlich durch unabhängigen Reviewer. |
+| R17–R19/R24 | Im breiten Lauf bestanden 20/20 Fälle in Chromium und 19/20 in WPE-WebKit. WPE sperrte bei `setOffline(true)` auch lokale Dateioperationen. Gezielter Wiederlauf mit HTTP(S)-Sperre und weiterhin nutzbaren lokalen Dateien bestand vollständig (6/6 über beide Browser). Tesseract-CLI erkannte drei synthetische Zeilen. Beide Browser bieten auf Loopback keinen nativen `TextDetector`. [Import](import.md) · [Benchmarks](benchmarks-wettkampf.md) |
+| R21/R22/R25 | 86 Fälle in Chromium Phone und WPE-WebKit Desktop (je 43) gegen einen separaten optimierten Qualitätsbuild. Medienregister mit 429 Einträgen, alle 160 Protokolle im Prüfinventar und je vier Route-/Fokusprüfungen in beiden Browsern. [Protokollreview](protokollreview.md) · [Motion-Einzelmatrix](mobbin-abgleich.md#motion-system--40-ereignisse) |
+| R33 | 16/16 unabhängige Browsergegenproben im Integrationsbuild `index-BRmJqW4n.js`. Zusätzlich Domänenproben für ältere Daten und v48/v1-Trennung. [Unabhängige Regression](r33-regression.md) |
+
+Im Integrationsbuild `index-BRmJqW4n.js` bestanden zusätzlich 136/136 Chromium-Phone-Fälle und 39/39 Fälle über Chromium-Tablet, Querformat und WPE-WebKit-Desktop. Darunter sind Kalender- und Tagesgrenzen, Phasenvorschau, manuelle Trainingssplits, Kontosperre, Sprachen, Startpaket und Service Worker. Der Quellvergleich behielt alle 99 vorhandenen Routerzuordnungen und ergänzte den HYROX-Einstieg. Ein Quellvergleich ersetzt die Bedien- und Rollenabnahme nicht. Acht Sprachprüfungen, statische Richtlinienprüfung, Geheimnissuche und `npm audit --audit-level=high` bestanden. Der lokale Audit meldete null bekannte Schwachstellen. Der festgeschriebene Build `index-BukJznQa.js` bestand zudem alle sechs gezielten Wiederholungen für Kalender, Einwilligung nach Konto-/Zeitwechsel und verworfene OCR-Antworten. Die Paket-Geheimnissuche und die erneute Downloadmessung liefen gegen diesen Build.
+
+Die Läufe überschneiden sich und werden nicht summiert. Eine isolierte Parserprobe nahm sechs synthetische Einheiten am selben Tag an und legte den Tagebuchtag nach einer siebten Einheit in Quarantäne ab. `logFreeSession`, `completePlannedSession` und `saveWorkout` können derzeit einen siebten Tagebuchverweis anhängen. Betroffen sind die aktive Tagebuchansicht, Verknüpfungen und die Belastungsanzeige. Der weitere R16-Abnahmepunkt umfasst eine atomare Behandlung für alle drei Schreibwege. [Arbeitsliste](offene-arbeit.md)
 
 ## Erneute Prüfung bei der GitHub-Sicherung
 

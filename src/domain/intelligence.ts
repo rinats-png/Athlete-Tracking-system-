@@ -5,6 +5,7 @@ import { MIN_POINTS_FOR_ERROR, compareResultChronology, type ChangeReport } from
 import { dueTests } from '@/domain/reminders'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { ValidatedProfile } from '@/lib/store/schema'
+import type { GoalFocusEntry } from '@/domain/goalFocusModel'
 
 export type GoalProfile = Pick<ValidatedProfile, 'testGoals' | 'remindersEnabled' | 'reminderIntervalDays'>
   & Partial<Pick<ValidatedProfile, 'disciplineId' | 'additionalDisciplineIds'>>
@@ -21,6 +22,7 @@ interface GoalMeasurement {
 
 export interface GoalSignal {
   slug: string
+  intent: GoalFocusEntry['intent'] | null
   target: number | null
   unit: string
   state: GoalState
@@ -39,21 +41,27 @@ const measurement = (result: StoredResult | null): GoalMeasurement | null => res
   protocolVersion: result.protocol?.version ?? null, method: result.protocol?.method ?? null,
 })
 
-export function trackedGoalTests(profile: GoalProfile, results: StoredResult[]): string[] {
+export function trackedGoalTests(profile: GoalProfile, results: StoredResult[], focus: readonly GoalFocusEntry[] = []): string[] {
   const measured = new Set(results.filter((r) => r.score != null).map((r) => r.testSlug))
   const sports = [profile.disciplineId ?? null, ...(profile.additionalDisciplineIds ?? [])]
   const core = sports.flatMap((id) => disciplineById(id)?.tests ?? [])
     .filter((entry) => entry.role === 'core' && measured.has(entry.slug))
     .map((entry) => entry.slug)
-  return [...new Set([...Object.keys(profile.testGoals), ...core])]
+  return [...new Set([...focus.map(({ testSlug }) => testSlug), ...Object.keys(profile.testGoals), ...core])]
 }
 
-export function goalSignals(profile: GoalProfile, results: StoredResult[], options: { testSlug?: string; evidence?: StoredResult; asOf?: Date } = {}) {
-  const { testSlug, evidence, asOf = new Date() } = options
+export function goalSignals(profile: GoalProfile, results: StoredResult[], options: {
+  testSlug?: string
+  evidence?: StoredResult
+  asOf?: Date
+  goalFocus?: readonly GoalFocusEntry[]
+} = {}) {
+  const { testSlug, evidence, asOf = new Date(), goalFocus = [] } = options
   const measuredAt = evidence ? Date.parse(evidence.performedAt) : Infinity
   const cutoff = Math.min(Number.isNaN(measuredAt) ? Infinity : measuredAt, asOf.getTime())
   const snapshot = results.filter((result) => Date.parse(result.performedAt) <= cutoff)
-  const tracked = new Set(trackedGoalTests(profile, snapshot))
+  const tracked = new Set(trackedGoalTests(profile, snapshot, goalFocus))
+  const intents = new Map(goalFocus.map(({ testSlug, intent }) => [testSlug, intent]))
   const slugs = testSlug ? new Set([testSlug, ...tracked]) : tracked
   const due = profile.remindersEnabled ? dueTests(snapshot, profile, new Date(cutoff)) : []
   const signals: GoalSignal[] = []
@@ -66,9 +74,10 @@ export function goalSignals(profile: GoalProfile, results: StoredResult[], optio
       ? evidence
       : measurements.filter((result) => result.score != null).sort(compareResultChronology).at(-1) ?? null
     const target = profile.testGoals[slug] ?? null
+    const intent = intents.get(slug) ?? null
 
     if (latest?.score == null) {
-      signals.push({ slug, target, unit: test.primaryUnit, direction: test.direction, state: 'unmeasured', baseline: null, latest: measurement(latest), report: null, declineThreshold: null, missingForError: MIN_POINTS_FOR_ERROR, action: 'baseline_test', retestOn: null })
+      signals.push({ slug, intent, target, unit: test.primaryUnit, direction: test.direction, state: 'unmeasured', baseline: null, latest: measurement(latest), report: null, declineThreshold: null, missingForError: MIN_POINTS_FOR_ERROR, action: 'baseline_test', retestOn: null })
       continue
     }
 
@@ -82,7 +91,7 @@ export function goalSignals(profile: GoalProfile, results: StoredResult[], optio
       : state === 'better' || state === 'within_noise' || state === 'repeated_decline' ? 'open_history' : 'review_protocol'
 
     const { previous, ...facts } = report
-    signals.push({ slug, target, unit: test.primaryUnit, direction: test.direction, state, baseline: measurement(previous ?? cohort[0] ?? null), latest: measurement(latest), report: facts, declineThreshold: decline?.detectablePercent ?? null, missingForError: Math.max(0, MIN_POINTS_FOR_ERROR - report.points), action, retestOn: retest?.dueOn ?? null })
+    signals.push({ slug, intent, target, unit: test.primaryUnit, direction: test.direction, state, baseline: measurement(previous ?? cohort[0] ?? null), latest: measurement(latest), report: facts, declineThreshold: decline?.detectablePercent ?? null, missingForError: Math.max(0, MIN_POINTS_FOR_ERROR - report.points), action, retestOn: retest?.dueOn ?? null })
   }
 
   const trackedSignals = signals.filter((signal) => tracked.has(signal.slug))

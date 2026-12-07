@@ -22,7 +22,7 @@ export function intentImage(intent: string | null | undefined): string {
 
 export function libraryExerciseImage(exerciseId: string): string | null {
   const legacy = REGISTRY_TO_LEGACY[exerciseId]
-  return exerciseImageUrl(legacy ?? exerciseId)
+  return exerciseImageUrl(exerciseId) ?? (legacy ? exerciseImageUrl(legacy) : null)
 }
 
 export const NEUTRAL_SPORT_IMAGE = EDITORIAL.force

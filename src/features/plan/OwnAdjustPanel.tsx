@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { applyAdjustment, INTENT_STEPS, reviewFeedback, revertLast, SESSION_PART, type IntentPct } from '@/domain/adaptation'
+import { applyAdjustment, INTENT_STEPS, MAX_ADJUSTMENT_CHANGES, reviewFeedback, revertLast, SESSION_PART, type IntentPct } from '@/domain/adaptation'
 import { cleanBounds, ownPositions, proposeOwnAdjustment, type OwnBounds, type OwnField } from '@/domain/ownAdaptation'
 import { TRAINING_RULES } from '@/data/trainingRules'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -53,7 +53,9 @@ export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
   }
   const accept = () => {
     if (!proposal || proposal.changes.length === 0) return
-    saveTrainingBlock(applyAdjustment(block, proposal, { id: newId(), now: new Date().toISOString(), source }))
+    const updated = applyAdjustment(block, proposal, { id: newId(), now: new Date().toISOString(), source })
+    if (updated === block) return
+    saveTrainingBlock(updated)
     setPct(null)
   }
 
@@ -109,6 +111,8 @@ export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
           <div className="rounded-md border border-line bg-surface-sunken px-3 py-3" data-testid="own-adjust-preview">
             {proposal.blocked ? (
               <p className="text-[13px]" data-testid="own-adjust-blocked">{t('adapt.blocked')}</p>
+            ) : proposal.changes.length > MAX_ADJUSTMENT_CHANGES || block.planVersion >= 999 ? (
+              <p role="status" className="text-sm">{t('goalFocus.changeHistoryLimit')}</p>
             ) : proposal.changes.length === 0 ? (
               <p className="text-[13px]" data-testid="own-adjust-none">{t('ownAdapt.none', { n: proposal.atLimit, open: proposal.noRuleRange })}</p>
             ) : (

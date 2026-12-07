@@ -247,7 +247,7 @@ export function auditPlan(plan: PlanHead, weeks: PlanWeek[], index: ProgramIndex
 
 /** Ein Plan gilt erst als geprüft, wenn ALLE seine Regeln fachlich geprüft sind (Regel 11). */
 export function planReviewed(plan: PlanHead, rules: MethodRule[]): boolean {
-  return plan.method_rule_ids.every((id) => rules.find((r) => r.rule_id === id)?.review_status === 'REVIEWED')
+  return plan.method_rule_ids.length > 0 && plan.method_rule_ids.every((id) => rules.find((r) => r.rule_id === id)?.review_status === 'REVIEWED')
 }
 
 // ---------------------------------------------------------------------------

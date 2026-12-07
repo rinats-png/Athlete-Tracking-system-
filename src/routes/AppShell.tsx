@@ -69,18 +69,45 @@ export function AppShell() {
     previousPath.current = pathname
     const content = main.current
     if (!content || hash || navigationType === 'POP') return
-    window.scrollTo(0, 0)
-    // Ein automatisch fokussiertes Eingabefeld oder Blatt behält seinen Fokus.
-    if (!content.contains(document.activeElement) && !document.activeElement?.closest('[role="dialog"]')) {
-      content.focus({ preventScroll: true })
+
+    const originalFocus = document.activeElement
+    let animation: Animation | undefined
+    const arrive = () => {
+      if (content.querySelector('[data-route-loading]')) return false
+      window.scrollTo(0, 0)
+      const currentFocus = document.activeElement
+      // Formulare mit eigenem Fokus, Dialoge und Interaktionen während des Ladens respektieren.
+      if (!currentFocus?.closest('dialog[open], [role="dialog"]') &&
+        !content.contains(currentFocus) &&
+        (currentFocus === originalFocus || currentFocus === document.body)) {
+        const heading = [...content.querySelectorAll('h1')].find((item) => item.getClientRects().length > 0)
+        const target = heading ?? content
+        if (!target.hasAttribute('tabindex')) target.tabIndex = -1
+        target.focus({ preventScroll: true })
+      }
+      if (!prefersReducedMotion() && content.animate) {
+        const style = getComputedStyle(content)
+        const durationToken = style.getPropertyValue('--motion-route').trim()
+        // Der CSS-Minifier kann 220ms als .22s ausgeben. WAAPI erwartet immer Millisekunden.
+        const duration = parseFloat(durationToken) * (durationToken.endsWith('ms') ? 1 : 1000)
+        if (Number.isFinite(duration)) {
+          animation = content.animate([{ opacity: .9 }, { opacity: 1 }], {
+            duration,
+            easing: style.getPropertyValue('--ease-out').trim(),
+          })
+        }
+      }
+      return true
     }
-    if (prefersReducedMotion() || !content.animate) return
-    const style = getComputedStyle(content)
-    const animation = content.animate([{ opacity: .9 }, { opacity: 1 }], {
-      duration: parseFloat(style.getPropertyValue('--motion-route')),
-      easing: style.getPropertyValue('--ease-out').trim(),
+
+    const observer = new MutationObserver(() => {
+      if (arrive()) observer.disconnect()
     })
-    return () => animation.cancel()
+    if (!arrive()) observer.observe(content, { childList: true, subtree: true })
+    return () => {
+      observer.disconnect()
+      animation?.cancel()
+    }
   }, [pathname, hash, navigationType])
   useOverdueNotice()
   usePushDueSync()

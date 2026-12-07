@@ -21,7 +21,7 @@ import { useInsightRun } from './useInsightRun'
  */
 export function InsightsScreen() {
   const { t } = useTranslation()
-  const { data } = useAppData()
+  const { data, trainingContext } = useAppData()
   const { run, act } = useInsightRun()
 
   // Einmal je Aufruf: alles, was neu angezeigt wird, gilt als gesehen.
@@ -42,7 +42,7 @@ export function InsightsScreen() {
   return (
     <>
       <ScreenHeader eyebrow={t('hints.eyebrow')} title={t('hints.title')} intro={t('hints.intro')} />
-      <div className="mb-4 empty:hidden"><GoalSignals profile={data.profile} results={data.results} opposingOnly /></div>
+      <div className="mb-4 empty:hidden"><GoalSignals profile={data.profile} results={data.results} goalFocus={trainingContext?.goalFocus} opposingOnly /></div>
 
       {run.active.length === 0 ? (
         <EmptyState title={t('hints.emptyTitle')} body={t('hints.emptyBody')} />

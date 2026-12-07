@@ -22,7 +22,7 @@ import { GoalSignals } from '@/features/shared/GoalSignals'
 export function AskScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, workouts } = useAppData()
+  const { data, workouts, trainingContext } = useAppData()
   const tests = useMemo(() => askableTests(data.results), [data.results])
   const [question, setQuestion] = useState<QuestionKey>('changed')
   const [slug, setSlug] = useState<string | null>(null)
@@ -54,7 +54,7 @@ export function AskScreen() {
   return (
     <div data-testid="ask-screen">
       <ScreenHeader eyebrow={t('ask.eyebrow')} title={t('ask.title')} intro={t('ask.intro')} />
-      <div className="mb-4 empty:hidden"><GoalSignals profile={data.profile} results={data.results} /></div>
+      <div className="mb-4 empty:hidden"><GoalSignals profile={data.profile} results={data.results} goalFocus={trainingContext?.goalFocus} /></div>
       <div className="kydon-workbench items-start gap-4">
         <Panel className="min-w-0 overflow-hidden">
           <div className="grid grid-cols-2 gap-px bg-line lg:grid-cols-1" role="group" aria-label={t('ask.title')}>

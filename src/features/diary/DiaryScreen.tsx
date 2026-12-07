@@ -34,6 +34,7 @@ import { cn } from '@/lib/utils'
 import { DiaryStrip } from './DiaryStrip'
 import { ReadinessContextPanel } from '@/features/readiness/ReadinessContextPanel'
 import { sessionFueling } from '@/domain/fueling'
+import { CorrectSessionRpe } from '@/features/workout/CorrectSessionRpe'
 
 const SESSION_KINDS: StoredDiarySession['kind'][] = ['strength', 'endurance', 'sport', 'mobility', 'other']
 
@@ -66,7 +67,7 @@ function shift(day: string, delta: number): string {
 export function DiaryScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { diary, saveDiaryEntry, diaryFields, setDiaryFields, role } = useAppData()
+  const { activeAthleteId, diary, saveDiaryEntry, diaryFields, setDiaryFields, role } = useAppData()
   const billing = useBilling()
   const today = toDay(new Date())
   const [day, setDay] = useState(today)
@@ -247,8 +248,9 @@ export function DiaryScreen() {
             <ul className="mt-2 flex flex-wrap gap-2" aria-label={t('diary.sessions.title')}>
               {entry!.sessions.map((s) => (
                 <li
-                  key={s.id}
-                  className="inline-flex items-center gap-2 rounded-pill border border-line bg-surface-sunken py-1 pr-1 pl-3 text-[13px]"
+                  key={`${activeAthleteId}/${s.id}`}
+                  className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-md border border-line bg-surface-sunken px-3 py-1 text-[13px]"
+                  data-testid="diary-session"
                 >
                   <span>
                     {t(`diary.sessions.kinds.${s.kind}`)} · {s.durationMin} min ·{' '}
@@ -260,6 +262,7 @@ export function DiaryScreen() {
                       </span>
                     )}
                   </span>
+                  <CorrectSessionRpe sessionId={s.id} rpe={s.rpe} />
                   <Button
                     variant="ghost"
                     size="icon"

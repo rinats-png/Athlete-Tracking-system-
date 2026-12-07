@@ -22,7 +22,7 @@ import type { Fact } from '@/domain/askKydon'
 export function BriefScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, diary, workouts, role } = useAppData()
+  const { data, diary, workouts, role, trainingContext } = useAppData()
   const brief = useMemo(
     () => mondayBrief({ athlete: { profile: data.profile, results: data.results, workouts, diary }, reminders: reminderSettingsOf(data.profile) }),
     [data.profile, data.results, workouts, diary],
@@ -62,7 +62,7 @@ export function BriefScreen() {
   return (
     <div data-testid="monday-brief">
       <ScreenHeader eyebrow={t('brief.eyebrow')} title={t('brief.title')} intro={t('brief.range', { from: d(brief.from), to: d(brief.to) })} />
-      <div className="mb-4 empty:hidden"><GoalSignals profile={data.profile} results={data.results} /></div>
+      <div className="mb-4 empty:hidden"><GoalSignals profile={data.profile} results={data.results} goalFocus={trainingContext?.goalFocus} /></div>
       <div className="grid items-start gap-5 lg:grid-cols-2">
         <Panel data-testid="brief-form">
           <PanelHeader title={t('brief.form.title')} />

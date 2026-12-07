@@ -1,4 +1,5 @@
-import type { RoutineTemplate } from './freeRoutine'
+import { sameRoutineDraft, type RoutineTemplate, type RoutineVersion } from './freeRoutine'
+import type { RoutineResult } from '@/lib/store/routineTemplateSchema'
 
 /** Persönliche Trainingsstandards und Rohwerte. Ein Bestwert belegt keine Leistungsänderung. */
 export const BENCHMARK_SCORES = ['time', 'reps', 'rounds', 'load', 'distance'] as const
@@ -94,4 +95,34 @@ export function comparableAttempts(benchmark: WorkoutBenchmark, reference: Bench
     .find(({ attempt }) => attempt.id !== reference.id &&
       (attempt.day < reference.day || (attempt.day === reference.day && attempt.createdAt < reference.createdAt)))
   return { best: [...eligible].sort(compare)[0]?.attempt ?? null, previous: previous?.attempt ?? null, count: eligible.length }
+}
+
+type ProposedFields = Pick<BenchmarkAttempt, 'day' | 'durationSeconds' | 'rounds' | 'reps' | 'distanceM' | 'variant' | 'status'>
+
+/** Ein Vorschlag aus einem ausdrücklich gewerteten, eindeutig zugeordneten Timerblock. */
+export function routineRetestProposal(protocol: BenchmarkProtocol, result: RoutineResult, versions: RoutineVersion[]) {
+  const { routine } = protocol
+  const ref = result.template
+  if (!ref) return null
+  const version = versions.find(({ id, routineId }) => id === ref.routineVersionId && routineId === ref.routineId)
+  const block = version?.blocks[0]
+  if (!routine || !version || !block || version.routineId !== routine.id || !sameRoutineDraft(version, routine) ||
+    version.blocks.length !== 1 || block.kind !== 'clock' || result.timedBlocks.length !== 1 || protocol.score === 'load') return null
+  const measured = result.timedBlocks[0]
+  if (measured.blockIndex !== 0 || measured.timeCapReached || !measured.seconds ||
+    (measured.outcome !== 'rx' && measured.outcome !== 'scaled' && measured.outcome !== 'modified') ||
+    (protocol.score === 'time' && block.spec.kind !== 'fortime')) return null
+
+  const fields: ProposedFields = {
+    day: result.day,
+    status: 'complete',
+    variant: measured.outcome === 'rx' ? 'standard' : measured.outcome,
+    durationSeconds: measured.seconds,
+    rounds: protocol.score === 'rounds' ? measured.rounds ?? null : null,
+    reps: protocol.score === 'rounds' || protocol.score === 'reps' ? measured.reps ?? null : null,
+    distanceM: protocol.score === 'distance' ? measured.distanceM : null,
+  }
+  if ((fields.rounds ?? 0) > 1_000 || (fields.reps ?? 0) > 25_000 || (fields.distanceM ?? 1) <= 0 ||
+    (fields.distanceM ?? 0) > 250_000 || scoreFor(protocol, { ...fields, loadKg: null }) == null) return null
+  return { fields, routineVersion: version.ordinal }
 }

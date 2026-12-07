@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
 import { openDemo } from './helpers'
 
 test('One clock distinguishes EMOM periods and keeps For Time running without a cap', async () => {
@@ -33,8 +34,32 @@ test('Routine history and templates remain outside the athlete sync document', a
   const { stripSeries } = await import('../src/lib/supabase/series')
   const athlete = emptyData().athletes[0]
   expect(athlete).toHaveProperty('routineHistory', [])
+  expect(athlete).toHaveProperty('routineVersions', [])
   expect(stripSeries(athlete)).not.toHaveProperty('routineHistory')
   expect(stripSeries(athlete)).not.toHaveProperty('routines')
+  expect(stripSeries(athlete)).not.toHaveProperty('routineVersions')
+})
+
+test('Schema 49 and athlete handover preserve old sessions without assigning a fictitious version', async () => {
+  const { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } = await import('../src/lib/store/schema')
+  const { exportAthlete, importAthlete } = await import('../src/lib/store/handover')
+  const fresh = emptyData()
+  const { routineVersions: _versions, ...athlete } = fresh.athletes[0]
+  athlete.routines = [{ id: 'legacy', title: 'Ausdauer', blocks: [{ kind: 'run', name: '', targetM: 3000, targetMin: 20 }] }]
+  athlete.routineHistory = [{ id: 'record', title: 'Ausdauer', day: '2026-10-12', durationMin: 21, rpe: 4, diarySessionId: 'session', timedBlocks: [] }]
+  const up = parseStoredData({ ...fresh, version: 49, athletes: [athlete] })
+  expect(up.report).toMatchObject({ migratedFrom: 49, rejected: [] })
+  expect(up.data?.version).toBe(CURRENT_SCHEMA_VERSION)
+  const migrated = up.data!.athletes[0]
+  expect(migrated.routineHistory).toEqual(athlete.routineHistory)
+  expect(migrated.routineVersions).toEqual([{ ...athlete.routines[0], routineId: 'legacy', ordinal: 1, createdAt: null }])
+  const exported = exportAthlete(up.data!, migrated.id)!
+  const legacyEnvelope = JSON.stringify({ ...JSON.parse(exported), schemaVersion: 49, athlete })
+  for (const json of [exported, legacyEnvelope]) {
+    const restored = importAthlete(json, fresh)
+    expect(restored.ok).toBe(true)
+    expect(restored.data?.athletes[1]).toMatchObject({ routineVersions: migrated.routineVersions, routineHistory: athlete.routineHistory })
+  }
 })
 
 test('A routine can be copied without modifying its source, and deletion can be undone', async ({ page }) => {
@@ -114,12 +139,100 @@ test('Mixed routine saves a template, restores its paused clock and logs the who
   expect(saved.routineHistory[0]).toMatchObject({
     diarySessionId: saved.notes[0].id,
     title: 'Goblet und Zeit',
-    timedBlocks: [{ title: 'For Time', seconds: expect.any(Number), timeCapReached: false }],
+    strengthBlocks: [{ blockIndex: 0, completedSets: 1 }],
+    timedBlocks: [{ blockIndex: 1, title: 'For Time', seconds: expect.any(Number), timeCapReached: false }],
   })
   await expect(page.getByTestId('summary-blocks')).toContainText('For Time')
+  await expect(page.getByTestId('routine-actual-0')).toContainText('3 Sätze')
+  await expect(page.getByTestId('routine-actual-0')).toContainText('1 Satz')
   await page.goto('/plan/frei/neu', { waitUntil: 'domcontentloaded' })
   await page.getByTestId('routine-history').locator('summary').first().click()
   await expect(page.getByTestId('routine-history')).toContainText('Goblet und Zeit')
+})
+
+test('A running workout keeps its started revision when its template changes and its RPE is corrected', async ({ page }) => {
+  const builder = '/plan/frei/neu'
+  await openDemo(page)
+  await page.goto(builder, { waitUntil: 'domcontentloaded' })
+  await page.getByTestId('free-name').fill('Revisionsprobe')
+  await page.getByTestId('routine-add-block').selectOption('countdown')
+  await page.getByTestId('routine-clock-prepS').fill('0')
+  await page.getByTestId('routine-clock-workS').fill('40')
+  await page.getByTestId('routine-save-template').click()
+  await page.getByTestId('routine-save-template').click()
+  const template = page.getByTestId('routine-template')
+  await expect(template).toContainText('Version 1')
+  await template.getByRole('button', { name: /start/i }).click()
+  await expect(page.getByTestId('player-elapsed')).toBeVisible()
+  await page.goto(builder, { waitUntil: 'domcontentloaded' })
+  await template.getByRole('button', { name: 'Bearbeiten' }).click()
+  await page.getByTestId('routine-clock-workS').fill('60')
+  await page.getByTestId('routine-save-template').click()
+  await expect(template).toContainText('Version 2')
+
+  await page.goto('/plan/frei', { waitUntil: 'domcontentloaded' })
+  await page.getByTestId('routine-begin-block').click()
+  await page.getByTestId('clock-pause').click()
+  await page.getByTestId('clock-finish').click()
+  await page.getByTestId('finish-rpe-4').click()
+  await page.getByTestId('finish-save').click()
+  await page.getByTestId('routine-next-block').click()
+  await page.getByTestId('routine-finish-open').click()
+  await page.getByTestId('finish-rpe-7').click()
+  await page.getByTestId('finish-save').click()
+  await expect(page.getByTestId('routine-actual-0')).toContainText('0:40')
+
+  await page.goto(builder, { waitUntil: 'domcontentloaded' })
+  await page.getByTestId('routine-history').locator('summary').first().click()
+  const result = page.getByTestId('routine-result')
+  await expect(result).toContainText('Version 1')
+  await result.locator('summary').click()
+  await result.getByTestId('session-rpe-edit').click()
+  await result.getByTestId('session-rpe-value').selectOption('5')
+  await result.getByRole('button', { name: 'Speichern' }).click()
+  await expect(result.getByTestId('routine-result-rpe')).toContainText('5/10')
+
+  await template.getByTestId('routine-version-history').locator('summary').click()
+  await template.getByRole('button', { name: 'In Editor laden' }).click()
+  await expect(page.getByTestId('routine-clock-workS')).toHaveValue('40')
+  await page.getByTestId('routine-save-template').click()
+  await expect(template).toContainText('Version 3')
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await expect(template).toContainText('Version 3')
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') as string).athletes[0])
+  const [first, second, restored] = stored.routineVersions
+  expect([first, second, restored].map((version) => [version.ordinal, version.blocks[0].spec.workS])).toEqual([[1, 40], [2, 60], [3, 40]])
+  expect(stored.routineHistory).toHaveLength(1)
+  expect(stored.routineHistory[0]).toMatchObject({ rpe: 5, template: { routineId: first.routineId, routineVersionId: first.id } })
+  expect(stored.diary.flatMap((day: { sessions: { id: string }[] }) => day.sessions).find((entry: { id: string }) => entry.id === stored.routineHistory[0].diarySessionId)).toMatchObject({ rpe: 5 })
+})
+
+test('A portable routine file is reviewed and saved as a new template without profile IDs or results', async ({ page }) => {
+  await openDemo(page)
+  await page.goto('/plan/frei/neu', { waitUntil: 'domcontentloaded' })
+  await page.getByTestId('free-name').fill('Dateirunde')
+  await page.getByTestId('routine-add-block').selectOption('countdown')
+  await page.getByTestId('routine-clock-workS').fill('35')
+  await page.getByTestId('routine-save-template').click()
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Vorlage als Datei speichern: Dateirunde' }).click()
+  const data = await readFile(await (await download).path())
+  expect(Object.keys(JSON.parse(data.toString())).sort()).toEqual(['blocks', 'format', 'title', 'version'])
+  const file = page.getByTestId('routine-file-input')
+  await page.getByTestId('free-name').fill('Aktueller Entwurf')
+  await file.setInputFiles({ name: 'anderen-stand.json', mimeType: 'application/json', buffer: Buffer.from('{"format":"kydon-routine","version":2}') })
+  await expect(page.getByTestId('routine-file-review')).toHaveCount(0)
+  await expect(page.getByRole('status').filter({ hasText: 'Diese Datei enthält keine unterstützte KYDON-Routine.' })).toBeVisible()
+  await file.setInputFiles({ name: 'kydon-routine.json', mimeType: 'application/json', buffer: data })
+  const review = page.getByTestId('routine-file-review')
+  await expect(review).toContainText('Dateirunde')
+  await expect(page.getByTestId('free-name')).toHaveValue('Aktueller Entwurf')
+  await review.getByRole('button', { name: 'In Editor laden' }).click()
+  await expect(page.getByTestId('free-name')).toHaveValue('Dateirunde')
+  await expect(page.getByTestId('routine-clock-workS')).toHaveValue('35')
+  await expect(page.getByTestId('routine-template')).toHaveCount(1)
+  await page.getByTestId('routine-save-template').click()
+  await expect(page.getByTestId('routine-template')).toHaveCount(2)
 })
 
 test('For Time exposes a reached cap and saves elapsed time without inferring completion', async ({ page }) => {

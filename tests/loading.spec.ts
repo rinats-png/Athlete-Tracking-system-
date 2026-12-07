@@ -27,13 +27,33 @@ test.describe('Auslieferung', () => {
     expect(diagramm, 'die Diagramme kommen ohne Bibliothek aus').toEqual([])
 
     // Und kein ausgelieferter Baustein hat die Grössenordnung einer solchen
-    // Bibliothek. Die Sprachdateien (Kern und Zusatzteil) und das Hauptpaket
-    // sind die Ausnahmen.
+    // Bibliothek. Ausgenommen sind die Sprachdateien und das Hauptpaket.
+    // Nach der Anmeldung kommen App-Bereich und Testkatalog hinzu.
     const dir = new URL('../dist/assets/', import.meta.url)
     const gross = readdirSync(dir)
-      .filter((f) => f.endsWith('.js') && !/^(index|de|en|da|es|fr|nb|nl|sv)(\.extra)?-/.test(f))
+      .filter((f) => f.endsWith('.js') && !/^(index|AppWorkspace|testCatalog|de|en|da|es|fr|nb|nl|sv)(\.extra)?-/.test(f))
       .filter((f) => statSync(new URL(f, dir)).size > 200 * 1024)
     expect(gross, 'kein Baustein in der Grössenordnung einer Diagrammbibliothek').toEqual([])
+  })
+
+  test.describe('Kalter Start ohne installierten Service Worker', () => {
+    test.use({ serviceWorkers: 'block' })
+
+    test('die Anmeldung lädt den geschützten App-Bereich nicht', async ({ page }) => {
+      const workspace = /\/assets\/AppWorkspace-[^/]+\.js$/
+      const requests: string[] = []
+      page.on('request', (request) => {
+        if (workspace.test(new URL(request.url()).pathname)) requests.push(request.url())
+      })
+
+      await page.goto('/plan', { waitUntil: 'networkidle' })
+      await expect(page.getByRole('tab', { name: 'Anmelden', exact: true })).toBeVisible()
+      expect(requests).toEqual([])
+
+      await openDemo(page)
+      await expect(page.getByTestId('athlete-today')).toBeVisible()
+      expect(requests).toHaveLength(1)
+    })
   })
 
   test('das Profil steht sofort, ohne einen zweiten Ladevorgang', async ({ page }) => {
@@ -179,7 +199,8 @@ test.describe("Grösse des Startpakets", () => {
 
   test(`das Hauptpaket bleibt unter ${BUDGET_KB} KB`, () => {
     const dir = new URL("../dist/assets/", import.meta.url);
-    const entry = readdirSync(dir).find((f) => /^index-.*\.js$/.test(f));
+    const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
+    const entry = html.match(/src="\/assets\/(index-[^"]+\.js)"/)?.[1];
     expect(entry, "kein gebautes Hauptpaket gefunden").toBeTruthy();
     const kb = statSync(new URL(entry!, dir)).size / 1024;
     expect(Math.round(kb), `${entry} ist ${Math.round(kb)} KB`).toBeLessThanOrEqual(BUDGET_KB);

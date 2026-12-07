@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { competitionLabSchema, workoutBenchmarkSchema } from './workoutBenchmarkSchema'
-import { routineResultSchema, routineTemplateSchema } from './routineTemplateSchema'
+import { initialRoutineVersions, routineResultSchema, routineTemplateSchema, routineVersionSchema } from './routineTemplateSchema'
+import { externalTrainingSchema, MAX_EXTERNAL_TRAINING } from './externalTrainingSchema'
 import { trainingContextSchema } from './trainingContextSchema'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { FOCUS_HARD_LIMIT, FOCUS_NOTE_MAX } from '@/domain/trainingFocus'
@@ -21,7 +22,7 @@ import { FOCUS_HARD_LIMIT, FOCUS_NOTE_MAX } from '@/domain/trainingFocus'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 49
+export const CURRENT_SCHEMA_VERSION = 50
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -1461,7 +1462,9 @@ const athleteSchema = z.object({
   benchmarks: z.array(workoutBenchmarkSchema).max(24).default([]),
   competitionLab: competitionLabSchema.nullable().default(null),
   routines: z.array(routineTemplateSchema).max(40).default([]),
+  routineVersions: z.array(routineVersionSchema).default([]),
   routineHistory: z.array(routineResultSchema).default([]),
+  externalTraining: z.array(externalTrainingSchema).max(MAX_EXTERNAL_TRAINING).default([]),
   trainingContext: trainingContextSchema.nullable().default(null),
   /** Trainingslog: Einheiten mit Sätzen (Schicht S2). */
   workouts: z.array(workoutSchema).default([]),
@@ -2295,6 +2298,20 @@ export const MIGRATIONS: Migration[] = [
       })),
     }),
   },
+  {
+    from: 49,
+    to: 50,
+    describe: 'Erste lokale Vorlagenversion für vorhandene Routinen und getrennte externe Kalendertermine',
+    run: (data: any) => ({
+      ...data,
+      version: 50,
+      athletes: (data.athletes ?? []).map((athlete: any) => ({
+        ...athlete,
+        routineVersions: initialRoutineVersions(athlete?.routines),
+        externalTraining: [],
+      })),
+    }),
+  },
 ]
 
 export interface LoadReport {
@@ -2359,7 +2376,9 @@ export function emptyAthlete(id = 'athlete-1'): ValidatedAthlete {
     benchmarks: [],
     competitionLab: null,
     routines: [],
+    routineVersions: [],
     routineHistory: [],
+    externalTraining: [],
     trainingContext: null,
     trainingBlocks: [],
     planTemplates: [],

@@ -1,5 +1,9 @@
 {
   "benchmarkTraining": {
+    "retestProposal": "Förslag från din rutin · Version {{version}}",
+    "retestProposalHint": "Kontrollera värdet, varianten och de faktiska förhållandena innan du sparar.",
+    "retestProposalUse": "Kopiera värdena till formuläret",
+    "retestProposalCopied": "Värdena finns i formuläret för kontroll.",
     "title": "Personliga riktmärken",
     "intro": "Spara protokollet och jämför dina resultat under samma villkor.",
     "new": "Skapa riktmärke",
@@ -66,6 +70,13 @@
     }
   },
   "competitionLab": {
+    "stationPlayer": {
+      "title": "HYROX-stoppur",
+      "help": "Mät löp- och stationstider under träningen. Kontrollera mellantiderna och lägg till de sträckor eller vikter du använde innan du sparar.",
+      "record": "Registrera mellantid",
+      "skip": "Hoppa över avsnittet",
+      "review": "Kontrollera mellantider"
+    },
     "gearMissing": "Utrustning för det här testprotokollet saknas.",
     "intro": "Planera förberedelserna och dokumentera mätningar och förhållanden.",
     "profile": "Tävlingsprofil",
@@ -115,6 +126,15 @@
     "loggedSessions": "Registrerade pass: {{count}}"
   },
   "workoutBoard": {
+    "ocrStart": "Läs text från fotot",
+    "ocrLoading": "Bilden läses på den här enheten …",
+    "ocrUnavailable": "Textigenkänning är inte tillgänglig i den här webbläsaren. Skriv av texten från förhandsvisningen.",
+    "ocrEmpty": "Ingen text identifierades. Du kan skriva av texten från förhandsvisningen.",
+    "ocrFailed": "Bilden kunde inte läsas tillförlitligt. Du kan ange texten nedan.",
+    "ocrLimit": "Den identifierade texten överskrider gränsen. Skriv av relevanta rader från förhandsvisningen.",
+    "ocrReview": "Identifierad text. Kontrollera ordningen, enheterna och alla tal.",
+    "fileReview": "Filens text kan ersätta det du har skrivit.",
+    "useExtracted": "Använd i textfältet",
     "open": "Importera träningspass",
     "sourceTitle": "Träningsunderlag",
     "private": "Källfilen och originaltexten stannar på den här enheten. Granska innehållet för att öppna ett redigerbart utkast.",
@@ -164,6 +184,21 @@
       "strength": "Styrkeblock",
       "clock": "Tidtaget block",
       "run": "Löpblock"
+    }
+  },
+  "activityTimeline": {
+    "title": "Aktiviteter",
+    "filter": "Filtrera aktiviteter",
+    "empty": "Det finns ännu inga poster för det här urvalet.",
+    "more": "Visa äldre aktiviteter",
+    "imported": "Importerat",
+    "categories": {
+      "all": "Alla",
+      "training": "Träning",
+      "test": "Tester",
+      "benchmark": "Benchmarks",
+      "competition": "Tävling",
+      "video": "Videoanalys"
     }
   },
   "terraPlanning": {
@@ -3712,6 +3747,21 @@
     }
   },
   "cal": {
+    "external": {
+      "title": "Externt pass",
+      "add": "Lägg till externt pass",
+      "local": "Bokningen sparas på den här enheten. Genomförda pass registreras i dagboken.",
+      "name": "Passets namn",
+      "date": "Datum",
+      "time": "Tid",
+      "duration": "Längd (min)",
+      "skip": "Hoppa över passet",
+      "skipped": "Överhoppat",
+      "copy": "Kopiera bokning",
+      "removed": "”{{title}}” togs bort.",
+      "conflict": "Överlappar med {{names}}.",
+      "saveError": "Bokningen kunde inte sparas."
+    },
     "title": "Plankalender",
     "intro": "Dina pass med datum. Tryck eller dra och välj en dag — flytta enskilda pass fritt, även mellan veckor.",
     "view": "Vy",
@@ -5322,6 +5372,20 @@
     "sessions": "Pass per vecka"
   },
   "atmosphereWorkout": {
+    "routineImport": "Öppna mallfil",
+    "routineExport": "Spara mallen som fil",
+    "routineImportError": "Filen innehåller inget KYDON-pass som stöds.",
+    "routineSets_one": "{{count}} set",
+    "routineSets_other": "{{count}} set",
+    "routineVersion": "Version {{version}}",
+    "routineVersions": "Tidigare versioner",
+    "routineLoadVersion": "Läs in i redigeraren",
+    "routineOtherAthlete": "Det här passet hör till en annan idrottarprofil. Välj den profilen för att fortsätta.",
+    "routineCompare": "Mål och resultat",
+    "routineTarget": "Mål",
+    "routineActual": "Registrerat",
+    "changeRpe": "Ändra ansträngning",
+    "rpeSaveError": "Ändringen kunde inte sparas.",
     "copyTemplate": "Kopiera mall",
     "copyName": "Kopia · {{name}}",
     "intervalOverflow": "Några uppgifter ligger efter det sista intervallet. Alla uppgifter måste rymmas inom de planerade rundorna för att kunna sparas.",
@@ -5380,6 +5444,38 @@
       "fortime": "For Time",
       "stopwatch": "Stoppur",
       "countdown": "Nedräkning"
+    }
+  },
+  "goalFocus": {
+    "changeHistoryLimit": "Den här ändringen överskrider versionshistorikens gräns och kan inte användas.",
+    "lastTest": "Senaste mätning den {{date}}",
+    "saveError": "Målet gick inte att spara. Försök igen.",
+    "sessionTitle": "Dagens träning",
+    "planned": "Planerad tid",
+    "recorded": "Registrerad tid",
+    "reportedFeedback": "Din bedömning av träningsbelastningen: {{score}} av 5",
+    "title": "Träningsmål",
+    "hint": "Ordna målen efter prioritet. Du kan förbättra ett resultat eller behålla din prestationsnivå. Ordningen ändrar inte planen.",
+    "noSport": "Välj först en idrott eller sätt ett målvärde för ett test.",
+    "text": "Vad vill du förbättra eller behålla?",
+    "suggest": "Hitta uppgifter i texten",
+    "choose": "Välj manuellt",
+    "review": "Granska målet",
+    "whichTest": "Vilket test vill du använda för att följa målet?",
+    "whichIntent": "Vad vill du uppnå?",
+    "local": "Granska valet. Din text stannar i formuläret. Spara för att bekräfta det valda målet.",
+    "intent": {
+      "improve": "Förbättra",
+      "maintain": "Behålla"
+    },
+    "moveUp": "Höj prioriteten för {{test}}",
+    "moveDown": "Sänk prioriteten för {{test}}",
+    "remove": "Ta bort {{test}}",
+    "dailySlots": "Tid per veckodag",
+    "dailySlotsHint": "En tom dag använder den allmänna tidsgränsen. Redan upptagna dagar är undantagna.",
+    "words": {
+      "improve": "förbättra|öka|snabbare|starkare",
+      "maintain": "behålla|bibehålla|bevara"
     }
   },
   "intelligence": {

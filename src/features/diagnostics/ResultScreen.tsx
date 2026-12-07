@@ -164,7 +164,7 @@ export function ResultScreen() {
         </Panel>
 
         <div className="lg:col-span-2">
-          <GoalSignals profile={data.profile} results={data.results} testSlug={test.slug} evidence={result} />
+          <GoalSignals profile={data.profile} results={data.results} goalFocus={trainingContext?.goalFocus} testSlug={test.slug} evidence={result} />
         </div>
 
         <Panel>

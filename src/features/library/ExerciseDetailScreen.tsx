@@ -8,8 +8,7 @@ import { Row, RowThumb } from '@/components/ui/Row'
 import { barPathSuits } from '@/domain/barPath'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { resolveByName, substitutes } from '@/domain/library'
-import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
-import { exerciseImageUrl } from '@/data/exerciseImages'
+import { libraryExerciseImage } from '@/data/visuals'
 import { useExerciseText, useLibrary } from './useLibrary'
 import { CoachPill, ComplexityDot } from './bits'
 import '../plan/terra-planning.css'
@@ -34,8 +33,7 @@ export function ExerciseDetailScreen() {
   if (text === undefined) return <p className="text-[14px] text-ink-secondary" data-testid="lib-loading">{t('lib.loading')}</p>
   const x = text ?? { steps: [], cues: '', errors: '', muscles: '', abilities: '', sportsNote: '', transfer: '', sources: [], sportTransfer: null }
 
-  const legacy = REGISTRY_TO_LEGACY[e.id]
-  const img = legacy ? exerciseImageUrl(legacy) : null
+  const img = libraryExerciseImage(e.id)
   const variant = (name: string) => {
     const hit = resolveByName(name, exercises)
     return hit ? <Link to={`/plan/uebungen/${hit.id}`} className="text-accent-text underline underline-offset-2">{name}</Link> : <span>{name}</span>

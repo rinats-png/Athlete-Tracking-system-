@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { openDemo } from './helpers'
+import { openDemo, stubSession } from './helpers'
 import { AI_CONSENT_VERSION, buildPrompt, factOrderIds, FACT_ORDER_VERSION, isKind, isLocale, monthKey, MONTHLY_LIMIT, NAME_TOKEN, PHRASE_PRODUCTS, sanitizeFacts } from '../supabase/functions/_shared/phrase'
 import { passesGuard } from '../src/domain/answerGuard'
 
@@ -104,15 +104,22 @@ test.describe('Bildschirm', () => {
 
   test('ein widerrufener Stand sendet nichts, auch nicht nach Neuladen', async ({ page }) => {
     await openDemo(page)
-    await page.evaluate(() => localStorage.setItem('kydon.ai.consent.v1', JSON.stringify({ state: 'withdrawn', version: '2026-10-11', at: '2026-10-11T10:00:00.000Z', serverPending: false })))
+    await storeConsent(page, 'withdrawn')
     await page.goto('/profil')
     await expect(page.getByTestId('ai-setting-state')).toContainText('Widerrufen')
   })
 })
 
+function storeConsent(page: Page, state: 'granted' | 'withdrawn', serverPending = false) {
+  return page.evaluate(({ state, version, serverPending }) => {
+    const userId = JSON.parse(localStorage.getItem('kydon.auth')!).user.id
+    localStorage.setItem(`kydon.ai.consent.v1.${userId}`, JSON.stringify({ state, version, at: '2026-10-11T10:00:00.000Z', serverPending }))
+  }, { state, version: AI_CONSENT_VERSION, serverPending })
+}
+
 async function openPhraseWithConsent(page: Page) {
   await openDemo(page)
-  await page.evaluate((version) => localStorage.setItem('kydon.ai.consent.v1', JSON.stringify({ state: 'granted', version })), AI_CONSENT_VERSION)
+  await storeConsent(page, 'granted')
   await page.goto('/fragen')
   await page.getByTestId('ask-q-confidence').click()
   await expect(page.getByTestId('ask-answer')).toBeVisible()
@@ -173,11 +180,106 @@ test.describe('Lokaler Fallback am Modellvertrag', () => {
       const request = page.waitForRequest('**/functions/v1/phrase')
       await page.getByTestId('phrase-run').click()
       await request
-      await page.evaluate(() => localStorage.setItem('kydon.ai.consent.v1', JSON.stringify({ state: 'withdrawn' })))
+      await storeConsent(page, 'withdrawn')
       release()
       await expect(page.getByTestId('phrase-fallback')).toBeVisible()
       await expect(page.getByTestId('ask-answer')).toBeVisible()
       await expect(page.getByTestId('phrase-text')).toHaveCount(0)
+    } finally {
+      release()
+    }
+  })
+
+  test('Kontowechsel verwirft die laufende Antwort und übernimmt die Einwilligung nicht', async ({ page }) => {
+    await openPhraseWithConsent(page)
+    let release!: () => void
+    const hold = new Promise<void>((resolve) => { release = resolve })
+    await page.route('**/functions/v1/phrase', async (route) => {
+      const { facts } = route.request().postDataJSON()
+      await hold
+      await route.fulfill({ json: { selection: { version: FACT_ORDER_VERSION, order: factOrderIds(facts) }, used: 1, limit: 30 } })
+    })
+    try {
+      const request = page.waitForRequest('**/functions/v1/phrase')
+      await page.getByTestId('phrase-run').click()
+      await request
+      await page.evaluate(() => {
+        const session = JSON.parse(localStorage.getItem('kydon.auth')!)
+        session.user.id = '00000000-0000-4000-8000-000000000002'
+        localStorage.setItem('kydon.auth', JSON.stringify(session))
+      })
+      release()
+      await expect(page.getByTestId('phrase-fallback')).toBeVisible()
+      await expect(page.getByTestId('phrase-text')).toHaveCount(0)
+      await page.reload({ waitUntil: 'domcontentloaded' })
+      await page.getByTestId('ask-q-confidence').click()
+      await page.getByTestId('phrase-run').click()
+      await expect(page.getByTestId('ai-consent')).toBeVisible()
+    } finally {
+      release()
+    }
+  })
+
+  test('ein offener Widerruf bleibt am ursprünglichen Konto und ein alter ungebundener Cache gilt nicht', async ({ page }) => {
+    await openDemo(page)
+    await storeConsent(page, 'withdrawn', true)
+    await page.evaluate((version) => {
+      const session = JSON.parse(localStorage.getItem('kydon.auth')!)
+      session.user.id = '00000000-0000-4000-8000-000000000002'
+      localStorage.setItem('kydon.auth', JSON.stringify(session))
+      localStorage.setItem('kydon.ai.consent.v1', JSON.stringify({ state: 'granted', version }))
+    }, AI_CONSENT_VERSION)
+    const consentRequests: string[] = []
+    await page.route('**/rest/v1/ai_consents**', (route) => {
+      consentRequests.push(route.request().method())
+      return route.abort()
+    })
+    await page.goto('/profil')
+    await expect(page.getByTestId('ai-setting-state')).toContainText('Nicht eingewilligt')
+    expect(consentRequests).toEqual([])
+    await page.getByTestId('ai-withdraw').click()
+    await expect(page.getByTestId('ai-setting-state')).toContainText('Widerrufen')
+  })
+
+  test('ein neuerer Widerruf bleibt auch nach einer verspäteten Zustimmung wirksam', async ({ page }) => {
+    await openDemo(page)
+    const user = stubSession().user
+    await page.route('**/auth/v1/user', (route) => route.fulfill({ json: user }))
+    const modelCalls: string[] = []
+    await page.route('**/functions/v1/phrase', (route) => {
+      modelCalls.push(route.request().url())
+      return route.abort()
+    })
+    let release!: () => void
+    const hold = new Promise<void>((resolve) => { release = resolve })
+    await page.route('**/rest/v1/ai_consents**', async (route) => {
+      if (route.request().method() === 'POST') await hold
+      await route.fulfill({ json: [] })
+    })
+    await page.goto('/fragen')
+    await page.getByTestId('ask-q-confidence').click()
+    await page.getByTestId('phrase-run').click()
+    await page.getByTestId('ai-consent-age').check()
+    try {
+      const request = page.waitForRequest((req) => req.url().includes('/rest/v1/ai_consents') && req.method() === 'POST')
+      await page.getByTestId('ai-consent-accept').click()
+      const started = (await request).postDataJSON().granted_at as string
+      const withdrawnAt = new Date(Date.parse(started) + 1).toISOString()
+      await page.evaluate(({ version, withdrawnAt }) => {
+        const id = JSON.parse(localStorage.getItem('kydon.auth')!).user.id
+        localStorage.setItem(`kydon.ai.consent.v1.${id}`, JSON.stringify({
+          state: 'withdrawn', version, at: withdrawnAt, serverPending: false,
+        }))
+      }, { version: AI_CONSENT_VERSION, withdrawnAt })
+      const replay = page.waitForRequest((req) => req.url().includes('/rest/v1/ai_consents') && req.method() === 'PATCH')
+      release()
+      const correction = await replay
+      expect(correction.postDataJSON()).toEqual({ withdrawn_at: withdrawnAt })
+      expect(new URL(correction.url()).searchParams.get('granted_at')).toBe(`lte.${withdrawnAt}`)
+      await expect(page.getByTestId('ai-consent-failed')).toBeVisible()
+      expect(modelCalls).toEqual([])
+      const state = await page.evaluate((id) => JSON.parse(localStorage.getItem(`kydon.ai.consent.v1.${id}`)!).state, user.id)
+      expect(state).toBe('withdrawn')
     } finally {
       release()
     }

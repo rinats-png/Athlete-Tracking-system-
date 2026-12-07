@@ -6,7 +6,7 @@ import { DEFAULT_TEST_MAX_AGE_DAYS, MAX_REQUIRED_TESTS } from '../src/data/coach
 import { GATE_MAX_AGE_DAYS, type GateResult } from '../src/domain/planGate'
 import { coreSlugs, DISCIPLINES, disciplineById } from '../src/data/sportProfiles'
 import type { RequirementGap, RequirementRow } from '../src/domain/requirementGap'
-import type { MethodRule, ProgramIndex } from '../src/domain/libraryTypes'
+import type { MethodRule, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { MAX_AGE_MAX_DAYS, MAX_AGE_MIN_DAYS, clampMaxAge, cleanMaxAgeSettings, effectiveDefault, resolveMaxAge, withDefaultMaxAge, withTestMaxAge } from '../src/domain/testMaxAge'
 import { availableTrainingDays, updateTestGear, updateTrainingGear } from '../src/domain/trainingContext'
@@ -164,6 +164,21 @@ test.describe('KYDON-Coach: Fachlogik', () => {
     const unavailable = coachRecommendation({ ...input, gearKnown: true, gear: [], minutesPerSession: 5 })
     expect(unavailable).toMatchObject({ status: 'no_eligible_plan', best: null })
     expect(unavailable.excluded[0].warnings.map((warning) => warning.code)).toEqual(expect.arrayContaining(['gear_missing', 'minutes_over']))
+  })
+
+  test('ein abweichendes Tagesbudget übersteuert den allgemeinen Rahmen nur am betreffenden Tag', () => {
+    const plan = index.plans.find((p) => p.plan_id === 'PLN_HYROX_BASE_8W')!
+    const weeks: PlanWeek[] = [{ week: 1, reduced: false, sessions: ['Mo', 'Mi'].map((day) => ({
+      day, name: day, session_template_id: 'fixture', items: [{
+        kind: 'conditioning', modality: 'LAUF', description: '', duration_min: 40, distance: null, zone: null, notes: '',
+      }],
+    })) }]
+    const input = base({ plans: [plan], planWeeks: { [plan.plan_id]: weeks }, allowedDays: [1, 3], minutesPerSession: 45 })
+    expect(coachRecommendation(input).status).toBe('ready')
+    const tooShort = coachRecommendation({ ...input, dayMinutes: [{ day: 3, minutes: 25 }] })
+    expect(tooShort.status).toBe('no_eligible_plan')
+    expect(tooShort.excluded[0].warnings).toContainEqual({ code: 'minutes_over', params: { n: 40, have: 25 } })
+    expect(coachRecommendation({ ...input, dayMinutes: [{ day: 2, minutes: 25 }] }).status).toBe('ready')
   })
 
   test('Wettkampftermin: eine Woche passt erst mit sieben vollen Tagen', () => {

@@ -1,5 +1,9 @@
 {
   "benchmarkTraining": {
+    "retestProposal": "Voorstel uit je routine · Versie {{version}}",
+    "retestProposalHint": "Controleer de waarde, variant en werkelijke omstandigheden voordat je opslaat.",
+    "retestProposalUse": "Waarden overnemen in het formulier",
+    "retestProposalCopied": "De waarden staan ter controle in het formulier.",
     "title": "Persoonlijke benchmarks",
     "intro": "Leg het protocol vast en vergelijk je resultaten onder gelijke omstandigheden.",
     "new": "Benchmark maken",
@@ -66,6 +70,13 @@
     }
   },
   "competitionLab": {
+    "stationPlayer": {
+      "title": "HYROX-stopwatch",
+      "help": "Leg je loop- en stationstijden vast tijdens de training. Controleer je tussentijden en voeg de gebruikte afstanden of gewichten toe voordat je opslaat.",
+      "record": "Tussentijd vastleggen",
+      "skip": "Onderdeel overslaan",
+      "review": "Tussentijden controleren"
+    },
     "gearMissing": "Materiaal voor dit testprotocol ontbreekt.",
     "intro": "Plan je voorbereiding en bewaar metingen met hun omstandigheden.",
     "profile": "Wedstrijdprofiel",
@@ -115,6 +126,15 @@
     "loggedSessions": "Sessies gelogd: {{count}}"
   },
   "workoutBoard": {
+    "ocrStart": "Tekst op foto herkennen",
+    "ocrLoading": "De afbeelding wordt op dit apparaat gelezen…",
+    "ocrUnavailable": "Tekstherkenning is niet beschikbaar in deze browser. Neem de tekst over uit het voorbeeld.",
+    "ocrEmpty": "Geen tekst herkend. Je kunt de tekst overnemen uit het voorbeeld.",
+    "ocrFailed": "De afbeelding kon niet betrouwbaar worden gelezen. Je kunt de tekst hieronder invoeren.",
+    "ocrLimit": "De herkende tekst overschrijdt de limiet. Neem de relevante regels over uit het voorbeeld.",
+    "ocrReview": "Herkende tekst. Controleer de volgorde, eenheden en alle getallen.",
+    "fileReview": "De tekst uit het bestand kan je invoer vervangen.",
+    "useExtracted": "In het tekstveld overnemen",
     "open": "Training importeren",
     "sourceTitle": "Trainingsbron",
     "private": "Het bronbestand en de oorspronkelijke tekst blijven op dit apparaat. Controleer de inhoud om een bewerkbaar concept te openen.",
@@ -164,6 +184,21 @@
       "strength": "Krachtblok",
       "clock": "Timerblok",
       "run": "Hardloopblok"
+    }
+  },
+  "activityTimeline": {
+    "title": "Activiteiten",
+    "filter": "Activiteiten filteren",
+    "empty": "Er zijn nog geen activiteiten voor deze selectie.",
+    "more": "Oudere activiteiten tonen",
+    "imported": "Geïmporteerd",
+    "categories": {
+      "all": "Alle",
+      "training": "Training",
+      "test": "Tests",
+      "benchmark": "Benchmarks",
+      "competition": "Wedstrijd",
+      "video": "Videoanalyse"
     }
   },
   "terraPlanning": {
@@ -3712,6 +3747,21 @@
     }
   },
   "cal": {
+    "external": {
+      "title": "Externe sessie",
+      "add": "Externe sessie toevoegen",
+      "local": "De afspraak wordt op dit apparaat bewaard. Afgeronde trainingen staan in het dagboek.",
+      "name": "Naam van de sessie",
+      "date": "Datum",
+      "time": "Tijd",
+      "duration": "Duur (min)",
+      "skip": "Sessie overslaan",
+      "skipped": "Overgeslagen",
+      "copy": "Afspraak kopiëren",
+      "removed": "‘{{title}}’ is verwijderd.",
+      "conflict": "Overlapt met {{names}}.",
+      "saveError": "De afspraak kon niet worden opgeslagen."
+    },
     "title": "Plankalender",
     "intro": "Je sessies met datum. Tik of sleep en kies een dag — verplaats losse sessies vrij, ook over weken heen.",
     "view": "Weergave",
@@ -5322,6 +5372,20 @@
     "sessions": "Sessies per week"
   },
   "atmosphereWorkout": {
+    "routineImport": "Sjabloonbestand openen",
+    "routineExport": "Sjabloon opslaan als bestand",
+    "routineImportError": "Dit bestand bevat geen ondersteunde KYDON-routine.",
+    "routineSets_one": "{{count}} set",
+    "routineSets_other": "{{count}} sets",
+    "routineVersion": "Versie {{version}}",
+    "routineVersions": "Eerdere versies",
+    "routineLoadVersion": "Openen in de editor",
+    "routineOtherAthlete": "Deze sessie hoort bij een ander sportersprofiel. Kies dat profiel om verder te trainen.",
+    "routineCompare": "Doelen en resultaten",
+    "routineTarget": "Doel",
+    "routineActual": "Vastgelegd",
+    "changeRpe": "Ervaren inspanning wijzigen",
+    "rpeSaveError": "De wijziging kon niet worden opgeslagen.",
     "copyTemplate": "Sjabloon kopiëren",
     "copyName": "Kopie · {{name}}",
     "intervalOverflow": "Sommige taken vallen na het laatste interval. Om op te slaan moeten alle taken binnen de geplande rondes passen.",
@@ -5380,6 +5444,38 @@
       "fortime": "For Time",
       "stopwatch": "Stopwatch",
       "countdown": "Aftellen"
+    }
+  },
+  "goalFocus": {
+    "changeHistoryLimit": "Deze wijziging zou de limiet van de versiegeschiedenis overschrijden en kan niet worden toegepast.",
+    "lastTest": "Laatste meting op {{date}}",
+    "saveError": "Je doel kon niet worden opgeslagen. Probeer het opnieuw.",
+    "sessionTitle": "Je training van vandaag",
+    "planned": "Geplande duur",
+    "recorded": "Gelogde duur",
+    "reportedFeedback": "Je beoordeling van de trainingsbelasting: {{score}} uit 5",
+    "title": "Trainingsdoelen",
+    "hint": "Zet je doelen op volgorde van prioriteit. Je kunt een resultaat verbeteren of je prestaties op peil houden. De volgorde verandert je plan niet.",
+    "noSport": "Kies eerst een sport of stel een streefwaarde in voor een test.",
+    "text": "Wat wil je verbeteren of behouden?",
+    "suggest": "Informatie in de tekst zoeken",
+    "choose": "Handmatig kiezen",
+    "review": "Doel controleren",
+    "whichTest": "Met welke test wil je dit doel volgen?",
+    "whichIntent": "Wat wil je bereiken?",
+    "local": "Controleer je keuze. Je tekst blijft in dit formulier. Sla op om het gekozen doel te bevestigen.",
+    "intent": {
+      "improve": "Verbeteren",
+      "maintain": "Behouden"
+    },
+    "moveUp": "Verhoog de prioriteit van {{test}}",
+    "moveDown": "Verlaag de prioriteit van {{test}}",
+    "remove": "Verwijder {{test}}",
+    "dailySlots": "Tijd per weekdag",
+    "dailySlotsHint": "Een lege dag gebruikt het algemene tijdsbudget. Bezette dagen blijven uitgesloten.",
+    "words": {
+      "improve": "verbeteren|verhogen|sneller|sterker",
+      "maintain": "behouden|handhaven|bewaren"
     }
   },
   "intelligence": {

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { TRAINING_RULES } from '../src/data/trainingRules'
-import { applyAdjustment, revertLast, SESSION_PART } from '../src/domain/adaptation'
+import { applyAdjustment, MAX_ADJUSTMENT_CHANGES, revertLast, SESSION_PART } from '../src/domain/adaptation'
 import { capRange, ownAdaptationApplies, ownPositions, proposeOwnAdjustment, cleanBounds, OWN_CAP_PCT } from '../src/domain/ownAdaptation'
 import type { StoredTrainingBlock } from '../src/lib/store/localStore'
 
@@ -136,6 +136,18 @@ test.describe('Anpassung eigener Pläne', () => {
     expect(undone.sessions[2]).toEqual(original.sessions[2])
     expect(undone.adjustments[0]).toEqual(adjusted.adjustments[0])
     expect(undone.adjustments[1].changes.map((change) => change.sessionId)).toEqual(['s3'])
+  })
+
+  test('eine Anpassung wird vollständig abgewiesen, falls die Versionsänderung nicht vollständig speicherbar ist', () => {
+    const original = own()
+    const proposal = proposeOwnAdjustment(original, 10, { today: '2026-10-05', bounds: {}, rules })
+    const meta = { id: 'a', now: NOW, source: 'manual' } as const
+    const oversized = { ...proposal, changes: Array.from({ length: MAX_ADJUSTMENT_CHANGES + 1 }, () => proposal.changes[0]) }
+    expect(applyAdjustment(original, oversized, meta)).toBe(original)
+    const atLastVersion = { ...original, planVersion: 999 }
+    expect(applyAdjustment(atLastVersion, proposal, meta)).toBe(atLastVersion)
+    const next = applyAdjustment(original, proposal, meta)
+    expect(next.adjustments[0].changes).toEqual(proposal.changes)
   })
 
   test('Bildschirm: Kennzeichnung, Grenzen am Block, Vorschau, Übernehmen und Zurücknehmen', async ({ page }) => {

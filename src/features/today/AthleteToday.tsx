@@ -32,6 +32,7 @@ const ReviewChip = lazy(() => import('@/features/plan/ReviewMark').then((m) => (
 // Die vier Schnellstarts ebenso; der Platzhalter hält ihre Höhe, damit nichts springt.
 const QuickStarts = lazy(() => import('./QuickStarts'))
 const GoalSignals = lazy(() => import('@/features/shared/GoalSignals').then((m) => ({ default: m.GoalSignals })))
+const SessionCoachCard = lazy(() => import('./SessionCoachCard').then((m) => ({ default: m.SessionCoachCard })))
 const quickFallback = (className: string) => <div className={`${className} h-[106px]`} aria-hidden />
 
 /** Fällige Aufgaben, persönliche Messpunkte und Termine aus dem Athletenbestand. */
@@ -73,7 +74,8 @@ export function AthleteToday() {
   const nextAssessment = onCalendar.filter((a) => a.performedOn > day).sort((a, b) => a.performedOn.localeCompare(b.performedOn))[0]
   const lastResult = data.results.reduce<typeof data.results[number] | null>((latest, result) =>
     result.score != null && (!latest || result.performedAt > latest.performedAt) ? result : latest, null)
-  const goalSlug = [nextTest?.slug, lastResult?.testSlug, ...Object.keys(data.profile.testGoals)]
+  const goalFocus = trainingContext?.goalFocus
+  const goalSlug = [...(goalFocus ?? []).map(({ testSlug }) => testSlug), nextTest?.slug, lastResult?.testSlug, ...Object.keys(data.profile.testGoals)]
     .find((slug) => slug && data.profile.testGoals[slug] != null && getTest(slug))
   const goalTest = goalSlug ? getTest(goalSlug) : null
   const goal = goalSlug ? goalProgress(data.results, goalSlug, data.profile.testGoals[goalSlug]) : null
@@ -195,8 +197,11 @@ export function AthleteToday() {
         )}
       </Sheet>
 
-      {(goalTest || (discipline && data.results.length > 0)) && (
-        <Suspense fallback={null}><GoalSignals profile={data.profile} results={data.results} limit={2} /></Suspense>
+      {(goalTest || !!goalFocus?.length || (discipline && data.results.length > 0)) && (
+        <Suspense fallback={null}><GoalSignals profile={data.profile} results={data.results} goalFocus={goalFocus} limit={2} /></Suspense>
+      )}
+      {block?.completions.some((entry) => entry.day === day) && (
+        <Suspense fallback={null}><SessionCoachCard block={block} day={day} /></Suspense>
       )}
 
       <div className="kydon-workbench">

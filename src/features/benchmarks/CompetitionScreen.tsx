@@ -16,7 +16,8 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId } from '@/lib/store/localStore'
 import { emptyCompetitionLab } from '@/lib/store/workoutBenchmarkSchema'
 import { formatDate, formatDuration, formatNumber } from '@/lib/format'
-import { HYROX_SEGMENTS, SPLIT_SOURCES, baselineFromSimulation, observedRaceTotal, type RaceBaseline, type RaceSplit } from '@/domain/competitionLab'
+import { HYROX_SEGMENTS, SPLIT_SOURCES, baselineFromSimulation, hyroxSegmentLabelKey, observedRaceTotal, type RaceBaseline, type RaceSplit } from '@/domain/competitionLab'
+import { HYROX_STATION_PATH } from '@/domain/activeWorkout'
 import { Field, asNumber, fieldStyle, formatDay, textValue } from './fields'
 
 export function CompetitionScreen() {
@@ -140,6 +141,7 @@ function CompetitionBody() {
         </div>
         <p className="max-w-3xl text-sm text-ink-secondary">{t('competitionLab.splitHelp')}</p>
         <div className="flex flex-wrap gap-2">
+          <Button asChild size="sm"><Link to={HYROX_STATION_PATH} data-testid="competition-station-player">{t('competitionLab.stationPlayer.title')}</Link></Button>
           <Button asChild size="sm"><Link to="/tests/hyrox_simulation/details">{t('competitionLab.simulation')}</Link></Button>
           {simulation && <Button type="button" size="sm" onClick={() => storeBaseline({ ...simulation, id: newId() })}>
             {t('competitionLab.copySimulation')} · {formatDay(simulation.day, locale)}
@@ -148,7 +150,7 @@ function CompetitionBody() {
         {baselineEntries.length === 0 && <Panel className="p-4">{t('competitionLab.empty')}</Panel>}
         {baselineEntries.map((baseline) => {
           const total = observedRaceTotal(baseline)
-          return <Panel className="p-4" key={baseline.id}>
+          return <Panel className="p-4" key={baseline.id} data-testid="competition-baseline">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <h3 className="break-words text-lg font-semibold">{baseline.title}</h3>
@@ -166,7 +168,7 @@ function CompetitionBody() {
                 {HYROX_SEGMENTS.map((segment) => {
                   const value = baseline.splits.find((split) => split.segment === segment)
                   return <div key={segment} className="rounded-soft border border-line p-2 text-sm">
-                    <dt className="font-medium">{t(`fields.${segment}Seconds`)}</dt>
+                    <dt className="font-medium">{t(hyroxSegmentLabelKey(segment))}</dt>
                     <dd className="tabular text-ink-secondary">{value ? `${formatDuration(Math.round(value.seconds))} · ${t(`competitionLab.source.${value.source}`)}` : t('competitionLab.missing')}</dd>
                     {value && (value.loadKg != null || value.distanceM != null || value.context) && <dd className="break-words text-ink-secondary">{[value.distanceM == null ? '' : `${value.distanceM} m`, value.loadKg == null ? '' : `${value.loadKg} kg`, value.context].filter(Boolean).join(' · ')}</dd>}
                   </div>
@@ -194,7 +196,7 @@ function CompetitionBody() {
           {HYROX_SEGMENTS.map((segment) => {
             const value = editing?.splits.find((part) => part.segment === segment)
             return <fieldset key={segment} className="grid gap-2 rounded-soft border border-line p-3">
-              <legend className="px-1 text-sm font-semibold">{t(`fields.${segment}Seconds`)}</legend>
+              <legend className="px-1 text-sm font-semibold">{t(hyroxSegmentLabelKey(segment))}</legend>
               <div className="grid grid-cols-2 gap-2">
                 <Field label={t('benchmarkTraining.seconds')}><input name={segment} type="number" className={fieldStyle} min={1} max={86400} step="any" defaultValue={value?.seconds ?? ''} /></Field>
                 <Field label={t('competitionLab.sourceLabel')}><select name={`${segment}Source`} className={fieldStyle} defaultValue={value?.source ?? ''}>

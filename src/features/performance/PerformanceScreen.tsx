@@ -50,7 +50,7 @@ export function PerformanceScreen() {
     <div data-testid="performance-screen">
       <ScreenHeader eyebrow={pick(discipline?.name, locale) ?? t('performance.eyebrow')} title={t('performance.title')} intro={t('performance.intro')} />
 
-      <div className="mb-4 empty:hidden"><GoalSignals profile={profile} results={results} /></div>
+      <div className="mb-4 empty:hidden"><GoalSignals profile={profile} results={results} goalFocus={trainingContext?.goalFocus} /></div>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="grid gap-3 sm:grid-cols-2 lg:col-span-2">
