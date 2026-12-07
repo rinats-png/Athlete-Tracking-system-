@@ -6,10 +6,13 @@ import { defineConfig, devices } from '@playwright/test'
  * Stelle und `playwright install` ist gesperrt. Ist der Pfad vorhanden, wird
  * er benutzt; sonst gelten die von Playwright verwalteten Browser.
  */
-const preinstalledChromium = '/opt/pw-browsers/chromium'
-const launchOptions = existsSync(preinstalledChromium)
-  ? { executablePath: preinstalledChromium }
-  : {}
+const preinstalledChromium = process.env.CHROMIUM || '/opt/pw-browsers/chromium'
+const launchOptions = {
+  ...(existsSync(preinstalledChromium) ? { executablePath: preinstalledChromium } : {}),
+  // Abgefangene Fixture-Anfragen funktionieren weiterhin. Alles andere
+  // an diesen Testhost soll auch außerhalb der Stubs am DNS scheitern.
+  args: ['--host-resolver-rules=MAP kydon-fixture.supabase.co ~NOTFOUND'],
+}
 
 /**
  * End-to-End-Konfiguration.
@@ -24,7 +27,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  reporter: process.env.CI ? [['github'], ['list']] : 'list',
+  reporter: process.env.CI ? [['github'], ['list'], ['html', { open: 'never' }]] : 'list',
   use: {
     baseURL: 'http://127.0.0.1:4173',
     locale: 'de-DE',

@@ -11,6 +11,7 @@ import { FORGOTTEN_HOURS, forgottenElapsedS, isForgotten, parseActiveWorkout, pa
 import { forgottenWorkout } from '../src/domain/forgottenWorkout'
 import { carryForward, lastSetsAnywhere } from '../src/domain/setLog'
 import { finishSegmentByHand, normalizeIntervals, startRun } from '../src/domain/runTrack'
+import { archivedExerciseImageUrl } from '../src/data/exerciseImages'
 import { exerciseStageImage, NEUTRAL_SPORT_IMAGE } from '../src/data/visuals'
 
 /** «Training starten» (docs/training-starten.md): Arten, Blatt, Zielwerte, 3-h-Regel, Bilder und Werte im Vollbild. */
@@ -193,11 +194,12 @@ test.describe('Training starten: Fachlogik', () => {
     expect(finishSegmentByHand(b, 500, spec)).toBe(b)
   })
 
-  test('Bild der Bühne: nur die aktuelle Übung, sonst neutral — nie eine andere Übung', () => {
+  test('Die Bühne zeigt ein redaktionelles Motiv, solange für die Übung kein Foto freigegeben ist', () => {
     expect(exerciseStageImage(THRUSTER)).toBe(NEUTRAL_SPORT_IMAGE)
     expect(exerciseStageImage(null)).toBe(NEUTRAL_SPORT_IMAGE)
-    expect(exerciseStageImage(BENCH_DB)).toContain('db_bench_press')
-    expect(NEUTRAL_SPORT_IMAGE).not.toMatch(/\/U_/)
+    expect(archivedExerciseImageUrl('db_bench_press')).toBe('/testbilder/U_db_bench_press.jpg')
+    expect(exerciseStageImage(BENCH_DB)).toBe(NEUTRAL_SPORT_IMAGE)
+    expect(NEUTRAL_SPORT_IMAGE).toMatch(/training-editorial-640.*\.webp$/)
   })
 })
 
@@ -251,7 +253,9 @@ test.describe('Training starten: Bildschirme', () => {
     await page.getByTestId('start-sheet-go').click()
     await expect(page.getByTestId('setlog-stage')).toBeVisible()
     await expect(page.getByTestId('setlog-stage-name')).toContainText('Thruster')
-    await expect(page.getByTestId('setlog-stage-image')).toHaveAttribute('src', /S_srpe_load_au/)
+    const stageImage = page.getByTestId('setlog-stage-image')
+    await expect(stageImage).toHaveAttribute('src', /training-editorial-640.*\.webp$/)
+    await expect.poll(() => stageImage.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
     await expect(page.getByTestId('setlog-stage-elapsed')).toBeVisible()
     await expect(page.getByTestId('setlog-stage-weightKg')).toContainText('40')
     await expect(page.getByTestId('setlog-stage-set')).toContainText('1 von 3')

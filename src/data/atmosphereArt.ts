@@ -1,7 +1,7 @@
-import force from '@/assets/atmosphere/training-editorial-640.webp'
-import endurance from '@/assets/atmosphere/endurance-editorial-640.webp'
-import combat from '@/assets/atmosphere/combat-editorial-640.webp'
-import hybrid from '@/assets/atmosphere/hybrid-editorial-640.webp'
-
-// Editorial photographs identify areas, never an exercise or test technique.
-export const EDITORIAL = { force, endurance, combat, hybrid } as const
+// Redaktionelle Fotos zeigen den Bereich. Technische Anleitungen haben eine eigene Freigabe.
+export const EDITORIAL = {
+  force: new URL('../assets/atmosphere/training-editorial-640.webp', import.meta.url).href,
+  endurance: new URL('../assets/atmosphere/endurance-editorial-640.webp', import.meta.url).href,
+  combat: new URL('../assets/atmosphere/combat-editorial-640.webp', import.meta.url).href,
+  hybrid: new URL('../assets/atmosphere/hybrid-editorial-640.webp', import.meta.url).href,
+} as const

@@ -151,50 +151,54 @@ test.describe('Performance Orb', () => {
  * sich selbst, statt eine Leiste zu verlangen, die es nicht geben soll.
  */
 async function floatingNav(page: import('@playwright/test').Page) {
-  // Kopfzeile und Leiste tragen dieselbe Beschriftung. Unterschieden wird
-  // über das, was die schwebende Leiste ausmacht: sie ist `fixed`. Nach
-  // Sichtbarkeit allein zu gehen griff auf dem Desktop die Kopfzeile ab.
+  // Kopfzeile und Leiste tragen dieselbe Beschriftung. Die mobile Leiste
+  // liegt außerhalb der Kopfzeile und bleibt am unteren Rand fixiert.
   const navs = page.getByRole('navigation', { name: 'Hauptnavigation' })
   for (let i = 0; i < (await navs.count()); i++) {
     const candidate = navs.nth(i)
     if (!(await candidate.isVisible())) continue
-    const fixed = await candidate.evaluate((el) => getComputedStyle(el).position === 'fixed')
-    if (fixed) return candidate
+    const bottomRail = await candidate.evaluate((el) => !el.closest('header') && getComputedStyle(el).position === 'fixed')
+    if (bottomRail) return candidate
   }
   return null
 }
 
-test.describe('Schwebende Navigation', () => {
+test.describe('Hauptnavigation', () => {
   test('beschriftete Hauptziele sind gleichzeitig erreichbar und mindestens 44 px groß', async ({ page }) => {
     await openDemo(page)
-    const nav = await floatingNav(page)
-    test.skip(nav == null, 'Ab 1024 px steht die Navigation seitlich')
-    const buttons = nav!.getByRole('button')
-    for (const name of ['Heute', 'Testen', 'Leistung', 'Mehr']) {
-      await expect(nav!.getByRole('button', { name, exact: true })).toBeVisible()
+    const bottom = await floatingNav(page)
+    const nav = bottom ?? page.locator('.kydon-header').getByRole('navigation', { name: 'Hauptnavigation' })
+    const buttons = nav.getByRole('button')
+    for (const name of ['Heute', 'Training', 'Testen', 'Leistung', 'Mehr']) {
+      await expect(nav.getByRole('button', { name, exact: true })).toBeVisible()
     }
     const boxes = await buttons.evaluateAll((elements) => elements.map((el) => {
       const r = el.getBoundingClientRect()
-      return [r.left, r.right, r.width, r.height]
+      return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }
     }))
-    for (const [, , w, h] of boxes) expect(Math.min(w, h)).toBeGreaterThanOrEqual(43.5)
-    for (let i = 1; i < boxes.length; i++) expect(boxes[i][0] + .5).toBeGreaterThanOrEqual(boxes[i - 1][1])
-    await nav!.getByRole('button', { name: 'Mehr' }).click()
-    await expect(nav!.getByRole('button', { name: 'Mehr' })).toHaveAttribute('aria-current', 'page')
+    for (const { width, height } of boxes) expect(Math.min(width, height)).toBeGreaterThanOrEqual(43.5)
+    for (let i = 1; i < boxes.length; i++) {
+      const current = boxes[i]
+      const previous = boxes[i - 1]
+      if (bottom) expect(current.left + .5).toBeGreaterThanOrEqual(previous.right)
+      else expect(current.top + .5).toBeGreaterThanOrEqual(previous.bottom)
+    }
+    await nav.getByRole('button', { name: 'Mehr' }).click()
+    await expect(nav.getByRole('button', { name: 'Mehr' })).toHaveAttribute('aria-current', 'page')
     await page.getByRole('link', { name: 'Tagebuch', exact: true }).click()
     await expect(page).toHaveURL(/tagebuch/)
-    await expect(nav!.getByRole('button', { name: 'Mehr' })).toHaveAttribute('aria-current', 'page')
+    await expect(nav.getByRole('button', { name: 'Mehr' })).toHaveAttribute('aria-current', 'page')
   })
 
   test('bei reduzierter Bewegung bleibt der Wechsel unmittelbar', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await openDemo(page)
-    const nav = await floatingNav(page)
-    test.skip(nav == null, 'Ab 1024 px steht die Navigation seitlich')
-    await nav!.getByRole('button', { name: 'Leistung' }).click()
+    const nav = (await floatingNav(page)) ?? page.locator('.kydon-header').getByRole('navigation', { name: 'Hauptnavigation' })
+    const performance = nav.getByRole('button', { name: 'Leistung' })
+    await performance.click()
     await expect(page).toHaveURL(/performance/)
-    await expect(nav!.getByRole('button', { name: 'Leistung' })).toHaveAttribute('aria-current', 'page')
-    const seconds = await nav!.getByRole('button', { name: 'Leistung' }).evaluate((el) => parseFloat(getComputedStyle(el).transitionDuration))
+    await expect(performance).toHaveAttribute('aria-current', 'page')
+    const seconds = await performance.evaluate((el) => parseFloat(getComputedStyle(el).transitionDuration))
     expect(seconds).toBeLessThan(.001)
   })
 
@@ -244,10 +248,18 @@ test.describe('Action Orb', () => {
     await openDemo(page)
     await page.goto('/suche?q=kraft', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('search-screen')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Tests', exact: true })).toBeVisible()
     await expect(page.locator('.kydon-header').getByRole('button', { name: 'Schnellaktionen öffnen' })).toBeVisible()
     const nav = await floatingNav(page)
-    test.skip(nav == null, 'Am Desktop liegt die Navigation seitlich')
-    const railBox = (await nav!.boundingBox())!
+    if (nav == null) {
+      const desktopNav = page.locator('.kydon-header').getByRole('navigation', { name: 'Hauptnavigation' })
+      await expect(desktopNav).toBeVisible()
+      const edge = await desktopNav.evaluate((el) => el.getBoundingClientRect().right)
+      const content = await page.locator('main').evaluate((el) => el.getBoundingClientRect().left)
+      expect(content, 'der Inhalt beginnt rechts neben der Schiene').toBeGreaterThanOrEqual(edge - 1)
+      return
+    }
+    const railBox = (await nav.boundingBox())!
     // Ganz unten bleibt Platz: kein Treffer liegt unter Schiene oder Orb.
     await page.evaluate(() => window.scrollTo(0, 1e6))
     const last = await page.evaluate(() => {

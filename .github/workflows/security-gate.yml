@@ -74,6 +74,17 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Tests
+        env:
+          # Der lokal gestartete Prüfbau verwendet synthetische Antworten.
+          # Die Browser sperren die Namensauflösung des Fixture-Hosts.
+          VITE_SUPABASE_URL: https://kydon-fixture.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: kydon-fixture-key
+          VITE_DEMO_MODE: 'true'
+          VITE_TRAINING_PLAN: preview
+          VITE_PLAN_ASSIGN: 'on'
+          VITE_AI_PHRASE: 'on'
+          VITE_RACE_WEATHER: 'on'
+          VITE_CHECKIN_SHARE: 'on'
         run: npx playwright test --project=desktop --project=phone
 
       - name: Prüfbericht bei Fehlschlag sichern

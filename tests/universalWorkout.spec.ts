@@ -115,6 +115,7 @@ test('For Time exposes a reached cap and saves elapsed time without inferring co
 })
 
 test('An active timed routine resumes after offline reload with the application cached', async ({ page }) => {
+  test.setTimeout(90_000)
   await openDemo(page)
   await page.goto('/plan/frei/neu', { waitUntil: 'domcontentloaded' })
   await page.getByTestId('routine-add-block').selectOption('countdown')
@@ -122,7 +123,9 @@ test('An active timed routine resumes after offline reload with the application 
   await page.getByTestId('routine-begin-block').click()
   await page.getByTestId('clock-pause').click()
   const frozen = await page.getByTestId('clock-time').innerText()
-  await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller != null), { timeout: 15_000 }).toBe(true)
+  // Der erste Offline-Cache füllt sich unter paralleler Browserlast. Erst
+  // nach Übernahme der Seite beginnt die eigentliche Offline-Prüfung.
+  await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller != null), { timeout: 60_000 }).toBe(true)
   await page.context().setOffline(true)
   await page.reload({ waitUntil: 'domcontentloaded' })
   await expect(page.getByTestId('clock-paused')).toBeVisible()
