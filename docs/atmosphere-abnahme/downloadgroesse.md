@@ -10,7 +10,7 @@ Anmeldung und Rechtstexte werden vor dem verzögert geladenen App-Bereich angeze
 | Sichtbares Heute mit vorbereiteter synthetischer Sitzung | 761.254 B | 771.939 B | +1,4 % |
 | Anmeldung mit vollständig installiertem Offline-Cache | 3.927.138 B | 4.004.747 B | +2,0 % |
 
-Die Anmeldeansicht braucht rund 249 kB weniger. Die beiden Messwerte nach Aufruf des App-Bereichs beziehungsweise vollständigem Offline-Download sind leicht gestiegen. Neue Funktionen und kleinere getrennte JS-Bausteine sind im Integrationsergebnis enthalten. Gemessen wurden Übertragungsgrößen im lokalen Browser. Für Startzeit im Mobilfunk, Gerätebedarf und ein endgültiges Offline-Budget fehlt eine separate Messung. [Rohwerte](downloadmessung-r36.json) · [R36](offene-arbeit.md)
+Die Anmeldeansicht braucht rund 249 kB weniger. Die beiden Messwerte nach Aufruf des App-Bereichs beziehungsweise vollständigem Offline-Download sind leicht gestiegen. Neue Funktionen und kleinere getrennte JS-Bausteine sind im Integrationsergebnis enthalten. Gemessen wurden Übertragungsgrößen im lokalen Browser. Bei Chromium-Drosselung auf 1,5 Mbit/s Download, 0,75 Mbit/s Upload und 150 ms Latenz sank die mediane Zeit bis zum sichtbaren Anmeldeknopf von 2,77 s auf 1,37 s. Es gab je drei unabhängige Kaltstarts mit blockiertem Service Worker. Reale Mobilfunk- und Gerätewerte sowie ein endgültiges Offline-Budget stehen weiter aus. [Rohwerte](downloadmessung-r36.json) · [R36](offene-arbeit.md)
 
 ## Wiederholung für `0f08202`
 

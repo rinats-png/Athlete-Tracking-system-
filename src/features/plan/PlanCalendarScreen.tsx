@@ -70,7 +70,6 @@ function Card({ o, picked, missed, onPick }: { o: Occurrence; picked: boolean; m
       draggable={!o.done}
       onDragStart={(e) => {
         e.dataTransfer.setData('text/plain', keyOf(o))
-        onPick()
       }}
       onClick={onPick}
       aria-pressed={picked}
@@ -201,8 +200,9 @@ export function PlanCalendarScreen() {
   const dropOn = (date: string, key: string) => {
     const o = all.find((x) => keyOf(x) === key)
     if (!o || o.date === date) return
+    // Das Bedienfeld öffnet sich erst nach dem Loslassen. Beim Ziehen bleiben die Tagesflächen an ihrer Position.
+    reset()
     setPickedKey(key)
-    setSeries(false)
     pickTarget(date)
   }
   // Kalenderdatei (Schema 47: Uhrzeit als Wanduhrzeit mit TZID der Gerätezeitzone, Alarm nach der Erinnerung des Blocks).

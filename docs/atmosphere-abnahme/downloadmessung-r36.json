@@ -110,5 +110,22 @@
         "uncompressedBodyBytes": 11164533
       }
     }
+  },
+  "laborprofil": {
+    "latenzMs": 150,
+    "downloadBytesProSekunde": 187500,
+    "uploadBytesProSekunde": 93750,
+    "serviceWorker": "blockiert",
+    "messpunkt": "sichtbarer Anmeldeknopf nach kalter Navigation",
+    "basisMs": [
+      2869,
+      2762,
+      2770
+    ],
+    "festgeschriebenerBuildMs": [
+      1820,
+      1277,
+      1372
+    ]
   }
 }
