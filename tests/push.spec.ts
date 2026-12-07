@@ -72,10 +72,13 @@ async function signedIn(page: Page, rpc: Record<string, unknown>, onPush?: (body
 }
 
 test.describe('Push — Oberfläche', () => {
-  test('ohne Anmeldung beim Dienst sagt die Einstellung, was fehlt', async ({ page }) => {
-    // Konto ist Pflicht; ohne gültige Anmeldung beim Dienst (abgelaufen,
-    // abgewiesen) gibt es trotzdem kein Push — und das steht da.
+  test('eine abgewiesene Anmeldung bietet kein Einschalten von Push an', async ({ page }) => {
     await openGuest(page)
+    const calls: string[] = []
+    await page.route('**/functions/v1/push', (route) => {
+      calls.push(route.request().method())
+      return route.abort()
+    })
     // Der Dienst weist die Erneuerung ab: die Sitzung ist nicht mehr gültig.
     await page.route('**/auth/v1/token**', (route) =>
       route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: 'invalid_grant', error_description: 'Invalid Refresh Token' }) }),
@@ -85,10 +88,13 @@ test.describe('Push — Oberfläche', () => {
       localStorage.setItem('kydon.auth', JSON.stringify({ ...s, expires_at: 1 }))
     })
     await page.goto('/verlauf/erinnerungen', { waitUntil: 'domcontentloaded' })
-    const panel = page.getByTestId('push-panel')
-    await expect(panel).toBeVisible()
-    await expect(panel.getByText(/brauchst du ein Konto|unterstützt keine|installierten App/)).toBeVisible()
-    await expect(panel.getByRole('button', { name: 'Push einschalten' })).toHaveCount(0)
+    // Bei bereits geladenen Einstellungen kann der Hinweis vor dem Wechsel
+    // zur Anmeldung erscheinen. Beide Zustände sperren das Einschalten.
+    const signIn = page.getByRole('tab', { name: 'Anmelden', exact: true })
+    const noPush = page.getByTestId('push-panel').getByText(/brauchst du ein Konto|unterstützt keine|installierten App/)
+    await expect(signIn.or(noPush).first()).toBeVisible({ timeout: 15_000 })
+    await expect(page.getByRole('button', { name: 'Push einschalten' })).toHaveCount(0)
+    expect(calls).toEqual([])
   })
 
   test('ein Trainer schreibt seinen verbundenen Athleten', async ({ page }) => {

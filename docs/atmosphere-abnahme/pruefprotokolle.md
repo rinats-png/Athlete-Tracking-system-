@@ -23,6 +23,8 @@ Der ungeteilte Lauf `47752577898` erreichte erneut das Zeitlimit. Für `0f08202`
 
 Der lokale Phone-Teil 2/2 am Ausgangsstand dieser Regression meldete 1.052 bestanden, 18 fehlgeschlagen und 2 übersprungen. Die gezielten Wiederholungen prüften die identifizierten Fälle nach der Korrektur. Darunter waren 60 Vergleichsregressionen auf Desktop und Phone, 15 Einstiegs-/Diagnostikfälle, 18 Übungen-/Archivprüfungen, 21 unabhängige Fälle für Tagebuch, Testprotokoll, Ausreißer und Jahresrückblick sowie 15 gezielte Prüfungen für Navigation, Bericht, Datenimport, Abmelden, Kalender-Abo und Doktrin. Die Zahlen werden wegen möglicher Überschneidungen nicht addiert. Der vollständige GitHub-Wiederlauf ist ein eigener Nachweis.
 
+Die Desktop-Hälfte des ersten geteilten Browserlaufs deckte außerdem einen veralteten Selektor für das zweispaltige Dashboard auf. Der korrigierte Test prüft die tatsächliche Kartenposition bei 810 Pixel Breite und bestand in Chromium mit Tablet- und Desktop-Profil. Der erweiterte lokale Wiederlauf zeigte zwei instabile Konto-Fixtures. Online verweigerte Anmeldung sperrt Push sowohl auf dem Anmeldebildschirm als auch bei bereits sichtbaren Einstellungen. Der Testserver für sensible Einwilligungen speichert Zustimmung und Widerruf jetzt über den Reload. Die vier fokussierten Wiederholungen dieser beiden Kontofälle bestanden auf Phone und Desktop.
+
 ## Weiterentwicklung ab `f1d034f` · Funktionsregression
 
 | Paket | Ausgeführte Prüfung und Umfang |

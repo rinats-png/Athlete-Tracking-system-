@@ -82,6 +82,7 @@ test.describe('Die Liste', () => {
 /** Ein Server, der zuhört; `consent` ist die Zeile in sensitive_consents. */
 async function fakeServer(page: Page, consent: { version: string; kind: string; withdrawn_at: string | null } | null) {
   const writes: { table: string; method: string; body: unknown }[] = []
+  let serverConsent = consent
   await page.route('**/*.supabase.co/**', async (route) => {
     const req = route.request()
     const url = req.url()
@@ -93,7 +94,15 @@ async function fakeServer(page: Page, consent: { version: string; kind: string; 
     if (url.includes('/auth/v1/user')) return json(200, USER)
     if (url.includes('/rest/v1/rpc/my_pool_owner')) return json(200, USER.id)
     if (table === 'sensitive_consents') {
-      if (req.method() === 'GET') return single ? (consent ? json(200, consent) : json(406, { code: 'PGRST116' })) : json(200, consent ? [consent] : [])
+      if (req.method() === 'GET') return single ? (serverConsent ? json(200, serverConsent) : json(406, { code: 'PGRST116' })) : json(200, serverConsent ? [serverConsent] : [])
+      if (req.method() === 'POST') {
+        const row = req.postDataJSON() as NonNullable<typeof serverConsent>
+        serverConsent = { version: row.version, kind: row.kind, withdrawn_at: row.withdrawn_at }
+      }
+      if (req.method() === 'PATCH' && serverConsent) {
+        const { withdrawn_at } = req.postDataJSON() as Pick<NonNullable<typeof serverConsent>, 'withdrawn_at'>
+        serverConsent = { ...serverConsent, withdrawn_at }
+      }
       return json(201, [])
     }
     if (table === 'athlete_documents') {
@@ -232,12 +241,8 @@ test.describe('Im Profil', () => {
     await setting.getByTestId('sensitive-grant').click()
     await expect.poll(() => writes.filter((w) => w.table === 'sensitive_consents' && w.method === 'POST').length).toBeGreaterThan(0)
 
-    // Der Server (fake) kennt die Einwilligung nicht — der Abgleich danach
-    // setzt den Stand zurück. Für den Widerruf zählt hier nur der Weg.
-    await page.evaluate(() =>
-      localStorage.setItem('kydon.sensitive.consent.v1', JSON.stringify({ state: 'granted', kind: 'self', pending: false, ageConfirmed: true, email: null, at: null, version: '2026-10-13' })),
-    )
     await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect(setting.getByTestId('sensitive-setting-state')).toHaveAttribute('data-state', 'granted')
     await page.getByTestId('sensitive-withdraw').click()
     await expect.poll(() => writes.filter((w) => w.table === 'sensitive_consents' && w.method === 'PATCH').length).toBeGreaterThan(0)
     expect(writes.find((w) => w.table === 'sensitive_consents' && w.method === 'PATCH')!.body).toHaveProperty('withdrawn_at')

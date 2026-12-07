@@ -45,16 +45,21 @@ test.describe("Platz auf dem Tablet", () => {
   test.skip(({ viewport }) => (viewport?.width ?? 0) < 700, "gilt ab Tabletbreite");
 
   test("das Dashboard nutzt die Breite in mehreren Spalten", async ({ page }) => {
-    // Ein iPad im Hochformat ist 810 px breit. Die mehrspaltigen Raster
-    // begannen bei 1024 px — auf dem Tablet lief also die Telefonansicht,
-    // nur breiter gezogen, mit halbleeren Zeilen.
+    await page.setViewportSize({ width: 810, height: 1080 });
     await openDemo(page);
-    await page.goto("/", { waitUntil: "domcontentloaded" });
-    const columns = await page.evaluate(() => {
-      const grid = document.querySelector("#main .grid");
-      return grid ? getComputedStyle(grid).gridTemplateColumns.split(" ").length : 0;
+    const cards = await page.getByTestId("today-session").evaluate((session) => {
+      const data = session.nextElementSibling;
+      const layout = session.parentElement;
+      if (!data || !layout) throw new Error("Die Karten für den nächsten Schritt und Messwerte fehlen");
+      return {
+        columns: getComputedStyle(layout).gridTemplateColumns.split(" ").length,
+        session: session.getBoundingClientRect().toJSON(),
+        data: data.getBoundingClientRect().toJSON(),
+      };
     });
-    expect(columns).toBeGreaterThanOrEqual(2);
+    expect(cards.columns).toBe(2);
+    expect(cards.session.top).toBeCloseTo(cards.data.top, 0);
+    expect(cards.session.right).toBeLessThan(cards.data.left);
   });
 });
 
