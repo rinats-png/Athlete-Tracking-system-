@@ -1,7 +1,6 @@
 import type { EvidenceRule, Range } from '@/domain/trainingTypes'
 import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/localStore'
-import { blockWeek } from '@/domain/trainingBlock'
-import { SESSION_PART, type Change, type IntentPct, type Proposal } from '@/domain/adaptation'
+import { futureUncompletedSessionIds, SESSION_PART, type Change, type IntentPct, type Proposal } from '@/domain/adaptation'
 
 /**
  * Adaptive Anpassung für EIGENE und BERECHNETE Pläne (Trainingsbibliothek,
@@ -77,16 +76,10 @@ export interface OwnProposal extends Proposal {
 
 export const boundKey = (sessionId: string, part: number) => `${sessionId}:${part}`
 
-/** Woche, ab der angepasst wird (vor dem Start: 1; nach dem Ende: nichts). */
-function fromWeek(block: StoredTrainingBlock, today: string): number {
-  const w = blockWeek(block, today)
-  return w === 'before' ? 1 : w === 'after' ? block.weeks + 1 : w
-}
-
 /** Einheiten eigener und berechneter Pläne, die noch Termine vor sich haben. */
 export function ownAdjustable(block: StoredTrainingBlock, today: string): StoredPlannedSession[] {
-  const w = fromWeek(block, today)
-  return block.sessions.filter((s) => (s.kind === 'own' || s.kind === 'rule') && !s.removed && (s.weekTo ?? block.weeks) >= w)
+  const open = futureUncompletedSessionIds(block, today)
+  return block.sessions.filter((s) => (s.kind === 'own' || s.kind === 'rule') && open.has(s.id))
 }
 
 /** Gilt die Mechanik für diesen Block? Bibliothekspläne haben ihre eigene (`adaptation.ts`). */

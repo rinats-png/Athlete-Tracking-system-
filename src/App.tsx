@@ -364,6 +364,15 @@ function RoleFromAccount({ role }: { role: Account['role'] }) {
 function OnboardingGate() {
   const { data, loadReport } = useAppData()
   const [target, setTarget] = useState<string | null>(null)
+  const completed = data.profile.onboardingCompletedAt != null
+
+  useEffect(() => {
+    if (!completed || !target) return
+    // Der schon erstellte Router muss sein eigenes Ziel aktualisieren.
+    // Ein direkter History-Schreibzugriff ließe den Router auf «Heute».
+    if (router.state.location.pathname !== target) void router.navigate(target, { replace: true })
+    setTarget(null)
+  }, [completed, target])
 
   // Die Rolle wird IM Einstieg gewählt — er läuft deshalb für beide. Ein
   // Athlet, den ein Trainer anlegt, gilt als eingerichtet und kommt hier gar
@@ -372,17 +381,12 @@ function OnboardingGate() {
   // Liegt ein Bestand aus einer neueren Fassung auf dem Gerät, ist der leere
   // Bestand dieser Sitzung nur ein Platzhalter: kein Einstieg, sondern die
   // App mit der Meldung, dass sie zu alt ist (DataLoadNotice).
-  if (data.profile.onboardingCompletedAt == null && !loadReport.fromNewerVersion) {
+  if (!completed && !loadReport.fromNewerVersion) {
     return (
       <Suspense fallback={null}>
         <OnboardingFlow onDone={setTarget} />
       </Suspense>
     )
-  }
-  if (target && window.location.pathname !== target) {
-    // Der Ablauf endet ausserhalb des Routers; der Zielpfad wird einmal
-    // gesetzt, bevor der Router übernimmt.
-    window.history.replaceState(null, '', target)
   }
   return <RouterProvider router={router} />
 }

@@ -13,6 +13,8 @@ import { aiConsentState, forgetAiConsent } from '@/lib/aiConsent'
 
 export const phraseEnabled = (): boolean => import.meta.env?.VITE_AI_PHRASE === 'on'
 
+const PHRASE_REQUEST_TIMEOUT_MS = 15_000
+
 export type PhraseOutcome = { source: 'model'; text: string; used: number | null; limit: number | null } | { source: 'template'; reason: 'disabled' | 'unavailable' | 'not_entitled' | 'limit_reached' | 'rejected' | 'failed' | 'no_consent' }
 
 export async function phraseFacts(kind: PhraseKind, locale: string, facts: Fact[], renderFact: (fact: Fact) => string): Promise<PhraseOutcome> {
@@ -27,7 +29,12 @@ export async function phraseFacts(kind: PhraseKind, locale: string, facts: Fact[
   try {
     const supabase = await getSupabase()
     if (!supabase) return { source: 'template', reason: 'unavailable' }
-    const { data, error } = await supabase.functions.invoke('phrase', { body: { kind, locale, facts: clean, responseVersion: FACT_ORDER_VERSION } })
+    if (aiConsentState() !== 'granted') return { source: 'template', reason: 'no_consent' }
+    const { data, error } = await supabase.functions.invoke('phrase', {
+      body: { kind, locale, facts: clean, responseVersion: FACT_ORDER_VERSION },
+      timeout: PHRASE_REQUEST_TIMEOUT_MS,
+    })
+    if (aiConsentState() !== 'granted') return { source: 'template', reason: 'no_consent' }
     if (error) {
       const context = (error as { context?: Response }).context
       const status = context?.status

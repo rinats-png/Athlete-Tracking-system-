@@ -307,6 +307,35 @@ async function seed(page: Page, block: Record<string, unknown>) {
 }
 const stored = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') as string).athletes[0].trainingBlocks[0])
 
+test.describe('Kalender in Ortszeit', () => {
+  test.use({ timezoneId: 'Pacific/Auckland' })
+
+  test('zeigt nach lokaler Mitternacht den richtigen Tag und die Zeitzone', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-10-11T12:15:00Z'))
+    await openDemo(page)
+    await page.goto('/plan/kalender')
+    await expect(page.getByTestId('cal-time-zone')).toContainText('Pacific/Auckland')
+    await expect(page.locator('[aria-current="date"]')).toHaveAttribute('data-date', '2026-10-12')
+  })
+
+  test('zeigt bei einer geplanten Uhrzeit die Überschneidung vor dem Speichern', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-10-11T12:15:00Z'))
+    await openDemo(page)
+    await seed(page, weekBlock({ startDay: '2026-10-12', sessions: [
+      mkSession('late', 1, { time: '23:30', plannedDurationMin: 60 }),
+      mkSession('next', 2, { time: '01:00', plannedDurationMin: 20 }),
+    ] }))
+    await page.goto('/plan/kalender')
+    await expect(page.getByTestId('cal-session-next').first()).toBeVisible()
+    await page.getByTestId('cal-session-next').first().click()
+    await page.getByTestId('cal-time-input').fill('00:20')
+    await expect(page.getByTestId('cal-warnings')).toContainText('überschneidet sich')
+    expect((await stored(page)).moves).toEqual([])
+    await page.getByTestId('cal-time-input').fill('00:30')
+    await expect(page.getByTestId('cal-warnings')).toHaveCount(0)
+  })
+})
+
 test.describe('Uhrzeit: Bildschirme', () => {
   test('Block: Standard-Uhrzeit, Uhrzeit einer Einheit, Erinnerung mit Vorlauf und ehrlichem Hinweis; Heute und Kalender zeigen die Uhrzeit', async ({ page }) => {
     await openDemo(page)

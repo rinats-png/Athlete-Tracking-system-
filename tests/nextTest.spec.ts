@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { DEFAULT_RETEST_DAYS, nextTests } from '../src/domain/nextTest'
+import { DEFAULT_RETEST_DAYS, nextTests, recommendFieldTests } from '../src/domain/nextTest'
 import type { StoredResult } from '../src/lib/store/localStore'
 
 const asOf = new Date('2026-06-01T12:00:00.000Z')
@@ -96,5 +96,27 @@ test.describe('Nächster Test', () => {
     expect(list.length).toBeGreaterThan(0)
     expect(list[0].reasons.length).toBeGreaterThan(0)
     expect(list[0].score).toBeGreaterThanOrEqual(list[list.length - 1].score)
+  })
+
+  test('Gerät und gesicherte Protokolldauer begrenzen nur den Vorschlag', () => {
+    const ranked = nextTests({ ...base, disciplineId: 'run_5k_discipline', results: [] }, asOf)
+    const cooper = ranked.filter((candidate) => candidate.slug === 'cooper_12min')
+    const gear = ['track', 'stopwatch'] as const
+    expect(cooper).toHaveLength(1)
+    expect(recommendFieldTests(cooper, { testGear: null, minutes: null }).options).toEqual(cooper)
+    expect(recommendFieldTests(cooper, { testGear: gear, minutes: 12 }).options).toEqual(cooper)
+    expect(recommendFieldTests(cooper, { testGear: ['measured_course', 'stopwatch'], minutes: 12 }).options).toEqual(cooper)
+    expect(recommendFieldTests(cooper, { testGear: gear, minutes: 11 })).toEqual({ options: [], constraints: ['time'] })
+    expect(recommendFieldTests(cooper, { testGear: [], minutes: 11 })).toEqual({ options: [], constraints: ['equipment', 'time'] })
+  })
+
+  test('eine aktuelle brauchbare Messung erzeugt keine Wiederholung oder falschen Gerätehinweis', () => {
+    const ranked = nextTests({
+      ...base,
+      disciplineId: 'run_5k_discipline',
+      results: [result('cooper_12min', daysAgo(2), { distanceM: 2800 })],
+    }, asOf)
+    const cooper = ranked.filter((candidate) => candidate.slug === 'cooper_12min')
+    expect(recommendFieldTests(cooper, { testGear: [], minutes: 5 })).toEqual({ options: [], constraints: [] })
   })
 })

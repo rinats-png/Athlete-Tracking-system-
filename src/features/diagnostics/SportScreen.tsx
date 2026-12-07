@@ -19,7 +19,7 @@ import { getTest } from '@/data/testCatalog'
 import { TEST_BATTERIES, disciplineBattery } from '@/data/testBatteries'
 import { additionReason } from '@/data/documentCoverage'
 import { SPORT_FILTERS, matchesSportFilter, type SportFilter } from '@/domain/areas'
-import { nextTests } from '@/domain/nextTest'
+import { nextTests, recommendFieldTests } from '@/domain/nextTest'
 import { rateResult } from '@/domain/rating'
 import { radarProfile } from '@/lib/scoring'
 import { formatDate } from '@/lib/format'
@@ -35,7 +35,7 @@ export function SportScreen() {
   const { id = '' } = useParams()
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, saveProfile } = useAppData()
+  const { data, saveProfile, trainingContext } = useAppData()
   const [filter, setFilter] = useState<SportFilter>('all')
   const sport = disciplineById(id)
   const context = ratingContextOf(data.profile)
@@ -44,16 +44,8 @@ export function SportScreen() {
   const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), id), [data.results, id])
   const suggestions = useMemo(
     () =>
-      nextTests({
-        disciplineId: id,
-        additionalDisciplineIds: data.profile.additionalDisciplineIds,
-        goalKey: data.profile.goalKey,
-        sex: data.profile.sex,
-        birthDate: data.profile.birthDate,
-        reminderIntervalDays: data.profile.reminderIntervalDays,
-        results: data.results,
-      }),
-    [id, data.profile, data.results],
+      recommendFieldTests(nextTests({ ...data.profile, disciplineId: id, results: data.results }), trainingContext).options,
+    [id, data.profile, data.results, trainingContext],
   )
 
   if (!sport) {

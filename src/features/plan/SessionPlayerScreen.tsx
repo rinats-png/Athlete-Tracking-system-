@@ -21,7 +21,7 @@ import type { StoredPlannedSession } from '@/lib/store/localStore'
 import { SetLogger, type SetLoggerState, type Swap } from '@/features/plan/SetLogger'
 import { useWorkoutSession, type WorkoutBlockResult } from '@/features/workout/useWorkoutSession'
 import { WorkoutConflict } from '@/features/workout/WorkoutConflict'
-import { measuredMinutes } from '@/domain/activeWorkout'
+import { measuredMinutes, workoutElapsedS } from '@/domain/activeWorkout'
 import { formatClock } from '@/domain/workoutClock'
 import { summarizeSession } from '@/domain/workoutSummary'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
@@ -134,7 +134,7 @@ export function SessionPlayerScreen() {
   const session = occurrence?.session ?? null
   const review = useReviewState(block, session)
   const hasLibrary = session?.blocks.some((b) => b.type === 'library_exercise') ?? false
-  const { exercises, index } = useLibrary(hasLibrary)
+  const { exercises, index, exerciseError } = useLibrary(hasLibrary)
   const planSubs = index?.plans.find((p) => p.plan_id === block?.libraryPlanId)?.substitutions ?? {}
   const [log, setLog] = useState<{ sets: SetLogEntry[]; swaps: Swap[] }>({ sets: [], swaps: [] })
   const path = session && occurrence ? `/plan/heute?s=${encodeURIComponent(session.id)}&d=${occurrence.planned}` : null
@@ -160,6 +160,8 @@ export function SessionPlayerScreen() {
   const updateInterval = (next: IntervalPosition, activity = true) => run.updateData<PlayerData>((d) => ({ ...d, interval: next }), { activity })
   const setStage = (openStage: boolean) => updateInterval({ ...interval, stage: openStage })
   const [rpe, setRpe] = useState<number | null>(null)
+  const [saveError, setSaveError] = useState(false)
+  const saving = useRef(false)
   const [minutes, setMinutes] = useState<number | null>(null)
   const [hr, setHr] = useState<HrSummary | null>(null)
   const [feedback, setFeedback] = useState<number | null>(null)
@@ -179,18 +181,18 @@ export function SessionPlayerScreen() {
   // Zurück aus Lauf oder Rundenuhr: gemessene Dauer und Anstrengung übernehmen; gespeichert wird hier.
   const location = useLocation()
   const fromWorkout = saved?.fromWorkout ?? (location.state as { fromWorkout?: WorkoutBlockResult } | null)?.fromWorkout ?? null
+  const timedResult = plan?.kind === 'mixed' ? null : fromWorkout
   // Mit `auto=1` einmal je Öffnen starten — bei Kraft erst, wenn die Übungsdatenbank weiß, welche Übung eine Last trägt.
   useEffect(() => {
-    if (!auto || begun.current || !session || !plan || fromWorkout || saved?.interval || saved?.timeStage) return
-    if ((plan.target === 'sets' || plan.kind === 'mixed') && hasLoad == null) return
+    if (!auto || begun.current || !session || !plan || fromWorkout || saved?.interval || saved?.timeStage || run.conflict || (!elsewhere && !run.workout)) return
+    if ((plan.target === 'sets' || plan.kind === 'mixed') && hasLoad == null && !exerciseError) return
     begun.current = true
     begin()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [auto, session?.id, hasLoad])
+  }, [auto, session?.id, hasLoad, exerciseError, elsewhere, run.conflict, run.workout?.path])
 
   useEffect(() => {
     if (!fromWorkout) return
-    if (!saved?.fromWorkout) setMinutes(fromWorkout.durationMin)
     setRpe(fromWorkout.rpe)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.key])
@@ -325,12 +327,17 @@ export function SessionPlayerScreen() {
   }
 
   const done = () => {
-    if (rpe == null || run.conflict) return
-    const durationMin = Math.min(600, Math.max(1, minutes ?? (run.workout ? measuredMinutes(run.workout, Date.now()) : null) ?? 30))
+    if (rpe == null || run.conflict || !run.workout || saving.current) return
+    saving.current = true
+    const now = Date.now()
+    const duration = minutes ?? timedResult?.durationMin ?? measuredMinutes(run.workout, now)
+    const durationMin = Math.min(600, Math.max(1, Math.round(duration)))
+    const manualDuration = minutes != null
+    const elapsedS = manualDuration ? undefined : timedResult?.elapsedS ?? workoutElapsedS(run.workout, now)
     const summary = summarizeSession(log.sets, workouts, (id) => REGISTRY_TO_LEGACY[id])
     const planDay = occurrence.planned === today ? null : occurrence.planned
     const swaps = log.swaps.map(({ part, from, to, toName }) => ({ part, from, to, toName }))
-    completePlannedSession({
+    const savedCompletion = completePlannedSession({
       blockId: block.id,
       sessionId: session.id,
       day: today,
@@ -348,11 +355,16 @@ export function SessionPlayerScreen() {
       // Ergebnis aus Rundenuhr oder Lauf (Schema 47): Runden, Wdh, Strecke an der Erledigung.
       result: fromWorkout ? { rounds: fromWorkout.rounds ?? null, reps: fromWorkout.reps ?? null, distanceM: fromWorkout.distanceM } : null,
     })
+    if (!savedCompletion) {
+      setSaveError(true)
+      saving.current = false
+      return
+    }
     // Zugewiesener Block: Fortschritt nachmelden (best effort, ohne Netz geht es später).
     if (block.assignmentId) void syncAssignedCompletions({ ...block, completions: [...block.completions, { sessionId: session.id, day: today, durationMin, rpe, diarySessionId: null, avgHr: hr?.avg ?? null, maxHr: hr?.max ?? null, feedback, pain, planDay, sets: log.sets, swaps }] })
     run.clear()
     const state: SummaryState = {
-      title: sessionName(session, t), kind: 'strength', durationMin, rpe,
+      title: sessionName(session, t), kind: 'strength', durationMin, rpe, manualDuration, elapsedS,
       hr: hr ? { avg: hr.avg, max: hr.max } : null, summary,
       distanceM: fromWorkout?.distanceM ?? null, rounds: fromWorkout?.rounds ?? null, reps: fromWorkout?.reps ?? null,
       back: '/plan/block',
@@ -523,7 +535,7 @@ export function SessionPlayerScreen() {
         <div className="mineral-surface space-y-3 px-4 pb-4">
           <label className="block text-[13px]">
             <span className="label-tag">{t('player.minutes')}</span>
-            <input type="number" inputMode="numeric" min={1} max={600} value={minutes ?? ''} placeholder={run.workout ? String(measuredMinutes(run.workout, run.now)) : undefined} onChange={(e) => setMinutes(e.target.value === '' ? null : Number(e.target.value))} data-testid="player-minutes" className="mt-1.5 min-h-11 w-28 rounded-md border border-line bg-surface px-3 text-[16px]" />
+            <input type="number" inputMode="numeric" min={1} max={600} value={minutes ?? ''} placeholder={timedResult ? String(timedResult.durationMin) : run.workout ? String(measuredMinutes(run.workout, run.now)) : undefined} onChange={(e) => setMinutes(e.target.value === '' ? null : Number(e.target.value))} data-testid="player-minutes" className="mt-1.5 min-h-11 w-28 rounded-md border border-line bg-surface px-3 text-[16px]" />
           </label>
           <div role="radiogroup" aria-label={t('player.rpe')}>
             <span className="label-tag">{t('player.rpe')}</span>
@@ -550,7 +562,8 @@ export function SessionPlayerScreen() {
             <input type="checkbox" checked={pain} onChange={(e) => setPain(e.target.checked)} data-testid="player-pain" className="size-5" />
             {t('adapt.pain')}
           </label>
-          <button type="button" data-testid="player-done" disabled={rpe == null} onClick={done} className="min-h-11 rounded-pill bg-accent px-6 text-[13px] font-semibold text-accent-ink disabled:opacity-45">
+          {saveError && <p role="alert" data-testid="player-save-error" className="text-sm font-semibold text-warning">{t('atmosphereWorkout.saveError')}</p>}
+          <button type="button" data-testid="player-done" disabled={rpe == null || !run.workout || !!run.conflict} onClick={done} className="min-h-11 rounded-pill bg-accent px-6 text-[13px] font-semibold text-accent-ink disabled:opacity-45">
             {t('player.save')}
           </button>
         </div>

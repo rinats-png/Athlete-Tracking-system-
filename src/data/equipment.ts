@@ -352,19 +352,19 @@ export const EQUIPMENT_BY_ID = new Map(EQUIPMENT.map((item) => [item.id, item]))
 /**
  * Lässt sich dieser Test mit dem durchführen, was jemand hat?
  *
- * Ohne Angabe (leere Auswahl) gilt jeder Test als durchführbar: wer nichts
- * angegeben hat, soll nicht vor einem leeren Katalog stehen.
+ * Bei alten Aufrufern bedeutet eine leere Auswahl noch keine Angabe.
+ * Bestätigte Profile können mit `known` ausdrücklich kein Gerät angeben.
  */
-export function canPerform(groups: EquipmentId[][], owned: ReadonlySet<EquipmentId>): boolean {
-  if (owned.size === 0) return true
-  return groups.every((group) => group.some((id) => owned.has(id)))
+export function canPerform(groups: EquipmentId[][], owned: ReadonlySet<EquipmentId>, known = owned.size > 0): boolean {
+  return missingFor(groups, owned, known).length === 0
 }
 
 /** Was diesem Test bei dieser Ausstattung fehlt — je Gruppe eine Alternative. */
 export function missingFor(
   groups: EquipmentId[][],
   owned: ReadonlySet<EquipmentId>,
+  known = owned.size > 0,
 ): EquipmentId[][] {
-  if (owned.size === 0) return []
+  if (!known) return []
   return groups.filter((group) => !group.some((id) => owned.has(id)))
 }

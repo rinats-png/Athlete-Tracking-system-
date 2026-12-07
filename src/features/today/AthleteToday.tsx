@@ -22,6 +22,7 @@ import { testImageUrl } from '@/data/testImages'
 import { formatMeasurement, formatNumber } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { useActiveWorkout } from '@/lib/activeWorkout'
+import { localNow } from '@/lib/trainingReminders'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 
@@ -53,7 +54,7 @@ export function AthleteToday() {
   const testName = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
 
   // Der Plan des Tages (aktiver Block): heute offen, zuletzt verpasst, als Nächstes.
-  const day = new Date().toISOString().slice(0, 10)
+  const day = localNow().slice(0, 10)
   const plansEnabled = planMode(import.meta.env?.VITE_TRAINING_PLAN) !== 'off'
   const block = plansEnabled ? trainingBlocks.find((b) => b.status === 'active') ?? null : null
   const plan = useMemo(() => {

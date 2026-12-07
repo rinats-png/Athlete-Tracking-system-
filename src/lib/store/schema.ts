@@ -2337,6 +2337,13 @@ export function parseAthlete(raw: unknown): ValidatedAthlete | null {
   return parsed.success ? parsed.data : null
 }
 
+const seriesEntrySchemas = { diary: diaryEntrySchema, workout: workoutSchema, decision: decisionSchema, meal: mealSchema }
+
+export function parseSeriesEntry(kind: keyof typeof seriesEntrySchemas, raw: unknown) {
+  const parsed = seriesEntrySchemas[kind].safeParse(raw)
+  return parsed.success ? parsed.data : null
+}
+
 export function emptyAthlete(id = 'athlete-1'): ValidatedAthlete {
   return {
     id,

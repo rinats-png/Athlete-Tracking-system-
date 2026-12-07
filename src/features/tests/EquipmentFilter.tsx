@@ -43,6 +43,13 @@ interface EquipmentFilterProps {
 export function EquipmentFilter({ owned, onChange, onUnspecify, locale, expanded = false, known }: EquipmentFilterProps) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(expanded)
+  const [query, setQuery] = useState('')
+  const normalize = (value: string) => value.toLocaleLowerCase(locale).normalize('NFD').replace(/\p{Diacritic}/gu, '')
+  const terms = normalize(query.trim()).split(/\s+/).filter(Boolean)
+  const visible = EQUIPMENT.filter((item) => {
+    const text = normalize([pick(item.name, locale), item.name.de, item.name.en, ...item.keywords].join(' '))
+    return terms.every((term) => text.includes(term))
+  })
 
   const toggle = (id: EquipmentId) => {
     const next = new Set(owned)
@@ -68,8 +75,17 @@ export function EquipmentFilter({ owned, onChange, onUnspecify, locale, expanded
         </p>
         {open && (
           <>
+            <label className="mt-3 block text-sm font-medium">
+              {t('atmosphere.context.equipmentSearch')}
+              <input
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                className="mt-1 block min-h-11 w-full rounded-md border border-line-strong bg-surface-sunken px-3 text-base"
+              />
+            </label>
             <ul className="mt-3 grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
-              {EQUIPMENT.map((item) => (
+              {visible.map((item) => (
                 <li key={item.id} className="min-w-0">
                   <label className="flex min-h-11 items-center gap-2 text-[13px]">
                     <input
@@ -83,9 +99,10 @@ export function EquipmentFilter({ owned, onChange, onUnspecify, locale, expanded
                 </li>
               ))}
             </ul>
-            {owned.size > 0 && (
+            {visible.length === 0 && <p role="status" className="text-sm text-ink-secondary">{t('atmosphere.context.equipmentNoMatch')}</p>}
+            {(!known || owned.size > 0) && (
               <Button variant="ghost" className="mt-2" onClick={() => onChange(new Set())}>
-                {t('tests.equipmentClear')}
+                {t('atmosphere.context.noEquipment')}
               </Button>
             )}
             {known && <Button variant="ghost" className="mt-2" onClick={onUnspecify}>{t('atmosphere.context.unspecified')}</Button>}

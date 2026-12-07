@@ -1,5 +1,5 @@
 import { getTest } from '@/data/testCatalog'
-import { assessQuality, isOutlier } from '@/domain/dataQuality'
+import { assessQuality, isOutlier, personalComparison } from '@/domain/dataQuality'
 import { isPersonalBest } from '@/lib/scoring'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -31,17 +31,6 @@ export interface Flag {
   values: Record<string, string | number>
 }
 
-/**
- * Ab welcher Veränderung sie als bedeutsam gilt.
- *
- * Fünf Prozent gegenüber der VORHERIGEN Messung desselben Tests. Die
- * Schwelle ist gesetzt und nicht abgeleitet — das steht in der Oberfläche.
- * Sie liegt bewusst über der typischen Tagesform-Schwankung, damit nicht
- * jede Messung eine Meldung erzeugt und die Meldungen dadurch wertlos
- * werden.
- */
-export const SIGNIFICANT_CHANGE_PERCENT = 5
-
 /** Unterhalb dieses RPE gilt ein Maximaltest als nicht ausbelastet. */
 export const SUBMAXIMAL_RPE = 8
 
@@ -50,35 +39,23 @@ export function flagsFor(result: StoredResult, history: StoredResult[]): Flag[] 
   const flags: Flag[] = []
   if (!test || result.score == null) return flags
 
-  const earlier = history
-    .filter(
-      (r) =>
-        r.testSlug === result.testSlug &&
-        r.id !== result.id &&
-        r.score != null &&
-        r.performedAt < result.performedAt,
-    )
-    .sort((a, b) => b.performedAt.localeCompare(a.performedAt))
+  const { usable, report, cohort } = personalComparison(history, result, 'previous')
+  const previous = report.previous
+  const change = report.changePercent
 
-  const previous = earlier[0] ?? null
-
-  if (isPersonalBest(history, result)) {
+  if (usable && !report.incompatibility && isPersonalBest(cohort, result)) {
     flags.push({
       kind: 'personal_best',
-      values: previous
-        ? {
-            previous: previous.score as number,
-            changePercent: signedChange(test.direction, previous.score as number, result.score),
-          }
+      values: previous?.score != null && change != null
+        ? { previous: previous.score, changePercent: change }
         : {},
     })
   }
 
-  if (previous && previous.score !== 0) {
-    const change = signedChange(test.direction, previous.score as number, result.score)
-    if (change >= SIGNIFICANT_CHANGE_PERCENT) {
+  if (usable && previous && change != null) {
+    if (report.verdict === 'better') {
       flags.push({ kind: 'significant_improvement', values: { changePercent: change } })
-    } else if (change <= -SIGNIFICANT_CHANGE_PERCENT) {
+    } else if (report.verdict === 'worse') {
       flags.push({ kind: 'significant_regression', values: { changePercent: change } })
     }
 
@@ -100,7 +77,7 @@ export function flagsFor(result: StoredResult, history: StoredResult[]): Flag[] 
     }
   }
 
-  if (earlier.length === 0) {
+  if (report.verdict === 'first' && !report.incompatibility && cohort.length <= 1) {
     flags.push({ kind: 'insufficient_data', values: {} })
   }
 
@@ -120,17 +97,6 @@ export function flagsFor(result: StoredResult, history: StoredResult[]): Flag[] 
   return flags
 }
 
-/** Richtungsbereinigte Veränderung in Prozent: positiv heisst besser. */
-function signedChange(
-  direction: 'higher_is_better' | 'lower_is_better',
-  from: number,
-  to: number,
-): number {
-  if (from === 0) return 0
-  const raw = ((to - from) / Math.abs(from)) * 100
-  return Math.round((direction === 'lower_is_better' ? -raw : raw) * 10) / 10
-}
-
 /**
  * Die grösste Verschlechterung im Bestand (§71).
  *
@@ -142,31 +108,20 @@ export interface RegressionNotice {
   result: StoredResult
   previous: StoredResult
   changePercent: number
+  detectablePercent: number
 }
 
 export function largestRegression(results: StoredResult[]): RegressionNotice | null {
   let worst: RegressionNotice | null = null
 
   for (const result of results) {
-    const test = getTest(result.testSlug)
-    if (!test || result.score == null) continue
+    if (result.score == null) continue
+    const { usable, report } = personalComparison(results, result, 'previous')
+    const { previous, changePercent, detectablePercent } = report
+    if (!usable || report.verdict !== 'worse' || !previous || changePercent == null || detectablePercent == null) continue
 
-    const previous = results
-      .filter(
-        (r) =>
-          r.testSlug === result.testSlug &&
-          r.id !== result.id &&
-          r.score != null &&
-          r.performedAt < result.performedAt,
-      )
-      .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
-
-    if (!previous || previous.score === 0) continue
-    const change = signedChange(test.direction, previous.score as number, result.score)
-    if (change > -SIGNIFICANT_CHANGE_PERCENT) continue
-
-    if (!worst || change < worst.changePercent) {
-      worst = { result, previous, changePercent: change }
+    if (!worst || changePercent < worst.changePercent) {
+      worst = { result, previous, changePercent, detectablePercent }
     }
   }
 

@@ -1,6 +1,6 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { openDemo } from './helpers'
-import { buildPrompt, isKind, isLocale, monthKey, MONTHLY_LIMIT, NAME_TOKEN, PHRASE_PRODUCTS, sanitizeFacts } from '../supabase/functions/_shared/phrase'
+import { AI_CONSENT_VERSION, buildPrompt, factOrderIds, FACT_ORDER_VERSION, isKind, isLocale, monthKey, MONTHLY_LIMIT, NAME_TOKEN, PHRASE_PRODUCTS, sanitizeFacts } from '../supabase/functions/_shared/phrase'
 import { passesGuard } from '../src/domain/answerGuard'
 
 /** Etappe 7c: Sprachmodell-Schicht — was hinausgeht, was zurückkommt, was nie passieren darf. */
@@ -107,6 +107,80 @@ test.describe('Bildschirm', () => {
     await page.evaluate(() => localStorage.setItem('kydon.ai.consent.v1', JSON.stringify({ state: 'withdrawn', version: '2026-10-11', at: '2026-10-11T10:00:00.000Z', serverPending: false })))
     await page.goto('/profil')
     await expect(page.getByTestId('ai-setting-state')).toContainText('Widerrufen')
+  })
+})
+
+async function openPhraseWithConsent(page: Page) {
+  await openDemo(page)
+  await page.evaluate((version) => localStorage.setItem('kydon.ai.consent.v1', JSON.stringify({ state: 'granted', version })), AI_CONSENT_VERSION)
+  await page.goto('/fragen')
+  await page.getByTestId('ask-q-confidence').click()
+  await expect(page.getByTestId('ask-answer')).toBeVisible()
+}
+
+test.describe('Lokaler Fallback am Modellvertrag', () => {
+  for (const { status, body, title } of [
+    { status: 429, body: { error: 'limit_reached' }, title: 'Monatsgrenze' },
+    { status: 502, body: { error: 'upstream_unavailable' }, title: 'Anbieterausfall' },
+    { status: 200, body: { text: 'Dieser Alttext darf nie erscheinen.' }, title: 'alte Edge-Antwort' },
+  ]) {
+    test(`${title} lässt die lokale Antwort stehen`, async ({ page }) => {
+      await openPhraseWithConsent(page)
+      await page.route('**/functions/v1/phrase', async (route) => {
+        expect(route.request().postDataJSON()).toMatchObject({ kind: 'answer', responseVersion: FACT_ORDER_VERSION })
+        await route.fulfill({ status, json: body })
+      })
+      await page.getByTestId('phrase-run').click()
+      await expect(page.getByTestId('phrase-fallback')).toBeVisible()
+      await expect(page.getByTestId('ask-answer')).toBeVisible()
+      await expect(page.getByTestId('phrase-text')).toHaveCount(0)
+    })
+  }
+
+  test('eine hängende Modellanfrage gibt den Button wieder frei', async ({ page }) => {
+    await openPhraseWithConsent(page)
+    await page.clock.install()
+    let release!: () => void
+    const hold = new Promise<void>((resolve) => { release = resolve })
+    await page.route('**/functions/v1/phrase', async (route) => {
+      await hold
+      await route.abort().catch(() => undefined)
+    })
+    try {
+      const request = page.waitForRequest('**/functions/v1/phrase')
+      await page.getByTestId('phrase-run').click()
+      await request
+      await expect(page.getByTestId('phrase-run')).toBeDisabled()
+      await page.clock.fastForward(15_100)
+      await expect(page.getByTestId('phrase-run')).toBeEnabled()
+      await expect(page.getByTestId('phrase-fallback')).toBeVisible()
+      await expect(page.getByTestId('ask-answer')).toBeVisible()
+    } finally {
+      release()
+    }
+  })
+
+  test('ein Widerruf während der Anfrage verwirft auch eine gültige Antwort', async ({ page }) => {
+    await openPhraseWithConsent(page)
+    let release!: () => void
+    const hold = new Promise<void>((resolve) => { release = resolve })
+    await page.route('**/functions/v1/phrase', async (route) => {
+      const { facts } = route.request().postDataJSON()
+      await hold
+      await route.fulfill({ json: { selection: { version: FACT_ORDER_VERSION, order: factOrderIds(facts) }, used: 1, limit: 30 } })
+    })
+    try {
+      const request = page.waitForRequest('**/functions/v1/phrase')
+      await page.getByTestId('phrase-run').click()
+      await request
+      await page.evaluate(() => localStorage.setItem('kydon.ai.consent.v1', JSON.stringify({ state: 'withdrawn' })))
+      release()
+      await expect(page.getByTestId('phrase-fallback')).toBeVisible()
+      await expect(page.getByTestId('ask-answer')).toBeVisible()
+      await expect(page.getByTestId('phrase-text')).toHaveCount(0)
+    } finally {
+      release()
+    }
   })
 })
 

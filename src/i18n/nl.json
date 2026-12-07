@@ -775,7 +775,6 @@
     "missing_context": "Details onvolledig",
     "outlier": "Ongewone waarde — controleer de meting",
     "efficiency_gain": "{{changePercent}} % meer output bij {{rpeDelta}} punten lagere ervaren inspanning",
-    "threshold": "Een verandering geldt als duidelijk vanaf 5 % ten opzichte van de vorige meting van dezelfde test. De grens is vastgesteld, niet uit de data afgeleid.",
     "regressionTitle": "Grootste achteruitgang",
     "regressionNeutral": "Een achteruitgang wordt hier net zo benoemd als een verbetering. Ze kan veel oorzaken hebben — dagvorm, ziekte, een trainingsblok met een ander accent."
   },
@@ -868,7 +867,7 @@
     },
     "existing": {
       "title": "Bestaande waarden",
-      "body": "Optioneel. Heb je resultaten van eerdere tests, voer ze dan hier in — ze gaan direct in je profiel met de datum van vandaag.",
+      "body": "Optioneel. Voer eerdere testresultaten in met de oorspronkelijke meetdatum.",
       "none": "Er zijn geen tests met één waarde voor deze selectie.",
       "hint": "Alleen tests met één gemeten waarde. Al het andere kan later met het volledige protocol worden vastgelegd.",
       "fromTable": "Uit een spreadsheet",

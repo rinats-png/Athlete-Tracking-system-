@@ -108,6 +108,19 @@ test.describe('Bildschirme', () => {
     await expect(page.getByTestId('session-player')).toBeVisible()
     await expect(page.getByTestId('player-other-day')).toBeVisible()
     await page.getByTestId('player-rpe-6').click()
+    await page.evaluate(() => {
+      const current = Storage.prototype.setItem
+      Storage.prototype.setItem = function (key, value) {
+        if (key === 'kydon.data.v1') throw new DOMException('synthetic quota', 'QuotaExceededError')
+        return current.call(this, key, value)
+      }
+      Reflect.set(window, 'restoreTrainingWrite', () => { Storage.prototype.setItem = current })
+    })
+    await page.getByTestId('player-done').click()
+    await expect(page.getByTestId('player-save-error')).toBeVisible()
+    await expect(page.getByTestId('player-rpe-6')).toHaveAttribute('aria-checked', 'true')
+    expect((await athlete(page)).trainingBlocks[0].completions).toHaveLength(0)
+    await page.evaluate(() => Reflect.get(window, 'restoreTrainingWrite')())
     await page.getByTestId('player-done').click()
     await expect(page).toHaveURL(/\/plan\/fertig/)
     const c = (await athlete(page)).trainingBlocks[0].completions
@@ -142,8 +155,10 @@ test.describe('Bildschirme', () => {
     await expect(page.getByTestId('free-build')).toBeVisible()
     await expect(page.getByTestId('free-build-start')).toBeDisabled()
     await page.getByTestId('free-name').fill('Beine frei')
+    await page.getByTestId('free-open-picker').click()
     await page.getByTestId('free-search').fill('Goblet')
     await page.getByTestId('free-add-EX_KB_082_GOBLET_SQUAT').click()
+    await page.getByTestId('free-add-selected').click()
     await expect(page.getByTestId('free-sets-0')).toContainText('3')
     await page.getByTestId('free-build-start').click()
     await expect(page.getByTestId('free-player')).toBeVisible()
@@ -181,17 +196,29 @@ test.describe('Bildschirme', () => {
     await expect(page.getByRole('link', { name: /Training starten/ })).toBeVisible()
   })
 
-  test('Baukasten: Suchwechsel behält Übungen, Tasten ändern die Reihenfolge und Entfernen ist umkehrbar', async ({ page }) => {
+  test('Baukasten: Filterwechsel behält die Mehrfachauswahl, Reihenfolge und Entfernen sind korrigierbar', async ({ page }) => {
     await seed(page, [])
     await page.goto('/plan/frei/neu', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('free-open-picker').click()
     const search = page.getByTestId('free-search')
-    await search.fill('Goblet')
-    await page.getByTestId('free-add-EX_KB_082_GOBLET_SQUAT').click()
+    const equipment = page.getByTestId('free-filter-equipment')
+    const goblet = page.getByTestId('free-add-EX_KB_082_GOBLET_SQUAT')
+    const secondId = 'EX_BW_035_KLIMMZUG'
+    const pullUp = page.getByTestId(`free-add-${secondId}`)
+    await search.fill('goblet')
+    await equipment.selectOption('eq_kettlebell')
+    await goblet.click()
+    await expect(goblet).toHaveAttribute('aria-pressed', 'true')
+    await equipment.selectOption('eq_pullup_bar')
+    await expect(page.getByTestId('free-no-hits')).toBeVisible()
+    await expect(page.getByTestId('free-selected')).toHaveText('1 von 12 ausgewählt')
+    await search.fill('Pull Up')
+    await pullUp.click()
+    await expect(page.getByTestId('free-selected')).toHaveText('2 von 12 ausgewählt')
+    await expect(page.getByTestId('free-picks').getByRole('listitem')).toHaveCount(0)
+    await page.getByTestId('free-add-selected').click()
+    await expect(page.getByTestId('routine-exercise-picker')).toHaveCount(0)
     await page.getByTestId('free-reps-0').fill('12')
-    await search.fill('Thruster')
-    const second = page.getByTestId('free-hits').getByRole('button').first()
-    const secondId = (await second.getAttribute('data-testid'))!.replace('free-add-', '')
-    await second.click()
     const picks = page.getByTestId('free-picks').getByRole('listitem')
     await expect(picks.first()).toHaveAttribute('data-testid', 'free-pick-EX_KB_082_GOBLET_SQUAT')
     await picks.nth(1).getByRole('button', { name: /Nach oben verschieben/ }).click()
@@ -202,6 +229,39 @@ test.describe('Bildschirme', () => {
     await page.getByRole('button', { name: 'Rückgängig' }).click()
     await expect(picks.first()).toHaveAttribute('data-testid', `free-pick-${secondId}`)
     await expect(page.getByTestId('free-reps-1')).toHaveValue('12')
+  })
+
+  test('Baukasten: zuletzt geloggte Übungen, lokale Favoriten und Abbruch der Auswahl', async ({ page }) => {
+    await seed(page, [])
+    await page.evaluate(() => {
+      const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      const now = new Date().toISOString()
+      data.athletes[0].workouts = [{ id: 'synthetic-workout', day: now.slice(0, 10), title: 'Probe', exercises: [
+        { id: 'synthetic-exercise', exerciseKey: 'pull_up', customName: '', sets: [{ id: 'synthetic-set', weightKg: 0, reps: 6, rir: null }] },
+      ], durationMin: null, rpe: null, diarySessionId: null, note: '', createdAt: now, updatedAt: now }]
+      localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+    })
+    await page.goto('/plan/frei/neu', { waitUntil: 'domcontentloaded' })
+    const opener = page.getByTestId('free-open-picker')
+    await opener.click()
+    await page.getByTestId('free-view-recent').click()
+    const pullUp = 'EX_BW_035_KLIMMZUG'
+    await expect(page.getByTestId(`free-add-${pullUp}`)).toBeVisible()
+    await page.getByTestId(`free-favorite-${pullUp}`).click()
+    await expect(page.getByTestId(`free-favorite-${pullUp}`)).toHaveAttribute('aria-pressed', 'true')
+    await page.getByTestId(`free-add-${pullUp}`).click()
+    await page.keyboard.press('Escape')
+    await expect(page.getByTestId('routine-exercise-picker')).toHaveCount(0)
+    await expect(opener).toBeFocused()
+    await expect(page.getByTestId('free-picks').getByRole('listitem')).toHaveCount(0)
+
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await opener.click()
+    await page.getByTestId('free-view-favorites').click()
+    await expect(page.getByTestId(`free-add-${pullUp}`)).toHaveAttribute('aria-pressed', 'false')
+    await page.getByTestId(`free-favorite-${pullUp}`).click()
+    await expect(page.getByTestId('free-no-hits')).toBeVisible()
+    await expect(page.getByTestId('free-add-selected')).toBeDisabled()
   })
 
   test('«Etwas eintragen» öffnet den Editor im Trainingslog', async ({ page }) => {

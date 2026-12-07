@@ -1,7 +1,7 @@
 import { getTest } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
-import { assessQuality } from '@/domain/dataQuality'
-import { changeReport, comparableResults, deviceOf, MIN_POINTS_FOR_ERROR, repeatedDecline, type ChangeReport } from '@/domain/change'
+import { personalComparison } from '@/domain/dataQuality'
+import { MIN_POINTS_FOR_ERROR, compareResultChronology, type ChangeReport } from '@/domain/change'
 import { dueTests } from '@/domain/reminders'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { ValidatedProfile } from '@/lib/store/schema'
@@ -28,6 +28,7 @@ export interface GoalSignal {
   baseline: GoalMeasurement | null
   latest: GoalMeasurement | null
   report: Omit<ChangeReport, 'previous'> | null
+  declineThreshold: number | null
   missingForError: number
   action: GoalAction
   retestOn: string | null
@@ -49,41 +50,53 @@ export function trackedGoalTests(profile: GoalProfile, results: StoredResult[]):
 
 export function goalSignals(profile: GoalProfile, results: StoredResult[], options: { testSlug?: string; evidence?: StoredResult; asOf?: Date } = {}) {
   const { testSlug, evidence, asOf = new Date() } = options
-  const slugs = testSlug ? [testSlug] : trackedGoalTests(profile, results)
-  const due = profile.remindersEnabled ? dueTests(results, profile, asOf) : []
+  const measuredAt = evidence ? Date.parse(evidence.performedAt) : Infinity
+  const cutoff = Math.min(Number.isNaN(measuredAt) ? Infinity : measuredAt, asOf.getTime())
+  const snapshot = results.filter((result) => Date.parse(result.performedAt) <= cutoff)
+  const tracked = new Set(trackedGoalTests(profile, snapshot))
+  const slugs = testSlug ? new Set([testSlug, ...tracked]) : tracked
+  const due = profile.remindersEnabled ? dueTests(snapshot, profile, new Date(cutoff)) : []
   const signals: GoalSignal[] = []
 
   for (const slug of slugs) {
     const test = getTest(slug)
     if (!test) continue
-    const measurements = results.filter((r) => r.testSlug === slug && (evidence ? r.performedAt <= evidence.performedAt : Date.parse(r.performedAt) <= asOf.getTime()))
-    const latest = evidence?.testSlug === slug ? evidence : measurements.filter((r) => r.score != null).sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0] ?? null
+    const measurements = snapshot.filter((result) => result.testSlug === slug)
+    const latest = evidence?.testSlug === slug && Date.parse(evidence.performedAt) <= cutoff
+      ? evidence
+      : measurements.filter((result) => result.score != null).sort(compareResultChronology).at(-1) ?? null
     const target = profile.testGoals[slug] ?? null
 
     if (latest?.score == null) {
-      signals.push({ slug, target, unit: test.primaryUnit, direction: test.direction, state: 'unmeasured', baseline: null, latest: measurement(latest), report: null, missingForError: MIN_POINTS_FOR_ERROR, action: 'baseline_test', retestOn: null })
+      signals.push({ slug, target, unit: test.primaryUnit, direction: test.direction, state: 'unmeasured', baseline: null, latest: measurement(latest), report: null, declineThreshold: null, missingForError: MIN_POINTS_FOR_ERROR, action: 'baseline_test', retestOn: null })
       continue
     }
 
-    const isUsable = (r: StoredResult) => assessQuality(r).status !== 'questionable'
-    const history = measurements.filter((r) => r.id !== latest.id && r.performedAt < latest.performedAt && isUsable(r))
-    const report = changeReport(history, latest, 'baseline')
-    const cohort = comparableResults([...history, latest].filter(isUsable), slug, deviceOf(latest))
+    const { usable, cohort, report, decline } = personalComparison(measurements, latest)
     const retest = due.find((item) => item.slug === slug && item.lastPerformedAt === latest.performedAt)
     let state: GoalState = report.incompatibility ?? (report.verdict === 'unknown_error' ? 'uncertain' : report.verdict)
-    if (!isUsable(latest)) state = 'questionable'
-    else if (repeatedDecline(cohort, test.direction === 'lower_is_better')) state = 'repeated_decline'
+    if (!usable) state = 'questionable'
+    else if (decline) state = 'repeated_decline'
 
     const action: GoalAction = retest && retest.overdueDays >= 0 ? 'open_retest'
       : state === 'better' || state === 'within_noise' || state === 'repeated_decline' ? 'open_history' : 'review_protocol'
 
     const { previous, ...facts } = report
-    signals.push({ slug, target, unit: test.primaryUnit, direction: test.direction, state, baseline: measurement(previous ?? cohort[0] ?? null), latest: measurement(latest), report: facts, missingForError: Math.max(0, MIN_POINTS_FOR_ERROR - report.points), action, retestOn: retest?.dueOn ?? null })
+    signals.push({ slug, target, unit: test.primaryUnit, direction: test.direction, state, baseline: measurement(previous ?? cohort[0] ?? null), latest: measurement(latest), report: facts, declineThreshold: decline?.detectablePercent ?? null, missingForError: Math.max(0, MIN_POINTS_FOR_ERROR - report.points), action, retestOn: retest?.dueOn ?? null })
   }
+
+  const trackedSignals = signals.filter((signal) => tracked.has(signal.slug))
+  const detail = testSlug ? signals.find((signal) => signal.slug === testSlug) : undefined
+  const focus = detail && tracked.has(detail.slug) ? detail : null
+  const better = focus?.state === 'better' ? focus : trackedSignals.find((signal) => signal.state === 'better')
+  const decline = focus?.state === 'repeated_decline' ? focus : trackedSignals.find((signal) => signal.state === 'repeated_decline')
+  const pair = better && decline && (!testSlug || (focus && (focus === better || focus === decline))) ? [better, decline] as const : null
+  const visible = detail ? [detail, ...(pair?.filter((signal) => signal !== detail) ?? [])] : signals
 
   return {
     version: 1 as const,
-    signals,
-    opposing: signals.some((signal) => signal.state === 'better') && signals.some((signal) => signal.state === 'repeated_decline'),
+    signals: testSlug && !detail ? [] : visible,
+    opposing: pair != null,
+    opposingPair: pair,
   }
 }

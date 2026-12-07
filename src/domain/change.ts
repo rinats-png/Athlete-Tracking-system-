@@ -128,6 +128,13 @@ export const deviceOf = (r: StoredResult): string | null => {
   return d === '' ? null : d
 }
 
+/** Altimporte können dieselbe UTC-Zeit mit einer anderen Zeitzone notieren. */
+export function compareResultChronology(a: StoredResult, b: StoredResult): number {
+  return Date.parse(a.performedAt) - Date.parse(b.performedAt)
+    || Date.parse(a.createdAt) - Date.parse(b.createdAt)
+    || a.id.localeCompare(b.id)
+}
+
 /**
  * Das Gerät, auf das sich Vergleich und Messfehler eines gerätegebundenen
  * Tests (`deviceBound: 'critical'`, z. B. Reaktionszeit am Bildschirm)
@@ -139,7 +146,7 @@ export function comparableDevice(results: StoredResult[], testSlug: string): str
   let best: StoredResult | null = null
   for (const r of results) {
     if (r.testSlug !== testSlug || r.score == null) continue
-    if (!best || r.performedAt > best.performedAt) best = r
+    if (!best || compareResultChronology(r, best) > 0) best = r
   }
   return best ? deviceOf(best) : null
 }
@@ -161,7 +168,7 @@ export function comparableResults(results: StoredResult[], testSlug: string, dev
   if (split && on == null) return []
   const series = results
     .filter((r) => r.testSlug === testSlug && r.score != null && (!split || sameDevice(r.context?.equipment, on)))
-    .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+    .sort(compareResultChronology)
   const latest = anchor ?? series[series.length - 1]
   return latest ? series.filter((r) => measurementsComparable(latest, r)) : series
 }
@@ -169,7 +176,9 @@ export function comparableResults(results: StoredResult[], testSlug: string, dev
 export function measurementsComparable(a: StoredResult, b: StoredResult): boolean {
   if (a.testSlug !== b.testSlug) return false
   if (getTest(a.testSlug)?.deviceBound === 'critical' && !sameDevice(deviceOf(a), deviceOf(b))) return false
-  return compatibleLabel(a.protocol?.method, b.protocol?.method) && compatibleLabel(a.context?.surface, b.context?.surface)
+  return compatibleLabel(a.protocol?.version, b.protocol?.version)
+    && compatibleLabel(a.protocol?.method, b.protocol?.method)
+    && compatibleLabel(a.context?.surface, b.context?.surface)
 }
 
 function compatibleLabel(a: string | null | undefined, b: string | null | undefined): boolean {
@@ -221,12 +230,13 @@ export function repeatedDecline(series: StoredResult[], lowerIsBetter: boolean) 
  */
 export function changeReport(results: StoredResult[], result: StoredResult, reference: 'previous' | 'baseline' = 'previous'): ChangeReport {
   const test = getTest(result.testSlug)
-  const history = [...results.filter((r) => r.id !== result.id && r.performedAt < result.performedAt), result]
-  const series = comparableResults(history, result.testSlug, deviceOf(result))
+  const performedAt = Date.parse(result.performedAt)
+  const history = [...results.filter((r) => r.id !== result.id && Date.parse(r.performedAt) < performedAt), result]
+  const series = comparableResults(history, result.testSlug, deviceOf(result), result)
   if (!test || result.score == null) return empty('unknown_error', series.length)
   if (test.deviceBound === 'critical' && deviceOf(result) == null) return empty('first', 0, 'missing_device')
 
-  const prior = series.filter((r) => r.id !== result.id && r.performedAt < result.performedAt)
+  const prior = series.filter((r) => r.id !== result.id)
   const previous = reference === 'baseline' ? prior[0] : prior[prior.length - 1]
   if (!previous || previous.score == null || previous.score === 0) {
     const older = history.filter((r) => r.id !== result.id && r.testSlug === result.testSlug && r.score != null)

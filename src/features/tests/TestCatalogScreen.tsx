@@ -3,7 +3,7 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ChevronRight, Search } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
-import { actionableTests, nextTests } from '@/domain/nextTest'
+import { nextTests, recommendFieldTests } from '@/domain/nextTest'
 import { updateTestGear } from '@/domain/trainingContext'
 import { readGear } from '@/features/plan/gear'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -16,6 +16,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { formatDate } from '@/lib/format'
 import { SportSelector } from './SportSelector'
 import { EquipmentFilter, readOwnedEquipment } from './EquipmentFilter'
+import { TestRecommendationEmpty, TestRecommendationNotes } from './TestRecommendationNotes'
 import { EQUIPMENT_BY_ID, canPerform, missingFor, type EquipmentId } from '@/data/equipment'
 import type { TestCategory } from '@/types/domain'
 import { pick } from '@/i18n/pick'
@@ -106,9 +107,9 @@ export function TestCatalogScreen() {
         // Tests der eigenen Sportart bleiben dagegen stehen: sie zu
         // verstecken hiesse, jemandem seine Kernbatterie vorzuenthalten,
         // weil ihm heute ein Gerät fehlt.
-        .filter((test) => canPerform(test.equipmentIds, owned))
+        .filter((test) => canPerform(test.equipmentIds, owned, testGear != null))
         .sort((a, b) => a.sortOrder - b.sortOrder),
-    [filter, disciplineSlugs, owned],
+    [filter, disciplineSlugs, owned, testGear],
   )
 
   const normalize = (value: string) => value.toLocaleLowerCase(locale).normalize('NFD').replace(/\p{Diacritic}/gu, '')
@@ -125,20 +126,19 @@ export function TestCatalogScreen() {
   const visibleOptional = optional.filter(matches)
   const visibleRest = rest.filter(matches)
   const matchCount = visibleCore.length + visibleOptional.length + visibleRest.length
+  const minutes = trainingContext?.minutes ?? null
+  const recommendationContext = useMemo(() => ({ testGear, minutes }), [testGear, minutes])
   const recommendation = useMemo(() => {
     if (!discipline || assessmentId) return null
-    const suggestions = actionableTests(nextTests({ ...data.profile, results: data.results }), testGear)
-    for (const suggestion of suggestions) {
-      const test = getTest(suggestion.slug)
-      if (test) return { test, reasons: suggestion.reasons }
-    }
-    return null
-  }, [assessmentId, discipline, data.profile, data.results, testGear])
+    return recommendFieldTests(nextTests({ ...data.profile, results: data.results }), recommendationContext)
+  }, [assessmentId, discipline, data.profile, data.results, recommendationContext])
+  const suggestion = recommendation?.options[0]
+  const suggestedTest = suggestion ? getTest(suggestion.slug) : null
 
   const row = (test: TestDefinition) => {
     const last = lastByTest.get(test.slug)
     const origin = discipline ? provenanceOf(discipline.id, test.slug) : 'unknown'
-    const missing = missingFor(test.equipmentIds, owned)
+    const missing = missingFor(test.equipmentIds, owned, testGear != null)
     return (
       <li key={test.slug}>
         <Link
@@ -224,13 +224,21 @@ export function TestCatalogScreen() {
       {recommendation && terms.length === 0 && (
         <section className="mineral-surface my-4 flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius)] border border-accent/40 bg-surface p-4 sm:p-5">
           <div className="min-w-0">
-            <p className="label-tag">{t('performance.cards.next')}</p>
-            <h2 className="mt-1 text-xl leading-tight font-semibold">{pick(recommendation.test.name, locale)}</h2>
-            <p className="mt-1 text-sm text-ink-secondary">{recommendation.reasons.map((reason) => t(`overview.reasons.${reason}`)).join(' · ')}</p>
+            <h2 className="label-tag">{t('performance.cards.next')}</h2>
+            {suggestion && suggestedTest ? (
+              <>
+                <h3 className="mt-1 text-xl leading-tight font-semibold">{pick(suggestedTest.name, locale)}</h3>
+                <div className="mt-2">
+                  <TestRecommendationNotes test={suggestedTest} suggestion={suggestion} context={recommendationContext} goalKey={data.profile.goalKey} />
+                </div>
+              </>
+            ) : <div className="mt-2"><TestRecommendationEmpty constraints={recommendation.constraints} /></div>}
           </div>
-          <Button asChild size="sm">
-            <Link to={`/tests/${recommendation.test.slug}/details`}>{t('testDetail.open')}</Link>
-          </Button>
+          {suggestedTest && (
+            <Button asChild size="sm">
+              <Link to={`/tests/${suggestedTest.slug}/details`}>{t('testDetail.open')}</Link>
+            </Button>
+          )}
         </section>
       )}
 
@@ -262,7 +270,7 @@ export function TestCatalogScreen() {
         <PanelHeader
           title={discipline ? t('tests.otherTests') : t('tests.catalog')}
           subtitle={
-            owned.size > 0
+            testGear != null
               ? t('tests.equipmentDoable', { count: visibleRest.length })
               : t('tests.count', { count: visibleRest.length })
           }

@@ -249,6 +249,16 @@ test.describe('Programmbibliothek: Übernehmen', () => {
     await expect(page.getByTestId('prog-fit-PLN_RUN10K_BASE_10W')).toContainText('Anderer Schwerpunkt')
     await page.getByTestId('prog-goal-RUN_5K').click()
     await expect(page.getByTestId('prog-count')).toContainText('2')
+    await page.getByTestId('prog-additional-filters').locator('summary').click()
+    await page.getByTestId('prog-weeks-filter').selectOption('8')
+    await page.getByTestId('prog-sessions-filter').selectOption('3')
+    await page.getByTestId('prog-level-filter').selectOption('beginner')
+    await page.getByTestId('prog-equipment-filter').selectOption('Box/Step')
+    await expect(page.getByTestId('prog-count')).toContainText(/\b1\b/)
+    await expect(page.getByTestId('prog-PLN_RUN5K_BASE_8W')).toBeVisible()
+    await expect(page.getByTestId('prog-PLN_RUN5K_PERF_8W')).toHaveCount(0)
+    await page.getByTestId('prog-goal-all').click()
+    await expect(page.getByTestId('prog-count')).toContainText(String(16 + PLAN_TEMPLATES.length))
     // Früher «nur über Trainer» — jetzt frei startbar.
     await page.goto('/plan/programme/PLN_HYP_PPL_12W', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('prog-adopt-button')).toBeEnabled()
@@ -352,6 +362,15 @@ test.describe('Adaptive Anpassung', () => {
     const b = { ...(await mkBlock('PLN_STR_BASE_8W')), completions: [done('x', '2026-10-12', 3, true)] }
     expect(proposeAdjustment(b, 20, index.methodRules, '2026-10-14')).toMatchObject({ blocked: true, changes: [] })
     expect(proposeAdjustment(b, -20, index.methodRules, '2026-10-14').blocked).toBe(false)
+  })
+
+  test('Dosis ohne hinterlegte Methodengrenze bleibt unverändert', async () => {
+    const { proposeAdjustment } = await import('../src/domain/adaptation')
+    const block = await mkBlock('PLN_STR_BASE_8W')
+    const today = '2026-10-14'
+    expect(proposeAdjustment(block, 10, index.methodRules, today).changes.length).toBeGreaterThan(0)
+    expect(proposeAdjustment(block, 10, [], today).changes).toEqual([])
+    expect(proposeAdjustment(block, -20, [], today).changes).toEqual([])
   })
 
   test('Bildschirm: Rückmeldung im Player, Anpassung im Block mit Vorschau, Übernehmen erzeugt Version 2, Zurücknehmen Version 3', async ({ page }) => {

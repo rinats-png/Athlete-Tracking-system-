@@ -3,7 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { GoalSignals } from '@/features/shared/GoalSignals'
 import type { InsightCategory } from '@/domain/insightEngine'
+import { useAppData } from '@/lib/store/AppDataProvider'
 import { InsightCard } from './InsightCard'
 import { useInsightRun } from './useInsightRun'
 
@@ -19,6 +21,7 @@ import { useInsightRun } from './useInsightRun'
  */
 export function InsightsScreen() {
   const { t } = useTranslation()
+  const { data } = useAppData()
   const { run, act } = useInsightRun()
 
   // Einmal je Aufruf: alles, was neu angezeigt wird, gilt als gesehen.
@@ -39,6 +42,7 @@ export function InsightsScreen() {
   return (
     <>
       <ScreenHeader eyebrow={t('hints.eyebrow')} title={t('hints.title')} intro={t('hints.intro')} />
+      <div className="mb-4 empty:hidden"><GoalSignals profile={data.profile} results={data.results} opposingOnly /></div>
 
       {run.active.length === 0 ? (
         <EmptyState title={t('hints.emptyTitle')} body={t('hints.emptyBody')} />

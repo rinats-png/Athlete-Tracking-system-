@@ -3774,7 +3774,8 @@
       "key_adjacent": "Dagen före eller efter finns redan ett hårt pass — planera två hårda dagar i rad medvetet.",
       "event_close": "Nära tävlingen — hårda pass strax innan kostar fräschör.",
       "crowded": "Den dagen finns redan två pass.",
-      "outside_block": "Dagen ligger utanför blocket; veckokontroll och rapport räknar ändå passet."
+      "outside_block": "Dagen ligger utanför blocket; veckokontroll och rapport räknar ändå passet.",
+      "overlap": "Den planerade tiden överlappar ett annat pass."
     },
     "ev": {
       "competition": "Tävling",
@@ -3789,6 +3790,7 @@
       "none": "heldag",
       "clear": "Utan klockslag",
       "occurrence": "Tid för detta pass",
+      "zone": "Enhetens tidszon: {{zone}}",
       "pickTarget": "{{intent}}: välj måldag eller ändra bara tiden."
     },
     "remind": {
@@ -5303,7 +5305,25 @@
     "plannedChoice": "Planerat pass",
     "planDurationSource": "Längden hämtades från din plan. Du kan ändra den."
   },
+  "routineExercisePicker": {
+    "title": "Välj övningar",
+    "favorites": "Favoriter",
+    "recent": "Nyligen tränade",
+    "favorite": "Favorit",
+    "inBlock": "I blocket",
+    "more": "Visa fler",
+    "selected": "Valda övningar",
+    "capacity": "{{n}} av {{max}} valda",
+    "add": "Lägg till ({{n}})"
+  },
+  "planningFilters": {
+    "title": "Fler filter",
+    "weeks": "Planlängd (veckor)",
+    "sessions": "Pass per vecka"
+  },
   "atmosphereWorkout": {
+    "copyTemplate": "Kopiera mall",
+    "copyName": "Kopia · {{name}}",
     "intervalOverflow": "Öka antalet rundor eller ta bort uppgifter efter det sista intervallet.",
     "scoreType": "Resultatstatus",
     "outcome": {
@@ -5406,7 +5426,7 @@
       "repeated_decline": "Två jämförbara värden ligger under ditt vanliga intervall. Granska utvecklingen och villkoren.",
       "missing_device": "För en jämförelse krävs uppgift om mätutrustningen.",
       "different_device": "Det finns ingen tidigare jämförbar mätning med den här enheten.",
-      "different_conditions": "Det finns ingen jämförbar mätning med den här metoden eller ytan."
+      "different_conditions": "Det saknas jämförbara mätningar med det här protokollet och under de här förhållandena."
     },
     "action": {
       "baseline_test": "Visa utgångstest",
@@ -5429,6 +5449,20 @@
       "unspecified": "Lämna öppet",
       "sportGoal": "Välj ditt fokus för {{sport}}. KYDON tar fortfarande hänsyn till alla förmågor som din gren kräver.",
       "noTest": "Ingen mätning är aktuell med dina nuvarande data och din utrustning. Du hittar alla testprotokoll i översikten.",
+      "testDuration": "Ett försök tar {{time}}. Lägg till tid för förberedelser och pauser.",
+      "testDurationUnknown": "Den totala tiden beror på protokollet. Avsätt tid för förberedelser och pauser.",
+      "testGearUnknown": "Utrustning har inte angetts. Kontrollera att du har det som behövs före testet.",
+      "testBlocked": "Möjliga nästa mätningar passar inte dina nuvarande förutsättningar:",
+      "testBlockedBy": {
+        "equipment": "Ytterligare utrustning behövs.",
+        "time": "Själva mätningen tar längre tid än vad du har angett."
+      },
+      "goalPreview": "Nästa mätning med det här målet",
+      "equipmentSearch": "Sök utrustning",
+      "equipmentNoMatch": "Ingen utrustning matchar sökningen.",
+      "noEquipment": "Ingen utrustning tillgänglig",
+      "adjustmentRetestDate": "Blocket slutar {{date}}. De planerade testerna är desamma.",
+      "adjustmentNoRetest": "Inga omtester är ännu planerade för det här blocket.",
       "existingDay": "Datum för de angivna mätningarna",
       "days_conflict": "Några pass ligger på dagar då du inte kan träna på egen hand.",
       "days_unknown": "Alla träningsdagar i mallen kan inte verifieras.",

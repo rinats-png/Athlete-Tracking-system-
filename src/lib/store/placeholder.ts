@@ -7,6 +7,16 @@ import type { StoredAthlete } from './localStore'
  * stünden sich als Konflikt im Weg.
  */
 export function isBlankPlaceholder(a: StoredAthlete): boolean {
+  return isBlankLegacyPlaceholder(a)
+    && a.routines.length === 0
+    && a.routineHistory.length === 0
+    && a.benchmarks.length === 0
+    && a.competitionLab === null
+    && a.trainingContext === null
+}
+
+/** Die fünf lokalen Trainingsfelder erzeugen allein noch kein Remote-Dokument. */
+export function isBlankLegacyPlaceholder(a: StoredAthlete): boolean {
   return (
     !a.name &&
     a.results.length === 0 &&

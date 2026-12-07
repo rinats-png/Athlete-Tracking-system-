@@ -285,10 +285,12 @@ body {
   to { opacity: 1; transform: none; }
 }
 @keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
 @keyframes sheet-in {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
 }
+@keyframes sheet-out { to { opacity: 0; transform: translateY(12px); } }
 .rise { animation: rise var(--motion-route) var(--ease-out) backwards; }
 .spectrum-axis, .spectrum-mark,
 .journey-line, .journey-node { animation: fade-in var(--motion-chart) var(--ease-out) backwards; }
@@ -818,11 +820,39 @@ body {
 @media (min-width: 45rem) {
   .kydon-workbench { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
 }
+[data-kydon-sheet] {
+  animation: fade-in var(--motion-sheet) var(--ease-out) both;
+}
 .kydon-sheet {
   border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
   animation: sheet-in var(--motion-sheet) var(--ease-out) both;
 }
-@media (min-width: 40rem) { .kydon-sheet { border-radius: var(--radius-sheet); } }
+[data-kydon-sheet="closing"] {
+  pointer-events: none;
+  animation: fade-out var(--motion-feedback) ease-in both;
+}
+[data-kydon-sheet="closing"] .kydon-sheet {
+  animation: sheet-out var(--motion-feedback) ease-in both;
+}
+@media (min-width: 40rem) {
+  .kydon-sheet {
+    border-radius: var(--radius-sheet);
+    animation-name: fade-in;
+  }
+  [data-kydon-sheet="closing"] .kydon-sheet {
+    animation-name: fade-out;
+  }
+  [data-sheet-placement="side"] .kydon-sheet {
+    max-height: none;
+    max-width: 26.25rem;
+    border-radius: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-kydon-sheet], [data-kydon-sheet] .kydon-sheet { animation-name: none !important; }
+}
+:root[data-reduced-motion="true"] [data-kydon-sheet],
+:root[data-reduced-motion="true"] [data-kydon-sheet] .kydon-sheet { animation-name: none !important; }
 @media print {
   .kydon-header, .kydon-nav { display: none !important; }
   .kydon-content { width: auto; max-width: none; margin: 0; padding: 0; }
@@ -874,7 +904,7 @@ body {
 @media (min-width: 64rem) {
   .kydon-shell[data-workout-visible] .kydon-content { padding-bottom: 6rem; }
 }
-body:has([data-kydon-sheet]) { overflow: hidden; }
+body:has([data-kydon-sheet="open"]) { overflow: hidden; }
 
 .kydon-stage[data-testid="today-session"] { min-height: 14rem; }
 .kydon-stage[data-testid="today-session"] > :not(img) { max-width: 34ch; }

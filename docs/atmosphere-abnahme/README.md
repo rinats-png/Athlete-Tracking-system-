@@ -1,6 +1,6 @@
 # KYDON ATMOSPHERE · Abnahme zur unabhängigen Prüfung
 
-**Gesicherter App-Stand:** `9bc198d431d158727341a9be8fe00dde968bff45` im Branch `design/kydon-atmosphere`. Dieser Ordner ergänzt die Sicherung um Dokumentation und reproduzierbare Prüfnachweise. Die App bleibt auf dem gesicherten Quellstand.
+**Ausgangsstand der Abnahme:** `9bc198d431d158727341a9be8fe00dde968bff45` im Branch `design/kydon-atmosphere`. Die Soll-Ist-Matrix belegt die damalige Abnahme. Für den Fortschritt der Weiterentwicklung gelten die [Arbeitsliste R01–R38](offene-arbeit.md) und die neuen Abschnitte der [Prüfprotokolle](pruefprotokolle.md).
 
 ## Bericht und Prüfunterlagen
 
@@ -12,10 +12,13 @@
 | [Offene Arbeitspakete](offene-arbeit.md) | 38 abnahmefähige Restpunkte mit Aufwandsspannen und Abhängigkeiten |
 | [Funktionserhalt und Rollen](funktionserhalt.md) | Tatsächliche Änderungen, Routenparität und der noch ausstehende Berechtigungsnachweis |
 | [Prüfprotokolle](pruefprotokolle.md) | Versionierte Buildbelege, ursprüngliche Prüfläufe, unabhängiger Wiederlauf und Grenzen |
+| [Unabhängige Regression R33](r33-regression.md) | Vorher-Vergleich, reproduzierte Testfehler und gezielt nachgeprüfte Korrekturen |
 | [Medienbericht](../kydon-atmosphere-medien.md) · [Medienregister](../atmosphere-medien.csv) | Herkunft, Verwendungszweck und ausstehende Freigaben |
+| [Lehrmedien-Pilot](medienpilot.md) | 20 Motive mit Vorbereitung für Aufnahme, Rechte und Fachprüfung |
+| [Sync-Vertrag und Prüfsetup](sync-vertrag.md) | Bestehender Abgleich, Verträglichkeit und Voraussetzungen für die Freigabe neuer Daten |
 | [Download- und Kaltstartmessung](downloadgroesse.md) | Archivgröße, gerenderter Erstaufruf und separat quantifizierter Offline-Cache |
 
-## Kernaussagen
+## Kernaussagen der ursprünglichen Abnahme
 
 - **Mehrgeräte-Sync:** Routinen, Blockhistorie, Benchmarks, Wettkampfprofile und Trainingskontext bleiben im lokalen Modell 49. Die Übertragung an den Server lässt diese Felder aus und bleibt bei Version 48. Ein lokaler JSON-Export enthält sie.
 - **Intelligence:** Belegte Vergleichbarkeit, Zielhinweise, automatische Gegenläufigkeitsregel und ein begrenzter Modellvertrag sind vorhanden. Eine automatische individuelle Übungs-/Dosisauswahl und adaptive Planung sind nur teilweise vorhanden oder freigabepflichtig.

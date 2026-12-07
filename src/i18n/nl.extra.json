@@ -3774,7 +3774,8 @@
       "key_adjacent": "Op de dag ervoor of erna staat al een zware sessie — plan twee zware dagen achter elkaar bewust.",
       "event_close": "Dicht bij de wedstrijd — zware sessies vlak ervoor kosten frisheid.",
       "crowded": "Op deze dag staan al twee sessies.",
-      "outside_block": "De dag ligt buiten het blok; weekcontrole en verslag tellen de sessie toch mee."
+      "outside_block": "De dag ligt buiten het blok; weekcontrole en verslag tellen de sessie toch mee.",
+      "overlap": "De geplande tijd overlapt met een andere training."
     },
     "ev": {
       "competition": "Wedstrijd",
@@ -3789,6 +3790,7 @@
       "none": "hele dag",
       "clear": "Zonder tijd",
       "occurrence": "Tijd van deze training",
+      "zone": "Tijdzone van dit apparaat: {{zone}}",
       "pickTarget": "{{intent}}: kies de doeldag of wijzig alleen de tijd."
     },
     "remind": {
@@ -5303,7 +5305,25 @@
     "plannedChoice": "Geplande sessie",
     "planDurationSource": "De duur komt uit je plan. Je kunt deze aanpassen."
   },
+  "routineExercisePicker": {
+    "title": "Oefeningen kiezen",
+    "favorites": "Favorieten",
+    "recent": "Recent getraind",
+    "favorite": "Favoriet",
+    "inBlock": "In het blok",
+    "more": "Meer tonen",
+    "selected": "Geselecteerde oefeningen",
+    "capacity": "{{n}} van {{max}} geselecteerd",
+    "add": "Toevoegen ({{n}})"
+  },
+  "planningFilters": {
+    "title": "Meer filters",
+    "weeks": "Duur van het plan (weken)",
+    "sessions": "Sessies per week"
+  },
   "atmosphereWorkout": {
+    "copyTemplate": "Sjabloon kopiëren",
+    "copyName": "Kopie · {{name}}",
     "intervalOverflow": "Verhoog het aantal rondes of verwijder taken na het laatste interval.",
     "scoreType": "Resultaatstatus",
     "outcome": {
@@ -5406,7 +5426,7 @@
       "repeated_decline": "Twee vergelijkbare metingen vallen onder je normale bereik. Bekijk het verloop en de omstandigheden.",
       "missing_device": "Voor een vergelijking is een geregistreerd meetapparaat nodig.",
       "different_device": "Er is geen eerdere vergelijkbare meting met dit apparaat.",
-      "different_conditions": "Er is geen vergelijkbare meting met deze methode of ondergrond."
+      "different_conditions": "Er ontbreken vergelijkbare metingen met dit protocol en onder deze omstandigheden."
     },
     "action": {
       "baseline_test": "Bekijk de nulmeting",
@@ -5429,6 +5449,20 @@
       "unspecified": "Openlaten",
       "sportGoal": "Kies je prioriteit voor {{sport}}. KYDON houdt rekening met alle vaardigheden die je sport vereist.",
       "noTest": "Met je huidige gegevens en materiaal is nu geen meting nodig. Alle testprotocollen staan in het overzicht.",
+      "testDuration": "Eén poging duurt {{time}}. Reken extra tijd voor voorbereiding en pauzes.",
+      "testDurationUnknown": "De totale duur hangt af van het protocol. Plan ook tijd in voor voorbereiding en pauzes.",
+      "testGearUnknown": "Materiaal is nog niet opgegeven. Controleer vóór de test of je hebt wat je nodig hebt.",
+      "testBlocked": "De mogelijke volgende metingen passen nu niet binnen je beschikbare tijd of materiaal:",
+      "testBlockedBy": {
+        "equipment": "Er is extra materiaal nodig.",
+        "time": "De meting zelf duurt langer dan je hebt opgegeven."
+      },
+      "goalPreview": "Volgende meting bij dit doel",
+      "equipmentSearch": "Materiaal zoeken",
+      "equipmentNoMatch": "Geen passend materiaal gevonden.",
+      "noEquipment": "Geen materiaal beschikbaar",
+      "adjustmentRetestDate": "Het blok eindigt op {{date}}. De geplande tests blijven gelijk.",
+      "adjustmentNoRetest": "Voor dit blok staan nog geen hertests gepland.",
       "existingDay": "Datum van de ingevoerde metingen",
       "days_conflict": "Sommige sessies vallen op dagen waarop je niet zelf kunt trainen.",
       "days_unknown": "De geplande trainingsdagen zijn niet allemaal te controleren.",

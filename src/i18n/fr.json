@@ -775,7 +775,6 @@
     "missing_context": "Détails incomplets",
     "outlier": "Valeur inhabituelle — vérifie la mesure",
     "efficiency_gain": "{{changePercent}} % de plus pour un effort perçu inférieur de {{rpeDelta}} points",
-    "threshold": "Un changement compte comme marqué à partir de 5 % par rapport à la mesure précédente du même test. Le seuil est fixé, pas dérivé des données.",
     "regressionTitle": "Plus grand recul",
     "regressionNeutral": "Un recul est nommé ici au même titre qu'une amélioration. Il peut avoir bien des causes — forme du jour, maladie, bloc d'entraînement avec un autre objectif."
   },
@@ -868,7 +867,7 @@
     },
     "existing": {
       "title": "Valeurs existantes",
-      "body": "Facultatif. Si tu as des résultats de tests antérieurs, saisis-les ici — ils entrent directement dans ton profil avec la date du jour.",
+      "body": "Facultatif. Indique les résultats des tests précédents avec leur date de mesure d’origine.",
       "none": "Il n'y a pas de test à valeur unique pour cette sélection.",
       "hint": "Seulement les tests avec une seule valeur mesurée. Tout le reste peut être enregistré plus tard avec le protocole complet.",
       "fromTable": "Depuis un tableur",

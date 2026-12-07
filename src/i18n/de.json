@@ -775,7 +775,6 @@
     "missing_context": "Angaben unvollständig",
     "outlier": "Ungewöhnlicher Wert — bitte die Messung prüfen",
     "efficiency_gain": "{{changePercent}} % mehr Leistung bei {{rpeDelta}} Punkten weniger empfundener Anstrengung",
-    "threshold": "Als deutlich gilt eine Veränderung ab 5 % gegenüber der vorherigen Messung desselben Tests. Die Schwelle ist gesetzt und nicht aus den Daten abgeleitet.",
     "regressionTitle": "Grösste Verschlechterung",
     "regressionNeutral": "Eine Verschlechterung wird hier genauso benannt wie eine Verbesserung. Sie kann viele Gründe haben — Tagesform, Krankheit, ein Trainingsblock mit anderem Schwerpunkt."
   },
@@ -868,7 +867,7 @@
     },
     "existing": {
       "title": "Bereits vorhandene Werte",
-      "body": "Freiwillig. Wenn du Ergebnisse aus früheren Tests hast, trag sie hier ein — sie landen direkt im Profil, mit dem heutigen Datum.",
+      "body": "Freiwillig. Trage vorhandene Testergebnisse mit dem ursprünglichen Messdatum ein.",
       "none": "Für diese Auswahl gibt es keine Tests mit einem einzelnen Wert.",
       "hint": "Nur Tests mit einem einzelnen Messwert. Alles andere lässt sich später mit vollem Protokoll erfassen.",
       "fromTable": "Aus einer Tabelle",

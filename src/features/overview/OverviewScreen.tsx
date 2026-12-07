@@ -16,7 +16,7 @@ import { axisLabel, axisById } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
 import { radarProfile } from '@/lib/scoring'
 import { limiters, strengths } from '@/domain/insights'
-import { nextTests } from '@/domain/nextTest'
+import { nextTests, recommendFieldTests } from '@/domain/nextTest'
 import { overdueTests } from '@/domain/reminders'
 import { ratingFromPercentile } from '@/domain/rating'
 import { buildDiagnosticProfile } from '@/domain/diagnosticProfile'
@@ -59,7 +59,7 @@ const CompetitionPanel = lazy(() => import('./CompetitionPanel').then((m) => ({ 
 export function OverviewScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, observations } = useAppData()
+  const { data, observations, trainingContext } = useAppData()
   const profile = data.profile
   const discipline = disciplineById(profile.disciplineId)
   const context = ratingContextOf(profile)
@@ -73,16 +73,8 @@ export function OverviewScreen() {
   const weak = useMemo(() => limiters(axes, data.results), [axes, data.results])
   const suggestions = useMemo(
     () =>
-      nextTests({
-        disciplineId: profile.disciplineId,
-        additionalDisciplineIds: profile.additionalDisciplineIds,
-        goalKey: profile.goalKey,
-        sex: profile.sex,
-        birthDate: profile.birthDate,
-        reminderIntervalDays: profile.reminderIntervalDays,
-        results: data.results,
-      }),
-    [profile, data.results],
+      recommendFieldTests(nextTests({ ...profile, results: data.results }), trainingContext).options,
+    [profile, data.results, trainingContext],
   )
   const overdue = useMemo(() => overdueTests(data.results, reminders), [data.results, reminders])
   const next = suggestions[0] ?? null

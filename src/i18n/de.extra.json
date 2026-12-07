@@ -3774,7 +3774,8 @@
       "key_adjacent": "Am Tag davor oder danach liegt schon eine harte Einheit — zwei harte Tage hintereinander bewusst planen.",
       "event_close": "Nah am Wettkampf — harte Einheiten kurz davor kosten Frische.",
       "crowded": "An diesem Tag liegen schon zwei Einheiten.",
-      "outside_block": "Der Tag liegt außerhalb des Blocks; Wochenprüfung und Bericht zählen die Einheit trotzdem."
+      "outside_block": "Der Tag liegt außerhalb des Blocks; Wochenprüfung und Bericht zählen die Einheit trotzdem.",
+      "overlap": "Die geplante Zeit überschneidet sich mit einer anderen Einheit."
     },
     "ev": {
       "competition": "Wettkampf",
@@ -3789,6 +3790,7 @@
       "none": "ganztägig",
       "clear": "Ohne Uhrzeit",
       "occurrence": "Uhrzeit dieses Termins",
+      "zone": "Zeitzone dieses Geräts: {{zone}}",
       "pickTarget": "{{intent}}: Zieltag wählen oder nur die Uhrzeit ändern."
     },
     "remind": {
@@ -5303,7 +5305,25 @@
     "plannedChoice": "Geplante Einheit",
     "planDurationSource": "Dauer aus deinem Plan übernommen. Du kannst sie anpassen."
   },
+  "routineExercisePicker": {
+    "title": "Übungen auswählen",
+    "favorites": "Favoriten",
+    "recent": "Zuletzt trainiert",
+    "favorite": "Favorit",
+    "inBlock": "Im Block",
+    "more": "Mehr anzeigen",
+    "selected": "Ausgewählte Übungen",
+    "capacity": "{{n}} von {{max}} ausgewählt",
+    "add": "Hinzufügen ({{n}})"
+  },
+  "planningFilters": {
+    "title": "Weitere Filter",
+    "weeks": "Planlänge (Wochen)",
+    "sessions": "Einheiten pro Woche"
+  },
   "atmosphereWorkout": {
+    "copyTemplate": "Vorlage kopieren",
+    "copyName": "Kopie · {{name}}",
     "intervalOverflow": "Erhöhe die Rundenzahl oder entferne Aufgaben hinter dem letzten Intervall.",
     "scoreType": "Ergebnisstatus",
     "outcome": {
@@ -5406,7 +5426,7 @@
       "repeated_decline": "Zwei vergleichbare Messungen liegen unter dem gewohnten Bereich. Prüfe den Verlauf und die Bedingungen.",
       "missing_device": "Ohne dokumentiertes Messgerät fehlt eine Vergleichsbasis.",
       "different_device": "Auf diesem Gerät fehlt eine frühere vergleichbare Messung.",
-      "different_conditions": "Für diese Methode oder diesen Untergrund fehlt eine vergleichbare Messung."
+      "different_conditions": "Unter diesem Protokoll und diesen Bedingungen fehlen vergleichbare Messungen."
     },
     "action": {
       "baseline_test": "Ausgangstest ansehen",
@@ -5429,6 +5449,20 @@
       "unspecified": "Offenlassen",
       "sportGoal": "Wähle den Schwerpunkt für {{sport}}. KYDON berücksichtigt weiter alle Fähigkeiten deiner Disziplin.",
       "noTest": "Für deine aktuelle Datenlage und Ausstattung steht gerade keine Messung an. Über die Übersicht erreichst du alle Testprotokolle.",
+      "testDuration": "Ein Messversuch dauert {{time}}. Vorbereitung und Pausen kommen hinzu.",
+      "testDurationUnknown": "Die Gesamtdauer hängt vom Ablauf ab. Plane auch Zeit für Vorbereitung und Pausen ein.",
+      "testGearUnknown": "Ausrüstung noch offen. Prüfe vor dem Test, ob du das Benötigte hast.",
+      "testBlocked": "Mögliche nächste Messungen passen gerade nicht zu deinem Rahmen:",
+      "testBlockedBy": {
+        "equipment": "Dafür ist zusätzliche Ausrüstung nötig.",
+        "time": "Dafür dauert schon der Messabschnitt länger als angegeben."
+      },
+      "goalPreview": "Nächste Messung mit dieser Zielauswahl",
+      "equipmentSearch": "Ausrüstung suchen",
+      "equipmentNoMatch": "Keine passende Ausrüstung gefunden.",
+      "noEquipment": "Keine Ausrüstung verfügbar",
+      "adjustmentRetestDate": "Blockende am {{date}}. Die vorgesehenen Tests bleiben gleich.",
+      "adjustmentNoRetest": "In diesem Block sind noch keine Retests hinterlegt.",
       "existingDay": "Datum der übernommenen Messungen",
       "days_conflict": "Einheiten liegen an Tagen, die du nicht für eigenes Training angegeben hast.",
       "days_unknown": "Die festen Trainingstage der Vorlage sind nicht vollständig prüfbar.",

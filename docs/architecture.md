@@ -128,15 +128,18 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
 | Ebene | Tabelle | Inhalt | Konfliktregel |
 |---|---|---|---|
 | Dokument | `athlete_documents` | ein JSON je Athlet: Profil, Ergebnisse, Notizen | Compare-and-set auf `updated_at`; bei Abweichung Konflikt, beide Stände bleiben, Nutzer entscheidet |
-| Serie | `athlete_series` | eine Zeile je Eintrag (Tagebuch, Einheit, Entscheidung, Mahlzeit) | Upsert in 200er-Paketen, neueres `updatedAt` gewinnt, Löschen als Grabstein `deleted_at`, inkrementeller Abruf |
+| Serie | `athlete_series` | eine Zeile je Eintrag (Tagebuch, Einheit, Entscheidung, Mahlzeit) | Compare-and-set auf Serverrevision, neuere Nutzlast entscheidet, explizite lokale Löschabsicht führt zu `deleted_at`, paginierter Abruf mit Wiederholung des letzten Zeitfensters |
 
 - **Pool:** Beide Tabellen sind nach `owner_id` geschlüsselt. Ein Trainer im
   Team arbeitet im Bestand des Inhabers; `rpc('my_pool_owner')` liefert,
   welcher Pool gilt. Beim Wechsel wird der lokale Bestand ersetzt; beim
-  Beitreten kommt der eigene Bestand nur mit ausdrücklicher Wahl mit.
+  Beitreten kommt der eigene Bestand nur mit ausdrücklicher Wahl mit. Ein
+  vorübergehender Serverfehler lässt den bisherigen Pool bestehen.
 - **Gesundheit** wird aus dem Dokument entfernt und getrennt, verschlüsselt
   übertragen (`lib/health/*`, `healthSync.ts`). Der Schlüssel stammt aus einer
   eigenen Passphrase, nicht aus dem Passwort.
+
+Versionsgrenzen, Abnahmen und vorgeschlagener Folgevertrag stehen im [Sync-Vertrag](atmosphere-abnahme/sync-vertrag.md).
 
 ## 6. Backend (Supabase)
 
@@ -392,9 +395,10 @@ SyncPanel „Jetzt abgleichen“ (von Hand, derselbe Weg)
   →  rpc('my_pool_owner')  (Pool wechseln? dann lokalen Bestand ersetzen)
   →  Dokumente: lesen, vergleichen, schreiben mit .eq('updated_at', erwartet)
        ↳ abgelehnt → Konflikt, beide Stände bleiben
-  →  Serien: Upsert in 200er-Paketen, dann Abruf seit seriesSyncedAt
-  →  mergeAthletes() / mergeSeriesRows()  →  saveData()
-  →  kydon.sync.v1 aktualisiert
+  →  Serien: Schlüsselreihenfolge aus Serverzeit, Athlet, Art und Eintrag
+  →  mergeAthletes() / mergeSeriesRows()  →  bestätigte Speicherung auf dem Gerät
+  →  Serienänderungen gegen gelesene Reihenfassung, Neuanlagen in Paketen
+  →  kydon.sync.v1 übernimmt den letzten tatsächlich gelesenen Stand
 ```
 
 ### Kauf
@@ -460,7 +464,7 @@ Link /team/beitreten#token  →  accept_team_invite(token)  (SHA-256-Vergleich)
 | Neue Sportart / Disziplin | `src/data/sportProfiles*.ts` | Achsen (`profileAxes.ts`), Bild (`sportArt.ts`), ggf. Batterie |
 | Neue Rechenregel | `src/domain/<thema>.ts`, reine Funktion | Prüffall in `tests/`, ohne Browser |
 | Neues gespeichertes Feld | `src/lib/store/schema.ts` | Migration, Version +1, Store-Methode in `AppDataProvider`, Prüffall für die Migration |
-| Neue Serienart (wächst pro Eintrag) | `athlete_series` mit neuem `kind` | Merge in `mergeSeriesRows`, Upsert in `sync.ts` |
+| Neue Serienart (wächst pro Eintrag) | `athlete_series` mit freigegebenem `kind` | Merge in `mergeSeriesRows`, Versions- und Schreibvertrag in `lib/supabase` |
 | Neuer Bildschirm | `src/features/<bereich>/<Name>Screen.tsx` | Route lazy in `App.tsx`, ggf. `<Gate>`, Texte in 8 Sprachen |
 | Neue bezahlte Funktion | Feature-Name in `src/data/pricing.ts` | `<Gate feature>` an der Route, Hinweis in `PricingScreen`, Prüffall |
 | Neue Servertabelle | neue Migration `supabase/migrations/<datum>_<name>.sql` | RLS + Richtlinien, `npm run security`, Szenario in `supabase/scenarios` |

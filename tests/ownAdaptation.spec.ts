@@ -116,6 +116,28 @@ test.describe('Anpassung eigener Pläne', () => {
     expect(v3.sessions).toEqual(b.sessions)
   })
 
+  test('Rücknahme schützt erledigte und bereits wieder bearbeitete Einheiten', () => {
+    const original = own()
+    const proposal = proposeOwnAdjustment(original, 10, { today: '2026-10-05', bounds: {}, rules })
+    const adjusted = applyAdjustment(original, proposal, { id: 'a', now: NOW, source: 'manual' })
+    const completed = {
+      sessionId: 's1', day: '2026-10-05', durationMin: 35, rpe: 6, diarySessionId: null,
+      avgHr: null, maxHr: null, feedback: 3, pain: false, planDay: null, sets: [], swaps: [],
+    }
+    const beforeUndo = {
+      ...adjusted, completions: [completed],
+      sessions: adjusted.sessions.map((session) => session.id === 's2' ? { ...session, plannedDurationMin: 49 } : session),
+    }
+    const undone = revertLast(beforeUndo, { id: 'r', now: '2026-10-06T00:00:00.000Z' })
+    expect(undone.planVersion).toBe(3)
+    expect(undone.completions).toEqual(beforeUndo.completions)
+    expect(undone.sessions[0]).toEqual(beforeUndo.sessions[0])
+    expect(undone.sessions[1].plannedDurationMin).toBe(49)
+    expect(undone.sessions[2]).toEqual(original.sessions[2])
+    expect(undone.adjustments[0]).toEqual(adjusted.adjustments[0])
+    expect(undone.adjustments[1].changes.map((change) => change.sessionId)).toEqual(['s3'])
+  })
+
   test('Bildschirm: Kennzeichnung, Grenzen am Block, Vorschau, Übernehmen und Zurücknehmen', async ({ page }) => {
     const { openDemo } = await import('./helpers')
     await openDemo(page)

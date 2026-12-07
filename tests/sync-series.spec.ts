@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { emptyData, parseAthlete } from '../src/lib/store/schema'
-import { carriesSeries, mergeSeries, planSeriesPush, seriesRows, stripSeries, type SeriesRow } from '../src/lib/supabase/series'
+import { carriesSeries, mergeSeries, planSeriesPush, removedSeries, seriesRows, stripSeries, type SeriesRow } from '../src/lib/supabase/series'
 import type { StoredAthlete, StoredDiaryEntry } from '../src/lib/store/localStore'
 
 /**
@@ -76,34 +76,22 @@ test.describe('Dokument und Zeilen', () => {
 })
 
 test.describe('planSeriesPush — was hochgeht', () => {
-  test('ohne Stand geht alles hoch, nichts wird Grabstein', () => {
+  test('ohne Stand geht alles hoch', () => {
     const a = athleteWith([entry('e1', '2026-09-01', T1), entry('e2', '2026-09-02', T2)])
-    const plan = planSeriesPush(a, [], null, 'me')
-    expect(plan.upserts.map((r) => r.entry_id)).toEqual(['e1', 'e2'])
-    expect(plan.tombstones).toEqual([])
+    expect(planSeriesPush(a, null, 'me').map((r) => r.entry_id)).toEqual(['e1', 'e2'])
   })
 
   test('mit Stand gehen nur Einträge hoch, die seitdem geändert wurden', () => {
     const a = athleteWith([entry('e1', '2026-09-01', T1), entry('e2', '2026-09-02', T3)])
-    const plan = planSeriesPush(a, [], T2, 'me')
-    expect(plan.upserts.map((r) => r.entry_id)).toEqual(['e2'])
+    expect(planSeriesPush(a, T2, 'me').map((r) => r.entry_id)).toEqual(['e2'])
   })
 
-  test('Grabstein nur für Zeilen, die der Server VOR dem letzten Abgleich hatte und die lokal fehlen', () => {
-    const a = athleteWith([entry('e1', '2026-09-01', T1)])
-    const gone = entry('gone', '2026-08-30', T1)
-    const fresh = entry('fresh', '2026-09-03', T3)
-    const remote = [row(a.id, entry('e1', '2026-09-01', T1)), row(a.id, gone), row(a.id, fresh), row(a.id, entry('dead', '2026-08-01', T1), { deleted_at: T2 })]
-    const plan = planSeriesPush(a, remote, T2, 'me')
-    // «gone» wurde lokal gelöscht → Grabstein. «fresh» kam nach dem Stand von
-    // einem anderen Gerät → kein Grabstein. «dead» ist schon einer.
-    expect(plan.tombstones).toEqual([{ kind: 'diary', entry_id: 'gone' }])
-  })
-
-  test('Zeilen anderer Athleten werden nicht angefasst', () => {
-    const a = athleteWith([])
-    const plan = planSeriesPush(a, [row('someone-else', entry('x', '2026-09-01', T1))], T2, 'me')
-    expect(plan.tombstones).toEqual([])
+  test('nur eine tatsächlich gelöschte Zeile wird vorgemerkt', () => {
+    const kept = entry('e1', '2026-09-01', T1)
+    const before = athleteWith([kept, entry('gone', '2026-08-30', T1)])
+    const after = athleteWith([{ ...kept, weightKg: 80, updatedAt: T3 }])
+    expect(removedSeries(before, after)).toEqual([{ athlete_id: before.id, kind: 'diary', entry_id: 'gone', day: '2026-08-30' }])
+    expect(removedSeries(after, after)).toEqual([])
   })
 })
 
@@ -146,8 +134,7 @@ test.describe('mergeSeries — was hereinkommt', () => {
     // Ein Dokument von vor der Trennung: Tagebuch im Dokument, Server ohne Zeilen.
     const old = athleteWith([entry('e1', '2026-09-01', T1), entry('e2', '2026-09-02', T2)])
     const parsed = parseAthlete(old)!
-    const plan = planSeriesPush(parsed, [], null, 'me')
-    expect(plan.upserts).toHaveLength(2)
+    expect(planSeriesPush(parsed, null, 'me')).toHaveLength(2)
     // …und das Dokument geht ohne sie hoch, verliert aber sonst nichts.
     expect(stripSeries(parsed).diary).toEqual([])
     expect(stripSeries(parsed).id).toBe(old.id)

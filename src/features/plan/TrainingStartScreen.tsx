@@ -9,6 +9,7 @@ import { Thumb } from '@/components/ui/PhotoCard'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
+import { localNow } from '@/lib/trainingReminders'
 import { planMode } from '@/domain/planMode'
 import { openToDo, type Occurrence } from '@/domain/trainingBlock'
 import { sessionImage } from '@/data/visuals'
@@ -32,7 +33,7 @@ export function TrainingStartScreen() {
   const locale = useLocale()
   const { trainingBlocks } = useAppData()
   const block = trainingBlocks.find((b) => b.status === 'active') ?? null
-  const today = new Date().toISOString().slice(0, 10)
+  const today = localNow().slice(0, 10)
   const todo = useMemo(() => (block ? openToDo(block, today) : null), [block, today])
   const review = useReviewState(block)
 

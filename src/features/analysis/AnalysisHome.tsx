@@ -22,7 +22,7 @@ import { radarProfile } from '@/lib/scoring'
 import { limiters, strengths } from '@/domain/insights'
 import { requirementGap } from '@/domain/requirementGap'
 import { LeverPanel } from '@/features/overview/LeverPanel'
-import { nextTests } from '@/domain/nextTest'
+import { nextTests, recommendFieldTests } from '@/domain/nextTest'
 import { rateResult, ratingFromPercentile } from '@/domain/rating'
 import { formatNumber } from '@/lib/format'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -37,7 +37,7 @@ import { pick } from '@/i18n/pick'
 export function AnalysisHome() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data } = useAppData()
+  const { data, trainingContext } = useAppData()
   const profile = data.profile
   const context = ratingContextOf(profile)
   const sports = disciplineIdsOf(profile).map((id) => disciplineById(id)).filter((d): d is NonNullable<typeof d> => d != null)
@@ -48,16 +48,8 @@ export function AnalysisHome() {
   const gap = useMemo(() => requirementGap(axes, profile.disciplineId), [axes, profile.disciplineId])
   const suggestion = useMemo(
     () =>
-      nextTests({
-        disciplineId: profile.disciplineId,
-        additionalDisciplineIds: profile.additionalDisciplineIds,
-        goalKey: profile.goalKey,
-        sex: profile.sex,
-        birthDate: profile.birthDate,
-        reminderIntervalDays: profile.reminderIntervalDays,
-        results: data.results,
-      })[0] ?? null,
-    [profile, data.results],
+      recommendFieldTests(nextTests({ ...profile, results: data.results }), trainingContext).options[0] ?? null,
+    [profile, data.results, trainingContext],
   )
   const suggestedTest = suggestion ? getTest(suggestion.slug) : null
 

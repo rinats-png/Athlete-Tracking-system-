@@ -18,9 +18,9 @@ import { getTest } from '@/data/testCatalog'
 import { rateResult } from '@/domain/rating'
 import { GroupStandingPanel, MeaningPanel } from './MeaningPanel'
 import { MetricMeaning, ShareLine, TargetPanel } from './TargetAndShare'
-import { assessQuality } from '@/domain/dataQuality'
-import { actionableTests, nextTests } from '@/domain/nextTest'
-import { changeReport, MIN_POINTS_FOR_ERROR, type ChangeReport } from '@/domain/change'
+import { assessQuality, personalComparison } from '@/domain/dataQuality'
+import { nextTests, recommendFieldTests } from '@/domain/nextTest'
+import { MIN_POINTS_FOR_ERROR, type ChangeReport } from '@/domain/change'
 import { formulaFor } from '@/domain/formulaRegistry'
 import { formatDate, formatNumber } from '@/lib/format'
 import { formatMetricValue, formatResultValue } from '@/lib/resultView'
@@ -51,7 +51,7 @@ export function ResultScreen() {
   const quality = result ? assessQuality(result) : null
   const suggestions = useMemo(
     () =>
-      actionableTests(nextTests({
+      recommendFieldTests(nextTests({
         disciplineId: data.profile.disciplineId,
         additionalDisciplineIds: data.profile.additionalDisciplineIds,
         goalKey: data.profile.goalKey,
@@ -59,7 +59,7 @@ export function ResultScreen() {
         birthDate: data.profile.birthDate,
         reminderIntervalDays: data.profile.reminderIntervalDays,
         results: data.results,
-      }), trainingContext?.testGear),
+      }), trainingContext).options,
     [data.profile, data.results, trainingContext],
   )
 
@@ -74,7 +74,7 @@ export function ResultScreen() {
     )
   }
 
-  const change = changeReport(data.results, result)
+  const { usable, report: change } = personalComparison(data.results, result, 'previous')
   const primary = rating.comparison
   const all = [...(primary ? [primary] : []), ...rating.alternatives]
   const next = suggestions.find((s) => s.slug !== test.slug) ?? null
@@ -130,7 +130,7 @@ export function ResultScreen() {
             {result.notes && <p className="mt-3 text-[12px] text-ink-secondary">{t('result.note')}: {result.notes}</p>}
             <ProtocolLine protocol={result.protocol} />
           </div>
-          <ChangeBlock change={change} missing={Math.max(0, MIN_POINTS_FOR_ERROR - change.points)} />
+          {usable && <ChangeBlock change={change} missing={Math.max(0, MIN_POINTS_FOR_ERROR - change.points)} />}
           <GoalBlock testSlug={result.testSlug} />
           <PhotoBlock
             photo={result.photo}

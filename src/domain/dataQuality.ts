@@ -1,6 +1,6 @@
 import type { StoredResult } from '@/lib/store/localStore'
 import { getTest } from '@/data/testCatalog'
-import { comparableResults, deviceOf } from '@/domain/change'
+import { changeReport, comparableResults, deviceOf, repeatedDecline } from '@/domain/change'
 
 /**
  * Datenqualität je Ergebnis.
@@ -71,6 +71,23 @@ function isMaximalTest(slug: string): boolean {
   return test.category === 'max_strength' || test.protocol.mode === 'attempts' || test.category === 'endurance'
 }
 
+/** Die Angaben für einen Bevölkerungsvergleich sind für den eigenen Verlauf unerheblich. */
+function usableForPersonalComparison(result: StoredResult): boolean {
+  return assessQuality(result).reasons.every((reason) => reason === 'quality.noBenchmarkContext')
+}
+
+export function personalComparison(results: StoredResult[], latest: StoredResult, reference: 'previous' | 'baseline' = 'baseline') {
+  const performedAt = Date.parse(latest.performedAt)
+  const history = results.filter((result) => result.testSlug === latest.testSlug && result.id !== latest.id
+    && Date.parse(result.performedAt) < performedAt && usableForPersonalComparison(result))
+  const usable = usableForPersonalComparison(latest)
+  const cohort = comparableResults(usable ? [...history, latest] : history, latest.testSlug, deviceOf(latest), latest)
+  const report = changeReport(history, latest, reference)
+  const test = getTest(latest.testSlug)
+  const decline = usable && test ? repeatedDecline(cohort, test.direction === 'lower_is_better') : null
+  return { usable, cohort, report, decline }
+}
+
 /**
  * Ausreisser gegen die eigene Historie.
  *
@@ -80,7 +97,7 @@ function isMaximalTest(slug: string): boolean {
  */
 export function isOutlier(result: StoredResult, history: StoredResult[]): boolean {
   const previous = comparableResults(history, result.testSlug, deviceOf(result), result)
-    .filter((r) => r.id !== result.id && r.performedAt < result.performedAt)
+    .filter((r) => r.id !== result.id && Date.parse(r.performedAt) < Date.parse(result.performedAt))
     .map((r) => r.score as number)
 
   if (previous.length < 3 || result.score == null) return false

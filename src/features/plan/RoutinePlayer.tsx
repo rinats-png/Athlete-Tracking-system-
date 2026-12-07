@@ -5,7 +5,7 @@ import type { TFunction } from 'i18next'
 import { ArrowRight, Play, X } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { measuredMinutes } from '@/domain/activeWorkout'
+import { measuredMinutes, workoutElapsedS } from '@/domain/activeWorkout'
 import { routineBlockSeconds, routineStrengthSession, timedBlockLink, type RoutineBlockDraft, type RoutineSession } from '@/domain/freeRoutine'
 import type { SetLogEntry } from '@/domain/setLog'
 import { formatClock, type ClockPreset } from '@/domain/workoutClock'
@@ -48,7 +48,6 @@ export function RoutinePlayer({ session }: { session: RoutineSession }) {
   const { trainingBlocks, logFreeSession, workouts } = useAppData()
   const { exercises } = useLibrary()
   const [finishing, setFinishing] = useState(false)
-  const [saveError, setSaveError] = useState(false)
   const [card] = useState(startWithCard)
   const initial: Progress = { session, step: 0, logs: {}, results: {}, sets: [] }
   const run = useWorkoutSession({ kind: 'free', title: session.title, path: '/plan/frei', data: initial, instanceId: session.id })
@@ -89,7 +88,8 @@ export function RoutinePlayer({ session }: { session: RoutineSession }) {
     const current = active?.kind === 'free' ? active.data as Progress | null : null
     if (!current || current.session.id !== session.id || saving.current || !active) return
     saving.current = true
-    const durationMin = Math.min(600, Math.max(1, measuredMinutes(active, Date.now())))
+    const now = Date.now()
+    const durationMin = measuredMinutes(active, now)
     const byBlock = current.fromWorkout ? { ...current.results, [current.step]: current.fromWorkout } : current.results
     const results = Object.values(byBlock)
     const total = (key: 'distanceM' | 'reps' | 'rounds') => {
@@ -116,12 +116,11 @@ export function RoutinePlayer({ session }: { session: RoutineSession }) {
       kind: hasStrength ? 'strength' : 'endurance', sets: current.sets, result, note: extra?.note,
       routineResult: { id: session.id, timedBlocks },
     })) {
-      setSaveError(true)
       saving.current = false
-      return
+      return false
     }
     run.clear()
-    const state: SummaryState = { title: session.title, kind: hasStrength ? 'strength' : 'clock', durationMin, rpe, hr: null, summary, distanceM: result.distanceM ?? null, rounds: result.rounds ?? null, reps: result.reps, timedBlocks, back: '/plan' }
+    const state: SummaryState = { title: session.title, kind: hasStrength ? 'strength' : 'clock', durationMin, elapsedS: workoutElapsedS(active, now), rpe, hr: null, summary, distanceM: result.distanceM ?? null, rounds: result.rounds ?? null, reps: result.reps, timedBlocks, back: '/plan' }
     navigate('/plan/fertig', { state })
   }
 
@@ -166,7 +165,6 @@ export function RoutinePlayer({ session }: { session: RoutineSession }) {
           <PanelHeader title={t('player.finish')} />
           <div className="px-4 pb-4"><Button type="button" onClick={() => setFinishing(true)} variant="primary" data-testid="routine-finish-open">{t('player.finish')}</Button></div>
         </Panel>}
-        {saveError && <p role="alert" className="mb-3 text-sm font-semibold text-warning">{t('atmosphereWorkout.saveError')}</p>}
         {finishing && <FinishSheet title={session.title} stats={[{ label: t('stage.duration'), value: formatClock(run.elapsedS) }]} onSave={save}
           onCancel={() => setFinishing(false)} onDiscard={() => { run.clear(); navigate('/plan') }} />}
       </div>

@@ -1,7 +1,7 @@
 import type { MethodRule } from '@/domain/libraryTypes'
 import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/localStore'
 import type { ValidatedPlanAdjustment } from '@/lib/store/schema'
-import { blockWeek } from '@/domain/trainingBlock'
+import { blockWeek, occurrences } from '@/domain/trainingBlock'
 
 /**
  * Adaptive Schwierigkeit für Bibliothekspläne (Gesamtmaster v3 §11, Programm-
@@ -64,6 +64,8 @@ export interface Proposal {
   changes: Change[]
   /** Positionen, die an der Regelgrenze stehen und deshalb gleich bleiben. */
   atLimit: number
+  /** Positionen ohne dokumentierten Wertebereich. */
+  noRuleRange?: number
   /** Steigerung gesperrt (Schmerz). */
   blocked: boolean
 }
@@ -72,24 +74,33 @@ const bound = (r: MethodRule | undefined, key: string): [number, number] | null 
   const b = r?.dose_bounds[key]
   return Array.isArray(b) ? b : null
 }
-const within = (v: number, b: [number, number] | null) => b == null || (v >= b[0] && v <= b[1])
+const within = (value: number, bounds: [number, number]) => value >= bounds[0] && value <= bounds[1]
+
+/** Eine wiederkehrende Vorlage mit absolviertem Termin bleibt als Planbeleg erhalten. */
+export function futureUncompletedSessionIds(block: StoredTrainingBlock, today: string): Set<string> {
+  const completed = new Set(block.completions.map((entry) => entry.sessionId))
+  return new Set(occurrences(block, today)
+    .filter((entry) => entry.date >= today && !completed.has(entry.session.id))
+    .map((entry) => entry.session.id))
+}
 
 /** Künftige, nicht erledigte Einheiten außerhalb von Entlastungswochen. */
 function adjustable(block: StoredTrainingBlock, today: string): StoredPlannedSession[] {
   const w = blockWeek(block, today)
   const fromWeek = w === 'before' ? 1 : w === 'after' ? block.weeks + 1 : w
-  const done = new Set(block.completions.map((c) => c.sessionId))
-  return block.sessions.filter((s) => s.kind === 'library' && !s.removed && s.note !== 'reduced' && s.weekFrom >= fromWeek && !done.has(s.id))
+  const open = futureUncompletedSessionIds(block, today)
+  return block.sessions.filter((s) => s.kind === 'library' && s.note !== 'reduced' && s.weekFrom >= fromWeek && open.has(s.id))
 }
 
 export function proposeAdjustment(block: StoredTrainingBlock, pct: IntentPct, rules: MethodRule[], today: string): Proposal {
-  const painRecent = block.completions.some((c) => c.pain && dayNum(today) - dayNum(c.day) <= 14)
+  const painRecent = block.completions.some((c) => c.pain && c.day <= today && dayNum(today) - dayNum(c.day) <= 14)
   if (pct > 0 && painRecent) return { pct, changes: [], atLimit: 0, blocked: true }
   const byId = new Map(rules.map((r) => [r.rule_id, r]))
   const step = Math.abs(pct) / 10
   const sign = pct > 0 ? 1 : -1
   const changes: Change[] = []
   let atLimit = 0
+  let noRuleRange = 0
   for (const s of adjustable(block, today)) {
     s.blocks.forEach((p, i) => {
       if (p.type === 'library_exercise') {
@@ -97,11 +108,15 @@ export function proposeAdjustment(block: StoredTrainingBlock, pct: IntentPct, ru
         // ±10 → Anstrengung (RPE ±1); ±20 → Sätze ±1; ±30 → Sätze ±2. Je Position genau eine Stellgröße.
         if (step === 1 && p.rpe != null) {
           const next = p.rpe + sign
-          if (next >= 1 && next <= 10 && within(next, bound(rule, 'rpe'))) changes.push({ sessionId: s.id, part: i, field: 'rpe', from: String(p.rpe), to: String(next), ruleId: p.ruleId })
+          const limits = bound(rule, 'rpe')
+          if (!limits) noRuleRange++
+          else if (next >= 1 && next <= 10 && within(next, limits)) changes.push({ sessionId: s.id, part: i, field: 'rpe', from: String(p.rpe), to: String(next), ruleId: p.ruleId })
           else atLimit++
         } else if (step >= 2 && p.sets != null) {
           const next = p.sets + sign * (step - 1)
-          if (next >= 1 && next <= 20 && within(next, bound(rule, 'sets'))) changes.push({ sessionId: s.id, part: i, field: 'sets', from: String(p.sets), to: String(next), ruleId: p.ruleId })
+          const limits = bound(rule, 'sets')
+          if (!limits) noRuleRange++
+          else if (next >= 1 && next <= 20 && within(next, limits)) changes.push({ sessionId: s.id, part: i, field: 'sets', from: String(p.sets), to: String(next), ruleId: p.ruleId })
           else atLimit++
         }
       } else if (p.type === 'library_conditioning' && p.durationMin != null) {
@@ -109,12 +124,13 @@ export function proposeAdjustment(block: StoredTrainingBlock, pct: IntentPct, ru
         const next = Math.round(p.durationMin * (1 + pct / 100))
         const b = bound(rule, 'duration_min')
         // Dauer nur, wo die Regel eine Dauergrenze kennt; sonst bleibt sie (keine Dosis ohne Regel).
-        if (b && next !== p.durationMin && within(next, b)) changes.push({ sessionId: s.id, part: i, field: 'durationMin', from: String(p.durationMin), to: String(next), ruleId: s.ruleId })
+        if (!b) noRuleRange++
+        else if (next !== p.durationMin && within(next, b)) changes.push({ sessionId: s.id, part: i, field: 'durationMin', from: String(p.durationMin), to: String(next), ruleId: s.ruleId })
         else atLimit++
       }
     })
   }
-  return { pct, changes, atLimit, blocked: false }
+  return { pct, changes, atLimit, noRuleRange, blocked: false }
 }
 
 /** Übernimmt einen Vorschlag: neue Planversion, Änderungsliste bleibt im Block (rekonstruierbar). */
@@ -151,11 +167,30 @@ export function applyAdjustment(block: StoredTrainingBlock, p: Proposal, meta: {
   return { ...block, sessions, planVersion: toVersion, adjustments: [...block.adjustments, entry].slice(-40), updatedAt: meta.now }
 }
 
-/** Macht die letzte Anpassung rückgängig (Änderungsliste rückwärts); die Rücknahme ist selbst eine neue Version. */
+function stillAtChangedValue(session: StoredPlannedSession, change: Change): boolean {
+  if (change.part === SESSION_PART) return change.field === 'durationMin' && String(session.plannedDurationMin) === change.to
+  const part = session.blocks[change.part]
+  if (!part) return false
+  if (change.field === 'exercise') {
+    return part.type === 'library_exercise' && `${part.exerciseId}|${part.name}`.slice(0, 120) === change.to
+  }
+  if (change.field === 'reps' && (part.type === 'interval' || part.type === 'sprint_repeats')) {
+    return String(part.repetitions) === change.to
+  }
+  return change.field in part && String((part as Record<string, unknown>)[change.field]) === change.to
+}
+
+/** Die Rücknahme erzeugt eine neue Version nur für offene, noch unveränderte Positionen. */
 export function revertLast(block: StoredTrainingBlock, meta: { id: string; now: string }): StoredTrainingBlock {
   const last = block.adjustments[block.adjustments.length - 1]
   if (!last) return block
-  const inverse: Proposal = { pct: (-last.intentPct || 10) as IntentPct, changes: last.changes.map((c) => ({ ...c, from: c.to, to: c.from })), atLimit: 0, blocked: false }
+  const open = futureUncompletedSessionIds(block, meta.now.slice(0, 10))
+  const sessions = new Map(block.sessions.filter((session) => open.has(session.id)).map((session) => [session.id, session]))
+  const changes = last.changes.flatMap((change) => {
+    const session = sessions.get(change.sessionId)
+    return session && stillAtChangedValue(session, change) ? [{ ...change, from: change.to, to: change.from }] : []
+  })
+  const inverse: Proposal = { pct: (-last.intentPct || 10) as IntentPct, changes, atLimit: 0, blocked: false }
   return applyAdjustment(block, inverse, { ...meta, source: 'manual' })
 }
 
@@ -167,12 +202,10 @@ export function revertLast(block: StoredTrainingBlock, meta: { id: string; now: 
  * `from`/`to` der Änderung tragen `id|Name`.
  */
 export function applySubstitution(block: StoredTrainingBlock, sub: { from: string; fromName: string; to: string; toName: string }, meta: { id: string; now: string; today: string }): StoredTrainingBlock {
-  const w = blockWeek(block, meta.today)
-  const fromWeek = w === 'before' ? 1 : w === 'after' ? block.weeks + 1 : w
-  const done = new Set(block.completions.map((c) => c.sessionId))
+  const open = futureUncompletedSessionIds(block, meta.today)
   const changes: Change[] = []
   for (const s of block.sessions) {
-    if (s.kind !== 'library' || s.removed || done.has(s.id) || (s.weekTo ?? block.weeks) < fromWeek) continue
+    if (s.kind !== 'library' || !open.has(s.id)) continue
     s.blocks.forEach((p, i) => {
       if (p.type === 'library_exercise' && p.exerciseId === sub.from) changes.push({ sessionId: s.id, part: i, field: 'exercise', from: `${sub.from}|${sub.fromName}`.slice(0, 120), to: `${sub.to}|${sub.toName}`.slice(0, 120), ruleId: p.ruleId })
     })

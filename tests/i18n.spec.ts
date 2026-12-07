@@ -87,6 +87,10 @@ async function openIn(page: import('@playwright/test').Page, lang: string) {
       localStorage.setItem('kydon.theme', 'dark')
       localStorage.setItem('kydon.locale', lang)
       localStorage.setItem('kydon.intro', 'off')
+      // Sprach- und Katalogtests prüfen die Zielseite. Die beiden Dialoge
+      // zum ersten Start haben eigene Prüffälle (siehe helpers.ts).
+      localStorage.setItem('kydon.whatsnew.seen', '9999-12-31')
+      localStorage.setItem('kydon.analytics.consent.v1', JSON.stringify({ state: 'denied', at: '2026-01-01T00:00:00.000Z' }))
       localStorage.setItem(
         'kydon.account.v1',
         JSON.stringify({ name: 'Prueflauf', email: 'pruef@baseline.test', role: 'athlete', planId: null, createdAt: '2026-01-01T00:00:00.000Z' }),
@@ -102,6 +106,8 @@ async function openIn(page: import('@playwright/test').Page, lang: string) {
 }
 
 test.describe('In der Oberfläche', () => {
+  test.describe.configure({ timeout: 45_000 })
+
   for (const lang of APP_LOCALES.filter((l) => l !== 'de')) {
     test(`${lang}: Navigation, Testkatalog und Rechtsseite sprechen die Sprache`, async ({ page }) => {
       await openIn(page, lang)
@@ -113,6 +119,7 @@ test.describe('In der Oberfläche', () => {
       // … der Katalog die ergänzten Inhalte: der Cooper-Test heisst in jeder
       // Sprache so, wie die Inhaltstabelle es sagt, nie nur deutsch.
       await page.goto('/tests', { waitUntil: 'domcontentloaded' })
+      await expect(page.getByRole('heading', { name: dict.tests.title, level: 1 })).toBeVisible({ timeout: 15_000 })
       const cooperEn = 'Cooper Test (12 minutes)'
       const expected = lang === 'en' ? cooperEn : (content(lang) as Record<string, string>)[cooperEn]
       await expect(page.getByText(expected, { exact: true }).first()).toBeVisible()

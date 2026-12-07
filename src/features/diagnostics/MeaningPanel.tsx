@@ -22,7 +22,7 @@ import type { StoredResult } from '@/lib/store/localStore'
 export function MeaningPanel({ result, rating }: { result: StoredResult; rating: Rating }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data } = useAppData()
+  const { data, trainingContext } = useAppData()
   const profile = data.profile
 
   const lines = useMemo(
@@ -32,6 +32,7 @@ export function MeaningPanel({ result, rating }: { result: StoredResult; rating:
         rating,
         results: data.results,
         locale,
+        testContext: trainingContext,
         nextInput: {
           disciplineId: profile.disciplineId,
           additionalDisciplineIds: profile.additionalDisciplineIds,
@@ -42,7 +43,7 @@ export function MeaningPanel({ result, rating }: { result: StoredResult; rating:
           results: data.results,
         },
       }),
-    [result, rating, data.results, locale, profile],
+    [result, rating, data.results, locale, profile, trainingContext],
   )
 
   if (lines.length === 0) return null

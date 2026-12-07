@@ -25,7 +25,7 @@ permissions:
   contents: read
 
 jobs:
-  gate:
+  checks:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -70,6 +70,28 @@ jobs:
         # Umgebungsvariable ins Bündel gelangt, steht im Quelltext nirgends.
         run: node scripts/scanSecrets.mjs
 
+  browser:
+    needs: checks
+    name: Browser · ${{ matrix.project }} · ${{ matrix.shard }}/2
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      # Die vollständige Suite läuft weiter, auch wenn ein Teil rot wird.
+      fail-fast: false
+      matrix:
+        project: [desktop, phone]
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
       - name: Browser bereitstellen
         run: npx playwright install --with-deps chromium
 
@@ -85,12 +107,27 @@ jobs:
           VITE_AI_PHRASE: 'on'
           VITE_RACE_WEATHER: 'on'
           VITE_CHECKIN_SHARE: 'on'
-        run: npx playwright test --project=desktop --project=phone
+          KYDON_BROWSER_PROJECT: ${{ matrix.project }}
+          KYDON_BROWSER_SHARD: ${{ matrix.shard }}
+        run: npx playwright test --project="$KYDON_BROWSER_PROJECT" --shard="$KYDON_BROWSER_SHARD/2"
 
       - name: Prüfbericht bei Fehlschlag sichern
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.project }}-${{ matrix.shard }}
           path: playwright-report/
           retention-days: 7
+
+  gate:
+    # Der bisherige Status bleibt das Tor für den gesamten Workflow.
+    if: ${{ always() }}
+    needs: [checks, browser]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Alle Prüfungen erfolgreich
+        env:
+          STATIC_RESULT: ${{ needs.checks.result }}
+          BROWSER_RESULT: ${{ needs.browser.result }}
+        run: test "$STATIC_RESULT" = success && test "$BROWSER_RESULT" = success

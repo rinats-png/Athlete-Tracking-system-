@@ -142,7 +142,7 @@ export function AnalysisDeepDive() {
           <p className="mt-1 text-[14px]">
             {pick(getTest(regression.result.testSlug)?.name, locale) ?? regression.result.testSlug}{' '}
             <span className="readout tabular-nums">
-              {regression.changePercent.toFixed(1)} %
+              {formatNumber(regression.changePercent, locale, 1)} %
             </span>{' '}
             <span className="text-ink-secondary">
               ({formatDate(regression.previous.performedAt, locale)} →{' '}
@@ -150,7 +150,7 @@ export function AnalysisDeepDive() {
             </span>
           </p>
           <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
-            {t('flags.regressionNeutral')} {t('flags.threshold')}
+            {t('flags.regressionNeutral')} {t('intelligence.threshold', { value: formatNumber(regression.detectablePercent, locale, 1) })}
           </p>
         </div>
       )}

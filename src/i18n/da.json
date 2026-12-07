@@ -775,7 +775,6 @@
     "missing_context": "Detaljer ufuldstændige",
     "outlier": "Usædvanlig værdi — kontrollér venligst målingen",
     "efficiency_gain": "{{changePercent}} % mere ydelse ved {{rpeDelta}} point lavere oplevet anstrengelse",
-    "threshold": "En ændring regnes som markant fra 5 % i forhold til den forrige måling i samme test. Grænsen er fastsat, ikke udledt af data.",
     "regressionTitle": "Største tilbagegang",
     "regressionNeutral": "En tilbagegang nævnes her på samme måde som en fremgang. Den kan have mange årsager — dagsform, sygdom, en træningsblok med et andet fokus."
   },
@@ -868,7 +867,7 @@
     },
     "existing": {
       "title": "Eksisterende værdier",
-      "body": "Valgfrit. Har du resultater fra tidligere tests, kan du indtaste dem her — de går direkte ind i din profil med dagens dato.",
+      "body": "Valgfrit. Indtast tidligere testresultater med den oprindelige måledato.",
       "none": "Der er ingen tests med en enkelt værdi for dette valg.",
       "hint": "Kun tests med én målt værdi. Alt andet kan registreres senere med den fulde protokol.",
       "fromTable": "Fra et regneark",

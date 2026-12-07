@@ -129,6 +129,27 @@ test.describe('Schema', () => {
 })
 
 test.describe('Im Bildschirm', () => {
+  test('eine Satzkorrektur erhält die gemessene Player-Einheit im Tagebuch', async ({ page }) => {
+    await openGuest(page)
+    const day = '2026-01-05'
+    const at = `${day}T18:00:00.000Z`
+    const linked = { id: 'player-entry', kind: 'strength', durationMin: 37, rpe: 7, note: 'frei:Player' }
+    await page.evaluate(({ entry, linked, at }) => {
+      const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      store.athletes[0].workouts = [entry]
+      store.athletes[0].diary = [{ id: 'day-player', day: entry.day, sessions: [linked], note: '', createdAt: at, updatedAt: at }]
+      localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+    }, { entry: workout(day, 'bench_press', [[60, 8, 2]], { title: 'Player', diarySessionId: linked.id }), linked, at })
+    await page.goto('/training')
+    await page.getByRole('button', { name: /: Player$/ }).first().click()
+    await page.getByLabel('Satz 1: Gewicht').fill('65')
+    await page.getByRole('button', { name: 'Einheit speichern' }).click()
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0])
+    expect(saved.workouts[0].diarySessionId).toBe(linked.id)
+    expect(saved.workouts[0].exercises[0].sets[0].weightKg).toBe(65)
+    expect(saved.diary[0].sessions).toEqual([expect.objectContaining(linked)])
+  })
+
   test('eine Einheit ohne Tabelle: Übung suchen, Sätze antippen, e1RM sehen, speichern', async ({ page }) => {
     await openGuest(page)
     await page.goto('/training', { waitUntil: 'domcontentloaded' })

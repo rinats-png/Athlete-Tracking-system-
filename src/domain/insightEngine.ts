@@ -1,7 +1,7 @@
 import { getTest } from '@/data/testCatalog'
-import { changeReport, comparableResults, repeatedDecline } from '@/domain/change'
+import { changeReport, comparableResults } from '@/domain/change'
 import { overdueDecisions } from '@/domain/cockpit'
-import { assessQuality } from '@/domain/dataQuality'
+import { assessQuality, personalComparison } from '@/domain/dataQuality'
 import { completeness, toDay } from '@/domain/diary'
 import { recommendations, type Recommendation } from '@/domain/insights'
 import { loadSpike, loadSummary } from '@/domain/load'
@@ -292,26 +292,25 @@ const performancePr: InsightRule = {
  */
 const performanceRegression: InsightRule = {
   id: 'performance_regression',
-  version: '1.1.1',
+  version: '1.2.0',
   category: 'performance',
   severity: 'notice',
   cooldownDays: 21,
   evaluate: (ctx) => {
     const hits: RuleHit[] = []
-    for (const slug of new Set(ctx.results.map((r) => r.testSlug))) {
-      const test = getTest(slug)
-      const comparable = comparableResults(ctx.results, slug)
-      if (comparable.length === 0 || assessQuality(comparable[comparable.length - 1]).status !== 'valid') continue
-      const series = comparable.filter((r) => assessQuality(r).status === 'valid')
-      if (!test) continue
-      const decline = repeatedDecline(series, test.direction === 'lower_is_better')
+    const tomorrow = Date.parse(ctx.today) + 86_400_000
+    const snapshot = ctx.results.filter((r) => Date.parse(r.performedAt) < tomorrow)
+    for (const slug of new Set(snapshot.map((r) => r.testSlug))) {
+      const latest = comparableResults(snapshot, slug).at(-1)
+      if (!latest) continue
+      const { cohort, decline } = personalComparison(snapshot, latest)
       if (!decline) continue
       hits.push({
         subject: slug,
         values: { change: decline.changePercent, detectable: decline.detectablePercent },
         evidence: decline.recent.map((r) => ({ kind: 'result' as const, id: r.id, key: slug, value: r.score as number, day: r.performedAt.slice(0, 10) })),
         whyNow: 'two_declines_beyond_noise',
-        confidence: series.length >= 7 ? 0.8 : 0.6,
+        confidence: cohort.length >= 7 ? 0.8 : 0.6,
         link: { kind: 'test', target: slug },
       })
     }

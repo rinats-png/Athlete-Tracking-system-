@@ -775,7 +775,6 @@
     "missing_context": "Details incomplete",
     "outlier": "Unusual value — please verify the measurement",
     "efficiency_gain": "{{changePercent}} % more output at {{rpeDelta}} points lower perceived effort",
-    "threshold": "A change counts as marked from 5 % against the previous measurement of the same test. The threshold is set, not derived from the data.",
     "regressionTitle": "Largest decline",
     "regressionNeutral": "A decline is named here just as a improvement is. It can have many causes — daily form, illness, a training block with a different focus."
   },
@@ -868,7 +867,7 @@
     },
     "existing": {
       "title": "Existing values",
-      "body": "Optional. If you have results from earlier tests, enter them here — they go straight into your profile with today's date.",
+      "body": "Optional. Enter any past test results with their original measurement date.",
       "none": "There are no single-value tests for this selection.",
       "hint": "Only tests with a single measured value. Everything else can be recorded later with the full protocol.",
       "fromTable": "From a spreadsheet",

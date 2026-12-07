@@ -255,14 +255,22 @@ export function findOpenOccurrence(block: StoredTrainingBlock, sessionId: string
 export const MOVE_GRACE_DAYS = 14
 
 export type MoveError = 'unknown_occurrence' | 'done' | 'past' | 'out_of_range' | 'two_key' | 'nothing_changed' | 'bad_time'
-export type MoveWarning = 'key_adjacent' | 'event_close' | 'crowded' | 'outside_block'
+export type MoveWarning = 'key_adjacent' | 'event_close' | 'crowded' | 'outside_block' | 'overlap'
+
+/** Kalenderzeiten sind Ortszeiten. Über den Tagesindex reicht der Vergleich bis zum Folgetag. */
+function scheduledMinutes(day: string, time: string | null, duration: number | null): [number, number] | null {
+  if (!isTime(time) || duration == null || !Number.isFinite(duration) || duration <= 0) return null
+  const [hours, minutes] = time.split(':').map(Number)
+  const start = dayNum(day) * 1440 + hours * 60 + minutes
+  return [start, start + duration]
+}
 
 /**
  * Hinweise zu einem Zieltag, bevor jemand verschiebt — sie sperren nicht, sie
  * sagen, worauf zu achten ist: zwei harte Tage hintereinander, zu nah am
  * Wettkampf, ein voller Tag, ein Tag außerhalb des Blocks.
  */
-export function moveWarnings(block: StoredTrainingBlock, sessionId: string, planned: string, to: string): MoveWarning[] {
+export function moveWarnings(block: StoredTrainingBlock, sessionId: string, planned: string, to: string, time?: string | null): MoveWarning[] {
   const all = occurrences(block)
   const self = all.find((o) => o.session.id === sessionId && o.planned === planned)
   if (!self) return []
@@ -273,6 +281,11 @@ export function moveWarnings(block: StoredTrainingBlock, sessionId: string, plan
   if (block.eventDay && dayNum(to) <= dayNum(block.eventDay) && near(block.eventDay, self.session.highIntensity ? 2 : 0)) out.push('event_close')
   if (others.filter((o) => o.date === to).length >= 2) out.push('crowded')
   if (to < block.startDay || to > blockEndDay(block)) out.push('outside_block')
+  const slot = scheduledMinutes(to, time === undefined ? self.time : time, self.session.plannedDurationMin)
+  if (slot && others.some((o) => {
+    const other = scheduledMinutes(o.date, o.time, o.session.plannedDurationMin)
+    return other && slot[0] < other[1] && other[0] < slot[1]
+  })) out.push('overlap')
   return out
 }
 

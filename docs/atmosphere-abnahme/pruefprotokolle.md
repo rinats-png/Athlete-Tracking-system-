@@ -2,6 +2,37 @@
 
 App-Commit `9bc198d431d158727341a9be8fe00dde968bff45`. Erneute Prüfungen für die GitHub-Sicherung wurden an diesem Quellstand und am gebündelten Paket `index-BJYXrvd8.js` durchgeführt. Ältere Prüfbuilds und Vorher-Bilder bleiben mit ihrer tatsächlichen Herkunft bezeichnet. Tests verwenden synthetische Daten und beschränken den Netzwerkzugriff auf lokale Prüfserver.
 
+## Weiterentwicklung ab `f1d034f` · Security Gate
+
+Die Läufe [47694372257](https://github.com/rinats-png/Athlete-Tracking-system-/actions/runs/47694372257) und [47695770749](https://github.com/rinats-png/Athlete-Tracking-system-/actions/runs/47695770749) scheiterten bei `npm audit --audit-level=high`. Der zweite Runner meldete sechs mittlere, einen hohen und einen kritischen Befund. Build, Suche im Build und Browsertests wurden danach übersprungen.
+
+| Befund | Korrektur im Sperrdateistand |
+| --- | --- |
+| React Router 7.18.3 mit Befunden zu serverseitigem Rendering, Deserialisierung und HTML-Escaping | `react-router-dom` und `react-router` 7.18.7. [GHSA-2rq8-3rm6-2w8f](https://github.com/advisories/GHSA-2rq8-3rm6-2w8f) · [GHSA-qhgm-jj2j-75wj](https://github.com/advisories/GHSA-qhgm-jj2j-75wj) · [GHSA-mjj8-rxh9-q8f5](https://github.com/advisories/GHSA-mjj8-rxh9-q8f5) |
+| `cross-spawn` in der Workbox-/Glob-Kette, dazu Einträge für Glob und Minimatch | Workbox lädt unter 7.4.1 gezielt Glob 15.0.2. Diese Version benötigt `cross-spawn` nicht und zieht Minimatch 11.0.10. Der Override betrifft nur Workbox. [GHSA-w3gc-668g-rf8f](https://github.com/advisories/GHSA-w3gc-668g-rf8f) · [GHSA-c6wh-w8c3-cv3g](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g) · [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4) |
+| i18next 24.2.3 | Upgrade auf 26.7.2 innerhalb der Peer-Anforderungen der vorhandenen React-Anbindung. [GHSA-6jcc-5g8w-32mx](https://github.com/advisories/GHSA-6jcc-5g8w-32mx) |
+| Terser 5.51.2 | Reguläres Update der Sperrdatei auf 5.51.4. [GHSA-6jpm-p5cq-9q44](https://github.com/advisories/GHSA-6jpm-p5cq-9q44) |
+
+Das Gate behält `npm ci`, die Audit-Schwelle und sämtliche Schritte. Der Testschritt baut separat mit synthetischem Fixture-Host und Testschaltern für vorhandene Abläufe. Der Chromium-Runner sperrt die DNS-Auflösung dieses Hosts. Die geprüften Routen reagieren über Playwright-Fixtures. Das Auslieferungspaket und dessen Geheimnissuche liegen weiter vor diesem Testschritt. Glob bleibt gezielt übersteuert, bis Workbox eine gepatchte Version selbst zulässt. Ein späteres Workbox-Update soll den Override neu bewerten und den Offline-Start erneut prüfen.
+
+Eine frische Installation mit Node 22.23.5 und `npm ci` meldete `found 0 vulnerabilities` beim unveränderten Audit. Der lokale Vite-Build erzeugte einen Service Worker mit 420 Vorab-Cache-Einträgen für 414 eindeutige URLs. Ein Vergleich prüfte Kern-Assets und die bisherigen Ausnahmen für Testbilder, Modelle, MediaPipe und Sprachansagen. Die Geheimnissuche in Quelle und gebautem Paket war grün. Auf [GitHub](https://github.com/rinats-png/Athlete-Tracking-system-/actions/runs/47752577898) liefen nach der Korrektur Typprüfung, Sprachen, statische Richtlinienprüfung, Audit, Build und Geheimnissuche erfolgreich. Die Browser-Gesamtabnahme wird separat verfolgt.
+
+Die Läufe auf dem Produktbranch wurden wiederholt nach rund 30 Minuten abgebrochen, unter anderem [46478840045](https://github.com/rinats-png/Athlete-Tracking-system-/actions/runs/46478840045). Die Browsertests verteilen sich deshalb auf je zwei Shards für Desktop und Phone. Bei einem Fehler läuft die restliche Matrix weiter. Der bisherige Status `gate` entscheidet erst nach den statischen Sicherheitsprüfungen und allen vier Browserjobs. Sein Erfolg verlangt beide vollständigen Ergebnisse. [Workflow](../../.github/workflows/security-gate.yml)
+
+## Weiterentwicklung ab `f1d034f` · Funktionsregression
+
+| Paket | Ausgeführte Prüfung und Umfang |
+| --- | --- |
+| R01/R02 | 12 Chromium-Fälle mit bestehendem Wireformat gegen einen synthetischen Dienst und ein separater Chromium-Kontowechsel mitten im Abruf. Zusätzlich 18 Serien-/Store-Regressionsprüfungen und ein isoliertes PostgreSQL-16-Szenario mit vorhandenen Teamrichtlinien, Fremdzugriff, Widerruf und Versionsprädikat. [Sync-Vertrag und Prüfsetup](sync-vertrag.md) |
+| R03/R04/R07 | Im integrierten Build `index-TVPpnA0_.js` 6 von 6 Chromium-Fällen, darunter Judo, 5 km und HYROX bis zum Termin beziehungsweise Testprotokoll, Gerätesuche, Zielbestätigung und manuelle Plananpassung. Separat 16 Empfehlungs-/Ausrüstungs- und 39 Adaptions-/Kalender-/Bibliotheksfälle. |
+| R08 | 5 von 5 Chromium-Fällen am Vite-Build `index-Dlm4XEAo.js`, darunter konsistente Gegenläufigkeit über sechs Ansichten, Offline-Gerätewechsel und historischer Stichtag ohne später hinzugekommene Daten. |
+| R09 | Zehn Chromium-Fälle auf Phone und Desktop zu Monatsgrenze, Anbieterausfall, alter Edge-Antwort, Zeitüberschreitung und Widerruf während einer Antwort. Alle zehn bestanden mit abgefangenen Antworten. Ein tatsächlicher Aufruf des Anbieters war kein Bestandteil. |
+| R11–R14/R16 | Im integrierten Build 26 von 26 ausgewählte Chromium-Fälle über Kalender in Ortszeit, echte Überschneidung, Bibliothek, geplanten Abschluss, zweistufigen Start, Übungsauswahl und Offline-Wiederaufnahme. Separat bestand der Browserweg für Kopieren und Wiederherstellen einer Routine, ebenso der fehlgeschlagene Speicherzugriff mit erfolgreichem Retry ohne doppelten Eintrag. Die abschließende 8-von-8-Stichprobe prüfte zusätzlich die Tagebuchverknüpfung nach Satzkorrektur und den bestehenden automatischen Abgleich. |
+| R21/R25 | Für denselben Build `index-cs6B6y-o.js` bestanden nach Wiederholung korrigierter Test-Fixtures 30 unterschiedliche Browserfälle über Chromium Phone, Chromium Desktop und WebKit Phone. Geprüft wurden unfreigegebene Medien, Fokus, Gesten, unterbrochene Schließanimation, verzögerte Animation und beide Reduced-Motion-Einstellungen. |
+| R33 | Unabhängiger Vorherlauf 293 bestanden, vier Fehler und drei übersprungen. Fokussierte Wiederholungen prüften die Korrekturen und bestätigten auf der integrierten Fassung den geplanten Kraftstart, die Mehrfachauswahl und unterbrochenes Öffnen/Schließen. Details und verbleibende Reichweite stehen im [R33-Protokoll](r33-regression.md). |
+
+Die Prüfläufe überschneiden sich. Die Zahlen werden deshalb nicht addiert. Die statische Prüfung und der lokale Datenbanktest belegen keinen vollständigen Test mit realen Supabase-Konten. Die fachliche Medien-, Dosis- und Geräteabnahme bleibt gesondert sichtbar. [Arbeitsliste](offene-arbeit.md)
+
 ## Erneute Prüfung bei der GitHub-Sicherung
 
 - TypeScript mit `npm run lint`, alle acht Sprachprüfungen, statische Richtlinienprüfung und Geheimnissuche liefen erfolgreich am gesicherten Quellstand.

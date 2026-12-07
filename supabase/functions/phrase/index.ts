@@ -5,8 +5,8 @@
  * Funktion prüft, WER fragt (Token), OB das Konto die Stufe hat (Pro und
  * darüber, aus `entitlements`), OB noch Aufrufe im Monat übrig sind
  * (`ai_usage_bump`, 30), und reicht nur die bereinigten Fakten an den
- * Anbieter. Der Text geht zurück; ob er die Zahlen einhält, prüft der Client
- * mit dem Zahlenwächter — besteht er nicht, gilt die feste Vorlage.
+ * Anbieter. Im aktuellen Vertrag kommt eine geprüfte Reihenfolge zurück.
+ * Der Browser rendert aus ihr ausschließlich seine eigenen Textvorlagen.
  *
  * NIE im Protokoll und nie gespeichert: Fakten und Antworttext. Geheimnisse
  * (ANTHROPIC_API_KEY) liegen nur in der Umgebung der Funktion.
@@ -24,6 +24,7 @@ import { AI_CONSENT_VERSION, buildFactOrderPrompt, buildPrompt, FACT_ORDER_VERSI
 const env = (key: string): string => Deno.env.get(key) ?? ''
 
 const ORIGINS = allowedOrigins(env('APP_ORIGIN'))
+const UPSTREAM_TIMEOUT_MS = 8_000
 const json = (req: Request, body: unknown, status: number) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsFor(req, ORIGINS), 'Content-Type': 'application/json' } })
 
@@ -89,19 +90,22 @@ Deno.serve(async (req: Request) => {
   if (calls == null) return json(req, { error: 'limit_reached', limit: MONTHLY_LIMIT }, 429)
 
   const { system, user } = structured ? buildFactOrderPrompt(body.kind, body.locale, facts) : buildPrompt(body.kind, body.locale, facts)
-  let upstream: Response
+  let result: unknown
   try {
-    upstream = await fetch(`${baseUrl.replace(/\/$/, '')}/v1/messages`, {
+    const upstream = await fetch(`${baseUrl.replace(/\/$/, '')}/v1/messages`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
       body: JSON.stringify({ model, max_tokens: 300, system, messages: [{ role: 'user', content: user }] }),
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
     })
+    if (!upstream.ok) return json(req, { error: 'upstream_failed' }, 502)
+    result = await upstream.json()
   } catch {
     return json(req, { error: 'upstream_unavailable' }, 502)
   }
-  if (!upstream.ok) return json(req, { error: 'upstream_failed' }, 502)
-  const result = (await upstream.json()) as { content?: { type?: string; text?: string }[] }
-  const text = (result.content ?? []).filter((c) => c.type === 'text').map((c) => c.text ?? '').join(' ').trim()
+  const content = (result as { content?: unknown } | null)?.content
+  if (!Array.isArray(content)) return json(req, { error: 'upstream_failed' }, 502)
+  const text = content.flatMap((item) => item?.type === 'text' && typeof item.text === 'string' ? [item.text] : []).join(' ').trim()
   if (!text || text.length > 1200) return json(req, { error: 'upstream_failed' }, 502)
   if (structured) {
     let selection: unknown

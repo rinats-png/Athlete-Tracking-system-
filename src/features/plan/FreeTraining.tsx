@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useLocale } from '@/features/shared/useLocale'
@@ -9,6 +9,7 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { Thumb } from '@/components/ui/PhotoCard'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useAppData } from '@/lib/store/AppDataProvider'
+import { newId } from '@/lib/store/localStore'
 import { readActiveWorkout } from '@/lib/activeWorkout'
 import { planMode } from '@/domain/planMode'
 import { librarySession } from '@/domain/library'
@@ -19,15 +20,16 @@ import { routineTemplateSchema } from '@/lib/store/routineTemplateSchema'
 import { RoutinePlayer, routineBlockTitle, workoutPresetKey } from './RoutinePlayer'
 import type { SetLogEntry } from '@/domain/setLog'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
-import { goalImage, libraryExerciseImage } from '@/data/visuals'
+import { goalImage } from '@/data/visuals'
 import { useLibrary, usePlanWeeks } from '@/features/library/useLibrary'
 import { UnreviewedBanner } from '@/features/library/bits'
+import { RoutineExercisePicker } from '@/features/plan/RoutineExercisePicker'
 import { SetLogger, type SetLoggerState, type Swap } from '@/features/plan/SetLogger'
 import { useWorkoutSession } from '@/features/workout/useWorkoutSession'
 import { WorkoutConflict } from '@/features/workout/WorkoutConflict'
 import type { SummaryState } from '@/features/workout/WorkoutSummaryScreen'
 import { TimedBlockResults } from '@/features/workout/TimedBlockResults'
-import { measuredMinutes } from '@/domain/activeWorkout'
+import { measuredMinutes, workoutElapsedS } from '@/domain/activeWorkout'
 import { formatClock } from '@/domain/workoutClock'
 import { summarizeSession } from '@/domain/workoutSummary'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
@@ -53,7 +55,7 @@ import './terra-planning.css'
  * Trainingslog bleibt eine Frage der Stufe. Danach die Zusammenfassung.
  */
 const field = 'mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]'
-const freeId = () => `free-${Date.now().toString(36)}`
+const freeId = () => `free-${newId()}`
 const off = () => planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off'
 
 export function FreeCatalogScreen() {
@@ -139,7 +141,8 @@ export function FreeBuildScreen() {
   const [savedId, setSavedId] = useState<string | null>(null)
   const [announce, setAnnounce] = useState('')
   const [removedBlock, setRemovedBlock] = useState<{ index: number; block: RoutineBlockDraft } | null>(null)
-  const [query, setQuery] = useState('')
+  const [removedTemplate, setRemovedTemplate] = useState<RoutineTemplate | null>(null)
+  const [pickerOpen, setPickerOpen] = useState(false)
   const [removed, setRemoved] = useState<{ exercise: FreePick; index: number } | null>(null)
   const [dragging, setDragging] = useState<string | null>(null)
   const block = blocks[selection]
@@ -150,7 +153,7 @@ export function FreeBuildScreen() {
   }
   const choose = (index: number) => {
     setSelection(index)
-    setQuery('')
+    setPickerOpen(false)
     setRemoved(null)
   }
   const addBlock = (format: string) => {
@@ -202,6 +205,21 @@ export function FreeBuildScreen() {
     setAnnounce('')
     setRemovedBlock(null)
   }
+  const duplicateTemplate = (template: RoutineTemplate) => {
+    const saved = saveRoutine({ ...template, id: freeId(), title: t('atmosphereWorkout.copyName', { name: template.title }).slice(0, 60) })
+    setAnnounce(t(saved ? 'atmosphereWorkout.saved' : 'atmosphereWorkout.templateError'))
+  }
+  const deleteTemplate = (template: RoutineTemplate) => {
+    if (!removeRoutine(template.id)) return setAnnounce(t('atmosphereWorkout.templateError'))
+    setRemovedTemplate(template)
+    if (template.id === savedId) setSavedId(null)
+  }
+  const undoTemplate = () => {
+    if (!removedTemplate) return
+    if (!saveRoutine(removedTemplate)) return setAnnounce(t('atmosphereWorkout.templateError'))
+    setRemovedTemplate(null)
+    setAnnounce(t('atmosphereWorkout.saved'))
+  }
   const extraIntervalTasks = blocks.some((item) => item.kind === 'clock' && item.spec.kind === 'emom'
     && item.intervalTasks?.slice(normalizeClock(item.spec).rounds).some((task) => task.trim()))
   const draft = { title, blocks: blocks.map((item) => {
@@ -230,12 +248,6 @@ export function FreeBuildScreen() {
     setSavedId(candidate.data.id)
     setAnnounce(t('atmosphereWorkout.saved'))
   }
-  const hits = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    if (!exercises || q.length < 2) return []
-    return exercises.filter((e) => e.name.toLowerCase().includes(q) && !picks.some((p) => p.exerciseId === e.id)).slice(0, 8)
-  }, [exercises, query, picks])
-
   if (off()) return <EmptyState title={t('plan.title')} body={t('plan.off')} />
 
   const update = (i: number, patch: Partial<FreePick>) => setPicks((entries) => entries.map((p, j) => j === i ? { ...p, ...patch } : p))
@@ -284,16 +296,21 @@ export function FreeBuildScreen() {
           </li>)}
         </ol>
       </details>}
-      {routines.length > 0 && <Panel className="mb-4" data-testid="routine-templates">
+      {(routines.length > 0 || removedTemplate) && <Panel className="mb-4" data-testid="routine-templates">
         <PanelHeader title={t('atmosphereWorkout.templates')} />
         <ul className="divide-y divide-line px-4 pb-4">
           {routines.map((item) => <li key={item.id} className="flex flex-wrap items-center gap-2 py-2">
             <span className="min-w-0 flex-1 font-semibold">{item.title}</span>
             <Button type="button" onClick={() => start(item)}>{t('free.start')}</Button>
             <Button type="button" variant="ghost" onClick={() => edit(item)}>{t('atmosphereWorkout.edit')}</Button>
-            <Button type="button" variant="ghost" aria-label={`${t('free.remove')} ${item.title}`} onClick={() => { removeRoutine(item.id); if (item.id === savedId) setSavedId(null) }}><X size={16} aria-hidden /></Button>
+            <Button type="button" variant="ghost" aria-label={`${t('atmosphereWorkout.copyTemplate')}: ${item.title}`} onClick={() => duplicateTemplate(item)}><Copy size={16} aria-hidden /></Button>
+            <Button type="button" variant="ghost" aria-label={`${t('free.remove')} ${item.title}`} onClick={() => deleteTemplate(item)}><X size={16} aria-hidden /></Button>
           </li>)}
         </ul>
+        {removedTemplate && <div role="status" className="mx-4 mb-4 flex flex-wrap items-center justify-between gap-2 rounded-md bg-surface-raised px-3 text-sm">
+          <span>{t('terraPlanning.removed', { exercise: removedTemplate.title })}</span>
+          <Button type="button" variant="ghost" onClick={undoTemplate} data-testid="routine-template-undo">{t('terraPlanning.undo')}</Button>
+        </div>}
       </Panel>}
       <Panel className="mb-4">
         <div className="space-y-3 px-4 py-4">
@@ -351,34 +368,13 @@ export function FreeBuildScreen() {
           </div>}
         </div>
       </Panel>}
-      {block?.kind === 'strength' && <div className="planning-pair mb-4">
-        <Panel>
-          <div className="space-y-3 px-4 py-4">
-            <label className="block text-[13px]">
-              <span className="label-tag">{t('free.search')}</span>
-              <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} disabled={picks.length >= MAX_FREE_EXERCISES} data-testid="free-search" className={field} />
-            </label>
-            {!exercises && <p role="status" className="text-sm text-ink-secondary">{t(exerciseError ? 'terraPlanning.plansUnavailable' : 'lib.loading')}</p>}
-            {exercises && query.trim().length >= 2 && hits.length === 0 && <p role="status" className="text-sm text-ink-secondary">{t('exlib.none')}</p>}
-            {hits.length > 0 && (
-              <ul className="divide-y divide-line rounded-md border border-line" data-testid="free-hits">
-                {hits.map((e) => (
-                  <li key={e.id}>
-                    <button type="button" onClick={() => { setPicks([...picks, { exerciseId: e.id, name: e.name, sets: 3, reps: null }]); setQuery('') }} data-testid={`free-add-${e.id}`} className="flex min-h-12 w-full items-center gap-3 px-3 py-1.5 text-left text-[14px]">
-                      <Thumb src={libraryExerciseImage(e.id)} className="size-9" />
-                      <span className="min-w-0 flex-1 truncate">{e.name}</span>
-                      <Plus size={16} aria-hidden className="text-accent-text" />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </Panel>
-
-        <Panel data-testid="free-picks">
+      {block?.kind === 'strength' && <>
+        <Panel data-testid="free-picks" className="mb-4">
           <PanelHeader title={t('free.exercises')} />
           <div className="px-4 pb-4">
+            <Button type="button" onClick={() => setPickerOpen(true)} disabled={picks.length >= MAX_FREE_EXERCISES} data-testid="free-open-picker" className="mb-3">
+              <Plus size={16} aria-hidden />{t('routineExercisePicker.title')}
+            </Button>
             {picks.length === 0 && <p className="text-[14px] text-ink-secondary">{t('free.empty')}</p>}
             <ul className="divide-y divide-line">
               {picks.map((p, i) => (
@@ -421,7 +417,13 @@ export function FreeBuildScreen() {
             )}
           </div>
         </Panel>
-      </div>}
+        {pickerOpen && <RoutineExercisePicker exercises={exercises} loadError={exerciseError} addedIds={picks.map((entry) => entry.exerciseId)} slots={MAX_FREE_EXERCISES - picks.length}
+          onClose={() => setPickerOpen(false)} onAdd={(selected) => {
+            setPicks((entries) => [...entries, ...selected.filter((item) => !entries.some((entry) => entry.exerciseId === item.id))
+              .slice(0, MAX_FREE_EXERCISES - entries.length).map((item) => ({ exerciseId: item.id, name: item.name, sets: 3, reps: null }))])
+            setPickerOpen(false)
+          }} />}
+      </>}
       <div className="planning-builder-actions panel">
         <p className="text-sm text-ink-secondary" role="status">{announce || t('atmosphereWorkout.blocks')} <span className="readout text-ink">{blocks.length}/{MAX_ROUTINE_BLOCKS}</span></p>
         <Button type="button" onClick={persist} disabled={!valid} data-testid="routine-save-template" variant="outline">{t('atmosphereWorkout.saveTemplate')}</Button>
@@ -458,6 +460,8 @@ function LegacyFreePlayerScreen() {
   const [log, setLog] = useState<{ sets: SetLogEntry[]; swaps: Swap[] }>({ sets: [], swaps: [] })
   const [minutes, setMinutes] = useState<number | null>(null)
   const [rpe, setRpe] = useState<number | null>(null)
+  const [saveError, setSaveError] = useState(false)
+  const saving = useRef(false)
   const [card] = useState(startWithCard)
   const run = useWorkoutSession({ kind: 'free', title: session ? sessionName(session, t) : '', path: session ? '/plan/frei' : null, data: session ? { session } : undefined, instanceId: session?.id })
 
@@ -465,13 +469,20 @@ function LegacyFreePlayerScreen() {
   if (!session) return <EmptyState title={t('free.eyebrow')} body={t('free.lost')} action={<Link to="/plan/start" className="inline-flex min-h-11 items-center text-accent-text underline">{t('start.title')}</Link>} />
 
   const save = () => {
-    if (rpe == null || run.conflict) return
-    const today = new Date().toISOString().slice(0, 10)
-    const durationMin = Math.min(600, Math.max(1, minutes ?? (run.workout ? measuredMinutes(run.workout, Date.now()) : 30)))
+    if (rpe == null || run.conflict || !run.workout || saving.current) return
+    saving.current = true
+    const now = new Date()
+    const today = now.toISOString().slice(0, 10)
+    const durationMin = Math.min(600, Math.max(1, Math.round(minutes ?? measuredMinutes(run.workout, now.getTime()))))
     const summary = summarizeSession(log.sets, workouts, (id) => REGISTRY_TO_LEGACY[id])
-    logFreeSession({ day: today, title: sessionName(session, t), durationMin, rpe, kind: diaryKindOf(session.primaryIntent), sets: log.sets })
+    if (!logFreeSession({ day: today, title: sessionName(session, t), durationMin, rpe, kind: diaryKindOf(session.primaryIntent), sets: log.sets })) {
+      setSaveError(true)
+      saving.current = false
+      return
+    }
     run.clear()
-    const state: SummaryState = { title: sessionName(session, t), kind: 'strength', durationMin, rpe, hr: null, summary, distanceM: null, rounds: null, back: '/plan' }
+    const state: SummaryState = { title: sessionName(session, t), kind: 'strength', durationMin, elapsedS: minutes == null ? workoutElapsedS(run.workout, now.getTime()) : undefined,
+      manualDuration: minutes != null, rpe, hr: null, summary, distanceM: null, rounds: null, back: '/plan' }
     navigate('/plan/fertig', { state })
   }
 
@@ -530,7 +541,8 @@ function LegacyFreePlayerScreen() {
               ))}
             </div>
           </div>
-          <button type="button" data-testid="free-save" disabled={rpe == null || !!run.conflict} onClick={save} className="terra-stage-primary">
+          {saveError && <p role="alert" data-testid="free-save-error" className="text-sm font-semibold text-warning">{t('atmosphereWorkout.saveError')}</p>}
+          <button type="button" data-testid="free-save" disabled={rpe == null || !!run.conflict || !run.workout} onClick={save} className="terra-stage-primary">
             {t('free.save')}
           </button>
         </div>

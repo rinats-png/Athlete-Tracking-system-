@@ -20,8 +20,11 @@ import { newId } from '@/lib/store/localStore'
 import type { StoredResult } from '@/lib/store/localStore'
 import { ageFromBirthDate } from '@/lib/format'
 import { ageClass } from '@/domain/ageClass'
-import { actionableTests, DEFAULT_RETEST_DAYS, nextTests } from '@/domain/nextTest'
+import { DEFAULT_RETEST_DAYS, nextTests, recommendFieldTests } from '@/domain/nextTest'
 import { buildDiagnosticProfile, type RankedTest } from '@/domain/diagnosticProfile'
+import { ProcedureDetails } from '@/features/tests/ProcedurePanel'
+import { EquipmentFilter } from '@/features/tests/EquipmentFilter'
+import { TestRecommendationEmpty, TestRecommendationNotes } from '@/features/tests/TestRecommendationNotes'
 import { parseCsv, previewImport, suggestRoles } from '@/lib/csvImport'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
@@ -98,7 +101,7 @@ interface Draft {
 }
 
 function firstTestSuggestions(draft: Draft, results: StoredResult[], reminderIntervalDays: Record<string, number> = {}) {
-  return actionableTests(nextTests({
+  return recommendFieldTests(nextTests({
     disciplineId: draft.disciplineId,
     additionalDisciplineIds: draft.additionalDisciplineIds,
     goalKey: draft.goalKey,
@@ -106,7 +109,7 @@ function firstTestSuggestions(draft: Draft, results: StoredResult[], reminderInt
     birthDate: draft.birthDate || null,
     reminderIntervalDays,
     results,
-  }), draft.context.testGear)
+  }), draft.context)
 }
 
 export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
@@ -234,7 +237,7 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
       return
     }
     if (step === 'rhythm') {
-      const slugs = firstTestSuggestions(draft, data.results).map((entry) => entry.slug)
+      const slugs = firstTestSuggestions(draft, data.results).options.map((entry) => entry.slug)
       const intervals: Record<string, number> = { ...data.profile.reminderIntervalDays }
       for (const slug of slugs) intervals[slug] = draft.retestDays
       saveProfile({
@@ -494,10 +497,19 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
               {t('onboarding.equipment.hint')}
             </p>
             {contextError && <p role="alert" className="text-sm text-critical">{t('storage.blocked')}</p>}
-            <Button type="button" size="sm" onClick={() => patch({
-              presets: [],
-              context: { ...draft.context, testGear: null, trainingGear: null },
-            })}>{t('atmosphere.context.unspecified')}</Button>
+            <EquipmentFilter
+              owned={new Set(draft.context.testGear)}
+              known={draft.context.testGear != null}
+              locale={lang}
+              onChange={(owned) => patch({
+                presets: [],
+                context: { ...draft.context, ...updateTestGear([...owned], draft.context.trainingGear ?? []) },
+              })}
+              onUnspecify={() => patch({
+                presets: [],
+                context: { ...draft.context, testGear: null, trainingGear: null },
+              })}
+            />
             <details className="rounded-md border border-line p-3">
               <summary className="min-h-11 cursor-pointer py-2 text-sm font-medium">{t('atmosphere.context.title')}</summary>
               <TrainingContextFields value={draft.context} onChange={(context) => patch({ context: { ...draft.context, ...context } })} />
@@ -840,8 +852,9 @@ function PlanStep({
     birthDate: draft.birthDate || null,
     results: data.results,
   })
-  const first = firstTestSuggestions(draft, data.results, data.profile.reminderIntervalDays)[0]
-  const firstEntry = profile.ranked.find((entry) => entry.slug === first?.slug)
+  const { options, constraints } = firstTestSuggestions(draft, data.results, data.profile.reminderIntervalDays)
+  const first = options[0]
+  const firstTest = first ? getTest(first.slug) : null
 
   const leave = (path: string) => {
     // Der Schrittstand geht zurück auf null: ein erneuter Durchlauf soll
@@ -851,7 +864,7 @@ function PlanStep({
   }
 
   const startAssessment = () => {
-    if (!first) return
+    if (!firstTest) return
     const id = newId()
     const today = new Date().toISOString().slice(0, 10)
     saveAssessment({
@@ -860,7 +873,7 @@ function PlanStep({
       batterySlug: null,
       performedOn: today,
       status: 'in_progress',
-      plannedTestSlugs: [first.slug],
+      plannedTestSlugs: [firstTest.slug],
       readiness: null,
       nextAssessmentOn: null,
       createdAt: new Date().toISOString(),
@@ -869,14 +882,11 @@ function PlanStep({
     leave(`/diagnostik/${id}`)
   }
 
-  const row = (entry: RankedTest, position?: number) => {
+  const row = (entry: RankedTest) => {
     const test = getTest(entry.slug)
     if (!test) return null
     return (
       <li key={entry.slug} className="flex items-start gap-3 border-b border-line px-4 py-3 last:border-0">
-        {position != null && (
-          <span className="readout w-6 shrink-0 text-[20px] leading-none text-accent-text">{position}</span>
-        )}
         <div className="min-w-0">
           <p className="font-medium">{pick(test.name, lang)}</p>
           <p className="mt-0.5 text-[12px] text-ink-muted">
@@ -908,12 +918,15 @@ function PlanStep({
           <>
             <section className="panel mineral-surface" data-testid="onboarding-next-action">
               <h2 className="label-tag border-b border-line px-4 py-3">{t('athleteToday.next.title')}</h2>
-              {first && firstEntry ? (
+              {first && firstTest ? (
                 <>
-                  <ul>{row(firstEntry)}</ul>
-                  <p className="border-t border-line px-4 py-3 text-sm text-ink-secondary">{t(`overview.reasons.${first.reasons[0]}`)}</p>
+                  <div className="space-y-2 px-4 py-3">
+                    <h3 className="text-xl font-semibold">{pick(firstTest.name, lang)}</h3>
+                    <TestRecommendationNotes test={firstTest} suggestion={first} context={draft.context} goalKey={draft.goalKey} />
+                  </div>
+                  <ProcedureDetails test={firstTest} />
                 </>
-              ) : <p className="px-4 py-3 text-sm text-ink-secondary">{t('atmosphere.context.noTest')}</p>}
+              ) : <div className="px-4 py-3"><TestRecommendationEmpty constraints={constraints} /></div>}
             </section>
             {profile.ranked.length > 1 && (
               <details className="panel">
@@ -946,7 +959,7 @@ function PlanStep({
             <Button
               variant="primary"
               onClick={startAssessment}
-              disabled={!first}
+              disabled={!firstTest}
             >
               {t('onboarding.plan.startFirst')}
               <ArrowRight size={15} aria-hidden />

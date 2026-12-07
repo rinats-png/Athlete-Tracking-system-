@@ -1,4 +1,5 @@
 import type { StoredAthlete, StoredDecision, StoredDiaryEntry, StoredMeal, StoredWorkout } from '@/lib/store/localStore'
+import { parseSeriesEntry } from '@/lib/store/schema'
 
 /**
  * Zeitreihen neben dem Dokument — die reine Logik, ohne Netz.
@@ -23,10 +24,8 @@ import type { StoredAthlete, StoredDecision, StoredDiaryEntry, StoredMeal, Store
  * Stand. Wer am Abend auf dem Telefon Schlaf eintraegt und am Morgen am
  * Rechner das Gewicht, will beides sehen, nicht eine Rueckfrage.
  *
- * LOESCHEN: Ein Eintrag, der beim letzten Abgleich auf dem Server war und
- * jetzt lokal fehlt, wurde lokal geloescht — er bekommt einen Grabstein.
- * Dafuer braucht es keine lokale Loeschliste: der Vergleich mit dem
- * Serverstand seit dem letzten Abgleich sagt es.
+ * Löschabsichten kommen ausschließlich aus einer lokalen Bearbeitung.
+ * Fehlende Einträge können auf einem Gerät schlicht noch nicht vorliegen.
  */
 
 export type SeriesKind = 'diary' | 'workout' | 'decision' | 'meal'
@@ -41,6 +40,13 @@ export interface SeriesRow {
   device_id?: string
   updated_at?: string
   deleted_at?: string | null
+}
+
+export type SeriesEntryKey = Pick<SeriesRow, 'athlete_id' | 'kind' | 'entry_id'>
+export type RemovedSeriesEntry = SeriesEntryKey & { day: string }
+
+export function seriesEntryKey(row: SeriesEntryKey): string {
+  return JSON.stringify([row.athlete_id, row.kind, row.entry_id])
 }
 
 type SeriesEntry = StoredDiaryEntry | StoredWorkout | StoredDecision | StoredMeal
@@ -101,12 +107,16 @@ export const ATHLETE_DOCUMENT_SCHEMA_VERSION = 48
  * Das Serverdokument behält das Format der vorigen ausgelieferten App.
  * Der lokale Schemawechsel enthält nur gerätegebundene Funktionen.
  */
-export function stripSeries(athlete: StoredAthlete) {
+export function withoutLocalTraining(athlete: StoredAthlete) {
   const {
     benchmarks: _benchmarks, competitionLab: _competitionLab,
     routines: _routines, routineHistory: _routineHistory, trainingContext: _trainingContext, ...document
-  } = stripHealth({ ...athlete, diary: [], workouts: [], decisions: [], meals: [], activities: [] })
+  } = athlete
   return document
+}
+
+export function stripSeries(athlete: StoredAthlete) {
+  return withoutLocalTraining(stripHealth({ ...athlete, diary: [], workouts: [], decisions: [], meals: [], activities: [] }))
 }
 
 /** Alle Zeilen eines Athleten, so wie sie lokal liegen. */
@@ -120,34 +130,36 @@ export function seriesRows(athlete: StoredAthlete, deviceId = ''): SeriesRow[] {
   return rows
 }
 
-/**
- * Welche Zeilen zu schreiben sind.
- *
- *   upserts     lokale Eintraege mit updatedAt NACH dem letzten Abgleich
- *               (oder alle, wenn es noch keinen gab)
- *   tombstones  Zeilen, die der Server VOR dem letzten Abgleich hatte und
- *               die lokal fehlen — also lokal geloescht wurden. Zeilen, die
- *               der Server NACH dem letzten Abgleich bekam und die lokal
- *               fehlen, sind neu von einem anderen Geraet: die kommen beim
- *               Holen herein, nicht auf den Friedhof.
- */
+/** Die Löschungen eines bestätigten lokalen Bearbeitungsschritts. */
+export function removedSeries(before: StoredAthlete, after: StoredAthlete): RemovedSeriesEntry[] {
+  const removed: RemovedSeriesEntry[] = []
+  for (const kind of SERIES_KINDS) {
+    const previous = listOf(before, kind)
+    const current = listOf(after, kind)
+    if (previous === current || previous.length === 0) continue
+    const kept = new Set(current.map((entry) => entry.id))
+    for (const entry of previous) {
+      if (!kept.has(entry.id)) removed.push({ athlete_id: before.id, kind, entry_id: entry.id, day: dayOf(kind, entry) })
+    }
+  }
+  return removed
+}
+
+/** Lokale Änderungen seit Beginn des letzten erfolgreichen Schreibens. */
 export function planSeriesPush(
   athlete: StoredAthlete,
-  remote: SeriesRow[],
   lastSyncedAt: string | null,
   deviceId = '',
-): { upserts: SeriesRow[]; tombstones: { kind: SeriesKind; entry_id: string }[] } {
-  const local = seriesRows(athlete, deviceId)
-  const localIds = new Set(local.map((r) => `${r.kind}:${r.entry_id}`))
-  const upserts = local.filter((r) => {
-    const updatedAt = (r.payload as { updatedAt?: string }).updatedAt
-    return lastSyncedAt == null || typeof updatedAt !== 'string' || updatedAt > lastSyncedAt
+): SeriesRow[] {
+  const since = lastSyncedAt == null ? Number.NaN : Date.parse(lastSyncedAt)
+  return seriesRows(athlete, deviceId).filter((row) => {
+    const updatedAt = payloadTime(row.payload)
+    return !Number.isFinite(since) || !Number.isFinite(updatedAt) || updatedAt >= since
   })
-  const tombstones = remote
-    .filter((r) => r.athlete_id === athlete.id && !r.deleted_at && !localIds.has(`${r.kind}:${r.entry_id}`))
-    .filter((r) => lastSyncedAt != null && typeof r.updated_at === 'string' && r.updated_at <= lastSyncedAt)
-    .map((r) => ({ kind: r.kind, entry_id: r.entry_id }))
-  return { upserts, tombstones }
+}
+
+export function payloadTime(payload: Record<string, unknown>): number {
+  return typeof payload.updatedAt === 'string' ? Date.parse(payload.updatedAt) : Number.NaN
 }
 
 /**
@@ -167,35 +179,26 @@ export function mergeSeries(athlete: StoredAthlete, rows: SeriesRow[]): { athlet
   for (const kind of SERIES_KINDS) {
     const incoming = rows.filter((r) => r.athlete_id === athlete.id && r.kind === kind)
     if (incoming.length === 0) continue
-    let list = listOf(next, kind)
+    const list = new Map(listOf(next, kind).map((entry) => [entry.id, entry]))
     let touched = false
     for (const row of incoming) {
-      const index = list.findIndex((e) => e.id === row.entry_id)
       if (row.deleted_at) {
-        if (index >= 0) {
-          list = list.filter((e) => e.id !== row.entry_id)
+        if (list.delete(row.entry_id)) {
           touched = true
           changed += 1
         }
         continue
       }
-      const entry = row.payload as unknown as SeriesEntry
-      if (!entry || typeof entry !== 'object' || (entry as { id?: string }).id !== row.entry_id) continue
-      if (index < 0) {
-        list = [...list, entry]
-        touched = true
-        changed += 1
-        continue
-      }
-      const mine = (list[index] as { updatedAt?: string }).updatedAt ?? ''
-      const theirs = (entry as { updatedAt?: string }).updatedAt ?? ''
-      if (theirs > mine) {
-        list = list.map((e, i) => (i === index ? entry : e))
+      const entry = parseSeriesEntry(kind, row.payload)
+      if (!entry || entry.id !== row.entry_id || dayOf(kind, entry) !== row.day) continue
+      const local = list.get(row.entry_id)
+      if (!local || Date.parse(entry.updatedAt) > Date.parse(local.updatedAt)) {
+        list.set(row.entry_id, entry)
         touched = true
         changed += 1
       }
     }
-    if (touched) next = withList(next, kind, list)
+    if (touched) next = withList(next, kind, [...list.values()])
   }
   return { athlete: next, changed }
 }

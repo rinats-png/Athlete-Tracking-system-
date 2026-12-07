@@ -19,7 +19,7 @@ export type ResultField = 'rounds' | 'repsPerRound' | 'extraReps' | 'distanceM'
  * Oder Verwerfen. Die Dauer ist die gemessene; sie steht oben.
  */
 export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fields = [], initial, measured = [], scoring, details }: {
-  onSave: (rpe: number, extra: FinishWorkoutResult) => void
+  onSave: (rpe: number, extra: FinishWorkoutResult) => boolean | void
   onDiscard: () => void
   onCancel: () => void
   /** Name der Einheit über der Überschrift. */
@@ -37,6 +37,7 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
   const { t } = useTranslation()
   const [rpe, setRpe] = useState<number | null>(null)
   const [confirmDiscard, setConfirmDiscard] = useState(false)
+  const [saveError, setSaveError] = useState(false)
   const [result, setResult] = useState<WorkoutResult>(() => clampResult({ ...EMPTY_RESULT, ...initial }))
   const [note, setNote] = useState('')
   const [outcome, setOutcome] = useState<TimedBlockOutcome>('unscored')
@@ -141,7 +142,10 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
           <span className="sr-only">{t('stage.result.note')}</span>
           <textarea value={note} maxLength={150} rows={2} onChange={(e) => setNote(e.target.value)} placeholder={t('stage.result.note')} data-testid="finish-note" className="block w-full rounded-2xl border border-line bg-surface-raised px-4 py-3 text-[15px]" />
         </label>
-        <button type="button" disabled={rpe == null} onClick={() => rpe != null && onSave(rpe, { result, note: note.trim(), outcome: scoring ? outcome : undefined })} data-testid="finish-save" className="terra-stage-primary mt-4">{t('workout.save')}</button>
+        {saveError && <p role="alert" className="mt-3 text-sm font-semibold text-warning">{t('atmosphereWorkout.saveError')}</p>}
+        <button type="button" disabled={rpe == null} onClick={() => {
+          if (rpe != null) setSaveError(onSave(rpe, { result, note: note.trim(), outcome: scoring ? outcome : undefined }) === false)
+        }} data-testid="finish-save" className="terra-stage-primary mt-4">{t('workout.save')}</button>
         <div className="mt-2 flex justify-between gap-2">
           <button type="button" onClick={onCancel} data-testid="finish-continue" className="min-h-11 px-2 text-[14px] text-ink-secondary">{t('workout.continue')}</button>
           {confirmDiscard ? (

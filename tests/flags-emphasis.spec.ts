@@ -1,10 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { openDemo } from "./helpers";
-import {
-  SIGNIFICANT_CHANGE_PERCENT,
-  flagsFor,
-  largestRegression,
-} from "../src/domain/flags";
+import { flagsFor, largestRegression } from "../src/domain/flags";
 import { allEmphasis, emphasisConfidence, emphasisFor } from "../src/domain/emphasis";
 import { testsForDimension } from "../src/domain/insights";
 import { PERFORMANCE_DIMENSIONS } from "../src/types/domain";
@@ -42,6 +38,8 @@ const result = (
     ...over,
   }) as StoredResult;
 
+const steady = (slug: string, value: number) => [1, 2, 3, 4, 5].map((day) => result(slug, `2026-01-0${day}`, value));
+
 test.describe("Markierungen", () => {
   test("die erste Messung wird als solche markiert, nicht bewertet", () => {
     const first = result("back_squat_1rm", "2026-01-01", 150);
@@ -55,10 +53,10 @@ test.describe("Markierungen", () => {
 
   test("eine deutliche Verbesserung wird mit ihrem Beleg genannt", () => {
     const history = [
-      result("back_squat_1rm", "2026-01-01", 150, { id: "a" }),
+      ...steady("back_squat_1rm", 150),
       result("back_squat_1rm", "2026-03-01", 165, { id: "b" }),
     ];
-    const flag = flagsFor(history[1], history).find(
+    const flag = flagsFor(history.at(-1)!, history).find(
       (f) => f.kind === "significant_improvement",
     );
     expect(flag?.values.changePercent).toBe(10);
@@ -66,30 +64,26 @@ test.describe("Markierungen", () => {
 
   test("eine Verschlechterung wird genauso benannt wie eine Verbesserung", () => {
     const history = [
-      result("back_squat_1rm", "2026-01-01", 165, { id: "a" }),
+      ...steady("back_squat_1rm", 165),
       result("back_squat_1rm", "2026-03-01", 150, { id: "b" }),
     ];
-    const kinds = flagsFor(history[1], history).map((f) => f.kind);
+    const kinds = flagsFor(history.at(-1)!, history).map((f) => f.kind);
     expect(kinds).toContain("significant_regression");
     expect(kinds).not.toContain("personal_best");
   });
 
-  test("knapp unter der Schwelle wird nichts gemeldet", () => {
-    const history = [
-      result("back_squat_1rm", "2026-01-01", 100, { id: "a" }),
-      result("back_squat_1rm", "2026-03-01", 104, { id: "b" }),
-    ];
-    expect(SIGNIFICANT_CHANGE_PERCENT).toBe(5);
-    const kinds = flagsFor(history[1], history).map((f) => f.kind);
+  test("eine Änderung innerhalb der eigenen Schwankung wird nicht als deutlich gemeldet", () => {
+    const history = [100, 103, 99, 102, 100, 104].map((score, i) => result("back_squat_1rm", `2026-01-0${i + 1}`, score));
+    const kinds = flagsFor(history.at(-1)!, history).map((f) => f.kind);
     expect(kinds).not.toContain("significant_improvement");
   });
 
   test("bei Zeitmessungen ist schneller eine Verbesserung", () => {
     const history = [
-      result("illinois_agility", "2026-01-01", 18, { id: "a" }),
+      ...steady("illinois_agility", 18),
       result("illinois_agility", "2026-03-01", 17, { id: "b" }),
     ];
-    const kinds = flagsFor(history[1], history).map((f) => f.kind);
+    const kinds = flagsFor(history.at(-1)!, history).map((f) => f.kind);
     expect(kinds).toContain("significant_improvement");
     expect(kinds).toContain("personal_best");
   });
@@ -125,9 +119,9 @@ test.describe("Markierungen", () => {
 test.describe("Grösste Verschlechterung", () => {
   test("gefunden wird die stärkste, nicht die jüngste", () => {
     const results = [
-      result("back_squat_1rm", "2026-01-01", 165, { id: "a" }),
+      ...steady("back_squat_1rm", 165),
       result("back_squat_1rm", "2026-02-01", 150, { id: "b" }), // −9,1 %
-      result("cooper_12min", "2026-01-01", 3000, { id: "c" }),
+      ...steady("cooper_12min", 3000),
       result("cooper_12min", "2026-03-01", 2400, { id: "d" }), // −20 %
     ];
     const worst = largestRegression(results);
@@ -135,12 +129,13 @@ test.describe("Grösste Verschlechterung", () => {
     expect(worst?.changePercent).toBe(-20);
   });
 
-  test("ohne Verschlechterung über der Schwelle gibt es keine Meldung", () => {
+  test("selbst ein grosser Abstand bleibt bei zwei Werten unbelegt", () => {
     const results = [
-      result("back_squat_1rm", "2026-01-01", 150, { id: "a" }),
-      result("back_squat_1rm", "2026-02-01", 165, { id: "b" }),
+      result("back_squat_1rm", "2026-01-01", 165, { id: "a" }),
+      result("back_squat_1rm", "2026-02-01", 150, { id: "b" }),
     ];
     expect(largestRegression(results)).toBeNull();
+    expect(flagsFor(results[1], results).map((flag) => flag.kind)).not.toContain("significant_regression");
   });
 });
 

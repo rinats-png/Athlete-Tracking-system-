@@ -1,7 +1,8 @@
 import { disciplineById, coreSlugs } from '@/data/sportProfiles'
 import { confidenceScore, RECENCY_FULL_DAYS } from '@/domain/analytics'
-import { changeReport, type ChangeReport } from '@/domain/change'
-import { actionableTests, nextTests, type NextTestSuggestion } from '@/domain/nextTest'
+import { compareResultChronology, type ChangeReport } from '@/domain/change'
+import { personalComparison } from '@/domain/dataQuality'
+import { nextTests, recommendFieldTests, type NextTestSuggestion } from '@/domain/nextTest'
 import { requirementGap, type RequirementRow } from '@/domain/requirementGap'
 import { radarProfile } from '@/lib/scoring'
 import type { StoredAthlete, StoredResult, StoredWorkout } from '@/lib/store/localStore'
@@ -92,13 +93,14 @@ export function recentChanges(results: StoredResult[], limit = 3): RecentChange[
   for (const r of results) {
     if (r.score == null) continue
     const cur = latest.get(r.testSlug)
-    if (!cur || r.performedAt > cur.performedAt) latest.set(r.testSlug, r)
+    if (!cur || compareResultChronology(r, cur) > 0) latest.set(r.testSlug, r)
   }
-  const all = [...latest.entries()]
-    .map(([slug, result]) => ({ slug, result, report: changeReport(results, result) }))
-    .filter((c) => c.report.verdict !== 'first')
+  const all = [...latest.entries()].flatMap(([slug, result]) => {
+    const { usable, report } = personalComparison(results, result, 'previous')
+    return usable && report.verdict !== 'first' ? [{ slug, result, report }] : []
+  })
   const rank = (c: RecentChange) => (c.report.verdict === 'better' || c.report.verdict === 'worse' ? 0 : 1)
-  return all.sort((a, b) => rank(a) - rank(b) || b.result.performedAt.localeCompare(a.result.performedAt)).slice(0, limit)
+  return all.sort((a, b) => rank(a) - rank(b) || compareResultChronology(b.result, a.result)).slice(0, limit)
 }
 
 export type ReferenceStatus = 'referenced' | 'noReference' | 'unmeasured'
@@ -175,7 +177,7 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
     changes: recentChanges(results),
     gap,
     strongest,
-    nextTest: actionableTests(suggestions, athlete.trainingContext?.testGear)[0] ?? null,
+    nextTest: recommendFieldTests(suggestions, athlete.trainingContext).options[0] ?? null,
     event,
     workoutToday: athlete.workouts.find((w) => w.day === today) ?? null,
     dimensions: dimensionRows(axes, [...gapAll.ranked, ...gapAll.unmeasured, ...gapAll.unweighted], asOf),

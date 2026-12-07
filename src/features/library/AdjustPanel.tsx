@@ -1,7 +1,10 @@
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { applyAdjustment, INTENT_STEPS, proposeAdjustment, reviewFeedback, revertLast, type IntentPct, type Proposal } from '@/domain/adaptation'
+import { AdjustmentRetest } from '@/features/plan/AdjustmentRetest'
+import { trainingPlanMode } from '@/features/plan/PlanPreviewScreen'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId, type StoredTrainingBlock } from '@/lib/store/localStore'
 import { cn } from '@/lib/utils'
@@ -21,7 +24,11 @@ export function AdjustPanel({ block }: { block: StoredTrainingBlock }) {
   const review = useMemo(() => reviewFeedback(block, today), [block, today])
   const [pct, setPct] = useState<IntentPct | null>(null)
   const [source, setSource] = useState<'feedback' | 'manual'>('manual')
-  const proposal: Proposal | null = useMemo(() => (pct != null && index ? proposeAdjustment(block, pct, index.methodRules, today) : null), [pct, index, block, today])
+  const proposal: Proposal | null = useMemo(() => {
+    if (pct == null || !index) return null
+    const rules = trainingPlanMode() === 'preview' ? index.methodRules : index.methodRules.filter((rule) => rule.review_status === 'REVIEWED')
+    return proposeAdjustment(block, pct, rules, today)
+  }, [pct, index, block, today])
   const name = (sessionId: string, part: number) => {
     const s = block.sessions.find((x) => x.id === sessionId)
     const p = s?.blocks[part]
@@ -68,17 +75,38 @@ export function AdjustPanel({ block }: { block: StoredTrainingBlock }) {
             {proposal.blocked ? (
               <p className="text-[13px]" data-testid="adjust-blocked">{t('adapt.blocked')}</p>
             ) : proposal.changes.length === 0 ? (
-              <p className="text-[13px]" data-testid="adjust-none">{t('adapt.none', { n: proposal.atLimit })}</p>
+              <p className="text-[13px]" data-testid="adjust-none">
+                {proposal.atLimit > 0 || !proposal.noRuleRange ? t('adapt.none', { n: proposal.atLimit }) : t('ownAdapt.noRuleRange', { n: proposal.noRuleRange })}
+              </p>
             ) : (
               <>
                 <p className="mb-2 text-[13px]">{t('adapt.preview', { n: proposal.changes.length, limit: proposal.atLimit })}</p>
                 <ul className="max-h-56 space-y-1 overflow-y-auto text-[12px]" data-testid="adjust-changes">
-                  {proposal.changes.slice(0, 40).map((c, i) => (
-                    <li key={i}>{name(c.sessionId, c.part)}: {t(`adapt.field.${c.field}`)} {c.from} → <strong>{c.to}</strong></li>
-                  ))}
+                  {proposal.changes.slice(0, 40).map((c, i) => {
+                    const rule = index?.methodRules.find((candidate) => candidate.rule_id === c.ruleId)
+                    const limits = rule?.dose_bounds[c.field === 'durationMin' ? 'duration_min' : c.field]
+                    return (
+                      <li key={i}>
+                        {name(c.sessionId, c.part)}: {t(`adapt.field.${c.field}`)} {c.from} → <strong>{c.to}</strong>
+                        {rule && Array.isArray(limits) && (
+                          <span className="block text-ink-muted">
+                            {t('ownAdapt.bound.rule', { rule: `${rule.name} (${rule.rule_id})`, min: limits[0], max: limits[1] })}
+                            {rule.review_status !== 'REVIEWED' && ` · ${t('plan.review.unreviewed')}`}
+                          </span>
+                        )}
+                      </li>
+                    )
+                  })}
                 </ul>
                 {proposal.changes.length > 40 && <p className="mt-1 text-[12px] text-ink-muted">{t('adapt.more', { n: proposal.changes.length - 40 })}</p>}
+                {!!proposal.noRuleRange && <p className="mt-1 text-sm text-ink-secondary">{t('ownAdapt.noRuleRange', { n: proposal.noRuleRange })}</p>}
                 <p className="mt-2 text-[12px] text-ink-secondary">{t('adapt.withinRules')}</p>
+                {block.libraryPlanId && (
+                  <Link to={`/plan/programme/${block.libraryPlanId}`} className="inline-flex min-h-11 items-center text-sm text-accent-text underline underline-offset-2">
+                    {t('lib.why.details')}
+                  </Link>
+                )}
+                <AdjustmentRetest block={block} />
                 <div className="mt-3 flex flex-wrap gap-2">
                   <button type="button" onClick={accept} data-testid="adjust-accept" className="min-h-11 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink">{t('adapt.accept')}</button>
                   <button type="button" onClick={() => setPct(null)} data-testid="adjust-reject" className="min-h-11 rounded-pill border border-line px-5 text-[13px]">{t('adapt.reject')}</button>

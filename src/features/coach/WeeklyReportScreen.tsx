@@ -4,6 +4,7 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { AREA_IMAGES } from '@/data/visuals'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { GoalSignals } from '@/features/shared/GoalSignals'
 import { useLocale } from '@/features/shared/useLocale'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -129,6 +130,12 @@ export function WeeklyReportScreen() {
         </ul>
         <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t(`weeklyReport.scope.${recipient}`)}</p>
       </Panel>
+
+      {recipient === 'athlete' && (
+        <div className="mt-4 empty:hidden print:hidden">
+          <GoalSignals profile={athlete.profile} results={athlete.results} opposingOnly readOnly />
+        </div>
+      )}
 
       <div className="mt-4 space-y-3 print:hidden">
         <label className="block text-[13px]">

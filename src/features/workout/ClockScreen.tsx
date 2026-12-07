@@ -155,7 +155,7 @@ export function ClockScreen() {
     const rounds = result?.rounds ?? (oneClockRound(active.kind) && active.kind !== 'amrap' || back === '/plan/frei' && active.kind !== 'amrap' ? null : clockRoundsDone(active, state, data?.amrapRounds ?? 0))
     const reps = result ? totalReps(result) : null
     // Aus dem Player: die Einheit trägt dort die Last — hier kein zweiter Tagebucheintrag.
-    if (!back) logFreeSession({ day: new Date().toISOString().slice(0, 10), title: run.workout.title, durationMin, rpe, kind: 'endurance', result: result ? resultFields(result) : rounds == null ? undefined : { rounds }, note: extra?.note })
+    if (!back && !logFreeSession({ day: new Date().toISOString().slice(0, 10), title: run.workout.title, durationMin, rpe, kind: 'endurance', result: result ? resultFields(result) : rounds == null ? undefined : { rounds }, note: extra?.note })) return false
     if (back) {
       const fromWorkout = { durationMin, rpe, distanceM: result?.distanceM ?? null, rounds, reps, elapsedS: Math.floor(activeClock), timeCapReached, outcome: extra?.outcome, intervals: intervals.length ? intervals : undefined }
       run.returnToPlan(fromWorkout)

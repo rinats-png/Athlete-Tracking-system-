@@ -3774,7 +3774,8 @@
       "key_adjacent": "Une séance dure est déjà prévue la veille ou le lendemain — planifie deux jours durs d’affilée en connaissance de cause.",
       "event_close": "Proche de la compétition — une séance dure juste avant coûte de la fraîcheur.",
       "crowded": "Il y a déjà deux séances ce jour-là.",
-      "outside_block": "Le jour est hors du bloc ; le contrôle hebdo et le bilan comptent quand même la séance."
+      "outside_block": "Le jour est hors du bloc ; le contrôle hebdo et le bilan comptent quand même la séance.",
+      "overlap": "Le créneau prévu chevauche une autre séance."
     },
     "ev": {
       "competition": "Compétition",
@@ -3789,6 +3790,7 @@
       "none": "toute la journée",
       "clear": "Sans heure",
       "occurrence": "Heure de cette séance",
+      "zone": "Fuseau horaire de cet appareil : {{zone}}",
       "pickTarget": "{{intent}} : choisis le jour cible ou change seulement l’heure."
     },
     "remind": {
@@ -5303,7 +5305,25 @@
     "plannedChoice": "Séance prévue",
     "planDurationSource": "Durée reprise de votre programme. Vous pouvez la modifier."
   },
+  "routineExercisePicker": {
+    "title": "Choisir des exercices",
+    "favorites": "Favoris",
+    "recent": "Entraînés récemment",
+    "favorite": "Favori",
+    "inBlock": "Dans le bloc",
+    "more": "Afficher plus",
+    "selected": "Exercices sélectionnés",
+    "capacity": "{{n}} sur {{max}} sélectionnés",
+    "add": "Ajouter ({{n}})"
+  },
+  "planningFilters": {
+    "title": "Plus de filtres",
+    "weeks": "Durée du plan (semaines)",
+    "sessions": "Séances par semaine"
+  },
   "atmosphereWorkout": {
+    "copyTemplate": "Copier le modèle",
+    "copyName": "Copie · {{name}}",
     "intervalOverflow": "Augmentez le nombre de séries ou retirez les tâches après le dernier intervalle.",
     "scoreType": "Statut du résultat",
     "outcome": {
@@ -5406,7 +5426,7 @@
       "repeated_decline": "Deux mesures comparables sont sous votre plage habituelle. Vérifiez le suivi et les conditions.",
       "missing_device": "L’appareil de mesure doit être renseigné pour une comparaison.",
       "different_device": "Aucune mesure antérieure comparable avec cet appareil.",
-      "different_conditions": "Aucune mesure comparable avec cette méthode ou cette surface."
+      "different_conditions": "Il manque des mesures comparables avec ce protocole et dans ces conditions."
     },
     "action": {
       "baseline_test": "Voir le test initial",
@@ -5429,6 +5449,20 @@
       "unspecified": "Laisser ouvert",
       "sportGoal": "Choisis ta priorité pour {{sport}}. KYDON tient compte de toutes les aptitudes de ta discipline.",
       "noTest": "Aucune mesure ne s’impose avec les données et le matériel actuels. Tous les protocoles sont disponibles dans la vue d’ensemble.",
+      "testDuration": "Un essai dure {{time}}. Prévois du temps pour la préparation et les pauses.",
+      "testDurationUnknown": "La durée totale dépend du protocole. Prévois du temps pour la préparation et les pauses.",
+      "testGearUnknown": "Matériel non renseigné. Vérifie que tu disposes du nécessaire avant le test.",
+      "testBlocked": "Les prochaines mesures possibles ne correspondent pas à tes conditions actuelles :",
+      "testBlockedBy": {
+        "equipment": "Il faut du matériel supplémentaire.",
+        "time": "La mesure seule dépasse le temps indiqué."
+      },
+      "goalPreview": "Prochaine mesure avec cet objectif",
+      "equipmentSearch": "Rechercher du matériel",
+      "equipmentNoMatch": "Aucun matériel correspondant.",
+      "noEquipment": "Aucun matériel disponible",
+      "adjustmentRetestDate": "Le bloc se termine le {{date}}. Les tests prévus restent les mêmes.",
+      "adjustmentNoRetest": "Aucun nouveau test n’est encore prévu pour ce bloc.",
       "existingDay": "Date des mesures saisies",
       "days_conflict": "Certaines séances tombent sur des jours indisponibles pour ton entraînement.",
       "days_unknown": "Les jours prévus dans ce programme ne peuvent pas tous être vérifiés.",

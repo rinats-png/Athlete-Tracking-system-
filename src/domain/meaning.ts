@@ -1,8 +1,7 @@
 import { getTest } from '@/data/testCatalog'
 import { procedureFor } from '@/data/testProcedure'
 import { changeReport } from '@/domain/change'
-import { nextTests } from '@/domain/nextTest'
-import type { NextTestInput } from '@/domain/nextTest'
+import { nextTests, recommendFieldTests, type NextTestInput, type TestRecommendationContext } from '@/domain/nextTest'
 import type { Rating } from '@/domain/rating'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { AppLocale } from '@/i18n/locales'
@@ -48,6 +47,7 @@ export interface MeaningInput {
   results: StoredResult[]
   locale: AppLocale
   nextInput: NextTestInput
+  testContext?: TestRecommendationContext | null
 }
 
 /**
@@ -61,7 +61,7 @@ function ofHundred(percentile: number): number {
 }
 
 export function meaningLines(input: MeaningInput): MeaningLine[] {
-  const { result, rating, results, locale, nextInput } = input
+  const { result, rating, results, locale, nextInput, testContext } = input
   const test = getTest(result.testSlug)
   if (!test) return []
 
@@ -122,13 +122,14 @@ export function meaningLines(input: MeaningInput): MeaningLine[] {
   }
 
   // --- 4. Was als Nächstes zu messen ist -----------------------------------
-  const next = nextTests(nextInput).filter((s) => s.slug !== result.testSlug)[0]
+  const next = recommendFieldTests(nextTests(nextInput), testContext).options
+    .find((suggestion) => suggestion.slug !== result.testSlug)
   const nextTest = next ? getTest(next.slug) : undefined
   if (next && nextTest) {
     lines.push({
       key: 'next',
       params: { test: pick(nextTest.name, locale) },
-      to: `/tests/${next.slug}`,
+      to: `/tests/${next.slug}/details`,
     })
   }
 

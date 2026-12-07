@@ -7,6 +7,8 @@ import { TRAINING_RULES } from '@/data/trainingRules'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId, type StoredTrainingBlock } from '@/lib/store/localStore'
 import { blockText, sessionName } from '@/features/plan/planText'
+import { AdjustmentRetest } from '@/features/plan/AdjustmentRetest'
+import { trainingPlanMode } from '@/features/plan/PlanPreviewScreen'
 import { cn } from '@/lib/utils'
 
 /**
@@ -26,7 +28,11 @@ export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
   const [bounds, setBounds] = useState<OwnBounds>(() => cleanBounds(block.ownBounds ?? {}))
   const [pct, setPct] = useState<IntentPct | null>(null)
   const [source, setSource] = useState<'feedback' | 'manual'>('manual')
-  const proposal = useMemo(() => (pct != null ? proposeOwnAdjustment(block, pct, { today, bounds, rules: TRAINING_RULES }) : null), [pct, block, today, bounds])
+  const proposal = useMemo(() => {
+    if (pct == null) return null
+    const rules = trainingPlanMode() === 'preview' ? TRAINING_RULES : TRAINING_RULES.filter((rule) => rule.review.state === 'reviewed')
+    return proposeOwnAdjustment(block, pct, { today, bounds, rules })
+  }, [pct, block, today, bounds])
   const positions = useMemo(() => ownPositions(block, today), [block, today])
 
   const label = (sessionId: string, part: number) => {
@@ -120,6 +126,7 @@ export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
                   })}
                 </ul>
                 {proposal.noRuleRange > 0 && <p className="mt-1 text-[12px] text-ink-secondary">{t('ownAdapt.noRuleRange', { n: proposal.noRuleRange })}</p>}
+                <AdjustmentRetest block={block} />
                 <div className="mt-3 flex flex-wrap gap-2">
                   <button type="button" onClick={accept} data-testid="own-adjust-accept" className="min-h-11 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink">{t('adapt.accept')}</button>
                   <button type="button" onClick={() => setPct(null)} data-testid="own-adjust-reject" className="min-h-11 rounded-pill border border-line px-5 text-[13px]">{t('adapt.reject')}</button>

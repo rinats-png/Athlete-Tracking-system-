@@ -5,6 +5,10 @@ Wird am Ende jeder Antwort in einer Zeile pro Punkt wiederholt und hier
 nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 `docs/entscheidungen.md`.
 
+Für `design/kydon-atmosphere` werden die Restpakete ausschließlich in der
+[Arbeitsliste R01–R38](atmosphere-abnahme/offene-arbeit.md) nachgeführt. Die
+folgenden historischen Einträge dienen als Kontext für den Produktstand.
+
 Stand: 28. Oktober 2026
 
 ## Beschlossen (eine Zeile: was und warum)

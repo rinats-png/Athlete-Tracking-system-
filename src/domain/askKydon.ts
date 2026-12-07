@@ -1,6 +1,7 @@
 import { confidenceScore } from '@/domain/analytics'
-import { changeReport, comparableResults, DETECTION_FACTOR, deviceOf, type ChangeVerdict } from '@/domain/change'
+import { DETECTION_FACTOR, compareResultChronology, deviceOf, measurementsComparable, type ChangeVerdict } from '@/domain/change'
 import { sameDevice } from '@/domain/reactionTime'
+import { personalComparison } from '@/domain/dataQuality'
 import { overdueTests, type ReminderSettings } from '@/domain/reminders'
 import { athleteToday, dataConfidence, recentChanges, type ConfidenceLevel } from '@/domain/performanceView'
 import { getTest } from '@/data/testCatalog'
@@ -69,7 +70,7 @@ export function askableTests(results: StoredResult[]): string[] {
 }
 
 function series(results: StoredResult[], slug: string): StoredResult[] {
-  return results.filter((r) => r.testSlug === slug && r.score != null).sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+  return results.filter((r) => r.testSlug === slug && r.score != null).sort(compareResultChronology)
 }
 
 export function answer(question: QuestionKey, input: AskInput, asOf: Date = new Date()): Answer {
@@ -80,20 +81,21 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
 
   switch (question) {
     case 'development': {
-      const measured = slug ? series(results, slug) : []
+      const measured = slug ? series(results, slug).filter((result) => Date.parse(result.performedAt) <= asOf.getTime()) : []
       if (!slug || measured.length === 0) return base([fact('noMeasurements')], '/tests', true)
       const test = getTest(slug)
       const unit = test?.primaryUnit ?? ''
       const last = measured[measured.length - 1]
-      const s = comparableResults(results, slug)
+      const { usable, cohort: s, report: rep, decline } = personalComparison(measured, last)
       const first = s[0]
-      const rep = changeReport(results, last, 'baseline')
       const single = fact('single', { value: last.score as number, unit, day: day(last.performedAt) })
+      if (!usable) return base([single, fact('goalState', { state: 'questionable' })], `/verlauf/test/${slug}`)
       if (rep.incompatibility) return base([single, fact('deviceComparisonUnavailable')], `/verlauf/test/${slug}`)
       const facts = [fact('count', { n: s.length, unit })]
       if (!first || s.length === 1) return base([...facts, single], `/verlauf/test/${slug}`)
       facts.push(fact('firstLast', { first: first.score as number, last: last.score as number, unit, firstDay: day(first.performedAt), lastDay: day(last.performedAt) }))
-      facts.push(...verdictFacts(rep.verdict, rep.changePercent, rep.detectablePercent))
+      if (decline) facts.push(fact('goalState', { state: 'repeated_decline', detectable: decline.detectablePercent }))
+      else facts.push(...verdictFacts(rep.verdict, rep.changePercent, rep.detectablePercent))
       return base(facts, `/verlauf/test/${slug}`)
     }
     case 'changed': {
@@ -111,10 +113,11 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       return base(due.slice(0, 8).map((d) => fact('overdue', { slug: d.slug, days: d.overdueDays, last: day(d.lastPerformedAt) })), '/verlauf/erinnerungen')
     }
     case 'whyUnchanged': {
-      const s = slug ? series(results, slug) : []
+      const s = slug ? series(results, slug).filter((result) => Date.parse(result.performedAt) <= asOf.getTime()) : []
       if (!slug || s.length === 0) return base([fact('noMeasurements')], '/tests', true)
       const last = s[s.length - 1]
-      const rep = changeReport(results, last)
+      const { usable, report: rep } = personalComparison(s, last, 'previous')
+      if (!usable) return base([fact('goalState', { state: 'questionable' })], `/verlauf/test/${slug}`)
       if (rep.incompatibility) return base([fact('deviceComparisonUnavailable')], `/verlauf/test/${slug}`)
       if (rep.verdict === 'first') return base([fact('first')], `/verlauf/test/${slug}`)
       if (rep.verdict === 'unknown_error') return base([fact('errorUnknown', { points: rep.points }), ...verdictFacts(rep.verdict, rep.changePercent, rep.detectablePercent)], `/verlauf/test/${slug}`)
@@ -155,9 +158,10 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
           differing.push(fact('deviceComparisonUnavailable', { slug: slugOf }))
           continue
         }
-        const combos = new Set(s.map((r) => [r.protocol.method ?? '', r.context.surface, r.context.equipment].join('|')))
-        const known = [...combos].filter((c) => c.replace(/\|/g, '') !== '')
-        if (known.length > 1) differing.push(fact('methodsDiffer', { slug: slugOf, n: known.length }))
+        if (s.some((measurement) => !measurementsComparable(latest, measurement))) {
+          const conditions = new Set(s.map((r) => JSON.stringify([r.protocol.version, r.protocol.method, r.context.surface].map((value) => value?.trim().toLowerCase().replace(/\s+/g, ' ') ?? ''))))
+          differing.push(fact('methodsDiffer', { slug: slugOf, n: conditions.size }))
+        }
       }
       if (checked === 0) return base([fact('noRepeats')], '/verlauf', true)
       if (differing.length === 0) return base([fact('allComparable', { count: checked })], '/verlauf')

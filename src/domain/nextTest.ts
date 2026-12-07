@@ -1,5 +1,5 @@
 import { getTest, type TestDefinition } from '@/data/testCatalog'
-import type { EquipmentId } from '@/data/equipment'
+import { missingFor, type EquipmentId } from '@/data/equipment'
 import { disciplineById } from '@/data/sportProfiles'
 import { axisById } from '@/data/profileAxes'
 import { referencesForTest } from '@/domain/testModel'
@@ -67,15 +67,36 @@ export interface NextTestInput {
 /** Nach wie vielen Tagen eine Messung als fällig gilt, wenn nichts anderes gesetzt ist. */
 export const DEFAULT_RETEST_DAYS = 42
 
-/** A suggestion must change a decision and be executable with confirmed equipment. */
-export function actionableTests(suggestions: NextTestSuggestion[], equipment?: EquipmentId[] | null): NextTestSuggestion[] {
-  const owned = equipment == null ? null : new Set(equipment)
-  return suggestions.filter((suggestion) => {
+export type TestRecommendationContext = {
+  testGear: readonly EquipmentId[] | null
+  minutes: number | null
+}
+export type TestConstraint = 'equipment' | 'time'
+
+/** Nur die dokumentierte Dauer eines Versuchs. Die Vor- und Nachbereitung ist offen. */
+export function fixedTestDuration(test: TestDefinition): number | null {
+  const { mode, durationSeconds } = test.protocol
+  if ((mode !== 'countdown' && mode !== 'amrap') || durationSeconds == null || !Number.isFinite(durationSeconds) || durationSeconds <= 0) return null
+  return durationSeconds
+}
+
+/** Die Reihenfolge bleibt der Diagnostik vorbehalten. Hier fallen nur unpassende Feldtests weg. */
+export function recommendFieldTests(suggestions: NextTestSuggestion[], context?: TestRecommendationContext | null) {
+  const owned = context?.testGear == null ? null : new Set(context.testGear)
+  const maxMinutes = context?.minutes
+  const constraints = new Set<TestConstraint>()
+  const options = suggestions.filter((suggestion) => {
     const test = getTest(suggestion.slug)
     if (!test || test.setting === 'lab') return false
-    if (owned && !test.equipmentIds.every((group) => group.some((id) => owned.has(id)))) return false
-    return suggestion.reasons.some((reason) => reason === 'never_measured' || reason === 'overdue' || reason === 'questionable_last' || reason === 'feeds_weak_axis')
+    if (!suggestion.reasons.some((reason) => reason === 'never_measured' || reason === 'overdue' || reason === 'questionable_last' || reason === 'feeds_weak_axis')) return false
+    const equipmentMissing = owned !== null && missingFor(test.equipmentIds, owned, true).length > 0
+    const seconds = fixedTestDuration(test)
+    const timeExceeded = maxMinutes != null && seconds != null && seconds > maxMinutes * 60
+    if (equipmentMissing) constraints.add('equipment')
+    if (timeExceeded) constraints.add('time')
+    return !equipmentMissing && !timeExceeded
   })
+  return { options, constraints: [...constraints] }
 }
 
 const WEIGHT = {
@@ -108,7 +129,7 @@ function goalPrefers(goal: GoalKey | null, role: 'sport' | 'universal', slug: st
 export function nextTests(input: NextTestInput, asOf: Date = new Date()): NextTestSuggestion[] {
   const discipline = input.disciplineId ? disciplineById(input.disciplineId) : undefined
   const scored = input.results.filter((r) => r.score != null)
-  const age = ageFromBirthDate(input.birthDate)
+  const age = ageFromBirthDate(input.birthDate, asOf)
 
   // Kandidaten: Tests der Hauptsportart, dazu die universellen.
   const pool = new Map<string, { role: 'sport' | 'universal'; core: boolean }>()

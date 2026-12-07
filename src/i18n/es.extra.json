@@ -3774,7 +3774,8 @@
       "key_adjacent": "Ya hay una sesión dura el día anterior o siguiente: planifica dos días duros seguidos a conciencia.",
       "event_close": "Cerca de la competición: sesiones duras justo antes restan frescura.",
       "crowded": "Ese día ya hay dos sesiones.",
-      "outside_block": "El día está fuera del bloque; la revisión semanal y el informe cuentan igualmente la sesión."
+      "outside_block": "El día está fuera del bloque; la revisión semanal y el informe cuentan igualmente la sesión.",
+      "overlap": "El horario previsto se solapa con otra sesión."
     },
     "ev": {
       "competition": "Competición",
@@ -3789,6 +3790,7 @@
       "none": "todo el día",
       "clear": "Sin hora",
       "occurrence": "Hora de esta sesión",
+      "zone": "Zona horaria de este dispositivo: {{zone}}",
       "pickTarget": "{{intent}}: elige el día de destino o cambia solo la hora."
     },
     "remind": {
@@ -5303,7 +5305,25 @@
     "plannedChoice": "Sesión planificada",
     "planDurationSource": "La duración procede de tu plan. Puedes ajustarla."
   },
+  "routineExercisePicker": {
+    "title": "Seleccionar ejercicios",
+    "favorites": "Favoritos",
+    "recent": "Entrenados recientemente",
+    "favorite": "Favorito",
+    "inBlock": "En el bloque",
+    "more": "Mostrar más",
+    "selected": "Ejercicios seleccionados",
+    "capacity": "{{n}} de {{max}} seleccionados",
+    "add": "Añadir ({{n}})"
+  },
+  "planningFilters": {
+    "title": "Más filtros",
+    "weeks": "Duración del plan (semanas)",
+    "sessions": "Sesiones por semana"
+  },
   "atmosphereWorkout": {
+    "copyTemplate": "Copiar plantilla",
+    "copyName": "Copia · {{name}}",
     "intervalOverflow": "Aumenta las rondas o quita las tareas posteriores al último intervalo.",
     "scoreType": "Estado del resultado",
     "outcome": {
@@ -5406,7 +5426,7 @@
       "repeated_decline": "Dos mediciones comparables están por debajo de tu intervalo habitual. Revisa la evolución y las condiciones.",
       "missing_device": "Hace falta registrar el dispositivo de medición para comparar.",
       "different_device": "No hay una medición anterior comparable con este dispositivo.",
-      "different_conditions": "No hay una medición comparable con este método o en esta superficie."
+      "different_conditions": "No hay mediciones comparables con este protocolo y en estas condiciones."
     },
     "action": {
       "baseline_test": "Ver prueba inicial",
@@ -5429,6 +5449,20 @@
       "unspecified": "Dejar sin indicar",
       "sportGoal": "Elige tu prioridad para {{sport}}. KYDON sigue teniendo en cuenta todas las capacidades de tu disciplina.",
       "noTest": "No hay una medición pendiente con tus datos y tu material actuales. Puedes consultar todos los protocolos en el resumen.",
+      "testDuration": "Un intento dura {{time}}. Añade tiempo para la preparación y las pausas.",
+      "testDurationUnknown": "La duración total depende del protocolo. Reserva tiempo para la preparación y las pausas.",
+      "testGearUnknown": "Equipo sin especificar. Comprueba que tienes lo necesario antes de la prueba.",
+      "testBlocked": "Las próximas mediciones posibles no encajan con tus condiciones actuales:",
+      "testBlockedBy": {
+        "equipment": "Se necesita material adicional.",
+        "time": "La medición por sí sola supera el tiempo indicado."
+      },
+      "goalPreview": "Próxima medición con este objetivo",
+      "equipmentSearch": "Buscar equipo",
+      "equipmentNoMatch": "No se encontró equipo que coincida.",
+      "noEquipment": "Sin equipo disponible",
+      "adjustmentRetestDate": "El bloque termina el {{date}}. Las pruebas previstas se mantienen.",
+      "adjustmentNoRetest": "Este bloque aún no tiene pruebas de seguimiento previstas.",
       "existingDay": "Fecha de las mediciones introducidas",
       "days_conflict": "Algunas sesiones caen en días que no has indicado para entrenar por tu cuenta.",
       "days_unknown": "No se pueden verificar todos los días previstos en la plantilla.",

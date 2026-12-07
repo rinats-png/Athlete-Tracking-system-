@@ -3774,7 +3774,8 @@
       "key_adjacent": "A hard session is already on the day before or after — plan back-to-back hard days on purpose.",
       "event_close": "Close to the competition — hard sessions right before cost freshness.",
       "crowded": "There are already two sessions on this day.",
-      "outside_block": "The day lies outside the block; weekly check and report still count the session."
+      "outside_block": "The day lies outside the block; weekly check and report still count the session.",
+      "overlap": "The planned time overlaps another session."
     },
     "ev": {
       "competition": "Competition",
@@ -3789,6 +3790,7 @@
       "none": "all day",
       "clear": "No time",
       "occurrence": "Time of this session",
+      "zone": "Device time zone: {{zone}}",
       "pickTarget": "{{intent}}: pick the target day or just change the time."
     },
     "remind": {
@@ -5303,7 +5305,25 @@
     "plannedChoice": "Planned session",
     "planDurationSource": "Duration taken from your plan. You can adjust it."
   },
+  "routineExercisePicker": {
+    "title": "Select exercises",
+    "favorites": "Favourites",
+    "recent": "Recently trained",
+    "favorite": "Favourite",
+    "inBlock": "In this block",
+    "more": "Show more",
+    "selected": "Selected exercises",
+    "capacity": "{{n}} of {{max}} selected",
+    "add": "Add ({{n}})"
+  },
+  "planningFilters": {
+    "title": "More filters",
+    "weeks": "Plan length (weeks)",
+    "sessions": "Sessions per week"
+  },
   "atmosphereWorkout": {
+    "copyTemplate": "Copy template",
+    "copyName": "Copy · {{name}}",
     "intervalOverflow": "Increase the number of rounds or remove tasks beyond the last interval.",
     "scoreType": "Result status",
     "outcome": {
@@ -5406,7 +5426,7 @@
       "repeated_decline": "Two comparable measurements fell below your usual range. Review the trend and conditions.",
       "missing_device": "A recorded device is needed for comparison.",
       "different_device": "There is no earlier comparable measurement on this device.",
-      "different_conditions": "A comparable measurement using this method or surface is unavailable."
+      "different_conditions": "Comparable measurements under this protocol and these conditions are unavailable."
     },
     "action": {
       "baseline_test": "View baseline test",
@@ -5429,6 +5449,20 @@
       "unspecified": "Leave unspecified",
       "sportGoal": "Choose your focus for {{sport}}. KYDON still considers all the skills your discipline requires.",
       "noTest": "There is no measurement due for your current data and equipment. All test protocols are available from the overview.",
+      "testDuration": "One attempt takes {{time}}. Allow extra time for preparation and breaks.",
+      "testDurationUnknown": "The total time depends on the procedure. Allow time for preparation and breaks.",
+      "testGearUnknown": "Equipment is unspecified. Check that you have what you need before testing.",
+      "testBlocked": "The possible next measurements do not fit your current setup:",
+      "testBlockedBy": {
+        "equipment": "Additional equipment is required.",
+        "time": "The measurement itself exceeds the time you entered."
+      },
+      "goalPreview": "Next measurement with this goal",
+      "equipmentSearch": "Search equipment",
+      "equipmentNoMatch": "No matching equipment.",
+      "noEquipment": "No equipment available",
+      "adjustmentRetestDate": "Block ends on {{date}}. The planned tests stay the same.",
+      "adjustmentNoRetest": "No retests are set for this block yet.",
       "existingDay": "Date of the measurements you entered",
       "days_conflict": "Some sessions fall on days you marked unavailable for your own training.",
       "days_unknown": "The template’s scheduled days cannot be fully verified.",

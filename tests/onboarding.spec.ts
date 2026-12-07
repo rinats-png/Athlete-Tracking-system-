@@ -80,6 +80,7 @@ test.describe('Einstieg', () => {
   })
 
   test('der ganze Weg endet mit einem angelegten Termin', async ({ page }) => {
+    test.slow()
     await openFirstRun(page)
     await bisSport(page)
     await expect(page.getByText('Schritt 3 von 9')).toBeVisible()
@@ -117,7 +118,12 @@ test.describe('Einstieg', () => {
 
     // Schritt 9: der Startplan mit dem ersten Termin.
     await expect(page.getByRole('heading', { name: /Deine Judo-Diagnostik/ })).toBeVisible()
-    await expect(page.getByTestId('onboarding-next-action')).toContainText('Nächster')
+    const next = page.getByTestId('onboarding-next-action')
+    await expect(next).toContainText('Nächster')
+    await expect(next).toContainText('Wettkampfvorbereitung')
+    await expect(next).toContainText('Dieser Test fehlt im Profil noch ganz.')
+    await next.locator('summary').click()
+    await expect(next.getByText('Vorbereitung', { exact: true })).toBeVisible()
     await page.getByRole('button', { name: 'Ersten Termin anlegen' }).click()
 
     await expect(page.getByRole('navigation', { name: 'Hauptnavigation' }).first()).toBeVisible()
@@ -185,6 +191,82 @@ test.describe('Einstieg', () => {
     await weiter(page).click() // Rhythmus
     await page.getByRole('button', { name: 'Überspringen' }).click() // vorhandene Werte
     await expect(page.getByRole('heading', { name: /Deine Marathon-Diagnostik/ })).toBeVisible()
+  })
+
+  for (const { sport, preset, goal, minutes } of [
+    { sport: '5 km', preset: /Draussen: Bahn/, goal: 'Wettkampfvorbereitung', minutes: '20' },
+    { sport: 'HYROX', preset: /Fitnessstudio/, goal: 'HYROX-Ziel', minutes: '25' },
+  ]) {
+    test(`${sport} zeigt den passenden Messweg vor dem Termin`, async ({ page }) => {
+      test.slow()
+      await openFirstRun(page)
+      await bisSport(page)
+      await page.getByRole('button', { name: new RegExp(`^${sport}(?:\\s|$)`) }).first().click()
+      await weiter(page).click()
+      await page.getByRole('button', { name: goal, exact: true }).click()
+      await weiter(page).click()
+      await fillProfile(page)
+      await weiter(page).click()
+
+      await page.getByRole('button', { name: preset }).click()
+      await page.getByText('Trainingsrahmen', { exact: true }).click()
+      await page.getByLabel(/Zeit pro Einheit/).fill(minutes)
+      await weiter(page).click()
+      await weiter(page).click()
+      await page.getByRole('button', { name: 'Überspringen' }).click()
+
+      const next = page.getByTestId('onboarding-next-action')
+      await expect(next).toContainText(goal)
+      await expect(next).toContainText(new RegExp(`${minutes}\\s*Min`, 'i'))
+      await expect(next).toContainText('Equipment')
+      await expect(next).toContainText('fehlt im Profil')
+      await expect(next).not.toContainText('Ausrüstung noch offen')
+      const testName = await next.getByRole('heading', { level: 3 }).innerText()
+      await page.getByRole('button', { name: 'Ersten Termin anlegen' }).click()
+      await page.getByRole('link', { name: 'Details & Verlauf' }).click()
+      await expect(page.getByRole('heading', { name: testName, exact: true, level: 1 })).toBeVisible()
+      await expect(page.getByRole('heading', { name: 'Durchführung', exact: true })).toBeVisible()
+    })
+  }
+
+  test('Gerätesuche behält ausgewählte Geräte und unterscheidet leere von offener Ausstattung', async ({ page }) => {
+    test.slow()
+    await openFirstRun(page)
+    await bisPerson(page)
+    await fillProfile(page)
+    await weiter(page).click()
+    await page.getByRole('button', { name: 'Ausrüstung wählen' }).click()
+    const search = page.getByRole('searchbox', { name: 'Ausrüstung suchen' })
+    await search.fill('stopwatch')
+    await page.getByRole('checkbox', { name: 'Stoppuhr', exact: true }).check()
+    await search.fill('kein passendes gerät')
+    await expect(page.getByText('Keine passende Ausrüstung gefunden.')).toBeVisible()
+    await search.fill('stopwatch')
+    await expect(page.getByRole('checkbox', { name: 'Stoppuhr', exact: true })).toBeChecked()
+    await page.getByRole('button', { name: 'Keine Ausrüstung verfügbar' }).click()
+    await expect(page.getByRole('checkbox', { name: 'Stoppuhr', exact: true })).not.toBeChecked()
+    await weiter(page).click()
+    expect((await store(page)).athletes[0].trainingContext.testGear).toEqual([])
+    await weiter(page).click()
+    await page.getByRole('button', { name: 'Überspringen' }).click()
+    await expect(page.getByTestId('onboarding-next-action')).toContainText('zusätzliche Ausrüstung nötig')
+    await expect(page.getByRole('button', { name: 'Ersten Termin anlegen' })).toBeDisabled()
+  })
+
+  test('eine Zieländerung im Profil braucht die Bestätigung nach der Vorschau', async ({ page }) => {
+    test.slow()
+    await openGuest(page)
+    await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    const goal = page.getByRole('button', { name: 'Wettkampfvorbereitung', exact: true })
+    await goal.click()
+    const preview = page.getByTestId('goal-preview')
+    await expect(preview.getByText('Nächste Messung mit dieser Zielauswahl')).toBeVisible()
+    expect((await store(page)).athletes[0].profile.goalKey).toBeNull()
+    await preview.getByRole('button', { name: 'Abbrechen' }).click()
+    await expect(goal).toHaveAttribute('aria-pressed', 'false')
+    await goal.click()
+    await preview.getByRole('button', { name: 'Speichern' }).click()
+    expect((await store(page)).athletes[0].profile.goalKey).toBe('competition')
   })
 
   test('nach dem Einstieg kommt er nicht wieder — auch nicht nach einem Neuladen', async ({ page }) => {

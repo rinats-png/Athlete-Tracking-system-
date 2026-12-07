@@ -56,6 +56,19 @@ test.describe('Termine: Fachlogik', () => {
     expect(moveWarnings(crowded, 'e', '2026-10-09', '2026-10-05')).toContain('crowded')
   })
 
+  test('Zeitkonflikt verlangt zwei bekannte Zeitfenster und zählt auch über Mitternacht', async () => {
+    const { moveWarnings } = await import('../src/domain/trainingBlock')
+    const block = mk({ sessions: [
+      mkSession('late', 1, { time: '23:30', plannedDurationMin: 60 }),
+      mkSession('next', 2, { time: '01:00', plannedDurationMin: 20 }),
+      mkSession('no-duration', 3, { time: '23:50' }),
+    ] })
+    expect(moveWarnings(block, 'next', '2026-10-06', '2026-10-06', '00:20')).toContain('overlap')
+    expect(moveWarnings(block, 'next', '2026-10-06', '2026-10-06', '00:30')).not.toContain('overlap')
+    expect(moveWarnings(block, 'next', '2026-10-06', '2026-10-05', null)).not.toContain('overlap')
+    expect(moveWarnings(block, 'no-duration', '2026-10-07', '2026-10-05')).not.toContain('overlap')
+  })
+
   test('verpasst = vor heute, nicht erledigt; verschoben erledigt zählt über den geplanten Tag', async () => {
     const { missedOccurrences, weekChecks } = await import('../src/domain/trainingBlock')
     const b = mk({ completions: [doneOn('a', '2026-10-06', '2026-10-05')] })
@@ -163,7 +176,7 @@ test.describe('Satz-Log und Ersatz: Fachlogik', () => {
     const swapped = parts(next).filter(({ x }) => x.type === 'library_exercise' && x.exerciseId === 'EX_NEU')
     expect(swapped.length).toBeGreaterThan(0)
     for (const { x } of swapped) if (x.type === 'library_exercise') expect(x).toMatchObject({ name: 'Neu', sets: expect.anything() })
-    const back = revertLast(next, { id: 'r', now: 'n' })
+    const back = revertLast(next, { id: 'r', now: '2026-10-19T00:00:00.000Z' })
     expect(parts(back).some(({ x }) => x.type === 'library_exercise' && x.exerciseId === 'EX_NEU')).toBe(false)
   })
 })

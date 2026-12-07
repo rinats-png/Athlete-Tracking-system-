@@ -11,6 +11,7 @@ import type {
 } from '@/domain/libraryTypes'
 import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/localStore'
 import { SEED_TEST_TO_SLUG } from '@/data/library/testMap'
+import { aliasesOfRegistryExercise } from '@/data/exerciseAliases'
 
 /**
  * Fachlogik der Trainingsbibliothek (Übungsdatenbank v1.1, Programm-Seed v4).
@@ -341,7 +342,7 @@ export function filterExercises(list: LibraryExercise[], f: ExerciseFilter): Lib
   const q = fold(f.query.trim())
   return list.filter(
     (e) =>
-      (!q || fold(e.name).includes(q) || fold(e.id).includes(q)) &&
+      (!q || fold(e.name).includes(q) || fold(e.id).includes(q) || aliasesOfRegistryExercise(e.id).some((alias) => fold(alias).includes(q))) &&
       (!f.pattern || e.patterns.includes(f.pattern)) &&
       (!f.equipment || e.equipment.includes(f.equipment)) &&
       (!f.complexity || e.complexity === f.complexity) &&

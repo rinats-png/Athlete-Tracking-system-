@@ -27,6 +27,10 @@ interface Item {
   meta: string
   goal: string
   fit: PlanFit | null
+  weeks: number
+  sessionsPerWeek?: number
+  level?: 'beginner' | 'advanced'
+  equipment?: string[]
 }
 
 export function ProgramLibraryScreen() {
@@ -36,6 +40,10 @@ export function ProgramLibraryScreen() {
   const [goal, setGoal] = useState<string | null>(null)
   const [fitting, setFitting] = useState(false)
   const [query, setQuery] = useState('')
+  const [weeks, setWeeks] = useState('')
+  const [sessions, setSessions] = useState('')
+  const [level, setLevel] = useState('')
+  const [equipment, setEquipment] = useState('')
 
   const items = useMemo<Item[]>(() => {
     if (!index) return []
@@ -46,6 +54,10 @@ export function ProgramLibraryScreen() {
       meta: `${t('prog.metaShort', { weeks: p.weeks, days: p.sessions_per_week })} · ${t(`prog.levels.${p.levelClass}`)}`,
       goal: p.goal,
       fit: planFit(p.goal, discipline),
+      weeks: p.weeks,
+      sessionsPerWeek: p.sessions_per_week,
+      level: p.levelClass,
+      equipment: p.equipment_required,
     }))
     const tpl: Item[] = PLAN_TEMPLATES.map((x) => ({
       key: `tpl-${x.id}`,
@@ -54,6 +66,7 @@ export function ProgramLibraryScreen() {
       meta: `${t('tpl.weeksTotal', { n: x.weeks })} · ${t(`plan.phase.${x.phase}`)}`,
       goal: GOAL_OF_FAMILY[x.family],
       fit: planFit(GOAL_OF_FAMILY[x.family], discipline),
+      weeks: x.weeks,
     }))
     return [...lib, ...tpl].sort((a, b) => (a.fit && b.fit ? FIT_ORDER[a.fit] - FIT_ORDER[b.fit] : 0))
   }, [index, discipline, t])
@@ -62,12 +75,22 @@ export function ProgramLibraryScreen() {
   if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
 
   const term = query.trim().toLocaleLowerCase()
+  const weekOptions = [...new Set(items.map((item) => item.weeks))].sort((a, b) => a - b)
+  const sessionOptions = [...new Set(items.flatMap((item) => item.sessionsPerWeek ?? []))].sort((a, b) => a - b)
+  const equipmentOptions = [...new Set(items.flatMap((item) => item.equipment ?? []))].sort((a, b) => a.localeCompare(b))
+  const additionalFilters = [weeks, sessions, level, equipment].filter(Boolean).length
   const shown = items.filter((i) =>
     (!goal || i.goal === goal)
     && (!fitting || i.fit === 'match' || i.fit === 'supports')
+    && (!weeks || i.weeks === Number(weeks))
+    && (!sessions || i.sessionsPerWeek === Number(sessions))
+    && (!level || i.level === level)
+    && (!equipment || i.equipment?.includes(equipment))
     && (!term || `${i.title} ${t(`prog.goals.${i.goal}`)} ${i.meta}`.toLocaleLowerCase().includes(term)),
   )
   const chip = (active: boolean) => cn('min-h-11 rounded-md border px-4 text-[13px]', active ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')
+  const field = 'mt-1 block min-h-11 w-full rounded-md border border-line bg-surface px-2 text-base'
+  const clear = () => { setGoal(null); setFitting(false); setWeeks(''); setSessions(''); setLevel(''); setEquipment(''); setQuery('') }
 
   return (
     <div className="planning-layout" data-testid="program-library">
@@ -82,10 +105,42 @@ export function ProgramLibraryScreen() {
               className="mt-1 min-h-11 w-full rounded-md border border-line bg-surface ps-10 pe-3 text-base" />
           </label>
           <div className="flex flex-wrap gap-2" role="group" aria-label={t('prog.goal')}>
-              <button type="button" aria-pressed={goal == null && !fitting} onClick={() => { setGoal(null); setFitting(false) }} className={chip(goal == null && !fitting)} data-testid="prog-goal-all">{t('tpl.goal.all')}</button>
+              <button type="button" aria-pressed={goal == null && !fitting && !additionalFilters && !term} onClick={clear} className={chip(goal == null && !fitting && !additionalFilters && !term)} data-testid="prog-goal-all">{t('tpl.goal.all')}</button>
               {discipline && <button type="button" aria-pressed={fitting} onClick={() => setFitting(!fitting)} className={chip(fitting)} data-testid="prog-fitting">{t('fit.filter', { sport })}</button>}
               {goals.map((g) => <button key={g} type="button" aria-pressed={goal === g} onClick={() => setGoal(goal === g ? null : g)} className={chip(goal === g)} data-testid={`prog-goal-${g}`}>{t(`prog.goals.${g}`)}</button>)}
           </div>
+          {index && <details className="rounded-md border border-line px-3" data-testid="prog-additional-filters">
+            <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-2 text-sm font-medium">
+              {t('planningFilters.title')}{additionalFilters > 0 && <span className="readout text-accent-text">{additionalFilters}</span>}
+            </summary>
+            <div className="grid grid-cols-2 gap-3 pb-3">
+              <label className="min-w-0 text-sm">{t('planningFilters.weeks')}
+                <select value={weeks} onChange={(e) => setWeeks(e.target.value)} className={field} data-testid="prog-weeks-filter">
+                  <option value="">{t('tpl.goal.all')}</option>
+                  {weekOptions.map((n) => <option key={n} value={n}>{n}</option>)}
+                </select>
+              </label>
+              <label className="min-w-0 text-sm">{t('planningFilters.sessions')}
+                <select value={sessions} onChange={(e) => setSessions(e.target.value)} className={field} data-testid="prog-sessions-filter">
+                  <option value="">{t('tpl.goal.all')}</option>
+                  {sessionOptions.map((n) => <option key={n} value={n}>{n}</option>)}
+                </select>
+              </label>
+              <label className="min-w-0 text-sm">{t('prog.level')}
+                <select value={level} onChange={(e) => setLevel(e.target.value)} className={field} data-testid="prog-level-filter">
+                  <option value="">{t('prog.levels.all')}</option>
+                  <option value="beginner">{t('prog.levels.beginner')}</option>
+                  <option value="advanced">{t('prog.levels.advanced')}</option>
+                </select>
+              </label>
+              <label className="min-w-0 text-sm">{t('lib.equipment')}
+                <select value={equipment} onChange={(e) => setEquipment(e.target.value)} className={field} data-testid="prog-equipment-filter">
+                  <option value="">{t('tpl.goal.all')}</option>
+                  {equipmentOptions.map((value) => <option key={value} value={value}>{value}</option>)}
+                </select>
+              </label>
+            </div>
+          </details>}
         </aside>
         <section>
           {!index ? (

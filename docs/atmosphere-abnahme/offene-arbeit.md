@@ -2,6 +2,42 @@
 
 Die Schätzungen gelten für Entwicklung, Test und Dokumentation im bestehenden React-/Supabase-Projekt. PT bedeutet Personentage. Fachreview und Beschaffung stehen bei den Abhängigkeiten, wenn sie nicht im technischen Aufwand enthalten sind. Freigabewartezeit, Lizenzen und Gerätebeschaffung sind nicht eingerechnet. Positionen teilen Grundlagen und dürfen daher nicht einfach addiert werden.
 
+## Reihenfolge auf `design/kydon-atmosphere`
+
+Die Paketzeilen unten sind die einzige Arbeitsliste. Die Reihenfolge verwendet die bereits nachgewiesenen Teile aus [Soll-Ist](soll-ist.md), [Mobbin-Abgleich](mobbin-abgleich.md) und [Prüfprotokollen](pruefprotokolle.md) als Ausgangspunkt. Die Bereichszuordnung trennt Schreibarbeit. Zusammengeführt wird auf dem Entwicklungsbranch nach Prüfung durch einen zweiten Bearbeiter oder durch eine unabhängige Regression gegen den Ausgangsstand. Für vollständige Abnahme gelten die Kriterien der jeweiligen R-Zeile.
+
+| Etappe | Pakete und Schreibbereich | Voraussetzung für den nächsten Schritt in diesem Bereich |
+| --- | --- | --- |
+| CI wieder freigeben | R35 · Abhängigkeiten, Lockfile und Sicherheitsnachweis | Tatsächliche Befunde beheben. Saubere Installation, unveränderter Audit-Schwellenwert, Build, Browserweg und GitHub-Gate. |
+| Datenbestand absichern | R01, R02 · Store, Transport und getrennte Sync-Fixtures | Bestehendes Wireformat zuerst mit zwei Instanzen prüfen. Erst nach Freigabe des Remote-Umfangs neue Entitäten oder Vertrag ausrollen. Vor Abnahme Export, Löschung, ältere Clients, Mandanten und Attrappen im isolierten Backend vergleichen. |
+| Führung und Leistung | R03, R04, R05, R06, R07, R08, R09, R10 · Profil/Einstieg und getrennt davon Messlogik/Ausgaben | Bestehendes Profil, Testkatalog und kanonischen Leistungsvergleich wiederverwenden. R04 kann bestehende Profilfelder verwenden. R08 läuft unabhängig. Neue Empfehlungen und Anpassungen folgen geprüften Regel-IDs und fachlichen Grenzen aus R05. KI-Ausweitung hängt zusätzlich von R06/R09 ab. |
+| Trainingsalltag | R11, R12, R13, R14, R15, R16 · Bibliothek, Termine, Builder und Player | Auswahl und lokale Abschlusszustände sind unabhängig vorziehbar. Routinen- und Terminversionen steuern Folgedaten. Mehrgeräte-Abnahme erfordert R01/R02, spezifische Sportformate zusätzlich belegte Verträge. |
+| Oberfläche und Prüfung quer zu den Etappen | R21, R25, R26, R33, R34, R36 · Medienregister, gemeinsame UI, Browser-/Geräteprüfungen, Ladeprofil | ATMOSPHERE beibehalten, vorhandenes Register und Browsermatrix erweitern. Synthetische Fälle laufen fortlaufend parallel. Lehrmedien, echte Geräte, Teilnehmende und Mobilnetzmessung haben eigene Abnahmen. |
+| Eingabe, Vergleich und Berichte | R17, R18, R19, R20, R22, R23, R24, R38 · Import, Tests, Wettkampf und Berichte | Text-/PDF-Pfad und persönliche Benchmarks bleiben nutzbar. Neue Eingabeformate und Standardprotokolle liefern erst nach Prüfung vergleichbare Datensätze. Prognosen und neue Sportfamilien folgen auf R05/R07 sowie fachlich geeignete Protokolle und Reihen. |
+| Geräte, Betreuung und Verwaltung | R27, R28, R30, R31, R32 · Messadapter, Rollen, Kiosk und Kontowege | Synthetische Fixture-Tests können vorlaufen. Physische Messungen, Zugriffs- und Löschtests erfordern geeignete Geräte beziehungsweise ein zugelassenes Testprojekt mit synthetischen Konten. |
+| Zurückgestellt | R29, R37 · Native Apps, zusätzliche Wearables, Veröffentlichung und Community | Separater Auftrag. IONOS-Migration und Produktionsdeployment bleiben außerhalb dieser Etappen. |
+
+Fachlich offene Regeln, Medien und Referenzen brauchen eine nachweisbare Quelle, Nutzungsrechte und einen fachlichen Prüfer. Für zusätzliche Kontodaten und Rollenwege braucht es einen bestätigten Datenumfang, Aufbewahrung, Export/Löschung, Zugriffsregeln und ein isoliertes Testprojekt. Neue externe Modell- oder OCR-Aufrufe setzen Anbieter, Datenkategorien, Region, Einwilligung und Kostenfreigabe voraus. Die lokalen, regelkonformen Teile der Pakete laufen unabhängig davon weiter.
+
+## Fortschritt seit der Sicherung
+
+Die folgenden Ergebnisse ändern nur den Stand der referenzierten Zeilen. Unveränderte Anforderungen und ausstehende Abnahmen stehen weiterhin in der Tabelle darunter.
+
+| Paket | Erreichter Stand | Verbleibende Abnahme |
+| --- | --- | --- |
+| R01, R02 | Bestehender v48-Abgleich mit sicherem Lesecursor, absichtsgebundenen Löschungen, Konfliktschutz und abgesichertem Teamwechsel weiterentwickelt. PostgreSQL-Prüfung mit vorhandenem Team-Szenario und zusätzlichen Mandanten-, Widerrufs- und Versionsfällen. | Neuer Remote-Datenumfang ab v49, alte Clients gegen das erweiterte Servermodell, vollständige Supabase-REST-/Auth-Abnahme und reale Geräte. [Sync-Vertrag und Prüfsetup](sync-vertrag.md) |
+| R03 | Zielvorschau und bestätigte Profiländerung, suchbare Geräte. | Zielprioritäten und Zeitfenster je Tag. |
+| R04 | **Technisch umgesetzt und geprüft.** Kriterien für Zeit, Ausstattung und Datenlücke im Einstieg und in der Diagnostik. Judo, 5 km und HYROX führen im Browser direkt vom Einstieg zum angelegten Termin und Testprotokoll. | Nutzerabnahme mit Probanden steht separat unter R34. |
+| R05, R06 | Vorhandene Katalog- und Prüfregeln bleiben Grundlage der technischen Änderungen. | Fachfreigabe für individuelle Regeln. Doktrin-/Datenschutzfreigabe für die zusätzliche Modellrolle. |
+| R07 | Bestehende Anpassung erfordert eine explizite Dosisgrenze. Rücknahme schützt erledigte und zwischenzeitlich geänderte Positionen. Konfigurierte Retests bleiben sichtbar. | Neue automatische Vorschläge, vollständige Planversionierung und geprüfte Retest-Regeln. |
+| R08 | **Umgesetzt und geprüft.** Priorisiertes Paar mit identischen Vergleichsregeln in Heute, Leistung, Ask, Hinweisen, Ergebnisdetail und Trainer-Wochenbericht. Der gezielte Chromium-Lauf bestand 5 von 5 Fällen. | Der allgemeine Bericht und reale Rollenprüfung stehen separat unter R24 und R30. |
+| R09 | Client und Edge behandeln Zeitüberschreitung und ungültige Antworten. Die lokale Auswertung bleibt bei alter Edge-Antwort, Budgetgrenze oder Widerruf bestehen. | Testprojekt mit freigegebenem Anbieter, echter Budget-/Versionslauf und Wechsel des Nutzerkontexts. |
+| R11, R12, R14 | Planfilter aus Katalogangaben, Terminkonflikte bei bekannten Zeiten, Ortszeit sowie Kopieren und Rücknahme einer Routinenlöschung. | Katalogeignung mit geprüften Regeln, externe Termine, geräteübergreifender Kalender und durchgängige Routinenhistorie. |
+| R13 | **Umgesetzt und geprüft.** Gemeinsame Katalogfilter, geordnete Mehrfachauswahl, Zähler und Leerzustände. Zwei Chromium-Fälle belegen die Auswahl über Filterwechsel, lokale Favoriten, zuletzt trainierte Katalogübungen und Abbruch per Escape. | Medien- und Ersatzfreigaben stehen separat unter R21 und R05. |
+| R16 | Abschlussmeldung bei fehlgeschlagener lokaler Speicherung. Tatsächliche Dauer und RPE bleiben getrennt von manuellen Angaben. Eine Satzkorrektur am selben Tag erhält die verknüpfte Player-Einheit. | Tag, Dauer und RPE nachträglich über alle verknüpften Einträge korrigieren, vollständiger Plan-Ist-Vergleich, Vorlagen- und Sync-Nachweis. |
+| R21, R25 | Lehrmedien-Pilot spezifiziert. Gemeinsames Dialogverhalten für Fokus, Schließen, Gesten, Scrollen und reduzierte Bewegung nachgeführt. | Medienproduktion mit Rechten und Fachreview, restliche Motion-Ereignisse und reale Geräteabnahme R26. [Medien-Pilot](medienpilot.md) |
+| R33, R35 | Unabhängige Regression gegen den gesicherten Stand. Bekannte Abhängigkeitsbefunde behoben. Der GitHub-Gate-Lauf passierte Audit, Build und Geheimnissuche. | Vollständiger Browser-Gate-Lauf und Aktions-/Gerätematrix bleiben eigene Nachweise. [Prüfprotokolle](pruefprotokolle.md) |
+
 | ID | Offener Punkt und konkretes Abnahmekriterium | Aufwand | Abhängigkeiten |
 | --- | --- | ---: | --- |
 | R01 | Mehrgeräte-Sync für Routinen, neue Blockhistorie, Benchmarks, Wettkampfprofile und Trainingskontext. Objekte und Löschungen konvergieren nach Offline-/Online-Wechsel auf beiden Geräten. Alter Client überschreibt keine neueren Felder. | 12–20 PT | Freigegebener Remote-Datenumfang, Schema 49+, expand/contract oder getrennte Entitäten, RLS, Mandantentrennung, Konflikt- und Migrationsvertrag, R02 |

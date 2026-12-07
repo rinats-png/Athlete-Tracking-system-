@@ -15,7 +15,7 @@ import { sessionName } from '@/features/plan/planText'
 import { buildPlanIcs, type PlanIcsEvent } from '@/lib/export/ics'
 import { exportPending, planEventUid, planExport } from '@/lib/export/icsSync'
 import { readExportRecord, writeExportRecord } from '@/lib/calendarExport'
-import { deviceTimeZone } from '@/lib/trainingReminders'
+import { deviceTimeZone, localNow } from '@/lib/trainingReminders'
 import { syncAssignedMoves } from '@/lib/assignSync'
 import type { StoredTrainingBlock } from '@/lib/store/localStore'
 import { downloadFile } from '@/lib/export/csv'
@@ -37,7 +37,6 @@ import './terra-planning.css'
  */
 const VIEWS = ['week', 'month', 'phase'] as const
 type View = (typeof VIEWS)[number]
-const todayStr = () => new Date().toISOString().slice(0, 10)
 const dm = (d: string) => `${d.slice(8, 10)}.${d.slice(5, 7)}.`
 const keyOf = (o: Pick<Occurrence, 'session' | 'planned'>) => `${o.session.id}|${o.planned}`
 
@@ -101,7 +100,8 @@ export function PlanCalendarScreen() {
   }
   const block = trainingBlocks.find((b) => b.status === 'active') ?? null
   const review = useReviewState(block)
-  const today = todayStr()
+  const today = localNow().slice(0, 10)
+  const timeZone = deviceTimeZone()
   const [view, setView] = useState<View>('week')
   const [anchor, setAnchor] = useState<string | null>(null)
   const [pickedKey, setPickedKey] = useState<string | null>(null)
@@ -196,7 +196,7 @@ export function PlanCalendarScreen() {
   const exportIcs = () => {
     const now = new Date()
     const plan = planExport(icsEvents, keepUids, readExportRecord(), today, now.toISOString())
-    downloadFile('kydon-trainingsplan.ics', buildPlanIcs(plan.events, now, deviceTimeZone()), 'text/calendar')
+    downloadFile('kydon-trainingsplan.ics', buildPlanIcs(plan.events, now, timeZone), 'text/calendar')
     writeExportRecord(plan.record)
     setExported({ changed: plan.changed, cancelled: plan.cancelled })
   }
@@ -211,7 +211,9 @@ export function PlanCalendarScreen() {
   }
   const week = block ? blockWeek(block, monday) : null
   const weekLabel = typeof week === 'number' && block ? t('cal.weekOf', { n: week, of: block.weeks }) : week == null ? t('cal.v.week') : week === 'before' ? t('cal.beforeBlock') : t('cal.afterBlock')
-  const warnings = block && picked && target && !series ? moveWarnings(block, picked.session.id, picked.planned, target) : []
+  const warnings = block && picked && !series && (target != null || timeChanged)
+    ? moveWarnings(block, picked.session.id, picked.planned, target ?? picked.date, timeValue)
+    : []
 
   const dayCell = (c: CalendarDay) => {
     const dayEvents = events.get(c.date) ?? []
@@ -274,6 +276,7 @@ export function PlanCalendarScreen() {
   return (
     <div className="planning-layout" data-testid="plan-calendar">
       <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('cal.title')} intro={t('cal.intro')} />
+      {timeZone && <p className="mb-3 text-xs text-ink-secondary" data-testid="cal-time-zone">{t('cal.time.zone', { zone: timeZone })}</p>}
       {block ? <div className="mb-3"><ReviewMark state={review} testId="cal-unreviewed" /></div> : (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3" data-testid="cal-no-block">
           <p className="text-sm text-ink-secondary">{t('cal.noBlock')}</p>
@@ -424,7 +427,7 @@ export function PlanCalendarScreen() {
               </div>
             )}
             {warnings.length > 0 && (
-              <ul className="space-y-1 text-[13px]" data-testid="cal-warnings">
+              <ul className="space-y-1 text-[13px]" data-testid="cal-warnings" aria-live="polite">
                 {warnings.map((w) => <li key={w} className="flex items-start gap-2"><AlertTriangle size={14} aria-hidden className="mt-0.5 shrink-0 text-warning" />{t(`cal.warn.${w}`)}</li>)}
               </ul>
             )}

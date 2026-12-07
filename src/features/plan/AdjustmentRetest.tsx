@@ -1,0 +1,32 @@
+import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { getTest } from '@/data/testCatalog'
+import { formatDate } from '@/lib/format'
+import { blockEndDay } from '@/domain/trainingBlock'
+import { useLocale } from '@/features/shared/useLocale'
+import { pick } from '@/i18n/pick'
+import type { StoredTrainingBlock } from '@/lib/store/localStore'
+
+/** Die Vorschau zeigt bereits im Plan festgelegte Retests. */
+export function AdjustmentRetest({ block }: { block: StoredTrainingBlock }) {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const tests = block.retestMetrics.map(getTest).filter((test) => test != null)
+  return (
+    <div className="mt-3 space-y-1 border-t border-line pt-2 text-sm text-ink-secondary" data-testid="adjust-retest">
+      <p className="font-medium text-ink">{t('plan.retest.title')}</p>
+      {tests.length > 0 ? (
+        <>
+          <p>{t('atmosphere.context.adjustmentRetestDate', { date: formatDate(`${blockEndDay(block)}T12:00:00Z`, locale) })}</p>
+          <ul>
+            {tests.map((test) => (
+              <li key={test.slug}>
+                <Link to={`/tests/${test.slug}/details`} className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-2">{pick(test.name, locale)}</Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : <p>{t('atmosphere.context.adjustmentNoRetest')}</p>}
+    </div>
+  )
+}

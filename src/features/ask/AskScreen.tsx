@@ -9,6 +9,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { answer, askableTests, QUESTIONS, type Fact, type QuestionKey } from '@/domain/askKydon'
 import { getTest } from '@/data/testCatalog'
 import { pick } from '@/i18n/pick'
+import { formatNumber } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { PhraseButton } from '@/components/PhraseButton'
 import { GoalSignals } from '@/features/shared/GoalSignals'
@@ -39,6 +40,12 @@ export function AskScreen() {
     if (typeof p.slug === 'string') p.name = name(p.slug)
     let key = `ask.fact.${f.key}`
     if (f.key === 'verdict' || f.key === 'changed') key = `ask.fact.${f.key}_${String(p.verdict)}`
+    if (f.key === 'goalState') {
+      const state = t(`intelligence.state.${String(p.state)}`)
+      return typeof p.detectable === 'number'
+        ? `${state} ${t('intelligence.threshold', { value: formatNumber(p.detectable, locale, 1) })}`
+        : state
+    }
     if (f.key === 'level') return t('ask.fact.level', { level: t(`performance.level.${String(p.level)}`) })
     if (f.key === 'component') p.name = t(`ask.comp.${String(p.name)}`)
     return t(key, p)

@@ -9,13 +9,33 @@
  *   (Vorbelegung «letztes Mal» im Einstellungsblatt).
  * - `kydon.workout.autosaved.v1`: Hinweis, dass eine vergessene Einheit nach
  *   drei Stunden gesichert wurde (A8/F3), bis er gelesen ist.
+ * - `kydon.workout.favoriteExercises.v1`: favorisierte Katalog-IDs für die Auswahl.
  *
  * Ohne Speicher (privater Modus) gelten die Vorgaben.
  */
 const CARD_KEY = 'kydon.workout.startCard'
 const TARGETS_KEY = 'kydon.workout.targets.v1'
 const AUTOSAVED_KEY = 'kydon.workout.autosaved.v1'
+const FAVORITES_KEY = 'kydon.workout.favoriteExercises.v1'
 const EVENT = 'kydon:workout-autosaved'
+
+export function readFavoriteExercises(): string[] {
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem(FAVORITES_KEY) ?? '[]')
+    if (!Array.isArray(stored)) return []
+    return [...new Set(stored.filter((id): id is string => typeof id === 'string' && /^EX_[A-Z0-9_]{1,57}$/.test(id)))].slice(0, 256)
+  } catch {
+    return []
+  }
+}
+
+export function writeFavoriteExercises(ids: string[]): void {
+  try {
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(ids))
+  } catch {
+    /* Die Auswahl bleibt für das aktuelle Blatt verwendbar. */
+  }
+}
 
 export function startWithCard(): boolean {
   try {
