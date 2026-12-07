@@ -10,7 +10,7 @@ import { openDemo } from './helpers'
  * Fälle vor allem, was NICHT als Fortschritt gezählt wird.
  */
 
-function result(slug: string, iso: string, score: number, i: number): StoredResult {
+function result(slug: string, iso: string, score: number, i: number, equipment = 'Dynamometer A'): StoredResult {
   return {
     id: `${slug}-${i}`,
     testSlug: slug,
@@ -25,7 +25,7 @@ function result(slug: string, iso: string, score: number, i: number): StoredResu
     attempts: [],
     attemptSelection: null,
     protocol: { version: null, method: null, tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
-    context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' },
+    context: { surface: '', temperatureC: null, timeOfDay: null, equipment, trainingStatus: '' },
     photo: null,
     createdAt: iso,
   } as StoredResult
@@ -60,6 +60,15 @@ test.describe('Jahresrückblick', () => {
     const review = yearReview(results, [], 2026)
     expect(review.biggestDrop, 'ein Rückgang gehört genauso dazu').not.toBeNull()
     expect(review.biggestDrop!.changePercent).toBeLessThan(0)
+  })
+
+  test('ein Gerätewechsel erzeugt keinen Fortschritt oder Rückgang im Jahresrückblick', () => {
+    const history = [day(1, 40, 0), day(3, 40.5, 1), day(5, 40, 2), day(7, 40.5, 3)]
+    const otherDevice = result('grip_strength', '2026-12-05T10:00:00.000Z', 56, 4, 'Dynamometer B')
+    const review = yearReview([...history, otherDevice], [], 2026)
+    expect(review.results).toBe(5)
+    expect(review.biggestGain).toBeNull()
+    expect(review.biggestDrop).toBeNull()
   })
 
   test('die allererste Messung ist kein persönlicher Bestwert', () => {

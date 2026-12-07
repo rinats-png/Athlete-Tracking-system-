@@ -5324,7 +5324,7 @@
   "atmosphereWorkout": {
     "copyTemplate": "Copier le modèle",
     "copyName": "Copie · {{name}}",
-    "intervalOverflow": "Augmentez le nombre de séries ou retirez les tâches après le dernier intervalle.",
+    "intervalOverflow": "Certaines tâches se trouvent après le dernier intervalle. Pour enregistrer, toutes doivent tenir dans les séries prévues.",
     "scoreType": "Statut du résultat",
     "outcome": {
       "unscored": "Sans classement",

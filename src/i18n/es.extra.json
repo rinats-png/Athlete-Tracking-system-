@@ -5324,7 +5324,7 @@
   "atmosphereWorkout": {
     "copyTemplate": "Copiar plantilla",
     "copyName": "Copia · {{name}}",
-    "intervalOverflow": "Aumenta las rondas o quita las tareas posteriores al último intervalo.",
+    "intervalOverflow": "Algunas tareas quedan después del último intervalo. Para guardar, todas deben encajar en las rondas previstas.",
     "scoreType": "Estado del resultado",
     "outcome": {
       "unscored": "Sin puntuación",

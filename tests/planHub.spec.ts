@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { openDemo } from './helpers'
 import { navItemsFor, navKeyForPath, NAV_ITEMS } from '../src/features/dashboard/BottomNav'
 
-/** Neuer Trainingsbereich, Etappe 1: Navigation mit sechs Tabs, Hub, Weg zum Plan. */
+/** ATMOSPHERE-Hauptnavigation, Trainingsübersicht und Wege zur Planung. */
 
 test.describe('Navigation: Fachlogik', () => {
   test('mit Trainingsbereich fünf Tabs, Plan an zweiter Stelle; Pfade führen auf den richtigen Tab', () => {
@@ -34,15 +34,17 @@ const seed = (page: import('@playwright/test').Page, withSession: boolean) =>
   }, withSession)
 
 test.describe('Bildschirm', () => {
-  test('Training (bis 13.10.2026 «Plan») steht als dritter Bereich in der Leiste, Antippen öffnet den Hub', async ({ page }) => {
+  test('Training steht als zweite von fünf Hauptaktionen in der Leiste und öffnet die Übersicht', async ({ page }) => {
     await openDemo(page)
     const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
     const buttons = nav.getByRole('button')
-    await expect(buttons).toHaveCount(12)
-    await expect(buttons.nth(2)).toHaveAccessibleName('Training')
-    await buttons.nth(2).click()
+    await expect(buttons).toHaveCount(5)
+    const training = buttons.nth(1)
+    await expect(training).toHaveAccessibleName('Training')
+    await training.click()
     await expect(page).toHaveURL(/\/plan$/)
     await expect(page.getByTestId('plan-hub')).toBeVisible()
+    await expect(training).toHaveAttribute('aria-current', 'page')
   })
 
   test('ohne Block: ruhiger Anfang mit einem Weg nach vorn, Weg-Seite verlinkt nur, was es gibt', async ({ page }) => {

@@ -46,7 +46,7 @@ test.describe('Übungsbibliothek: Fachlogik', () => {
 })
 
 test.describe('Übungsbibliothek: Bildschirm', () => {
-  test('Katalog mit Bildern, Filter, eigene Übung anlegen; im eigenen Plan in der Übungssuche auffindbar', async ({ page }) => {
+  test('Katalog ohne ungeprüftes Übungsbild, Filter, eigene Übung anlegen; im eigenen Plan in der Übungssuche auffindbar', async ({ page }) => {
     await openDemo(page)
     await page.evaluate(() => {
       const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
@@ -60,8 +60,10 @@ test.describe('Übungsbibliothek: Bildschirm', () => {
     await page.getByRole('radio', { name: /Weitere/ }).click()
     // Zugeordnete alte Einträge stehen nur noch in der Datenbank, nicht doppelt.
     await expect(page.getByTestId('exlib-item-back_squat')).toHaveCount(0)
-    await expect(page.getByTestId('exlib-item-hack_squat')).toBeVisible()
-    await expect(page.getByTestId('exlib-item-hack_squat').locator('img')).toHaveCount(1)
+    const hackSquat = page.getByTestId('exlib-item-hack_squat')
+    await expect(hackSquat).toBeVisible()
+    // Das Archivbild bleibt bis zur fachlichen und rechtlichen Freigabe ausgeblendet.
+    await expect(hackSquat.locator('img')).toHaveCount(0)
     await page.getByTestId('exlib-muscle-chest').click()
     await expect(page.getByTestId('exlib-item-hack_squat')).toHaveCount(0)
     await page.getByTestId('exlib-muscle-all').click()

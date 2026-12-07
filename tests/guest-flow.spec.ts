@@ -2,17 +2,18 @@ import { expect, test } from '@playwright/test'
 import { openGuest } from './helpers'
 
 /**
- * Der Gastmodus muss ohne Konto vollständig benutzbar sein: Profil anlegen,
- * Test erfassen, Ergebnis im Verlauf und im Profil wiederfinden, Daten wieder
- * löschen. Das ist der Weg, den ein Nutzer ohne Anmeldung nimmt.
+ * Der eigene Bestand muss bei abgeschaltetem Abgleich vollständig benutzbar
+ * sein: Profil anlegen, Test erfassen, Ergebnis wiederfinden und Daten löschen.
+ * Die Test-Fixture nutzt dafür eine synthetische Anmeldung.
  */
 
 test.describe('Gastmodus', () => {
   test('kompletter Durchlauf: Profil, Test, Verlauf, Löschen', async ({ page }) => {
     await openGuest(page)
 
-    // Leerzustand: die Tests zum Start statt eines leeren Diagramms
-    await expect(page.getByText('Zum Start empfohlen')).toBeVisible()
+    // Heute bietet bei leerem Bestand einen begründeten Einstieg in die Diagnostik.
+    await expect(page.getByTestId('today-primary')).toHaveAttribute('href', /^\/tests\/[^/]+\/details$/)
+    await expect(page.getByText('Hier erscheint dein erster Messwert.')).toBeVisible()
 
     // 1. Profil anlegen — für Relativkraft und Perzentile nötig
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
@@ -26,8 +27,13 @@ test.describe('Gastmodus', () => {
     await page.getByRole('button', { name: 'Gewicht speichern' }).click()
     await expect(page.getByText('83.2 kg')).toBeVisible()
 
-    // 3. Test durchführen
-    await page.goto('/tests/back_squat_1rm', { waitUntil: 'domcontentloaded' })
+    // 3. Einen eigenen Test im Katalog wählen und vom Protokoll aus starten.
+    await page.goto('/tests', { waitUntil: 'domcontentloaded' })
+    await page.getByRole('searchbox', { name: 'Tests durchsuchen' }).fill('back_squat_1rm')
+    await page.getByRole('link', { name: /Kniebeuge \(Back Squat\) 1RM/ }).click()
+    await expect(page).toHaveURL(/\/tests\/back_squat_1rm\/details$/)
+    await page.getByRole('link', { name: 'Test durchführen', exact: true }).click()
+    await expect(page).toHaveURL(/\/tests\/back_squat_1rm$/)
     await page.getByLabel(/^Gewicht/).fill('165')
     await page.getByLabel(/^Wiederholungen/).fill('1')
 

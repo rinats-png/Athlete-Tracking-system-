@@ -30,7 +30,7 @@ function series(slug: string, values: number[]): StoredResult[] {
         attempts: [],
         attemptSelection: null,
         protocol: { version: null, method: null, tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
-        context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' },
+        context: { surface: '', temperatureC: null, timeOfDay: null, equipment: slug === 'grip_strength' ? 'Dynamometer A' : '', trainingStatus: '' },
         photo: null,
         createdAt: '2026-01-01T10:00:00.000Z',
       }) as StoredResult,
@@ -48,6 +48,13 @@ test.describe('Zielwerte', () => {
     const progress = goalProgress(series('grip_strength', [40, 45]), 'grip_strength', 50)!
     expect(progress.percent, 'ab null gerechnet stünden hier 90 %').toBe(50)
     expect(progress.remaining).toBeCloseTo(5, 2)
+  })
+
+  test('ohne bekanntes oder gleiches Dynamometer beginnt keine gemeinsame Zielreihe', () => {
+    const [first, latest] = series('grip_strength', [40, 45])
+    for (const equipment of ['', 'Dynamometer B']) {
+      expect(goalProgress([first, { ...latest, context: { ...latest.context, equipment } }], 'grip_strength', 50)).toBeNull()
+    }
   })
 
   test('bei einem Test, wo weniger besser ist, zählt die Richtung', () => {

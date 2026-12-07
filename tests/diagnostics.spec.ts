@@ -8,10 +8,18 @@ import { openDemo, openGuest } from './helpers'
  */
 
 test.describe('Übersicht', () => {
-  test('ohne Messung stehen die drei Tests zum Start', async ({ page }) => {
+  test('ohne Messung führt Heute mit einer Begründung zur ersten Testanleitung', async ({ page }) => {
     await openGuest(page)
-    await expect(page.getByText('Zum Start empfohlen')).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Test starten' })).toHaveCount(3)
+    const stage = page.getByTestId('today-session')
+    const action = stage.getByRole('link', { name: 'Test öffnen', exact: true })
+    await expect(stage.getByRole('link')).toHaveCount(1)
+    await expect(stage).toContainText('Dieser Test fehlt im Profil noch ganz.')
+    await expect(action).toHaveAttribute('href', /^\/tests\/[^/]+\/details$/)
+    const testName = await stage.getByRole('heading', { level: 2 }).innerText()
+    await action.click()
+    await expect(page).toHaveURL(/\/tests\/[^/]+\/details$/)
+    await expect(page.getByRole('heading', { name: testName, level: 1, exact: true })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Test durchführen', exact: true })).toHaveAttribute('href', /^\/tests\/[^/]+$/)
   })
 
   test('mit Messungen: Orb, Stärken, Potenzial, nächster Test, letzte Ergebnisse', async ({ page }) => {

@@ -5324,7 +5324,7 @@
   "atmosphereWorkout": {
     "copyTemplate": "Kopiera mall",
     "copyName": "Kopia · {{name}}",
-    "intervalOverflow": "Öka antalet rundor eller ta bort uppgifter efter det sista intervallet.",
+    "intervalOverflow": "Några uppgifter ligger efter det sista intervallet. Alla uppgifter måste rymmas inom de planerade rundorna för att kunna sparas.",
     "scoreType": "Resultatstatus",
     "outcome": {
       "unscored": "Utan poäng",

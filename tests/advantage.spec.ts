@@ -25,7 +25,7 @@ const result = (slug: string, day: string, score: number): StoredResult =>
     attempts: [],
     attemptSelection: null,
     protocol: { version: null, method: null, tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
-    context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' },
+    context: { surface: '', temperatureC: null, timeOfDay: null, equipment: slug === 'grip_strength' ? 'Dynamometer A' : '', trainingStatus: '' },
     photo: null,
     createdAt: `${day}T09:00:00.000Z`,
   }) as StoredResult

@@ -1,5 +1,19 @@
 # Downloadgröße und erster PWA-Aufruf
 
+## Wiederholung für `0f08202`
+
+Dasselbe Messskript prüfte den aktualisierten Build `index-1Lgr-tp4.js`. Chromium startete erneut mit leerem Cache, Deutsch und Gzip. Der Build enthielt die synthetischen Testschalter der Browserverifikation.
+
+| Erstaufruf | Übertragene Body-Bytes |
+| --- | ---: |
+| Sichtbare Anmeldung ohne Offline-Vorabdownload | 479.381 |
+| Sichtbares Heute mit vorbereiteter synthetischer Sitzung | 761.223 |
+| Anmeldung mit vollständig installiertem Offline-Cache | 3.926.708 |
+
+Das Vorab-Manifest umfasst 423 Einträge für 417 eindeutige URLs. Der Login benötigte 4.729 Byte mehr als die Ausgangsmessung. Die Messung belegt übertragene Datenmengen. Der Abgleich mit realer Mobilfunkbandbreite sowie ein Budget für Lade- und Cachezeiten bleiben unter [R36](offene-arbeit.md) offen. Die Archive unten gehören weiterhin zum gesicherten Ausgangsstand.
+
+## Ausgangsmessung und Archivgrößen
+
 Stand `9bc198d`, produktionsartig gebündelte lokale Entwicklungsfassung `index-BJYXrvd8.js`. Die Zahlen unten verwenden dezimale MB und kB. Messwerte sind Body-Bytes ohne HTTP-Header und TLS, da ein anderer Host, eine andere Kompression oder ein abweichender Cache andere Übertragungsgrößen ergeben können.
 
 | Was | Bytes | Größe | Einordnung |

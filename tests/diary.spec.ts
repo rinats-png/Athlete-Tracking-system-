@@ -193,6 +193,7 @@ test.describe('Im Bildschirm', () => {
 
   test('die Übersicht nimmt den Tag mit einem Tipp entgegen', async ({ page }) => {
     await openGuest(page)
+    await page.goto('/uebersicht', { waitUntil: 'domcontentloaded' })
     const card = page.getByTestId('diary-today')
     await expect(card.getByText('Wie war der Tag? Ein Tipp genügt.')).toBeVisible()
     await card.getByRole('radio', { name: 'Energie: 3' }).click()

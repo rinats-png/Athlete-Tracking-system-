@@ -5324,7 +5324,7 @@
   "atmosphereWorkout": {
     "copyTemplate": "Copy template",
     "copyName": "Copy · {{name}}",
-    "intervalOverflow": "Increase the number of rounds or remove tasks beyond the last interval.",
+    "intervalOverflow": "Some tasks fall after the last interval. To save, all tasks must fit within the planned rounds.",
     "scoreType": "Result status",
     "outcome": {
       "unscored": "Unscored",

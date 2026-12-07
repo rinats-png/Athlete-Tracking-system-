@@ -211,7 +211,7 @@ test.describe('Testbibliothek — Daten', () => {
 })
 
 test.describe('Testbibliothek — Anzeige', () => {
-  test('die Detailseite zeigt Ziel, Aufbau, nummerierte Schritte, Skizze und Bewertung', async ({ page }) => {
+  test('die Detailseite zeigt Ziel, Aufbau, nummerierte Schritte und Bewertung ohne ungeprüftes Archivbild', async ({ page }) => {
     await openGuest(page)
     await page.goto('/tests/judogi_chin_up_hold/details', { waitUntil: 'domcontentloaded' })
 
@@ -220,8 +220,7 @@ test.describe('Testbibliothek — Anzeige', () => {
     await expect(page.getByText('Durchführung Schritt für Schritt', { exact: true })).toBeVisible()
     await expect(page.getByText('Bewertung und Auswertung', { exact: true })).toBeVisible()
     await expect(page.locator('ol > li').first()).toBeVisible()
-    // Das Bild trägt eine Beschreibung mit dem Namen des Tests.
-    await expect(page.getByRole('img', { name: /Illustration zum Test: Judogi-Klimmzug/ })).toBeVisible()
+    await expect(page.locator('main img[src*="/testbilder/"]')).toHaveCount(0)
     // Die Vorschrift erklärt sich selbst: keine «allgemein»-Kennzeichnung.
     await expect(page.getByText('allgemein', { exact: true })).toHaveCount(0)
   })
@@ -232,33 +231,38 @@ test.describe('Testbibliothek — Anzeige', () => {
 
     // Aus dem Dokument neu:
     await expect(page.getByText('Ziel', { exact: true })).toBeVisible()
-    await expect(page.getByRole('img', { name: /Illustration zum Test: / })).toBeVisible()
+    await expect(page.locator('main img[src*="/testbilder/"]')).toHaveCount(0)
     // Vorhanden geblieben:
     for (const label of ['Versuche und Pausen', 'Wann ein Versuch zählt', 'Was gleich bleiben muss']) {
       await expect(page.getByText(label, { exact: true })).toBeVisible()
     }
   })
 
-  test('Welle 2: ein neuer Triathlon-Test zeigt sein Bild', async ({ page }) => {
+  test('Welle 2: Sprint-Triathlon zeigt seine Durchführung ohne ungeprüftes Archivbild', async ({ page }) => {
     await openGuest(page)
     await page.goto('/tests/triathlon_sprint_time/details', { waitUntil: 'domcontentloaded' })
     await expect(page.getByText('Durchführung Schritt für Schritt', { exact: true })).toBeVisible()
-    await expect(page.getByRole('img', { name: /Illustration zum Test: Sprint-Triathlon/ })).toBeVisible()
+    await expect(page.locator('ol > li').first()).toBeVisible()
+    await expect(page.locator('main img[src*="/testbilder/"]')).toHaveCount(0)
   })
 
-  test('Welle 3: der Yo-Yo-Test zeigt sein Bild', async ({ page }) => {
+  test('Welle 3: der Yo-Yo-Test zeigt seine Durchführung ohne ungeprüftes Archivbild', async ({ page }) => {
     await openGuest(page)
     await page.goto('/tests/yo_yo_ir1/details', { waitUntil: 'domcontentloaded' })
     await expect(page.getByText('Durchführung Schritt für Schritt', { exact: true })).toBeVisible()
-    await expect(page.getByRole('img', { name: /Illustration zum Test: Yo-Yo/ })).toBeVisible()
+    await expect(page.locator('ol > li').first()).toBeVisible()
+    await expect(page.locator('main img[src*="/testbilder/"]')).toHaveCount(0)
   })
 
   test('Welle 4: HYROX zeigt die acht Abschnitte, der 3RM-Test hat keine Referenz erfunden', async ({ page }) => {
     await openGuest(page)
     await page.goto('/tests/hyrox_simulation/details', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByRole('img', { name: /Illustration zum Test: HYROX/ })).toBeVisible()
+    await expect(page.locator('ol > li').filter({ hasText: '1 km Run +' })).toHaveCount(8)
+    await expect(page.locator('main img[src*="/testbilder/"]')).toHaveCount(0)
     await page.goto('/tests/deadlift_3rm_aft/details', { waitUntil: 'domcontentloaded' })
     await expect(page.getByText('Durchführung Schritt für Schritt', { exact: true })).toBeVisible()
+    await expect(page.getByText(/Für diesen Test liegt keine publizierte Referenz vor/)).toBeVisible()
+    await expect(page.getByRole('table')).toHaveCount(0)
   })
 
   test('ein Beobachtungswert zeigt seine Durchführung, ohne bewertet zu werden', async ({ page }) => {
@@ -270,6 +274,7 @@ test.describe('Testbibliothek — Anzeige', () => {
     await expect(procedure).toBeVisible()
     await procedure.getByText('Durchführung', { exact: true }).click()
     await expect(procedure.getByText('Durchführung Schritt für Schritt')).toBeVisible()
-    await expect(procedure.getByRole('img')).toBeVisible()
+    await expect(procedure.locator('ol > li').first()).toBeVisible()
+    await expect(procedure.locator('img[src*="/testbilder/"]')).toHaveCount(0)
   })
 })

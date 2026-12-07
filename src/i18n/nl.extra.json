@@ -5324,7 +5324,7 @@
   "atmosphereWorkout": {
     "copyTemplate": "Sjabloon kopiëren",
     "copyName": "Kopie · {{name}}",
-    "intervalOverflow": "Verhoog het aantal rondes of verwijder taken na het laatste interval.",
+    "intervalOverflow": "Sommige taken vallen na het laatste interval. Om op te slaan moeten alle taken binnen de geplande rondes passen.",
     "scoreType": "Resultaatstatus",
     "outcome": {
       "unscored": "Zonder score",

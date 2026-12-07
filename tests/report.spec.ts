@@ -138,22 +138,13 @@ test.describe('Bericht', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Leistungsprofil' })).toBeVisible()
     await expect(page.getByText('Messwerte').first()).toBeVisible()
 
-    /*
-     * Der Bericht folgt der gewählten Fassung.
-     *
-     * Bis hierher wurde er im Druck auf Reinweiss gezogen — auch aus dem
-     * Dunkelmodus. Gut gemeint, aber es hatte eine Folge, die niemand wollte:
-     * die helle und die dunkle Fassung ergaben DASSELBE Dokument. Zwei
-     * Themes, ein Ergebnis. Jetzt bleibt jede Fassung sie selbst; der Hinweis
-     * am Druckknopf sagt, dass sich für Papier die helle lohnt.
-     */
-    // Die Prüfläufe starten im Dunkelmodus — also zuerst diese Fassung.
+    // Der Bericht verwendet auch im Druck die Grundfarbe der gewählten Fassung.
     const dunkel = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
-    expect(dunkel, 'die dunkle Fassung bleibt dunkel').not.toBe('rgb(255, 255, 255)')
+    expect(dunkel, 'die dunkle Fassung druckt auf Schiefergrau').toBe('rgb(80, 83, 86)')
 
     await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'))
     const hell = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
-    expect(hell, 'die helle Fassung druckt auf Weiss').toBe('rgb(255, 255, 255)')
+    expect(hell, 'die helle Fassung druckt auf Rauchgrau').toBe('rgb(230, 229, 223)')
   })
 })
 

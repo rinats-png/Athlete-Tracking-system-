@@ -125,8 +125,10 @@ test.describe('Datenqualität', () => {
 })
 
 test.describe('Ausreisser', () => {
-  const history = (scores: number[]) =>
-    scores.map((score, i) => result({ id: `h${i}`, score }))
+  const history = (scores: number[]) => scores.map((score, i) => {
+    const date = new Date(Date.UTC(2026, 3, i + 1, 9)).toISOString()
+    return result({ id: `h${i}`, score, performedAt: date, createdAt: date })
+  })
 
   test('unter drei Vorwerten wird nichts markiert', () => {
     expect(isOutlier(result({ id: 'neu', score: 400 }), history([180, 182]))).toBe(false)
@@ -142,6 +144,8 @@ test.describe('Ausreisser', () => {
 
   test('der eigene Datensatz zählt nicht als eigene Historie', () => {
     const self = result({ id: 'r1', score: 900 })
+    const sameId = result({ ...history([185])[0], id: self.id })
+    expect(isOutlier(self, [...history([180, 182]), sameId])).toBe(false)
     // Nur drei fremde Vorwerte in der Liste, der vierte Eintrag ist er selbst.
     expect(isOutlier(self, [...history([180, 182, 185]), self])).toBe(true)
   })

@@ -5324,7 +5324,7 @@
   "atmosphereWorkout": {
     "copyTemplate": "Vorlage kopieren",
     "copyName": "Kopie · {{name}}",
-    "intervalOverflow": "Erhöhe die Rundenzahl oder entferne Aufgaben hinter dem letzten Intervall.",
+    "intervalOverflow": "Einige Aufgaben liegen hinter dem letzten Intervall. Zum Speichern müssen alle Aufgaben in die geplanten Runden passen.",
     "scoreType": "Ergebnisstatus",
     "outcome": {
       "unscored": "Ohne Wertung",

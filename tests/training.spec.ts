@@ -208,13 +208,12 @@ test.describe('Im Bildschirm', () => {
   })
 })
 
-test('Übungsbild erscheint im Editor, sobald es vorliegt', async ({ page }) => {
+test('eine Übung lässt sich im Editor hinzufügen, ihr ungeprüftes Archivbild bleibt ausgeblendet', async ({ page }) => {
   await openGuest(page)
   await page.goto('/training', { waitUntil: 'domcontentloaded' })
   await page.getByRole('button', { name: 'Neue Einheit' }).click()
   await page.getByLabel('Übung hinzufügen').fill('knie')
   await page.getByRole('option', { name: /Kniebeuge \(Langhantel\)/ }).click()
-  const img = page.getByTestId('exercise-image').first()
-  await expect(img).toBeVisible()
-  await expect.poll(async () => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBe(1024)
+  await expect(page.getByLabel('Satz 1: Gewicht')).toBeVisible()
+  await expect(page.getByTestId('exercise-image')).toHaveCount(0)
 })

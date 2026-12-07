@@ -313,7 +313,8 @@ export function cipherBytes(blob: string): string {
 /** Kürzer als das ist kein Beleg, sondern Zufall. */
 export const MIN_EVIDENCE_LENGTH = 4
 
-/** Öffnet das Profil über die Leiste: «Profil» liegt dort direkt. */
+/** Öffnet das Profil über den Eintrag unter «Mehr». */
 export async function openProfileViaNav(page: Page) {
-  await page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button', { name: 'Profil' }).click()
+  await page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button', { name: 'Mehr', exact: true }).click()
+  await page.getByRole('link', { name: 'Profil', exact: true }).click()
 }

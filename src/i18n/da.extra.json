@@ -5324,7 +5324,7 @@
   "atmosphereWorkout": {
     "copyTemplate": "Kopiér skabelon",
     "copyName": "Kopi · {{name}}",
-    "intervalOverflow": "Øg antallet af runder, eller fjern opgaver efter sidste interval.",
+    "intervalOverflow": "Nogle opgaver ligger efter det sidste interval. Alle opgaver skal passe inden for de planlagte runder, før du kan gemme.",
     "scoreType": "Resultatstatus",
     "outcome": {
       "unscored": "Uden score",
