@@ -437,3 +437,16 @@ waagrechten Überlauf und Bilder außerhalb ihrer Karte geprüft (`design/redesi
 Befund (390 px, Dänisch, Gesundheit, `scrollWidth` 800) ließ sich in zwei Wiederholungen nicht nachstellen —
 Messung während des Seitenwechsels; sonst ohne Befund. Aufnahmen 360 px Deutsch und Niederländisch hell und
 dunkel: `r9/breiten/`. `checkLocale` für en, fr, es, nl, da, nb, sv: stimmig (R9 bringt keine neuen Texte).
+
+### 6. Prüfung
+
+`npm run lint` grün. Volle Suite gegen den R9-Bau, Telefon, Tablet und Desktop in einem Lauf (6276 Fälle,
+32 min): **6233 grün, 3 rot, 40 übersprungen** (nur andere Breiten). Rot war derselbe Fall auf allen drei
+Geräten — `raceSim` «Runden erfassen»: die R9-Dezimaleingabe (`DecimalInput`, Textfeld statt `type=number`)
+hatte die Rolle «spinbutton» verloren; für Bildschirmleser und Prüffall wieder gesetzt (`role="spinbutton"`,
+`aria-valuenow/-min/-max`). Nachlauf gegen den neuen Bau (raceSim, Dezimal, Ernährung, Bereitschaft,
+Prüfregeln, Import, Training, Spielerwerkzeuge, Barrierefreiheit; drei Geräte): **279 grün, 0 rot**.
+Bildzuordnung, fehlende Dateien, Alphakanal und Breiten: `tests/exerciseImages.spec.ts` (in der Suite).
+
+Noch am echten Gerät: Bildschirmleser (TalkBack/VoiceOver) mit der neuen Dezimaleingabe, Systemschriftgröße,
+Update einer bestehenden Installation (neuer Service Worker, `?v=r9`) — strukturell geprüft, nicht am Gerät.

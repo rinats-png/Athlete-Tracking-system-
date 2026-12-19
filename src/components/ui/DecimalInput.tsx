@@ -9,7 +9,7 @@ import { formatInputNumber, parseInputNumber } from '@/lib/format'
  * `type="number"` taugt dafür nicht: Chromium zeigt «92.5» auch bei
  * deutscher Sprache, und ein getipptes «92,5» kommt als 925 an — das Komma
  * fällt still weg. Hier bleibt das Feld ein Textfeld mit Zifferntastatur
- * (`inputMode="decimal"`), angezeigt wird im Format der App-Sprache
+ * (`inputMode="decimal"`, Rolle «spinbutton» wie zuvor), angezeigt wird im Format der App-Sprache
  * («92,5» auf Deutsch, «92.5» auf Englisch), angenommen wird beides.
  *
  * Solange getippt wird, bleibt der Text genau so stehen («92,» darf kurz
@@ -43,6 +43,11 @@ export function DecimalInput({
       type="text"
       inputMode="decimal"
       autoComplete="off"
+      // Für Bildschirmleser bleibt es ein Zahlenfeld wie vorher mit type="number".
+      role="spinbutton"
+      aria-valuenow={current ?? undefined}
+      aria-valuemin={rest.min != null ? Number(rest.min) : undefined}
+      aria-valuemax={rest.max != null ? Number(rest.max) : undefined}
       value={text}
       onChange={(e) => {
         const raw = e.target.value
