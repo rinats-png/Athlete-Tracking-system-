@@ -5,8 +5,7 @@ import { ChevronRight } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EMPTY_FILTER, filterExercises, type ExerciseFilter } from '@/domain/library'
 import type { Complexity, LibraryExercise } from '@/domain/libraryTypes'
-import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
-import { exerciseCutoutUrl, exerciseImageUrl, pictureProps } from '@/data/exerciseImages'
+import { exerciseThumbUrl, pictureProps } from '@/data/exerciseImages'
 import { cn } from '@/lib/utils'
 import { ComplexityDot, CoachPill } from './bits'
 
@@ -78,8 +77,7 @@ export function ExerciseDatabase({ exercises }: { exercises: LibraryExercise[] }
         ) : (
           <ul>
             {list.map((e) => {
-              const legacy = REGISTRY_TO_LEGACY[e.id]
-              const img = legacy ? exerciseCutoutUrl(legacy) ?? exerciseImageUrl(legacy) : null
+              const img = exerciseThumbUrl(e.id)
               return (
                 <li key={e.id} className="border-t border-line first:border-t-0">
                   <Link to={`/plan/uebungen/${e.id}`} data-testid={`exdb-item-${e.id}`} className="flex min-h-14 items-center gap-3 px-4 py-2 hover:bg-surface-sunken">

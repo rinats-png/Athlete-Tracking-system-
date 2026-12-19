@@ -4,8 +4,7 @@
  * (`public/testbilder`: S_* Programm-, U_* Übungsbilder) und sind Schmuck —
  * sie tragen keine Aussage, nur einen Wiedererkennungswert.
  */
-import { exerciseCutoutUrl, exerciseImageUrl } from '@/data/exerciseImages'
-import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
+import { exerciseImageUrl, exerciseThumbUrl } from '@/data/exerciseImages'
 
 const img = (file: string) => `/testbilder/${file}`
 
@@ -67,8 +66,7 @@ export function intentImage(intent: string | null | undefined): string {
 
 /** Bild einer Übung der Datenbank, oder null ohne Bild. */
 export function libraryExerciseImage(exerciseId: string): string | null {
-  const legacy = REGISTRY_TO_LEGACY[exerciseId]
-  return legacy ? exerciseImageUrl(legacy) : exerciseImageUrl(exerciseId)
+  return exerciseImageUrl(exerciseId)
 }
 
 /**
@@ -77,9 +75,7 @@ export function libraryExerciseImage(exerciseId: string): string | null {
  * Bühnen und Kopfbilder bleibt `libraryExerciseImage` (Sequenz).
  */
 export function exerciseThumbImage(exerciseId: string | null | undefined): string | null {
-  if (!exerciseId) return null
-  const key = REGISTRY_TO_LEGACY[exerciseId] ?? exerciseId
-  return exerciseCutoutUrl(key) ?? libraryExerciseImage(exerciseId)
+  return exerciseThumbUrl(exerciseId)
 }
 
 /**

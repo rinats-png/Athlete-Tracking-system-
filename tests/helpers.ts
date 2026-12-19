@@ -19,7 +19,7 @@ export async function blockFonts(page: Page) {
  * und würde den gewählten Modus bei jedem `goto` wieder löschen — der Test
  * landete dann mitten im Ablauf zurück auf dem Willkommensbildschirm.
  */
-async function resetState(page: Page) {
+export async function resetState(page: Page) {
   await blockFonts(page)
   await offlineServer(page)
   await page.goto('/', { waitUntil: 'domcontentloaded' })

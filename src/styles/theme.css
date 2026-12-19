@@ -159,7 +159,9 @@
   --k-gutter: clamp(18px, 5vw, 24px);
   --k-scale: 0.085;
   --k-reflex: transparent;
-  --k-mark: #9ACF61;
+  /* Vier-Kachel-Marke (R8): Graphit mit grüner Akzentkachel. */
+  --k-logo: #2A2E35;
+  --k-logo-accent: #16A34A;
   /* Landschaft hinter «Heute» (Rückfall ohne Foto): Morgenlicht. */
   --k-sky-1: #F1E4D6;
   --k-sky-2: #F6F1EA;
@@ -295,7 +297,8 @@
     --k-image-ink: #FFFFFF;
     --k-scale: 0.23;
     --k-reflex: rgb(122 62 78 / 0.55);
-  --k-mark: #FFC43D;
+  --k-logo: #C9CDD2;
+  --k-logo-accent: #E6D8BE;
   --k-sky-1: #2E2D30;
   --k-sky-2: #25262B;
   --k-sun: #B9784D;
@@ -392,7 +395,8 @@
   --k-image-ink: #FFFFFF;
   --k-scale: 0.23;
   --k-reflex: rgb(122 62 78 / 0.55);
-  --k-mark: #FFC43D;
+  --k-logo: #C9CDD2;
+  --k-logo-accent: #E6D8BE;
   --k-sky-1: #2E2D30;
   --k-sky-2: #25262B;
   --k-sun: #B9784D;
@@ -1245,7 +1249,7 @@ h1.font-display, h2.font-display { letter-spacing: -0.02em; }
 .k-sculpt::before { content:""; position:absolute; inset:0; z-index:-2; border-radius:inherit;
   background:var(--k-sheen),var(--k-sculpt-fill,var(--k-fill-focus)); box-shadow:var(--k-inner);
   clip-path:var(--k-clip,none); pointer-events:none; }
-.k-curve { position:absolute; width:100%; height:100%; inset:0; z-index:-1; pointer-events:none; border-radius:inherit; }
+.k-curve { position:absolute; width:100%; height:100%; inset:0; z-index:-1; pointer-events:none; border-radius:inherit; overflow:hidden; }
 .k-curve[data-clip] { clip-path:var(--k-clip,none); }
 /* Räumlicher Schatten der Kontur: dieselbe Form, weich, nach unten versetzt. */
 .k-curve[data-shadow] { z-index:-3; overflow:visible; filter:blur(10px); }

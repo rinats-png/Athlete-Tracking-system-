@@ -1,3 +1,5 @@
+import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
+
 /**
  * Bild je Übung (docs/uebungsbilder.md): `public/testbilder/U_<key>.jpg`.
  *
@@ -81,8 +83,25 @@ export const EXERCISE_IMAGE_KEYS: ReadonlySet<string> = new Set<string>([
   'triceps_pushdown',
 ])
 
-/** Adresse des Bildes, oder null ohne Bild. */
-export function exerciseImageUrl(key: string): string | null {
+/**
+ * R8: EINE Bildauflösung für jede Übungskennung. Angenommen wird der alte
+ * Katalogschlüssel (`back_squat`, Logs) ebenso wie die Datenbank-ID
+ * (`EX_STR_BAR_001_KNIEBEUGE`). Kanonisch ist:
+ *  - für Datenbankübungen MIT alter Zuordnung der alte Schlüssel — dieselbe
+ *    Übung hat so genau eine Bilddatei, gleich unter welcher Kennung sie
+ *    aufgerufen wird;
+ *  - für Datenbankübungen OHNE alte Zuordnung (93 von 128) ihre ID selbst;
+ *  - alles andere bleibt, wie es ist (alte Schlüssel, eigene Übungen).
+ * Alle Anzeigen gehen über diese Funktionen — keine eigene Zuordnung in den
+ * Bildschirmen.
+ */
+export function exerciseImageKey(id: string): string {
+  return REGISTRY_TO_LEGACY[id] ?? id
+}
+
+/** Bewegungssequenz (ausführliche Anleitung), oder null ohne Bild. */
+export function exerciseImageUrl(id: string): string | null {
+  const key = exerciseImageKey(id)
   return EXERCISE_IMAGE_KEYS.has(key) ? `/testbilder/U_${key}.jpg` : null
 }
 
@@ -96,13 +115,32 @@ export function exerciseImageUrl(key: string): string | null {
  * deren Dateien WIRKLICH vorliegen — ein Prüffall hält beides gleich.
  */
 export const EXERCISE_CUTOUT_KEYS: ReadonlySet<string> = new Set<string>([
+  // R8 Piloten (Seedream 5.5, 2K, transparent; Originale design/redesign/r8/piloten/)
+  'back_squat',
+  'romanian_deadlift',
+  'pull_up',
 ])
 
 export const CUTOUT_WIDTHS = [80, 128, 184, 276] as const
 
+/** Freigestelltes Bild (mittlere Breite) aus einer gegebenen Schlüsselmenge — rein, für Prüffälle. */
+export function cutoutUrlIn(keys: ReadonlySet<string>, id: string): string | null {
+  const key = exerciseImageKey(id)
+  return keys.has(key) ? `/uebungen/${key}-184.webp` : null
+}
+
 /** Adresse des freigestellten Bildes (mittlere Breite), oder null. */
-export function exerciseCutoutUrl(key: string): string | null {
-  return EXERCISE_CUTOUT_KEYS.has(key) ? `/uebungen/${key}-184.webp` : null
+export function exerciseCutoutUrl(id: string): string | null {
+  return cutoutUrlIn(EXERCISE_CUTOUT_KEYS, id)
+}
+
+/**
+ * Vorschaubild für die kleinen Plätze (40–92 px): freigestellt, sonst die
+ * Sequenz, sonst null. Mit `pictureProps` ausgeben.
+ */
+export function exerciseThumbUrl(id: string | null | undefined): string | null {
+  if (!id) return null
+  return exerciseCutoutUrl(id) ?? exerciseImageUrl(id)
 }
 
 const CUTOUT = /^\/uebungen\/(\w+)-\d+\.webp$/

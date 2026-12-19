@@ -31,12 +31,14 @@ beide Referenzbilder erneut ansehen, dann die Aufgabenliste unten.
 | R4 | Übertragung auf alle 43 Bereiche, Landingpage, Druck | erledigt — vier Gruppen (A Training, B Diagnostik, C Gesundheit/Trainer, D Konto/Landing) in eigenen Worktrees, zusammengeführt; Belege `pruefung/belege-a…d.csv`, Bilder `nachher/a…d/`; Nachzug Designsystem e0c53da |
 | R5 | Abnahme: alle Routen beide Modi, Tests, Tabellen, Bericht | erledigt bis auf zwei Gruppen — 94/94 Routen und 23/25 Zusatzgruppen je Modus belegt (offen: Barrierearme Darstellung; blockiert: Kamera und Sensoren); Prüffälle Telefon 2066 grün / 0 rot / 3 übersprungen, Tablet und Desktop nach Korrekturen grün (R7: alle drei in einem Lauf belegt); Abschnitt «Abnahme» unten |
 | R6 | Visuelle Verfeinerung und Referenztreue (Ergänzungsauftrag 19.12.) | umgesetzt, Designfreigabe offen — Pakete G (Material, Heute, Woche, Ernährung), T (Timer, Training), L (Landing, Einstieg, Druck); Aufnahmen `design/redesign/r6/{g,t,l}/`, Abnahmebögen `r6/abnahme/`; Landing-Produktaufnahmen 780×1688 |
-| R7 | Bildarchitektur, Logo-Vergleich, Feinschliff, technische Abnahme (19.12.) | umgesetzt, Entscheidungen offen (Piloten-Kosten, Logo) — Abschnitt «R7» unten; Belege `design/redesign/r7/` |
+| R7 | Bildarchitektur, Logo-Vergleich, Feinschliff, technische Abnahme (19.12.) | freigegeben als Designgrundlage (R8-Auftrag) — Abschnitt «R7» unten; Belege `design/redesign/r7/` |
+| R8 | Vier-Kachel-Marke, drei Pilotfreisteller (3 Credits), eine Bildauflösung für 128 Übungen, Welle ohne Kante, Serienplan (19.12.) | umgesetzt; Serie gesperrt bis zur visuellen Freigabe — Abschnitt «R8» unten; Belege `design/redesign/r8/` |
 
 ## Entscheidungen
 
-- **Logo:** Die bestehende autorisierte Bildmarke (Puls im abgerundeten Quadrat, `landing/public/favicon.svg`)
-  bleibt in beiden Modi; Wortmarke und Kontrast werden an die Vorlage angepasst (Auftrag §1). Kein zweites Logo.
+- **Logo (R8):** Vier-Kachel-Marke überall — hell Graphit mit grüner, dunkel Silber mit Champagner-Akzentkachel;
+  App-Symbol Graphit mit silbernen Kacheln und Champagner-Akzent. Die frühere Puls-Kachel liegt als Rückfall in
+  der Git-Geschichte (letzter Stand: Commit `3235336`). Kein zweites Logo.
 - **Werkzeuge:** Graphify 0.9.131 (Wheel-Prüfsumme geprüft, eigene venv, nur `src`, `--code-only`,
   `GRAPHIFY_BACKEND=none`), ast-grep 0.39 (außerhalb des Projekts), Playwright, axe-core und pixelmatch
   (Entwicklungsabhängigkeiten). TokenEconomizer und Serena lassen sich nur beim Start einer neuen
@@ -251,3 +253,93 @@ u. a.) — jetzt in allen 8 Sprachen, Prüffall `tests/formelNamen.spec.ts`.
 
 **Nur am echten Gerät (nicht als bestanden gewertet):** TalkBack/VoiceOver-Durchgang, Schriftgröße der
 Systemeinstellung, Glas und Bildlauf auf schwächeren Android-Geräten (GPU), Kamera und Sensoren.
+
+## R8 – Marke, Piloten, Bildauflösung, Welle (19.12.)
+
+R7 ist als Designgrundlage freigegeben. Kostenfreigabe dieses Auftrags: höchstens 3 Credits — verbraucht
+**3,0** (Kontostand 1230,3 → 1227,3), keine Wiederholung. Kein Merge, kein Deployment, keine Servermigration.
+
+### 1. Vier-Kachel-Marke
+
+Exakt die Geometrie der R7-Tafeln (`translate(2.65 0) skewX(-17)`, vier Kacheln 10 × 9,6, `rx` 3,4, Akzent
+rechts oben). Farben über Tokens `--k-logo`/`--k-logo-accent` (`theme.css`, `print.css`; Landing
+`--logo`/`--logo-accent`): hell `#2A2E35`/`#16A34A`, dunkel `#C9CDD2`/`#E6D8BE`.
+
+| Stelle | Datei |
+|---|---|
+| App-Kopf, Einstieg, Anmeldung, Sequenz | `src/components/kydon/BrandMark.tsx` (eine Komponente für alle) |
+| Favicon App und Landing (hell/dunkel per `prefers-color-scheme`) | `public/favicon.svg`, `landing/public/favicon.svg` |
+| App-Symbole, Apple-Symbol, maskierbar (Marke in der sicheren Zone) | `public/icon-{192,512,maskable-512}.png`, `public/apple-touch-icon.png`, `landing/public/apple-touch-icon.png` — erzeugt von `node scripts/appIcons.mjs` |
+| Landingpage-Kopf | `landing/index.html` (`.brand__mark`), `landing/src/style.css` |
+| Benachrichtigungen, Manifest | nutzen `icon-192.png`/`icon-512.png` (unverändert verdrahtet) |
+
+Aufnahmen: `design/redesign/r8/marke/` (Einstieg, Kopf 390/1280, Landing 390/1280, je hell/dunkel; `mockups/r8-marke.spec.ts`).
+
+### 2. Pilotmotive (Seedream 5.5, 2K, quadratisch, transparent, je ein Bild)
+
+Gleiche Person, gleiche Kleidung (anthrazit/schwarz, ohne Marken), weiches Studiolicht, kein Boden, kein
+Schatten, keine Partikel. Originale in voller Auflösung: `design/redesign/r8/piloten/*-original-2048.webp`
+(verlustfrei), Prompts und Auftragsnummern `piloten/prompts.json`; Tafeln `r8/vergleich/piloten-original-{hell,dunkel}.jpg`.
+
+| Motiv | Prüfung (Hände, Gelenke, Griff, Stangenweg, Haltung) |
+|---|---|
+| Kniebeuge mit Langhantel | Tiefe Position, Stange auf dem oberen Rücken, geschlossener gleichmäßiger Griff, Hantel vollständig. Leichte Dreiviertelansicht kippt die Stange optisch. |
+| Rumänisches Kreuzheben | Obergriff korrekt, Stange auf Kniehöhe nah am Bein, Rücken neutral. Oberkörper ca. 30–35° statt der verlangten 45°, Knie etwas mehr gebeugt, Kopf leicht angehoben. |
+| Klimmzug im Obergriff | Proniert (Handrücken vorn), Kinn auf/knapp über Stangenhöhe, Schultern gesenkt. Stange als kurzes Segment wie verlangt; das Motiv ist hoch und schmal — bei 40 px die kleinste Figur. |
+
+Lesbarkeit 40/64/92 px auf hell und dunkel: `r8/vergleich/piloten-40-64-92.png` — alle drei erkennbar. Freisteller
+(`freisteller.py`, Alphaschwelle jetzt > 24, weil die Generierung 4–5 % Randpixel mit sehr kleinem Alpha hinterlässt)
+in `public/uebungen/`, je 4 Breiten, 9–15 KB bei 276 px.
+
+### 3. Eine Bildauflösung für alle 128 Übungen
+
+Behoben: die Datenbank lud Bilder nur, wenn eine alte Zuordnung existierte (`ExerciseDatabase.tsx`), und der
+Prüffall ließ nur Freisteller-Schlüssel des alten Katalogs zu. Jetzt gilt **ein kanonischer Bildschlüssel**
+(`exerciseImageKey` in `src/data/exerciseImages.ts`): Datenbankkennung mit alter Zuordnung → alter Schlüssel
+(72 alte Schlüssel bleiben gültig, keine Doppeldateien), ohne Zuordnung → die Kennung selbst. Alle Anzeigeorte
+(Datenbank, Detail, Bibliothek, Training, eigener Plan, Kamera-Start, Satzbühne, Pause) laufen über
+`exerciseThumbUrl`/`exerciseImageUrl`. Prüffälle (`tests/exerciseImages.spec.ts`): jede der 128 Übungen hat
+genau einen Schlüssel, alte und neue Kennung liefern dasselbe Bild; Goblet Squat (ohne alte Zuordnung) mit
+lokaler Testgrafik `tests/fixtures/` (keine bezahlte Generierung), Alpha in allen vier Breiten geprüft.
+
+### 4. Welle im Wochenrückblick
+
+Ursache: die hintere Wellenschicht ist um 9 Einheiten nach links versetzt und endete wie die vordere bei
+x = 100 — dadurch eine senkrechte Kante bei x = 91. Jetzt läuft jede Welle tangentenstetig über die Kante
+hinaus (`WAVE_TAILS` in `KydonFormen.tsx`), die Fläche wird außerhalb geschlossen und vom SVG beschnitten
+(`.k-curve { overflow:hidden }`). Formen, Verläufe und Versatz unverändert; gilt für alle Wellen.
+Vorher/Nachher: `r8/vergleich/welle-vorher-nachher.png`.
+
+### 5. Visuelle Abnahme
+
+`design/redesign/r8/vergleich/vorher-nachher-{hell,dunkel}.png`: aktiver Satz, Satzpause, nächste Übung,
+Übungsdatenbank (Kniebeuge, Klimmzug), Trainingsübersicht (Einheit, `/training`) — vorher R7 ohne Freisteller,
+nachher mit Piloten (`mockups/r8-bilder.spec.ts`). Dabei behoben: «Als Nächstes» schnitt Satz und Last ab
+(«92,5 kg …») — jetzt bis drei Zeilen (`StageNext`).
+
+### 6. Serie (gesperrt bis zur Freigabe)
+
+`design/redesign/r8/serienplan.md` (erzeugt von `serienplan.py`): 62 offene Planübungen (35 ohne Bild, 27 nur
+Sequenz) in drei Losen nach Planverwendung — Los 1: 20 Motive decken 66 % der Planverwendungen, Los 2: 21
+(25 %), Los 3: 21 (9 %). Je Motiv Bildschlüssel und Bewegungsphase; Prompt = Pilotvorlage (`prompts.json`)
+mit getauschter Übung und Phase.
+
+| Posten | Credits | ≈ US-$ (1 Credit = 0,03 $) |
+|---|---:|---:|
+| 62 Motive × 1 Credit (Seedream 5.5, 2K, transparent; Probelauf-Preis) | 62 | 1,86 |
+| Rücklage Wiederholungen (Hände/Griff/Gerät), höchstens 1 je Motiv nach Sichtprüfung, gedeckelt auf 13 | 13 | 0,39 |
+| **Obergrenze** | **75** | **2,25** |
+
+Ablauf je Los: Probelauf (Preis), Erzeugung mit `max_credits` 1 je Auftrag und fester `request_id`
+(`kydon-r8-serie-<schlüssel>-01`, keine Doppelbelastung), Sichtprüfung nach der Liste aus Abschnitt 2,
+`freisteller.py`, Schlüssel eintragen, Prüffall, Vorher/Nachher; nächstes Los erst nach Sichtfreigabe.
+Einsparung möglich: Pausen-Kniebeuge und beide Goblet-Einträge könnten ein Motiv teilen (dann 59–60 Motive);
+das braucht eine Alias-Zuordnung im Bildschlüssel und ist nicht umgesetzt.
+
+
+### 7. Prüfung
+
+`npm run lint` grün. Gezielte Prüffälle gegen den R8-Bau (20 Dateien: Übungsbilder, Struktur und
+Barrierefreiheit, Designsystem, Trainer, Bibliotheken, Training, Satz und Pause, Wochenbericht, Einstieg,
+Anmeldung, Kalender), Telefon und Desktop in einem Lauf: **400 grün, 0 rot, 8 übersprungen** (nur andere
+Breiten). Volle Suite und Tablet für R8 nicht erneut gelaufen.

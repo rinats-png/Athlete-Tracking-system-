@@ -231,8 +231,9 @@ export function StageRing({ fraction, children, controls, className }: { fractio
 
 /**
  * Vorschau «Als Nächstes»: kleine geschwungene Karte mit Bild. Nur Anzeige,
- * keine Taste (die Bühnen haben höchstens sechs Bedienelemente). Langer Name
- * höchstens zwei Zeilen; der volle Name steht im `title` und im Text.
+ * keine Taste (die Bühnen haben höchstens sechs Bedienelemente). Name mit
+ * Satz und Last höchstens drei Zeilen (R8: bei zwei Zeilen wurde in der
+ * Pause «… · 92,5 kg × 5» abgeschnitten); der volle Text steht im `title`.
  */
 export function StageNext({ label, name, image, testId, nameTestId, className }: { label: string; name: string; image?: string | null; testId?: string; nameTestId?: string; className?: string }) {
   return (
@@ -240,7 +241,7 @@ export function StageNext({ label, name, image, testId, nameTestId, className }:
       {image && <img {...pictureProps(image, 64)} alt="" decoding="async" className="kt-photo kt-next-img" />}
       <div className="min-w-0 flex-1">
         <p className="text-[12.5px] leading-tight text-ink-secondary">{label}</p>
-        <p className="mt-0.5 line-clamp-2 text-[16px] leading-snug font-semibold text-ink hyphens-auto [overflow-wrap:break-word]" title={name} data-testid={nameTestId}>{name}</p>
+        <p className="mt-0.5 line-clamp-3 text-[16px] leading-snug font-semibold text-ink hyphens-auto [overflow-wrap:break-word]" title={name} data-testid={nameTestId}>{name}</p>
       </div>
     </div>
   )

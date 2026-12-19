@@ -35,13 +35,12 @@ Stand: 19. Dezember 2026
 
 ## Redesign (Zweig `kydon-redesign`, nur Sicherung — kein Merge, kein Deployment)
 
-Stand und Belege: `docs/redesign.md` (Aufgaben R0–R6, Abschnitt «Abnahme»).
+Stand und Belege: `docs/redesign.md` (Aufgaben R0–R8, Abschnitte «Abnahme», «R7», «R8»).
 
 | Wartet auf dich | Warum |
 |---|---|
-| Designfreigabe R6/R7: Vorher/Nachher `design/redesign/r7/vergleich/vorher-nachher-{hell,dunkel}.png`, Einzelbilder `r7/{g,t}/` | ohne Freigabe bleibt es «umgesetzt, nicht freigegeben» |
-| Übungsbilder, Piloten Kniebeuge, RDL, Klimmzug: Seedream 5.5 (3 Credits, transparent) oder Nano Banana Pro (8 Credits, ohne Alpha)? | keine Bildgenerierung ohne Freigabe; volle Abdeckung später ≈ 165 bzw. ≈ 446 Credits |
-| Logo: Puls-Kachel oder Vier-Kachel (`design/redesign/r7/logo/logo-vergleich-{hell,dunkel}.png`) | keine Umstellung ohne Entscheidung |
+| Visuelle Freigabe der drei Piloten (`design/redesign/r8/vergleich/`: Originale, 40/64/92 px, Vorher/Nachher der fünf Bildplätze) | danach Serie Los 1–3 (`design/redesign/r8/serienplan.md`, 62 Motive, 62–75 Credits) — bis dahin gesperrt |
+| Fotokarten mit Partikel-Sequenzen (z. B. «maximal» auf `/woche`, Einheitsbilder): nach der Serie auf Freisteller umstellen oder behalten? | R8 hat nur die Übungs-Vorschaubilder umgestellt |
 | Merge in den Hauptzweig und Deployment | nur mit gesonderter Freigabe |
 
 | Wartet auf mich | Stand |
@@ -49,7 +48,7 @@ Stand und Belege: `docs/redesign.md` (Aufgaben R0–R6, Abschnitt «Abnahme»).
 | Bildschirmleser-Durchgang (TalkBack/VoiceOver) und Systemschriftgröße am Telefon | braucht ein echtes Gerät; strukturell geprüft (`docs/redesign.md`, R7) |
 | Glas auf schwächeren Android-Geräten messen | braucht ein echtes Gerät; Simulation (CPU × 4) ohne Befund |
 | Kamera und Sensoren visuell | blockiert ohne echtes Gerät; funktional über `cameraCounter` geprüft |
-| Freisteller einspielen, sobald die Piloten freigegeben sind | Pfad, Werkzeug und Prüffall stehen (`docs/uebungsbilder.md`) |
+| Serie einspielen nach Freigabe: je Motiv `freisteller.py`, Schlüssel in `EXERCISE_CUTOUT_KEYS`, Prüffall `exerciseImages` | Pfad, Werkzeug, Prüffall und Serienplan stehen (`docs/uebungsbilder.md`) |
 
 ## Wartet auf dich
 

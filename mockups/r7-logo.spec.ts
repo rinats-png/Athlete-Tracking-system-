@@ -6,7 +6,8 @@ import { openDemo } from '../tests/helpers'
  * R7 (docs/redesign.md «R7 Logo»): Kopfzeile der echten App mit der heutigen
  * Puls-Kachel und — per DOM-Tausch, ohne Codeänderung — mit dem Vier-Kachel-
  * Entwurf (design/redesign/r7/logo/vier-kachel.svg). Keine Prüfung, keine
- * Umstellung; die Tafel setzt scratch/logo.mjs zusammen.
+ * Umstellung; die Tafel setzt scratch/logo.mjs zusammen. Seit R8 ist die
+ * Vier-Kachel umgesetzt — der DOM-Tausch findet dann nichts mehr (Beleg R7).
  *
  * Aufruf: SHOTS=<ordner> npx playwright test -c playwright.mockups.config.ts mockups/r7-logo.spec.ts --project=phone
  */

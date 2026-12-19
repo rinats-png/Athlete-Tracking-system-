@@ -12,14 +12,20 @@ Neben den Bewegungssequenzen (`U_<key>.jpg`, für ausführliche Anleitungen) gib
 kleine Vorschaubilder: **ein** Athlet, **eine** Phase, freigestellt (transparent), natürliche Haut, gleiches
 Licht und gleiche Kleidung für alle Motive, Gerät vollständig, keine Partikel, keine Mehrfachbelichtung.
 
-- Dateien: `public/uebungen/<key>-<80|128|184|276>.webp` (quadratisch, Alpha), erzeugt mit
-  `design/redesign/r7/freisteller.py` aus einer transparenten PNG.
-- Freischalten: Schlüssel in `EXERCISE_CUTOUT_KEYS` (`src/data/exerciseImages.ts`) eintragen; der Prüffall
-  `tests/exerciseImages.spec.ts` verlangt alle vier Breiten und keine verwaisten Dateien.
-- Anzeige: `exerciseThumbImage` und `pictureProps` (srcset je Anzeigegröße 40/44/48/64/92 px); ohne Freisteller
-  bleibt die Sequenz. Auf Fotos keine Filter, keine Invertierung, keine Mischmodi.
-- Welche Übungen zuerst: `design/redesign/r7/bildtabelle.md` (Priorität A/B/C). Stand: 0 Freisteller; die drei
-  Piloten (Kniebeuge, Rumänisches Kreuzheben, Klimmzug) warten auf die Kostenfreigabe (`docs/redesign.md`, R7).
+- Dateien: `public/uebungen/<schlüssel>-<80|128|184|276>.webp` (quadratisch, Alpha), erzeugt mit
+  `python3 design/redesign/r7/freisteller.py <png> <schlüssel> [zielordner]` aus einer transparenten PNG.
+- **Schlüssel (R8):** eine Auflösung für alle 128 Datenbankübungen — `exerciseImageKey` in
+  `src/data/exerciseImages.ts`: mit alter Zuordnung (`legacyExerciseMap.ts`) der alte Schlüssel
+  (`back_squat`), sonst die Datenbankkennung (`EX_STR_ACC_021_GOBLET_SQUAT`). Keine Doppeldateien.
+- Freischalten: Schlüssel in `EXERCISE_CUTOUT_KEYS` eintragen; der Prüffall `tests/exerciseImages.spec.ts`
+  verlangt alle vier Breiten, keine verwaisten Dateien und einen gültigen Schlüssel.
+- Anzeige: überall `exerciseThumbUrl` (Freisteller, sonst Sequenz) bzw. `exerciseImageUrl` (Sequenz) und
+  `pictureProps` (srcset je Anzeigegröße 40/44/48/64/92 px). Auf Fotos keine Filter, keine Invertierung,
+  keine Mischmodi.
+- Stand: **3 Freisteller** — Kniebeuge, Rumänisches Kreuzheben, Klimmzug (R8-Piloten, Seedream 5.5,
+  Originale und Prompts in `design/redesign/r8/piloten/`). Reihenfolge der übrigen: `design/redesign/r8/serienplan.md`
+  (62 Planübungen in drei Losen); Gesamtbestand `design/redesign/r7/bildtabelle.md`. Serie gesperrt bis zur
+  visuellen Freigabe der Piloten.
 
 ## Beine (13)
 

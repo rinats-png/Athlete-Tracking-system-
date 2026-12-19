@@ -27,8 +27,8 @@
   --accent-quiet: rgba(22, 163, 74, 0.10);
   --signal: #16A34A;           /* Green */
   --good: #13542C;
-  --mark-tile: #0F172A;
-  --mark: #9ACF61;
+  --logo: #2A2E35;            /* Vier-Kachel-Marke: Graphit */
+  --logo-accent: #16A34A;     /* Akzentkachel Grün */
   --worse: #B91C1C;
   --warn: #653802;
   --warn-line: #F59E0B;        /* Amber */
@@ -82,11 +82,11 @@
     --accent-quiet: rgba(255, 196, 61, 0.11);
     --signal: #22C55E;           /* Grün */
     --good: #5FD281;
-    --mark-tile: #0F172A;
-    --mark: #FFC43D;
+    --logo: #C9CDD2;          /* Silber */
+    --logo-accent: #E6D8BE;   /* Champagner */
   --good: #5FD281;
-  --mark-tile: #0F172A;
-  --mark: #FFC43D;
+  --logo: #C9CDD2;
+  --logo-accent: #E6D8BE;
     --worse: #FF9896;
     --warn: #F7D99A;
     --warn-line: #E7AA32;
@@ -127,8 +127,8 @@
   --accent-quiet: rgba(255, 196, 61, 0.11);
   --signal: #22C55E;           /* Grün */
   --good: #5FD281;
-  --mark-tile: #0F172A;
-  --mark: #FFC43D;
+  --logo: #C9CDD2;
+  --logo-accent: #E6D8BE;
   --worse: #FF9896;
   --warn: #F7D99A;
   --warn-line: #E7AA32;
@@ -324,10 +324,10 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 @media (prefers-reduced-transparency: reduce) { .site-header { background: var(--plane); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 .site-header__bar { height: 72px; display: flex; align-items: center; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-height: 44px; }
-.brand__mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--mark-tile); color: var(--mark); }
-.brand__mark { width: 32px; height: 32px; }
-/* Dieselbe autorisierte Bildmarke wie App und favicon.svg: Messkurve in der gerundeten Kachel. */
-.brand__mark svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+/* Dieselbe Vier-Kachel-Marke wie App (BrandMark.tsx) und favicon.svg (R8). */
+.brand__mark { display: grid; place-items: center; width: 32px; height: 32px; }
+.brand__mark svg { width: 32px; height: 32px; fill: var(--logo); }
+.brand__mark svg .a { fill: var(--logo-accent); }
 .brand__name { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; font-size: 21px; letter-spacing: 0.2em; }
 .site-nav { display: flex; gap: 2px; flex: 1; }
 .site-nav a {

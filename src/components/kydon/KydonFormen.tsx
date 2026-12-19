@@ -148,6 +148,19 @@ const WAVES = {
   balance: 'M0 84 C10 90 19 74 30 79 S45 93 56 81 S70 49 80 37 S90 17 96 16 Q99 16 100 20',
 } as const
 
+/** Auslauf der hinteren Welle über die rechte Kante hinaus (R8). Die hintere
+ *  Schicht ist um 9 Einheiten nach links versetzt; endete sie wie die
+ *  vordere bei x=100, stünde bei x=91 eine senkrechte Abschlusskante. Der
+ *  Auslauf setzt jede Welle tangentenstetig fort (erster Kontrollpunkt auf
+ *  der Endtangente) bis x=114; geschlossen wird die Fläche außerhalb der
+ *  Karte, das SVG beschneidet sie an der Kante. */
+const WAVE_TAILS: Record<keyof typeof WAVES, string> = {
+  focus: ' C102 50 106 58 114 60',
+  week: ' C106 24 110 21 114 20',
+  exercise: ' C101.5 69 105 62 114 60',
+  balance: ' C101 24 105 30 114 32',
+}
+
 /** Die Welle ist Dekoration. Für echte Verläufe die vorhandenen Diagramme benutzen.
  * Drei Schichten: eine hintere, versetzte Welle (Tiefe), die Hauptfläche mit
  * Verlauf und innerem Lichtschimmer, darüber die Lichtkante mit wechselnder
@@ -189,7 +202,7 @@ export function KydonCurve({ type, clip = false, fade = false }: { type: keyof t
       </>}
     </defs>
     <g mask={fade ? 'url(#'+id+'-mx)' : undefined}><g mask={fade ? 'url(#'+id+'-my)' : undefined}>
-      <path d={wave+' L100 105 H0 Z'} transform="translate(-9 7)" fill="var(--k-halo)" style={{ opacity:'calc(var(--k-opacity) * .45)' }} />
+      <path d={wave+WAVE_TAILS[type]+' L114 105 H0 Z'} transform="translate(-9 7)" fill="var(--k-halo)" style={{ opacity:'calc(var(--k-opacity) * .45)' }} />
       <path d={wave+' L100 105 H0 Z'} fill={'url(#'+id+')'} style={{ opacity:'var(--k-opacity)' }} />
       <path d={wave+' L100 105 H0 Z'} fill={'url(#'+id+'-sheen)'} style={{ opacity:'var(--k-opacity)' }} />
     </g>

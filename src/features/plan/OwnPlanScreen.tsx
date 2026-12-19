@@ -13,7 +13,7 @@ import { addExercise, addOwnSession, copyWeek, createOwnBlock, deleteOwnSession,
 import { supersetGroups, toggleSupersetWithPrevious, type SupersetResult } from '@/domain/superset'
 import { blockText, sessionName, sessionSource } from '@/features/plan/planText'
 import { searchLibrary } from '@/domain/exerciseLibrary'
-import { exerciseImageUrl } from '@/data/exerciseImages'
+import { exerciseThumbUrl, pictureProps } from '@/data/exerciseImages'
 import type { ImportReport } from '@/domain/planFile'
 import { PlanExportButton, PlanImportButton, SaveTemplateButton } from '@/features/plan/PlanFileTools'
 import { cn } from '@/lib/utils'
@@ -70,11 +70,11 @@ function Exercises({ block, session, onResult }: { block: import('@/lib/store/lo
       {!picked && hits.length > 0 && (
         <ul className="mt-1.5 flex flex-wrap gap-2">
           {hits.map((h) => {
-            const img = h.key ? exerciseImageUrl(h.key) : null
+            const img = exerciseThumbUrl(h.key)
             return (
               <li key={h.key ?? h.customId}>
                 <button type="button" data-testid={`own-ex-hit-${h.key ?? h.customId}`} onClick={() => setPicked({ key: h.key, name: h.name })} className="flex min-h-11 items-center gap-2 rounded-pill border border-line px-3 text-[13px]">
-                  {img && <img src={img} alt="" width={24} height={24} className="h-6 w-6 rounded object-cover" />}
+                  {img && <img {...pictureProps(img, 24)} alt="" width={24} height={24} className="h-6 w-6 rounded object-cover" />}
                   {h.name}
                 </button>
               </li>

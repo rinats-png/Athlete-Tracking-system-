@@ -6,7 +6,7 @@ import { Thumb } from '@/components/ui/PhotoCard'
 import { cameraOnlyId, cameraOnlyRules, cameraRuleFor } from '@/domain/repCounter'
 import type { CameraExercise } from '@/data/cameraExercises'
 import { customSession } from '@/domain/freeSession'
-import { libraryExerciseImage } from '@/data/visuals'
+import { exerciseThumbImage } from '@/data/visuals'
 import { useLibrary } from '@/features/library/useLibrary'
 
 /**
@@ -55,7 +55,7 @@ export function CameraStartScreen() {
         {hits.map((e) => (
           <li key={e.id}>
             <button type="button" onClick={() => start(e.id, e.name)} data-testid={`camera-ex-${e.id}`} className="flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left">
-              <Thumb src={libraryExerciseImage(e.id)} className="size-10" />
+              <Thumb src={exerciseThumbImage(e.id)} className="size-10" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[15px]">{e.name}</span>
                 <span className="block text-[12px] text-ink-secondary">{label(e.rule)}</span>

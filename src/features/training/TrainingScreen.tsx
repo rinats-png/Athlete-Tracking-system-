@@ -9,7 +9,7 @@ import { StatTile } from '@/components/ui/StatTile'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { AREA_IMAGES } from '@/data/visuals'
 import { Thumb } from '@/components/ui/PhotoCard'
-import { exerciseCutoutUrl, exerciseImageUrl } from '@/data/exerciseImages'
+import { exerciseThumbUrl } from '@/data/exerciseImages'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { exerciseByKey } from '@/data/exercises'
@@ -53,7 +53,7 @@ function blank(day: string): StoredWorkout {
  * Blockvergleich sagt «unverändert», nicht «Plateau brechen» (§81).
  */
 /** Bild einer Einheit: die erste Übung mit Bild, sonst das Bereichsbild. */
-const workoutImage = (w: StoredWorkout) => w.exercises.map((x) => exerciseCutoutUrl(x.exerciseKey) ?? exerciseImageUrl(x.exerciseKey)).find(Boolean) ?? AREA_IMAGES.training
+const workoutImage = (w: StoredWorkout) => w.exercises.map((x) => exerciseThumbUrl(x.exerciseKey)).find(Boolean) ?? AREA_IMAGES.training
 
 export function TrainingScreen() {
   const { t } = useTranslation()
@@ -161,7 +161,7 @@ export function TrainingScreen() {
                   return (
                     <li key={`${s.exerciseKey}:${s.customName}`} className="grid gap-2 px-4 py-3 sm:grid-cols-[1fr_10rem]">
                       <div className="flex min-w-0 items-center gap-3">
-                        <Thumb src={exerciseImageUrl(s.exerciseKey) ?? AREA_IMAGES.training} />
+                        <Thumb src={exerciseThumbUrl(s.exerciseKey) ?? AREA_IMAGES.training} />
                         <div className="min-w-0">
                         <p className="truncate text-[14px]">{name}</p>
                         <p className="text-[12px] text-ink-secondary">

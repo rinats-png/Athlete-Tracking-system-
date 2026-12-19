@@ -7,7 +7,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId } from '@/lib/store/localStore'
 import { planMode } from '@/domain/planMode'
 import { MUSCLES, type Muscle } from '@/data/exercises'
-import { exerciseCutoutUrl, exerciseImageUrl, pictureProps } from '@/data/exerciseImages'
+import { exerciseThumbUrl, pictureProps } from '@/data/exerciseImages'
 import { addCustomExercise, removeCustomExercise, searchLibrary } from '@/domain/exerciseLibrary'
 import { cn } from '@/lib/utils'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
@@ -98,7 +98,7 @@ export function ExerciseLibraryScreen() {
         ) : (
           <ul>
             {entries.map((e) => {
-              const img = e.key ? exerciseCutoutUrl(e.key) ?? exerciseImageUrl(e.key) : null
+              const img = exerciseThumbUrl(e.key)
               return (
                 <li key={e.key ?? e.customId} className="flex items-center gap-3 border-t border-line px-4 py-2 first:border-t-0" data-testid={e.customId ? `exlib-custom-${e.customId}` : `exlib-item-${e.key}`}>
                   {img ? <img {...pictureProps(img, 40)} alt="" width={40} height={40} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" /> : <span className="h-10 w-10 shrink-0 rounded bg-surface-sunken" aria-hidden />}

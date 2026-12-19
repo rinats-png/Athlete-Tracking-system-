@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <!-- KYDON Vier-Kachel-Marke (Entwurf R7, nach 63462): vier gerundete,
        schräg gestellte Kacheln; die rechte obere trägt die Akzentfarbe.
-       Dunkel: Silber mit Champagner. Hell: Graphit mit Grün. Nicht in Gebrauch. -->
+       Dunkel: Silber mit Champagner. Hell: Graphit mit Grün. Seit R8 in Gebrauch
+       (BrandMark.tsx, public/favicon.svg). -->
   <style>
     .k { fill: #2A2E35; } .a { fill: #16A34A; }
     @media (prefers-color-scheme: dark) { .k { fill: #C9CDD2; } .a { fill: #E6D8BE; } }
