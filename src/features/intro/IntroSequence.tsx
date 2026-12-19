@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Atmosphere } from '@/features/auth/Atmosphere'
-import { BrandMark } from '@/features/auth/BrandMark'
+import { BrandMark } from '@/components/kydon/BrandMark'
 import { ParticleSphere } from '@/components/signature/ParticleSphere'
 import { useLocale } from '@/features/shared/useLocale'
 import { loadData } from '@/lib/store/localStore'

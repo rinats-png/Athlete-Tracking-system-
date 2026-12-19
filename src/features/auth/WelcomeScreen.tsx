@@ -9,7 +9,7 @@ import karteAnalyse from '@/assets/landing/karte-analyse.webp'
 import karteNorm from '@/assets/landing/karte-norm.webp'
 import { pick } from '@/i18n/pick'
 import { Atmosphere } from './Atmosphere'
-import { BrandMark } from './BrandMark'
+import { BrandMark } from '@/components/kydon/BrandMark'
 
 /**
  * Der Einstieg: welcher Bestand — der eigene oder der Beispielsatz.

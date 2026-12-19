@@ -13,7 +13,7 @@ import {
 } from '@/lib/supabase/auth'
 import { plansForRole, writeAccount, type Account, type AccountRole } from './account'
 import { Atmosphere } from './Atmosphere'
-import { BrandMark } from './BrandMark'
+import { BrandMark } from '@/components/kydon/BrandMark'
 import { loadExtra } from '@/i18n'
 
 /*

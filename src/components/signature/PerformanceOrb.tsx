@@ -222,8 +222,8 @@ export function PerformanceOrb({
 
         <path
           ref={pathRef}
-          fill="color-mix(in oklab, var(--accent-glow) 55%, transparent)"
-          stroke="var(--accent)"
+          fill="color-mix(in oklab, var(--series-1) 30%, transparent)"
+          stroke="var(--series-1)"
           strokeWidth={1.4}
         />
 
@@ -237,8 +237,8 @@ export function PerformanceOrb({
             }}
             r={4.5}
             data-orb-node={dim.axisId}
-            fill={dim.score == null ? 'var(--surface)' : 'var(--accent)'}
-            stroke="var(--accent)"
+            fill={dim.score == null ? 'var(--surface)' : 'var(--series-1)'}
+            stroke="var(--series-1)"
             strokeWidth={dim.score == null ? 1.4 : 0}
           />
         ))}

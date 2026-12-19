@@ -220,7 +220,7 @@ export function RadarProfile({
                       y1={CY - ny * 7}
                       x2={CX + nx * 7}
                       y2={CY + ny * 7}
-                      stroke="var(--accent)"
+                      stroke="var(--series-1)"
                       strokeWidth={2}
                     />
                   )}
@@ -233,7 +233,7 @@ export function RadarProfile({
                       y1={l.y1}
                       x2={l.x2}
                       y2={l.y2}
-                      stroke="var(--accent)"
+                      stroke="var(--series-1)"
                       strokeWidth={0.9}
                       opacity={l.opacity}
                     />

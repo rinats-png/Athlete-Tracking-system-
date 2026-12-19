@@ -290,7 +290,7 @@ export function ReportScreen() {
 
       <Section no={++sectionNo} title={t('coverage.title')}>
         <div className="overflow-x-auto print:overflow-visible">
-        <table className="report-table text-[12px] [&_th]:tracking-normal [&_th]:normal-case">
+        <table className="report-table text-[12px]">
           <thead>
             <tr>
               <th scope="col">{t('table.dimension')}</th>
@@ -328,7 +328,7 @@ export function ReportScreen() {
 
       <Section no={++sectionNo} title={t('report.measurements')}>
         <div className="overflow-x-auto print:overflow-visible">
-        <table className="report-table text-[12px] [&_th]:tracking-normal [&_th]:normal-case">
+        <table className="report-table text-[12px]">
           <thead>
             <tr>
               <th scope="col">{t('table.test')}</th>
@@ -372,7 +372,7 @@ export function ReportScreen() {
       {comparisons.length > 0 && (
         <Section no={++sectionNo} title={t('analysis.sinceBaseline')}>
           <div className="overflow-x-auto print:overflow-visible">
-          <table className="report-table text-[12px] [&_th]:tracking-normal [&_th]:normal-case">
+          <table className="report-table text-[12px]">
             <thead>
               <tr>
                 <th scope="col">{t('table.test')}</th>
@@ -457,7 +457,7 @@ export function ReportScreen() {
           })}
         >
           <div className="overflow-x-auto print:overflow-visible">
-          <table className="report-table text-[12px] [&_th]:tracking-normal [&_th]:normal-case">
+          <table className="report-table text-[12px]">
             <thead>
               <tr>
                 <th scope="col">{t('table.test')}</th>
@@ -553,7 +553,7 @@ export function ReportScreen() {
         <Section no={++sectionNo} title={t('focus.reportTitle')}>
           <p className="mb-2 text-[11px] leading-relaxed text-ink-muted">{t('focus.reportIntro')}</p>
           <div className="overflow-x-auto print:overflow-visible">
-          <table className="report-table text-[11px] leading-relaxed [&_th]:tracking-normal [&_th]:normal-case">
+          <table className="report-table text-[11px] leading-relaxed">
             <thead>
               <tr>
                 <th scope="col">{t('focus.priorityLabel')}</th>

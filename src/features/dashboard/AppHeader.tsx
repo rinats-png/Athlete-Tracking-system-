@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { BrandMark } from '@/components/kydon/BrandMark'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Search } from 'lucide-react'
@@ -106,17 +107,6 @@ export function AppHeader({
 }
 
 function Wordmark() {
-  return (
-    <div className="flex items-center gap-2.5">
-      {/* Die autorisierte Bildmarke bleibt (Messkurve in der Kachel, wie
-          landing/public/favicon.svg); Kachel jetzt kontinuierlich gerundet,
-          Welle in der Aktionsfarbe des Modus. Wortmarke gesperrt wie in der
-          Vorlage. */}
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden className="shrink-0">
-        <rect width="32" height="32" rx="9" fill="var(--k-ink, #0F172A)" />
-        <path d="M5 21h4l4-11 4 16 4-13 2 8h4" fill="none" stroke="var(--k-mark, #7FE5B5)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      <span className="text-[19px] font-semibold tracking-[0.2em] text-ink">KYDON</span>
-    </div>
-  )
+  // Eine Marke für App und Einstieg: src/components/kydon/BrandMark.tsx.
+  return <BrandMark size={30} />
 }

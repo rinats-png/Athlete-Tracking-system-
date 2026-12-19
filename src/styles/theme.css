@@ -529,22 +529,12 @@ h1.font-display, h2.font-display { letter-spacing: -0.02em; }
   transform: translateY(0);
 }
 
-/* Der Akzentbalken ersetzt die früheren Eckmarken: an einer gerundeten Ecke
-   sassen zwei Winkel wie ein Fremdkörper. Der Balken sagt dasselbe — «diese
-   Fläche ist die wichtigste hier» — und folgt der Kante. */
+/* «ticked» markierte früher die wichtigste Fläche mit einem Akzentbalken.
+   Die Vorlagen (63461/63462) kennen keinen Balken: der Blickfang entsteht
+   über Form und Grösse. Die Klasse bleibt, damit bestehende Aufrufe gültig
+   bleiben, zeichnet aber nichts mehr. */
 .panel-ticked {
   position: relative;
-  overflow: hidden;
-}
-.panel-ticked::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 3px;
-  background: var(--accent);
-  pointer-events: none;
 }
 
 /* --- Eintreten ----------------------------------------------------------
@@ -1048,9 +1038,7 @@ h1.font-display, h2.font-display { letter-spacing: -0.02em; }
   text-align: left;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--ink-muted);
   border-bottom: 1px solid var(--line-strong);
   padding: 0 0.5rem 0.35rem 0;
@@ -1216,6 +1204,9 @@ h1.font-display, h2.font-display { letter-spacing: -0.02em; }
    Welle, asymmetrisches Paar. Bausteine in src/components/kydon/.
    ========================================================================== */
 /* Die App-Fläche liegt hinter dem Inhalt. Keine Vollbild-Blur-Schicht. */
+/* In der Ebene «components», damit Tailwind-Utilities (fixed, rounded-*,
+   Abstände) an derselben Stelle gewinnen. */
+@layer components {
 .k-shell { min-block-size:100dvh; background:var(--k-field); color:var(--ink); font-family:var(--font-body); }
 .k-glass, .k-sculpt { position:relative; isolation:isolate; min-width:0; border-radius:var(--radius-card); }
 .k-glass { background:var(--k-glaze); border:1px solid var(--glass-border);
@@ -1238,6 +1229,7 @@ h1.font-display, h2.font-display { letter-spacing: -0.02em; }
 .k-action { min-block-size:48px; min-inline-size:48px; border:0; border-radius:999px;
   background:var(--k-action); color:var(--k-action-ink); box-shadow:inset 0 1px 0 var(--glass-edge),var(--elev-1); }
 .k-shell :focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+}
 @supports (corner-shape:squircle) {
   .k-glass, .k-sculpt, .k-sculpt::before { corner-shape:squircle; }
 }
