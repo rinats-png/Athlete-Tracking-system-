@@ -29,6 +29,7 @@ import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
 import { testImageUrl } from '@/data/testImages'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { PhotoCard } from '@/components/ui/PhotoCard'
 import { ReactionRunner } from './ReactionRunner'
 
 /**
@@ -210,7 +211,7 @@ export function TestRunScreen() {
       </Button>
 
       {openAssessment && (
-        <label className="mb-3 flex items-start gap-3 border-l-2 border-accent bg-accent/10 px-3 py-2 text-[13px] text-ink-secondary">
+        <label className="mb-3 flex items-start gap-3 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2 text-[13px] text-ink-secondary">
           <input
             type="checkbox"
             className="mt-0.5 size-5 shrink-0"
@@ -226,12 +227,21 @@ export function TestRunScreen() {
       )}
 
       {namedAssessment && (
-        <p className="mb-3 border-l-2 border-accent bg-accent/10 px-3 py-2 text-[13px] text-ink-secondary">
+        <p className="mb-3 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2 text-[13px] text-ink-secondary">
           {t('assessments.partOf', { title: namedAssessment.title ?? namedAssessment.performedOn })}
         </p>
       )}
 
-      <ScreenHeader eyebrow={t(`dimensions.${test.dimension}`)} title={pick(test.name, locale) ?? test.slug} intro={pick(test.summary, locale)} image={testImageUrl(test.slug)} />
+      <ScreenHeader eyebrow={t(`dimensions.${test.dimension}`)} title={pick(test.name, locale) ?? test.slug} intro={pick(test.summary, locale)} />
+
+      {/* Der Test als Blickfang (Fotokarte der Vorlage); darunter Protokoll
+          und Messreihe gerade untereinander. */}
+      {testImageUrl(test.slug) && (
+        <PhotoCard image={testImageUrl(test.slug)} className="mb-4 min-h-[176px] gap-1 p-5" data-testid="test-run-hero">
+          <span className="text-[13px] opacity-85">{pick(test.equipment, locale)}</span>
+          <span className="line-clamp-3 max-w-[30ch] text-[17px] leading-snug font-semibold">{pick(test.summary, locale)}</span>
+        </PhotoCard>
+      )}
 
       <div className="grid gap-4 lg:grid-cols-5">
         <Panel className="lg:col-span-3">
@@ -287,7 +297,7 @@ export function TestRunScreen() {
                 value={performedOn}
                 max={new Date().toISOString().slice(0, 10)}
                 onChange={(e) => setPerformedOn(e.target.value)}
-                className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+                className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
               />
             </label>
 
@@ -402,7 +412,7 @@ export function TestRunScreen() {
                 rows={3}
                 placeholder={t('tests.notesHint')}
                 onChange={(e) => setNotes(e.target.value)}
-                className="mt-1.5 w-full resize-y border border-line bg-surface-sunken px-3 py-2 text-[16px]"
+                className="mt-1.5 w-full resize-y rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 py-2 text-[16px]"
               />
             </label>
 

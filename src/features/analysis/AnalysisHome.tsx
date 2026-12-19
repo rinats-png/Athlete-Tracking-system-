@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { ArrowRight, CalendarRange, Gauge, Play, Users, Activity, Lightbulb, Timer } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
+import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { RadarProfile } from '@/components/charts/RadarProfile'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { RatingWord } from '@/features/shared/RatingScale'
@@ -97,54 +99,45 @@ export function AnalysisHome() {
       <AnalysisTabs active="profile" />
 
       {/*
-       * Das Analyse-Trio: Stärken, Potenzial, Empfehlung als drei versetzte
-       * schwebende Karten. Die Potenzial-Karte trägt den Akzent als Fläche —
-       * sie ist die Aussage, wegen der jemand hierherkommt.
+       * Analyse-Muster der Vorlage (63461, kleines Bild «Analyse»): genau ein
+       * Blickfang — das grösste Potenzial als breite Glasfläche mit ruhiger
+       * Welle am Fuss (Dekoration, keine Zeitreihe). Darunter Stärken und
+       * Empfehlung als ruhige Flächen mit geraden Leselinien.
        */}
-      <div className="grid gap-4 md:grid-cols-3 md:items-start">
-        <Panel float className="rise" style={{ ['--rise-delay' as string]: '0ms' }}>
+      <section className="k-glass relative mb-3 overflow-hidden px-5 pt-4 pb-12" data-testid="analysis-potential">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%]"><KydonCurve type="week" /></div>
+        <h2 className="relative text-[14px] font-medium text-ink-secondary">{t('overview.potential')}</h2>
+        {potential ? (
+          <div className="relative">
+            <p className="mt-1.5 text-[27px] leading-[1.15] font-semibold tracking-[-0.02em] text-ink">{axisLabel(potential.axisId, t, locale)}</p>
+            <p className="mt-1.5 max-w-[34ch] text-[14px] leading-snug text-ink-secondary">
+              {'hasData' in potential && !potential.hasData ? t('overview.potentialUnmeasured') : t('overview.potentialBody')}
+            </p>
+          </div>
+        ) : (
+          <p className="relative mt-1.5 text-[14px] text-ink-secondary">{t('insights.noFindings')}</p>
+        )}
+      </section>
+
+      <div className="grid gap-3 md:grid-cols-2 md:items-start md:gap-4">
+        <Panel>
           <PanelHeader title={t('overview.strengths')} />
           <ul className="divide-y divide-line">
             {shownStrengths.map((f) => (
               <li key={f.axisId} className="flex items-center justify-between gap-3 px-4 py-2.5">
-                <span className="text-[14px] font-medium">{axisLabel(f.axisId, t, locale)}</span>
+                <span className="text-[15px] font-medium">{axisLabel(f.axisId, t, locale)}</span>
                 <RatingWord level={ratingFromPercentile(f.score)} />
               </li>
             ))}
             {shownStrengths.length === 0 && <li className="px-4 py-3 text-[13px] text-ink-secondary">{t('overview.noStrengths')}</li>}
           </ul>
         </Panel>
-        <Panel
-          float
-          className="rise bg-accent text-accent-ink md:mt-6"
-          style={{ ['--rise-delay' as string]: '90ms' }}
-        >
-          {/* Auf der Akzentfläche trägt die Beschriftung die Schrift der
-              Fläche — `label-tag` steht sonst in ink-muted und käme auf
-              Moss Shadow auf 1,4:1. */}
-          <PanelHeader
-            title={t('overview.potential')}
-            className="border-accent-ink/20 [&_h2]:text-accent-ink/70"
-          />
-          <div className="px-4 py-3">
-            {potential ? (
-              <>
-                <p className="font-display text-[22px] leading-none font-semibold">{axisLabel(potential.axisId, t, locale)}</p>
-                <p className="mt-1.5 text-[13px] text-accent-ink/75">
-                  {'hasData' in potential && !potential.hasData ? t('overview.potentialUnmeasured') : t('overview.potentialBody')}
-                </p>
-              </>
-            ) : (
-              <p className="text-[13px] text-accent-ink/75">{t('insights.noFindings')}</p>
-            )}
-          </div>
-        </Panel>
-        <Panel ticked float className="rise md:mt-12" style={{ ['--rise-delay' as string]: '180ms' }}>
+        <Panel float>
           <PanelHeader title={t('analysisHome.recommendation')} />
           {suggestion && suggestedTest ? (
             <div className="px-4 py-3">
-              <p className="font-display text-[22px] leading-none font-semibold">{pick(suggestedTest.name, locale)}</p>
-              <p className="mt-2 text-[12px] leading-relaxed text-ink-secondary">
+              <p className="text-[21px] leading-tight font-semibold tracking-[-0.01em]">{pick(suggestedTest.name, locale)}</p>
+              <p className="mt-2 text-[13px] leading-relaxed text-ink-secondary">
                 <span className="label-tag mr-1.5">{t('analysisHome.reasonLabel')}</span>
                 {suggestion.reasons.slice(0, 3).map((r) => t(`overview.reasons.${r}`)).join(' ')}
               </p>
@@ -179,7 +172,7 @@ export function AnalysisHome() {
                 aria-label={t('analysisHome.chooseTest')}
                 value={activeSlug ?? ''}
                 onChange={(e) => setBenchmarkSlug(e.target.value)}
-                className="h-11 max-w-[200px] border border-line bg-surface-sunken px-2 text-[16px]"
+                className="h-11 max-w-[200px] rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-2 text-[16px]"
               >
                 {measuredSlugs.map((slug) => (
                   <option key={slug} value={slug}>
@@ -211,76 +204,20 @@ export function AnalysisHome() {
         )}
       </Panel>
 
-      <Link to="/analyse/jahr" className="mt-4 flex min-h-14 items-center justify-between gap-3 border border-line bg-surface px-4 py-3 hover:bg-accent-quiet">
-        <span className="flex items-center gap-3">
-          <CalendarRange size={18} className="text-ink-muted" aria-hidden />
-          <span>
-            <span className="block text-[14px] font-medium">{t('year.title', { year: new Date().getUTCFullYear() })}</span>
-            <span className="block text-[12px] text-ink-secondary">{t('year.intro')}</span>
-          </span>
-        </span>
-        <ArrowRight size={16} className="text-ink-muted" aria-hidden />
-      </Link>
+      {/* Weitere Auswertungen als gerade Zeilen. Das Sportmodul steht hier
+          und nicht in der Navigation: Es ist eine Vertiefung der Analyse,
+          keine eigene Ebene. Hinter der Stufe Elite — der Gate an der Route
+          sagt es, wenn sie fehlt. */}
+      <RowGroup className="mt-4">
+        <Row to="/analyse/jahr" lead={<RowThumb><CalendarRange aria-hidden /></RowThumb>} title={t('year.title', { year: new Date().getUTCFullYear() })} sub={t('year.intro')} />
+        <Row to="/hinweise" lead={<RowThumb><Lightbulb aria-hidden /></RowThumb>} title={t('hints.title')} sub={t('hints.summarySub')} />
+        <Row to="/belastung" lead={<RowThumb><Activity aria-hidden /></RowThumb>} title={t('load.title')} sub={t('load.eyebrow')} />
+        <Row to="/sportanalyse" lead={<RowThumb><Timer aria-hidden /></RowThumb>} title={t('sportAnalysis.title')} sub={t('sportAnalysis.eyebrow')} />
+        <Row to="/sportmodul" lead={<RowThumb><Gauge aria-hidden /></RowThumb>} title={t('sportModule.title')} sub={t('sportModule.eyebrow')} />
+        <Row to="/community" lead={<RowThumb><Users aria-hidden /></RowThumb>} title={t('analysisHome.community')} sub={t('analysisHome.communityHint')} />
+      </RowGroup>
 
-      <Link to="/hinweise" className="mt-4 flex min-h-14 items-center justify-between gap-3 border border-line bg-surface px-4 py-3 hover:bg-accent-quiet">
-        <span className="flex items-center gap-3">
-          <Lightbulb size={18} className="text-ink-muted" aria-hidden />
-          <span>
-            <span className="block text-[14px] font-medium">{t('hints.title')}</span>
-            <span className="block text-[12px] text-ink-secondary">{t('hints.summarySub')}</span>
-          </span>
-        </span>
-        <ArrowRight size={16} className="text-ink-muted" aria-hidden />
-      </Link>
-
-      <Link to="/belastung" className="mt-4 flex min-h-14 items-center justify-between gap-3 border border-line bg-surface px-4 py-3 hover:bg-accent-quiet">
-        <span className="flex items-center gap-3">
-          <Activity size={18} className="text-ink-muted" aria-hidden />
-          <span>
-            <span className="block text-[14px] font-medium">{t('load.title')}</span>
-            <span className="block text-[12px] text-ink-secondary">{t('load.eyebrow')}</span>
-          </span>
-        </span>
-        <ArrowRight size={16} className="text-ink-muted" aria-hidden />
-      </Link>
-
-      <Link to="/sportanalyse" className="mt-4 flex min-h-14 items-center justify-between gap-3 border border-line bg-surface px-4 py-3 hover:bg-accent-quiet">
-        <span className="flex items-center gap-3">
-          <Timer size={18} className="text-ink-muted" aria-hidden />
-          <span>
-            <span className="block text-[14px] font-medium">{t('sportAnalysis.title')}</span>
-            <span className="block text-[12px] text-ink-secondary">{t('sportAnalysis.eyebrow')}</span>
-          </span>
-        </span>
-        <ArrowRight size={16} className="text-ink-muted" aria-hidden />
-      </Link>
-
-      {/* Das Sportmodul steht hier und nicht in der Navigation: Es ist eine
-          Vertiefung der Analyse, keine eigene Ebene. Hinter der Stufe Elite
-          — der Gate an der Route sagt es, wenn sie fehlt. */}
-      <Link to="/sportmodul" className="mt-4 flex min-h-14 items-center justify-between gap-3 border border-line bg-surface px-4 py-3 hover:bg-accent-quiet">
-        <span className="flex items-center gap-3">
-          <Gauge size={18} className="text-ink-muted" aria-hidden />
-          <span>
-            <span className="block text-[14px] font-medium">{t('sportModule.title')}</span>
-            <span className="block text-[12px] text-ink-secondary">{t('sportModule.eyebrow')}</span>
-          </span>
-        </span>
-        <ArrowRight size={16} className="text-ink-muted" aria-hidden />
-      </Link>
-
-      <Link to="/community" className="mt-4 flex min-h-14 items-center justify-between gap-3 border border-line bg-surface px-4 py-3 hover:bg-accent-quiet">
-        <span className="flex items-center gap-3">
-          <Users size={18} className="text-ink-muted" aria-hidden />
-          <span>
-            <span className="block text-[14px] font-medium">{t('analysisHome.community')}</span>
-            <span className="block text-[12px] text-ink-secondary">{t('analysisHome.communityHint')}</span>
-          </span>
-        </span>
-        <ArrowRight size={16} className="text-ink-muted" aria-hidden />
-      </Link>
-
-      <h2 className="label-tag mt-8 mb-3">{t('analysisHome.deepDive')}</h2>
+      <h2 className="mt-8 mb-3 px-1 text-[17px] font-semibold text-ink">{t('analysisHome.deepDive')}</h2>
       <AnalysisDeepDive />
     </>
   )
@@ -307,7 +244,10 @@ function SportProfilePanel({ sportId, name }: { sportId: string; name: string })
           </li>
         ))}
       </ul>
-      <RadarProfile axes={axes} mode="population" locale={locale} disciplineWeights={sport?.dimensionWeights} disciplineLabel={name} />
+      {/* Datenfarbe (Reihe 1) statt Aktionsfarbe. */}
+      <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
+        <RadarProfile axes={axes} mode="population" locale={locale} disciplineWeights={sport?.dimensionWeights} disciplineLabel={name} />
+      </div>
     </Panel>
   )
 }

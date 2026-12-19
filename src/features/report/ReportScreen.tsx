@@ -154,7 +154,7 @@ export function ReportScreen() {
         {t('report.printHint')}
       </p>
 
-      <p className="no-print mb-5 border-l-2 border-accent bg-accent-quiet px-3 py-2 text-[12px] leading-relaxed text-ink-secondary">
+      <p className="no-print mb-5 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2 text-[12px] leading-relaxed text-ink-secondary">
         {t('report.themeHint')}
       </p>
 
@@ -276,17 +276,21 @@ export function ReportScreen() {
             beantworten «wo stehe ich» schlechter als ein Netz. Die
             Tabellenansicht liegt darunter und macht es ohne Diagramm
             lesbar. */}
-        <RadarProfile
-          axes={axes}
-          mode="population"
-          locale={locale}
-          disciplineWeights={discipline?.dimensionWeights}
-          disciplineLabel={pick(discipline?.name, locale)}
-        />
+        {/* Datenfarbe (Reihe 1) statt Aktionsfarbe. */}
+        <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
+          <RadarProfile
+            axes={axes}
+            mode="population"
+            locale={locale}
+            disciplineWeights={discipline?.dimensionWeights}
+            disciplineLabel={pick(discipline?.name, locale)}
+          />
+        </div>
       </Section>
 
       <Section no={++sectionNo} title={t('coverage.title')}>
-        <table className="report-table text-[12px]">
+        <div className="overflow-x-auto print:overflow-visible">
+        <table className="report-table text-[12px] [&_th]:tracking-normal [&_th]:normal-case">
           <thead>
             <tr>
               <th scope="col">{t('table.dimension')}</th>
@@ -318,11 +322,13 @@ export function ReportScreen() {
             ))}
           </tbody>
         </table>
+        </div>
         <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">{t('coverage.explain')}</p>
       </Section>
 
       <Section no={++sectionNo} title={t('report.measurements')}>
-        <table className="report-table text-[12px]">
+        <div className="overflow-x-auto print:overflow-visible">
+        <table className="report-table text-[12px] [&_th]:tracking-normal [&_th]:normal-case">
           <thead>
             <tr>
               <th scope="col">{t('table.test')}</th>
@@ -357,6 +363,7 @@ export function ReportScreen() {
             })}
           </tbody>
         </table>
+        </div>
         {results.length === 0 && (
           <p className="text-[13px] text-ink-secondary">{t('assessments.noResults')}</p>
         )}
@@ -364,7 +371,8 @@ export function ReportScreen() {
 
       {comparisons.length > 0 && (
         <Section no={++sectionNo} title={t('analysis.sinceBaseline')}>
-          <table className="report-table text-[12px]">
+          <div className="overflow-x-auto print:overflow-visible">
+          <table className="report-table text-[12px] [&_th]:tracking-normal [&_th]:normal-case">
             <thead>
               <tr>
                 <th scope="col">{t('table.test')}</th>
@@ -408,6 +416,7 @@ export function ReportScreen() {
               })}
             </tbody>
           </table>
+          </div>
         </Section>
       )}
 
@@ -447,7 +456,8 @@ export function ReportScreen() {
             date: formatDate(previousAssessment.performedOn, locale),
           })}
         >
-          <table className="report-table text-[12px]">
+          <div className="overflow-x-auto print:overflow-visible">
+          <table className="report-table text-[12px] [&_th]:tracking-normal [&_th]:normal-case">
             <thead>
               <tr>
                 <th scope="col">{t('table.test')}</th>
@@ -483,6 +493,7 @@ export function ReportScreen() {
               ))}
             </tbody>
           </table>
+          </div>
         </Section>
       )}
 
@@ -541,7 +552,8 @@ export function ReportScreen() {
       {openFocuses.length > 0 && (
         <Section no={++sectionNo} title={t('focus.reportTitle')}>
           <p className="mb-2 text-[11px] leading-relaxed text-ink-muted">{t('focus.reportIntro')}</p>
-          <table className="report-table text-[11px] leading-relaxed">
+          <div className="overflow-x-auto print:overflow-visible">
+          <table className="report-table text-[11px] leading-relaxed [&_th]:tracking-normal [&_th]:normal-case">
             <thead>
               <tr>
                 <th scope="col">{t('focus.priorityLabel')}</th>
@@ -585,6 +597,7 @@ export function ReportScreen() {
               })}
             </tbody>
           </table>
+          </div>
           <p className="mt-2 text-[10px] leading-relaxed text-ink-muted">
             {t('focus.notATrainingPlan')}
           </p>

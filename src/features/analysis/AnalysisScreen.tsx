@@ -255,7 +255,7 @@ export function AnalysisDeepDive() {
                 <select
                   value={beforeId}
                   onChange={(e) => setBeforeId(e.target.value)}
-                  className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-2 text-[16px]"
+                  className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-2 text-[16px]"
                 >
                   {completed.map((a) => (
                     <option key={a.id} value={a.id}>
@@ -270,7 +270,7 @@ export function AnalysisDeepDive() {
                 <select
                   value={afterId}
                   onChange={(e) => setAfterId(e.target.value)}
-                  className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-2 text-[16px]"
+                  className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-2 text-[16px]"
                 >
                   {completed.map((a) => (
                     <option key={a.id} value={a.id}>

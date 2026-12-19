@@ -372,7 +372,7 @@ export function AssessmentCreateScreen() {
               macht die EINORDNUNG belastbarer, nicht die einzelne Messung
               genauer. Der Unterschied ist wichtig, sonst verspricht die App
               Präzision, die kein Test liefert. */}
-          <Panel ticked>
+          <Panel>
             <PanelHeader title={t('assessments.scope')} />
             <div className="flex items-baseline gap-4 px-4 pt-3">
               <span>
@@ -433,7 +433,7 @@ export function AssessmentCreateScreen() {
                   type="date"
                   value={performedOn}
                   onChange={(e) => setPerformedOn(e.target.value)}
-                  className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+                  className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
                 />
               </label>
               <label className="block">
@@ -444,7 +444,7 @@ export function AssessmentCreateScreen() {
                   maxLength={120}
                   placeholder={defaultAssessmentTitle(batterySlug, performedOn, locale)}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+                  className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
                 />
               </label>
               <p className="text-[12px] text-ink-muted">

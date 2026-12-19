@@ -98,7 +98,7 @@ export function HistoryScreen() {
                     aria-label={t('history.chooseTest')}
                     value={activeSlug ?? ''}
                     onChange={(e) => setSelectedSlug(e.target.value)}
-                    className="h-11 max-w-[190px] border border-line bg-surface-sunken px-2 text-[16px]"
+                    className="h-11 max-w-[190px] rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-2 text-[16px]"
                   >
                     {trendable.map((test) => (
                       <option key={test.slug} value={test.slug}>
@@ -110,14 +110,17 @@ export function HistoryScreen() {
               }
             />
             <div className="px-2 py-3">
-              <TrendChart
-            showFit
-                points={points}
-                unit={activeTest.primaryUnit}
-                locale={locale}
-                label={pick(activeTest.name, locale)}
-                height={220}
-              />
+              {/* Datenfarbe (Reihe 1) statt Aktionsfarbe. */}
+              <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
+                <TrendChart
+              showFit
+                  points={points}
+                  unit={activeTest.primaryUnit}
+                  locale={locale}
+                  label={pick(activeTest.name, locale)}
+                  height={220}
+                />
+              </div>
             </div>
           </Panel>
         )}

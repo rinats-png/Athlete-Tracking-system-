@@ -163,7 +163,7 @@ function RecommendationRow({
           gekennzeichnet — was daraus für den Trainingsplan folgt, entscheidet
           der Athlet oder sein Trainer. */}
       {recommendation.emphasis && (
-        <div className="mt-2 border-l-2 border-accent bg-accent/8 px-3 py-2">
+        <div className="mt-2 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2">
           <p className="label-tag">{t('emphasis.title')}</p>
           <p className="mt-1 text-[13px] leading-snug">
             {recommendation.emphasis.focusKeys.map((key) => t(key)).join(' · ')}
@@ -196,7 +196,7 @@ function RecommendationRow({
             <li key={test.slug}>
               <Link
                 to={`/tests/${test.slug}`}
-                className="inline-flex min-h-11 items-center gap-1 border border-line px-2.5 text-[12px] transition-colors hover:bg-surface-sunken"
+                className="inline-flex min-h-11 items-center gap-1 rounded-pill border border-line px-3 text-[12px] transition-colors hover:bg-surface-sunken"
               >
                 {pick(test.name, locale)}
                 <ChevronRight size={12} aria-hidden />

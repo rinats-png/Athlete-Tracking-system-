@@ -76,7 +76,10 @@ export function PerformanceScreen() {
         <Panel>
           <PanelHeader title={t('performance.radar.title')} />
           <div className="px-2 pb-2">
-            <RadarProfile axes={axes} mode="population" locale={locale} />
+            {/* Datenfarbe (Reihe 1) statt Aktionsfarbe. */}
+            <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
+              <RadarProfile axes={axes} mode="population" locale={locale} />
+            </div>
           </div>
           <p className="px-4 pb-3 text-center text-[12px] text-ink-muted">{t('performance.radar.note')}</p>
         </Panel>
@@ -98,7 +101,7 @@ export function PerformanceScreen() {
                 </div>
                 <div className="mt-1.5 h-2 overflow-hidden rounded-pill bg-surface-sunken" aria-hidden>
                   {d.status === 'referenced' ? (
-                    <i className="block h-full rounded-pill bg-accent" style={{ width: `${Math.max(2, Math.min(100, d.score ?? 0))}%` }} />
+                    <i className="block h-full rounded-pill bg-[var(--k-green)]" style={{ width: `${Math.max(2, Math.min(100, d.score ?? 0))}%` }} />
                   ) : (
                     <i className="block h-full w-full" style={{ background: 'repeating-linear-gradient(135deg, var(--line) 0 2px, transparent 2px 6px)' }} />
                   )}

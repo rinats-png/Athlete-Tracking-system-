@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, Camera, Play, Trash2 } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
 import { BenchmarkRow, percentileLabel } from '@/features/shared/BenchmarkRow'
 import { GoalBlock } from '@/features/shared/GoalBlock'
@@ -90,12 +91,14 @@ export function ResultScreen() {
       <ScreenHeader eyebrow={t('result.eyebrow')} title={pick(test.name, locale)} intro={t('result.measuredOn', { date: formatDate(result.performedAt, locale) })} />
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <Panel ticked float className="rise">
+        <Panel float className="rise">
           <PanelHeader title={t('result.yourValue')} />
-          <div className="px-4 py-5">
+          <div className="relative isolate overflow-hidden px-4 pt-5 pb-8">
+            {/* Ruhige Welle am Fuss der Wertfläche (Dekoration der Vorlage). */}
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[60%]"><KydonCurve type="exercise" /></div>
             {/* Der Messwert ist der Held der Oberfläche — vor Überschrift,
                 Symbol und Fläche. Deshalb diese Grösse. */}
-            <p className="readout text-[64px] leading-[0.95] font-semibold tabular-nums sm:text-[72px]">
+            <p className="readout text-[64px] leading-[0.95] font-semibold tracking-[-0.02em] tabular-nums sm:text-[72px]">
               {formatResultValue(result, locale)}
             </p>
             {rating.metricKey && rating.metricKey !== test.primaryMetric && value(rating.metricKey) != null && (
@@ -179,7 +182,7 @@ export function ResultScreen() {
         />
         <GroupStandingPanel result={result} />
 
-        <Panel ticked className="lg:col-span-2">
+        <Panel className="lg:col-span-2">
           <PanelHeader title={t('rating.title')} action={<RatingWord level={rating.level} />} />
           <div className="px-4 py-4">
             <RatingScale level={rating.level} />
@@ -447,7 +450,7 @@ function ChangeBlock({ change, missing }: { change: ChangeReport; missing: numbe
         </p>
       )}
       {(change.verdict === 'better' || change.verdict === 'worse') && (
-        <div className="mt-3 border-l-2 border-accent bg-accent-quiet px-3 py-2.5" data-testid="proven-offer">
+        <div className="mt-3 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2.5" data-testid="proven-offer">
           <span className="label-tag text-accent-text">{t('change.provenTitle')}</span>
           <p className="mt-1 text-[13px] leading-relaxed text-ink-secondary">{t('change.provenBody')}</p>
           <div className="mt-2 flex flex-wrap gap-2">

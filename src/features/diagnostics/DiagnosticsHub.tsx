@@ -1,8 +1,9 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { CalendarDays, Dumbbell, Gauge, HeartPulse, ListChecks, Plus, Search, Zap } from 'lucide-react'
+import { CalendarDays, ChevronRight, Dumbbell, Gauge, HeartPulse, ListChecks, Plus, Search, Zap } from 'lucide-react'
 import { InfoNote } from '@/components/ui/InfoNote'
+import { PhotoCard } from '@/components/ui/PhotoCard'
 import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { testImageUrl } from '@/data/testImages'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -66,42 +67,38 @@ export function DiagnosticsHub() {
         {t('diag.search')}
       </Link>
 
-      <Link
-        to={main ? `/sport/${main.id}` : '/profil'}
-        className="relative block min-h-[170px] overflow-hidden rounded-[var(--radius-card)] bg-[#0B100E] p-4 text-[#E9EFEB]"
-        data-testid="diag-my-sport"
-      >
-        <img src={mainImage} alt="" decoding="async" className="absolute inset-0 size-full object-cover opacity-55" />
-        <span className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(11,16,14,.1), rgba(11,16,14,.9))' }} aria-hidden />
-        <span className="relative flex h-full min-h-[138px] flex-col justify-end">
-          <span className="text-[13px] text-[#C8F3DF]">{main ? t('diag.mySportHint', { sport: pick(main.name, locale) }) : t('diag.noSportHint')}</span>
-          <span className="font-display text-[30px] leading-none font-semibold">{t('diag.mySport')}</span>
+      {/* Ein Blickfang (63461/63462, Coach-Foto): die eigene Sportart als
+          breite Fotokarte, Text links unten, runde Pfeiltaste rechts. */}
+      <Link to={main ? `/sport/${main.id}` : '/profil'} className="block rounded-[var(--radius-card)]" data-testid="diag-my-sport">
+        <PhotoCard image={mainImage} className="min-h-[188px] p-5">
+          <span className="text-[13px] opacity-85">{main ? t('diag.mySportHint', { sport: pick(main.name, locale) }) : t('diag.noSportHint')}</span>
+          <span className="mt-0.5 text-[27px] leading-[1.1] font-semibold tracking-[-0.02em]">{t('diag.mySport')}</span>
           {main && (
             <span className="mt-3 flex items-center gap-3">
-              <span className="h-1.5 flex-1 overflow-hidden rounded-pill bg-white/20"><span className="block h-full bg-[#7FE5B5]" style={{ width: `${mainSlugs.length ? (mainMeasured / mainSlugs.length) * 100 : 0}%` }} /></span>
-              <span className="text-[13px]">{t('diag.measured', { n: mainMeasured, of: mainSlugs.length })}</span>
+              <span className="h-1.5 flex-1 overflow-hidden rounded-pill bg-[var(--k-track)]"><span className="block h-full rounded-pill bg-[var(--k-green)]" style={{ width: `${mainSlugs.length ? (mainMeasured / mainSlugs.length) * 100 : 0}%` }} /></span>
+              <span className="readout text-[13px]">{t('diag.measured', { n: mainMeasured, of: mainSlugs.length })}</span>
             </span>
           )}
-        </span>
+          <span aria-hidden className="absolute top-4 right-4 grid size-11 place-items-center rounded-full border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)]"><ChevronRight size={20} /></span>
+        </PhotoCard>
       </Link>
 
-      <ul className="mt-3 grid grid-cols-2 gap-3">
+      {/* Bereiche gerade untereinander statt einer Kachelwand. */}
+      <RowGroup className="mt-5">
         {AREAS.map((area) => {
           const Icon = AREA_ICONS[area]
           return (
-            <li key={area}>
-              <Link to={`/diagnostik/bereich/${area}`} className="block" data-testid={`diag-area-${area}`}>
-                <span className="relative block h-28 overflow-hidden rounded-2xl bg-[#0B100E]">
-                  <img src={AREA_IMAGE[area]} alt="" decoding="async" className="size-full object-cover opacity-80" />
-                  <span className="absolute top-2.5 left-2.5 grid size-8 place-items-center rounded-full bg-black/40 text-[#E9EFEB]"><Icon size={16} aria-hidden /></span>
-                </span>
-                <span className="mt-2 block text-[15px] font-semibold">{t(`diag.areas.${area}`)}</span>
-                <span className="block text-[12.5px] text-ink-secondary">{t(`diag.areaHints.${area}`)}</span>
-              </Link>
-            </li>
+            <Row
+              key={area}
+              to={`/diagnostik/bereich/${area}`}
+              testId={`diag-area-${area}`}
+              lead={<span className="relative shrink-0"><RowThumb image={AREA_IMAGE[area]} /><span className="absolute -right-1 -bottom-1 grid size-6 place-items-center rounded-full border border-glass-border bg-surface-raised text-ink-secondary"><Icon size={13} aria-hidden /></span></span>}
+              title={t(`diag.areas.${area}`)}
+              sub={t(`diag.areaHints.${area}`)}
+            />
           )
         })}
-      </ul>
+      </RowGroup>
 
       <div className="mt-3 panel px-4">
         <Row to="/tests" lead={<RowThumb><ListChecks aria-hidden /></RowThumb>} title={t('diag.pick')} sub={t('diag.pickHint')} />

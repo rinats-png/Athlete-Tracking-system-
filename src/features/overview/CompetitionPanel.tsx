@@ -65,7 +65,7 @@ export function CompetitionPanel({
   }
 
   return (
-    <Panel ticked className={className} style={style} data-testid="competition-panel">
+    <Panel className={className} style={style} data-testid="competition-panel">
       <PanelHeader
         title={competition.name || t('competition.title')}
         subtitle={

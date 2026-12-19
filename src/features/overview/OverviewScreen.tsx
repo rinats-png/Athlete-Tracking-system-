@@ -168,24 +168,25 @@ export function OverviewScreen() {
       />
 
       {overdue.length > 0 && (
-        <Link to="/verlauf/erinnerungen" className="mb-4 flex min-h-12 items-center justify-between gap-3 border border-warning/60 bg-warning/10 px-4 py-2 text-[13px]">
+        <Link to="/verlauf/erinnerungen" className="mb-4 flex min-h-12 items-center justify-between gap-3 rounded-[var(--radius-md)] border border-warning/40 bg-warning/10 px-4 py-2 text-[13px]">
           <span>{t('overview.overdue', { count: overdue.length })}</span>
           <ArrowRight size={16} aria-hidden />
         </Link>
       )}
 
       {/*
-       * Das Leistungsprofil als Orb — das Signature-Element. Darunter die
-       * drei bestbelegten Achsen als versetzte Wertkarten: die Versetzung
-       * ist kontrolliert (feste Offsets), nicht zufällig, damit die Gruppe
-       * lebendig wirkt und trotzdem lesbar bleibt.
+       * Das Leistungsprofil als Orb — der eine Blickfang (Datenfarbe Reihe 1).
+       * Darunter die drei bestbelegten Achsen als Wertkarten auf gemeinsamer
+       * Grundlinie (Vorlage: Kanten an gemeinsamen Achsen, kein Versatz).
        */}
       <section className="rise mb-4">
-        <PerformanceOrb axes={axes} score={score} />
+        <div style={{ ['--accent' as string]: 'var(--series-1)', ['--accent-glow' as string]: 'color-mix(in srgb, var(--series-1) 60%, var(--plane))' }}>
+          <PerformanceOrb axes={axes} score={score} />
+        </div>
 
         <ul className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
           {topAxes.map((axis, i) => (
-            <li key={axis.axisId} style={{ marginTop: [4, 22, 0][i] ?? 0 }}>
+            <li key={axis.axisId}>
               <ValueCard
                 className="rise"
                 style={{ ['--rise-delay' as string]: `${150 + i * 90}ms` }}

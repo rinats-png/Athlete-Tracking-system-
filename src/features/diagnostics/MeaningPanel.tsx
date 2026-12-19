@@ -48,7 +48,7 @@ export function MeaningPanel({ result, rating }: { result: StoredResult; rating:
   if (lines.length === 0) return null
 
   return (
-    <Panel ticked className="lg:col-span-2">
+    <Panel className="lg:col-span-2">
       <PanelHeader title={t('meaning.title')} subtitle={t('meaning.hint')} />
       <ol className="divide-y divide-line">
         {lines.map((line) => (
