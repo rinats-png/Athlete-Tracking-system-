@@ -20,7 +20,7 @@ import { PROGRESSION_RULES } from '@/data/progressionRules'
 import { progressionVisible, recentLastSets, suggestsIncrease, targetRepsOf } from '@/domain/progression'
 import { planMode } from '@/domain/planMode'
 import { nextPart, restAfter, supersetGroups } from '@/domain/superset'
-import { formatNumber } from '@/lib/format'
+import { formatAmount, formatNumber } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
 
 // Die Kameraerkennung (MediaPipe) wird erst geladen, wenn jemand sie öffnet.
@@ -219,7 +219,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   const [barKg, setBarKg] = useState(readBar)
   const locale = useLocale()
   // Gewichte im Format der Sprache (102,5 statt 102.5); ganze Zahlen ohne Nachkommastellen.
-  const kg = (v: number) => formatNumber(v, locale, v % 1 === 0 ? 0 : 2)
+  const kg = (v: number) => formatAmount(v, locale)
   const restored = useRef(initial != null && Object.keys(initial.rows).length > 0)
 
   const byId = useMemo(() => new Map((exercises ?? []).map((e) => [e.id, e])), [exercises])

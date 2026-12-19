@@ -245,13 +245,13 @@ test.describe('Training starten: Bildschirme', () => {
     // Nebenzahl antippen: −/+ verstellen das Gewicht.
     await page.getByTestId('setlog-stage-weightKg').click()
     await page.getByTestId('setlog-stage-plus-weightKg').click()
-    await expect(page.getByTestId('setlog-stage-weightKg')).toContainText('42.5')
+    await expect(page.getByTestId('setlog-stage-weightKg')).toContainText('42,5')
     if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/start-vollbild-kraft.png` })
     await page.getByTestId('setlog-stage-done').click()
     await expect(page.getByTestId('rest-elapsed')).toBeVisible()
     await page.getByTestId('setlog-rest-skip').click()
     await expect(page.getByTestId('setlog-stage-set')).toContainText('2 von 3')
-    await expect(page.getByTestId('setlog-stage-weightKg')).toContainText('42.5')
+    await expect(page.getByTestId('setlog-stage-weightKg')).toContainText('42,5')
     // ✕ führt in die Karte zum Bearbeiten.
     await page.getByTestId('setlog-stage-close').click()
     await expect(page.getByTestId('setlog-focus')).toBeVisible()

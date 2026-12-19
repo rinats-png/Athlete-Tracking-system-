@@ -32,6 +32,13 @@ export function formatNumber(
   }).format(value)
 }
 
+/** Eingabewert (Gewicht, Wiederholungen) im Format der Sprache: höchstens
+ * zwei Nachkommastellen, keine angehängten Nullen (102,5 · 42,5 · 100). */
+export function formatAmount(value: number | null | undefined, locale: AppLocale): string {
+  if (value == null || !Number.isFinite(value)) return '—'
+  return new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value)
+}
+
 /** Vorzeichenbehaftete Prozentangabe für Delta-Anzeigen. */
 export function formatDelta(value: number | null | undefined, locale: AppLocale): string {
   if (value == null || !Number.isFinite(value)) return '—'

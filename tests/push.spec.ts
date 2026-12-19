@@ -80,9 +80,15 @@ test.describe('Push — Oberfläche', () => {
     await page.route('**/auth/v1/token**', (route) =>
       route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: 'invalid_grant', error_description: 'Invalid Refresh Token' }) }),
     )
-    await page.evaluate(() => {
-      const s = JSON.parse(localStorage.getItem('kydon.auth') as string)
-      localStorage.setItem('kydon.auth', JSON.stringify({ ...s, expires_at: 1 }))
+    // Erst auf der Zielseite abgelaufen: setzte man es auf der laufenden
+    // Seite, könnte deren Anmeldedienst die Sitzung schon vor dem Wechsel
+    // erneuern wollen, abgewiesen werden und sie löschen — dann stünde
+    // (unter Last) das Anmeldetor statt der Einstellung da.
+    await page.addInitScript(() => {
+      if (location.pathname !== '/verlauf/erinnerungen') return
+      const raw = localStorage.getItem('kydon.auth')
+      if (!raw) return
+      localStorage.setItem('kydon.auth', JSON.stringify({ ...JSON.parse(raw), expires_at: 1 }))
     })
     await page.goto('/verlauf/erinnerungen', { waitUntil: 'domcontentloaded' })
     const panel = page.getByTestId('push-panel')

@@ -2,7 +2,7 @@ import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, ChevronLeft, Layers, Minus, Plus, Repeat, Weight } from 'lucide-react'
 import { useTheme } from '@/lib/theme'
-import { formatNumber } from '@/lib/format'
+import { formatAmount } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
 import { cn } from '@/lib/utils'
 import { LAND_BIG, LAND_HIDE, LockButton, LockLayer, STAGE_BTN, STAGE_COL, STAGE_ICON, STAGE_SCENE, StageNext, StagePortal, StageRing, StageTotal } from './Stage'
@@ -58,7 +58,7 @@ export function SetStage({ name, order, ofParts, setN, setOf, doneSets, target, 
   const { t } = useTranslation()
   const locale = useLocale()
   // Werte im Format der Sprache (102,5 statt 102.5).
-  const num = (v: number) => formatNumber(v, locale, v % 1 === 0 ? 0 : 2)
+  const num = (v: number) => formatAmount(v, locale)
   const { resolved } = useTheme()
   const [locked, setLocked] = useState(false)
   const [onSmall, setOnSmall] = useState(false)
