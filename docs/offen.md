@@ -5,7 +5,7 @@ Wird am Ende jeder Antwort in einer Zeile pro Punkt wiederholt und hier
 nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 `docs/entscheidungen.md`.
 
-Stand: 28. Oktober 2026
+Stand: 19. Dezember 2026
 
 ## Beschlossen (eine Zeile: was und warum)
 
@@ -32,6 +32,23 @@ Stand: 28. Oktober 2026
 - Laufanalyse in der App (E2, Auftraggeber 28.10.; gebaut, `docs/laufanalyse-app.md`): Messkette Lauf auf MediaPipe «full», nur auf dem Gerät, nichts gespeichert (Schema bleibt 47); Kontaktzeit und Fußaufsatz erst ab 100 Bildern/s, Schrittlänge nur mit Geschwindigkeit; `bewegungsanalyse/` ist Prüfstand.
 - «Training starten» F1–F7 (Auftraggeber, 28.10.; gebaut ohne Schemaänderung, `docs/training-starten.md` → «Umsetzung»): ein Hauptknopf, Blatt je Art, Vollbild für alle Arten, Gesamtzeit oben mittig, Fehler Thruster-Bild/0 kg behoben, vergessene Sitzung nach 3 h ins Trainingslog gesichert (ohne RPE), «mit Karte starten» unter Profil → Training; Zielpace aus Test nur nach Riegel und nur in der Vorschau.
 - Hantelweg in der App (E3, Auftraggeber 28.10.; gebaut, `docs/hantelweg-app.md`): Kreis-Hough + Ellipse + Kalman/RTS in TypeScript auf dem Gerät; Bahn, Wiederholungen, relatives Tempo immer, m/s nur Vorschau und «ungeprüft»; nichts gespeichert, keine Schemaänderung.
+
+## Redesign (Zweig `kydon-redesign`, nur Sicherung — kein Merge, kein Deployment)
+
+Stand und Belege: `docs/redesign.md` (Aufgaben R0–R6, Abschnitt «Abnahme»).
+
+| Wartet auf dich | Warum |
+|---|---|
+| Designfreigabe R6: `design/redesign/r6/{g,t,l}/` (Vergleichsbilder `vergleich-hell/-dunkel.png` in g und t), Abnahmebögen `r6/abnahme/bogen/` | ohne Freigabe bleibt R6 «umgesetzt, nicht freigegeben» |
+| Übungsbilder: 72 Bilder durch Fotos im Stil der Vorlage ersetzen (ca. 190 Credits aus deinem Guthaben)? | wäre eine neue Bildentscheidung gegenüber `docs/bildauftrag.md` («Particle Athlete») |
+| Logo: Puls-Kachel (heute) oder Vier-Kachel-Marke aus 63462 | eine Bildmarke, Entscheidung beim Auftraggeber |
+| Merge in den Hauptzweig und Deployment | nur mit gesonderter Freigabe |
+
+| Wartet auf mich | Stand |
+|---|---|
+| Barrierearme Darstellung: erzwungene Farben, Bildschirmleser-Durchgang, 200 % Text | einzige offene Prüfgruppe in `pruefung/zusatz.csv` |
+| Glas auf schwächeren Android-Geräten messen | braucht ein echtes Gerät |
+| Kamera und Sensoren visuell | blockiert ohne echtes Gerät; funktional über `cameraCounter` geprüft |
 
 ## Wartet auf dich
 

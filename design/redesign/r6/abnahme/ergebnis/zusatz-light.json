@@ -1,0 +1,135 @@
+[
+ {
+  "group": "App-weite Sonderzustände",
+  "name": "leer_",
+  "theme": "light",
+  "ok": true,
+  "note": "",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "group": "App-weite Sonderzustände",
+  "name": "leer_verlauf",
+  "theme": "light",
+  "ok": true,
+  "note": "",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "group": "App-weite Sonderzustände",
+  "name": "leer_diagnostik",
+  "theme": "light",
+  "ok": true,
+  "note": "",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "group": "App-weite Sonderzustände",
+  "name": "leer_plan",
+  "theme": "light",
+  "ok": true,
+  "note": "",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "group": "App-weite Sonderzustände",
+  "name": "leer_ernaehrung",
+  "theme": "light",
+  "ok": true,
+  "note": "",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "group": "App-weite Sonderzustände",
+  "name": "leer_woche",
+  "theme": "light",
+  "ok": true,
+  "note": "",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "group": "App-weite Sonderzustände",
+  "name": "leer_tests",
+  "theme": "light",
+  "ok": true,
+  "note": "",
+  "overflow": 0,
+  "wide": "div.inline-flex items-stretch gap-0.5 rounded-pill border border-glass-border bg-[va «AlleAusdauerMaxkraftKraftausdauerSchnell»"
+ },
+ {
+  "group": "Konto und lokale Synchronisierung",
+  "name": "sync-aus-dialog",
+  "theme": "light",
+  "ok": true,
+  "note": "",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "group": "ActionOrb",
+  "name": "orb-offen-1280",
+  "theme": "light",
+  "ok": true,
+  "note": "",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "group": "Sheet und EvidenceDrawer",
+  "name": "belegschublade",
+  "theme": "light",
+  "ok": true,
+  "note": "",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "group": "ForgottenNotice und DataLoadNotice",
+  "name": "vergessene-einheit",
+  "theme": "light",
+  "ok": true,
+  "note": "",
+  "overflow": 0,
+  "wide": "button.flex min-h-11 w-20 shrink-0 flex-col items-center gap-1 rounded-[var(--radius-md «Kreuzheben (Deadlift) 1RM»"
+ },
+ {
+  "group": "ForgottenNotice und DataLoadNotice",
+  "name": "bestand-teilweise",
+  "theme": "light",
+  "ok": true,
+  "note": "",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "group": "BillingProvider, Gate und CoachPlanPanel",
+  "name": "plan-pruefung",
+  "theme": "light",
+  "ok": true,
+  "note": "",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "group": "Trainer-Testtag",
+  "name": "testtag-detail",
+  "theme": "light",
+  "ok": true,
+  "note": "",
+  "overflow": 0,
+  "wide": "table.w-full min-w-[520px] border-collapse text-[13px] «RundeGruppe 1Athlet AGruppe 2Athlet BGru»"
+ },
+ {
+  "group": "AdminBar und AdminBroadcast",
+  "name": "admin-rundnachricht",
+  "theme": "light",
+  "ok": true,
+  "note": "http://127.0.0.1:4173/admin/analytics"
+ }
+]

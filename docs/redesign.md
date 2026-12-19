@@ -29,8 +29,8 @@ beide Referenzbilder erneut ansehen, dann die Aufgabenliste unten.
 | R2 | Hülle und gemeinsame Bausteine: AppShell, Kopf, Navigation mit 5 Positionen, ActionOrb, ScreenHeader, Panel, PhotoCard, Button, Row, Sheet | erledigt |
 | R3 | Sechs Referenzansichten: Heute, Training (Satz, Pause), Coach (`/woche`) — Hell und Dunkel, Bildvergleich | erledigt — `design/redesign/vergleich-hell.png`, `vergleich-dunkel.png`, Bilder in `nachher/` |
 | R4 | Übertragung auf alle 43 Bereiche, Landingpage, Druck | erledigt — vier Gruppen (A Training, B Diagnostik, C Gesundheit/Trainer, D Konto/Landing) in eigenen Worktrees, zusammengeführt; Belege `pruefung/belege-a…d.csv`, Bilder `nachher/a…d/`; Nachzug Designsystem e0c53da |
-| R5 | Abnahme: alle Routen beide Modi, Tests, Tabellen, Bericht | läuft — volle Prüffälle grün (2059/0/3, phone); Routenlauf `mockups/redesign-alle.spec.ts` (94 Athlet + 13 Trainer je Modus) |
-| R6 | Visuelle Verfeinerung und Referenztreue (Ergänzungsauftrag 19.12.) | umgesetzt, Designfreigabe offen — Pakete G (Material, Heute, Woche, Ernährung), T (Timer, Training), L (Landing, Einstieg, Druck); Aufnahmen `design/redesign/r6/{g,t,l}/` |
+| R5 | Abnahme: alle Routen beide Modi, Tests, Tabellen, Bericht | erledigt bis auf zwei Gruppen — 94/94 Routen und 23/25 Zusatzgruppen je Modus belegt (offen: Barrierearme Darstellung; blockiert: Kamera und Sensoren); Prüffälle Telefon 2066 grün / 0 rot / 3 übersprungen, Tablet und Desktop nach Korrekturen grün; Abschnitt «Abnahme» unten |
+| R6 | Visuelle Verfeinerung und Referenztreue (Ergänzungsauftrag 19.12.) | umgesetzt, Designfreigabe offen — Pakete G (Material, Heute, Woche, Ernährung), T (Timer, Training), L (Landing, Einstieg, Druck); Aufnahmen `design/redesign/r6/{g,t,l}/`, Abnahmebögen `r6/abnahme/`; Landing-Produktaufnahmen 780×1688 |
 
 ## Entscheidungen
 
@@ -112,3 +112,41 @@ Paletten angenommen; Gestaltung noch ohne Designfreigabe. 63461/63462 bleiben ve
    Prüffälle nach R6 erneuern; Gegenüberstellung Original ↔ Umsetzung bei gleicher Größe; Abweichungen benennen.
 10. **Prioritäten:** Designqualität zuerst; kein IONOS-Umzug, kein Migrationsplan; keine neuen Funktionen.
     Sicherungszweig bleibt, kein Merge, kein Deployment.
+
+## Abnahme (R5 nach R6, 19.12.)
+
+**Läufe.** Alle Routen aus `routen.csv` als Athlet (Demo) und — für `/`, Trainerwege und `/plan/zuweisen` — als
+Trainer, je Hell und Dunkel bei 390 × 844 (`mockups/redesign-alle.spec.ts`): 93 Bilder je Modus als Athlet,
+12 als Trainer, kein seitlicher Überlauf, keine Fehler der App (nur die im Prüflauf gesperrten Dienstanfragen).
+Nicht im Routenlauf: `/trainer/testtag/:id` (Demobestand ohne Testtag) und `/admin/analytics` (nur Admin,
+Umleitung auf `/`) — beide in der Zusatzaufnahme (`mockups/redesign-zusatz.spec.ts`) nachgeholt, dazu leerer
+Bestand, Dialoge, Belegschublade, Orb (1280), vergessene Einheit, teilweise geladener Bestand. Sprachen: alle
+67 festen Routen in EN FR ES NL DA SV NB bei 390 px und auf Deutsch bei 360 × 800 ohne Überlauf;
+`checkLocale` für alle Sprachen stimmig. Kontaktbögen und Ergebnisdateien: `design/redesign/r6/abnahme/`.
+
+**Kennzeichnung.** In den Tabellen steht neben «geprüft» im Beleg, ob eine Route *gesperrt* ist
+(`/admin/analytics`: nur Admin), *nur eine Hinweisseite* zeigt (`/community` ohne Vergleichsdaten,
+`/team/beitreten` ohne Anmeldung beim Dienst, Trainerseiten im Einzelmodus) oder im Prüflauf *nicht
+erreichbar* ist (Dienst gesperrt). Ein besuchter Pfad gilt nicht als Beleg: belegt ist, was als Bild in beiden
+Modi vorliegt und dessen Prüffälle grün sind; nicht aufgenommene Teilzustände stehen im Beleg.
+
+**Befunde der Abnahme (behoben).**
+
+- Tagebuch: die gewählte Stufe der Skala war unsichtbar — `--k-action` ist ein Verlauf und wurde als
+  `background-color` gesetzt (ungültig); im Dunkeln stand dunkle Schrift auf dunklem Glas. Prüffall in
+  `design-system.spec.ts`.
+- Netzdiagramm (`/uebersicht`): «Kampfausdauer» und «Schnellkraft» wurden am Rand abgeschnitten; die
+  Zeichenfläche öffnet sich jetzt nach gemessener Beschriftung (Prüffall für de, fr, nl).
+- Athletenvergleich und Gruppenbericht zeigten Achsenkennungen (`strength_endurance`) statt Namen — jetzt
+  `axisLabel()` wie überall (Prüffall in `compare.spec.ts`).
+- Heute: Raster teilte sich erst ab `lg`; ein Tablet im Hochformat bekam die gestreckte Telefonansicht. Jetzt ab
+  `md`, Veränderungen neben dem Check-in; bei 360 px kein Überlauf mehr.
+- Testtag-Detail: die Stationszeile sprengte die Seite um 12 px; sie bricht jetzt um.
+- Druck: die Schrift blendete beim Wechsel 0,5 s — ein Ausdruck in dem Moment hätte Zwischentöne; im Druck
+  laufen keine Übergänge mehr.
+- Gewichte auf den Trainingsbühnen: «42,50 kg» → «42,5 kg» (höchstens zwei Stellen, keine angehängten Nullen).
+- Prüffälle: die Leiste wurde auch auf dem Desktop verlangt, wo ab `lg` die Kopfzeile übernimmt; Profil ab
+  `lg` über «Mehr». Der Push-Fall hatte einen Wettlauf mit der vorigen Seite (unter Last rot).
+
+**Offen.** Barrierearme Darstellung: erzwungene Farben, Bildschirmleser-Durchgang und 200 % Text nicht geprüft.
+Kamera und Sensoren: nur auf einem echten Gerät. Glas auf schwächeren Android-Geräten nicht gemessen.

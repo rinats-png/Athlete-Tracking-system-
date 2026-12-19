@@ -1,0 +1,404 @@
+[
+ {
+  "route": "/",
+  "landed": "/",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/diagnostik",
+  "landed": "/diagnostik",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/diagnostik/termine",
+  "landed": "/diagnostik/termine",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/diagnostik/neu",
+  "landed": "/diagnostik/neu",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/tests",
+  "landed": "/tests",
+  "overflow": 0,
+  "wide": "div.inline-flex items-stretch gap-0.5 rounded-pill border border-glass-border bg-[va «TodosResistenciaF. máximaF. resist.Poten»"
+ },
+ {
+  "route": "/verlauf",
+  "landed": "/verlauf",
+  "overflow": 0,
+  "wide": "button.flex min-h-11 w-20 shrink-0 flex-col items-center gap-1 rounded-[var(--radius-md «Peso muerto 1RM»"
+ },
+ {
+  "route": "/verlauf/werte",
+  "landed": "/verlauf/werte",
+  "overflow": 0,
+  "wide": "table.w-full min-w-[560px] border-collapse text-[13px] «TestFechaResultadoCambioRPESpecial Judo »"
+ },
+ {
+  "route": "/verlauf/kalender",
+  "landed": "/verlauf/kalender",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/verlauf/erinnerungen",
+  "landed": "/verlauf/erinnerungen",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/analyse",
+  "landed": "/analyse",
+  "overflow": 0,
+  "wide": "table.w-full min-w-[640px] text-[13px] «TestPrimeraÚltimaCambioTendenciaResisten»"
+ },
+ {
+  "route": "/analyse/laeufe",
+  "landed": "/analyse/laeufe",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/analyse/jahr",
+  "landed": "/analyse/jahr",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/community",
+  "landed": "/community",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/fragen",
+  "landed": "/fragen",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/brief",
+  "landed": "/brief",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/plan",
+  "landed": "/plan",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/plan/waehlen",
+  "landed": "/plan/waehlen",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/plan/vorlagen",
+  "landed": "/plan/vorlagen",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/plan/kalender",
+  "landed": "/plan/kalender",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/plan/eigen",
+  "landed": "/plan/eigen",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/plan/pruefung",
+  "landed": "/plan/pruefung",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/plan/entwicklung",
+  "landed": "/plan/entwicklung",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/plan/uebungen",
+  "landed": "/plan/uebungen",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/plan/programme",
+  "landed": "/plan/programme",
+  "overflow": 0,
+  "wide": "button.min-h-10 shrink-0 rounded-pill border px-4 text-[13px] border-line «Hipertrofia»"
+ },
+ {
+  "route": "/plan/neu",
+  "landed": "/plan/neu",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/plan/block",
+  "landed": "/plan/block",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/plan/heute",
+  "landed": "/plan/heute",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/suche",
+  "landed": "/suche",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/plan/start",
+  "landed": "/plan/start",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/plan/frei",
+  "landed": "/plan/frei",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/plan/frei/katalog",
+  "landed": "/plan/frei/katalog",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/plan/frei/neu",
+  "landed": "/plan/frei/neu",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/plan/uhr",
+  "landed": "/plan/uhr",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/plan/lauf",
+  "landed": "/plan/lauf",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/plan/kamera",
+  "landed": "/plan/kamera",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/plan/hantelweg",
+  "landed": "/plan/hantelweg",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/plan/fertig",
+  "landed": "/plan/fertig",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/woche",
+  "landed": "/woche",
+  "overflow": 0,
+  "wide": "li. «Indicaciones»"
+ },
+ {
+  "route": "/checkin",
+  "landed": "/checkin",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/performance",
+  "landed": "/performance",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/uebersicht",
+  "landed": "/uebersicht",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/mehr",
+  "landed": "/mehr",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/bericht",
+  "landed": "/bericht",
+  "overflow": 0,
+  "wide": "span.relative block overflow-hidden report-motif «»"
+ },
+ {
+  "route": "/hrv-messung",
+  "landed": "/hrv-messung",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/beobachtung",
+  "landed": "/beobachtung",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/tagebuch",
+  "landed": "/tagebuch",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/training",
+  "landed": "/training",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/training/laufanalyse",
+  "landed": "/training/laufanalyse",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/cockpit",
+  "landed": "/cockpit",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/ernaehrung",
+  "landed": "/ernaehrung",
+  "overflow": 0,
+  "wide": "li. «Indicaciones»"
+ },
+ {
+  "route": "/fuel",
+  "landed": "/fuel",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/gesundheit",
+  "landed": "/gesundheit",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/peakweek",
+  "landed": "/peakweek",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/sportmodul",
+  "landed": "/sportmodul",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/freigaben",
+  "landed": "/freigaben",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/einseiter",
+  "landed": "/einseiter",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/sportanalyse",
+  "landed": "/sportanalyse",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/belastung",
+  "landed": "/belastung",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/hinweise",
+  "landed": "/hinweise",
+  "overflow": 0,
+  "wide": "li. «Indicaciones»"
+ },
+ {
+  "route": "/profil",
+  "landed": "/profil",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/team/beitreten",
+  "landed": "/team/beitreten",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/preise",
+  "landed": "/preise",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/profil/import",
+  "landed": "/profil/import",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/impressum",
+  "landed": "/impressum",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/datenschutz",
+  "landed": "/datenschutz",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/nutzungsbedingungen",
+  "landed": "/nutzungsbedingungen",
+  "overflow": 0,
+  "wide": ""
+ },
+ {
+  "route": "/auftragsverarbeitung",
+  "landed": "/auftragsverarbeitung",
+  "overflow": 0,
+  "wide": ""
+ }
+]
