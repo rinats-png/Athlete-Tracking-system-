@@ -29,7 +29,7 @@ beide Referenzbilder erneut ansehen, dann die Aufgabenliste unten.
 | R2 | Hülle und gemeinsame Bausteine: AppShell, Kopf, Navigation mit 5 Positionen, ActionOrb, ScreenHeader, Panel, PhotoCard, Button, Row, Sheet | erledigt |
 | R3 | Sechs Referenzansichten: Heute, Training (Satz, Pause), Coach (`/woche`) — Hell und Dunkel, Bildvergleich | erledigt — `design/redesign/vergleich-hell.png`, `vergleich-dunkel.png`, Bilder in `nachher/` |
 | R4 | Übertragung auf alle 43 Bereiche, Landingpage, Druck | erledigt — vier Gruppen (A Training, B Diagnostik, C Gesundheit/Trainer, D Konto/Landing) in eigenen Worktrees, zusammengeführt; Belege `pruefung/belege-a…d.csv`, Bilder `nachher/a…d/`; Nachzug Designsystem e0c53da |
-| R5 | Abnahme: alle Routen beide Modi, Tests, Tabellen, Bericht | erledigt bis auf zwei Gruppen — 94/94 Routen und 23/25 Zusatzgruppen je Modus belegt (offen: Barrierearme Darstellung; blockiert: Kamera und Sensoren); Prüffälle Telefon 2066 grün / 0 rot / 3 übersprungen, Tablet und Desktop nach Korrekturen grün; Abschnitt «Abnahme» unten |
+| R5 | Abnahme: alle Routen beide Modi, Tests, Tabellen, Bericht | erledigt bis auf zwei Gruppen — 94/94 Routen und 23/25 Zusatzgruppen je Modus belegt (offen: Barrierearme Darstellung; blockiert: Kamera und Sensoren); Prüffälle Telefon 2066 grün / 0 rot / 3 übersprungen, Tablet und Desktop nach Korrekturen grün (R7: alle drei in einem Lauf belegt); Abschnitt «Abnahme» unten |
 | R6 | Visuelle Verfeinerung und Referenztreue (Ergänzungsauftrag 19.12.) | umgesetzt, Designfreigabe offen — Pakete G (Material, Heute, Woche, Ernährung), T (Timer, Training), L (Landing, Einstieg, Druck); Aufnahmen `design/redesign/r6/{g,t,l}/`, Abnahmebögen `r6/abnahme/`; Landing-Produktaufnahmen 780×1688 |
 | R7 | Bildarchitektur, Logo-Vergleich, Feinschliff, technische Abnahme (19.12.) | umgesetzt, Entscheidungen offen (Piloten-Kosten, Logo) — Abschnitt «R7» unten; Belege `design/redesign/r7/` |
 
@@ -231,7 +231,7 @@ R6-Aufnahmen mit «102.5» stammten von vor der Umstellung auf `formatAmount`.
 (`tests/coachToday.spec.ts`, ab 1024 px). Dabei gefunden und behoben: `/trainer/testtag` hatte zwei H1
 (Leerzustand), `/trainer/kiosk` keine (`EmptyState heading`).
 
-**Suiten:** volle Suite Telefon, Tablet, Desktop gegen den finalen Bau — Ergebnis wird hier nachgetragen.
+**Suiten** (volle Suite gegen den Bau von `d5a214a`, ein Lauf, 3 Worker, 32 min): Telefon 2076 grün / 10 übersprungen, Tablet 2077 / 9, Desktop 2065 / 21 — 6218 grün, 0 rot, 0 wackelig. Übersprungen sind Fälle, die nur für eine andere Breite gelten. `npm run lint` und `checkLocale` (alle Sprachen) grün.
 
 **Barrierefreiheit** (`mockups/r7-barriere.spec.ts`, Ergebnisse `design/redesign/r7/barriere/`; laufend geprüft
 in `tests/a11yStruktur.spec.ts`):
