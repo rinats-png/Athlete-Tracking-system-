@@ -179,8 +179,9 @@ export function TestDayDetailScreen() {
             const state = progress.find((p) => p.slug === station.slug)
             const done = state != null && state.planned > 0 && state.measured === state.planned
             return (
-              <li key={station.slug} className="flex items-center justify-between gap-3 px-4 py-3">
-                <div>
+              <li key={station.slug} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+                {/* Auf dem Telefon rutschen die Knöpfe unter den Namen, statt die Zeile zu sprengen. */}
+                <div className="min-w-0 flex-1 basis-48">
                   <p className="text-[14px] font-medium">
                     <span className="readout mr-2">{station.number}</span>
                     {pick(getTest(station.slug)?.name, locale) ?? station.slug}

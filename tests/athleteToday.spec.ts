@@ -105,7 +105,12 @@ test('Bildschirm: Heute zeigt Veränderung, Lücke und nächsten Test; ohne Rohs
   expect(text).not.toMatch(/\b(bereit|Risiko|Streak)\b/i)
   expect(text).not.toMatch(/\d\s?% bereit/)
   const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
-  for (const label of ['Heute', 'Leistung', 'Schnellaktionen öffnen', 'Fuel', 'Profil']) await expect(nav.getByRole('button', { name: label })).toBeVisible()
+  // Telefon und Tablet: das Dock nach Vorlage, Schnellaktion in der Mitte.
+  // Ab lg übernimmt die Kopfzeile; die Schnellaktion steht dort neben der Suche.
+  const wide = (page.viewportSize()?.width ?? 0) >= 1024
+  const labels = wide ? ['Heute', 'Test', 'Training', 'Leistung', 'Fuel', 'Mehr'] : ['Heute', 'Leistung', 'Schnellaktionen öffnen', 'Fuel', 'Profil']
+  for (const label of labels) await expect(nav.getByRole('button', { name: label })).toBeVisible()
+  if (wide) await expect(page.getByRole('banner').getByRole('button', { name: 'Schnellaktionen öffnen' })).toBeVisible()
 })
 
 test('Bildschirm: Leistung zeigt Datenbasis, Dimensionen und die vier Karten, ohne Gesamtwert', async ({ page }) => {

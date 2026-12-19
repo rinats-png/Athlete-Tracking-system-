@@ -217,4 +217,14 @@
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+
+  /* Im Druck blendet nichts: ein Übergang startet aus dem Bildschirmzustand,
+     und ein Ausdruck in diesem Moment stünde mit Zwischentönen auf dem
+     Papier (die Schrift des body blendet am Bildschirm 0,5 s). */
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }

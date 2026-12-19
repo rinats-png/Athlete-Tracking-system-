@@ -172,6 +172,33 @@ test.describe('Performance Orb', () => {
     expect(collisions, 'diese Beschriftungen liegen übereinander').toEqual([])
     await context.close()
   })
+
+  /*
+   * «Kampfausdauer» ragte links, «Schnellkraft» rechts über die Zeichenfläche
+   * und wurde abgeschnitten. Jede Beschriftung liegt ganz in der Fläche — auch
+   * in den Sprachen mit den längsten Wörtern.
+   */
+  for (const lang of ['de', 'fr', 'nl'] as const) {
+    test(`keine Achsenbeschriftung wird am Rand abgeschnitten (${lang})`, async ({ browser }) => {
+      const context = await browser.newContext({ reducedMotion: 'reduce' })
+      const page = await context.newPage()
+      await openDemo(page)
+      await page.evaluate((l) => localStorage.setItem('kydon.locale', l), lang)
+      await page.goto('/uebersicht', { waitUntil: 'domcontentloaded' })
+      await page.locator('[data-orb-label]').first().waitFor()
+      await page.waitForTimeout(300)
+      const cut = await page.evaluate(() => {
+        const svg = document.querySelector('[data-orb-label]')!.closest('svg')!
+        const vb = svg.viewBox.baseVal
+        return [...svg.querySelectorAll<SVGTextElement>('[data-orb-label]')]
+          .map((el) => ({ name: el.textContent ?? '', b: el.getBBox() }))
+          .filter(({ b }) => b.x < vb.x || b.x + b.width > vb.x + vb.width)
+          .map(({ name }) => name)
+      })
+      expect(cut, 'diese Beschriftungen ragen über die Zeichenfläche').toEqual([])
+      await context.close()
+    })
+  }
 })
 
 /**
@@ -392,5 +419,27 @@ test('Leiste: jeder Eintrag führt auf seine eigene Adresse, für Athlet und Tra
     expect(items).toHaveLength(4)
     expect(items.at(-1)!.path, 'Profil rechts, mit Zugang zu Mehr').toBe('/profil')
     expect(items.at(-1)!.alsoMatches).toContain('/mehr')
+  }
+})
+
+test.describe('Aktionsfläche als Verlauf', () => {
+  /*
+   * --k-action ist ein Verlauf, keine Farbe. Als background-color gesetzt
+   * (bg-[var(--k-action)]) ist er ungültig und die Fläche durchsichtig — die
+   * gewählte Stufe einer Skala sah dann aus wie keine, im Dunkeln stand
+   * dunkle Schrift auf dunklem Glas.
+   */
+  for (const scheme of ['light', 'dark'] as const) {
+    test(`die gewählte Stufe der Tagebuchskala trägt den Verlauf (${scheme})`, async ({ page }) => {
+      await openDemo(page)
+      await page.emulateMedia({ colorScheme: scheme })
+      await page.evaluate((s) => localStorage.setItem('kydon.theme', s), scheme)
+      await page.goto('/tagebuch', { waitUntil: 'domcontentloaded' })
+      const step = page.getByTestId('diary-focus').getByRole('radio', { name: /: 3$/ })
+      if ((await step.getAttribute('aria-checked')) !== 'true') await step.click()
+      await expect(step).toHaveAttribute('aria-checked', 'true')
+      const bg = await step.evaluate((el) => getComputedStyle(el).backgroundImage)
+      expect(bg).toContain('gradient')
+    })
   }
 })

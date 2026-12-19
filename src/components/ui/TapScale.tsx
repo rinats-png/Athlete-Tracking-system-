@@ -60,7 +60,7 @@ export function TapScale({
               className={cn(
                 'readout min-h-11 rounded-[var(--radius-sm)] border text-[15px] transition-colors duration-[var(--motion-fast)]',
                 selected
-                  ? 'border-transparent bg-[var(--k-action)] text-[var(--k-action-ink)]'
+                  ? 'border-transparent [background:var(--k-action)] text-[var(--k-action-ink)] shadow-[inset_0_1px_0_var(--glass-edge)]'
                   : 'border-glass-border bg-glass-strong text-ink-secondary hover:border-line-strong',
               )}
             >

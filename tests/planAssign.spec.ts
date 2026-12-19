@@ -227,6 +227,7 @@ test.describe('Zuweisung: Trainer', () => {
 
 test.describe('Trainer: Plan-Tab', () => {
   test('mit Trainingsbereich erreicht der Trainer den Plan über Profil → Mehr, und der Hub verlinkt auf das Zuweisen', async ({ page }) => {
+    test.skip((page.viewportSize()?.width ?? 0) >= 1024, 'der Weg Profil → Mehr gehört zur Leiste; ab lg steht Training direkt in der Kopfzeile')
     await signedIn(page, {})
     await openDemo(page)
     await page.evaluate(() => {

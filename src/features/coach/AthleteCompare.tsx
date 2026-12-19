@@ -11,7 +11,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { compareOnAxes, compareOnTest, comparableTests } from '@/domain/groupCompare'
 import type { TestComparison } from '@/domain/groupCompare'
-import { axisById } from '@/data/profileAxes'
+import { axisLabel } from '@/data/profileAxes'
 import { formatDate, formatMeasurement } from '@/lib/format'
 import type { AppLocale } from '@/types/domain'
 import { pick } from '@/i18n/pick'
@@ -124,7 +124,7 @@ export function AthleteCompare() {
                 <tbody>
                   {axes.map((axis) => (
                     <tr key={axis.axisId} className="border-b border-line/60">
-                      <td className="px-3 py-2">{pick(axisById(axis.axisId)?.name, locale) ?? axis.axisId}</td>
+                      <td className="px-3 py-2">{axisLabel(axis.axisId, t, locale)}</td>
                       {axis.scores.map((s) => (
                         <td key={s.athleteId} className="px-3 py-2">
                           {s.score == null ? (

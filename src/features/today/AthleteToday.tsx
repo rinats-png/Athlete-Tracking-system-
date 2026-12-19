@@ -107,9 +107,9 @@ function TodayWithData() {
         </p>
       </header>
 
-      <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
         {/* Die eine große Aktion: die Einheit des Tages als Fokuskarte. */}
-        <div data-testid="today-session" className="lg:col-span-2">
+        <div data-testid="today-session" className="md:col-span-2">
           {plan?.open ? (
             <TodayFocus
               testId="today-start"
@@ -143,7 +143,7 @@ function TodayWithData() {
         </div>
 
         {/* Ring neben drei Messzeilen (≈ 53 : 47) — nur vorhandene Werte. */}
-        <div className="lg:col-span-2">
+        <div className="md:col-span-2">
           <TodayRingStack
             ring={{
               fraction: today.coverage && today.coverage.total > 0 ? today.coverage.measured / today.coverage.total : null,
@@ -160,20 +160,20 @@ function TodayWithData() {
           />
         </div>
 
-        <div className="lg:col-span-2">
+        <div className="md:col-span-2">
           <TodayWeek strip={strip} />
         </div>
 
-        <div className="lg:col-span-2">
+        <div className="md:col-span-2">
           <Suspense fallback={quickFallback('')}>
             <QuickStarts />
           </Suspense>
         </div>
 
-        {/* Veränderungen: eine Zeile je Test, der Messfehler als Etikett; antippen erklärt. */}
+        {/* Veränderungen: eine Zeile je Test, der Messfehler als Etikett; antippen erklärt.
+            Ab Tablet teilen sie sich die Zeile mit dem Check-in. */}
         <RowGroup
           testId="today-changes"
-          className="lg:col-span-2"
           title={t('athleteToday.changes.title')}
           action={<Link to="/verlauf" className="inline-flex min-h-11 items-center text-[14px] text-accent-text">{t('athleteToday.changes.all')}</Link>}
         >
@@ -208,10 +208,10 @@ function TodayWithData() {
           )}
         </RowGroup>
 
-        <CheckInPanel className="lg:col-span-2" />
+        <CheckInPanel />
 
         {/* Als Nächstes: verpasst, nächste Einheit, nächster Test, größte Lücke, Woche — als Zeilen. */}
-        <RowGroup testId="today-timeline" className="lg:col-span-2" title={t('athleteToday.nextTitle')}>
+        <RowGroup testId="today-timeline" className="md:col-span-2" title={t('athleteToday.nextTitle')}>
           {plan?.missed && (
             <Row
               to="/plan/kalender"

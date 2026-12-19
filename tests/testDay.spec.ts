@@ -98,6 +98,9 @@ test.describe('Testtag im Bildschirm', () => {
     await page.getByRole('link', { name: 'Öffnen' }).first().click()
     await expect(page.getByRole('heading', { name: 'Vereinstest' })).toBeVisible()
     await expect(page.getByText('Laufplan')).toBeVisible()
+    // Die Stationszeile sprengte die Seite (Knopf ohne Umbruch neben dem Namen).
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+    expect(over, 'kein seitliches Überlaufen').toBeLessThanOrEqual(0)
 
     // Aus dem Testtag heraus steht die Station schon fest — wer sie an der
     // Station erneut heraussuchen müsste, greift daneben.

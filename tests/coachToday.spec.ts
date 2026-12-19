@@ -95,8 +95,14 @@ test('Bildschirm: Trainer sieht Heute mit Teamstatus, Priorität und sechs Berei
   await asCoach(page)
   const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
   // Dock nach Vorlage: fünf Positionen; Testtag über das Plus, alles Weitere über Profil → Mehr.
-  await expect(nav.getByRole('button')).toHaveCount(5)
-  for (const label of ['Heute', 'Athleten', 'Schnellaktionen öffnen', 'Team', 'Profil']) await expect(nav.getByRole('button', { name: label })).toBeVisible()
+  // Ab lg gibt es das Dock nicht — dort steht die Schnellaktion in der Kopfzeile.
+  if ((page.viewportSize()?.width ?? 0) < 1024) {
+    await expect(nav.getByRole('button')).toHaveCount(5)
+    for (const label of ['Heute', 'Athleten', 'Schnellaktionen öffnen', 'Team', 'Profil']) await expect(nav.getByRole('button', { name: label })).toBeVisible()
+  } else {
+    await expect(nav.getByRole('button', { name: 'Heute' })).toBeVisible()
+    await expect(page.getByRole('banner').getByRole('button', { name: 'Schnellaktionen öffnen' })).toBeVisible()
+  }
   const nums = await Promise.all(['current', 'review', 'overdue'].map(async (k) => Number(await page.getByTestId(`status-${k}`).locator('.readout').innerText())))
   expect(nums.reduce((a, b) => a + b, 0)).toBe(5)
   await expect(page.getByTestId('today-priority')).toBeVisible()
@@ -108,6 +114,7 @@ test('Bildschirm: Trainer sieht Heute mit Teamstatus, Priorität und sechs Berei
 })
 
 test('Bildschirm: Team, Profil → Mehr, Testtag (Plus) und Athleten sind über die Leiste erreichbar', async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) >= 1024, 'die schwebende Leiste gibt es erst unter lg; darüber übernimmt die Kopfzeile')
   await asCoach(page)
   const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
   await nav.getByRole('button', { name: 'Team' }).click()
@@ -140,6 +147,7 @@ test('Bildschirm: kein seitliches Überlaufen, hell und dunkel', async ({ page }
 })
 
 test('Athleten sehen die fünf Positionen der Vorlage in der Leiste', async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) >= 1024, 'die schwebende Leiste gibt es erst unter lg; darüber übernimmt die Kopfzeile')
   await openDemo(page)
   await expect(page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button')).toHaveCount(5)
 })

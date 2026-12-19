@@ -28,6 +28,7 @@ test('Tippen auf «Fuel» öffnet den Bereich; von dort geht es zur Ernährung u
 })
 
 test('die Leiste passt in die Breite, fünf Positionen mit Trefferflächen ab 44 px', async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) >= 1024, 'die schwebende Leiste gibt es erst unter lg; darüber übernimmt die Kopfzeile')
   await openDemo(page)
   const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
   const box = await nav.boundingBox()

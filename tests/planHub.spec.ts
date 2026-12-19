@@ -35,6 +35,7 @@ const seed = (page: import('@playwright/test').Page, withSession: boolean) =>
 
 test.describe('Bildschirm', () => {
   test('Training ist über Profil → Mehr erreichbar (Dock mit fünf Positionen), Antippen öffnet den Hub', async ({ page }) => {
+    test.skip((page.viewportSize()?.width ?? 0) >= 1024, 'der Weg Profil → Mehr gehört zur Leiste; ab lg steht Training direkt in der Kopfzeile')
     await openDemo(page)
     const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
     await nav.getByRole('button', { name: 'Profil' }).click()
