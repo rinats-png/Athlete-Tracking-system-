@@ -313,7 +313,7 @@ function FunnelPanel({ range, names }: { range: Range; names: string[] }) {
 
         <ol className="flex flex-wrap items-center gap-2 text-[12px]">
           {steps.map((s, i) => (
-            <li key={`${s}-${i}`} className="flex items-center gap-1 border border-line px-2 py-1 font-mono">
+            <li key={`${s}-${i}`} className="flex items-center gap-1 rounded-pill border border-line px-2.5 py-1 font-mono">
               <span>
                 {i + 1}. {s}
               </span>

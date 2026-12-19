@@ -57,7 +57,7 @@ export function SensitiveConsentField({
   const { t } = useTranslation()
   const kind: SensitiveConsentKind = role === 'coach' ? 'coach' : 'self'
   return (
-    <fieldset className="border border-line px-3 py-3 text-[12px] leading-relaxed" data-testid="sensitive-consent-field">
+    <fieldset className="rounded-[var(--radius-sm)] border border-line px-3.5 py-3 text-[13px] leading-relaxed" data-testid="sensitive-consent-field">
       <legend className="label-tag px-1">{t('sensitiveConsent.title')}</legend>
       <Explanation kind={kind} />
       <label className="mt-2 flex min-h-11 items-start gap-3 text-[13px] text-ink">

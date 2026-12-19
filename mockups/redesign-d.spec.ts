@@ -63,19 +63,26 @@ for (const theme of ['light', 'dark'] as const) {
     await page.getByRole('heading', { level: 1 }).first().waitFor()
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
     await shot(page, '01-anmeldung', theme)
-    const reg = page.getByRole('button', { name: /Registrieren|Konto anlegen/ }).first()
+    await page.locator('[data-state="formed"]').waitFor()
+    const reg = page.getByRole('tab', { name: 'Konto anlegen' })
     if (await reg.count()) {
       await reg.click()
       await shot(page, '02-registrierung', theme)
     }
-    // Intro-Sequenz (reduzierte Bewegung)
+    // Intro-Sequenz — mit Bewegung, sonst endet sie sofort
+    await page.emulateMedia({ colorScheme: theme, reducedMotion: 'no-preference' })
     await gate(page, theme, { account: true, intro: true })
-    await page.waitForTimeout(400)
+    await page.getByRole('dialog').first().waitFor()
+    await page.waitForTimeout(2600)
     await shot(page, '03-intro', theme)
+    await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
     // Bestandswahl
     await gate(page, theme, { account: true })
     await page.getByRole('button', { name: /Eigenen Bestand anlegen/ }).waitFor()
     await shot(page, '04-bestandswahl', theme)
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await shot(page, '04b-bestandswahl-desktop', theme)
+    await page.setViewportSize({ width: 390, height: 844 })
     // Einstieg (Onboarding)
     await page.getByRole('button', { name: /Eigenen Bestand anlegen/ }).click()
     await page.getByRole('heading', { level: 1 }).first().waitFor()
@@ -109,6 +116,8 @@ for (const theme of ['light', 'dark'] as const) {
       ['/suche', '17-suche'],
       ['/impressum', '19-impressum'],
       ['/datenschutz', '20-datenschutz'],
+      ['/nutzungsbedingungen', '20b-nutzungsbedingungen'],
+      ['/auftragsverarbeitung', '20c-auftragsverarbeitung'],
     ]
     for (const [path, name] of views) {
       await page.goto(path, { waitUntil: 'domcontentloaded' })

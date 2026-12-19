@@ -65,7 +65,7 @@ export function BrandingSettings() {
               <img
                 src={data.branding.logoDataUrl}
                 alt={t('report.logoAlt')}
-                className="max-h-11 max-w-[120px] border border-line object-contain"
+                className="max-h-11 max-w-[120px] rounded-[var(--radius-xs)] border border-line object-contain"
               />
             ) : (
               <span className="text-[13px] text-ink-muted">{t('report.noLogo')}</span>

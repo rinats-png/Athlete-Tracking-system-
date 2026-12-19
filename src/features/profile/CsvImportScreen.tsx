@@ -90,7 +90,7 @@ export function CsvImportScreen() {
       <Panel>
         <PanelHeader title={t('csvImport.step1')} note={t('csvImport.step1Hint')} />
         <div className="px-4 py-4">
-          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-[14px]">
+          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill border border-glass-border bg-glass-strong px-4 text-[15px] font-medium shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--focus)] hover:bg-surface-raised">
             <Upload size={16} aria-hidden />
             <span>{t('csvImport.choose')}</span>
             <input
@@ -127,7 +127,7 @@ export function CsvImportScreen() {
                 <label className="flex items-center gap-2">
                   <span className="sr-only">{t('csvImport.roleOf', { column: header })}</span>
                   <select
-                    className="min-h-11 border border-line bg-surface px-2 text-[13px]"
+                    className="min-h-11 rounded-[var(--radius-sm)] border border-line bg-surface-raised px-2 text-[13px]"
                     value={
                       roles[index]?.kind === 'test'
                         ? (roles[index] as { slug: string }).slug
