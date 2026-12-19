@@ -2070,7 +2070,16 @@
     },
     "confidenceLabel": "Datagrunnlag",
     "coverageLabel": "Kjernetester",
-    "nextTitle": "Neste"
+    "nextTitle": "Neste",
+    "hero": {
+      "ready": "Din oversikt for i dag.",
+      "focus": "I fokus i dag",
+      "weekTitle": "Din uke",
+      "weekCount": "{{done}} / {{planned}} økter",
+      "weekCountNoPlan": "{{done}} økter",
+      "activeMinutes": "min aktiv denne uken",
+      "start": "Start økten"
+    }
   },
   "performance": {
     "confidence": "Datapålitelighet: {{level}}",

@@ -2070,7 +2070,16 @@
     },
     "confidenceLabel": "Databasis",
     "coverageLabel": "Kerntests",
-    "nextTitle": "Hierna"
+    "nextTitle": "Hierna",
+    "hero": {
+      "ready": "Je overzicht voor vandaag.",
+      "focus": "Vandaag in focus",
+      "weekTitle": "Jouw week",
+      "weekCount": "{{done}} / {{planned}} trainingen",
+      "weekCountNoPlan": "{{done}} trainingen",
+      "activeMinutes": "min actief deze week",
+      "start": "Training starten"
+    }
   },
   "performance": {
     "confidence": "Betrouwbaarheid van de gegevens: {{level}}",

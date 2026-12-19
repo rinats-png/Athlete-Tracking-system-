@@ -2913,6 +2913,17 @@
       "none": "Ingen test overskredet.",
       "days_one": "{{count}} dag overskredet",
       "days_other": "{{count}} dage overskredet"
+    },
+    "coach": {
+      "segWeek": "Uge",
+      "segNutrition": "Ernæring",
+      "segTraining": "Træning",
+      "segInsights": "Indsigter",
+      "balance": "Din ugestatus",
+      "checkins": "Check-in {{count}} af 7 dage",
+      "results": "{{count}} nye målinger",
+      "ring": "Check-ins",
+      "due": "Forfalden"
     }
   },
   "kiosk": {
@@ -4253,7 +4264,11 @@
     "gearAll": "Alle erstatninger virker med dit udstyr.",
     "gearHidden_one": "{{count}} erstatning skjult, udstyr mangler.",
     "gearHidden_other": "{{count}} erstatninger skjult, udstyr mangler.",
-    "gearClear": "Ryd valg"
+    "gearClear": "Ryd valg",
+    "stage": {
+      "set": "Sæt",
+      "weight": "Vægt"
+    }
   },
   "fit": {
     "match": "Passer til {{sport}}",

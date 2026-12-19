@@ -2070,7 +2070,16 @@
     },
     "confidenceLabel": "Dataunderlag",
     "coverageLabel": "Kärntester",
-    "nextTitle": "Härnäst"
+    "nextTitle": "Härnäst",
+    "hero": {
+      "ready": "Din översikt för i dag.",
+      "focus": "I fokus i dag",
+      "weekTitle": "Din vecka",
+      "weekCount": "{{done}} / {{planned}} pass",
+      "weekCountNoPlan": "{{done}} pass",
+      "activeMinutes": "min aktiv den här veckan",
+      "start": "Starta passet"
+    }
   },
   "performance": {
     "confidence": "Datatillförlitlighet: {{level}}",

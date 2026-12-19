@@ -2913,6 +2913,17 @@
       "none": "Geen test achterstallig.",
       "days_one": "{{count}} dag achterstallig",
       "days_other": "{{count}} dagen achterstallig"
+    },
+    "coach": {
+      "segWeek": "Week",
+      "segNutrition": "Voeding",
+      "segTraining": "Training",
+      "segInsights": "Inzichten",
+      "balance": "Jouw weekbalans",
+      "checkins": "Check-in op {{count}} van 7 dagen",
+      "results": "{{count}} nieuwe metingen",
+      "ring": "Check-ins",
+      "due": "Gepland"
     }
   },
   "kiosk": {
@@ -4253,7 +4264,11 @@
     "gearAll": "Alle vervangers werken met je materiaal.",
     "gearHidden_one": "{{count}} vervanger verborgen, materiaal ontbreekt.",
     "gearHidden_other": "{{count}} vervangers verborgen, materiaal ontbreekt.",
-    "gearClear": "Selectie wissen"
+    "gearClear": "Selectie wissen",
+    "stage": {
+      "set": "Set",
+      "weight": "Gewicht"
+    }
   },
   "fit": {
     "match": "Past bij {{sport}}",

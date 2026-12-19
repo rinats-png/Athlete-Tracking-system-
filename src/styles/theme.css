@@ -136,6 +136,13 @@
   --k-scale: 0.085;
   --k-reflex: transparent;
   --k-mark: #9ACF61;
+  /* Landschaft hinter «Heute» (Rückfall ohne Foto): Morgenlicht. */
+  --k-sky-1: #F1E4D6;
+  --k-sky-2: #F6F1EA;
+  --k-sun: #FFE3BC;
+  --k-ridge-1: #B8B0A4;
+  --k-ridge-2: #E7E5E1;
+  --k-ridge-lit: #F4CF9F;
 
   /* Hintergrund: ruhiger, durchgehender Lichtverlauf. */
   --atmo:
@@ -240,6 +247,12 @@
     --k-scale: 0.23;
     --k-reflex: rgb(122 62 78 / 0.55);
   --k-mark: #FFC43D;
+  --k-sky-1: #2E2D30;
+  --k-sky-2: #25262B;
+  --k-sun: #B9784D;
+  --k-ridge-1: #3D3634;
+  --k-ridge-2: #1F2126;
+  --k-ridge-lit: #D08A57;
     --shadow-hue: 7 10 12;
     --atmo:
       radial-gradient(110% 55% at 80% -8%, rgb(168 154 142 / 0.16), transparent 65%),
@@ -317,6 +330,12 @@
   --k-scale: 0.23;
   --k-reflex: rgb(122 62 78 / 0.55);
   --k-mark: #FFC43D;
+  --k-sky-1: #2E2D30;
+  --k-sky-2: #25262B;
+  --k-sun: #B9784D;
+  --k-ridge-1: #3D3634;
+  --k-ridge-2: #1F2126;
+  --k-ridge-lit: #D08A57;
   --shadow-hue: 7 10 12;
   --atmo:
     radial-gradient(110% 55% at 80% -8%, rgb(168 154 142 / 0.16), transparent 65%),
@@ -1240,4 +1259,23 @@ h1.font-display, h2.font-display { letter-spacing: -0.02em; }
 @media print {
   .k-shell,.k-glass,.k-sculpt { background:white; color:black; box-shadow:none; }
   .k-curve,.k-sculpt::before { display:none; }
+}
+
+/* Fokuskarte auf «Heute»: Text links, runde Starttaste rechts unten im
+   geschützten Bereich (Vorlage). Ersetzt den Platzhalter-Innenabstand der
+   allgemeinen .k-sculpt. */
+.today-focus { padding: 22px 22px 20px 22px; }
+
+/* Vollbild-Bühnen des Trainings (Satz, Pause, Uhr, Lauf): Hintergrund und
+   Schrift des Modus — Sand bzw. Graphit wie die App, nicht mehr immer dunkel. */
+.k-scene { background: var(--k-field); color: var(--ink); }
+/* Freier Ring der Vorlage: rund 80 % der Breite, optische Mitte bei etwa
+   36 % der Höhe; Inhalt in der Mitte, Bogen dahinter. */
+.k-stage-ring {
+  position: relative; display: grid; place-items: center; isolation: isolate;
+  inline-size: min(80vw, 340px, 48dvh); aspect-ratio: 1; margin-inline: auto;
+}
+.k-stage-ring .k-value { font-size: clamp(56px, min(19vw, 12dvh), 84px); }
+@media (orientation: landscape) and (max-height: 540px) {
+  .k-stage-ring { inline-size: min(70vh, 46vw); }
 }

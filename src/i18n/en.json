@@ -2070,7 +2070,16 @@
     },
     "confidenceLabel": "Data basis",
     "coverageLabel": "Core tests",
-    "nextTitle": "Up next"
+    "nextTitle": "Up next",
+    "hero": {
+      "ready": "Your overview for today.",
+      "focus": "Today’s focus",
+      "weekTitle": "Your week",
+      "weekCount": "{{done}} / {{planned}} sessions",
+      "weekCountNoPlan": "{{done}} sessions",
+      "activeMinutes": "min active this week",
+      "start": "Start session"
+    }
   },
   "performance": {
     "confidence": "Data confidence: {{level}}",

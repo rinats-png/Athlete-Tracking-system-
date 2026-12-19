@@ -2070,7 +2070,16 @@
     },
     "confidenceLabel": "Base de datos",
     "coverageLabel": "Tests clave",
-    "nextTitle": "A continuación"
+    "nextTitle": "A continuación",
+    "hero": {
+      "ready": "Tu resumen de hoy.",
+      "focus": "Hoy en foco",
+      "weekTitle": "Tu semana",
+      "weekCount": "{{done}} / {{planned}} sesiones",
+      "weekCountNoPlan": "{{done}} sesiones",
+      "activeMinutes": "min activos esta semana",
+      "start": "Iniciar sesión de entrenamiento"
+    }
   },
   "performance": {
     "confidence": "Fiabilidad de los datos: {{level}}",

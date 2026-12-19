@@ -2070,7 +2070,16 @@
     },
     "confidenceLabel": "Base de données",
     "coverageLabel": "Tests clés",
-    "nextTitle": "À suivre"
+    "nextTitle": "À suivre",
+    "hero": {
+      "ready": "Ton aperçu du jour.",
+      "focus": "Au programme aujourd’hui",
+      "weekTitle": "Ta semaine",
+      "weekCount": "{{done}} / {{planned}} séances",
+      "weekCountNoPlan": "{{done}} séances",
+      "activeMinutes": "min d’activité cette semaine",
+      "start": "Démarrer la séance"
+    }
   },
   "performance": {
     "confidence": "Fiabilité des données : {{level}}",

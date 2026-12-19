@@ -2913,6 +2913,17 @@
       "none": "Inget test försenat.",
       "days_one": "{{count}} dag försenad",
       "days_other": "{{count}} dagar försenad"
+    },
+    "coach": {
+      "segWeek": "Vecka",
+      "segNutrition": "Kost",
+      "segTraining": "Träning",
+      "segInsights": "Insikter",
+      "balance": "Din veckobalans",
+      "checkins": "Check-in {{count}} av 7 dagar",
+      "results": "{{count}} nya mätningar",
+      "ring": "Check-ins",
+      "due": "Förfallen"
     }
   },
   "kiosk": {
@@ -4253,7 +4264,11 @@
     "gearAll": "Alla ersättningar fungerar med din utrustning.",
     "gearHidden_one": "{{count}} ersättning dold, utrustning saknas.",
     "gearHidden_other": "{{count}} ersättningar dolda, utrustning saknas.",
-    "gearClear": "Rensa val"
+    "gearClear": "Rensa val",
+    "stage": {
+      "set": "Set",
+      "weight": "Vikt"
+    }
   },
   "fit": {
     "match": "Passar {{sport}}",

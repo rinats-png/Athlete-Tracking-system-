@@ -2913,6 +2913,17 @@
       "none": "Ingen test forfalt.",
       "days_one": "{{count}} dag forfalt",
       "days_other": "{{count}} dager forfalt"
+    },
+    "coach": {
+      "segWeek": "Uke",
+      "segNutrition": "Ernæring",
+      "segTraining": "Trening",
+      "segInsights": "Innsikt",
+      "balance": "Din ukesbalanse",
+      "checkins": "Innsjekk {{count}} av 7 dager",
+      "results": "{{count}} nye målinger",
+      "ring": "Innsjekker",
+      "due": "Forfalt"
     }
   },
   "kiosk": {
@@ -4253,7 +4264,11 @@
     "gearAll": "Alle erstatninger fungerer med utstyret ditt.",
     "gearHidden_one": "{{count}} erstatning skjult, utstyr mangler.",
     "gearHidden_other": "{{count}} erstatninger skjult, utstyr mangler.",
-    "gearClear": "Fjern valg"
+    "gearClear": "Fjern valg",
+    "stage": {
+      "set": "Sett",
+      "weight": "Vekt"
+    }
   },
   "fit": {
     "match": "Passer for {{sport}}",

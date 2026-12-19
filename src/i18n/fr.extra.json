@@ -2913,6 +2913,17 @@
       "none": "Aucun test en retard.",
       "days_one": "{{count}} jour de retard",
       "days_other": "{{count}} jours de retard"
+    },
+    "coach": {
+      "segWeek": "Semaine",
+      "segNutrition": "Nutrition",
+      "segTraining": "Entraînement",
+      "segInsights": "Indications",
+      "balance": "Ton bilan de la semaine",
+      "checkins": "Check-in {{count}} jours sur 7",
+      "results": "{{count}} nouvelles mesures",
+      "ring": "Check-ins",
+      "due": "À faire"
     }
   },
   "kiosk": {
@@ -4253,7 +4264,11 @@
     "gearAll": "Tous les remplacements fonctionnent avec ton matériel.",
     "gearHidden_one": "{{count}} remplacement masqué, matériel manquant.",
     "gearHidden_other": "{{count}} remplacements masqués, matériel manquant.",
-    "gearClear": "Effacer la sélection"
+    "gearClear": "Effacer la sélection",
+    "stage": {
+      "set": "Série",
+      "weight": "Charge"
+    }
   },
   "fit": {
     "match": "Adapté à : {{sport}}",

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Search } from 'lucide-react'
@@ -30,6 +31,15 @@ export function AppHeader({
   items?: readonly NavItem[]
 }) {
   const { t } = useTranslation()
+  // Oben liegt die Kopfzeile durchsichtig über der Landschaft (Vorlage);
+  // erst beim Scrollen bekommt sie einen gedeckten Grund.
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   // Sichere Bereiche: als installierte App läuft die Seite unter die
   // Statusleiste und — im Querformat — unter die abgerundeten Ecken und die
@@ -37,7 +47,8 @@ export function AppHeader({
   // und der Athletenumschalter halb hinter der Notch.
   return (
     <header
-      className="sticky top-0 z-20 bg-[color-mix(in_oklab,var(--plane)_78%,transparent)] pt-[env(safe-area-inset-top)] backdrop-blur-md"
+      data-scrolled={scrolled || undefined}
+      className={cn('sticky top-0 z-20 pt-[env(safe-area-inset-top)] transition-[background-color,box-shadow] duration-[var(--motion-fast)]', scrolled ? 'bg-[color-mix(in_oklab,var(--plane)_86%,transparent)] shadow-[0_1px_0_var(--line)] backdrop-blur-md' : 'bg-transparent')}
     >
       <div className="mx-auto flex max-w-6xl items-center gap-3 py-2.5 pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]">
         <Wordmark />

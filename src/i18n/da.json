@@ -2070,7 +2070,16 @@
     },
     "confidenceLabel": "Datagrundlag",
     "coverageLabel": "Kernetests",
-    "nextTitle": "Det næste"
+    "nextTitle": "Det næste",
+    "hero": {
+      "ready": "Dit overblik for i dag.",
+      "focus": "I fokus i dag",
+      "weekTitle": "Din uge",
+      "weekCount": "{{done}} / {{planned}} træninger",
+      "weekCountNoPlan": "{{done}} træninger",
+      "activeMinutes": "min aktiv denne uge",
+      "start": "Start træning"
+    }
   },
   "performance": {
     "confidence": "Datapålidelighed: {{level}}",

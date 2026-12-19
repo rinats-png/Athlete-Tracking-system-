@@ -2913,6 +2913,17 @@
       "none": "Kein Test überfällig.",
       "days_one": "{{count}} Tag überfällig",
       "days_other": "{{count}} Tage überfällig"
+    },
+    "coach": {
+      "segWeek": "Woche",
+      "segNutrition": "Ernährung",
+      "segTraining": "Training",
+      "segInsights": "Hinweise",
+      "balance": "Deine Wochenbilanz",
+      "checkins": "{{count}} von 7 Tagen mit Check-in",
+      "results": "{{count}} neue Messungen",
+      "ring": "Check-ins",
+      "due": "Fällig"
     }
   },
   "kiosk": {
@@ -4253,7 +4264,11 @@
     "gearAll": "Alle Ersatzübungen gehen mit deinen Geräten.",
     "gearHidden_one": "{{count}} Ersatzübung ausgeblendet, das Gerät fehlt.",
     "gearHidden_other": "{{count}} Ersatzübungen ausgeblendet, das Gerät fehlt.",
-    "gearClear": "Auswahl aufheben"
+    "gearClear": "Auswahl aufheben",
+    "stage": {
+      "set": "Satz",
+      "weight": "Gewicht"
+    }
   },
   "fit": {
     "match": "Passt zu {{sport}}",

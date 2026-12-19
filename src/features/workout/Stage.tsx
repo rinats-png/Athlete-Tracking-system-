@@ -85,7 +85,7 @@ export function LockLayer({ onUnlock }: { onUnlock: () => void }) {
   const { t } = useTranslation()
   return (
     <div className="fixed inset-0 z-[85] flex items-end justify-center px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]" data-testid="stage-lock" onPointerDown={(e) => e.stopPropagation()}>
-      <HoldButton onDone={onUnlock} testId="stage-unlock" className="flex min-h-13 w-full max-w-md items-center justify-center rounded-pill bg-black/45 px-5 text-[15px] font-semibold text-white backdrop-blur">
+      <HoldButton onDone={onUnlock} testId="stage-unlock" className="flex min-h-13 w-full max-w-md items-center justify-center rounded-pill border border-glass-border bg-glass-strong px-5 text-[15px] font-semibold text-ink shadow-[var(--elev-2)] backdrop-blur">
         <span className="inline-flex items-center gap-2"><Lock size={16} aria-hidden />{t('stage.locked')}</span>
       </HoldButton>
     </div>
@@ -96,7 +96,7 @@ export function LockLayer({ onUnlock }: { onUnlock: () => void }) {
 export function LockButton({ onLock }: { onLock: () => void }) {
   const { t } = useTranslation()
   return (
-    <button type="button" onClick={onLock} aria-label={t('stage.lock')} data-testid="stage-lock-btn" className="grid size-11 place-items-center rounded-full bg-black/25">
+    <button type="button" onClick={onLock} aria-label={t('stage.lock')} data-testid="stage-lock-btn" className="grid size-11 place-items-center rounded-full border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)]">
       <Unlock size={18} aria-hidden />
     </button>
   )
@@ -108,7 +108,7 @@ export function Segments({ total, done, current, className }: { total: number; d
   return (
     <div className={cn('flex gap-1', className)} aria-hidden>
       {Array.from({ length: total }, (_, i) => (
-        <span key={i} className={cn('h-1.5 flex-1 rounded-pill', i < done ? 'bg-[#7FE5B5]' : i === current ? 'bg-[#F2C46D]' : 'bg-white/15')} />
+        <span key={i} className={cn('h-1.5 flex-1 rounded-pill', i < done ? 'bg-[var(--k-ring-3)]' : i === current ? 'bg-[var(--k-ring-1)]' : 'bg-[var(--k-track)]')} />
       ))}
     </div>
   )
@@ -121,7 +121,7 @@ export function Segments({ total, done, current, className }: { total: number; d
 export function StageTotal({ seconds, testId = 'stage-total' }: { seconds: number; testId?: string }) {
   const { t } = useTranslation()
   return (
-    <p data-testid={testId} className="readout inline-flex h-10 min-w-[5.5rem] items-center justify-center gap-1 rounded-xl bg-black/35 px-3 font-display text-[22px] leading-none font-bold tabular-nums">
+    <p data-testid={testId} className="readout inline-flex h-10 min-w-[5.5rem] items-center justify-center gap-1 rounded-pill border border-glass-border bg-glass-strong px-3.5 text-[20px] leading-none font-semibold tabular-nums text-ink shadow-[inset_0_1px_0_var(--glass-edge)]">
       <span className="sr-only">{t('stage.total')} </span>
       {formatClock(seconds)}
     </p>
@@ -130,7 +130,7 @@ export function StageTotal({ seconds, testId = 'stage-total' }: { seconds: numbe
 
 /** Kopfzeile jeder Bühne: links ✕, mittig die Gesamtzeit, rechts die Sperre. */
 export function StageHeader({ onClose, closeLabel, closeTestId, elapsedS, onLock, totalTestId }: { onClose: (() => void) | string; closeLabel: string; closeTestId?: string; elapsedS: number | null; onLock: () => void; totalTestId?: string }) {
-  const cls = 'grid size-11 shrink-0 place-items-center rounded-full bg-black/30'
+  const cls = 'grid size-11 shrink-0 place-items-center rounded-full border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)]'
   return (
     <div className="relative z-10 grid grid-cols-[2.75rem_1fr_2.75rem] items-center gap-2">
       {typeof onClose === 'string' ? (
@@ -147,9 +147,9 @@ export function StageHeader({ onClose, closeLabel, closeTestId, elapsedS, onLock
 /** Kleine Kennzahl unter der großen Uhr. */
 export function StageChip({ value, label, testId }: { value: string; label: string; testId?: string }) {
   return (
-    <div className="flex-1 rounded-2xl bg-white/10 px-3 py-2 text-center" data-testid={testId}>
-      <p className="readout font-display text-[26px] leading-none font-bold">{value}</p>
-      <p className="mt-1 text-[11px] tracking-[0.08em] text-white/70 uppercase">{label}</p>
+    <div className="k-glass flex-1 rounded-[var(--radius-md)] px-3 py-2 text-center" data-testid={testId}>
+      <p className="readout text-[24px] leading-none font-semibold">{value}</p>
+      <p className="mt-1 text-[12.5px] text-ink-secondary">{label}</p>
     </div>
   )
 }

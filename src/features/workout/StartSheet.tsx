@@ -90,7 +90,7 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
 
   return (
     <div className="fixed inset-0 z-[65] flex flex-col justify-end bg-black/50" data-testid="start-sheet" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div role="dialog" aria-modal="true" aria-labelledby="start-sheet-title" className="scope-dark flex max-h-[90dvh] flex-col rounded-t-3xl bg-surface text-ink">
+      <div role="dialog" aria-modal="true" aria-labelledby="start-sheet-title" className="flex max-h-[90dvh] flex-col rounded-t-[var(--radius-hero)] border border-glass-border bg-surface text-ink shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-3)]">
         <div className="flex items-center gap-2 px-4 pt-3">
           <div className="min-w-0 flex-1">
             <p className="label-tag">{t('startSheet.eyebrow')}</p>

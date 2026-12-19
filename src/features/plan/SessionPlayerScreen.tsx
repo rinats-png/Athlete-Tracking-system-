@@ -339,7 +339,7 @@ export function SessionPlayerScreen() {
   }
 
   return (
-    <div data-testid="session-player" className="scope-dark -mx-4 -mt-5 min-h-dvh px-4 pb-8 sm:mx-0 sm:mt-0 sm:min-h-0 sm:rounded-2xl sm:px-6">
+    <div data-testid="session-player" className="pb-8">
       {/* Fotokopf: die erste bebilderte Übung der Einheit, läuft in den dunklen Grund aus. */}
       <div className="relative -mx-4 h-[220px] overflow-hidden sm:-mx-6 sm:rounded-t-2xl">
         <img src={sessionImage(session)} alt="" decoding="async" className="size-full object-cover" />

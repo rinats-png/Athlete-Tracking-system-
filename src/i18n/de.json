@@ -2070,7 +2070,16 @@
     },
     "confidenceLabel": "Datenlage",
     "coverageLabel": "Kerntests",
-    "nextTitle": "Als Nächstes"
+    "nextTitle": "Als Nächstes",
+    "hero": {
+      "ready": "Dein Überblick für heute.",
+      "focus": "Heute im Fokus",
+      "weekTitle": "Deine Woche",
+      "weekCount": "{{done}} / {{planned}} Einheiten",
+      "weekCountNoPlan": "{{done}} Einheiten",
+      "activeMinutes": "Min. aktiv diese Woche",
+      "start": "Einheit starten"
+    }
   },
   "performance": {
     "confidence": "Datenlage: {{level}}",

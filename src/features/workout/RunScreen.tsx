@@ -330,7 +330,7 @@ export function RunScreen() {
         </div>
       </div>
       {/* Puls unter dem Falz: Gurt verbinden oder von Hand eintragen, ohne die Bühne zu füllen. */}
-      <div className={cn('scope-dark mt-4', LAND_HIDE)}><LiveHr hrMax={app.profile.maxHr} target={null} running={!paused} onSummary={setHr} /></div>
+      <div className={cn('mt-4', LAND_HIDE)}><LiveHr hrMax={app.profile.maxHr} target={null} running={!paused} onSummary={setHr} /></div>
       {locked && <LockLayer onUnlock={() => setLocked(false)} />}
       {finishing && (
         <FinishSheet

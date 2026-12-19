@@ -232,7 +232,7 @@ export function FreePlayerScreen() {
   }
 
   return (
-    <div data-testid="free-player" className="scope-dark -mx-4 -mt-5 min-h-dvh px-4 pb-8 sm:mx-0 sm:mt-0 sm:min-h-0 sm:rounded-2xl sm:px-6">
+    <div data-testid="free-player" className="pb-8">
       <div className="relative -mx-4 h-[220px] overflow-hidden sm:-mx-6 sm:rounded-t-2xl">
         <img src={session.blocks.length ? sessionImage(session) : AREA_IMAGES.training} alt="" decoding="async" className="size-full object-cover" />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(0deg, var(--plane) 4%, rgba(11,16,20,.25) 60%, rgba(11,16,20,.6))' }} />

@@ -27,7 +27,7 @@ beide Referenzbilder erneut ansehen, dann die Aufgabenliste unten.
 | R0 | Bestand, Werkzeuge, Ausgangsbilder, dieser Wiederanlaufstand | erledigt |
 | R1 | Designsystem: beide Paletten an der Quelle (`src/styles/theme.css`), Schrift, Radien 8/12/16/24/32, Glas, Formen (`src/components/kydon/`) | erledigt (27c48ca) |
 | R2 | Hülle und gemeinsame Bausteine: AppShell, Kopf, Navigation mit 5 Positionen, ActionOrb, ScreenHeader, Panel, PhotoCard, Button, Row, Sheet | erledigt |
-| R3 | Sechs Referenzansichten: Heute, Training (Satz, Pause), Coach (`/woche`) — Hell und Dunkel, Bildvergleich | offen |
+| R3 | Sechs Referenzansichten: Heute, Training (Satz, Pause), Coach (`/woche`) — Hell und Dunkel, Bildvergleich | erledigt — `design/redesign/vergleich-hell.png`, `vergleich-dunkel.png`, Bilder in `nachher/` |
 | R4 | Übertragung auf alle 43 Bereiche, Landingpage, Druck | offen |
 | R5 | Abnahme: alle Routen beide Modi, Tests, Tabellen, Bericht | offen |
 
@@ -50,3 +50,14 @@ beide Referenzbilder erneut ansehen, dann die Aufgabenliste unten.
   lag dann in der Karte). Glaswirkung über halbtransparente Glasur; Weichzeichner nur am Dock und an der Kopfzeile.
 - **Schrift:** `@fontsource-variable/inter` als neue Abhängigkeit (OFL, lokal, nur Latin/Latin-Ext gebündelt) —
   runde Systemschrift fehlt auf Android/Windows; ohne Inter wäre die Typografie der Vorlage nicht erreichbar.
+- **Heute (R3):** Landschaft als gezeichneter Lichtverlauf mit Bergsilhouette (**Bildlücke:** kein freigegebenes
+  Landschaftsfoto im Bestand; Rückfall laut Auftrag). Ring = Kerntest-Abdeckung (gemessen/gesamt), Zeilen =
+  Datenlage, Wettkampf, aktive Minuten der Woche (nur erfasste Dauer); Wochenfläche aus Block-Terminen und Log
+  (`src/domain/weekStrip.ts`, ohne Plan kein Nenner). «Bereit für heute?» der Vorlage entfällt (Produktdoktrin:
+  keine Bereitschaftsaussage; Prüffall athleteToday) → «Dein Überblick für heute.»
+- **Training (R3):** Satz-Ring = echter Satzfortschritt (erledigte/gesamt), kein Countdown im Wiederholungsmodus;
+  Pause-Ring = verbleibende Pause. Hell Dreierzeile, dunkel breite Übungsfläche (nach `resolved`-Theme gerendert,
+  damit Prüf-IDs eindeutig bleiben). Player folgen jetzt dem Modus (kein `scope-dark` mehr).
+- **Coach (R3):** `/woche` mit Segmentleiste (Links zu `/woche`, `/ernaehrung`, `/plan`, `/hinweise`), Wochenbilanz
+  (Belastung), belegter Fortschritt, Check-in-Ring, fälliger Test als Fotokarte. Keine Empfehlung erfunden.
+- **Klassenname:** `.k-stage` der Startvorlage ist der Ring-Rahmen; die Vollbildfläche heißt `.k-scene`.

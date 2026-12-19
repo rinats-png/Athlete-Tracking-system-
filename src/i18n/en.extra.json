@@ -2913,6 +2913,17 @@
       "none": "No test overdue.",
       "days_one": "{{count}} day overdue",
       "days_other": "{{count}} days overdue"
+    },
+    "coach": {
+      "segWeek": "Week",
+      "segNutrition": "Nutrition",
+      "segTraining": "Training",
+      "segInsights": "Insights",
+      "balance": "Your week in review",
+      "checkins": "Check-in on {{count}} of 7 days",
+      "results": "{{count}} new measurements",
+      "ring": "Check-ins",
+      "due": "Due"
     }
   },
   "kiosk": {
@@ -4253,7 +4264,11 @@
     "gearAll": "All substitutes work with your equipment.",
     "gearHidden_one": "{{count}} substitute hidden, equipment missing.",
     "gearHidden_other": "{{count}} substitutes hidden, equipment missing.",
-    "gearClear": "Clear selection"
+    "gearClear": "Clear selection",
+    "stage": {
+      "set": "Set",
+      "weight": "Weight"
+    }
   },
   "fit": {
     "match": "Fits {{sport}}",
