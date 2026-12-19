@@ -142,7 +142,7 @@ const DEMO_WORKOUTS = demoWorkouts()
 
 /**
  * Die Naehrwerte der Demo-Mahlzeiten liegen hier als Kopie aus dem Kern,
- * nicht als Import: der Kern (245 Eintraege) gehoert in das nachgeladene
+ * nicht als Import: der Kern (245 Einträge) gehört in das nachgeladene
  * Ernaehrungspaket, nicht ins Startpaket.
  */
 const DEMO_FOODS: Record<string, { name: string; per100: StoredMealItem['per100'] }> = {
@@ -287,8 +287,8 @@ function demoDecisions(): StoredDecision[] {
       area: 'recovery',
       observation: 'Schlaf in der Vorwoche im Mittel unter 6,5 h, Energie bei 3.',
       decision: 'Letzte Einheit des Tages vor 19 Uhr beenden, kein Koffein nach 14 Uhr.',
-      rationale: 'Beobachtung, kein Befund: die spaeten Einheiten fallen mit den kurzen Naechten zusammen.',
-      expected: 'Schlaf zurueck in den Bereich der letzten vier Wochen.',
+      rationale: 'Beobachtung, kein Befund: die späten Einheiten fallen mit den kurzen Nächten zusammen.',
+      expected: 'Schlaf zurück in den Bereich der letzten vier Wochen.',
       reviewOn: review,
       actual: '',
       status: 'open',
@@ -550,4 +550,32 @@ export function buildDemoData(): StoredData {
       },
     ],
   }
+}
+
+/**
+ * Demotexte, die früher mit Ersatzschreibweise (ae/oe/ue) ausgeliefert
+ * wurden. Ein schon befüllter Demobestand wird nicht neu erzeugt; darum
+ * bessert `repairDemoTexts` beim Öffnen genau diese Texte nach — nur in
+ * Einträgen mit Demokennung (`demo-…`), nur wenn der alte Wortlaut noch dasteht.
+ */
+const DEMO_TEXT_FIX: Record<string, string> = {
+  Unterkoerper: 'Unterkörper',
+  Oberkoerper: 'Oberkörper',
+  'Beobachtung, kein Befund: die spaeten Einheiten fallen mit den kurzen Naechten zusammen.': 'Beobachtung, kein Befund: die späten Einheiten fallen mit den kurzen Nächten zusammen.',
+  'Schlaf zurueck in den Bereich der letzten vier Wochen.': 'Schlaf zurück in den Bereich der letzten vier Wochen.',
+}
+
+export function repairDemoTexts(data: StoredData): StoredData {
+  const fix = (v: string) => DEMO_TEXT_FIX[v] ?? v
+  let changed = false
+  const athletes = data.athletes.map((a) => {
+    const workouts = a.workouts?.map((w) => (w.id.startsWith('demo-') && fix(w.title) !== w.title ? ((changed = true), { ...w, title: fix(w.title) }) : w))
+    const decisions = a.decisions?.map((d) =>
+      d.id.startsWith('demo-') && (fix(d.rationale) !== d.rationale || fix(d.expected) !== d.expected)
+        ? ((changed = true), { ...d, rationale: fix(d.rationale), expected: fix(d.expected) })
+        : d,
+    )
+    return { ...a, ...(workouts ? { workouts } : {}), ...(decisions ? { decisions } : {}) }
+  })
+  return changed ? { ...data, athletes } : data
 }

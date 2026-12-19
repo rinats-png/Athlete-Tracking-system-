@@ -6,7 +6,10 @@ const button = cva(
     // Pillenform und eine spürbare Antwort auf die Berührung: der Knopf sinkt
   // kurz ein. Ohne diese Rückmeldung wirkt eine schwebende Oberfläche
   // unbeteiligt — man tippt und weiss nicht, ob es angekommen ist.
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-pill font-semibold transition-[background-color,color,border-color,transform,box-shadow] duration-[var(--motion-fast)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45',
+  // Kein whitespace-nowrap (R7): bei großer Systemschrift bricht die
+  // Beschriftung um und der Knopf wächst in die Höhe, statt über den Rand
+  // zu laufen; einzeilig bleibt er bei 44 bzw. 48 px.
+  'inline-flex max-w-full items-center justify-center gap-2 text-center leading-tight rounded-pill font-semibold transition-[background-color,color,border-color,transform,box-shadow] duration-[var(--motion-fast)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45',
   {
     variants: {
       variant: {
@@ -21,9 +24,9 @@ const button = cva(
       // Ein optisch kleinerer Knopf mit unsichtbar vergrösserter Fläche wäre
       // für Tastatur und Screenreader nicht dasselbe.
       size: {
-        sm: 'h-11 px-4 text-[14px]',
-        md: 'h-11 px-5 text-[15px]',
-        lg: 'h-12 px-6 text-[16px]',
+        sm: 'min-h-11 px-4 py-1.5 text-[14px]',
+        md: 'min-h-11 px-5 py-1.5 text-[15px]',
+        lg: 'min-h-12 px-6 py-1.5 text-[16px]',
         icon: 'h-11 w-11',
       },
     },

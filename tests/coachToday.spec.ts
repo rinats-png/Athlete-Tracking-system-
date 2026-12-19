@@ -151,3 +151,29 @@ test('Athleten sehen die fünf Positionen der Vorlage in der Leiste', async ({ p
   await openDemo(page)
   await expect(page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button')).toHaveCount(5)
 })
+
+/**
+ * R7: Ersatz für den übersprungenen Leistenweg ab 1024 px. Dort führt die
+ * Kopfzeile: Trainer (Athleten) → Testtag (Schnellaktion im Kopf) → Mehr →
+ * Profil — jeder Schritt über ein sichtbares Bedienelement, nicht über die
+ * Adresszeile.
+ */
+test('Bildschirm ab 1024 px: Trainer → Testtag → Mehr → Profil über die Kopfzeile', async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) < 1024, 'unter lg führt die schwebende Leiste (Prüffall oben)')
+  await asCoach(page)
+  const header = page.getByRole('banner')
+  const nav = header.getByRole('navigation', { name: 'Hauptnavigation' })
+  await expect(page.getByRole('navigation', { name: 'Hauptnavigation' }).filter({ visible: true })).toHaveCount(1)
+  await nav.getByRole('button', { name: 'Athleten' }).click()
+  await expect(page).toHaveURL(/\/trainer$/)
+  await header.getByRole('button', { name: 'Schnellaktionen öffnen' }).click()
+  // Die Leiste mit ihrem eigenen Orb ist ab lg ausgeblendet; geklickt wird der sichtbare Eintrag.
+  await page.getByTestId('orb-testday').filter({ visible: true }).click()
+  await expect(page).toHaveURL(/\/trainer\/testtag$/)
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await nav.getByRole('button', { name: 'Mehr' }).click()
+  await expect(page.getByTestId('more-screen')).toBeVisible()
+  await page.locator('main a[href="/profil"]').first().click()
+  await expect(page).toHaveURL(/\/profil$/)
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+})

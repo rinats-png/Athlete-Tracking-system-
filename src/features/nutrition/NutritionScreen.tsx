@@ -105,7 +105,9 @@ export function NutritionScreen() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-3 px-4 pt-2 pb-4 sm:grid-cols-[220px_minmax(0,1fr)] sm:gap-6 sm:px-6">
+        {/* R7: asymmetrisch — der Ring führt, die Nährwerte stehen als ruhige
+            Zeilen daneben (Punkt, Name, Wert), ohne eigene Kästen in der Karte. */}
+        <div className="grid grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] items-center gap-3 px-4 pt-2 pb-4 sm:grid-cols-[220px_minmax(0,1fr)] sm:gap-6 sm:px-6">
           <div className="relative isolate grid aspect-square w-full max-w-[220px] place-items-center justify-self-center">
             <MacroRing macros={totals} />
             <p className="text-center">
@@ -113,7 +115,7 @@ export function NutritionScreen() {
               <span className="block text-[13px] text-ink-secondary">kcal</span>
             </p>
           </div>
-          <ul className="space-y-2">
+          <ul className="divide-y divide-line">
             {(
               [
                 ['protein', totals.protein, null],
@@ -121,13 +123,15 @@ export function NutritionScreen() {
                 ['fat', totals.fat, t('nutrition.day.fiber', { g: formatNumber(totals.fiber, locale, 0) })],
               ] as const
             ).map(([key, g, meta]) => (
-              <li key={key} className="rounded-[var(--radius-sm)] border border-glass-border bg-glass-strong px-3 py-1.5 shadow-[inset_0_1px_0_var(--glass-edge)]">
-                <p className="flex items-center gap-2 text-[13px] text-ink-secondary">
-                  <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: MACRO_COLORS[key] }} />
-                  <span className="min-w-0 truncate">{t(`nutrition.macros.${key}`)}</span>
-                </p>
-                <p className="readout text-right text-[18px] leading-tight font-semibold text-ink">
-                  {formatNumber(g, locale, 0)} <span className="text-[12px] font-normal text-ink-secondary">g</span>
+              <li key={key} className="py-2 first:pt-0 last:pb-0">
+                <p className="flex flex-wrap items-baseline justify-between gap-x-2">
+                  <span className="flex min-w-0 items-center gap-2 text-[13px] text-ink-secondary">
+                    <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: MACRO_COLORS[key] }} />
+                    <span className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">{t(`nutrition.macros.${key}`)}</span>
+                  </span>
+                  <span className="readout ml-auto text-[17px] leading-tight font-semibold text-ink">
+                    {formatNumber(g, locale, 0)} <span className="text-[12px] font-normal text-ink-secondary">g</span>
+                  </span>
                 </p>
                 {meta && <p className="text-right text-[12px] text-ink-muted">{meta}</p>}
               </li>

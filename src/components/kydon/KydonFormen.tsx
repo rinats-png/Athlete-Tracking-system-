@@ -143,16 +143,19 @@ const WAVES = {
   focus: 'M0 97 C19 103 41 98 57 77 S81 21 91 19 Q98 18 100 34',
   week: 'M0 90 C12 103 18 69 31 77 S44 92 54 79 S64 68 75 70 C87 72 88 39 100 29',
   exercise: 'M0 96 C29 101 45 99 58 89 S78 68 88 77 Q97 84 100 74',
-  // Wochenbilanz (R6): flacher Auslauf links, kräftiger Anstieg rechts oben.
-  balance: 'M0 84 C10 90 19 74 30 79 S45 93 56 81 S70 49 80 39 S93 12 100 8',
+  // Wochenbilanz (R6/R7): flacher Auslauf links, kräftiger Anstieg rechts;
+  // der Kamm liegt vor der Kante und neigt sich zu ihr hin (kein Abriss).
+  balance: 'M0 84 C10 90 19 74 30 79 S45 93 56 81 S70 49 80 37 S90 17 96 16 Q99 16 100 20',
 } as const
 
 /** Die Welle ist Dekoration. Für echte Verläufe die vorhandenen Diagramme benutzen.
  * Drei Schichten: eine hintere, versetzte Welle (Tiefe), die Hauptfläche mit
  * Verlauf und innerem Lichtschimmer, darüber die Lichtkante mit wechselnder
  * Stärke (links kaum, am Kamm am hellsten). `clip` beschneidet die Welle auf
- * die Kontur einer umgebenden KydonSculpt-Fläche. */
-export function KydonCurve({ type, clip = false }: { type: keyof typeof WAVES; clip?: boolean }) {
+ * die Kontur einer umgebenden KydonSculpt-Fläche. `fade` lässt die Welle
+ * zur rechten Kante und zum Fuß hin weich auslaufen, statt sie an der
+ * Kartenkante abzuschneiden (R7, Wochenbilanz). */
+export function KydonCurve({ type, clip = false, fade = false }: { type: keyof typeof WAVES; clip?: boolean; fade?: boolean }) {
   const id = useKey()
   const wave = WAVES[type]
   return <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false" aria-hidden="true" className="k-curve" data-clip={clip || undefined}>
@@ -172,11 +175,25 @@ export function KydonCurve({ type, clip = false }: { type: keyof typeof WAVES; c
         <stop offset=".86" stopColor="var(--glass-edge)" />
         <stop offset="1" stopColor="var(--glass-edge)" stopOpacity=".5" />
       </linearGradient>
+      {fade && <>
+        <linearGradient id={id+'-fx'} x1="0" x2="1" y1="0" y2="0">
+          <stop offset=".78" stopColor="#fff" />
+          <stop offset="1" stopColor="#fff" stopOpacity=".28" />
+        </linearGradient>
+        <linearGradient id={id+'-fy'} x1="0" x2="0" y1="0" y2="1">
+          <stop offset=".35" stopColor="#fff" />
+          <stop offset="1" stopColor="#fff" stopOpacity=".4" />
+        </linearGradient>
+        <mask id={id+'-mx'} maskUnits="userSpaceOnUse" x="-10" y="0" width="120" height="110"><rect x="-10" y="0" width="120" height="110" fill={'url(#'+id+'-fx)'} /></mask>
+        <mask id={id+'-my'} maskUnits="userSpaceOnUse" x="-10" y="0" width="120" height="110"><rect x="-10" y="0" width="120" height="110" fill={'url(#'+id+'-fy)'} /></mask>
+      </>}
     </defs>
-    <path d={wave+' L100 105 H0 Z'} transform="translate(-9 7)" fill="var(--k-halo)" style={{ opacity:'calc(var(--k-opacity) * .45)' }} />
-    <path d={wave+' L100 105 H0 Z'} fill={'url(#'+id+')'} style={{ opacity:'var(--k-opacity)' }} />
-    <path d={wave+' L100 105 H0 Z'} fill={'url(#'+id+'-sheen)'} style={{ opacity:'var(--k-opacity)' }} />
-    <path d={wave} fill="none" stroke={'url(#'+id+'-rim)'} strokeWidth="1.4" vectorEffect="non-scaling-stroke" />
+    <g mask={fade ? 'url(#'+id+'-mx)' : undefined}><g mask={fade ? 'url(#'+id+'-my)' : undefined}>
+      <path d={wave+' L100 105 H0 Z'} transform="translate(-9 7)" fill="var(--k-halo)" style={{ opacity:'calc(var(--k-opacity) * .45)' }} />
+      <path d={wave+' L100 105 H0 Z'} fill={'url(#'+id+')'} style={{ opacity:'var(--k-opacity)' }} />
+      <path d={wave+' L100 105 H0 Z'} fill={'url(#'+id+'-sheen)'} style={{ opacity:'var(--k-opacity)' }} />
+    </g>
+    <path d={wave} fill="none" stroke={'url(#'+id+'-rim)'} strokeWidth="1.4" vectorEffect="non-scaling-stroke" /></g>
   </svg>
 }
 

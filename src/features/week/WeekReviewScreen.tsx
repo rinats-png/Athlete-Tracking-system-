@@ -56,10 +56,10 @@ export function WeekReviewScreen() {
           kompakte Bilanz mit kräftiger Innenwelle, darunter ein asymmetrisches
           Paar und die Fotofläche — so, dass sie bei 390 × 844 über dem Dock
           vollständig sichtbar bleibt. Daten wie bisher aus weekReview(). */}
-      <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4">
         {/* Wochenbilanz: Text links (≈ 62 %), die Welle steigt rechts an (Dekoration, keine Messkurve). */}
         <section data-testid="week-load" data-depth="raised" data-light="green" className="k-glass k-shape-leaf relative min-h-[150px] overflow-hidden px-5 pt-4 pb-5 lg:col-span-2">
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[30%] bottom-0 -z-10 [--k-opacity:.74]"><KydonCurve type="balance" /></div>
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[30%] bottom-0 -z-10 [--k-opacity:.74]"><KydonCurve type="balance" fade /></div>
           <div className="flex items-center gap-2">
             <Sparkles size={17} aria-hidden className="shrink-0 text-[var(--k-signal-note)]" />
             <p className="min-w-0 text-[14px] text-ink-secondary">{t('week.coach.balance')}</p>
@@ -92,7 +92,7 @@ export function WeekReviewScreen() {
             )}
             <Link to="/verlauf" aria-label={t('athleteToday.changes.all')} className="k-chip mt-auto ml-auto grid size-11 place-items-center rounded-full text-ink"><ArrowRight size={18} aria-hidden /></Link>
           </section>
-          <section data-testid="week-activity" data-depth="raised" className="k-glass k-shape-leaf-r flex flex-col items-center px-2 pt-3 pb-3 text-center">
+          <section data-testid="week-activity" data-depth="raised" className="k-glass k-shape-leaf-r flex flex-col items-center px-2 pt-3 pb-3 text-center hyphens-auto [overflow-wrap:anywhere]">
             <p className="text-[14px] font-medium text-ink">{t('week.coach.ring')}</p>
             <span className="relative mt-1.5 grid aspect-square w-[78%] max-w-[150px] place-items-center">
               <KydonArc fraction={checkFrac} variant="nutrition" />

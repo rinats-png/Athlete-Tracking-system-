@@ -31,6 +31,7 @@ beide Referenzbilder erneut ansehen, dann die Aufgabenliste unten.
 | R4 | Übertragung auf alle 43 Bereiche, Landingpage, Druck | erledigt — vier Gruppen (A Training, B Diagnostik, C Gesundheit/Trainer, D Konto/Landing) in eigenen Worktrees, zusammengeführt; Belege `pruefung/belege-a…d.csv`, Bilder `nachher/a…d/`; Nachzug Designsystem e0c53da |
 | R5 | Abnahme: alle Routen beide Modi, Tests, Tabellen, Bericht | erledigt bis auf zwei Gruppen — 94/94 Routen und 23/25 Zusatzgruppen je Modus belegt (offen: Barrierearme Darstellung; blockiert: Kamera und Sensoren); Prüffälle Telefon 2066 grün / 0 rot / 3 übersprungen, Tablet und Desktop nach Korrekturen grün; Abschnitt «Abnahme» unten |
 | R6 | Visuelle Verfeinerung und Referenztreue (Ergänzungsauftrag 19.12.) | umgesetzt, Designfreigabe offen — Pakete G (Material, Heute, Woche, Ernährung), T (Timer, Training), L (Landing, Einstieg, Druck); Aufnahmen `design/redesign/r6/{g,t,l}/`, Abnahmebögen `r6/abnahme/`; Landing-Produktaufnahmen 780×1688 |
+| R7 | Bildarchitektur, Logo-Vergleich, Feinschliff, technische Abnahme (19.12.) | umgesetzt, Entscheidungen offen (Piloten-Kosten, Logo) — Abschnitt «R7» unten; Belege `design/redesign/r7/` |
 
 ## Entscheidungen
 
@@ -150,3 +151,103 @@ Modi vorliegt und dessen Prüffälle grün sind; nicht aufgenommene Teilzuständ
 
 **Offen.** Barrierearme Darstellung: erzwungene Farben, Bildschirmleser-Durchgang und 200 % Text nicht geprüft.
 Kamera und Sensoren: nur auf einem echten Gerät. Glas auf schwächeren Android-Geräten nicht gemessen.
+
+## R7 – Bildarchitektur, Logo, Feinschliff, technische Abnahme (19.12.)
+
+Richtung aus R6 bleibt. Kein Merge, kein Deployment, keine Servermigration, **keine kostenpflichtige
+Bildgenerierung** (die 190 Credits sind nicht freigegeben; für die Piloten nur Kostenangabe, siehe unten).
+
+### 1. Übungsbilder
+
+**Bestand** (vollständig in `design/redesign/r7/bildtabelle.md`, erzeugt von `bildtabelle.py`): 128 Übungen in
+der Datenbank, 72 Bewegungssequenzen (`public/testbilder/U_<key>.jpg`, alter Katalog), 35 Zuordnungen über
+`legacyExerciseMap.ts`. Von den 128 haben 35 eine Sequenz, 93 keine. In Plänen verwendet: 65, davon 35 ohne
+Bild (Priorität A, z. B. Goblet Squat, Nordic, Step-Up, Pallof, Dead Bug); 30 mit Sequenz, aber ohne
+Vorschaubild (B: Unterarmstütz, RDL, Kniebeuge, Bankdrücken, Klimmzug …); 63 in keinem Plan (C). 37 Sequenzen
+haben kein Datenbank-Gegenstück (Logs, Import, Suche). Testbilder (`T###`, `S_*`) sind getrennt und unberührt.
+
+**Anzeigeorte** (alle über eine Stelle, `exerciseThumbImage` / `pictureProps`): Satzbühne (92 px), «Als
+Nächstes» und Pause (64 px), SetLogger (64 px), Zeilen und Fotokarten (44/48 px), Übungsdatenbank und
+-bibliothek (40 px), Heute/Trainingsstart (Einheitsbild), Suche, freies Training. Ausführliche Anleitungen
+zeigen weiter die Bewegungssequenz.
+
+**Umbau ohne neue Bilder.** Freigestellte Vorschaubilder haben einen eigenen Pfad
+`public/uebungen/<key>-<80|128|184|276>.webp` (Liste `EXERCISE_CUTOUT_KEYS`, heute leer; `srcset`/`sizes` je
+Anzeigegröße; Werkzeug `design/redesign/r7/freisteller.py`: transparente PNG → quadratisch beschnittene WebP
+mit Alpha). Wo es kein Vorschaubild gibt, gilt wie bisher die Sequenz. Die Filter auf Fotos sind entfernt:
+kein `grayscale`/`invert`/`multiply`/`screen` mehr (`training.css`, `StageBackdrop`); die Sequenz steht in
+beiden Modi als ruhige dunkle Fotokachel, ein Freisteller (`img[data-cutout]`) immer ungefiltert, ohne Maske.
+Prüffälle: `tests/exerciseImages.spec.ts` (Dateien je Breite, keine verwaisten Dateien, `pictureProps`).
+
+**Piloten (Kniebeuge, Rumänisches Kreuzheben, Klimmzug).** Freies, passendes Material gibt es nicht: im Repo
+nur die Partikel-Sequenzen (Freistellung per Helligkeit unbrauchbar: Partikel, Mehrfachbelichtung, blass), im
+Generierungsverlauf nur Sportkarten, Essen, Landschaften. Kosten nur angefragt (Probelauf, nichts erzeugt):
+Seedream 5.5, 2K, transparenter Hintergrund **1 Credit je Bild, 3 Credits** für die drei (≈ 0,09 $); Nano Banana
+Pro 2K 2,7 je Bild, 8 Credits, ohne Alpha (Freistellung nötig). Volle Abdeckung (128 + 37) ≈ 165 Credits mit
+Seedream bzw. ≈ 446 mit Nano Banana Pro. Wartet auf Freigabe.
+
+**Vorher/Nachher der Darstellung:** `design/redesign/r7/vergleich/vorher-nachher-{hell,dunkel}.png`
+(Spalten «Aktiver Satz» und «Satzpause»: R6 invertiert/gefiltert, R7 ungefiltert).
+
+### 2. Logo (keine Umstellung)
+
+Vergleich Puls-Kachel (heute) gegen Vier-Kachel (Entwurf nach 63462, `design/redesign/r7/logo/vier-kachel.svg`:
+vier schräg gestellte, gerundete Kacheln, rechts oben Akzent; hell Graphit/Grün, dunkel Silber/Champagner) in
+Kopfzeile Telefon und Bildschirm (echte App, Marke per DOM getauscht, `mockups/r7-logo.spec.ts`), Landingpage,
+App-Symbol 120/60 px und Favicon 16/32 px im Reiter: `design/redesign/r7/logo/logo-vergleich-{hell,dunkel}.png`.
+Beobachtung: die Vier-Kachel bleibt bei 16 px als Form lesbar, die Pulslinie wird dort zum Strich; in der
+Kopfzeile wirkt die Vier-Kachel ohne eigene Grundkachel leichter. Umstellung erst nach Entscheidung (dann
+`BrandMark.tsx`, `public/favicon.svg`, `icon-*.png`, `landing/`).
+
+### 3. Feinschliff (Palette und Asymmetrie unverändert)
+
+- Glas: **eine** Kontur statt Doppelkante — helle Lichtkante `--k-rim` nur oben links, Innenschatten nur unten,
+  keine obere 1-px-Linie; Kartentiefe über `--elev-1/2` (Kontaktschatten und weicher Körper). Dunkel ebenso
+  zurückgenommen.
+- Wochenrückblick: die grüne Welle endet nicht mehr hart — neuer Verlauf zur Kante, Ausblendung rechts und
+  unten (`KydonCurve fade`).
+- Ernährung: keine verschachtelten gleichen Kästchen mehr; Makros als ruhige Zeilen neben dem Ring, Raster
+  asymmetrisch (1,12 : 1).
+- Demo: «Unterkoerper/Oberkoerper», «spaeten», «Naechten», «zurueck» korrigiert; bereits gespeicherte
+  Demobestände werden beim Laden repariert (`repairDemoTexts`, nur `demo-`-Einträge; Prüffall `demoTexts.spec.ts`).
+- Keine neuen Schmuckelemente, kein stärkeres Leuchten, Karten nicht vereinheitlicht.
+
+Vorher/Nachher: `design/redesign/r7/vergleich/vorher-nachher-{hell,dunkel}.png` (Woche, Ernährung, Heute,
+aktiver Satz, Pause); Einzelbilder `design/redesign/r7/{g,t}/`.
+
+### 4. Technische Abnahme gegen den finalen Bau
+
+**Widerspruch `sprache-de-360.json`.** Die Datei in `r6/abnahme/ergebnis/` war die Messung *vor* der
+Rasterkorrektur auf «Heute» (Überlauf 3 px durch `div.lg:col-span-2`); der Bericht nannte den Stand nach der
+Korrektur, die Datei wurde nicht neu erzeugt. Neu gemessen gegen den R7-Bau: `design/redesign/r7/abnahme/
+sprache-*.json` — 67 Routen je Sprache, **Seitenüberlauf 0** in allen acht (DE 360 px, übrige 390 px). Breite
+Elemente liegen nur noch in horizontalen Scrollbereichen (Wertetabellen, Chipleisten, Segmentleiste von
+`/woche`, `/ernaehrung`, `/hinweise`, deren letzter Eintrag bei 360 px eingeschoben wird).
+
+**102,5 kg.** Aktiver Satz und Pause zeigen «102,5 kg» (hell und dunkel, `design/redesign/r7/t/`); die
+R6-Aufnahmen mit «102.5» stammten von vor der Umstellung auf `formatAmount`.
+
+**Navigationsweg Bildschirm.** Eigener Prüffall «Trainer → Testtag → Mehr → Profil über die Kopfzeile»
+(`tests/coachToday.spec.ts`, ab 1024 px). Dabei gefunden und behoben: `/trainer/testtag` hatte zwei H1
+(Leerzustand), `/trainer/kiosk` keine (`EmptyState heading`).
+
+**Suiten:** volle Suite Telefon, Tablet, Desktop gegen den finalen Bau — Ergebnis wird hier nachgetragen.
+
+**Barrierefreiheit** (`mockups/r7-barriere.spec.ts`, Ergebnisse `design/redesign/r7/barriere/`; laufend geprüft
+in `tests/a11yStruktur.spec.ts`):
+
+| Prüfung | Ergebnis | Art |
+|---|---|---|
+| Struktur (eine H1, Namen für Bedienelemente, `alt` an Bildern, ein `main`) | 67 Athleten- und 12 Trainerrouten ohne Befund (behoben: Kiosk ohne H1, Testtag mit zwei H1, unbenanntes Dateifeld beim Planimport) | automatisch |
+| Tastatur und Fokus | Sprunglink zuerst, 30 Tabstopps auf «Heute», alle mit sichtbarem Ring; Aktionsfächer: Fokus wanderte nicht hinein (Fächer steht vor dem Knopf) — behoben, Fokus hinein beim Öffnen, Escape zurück | automatisch |
+| Erzwungene Farben (`forced-colors`) | 6 Kernrouten hell/dunkel ohne Überlauf, Bedienelemente sichtbar; die farbigen Makropunkte verschwinden (Bedeutung steht im Text) | automatisch + Sichtprüfung der Bilder |
+| 200 % Zoom (640 × 400 CSS-px) | 67 Routen ohne Überlauf | automatisch |
+| 200 % Text (Simulation: jede Schriftgröße × 2) | 6 Kernrouten ohne Überlauf (behoben: Kennzahl «kg·Wdh», Geschlecht-Umschalter, Check-in-Karte, Wochen- und Profilraster, Knöpfe brechen um statt überzulaufen, lange Kartentitel trennen); Dock-Beschriftungen werden gekürzt | Simulation, nicht die Systemeinstellung eines Telefons |
+| Glas und Leistung | 11–12 Weichzeichner-Ebenen; Bildlauf bei CPU × 4: Mittel 16,5 ms, p95 16,8 ms, kein Bild > 50 ms (Heute, Woche, Ernährung, hell/dunkel) | Simulation am Rechner, keine echte GPU |
+| Bildschirmleser | nur strukturell (Rollen, Namen, Überschriften); kein TalkBack/VoiceOver-Durchgang | — |
+
+Dabei gefunden: auf «Profil» standen elf Formelnamen als roher Schlüssel (`metrics.fuel_sport_carbs_g_per_kg`
+u. a.) — jetzt in allen 8 Sprachen, Prüffall `tests/formelNamen.spec.ts`.
+
+**Nur am echten Gerät (nicht als bestanden gewertet):** TalkBack/VoiceOver-Durchgang, Schriftgröße der
+Systemeinstellung, Glas und Bildlauf auf schwächeren Android-Geräten (GPU), Kamera und Sensoren.

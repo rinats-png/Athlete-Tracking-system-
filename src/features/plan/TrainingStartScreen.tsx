@@ -11,7 +11,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { planMode } from '@/domain/planMode'
 import { openToDo, type Occurrence } from '@/domain/trainingBlock'
-import { AREA_IMAGES, sessionImage } from '@/data/visuals'
+import { AREA_IMAGES, sessionThumbImage } from '@/data/visuals'
 import { sessionName } from '@/features/plan/planText'
 import { SearchEntry } from '@/features/search/SearchEntry'
 
@@ -40,7 +40,7 @@ export function TrainingStartScreen() {
   const dateText = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'UTC' })
   const row = (o: Occurrence, primary: boolean) => (
     <li key={`${o.session.id}|${o.planned}`} className="flex min-h-16 items-center gap-3 py-2">
-      <Thumb src={sessionImage(o.session)} />
+      <Thumb src={sessionThumbImage(o.session)} />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[14px]">{sessionName(o.session, t)}</span>
         <span className="block text-[12px] text-ink-secondary">{o.date === today ? t('start.today') : dateText(o.date)}</span>

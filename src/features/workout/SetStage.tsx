@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Check, ChevronLeft, Layers, Minus, Plus, Repeat, Weight } from 'lucide-react'
 import { useTheme } from '@/lib/theme'
 import { formatAmount } from '@/lib/format'
+import { pictureProps } from '@/data/exerciseImages'
 import { useLocale } from '@/features/shared/useLocale'
 import { cn } from '@/lib/utils'
 import { LAND_BIG, LAND_HIDE, LockButton, LockLayer, STAGE_BTN, STAGE_COL, STAGE_ICON, STAGE_SCENE, StageNext, StagePortal, StageRing, StageTotal } from './Stage'
@@ -118,7 +119,7 @@ export function SetStage({ name, order, ofParts, setN, setOf, doneSets, target, 
             {dark ? (
               <div className="flex items-center gap-3">
                 <span className="relative shrink-0">
-                  <img src={image} alt="" decoding="async" className="kt-photo kt-card-img" data-testid="setlog-stage-image" />
+                  <img {...pictureProps(image, 92)} alt="" decoding="async" className="kt-photo kt-card-img" data-testid="setlog-stage-image" />
                   {/* Erledigt-Marke der Vorlage: am Bild, damit der Name Platz behält. */}
                   {doneSets > 0 && <span aria-hidden className="kt-done absolute -top-1.5 -right-1.5 grid size-7 place-items-center rounded-full"><Check size={15} /></span>}
                 </span>
@@ -130,7 +131,7 @@ export function SetStage({ name, order, ofParts, setN, setOf, doneSets, target, 
               </div>
             ) : (
               <div className="flex items-center gap-2.5">
-                <img src={image} alt="" decoding="async" className="kt-photo kt-card-img" data-testid="setlog-stage-image" />
+                <img {...pictureProps(image, 92)} alt="" decoding="async" className="kt-photo kt-card-img" data-testid="setlog-stage-image" />
                 <div className={cn('grid min-w-0 flex-1 items-center', small ? 'grid-cols-3' : 'grid-cols-2')}>
                   <div className="kt-stat">
                     <span className="kt-stat-label"><Repeat size={13} aria-hidden />{t(`setlog.f.${big.field}`)}</span>

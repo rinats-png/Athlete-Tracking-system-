@@ -93,7 +93,7 @@ export function KioskScreen() {
       <header className="flex items-center justify-between gap-3 py-3">
         <div className="min-w-0">
           <p className="label-tag">{t('kiosk.title')}</p>
-          <p className="truncate font-display text-[22px] leading-tight font-semibold">{test ? `${pick(test.name, locale)} · ${test.primaryUnit}` : t('kiosk.chooseTest')}</p>
+          <h1 className="truncate font-display text-[22px] leading-tight font-semibold">{test ? `${pick(test.name, locale)} · ${test.primaryUnit}` : t('kiosk.chooseTest')}</h1>
         </div>
         <Button variant="outline" size="md" onClick={exit} data-testid="kiosk-exit">
           <X size={16} aria-hidden />
@@ -121,7 +121,7 @@ export function KioskScreen() {
       )}
 
       {test && !kioskSupported(slug) && (
-        <EmptyState title={t('kiosk.unsupportedTitle')} body={t('kiosk.unsupportedBody')} action={<Button asChild variant="primary" size="md"><Link to={`/trainer/gruppentest?test=${slug}&tag=${day}`}>{t('group.title')}</Link></Button>} />
+        <EmptyState heading="h2" title={t('kiosk.unsupportedTitle')} body={t('kiosk.unsupportedBody')} action={<Button asChild variant="primary" size="md"><Link to={`/trainer/gruppentest?test=${slug}&tag=${day}`}>{t('group.title')}</Link></Button>} />
       )}
 
       {test && kioskSupported(slug) && (

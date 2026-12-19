@@ -4,7 +4,7 @@
  * (`public/testbilder`: S_* Programm-, U_* Übungsbilder) und sind Schmuck —
  * sie tragen keine Aussage, nur einen Wiedererkennungswert.
  */
-import { exerciseImageUrl } from '@/data/exerciseImages'
+import { exerciseCutoutUrl, exerciseImageUrl } from '@/data/exerciseImages'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
 
 const img = (file: string) => `/testbilder/${file}`
@@ -72,6 +72,17 @@ export function libraryExerciseImage(exerciseId: string): string | null {
 }
 
 /**
+ * Vorschaubild einer Übung für die kleinen Plätze (Listen, Satzkarte, «Als
+ * Nächstes»): das freigestellte Foto, sonst die Sequenz, sonst null. Für
+ * Bühnen und Kopfbilder bleibt `libraryExerciseImage` (Sequenz).
+ */
+export function exerciseThumbImage(exerciseId: string | null | undefined): string | null {
+  if (!exerciseId) return null
+  const key = REGISTRY_TO_LEGACY[exerciseId] ?? exerciseId
+  return exerciseCutoutUrl(key) ?? libraryExerciseImage(exerciseId)
+}
+
+/**
  * Neutrales Sportbild (Athlet auf der Bank, keine Übung): Ersatz im Vollbild,
  * wo die aktuelle Übung kein Foto hat (docs/training-starten.md, A7).
  */
@@ -84,10 +95,21 @@ export const NEUTRAL_SPORT_IMAGE = img('S_srpe_load_au.webp')
  * «Front Squat → Thruster» ohne Foto erschien so Kurzhantel-Bankdrücken.)
  */
 export function exerciseStageImage(exerciseId: string | null): string {
-  return (exerciseId ? libraryExerciseImage(exerciseId) : null) ?? NEUTRAL_SPORT_IMAGE
+  return (exerciseId ? exerciseThumbImage(exerciseId) : null) ?? NEUTRAL_SPORT_IMAGE
 }
 
 /** Bild einer geplanten Einheit: die erste bebilderte Übung, sonst die Absicht. */
+/** Wie `sessionImage`, aber für kleine Plätze: freigestellt, wo vorhanden. */
+export function sessionThumbImage(session: { primaryIntent: string; blocks: ReadonlyArray<{ type: string; exerciseId?: string }> }): string {
+  for (const b of session.blocks) {
+    if (b.type === 'library_exercise' && b.exerciseId) {
+      const url = exerciseThumbImage(b.exerciseId)
+      if (url) return url
+    }
+  }
+  return intentImage(session.primaryIntent)
+}
+
 export function sessionImage(session: { primaryIntent: string; blocks: ReadonlyArray<{ type: string; exerciseId?: string }> }): string {
   for (const b of session.blocks) {
     if (b.type === 'library_exercise' && b.exerciseId) {

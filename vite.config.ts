@@ -88,7 +88,9 @@ export default defineConfig({
         // danach offline. Wer die Kamera nie nutzt, lädt sie nie.
         // Die Ansagen (8 Sprachen × 2 Stimmen, rund 5 MB) ebenso: geladen wird
         // nur Sprache und Stimme, die jemand nutzt, beim ersten Start.
-        globIgnores: ['testbilder/**', 'mediapipe/**', 'models/**', 'voice/**'],
+        // Freigestellte Übungsbilder (public/uebungen, R7) wie die Testbilder:
+        // je Platz nur die passende Breite, beim ersten Ansehen gespeichert.
+        globIgnores: ['testbilder/**', 'uebungen/**', 'mediapipe/**', 'models/**', 'voice/**'],
         runtimeCaching: [
           {
             urlPattern: ({ url }: { url: URL }) => url.pathname.startsWith('/mediapipe/') || url.pathname.startsWith('/models/'),
@@ -107,11 +109,11 @@ export default defineConfig({
             },
           },
           {
-            urlPattern: ({ url }: { url: URL }) => url.pathname.startsWith('/testbilder/'),
+            urlPattern: ({ url }: { url: URL }) => url.pathname.startsWith('/testbilder/') || url.pathname.startsWith('/uebungen/'),
             handler: 'CacheFirst',
             options: {
               cacheName: 'testbilder',
-              expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              expiration: { maxEntries: 600, maxAgeSeconds: 60 * 60 * 24 * 365 },
             },
           },
         ],

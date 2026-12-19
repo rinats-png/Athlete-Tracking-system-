@@ -39,12 +39,22 @@ export function ActionOrb({ placement = 'dock' }: { placement?: 'dock' | 'header
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
   const root = useRef<HTMLDivElement>(null)
+  const toggle = useRef<HTMLButtonElement>(null)
   const menuId = useId()
+  const header = placement === 'header'
 
   useEffect(() => {
     if (!open) return
+    // R7 (Tastaturprüfung): der Fächer steht im DOM vor dem Knopf; ohne
+    // Fokuswechsel liefe Tab an den Aktionen vorbei. Beim Öffnen geht der
+    // Fokus auf die Aktion am Knopf, Escape bringt ihn zum Knopf zurück.
+    const items = root.current?.querySelectorAll<HTMLButtonElement>(':scope > ul button')
+    if (items?.length) items[header ? 0 : items.length - 1].focus()
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false)
+      if (e.key === 'Escape') {
+        setOpen(false)
+        toggle.current?.focus()
+      }
     }
     const onPointer = (e: PointerEvent) => {
       if (!root.current?.contains(e.target as Node)) setOpen(false)
@@ -55,7 +65,7 @@ export function ActionOrb({ placement = 'dock' }: { placement?: 'dock' | 'header
       document.removeEventListener('keydown', onKey)
       document.removeEventListener('pointerdown', onPointer)
     }
-  }, [open])
+  }, [open, header])
 
   const { role } = useAppData()
   // Trainer: der Testtag stand vorher als eigene Position in der Leiste;
@@ -69,7 +79,6 @@ export function ActionOrb({ placement = 'dock' }: { placement?: 'dock' | 'header
     { key: 'session', icon: Plus, to: '/diagnostik/neu' },
   ] as const satisfies readonly { key: string; icon: typeof Plus; to: string | null }[]
 
-  const header = placement === 'header'
 
   return (
     <div
@@ -127,6 +136,7 @@ export function ActionOrb({ placement = 'dock' }: { placement?: 'dock' | 'header
       </ul>
 
       <button
+        ref={toggle}
         type="button"
         aria-expanded={open}
         aria-controls={menuId}

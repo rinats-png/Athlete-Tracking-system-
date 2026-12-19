@@ -2,7 +2,7 @@ import { DERIVE_VERSION } from '@/domain/metricContract'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { clearBackup, recoverFromBackup, writeBackup } from './backup'
 import { backupReminder, type BackupReminder } from '@/domain/backupReminder'
-import { buildDemoData } from '@/data/demoSeed'
+import { buildDemoData, repairDemoTexts } from '@/data/demoSeed'
 import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
 import { exportAthlete, importAthlete } from '@/lib/store/handover'
 import type { HandoverOutcome } from '@/lib/store/handover'
@@ -407,7 +407,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
    */
   const [initial] = useState(() => loadData())
   const [store, setStore] = useState<StoredData>(() =>
-    mode === 'demo' && countResults(initial.data) === 0 ? buildDemoData() : initial.data,
+    mode === 'demo' ? (countResults(initial.data) === 0 ? buildDemoData() : repairDemoTexts(initial.data)) : initial.data,
   )
   const [storageBlocked, setStorageBlocked] = useState(initial.unavailable)
   /**

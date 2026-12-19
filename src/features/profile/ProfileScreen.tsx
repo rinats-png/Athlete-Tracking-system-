@@ -101,7 +101,9 @@ export function ProfileScreen() {
         </RowGroup>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      {/* grid-cols-1 = minmax(0,1fr): bei großer Systemschrift darf die Karte
+          nicht auf die Mindestbreite des Datumsfelds wachsen (R7, 200 % Text). */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Panel>
           <PanelHeader title={t('profile.person')} subtitle={t('profile.personHint')} />
           <div className="space-y-4 px-4 py-4">
@@ -141,7 +143,7 @@ export function ProfileScreen() {
                 value={data.profile.birthDate ?? ''}
                 max={new Date().toISOString().slice(0, 10)}
                 onChange={(e) => saveProfile({ birthDate: e.target.value || null })}
-                className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+                className="mt-1.5 h-11 w-full min-w-0 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
               />
               {age != null && (
                 <span className="mt-1 block text-[11px] text-ink-muted">
@@ -256,7 +258,7 @@ export function ProfileScreen() {
                         : null,
                     })
                   }
-                  className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+                  className="mt-1.5 h-11 w-full min-w-0 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
                 />
               </label>
             </div>

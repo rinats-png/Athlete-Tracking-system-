@@ -9,7 +9,7 @@ import { StatTile } from '@/components/ui/StatTile'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { AREA_IMAGES } from '@/data/visuals'
 import { Thumb } from '@/components/ui/PhotoCard'
-import { exerciseImageUrl } from '@/data/exerciseImages'
+import { exerciseCutoutUrl, exerciseImageUrl } from '@/data/exerciseImages'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { exerciseByKey } from '@/data/exercises'
@@ -53,7 +53,7 @@ function blank(day: string): StoredWorkout {
  * Blockvergleich sagt «unverändert», nicht «Plateau brechen» (§81).
  */
 /** Bild einer Einheit: die erste Übung mit Bild, sonst das Bereichsbild. */
-const workoutImage = (w: StoredWorkout) => w.exercises.map((x) => exerciseImageUrl(x.exerciseKey)).find(Boolean) ?? AREA_IMAGES.training
+const workoutImage = (w: StoredWorkout) => w.exercises.map((x) => exerciseCutoutUrl(x.exerciseKey) ?? exerciseImageUrl(x.exerciseKey)).find(Boolean) ?? AREA_IMAGES.training
 
 export function TrainingScreen() {
   const { t } = useTranslation()

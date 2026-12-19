@@ -67,7 +67,7 @@ export function PanelHeader({
     <div className={cn('flex items-start justify-between gap-4 px-4 pt-4 pb-2', className)}>
       <div className="min-w-0">
         <div className="flex items-center gap-1">
-          <h2 className="text-[17px] leading-snug font-semibold text-ink">{title}</h2>
+          <h2 className="min-w-0 text-[17px] leading-snug font-semibold text-ink hyphens-auto [overflow-wrap:anywhere]">{title}</h2>
           {note && (
             <button
               type="button"

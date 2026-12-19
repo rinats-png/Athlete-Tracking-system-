@@ -10,6 +10,7 @@ import { ComplexityDot } from '@/features/library/bits'
 import { blockText } from '@/features/plan/planText'
 import { cn } from '@/lib/utils'
 import { exerciseStageImage } from '@/data/visuals'
+import { pictureProps } from '@/data/exerciseImages'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
 import { cameraRuleFor } from '@/domain/repCounter'
 import { RestRing } from '@/features/workout/RestRing'
@@ -492,7 +493,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
             })}
           </div>
           <div className="mt-3 flex items-center gap-3">
-            {focus.image && <img src={focus.image} alt="" decoding="async" className="size-16 shrink-0 rounded-xl object-cover" />}
+            {focus.image && <img {...pictureProps(focus.image, 64)} alt="" decoding="async" className="size-16 shrink-0 rounded-xl object-cover" />}
             <div className="min-w-0">
               <p className="label-tag">
                 {t('workout.focus.exercise', { n: focus.order, of: parts.length })}

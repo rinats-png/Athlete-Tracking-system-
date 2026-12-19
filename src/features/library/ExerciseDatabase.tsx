@@ -6,7 +6,7 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EMPTY_FILTER, filterExercises, type ExerciseFilter } from '@/domain/library'
 import type { Complexity, LibraryExercise } from '@/domain/libraryTypes'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
-import { exerciseImageUrl } from '@/data/exerciseImages'
+import { exerciseCutoutUrl, exerciseImageUrl, pictureProps } from '@/data/exerciseImages'
 import { cn } from '@/lib/utils'
 import { ComplexityDot, CoachPill } from './bits'
 
@@ -79,11 +79,11 @@ export function ExerciseDatabase({ exercises }: { exercises: LibraryExercise[] }
           <ul>
             {list.map((e) => {
               const legacy = REGISTRY_TO_LEGACY[e.id]
-              const img = legacy ? exerciseImageUrl(legacy) : null
+              const img = legacy ? exerciseCutoutUrl(legacy) ?? exerciseImageUrl(legacy) : null
               return (
                 <li key={e.id} className="border-t border-line first:border-t-0">
                   <Link to={`/plan/uebungen/${e.id}`} data-testid={`exdb-item-${e.id}`} className="flex min-h-14 items-center gap-3 px-4 py-2 hover:bg-surface-sunken">
-                    {img ? <img src={img} alt="" width={40} height={40} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" /> : <span className="grid h-10 w-10 shrink-0 place-items-center rounded bg-surface-sunken"><ComplexityDot level={e.complexity} /></span>}
+                    {img ? <img {...pictureProps(img, 40)} alt="" width={40} height={40} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" /> : <span className="grid h-10 w-10 shrink-0 place-items-center rounded bg-surface-sunken"><ComplexityDot level={e.complexity} /></span>}
                     <span className="min-w-0 flex-1">
                       <span className="block text-[14px]">{e.name}</span>
                       <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-ink-secondary">

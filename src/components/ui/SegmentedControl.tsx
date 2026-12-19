@@ -29,7 +29,7 @@ export function SegmentedControl<T extends string>({
     <div
       role="radiogroup"
       aria-label={label}
-      className={cn('inline-flex items-stretch gap-0.5 rounded-pill border border-glass-border bg-[var(--k-track)] p-1', className)}
+      className={cn('inline-flex max-w-full flex-wrap items-stretch gap-0.5 rounded-[26px] border border-glass-border bg-[var(--k-track)] p-1', className)}
     >
       {options.map((option) => {
         const selected = option.value === value

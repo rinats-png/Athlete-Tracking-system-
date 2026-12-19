@@ -85,3 +85,41 @@ export const EXERCISE_IMAGE_KEYS: ReadonlySet<string> = new Set<string>([
 export function exerciseImageUrl(key: string): string | null {
   return EXERCISE_IMAGE_KEYS.has(key) ? `/testbilder/U_${key}.jpg` : null
 }
+
+/**
+ * Freigestellte Vorschaubilder (R7, docs/uebungsbilder.md): ein Athlet, eine
+ * Bewegungsphase, transparenter Grund — für die kleinen Plätze (40, 64 und
+ * 92 px). Die Sequenzen oben bleiben für die ausführliche Anleitung.
+ *
+ * Datei: `public/uebungen/<key>-<breite>.webp` in den Breiten
+ * `CUTOUT_WIDTHS` (2× und 3× der drei Plätze). Auch hier gilt: nur Schlüssel,
+ * deren Dateien WIRKLICH vorliegen — ein Prüffall hält beides gleich.
+ */
+export const EXERCISE_CUTOUT_KEYS: ReadonlySet<string> = new Set<string>([
+])
+
+export const CUTOUT_WIDTHS = [80, 128, 184, 276] as const
+
+/** Adresse des freigestellten Bildes (mittlere Breite), oder null. */
+export function exerciseCutoutUrl(key: string): string | null {
+  return EXERCISE_CUTOUT_KEYS.has(key) ? `/uebungen/${key}-184.webp` : null
+}
+
+const CUTOUT = /^\/uebungen\/(\w+)-\d+\.webp$/
+
+/**
+ * Bildattribute für jede Bildstelle: ein freigestelltes Bild bekommt seine
+ * Breitenreihe (`srcSet`, `sizes`) und `data-cutout` — damit läuft es ohne
+ * Filter, Mischmodus und Maske (styles/training.css). Alles andere bleibt
+ * unverändert.
+ */
+export function pictureProps(src: string, px: number): { src: string; srcSet?: string; sizes?: string; 'data-cutout'?: '' } {
+  const m = CUTOUT.exec(src)
+  if (!m) return { src }
+  return {
+    src,
+    srcSet: CUTOUT_WIDTHS.map((w) => `/uebungen/${m[1]}-${w}.webp ${w}w`).join(', '),
+    sizes: `${px}px`,
+    'data-cutout': '',
+  }
+}

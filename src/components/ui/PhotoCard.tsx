@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils'
+import { pictureProps } from '@/data/exerciseImages'
 
 /**
  * Fotokarte: das Bild füllt die Karte, der Text steht unten auf einem
@@ -35,5 +36,5 @@ export function Segments({ total, done, current, className }: { total: number; d
 
 /** Vorschaubild in Listen (48 px); ohne Bild eine ruhige Fläche gleicher Größe. */
 export function Thumb({ src, className }: { src: string | null | undefined; className?: string }) {
-  return src ? <img src={src} alt="" loading="lazy" decoding="async" className={cn('thumb', className)} /> : <span className={cn('thumb', className)} aria-hidden />
+  return src ? <img {...pictureProps(src, 48)} alt="" loading="lazy" decoding="async" className={cn('thumb', className)} /> : <span className={cn('thumb', className)} aria-hidden />
 }

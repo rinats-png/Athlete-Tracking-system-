@@ -2,6 +2,7 @@ import { useId, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { pictureProps } from '@/data/exerciseImages'
 
 /**
  * Bausteine des ruhigen Designs (docs/design-ruhig.md): Listen sind Zeilen
@@ -12,7 +13,7 @@ const rowClass = 'flex min-h-14 w-full items-center gap-3 py-3 text-left'
 
 /** Kleines Bild oder Symbol links in einer Zeile. */
 export function RowThumb({ image, children }: { image?: string | null; children?: ReactNode }) {
-  if (image) return <img src={image} alt="" decoding="async" className="size-11 shrink-0 rounded-[var(--radius-sm)] object-cover" />
+  if (image) return <img {...pictureProps(image, 44)} alt="" decoding="async" className="size-11 shrink-0 rounded-[var(--radius-sm)] object-cover" />
   return <span className="grid size-11 shrink-0 place-items-center rounded-[var(--radius-sm)] bg-surface-raised text-ink-secondary shadow-[inset_0_1px_0_var(--glass-edge)] [&_svg]:size-5">{children}</span>
 }
 

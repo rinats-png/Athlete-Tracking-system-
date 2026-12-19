@@ -1,0 +1,187 @@
+{
+ "stops": [
+  {
+   "el": "a «Zum Inhalt springen»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "a «Suchen»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "a «Einheit öffnen»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "a «5/6\nKerntests»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "a «hoch\nDatenlage»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "a «70 T\nLandesmeisterschaft · 27.»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "a «155\nMin. aktiv diese Woche»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "a «Deine Woche\n2 Einheiten\nMo\nDi\n»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "a «Kraft frei»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "a «Lauf»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "a «Runden»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "a «Kamera»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "button «Timer»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "a «Verlauf»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "button «Special Judo Fitness Test\n± ?\n»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "button «Griffkraft (Handdynamometer)\n±»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "button «Cooper-Test (12 Minuten)\n± ?\n+»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "button «Ändern»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "a «Countermovement Jump\nNächster »",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "button «Größte messbare Lücke\nGrößte m»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "button «Heute»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "button «Leistung»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "button «Schnellaktionen öffnen»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "button «Fuel»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "button «Profil»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "body",
+   "visible": false,
+   "ring": false
+  },
+  {
+   "el": "a «Zum Inhalt springen»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "a «Suchen»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "a «Einheit öffnen»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  },
+  {
+   "el": "a «5/6\nKerntests»",
+   "visible": true,
+   "ring": true,
+   "focusVisible": true
+  }
+ ],
+ "orb": {
+  "focusAfterOpen": "Termin anlegen",
+  "focusAfterEscape": "Schnellaktionen öffnen"
+ }
+}

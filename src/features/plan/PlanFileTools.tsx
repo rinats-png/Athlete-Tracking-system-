@@ -60,7 +60,8 @@ export function PlanImportButton({ onImported }: { onImported: (report: ImportRe
 
   return (
     <div className="space-y-2" data-testid="plan-import">
-      <input ref={input} type="file" accept="application/json,.json" className="sr-only" data-testid="plan-import-input" onChange={(e) => void onFile(e.target.files?.[0])} />
+      {/* Nur über die Schaltfläche darunter erreichbar: kein eigener Tabulatorhalt, aber benannt (R7, Bildschirmleser). */}
+      <input ref={input} type="file" accept="application/json,.json" className="sr-only" tabIndex={-1} aria-label={t('file.import')} data-testid="plan-import-input" onChange={(e) => void onFile(e.target.files?.[0])} />
       <button type="button" data-testid="plan-import-button" onClick={() => input.current?.click()} className="inline-flex min-h-11 items-center gap-2 rounded-pill border border-line px-4 text-[13px]">
         <Upload size={15} aria-hidden />
         {t('file.import')}

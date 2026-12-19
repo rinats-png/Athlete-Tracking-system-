@@ -6,6 +6,21 @@
 
 **Für alle Übungen gilt:** ein Athlet führt die Übung sauber aus. Bei dynamischen Übungen 2–3 Phasen als Mehrfachbelichtung, bei statischen eine Haltung. Das Gerät ist realistisch, schwarz oder anthrazit, ohne Logos. Keine Zahlen, keine Technikhinweise, keine Beschriftung. Wechselnde Athleten (männlich und weiblich) sind erwünscht.
 
+## Freigestellte Vorschaubilder (R7, Dezember 2026)
+
+Neben den Bewegungssequenzen (`U_<key>.jpg`, für ausführliche Anleitungen) gibt es einen zweiten Pfad für
+kleine Vorschaubilder: **ein** Athlet, **eine** Phase, freigestellt (transparent), natürliche Haut, gleiches
+Licht und gleiche Kleidung für alle Motive, Gerät vollständig, keine Partikel, keine Mehrfachbelichtung.
+
+- Dateien: `public/uebungen/<key>-<80|128|184|276>.webp` (quadratisch, Alpha), erzeugt mit
+  `design/redesign/r7/freisteller.py` aus einer transparenten PNG.
+- Freischalten: Schlüssel in `EXERCISE_CUTOUT_KEYS` (`src/data/exerciseImages.ts`) eintragen; der Prüffall
+  `tests/exerciseImages.spec.ts` verlangt alle vier Breiten und keine verwaisten Dateien.
+- Anzeige: `exerciseThumbImage` und `pictureProps` (srcset je Anzeigegröße 40/44/48/64/92 px); ohne Freisteller
+  bleibt die Sequenz. Auf Fotos keine Filter, keine Invertierung, keine Mischmodi.
+- Welche Übungen zuerst: `design/redesign/r7/bildtabelle.md` (Priorität A/B/C). Stand: 0 Freisteller; die drei
+  Piloten (Kniebeuge, Rumänisches Kreuzheben, Klimmzug) warten auf die Kostenfreigabe (`docs/redesign.md`, R7).
+
 ## Beine (13)
 
 | Übung (Dateiname) | Was auf dem Bild zu sehen sein soll |

@@ -208,7 +208,7 @@ export function TestDayScreen() {
       )}
 
       {testDays.length === 0 ? (
-        <EmptyState title={t('testDay.plural')} body={t('testDay.none')} />
+        <EmptyState heading="h2" title={t('testDay.plural')} body={t('testDay.none')} />
       ) : (
         <Panel>
           <PanelHeader title={t('testDay.plural')} />

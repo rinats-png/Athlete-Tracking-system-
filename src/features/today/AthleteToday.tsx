@@ -6,7 +6,7 @@ import { Disclosure, Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { sessionName } from '@/features/plan/planText'
 import { planMode } from '@/domain/planMode'
 import { missedOccurrences, occurrences, openOccurrencesOn } from '@/domain/trainingBlock'
-import { sessionImage } from '@/data/visuals'
+import { sessionThumbImage } from '@/data/visuals'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { OverviewScreen } from '@/features/overview/OverviewScreen'
@@ -216,7 +216,7 @@ function TodayWithData() {
             <Row
               to="/plan/kalender"
               testId="tl-missed"
-              lead={<RowThumb image={sessionImage(plan.missed.session)} />}
+              lead={<RowThumb image={sessionThumbImage(plan.missed.session)} />}
               title={<span className="text-warning">{sessionName(plan.missed.session, t)}</span>}
               sub={`${shortDay(plan.missed.date)} · ${t('look.today.missed')}`}
             />
@@ -225,7 +225,7 @@ function TodayWithData() {
             <Row
               to="/plan/kalender"
               testId="tl-next"
-              lead={<RowThumb image={sessionImage(plan.upcoming.session)} />}
+              lead={<RowThumb image={sessionThumbImage(plan.upcoming.session)} />}
               title={sessionName(plan.upcoming.session, t)}
               sub={[shortDay(plan.upcoming.date), plan.upcoming.time ? t('cal.time.at', { time: plan.upcoming.time }) : null, t(`plan.intent.${plan.upcoming.session.primaryIntent}`), plan.upcoming.session.plannedDurationMin != null ? t('athleteToday.session.minutes', { minutes: plan.upcoming.session.plannedDurationMin }) : null].filter(Boolean).join(' · ')}
             />

@@ -12,7 +12,7 @@ import { TEST_CATALOG, getTest } from '@/data/testCatalog'
 import { DISCIPLINES } from '@/data/sportProfiles'
 import { TRAINING_FOCI, type TrainingFocus } from '@/data/searchFocus'
 import { testImageUrl } from '@/data/testImages'
-import { goalImage, intentImage, libraryExerciseImage } from '@/data/visuals'
+import { exerciseThumbImage, goalImage, intentImage } from '@/data/visuals'
 import { INTENT_OF_TEMPLATE, librarySession } from '@/domain/library'
 import { planMode } from '@/domain/planMode'
 import { exerciseDocs, focusFit, groupHits, planDocs, searchAll, sessionDocs, sportDocs, sportFocusRoles, testDocs, type SearchDoc, type SearchKind } from '@/domain/search'
@@ -170,7 +170,7 @@ export function SearchScreen() {
       }
       case 'exercise': {
         const e = exercises?.find((x) => x.id === doc.id)
-        return linkRow(`/plan/uebungen/${doc.id}`, `search-exercise-${doc.id}`, <Thumb src={libraryExerciseImage(doc.id)} />, name(doc), e?.section ?? '', fitLines(doc))
+        return linkRow(`/plan/uebungen/${doc.id}`, `search-exercise-${doc.id}`, <Thumb src={exerciseThumbImage(doc.id)} />, name(doc), e?.section ?? '', fitLines(doc))
       }
     }
   }

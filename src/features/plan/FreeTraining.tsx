@@ -13,7 +13,7 @@ import { librarySession } from '@/domain/library'
 import { canStartCustom, customSession, MAX_FREE_EXERCISES, type FreePick } from '@/domain/freeSession'
 import type { SetLogEntry } from '@/domain/setLog'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
-import { AREA_IMAGES, goalImage, libraryExerciseImage, sessionImage } from '@/data/visuals'
+import { AREA_IMAGES, exerciseThumbImage, goalImage, sessionImage } from '@/data/visuals'
 import { useLibrary, usePlanWeeks } from '@/features/library/useLibrary'
 import { UnreviewedBanner } from '@/features/library/bits'
 import { SetLogger, type SetLoggerState, type Swap } from '@/features/plan/SetLogger'
@@ -158,7 +158,7 @@ export function FreeBuildScreen() {
               {hits.map((e) => (
                 <li key={e.id}>
                   <button type="button" onClick={() => { setPicks([...picks, { exerciseId: e.id, name: e.name, sets: 3, reps: null }]); setQuery('') }} data-testid={`free-add-${e.id}`} className="flex min-h-12 w-full items-center gap-3 px-3 py-1.5 text-left text-[14px]">
-                    <Thumb src={libraryExerciseImage(e.id)} className="size-9" />
+                    <Thumb src={exerciseThumbImage(e.id)} className="size-9" />
                     <span className="min-w-0 flex-1 truncate">{e.name}</span>
                     <Plus size={16} aria-hidden className="text-accent-text" />
                   </button>

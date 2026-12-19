@@ -1,0 +1,62 @@
+[
+ {
+  "path": "/",
+  "theme": "light",
+  "overflow": 0
+ },
+ {
+  "path": "/woche",
+  "theme": "light",
+  "overflow": 0
+ },
+ {
+  "path": "/ernaehrung",
+  "theme": "light",
+  "overflow": 0
+ },
+ {
+  "path": "/training",
+  "theme": "light",
+  "overflow": 0
+ },
+ {
+  "path": "/diagnostik",
+  "theme": "light",
+  "overflow": 0
+ },
+ {
+  "path": "/profil",
+  "theme": "light",
+  "overflow": 0
+ },
+ {
+  "path": "/",
+  "theme": "dark",
+  "overflow": 0
+ },
+ {
+  "path": "/woche",
+  "theme": "dark",
+  "overflow": 0
+ },
+ {
+  "path": "/ernaehrung",
+  "theme": "dark",
+  "overflow": 0
+ },
+ {
+  "path": "/training",
+  "theme": "dark",
+  "overflow": 0
+ },
+ {
+  "path": "/diagnostik",
+  "theme": "dark",
+  "overflow": 0
+ },
+ {
+  "path": "/profil",
+  "theme": "dark",
+  "overflow": 0
+ }
+]

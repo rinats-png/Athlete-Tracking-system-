@@ -6,6 +6,7 @@ import { Lock, Unlock, X } from 'lucide-react'
 import { formatClock } from '@/domain/workoutClock'
 import { KydonArc } from '@/components/kydon/KydonFormen'
 import { cn } from '@/lib/utils'
+import { pictureProps } from '@/data/exerciseImages'
 
 /**
  * Bausteine der Vollbild-Bühne (docs/vollbild-workout.md, Ansatz A): die Uhr
@@ -203,7 +204,7 @@ export function StageBackdrop({ image, phase = null }: { image: string | null; p
   const glow = phase === 'work' ? 'var(--k-green)' : phase === 'warn' ? 'var(--k-signal-note)' : null
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10" data-glow={glow ? phase : undefined}>
-      {image && <img src={image} alt="" decoding="async" className="size-full object-cover opacity-[0.09] grayscale [mask-image:linear-gradient(180deg,#000,transparent_62%)]" />}
+      {image && <img src={image} alt="" decoding="async" className="size-full object-cover opacity-[0.09] [mask-image:linear-gradient(180deg,#000,transparent_62%)]" />}
       {glow && <div className="absolute inset-0" style={{ background: `radial-gradient(120% 55% at 50% 104%, color-mix(in oklab, ${glow} 24%, transparent), transparent 72%)` }} />}
     </div>
   )
@@ -236,7 +237,7 @@ export function StageRing({ fraction, children, controls, className }: { fractio
 export function StageNext({ label, name, image, testId, nameTestId, className }: { label: string; name: string; image?: string | null; testId?: string; nameTestId?: string; className?: string }) {
   return (
     <div className={cn('kt-next flex items-center gap-3', className)} data-testid={testId}>
-      {image && <img src={image} alt="" decoding="async" className="kt-photo kt-next-img" />}
+      {image && <img {...pictureProps(image, 64)} alt="" decoding="async" className="kt-photo kt-next-img" />}
       <div className="min-w-0 flex-1">
         <p className="text-[12.5px] leading-tight text-ink-secondary">{label}</p>
         <p className="mt-0.5 line-clamp-2 text-[16px] leading-snug font-semibold text-ink hyphens-auto [overflow-wrap:break-word]" title={name} data-testid={nameTestId}>{name}</p>

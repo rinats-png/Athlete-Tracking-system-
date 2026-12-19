@@ -39,16 +39,17 @@ Stand und Belege: `docs/redesign.md` (Aufgaben R0–R6, Abschnitt «Abnahme»).
 
 | Wartet auf dich | Warum |
 |---|---|
-| Designfreigabe R6: `design/redesign/r6/{g,t,l}/` (Vergleichsbilder `vergleich-hell/-dunkel.png` in g und t), Abnahmebögen `r6/abnahme/bogen/` | ohne Freigabe bleibt R6 «umgesetzt, nicht freigegeben» |
-| Übungsbilder: 72 Bilder durch Fotos im Stil der Vorlage ersetzen (ca. 190 Credits aus deinem Guthaben)? | wäre eine neue Bildentscheidung gegenüber `docs/bildauftrag.md` («Particle Athlete») |
-| Logo: Puls-Kachel (heute) oder Vier-Kachel-Marke aus 63462 | eine Bildmarke, Entscheidung beim Auftraggeber |
+| Designfreigabe R6/R7: Vorher/Nachher `design/redesign/r7/vergleich/vorher-nachher-{hell,dunkel}.png`, Einzelbilder `r7/{g,t}/` | ohne Freigabe bleibt es «umgesetzt, nicht freigegeben» |
+| Übungsbilder, Piloten Kniebeuge, RDL, Klimmzug: Seedream 5.5 (3 Credits, transparent) oder Nano Banana Pro (8 Credits, ohne Alpha)? | keine Bildgenerierung ohne Freigabe; volle Abdeckung später ≈ 165 bzw. ≈ 446 Credits |
+| Logo: Puls-Kachel oder Vier-Kachel (`design/redesign/r7/logo/logo-vergleich-{hell,dunkel}.png`) | keine Umstellung ohne Entscheidung |
 | Merge in den Hauptzweig und Deployment | nur mit gesonderter Freigabe |
 
 | Wartet auf mich | Stand |
 |---|---|
-| Barrierearme Darstellung: erzwungene Farben, Bildschirmleser-Durchgang, 200 % Text | einzige offene Prüfgruppe in `pruefung/zusatz.csv` |
-| Glas auf schwächeren Android-Geräten messen | braucht ein echtes Gerät |
+| Bildschirmleser-Durchgang (TalkBack/VoiceOver) und Systemschriftgröße am Telefon | braucht ein echtes Gerät; strukturell geprüft (`docs/redesign.md`, R7) |
+| Glas auf schwächeren Android-Geräten messen | braucht ein echtes Gerät; Simulation (CPU × 4) ohne Befund |
 | Kamera und Sensoren visuell | blockiert ohne echtes Gerät; funktional über `cameraCounter` geprüft |
+| Freisteller einspielen, sobald die Piloten freigegeben sind | Pfad, Werkzeug und Prüffall stehen (`docs/uebungsbilder.md`) |
 
 ## Wartet auf dich
 
