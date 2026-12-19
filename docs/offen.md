@@ -35,12 +35,12 @@ Stand: 19. Dezember 2026
 
 ## Redesign (Zweig `kydon-redesign`, nur Sicherung — kein Merge, kein Deployment)
 
-Stand und Belege: `docs/redesign.md` (Aufgaben R0–R8, Abschnitte «Abnahme», «R7», «R8»).
+Stand und Belege: `docs/redesign.md` (Aufgaben R0–R9, Abschnitte «Abnahme», «R7», «R8», «R9»).
 
 | Wartet auf dich | Warum |
 |---|---|
-| Visuelle Freigabe der drei Piloten (`design/redesign/r8/vergleich/`: Originale, 40/64/92 px, Vorher/Nachher der fünf Bildplätze) | danach Serie Los 1–3 (`design/redesign/r8/serienplan.md`, 62 Motive, 62–75 Credits) — bis dahin gesperrt |
-| Fotokarten mit Partikel-Sequenzen (z. B. «maximal» auf `/woche`, Einheitsbilder): nach der Serie auf Freisteller umstellen oder behalten? | R8 hat nur die Übungs-Vorschaubilder umgestellt |
+| Fachliche Abnahme der 62 R9-Motive durch einen Trainer (`design/redesign/r9/kontakt/los{1,2,3}.png`), besonders Frontkniebeuge und Hang Power Clean | bisher nur KI-Sichtprüfung, keine Expertenfreigabe |
+| Kostenplan restliche 64 Datenbankübungen (`design/redesign/r9/kostenplan-rest.md`: 80 / 77 / 41 Credits je Variante) | nicht freigegeben; bis dahin neutrales Ersatzbild |
 | Merge in den Hauptzweig und Deployment | nur mit gesonderter Freigabe |
 
 | Wartet auf mich | Stand |

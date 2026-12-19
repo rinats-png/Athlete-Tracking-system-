@@ -12,12 +12,12 @@ gleichbleibende Textbeschreibung der R8-Kniebeuge). Jeder Auftrag mit `max_credi
 | Los 1 + RDL v2 (`kydon-r9-los1-01`) | 21 | 21,0 | 21,0 | 1206,3 |
 | Los 1 Nachbesserung 1 (`kydon-r9-los1-korr-01`: Bankdrücken, Rudern, Beinbeuger, Trizepsdrücken, Seitheben) | 5 | 5,0 | 26,0 | 1201,3 |
 | Los 1 Nachbesserung 2 (`kydon-r9-los1-korr-02`: Bankdrücken ohne Ablage) | 1 | 1,0 | 27,0 | 1200,3 |
-
 | Los 2 (`kydon-r9-los2-01`) | 21 | 21,0 | 48,0 | 1179,3 |
 | Los 3 + Nachbesserung Los 2 (`kydon-r9-los3-01`: 21 Motive, dazu Swing, Ab Wheel, Frontkniebeuge, Seitstütz) | 25 | 25,0 | 73,0 | 1154,3 |
-
-Kontostand nach Los 1 abgefragt: **1200,3** (stimmt mit 1227,3 − 27,0 überein).
 | Nachschuss Frontablage (`kydon-r9-frontablage-01`: Frontkniebeuge 3. Fassung, Hang Power Clean 2. Fassung) | 2 | 2,0 | **75,0** | 1152,3 |
+
+Kontostand nach Los 1 abgefragt: **1200,3** (stimmt mit 1227,3 − 27,0 überein); zum Abschluss erneut
+abgefragt (R9.6, kostenlos): **1152,3** — stimmt mit 1227,3 − 75,0 überein.
 
 Die Freigabe von 75 Credits ist damit **genau ausgeschöpft, nicht überschritten**.
 

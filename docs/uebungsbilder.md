@@ -19,13 +19,15 @@ Licht und gleiche Kleidung für alle Motive, Gerät vollständig, keine Partikel
   (`back_squat`), sonst die Datenbankkennung (`EX_STR_ACC_021_GOBLET_SQUAT`). Keine Doppeldateien.
 - Freischalten: Schlüssel in `EXERCISE_CUTOUT_KEYS` eintragen; der Prüffall `tests/exerciseImages.spec.ts`
   verlangt alle vier Breiten, keine verwaisten Dateien und einen gültigen Schlüssel.
-- Anzeige: überall `exerciseThumbUrl` (Freisteller, sonst Sequenz) bzw. `exerciseImageUrl` (Sequenz) und
-  `pictureProps` (srcset je Anzeigegröße 40/44/48/64/92 px). Auf Fotos keine Filter, keine Invertierung,
-  keine Mischmodi.
-- Stand: **3 Freisteller** — Kniebeuge, Rumänisches Kreuzheben, Klimmzug (R8-Piloten, Seedream 5.5,
-  Originale und Prompts in `design/redesign/r8/piloten/`). Reihenfolge der übrigen: `design/redesign/r8/serienplan.md`
-  (62 Planübungen in drei Losen); Gesamtbestand `design/redesign/r7/bildtabelle.md`. Serie gesperrt bis zur
-  visuellen Freigabe der Piloten.
+- Anzeige: Übersichten und Vorschaubilder über `exerciseThumbUrl` (Freisteller, sonst neutrales Ersatzbild
+  `/bilder/kydon-neutral.svg`, klein `kydon-neutral-klein.svg`), Tests über `testThumbImage`
+  (`src/data/testImages.ts`), Karten über `CoverImage`; ausführliche Anleitungen weiter `exerciseImageUrl`
+  (Sequenz). `pictureProps` liefert das srcset je Anzeigegröße (40/44/48/64/92 px). Auf Fotos keine Filter,
+  keine Invertierung, keine Mischmodi.
+- Stand (R9, 19.12.): **64 Freisteller** von 128 Datenbankübungen — alle Übungen der Plan-Vorlagen sind
+  abgedeckt. Originale `design/redesign/r9/originale/` (R8-Piloten `r8/piloten/`), Prompts
+  `r9/prompts.json`, Kosten und Sichtprüfung `r9/kostenprotokoll.md`. Die übrigen 64: Kostenplan
+  `r9/kostenplan-rest.md` (nicht freigegeben).
 
 ## Beine (13)
 

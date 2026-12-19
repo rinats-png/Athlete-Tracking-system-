@@ -32,7 +32,8 @@ beide Referenzbilder erneut ansehen, dann die Aufgabenliste unten.
 | R5 | Abnahme: alle Routen beide Modi, Tests, Tabellen, Bericht | erledigt bis auf zwei Gruppen — 94/94 Routen und 23/25 Zusatzgruppen je Modus belegt (offen: Barrierearme Darstellung; blockiert: Kamera und Sensoren); Prüffälle Telefon 2066 grün / 0 rot / 3 übersprungen, Tablet und Desktop nach Korrekturen grün (R7: alle drei in einem Lauf belegt); Abschnitt «Abnahme» unten |
 | R6 | Visuelle Verfeinerung und Referenztreue (Ergänzungsauftrag 19.12.) | umgesetzt, Designfreigabe offen — Pakete G (Material, Heute, Woche, Ernährung), T (Timer, Training), L (Landing, Einstieg, Druck); Aufnahmen `design/redesign/r6/{g,t,l}/`, Abnahmebögen `r6/abnahme/`; Landing-Produktaufnahmen 780×1688 |
 | R7 | Bildarchitektur, Logo-Vergleich, Feinschliff, technische Abnahme (19.12.) | freigegeben als Designgrundlage (R8-Auftrag) — Abschnitt «R7» unten; Belege `design/redesign/r7/` |
-| R8 | Vier-Kachel-Marke, drei Pilotfreisteller (3 Credits), eine Bildauflösung für 128 Übungen, Welle ohne Kante, Serienplan (19.12.) | umgesetzt; Serie gesperrt bis zur visuellen Freigabe — Abschnitt «R8» unten; Belege `design/redesign/r8/` |
+| R8 | Vier-Kachel-Marke, drei Pilotfreisteller (3 Credits), eine Bildauflösung für 128 Übungen, Welle ohne Kante, Serienplan (19.12.) | umgesetzt; Piloten freigegeben (R9-Auftrag) — Abschnitt «R8» unten; Belege `design/redesign/r8/` |
+| R9 | Serie 61 Motive + RDL v2 (75 Credits), Übersichten ohne Partikel, neutrales Ersatzbild, technische Abschlussprüfung (19.12.) | umgesetzt; fachliche Motivabnahme und Restserie offen — Abschnitt «R9» unten; Belege `design/redesign/r9/` |
 
 ## Entscheidungen
 
@@ -343,3 +344,96 @@ das braucht eine Alias-Zuordnung im Bildschlüssel und ist nicht umgesetzt.
 Barrierefreiheit, Designsystem, Trainer, Bibliotheken, Training, Satz und Pause, Wochenbericht, Einstieg,
 Anmeldung, Kalender), Telefon und Desktop in einem Lauf: **400 grün, 0 rot, 8 übersprungen** (nur andere
 Breiten). Volle Suite und Tablet für R8 nicht erneut gelaufen.
+
+## R9 – Übungsserie, Bildwelt ohne Partikel, technische Abschlussprüfung (19.12.)
+
+Kostenfreigabe: höchstens 75 Credits — verbraucht **75,0** (Kontostand 1227,3 → 1152,3, zum Schluss
+abgefragt). Kein Merge, kein Deployment, keine Servermigration. Kostenprotokoll und Sichtprüfung je Los:
+`design/redesign/r9/kostenprotokoll.md`. Die Sichtprüfung ist eine KI-Prüfung (Anatomie, Griff, Gelenke,
+Gerät, Phase) und **keine sportfachliche Expertenfreigabe**.
+
+### 1. Serie
+
+| | Anzahl |
+|---|---:|
+| Aufträge erzeugt (Seedream 5.5, 2K, 1:1, transparent, ohne Referenzbild) | 75 |
+| angenommen und eingebaut (61 neue Motive + RDL v2) | 62 |
+| verworfen und neu aufgenommen (Los 1: 6, Los 2: 4, Los 3: 2 Frontablage) | 12 |
+| verworfen ohne Ersatz (Aktives Beinschwingen: gebeugtes Knie, schwebende Stütze) | 1 |
+| Freisteller gesamt (mit den drei R8-Piloten) | **64** |
+
+Originale verlustarm 2048 px in `design/redesign/r9/originale/` (8,4 MB, nicht ausgeliefert), verworfene
+Fassungen 512 px in `r9/verworfen/`, Prompts in `r9/prompts.json` (`serie.py`), Kontaktbögen 40/64/92 px hell
+und dunkel in `r9/kontakt/los{1,2,3}.png`. Ausgeliefert: `public/uebungen/` (2,0 MB, 4 Breiten je Motiv plus
+Klimmzug-Kleinausschnitt `pull_up-k` für 40 px). Einziges wiederkehrendes Fehlerbild: Frontablage mit
+hängenden Ellbogen (dreimal); gelöst mit strenger Seitenansicht und der Formulierung «Olympic rack».
+
+**Abdeckung:** 64 von 128 Datenbankübungen; alle 59 Übungen der Plan-Vorlagen (100 % der
+Planverwendungen); von den 65 Planübungen des Serienplans 64 (es fehlt Aktives Beinschwingen). Rest und
+Kostenplan (nicht freigegeben): `design/redesign/r9/kostenplan-rest.md`.
+
+### 2. Bildwelt der Übersichten ohne Partikel
+
+Partikelsequenzen (`public/testbilder/`) erscheinen nicht mehr auf Übersichten und Schmuckkarten. Quelle
+überall ein Freisteller oder das neutrale Ersatzbild:
+
+| Baustein | Datei |
+|---|---|
+| Ersatzbild groß (Graphit, Licht, Welle) / klein (transparent, zwei Wellenstriche, ab ≤ 96 px) | `public/bilder/kydon-neutral.svg`, `kydon-neutral-klein.svg` |
+| Übung → Freisteller, sonst neutral | `exerciseThumbUrl` (`src/data/exerciseImages.ts`) |
+| Test → Übung → Freisteller, sonst neutral (`TEST_EXERCISE`) | `testThumbImage` (`src/data/testImages.ts`) |
+| Ziel, Einheitstyp, Bereich, Diagnostikbereich → Freisteller | `src/data/visuals.ts` |
+| Karte mit Freisteller rechts und Lichtverlauf | `src/components/ui/CoverImage.tsx`, `.cover-cutout` in `training.css` |
+
+Umgestellt: Heute (Athlet, Trainer, Team), Trainingsübersicht und -start, aktiver Satz, Satzpause,
+Übungsdatenbank und -bibliothek, fertige Pläne, Plan-Hub, Wochenrückblick (`/woche`: «Klimmzüge maximal»
+zeigt den Klimmzug-Freisteller), Empfehlungen, Diagnostik und Testkatalog, Verlauf, Suche, freies Training.
+Klimmzug und Chin-up werden nie verwechselt: Chin-up-Tests, Judogi-Klimmzüge, Klimmzug mit Zusatzlast und
+Trap-Bar-Kreuzheben (AFT) bleiben bewusst neutral (Prüffall «R9 Übersichten»). Sequenzen bleiben für
+ausführliche Anleitungen und Auswertung: Übungsdetail, Übungseditor, Testdetail, Testdurchführung,
+Kiosk-Band; außerdem die Einstiegskarten (eigene Bilder). Die Mischregel `.photo-card__img[data-blend]`
+(«screen» für Partikelbilder) ist entfernt.
+
+Dunkelmodus: kein Rechteck, keine Invertierung, kein Graustufen- oder Neonfilter — nur der vorhandene
+weiche lokale Lichtverlauf hinter dem Motiv (`--cutout-glow`). Aufnahmen aller 12 Übersichten hell und
+dunkel: `design/redesign/r9/uebersichten/` (`mockups/r9-uebersichten.spec.ts`).
+
+### 3. Anzeigefehler
+
+Dezimalkomma in der Lasteingabe (de-DE, «92,5») und Neuaufnahme «Als Nächstes»/Einheit: R9 Los 1
+(`0244309`), Aufnahmen `design/redesign/r9/nachher/`.
+
+### 4. Datenmenge und Laden (vorher R8-Bau `87fd3af`, nachher R9)
+
+`mockups/r9-messung.spec.ts`, 390 × 844, ohne Service Worker und Browser-Zwischenspeicher, Demobestand,
+jede Übersicht ganz durchgescrollt; Rohdaten `design/redesign/r9/messung.json`.
+
+| Übersicht | vorher KB (Bilder / davon Sequenzen) | nachher KB (Bilder / davon Freisteller) |
+|---|---:|---:|
+| Heute | 86 (3 / 1) | 32 (3 / 0) |
+| Plan | 380 (5 / 4) | 14 (5 / 3) |
+| Training starten | 127 (2 / 1) | 6 (2 / 1) |
+| Training | 692 (9 / 6) | 32 (8 / 7) |
+| Woche | 219 (4 / 3) | 18 (5 / 2) |
+| Fertige Pläne | 849 (10 / 9) | 25 (7 / 5) |
+| Übungsbibliothek | 3197 (33 / 29) | 109 (43 / 41) |
+| Freies Training | 1 | 1 |
+| Diagnostik | 431 (6 / 5) | 27 (7 / 4) |
+| Testkatalog | 6081 (73 / 72) | 59 (16 / 13) |
+| Suche «klimm» | 622 (9 / 7) | 18 (5 / 3) |
+| Gesundheit | 157 (3 / 2) | 1 (2 / 0) |
+| **Summe** | **12 842** | **342** (−97 %) |
+
+Kaltstart (erste Seite bis «load»): 1460 → 1462 KB, 8 Antworten, **keine Originale** (`design/` liegt nicht
+in `public/`). Vorab-Cache des Service Workers: 437 → 440 Dateien, 11,58 → 11,59 MB (neu nur die beiden
+SVGs); `/uebungen/` und `/testbilder/` bleiben «CacheFirst» bei Bedarf, nicht vorab geladen.
+Bestehende Installationen: die Freisteller-Adressen tragen `?v=r9` (`CUTOUT_VERSION`), ein neuer Service
+Worker lädt also neue Dateien statt alter Bilder aus dem Cache; die SVGs kommen mit dem neuen Vorab-Cache.
+
+### 5. Breiten und Sprachen
+
+`mockups/r9-breiten.spec.ts`: 12 Übersichten × 8 Sprachen × 360 und 390 px = 192 Ansichten auf
+waagrechten Überlauf und Bilder außerhalb ihrer Karte geprüft (`design/redesign/r9/breiten.json`). Ein
+Befund (390 px, Dänisch, Gesundheit, `scrollWidth` 800) ließ sich in zwei Wiederholungen nicht nachstellen —
+Messung während des Seitenwechsels; sonst ohne Befund. Aufnahmen 360 px Deutsch und Niederländisch hell und
+dunkel: `r9/breiten/`. `checkLocale` für en, fr, es, nl, da, nb, sv: stimmig (R9 bringt keine neuen Texte).

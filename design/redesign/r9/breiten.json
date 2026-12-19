@@ -1,0 +1,12 @@
+{
+  "geprueft": 192,
+  "befunde": [
+    {
+      "breite": 390,
+      "sprache": "da",
+      "route": "/gesundheit",
+      "art": "überlauf",
+      "wert": "800 > 390"
+    }
+  ]
+}
