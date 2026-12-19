@@ -1,9 +1,9 @@
 # KYDON Website
 
 Eigenständige Website (Vite, ohne Framework), unabhängig von der App im
-Wurzelverzeichnis. Design V2 vom 13. Oktober 2026 (Mockup «Website · V2»):
-flache Flächen, die Farben der App, das Rauschband als wiederkehrender
-Baustein. **Preise stehen nur in der App**; der Abschnitt «Kosten» nennt nur,
+Wurzelverzeichnis. Redesign nach den Referenzen 63461/63462 wie die App
+(`docs/redesign.md`): Sand bzw. Graphit, Glasflächen, breite Bühne mit ruhigen
+Glasbögen, Inter; das Rauschband bleibt der wiederkehrende Baustein. **Preise stehen nur in der App**; der Abschnitt «Kosten» nennt nur,
 was der kostenlose Kern und die Stufen enthalten (`src/data/pricing.ts`).
 
     npm install
@@ -23,7 +23,7 @@ Umgebungsvariablen beim Bauen:
 | `.scope-dark` (Training, Leitstand, Kosten, Schluss immer dunkel) | `.scope-dark` (Session Player) |
 | `.band-row`, `.legend` (Rauschband: schraffierter Messfehler, Punkt gefüllt = besser, hohl = im Rauschen, gestrichelt = unbekannt, orange = schlechter) | Veränderungskarten, `src/domain/change.ts` |
 | `.axes` (Profil, schraffiert = keine belegte Referenz) | Leistungsprofil |
-| Überschriften Saira Condensed fett; Knöpfe als Pill in IBM Plex Sans | `ScreenHeader`, Knöpfe der App |
+| Inter (lokal, `@fontsource-variable/inter`), normale Großschreibung, halbfett; Knöpfe als Pille mit Aktionsverlauf | `ScreenHeader`, Knöpfe der App |
 
 Die App-Ansichten («Heute» im Telefon, Trainingsblock, Leitstand) sind
 gezeichnet, keine Bildschirmaufnahmen: Beispielwerte einer erfundenen
