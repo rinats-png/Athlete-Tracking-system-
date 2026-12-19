@@ -138,7 +138,7 @@ export function YearReviewScreen() {
       )}
 
       <div className="grid gap-4 md:grid-cols-2">
-        <Panel ticked>
+        <Panel>
           <PanelHeader title={t('year.numbers')} />
           <dl className="space-y-1 px-4 py-4 text-[14px]">
             <Row label={t('year.results')} value={String(review.results)} />
@@ -199,7 +199,7 @@ export function YearReviewScreen() {
             ref={canvasRef}
             width={CARD_WIDTH}
             height={CARD_HEIGHT}
-            className="max-w-full border border-line"
+            className="max-w-full rounded-[var(--radius-md)] border border-line"
             aria-label={t('year.cardAlt')}
           />
           <Button variant="outline" size="sm" className="mt-3" onClick={download}>

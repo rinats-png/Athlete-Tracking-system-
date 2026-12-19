@@ -284,7 +284,7 @@ function ReadinessSummary({
   const score = readinessScore(readiness)
 
   return (
-    <div className="mb-4 border border-line px-3 py-2.5" data-testid="readiness-summary">
+    <div className="mb-4 rounded-[var(--radius-md)] border border-line px-3 py-2.5" data-testid="readiness-summary">
       <div className="flex flex-wrap items-center gap-3">
         <span className="label-tag">{t('readiness.title')}</span>
         {score.score == null && <span className="text-[13px] text-ink-secondary">{t('readiness.notRecorded')}</span>}

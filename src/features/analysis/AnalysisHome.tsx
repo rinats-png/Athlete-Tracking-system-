@@ -244,7 +244,10 @@ function SportProfilePanel({ sportId, name }: { sportId: string; name: string })
           </li>
         ))}
       </ul>
-      <RadarProfile axes={axes} mode="population" locale={locale} disciplineWeights={sport?.dimensionWeights} disciplineLabel={name} />
+      {/* Datenfarbe (Reihe 1) statt Aktionsfarbe. */}
+      <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
+        <RadarProfile axes={axes} mode="population" locale={locale} disciplineWeights={sport?.dimensionWeights} disciplineLabel={name} />
+      </div>
     </Panel>
   )
 }

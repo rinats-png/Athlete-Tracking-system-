@@ -372,7 +372,7 @@ export function AssessmentCreateScreen() {
               macht die EINORDNUNG belastbarer, nicht die einzelne Messung
               genauer. Der Unterschied ist wichtig, sonst verspricht die App
               Präzision, die kein Test liefert. */}
-          <Panel ticked>
+          <Panel>
             <PanelHeader title={t('assessments.scope')} />
             <div className="flex items-baseline gap-4 px-4 pt-3">
               <span>

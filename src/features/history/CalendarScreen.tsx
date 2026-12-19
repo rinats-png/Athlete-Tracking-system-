@@ -51,7 +51,7 @@ export function CalendarScreen() {
       </Button>
       <ScreenHeader eyebrow={t('calendar.eyebrow')} title={t('calendar.title')} />
 
-      <Panel ticked className="max-w-2xl">
+      <Panel className="max-w-2xl">
         <PanelHeader
           title={monthLabel}
           action={

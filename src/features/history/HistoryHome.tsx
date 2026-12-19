@@ -207,7 +207,10 @@ export function HistoryHome() {
       {nodes.length >= 2 && (
         <Panel className="mt-4">
           <PanelHeader title={t('journey.title')} note={t('journey.hint')} />
-          <PerformanceJourney nodes={nodes} className="px-4 pt-4 pb-5" />
+          {/* Datenfarbe (Reihe 1) statt Aktionsfarbe. */}
+          <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
+            <PerformanceJourney nodes={nodes} className="px-4 pt-4 pb-5" />
+          </div>
         </Panel>
       )}
 

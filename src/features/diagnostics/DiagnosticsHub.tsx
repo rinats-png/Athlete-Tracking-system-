@@ -70,7 +70,7 @@ export function DiagnosticsHub() {
       {/* Ein Blickfang (63461/63462, Coach-Foto): die eigene Sportart als
           breite Fotokarte, Text links unten, runde Pfeiltaste rechts. */}
       <Link to={main ? `/sport/${main.id}` : '/profil'} className="block rounded-[var(--radius-card)]" data-testid="diag-my-sport">
-        <PhotoCard image={mainImage} className="min-h-[188px] p-5 pr-16">
+        <PhotoCard image={mainImage} className="min-h-[188px] p-5">
           <span className="text-[13px] opacity-85">{main ? t('diag.mySportHint', { sport: pick(main.name, locale) }) : t('diag.noSportHint')}</span>
           <span className="mt-0.5 text-[27px] leading-[1.1] font-semibold tracking-[-0.02em]">{t('diag.mySport')}</span>
           {main && (
@@ -79,7 +79,7 @@ export function DiagnosticsHub() {
               <span className="readout text-[13px]">{t('diag.measured', { n: mainMeasured, of: mainSlugs.length })}</span>
             </span>
           )}
-          <span aria-hidden className="absolute right-4 bottom-4 grid size-11 place-items-center rounded-full border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)]"><ChevronRight size={20} /></span>
+          <span aria-hidden className="absolute top-4 right-4 grid size-11 place-items-center rounded-full border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)]"><ChevronRight size={20} /></span>
         </PhotoCard>
       </Link>
 

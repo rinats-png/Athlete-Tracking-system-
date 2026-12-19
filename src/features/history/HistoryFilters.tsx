@@ -38,7 +38,7 @@ export function HistoryFilters({
   const dirty = JSON.stringify(query) !== JSON.stringify(EMPTY_QUERY)
 
   return (
-    <div className="mb-4 border border-line bg-plane px-3 py-3">
+    <div className="panel mb-4 px-4 py-3">
       <div className="flex flex-wrap items-end gap-3">
         {searchWorthwhile() && (
           <label className="min-w-[180px] flex-1">

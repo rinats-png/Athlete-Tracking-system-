@@ -29,6 +29,7 @@ import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
 import { testImageUrl } from '@/data/testImages'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { PhotoCard } from '@/components/ui/PhotoCard'
 import { ReactionRunner } from './ReactionRunner'
 
 /**
@@ -231,7 +232,16 @@ export function TestRunScreen() {
         </p>
       )}
 
-      <ScreenHeader eyebrow={t(`dimensions.${test.dimension}`)} title={pick(test.name, locale) ?? test.slug} intro={pick(test.summary, locale)} image={testImageUrl(test.slug)} />
+      <ScreenHeader eyebrow={t(`dimensions.${test.dimension}`)} title={pick(test.name, locale) ?? test.slug} intro={pick(test.summary, locale)} />
+
+      {/* Der Test als Blickfang (Fotokarte der Vorlage); darunter Protokoll
+          und Messreihe gerade untereinander. */}
+      {testImageUrl(test.slug) && (
+        <PhotoCard image={testImageUrl(test.slug)} className="mb-4 min-h-[176px] gap-1 p-5" data-testid="test-run-hero">
+          <span className="text-[13px] opacity-85">{pick(test.equipment, locale)}</span>
+          <span className="line-clamp-3 max-w-[30ch] text-[17px] leading-snug font-semibold">{pick(test.summary, locale)}</span>
+        </PhotoCard>
+      )}
 
       <div className="grid gap-4 lg:grid-cols-5">
         <Panel className="lg:col-span-3">

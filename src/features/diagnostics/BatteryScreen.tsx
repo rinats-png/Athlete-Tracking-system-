@@ -81,7 +81,7 @@ export function BatteryScreen() {
       </Button>
       <ScreenHeader eyebrow={t('battery.eyebrow')} title={pick(battery.name, locale)} intro={pick(battery.description, locale) ?? pick(rationaleFor(battery.slug.replace(/^discipline:/, '')), locale) ?? ''} />
 
-      <Panel ticked className="max-w-2xl">
+      <Panel className="max-w-2xl">
         <PanelHeader
           title={t('battery.progress', { done: doneCount, total: rows.length })}
           subtitle={t('battery.duration', { minutes: battery.durationMinutes })}

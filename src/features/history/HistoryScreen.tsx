@@ -110,14 +110,17 @@ export function HistoryScreen() {
               }
             />
             <div className="px-2 py-3">
-              <TrendChart
-            showFit
-                points={points}
-                unit={activeTest.primaryUnit}
-                locale={locale}
-                label={pick(activeTest.name, locale)}
-                height={220}
-              />
+              {/* Datenfarbe (Reihe 1) statt Aktionsfarbe. */}
+              <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
+                <TrendChart
+              showFit
+                  points={points}
+                  unit={activeTest.primaryUnit}
+                  locale={locale}
+                  label={pick(activeTest.name, locale)}
+                  height={220}
+                />
+              </div>
             </div>
           </Panel>
         )}

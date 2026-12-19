@@ -76,7 +76,10 @@ export function PerformanceScreen() {
         <Panel>
           <PanelHeader title={t('performance.radar.title')} />
           <div className="px-2 pb-2">
-            <RadarProfile axes={axes} mode="population" locale={locale} />
+            {/* Datenfarbe (Reihe 1) statt Aktionsfarbe. */}
+            <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
+              <RadarProfile axes={axes} mode="population" locale={locale} />
+            </div>
           </div>
           <p className="px-4 pb-3 text-center text-[12px] text-ink-muted">{t('performance.radar.note')}</p>
         </Panel>

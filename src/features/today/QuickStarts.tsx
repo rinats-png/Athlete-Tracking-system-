@@ -26,14 +26,14 @@ export function QuickStarts({ className = '' }: { className?: string }) {
       <ul className="grid grid-cols-5 gap-2">
         {ITEMS.map(({ key, to, icon: Icon }) => (
           <li key={key}>
-            <Link to={to} data-testid={`quick-${key}`} className="flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-2xl bg-surface px-1 py-2.5 text-center text-[12px] leading-tight font-semibold shadow-[0_1px_2px_rgb(16_26_24/0.06)]">
+            <Link to={to} data-testid={`quick-${key}`} className="flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-[var(--radius-md)] border border-glass-border bg-glass-strong px-1 py-2.5 text-center text-[12px] leading-tight font-semibold shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)]">
               <Icon size={20} aria-hidden className="text-accent-text" />
               {t(`quickStart.${key}`)}
             </Link>
           </li>
         ))}
         <li>
-          <button type="button" onClick={openQuickTimer} data-testid="quick-timer" className="flex min-h-[76px] w-full flex-col items-center justify-center gap-1.5 rounded-2xl bg-surface px-1 py-2.5 text-center text-[12px] leading-tight font-semibold shadow-[0_1px_2px_rgb(16_26_24/0.06)]">
+          <button type="button" onClick={openQuickTimer} data-testid="quick-timer" className="flex min-h-[76px] w-full flex-col items-center justify-center gap-1.5 rounded-[var(--radius-md)] border border-glass-border bg-glass-strong px-1 py-2.5 text-center text-[12px] leading-tight font-semibold shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)]">
             <Hourglass size={20} aria-hidden className="text-accent-text" />
             {t('quickStart.timer')}
           </button>

@@ -80,7 +80,7 @@ export function SportSelector({ compact = false }: { compact?: boolean }) {
   }
 
   return (
-    <div className="border border-line bg-plane">
+    <div className="overflow-hidden rounded-[var(--radius-md)] border border-line bg-surface-sunken">
       <div className="border-b border-line px-4 py-3">
         <span className="label-tag">{t('tests.chooseSport')}</span>
         <p className="mt-1 text-[13px] leading-snug text-ink-secondary">
