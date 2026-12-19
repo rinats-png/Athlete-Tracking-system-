@@ -16,7 +16,7 @@ import { readActiveWorkout } from '@/lib/activeWorkout'
 import { useWorkoutSession } from './useWorkoutSession'
 import { WorkoutConflict } from './WorkoutConflict'
 import { FinishSheet, type ResultField } from './FinishSheet'
-import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, STAGE_BTN, STAGE_HOLD, STAGE_SCENE, StageBackdrop, type StagePhase, StageChip, StageHeader, StagePortal, StageRing } from './Stage'
+import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, STAGE_BTN, STAGE_HOLD, STAGE_SCENE, STAGE_COL, StageBackdrop, type StagePhase, StageChip, StageHeader, StagePortal, StageRing } from './Stage'
 import { PunchCounter } from './PunchCounter'
 import type { SummaryState } from './WorkoutSummaryScreen'
 
@@ -224,7 +224,7 @@ export function ClockScreen() {
       {/* Kopf (A5/A6): ✕, Gesamtzeit oben mittig, Sperre. Ton und Stimme stellt man vor dem Start bzw. unter Mehr → Einstellungen. */}
       <StageHeader onClose="/plan" closeLabel={t('workout.minimize')} elapsedS={elapsed} totalTestId="clock-elapsed" onLock={() => setLocked(true)} />
       <p className={cn('mt-2 line-clamp-2 text-center text-[14px] leading-snug text-ink-secondary hyphens-auto [overflow-wrap:break-word]', LAND_HIDE)} title={headline}>{headline}</p>
-      {active && active.kind !== 'amrap' && <Segments className={cn('mt-3', LAND_HIDE)} total={active.rounds} done={state?.done ? active.rounds : Math.max(0, (state?.round ?? 1) - 1)} current={state && state.phase?.kind !== 'prep' && !state.done ? state.round - 1 : null} />}
+      {active && active.kind !== 'amrap' && <Segments className={cn('mt-3', STAGE_COL, LAND_HIDE)} total={active.rounds} done={state?.done ? active.rounds : Math.max(0, (state?.round ?? 1) - 1)} current={state && state.phase?.kind !== 'prep' && !state.done ? state.round - 1 : null} />}
       {/* Ring: Anteil der verbleibenden Phase (Dauer bekannt), Endpunkt folgt dem Wert; ohne Phase nur die Glasscheibe.
           Bedienung im Ringfeld: +10 s links unten, Pause am Fuß der Scheibe, Weiter rechts unten. */}
       <StageRing
@@ -247,12 +247,12 @@ export function ClockScreen() {
         {paused && <p className="mt-1 text-[14px] font-semibold text-ink-secondary" data-testid="clock-paused">{t('workout.paused')}</p>}
         {then && !paused && <p className={cn('mt-1 text-[14px] text-ink-secondary', LAND_HIDE)} data-testid="clock-then">{then}</p>}
       </StageRing>
-      <div className={cn('mt-4 flex shrink-0 gap-2', LAND_HIDE)}>
+      <div className={cn('mt-4 flex shrink-0 gap-2', STAGE_COL, LAND_HIDE)}>
         {active && active.kind !== 'amrap' && <StageChip value={`${Math.min(active.rounds, Math.max(state?.round ?? 0, roundsDone))}/${active.rounds}`} label={t('stage.round')} testId="clock-chip-round" />}
         {active?.kind === 'amrap' && <StageChip value={String(data?.amrapRounds ?? 0)} label={t('stage.rounds')} testId="clock-chip-round" />}
         {punches > 0 && <StageChip value={String(punches)} label={t('stage.punches')} />}
       </div>
-      <div className={cn('mt-2 grid shrink-0 grid-cols-2 gap-2.5', LAND_HIDE)}>
+      <div className={cn('mt-2 grid shrink-0 grid-cols-2 gap-2.5', STAGE_COL, LAND_HIDE)}>
         {active?.kind === 'amrap' && !state?.done && (
           <button type="button" onClick={() => data && run.setData({ ...data, amrapRounds: data.amrapRounds + 1 })} data-testid="clock-amrap-round" className="kt-chip col-span-2 min-h-16 text-[18px] font-semibold text-ink">
             {t('workout.clock.amrapTap', { n: data?.amrapRounds ?? 0 })}
@@ -260,7 +260,7 @@ export function ClockScreen() {
         )}
         {planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'preview' && data && <PunchCounter running={!paused && !state?.done && state?.phase?.kind === 'work'} round={state?.round ?? 0} counts={data.punches} onCount={(round, n) => { const punches = [...data.punches]; punches[round] = n; run.setData({ ...data, punches }) }} />}
       </div>
-      <div className={cn('mt-2 shrink-0', LAND_HIDE)}>
+      <div className={cn('mt-2 shrink-0', STAGE_COL, LAND_HIDE)}>
         {state?.done || paused ? (
           <button type="button" onClick={() => setFinishing(true)} data-testid="clock-finish" className="k-action mt-2 min-h-14 w-full text-[17px] font-semibold">{t('workout.finish')}</button>
         ) : (

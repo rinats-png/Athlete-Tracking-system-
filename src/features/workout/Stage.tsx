@@ -115,6 +115,9 @@ export function LockLayer({ onUnlock }: { onUnlock: () => void }) {
   )
 }
 
+/** Spalte der Bühne: auf Tablets mittig und lesbar breit statt randvoll. */
+export const STAGE_COL = 'mx-auto w-full max-w-md'
+
 /** Runde Kopfzeilentaste der Bühne (Zurück, Sperre) wie in der Vorlage. */
 export const STAGE_ICON = 'kt-btn grid size-11 shrink-0 place-items-center rounded-full text-ink'
 
@@ -165,7 +168,7 @@ export function StageTotal({ seconds, testId = 'stage-total', compact = false }:
 export function StageHeader({ onClose, closeLabel, closeTestId, elapsedS, onLock, totalTestId }: { onClose: (() => void) | string; closeLabel: string; closeTestId?: string; elapsedS: number | null; onLock: () => void; totalTestId?: string }) {
   const cls = STAGE_ICON
   return (
-    <div className="relative z-10 grid grid-cols-[2.75rem_1fr_2.75rem] items-center gap-2">
+    <div className={cn('relative z-10 grid shrink-0 grid-cols-[2.75rem_1fr_2.75rem] items-center gap-2', STAGE_COL)}>
       {typeof onClose === 'string' ? (
         <Link to={onClose} aria-label={closeLabel} data-testid={closeTestId} className={cls}><X size={20} aria-hidden /></Link>
       ) : (
@@ -232,7 +235,7 @@ export function StageRing({ fraction, children, controls, className }: { fractio
  */
 export function StageNext({ label, name, image, testId, nameTestId, className }: { label: string; name: string; image?: string | null; testId?: string; nameTestId?: string; className?: string }) {
   return (
-    <div className={cn('kt-next', className)} data-testid={testId}>
+    <div className={cn('kt-next flex items-center gap-3', className)} data-testid={testId}>
       {image && <img src={image} alt="" decoding="async" className="kt-photo kt-next-img" />}
       <div className="min-w-0 flex-1">
         <p className="text-[12.5px] leading-tight text-ink-secondary">{label}</p>

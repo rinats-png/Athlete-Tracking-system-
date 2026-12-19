@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Check, ChevronLeft, Layers, Minus, Plus, Repeat, Weight } from 'lucide-react'
 import { useTheme } from '@/lib/theme'
 import { cn } from '@/lib/utils'
-import { LAND_BIG, LAND_HIDE, LockButton, LockLayer, STAGE_BTN, STAGE_ICON, STAGE_SCENE, StageNext, StagePortal, StageRing, StageTotal } from './Stage'
+import { LAND_BIG, LAND_HIDE, LockButton, LockLayer, STAGE_BTN, STAGE_COL, STAGE_ICON, STAGE_SCENE, StageNext, StagePortal, StageRing, StageTotal } from './Stage'
 
 type Field = 'weightKg' | 'reps' | 'durationS' | 'distanceM' | 'rir' | 'rpe'
 
@@ -74,7 +74,7 @@ export function SetStage({ name, order, ofParts, setN, setOf, doneSets, target, 
     <StagePortal>
     <div data-testid="setlog-stage" className={STAGE_SCENE}>
       {/* Kopf (Vorlage): Rückweg, Übung mit Laufzeit, Sperre. */}
-      <div className="grid grid-cols-[2.75rem_1fr_2.75rem] items-center gap-2">
+      <div className={cn('grid shrink-0 grid-cols-[2.75rem_1fr_2.75rem] items-center gap-2', STAGE_COL)}>
         <button type="button" onClick={onClose} aria-label={t('stage.toCard')} data-testid="setlog-stage-close" className={STAGE_ICON}><ChevronLeft size={22} aria-hidden /></button>
         <div className="min-w-0 text-center">
           <p className="line-clamp-2 text-[clamp(16px,4.6vw,19px)] leading-tight font-semibold text-ink hyphens-auto [overflow-wrap:break-word]" data-testid="setlog-stage-name" title={name}>{name}</p>
@@ -107,7 +107,7 @@ export function SetStage({ name, order, ofParts, setN, setOf, doneSets, target, 
       </StageRing>
 
       {/* Unter dem Ring: Übungskarte mit geschwungener Unterkante (beide Modi, eigene Gliederung je Vorlage). */}
-      <div className={cn('mt-4 shrink-0', LAND_HIDE)}>
+      <div className={cn('mt-4 shrink-0', STAGE_COL, LAND_HIDE)}>
         <div className="kt-card" data-testid="setlog-stage-card">
           <div className="kt-card-body">
             {dark ? (
@@ -151,7 +151,7 @@ export function SetStage({ name, order, ofParts, setN, setOf, doneSets, target, 
         {nextName && <StageNext label={t('workout.rest.next')} name={nextName} image={nextImage} testId="setlog-stage-next" className="kt-next-opt mt-3" />}
       </div>
 
-      <button type="button" onClick={() => { setOnSmall(false); onDone() }} data-testid="setlog-stage-done" className="k-action mt-4 flex min-h-16 w-full shrink-0 items-center justify-center gap-2 text-[18px] font-semibold">
+      <button type="button" onClick={() => { setOnSmall(false); onDone() }} data-testid="setlog-stage-done" className={cn('k-action mt-4 flex min-h-16 shrink-0 items-center justify-center gap-2 text-[18px] font-semibold', STAGE_COL)}>
         <Check size={22} aria-hidden />{t('workout.focus.done')}
       </button>
       {locked && <LockLayer onUnlock={() => setLocked(false)} />}

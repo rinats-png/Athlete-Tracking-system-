@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Pause, Play } from 'lucide-react'
 import { formatClock } from '@/domain/workoutClock'
 import { cn } from '@/lib/utils'
-import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, STAGE_BTN, STAGE_HOLD, STAGE_SCENE, StageBackdrop, StageHeader, StagePortal, StageRing } from './Stage'
+import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, STAGE_BTN, STAGE_HOLD, STAGE_SCENE, STAGE_COL, StageBackdrop, StageHeader, StagePortal, StageRing } from './Stage'
 
 /**
  * Zeit-Vollbild (docs/training-starten.md, «Arten und Einstellungen»): für
@@ -52,7 +52,7 @@ export function TimeStage({ title, image, elapsedS, paused, sub, onPause, onResu
         {sub && <p className={cn('mt-2 text-[22px] leading-none font-semibold tabular-nums text-accent-text', LAND_HIDE)} data-testid="time-stage-sub">{sub}</p>}
         {paused && <p className="mt-2 text-[15px] font-semibold text-ink-secondary">{t('workout.paused')}</p>}
       </StageRing>
-      <div className={cn('shrink-0', LAND_HIDE)}>
+      <div className={cn('shrink-0', STAGE_COL, LAND_HIDE)}>
         {paused ? (
           <button type="button" onClick={onFinish} data-testid="time-stage-finish" className="k-action mt-4 min-h-14 w-full text-[17px] font-semibold">{t('workout.finish')}</button>
         ) : (

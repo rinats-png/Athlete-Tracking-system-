@@ -20,7 +20,7 @@ import { cn } from '@/lib/utils'
 import { useWorkoutSession } from './useWorkoutSession'
 import { WorkoutConflict } from './WorkoutConflict'
 import { FinishSheet } from './FinishSheet'
-import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, STAGE_BTN, STAGE_HOLD, STAGE_SCENE, StageBackdrop, StageHeader, StagePortal, StageRing } from './Stage'
+import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, STAGE_BTN, STAGE_HOLD, STAGE_SCENE, STAGE_COL, StageBackdrop, StageHeader, StagePortal, StageRing } from './Stage'
 import type { SummaryState } from './WorkoutSummaryScreen'
 
 /**
@@ -285,7 +285,7 @@ export function RunScreen() {
           <span className="text-ink-secondary">{run.workout.title}</span>
           <span className={cn('ml-2 font-medium', gps === 'ok' ? 'text-[var(--good)]' : gps === 'off' ? 'text-[var(--warning)]' : 'text-ink-muted')} data-testid="run-gps">{t(`workout.run.gps_${gps}`)}</span>
         </p>
-        {spec2 && <Segments className={cn('mt-3', LAND_HIDE)} total={spec2.reps} done={repsDone ?? 0} current={r.phase === 'work' || r.phase === 'rest' ? r.rep - 1 : null} />}
+        {spec2 && <Segments className={cn('mt-3', STAGE_COL, LAND_HIDE)} total={spec2.reps} done={repsDone ?? 0} current={r.phase === 'work' || r.phase === 'rest' ? r.rep - 1 : null} />}
         <div className="my-auto text-center">
           {/* Ring: Anteil nur mit bekanntem Ganzen (Strecke des Abschnitts, verbleibende Pause); frei und fertig nur die Glasscheibe.
               Bedienung im Ringfeld: Runde bzw. Abschnitt links unten, Pause am Fuß der Scheibe, Rundenzahl rechts unten. */}
@@ -327,7 +327,7 @@ export function RunScreen() {
             return <p className={cn('mt-2 text-[13px] text-ink-secondary', LAND_HIDE)} data-testid="run-splits">{t('stage.lastSplit', { n: x.index, m: Math.round(x.distanceM), time: formatClock(x.seconds), pace: formatPace(paceSPerKm(x.distanceM, x.seconds)) })}</p>
           })()}
         </div>
-        <div className={cn('mt-3', LAND_HIDE)}>
+        <div className={cn('mt-3', STAGE_COL, LAND_HIDE)}>
           {paused || r.phase === 'done' ? (
             <button type="button" onClick={() => setFinishing(true)} data-testid="run-finish" className="k-action mt-2 min-h-14 w-full text-[17px] font-semibold">{t('workout.finish')}</button>
           ) : (
