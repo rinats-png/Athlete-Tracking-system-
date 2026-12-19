@@ -280,7 +280,7 @@ export function PlanCalendarScreen() {
               <li key={keyOf(o)} className="flex flex-wrap items-center justify-between gap-2 border-t border-line py-2 first:border-t-0">
                 <span className="text-[13px]"><span className="font-semibold">{sessionName(o.session, t)}</span> · {t(`plan.day.${weekdayOf(o.date)}`)} {dm(o.date)}</span>
                 <span className="flex gap-2">
-                  <button type="button" onClick={() => catchUp(o)} data-testid={`cal-catchup-${o.session.id}`} className="k-action min-h-11 px-4 text-[12px] font-semibold">{t('cal.catchUpToday')}</button>
+                  <button type="button" onClick={() => catchUp(o)} data-testid={`cal-catchup-${o.session.id}`} className="min-h-11 rounded-pill border border-accent px-4 text-[12.5px] font-semibold text-accent-text">{t('cal.catchUpToday')}</button>
                   <button type="button" onClick={() => { choose(o); setAnchor(today); setView('week') }} data-testid={`cal-catchpick-${o.session.id}`} className="min-h-11 rounded-pill border border-line px-4 text-[12px]">{t('cal.pickDay')}</button>
                 </span>
               </li>
