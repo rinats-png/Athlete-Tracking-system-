@@ -7,52 +7,29 @@ import { useTheme } from '@/lib/theme'
 import { useLocale } from '@/features/shared/useLocale'
 import type { WeekStrip } from '@/domain/weekStrip'
 import { cn } from '@/lib/utils'
+import landscapeLight from '@/assets/foto/landschaft-hell-a.webp'
+import landscapeDark from '@/assets/foto/landschaft-dunkel-a.webp'
 
 /**
  * Bausteine von «Heute» nach den Referenzen 63461 (Hell) und 63462 (Dunkel):
- * Landschaft hinter der Begrüßung, die große Fokuskarte mit geschwungener
- * Kante, der Ring neben drei Messzeilen (≈ 53 : 47) und die Wochenfläche.
+ * Landschaftsfoto hinter der Begrüßung, die große Fokuskarte mit
+ * geschwungener Kante, der Ring neben drei Messzeilen und die Wochenfläche.
  * Alle Werte kommen vom Aufrufer aus vorhandenen Daten.
  */
 
 /**
- * Landschaft hinter der Begrüßung. Es gibt kein freigegebenes lokales
- * Landschaftsfoto (docs/redesign.md, «Bildlücke»); deshalb der vorgesehene
- * Rückfall: ein ruhiger Lichtverlauf mit gezeichneter Bergsilhouette, Gipfel
- * rechts — hell im Morgenlicht, dunkel im warmen Gegenlicht. Rein dekorativ.
+ * Landschaft hinter der Begrüßung (R6): Foto statt Zeichnung — Hell alpine
+ * Landschaft im Morgenlicht, Dunkel im warmen Gegenlicht, Gipfel jeweils
+ * rechts. Das Foto läuft nach unten in den Grund aus (Maske) und liegt unter
+ * der Fokuskarte, deren Glas es weichgezeichnet durchscheinen lässt — so geht
+ * die Landschaft in die geschwungene Kante über. Ein Schleier links hält die
+ * Begrüßung lesbar. Rein dekorativ; je Modus wird nur ein Bild geladen.
  */
 export function TodayLandscape() {
+  const { resolved } = useTheme()
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-x-[-20px] top-[-96px] -z-10 h-[400px] overflow-hidden">
-      <svg viewBox="0 0 400 300" preserveAspectRatio="xMaxYMid slice" className="size-full">
-        <defs>
-          <linearGradient id="kd-sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="var(--k-sky-1)" />
-            <stop offset="0.62" stopColor="var(--k-sky-2)" />
-            <stop offset="1" stopColor="var(--plane)" stopOpacity="0" />
-          </linearGradient>
-          <radialGradient id="kd-sun" cx="0.78" cy="0.32" r="0.5">
-            <stop offset="0" stopColor="var(--k-sun)" stopOpacity="0.9" />
-            <stop offset="1" stopColor="var(--k-sun)" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="kd-ridge" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="var(--k-ridge-1)" />
-            <stop offset="1" stopColor="var(--k-ridge-2)" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id="kd-lit" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="var(--k-ridge-lit)" stopOpacity="0" />
-            <stop offset="1" stopColor="var(--k-ridge-lit)" stopOpacity="0.85" />
-          </linearGradient>
-        </defs>
-        <rect width="400" height="300" fill="url(#kd-sky)" />
-        <rect width="400" height="300" fill="url(#kd-sun)" />
-        {/* ferne Kette */}
-        <path d="M0 190 L60 168 L104 176 L150 150 L196 166 L238 140 L276 152 L310 118 L352 140 L400 126 V300 H0 Z" fill="url(#kd-ridge)" opacity="0.45" />
-        {/* Hauptgipfel rechts, Licht auf der rechten Flanke */}
-        <path d="M150 230 L214 176 L246 188 L292 120 L318 82 L338 104 L362 96 L400 140 V300 H150 Z" fill="url(#kd-ridge)" opacity="0.9" />
-        <path d="M318 82 L338 104 L362 96 L400 140 V180 L352 150 L336 128 Z" fill="url(#kd-lit)" />
-      </svg>
-      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[var(--plane)]" />
+    <div aria-hidden className="today-landscape pointer-events-none absolute inset-x-[-20px] top-[-96px] -z-10 overflow-hidden">
+      <img src={resolved === 'dark' ? landscapeDark : landscapeLight} alt="" decoding="async" fetchPriority="high" className="size-full object-cover" />
     </div>
   )
 }
@@ -72,15 +49,15 @@ export function TodayFocus({ chip, title, sub, extra, to, label, testId, goTestI
   return (
     <KydonFocus dark={resolved === 'dark'} className="today-focus">
       <div data-testid={testId} className="relative min-h-[150px] pr-16">
-        <span className="inline-flex items-center gap-1.5 rounded-pill border border-glass-border bg-glass-strong px-3 py-1 text-[13px] font-medium text-ink shadow-[inset_0_1px_0_var(--glass-edge)]">{chip}</span>
-        <h2 className="mt-3 text-[27px] leading-[1.15] font-semibold tracking-[-0.02em] text-ink">{title}</h2>
+        <span className="k-chip inline-flex items-center gap-1.5 rounded-pill px-3 py-1 text-[13px] font-medium text-ink">{chip}</span>
+        <h2 className="mt-3 text-[clamp(24px,7vw,30px)] leading-[1.12] font-semibold tracking-[-0.02em] [overflow-wrap:anywhere] hyphens-auto text-ink">{title}</h2>
         {sub && <p className="mt-1 text-[15px] text-ink-secondary">{sub}</p>}
         {extra}
         <Link
           to={to}
           data-testid={goTestId}
           aria-label={label}
-          className="absolute right-[-6px] bottom-[-4px] grid size-[58px] place-items-center rounded-pill bg-surface-raised text-ink shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-2)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[var(--focus)]"
+          className="k-chip absolute right-[-6px] bottom-[-4px] grid size-[58px] place-items-center rounded-pill text-ink shadow-[var(--k-inner),var(--elev-2)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[var(--focus)]"
         >
           <Play size={22} fill="currentColor" aria-hidden className="translate-x-[1px]" />
         </Link>
@@ -89,30 +66,32 @@ export function TodayFocus({ chip, title, sub, extra, to, label, testId, goTestI
   )
 }
 
-/** Ring links (≈ 53 %), drei schmale Messzeilen rechts. */
+/** Ring links, drei schmale Messzeilen rechts. Keine Beschriftung wird
+ * abgeschnitten (R6): die Zeilen brechen kontrolliert um und wachsen in der
+ * Höhe; lange Wörter trennen bzw. brechen, statt mit «…» zu enden. */
 export function TodayRingStack({ ring, rows }: {
   ring: { fraction: number | null; value: string; label: string; to: string; testId: string }
   rows: { icon: ReactNode; value: ReactNode; label: string; to: string; testId: string }[]
 }) {
   return (
-    <div className="grid grid-cols-[minmax(0,1.13fr)_minmax(0,1fr)] gap-3">
-      <Link to={ring.to} data-testid={ring.testId} className="k-glass grid place-items-center p-3">
-        <span className="relative grid aspect-square w-[88%] place-items-center">
+    <div className="grid grid-cols-[minmax(0,1.04fr)_minmax(0,1fr)] gap-3">
+      <Link to={ring.to} data-testid={ring.testId} data-light="green" data-depth="raised" className="k-glass k-shape-leaf grid place-items-center p-3">
+        <span className="relative grid aspect-square w-[90%] max-w-[220px] place-items-center">
           <KydonArc fraction={ring.fraction} variant="activity" />
           {ring.fraction == null && <span aria-hidden className="absolute inset-[3%] rounded-full border-[6px] border-[var(--k-track)]" />}
           <span className="text-center">
-            <span className="block text-[34px] leading-none font-semibold tracking-[-0.03em] tabular-nums text-ink">{ring.value}</span>
+            <span className="block text-[clamp(28px,8.6vw,36px)] leading-none font-semibold tracking-[-0.03em] tabular-nums text-ink">{ring.value}</span>
             <span className="mt-1 block text-[14px] text-ink-secondary">{ring.label}</span>
           </span>
         </span>
       </Link>
-      <div className="grid gap-2">
-        {rows.map((r) => (
-          <Link key={r.testId} to={r.to} data-testid={r.testId} className="k-glass flex min-h-[58px] items-center gap-3 rounded-[var(--radius-md)] px-3.5 py-2">
-            <span aria-hidden className="text-ink-secondary [&_svg]:size-[22px]">{r.icon}</span>
-            <span className="min-w-0">
-              <span className="block truncate text-[18px] leading-tight font-semibold tabular-nums text-ink">{r.value}</span>
-              <span className="block truncate text-[13px] leading-tight text-ink-secondary">{r.label}</span>
+      <div className="grid auto-rows-fr gap-2">
+        {rows.map((r, i) => (
+          <Link key={r.testId} to={r.to} data-testid={r.testId} className={cn('k-glass k-tile flex min-h-[58px] items-center gap-2.5 px-3 py-2', i === 0 ? 'k-shape-drop' : '')}>
+            <span aria-hidden className="shrink-0 text-ink-secondary [&_svg]:size-[20px]">{r.icon}</span>
+            <span className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">
+              <span className="block text-[17px] leading-tight font-semibold tabular-nums text-ink">{r.value}</span>
+              <span className="block text-[12.5px] leading-[1.25] text-ink-secondary">{r.label}</span>
             </span>
           </Link>
         ))}
@@ -127,7 +106,7 @@ export function TodayWeek({ strip }: { strip: WeekStrip }) {
   const locale = useLocale()
   const wd = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale, { weekday: 'short', timeZone: 'UTC' }).replace('.', '')
   return (
-    <Link to="/woche" data-testid="today-week-link" className="k-glass block px-4 pt-3.5 pb-4">
+    <Link to="/woche" data-testid="today-week-link" className="k-glass k-shape-pebble block px-4 pt-3.5 pb-4">
       <span className="flex items-baseline justify-between gap-3">
         <span className="flex items-center gap-1 text-[17px] font-semibold text-ink">
           {t('athleteToday.hero.weekTitle')}

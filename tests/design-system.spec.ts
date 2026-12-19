@@ -294,8 +294,13 @@ test.describe('Action Orb', () => {
     await page.goto('/suche?q=kraft', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('search-screen')).toBeVisible()
     // Das Dock ist deckendes Glas: was darunter durchläuft, stört die Symbole nicht.
-    const bg = await page.getByTestId('nav-dock').evaluate((e) => getComputedStyle(e).backgroundColor)
-    const alpha = Number(bg.match(/rgba?\(([^)]+)\)/)![1].split(',')[3] ?? 1)
+    // Seit R6 liegt das Glas auf ::before (Weichzeichner isoliert vom Element,
+    // damit das Dock kein Bezugsrahmen für position: fixed wird) — gemessen
+    // wird die deckendere der beiden Ebenen.
+    const alpha = await page.getByTestId('nav-dock').evaluate((e) => {
+      const a = (c: string) => Number(c.match(/rgba?\(([^)]+)\)/)?.[1].split(',')[3] ?? (c.startsWith('rgb(') ? 1 : 0))
+      return Math.max(a(getComputedStyle(e).backgroundColor), a(getComputedStyle(e, '::before').backgroundColor))
+    })
     expect(alpha, 'das Dock ist nicht durchsichtig').toBeGreaterThanOrEqual(0.8)
     const dock = (await page.getByTestId('nav-dock').boundingBox())!
     // Ganz unten bleibt Platz: kein Treffer liegt unter dem Dock.
