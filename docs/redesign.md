@@ -48,11 +48,17 @@ beide Referenzbilder erneut ansehen, dann die Aufgabenliste unten.
   Rollen). Ab lg trägt die Kopfzeile weiter die volle Navigation. Seiten ohne Dock-Position (z. B. Diagnostik)
   markieren keine Position.
 - **Kein backdrop-filter auf Karten:** er machte jede Karte zum Bezugsrahmen für `position: fixed` (das Satz-Vollbild
-  lag dann in der Karte). Glaswirkung über halbtransparente Glasur; Weichzeichner nur am Dock und an der Kopfzeile.
+  lag dann in der Karte). **R6 (Paket G):** Material mehrschichtig über Rollen in `theme.css` (`--k-fill`, `--k-sheen`,
+  `--k-tint`, `--k-rim`, `--k-inner`, dreischichtige `--elev-1…3`). Weichzeichner nur auf isolierten Pseudoelementen
+  (`.k-glass[data-frost]::before`, `.k-sculpt::before`, `.nav-glass::before`) und nur dort, wo ein Bild dahinter liegt;
+  die Lichtkante ist ein maskiertes `::after`. Das Element selbst trägt nie `backdrop-filter`, `filter`, `transform`,
+  `clip-path` oder `mask`. Konturen: `KydonSculpt` (focus-light, focus-dark, swell, scoop) und `k-shape-*`
+  (asymmetrische Radien). Befund dabei: der Minifier fasste `backdrop-filter`/`-webkit-backdrop-filter` mit `var()` zu
+  einer Angabe zusammen und behielt die letzte (Präfix) — Chromium zeichnete deshalb nie weich; jetzt Präfix zuerst.
 - **Schrift:** `@fontsource-variable/inter` als neue Abhängigkeit (OFL, lokal, nur Latin/Latin-Ext gebündelt) —
   runde Systemschrift fehlt auf Android/Windows; ohne Inter wäre die Typografie der Vorlage nicht erreichbar.
-- **Heute (R3):** Landschaft als gezeichneter Lichtverlauf mit Bergsilhouette (**Bildlücke:** kein freigegebenes
-  Landschaftsfoto im Bestand; Rückfall laut Auftrag). Ring = Kerntest-Abdeckung (gemessen/gesamt), Zeilen =
+- **Heute (R3, R6):** Landschaft seit R6 als Foto (`src/assets/foto/landschaft-hell-a.webp` / `-dunkel-a.webp`, je Modus
+  nur eines geladen), nach unten maskiert, unter der weichgezeichneten Fokuskarte. Ring = Kerntest-Abdeckung (gemessen/gesamt), Zeilen =
   Datenlage, Wettkampf, aktive Minuten der Woche (nur erfasste Dauer); Wochenfläche aus Block-Terminen und Log
   (`src/domain/weekStrip.ts`, ohne Plan kein Nenner). «Bereit für heute?» der Vorlage entfällt (Produktdoktrin:
   keine Bereitschaftsaussage; Prüffall athleteToday) → «Dein Überblick für heute.»

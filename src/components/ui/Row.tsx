@@ -21,7 +21,9 @@ function RowBody({ title, sub, value, lead, chevron }: { title: ReactNode; sub?:
     <>
       {lead}
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[16px] text-ink">{title}</span>
+        {/* Kein truncate (R6): Testnamen sind die Aussage der Zeile und brechen
+            höchstens auf zwei Zeilen um, statt bei 390 px mit «…» zu enden. */}
+        <span className="line-clamp-2 text-[16px] leading-snug text-ink hyphens-auto [overflow-wrap:anywhere]">{title}</span>
         {sub && <span className="mt-0.5 block text-[13px] leading-snug text-ink-secondary">{sub}</span>}
       </span>
       {value != null && <span className="shrink-0 text-right text-[14px] text-ink-secondary">{value}</span>}
