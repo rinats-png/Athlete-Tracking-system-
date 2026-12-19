@@ -121,7 +121,7 @@ export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
                 </ul>
                 {proposal.noRuleRange > 0 && <p className="mt-1 text-[12px] text-ink-secondary">{t('ownAdapt.noRuleRange', { n: proposal.noRuleRange })}</p>}
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <button type="button" onClick={accept} data-testid="own-adjust-accept" className="min-h-11 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink">{t('adapt.accept')}</button>
+                  <button type="button" onClick={accept} data-testid="own-adjust-accept" className="k-action min-h-11 px-5 text-[13px] font-semibold">{t('adapt.accept')}</button>
                   <button type="button" onClick={() => setPct(null)} data-testid="own-adjust-reject" className="min-h-11 rounded-pill border border-line px-5 text-[13px]">{t('adapt.reject')}</button>
                 </div>
               </>

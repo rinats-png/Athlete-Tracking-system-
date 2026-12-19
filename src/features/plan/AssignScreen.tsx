@@ -89,7 +89,7 @@ export function AssignScreen() {
                     <span>{t('assign.consent')}</span>
                   </label>
                   <p className="text-[12px] text-ink-secondary">{t('assign.note')}</p>
-                  <button type="button" data-testid="assign-send" disabled={!target || !consent} onClick={() => void send()} className="min-h-11 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink disabled:opacity-45">{t('assign.sendButton')}</button>
+                  <button type="button" data-testid="assign-send" disabled={!target || !consent} onClick={() => void send()} className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45">{t('assign.sendButton')}</button>
                   {state === 'sent' && <p className="text-[13px]" data-testid="assign-sent">{t('assign.sent')}</p>}
                   {state === 'failed' && <p role="alert" className="text-[13px] text-accent-text" data-testid="assign-failed">{t('assign.failed')}</p>}
                 </>

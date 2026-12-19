@@ -90,7 +90,7 @@ function Exercises({ block, session, onResult }: { block: import('@/lib/store/lo
           <label className="block text-[13px]"><span className="label-tag">{t('own.ex.sets')}</span><input type="number" min={1} max={20} value={sets} onChange={(e) => setSets(e.target.value)} data-testid={`own-ex-sets-${session.id}`} className={field} /></label>
           <label className="block text-[13px]"><span className="label-tag">{t('own.ex.reps')}</span><input type="number" min={1} max={100} value={reps} onChange={(e) => setReps(e.target.value)} data-testid={`own-ex-reps-${session.id}`} className={field} /></label>
           <label className="block text-[13px]"><span className="label-tag">{t('own.ex.load')}</span><input value={load} maxLength={30} onChange={(e) => setLoad(e.target.value)} data-testid={`own-ex-load-${session.id}`} className={field} /></label>
-          <button type="button" data-testid={`own-ex-add-${session.id}`} onClick={() => { onResult(addExercise(block, session.id, { exerciseKey: picked.key, name: picked.name, sets: Number(sets), reps: reps ? Number(reps) : null, load }, now())); setPicked(null); setQuery(''); setReps(''); setLoad('') }} className="col-span-3 min-h-11 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink">{t('own.ex.add')}</button>
+          <button type="button" data-testid={`own-ex-add-${session.id}`} onClick={() => { onResult(addExercise(block, session.id, { exerciseKey: picked.key, name: picked.name, sets: Number(sets), reps: reps ? Number(reps) : null, load }, now())); setPicked(null); setQuery(''); setReps(''); setLoad('') }} className="k-action col-span-3 min-h-11 px-5 text-[13px] font-semibold">{t('own.ex.add')}</button>
         </div>
       )}
     </div>
@@ -139,7 +139,7 @@ export function OwnPlanScreen() {
               <select value={phase} onChange={(e) => setPhase(e.target.value as Phase)} data-testid="own-phase" className={field}>{PHASES.map((p) => <option key={p} value={p}>{t(`plan.phase.${p}`)}</option>)}</select>
             </label>
             <label className="block text-[13px]"><span className="label-tag">{t('tpl.fit.start')}</span><input type="date" value={start} onChange={(e) => setStart(e.target.value)} data-testid="own-start" className={field} /></label>
-            <button type="button" data-testid="own-create-button" disabled={!name.trim()} onClick={() => saveTrainingBlock(createOwnBlock({ id: newId(), name, family: familyOfDiscipline(data.profile.disciplineId), disciplineId: data.profile.disciplineId, phase, weeks, startDay: start, now: new Date().toISOString() }))} className="min-h-11 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink disabled:opacity-45">
+            <button type="button" data-testid="own-create-button" disabled={!name.trim()} onClick={() => saveTrainingBlock(createOwnBlock({ id: newId(), name, family: familyOfDiscipline(data.profile.disciplineId), disciplineId: data.profile.disciplineId, phase, weeks, startDay: start, now: new Date().toISOString() }))} className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45">
               {t('own.create')}
             </button>
           </div>
@@ -187,7 +187,7 @@ export function OwnPlanScreen() {
           </div>
           <label className="block text-[13px]"><span className="label-tag">{t('own.minutes')}</span><input type="number" min={1} max={600} value={minutes} onChange={(e) => setMinutes(e.target.value)} data-testid="own-minutes" className={field} /></label>
           <label className="block text-[13px]"><span className="label-tag">{t('own.noteLabel')}</span><input value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} data-testid="own-note" className={field} /></label>
-          <button type="button" data-testid="own-add-button" onClick={() => apply(addOwnSession(block, { id: newId(), day, intent, title, note, minutes: minutes ? Number(minutes) : null, weekFrom: from, weekTo: to, highIntensity: false }, now()))} className="min-h-11 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink">
+          <button type="button" data-testid="own-add-button" onClick={() => apply(addOwnSession(block, { id: newId(), day, intent, title, note, minutes: minutes ? Number(minutes) : null, weekFrom: from, weekTo: to, highIntensity: false }, now()))} className="k-action min-h-11 px-5 text-[13px] font-semibold">
             {t('own.add')}
           </button>
         </div>

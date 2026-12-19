@@ -11,6 +11,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { formatNumber } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { cn } from '@/lib/utils'
+import { KydonCurve } from '@/components/kydon/KydonFormen'
 
 /**
  * Nach dem Speichern (Mockup «Was hat sich wirklich verändert?»).
@@ -61,15 +62,19 @@ export function WorkoutSummaryScreen() {
 
   return (
     <div data-testid="workout-summary" className="pb-24">
-      <p className="label-tag !text-accent-text">{t('workout.summary.saved', { date: new Date().toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short' }) })}</p>
-      <h1 className="mt-1 font-display text-[34px] leading-none font-semibold">{s.title}</h1>
-      <div className="mt-4 grid grid-cols-3 gap-2">
-        {tiles.slice(0, 6).map((x) => (
-          <div key={x.testId} className="rounded-xl bg-surface px-3 py-2.5" data-testid={x.testId}>
-            <p className="label-tag !text-[10px]">{x.label}</p>
-            <p className="readout mt-1 font-display text-[26px] leading-none font-semibold">{x.value}</p>
-          </div>
-        ))}
+      {/* Blickfang: gespeicherte Einheit als Glasfläche mit ruhiger Welle; die Werte stehen auf einer Achse. */}
+      <div className="k-glass mt-2 overflow-hidden px-5 pt-5 pb-7" data-depth="hero">
+        <KydonCurve type="exercise" />
+        <p className="text-[14px] font-medium text-accent-text">{t('workout.summary.saved', { date: new Date().toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short' }) })}</p>
+        <h1 className="mt-1 text-[30px] leading-[1.1] font-semibold tracking-[-0.02em] text-ink">{s.title}</h1>
+        <div className="mt-4 grid grid-cols-3 gap-x-3 gap-y-4">
+          {tiles.slice(0, 6).map((x) => (
+            <div key={x.testId} data-testid={x.testId}>
+              <p className="text-[13px] text-ink-secondary">{x.label}</p>
+              <p className="readout mt-1 text-[26px] leading-none font-semibold tabular-nums text-ink">{x.value}</p>
+            </div>
+          ))}
+        </div>
       </div>
 
       {s.summary && s.summary.exercises.length > 0 && (
@@ -106,7 +111,7 @@ export function WorkoutSummaryScreen() {
       )}
 
       <div className="fixed inset-x-4 bottom-[calc(var(--bottom-nav-h,0px)+env(safe-area-inset-bottom)+0.75rem)] z-[55] mx-auto max-w-xl">
-        <Link to={s.back} data-testid="summary-done" className="flex min-h-15 items-center justify-center rounded-pill bg-ink text-[17px] font-semibold text-plane">{t('workout.summary.done')}</Link>
+        <Link to={s.back} data-testid="summary-done" className="k-action flex min-h-15 items-center justify-center text-[17px] font-semibold">{t('workout.summary.done')}</Link>
       </div>
     </div>
   )

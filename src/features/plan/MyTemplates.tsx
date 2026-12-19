@@ -48,7 +48,7 @@ export function MyTemplates() {
                     {[...tpl.versions].reverse().map((v) => <option key={v.version} value={v.version}>{t('lib.versionLabel', { v: v.version, date: v.savedAt.slice(0, 10) })}</option>)}
                   </select>
                 </label>
-                <button type="button" data-testid={`my-template-use-${tpl.id}`} disabled={hasActive} onClick={() => use(tpl.id)} className="min-h-11 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink disabled:opacity-45">{t('lib.use')}</button>
+                <button type="button" data-testid={`my-template-use-${tpl.id}`} disabled={hasActive} onClick={() => use(tpl.id)} className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45">{t('lib.use')}</button>
                 <button type="button" data-testid={`my-template-delete-version-${tpl.id}`} disabled={tpl.versions.length < 2} onClick={() => savePlanTemplates(deleteVersion(planTemplates, tpl.id, current))} className="min-h-11 px-3 text-[13px] text-accent-text underline underline-offset-2 disabled:opacity-40">{t('lib.deleteVersion')}</button>
                 <button type="button" data-testid={`my-template-delete-${tpl.id}`} onClick={() => savePlanTemplates(deleteTemplate(planTemplates, tpl.id))} className="min-h-11 px-3 text-[13px] text-accent-text underline underline-offset-2">{t('lib.delete')}</button>
               </div>

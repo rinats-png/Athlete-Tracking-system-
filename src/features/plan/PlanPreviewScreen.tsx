@@ -198,7 +198,7 @@ export function PlanPreviewScreen() {
               saveTrainingBlock(adoptBlock(plan, { id: newId(), family, disciplineId: profile.disciplineId, phase, startDay: now.slice(0, 10), now }))
               navigate('/plan/block')
             }}
-            className="min-h-11 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink disabled:opacity-45"
+            className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45"
           >
             {t('plan.adopt.button')}
           </button>

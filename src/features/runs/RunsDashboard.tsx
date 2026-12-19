@@ -445,7 +445,7 @@ function RaceWeatherBlock() {
           onClick={search}
           disabled={place.trim().length < 2 || !day || st.s === 'busy'}
           data-testid="weather-go"
-          className="h-11 rounded-md bg-accent px-4 font-display text-[13px] font-semibold tracking-[0.1em] text-accent-ink disabled:opacity-40"
+          className="k-action h-11 px-4 text-[13px] font-semibold disabled:opacity-40"
         >
           {t('runs.dash.weather.go')}
         </button>

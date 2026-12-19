@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { cn } from '@/lib/utils'
 import { useTranslation } from 'react-i18next'
 import type { ActiveWorkout } from '@/domain/activeWorkout'
 import { forgottenElapsedS, isForgotten, workoutElapsedS } from '@/domain/activeWorkout'
@@ -28,13 +29,14 @@ export default function ActiveWorkoutBar({ workout }: { workout: ActiveWorkout }
       {/* Rechts bleibt Platz für den Aktionsknopf (ActionOrb). */}
       <div className="h-16" aria-hidden />
       <div className="fixed right-20 left-3 bottom-[calc(var(--bottom-nav-h)+env(safe-area-inset-bottom)+0.5rem)] z-30 mx-auto max-w-xl lg:bottom-4" data-testid="active-workout-bar">
-        <div className="flex min-h-15 items-center gap-3 rounded-2xl bg-[#101A18] py-2 pr-2 pl-4 text-[#E9EFEB] shadow-[0_12px_30px_rgba(16,26,24,.35)]">
-          <span className="size-2.5 shrink-0 rounded-full bg-[#7FE5B5] shadow-[0_0_0_4px_rgba(127,229,181,.25)]" aria-hidden />
+        {/* Reduzierte Glasfläche (Bereiche.md): ruhig über dem Inhalt, grüner Punkt = läuft. */}
+        <div className="nav-glass flex min-h-15 items-center gap-3 rounded-[var(--radius-card)] py-2 pr-2 pl-4 text-ink">
+          <span className={cn('size-2.5 shrink-0 rounded-full', workout.pausedAt != null ? 'bg-[var(--k-signal-note)]' : 'bg-[var(--k-green)] shadow-[0_0_0_4px_color-mix(in_oklab,var(--k-green)_22%,transparent)]')} aria-hidden />
           <div className="min-w-0 flex-1">
             <p className="truncate text-[14px] font-semibold">{workout.pausedAt != null ? t('workout.bar.paused', { time: formatClock(elapsed) }) : t('workout.bar.running', { time: formatClock(elapsed) })}</p>
-            <p className="truncate text-[12px] text-[#A9B7B0]">{workout.title}{restLeft != null ? ` · ${t('workout.bar.rest', { time: formatClock(restLeft) })}` : ''}</p>
+            <p className="truncate text-[12.5px] text-ink-secondary">{workout.title}{restLeft != null ? ` · ${t('workout.bar.rest', { time: formatClock(restLeft) })}` : ''}</p>
           </div>
-          <Link to={workout.path} data-testid="active-workout-back" className="inline-flex min-h-11 items-center rounded-pill bg-[#7FE5B5] px-4 text-[14px] font-semibold text-[#08231A]">{t('workout.bar.back')}</Link>
+          <Link to={workout.path} data-testid="active-workout-back" className="k-action inline-flex min-h-11 items-center px-4 text-[14px] font-semibold">{t('workout.bar.back')}</Link>
         </div>
       </div>
     </>

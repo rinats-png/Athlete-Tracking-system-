@@ -6,7 +6,8 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { InfoNote } from '@/components/ui/InfoNote'
 import { sessionImage } from '@/data/visuals'
 import { Maximize2, Pause as PauseIcon, Play, SkipForward, Timer, X } from 'lucide-react'
-import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, StageBackdrop, StageHeader } from '@/features/workout/Stage'
+import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, STAGE_BTN, STAGE_HOLD, STAGE_SCENE, StageBackdrop, StageHeader } from '@/features/workout/Stage'
+import { KydonArc } from '@/components/kydon/KydonFormen'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { findOpenOccurrence, openOccurrencesOn } from '@/domain/trainingBlock'
 import { syncAssignedCompletions } from '@/lib/assignSync'
@@ -343,8 +344,8 @@ export function SessionPlayerScreen() {
       {/* Fotokopf: die erste bebilderte Übung der Einheit, läuft in den dunklen Grund aus. */}
       <div className="relative -mx-4 h-[220px] overflow-hidden sm:-mx-6 sm:rounded-t-2xl">
         <img src={sessionImage(session)} alt="" decoding="async" className="size-full object-cover" />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(0deg, var(--plane) 4%, rgba(11,16,20,.25) 60%, rgba(11,16,20,.6))' }} />
-        <Link to="/plan" aria-label={t('look.player.close')} className="absolute top-3 left-2 inline-flex size-11 items-center justify-center rounded-pill text-ink">
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(0deg, var(--plane) 4%, color-mix(in oklab, var(--plane) 38%, transparent) 58%, color-mix(in oklab, var(--plane) 12%, transparent))' }} />
+        <Link to="/plan" aria-label={t('look.player.close')} className="absolute top-3 left-4 inline-flex size-11 items-center justify-center rounded-pill border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)] sm:left-6">
           <X size={20} aria-hidden />
         </Link>
       </div>
@@ -368,7 +369,7 @@ export function SessionPlayerScreen() {
       <Panel className="mb-4" data-testid="player-start">
         <div className="space-y-2 px-4 py-4">
           {/* A1: genau ein Hauptknopf. Die übrigen Wege stehen klein darunter. */}
-          <button type="button" onClick={begin} disabled={plan != null && (plan.target === 'sets' || plan.kind === 'mixed') && hasLoad == null} data-testid="player-go" className="flex min-h-14 w-full items-center justify-center gap-2 rounded-pill bg-accent px-5 text-[17px] font-semibold text-accent-ink disabled:opacity-60">
+          <button type="button" onClick={begin} disabled={plan != null && (plan.target === 'sets' || plan.kind === 'mixed') && hasLoad == null} data-testid="player-go" className="k-action flex min-h-14 w-full items-center justify-center gap-2 px-5 text-[17px] font-semibold disabled:opacity-60">
             <Play size={18} aria-hidden fill="currentColor" />
             {plan?.kind === 'mixed' && openSets === 0 && log.sets.length > 0 && plan.suggestion ? t('player.goNext') : log.sets.length > 0 ? t('player.goOn') : t('player.startTitle')}
           </button>
@@ -417,7 +418,7 @@ export function SessionPlayerScreen() {
               <p className="label-tag">{current ? t(current.kind === 'work' ? 'player.work' : 'player.rest', { index: current.index, of: current.of }) : ''}</p>
               <p className="readout text-[56px] leading-none" aria-live="off" data-testid="player-clock">{mmss(remaining)}</p>
               <div className="mt-3 flex justify-center gap-2">
-                <button type="button" onClick={() => toggle()} data-testid="player-toggle" className="min-h-11 rounded-pill bg-accent px-6 text-[13px] font-semibold text-accent-ink">
+                <button type="button" onClick={() => toggle()} data-testid="player-toggle" className="k-action min-h-11 px-6 text-[13px] font-semibold">
                   {running ? t('player.pause') : t('player.start')}
                 </button>
                 <button type="button" onClick={() => setStage(true)} data-testid="player-stage-open" className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-line px-4 text-[13px]">
@@ -428,31 +429,36 @@ export function SessionPlayerScreen() {
             </div>
           )}
           {steps.length > 0 && stage && (
-            <div data-testid="player-stage" data-phase={current?.kind ?? 'done'} className="fixed inset-0 z-[60] isolate flex flex-col bg-[#0B100E] px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#E9EFEB]">
-              <StageBackdrop image={sessionImage(session)} tint={finished ? 'rgba(11,16,14,.94)' : current?.kind === 'work' ? (remaining <= 5 && running ? 'rgba(58,42,14,.93)' : 'rgba(20,90,71,.9)') : 'rgba(11,16,14,.92)'} />
+            <div data-testid="player-stage" data-phase={current?.kind ?? 'done'} className={STAGE_SCENE}>
+              <StageBackdrop image={sessionImage(session)} phase={finished ? 'done' : !running ? null : current?.kind === 'work' ? (remaining <= 5 ? 'warn' : 'work') : 'rest'} />
               <StageHeader onClose={() => setStage(false)} closeLabel={t('stage.toCard')} closeTestId="player-stage-close" elapsedS={run.workout ? run.elapsedS : null} totalTestId="player-stage-total" onLock={() => setLocked(true)} />
-              <p className={`mt-2 truncate text-center text-[13px] text-[#C8F3DF] ${LAND_HIDE}`}>{sessionName(session, t)} · {t('player.stepOf', { step: step + 1, of: steps.length })}</p>
+              <p className={`mt-2 truncate text-center text-[14px] text-ink-secondary ${LAND_HIDE}`}>{sessionName(session, t)} · {t('player.stepOf', { step: step + 1, of: steps.length })}</p>
               {current && <Segments className={`mt-3 ${LAND_HIDE}`} total={current.of} done={current.kind === 'rest' ? current.index : current.index - 1} current={current.kind === 'work' ? current.index - 1 : null} />}
-              <div className="my-auto text-center">
-                <p className="font-display text-[clamp(30px,9vw,44px)] leading-none font-semibold text-[#F7D99A]">{finished ? t('player.allDone') : current ? t(current.kind === 'work' ? 'player.work' : 'player.rest', { index: current.index, of: current.of }) : ''}</p>
-                <p className={`font-display text-[clamp(120px,48vw,280px)] leading-[0.9] font-semibold tracking-tight tabular-nums ${LAND_BIG}`} aria-live="off" data-testid="player-clock">{mmss(remaining)}</p>
-                {!running && !finished && <p className="mt-2 text-[16px] font-semibold">{t('workout.paused')}</p>}
-                {steps[step + 1] && <p className={`mt-2 text-[15px] text-[#C8F3DF] ${LAND_HIDE}`}>{steps[step + 1].kind === 'rest' ? t('stage.thenRest', { time: mmss(steps[step + 1].seconds) }) : t('stage.thenWork', { time: mmss(steps[step + 1].seconds) })}</p>}
+              {/* Freier Ring der Vorlage: Anteil der verbleibenden Stufe (Dauer bekannt). */}
+              <div className="k-stage-ring my-auto">
+                <KydonArc fraction={!finished && current && current.seconds > 0 ? Math.min(1, remaining / current.seconds) : null} variant="timer" dot />
+                {(finished || !current) && <span aria-hidden className="absolute inset-[2.8%] rounded-full border-[5px] border-[var(--k-track)]" />}
+                <div className="flex flex-col items-center px-6 text-center">
+                  <p className="text-[20px] leading-tight font-semibold text-accent-text">{finished ? t('player.allDone') : current ? t(current.kind === 'work' ? 'player.work' : 'player.rest', { index: current.index, of: current.of }) : ''}</p>
+                  <p className={`k-value mt-2 text-ink ${LAND_BIG}`} aria-live="off" data-testid="player-clock">{mmss(remaining)}</p>
+                  {!running && !finished && <p className="mt-1 text-[15px] font-semibold text-ink-secondary">{t('workout.paused')}</p>}
+                  {steps[step + 1] && <p className={`mt-1 text-[15px] text-ink-secondary ${LAND_HIDE}`}>{steps[step + 1].kind === 'rest' ? t('stage.thenRest', { time: mmss(steps[step + 1].seconds) }) : t('stage.thenWork', { time: mmss(steps[step + 1].seconds) })}</p>}
+                </div>
               </div>
               <div className={LAND_HIDE}>
                 <div className="flex items-center justify-between px-4">
                   <span className="size-16" />
-                  <button type="button" onClick={() => toggle()} disabled={finished} aria-label={running ? t('player.pause') : t('player.start')} data-testid="player-toggle" className="grid size-24 place-items-center rounded-full bg-[#E9EFEB] text-[#0B100E] disabled:opacity-40">
+                  <button type="button" onClick={() => toggle()} disabled={finished} aria-label={running ? t('player.pause') : t('player.start')} data-testid="player-toggle" className={cn(STAGE_BTN, 'size-24')}>
                     {running ? <PauseIcon size={34} aria-hidden /> : <Play size={34} aria-hidden />}
                   </button>
-                  <button type="button" onClick={skipStep} disabled={finished} aria-label={t('workout.clock.skip')} data-testid="player-skip" className="grid size-16 place-items-center rounded-full bg-white/12 disabled:opacity-40"><SkipForward size={22} aria-hidden /></button>
+                  <button type="button" onClick={skipStep} disabled={finished} aria-label={t('workout.clock.skip')} data-testid="player-skip" className={cn(STAGE_BTN, 'size-16')}><SkipForward size={22} aria-hidden /></button>
                 </div>
                 {running ? (
-                  <HoldButton onDone={() => { setRunning(false); setStage(false); setTimeout(() => document.querySelector('[data-testid="player-finish"]')?.scrollIntoView({ block: 'start' }), 50) }} testId="player-stage-finish-hold" className="mt-4 min-h-12 w-full rounded-pill border border-white/25 text-[15px] text-[#C8F3DF]">
+                  <HoldButton onDone={() => { setRunning(false); setStage(false); setTimeout(() => document.querySelector('[data-testid="player-finish"]')?.scrollIntoView({ block: 'start' }), 50) }} testId="player-stage-finish-hold" className={STAGE_HOLD}>
                     {t('stage.holdToFinish')}
                   </HoldButton>
                 ) : (
-                  <button type="button" onClick={() => { setStage(false); setTimeout(() => document.querySelector('[data-testid="player-finish"]')?.scrollIntoView({ block: 'start' }), 50) }} data-testid="player-stage-finish" className="mt-4 min-h-14 w-full rounded-pill bg-[#7FE5B5] text-[17px] font-semibold text-[#08231A]">{t('workout.finish')}</button>
+                  <button type="button" onClick={() => { setStage(false); setTimeout(() => document.querySelector('[data-testid="player-finish"]')?.scrollIntoView({ block: 'start' }), 50) }} data-testid="player-stage-finish" className="k-action mt-4 min-h-14 w-full text-[17px] font-semibold">{t('workout.finish')}</button>
                 )}
               </div>
               {locked && <LockLayer onUnlock={() => setLocked(false)} />}
@@ -530,7 +536,7 @@ export function SessionPlayerScreen() {
             <input type="checkbox" checked={pain} onChange={(e) => setPain(e.target.checked)} data-testid="player-pain" className="size-5" />
             {t('adapt.pain')}
           </label>
-          <button type="button" data-testid="player-done" disabled={rpe == null} onClick={done} className="min-h-11 rounded-pill bg-accent px-6 text-[13px] font-semibold text-accent-ink disabled:opacity-45">
+          <button type="button" data-testid="player-done" disabled={rpe == null} onClick={done} className="k-action min-h-11 px-6 text-[13px] font-semibold disabled:opacity-45">
             {t('player.save')}
           </button>
         </div>

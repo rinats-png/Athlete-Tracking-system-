@@ -17,10 +17,11 @@ import { formatNumber } from '@/lib/format'
 import { LiveHr } from '@/features/plan/LiveHr'
 import { useLocale } from '@/features/shared/useLocale'
 import { cn } from '@/lib/utils'
+import { KydonArc } from '@/components/kydon/KydonFormen'
 import { useWorkoutSession } from './useWorkoutSession'
 import { WorkoutConflict } from './WorkoutConflict'
 import { FinishSheet } from './FinishSheet'
-import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, StageBackdrop, StageHeader } from './Stage'
+import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, STAGE_BTN, STAGE_HOLD, STAGE_SCENE, StageBackdrop, StageHeader } from './Stage'
 import type { SummaryState } from './WorkoutSummaryScreen'
 
 /**
@@ -242,7 +243,7 @@ export function RunScreen() {
           {t('workout.voice')}
         </label>
         <div className="sticky bottom-[calc(var(--bottom-nav-h,0px)+env(safe-area-inset-bottom)+0.75rem)] z-[55] mt-6">
-          <button type="button" onClick={start} disabled={!!run.conflict} data-testid="run-start" className="flex min-h-16 w-full items-center justify-center gap-2 rounded-pill bg-accent text-[19px] font-semibold text-accent-ink disabled:opacity-45">
+          <button type="button" onClick={start} disabled={!!run.conflict} data-testid="run-start" className="k-action flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold disabled:opacity-45">
             <Play size={20} aria-hidden />{t('workout.start')}
           </button>
         </div>
@@ -261,7 +262,8 @@ export function RunScreen() {
   const km = (m: number) => formatNumber(m / 1000, locale, 2)
 
   const repsDone = spec2 ? (r.phase === 'done' ? spec2.reps : Math.max(0, r.rep - (r.phase === 'work' ? 1 : 0))) : null
-  const tint = r.phase === 'work' ? 'rgba(20,90,71,.9)' : r.phase === 'done' ? 'rgba(11,16,14,.94)' : r.phase === 'rest' ? 'rgba(11,16,14,.92)' : 'rgba(12,30,24,.9)'
+  // Ring nur mit bekanntem Ganzen: Strecke des Abschnitts bzw. verbleibende Pause; frei und fertig ohne Anteil.
+  const ring = progress ?? (r.phase === 'rest' && spec2 && spec2.restS > 0 ? Math.min(1, big / spec2.restS) : null)
 
   const target = data.target ?? null
   // Zielzeit des Abschnitts: von Hand gesetzt oder aus Zielpace × Strecke.
@@ -275,55 +277,59 @@ export function RunScreen() {
   const pace = paceSPerKm(r.phase === 'free' ? r.distanceM : segM, r.phase === 'free' ? elapsed : segS)
 
   return (
-    <div data-testid="run-active" data-phase={r.phase} onPointerDown={() => unlockCues()} className="fixed inset-0 z-[60] isolate flex flex-col overflow-y-auto bg-[#0B100E] px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#E9EFEB]">
-      <StageBackdrop image={RUN_IMAGE} tint={tint} />
+    <div data-testid="run-active" data-phase={r.phase} onPointerDown={() => unlockCues()} className={cn(STAGE_SCENE, 'overflow-y-auto')}>
+      <StageBackdrop image={RUN_IMAGE} phase={paused ? null : r.phase === 'work' || r.phase === 'free' ? 'work' : r.phase === 'rest' ? 'rest' : 'done'} />
       <div data-testid="run-stage-main" className="flex min-h-[calc(100dvh-2.5rem)] shrink-0 flex-col">
         <StageHeader onClose="/plan" closeLabel={t('workout.minimize')} elapsedS={elapsed} totalTestId="run-total" onLock={() => setLocked(true)} />
-        <p className={cn('mt-2 truncate text-center text-[13px]', LAND_HIDE)}>
-          <span className="text-[#C8F3DF]">{run.workout.title}</span>
-          <span className={cn('ml-2', gps === 'ok' ? 'text-[#7FE5B5]' : gps === 'off' ? 'text-[#F2C46D]' : 'text-white/70')} data-testid="run-gps">{t(`workout.run.gps_${gps}`)}</span>
+        <p className={cn('mt-2 truncate text-center text-[14px]', LAND_HIDE)}>
+          <span className="text-ink-secondary">{run.workout.title}</span>
+          <span className={cn('ml-2 font-medium', gps === 'ok' ? 'text-[var(--good)]' : gps === 'off' ? 'text-[var(--warning)]' : 'text-ink-muted')} data-testid="run-gps">{t(`workout.run.gps_${gps}`)}</span>
         </p>
         {spec2 && <Segments className={cn('mt-3', LAND_HIDE)} total={spec2.reps} done={repsDone ?? 0} current={r.phase === 'work' || r.phase === 'rest' ? r.rep - 1 : null} />}
         <div className="my-auto text-center">
-          <p className="font-display text-[clamp(28px,8vw,40px)] leading-none font-semibold text-[#F7D99A]" data-testid="run-phase">{label}{restWord ? ` · ${restWord}` : ''}</p>
-          <p className={cn('font-display leading-[0.9] font-semibold tracking-tight tabular-nums', formatClock(big).length <= 4 ? 'text-[clamp(110px,46vw,260px)]' : 'text-[clamp(96px,36vw,240px)]', LAND_BIG)} data-testid="run-time" aria-live="off">{formatClock(big)}</p>
-          {progress != null && (
-            <div className={cn('mx-auto mt-3 max-w-sm', LAND_HIDE)}>
-              <div className="h-2.5 overflow-hidden rounded-pill bg-white/20"><div className="h-full bg-[#7FE5B5]" style={{ width: `${progress * 100}%` }} /></div>
-              <div className="mt-1.5 flex justify-between text-[13px] text-white/80"><span>{Math.round(segM)} m</span><span>{t('workout.run.left', { m: Math.max(0, Math.round((spec2?.workM ?? 0) - segM)) })}</span></div>
+          {/* Freier Ring der Vorlage; ohne bekanntes Ganzes nur die Spur. */}
+          <div className="k-stage-ring mt-2">
+            <KydonArc fraction={ring} variant="timer" dot />
+            {ring == null && <span aria-hidden className="absolute inset-[2.8%] rounded-full border-[5px] border-[var(--k-track)]" />}
+            <div className="flex flex-col items-center px-6 text-center">
+              <p className="text-[18px] leading-tight font-semibold text-accent-text" data-testid="run-phase">{label}{restWord ? ` · ${restWord}` : ''}</p>
+              <p className={cn('k-value mt-2 text-ink', LAND_BIG)} data-testid="run-time" aria-live="off">{formatClock(big)}</p>
+              {progress != null && (
+                <p className={cn('mt-1 text-[14px] text-ink-secondary tabular-nums', LAND_HIDE)}>{Math.round(segM)} m · {t('workout.run.left', { m: Math.max(0, Math.round((spec2?.workM ?? 0) - segM)) })}</p>
+              )}
             </div>
-          )}
+          </div>
           {/* Eine Nebenzahl (A6): Pace; ein Tipp wechselt auf die Strecke. */}
-          <button type="button" onClick={() => setSub(sub === 'pace' ? 'distance' : 'pace')} data-testid="run-sub" aria-label={t('workout.run.subSwitch')} className={cn('mx-auto mt-3 flex min-h-11 items-baseline justify-center gap-2 rounded-2xl px-4', LAND_HIDE)}>
+          <button type="button" onClick={() => setSub(sub === 'pace' ? 'distance' : 'pace')} data-testid="run-sub" aria-label={t('workout.run.subSwitch')} className={cn('k-glass mx-auto mt-3 flex min-h-12 items-center justify-center gap-2 rounded-pill px-5', LAND_HIDE)}>
             {sub === 'pace' ? (
-              <span className="readout font-display text-[34px] leading-none font-semibold" data-testid="run-pace">{formatPace(pace)}<span className="ml-1 text-[14px] font-normal text-white/70">/km</span></span>
+              <span className="readout text-[32px] leading-none font-semibold tabular-nums text-ink" data-testid="run-pace">{formatPace(pace)}<span className="ml-1 text-[14px] font-normal text-ink-secondary">/km</span></span>
             ) : (
-              <span className="readout font-display text-[34px] leading-none font-semibold" data-testid="run-distance">{gps === 'off' && r.distanceM === 0 ? '–' : km(r.distanceM)}<span className="ml-1 text-[14px] font-normal text-white/70">km</span></span>
+              <span className="readout text-[32px] leading-none font-semibold tabular-nums text-ink" data-testid="run-distance">{gps === 'off' && r.distanceM === 0 ? '–' : km(r.distanceM)}<span className="ml-1 text-[14px] font-normal text-ink-secondary">km</span></span>
             )}
           </button>
-          {(targetLine || toGo) && <p className={cn('mt-1 text-[14px] text-[#C8F3DF]', LAND_HIDE)} data-testid="run-target">{[targetLine, toGo].filter(Boolean).join(' · ')}</p>}
-          {paused && <p className="mt-2 text-[16px] font-semibold">{t('workout.paused')}</p>}
+          {(targetLine || toGo) && <p className={cn('mt-2 text-[14px] text-ink-secondary', LAND_HIDE)} data-testid="run-target">{[targetLine, toGo].filter(Boolean).join(' · ')}</p>}
+          {paused && <p className="mt-2 text-[16px] font-semibold text-ink-secondary">{t('workout.paused')}</p>}
           {r.splits.length > 0 && (() => {
             const x = r.splits[r.splits.length - 1]
-            return <p className={cn('mt-2 text-[13px] text-white/70', LAND_HIDE)} data-testid="run-splits">{t('stage.lastSplit', { n: x.index, m: Math.round(x.distanceM), time: formatClock(x.seconds), pace: formatPace(paceSPerKm(x.distanceM, x.seconds)) })}</p>
+            return <p className={cn('mt-2 text-[13px] text-ink-secondary', LAND_HIDE)} data-testid="run-splits">{t('stage.lastSplit', { n: x.index, m: Math.round(x.distanceM), time: formatClock(x.seconds), pace: formatPace(paceSPerKm(x.distanceM, x.seconds)) })}</p>
           })()}
         </div>
         <div className={cn('mt-3', LAND_HIDE)}>
           <div className="flex items-center justify-between px-4">
             {byHand ? (
-              <button type="button" onClick={() => spec2 && run.setData({ ...data, run: finishSegmentByHand(r, elapsed, spec2) })} aria-label={t('workout.run.segDone')} data-testid="run-seg-done" className="grid size-16 place-items-center rounded-full bg-white/12"><span className="flex flex-col items-center text-[11px] leading-none font-semibold"><Flag size={18} aria-hidden /><span className="mt-1">{t('workout.run.segDoneShort')}</span></span></button>
+              <button type="button" onClick={() => spec2 && run.setData({ ...data, run: finishSegmentByHand(r, elapsed, spec2) })} aria-label={t('workout.run.segDone')} data-testid="run-seg-done" className={cn(STAGE_BTN, 'size-16')}><span className="flex flex-col items-center text-[11px] leading-none font-semibold"><Flag size={18} aria-hidden /><span className="mt-1">{t('workout.run.segDoneShort')}</span></span></button>
             ) : r.phase === 'free' && !paused ? (
-              <button type="button" onClick={() => run.setData({ ...data, run: lapRun(r, elapsed) })} aria-label={t('workout.run.lap')} data-testid="run-lap" className="grid size-16 place-items-center rounded-full bg-white/12"><span className="flex flex-col items-center text-[12px] leading-none font-semibold"><Flag size={18} aria-hidden /><span className="mt-1">{t('workout.run.lap')}</span></span></button>
+              <button type="button" onClick={() => run.setData({ ...data, run: lapRun(r, elapsed) })} aria-label={t('workout.run.lap')} data-testid="run-lap" className={cn(STAGE_BTN, 'size-16')}><span className="flex flex-col items-center text-[12px] leading-none font-semibold"><Flag size={18} aria-hidden /><span className="mt-1">{t('workout.run.lap')}</span></span></button>
             ) : <span className="size-16" />}
-            <button type="button" onClick={() => (paused ? resume() : run.pause())} aria-label={paused ? t('workout.resume') : t('workout.pause')} data-testid="run-pause" className="grid size-24 place-items-center rounded-full bg-[#E9EFEB] text-[#0B100E]">
+            <button type="button" onClick={() => (paused ? resume() : run.pause())} aria-label={paused ? t('workout.resume') : t('workout.pause')} data-testid="run-pause" className={cn(STAGE_BTN, 'size-24')}>
               {paused ? <Play size={34} aria-hidden /> : <Pause size={34} aria-hidden />}
             </button>
-            <span className="grid size-16 place-items-center text-center text-[12px] text-white/70" data-testid="run-splits-n">{t('stage.splitsN', { n: r.splits.length })}</span>
+            <span className="grid size-16 place-items-center text-center text-[12px] text-ink-secondary" data-testid="run-splits-n">{t('stage.splitsN', { n: r.splits.length })}</span>
           </div>
           {paused || r.phase === 'done' ? (
-            <button type="button" onClick={() => setFinishing(true)} data-testid="run-finish" className="mt-4 min-h-14 w-full rounded-pill bg-[#7FE5B5] text-[17px] font-semibold text-[#08231A]">{t('workout.finish')}</button>
+            <button type="button" onClick={() => setFinishing(true)} data-testid="run-finish" className="k-action mt-4 min-h-14 w-full text-[17px] font-semibold">{t('workout.finish')}</button>
           ) : (
-            <HoldButton onDone={() => { run.pause(); setFinishing(true) }} testId="run-finish-hold" className="mt-4 min-h-12 w-full rounded-pill border border-white/25 text-[15px] text-[#C8F3DF]">
+            <HoldButton onDone={() => { run.pause(); setFinishing(true) }} testId="run-finish-hold" className={STAGE_HOLD}>
               {t('stage.holdToFinish')}
             </HoldButton>
           )}

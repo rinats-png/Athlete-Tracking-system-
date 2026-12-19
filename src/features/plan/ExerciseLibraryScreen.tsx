@@ -77,7 +77,7 @@ export function ExerciseLibraryScreen() {
               {MUSCLES.map((m) => <option key={m} value={m}>{t(`training.muscles.names.${m}`)}</option>)}
             </select>
           </label>
-          <button type="button" data-testid="exlib-add-button" onClick={add} className="min-h-11 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink">{t('exlib.add')}</button>
+          <button type="button" data-testid="exlib-add-button" onClick={add} className="k-action min-h-11 px-5 text-[13px] font-semibold">{t('exlib.add')}</button>
           {message && <p role="alert" className="text-[13px] text-accent-text" data-testid="exlib-message">{message}</p>}
           <p className="text-[12px] text-ink-secondary">{t('exlib.note')}</p>
         </div>

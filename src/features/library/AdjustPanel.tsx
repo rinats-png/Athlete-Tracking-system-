@@ -80,7 +80,7 @@ export function AdjustPanel({ block }: { block: StoredTrainingBlock }) {
                 {proposal.changes.length > 40 && <p className="mt-1 text-[12px] text-ink-muted">{t('adapt.more', { n: proposal.changes.length - 40 })}</p>}
                 <p className="mt-2 text-[12px] text-ink-secondary">{t('adapt.withinRules')}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <button type="button" onClick={accept} data-testid="adjust-accept" className="min-h-11 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink">{t('adapt.accept')}</button>
+                  <button type="button" onClick={accept} data-testid="adjust-accept" className="k-action min-h-11 px-5 text-[13px] font-semibold">{t('adapt.accept')}</button>
                   <button type="button" onClick={() => setPct(null)} data-testid="adjust-reject" className="min-h-11 rounded-pill border border-line px-5 text-[13px]">{t('adapt.reject')}</button>
                 </div>
               </>

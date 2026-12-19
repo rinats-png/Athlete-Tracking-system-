@@ -18,6 +18,13 @@ import { cn } from '@/lib/utils'
  * oder Kreide. Die Uhr läuft dahinter weiter.
  */
 
+/** Vollbildfläche jeder Bühne: Sand bzw. Graphit des Modus (`.k-scene`), nicht mehr immer dunkel. */
+export const STAGE_SCENE = 'k-scene fixed inset-0 z-[60] isolate flex flex-col px-5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]'
+/** Runde Glastaste der Bühne (Pause, Weiter, +10 s, Runde) — Größe setzt der Aufrufer. */
+export const STAGE_BTN = 'grid place-items-center rounded-full border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)] disabled:opacity-40'
+/** «Beenden – gedrückt halten»: ruhige Glaskante, abgesetzt von der Aktion. */
+export const STAGE_HOLD = 'mt-4 min-h-12 w-full rounded-pill border border-glass-border bg-glass text-[15px] font-medium text-ink-secondary'
+
 /** Im Querformat auf flachen Schirmen (Telefon quer) ausblenden. */
 export const LAND_HIDE = '[@media(orientation:landscape)_and_(max-height:540px)]:hidden'
 /** Die große Zahl im Querformat: nach der Höhe bemessen. */
@@ -28,7 +35,7 @@ export const LAND_BIG = '[@media(orientation:landscape)_and_(max-height:540px)]:
  * Fortschrittsbalken füllt sich. Mit Tastatur oder Vorlesehilfe (Klick ohne
  * Zeiger) löst er sofort aus — dort gibt es keinen Fehltipp mit Schweiß.
  */
-export function HoldButton({ onDone, children, className, testId, ms = 900, fillClass = 'bg-white/25' }: {
+export function HoldButton({ onDone, children, className, testId, ms = 900, fillClass = 'bg-[color-mix(in_oklab,var(--ink)_14%,transparent)]' }: {
   onDone: () => void
   children: ReactNode
   className?: string
@@ -154,12 +161,21 @@ export function StageChip({ value, label, testId }: { value: string; label: stri
   )
 }
 
-/** Abgedunkeltes Bild hinter der Uhr; die Phasenfarbe liegt darüber. */
-export function StageBackdrop({ image, tint }: { image: string | null; tint: string }) {
+/** Phase einer Bühne für den Lichtschein am Fuß. */
+export type StagePhase = 'work' | 'warn' | 'rest' | 'prep' | 'done' | null
+
+/**
+ * Hintergrund der Bühne: das Bild nur als leiser Schleier oben, darüber das
+ * Farbfeld des Modus (`.k-scene`). Die Phase zeigt sich als ruhiger
+ * Lichtschein am Fuß — grün in der Arbeit, bernstein in den letzten
+ * Sekunden, in Pause und Vorlauf keiner. Kein Vollflächen-Grün mehr.
+ */
+export function StageBackdrop({ image, phase = null }: { image: string | null; phase?: StagePhase }) {
+  const glow = phase === 'work' ? 'var(--k-green)' : phase === 'warn' ? 'var(--k-signal-note)' : null
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-      {image && <img src={image} alt="" decoding="async" className="size-full object-cover opacity-35" />}
-      <div className="absolute inset-0 transition-colors" style={{ background: tint }} />
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10" data-glow={glow ? phase : undefined}>
+      {image && <img src={image} alt="" decoding="async" className="size-full object-cover opacity-[0.09] grayscale [mask-image:linear-gradient(180deg,#000,transparent_62%)]" />}
+      {glow && <div className="absolute inset-0" style={{ background: `radial-gradient(120% 55% at 50% 104%, color-mix(in oklab, ${glow} 24%, transparent), transparent 72%)` }} />}
     </div>
   )
 }

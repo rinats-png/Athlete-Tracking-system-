@@ -59,7 +59,7 @@ export function ReviewMark({ state, onImage = false, testId = 'review-mark' }: {
       title={t('lib.unreviewed')}
       className={cn(
         'inline-flex w-fit items-center gap-1 rounded-pill border px-2 py-0.5 text-[11px] font-medium',
-        onImage ? 'border-[#F2C46D]/70 bg-black/35 text-[#F7D99A]' : 'border-warning text-warning',
+        onImage ? 'border-[color-mix(in_oklab,var(--k-signal-note)_70%,transparent)] bg-[color-mix(in_oklab,var(--k-image-ink)_14%,transparent)] text-[var(--k-image-ink)] [&_svg]:text-[var(--k-signal-note)]' : 'border-warning text-warning',
       )}
     >
       <AlertTriangle size={12} aria-hidden className="shrink-0" />

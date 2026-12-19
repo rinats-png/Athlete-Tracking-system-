@@ -104,7 +104,7 @@ export function FreeCatalogScreen() {
                     <span className="block truncate text-[14px]">{s.name}</span>
                     <span className="block text-[12px] text-ink-secondary">{t('free.items', { n: s.items.length })}</span>
                   </span>
-                  <button type="button" onClick={() => start(i)} data-testid={`free-session-${i}`} className="min-h-11 rounded-pill bg-accent px-4 text-[13px] font-semibold text-accent-ink">{t('player.start')}</button>
+                  <button type="button" onClick={() => start(i)} data-testid={`free-session-${i}`} className="k-action min-h-11 px-4 text-[13px] font-semibold">{t('player.start')}</button>
                 </li>
               ))}
             </ul>
@@ -190,7 +190,7 @@ export function FreeBuildScreen() {
         </div>
       </Panel>
 
-      <button type="button" onClick={start} disabled={!canStartCustom(title, picks)} data-testid="free-build-start" className="min-h-11 rounded-pill bg-accent px-6 text-[13px] font-semibold text-accent-ink disabled:opacity-45">
+      <button type="button" onClick={start} disabled={!canStartCustom(title, picks)} data-testid="free-build-start" className="k-action min-h-11 px-6 text-[13px] font-semibold disabled:opacity-45">
         {t('free.start')}
       </button>
     </div>
@@ -235,8 +235,8 @@ export function FreePlayerScreen() {
     <div data-testid="free-player" className="pb-8">
       <div className="relative -mx-4 h-[220px] overflow-hidden sm:-mx-6 sm:rounded-t-2xl">
         <img src={session.blocks.length ? sessionImage(session) : AREA_IMAGES.training} alt="" decoding="async" className="size-full object-cover" />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(0deg, var(--plane) 4%, rgba(11,16,20,.25) 60%, rgba(11,16,20,.6))' }} />
-        <Link to="/plan/start" aria-label={t('look.player.close')} className="absolute top-3 left-2 inline-flex size-11 items-center justify-center rounded-pill text-ink">
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(0deg, var(--plane) 4%, color-mix(in oklab, var(--plane) 38%, transparent) 58%, color-mix(in oklab, var(--plane) 12%, transparent))' }} />
+        <Link to="/plan/start" aria-label={t('look.player.close')} className="absolute top-3 left-4 inline-flex size-11 items-center justify-center rounded-pill border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)] sm:left-6">
           <X size={20} aria-hidden />
         </Link>
       </div>
@@ -287,7 +287,7 @@ export function FreePlayerScreen() {
               ))}
             </div>
           </div>
-          <button type="button" data-testid="free-save" disabled={rpe == null} onClick={save} className="min-h-11 rounded-pill bg-accent px-6 text-[13px] font-semibold text-accent-ink disabled:opacity-45">
+          <button type="button" data-testid="free-save" disabled={rpe == null} onClick={save} className="k-action min-h-11 px-6 text-[13px] font-semibold disabled:opacity-45">
             {t('free.save')}
           </button>
         </div>

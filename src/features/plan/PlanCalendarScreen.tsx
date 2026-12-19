@@ -262,7 +262,7 @@ export function PlanCalendarScreen() {
           <PanelHeader title={t('cal.sync.title')} />
           <div className="px-4 pb-4">
             <p className="mb-3 text-[13px] text-ink-secondary">{t('cal.sync.note')}</p>
-            <button type="button" onClick={exportIcs} data-testid="cal-sync-update" className="inline-flex min-h-11 items-center gap-1.5 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink"><CalendarSync size={16} aria-hidden />{t('cal.sync.update')}</button>
+            <button type="button" onClick={exportIcs} data-testid="cal-sync-update" className="k-action inline-flex min-h-11 items-center gap-1.5 px-5 text-[13px] font-semibold"><CalendarSync size={16} aria-hidden />{t('cal.sync.update')}</button>
           </div>
         </Panel>
       )}
@@ -280,7 +280,7 @@ export function PlanCalendarScreen() {
               <li key={keyOf(o)} className="flex flex-wrap items-center justify-between gap-2 border-t border-line py-2 first:border-t-0">
                 <span className="text-[13px]"><span className="font-semibold">{sessionName(o.session, t)}</span> · {t(`plan.day.${weekdayOf(o.date)}`)} {dm(o.date)}</span>
                 <span className="flex gap-2">
-                  <button type="button" onClick={() => catchUp(o)} data-testid={`cal-catchup-${o.session.id}`} className="min-h-11 rounded-pill bg-accent px-4 text-[12px] font-semibold text-accent-ink">{t('cal.catchUpToday')}</button>
+                  <button type="button" onClick={() => catchUp(o)} data-testid={`cal-catchup-${o.session.id}`} className="k-action min-h-11 px-4 text-[12px] font-semibold">{t('cal.catchUpToday')}</button>
                   <button type="button" onClick={() => { choose(o); setAnchor(today); setView('week') }} data-testid={`cal-catchpick-${o.session.id}`} className="min-h-11 rounded-pill border border-line px-4 text-[12px]">{t('cal.pickDay')}</button>
                 </span>
               </li>
@@ -408,7 +408,7 @@ export function PlanCalendarScreen() {
               </label>
             )}
             <div className="flex flex-wrap gap-2">
-              {picked && (target != null || timeChanged) && <button type="button" data-testid="cal-confirm" onClick={confirm} className="min-h-11 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink">{t('cal.confirm')}</button>}
+              {picked && (target != null || timeChanged) && <button type="button" data-testid="cal-confirm" onClick={confirm} className="k-action min-h-11 px-5 text-[13px] font-semibold">{t('cal.confirm')}</button>}
               {picked && !picked.done && <Link to={`/plan/heute?s=${encodeURIComponent(picked.session.id)}&d=${picked.planned}`} data-testid="cal-do-now" className="inline-flex min-h-11 items-center rounded-pill border border-accent px-4 text-[13px] font-semibold text-accent-text">{t('start.doNow')}</Link>}
               {picked && !series && (block.moves ?? []).some((m) => m.sessionId === picked.session.id && m.from === picked.planned) && <button type="button" data-testid="cal-unmove" onClick={unmove} className="min-h-11 rounded-pill border border-line px-4 text-[13px]">{t('cal.unmove', { date: dm(picked.planned) })}</button>}
               <button type="button" onClick={reset} data-testid="cal-cancel" className="min-h-11 px-3 text-[13px] text-ink-secondary underline underline-offset-2">{t('cal.cancel')}</button>

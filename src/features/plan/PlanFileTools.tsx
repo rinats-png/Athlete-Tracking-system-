@@ -92,7 +92,7 @@ export function SaveTemplateButton({ block }: { block: StoredTrainingBlock }) {
       ) : (
         <div className="flex flex-wrap items-end gap-2">
           <label className="text-[13px]"><span className="label-tag">{t('own.name')}</span><input value={name} maxLength={60} onChange={(e) => setName(e.target.value)} data-testid="save-template-name" className="mt-1.5 block min-h-11 rounded-md border border-line bg-surface px-3 text-[16px]" /></label>
-          <button type="button" data-testid="save-template-confirm" onClick={save} className="min-h-11 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink">{t('lib.saveConfirm')}</button>
+          <button type="button" data-testid="save-template-confirm" onClick={save} className="k-action min-h-11 px-5 text-[13px] font-semibold">{t('lib.saveConfirm')}</button>
         </div>
       )}
       {message && <p className="mt-1 text-[12px] text-ink-secondary" role="status" data-testid="save-template-message">{message}</p>}

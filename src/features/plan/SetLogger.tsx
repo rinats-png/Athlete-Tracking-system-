@@ -560,7 +560,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       ) : null}
       {focus && (
         <div className="sticky bottom-[calc(var(--bottom-nav-h,0px)+env(safe-area-inset-bottom)+0.75rem)] z-[55] mb-4">
-          <button type="button" onClick={() => tick(focus.i, focus.n, focus.p, true)} data-testid="setlog-done-set" className="flex min-h-16 w-full items-center justify-center gap-2 rounded-pill bg-accent text-[19px] font-semibold text-accent-ink shadow-lg">
+          <button type="button" onClick={() => tick(focus.i, focus.n, focus.p, true)} data-testid="setlog-done-set" className="k-action flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold">
             <Check size={22} aria-hidden />{t('workout.focus.done')}
           </button>
         </div>

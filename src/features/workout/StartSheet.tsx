@@ -186,7 +186,7 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
         </div>
         {/* «Start» immer an derselben Stelle: unten, volle Breite. */}
         <div className="border-t border-line px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
-          <button ref={go} type="button" onClick={start} data-testid="start-sheet-go" className="flex min-h-16 w-full items-center justify-center gap-2 rounded-pill bg-accent text-[19px] font-semibold text-accent-ink">
+          <button ref={go} type="button" onClick={start} data-testid="start-sheet-go" className="k-action flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold">
             <Play size={20} aria-hidden />{t('startSheet.go')}
           </button>
         </div>

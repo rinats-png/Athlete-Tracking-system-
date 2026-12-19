@@ -94,7 +94,7 @@ export function PlanGateScreen() {
           {gate.open ? (
             <>
               <p className="text-[14px]">{t('gate.open')}</p>
-              {supported && <Link to="/plan/neu" data-testid="gate-compute" className="inline-flex min-h-11 items-center rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink">{t('gate.compute')}</Link>}
+              {supported && <Link to="/plan/neu" data-testid="gate-compute" className="k-action inline-flex min-h-11 items-center px-5 text-[13px] font-semibold">{t('gate.compute')}</Link>}
             </>
           ) : (
             <>
@@ -103,7 +103,7 @@ export function PlanGateScreen() {
                 {gate.missing.map((m) => <li key={m.axisId} data-testid={`gate-missing-${m.dimension}`}>{t(`dimensions.${m.dimension}`)}</li>)}
                 {gate.missing.length === 0 && <li>{t('gate.reliabilityMissing')}</li>}
               </ul>
-              <Link to="/diagnostik" data-testid="gate-plan-tests" className="inline-flex min-h-11 items-center rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink">{t('gate.planTests')}</Link>
+              <Link to="/diagnostik" data-testid="gate-plan-tests" className="k-action inline-flex min-h-11 items-center px-5 text-[13px] font-semibold">{t('gate.planTests')}</Link>
               {mode === 'preview' && supported && <p><Link to="/plan/neu" data-testid="gate-preview" className="inline-flex min-h-11 items-center text-[12px] text-ink-muted underline underline-offset-2">{t('gate.preview')}</Link></p>}
             </>
           )}

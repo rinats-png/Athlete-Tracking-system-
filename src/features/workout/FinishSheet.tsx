@@ -43,7 +43,7 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
           {measured.includes(k) && <span className="ml-2 rounded-md bg-accent-quiet px-1.5 py-0.5 text-[10.5px] font-semibold tracking-wide text-accent-text" data-testid={`finish-measured-${k}`}>{t('stage.result.measured')}</span>}
         </span>
         <span className="flex items-center gap-2">
-          <button type="button" aria-label={t('stage.result.less', { field: t(`stage.result.${k}`) })} onClick={() => set(k, Math.max(RESULT_LIMITS[k].min, (v ?? 0) - 1))} data-testid={`finish-minus-${k}`} className="grid size-10 place-items-center rounded-full bg-line"><Minus size={18} aria-hidden /></button>
+          <button type="button" aria-label={t('stage.result.less', { field: t(`stage.result.${k}`) })} onClick={() => set(k, Math.max(RESULT_LIMITS[k].min, (v ?? 0) - 1))} data-testid={`finish-minus-${k}`} className="grid size-11 place-items-center rounded-full border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)]"><Minus size={18} aria-hidden /></button>
           <input
             type="number"
             inputMode="numeric"
@@ -56,7 +56,7 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
             data-testid={`finish-${k}`}
             className="readout w-14 [appearance:textfield] bg-transparent text-center font-display text-[28px] leading-none font-semibold outline-none [&::-webkit-inner-spin-button]:appearance-none"
           />
-          <button type="button" aria-label={t('stage.result.more', { field: t(`stage.result.${k}`) })} onClick={() => set(k, Math.min(RESULT_LIMITS[k].max, (v ?? 0) + 1))} data-testid={`finish-plus-${k}`} className="grid size-10 place-items-center rounded-full bg-line"><Plus size={18} aria-hidden /></button>
+          <button type="button" aria-label={t('stage.result.more', { field: t(`stage.result.${k}`) })} onClick={() => set(k, Math.min(RESULT_LIMITS[k].max, (v ?? 0) + 1))} data-testid={`finish-plus-${k}`} className="grid size-11 place-items-center rounded-full border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)]"><Plus size={18} aria-hidden /></button>
         </span>
       </div>
     )
@@ -64,13 +64,13 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
 
   return (
     <div className="fixed inset-0 z-[90] flex items-end bg-black/55" role="dialog" aria-modal="true" aria-label={t('stage.result.title')}>
-      <div className="max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl bg-surface px-4 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-ink" data-testid="finish-sheet">
+      <div className="max-h-[92dvh] w-full overflow-y-auto rounded-t-[var(--radius-hero)] border border-glass-border bg-surface px-5 pt-5 shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-3)] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-ink" data-testid="finish-sheet">
         {title && <p className="label-tag">{t('stage.result.eyebrow', { title })}</p>}
-        <p className="mt-1 font-display text-[30px] leading-none font-semibold">{t('stage.result.title')}</p>
+        <p className="mt-1 text-[28px] leading-tight font-semibold">{t('stage.result.title')}</p>
         {stats.length > 0 && (
           <div className="mt-3 grid grid-cols-3 gap-2">
             {stats.map((s) => (
-              <div key={s.label} className="rounded-2xl bg-surface-raised px-3 py-2" data-testid={s.testId}>
+              <div key={s.label} className="rounded-[var(--radius-md)] border border-glass-border bg-surface-raised px-3 py-2 shadow-[inset_0_1px_0_var(--glass-edge)]" data-testid={s.testId}>
                 <p className="label-tag">{s.label}</p>
                 <p className="readout font-display text-[24px] leading-none font-semibold">{s.value}</p>
               </div>
@@ -122,7 +122,7 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
           <span className="sr-only">{t('stage.result.note')}</span>
           <textarea value={note} maxLength={150} rows={2} onChange={(e) => setNote(e.target.value)} placeholder={t('stage.result.note')} data-testid="finish-note" className="block w-full rounded-2xl border border-line bg-surface-raised px-4 py-3 text-[15px]" />
         </label>
-        <button type="button" disabled={rpe == null} onClick={() => rpe != null && onSave(rpe, { result, note: note.trim() })} data-testid="finish-save" className="mt-4 min-h-14 w-full rounded-pill bg-accent text-[17px] font-semibold text-accent-ink disabled:opacity-45">{t('workout.save')}</button>
+        <button type="button" disabled={rpe == null} onClick={() => rpe != null && onSave(rpe, { result, note: note.trim() })} data-testid="finish-save" className="k-action mt-4 min-h-14 w-full text-[17px] font-semibold disabled:opacity-45">{t('workout.save')}</button>
         <div className="mt-2 flex justify-between gap-2">
           <button type="button" onClick={onCancel} data-testid="finish-continue" className="min-h-11 px-2 text-[14px] text-ink-secondary">{t('workout.continue')}</button>
           {confirmDiscard ? (

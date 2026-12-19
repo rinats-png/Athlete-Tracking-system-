@@ -112,7 +112,7 @@ export function BlockScreen() {
         </ul>
         {!readOnly && open.length > 0 && (
           <p className="border-t border-line px-4 py-3">
-            <Link to="/plan/heute" data-testid="block-to-player" className="inline-flex min-h-11 items-center rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink">
+            <Link to="/plan/heute" data-testid="block-to-player" className="k-action inline-flex min-h-11 items-center px-5 text-[13px] font-semibold">
               {t('block.startPlayer', { count: open.length })}
             </Link>
           </p>
@@ -202,7 +202,7 @@ export function BlockScreen() {
             {next.unproven.length > 0 && <p data-testid="block-next-unproven">{t('block.next.unproven', { tests: next.unproven.map(testName).join(', ') })}</p>}
             {next.missing.length > 0 && <p data-testid="block-next-missing">{t('block.next.missing', { tests: next.missing.map(testName).join(', ') })}</p>}
             <p className="text-[12px] text-ink-secondary">{t('block.next.note')}</p>
-            <Link to={`/plan/neu?phase=${next.phase}`} data-testid="block-next-plan" className="inline-flex min-h-11 items-center rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink">
+            <Link to={`/plan/neu?phase=${next.phase}`} data-testid="block-next-plan" className="k-action inline-flex min-h-11 items-center px-5 text-[13px] font-semibold">
               {t('block.next.button')}
             </Link>
           </div>
