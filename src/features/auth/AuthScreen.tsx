@@ -12,6 +12,8 @@ import {
   type AuthOutcome,
 } from '@/lib/supabase/auth'
 import { plansForRole, writeAccount, type Account, type AccountRole } from './account'
+import { Atmosphere } from './Atmosphere'
+import { BrandMark } from './BrandMark'
 import { loadExtra } from '@/i18n'
 
 /*
@@ -90,8 +92,14 @@ export function AuthScreen({ onSignedIn }: { onSignedIn: (account: Account) => v
   const leaving = phase === 'scatter'
 
   return (
-    <main className="relative flex min-h-dvh items-center justify-center overflow-hidden px-4 py-10">
-      <ParticleGate phase={phase} targetRef={cardRef} />
+    <main className="relative isolate flex min-h-dvh flex-col items-center justify-center overflow-hidden px-[var(--k-gutter)] py-10">
+      <Atmosphere />
+      {/* Die Partikel tragen den Übergang (Sammeln, Zerfall). Steht die
+          Fläche, übernimmt das Glas der Karte die Kontur — die Punkte
+          blenden aus und kehren für den Zerfall zurück. */}
+      <div aria-hidden className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${formed && !leaving ? 'opacity-0' : 'opacity-100'}`}>
+        <ParticleGate phase={phase} targetRef={cardRef} />
+      </div>
 
       <div
         ref={cardRef}
@@ -107,45 +115,46 @@ export function AuthScreen({ onSignedIn }: { onSignedIn: (account: Account) => v
         // aussen ablesbar, ohne auf eine Zeitspanne zu wetten.
         data-state={leaving ? 'leaving' : formed ? 'formed' : 'forming'}
       >
-        <div className="px-6 py-8 sm:px-8">
+        <BrandMark className="mb-6 px-1" />
+        <div className="k-glass px-[22px] py-7 sm:px-8" data-depth="hero">
           <p className="label-tag">{t('auth.eyebrow')}</p>
-          <h1 className="font-display mt-2 text-[30px] leading-none font-semibold tracking-[0.1em]">
+          <h1 className="font-display mt-1.5 text-[30px] leading-[1.1] font-semibold text-ink">
             KYDON
           </h1>
-          <p className="mt-2 max-w-[36ch] text-[13px] leading-relaxed text-ink-secondary">
+          <p className="mt-1.5 max-w-[36ch] text-[15px] leading-relaxed text-ink-secondary">
             {t('auth.claim')}
           </p>
 
           <div
             role="status"
-            className={`mt-4 border-l-2 px-3 py-2 text-[12px] leading-relaxed text-ink-secondary ${
-              isSupabaseConfigured() ? 'border-accent bg-accent-quiet' : 'border-warning bg-warning/10'
+            className={`mt-4 rounded-[var(--radius-sm)] border px-3 py-2.5 text-[13px] leading-relaxed text-ink-secondary ${
+              isSupabaseConfigured() ? 'border-glass-border bg-accent-quiet' : 'border-warning/35 bg-warning/10'
             }`}
           >
             {isSupabaseConfigured() ? t('auth.backendNote') : t('auth.noBackend')}
           </div>
 
-          <div className="mt-5 flex gap-2" role="tablist" aria-label={t('auth.eyebrow')}>
-            <Button
-              type="button"
-              role="tab"
-              size="sm"
-              variant={pane === 'signin' ? 'primary' : 'outline'}
-              aria-selected={pane === 'signin'}
-              onClick={() => setPane('signin')}
-            >
-              {t('auth.signIn')}
-            </Button>
-            <Button
-              type="button"
-              role="tab"
-              size="sm"
-              variant={pane === 'register' ? 'primary' : 'outline'}
-              aria-selected={pane === 'register'}
-              onClick={() => setPane('register')}
-            >
-              {t('auth.register')}
-            </Button>
+          <div
+            className="mt-5 grid grid-cols-2 gap-1 rounded-pill border border-glass-border bg-[var(--k-track)] p-1"
+            role="tablist"
+            aria-label={t('auth.eyebrow')}
+          >
+            {(['signin', 'register'] as const).map((id) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={pane === id}
+                onClick={() => setPane(id)}
+                className={`min-h-11 rounded-pill px-3 text-[15px] font-medium transition-colors ${
+                  pane === id
+                    ? 'bg-surface-raised text-ink shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)]'
+                    : 'text-ink-secondary hover:text-ink'
+                }`}
+              >
+                {id === 'signin' ? t('auth.signIn') : t('auth.register')}
+              </button>
+            ))}
           </div>
 
           {pane === 'signin' ? <SignInPane onDone={leave} /> : <RegisterPane onDone={leave} />}
@@ -155,7 +164,7 @@ export function AuthScreen({ onSignedIn }: { onSignedIn: (account: Account) => v
   )
 }
 
-const field = 'w-full border border-line bg-surface-sunken px-3 py-2 text-[16px]'
+const field = 'mt-1.5 min-h-12 w-full rounded-[var(--radius-sm)] border border-line bg-surface-raised px-3.5 py-2 text-[16px] shadow-[inset_0_1px_2px_rgb(0_0_0/0.04)] outline-none focus:border-[var(--focus)]'
 
 /**
  * Fehler des Anmeldedienstes in einen Satz übersetzen.
@@ -235,7 +244,7 @@ function SignInPane({ onDone }: { onDone: (account: Account) => void }) {
       </label>
 
       {error && (
-        <p role="alert" className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed">
+        <p role="alert" className="rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2 text-[12px] leading-relaxed">
           {error}
         </p>
       )}
@@ -293,7 +302,7 @@ function RegisterPane({ onDone }: { onDone: (account: Account) => void }) {
           <button
             key={option}
             type="button"
-            className="block w-full border border-line px-4 py-3 text-left hover:border-accent hover:bg-accent-quiet"
+            className="block min-h-12 w-full rounded-[var(--radius-md)] border border-glass-border bg-surface-raised px-4 py-3 text-left shadow-[inset_0_1px_0_var(--glass-edge)] hover:border-accent hover:bg-accent-quiet"
             onClick={() => {
               setRole(option)
               // Eine Stufe der anderen Rolle darf nicht stehen bleiben.
@@ -320,8 +329,8 @@ function RegisterPane({ onDone }: { onDone: (account: Account) => void }) {
             key={plan.id}
             type="button"
             aria-pressed={planId === plan.id}
-            className={`flex w-full items-center justify-between gap-3 border px-4 py-3 text-left ${
-              planId === plan.id ? 'border-accent bg-accent-quiet' : 'border-line hover:border-accent'
+            className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-[var(--radius-md)] border px-4 py-3 text-left ${
+              planId === plan.id ? 'border-accent bg-accent-quiet' : 'border-glass-border bg-surface-raised hover:border-accent'
             }`}
             onClick={() => setPlanId(plan.id)}
           >
@@ -499,7 +508,7 @@ function RegisterDetails({
       </Suspense>
 
       {error && (
-        <p role="alert" className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed">
+        <p role="alert" className="rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2 text-[12px] leading-relaxed">
           {error}
         </p>
       )}

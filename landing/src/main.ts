@@ -1,9 +1,5 @@
-import '@fontsource/saira-condensed/latin-600.css'
-import '@fontsource/saira-condensed/latin-700.css'
-import '@fontsource/ibm-plex-mono/latin-400.css'
-import '@fontsource/ibm-plex-sans/latin-400.css'
-import '@fontsource/ibm-plex-sans/latin-500.css'
-import '@fontsource/ibm-plex-sans/latin-600.css'
+// Inter lokal (variable Achse wght), wie die App — keine externen Schriftabrufe.
+import '@fontsource-variable/inter/wght.css'
 import './style.css'
 import { SPORTS } from './sports'
 import { applyLocale, initialLocale, storeLocale, type Locale } from './i18n'

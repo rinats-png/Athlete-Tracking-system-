@@ -54,7 +54,7 @@ export function BrandingSettings() {
             maxLength={80}
             placeholder={t('app.name')}
             onChange={(e) => saveBranding({ organisation: e.target.value })}
-            className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+            className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
           />
         </label>
 
@@ -65,7 +65,7 @@ export function BrandingSettings() {
               <img
                 src={data.branding.logoDataUrl}
                 alt={t('report.logoAlt')}
-                className="max-h-11 max-w-[120px] border border-line object-contain"
+                className="max-h-11 max-w-[120px] rounded-[var(--radius-xs)] border border-line object-contain"
               />
             ) : (
               <span className="text-[13px] text-ink-muted">{t('report.noLogo')}</span>
@@ -116,7 +116,7 @@ export function BrandingSettings() {
             maxLength={200}
             placeholder={t('report.footerPlaceholder')}
             onChange={(e) => saveBranding({ footer: e.target.value })}
-            className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+            className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
           />
         </label>
 

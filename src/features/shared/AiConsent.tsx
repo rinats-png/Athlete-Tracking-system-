@@ -33,7 +33,7 @@ export function AiConsentPanel({ onDone }: { onDone: (granted: boolean) => void 
   }
 
   return (
-    <div role="dialog" aria-labelledby="ai-consent-title" className="mt-2 rounded-md border border-line p-3 text-[13px] leading-relaxed" data-testid="ai-consent">
+    <div role="dialog" aria-labelledby="ai-consent-title" className="mt-2 rounded-[var(--radius-sm)] border border-line p-3 text-[13px] leading-relaxed" data-testid="ai-consent">
       <p id="ai-consent-title" className="font-medium text-ink">{t('aiConsent.title')}</p>
       <ul className="mt-2 list-disc space-y-1 pl-4 text-ink-secondary">
         {points.map((p) => (

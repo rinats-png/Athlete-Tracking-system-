@@ -46,7 +46,7 @@ export function CoachPlanPanel() {
       <div className="space-y-3 px-4 py-4 text-[13px] leading-relaxed">
         <div>
           <p className="readout tabular-nums">{t('coachPlan.measured', { count: coach.measured, limit: coach.limit })}</p>
-          <div className="mt-1.5 h-1.5 w-full bg-surface-sunken" aria-hidden>
+          <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-pill bg-surface-sunken" aria-hidden>
             <div className={`h-full ${limit.state === 'ok' ? 'bg-accent' : limit.state === 'near' ? 'bg-warning' : 'bg-critical'}`} style={{ width: `${share}%` }} />
           </div>
           {coach.windowStart && (
@@ -91,7 +91,7 @@ export function LimitNotice({ limit, compact = false }: { limit: LimitStatus; co
   if (limit.state === 'ok' || (compact && limit.state === 'near')) return null
   const next = limit.nextTier ? pick(limit.nextTier.name, locale) : ''
   const tone =
-    limit.state === 'near' ? 'border-line-strong' : limit.state === 'grace' ? 'border-warning bg-warning/10' : 'border-critical bg-critical/10'
+    limit.state === 'near' ? 'border-line' : limit.state === 'grace' ? 'border-warning/35 bg-warning/10' : 'border-critical/35 bg-critical/10'
   const text =
     limit.state === 'near'
       ? t('coachPlan.near', { count: limit.measured, limit: limit.limit })
@@ -101,7 +101,7 @@ export function LimitNotice({ limit, compact = false }: { limit: LimitStatus; co
           ? t('coachPlan.blocked', { count: limit.measured, limit: limit.limit, tier: next })
           : t('coachPlan.beyond', { count: limit.measured })
   return (
-    <div role="status" data-testid={`limit-${limit.state}`} className={`border-l-2 px-3 py-2 text-[13px] leading-relaxed ${tone}`}>
+    <div role="status" data-testid={`limit-${limit.state}`} className={`rounded-[var(--radius-sm)] border px-3 py-2 text-[13px] leading-relaxed ${tone}`}>
       <p>{text}</p>
       {compact && limit.state !== 'near' && (
         <Link to="/profil#stufe" className="mt-1 inline-block text-[12px] underline underline-offset-2">
@@ -119,7 +119,7 @@ function ScheduledNotice() {
   const [busy, setBusy] = useState(false)
   const coach = billing.coach!
   return (
-    <div className="border-l-2 border-line-strong px-3 py-2">
+    <div className="rounded-[var(--radius-sm)] border border-line px-3 py-2">
       <p>
         {t('coachPlan.scheduled', {
           tier: pick(coachTier(coach.scheduledTier!).name, locale),
@@ -259,7 +259,7 @@ function ChangePlan({ money }: { money: (v: number) => string }) {
       )}
 
       {done && (
-        <p role="status" className="border-l-2 border-good bg-good/10 px-3 py-2">
+        <p role="status" className="rounded-[var(--radius-sm)] border border-good/35 bg-good/10 px-3 py-2">
           {done === 'up' ? t('coachPlan.doneUp') : t('coachPlan.doneDown')}
         </p>
       )}

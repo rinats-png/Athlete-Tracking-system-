@@ -130,7 +130,7 @@ export function SearchScreen() {
               type="button"
               onClick={() => start(doc)}
               data-testid={`search-start-${doc.id}`}
-              className="min-h-11 shrink-0 rounded-pill bg-accent px-4 text-[13px] font-semibold text-accent-ink"
+              className="k-action min-h-11 shrink-0 px-4 text-[14px] font-semibold"
             >
               {t('player.start')}
             </button>
@@ -181,7 +181,7 @@ export function SearchScreen() {
 
       <label className="mb-3 block">
         <span className="sr-only">{t('search.label')}</span>
-        <span className="flex min-h-12 items-center gap-2 rounded-md border border-line bg-surface px-3 focus-within:border-accent">
+        <span className="flex min-h-[52px] items-center gap-2.5 rounded-pill border border-glass-border bg-surface-raised px-4 shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)] focus-within:border-[var(--focus)] focus-within:shadow-[0_0_0_2px_var(--focus)]">
           <Search size={18} aria-hidden className="shrink-0 text-ink-muted" />
           <input
             type="search"
@@ -192,6 +192,9 @@ export function SearchScreen() {
             enterKeyHint="search"
             data-testid="search-input"
             className="min-h-11 w-full bg-transparent text-[16px] outline-none"
+            // Den Fokus zeigt die ganze Suchzeile (focus-within); der globale
+            // :focus-visible-Rahmen stünde sonst eckig in der runden Zeile.
+            style={{ outline: 'none' }}
           />
         </span>
       </label>
@@ -205,7 +208,7 @@ export function SearchScreen() {
             aria-pressed={chip === f}
             onClick={() => setParam('ziel', chip === f ? null : f)}
             data-testid={`search-focus-${f}`}
-            className={cn('min-h-11 rounded-pill border px-3 text-[13px]', chip === f ? 'border-accent bg-accent-quiet font-semibold text-accent-text' : 'border-line text-ink-secondary')}
+            className={cn('min-h-11 rounded-pill border px-3 text-[13px]', chip === f ? 'border-accent bg-accent-quiet font-semibold text-accent-text' : 'border-glass-border bg-glass-strong text-ink-secondary')}
           >
             {t(`search.focus.${f}`)}
           </button>

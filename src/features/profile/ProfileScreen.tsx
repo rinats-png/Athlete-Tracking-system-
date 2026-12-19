@@ -32,6 +32,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { Row, RowGroup } from '@/components/ui/Row'
 import { SportArt } from '@/components/signature/SportArt'
+import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { disciplineById } from '@/data/sportProfiles'
 import { pick } from '@/i18n/pick'
 import { introEnabled, setIntroEnabled } from '@/features/intro/introPreference'
@@ -78,11 +79,19 @@ export function ProfileScreen() {
 
   return (
     <>
-      <ScreenHeader
-        eyebrow={profileDiscipline ? `${t('nav.profile')} · ${pick(profileDiscipline.name, locale)}` : t('nav.profile')}
-        title={data.profile.firstName || t('profile.title')}
-        art={profileDiscipline && <SportArt disciplineId={profileDiscipline.id} categoryId={profileDiscipline.categoryId} className="float size-16 shrink-0 rounded-[var(--radius-md)]" />}
-      />
+      {/* Profilkopf mit gezielter Rundung (Redesign 63461/63462): breite
+          Glasfläche, ruhige Welle am Fuß wie die Wochenbilanz. */}
+      <section className="k-glass relative mb-3 overflow-hidden px-[18px] pt-5 pb-6 sm:px-6" data-depth="hero">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%]">
+          <KydonCurve type="focus" />
+        </div>
+        <ScreenHeader
+          className="relative mb-0"
+          eyebrow={profileDiscipline ? `${t('nav.profile')} · ${pick(profileDiscipline.name, locale)}` : t('nav.profile')}
+          title={data.profile.firstName || t('profile.title')}
+          art={profileDiscipline && <SportArt disciplineId={profileDiscipline.id} categoryId={profileDiscipline.categoryId} className="size-[72px] shrink-0 overflow-hidden rounded-pill border-2 border-[var(--glass-edge)] shadow-[var(--elev-2)]" />}
+        />
+      </section>
 
       {/* Seit dem Dock mit fünf Positionen führt das Profil direkt zu allen
           weiteren Bereichen (Mehr). */}
@@ -102,7 +111,7 @@ export function ProfileScreen() {
                 value={data.profile.firstName}
                 onChange={(e) => saveProfile({ firstName: e.target.value })}
                 autoComplete="off"
-                className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
+                className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
               />
             </label>
 
@@ -132,7 +141,7 @@ export function ProfileScreen() {
                 value={data.profile.birthDate ?? ''}
                 max={new Date().toISOString().slice(0, 10)}
                 onChange={(e) => saveProfile({ birthDate: e.target.value || null })}
-                className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+                className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
               />
               {age != null && (
                 <span className="mt-1 block text-[11px] text-ink-muted">
@@ -232,7 +241,7 @@ export function ProfileScreen() {
                     data.profile.competition &&
                     saveProfile({ competition: { ...data.profile.competition, name: e.target.value } })
                   }
-                  className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px] disabled:opacity-50"
+                  className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px] disabled:opacity-50"
                 />
               </label>
               <label className="block">
@@ -247,7 +256,7 @@ export function ProfileScreen() {
                         : null,
                     })
                   }
-                  className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+                  className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
                 />
               </label>
             </div>
@@ -381,7 +390,7 @@ export function ProfileScreen() {
 
               {recoveredAt != null && (
                 <p
-                  className="rounded-md border border-line bg-sunken px-3 py-2 text-[13px] leading-relaxed"
+                  className="rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 py-2 text-[13px] leading-relaxed"
                   role="status"
                 >
                   {t('profile.recovered', { date: formatDate(recoveredAt, locale) })}
@@ -390,7 +399,7 @@ export function ProfileScreen() {
 
               {backupDue.due && (
                 <p
-                  className="rounded-md border border-warning/40 bg-sunken px-3 py-2 text-[13px] leading-relaxed"
+                  className="rounded-[var(--radius-sm)] border border-warning/40 bg-warning/10 px-3 py-2 text-[13px] leading-relaxed"
                   role="status"
                 >
                   {t(`profile.backupDue.${backupDue.reason}`, {
@@ -421,7 +430,7 @@ export function ProfileScreen() {
                   {/* min-h-11 = 44 px: dieselbe Trefferfläche wie jeder
                       Knopf. Als <span> im <label> entgeht das Element sonst
                       der Messung. */}
-                  <span className="inline-flex min-h-11 cursor-pointer items-center gap-2 border border-line-strong px-3 font-display text-[11px] font-semibold tracking-[0.1em]">
+                  <span className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill border border-glass-border bg-glass-strong px-4 text-[14px] font-medium text-ink shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)] hover:bg-surface-raised">
                     <Upload size={14} aria-hidden />
                     {t('profile.import')}
                   </span>
