@@ -157,6 +157,32 @@ export const EXERCISE_CUTOUT_KEYS: ReadonlySet<string> = new Set<string>([
   'EX_OLY_076_FRONT_SQUAT_THRUSTER',
   'EX_MOB_097_WORLD_S_GREATEST_STRETCH',
   'EX_MOB_105_BAND_SHOULDER_DISLOCATE',
+  'kettlebell_swing', // 2. Fassung (Endpunkt des Schwungs)
+  'ab_wheel', // 2. Fassung (Rad am Boden)
+  'EX_BW_049_SEITSTUTZ', // 2. Fassung (Unterarmstütz)
+  'front_squat', // 3. Fassung (Ellbogen vor der Stange)
+  // R9 Los 3
+  'sumo_deadlift',
+  'EX_BW_048_HOLLOW_BODY_HOLD',
+  'EX_PLYO_061_PLYO_LIEGESTUTZ',
+  'EX_PLYO_062_MEDIZINBALL_UBERKOPF_WURF_NA',
+  'EX_PLYO_063_MEDIZINBALL_ROTATIONSWURF_SE',
+  'EX_PLYO_064_SEILSPRINGEN',
+  'EX_KB_081_TURKISH_GET_UP',
+  'EX_SPD_090_5_10_5_SHUTTLE_RUN',
+  'EX_MOB_102_COUCH_STRETCH',
+  'EX_CORE_113_LANDMINE_ROTATION',
+  'EX_COND_122_BATTLE_ROPES',
+  'EX_COND_123_WALL_BALLS',
+  'EX_COND_126_BOX_STEP_OVERS',
+  'bulgarian_split_squat',
+  'EX_CORE_115_SUITCASE_CARRY',
+  'EX_STR_BAR_010_GOOD_MORNING',
+  'EX_MOB_098_TIEFE_HOCKEN_HALTEPOSITION',
+  'EX_MOB_101_OPEN_BOOK',
+  'EX_STR_ACC_021_GOBLET_SQUAT',
+  'EX_MOB_100_SPRUNGGELENK_DORSALFLEXIONS_',
+  'EX_OLY_070_HANG_POWER_CLEAN', // 2. Fassung (Ellbogen vor der Stange)
 ])
 
 export const CUTOUT_WIDTHS = [80, 128, 184, 276] as const
@@ -190,12 +216,30 @@ export function exerciseCutoutUrl(id: string): string | null {
 }
 
 /**
- * Vorschaubild für die kleinen Plätze (40–92 px): freigestellt, sonst die
- * Sequenz, sonst null. Mit `pictureProps` ausgeben.
+ * Neutrales Ersatzbild (R9): ruhige Graphitfläche mit Kydon-Welle, ohne
+ * Partikel und ohne Motiv. Steht in Übersichten überall dort, wo es für die
+ * Übung (noch) keinen Freisteller gibt — nie das Bild einer anderen Übung.
+ */
+export const NEUTRAL_IMAGE = '/bilder/kydon-neutral.svg'
+
+/** Kleine Fassung (transparent, nur die Welle) für Plätze bis `NEUTRAL_SMALL_PX`; `pictureProps` wählt sie. */
+export const NEUTRAL_IMAGE_SMALL = '/bilder/kydon-neutral-klein.svg'
+const NEUTRAL_SMALL_PX = 96
+
+/** Ist die Adresse ein freigestelltes Übungsfoto? */
+export function isCutoutUrl(src: string | null | undefined): boolean {
+  return !!src && CUTOUT.test(src)
+}
+
+/**
+ * Vorschaubild für Übersichten (Listen, Satzkarte, «Als Nächstes», Suche):
+ * der Freisteller, sonst das neutrale Ersatzbild. Die Sequenzen der alten
+ * Bildwelt bleiben den Anleitungs- und Analyseansichten vorbehalten
+ * (`exerciseImageUrl`). Mit `pictureProps` ausgeben.
  */
 export function exerciseThumbUrl(id: string | null | undefined): string | null {
   if (!id) return null
-  return exerciseCutoutUrl(id) ?? exerciseImageUrl(id)
+  return exerciseCutoutUrl(id) ?? NEUTRAL_IMAGE
 }
 
 const CUTOUT = /^\/uebungen\/(\w+)-\d+\.webp(?:\?v=\w+)?$/
@@ -206,7 +250,10 @@ const CUTOUT = /^\/uebungen\/(\w+)-\d+\.webp(?:\?v=\w+)?$/
  * Filter, Mischmodus und Maske (styles/training.css). Alles andere bleibt
  * unverändert.
  */
-export function pictureProps(src: string, px: number): { src: string; srcSet?: string; sizes?: string; 'data-cutout'?: '' } {
+export function pictureProps(src: string, px: number): { src: string; srcSet?: string; sizes?: string; 'data-cutout'?: ''; 'data-neutral'?: '' } {
+  // Neutrales Ersatzbild auf kleinem Platz: die transparente Wellen-Fassung
+  // auf der ruhigen Kachelfläche statt eines dunklen Blocks im Hellmodus.
+  if (src === NEUTRAL_IMAGE && px <= NEUTRAL_SMALL_PX) return { src: NEUTRAL_IMAGE_SMALL, 'data-neutral': '' }
   const m = CUTOUT.exec(src)
   if (!m) return { src }
   const v = `?v=${CUTOUT_VERSION}`

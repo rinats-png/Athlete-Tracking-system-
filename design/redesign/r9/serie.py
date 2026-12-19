@@ -129,6 +129,14 @@ KORREKTUR_LOS2 = {
     'EX_BW_049_SEITSTUTZ': ('the hold: lying on one side supported on the forearm, elbow directly under the shoulder, forearm flat on the floor line, feet stacked, hips lifted so the body forms one straight line, the top arm reaching straight up to the ceiling', None, 'clean side view facing the camera at floor height, full body in frame with margin'),
 }
 
+# Los 3 / 2. Nachschuss: Frontablage kam zweimal mit hängenden Ellbogen
+# (Dreiviertelansicht trotz Vorgabe). Letzter Versuch in strenger
+# Seitenansicht; scheitert er, bleiben beide ohne Freisteller.
+KORREKTUR_FRONTABLAGE = {
+    'EX_STR_BAR_002_FRONTKNIEBEUGE': ('the bottom of a deep front squat in an Olympic weightlifting front rack: the bar sits on the front of the shoulders touching the throat, the elbows are pushed far forward in front of the bar and point straight ahead at shoulder height, the upper arms are horizontal, only the fingertips touch the bar, torso upright, thighs below parallel, heels flat', None, 'strict 90-degree side profile view, the athlete facing left, full body and barbell in frame with margin'),
+    'EX_OLY_070_HANG_POWER_CLEAN': ('the catch of a power clean in an Olympic weightlifting front rack: the bar sits on the front of the shoulders touching the throat, the elbows are pushed far forward in front of the bar and point straight ahead at shoulder height, the upper arms are horizontal, only the fingertips touch the bar, hips and knees bent in a shallow quarter squat, torso upright', None, 'strict 90-degree side profile view, the athlete facing left, full body and barbell in frame with margin'),
+}
+
 def prompt_korrektur(key: str, k: dict | None = None) -> str:
     was, phase, geraet, kamera = M[key]
     p2, g2, k2 = (k or KORREKTUR)[key]
@@ -177,6 +185,9 @@ if __name__ == '__main__':
         prompts[i + '#3'] = {**prompts[i], 'request_id': prompts[i]['request_id'][:-3] + '-03', 'prompt': prompt_korrektur(i, KORREKTUR2), 'korrektur': True}
     for i in KORREKTUR_LOS2:
         prompts[i + '#2'] = {**prompts[i], 'request_id': prompts[i]['request_id'][:-3] + '-02', 'prompt': prompt_korrektur(i, KORREKTUR_LOS2), 'korrektur': True}
+    for i in KORREKTUR_FRONTABLAGE:
+        n = '#3' if i in KORREKTUR_LOS2 else '#2'
+        prompts[i + n] = {**prompts[i], 'request_id': prompts[i]['request_id'][:-3] + '-0' + n[1], 'prompt': prompt_korrektur(i, KORREKTUR_FRONTABLAGE), 'korrektur': True}
     fehlt = [i for i in ids if i not in M]
     assert not fehlt, fehlt
     (R9 / 'serienplan.md').write_text('\n'.join(md), encoding='utf-8')

@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils'
+import { CoverImage } from '@/components/ui/CoverImage'
 import { pictureProps } from '@/data/exerciseImages'
 
 /**
@@ -17,7 +18,7 @@ export function PhotoCard({
 }: React.HTMLAttributes<HTMLDivElement> & { image: string | null }) {
   return (
     <div className={cn('photo-card', className)} {...rest}>
-      {image && <img src={image} alt="" loading="lazy" decoding="async" className="photo-card__img" />}
+      <CoverImage src={image} className="photo-card__img" />
       {children}
     </div>
   )

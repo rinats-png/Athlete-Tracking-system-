@@ -209,6 +209,20 @@
    Hilfsklassen der Listen. Im Dunkelmodus liegt hinter dem Motiv der
    Lichthof `--cutout-glow` — auf dem Hintergrund, nicht auf dem Athleten. */
 .kt-photo { object-fit: cover; }
+/* R9: Freisteller auf einer Fotofläche (CoverImage). Grund ist das neutrale
+   Ersatzbild; der Athlet steht rechts, ganz sichtbar, auf einem weichen
+   Lichthof — die Fotoflächen sind in beiden Modi dunkel, darum gilt der
+   Lichthof hier immer. Keine Maske, kein Mischmodus. */
+img.cover-cutout[data-cutout] {
+  position: absolute; inset: 5% 3% 0 auto; width: 58%; height: 95%;
+  object-position: right bottom; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.15), rgb(255 255 255 / 0.05) 62%, transparent) !important;
+}
+.photo-card img.cover-cutout[data-cutout] { z-index: -2; }
+/* Freisteller auf heller Karte (ImageCard): voll deckend, rechts, schmaler. */
+.image-card__/* Neutrales Ersatzbild auf kleinem Platz: ruhige Kachelfläche des Systems. */
+img[data-neutral] { background: var(--surface-sunken) !important; object-fit: cover; }
+img[data-cutout] { opacity: 1; width: 40%; inset-block: 6% 0; height: 94%; object-position: right bottom; }
 img[data-cutout] {
   object-fit: contain !important; background: var(--cutout-glow, transparent) !important;
   filter: none !important; mix-blend-mode: normal !important;

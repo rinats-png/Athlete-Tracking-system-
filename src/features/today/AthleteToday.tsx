@@ -15,7 +15,7 @@ import { athleteToday, type ConfidenceLevel } from '@/domain/performanceView'
 import { axisLabel } from '@/data/profileAxes'
 import { disciplineById } from '@/data/sportProfiles'
 import { getTest } from '@/data/testCatalog'
-import { testImageUrl } from '@/data/testImages'
+import { testThumbImage } from '@/data/testImages'
 import { formatNumber } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
@@ -233,7 +233,7 @@ function TodayWithData() {
           <Row
             to={today.nextTest ? `/tests/${today.nextTest.slug}` : '/diagnostik'}
             testId="today-next"
-            lead={<RowThumb image={today.nextTest ? testImageUrl(today.nextTest.slug) : null} />}
+            lead={<RowThumb image={today.nextTest ? testThumbImage(today.nextTest.slug) : null} />}
             title={nextTest ? pick(nextTest.name, locale) : t('athleteToday.next.none')}
             sub={nextTest && today.nextTest ? `${t('athleteToday.next.title')} · ${t(`overview.reasons.${today.nextTest.reasons[0] ?? 'core'}`)}` : t('athleteToday.next.title')}
           />

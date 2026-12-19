@@ -184,10 +184,13 @@ test.describe('Training starten: Fachlogik', () => {
   })
 
   test('Bild der Bühne: nur die aktuelle Übung, sonst neutral — nie eine andere Übung', () => {
-    expect(exerciseStageImage(THRUSTER)).toBe(NEUTRAL_SPORT_IMAGE)
+    // R9: der Thruster hat jetzt seinen eigenen Freisteller; ohne Freisteller
+    // (Beinschwingen, aussortiert) bleibt die Bühne neutral.
+    expect(exerciseStageImage(THRUSTER)).toContain('EX_OLY_076_FRONT_SQUAT_THRUSTER')
+    expect(exerciseStageImage('EX_MOB_106_AKTIVE_BEINSCHWINGEN')).toBe(NEUTRAL_SPORT_IMAGE)
     expect(exerciseStageImage(null)).toBe(NEUTRAL_SPORT_IMAGE)
     expect(exerciseStageImage(BENCH_DB)).toContain('db_bench_press')
-    expect(NEUTRAL_SPORT_IMAGE).not.toMatch(/\/U_/)
+    expect(NEUTRAL_SPORT_IMAGE).toBe('/bilder/kydon-neutral.svg')
   })
 })
 
@@ -236,7 +239,7 @@ test.describe('Training starten: Bildschirme', () => {
     await page.getByTestId('start-sheet-go').click()
     await expect(page.getByTestId('setlog-stage')).toBeVisible()
     await expect(page.getByTestId('setlog-stage-name')).toContainText('Thruster')
-    await expect(page.getByTestId('setlog-stage-image')).toHaveAttribute('src', /S_srpe_load_au/)
+    await expect(page.getByTestId('setlog-stage-image')).toHaveAttribute('src', /EX_OLY_076_FRONT_SQUAT_THRUSTER/)
     await expect(page.getByTestId('setlog-stage-elapsed')).toBeVisible()
     await expect(page.getByTestId('setlog-stage-weightKg')).toContainText('40')
     await expect(page.getByTestId('setlog-stage-set')).toContainText('1 von 3')

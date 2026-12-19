@@ -9,12 +9,13 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { coachToday, type CoachToday as CoachTodayView, type PriorityAthlete } from '@/domain/coachToday'
 import { axisLabel } from '@/data/profileAxes'
-import { testImageUrl } from '@/data/testImages'
+import { testThumbImage } from '@/data/testImages'
 import { formatDate, formatNumber } from '@/lib/format'
 import { checkinsOf, teamCheckins } from '@/domain/checkin'
 import { coachCopilot, type DraftSpec } from '@/domain/coachCopilot'
 import { PhraseButton } from '@/components/PhraseButton'
 import { checkinShareEnabled } from '@/lib/checkinShare'
+import { CoverImage } from '@/components/ui/CoverImage'
 import { fetchLinkedCheckins, type LinkedCheckins } from '@/lib/supabase/checkinShare'
 
 /**
@@ -54,7 +55,7 @@ export function CoachToday() {
       <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
         {/* Blickfang: die nächste Gruppenaufgabe (Testtag) als breite Fotofläche — Text links unten, Pfeil rechts. */}
         <section data-testid="today-testday" className="photo-card min-h-[200px] p-5 lg:col-span-2">
-          <img src={testImageUrl('sprint_30m') ?? undefined} alt="" loading="lazy" decoding="async" className="photo-card__img object-[70%_center]" />
+          <CoverImage src={testThumbImage('sprint_30m')} className="photo-card__img" />
           <p className="text-[13.5px] text-white/85">{t('coachToday.testDay.title')}</p>
           {today.testDay ? (
             <>

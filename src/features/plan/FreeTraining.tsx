@@ -26,6 +26,7 @@ import { summarizeSession } from '@/domain/workoutSummary'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
 import { blockText, diaryKindOf, sessionName, sessionSource } from '@/features/plan/planText'
 import { cn } from '@/lib/utils'
+import { CoverImage } from '@/components/ui/CoverImage'
 import { startWithCard } from '@/lib/workoutPrefs'
 
 /**
@@ -234,7 +235,7 @@ export function FreePlayerScreen() {
   return (
     <div data-testid="free-player" className="pb-8">
       <div className="relative -mx-4 h-[220px] overflow-hidden sm:-mx-6 sm:rounded-t-2xl">
-        <img src={session.blocks.length ? sessionImage(session) : AREA_IMAGES.training} alt="" decoding="async" className="size-full object-cover" />
+        <CoverImage src={session.blocks.length ? sessionImage(session) : AREA_IMAGES.training} lazy={false} className="size-full object-cover" />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(0deg, var(--plane) 4%, color-mix(in oklab, var(--plane) 38%, transparent) 58%, color-mix(in oklab, var(--plane) 12%, transparent))' }} />
         <Link to="/plan/start" aria-label={t('look.player.close')} className="absolute top-3 left-4 inline-flex size-11 items-center justify-center rounded-pill border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)] sm:left-6">
           <X size={20} aria-hidden />

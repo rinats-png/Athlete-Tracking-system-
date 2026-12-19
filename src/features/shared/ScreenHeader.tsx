@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { pictureProps } from '@/data/exerciseImages'
 import { useTranslation } from 'react-i18next'
 import { Info } from 'lucide-react'
 import { Sheet, SheetText } from '@/components/ui/Sheet'
@@ -36,7 +37,7 @@ export function ScreenHeader({
   return (
     <header className={cn('mb-5 flex flex-wrap items-center justify-between gap-3', className)} data-testid={image ? 'screen-hero' : undefined}>
       {art}
-      {image && <img src={image} alt="" decoding="async" className="size-14 shrink-0 rounded-[var(--radius-md)] object-cover shadow-[var(--elev-1)]" data-testid="screen-thumb" />}
+      {image && <img {...pictureProps(image, 56)} alt="" decoding="async" className="size-14 shrink-0 rounded-[var(--radius-md)] bg-surface-sunken object-cover shadow-[var(--elev-1)]" data-testid="screen-thumb" />}
       <div className="min-w-0 flex-1">
         <span className="text-[14px] text-ink-secondary">{eyebrow}</span>
         <div className="flex items-center gap-1">

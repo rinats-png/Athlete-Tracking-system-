@@ -11,7 +11,7 @@ import { UnreviewedBanner } from '@/features/library/bits'
 import { TEST_CATALOG, getTest } from '@/data/testCatalog'
 import { DISCIPLINES } from '@/data/sportProfiles'
 import { TRAINING_FOCI, type TrainingFocus } from '@/data/searchFocus'
-import { testImageUrl } from '@/data/testImages'
+import { testThumbImage } from '@/data/testImages'
 import { exerciseThumbImage, goalImage, intentImage } from '@/data/visuals'
 import { INTENT_OF_TEMPLATE, librarySession } from '@/domain/library'
 import { planMode } from '@/domain/planMode'
@@ -142,7 +142,7 @@ export function SearchScreen() {
         return (
           <li key={doc.id} className="flex min-h-16 items-center gap-3 px-4 py-2">
             <Link to={`/tests/${doc.id}/details`} data-testid={`search-test-${doc.id}`} className="flex min-w-0 flex-1 items-center gap-3">
-              <Thumb src={testImageUrl(doc.id)} />
+              <Thumb src={testThumbImage(doc.id)} />
               <span className="min-w-0 flex-1">
                 <span className="block text-[14px] font-medium">{name(doc)}</span>
                 {test && <span className="mt-0.5 block text-[12px] text-ink-secondary">{t(`categoriesShort.${test.category}`)}</span>}

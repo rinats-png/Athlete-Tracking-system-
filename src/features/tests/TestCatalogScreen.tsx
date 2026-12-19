@@ -18,7 +18,7 @@ import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { PhotoCard, Segments, Thumb } from '@/components/ui/PhotoCard'
-import { testImageUrl } from '@/data/testImages'
+import { testThumbImage } from '@/data/testImages'
 import { SearchEntry } from '@/features/search/SearchEntry'
 
 type Filter = TestCategory | 'all'
@@ -113,7 +113,7 @@ export function TestCatalogScreen() {
           // nur einzeilig ist.
           className="flex min-h-16 items-center gap-3 px-4 py-3 transition-colors hover:bg-accent-quiet"
         >
-          <Thumb src={testImageUrl(test.slug)} />
+          <Thumb src={testThumbImage(test.slug)} />
           <div className="min-w-0 flex-1">
             <p className="font-medium">{pick(test.name, locale)}</p>
             <p className="mt-0.5 text-[12px] text-ink-muted">
@@ -158,7 +158,7 @@ export function TestCatalogScreen() {
       <ScreenHeader eyebrow={t('nav.tests')} title={t('tests.title')} intro={t('tests.intro')} />
 
       {discipline && core.length > 0 && (
-        <PhotoCard image={testImageUrl(core[0].slug)} className="mb-4 min-h-[150px] gap-1 p-4" data-testid="tests-hero">
+        <PhotoCard image={testThumbImage(core[0].slug)} className="mb-4 min-h-[150px] gap-1 p-4" data-testid="tests-hero">
           <span className="label-tag">{pick(discipline.name, locale)}</span>
           <span className="font-display text-[26px] leading-none font-semibold">{t('look.tests.measured', { measured: core.filter((c) => lastByTest.has(c.slug)).length, total: core.length })}</span>
           <Segments total={core.length} done={core.filter((c) => lastByTest.has(c.slug)).length} className="mt-2" />

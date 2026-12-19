@@ -17,7 +17,9 @@ gleichbleibende Textbeschreibung der R8-Kniebeuge). Jeder Auftrag mit `max_credi
 | Los 3 + Nachbesserung Los 2 (`kydon-r9-los3-01`: 21 Motive, dazu Swing, Ab Wheel, Frontkniebeuge, Seitstütz) | 25 | 25,0 | 73,0 | 1154,3 |
 
 Kontostand nach Los 1 abgefragt: **1200,3** (stimmt mit 1227,3 − 27,0 überein).
-Nach Los 3 bleiben aus der Freigabe **2 Credits**; die Planung legt sie nicht mehr an.
+| Nachschuss Frontablage (`kydon-r9-frontablage-01`: Frontkniebeuge 3. Fassung, Hang Power Clean 2. Fassung) | 2 | 2,0 | **75,0** | 1152,3 |
+
+Die Freigabe von 75 Credits ist damit **genau ausgeschöpft, nicht überschritten**.
 
 ## Sichtprüfung je Los
 
@@ -47,5 +49,17 @@ Eine fachliche Abnahme der Motive durch Trainer steht aus.
 | Frontkniebeuge | v1 verworfen, Nachschuss | v1: Ellbogen zeigen nach unten — Fehlerbild der Frontablage, nicht zeigen |
 | Seitstütz | v1 verworfen, Nachschuss | v1: Stütz auf gestrecktem Arm; die Übungsbeschreibung verlangt Unterarmstütz |
 | Aktives Beinschwingen | **aussortiert, ohne Ersatz** | Knie stark gebeugt (wirkt wie Kniehub) und schwebende Halterung; die Beschreibung verlangt ein gestrecktes Bein. Budget bleibt für Los 3; die Übung behält ihr bisheriges Bild |
+
+### Los 3 (21 Motive) und Nachschüsse aus Los 2
+
+| Motiv | Ergebnis | Anmerkung |
+|---|---|---|
+| Sumo-Kreuzheben, Hollow Hold, Plyo-Liegestütz, Medizinball-Überkopfwurf, Rotationswurf, Seilspringen, Turkish Get-up, 5-10-5-Shuttle, Couch Stretch, Landmine-Rotation, Battle Ropes, Wall Balls, Box Step-over, Bulgarische Kniebeuge, Suitcase Carry, Good Morning, tiefe Hocke, Open Book, Goblet Squat (Datenbank), Sprunggelenk-Mobilisation | angenommen | Hollow Hold: Beine etwas höher als vorgegeben; Couch Stretch: Rist auf der Bank statt Schienbein an der Bank; Sumo: Stange auf Schienbeinhöhe |
+| Kettlebell Swing, Ab Wheel, Seitstütz (je 2. Fassung) | angenommen | Kugel auf Brusthöhe, Arme waagerecht; Rad am Boden (Ausgangsnähe statt voller Streckung); Unterarmstütz, Ellbogen unter der Schulter |
+| Frontkniebeuge | **3. Fassung** angenommen | v1 und v2: Ellbogen hängen nach unten (Fehlerbild). v3: Ellbogen vor der Stange, nach vorn gerichtet, Oberarm noch nicht ganz waagerecht |
+| Hang Power Clean | **2. Fassung** angenommen | v1: gleiches Fehlerbild der Frontablage. v2: Ellbogen vorn, Oberarm nahezu waagerecht, Viertelkniebeuge |
+
+Die Frontablage ist das einzige wiederkehrende Fehlerbild der Serie (dreimal); fachliche Abnahme dieser
+beiden Motive durch einen Trainer ist besonders zu empfehlen.
 
 Verworfene Fassungen klein abgelegt in `verworfen/` (Beleg, nicht ausgeliefert).

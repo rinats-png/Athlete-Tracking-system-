@@ -7,13 +7,14 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { InfoNote } from '@/components/ui/InfoNote'
 import { Thumb } from '@/components/ui/PhotoCard'
-import { testImageUrl } from '@/data/testImages'
+import { testThumbImage } from '@/data/testImages'
 import { useLocale } from '@/features/shared/useLocale'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { weekReview } from '@/domain/weekReview'
 import { getTest } from '@/data/testCatalog'
 import { formatDate, formatNumber } from '@/lib/format'
+import { CoverImage } from '@/components/ui/CoverImage'
 import { pick } from '@/i18n/pick'
 
 /**
@@ -106,7 +107,7 @@ export function WeekReviewScreen() {
         <section data-testid="week-review-due" className="lg:col-span-2">
           {firstDue ? (
             <Link to={`/tests/${firstDue.slug}`} className="photo-card k-shape-pebble block min-h-[172px] p-5 pr-20">
-              <img src={testImageUrl(firstDue.slug) ?? undefined} alt="" loading="lazy" decoding="async" data-blend="" className="photo-card__img" />
+              <CoverImage src={testThumbImage(firstDue.slug)} className="photo-card__img" />
               <span className="block text-[13.5px] text-white/85">{t('week.due.title')}</span>
               <span className="mt-0.5 block text-[24px] leading-tight font-semibold text-white hyphens-auto [overflow-wrap:anywhere]">{name(firstDue.slug)}</span>
               <span className="mt-1 block text-[14px] text-white/85">{t('week.due.days', { count: Math.max(0, firstDue.overdueDays) })}</span>
@@ -123,7 +124,7 @@ export function WeekReviewScreen() {
               {restDue.map((o) => (
                 <li key={o.slug}>
                   <Link to={`/tests/${o.slug}`} className="flex min-h-14 items-center gap-3 text-[14px]">
-                    <Thumb src={testImageUrl(o.slug)} />
+                    <Thumb src={testThumbImage(o.slug)} />
                     <span className="min-w-0 flex-1">{name(o.slug)}</span>
                     <span className="text-[12.5px] text-ink-secondary">{t('week.due.days', { count: Math.max(0, o.overdueDays) })}</span>
                   </Link>

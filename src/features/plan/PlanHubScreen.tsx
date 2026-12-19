@@ -1,3 +1,4 @@
+import { pictureProps } from '@/data/exerciseImages'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -154,7 +155,7 @@ export function PlanHubScreen() {
                 const missed = !o.done && o.date < today
                 return (
                   <li key={`${o.session.id}|${o.planned}`} className="flex min-h-16 items-center gap-3 py-2">
-                    <img src={sessionImage(o.session)} alt="" loading="lazy" decoding="async" className="thumb" />
+                    <img {...pictureProps(sessionImage(o.session), 48)} alt="" loading="lazy" decoding="async" className="thumb" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[14px]">{weekday(o.date)} · {sessionName(o.session, t)}</span>
                       <span className="block text-[12px] text-ink-secondary">

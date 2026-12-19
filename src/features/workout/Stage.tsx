@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { isCutoutUrl, NEUTRAL_IMAGE } from '@/data/exerciseImages'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
@@ -200,7 +201,10 @@ export type StagePhase = 'work' | 'warn' | 'rest' | 'prep' | 'done' | null
  * Lichtschein am Fuß — grün in der Arbeit, bernstein in den letzten
  * Sekunden, in Pause und Vorlauf keiner. Kein Vollflächen-Grün mehr.
  */
-export function StageBackdrop({ image, phase = null }: { image: string | null; phase?: StagePhase }) {
+export function StageBackdrop({ image: given, phase = null }: { image: string | null; phase?: StagePhase }) {
+  // R9: hinter der Bühne nur noch Partikelfreies — Freisteller und neutrales
+  // Ersatzbild tragen dort nichts bei, die Bühne bleibt beim Lichtschein.
+  const image = given && !isCutoutUrl(given) && given !== NEUTRAL_IMAGE ? given : null
   const glow = phase === 'work' ? 'var(--k-green)' : phase === 'warn' ? 'var(--k-signal-note)' : null
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10" data-glow={glow ? phase : undefined}>

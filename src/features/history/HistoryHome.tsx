@@ -9,7 +9,7 @@ import { TrendChart } from '@/components/charts/TrendChart'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { Thumb } from '@/components/ui/PhotoCard'
-import { testImageUrl } from '@/data/testImages'
+import { testThumbImage } from '@/data/testImages'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
@@ -106,7 +106,7 @@ export function HistoryHome() {
               onClick={() => setSelected(m.slug)}
               className={cn('flex min-h-11 w-20 shrink-0 flex-col items-center gap-1 rounded-[var(--radius-md)] border p-1.5 text-center text-[11px] leading-tight', m.slug === activeSlug ? 'border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)]' : 'border-transparent text-ink-secondary')}
             >
-              <Thumb src={testImageUrl(m.slug)} className="size-14" />
+              <Thumb src={testThumbImage(m.slug)} className="size-14" />
               <span className="line-clamp-2">{pick(m.name, locale)}</span>
             </button>
           ))}

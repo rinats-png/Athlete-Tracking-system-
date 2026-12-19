@@ -11,7 +11,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { Thumb } from '@/components/ui/PhotoCard'
 import { AREA_IMAGES } from '@/data/visuals'
-import { testImageUrl } from '@/data/testImages'
+import { testThumbImage } from '@/data/testImages'
 
 /**
  * Übersicht aller Diagnostiken.
@@ -69,7 +69,7 @@ export function AssessmentListScreen() {
                     to={`/diagnostik/${assessment.id}`}
                     className="flex min-h-16 items-center gap-3 px-4 py-3 transition-colors hover:bg-surface-sunken"
                   >
-                    <Thumb src={testImageUrl(assessment.plannedTestSlugs[0] ?? results[0]?.testSlug ?? '') ?? AREA_IMAGES.testDay} />
+                    <Thumb src={testThumbImage(assessment.plannedTestSlugs[0] ?? results[0]?.testSlug)} />
                     <StatusIcon status={assessment.status} />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[15px] font-medium">

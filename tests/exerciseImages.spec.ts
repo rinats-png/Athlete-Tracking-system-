@@ -128,3 +128,43 @@ test('Datenbank-ID ohne alte Zuordnung (Goblet Squat): Freisteller aus lokaler T
   // Dieselbe Übung unter ihrem alten Schlüssel und ihrer ID → dieselbe Datei.
   expect(cutoutUrlIn(new Set(['romanian_deadlift']), 'EX_STR_BAR_004_RUMANISCHES_KREUZHEBEN')).toBe(`/uebungen/romanian_deadlift-184.webp?v=${CUTOUT_VERSION}`)
 })
+
+test('R9 Übersichten: nur Freisteller oder neutrales Ersatzbild, Klimmzug nie mit Chin-up vermischt', async () => {
+  const { testThumbImage, testExerciseKey } = await import('../src/data/testImages')
+  const v = await import('../src/data/visuals')
+  const { NEUTRAL_IMAGE, isCutoutUrl } = await import('../src/data/exerciseImages')
+  const ok = (src: string | null) => src === NEUTRAL_IMAGE || isCutoutUrl(src)
+  // Woche «Klimmzüge maximal»: das Klimmzug-Foto (Obergriff).
+  expect(testThumbImage('pull_up_max_reps')).toContain('/uebungen/pull_up-')
+  // Untergriff und Judogi-Varianten bekommen NIE das Klimmzug-Foto.
+  for (const slug of ['chin_up_max_reps', 'judogi_chin_up_reps', 'judogi_chin_up_hold', 'weighted_pull_up_1rm']) {
+    expect(testThumbImage(slug), slug).toBe(NEUTRAL_IMAGE)
+  }
+  // Trap-Bar-Kreuzheben (AFT) ist nicht das klassische Kreuzheben.
+  expect(testThumbImage('deadlift_3rm_aft')).toBe(NEUTRAL_IMAGE)
+  // Jede Test-Zuordnung zeigt auf einen vorhandenen Freisteller.
+  for (const slug of ['pull_up_max_reps', 'plank_hold', 'side_plank_endurance', 'wall_balls_75', 'burpee_test_3min', 'shuttle_5_10_5']) {
+    expect(testExerciseKey(slug), slug).toBeTruthy()
+    expect(isCutoutUrl(testThumbImage(slug)), slug).toBe(true)
+  }
+  // Keine Übersichtsquelle liefert noch ein Bild der alten Partikel-Bildwelt.
+  const all = [
+    ...Object.values(v.HUB_IMAGES), ...Object.values(v.AREA_IMAGES), ...Object.values(v.DIAG_AREA_IMAGES),
+    ...['MAX_STRENGTH', 'POWER', 'VO2MAX', 'MOBILITY', 'RELATIVE_STRENGTH', 'unbekannt'].map(v.intentImage),
+    ...['HYROX', 'RUN_5K', 'POWERLIFTING', null].map(v.goalImage),
+    v.exerciseThumbImage('EX_MOB_106_AKTIVE_BEINSCHWINGEN'), v.exerciseStageImage(null),
+    v.sessionImage({ primaryIntent: 'AEROBIC_BASE', blocks: [] }),
+  ]
+  for (const src of all) {
+    expect(src, String(src)).not.toMatch(/testbilder/)
+    expect(ok(src), String(src)).toBe(true)
+  }
+  expect(v.clockImage('boxing')).toBeNull()
+  expect(v.RUN_IMAGE).toBeNull()
+  expect(existsSync(new URL('../public/bilder/kydon-neutral.svg', import.meta.url))).toBe(true)
+  // Kleine Plätze: transparente Wellen-Fassung auf der Kachelfläche; große bleiben beim Graphitbild.
+  const { pictureProps } = await import('../src/data/exerciseImages')
+  expect(pictureProps(NEUTRAL_IMAGE, 48)).toEqual({ src: '/bilder/kydon-neutral-klein.svg', 'data-neutral': '' })
+  expect(pictureProps(NEUTRAL_IMAGE, 220)).toEqual({ src: NEUTRAL_IMAGE })
+  expect(existsSync(new URL('../public/bilder/kydon-neutral-klein.svg', import.meta.url))).toBe(true)
+})

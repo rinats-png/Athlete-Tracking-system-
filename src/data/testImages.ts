@@ -1,3 +1,5 @@
+import { exerciseCutoutUrl, NEUTRAL_IMAGE } from '@/data/exerciseImages'
+
 /**
  * Bild je Test und je Beobachtungswert (Testbibliothek, Protokoll 1.0).
  *
@@ -229,4 +231,44 @@ export function testImageUrl(key: string): string | null {
   const n = TEST_IMAGE_NUMBER[key]
   if (n) return `/testbilder/T${String(n).padStart(3, '0')}.webp`
   return SLUG_IMAGE_KEYS.has(key) ? `/testbilder/S_${key}.webp` : null
+}
+
+/**
+ * Test → Übung mit Freisteller, für Übersichten (Listen, Suche, Karten).
+ * Nur eindeutige Fälle: dieselbe Bewegung mit demselben Gerät und Griff.
+ * Klimmzug (Obergriff) und Chin-up (Untergriff) werden nie vermischt —
+ * `chin_up_*` und die Judogi-Varianten bleiben neutral; ebenso das
+ * Trap-Bar-Kreuzheben der AFT und alle Läufe, Sprünge, Ergometer.
+ */
+const TEST_EXERCISE: Record<string, string> = {
+  pull_up_max_reps: 'pull_up',
+  inverted_row_max_reps: 'EX_BW_038_INVERTED_ROW_AUSTRALIAN_PULL',
+  back_squat_1rm: 'back_squat',
+  bench_press_1rm: 'bench_press',
+  deadlift_1rm: 'deadlift',
+  overhead_press_1rm: 'overhead_press',
+  plank_hold: 'plank',
+  side_plank_endurance: 'EX_BW_049_SEITSTUTZ',
+  burpee_test_3min: 'EX_BW_044_BURPEE',
+  wall_balls_75: 'EX_COND_123_WALL_BALLS',
+  sled_push: 'EX_SPD_089_SLED_PUSH_PROWLER_PUSH',
+  farmers_carry: 'farmers_walk',
+  plyo_push_up_10s: 'EX_PLYO_061_PLYO_LIEGESTUTZ',
+  rope_skipping_3min: 'EX_PLYO_064_SEILSPRINGEN',
+  shuttle_5_10_5: 'EX_SPD_090_5_10_5_SHUTTLE_RUN',
+}
+
+/** Übung, die ein Test zeigt (für Prüffälle und Übersichten), oder null. */
+export function testExerciseKey(slug: string): string | null {
+  return TEST_EXERCISE[slug] ?? null
+}
+
+/**
+ * Bild eines Tests für Übersichten: der Freisteller der Testübung, sonst das
+ * neutrale Ersatzbild. Die Anleitung und der Testlauf zeigen weiter
+ * `testImageUrl` (Sequenz der Testbibliothek).
+ */
+export function testThumbImage(slug: string | null | undefined): string {
+  const key = slug ? TEST_EXERCISE[slug] : null
+  return (key && exerciseCutoutUrl(key)) || NEUTRAL_IMAGE
 }

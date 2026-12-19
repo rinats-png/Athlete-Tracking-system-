@@ -5,7 +5,8 @@ import { CalendarDays, ChevronRight, Dumbbell, Gauge, HeartPulse, ListChecks, Pl
 import { InfoNote } from '@/components/ui/InfoNote'
 import { PhotoCard } from '@/components/ui/PhotoCard'
 import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
-import { testImageUrl } from '@/data/testImages'
+import { testThumbImage } from '@/data/testImages'
+import { DIAG_AREA_IMAGES, NEUTRAL_IMAGE } from '@/data/visuals'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { disciplineIdsOf } from '@/features/shared/profileContext'
@@ -52,7 +53,7 @@ export function DiagnosticsHub() {
   // Stand, vier Bereiche als Bildkacheln, der Rest als Zeilen.
   const mainSlugs = main ? main.tests.map((e) => e.slug) : []
   const mainMeasured = new Set(data.results.filter((r) => mainSlugs.includes(r.testSlug) && r.score != null).map((r) => r.testSlug)).size
-  const mainImage = mainSlugs.map((slug) => testImageUrl(slug)).find(Boolean) ?? AREA_IMAGE.power
+  const mainImage = mainSlugs.map((slug) => testThumbImage(slug)).find((src) => src !== NEUTRAL_IMAGE) ?? AREA_IMAGE.power
 
   return (
     <>
@@ -128,12 +129,7 @@ export function DiagnosticsHub() {
 }
 
 /** Bild je Leistungsbereich (Kachel im Diagnostik-Einstieg). */
-const AREA_IMAGE: Record<Area, string> = {
-  strength: '/testbilder/U_deadlift.jpg',
-  endurance: '/testbilder/S_run_5k.webp',
-  power: '/testbilder/S_repeated_jump_15s.webp',
-  speed: '/testbilder/S_shuttle_5_10_5.webp',
-}
+const AREA_IMAGE: Record<Area, string> = DIAG_AREA_IMAGES
 
 /** Sportkarte (Konzept §8): Name, Zahl der Tests, eigene Ergebnisse, offene Tests. */
 export function SportCard({ sport, isMain }: { sport: Discipline; isMain: boolean }) {

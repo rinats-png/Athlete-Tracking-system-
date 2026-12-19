@@ -6,7 +6,7 @@ import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { planMode } from '@/domain/planMode'
-import { exerciseImageUrl } from '@/data/exerciseImages'
+import { exerciseThumbUrl } from '@/data/exerciseImages'
 import { cn } from '@/lib/utils'
 
 /**
@@ -27,7 +27,7 @@ export function PlanWayScreen() {
   // Der erste Weg (fertige Pläne) ist der Blickfang als breite Fotofläche;
   // die übrigen stehen ruhig als Zeilen mit kleinem Motiv darunter.
   const hero = (
-    <PhotoCard image={exerciseImageUrl(first.image)} className={cn('min-h-[200px] gap-1 p-5', !first.to && 'opacity-80')}>
+    <PhotoCard image={exerciseThumbUrl(first.image)} className={cn('min-h-[200px] gap-1 p-5', !first.to && 'opacity-80')}>
       <span className="inline-flex w-fit min-h-6 items-center rounded-pill bg-[color-mix(in_oklab,var(--k-image-ink)_16%,transparent)] px-2.5 text-[12px]">{status(first)}</span>
       <p className="mt-1 flex items-center gap-1.5 text-[24px] leading-tight font-semibold">
         {!first.to && <Lock size={16} aria-hidden />}
@@ -51,7 +51,7 @@ export function PlanWayScreen() {
             key={w.key}
             to={w.to ?? undefined}
             testId={`way-${w.key}`}
-            lead={<RowThumb image={exerciseImageUrl(w.image)} />}
+            lead={<RowThumb image={exerciseThumbUrl(w.image)} />}
             title={<span className="inline-flex items-center gap-1.5">{!w.to && <Lock size={14} aria-hidden />}{t(`planWay.${w.key}.title`)}</span>}
             sub={t(`planWay.${w.key}.sub`)}
             value={status(w)}

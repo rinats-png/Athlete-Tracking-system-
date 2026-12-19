@@ -1,67 +1,57 @@
 /**
- * Bildzuordnung für Pläne und Einheiten (Neugestaltung «weniger Text, mehr
- * Bild»). Die Bilder stammen aus der vorhandenen Bildwelt
- * (`public/testbilder`: S_* Programm-, U_* Übungsbilder) und sind Schmuck —
- * sie tragen keine Aussage, nur einen Wiedererkennungswert.
+ * Bildzuordnung für Übersichten, Pläne und Einheiten (R9: ohne
+ * Partikel-Bildwelt). Übersichten und Schmuckkarten zeigen entweder einen
+ * fachlich passenden Freisteller (`public/uebungen`, ein Athlet, eine Phase,
+ * transparenter Grund) oder das neutrale Ersatzbild `NEUTRAL_IMAGE`. Die
+ * alten Sequenzen (`public/testbilder`) bleiben den ausführlichen Anleitungs-
+ * und Analyseansichten vorbehalten (`libraryExerciseImage`, `testImageUrl`).
+ *
+ * Bilder sind Schmuck und tragen keine Aussage — darum gilt: lieber neutral
+ * als ein Motiv, das eine andere Übung zeigt.
  */
-import { exerciseImageUrl, exerciseThumbUrl } from '@/data/exerciseImages'
+import { exerciseCutoutUrl, exerciseImageUrl, exerciseThumbUrl, NEUTRAL_IMAGE } from '@/data/exerciseImages'
 
-const img = (file: string) => `/testbilder/${file}`
+export { NEUTRAL_IMAGE }
 
-/** Planziel (Seed-Kennung) → Bild. */
-const GOAL_IMAGE: Record<string, string> = {
-  HYROX: 'S_sled_drag.webp',
-  RUN_5K: 'S_run_5k.webp',
-  RUN_10K: 'S_threshold_run_30min.webp',
-  GENERAL_FITNESS: 'S_cindy_20min_amrap.webp',
-  POWERLIFTING: 'U_deadlift.jpg',
-  GENERAL_STRENGTH: 'U_back_squat.jpg',
-  HYPERTROPHY: 'U_bench_press.jpg',
-  COMBAT_SPORT_GRAPPLING: 'S_grappling_circuit_5min.webp',
-  COMBAT_SPORT_STRIKING: 'S_combat_rounds.webp',
+/** Freisteller eines Schlüssels, sonst das neutrale Ersatzbild. */
+const cut = (key: string | null | undefined): string => (key && exerciseCutoutUrl(key)) || NEUTRAL_IMAGE
+
+/**
+ * Planziel → Leitübung. Nur, wo eine Übung das Ziel eindeutig trägt; Lauf-,
+ * Rad- und Kampfsportziele bleiben neutral (kein Motiv dafür vorhanden).
+ */
+const GOAL_EXERCISE: Record<string, string> = {
+  HYROX: 'EX_SPD_089_SLED_PUSH_PROWLER_PUSH',
+  GENERAL_FITNESS: 'EX_BW_044_BURPEE',
+  POWERLIFTING: 'deadlift',
+  GENERAL_STRENGTH: 'back_squat',
+  HYPERTROPHY: 'bench_press',
 }
 
-/** Absicht einer Einheit → Bild, wenn die Einheit keine bebilderte Übung hat. */
-const INTENT_IMAGE: Record<string, string> = {
-  VO2MAX: 'S_row_1000m.webp',
-  REPEATED_SPRINT: 'S_repeated_sprint_bike.webp',
-  MAX_STRENGTH: 'U_back_squat.jpg',
-  POWER: 'U_power_clean.jpg',
-  PLYOMETRIC: 'U_box_jump.jpg',
-  AEROBIC_BASE: 'S_run_5k.webp',
-  COMPROMISED_RUNNING: 'S_brick_bike_run.webp',
-  HYROX_STATIONS: 'S_sled_drag.webp',
-  GRIP_ENDURANCE: 'S_gi_grip_hang.webp',
-  FIGHT_SIMULATION: 'S_grappling_circuit_5min.webp',
-  RACE_REHEARSAL: 'S_brick_bike_run.webp',
-  THRESHOLD: 'S_threshold_run_30min.webp',
-  REPEATED_HIGH_INTENSITY: 'S_fatigue_circuit_4x30s.webp',
-  LONG_ENDURANCE: 'S_run_5k.webp',
-  RECOVERY_AEROBIC: 'U_bike_erg.jpg',
-  RELATIVE_STRENGTH: 'U_pull_up.jpg',
-  HYPERTROPHY_SUPPORT: 'U_db_row.jpg',
-  STRENGTH_ENDURANCE: 'U_kettlebell_swing.jpg',
-  ISOMETRIC_STRENGTH: 'U_plank.jpg',
-  ACCELERATION: 'S_shuttle_5_10_5.webp',
-  MAX_SPEED: 'S_shuttle_5_10_5.webp',
-  AGILITY_COD: 'S_shuttle_5_10_5.webp',
-  COMBAT_ROUNDS: 'S_combat_rounds.webp',
-  TAPER_MAINTENANCE: 'U_front_squat.jpg',
-  GPP: 'U_farmers_walk.jpg',
-  METCON: 'S_cindy_20min_amrap.webp',
-  MOBILITY: 'U_glute_bridge.jpg',
-  PRIMING: 'U_box_jump.jpg',
-  STRENGTH_VOLUME: 'U_back_squat.jpg',
+/** Absicht einer Einheit → Leitübung, wenn die Einheit selbst keinen Freisteller hat. */
+const INTENT_EXERCISE: Record<string, string> = {
+  MAX_STRENGTH: 'back_squat',
+  STRENGTH_VOLUME: 'back_squat',
+  POWER: 'EX_OLY_070_HANG_POWER_CLEAN',
+  PLYOMETRIC: 'box_jump',
+  PRIMING: 'box_jump',
+  HYROX_STATIONS: 'EX_SPD_089_SLED_PUSH_PROWLER_PUSH',
+  RELATIVE_STRENGTH: 'pull_up',
+  HYPERTROPHY_SUPPORT: 'db_row',
+  STRENGTH_ENDURANCE: 'kettlebell_swing',
+  ISOMETRIC_STRENGTH: 'plank',
+  TAPER_MAINTENANCE: 'front_squat',
+  GPP: 'farmers_walk',
+  METCON: 'EX_BW_044_BURPEE',
+  MOBILITY: 'EX_MOB_097_WORLD_S_GREATEST_STRETCH',
 }
-
-const FALLBACK = 'U_back_squat.jpg'
 
 export function goalImage(goal: string | null | undefined): string {
-  return img((goal && GOAL_IMAGE[goal]) || FALLBACK)
+  return cut(goal ? GOAL_EXERCISE[goal] : null)
 }
 
 export function intentImage(intent: string | null | undefined): string {
-  return img((intent && INTENT_IMAGE[intent]) || FALLBACK)
+  return cut(intent ? INTENT_EXERCISE[intent] : null)
 }
 
 /** Bild einer Übung der Datenbank, oder null ohne Bild. */
@@ -70,19 +60,19 @@ export function libraryExerciseImage(exerciseId: string): string | null {
 }
 
 /**
- * Vorschaubild einer Übung für die kleinen Plätze (Listen, Satzkarte, «Als
- * Nächstes»): das freigestellte Foto, sonst die Sequenz, sonst null. Für
- * Bühnen und Kopfbilder bleibt `libraryExerciseImage` (Sequenz).
+ * Vorschaubild einer Übung für Übersichten (Listen, Satzkarte, «Als
+ * Nächstes», Suche): der Freisteller, sonst das neutrale Ersatzbild. Die
+ * Sequenz (`libraryExerciseImage`) bleibt der ausführlichen Anleitung.
  */
 export function exerciseThumbImage(exerciseId: string | null | undefined): string | null {
   return exerciseThumbUrl(exerciseId)
 }
 
 /**
- * Neutrales Sportbild (Athlet auf der Bank, keine Übung): Ersatz im Vollbild,
- * wo die aktuelle Übung kein Foto hat (docs/training-starten.md, A7).
+ * Neutrales Bild ohne Übung: Ersatz im Vollbild, wo die aktuelle Übung kein
+ * Foto hat (docs/training-starten.md, A7). Seit R9 das neutrale Ersatzbild.
  */
-export const NEUTRAL_SPORT_IMAGE = img('S_srpe_load_au.webp')
+export const NEUTRAL_SPORT_IMAGE = NEUTRAL_IMAGE
 
 /**
  * Bild für die Bühne einer Übung: ihr eigenes Foto oder das neutrale
@@ -94,65 +84,66 @@ export function exerciseStageImage(exerciseId: string | null): string {
   return (exerciseId ? exerciseThumbImage(exerciseId) : null) ?? NEUTRAL_SPORT_IMAGE
 }
 
-/** Bild einer geplanten Einheit: die erste bebilderte Übung, sonst die Absicht. */
-/** Wie `sessionImage`, aber für kleine Plätze: freigestellt, wo vorhanden. */
-export function sessionThumbImage(session: { primaryIntent: string; blocks: ReadonlyArray<{ type: string; exerciseId?: string }> }): string {
-  for (const b of session.blocks) {
-    if (b.type === 'library_exercise' && b.exerciseId) {
-      const url = exerciseThumbImage(b.exerciseId)
-      if (url) return url
-    }
-  }
-  return intentImage(session.primaryIntent)
-}
-
+/**
+ * Bild einer geplanten Einheit (Karten, Kopf, Listen): der Freisteller der
+ * ersten Übung, die einen hat, sonst die Leitübung der Absicht, sonst
+ * neutral.
+ */
 export function sessionImage(session: { primaryIntent: string; blocks: ReadonlyArray<{ type: string; exerciseId?: string }> }): string {
   for (const b of session.blocks) {
     if (b.type === 'library_exercise' && b.exerciseId) {
-      const url = libraryExerciseImage(b.exerciseId)
+      const url = exerciseCutoutUrl(b.exerciseId)
       if (url) return url
     }
   }
   return intentImage(session.primaryIntent)
 }
 
-/** Hintergrund der Rundenuhr je Vorlage (Vollbild, abgedunkelt). */
-const CLOCK_IMAGE: Record<string, string> = {
-  boxing: 'S_combat_rounds.webp',
-  mma: 'S_combat_rounds.webp',
-  grappling: 'S_grappling_circuit_5min.webp',
-  tabata: 'S_fatigue_circuit_4x30s.webp',
-  emom: 'S_cindy_20min_amrap.webp',
-  amrap: 'S_cindy_20min_amrap.webp',
-  intervals: 'S_repeated_sprint_bike.webp',
+/** Gleiche Wahl wie `sessionImage` (früher: kleine Plätze freigestellt, große Sequenz). */
+export const sessionThumbImage = sessionImage
+
+/**
+ * Hintergrund der Rundenuhr und des Laufs: seit R9 kein Bild mehr hinter der
+ * Uhr — die Bühne trägt nur ihren Phasen-Lichtschein (`StageBackdrop`).
+ */
+export function clockImage(_preset: string | null | undefined): string | null {
+  return null
 }
 
-export function clockImage(preset: string | null | undefined): string {
-  return img((preset && CLOCK_IMAGE[preset]) || 'S_fatigue_circuit_4x30s.webp')
-}
-
-export const RUN_IMAGE = img('S_run_5k.webp')
+export const RUN_IMAGE: string | null = null
 
 /** Kacheln des Plan-Hubs. */
 export const HUB_IMAGES = {
-  programs: img('S_clean_and_jerk_1rm.webp'),
-  exercises: img('U_kettlebell_swing.jpg'),
-  own: img('S_farmers_carry.webp'),
-  calendar: img('S_run_5k.webp'),
+  programs: cut('back_squat'),
+  exercises: cut('kettlebell_swing'),
+  own: cut('farmers_walk'),
+  calendar: NEUTRAL_IMAGE,
 } as const
 
-/** Titelfotos der Bereiche (Fotokopf im `ScreenHeader`). */
+/**
+ * Titelbilder der Bereiche (`ScreenHeader`): ein Freisteller nur, wo der
+ * Bereich von einer Übung handelt; Gesundheit, Schlaf, Ernährung, Laufen und
+ * Analyse stehen neutral.
+ */
 export const AREA_IMAGES = {
-  runs: img('S_run_1_5_mile.webp'),
-  health: img('S_resting_hr_bpm.webp'),
-  hrv: img('S_hr_drift_test.webp'),
-  peak: img('S_lean_mass_kg.webp'),
-  fuel: img('S_brick_bike_run.webp'),
-  training: img('U_back_squat.jpg'),
-  diary: img('S_sleep_h.webp'),
-  load: img('S_srpe_load_au.webp'),
-  development: img('S_murph.webp'),
-  testDay: img('T010.webp'),
-  week: img('S_fatigue_circuit_4x30s.webp'),
-  team: img('S_repeated_throws_30s.webp'),
+  runs: NEUTRAL_IMAGE,
+  health: NEUTRAL_IMAGE,
+  hrv: NEUTRAL_IMAGE,
+  peak: NEUTRAL_IMAGE,
+  fuel: NEUTRAL_IMAGE,
+  training: cut('back_squat'),
+  diary: NEUTRAL_IMAGE,
+  load: NEUTRAL_IMAGE,
+  development: cut('deadlift'),
+  testDay: NEUTRAL_IMAGE,
+  week: NEUTRAL_IMAGE,
+  team: NEUTRAL_IMAGE,
+} as const
+
+/** Leistungsbereiche im Diagnostik-Einstieg; Ausdauer ohne Übungsmotiv → neutral. */
+export const DIAG_AREA_IMAGES = {
+  strength: cut('deadlift'),
+  endurance: NEUTRAL_IMAGE,
+  power: cut('box_jump'),
+  speed: cut('EX_SPD_090_5_10_5_SHUTTLE_RUN'),
 } as const

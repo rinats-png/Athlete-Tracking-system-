@@ -38,6 +38,7 @@ import { TimeStage } from '@/features/workout/TimeStage'
 import type { SetOverrides } from '@/features/plan/SetLogger'
 import { startWithCard, writeTargets } from '@/lib/workoutPrefs'
 import { useLocale } from '@/features/shared/useLocale'
+import { CoverImage } from '@/components/ui/CoverImage'
 import { cyclicDefaults, paceOffers, runDefaults, sessionHasLoad, sheetParts, sheetProgression, startHref, targetKey } from '@/features/plan/startFlow'
 
 /**
@@ -343,7 +344,7 @@ export function SessionPlayerScreen() {
     <div data-testid="session-player" className="pb-8">
       {/* Fotokopf: die erste bebilderte Übung der Einheit, läuft in den dunklen Grund aus. */}
       <div className="relative -mx-4 h-[220px] overflow-hidden sm:-mx-6 sm:rounded-t-2xl">
-        <img src={sessionImage(session)} alt="" decoding="async" className="size-full object-cover" />
+        <CoverImage src={sessionImage(session)} lazy={false} className="size-full object-cover" />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(0deg, var(--plane) 4%, color-mix(in oklab, var(--plane) 38%, transparent) 58%, color-mix(in oklab, var(--plane) 12%, transparent))' }} />
         <Link to="/plan" aria-label={t('look.player.close')} className="absolute top-3 left-4 inline-flex size-11 items-center justify-center rounded-pill border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)] sm:left-6">
           <X size={20} aria-hidden />

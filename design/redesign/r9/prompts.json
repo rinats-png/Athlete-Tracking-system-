@@ -592,5 +592,23 @@
     "request_id": "kydon-r9-39-ex_bw_049_seitstutz-02",
     "prompt": "Photorealistic studio photograph of a single adult male athlete performing a side plank, shown at the hold: lying on one side supported on the forearm, elbow directly under the shoulder, forearm flat on the floor line, feet stacked, hips lifted so the body forms one straight line, the top arm reaching straight up to the ceiling. Equipment: no equipment, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view facing the camera at floor height, full body in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects.",
     "korrektur": true
+  },
+  "EX_STR_BAR_002_FRONTKNIEBEUGE#3": {
+    "los": 2,
+    "nr": 29,
+    "schluessel": "front_squat",
+    "name": "Frontkniebeuge (Front Squat)",
+    "request_id": "kydon-r9-29-front_squat-03",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a barbell front squat, shown at the bottom of a deep front squat in an Olympic weightlifting front rack: the bar sits on the front of the shoulders touching the throat, the elbows are pushed far forward in front of the bar and point straight ahead at shoulder height, the upper arms are horizontal, only the fingertips touch the bar, torso upright, thighs below parallel, heels flat. Equipment: Olympic barbell with one large black bumper plate on each side, fully visible, bar horizontal, no squat rack and no stands, hands anatomically correct with five fingers each, joints in natural alignment. Camera: strict 90-degree side profile view, the athlete facing left, full body and barbell in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects.",
+    "korrektur": true
+  },
+  "EX_OLY_070_HANG_POWER_CLEAN#2": {
+    "los": 3,
+    "nr": 48,
+    "schluessel": "EX_OLY_070_HANG_POWER_CLEAN",
+    "name": "Hang Power Clean (Hängendes Power-Umsetzen)",
+    "request_id": "kydon-r9-48-ex_oly_070_hang_power_clean-02",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a hang power clean, shown at the catch of a power clean in an Olympic weightlifting front rack: the bar sits on the front of the shoulders touching the throat, the elbows are pushed far forward in front of the bar and point straight ahead at shoulder height, the upper arms are horizontal, only the fingertips touch the bar, hips and knees bent in a shallow quarter squat, torso upright. Equipment: Olympic barbell with one large black bumper plate on each side, fully visible, hands anatomically correct with five fingers each, joints in natural alignment. Camera: strict 90-degree side profile view, the athlete facing left, full body and barbell in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects.",
+    "korrektur": true
   }
 }
