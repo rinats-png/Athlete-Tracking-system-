@@ -7,6 +7,7 @@ import type { AttemptSelection } from '@/lib/store/schema'
 import { INVALID_REASONS } from '@/data/protocolV1'
 import { cn } from '@/lib/utils'
 import type { AppLocale } from '@/types/domain'
+import { DecimalInput } from '@/components/ui/DecimalInput'
 
 /**
  * Erfassung mehrerer Versuche.
@@ -63,13 +64,10 @@ export function AttemptTable({
                 <span className="w-6 shrink-0 text-[12px] text-ink-muted tabular-nums">
                   {index + 1}.
                 </span>
-                <input
-                  type="number"
-                  inputMode="decimal"
-                  value={Number.isFinite(attempt[valueKey]) ? attempt[valueKey] : ''}
+                <DecimalInput
+                  value={Number.isFinite(attempt[valueKey]) ? attempt[valueKey] : null}
                   aria-label={t('attempts.value', { index: index + 1 })}
-                  onChange={(e) => {
-                    const parsed = e.target.value === '' ? null : Number(e.target.value)
+                  onValue={(parsed) => {
                     const next = [...attempts]
                     next[index] =
                       parsed == null || !Number.isFinite(parsed)

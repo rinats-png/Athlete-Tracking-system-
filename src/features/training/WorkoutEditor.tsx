@@ -13,6 +13,7 @@ import type { StoredWorkout, StoredWorkoutExercise, StoredWorkoutSet } from '@/l
 import { formatNumber } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
+import { DecimalInput } from '@/components/ui/DecimalInput'
 
 /**
  * Eine Einheit erfassen — ohne Tabelle.
@@ -154,15 +155,10 @@ export function WorkoutEditor({
                     </button>
                     <label className="text-[12px]">
                       <span className="label-tag">kg</span>
-                      <input
-                        type="number"
-                        inputMode="decimal"
-                        step={0.5}
-                        min={0}
-                        max={1000}
+                      <DecimalInput
                         aria-label={`${t('training.editor.set')} ${i + 1}: ${t('training.editor.weight')}`}
-                        value={set.weightKg || ''}
-                        onChange={(e) => patchSet(ex.id, set.id, { weightKg: Math.max(0, Number(e.target.value) || 0) })}
+                        value={set.weightKg || null}
+                        onValue={(x) => patchSet(ex.id, set.id, { weightKg: Math.min(1000, Math.max(0, x ?? 0)) })}
                         className="readout mt-1 min-h-11 w-full border border-line bg-surface px-2 text-[16px]"
                       />
                     </label>

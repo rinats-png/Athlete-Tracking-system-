@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { ValidationIssue } from '@/domain/validation'
+import { DecimalInput } from './DecimalInput'
 
 /**
  * Zeiteingabe in Minuten und Sekunden.
@@ -26,22 +27,16 @@ export function DurationField({
   const { t } = useTranslation()
   const errors = issues.filter((issue) => issue.severity === 'error')
   const [minutes, setMinutes] = useState('')
-  const [seconds, setSeconds] = useState('')
 
   // Von aussen gesetzte Werte (z. B. Zurücksetzen) in die Felder spiegeln.
   useEffect(() => {
-    if (value == null) {
-      setMinutes('')
-      setSeconds('')
-      return
-    }
-    setMinutes(String(Math.floor(value / 60)))
-    setSeconds((value % 60).toFixed(value % 1 === 0 ? 0 : 2))
+    setMinutes(value == null ? '' : String(Math.floor(value / 60)))
   }, [value])
+  const seconds = value == null ? null : Math.round((value % 60) * 100) / 100
 
-  const push = (m: string, s: string) => {
-    if (m === '' && s === '') return onChange(null)
-    const total = (Number(m) || 0) * 60 + (Number(s) || 0)
+  const push = (m: string, s: number | null) => {
+    if (m === '' && s == null) return onChange(null)
+    const total = (Number(m) || 0) * 60 + (s ?? 0)
     onChange(Number.isFinite(total) && total > 0 ? total : null)
   }
 
@@ -66,18 +61,10 @@ export function DurationField({
           className="readout h-11 w-full border border-line bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
         />
         <span className="readout text-ink-muted">:</span>
-        <input
-          type="number"
-          inputMode="decimal"
+        <DecimalInput
           placeholder="sek"
           value={seconds}
-          min={0}
-          max={59.99}
-          step={0.01}
-          onChange={(e) => {
-            setSeconds(e.target.value)
-            push(minutes, e.target.value)
-          }}
+          onValue={(s) => push(minutes, s)}
           className="readout h-11 w-full border border-line bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
         />
       </div>

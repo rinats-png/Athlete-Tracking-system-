@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Minus, Plus } from 'lucide-react'
 import { clampResult, EMPTY_RESULT, RESULT_LIMITS, type WorkoutResult } from '@/domain/workoutResult'
 import { cn } from '@/lib/utils'
+import { DecimalInput } from '@/components/ui/DecimalInput'
 
 export type ResultField = 'rounds' | 'repsPerRound' | 'extraReps' | 'distanceM'
 
@@ -87,15 +88,10 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
                     {measured.includes(k) && <span className="ml-2 rounded-md bg-accent-quiet px-1.5 py-0.5 text-[10.5px] font-semibold tracking-wide text-accent-text">{t('stage.result.measured')}</span>}
                   </span>
                   <span className="flex items-baseline gap-1">
-                    <input
-                      type="number"
-                      inputMode="decimal"
-                      min={0}
-                      max={1000}
-                      step={0.01}
-                      value={result.distanceM != null ? result.distanceM / 1000 : ''}
+                    <DecimalInput
+                      value={result.distanceM != null ? result.distanceM / 1000 : null}
                       placeholder={t('stage.result.optional')}
-                      onChange={(e) => set('distanceM', e.target.value === '' ? null : Number(e.target.value) * 1000)}
+                      onValue={(x) => set('distanceM', x == null ? null : Math.min(1000, Math.max(0, x)) * 1000)}
                       data-testid="finish-distanceM"
                       className="readout w-24 [appearance:textfield] bg-transparent text-right font-display text-[26px] leading-none font-semibold outline-none placeholder:text-[15px] placeholder:font-normal [&::-webkit-inner-spin-button]:appearance-none"
                     />

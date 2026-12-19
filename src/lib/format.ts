@@ -39,6 +39,23 @@ export function formatAmount(value: number | null | undefined, locale: AppLocale
   return new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value)
 }
 
+/** Zahl für ein Eingabefeld: Dezimalzeichen der Sprache, ohne
+ * Tausendertrennung (die ließe sich nicht zurücktippen), höchstens zwei
+ * Nachkommastellen. Leer, wenn kein Wert da ist. */
+export function formatInputNumber(value: number | null | undefined, locale: AppLocale): string {
+  if (value == null || !Number.isFinite(value)) return ''
+  return new Intl.NumberFormat(locale, { maximumFractionDigits: 2, useGrouping: false }).format(value)
+}
+
+/** Getippte Zahl lesen: «92,5» und «92.5» gelten beide, «92,» als 92.
+ * Mehrdeutiges («1.234,5») oder Unvollständiges («-») ergibt null. */
+export function parseInputNumber(raw: string): number | null {
+  const text = raw.replace(/\s/g, '').replace(',', '.')
+  if (text === '' || text === '-' || text === '.' || (text.match(/[.,]/g)?.length ?? 0) > 1) return null
+  const value = Number(text)
+  return Number.isFinite(value) ? value : null
+}
+
 /** Vorzeichenbehaftete Prozentangabe für Delta-Anzeigen. */
 export function formatDelta(value: number | null | undefined, locale: AppLocale): string {
   if (value == null || !Number.isFinite(value)) return '—'

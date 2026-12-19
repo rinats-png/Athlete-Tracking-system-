@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
-import { CUTOUT_WIDTHS, EXERCISE_CUTOUT_KEYS, EXERCISE_IMAGE_KEYS, cutoutUrlIn, exerciseCutoutUrl, exerciseImageKey, exerciseImageUrl, exerciseThumbUrl, pictureProps } from '../src/data/exerciseImages'
+import { CUTOUT_SMALL_KEYS, CUTOUT_VERSION, CUTOUT_WIDTHS, EXERCISE_CUTOUT_KEYS, SMALL_WIDTHS, EXERCISE_IMAGE_KEYS, cutoutUrlIn, exerciseCutoutUrl, exerciseImageKey, exerciseImageUrl, exerciseThumbUrl, pictureProps } from '../src/data/exerciseImages'
 import { EXERCISES } from '../src/data/exercises'
 import { LEGACY_TO_REGISTRY, REGISTRY_TO_LEGACY } from '../src/data/library/legacyExerciseMap'
 
@@ -44,7 +44,33 @@ test('freigestellt: jeder Schlüssel hat alle Breiten als WebP', () => {
 test('freigestellt: jede Datei in public/uebungen steht in der Liste', () => {
   const dir = new URL('../public/uebungen/', import.meta.url)
   const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.webp')) : []
-  for (const f of files) expect(EXERCISE_CUTOUT_KEYS.has(f.replace(/-\d+\.webp$/, '')), `${f} fehlt in EXERCISE_CUTOUT_KEYS`).toBe(true)
+  for (const f of files) {
+    const small = /-k-\d+\.webp$/.test(f)
+    const key = f.replace(/-(k-)?\d+\.webp$/, '')
+    expect(EXERCISE_CUTOUT_KEYS.has(key), `${f} fehlt in EXERCISE_CUTOUT_KEYS`).toBe(true)
+    if (small) expect(CUTOUT_SMALL_KEYS.has(key), `${f} fehlt in CUTOUT_SMALL_KEYS`).toBe(true)
+    // R9: jede ausgelieferte Datei ist ein WebP mit Alphakanal (transparenter Grund).
+    const buf = readFileSync(new URL(f, dir))
+    expect(buf.subarray(0, 4).toString() + buf.subarray(8, 12).toString()).toBe('RIFFWEBP')
+    expect(buf.subarray(12, 16).toString(), `${f}: kein erweitertes WebP`).toBe('VP8X')
+    expect(buf[20] & 0x10, `${f} ohne Alphakanal`).toBe(0x10)
+  }
+})
+
+/* R9: enger Ausschnitt für 40 px (Klimmzug), sonst die ganze Reihe; Versionskennung für den Cache. */
+test('Bildattribute: kleiner Ausschnitt nur am 40-px-Platz, Adressen mit Version', () => {
+  for (const k of CUTOUT_SMALL_KEYS) {
+    expect(EXERCISE_CUTOUT_KEYS.has(k)).toBe(true)
+    for (const w of SMALL_WIDTHS) expect(existsSync(new URL(`../public/uebungen/${k}-k-${w}.webp`, import.meta.url)), `${k}-k-${w}.webp fehlt`).toBe(true)
+  }
+  const url = exerciseCutoutUrl('pull_up')!
+  expect(url).toBe(`/uebungen/pull_up-184.webp?v=${CUTOUT_VERSION}`)
+  const klein = pictureProps(url, 40)
+  expect(klein.src).toBe(`/uebungen/pull_up-k-80.webp?v=${CUTOUT_VERSION}`)
+  expect(klein.srcSet).toBe(SMALL_WIDTHS.map((w) => `/uebungen/pull_up-k-${w}.webp?v=${CUTOUT_VERSION} ${w}w`).join(', '))
+  expect(pictureProps(url, 64).srcSet).toContain(`/uebungen/pull_up-128.webp?v=${CUTOUT_VERSION} 128w`)
+  // Kniebeuge hat keinen engen Ausschnitt: auch bei 40 px die ganze Reihe.
+  expect(pictureProps(exerciseCutoutUrl('back_squat')!, 40).srcSet).toContain('back_squat-80.webp')
 })
 
 test('Bildattribute: nur freigestellte Bilder bekommen Breitenreihe und data-cutout', () => {
@@ -53,7 +79,7 @@ test('Bildattribute: nur freigestellte Bilder bekommen Breitenreihe und data-cut
   const p = pictureProps('/uebungen/back_squat-184.webp', 92)
   expect(p['data-cutout']).toBe('')
   expect(p.sizes).toBe('92px')
-  expect(p.srcSet).toBe(CUTOUT_WIDTHS.map((w) => `/uebungen/back_squat-${w}.webp ${w}w`).join(', '))
+  expect(p.srcSet).toBe(CUTOUT_WIDTHS.map((w) => `/uebungen/back_squat-${w}.webp?v=${CUTOUT_VERSION} ${w}w`).join(', '))
 })
 
 /* R8: eine Bildauflösung für alle 128 Datenbankübungen und die 72 alten Schlüssel. */
@@ -85,13 +111,13 @@ test('Datenbank-ID ohne alte Zuordnung (Goblet Squat): Freisteller aus lokaler T
   // tests/fixtures/uebungen: aus tests/fixtures/goblet-testgrafik.png mit
   // design/redesign/r7/freisteller.py erzeugt — dieselbe Kette wie für echte Fotos.
   const url = cutoutUrlIn(new Set([id]), id)
-  expect(url).toBe(`/uebungen/${id}-184.webp`)
+  expect(url).toBe(`/uebungen/${id}-184.webp?v=${CUTOUT_VERSION}`)
   for (const px of [40, 64, 92]) {
     const p = pictureProps(url!, px)
     expect(p['data-cutout']).toBe('')
     expect(p.sizes).toBe(`${px}px`)
     for (const entry of p.srcSet!.split(', ')) {
-      const file = entry.split(' ')[0].replace('/uebungen/', '')
+      const file = entry.split(' ')[0].replace('/uebungen/', '').split('?')[0]
       const buf = readFileSync(new URL(`fixtures/uebungen/${file}`, import.meta.url))
       // WebP mit Alphakanal: RIFF…WEBP, erweitertes Format VP8X mit gesetztem Alpha-Bit.
       expect(buf.subarray(0, 4).toString()).toBe('RIFF')
@@ -100,5 +126,5 @@ test('Datenbank-ID ohne alte Zuordnung (Goblet Squat): Freisteller aus lokaler T
     }
   }
   // Dieselbe Übung unter ihrem alten Schlüssel und ihrer ID → dieselbe Datei.
-  expect(cutoutUrlIn(new Set(['romanian_deadlift']), 'EX_STR_BAR_004_RUMANISCHES_KREUZHEBEN')).toBe('/uebungen/romanian_deadlift-184.webp')
+  expect(cutoutUrlIn(new Set(['romanian_deadlift']), 'EX_STR_BAR_004_RUMANISCHES_KREUZHEBEN')).toBe(`/uebungen/romanian_deadlift-184.webp?v=${CUTOUT_VERSION}`)
 })

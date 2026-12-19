@@ -79,27 +79,28 @@ PHASE = {
     'EX_SPD_090_5_10_5_SHUTTLE_RUN': 'Richtungswechsel: tiefe Seitposition, Hand Richtung Boden',
 }
 
-offen = [z for z in zeilen if z[7] in 'AB']
-offen.sort(key=lambda z: -int(z[6]))
-summe = sum(int(z[6]) for z in offen)
-fehlt = [z[0] for z in offen if z[0] not in PHASE]
-assert not fehlt, fehlt
+if __name__ == '__main__':  # R9 liest nur PHASE
+    offen = [z for z in zeilen if z[7] in 'AB']
+    offen.sort(key=lambda z: -int(z[6]))
+    summe = sum(int(z[6]) for z in offen)
+    fehlt = [z[0] for z in offen if z[0] not in PHASE]
+    assert not fehlt, fehlt
 
-GROESSE = (20, 21, 21)
-lines = ['# Serienplan Übungsfreisteller (R8)', '',
-         'Erzeugt von `design/redesign/r8/serienplan.py` aus `design/redesign/r7/bildtabelle.md`. **Gesperrt bis zur visuellen Freigabe der Piloten.**', '',
-         f'- Offene Planübungen: **{len(offen)}** (A ohne Bild: {sum(1 for z in offen if z[7]=="A")}, B nur Sequenz: {sum(1 for z in offen if z[7]=="B")}); fertig: 3 Piloten',
-         f'- Planverwendungen der offenen Übungen: **{summe}**', '']
-start = 0
-for b, n in enumerate(GROESSE, 1):
-    teil = offen[start:start + n]
-    anteil = sum(int(z[6]) for z in teil)
-    lines += [f'## Los {b} ({len(teil)} Motive, {anteil} Planverwendungen = {round(100 * anteil / summe)} %)', '',
-              '| Nr | Kennung | Name | Bildschlüssel | Prio | Planverw. | Motiv / Phase |', '|---:|---|---|---|:-:|---:|---|']
-    for i, z in enumerate(teil, start + 1):
-        schluessel = z[3] or z[0]
-        lines.append(f'| {i} | `{z[0]}` | {z[1].strip()} | `{schluessel}` | {z[7]} | {z[6]} | {PHASE[z[0]]} |')
-    lines.append('')
-    start += n
-(ROOT / 'design/redesign/r8/serienplan.md').write_text('\n'.join(lines), encoding='utf-8')
-print(len(offen), summe)
+    GROESSE = (20, 21, 21)
+    lines = ['# Serienplan Übungsfreisteller (R8)', '',
+             'Erzeugt von `design/redesign/r8/serienplan.py` aus `design/redesign/r7/bildtabelle.md`. **Gesperrt bis zur visuellen Freigabe der Piloten.**', '',
+             f'- Offene Planübungen: **{len(offen)}** (A ohne Bild: {sum(1 for z in offen if z[7]=="A")}, B nur Sequenz: {sum(1 for z in offen if z[7]=="B")}); fertig: 3 Piloten',
+             f'- Planverwendungen der offenen Übungen: **{summe}**', '']
+    start = 0
+    for b, n in enumerate(GROESSE, 1):
+        teil = offen[start:start + n]
+        anteil = sum(int(z[6]) for z in teil)
+        lines += [f'## Los {b} ({len(teil)} Motive, {anteil} Planverwendungen = {round(100 * anteil / summe)} %)', '',
+                  '| Nr | Kennung | Name | Bildschlüssel | Prio | Planverw. | Motiv / Phase |', '|---:|---|---|---|:-:|---:|---|']
+        for i, z in enumerate(teil, start + 1):
+            schluessel = z[3] or z[0]
+            lines.append(f'| {i} | `{z[0]}` | {z[1].strip()} | `{schluessel}` | {z[7]} | {z[6]} | {PHASE[z[0]]} |')
+        lines.append('')
+        start += n
+    (ROOT / 'design/redesign/r8/serienplan.md').write_text('\n'.join(lines), encoding='utf-8')
+    print(len(offen), summe)

@@ -117,16 +117,54 @@ export function exerciseImageUrl(id: string): string | null {
 export const EXERCISE_CUTOUT_KEYS: ReadonlySet<string> = new Set<string>([
   // R8 Piloten (Seedream 5.5, 2K, transparent; Originale design/redesign/r8/piloten/)
   'back_squat',
-  'romanian_deadlift',
+  'romanian_deadlift', // R9: verbesserte Fassung (deutlicher Hüftknick)
   'pull_up',
+  // R9 Los 1 (Seedream 5.5, 2K, transparent; Originale design/redesign/r9/originale/)
+  'plank',
+  'bench_press',
+  'db_bench_press',
+  'overhead_press',
+  'calf_raise_standing',
+  'barbell_row',
+  'face_pull',
+  'leg_press',
+  'EX_KB_082_GOBLET_SQUAT',
+  'lat_pulldown_wide',
+  'deadlift',
+  'leg_curl_lying',
+  'triceps_pushdown',
+  'lateral_raise',
+  'EX_BW_042_NORDIC_HAMSTRING_CURL',
+  'EX_STR_BAR_017_STEP_UP',
+  'farmers_walk',
+  'EX_CORE_109_PALLOF_PRESS',
+  'EX_CORE_110_DEAD_BUG',
+  'EX_BW_044_BURPEE',
 ])
 
 export const CUTOUT_WIDTHS = [80, 128, 184, 276] as const
 
+/**
+ * Stand der Freisteller. Die Dateinamen sind fest und der Service Worker
+ * liefert `/uebungen/` aus dem Cache (CacheFirst, ein Jahr) — ein ersetztes
+ * Bild käme bei bestehenden Installationen nie an. Die Kennung hängt an jeder
+ * Adresse; wer ein Bild ersetzt, zählt sie hoch.
+ */
+export const CUTOUT_VERSION = 'r9'
+
+/**
+ * Engerer Ausschnitt für den kleinsten Platz (40 px): wo das ganze Motiv dort
+ * zu klein würde (Klimmzug: Arme, Stange, Oberkörper statt ganzer Körper).
+ * Datei `public/uebungen/<key>-k-<breite>.webp` in `SMALL_WIDTHS`.
+ */
+export const CUTOUT_SMALL_KEYS: ReadonlySet<string> = new Set<string>(['pull_up'])
+export const SMALL_WIDTHS = [80, 128] as const
+const SMALL_PX = 48
+
 /** Freigestelltes Bild (mittlere Breite) aus einer gegebenen Schlüsselmenge — rein, für Prüffälle. */
 export function cutoutUrlIn(keys: ReadonlySet<string>, id: string): string | null {
   const key = exerciseImageKey(id)
-  return keys.has(key) ? `/uebungen/${key}-184.webp` : null
+  return keys.has(key) ? `/uebungen/${key}-184.webp?v=${CUTOUT_VERSION}` : null
 }
 
 /** Adresse des freigestellten Bildes (mittlere Breite), oder null. */
@@ -143,7 +181,7 @@ export function exerciseThumbUrl(id: string | null | undefined): string | null {
   return exerciseCutoutUrl(id) ?? exerciseImageUrl(id)
 }
 
-const CUTOUT = /^\/uebungen\/(\w+)-\d+\.webp$/
+const CUTOUT = /^\/uebungen\/(\w+)-\d+\.webp(?:\?v=\w+)?$/
 
 /**
  * Bildattribute für jede Bildstelle: ein freigestelltes Bild bekommt seine
@@ -154,9 +192,18 @@ const CUTOUT = /^\/uebungen\/(\w+)-\d+\.webp$/
 export function pictureProps(src: string, px: number): { src: string; srcSet?: string; sizes?: string; 'data-cutout'?: '' } {
   const m = CUTOUT.exec(src)
   if (!m) return { src }
+  const v = `?v=${CUTOUT_VERSION}`
+  if (px <= SMALL_PX && CUTOUT_SMALL_KEYS.has(m[1])) {
+    return {
+      src: `/uebungen/${m[1]}-k-${SMALL_WIDTHS[0]}.webp${v}`,
+      srcSet: SMALL_WIDTHS.map((w) => `/uebungen/${m[1]}-k-${w}.webp${v} ${w}w`).join(', '),
+      sizes: `${px}px`,
+      'data-cutout': '',
+    }
+  }
   return {
     src,
-    srcSet: CUTOUT_WIDTHS.map((w) => `/uebungen/${m[1]}-${w}.webp ${w}w`).join(', '),
+    srcSet: CUTOUT_WIDTHS.map((w) => `/uebungen/${m[1]}-${w}.webp${v} ${w}w`).join(', '),
     sizes: `${px}px`,
     'data-cutout': '',
   }

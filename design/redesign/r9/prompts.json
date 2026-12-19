@@ -1,0 +1,560 @@
+{
+  "EX_CORE_107_UNTERARMSTUTZ": {
+    "los": 1,
+    "nr": 1,
+    "schluessel": "plank",
+    "name": "Unterarmstütz (Plank)",
+    "request_id": "kydon-r9-01-plank-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a forearm plank, shown at a steady hold: elbows under the shoulders, forearms parallel on the ground, body in one straight line from head to heels, glutes and core braced, neck neutral. Equipment: no equipment, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_BAR_005_BANKDRUCKEN": {
+    "los": 1,
+    "nr": 2,
+    "schluessel": "bench_press",
+    "name": "Bankdrücken (Bench Press)",
+    "request_id": "kydon-r9-02-bench_press-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a barbell bench press, shown at the bottom position: bar lightly touching the lower chest, forearms vertical, elbows about 45 to 70 degrees from the torso, shoulder blades retracted, feet flat on the floor, head, upper back and glutes on the bench. Equipment: complete flat bench in matte black with steel frame and an Olympic barbell with one large black bumper plate on each side, fully visible, closed grip, hands anatomically correct with five fingers each, joints in natural alignment. Camera: side view slightly above bench height, full body, bench and barbell in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_ACC_018_KURZHANTEL_BANKDRUCKEN": {
+    "los": 1,
+    "nr": 3,
+    "schluessel": "db_bench_press",
+    "name": "Kurzhantel-Bankdrücken (flach/schräg)",
+    "request_id": "kydon-r9-03-db_bench_press-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a dumbbell bench press, shown at the top position: dumbbells pressed above the chest with straight arms, dumbbells close together, feet flat on the floor, back on the bench. Equipment: complete flat bench in matte black and two hexagonal black dumbbells, hands anatomically correct with five fingers each, joints in natural alignment. Camera: side view slightly above bench height, full body, bench and dumbbells in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_BAR_007_UBERKOPFDRUCKEN": {
+    "los": 1,
+    "nr": 4,
+    "schluessel": "overhead_press",
+    "name": "Überkopfdrücken (Overhead Press / Military Press)",
+    "request_id": "kydon-r9-04-overhead_press-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a standing barbell overhead press, shown at the lockout: bar directly over the mid-foot with arms fully extended, head slightly through the arms, ribs down, glutes and legs tight, feet hip-width. Equipment: Olympic barbell with one black bumper plate on each side, fully visible, closed grip, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_ACC_025_WADENHEBEN_STEHEND": {
+    "los": 1,
+    "nr": 5,
+    "schluessel": "calf_raise_standing",
+    "name": "Wadenheben stehend (Smith/Maschine/Langhantel)",
+    "request_id": "kydon-r9-05-calf_raise_standing-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a standing calf raise on a step, shown at the top position: balls of the feet on the edge of a low step, heels raised as high as possible, knees straight, body upright. Equipment: a dumbbell in one hand at the side and a plain black low step platform, the other hand lightly holding nothing, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_BAR_006_VORGEBEUGTES_RUDERN": {
+    "los": 1,
+    "nr": 6,
+    "schluessel": "barbell_row",
+    "name": "Vorgebeugtes Rudern (Bent-Over Row)",
+    "request_id": "kydon-r9-06-barbell_row-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a barbell bent-over row, shown at the top of the pull: torso hinged forward to about 45 degrees with a neutral flat back, knees softly bent, barbell pulled to the lower ribs, elbows behind the torso. Equipment: Olympic barbell with one black bumper plate on each side, fully visible, pronated grip, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_ACC_028_FACE_PULL": {
+    "los": 1,
+    "nr": 7,
+    "schluessel": "face_pull",
+    "name": "Face Pull (Kabelzug zum Gesicht)",
+    "request_id": "kydon-r9-07-face_pull-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a cable face pull, shown at the end position: rope handle pulled toward the face at eye level, elbows high and wide, hands beside the ears, standing tall in a staggered stance. Equipment: a complete cable tower with a rope attachment at upper chest height. The machine is a complete, simplified, clearly recognizable gym machine in matte black and brushed steel, no logos, readable as a clear silhouette even at small size, hands anatomically correct with five fingers each, joints in natural alignment. Camera: three-quarter front view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_ACC_022_BEINPRESSE": {
+    "los": 1,
+    "nr": 8,
+    "schluessel": "leg_press",
+    "name": "Beinpresse (45°/horizontal)",
+    "request_id": "kydon-r9-08-leg_press-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a 45-degree leg press, shown at the bottom position: knees bent to about 90 degrees, feet flat and shoulder-width on the platform, lower back and hips in contact with the seat, hands holding the side handles. Equipment: a complete 45-degree leg press machine with sled, platform, rails and weight plates. The machine is a complete, simplified, clearly recognizable gym machine in matte black and brushed steel, no logos, readable as a clear silhouette even at small size, hands anatomically correct with five fingers each, joints in natural alignment. Camera: strict side view of the whole machine with the athlete, everything in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_KB_082_GOBLET_SQUAT": {
+    "los": 1,
+    "nr": 9,
+    "schluessel": "EX_KB_082_GOBLET_SQUAT",
+    "name": "Goblet Squat (Kettlebell)",
+    "request_id": "kydon-r9-09-ex_kb_082_goblet_squat-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a kettlebell goblet squat, shown at the bottom position: deep squat with thighs below parallel, torso upright, heels flat, elbows inside the knees, kettlebell held by the horns close to the chest. Equipment: one black cast-iron kettlebell, hands anatomically correct with five fingers each, joints in natural alignment. Camera: three-quarter front view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_ACC_027_LATZUG_ZUR_BRUST": {
+    "los": 1,
+    "nr": 10,
+    "schluessel": "lat_pulldown_wide",
+    "name": "Latzug zur Brust (Lat Pulldown)",
+    "request_id": "kydon-r9-10-lat_pulldown_wide-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a lat pulldown, shown at the bottom of the pull: bar pulled to the upper chest, elbows pointing down and slightly back, chest lifted, thighs under the knee pads, seated upright with a slight lean back. Equipment: a complete lat pulldown machine with seat, knee pads, cable, weight stack and wide bar, pronated grip. The machine is a complete, simplified, clearly recognizable gym machine in matte black and brushed steel, no logos, readable as a clear silhouette even at small size, hands anatomically correct with five fingers each, joints in natural alignment. Camera: side view of the whole machine with the athlete, everything in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_BAR_003_KREUZHEBEN": {
+    "los": 1,
+    "nr": 11,
+    "schluessel": "deadlift",
+    "name": "Kreuzheben (Deadlift, konventionell)",
+    "request_id": "kydon-r9-11-deadlift-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a conventional barbell deadlift, shown at the start position just before the pull: barbell on the floor over the mid-foot, shins angled slightly forward touching the bar, hips lower than shoulders but above the knees, neutral flat back, arms straight just outside the knees. Equipment: Olympic barbell with one large black bumper plate on each side resting on an invisible floor line, fully visible, pronated grip, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_ACC_023_BEINBEUGER_LIEGEND": {
+    "los": 1,
+    "nr": 12,
+    "schluessel": "leg_curl_lying",
+    "name": "Beinbeuger liegend (Lying Leg Curl)",
+    "request_id": "kydon-r9-12-leg_curl_lying-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a lying leg curl, shown at the top of the curl: lying face down on the machine, hips pressed into the pad, knees bent to about 90 degrees with the ankle pad behind the heels, hands holding the front handles. Equipment: a complete lying leg curl machine with bench, leg roller pad and weight stack. The machine is a complete, simplified, clearly recognizable gym machine in matte black and brushed steel, no logos, readable as a clear silhouette even at small size, hands anatomically correct with five fingers each, joints in natural alignment. Camera: strict side view of the whole machine with the athlete, everything in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_ACC_031_TRIZEPSDRUCKEN_AM_KABEL": {
+    "los": 1,
+    "nr": 13,
+    "schluessel": "triceps_pushdown",
+    "name": "Trizepsdrücken am Kabel (Pushdown)",
+    "request_id": "kydon-r9-13-triceps_pushdown-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a cable triceps pushdown, shown at the bottom position: elbows pinned to the sides, forearms pushed down to full elbow extension, upright torso with slight forward lean. Equipment: a complete cable tower with a straight bar attachment at high position. The machine is a complete, simplified, clearly recognizable gym machine in matte black and brushed steel, no logos, readable as a clear silhouette even at small size, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_ACC_032_SEITHEBEN_MIT_KURZHANTELN": {
+    "los": 1,
+    "nr": 14,
+    "schluessel": "lateral_raise",
+    "name": "Seitheben mit Kurzhanteln",
+    "request_id": "kydon-r9-14-lateral_raise-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a dumbbell lateral raise, shown at the top position: both arms raised out to the sides to shoulder height, elbows slightly bent, palms facing down, standing tall. Equipment: two hexagonal black dumbbells, hands anatomically correct with five fingers each, joints in natural alignment. Camera: front view at chest height, full body and both dumbbells in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_BW_042_NORDIC_HAMSTRING_CURL": {
+    "los": 1,
+    "nr": 15,
+    "schluessel": "EX_BW_042_NORDIC_HAMSTRING_CURL",
+    "name": "Nordic Hamstring Curl (nordische Beinbeugung)",
+    "request_id": "kydon-r9-15-ex_bw_042_nordic_hamstring_curl-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a Nordic hamstring curl, shown at the middle of the lowering: kneeling on a black pad with the heels anchored under a padded bar, body straight from knees to head and leaning forward about 45 degrees, hands ready in front of the chest. Equipment: a black kneeling pad and a low padded ankle anchor bar, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_BAR_017_STEP_UP": {
+    "los": 1,
+    "nr": 16,
+    "schluessel": "EX_STR_BAR_017_STEP_UP",
+    "name": "Step-Up (Kurzhantel-Step-Up, alternativ Langhantel)",
+    "request_id": "kydon-r9-16-ex_str_bar_017_step_up-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a dumbbell step-up, shown at the top of the step: one foot on a plyo box with that leg nearly straight, the other foot just leaving the floor line, torso upright, dumbbells hanging at the sides. Equipment: a black plyo box and two hexagonal black dumbbells, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_KB_085_FARMERS_WALK": {
+    "los": 1,
+    "nr": 17,
+    "schluessel": "farmers_walk",
+    "name": "Farmers Walk (Kettlebells/Kurzhanteln)",
+    "request_id": "kydon-r9-17-farmers_walk-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a farmer's walk, shown at walking tall mid-stride: one heavy kettlebell in each hand at the sides, shoulders level, torso upright. Equipment: two black cast-iron kettlebells, hands anatomically correct with five fingers each, joints in natural alignment. Camera: three-quarter front view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_CORE_109_PALLOF_PRESS": {
+    "los": 1,
+    "nr": 18,
+    "schluessel": "EX_CORE_109_PALLOF_PRESS",
+    "name": "Pallof Press (Anti-Rotations-Drücken)",
+    "request_id": "kydon-r9-18-ex_core_109_pallof_press-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a cable Pallof press (anti-rotation), shown at the press-out: standing side-on to the cable in an athletic stance, both hands holding the handle pressed straight out in front of the chest, arms extended, torso square and not rotating. Equipment: a complete cable tower with a single handle at chest height, the cable running sideways to the hands. The machine is a complete, simplified, clearly recognizable gym machine in matte black and brushed steel, no logos, readable as a clear silhouette even at small size, hands anatomically correct with five fingers each, joints in natural alignment. Camera: front view of the athlete with the cable tower at the side, everything in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_CORE_110_DEAD_BUG": {
+    "los": 1,
+    "nr": 19,
+    "schluessel": "EX_CORE_110_DEAD_BUG",
+    "name": "Dead Bug (toter Käfer)",
+    "request_id": "kydon-r9-19-ex_core_110_dead_bug-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a dead bug core exercise, shown at lying on the back: lower back flat, one arm reaching straight overhead and the opposite leg extended just above the floor line, the other arm pointing to the ceiling and the other knee bent at 90 degrees above the hip. Equipment: no equipment, hands anatomically correct with five fingers each, joints in natural alignment. Camera: side view slightly from above, full body in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_BW_044_BURPEE": {
+    "los": 1,
+    "nr": 20,
+    "schluessel": "EX_BW_044_BURPEE",
+    "name": "Burpee",
+    "request_id": "kydon-r9-20-ex_bw_044_burpee-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a burpee, shown at the jump at the top: body fully extended in the air just above the floor line, arms reaching straight overhead, a single clear moment. Equipment: no equipment, hands anatomically correct with five fingers each, joints in natural alignment. Camera: three-quarter front view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_ACC_029_BUTTERFLY_CABLE_FLY": {
+    "los": 2,
+    "nr": 21,
+    "schluessel": "cable_fly",
+    "name": "Butterfly / Cable Fly (Kabel-Fliegende)",
+    "request_id": "kydon-r9-21-cable_fly-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a standing cable fly, shown at the end position: hands brought together in front of the chest with slightly bent elbows, standing between two cable towers in a staggered stance. Equipment: two complete cable towers with single handles. The machine is a complete, simplified, clearly recognizable gym machine in matte black and brushed steel, no logos, readable as a clear silhouette even at small size, hands anatomically correct with five fingers each, joints in natural alignment. Camera: front three-quarter view with both cable towers visible, everything in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_ACC_030_BIZEPSCURL_MIT_KURZHANTELN": {
+    "los": 2,
+    "nr": 22,
+    "schluessel": "db_curl",
+    "name": "Bizepscurl mit Kurzhanteln",
+    "request_id": "kydon-r9-22-db_curl-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a standing dumbbell biceps curl, shown at the top of the curl: both dumbbells curled to shoulder height, elbows close to the torso, upright posture, palms facing up. Equipment: two hexagonal black dumbbells, hands anatomically correct with five fingers each, joints in natural alignment. Camera: three-quarter front view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_BW_034_LIEGESTUTZ": {
+    "los": 2,
+    "nr": 23,
+    "schluessel": "push_up",
+    "name": "Liegestütz (Push-up)",
+    "request_id": "kydon-r9-23-push_up-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a push-up, shown at the bottom position: chest just above the floor line, elbows at about 45 degrees from the torso, hands under the shoulders, body in one straight line from head to heels. Equipment: no equipment, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_CORE_108_AB_WHEEL_ROLLOUT": {
+    "los": 2,
+    "nr": 24,
+    "schluessel": "ab_wheel",
+    "name": "Ab Wheel Rollout (Bauchrad-Rollout)",
+    "request_id": "kydon-r9-24-ab_wheel-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing an ab wheel rollout, shown at the extended position: kneeling, arms straight overhead in line with the body, the wheel rolled far forward, hips extended, core braced, back neutral. Equipment: a black ab wheel with two handles, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_ACC_019_EINARMIGES_KURZHANTEL_RUDERN": {
+    "los": 2,
+    "nr": 25,
+    "schluessel": "db_row",
+    "name": "Einarmiges Kurzhantel-Rudern",
+    "request_id": "kydon-r9-25-db_row-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a one-arm dumbbell row, shown at the top of the row: one knee and one hand on a flat bench, back flat and parallel to the floor, the dumbbell pulled to the hip with the elbow behind the torso. Equipment: a complete flat bench in matte black and one hexagonal black dumbbell, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_ACC_020_SCHULTERDRUCKEN_MIT_KURZHANT": {
+    "los": 2,
+    "nr": 26,
+    "schluessel": "db_shoulder_press",
+    "name": "Schulterdrücken mit Kurzhanteln (stehend/sitzend)",
+    "request_id": "kydon-r9-26-db_shoulder_press-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a seated dumbbell shoulder press, shown at the top position: sitting upright on an upright bench, both dumbbells pressed overhead with straight arms. Equipment: a complete upright bench in matte black and two hexagonal black dumbbells, hands anatomically correct with five fingers each, joints in natural alignment. Camera: three-quarter front view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_KB_078_KETTLEBELL_SWING": {
+    "los": 2,
+    "nr": 27,
+    "schluessel": "kettlebell_swing",
+    "name": "Kettlebell Swing (beidhändig)",
+    "request_id": "kydon-r9-27-kettlebell_swing-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a two-handed kettlebell swing, shown at the top of the swing: hips fully extended, standing tall, arms straight holding the kettlebell at chest height, glutes tight. Equipment: one black cast-iron kettlebell, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_BAR_011_HIP_THRUST_BECKENHEBEN_MIT_L": {
+    "los": 2,
+    "nr": 28,
+    "schluessel": "hip_thrust",
+    "name": "Hip Thrust / Beckenheben mit Langhantel",
+    "request_id": "kydon-r9-28-hip_thrust-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a barbell hip thrust, shown at the top position: upper back resting on the edge of a bench, hips fully extended so the body is straight from shoulders to knees, shins vertical, feet flat, chin tucked, hands holding the bar over the hips. Equipment: a complete low flat bench in matte black and an Olympic barbell with black bumper plates and a black bar pad over the hips, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_BAR_002_FRONTKNIEBEUGE": {
+    "los": 2,
+    "nr": 29,
+    "schluessel": "front_squat",
+    "name": "Frontkniebeuge (Front Squat)",
+    "request_id": "kydon-r9-29-front_squat-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a barbell front squat, shown at the bottom position: thighs at or slightly below parallel, torso upright, barbell resting on the front of the shoulders in a clean front rack, elbows high and pointing forward, heels flat. Equipment: Olympic barbell with one large black bumper plate on each side, fully visible, bar horizontal, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_BW_046_EINBEINIGE_BECKENHEBUNG": {
+    "los": 2,
+    "nr": 30,
+    "schluessel": "EX_BW_046_EINBEINIGE_BECKENHEBUNG",
+    "name": "Einbeinige Beckenhebung (Single-Leg Glute Bridge)",
+    "request_id": "kydon-r9-30-ex_bw_046_einbeinige_beckenhebung-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a single-leg glute bridge, shown at the top position: lying on the back, one foot flat with the knee bent, the other leg extended straight in line with the thigh, hips lifted so shoulders, hips and knee form a straight line, arms on the floor line. Equipment: no equipment, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_ACC_026_KABEL_RUDERN_SITZEND": {
+    "los": 2,
+    "nr": 31,
+    "schluessel": "cable_row",
+    "name": "Kabel-Rudern sitzend (enger Griff)",
+    "request_id": "kydon-r9-31-cable_row-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a seated cable row, shown at the end of the pull: seated upright with feet on the foot plate, close-grip handle pulled to the belly, elbows behind the torso, chest up. Equipment: a complete seated cable row machine with seat, foot plate, cable and close-grip handle. The machine is a complete, simplified, clearly recognizable gym machine in matte black and brushed steel, no logos, readable as a clear silhouette even at small size, hands anatomically correct with five fingers each, joints in natural alignment. Camera: strict side view of the whole machine with the athlete, everything in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_BW_038_INVERTED_ROW_AUSTRALIAN_PULL": {
+    "los": 2,
+    "nr": 32,
+    "schluessel": "EX_BW_038_INVERTED_ROW_AUSTRALIAN_PULL",
+    "name": "Inverted Row / Australian Pull-up (waagerechtes Ziehen)",
+    "request_id": "kydon-r9-32-ex_bw_038_inverted_row_australian_pull-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing an inverted row (Australian pull-up), shown at the top of the pull: hanging under a horizontal bar at hip height, body straight from heels to head, heels on the floor line, chest pulled to the bar, overhand grip. Equipment: a black steel bar on a simple black rack, complete and visible, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_PLYO_052_BOX_JUMP": {
+    "los": 2,
+    "nr": 33,
+    "schluessel": "box_jump",
+    "name": "Box Jump (Kastensprung)",
+    "request_id": "kydon-r9-33-box_jump-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a box jump, shown at the landing: both feet on top of a plyo box in a quarter squat, knees over toes, arms forward for balance. Equipment: a black plyo box, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_SPD_089_SLED_PUSH_PROWLER_PUSH": {
+    "los": 2,
+    "nr": 34,
+    "schluessel": "EX_SPD_089_SLED_PUSH_PROWLER_PUSH",
+    "name": "Sled Push / Prowler Push",
+    "request_id": "kydon-r9-34-ex_spd_089_sled_push_prowler_push-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a sled push (prowler push), shown at a driving step: strong forward lean, arms extended holding the upright poles, one knee driving forward. Equipment: a complete black steel push sled with two upright poles and weight plates, no logos, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_CORE_111_BIRD_DOG": {
+    "los": 2,
+    "nr": 35,
+    "schluessel": "EX_CORE_111_BIRD_DOG",
+    "name": "Bird Dog",
+    "request_id": "kydon-r9-35-ex_core_111_bird_dog-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a bird dog, shown at on hands and knees: one arm reaching straight forward and the opposite leg extended straight back, both level with the torso, back flat. Equipment: no equipment, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_MOB_106_AKTIVE_BEINSCHWINGEN": {
+    "los": 2,
+    "nr": 36,
+    "schluessel": "EX_MOB_106_AKTIVE_BEINSCHWINGEN",
+    "name": "Aktive Beinschwingen (Leg Swings, sagittal & lateral)",
+    "request_id": "kydon-r9-36-ex_mob_106_aktive_beinschwingen-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a dynamic front leg swing, shown at the top of the swing: standing on one leg, the other leg swung forward to about hip height with a straight knee, one hand lightly on a black wall-mounted support rail for balance. Equipment: a short black support rail, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_BAR_014_PAUSEN_KNIEBEUGE": {
+    "los": 2,
+    "nr": 37,
+    "schluessel": "EX_STR_BAR_014_PAUSEN_KNIEBEUGE",
+    "name": "Pausen-Kniebeuge (Pause Squat)",
+    "request_id": "kydon-r9-37-ex_str_bar_014_pausen_kniebeuge-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a barbell pause squat, shown at the paused bottom position: thighs parallel to the floor line, torso inclined about 40 degrees with a neutral back, knees over the toes, heels flat, barbell high on the upper back. Equipment: Olympic barbell with one large black bumper plate on each side, fully visible, bar horizontal, closed grip, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_OLY_076_FRONT_SQUAT_THRUSTER": {
+    "los": 2,
+    "nr": 38,
+    "schluessel": "EX_OLY_076_FRONT_SQUAT_THRUSTER",
+    "name": "Front Squat → Thruster (Kurzhantel/Langhantel)",
+    "request_id": "kydon-r9-38-ex_oly_076_front_squat_thruster-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a barbell thruster, shown at the top of the drive: standing fully extended, barbell pressed overhead with straight arms, bar over the mid-foot. Equipment: Olympic barbell with one black bumper plate on each side, fully visible, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_BW_049_SEITSTUTZ": {
+    "los": 2,
+    "nr": 39,
+    "schluessel": "EX_BW_049_SEITSTUTZ",
+    "name": "Seitstütz (Side Plank)",
+    "request_id": "kydon-r9-39-ex_bw_049_seitstutz-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a side plank, shown at on one forearm with the elbow under the shoulder, feet stacked, body in one straight line, the top arm resting on the hip. Equipment: no equipment, hands anatomically correct with five fingers each, joints in natural alignment. Camera: front view of the athlete in side plank, full body in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_MOB_097_WORLD_S_GREATEST_STRETCH": {
+    "los": 2,
+    "nr": 40,
+    "schluessel": "EX_MOB_097_WORLD_S_GREATEST_STRETCH",
+    "name": "World's Greatest Stretch (Komplex-Hüftmobilisierung)",
+    "request_id": "kydon-r9-40-ex_mob_097_world_s_greatest_stretch-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing the world's greatest stretch, shown at a deep forward lunge with the back knee off the floor line, the inside hand on the floor beside the front foot, the other arm rotated and reaching straight up to the ceiling, chest opened to the side. Equipment: no equipment, hands anatomically correct with five fingers each, joints in natural alignment. Camera: three-quarter front view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_MOB_105_BAND_SHOULDER_DISLOCATE": {
+    "los": 2,
+    "nr": 41,
+    "schluessel": "EX_MOB_105_BAND_SHOULDER_DISLOCATE",
+    "name": "Band Shoulder Pass-Through (Schulter-Mobilisierung mit Band, vormals Dislocate)",
+    "request_id": "kydon-r9-41-ex_mob_105_band_shoulder_dislocate-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a resistance band shoulder pass-through, shown at standing tall with a wide grip on a band held straight overhead, arms fully extended. Equipment: one plain black resistance band, hands anatomically correct with five fingers each, joints in natural alignment. Camera: front view at chest height, full body in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_BAR_009_SUMO_KREUZHEBEN": {
+    "los": 3,
+    "nr": 42,
+    "schluessel": "sumo_deadlift",
+    "name": "Sumo-Kreuzheben",
+    "request_id": "kydon-r9-42-sumo_deadlift-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a sumo deadlift, shown at the start position: very wide stance with toes turned out, hands gripping the bar inside the knees, hips low, torso upright, arms straight, barbell on the floor line. Equipment: Olympic barbell with one large black bumper plate on each side, fully visible, hands anatomically correct with five fingers each, joints in natural alignment. Camera: front three-quarter view at hip height, full body and full barbell in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_BW_048_HOLLOW_BODY_HOLD": {
+    "los": 3,
+    "nr": 43,
+    "schluessel": "EX_BW_048_HOLLOW_BODY_HOLD",
+    "name": "Hollow Body Hold",
+    "request_id": "kydon-r9-43-ex_bw_048_hollow_body_hold-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a hollow body hold, shown at lying on the back: lower back pressed down, shoulders and straight legs lifted slightly above the floor line, arms extended overhead, body forming a shallow banana shape. Equipment: no equipment, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_PLYO_061_PLYO_LIEGESTUTZ": {
+    "los": 3,
+    "nr": 44,
+    "schluessel": "EX_PLYO_061_PLYO_LIEGESTUTZ",
+    "name": "Plyo-Liegestütz (Plyometric Push-up)",
+    "request_id": "kydon-r9-44-ex_plyo_061_plyo_liegestutz-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a plyometric push-up, shown at the flight phase: body straight and pushed up into the air with the hands just off the floor line, palms open. Equipment: no equipment, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_PLYO_062_MEDIZINBALL_UBERKOPF_WURF_NA": {
+    "los": 3,
+    "nr": 45,
+    "schluessel": "EX_PLYO_062_MEDIZINBALL_UBERKOPF_WURF_NA",
+    "name": "Medizinball-Überkopf-Wurf nach vorn (Overhead Slam Throw)",
+    "request_id": "kydon-r9-45-ex_plyo_062_medizinball_uberkopf_wurf_na-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing an overhead medicine ball throw, shown at the wind-up: standing in a staggered stance, medicine ball held overhead with both hands behind the head, body slightly arched like a bow. Equipment: one black medicine ball, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_PLYO_063_MEDIZINBALL_ROTATIONSWURF_SE": {
+    "los": 3,
+    "nr": 46,
+    "schluessel": "EX_PLYO_063_MEDIZINBALL_ROTATIONSWURF_SE",
+    "name": "Medizinball-Rotationswurf seitlich (Rotational Scoop Toss)",
+    "request_id": "kydon-r9-46-ex_plyo_063_medizinball_rotationswurf_se-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a rotational medicine ball scoop toss, shown at the loading phase: athletic stance side-on, hips and torso rotated away, medicine ball held at hip height on the back side, arms almost straight. Equipment: one black medicine ball, hands anatomically correct with five fingers each, joints in natural alignment. Camera: three-quarter front view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_PLYO_064_SEILSPRINGEN": {
+    "los": 3,
+    "nr": 47,
+    "schluessel": "EX_PLYO_064_SEILSPRINGEN",
+    "name": "Seilspringen (Jump Rope / Double Unders)",
+    "request_id": "kydon-r9-47-ex_plyo_064_seilspringen-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing jumping rope, shown at the flight phase: feet just above the floor line, knees softly bent, the rope passing under the feet, elbows close to the sides. Equipment: a plain black jump rope with black handles, hands anatomically correct with five fingers each, joints in natural alignment. Camera: three-quarter front view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_OLY_070_HANG_POWER_CLEAN": {
+    "los": 3,
+    "nr": 48,
+    "schluessel": "EX_OLY_070_HANG_POWER_CLEAN",
+    "name": "Hang Power Clean (Hängendes Power-Umsetzen)",
+    "request_id": "kydon-r9-48-ex_oly_070_hang_power_clean-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a hang power clean, shown at the catch: barbell received in the front rack on the shoulders, elbows high and forward, knees and hips slightly bent in a quarter squat. Equipment: Olympic barbell with one large black bumper plate on each side, fully visible, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_KB_081_TURKISH_GET_UP": {
+    "los": 3,
+    "nr": 49,
+    "schluessel": "EX_KB_081_TURKISH_GET_UP",
+    "name": "Turkish Get-Up (TGU)",
+    "request_id": "kydon-r9-49-ex_kb_081_turkish_get_up-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a Turkish get-up, shown at the tall sit phase: seated on the floor line, supported on one straight arm, the other arm holding the kettlebell straight up overhead with eyes on the bell, one knee bent. Equipment: one black cast-iron kettlebell, hands anatomically correct with five fingers each, joints in natural alignment. Camera: three-quarter front view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_SPD_090_5_10_5_SHUTTLE_RUN": {
+    "los": 3,
+    "nr": 50,
+    "schluessel": "EX_SPD_090_5_10_5_SHUTTLE_RUN",
+    "name": "5-10-5 Shuttle Run (Pro-Agility)",
+    "request_id": "kydon-r9-50-ex_spd_090_5_10_5_shuttle_run-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a 5-10-5 pro agility shuttle, shown at the change of direction: low athletic side shuffle position, outside foot planted wide, hips low, one hand reaching down toward the floor line. Equipment: no equipment, hands anatomically correct with five fingers each, joints in natural alignment. Camera: front view at hip height, full body in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_MOB_102_COUCH_STRETCH": {
+    "los": 3,
+    "nr": 51,
+    "schluessel": "EX_MOB_102_COUCH_STRETCH",
+    "name": "Couch Stretch (Hüftbeuger-/Quadrizeps-Dehnung)",
+    "request_id": "kydon-r9-51-ex_mob_102_couch_stretch-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a couch stretch (hip flexor stretch), shown at the back knee on a black pad close to a bench, the rear shin resting up against the bench, the front foot flat ahead with the knee at 90 degrees, torso upright, hands on the front knee. Equipment: a black flat bench and a black kneeling pad, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_CORE_113_LANDMINE_ROTATION": {
+    "los": 3,
+    "nr": 52,
+    "schluessel": "EX_CORE_113_LANDMINE_ROTATION",
+    "name": "Landmine Rotation (Kreuzhebel-Rotation)",
+    "request_id": "kydon-r9-52-ex_core_113_landmine_rotation-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a landmine rotation, shown at the end of the rotation: athletic stance, arms straight, holding the free end of a barbell anchored in a landmine at one side of the hips, torso rotated. Equipment: an Olympic barbell with one black plate on the free end and a black landmine base at the other end, fully visible, hands anatomically correct with five fingers each, joints in natural alignment. Camera: three-quarter front view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_COND_122_BATTLE_ROPES": {
+    "los": 3,
+    "nr": 53,
+    "schluessel": "EX_COND_122_BATTLE_ROPES",
+    "name": "Battle Ropes (Schlachtseile)",
+    "request_id": "kydon-r9-53-ex_cond_122_battle_ropes-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing battle rope waves, shown at an athletic half squat, both arms lifted at the top of a double wave, the ropes forming a clear wave in front of the athlete. Equipment: two thick black battle ropes, the near ends in the hands, the ropes trailing out of frame, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_COND_123_WALL_BALLS": {
+    "los": 3,
+    "nr": 54,
+    "schluessel": "EX_COND_123_WALL_BALLS",
+    "name": "Wall Balls (Kurzhantel-Ball-Würfe an die Wand)",
+    "request_id": "kydon-r9-54-ex_cond_123_wall_balls-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a wall ball throw, shown at the release: standing fully extended on the toes, arms reaching up, the ball just leaving the hands above the head. Equipment: one black medicine ball, no wall, no target, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_COND_126_BOX_STEP_OVERS": {
+    "los": 3,
+    "nr": 55,
+    "schluessel": "EX_COND_126_BOX_STEP_OVERS",
+    "name": "Box Step-Overs (Kasten-Übersteige mit Gewicht)",
+    "request_id": "kydon-r9-55-ex_cond_126_box_step_overs-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a dumbbell box step-over, shown at standing tall on top of a plyo box with both feet, dumbbells hanging at the sides, about to step down the far side. Equipment: a black plyo box and two hexagonal black dumbbells, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_BW_043_BULGARISCHE_SPLIT_KNIEBEUGE": {
+    "los": 3,
+    "nr": 56,
+    "schluessel": "bulgarian_split_squat",
+    "name": "Bulgarische Split-Kniebeuge (Bulgarian Split Squat)",
+    "request_id": "kydon-r9-56-bulgarian_split_squat-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a dumbbell Bulgarian split squat, shown at the bottom position: rear foot laces-down on a flat bench, front shin nearly vertical, front thigh parallel to the floor line, torso upright, dumbbells hanging at the sides. Equipment: a complete flat bench in matte black and two hexagonal black dumbbells, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_CORE_115_SUITCASE_CARRY": {
+    "los": 3,
+    "nr": 57,
+    "schluessel": "EX_CORE_115_SUITCASE_CARRY",
+    "name": "Suitcase Carry (einseitiges Tragen)",
+    "request_id": "kydon-r9-57-ex_core_115_suitcase_carry-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a suitcase carry, shown at walking tall mid-stride with one heavy kettlebell in one hand only, shoulders level, torso upright and not leaning. Equipment: one black cast-iron kettlebell, hands anatomically correct with five fingers each, joints in natural alignment. Camera: three-quarter front view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_BAR_010_GOOD_MORNING": {
+    "los": 3,
+    "nr": 58,
+    "schluessel": "EX_STR_BAR_010_GOOD_MORNING",
+    "name": "Good Morning",
+    "request_id": "kydon-r9-58-ex_str_bar_010_good_morning-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a barbell good morning, shown at the bottom of the hinge: barbell on the upper back, hips pushed back, knees softly bent, torso nearly parallel to the floor line with a neutral flat back. Equipment: Olympic barbell with one black bumper plate on each side, fully visible, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_MOB_098_TIEFE_HOCKEN_HALTEPOSITION": {
+    "los": 3,
+    "nr": 59,
+    "schluessel": "EX_MOB_098_TIEFE_HOCKEN_HALTEPOSITION",
+    "name": "Tiefe Hocken-Halteposition (Deep Squat Hold)",
+    "request_id": "kydon-r9-59-ex_mob_098_tiefe_hocken_halteposition-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a deep squat hold, shown at a relaxed deep squat: hips low between the heels, heels flat, torso upright, elbows inside the knees with hands together in front of the chest. Equipment: no equipment, hands anatomically correct with five fingers each, joints in natural alignment. Camera: three-quarter front view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_MOB_101_OPEN_BOOK": {
+    "los": 3,
+    "nr": 60,
+    "schluessel": "EX_MOB_101_OPEN_BOOK",
+    "name": "Open Book (Brustwirbelsäulen-Rotation)",
+    "request_id": "kydon-r9-60-ex_mob_101_open_book-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing an open book thoracic rotation, shown at lying on the side with knees bent and stacked, the bottom arm straight forward on the floor line, the top arm opened across to the other side with the chest rotated toward the ceiling. Equipment: no equipment, hands anatomically correct with five fingers each, joints in natural alignment. Camera: view from slightly above, full body in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_ACC_021_GOBLET_SQUAT": {
+    "los": 3,
+    "nr": 61,
+    "schluessel": "EX_STR_ACC_021_GOBLET_SQUAT",
+    "name": "Goblet Squat (Kurzhantel/Kettlebell)",
+    "request_id": "kydon-r9-61-ex_str_acc_021_goblet_squat-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a dumbbell goblet squat, shown at the bottom position: deep squat with thighs below parallel, torso upright, heels flat, one dumbbell held vertically by one end close to the chest. Equipment: one hexagonal black dumbbell, hands anatomically correct with five fingers each, joints in natural alignment. Camera: three-quarter front view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_MOB_100_SPRUNGGELENK_DORSALFLEXIONS_": {
+    "los": 3,
+    "nr": 62,
+    "schluessel": "EX_MOB_100_SPRUNGGELENK_DORSALFLEXIONS_",
+    "name": "Sprunggelenk-Dorsalflexions-Mobilisierung (Knee-to-Wall)",
+    "request_id": "kydon-r9-62-ex_mob_100_sprunggelenk_dorsalflexions_-01",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a knee-to-wall ankle dorsiflexion mobilization, shown at half-kneeling: front foot flat, the front knee pushed forward well past the toes with the heel down, hands on the front knee. Equipment: a black kneeling pad, no wall, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_BAR_004_RUMANISCHES_KREUZHEBEN": {
+    "los": 1,
+    "nr": 0,
+    "schluessel": "romanian_deadlift",
+    "name": "Rumänisches Kreuzheben (RDL), R9-Fassung",
+    "request_id": "kydon-r9-00-romanian_deadlift-02",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a barbell Romanian deadlift (hip hinge), shown at the bottom of the hip hinge: hips pushed far back behind the heels, shins almost vertical, knees only softly bent (about 15 to 20 degrees), torso hinged forward so the flat back is only about 30 to 40 degrees above horizontal, long neutral spine from tailbone to head, arms straight and vertical below the shoulders, the bar a hand width below the kneecaps in light contact with the shins. Clearly a hip hinge and not a conventional deadlift: the bar is far above the floor and the hips are high. Equipment: Olympic barbell with one large black bumper plate on each side, fully visible, bar horizontal, pronated overhand grip just outside the thighs, hands anatomically correct with five fingers each, joints in natural alignment. Camera: strict 90-degree side profile at hip height so the hip angle, flat back and bar path are unmistakable, full body and full barbell in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects."
+  },
+  "EX_STR_BAR_005_BANKDRUCKEN#2": {
+    "los": 1,
+    "nr": 2,
+    "schluessel": "bench_press",
+    "name": "Bankdrücken (Bench Press)",
+    "request_id": "kydon-r9-02-bench_press-02",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a barbell bench press, shown at the bottom position: the bar resting lightly on the lower chest at the nipple line (not over the neck or face), forearms vertical directly under the bar, elbows below the bar and about 60 degrees from the torso, shoulder blades retracted, feet flat on the floor. Equipment: complete flat bench in matte black with steel frame and an Olympic barbell with one large black bumper plate on each side, fully visible, closed grip, hands anatomically correct with five fingers each, joints in natural alignment. Camera: strict 90-degree side view at bench height so the bar touching the lower chest is unmistakable, full body, bench and barbell in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects.",
+    "korrektur": true
+  },
+  "EX_STR_BAR_006_VORGEBEUGTES_RUDERN#2": {
+    "los": 1,
+    "nr": 6,
+    "schluessel": "barbell_row",
+    "name": "Vorgebeugtes Rudern (Bent-Over Row)",
+    "request_id": "kydon-r9-06-barbell_row-02",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a barbell bent-over row, shown at the top of the pull: torso hinged forward to about 40 degrees above horizontal with a flat back, knees softly bent, the barbell pulled all the way up so it touches the lower ribs, elbows bent to about 90 degrees and driven up behind the back, the bar clearly far above the knees and close to the body. Equipment: Olympic barbell with one black bumper plate on each side, fully visible, pronated grip, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects.",
+    "korrektur": true
+  },
+  "EX_STR_ACC_023_BEINBEUGER_LIEGEND#2": {
+    "los": 1,
+    "nr": 12,
+    "schluessel": "leg_curl_lying",
+    "name": "Beinbeuger liegend (Lying Leg Curl)",
+    "request_id": "kydon-r9-12-leg_curl_lying-02",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a lying leg curl, shown at the top of the curl: lying face down on the machine, hips pressed into the pad, knees bent to 90 degrees so the lower legs point straight up to the ceiling, the padded roller resting on the back of the lower legs just above the heels, hands holding the front handles. Equipment: a complete lying leg curl machine with bench, leg roller pad and weight stack. The machine is a complete, simplified, clearly recognizable gym machine in matte black and brushed steel, no logos, readable as a clear silhouette even at small size, hands anatomically correct with five fingers each, joints in natural alignment. Camera: strict side view of the whole machine with the athlete, everything in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects.",
+    "korrektur": true
+  },
+  "EX_STR_ACC_031_TRIZEPSDRUCKEN_AM_KABEL#2": {
+    "los": 1,
+    "nr": 13,
+    "schluessel": "triceps_pushdown",
+    "name": "Trizepsdrücken am Kabel (Pushdown)",
+    "request_id": "kydon-r9-13-triceps_pushdown-02",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a cable triceps pushdown, shown at the bottom position: standing close in front of the cable tower facing it, both hands holding the straight bar attachment at thigh level, the cable running straight up from the bar to the high pulley, elbows pinned to the sides, arms fully extended, upright torso with slight forward lean. Equipment: a complete cable tower with a high pulley; the straight bar attachment is held in both hands and connected to the cable. The machine is a complete, simplified, clearly recognizable gym machine in matte black and brushed steel, no logos, readable as a clear silhouette even at small size, hands anatomically correct with five fingers each, joints in natural alignment. Camera: clean side view at hip height, full body and all equipment in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects.",
+    "korrektur": true
+  },
+  "EX_STR_ACC_032_SEITHEBEN_MIT_KURZHANTELN#2": {
+    "los": 1,
+    "nr": 14,
+    "schluessel": "lateral_raise",
+    "name": "Seitheben mit Kurzhanteln",
+    "request_id": "kydon-r9-14-lateral_raise-02",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a dumbbell lateral raise, shown at the top position: both arms raised out to the sides to exactly shoulder height, arms nearly straight and horizontal with only a slight bend in the elbows, the dumbbells level with the shoulders and not above the head, palms facing the floor, standing tall. Equipment: two hexagonal black dumbbells, hands anatomically correct with five fingers each, joints in natural alignment. Camera: front view at chest height, full body and both dumbbells in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects.",
+    "korrektur": true
+  },
+  "EX_STR_BAR_005_BANKDRUCKEN#3": {
+    "los": 1,
+    "nr": 2,
+    "schluessel": "bench_press",
+    "name": "Bankdrücken (Bench Press)",
+    "request_id": "kydon-r9-02-bench_press-03",
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a barbell bench press, shown at the bottom position: the bar touching the middle of the chest at the nipple line, clearly below the shoulders and far from the neck and face, forearms vertical directly under the bar, elbows below the bench line and about 60 degrees from the torso, shoulder blades retracted, feet flat on the floor. Equipment: a plain flat bench in matte black without any rack, uprights or J-hooks, and an Olympic barbell with one large black bumper plate on each side, fully visible, closed grip, hands anatomically correct with five fingers each, joints in natural alignment. Camera: strict 90-degree side view at bench height, full body, bench and barbell in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no glow or neon outline, no decorative effects.",
+    "korrektur": true
+  }
+}

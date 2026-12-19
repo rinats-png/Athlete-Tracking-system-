@@ -70,6 +70,9 @@
   :root:not([data-theme="light"]) {
     --kt-track: rgb(247 251 248 / 0.065);
     --kt-groove-in: rgb(0 0 0 / 0.50);
+    /* R9: dunkle Athleten und Geräte auf dunklem Glas — ein schwacher, runder
+       Lichthof hinter dem Motiv, der zum Rand hin ganz ausläuft (keine Kante). */
+    --cutout-glow: radial-gradient(closest-side, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.05) 62%, transparent);
     --kt-groove-out: rgb(255 255 255 / 0.075);
     --kt-arc-shadow: rgb(0 0 0 / 0.38);
     --kt-sheen: #FFF7DC;
@@ -108,6 +111,9 @@
 
 :root[data-theme="dark"],
 .scope-dark {
+  /* R9: dunkle Athleten und Geräte auf dunklem Glas — ein schwacher, runder
+     Lichthof hinter dem Motiv, der zum Rand hin ganz ausläuft (keine Kante). */
+  --cutout-glow: radial-gradient(closest-side, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.05) 62%, transparent);
   --kt-track: rgb(247 251 248 / 0.065);
   --kt-groove-in: rgb(0 0 0 / 0.50);
   --kt-groove-out: rgb(255 255 255 / 0.075);
@@ -200,10 +206,11 @@
    beiden Modi als dunkle Bildkachel mit runden Ecken. Freigestellte Fotos
    (`data-cutout`, transparenter Grund) stehen ohne Kachel frei auf dem
    Material; der Vorrang (!important) übertrumpft auch `object-cover` aus den
-   Hilfsklassen der Listen. */
+   Hilfsklassen der Listen. Im Dunkelmodus liegt hinter dem Motiv der
+   Lichthof `--cutout-glow` — auf dem Hintergrund, nicht auf dem Athleten. */
 .kt-photo { object-fit: cover; }
 img[data-cutout] {
-  object-fit: contain !important; background: transparent !important;
+  object-fit: contain !important; background: var(--cutout-glow, transparent) !important;
   filter: none !important; mix-blend-mode: normal !important;
   -webkit-mask-image: none !important; mask-image: none !important;
 }

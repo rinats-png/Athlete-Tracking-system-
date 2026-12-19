@@ -5,6 +5,7 @@ import { PACE_RULES, PACE_SOURCES, type RiegelGroup } from '@/data/paceRules'
 import { formatMinSec, formatTarget, parseRunTarget, parseTarget, type RunTargetMode, type TargetUnit } from '@/domain/targetPace'
 import type { SheetPart, StartKind } from '@/domain/trainingStart'
 import { cn } from '@/lib/utils'
+import { DecimalInput } from '@/components/ui/DecimalInput'
 
 /**
  * Einstellungsblatt vor dem Start (docs/training-starten.md, A3): höchstens
@@ -110,7 +111,7 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
                     {p.load && (
                       <label className="text-[12px]">
                         <span className="label-tag">{t('setlog.f.weightKg')}</span>
-                        <input type="number" inputMode="decimal" min={0} max={1000} step={0.5} value={p.weightKg ?? ''} onChange={(e) => setPart(i, 'weightKg', e.target.value)} data-testid={`start-sheet-weight-${p.part}`} className={input} />
+                        <DecimalInput value={p.weightKg} onValue={(x) => setPart(i, 'weightKg', x == null ? '' : String(x))} data-testid={`start-sheet-weight-${p.part}`} className={input} />
                       </label>
                     )}
                     <label className="text-[12px]">
