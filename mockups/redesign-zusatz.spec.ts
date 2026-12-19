@@ -105,6 +105,26 @@ for (const t of ['light', 'dark'] as const) {
       await page.getByTestId('evidence-open').first().click()
       await page.getByTestId('evidence-drawer').waitFor()
     })
+    // Vergessene Einheit: nach 5 h ohne Tipp gesichert, mit Hinweis.
+    await snap('ForgottenNotice und DataLoadNotice', 'vergessene-einheit', async () => {
+      const H = 3600_000
+      await page.evaluate((h) => localStorage.setItem('kydon.workout.active.v1', JSON.stringify({ v: 1, kind: 'plan', title: 'Rad lang', path: '/plan/heute?s=x&d=2026-10-28', pausedMs: 0, pausedAt: null, restEnd: null, data: null, startedAt: Date.now() - 5 * h - 60_000, lastActiveAt: Date.now() - 5 * h - 60_000, plannedMin: 240 })), H)
+      await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
+      await page.getByTestId('forgotten-notice').waitFor()
+    })
+    // Ein kaputter Tagebucheintrag im Bestand: er fällt weg, der Hinweis sagt es.
+    await snap('ForgottenNotice und DataLoadNotice', 'bestand-teilweise', async () => {
+      await page.evaluate(() => {
+        const d = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+        d.athletes[0].diary = [...d.athletes[0].diary, { id: 'kaputt', day: 'kein Datum' }]
+        localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+      })
+      await page.goto('/', { waitUntil: 'domcontentloaded' })
+      await page.getByTestId('data-load-notice').waitFor()
+      await page.getByTestId('data-load-notice').scrollIntoViewIfNeeded()
+    })
+    await openDemo(page)
+    await theme(page, t)
     await snap('BillingProvider, Gate und CoachPlanPanel', 'plan-pruefung', async () => {
       await page.goto('/plan/pruefung', { waitUntil: 'domcontentloaded' })
       await settle(page)
