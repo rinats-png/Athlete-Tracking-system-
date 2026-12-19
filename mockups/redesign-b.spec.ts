@@ -74,6 +74,7 @@ for (const theme of ['light', 'dark'] as const) {
     if (id.assessment) {
       routes.push(['diagnostik-detail', `/diagnostik/${id.assessment}`])
       routes.push(['diagnostik-abschluss', `/diagnostik/${id.assessment}/abschluss`])
+      routes.push(['bericht-termin', `/bericht/${id.assessment}`])
     }
     for (const [name, path] of routes) {
       if (ONLY.length && !ONLY.some((o) => name.includes(o))) continue
