@@ -139,21 +139,36 @@ test.describe('Bericht', () => {
     await expect(page.getByText('Messwerte').first()).toBeVisible()
 
     /*
-     * Der Bericht folgt der gewählten Fassung.
+     * Gedruckt wird immer hell (Entscheidung des Auftraggebers, R6 Punkt 8).
      *
-     * Bis hierher wurde er im Druck auf Reinweiss gezogen — auch aus dem
-     * Dunkelmodus. Gut gemeint, aber es hatte eine Folge, die niemand wollte:
-     * die helle und die dunkle Fassung ergaben DASSELBE Dokument. Zwei
-     * Themes, ein Ergebnis. Jetzt bleibt jede Fassung sie selbst; der Hinweis
-     * am Druckknopf sagt, dass sich für Papier die helle lohnt.
+     * Früher blieb die dunkle Fassung im Druck dunkel. Jetzt steht jeder
+     * Ausdruck und jedes PDF auf Papierweiss mit Ink-Schrift — egal, ob die
+     * App hell, dunkel oder nach dem System läuft. Geprüft in allen drei
+     * Wegen zur dunklen Fassung: Systemeinstellung, manuelle Wahl, und die
+     * helle Wahl als Gegenprobe.
      */
-    // Die Prüfläufe starten im Dunkelmodus — also zuerst diese Fassung.
-    const dunkel = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
-    expect(dunkel, 'die dunkle Fassung bleibt dunkel').not.toBe('rgb(255, 255, 255)')
+    const farben = () =>
+      page.evaluate(() => ({
+        grund: getComputedStyle(document.body).backgroundColor,
+        schrift: getComputedStyle(document.body).color,
+      }))
+
+    await page.emulateMedia({ media: 'print', colorScheme: 'dark' })
+    await page.evaluate(() => document.documentElement.removeAttribute('data-theme'))
+    expect((await farben()).grund, 'System dunkel: Druck auf Weiss').toBe('rgb(255, 255, 255)')
+    expect((await farben()).schrift, 'System dunkel: Schrift Ink').toBe('rgb(15, 23, 42)')
+
+    await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'))
+    expect((await farben()).grund, 'dunkle Wahl: Druck auf Weiss').toBe('rgb(255, 255, 255)')
+    expect((await farben()).schrift, 'dunkle Wahl: Schrift Ink').toBe('rgb(15, 23, 42)')
 
     await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'))
-    const hell = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
-    expect(hell, 'die helle Fassung druckt auf Weiss').toBe('rgb(255, 255, 255)')
+    expect((await farben()).grund, 'helle Wahl: Druck auf Weiss').toBe('rgb(255, 255, 255)')
+
+    // Am Bildschirm bleibt die dunkle Fassung dunkel — der Druck ändert sie nicht.
+    await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'))
+    await page.emulateMedia({ media: 'screen' })
+    expect((await farben()).grund, 'Bildschirm dunkel bleibt dunkel').not.toBe('rgb(255, 255, 255)')
   })
 })
 

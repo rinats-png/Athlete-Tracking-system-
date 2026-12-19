@@ -904,7 +904,7 @@
     "formulas": "Origin of the calculated values",
     "formulaSource": "Source: {{source}}.",
     "formulaProvisional": "Provisional: defined by this app, not a published formula.",
-    "themeHint": "The report follows the chosen appearance: dark stays dark, light stays light. For paper, the light version is worth it — it saves toner and reads better on white."
+    "themeHint": "On screen the report follows the chosen appearance. Printed and as a PDF it always sits on a light background — it saves ink and reads best on paper."
   },
   "analysis": {
     "title": "Analysis",

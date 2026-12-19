@@ -904,7 +904,7 @@
     "formulas": "Origen de los valores calculados",
     "formulaSource": "Fuente: {{source}}.",
     "formulaProvisional": "Provisional: definido por esta app, no una fórmula publicada.",
-    "themeHint": "El informe sigue la apariencia elegida: oscuro sigue oscuro, claro sigue claro. Para papel merece la pena la versión clara — ahorra tóner y se lee mejor sobre blanco."
+    "themeHint": "En pantalla, el informe sigue la apariencia elegida. Impreso y en PDF siempre va sobre fondo claro — ahorra tinta y se lee mejor en papel."
   },
   "analysis": {
     "title": "Análisis",

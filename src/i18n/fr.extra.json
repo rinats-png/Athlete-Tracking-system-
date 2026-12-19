@@ -904,7 +904,7 @@
     "formulas": "Origine des valeurs calculées",
     "formulaSource": "Source : {{source}}.",
     "formulaProvisional": "Provisoire : défini par cette app, pas une formule publiée.",
-    "themeHint": "Le rapport suit l'apparence choisie : sombre reste sombre, clair reste clair. Pour le papier, la version claire vaut la peine — elle économise le toner et se lit mieux sur blanc."
+    "themeHint": "À l'écran, le rapport suit l'apparence choisie. Imprimé et en PDF, il est toujours sur fond clair — cela économise l'encre et se lit mieux sur papier."
   },
   "analysis": {
     "title": "Analyse",

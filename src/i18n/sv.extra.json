@@ -904,7 +904,7 @@
     "formulas": "De beräknade värdenas ursprung",
     "formulaSource": "Källa: {{source}}.",
     "formulaProvisional": "Preliminär: definierad av appen, ingen publicerad formel.",
-    "themeHint": "Rapporten följer valt utseende: mörkt förblir mörkt, ljust förblir ljust. För papper lönar sig den ljusa versionen — den sparar toner och läses bättre på vitt."
+    "themeHint": "På skärmen följer rapporten valt utseende. Utskriven och som PDF har den alltid ljus bakgrund — det sparar bläck och läses bäst på papper."
   },
   "analysis": {
     "title": "Analys",

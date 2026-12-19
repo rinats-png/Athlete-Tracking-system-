@@ -830,109 +830,7 @@ h1.font-display, h2.font-display { letter-spacing: -0.02em; }
 :root[data-theme="dark"] .only-light { display: none; }
 :root[data-theme="dark"] .only-dark { display: block; }
 
-/* --- Druck -------------------------------------------------------------- */
-
-/*
- * Der Bericht wird über die Druckfunktion des Browsers zu PDF. Das ersetzt
- * eine PDF-Bibliothek vollständig: Seitenumbruch, Schriftbild und
- * Textauswahl kommen von der Engine des Systems, nicht aus nachgebautem
- * Code — und der Bericht bleibt am Bildschirm dieselbe Seite.
- *
- * Erzwungen wird hier ausschliesslich Helligkeit und Kontrast: ein Bericht,
- * der im Dunkelmodus gedruckt wird, verbraucht eine Tonerpatrone und ist
- * schlechter lesbar als das Original.
- */
-@media print {
-  /*
-   * DIE HELLE FASSUNG behält ihre eigenen Farben.
-   *
-   * Bis hierher wurde sie auf Reinweiss und Reinschwarz gezwungen. Das war
-   * gut gemeint — maximaler Kontrast auf Papier —, hatte aber zwei Folgen:
-   * der Bericht sah aus wie ein beliebiger Ausdruck, und die dunkle Fassung
-   * sah GENAUSO aus, weil beide auf dasselbe Weiss gezogen wurden. Zwei
-   * Themes, ein Ergebnis.
-   *
-   * Jetzt bleibt Mondstein Mondstein: Deep Brown auf Papierweiss. Der Grund
-   * wird auf reines Weiss gehoben (Toner sparen, kein Vollflächendruck), die
-   * Schrift bleibt die des Systems und liegt mit 13,9:1 weit über der
-   * Anforderung.
-   */
-  :root:not([data-theme='dark']) {
-    --plane: #ffffff;
-    --surface: #ffffff;
-    --surface-raised: #ffffff;
-    --surface-sunken: #eef5f3;
-  }
-
-  /*
-   * DIE DUNKLE FASSUNG bleibt dunkel.
-   *
-   * Ein PDF wird heute meist gelesen und nicht gedruckt, und wer im
-   * Dunkelmodus arbeitet, will seinen Bericht auch dort so sehen. Wer ihn
-   * auf Papier bringt, schaltet vorher um — der Hinweis dazu steht am
-   * Druckknopf. Erzwungen wird hier gar nichts mehr: eine App mit zwei
-   * Fassungen, die ein Dokument mit einer ausliefert, hat eine davon
-   * unterschlagen.
-   */
-  :root[data-theme='dark'] {
-    --glow: transparent;
-  }
-
-  @page {
-    margin: 16mm 14mm;
-  }
-
-  html,
-  body {
-    /* Der Grund der jeweiligen Fassung, nicht ein erzwungenes Weiss. */
-    background: var(--plane) !important;
-  }
-
-  /* Bedienelemente gehören nicht auf Papier. */
-  .no-print,
-  header.sticky,
-  nav[aria-label] {
-    display: none !important;
-  }
-
-  main {
-    max-width: none !important;
-    padding: 0 !important;
-  }
-
-  /* Ein Abschnitt soll nicht mitten in der Überschrift umbrechen. */
-  .report-section {
-    break-inside: auto;
-  }
-  .report-section h2 {
-    break-after: avoid;
-  }
-  .report-head {
-    break-after: avoid;
-  }
-  tr {
-    break-inside: avoid;
-  }
-  thead {
-    display: table-header-group;
-  }
-
-  /* Hintergrundflächen (z. B. der Lückenhinweis) müssen mitgedruckt werden —
-     sonst verschwindet genau die Warnung, die im Bericht stehen muss. */
-  * {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-}
-
-/* Das Deckblatt bekommt eine eigene Seite, damit der Bericht wie ein
-   Dokument beginnt und nicht wie der Ausdruck einer Webseite. */
-@media print {
-  .report-cover {
-    break-after: page;
-    padding-bottom: 24px;
-  }
-}
+/* --- Druck: src/styles/print.css (immer hell, docs/redesign.md R6 Punkt 8). */
 
 /* --- Bericht -------------------------------------------------------------
  *
@@ -1057,17 +955,6 @@ h1.font-display, h2.font-display { letter-spacing: -0.02em; }
   font-variant-numeric: tabular-nums;
   text-align: right;
   white-space: nowrap;
-}
-
-@media print {
-  /* Auf Papier ist die Höhe eine Seite, kein Bildschirm. */
-  .report-cover {
-    min-height: 0;
-    padding: 1.25rem;
-  }
-  .report-motif {
-    opacity: 0.1;
-  }
 }
 
 /* Die Wellen am Referenzspektrum (Ergebnisbildschirm).
@@ -1247,10 +1134,6 @@ h1.font-display, h2.font-display { letter-spacing: -0.02em; }
   .k-sculpt::before,.k-curve { display:none; }
   .k-ring [data-track] { stroke:GrayText; }
   .k-ring [data-arc] { stroke:CanvasText; }
-}
-@media print {
-  .k-shell,.k-glass,.k-sculpt { background:white; color:black; box-shadow:none; }
-  .k-curve,.k-sculpt::before { display:none; }
 }
 
 /* Fokuskarte auf «Heute»: Text links, runde Starttaste rechts unten im

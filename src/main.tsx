@@ -12,6 +12,9 @@ import { createRoot } from 'react-dom/client'
 // tatsächlich benutzten Schnitte im Latin-Subset.
 import './styles/fonts.css'
 import './styles/theme.css'
+// Druck immer hell, unabhängig vom App-Modus — nach theme.css, damit die
+// Druckpalette die Dunkel-Scopes überschreibt (docs/redesign.md R6 Punkt 8).
+import './styles/print.css'
 import { i18nReady } from './i18n'
 import { setupPwaUpdates } from './lib/pwaUpdate'
 import { installErrorCapture } from './lib/errorCapture'

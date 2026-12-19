@@ -1,51 +1,52 @@
+import landschaftHell from '@/assets/foto/landschaft-hell-b.webp'
+import landschaftDunkel from '@/assets/foto/landschaft-dunkel-b.webp'
+import { useTheme } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 
 /**
- * Hintergrund des Einstiegs (Anmeldung, Bestandswahl, Einrichtung).
+ * Hintergrund des Einstiegs (Anmeldung, Bestandswahl, Einrichtung, Sequenz).
  *
- * Redesign nach 63461/63462: ein ruhiges Morgen- (Hell) bzw. Abendlicht
- * (Dunkel) mit Bergsilhouette, das nach unten in den Grund der App ausläuft —
- * dieselbe Lichtstimmung wie die Landschaft auf «Heute». Bewusst kein Foto
- * (kein freigegebenes Landschaftsbild im Bestand, docs/redesign.md
- * «Bildlücke»): gezeichneter Verlauf aus den Farbrollen des Themes, darum in
- * beiden Modi ohne eigenen Code.
+ * Redesign R6 nach 63461/63462: eine fotografische Landschaft statt des
+ * früher gezeichneten Lichtmotivs — Hell alpines Morgenlicht mit dem Gipfel
+ * rechts, Dunkel Gegenlicht am Grat mit dunklem Vordergrund (dieselben Fotos
+ * wie «Heute», src/assets/foto/). Das Bild läuft nach unten weich in den
+ * Grund der App aus; eine leise Lasur von links hält die Schrift ruhig, wo
+ * sie über dem Himmel steht.
  *
- * Reine Dekoration: `aria-hidden`, fängt keine Berührung ab. Der Aufrufer
- * gibt `relative isolate` und schneidet seitlich ab (overflow-x-clip).
+ * Geladen wird nur das Foto des aktiven Modus (`resolved`), nicht beide.
+ *
+ * Reine Dekoration: `aria-hidden`, leerer Alternativtext, fängt keine
+ * Berührung ab. Der Aufrufer gibt `relative isolate` und schneidet seitlich
+ * ab (overflow-x-clip).
  */
 export function Atmosphere({ className }: { className?: string }) {
+  const { resolved } = useTheme()
+  const dark = resolved === 'dark'
   return (
     <div
       aria-hidden
-      className={cn('pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(62vh,520px)] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_62%,transparent)]', className)}
+      className={cn(
+        'pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(74vh,620px)] overflow-hidden',
+        '[mask-image:linear-gradient(to_bottom,#000_42%,rgb(0_0_0/0.55)_68%,transparent)]',
+        className,
+      )}
     >
-      <svg viewBox="0 0 400 300" preserveAspectRatio="xMaxYMid slice" className="size-full">
-        <defs>
-          <linearGradient id="kd-atmo-sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="var(--k-sky-1)" />
-            <stop offset="0.62" stopColor="var(--k-sky-2)" />
-            <stop offset="1" stopColor="var(--plane)" stopOpacity="0" />
-          </linearGradient>
-          <radialGradient id="kd-atmo-sun" cx="0.8" cy="0.36" r="0.5">
-            <stop offset="0" stopColor="var(--k-sun)" stopOpacity="0.85" />
-            <stop offset="1" stopColor="var(--k-sun)" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="kd-atmo-ridge" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="var(--k-ridge-1)" />
-            <stop offset="1" stopColor="var(--k-ridge-2)" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id="kd-atmo-lit" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="var(--k-ridge-lit)" stopOpacity="0" />
-            <stop offset="1" stopColor="var(--k-ridge-lit)" stopOpacity="0.8" />
-          </linearGradient>
-        </defs>
-        <rect width="400" height="300" fill="url(#kd-atmo-sky)" />
-        <rect width="400" height="300" fill="url(#kd-atmo-sun)" />
-        {/* ferne Kette, dann der Gipfel rechts mit Licht auf der Flanke */}
-        <path d="M0 214 L58 194 L102 202 L150 178 L196 192 L238 170 L276 180 L312 150 L352 170 L400 158 V300 H0 Z" fill="url(#kd-atmo-ridge)" opacity="0.4" />
-        <path d="M170 250 L226 204 L254 214 L296 152 L322 116 L340 136 L364 128 L400 168 V300 H170 Z" fill="url(#kd-atmo-ridge)" opacity="0.85" />
-        <path d="M322 116 L340 136 L364 128 L400 168 V206 L354 178 L338 158 Z" fill="url(#kd-atmo-lit)" />
-      </svg>
+      <img
+        src={dark ? landschaftDunkel : landschaftHell}
+        alt=""
+        decoding="async"
+        draggable={false}
+        className={cn(
+          'size-full object-cover object-[72%_32%] select-none',
+          // Hell dezent zurückgenommen (Morgendunst), dunkel voll: der
+          // Lichtsaum am Grat trägt die Stimmung.
+          dark ? 'opacity-95' : 'opacity-90',
+        )}
+      />
+      {/* Lasur: links und oben ein Hauch Grund, damit Kopfzeile und
+          Überschrift auf dem Himmel ruhig stehen; rechts bleibt der Gipfel frei. */}
+      <div className="absolute inset-0 bg-[linear-gradient(100deg,var(--plane)_0%,color-mix(in_oklab,var(--plane)_62%,transparent)_30%,transparent_62%)] opacity-80" />
+      <div className="absolute inset-x-0 top-0 h-24 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--plane)_55%,transparent),transparent)]" />
     </div>
   )
 }

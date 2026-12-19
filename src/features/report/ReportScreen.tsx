@@ -168,8 +168,8 @@ export function ReportScreen() {
         grösstes Element machte daraus ein Formular. Die Dokumentart steht als
         Zeile darüber, die Eckwerte als Ableseleiste darunter, und das Motiv
         der Sportart liegt ruhig im Hintergrund. Alles aus den Rollenfarben —
-        deshalb sieht die dunkle Fassung wirklich dunkel aus und nicht wie
-        dieselbe Seite in Grau.
+        am Bildschirm folgt das Deckblatt dem Modus, im Druck bekommen die
+        Rollen die helle Druckpalette (src/styles/print.css).
       */}
       <section className="report-cover corner-brackets">
         {data.profile.disciplineId && (

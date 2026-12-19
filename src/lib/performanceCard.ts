@@ -53,20 +53,21 @@ export const CARD_WIDTH = 1080
 export const CARD_HEIGHT = 1350
 
 /* Die Karte wird gezeichnet, nicht gestylt — deshalb stehen die Farben hier
-   als Werte. Es sind die Töne von Mondstein: kühle Tinte, tiefes Silbergrün,
-   silbriger Nebel. Die Karte ist immer hell, auch wenn die App dunkel steht:
-   sie wird weitergegeben und oft gedruckt. */
-const INK = '#101A18'
-const INK_SECONDARY = '#41544F'
-const MUTED = '#4B5E5A'
-const PAPER = '#EAF1F0'
+   als Werte. Es sind die Töne der hellen KYDON-Palette (63461, theme.css):
+   Sand als Papier, Ink als Schrift, das tiefe Grün der Diagrammreihe. Die
+   Karte ist immer hell, auch wenn die App dunkel steht: sie wird
+   weitergegeben und oft gedruckt (docs/redesign.md R6 Punkt 8). */
+const INK = '#0F172A'
+const INK_SECONDARY = '#3E4648'
+const MUTED = '#52595E'
+const PAPER = '#F6F4F0'
 const SURFACE = '#FFFFFF'
-const LINE = '#C3D2CF'
-const GRID = '#D3E0DE'
-const ACCENT = '#1E7D63'
-const ACCENT_GLOW = '#3FBF93'
-const GOOD = '#0A6E0A'
-const CRITICAL = '#B3261E'
+const LINE = '#DDDAD4'
+const GRID = '#E7E5E1'
+const ACCENT = '#16733E'
+const ACCENT_GLOW = '#82BE59'
+const GOOD = '#13542C'
+const CRITICAL = '#80202B'
 
 /* Dieselbe Schriftlogik wie in theme.css: die Anzeige-Schrift ist eine
    Kondensschrift, Zahlen laufen in Mono. Ist die Schrift auf dem Gerät nicht

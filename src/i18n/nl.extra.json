@@ -904,7 +904,7 @@
     "formulas": "Herkomst van de berekende waarden",
     "formulaSource": "Bron: {{source}}.",
     "formulaProvisional": "Voorlopig: gedefinieerd door deze app, geen gepubliceerde formule.",
-    "themeHint": "Het rapport volgt de gekozen weergave: donker blijft donker, licht blijft licht. Voor papier loont de lichte versie — ze spaart toner en leest beter op wit."
+    "themeHint": "Op het scherm volgt het rapport de gekozen weergave. Afgedrukt en als PDF staat het altijd op een lichte achtergrond — dat spaart inkt en leest het best op papier."
   },
   "analysis": {
     "title": "Analyse",

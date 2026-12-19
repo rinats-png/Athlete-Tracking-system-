@@ -904,7 +904,7 @@
     "formulas": "Oprindelse af de beregnede værdier",
     "formulaSource": "Kilde: {{source}}.",
     "formulaProvisional": "Foreløbig: defineret af denne app, ikke en publiceret formel.",
-    "themeHint": "Rapporten følger det valgte udseende: mørk forbliver mørk, lys forbliver lys. Til papir er den lyse version værd at vælge — den sparer toner og læses bedre på hvidt."
+    "themeHint": "På skærmen følger rapporten det valgte udseende. Udskrevet og som PDF har den altid lys baggrund — det sparer blæk og læses bedst på papir."
   },
   "analysis": {
     "title": "Analyse",

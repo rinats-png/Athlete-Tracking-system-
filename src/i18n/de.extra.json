@@ -904,7 +904,7 @@
     "formulas": "Herkunft der Rechenwerte",
     "formulaSource": "Quelle: {{source}}.",
     "formulaProvisional": "Vorläufig: von dieser App festgelegt, keine publizierte Formel.",
-    "themeHint": "Der Bericht folgt der gewählten Darstellung: in der dunklen Fassung bleibt er dunkel, in der hellen hell. Für Papier lohnt die helle Fassung — sie spart Toner und ist auf Weiss besser zu lesen."
+    "themeHint": "Am Bildschirm folgt der Bericht der gewählten Darstellung. Gedruckt und als PDF steht er immer auf hellem Grund — das spart Tinte und liest sich auf Papier am besten."
   },
   "analysis": {
     "title": "Analyse",
