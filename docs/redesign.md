@@ -30,7 +30,7 @@ beide Referenzbilder erneut ansehen, dann die Aufgabenliste unten.
 | R3 | Sechs Referenzansichten: Heute, Training (Satz, Pause), Coach (`/woche`) — Hell und Dunkel, Bildvergleich | erledigt — `design/redesign/vergleich-hell.png`, `vergleich-dunkel.png`, Bilder in `nachher/` |
 | R4 | Übertragung auf alle 43 Bereiche, Landingpage, Druck | erledigt — vier Gruppen (A Training, B Diagnostik, C Gesundheit/Trainer, D Konto/Landing) in eigenen Worktrees, zusammengeführt; Belege `pruefung/belege-a…d.csv`, Bilder `nachher/a…d/`; Nachzug Designsystem e0c53da |
 | R5 | Abnahme: alle Routen beide Modi, Tests, Tabellen, Bericht | läuft — volle Prüffälle grün (2059/0/3, phone); Routenlauf `mockups/redesign-alle.spec.ts` (94 Athlet + 13 Trainer je Modus) |
-| R6 | Visuelle Verfeinerung und Referenztreue (Ergänzungsauftrag 19.12.) | läuft — siehe Abschnitt R6 |
+| R6 | Visuelle Verfeinerung und Referenztreue (Ergänzungsauftrag 19.12.) | umgesetzt, Designfreigabe offen — Pakete G (Material, Heute, Woche, Ernährung), T (Timer, Training), L (Landing, Einstieg, Druck); Aufnahmen `design/redesign/r6/{g,t,l}/` |
 
 ## Entscheidungen
 
@@ -72,7 +72,17 @@ beide Referenzbilder erneut ansehen, dann die Aufgabenliste unten.
   gewinnen an derselben Stelle. `.panel` bleibt außerhalb der Ebenen (Bestand).
 - **Datenfarbe (R4):** Diagramme (Trend, Radar, Orb) zeichnen in `--series-1`, nicht in der Aktionsfarbe
   (dunkel wäre das Gelb). `panel-ticked` zeichnet keinen Akzentbalken mehr.
-- **Druck:** ab R6 immer hell (Entscheidung des Auftraggebers, siehe R6 Punkt 8).
+- **Druck:** ab R6 immer hell (Entscheidung des Auftraggebers, siehe R6 Punkt 8): eigene Druckpalette in
+  `src/styles/print.css` (als letztes Stylesheet geladen), unabhängig von System-, manueller und `.scope-dark`-Wahl.
+- **Trainingsbühnen (R6, Paket T):** jede Vollbildbühne (Satz, Pause, Uhr, Lauf, Zeit, Player) über `StagePortal`
+  direkt in `document.body` — kein Vorfahr kann `position: fixed` verschieben. Ring als vertiefte Spur mit
+  Verlauf Grün → Gelb → Bernstein, Glanz und Lichtpunkt; Anteil nur aus echten Daten (Sätze, Pause). Offene
+  Zeitmessung: runde Glasscheibe ohne Bogen und ohne Spur. Übungskarte mit geschwungener Unterkante (`CardEdge`).
+  Eigenes Stylesheet `src/styles/training.css` (`--kt-*`). Werte in der Sprache formatiert (102,5 kg).
+- **Fotos (R6):** Landschaften und Ernährung generiert über das vorhandene Guthaben des Auftraggebers; vier fehlende
+  Sportbild-Fassungen (MMA, Schlitten hell; Kickboxen, Rudern dunkel) im Stil der vorhandenen ergänzt.
+  **Übungsbilder** bleiben die «Particle Athlete»-Bildwelt (`docs/bildauftrag.md`, 238 Dateien); die Vorlage zeigt
+  freigestellte Personenfotos — ein Austausch wäre eine neue Bildentscheidung (offen beim Auftraggeber).
 - **Eine Bildmarke:** `src/components/kydon/BrandMark.tsx` für App-Kopf, Anmeldung, Intro, Bestandswahl.
 
 ## R6 – Visuelle Verfeinerung (Ergänzungsauftrag, verbindlich)

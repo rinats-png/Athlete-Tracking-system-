@@ -53,7 +53,7 @@ async function setTheme(page: Page, theme: 'light' | 'dark') {
 async function shot(page: Page, name: string, theme: string) {
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(600)
-  await page.screenshot({ path: `${OUT}/${theme}-${name}.png`, scale: 'css' })
+  await page.screenshot({ path: `${OUT}/${theme}-${name}.png`, scale: process.env.SHOT_SCALE === 'device' ? 'device' : 'css' })
 }
 
 for (const theme of ['light', 'dark'] as const) {
