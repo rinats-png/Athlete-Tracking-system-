@@ -176,7 +176,7 @@ export function ClockScreen() {
     return (
       <div data-testid="clock-setup">
         <Link to={back ?? '/plan'} className="mb-2 inline-flex min-h-11 items-center gap-1 text-[13px] text-accent-text"><X size={16} aria-hidden />{t('workout.close')}</Link>
-        <h1 className="font-display text-[34px] leading-none font-bold">{t('workout.clock.title')}</h1>
+        <h1 className="font-display text-[34px] leading-none font-semibold">{t('workout.clock.title')}</h1>
         <p className="mt-1 text-[14px] text-ink-secondary">{t('workout.clock.intro')}</p>
         {planText && <p className="mt-3 rounded-xl border border-accent px-3 py-2 text-[13px]" data-testid="clock-plan">{t('workout.fromPlan', { text: planText })}</p>}
         {run.conflict && <div className="mt-4"><WorkoutConflict other={run.conflict} onReplace={start} /></div>}
@@ -224,12 +224,12 @@ export function ClockScreen() {
       <p className={cn('mt-2 truncate text-center text-[13px] text-[#C8F3DF]', LAND_HIDE)}>{run.workout.title}{state && !state.done ? ` · ${t('stage.left', { time: formatClock(Math.max(0, state.totalS - state.elapsedS)) })}` : ''}</p>
       {active && active.kind !== 'amrap' && <Segments className={cn('mt-3', LAND_HIDE)} total={active.rounds} done={state?.done ? active.rounds : Math.max(0, (state?.round ?? 1) - 1)} current={state && state.phase?.kind !== 'prep' && !state.done ? state.round - 1 : null} />}
       <div className="my-auto text-center">
-        <p className="font-display text-[clamp(30px,9vw,44px)] leading-none font-bold text-[#F7D99A]" data-testid="clock-phase">{phaseLabel}</p>
+        <p className="font-display text-[clamp(30px,9vw,44px)] leading-none font-semibold text-[#F7D99A]" data-testid="clock-phase">{phaseLabel}</p>
         {(() => {
           const shown = formatClock(state?.done ? 0 : (state?.remainingS ?? 0))
           // Saira Condensed, schmal genug für «12:00» auf dem Telefon; kurze Zeiten noch größer.
           return (
-            <p className={cn('font-display leading-[0.9] font-bold tracking-tight tabular-nums', shown.length <= 4 ? 'text-[clamp(120px,48vw,280px)]' : 'text-[clamp(100px,38vw,260px)]', LAND_BIG)} data-testid="clock-time" aria-live="off">
+            <p className={cn('font-display leading-[0.9] font-semibold tracking-tight tabular-nums', shown.length <= 4 ? 'text-[clamp(120px,48vw,280px)]' : 'text-[clamp(100px,38vw,260px)]', LAND_BIG)} data-testid="clock-time" aria-live="off">
               {shown}
             </p>
           )

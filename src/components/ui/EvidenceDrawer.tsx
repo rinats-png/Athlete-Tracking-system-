@@ -69,7 +69,7 @@ export function EvidenceDrawer({
             className="max-h-[85vh] w-full overflow-y-auto rounded-t-xl bg-surface p-4 sm:max-h-none sm:w-[420px] sm:rounded-none"
           >
             <div className="flex items-start justify-between gap-3">
-              <h2 className="font-display text-[20px] font-bold">{t('evidence.drawer.title')}</h2>
+              <h2 className="font-display text-[20px] font-semibold">{t('evidence.drawer.title')}</h2>
               <button ref={closeRef} type="button" onClick={close} aria-label={t('evidence.drawer.close')} className="grid size-11 place-items-center rounded-pill hover:bg-surface-sunken">
                 <X size={18} aria-hidden />
               </button>
@@ -84,7 +84,7 @@ export function EvidenceDrawer({
               {row(t('evidence.drawer.verification'), t(`fueling.rule.evidence.verification.${evidence.verification}`), 'evidence-verification')}
               {row(t('evidence.drawer.version'), t('fueling.rule.version', { version: evidence.ruleVersion, date: evidence.reviewed }), 'evidence-version')}
             </dl>
-            <h3 className="mt-3 text-[12px] font-semibold uppercase tracking-wide text-ink-muted">{t('evidence.drawer.sources')}</h3>
+            <h3 className="mt-3 text-[12px] font-semibold tracking-wide text-ink-muted">{t('evidence.drawer.sources')}</h3>
             <ul className="mt-1 space-y-1 text-[12px] leading-relaxed text-ink-secondary" data-testid="evidence-sources">
               {evidence.sourceIds.map((id) => {
                 const src = FUEL_SOURCES[id]

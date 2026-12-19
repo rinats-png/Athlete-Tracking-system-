@@ -112,7 +112,7 @@ export function WorkoutEditor({
           <section key={ex.id} className="border border-line bg-surface-sunken" aria-label={name}>
             <div className="flex items-center justify-between gap-2 border-b border-line px-3 py-2">
               <div className="min-w-0 flex-1">
-                <p className="truncate font-display text-[15px] font-bold uppercase tracking-[0.04em]">
+                <p className="truncate font-display text-[15px] font-semibold">
                   {index + 1}. {name}
                 </p>
                 {def && <p className="text-[11px] text-ink-muted">{t(`training.muscles.names.${def.muscle}`)}</p>}
@@ -287,7 +287,7 @@ export function WorkoutEditor({
                 )}
               >
                 {pick(e.name, locale)}
-                <span className="ml-1.5 text-[10px] tracking-wide text-ink-muted uppercase">{t(`training.muscles.names.${e.muscle}`)}</span>
+                <span className="ml-1.5 text-[10px] tracking-wide text-ink-muted">{t(`training.muscles.names.${e.muscle}`)}</span>
               </button>
             ))}
           </div>

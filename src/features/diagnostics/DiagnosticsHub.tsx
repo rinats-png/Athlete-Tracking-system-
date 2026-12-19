@@ -75,7 +75,7 @@ export function DiagnosticsHub() {
         <span className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(11,16,14,.1), rgba(11,16,14,.9))' }} aria-hidden />
         <span className="relative flex h-full min-h-[138px] flex-col justify-end">
           <span className="text-[13px] text-[#C8F3DF]">{main ? t('diag.mySportHint', { sport: pick(main.name, locale) }) : t('diag.noSportHint')}</span>
-          <span className="font-display text-[30px] leading-none font-bold">{t('diag.mySport')}</span>
+          <span className="font-display text-[30px] leading-none font-semibold">{t('diag.mySport')}</span>
           {main && (
             <span className="mt-3 flex items-center gap-3">
               <span className="h-1.5 flex-1 overflow-hidden rounded-pill bg-white/20"><span className="block h-full bg-[#7FE5B5]" style={{ width: `${mainSlugs.length ? (mainMeasured / mainSlugs.length) * 100 : 0}%` }} /></span>

@@ -94,7 +94,7 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
         <div className="flex items-center gap-2 px-4 pt-3">
           <div className="min-w-0 flex-1">
             <p className="label-tag">{t('startSheet.eyebrow')}</p>
-            <h2 id="start-sheet-title" className="truncate font-display text-[24px] leading-tight font-bold">{title}</h2>
+            <h2 id="start-sheet-title" className="truncate font-display text-[24px] leading-tight font-semibold">{title}</h2>
           </div>
           <button type="button" onClick={onClose} aria-label={t('startSheet.close')} data-testid="start-sheet-close" className="grid size-11 place-items-center rounded-full"><X size={20} aria-hidden /></button>
         </div>
@@ -105,7 +105,7 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
             <ul className="space-y-3">
               {list.map((p, i) => (
                 <li key={p.part} className="rounded-2xl bg-plane/60 p-3" data-testid={`start-sheet-part-${p.part}`}>
-                  <p className="line-clamp-2 font-display text-[17px] leading-tight font-bold">{p.name}</p>
+                  <p className="line-clamp-2 font-display text-[17px] leading-tight font-semibold">{p.name}</p>
                   <div className={cn('mt-2 grid gap-2', p.load ? 'grid-cols-3' : 'grid-cols-2')}>
                     {p.load && (
                       <label className="text-[12px]">

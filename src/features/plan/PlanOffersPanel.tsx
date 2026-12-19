@@ -88,7 +88,7 @@ export function PlanOffersPanel() {
       <ul>
         {offers.map((a) => (
           <li key={a.id} className="border-t border-line px-4 py-3 first:border-t-0" data-testid={`offer-${a.id}`}>
-            <p className="font-display text-[15px] font-bold">{a.name || t('offers.unnamed')}</p>
+            <p className="font-display text-[15px] font-semibold">{a.name || t('offers.unnamed')}</p>
             {openId !== a.id ? (
               <button type="button" data-testid={`offer-open-${a.id}`} onClick={() => { setOpenId(a.id); setShares({ done: false, results: false, hr: false }); setDetails(true) }} className="mt-1 min-h-11 text-[13px] text-accent-text underline underline-offset-2">{t('offers.decide')}</button>
             ) : (

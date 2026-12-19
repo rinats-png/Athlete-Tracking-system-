@@ -463,7 +463,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   return (
     <section className="mt-4" data-testid="set-logger" aria-label={t('setlog.title')}>
       <div className="mb-2 flex items-center justify-between">
-        <h3 className="font-display text-[16px] font-bold">{t('setlog.title')}</h3>
+        <h3 className="font-display text-[16px] font-semibold">{t('setlog.title')}</h3>
         <span className="text-[12px] text-ink-secondary" data-testid="setlog-count">{t('setlog.count', { n: doneCount })}</span>
       </div>
       <p className="mb-3 text-[12px] text-ink-secondary">{t('setlog.note')}</p>
@@ -494,7 +494,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                 {t('workout.focus.exercise', { n: focus.order, of: parts.length })}
                 {focus.superset && <span className="ml-2 rounded-pill bg-accent-quiet px-2 text-accent-text" data-testid="setlog-focus-superset">{t('setlog.superset', { letter: focus.superset })}</span>}
               </p>
-              <p className="font-display text-[30px] leading-none font-bold" data-testid="setlog-focus-name">{focus.name}</p>
+              <p className="font-display text-[30px] leading-none font-semibold" data-testid="setlog-focus-name">{focus.name}</p>
             </div>
           </div>
           <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
@@ -513,7 +513,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                   <p className="label-tag mb-1.5">{t(`setlog.f.${f}`)}</p>
                   <div className="flex items-center justify-between rounded-xl bg-plane p-1.5">
                     <button type="button" aria-label={t('workout.focus.less', { field: t(`setlog.f.${f}`) })} onClick={() => setValue(focus.i, focus.n, f, String(Math.max(LIMITS[f].min, (v ?? 0) - step)))} data-testid={`setlog-focus-minus-${f}`} className="grid size-11 shrink-0 place-items-center rounded-lg bg-line"><Minus size={18} aria-hidden /></button>
-                    <input type="number" inputMode="decimal" min={LIMITS[f].min} max={LIMITS[f].max} step={LIMITS[f].step} value={v ?? ''} onChange={(e) => setValue(focus.i, focus.n, f, e.target.value)} aria-label={`${focus.name} ${t('setlog.set')} ${focus.n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-focus-${f}`} className="readout w-full min-w-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent text-center font-display text-[40px] leading-none font-bold outline-none" />
+                    <input type="number" inputMode="decimal" min={LIMITS[f].min} max={LIMITS[f].max} step={LIMITS[f].step} value={v ?? ''} onChange={(e) => setValue(focus.i, focus.n, f, e.target.value)} aria-label={`${focus.name} ${t('setlog.set')} ${focus.n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-focus-${f}`} className="readout w-full min-w-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent text-center font-display text-[40px] leading-none font-semibold outline-none" />
                     <button type="button" aria-label={t('workout.focus.more', { field: t(`setlog.f.${f}`) })} onClick={() => setValue(focus.i, focus.n, f, String(Math.min(LIMITS[f].max, (v ?? 0) + step)))} data-testid={`setlog-focus-plus-${f}`} className="grid size-11 shrink-0 place-items-center rounded-lg bg-line"><Plus size={18} aria-hidden /></button>
                   </div>
                 </div>
@@ -625,7 +625,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
             <li key={i} className="rounded-md border border-line p-3" data-testid={`setlog-part-${i}`}>
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="font-display text-[15px] font-bold" data-testid={`setlog-name-${i}`}>
+                  <p className="font-display text-[15px] font-semibold" data-testid={`setlog-name-${i}`}>
                     {groups.get(i) && <span className="mr-2 rounded-pill bg-accent-quiet px-2 align-middle text-[11px] text-accent-text" data-testid={`setlog-superset-${i}`}>{t('setlog.superset', { letter: groups.get(i) })}</span>}
                     {c.name}
                   </p>

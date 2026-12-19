@@ -82,8 +82,8 @@ export function CheckInPanel({ className, autoOpen = false }: { className?: stri
               {CHECKIN_FIELDS.map((f, i) => <span key={f} className={cn('h-1 flex-1 rounded-pill', i <= step ? 'bg-accent' : 'bg-line')} />)}
             </div>
             <p className="mt-6 text-center text-[13px] text-ink-secondary">{t('checkin.step', { n: step + 1, of: CHECKIN_FIELDS.length })}</p>
-            <p className="mt-1 text-center font-display text-[30px] leading-tight font-bold" id={`checkin-q-${field}`}>{t(`checkin.field.${field}`)}</p>
-            <p className="mt-3 text-center font-display text-[96px] leading-none font-bold text-accent-text" aria-hidden>{values[field] ?? '–'}</p>
+            <p className="mt-1 text-center font-display text-[30px] leading-tight font-semibold" id={`checkin-q-${field}`}>{t(`checkin.field.${field}`)}</p>
+            <p className="mt-3 text-center font-display text-[96px] leading-none font-semibold text-accent-text" aria-hidden>{values[field] ?? '–'}</p>
             <div role="radiogroup" aria-labelledby={`checkin-q-${field}`} className="mt-4 flex justify-between gap-2">
               {[1, 2, 3, 4, 5].map((n) => (
                 <button

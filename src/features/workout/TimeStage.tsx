@@ -30,11 +30,11 @@ export function TimeStage({ title, image, elapsedS, paused, sub, onPause, onResu
     <div data-testid="time-stage" data-paused={paused ? 'true' : 'false'} className="fixed inset-0 z-[60] isolate flex flex-col bg-[#0B100E] px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#E9EFEB]">
       <StageBackdrop image={image} tint="rgba(12,30,24,.9)" />
       <StageHeader onClose={onClose} closeLabel={t('stage.toCard')} closeTestId="time-stage-close" elapsedS={null} onLock={() => setLocked(true)} />
-      <p className={cn('mt-2 line-clamp-2 text-center font-display text-[22px] leading-tight font-bold text-[#C8F3DF]', LAND_HIDE)}>{title}</p>
+      <p className={cn('mt-2 line-clamp-2 text-center font-display text-[22px] leading-tight font-semibold text-[#C8F3DF]', LAND_HIDE)}>{title}</p>
       <div className="my-auto text-center">
         <p className="label-tag !text-[#F7D99A]">{t('stage.total')}</p>
-        <p className={cn('font-display text-[clamp(100px,36vw,240px)] leading-[0.9] font-bold tracking-tight tabular-nums', LAND_BIG)} data-testid="time-stage-total" aria-live="off">{formatClock(elapsedS)}</p>
-        {sub && <p className={cn('mt-2 font-display text-[28px] leading-none font-bold text-[#F7D99A]', LAND_HIDE)} data-testid="time-stage-sub">{sub}</p>}
+        <p className={cn('font-display text-[clamp(100px,36vw,240px)] leading-[0.9] font-semibold tracking-tight tabular-nums', LAND_BIG)} data-testid="time-stage-total" aria-live="off">{formatClock(elapsedS)}</p>
+        {sub && <p className={cn('mt-2 font-display text-[28px] leading-none font-semibold text-[#F7D99A]', LAND_HIDE)} data-testid="time-stage-sub">{sub}</p>}
         {paused && <p className="mt-2 text-[16px] font-semibold">{t('workout.paused')}</p>}
       </div>
       <div className={LAND_HIDE}>

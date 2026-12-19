@@ -40,7 +40,7 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
       <div key={k} className="flex min-h-16 items-center justify-between gap-3 rounded-2xl bg-surface-raised px-4 py-2" data-testid={`finish-field-${k}`}>
         <span className="text-[15px]">
           {t(`stage.result.${k}`)}
-          {measured.includes(k) && <span className="ml-2 rounded-md bg-accent-quiet px-1.5 py-0.5 text-[10.5px] font-semibold tracking-wide text-accent-text uppercase" data-testid={`finish-measured-${k}`}>{t('stage.result.measured')}</span>}
+          {measured.includes(k) && <span className="ml-2 rounded-md bg-accent-quiet px-1.5 py-0.5 text-[10.5px] font-semibold tracking-wide text-accent-text" data-testid={`finish-measured-${k}`}>{t('stage.result.measured')}</span>}
         </span>
         <span className="flex items-center gap-2">
           <button type="button" aria-label={t('stage.result.less', { field: t(`stage.result.${k}`) })} onClick={() => set(k, Math.max(RESULT_LIMITS[k].min, (v ?? 0) - 1))} data-testid={`finish-minus-${k}`} className="grid size-10 place-items-center rounded-full bg-line"><Minus size={18} aria-hidden /></button>
@@ -54,7 +54,7 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
             onChange={(e) => set(k, e.target.value === '' ? null : Number(e.target.value))}
             aria-label={t(`stage.result.${k}`)}
             data-testid={`finish-${k}`}
-            className="readout w-14 [appearance:textfield] bg-transparent text-center font-display text-[28px] leading-none font-bold outline-none [&::-webkit-inner-spin-button]:appearance-none"
+            className="readout w-14 [appearance:textfield] bg-transparent text-center font-display text-[28px] leading-none font-semibold outline-none [&::-webkit-inner-spin-button]:appearance-none"
           />
           <button type="button" aria-label={t('stage.result.more', { field: t(`stage.result.${k}`) })} onClick={() => set(k, Math.min(RESULT_LIMITS[k].max, (v ?? 0) + 1))} data-testid={`finish-plus-${k}`} className="grid size-10 place-items-center rounded-full bg-line"><Plus size={18} aria-hidden /></button>
         </span>
@@ -66,13 +66,13 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
     <div className="fixed inset-0 z-[90] flex items-end bg-black/55" role="dialog" aria-modal="true" aria-label={t('stage.result.title')}>
       <div className="max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl bg-surface px-4 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-ink" data-testid="finish-sheet">
         {title && <p className="label-tag">{t('stage.result.eyebrow', { title })}</p>}
-        <p className="mt-1 font-display text-[30px] leading-none font-bold">{t('stage.result.title')}</p>
+        <p className="mt-1 font-display text-[30px] leading-none font-semibold">{t('stage.result.title')}</p>
         {stats.length > 0 && (
           <div className="mt-3 grid grid-cols-3 gap-2">
             {stats.map((s) => (
               <div key={s.label} className="rounded-2xl bg-surface-raised px-3 py-2" data-testid={s.testId}>
                 <p className="label-tag">{s.label}</p>
-                <p className="readout font-display text-[24px] leading-none font-bold">{s.value}</p>
+                <p className="readout font-display text-[24px] leading-none font-semibold">{s.value}</p>
               </div>
             ))}
           </div>
@@ -84,7 +84,7 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
                 <label key={k} className="flex min-h-16 items-center justify-between gap-3 rounded-2xl bg-surface-raised px-4 py-2" data-testid="finish-field-distanceM">
                   <span className="text-[15px]">
                     {t('stage.result.distanceM')}
-                    {measured.includes(k) && <span className="ml-2 rounded-md bg-accent-quiet px-1.5 py-0.5 text-[10.5px] font-semibold tracking-wide text-accent-text uppercase">{t('stage.result.measured')}</span>}
+                    {measured.includes(k) && <span className="ml-2 rounded-md bg-accent-quiet px-1.5 py-0.5 text-[10.5px] font-semibold tracking-wide text-accent-text">{t('stage.result.measured')}</span>}
                   </span>
                   <span className="flex items-baseline gap-1">
                     <input
@@ -97,7 +97,7 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
                       placeholder={t('stage.result.optional')}
                       onChange={(e) => set('distanceM', e.target.value === '' ? null : Number(e.target.value) * 1000)}
                       data-testid="finish-distanceM"
-                      className="readout w-24 [appearance:textfield] bg-transparent text-right font-display text-[26px] leading-none font-bold outline-none placeholder:text-[15px] placeholder:font-normal [&::-webkit-inner-spin-button]:appearance-none"
+                      className="readout w-24 [appearance:textfield] bg-transparent text-right font-display text-[26px] leading-none font-semibold outline-none placeholder:text-[15px] placeholder:font-normal [&::-webkit-inner-spin-button]:appearance-none"
                     />
                     <span className="text-[14px] text-ink-secondary">km</span>
                   </span>

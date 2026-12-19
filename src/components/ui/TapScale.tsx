@@ -70,7 +70,7 @@ export function TapScale({
         })}
       </div>
       {(lowLabel || highLabel) && (
-        <div className="mt-1 flex justify-between text-[10px] tracking-wide text-ink-muted uppercase">
+        <div className="mt-1 flex justify-between text-[10px] tracking-wide text-ink-muted">
           <span>{lowLabel}</span>
           <span>{highLabel}</span>
         </div>

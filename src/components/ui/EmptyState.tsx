@@ -39,7 +39,7 @@ export function EmptyState({
       >
         <span className="size-2.5 rounded-pill bg-accent" />
       </span>
-      <h1 className="font-display text-[26px] leading-tight font-bold sm:text-[32px]">{title}</h1>
+      <h1 className="font-display text-[26px] leading-tight font-semibold sm:text-[32px]">{title}</h1>
       <p className="mx-auto mt-3 max-w-[38ch] text-[14px] leading-relaxed text-ink-secondary">
         {body}
       </p>

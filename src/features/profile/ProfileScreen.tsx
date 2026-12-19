@@ -421,7 +421,7 @@ export function ProfileScreen() {
                   {/* min-h-11 = 44 px: dieselbe Trefferfläche wie jeder
                       Knopf. Als <span> im <label> entgeht das Element sonst
                       der Messung. */}
-                  <span className="inline-flex min-h-11 cursor-pointer items-center gap-2 border border-line-strong px-3 font-display text-[11px] font-semibold tracking-[0.1em] uppercase">
+                  <span className="inline-flex min-h-11 cursor-pointer items-center gap-2 border border-line-strong px-3 font-display text-[11px] font-semibold tracking-[0.1em]">
                     <Upload size={14} aria-hidden />
                     {t('profile.import')}
                   </span>

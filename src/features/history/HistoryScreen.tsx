@@ -60,7 +60,7 @@ export function HistoryScreen() {
       <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
           <span className="label-tag">{t('nav.history')}</span>
-          <h1 className="mt-1 font-display text-[30px] leading-none font-bold sm:text-[38px]">
+          <h1 className="mt-1 font-display text-[30px] leading-none font-semibold sm:text-[38px]">
             {t('history.title')}
           </h1>
           <p className="mt-1.5 text-[13px] text-ink-secondary">

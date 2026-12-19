@@ -95,7 +95,7 @@ export function ResultScreen() {
           <div className="px-4 py-5">
             {/* Der Messwert ist der Held der Oberfläche — vor Überschrift,
                 Symbol und Fläche. Deshalb diese Grösse. */}
-            <p className="readout text-[64px] leading-[0.95] font-bold tabular-nums sm:text-[72px]">
+            <p className="readout text-[64px] leading-[0.95] font-semibold tabular-nums sm:text-[72px]">
               {formatResultValue(result, locale)}
             </p>
             {rating.metricKey && rating.metricKey !== test.primaryMetric && value(rating.metricKey) != null && (
@@ -117,7 +117,7 @@ export function ResultScreen() {
                       <dt className="text-ink-muted">
                         {t(`metrics.${key}`)}
                         {formulaFor(key)?.source === 'provisional' && (
-                          <span className="ml-1 text-[10px] uppercase">{t('tests.provisional')}</span>
+                          <span className="ml-1 text-[10px]">{t('tests.provisional')}</span>
                         )}
                       </dt>
                       <dd className="readout text-right">{formatNumber(result.metrics[key], locale, 2)}</dd>

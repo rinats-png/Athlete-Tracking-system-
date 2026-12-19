@@ -68,7 +68,7 @@ export function SportSelector({ compact = false }: { compact?: boolean }) {
       >
         <div className="min-w-0">
           <span className="label-tag">{t('tests.yourSport')}</span>
-          <p className="mt-0.5 font-display text-[20px] leading-none font-bold uppercase">
+          <p className="mt-0.5 font-display text-[20px] leading-none font-semibold">
             {pick(selected.name, lang)}
           </p>
         </div>

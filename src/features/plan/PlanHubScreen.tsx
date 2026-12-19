@@ -81,7 +81,7 @@ export function PlanHubScreen() {
         return (
           <div className="mb-3 rounded-[20px] bg-[#101A18] p-4 text-[#E9EFEB]" data-testid="hub-start-card">
             <p className="label-tag !text-[#7FE5B5]">{todays ? `${t('planHub.today')}${typeof view?.week === 'number' && block ? ` · ${t('planHub.weekOf', { week: view.week, weeks: block.weeks, phase: t(`plan.phase.${block.phase}`) })}` : ''}` : t('quickStart.freeLabel')}</p>
-            <p className="mt-1 font-display text-[28px] leading-none font-bold">{todays ? sessionName(todays, t) : t('quickStart.freeTitle')}</p>
+            <p className="mt-1 font-display text-[28px] leading-none font-semibold">{todays ? sessionName(todays, t) : t('quickStart.freeTitle')}</p>
             <Link to={todays ? '/plan/heute?auto=1' : '/plan/frei/neu'} data-testid="hub-go" className="mt-3 flex min-h-14 items-center justify-center gap-2 rounded-pill bg-[#7FE5B5] text-[17px] font-semibold text-[#08231A]">
               <Play size={18} aria-hidden fill="currentColor" /> {t('quickStart.start')}
             </Link>
@@ -117,7 +117,7 @@ export function PlanHubScreen() {
             <span className="label-tag" data-testid="hub-week">
               {typeof view.week === 'number' ? t('planHub.weekOf', { week: view.week, weeks: block.weeks, phase: t(`plan.phase.${block.phase}`) }) : view.week === 'before' ? t('planHub.notStarted') : t('planHub.over')}
             </span>
-            <h2 className="font-display text-[26px] leading-tight font-bold">{intentText(view.intents.slice(0, 2))}</h2>
+            <h2 className="font-display text-[26px] leading-tight font-semibold">{intentText(view.intents.slice(0, 2))}</h2>
             <Segments total={block.weeks} done={typeof view.week === 'number' ? view.week - 1 : view.week === 'after' ? block.weeks : 0} current={typeof view.week === 'number' ? view.week - 1 : undefined} className="mt-1" />
             <span className="mt-2 flex flex-wrap gap-1.5" data-testid="hub-retest">
               <span className={chipDark}>
@@ -173,7 +173,7 @@ export function PlanHubScreen() {
 
           <details className="panel mb-4 min-w-0" data-testid="hub-why">
             <summary className="flex min-h-12 cursor-pointer list-none flex-wrap items-center gap-2 px-4 py-2">
-              <span className="font-display text-[15px] font-bold">{t('planHub.why.title')}</span>
+              <span className="font-display text-[15px] font-semibold">{t('planHub.why.title')}</span>
               <span className="flex flex-wrap gap-1.5" data-testid="hub-goal">
                 {view.strengths.map((s) => (
                   <span key={s} className={cn(chip, 'border-accent text-accent-text')}>
@@ -197,22 +197,22 @@ export function PlanHubScreen() {
       <nav className="mb-4 grid grid-cols-2 gap-2.5" aria-label={t('planHub.more')} data-testid="hub-links">
         <Link to="/plan/programme" data-testid="hub-to-programs">
           <PhotoCard image={HUB_IMAGES.programs} className={tile}>
-            <span className="font-display text-[18px] leading-tight font-bold">{t('prog.title')}</span>
+            <span className="font-display text-[18px] leading-tight font-semibold">{t('prog.title')}</span>
           </PhotoCard>
         </Link>
         <Link to="/plan/uebungen" data-testid="hub-to-exercises">
           <PhotoCard image={HUB_IMAGES.exercises} className={tile}>
-            <span className="font-display text-[18px] leading-tight font-bold">{t('look.hub.exercises')}</span>
+            <span className="font-display text-[18px] leading-tight font-semibold">{t('look.hub.exercises')}</span>
           </PhotoCard>
         </Link>
         <Link to="/plan/eigen" data-testid="hub-to-own">
           <PhotoCard image={HUB_IMAGES.own} className={tile}>
-            <span className="font-display text-[18px] leading-tight font-bold">{t('look.hub.own')}</span>
+            <span className="font-display text-[18px] leading-tight font-semibold">{t('look.hub.own')}</span>
           </PhotoCard>
         </Link>
         <Link to="/plan/kalender" data-testid="hub-to-calendar">
           <PhotoCard image={HUB_IMAGES.calendar} className={tile}>
-            <span className="font-display text-[18px] leading-tight font-bold">{t('cal.link')}</span>
+            <span className="font-display text-[18px] leading-tight font-semibold">{t('cal.link')}</span>
           </PhotoCard>
         </Link>
       </nav>

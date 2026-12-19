@@ -186,7 +186,7 @@ export function AssessmentCreateScreen() {
           />
           <span className="min-w-0 flex-1">
             <span className="block text-[15px] font-medium">{pick(test.name, locale)}</span>
-            <span className="mt-0.5 block text-[11px] tracking-wide text-ink-muted uppercase">
+            <span className="mt-0.5 block text-[11px] tracking-wide text-ink-muted">
               {t(`dimensions.${test.dimension}`)}
               {isCore && ` · ${t('assessments.core')}`}
               {origin(test.slug) === 'document' && ` · ${t('assessments.fromDocument')}`}
@@ -345,7 +345,7 @@ export function AssessmentCreateScreen() {
                     <span className="text-[14px] font-semibold">
                       {pick(battery.name, locale)}
                       {battery.slug === suggested?.slug ? (
-                        <span className="ml-2 align-middle text-[10px] font-medium tracking-wide text-accent uppercase">
+                        <span className="ml-2 align-middle text-[10px] font-medium tracking-wide text-accent">
                           {t('assessments.suggested')}
                         </span>
                       ) : null}
@@ -376,7 +376,7 @@ export function AssessmentCreateScreen() {
             <PanelHeader title={t('assessments.scope')} />
             <div className="flex items-baseline gap-4 px-4 pt-3">
               <span>
-                <span className="readout font-display text-[30px] leading-none font-bold">
+                <span className="readout font-display text-[30px] leading-none font-semibold">
                   {selected.length}
                 </span>
                 <span className="ml-1.5 text-[12px] text-ink-muted">
@@ -384,7 +384,7 @@ export function AssessmentCreateScreen() {
                 </span>
               </span>
               <span>
-                <span className="readout font-display text-[30px] leading-none font-bold">
+                <span className="readout font-display text-[30px] leading-none font-semibold">
                   {covered.size}
                   <span className="text-[16px] text-ink-muted">/{PERFORMANCE_DIMENSIONS.length}</span>
                 </span>

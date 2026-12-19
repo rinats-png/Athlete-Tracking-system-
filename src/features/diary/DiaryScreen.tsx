@@ -124,7 +124,7 @@ export function DiaryScreen() {
             <ChevronLeft size={18} aria-hidden />
           </Button>
           <div className="text-center">
-            <p className="font-display text-[18px] font-bold uppercase tracking-[0.06em]">
+            <p className="font-display text-[18px] font-semibold">
               {day === today ? t('diary.today') : day === shift(today, -1) ? t('diary.yesterday') : formatDate(`${day}T12:00:00Z`, locale)}
             </p>
             {day !== today && (
@@ -387,7 +387,7 @@ export function DiaryScreen() {
                 aria-pressed={enabled(field)}
                 onClick={() => toggleField(field)}
                 className={cn(
-                  'min-h-11 rounded-pill border px-3 font-display text-[11px] font-semibold tracking-[0.1em] uppercase transition-colors',
+                  'min-h-11 rounded-pill border px-3 font-display text-[11px] font-semibold tracking-[0.1em] transition-colors',
                   enabled(field) ? 'border-accent bg-accent-quiet text-ink' : 'border-line text-ink-muted hover:text-ink',
                 )}
               >

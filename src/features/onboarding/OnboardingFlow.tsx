@@ -289,7 +289,7 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
         <span className="label-tag">
           {t('onboarding.stepOf', { step: clamped + 1, total: steps.length })}
         </span>
-        <h1 className="mt-1.5 font-display text-[30px] leading-none font-bold uppercase sm:text-[40px]">
+        <h1 className="mt-1.5 font-display text-[30px] leading-none font-semibold sm:text-[40px]">
           {t(`onboarding.${step}.title`)}
         </h1>
         <p className="mt-2.5 max-w-[56ch] text-[14px] leading-relaxed text-ink-secondary">
@@ -832,7 +832,7 @@ function PlanStep({
     <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-4 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6">
       <header className="shrink-0 border-b-2 border-ink pb-4">
         <span className="label-tag">{t('onboarding.result.eyebrow')}</span>
-        <h1 className="mt-1.5 font-display text-[30px] leading-none font-bold uppercase sm:text-[40px]">
+        <h1 className="mt-1.5 font-display text-[30px] leading-none font-semibold sm:text-[40px]">
           {discipline
             ? t('onboarding.result.title', { sport: pick(discipline.name, lang) })
             : t('onboarding.result.titleGeneral')}

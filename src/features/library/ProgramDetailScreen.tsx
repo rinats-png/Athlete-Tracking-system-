@@ -66,7 +66,7 @@ export function ProgramDetailScreen() {
     <div data-testid="program-detail">
       <PhotoCard image={goalImage(plan.goal)} className="mb-4 min-h-[170px] gap-1 p-4" data-testid="prog-hero">
         <span className="label-tag">{t(`prog.goals.${plan.goal}`)}</span>
-        <h1 className="font-display text-[30px] leading-none font-bold">{plan.title}</h1>
+        <h1 className="font-display text-[30px] leading-none font-semibold">{plan.title}</h1>
         <span className="text-[13px] text-[#B9CCC7]">{t('prog.meta', { weeks: plan.weeks, days: plan.sessions_per_week, sessions: plan.sessionCount })}</span>
       </PhotoCard>
       <div className="-mt-2 mb-3"><FitTag fit={planFit(plan.goal, discipline)} sport={sport} testId="prog-fit" /></div>

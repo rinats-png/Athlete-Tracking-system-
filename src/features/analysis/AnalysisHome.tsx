@@ -129,7 +129,7 @@ export function AnalysisHome() {
           <div className="px-4 py-3">
             {potential ? (
               <>
-                <p className="font-display text-[22px] leading-none font-bold">{axisLabel(potential.axisId, t, locale)}</p>
+                <p className="font-display text-[22px] leading-none font-semibold">{axisLabel(potential.axisId, t, locale)}</p>
                 <p className="mt-1.5 text-[13px] text-accent-ink/75">
                   {'hasData' in potential && !potential.hasData ? t('overview.potentialUnmeasured') : t('overview.potentialBody')}
                 </p>
@@ -143,7 +143,7 @@ export function AnalysisHome() {
           <PanelHeader title={t('analysisHome.recommendation')} />
           {suggestion && suggestedTest ? (
             <div className="px-4 py-3">
-              <p className="font-display text-[22px] leading-none font-bold">{pick(suggestedTest.name, locale)}</p>
+              <p className="font-display text-[22px] leading-none font-semibold">{pick(suggestedTest.name, locale)}</p>
               <p className="mt-2 text-[12px] leading-relaxed text-ink-secondary">
                 <span className="label-tag mr-1.5">{t('analysisHome.reasonLabel')}</span>
                 {suggestion.reasons.slice(0, 3).map((r) => t(`overview.reasons.${r}`)).join(' ')}

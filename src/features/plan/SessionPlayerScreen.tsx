@@ -351,7 +351,7 @@ export function SessionPlayerScreen() {
       <header className="relative -mt-16 mb-4">
         {run.workout && <p className="label-tag mb-1 !text-accent-text" data-testid="player-elapsed">{t('workout.running', { time: formatClock(run.elapsedS) })}</p>}
         <span className="label-tag">{t('player.eyebrow')} · {sessionSource(session, t)}</span>
-        <h1 className="mt-1 font-display text-[36px] leading-none font-bold">{sessionName(session, t)}</h1>
+        <h1 className="mt-1 font-display text-[36px] leading-none font-semibold">{sessionName(session, t)}</h1>
         <span className="mt-2 block"><ReviewMark state={review} testId="player-unreviewed" /></span>
         <InfoNote text={t('player.intro')} />
       </header>
@@ -434,8 +434,8 @@ export function SessionPlayerScreen() {
               <p className={`mt-2 truncate text-center text-[13px] text-[#C8F3DF] ${LAND_HIDE}`}>{sessionName(session, t)} · {t('player.stepOf', { step: step + 1, of: steps.length })}</p>
               {current && <Segments className={`mt-3 ${LAND_HIDE}`} total={current.of} done={current.kind === 'rest' ? current.index : current.index - 1} current={current.kind === 'work' ? current.index - 1 : null} />}
               <div className="my-auto text-center">
-                <p className="font-display text-[clamp(30px,9vw,44px)] leading-none font-bold text-[#F7D99A]">{finished ? t('player.allDone') : current ? t(current.kind === 'work' ? 'player.work' : 'player.rest', { index: current.index, of: current.of }) : ''}</p>
-                <p className={`font-display text-[clamp(120px,48vw,280px)] leading-[0.9] font-bold tracking-tight tabular-nums ${LAND_BIG}`} aria-live="off" data-testid="player-clock">{mmss(remaining)}</p>
+                <p className="font-display text-[clamp(30px,9vw,44px)] leading-none font-semibold text-[#F7D99A]">{finished ? t('player.allDone') : current ? t(current.kind === 'work' ? 'player.work' : 'player.rest', { index: current.index, of: current.of }) : ''}</p>
+                <p className={`font-display text-[clamp(120px,48vw,280px)] leading-[0.9] font-semibold tracking-tight tabular-nums ${LAND_BIG}`} aria-live="off" data-testid="player-clock">{mmss(remaining)}</p>
                 {!running && !finished && <p className="mt-2 text-[16px] font-semibold">{t('workout.paused')}</p>}
                 {steps[step + 1] && <p className={`mt-2 text-[15px] text-[#C8F3DF] ${LAND_HIDE}`}>{steps[step + 1].kind === 'rest' ? t('stage.thenRest', { time: mmss(steps[step + 1].seconds) }) : t('stage.thenWork', { time: mmss(steps[step + 1].seconds) })}</p>}
               </div>

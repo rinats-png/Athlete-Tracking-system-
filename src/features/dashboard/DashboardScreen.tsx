@@ -149,7 +149,7 @@ export function DashboardScreen() {
       <section className="mb-4 flex flex-wrap items-end justify-between gap-4">
         <div>
           <span className="label-tag">{t('dashboard.greeting')}</span>
-          <h1 className="mt-1 font-display text-[30px] leading-none font-bold tracking-[0.01em] sm:text-[38px]">
+          <h1 className="mt-1 font-display text-[30px] leading-none font-semibold tracking-[0.01em] sm:text-[38px]">
             {athlete.firstName} {athlete.lastName ?? ''}
           </h1>
           <p className="mt-1.5 text-[13px] text-ink-secondary">

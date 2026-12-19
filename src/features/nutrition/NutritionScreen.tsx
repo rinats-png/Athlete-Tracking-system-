@@ -87,7 +87,7 @@ export function NutritionScreen() {
             <ChevronLeft size={18} aria-hidden />
           </Button>
           <div className="text-center">
-            <p className="font-display text-[18px] font-bold uppercase tracking-[0.06em]">{day === today ? t('diary.today') : day === shift(today, -1) ? t('diary.yesterday') : formatDate(`${day}T12:00:00Z`, locale)}</p>
+            <p className="font-display text-[18px] font-semibold">{day === today ? t('diary.today') : day === shift(today, -1) ? t('diary.yesterday') : formatDate(`${day}T12:00:00Z`, locale)}</p>
             {day !== today && (
               <button type="button" onClick={() => setDay(today)} className="text-[11px] text-accent-text underline-offset-2 hover:underline">
                 {t('diary.backToToday')}
@@ -134,7 +134,7 @@ export function NutritionScreen() {
                         <div className="min-w-0">
                           <p className="truncate text-[14px]">
                             {item.name}
-                            <span className="ml-2 text-[10px] tracking-wide text-ink-muted uppercase">{t(`nutrition.source.${item.source}`)}</span>
+                            <span className="ml-2 text-[10px] tracking-wide text-ink-muted">{t(`nutrition.source.${item.source}`)}</span>
                           </p>
                           <p className="readout text-[12px] text-ink-muted">
                             {item.grams} g · {formatNumber(im.kcal, locale, 0)} kcal · P {formatNumber(im.protein, locale, 0)} · KH {formatNumber(im.carbs, locale, 0)} · F {formatNumber(im.fat, locale, 0)}

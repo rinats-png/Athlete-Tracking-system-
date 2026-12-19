@@ -163,7 +163,7 @@ function Tile({
       </span>
       <span
         className={cn(
-          'readout font-display text-[22px] leading-tight font-bold',
+          'readout font-display text-[22px] leading-tight font-semibold',
           tone === 'good' && 'text-accent-text',
           tone === 'warn' && 'text-warning',
         )}

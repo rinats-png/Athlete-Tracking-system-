@@ -32,7 +32,7 @@ export function RatingScale({ level, compact = false }: { level: RatingLevel | n
             <span
               key={step}
               className={cn(
-                'truncate text-[10px] uppercase tracking-wide',
+                'truncate text-[10px] tracking-wide',
                 index === reached ? 'font-semibold text-ink' : 'text-ink-muted',
               )}
             >

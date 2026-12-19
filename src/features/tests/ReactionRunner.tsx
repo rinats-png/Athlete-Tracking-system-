@@ -178,7 +178,7 @@ export function ReactionRunner({ mode, results, slug, onResult }: { mode: Reacti
                 data-lit={phase === 'stimulus' && target === b}
                 onPointerDown={(e) => tap(b, e)}
                 aria-label={t('reaction.box', { n: b + 1 })}
-                className={cn('flex h-28 items-center justify-center rounded-md border-2 text-[28px] font-bold', phase === 'stimulus' && target === b ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-surface-sunken')}
+                className={cn('flex h-28 items-center justify-center rounded-md border-2 text-[28px] font-semibold', phase === 'stimulus' && target === b ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-surface-sunken')}
               >
                 {phase === 'stimulus' && target === b ? '×' : ''}
               </button>

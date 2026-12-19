@@ -72,7 +72,7 @@ export function PlanLibraryScreen() {
           {list.map((x) => (
             <li key={x.id}>
               <Link to={`/plan/vorlagen/${x.id}`} data-testid={`tpl-card-${x.id}`} className="block rounded-lg border border-line bg-surface-raised p-4">
-                <p className="font-display text-[17px] font-bold">{t(`tpl.t.${x.id}.name`)}</p>
+                <p className="font-display text-[17px] font-semibold">{t(`tpl.t.${x.id}.name`)}</p>
                 <p className="mt-1 text-[13px] text-ink-secondary">{t(`tpl.t.${x.id}.sum`)}</p>
                 <FitTag fit={planFit(GOAL_OF_FAMILY[x.family], discipline)} sport={sport} testId={`tpl-fit-${x.id}`} />
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -96,7 +96,7 @@ function SlotRow({ tpl, slot }: { tpl: PlanTemplate; slot: PlanTemplate['slots']
   const rule = slot.ruleId ? TRAINING_RULES.find((r) => r.id === slot.ruleId) : null
   return (
     <li className="border-t border-line px-4 py-3 first:border-t-0" data-testid={`tpl-slot-${slot.key}`}>
-      <p className="font-display text-[15px] font-bold">
+      <p className="font-display text-[15px] font-semibold">
         {t(`plan.intent.${slot.intent}`)}
         <span className="ml-2 text-[12px] font-normal text-ink-muted"><WeeksText from={slot.weekFrom} to={slot.weekTo} weeks={tpl.weeks} /></span>
       </p>
@@ -243,7 +243,7 @@ export function PlanTemplateFitScreen() {
           <ul>
             {fit.sessions.map((s) => (
               <li key={s.id} className="border-t border-line px-4 py-3 first:border-t-0" data-testid={`fit-session-${s.id}`}>
-                <p className="font-display text-[15px] font-bold">
+                <p className="font-display text-[15px] font-semibold">
                   {t(`plan.day.${s.day}`)} · {t(`plan.intent.${s.primaryIntent}`)}
                   <span className="ml-2 text-[12px] font-normal text-ink-muted"><WeeksText from={s.weekFrom} to={s.weekTo} weeks={tpl.weeks} /></span>
                 </p>

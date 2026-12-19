@@ -56,7 +56,7 @@ export function PersonalBests({
                 className="flex min-h-16 flex-col justify-center gap-0.5 px-4 py-3 transition-colors hover:bg-surface-sunken"
               >
                 <span className="truncate text-[13px]">{pick(test?.name, locale) ?? best.testSlug}</span>
-                <span className="readout font-display text-[19px] leading-tight font-bold tabular-nums">
+                <span className="readout font-display text-[19px] leading-tight font-semibold tabular-nums">
                   {formatResultValue(best.result, locale, data.profile.unitSystem)}
                 </span>
                 <span className={cn('text-[11px]', stale ? 'text-warning' : 'text-ink-muted')}>

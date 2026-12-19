@@ -57,10 +57,10 @@ export function WelcomeScreen({ onEnter }: { onEnter: (mode: 'own' | 'demo') => 
         {/* --- Kopf ------------------------------------------------------ */}
         <header className="flex items-start justify-between px-6 py-6 sm:px-10">
           <div className="flex flex-col gap-1.5">
-            <span className="font-display text-[22px] leading-none font-bold tracking-[0.12em] uppercase sm:text-[26px]">
+            <span className="font-display text-[22px] leading-none font-semibold sm:text-[26px]">
               Kydon
             </span>
-            <span className="readout text-[10px] tracking-[0.2em] text-ink-muted uppercase">
+            <span className="readout text-[10px] tracking-[0.2em] text-ink-muted">
               [ {t('welcome.halo.version')} ]
             </span>
           </div>
@@ -69,7 +69,7 @@ export function WelcomeScreen({ onEnter }: { onEnter: (mode: 'own' | 'demo') => 
               <a
                 key={id}
                 href={`#${id}`}
-                className="flex min-h-11 items-center gap-1 text-[11px] font-medium tracking-[0.1em] text-ink-secondary uppercase transition-colors hover:text-ink"
+                className="flex min-h-11 items-center gap-1 text-[11px] font-medium tracking-[0.1em] text-ink-secondary transition-colors hover:text-ink"
               >
                 {t(`welcome.halo.nav.${id}`)}
                 <ArrowUpRight size={12} strokeWidth={2} aria-hidden />
@@ -86,11 +86,11 @@ export function WelcomeScreen({ onEnter }: { onEnter: (mode: 'own' | 'demo') => 
           <div className="lg:col-span-8">
             <p
               data-reveal
-              className="readout mb-5 text-[10px] tracking-[0.2em] text-ink uppercase sm:text-[11px]"
+              className="readout mb-5 text-[10px] tracking-[0.2em] text-ink sm:text-[11px]"
             >
               [ {t('welcome.eyebrow')} ]
             </p>
-            <h1 className="font-display text-[12vw] leading-[0.9] font-bold tracking-[-0.025em] uppercase lg:text-[6vw]">
+            <h1 className="font-display text-[12vw] leading-[0.9] font-semibold tracking-[-0.025em] lg:text-[6vw]">
               <span className="mask-r block [filter:drop-shadow(0_0_15px_var(--headline-glow))]">
                 <SplitText>{headline[0]}</SplitText>
               </span>
@@ -107,9 +107,9 @@ export function WelcomeScreen({ onEnter }: { onEnter: (mode: 'own' | 'demo') => 
           <div className="flex flex-col justify-end gap-6 pb-4 lg:col-span-4">
             <div data-reveal className="flex items-center justify-between">
               <span className="text-[30px] leading-none font-light tracking-[-0.05em]">
-                ( <span className="readout font-bold">B</span> )
+                ( <span className="readout font-semibold">B</span> )
               </span>
-              <span className="readout text-[10px] tracking-[0.2em] text-ink-secondary uppercase">
+              <span className="readout text-[10px] tracking-[0.2em] text-ink-secondary">
                 [ {t('welcome.halo.since')} ]
               </span>
             </div>
@@ -138,7 +138,7 @@ export function WelcomeScreen({ onEnter }: { onEnter: (mode: 'own' | 'demo') => 
           style={{ background: 'color-mix(in oklab, var(--plane) 40%, transparent)' }}
         >
           <div className="mb-14 grid gap-8 lg:grid-cols-12">
-            <p className="readout text-[11px] tracking-[0.2em] text-ink-muted uppercase lg:col-span-4">
+            <p className="readout text-[11px] tracking-[0.2em] text-ink-muted lg:col-span-4">
               / {t('welcome.halo.aboutLabel')}
             </p>
             <div className="lg:col-span-8">
@@ -204,18 +204,18 @@ export function WelcomeScreen({ onEnter }: { onEnter: (mode: 'own' | 'demo') => 
         <section id="how" className="border-t border-line/60 bg-plane">
           <div className="grid border-b border-line/60 md:grid-cols-4">
             <div className="flex min-h-[200px] flex-col justify-between border-b border-line/60 p-8 md:border-b-0">
-              <span className="font-display text-[20px] font-bold tracking-[0.08em] uppercase opacity-80">
+              <span className="font-display text-[20px] font-semibold opacity-80">
                 Kydon
               </span>
-              <span className="readout text-[9px] tracking-[0.3em] text-ink-muted uppercase">
+              <span className="readout text-[9px] tracking-[0.3em] text-ink-muted">
                 [ {t('welcome.halo.claim')} ]
               </span>
             </div>
             <div className="p-8 md:col-span-3 lg:p-12">
-              <p className="readout mb-4 text-[10px] tracking-[0.4em] text-ink-muted uppercase">
+              <p className="readout mb-4 text-[10px] tracking-[0.4em] text-ink-muted">
                 / {t('welcome.halo.missionLabel')}
               </p>
-              <h3 className="font-display text-[12vw] leading-[0.9] font-bold tracking-[-0.025em] uppercase md:text-[6vw]">
+              <h3 className="font-display text-[12vw] leading-[0.9] font-semibold tracking-[-0.025em] md:text-[6vw]">
                 <SplitText>{t('welcome.halo.missionA')}</SplitText>{' '}
                 {/* Wort und Stern zusammen: sonst rutscht der Stern allein in
                     die nächste Zeile und steht dort ohne Bezug. */}
@@ -235,7 +235,7 @@ export function WelcomeScreen({ onEnter }: { onEnter: (mode: 'own' | 'demo') => 
               <span className="flex size-8 items-center justify-center rounded-[2px] border border-line/60 bg-ink/5">
                 <span className="soft-pulse size-1 rounded-pill bg-ink" aria-hidden />
               </span>
-              <p className="readout text-[10px] tracking-[0.2em] text-ink-muted uppercase">
+              <p className="readout text-[10px] tracking-[0.2em] text-ink-muted">
                 {t('welcome.halo.systemNote')}
               </p>
             </div>
@@ -261,7 +261,7 @@ export function WelcomeScreen({ onEnter }: { onEnter: (mode: 'own' | 'demo') => 
                   {DISCIPLINES.map((discipline) => (
                     <span
                       key={discipline.id}
-                      className="mx-8 inline-block text-[28px] font-bold tracking-[-0.05em] text-ink/20 transition-colors md:mx-16 md:text-[42px]"
+                      className="mx-8 inline-block text-[28px] font-semibold tracking-[-0.05em] text-ink/20 transition-colors md:mx-16 md:text-[42px]"
                     >
                       {pick(discipline.name, locale)}
                     </span>
@@ -308,7 +308,7 @@ export function WelcomeScreen({ onEnter }: { onEnter: (mode: 'own' | 'demo') => 
           </p>
           <p
             aria-hidden
-            className="font-display mt-10 text-center text-[13.5vw] leading-none font-bold tracking-[0.06em] whitespace-nowrap text-ink/15 uppercase select-none"
+            className="font-display mt-10 text-center text-[13.5vw] leading-none font-semibold whitespace-nowrap text-ink/15 select-none"
           >
             Kydon
           </p>
@@ -336,7 +336,7 @@ function BracketButton({
       onClick={onClick}
       className={cn(
         'corner-brackets relative min-h-11 overflow-hidden rounded-[2px] px-6 py-3',
-        'border border-ink/30 bg-plane/60 text-[12px] font-medium tracking-[0.1em] uppercase backdrop-blur-2xl',
+        'border border-ink/30 bg-plane/60 text-[12px] font-medium tracking-[0.1em] backdrop-blur-2xl',
         'transition-colors hover:bg-plane/85 sm:px-8 sm:text-[14px]',
       )}
     >

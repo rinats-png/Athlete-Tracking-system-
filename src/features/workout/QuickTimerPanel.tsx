@@ -50,7 +50,7 @@ export default function QuickTimerPanel({ timer, open, onOpen, onClose }: { time
       </div>
       {timer ? (
         <>
-          <p className={cn('readout text-center font-display text-[64px] leading-none font-bold', done && 'text-warning')} data-testid="quick-timer-time" aria-live="off">
+          <p className={cn('readout text-center font-display text-[64px] leading-none font-semibold', done && 'text-warning')} data-testid="quick-timer-time" aria-live="off">
             {formatClock(Math.ceil(shown))}
           </p>
           <p className="mt-1 text-center text-[13px] text-ink-secondary">{done ? t('quickTimer.done') : timer.kind === 'countdown' ? t('quickTimer.countdown') : t('quickTimer.stopwatch')}</p>

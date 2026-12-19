@@ -130,7 +130,7 @@ export function FoodSearch({ onAdd }: { onAdd: (item: StoredMealItem) => void })
         <div className="mt-3 border border-line bg-surface-sunken p-3" data-testid="food-picked">
           <p className="text-[14px]">
             {picked.kind === 'core' ? picked.food.name : `${picked.food.name}${picked.food.brand ? ` (${picked.food.brand})` : ''}`}
-            <span className="ml-2 text-[11px] tracking-wide text-ink-muted uppercase" data-testid="food-source">
+            <span className="ml-2 text-[11px] tracking-wide text-ink-muted" data-testid="food-source">
               {picked.kind === 'core' ? (picked.food.source === 'v4' ? t('nutrition.source.core') : foodSource(picked.food.source).short) : t('nutrition.source.off')}
             </span>
           </p>

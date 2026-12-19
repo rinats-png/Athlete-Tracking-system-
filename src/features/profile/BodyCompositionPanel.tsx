@@ -87,7 +87,7 @@ function Figure({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <dt className="label-tag">{label}</dt>
-      <dd className="readout mt-1 font-display text-[20px] font-bold tabular-nums">{value}</dd>
+      <dd className="readout mt-1 font-display text-[20px] font-semibold tabular-nums">{value}</dd>
     </div>
   )
 }

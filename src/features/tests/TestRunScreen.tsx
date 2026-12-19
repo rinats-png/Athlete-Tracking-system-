@@ -368,7 +368,7 @@ export function TestRunScreen() {
                           {formulaFor(key)?.source === 'provisional' ? (
                             <span
                               title={t('tests.provisionalHint')}
-                              className="ml-1.5 align-middle text-[10px] uppercase tracking-wide text-ink-muted"
+                              className="ml-1.5 align-middle text-[10px] tracking-wide text-ink-muted"
                             >
                               {t('tests.provisional')}
                             </span>

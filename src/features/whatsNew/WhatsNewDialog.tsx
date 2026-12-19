@@ -57,7 +57,7 @@ export function WhatsNewDialog() {
     >
       <div className="px-5 pt-5 pb-3">
         <p className="label-tag">{t('whatsNew.eyebrow')}</p>
-        <h2 id="whats-new-title" className="mt-1 font-display text-[26px] font-bold uppercase tracking-[0.04em]">
+        <h2 id="whats-new-title" className="mt-1 font-display text-[26px] font-semibold">
           {t('whatsNew.title')}
         </h2>
       </div>

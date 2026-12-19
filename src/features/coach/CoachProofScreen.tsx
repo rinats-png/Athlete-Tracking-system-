@@ -147,7 +147,7 @@ function Stat({ label, value, tone = 'neutral' }: { label: string; value: string
       <span className="label-tag">{label}</span>
       <p
         className={cn(
-          'readout mt-1 font-display text-[26px] leading-none font-bold tabular-nums',
+          'readout mt-1 font-display text-[26px] leading-none font-semibold tabular-nums',
           tone === 'good' && 'text-accent-text',
           tone === 'warn' && 'text-warning',
         )}

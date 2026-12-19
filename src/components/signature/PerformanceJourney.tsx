@@ -56,8 +56,8 @@ export function PerformanceJourney({
               />
               <span
                 className={cn(
-                  'mt-2 block text-[8px] leading-snug tracking-[0.1em] uppercase',
-                  now ? 'font-bold text-ink' : 'text-ink-muted',
+                  'mt-2 block text-[8px] leading-snug tracking-[0.1em]',
+                  now ? 'font-semibold text-ink' : 'text-ink-muted',
                 )}
               >
                 {t(`journey.kind.${node.kind}`)}

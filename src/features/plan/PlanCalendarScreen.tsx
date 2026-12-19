@@ -65,7 +65,7 @@ function Card({ o, picked, missed, onPick }: { o: Occurrence; picked: boolean; m
       data-planned={o.planned}
       className={cn('w-full rounded-md border px-3 py-2 text-left', picked ? 'border-accent bg-accent-quiet' : 'border-line bg-surface-raised', o.done && 'opacity-70', missed && 'border-dashed border-warning')}
     >
-      <span className="flex items-center gap-2 font-display text-[14px] font-bold">
+      <span className="flex items-center gap-2 font-display text-[14px] font-semibold">
         {o.done && <Check size={14} aria-label={t('cal.done')} />}
         {o.time && <span className="readout text-accent-text" data-testid={`cal-time-${s.id}`}>{o.time}</span>}
         {sessionName(s, t)}
@@ -293,7 +293,7 @@ export function PlanCalendarScreen() {
         <>
           <div className="mb-3 flex items-center justify-between">
             <button type="button" aria-label={t('cal.prev')} onClick={() => setAnchor(addDays(monday, -7))} data-testid="cal-prev" className="min-h-11 min-w-11"><ChevronLeft size={20} /></button>
-            <p className="text-center font-display text-[16px] font-bold" data-testid="cal-week">{weekLabel}<span className="block text-[12px] font-normal text-ink-secondary">{dm(monday)}–{dm(addDays(monday, 6))}</span></p>
+            <p className="text-center font-display text-[16px] font-semibold" data-testid="cal-week">{weekLabel}<span className="block text-[12px] font-normal text-ink-secondary">{dm(monday)}–{dm(addDays(monday, 6))}</span></p>
             <button type="button" aria-label={t('cal.next')} onClick={() => setAnchor(addDays(monday, 7))} data-testid="cal-next" className="min-h-11 min-w-11"><ChevronRight size={20} /></button>
           </div>
           <ul className="space-y-2">{calendarDays(block, monday, 7, today).map(dayCell)}</ul>
@@ -304,7 +304,7 @@ export function PlanCalendarScreen() {
         <div data-testid="cal-month">
           <div className="mb-3 flex items-center justify-between">
             <button type="button" aria-label={t('cal.prevMonth')} onClick={() => setAnchor(prevMonth)} data-testid="cal-prev-month" className="min-h-11 min-w-11"><ChevronLeft size={20} /></button>
-            <p className="font-display text-[16px] font-bold" data-testid="cal-month-label">{new Date(`${monthFirst}T00:00:00Z`).toLocaleDateString(undefined, { month: 'long', year: 'numeric', timeZone: 'UTC' })}</p>
+            <p className="font-display text-[16px] font-semibold" data-testid="cal-month-label">{new Date(`${monthFirst}T00:00:00Z`).toLocaleDateString(undefined, { month: 'long', year: 'numeric', timeZone: 'UTC' })}</p>
             <button type="button" aria-label={t('cal.nextMonth')} onClick={() => setAnchor(nextMonth)} data-testid="cal-next-month" className="min-h-11 min-w-11"><ChevronRight size={20} /></button>
           </div>
           <div className="mb-1 grid grid-cols-7 gap-1 text-center text-[11px] text-ink-secondary">{[1, 2, 3, 4, 5, 6, 7].map((d) => <span key={d}>{t(`plan.day.${d}`)}</span>)}</div>
@@ -323,7 +323,7 @@ export function PlanCalendarScreen() {
                   aria-label={`${t(`plan.day.${c.weekday}`)} ${c.date}${c.items.length ? ` · ${c.items.length}` : ''}${(events.get(c.date) ?? []).map((e) => ` · ${t(`cal.ev.${e.kind}`)}`).join('')}`}
                   className={cn('flex min-h-14 flex-col items-center justify-between rounded-md border p-1 text-[11px]', c.date === today ? 'border-accent' : 'border-line', !inMonth && 'opacity-40', target === c.date && 'bg-accent-quiet', canTarget && 'border-dashed')}
                 >
-                  <span className={cn(block.eventDay === c.date && 'font-bold text-warning')}>{c.date.slice(8, 10)}</span>
+                  <span className={cn(block.eventDay === c.date && 'font-semibold text-warning')}>{c.date.slice(8, 10)}</span>
                   {(events.get(c.date) ?? []).length > 0 && <span className="flex gap-0.5" data-testid={`cal-mev-${c.date}`}>{(events.get(c.date) ?? []).map((e) => <span key={`${e.kind}${e.ref ?? ''}`} className={cn('h-1.5 w-1.5', e.kind === 'competition' ? 'bg-warning' : 'bg-accent')} aria-hidden />)}</span>}
                   <span className="flex flex-wrap justify-center gap-0.5">
                     {c.items.map((o) => <span key={keyOf(o)} className={cn('h-2 w-2 rounded-full', o.done ? 'bg-accent' : isMissed(o) ? 'border border-warning' : 'border border-accent', o.session.highIntensity && !o.done && 'bg-accent/40')} />)}
@@ -345,7 +345,7 @@ export function PlanCalendarScreen() {
               return (
                 <li key={w} className="border-t border-line px-4 py-2 first:border-t-0">
                   <button type="button" onClick={() => { setAnchor(addDays(block.startDay, (w - 1) * 7)); setView('week') }} className="w-full text-left" data-testid={`cal-phase-week-${w}`}>
-                    <span className="font-display text-[14px] font-bold">{t('cal.weekShort', { n: w })}</span>
+                    <span className="font-display text-[14px] font-semibold">{t('cal.weekShort', { n: w })}</span>
                     <span className="ml-2 text-[12px] text-ink-secondary">{t('cal.count', { done: list.filter((x) => x.done).length, total: list.length })}</span>
                     <span className="block text-[12px] text-ink-muted">{[...new Set(list.map((x) => t(`plan.intent.${x.session.primaryIntent}`)))].join(' · ')}</span>
                   </button>

@@ -78,7 +78,7 @@ export function FreeCatalogScreen() {
               <button type="button" onClick={() => { setPlanId(p.plan_id); setWeek(1) }} data-testid={`free-plan-${p.plan_id}`} className="flex min-h-16 w-full items-center gap-3 py-3 text-left">
                 <Thumb src={goalImage(p.goal)} />
                 <span className="min-w-0 flex-1">
-                  <span className="block font-display text-[16px] leading-tight font-bold">{p.title}</span>
+                  <span className="block font-display text-[16px] leading-tight font-semibold">{p.title}</span>
                   <span className="mt-0.5 block text-[12px] text-ink-secondary">{t('prog.metaShort', { weeks: p.weeks, days: p.sessions_per_week })}</span>
                 </span>
                 <ChevronRight size={18} aria-hidden className="text-ink-muted" />
@@ -243,7 +243,7 @@ export function FreePlayerScreen() {
       <header className="relative -mt-16 mb-4">
         {run.workout && <p className="label-tag mb-1 !text-accent-text" data-testid="player-elapsed">{t('workout.running', { time: formatClock(run.elapsedS) })}</p>}
         <span className="label-tag">{t('free.eyebrow')} · {sessionSource(session, t)}</span>
-        <h1 className="mt-1 font-display text-[36px] leading-none font-bold">{sessionName(session, t)}</h1>
+        <h1 className="mt-1 font-display text-[36px] leading-none font-semibold">{sessionName(session, t)}</h1>
         <p className="mt-2 text-[12px] text-ink-secondary">{t('free.noSlot')}</p>
       </header>
       {run.conflict && <WorkoutConflict other={run.conflict} onReplace={() => run.replace({ session })} />}

@@ -63,7 +63,7 @@ export function AssessmentSummaryScreen() {
       <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
         <span className="label-tag">{t('assessments.summary')}</span>
-        <h1 className="mt-1 font-display text-[28px] leading-tight font-bold sm:text-[34px]">
+        <h1 className="mt-1 font-display text-[28px] leading-tight font-semibold sm:text-[34px]">
           {assessment.title ?? formatDate(assessment.performedOn, locale)}
         </h1>
         <p className="mt-1.5 text-[14px] text-ink-secondary">

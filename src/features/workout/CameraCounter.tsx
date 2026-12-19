@@ -309,7 +309,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
       {stage === 'counting' && (
         <>
           <div className="pointer-events-none absolute top-24 right-5 text-right">
-            <p className="readout font-display text-[clamp(110px,36vw,160px)] leading-none font-bold drop-shadow-[0_4px_24px_rgba(0,0,0,.6)]" data-testid="camera-count" aria-live="polite">{count}</p>
+            <p className="readout font-display text-[clamp(110px,36vw,160px)] leading-none font-semibold drop-shadow-[0_4px_24px_rgba(0,0,0,.6)]" data-testid="camera-count" aria-live="polite">{count}</p>
             {target != null && <p className="label-tag !text-[#E9EFEB]">{t('workout.camera.ofTarget', { target })}</p>}
           </div>
           <div className="relative mt-auto px-3 pb-[max(1rem,env(safe-area-inset-bottom))]">

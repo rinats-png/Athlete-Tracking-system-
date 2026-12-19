@@ -47,7 +47,7 @@ export function CoachToday() {
     <div data-testid="coach-today">
       <header className="mb-4">
         <p className="label-tag">{t('coachToday.eyebrow')}</p>
-        <h1 className="mt-1 font-display text-[30px] leading-tight font-bold sm:text-[36px]">{data.branding.organisation || t('coachToday.title')}</h1>
+        <h1 className="mt-1 font-display text-[30px] leading-tight font-semibold sm:text-[36px]">{data.branding.organisation || t('coachToday.title')}</h1>
         <p className="mt-1 text-[14px] text-ink-secondary">{t('coachToday.week', { from: d(today.week.from), to: d(today.week.to) })}</p>
       </header>
 
@@ -170,7 +170,7 @@ export function CoachToday() {
             <p className="label-tag">{t('coachToday.testDay.title')}</p>
             {today.testDay ? (
               <>
-                <p className="mt-1 font-display text-[22px] font-bold">{today.testDay.title || t('testDay.plural')}</p>
+                <p className="mt-1 font-display text-[22px] font-semibold">{today.testDay.title || t('testDay.plural')}</p>
                 <p className="text-[13px] text-ink-secondary">
                   {t('coachToday.testDay.body', { athletes: today.testDay.athletes, stations: today.testDay.stations })} · {d(today.testDay.plannedOn)}
                 </p>
@@ -320,7 +320,7 @@ function CopilotCard({ today }: { today: CoachTodayView }) {
         ))}
       </ul>
       <div className="px-4 pb-4">
-        <h3 className="mt-2 text-[12px] font-semibold uppercase tracking-wide text-ink-muted">{t('coachToday.copilot.draftsTitle')}</h3>
+        <h3 className="mt-2 text-[12px] font-semibold tracking-wide text-ink-muted">{t('coachToday.copilot.draftsTitle')}</h3>
         {copilot.drafts.length === 0 ? (
           <p className="mt-1 text-[14px] text-ink-secondary">{t('coachToday.copilot.none')}</p>
         ) : (

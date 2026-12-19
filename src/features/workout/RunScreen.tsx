@@ -218,7 +218,7 @@ export function RunScreen() {
     return (
       <div data-testid="run-setup">
         <Link to={back ?? '/plan'} className="mb-2 inline-flex min-h-11 items-center gap-1 text-[13px] text-accent-text"><X size={16} aria-hidden />{t('workout.close')}</Link>
-        <h1 className="font-display text-[34px] leading-none font-bold">{t('workout.run.title')}</h1>
+        <h1 className="font-display text-[34px] leading-none font-semibold">{t('workout.run.title')}</h1>
         <p className="mt-1 text-[14px] text-ink-secondary">{t('workout.run.intro')}</p>
         {planText && <p className="mt-3 rounded-xl border border-accent px-3 py-2 text-[13px]" data-testid="run-plan">{t('workout.fromPlan', { text: planText })}</p>}
         {run.conflict && <div className="mt-4"><WorkoutConflict other={run.conflict} onReplace={start} /></div>}
@@ -285,8 +285,8 @@ export function RunScreen() {
         </p>
         {spec2 && <Segments className={cn('mt-3', LAND_HIDE)} total={spec2.reps} done={repsDone ?? 0} current={r.phase === 'work' || r.phase === 'rest' ? r.rep - 1 : null} />}
         <div className="my-auto text-center">
-          <p className="font-display text-[clamp(28px,8vw,40px)] leading-none font-bold text-[#F7D99A]" data-testid="run-phase">{label}{restWord ? ` · ${restWord}` : ''}</p>
-          <p className={cn('font-display leading-[0.9] font-bold tracking-tight tabular-nums', formatClock(big).length <= 4 ? 'text-[clamp(110px,46vw,260px)]' : 'text-[clamp(96px,36vw,240px)]', LAND_BIG)} data-testid="run-time" aria-live="off">{formatClock(big)}</p>
+          <p className="font-display text-[clamp(28px,8vw,40px)] leading-none font-semibold text-[#F7D99A]" data-testid="run-phase">{label}{restWord ? ` · ${restWord}` : ''}</p>
+          <p className={cn('font-display leading-[0.9] font-semibold tracking-tight tabular-nums', formatClock(big).length <= 4 ? 'text-[clamp(110px,46vw,260px)]' : 'text-[clamp(96px,36vw,240px)]', LAND_BIG)} data-testid="run-time" aria-live="off">{formatClock(big)}</p>
           {progress != null && (
             <div className={cn('mx-auto mt-3 max-w-sm', LAND_HIDE)}>
               <div className="h-2.5 overflow-hidden rounded-pill bg-white/20"><div className="h-full bg-[#7FE5B5]" style={{ width: `${progress * 100}%` }} /></div>
@@ -296,9 +296,9 @@ export function RunScreen() {
           {/* Eine Nebenzahl (A6): Pace; ein Tipp wechselt auf die Strecke. */}
           <button type="button" onClick={() => setSub(sub === 'pace' ? 'distance' : 'pace')} data-testid="run-sub" aria-label={t('workout.run.subSwitch')} className={cn('mx-auto mt-3 flex min-h-11 items-baseline justify-center gap-2 rounded-2xl px-4', LAND_HIDE)}>
             {sub === 'pace' ? (
-              <span className="readout font-display text-[34px] leading-none font-bold" data-testid="run-pace">{formatPace(pace)}<span className="ml-1 text-[14px] font-normal text-white/70">/km</span></span>
+              <span className="readout font-display text-[34px] leading-none font-semibold" data-testid="run-pace">{formatPace(pace)}<span className="ml-1 text-[14px] font-normal text-white/70">/km</span></span>
             ) : (
-              <span className="readout font-display text-[34px] leading-none font-bold" data-testid="run-distance">{gps === 'off' && r.distanceM === 0 ? '–' : km(r.distanceM)}<span className="ml-1 text-[14px] font-normal text-white/70">km</span></span>
+              <span className="readout font-display text-[34px] leading-none font-semibold" data-testid="run-distance">{gps === 'off' && r.distanceM === 0 ? '–' : km(r.distanceM)}<span className="ml-1 text-[14px] font-normal text-white/70">km</span></span>
             )}
           </button>
           {(targetLine || toGo) && <p className={cn('mt-1 text-[14px] text-[#C8F3DF]', LAND_HIDE)} data-testid="run-target">{[targetLine, toGo].filter(Boolean).join(' · ')}</p>}

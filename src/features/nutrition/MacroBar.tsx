@@ -25,7 +25,7 @@ export function MacroBar({ macros }: { macros: Macros }) {
         <div style={{ width: seg(c), background: 'var(--accent)', opacity: 0.6 }} />
         <div style={{ width: seg(f), background: 'var(--accent)', opacity: 0.3 }} />
       </div>
-      <div className="mt-1 flex justify-between text-[10px] tracking-wide text-ink-muted uppercase">
+      <div className="mt-1 flex justify-between text-[10px] tracking-wide text-ink-muted">
         <span>{t('nutrition.macros.protein')} {Math.round((p / total) * 100)} %</span>
         <span>{t('nutrition.macros.carbs')} {Math.round((c / total) * 100)} %</span>
         <span>{t('nutrition.macros.fat')} {Math.round((f / total) * 100)} %</span>

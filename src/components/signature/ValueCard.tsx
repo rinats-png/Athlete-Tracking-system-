@@ -39,7 +39,7 @@ export function ValueCard({
   const body = (
     <>
       <span className="label-tag block truncate">{label}</span>
-      <span className="readout mt-0.5 block text-[28px] leading-none font-bold tabular-nums">
+      <span className="readout mt-0.5 block text-[28px] leading-none font-semibold tabular-nums">
         {value}
         {unit && <span className="ml-1 text-[13px] font-medium text-ink-muted">{unit}</span>}
       </span>

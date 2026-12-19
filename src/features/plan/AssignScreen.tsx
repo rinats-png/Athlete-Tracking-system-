@@ -105,7 +105,7 @@ export function AssignScreen() {
               <ul>
                 {assignments.map((a) => (
                   <li key={a.id} className="border-t border-line px-4 py-3 first:border-t-0" data-testid={`assignment-${a.id}`}>
-                    <p className="font-display text-[15px] font-bold">{a.name || t('offers.unnamed')} · {nameOf(a.athleteId)}</p>
+                    <p className="font-display text-[15px] font-semibold">{a.name || t('offers.unnamed')} · {nameOf(a.athleteId)}</p>
                     <p className="text-[12px] text-ink-secondary" data-testid={`assignment-status-${a.id}`}>{t(`assign.status.${a.status}`)}</p>
                     {a.status === 'accepted' && (
                       <p className="mt-1 text-[12px] text-ink-secondary" data-testid={`assignment-shares-${a.id}`}>

@@ -39,7 +39,7 @@ export function MyTemplates() {
           const current = picked[tpl.id] ?? latestVersion(tpl).version
           return (
             <li key={tpl.id} className="border-t border-line px-4 py-3 first:border-t-0" data-testid={`my-template-${tpl.id}`}>
-              <p className="font-display text-[15px] font-bold">{tpl.name}</p>
+              <p className="font-display text-[15px] font-semibold">{tpl.name}</p>
               <p className="text-[12px] text-ink-secondary">{t('tpl.weeksTotal', { n: tpl.weeks })} · {t('lib.versionOf', { v: latestVersion(tpl).version })}</p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <label className="text-[12px]">

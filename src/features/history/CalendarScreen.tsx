@@ -82,7 +82,7 @@ export function CalendarScreen() {
                 className={cn(
                   'flex min-h-12 flex-col items-center justify-start gap-1 border-b border-r border-line py-1 text-[13px]',
                   !d.inMonth && 'text-ink-muted/60',
-                  d.date === todayKey && 'font-bold',
+                  d.date === todayKey && 'font-semibold',
                   selectedDay === d.date && 'bg-accent-quiet',
                 )}
               >

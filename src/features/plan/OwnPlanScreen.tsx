@@ -201,7 +201,7 @@ export function OwnPlanScreen() {
           <ul>
             {sorted.map((s) => (
               <li key={s.id} className="border-t border-line px-4 py-3 first:border-t-0" data-testid={`own-session-${s.id}`}>
-                <p className="font-display text-[15px] font-bold">{slot(s.day)} · {sessionName(s, t)}</p>
+                <p className="font-display text-[15px] font-semibold">{slot(s.day)} · {sessionName(s, t)}</p>
                 <p className="text-[12px] text-ink-secondary">
                   {sessionSource(s, t)}
                   {s.plannedDurationMin != null && ` · ${t('cal.minutes', { n: s.plannedDurationMin })}`}

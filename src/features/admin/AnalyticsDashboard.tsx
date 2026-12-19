@@ -105,7 +105,7 @@ function Dashboard() {
     <div className="space-y-4" data-testid="analytics-dashboard">
       <header>
         <p className="label-tag">Admin</p>
-        <h1 className="font-display text-[28px] leading-tight font-bold sm:text-[34px]">Nutzungsstatistik</h1>
+        <h1 className="font-display text-[28px] leading-tight font-semibold sm:text-[34px]">Nutzungsstatistik</h1>
         <p className="mt-1.5 max-w-[70ch] text-[14px] leading-relaxed text-ink-secondary">
           Nur Ereignisse von Menschen, die eingewilligt haben. Nichts aus der Gesundheitsschicht, keine Messwerte, keine
           IP-Adressen. Alles älter als 90 Tage ist gelöscht.
@@ -249,7 +249,7 @@ function PagesPanel({ pages }: { pages: PageRow[] }) {
           <p className="text-[13px] text-ink-muted">Noch keine Seitenaufrufe im Zeitraum.</p>
         ) : (
           <table className="w-full text-left text-[13px]">
-            <thead className="text-[11px] text-ink-muted uppercase">
+            <thead className="text-[11px] text-ink-muted">
               <tr>
                 <th className="py-1 pr-3 font-normal">Seite</th>
                 <th className="py-1 pr-3 text-right font-normal">Aufrufe</th>
@@ -413,7 +413,7 @@ function LogPanel({ range }: { range: Range }) {
           <p className="text-[13px] text-ink-muted">Noch keine Ereignisse im Zeitraum.</p>
         ) : (
           <table className="w-full text-left text-[12px]">
-            <thead className="text-[11px] text-ink-muted uppercase">
+            <thead className="text-[11px] text-ink-muted">
               <tr>
                 <th className="py-1 pr-3 font-normal">Zeit</th>
                 <th className="py-1 pr-3 font-normal">Ereignis</th>

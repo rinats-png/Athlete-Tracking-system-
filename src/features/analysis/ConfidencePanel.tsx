@@ -18,7 +18,7 @@ export function ConfidencePanel({ confidence }: { confidence: ConfidenceScore })
       <PanelHeader title={t('analysis.confidence')} note={t('analysis.confidenceHint')} />
       <div className="px-4 py-4">
         <div className="flex items-baseline gap-2">
-          <span className="readout font-display text-[40px] leading-none font-bold tabular-nums">
+          <span className="readout font-display text-[40px] leading-none font-semibold tabular-nums">
             {confidence.score}
           </span>
           <span className="text-[13px] text-ink-muted">/ 100</span>

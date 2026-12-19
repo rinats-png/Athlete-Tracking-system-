@@ -93,7 +93,7 @@ export function KioskScreen() {
       <header className="flex items-center justify-between gap-3 py-3">
         <div className="min-w-0">
           <p className="label-tag">{t('kiosk.title')}</p>
-          <p className="truncate font-display text-[22px] leading-tight font-bold">{test ? `${pick(test.name, locale)} · ${test.primaryUnit}` : t('kiosk.chooseTest')}</p>
+          <p className="truncate font-display text-[22px] leading-tight font-semibold">{test ? `${pick(test.name, locale)} · ${test.primaryUnit}` : t('kiosk.chooseTest')}</p>
         </div>
         <Button variant="outline" size="md" onClick={exit} data-testid="kiosk-exit">
           <X size={16} aria-hidden />
@@ -145,7 +145,7 @@ export function KioskScreen() {
 
           {!selectedAthlete && roster.length > 0 && done.size === roster.length && (
             <div className="rounded-lg border border-line p-6 text-center" data-testid="kiosk-all-done">
-              <p className="font-display text-[26px] font-bold">{t('kiosk.allDone')}</p>
+              <p className="font-display text-[26px] font-semibold">{t('kiosk.allDone')}</p>
               <p className="mt-1 text-[14px] text-ink-secondary">{t('kiosk.allDoneBody')}</p>
               <Button asChild variant="primary" size="lg" className="mt-4"><Link to="/trainer/gruppenbericht">{t('kiosk.report')}</Link></Button>
             </div>
@@ -183,7 +183,7 @@ export function KioskScreen() {
 
           {selectedAthlete && (
             <section data-testid="kiosk-entry" aria-label={selectedAthlete.name}>
-              <p className="font-display text-[34px] leading-tight font-bold" data-testid="kiosk-athlete-name">{selectedAthlete.name || t('group.unnamed')}</p>
+              <p className="font-display text-[34px] leading-tight font-semibold" data-testid="kiosk-athlete-name">{selectedAthlete.name || t('group.unnamed')}</p>
               <ul className="mt-3 space-y-3">
                 {fields.map((f, i) => {
                   const isBest = bestIdx === i

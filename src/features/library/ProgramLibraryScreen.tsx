@@ -79,7 +79,7 @@ export function ProgramLibraryScreen() {
             <Link to={i.to} data-testid={`prog-${i.key}`} className="flex min-h-16 items-center gap-3 py-3">
               <img src={goalImage(i.goal)} alt="" loading="lazy" decoding="async" className="thumb" />
               <div className="min-w-0 flex-1">
-                <p className="font-display text-[16px] leading-tight font-bold">{i.title}</p>
+                <p className="font-display text-[16px] leading-tight font-semibold">{i.title}</p>
                 <p className="mt-0.5 text-[12px] text-ink-secondary">{i.meta}</p>
                 <FitTag fit={i.fit} sport={sport} testId={`prog-fit-${i.key}`} />
               </div>

@@ -179,7 +179,7 @@ export function SyncPanel() {
         >
           <div className="px-5 pt-5 pb-3">
             <p className="label-tag">{t('sync.offDialog.eyebrow')}</p>
-            <h2 id="sync-off-title" className="mt-1 font-display text-[24px] font-bold uppercase tracking-[0.04em]">
+            <h2 id="sync-off-title" className="mt-1 font-display text-[24px] font-semibold">
               {t('sync.offDialog.title')}
             </h2>
           </div>

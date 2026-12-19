@@ -160,7 +160,7 @@ export function TestCatalogScreen() {
       {discipline && core.length > 0 && (
         <PhotoCard image={testImageUrl(core[0].slug)} className="mb-4 min-h-[150px] gap-1 p-4" data-testid="tests-hero">
           <span className="label-tag">{pick(discipline.name, locale)}</span>
-          <span className="font-display text-[26px] leading-none font-bold">{t('look.tests.measured', { measured: core.filter((c) => lastByTest.has(c.slug)).length, total: core.length })}</span>
+          <span className="font-display text-[26px] leading-none font-semibold">{t('look.tests.measured', { measured: core.filter((c) => lastByTest.has(c.slug)).length, total: core.length })}</span>
           <Segments total={core.length} done={core.filter((c) => lastByTest.has(c.slug)).length} className="mt-2" />
         </PhotoCard>
       )}

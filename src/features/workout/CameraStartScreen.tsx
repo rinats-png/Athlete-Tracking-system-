@@ -44,7 +44,7 @@ export function CameraStartScreen() {
   return (
     <div data-testid="camera-start">
       <Link to="/plan" className="mb-2 inline-flex min-h-11 items-center gap-1 text-[13px] text-accent-text"><X size={16} aria-hidden />{t('workout.close')}</Link>
-      <h1 className="font-display text-[34px] leading-none font-bold">{t('workout.camera.startTitle')}</h1>
+      <h1 className="font-display text-[34px] leading-none font-semibold">{t('workout.camera.startTitle')}</h1>
       <p className="mt-1 text-[14px] text-ink-secondary">{t('workout.camera.startIntro')}</p>
       <label className="mt-4 block text-[13px]">
         <span className="label-tag">{t('free.search')}</span>

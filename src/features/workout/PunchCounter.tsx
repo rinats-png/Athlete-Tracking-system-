@@ -108,7 +108,7 @@ export function PunchCounter({ running, round, counts, onCount }: { running: boo
       <p className="label-tag !text-[#CDB98A]">{t('workout.punch.title')}</p>
       {stage === 'denied' && <p className="mt-1 text-[14px]">{t('workout.punch.denied')}</p>}
       {stage === 'calibrating' && <p className="mt-1 text-[14px]">{t('workout.punch.calibrate', { n: probe })}</p>}
-      {stage === 'on' && <p className="readout font-display text-[36px] leading-none font-bold">{live}</p>}
+      {stage === 'on' && <p className="readout font-display text-[36px] leading-none font-semibold">{live}</p>}
       <p className="mt-0.5 text-[11px] text-[#CDB98A]">{t('workout.punch.estimate')}</p>
     </div>
   )

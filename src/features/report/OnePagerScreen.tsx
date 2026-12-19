@@ -90,10 +90,10 @@ export function OnePagerScreen() {
       <article className="report-sheet mx-auto max-w-[820px] border border-line p-6 print:border-0 print:p-0">
         {/* --- Kopf ------------------------------------------------------ */}
         <header className="border-b border-line pb-3">
-          <p className="readout text-[10px] tracking-[0.2em] uppercase text-ink-muted">
+          <p className="readout text-[10px] tracking-[0.2em] text-ink-muted">
             KYDON · {t('onePager.title')}
           </p>
-          <h1 className="report-name font-display mt-1 text-[30px] leading-none font-bold">{name}</h1>
+          <h1 className="report-name font-display mt-1 text-[30px] leading-none font-semibold">{name}</h1>
           <dl className="mt-2 grid grid-cols-2 gap-x-6 gap-y-1 text-[12px] sm:grid-cols-3">
             <Fact label={t('onePager.date')} value={formatDate(new Date().toISOString(), locale)} />
             <Fact label={t('onePager.discipline')} value={pick(discipline?.name, locale) ?? '—'} />

@@ -233,7 +233,7 @@ export function HrvMeasureScreen() {
           {phase === 'measuring' && (
             <div className="px-4 py-5" data-testid="hrv-live">
               <p className="label-tag">{settling ? t('hrv.settling') : t('hrv.measuring')}</p>
-              <p className="readout mt-1 font-display text-[44px] font-bold tabular-nums" aria-live="off">
+              <p className="readout mt-1 font-display text-[44px] font-semibold tabular-nums" aria-live="off">
                 {formatDuration(remaining)}
               </p>
               <div className="mt-3 flex flex-wrap items-center gap-4 text-[13px]">
@@ -299,7 +299,7 @@ export function HrvMeasureScreen() {
               <span>
                 <span className="block">
                   {s.id === 'watch' ? t('hrv.straps.watch') : s.name}
-                  {s.recommended && <span className="ml-2 text-[10px] uppercase tracking-[0.14em] text-accent-text">{t('hrv.straps.recommended')}</span>}
+                  {s.recommended && <span className="ml-2 text-[10px] text-accent-text">{t('hrv.straps.recommended')}</span>}
                 </span>
                 <span className="block text-[11px] text-ink-muted">{t(`hrv.strapNote.${s.note}`)}</span>
               </span>

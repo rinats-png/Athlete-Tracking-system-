@@ -123,7 +123,7 @@ export function PerformanceScreen() {
           <Card title={t('performance.cards.strongest')} testId="perf-strongest">
             {best ? (
               <>
-                <p className="font-display text-[22px] leading-tight font-bold">{axisLabel(best.axisId, t, locale)}</p>
+                <p className="font-display text-[22px] leading-tight font-semibold">{axisLabel(best.axisId, t, locale)}</p>
                 <p className="text-[12px] text-ink-secondary">P{Math.round(best.score ?? 0)}</p>
               </>
             ) : (
@@ -133,7 +133,7 @@ export function PerformanceScreen() {
           <Card title={t('performance.cards.gap')} testId="perf-gap">
             {today.gap ? (
               <>
-                <p className="font-display text-[22px] leading-tight font-bold">{axisLabel(today.gap.axisId, t, locale)}</p>
+                <p className="font-display text-[22px] leading-tight font-semibold">{axisLabel(today.gap.axisId, t, locale)}</p>
                 <p className="text-[12px] text-ink-secondary">{t('performance.cards.gapNote', { score: Math.round(today.gap.score ?? 0) })}</p>
               </>
             ) : (
@@ -143,7 +143,7 @@ export function PerformanceScreen() {
           <Card title={t('performance.cards.change')} testId="perf-change">
             {change ? (
               <>
-                <p className="font-display text-[22px] leading-tight font-bold">{pick(getTest(change.slug)?.name, locale) ?? change.slug}</p>
+                <p className="font-display text-[22px] leading-tight font-semibold">{pick(getTest(change.slug)?.name, locale) ?? change.slug}</p>
                 <p className="text-[12px] text-ink-secondary">{t(`athleteToday.changes.verdict.${change.report.verdict}`)}</p>
               </>
             ) : (
@@ -153,7 +153,7 @@ export function PerformanceScreen() {
           <Card title={t('performance.cards.next')} testId="perf-next">
             {nextTest && today.nextTest ? (
               <>
-                <p className="font-display text-[22px] leading-tight font-bold">{pick(nextTest.name, locale)}</p>
+                <p className="font-display text-[22px] leading-tight font-semibold">{pick(nextTest.name, locale)}</p>
                 <p className="text-[12px] text-ink-secondary">{t(`overview.reasons.${today.nextTest.reasons[0] ?? 'core'}`)}</p>
               </>
             ) : (

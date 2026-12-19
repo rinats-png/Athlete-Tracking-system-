@@ -564,7 +564,7 @@ function SupplementPanel() {
         {SUPPLEMENTS.map((sup) => (
           <li key={sup.id} className="space-y-1.5 px-4 py-3 text-[13px]" data-testid={`fuel-supp-${sup.id}`}>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <span className="font-display text-[16px] font-bold uppercase tracking-[0.05em]">{t(`fueling.supplements.items.${sup.id}.name`)}</span>
+              <span className="font-display text-[16px] font-semibold">{t(`fueling.supplements.items.${sup.id}.name`)}</span>
               <span className="flex flex-wrap gap-1.5">
                 {[t(`fueling.rule.evidence.strength.${sup.strength}`), t(`fueling.rule.evidence.type.${sup.type}`), t('fueling.rule.evidence.verification.not_reverified')].map((b) => (
                   <span key={b} className="rounded-pill border border-line px-2.5 py-0.5 text-[11px] text-ink-secondary">

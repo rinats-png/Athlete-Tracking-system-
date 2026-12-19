@@ -91,7 +91,7 @@ export function AnalysisDeepDive() {
             ) : (
               <>
                 <div className="flex items-baseline gap-2">
-                  <span className="readout font-display text-[40px] leading-none font-bold tabular-nums">
+                  <span className="readout font-display text-[40px] leading-none font-semibold tabular-nums">
                     {Math.round(balance.balance)}
                   </span>
                   <span className="text-[13px] text-ink-muted">/ 100</span>

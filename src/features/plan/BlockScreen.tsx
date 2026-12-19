@@ -128,7 +128,7 @@ export function BlockScreen() {
         <ul>
           {[...block.sessions].filter((s) => !block.libraryPlanId || sessionInWeek(s, shownWeek, block.weeks)).sort((a, b) => a.day - b.day).map((s) => (
             <li key={s.id} className={cn('border-t border-line px-4 py-3 first:border-t-0', s.removed && 'opacity-60')} data-testid={`block-session-${s.id}`}>
-              <p className="font-display text-[15px] font-bold">
+              <p className="font-display text-[15px] font-semibold">
                 {slot(s)} · {sessionName(s, t)}
                 {s.removed && <span className="ml-2 text-[12px] font-normal text-ink-muted">{t('block.removed')}</span>}
               </p>

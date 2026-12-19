@@ -59,7 +59,7 @@ export function CoachRecommendation({ discipline, gate, gap, mode }: { disciplin
 
   const card = (rec: PlanRecommendation, main: boolean) => (
     <div key={rec.plan.plan_id} className="border-t border-line px-4 py-3" data-testid={main ? 'coach-best' : `coach-alt-${rec.plan.plan_id}`} data-plan={rec.plan.plan_id}>
-      <p className="font-display text-[15px] font-bold">{rec.plan.title}</p>
+      <p className="font-display text-[15px] font-semibold">{rec.plan.title}</p>
       <p className="text-[12px] text-ink-secondary">{t('coachRec.meta', { weeks: rec.plan.weeks, n: rec.plan.sessions_per_week, level: rec.plan.level })}</p>
       {main && (
         <>

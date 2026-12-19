@@ -193,7 +193,7 @@ function TodayWithData() {
                   value={
                     <span className="inline-flex items-center gap-2">
                       {unsure && <span className="rounded-md bg-surface-raised px-1.5 py-0.5 text-[11px] font-semibold text-ink-secondary" title={t(`athleteToday.changes.verdict.${v}`)}>± ?</span>}
-                      <span className={cn('inline-flex items-center gap-1 font-display text-[22px] leading-none font-bold', tone)}>
+                      <span className={cn('inline-flex items-center gap-1 font-display text-[22px] leading-none font-semibold', tone)}>
                         {Icon && <Icon size={16} aria-hidden />}
                         {c.report.changePercent != null ? `${c.report.changePercent > 0 ? '+' : ''}${formatNumber(c.report.changePercent, locale, 1)} %` : '–'}
                       </span>

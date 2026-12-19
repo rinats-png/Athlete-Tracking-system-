@@ -194,7 +194,7 @@ export function ReportScreen() {
               className="max-h-10 max-w-[120px] object-contain"
             />
           ) : (
-            <p className="font-display text-[12px] font-bold tracking-[0.22em] uppercase text-ink-muted">
+            <p className="font-display text-[12px] font-semibold text-ink-muted">
               {t('app.name')}
             </p>
           )}
@@ -638,7 +638,7 @@ export function ReportScreen() {
             leise, in der Farbe der Linien, ohne Werbeanspruch. */}
         <p
           aria-hidden
-          className="font-display mt-4 text-center text-[8vw] leading-none font-bold tracking-[0.14em] whitespace-nowrap text-ink/10 uppercase select-none sm:text-[52px]"
+          className="font-display mt-4 text-center text-[8vw] leading-none font-semibold whitespace-nowrap text-ink/10 select-none sm:text-[52px]"
         >
           {t('app.name')}
         </p>
@@ -668,7 +668,7 @@ function Section({
     <section className="report-section mt-7">
       <div className="report-head mb-2.5">
         {no != null && <span className="report-head-no">{String(no).padStart(2, '0')}</span>}
-        <h2 className="font-display text-[12px] font-semibold tracking-[0.14em] uppercase">
+        <h2 className="font-display text-[12px] font-semibold">
           {title}
         </h2>
         <span className="report-head-line" aria-hidden />

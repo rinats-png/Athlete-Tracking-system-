@@ -287,10 +287,10 @@ function StationSheet({
 
   return (
     <section className="break-after-page px-2 py-4">
-      <p className="readout text-[10px] tracking-[0.2em] uppercase">
+      <p className="readout text-[10px] tracking-[0.2em]">
         {day.title || t('testDay.title')} · {day.plannedOn}
       </p>
-      <h2 className="font-display mt-1 text-[22px] font-bold">
+      <h2 className="font-display mt-1 text-[22px] font-semibold">
         {t('testDay.sheetTitle', { n: number, test: pick(test.name, locale) })}
       </h2>
       <p className="mt-1 text-[12px]">{pick(test.equipment, locale)}</p>

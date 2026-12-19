@@ -29,7 +29,7 @@ export function TeamHub() {
           <Link key={tool.key} to={tool.to} className="block">
             <ImageCard image={testImageUrl(tool.image)} lift>
               <div className="flex min-h-28 flex-col justify-center px-4 py-4">
-                <p className="font-display text-[20px] font-bold">{t(`teamHub.tool.${tool.key}.title`)}</p>
+                <p className="font-display text-[20px] font-semibold">{t(`teamHub.tool.${tool.key}.title`)}</p>
                 <p className="mt-1 max-w-[28ch] text-[13px] text-ink-secondary">{t(`teamHub.tool.${tool.key}.body`)}</p>
               </div>
             </ImageCard>

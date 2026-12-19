@@ -62,7 +62,7 @@ export function InsightsPanel({
                   <CalendarClock size={18} className="shrink-0 text-ink-muted" aria-hidden />
                   <span
                     className={cn(
-                      'readout font-display text-[20px] font-bold',
+                      'readout font-display text-[20px] font-semibold',
                       report.next.overdue && 'text-warning',
                     )}
                   >

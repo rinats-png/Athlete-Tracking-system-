@@ -62,12 +62,12 @@ export function WorkoutSummaryScreen() {
   return (
     <div data-testid="workout-summary" className="pb-24">
       <p className="label-tag !text-accent-text">{t('workout.summary.saved', { date: new Date().toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short' }) })}</p>
-      <h1 className="mt-1 font-display text-[34px] leading-none font-bold">{s.title}</h1>
+      <h1 className="mt-1 font-display text-[34px] leading-none font-semibold">{s.title}</h1>
       <div className="mt-4 grid grid-cols-3 gap-2">
         {tiles.slice(0, 6).map((x) => (
           <div key={x.testId} className="rounded-xl bg-surface px-3 py-2.5" data-testid={x.testId}>
             <p className="label-tag !text-[10px]">{x.label}</p>
-            <p className="readout mt-1 font-display text-[26px] leading-none font-bold">{x.value}</p>
+            <p className="readout mt-1 font-display text-[26px] leading-none font-semibold">{x.value}</p>
           </div>
         ))}
       </div>

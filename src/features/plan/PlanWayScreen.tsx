@@ -32,7 +32,7 @@ export function PlanWayScreen() {
               style={{ backgroundImage: image ? `linear-gradient(90deg, rgba(7,10,13,.9), rgba(7,10,13,.3)), url(${image})` : undefined, backgroundSize: 'cover', backgroundPosition: 'center', backgroundColor: '#141C21' }}
             >
               <div className="space-y-1">
-                <p className="flex items-center gap-1.5 font-display text-[17px] font-bold">
+                <p className="flex items-center gap-1.5 font-display text-[17px] font-semibold">
                   {!w.to && <Lock size={15} aria-hidden />}
                   {t(`planWay.${w.key}.title`)}
                 </p>
