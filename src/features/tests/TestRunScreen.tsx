@@ -210,7 +210,7 @@ export function TestRunScreen() {
       </Button>
 
       {openAssessment && (
-        <label className="mb-3 flex items-start gap-3 border-l-2 border-accent bg-accent/10 px-3 py-2 text-[13px] text-ink-secondary">
+        <label className="mb-3 flex items-start gap-3 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2 text-[13px] text-ink-secondary">
           <input
             type="checkbox"
             className="mt-0.5 size-5 shrink-0"
@@ -226,7 +226,7 @@ export function TestRunScreen() {
       )}
 
       {namedAssessment && (
-        <p className="mb-3 border-l-2 border-accent bg-accent/10 px-3 py-2 text-[13px] text-ink-secondary">
+        <p className="mb-3 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2 text-[13px] text-ink-secondary">
           {t('assessments.partOf', { title: namedAssessment.title ?? namedAssessment.performedOn })}
         </p>
       )}
@@ -287,7 +287,7 @@ export function TestRunScreen() {
                 value={performedOn}
                 max={new Date().toISOString().slice(0, 10)}
                 onChange={(e) => setPerformedOn(e.target.value)}
-                className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+                className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
               />
             </label>
 
@@ -402,7 +402,7 @@ export function TestRunScreen() {
                 rows={3}
                 placeholder={t('tests.notesHint')}
                 onChange={(e) => setNotes(e.target.value)}
-                className="mt-1.5 w-full resize-y border border-line bg-surface-sunken px-3 py-2 text-[16px]"
+                className="mt-1.5 w-full resize-y rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 py-2 text-[16px]"
               />
             </label>
 

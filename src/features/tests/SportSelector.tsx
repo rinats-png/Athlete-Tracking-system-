@@ -86,7 +86,7 @@ export function SportSelector({ compact = false }: { compact?: boolean }) {
         <p className="mt-1 text-[13px] leading-snug text-ink-secondary">
           {t('tests.chooseSportHint')}
         </p>
-        <label className="mt-2.5 flex h-11 items-center gap-2 border border-line bg-surface-sunken px-3">
+        <label className="mt-2.5 flex h-11 items-center gap-2 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3">
           <Search size={15} className="shrink-0 text-ink-muted" aria-hidden />
           <span className="sr-only">{t('tests.searchSport')}</span>
           <input

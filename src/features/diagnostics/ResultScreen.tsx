@@ -447,7 +447,7 @@ function ChangeBlock({ change, missing }: { change: ChangeReport; missing: numbe
         </p>
       )}
       {(change.verdict === 'better' || change.verdict === 'worse') && (
-        <div className="mt-3 border-l-2 border-accent bg-accent-quiet px-3 py-2.5" data-testid="proven-offer">
+        <div className="mt-3 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2.5" data-testid="proven-offer">
           <span className="label-tag text-accent-text">{t('change.provenTitle')}</span>
           <p className="mt-1 text-[13px] leading-relaxed text-ink-secondary">{t('change.provenBody')}</p>
           <div className="mt-2 flex flex-wrap gap-2">

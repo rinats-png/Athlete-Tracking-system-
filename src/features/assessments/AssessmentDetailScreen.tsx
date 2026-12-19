@@ -101,9 +101,9 @@ export function AssessmentDetailScreen() {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-label={t('assessments.progress')}
-        className="mb-4 h-1.5 w-full bg-line"
+        className="mb-4 h-1.5 w-full overflow-hidden rounded-pill bg-[var(--k-track)]"
       >
-        <div className="h-full bg-accent transition-[width]" style={{ width: `${progress.percent}%` }} />
+        <div className="h-full rounded-pill bg-[var(--k-green)] transition-[width]" style={{ width: `${progress.percent}%` }} />
       </div>
 
       {/* Selbsteinschätzung vor dem Testen. Sie steht vor dem Testplan,
@@ -139,7 +139,7 @@ export function AssessmentDetailScreen() {
                 <li key={slug} className="border-t border-line first:border-t-0">
                   <div className="flex min-h-16 items-center gap-3 px-4 py-3">
                     {result ? (
-                      <CircleCheck size={18} className="shrink-0 text-accent-text" aria-hidden />
+                      <CircleCheck size={18} className="shrink-0 text-good" aria-hidden />
                     ) : (
                       <Circle size={18} className="shrink-0 text-ink-muted" aria-hidden />
                     )}
@@ -184,7 +184,7 @@ export function AssessmentDetailScreen() {
                     aria-hidden
                     className={cn(
                       'inline-block h-2 w-2 shrink-0 rounded-full',
-                      covered.includes(dimension) ? 'bg-accent' : 'bg-line',
+                      covered.includes(dimension) ? 'bg-[var(--k-green)]' : 'bg-[var(--k-track)]',
                     )}
                   />
                   <span className={covered.includes(dimension) ? '' : 'text-ink-muted'}>

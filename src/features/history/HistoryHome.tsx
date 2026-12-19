@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Activity, Bell, CalendarDays, ChevronRight, ListOrdered } from 'lucide-react'
+import { Activity, Bell, CalendarDays, ListOrdered } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { TrendChart } from '@/components/charts/TrendChart'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -94,15 +95,6 @@ export function HistoryHome() {
     <>
       <ScreenHeader eyebrow={t('historyHome.eyebrow')} title={t('historyHome.title')} intro={t('historyHome.intro')} />
 
-      {/* Die Journey steht vor den Zahlen: sie beantwortet «was ist
-          passiert», die Kurve darunter «wie genau». */}
-      {nodes.length >= 2 && (
-        <Panel float className="rise mb-4">
-          <PanelHeader title={t('journey.title')} note={t('journey.hint')} />
-          <PerformanceJourney nodes={nodes} className="px-4 pt-4 pb-5" />
-        </Panel>
-      )}
-
       {/* Die gemessenen Tests als Bildreihe: antippen wählt die Kurve. */}
       {measured.length > 1 && (
         <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label={t('historyHome.chooseTest')} data-testid="history-thumbs">
@@ -112,7 +104,7 @@ export function HistoryHome() {
               type="button"
               aria-pressed={m.slug === activeSlug}
               onClick={() => setSelected(m.slug)}
-              className={cn('flex w-20 shrink-0 flex-col items-center gap-1 rounded-lg border p-1.5 text-center text-[11px] leading-tight', m.slug === activeSlug ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line text-ink-secondary')}
+              className={cn('flex min-h-11 w-20 shrink-0 flex-col items-center gap-1 rounded-[var(--radius-md)] border p-1.5 text-center text-[11px] leading-tight', m.slug === activeSlug ? 'border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)]' : 'border-transparent text-ink-secondary')}
             >
               <Thumb src={testImageUrl(m.slug)} className="size-14" />
               <span className="line-clamp-2">{pick(m.name, locale)}</span>
@@ -121,7 +113,7 @@ export function HistoryHome() {
         </div>
       )}
 
-      <Panel ticked>
+      <Panel float className="k-glass" data-testid="history-trend">
         <PanelHeader
           title={pick(test?.name, locale) ?? ''}
           subtitle={test?.primaryUnit}
@@ -131,7 +123,7 @@ export function HistoryHome() {
                 aria-label={t('historyHome.chooseTest')}
                 value={activeSlug ?? ''}
                 onChange={(e) => setSelected(e.target.value)}
-                className="h-11 max-w-[200px] border border-line bg-surface-sunken px-2 text-[16px]"
+                className="h-11 max-w-[200px] rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-2 text-[16px]"
               >
                 {measured.map((m) => (
                   <option key={m.slug} value={m.slug}>
@@ -142,7 +134,7 @@ export function HistoryHome() {
             ) : undefined
           }
         />
-        <div className="overflow-x-auto border-b border-line px-4 py-2">
+        <div className="overflow-x-auto px-4 pt-3">
           <SegmentedControl<Range>
             label={t('historyHome.range.all')}
             value={range}
@@ -154,8 +146,19 @@ export function HistoryHome() {
           <p className="px-4 py-6 text-[13px] text-ink-secondary">{t('historyHome.noneInRange')}</p>
         ) : (
           <>
+            {/* Leitwert und Zeitraum wie im Analyse-Muster der Vorlage: die
+                Veränderung im gewählten Zeitraum; grün nur, wenn sie über dem
+                eigenen Messfehler liegt (Regel 7). */}
+            <div className="px-4 pt-4">
+              <p className="text-[14px] text-ink-secondary">{deltaPercent != null ? t('historyHome.change') : t('historyHome.latest')}</p>
+              <p className={cn('readout mt-0.5 text-[34px] leading-none font-semibold tracking-[-0.02em] text-ink', improved === 'improved' && 'text-delta-up', improved === 'declined' && 'text-delta-down')}>
+                {deltaPercent != null ? `${deltaPercent > 0 ? '+' : ''}${formatNumber(deltaPercent, locale, 1)} %` : last ? fmt(last.value) : '—'}
+              </p>
+              <p className="mt-1 text-[13px] text-ink-muted">{t(`historyHome.range.${range}`)}</p>
+            </div>
             {test && (
-              <div className="px-2 py-3">
+              // Die Kurve trägt die Datenfarbe (Reihe 1), nicht die Aktionsfarbe.
+              <div className="px-2 py-3" style={{ ['--accent' as string]: 'var(--series-1)' }}>
                 <TrendChart points={points} unit={test.primaryUnit} locale={locale} label={pick(test.name, locale)} height={220} showFit />
               </div>
             )}
@@ -200,25 +203,20 @@ export function HistoryHome() {
         )}
       </Panel>
 
-      <ul className="mt-4 grid gap-2 sm:grid-cols-3">
-        {[
-          { to: '/verlauf/werte', icon: ListOrdered, title: t('historyHome.values'), hint: t('historyHome.valuesHint') },
-          { to: '/verlauf/kalender', icon: CalendarDays, title: t('historyHome.calendar'), hint: t('historyHome.calendarHint') },
-          { to: '/verlauf/erinnerungen', icon: Bell, title: t('historyHome.reminders'), hint: t('historyHome.remindersHint') },
-          { to: '/beobachtung', icon: Activity, title: t('historyHome.observations'), hint: t('historyHome.observationsHint') },
-        ].map(({ to, icon: Icon, title, hint }) => (
-          <li key={to}>
-            <Link to={to} className="panel flex min-h-16 items-center gap-3 px-4 py-3 hover:bg-accent-quiet">
-              <Icon size={18} className="shrink-0 text-ink-muted" aria-hidden />
-              <span className="min-w-0 flex-1">
-                <span className="block text-[14px] font-medium">{title}</span>
-                <span className="block text-[12px] text-ink-secondary">{hint}</span>
-              </span>
-              <ChevronRight size={16} className="shrink-0 text-ink-muted" aria-hidden />
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {/* Die Journey ergänzt die Kurve: sie beantwortet «was ist passiert». */}
+      {nodes.length >= 2 && (
+        <Panel className="mt-4">
+          <PanelHeader title={t('journey.title')} note={t('journey.hint')} />
+          <PerformanceJourney nodes={nodes} className="px-4 pt-4 pb-5" />
+        </Panel>
+      )}
+
+      <RowGroup className="mt-4">
+        <Row to="/verlauf/werte" lead={<RowThumb><ListOrdered aria-hidden /></RowThumb>} title={t('historyHome.values')} sub={t('historyHome.valuesHint')} />
+        <Row to="/verlauf/kalender" lead={<RowThumb><CalendarDays aria-hidden /></RowThumb>} title={t('historyHome.calendar')} sub={t('historyHome.calendarHint')} />
+        <Row to="/verlauf/erinnerungen" lead={<RowThumb><Bell aria-hidden /></RowThumb>} title={t('historyHome.reminders')} sub={t('historyHome.remindersHint')} />
+        <Row to="/beobachtung" lead={<RowThumb><Activity aria-hidden /></RowThumb>} title={t('historyHome.observations')} sub={t('historyHome.observationsHint')} />
+      </RowGroup>
     </>
   )
 }

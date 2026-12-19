@@ -77,7 +77,7 @@ export function AttemptTable({
                         : { ...next[index], [valueKey]: parsed }
                     onChange(next)
                   }}
-                  className="h-11 min-w-0 flex-1 border border-line bg-surface-sunken px-3 text-[16px]"
+                  className="h-11 min-w-0 flex-1 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
                 />
                 {unit && <span className="shrink-0 text-[12px] text-ink-muted">{unit}</span>}
                 <Button
@@ -111,7 +111,7 @@ export function AttemptTable({
                       onInvalidChange(next)
                     }}
                     className={cn(
-                      'h-11 w-28 shrink-0 border border-line bg-surface-sunken px-2 text-[13px]',
+                      'h-11 w-28 shrink-0 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-2 text-[13px]',
                       invalid[index] != null && 'border-critical text-critical',
                     )}
                   >

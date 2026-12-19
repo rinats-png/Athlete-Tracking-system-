@@ -86,8 +86,8 @@ export function BatteryScreen() {
           title={t('battery.progress', { done: doneCount, total: rows.length })}
           subtitle={t('battery.duration', { minutes: battery.durationMinutes })}
         />
-        <div role="progressbar" aria-valuenow={doneCount} aria-valuemin={0} aria-valuemax={rows.length} className="h-1.5 w-full bg-line">
-          <div className="h-full bg-accent" style={{ width: `${(doneCount / Math.max(1, rows.length)) * 100}%` }} />
+        <div role="progressbar" aria-valuenow={doneCount} aria-valuemin={0} aria-valuemax={rows.length} className="mx-4 mb-1 h-1.5 overflow-hidden rounded-pill bg-[var(--k-track)]">
+          <div className="h-full rounded-pill bg-[var(--k-green)]" style={{ width: `${(doneCount / Math.max(1, rows.length)) * 100}%` }} />
         </div>
         <ul className="divide-y divide-line">
           {rows.map(({ testSlug, latest, done }) => {
@@ -96,7 +96,7 @@ export function BatteryScreen() {
             return (
               <li key={testSlug} className="flex items-center gap-3 px-4 py-2.5">
                 {done ? (
-                  <CircleCheck size={18} className="shrink-0 text-accent-text" aria-label={t('battery.done')} />
+                  <CircleCheck size={18} className="shrink-0 text-good" aria-label={t('battery.done')} />
                 ) : (
                   <Circle size={18} className="shrink-0 text-ink-muted" aria-label={t('battery.open')} />
                 )}

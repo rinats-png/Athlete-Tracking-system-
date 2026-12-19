@@ -154,7 +154,7 @@ export function ReportScreen() {
         {t('report.printHint')}
       </p>
 
-      <p className="no-print mb-5 border-l-2 border-accent bg-accent-quiet px-3 py-2 text-[12px] leading-relaxed text-ink-secondary">
+      <p className="no-print mb-5 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2 text-[12px] leading-relaxed text-ink-secondary">
         {t('report.themeHint')}
       </p>
 
