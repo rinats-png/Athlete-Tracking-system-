@@ -140,6 +140,23 @@ export const EXERCISE_CUTOUT_KEYS: ReadonlySet<string> = new Set<string>([
   'EX_CORE_109_PALLOF_PRESS',
   'EX_CORE_110_DEAD_BUG',
   'EX_BW_044_BURPEE',
+  // R9 Los 2
+  'cable_fly',
+  'db_curl',
+  'push_up',
+  'db_row',
+  'db_shoulder_press',
+  'hip_thrust',
+  'EX_BW_046_EINBEINIGE_BECKENHEBUNG',
+  'cable_row',
+  'EX_BW_038_INVERTED_ROW_AUSTRALIAN_PULL',
+  'box_jump',
+  'EX_SPD_089_SLED_PUSH_PROWLER_PUSH',
+  'EX_CORE_111_BIRD_DOG',
+  'EX_STR_BAR_014_PAUSEN_KNIEBEUGE',
+  'EX_OLY_076_FRONT_SQUAT_THRUSTER',
+  'EX_MOB_097_WORLD_S_GREATEST_STRETCH',
+  'EX_MOB_105_BAND_SHOULDER_DISLOCATE',
 ])
 
 export const CUTOUT_WIDTHS = [80, 128, 184, 276] as const

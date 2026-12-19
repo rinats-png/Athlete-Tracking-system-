@@ -13,7 +13,11 @@ gleichbleibende Textbeschreibung der R8-Kniebeuge). Jeder Auftrag mit `max_credi
 | Los 1 Nachbesserung 1 (`kydon-r9-los1-korr-01`: Bankdrücken, Rudern, Beinbeuger, Trizepsdrücken, Seitheben) | 5 | 5,0 | 26,0 | 1201,3 |
 | Los 1 Nachbesserung 2 (`kydon-r9-los1-korr-02`: Bankdrücken ohne Ablage) | 1 | 1,0 | 27,0 | 1200,3 |
 
+| Los 2 (`kydon-r9-los2-01`) | 21 | 21,0 | 48,0 | 1179,3 |
+| Los 3 + Nachbesserung Los 2 (`kydon-r9-los3-01`: 21 Motive, dazu Swing, Ab Wheel, Frontkniebeuge, Seitstütz) | 25 | 25,0 | 73,0 | 1154,3 |
+
 Kontostand nach Los 1 abgefragt: **1200,3** (stimmt mit 1227,3 − 27,0 überein).
+Nach Los 3 bleiben aus der Freigabe **2 Credits**; die Planung legt sie nicht mehr an.
 
 ## Sichtprüfung je Los
 
@@ -31,5 +35,17 @@ Eine fachliche Abnahme der Motive durch Trainer steht aus.
 | Beinbeuger liegend | 2. Fassung angenommen | v1: Knie kaum gebeugt, Polster unklar |
 | Trizepsdrücken am Kabel | 2. Fassung angenommen | v1: Stange hängt oben, Athlet hält einen losen Griff |
 | Seitheben | 2. Fassung angenommen | v1: Ellbogen 90° gebeugt, Hanteln über Kopfhöhe |
+
+### Los 2 (21 Motive; 4 Nachschüsse, 1 ohne Ersatz aussortiert)
+
+| Motiv | Ergebnis | Anmerkung |
+|---|---|---|
+| Cable Fly, KH-Curl, Liegestütz, KH-Rudern, Hip Thrust, Beckenheben einbeinig, Kabelrudern, Australian Pull-up, Box Jump, Schlittenschieben, Bird Dog, Pausenkniebeuge, Thruster, World's Greatest Stretch, Band-Dislocate | angenommen | Liegestütz: knapp über der tiefsten Position; Thruster: Endstand über Kopf (für sich allein mit Überkopfdrücken verwechselbar, im Kontext der Übung eindeutig) |
+| KH-Schulterdrücken sitzend | angenommen mit Einschränkung | Athlet sitzt auf einem schwarzen Stuhl statt auf einer Trainingsbank; Bewegung und Phase korrekt |
+| Kettlebell Swing | v1 verworfen, Nachschuss | v1: Kugel hängt an der Hüfte (wirkt wie Kettlebell-Kreuzheben), nicht der Endpunkt des Schwungs |
+| Ab Wheel Rollout | v1 verworfen, Nachschuss | v1: Rad schwebt in Schulterhöhe statt auf dem Boden |
+| Frontkniebeuge | v1 verworfen, Nachschuss | v1: Ellbogen zeigen nach unten — Fehlerbild der Frontablage, nicht zeigen |
+| Seitstütz | v1 verworfen, Nachschuss | v1: Stütz auf gestrecktem Arm; die Übungsbeschreibung verlangt Unterarmstütz |
+| Aktives Beinschwingen | **aussortiert, ohne Ersatz** | Knie stark gebeugt (wirkt wie Kniehub) und schwebende Halterung; die Beschreibung verlangt ein gestrecktes Bein. Budget bleibt für Los 3; die Übung behält ihr bisheriges Bild |
 
 Verworfene Fassungen klein abgelegt in `verworfen/` (Beleg, nicht ausgeliefert).
