@@ -56,50 +56,129 @@ export function KydonArc({ fraction, variant = 'timer', dot = false }: {
   )
 }
 
-/** Die Welle ist Dekoration. Für echte Verläufe die vorhandenen Diagramme benutzen. */
-export function KydonCurve({ type }: {type: 'focus' | 'week' | 'exercise'}) {
+/** Wellenzüge in einem 100 × 100-Feld (Fläche darunter wird gefüllt). */
+const WAVES = {
+  focus: 'M0 97 C19 103 41 98 57 77 S81 21 91 19 Q98 18 100 34',
+  week: 'M0 90 C12 103 18 69 31 77 S44 92 54 79 S64 68 75 70 C87 72 88 39 100 29',
+  exercise: 'M0 96 C29 101 45 99 58 89 S78 68 88 77 Q97 84 100 74',
+  // Wochenbilanz (R6): flacher Auslauf links, kräftiger Anstieg rechts oben.
+  balance: 'M0 84 C10 90 19 74 30 79 S45 93 56 81 S70 49 80 39 S93 12 100 8',
+} as const
+
+/** Die Welle ist Dekoration. Für echte Verläufe die vorhandenen Diagramme benutzen.
+ * Drei Schichten: eine hintere, versetzte Welle (Tiefe), die Hauptfläche mit
+ * Verlauf und innerem Lichtschimmer, darüber die Lichtkante mit wechselnder
+ * Stärke (links kaum, am Kamm am hellsten). `clip` beschneidet die Welle auf
+ * die Kontur einer umgebenden KydonSculpt-Fläche. */
+export function KydonCurve({ type, clip = false }: { type: keyof typeof WAVES; clip?: boolean }) {
   const id = useKey()
-  const wave = type === 'focus'
-    ? 'M0 97 C19 103 41 98 57 77 S81 21 91 19 Q98 18 100 34'
-    : type === 'week'
-    ? 'M0 90 C12 103 18 69 31 77 S44 92 54 79 S64 68 75 70 C87 72 88 39 100 29'
-    : 'M0 96 C29 101 45 99 58 89 S78 68 88 77 Q97 84 100 74'
-  return <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false" aria-hidden="true" className="k-curve">
+  const wave = WAVES[type]
+  return <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false" aria-hidden="true" className="k-curve" data-clip={clip || undefined}>
     <defs>
       <linearGradient id={id} x1="0" x2="1" y1=".8" y2=".3">
-        <stop stopColor="var(--k-halo)" stopOpacity=".25" />
-        <stop offset=".7" stopColor="var(--k-wave)" />
-        <stop offset="1" stopColor="var(--k-halo)" stopOpacity=".85" />
+        <stop stopColor="var(--k-halo)" stopOpacity=".22" />
+        <stop offset=".62" stopColor="var(--k-wave)" />
+        <stop offset="1" stopColor="var(--k-halo)" stopOpacity=".9" />
+      </linearGradient>
+      <linearGradient id={id+'-sheen'} x1="0" x2="0" y1="0" y2="1">
+        <stop stopColor="var(--k-halo)" stopOpacity=".55" />
+        <stop offset=".55" stopColor="var(--k-halo)" stopOpacity="0" />
+      </linearGradient>
+      <linearGradient id={id+'-rim'} x1="0" x2="1" y1="0" y2="0">
+        <stop stopColor="var(--glass-edge)" stopOpacity="0" />
+        <stop offset=".55" stopColor="var(--glass-edge)" stopOpacity=".55" />
+        <stop offset=".86" stopColor="var(--glass-edge)" />
+        <stop offset="1" stopColor="var(--glass-edge)" stopOpacity=".5" />
       </linearGradient>
     </defs>
+    <path d={wave+' L100 105 H0 Z'} transform="translate(-9 7)" fill="var(--k-halo)" style={{ opacity:'calc(var(--k-opacity) * .45)' }} />
     <path d={wave+' L100 105 H0 Z'} fill={'url(#'+id+')'} style={{ opacity:'var(--k-opacity)' }} />
-    <path d={wave} fill="none" stroke="var(--glass-edge)" strokeWidth="1.25" vectorEffect="non-scaling-stroke" />
+    <path d={wave+' L100 105 H0 Z'} fill={'url(#'+id+'-sheen)'} style={{ opacity:'var(--k-opacity)' }} />
+    <path d={wave} fill="none" stroke={'url(#'+id+'-rim)'} strokeWidth="1.4" vectorEffect="non-scaling-stroke" />
   </svg>
 }
 
-/** Wahlweise Innenwelle (Hell) oder fallende Oberkante (Dunkel).
+/**
+ * Konturen geschwungener Flächen (objectBoundingBox, 0…1). Wiederverwendbar
+ * für Karten mit einer geschwungenen Kante:
+ *   focus-light — Fokuskarte Hell: Oberkante steigt rechts zu einem Bogen
+ *   focus-dark  — Fokuskarte Dunkel: links hoher Rücken, fällt nach rechts
+ *   swell       — Oberkante steigt nach rechts an (Bilanz, Kennzahl)
+ *   scoop       — Unterkante als Welle (dunkle Übungskarte der Vorlage)
+ */
+export const KYDON_OUTLINES = {
+  'focus-light': 'M0 .27 Q0 0 .16 0 H.34 C.55 0 .66 .22 .87 .15 Q1 .12 1 .42 V.77 Q1 1 .89 1 H.14 Q0 1 0 .74 Z',
+  'focus-dark': 'M0 .42 Q0 0 .19 0 C.4 0 .51 .13 .73 .22 C.96 .31 1 .35 1 .63 V.82 Q1 1 .89 1 H.14 Q0 1 0 .74 Z',
+  swell: 'M0 .26 Q0 .12 .1 .12 C.34 .12 .52 .11 .7 .05 C.82 .01 .9 0 .95 .02 Q1 .04 1 .16 V.86 Q1 1 .9 1 H.1 Q0 1 0 .86 Z',
+  scoop: 'M0 .14 Q0 0 .09 0 H.91 Q1 0 1 .14 V.8 C1 .92 .94 .95 .85 .91 C.68 .84 .52 .97 .33 .98 C.15 .99 0 .96 0 .82 Z',
+} as const
+export type KydonShape = keyof typeof KYDON_OUTLINES
+
+/**
+ * Geschwungene Glasfläche. Die Kontur beschneidet nur den Hintergrund
+ * (::before, mit Weichzeichner) und die dekorativen Ebenen; Inhalt und
+ * Fokusring bleiben unbeschnitten, das Element selbst trägt keinen Filter
+ * (position: fixed im Inhalt bleibt am Viewport). Ebenen von hinten nach
+ * vorn: räumlicher Schatten, Glas, Welle bzw. Lichtfeld, Lichtkante.
+ */
+export function KydonSculpt({ shape, wave, field, children, className = '', style }: {
+  shape: KydonShape
+  /** Innenwelle (KydonCurve) oder keine. */
+  wave?: keyof typeof WAVES | null
+  /** Grünes Lichtfeld entlang einer geschwungenen Unterkante (Dunkel). */
+  field?: boolean
+  children: ReactNode
+  className?: string
+  style?: CSSProperties
+}) {
+  const id = useKey()
+  const outline = KYDON_OUTLINES[shape]
+  const bottom = 'M0 99 C26 99 35 103 49 95 S65 80 77 88 S91 103 100 97'
+  return <div className={'k-sculpt '+className} style={{'--k-clip':'url(#'+id+')', ...style} as CSSProperties}>
+    <svg width="0" height="0" style={{position:'absolute'}} aria-hidden="true" focusable="false">
+      <defs><clipPath id={id} clipPathUnits="objectBoundingBox"><path d={outline}/></clipPath></defs>
+    </svg>
+    {/* Schatten nur außerhalb der Kontur (Maske), sonst trübte er das Glas. */}
+    <svg className="k-curve" data-shadow="" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs><mask id={id+'-out'} maskUnits="userSpaceOnUse" x="-.3" y="-.3" width="1.6" height="1.6">
+        <rect x="-.3" y="-.3" width="1.6" height="1.6" fill="white" /><path d={outline} fill="black" />
+      </mask></defs>
+      <g mask={'url(#'+id+'-out)'}><path d={outline} transform="translate(.025 .075) scale(.95 .96)" fill="var(--k-shade)" /></g>
+    </svg>
+    {field && <svg className="k-curve" data-clip="" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id={id+'-field'} x1="0" y1="0" x2="0" y2="1">
+          <stop stopColor="var(--k-halo)" stopOpacity=".84"/><stop offset="1" stopColor="var(--k-wave)" stopOpacity=".13"/>
+        </linearGradient>
+        <radialGradient id={id+'-glow'} cx=".62" cy="1" r=".6">
+          <stop stopColor="var(--k-wave)" stopOpacity=".34"/><stop offset="1" stopColor="var(--k-wave)" stopOpacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect x="0" y="40" width="100" height="62" fill={'url(#'+id+'-glow)'} />
+      <path d={bottom+' V104 H0 Z'} fill={'url(#'+id+'-field)'} />
+    </svg>}
+    {wave && <KydonCurve type={wave} clip />}
+    <svg className="k-curve" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id={id+'-rim'} x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor="var(--k-rim-stop-1)" />
+          <stop offset=".42" stopColor="var(--k-rim-stop-2)" />
+          <stop offset=".8" stopColor="var(--k-rim-stop-2)" />
+          <stop offset="1" stopColor="var(--k-rim-stop-1)" stopOpacity=".45" />
+        </linearGradient>
+      </defs>
+      <path d={outline} stroke={'url(#'+id+'-rim)'} strokeWidth="1.2" vectorEffect="non-scaling-stroke" fill="none"/>
+    </svg>
+    {children}
+  </div>
+}
+
+/** Fokuskarte: Innenwelle (Hell) oder fallende Oberkante mit Lichtfeld (Dunkel).
  * Hintergrund beschnitten, Inhalt und Fokusring bleiben unbeschnitten.
  * Aktion rechts unten separat und kontrastfest anordnen.
  */
 export function KydonFocus({ dark, children, className = '' }: {dark: boolean, children: ReactNode, className?: string}) {
-  const id = useKey()
-  const outline = dark
-    ? 'M0 .42 Q0 0 .19 0 C.4 0 .51 .13 .73 .22 C.96 .31 1 .35 1 .63 V.82 Q1 1 .89 1 H.14 Q0 1 0 .74 Z'
-    : 'M0 .27 Q0 0 .16 0 H.34 C.55 0 .66 .22 .87 .15 Q1 .12 1 .42 V.77 Q1 1 .89 1 H.14 Q0 1 0 .74 Z'
-  const bottom = dark ? 'M0 99 C26 99 35 103 49 95 S65 80 77 88 S91 103 100 97' : null
-  return <div className={'k-sculpt '+className} style={{'--k-clip':'url(#'+id+')'} as CSSProperties}>
-    <svg width="0" height="0" style={{position:'absolute'}} aria-hidden="true" focusable="false">
-      <defs><clipPath id={id} clipPathUnits="objectBoundingBox"><path d={outline}/></clipPath></defs>
-    </svg>
-    <svg className="k-curve" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path d={outline} stroke="var(--glass-edge)" strokeWidth="1.1" vectorEffect="non-scaling-stroke" fill="none"/>
-    </svg>
-    {bottom ? <svg className="k-curve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <defs><linearGradient id={id+'-field'} x1="0" y1="0" x2="0" y2="1">
-        <stop stopColor="var(--k-halo)" stopOpacity=".84"/><stop offset="1" stopColor="var(--k-wave)" stopOpacity=".13"/>
-      </linearGradient></defs>
-      <path d={bottom+' V104 H0 Z'} fill={'url(#'+id+'-field)'} />
-    </svg> : <KydonCurve type="focus" />}
-    {children}
-  </div>
+  return dark
+    ? <KydonSculpt shape="focus-dark" field className={className}>{children}</KydonSculpt>
+    : <KydonSculpt shape="focus-light" wave="focus" className={className}>{children}</KydonSculpt>
 }

@@ -38,13 +38,13 @@ export function WeekReviewScreen() {
 
   return (
     <div data-testid="week-review">
-      <ScreenHeader eyebrow={t('week.range', { from: d(review.from), to: d(review.to) })} title={t('week.title')} />
+      <ScreenHeader className="mb-3" eyebrow={t('week.range', { from: d(review.from), to: d(review.to) })} title={t('week.title')} />
       {/* Segmentleiste der Vorlage: echte Wege zu den bestehenden Bereichen; aktiv ist die Woche. */}
-      <nav aria-label={t('week.title')} className="mb-4 -mt-1">
-        <ul className="inline-flex max-w-full gap-0.5 overflow-x-auto rounded-pill border border-glass-border bg-[var(--k-track)] p-1">
+      <nav aria-label={t('week.title')} className="mb-3">
+        <ul className="inline-flex max-w-full gap-0.5 overflow-x-auto rounded-pill bg-[var(--k-track)] p-1 shadow-[inset_0_1px_2px_rgb(var(--shadow-hue)/calc(var(--k-scale)*0.9))]">
           {([['segWeek', '/woche'], ['segNutrition', '/ernaehrung'], ['segTraining', '/plan'], ['segInsights', '/hinweise']] as const).map(([k, to]) => (
             <li key={k}>
-              <Link to={to} aria-current={to === '/woche' ? 'page' : undefined} className={to === '/woche' ? 'flex h-10 items-center rounded-pill bg-[#FBFAF7] px-4 text-[14px] font-medium whitespace-nowrap text-[#0F172A] shadow-[0_2px_8px_rgb(0_0_0/0.10)]' : 'flex h-10 items-center rounded-pill px-3.5 text-[14px] font-medium whitespace-nowrap text-ink-secondary hover:text-ink'}>
+              <Link to={to} aria-current={to === '/woche' ? 'page' : undefined} className={to === '/woche' ? 'flex h-10 items-center rounded-pill bg-[#FBFAF7] px-4 text-[14px] font-medium whitespace-nowrap text-[#0F172A] shadow-[inset_0_1px_0_#fff,var(--elev-1)]' : 'flex h-10 items-center rounded-pill px-3.5 text-[14px] font-medium whitespace-nowrap text-ink-secondary hover:text-ink'}>
                 {t(`week.coach.${k}`)}
               </Link>
             </li>
@@ -52,58 +52,65 @@ export function WeekReviewScreen() {
         </ul>
       </nav>
 
+      {/* Persönlicher Coach nach der rechten Ansicht von 63461/63462 (R6):
+          kompakte Bilanz mit kräftiger Innenwelle, darunter ein asymmetrisches
+          Paar und die Fotofläche — so, dass sie bei 390 × 844 über dem Dock
+          vollständig sichtbar bleibt. Daten wie bisher aus weekReview(). */}
       <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
-        {/* Breite Wochenbilanz mit ruhiger Kurve unter der Textzone (Dekoration, keine Messkurve). */}
-        <section data-testid="week-load" className="k-glass relative overflow-hidden px-5 pt-4 pb-14 lg:col-span-2">
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[42%]"><KydonCurve type="week" /></div>
-          <p className="flex items-center gap-2 text-[14px] text-ink-secondary"><Sparkles size={16} aria-hidden className="text-[var(--k-signal-note)]" />{t('week.coach.balance')}</p>
-          <p className="mt-2 text-[15px] font-medium text-ink">{t('week.load.title')}</p>
-          <p className="readout text-[34px] leading-none font-semibold text-ink">
+        {/* Wochenbilanz: Text links (≈ 62 %), die Welle steigt rechts an (Dekoration, keine Messkurve). */}
+        <section data-testid="week-load" data-depth="raised" data-light="green" className="k-glass k-shape-leaf relative min-h-[150px] overflow-hidden px-5 pt-4 pb-5 lg:col-span-2">
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[30%] bottom-0 -z-10 [--k-opacity:.74]"><KydonCurve type="balance" /></div>
+          <div className="flex items-center gap-2">
+            <Sparkles size={17} aria-hidden className="shrink-0 text-[var(--k-signal-note)]" />
+            <p className="min-w-0 text-[14px] text-ink-secondary">{t('week.coach.balance')}</p>
+            <InfoNote text={t('week.load.note')} className="-my-3 ml-auto inline-block" />
+          </div>
+          <p className="mt-1 max-w-[64%] text-[14px] font-medium text-ink">{t('week.load.title')}</p>
+          <p className="readout text-[clamp(30px,9vw,38px)] leading-none font-semibold text-ink">
             {formatNumber(review.load.week, locale, 0)} <span className="text-[14px] font-normal text-ink-secondary">AU</span>
           </p>
-          <p className="mt-2 text-[14px] text-ink-secondary">
+          <p className="mt-2 max-w-[62%] text-[13.5px] leading-snug text-ink-secondary">
             {review.load.previousWeeklyMean != null ? t('week.load.compare', { mean: formatNumber(review.load.previousWeeklyMean, locale, 0) }) : t('week.load.noBaseline')}
           </p>
-          <InfoNote text={t('week.load.note')} />
         </section>
 
-        {/* Asymmetrisches Paar (≈ 54 : 46): belegter Fortschritt links, Check-ins als Ring rechts. */}
-        <div className="grid grid-cols-[minmax(0,1.17fr)_minmax(0,1fr)] gap-3 lg:col-span-2">
-          <section data-testid="week-win" className="k-glass flex flex-col p-4">
-            <TrendingUp size={22} aria-hidden className="text-[var(--k-signal-note)]" />
-            <p className="mt-2 text-[13px] text-ink-secondary">{t('week.win.title')}</p>
+        {/* Asymmetrisches Paar (≈ 56 : 44) mit gegenläufigen Konturen: belegter Fortschritt links, Check-ins als Ring rechts. */}
+        <div className="grid grid-cols-[minmax(0,1.28fr)_minmax(0,1fr)] gap-3 lg:col-span-2">
+          <section data-testid="week-win" data-light="warm" className="k-glass k-shape-drop relative flex flex-col p-4 pb-3">
+            <p className="flex items-start gap-2 text-[13px] leading-snug text-ink-secondary">
+              <TrendingUp size={20} aria-hidden className="shrink-0 text-[var(--k-signal-note)]" />
+              <span className="min-w-0">{t('week.win.title')}</span>
+            </p>
             {win ? (
               <>
-                <p className="mt-0.5 text-[19px] leading-tight font-semibold text-ink">{name(win.slug)}</p>
-                <p className="mt-1 text-[14px] text-ink-secondary">+{formatNumber(win.report.changePercent ?? 0, locale, 1)} % · {t('week.win.beyond', { detectable: formatNumber(win.report.detectablePercent ?? 0, locale, 1) })}</p>
+                <p className="mt-2 text-[19px] leading-tight font-semibold text-ink hyphens-auto [overflow-wrap:anywhere]">{name(win.slug)}</p>
+                <p className="mt-1 text-[13.5px] leading-snug text-ink-secondary">+{formatNumber(win.report.changePercent ?? 0, locale, 1)} % · {t('week.win.beyond', { detectable: formatNumber(win.report.detectablePercent ?? 0, locale, 1) })}</p>
                 <InfoNote text={t('week.win.note')} />
               </>
             ) : (
-              <p className="mt-1 text-[14px] leading-snug text-ink-secondary">{t('week.win.none')}</p>
+              <p className="mt-2 text-[14px] leading-snug text-ink">{t('week.win.none')}</p>
             )}
-            <Link to="/verlauf" aria-label={t('athleteToday.changes.all')} className="mt-auto ml-auto grid size-10 place-items-center rounded-full border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)]"><ArrowRight size={18} aria-hidden /></Link>
+            <Link to="/verlauf" aria-label={t('athleteToday.changes.all')} className="k-chip mt-auto ml-auto grid size-11 place-items-center rounded-full text-ink"><ArrowRight size={18} aria-hidden /></Link>
           </section>
-          <section data-testid="week-activity" className="k-glass flex flex-col items-center p-3 text-center">
+          <section data-testid="week-activity" data-depth="raised" className="k-glass k-shape-leaf-r flex flex-col items-center px-2 pt-3 pb-3 text-center">
             <p className="text-[14px] font-medium text-ink">{t('week.coach.ring')}</p>
-            <span className="relative mt-1 grid aspect-square w-[82%] place-items-center">
+            <span className="relative mt-1.5 grid aspect-square w-[78%] max-w-[150px] place-items-center">
               <KydonArc fraction={checkFrac} variant="nutrition" />
-              <span>
-                <span className="block text-[28px] leading-none font-semibold tabular-nums text-ink">{review.checkinDays}/7</span>
-              </span>
+              <span className="block text-[26px] leading-none font-semibold tabular-nums text-ink">{review.checkinDays}/7</span>
             </span>
-            <p className="mt-1 text-[12.5px] leading-snug text-ink-secondary">{t('week.coach.results', { count: review.results })}</p>
+            <p className="mt-1.5 text-[12.5px] leading-snug text-ink-secondary">{t('week.coach.results', { count: review.results })}</p>
           </section>
         </div>
 
         {/* Breite Fotofläche: der fällige Test mit seinem Bild — oder ein ruhiger Hinweis. */}
         <section data-testid="week-review-due" className="lg:col-span-2">
           {firstDue ? (
-            <Link to={`/tests/${firstDue.slug}`} className="photo-card block min-h-[190px] p-5">
-              <img src={testImageUrl(firstDue.slug) ?? undefined} alt="" loading="lazy" decoding="async" className="photo-card__img object-[70%_center]" />
+            <Link to={`/tests/${firstDue.slug}`} className="photo-card k-shape-pebble block min-h-[172px] p-5 pr-20">
+              <img src={testImageUrl(firstDue.slug) ?? undefined} alt="" loading="lazy" decoding="async" data-blend="" className="photo-card__img" />
               <span className="block text-[13.5px] text-white/85">{t('week.due.title')}</span>
-              <span className="mt-0.5 block max-w-[75%] text-[24px] leading-tight font-semibold text-white">{name(firstDue.slug)}</span>
+              <span className="mt-0.5 block text-[24px] leading-tight font-semibold text-white hyphens-auto [overflow-wrap:anywhere]">{name(firstDue.slug)}</span>
               <span className="mt-1 block text-[14px] text-white/85">{t('week.due.days', { count: Math.max(0, firstDue.overdueDays) })}</span>
-              <span aria-hidden className="absolute right-4 bottom-4 grid size-11 place-items-center rounded-full bg-white/90 text-[#0F172A]"><ArrowRight size={20} /></span>
+              <span aria-hidden className="absolute right-4 bottom-4 grid size-11 place-items-center rounded-full bg-white/90 text-[#0F172A] shadow-[inset_0_1px_0_#fff,0_6px_16px_rgb(0_0_0/0.35)]"><ArrowRight size={20} /></span>
             </Link>
           ) : (
             <Panel>
