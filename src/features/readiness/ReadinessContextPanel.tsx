@@ -1,7 +1,8 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Panel, PanelHeader } from '@/components/ui/Panel'
+import { Panel } from '@/components/ui/Panel'
+import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { MetricMeta } from '@/features/shared/MetricMeta'
 import { useLocale } from '@/features/shared/useLocale'
 import { useExtraReady } from '@/features/shared/useExtraReady'
@@ -47,8 +48,13 @@ export function ReadinessContextPanel({ className, compact = false }: { classNam
           : t('readinessCtx.noMarkers')
 
   return (
-    <Panel className={className} data-testid="readiness-context">
-      <PanelHeader title={t('readinessCtx.title')} subtitle={headline} />
+    <Panel className={cn('overflow-hidden', className)} data-testid="readiness-context">
+      {/* Muster «Recovery» (63461): ruhige Kopfzone mit leisem grünem Verlauf; keine Gesamtzahl, nur die Aussage. */}
+      <div className="relative isolate px-4 pt-4 pb-9">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[70%]"><KydonCurve type="focus" /></div>
+        <h2 className="text-[14px] font-medium text-ink-secondary">{t('readinessCtx.title')}</h2>
+        <p className="mt-1 max-w-[30ch] text-[19px] leading-snug font-semibold text-ink">{headline}</p>
+      </div>
       {assessed.length > 0 && (
         <ul className="divide-y divide-line">
           {(compact ? assessed.filter((c) => c.marker).concat(assessed.filter((c) => !c.marker)).slice(0, 4) : assessed).map((c) => (
@@ -95,7 +101,7 @@ function ComponentRow({ c, locale }: { c: ReadinessComponent; locale: ReturnType
     <li className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-[13px]" data-component={c.key} data-status={c.status}>
       <span>
         <span className="block">{t(`readinessCtx.component.${c.key}`)}</span>
-        <span className="block text-[11px] text-ink-muted">
+        <span className="block text-[12px] text-ink-muted">
           {t('readinessCtx.usual', { median: value(c.baselineMedian), unit })}
         </span>
       </span>

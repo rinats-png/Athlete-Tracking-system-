@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useAppData } from '@/lib/store/AppDataProvider'
+import { CoachSegments } from './CoachSegments'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -20,6 +22,7 @@ import { useInsightRun } from './useInsightRun'
 export function InsightsScreen() {
   const { t } = useTranslation()
   const { run, act } = useInsightRun()
+  const { role } = useAppData()
 
   // Einmal je Aufruf: alles, was neu angezeigt wird, gilt als gesehen.
   const marked = useRef(false)
@@ -39,6 +42,7 @@ export function InsightsScreen() {
   return (
     <>
       <ScreenHeader eyebrow={t('hints.eyebrow')} title={t('hints.title')} intro={t('hints.intro')} />
+      {role !== 'coach' && <CoachSegments active="/hinweise" />}
 
       {run.active.length === 0 ? (
         <EmptyState title={t('hints.emptyTitle')} body={t('hints.emptyBody')} />

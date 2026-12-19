@@ -11,6 +11,7 @@ import { TapScale } from '@/components/ui/TapScale'
 import { RangeField } from '@/components/ui/RangeField'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { StatTile } from '@/components/ui/StatTile'
+import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { AREA_IMAGES } from '@/data/visuals'
 import { useLocale } from '@/features/shared/useLocale'
@@ -118,17 +119,20 @@ export function DiaryScreen() {
       />
 
       {/* --- Der Tag -------------------------------------------------- */}
-      <Panel ticked float className="mb-4">
-        <div className="flex items-center justify-between gap-2 border-b border-line px-2 py-2">
+      <Panel float className="mb-4 overflow-hidden">
+        {/* Datum als feste Orientierung: groß, mit leiser Welle; darunter die Eingaben in ruhigen Gruppen. */}
+        <div className="relative isolate flex items-center justify-between gap-2 border-b border-line px-2 pt-3 pb-4">
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[70%]"><KydonCurve type="exercise" /></div>
           <Button variant="ghost" size="icon" aria-label={t('diary.prevDay')} onClick={() => setDay(shift(day, -1))}>
             <ChevronLeft size={18} aria-hidden />
           </Button>
-          <div className="text-center">
-            <p className="font-display text-[18px] font-semibold">
+          <div className="text-center" data-testid="diary-day">
+            <p className="text-[24px] leading-tight font-semibold text-ink">
               {day === today ? t('diary.today') : day === shift(today, -1) ? t('diary.yesterday') : formatDate(`${day}T12:00:00Z`, locale)}
             </p>
+            {(day === today || day === shift(today, -1)) && <p className="readout text-[13px] text-ink-secondary">{formatDate(`${day}T12:00:00Z`, locale)}</p>}
             {day !== today && (
-              <button type="button" onClick={() => setDay(today)} className="text-[11px] text-accent-text underline-offset-2 hover:underline">
+              <button type="button" onClick={() => setDay(today)} className="min-h-11 px-2 text-[13px] text-accent-text underline-offset-2 hover:underline">
                 {t('diary.backToToday')}
               </button>
             )}
@@ -145,32 +149,36 @@ export function DiaryScreen() {
         </div>
 
         <div className="grid gap-4 px-4 py-4 sm:grid-cols-2">
-          <NumberField
-            label={t('diary.fields.weightKg')}
-            unit="kg"
-            value={entry?.weightKg ?? null}
-            onChange={(v) => patch({ weightKg: v })}
-            min={20}
-            max={400}
-            step={0.1}
-          />
-          <NumberField
-            label={t('diary.fields.sleepHours')}
-            unit="h"
-            value={entry?.sleepHours ?? null}
-            onChange={(v) => patch({ sleepHours: v })}
-            min={0}
-            max={24}
-            step={0.25}
-          />
-          <TapScale
-            label={t('diary.fields.energy')}
-            value={entry?.energy ?? null}
-            onChange={(v) => patch({ energy: v })}
-            lowLabel={t('diary.scale.low')}
-            highLabel={t('diary.scale.high')}
-            className="sm:col-span-2"
-          />
+          {/* Die betonte Frage des Tages: wie ist die Energie? Eigene ruhige Fläche, volle Breite. */}
+          <div className="rounded-[var(--radius-md)] border border-glass-border bg-glass-strong p-4 shadow-[inset_0_1px_0_var(--glass-edge)] sm:col-span-2" data-testid="diary-focus">
+            <TapScale
+              label={t('diary.fields.energy')}
+              value={entry?.energy ?? null}
+              onChange={(v) => patch({ energy: v })}
+              lowLabel={t('diary.scale.low')}
+              highLabel={t('diary.scale.high')}
+            />
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:col-span-2">
+            <NumberField
+              label={t('diary.fields.weightKg')}
+              unit="kg"
+              value={entry?.weightKg ?? null}
+              onChange={(v) => patch({ weightKg: v })}
+              min={20}
+              max={400}
+              step={0.1}
+            />
+            <NumberField
+              label={t('diary.fields.sleepHours')}
+              unit="h"
+              value={entry?.sleepHours ?? null}
+              onChange={(v) => patch({ sleepHours: v })}
+              min={0}
+              max={24}
+              step={0.25}
+            />
+          </div>
           {enabled('sleepQuality') && (
             <TapScale
               label={t('diary.fields.sleepQuality')}
@@ -226,7 +234,7 @@ export function DiaryScreen() {
                 aria-label={t('diary.fields.note')}
                 value={entry?.note ?? ''}
                 onChange={(e) => patch({ note: e.target.value })}
-                className="mt-1.5 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+                className="mt-1.5 min-h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
               />
             </label>
           )}
@@ -387,7 +395,7 @@ export function DiaryScreen() {
                 aria-pressed={enabled(field)}
                 onClick={() => toggleField(field)}
                 className={cn(
-                  'min-h-11 rounded-pill border px-3 font-display text-[11px] font-semibold tracking-[0.1em] transition-colors',
+                  'min-h-11 rounded-pill border px-3.5 text-[13px] font-medium transition-colors',
                   enabled(field) ? 'border-accent bg-accent-quiet text-ink' : 'border-line text-ink-muted hover:text-ink',
                 )}
               >

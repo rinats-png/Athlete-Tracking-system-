@@ -50,7 +50,7 @@ export function InsightCard({
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="text-[14px] font-medium">
           {t(`hints.rule.${insight.ruleId}.title`, { ...values, subject })}
-          {insight.state === 'new' && <span className="ml-2 align-middle text-[10px] text-accent-text">{t('hints.new')}</span>}
+          {insight.state === 'new' && <span className="ml-2 align-middle text-[12px] font-medium text-accent-text">{t('hints.new')}</span>}
         </p>
         <span className="label-tag">{t(`hints.severity.${insight.severity}`)}</span>
       </div>

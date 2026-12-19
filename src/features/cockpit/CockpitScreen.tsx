@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { Check, Pencil, Plus, X } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
-import { StatTile } from '@/components/ui/StatTile'
 import { RangeField } from '@/components/ui/RangeField'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
@@ -73,17 +72,32 @@ export function CockpitScreen() {
       {/* --- Sieben gegen achtundzwanzig --------------------------------- */}
       <Panel className="mb-4">
         <PanelHeader title={t('cockpit.overview.title')} note={t('cockpit.overview.why')} />
-        <div className="grid grid-cols-2 divide-x divide-y divide-line sm:grid-cols-4 sm:divide-y-0">
-          <StatTile label={t('cockpit.overview.sleep')} value={formatNumber(overview.sleep.recent.mean, locale, 1)} unit="h" meta={pair(overview.sleep, 1)} />
-          <StatTile label={t('cockpit.overview.energy')} value={formatNumber(overview.energy.recent.mean, locale, 1)} meta={pair(overview.energy, 1)} />
-          <StatTile label={t('cockpit.overview.weight')} value={formatNumber(overview.weight.recent.mean, locale, 1)} unit="kg" meta={pair(overview.weight, 1)} />
-          <StatTile
-            label={t('cockpit.overview.load')}
-            value={formatNumber(overview.load.recent, locale, 0)}
-            unit="AU"
-            meta={overview.load.baseWeekly > 0 ? t('cockpit.overview.vs28', { value: formatNumber(overview.load.baseWeekly, locale, 0) }) : t('cockpit.overview.noBase')}
-          />
-        </div>
+        {/* Gerade Leselinien statt Kachelraster: Wert der letzten sieben Tage rechts, Vergleich darunter. */}
+        <ul className="divide-y divide-line px-4">
+          {(
+            [
+              [t('cockpit.overview.sleep'), formatNumber(overview.sleep.recent.mean, locale, 1), 'h', pair(overview.sleep, 1)],
+              [t('cockpit.overview.energy'), formatNumber(overview.energy.recent.mean, locale, 1), '', pair(overview.energy, 1)],
+              [t('cockpit.overview.weight'), formatNumber(overview.weight.recent.mean, locale, 1), 'kg', pair(overview.weight, 1)],
+              [
+                t('cockpit.overview.load'),
+                formatNumber(overview.load.recent, locale, 0),
+                'AU',
+                overview.load.baseWeekly > 0 ? t('cockpit.overview.vs28', { value: formatNumber(overview.load.baseWeekly, locale, 0) }) : t('cockpit.overview.noBase'),
+              ],
+            ] as const
+          ).map(([label, value, unit, meta]) => (
+            <li key={label} className="flex min-h-14 items-center justify-between gap-3 py-2.5">
+              <span className="min-w-0">
+                <span className="block text-[15px] text-ink">{label}</span>
+                <span className="block text-[12.5px] text-ink-secondary">{meta}</span>
+              </span>
+              <span className="readout shrink-0 text-[22px] font-semibold text-ink">
+                {value} {unit && <span className="text-[12px] font-normal text-ink-secondary">{unit}</span>}
+              </span>
+            </li>
+          ))}
+        </ul>
         <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">
           {t('cockpit.overview.completeness', { pct: Math.round(overview.completeness * 100) })}
           {overview.ratio != null && ` · ${t('diary.stats.ratio', { ratio: formatNumber(overview.ratio, locale, 2) })}`}
@@ -169,7 +183,7 @@ export function CockpitScreen() {
                 <li key={d.id} className="px-4 py-3" data-testid="decision">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0 flex-1">
-                      <p className="flex flex-wrap gap-2 text-[11px] tracking-wide text-ink-muted">
+                      <p className="flex flex-wrap gap-2 text-[12px] text-ink-muted">
                         <span>{formatDate(`${d.decidedOn}T12:00:00Z`, locale)}</span>
                         <span>· {t(`cockpit.areas.${d.area}`)}</span>
                         <span>· {t(`cockpit.triggers.${d.trigger}`)}</span>

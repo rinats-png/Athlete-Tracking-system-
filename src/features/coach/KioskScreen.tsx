@@ -129,7 +129,7 @@ export function KioskScreen() {
           {/* Das Testbild als Band: erkennbar aus der Distanz, ohne Text. */}
           <div className="relative mb-3 h-28 overflow-hidden rounded-xl" aria-hidden data-testid="kiosk-photo">
             <img src={testImageUrl(slug) ?? AREA_IMAGES.testDay} alt="" decoding="async" className="size-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[rgba(7,10,13,.55)] to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[color-mix(in_oklab,var(--k-ink)_55%,transparent)] to-transparent" />
           </div>
           <div className="mb-3" aria-live="polite">
             <div className="flex items-center justify-between text-[13px] text-ink-secondary">
@@ -137,7 +137,7 @@ export function KioskScreen() {
               {flash && <span role="status" className="text-accent-text" data-testid="kiosk-flash">{flash}</span>}
             </div>
             <div className="mt-1.5 h-2 rounded-pill bg-surface-sunken" aria-hidden>
-              <i className="block h-full rounded-pill bg-accent" style={{ width: `${roster.length === 0 ? 0 : (done.size / roster.length) * 100}%` }} />
+              <i className="block h-full rounded-pill bg-[var(--k-green)]" style={{ width: `${roster.length === 0 ? 0 : (done.size / roster.length) * 100}%` }} />
             </div>
           </div>
 
