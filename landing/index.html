@@ -11,7 +11,7 @@
     <meta name="theme-color" content="#F6F4F0" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1F2126" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="preload" as="image" href="foto/hero-1024.webp" imagesrcset="foto/hero-640.webp 640w, foto/hero-1024.webp 1024w" imagesizes="(max-width: 860px) 100vw, 40vw" fetchpriority="high" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <script src="theme-init.js"></script>
   </head>
   <body>
@@ -86,7 +86,8 @@
           <path d="M640 700 C860 470 1120 250 1310 196 C1392 174 1424 250 1384 330" fill="none" stroke="var(--arc-2)" stroke-opacity="0.55" stroke-width="1.4" />
         </svg>
       </div>
-      <!-- HERO: Anspruch links, rechts Foto und gezeichnetes «Heute» der App. -->
+      <!-- HERO: Anspruch links, rechts Landschaftsfoto (hell Morgenlicht, dunkel
+           Gegenlicht; R6) und davor das gezeichnete «Heute» der App. -->
       <section class="wrap hero" id="top" aria-labelledby="hero-title">
         <div class="hero__copy reveal">
           <p class="eyebrow eyebrow--accent" data-i18n="hero.eyebrow">Performance diagnostics for athletes and coaches</p>
@@ -99,16 +100,13 @@
           <p class="hero__note" data-i18n="hero.note">Account in a minute · in the browser, no download · export always complete and free</p>
         </div>
         <div class="hero__visual reveal">
-          <figure class="hero__photo">
-            <img src="foto/hero-1024.webp" srcset="foto/hero-640.webp 640w, foto/hero-1024.webp 1024w" sizes="(max-width: 860px) 100vw, 40vw" alt="" width="1024" height="620" fetchpriority="high" decoding="async" />
-            <figcaption class="hero__caption" data-i18n="hero.caption">Judo · U18 squad · test day 24 Oct</figcaption>
-          </figure>
+          <!-- Foto als Hintergrund aus style.css: geladen wird nur das des Modus. -->
+          <div class="hero__land" aria-hidden="true"></div>
           <!-- Gezeichnete App-Ansicht: Text ist Teil der Seite, für Screenreader ausgeblendet. -->
           <div class="device" aria-hidden="true">
             <div class="device__screen">
               <div class="device__head">
-                <img class="shot--light" src="sport/judo-hell.webp" alt="" width="400" height="400" loading="lazy" decoding="async" />
-                <img class="shot--dark" src="sport/judo-dunkel.webp" alt="" width="400" height="400" loading="lazy" decoding="async" />
+                <span class="device__sky"></span>
                 <div class="device__hello">
                   <p class="mono" data-i18n="ui.date">Judo · Mon 12 Oct</p>
                   <p class="device__greet" data-i18n="ui.hello">Good morning, Lena</p>
@@ -174,6 +172,48 @@
             <div class="loop__body"><p class="loop__num">04</p><h3 data-i18n="loop.4.title">Train</h3><p data-i18n="loop.4.text">A plan from sourced rules, with source and review status. Every block ends with a re-test. You or your coach decides.</p></div>
           </li>
         </ol>
+      </section>
+
+      <!-- AUS DER APP: aktuelle Produktaufnahmen (R6 Punkt 7). Je Ansicht eine helle
+           und eine dunkle Aufnahme unter public/produkt/, sichtbar ist die des Modus.
+           Austausch der Bilder: README «Produktaufnahmen». -->
+      <section class="wrap section shots" id="app" aria-labelledby="shots-title" data-shots>
+        <div class="section-head section-head--split reveal">
+          <div>
+            <p class="eyebrow" data-i18n="shots.eyebrow">From the app</p>
+            <h2 id="shots-title" class="section-title" data-i18n-html="shots.title">This is KYDON.</h2>
+          </div>
+          <p class="section-aside" data-i18n="shots.aside"></p>
+        </div>
+        <ul class="shots__row">
+          <li class="shot reveal" style="--i: 0">
+            <figure>
+              <span class="shot__frame">
+                <img class="shot--light" src="produkt/heute-hell.webp" alt="" data-i18n-alt="shots.todayAlt" width="390" height="844" loading="lazy" decoding="async" />
+                <img class="shot--dark" src="produkt/heute-dunkel.webp" alt="" data-i18n-alt="shots.todayAlt" width="390" height="844" loading="lazy" decoding="async" />
+              </span>
+              <figcaption><strong data-i18n="shots.today"></strong><span data-i18n="shots.todayText"></span></figcaption>
+            </figure>
+          </li>
+          <li class="shot reveal" style="--i: 1">
+            <figure>
+              <span class="shot__frame">
+                <img class="shot--light" src="produkt/satz-hell.webp" alt="" data-i18n-alt="shots.setAlt" width="390" height="844" loading="lazy" decoding="async" />
+                <img class="shot--dark" src="produkt/satz-dunkel.webp" alt="" data-i18n-alt="shots.setAlt" width="390" height="844" loading="lazy" decoding="async" />
+              </span>
+              <figcaption><strong data-i18n="shots.set"></strong><span data-i18n="shots.setText"></span></figcaption>
+            </figure>
+          </li>
+          <li class="shot reveal" style="--i: 2">
+            <figure>
+              <span class="shot__frame">
+                <img class="shot--light" src="produkt/woche-hell.webp" alt="" data-i18n-alt="shots.weekAlt" width="390" height="844" loading="lazy" decoding="async" />
+                <img class="shot--dark" src="produkt/woche-dunkel.webp" alt="" data-i18n-alt="shots.weekAlt" width="390" height="844" loading="lazy" decoding="async" />
+              </span>
+              <figcaption><strong data-i18n="shots.week"></strong><span data-i18n="shots.weekText"></span></figcaption>
+            </figure>
+          </li>
+        </ul>
       </section>
 
       <!-- VERÄNDERUNG: das Rauschband. -->
@@ -269,7 +309,7 @@
       </section>
 
       <!-- TRAINING: immer dunkel wie der Session Player der App. -------------------- -->
-      <section class="training scope-dark" id="training" aria-labelledby="training-title">
+      <section class="training slab slab--wave scope-dark" id="training" aria-labelledby="training-title">
         <div class="wrap">
           <div class="section-head section-head--split reveal">
             <div>
@@ -336,7 +376,7 @@
           <div class="cta-row"><a class="btn btn--primary" data-app-link href="https://kydon.app"><span data-i18n="coaches.cta">Start as a coach</span><svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></div>
           <p class="small-note" data-i18n="coaches.dpa">Coach accounts come with a data processing agreement — accept it in the app.</p>
         </div>
-        <div class="dash scope-dark reveal" aria-hidden="true">
+        <div class="dash slab scope-dark reveal" aria-hidden="true">
           <div class="dash__bar"><i></i><i></i><i></i><span class="mono" data-i18n="dash.bar">KYDON · Coach · control room</span></div>
           <div class="dash__body">
             <div class="dash__head"><p class="dash__team" data-i18n="dash.team">Judo squad U18</p><span class="mono" data-i18n="dash.meta">Mon 12 Oct · 18 athletes</span></div>
@@ -403,7 +443,7 @@
 
       <!-- KOSTEN: nur Inhalte, Preise stehen in der App. ------------------------------- -->
       <section class="wrap section cost" id="kosten" aria-labelledby="cost-title">
-        <div class="cost__free scope-dark reveal">
+        <div class="cost__free slab slab--wave scope-dark reveal">
           <p class="eyebrow eyebrow--accent" data-i18n="cost.free.eyebrow">Free · permanently</p>
           <h2 id="cost-title" class="cost__title" data-i18n="cost.free.title">The core costs nothing.</h2>
           <p class="cost__lead" data-i18n="cost.free.lead">A tier holds back features, never your data.</p>
@@ -485,7 +525,7 @@
 
       <!-- ABSCHLUSS -------------------------------------------------------------------- -->
       <section class="wrap section" aria-labelledby="closing-title">
-        <div class="closing scope-dark reveal">
+        <div class="closing slab slab--wave scope-dark reveal">
           <img class="closing__img" src="foto/coaches-1024.webp" srcset="foto/coaches-640.webp 640w, foto/coaches-1024.webp 1024w" sizes="(max-width: 860px) 100vw, 55vw" alt="" width="1024" height="620" loading="lazy" decoding="async" />
           <div class="closing__copy">
             <p class="eyebrow eyebrow--accent" data-i18n="closing.eyebrow">Measure · Benchmark · Develop</p>

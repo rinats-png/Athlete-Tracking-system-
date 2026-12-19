@@ -161,7 +161,7 @@ export function IntroSequence({ onDone }: { onDone: () => void }) {
       aria-label={t('intro.label')}
     >
       {/* Ruhiges Morgen- bzw. Abendlicht wie im Einstieg (Redesign 63461/63462). */}
-      <Atmosphere />
+      <Atmosphere lasur="mitte" />
 
       {/* Kopfzeile der Vorlage. Rechts steht, bei welcher Szene die Sequenz
           ist — kein Ladebalken, sondern eine Zahl, die stimmt. */}

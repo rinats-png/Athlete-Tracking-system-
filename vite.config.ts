@@ -66,8 +66,9 @@ export default defineConfig({
         start_url: '/',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#F2F5F3',
-        theme_color: '#F2F5F3',
+        // Sand der hellen Palette (63461); die Kachel der Symbole trägt Ink.
+        background_color: '#F6F4F0',
+        theme_color: '#F6F4F0',
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },

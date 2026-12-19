@@ -13,13 +13,17 @@ import { cn } from '@/lib/utils'
  * Grund der App aus; eine leise Lasur von links hält die Schrift ruhig, wo
  * sie über dem Himmel steht.
  *
+ * `lasur="mitte"` (Einführungssequenz): die Schrift steht dort mittig über
+ * den Flanken; ein weicher Hof aus dem Grund hinter der Bildmitte hält sie
+ * lesbar, ohne das Foto abzudecken.
+ *
  * Geladen wird nur das Foto des aktiven Modus (`resolved`), nicht beide.
  *
  * Reine Dekoration: `aria-hidden`, leerer Alternativtext, fängt keine
  * Berührung ab. Der Aufrufer gibt `relative isolate` und schneidet seitlich
  * ab (overflow-x-clip).
  */
-export function Atmosphere({ className }: { className?: string }) {
+export function Atmosphere({ className, lasur = 'seite' }: { className?: string; lasur?: 'seite' | 'mitte' }) {
   const { resolved } = useTheme()
   const dark = resolved === 'dark'
   return (
@@ -45,7 +49,11 @@ export function Atmosphere({ className }: { className?: string }) {
       />
       {/* Lasur: links und oben ein Hauch Grund, damit Kopfzeile und
           Überschrift auf dem Himmel ruhig stehen; rechts bleibt der Gipfel frei. */}
-      <div className="absolute inset-0 bg-[linear-gradient(100deg,var(--plane)_0%,color-mix(in_oklab,var(--plane)_62%,transparent)_30%,transparent_62%)] opacity-80" />
+      {lasur === 'seite' ? (
+        <div className="absolute inset-0 bg-[linear-gradient(100deg,var(--plane)_0%,color-mix(in_oklab,var(--plane)_62%,transparent)_30%,transparent_62%)] opacity-80" />
+      ) : (
+        <div className="absolute inset-0 bg-[radial-gradient(64%_26%_at_50%_50%,color-mix(in_oklab,var(--plane)_78%,transparent)_0%,color-mix(in_oklab,var(--plane)_40%,transparent)_55%,transparent_100%)]" />
+      )}
       <div className="absolute inset-x-0 top-0 h-24 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--plane)_55%,transparent),transparent)]" />
     </div>
   )

@@ -21,6 +21,9 @@ Umgebungsvariablen beim Bauen:
 |---|---|
 | Farben hell/dunkel (`src/style.css`, `:root`) | `src/styles/theme.css` |
 | `.scope-dark` (Training, Leitstand, Kosten, Schluss immer dunkel) | `.scope-dark` (Session Player) |
+| `.slab` (dunkle Bereiche als eigene Tafel: auf Sand Graphit, auf Graphit eine Ebene tiefer, Lichtkante variabler Stärke, lokale Lichter Grün/Bordeaux, räumlicher Schatten; `.slab--wave` mit grüner Welle) — R6 | Glas und Wellen aus `src/components/kydon/` |
+| Landschaft im Hero und im gezeichneten Telefon (`--land`, Foto des Modus als Hintergrund, nur eines wird geladen): `src/assets/landschaft-hell.webp` (= App `landschaft-hell-a`), `landschaft-dunkel.webp` (= App `landschaft-dunkel-b`) | `src/assets/foto/` |
+| Bildmarke `public/favicon.svg` und `apple-touch-icon.png`: Messkurve in der gerundeten Ink-Kachel; Strich hell grüner, dunkel gelber Aktionsverlauf | `src/components/kydon/BrandMark.tsx`, `public/favicon.svg` |
 | `.band-row`, `.legend` (Rauschband: schraffierter Messfehler, Punkt gefüllt = besser, hohl = im Rauschen, gestrichelt = unbekannt, orange = schlechter) | Veränderungskarten, `src/domain/change.ts` |
 | `.axes` (Profil, schraffiert = keine belegte Referenz) | Leistungsprofil |
 | Inter (lokal, `@fontsource-variable/inter`), normale Großschreibung, halbfett; Knöpfe als Pille mit Aktionsverlauf | `ScreenHeader`, Knöpfe der App |
@@ -41,6 +44,25 @@ Screenreader ausgeblendet.
   deutschen Seite): Untertitel eingebrannt, zusätzlich als WebVTT; bei
   `prefers-reduced-motion` lädt die ruhige Fassung. `preload="none"`: der Film
   lädt erst beim Abspielen.
+
+## Produktaufnahmen (Abschnitt «Aus der App», `#app`)
+
+Echte Bildschirme der App, je Ansicht hell und dunkel; sichtbar ist die des
+Modus, die andere lädt nicht (`loading="lazy"` + `display: none`).
+
+| Datei in `public/produkt/` | Ansicht der App | Zustand |
+|---|---|---|
+| `heute-hell.webp`, `heute-dunkel.webp` | «Heute» (`/`) | Demobestand, oben |
+| `satz-hell.webp`, `satz-dunkel.webp` | Training, laufender Satz | fortgeschrittener Satz |
+| `woche-hell.webp`, `woche-dunkel.webp` | Coach · Woche (`/woche`) | oben |
+
+**Zwischenstand:** die Dateien sind vorläufig aus `design/redesign/nachher/`
+(R3, vor der R6-Verfeinerung, 390 × 844 bei 1×). Nach Abschluss von R6
+werden sie durch aktuelle Aufnahmen ersetzt: gleiche Dateinamen, Hochformat
+390 : 844, am besten 780 × 1688 (2×), WebP Qualität ~84, ohne Statusleiste
+des Geräts. Markup und Texte (`shots.*` in allen 8 Sprachen) bleiben gleich;
+ein anderes Seitenverhältnis braucht `width`/`height` im Markup und
+`aspect-ratio` in `.shot__frame`.
 
 ## Prüfen
 

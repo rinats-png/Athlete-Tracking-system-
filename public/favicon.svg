@@ -1,5 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#0B1014"/>
-  <path d="M5 21h4l4-11 4 16 4-13 2 8h4" fill="none" stroke="#7FE5B5" stroke-width="2.2"
-        stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- KYDON-Bildmarke (docs/redesign.md «Logo»): Messkurve in der gerundeten
+       Ink-Kachel wie BrandMark.tsx. Hell grüner Aktionsverlauf (63461),
+       dunkel gelber (63462); die Form bleibt in beiden Modi gleich. -->
+  <style>
+    .pulse { stroke: url(#hell); }
+    @media (prefers-color-scheme: dark) { .pulse { stroke: url(#dunkel); } }
+  </style>
+  <defs>
+    <linearGradient id="kachel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1D2738" />
+      <stop offset="0.55" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="kante" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22" />
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="hell" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#5DAF62" />
+      <stop offset="1" stop-color="#A1D157" />
+    </linearGradient>
+    <linearGradient id="dunkel" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#EFA91F" />
+      <stop offset="1" stop-color="#FFDC65" />
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="9" fill="url(#kachel)" />
+  <rect x="0.5" y="0.5" width="31" height="31" rx="8.5" fill="none" stroke="url(#kante)" />
+  <path class="pulse" d="M5 21h4l4-11 4 16 4-13 2 8h4" fill="none" stroke-width="2.4"
+        stroke-linecap="round" stroke-linejoin="round" />
 </svg>

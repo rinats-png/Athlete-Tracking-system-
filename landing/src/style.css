@@ -152,6 +152,44 @@
   --device-accent-ink: #1F2126;
 }
 
+/* Rollen der Seite, die ein .scope-dark-Bereich NICHT umstellt (deshalb eigene
+   Blöcke): Landschaftsfoto des Hero und die «Tafeln» (.slab) — die dunklen
+   Bereiche Training, Leitstand, Kosten und Schluss. Auf Sand stehen sie als
+   Graphit; auf Graphit liegen sie eine Ebene TIEFER als die Seite, mit
+   Lichtkante variabler Stärke, lokalen Lichtern (Grün, Bordeaux) und einem
+   räumlichen Schatten — so laufen sie nicht mehr ununterscheidbar in den
+   dunklen Grund (R6 Punkt 7). */
+:root {
+  --land: url('./assets/landschaft-hell.webp');
+  --land-veil: linear-gradient(180deg, rgba(246, 244, 240, 0) 52%, rgba(246, 244, 240, 0.55) 80%, #F6F4F0 100%);
+  --slab-base: linear-gradient(150deg, #2B3036 0%, #1F2126 48%, #1A2321 100%);
+  --slab-light-1: rgba(34, 197, 94, 0.17);
+  --slab-light-2: rgba(122, 62, 78, 0.24);
+  --slab-light-3: rgba(255, 218, 118, 0.07);
+  --slab-edge: linear-gradient(135deg, rgba(255, 252, 241, 0.34) 0%, rgba(255, 252, 241, 0.08) 26%, rgba(255, 252, 241, 0) 52%, rgba(95, 210, 129, 0.10) 78%, rgba(95, 210, 129, 0.30) 100%);
+  --slab-shadow: 0 34px 70px -28px rgba(42, 37, 29, 0.48), 0 10px 24px -12px rgba(42, 37, 29, 0.22);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --land: url('./assets/landschaft-dunkel.webp');
+    --land-veil: linear-gradient(180deg, rgba(31, 33, 38, 0) 48%, rgba(31, 33, 38, 0.6) 80%, #1F2126 100%);
+    --slab-base: linear-gradient(150deg, #191B1F 0%, #141619 50%, #111815 100%);
+    --slab-light-1: rgba(34, 197, 94, 0.15);
+    --slab-light-2: rgba(122, 62, 78, 0.30);
+    --slab-light-3: rgba(255, 218, 118, 0.06);
+    --slab-shadow: 0 40px 90px -32px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(0, 0, 0, 0.35);
+  }
+}
+:root[data-theme='dark'] {
+  --land: url('./assets/landschaft-dunkel.webp');
+  --land-veil: linear-gradient(180deg, rgba(31, 33, 38, 0) 48%, rgba(31, 33, 38, 0.6) 80%, #1F2126 100%);
+  --slab-base: linear-gradient(150deg, #191B1F 0%, #141619 50%, #111815 100%);
+  --slab-light-1: rgba(34, 197, 94, 0.15);
+  --slab-light-2: rgba(122, 62, 78, 0.30);
+  --slab-light-3: rgba(255, 218, 118, 0.06);
+  --slab-shadow: 0 40px 90px -32px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
 /* --- Grundlage ------------------------------------------------------------ */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
@@ -341,16 +379,33 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .hero__note { margin-top: 18px; font-size: 14px; color: var(--ink-muted); }
 .hero__visual { position: relative; height: 640px; }
-.hero__photo { position: absolute; right: 0; top: 0; margin: 0; width: min(430px, 82%); height: 600px; border-radius: var(--radius-hero); overflow: hidden; box-shadow: var(--shadow); }
-.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
-.hero__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(15, 17, 20, 0.6) 100%); }
-.hero__caption { position: absolute; right: 20px; bottom: 20px; max-width: 46%; text-align: right; z-index: 1; font-family: var(--font-body); font-size: 14px; font-weight: 500; color: #F6F4F0; }
+/* Landschaft (R6): Foto als Hintergrund des Modus, asymmetrisch geschwungene
+   Kontur, unten weich in den Grund; Lichtkante variabler Stärke als
+   ausgeschnittener Rahmen (::before), Glaswelle unten (::after), in die das
+   gezeichnete Telefon hineinragt. */
+.hero__land {
+  position: absolute; right: 0; top: 0; width: min(470px, 86%); height: 600px; isolation: isolate; overflow: hidden;
+  border-radius: 40px 168px 40px 120px / 40px 128px 40px 96px;
+  background: var(--land-veil), var(--land) 72% 30% / cover no-repeat, var(--surface-sunken);
+  box-shadow: var(--shadow);
+}
+.hero__land::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(150deg, var(--glass-edge) 0%, transparent 32%, transparent 70%, color-mix(in oklab, var(--arc-1) 55%, transparent) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.hero__land::after {
+  content: ''; position: absolute; inset: auto 0 0 0; height: 46%; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.5'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 118 C90 70 170 150 260 104 S360 40 400 58 V200 H0Z' fill='url(%23a)'/%3E%3Cpath d='M0 118 C90 70 170 150 260 104 S360 40 400 58' fill='none' stroke='%23fff' stroke-opacity='.55' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
+  opacity: var(--land-wave, 0.5);
+}
 
 /* Gezeichnetes Telefon «Heute». */
 .device { position: absolute; left: 0; top: 40px; width: 290px; height: 594px; border-radius: 44px; background: var(--device); padding: 10px; box-shadow: var(--shadow); }
 .device__screen { width: 100%; height: 100%; border-radius: 31px; overflow: hidden; background: var(--plane); color: var(--ink); }
 .device__head { position: relative; height: 128px; }
-.device__head img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.device__sky { position: absolute; inset: 0; background: var(--land) 74% 30% / cover no-repeat, var(--surface-sunken); }
 .device__head::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 0%, var(--plane) 100%); }
 .device__hello { position: absolute; left: 14px; bottom: 6px; z-index: 1; }
 .device__hello .mono { font-size: 11px; color: var(--ink-secondary); }
@@ -408,7 +463,11 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .film__note { margin-top: 14px; color: var(--ink-muted); font-size: 15px; max-width: 720px; }
 
 /* --- Training (immer dunkel) -------------------------------------------------- */
-.training { margin-top: 104px; padding: 88px 0; background: var(--plane); color: var(--ink); }
+.training {
+  margin: 104px auto 0; max-width: 1400px; margin-inline: clamp(8px, 2.2vw, 32px); padding: 88px 0 96px; color: var(--ink);
+  border-radius: 40px 160px 40px 40px / 40px 112px 40px 40px; overflow: hidden;
+}
+@media (min-width: 1464px) { .training { margin-inline: auto; } }
 .training .section-title .muted { color: var(--ink-secondary); }
 .training__grid { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; align-items: start; }
 .training .card { border: 1px solid var(--line); }
@@ -436,7 +495,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .why-box__note { margin-top: 8px; font-size: 13px; color: var(--ink-secondary); }
 
 /* --- Leitstand (gezeichnet, immer dunkel) ------------------------------------ */
-.dash { background: var(--plane); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.dash { color: var(--ink); border-radius: var(--radius) 56px var(--radius) var(--radius); overflow: hidden; }
 .dash__bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--surface-sunken); }
 .dash__bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
 .dash__bar .mono { margin-left: 10px; font-size: 11px; }
@@ -483,7 +542,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 
 /* --- Kosten ------------------------------------------------------------------ */
 .cost { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
-.cost__free { background: var(--plane); color: var(--ink); border-radius: var(--radius); padding: 32px 34px; }
+.cost__free { color: var(--ink); border-radius: 32px 32px 32px 96px / 32px 32px 32px 72px; padding: 32px 34px; overflow: hidden; }
 .cost__tiers { padding: 32px 34px; border-radius: var(--radius); }
 .cost__title { margin-top: 8px; font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; font-size: clamp(38px, 4vw, 52px); line-height: 1.1; }
 .cost__lead { margin: 10px 0 8px; color: var(--ink-secondary); }
@@ -524,10 +583,41 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   background: var(--accent-quiet); color: var(--accent); font-size: 12px; font-weight: 600;
 }
 
+/* --- Aus der App: Produktaufnahmen ------------------------------------------------ */
+.shots__row { margin-top: 36px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+.shot:nth-child(2) { margin-top: 48px; }
+.shot figure { margin: 0; }
+.shot__frame {
+  position: relative; display: block; max-width: 320px; margin-inline: auto; aspect-ratio: 390 / 844; padding: 8px;
+  border-radius: 46px; background: var(--device); box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 252, 241, 0.16);
+}
+.shot__frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 38px; }
+.shot figcaption { max-width: 320px; margin: 18px auto 0; display: grid; gap: 2px; text-align: center; }
+.shot figcaption strong { font-family: var(--font-display); font-weight: 600; font-size: 20px; letter-spacing: -0.01em; }
+.shot figcaption span { font-size: 15px; color: var(--ink-secondary); }
+
+/* --- Tafeln (.slab): die dunklen Bereiche als eigene Ebene ---------------------- */
+.slab {
+  position: relative; isolation: isolate;
+  border: 1px solid transparent;
+  background:
+    radial-gradient(52% 68% at 100% 100%, var(--slab-light-1), transparent 72%) padding-box,
+    radial-gradient(44% 56% at 0% 0%, var(--slab-light-2), transparent 70%) padding-box,
+    radial-gradient(36% 30% at 82% 0%, var(--slab-light-3), transparent 72%) padding-box,
+    var(--slab-base) padding-box,
+    var(--slab-edge) border-box;
+  box-shadow: var(--slab-shadow), inset 0 1px 0 rgba(255, 252, 241, 0.06);
+}
+/* Grüne Welle am unteren Rand (Verlauf/Fläche aus 63462) — eine Ebene unter dem Inhalt. */
+.slab--wave::after {
+  content: ''; position: absolute; inset: auto 0 0 0; height: min(42%, 340px); z-index: -1; pointer-events: none; border-radius: inherit;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2322C55E' stop-opacity='.15'/%3E%3Cstop offset='1' stop-color='%2322C55E' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23A6D17B' stop-opacity='0'/%3E%3Cstop offset='.62' stop-color='%23A6D17B' stop-opacity='.5'/%3E%3Cstop offset='1' stop-color='%23FFDA76' stop-opacity='.22'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 214 C220 150 400 252 620 196 S990 70 1200 124 V300 H0Z' fill='url(%23a)'/%3E%3Cpath d='M0 214 C220 150 400 252 620 196 S990 70 1200 124' fill='none' stroke='url(%23b)' stroke-width='1.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
+}
+
 /* --- Schluss ------------------------------------------------------------------ */
-.closing { position: relative; border-radius: var(--radius-hero); overflow: hidden; background: var(--plane); color: var(--ink); padding: 72px 64px; isolation: isolate; }
+.closing { position: relative; border-radius: 32px 32px 160px 32px / 32px 32px 104px 32px; overflow: hidden; color: var(--ink); padding: 72px 64px; isolation: isolate; }
 .closing__img { position: absolute; right: 0; top: 0; width: 55%; height: 100%; object-fit: cover; opacity: 0.55; z-index: -2; }
-.closing::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--plane) 40%, color-mix(in oklab, var(--plane) 20%, transparent) 100%); }
+.closing::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #17191C 38%, rgba(23, 25, 28, 0.15) 100%); }
 .closing__copy { max-width: 640px; }
 .closing__title { margin-top: 10px; font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; font-size: clamp(48px, 6vw, 72px); line-height: 1.06; }
 
@@ -577,7 +667,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   .hero__lead { font-size: 17px; }
   .hero__actions .btn { flex: 1 1 100%; }
   .hero__visual { height: 560px; }
-  .hero__photo { width: 78%; height: 480px; }
+  .hero__land { width: 80%; height: 480px; border-radius: 32px 120px 32px 88px / 32px 96px 32px 72px; }
   .device { width: 250px; height: 512px; top: 48px; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stats li { padding: 10px 0; border-left: 0; border-top: 1px solid var(--line); }
@@ -592,8 +682,11 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   .axes li { grid-template-columns: 110px 1fr 70px; gap: 10px; font-size: 14px; }
   .axes__val { font-size: 12px; }
   .dash__table th:nth-child(2), .dash__table td:nth-child(2) { display: none; }
-  .hero__caption { display: none; }
-  .training { margin-top: 72px; padding: 64px 0; }
+  .training { margin-top: 72px; padding: 64px 0 72px; border-radius: 28px 88px 28px 28px / 28px 64px 28px 28px; }
+  .shots__row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 74%; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 28px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
+  .shots__row::-webkit-scrollbar { display: none; }
+  .shot { scroll-snap-align: center; }
+  .shot:nth-child(2) { margin-top: 0; }
   .ways { grid-template-columns: 1fr; }
   .dash__tiles { grid-template-columns: 1fr 1fr; }
   .dash__grid { grid-template-columns: 1fr; }
@@ -602,9 +695,10 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   .data-grid { grid-template-columns: 1fr; }
   .modules { grid-template-columns: 1fr; }
   .cost__free, .cost__tiers, .pair__card { padding: 24px 20px; }
-  .closing { padding: 48px 22px; }
+  .closing { padding: 48px 22px; border-radius: 28px 28px 96px 28px / 28px 28px 64px 28px; }
+  .cost__free { border-radius: 28px 28px 28px 72px / 28px 28px 28px 56px; }
   .closing__img { width: 100%; opacity: 0.35; }
-  .closing::before { background: linear-gradient(180deg, color-mix(in oklab, var(--plane) 55%, transparent), var(--plane) 75%); }
+  .closing::before { background: linear-gradient(180deg, rgba(23, 25, 28, 0.45), #17191C 75%); }
   .site-footer { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 560px) {
@@ -614,7 +708,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   .only-wide { display: none; }
   .only-narrow { display: inline; }
   .hero__visual { height: 520px; }
-  .hero__photo { width: 72%; height: 440px; }
+  .hero__land { width: 76%; height: 440px; }
   .device { width: 232px; height: 476px; }
   .straps li { flex-direction: column; align-items: flex-start; gap: 4px; }
   .cta-row .btn { flex: 1 1 100%; }
