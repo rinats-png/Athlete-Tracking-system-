@@ -32,6 +32,9 @@ export function Atmosphere({ className, lasur = 'seite' }: { className?: string;
       className={cn(
         'pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(74vh,620px)] overflow-hidden',
         '[mask-image:linear-gradient(to_bottom,#000_42%,rgb(0_0_0/0.55)_68%,transparent)]',
+        // Breit: das Foto steht rechts (Gipfel rechts wie in der Vorlage) und
+        // läuft nach links aus — kein hochskaliertes Vollbild hinter der Schrift.
+        'lg:left-auto lg:w-[min(68vw,1100px)] lg:[mask-composite:intersect] lg:[mask-image:linear-gradient(to_bottom,#000_42%,rgb(0_0_0/0.55)_68%,transparent),linear-gradient(to_right,transparent,#000_40%)]',
         className,
       )}
     >
@@ -41,7 +44,7 @@ export function Atmosphere({ className, lasur = 'seite' }: { className?: string;
         decoding="async"
         draggable={false}
         className={cn(
-          'size-full object-cover object-[72%_32%] select-none',
+          'size-full object-cover object-[72%_32%] select-none lg:object-[70%_28%]',
           // Hell dezent zurückgenommen (Morgendunst), dunkel voll: der
           // Lichtsaum am Grat trägt die Stimmung.
           dark ? 'opacity-95' : 'opacity-90',
@@ -52,7 +55,7 @@ export function Atmosphere({ className, lasur = 'seite' }: { className?: string;
       {lasur === 'seite' ? (
         <div className="absolute inset-0 bg-[linear-gradient(100deg,var(--plane)_0%,color-mix(in_oklab,var(--plane)_62%,transparent)_30%,transparent_62%)] opacity-80" />
       ) : (
-        <div className="absolute inset-0 bg-[radial-gradient(64%_26%_at_50%_50%,color-mix(in_oklab,var(--plane)_78%,transparent)_0%,color-mix(in_oklab,var(--plane)_40%,transparent)_55%,transparent_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(64%_26%_at_50%_50%,color-mix(in_oklab,var(--plane)_88%,transparent)_0%,color-mix(in_oklab,var(--plane)_50%,transparent)_55%,transparent_100%)]" />
       )}
       <div className="absolute inset-x-0 top-0 h-24 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--plane)_55%,transparent),transparent)]" />
     </div>
