@@ -153,7 +153,7 @@ export function RemindersScreen() {
                       className="w-40"
                     />
                     {suggestion != null ? (
-                      <Button variant="ghost" size="sm" onClick={() => setInterval(d.slug, suggestion)}>
+                      <Button variant="ghost" size="sm" className="h-auto min-h-11 max-w-full whitespace-normal text-left" onClick={() => setInterval(d.slug, suggestion)}>
                         {t('reminders.suggest', { days: suggestion })} · {t('reminders.apply')}
                       </Button>
                     ) : (

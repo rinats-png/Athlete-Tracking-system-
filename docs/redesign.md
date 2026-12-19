@@ -29,7 +29,8 @@ beide Referenzbilder erneut ansehen, dann die Aufgabenliste unten.
 | R2 | Hülle und gemeinsame Bausteine: AppShell, Kopf, Navigation mit 5 Positionen, ActionOrb, ScreenHeader, Panel, PhotoCard, Button, Row, Sheet | erledigt |
 | R3 | Sechs Referenzansichten: Heute, Training (Satz, Pause), Coach (`/woche`) — Hell und Dunkel, Bildvergleich | erledigt — `design/redesign/vergleich-hell.png`, `vergleich-dunkel.png`, Bilder in `nachher/` |
 | R4 | Übertragung auf alle 43 Bereiche, Landingpage, Druck | erledigt — vier Gruppen (A Training, B Diagnostik, C Gesundheit/Trainer, D Konto/Landing) in eigenen Worktrees, zusammengeführt; Belege `pruefung/belege-a…d.csv`, Bilder `nachher/a…d/`; Nachzug Designsystem e0c53da |
-| R5 | Abnahme: alle Routen beide Modi, Tests, Tabellen, Bericht | läuft — `mockups/redesign-alle.spec.ts`, Zusammenführung der Belege per Skript |
+| R5 | Abnahme: alle Routen beide Modi, Tests, Tabellen, Bericht | läuft — volle Prüffälle grün (2059/0/3, phone); Routenlauf `mockups/redesign-alle.spec.ts` (94 Athlet + 13 Trainer je Modus) |
+| R6 | Visuelle Verfeinerung und Referenztreue (Ergänzungsauftrag 19.12.) | läuft — siehe Abschnitt R6 |
 
 ## Entscheidungen
 
@@ -65,6 +66,33 @@ beide Referenzbilder erneut ansehen, dann die Aufgabenliste unten.
   gewinnen an derselben Stelle. `.panel` bleibt außerhalb der Ebenen (Bestand).
 - **Datenfarbe (R4):** Diagramme (Trend, Radar, Orb) zeichnen in `--series-1`, nicht in der Aktionsfarbe
   (dunkel wäre das Gelb). `panel-ticked` zeichnet keinen Akzentbalken mehr.
-- **Druck dunkel:** bleibt wie bisher dunkel (bestehende, ausdrückliche Entscheidung in `theme.css`); der Bericht
-  weist darauf hin. Nicht geändert, weil das eine Produktentscheidung ist.
+- **Druck:** ab R6 immer hell (Entscheidung des Auftraggebers, siehe R6 Punkt 8).
 - **Eine Bildmarke:** `src/components/kydon/BrandMark.tsx` für App-Kopf, Anmeldung, Intro, Bestandswahl.
+
+## R6 – Visuelle Verfeinerung (Ergänzungsauftrag, verbindlich)
+
+Paletten angenommen; Gestaltung noch ohne Designfreigabe. 63461/63462 bleiben verbindlich.
+
+1. **Fotos statt Zeichnung:** Landschaft hell (Morgenlicht, Gipfel rechts) und dunkel (Gegenlicht, dunkler
+   Vordergrund), fließend in die geschwungene Fokuskarte; Fotoqualität auch für Übungen, Ernährung, Einstieg.
+   Quelle: Bildgenerierung über das vorhandene Guthaben des Auftraggebers (keine neue Buchung), Dateien unter
+   `src/assets/foto/` (WebP, 1080 bzw. 1200 px). Übungsbilder bleiben die vorhandenen `public/testbilder`.
+2. **Glas und Material:** mehrschichtig, Lichtkanten variabler Stärke, innere Reflexe, Tiefenebenen, Verläufe,
+   lokale Lichtquellen, räumliche Schatten. Weichzeichner über isolierte Pseudoelemente bzw. eigene
+   Hintergrundebene, Vollbilder über Portals — `position: fixed` darf nicht brechen. Kein Neon, keine
+   gleichmäßig weißen Rahmen.
+3. **Asymmetrie:** weniger Rechteckkarten; geschwungene Konturen (TodayHero, WeekReview, SetStage, RestRing,
+   TimeStage, Panel, PhotoCard, KydonFormen, theme.css); dunkle Übungskarte mit geschwungener Unterkante.
+   Tabellen und Formulare behalten ruhige Leselinien.
+4. **Typografie:** keine abgeschnittenen Beschriftungen bei 390 px (truncate in TodayHero, SetStage).
+5. **Timer:** räumlicher Ring, Lichtverlauf, Endmarke, integrierte Bedienung, Übungsbild, Vorschau; ohne
+   Gesamtdauer kein Fortschritt, aber hochwertige Glasscheibe. Vergleichsaufnahmen mit fortgeschrittenem Satz
+   und teilweise abgelaufener Pause.
+6. **Persönlicher Coach** (`/woche`) grundlegend nach rechter Referenzansicht; Datengrundlage unverändert.
+7. **Landing:** dunkle Übergänge, Favicon, Markenführung; danach aktuelle Produktaufnahmen.
+8. **Druck:** immer heller, tintensparender Grund, unabhängig vom App-Modus (ersetzt die frühere Regel
+   «dunkel bleibt dunkel»).
+9. **QS:** R5 vollständig; gesperrt / nicht erreichbar / nur Hinweisseite getrennt kennzeichnen; Aufnahmen und
+   Prüffälle nach R6 erneuern; Gegenüberstellung Original ↔ Umsetzung bei gleicher Größe; Abweichungen benennen.
+10. **Prioritäten:** Designqualität zuerst; kein IONOS-Umzug, kein Migrationsplan; keine neuen Funktionen.
+    Sicherungszweig bleibt, kein Merge, kein Deployment.
