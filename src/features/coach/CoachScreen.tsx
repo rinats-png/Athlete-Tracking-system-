@@ -32,7 +32,8 @@ export function CoachScreen() {
         <>
           <DpaNotice />
           <CoachLimitLine />
-          <div className="mb-4 flex flex-wrap gap-2">
+          {/* Werkzeuge als eine ruhige, seitlich scrollbare Leiste statt einer umbrechenden Knopfwand. */}
+          <nav aria-label={t('coachDash.title')} className="mb-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&>*]:shrink-0 [&>*]:whitespace-nowrap">
             <Button asChild variant="primary" size="sm">
               <Link to="/trainer/testtag">{t('testDay.plural')}</Link>
             </Button>
@@ -54,7 +55,7 @@ export function CoachScreen() {
             <Button asChild variant="outline" size="sm">
               <Link to="/cockpit">{t('cockpit.title')}</Link>
             </Button>
-          </div>
+          </nav>
           <CoachSignals />
           <CoachDashboard locale={locale} />
         </>

@@ -94,11 +94,11 @@ export function ObservationScreen() {
 
       <Link
         to="/hrv-messung"
-        className="mb-4 flex min-h-14 items-center justify-between gap-3 border border-line bg-surface px-4 py-3 hover:bg-accent-quiet"
+        className="k-glass mb-4 flex min-h-14 items-center justify-between gap-3 rounded-[var(--radius-md)] px-4 py-3"
         data-testid="hrv-link"
       >
         <span className="flex items-center gap-3">
-          <HeartPulse size={18} className="text-ink-muted" aria-hidden />
+          <HeartPulse size={18} className="text-[var(--k-green)]" aria-hidden />
           <span>
             <span className="block text-[14px] font-medium">{t('hrv.linkTitle')}</span>
             <span className="block text-[12px] text-ink-secondary">{t('hrv.linkBody')}</span>
@@ -110,13 +110,15 @@ export function ObservationScreen() {
       <Panel ticked className="mb-4">
         <PanelHeader title={t('observation.add')} subtitle={t('observation.why')} />
         <div className="grid gap-3 px-4 py-3 sm:grid-cols-2">
+          {/* Die betonte Frage: welcher Wert, wie hoch — eigene ruhige Fläche; Datum, Gerät und Notiz folgen gruppiert. */}
+          <div className="grid gap-3 rounded-[var(--radius-md)] border border-glass-border bg-glass-strong p-4 shadow-[inset_0_1px_0_var(--glass-edge)] sm:col-span-2 sm:grid-cols-2" data-testid="observation-focus">
           <label className="text-[13px]">
             <span className="label-tag">{t('observation.title')}</span>
             <select
               aria-label={t('observation.title')}
               value={key}
               onChange={(e) => setKey(e.target.value)}
-              className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
+              className="mt-1 min-h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
             >
               {GROUPS.map((group) => (
                 <optgroup key={group} label={t(`observation.groups.${group}`)}>
@@ -141,9 +143,10 @@ export function ObservationScreen() {
               aria-label={t('observation.value')}
               value={value}
               onChange={(e) => setValue(e.target.value)}
-              className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[16px]"
+              className="readout mt-1 min-h-14 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[26px] font-semibold"
             />
           </label>
+          </div>
 
           <label className="text-[13px]">
             <span className="label-tag">{t('observation.date')}</span>
@@ -152,7 +155,7 @@ export function ObservationScreen() {
               aria-label={t('observation.date')}
               value={observedAt}
               onChange={(e) => setObservedAt(e.target.value)}
-              className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[16px]"
+              className="mt-1 min-h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
             />
           </label>
 
@@ -164,7 +167,7 @@ export function ObservationScreen() {
               aria-label={t('observation.device')}
               value={device}
               onChange={(e) => setDevice(e.target.value)}
-              className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[16px]"
+              className="mt-1 min-h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
             />
           </label>
 
@@ -176,7 +179,7 @@ export function ObservationScreen() {
               aria-label={t('observation.note')}
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[16px]"
+              className="mt-1 min-h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
             />
           </label>
         </div>
@@ -189,7 +192,7 @@ export function ObservationScreen() {
             <p className="mt-1 text-[12px] text-ink-muted">
               {t(`observation.sources.${definition.source}`)}
             </p>
-            <p className="mt-1 text-[11px] text-ink-muted">{t('observation.deviceHint')}</p>
+            <p className="mt-1 text-[12px] text-ink-muted">{t('observation.deviceHint')}</p>
           </div>
         )}
 
