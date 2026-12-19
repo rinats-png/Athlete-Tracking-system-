@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { CalendarClock, CheckCircle2, ChevronRight, ClipboardList, Eye, FileText, Flag } from 'lucide-react'
+import { ArrowRight, CalendarClock, CheckCircle2, ChevronRight, ClipboardList, Eye, FileText, Flag } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { ImageCard } from '@/components/ui/ImageCard'
+import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -51,31 +51,63 @@ export function CoachToday() {
         <p className="mt-1 text-[14px] text-ink-secondary">{t('coachToday.week', { from: d(today.week.from), to: d(today.week.to) })}</p>
       </header>
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Panel float data-testid="today-status" className="lg:col-span-2">
-          <PanelHeader title={t('coachToday.status.title')} subtitle={t('coachToday.status.athletes', { count: status.total })} />
-          <div className="grid grid-cols-3 gap-px bg-line">
+      <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
+        {/* Blickfang: die nächste Gruppenaufgabe (Testtag) als breite Fotofläche — Text links unten, Pfeil rechts. */}
+        <section data-testid="today-testday" className="photo-card min-h-[200px] p-5 lg:col-span-2">
+          <img src={testImageUrl('sprint_30m') ?? undefined} alt="" loading="lazy" decoding="async" className="photo-card__img object-[70%_center]" />
+          <p className="text-[13.5px] text-white/85">{t('coachToday.testDay.title')}</p>
+          {today.testDay ? (
+            <>
+              <p className="mt-0.5 max-w-[78%] text-[24px] leading-tight font-semibold text-white">{today.testDay.title || t('testDay.plural')}</p>
+              <p className="mt-1 max-w-[78%] text-[14px] text-white/85">
+                {t('coachToday.testDay.body', { athletes: today.testDay.athletes, stations: today.testDay.stations })} · {d(today.testDay.plannedOn)}
+              </p>
+              <Link to={`/trainer/testtag/${today.testDay.id}`} className="mt-3 inline-flex min-h-11 w-fit items-center gap-2 rounded-pill bg-white/90 px-4 text-[14px] font-medium text-[var(--k-ink)]">
+                {t('coachToday.testDay.open')}
+                <ArrowRight size={16} aria-hidden />
+              </Link>
+            </>
+          ) : (
+            <>
+              <p className="mt-0.5 max-w-[78%] text-[22px] leading-tight font-semibold text-white">{t('coachToday.testDay.none')}</p>
+              <Link to="/trainer/testtag" className="mt-3 inline-flex min-h-11 w-fit items-center gap-2 rounded-pill bg-white/90 px-4 text-[14px] font-medium text-[var(--k-ink)]">
+                {t('coachToday.actions.testDay')}
+                <ArrowRight size={16} aria-hidden />
+              </Link>
+            </>
+          )}
+        </section>
+
+        {/* Statuszeilen: drei ruhige Zeilen statt Kachelwand; Anteil als feine Spur. */}
+        <section data-testid="today-status" className="k-glass lg:col-span-2">
+          <div className="flex items-baseline justify-between gap-3 px-5 pt-4">
+            <h2 className="text-[17px] font-semibold text-ink">{t('coachToday.status.title')}</h2>
+            <p className="text-[13px] text-ink-secondary">{t('coachToday.status.athletes', { count: status.total })}</p>
+          </div>
+          <ul className="mt-1 divide-y divide-line px-5">
             {(
               [
-                ['current', CheckCircle2, status.current, 'var(--accent)'],
-                ['review', Eye, status.review, 'var(--warning)'],
-                ['overdue', CalendarClock, status.overdue, 'var(--line-strong)'],
+                ['current', CheckCircle2, status.current, 'var(--k-green)'],
+                ['review', Eye, status.review, 'var(--k-signal-note)'],
+                ['overdue', CalendarClock, status.overdue, 'var(--ink-muted)'],
               ] as const
             ).map(([key, Icon, n, color]) => (
-              <div key={key} className="bg-surface px-3 py-3" data-testid={`status-${key}`}>
-                <div className="flex items-center gap-2">
-                  <Icon size={20} aria-hidden style={{ color }} />
-                  <span className="readout text-[26px] font-light leading-none">{n}</span>
-                </div>
-                <p className="mt-1 text-[12px] text-ink-secondary">{t(`coachToday.status.${key}`)}</p>
-                <div className="mt-2 h-1.5 rounded-pill bg-surface-sunken" aria-hidden>
-                  <i className="block h-full rounded-pill" style={{ width: share(n), background: color }} />
-                </div>
-              </div>
+              <li key={key} className="flex min-h-14 items-center gap-3 py-2" data-testid={`status-${key}`}>
+                <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full border border-glass-border bg-glass-strong shadow-[inset_0_1px_0_var(--glass-edge)]">
+                  <Icon size={19} style={{ color }} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[15px] text-ink">{t(`coachToday.status.${key}`)}</span>
+                  <span className="mt-1.5 block h-1.5 rounded-pill bg-[var(--k-track)]" aria-hidden>
+                    <i className="block h-full rounded-pill" style={{ width: share(n), background: color }} />
+                  </span>
+                </span>
+                <span className="readout w-10 text-right text-[24px] leading-none font-semibold text-ink">{n}</span>
+              </li>
             ))}
-          </div>
-          <p className="px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('coachToday.status.note')}</p>
-        </Panel>
+          </ul>
+          <p className="px-5 pt-1 pb-4 text-[12px] leading-relaxed text-ink-muted">{t('coachToday.status.note')}</p>
+        </section>
 
         <Panel data-testid="today-priority">
           <PanelHeader
@@ -151,7 +183,7 @@ export function CoachToday() {
                                 background:
                                   score == null
                                     ? 'color-mix(in oklab, var(--line) 55%, var(--plane))'
-                                    : `color-mix(in oklab, var(--accent) ${Math.round(18 + score * 0.62)}%, var(--plane))`,
+                                    : `color-mix(in oklab, var(--k-green) ${Math.round(18 + score * 0.62)}%, var(--plane))`,
                               }}
                             />
                           </td>
@@ -165,33 +197,10 @@ export function CoachToday() {
           </Panel>
         )}
 
-        <ImageCard image={testImageUrl('sprint_30m')} data-testid="today-testday">
-          <div className="px-4 py-4">
-            <p className="label-tag">{t('coachToday.testDay.title')}</p>
-            {today.testDay ? (
-              <>
-                <p className="mt-1 font-display text-[22px] font-semibold">{today.testDay.title || t('testDay.plural')}</p>
-                <p className="text-[13px] text-ink-secondary">
-                  {t('coachToday.testDay.body', { athletes: today.testDay.athletes, stations: today.testDay.stations })} · {d(today.testDay.plannedOn)}
-                </p>
-                <Link to={`/trainer/testtag/${today.testDay.id}`} className="mt-2 inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">
-                  {t('coachToday.testDay.open')}
-                </Link>
-              </>
-            ) : (
-              <>
-                <p className="mt-1 text-[14px] text-ink-secondary">{t('coachToday.testDay.none')}</p>
-                <Link to="/trainer/testtag" className="mt-2 inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">
-                  {t('coachToday.actions.testDay')}
-                </Link>
-              </>
-            )}
-          </div>
-        </ImageCard>
-
-        <ImageCard image={testImageUrl('repeated_sprint_bike') ?? testImageUrl('countermovement_jump')} data-testid="today-pattern">
-          <div className="px-4 py-4">
-            <p className="label-tag">{t('coachToday.pattern.title')}</p>
+        <section data-testid="today-pattern" className="k-glass relative overflow-hidden">
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[38%]"><KydonCurve type="exercise" /></div>
+          <div className="relative px-5 pt-4 pb-10">
+            <p className="text-[14px] font-medium text-ink-secondary">{t('coachToday.pattern.title')}</p>
             {today.pattern ? (
               <p className="mt-1 text-[14px] leading-relaxed">
                 {t('coachToday.pattern.body', {
@@ -204,7 +213,7 @@ export function CoachToday() {
               <p className="mt-1 text-[14px] leading-relaxed text-ink-secondary">{t('coachToday.pattern.none')}</p>
             )}
           </div>
-        </ImageCard>
+        </section>
 
         <CheckinsCard />
 
@@ -320,7 +329,7 @@ function CopilotCard({ today }: { today: CoachTodayView }) {
         ))}
       </ul>
       <div className="px-4 pb-4">
-        <h3 className="mt-2 text-[12px] font-semibold tracking-wide text-ink-muted">{t('coachToday.copilot.draftsTitle')}</h3>
+        <h3 className="mt-2 text-[13px] font-semibold text-ink-secondary">{t('coachToday.copilot.draftsTitle')}</h3>
         {copilot.drafts.length === 0 ? (
           <p className="mt-1 text-[14px] text-ink-secondary">{t('coachToday.copilot.none')}</p>
         ) : (

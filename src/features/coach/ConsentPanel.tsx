@@ -152,8 +152,8 @@ export function ConsentForm({ athlete }: { athlete: StoredAthlete }) {
           [t('consent.formPlaceDate'), ''],
           [t('consent.formSignature'), ''],
         ].map(([label, value]) => (
-          <div key={label} className="border-b border-black/40 pb-1">
-            <dt className="text-[10px] tracking-[0.1em]">{label}</dt>
+          <div key={label} className="border-b border-current/40 pb-1">
+            <dt className="text-[11px] font-medium">{label}</dt>
             <dd className="min-h-6 pt-1">{value}</dd>
           </div>
         ))}

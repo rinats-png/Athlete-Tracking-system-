@@ -169,7 +169,7 @@ export function CockpitScreen() {
                 <li key={d.id} className="px-4 py-3" data-testid="decision">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0 flex-1">
-                      <p className="flex flex-wrap gap-2 text-[11px] tracking-wide text-ink-muted">
+                      <p className="flex flex-wrap gap-2 text-[12px] text-ink-muted">
                         <span>{formatDate(`${d.decidedOn}T12:00:00Z`, locale)}</span>
                         <span>· {t(`cockpit.areas.${d.area}`)}</span>
                         <span>· {t(`cockpit.triggers.${d.trigger}`)}</span>

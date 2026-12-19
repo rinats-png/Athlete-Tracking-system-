@@ -287,7 +287,7 @@ function StationSheet({
 
   return (
     <section className="break-after-page px-2 py-4">
-      <p className="readout text-[10px] tracking-[0.2em]">
+      <p className="readout text-[11px] font-medium">
         {day.title || t('testDay.title')} · {day.plannedOn}
       </p>
       <h2 className="font-display mt-1 text-[22px] font-semibold">
@@ -308,7 +308,7 @@ function StationSheet({
 
       <table className="mt-4 w-full border-collapse text-[12px]">
         <thead>
-          <tr className="border-b border-black/60 text-left">
+          <tr className="border-b border-current/60 text-left">
             <th className="py-1.5 pr-2">{t('testDay.participants')}</th>
             <th className="w-32 py-1.5 pr-2">
               {t('testDay.sheetValue')} ({test.primaryUnit})
@@ -318,7 +318,7 @@ function StationSheet({
         </thead>
         <tbody>
           {names.map((name, i) => (
-            <tr key={i} className="border-b border-black/20">
+            <tr key={i} className="border-b border-current/20">
               <td className="py-3 pr-2">{name}</td>
               <td className="py-3 pr-2" />
               <td className="py-3" />

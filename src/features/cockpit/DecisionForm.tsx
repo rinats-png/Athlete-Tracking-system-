@@ -27,7 +27,7 @@ function Chips<T extends string>({ label, options, value, onChange, render }: { 
             aria-checked={value === o}
             onClick={() => onChange(o)}
             className={cn(
-              'min-h-11 rounded-pill border px-3 font-display text-[11px] font-semibold tracking-[0.1em] transition-colors',
+              'min-h-11 rounded-pill border px-3.5 text-[13px] font-medium transition-colors',
               value === o ? 'border-accent bg-accent-quiet text-ink' : 'border-line text-ink-muted hover:text-ink',
             )}
           >
