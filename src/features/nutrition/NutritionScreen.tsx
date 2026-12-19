@@ -17,6 +17,7 @@ import { ageFromBirthDate, formatDate, formatNumber } from '@/lib/format'
 import { FoodSearch } from './FoodSearch'
 import { MacroRing, MACRO_COLORS } from './MacroBar'
 import { FuelingPanels } from './FuelingPanels'
+import { CoachSegments } from '@/features/insights/CoachSegments'
 import { MetricMeta } from '@/features/shared/MetricMeta'
 
 const SLOTS: StoredMeal['slot'][] = ['breakfast', 'lunch', 'dinner', 'snack', 'pre', 'intra', 'post']
@@ -79,6 +80,7 @@ export function NutritionScreen() {
   return (
     <>
       <ScreenHeader eyebrow={t('nutrition.eyebrow')} title={t('nutrition.title')} intro={role === 'coach' ? t('nutrition.introCoach') : t('nutrition.intro')} />
+      {role !== 'coach' && <CoachSegments active="/ernaehrung" />}
 
       {/* --- Der Tag: Datum als Orientierung, dann Energiering links und Makros rechts (Muster «Ernährung» aus 63461). --- */}
       <section className="k-glass mb-3 overflow-hidden rounded-[var(--radius-card)]" data-testid="nutrition-day">
