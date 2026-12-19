@@ -1,0 +1,43 @@
+admin  3 TSX  /admin/analytics
+analysis  8 TSX  /analyse /analyse/jahr /community
+ask  1 TSX  /fragen
+assessments  6 TSX  /diagnostik/termine /diagnostik/neu /diagnostik/:id /diagnostik/:id/abschluss
+auth  4 TSX  
+billing  3 TSX  
+brief  1 TSX  /brief
+coach  21 TSX  / /trainer /trainer/team /trainer/gruppentest /trainer/kiosk /trainer/testtag /trainer/testtag/:id /trainer/vergleich /trainer/wochenbericht /trainer/gruppenbericht /trainer/heatmap /trainer/nachweis /team/beitreten
+cockpit  2 TSX  /cockpit
+dashboard  9 TSX  
+diagnostics  8 TSX  /diagnostik /diagnostik/bereich/:area /sport/:id /batterie/:slug /ergebnis/:id
+diary  2 TSX  /tagebuch
+fuel  2 TSX  /fuel
+health  11 TSX  /gesundheit /peakweek /freigaben
+history  6 TSX  /verlauf /verlauf/test/:slug /verlauf/werte /verlauf/kalender /verlauf/erinnerungen
+hrv  1 TSX  /hrv-messung
+insights  3 TSX  /hinweise
+intro  1 TSX  
+legal  1 TSX  /impressum /datenschutz /nutzungsbedingungen /auftragsverarbeitung
+library  6 TSX  /plan/uebungen/:id /plan/programme /plan/programme/:id
+load  2 TSX  /belastung
+more  1 TSX  /mehr
+motion  3 TSX  /plan/hantelweg /training/laufanalyse
+nutrition  4 TSX  /ernaehrung
+observations  1 TSX  /beobachtung
+onboarding  2 TSX  
+overview  5 TSX  /uebersicht
+performance  1 TSX  /performance
+plan  28 TSX  /plan /plan/waehlen /plan/vorlagen /plan/vorlagen/:id /plan/vorlagen/:id/anpassen /plan/kalender /plan/eigen /plan/pruefung /plan/zuweisen /plan/entwicklung /plan/uebungen /plan/neu /plan/block /plan/heute /plan/start /plan/frei /plan/frei/katalog /plan/frei/neu
+profile  10 TSX  /profil /preise /profil/import
+push  2 TSX  
+readiness  1 TSX  
+report  2 TSX  /bericht /einseiter /bericht/:id
+runs  3 TSX  /analyse/laeufe
+search  2 TSX  /suche
+shared  11 TSX  
+sport  2 TSX  /sportmodul /sportanalyse
+tests  13 TSX  /tests /tests/:slug /tests/:slug/details
+today  4 TSX  / /checkin
+training  6 TSX  /training
+week  1 TSX  /woche
+whatsNew  1 TSX  
+workout  16 TSX  /plan/uhr /plan/lauf /plan/kamera /plan/fertig
