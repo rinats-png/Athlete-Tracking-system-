@@ -71,9 +71,9 @@ const CRITICAL = '#B3261E'
 /* Dieselbe Schriftlogik wie in theme.css: die Anzeige-Schrift ist eine
    Kondensschrift, Zahlen laufen in Mono. Ist die Schrift auf dem Gerät nicht
    vorhanden, greift die Rückfallebene — die Karte bleibt lesbar. */
-const DISPLAY = '"Saira Condensed", "Arial Narrow", system-ui, sans-serif'
-const BODY = '"IBM Plex Sans", ui-sans-serif, system-ui, sans-serif'
-const MONO = '"IBM Plex Mono", ui-monospace, "SF Mono", monospace'
+const DISPLAY = '"Inter Variable", Inter, ui-rounded, system-ui, sans-serif'
+const BODY = '"Inter Variable", Inter, ui-rounded, system-ui, sans-serif'
+const MONO = '"Inter Variable", Inter, ui-rounded, system-ui, sans-serif'
 
 export function drawPerformanceCard(canvas: HTMLCanvasElement, content: CardContent): void {
   const ctx = canvas.getContext('2d')

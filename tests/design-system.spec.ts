@@ -14,24 +14,48 @@ import { openDemo, openGuest } from './helpers'
 
 const theme = () => readFileSync(new URL('../src/styles/theme.css', import.meta.url), 'utf-8')
 
-test.describe('Farbwelt bleibt', () => {
-  test('die fünf Töne der Palette stehen unverändert im System', () => {
+test.describe('Farbwelt nach den Referenzen 63461 und 63462', () => {
+  test('die gedruckten Grundfarben beider Tafeln stehen im System', () => {
     const css = theme()
-    // Mondlicht: Tinte, Jade, Moos, Nebelweiss — Mondstein: Nebel, tiefes Jade, kühle Tinte.
-    // Angehoben am 16.09.2026: die frühere Silberfamilie war chromaarm und
-    // las sich auf beiden Gründen als Grau. Hue gleich, Chroma höher.
-    // Ruhiges Design (27.10.2026, docs/design-ruhig.md «Helligkeit»): die
-    // Gründe sind jetzt dunkel A (#0E1513, Fläche #1C2622) und hell D (#F2F5F3).
-    for (const hex of ['#0E1513', '#1C2622', '#F2F5F3', '#7FE5B5', '#5E9B57', '#F2F7F8', '#1E7D63', '#101A18']) {
+    // Hell (63461): Green, Amber, Red, Sand, Stone, Ink.
+    // Dunkel (63462): Bordeaux, Graphit, Mushroom, Gelb, Grün.
+    for (const hex of ['#16A34A', '#F59E0B', '#EF4444', '#F6F4F0', '#E7E5E1', '#0F172A', '#7A3E4E', '#1F2126', '#A89A8E', '#FFC43D', '#22C55E']) {
       expect(css, `${hex} fehlt`).toContain(hex)
     }
   })
 
-  test('der Schatten trägt die Markenfarbe, keine neue', () => {
-    // Die kühle Tinte als RGB: der Schatten ist eine Transparenz der
-    // Palette, keine erfundene Grauabstufung.
-    expect(theme()).toContain('--shadow-hue: 16 26 24')
+  test('der Schatten ist warm getönt, keine erfundene Grauabstufung', () => {
+    expect(theme()).toContain('--shadow-hue: 42 37 29')
   })
+
+  for (const mode of ['light', 'dark'] as const) {
+    test(`angewandte Rollen im Modus ${mode}`, async ({ page }) => {
+      await openGuest(page)
+      await page.evaluate((m) => localStorage.setItem('kydon.theme', m), mode)
+      await page.reload({ waitUntil: 'domcontentloaded' })
+      await expect(page.locator('html')).toHaveAttribute('data-theme', mode)
+      const roles = await page.evaluate(() => {
+        const cs = getComputedStyle(document.documentElement)
+        const probe = document.createElement('div')
+        document.body.appendChild(probe)
+        const rgb = (v: string) => { probe.style.color = v; return getComputedStyle(probe).color }
+        const out = { plane: rgb(cs.getPropertyValue('--plane')), ink: rgb(cs.getPropertyValue('--ink')), green: rgb(cs.getPropertyValue('--k-green')), body: getComputedStyle(document.body).backgroundColor, font: getComputedStyle(document.body).fontFamily }
+        probe.remove()
+        return out
+      })
+      if (mode === 'light') {
+        expect(roles.plane).toBe('rgb(246, 244, 240)')
+        expect(roles.ink).toBe('rgb(15, 23, 42)')
+        expect(roles.green).toBe('rgb(22, 163, 74)')
+      } else {
+        expect(roles.plane).toBe('rgb(31, 33, 38)')
+        expect(roles.ink).toBe('rgb(246, 244, 240)')
+        expect(roles.green).toBe('rgb(34, 197, 94)')
+      }
+      expect(roles.body, 'der Grund ist die Fläche des Modus').toBe(roles.plane)
+      expect(roles.font).toMatch(/Inter/)
+    })
+  }
 })
 
 test.describe('Tiefe und Bewegung', () => {
