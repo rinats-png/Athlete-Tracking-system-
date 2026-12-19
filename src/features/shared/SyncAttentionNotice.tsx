@@ -30,7 +30,7 @@ export function SyncAttentionNotice({ attention }: { attention: SyncAttention })
       role="status"
       data-testid="sync-attention"
       data-kind={attention}
-      className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px] text-ink-secondary"
+      className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2 text-[13px] text-ink-secondary"
     >
       <p className="min-w-0 flex-1">{t(`syncAttention.${attention}`)}</p>
       {attention === 'signedOut' ? (

@@ -19,7 +19,7 @@ export function RatingScale({ level, compact = false }: { level: RatingLevel | n
           <div
             key={step}
             className={cn(
-              'h-2 border',
+              'h-2 rounded-pill border',
               index <= reached ? 'border-accent bg-accent' : 'border-line bg-surface-sunken',
               index === reached && 'ring-2 ring-accent/40',
             )}
@@ -32,7 +32,7 @@ export function RatingScale({ level, compact = false }: { level: RatingLevel | n
             <span
               key={step}
               className={cn(
-                'truncate text-[10px] tracking-wide',
+                'truncate text-[11px]',
                 index === reached ? 'font-semibold text-ink' : 'text-ink-muted',
               )}
             >

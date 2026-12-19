@@ -94,7 +94,7 @@ export function SyncPanel() {
 
         {!enabled ? (
           <>
-            <p className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-ink-secondary" data-testid="sync-paused">
+            <p className="rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2 text-ink-secondary" data-testid="sync-paused">
               {t('sync.paused', { date: pausedAt ? formatDate(pausedAt, locale) : '—' })}{' '}
               {frozenAt ? t('sync.frozen', { date: frozenAt }) : t('sync.frozenNever')}
             </p>
@@ -129,7 +129,7 @@ export function SyncPanel() {
             )}
 
             {state.conflicts.map((id) => (
-              <div key={id} className="border-l-2 border-warning bg-warning/10 px-3 py-2">
+              <div key={id} className="rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2">
                 <p className="font-medium">
                   {t('sync.conflictTitle')} — {nameOf(id)}
                 </p>
@@ -175,9 +175,9 @@ export function SyncPanel() {
           onClick={(e) => {
             if (e.target === e.currentTarget) e.currentTarget.close()
           }}
-          className="m-auto w-[min(92vw,32rem)] rounded-panel border border-card-border bg-surface-raised p-0 text-ink shadow-elev-3 backdrop:bg-black/50"
+          className="m-auto w-[min(92vw,32rem)] rounded-[var(--radius-card)] border border-glass-border bg-surface-raised p-0 text-ink shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-3)] backdrop:bg-[rgb(var(--shadow-hue)/0.45)] backdrop:backdrop-blur-[2px]"
         >
-          <div className="px-5 pt-5 pb-3">
+          <div className="px-[22px] pt-6 pb-3">
             <p className="label-tag">{t('sync.offDialog.eyebrow')}</p>
             <h2 id="sync-off-title" className="mt-1 font-display text-[24px] font-semibold">
               {t('sync.offDialog.title')}
@@ -191,7 +191,7 @@ export function SyncPanel() {
               </li>
             ))}
           </ul>
-          <div className="flex flex-wrap justify-end gap-2 border-t border-line px-5 py-3">
+          <div className="flex flex-wrap justify-end gap-2 px-5 pt-1 pb-5">
             <Button
               type="button"
               variant="ghost"

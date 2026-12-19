@@ -83,7 +83,7 @@ export function CoachPushPanel() {
           aria-label={t('push.coach.message')}
           placeholder={t('push.coach.placeholder')}
           onChange={(e) => setText(e.target.value)}
-          className="w-full resize-y border border-line bg-surface-sunken px-3 py-2 text-[16px]"
+          className="w-full resize-y rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 py-2 text-[16px]"
         />
         <div className="mt-2 flex items-center justify-between gap-2">
           <span className="text-[12px] text-ink-muted tabular-nums">

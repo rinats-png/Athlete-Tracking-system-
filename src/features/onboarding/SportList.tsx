@@ -58,7 +58,7 @@ export function SportList({
               <span
                 aria-hidden
                 className={cn(
-                  'flex size-5 shrink-0 items-center justify-center border',
+                  'flex size-5 shrink-0 items-center justify-center rounded-[6px] border',
                   active ? 'border-accent bg-accent text-accent-ink' : 'border-line-strong',
                 )}
               >
@@ -83,7 +83,7 @@ export function SportList({
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <label className="flex h-12 shrink-0 items-center gap-2 border border-line bg-surface-sunken px-3">
+      <label className="flex h-12 shrink-0 items-center gap-2 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3">
         <Search size={16} className="shrink-0 text-ink-muted" aria-hidden />
         <span className="sr-only">{t('onboarding.sport.search')}</span>
         <input
@@ -96,13 +96,13 @@ export function SportList({
         />
       </label>
 
-      <div className="mt-3 min-h-0 flex-1 overflow-y-auto border border-line bg-surface">
+      <div className="mt-3 min-h-0 flex-1 overflow-y-auto rounded-[var(--radius-md)] border border-glass-border bg-surface-raised">
         {SPORT_CATEGORIES.map((category) => {
           const inCategory = matches.filter((d) => d.categoryId === category.id)
           if (inCategory.length === 0) return null
           return (
             <section key={category.id}>
-              <h3 className="label-tag sticky top-0 border-y border-line bg-surface-sunken px-4 py-1.5 first:border-t-0">
+              <h3 className="label-tag sticky top-0 border-y border-line bg-surface px-4 py-1.5 first:border-t-0">
                 {pick(category.name, lang)}
               </h3>
               <ul>{inCategory.map(row)}</ul>

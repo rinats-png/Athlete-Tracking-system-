@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 export function SearchEntry({ testId = 'search-entry', className }: { testId?: string; className?: string }) {
   const { t } = useTranslation()
   return (
-    <Link to="/suche" data-testid={testId} className={cn('flex min-h-12 items-center gap-2 rounded-md border border-line bg-surface px-3 text-[15px] text-ink-muted', className)}>
+    <Link to="/suche" data-testid={testId} className={cn('flex min-h-12 items-center gap-2.5 rounded-pill border border-glass-border bg-surface-raised px-4 text-[15px] text-ink-muted shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)]', className)}>
       <Search size={18} aria-hidden className="shrink-0" />
       <span className="truncate">{t('search.placeholder')}</span>
     </Link>

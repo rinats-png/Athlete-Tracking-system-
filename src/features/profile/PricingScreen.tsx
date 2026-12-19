@@ -123,7 +123,7 @@ export function PricingScreen() {
         {t('pricing.coachIntro')} {t('pricing.coachCounting')} {t('pricing.coachUpgrade')}
       </p>
       {import.meta.env?.VITE_FOUNDER_OFFER === 'on' && (
-        <p className="mb-3 border-l-2 border-accent px-3 py-2 text-[13px] leading-relaxed" data-testid="founder-offer">
+        <p className="mb-3 rounded-[var(--radius-sm)] border border-accent/40 px-3 py-2 text-[13px] leading-relaxed" data-testid="founder-offer">
           {t('pricing.founder', { percent: FOUNDER_OFFER.percentOff, count: FOUNDER_OFFER.firstCoaches })}
         </p>
       )}
@@ -280,7 +280,7 @@ function BillingStatus() {
 
   if (!billing.enabled) {
     return (
-      <p role="status" className="mb-4 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px] leading-relaxed text-ink-secondary">
+      <p role="status" className="mb-4 rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2 text-[13px] leading-relaxed text-ink-secondary">
         {t('pricing.notYet')}
       </p>
     )
@@ -301,12 +301,12 @@ function BillingStatus() {
   return (
     <div className="mb-4 space-y-2 text-[13px] leading-relaxed" data-testid="billing-status">
       {checkout === 'success' && (
-        <p role="status" className="border-l-2 border-good bg-good/10 px-3 py-2 text-ink-secondary">
+        <p role="status" className="rounded-[var(--radius-sm)] border border-good/35 bg-good/10 px-3 py-2 text-ink-secondary">
           {t('billing.checkoutSuccess')}
         </p>
       )}
       {checkout === 'cancel' && (
-        <p role="status" className="border-l-2 border-line-strong px-3 py-2 text-ink-secondary">
+        <p role="status" className="rounded-[var(--radius-sm)] border border-line px-3 py-2 text-ink-secondary">
           {t('billing.checkoutCancel')}
         </p>
       )}
@@ -507,7 +507,7 @@ function EnquiryForm() {
     [track, organisation, athletes, coaches, note, locale],
   )
 
-  const field = 'w-full border border-line bg-surface-sunken px-3 py-2 text-[16px]'
+  const field = 'w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 py-2 text-[16px]'
 
   return (
     <Panel className="mt-4">
@@ -592,7 +592,7 @@ function EnquiryForm() {
           {t('pricing.enquiryNoAthleteData')}
         </p>
 
-        <pre className="readout max-h-56 overflow-auto border border-line bg-surface-sunken px-3 py-2 text-[12px] leading-relaxed whitespace-pre-wrap">
+        <pre className="readout max-h-56 overflow-auto rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 py-2 text-[12px] leading-relaxed whitespace-pre-wrap">
           {text}
         </pre>
 

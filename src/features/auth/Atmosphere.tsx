@@ -1,57 +1,52 @@
-import { BodyFigure } from '@/components/body/BodyFigure'
 import { cn } from '@/lib/utils'
 
 /**
- * Hintergrund des Willkommensbildschirms.
+ * Hintergrund des Einstiegs (Anmeldung, Bestandswahl, Einrichtung).
  *
- * Bewusst kein Stockfoto: die Stimmung entsteht aus weichgezeichneten
- * Farbfeldern, einem Filmkorn und der Markenfigur als Wasserzeichen. Das lädt
- * sofort, skaliert auf jedes Format, funktioniert in beiden Themes und lässt
- * sich mit dem Farbsystem umfärben — ein Foto könnte davon nichts.
+ * Redesign nach 63461/63462: ein ruhiges Morgen- (Hell) bzw. Abendlicht
+ * (Dunkel) mit Bergsilhouette, das nach unten in den Grund der App ausläuft —
+ * dieselbe Lichtstimmung wie die Landschaft auf «Heute». Bewusst kein Foto
+ * (kein freigegebenes Landschaftsbild im Bestand, docs/redesign.md
+ * «Bildlücke»): gezeichneter Verlauf aus den Farbrollen des Themes, darum in
+ * beiden Modi ohne eigenen Code.
+ *
+ * Reine Dekoration: `aria-hidden`, fängt keine Berührung ab. Der Aufrufer
+ * gibt `relative isolate` und schneidet seitlich ab (overflow-x-clip).
  */
 export function Atmosphere({ className }: { className?: string }) {
   return (
-    <div className={cn('pointer-events-none absolute inset-0 overflow-hidden', className)} aria-hidden>
-      {/* Farbfelder aus der Palette — Moss Shadow, die helle Grünspitze und
-          Stone Path. Vorher standen hier ein Türkis und ein Bernstein, die
-          zu keinem Ton der App gehörten; auf Mist White wirkten sie wie ein
-          fremdes Bild hinter der eigenen Oberfläche. */}
-      <div
-        className="absolute -top-[18%] -left-[22%] h-[75vh] w-[85vw] rounded-full opacity-60 blur-[110px]"
-        style={{ background: 'radial-gradient(circle, var(--accent) 0%, transparent 68%)' }}
-      />
-      <div
-        className="absolute top-[22%] -right-[28%] h-[70vh] w-[80vw] rounded-full opacity-45 blur-[120px]"
-        style={{ background: 'radial-gradient(circle, var(--accent-glow) 0%, transparent 70%)' }}
-      />
-      <div
-        className="absolute -bottom-[25%] left-[8%] h-[65vh] w-[75vw] rounded-full opacity-38 blur-[120px]"
-        style={{ background: 'radial-gradient(circle, var(--line-strong) 0%, transparent 72%)' }}
-      />
-
-      {/* Markenfigur als Wasserzeichen — verbindet den Einstieg mit dem
-          Dashboard, ohne sich in den Vordergrund zu drängen. */}
-      <div className="absolute inset-x-0 top-[9%] bottom-[4%] flex justify-center opacity-[0.16]">
-        <BodyFigure scores={{}} plain className="h-full" ariaLabel="" />
-      </div>
-
-      {/* Filmkorn. Ohne das wirken grosse Verläufe auf OLED-Displays gebändert. */}
-      <svg className="absolute inset-0 h-full w-full opacity-[0.22] mix-blend-overlay">
-        <filter id="atmosphere-grain">
-          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#atmosphere-grain)" />
+    <div
+      aria-hidden
+      className={cn('pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(62vh,520px)] overflow-hidden', className)}
+    >
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMaxYMid slice" className="size-full">
+        <defs>
+          <linearGradient id="kd-atmo-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="var(--k-sky-1)" />
+            <stop offset="0.62" stopColor="var(--k-sky-2)" />
+            <stop offset="1" stopColor="var(--plane)" stopOpacity="0" />
+          </linearGradient>
+          <radialGradient id="kd-atmo-sun" cx="0.8" cy="0.36" r="0.5">
+            <stop offset="0" stopColor="var(--k-sun)" stopOpacity="0.85" />
+            <stop offset="1" stopColor="var(--k-sun)" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="kd-atmo-ridge" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="var(--k-ridge-1)" />
+            <stop offset="1" stopColor="var(--k-ridge-2)" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="kd-atmo-lit" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="var(--k-ridge-lit)" stopOpacity="0" />
+            <stop offset="1" stopColor="var(--k-ridge-lit)" stopOpacity="0.8" />
+          </linearGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#kd-atmo-sky)" />
+        <rect width="400" height="300" fill="url(#kd-atmo-sun)" />
+        {/* ferne Kette, dann der Gipfel rechts mit Licht auf der Flanke */}
+        <path d="M0 214 L58 194 L102 202 L150 178 L196 192 L238 170 L276 180 L312 150 L352 170 L400 158 V300 H0 Z" fill="url(#kd-atmo-ridge)" opacity="0.4" />
+        <path d="M170 250 L226 204 L254 214 L296 152 L322 116 L340 136 L364 128 L400 168 V300 H170 Z" fill="url(#kd-atmo-ridge)" opacity="0.85" />
+        <path d="M322 116 L340 136 L364 128 L400 168 V206 L354 178 L338 158 Z" fill="url(#kd-atmo-lit)" />
       </svg>
-
-      {/* Abdunkeln nach unten, damit die Glasfläche darauf lesbar bleibt. */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(to bottom, color-mix(in oklab, var(--plane) 55%, transparent) 0%, color-mix(in oklab, var(--plane) 20%, transparent) 38%, color-mix(in oklab, var(--plane) 82%, transparent) 100%)',
-        }}
-      />
+      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-[var(--plane)]" />
     </div>
   )
 }
