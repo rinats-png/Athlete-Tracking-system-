@@ -51,7 +51,7 @@ export function RemindersScreen() {
       </Button>
       <ScreenHeader eyebrow={t('reminders.eyebrow')} title={t('reminders.title')} intro={t('reminders.intro')} />
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
         <Panel>
           <PanelHeader title={settings.remindersEnabled ? t('reminders.enabled') : t('reminders.disabled')} />
           <div className="px-4 py-3">

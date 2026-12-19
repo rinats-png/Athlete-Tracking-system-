@@ -33,7 +33,7 @@ const DYNAMIC: Record<string, [string, RegExp]> = {
   '/tests/:slug/details': ['/tests', /^\/tests\/[^/]+\/details$/],
   '/verlauf/test/:slug': ['/verlauf', /^\/verlauf\/test\/[^/]+$/],
   '/plan/vorlagen/:id': ['/plan/vorlagen', /^\/plan\/vorlagen\/[^/]+$/],
-  '/plan/vorlagen/:id/anpassen': ['/plan/vorlagen', /^\/plan\/vorlagen\/[^/]+\/anpassen$/],
+  '/plan/vorlagen/:id/anpassen': ['@/plan/vorlagen/:id', /^\/plan\/vorlagen\/[^/]+\/anpassen$/],
   '/plan/uebungen/:id': ['/plan/uebungen', /^\/plan\/uebungen\/[^/]+$/],
   '/plan/programme/:id': ['/plan/programme', /^\/plan\/programme\/[^/]+$/],
   '/trainer/testtag/:id': ['/trainer/testtag', /^\/trainer\/testtag\/[^/]+$/],
@@ -57,16 +57,36 @@ async function asCoach(page: Page) {
   })
 }
 
+/** Pfade, deren ID im lokalen Bestand steht (erstes Ergebnis, erster Termin). */
+const FROM_STORE: Record<string, (d: { r?: string; slug?: string; a?: string; day?: string }) => string | null> = {
+  '/ergebnis/:id': (d) => (d.r ? `/ergebnis/${d.r}` : null),
+  '/verlauf/test/:slug': (d) => (d.slug ? `/verlauf/test/${d.slug}` : null),
+  '/bericht/:id': (d) => (d.a ? `/bericht/${d.a}` : null),
+  '/diagnostik/:id/abschluss': (d) => (d.a ? `/diagnostik/${d.a}/abschluss` : null),
+  '/trainer/testtag/:id': (d) => (d.day ? `/trainer/testtag/${d.day}` : null),
+}
+
 async function resolve(page: Page, pattern: string): Promise<string | null> {
+  if (FROM_STORE[pattern]) {
+    const d = await page.evaluate(() => {
+      const s = JSON.parse(localStorage.getItem('kydon.data.v1') ?? '{}')
+      const a = s.athletes?.[0] ?? {}
+      return { r: a.results?.[0]?.id, slug: a.results?.[0]?.testSlug, a: a.assessments?.[0]?.id, day: s.testDays?.[0]?.id }
+    })
+    return FROM_STORE[pattern](d)
+  }
   const d = DYNAMIC[pattern]
   if (!d) return pattern
-  await page.goto(d[0], { waitUntil: 'domcontentloaded' })
+  // «@…» = Liste ist selbst ein dynamischer Pfad (Vorlage → Anpassen).
+  const list = d[0].startsWith('@') ? await resolve(page, d[0].slice(1)) : d[0]
+  if (!list) return null
+  await page.goto(list, { waitUntil: 'domcontentloaded' })
   await page.waitForTimeout(900)
   const hrefs = await page.locator('a[href]').evaluateAll((as) => as.map((a) => a.getAttribute('href') ?? ''))
   return hrefs.find((h) => d[1].test(h.split('?')[0])) ?? null
 }
 
-type Row = { pattern: string; role: string; theme: string; url: string | null; landed: string; h1: string; overflow: number; errors: string[]; shot: string | null }
+type Row = { pattern: string; role: string; theme: string; url: string | null; landed: string; h1: string; overflow: number; wide?: string; errors: string[]; shot: string | null }
 
 for (const role of ['athlete', 'coach'] as const) {
   for (const theme of ['light', 'dark'] as const) {
@@ -76,7 +96,10 @@ for (const role of ['athlete', 'coach'] as const) {
       await page.setViewportSize({ width: 390, height: 844 })
       const errors: string[] = []
       page.on('pageerror', (e) => errors.push(String(e.message).slice(0, 160)))
-      page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 160)) })
+      // «Failed to load resource» nennt die Adresse nicht; fehlgeschlagene
+      // Anfragen deshalb mit Adresse festhalten, die Konsolenzeile weglassen.
+      page.on('console', (m) => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) errors.push(m.text().slice(0, 160)) })
+      page.on('requestfailed', (r) => errors.push(`Anfrage ${r.failure()?.errorText ?? ''}: ${r.url().slice(0, 120)}`))
       await openDemo(page)
       if (role === 'coach') await asCoach(page)
       await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
@@ -103,12 +126,19 @@ for (const role of ['athlete', 'coach'] as const) {
             landed: location.pathname + location.search,
             h1: (document.querySelector('main h1') ?? document.querySelector('h1'))?.textContent?.trim().slice(0, 80) ?? '',
             overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+            // breitestes Element jenseits des rechten Rands, für die Ursachensuche
+            wide: [...document.querySelectorAll('main *')]
+              .map((e) => ({ e, r: e.getBoundingClientRect().right }))
+              .filter((x) => x.r > document.documentElement.clientWidth + 1)
+              .sort((a, b) => a.r - b.r)
+              .slice(0, 1)
+              .map((x) => `${x.e.tagName.toLowerCase()}.${String(x.e.className).slice(0, 80)}`)[0] ?? '',
             theme: document.documentElement.getAttribute('data-theme'),
           }))
           const name = pattern.replace(/[/:]+/g, '_').replace(/^_|_$/g, '') || 'start'
           const shot = `${dir}/${name}.png`
           await page.screenshot({ path: shot, scale: 'css' })
-          rows.push({ pattern, role, theme: info.theme ?? theme, url, landed: info.landed, h1: info.h1, overflow: info.overflow, errors: [...errors], shot })
+          rows.push({ pattern, role, theme: info.theme ?? theme, url, landed: info.landed, h1: info.h1, overflow: info.overflow, wide: info.wide, errors: [...errors], shot })
         } catch (e) {
           rows.push({ pattern, role, theme, url, landed: 'Fehler', h1: String(e).slice(0, 120), overflow: 0, errors: [...errors], shot: null })
         }

@@ -87,7 +87,7 @@ export function TestDetailScreen() {
         </Button>
       </PhotoCard>
 
-      <div className="grid gap-4 lg:grid-cols-5">
+      <div className="grid gap-4 lg:grid-cols-5 [&>*]:min-w-0">
         <div className="space-y-4 lg:col-span-3">
           <Panel>
             <PanelHeader title={t('testInfo.protocol')} />
