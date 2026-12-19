@@ -12,7 +12,9 @@ import { createRoot } from 'react-dom/client'
 // tatsächlich benutzten Schnitte im Latin-Subset.
 import './styles/fonts.css'
 import './styles/theme.css'
-// Druck immer hell, unabhängig vom App-Modus — nach theme.css, damit die
+// Trainingsbühnen (R6): Material und Formen von Ring, Übungskarte, Vorschau.
+import './styles/training.css'
+// Druck immer hell, unabhängig vom App-Modus — zuletzt, damit die
 // Druckpalette die Dunkel-Scopes überschreibt (docs/redesign.md R6 Punkt 8).
 import './styles/print.css'
 import { i18nReady } from './i18n'

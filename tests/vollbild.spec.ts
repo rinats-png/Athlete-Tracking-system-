@@ -9,6 +9,28 @@ import { openDemo } from './helpers'
 
 const athlete = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') as string).athletes[0])
 
+/**
+ * Abläufe mit Bedienung laufen hochkant: im Querformat zeigt die Bühne
+ * absichtlich nur Phase und Zahl (eigener Fall «Querformat» unten). Im
+ * Querformat-Profil wird das Gerät daher für diese Abläufe gedreht.
+ */
+async function upright(page: Page) {
+  const v = page.viewportSize()
+  if (v && v.width > v.height) await page.setViewportSize({ width: v.height, height: v.width })
+}
+
+/** Die Bühne liegt direkt unter <body> und füllt den sichtbaren Bereich ganz. */
+async function coversViewport(page: Page, testId: string) {
+  const stage = page.getByTestId(testId)
+  expect(await stage.evaluate((el) => el.parentElement === document.body)).toBe(true)
+  const box = (await stage.boundingBox())!
+  const v = page.viewportSize()!
+  expect(box.x).toBe(0)
+  expect(box.y).toBe(0)
+  expect(Math.round(box.width)).toBe(v.width)
+  expect(Math.round(box.height)).toBe(v.height)
+}
+
 /** Echtes Gedrückthalten mit der Maus (Zeiger runter, warten, los). */
 async function hold(page: Page, target: Locator, ms = 1200) {
   const box = await target.boundingBox()
@@ -21,12 +43,14 @@ async function hold(page: Page, target: Locator, ms = 1200) {
 
 test.describe('Vollbild-Workout', () => {
   test('Rundenuhr: Kennzahlen, Sperre, +10 s, kurzer Tipp beendet nicht, Gedrückthalten schon → Ergebnis mit Runden und Wdh', async ({ page }) => {
+    await upright(page)
     await openDemo(page)
     await page.goto('/plan/uhr', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('clock-preset-tabata').click()
     await page.getByTestId('clock-start').click()
     await page.getByTestId('clock-skip').click()
     await expect(page.getByTestId('clock-run')).toHaveAttribute('data-phase', /work|warn/)
+    await coversViewport(page, 'clock-run')
     await expect(page.getByTestId('clock-chip-round')).toContainText('1/8')
     await expect(page.getByTestId('clock-then')).toContainText('0:10')
     if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/vollbild-uhr.png` })
@@ -75,6 +99,7 @@ test.describe('Vollbild-Workout', () => {
   })
 
   test('Kraft: Start → Vollbild, Satz fertig → Pause mit Laufzeit → nächster Satz im Vollbild, übersteht Neuladen, ✕ zurück zur Karte', async ({ page }) => {
+    await upright(page)
     await openDemo(page)
     await page.goto('/plan/frei/neu', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('free-search').fill('Goblet')
@@ -83,6 +108,11 @@ test.describe('Vollbild-Workout', () => {
     // Kraft startet im Vollbild (docs/training-starten.md, A4); die Karte ist der Weg zum Bearbeiten.
     await expect(page.getByTestId('setlog-stage')).toBeVisible()
     await expect(page.getByTestId('setlog-stage-set')).toContainText('1')
+    // Die Bühne hängt über ein Portal an <body> und deckt den ganzen Schirm:
+    // kein Vorfahr (Glas, Panel, transform) verschiebt den Bezugsrahmen von position: fixed.
+    await coversViewport(page, 'setlog-stage')
+    // Ring nur mit echtem Anteil: vor dem ersten erledigten Satz kein Bogen.
+    await expect(page.getByTestId('setlog-stage').locator('[data-arc]')).toHaveCount(0)
     await page.getByTestId('setlog-stage-plus-reps').click()
     await page.getByTestId('setlog-stage-plus-reps').click()
     await expect(page.getByTestId('setlog-stage-reps')).toContainText('2')
@@ -90,6 +120,9 @@ test.describe('Vollbild-Workout', () => {
     await page.getByTestId('setlog-stage-done').click()
     await expect(page.getByTestId('setlog-rest')).toBeVisible()
     await expect(page.getByTestId('rest-elapsed')).toBeVisible()
+    await coversViewport(page, 'setlog-rest')
+    // Pausenring: Bogen aus verbleibender / gesamter Pause.
+    await expect(page.getByTestId('setlog-rest').locator('[data-arc]').first()).toBeAttached()
     if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/vollbild-pause.png` })
     await page.getByTestId('setlog-rest-skip').click()
     await expect(page.getByTestId('setlog-stage-set')).toContainText('2')
@@ -102,11 +135,15 @@ test.describe('Vollbild-Workout', () => {
   })
 
   test('Lauf: Vollbild, Gedrückthalten beendet, Strecke im Ergebnis', async ({ page }) => {
+    await upright(page)
     await openDemo(page)
     await page.goto('/plan/lauf', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('run-start').click()
     await expect(page.getByTestId('run-active')).toBeVisible()
     await expect(page.getByTestId('run-time')).toBeVisible()
+    await coversViewport(page, 'run-active')
+    // Freier Lauf hat kein Ganzes: nur die Glasscheibe, kein Bogen, keine Spur.
+    await expect(page.getByTestId('run-active').locator('[data-arc], [data-track]')).toHaveCount(0)
     await hold(page, page.getByTestId('run-finish-hold'))
     await expect(page.getByTestId('finish-sheet')).toBeVisible()
     await page.getByTestId('finish-distanceM').fill('3.5')

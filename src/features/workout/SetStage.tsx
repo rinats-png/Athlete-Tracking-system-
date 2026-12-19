@@ -1,10 +1,9 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, ChevronLeft, Layers, Minus, Plus, Repeat, Weight } from 'lucide-react'
-import { KydonArc } from '@/components/kydon/KydonFormen'
 import { useTheme } from '@/lib/theme'
 import { cn } from '@/lib/utils'
-import { LAND_BIG, LAND_HIDE, LockButton, LockLayer, StageTotal } from './Stage'
+import { LAND_BIG, LAND_HIDE, LockButton, LockLayer, STAGE_BTN, STAGE_COL, STAGE_ICON, STAGE_SCENE, StageNext, StagePortal, StageRing, StageTotal } from './Stage'
 
 type Field = 'weightKg' | 'reps' | 'durationS' | 'distanceM' | 'rir' | 'rpe'
 
@@ -22,8 +21,16 @@ type Field = 'weightKg' | 'reps' | 'durationS' | 'distanceM' | 'rir' | 'rpe'
  *
  * Die Bühne rechnet nichts: Werte, Ziel und «letztes Mal» kommen aus dem
  * Satz-Log (`SetLogger`), Änderungen gehen dorthin zurück.
+ *
+ * GESTALT (R6, 63461/63462): Ring mit Glasscheibe; − und + sitzen in den
+ * freien unteren Ecken des Ringfelds. Darunter die Übungskarte mit
+ * geschwungener Unterkante und Lichtlinie (`.kt-card`): dunkel Bild, Name,
+ * Ziel und Gewicht (Vorlage rechts), hell Bild und die Dreierzeile Wdh. ·
+ * Gewicht · Satz (Vorlage links). Dann «Als Nächstes» als kleine Bildkarte.
+ * Keine Kürzung mit Auslassungspunkten: Namen umbrechen auf höchstens zwei
+ * Zeilen, der volle Name steht im `title`.
  */
-export function SetStage({ name, order, ofParts, setN, setOf, doneSets, target, kindLabel, image, big, small, step, last, nextName, elapsedS, onValue, onDone, onClose }: {
+export function SetStage({ name, order, ofParts, setN, setOf, doneSets, target, kindLabel, image, big, small, step, last, nextName, nextImage = null, elapsedS, onValue, onDone, onClose }: {
   name: string
   order: number
   ofParts: number
@@ -39,6 +46,8 @@ export function SetStage({ name, order, ofParts, setN, setOf, doneSets, target, 
   step: Record<Field, number>
   last: string | null
   nextName: string | null
+  /** Bild der nächsten Übung (eigenes oder neutrales Sportbild). */
+  nextImage?: string | null
   elapsedS: number | null
   onValue: (field: Field, value: number) => void
   onDone: () => void
@@ -52,85 +61,128 @@ export function SetStage({ name, order, ofParts, setN, setOf, doneSets, target, 
   const active = onSmall && small ? small : big
   // Ring: der echte Satzfortschritt der Übung (erledigte Sätze / Sätze) — kein Countdown im Wiederholungsmodus.
   const fraction = setOf > 0 ? doneSets / setOf : null
+  const dark = resolved === 'dark'
   const smallButton = small && (
-    <button type="button" onClick={() => setOnSmall(!onSmall)} aria-pressed={onSmall} aria-label={t('workout.focus.adjust', { field: t(`setlog.f.${small.field}`) })} data-testid={`setlog-stage-${small.field}`} className={cn('readout inline-flex min-h-12 items-baseline justify-center gap-1 rounded-[var(--radius-sm)] px-3 text-[24px] leading-none font-semibold tabular-nums text-ink', onSmall ? 'bg-surface-raised ring-2 ring-[var(--focus)]' : 'bg-transparent')}>
+    <button type="button" onClick={() => setOnSmall(!onSmall)} aria-pressed={onSmall} aria-label={t('workout.focus.adjust', { field: t(`setlog.f.${small.field}`) })} data-testid={`setlog-stage-${small.field}`} className={cn('readout inline-flex min-h-12 min-w-12 items-baseline justify-center gap-1 rounded-[var(--radius-sm)] px-1.5 text-[22px] leading-none font-semibold tabular-nums text-ink', onSmall ? 'kt-picked' : 'bg-transparent')}>
       {small.value != null ? small.value : '–'}
-      <span className="text-[14px] font-normal text-ink-secondary">{unit(small.field) || t(`setlog.f.${small.field}`)}</span>
+      <span className="text-[13px] font-normal text-ink-secondary">{unit(small.field) || t(`setlog.f.${small.field}`)}</span>
     </button>
   )
+  const step1 = (sign: 1 | -1) => onValue(active.field, sign < 0 ? Math.max(0, (active.value ?? 0) - step[active.field]) : (active.value ?? 0) + step[active.field])
+  const detail = [target && t('workout.focus.target', { target }), kindLabel].filter(Boolean).join(' · ')
   return (
-    <div data-testid="setlog-stage" className="k-scene fixed inset-0 z-[60] flex flex-col px-5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+    <StagePortal>
+    <div data-testid="setlog-stage" className={STAGE_SCENE}>
       {/* Kopf (Vorlage): Rückweg, Übung mit Laufzeit, Sperre. */}
-      <div className="grid grid-cols-[2.75rem_1fr_2.75rem] items-center gap-2">
-        <button type="button" onClick={onClose} aria-label={t('stage.toCard')} data-testid="setlog-stage-close" className="grid size-11 place-items-center rounded-full border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)]"><ChevronLeft size={22} aria-hidden /></button>
+      <div className={cn('grid shrink-0 grid-cols-[2.75rem_1fr_2.75rem] items-center gap-2', STAGE_COL)}>
+        <button type="button" onClick={onClose} aria-label={t('stage.toCard')} data-testid="setlog-stage-close" className={STAGE_ICON}><ChevronLeft size={22} aria-hidden /></button>
         <div className="min-w-0 text-center">
-          <p className="line-clamp-2 text-[18px] leading-tight font-semibold text-ink" data-testid="setlog-stage-name">{name}</p>
-          <p className="mt-0.5 flex items-center justify-center gap-1.5 text-[13px] text-ink-secondary">
-            {t('workout.focus.exercise', { n: order, of: ofParts })}
-            {elapsedS != null && <><span aria-hidden>·</span><StageTotal seconds={elapsedS} testId="setlog-stage-elapsed" /></>}
+          <p className="line-clamp-2 text-[clamp(16px,4.6vw,19px)] leading-tight font-semibold text-ink hyphens-auto [overflow-wrap:break-word]" data-testid="setlog-stage-name" title={name}>{name}</p>
+          <p className="mt-0.5 flex flex-wrap items-center justify-center gap-x-1.5 text-[13px] text-ink-secondary">
+            <span>{t('workout.focus.exercise', { n: order, of: ofParts })}</span>
+            {elapsedS != null && <><span aria-hidden>·</span><StageTotal seconds={elapsedS} testId="setlog-stage-elapsed" compact /></>}
           </p>
         </div>
         <LockButton onLock={() => setLocked(true)} />
       </div>
 
-      {/* Freier Ring, Zahl dominant; −/+ verstellen die gewählte Zahl. */}
-      <div className="k-stage-ring my-auto">
-        <KydonArc fraction={fraction} variant="timer" dot />
-        {fraction == null && <span aria-hidden className="absolute inset-[2.8%] rounded-full border-[5px] border-[var(--k-track)]" />}
-        <div className="flex flex-col items-center text-center">
-          <p className="text-[15px] text-ink-secondary" data-testid="setlog-stage-set">
-            {t('workout.focus.set', { n: setN, of: setOf })}
-            {kindLabel && ` · ${kindLabel}`}
-            {target && ` · ${t('workout.focus.target', { target })}`}
-          </p>
-          <p className={cn('k-value mt-1 min-w-[1.2em] text-ink', onSmall && small && 'opacity-55', LAND_BIG)} data-testid={`setlog-stage-${big.field}`}>
-            {big.value ?? '–'}
-            {unit(big.field) && <span className="ml-1 text-[0.32em] text-ink-secondary">{unit(big.field)}</span>}
-          </p>
-          <p className="mt-1 text-[15px] text-ink-secondary">{t(`setlog.f.${big.field}`)}</p>
-          <div className={cn('mt-3 flex gap-4', LAND_HIDE)}>
-            <button type="button" aria-label={t('workout.focus.less', { field: t(`setlog.f.${active.field}`) })} onClick={() => onValue(active.field, Math.max(0, (active.value ?? 0) - step[active.field]))} data-testid={`setlog-stage-minus-${active.field}`} className="grid size-14 place-items-center rounded-full border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)]"><Minus size={24} aria-hidden /></button>
-            <button type="button" aria-label={t('workout.focus.more', { field: t(`setlog.f.${active.field}`) })} onClick={() => onValue(active.field, (active.value ?? 0) + step[active.field])} data-testid={`setlog-stage-plus-${active.field}`} className="grid size-14 place-items-center rounded-full border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)]"><Plus size={24} aria-hidden /></button>
+      {/* Ring mit Glasscheibe; − und + in den freien Ecken des Ringfelds. */}
+      <StageRing
+        fraction={fraction}
+        className="my-auto shrink-0"
+        controls={<>
+          <button type="button" aria-label={t('workout.focus.less', { field: t(`setlog.f.${active.field}`) })} onClick={() => step1(-1)} data-testid={`setlog-stage-minus-${active.field}`} className={cn(STAGE_BTN, 'kt-at-start size-14', LAND_HIDE)}><Minus size={24} aria-hidden /></button>
+          <button type="button" aria-label={t('workout.focus.more', { field: t(`setlog.f.${active.field}`) })} onClick={() => step1(1)} data-testid={`setlog-stage-plus-${active.field}`} className={cn(STAGE_BTN, 'kt-at-end size-14', LAND_HIDE)}><Plus size={24} aria-hidden /></button>
+        </>}
+      >
+        <p className="text-[15px] leading-snug text-ink-secondary" data-testid="setlog-stage-set">
+          {t('workout.focus.set', { n: setN, of: setOf })}
+          {kindLabel && <span className={LAND_HIDE}>{` · ${kindLabel}`}</span>}
+        </p>
+        <p className={cn('k-value mt-1 min-w-[1.2em] text-ink', onSmall && small && 'opacity-55', LAND_BIG)} data-testid={`setlog-stage-${big.field}`}>
+          {big.value ?? '–'}
+          {unit(big.field) && <span className="ml-1 text-[0.32em] text-ink-secondary">{unit(big.field)}</span>}
+        </p>
+        <p className="mt-1 text-[15px] font-medium text-ink-secondary">{t(`setlog.f.${big.field}`)}</p>
+      </StageRing>
+
+      {/* Unter dem Ring: Übungskarte mit geschwungener Unterkante (beide Modi, eigene Gliederung je Vorlage). */}
+      <div className={cn('mt-4 shrink-0', STAGE_COL, LAND_HIDE)}>
+        <div className="kt-card" data-testid="setlog-stage-card">
+          <div className="kt-card-body">
+            {dark ? (
+              <div className="flex items-center gap-3">
+                <span className="relative shrink-0">
+                  <img src={image} alt="" decoding="async" className="kt-photo kt-card-img" data-testid="setlog-stage-image" />
+                  {/* Erledigt-Marke der Vorlage: am Bild, damit der Name Platz behält. */}
+                  {doneSets > 0 && <span aria-hidden className="kt-done absolute -top-1.5 -right-1.5 grid size-7 place-items-center rounded-full"><Check size={15} /></span>}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="line-clamp-2 text-[16.5px] leading-snug font-semibold text-ink hyphens-auto [overflow-wrap:break-word]" title={name}>{name}</p>
+                  {detail && <p className="mt-0.5 text-[13.5px] leading-snug text-ink-secondary">{detail}</p>}
+                </div>
+                {smallButton}
+              </div>
+            ) : (
+              <div className="flex items-center gap-2.5">
+                <img src={image} alt="" decoding="async" className="kt-photo kt-card-img" data-testid="setlog-stage-image" />
+                <div className={cn('grid min-w-0 flex-1 items-center', small ? 'grid-cols-3' : 'grid-cols-2')}>
+                  <div className="kt-stat">
+                    <span className="kt-stat-label"><Repeat size={13} aria-hidden />{t(`setlog.f.${big.field}`)}</span>
+                    <span className="kt-stat-value">{target ? target.split(' · ')[0] : big.value ?? '–'}</span>
+                  </div>
+                  {small && (
+                    <div className="kt-stat">
+                      <span className="kt-stat-label"><Weight size={13} aria-hidden />{small.field === 'weightKg' ? t('setlog.stage.weight') : t(`setlog.f.${small.field}`)}</span>
+                      {smallButton}
+                    </div>
+                  )}
+                  <div className="kt-stat">
+                    <span className="kt-stat-label"><Layers size={13} aria-hidden />{t('setlog.stage.set')}</span>
+                    <span className="kt-stat-value">{setN} / {setOf}</span>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
+          <CardEdge />
         </div>
+        {last && <p className="mt-1.5 text-center text-[13.5px] text-ink-secondary">{last}</p>}
+        {nextName && <StageNext label={t('workout.rest.next')} name={nextName} image={nextImage} testId="setlog-stage-next" className="kt-next-opt mt-3" />}
       </div>
 
-      {/* Unter dem Ring: hell die kurze Dreierzeile, dunkel die breite Übungsfläche (Vorlage). */}
-      <div className={cn('mb-3', LAND_HIDE)}>
-        {resolved === 'dark' ? (
-          <div className="k-glass k-exercise relative flex items-center gap-3 overflow-hidden p-3">
-            <img src={image} alt="" decoding="async" className="size-[72px] shrink-0 rounded-[var(--radius-sm)] object-cover" data-testid="setlog-stage-image" />
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-[17px] font-semibold text-ink">{name}</p>
-              <p className="text-[14px] text-ink-secondary">{[target && t('workout.focus.target', { target }), t('workout.focus.set', { n: setN, of: setOf })].filter(Boolean).join(' · ')}</p>
-            </div>
-            {smallButton}
-            {doneSets > 0 && <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-[color-mix(in_oklab,var(--k-green)_22%,transparent)] text-[var(--good)]"><Check size={18} /></span>}
-          </div>
-        ) : (
-          <div className="grid grid-cols-3 gap-2">
-            <div className="k-glass flex flex-col items-center justify-center rounded-[var(--radius-md)] px-2 py-2.5">
-              <span className="flex items-center gap-1 text-[13px] text-ink-secondary"><Repeat size={14} aria-hidden />{t(`setlog.f.${big.field}`)}</span>
-              <span className="mt-0.5 text-[22px] leading-tight font-semibold tabular-nums text-ink">{target ? target.split(' · ')[0] : big.value ?? '–'}</span>
-            </div>
-            <div className="k-glass flex flex-col items-center justify-center rounded-[var(--radius-md)] px-1 py-1.5">
-              {small ? <><span className="flex items-center gap-1 text-[13px] text-ink-secondary"><Weight size={14} aria-hidden />{small.field === 'weightKg' ? t('setlog.stage.weight') : t(`setlog.f.${small.field}`)}</span>{smallButton}</> : <img src={image} alt="" decoding="async" className="size-12 rounded-[var(--radius-sm)] object-cover" data-testid="setlog-stage-image" />}
-            </div>
-            <div className="k-glass flex flex-col items-center justify-center rounded-[var(--radius-md)] px-2 py-2.5">
-              <span className="flex items-center gap-1 text-[13px] text-ink-secondary"><Layers size={14} aria-hidden />{t('setlog.stage.set')}</span>
-              <span className="mt-0.5 text-[22px] leading-tight font-semibold tabular-nums text-ink">{setN} / {setOf}</span>
-            </div>
-            {small && <img src={image} alt="" decoding="async" className="hidden" data-testid="setlog-stage-image" />}
-          </div>
-        )}
-        {last && <p className="mt-2 text-center text-[14px] text-ink-secondary">{last}</p>}
-      </div>
-
-      <button type="button" onClick={() => { setOnSmall(false); onDone() }} data-testid="setlog-stage-done" className="k-action flex min-h-16 w-full items-center justify-center gap-2 text-[18px] font-semibold">
+      <button type="button" onClick={() => { setOnSmall(false); onDone() }} data-testid="setlog-stage-done" className={cn('k-action mt-4 flex min-h-16 shrink-0 items-center justify-center gap-2 text-[18px] font-semibold', STAGE_COL)}>
         <Check size={22} aria-hidden />{t('workout.focus.done')}
       </button>
-      {nextName && <p className={cn('mt-3 truncate text-center text-[14px] text-ink-secondary', LAND_HIDE)} data-testid="setlog-stage-next">{t('stage.nextExercise', { name: nextName })}</p>}
       {locked && <LockLayer onUnlock={() => setLocked(false)} />}
     </div>
+    </StagePortal>
+  )
+}
+
+/**
+ * Geschwungene Unterkante der Übungskarte: die Karte selbst ist per Maske
+ * ausgeschnitten (`.kt-card-body`), diese Linie legt das Licht auf die Kante
+ * — dunkel grün, hell blattgrün, zum Rand hin auslaufend. Reine Dekoration.
+ */
+export function CardEdge() {
+  const id = 'kt-' + useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  return (
+    <svg className="kt-card-edge" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id={id + '-line'} x1="0" x2="1" y1="0" y2="0">
+          <stop offset=".22" stopColor="var(--kt-line)" stopOpacity="0" />
+          <stop offset=".6" stopColor="var(--kt-line)" />
+          <stop offset=".86" stopColor="var(--kt-line)" stopOpacity=".7" />
+          <stop offset="1" stopColor="var(--kt-line)" stopOpacity=".15" />
+        </linearGradient>
+        <linearGradient id={id + '-glow'} x1="0" x2="0" y1="0" y2="1">
+          <stop stopColor="var(--kt-line)" stopOpacity="var(--kt-line-glow)" />
+          <stop offset="1" stopColor="var(--kt-line)" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path d="M30 30 C48 30 56 17.6 69 14.6 C80 12 86 16 95 15.6 L95 30 Z" fill={'url(#' + id + '-glow)'} />
+      <path d="M22 29.8 C48 29.8 56 17.6 69 14.6 C80 12 86 16 95 15.6 C98 15.5 100 13 100 9" fill="none" stroke={'url(#' + id + '-line)'} strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
+    </svg>
   )
 }

@@ -51,12 +51,11 @@ export default function QuickTimerPanel({ timer, open, onOpen, onClose }: { time
       </div>
       {timer ? (
         <>
-          {/* Ring nur beim Countdown (Dauer bekannt); die Stoppuhr hat kein Ganzes. */}
-          <div className="relative mx-auto grid aspect-square w-[min(56vw,200px)] place-items-center isolate">
+          {/* Ring nur beim Countdown (Dauer bekannt); die Stoppuhr hat kein Ganzes — dort nur die Glasscheibe. */}
+          <div className="kt-ring relative mx-auto grid aspect-square w-[min(56vw,200px)] place-items-center isolate" data-open={timer.durationS ? undefined : ''}>
             <KydonArc fraction={timer.durationS ? Math.min(1, shown / timer.durationS) : null} variant="timer" dot />
-            {!timer.durationS && <span aria-hidden className="absolute inset-[2.8%] rounded-full border-[4px] border-[var(--k-track)]" />}
             <div className="text-center">
-              <p className={cn('k-value text-[52px] text-ink', done && 'text-[var(--warning)]')} data-testid="quick-timer-time" aria-live="off">
+              <p className={cn('k-value text-[clamp(40px,12vw,52px)] text-ink', done && 'text-[var(--warning)]')} data-testid="quick-timer-time" aria-live="off">
                 {formatClock(Math.ceil(shown))}
               </p>
               <p className="mt-1 text-[13px] text-ink-secondary">{done ? t('quickTimer.done') : timer.kind === 'countdown' ? t('quickTimer.countdown') : t('quickTimer.stopwatch')}</p>
@@ -65,11 +64,11 @@ export default function QuickTimerPanel({ timer, open, onOpen, onClose }: { time
           <div className="mt-3 grid grid-cols-4 gap-2">
             {timer.kind === 'countdown' ? (
               <>
-                <button type="button" onClick={() => writeQuickTimer(addSeconds(timer, -15, Date.now()))} data-testid="quick-timer-minus" className="min-h-12 rounded-pill border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)] text-[15px] font-semibold">−15</button>
-                <button type="button" onClick={() => writeQuickTimer(addSeconds(timer, 15, Date.now()))} data-testid="quick-timer-plus" className="min-h-12 rounded-pill border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)] text-[15px] font-semibold">+15</button>
+                <button type="button" onClick={() => writeQuickTimer(addSeconds(timer, -15, Date.now()))} data-testid="quick-timer-minus" className="kt-btn min-h-12 rounded-pill text-[15px] font-semibold text-ink">−15</button>
+                <button type="button" onClick={() => writeQuickTimer(addSeconds(timer, 15, Date.now()))} data-testid="quick-timer-plus" className="kt-btn min-h-12 rounded-pill text-[15px] font-semibold text-ink">+15</button>
               </>
             ) : <span className="col-span-2" />}
-            <button type="button" onClick={() => writeQuickTimer(timer.pausedAt == null ? pause(timer, Date.now()) : resume(timer, Date.now()))} disabled={done} data-testid="quick-timer-pause" aria-label={timer.pausedAt == null ? t('quickTimer.pause') : t('quickTimer.resume')} className="grid min-h-12 place-items-center rounded-pill border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)] disabled:opacity-40">
+            <button type="button" onClick={() => writeQuickTimer(timer.pausedAt == null ? pause(timer, Date.now()) : resume(timer, Date.now()))} disabled={done} data-testid="quick-timer-pause" aria-label={timer.pausedAt == null ? t('quickTimer.pause') : t('quickTimer.resume')} className="kt-btn grid min-h-12 place-items-center rounded-pill text-ink disabled:opacity-40">
               {timer.pausedAt == null ? <Pause size={18} aria-hidden /> : <Play size={18} aria-hidden />}
             </button>
             <button type="button" onClick={() => writeQuickTimer(null)} data-testid="quick-timer-stop" aria-label={t('quickTimer.stop')} className="k-action grid min-h-12 place-items-center"><Square size={16} aria-hidden /></button>
@@ -79,7 +78,7 @@ export default function QuickTimerPanel({ timer, open, onOpen, onClose }: { time
         <>
           <div className="grid grid-cols-5 gap-2">
             {QUICK_PRESETS_S.map((s) => (
-              <button key={s} type="button" onClick={() => start(startCountdown(s, Date.now()))} data-testid={`quick-timer-${s}`} className="readout min-h-12 rounded-pill border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)] text-[15px] font-semibold tabular-nums">{formatClock(s)}</button>
+              <button key={s} type="button" onClick={() => start(startCountdown(s, Date.now()))} data-testid={`quick-timer-${s}`} className="kt-btn readout min-h-12 rounded-pill text-[15px] font-semibold tabular-nums text-ink">{formatClock(s)}</button>
             ))}
           </div>
           <button type="button" onClick={() => start(startStopwatch(Date.now()))} data-testid="quick-timer-stopwatch" className="mt-2 min-h-12 w-full rounded-pill border border-line text-[15px] text-ink-secondary">{t('quickTimer.stopwatch')}</button>

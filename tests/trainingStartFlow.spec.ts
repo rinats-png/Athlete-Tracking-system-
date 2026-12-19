@@ -285,6 +285,9 @@ test.describe('Training starten: Bildschirme', () => {
     await page.getByTestId('start-sheet-go').click()
     await expect(page.getByTestId('time-stage')).toBeVisible()
     await expect(page.getByTestId('time-stage-sub')).toContainText('210 W')
+    // Offene Zeitmessung: kein Ganzes, also weder Bogen noch Spur — nur die Glasscheibe.
+    await expect(page.getByTestId('time-stage').locator('[data-arc], [data-track]')).toHaveCount(0)
+    expect(await page.getByTestId('time-stage').evaluate((el) => el.parentElement === document.body)).toBe(true)
     await expect.poll(async () => page.getByTestId('time-stage-total').innerText()).not.toBe('0:00')
     await page.getByTestId('time-stage-pause').click()
     await page.getByTestId('time-stage-finish').click()
