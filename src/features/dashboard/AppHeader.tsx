@@ -37,9 +37,9 @@ export function AppHeader({
   // und der Athletenumschalter halb hinter der Notch.
   return (
     <header
-      className="sticky top-0 z-20 border-b border-line bg-plane/92 pt-[env(safe-area-inset-top)] backdrop-blur-sm"
+      className="sticky top-0 z-20 bg-[color-mix(in_oklab,var(--plane)_78%,transparent)] pt-[env(safe-area-inset-top)] backdrop-blur-md"
     >
-      <div className="mx-auto flex max-w-6xl items-center gap-3 py-3 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]">
+      <div className="mx-auto flex max-w-6xl items-center gap-3 py-2.5 pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]">
         <Wordmark />
         <div className="hidden min-w-0 flex-1 sm:block">
 
@@ -55,10 +55,10 @@ export function AppHeader({
                     onClick={() => onNavigate?.(key)}
                     aria-current={active === key ? 'page' : undefined}
                     className={cn(
-                      'flex min-h-11 items-center rounded-[2px] px-3 font-display text-[12px] font-semibold tracking-[0.1em] uppercase transition-colors',
+                      'flex min-h-11 items-center rounded-pill px-3.5 text-[13.5px] font-medium transition-colors',
                       active === key
-                        ? 'text-ink'
-                        : 'text-ink-muted hover:text-ink',
+                        ? 'bg-surface-raised text-ink shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)]'
+                        : 'text-ink-secondary hover:text-ink',
                     )}
                   >
                     {t(`nav.${key}`)}
@@ -83,7 +83,7 @@ export function AppHeader({
           {/* Ab lg die Schnellaktion der Kopfzeile; auf dem Telefon sitzt sie in der Leiste unten. */}
           <ActionOrb placement="header" />
           <span
-            className="hidden border border-line px-2 py-1 font-display text-[10px] font-semibold tracking-[0.14em] uppercase text-ink-muted sm:inline-block"
+            className="hidden rounded-pill border border-line px-2.5 py-1 text-[11.5px] font-medium text-ink-secondary sm:inline-block"
             title={t(mode === 'demo' ? 'badges.demoHint' : 'badges.ownHint')}
           >
             {t(mode === 'demo' ? 'badges.demo' : 'badges.own')}
@@ -96,26 +96,16 @@ export function AppHeader({
 
 function Wordmark() {
   return (
-    <div className="flex items-center gap-2">
-      {/* Die Marke ist eine Messkurve: Grundlinie, Ausschlag, neue Grundlinie. */}
-      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden className="shrink-0">
-        <rect width="32" height="32" rx="2" fill="var(--ink)" />
-        <path
-          d="M5 21h4l4-11 4 16 4-13 2 8h4"
-          fill="none"
-          /* Die Welle ist aus der Kachel AUSGESCHNITTEN: sie trägt die Farbe
-             des Seitengrunds. Vorher stand hier der Akzent — mit Deep Brown
-             als Akzentfläche im hellen Thema war die Welle auf der ebenso
-             dunklen Kachel unsichtbar. */
-          stroke="var(--plane)"
-          strokeWidth="2.2"
-          strokeLinecap="square"
-        />
+    <div className="flex items-center gap-2.5">
+      {/* Die autorisierte Bildmarke bleibt (Messkurve in der Kachel, wie
+          landing/public/favicon.svg); Kachel jetzt kontinuierlich gerundet,
+          Welle in der Aktionsfarbe des Modus. Wortmarke gesperrt wie in der
+          Vorlage. */}
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden className="shrink-0">
+        <rect width="32" height="32" rx="9" fill="var(--k-ink, #0F172A)" />
+        <path d="M5 21h4l4-11 4 16 4-13 2 8h4" fill="none" stroke="var(--k-mark, #7FE5B5)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span className="flex flex-col leading-none">
-        <span className="font-display text-[19px] font-bold uppercase tracking-[0.16em]">Kydon</span>
-        <span className="label-tag mt-0.5 text-[9px] tracking-[0.18em]">Performance Diagnostics</span>
-      </span>
+      <span className="text-[19px] font-semibold tracking-[0.2em] text-ink">KYDON</span>
     </div>
   )
 }

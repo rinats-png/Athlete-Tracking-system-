@@ -1305,7 +1305,8 @@
     "import": "Aus Tabelle übernehmen",
     "session": "Termin anlegen",
     "training": "Training starten",
-    "timer": "Timer"
+    "timer": "Timer",
+    "testday": "Testtag"
   },
   "spectrum": {
     "higherBetter": "höher ist besser",

@@ -34,13 +34,13 @@ const seed = (page: import('@playwright/test').Page, withSession: boolean) =>
   }, withSession)
 
 test.describe('Bildschirm', () => {
-  test('Training (bis 13.10.2026 «Plan») steht als dritter Bereich in der Leiste, Antippen öffnet den Hub', async ({ page }) => {
+  test('Training ist über Profil → Mehr erreichbar (Dock mit fünf Positionen), Antippen öffnet den Hub', async ({ page }) => {
     await openDemo(page)
     const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
-    const buttons = nav.getByRole('button')
-    await expect(buttons).toHaveCount(12)
-    await expect(buttons.nth(2)).toHaveAccessibleName('Training')
-    await buttons.nth(2).click()
+    await nav.getByRole('button', { name: 'Profil' }).click()
+    await page.getByTestId('profile-more').getByRole('link').click()
+    await expect(page.locator('main a[href="/plan"]')).toHaveText('Training')
+    await page.locator('main a[href="/plan"]').click()
     await expect(page).toHaveURL(/\/plan$/)
     await expect(page.getByTestId('plan-hub')).toBeVisible()
   })

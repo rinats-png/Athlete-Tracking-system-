@@ -1305,7 +1305,8 @@
     "import": "Importeren uit een spreadsheet",
     "session": "Sessie aanmaken",
     "training": "Training starten",
-    "timer": "Timer"
+    "timer": "Timer",
+    "testday": "Testdag"
   },
   "spectrum": {
     "higherBetter": "hoger is beter",

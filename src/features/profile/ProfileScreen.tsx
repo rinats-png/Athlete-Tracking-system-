@@ -30,6 +30,7 @@ import { CoachPushPanel } from '@/features/push/CoachPushPanel'
 import { provisionalFormulas } from '@/domain/formulaRegistry'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { Row, RowGroup } from '@/components/ui/Row'
 import { SportArt } from '@/components/signature/SportArt'
 import { disciplineById } from '@/data/sportProfiles'
 import { pick } from '@/i18n/pick'
@@ -82,6 +83,14 @@ export function ProfileScreen() {
         title={data.profile.firstName || t('profile.title')}
         art={profileDiscipline && <SportArt disciplineId={profileDiscipline.id} categoryId={profileDiscipline.categoryId} className="float size-16 shrink-0 rounded-[var(--radius-md)]" />}
       />
+
+      {/* Seit dem Dock mit fünf Positionen führt das Profil direkt zu allen
+          weiteren Bereichen (Mehr). */}
+      <div className="mb-4">
+        <RowGroup testId="profile-more">
+          <Row to="/mehr" title={t('nav.athleteMore')} />
+        </RowGroup>
+      </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel>

@@ -1,9 +1,8 @@
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { AppHeader } from '@/features/dashboard/AppHeader'
-import { BottomNav, dockItemsFor, navItemsFor, navKeyForPath, pathForNavKey } from '@/features/dashboard/BottomNav'
+import { BottomNav, dockItemsFor, dockKeyForPath, navItemsFor, navKeyForPath, pathForNavKey } from '@/features/dashboard/BottomNav'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { loadExtra } from '@/i18n'
-import { ActionOrb } from '@/components/signature/ActionOrb'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { useTranslation } from 'react-i18next'
 import { useOverdueNotice } from '@/features/shared/useOverdueNotice'
@@ -67,7 +66,7 @@ export function AppShell() {
   const items = navItemsFor(role)
   const active = navKeyForPath(pathname, role)
   const dock = dockItemsFor(role)
-  const dockActive = navKeyForPath(pathname, role, dock)
+  const dockActive = dockKeyForPath(pathname, dock)
   // Der Kiosk-Modus ist ein eigener Raum: keine Kopfzeile, keine Leiste, kein Fächer.
   const kiosk = pathname.startsWith('/trainer/kiosk')
   if (kiosk) {
@@ -104,7 +103,7 @@ export function AppShell() {
           // Seitliche sichere Bereiche: im Querformat liegen sonst die ersten
           // Zeichen jeder Zeile unter der abgerundeten Ecke.
           'mx-auto w-full max-w-6xl flex-1 py-5 ' +
-          'pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] ' +
+          'pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] ' +
           'sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] ' +
           'pb-[calc(var(--bottom-nav-h)+env(safe-area-inset-bottom)+1.5rem)] lg:pb-8'
         }
@@ -141,7 +140,6 @@ export function AppShell() {
           <QuickTimerPanel timer={timer} open={timerOpen} onOpen={() => setTimerOpen(true)} onClose={() => setTimerOpen(false)} />
         </Suspense>
       )}
-      <ActionOrb />
       <BottomNav active={dockActive} items={dock} onNavigate={(key) => navigate(pathForNavKey(key))} />
     </div>
   )

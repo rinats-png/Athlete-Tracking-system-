@@ -12,8 +12,8 @@ const rowClass = 'flex min-h-14 w-full items-center gap-3 py-3 text-left'
 
 /** Kleines Bild oder Symbol links in einer Zeile. */
 export function RowThumb({ image, children }: { image?: string | null; children?: ReactNode }) {
-  if (image) return <img src={image} alt="" decoding="async" className="size-11 shrink-0 rounded-xl object-cover" />
-  return <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-raised text-ink-secondary [&_svg]:size-5">{children}</span>
+  if (image) return <img src={image} alt="" decoding="async" className="size-11 shrink-0 rounded-[var(--radius-sm)] object-cover" />
+  return <span className="grid size-11 shrink-0 place-items-center rounded-[var(--radius-sm)] bg-surface-raised text-ink-secondary shadow-[inset_0_1px_0_var(--glass-edge)] [&_svg]:size-5">{children}</span>
 }
 
 function RowBody({ title, sub, value, lead, chevron }: { title: ReactNode; sub?: ReactNode; value?: ReactNode; lead?: ReactNode; chevron: ReactNode }) {
@@ -93,7 +93,7 @@ export function Disclosure({ title, sub, value, lead, children, defaultOpen = fa
 export function Stat({ value, label, testId, to }: { value: ReactNode; label: string; testId?: string; to?: string }) {
   const inner = (
     <>
-      <span className="block font-display text-[26px] leading-none font-bold text-ink">{value}</span>
+      <span className="block font-display text-[26px] leading-none font-semibold tabular-nums text-ink">{value}</span>
       <span className="mt-1 block truncate text-[12px] text-ink-secondary">{label}</span>
     </>
   )

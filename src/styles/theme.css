@@ -135,6 +135,7 @@
   --k-gutter: clamp(18px, 5vw, 24px);
   --k-scale: 0.085;
   --k-reflex: transparent;
+  --k-mark: #9ACF61;
 
   /* Hintergrund: ruhiger, durchgehender Lichtverlauf. */
   --atmo:
@@ -238,6 +239,7 @@
     --k-image-ink: #FFFFFF;
     --k-scale: 0.23;
     --k-reflex: rgb(122 62 78 / 0.55);
+  --k-mark: #FFC43D;
     --shadow-hue: 7 10 12;
     --atmo:
       radial-gradient(110% 55% at 80% -8%, rgb(168 154 142 / 0.16), transparent 65%),
@@ -314,6 +316,7 @@
   --k-image-ink: #FFFFFF;
   --k-scale: 0.23;
   --k-reflex: rgb(122 62 78 / 0.55);
+  --k-mark: #FFC43D;
   --shadow-hue: 7 10 12;
   --atmo:
     radial-gradient(110% 55% at 80% -8%, rgb(168 154 142 / 0.16), transparent 65%),
@@ -457,11 +460,11 @@ h1.font-display, h2.font-display { letter-spacing: -0.02em; }
   border-radius: var(--radius-card);
   box-shadow: inset 0 1px 0 var(--glass-edge), var(--elev-1);
 }
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .panel { -webkit-backdrop-filter: blur(var(--k-glass-blur)) saturate(112%); backdrop-filter: blur(var(--k-glass-blur)) saturate(112%); }
-}
+/* Kein backdrop-filter auf .panel: er machte jede Karte zum Bezugsrahmen
+   für fest positionierte Kinder (das Vollbild des Satzes lag dann in der
+   Karte statt über der App). Die Glasur ist halbtransparent genug. */
 @media (prefers-reduced-transparency: reduce) {
-  .panel { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--k-solid); }
+  .panel { background: var(--k-solid); }
 }
 
 .float {
@@ -1146,10 +1149,13 @@ h1.font-display, h2.font-display { letter-spacing: -0.02em; }
 /* Fotokarte (Neugestaltung): Bild füllt die Karte, Text hell unten auf
    einem dunklen Verlauf — gleicher Kontrast hell wie dunkel. */
 .photo-card {
+  /* Breite, angeschnittene Fotofläche (Coach-Foto der Vorlage): Motiv
+     rechts, ruhiger Text links unten auf eigenem Kontrastverlauf; im
+     Dunkeln ein lokaler Bordeaux-Reflex links (--k-reflex). */
   position: relative; overflow: hidden; isolation: isolate;
-  border-radius: 18px; color: #F4FBF8; background: #0E1418;
+  border-radius: var(--radius-card); color: var(--k-image-ink); background: #1F2126;
   display: flex; flex-direction: column; justify-content: flex-end;
-  box-shadow: var(--elev-1);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), var(--elev-2);
 }
 .photo-card__img {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -1157,9 +1163,11 @@ h1.font-display, h2.font-display { letter-spacing: -0.02em; }
 }
 .photo-card::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(0deg, rgba(7, 10, 13, 0.9), rgba(7, 10, 13, 0.25) 65%, rgba(7, 10, 13, 0.1));
+  background:
+    radial-gradient(70% 80% at 0% 30%, var(--k-reflex), transparent 70%),
+    linear-gradient(20deg, rgb(15 17 20 / 0.86) 8%, rgb(15 17 20 / 0.42) 52%, rgb(15 17 20 / 0.04) 82%);
 }
-.photo-card .label-tag { color: #7FE5B5; }
+.photo-card .label-tag { color: rgb(255 255 255 / 0.86); }
 
 /* Der immer dunkle Bereich braucht seinen eigenen Grund und seine Schrift. */
 .scope-dark {
@@ -1169,11 +1177,20 @@ h1.font-display, h2.font-display { letter-spacing: -0.02em; }
 }
 
 /* Kleines Vorschaubild in Listen (Pläne, Tests, Einheiten). */
-.thumb { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; flex-shrink: 0; background: var(--surface-sunken); }
+.thumb { width: 48px; height: 48px; border-radius: var(--radius-sm); object-fit: cover; flex-shrink: 0; background: var(--surface-sunken); }
 
 /* Lupen-Dock (BottomNav): seitlich scrollbar, ohne sichtbaren Balken. */
-.nav-dock { scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
-.nav-dock::-webkit-scrollbar { display: none; }
+.nav-glass {
+  /* Schwebendes Dock (63461/63462): helles bzw. rauchiges Glas, schmale
+     Lichtkante oben, breiter weicher Schatten. Deckend genug, dass Inhalt
+     darunter die Symbole nicht stört. */
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-edge), var(--elev-2);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  backdrop-filter: blur(20px) saturate(120%);
+}
+@media (prefers-reduced-transparency: reduce) { .nav-glass { background: var(--k-solid); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 
 /* ==========================================================================
    Formen des Redesigns (63461/63462): Glas, geschwungene Fokusfläche, Ring,

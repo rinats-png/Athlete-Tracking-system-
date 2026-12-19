@@ -1,7 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { ClipboardList, Dumbbell, Plus, Target, Timer } from 'lucide-react'
+import { CalendarCheck, ClipboardList, Dumbbell, Plus, Target, Timer } from 'lucide-react'
+import { useAppData } from '@/lib/store/AppDataProvider'
 import { planEnabled } from '@/domain/planMode'
 import { openQuickTimer } from '@/lib/quickTimer'
 import { cn } from '@/lib/utils'
@@ -56,9 +57,13 @@ export function ActionOrb({ placement = 'dock' }: { placement?: 'dock' | 'header
     }
   }, [open])
 
+  const { role } = useAppData()
+  // Trainer: der Testtag stand vorher als eigene Position in der Leiste;
+  // seit dem Fünf-Positionen-Dock ist er hier direkt erreichbar.
   const actions = [
     ...(planEnabled() ? [{ key: 'training', icon: Dumbbell, to: '/plan/start' }] : []),
     { key: 'timer', icon: Timer, to: null },
+    ...(role === 'coach' ? [{ key: 'testday', icon: CalendarCheck, to: '/trainer/testtag' }] : []),
     { key: 'test', icon: ClipboardList, to: '/diagnostik' },
     { key: 'result', icon: Target, to: '/tests' },
     { key: 'session', icon: Plus, to: '/diagnostik/neu' },
@@ -76,11 +81,8 @@ export function ActionOrb({ placement = 'dock' }: { placement?: 'dock' | 'header
         header
           ? // Kopfzeile: nur ab lg, dort trägt sie die Navigation.
             'relative hidden lg:block'
-          : // Leiste: auf Höhe der Schiene (84 px über dem sicheren Bereich),
-            // mittig in ihr — nicht über dem Inhalt. Die Schiene ist 84 px
-            // hoch, der Knopf 56 px: 14 px Luft oben und unten.
-            // Spalte rechtsbündig: der Knopf bleibt unter dem Fächer an seinem Platz, auch wenn eine Aktion breiter ist.
-            'fixed right-3 z-50 bottom-[calc(env(safe-area-inset-bottom)+14px)] flex flex-col items-end lg:hidden',
+          : // Dock: mittlere der fünf Positionen (BottomNav); der Fächer öffnet nach oben.
+            'relative flex flex-col items-center lg:hidden',
       )}
     >
       <ul
@@ -90,7 +92,7 @@ export function ActionOrb({ placement = 'dock' }: { placement?: 'dock' | 'header
           'flex flex-col items-end gap-2',
           // Offen liegt der Fächer über dem Inhalt: das ist gewollt und
           // dauert nur, bis man wählt, daneben tippt oder Escape drückt.
-          header ? 'absolute top-full right-0 mt-2 w-max' : 'mb-3',
+          header ? 'absolute top-full right-0 mt-2 w-max' : 'absolute bottom-full left-1/2 mb-4 w-max -translate-x-1/2 items-center',
         )}
       >
         {actions.map((action, i) => (
@@ -130,11 +132,10 @@ export function ActionOrb({ placement = 'dock' }: { placement?: 'dock' | 'header
         aria-controls={menuId}
         aria-label={open ? t('actionOrb.close') : t('actionOrb.open')}
         onClick={() => setOpen((v) => !v)}
+        style={{ background: 'var(--k-action)', color: 'var(--k-action-ink)' }}
         className={cn(
-          'flex items-center justify-center rounded-pill',
-          header ? 'size-11' : 'size-14',
-          'bg-accent text-accent-ink',
-          header ? 'shadow-elev-1' : 'shadow-elev-3',
+          'flex items-center justify-center rounded-pill shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-2)]',
+          header ? 'size-11' : 'size-[54px]',
           'transition-transform duration-[var(--motion-base)] ease-[var(--ease-out)]',
           'active:scale-95',
           open && 'rotate-45',

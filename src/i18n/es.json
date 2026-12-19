@@ -1305,7 +1305,8 @@
     "import": "Importar desde hoja de cálculo",
     "session": "Crear una sesión",
     "training": "Empezar entrenamiento",
-    "timer": "Temporizador"
+    "timer": "Temporizador",
+    "testday": "Jornada de pruebas"
   },
   "spectrum": {
     "higherBetter": "más alto es mejor",

@@ -1305,7 +1305,8 @@
     "import": "Importera från ett kalkylblad",
     "session": "Skapa ett tillfälle",
     "training": "Starta träning",
-    "timer": "Timer"
+    "timer": "Timer",
+    "testday": "Testdag"
   },
   "spectrum": {
     "higherBetter": "högre är bättre",

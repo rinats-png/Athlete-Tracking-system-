@@ -1305,7 +1305,8 @@
     "import": "Importer depuis un tableur",
     "session": "Créer une session",
     "training": "Démarrer l'entraînement",
-    "timer": "Minuteur"
+    "timer": "Minuteur",
+    "testday": "Journée de tests"
   },
   "spectrum": {
     "higherBetter": "plus haut est mieux",

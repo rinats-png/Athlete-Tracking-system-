@@ -226,7 +226,7 @@ test.describe('Zuweisung: Trainer', () => {
 })
 
 test.describe('Trainer: Plan-Tab', () => {
-  test('mit Trainingsbereich hat der Trainer sechs Tabs, Plan an dritter Stelle, und der Hub verlinkt auf das Zuweisen', async ({ page }) => {
+  test('mit Trainingsbereich erreicht der Trainer den Plan über Profil → Mehr, und der Hub verlinkt auf das Zuweisen', async ({ page }) => {
     await signedIn(page, {})
     await openDemo(page)
     await page.evaluate(() => {
@@ -236,10 +236,9 @@ test.describe('Trainer: Plan-Tab', () => {
       localStorage.setItem('kydon.data.v1', JSON.stringify(d))
     })
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    const buttons = page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button')
-    await expect(buttons).toHaveCount(10)
-    await expect(buttons.nth(2)).toHaveAccessibleName('Training')
-    await buttons.nth(2).click()
+    await page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button', { name: 'Profil' }).click()
+    await page.getByTestId('profile-more').getByRole('link').click()
+    await page.locator('main a[href="/plan"]').click()
     await expect(page).toHaveURL(/\/plan$/)
     await expect(page.getByTestId('hub-to-assign')).toBeVisible()
   })

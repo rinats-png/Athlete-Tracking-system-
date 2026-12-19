@@ -1305,7 +1305,8 @@
     "import": "Importer fra regneark",
     "session": "Opprett en økt",
     "training": "Start trening",
-    "timer": "Timer"
+    "timer": "Timer",
+    "testday": "Testdag"
   },
   "spectrum": {
     "higherBetter": "høyere er bedre",

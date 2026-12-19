@@ -194,62 +194,55 @@ async function floatingNav(page: import('@playwright/test').Page) {
 }
 
 test.describe('Schwebende Navigation', () => {
-  test('Lupen-Dock: alle zwölf Bereiche, der aktive steht vergrößert in der Mitte, Antippen holt ihn dorthin', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'no-preference' })
+  test('Dock nach Vorlage: Heute, Leistung, Plus, Ernährung, Profil — Plus in der Mitte, aktiver Eintrag markiert, Antippen wechselt', async ({ page }) => {
     await openDemo(page)
     const nav = await floatingNav(page)
     test.skip(nav == null, 'ab lg trägt die Kopfzeile die Navigation')
 
     const buttons = nav!.getByRole('button')
-    await expect(buttons).toHaveCount(12)
-    // Treffflächen mindestens 44 px und überlappungsfrei (die Lupe vergrößert nur das Bild).
+    await expect(buttons).toHaveCount(5)
+    const names = await buttons.evaluateAll((els) => els.map((el) => el.querySelector('.sr-only')?.textContent ?? el.getAttribute('aria-label')))
+    expect(names).toEqual(['Heute', 'Leistung', 'Schnellaktionen öffnen', 'Fuel', 'Profil'])
+    // Treffflächen mindestens 44 px und überlappungsfrei.
     const boxes = await buttons.evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return [r.left, r.right, r.width, r.height] }))
     for (const [, , w, h] of boxes) expect(Math.min(w, h)).toBeGreaterThanOrEqual(43.5)
     for (let i = 1; i < boxes.length; i++) expect(boxes[i][0] + 0.5).toBeGreaterThanOrEqual(boxes[i - 1][1])
+    // Plus in der Mitte des Docks.
+    const dock = (await page.getByTestId('nav-dock').boundingBox())!
+    const mid = (boxes[2][0] + boxes[2][1]) / 2
+    expect(Math.abs(mid - (dock.x + dock.width / 2)), 'Plus sitzt mittig').toBeLessThan(6)
 
-    const centred = async () =>
-      nav!.evaluate((el) => {
-        const dock = el.querySelector('[data-testid="nav-dock"]')!.getBoundingClientRect()
-        const mid = dock.left + dock.width / 2
-        const btn = [...el.querySelectorAll('button')].find((b) => { const r = b.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - mid) < 4 })
-        return btn ? { label: btn.querySelector('.sr-only')!.textContent, size: btn.querySelector('.nav-dot')!.getBoundingClientRect().width } : null
-      })
-    await expect.poll(async () => (await centred())?.label).toBe('Heute')
-    const big = (await centred())!.size
-    const small = await buttons.nth(5).evaluate((el) => el.querySelector('.nav-dot')!.getBoundingClientRect().width)
-    expect(big, 'die Mitte ist vergrößert').toBeGreaterThan(small + 8)
-
-    // Ein Bereich jenseits des Rands: antippen wählt ihn und holt ihn in die Mitte.
-    await nav!.getByRole('button', { name: 'Tagebuch' }).click()
-    await expect(page).toHaveURL(/tagebuch/)
-    await expect.poll(async () => (await centred())?.label).toBe('Tagebuch')
-    await expect(nav!.getByRole('button', { name: 'Tagebuch' })).toHaveAttribute('aria-current', 'page')
+    await expect(nav!.getByRole('button', { name: 'Heute' })).toHaveAttribute('aria-current', 'page')
+    await nav!.getByRole('button', { name: 'Profil' }).click()
+    await expect(page).toHaveURL(/\/profil$/)
+    await expect(nav!.getByRole('button', { name: 'Profil' })).toHaveAttribute('aria-current', 'page')
+    // Vom Profil direkt zu allen weiteren Bereichen.
+    await page.getByTestId('profile-more').getByRole('link').click()
+    await expect(page).toHaveURL(/\/mehr$/)
+    await expect(nav!.getByRole('button', { name: 'Profil' }), 'Mehr gehört zum Profil').toHaveAttribute('aria-current', 'page')
   })
 
-  test('Wischen: was in der Mitte einrastet, ist gewählt; programmatisches Scrollen wählt nicht', async ({ page }) => {
+  test('was nicht mehr im Dock steht, bleibt erreichbar: Plus führt zur Diagnose, Mehr zu Plan, Tagebuch, Belastung, Gesundheit, Freigaben', async ({ page }) => {
     await openDemo(page)
     const nav = await floatingNav(page)
     test.skip(nav == null, 'ab lg trägt die Kopfzeile die Navigation')
-    const dock = page.getByTestId('nav-dock')
-    // Ohne Berührung: Scrollen allein wechselt die Seite nicht.
-    await dock.evaluate((el) => el.scrollTo({ left: 56 * 2 }))
-    await page.waitForTimeout(400)
-    expect(page.url()).not.toMatch(/plan/)
-    // Mit Berührung (Wischen): Fuel rastet ein und wird gewählt.
-    await dock.dispatchEvent('pointerdown')
-    await dock.evaluate((el) => el.scrollTo({ left: 56 * 4 + 10 }))
-    await expect(page).toHaveURL(/\/fuel$/)
+    await page.getByRole('button', { name: 'Schnellaktionen öffnen' }).click()
+    await page.getByRole('button', { name: 'Test durchführen' }).click()
+    await expect(page).toHaveURL(/\/diagnostik$/)
+    await expect(nav!.locator('[aria-current="page"]'), 'keine falsche Markierung auf fremden Seiten').toHaveCount(0)
+    await page.goto('/mehr', { waitUntil: 'domcontentloaded' })
+    for (const to of ['/tagebuch', '/belastung', '/gesundheit', '/freigaben', '/diagnostik', '/tests']) {
+      await expect(page.locator(`main a[href="${to}"]`), to).toHaveCount(1)
+    }
   })
 
-  test('bei «Bewegung reduzieren» wählt Antippen sofort, ohne Vergrößerung', async ({ page }) => {
+  test('bei «Bewegung reduzieren» wählt Antippen sofort', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await openDemo(page)
     const nav = await floatingNav(page)
     test.skip(nav == null, 'ab lg trägt die Kopfzeile die Navigation')
     await nav!.getByRole('button', { name: 'Leistung' }).click()
     await expect(page).toHaveURL(/performance/, { timeout: 300 })
-    const sizes = await nav!.getByRole('button').evaluateAll((els) => els.map((el) => el.querySelector('.nav-dot')!.getBoundingClientRect().width))
-    expect(Math.max(...sizes) - Math.min(...sizes)).toBeLessThan(1)
   })
 
   test('Ton: standardmäßig an, unter Mehr abschaltbar, bleibt nach dem Neuladen aus', async ({ page }) => {
@@ -283,22 +276,15 @@ test.describe('Action Orb', () => {
     await expect(page.getByRole('button', { name: 'Test durchführen' })).toBeHidden()
   })
 
-  test('er sitzt in der Leiste und verdeckt kein Dock-Symbol', async ({ page }) => {
+  test('er sitzt in der Mitte des Docks, innerhalb der Leiste', async ({ page }) => {
     await openDemo(page)
     const nav = await floatingNav(page)
     test.skip(nav == null, 'ab lg sitzt er in der Kopfzeile')
-
-    const orbBox = await page.getByRole('button', { name: 'Schnellaktionen öffnen' }).boundingBox()
-    const navBox = await nav!.boundingBox()
-    expect(orbBox).toBeTruthy()
-    expect(navBox).toBeTruthy()
-    expect(orbBox!.y, 'der Orb liegt in der Leiste').toBeGreaterThanOrEqual(navBox!.y + navBox!.height - 90)
-    expect(orbBox!.y + orbBox!.height).toBeLessThanOrEqual(navBox!.y + navBox!.height)
-
-    // Was im Dock sichtbar ist, endet vor dem Orb: Symbole, die über den
-    // Rand des Docks hinausscrollen, werden dort abgeschnitten.
+    const orbBox = (await page.getByRole('button', { name: 'Schnellaktionen öffnen' }).boundingBox())!
     const dock = (await page.getByTestId('nav-dock').boundingBox())!
-    expect(dock.x + dock.width, 'das Dock endet vor dem Orb').toBeLessThanOrEqual(orbBox!.x)
+    expect(orbBox.y).toBeGreaterThanOrEqual(dock.y - 1)
+    expect(orbBox.y + orbBox.height).toBeLessThanOrEqual(dock.y + dock.height + 1)
+    expect(Math.abs(orbBox.x + orbBox.width / 2 - (dock.x + dock.width / 2))).toBeLessThan(6)
   })
 
   test('er überdeckt keinen Inhalt der Seite, auch nicht beim Scrollen', async ({ page }) => {
@@ -307,23 +293,18 @@ test.describe('Action Orb', () => {
     test.skip(nav == null, 'ab lg sitzt er in der Kopfzeile, ausserhalb des Inhalts')
     await page.goto('/suche?q=kraft', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('search-screen')).toBeVisible()
-
-    // Unter dem Orb liegt die undurchsichtige Schiene, nie Inhalt: Was beim
-    // Scrollen darunter durchläuft, wird von der Schiene verdeckt, nicht vom Orb.
-    const rail = await nav!.locator('div[aria-hidden]').first().evaluate((e) => getComputedStyle(e).backgroundColor)
-    expect(rail, 'die Schiene ist nicht durchsichtig').not.toMatch(/rgba\(.*,\s*0\)|transparent/)
-    const orb = (await page.getByRole('button', { name: 'Schnellaktionen öffnen' }).boundingBox())!
-    const railBox = (await nav!.locator('div[aria-hidden]').first().boundingBox())!
-    expect(orb.y).toBeGreaterThanOrEqual(railBox.y)
-    expect(orb.y + orb.height).toBeLessThanOrEqual(railBox.y + railBox.height)
-
-    // Ganz unten bleibt Platz: kein Treffer liegt unter Schiene oder Orb.
+    // Das Dock ist deckendes Glas: was darunter durchläuft, stört die Symbole nicht.
+    const bg = await page.getByTestId('nav-dock').evaluate((e) => getComputedStyle(e).backgroundColor)
+    const alpha = Number(bg.match(/rgba?\(([^)]+)\)/)![1].split(',')[3] ?? 1)
+    expect(alpha, 'das Dock ist nicht durchsichtig').toBeGreaterThanOrEqual(0.8)
+    const dock = (await page.getByTestId('nav-dock').boundingBox())!
+    // Ganz unten bleibt Platz: kein Treffer liegt unter dem Dock.
     await page.evaluate(() => window.scrollTo(0, 1e6))
     const last = await page.evaluate(() => {
       const items = [...document.querySelectorAll('main a, main button')].map((e) => e.getBoundingClientRect()).filter((r) => r.height > 0)
       return Math.max(...items.map((r) => r.bottom))
     })
-    expect(last, 'letzter Inhalt endet über der Schiene').toBeLessThanOrEqual(railBox.y)
+    expect(last, 'letzter Inhalt endet über dem Dock').toBeLessThanOrEqual(dock.y)
   })
 })
 
@@ -403,6 +384,8 @@ test('Leiste: jeder Eintrag führt auf seine eigene Adresse, für Athlet und Tra
     const items = dockItemsFor(role)
     for (const item of items) expect(pathForNavKey(item.key), `${role} ${item.key}`).toBe(item.path)
     expect(new Set(items.map((i) => i.path)).size, `${role}: keine Adresse doppelt`).toBe(items.length)
-    expect(items.at(-1)!.path).toBe('/mehr')
+    expect(items).toHaveLength(4)
+    expect(items.at(-1)!.path, 'Profil rechts, mit Zugang zu Mehr').toBe('/profil')
+    expect(items.at(-1)!.alsoMatches).toContain('/mehr')
   }
 })

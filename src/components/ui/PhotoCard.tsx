@@ -27,7 +27,7 @@ export function Segments({ total, done, current, className }: { total: number; d
   return (
     <span className={cn('flex gap-[3px]', className)} aria-hidden>
       {Array.from({ length: total }, (_, i) => (
-        <i key={i} className={cn('h-1 flex-1 rounded-pill', i < done ? 'bg-[#7FE5B5]' : i === current ? 'bg-[#3FBF93]' : 'bg-white/25')} />
+        <i key={i} className={cn('h-1 flex-1 rounded-pill', i < done ? 'bg-[var(--k-ring-3)]' : i === current ? 'bg-[var(--k-ring-1)]' : 'bg-white/25')} />
       ))}
     </span>
   )

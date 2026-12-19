@@ -1305,7 +1305,8 @@
     "import": "Import from a spreadsheet",
     "session": "Create a session",
     "training": "Start training",
-    "timer": "Timer"
+    "timer": "Timer",
+    "testday": "Test day"
   },
   "spectrum": {
     "higherBetter": "higher is better",

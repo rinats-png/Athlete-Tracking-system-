@@ -25,8 +25,8 @@ beide Referenzbilder erneut ansehen, dann die Aufgabenliste unten.
 | # | Schritt | Stand |
 |---|---|---|
 | R0 | Bestand, Werkzeuge, Ausgangsbilder, dieser Wiederanlaufstand | erledigt |
-| R1 | Designsystem: beide Paletten an der Quelle (`src/styles/theme.css`), Schrift, Radien 8/12/16/24/32, Glas, Formen (`src/components/kydon/`) | offen |
-| R2 | Hülle und gemeinsame Bausteine: AppShell, Kopf, Navigation mit 5 Positionen, ActionOrb, ScreenHeader, Panel, PhotoCard, Button, Row, Sheet | offen |
+| R1 | Designsystem: beide Paletten an der Quelle (`src/styles/theme.css`), Schrift, Radien 8/12/16/24/32, Glas, Formen (`src/components/kydon/`) | erledigt (27c48ca) |
+| R2 | Hülle und gemeinsame Bausteine: AppShell, Kopf, Navigation mit 5 Positionen, ActionOrb, ScreenHeader, Panel, PhotoCard, Button, Row, Sheet | erledigt |
 | R3 | Sechs Referenzansichten: Heute, Training (Satz, Pause), Coach (`/woche`) — Hell und Dunkel, Bildvergleich | offen |
 | R4 | Übertragung auf alle 43 Bereiche, Landingpage, Druck | offen |
 | R5 | Abnahme: alle Routen beide Modi, Tests, Tabellen, Bericht | offen |
@@ -40,3 +40,13 @@ beide Referenzbilder erneut ansehen, dann die Aufgabenliste unten.
   (Entwicklungsabhängigkeiten). TokenEconomizer und Serena lassen sich nur beim Start einer neuen
   Claude-Hauptsitzung einhängen (`--plugin-dir` bzw. MCP-Server); der Auftrag schließt eine weitere
   Hauptsitzung aus — nicht eingesetzt. RTK nicht vorhanden.
+- **Navigation (R2):** Dock mit fünf Positionen nach Vorlage — Athlet: Heute, Leistung, Plus, Fuel (Bestecksymbol),
+  Profil; Trainer: Heute, Athleten, Plus, Team, Profil. Plus: Training starten, Timer, (Trainer: Testtag),
+  Test durchführen, Ergebnis eintragen, Termin anlegen. Alles Weitere über Profil → Mehr (`/mehr` enthält jetzt
+  auch Training/Plan, Gesundheit, Peak Week, Freigaben, für Trainer Athleten, Team, Testtag; Messbereiche für alle
+  Rollen). Ab lg trägt die Kopfzeile weiter die volle Navigation. Seiten ohne Dock-Position (z. B. Diagnostik)
+  markieren keine Position.
+- **Kein backdrop-filter auf Karten:** er machte jede Karte zum Bezugsrahmen für `position: fixed` (das Satz-Vollbild
+  lag dann in der Karte). Glaswirkung über halbtransparente Glasur; Weichzeichner nur am Dock und an der Kopfzeile.
+- **Schrift:** `@fontsource-variable/inter` als neue Abhängigkeit (OFL, lokal, nur Latin/Latin-Ext gebündelt) —
+  runde Systemschrift fehlt auf Android/Windows; ohne Inter wäre die Typografie der Vorlage nicht erreichbar.
