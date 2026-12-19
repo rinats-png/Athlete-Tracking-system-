@@ -28,8 +28,8 @@ beide Referenzbilder erneut ansehen, dann die Aufgabenliste unten.
 | R1 | Designsystem: beide Paletten an der Quelle (`src/styles/theme.css`), Schrift, Radien 8/12/16/24/32, Glas, Formen (`src/components/kydon/`) | erledigt (27c48ca) |
 | R2 | Hülle und gemeinsame Bausteine: AppShell, Kopf, Navigation mit 5 Positionen, ActionOrb, ScreenHeader, Panel, PhotoCard, Button, Row, Sheet | erledigt |
 | R3 | Sechs Referenzansichten: Heute, Training (Satz, Pause), Coach (`/woche`) — Hell und Dunkel, Bildvergleich | erledigt — `design/redesign/vergleich-hell.png`, `vergleich-dunkel.png`, Bilder in `nachher/` |
-| R4 | Übertragung auf alle 43 Bereiche, Landingpage, Druck | offen |
-| R5 | Abnahme: alle Routen beide Modi, Tests, Tabellen, Bericht | offen |
+| R4 | Übertragung auf alle 43 Bereiche, Landingpage, Druck | erledigt — vier Gruppen (A Training, B Diagnostik, C Gesundheit/Trainer, D Konto/Landing) in eigenen Worktrees, zusammengeführt; Belege `pruefung/belege-a…d.csv`, Bilder `nachher/a…d/`; Nachzug Designsystem e0c53da |
+| R5 | Abnahme: alle Routen beide Modi, Tests, Tabellen, Bericht | läuft — `mockups/redesign-alle.spec.ts`, Zusammenführung der Belege per Skript |
 
 ## Entscheidungen
 
@@ -61,3 +61,10 @@ beide Referenzbilder erneut ansehen, dann die Aufgabenliste unten.
 - **Coach (R3):** `/woche` mit Segmentleiste (Links zu `/woche`, `/ernaehrung`, `/plan`, `/hinweise`), Wochenbilanz
   (Belastung), belegter Fortschritt, Check-in-Ring, fälliger Test als Fotokarte. Keine Empfehlung erfunden.
 - **Klassenname:** `.k-stage` der Startvorlage ist der Ring-Rahmen; die Vollbildfläche heißt `.k-scene`.
+- **Ebenen (R4):** Die k-Klassen stehen in `@layer components`; Tailwind-Utilities (`fixed`, `rounded-*`)
+  gewinnen an derselben Stelle. `.panel` bleibt außerhalb der Ebenen (Bestand).
+- **Datenfarbe (R4):** Diagramme (Trend, Radar, Orb) zeichnen in `--series-1`, nicht in der Aktionsfarbe
+  (dunkel wäre das Gelb). `panel-ticked` zeichnet keinen Akzentbalken mehr.
+- **Druck dunkel:** bleibt wie bisher dunkel (bestehende, ausdrückliche Entscheidung in `theme.css`); der Bericht
+  weist darauf hin. Nicht geändert, weil das eine Produktentscheidung ist.
+- **Eine Bildmarke:** `src/components/kydon/BrandMark.tsx` für App-Kopf, Anmeldung, Intro, Bestandswahl.
