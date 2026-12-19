@@ -71,8 +71,14 @@ for (const theme of ['light', 'dark'] as const) {
     }
     // Intro-Sequenz — mit Bewegung, sonst endet sie sofort
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'no-preference' })
-    await gate(page, theme, { account: true, intro: true })
-    await page.getByRole('dialog').first().waitFor()
+    await stubAuth(page)
+    await gate(page, theme, { intro: true })
+    await page.evaluate(() => sessionStorage.clear())
+    await page.locator('[data-state="formed"]').waitFor()
+    await page.getByLabel('E-Mail').fill('pruef@baseline.test')
+    await page.getByLabel('Passwort').fill('pruefwort')
+    await page.getByRole('button', { name: 'Anmelden' }).click()
+    await page.getByRole('dialog', { name: 'Einführungssequenz' }).waitFor()
     await page.waitForTimeout(2600)
     await shot(page, '03-intro', theme)
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })

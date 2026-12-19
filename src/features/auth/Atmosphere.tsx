@@ -17,7 +17,7 @@ export function Atmosphere({ className }: { className?: string }) {
   return (
     <div
       aria-hidden
-      className={cn('pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(62vh,520px)] overflow-hidden', className)}
+      className={cn('pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(62vh,520px)] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_62%,transparent)]', className)}
     >
       <svg viewBox="0 0 400 300" preserveAspectRatio="xMaxYMid slice" className="size-full">
         <defs>
@@ -46,7 +46,6 @@ export function Atmosphere({ className }: { className?: string }) {
         <path d="M170 250 L226 204 L254 214 L296 152 L322 116 L340 136 L364 128 L400 168 V300 H170 Z" fill="url(#kd-atmo-ridge)" opacity="0.85" />
         <path d="M322 116 L340 136 L364 128 L400 168 V206 L354 178 L338 158 Z" fill="url(#kd-atmo-lit)" />
       </svg>
-      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-[var(--plane)]" />
     </div>
   )
 }
