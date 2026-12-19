@@ -448,10 +448,12 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         })(),
         kind: list[n].kind,
         doneInPart: list.filter((r) => r.done).length,
-        // Die nächste Übung mit offenen Sätzen (für «Nächste: …» im Vollbild).
-        nextName: (() => {
+        // Die nächste Übung mit offenen Sätzen (für «Als Nächstes» im Vollbild), mit ihrem Bild (A7).
+        ...(() => {
           const after = [...parts.slice(k + 1), ...parts.slice(0, k)].find(({ i: j }) => (rows[j] ?? []).some((r) => !r.done))
-          return after ? current(after.i, after.p).name : null
+          if (!after) return { nextName: null, nextImage: null }
+          const nc = current(after.i, after.p)
+          return { nextName: nc.name, nextImage: exerciseStageImage(nc.id ?? (after.p.type === 'strength' || after.p.type === 'exercise' ? after.p.exerciseKey : null)) }
         })(),
         superset: groups.get(i) ?? null,
         swappable: p.type === 'library_exercise' && exercises != null,
@@ -586,6 +588,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
             step={STEP}
             last={focus.last}
             nextName={focus.nextName}
+            nextImage={focus.nextImage}
             elapsedS={elapsedS}
             onValue={(f, v) => setValue(focus.i, focus.n, f, String(v))}
             onDone={() => tick(focus.i, focus.n, focus.p, true)}

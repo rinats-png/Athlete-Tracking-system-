@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Lock, Unlock, X } from 'lucide-react'
 import { formatClock } from '@/domain/workoutClock'
+import { KydonArc } from '@/components/kydon/KydonFormen'
 import { cn } from '@/lib/utils'
 
 /**
@@ -16,14 +18,28 @@ import { cn } from '@/lib/utils'
  * SPERRE: «Bildschirm sperren» legt eine unsichtbare Fläche über alles; nur
  * Gedrückthalten des Hinweises entsperrt. Gegen Tippen mit Schweiß, Handschuh
  * oder Kreide. Die Uhr läuft dahinter weiter.
+ *
+ * VOLLBILD ÜBER PORTAL: Jede Bühne hängt über `StagePortal` direkt an
+ * `document.body`. So kann kein Vorfahr mit `backdrop-filter`, `transform`
+ * oder `filter` (Glaskarte, Panel) den Bezugsrahmen von `position: fixed`
+ * verschieben — die Bühne deckt immer den ganzen Schirm. React-Ereignisse,
+ * Kontext und Zustand laufen durch das Portal wie zuvor.
+ *
+ * Material und Formen der Bühnen stehen in `src/styles/training.css` (kt-*).
  */
 
-/** Vollbildfläche jeder Bühne: Sand bzw. Graphit des Modus (`.k-scene`), nicht mehr immer dunkel. */
-export const STAGE_SCENE = 'k-scene fixed inset-0 z-[60] isolate flex flex-col px-5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]'
-/** Runde Glastaste der Bühne (Pause, Weiter, +10 s, Runde) — Größe setzt der Aufrufer. */
-export const STAGE_BTN = 'grid place-items-center rounded-full border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)] disabled:opacity-40'
+/** Hängt eine Vollbild-Bühne an `document.body` (siehe oben). */
+export function StagePortal({ children }: { children: ReactNode }) {
+  if (typeof document === 'undefined') return <>{children}</>
+  return createPortal(children, document.body)
+}
+
+/** Vollbildfläche jeder Bühne: Sand bzw. Graphit des Modus (`.k-scene`), dazu Lichtquelle und Welle (`.kt-scene`). */
+export const STAGE_SCENE = 'k-scene kt-scene fixed inset-0 z-[60] isolate flex flex-col overflow-y-auto overscroll-contain px-5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]'
+/** Runde Glastaste der Bühne (Pause, Weiter, +10 s, Runde) — Größe setzt der Aufrufer; Material `.kt-btn`. */
+export const STAGE_BTN = 'kt-btn grid place-items-center rounded-full text-ink disabled:opacity-40'
 /** «Beenden – gedrückt halten»: ruhige Glaskante, abgesetzt von der Aktion. */
-export const STAGE_HOLD = 'mt-4 min-h-12 w-full rounded-pill border border-glass-border bg-glass text-[15px] font-medium text-ink-secondary'
+export const STAGE_HOLD = 'kt-hold mt-4 min-h-12 w-full rounded-pill text-[15px] font-medium text-ink-secondary'
 
 /** Im Querformat auf flachen Schirmen (Telefon quer) ausblenden. */
 export const LAND_HIDE = '[@media(orientation:landscape)_and_(max-height:540px)]:hidden'
@@ -92,18 +108,21 @@ export function LockLayer({ onUnlock }: { onUnlock: () => void }) {
   const { t } = useTranslation()
   return (
     <div className="fixed inset-0 z-[85] flex items-end justify-center px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]" data-testid="stage-lock" onPointerDown={(e) => e.stopPropagation()}>
-      <HoldButton onDone={onUnlock} testId="stage-unlock" className="flex min-h-13 w-full max-w-md items-center justify-center rounded-pill border border-glass-border bg-glass-strong px-5 text-[15px] font-semibold text-ink shadow-[var(--elev-2)] backdrop-blur">
+      <HoldButton onDone={onUnlock} testId="stage-unlock" className="kt-btn flex min-h-13 w-full max-w-md items-center justify-center rounded-pill px-5 text-[15px] font-semibold text-ink">
         <span className="inline-flex items-center gap-2"><Lock size={16} aria-hidden />{t('stage.locked')}</span>
       </HoldButton>
     </div>
   )
 }
 
+/** Runde Kopfzeilentaste der Bühne (Zurück, Sperre) wie in der Vorlage. */
+export const STAGE_ICON = 'kt-btn grid size-11 shrink-0 place-items-center rounded-full text-ink'
+
 /** Knopf «Bildschirm sperren» für die Kopfzeile der Bühne. */
 export function LockButton({ onLock }: { onLock: () => void }) {
   const { t } = useTranslation()
   return (
-    <button type="button" onClick={onLock} aria-label={t('stage.lock')} data-testid="stage-lock-btn" className="grid size-11 place-items-center rounded-full border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)]">
+    <button type="button" onClick={onLock} aria-label={t('stage.lock')} data-testid="stage-lock-btn" className={STAGE_ICON}>
       <Unlock size={18} aria-hidden />
     </button>
   )
@@ -125,10 +144,17 @@ export function Segments({ total, done, current, className }: { total: number; d
  * Gesamtzeit der Einheit (docs/training-starten.md, A5): in jedem Vollbild
  * oben mittig, feste Lage und Größe — zwischen ✕ und Sperre der Kopfzeile.
  */
-export function StageTotal({ seconds, testId = 'stage-total' }: { seconds: number; testId?: string }) {
+export function StageTotal({ seconds, testId = 'stage-total', compact = false }: { seconds: number; testId?: string; compact?: boolean }) {
   const { t } = useTranslation()
+  // Kompakt: in der Unterzeile der Kopfzeile, ohne eigene Glasfläche.
+  if (compact) return (
+    <span data-testid={testId} className="readout font-semibold tabular-nums text-ink">
+      <span className="sr-only">{t('stage.total')} </span>
+      {formatClock(seconds)}
+    </span>
+  )
   return (
-    <p data-testid={testId} className="readout inline-flex h-10 min-w-[5.5rem] items-center justify-center gap-1 rounded-pill border border-glass-border bg-glass-strong px-3.5 text-[20px] leading-none font-semibold tabular-nums text-ink shadow-[inset_0_1px_0_var(--glass-edge)]">
+    <p data-testid={testId} className="kt-pill readout inline-flex h-10 min-w-[5.5rem] items-center justify-center gap-1 rounded-pill px-3.5 text-[20px] leading-none font-semibold tabular-nums text-ink">
       <span className="sr-only">{t('stage.total')} </span>
       {formatClock(seconds)}
     </p>
@@ -137,7 +163,7 @@ export function StageTotal({ seconds, testId = 'stage-total' }: { seconds: numbe
 
 /** Kopfzeile jeder Bühne: links ✕, mittig die Gesamtzeit, rechts die Sperre. */
 export function StageHeader({ onClose, closeLabel, closeTestId, elapsedS, onLock, totalTestId }: { onClose: (() => void) | string; closeLabel: string; closeTestId?: string; elapsedS: number | null; onLock: () => void; totalTestId?: string }) {
-  const cls = 'grid size-11 shrink-0 place-items-center rounded-full border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)]'
+  const cls = STAGE_ICON
   return (
     <div className="relative z-10 grid grid-cols-[2.75rem_1fr_2.75rem] items-center gap-2">
       {typeof onClose === 'string' ? (
@@ -154,7 +180,7 @@ export function StageHeader({ onClose, closeLabel, closeTestId, elapsedS, onLock
 /** Kleine Kennzahl unter der großen Uhr. */
 export function StageChip({ value, label, testId }: { value: string; label: string; testId?: string }) {
   return (
-    <div className="k-glass flex-1 rounded-[var(--radius-md)] px-3 py-2 text-center" data-testid={testId}>
+    <div className="kt-chip flex-1 px-3 py-2 text-center" data-testid={testId}>
       <p className="readout text-[24px] leading-none font-semibold">{value}</p>
       <p className="mt-1 text-[12.5px] text-ink-secondary">{label}</p>
     </div>
@@ -176,6 +202,42 @@ export function StageBackdrop({ image, phase = null }: { image: string | null; p
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10" data-glow={glow ? phase : undefined}>
       {image && <img src={image} alt="" decoding="async" className="size-full object-cover opacity-[0.09] grayscale [mask-image:linear-gradient(180deg,#000,transparent_62%)]" />}
       {glow && <div className="absolute inset-0" style={{ background: `radial-gradient(120% 55% at 50% 104%, color-mix(in oklab, ${glow} 24%, transparent), transparent 72%)` }} />}
+    </div>
+  )
+}
+
+/**
+ * Ring der Bühne mit Glasscheibe (`.kt-ring`): Bogen nur mit echtem Anteil
+ * (erledigte/gesamte Sätze, verbleibende/gesamte Pause oder Phase). Ohne
+ * bekanntes Ganzes (`fraction` null) bleibt allein die runde Glasfläche —
+ * keine Spur, kein Bogen, keine Fortschrittsaussage. Bedienelemente legt der
+ * Aufrufer über `controls` in die Ecken (`kt-at-start`, `kt-at-end`) oder an
+ * den unteren Rand der Scheibe (`kt-at-bottom`).
+ */
+export function StageRing({ fraction, children, controls, className }: { fraction: number | null; children: ReactNode; controls?: ReactNode; className?: string }) {
+  const open = fraction == null || !Number.isFinite(fraction)
+  return (
+    <div className={cn('k-stage-ring kt-ring', className)} data-open={open ? '' : undefined}>
+      <KydonArc fraction={open ? null : fraction} variant="timer" dot />
+      <div className="kt-face">{children}</div>
+      {controls}
+    </div>
+  )
+}
+
+/**
+ * Vorschau «Als Nächstes»: kleine geschwungene Karte mit Bild. Nur Anzeige,
+ * keine Taste (die Bühnen haben höchstens sechs Bedienelemente). Langer Name
+ * höchstens zwei Zeilen; der volle Name steht im `title` und im Text.
+ */
+export function StageNext({ label, name, image, testId, nameTestId, className }: { label: string; name: string; image?: string | null; testId?: string; nameTestId?: string; className?: string }) {
+  return (
+    <div className={cn('kt-next', className)} data-testid={testId}>
+      {image && <img src={image} alt="" decoding="async" className="kt-photo kt-next-img" />}
+      <div className="min-w-0 flex-1">
+        <p className="text-[12.5px] leading-tight text-ink-secondary">{label}</p>
+        <p className="mt-0.5 line-clamp-2 text-[16px] leading-snug font-semibold text-ink hyphens-auto [overflow-wrap:break-word]" title={name} data-testid={nameTestId}>{name}</p>
+      </div>
     </div>
   )
 }

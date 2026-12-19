@@ -12,12 +12,11 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { announce, cueCount, cueDone, cueRest, cueWarn, cueWork, setVoiceEnabled, unlockCues, voiceEnabled } from '@/lib/workoutCues'
 import { useLocale } from '@/features/shared/useLocale'
 import { cn } from '@/lib/utils'
-import { KydonArc } from '@/components/kydon/KydonFormen'
 import { readActiveWorkout } from '@/lib/activeWorkout'
 import { useWorkoutSession } from './useWorkoutSession'
 import { WorkoutConflict } from './WorkoutConflict'
 import { FinishSheet, type ResultField } from './FinishSheet'
-import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, STAGE_BTN, STAGE_HOLD, STAGE_SCENE, StageBackdrop, type StagePhase, StageChip, StageHeader } from './Stage'
+import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, STAGE_BTN, STAGE_HOLD, STAGE_SCENE, StageBackdrop, type StagePhase, StageChip, StageHeader, StagePortal, StageRing } from './Stage'
 import { PunchCounter } from './PunchCounter'
 import type { SummaryState } from './WorkoutSummaryScreen'
 
@@ -217,61 +216,57 @@ export function ClockScreen() {
   const then = !state || state.done || !active ? null : state.phase?.kind === 'work' && active.restS > 0 && state.round < active.rounds ? t('stage.thenRest', { time: formatClock(active.restS) }) : state.phase?.kind === 'rest' || state.phase?.kind === 'prep' ? t('stage.thenWork', { time: formatClock(active.workS) }) : null
   // «+10 s»: die laufende Phase verlängern, nie über ihren Anfang hinaus.
   const rewindMs = state?.phase ? Math.min(10_000, Math.max(0, (elapsed - state.phase.startS) * 1000)) : 0
+  const headline = `${run.workout.title}${state && !state.done ? ` · ${t('stage.left', { time: formatClock(Math.max(0, state.totalS - state.elapsedS)) })}` : ''}`
   return (
+    <StagePortal>
     <div data-testid="clock-run" data-phase={state?.done ? 'done' : state?.warn ? 'warn' : state?.phase?.kind} onPointerDown={() => unlockCues()} className={STAGE_SCENE}>
       <StageBackdrop image={clockImage(data?.preset)} phase={paused ? null : phaseOf(state)} />
       {/* Kopf (A5/A6): ✕, Gesamtzeit oben mittig, Sperre. Ton und Stimme stellt man vor dem Start bzw. unter Mehr → Einstellungen. */}
       <StageHeader onClose="/plan" closeLabel={t('workout.minimize')} elapsedS={elapsed} totalTestId="clock-elapsed" onLock={() => setLocked(true)} />
-      <p className={cn('mt-2 truncate text-center text-[14px] text-ink-secondary', LAND_HIDE)}>{run.workout.title}{state && !state.done ? ` · ${t('stage.left', { time: formatClock(Math.max(0, state.totalS - state.elapsedS)) })}` : ''}</p>
+      <p className={cn('mt-2 line-clamp-2 text-center text-[14px] leading-snug text-ink-secondary hyphens-auto [overflow-wrap:break-word]', LAND_HIDE)} title={headline}>{headline}</p>
       {active && active.kind !== 'amrap' && <Segments className={cn('mt-3', LAND_HIDE)} total={active.rounds} done={state?.done ? active.rounds : Math.max(0, (state?.round ?? 1) - 1)} current={state && state.phase?.kind !== 'prep' && !state.done ? state.round - 1 : null} />}
-      {/* Freier Ring der Vorlage: Anteil der verbleibenden Phase (Dauer bekannt), Endpunkt folgt dem Wert. */}
-      <div className="k-stage-ring my-auto">
-        <KydonArc fraction={state?.phase && !state.done && state.phase.durationS > 0 ? Math.min(1, state.remainingS / state.phase.durationS) : null} variant="timer" dot />
-        {(!state?.phase || state.done) && <span aria-hidden className="absolute inset-[2.8%] rounded-full border-[5px] border-[var(--k-track)]" />}
-        <div className="flex flex-col items-center text-center">
-          <p className={cn('text-[20px] leading-none font-semibold', state?.warn ? 'text-[var(--warning)]' : 'text-accent-text')} data-testid="clock-phase">{phaseLabel}</p>
-          <p className={cn('k-value mt-2 text-ink', LAND_BIG)} data-testid="clock-time" aria-live="off">
-            {formatClock(state?.done ? 0 : (state?.remainingS ?? 0))}
-          </p>
-          {state?.warn && <p className="mt-1 text-[15px] font-semibold text-[var(--warning)]">{t('workout.clock.lastSeconds', { count: active?.warnS ?? 10 })}</p>}
-          {paused && <p className="mt-1 text-[15px] font-semibold text-ink-secondary" data-testid="clock-paused">{t('workout.paused')}</p>}
-          {then && !paused && <p className={cn('mt-1 text-[15px] text-ink-secondary', LAND_HIDE)} data-testid="clock-then">{then}</p>}
-        </div>
-      </div>
-      <div className={cn('flex gap-2', LAND_HIDE)}>
+      {/* Ring: Anteil der verbleibenden Phase (Dauer bekannt), Endpunkt folgt dem Wert; ohne Phase nur die Glasscheibe.
+          Bedienung im Ringfeld: +10 s links unten, Pause am Fuß der Scheibe, Weiter rechts unten. */}
+      <StageRing
+        fraction={state?.phase && !state.done && state.phase.durationS > 0 ? Math.min(1, state.remainingS / state.phase.durationS) : null}
+        className={cn('my-auto shrink-0', !state?.done && 'kt-ring-lift')}
+        controls={state?.done ? null : <>
+          <button type="button" onClick={() => run.rewind(rewindMs)} disabled={rewindMs <= 0} aria-label={t('stage.plus10')} data-testid="clock-rewind" className={cn(STAGE_BTN, 'kt-at-start size-14 text-[13px] font-semibold', LAND_HIDE)}><span className="flex flex-col items-center leading-none"><RotateCcw size={15} aria-hidden /><span className="mt-1">+10 s</span></span></button>
+          <button type="button" onClick={() => (paused ? run.resume() : run.pause())} aria-label={paused ? t('workout.resume') : t('workout.pause')} data-testid="clock-pause" className={cn(STAGE_BTN, 'kt-at-bottom size-[4.5rem]', LAND_HIDE)}>
+            {paused ? <Play size={30} fill="currentColor" aria-hidden /> : <Pause size={30} fill="currentColor" aria-hidden />}
+          </button>
+          {/* AMRAP hat eine Phase — «Weiter» hiesse beenden; die Ecke bleibt frei (höchstens sechs Bedienelemente). */}
+          {active?.kind !== 'amrap' && <button type="button" onClick={skip} aria-label={t('workout.clock.skip')} data-testid="clock-skip" className={cn(STAGE_BTN, 'kt-at-end size-14', LAND_HIDE)}><SkipForward size={22} aria-hidden /></button>}
+        </>}
+      >
+        <p className={cn('text-[19px] leading-tight font-semibold', state?.warn ? 'text-[var(--warning)]' : 'text-accent-text')} data-testid="clock-phase">{phaseLabel}</p>
+        <p className={cn('k-value mt-2 text-ink', LAND_BIG)} data-testid="clock-time" aria-live="off">
+          {formatClock(state?.done ? 0 : (state?.remainingS ?? 0))}
+        </p>
+        {state?.warn && <p className="mt-1 text-[14px] font-semibold text-[var(--warning)]">{t('workout.clock.lastSeconds', { count: active?.warnS ?? 10 })}</p>}
+        {paused && <p className="mt-1 text-[14px] font-semibold text-ink-secondary" data-testid="clock-paused">{t('workout.paused')}</p>}
+        {then && !paused && <p className={cn('mt-1 text-[14px] text-ink-secondary', LAND_HIDE)} data-testid="clock-then">{then}</p>}
+      </StageRing>
+      <div className={cn('mt-4 flex shrink-0 gap-2', LAND_HIDE)}>
         {active && active.kind !== 'amrap' && <StageChip value={`${Math.min(active.rounds, Math.max(state?.round ?? 0, roundsDone))}/${active.rounds}`} label={t('stage.round')} testId="clock-chip-round" />}
         {active?.kind === 'amrap' && <StageChip value={String(data?.amrapRounds ?? 0)} label={t('stage.rounds')} testId="clock-chip-round" />}
         {punches > 0 && <StageChip value={String(punches)} label={t('stage.punches')} />}
       </div>
-      <div className={cn('mt-2 grid grid-cols-2 gap-2.5', LAND_HIDE)}>
+      <div className={cn('mt-2 grid shrink-0 grid-cols-2 gap-2.5', LAND_HIDE)}>
         {active?.kind === 'amrap' && !state?.done && (
-          <button type="button" onClick={() => data && run.setData({ ...data, amrapRounds: data.amrapRounds + 1 })} data-testid="clock-amrap-round" className="k-glass col-span-2 min-h-16 rounded-[var(--radius-md)] text-[18px] font-semibold text-ink">
+          <button type="button" onClick={() => data && run.setData({ ...data, amrapRounds: data.amrapRounds + 1 })} data-testid="clock-amrap-round" className="kt-chip col-span-2 min-h-16 text-[18px] font-semibold text-ink">
             {t('workout.clock.amrapTap', { n: data?.amrapRounds ?? 0 })}
           </button>
         )}
         {planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'preview' && data && <PunchCounter running={!paused && !state?.done && state?.phase?.kind === 'work'} round={state?.round ?? 0} counts={data.punches} onCount={(round, n) => { const punches = [...data.punches]; punches[round] = n; run.setData({ ...data, punches }) }} />}
       </div>
-      <div className={cn('mt-4', LAND_HIDE)}>
-        {state?.done ? (
-          <button type="button" onClick={() => setFinishing(true)} data-testid="clock-finish" className="k-action min-h-16 w-full text-[18px] font-semibold">{t('workout.finish')}</button>
+      <div className={cn('mt-2 shrink-0', LAND_HIDE)}>
+        {state?.done || paused ? (
+          <button type="button" onClick={() => setFinishing(true)} data-testid="clock-finish" className="k-action mt-2 min-h-14 w-full text-[17px] font-semibold">{t('workout.finish')}</button>
         ) : (
-          <>
-            <div className="flex items-center justify-between px-4">
-              <button type="button" onClick={() => run.rewind(rewindMs)} disabled={rewindMs <= 0} aria-label={t('stage.plus10')} data-testid="clock-rewind" className={cn(STAGE_BTN, 'size-16 text-[14px] font-semibold')}><span className="flex flex-col items-center leading-none"><RotateCcw size={16} aria-hidden /><span className="mt-1">+10 s</span></span></button>
-              <button type="button" onClick={() => (paused ? run.resume() : run.pause())} aria-label={paused ? t('workout.resume') : t('workout.pause')} data-testid="clock-pause" className={cn(STAGE_BTN, 'size-24')}>
-                {paused ? <Play size={34} aria-hidden /> : <Pause size={34} aria-hidden />}
-              </button>
-              {/* AMRAP hat eine Phase — «Weiter» hiesse beenden; der Platz bleibt frei (höchstens sechs Bedienelemente). */}
-              {active?.kind === 'amrap' ? <span className="size-16" /> : <button type="button" onClick={skip} aria-label={t('workout.clock.skip')} data-testid="clock-skip" className={cn(STAGE_BTN, 'size-16')}><SkipForward size={22} aria-hidden /></button>}
-            </div>
-            {paused ? (
-              <button type="button" onClick={() => setFinishing(true)} data-testid="clock-finish" className="k-action mt-4 min-h-14 w-full text-[17px] font-semibold">{t('workout.finish')}</button>
-            ) : (
-              <HoldButton onDone={() => { run.pause(); setFinishing(true) }} testId="clock-finish-hold" className={STAGE_HOLD}>
-                {t('stage.holdToFinish')}
-              </HoldButton>
-            )}
-          </>
+          <HoldButton onDone={() => { run.pause(); setFinishing(true) }} testId="clock-finish-hold" className={STAGE_HOLD}>
+            {t('stage.holdToFinish')}
+          </HoldButton>
         )}
       </div>
       {locked && <LockLayer onUnlock={() => setLocked(false)} />}
@@ -288,6 +283,7 @@ export function ClockScreen() {
         />
       )}
     </div>
+    </StagePortal>
   )
 }
 

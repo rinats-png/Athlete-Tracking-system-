@@ -12,6 +12,8 @@ import { createRoot } from 'react-dom/client'
 // tatsächlich benutzten Schnitte im Latin-Subset.
 import './styles/fonts.css'
 import './styles/theme.css'
+// Trainingsbühnen (R6): Material und Formen von Ring, Übungskarte, Vorschau.
+import './styles/training.css'
 import { i18nReady } from './i18n'
 import { setupPwaUpdates } from './lib/pwaUpdate'
 import { installErrorCapture } from './lib/errorCapture'

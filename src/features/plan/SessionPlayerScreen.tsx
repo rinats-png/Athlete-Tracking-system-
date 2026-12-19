@@ -6,7 +6,7 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { InfoNote } from '@/components/ui/InfoNote'
 import { sessionImage } from '@/data/visuals'
 import { Maximize2, Pause as PauseIcon, Play, SkipForward, Timer, X } from 'lucide-react'
-import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, STAGE_BTN, STAGE_HOLD, STAGE_SCENE, StageBackdrop, StageHeader } from '@/features/workout/Stage'
+import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, STAGE_BTN, STAGE_HOLD, STAGE_SCENE, StageBackdrop, StageHeader, StagePortal } from '@/features/workout/Stage'
 import { KydonArc } from '@/components/kydon/KydonFormen'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { findOpenOccurrence, openOccurrencesOn } from '@/domain/trainingBlock'
@@ -429,15 +429,15 @@ export function SessionPlayerScreen() {
             </div>
           )}
           {steps.length > 0 && stage && (
+            <StagePortal>
             <div data-testid="player-stage" data-phase={current?.kind ?? 'done'} className={STAGE_SCENE}>
               <StageBackdrop image={sessionImage(session)} phase={finished ? 'done' : !running ? null : current?.kind === 'work' ? (remaining <= 5 ? 'warn' : 'work') : 'rest'} />
               <StageHeader onClose={() => setStage(false)} closeLabel={t('stage.toCard')} closeTestId="player-stage-close" elapsedS={run.workout ? run.elapsedS : null} totalTestId="player-stage-total" onLock={() => setLocked(true)} />
               <p className={`mt-2 truncate text-center text-[14px] text-ink-secondary ${LAND_HIDE}`}>{sessionName(session, t)} · {t('player.stepOf', { step: step + 1, of: steps.length })}</p>
               {current && <Segments className={`mt-3 ${LAND_HIDE}`} total={current.of} done={current.kind === 'rest' ? current.index : current.index - 1} current={current.kind === 'work' ? current.index - 1 : null} />}
               {/* Freier Ring der Vorlage: Anteil der verbleibenden Stufe (Dauer bekannt). */}
-              <div className="k-stage-ring my-auto">
+              <div className="k-stage-ring kt-ring my-auto" data-open={finished || !current ? '' : undefined}>
                 <KydonArc fraction={!finished && current && current.seconds > 0 ? Math.min(1, remaining / current.seconds) : null} variant="timer" dot />
-                {(finished || !current) && <span aria-hidden className="absolute inset-[2.8%] rounded-full border-[5px] border-[var(--k-track)]" />}
                 <div className="flex flex-col items-center px-6 text-center">
                   <p className="text-[20px] leading-tight font-semibold text-accent-text">{finished ? t('player.allDone') : current ? t(current.kind === 'work' ? 'player.work' : 'player.rest', { index: current.index, of: current.of }) : ''}</p>
                   <p className={`k-value mt-2 text-ink ${LAND_BIG}`} aria-live="off" data-testid="player-clock">{mmss(remaining)}</p>
@@ -463,6 +463,7 @@ export function SessionPlayerScreen() {
               </div>
               {locked && <LockLayer onUnlock={() => setLocked(false)} />}
             </div>
+            </StagePortal>
           )}
         </div>
       </Panel>

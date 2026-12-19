@@ -25,13 +25,13 @@ export function KydonArc({ fraction, variant = 'timer', dot = false }: {
   const id = useKey()
   if (fraction == null || !Number.isFinite(fraction)) return null
   const p = Math.min(1, Math.max(0, fraction))
-  const width = variant === 'timer' ? 5.6 : 7
+  if (variant === 'timer') return <TimerArc id={id} p={p} dot={dot} />
+  const width = 7
   const angle = 2 * Math.PI * p
   const yellow = variant === 'nutrition'
-  const green = variant === 'activity'
-  const first = yellow ? 'var(--k-signal-note)' : green ? 'var(--k-green)' : 'var(--k-ring-1)'
-  const middle = yellow ? 'var(--k-signal-note)' : green ? 'var(--k-halo)' : 'var(--k-ring-2)'
-  const last = green || yellow ? 'var(--k-green)' : 'var(--k-ring-3)'
+  const first = yellow ? 'var(--k-signal-note)' : 'var(--k-green)'
+  const middle = yellow ? 'var(--k-signal-note)' : 'var(--k-halo)'
+  const last = 'var(--k-green)'
   return (
     <svg className="k-ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
       <defs>
@@ -52,6 +52,88 @@ export function KydonArc({ fraction, variant = 'timer', dot = false }: {
         strokeLinecap="round" />}
       {dot && p>0 && p<1 && <circle cx={50+45*Math.sin(angle)} cy={50-45*Math.cos(angle)}
         r="4.65" fill={'url(#'+id+'-end)'} stroke="var(--glass-edge)" strokeWidth=".42" />}
+    </svg>
+  )
+}
+
+/** Punkt auf dem Kreis (Mitte 50/50, Radius r) beim Winkel a, 0 = oben, im Uhrzeigersinn. */
+const onCircle = (r: number, a: number) => [50 + r * Math.sin(a), 50 - r * Math.cos(a)] as const
+/** Kreisbogen von a0 nach a1 (a1 − a0 < π). */
+const arcPath = (r: number, a0: number, a1: number) => {
+  const [x0, y0] = onCircle(r, a0)
+  const [x1, y1] = onCircle(r, a1)
+  return `M${x0.toFixed(3)} ${y0.toFixed(3)}A${r} ${r} 0 0 1 ${x1.toFixed(3)} ${y1.toFixed(3)}`
+}
+/** Ganzer Bogen als ein Pfad (für Schatten und Glanz), auch über 180°. */
+const sweepPath = (r: number, a0: number, a1: number) => {
+  const [x0, y0] = onCircle(r, a0)
+  const [x1, y1] = onCircle(r, a1)
+  const large = a1 - a0 > Math.PI ? 1 : 0
+  return `M${x0.toFixed(3)} ${y0.toFixed(3)}A${r} ${r} 0 ${large} 1 ${x1.toFixed(3)} ${y1.toFixed(3)}`
+}
+
+/**
+ * Ring der Trainingsbühnen (63461/63462): vertiefte Spur mit Innen- und
+ * Außenkante, darauf der Bogen mit Farbverlauf entlang seiner Länge (vom
+ * Anfang zur Endmarke), schmaler Glanz an der lichtzugewandten Seite, ein
+ * flacher Schatten darunter und als Endmarke ein kleiner Lichtpunkt.
+ * Farben aus den Rollen --k-ring-1…3 (theme.css), Material aus --kt-*
+ * (training.css). Kein Weichzeichner, kein Leuchten — nur Verlauf und Kante.
+ */
+function TimerArc({ id, p, dot }: { id: string; p: number; dot: boolean }) {
+  const r = 45
+  const w = 5.6
+  const end = 2 * Math.PI * p
+  // Verlauf entlang des Bogens: kurze Abschnitte, Farbe aus der Lage im Bogen.
+  const n = p > 0 ? Math.max(2, Math.ceil(72 * p)) : 0
+  const color = (t: number) => t < 0.5
+    ? `color-mix(in oklab, var(--k-ring-1) ${Math.round((1 - t * 2) * 100)}%, var(--k-ring-2))`
+    : `color-mix(in oklab, var(--k-ring-2) ${Math.round((2 - t * 2) * 100)}%, var(--k-ring-3))`
+  const seg = Array.from({ length: n }, (_, i) => {
+    const a0 = (end * i) / n
+    // Abschnitte überlappen minimal, damit keine Fugen entstehen.
+    const a1 = Math.min(end, (end * (i + 1)) / n + (i < n - 1 ? 0.012 : 0))
+    return { d: arcPath(r, a0, a1), c: color((i + 0.5) / n) }
+  })
+  const full = p >= 1
+  const [ex, ey] = onCircle(r, end)
+  return (
+    <svg className="k-ring kt-arc" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <defs>
+        {/* Glanz: oben links hell, nach unten rechts auslaufend (Lichtquelle oben links). */}
+        <linearGradient id={id + '-sheen'} gradientUnits="userSpaceOnUse" x1="18" y1="6" x2="82" y2="94">
+          <stop stopColor="var(--kt-sheen)" />
+          <stop offset=".55" stopColor="var(--kt-sheen)" stopOpacity=".35" />
+          <stop offset="1" stopColor="var(--kt-sheen)" stopOpacity="0" />
+        </linearGradient>
+        <radialGradient id={id + '-end'} cx=".34" cy=".28" r=".8">
+          <stop stopColor="var(--kt-dot-core)" />
+          <stop offset=".45" stopColor="var(--kt-dot-mid)" />
+          <stop offset="1" stopColor="var(--k-ring-3)" />
+        </radialGradient>
+      </defs>
+      {/* Spur als flache Rinne: Grund, dunkle Innenkante, helle Außenkante. */}
+      <circle data-track="" cx="50" cy="50" r={r} fill="none" stroke="var(--kt-track)" strokeWidth={w} />
+      <circle data-deco="" cx="50" cy="50" r={r - w / 2 + 0.3} fill="none" stroke="var(--kt-groove-in)" strokeWidth=".6" />
+      <circle data-deco="" cx="50" cy="50" r={r + w / 2 - 0.3} fill="none" stroke="var(--kt-groove-out)" strokeWidth=".6" />
+      {n > 0 && <>
+        {/* Flacher Schatten unter dem Bogen: räumliche Lage ohne Filter. */}
+        {full
+          ? <circle data-deco="" cx="50" cy="51.2" r={r} fill="none" stroke="var(--kt-arc-shadow)" strokeWidth={w + 1.2} />
+          : <path data-deco="" d={sweepPath(r, 0, end)} transform="translate(0 1.2)" fill="none" stroke="var(--kt-arc-shadow)" strokeWidth={w + 1.2} strokeLinecap="round" />}
+        {/* Anfangskappe rund, in der Anfangsfarbe. */}
+        {!full && <circle data-arc="" cx="50" cy={50 - r} r={w / 2} style={{ fill: 'var(--k-ring-1)' }} />}
+        {seg.map((s, i) => <path key={i} data-arc="" d={s.d} fill="none" strokeWidth={w} style={{ stroke: s.c }} />)}
+        {/* Glanzkante an der Außenseite. */}
+        {end > 0.08 && <path data-deco="" d={sweepPath(r + w * 0.24, 0.04, full ? 2 * Math.PI - 0.002 : end - 0.04)} fill="none" stroke={'url(#' + id + '-sheen)'} strokeWidth={w * 0.26} strokeLinecap="round" style={{ opacity: 'var(--kt-sheen-o)' }} />}
+        {!full && !dot && <circle data-arc="" cx={ex} cy={ey} r={w / 2} style={{ fill: 'var(--k-ring-3)' }} />}
+        {dot && !full && <>
+          {/* Lichtpunkt: kleiner Hof, Kugel mit Glanz oben links, feine Kante. */}
+          <circle data-deco="" cx={ex} cy={ey} r={w * 1.02} style={{ fill: 'var(--k-ring-3)', opacity: 'var(--kt-dot-halo)' }} />
+          <circle cx={ex} cy={ey} r={w * 0.8} fill={'url(#' + id + '-end)'} stroke="var(--kt-dot-edge)" strokeWidth=".45" />
+          <circle data-deco="" cx={ex - w * 0.24} cy={ey - w * 0.26} r={w * 0.2} fill="var(--kt-dot-core)" opacity=".85" />
+        </>}
+      </>}
     </svg>
   )
 }
