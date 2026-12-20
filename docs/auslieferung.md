@@ -22,7 +22,14 @@ fertigen Build; es wird nichts kompiliert.
 
 Die Sicherheits- und Cache-Regeln liegen bewusst in `_headers` **im Paket**
 und nicht nur in `netlify.toml`: beim Drag-and-drop-Deploy wird die
-`netlify.toml` nicht ausgewertet, die `_headers` schon.
+`netlify.toml` nicht ausgewertet, die `_headers` schon. Dasselbe gilt für die
+Variablen aus `[build.environment]`: das Paket trägt die Schalter der Maschine,
+die es gebaut hat.
+
+Ob `_headers` und `_redirects` mit dem Bau zusammenpassen (CSP, Permissions-Policy,
+Service Worker, Kamera, Videos, Offline), prüft lokal
+`scripts/auslieferungspruefung.sh` — Aufbau und Befunde in
+[r12/auslieferungspruefung.md](r12/auslieferungspruefung.md).
 
 ## Eigene Domain: kydon.app
 

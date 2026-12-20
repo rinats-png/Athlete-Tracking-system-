@@ -53,6 +53,7 @@ Stand und Belege: `docs/redesign.md` (Aufgaben R0–R10, Abschnitte «Abnahme»,
 | R12.16 T2-4: fällt die GPU erst während des Zählens aus, bleibt die kaputte Erkennung (~120 MB) bis zum Neuladen | geht an R12.19e |
 | Akku- und Wärmemessung auf dem Pixel 10 Pro XL (Ablauf `docs/r12/echtgeraete-pruefmodus.md` §5c) | Betreiber am Gerät |
 | Inhaltsrichtlinie `media-src 'self' blob:` (R12.16 T2-3) ist im Repo nachgezogen; wirksam erst mit der nächsten Auslieferung | Auslieferung zurückgestellt |
+| R12.19h Auslieferungsprüfung (`docs/r12/auslieferungspruefung.md`, Start `scripts/auslieferungspruefung.sh`): Erkennungslaufzeit und Modelle liegen ohne Fassung ein Jahr im Zwischenspeicher (B2) — vor dem nächsten Modell- oder Bibliothekswechsel lösen; fehlendes Teilpaket kommt als HTML mit `immutable` (B3, Vorschlag `_redirects`) | Entscheidung Koordinator |
 | R13: reale Datensätze, automatisierte Validierung, hybride Erkennung (`docs/r13/status.md`, Auftrag `docs/r13/auftrag.md`, Werkzeug-Nachtrag `docs/r13/nachtrag-werkzeuge.md`) | in Arbeit: Beschaffung, Pipeline, Recherche, Werkzeuge laufen parallel zu R12.19 |
 | Querformat-Telefon: Abläufe prüfen dort den Blickmodus und bedienen hochkant (R12.0); fehlende Bedienmöglichkeiten quer | Entscheidung A18 (zurückgestellt) |
 | R12.13 Freigaben neuer Pakete/Modelle (F1 tasks-vision 1.5.0, F2 `heavy` nur Dateianalyse, F3 mp4box + WebCodecs, F4 onnxruntime-web + RTMPose) | Rückfrage beim Betreiber (keine neuen Bibliotheken ohne Rückfrage); Begründung und Messplan `docs/r12/technologievergleich.md` §9–§10 |
