@@ -1,0 +1,50 @@
+{
+  "schema": "kydon.testsperre.aufteilung.v1",
+  "stand": "2026-12-20",
+  "hinweis": "Einzige Quelle der Datensatzaufteilung (Entwicklung / Kalibrierung / Test) auf Personen- und Dateiebene. Gelesen ausschließlich von lib/testsperre.mjs. Regeln werden gegen den Pfad relativ zum Datensatzordner geprüft. Gesperrte Gruppen (test, gemischt, unbekannt) haben Vorrang vor Freigabegruppen. Datensätze ohne Eintrag sind gesperrt. Änderungen nur mit Commit und Protokollvermerk.",
+  "freigabegruppen": ["entwicklung", "kalibrierung"],
+  "sperrgruppen": ["test", "gemischt", "unbekannt"],
+  "datensaetze": {
+    "B-mydeadlift": {
+      "standard": "unbekannt",
+      "regeln": [
+        { "gruppe": "test", "personen": ["S04", "S07"], "grund": "Offizielle Testgruppe (Personen S04, S07; 60 Videos) bis zur Endauswertung gesperrt" },
+        { "gruppe": "entwicklung", "personen": ["S01", "S02", "S03", "S05", "S06"], "grund": "Offizielle Entwicklungsgruppe (131 Videos)" },
+        { "gruppe": "gemischt", "dateien": ["Extracted_keypoints.csv"], "grund": "Tabelle enthält Zeilen beider Gruppen (Spalte Split); Lesen gesperrt, bis eine zeilengefilterte Entwicklungsdatei freigegeben ist" }
+      ]
+    },
+    "A-multiview-fitness": {
+      "standard": "unbekannt",
+      "regeln": [],
+      "hinweis": "Testgruppe A ist vorzeitig ausgewertet (keine unabhängige Endbewertung). Die Personenliste ist nicht dokumentiert; bis zur Dokumentation ist der gesamte Datensatz gesperrt."
+    },
+    "C-squat-3d-keypoints": { "standard": "entwicklung", "regeln": [], "hinweis": "Keine Testgruppe dokumentiert (Stand 20.12.2026)." },
+    "D-dual-mocap": { "standard": "entwicklung", "regeln": [], "hinweis": "Keine Testgruppe dokumentiert (Stand 20.12.2026)." },
+    "E-running-posture": { "standard": "entwicklung", "regeln": [], "hinweis": "Keine Testgruppe dokumentiert (Stand 20.12.2026)." },
+    "F-ui-prmd": {
+      "standard": "unbekannt",
+      "regeln": [
+        { "gruppe": "test", "muster": "(?<![0-9])0?(5|6|10)(?![0-9])", "grund": "Testgruppe F05/F06/F10 (Muster vorläufig: gegen reale Dateinamen zu prüfen; bis dahin ist F insgesamt gesperrt)" }
+      ]
+    },
+    "G-gatech-lowerlimb": { "standard": "entwicklung", "regeln": [], "hinweis": "Keine Testgruppe dokumentiert (Stand 20.12.2026)." },
+    "K-footnet": { "standard": "entwicklung", "regeln": [], "hinweis": "Keine Testgruppe dokumentiert (Stand 20.12.2026). Pickle-Dateien werden nicht geladen." },
+    "M-fatigue-squat": {
+      "standard": "unbekannt",
+      "regeln": [
+        { "gruppe": "test", "personen": ["S01", "S06", "S08"], "grund": "Ermüdungs-Testgruppe (S01, S06, S08) bis zur Endauswertung gesperrt" }
+      ],
+      "hinweis": "Entwicklungs- und Kalibrierungspersonen sind hier nicht dokumentiert; bis dahin ist der Datensatz gesperrt."
+    },
+    "N-arkit-vicon": { "standard": "unbekannt", "regeln": [], "hinweis": "Testgruppe N: Personenliste nicht dokumentiert; Datensatz gesperrt." },
+    "O-dvj-vr": { "standard": "entwicklung", "regeln": [], "hinweis": "Keine Testgruppe dokumentiert (Stand 20.12.2026). participant log.xlsx nie lesen (Gesundheitsangaben)." },
+    "P-freemocap-validation": { "standard": "unbekannt", "regeln": [], "hinweis": "Testgruppe P: Personenliste nicht dokumentiert; Datensatz gesperrt." },
+    "Q-sana-landmarks": { "standard": "entwicklung", "regeln": [], "hinweis": "Keine Testgruppe dokumentiert. Reine MediaPipe-Ausgabe, keine Referenz." }
+  },
+  "ergebnisse": {
+    "standard": "entwicklung",
+    "regeln": [
+      { "gruppe": "test", "muster": "(^|[-_/.])(endtest|test)([-_./]|$)", "grund": "Ergebnisse der Testgruppe: nur mit Testfreigabe lesbar" }
+    ]
+  }
+}

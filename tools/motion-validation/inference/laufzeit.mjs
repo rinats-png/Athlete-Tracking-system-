@@ -36,6 +36,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { performance } from 'node:perf_hooks'
 import { argumente, DATEN, dateienUnter, ERGEBNISSE, fortschritt, leseJson, MANIFESTE, ordner, protokolliereFehler, quellHash, schreibeJson, sha256Datei, sha256Text, WURZEL } from '../lib/gemeinsam.mjs'
 import { seitenAuftrag, waehle } from '../lib/auswahl.mjs'
+import { Testsperre } from '../lib/testsperre.mjs'
 import { videoMeta } from '../importers/formate.mjs'
 import { benchmarkKonfig, kopiereMediapipe, zusatzModell } from './vite.config.mjs'
 
@@ -145,6 +146,12 @@ export async function lauf(eingabe) {
     const w = waehle(manifest, { endtest: arg.endtest === true, nur: arg.nur ? String(arg.nur).split(',') : null, limit: arg.limit ? Number(arg.limit) : null })
     eintraege = w.auswahl
     gesperrt = w.gesperrt
+  }
+  // Zentrale Testsperre: jede Datei wird vor der Erkennung freigegeben oder der Lauf bricht ab.
+  // Ein Einzelvideo (--video) hat keine Aufteilung und gilt daher als gesperrt.
+  const sperre = new Testsperre({ werkzeug: `laufzeit-${schritt}`, endtest: arg.endtest === true })
+  for (const e of eintraege) {
+    sperre.freigeben(arg.video ? '_einzeln' : ds, e.rel ?? path.basename(e.datei ?? e.id), { manifestGruppe: e.gruppe ?? null, sha256Manifest: e.sha256 ?? null, grund: `${schritt}` })
   }
   const ausgabe = ordner(path.join(arg.ausgabe ?? ERGEBNISSE, ds))
   const fehlerDatei = path.join(ausgabe, '_fehler.jsonl')

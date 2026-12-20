@@ -15,6 +15,7 @@ import path from 'node:path'
 import { readFileSync } from 'node:fs'
 import { ERGEBNISSE, leseJson, MANIFESTE } from '../lib/gemeinsam.mjs'
 import { waehle } from '../lib/auswahl.mjs'
+import { Testsperre } from '../lib/testsperre.mjs'
 import { csvIndex } from '../importers/mydeadlift.mjs'
 
 const median = (xs) => {
@@ -59,6 +60,8 @@ export function auswerten({ endtest = false } = {}) {
   const manifest = leseJson(path.join(MANIFESTE, 'mydeadlift.json'))
   if (!manifest) throw new Error('Manifest mydeadlift fehlt')
   const { auswahl, gesperrt } = waehle(manifest, { endtest })
+  // Gemischte Tabelle: nur mit Freigabe lesbar (lib/aufteilung.json); sonst bricht die Auswertung ab.
+  if (manifest.csv) new Testsperre({ werkzeug: 'statistik-mydeadlift', endtest }).freigeben('B-mydeadlift', `raw/${manifest.csv}`, { grund: 'Auswertung' })
   const csv = manifest.csv ? csvIndex(readFileSync(path.join(manifest.wurzel, manifest.csv), 'utf8')).idx : new Map()
   const videos = []
   for (const e of auswahl) {

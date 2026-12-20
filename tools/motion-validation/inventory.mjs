@@ -12,6 +12,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, extname, join, relative } from 'node:path'
 import { args, DATEN_DIR, ladeQuellen, leseJson, MANIFEST_REPO_DIR, schreibeJson, zeit } from './lib/common.mjs'
 import { SPEZIAL } from './inventory-spezial.mjs'
+import { Testsperre } from './lib/testsperre.mjs'
 
 const A = args()
 export const VIDEO_ENDUNGEN = new Set(['.mp4', '.mov', '.avi', '.webm', '.mkv', '.m4v'])
@@ -179,10 +180,12 @@ async function main() {
   const bytes = dateien.reduce((s, p) => s + statSync(p).size, 0)
 
   const alleVideos = dateien.filter((p) => VIDEO_ENDUNGEN.has(extname(p).toLowerCase()))
-  // Gesperrte Testgruppen (quellen.json → sperre.muster) werden VOR dem Öffnen ausgeschlossen:
-  // kein ffprobe, kein Fingerabdruck, keine Bildauszüge – nur Dateigröße und SHA-256 aus dem Manifest.
-  const sperre = ladeQuellen().quellen.find((q) => q.kennung === kennung)?.sperre
-  const gesperrt = (p) => Boolean(sperre && new RegExp(sperre.muster).test(basename(p)))
+  // Zentrale Testsperre (lib/testsperre.mjs, Aufteilung in lib/aufteilung.json): gesperrte Dateien
+  // werden VOR dem Öffnen ausgeschlossen – kein ffprobe, kein Fingerabdruck, keine Bildauszüge.
+  // Nur Dateigröße und SHA-256 aus dem Manifest bleiben.
+  const sperre = new Testsperre({ werkzeug: 'inventar' })
+  const sperreQuelle = ladeQuellen().quellen.find((q) => q.kennung === kennung)?.sperre
+  const gesperrt = (p) => !sperre.entscheide(kennung, rel(p)).erlaubt || Boolean(sperreQuelle && new RegExp(sperreQuelle.muster).test(basename(p)))
   const videos = alleVideos.filter((p) => !gesperrt(p))
   const n = Number(A.parallel ?? 3)
   let fertig = 0
@@ -190,6 +193,7 @@ async function main() {
   const cachePfad = join(dir, 'inventar-cache.json')
   const cache = leseJson(cachePfad, {})
   const videoInfos = await parallel(videos, n, async (p) => {
+    sperre.freigeben(kennung, rel(p), { sha256Manifest: null, grund: 'Bestandsaufnahme' })
     const st = statSync(p)
     const schluessel = `${rel(p)}|${st.size}|${st.mtimeMs}`
     if (cache[schluessel] && (A['ohne-fingerabdruck'] || cache[schluessel].fingerabdruck)) { fertig++; return cache[schluessel] }
@@ -209,6 +213,7 @@ async function main() {
   })
   schreibeJson(cachePfad, cache)
   const gesperrtInfos = alleVideos.filter(gesperrt).map((p) => ({ pfad: rel(p), groesse: statSync(p).size, gesperrt: true }))
+  sperre.protokolliere({ ereignis: 'suche', kennung, datei: null, gruppe: null, grund: `Bestandsaufnahme: ${videos.length} Videos freigegeben, ${gesperrtInfos.length} gesperrt (nicht geöffnet)` })
 
   // SHA-256 aus dem Manifest bzw. Entpackliste übernehmen (bereits berechnet).
   const shaNach = new Map()
@@ -248,7 +253,7 @@ async function main() {
     videos: {
       anzahl: alleVideos.length,
       gesperrt: gesperrtInfos.length,
-      gesperrtRegel: sperre ? `${sperre.grund} – nicht geöffnet (kein ffprobe, kein Fingerabdruck); Kennzahlen unten nur über ${videos.length} Videos` : undefined,
+      gesperrtRegel: `Testsperre (lib/aufteilung.json) – nicht geöffnet (kein ffprobe, kein Fingerabdruck); Kennzahlen unten nur über ${videos.length} Videos`,
       fehler: videoInfos.filter((v) => v.fehler).length,
       aufloesung: verteilung(videoInfos.map((v) => `${v.anzeigeBreite}x${v.anzeigeHoehe}`)),
       aufloesungGespeichert: verteilung(videoInfos.map((v) => `${v.breite}x${v.hoehe}${v.drehung ? ` rot${v.drehung}` : ''}`)),
