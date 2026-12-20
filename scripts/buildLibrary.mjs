@@ -59,10 +59,15 @@ for (const c of corrections) {
  */
 const seedCorrections = JSON.parse(readFileSync(join(src, 'kydon_program_seed_korrekturen.json'), 'utf8')).corrections
 for (const c of seedCorrections) {
-  const r = seed.method_rules.find((x) => x.rule_id === c.rule_id)
-  if (!r) throw new Error(`Seed-Korrektur ${c.nr}: Regel ${c.rule_id} fehlt`)
-  if (['rule_id', 'method_id', 'review_status'].includes(c.field) || !(c.field in r)) throw new Error(`Seed-Korrektur ${c.nr}: Feld ${c.field} unzulässig`)
-  if (JSON.stringify(r[c.field]) !== JSON.stringify(c.from)) throw new Error(`Seed-Korrektur ${c.nr} ${c.rule_id}.${c.field}: alter Wert passt nicht`)
+  // Ziel: eine Methodenregel (`rule_id`) oder ein Test des Katalogs (`test_id`,
+  // R12.15 M1). Für Tests sind nur die Literaturangaben änderbar.
+  const isTest = c.test_id != null
+  const r = isTest ? seed.test_catalog.find((x) => x.test_id === c.test_id) : seed.method_rules.find((x) => x.rule_id === c.rule_id)
+  const id = isTest ? c.test_id : c.rule_id
+  if (!r) throw new Error(`Seed-Korrektur ${c.nr}: ${isTest ? 'Test' : 'Regel'} ${id} fehlt`)
+  const allowed = isTest ? ['typical_error'].includes(c.field) : !['rule_id', 'method_id', 'review_status'].includes(c.field)
+  if (!allowed || !(c.field in r)) throw new Error(`Seed-Korrektur ${c.nr}: Feld ${c.field} unzulässig`)
+  if (JSON.stringify(r[c.field]) !== JSON.stringify(c.from)) throw new Error(`Seed-Korrektur ${c.nr} ${id}.${c.field}: alter Wert passt nicht`)
   r[c.field] = c.to
 }
 

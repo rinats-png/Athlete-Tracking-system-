@@ -93,7 +93,7 @@ Texten).
 
 - **Daneben:** `measurement_error_note` je Test (z. B. «Wetter, Wind und Pacing verzerren ~1–2 %») steht ohne eigene Quelle direkt darüber; gleiche Frage.
 - **Wirkung:** nur Anzeige; die Bewertung von Veränderungen nutzt diese Werte nicht (sie läuft über die eigene Streuung).
-- **Nicht geändert:** Werte und Texte stehen in 8 Sprachen im Plandetail; welche bleiben, ist eine fachliche Entscheidung.
+- **Stand nach der Zusammenführung (Koordinator, Regel 6):** Bis zur Entscheidung sind alle 10 `typical_error` über die Seed-Korrekturen 28–37 (`content/library/kydon_program_seed_korrekturen.json`) auf `null` gesetzt; das Plandetail zeigt die Zeile nicht mehr. Die Rohquelle und die Übersetzungen bleiben unverändert. Wiederherstellen: die Korrektur löschen oder `to` mit geprüfter Quelle füllen. Die Zeile «Messfehler-Hinweis» (`measurement_error_note`) bleibt sichtbar und ist Teil dieses Bogens.
 - **Kleinste regelkonforme Lösung (Vorschlag):** Zeitläufe auf Hopkins 2001 umstellen (Quelle ändern, Wert bleibt); RM-Tests auf Grgic 2020 mit «Median-CV 4,2 % (1RM)»; für die übrigen sechs `typical_error` auf `null` setzen, bis eine Quelle vorliegt (das Plandetail blendet die Zeile dann aus). `fulltext_checked` für alle auf `false`.
 
 **Entscheidung:** ☐ freigegeben ☐ abgelehnt ☐ ändern  

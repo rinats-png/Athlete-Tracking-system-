@@ -27,7 +27,7 @@ import type { StoredActivity, StoredDiaryEntry, StoredMeal } from '../src/lib/st
 const lib = new URL('../src/data/library/', import.meta.url)
 const index = JSON.parse(readFileSync(new URL('programIndex.json', lib), 'utf8')) as ProgramIndex
 const seedKorr = JSON.parse(readFileSync(new URL('../content/library/kydon_program_seed_korrekturen.json', import.meta.url), 'utf8')) as {
-  corrections: { nr: number; rule_id: string; field: string; from: unknown; to: unknown; grund: string }[]
+  corrections: { nr: number; rule_id: string; test_id?: string; field: string; from: unknown; to: unknown; grund: string }[]
 }
 const exerciseSources = readdirSync(lib.pathname + 'exerciseTexts').flatMap((f) =>
   Object.entries(JSON.parse(readFileSync(new URL(`exerciseTexts/${f}`, lib), 'utf8')) as Record<string, { sources: { label: string; url: string }[] }>).flatMap(([id, x]) =>
@@ -67,11 +67,20 @@ test.describe('Quellen der Trainingsbibliothek (R12.15)', () => {
   test('jede Seed-Korrektur ist im Bau angekommen; keine berührt Prüfstatus oder Kennung (Regel 11)', () => {
     expect(seedKorr.corrections.length).toBeGreaterThan(0)
     for (const c of seedKorr.corrections) {
-      expect(['review_status', 'rule_id', 'method_id'], `${c.nr}`).not.toContain(c.field)
-      expect((rule(c.rule_id) as unknown as Record<string, unknown>)[c.field], `${c.nr} ${c.rule_id}.${c.field}`).toEqual(c.to)
+      expect(['review_status', 'rule_id', 'method_id', 'test_id'], `${c.nr}`).not.toContain(c.field)
+      const ziel = c.test_id ? index.tests.find((x) => x.test_id === c.test_id) : rule(c.rule_id)
+      expect((ziel as unknown as Record<string, unknown>)[c.field], `${c.nr} ${c.test_id ?? c.rule_id}.${c.field}`).toEqual(c.to)
       expect(c.grund.length, `${c.nr}: Begründung`).toBeGreaterThan(20)
     }
     for (const r of index.methodRules) expect(r.review_status, r.rule_id).toBe('DRAFT_UNREVIEWED')
+  })
+
+  test('M1: kein «typischer Messfehler (Literatur)» ohne tragende Quelle — bis zur Entscheidung ausgeblendet (Regel 6)', () => {
+    // Hopkins 2000 ist eine Methodenarbeit; testspezifische Werte stehen dort nicht.
+    for (const x of index.tests) expect(x.typical_error ?? null, x.test_id).toBeNull()
+    const m1 = seedKorr.corrections.filter((c) => c.test_id && c.field === 'typical_error')
+    expect(m1.length).toBe(10)
+    for (const c of m1) expect((c.from as { source_ref: { doi: string } }).source_ref.doi).toBe('10.2165/00007256-200030010-00001')
   })
 
   test('neu eingetragene Quellen: DOI-Form, eindeutig je Regel, Volltext NICHT als geprüft ausgegeben', () => {
