@@ -1,0 +1,44 @@
+{
+ "node": "v22.23.5",
+ "fps": 30,
+ "seconds": 60,
+ "bufferS": 20,
+ "repeat": 5,
+ "frameBudgetMs": 33.333,
+ "satz": {
+  "frames": 1801,
+  "reps": 23,
+  "repFeatures": 23,
+  "maxBufferFrames": 82,
+  "sampleJsonBytes": 1226,
+  "collectorMs": {
+   "median": 0.003,
+   "p95": 0.006,
+   "p99": 0.582,
+   "max": 5.721
+  },
+  "counterMs": {
+   "median": 0.02,
+   "p95": 0.041,
+   "max": 5.324
+  }
+ },
+ "ohne": {
+  "frames": 1800,
+  "reps": 0,
+  "repFeatures": 0,
+  "maxBufferFrames": 601,
+  "sampleJsonBytes": 1228,
+  "collectorMs": {
+   "median": 0.006,
+   "p95": 0.013,
+   "p99": 0.039,
+   "max": 0.731
+  },
+  "counterMs": {
+   "median": 0.018,
+   "p95": 0.025,
+   "max": 1.176
+  }
+ }
+}

@@ -1,6 +1,15 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
+import path from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { expect, test } from '@playwright/test'
 import { openDemo } from './helpers'
+
+/**
+ * Gebaute Bausteine des geprüften Baus: `KYDON_DIST` (scripts/pruefbau.sh),
+ * sonst `dist` — wie playwright.config.ts. Vorher immer `dist/assets/`: ein
+ * Lauf gegen einen eigenen Bau prüfte die Grössen eines anderen (R12.16 V4).
+ */
+const ASSETS = pathToFileURL(path.resolve(fileURLToPath(new URL('../', import.meta.url)), process.env.KYDON_DIST ?? 'dist', 'assets') + path.sep)
 
 /**
  * Was beim ersten Aufruf über die Leitung geht, entscheidet darüber, ob die
@@ -29,7 +38,7 @@ test.describe('Auslieferung', () => {
     // Und kein ausgelieferter Baustein hat die Grössenordnung einer solchen
     // Bibliothek. Die Sprachdateien (Kern und Zusatzteil) und das Hauptpaket
     // sind die Ausnahmen.
-    const dir = new URL('../dist/assets/', import.meta.url)
+    const dir = ASSETS
     const gross = readdirSync(dir)
       .filter((f) => f.endsWith('.js') && !/^(index|de|en|da|es|fr|nb|nl|sv)(\.extra)?-/.test(f))
       .filter((f) => statSync(new URL(f, dir)).size > 200 * 1024)
@@ -178,7 +187,7 @@ test.describe("Grösse des Startpakets", () => {
   const BUDGET_KB = 1500;
 
   test(`das Hauptpaket bleibt unter ${BUDGET_KB} KB`, () => {
-    const dir = new URL("../dist/assets/", import.meta.url);
+    const dir = ASSETS;
     const entry = readdirSync(dir).find((f) => /^index-.*\.js$/.test(f));
     expect(entry, "kein gebautes Hauptpaket gefunden").toBeTruthy();
     const kb = statSync(new URL(entry!, dir)).size / 1024;
@@ -186,7 +195,7 @@ test.describe("Grösse des Startpakets", () => {
   });
 
   test("die zweite Sprache liegt in einem eigenen Paket", () => {
-    const dir = new URL("../dist/assets/", import.meta.url);
+    const dir = ASSETS;
     const files = readdirSync(dir);
     expect(files.some((f) => /^en-.*\.js$/.test(f)), "en.json wird nicht mehr mitgeliefert").toBe(true);
   });

@@ -5659,6 +5659,32 @@
       "failed": "Mätning inte möjlig: {{message}}",
       "cancel": "Avbryt mätning",
       "starting": "Kamera och igenkänning laddas …"
+    },
+    "energy": {
+      "title": "Batteri och värme",
+      "intro": "Batterinivå, CPU-belastning och bildfrekvens över tid – över flera videoanalyser eller en lång kamerasession. Bara det webbläsaren erbjuder; saknas något står det ”inte tillgängligt”. Stannar på den här enheten.",
+      "record": "Registrera batteri och värme",
+      "recordHint": "Batterinivå vid start och slut, CPU-belastning och bildfrekvens per 10 s – bara där webbläsaren erbjuder det.",
+      "start": "Starta mätning",
+      "stop": "Avsluta mätning",
+      "running": "Mätningen pågår sedan {{time}}. Använd nu videoanalyser eller kameran och avsluta här efteråt.",
+      "session": "Mätning · {{time}}",
+      "duration": "Varaktighet",
+      "battery": "Batteri (start → slut)",
+      "batteryValue": "{{start}} → {{end}}",
+      "charging": "laddar",
+      "notCharging": "laddar inte",
+      "pressure": "CPU-belastning",
+      "stateAt": "{{s}} s {{state}}",
+      "state": {
+        "nominal": "normal",
+        "fair": "måttlig",
+        "serious": "hög",
+        "critical": "kritisk"
+      },
+      "fps": "Igenkänningar/s per {{s}} s",
+      "proc": "Igenkänning (ms) per {{s}} s",
+      "unavailable": "inte tillgängligt"
     }
   },
   "jump": {

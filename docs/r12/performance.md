@@ -1,4 +1,6 @@
-# R12.16 – Produktqualität und dauerhafte Leistungsfähigkeit, Teil 1
+# R12.16 – Produktqualität und dauerhafte Leistungsfähigkeit, Teil 1 und 2
+
+Teil 2 (Kamera, Erkennung, Akku und Wärme): [Abschnitt 11](#11-teil-2-kamera-erkennung-akku-und-wärme).
 
 Stand: 20.12.2026, Zweig `worktree-agent-ad319dc2f8d653f62` (Basis
 `kydon-redesign` 9aa7b79). Bezug ist der R11-Endstand 0f588f4 (R11.13),
@@ -383,16 +385,20 @@ Behebungen: **8/8 bestanden**. Letzte Läufe am Endstand (`--workers=2`):
 | Nr. | Punkt | Warum offen |
 |---|---|---|
 | V1 | **Worker für das Lauf-Fehlerband** (`errorBandForVideo`, `errorBandFrontal`). Reine Fachlogik in `src/domain`, ohne DOM — passt in einen Modul-Worker (`new Worker(new URL(…), { type: 'module' })`, Vite kann das ohne Zusatz). Nimmt die restlichen 200–650 ms-Stücke aus dem Hauptfaden. | Kein Worker-Muster im Bestand; neue Bauart → Freigabe des Koordinators. |
-| V2 | `JumpFrameEditor.tsx:53–80`: tippt man «weiter», während ein Bild noch gesucht wird, bricht die alte Ladeschleife ab (`alive = false`) und die neue startet nicht (`busy` noch gesetzt). **Das gezeigte Bild bleibt beim vorigen Index stehen**, die Bildnummer zeigt den neuen — eine Marke kann so auf ein anderes Bild gesetzt werden als das gezeigte. Kein Leck, ein Messfehler-Risiko. | Gehört R12.12; Behebung klein (Schleife an «eingebaut» statt an `alive` binden), braucht einen Prüffall mit schnellem Tippen. |
+| V2 | `JumpFrameEditor.tsx:53–80`: tippt man «weiter», während ein Bild noch gesucht wird, bricht die alte Ladeschleife ab (`alive = false`) und die neue startet nicht (`busy` noch gesetzt). **Das gezeigte Bild bleibt beim vorigen Index stehen**, die Bildnummer zeigt den neuen — eine Marke kann so auf ein anderes Bild gesetzt werden als das gezeigte. Kein Leck, ein Messfehler-Risiko. | **Erledigt in Teil 2** (§11.2), mit Prüffall. |
 | V3 | Erkennungs-Einzelstücke beim Verlassen schliessen oder behalten (Abschnitt 4.4). Die Zeitachse über mehrere Videos (Nr. 1) gehört eigentlich in `lib/pose.ts` selbst. | Kamera-Paket (`lib/pose.ts`). |
-| V4 | `tests/loading.spec.ts` liest das Budget aus dem festen `dist/assets/`, nicht aus `KYDON_DIST`. Am eigenen Prüfbau prüft der Fall damit womöglich einen fremden oder alten Bau. | Fremder Prüffall; Hinweis an R12.0. |
+| V4 | `tests/loading.spec.ts` liest das Budget aus dem festen `dist/assets/`, nicht aus `KYDON_DIST`. Am eigenen Prüfbau prüft der Fall damit womöglich einen fremden oder alten Bau. | **Erledigt in Teil 2** (§11.2). |
 | V5 | Vorabspeicher lädt alle Bewegungs-Teilpakete (130 KB gz) bei jeder Installation (Abschnitt 2.1). | Abwägung «ohne Netz» gegen Datenvolumen; Betreiberentscheidung. |
-| V6 | **Gescheiterter Modellabruf** (Nr. 8): in `lib/pose.ts` das Modell zuerst selbst holen (`fetch` über den Laufzeit-Cache) und als `modelAssetBuffer` übergeben. Scheitert der Abruf, entsteht gar keine Erkennungs-Instanz. Scheitert danach die Erzeugung (GPU), die halbe Instanz mit `close()` abbauen, bevor der CPU-Rückfall startet. Prüffall: Sprung mit gesperrter Modelladresse × 3, Intervalle und Listener bleiben gleich. | Kamera-Paket (`lib/pose.ts`). |
-| V7 | `jumpRun.ts:42` meldet seinen Abbruch-Hörer am Signal nicht ab. Ohne Wirkung, weil jede Analyse ein eigenes Signal hat, das mit ihr verfällt; der Ordnung halber beim nächsten Eingriff mitnehmen. | Gehört R12.12; zu klein für einen eigenen Eingriff. |
+| V6 | **Gescheiterter Modellabruf** (Nr. 8): in `lib/pose.ts` das Modell zuerst selbst holen (`fetch` über den Laufzeit-Cache) und als `modelAssetBuffer` übergeben. Scheitert der Abruf, entsteht gar keine Erkennungs-Instanz. Scheitert danach die Erzeugung (GPU), die halbe Instanz mit `close()` abbauen, bevor der CPU-Rückfall startet. Prüffall: Sprung mit gesperrter Modelladresse × 3, Intervalle und Listener bleiben gleich. | **Erledigt in Teil 2** (§11.2, Nr. 8). |
+| V7 | `jumpRun.ts:42` meldet seinen Abbruch-Hörer am Signal nicht ab. Ohne Wirkung, weil jede Analyse ein eigenes Signal hat, das mit ihr verfällt; der Ordnung halber beim nächsten Eingriff mitnehmen. | **Erledigt in Teil 2** (§11.2). |
 
 ## 10. Teil 2 nach Kamera und Welle 2
 
-Erst sinnvoll, wenn das Kamera-Paket und Welle 2 (Schema 49) stehen:
+Erst sinnvoll, wenn das Kamera-Paket und Welle 2 (Schema 49) stehen.
+Stand nach Teil 2 (§11): 1 und 2 erledigt im Prüfaufbau mit künstlicher
+Kamera (Zähler und RSS je Runde in §11.1; echte Kamera auf dem Telefon
+offen); 5 hat das Werkzeug, die Messung auf dem Telefon ist offen; 3, 4
+und 6 offen.
 
 1. **Kamera öffnen und schliessen × N** mit der echten Kamera und mit dem
    künstlichen Gerät: Spuren «live» nach dem Schliessen, rAF/Bild-Rückrufe
@@ -408,3 +414,223 @@ Erst sinnvoll, wenn das Kamera-Paket und Welle 2 (Schema 49) stehen:
    10 min Kamerazählung, 5 Videoanalysen hintereinander, Band bei 240 B/s;
    Akkuverlauf, Gerätetemperatur, Drosselung der Bildrate.
 6. Nach V1 (Worker): Band erneut im Browser und auf dem Telefon messen.
+
+## 11. Teil 2: Kamera, Erkennung, Akku und Wärme
+
+Stand: 20.12.2026, Zweig `worktree-agent-a0496295575065f87` (Basis
+`kydon-redesign` 1bd4b38, nach Kamera-Paket und Welle 2; vor dem Abschluss
+`kydon-redesign` cf52830 eingemergt, mit R12.2b und R12.18).
+
+- Messdaten: `design/redesign/r12/performance/teil2-*.json`
+- Messungen: `scripts/r12/biomechBench.ts` (Node),
+  `mockups/r12-lecks.spec.ts` mit `TEIL=sprung,kamera` (Bau vorher/nachher),
+  Speicher des Ladewegs und CSP-Probe mit eigenem Messaufbau (Verfahren in
+  den JSON-Dateien)
+- Prüffälle: `tests/r12KameraLecks.spec.ts` (7, Seite),
+  `tests/jumpScreen.spec.ts` › «schnelles Tippen» (V2),
+  `tests/deviceCheck.spec.ts` › «Akku und Wärme» (rein),
+  `tests/deviceCheckCamera.spec.ts` › «Akku und Wärme» (2, Seite),
+  `tests/r12Performance.spec.ts` › «Punkte der Erkennung für den Zähler»
+  (rein, T2-5)
+
+**Was hier gemessen ist und was nicht.** Alles in diesem Abschnitt lief im
+Headless-Chromium 158 auf dem geteilten Rechner aus Abschnitt 1 (ohne echte
+Grafik, GPU über SwiftShader) mit Chromiums **künstlicher Kamera** (keine
+Person im Bild) oder in Node. Belastbar sind Zähler (Spuren, Zeitgeber,
+Listener, angelegte Erkennungen, Abrufe) und Verhältnisse; absolute Zeiten
+nicht. **Akku und Wärme lassen sich nur auf dem Telefon messen.** Teil 2
+liefert dafür das Werkzeug im Prüfmodus (§11.5); die Messung selbst
+(Entwicklungsstufe 6) ist offen.
+
+### 11.1 Zähler im Prüfaufbau (`tests/r12KameraLecks.spec.ts`)
+
+Ein Skript vor allen anderen zählt in der Seite: angelegte Erkennungen
+(eingehängte Ladeskripte `…/mediapipe/vision_wasm…`), noch eingehängte
+Ladeskripte, offene Intervalle, angeforderte/ausgelöste/abgemeldete
+`requestVideoFrameCallback`, rAF in Ruhe, Kameraspuren («live» und
+gesamt), Modellabrufe; dazu JS-Listener über CDP nach zweimal GC. Je Fall
+sechs Runden ohne Neuladen.
+
+| Fall (6 Runden) | Ausgangsbau 1bd4b38 | nach Teil 2 |
+|---|---|---|
+| Laufanalyse, Modelladresse gesperrt | **12** Modellabrufe (Prüffall bricht dort ab) | 6 Abrufe, **0** angelegt, Intervalle, Listener und Ladeskripte flach |
+| Sprung ohne Modell (fällt auf Handmarkierung) | **12** angelegt | **0** angelegt, Handmarkierung geht |
+| GPU nicht nutzbar (WebGL gesperrt), ein Versuch | Intervalle 3 → **4** (halbe GPU-Erkennung bleibt) | 2 angelegt (GPU, CPU), Intervalle gleich, 0 Ladeskripte |
+| Kamera 6× öffnen und schließen | 1 Ladeskript bleibt | 0 Spuren «live», 0 offene Bild-Rückrufe, 0 rAF in Ruhe, 6 Spuren gesamt, **1** Erkennung angelegt (wiederverwendet), Intervalle und Listener flach |
+| Kamera 6× wechseln (vorn/hinten) + Hintergrund beim Zählen | besteht | immer genau 1 Spur «live», Bild-Rückrufe laufen weiter; danach 0 «live», 7 gesamt, 1 angelegt |
+| drei Sätze mit Kamera (Satzprotokoll) | besteht | je Satz 1 Spur, danach 0; 1 angelegt |
+| Kameraleistung: full eingestellt, dann «Zurücksetzen» | 2 Ladeskripte bleiben | je Modell genau 1 Erkennung (2), 4 Spuren gesamt |
+
+**Gegenprobe:** am Ausgangsbau scheitern 5 der 7 Fälle an genau den
+fettgedruckten bzw. genannten Werten; die zwei Kamerafälle «wechseln» und
+«drei Sätze» bestehen auch dort — Spuren und Bild-Rückrufe waren schon
+vorher sauber. Am Bau nach Teil 2 bestehen alle 7.
+
+**Leckmessung vorher/nachher** (`mockups/r12-lecks.spec.ts`,
+`TEIL=sprung,kamera`, N = 6, Verfahren §4.1; `teil2-lecks-vorher.json` =
+Ausgangsbau 1bd4b38, `teil2-lecks-nachher.json` = Bau nach Teil 2 und
+Einmergen; beide gleichzeitig gemessen, Last 2,5–3,2). Bereich über die
+6 Runden, «→» = wächst:
+
+| Ablauf (je 6 Runden) | Intervalle | JS-Listener | Renderer-RSS MB | Ergebnis |
+|---|---|---|---|---|
+| Sprung ohne Modell, ganz — vorher | **5 → 15** | **233 → 253** | **446 → 929** | Handmarkierung |
+| dasselbe, nachher | 3 | 229 | 410 → 741, ab Runde 4 flach (737–741) | Handmarkierung |
+| Sprung ohne Modell, Abbruch — vorher / nachher | **17 → 27** / 3 | **270 → 290** / 242 | 935–940 / 743–747 | abgebrochen |
+| Sprung mit Modell, ganz — vorher / nachher | 27 / 3 | 292 / 242 | 1017–1022 / 908–912 | fertig |
+| Sprung mit Modell, Abbruch — vorher / nachher | 27 / 3 | 292 / 242 | 1023–1024 / 916–920 | abgebrochen |
+| Kamera 6 Einheiten — vorher / nachher | 4 / 4 | 233 / 231 | 863–877 / 888–890 | — |
+
+Kameraspuren «live» und lebende Videos nach jeder Runde: überall 0. Das
+vierte Intervall nach der Kamera ist in beiden Bauten die Uhr der laufenden
+Einheit (`ActiveWorkoutBar` über `useTicker`, 500 ms; per Stapel
+belegt): die Kamera startet eine Einheit, deren Leiste weiterläuft — kein
+Kamerarest. Der JS-Heap wächst im Sprung ohne Modell in beiden Bauten um
+gut 0,1 MB je Runde (vorher 10,9 → 11,9, nachher 10,4 → 11,1 MB);
+nicht weiter untersucht.
+
+**Erkennung: angelegt und bewusst wiederverwendet.** Die Live-Erkennung ist
+ein Einzelstück je Modell und Rechenweg (`loadingLive` in `src/lib/pose.ts`,
+Schlüssel `model:delegate[:mode]`). Kamera schließen schließt sie **nicht**:
+das nächste Öffnen (nächster Satz, Kamerawechsel) beginnt ohne Ladezeit,
+und eine Instanz kostet einmal rund 120 MB Renderer-Speicher (§11.3), nicht
+je Öffnen. Gemessen bleibt es bei einer Instanz je Einstellung, auch über
+sechs Runden, Wechsel und drei Sätze. Wer full einstellt und
+zurücksetzt, hat zwei (lite und full) bis zum Neuladen — so gewollt, kein
+Wachstum.
+
+### 11.2 Gefunden und behoben
+
+| Nr. | Schwere | Ort | Befund | Behebung | Prüffall |
+|---|---|---|---|---|---|
+| 8 (Teil 1) | mittel | `src/lib/pose.ts:198–293` | **Gescheiterter Modellabruf hinterlässt Erkennungen** (Teil 1, Nr. 8). Genauer gemessen: jeder Versuch holte das Modell **zweimal** (GPU-Versuch, dann CPU-Rückfall, der ohne Modell genauso scheitert) und legte zweimal eine WASM-Instanz mit Nutzungsprotokoll-Intervall, Ladeskript und 2 Listenern an. | Modell zuerst selbst holen (`fetchModel`, über den Laufzeit-Cache des Service Workers) und als `modelAssetBuffer` übergeben: ohne Modell entsteht gar keine Instanz und kein zweiter Abruf. Scheitert danach die GPU-Erzeugung, wird die halb angelegte Instanz geschlossen (`createTracked` merkt sie sich an `setGraph`, `closeHalfMade` legt erst das Nutzungsprotokoll still, dann `close()`), bevor der CPU-Rückfall startet. Ladeskripte der Bibliothek werden nach jedem Anlegen entfernt (`removeLoaderScripts`). Anlegen läuft nacheinander (`oneAtATime`): die Bibliothek hält ihren Lader in einer globalen Variable, zwei gleichzeitige Erzeugungen (Prüfmodus lite + full) konnten sich überschreiben. Das Modell bleibt nachgeladen (kein Startpaket, kein Vorabspeicher). | `r12KameraLecks` › «Modell nicht ladbar», «Sprung ohne Modell», «GPU nicht nutzbar» |
+| T2-1 | mittel | `src/features/workout/CameraCounter.tsx:213–217` | **Technikmerkmale nach Kamerawechsel falsch zugeordnet.** Beim Wechsel vorn/hinten (oder anderer Übung) startet der Zähler neu bei 0, der Biomechanik-Sammler und die gesammelten Merkmale je Wiederholung liefen aber weiter: die Merkmale alter Wiederholungen standen dann bei den neuen Nummern, und der Sammler übersprang neue Wiederholungen, bis die alte Zahl erreicht war. | Sammler und Merkmale beginnen mit dem Zähler neu. | — mit der künstlichen Kamera nicht prüfbar (keine Person, keine Wiederholung); Biomechanik-Prüffälle unverändert grün |
+| T2-2 | niedrig | `src/features/workout/CameraCounter.tsx:199, 271–283, 486–489` | Der angemeldete `requestVideoFrameCallback` wurde beim Schließen nicht abgemeldet. Gemessen ohne Wirkung (am Ausgangsbau 0 offene Rückrufe nach dem Schließen, weil das Video mit der Spur endet), aber ein Rückruf an einem weiterlebenden Video hielte den ganzen Ablauf fest. | Kennung merken, beim Abbau `cancelVideoFrameCallback`. | `r12KameraLecks` › «sechsmal öffnen und schließen» (0 offen) |
+| V2 (Teil 1) | mittel | `src/features/motion/JumpFrameEditor.tsx:56–100, 169, 190` | **Bild und Bildnummer laufen auseinander**, wenn «weiter» getippt wird, während ein Bild noch gesucht wird; eine Marke konnte auf ein anderes Bild gesetzt werden als das gezeigte. | Eine einzige Ladeschleife, die bis zum zuletzt verlangten Bild weiterlädt und an «eingebaut» hängt, nicht an der einzelnen Wirkung. Das gezeigte Bild trägt seine Nummer (`data-shown`); bis es zur Nummer passt, ist «Hier setzen» gesperrt und das Bild abgeblendet (`aria-busy`). | `jumpScreen` › «schnelles Tippen» — Gegenprobe: am Ausgangsbau bleibt das Bild nach sechs schnellen Tipps beim ersten stehen (Prüfsumme der Bildfläche ≠ langsam angesteuertes Bild) |
+| T2-5 (aus R12.18) | mittel | `src/lib/pose.ts:168–176, 343, 382` | Der Kameradetektor gab die Sichtbarkeit eines Punkts ungeprüft weiter; fehlt sie, nahm der Zähler den Punkt als sicher (`visibility ?? 1` in `repCounter`), während `toResult` und der Videodetektor 0 setzen. | Eine Umwandlung `flatPoints` für beide Detektoren: fehlende Sichtbarkeit = 0; die Tiefe `z` geht bewusst nicht an den Zähler (Produktentscheidung offen). | `r12Performance` › «Punkte der Erkennung für den Zähler» (33 Punkte ohne Angabe: vorher «alles da», jetzt «nicht im Bild») |
+| V7 (Teil 1) | niedrig | `src/features/motion/jumpRun.ts:44–45, 75` | Abbruch-Hörer am Signal nicht abgemeldet. | `{ once: true }` und Abmelden im `finally`. | indirekt (`r12PerformanceLecks`, `jumpScreen`) |
+| V4 (Teil 1) | niedrig | `tests/loading.spec.ts` | Budgetprüfung las das feste `dist/assets/`, nicht `KYDON_DIST`. | Pfad aus `KYDON_DIST` (Vorgabe `dist`); Erwartungen unverändert. | `loading` selbst |
+
+### 11.3 Gemessen ohne Befund
+
+**Speicher der Erkennung (Ladeweg)** (`teil2-erkennung-speicher.json`).
+Eigener Messaufbau (nur die Bibliothek und die Modelle der App,
+Headless-Chromium, CPU, lite, je Lauf 3 Instanzen, zwei Wiederholungen):
+Renderer-RSS nach drei Instanzen mit Modell über Adresse 554 / 552 MB,
+über `modelAssetBuffer` 558 / 555 MB, Puffer danach abgegeben 556 /
+555 MB (Modell 5,8 MB). Der neue Ladeweg kostet damit **nichts
+Messbares**. Eine Instanz (CPU, lite) belegt rund 120 MB Renderer-RSS
+(194 → 552–558 MB für drei) — darum bleibt die Live-Erkennung ein
+Einzelstück (§11.1).
+
+**Biomechanik-Sammler im Kamerazähler** (`scripts/r12/biomechBench.ts`,
+`teil2-biomech-bench.json`; Node 22, ungedrosselt, 30 Bilder/s, 60 s,
+künstliche Kniebeuge aus `tests/biomechSynth.ts`, 5 Wiederholungen des
+Laufs):
+
+| | Satz (23 Wiederholungen) | 60 s Stehen ohne Wiederholung |
+|---|---|---|
+| Sammler je Bild, Median / p95 / p99 / max | 0,003 / 0,006 / 0,58 / 5,7 ms | 0,006 / 0,013 / 0,039 / 0,73 ms |
+| Zähler je Bild, Median / p95 / max | 0,020 / 0,041 / 5,3 ms | 0,018 / 0,025 / 1,2 ms |
+| längster Bildpuffer | 82 Bilder | 601 Bilder (= 20 s Grenze `BUFFER_S`) |
+| ein Bild als JSON | 1,2 KB | 1,2 KB |
+
+- **Begrenzt:** Der Bildpuffer wird nach jeder Wiederholung geleert und ist
+  sonst auf 20 s begrenzt; je Wiederholung bleiben nur Messwerte
+  (`RepFeatures`), keine Bilder oder Punkte. Ungünstigster Fall: 601 Bilder
+  à rund 1,2 KB (als JSON gerechnet) ≈ 0,7 MB, nicht wachsend.
+- **Rechenlast:** im Median Tausendstel Millisekunden je Bild; die Spitzen
+  (p99/max) fallen beim Abschluss einer Wiederholung an und bleiben unter
+  einem Fünftel des Bildabstands (33 ms). Auf dem Telefon langsamer — dort
+  über den Prüfmodus nachmessen.
+- Keine Änderung am Speicher nötig; die Biomechanik-Prüffälle bleiben grün.
+
+**Gerät ganz ohne WebGL (Info).** Mit gesperrtem WebGL scheitert nicht nur
+die GPU, sondern auch der CPU-Weg der Erkennung beim ersten Bild («Cannot
+read properties of undefined (reading 'activeTexture')»): die Bibliothek
+übergibt Bilder auch bei CPU über WebGL. Die App meldet das als «Video ließ
+sich nicht lesen» bzw. Kamera-Fehler; der Prüffall «GPU nicht nutzbar»
+prüft deshalb nur, dass dabei nichts übrig bleibt. Telefone mit Chrome oder
+Safari haben WebGL; ein Befund für Sonderfälle (Grafik im Browser
+abgeschaltet).
+
+### 11.4 Neu gefunden, nicht behoben (Freigabe nötig)
+
+| Nr. | Schwere | Ort | Befund | Vorschlag |
+|---|---|---|---|---|
+| T2-3 | **hoch** | `public/_headers:41` (CSP), betroffen `src/lib/videoPose.ts:128`, `src/lib/videoFrames.ts:69` | **Videoanalyse im Betrieb gesperrt.** Die Content-Security-Policy setzt `default-src 'self'` und kein `media-src`. Laufanalyse, Hantelweg und Sprung öffnen das gewählte Video als `blob:`-Adresse; das fällt unter `media-src` → `default-src 'self'` und wird gesperrt. Nachgestellt mit **genau dieser Kopfzeile** (Headless-Chromium, Video aus `MediaRecorder`, `<video src="blob:…">`): `MediaError` 4, Verstoß «media-src blob:» («Loading media from 'blob:…' violates … default-src 'self'. Note that 'media-src' was not explicitly set»). Mit zusätzlich `media-src 'self' blob:` lädt dasselbe Video. **Im App-Ablauf bestätigt** (Prüfbau, Dokument mit dieser CSP, Sprung-Bildschirm, WebM-Video): das gewählte Video öffnet nicht, «Auswerten» erscheint nicht; ohne CSP und mit `media-src 'self' blob:` erscheint es (`teil2-csp-video.json`). Kein Prüffall sah das, weil der Prüfserver `_headers` nicht ausliefert. | `media-src 'self' blob:` in die CSP; dazu ein Satz in `tests/security.spec.ts` (`media-src` enthält `blob:`, sonst nichts Fremdes). Sicherheitskopfzeile → Freigabe des Koordinators. Vor der nächsten Auslieferung mit Videoanalyse nötig. |
+| T2-4 | niedrig | `src/features/workout/CameraCounter.tsx:323–335`, `src/lib/pose.ts:327–359` | Versagt die GPU erst **während** des Zählens (dreimal hintereinander), rechnet der Zähler mit einer neuen CPU-Erkennung weiter; die kaputte GPU-Erkennung bleibt aber im Einzelstück-Speicher. Das nächste Öffnen nimmt wieder sie, scheitert dreimal und fällt erneut zurück; beide Instanzen bleiben bis zum Neuladen (≈ +120 MB). Im Prüfaufbau nicht auslösbar (GPU versagt dort beim Anlegen, nicht im Lauf). | Nach dem Rückfall die GPU-Erkennung schließen (`close()` nimmt sie aus dem Speicher) oder die Einstellung für die Sitzung auf CPU setzen. Klein, braucht aber einen Prüffall mit eingespieltem Laufzeitfehler. |
+| V1 | — | Teil 1 | Worker für das Lauf-Fehlerband | bleibt Vorschlag (Teil 2 baut keinen Worker). |
+
+### 11.5 Akku und Wärme: Werkzeug im Prüfmodus (Stufe 2–3, Telefonmessung offen)
+
+Neu im Prüfmodus (`src/features/pruefmodus/`, Beschreibung und Ablauf für
+das Pixel 10 Pro XL in [echtgeraete-pruefmodus.md](echtgeraete-pruefmodus.md)
+§5c):
+
+- **Je Durchgang** (Haken «Akku und Wärme mitschreiben», Vorgabe an) und als
+  **freie Messung** über beliebige Bildschirme hinweg («Messung starten» →
+  z. B. fünf Laufanalysen → «Messung beenden»).
+- Erfasst wird nur, was der Browser anbietet: Akkustand und Laden zu Beginn
+  und am Ende (`navigator.getBattery`), Verlauf des CPU-Drucks
+  (`PressureObserver`, nominal/fair/serious/critical, 1 s Abtastung) und die
+  **tatsächliche Erkennungsrate je 10 s** mit mittlerer Erkennungsdauer
+  (Messpunkt `observePoseTiming` in `src/lib/pose.ts`, misst nur, wenn
+  jemand zuhört). Fehlt eine Schnittstelle: «nicht verfügbar», nie
+  geschätzt; eine Temperatur gibt es im Web nicht.
+- Nur auf dem Gerät (`kydon.pruefmodus.energie.v1`, höchstens 20 freie
+  Messungen; je Durchgang im Durchgang selbst), kein Abgleich, keine
+  Schemaänderung; im JSON- und CSV-Export.
+- Geprüft im Prüfaufbau: ohne Schnittstellen (wie Safari/Firefox) und mit
+  eingespielten Schnittstellen (Akku 80 → 79 %, Druck nominal → fair), in
+  Anzeige, JSON und CSV. **Echte Werte gibt es erst auf dem Telefon.**
+
+### 11.6 Prüfergebnisse
+
+Bau `scripts/pruefbau.sh /tmp/kydon-r1216b-dist`, Port 4320; Ausgangsbau
+1bd4b38 für die Gegenproben auf Port 4322.
+
+**Vor dem Einmergen** (Stand f3180f0):
+
+- Neue Seiten-Prüffälle: `r12KameraLecks` **7/7**, `jumpScreen` **3/3**
+  (mit V2), `deviceCheckCamera` **3/3** (mit Akku und Wärme).
+- Gegenproben am Ausgangsbau: `r12KameraLecks` 5 gescheitert, 2 bestanden
+  (§11.1); V2 scheitert am Bildvergleich (Bild bleibt stehen).
+- Betroffene Prüffälle mit Seite und rein, 27 Dateien (Kamera, Prüfmodus,
+  Biomechanik, Rückmeldung, Sprung, Lauf, Hantel, Bewegungsdaten, Training,
+  Laden, Teil-1-Lecks), `--workers=2`: **397 bestanden, 2 übersprungen**
+  (`gait.spec.ts:205` ohne `GAIT_EXPORT`, `barPathMessung` ohne
+  `BAR_MESSUNG` — so vorgesehen), 0 gescheitert.
+
+**Nach dem Einmergen** von `kydon-redesign` cf52830 und T2-5 (neuer Bau):
+
+- Rein (`KYDON_NO_SERVER=1`): `deviceCheck`, `biomech`, `cameraCounter`,
+  `cameraMode`, `feedback`, `r12Performance`: **178/178**.
+- Mit Seite, 14 Dateien (`r12KameraLecks`, `deviceCheckCamera`,
+  `jumpScreen`, `cameraModeFake`, `cameraPersonFake`, `cameraFake`,
+  `feedbackUi`, `biomechWiring`, `biomechCalibrationUi`,
+  `r12PerformanceLecks`, `loading`, `poseLag`, `gaitProScreen`, `workout`),
+  `--workers=2`: **61 bestanden, 1 gescheitert**: Teil 1 › «Hantelweg:
+  verlassen während der Auswertung» zählte nach fester 1 s ein Video noch
+  lebend. Einzeln 3/3 grün; der Hantelweg nutzt die Erkennung nicht und
+  ist vom Einmergen unberührt — Last. Die Wartezeit ist jetzt ein Abfragen
+  bis 3 s (weiter unter dem 4-s-Wächter des alten Fehlers), die Erwartung
+  unverändert; danach `r12PerformanceLecks` mit 2 Arbeitern **8/8**.
+- `npm run lint` 0 Fehler; `checkLocale` en fr es nl da nb sv: alles
+  stimmig.
+
+Nicht gelaufen: die ganze Suite (Vorgabe: nur gezielt), alles auf dem
+Telefon.
+
+### 11.7 Offen nach Teil 2
+
+- **Telefonmessung** (Stufe 6): 10 min Kamerazählung und 5 Videoanalysen
+  hintereinander auf dem Pixel 10 Pro XL mit dem Prüfmodus (Ablauf in
+  `echtgeraete-pruefmodus.md` §5c); Ergebnis gehört in R12.17.
+- T2-3 (CSP `media-src`) und T2-4 (GPU-Erkennung nach Laufzeit-Rückfall):
+  Freigabe.
+- Aus §10 noch offen: Feedback-Überlagerung unter 4× Drosselung (Long
+  Tasks, Bildrate), Bewegungsdaten-Speicher v49 (Größe je Eintrag,
+  ungünstigster Bestand, Migration großer Bestände), Band nach V1.
+- V1 (Worker), V3 (Einzelstücke beim Verlassen), V5 (Vorabspeicher):
+  unverändert.

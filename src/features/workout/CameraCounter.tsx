@@ -200,6 +200,8 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
     let stream: MediaStream | null = null
     let detector: PoseDetector | null = null
     let raf = 0
+    // Offener Bild-Rückruf und das Video, an dem er hängt (beim Abbau abmelden, R12.16 Teil 2).
+    let vfc: { video: HTMLVideoElement; id: number } | null = null
     let stopped = false
     let readySince: number | null = null
     let lastHip: { x: number; y: number } | null = null
@@ -214,6 +216,10 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
     let lastStats = -Infinity
     const gate = createRateGate()
     counter.current = startCounter(rule)
+    // Merkmale gehören zum Zähler: neu geöffnet (Kamerawechsel, andere Übung) beginnt beides von vorn —
+    // sonst passten alte Merkmale zu neuen Wiederholungsnummern (R12.16 Teil 2).
+    bio.current = null
+    repFeatures.current = []
     const sampler = document.createElement('canvas')
     sampler.width = 32
     sampler.height = 24
@@ -266,9 +272,11 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
     const rvfc = (v: HTMLVideoElement | null) => (v as (HTMLVideoElement & { requestVideoFrameCallback?: (cb: (now: number, meta: { captureTime?: number; presentedFrames?: number }) => void) => number }) | null)?.requestVideoFrameCallback?.bind(v)
     const schedule = () => {
       if (stopped) return
-      const req = rvfc(video.current)
-      if (req)
-        req((now, meta) => {
+      const v = video.current
+      const req = rvfc(v)
+      if (v && req) {
+        const id = req((now, meta) => {
+          vfc = null
           if (frameTime == null) {
             frameTime = typeof meta?.captureTime === 'number' ? 'capture' : 'callback'
             telemetryRef.current?.setPipeline({ timeBase: frameTime })
@@ -276,7 +284,8 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
           const capture = frameTime === 'capture' && typeof meta?.captureTime === 'number'
           loop(capture ? meta.captureTime! : now, capture, typeof meta?.presentedFrames === 'number' ? meta.presentedFrames : null)
         })
-      else {
+        vfc = { video: v, id }
+      } else {
         if (!animationNoted) telemetryRef.current?.setPipeline({ timeBase: 'animation' })
         animationNoted = true
         raf = requestAnimationFrame(() => loop(performance.now(), false, null))
@@ -480,6 +489,9 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
     return () => {
       stopped = true
       cancelAnimationFrame(raf)
+      // Der offene Rückruf hielte sonst den ganzen Ablauf fest, bis das (wiederverwendete) Video ein Bild liefert.
+      if (vfc) (vfc.video as HTMLVideoElement & { cancelVideoFrameCallback?: (id: number) => void }).cancelVideoFrameCallback?.(vfc.id)
+      vfc = null
       document.removeEventListener('visibilitychange', onVisible)
       stream?.getVideoTracks().forEach((tr) => tr.removeEventListener('ended', onEnded))
       stream?.getTracks().forEach((tr) => tr.stop())

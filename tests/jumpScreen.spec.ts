@@ -189,4 +189,119 @@ test.describe('Sprung per Kamera: Bildschirm', () => {
     await expect(list).toHaveCount(0)
     expect(await storedJumps(page)).toEqual([])
   })
+
+  test('Bildkorrektur: schnelles Tippen auf «weiter», während ein Bild noch gesucht wird — am Ende passen Bild, Nummer und Marke zusammen (R12.16 V2)', async ({ page }) => {
+    test.setTimeout(150_000)
+    // Suchen langsam machen (wie auf einem Telefon mit großem Video): «seeked» kommt 300 ms später.
+    await page.addInitScript(() => {
+      const w = window as unknown as Record<string, unknown>
+      const add = EventTarget.prototype.addEventListener
+      EventTarget.prototype.addEventListener = function (this: EventTarget, type: string, fn: EventListenerOrEventListenerObject | null, o?: boolean | AddEventListenerOptions) {
+        if (w.__langsamSuchen && type === 'seeked' && this instanceof HTMLVideoElement && typeof fn === 'function') {
+          const late = (e: Event) => void setTimeout(() => fn.call(this, e), 300)
+          return add.call(this, type, late, o)
+        }
+        return add.call(this, type, fn, o)
+      }
+    })
+    await page.route(/\/models\/pose_landmarker_.*\.task$/, (r) => r.abort())
+    await openDemo(page)
+    await page.goto('/plan/sprung')
+    await expect(page.getByTestId('jump-setup')).toBeVisible()
+    // Jedes Bild anders: Grauwert und Balken wandern mit der Zeit.
+    await page.evaluate(async () => {
+      const W = 360, H = 640
+      const c = document.createElement('canvas')
+      c.width = W
+      c.height = H
+      const ctx = c.getContext('2d')!
+      const draw = (t: number) => {
+        const v = Math.floor(t * 90) % 200
+        ctx.fillStyle = `rgb(${v},${v},${v})`
+        ctx.fillRect(0, 0, W, H)
+        ctx.fillStyle = 'rgb(240,60,60)'
+        ctx.fillRect(Math.floor((t * 400) % (W - 40)), 100, 40, 400)
+      }
+      draw(0)
+      const rec = new MediaRecorder(c.captureStream(60), { mimeType: 'video/webm;codecs=vp8', videoBitsPerSecond: 4_000_000 })
+      const parts: Blob[] = []
+      rec.ondataavailable = (e) => parts.push(e.data)
+      const stopped = new Promise((res) => (rec.onstop = res))
+      rec.start()
+      const start = performance.now()
+      await new Promise<void>((done) => {
+        const tick = () => {
+          const t = (performance.now() - start) / 1000
+          draw(t)
+          if (t < 2.4) requestAnimationFrame(tick)
+          else done()
+        }
+        requestAnimationFrame(tick)
+      })
+      rec.stop()
+      await stopped
+      const input = document.querySelector('[data-testid="jump-choose-input"]') as HTMLInputElement
+      const dt = new DataTransfer()
+      dt.items.add(new File(parts, 'sprung.webm', { type: 'video/webm' }))
+      input.files = dt.files
+      input.dispatchEvent(new Event('change', { bubbles: true }))
+    })
+    await expect(page.getByTestId('jump-analyze')).toBeVisible({ timeout: 30_000 })
+    await page.getByTestId('jump-analyze').click()
+    await expect(page.getByTestId('jump-done')).toBeVisible({ timeout: 120_000 })
+    await page.getByTestId('jump-manual').click()
+    await expect(page.getByTestId('jump-editor')).toBeVisible()
+
+    const info = page.getByTestId('jump-frame-info')
+    const frameOf = async () => Number((await info.innerText()).match(/(\d+)/)![1])
+    // Prüfsumme der Bildfläche (was der Mensch sieht).
+    const shown = () =>
+      page.evaluate(() => {
+        const c = document.querySelector('[data-testid="jump-editor-frame"] canvas') as HTMLCanvasElement
+        const d = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data
+        let h = 0
+        for (let i = 0; i < d.length; i += 4) h = (h * 31 + d[i] + 3 * d[i + 1] + 7 * d[i + 2]) % 1_000_000_007
+        return h
+      })
+    await page.waitForTimeout(1500)
+    const start = await frameOf()
+    const startImage = await shown()
+    await page.evaluate(() => ((window as unknown as Record<string, unknown>).__langsamSuchen = true))
+
+    // Sechsmal schnell «weiter» — jedes Suchen dauert länger als der Abstand der Tipps. Getippt wird
+    // in der Seite selbst im 50-ms-Takt: Klicks des Prüflaufs kommen unter Last oft langsamer als das
+    // Suchen, dann gäbe es kein Rennen und der Prüffall bewiese nichts.
+    await page.evaluate(async () => {
+      const next = document.querySelector('[data-testid="jump-next"]') as HTMLButtonElement
+      for (let k = 0; k < 6; k++) {
+        next.click()
+        await new Promise((r) => setTimeout(r, 50))
+      }
+    })
+    await expect.poll(frameOf).toBe(start + 6)
+    // Ruhe: alles Suchen ist erledigt.
+    await page.waitForTimeout(3000)
+    const fastImage = await shown()
+
+    // Dasselbe Bild langsam angesteuert (zurück, warten, weiter, warten) als Bezug.
+    await page.getByTestId('jump-prev').click()
+    await page.waitForTimeout(1500)
+    await page.getByTestId('jump-next').click()
+    await page.waitForTimeout(1500)
+    expect(await frameOf()).toBe(start + 6)
+    const slowImage = await shown()
+    expect(slowImage).not.toBe(startImage)
+    // Vorher blieb das Bild auf dem ersten stehen, während die Nummer schon 6 weiter war.
+    expect(fastImage).toBe(slowImage)
+    await expect(page.getByTestId('jump-editor-frame')).toHaveAttribute('data-shown', String(start + 5))
+
+    // Schnell tippen und sofort «Hier setzen»: gesetzt wird erst, wenn das verlangte Bild da ist —
+    // und dann genau dieses.
+    await page.getByTestId('jump-next').click()
+    await page.getByTestId('jump-next').click()
+    await page.getByTestId('jump-set').click()
+    await expect(page.getByTestId('jump-event-0')).toHaveAttribute('data-source', 'manual')
+    await expect(page.getByTestId('jump-event-state')).toContainText(`${start + 8}`)
+    await expect(page.getByTestId('jump-editor-frame')).toHaveAttribute('data-shown', String(start + 7))
+  })
 })

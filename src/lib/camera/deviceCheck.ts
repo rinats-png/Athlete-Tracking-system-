@@ -5,6 +5,7 @@ import type { PoseInfo } from '@/lib/pose'
 import type { RawCapture, TelemetryStage, TelemetrySummary } from './telemetry'
 import type { NoiseSummary } from './noise'
 import type { CameraSettings } from './settings'
+import type { BatterySnapshot, EnergyRecord, EnergySession } from './energy'
 
 /**
  * Echtgeräte-Prüfmodus (R12.17): ein Durchgang = eine Übung mit vorgegebener
@@ -99,6 +100,8 @@ export interface DeviceCheckRun {
   telemetry: TelemetrySummary
   /** Rohdatenmitschnitt (nur ausdrücklich eingeschaltet; nicht im Gerätespeicher). */
   raw?: RawCapture | null
+  /** R12.16 Teil 2: Akku, CPU-Druck und Bildrate über die Zeit (nur wenn mitgeschrieben; `energy.ts`). */
+  energy?: EnergyRecord | null
 }
 
 export const runDevice = (d: DeviceInfo | null): RunDevice | null =>
@@ -165,10 +168,23 @@ export interface DeviceCheckExport {
   camera?: CameraSettings | null
   /** R12.17 für R12.4: Ruhemessungen (Rauschen, Glättung). */
   stills?: StillRun[]
+  /** R12.16 Teil 2: freie Messungen «Akku und Wärme» (z. B. mehrere Videoanalysen hintereinander). */
+  energy?: EnergySession[]
 }
 
-export function buildExport(runs: readonly DeviceCheckRun[], device: DeviceInfo | null, exportedAt: string, appVersion: string, extra: { camera?: CameraSettings | null; stills?: readonly StillRun[] } = {}): DeviceCheckExport {
-  return { format: DEVICE_CHECK_FORMAT, version: DEVICE_CHECK_VERSION, exportedAt, appVersion, device, totals: totals(runs), runs: runs.map((r) => ({ ...r })), camera: extra.camera ?? null, stills: (extra.stills ?? []).map((r) => ({ ...r })) }
+export function buildExport(runs: readonly DeviceCheckRun[], device: DeviceInfo | null, exportedAt: string, appVersion: string, extra: { camera?: CameraSettings | null; stills?: readonly StillRun[]; energy?: readonly EnergySession[] } = {}): DeviceCheckExport {
+  return {
+    format: DEVICE_CHECK_FORMAT,
+    version: DEVICE_CHECK_VERSION,
+    exportedAt,
+    appVersion,
+    device,
+    totals: totals(runs),
+    runs: runs.map((r) => ({ ...r })),
+    camera: extra.camera ?? null,
+    stills: (extra.stills ?? []).map((r) => ({ ...r })),
+    energy: (extra.energy ?? []).map((r) => ({ ...r })),
+  }
 }
 
 /** Spalten der CSV (eine Zeile je Durchgang), Reihenfolge fest — siehe Doku. */
@@ -241,6 +257,17 @@ export const CSV_COLUMNS = [
   'skipped_frames',
   'brightness_median',
   'quality_warnings',
+  // R12.16 Teil 2 «Akku und Wärme» (angehängt; leer = nicht mitgeschrieben, «unavailable» = Browser bietet es nicht an):
+  'battery_status',
+  'battery_start_pct',
+  'battery_end_pct',
+  'charging_start',
+  'charging_end',
+  'pressure_status',
+  'pressure_states',
+  'energy_bin_s',
+  'fps_timeline',
+  'proc_ms_timeline',
 ] as const
 
 /**
@@ -250,6 +277,9 @@ export const CSV_COLUMNS = [
  */
 const cell = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? String(v) : escapeField(v))
 
+/** Ladestand in ganzen Prozent; null ohne Messung. */
+const batteryPct = (b: BatterySnapshot | null | undefined) => (b?.level != null && Number.isFinite(b.level) ? Math.round(b.level * 100) : null)
+
 const r3 = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? '' : Math.round(v * 1000) / 1000)
 const r1 = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? '' : Math.round(v * 10) / 10)
 
@@ -258,6 +288,7 @@ export function runsToCsv(runs: readonly DeviceCheckRun[]): string {
     const tm = r.telemetry
     const firstT = tm.reps[0]?.t
     const repTimes = firstT == null ? '' : tm.reps.map((x) => r3((x.t - firstT) / 1000)).join(' ')
+    const en = r.energy ?? null
     const cells: Record<(typeof CSV_COLUMNS)[number], unknown> = {
       run_id: r.id,
       started_at: r.startedAt,
@@ -330,6 +361,16 @@ export function runsToCsv(runs: readonly DeviceCheckRun[]): string {
             .map(([k, v]) => `${k}:${Math.round(v * 100) / 100}`)
             .join(' ')
         : '',
+      battery_status: en?.battery.status ?? '',
+      battery_start_pct: batteryPct(en?.battery.start) ?? '',
+      battery_end_pct: batteryPct(en?.battery.end) ?? '',
+      charging_start: en?.battery.start?.charging ?? '',
+      charging_end: en?.battery.end?.charging ?? '',
+      pressure_status: en?.pressure.status ?? '',
+      pressure_states: en ? en.pressure.states.map((x) => `${x.t}:${x.state}`).join(' ') : '',
+      energy_bin_s: en?.timeline.binS ?? '',
+      fps_timeline: en ? en.timeline.bins.map((b) => (b.fps == null ? 'na' : b.fps)).join(' ') : '',
+      proc_ms_timeline: en ? en.timeline.bins.map((b) => (b.procMsMean == null ? 'na' : b.procMsMean)).join(' ') : '',
     }
     return CSV_COLUMNS.map((c) => cell(cells[c])).join(',')
   })

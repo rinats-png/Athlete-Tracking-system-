@@ -50,7 +50,7 @@ export type JumpTest = 'cmj' | 'sj' | 'dj' | 'rj' | 'single' | 'slj'
 export const JUMP_TESTS: readonly JumpTest[] = ['cmj', 'sj', 'dj', 'rj', 'single', 'slj']
 
 /** Fassung der Auswertung (Prüfprotokoll, später gespeicherte Zusammenfassung). */
-export const JUMP_ANALYSIS_VERSION = '0.1.0'
+export const JUMP_ANALYSIS_VERSION = '0.2.0'
 
 /** Übliche Zeitlupenfaktoren (Dateizeit = Faktor × Echtzeit). */
 export const JUMP_SLOW_FACTORS = [1, 2, 4, 8] as const
@@ -165,6 +165,12 @@ export interface JumpSignals {
   /** Höhe des tiefsten Fußpunkts über dem Boden (px), NaN ohne Fuß. */
   h: number[]
   hSide: Record<Side, number[]>
+  /**
+   * Höhe der einzelnen Fußpunkte je Seite (Ferse, Fußspitze; px). `hSide` ist
+   * je Seite ihr Minimum, `h` das Minimum beider Seiten. Gebraucht für die
+   * Verschiebung, die das Minimum verrauschter Punkte mit sich bringt (`kinkFit`).
+   */
+  hPts: Record<Side, [number[], number[]]>
   hipY: number[]
   /** Anteil der Bilder mit Person. */
   poseShare: number
@@ -481,6 +487,8 @@ export function jumpClip(input: JumpInput): JumpClip {
       return v.length ? Math.min(...v) : NaN
     })
   const hSide = { L: sideH('L'), R: sideH('R') }
+  const ptsOf = (s: Side): [number[], number[]] => [frames.map((_, k) => heightOf(k, MP.heel[s])), frames.map((_, k) => heightOf(k, MP.toe[s]))]
+  const hPts = { L: ptsOf('L'), R: ptsOf('R') }
   const h = hSide.L.map((l, k) => {
     const v = [l, hSide.R[k]].filter(finite)
     return v.length ? Math.min(...v) : NaN
@@ -495,6 +503,7 @@ export function jumpClip(input: JumpInput): JumpClip {
       noisePx,
       h,
       hSide,
+      hPts,
       hipY: hips,
       poseShare,
       nearSide: nearSideOf(frames),
@@ -551,6 +560,42 @@ interface Run {
 }
 
 /**
+ * Erwartungswert des Minimums unabhängiger normalverteilter Größen
+ * N(μ_j, σ²), numerisch aus der Definition: E[min] = a + ∫ₐᵇ P(min > x) dx
+ * mit P(min > x) = Π (1 − F_j(x)), a = min μ − 8σ, b = min μ + 8σ (außerhalb
+ * ist die Wahrscheinlichkeit < 10⁻¹⁵). F_j wird durch Aufsummieren der
+ * Normaldichte (Trapezregel, 400 Schritte von 0,04 σ) gebildet; keine
+ * Näherungsformel. Beispiele: zwei gleiche Punkte −σ/√π ≈ −0,564 σ, vier
+ * −1,029 σ, ein Punkt 0.
+ */
+export function expectedMinimum(mu: number[], sigma: number): number {
+  const m0 = Math.min(...mu)
+  if (!mu.length || !finite(m0)) return NaN
+  if (!(sigma > 0)) return m0
+  const steps = 400
+  const lo = m0 - 8 * sigma
+  const dx = (16 * sigma) / steps
+  const dens = (x: number, m: number) => Math.exp(-0.5 * ((x - m) / sigma) ** 2) / (sigma * Math.sqrt(2 * Math.PI))
+  const cdf = mu.map(() => 0)
+  let prev = mu.map((m) => dens(lo, m))
+  let survPrev = 1
+  let acc = 0
+  for (let q = 1; q <= steps; q++) {
+    const x = lo + q * dx
+    const cur = mu.map((m) => dens(x, m))
+    let surv = 1
+    for (let j = 0; j < mu.length; j++) {
+      cdf[j] = Math.min(1, cdf[j] + 0.5 * (prev[j] + cur[j]) * dx)
+      surv *= 1 - cdf[j]
+    }
+    acc += 0.5 * (survPrev + surv) * dx
+    survPrev = surv
+    prev = cur
+  }
+  return lo + acc
+}
+
+/**
  * Ein automatisch erkanntes Ereignis, aus der Fußbahn verfeinert: Knickmodell
  * (vor dem Ereignis Höhe 0, danach gerade Bahn) nach kleinsten Quadraten über
  * wenige Bilder um die Schwelle. Die Schwelle allein meldet den Absprung zu
@@ -558,13 +603,61 @@ interface Run {
  * Schwelle); das Knickmodell darf deshalb bis zu drei Bilder über die
  * Schwellenklammer hinaus liegen.
  *
+ * Ablauf (R12.R, gegen die systematische Verschiebung bei Rauschen;
+ * sprungdiagnostik.md §6, Nachtrag R12.R):
+ *  1. Erste Anpassung wie bisher, Fenster an der Schwellenüberschreitung (bis
+ *     zu 5 Bodenbilder vor dem ersten Bild über der Schwelle, bis zu 3 Bilder
+ *     darüber).
+ *  2. Bodenniveau: `h` ist das Minimum mehrerer verrauschter Fußpunkte und liegt
+ *     am Boden im Mittel UNTER 0 (zwei gleich tiefe Punkte: −0,56 σ). Ein Knick
+ *     bei 0 läge dann zu spät (Absprung) bzw. zu früh (Landung). Die erwartete
+ *     Lage des Minimums folgt aus der Lage der einzelnen Punkte auf der
+ *     Bodenseite (bis 5 Bildabstände vor bzw. nach dem ersten Schätzwert,
+ *     relativ zum tiefsten Punkt) und σ aus dem Stand (`expectedMinimum`,
+ *     Normalverteilung wie im Band). Keine neue Schwelle.
+ *  3. Zweite Anpassung mit einem Fenster in der ZEIT um den ersten Schätzwert:
+ *     Bodenseite 5 Bildabstände, Luftseite mindestens so weit wie im ersten
+ *     Fenster und mindestens bis zur Schwelle bei der geschätzten
+ *     Geschwindigkeit plus 3 Bildabstände; Suche ± 3 Bildabstände (dieselben
+ *     Entwurfszahlen wie im ersten Durchgang). Grund: Im ersten Fenster sind
+ *     die Bilder zwischen Ereignis und Schwellenüberschreitung danach
+ *     ausgewählt, dass ihr Rauschwert unter der Schwelle blieb; bei langsamem
+ *     Fuß oder hohem Rauschen liegen dort kaum echte Bodenbilder, und der Knick
+ *     rückt zur Schwelle hin.
+ *
  * Unsicherheit: mindestens ein Bildabstand, zuzüglich des Zeitfehlers aus dem
  * Höhenrauschen (2σ geteilt durch die Fußgeschwindigkeit am Ereignis).
  */
-function kinkFit(t: number[], h: number[], thrPx: number, noisePx: number, stepS: number, kind: JumpEventKind, iPrev: number, i: number): { i: number; t: number; u: number } {
+function kinkFit(t: number[], h: number[], pts: number[][], thrPx: number, noisePx: number, stepS: number, kind: JumpEventKind, iPrev: number, i: number): { i: number; t: number; u: number } {
   const n = t.length
   const takeoff = kind === 'takeoff'
-  // Fenster: bis zu 5 Bilder auf der Bodenseite, bis zu 3 Luftbilder über der Schwelle.
+  /** Abstand in die Luftseite (> 0 Luft, ≤ 0 Boden). */
+  const side = (j: number, t0: number) => (takeoff ? t[j] - t0 : t0 - t[j])
+  const fit = (win: number[], lo: number, hi: number, off: number) => {
+    let best = { sse: Infinity, t0: (lo + hi) / 2, v: 0 }
+    const steps = 120
+    for (let s = 0; s <= steps; s++) {
+      const t0 = lo + ((hi - lo) * s) / steps
+      let sxy = 0
+      let sxx = 0
+      let sse0 = 0
+      for (const j of win) {
+        const x = side(j, t0)
+        const y = h[j] - off
+        if (x > 0) { sxy += x * y; sxx += x * x } else sse0 += y * y
+      }
+      const v = sxx > 0 ? Math.max(0, sxy / sxx) : 0
+      let sse = sse0
+      for (const j of win) {
+        const x = side(j, t0)
+        if (x > 0) sse += (h[j] - off - v * x) ** 2
+      }
+      if (sse < best.sse) best = { sse, t0, v }
+    }
+    return best
+  }
+
+  // 1. Fenster an der Schwelle: bis zu 5 Bilder auf der Bodenseite, bis zu 3 Luftbilder über der Schwelle.
   const win: number[] = []
   if (takeoff) {
     const back: number[] = []
@@ -582,25 +675,35 @@ function kinkFit(t: number[], h: number[], thrPx: number, noisePx: number, stepS
   // Suchbereich des Knicks: drei Bilder über die Schwellenklammer hinaus.
   const lo = takeoff ? t[Math.max(0, iPrev - 3)] : t[iPrev]
   const hi = takeoff ? t[i] : t[Math.min(n - 1, i + 3)]
-  let best = { sse: Infinity, t0: (t[iPrev] + t[i]) / 2, v: 0 }
-  const steps = 120
-  for (let s = 0; s <= steps; s++) {
-    const t0 = lo + ((hi - lo) * s) / steps
-    let sxy = 0
-    let sxx = 0
-    let sse0 = 0
-    for (const j of win) {
-      const x = takeoff ? t[j] - t0 : t0 - t[j]
-      if (x > 0) { sxy += x * h[j]; sxx += x * x } else sse0 += h[j] * h[j]
+  let best = fit(win, lo, hi, 0)
+
+  if (best.v > 0 && noisePx > 0) {
+    // 2. Erwartete Lage des Minimums am Boden
+    const mu: number[] = []
+    for (const p of pts) {
+      let sum = 0
+      let cnt = 0
+      for (let j = 0; j < n; j++) {
+        const x = side(j, best.t0)
+        if (x <= 0 && x >= -5 * stepS && finite(p[j])) { sum += p[j]; cnt++ }
+      }
+      if (cnt) mu.push(sum / cnt)
     }
-    const v = sxx > 0 ? Math.max(0, sxy / sxx) : 0
-    let sse = sse0
-    for (const j of win) {
-      const x = takeoff ? t[j] - t0 : t0 - t[j]
-      if (x > 0) sse += (h[j] - v * x) ** 2
+    const m0 = mu.length ? Math.min(...mu) : NaN
+    const off = finite(m0) ? expectedMinimum(mu.map((m) => m - m0), noisePx) : 0
+    // 3. Fenster in der Zeit um den ersten Schätzwert; Luftseite mindestens so weit wie im ersten Fenster
+    let reach = thrPx / best.v + 3 * stepS
+    for (const j of win) reach = Math.max(reach, side(j, best.t0))
+    const win2: number[] = []
+    for (let j = 0; j < n; j++) {
+      if (!finite(h[j])) continue
+      const x = side(j, best.t0)
+      if (x >= -5 * stepS && x <= reach) win2.push(j)
     }
-    if (sse < best.sse) best = { sse, t0, v }
+    const second = fit(win2, best.t0 - 3 * stepS, best.t0 + 3 * stepS, finite(off) ? off : 0)
+    if (finite(second.sse)) best = second
   }
+
   // Ereignisbild: erstes Bild im neuen Zustand nach dem geschätzten Zeitpunkt.
   let k = i
   if (takeoff) { k = iPrev + 1; while (k > 1 && t[k - 1] > best.t0) k--; while (k < n - 1 && t[k] <= best.t0) k++ }
@@ -624,7 +727,7 @@ function enclosingGap(t: number[], h: number[], tq: number): number {
 
 function autoEvent(clip: JumpClip, sig: JumpSignals, kind: JumpEventKind, iPrev: number, i: number): JumpEvent {
   const stepS = clip.timing.stepS || clip.t[i] - clip.t[iPrev]
-  const fit = kinkFit(clip.t, sig.h, sig.thrPx, sig.noisePx, stepS, kind, iPrev, i)
+  const fit = kinkFit(clip.t, sig.h, [...sig.hPts.L, ...sig.hPts.R], sig.thrPx, sig.noisePx, stepS, kind, iPrev, i)
   return { kind, i: fit.i, iPrev: fit.i - 1, t: fit.t, u: fit.u, source: 'auto' }
 }
 
@@ -912,8 +1015,8 @@ function footTiming(clip: JumpClip, sig: JumpSignals, to: JumpEvent, ld: JumpEve
     const b = crossing(h, 'landing', ld.t)
     if (!a || !b) return null
     return {
-      to: kinkFit(t, h, sig.thrPx, sig.noisePx, stepS, 'takeoff', a[0], a[1]),
-      ld: kinkFit(t, h, sig.thrPx, sig.noisePx, stepS, 'landing', b[0], b[1]),
+      to: kinkFit(t, h, sig.hPts[s], sig.thrPx, sig.noisePx, stepS, 'takeoff', a[0], a[1]),
+      ld: kinkFit(t, h, sig.hPts[s], sig.thrPx, sig.noisePx, stepS, 'landing', b[0], b[1]),
     }
   }
   const L = per('L')

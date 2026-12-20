@@ -154,3 +154,104 @@ test('Prüfmodus: Durchgang mit Telemetrie, Bestätigung, Abbruch, Export JSON u
   expect(foreign).toEqual([])
   expect(leaked).toEqual([])
 })
+
+/** Router-Navigation ohne Neuladen (die freie Messung lebt im Arbeitsspeicher der Seite). */
+async function nav(page: Page, path: string) {
+  await page.evaluate((path) => {
+    history.pushState({ idx: (history.state?.idx ?? 0) + 1, key: Math.random().toString(36).slice(2, 10), usr: null }, '', path)
+    dispatchEvent(new PopStateEvent('popstate', { state: history.state }))
+  }, path)
+}
+
+test('Akku und Wärme: ohne Schnittstellen steht «nicht verfügbar» — in der Anzeige, im JSON und in der CSV; die Bildrate je 10 s ist gemessen', async ({ page }) => {
+  test.setTimeout(150_000)
+  // Wie Safari oder Firefox: weder Akku- noch Druckschnittstelle.
+  await page.addInitScript(() => {
+    delete (Navigator.prototype as unknown as Record<string, unknown>).getBattery
+    delete (window as unknown as Record<string, unknown>).PressureObserver
+  })
+  await openCheck(page)
+  await startRun(page, { target: '3' })
+  await expect(page.getByTestId('camera-check-body')).toContainText('Nicht im Bild', { timeout: 30_000 })
+  await page.getByTestId('camera-start-anyway').click()
+  await page.waitForTimeout(1500)
+  // «Satz fertig» braucht mindestens eine Wiederholung (wie im ersten Prüffall).
+  await page.getByRole('button', { name: '+1' }).click()
+  await page.getByTestId('camera-done').click()
+  await page.getByTestId('feedback-summary-done').click()
+  await page.getByTestId('devicecheck-save').click()
+  const first = page.getByTestId('devicecheck-runs').locator('[data-testid^="devicecheck-run-run-"]').first()
+  await first.locator('[data-testid$="-toggle"]').click()
+  await expect(first.getByTestId('devicecheck-energy-battery')).toContainText('nicht verfügbar')
+  await expect(first.getByTestId('devicecheck-energy-pressure')).toContainText('nicht verfügbar')
+  await expect(first.getByTestId('devicecheck-energy-fps')).toContainText(/\d/)
+
+  const [jsonDl] = await Promise.all([page.waitForEvent('download'), page.getByTestId('devicecheck-export-json').click()])
+  const json = JSON.parse(readFileSync((await jsonDl.path())!, 'utf-8'))
+  const energy = json.runs[0].energy
+  expect(energy.battery).toEqual({ status: 'unavailable', start: null, end: null })
+  expect(energy.pressure.status).toBe('unavailable')
+  expect(energy.timeline.binS).toBe(10)
+  expect(energy.timeline.bins[0].frames).toBeGreaterThan(0)
+  expect(json.energy).toEqual([])
+
+  const [csvDl] = await Promise.all([page.waitForEvent('download'), page.getByTestId('devicecheck-export-csv').click()])
+  const [head, row] = readFileSync((await csvDl.path())!, 'utf-8').split('\r\n')
+  expect(head.endsWith(',battery_status,battery_start_pct,battery_end_pct,charging_start,charging_end,pressure_status,pressure_states,energy_bin_s,fps_timeline,proc_ms_timeline')).toBe(true)
+  expect(row).toContain(',unavailable,,,,,unavailable,,10,')
+})
+
+test('Akku und Wärme: freie Messung über Bildschirme hinweg (Kamera dazwischen), Akku Beginn → Ende, CPU-Druck als Verlauf, im Export', async ({ page }) => {
+  test.setTimeout(150_000)
+  // Eingespielte Schnittstellen: Akku sinkt von 80 auf 79 %, der CPU-Druck steigt auf «fair».
+  await page.addInitScript(() => {
+    const battery = { level: 0.8, charging: false }
+    setTimeout(() => (battery.level = 0.79), 1500)
+    Object.defineProperty(Navigator.prototype, 'getBattery', { value: async () => battery, configurable: true })
+    ;(window as unknown as Record<string, unknown>).PressureObserver = class {
+      cb: (r: { state: string; time: number }[]) => void
+      constructor(cb: (r: { state: string; time: number }[]) => void) {
+        this.cb = cb
+      }
+      async observe() {
+        setTimeout(() => this.cb([{ state: 'nominal', time: performance.now() }]), 100)
+        setTimeout(() => this.cb([{ state: 'fair', time: performance.now() }]), 1200)
+      }
+      disconnect() {}
+    }
+  })
+  await openCheck(page)
+  await page.getByTestId('devicecheck-energy-start').click()
+  await expect(page.getByTestId('devicecheck-energy-running')).toBeVisible()
+  // Kamera im Training öffnen und wieder schließen — die Messung läuft weiter.
+  await nav(page, '/plan/kamera')
+  await page.getByTestId('camera-search').fill('Hampel')
+  await page.getByTestId('camera-ex-CAM_jumping_jack').click()
+  await expect(page.getByTestId('camera-setup')).toBeVisible({ timeout: 60_000 })
+  await page.waitForTimeout(2000)
+  await page.getByRole('button', { name: 'Kamera schließen' }).click()
+  await nav(page, '/profil/pruefmodus')
+  await expect(page.getByTestId('devicecheck-energy-running')).toBeVisible()
+  await page.getByTestId('devicecheck-energy-stop').click()
+  await expect(page.getByTestId('devicecheck-energy-start')).toBeVisible()
+  const session = page.getByTestId('devicecheck-energy-sessions').locator('[data-testid^="devicecheck-energysession-"]').first()
+  await session.locator('[data-testid$="-toggle"]').click()
+  await expect(session.getByTestId('devicecheck-energy-battery')).toContainText('80 % → 79 % · lädt nicht')
+  await expect(session.getByTestId('devicecheck-energy-pressure')).toContainText('normal')
+  await expect(session.getByTestId('devicecheck-energy-pressure')).toContainText('mäßig')
+  expect(JSON.parse((await page.evaluate(() => localStorage.getItem('kydon.pruefmodus.energie.v1')))!).sessions).toHaveLength(1)
+
+  const [jsonDl] = await Promise.all([page.waitForEvent('download'), page.getByTestId('devicecheck-export-json').click()])
+  const json = JSON.parse(readFileSync((await jsonDl.path())!, 'utf-8'))
+  expect(json.energy).toHaveLength(1)
+  const rec = json.energy[0].record
+  expect(rec.battery).toMatchObject({ status: 'ok', start: { level: 0.8, charging: false }, end: { level: 0.79, charging: false } })
+  expect(rec.pressure.states.map((s: { state: string }) => s.state)).toEqual(['nominal', 'fair'])
+  // Die Kamera lief in der Messung: Erkennungen im ersten Fenster.
+  expect(rec.timeline.bins.reduce((n: number, b: { frames: number }) => n + b.frames, 0)).toBeGreaterThan(0)
+
+  // Löschen nimmt auch die freien Messungen mit.
+  await page.getByTestId('devicecheck-clear').click()
+  await page.getByTestId('devicecheck-clear-yes').click()
+  expect(await page.evaluate(() => localStorage.getItem('kydon.pruefmodus.energie.v1'))).toBeNull()
+})

@@ -26,6 +26,12 @@ import { useCalibrations } from './useCalibrations'
  * Bildschirms. Abgelegt wird nur der Datensatz `CalibrationRecordV1`, dauerhaft
  * über die Ablage aus R12.9 (`useCalibrations`, Schema 49).
  *
+ * Zeitbasis (R12.R): neue Kamerabilder über `requestVideoFrameCallback`
+ * (Aufnahmezeitpunkt, wo der Browser ihn nennt, sonst Zeitpunkt des Rückrufs —
+ * je Lauf eine Quelle), sonst jede Bildwiederholung (`requestAnimationFrame`),
+ * wie beim Kamerazähler. So wird jedes Kamerabild genau einmal erkannt. Beim
+ * Verlassen werden Rückruf und Bildwiederholung abgemeldet.
+ *
  * Referenzwiederholungen (eigener Umfang, Tempo) kann die Domäne schon
  * (`calibrate(summary, { rule, reps })`); angeboten werden sie hier noch
  * nicht — sie gehören an das Ende eines Kamerasatzes (Vorschlag im Bericht).
@@ -55,16 +61,36 @@ export function CalibrationScreen() {
     let stream: MediaStream | null = null
     let detector: PoseDetector | null = null
     let raf = 0
+    let vfc = 0
     let stopped = false
+    let frameTime: 'capture' | 'callback' | null = null
     let lastTime = -Infinity
     let goodSince: number | null = null
     let state = startCalibration()
 
-    const loop = () => {
+    type FrameVideo = HTMLVideoElement & {
+      requestVideoFrameCallback?: (cb: (now: number, meta: { captureTime?: number }) => void) => number
+      cancelVideoFrameCallback?: (handle: number) => void
+    }
+    // Ein Kamerabild genau einmal: mit Bild-Rückruf, sonst je Bildwiederholung.
+    const schedule = () => {
+      if (stopped) return
+      const v = video.current as FrameVideo | null
+      if (v?.requestVideoFrameCallback) {
+        vfc = v.requestVideoFrameCallback((now, meta) => {
+          vfc = 0
+          frameTime ??= typeof meta?.captureTime === 'number' ? 'capture' : 'callback'
+          loop(frameTime === 'capture' && typeof meta?.captureTime === 'number' ? meta.captureTime : now)
+        })
+      } else raf = requestAnimationFrame(() => loop(performance.now()))
+    }
+
+    const loop = (stamp: number) => {
       if (stopped) return
       const v = video.current
       if (v && detector && v.readyState >= 2) {
-        const now = Math.max(performance.now(), lastTime + 0.001)
+        // Die Erkennung braucht streng steigende Zeitpunkte.
+        const now = stamp > lastTime ? stamp : lastTime + 0.001
         lastTime = now
         let lm: Landmark[] | null = null
         try {
@@ -96,7 +122,7 @@ export function CalibrationScreen() {
           goodSince = null
         }
       }
-      raf = requestAnimationFrame(loop)
+      schedule()
     }
 
     ;(async () => {
@@ -126,12 +152,14 @@ export function CalibrationScreen() {
       }
       if (stopped) return
       setStage('stand')
-      raf = requestAnimationFrame(loop)
+      schedule()
     })()
 
     return () => {
       stopped = true
       cancelAnimationFrame(raf)
+      const v = video.current as FrameVideo | null
+      if (vfc && v?.cancelVideoFrameCallback) v.cancelVideoFrameCallback(vfc)
       stream?.getTracks().forEach((tr) => tr.stop())
     }
     // Nur beim Öffnen der Kamera neu aufsetzen (loading → stand ist derselbe Lauf).

@@ -8,7 +8,9 @@ import { checkChain } from '../src/domain/gaitSynthetic'
 import { CURRENT_SCHEMA_VERSION, parseStoredData } from '../src/lib/store/schema'
 import { STORAGE_KEY } from '../src/lib/store/localStore'
 import { detectOrDiscard, detectorClock } from '../src/lib/videoPose'
-import type { VideoPoseDetector } from '../src/lib/pose'
+import { flatPoints, type VideoPoseDetector } from '../src/lib/pose'
+import { missingPoints } from '../src/domain/repCounter'
+import { CAMERA_EXERCISE_BY_ID } from '../src/data/cameraExercises'
 
 /**
  * R12.16 Produktqualität und dauerhafte Leistungsfähigkeit, Teil 1
@@ -251,5 +253,21 @@ test.describe('R12.16 Posenerkennung über mehrere Videos', () => {
     detectOrDiscard(d, video, 10)
     expect(() => detectOrDiscard(d, video, 5)).toThrow(/mismatch/)
     expect(geschlossen()).toBe(1)
+  })
+})
+
+test.describe('R12.16 Teil 2: Punkte der Erkennung für den Zähler', () => {
+  // Befund aus R12.18: Der Kameradetektor gab die Sichtbarkeit ungeprüft weiter. Fehlt sie,
+  // nimmt der Zähler den Punkt als sicher (`visibility ?? 1`). Jetzt gilt 0 wie in `toResult`.
+  test('fehlende Sichtbarkeit gilt als 0, nicht als sicher; die Tiefe geht nicht mit', () => {
+    const pts = flatPoints([{ x: 0.5, y: 0.4, z: -0.2, visibility: 0.9 }, { x: 0.3, y: 0.6, z: 0.1 }])
+    expect(pts).toEqual([{ x: 0.5, y: 0.4, visibility: 0.9 }, { x: 0.3, y: 0.6, visibility: 0 }])
+    expect(flatPoints(undefined)).toBeNull()
+
+    // Folge für den Zähler: 33 Punkte ohne Sichtbarkeitsangabe sind «nicht im Bild», nicht «alles da».
+    const squat = CAMERA_EXERCISE_BY_ID.get('back_squat')!
+    const roh = Array.from({ length: 33 }, () => ({ x: 0.5, y: 0.5 }))
+    expect(missingPoints(squat, roh)).toEqual([])
+    expect(missingPoints(squat, flatPoints(roh))).not.toEqual([])
   })
 })
