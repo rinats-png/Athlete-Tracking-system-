@@ -5130,6 +5130,7 @@
       "hints": "Tips",
       "noHints": "Inga tips i det här setet.",
       "notCounted": "Inte räknade: {{count}}",
+      "maybePartial": "{{count}} repetitioner registrerade. {{maybe}} till möjligen utförda (litet rörelseomfång). Lägg till med +1 om de hör till.",
       "history": "Tidigare pass",
       "historyFirst": "Inget tidigare set av den här övningen att jämföra med.",
       "historyMissing": "Det saknas fortfarande {{count}} set för ett omdöme (eget mätfel).",
@@ -5653,7 +5654,8 @@
       "errors": "Tekniska felmeddelanden",
       "brightness": "Ljusstyrka (median, 0–255)",
       "warnings": "Bildanmärkningar",
-      "skipped": "Medvetet överhoppade (prestanda)"
+      "skipped": "Medvetet överhoppade (prestanda)",
+      "partialReps": "Delrepetitioner förkastade (omfång under hälften av serien)"
     },
     "bench": {
       "title": "Kameraprestanda",
@@ -6083,8 +6085,13 @@
   "motionModel": {
     "skipped": "Inte räknade: {{n}} · senast {{reason}}",
     "rejected": "passar inte övningen ({{feature}})",
+    "partial": "rörelseomfång {{rom}}{{unit}}, under hälften av seriens tidigare repetitioner (referens {{ref}}{{unit}}, tröskel {{min}}{{unit}})",
+    "partialHint": "Hör den ändå till serien, till exempel för att du medvetet kortar rörelsen, lägg till den med +1.",
+    "partialLog": "Skydd mot delrepetitioner: {{n}} förkastade – {{list}}",
+    "partialItem": "{{time}} s: omfång {{rom}} < tröskel {{min}} (referens {{ref}})",
     "unassessable": "kan inte bedömas ({{why}})",
     "reason": {
+      "partialRep": "litet rörelseomfång i serien",
       "view": "fel vinkel",
       "occluded": "kroppspunkter dolda",
       "lowVisibility": "igenkänning osäker",

@@ -5130,6 +5130,7 @@
       "hints": "Hints",
       "noHints": "No hints in this set.",
       "notCounted": "Not counted: {{count}}",
+      "maybePartial": "{{count}} repetitions detected. {{maybe}} more possibly performed (small range). Add with +1 if they belong.",
       "history": "Earlier sessions",
       "historyFirst": "No earlier set of this exercise to compare with.",
       "historyMissing": "{{count}} more sets needed for a verdict (own measurement error).",
@@ -5653,7 +5654,8 @@
       "errors": "Technical error messages",
       "brightness": "Brightness (median, 0–255)",
       "warnings": "Picture notes",
-      "skipped": "Deliberately skipped (performance)"
+      "skipped": "Deliberately skipped (performance)",
+      "partialReps": "Partial repetitions discarded (range under half of the set)"
     },
     "bench": {
       "title": "Camera performance",
@@ -6083,8 +6085,13 @@
   "motionModel": {
     "skipped": "Not counted: {{n}} · last {{reason}}",
     "rejected": "does not match the exercise ({{feature}})",
+    "partial": "range {{rom}}{{unit}} is under half of the earlier repetitions in this set (reference {{ref}}{{unit}}, threshold {{min}}{{unit}})",
+    "partialHint": "If it belongs to the set anyway, for example because you deliberately shorten the range, add it with +1.",
+    "partialLog": "Partial-rep guard: {{n}} discarded – {{list}}",
+    "partialItem": "{{time}} s: range {{rom}} < threshold {{min}} (reference {{ref}})",
     "unassessable": "not assessable ({{why}})",
     "reason": {
+      "partialRep": "small range within the set",
       "view": "wrong view",
       "occluded": "body points hidden",
       "lowVisibility": "detection uncertain",

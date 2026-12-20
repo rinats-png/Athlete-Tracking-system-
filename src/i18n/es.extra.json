@@ -5130,6 +5130,7 @@
       "hints": "Indicaciones",
       "noHints": "Ninguna indicación en esta serie.",
       "notCounted": "No contadas: {{count}}",
+      "maybePartial": "{{count}} repeticiones detectadas. {{maybe}} más posiblemente realizadas (recorrido pequeño). Añádelas con +1 si corresponden.",
       "history": "Sesiones anteriores",
       "historyFirst": "No hay una serie anterior de este ejercicio para comparar.",
       "historyMissing": "Faltan {{count}} series para un veredicto (error de medición propio).",
@@ -5653,7 +5654,8 @@
       "errors": "Mensajes de error técnicos",
       "brightness": "Brillo (mediana, 0–255)",
       "warnings": "Avisos de imagen",
-      "skipped": "Omitidas a propósito (rendimiento)"
+      "skipped": "Omitidas a propósito (rendimiento)",
+      "partialReps": "Repeticiones parciales descartadas (recorrido menor que la mitad de la serie)"
     },
     "bench": {
       "title": "Rendimiento de la cámara",
@@ -6083,8 +6085,13 @@
   "motionModel": {
     "skipped": "No contadas: {{n}} · última {{reason}}",
     "rejected": "no corresponde al ejercicio ({{feature}})",
+    "partial": "recorrido de {{rom}}{{unit}}, menos de la mitad de las repeticiones anteriores de la serie (referencia {{ref}}{{unit}}, umbral {{min}}{{unit}})",
+    "partialHint": "Si pertenece a la serie igualmente, por ejemplo porque acortas el recorrido a propósito, añádela con +1.",
+    "partialLog": "Protección contra repeticiones parciales: {{n}} descartadas – {{list}}",
+    "partialItem": "{{time}} s: recorrido {{rom}} < umbral {{min}} (referencia {{ref}})",
     "unassessable": "no evaluable ({{why}})",
     "reason": {
+      "partialRep": "recorrido pequeño dentro de la serie",
       "view": "vista incorrecta",
       "occluded": "puntos del cuerpo ocultos",
       "lowVisibility": "detección insegura",

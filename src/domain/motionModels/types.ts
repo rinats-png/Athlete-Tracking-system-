@@ -229,13 +229,18 @@ export interface CycleQuality {
 export interface CycleAssessment {
   verdict: CycleVerdict
   /** Grund für «rejected» (das erste nicht erfüllte Merkmal, 'landing' = Abfangen nach einem Sprung) bzw. «unassessable». */
-  reason: RequirementId | UnassessableReason | 'landing' | null
+  reason: RequirementId | UnassessableReason | 'landing' | 'partialRep' | null
   requirements: RequirementResult[]
   /** Erreichte Phasen mit Zeitpunkt (s); null ohne Phasenmodell. */
   sequence: { id: PhaseId; t: number }[] | null
   quality: CycleQuality
   /** Anteil erfüllter, messbarer Pflichtmerkmale (0..1); null ohne messbare Merkmale. */
   fulfilment: number | null
+  /**
+   * R13.22-T: nur bei `reason: 'partialRep'` — Wert und Schwelle des
+   * Teilwiederholungsschutzes (`partialRepCheck` in `repCounter.ts`).
+   */
+  partial?: PartialRepInfo
   /** Perspektivstufe (R12.19a); fehlt bei Bewertungen von vor R12.19a. */
   perspective?: PerspectiveStage
   /**
@@ -244,6 +249,24 @@ export interface CycleAssessment {
    * (R12.19b). Leer = keine. Entscheidet nicht über die Zählung.
    */
   hints?: HintId[]
+}
+
+/**
+ * Wert und Schwelle des Teilwiederholungsschutzes (R13.22-T). Bezug: Umfang
+ * dieses Zyklus gegen den Median der Umfänge der bis dahin im Satz gezählten
+ * Wiederholungen (Einheit der Zählgröße: Grad oder Prozent).
+ */
+export interface PartialRepInfo {
+  /** Umfang des verworfenen Zyklus. */
+  romDeg: number
+  /** Bezug: Median der Umfänge der bisher gezählten Wiederholungen des Satzes. */
+  refDeg: number
+  /** Anzahl der bisher gezählten Wiederholungen, aus denen der Bezug stammt. */
+  refReps: number
+  /** Anteil des Bezugs, ab dem ein Zyklus zählt (0,5). */
+  minShare: number
+  /** Schwelle in der Einheit der Zählgröße (`minShare × refDeg`). */
+  minDeg: number
 }
 
 /** Hinweisschlüssel (R12.19b), Text unter `motionModel.hint.<id>`. */

@@ -5130,6 +5130,7 @@
       "hints": "Hinweise",
       "noHints": "Keine Hinweise in diesem Satz.",
       "notCounted": "Nicht gezählt: {{count}}",
+      "maybePartial": "{{count}} Wiederholungen erkannt. {{maybe}} weitere möglicherweise ausgeführt (kleiner Umfang). Mit +1 ergänzbar.",
       "history": "Frühere Einheiten",
       "historyFirst": "Kein früherer Satz dieser Übung zum Vergleich.",
       "historyMissing": "Für ein Urteil fehlen noch {{count}} Sätze (eigener Messfehler).",
@@ -5653,7 +5654,8 @@
       "errors": "Technische Fehlermeldungen",
       "brightness": "Helligkeit (Median, 0–255)",
       "warnings": "Aufnahmehinweise",
-      "skipped": "Bewusst ausgelassen (Leistung)"
+      "skipped": "Bewusst ausgelassen (Leistung)",
+      "partialReps": "Teilwiederholungen verworfen (Umfang unter der Hälfte des Satzes)"
     },
     "bench": {
       "title": "Kameraleistung",
@@ -6083,8 +6085,13 @@
   "motionModel": {
     "skipped": "Nicht gezählt: {{n}} · zuletzt {{reason}}",
     "rejected": "passt nicht zur Übung ({{feature}})",
+    "partial": "Umfang {{rom}}{{unit}} unter der Hälfte der bisherigen Wiederholungen des Satzes (Bezug {{ref}}{{unit}}, Schwelle {{min}}{{unit}})",
+    "partialHint": "Gehört sie trotzdem zum Satz, etwa weil du bewusst kürzer ausführst, ergänze sie mit +1.",
+    "partialLog": "Teilwiederholungsschutz: {{n}} verworfen – {{list}}",
+    "partialItem": "{{time}} s: Umfang {{rom}} < Schwelle {{min}} (Bezug {{ref}})",
     "unassessable": "nicht bewertbar ({{why}})",
     "reason": {
+      "partialRep": "kleiner Umfang im Satz",
       "view": "falsche Ansicht",
       "occluded": "Körperpunkte verdeckt",
       "lowVisibility": "Erkennung unsicher",

@@ -36,6 +36,7 @@ Auftrag: [auftrag-r13-20.md](auftrag-r13-20.md).
 | Paket | Inhalt | Stand |
 |---|---|---|
 | R13.20-K | Gepaarte Fehleranalyse MediaPipe/RTMPose, Seitenauswahl, adaptive Grenzwerte, Fehlzählschutz, LOSO | fertig: Vier-Felder MediaPipe×RTMPose 99/4/21/7 (Fehler bei S03, S06); 27. Nullzählung geklärt (26 Videos + 1 ohne geschlossenen Zyklus); belegt übernehmbar nur Teilwiederholungsschutz `romRel` 0,5; Seitenvarianten und Grenzwertlockerungen nicht belegt; «2 aus 3» für Kreuzheben Kandidat nach R13-Q (`docs/r13/r13-20-erkennung.md`) |
+| R13.22-T | Teilwiederholungsschutz `romRel` 0,5 im Produktcode (`admitRep`), Grund `partialRep`, 8 Sprachen, Prüfmodus-Anzeige, Version 1.2.0, Wirkung je Übung | fertig, Details [r13-22-teilwiederholung.md](r13-22-teilwiederholung.md); Gegenprobe V-Satz: kein Verlust richtig erkannter Wiederholungen, real veränderte Teilwdh −7 |
 | R13.20-V | Gemeinsamer Prüfsatz Mehrfachsätze und Negativbeispiele, Kennzahlen je Ereignis, Basislauf aktuell und vor R12.19 | fertig: 2 297 Fälle (real 98 Sätze/311 Negative); real exakt 0,663, F1 0,940, Fehlzählung Negative 10,6 %; vor R12.19 gleich (0,673 / 0,941 / 11,3 %) — R12.19 auf realen Daten ohne messbare Änderung (`docs/r13/r13-20-mehrfach.md`) |
 | R13.20-H | Modellvergleich mit Rechteprüfung, hybride Architekturen A–F, Lenovo-Skripte | läuft (Basis e0e4927) |
 | R13.20-D | Dashboard: Vergleich aller Verfahren | fertig: Reiter «Vergleich aller Verfahren», 4 915 gekennzeichnete Zahlen, Zielerreichung: kein Ziel erreicht (`docs/r13/r13-20-dashboard.md`); H erscheint automatisch |

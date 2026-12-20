@@ -24,6 +24,8 @@ export interface MotionSession {
   method: EvalMethod
   pipeline: PipelineState
   counters: Partial<Record<EvalMethod, CounterState>>
+  /** Nur Prüfstand: Teilwiederholungsschutz anders oder aus (`null`); fehlt = Weg der App. */
+  partialShare?: number | null
 }
 
 export interface SessionOptions {
@@ -32,20 +34,25 @@ export interface SessionOptions {
   /** Alle drei Verfahren parallel zählen (Prüfmodus, Prüfstand). */
   parallel?: boolean
   pipeline?: Partial<PipelineParams>
+  /**
+   * Nur Prüfstand (Vorher-Nachher-Messung, R13.22-T): kleinster Anteil am Bezugsumfang des
+   * Satzes (`PARTIAL_REP_MIN_SHARE`); `null` = Schutz aus. App und Prüfmodus setzen das nie.
+   */
+  partialShare?: number | null
 }
 
 /** Zähler eines Verfahrens: räumlich und adaptiv nehmen die Tiefe in den Zählwinkel. */
-export const counterFor = (rule: CameraExercise, m: EvalMethod): CounterState => startCounter(rule, { spatial: m !== '2d' })
+export const counterFor = (rule: CameraExercise, m: EvalMethod, partialShare?: number | null): CounterState => startCounter(rule, { spatial: m !== '2d', partialShare })
 
 export function startSession(rule: CameraExercise, opt: SessionOptions = {}): MotionSession {
   const method = opt.method ?? STANDARD_METHOD
   const methods = opt.parallel ? EVAL_METHODS : [method]
-  return { rule, method, pipeline: startPipeline(opt.pipeline ?? {}), counters: Object.fromEntries(methods.map((m) => [m, counterFor(rule, m)])) }
+  return { rule, method, pipeline: startPipeline(opt.pipeline ?? {}), counters: Object.fromEntries(methods.map((m) => [m, counterFor(rule, m, opt.partialShare)])), ...(opt.partialShare !== undefined ? { partialShare: opt.partialShare } : {}) }
 }
 
 /** Zähler neu aufsetzen (Beginn des Zählens nach der Aufstellhilfe); die Vorverarbeitung läuft weiter. */
 export function restartCounters(s: MotionSession): MotionSession {
-  return { ...s, counters: Object.fromEntries(Object.keys(s.counters).map((m) => [m, counterFor(s.rule, m as EvalMethod)])) }
+  return { ...s, counters: Object.fromEntries(Object.keys(s.counters).map((m) => [m, counterFor(s.rule, m as EvalMethod, s.partialShare)])) }
 }
 
 /** Gezählte Bilder je Verfahren: dieselben vorverarbeiteten Punkte in den Zähler. */

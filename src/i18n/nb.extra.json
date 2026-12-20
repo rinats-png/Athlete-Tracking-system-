@@ -5130,6 +5130,7 @@
       "hints": "Hint",
       "noHints": "Ingen hint i dette settet.",
       "notCounted": "Ikke telt: {{count}}",
+      "maybePartial": "{{count}} repetisjoner registrert. {{maybe}} til muligens utført (lite bevegelsesutslag). Legg til med +1 hvis de hører med.",
       "history": "Tidligere økter",
       "historyFirst": "Ingen tidligere sett av denne øvelsen å sammenligne med.",
       "historyMissing": "Det mangler fortsatt {{count}} sett for en vurdering (egen målefeil).",
@@ -5653,7 +5654,8 @@
       "errors": "Tekniske feilmeldinger",
       "brightness": "Lysstyrke (median, 0–255)",
       "warnings": "Bildemerknader",
-      "skipped": "Bevisst hoppet over (ytelse)"
+      "skipped": "Bevisst hoppet over (ytelse)",
+      "partialReps": "Delvise repetisjoner forkastet (utslag under halvparten av serien)"
     },
     "bench": {
       "title": "Kameraytelse",
@@ -6083,8 +6085,13 @@
   "motionModel": {
     "skipped": "Ikke telt: {{n}} · sist {{reason}}",
     "rejected": "passer ikke til øvelsen ({{feature}})",
+    "partial": "bevegelsesutslag på {{rom}}{{unit}}, under halvparten av seriens tidligere repetisjoner (referanse {{ref}}{{unit}}, terskel {{min}}{{unit}})",
+    "partialHint": "Hører den likevel til serien, for eksempel fordi du bevisst forkorter bevegelsen, legger du den til med +1.",
+    "partialLog": "Vern mot delvise repetisjoner: {{n}} forkastet – {{list}}",
+    "partialItem": "{{time}} s: utslag {{rom}} < terskel {{min}} (referanse {{ref}})",
     "unassessable": "kan ikke vurderes ({{why}})",
     "reason": {
+      "partialRep": "lite bevegelsesutslag i serien",
       "view": "feil vinkel",
       "occluded": "kroppspunkter skjult",
       "lowVisibility": "gjenkjenning usikker",

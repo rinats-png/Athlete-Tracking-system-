@@ -47,6 +47,26 @@ test('Nachentscheid aus dem Zyklus-Datensatz = Entscheidung der App (deadlift, f
   assert.ok(n > 0)
 })
 
+test('Fehlzählschutz romRel 0,5 im Nachentscheid = Teilwiederholungsschutz der App (R13.22-T)', () => {
+  let n = 0
+  let verworfen = 0
+  for (const f of faelle) {
+    const b = k.bilderVon(f.x.a)
+    for (const regel of new Set([f.regel, 'deadlift', 'front_squat', 'back_squat'])) {
+      // Die App zählt mit dem Schutz (partialShare 0,5), der Kern sonst ohne und der Nachentscheid wendet ihn an.
+      const app = k.zaehle(b, regel, f.x.a.seitenverhaeltnis, { partialShare: 0.5 })
+      const z = zyklenAus(k, b, f.x.a.seitenverhaeltnis, regel)
+      const nach = ereignisse(k, { regel, zyklen: z.zyklen, ersteMitPunkten: z.ersteMitPunkten }, { grenze: { art: 'fest' }, schutz: { romRel: 0.5 } })
+      assert.deepEqual(nach, app.ereignisse, `${f.id} ${regel}`)
+      verworfen += app.verworfen.filter((c) => c.assessment.reason === 'partialRep').length
+      n++
+    }
+  }
+  assert.ok(n > 0)
+  // Der Vergleich ist nicht leer: mindestens ein Zyklus wurde als Teilwiederholung verworfen.
+  assert.ok(verworfen > 0, 'keine Teilwiederholung im Prüfsatz verworfen')
+})
+
 test('Modellpatches sind nach dem Lauf zurückgesetzt', () => {
   const vorher = JSON.stringify(k.MOTION_MODELS.deadlift)
   const f = faelle.find((x) => x.regel === 'deadlift')

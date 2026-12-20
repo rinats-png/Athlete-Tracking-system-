@@ -37,6 +37,15 @@
  * kein Modell. Generisches Zählen über das Muster gibt es für
  * Bibliotheksübungen nicht mehr (`cameraRuleFor`).
  *
+ * TEILWIEDERHOLUNGSSCHUTZ (R13.22-T, `partialRepCheck`): Ein Zyklus, den
+ * Modell und Mindestumfang durchlassen, zählt nicht, wenn sein Umfang unter
+ * der Hälfte des Medians der bis dahin im SELBEN Satz gezählten
+ * Wiederholungen liegt (Grund `partialRep`, mit Wert und Schwelle). Bezug ist
+ * der eigene Satz, keine Norm: ein Satz, der durchgehend kurz bleibt (Rack
+ * Pull, Pin Squat, Board Press, Lengthened Partials), zählt vollständig. Die
+ * erste gezählte Wiederholung eines Satzes hat keinen Bezug und zählt.
+ * Gründe und Grenzen: docs/r13/r13-22-teilwiederholung.md.
+ *
  * Die Punkte kommen von der Pose-Erkennung auf dem Gerät (MediaPipe Pose,
  * 33 Punkte, Koordinaten 0..1). Kein Bild erreicht diese Datei.
  *
@@ -48,7 +57,7 @@ import { DEFAULT_STREAM, startStream, stepStream, flushStream, smoothSeries, typ
 import { addSample, afterRequirements, AFTER_WINDOW_S, assessCycle, modelPoints, openCycle, resolveAfter, VIEW_CONFLICT_SHARE, type FrameSample, type ModelAccumulator } from '@/domain/motionModels/evaluate'
 import { frameSignals, pointsVisibility, type Signals } from '@/domain/motionModels/signals'
 import { motionModelFor } from '@/domain/motionModels/models'
-import type { CycleAssessment, DevelopmentStage, MotionModel, UnassessableReason } from '@/domain/motionModels/types'
+import type { CycleAssessment, DevelopmentStage, MotionModel, PartialRepInfo, UnassessableReason } from '@/domain/motionModels/types'
 
 export type RepPattern = 'squat' | 'hinge' | 'push' | 'pull'
 
@@ -81,6 +90,29 @@ export function appLandmarks(lm: readonly Landmark[] | null): Landmark[] | null 
 export const MIN_VISIBILITY = 0.5
 /** Mindest-Amplitude einer Wiederholung in Grad (Muster ohne Katalogeintrag). */
 export const MIN_AMPLITUDE_DEG = 35
+
+/**
+ * Teilwiederholungsschutz (R13.22-T): kleinster Anteil am Bezugsumfang des
+ * Satzes. 0,5 ist die in R13.20-K gewählte Stufe (Gitter 0,4 / 0,5 / 0,6 am
+ * Entwicklungs- und Kalibriersatz): sie verlor auf der synthetischen Prüfung,
+ * den eigenen Fällen, den Ermüdungssätzen, MyDeadlift und dem Mehrfach-
+ * Prüfsatz keine richtige Wiederholung; 0,6 verlor 10 richtige.
+ */
+export const PARTIAL_REP_MIN_SHARE = 0.5
+
+/**
+ * Prüft, ob ein Zyklus mit Umfang `romDeg` (gerundet wie `Rep.romDeg`) eine
+ * Teilwiederholung ist: Umfang unter `share` × Median der Umfänge der bisher
+ * GEZÄHLTEN Wiederholungen des Satzes. Kausal (nur Vergangenes), ohne
+ * gezählte Wiederholung kein Bezug (null). Verworfene Zyklen gehen nicht in
+ * den Bezug ein, damit er nicht nach unten wandert. Rein.
+ */
+export function partialRepCheck(reps: readonly { romDeg: number }[], romDeg: number, share: number = PARTIAL_REP_MIN_SHARE): PartialRepInfo | null {
+  if (reps.length === 0 || !(share > 0)) return null
+  const refDeg = medianOf(reps.map((r) => r.romDeg))
+  if (!(romDeg < share * refDeg)) return null
+  return { romDeg, refDeg, refReps: reps.length, minShare: share, minDeg: Math.round(share * refDeg * 10) / 10 }
+}
 
 /**
  * Regeln für die vier Muster der Übungsdatenbank — der Rückfall für Übungen
@@ -471,9 +503,16 @@ export interface RepState {
    * auf das Zählen.
    */
   vel?: { t: number; x: number; down: number; up: number } | null
+  /**
+   * Teilwiederholungsschutz (R13.22-T): kleinster Anteil am Bezugsumfang des Satzes.
+   * Fehlt = `PARTIAL_REP_MIN_SHARE` (der Weg der App); `null` schaltet den Schutz aus —
+   * nur für den Prüfstand (Vorher-Nachher-Messung, Verfahrensvergleich), nie im Produkt.
+   */
+  partialShare?: number | null
 }
 
-export const startReps = (): RepState => ({ phase: 'top', top: null, topT: null, bottom: null, bottomT: null, reps: [], lastT: null, ranges: {}, margins: {}, before: {}, baseline: null, seenT: null, gapS: 0, skipped: [], lastSkipped: false, startSample: null, acc: null, airborne: false, afterFlight: false, pending: null, awaiting: null, riseRecent: [] })
+/** `opt.partialShare`: nur Prüfstand (siehe `RepState.partialShare`). */
+export const startReps = (opt: { partialShare?: number | null } = {}): RepState => ({ ...(opt.partialShare !== undefined ? { partialShare: opt.partialShare } : {}), phase: 'top', top: null, topT: null, bottom: null, bottomT: null, reps: [], lastT: null, ranges: {}, margins: {}, before: {}, baseline: null, seenT: null, gapS: 0, skipped: [], lastSkipped: false, startSample: null, acc: null, airborne: false, afterFlight: false, pending: null, awaiting: null, riseRecent: [] })
 
 /** Ein wartender Landungszyklus ohne folgende Flugphase: Abfangen des letzten Sprungs, zählt nicht. */
 function landingSkipped(s: RepState): RepState {
@@ -484,6 +523,21 @@ function landingSkipped(s: RepState): RepState {
 }
 
 /**
+ * Eine Wiederholung, die alle Merkmale erfüllt hat, in den Satz aufnehmen —
+ * der EINE Eingang für alle Wege (sofort, nach dem Merkmal «danach», nach der
+ * Flugphase). Hier greift der Teilwiederholungsschutz (R13.22-T): gegen den
+ * Bezug des Satzes zu klein → nicht gezählt, mit Grund `partialRep`, Wert und
+ * Schwelle in der Bewertung. Ohne Bewertung (kein Modell, nur Winkel) gilt er nicht.
+ */
+function admitRep(s: RepState, rep: Rep): RepState {
+  const share = s.partialShare === undefined ? PARTIAL_REP_MIN_SHARE : s.partialShare
+  const partial = rep.assessment && share != null ? partialRepCheck(s.reps, rep.romDeg, share) : null
+  if (!rep.assessment || !partial) return { ...s, reps: [...s.reps, { ...rep, index: s.reps.length + 1 }], lastSkipped: false }
+  const assessment: CycleAssessment = { ...rep.assessment, verdict: 'rejected', reason: 'partialRep', partial }
+  return { ...s, skipped: [...s.skipped, { startT: rep.startT, turnT: rep.turnT, endT: rep.endT, romDeg: rep.romDeg, assessment }], lastSkipped: true }
+}
+
+/**
  * Einen Zyklus, der auf ein Merkmal nach der Zählung wartet, mit dem
  * nächsten Bild fortschreiben bzw. (`final`) abschließen: erfüllt → zählt,
  * sonst nicht gezählt mit Grund (R12.2b).
@@ -491,7 +545,7 @@ function landingSkipped(s: RepState): RepState {
 function settleAwaiting(s: RepState, model: MotionModel | null, sample: FrameSample | null, t: number, final: boolean): RepState {
   const w = s.awaiting
   if (!w) return s
-  if (!model || !w.rep.assessment) return { ...s, awaiting: null, reps: [...s.reps, { ...w.rep, index: s.reps.length + 1 }], lastSkipped: false }
+  if (!model || !w.rep.assessment) return admitRep({ ...s, awaiting: null }, w.rep)
   const best: Signals = { ...w.best }
   if (sample) {
     for (const r of afterRequirements(model)) {
@@ -502,7 +556,7 @@ function settleAwaiting(s: RepState, model: MotionModel | null, sample: FrameSam
   const done = resolveAfter(model, w.rep.assessment, best, final || t > w.until)
   if (!done) return { ...s, awaiting: { ...w, best } }
   const rep: Rep = { ...w.rep, assessment: done }
-  if (done.verdict === 'counted') return { ...s, awaiting: null, reps: [...s.reps, { ...rep, index: s.reps.length + 1 }], lastSkipped: false }
+  if (done.verdict === 'counted') return admitRep({ ...s, awaiting: null }, rep)
   return { ...s, awaiting: null, skipped: [...s.skipped, { startT: rep.startT, turnT: rep.turnT, endT: rep.endT, romDeg: rep.romDeg, assessment: done }], lastSkipped: true }
 }
 
@@ -681,7 +735,7 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
       const landing = model?.landing
       if (landing && features[landing.feature as FeatureId] === true) {
         s = { ...s, airborne: true }
-        if (s.pending) s = { ...s, reps: [...s.reps, { ...s.pending, index: s.reps.length + 1 }], pending: null, lastSkipped: false }
+        if (s.pending) s = admitRep({ ...s, pending: null }, s.pending)
       }
     }
     const before = beforeConds.length ? accumulate(s.before, beforeConds, ctx, baseline, riseY) : s.before
@@ -780,7 +834,7 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
     if (model?.landing && s.afterFlight) return { ...s, ...after, pending: rep, lastSkipped: false }
     // Merkmal nach der Zählung (R12.2b): warten, ab dem Bild der Zählung.
     if (model && assessment && afterRequirements(model).length) return settleAwaiting({ ...s, ...after, awaiting: { rep, until: t + AFTER_WINDOW_S, best: {} }, lastSkipped: false }, model, sample, t, false)
-    return { ...s, ...after, reps: [...s.reps, rep], lastSkipped: false }
+    return admitRep({ ...s, ...after }, rep)
   }
   return { ...s, phase: 'up' }
 }
@@ -880,7 +934,7 @@ export interface CounterQualityState {
 
 const QUALITY_KEEP = 150
 
-export const startCounter = (rule: CameraExercise, opt: { spatial?: boolean } = {}): CounterState => ({ rule, stream: startStream<FrameContext>(), reps: startReps(), quality: { dts: [], resid: [], lastT: null }, side: null, ...(opt.spatial ? { spatial: true } : {}) })
+export const startCounter = (rule: CameraExercise, opt: { spatial?: boolean; partialShare?: number | null } = {}): CounterState => ({ rule, stream: startStream<FrameContext>(), reps: startReps({ partialShare: opt.partialShare }), quality: { dts: [], resid: [], lastT: null }, side: null, ...(opt.spatial ? { spatial: true } : {}) })
 
 const keep = (xs: number[], v: number) => (xs.length >= QUALITY_KEEP ? [...xs.slice(xs.length - QUALITY_KEEP + 1), v] : [...xs, v])
 

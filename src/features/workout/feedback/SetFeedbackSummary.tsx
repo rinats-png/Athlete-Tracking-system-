@@ -4,7 +4,7 @@ import type { SetSummary } from '@/domain/feedback'
 import { formatNumber } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useLocale } from '@/features/shared/useLocale'
-import { hintDetail, hintText, referenceSummaryLines, signed, tempoLineText, unitSymbol } from './hintText'
+import { hintDetail, hintText, referenceSummaryLines, rejectedReasonText, signed, tempoLineText, unitSymbol } from './hintText'
 
 /**
  * Zusammenfassung nach dem Satz (R12.8, docs/r12/technikfeedback.md):
@@ -32,7 +32,7 @@ export function SetFeedbackSummary({ summary, name, count, onDone }: { summary: 
   // Gründe wie im Zähler (`CameraCounter`): nicht bewertbar bzw. passt nicht zur Übung, je mit Anzahl.
   const reasons = [
     ...Object.entries(summary.notCounted.unassessable).map(([r, n]) => `${t('motionModel.unassessable', { why: t(`motionModel.reason.${r}`) })} × ${n}`),
-    ...Object.entries(summary.notCounted.rejectedBy).map(([r, n]) => `${t('motionModel.rejected', { feature: r === 'sequence' ? t('motionModel.reason.sequence') : t(`motionModel.req.${r}`) })} × ${n}`),
+    ...Object.entries(summary.notCounted.rejectedBy).map(([r, n]) => `${rejectedReasonText(r, t)} × ${n}`),
   ]
   const history = summary.history
 
@@ -146,6 +146,11 @@ export function SetFeedbackSummary({ summary, name, count, onDone }: { summary: 
               )
             })}
           </ul>
+        )}
+        {(summary.notCounted.rejectedBy.partialRep ?? 0) > 0 && (
+          <p className="mt-3 text-[13px] text-ink-secondary" data-testid="feedback-summary-maybe">
+            {t('feedback.sum.maybePartial', { count, maybe: summary.notCounted.rejectedBy.partialRep })}
+          </p>
         )}
         {summary.notCounted.total > 0 && (
           <p className="mt-3 text-[13px] text-ink-secondary" data-testid="feedback-summary-notcounted">

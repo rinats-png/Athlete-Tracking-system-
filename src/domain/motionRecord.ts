@@ -40,9 +40,24 @@ import type { StoredCalibration, StoredMotionEntry, StoredMotionRep, StoredMotio
  * Verdichtung hier etwas ändert, das Werte verschiebt. Sätze verschiedener
  * Fassung werden nicht miteinander verglichen.
  */
-export const MOTION_ALGO_VERSION = '1.1.0'
+export const MOTION_ALGO_VERSION = '1.2.0'
 // 1.1.0 (R12.19a): Punkte durch das Skelettmodul (`motionPipeline`) vor dem Zähler, Ansicht aus
 // mehreren Segmenten, schräg gezählt mit entfallenen Zusatzwerten — andere Zahlen als 1.0.0.
+// 1.2.0 (R13.22-T): Teilwiederholungsschutz (`partialRepCheck`): ein Zyklus unter der Hälfte des Medians
+// der bisher gezählten Wiederholungen des Satzes zählt nicht (Grund `partialRep`). Sätze mit 1.1.0 und
+// früher bleiben les- und anzeigbar, gelten aber als anderes Verfahren: `comparableKey` vergleicht sie
+// nicht mit 1.2.0-Sätzen (Zahl und Umfang können sich unterscheiden).
+
+/**
+ * Hat die Fassung `algo` den Teilwiederholungsschutz (ab 1.2.0)? Für Anzeigen und Auswertungen, die
+ * ältere Sätze als «ohne Schutz gezählt» kennzeichnen. Unbekannte oder unlesbare Fassungen: nein.
+ */
+export function hasPartialRepGuard(algo: string | null | undefined): boolean {
+  const m = /^(\d+)\.(\d+)\.(\d+)$/.exec(algo ?? '')
+  if (!m) return false
+  const [maj, min] = [Number(m[1]), Number(m[2])]
+  return maj > 1 || (maj === 1 && min >= 2)
+}
 
 /**
  * Posenmodelle, die `lib/pose.ts` laden kann (`PoseModel`), je mit dem Anfang

@@ -114,12 +114,13 @@ export function vorverarbeitet(a: Aufnahme, verfahren: Verfahren = '2d', pipelin
 }
 
 /** Eine Aufnahme mit einer Regel durch den produktiven Weg schicken (Standard 2D wie in der App). */
-export function zaehle(a: Aufnahme, r: Regel, mitWinkel = false, opt: { mitTiefe?: boolean; verfahren?: Verfahren; pipeline?: Partial<PipelineParams> } = {}): Zaehllauf {
+export function zaehle(a: Aufnahme, r: Regel, mitWinkel = false, opt: { mitTiefe?: boolean; verfahren?: Verfahren; pipeline?: Partial<PipelineParams>; partialShare?: number | null } = {}): Zaehllauf {
   const verfahren: Verfahren = opt.verfahren ?? (opt.mitTiefe ? 'obergrenze' : '2d')
   const methode: EvalMethod = verfahren === 'obergrenze' ? 'raeumlich' : verfahren
   const frames = vorverarbeitet(a, verfahren, opt.pipeline)
   // Dieselben Schritte wie `stepSession` in der App: vorverarbeitetes Bild → `countPrepared`, am Ende `finishSession`.
-  let s = startSession(r.regel, { method: methode })
+  // `partialShare`: nur für die Vorher-Nachher-Messung des Teilwiederholungsschutzes (R13.22-T); sonst der Weg der App.
+  let s = startSession(r.regel, { method: methode, ...(opt.partialShare !== undefined ? { partialShare: opt.partialShare } : {}) })
   const ereignisse: number[] = []
   const fehlend: boolean[] = []
   const winkel: (number | null)[] = []

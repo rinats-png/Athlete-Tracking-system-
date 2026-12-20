@@ -5130,6 +5130,7 @@
       "hints": "Indications",
       "noHints": "Aucune indication pour cette série.",
       "notCounted": "Non comptées : {{count}}",
+      "maybePartial": "{{count}} répétitions détectées. {{maybe}} de plus peut-être effectuées (faible amplitude). Ajoute-les avec +1 si elles comptent.",
       "history": "Séances précédentes",
       "historyFirst": "Aucune série précédente de cet exercice pour comparer.",
       "historyMissing": "Il manque encore {{count}} séries pour un verdict (erreur de mesure propre).",
@@ -5653,7 +5654,8 @@
       "errors": "Messages d'erreur techniques",
       "brightness": "Luminosité (médiane, 0–255)",
       "warnings": "Remarques sur l’image",
-      "skipped": "Ignorées volontairement (performance)"
+      "skipped": "Ignorées volontairement (performance)",
+      "partialReps": "Répétitions partielles écartées (amplitude sous la moitié de la série)"
     },
     "bench": {
       "title": "Performance de la caméra",
@@ -6083,8 +6085,13 @@
   "motionModel": {
     "skipped": "Non comptées : {{n}} · dernière {{reason}}",
     "rejected": "ne correspond pas à l’exercice ({{feature}})",
+    "partial": "amplitude de {{rom}}{{unit}}, moins de la moitié des répétitions précédentes de la série (référence {{ref}}{{unit}}, seuil {{min}}{{unit}})",
+    "partialHint": "Si elle fait quand même partie de la série, par exemple parce que tu raccourcis volontairement l'amplitude, ajoute-la avec +1.",
+    "partialLog": "Protection contre les répétitions partielles : {{n}} écartée(s) – {{list}}",
+    "partialItem": "{{time}} s : amplitude {{rom}} < seuil {{min}} (référence {{ref}})",
     "unassessable": "non évaluable ({{why}})",
     "reason": {
+      "partialRep": "faible amplitude dans la série",
       "view": "mauvais angle de vue",
       "occluded": "points du corps masqués",
       "lowVisibility": "détection incertaine",

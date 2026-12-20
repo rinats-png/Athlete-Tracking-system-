@@ -27,7 +27,7 @@ import { cn } from '@/lib/utils'
 import { formatNumber } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
 import { Row } from '@/components/ui/Row'
-import { CameraFeedback, referenceLineText, SetFeedbackSummary, setSummaryFor, tempoLineText, type FeedbackHandle } from './feedback'
+import { CameraFeedback, cycleReasonText, referenceLineText, SetFeedbackSummary, setSummaryFor, tempoLineText, type FeedbackHandle } from './feedback'
 
 /**
  * Kamera zählt mit (Mockups «Vorher: aufstellen und prüfen», «Die Kamera
@@ -562,7 +562,9 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
     }
     // Prüfmodus: die reine Kamerazahl (ohne −1/+1) für den Vergleich mit der Referenz.
     // Dazu je Verfahren die Zahl (parallel gezählt), Ansichtswechsel und häufigste Perspektivstufe.
-    telemetryRef.current?.finish(done.reps.reps.length, { method: finished.method, methods: methodCounts(finished), viewChanges: persp.current.changes, stage: dominantStage(persp.current) })
+    // R13.22-T: verworfene Teilwiederholungen mit Wert und Schwelle (nur Prüfmodus, nachvollziehbar im Export).
+    const partialReps = done.reps.skipped.flatMap((k) => (k.assessment.reason === 'partialRep' && k.assessment.partial ? [{ t: k.endT, romDeg: k.assessment.partial.romDeg, refDeg: k.assessment.partial.refDeg, minDeg: k.assessment.partial.minDeg, refReps: k.assessment.partial.refReps }] : []))
+    telemetryRef.current?.finish(done.reps.reps.length, { method: finished.method, methods: methodCounts(finished), viewChanges: persp.current.changes, stage: dominantStage(persp.current), partialReps })
     const n = Math.max(0, done.reps.reps.length + adjust)
     // Bewegungsdaten des Satzes (R12.9) — auf beiden Wegen, mit und ohne
     // Zusammenfassung. Sie dürfen den Satz nie aufhalten: scheitern sie, geht
@@ -614,11 +616,10 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
   // letzten Grund. Das Abfangen nach einem Sprung gehört zum Sprung und wird nicht gemeldet.
   const skipped = reps.skipped.filter((k) => k.assessment.reason !== 'landing')
   const lastSkip = skipped.at(-1)?.assessment
-  const skipReason = !lastSkip
-    ? null
-    : lastSkip.verdict === 'unassessable'
-    ? t('motionModel.unassessable', { why: t(`motionModel.reason.${lastSkip.reason}`) })
-    : t('motionModel.rejected', { feature: lastSkip.reason === 'sequence' ? t('motionModel.reason.sequence') : t(`motionModel.req.${lastSkip.reason}`) })
+  const skipReason = !lastSkip ? null : cycleReasonText(lastSkip, t, { locale, unit: countUnit(rule) })
+  // R13.22-T: Teilwiederholung verworfen — in der Trainingsansicht bleibt die Korrektur von Hand (+1), im Prüfmodus stehen alle mit Wert und Schwelle.
+  const partials = skipped.filter((k) => k.assessment.reason === 'partialRep')
+  const lastPartial = lastSkip?.reason === 'partialRep'
   const judged = new Set(criteria.map((c) => c.feature))
   const featureLines = rule.conditions
     .filter((c) => !judged.has(c.feature))
@@ -745,6 +746,12 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
               {lastLine && <p className="mt-1 text-[13px] text-ink-secondary" data-testid="camera-last">{t('workout.camera.lastRep', { text: lastLine })}</p>}
               {referenceLine && <p className="mt-1 text-[13px] text-ink-secondary" data-testid="camera-reference">{referenceLine}</p>}
               {skipReason && <p className="mt-1 text-[13px] text-[var(--warning)]" data-testid="camera-skipped">{t('motionModel.skipped', { n: skipped.length, reason: skipReason })}</p>}
+              {lastPartial && <p className="mt-1 text-[12px] text-ink-secondary" data-testid="camera-partial-hint">{t('motionModel.partialHint')}</p>}
+              {telemetry && partials.length > 0 && (
+                <p className="mt-1 text-[12px] text-ink-secondary tabular-nums" data-testid="camera-partials">
+                  {t('motionModel.partialLog', { n: partials.length, list: partials.map((k) => t('motionModel.partialItem', { time: formatNumber(k.endT, locale, 1), rom: formatNumber(k.romDeg, locale, 0), ref: formatNumber(k.assessment.partial?.refDeg ?? 0, locale, 0), min: formatNumber(k.assessment.partial?.minDeg ?? 0, locale, 1) })).join(' · ') })}
+                </p>
+              )}
               {featureLines.map((f) => (
                 <p key={f.id} className="mt-1 text-[13px] text-ink-secondary" data-testid={`camera-feature-${f.id}`}>{t('workout.camera.tally', { feature: t(`workout.camera.feature.${f.id}`), yes: f.tally.yes, of: f.tally.of })}</p>
               ))}

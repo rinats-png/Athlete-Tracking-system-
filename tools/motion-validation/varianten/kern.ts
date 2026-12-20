@@ -7,7 +7,11 @@
  *   Satzende:      flushStream → stepReps → settleReps → counterSummary
  *
  * Ohne Variante (`seite: 'fest'`, keine Punktvariante, kein Modellpatch)
- * läuft unverändert `stepCounter`/`finishCounter` der App. Mit einer anderen
+ * läuft unverändert `stepCounter`/`finishCounter` der App — mit einer
+ * Ausnahme: Der Teilwiederholungsschutz der App (R13.22-T) ist hier aus
+ * (`Optionen.partialShare`, Standard `null`), weil die Varianten ihn selbst
+ * als Nachentscheid (`romRel`) anwenden; ein Prüffall belegt, dass beides
+ * dieselben Zählungen ergibt. Mit einer anderen
  * Seitenwahl ersetzt dieser Kern NUR die Wahl der Seite (`boundAngle` in
  * `stepCounter`); die übrige Verkettung ist dieselbe wie in `stepCounter`
  * (Prüffall: mit `boundAngle` eingesetzt bitgleich zur App).
@@ -382,6 +386,12 @@ export interface Optionen {
   signale?: boolean
   /** Winkel je Bild mitschreiben. */
   winkel?: boolean
+  /**
+   * Teilwiederholungsschutz der App (R13.22-T, `PARTIAL_REP_MIN_SHARE`). Der Kern zählt standardmäßig OHNE
+   * (`null`): Er ist die Basis der Nachentscheide, die den Schutz selbst als Variante (`romRel`) anwenden
+   * (`verfahren.mjs`) — mit dem App-Schutz in der Basis würde er doppelt wirken. Ein Wert ≥ 0 zählt wie die App.
+   */
+  partialShare?: number | null
 }
 
 export interface SignalBild {
@@ -423,7 +433,7 @@ export function zaehle(bilder: readonly Bild[], regelId: string, aspect: number,
   const sp: SeitenParameter = { ...SEITEN_STANDARD, ...(opt.seitenParameter ?? {}) }
   const pp: PunktParameter = { ...PUNKT_STANDARD, ...(opt.punktParameter ?? {}) }
   return mitPatches(opt.modell, () => {
-    let st: CounterState = startCounter(rule)
+    let st: CounterState = startCounter(rule, { partialShare: opt.partialShare ?? null })
     let sz = neuerSeitenZustand()
     const pz = opt.punkte === 'plausibel' ? neuerPunktZustand() : null
     const ereignisse: number[] = []
@@ -500,9 +510,9 @@ function schritt(state: CounterState, t: number, landmarks: Landmark[] | null, a
 }
 
 /** Nur für den Gleichheitsprüffall: `schritt` mit der App-Seitenwahl (`boundAngle`). */
-export function zaehleMitAppSeite(bilder: readonly Bild[], regelId: string, aspect: number): Rep[] {
+export function zaehleMitAppSeite(bilder: readonly Bild[], regelId: string, aspect: number, partialShare: number | null = null): Rep[] {
   const rule = regelVon(regelId)
-  let st = startCounter(rule)
+  let st = startCounter(rule, { partialShare })
   for (const b of bilder) {
     const lm = appLandmarks(b.punkte)
     const r = boundAngle(rule.count, lm, aspect, st.side ?? null, b.t)

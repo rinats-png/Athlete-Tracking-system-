@@ -5,7 +5,8 @@ import { EVAL_METHODS, prepareSequence, STANDARD_METHOD } from '../../src/domain
 import { finishSession, mainCounter, methodCounts, startSession, stepSession } from '../../src/domain/motionSession'
 import { aufnahme } from './aufnahme'
 import { TIEFENMODELLE } from './tiefe'
-import { alleRegeln, eingabe, zaehle } from './zaehler'
+import { UEBUNGEN } from './uebungen'
+import { alleRegeln, eingabe, regelFuer, zaehle } from './zaehler'
 
 /**
  * Ein Weg (R12.19a): Prüfstand, Prüfmodus und App zählen über dieselbe
@@ -55,6 +56,23 @@ test.describe('Ein Vorverarbeitungsweg für Prüfstand, Prüfmodus und App (R12.
     expect(gezaehlt).toBeGreaterThan(0)
   })
 
+  test('Teilwiederholungsschutz (R13.22-T): App-Ablauf und Prüfstand verwerfen dieselben Zyklen aus demselben Grund', () => {
+    let verworfen = 0
+    for (const id of ['schulterdruecken', 'frontkniebeuge', 'kabelrudern']) {
+      const u = UEBUNGEN.find((x) => x.id === id)!
+      const r = regelFuer(u.bibliothek)!
+      const a = aufnahme({ uebung: u.id, perspektive: u.ansicht, seed: 11, wdh: 8, teilwdh: [{ nach: 2, anteil: 0.35 }, { nach: 5, anteil: 0.55 }] })
+      let s = startSession(r.regel, { method: STANDARD_METHOD })
+      for (let i = 0; i < a.bilder.length; i++) s = stepSession(s, eingabe(a, i), { count: true }).state
+      const summe = counterSummary(mainCounter(finishSession(s)))
+      const bank = zaehle(a, r)
+      expect(summe.reps.length, id).toBe(bank.wdh.length)
+      expect(summe.skipped.map((x) => x.assessment.reason ?? '–')).toEqual(bank.verworfen.map((x) => x.grund))
+      verworfen += summe.skipped.filter((x) => x.assessment.reason === 'partialRep').length
+    }
+    expect(verworfen).toBeGreaterThan(0)
+  })
+
   test('Vorverarbeitung ist rein und ausserhalb der App aufrufbar (prepareSequence = Schritt für Schritt)', () => {
     const a = aufnahme({ uebung: 'kniebeuge', perspektive: 'schraeg', koerper: 'gross', seed: 103, tiefe: TIEFENMODELLE.mittel })
     const inputs = a.bilder.map((_, i) => eingabe(a, i))
@@ -79,6 +97,8 @@ test.describe('Ein Vorverarbeitungsweg für Prüfstand, Prüfmodus und App (R12.
     expect(cam).toMatch(/finishSession\(session\.current\)/)
     // Kein eigener Zähler, keine Punkte an der Vorverarbeitung vorbei.
     expect(cam).not.toMatch(/\bstepCounter\(|\bstartCounter\(|\bfinishCounter\(|appLandmarks|\.detect\(/)
+    // Teilwiederholungsschutz: die App setzt keine eigene Schwelle (nur der Prüfstand darf ihn abschalten).
+    expect(cam).not.toMatch(/partialShare|partialRepCheck/)
     const kal = ohneKommentare('src/features/workout/CalibrationScreen.tsx')
     expect(kal).toMatch(/stepPipeline\(pipe, /)
     expect(kal).not.toMatch(/detector\.detect\(/)

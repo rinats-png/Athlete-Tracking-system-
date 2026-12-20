@@ -191,11 +191,29 @@ export interface PipelineMeta {
   throttled: boolean
 }
 
+/**
+ * Ein vom Teilwiederholungsschutz verworfener Zyklus (R13.22-T) mit Wert und
+ * Schwelle, damit er im Prüfmodus nachvollziehbar bleibt. Einheit von Umfang
+ * und Schwelle: die der Zählgröße der Regel (Grad oder Prozent).
+ */
+export interface PartialRepRecord {
+  /** Ende des Zyklus (s, Zeitbasis des Zählers). */
+  t: number
+  romDeg: number
+  /** Bezug: Median der Umfänge der bis dahin gezählten Wiederholungen des Satzes. */
+  refDeg: number
+  minDeg: number
+  /** Zahl der gezählten Wiederholungen, aus denen der Bezug stammt. */
+  refReps: number
+}
+
 export interface SetEvaluation {
   method: string
   methods: Partial<Record<string, number>>
   viewChanges: number
   stage: string | null
+  /** R13.22-T: verworfene Teilwiederholungen des Hauptverfahrens; fehlt in älteren Mitschnitten. */
+  partialReps?: PartialRepRecord[]
 }
 
 export interface CameraTelemetry {

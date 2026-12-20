@@ -75,11 +75,26 @@ export function hintDetail(t: TFunction, h: HintLike, unit: 'deg' | 'percent', l
   return null
 }
 
-/** Grund eines nicht gezählten Zyklus (Bewegungsmodell, R12.2) — wie im Zähler angezeigt. */
-export function cycleReasonText(a: CycleAssessment, t: TFunction): string {
+/**
+ * Grund eines nicht gezählten Zyklus (Bewegungsmodell, R12.2) — wie im Zähler angezeigt.
+ * Teilwiederholung (R13.22-T, `partialRep`): Wert, Bezug und Schwelle stehen im Text;
+ * ohne Sprache und Einheit (Aufrufe aus der Kalibrierung) in ganzen Zahlen ohne Einheit.
+ */
+export function cycleReasonText(a: CycleAssessment, t: TFunction, opt: { locale?: AppLocale; unit?: 'deg' | 'percent' } = {}): string {
+  if (a.reason === 'partialRep' && a.partial) {
+    const n = (v: number, d: number) => (opt.locale ? formatNumber(v, opt.locale, d) : String(Math.round(v * 10 ** d) / 10 ** d))
+    const unit = opt.unit ? unitSymbol(opt.unit) : ''
+    return t('motionModel.partial', { rom: n(a.partial.romDeg, 0), ref: n(a.partial.refDeg, 0), min: n(a.partial.minDeg, 1), unit })
+  }
   return a.verdict === 'unassessable'
     ? t('motionModel.unassessable', { why: t(`motionModel.reason.${a.reason}`) })
     : t('motionModel.rejected', { feature: a.reason === 'sequence' ? t('motionModel.reason.sequence') : t(`motionModel.req.${a.reason}`) })
+}
+
+/** Grund einer Zusammenfassungszeile «nicht gezählt» (Schlüssel aus `SetSummary.notCounted.rejectedBy`). */
+export function rejectedReasonText(reason: string, t: TFunction): string {
+  if (reason === 'partialRep') return t('motionModel.reason.partialRep')
+  return t('motionModel.rejected', { feature: reason === 'sequence' ? t('motionModel.reason.sequence') : t(`motionModel.req.${reason}`) })
 }
 
 /** Wert mit Einheit der Zählgröße (Grad oder Prozent); `signed`: mit Vorzeichen (+/−, 0 ohne). */

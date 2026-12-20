@@ -1,0 +1,219 @@
+{
+ "schema": "kydon.r13-22t.gegenprobe.v1",
+ "art": "teilwiederholungsschutz-gegenprobe",
+ "schwelle": 0.5,
+ "hinweis": "Weg der App (stepCounter/finishCounter) je Einheit ohne und mit Teilwiederholungsschutz. Ermüdung: Regel front_squat (eigen); back_squat/deadlift (fremd) nur als Zählungen. `fp` = falsch positive der eigenen Regel plus alle Zählungen fremder Regeln (Negativfälle); ohne/mit gleich heißt: keine Zählung ändert sich. Testgruppen gesperrt.",
+ "erstellt": "2026-12-20T17:08:04.127Z",
+ "quellen": [
+  {
+   "name": "MyDeadlift MediaPipe",
+   "einheiten": 131,
+   "saetze": {
+    "ohne": 103,
+    "mit": 103
+   },
+   "korrekt": {
+    "ohne": 104,
+    "mit": 104
+   },
+   "erkannt": {
+    "ohne": 105,
+    "mit": 105
+   },
+   "wahr": 131,
+   "fp": {
+    "ohne": 1,
+    "mit": 1
+   },
+   "verloren": 0,
+   "gewonnen": 0,
+   "geaendert": 0,
+   "verworfen": 0,
+   "beispiele": [],
+   "exakt": {
+    "ohne": {
+     "p": 0.786,
+     "lo": 0.708,
+     "hi": 0.848,
+     "k": 103,
+     "n": 131
+    },
+    "mit": {
+     "p": 0.786,
+     "lo": 0.708,
+     "hi": 0.848,
+     "k": 103,
+     "n": 131
+    }
+   }
+  },
+  {
+   "name": "MyDeadlift RTMPose (Schwelle)",
+   "einheiten": 131,
+   "saetze": {
+    "ohne": 120,
+    "mit": 120
+   },
+   "korrekt": {
+    "ohne": 120,
+    "mit": 120
+   },
+   "erkannt": {
+    "ohne": 120,
+    "mit": 120
+   },
+   "wahr": 131,
+   "fp": {
+    "ohne": 0,
+    "mit": 0
+   },
+   "verloren": 0,
+   "gewonnen": 0,
+   "geaendert": 0,
+   "verworfen": 0,
+   "beispiele": [],
+   "exakt": {
+    "ohne": {
+     "p": 0.916,
+     "lo": 0.856,
+     "hi": 0.952,
+     "k": 120,
+     "n": 131
+    },
+    "mit": {
+     "p": 0.916,
+     "lo": 0.856,
+     "hi": 0.952,
+     "k": 120,
+     "n": 131
+    }
+   }
+  },
+  {
+   "name": "MyDeadlift RTMPose (roh)",
+   "einheiten": 131,
+   "saetze": {
+    "ohne": 106,
+    "mit": 106
+   },
+   "korrekt": {
+    "ohne": 106,
+    "mit": 106
+   },
+   "erkannt": {
+    "ohne": 106,
+    "mit": 106
+   },
+   "wahr": 131,
+   "fp": {
+    "ohne": 0,
+    "mit": 0
+   },
+   "verloren": 0,
+   "gewonnen": 0,
+   "geaendert": 0,
+   "verworfen": 0,
+   "beispiele": [],
+   "exakt": {
+    "ohne": {
+     "p": 0.809,
+     "lo": 0.733,
+     "hi": 0.867,
+     "k": 106,
+     "n": 131
+    },
+    "mit": {
+     "p": 0.809,
+     "lo": 0.733,
+     "hi": 0.867,
+     "k": 106,
+     "n": 131
+    }
+   }
+  },
+  {
+   "name": "Ermüdung Entwicklung",
+   "einheiten": 54,
+   "saetze": {
+    "ohne": 25,
+    "mit": 25
+   },
+   "korrekt": {
+    "ohne": 674,
+    "mit": 674
+   },
+   "erkannt": {
+    "ohne": 675,
+    "mit": 675
+   },
+   "wahr": 813,
+   "fp": {
+    "ohne": 676,
+    "mit": 676
+   },
+   "verloren": 0,
+   "gewonnen": 0,
+   "geaendert": 0,
+   "verworfen": 0,
+   "beispiele": [],
+   "exakt": {
+    "ohne": {
+     "p": 0.463,
+     "lo": 0.337,
+     "hi": 0.594,
+     "k": 25,
+     "n": 54
+    },
+    "mit": {
+     "p": 0.463,
+     "lo": 0.337,
+     "hi": 0.594,
+     "k": 25,
+     "n": 54
+    }
+   }
+  },
+  {
+   "name": "Ermüdung Kalibrierung",
+   "einheiten": 18,
+   "saetze": {
+    "ohne": 17,
+    "mit": 17
+   },
+   "korrekt": {
+    "ohne": 272,
+    "mit": 272
+   },
+   "erkannt": {
+    "ohne": 272,
+    "mit": 272
+   },
+   "wahr": 273,
+   "fp": {
+    "ohne": 272,
+    "mit": 272
+   },
+   "verloren": 0,
+   "gewonnen": 0,
+   "geaendert": 0,
+   "verworfen": 0,
+   "beispiele": [],
+   "exakt": {
+    "ohne": {
+     "p": 0.944,
+     "lo": 0.742,
+     "hi": 0.99,
+     "k": 17,
+     "n": 18
+    },
+    "mit": {
+     "p": 0.944,
+     "lo": 0.742,
+     "hi": 0.99,
+     "k": 17,
+     "n": 18
+    }
+   }
+  }
+ ]
+}

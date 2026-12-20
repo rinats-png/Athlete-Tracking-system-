@@ -110,6 +110,12 @@ export interface Szenario {
   wdh?: number
   /** Teilwiederholungen: nach der Wiederholung `nach` (0 = vor der ersten) eine mit Wegeanteil `anteil`. */
   teilwdh?: { nach: number; anteil: number }[]
+  /**
+   * Bewusst verkürzter Satz (R13.22-T: Rack Pull, Pin Squat, Board Press, Lengthened Partials):
+   * ALLE Wiederholungen laufen nur über diesen Wegeanteil und gelten als vollständig —
+   * anders als `teilwdh`, die einzelne unvollständige Wiederholungen einstreut.
+   */
+  kurzSatz?: number
   /** Zeitfaktor (> 1 = langsamer). */
   tempo?: number
   tempoStreuung?: number
@@ -149,7 +155,7 @@ interface Teil {
 const lin = (x: number) => clamp(x, 0, 1)
 
 /** Eine Wiederholung als Teil (Zeitverlauf); `anteil` < 1 = Teilwiederholung (Rückweg = Hinweg rückwärts). */
-function wiederholung(u: Uebung, k: Koerperbau, j: number, seite: 0 | 1, anteil: number, tf: number, erm: number): Teil {
+function wiederholung(u: Uebung, k: Koerperbau, j: number, seite: 0 | 1, anteil: number, tf: number, erm: number, bewusst = false): Teil {
   const a = clamp(anteil, 0.05, 1)
   const kurz = a < 1 ? Math.max(0.45, a) : 1
   const konzHin = u.exzentrisch === 'zurueck'
@@ -162,8 +168,8 @@ function wiederholung(u: Uebung, k: Koerperbau, j: number, seite: 0 | 1, anteil:
   const c: Kontext = { k, seite, dauer: { hin, zurueck } }
   const ruhePose = u.hin(0, c)
   return {
-    art: a < 1 ? 'teilwdh' : 'satz',
-    name: a < 1 ? `Teilwiederholung ${Math.round(a * 100)} %` : `Wiederholung ${j + 1}`,
+    art: a < 1 && !bewusst ? 'teilwdh' : 'satz',
+    name: a < 1 && !bewusst ? `Teilwiederholung ${Math.round(a * 100)} %` : `Wiederholung ${j + 1}`,
     dauer: hin + halten + zurueck + start,
     pose: (t) => {
       if (t < hin) return u.hin(a * prof(t / hin), c)
@@ -172,7 +178,7 @@ function wiederholung(u: Uebung, k: Koerperbau, j: number, seite: 0 | 1, anteil:
       if (r < 1) return a < 1 || !u.zurueck ? u.hin(a * (1 - prof(r)), c) : u.zurueck(prof(r), c)
       return ruhePose
     },
-    wdh: { index: j, vollstaendig: a >= 1, anteil: a, seite, hin, halten, zurueck, exz: u.exzentrisch, konzentrischS: konzHin ? hin : konzRueck ? zurueck : null, exzentrischS: konzHin ? zurueck : konzRueck ? hin : null },
+    wdh: { index: j, vollstaendig: a >= 1 || bewusst, anteil: a, seite, hin, halten, zurueck, exz: u.exzentrisch, konzentrischS: konzHin ? hin : konzRueck ? zurueck : null, exzentrischS: konzHin ? zurueck : konzRueck ? hin : null },
   }
 }
 
@@ -291,7 +297,7 @@ export function aufbauen(sz: Szenario): Aufbau {
       for (const t of teil.filter((x) => x.nach === j)) satzTeile.push(wiederholung(u, k, j, seite, t.anteil, tempo * clamp(1 + streu * z.gauss(), 0.7, 1.3), 0))
       for (const m of mitten.filter((x) => x.nach === j)) satzTeile.push(ausVerlauf(stoerung(m.stoerung, k, z), 'stoerung'))
       if (j === n) break
-      satzTeile.push(wiederholung(u, k, j, einseitig ?? seite, 1, tempo * clamp(1 + streu * z.gauss(), 0.7, 1.3), erm))
+      satzTeile.push(wiederholung(u, k, j, einseitig ?? seite, sz.kurzSatz ?? 1, tempo * clamp(1 + streu * z.gauss(), 0.7, 1.3), erm, sz.kurzSatz != null))
       if (u.wechselseitig) seite = (1 - seite) as 0 | 1
     }
     // In die Ausgangsstellung und am Ende zurück in die Ruhe.
@@ -515,6 +521,7 @@ export function aufnahme(sz: Szenario): Aufnahme {
     format: a.kam.breite > a.kam.hoeheBild ? 'quer' : 'hoch',
   }
   if (sz.verdeckung) bedingung.verdeckung = `${sz.verdeckung.art}:${sz.verdeckung.anteil}`
+  if (sz.kurzSatz != null) bedingung.kurzSatz = String(sz.kurzSatz)
   if (sz.teilwdh?.length) bedingung.teilwdh = sz.teilwdh.map((t) => t.anteil).join('/')
   if (sz.zweitePerson) bedingung.zweitePerson = true
   if (sz.kameraVersetzt) bedingung.kameraVersetzt = true

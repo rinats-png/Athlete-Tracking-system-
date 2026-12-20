@@ -127,6 +127,15 @@ export function RunDetails({ run, locale, onDelete }: { run: DeviceCheckRun; loc
             </>
           )}
           {tm.skippedFrames != null && tm.skippedFrames > 0 && <MetricLine label={t('deviceCheck.metric.skipped')} value={String(tm.skippedFrames)} />}
+          {/* R13.22-T: verworfene Teilwiederholungen mit Umfang, Bezug und Schwelle des Satzes. */}
+          {tm.evaluation?.partialReps && tm.evaluation.partialReps.length > 0 && (
+            <>
+              <MetricLine label={t('deviceCheck.metric.partialReps')} value={String(tm.evaluation.partialReps.length)} testId="devicecheck-partials" />
+              {tm.evaluation.partialReps.map((p, i) => (
+                <p key={i} className="py-0.5 text-[12px] break-words text-ink-secondary tabular-nums">{t('motionModel.partialItem', { time: f.num(p.t, 1), rom: f.num(p.romDeg, 0), ref: f.num(p.refDeg, 0), min: f.num(p.minDeg, 1) })}</p>
+              ))}
+            </>
+          )}
           {JOINT_ORDER.filter((p) => tm.joints[p]).map((p) => (
             <MetricLine key={p} label={`· ${t(`workout.camera.part.${p}`)}`} value={f.pct(tm.joints[p]!.visibleShare)} />
           ))}

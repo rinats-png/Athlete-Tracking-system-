@@ -253,7 +253,9 @@ Zusammenfassung `docs/r13/r13-20k-mehrfach.json`.
 - Die Real-Exaktquote 0,663 liegt weit unter dem Ziel 0,95; Hauptursache sind übersehene
   Wiederholungen (Unterzählung 0,337), vor allem bei aufrechten Goblet-Kniebeugen (`kneeAndHip`, §4).
 
-## 7. Übernahmevorschläge (nicht umgesetzt; Entscheidung Fachlogik)
+## 7. Übernahmevorschläge (Punkt 1 in R13.22-T umgesetzt; Rest nicht umgesetzt)
+
+> **Stand R13.22-T:** Vorschlag 1 (`romRel` 0,5) ist im Produktcode, siehe [r13-22-teilwiederholung.md](r13-22-teilwiederholung.md).
 
 1. **Fehlzählschutz `romRel` 0,5** (belegt: keine richtige Wiederholung verloren auf synthetischer
    Prüfung, eigenen Fällen, Ermüdung, MyDeadlift und Mehrfach-Prüfsatz; Fehlzählungen in Sätzen −67 %

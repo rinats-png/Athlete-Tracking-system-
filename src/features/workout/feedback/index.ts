@@ -12,7 +12,7 @@ import { readFeedbackPrefs } from './prefs'
 
 export { CameraFeedback, type FeedbackHandle } from './CameraFeedback'
 export { SetFeedbackSummary } from './SetFeedbackSummary'
-export { attemptText, cycleReasonText, lossLineText, referenceLineText, referenceSummaryLines, tempoLineText, unitValue } from './hintText'
+export { attemptText, cycleReasonText, lossLineText, referenceLineText, rejectedReasonText, referenceSummaryLines, tempoLineText, unitValue } from './hintText'
 
 /**
  * Zusammenfassung des beendeten Satzes; null, wenn sie auf diesem Gerät abgeschaltet ist.

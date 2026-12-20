@@ -5130,6 +5130,7 @@
       "hints": "Hint",
       "noHints": "Ingen hint i dette sæt.",
       "notCounted": "Ikke talt: {{count}}",
+      "maybePartial": "{{count}} gentagelser registreret. {{maybe}} flere muligvis udført (lille bevægelsesudslag). Tilføj med +1, hvis de hører med.",
       "history": "Tidligere træninger",
       "historyFirst": "Intet tidligere sæt af denne øvelse at sammenligne med.",
       "historyMissing": "Der mangler stadig {{count}} sæt til en vurdering (egen målefejl).",
@@ -5653,7 +5654,8 @@
       "errors": "Tekniske fejlmeddelelser",
       "brightness": "Lysstyrke (median, 0–255)",
       "warnings": "Billedbemærkninger",
-      "skipped": "Bevidst sprunget over (ydelse)"
+      "skipped": "Bevidst sprunget over (ydelse)",
+      "partialReps": "Delvise gentagelser forkastet (udslag under halvdelen af serien)"
     },
     "bench": {
       "title": "Kameraydelse",
@@ -6083,8 +6085,13 @@
   "motionModel": {
     "skipped": "Ikke talt: {{n}} · senest {{reason}}",
     "rejected": "passer ikke til øvelsen ({{feature}})",
+    "partial": "bevægelsesudslag på {{rom}}{{unit}}, under halvdelen af seriens tidligere gentagelser (reference {{ref}}{{unit}}, tærskel {{min}}{{unit}})",
+    "partialHint": "Hører den alligevel til serien, for eksempel fordi du bevidst forkorter bevægelsen, så tilføj den med +1.",
+    "partialLog": "Beskyttelse mod delvise gentagelser: {{n}} forkastet – {{list}}",
+    "partialItem": "{{time}} s: udslag {{rom}} < tærskel {{min}} (reference {{ref}})",
     "unassessable": "kan ikke vurderes ({{why}})",
     "reason": {
+      "partialRep": "lille bevægelsesudslag i serien",
       "view": "forkert vinkel",
       "occluded": "kropspunkter skjult",
       "lowVisibility": "genkendelse usikker",
