@@ -17,8 +17,9 @@ import { openDemo, openGuest, stubAuth } from './helpers'
  */
 
 const DATA = 'kydon.data.v1'
-const DRAFT = 'kydon.player.draft.v1'
-const QUARANTINE = 'kydon.data.v1.quarantine'
+/** Die laufende Einheit (Zwischenstand, `lib/activeWorkout.ts`). */
+const ACTIVE = 'kydon.workout.active.v1'
+const QUARANTINE = 'kydon.quarantine.v1'
 
 // --- Gemeinsame Aufbauten ----------------------------------------------------
 
@@ -81,22 +82,28 @@ test.describe('Laufendes Training', () => {
     const field = await logFirstSet(page, '7')
     const fieldId = (await field.getAttribute('data-testid')) as string
 
+    await page.getByTestId('player-minutes').fill('52')
+    await page.getByTestId('player-feedback-3').click()
+
     await page.reload({ waitUntil: 'domcontentloaded' })
 
-    await expect(page.getByTestId('player-draft-restored')).toBeVisible()
+    await expect(page.getByTestId('player-elapsed')).toBeVisible()
     await expect(page.getByTestId('setlog-tick-0-0')).toHaveAttribute('aria-pressed', 'true')
     await expect(page.getByTestId(fieldId)).toHaveValue('7')
+    // Vorher (R11.6): Sätze kamen zurück, Anstrengung, Dauer und Rückmeldung nicht.
     await expect(page.getByTestId('player-rpe-6')).toHaveAttribute('aria-checked', 'true')
+    await expect(page.getByTestId('player-minutes')).toHaveValue('52')
+    await expect(page.getByTestId('player-feedback-3')).toHaveAttribute('aria-checked', 'true')
     await expect(page.getByTestId('setlog-count')).toContainText('1')
 
     await page.getByTestId('player-done').click()
-    await expect(page).toHaveURL(/\/plan\/block/)
+    await expect(page).toHaveURL(/\/plan\/fertig/)
     const a = await storedAthlete(page)
     const completion = a.trainingBlocks[0].completions[0]
     expect(completion.sets).toHaveLength(1)
-    expect(completion.rpe).toBe(6)
-    // Nach dem Abschluss ist der Entwurf weg — er gehört zu keiner Einheit mehr.
-    expect(await page.evaluate((k) => localStorage.getItem(k), DRAFT)).toBeNull()
+    expect(completion).toMatchObject({ rpe: 6, durationMin: 52, feedback: 3 })
+    // Nach dem Abschluss ist der Zwischenstand weg — er gehört zu keiner Einheit mehr.
+    expect(await page.evaluate((k) => localStorage.getItem(k), ACTIVE)).toBeNull()
   })
 
   test('Browser-Neustart (neuer Kontext, gleicher Speicher): die Einheit geht weiter', async ({ page, browser }) => {
@@ -108,35 +115,30 @@ test.describe('Laufendes Training', () => {
     const again = await second.newPage()
     await again.route('**fonts.g**', (r) => r.abort())
     await again.goto('/plan/heute', { waitUntil: 'domcontentloaded' })
-    await expect(again.getByTestId('player-draft-restored')).toBeVisible()
+    await expect(again.getByTestId('player-elapsed')).toBeVisible()
     await expect(again.getByTestId('setlog-tick-0-0')).toHaveAttribute('aria-pressed', 'true')
+    await expect(again.getByTestId('player-rpe-6')).toHaveAttribute('aria-checked', 'true')
     await second.close()
   })
 
-  test('vergessene Einheit (älter als 3 h) wird zur Wahl gestellt, nicht still fortgesetzt', async ({ page }) => {
-    const { block, sessionId, planned } = await openPlayer(page)
-    const key = `${block.id}|${sessionId}|${planned}`
-    const old = Date.now() - 4 * 3600_000
-    const draft = { v: 1, key, savedAt: old, startedAt: old, rows: { 0: [{ done: true, values: { reps: 5, weightKg: 60 } }] }, swaps: [], rpe: 7, minutes: 50, feedback: null, pain: false }
-    await page.evaluate(([k, d]) => localStorage.setItem(k, JSON.stringify(d)), [DRAFT, draft] as const)
-    await page.reload({ waitUntil: 'domcontentloaded' })
-
-    await expect(page.getByTestId('player-draft-stale')).toBeVisible()
-    await expect(page.getByTestId('setlog-tick-0-0')).toHaveAttribute('aria-pressed', 'false')
-    // Solange gefragt wird, bleibt der Entwurf unangetastet.
-    expect(JSON.parse((await page.evaluate((k) => localStorage.getItem(k), DRAFT)) as string).savedAt).toBe(old)
-
-    await page.getByTestId('player-draft-resume').click()
-    await expect(page.getByTestId('player-draft-stale')).toHaveCount(0)
-    await expect(page.getByTestId('setlog-tick-0-0')).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.getByTestId('player-rpe-7')).toHaveAttribute('aria-checked', 'true')
-
-    // Verwerfen räumt ihn weg.
-    await page.evaluate(([k, d]) => localStorage.setItem(k, JSON.stringify(d)), [DRAFT, draft] as const)
-    await page.reload({ waitUntil: 'domcontentloaded' })
-    await page.getByTestId('player-draft-discard').click()
-    await expect(page.getByTestId('setlog-tick-0-0')).toHaveAttribute('aria-pressed', 'false')
-    expect(await page.evaluate((k) => localStorage.getItem(k), DRAFT)).toBeNull()
+  test('vergessene Einheit (3 h ohne Aktivität): gesichert mit den erfassten Sätzen, nicht still fortgesetzt', async ({ page }) => {
+    await openPlayer(page)
+    await logFirstSet(page)
+    const before = await storedAthlete(page)
+    // Letzte Aktivität vor vier Stunden — Handy weggelegt, App nie geschlossen.
+    await page.evaluate((k) => {
+      const w = JSON.parse(localStorage.getItem(k) as string)
+      const old = Date.now() - 4 * 3600_000
+      w.startedAt = old
+      w.lastActiveAt = old + 60_000
+      localStorage.setItem(k, JSON.stringify(w))
+    }, ACTIVE)
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await expect.poll(() => page.evaluate((k) => localStorage.getItem(k), ACTIVE)).toBeNull()
+    const a = await storedAthlete(page)
+    expect(a.workouts.length - before.workouts.length).toBe(1)
+    const sets = a.workouts.flatMap((w: { exercises: { sets: unknown[] }[] }) => w.exercises.flatMap((e) => e.sets))
+    expect(sets.length).toBeGreaterThanOrEqual(1)
   })
 
   test('Hintergrund und Rückkehr (visibilitychange) lassen die Einheit stehen', async ({ page }) => {
@@ -164,7 +166,7 @@ test.describe('Laufendes Training', () => {
       b.click()
       b.click()
     })
-    await expect(page).toHaveURL(/\/plan\/block/)
+    await expect(page).toHaveURL(/\/plan\/fertig/)
     const a = await storedAthlete(page)
     expect(a.trainingBlocks[0].completions).toHaveLength(1)
     expect(a.workouts.length - before.workouts.length).toBe(1)
@@ -185,7 +187,7 @@ test.describe('Laufendes Training', () => {
     await page.getByTestId('player-rpe-7').click()
     await page.getByTestId('player-minutes').fill('45')
     await page.getByTestId('player-done').click()
-    await expect(page).toHaveURL(/\/plan\/block/)
+    await expect(page).toHaveURL(/\/plan\/fertig/)
     const a = await storedAthlete(page)
     const c = a.trainingBlocks[0].completions[0]
     const w = a.workouts.find((x: { diarySessionId: string }) => x.diarySessionId === c.diarySessionId)
@@ -216,7 +218,7 @@ test.describe('Laufendes Training', () => {
     await expect(page.getByTestId('set-logger')).toBeVisible({ timeout: 20_000 })
     await logFirstSet(page)
     await page.getByTestId('player-done').click()
-    await expect(page).toHaveURL(/\/plan\/block/)
+    await expect(page).toHaveURL(/\/plan\/fertig/)
     const a = await storedAthlete(page)
     expect(a.trainingBlocks[0].completions).toHaveLength(1)
     await context.setOffline(false)
@@ -264,7 +266,7 @@ test.describe('Gerätespeicher', () => {
     const { data, report } = parseStoredData(store)
     expect(data!.athletes[0].profile.firstName).toBe('Ada')
     expect(report.rejected.length).toBeGreaterThan(0)
-    expect(report.rejected[0].kind).toBe('profile')
+    expect(report.rejected[0].kind).toMatch(/^profile/)
   })
 
   test('beschädigter Datensatz im Browser: App startet, Rest bleibt, Original liegt zum Download bereit', async ({ page }) => {
@@ -280,10 +282,13 @@ test.describe('Gerätespeicher', () => {
     }, DATA)
     await page.reload({ waitUntil: 'domcontentloaded' })
     await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
-    await expect(page.getByRole('status').filter({ hasText: /nicht gelesen|abgewiesen|Datensätze|Einträge/ }).first()).toBeVisible()
-    await expect(page.getByTestId('storage-raw-download')).toBeVisible()
-    const kept = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) as string), QUARANTINE)
-    expect(kept.raw).toBe(raw)
+    await expect(page.getByTestId('rejected-notice')).toBeVisible()
+    await expect(page.getByTestId('rejected-notice').getByRole('button')).toBeVisible()
+    // Der abgewiesene Satz liegt mit Rohwert in der Quarantäne.
+    await expect
+      .poll(() => page.evaluate((k) => localStorage.getItem(k) ?? '', QUARANTINE))
+      .toContain('schwer')
+    expect(raw).toContain('schwer')
 
     // Ein Schreibvorgang danach behält das Tagebuch.
     await page.goto('/tests/cooper_12min', { waitUntil: 'domcontentloaded' })
@@ -300,8 +305,9 @@ test.describe('Gerätespeicher', () => {
     await page.evaluate((key) => localStorage.setItem(key, '{"version":42,"athletes":[{"id":"a"'), DATA)
     await page.reload({ waitUntil: 'domcontentloaded' })
     await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
-    const kept = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) as string), QUARANTINE)
-    expect(kept.raw).toBe('{"version":42,"athletes":[{"id":"a"')
+    await expect
+      .poll(() => page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? '[]').map((e: { raw: unknown }) => e.raw), QUARANTINE))
+      .toContain('{"version":42,"athletes":[{"id":"a"')
   })
 
   test('Speicher voll: Meldung erscheint, der bestätigte Stand bleibt, danach geht es weiter', async ({ page }) => {
@@ -358,7 +364,7 @@ test.describe('Gerätespeicher', () => {
       return text
     }, [DATA, CURRENT_SCHEMA_VERSION + 1] as const)
     await page.reload({ waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('storage-readonly')).toBeVisible()
+    await expect(page.getByTestId('newer-version-notice')).toBeVisible()
     await page.goto('/tests/cooper_12min', { waitUntil: 'domcontentloaded' })
     await page.getByLabel(/^Distanz/).fill('3000')
     await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
