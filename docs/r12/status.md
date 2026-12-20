@@ -13,14 +13,14 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 | R12.1a | Funktionen Zustand 0–3 | 1 | erledigt: K03 2→4, N06 0→2, E12/Z03/Z04 begründet unverändert (s. `funktionen-0-3.md`) | `funktionsmatrix.md` |
 | R12.1b | Nutzerabläufe für 62 Funktionen in Zustand 4 | 1 | erledigt: 25 Funktionen 4→5 (Matrix 5: 141); N02, C12, C14, S07, R05 begründet bei 4 | `funktionsmatrix.md` |
 | R12.2 | Übungsspezifische Bewegungsmodelle | 1 | Stufe 3 erledigt: 24 Regeln mit eigenem Modell, die 5 Fehlzählungen behoben (5 Curls → 0), 120 Fälle | `bewegungsmodelle.md` |
-| R12.3 | Negativprüfung, Verwechslungsmatrix | 1 | gestartet | `verwechslungsmatrix.json`, `validierung.md` |
+| R12.3 | Negativprüfung, Verwechslungsmatrix | 1 | erledigt (Stufe 3): fremde Zellen ≥ 50 % 239 → 14; 1 Negativfall rot (step_up×lunge) → Folgeauftrag R12.2b | `verwechslungsmatrix.json`, `validierung.md` |
 | R12.4 | Skelett- und Gelenkerkennung | 1 | Stufe 3 erledigt (`src/domain/skeleton`, 83 Fälle); Anbindung an pose.ts bei R12.5 | `kamera-architektur.md` |
 | R12.5 + R12.17 | Kameramodus, Echtgeräte-Prüfmodus | 1 | gestartet | `kamera-architektur.md`, `echtgeraete-pruefmodus.md` |
 | R12.6 + R12.7 | Biomechanik, Kalibrierung | 2 | gestartet (Basis ba17d74) | `biomechanik.md`, `kalibrierung.md` |
-| R12.8 | Technikfeedback | 2 | gestartet (Basis ba17d74) | `technikfeedback.md` |
+| R12.8 | Technikfeedback | 2 | erledigt: Engine Stufe 3, Überlagerung und Satzzusammenfassung Stufe 2; Verdrahtung mit R12.6/R12.9 offen | `technikfeedback.md` |
 | R12.9 | Bewegungsdaten | 2 | gestartet (Basis ba17d74); Schema v49, nimmt Sprung und Kalibrierung mit | `bewegungsdaten.md` |
-| R12.10 | Laufanalyse | 1 | gestartet | `laufanalyse.md` |
-| R12.11 | Hantelanalyse, VBT | 1 | gestartet | `hantelanalyse.md` |
+| R12.10 | Laufanalyse | 1 | Stufe 3 erledigt: Zeitbasis, Perspektive, Winkel, Seiten, Ermüdung, Band aus 24 Läufen; A01 bleibt 4 | `laufanalyse.md` |
+| R12.11 | Hantelanalyse, VBT | 1 | Stufe 3 erledigt: keine interpolierten m/s, Scheibenwahl, Verwechslungsschutz, Prüfstand; A02 bleibt 4 | `hantelanalyse.md` |
 | R12.12 | Sprungdiagnostik | 1 | Stufe 3 erledigt, nur Vorschau (`/plan/sprung`); M25 0→4 | `sprungdiagnostik.md` |
 | R12.13 + R12.14 | Technologien, Referenzdatensätze | 1 | Stufe 0 erledigt (002c842 → c94b054); Freigaben F1–F4, K2, D1–D5 offen | `technologievergleich.md`, `referenzdatensaetze.md` |
 | R12.15 | Sportwissenschaft, Abnahmemappe | 1 | erledigt: 139 Prüfbögen (31 P1), Entscheidungen offen | `sportwissenschaft.md` |
@@ -123,3 +123,63 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
   Kopfzeile zur Startseite des Bereichs (etwa von `/tagebuch` zu `/profil`); auf der Startseite scrollt er nach oben
   (ohne Gleiten bei «Bewegung reduzieren»). Prüffall in `tests/navigation.spec.ts`. Offen bleibt die zweite
   Beobachtung: Nach «Alle Daten löschen» ist der Import erst nach dem Onboarding erreichbar.
+- R12.11 zusammengeführt (4d61e61). Behoben sind die R11-Befunde O1 und O3:
+  - O1: Bei zu geringer Erkennung zeigt die Hantelanalyse keine interpolierte Geschwindigkeit mehr, sondern «nicht bestimmbar» mit Grund.
+  - O3: Eine abgebrochene Auswertung ist jetzt als «unterbrochen» gekennzeichnet.
+
+  Neu:
+  - Scheibenerkennung mit Kandidaten zur Handauswahl.
+  - Schutz vor verwechselten Scheiben.
+  - Perspektivkorrektur aus der Ovalität.
+  - Phasen und Geschwindigkeitsminimum, nur als Beobachtung.
+  - Prüfstand gegen einen Linearwegaufnehmer, bereit für Stufe 5.
+
+  Absolute m/s gibt es nur ab Stufe 5 mit fachlicher Prüfung, eine Lastempfehlung nie. Die Validierungsangabe hat jetzt
+  die Pflichtangabe der Entwicklungsstufe; der Sprungeintrag ist nachgetragen (Stufe 3, 896bd5b).
+- R12.10 zusammengeführt (27fbb08). Die Laufanalyse aus Video hat jetzt:
+  - eine eigene Zeitbasis: wirksame Bildrate, Lücken, Zeitlupe aus der Datei oder der Nutzerangabe;
+  - eine Perspektivenerkennung;
+  - Winkel über den Schrittzyklus mit Diagramm;
+  - eine Kette von vorn: Becken;
+  - Seitenunterschied und Variabilität mit Messgrenze sowie einen Ermüdungsvergleich der Hälften.
+
+  Jede Kennzahl ohne Grundlage zeigt «nicht bestimmbar» mit Grund. Gefunden und behoben: Das Fehlerband aus dem
+  95. Perzentil von 8 Läufen deckte nur etwa 85 % ab. Jetzt gilt eine Rangschranke über 24 Läufe, die 96 % abdeckt.
+  Bleibt offen: 2 % Fehlalarme beim Seitenunterschied (Verschiebung des Aufsatzes bis 19 ms) und die Rechenzeit des Bandes auf
+  dem Telefon.
+- Prüfkonfiguration (45f4836): Mit `KYDON_NO_SERVER=1` zeigt die Adresse auf einen gesperrten Port. Ein Seiten-Prüffall
+  scheitert damit sichtbar und prüft nicht mehr still gegen einen fremden Server auf 4173.
+- R12.3 fertig (nicht direkt zusammengeführt, weil ein neuer Negativfall rot ist). Der Generator erzeugt künstliche
+  Bewegungen mit 4 Körperbauten, 28 Übungen, 13 Störungen sowie 5 Ansichten und Bildraten von 10 bis 60 B/s.
+  Dazu kommen der Validierungsrahmen `src/domain/motionValidation.ts` und das Importformat `kydon.bewegung.v1`
+  für den Prüfmodus. Vorher/nachher bei gleichen Bewegungen (R11 → R12.2):
+  - fremde Zellen mit Quote ≥ 50 %: 239 → 14;
+  - Zufallsbewegungen: 74,2 → 1,5 Zählungen;
+  - Genauigkeit in der eigenen Regel: 82 → 97 %.
+
+  Die Trefferquote fällt von 85 auf 45 %, fast nur, weil Zyklen in ungeeigneter Ansicht jetzt «nicht bewertbar»
+  sind. Neu befundet:
+  - Schräg 45° gilt als frontal.
+  - Kettlebell Swing: 0/48 gezählt.
+  - Strecksprung zählt Landungen.
+  - Latzug zählt Drückübungen.
+  - KB Clean & Press übersieht still.
+  - step_up zählt unter lunge (Negativfall rot).
+
+  Diese Befunde gehen als R12.2b an die Bewegungsmodelle zurück. R12.2b führt R12.3 mit zusammen und rechnet die
+  Matrix neu.
+- R12.8 zusammengeführt (f6583e1). Die Feedback-Engine (`src/domain/feedback`, rein) arbeitet mit einem Hinweiskatalog
+  in drei Arten:
+  - Aufnahme: Licht, Ansicht, Sichtbarkeit.
+  - Beobachtung gegen Satzbeginn oder frühere Einheit: Umfang, Tempo, Seiten.
+  - Technikurteil: nur aus einem Kriterium mit Quelle, sonst nur in der Vorschau.
+
+  Die Planung ist deterministisch und berücksichtigt Mindestqualität, die Bedingung «über dem Messfehler», die
+  Bestätigung über mehrere Wiederholungen, Ruhezeit, Konfliktgruppen und Stille bei schweren Übungen. In der Kamera
+  gibt es eine Überlagerung (Gelenke nach Erkennungsqualität, Bewegungsspur, Winkel nur auf Wunsch) und eine
+  Satzzusammenfassung. Ton und Sprache sind von Haus aus aus. Gefunden und behoben: «langsamer» kam schon, wenn nur
+  der Umfang kleiner wurde. Offen:
+  - Merkmale aus R12.6 und frühere Sätze aus R12.9 anschließen (Koordinator).
+  - Das Gewicht kommt nicht im Zähler an.
+  - Die Pausenuhr startet erst mit «Übernehmen».
+  - Die Kriterienansage der Tiefe läuft noch an der Engine vorbei (an den Kamera-Agenten weitergegeben).

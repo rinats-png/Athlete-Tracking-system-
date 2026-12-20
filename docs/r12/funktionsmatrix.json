@@ -2867,10 +2867,13 @@
         "route": "/training/laufanalyse",
         "tests": [
           "gait.spec.ts › Schrittfrequenz bei ${fps} Bildern/s auf ±1,5/min, Aufsätze zu 90 % gefunden (zufällige Läufer)",
-          "storeSchema48.spec.ts › Laufanalyse: gespeicherte Einträge mit Datum, «nicht validiert», Fassung; löschbar; kein Vergleich"
+          "storeSchema48.spec.ts › Laufanalyse: gespeicherte Einträge mit Datum, «nicht validiert», Fassung; löschbar; kein Vergleich",
+          "gaitPro.spec.ts",
+          "gaitProScreen.spec.ts"
         ],
         "doku": [
-          "docs/laufanalyse-app.md"
+          "docs/laufanalyse-app.md",
+          "docs/r12/laufanalyse.md"
         ]
       },
       "plan": "frei",
@@ -2880,7 +2883,8 @@
         "Nur künstlich geprüft; Abgleich an echtem Laufvideo fehlt (Video vom Auftraggeber ausstehend)",
         "Rechenzeit auf älteren Telefonen, Model Card «lite/full» am Original offen"
       ],
-      "behebbarImUmfang": false
+      "behebbarImUmfang": false,
+      "r12": "R12.10: Zeitbasis, Perspektive, Winkel über den Schrittzyklus, Seiten, Ermüdung, Fehlerband aus 24 Durchläufen (Stufe 3). Bleibt 4: nur synthetisch geprüft, echte Videos und Referenzdaten fehlen"
     },
     {
       "id": "A02",
@@ -2896,10 +2900,13 @@
         "route": "/plan/hantelweg",
         "tests": [
           "barPath.spec.ts › Einstieg im Training, Aufnahmehinweis und Datenschutz; unlesbares Video → Hinweis, nichts gespeichert",
-          "barPath.spec.ts › Freigabe: m/s ungeprüft → nur in der Vorschau; geprüft → überall; Quelle hinterlegt"
+          "barPath.spec.ts › Freigabe: m/s ungeprüft → nur in der Vorschau; geprüft → überall; Quelle hinterlegt",
+          "barPathBench.spec.ts",
+          "barPathBody.spec.ts"
         ],
         "doku": [
-          "docs/hantelweg-app.md"
+          "docs/hantelweg-app.md",
+          "docs/r12/hantelanalyse.md"
         ]
       },
       "plan": "frei",
@@ -2908,7 +2915,8 @@
       "luecken": [
         "m/s nicht gegen Linearwegaufnehmer geprüft; Detektor nur an gerenderten Scheiben"
       ],
-      "behebbarImUmfang": false
+      "behebbarImUmfang": false,
+      "r12": "R12.11: keine interpolierten Geschwindigkeiten bei geringer Abdeckung, Scheibenerkennung, Verwechslungsschutz, Perspektivkorrektur, Phasen, Prüfstand gegen Linearwegaufnehmer (Stufe 3). Bleibt 4: echte Aufnahmen und Referenzgerät fehlen"
     },
     {
       "id": "D01",
@@ -4662,5 +4670,5 @@
       "behebbarImUmfang": true
     }
   ],
-  "nachgefuehrt": "R12.1b: 20 Einträge 4 → 5 durch Nutzerablauf-Prüffälle; K03 2 → 4 und N06 0 → 2 von R12.1a übernommen | Nachtrag: E14, N03, N05, C18, X01 4 → 5 | R12.12: M25 0 → 4 (nur Vorschau, Stufe 3)"
+  "nachgefuehrt": "R12.1b: 20 Einträge 4 → 5 durch Nutzerablauf-Prüffälle; K03 2 → 4 und N06 0 → 2 von R12.1a übernommen | Nachtrag: E14, N03, N05, C18, X01 4 → 5 | R12.12: M25 0 → 4 (nur Vorschau, Stufe 3) | R12.10/R12.11: A01, A02 Belege ergänzt, Zustand unverändert 4"
 }

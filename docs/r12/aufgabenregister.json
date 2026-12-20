@@ -51,7 +51,8 @@
         "df6e6f6",
         "4153dba"
       ],
-      "zusammengefuehrt": "ad24dea"
+      "zusammengefuehrt": "ad24dea",
+      "folgeauftrag": "R12.2b: Befunde R12.3 (step_up×lunge rot, KB Swing 0/48, schräg 45° gilt als frontal, Strecksprung-Landung, Latzug/Drücken, KB Clean & Press, Dips, Seitenbindung); führt R12.3 mit zusammen"
     },
     {
       "id": "R12.3",
@@ -68,10 +69,14 @@
       "quelle": [
         "docs/r11/bewegungsanalyse.md"
       ],
-      "stand": "offen",
-      "basis": null,
-      "zweig": null,
-      "commits": []
+      "stand": "erledigt (Matrix gegen R12.2); Zusammenführung über R12.2b",
+      "basis": "4ec35fa",
+      "zweig": "worktree-agent-a7bae89374ab46ab5",
+      "commits": [
+        "38eb529",
+        "451c103",
+        "b3b0d74"
+      ]
     },
     {
       "id": "R12.4",
@@ -137,10 +142,19 @@
       "quelle": [
         "docs/r11/bewegungsanalyse.md"
       ],
-      "stand": "offen",
-      "basis": null,
-      "zweig": null,
-      "commits": []
+      "stand": "erledigt (Stufe 3)",
+      "basis": "4ec35fa",
+      "zweig": "worktree-agent-a980024a1d95d7876",
+      "commits": [
+        "c509d7b",
+        "dbc9423",
+        "7ef58a0",
+        "e913019",
+        "83c8ad6",
+        "58dc1e7"
+      ],
+      "zusammengefuehrt": "27fbb08",
+      "hinweis": "Videoanalyse liegt in gait*.ts (nicht runMetrics.ts); dort gearbeitet, runMetrics.ts/runFinding.ts unverändert"
     },
     {
       "id": "R12.11",
@@ -158,10 +172,15 @@
       "quelle": [
         "docs/r11/bewegungsanalyse.md"
       ],
-      "stand": "offen",
-      "basis": null,
-      "zweig": null,
-      "commits": []
+      "stand": "erledigt (Stufe 3)",
+      "basis": "4ec35fa",
+      "zweig": "worktree-agent-a333d6c4271be3858",
+      "commits": [
+        "d34a9fc",
+        "3d70410",
+        "f074fc6"
+      ],
+      "zusammengefuehrt": "4d61e61"
     },
     {
       "id": "R12.12",
@@ -311,10 +330,15 @@
         "docs/r12/technikfeedback.md"
       ],
       "quelle": [],
-      "stand": "gestartet",
+      "stand": "erledigt (Engine Stufe 3, Oberfläche Stufe 2)",
       "basis": "ba17d74",
-      "zweig": null,
-      "commits": []
+      "zweig": "worktree-agent-af8ce83196f43ffb8",
+      "commits": [
+        "38f75db",
+        "ea63093",
+        "9ef1f3b"
+      ],
+      "zusammengefuehrt": "f6583e1"
     },
     {
       "id": "R12.9",
@@ -345,8 +369,8 @@
       "quelle": [
         "docs/r11/performance.md"
       ],
-      "stand": "offen",
-      "basis": null,
+      "stand": "Teil 1 gestartet (ohne Kamera/Welle 2)",
+      "basis": "9aa7b79",
       "zweig": null,
       "commits": []
     },
