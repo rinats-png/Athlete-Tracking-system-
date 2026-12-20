@@ -80,8 +80,44 @@ def zaehlungen(ds):
                         grund = 'Pose: ' + ','.join(sorted(s['unassessable']))
                     else:
                         grund = 'kein Bewegungskandidat'
-                aus[q.name][art][d['videohash']] = {'wdh': n, 'grund': grund}
+                ansicht = next(((x.get('assessment') or x).get('quality', {}).get('view') for x in [*s['reps'], *s.get('skipped', [])]
+                                if (x.get('assessment') or x).get('quality')), None)
+                aus[q.name][art][d['videohash']] = {'wdh': n, 'grund': grund, 'ansicht': ansicht,
+                                                    'reps': [(x.get('startT'), x.get('endT')) for x in s['reps']]}
     return aus
+
+
+_FLUSS = {}
+
+
+def fluss_zyklus(sha, ds='mydeadlift'):
+    """Vom Posenmodell unabhängiger Ereignisbezug: Zeitspanne des einen Flusszyklus (R13-X1, erster bis letzter
+    Umkehrpunkt), nur wenn die drei Flusssignale einig sind und genau 1 Zyklus finden; sonst None."""
+    if sha not in _FLUSS:
+        f = g.ERGEBNISSE / ds / 'optflow' / f'{sha}.json'
+        z = None
+        if f.exists():
+            d = json.loads(f.read_text())
+            u = d['verfahren']['farnebackVertikal']['umkehrpunkte']
+            if d.get('einig') and d.get('zyklen') == 1 and len(u) >= 3:
+                z = (float(u[0][1]), float(u[-1][1]))
+        _FLUSS[sha] = z
+    return _FLUSS[sha]
+
+
+EREIGNIS_UEBERLAPP = 0.5  # vor der Auswertung festgelegt: mind. die Hälfte der gezählten Wiederholung im Flusszyklus
+
+
+def ereignis(w, sha):
+    """'erkannt' | 'zufaellig' (Zahl stimmt, gezählte Bewegung liegt nicht im Flusszyklus) | 'ungeprueft' | None (Zahl ≠ 1)."""
+    if w['wdh'] != 1:
+        return None
+    z = fluss_zyklus(sha)
+    if z is None or not w.get('reps') or w['reps'][0][0] is None:
+        return 'ungeprueft'
+    a, b = w['reps'][0]
+    ueber = max(0.0, min(b, z[1]) - max(a, z[0]))
+    return 'erkannt' if ueber >= EREIGNIS_UEBERLAPP * max(b - a, 1e-6) else 'zufaellig'
 
 
 def kennzahlen(werte, videos, personen):
@@ -92,10 +128,32 @@ def kennzahlen(werte, videos, personen):
         je_person[personen[v]][1] += 1
         je_person[personen[v]][0] += werte[v]['wdh'] == 1
     lo, hi = wilson(k, n)
+    ev = Counter(ereignis(werte[v], v) for v in videos)
+    erkannt = ev.get('erkannt', 0) + ev.get('ungeprueft', 0)  # ungeprüft zählt nicht als falsch, wird aber ausgewiesen
+    anteile = {p: a / b for p, (a, b) in je_person.items() if b}
+    auswertbar = sum(1 for v in videos if not (werte[v]['grund'] or '').startswith('Pose:'))
+    je_kat, je_ansicht = defaultdict(lambda: [0, 0]), defaultdict(lambda: [0, 0])
+    for v in videos:
+        for tab, schl in ((je_kat, KATEGORIE.get(v, '?')), (je_ansicht, werte[v].get('ansicht') or 'unbekannt')):
+            tab[schl][1] += 1
+            tab[schl][0] += werte[v]['wdh'] == 1
     return {'n': n, 'exakt': k, 'exakt_anteil': round(k / n, 3) if n else None, 'ci_unten': lo, 'ci_oben': hi,
             'null': sum(1 for v in videos if werte[v]['wdh'] == 0), 'mehr': sum(1 for v in videos if werte[v]['wdh'] > 1),
+            'ereignis': {'erkannt': ev.get('erkannt', 0), 'zufaellig_richtig': ev.get('zufaellig', 0), 'ungeprueft': ev.get('ungeprueft', 0),
+                         'erkannt_anteil': round(erkannt / n, 3) if n else None, 'ci': wilson(erkannt, n)},
+            'auswertbar_anteil': round(auswertbar / n, 3) if n else None,
+            'personen': {'median': round(st.median(anteile.values()), 3) if anteile else None,
+                         'schlechteste': min(anteile, key=anteile.get) if anteile else None,
+                         'schlechteste_anteil': round(min(anteile.values()), 3) if anteile else None,
+                         'spanne': round(max(anteile.values()) - min(anteile.values()), 3) if anteile else None,
+                         'sd': round(st.pstdev(anteile.values()), 3) if len(anteile) > 1 else None},
+            'je_ausfuehrung': {kk: {'exakt': a, 'n': b, 'ci': wilson(a, b)} for kk, (a, b) in sorted(je_kat.items())},
+            'je_ansicht_geschaetzt': {kk: {'exakt': a, 'n': b} for kk, (a, b) in sorted(je_ansicht.items())},
             'gruende': dict(Counter(werte[v]['grund'] for v in videos if werte[v]['grund'])),
-            'je_person': {p: {'exakt': a, 'n': b, 'anteil': round(a / b, 3)} for p, (a, b) in sorted(je_person.items())}}
+            'je_person': {p: {'exakt': a, 'n': b, 'anteil': round(a / b, 3), 'ci': wilson(a, b)} for p, (a, b) in sorted(je_person.items())}}
+
+
+KATEGORIE = {}  # sha → Ausführung (GB richtig, LLK Knie über Zehen, PB runder Rücken), aus dem Manifest
 
 
 def laufzeit(modell, ds, videos):
@@ -243,6 +301,7 @@ def main():
     probe = [e['sha256'] for e in (g.entwicklung(man) if a.alle else g.stichprobe(man))]
     alle = [e['sha256'] for e in g.entwicklung(man)]
     personen = {e['sha256']: e['person'] for e in g.entwicklung(man)}
+    KATEGORIE.update({e['sha256']: e.get('labels', {}).get('kategorie', '?') for e in g.entwicklung(man)})
     Z = zaehlungen(ds)
     if 'rtmpose-m-halpe26' not in Z and 'rtmpose-m-r13x1' in Z:
         Z['rtmpose-m-halpe26'] = Z['rtmpose-m-r13x1']  # gleiche Punkte (R13-X1-Zwischenspeicher, s. hybride.ordner_punkte)
@@ -283,6 +342,9 @@ def main():
             zeilen.append({'verfahren': mid, 'architektur': 'A', 'uebung': UEBUNG, 'perspektive': 'seitlich', 'person': 'alle',
                            'variante': 'mp' if 'mp' in eintrag['zaehlung'] else 'schwelle',
                            'exakt_anteil': haupt['exakt_anteil'], 'ci_unten': haupt['ci_unten'], 'ci_oben': haupt['ci_oben'],
+                           'erkannt_anteil': haupt['ereignis']['erkannt_anteil'], 'zufaellig_richtig': haupt['ereignis']['zufaellig_richtig'],
+                           'auswertbar_anteil': haupt['auswertbar_anteil'], 'person_median': haupt['personen']['median'],
+                           'person_schlechteste': haupt['personen']['schlechteste_anteil'],
                            'ms_bild': L.get('ms_median'), 'ms_bild_p95': L.get('ms_p95'), 'lade_ms': L.get('lade_ms_median'),
                            'groesse_mb': eintrag['groesse_mb'], 'knie_abstand_rumpf': knie.get('abstand_median'),
                            'kommerziell': m['kommerziell'], 'mcnemar_p_gegen_lite': haupt['gegen_lite']['mcnemar_p'], 'n': haupt['n']})
@@ -292,7 +354,7 @@ def main():
                                'ms_bild': L.get('ms_median'), 'kommerziell': m['kommerziell'], 'n': w['n']})
 
     # Vollläufe aller 131 Entwicklungsvideos (R13-P, R13-X1) zum Vergleich
-    for q, art in [('mediapipe-lite-r13p', 'mp'), ('rtmpose-m-r13x1', 'schwelle'), ('rtmpose-m-r13x1', 'roh')]:
+    for q, art in [('mediapipe-lite-r13p', 'mp'), ('mediapipe-lite-r13p', 'schwelle'), ('rtmpose-m-r13x1', 'schwelle'), ('rtmpose-m-r13x1', 'roh'), ('rtmpose-m-r13x1', 'skaliert')]:
         werte = Z.get(q, {}).get(art)
         if werte:
             vids = [v for v in alle if v in werte]
@@ -392,9 +454,19 @@ def main():
 
     detail['fluss'] = fluss_auswertung(Z, ds, probe, personen)
 
+    # ---------------------------------------------------------------- Codestand (R13.22 Punkt 4: gegen ae669ea kennzeichnen)
+    import subprocess
+    def git(*a):
+        r = subprocess.run(['git', '-C', str(REPO), *a], capture_output=True, text=True)
+        return r.stdout.strip() if r.returncode == 0 else None
+    geaendert = git('diff', '--name-only', 'ae669ea', 'HEAD', '--', 'src/domain', 'src/data/cameraExercises.ts', 'src/lib/pose.ts')
+    detail['codestand'] = {'head': git('rev-parse', '--short', 'HEAD'), 'bezug': 'ae669ea',
+                           'zaehler_geaendert_gegen_bezug': geaendert.splitlines() if geaendert else [],
+                           'hinweis': 'leer = Zähler (src/domain, Kamera-Regeln, pose.ts) identisch mit ae669ea, also vor R13.22-S/T'}
+
     # ---------------------------------------------------------------- Ausgabe
     (g.AUS / 'bericht-detail.json').write_text(json.dumps(detail, indent=1, ensure_ascii=False))
-    metriken = ['exakt_anteil', 'ci_unten', 'ci_oben', 'ms_bild', 'ms_bild_p95', 'lade_ms', 'groesse_mb', 'knie_abstand_rumpf', 'kosten_relativ_lite', 'mcnemar_p_gegen_lite']
+    metriken = ['exakt_anteil', 'ci_unten', 'ci_oben', 'erkannt_anteil', 'zufaellig_richtig', 'auswertbar_anteil', 'person_median', 'person_schlechteste', 'ms_bild', 'ms_bild_p95', 'lade_ms', 'groesse_mb', 'knie_abstand_rumpf', 'kosten_relativ_lite', 'mcnemar_p_gegen_lite']
     oeffentlich = {
         'art': 'verfahrensvergleich', 'titel': 'R13.20-H Modellvergleich und Hybride (MyDeadlift-Stichprobe, Prüfstand)',
         'quelle': 'real', 'stand': time.strftime('%Y-%m-%d'), 'stichprobe': f'{len(probe)} Entwicklungsvideos, je Person 6 (S02 nur GB), geschichtet',
@@ -402,6 +474,8 @@ def main():
         'metriken': metriken, 'eintraege': zeilen,
         'geraeteklassen': {k: {'zulaessig': v['beste_zulaessig'], 'alle': v['beste_alle']} for k, v in wahl.items()},
         'nachtraeglich': detail['nachtraeglich'], 'fluss': detail['fluss'], 'wiederholbarkeit': detail['wiederholbarkeit'],
+        'codestand': detail['codestand'],
+        'ereignisregel': f'gezählte Wiederholung gilt als erkannt, wenn ≥ {EREIGNIS_UEBERLAPP:.0%} ihrer Dauer im einzigen Flusszyklus (R13-X1, posenunabhängig) liegt; sonst «zufällig richtig» (= falsch)',
         'vollauf131': {q: detail['modelle'][q]['zaehlung'] for q in ('mediapipe-lite-r13p', 'rtmpose-m-r13x1') if q in detail['modelle']},
     }
     (REPO / 'docs' / 'r13' / 'r13-20-modelle.json').write_text(json.dumps(oeffentlich, indent=1, ensure_ascii=False) + '\n')

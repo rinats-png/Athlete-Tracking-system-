@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { plan, PY_MODELLE, SCHRITTE } from './modelle.mjs'
 import { SCHWELLE, variante } from './zaehlen.mjs'
-import { adapter, appBild, nachMp33, pruefeKatalog, voll } from './schnittstelle.mjs'
+import { ABBILDUNG, adapter, appBild, nachMp33, pruefeKatalog, voll, ZUORDNUNG } from './schnittstelle.mjs'
 import { argumente as geraetArgumente, konfig as geraetKonfig, pruefeErgebnis } from './geraet.mjs'
 
 const hier = path.dirname(fileURLToPath(import.meta.url))
@@ -112,6 +112,18 @@ test('Schnittstelle: MoveNet-Ausschnitt und MediaPipe-Durchreichung', () => {
   const mp = Array.from({ length: 33 }, (_, i) => ({ x: i / 33, y: 0.5, z: 0.1, visibility: 0.42, presence: 0.9 }))
   const m = appBild('mediapipe-lite', mp, { ms: 5, breite: 640, hoehe: 480 })
   assert.deepEqual(m.raw[3], [3 / 33, 0.5, 0.1, 0.42, 0.9])
+})
+
+test('Produktadapter src/lib/poseAdapter.ts: gleiche Zuordnung und Abbildung wie der Prüfstand', () => {
+  const ts = readFileSync(path.join(wurzel, 'src/lib/poseAdapter.ts'), 'utf8')
+  const block = /MP33_ZUORDNUNG[^{]*=\s*{([^}]*)}/.exec(ts)[1]
+  const produkt = Object.fromEntries([...block.matchAll(/(\d+):\s*'([a-z_]+)'/g)].map((m) => [m[1], m[2]]))
+  assert.deepEqual(produkt, Object.fromEntries(Object.entries(ZUORDNUNG).map(([k, [n]]) => [k, n])))
+  assert.match(ts, /KONFIDENZ_GRENZE = 0\.3\b/)
+  assert.equal(ABBILDUNG.skaliert(0.3), 0.5)
+  // nicht verdrahtet: kein Produktmodul importiert den Adapter
+  const g = spawnSync('grep', ['-rl', 'poseAdapter', path.join(wurzel, 'src')], { encoding: 'utf8' })
+  assert.equal(g.stdout.trim(), '')
 })
 
 test('Gerätemessung: Optionen, Annahme nur von Messwerten, Seite außerhalb des App-Baus', () => {

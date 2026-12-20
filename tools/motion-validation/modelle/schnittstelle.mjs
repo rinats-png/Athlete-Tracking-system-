@@ -82,11 +82,26 @@ export function nachMp33(kp, sc, breite, hoehe, schema) {
   return aus
 }
 
-/** Sichtbarkeit für den Zähler: «mp» unverändert, «roh» = Wert, «schwelle» = Wert ≥ 0,3 → 1, sonst 0. */
+/**
+ * Konfidenz → Sichtbarkeit (die App verwirft Punkte unter 0,5):
+ *   mp        unverändert (MediaPipe-Sichtbarkeit)
+ *   roh       Sichtbarkeit = Wert
+ *   schwelle  Wert ≥ 0,3 → 1, sonst 0 (R13-X1, vor dem Lauf festgelegt)
+ *   skaliert  min(1, 0,5 · Wert / 0,3): reihenfolgeerhaltend, Grenze 0,5 genau bei Wert 0,3 – Vorschlag
+ *             R13.21-C §5 (`konfidenz/varianten.mjs` ABBILDUNG.skaliert(0,3)), hier unverändert übernommen
+ */
+export const ABBILDUNG = {
+  roh: (v) => begrenzt(v),
+  schwelle: (v) => (v >= SCHWELLE ? 1 : 0),
+  skaliert: (v) => begrenzt((0.5 * v) / SCHWELLE),
+}
+
 export function sichtbarkeit(punkte, art) {
   if (!punkte || art === 'mp') return punkte
+  const f = ABBILDUNG[art]
+  if (!f) throw new Error(`Unbekannte Sichtbarkeitsvariante «${art}»`)
   return punkte.map(([x, y, z, v]) => {
-    const s = art === 'schwelle' ? (v >= SCHWELLE ? 1 : 0) : v
+    const s = f(v)
     return [x, y, z, s, s]
   })
 }

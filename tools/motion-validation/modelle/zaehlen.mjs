@@ -20,7 +20,9 @@
  * Varianten je Fremdmodell (Konfidenz ≠ MediaPipe-Sichtbarkeit, der Zähler verwirft < 0,5):
  *   roh       Sichtbarkeit = Konfidenz (0..1)
  *   schwelle  Sichtbarkeit = 1, wenn Konfidenz ≥ 0,3, sonst 0 (Schwelle VOR dem Lauf festgelegt, wie R13-X1)
- * MediaPipe und Hybride: Variante «mp» (unverändert).
+ *   skaliert  reihenfolgeerhaltend min(1, 0,5·Konfidenz/0,3) (Vorschlag R13.21-C, für R13.22 Punkt 4)
+ * MediaPipe: «mp» (unverändert) und «schwelle» (Sichtbarkeit binär an 0,3, wie R13.21-C `mp-schwelle-0.30`).
+ * Hybride und Kontrollen: «mp».
  *
  * Ausgabe: <r13-20h>/zaehlung/<quelle>/<hash>.json (kydon.modelle.zaehlung.v1). Zwischenspeicher nach
  * Code-Fingerabdruck und Erstellzeit der Punkte. Testgruppe: Manifest prüfen, nie verarbeiten.
@@ -62,17 +64,17 @@ export function quellen(ds = 'mydeadlift', daten = DATEN) {
     for (const m of readdirSync(punkte).sort()) {
       const mp = m.startsWith('mediapipe-')
       const ordner = mp ? path.join(punkte, m, ds) : path.join(punkte, m)
-      liste.push({ id: m, ordner, dateien: hashes(ordner), varianten: mp ? ['mp'] : ['roh', 'schwelle'] })
+      liste.push({ id: m, ordner, dateien: hashes(ordner), varianten: mp ? ['mp', 'schwelle'] : ['roh', 'schwelle', 'skaliert'] })
     }
   }
   const hyb = path.join(aus, 'hybrid')
-  if (existsSync(hyb)) for (const h of readdirSync(hyb).sort()) liste.push({ id: `hybrid-${h}`, ordner: path.join(hyb, h), dateien: hashes(path.join(hyb, h)), varianten: ['mp'] })
+  if (existsSync(hyb)) for (const h of readdirSync(hyb).filter((x) => !x.startsWith('_')).sort()) liste.push({ id: `hybrid-${h}`, ordner: path.join(hyb, h), dateien: hashes(path.join(hyb, h)), varianten: ['mp'] })
   const kon = path.join(aus, 'kontrolle')
-  if (existsSync(kon)) for (const k of readdirSync(kon).sort()) liste.push({ id: `kontrolle-${k}`, ordner: path.join(kon, k), dateien: hashes(path.join(kon, k)), varianten: ['mp'] })
+  if (existsSync(kon)) for (const k of readdirSync(kon).filter((x) => !x.startsWith('_')).sort()) liste.push({ id: `kontrolle-${k}`, ordner: path.join(kon, k), dateien: hashes(path.join(kon, k)), varianten: ['mp'] })
   const r13p = path.join(daten, '_ergebnisse', ds)
-  liste.push({ id: 'mediapipe-lite-r13p', ordner: r13p, dateien: hashes(r13p), varianten: ['mp'] })
+  liste.push({ id: 'mediapipe-lite-r13p', ordner: r13p, dateien: hashes(r13p), varianten: ['mp', 'schwelle'] })
   const x1 = path.join(daten, '_ergebnisse', ds, 'altpose', 'rtmpose-m-halpe26')
-  liste.push({ id: 'rtmpose-m-r13x1', ordner: x1, dateien: hashes(x1), varianten: ['roh', 'schwelle'] })
+  liste.push({ id: 'rtmpose-m-r13x1', ordner: x1, dateien: hashes(x1), varianten: ['roh', 'schwelle', 'skaliert'] })
   return liste.filter((q) => q.dateien.length)
 }
 
@@ -124,7 +126,7 @@ async function main() {
         const zd = path.join(ziel, f)
         if (!arg.neu && existsSync(zd)) {
           const alt = JSON.parse(readFileSync(zd, 'utf8'))
-          if (alt.codeHash === hash && alt.punkteErstellt === d.erstellt) continue
+          if (alt.codeHash === hash && alt.punkteErstellt === d.erstellt && q.varianten.every((v) => alt.varianten?.[v])) continue
         }
         const erg = { format: 'kydon.modelle.zaehlung.v1', quelle: q.id, videohash: d.videohash, punkteErstellt: d.erstellt, codeHash: hash, regeln, varianten: {} }
         const modell = d.ergebnis.erkennung?.model ?? d.herkunft ?? q.id
