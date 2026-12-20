@@ -2,6 +2,8 @@
 
 Stand `8e883e3` (Zweig `kydon-redesign`), erstellt am 20.12.2026. Maschinenlesbar: [`funktionsmatrix.json`](funktionsmatrix.json). Diese Datei fasst sie zusammen.
 
+**Nachgeführt nach R11.0-Lücken:** 17 Einträge mit neuen Oberflächen-Prüffällen von 4 auf 5 gehoben (siehe «Mit R11.0-Lücken auf 5 gehoben»), Doku-Lücken M01 und C09 geschlossen, toter Code entfernt. Zählungen unten entsprechen diesem Stand.
+
 ## Methode
 
 - Quelle: Routen (`src/App.tsx`), Navigation (`BottomNav.tsx`, `MoreScreen.tsx`), `src/features/*`, `src/domain`, `src/lib`, `src/data` (Preise, Kataloge), `supabase/functions`, `supabase/migrations`, Schema 48 (`src/lib/store/schema.ts`), Bau-Schalter (`.env.example`, `netlify.toml`), Doku (`prd.md`, `offen.md`, `preise.md`, Themenseiten), Landingpage (`landing/`).
@@ -19,12 +21,12 @@ Stand `8e883e3` (Zweig `kydon-redesign`), erstellt am 20.12.2026. Maschinenlesba
 | 1 | Oberfläche/Platzhalter | 1 |
 | 2 | teilweise | 3 |
 | 3 | technisch implementiert | 2 |
-| 4 | integriert, über die Oberfläche erreichbar | 79 |
-| 5 | im Nutzerablauf geprüft (Playwright) | 99 |
+| 4 | integriert, über die Oberfläche erreichbar | 62 |
+| 5 | im Nutzerablauf geprüft (Playwright) | 116 |
 | 6 | auf Echtgerät verifiziert | 0 |
 | | **Summe** | **190** |
 
-Nachvollziehbarer Fertigstellungsgrad (Kriterium «im Nutzerablauf geprüft», Zustand ≥ 5): **99 von 190**. Integriert und erreichbar (≥ 4): **178 von 190**. Echtgeräte-Abnahme: **0**.
+Nachvollziehbarer Fertigstellungsgrad (Kriterium «im Nutzerablauf geprüft», Zustand ≥ 5): **116 von 190**. Integriert und erreichbar (≥ 4): **178 von 190**. Echtgeräte-Abnahme: **0**.
 
 ## Zählung je Bereich
 
@@ -32,17 +34,17 @@ Nachvollziehbarer Fertigstellungsgrad (Kriterium «im Nutzerablauf geprüft», Z
 |---|---|---|---|---|---|---|---|---|
 | Konto und Zugang | 0 | 0 | 1 | 0 | 2 | 5 | 0 | 8 |
 | Einstieg und Profil | 0 | 0 | 0 | 0 | 2 | 8 | 0 | 10 |
-| Messen | 1 | 0 | 0 | 0 | 6 | 18 | 0 | 25 |
-| Einordnen und Auswerten | 0 | 1 | 0 | 0 | 7 | 8 | 0 | 16 |
-| Verlauf und Berichte | 0 | 0 | 0 | 0 | 6 | 7 | 0 | 13 |
-| Heute und Begleitung | 0 | 0 | 0 | 0 | 3 | 5 | 0 | 8 |
-| Training und Plan | 0 | 0 | 0 | 0 | 8 | 16 | 0 | 24 |
+| Messen | 1 | 0 | 0 | 0 | 3 | 21 | 0 | 25 |
+| Einordnen und Auswerten | 0 | 1 | 0 | 0 | 6 | 9 | 0 | 16 |
+| Verlauf und Berichte | 0 | 0 | 0 | 0 | 5 | 8 | 0 | 13 |
+| Heute und Begleitung | 0 | 0 | 0 | 0 | 1 | 7 | 0 | 8 |
+| Training und Plan | 0 | 0 | 0 | 0 | 6 | 18 | 0 | 24 |
 | Workout-Player und Zähler | 0 | 0 | 0 | 0 | 5 | 8 | 0 | 13 |
 | Bewegungsanalyse | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 2 |
 | Tagebuch, Trainingslog und Belastung | 0 | 0 | 0 | 0 | 2 | 8 | 0 | 10 |
 | Ernährung und Fuel | 1 | 0 | 0 | 0 | 3 | 2 | 0 | 6 |
-| Gesundheitsschicht (Art. 9) | 0 | 0 | 0 | 0 | 6 | 1 | 0 | 7 |
-| Trainer und Team | 0 | 0 | 0 | 0 | 14 | 5 | 0 | 19 |
+| Gesundheitsschicht (Art. 9) | 0 | 0 | 0 | 0 | 3 | 4 | 0 | 7 |
+| Trainer und Team | 0 | 0 | 0 | 0 | 9 | 10 | 0 | 19 |
 | Abgleich und Datenhaltung | 0 | 0 | 0 | 0 | 6 | 1 | 0 | 7 |
 | Benachrichtigungen | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 2 |
 | Stufen und Bezahlung | 2 | 0 | 1 | 2 | 1 | 1 | 0 | 7 |
@@ -74,33 +76,24 @@ Je Eintrag die erste Lücke; alle Lücken stehen in der JSON-Datei.
 |---|---|---|---|
 | K01 | Registrierung mit E-Mail und Passwort, Rolle und Wunschstufe | Nur gegen nachgebildeten Auth-Dienst geprüft; Durchlauf gegen das echte Supabase-Projekt steht als Betriebsprüfung aus (docs/ausbau.md) | — |
 | K05 | Konto endgültig löschen (Edge Function) | Kein Oberflächen-Prüffall für den Löschweg (Bestätigung, Rückmeldung, Abmeldung); nur statische Prüfung der Funktion (tests/security.spec.ts:283) | — |
-| P06 | Körperzusammensetzung (Fettmasse, fettfreie Masse, BMI) ohne Schätzung | Prüffälle prüfen Anzeige und Rechnung, keinen vollständigen Erfassungsablauf | — |
+| P06 | Körperzusammensetzung (Fettmasse, fettfreie Masse, BMI) ohne Schätzung | Körperfett seit R11.0 im Profil erfassbar; Prüffall für die Anzeige im Profil nach der Erfassung fehlt noch | — |
 | P10 | Rollenwechsel Einzelmodus/Trainer im Profil | Kein Prüffall für den Wechsel selbst und dessen Folgen (Navigation, Datenbestand) | — |
-| M04 | Mehrere Versuche mit Auswahl (bester, Mittel, Median, ungültig) | Auswahlregeln nur als Fachlogik geprüft; kein Oberflächen-Prüffall, der mehrere Versuche einträgt und die Auswahl umstellt | — |
-| M15 | Messbedingungen und Protokollangaben (Protokoll v1) | Kein Prüffall, der Bedingungen im Einzeltest einträgt und am Ergebnis wiederfindet | — |
-| M16 | Plausibilitätsprüfung der Eingaben (Feldgrenzen) | Nur Fachlogik geprüft; kein Oberflächen-Prüffall für die blockierte Eingabe | — |
 | M18 | HRV- und Ruhepulsmessung mit Brustgurt (Web Bluetooth) | Nur mit nachgebildetem Gurt geprüft; echte Gurte (Polar, Garmin u. a.) nicht verifiziert | echtgeraet |
 | M19 | Foto-Beleg zum Ergebnis | Kamera-Aufnahme nur mit Datei-Attrappe geprüft | echtgeraet |
 | M24 | Ausrüstungsfilter im Katalog | Prüffälle prüfen Daten, keinen Filterablauf in der Oberfläche | — |
 | E03 | Veränderung gegen den eigenen Messfehler (besser/schlechter/im Rauschen) | Regel 7 verletzt: Analyse-Markierungen «deutliche Verbesserung/Verschlechterung» und «grösste Verschlechterung» nutzen eine feste 5-%-Schwelle (src/domain/flags.ts:46 SIGNIFICANT_CHANGE_PERCENT, verwendet in src/features/analysis/AnalysisScreen.tsx:62 und :230) statt change.ts | — |
 | E05 | Performance Score nur ab drei Achsen mit Referenz | Nur Anzeige geprüft, kein Ablauf | — |
-| E10 | Hinweise aus festen Regeln mit Belegen, Erledigt/Ausblenden | Kein Oberflächen-Prüffall für /hinweise (Erledigt, Ausblenden, Sperrfrist) | — |
 | E11 | Datenlage und Abdeckung (Data Confidence, Kerntest-Abdeckung) | Nur Fachlogik und Anzeige geprüft | — |
 | E13 | Ermüdungsresistenz aus Tests (frisch gegen ermüdet) | Kein Ablaufprüffall mit eigener Messreihe bis zur Anzeige | — |
 | E14 | Sportmodul: Kennzahlen der eigenen Sportart, Feldphysiologie | Nur Anzeige geprüft | fachlich |
 | E16 | Rang im Kader und Gruppenvergleich am Ergebnis (Trainer) | Nur Anzeige geprüft | — |
 | V02 | Verlauf je Test mit Zeiträumen und Entwicklung | Nur Anzeige geprüft | — |
 | V06 | Analyse: Stärken, Potenzial, Markierungen, Terminvergleich | Markierungen arbeiten mit fester 5-%-Schwelle statt Messfehler (siehe E03, src/domain/flags.ts) | — |
-| V10 | Performance-Bereich (Datenbasis, Dimensionen, vier Karten) | Nur Anzeige geprüft | — |
 | V11 | Vollständiger Export (JSON) und Import des Bestands | Kein Oberflächen-Prüffall für Export-Download und Import über das Profil (nur Fachlogik) | — |
 | V12 | Sicherungserinnerung | Kein Oberflächen-Prüffall für die Anzeige im Profil | — |
 | V13 | Übergabedatei eines Athleten (ausgeben, aufnehmen) | Kein Ablauf Ausgeben → Aufnehmen auf zweitem Bestand in der Oberfläche | — |
-| H03 | Wochenrückblick | Kein Prüffall öffnet und prüft den Inhalt von /woche (nur Strukturprüfung in a11yStruktur) | — |
-| H04 | Montagsbrief mit Wochenziel gegen Ist | Nur Anzeige geprüft | — |
 | H06 | Sprachmodell-Umformulierung von Antworten mit KI-Einwilligung | Server-Funktion, Schlüssel und Region beim Inhaber; Durchlauf gegen den echten Dienst nicht belegt | rechtlich |
-| T04 | Berechneter Plan hinter dem Prüftor (Pflichtbereiche, Zuverlässigkeit, KYDON-Coach) | Kein Prüffall, der das Tor mit ausreichender Datenlage öffnet und einen berechneten Plan bis zum Block übernimmt | fachlich |
 | T11 | Kalender-Abo (webcal) über Server | Nur gegen nachgebildeten Server geprüft; Abruf aus Apple/Google/Outlook steht aus | echtgeraet |
-| T15 | Entwicklung über Blöcke (Wochenbalken, Retest-Zählung) | Nur Anzeige geprüft | — |
 | T17 | Übungsdetail (Varianten, Ersatz im gleichen Bewegungsmuster, Belastungshinweise) | Kein Oberflächen-Prüffall für Detailseite und Ersatzwahl | — |
 | T18 | Plan vom Trainer an Athleten mit Konto zuweisen, Angebot annehmen/ablehnen | Nur gegen nachgebildeten Server geprüft; kein Durchlauf zweier echter Konten | rechtlich |
 | T19 | Fortschritt, Sätze und Verschiebungen an den Trainer melden (Freigaben) | Nur gegen nachgebildeten Server geprüft | — |
@@ -118,23 +111,15 @@ Je Eintrag die erste Lücke; alle Lücken stehen in der JSON-Datei.
 | N02 | Lebensmittelsuche über Open Food Facts (ODbL) | Nur gegen nachgebildete Antworten geprüft | — |
 | N03 | Energiebedarf (Grundumsatz, PAL, beobachteter Umsatz) | Nur Fachlogik und Anzeige | — |
 | N05 | Fuel-Kontext (Hitze, Kälte, Reise) und Kampfsport-Hinweise zur Gewichtsklasse | Regeln mit Evidenz «low/expert»; fachliche Prüfung offen | fachlich |
-| G02 | Laborwerte, Symptome, Zyklus, Medikation im Verlauf | Kein Prüffall, der je Kategorie einen Eintrag über die Oberfläche anlegt und im Verlauf wiederfindet | rechtlich |
 | G03 | Fortschrittsfotos mit eigener Einwilligung | Aufnahme am echten Gerät nicht geprüft | echtgeraet |
 | G04 | Ende-zu-Ende-Verschlüsselung und Abgleich der Gesundheitsschicht (Phrase) | Abgleich nur gegen nachgebildeten Server; zweites Gerät mit Phrase nicht E2E durchlaufen | — |
 | G05 | Freigabe einzelner Kategorien an den Trainer, Trainerseite «Freigaben» | Freigabe Athlet → Trainer nicht mit zwei Konten durchlaufen | — |
-| G06 | Peak Week als Protokoll (ohne Vorgaben) | Nur Anzeige und Texte geprüft | — |
-| G07 | Energieverfügbarkeit aus Gewicht, Aufnahme und Trainingsumsatz | Nur Fachlogik | fachlich |
 | C01 | Trainer-Heute: Teamstatus, Priorität, Copilot-Entwürfe | Nur Anzeige geprüft | — |
 | C05 | Athletenvergleich | Nur Anzeige geprüft | — |
-| C06 | Gruppenbericht (druckbar) | Nur Benennung der Achsen geprüft, kein Inhalts-/Druckablauf | — |
-| C07 | Gruppen-Heatmap | Nur Leerzustand geprüft | — |
-| C08 | Wirksamkeitsnachweis je Athlet | Nur Leerzustand geprüft | — |
 | C10 | Trainingsschwerpunkte je Athlet | Kein Ablaufprüffall Anlegen/Abschliessen eines Schwerpunkts | — |
 | C11 | Teamsignale, Muster, Verfügbarkeit und Neuzugang | Nur Anzeige geprüft | — |
 | C12 | Teams: Einladung per Link, Beitreten, Rollen, mehrere Trainer | Nur gegen nachgebildeten Server; Einladung → Beitritt mit zwei echten Konten nicht durchlaufen | — |
-| C13 | Notizen je Athlet | Kein Prüffall | — |
 | C14 | Push-Nachricht des Trainers an verbundene Athleten | Zustellung am echten Gerät nicht belegt | echtgeraet |
-| C15 | Eigenes Branding (Organisation, Logo im Bericht) | Kein Prüffall für Logo hochladen → im Bericht | — |
 | C16 | Check-ins der Athleten beim Trainer (Abweichung von der eigenen Baseline) | Nur gegen nachgebildeten Server | — |
 | C17 | Athletengrenze je Trainerstufe mit 14-Tage-Frist, nie mitten am Testtag sperren | Wirkt nur mit VITE_BILLING=on; im Auslieferungsbau aus | — |
 | C18 | Höchstalter je Test für die Coach-Empfehlung | Kein Oberflächen-Prüffall für das Einstellblatt | — |
@@ -232,20 +217,33 @@ Abgeglichen: Landingpage (`landing/src/i18n/de.ts`, `landing/index.html`), Preis
 - **R01** Rechtstexte vor dem Tor erreichbar (Impressum, Datenschutz, Nutzungsbedingungen, AVV) (Zustand 5)
 - **R02** Impressum mit Betreiberangaben (§ 5 DDG) (Zustand 2)
 
+## Mit R11.0-Lücken auf 5 gehoben
+
+| Kennung | Neuer Prüffall | Verbleibende Lücke |
+|---|---|---|
+| E10 | `hinweiseAblauf.spec.ts` | — |
+| H03, H04, V10 | `inhalteDemo.spec.ts` (Inhalte von Hand aus dem Demobestand nachgerechnet) | — |
+| T04, T15 | `planTorAblauf.spec.ts` | T04: Regeln ungeprüft; im Kampfsport landen beide Maximalkraft-Einheiten auf aufeinanderfolgenden Tagen (Abstandsregel nur für hybrid, `src/domain/trainingPlan.ts`) – fachlich prüfen |
+| C06, C07, C08, C13, C15 | `trainerGruppe.spec.ts` mit Kader aus `tests/trainerDemo.ts` | C08: Reaktionszeit nicht gerätegetrennt; C15: Merkmal whiteLabel nicht gesperrt |
+| M04, M15, M16 | `messenAblauf.spec.ts` | M15: Tests ausserhalb der Protokoll-Dokumentation zeigen am Ergebnis «gemessen vor Einführung von Protokoll v1.0», auch bei heutiger Messung |
+| G02, G06, G07 | `gesundheitAblauf.spec.ts` | — (externe Freigaben unverändert) |
+
+Dabei behoben: Zahlenformat im Gruppenbericht (Median, Spanne) und im Methodensatz der Heatmap; ungültige Versuche gingen bei Tests ohne dokumentiertes Protokoll verloren; Messbedingungen erscheinen jetzt am Ergebnis; Körperfett ist im Profil erfassbar (vorher war die Energieverfügbarkeit unerreichbar).
+
 ## Toter oder unverbundener Code
 
 | Fundstelle | Befund |
 |---|---|
-| `src/features/dashboard/DashboardScreen.tsx` (334 Zeilen) | Von keiner Route und keiner Datei importiert (alte Startseite, abgelöst durch `AthleteToday`/`OverviewScreen`). |
-| `src/features/dashboard/BodyHero.tsx`, `KeyMetrics.tsx`, `DimensionBreakdown.tsx`, `DecisionRow.tsx` | Nur von `DashboardScreen.tsx` verwendet – damit ebenfalls tot. |
-| `src/features/shared/useReveal.ts` | Kein Importeur. |
-| `src/components/signature/HaloField.tsx`, `src/components/signature/SplitText.tsx` | Kein Importeur. |
-| `VITE_DEMO_MODE` (`.env.example`, `src/vite-env.d.ts`) | Schalter deklariert, wird nirgends gelesen. |
+| `src/features/dashboard/DashboardScreen.tsx` (334 Zeilen) | **Entfernt (R11.0-Lücken).** War von keiner Route und keiner Datei importiert. |
+| `src/features/dashboard/BodyHero.tsx`, `KeyMetrics.tsx`, `DimensionBreakdown.tsx`, `DecisionRow.tsx`, `src/components/body/BodyFigure.tsx` | **Entfernt (R11.0-Lücken).** Nur von `DashboardScreen.tsx` bzw. `BodyHero.tsx` verwendet. `src/domain/sportScores.ts` hat seither keinen Aufrufer in der Oberfläche mehr (nur `tests/sport-scores.spec.ts`). |
+| `src/features/shared/useReveal.ts` | **Entfernt (R11.0-Lücken).** Kein Importeur. |
+| `src/components/signature/HaloField.tsx`, `src/components/signature/SplitText.tsx` | **Entfernt (R11.0-Lücken).** Kein Importeur. |
+| `VITE_DEMO_MODE` (`.env.example`, `src/vite-env.d.ts`) | **Entfernt (R11.0-Lücken).** Schalter war deklariert, wurde nirgends gelesen. |
 | `PlanFeature`-Merkmale ohne Durchsetzung (`src/data/pricing.ts`) | seasonPlan, percentile, card, multiAthlete, cockpit, targetStandards, reportPdf, groupTest, csvImport, coachProof, unlimitedReports, whiteLabel, multiCoach: in Stufen gelistet, nirgends mit `can()`/`<Gate>` geprüft. |
 | `supabase` Tabelle `health_connections` | Mit RLS angelegt, kein Client-Code (vorbereitet, PRD §14). |
 | `src/data/foodsUsda.ts` | Erzeugte Datei mit leerer Liste `USDA_FOODS = []` – Weg vorbereitet, Daten fehlen wegen Netzfreigabe (N06). |
 
-Alle 95 Routeneinträge in `src/App.tsx` (einschliesslich Weiterleitungen) haben mindestens einen Einstieg aus der Oberfläche (Leiste, «Mehr», Hub-Zeilen, Kopfzeile oder Folgeseite); keine Route ohne Einstieg gefunden. Alle Module in `src/domain` werden von der Oberfläche oder von anderer Fachlogik verwendet.
+Alle 95 Routeneinträge in `src/App.tsx` (einschliesslich Weiterleitungen) haben mindestens einen Einstieg aus der Oberfläche (Leiste, «Mehr», Hub-Zeilen, Kopfzeile oder Folgeseite); keine Route ohne Einstieg gefunden. Alle Module in `src/domain` werden von der Oberfläche oder von anderer Fachlogik verwendet (Ausnahme seit dem Entfernen des alten Dashboards: `sportScores.ts`, siehe oben).
 
 ## TODO/FIXME und Platzhalter
 
@@ -266,19 +264,19 @@ Reihenfolge nach Wirkung auf Nutzer und Regeltreue. Keine Schemaänderung nötig
 | 4 | V11 | hoch | Prüffall für vollständigen Export (Download) und Import über das Profil inkl. Fehlerdatei. | `tests/persistence.spec.ts` oder neu `tests/exportImport.spec.ts`, `src/features/profile/ProfileScreen.tsx` |
 | 5 | K05 | hoch | Prüffall für «Konto löschen» in der Oberfläche (Bestätigung, Aufruf der Funktion nachgebildet, Abmeldung, Bestand). | `tests/auth.spec.ts`, `src/features/auth/AccountPanel.tsx` |
 | 6 | S06 | hoch | Offline-Prüffall nach `tests/` übernehmen (Service Worker, Neuladen ohne Netz, Test messen und speichern). | `mockups/r10-offline.spec.ts` → `tests/offline.spec.ts` |
-| 7 | E10 | mittel | Oberflächen-Prüffall für `/hinweise` (Hinweis erscheint, «erledigt», «ausblenden», Sperrfrist). | `src/features/insights/InsightsScreen.tsx`, `tests/insights.spec.ts` |
-| 8 | H03, H04, V10, T15 | mittel | Inhaltsprüffälle für Wochenrückblick, Montagsbrief, Performance, Entwicklung mit Demobestand (nicht nur Struktur). | `tests/checkin.spec.ts`, `tests/mondayBrief.spec.ts`, `tests/athleteToday.spec.ts`, `tests/development.spec.ts` |
-| 9 | C07, C08, C06 | mittel | Heatmap, Wirksamkeitsnachweis und Gruppenbericht mit gefülltem Trainerbestand prüfen (nicht nur Leerzustand). | `tests/advantage.spec.ts`, `tests/compare.spec.ts`, `src/features/coach/*` |
-| 10 | C13, C15 | mittel | Prüffälle für Athletennotizen und Branding (Logo hochladen → Bericht zeigt es). | `src/features/coach/AthleteNotes.tsx`, `src/features/profile/BrandingSettings.tsx`, neu `tests/branding.spec.ts` |
-| 11 | M04, M15, M16 | mittel | Oberflächen-Prüffälle: mehrere Versuche mit Auswahlwechsel; Bedingungen im Einzeltest; blockierte unplausible Eingabe. | `tests/assessment-flow.spec.ts`, `tests/protocol-v1.spec.ts`, `tests/validation.spec.ts` |
-| 12 | G02, G06, G07 | mittel | Gesundheitsschicht: je Kategorie Eintrag anlegen → Verlauf; Peak-Week-Tag erfassen. | `tests/health.spec.ts` |
-| 13 | T04 | mittel | Prüffall: Prüftor mit ausreichender Datenlage öffnen, berechneten Plan erzeugen und als Block übernehmen. | `tests/planGate.spec.ts`, `tests/trainingPlan.spec.ts` |
+| 7 | E10 | erledigt (R11.0-Lücken) | Oberflächen-Prüffall für `/hinweise` (Hinweis erscheint, «erledigt», «ausblenden», Sperrfrist). | `src/features/insights/InsightsScreen.tsx`, `tests/insights.spec.ts` |
+| 8 | H03, H04, V10, T15 | erledigt (R11.0-Lücken) | Inhaltsprüffälle für Wochenrückblick, Montagsbrief, Performance, Entwicklung mit Demobestand (nicht nur Struktur). | `tests/checkin.spec.ts`, `tests/mondayBrief.spec.ts`, `tests/athleteToday.spec.ts`, `tests/development.spec.ts` |
+| 9 | C07, C08, C06 | erledigt (R11.0-Lücken) | Heatmap, Wirksamkeitsnachweis und Gruppenbericht mit gefülltem Trainerbestand prüfen (nicht nur Leerzustand). | `tests/advantage.spec.ts`, `tests/compare.spec.ts`, `src/features/coach/*` |
+| 10 | C13, C15 | erledigt (R11.0-Lücken) | Prüffälle für Athletennotizen und Branding (Logo hochladen → Bericht zeigt es). | `src/features/coach/AthleteNotes.tsx`, `src/features/profile/BrandingSettings.tsx`, neu `tests/branding.spec.ts` |
+| 11 | M04, M15, M16 | erledigt (R11.0-Lücken) | Oberflächen-Prüffälle: mehrere Versuche mit Auswahlwechsel; Bedingungen im Einzeltest; blockierte unplausible Eingabe. | `tests/assessment-flow.spec.ts`, `tests/protocol-v1.spec.ts`, `tests/validation.spec.ts` |
+| 12 | G02, G06, G07 | erledigt (R11.0-Lücken) | Gesundheitsschicht: je Kategorie Eintrag anlegen → Verlauf; Peak-Week-Tag erfassen. | `tests/health.spec.ts` |
+| 13 | T04 | erledigt (R11.0-Lücken) | Prüffall: Prüftor mit ausreichender Datenlage öffnen, berechneten Plan erzeugen und als Block übernehmen. | `tests/planGate.spec.ts`, `tests/trainingPlan.spec.ts` |
 | 14 | Z06 | mittel | Mehrere Athleten in Athletenstufen: Umschalter/Anlegen auch im Einzelmodus bis zur Stufengrenze – oder Stufentext anpassen (Betreiberentscheidung zur Variante). | `src/features/coach/AthleteSwitcher.tsx`, `src/features/billing/BillingProvider.tsx`, `src/data/pricing.ts` |
 | 15 | Z02, Z07, E01 | mittel (nach Bestätigung) | Fehlende Schranken für percentile, card, reportPdf, whiteLabel u. a. ergänzen (wirken nur mit VITE_BILLING=on) und Konversionssatz aus `docs/preise.md` bauen. Preise selbst bleiben unverändert. | `src/features/billing/Gate.tsx`, `src/features/diagnostics/ResultScreen.tsx`, `src/features/shared/BenchmarkRow.tsx`, `src/features/profile/BrandingSettings.tsx`, `tests/billing.spec.ts` |
-| 16 | — | niedrig | Toten Schalter `VITE_DEMO_MODE` entfernen oder dokumentieren. | `.env.example`, `src/vite-env.d.ts` |
-| 17 | — | niedrig | Toten Code entfernen: `DashboardScreen.tsx` samt `BodyHero`, `KeyMetrics`, `DimensionBreakdown`, `DecisionRow`; `useReveal.ts`; `HaloField.tsx`, `SplitText.tsx` (vorher Startpaket messen). | `src/features/dashboard/*`, `src/features/shared/useReveal.ts`, `src/components/signature/*` |
+| 16 | — | erledigt (R11.0-Lücken) | Toten Schalter `VITE_DEMO_MODE` entfernen oder dokumentieren. | `.env.example`, `src/vite-env.d.ts` |
+| 17 | — | erledigt (R11.0-Lücken) | Toten Code entfernen: `DashboardScreen.tsx` samt `BodyHero`, `KeyMetrics`, `DimensionBreakdown`, `DecisionRow`; `useReveal.ts`; `HaloField.tsx`, `SplitText.tsx` (vorher Startpaket messen). | `src/features/dashboard/*`, `src/features/shared/useReveal.ts`, `src/components/signature/*` |
 | 18 | S07, R05, P10, T17, C18, P06, V12, V13, W07 | niedrig | Fehlende Prüffälle: PWA-Update-Hinweis, Fehlererfassung, Rollenwechsel, Übungsdetail/Ersatz, Höchstalter-Blatt, Körperzusammensetzung, Sicherungserinnerung, Übergabe, Zusammenfassung. | `tests/*` |
-| 19 | M01, C09 | niedrig | Doku nachführen: `docs/prd.md` (82 Tests/49 Disziplinen/Schema v26 → 134/55/48), `docs/ask-kydon.md` (Wochenbericht gebaut). | `docs/prd.md`, `docs/ask-kydon.md` |
+| 19 | M01, C09 | erledigt (R11.0-Lücken) | Doku nachführen: `docs/prd.md` (82 Tests/49 Disziplinen/Schema v26 → laut Code 160/53/48; die zuvor genannten 134/55 trafen nicht zu), `docs/ask-kydon.md` (Wochenbericht gebaut). | `docs/prd.md`, `docs/ask-kydon.md` |
 | 20 | X08 | niedrig | Landingpage-Formulierungen an den Stand anpassen (Karte, Strava/Garmin «Export», 128 Bilder) – Texte, keine Preise. | `landing/src/i18n/*.ts` |
 
 ## Nicht im Umfang behebbar (Betreiber, Experten, Geräte)
