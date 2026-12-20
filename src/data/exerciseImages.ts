@@ -248,6 +248,11 @@ export const EXERCISE_CUTOUT_KEYS: ReadonlySet<string> = new Set<string>([
   'EX_PLYO_065_DROP_LANDING_LANDUNGSTRAININ',
   'EX_PLYO_067_ZWEIBEINIGER_SPRUNG_AUF_TIEF',
   'EX_OLY_072_CLEAN_PULL_SNATCH_PULL',
+  // R11.1: die drei in R10 zurückgestellten Motive — Referenzbild (eigener Athlet)
+  // plus eigene Posen-Skizze, design/redesign/r11/kostenprotokoll.md
+  'EX_STR_BAR_013_PENDLAY_RUDERN',
+  'EX_CORE_112_COPENHAGEN_ADDUKTION',
+  'EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE',
 ])
 
 export const CUTOUT_WIDTHS = [80, 128, 184, 276] as const

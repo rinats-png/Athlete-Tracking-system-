@@ -169,12 +169,12 @@ test('R9 Übersichten: nur Freisteller oder neutrales Ersatzbild, Klimmzug nie m
   expect(existsSync(new URL('../public/bilder/kydon-neutral-klein.svg', import.meta.url))).toBe(true)
 })
 
-/** R10.5: alle 128 Datenbankübungen einzeln geprüft. Drei Motive sind
- *  fachlich zurückgestellt (design/redesign/r10/kostenprotokoll.md) und
- *  zeigen bewusst das neutrale Ersatzbild statt eines irreführenden Fotos. */
-const R10_ZURUECKGESTELLT = ['EX_STR_BAR_013_PENDLAY_RUDERN', 'EX_CORE_112_COPENHAGEN_ADDUKTION', 'EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE']
+/** R10.5/R11.1: alle 128 Datenbankübungen einzeln geprüft. Die drei in R10
+ *  zurückgestellten Motive (Pendlay-Rudern, Copenhagen-Adduktion, Einbeiniger
+ *  Hop) sind seit R11.1 eingebaut (design/redesign/r11/kostenprotokoll.md). */
+const R11_NACHGEHOLT = ['EX_STR_BAR_013_PENDLAY_RUDERN', 'EX_CORE_112_COPENHAGEN_ADDUKTION', 'EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE']
 
-test('R10.5 Bildzuordnung: 125 Freisteller mit allen Dateien, 3 zurückgestellt neutral', () => {
+test('R11.1 Bildzuordnung: alle 128 Übungen mit Freisteller und allen Breiten', () => {
   expect(REGISTRY.length).toBe(128)
   const ohne: string[] = []
   for (const id of REGISTRY) {
@@ -184,10 +184,8 @@ test('R10.5 Bildzuordnung: 125 Freisteller mit allen Dateien, 3 zurückgestellt 
     expect(key, id).toBeTruthy()
     for (const w of CUTOUT_WIDTHS) expect(existsSync(new URL(`../public/uebungen/${key}-${w}.webp`, import.meta.url)), `${id} ${w}`).toBe(true)
     expect(exerciseThumbUrl(id), id).toBe(url)
+    expect(exerciseThumbUrl(id), id).not.toBe(NEUTRAL_IMAGE)
   }
-  expect(ohne.sort()).toEqual([...R10_ZURUECKGESTELLT].sort())
-  for (const id of R10_ZURUECKGESTELLT) {
-    expect(EXERCISE_CUTOUT_KEYS.has(id)).toBe(false)
-    expect(exerciseThumbUrl(id)).toBe(NEUTRAL_IMAGE)
-  }
+  expect(ohne).toEqual([])
+  for (const id of R11_NACHGEHOLT) expect(EXERCISE_CUTOUT_KEYS.has(id)).toBe(true)
 })
