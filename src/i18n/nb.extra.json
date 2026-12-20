@@ -6094,7 +6094,8 @@
       "sequence": "forløp ufullstendig",
       "landing": "landing etter hoppet",
       "oblique": "kameraet står på skrå – still det nøyaktig fra siden eller forfra",
-      "workingHandMissing": "arbeidshånd ikke gjenkjent"
+      "workingHandMissing": "arbeidshånd ikke gjenkjent",
+      "unstable": "måling urolig (kroppssiden eller leddpunktene skifter)"
     },
     "req": {
       "trunkUpright": "overkropp oppreist",

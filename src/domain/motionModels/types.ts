@@ -194,7 +194,11 @@ export type PerspectiveStage = 'zuverlaessig' | 'eingeschraenkteZusatzwerte' | '
  * wahrscheinlich ist die Arbeitshand verdeckt (Hinweis «Arbeitshand nicht
  * erkannt» statt «passt nicht»).
  */
-export type UnassessableReason = 'view' | 'oblique' | 'occluded' | 'lowVisibility' | 'fewFrames' | 'workingHandMissing'
+/**
+ * `unstable` (R13.22-S): knapper Zyklus mit unruhigem Verlauf (Seitenwechsel der Körperseite mit Winkelsprung,
+ * ineffizienter Weg) — wahrscheinlich Messfehler statt Bewegung (`src/domain/cycleStability.ts`).
+ */
+export type UnassessableReason = 'view' | 'oblique' | 'occluded' | 'lowVisibility' | 'fewFrames' | 'workingHandMissing' | 'unstable'
 export type CycleVerdict = 'counted' | 'rejected' | 'unassessable'
 
 export interface RequirementResult {

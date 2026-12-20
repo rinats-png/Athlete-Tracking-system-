@@ -6094,7 +6094,8 @@
       "sequence": "forløb ufuldstændigt",
       "landing": "landing efter springet",
       "oblique": "kameraet står skråt – stil det præcis fra siden eller forfra",
-      "workingHandMissing": "arbejdshånd ikke genkendt"
+      "workingHandMissing": "arbejdshånd ikke genkendt",
+      "unstable": "måling urolig (kropssiden eller ledpunkterne skifter)"
     },
     "req": {
       "trunkUpright": "overkrop oprejst",

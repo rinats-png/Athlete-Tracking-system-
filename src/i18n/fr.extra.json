@@ -6094,7 +6094,8 @@
       "sequence": "enchaînement incomplet",
       "landing": "réception après le saut",
       "oblique": "caméra en biais – la placer exactement de côté ou de face",
-      "workingHandMissing": "main de travail non détectée"
+      "workingHandMissing": "main de travail non détectée",
+      "unstable": "mesure instable (le côté du corps ou les points articulaires changent)"
     },
     "req": {
       "trunkUpright": "buste droit",

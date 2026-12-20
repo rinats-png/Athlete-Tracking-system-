@@ -40,9 +40,11 @@ import type { StoredCalibration, StoredMotionEntry, StoredMotionRep, StoredMotio
  * Verdichtung hier etwas ändert, das Werte verschiebt. Sätze verschiedener
  * Fassung werden nicht miteinander verglichen.
  */
-export const MOTION_ALGO_VERSION = '1.1.0'
+export const MOTION_ALGO_VERSION = '1.2.0'
 // 1.1.0 (R12.19a): Punkte durch das Skelettmodul (`motionPipeline`) vor dem Zähler, Ansicht aus
 // mehreren Segmenten, schräg gezählt mit entfallenen Zusatzwerten — andere Zahlen als 1.0.0.
+// 1.2.0 (R13.22-S): Zyklus-Ruhe (`cycleStability.ts`): knappe, unruhige Zyklen (Seitenwechsel, Gelenkflackern) zählen
+// nicht («nicht bewertbar: Messung unruhig») — weniger Scheinwiederholungen als 1.1.0.
 
 /**
  * Posenmodelle, die `lib/pose.ts` laden kann (`PoseModel`), je mit dem Anfang

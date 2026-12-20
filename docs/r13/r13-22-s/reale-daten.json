@@ -1,0 +1,435 @@
+{
+ "art": "r13-22-s-reale-daten",
+ "pruefsatz": {
+  "manifestHash": "30cdf99ec6312146",
+  "faelle": 2297,
+  "gruppen": [
+   "entwicklung",
+   "kalibrierung"
+  ],
+  "quellen": [
+   "M",
+   "F",
+   "S"
+  ],
+  "schnell": false,
+  "hashAbweichungen": 0,
+  "abweichendBeispiele": []
+ },
+ "negativ": {
+  "real": {
+   "alt": {
+    "faelle": 311,
+    "personen": 7,
+    "mitZaehlung": 33,
+    "fehlzaehlrate": 0.106,
+    "wilson": {
+     "unten": 0.077,
+     "oben": 0.145
+    },
+    "bootstrapPerson": {
+     "unten": 0.071,
+     "oben": 0.141,
+     "personen": 7
+    },
+    "zaehlungen": 195,
+    "abgelehnt": 0
+   },
+   "neu": {
+    "faelle": 311,
+    "personen": 7,
+    "mitZaehlung": 22,
+    "fehlzaehlrate": 0.071,
+    "wilson": {
+     "unten": 0.047,
+     "oben": 0.105
+    },
+    "bootstrapPerson": {
+     "unten": 0.044,
+     "oben": 0.092,
+     "personen": 7
+    },
+    "zaehlungen": 182,
+    "abgelehnt": 11
+   }
+  },
+  "real_veraendert": {
+   "alt": {
+    "faelle": 432,
+    "personen": 8,
+    "mitZaehlung": 28,
+    "fehlzaehlrate": 0.065,
+    "wilson": {
+     "unten": 0.045,
+     "oben": 0.092
+    },
+    "bootstrapPerson": {
+     "unten": 0.028,
+     "oben": 0.104,
+     "personen": 8
+    },
+    "zaehlungen": 29,
+    "abgelehnt": 0
+   },
+   "neu": {
+    "faelle": 432,
+    "personen": 8,
+    "mitZaehlung": 28,
+    "fehlzaehlrate": 0.065,
+    "wilson": {
+     "unten": 0.045,
+     "oben": 0.092
+    },
+    "bootstrapPerson": {
+     "unten": 0.028,
+     "oben": 0.104,
+     "personen": 8
+    },
+    "zaehlungen": 29,
+    "abgelehnt": 0
+   }
+  },
+  "synthetisch": {
+   "alt": {
+    "faelle": 155,
+    "personen": 5,
+    "mitZaehlung": 26,
+    "fehlzaehlrate": 0.168,
+    "wilson": {
+     "unten": 0.117,
+     "oben": 0.234
+    },
+    "bootstrapPerson": {
+     "unten": 0.143,
+     "oben": 0.186,
+     "personen": 5
+    },
+    "zaehlungen": 42,
+    "abgelehnt": 0
+   },
+   "neu": {
+    "faelle": 155,
+    "personen": 5,
+    "mitZaehlung": 23,
+    "fehlzaehlrate": 0.148,
+    "wilson": {
+     "unten": 0.101,
+     "oben": 0.213
+    },
+    "bootstrapPerson": {
+     "unten": 0.13,
+     "oben": 0.166,
+     "personen": 5
+    },
+    "zaehlungen": 38,
+    "abgelehnt": 3
+   }
+  }
+ },
+ "positiv": {
+  "real": {
+   "alt": {
+    "saetze": 98,
+    "personen": 15,
+    "wahr": 1202,
+    "korrekt": 1065,
+    "falschPositiv": 0,
+    "uebersehen": 137,
+    "exakt": 0.663,
+    "exaktWilson": {
+     "unten": 0.565,
+     "oben": 0.749
+    },
+    "trefferquote": 0.886,
+    "f1": 0.94
+   },
+   "neu": {
+    "saetze": 98,
+    "personen": 15,
+    "wahr": 1202,
+    "korrekt": 1065,
+    "falschPositiv": 0,
+    "uebersehen": 137,
+    "exakt": 0.663,
+    "exaktWilson": {
+     "unten": 0.565,
+     "oben": 0.749
+    },
+    "trefferquote": 0.886,
+    "f1": 0.94
+   }
+  },
+  "real_veraendert": {
+   "alt": {
+    "saetze": 759,
+    "personen": 15,
+    "wahr": 6182,
+    "korrekt": 5246,
+    "falschPositiv": 10,
+    "uebersehen": 936,
+    "exakt": 0.702,
+    "exaktWilson": {
+     "unten": 0.665,
+     "oben": 0.737
+    },
+    "trefferquote": 0.849,
+    "f1": 0.917
+   },
+   "neu": {
+    "saetze": 759,
+    "personen": 15,
+    "wahr": 6182,
+    "korrekt": 5246,
+    "falschPositiv": 10,
+    "uebersehen": 936,
+    "exakt": 0.702,
+    "exaktWilson": {
+     "unten": 0.665,
+     "oben": 0.737
+    },
+    "trefferquote": 0.849,
+    "f1": 0.917
+   }
+  },
+  "synthetisch": {
+   "alt": {
+    "saetze": 192,
+    "personen": 5,
+    "wahr": 1228,
+    "korrekt": 1190,
+    "falschPositiv": 62,
+    "uebersehen": 38,
+    "exakt": 0.685,
+    "exaktWilson": {
+     "unten": 0.614,
+     "oben": 0.748
+    },
+    "trefferquote": 0.969,
+    "f1": 0.96
+   },
+   "neu": {
+    "saetze": 192,
+    "personen": 5,
+    "wahr": 1228,
+    "korrekt": 1189,
+    "falschPositiv": 62,
+    "uebersehen": 39,
+    "exakt": 0.679,
+    "exaktWilson": {
+     "unten": 0.609,
+     "oben": 0.743
+    },
+    "trefferquote": 0.968,
+    "f1": 0.959
+   }
+  }
+ },
+ "geaendert": [
+  {
+   "herkunft": "real",
+   "klasse": "negativ",
+   "kategorie": "fremde_bewegung",
+   "regel": "back_squat",
+   "wahr": 0,
+   "erkanntAlt": 1,
+   "erkanntNeu": 0,
+   "korrektAlt": 0,
+   "korrektNeu": 0
+  },
+  {
+   "herkunft": "real",
+   "klasse": "negativ",
+   "kategorie": "fremde_bewegung",
+   "regel": "front_squat",
+   "wahr": 0,
+   "erkanntAlt": 1,
+   "erkanntNeu": 0,
+   "korrektAlt": 0,
+   "korrektNeu": 0
+  },
+  {
+   "herkunft": "real",
+   "klasse": "negativ",
+   "kategorie": "fremde_bewegung",
+   "regel": "lunge",
+   "wahr": 0,
+   "erkanntAlt": 1,
+   "erkanntNeu": 0,
+   "korrektAlt": 0,
+   "korrektNeu": 0
+  },
+  {
+   "herkunft": "real",
+   "klasse": "negativ",
+   "kategorie": "fremde_bewegung",
+   "regel": "back_squat",
+   "wahr": 0,
+   "erkanntAlt": 2,
+   "erkanntNeu": 0,
+   "korrektAlt": 0,
+   "korrektNeu": 0
+  },
+  {
+   "herkunft": "real",
+   "klasse": "negativ",
+   "kategorie": "fremde_bewegung",
+   "regel": "front_squat",
+   "wahr": 0,
+   "erkanntAlt": 1,
+   "erkanntNeu": 0,
+   "korrektAlt": 0,
+   "korrektNeu": 0
+  },
+  {
+   "herkunft": "real",
+   "klasse": "negativ",
+   "kategorie": "fremde_bewegung",
+   "regel": "lunge",
+   "wahr": 0,
+   "erkanntAlt": 2,
+   "erkanntNeu": 0,
+   "korrektAlt": 0,
+   "korrektNeu": 0
+  },
+  {
+   "herkunft": "real",
+   "klasse": "negativ",
+   "kategorie": "fremde_bewegung",
+   "regel": "hip_hinge",
+   "wahr": 0,
+   "erkanntAlt": 1,
+   "erkanntNeu": 0,
+   "korrektAlt": 0,
+   "korrektNeu": 0
+  },
+  {
+   "herkunft": "real",
+   "klasse": "negativ",
+   "kategorie": "fremde_bewegung",
+   "regel": "kettlebell_swing",
+   "wahr": 0,
+   "erkanntAlt": 1,
+   "erkanntNeu": 0,
+   "korrektAlt": 0,
+   "korrektNeu": 0
+  },
+  {
+   "herkunft": "real",
+   "klasse": "negativ",
+   "kategorie": "fremde_bewegung",
+   "regel": "back_squat",
+   "wahr": 0,
+   "erkanntAlt": 1,
+   "erkanntNeu": 0,
+   "korrektAlt": 0,
+   "korrektNeu": 0
+  },
+  {
+   "herkunft": "real",
+   "klasse": "negativ",
+   "kategorie": "fremde_bewegung",
+   "regel": "front_squat",
+   "wahr": 0,
+   "erkanntAlt": 1,
+   "erkanntNeu": 0,
+   "korrektAlt": 0,
+   "korrektNeu": 0
+  },
+  {
+   "herkunft": "real",
+   "klasse": "negativ",
+   "kategorie": "fremde_bewegung",
+   "regel": "lunge",
+   "wahr": 0,
+   "erkanntAlt": 1,
+   "erkanntNeu": 0,
+   "korrektAlt": 0,
+   "korrektNeu": 0
+  },
+  {
+   "herkunft": "synthetisch",
+   "klasse": "positiv",
+   "kategorie": "perspektive",
+   "regel": "kettlebell_swing",
+   "wahr": 6,
+   "erkanntAlt": 6,
+   "erkanntNeu": 5,
+   "korrektAlt": 6,
+   "korrektNeu": 5
+  },
+  {
+   "herkunft": "synthetisch",
+   "klasse": "negativ",
+   "kategorie": "stoerung",
+   "regel": "hip_hinge",
+   "wahr": 0,
+   "erkanntAlt": 1,
+   "erkanntNeu": 0,
+   "korrektAlt": 0,
+   "korrektNeu": 0
+  },
+  {
+   "herkunft": "synthetisch",
+   "klasse": "negativ",
+   "kategorie": "stoerung",
+   "regel": "kettlebell_swing",
+   "wahr": 0,
+   "erkanntAlt": 1,
+   "erkanntNeu": 0,
+   "korrektAlt": 0,
+   "korrektNeu": 0
+  },
+  {
+   "herkunft": "synthetisch",
+   "klasse": "negativ",
+   "kategorie": "nur_teilwdh",
+   "regel": "hip_hinge",
+   "wahr": 0,
+   "erkanntAlt": 1,
+   "erkanntNeu": 0,
+   "korrektAlt": 0,
+   "korrektNeu": 0
+  },
+  {
+   "herkunft": "synthetisch",
+   "klasse": "negativ",
+   "kategorie": "nur_teilwdh",
+   "regel": "hip_hinge",
+   "wahr": 0,
+   "erkanntAlt": 2,
+   "erkanntNeu": 1,
+   "korrektAlt": 0,
+   "korrektNeu": 0
+  }
+ ],
+ "mydeadlift": {
+  "mediapipe": {
+   "alt": {
+    "videos": 131,
+    "exakt": 103,
+    "ueber": 1,
+    "unter": 27
+   },
+   "neu": {
+    "videos": 131,
+    "exakt": 103,
+    "ueber": 1,
+    "unter": 27
+   }
+  },
+  "rtmpose": {
+   "alt": {
+    "videos": 131,
+    "exakt": 120,
+    "ueber": 0,
+    "unter": 11
+   },
+   "neu": {
+    "videos": 131,
+    "exakt": 120,
+    "ueber": 0,
+    "unter": 11
+   }
+  }
+ }
+}
