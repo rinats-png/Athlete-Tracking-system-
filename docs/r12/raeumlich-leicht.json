@@ -1,0 +1,1931 @@
+{
+ "format": "kydon.raeumlich.v1",
+ "herkunft": "synthetisch",
+ "stufe": 3,
+ "tiefenmodell": "leicht",
+ "aufnahmenJeVerfahren": 246,
+ "regeln": 24,
+ "verfahren": {
+  "2d": {
+   "eigen": {
+    "seitlich": {
+     "wahr": 384,
+     "erkannt": 272,
+     "korrekt": 272,
+     "saetze": 48,
+     "exakt": 34,
+     "precision": 1,
+     "recall": 0.708,
+     "exaktAnteil": 0.708
+    },
+    "frontal": {
+     "wahr": 384,
+     "erkannt": 93,
+     "korrekt": 93,
+     "saetze": 48,
+     "exakt": 9,
+     "precision": 1,
+     "recall": 0.242,
+     "exaktAnteil": 0.188
+    },
+    "schraeg": {
+     "wahr": 384,
+     "erkannt": 140,
+     "korrekt": 140,
+     "saetze": 48,
+     "exakt": 15,
+     "precision": 1,
+     "recall": 0.365,
+     "exaktAnteil": 0.313
+    },
+    "gesamt": {
+     "wahr": 1152,
+     "erkannt": 505,
+     "korrekt": 505,
+     "saetze": 144,
+     "exakt": 58,
+     "precision": 1,
+     "recall": 0.438,
+     "exaktAnteil": 0.403
+    }
+   },
+   "fremd": {
+    "seitlich": {
+     "zaehlungen": 431,
+     "zellen": 50
+    },
+    "frontal": {
+     "zaehlungen": 47,
+     "zellen": 7
+    },
+    "schraeg": {
+     "zaehlungen": 63,
+     "zellen": 9
+    },
+    "gesamt": {
+     "zaehlungen": 541,
+     "zellen": 58
+    }
+   },
+   "bildraten": null,
+   "jeUebung": {
+    "bizepscurl": {
+     "wahr": 48,
+     "erkannt": 16,
+     "korrekt": 16,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.333,
+     "exaktAnteil": 0.333
+    },
+    "kabelrudern": {
+     "wahr": 48,
+     "erkannt": 16,
+     "korrekt": 16,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.333,
+     "exaktAnteil": 0.333
+    },
+    "rudern_vorgebeugt": {
+     "wahr": 48,
+     "erkannt": 16,
+     "korrekt": 16,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.333,
+     "exaktAnteil": 0.333
+    },
+    "butterfly": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "clean_and_jerk": {
+     "wahr": 48,
+     "erkannt": 16,
+     "korrekt": 16,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.333,
+     "exaktAnteil": 0.333
+    },
+    "kb_clean_press": {
+     "wahr": 48,
+     "erkannt": 28,
+     "korrekt": 28,
+     "saetze": 6,
+     "exakt": 1,
+     "precision": 1,
+     "recall": 0.583,
+     "exaktAnteil": 0.167
+    },
+    "kniebeuge": {
+     "wahr": 48,
+     "erkannt": 16,
+     "korrekt": 16,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.333,
+     "exaktAnteil": 0.333
+    },
+    "frontkniebeuge": {
+     "wahr": 48,
+     "erkannt": 16,
+     "korrekt": 16,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.333,
+     "exaktAnteil": 0.333
+    },
+    "kreuzheben": {
+     "wahr": 48,
+     "erkannt": 16,
+     "korrekt": 16,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.333,
+     "exaktAnteil": 0.333
+    },
+    "rumaenisches_kreuzheben": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "schulterdruecken": {
+     "wahr": 48,
+     "erkannt": 16,
+     "korrekt": 16,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.333,
+     "exaktAnteil": 0.333
+    },
+    "bankdruecken": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "klimmzug": {
+     "wahr": 48,
+     "erkannt": 30,
+     "korrekt": 30,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.625,
+     "exaktAnteil": 0.333
+    },
+    "latzug": {
+     "wahr": 48,
+     "erkannt": 15,
+     "korrekt": 15,
+     "saetze": 6,
+     "exakt": 1,
+     "precision": 1,
+     "recall": 0.313,
+     "exaktAnteil": 0.167
+    },
+    "ausfallschritt": {
+     "wahr": 48,
+     "erkannt": 16,
+     "korrekt": 16,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.333,
+     "exaktAnteil": 0.333
+    },
+    "hip_thrust": {
+     "wahr": 48,
+     "erkannt": 16,
+     "korrekt": 16,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.333,
+     "exaktAnteil": 0.333
+    },
+    "hampelmann": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "strecksprung": {
+     "wahr": 48,
+     "erkannt": 16,
+     "korrekt": 16,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.333,
+     "exaktAnteil": 0.333
+    },
+    "liegestuetz": {
+     "wahr": 48,
+     "erkannt": 16,
+     "korrekt": 16,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.333,
+     "exaktAnteil": 0.333
+    },
+    "kettlebell_swing": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "dips": {
+     "wahr": 48,
+     "erkannt": 16,
+     "korrekt": 16,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.333,
+     "exaktAnteil": 0.333
+    },
+    "situp": {
+     "wahr": 48,
+     "erkannt": 16,
+     "korrekt": 16,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.333,
+     "exaktAnteil": 0.333
+    },
+    "crunch": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "thruster": {
+     "wahr": 48,
+     "erkannt": 16,
+     "korrekt": 16,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.333,
+     "exaktAnteil": 0.333
+    }
+   },
+   "gruende": {
+    "frontal:nichtBewertbar:view": 160,
+    "schraeg:nichtBewertbar:oblique": 239,
+    "seitlich:nichtBewertbar:view": 80,
+    "schraeg:passtNicht:armsLocked": 3,
+    "frontal:passtNicht:armsLocked": 1,
+    "schraeg:nichtBewertbar:view": 5,
+    "frontal:passtNicht:handsOverhead": 4,
+    "schraeg:passtNicht:bodyRises": 1,
+    "seitlich:passtNicht:hipDescends": 14,
+    "seitlich:passtNicht:landing": 16
+   },
+   "fremdJeZelle": {
+    "hip_hinge|rudern_vorgebeugt": {
+     "seitlich": 2,
+     "schraeg": 1
+    },
+    "push_up|rudern_vorgebeugt": {
+     "seitlich": 16
+    },
+    "deadlift|clean_and_jerk": {
+     "seitlich": 16
+    },
+    "thruster|clean_and_jerk": {
+     "seitlich": 16
+    },
+    "shoulder_press|clean_and_jerk": {
+     "frontal": 1
+    },
+    "hip_hinge|kb_clean_press": {
+     "seitlich": 31
+    },
+    "lunge|kniebeuge": {
+     "seitlich": 16
+    },
+    "squat_jump|kniebeuge": {
+     "seitlich": 16
+    },
+    "lat_pulldown|kniebeuge": {
+     "frontal": 14
+    },
+    "pull_up|kniebeuge": {
+     "frontal": 1
+    },
+    "lunge|frontkniebeuge": {
+     "seitlich": 16
+    },
+    "squat_jump|frontkniebeuge": {
+     "seitlich": 16
+    },
+    "lat_pulldown|schulterdruecken": {
+     "frontal": 14,
+     "schraeg": 13
+    },
+    "bent_over_row|bankdruecken": {
+     "seitlich": 16
+    },
+    "back_squat|ausfallschritt": {
+     "seitlich": 8
+    },
+    "front_squat|ausfallschritt": {
+     "seitlich": 8
+    },
+    "thruster|ausfallschritt": {
+     "seitlich": 8
+    },
+    "squat_jump|ausfallschritt": {
+     "seitlich": 8
+    },
+    "back_squat|step_up": {
+     "seitlich": 8
+    },
+    "front_squat|step_up": {
+     "seitlich": 8
+    },
+    "squat_jump|step_up": {
+     "seitlich": 8
+    },
+    "sit_up|hip_thrust": {
+     "seitlich": 14
+    },
+    "crunch|hip_thrust": {
+     "seitlich": 14,
+     "schraeg": 14
+    },
+    "sit_up|glute_bridge": {
+     "seitlich": 14
+    },
+    "crunch|glute_bridge": {
+     "seitlich": 14,
+     "schraeg": 14
+    },
+    "lunge|strecksprung": {
+     "seitlich": 29
+    },
+    "biceps_curl|strecksprung": {
+     "seitlich": 1
+    },
+    "bent_over_row|liegestuetz": {
+     "seitlich": 16
+    },
+    "hip_thrust|situp": {
+     "seitlich": 14
+    },
+    "bent_over_row|crunch": {
+     "seitlich": 15
+    },
+    "bench_press|crunch": {
+     "seitlich": 15
+    },
+    "hip_thrust|crunch": {
+     "seitlich": 1
+    },
+    "lunge|thruster": {
+     "seitlich": 16
+    },
+    "squat_jump|thruster": {
+     "seitlich": 16
+    },
+    "lat_pulldown|thruster": {
+     "frontal": 13,
+     "schraeg": 13
+    },
+    "back_squat|aufheben": {
+     "seitlich": 2
+    },
+    "front_squat|aufheben": {
+     "seitlich": 2
+    },
+    "lunge|aufheben": {
+     "seitlich": 2
+    },
+    "squat_jump|aufheben": {
+     "seitlich": 2
+    },
+    "hip_hinge|aufheben": {
+     "schraeg": 1
+    },
+    "back_squat|ablegen": {
+     "seitlich": 1
+    },
+    "front_squat|ablegen": {
+     "seitlich": 1
+    },
+    "lunge|ablegen": {
+     "seitlich": 1
+    },
+    "squat_jump|ablegen": {
+     "seitlich": 1
+    },
+    "hip_hinge|ablegen": {
+     "seitlich": 1
+    },
+    "back_squat|hinsetzen_aufstehen": {
+     "seitlich": 2
+    },
+    "front_squat|hinsetzen_aufstehen": {
+     "seitlich": 2
+    },
+    "lunge|hinsetzen_aufstehen": {
+     "seitlich": 2
+    },
+    "squat_jump|hinsetzen_aufstehen": {
+     "seitlich": 2
+    },
+    "biceps_curl|hinsetzen_aufstehen": {
+     "seitlich": 1
+    },
+    "jumping_jack|satzvorbereitung": {
+     "frontal": 2,
+     "schraeg": 4
+    },
+    "dip|trinken": {
+     "seitlich": 2
+    },
+    "biceps_curl|handy": {
+     "seitlich": 2
+    },
+    "dip|handtuch": {
+     "seitlich": 2
+    },
+    "jumping_jack|dehnen": {
+     "frontal": 2,
+     "schraeg": 2
+    },
+    "hip_hinge|zufall": {
+     "seitlich": 3,
+     "schraeg": 1
+    },
+    "dip|zufall": {
+     "seitlich": 2
+    },
+    "biceps_curl|zufall": {
+     "seitlich": 2
+    }
+   }
+  },
+  "raeumlich": {
+   "eigen": {
+    "seitlich": {
+     "wahr": 384,
+     "erkannt": 273,
+     "korrekt": 272,
+     "saetze": 48,
+     "exakt": 33,
+     "precision": 0.996,
+     "recall": 0.708,
+     "exaktAnteil": 0.688
+    },
+    "frontal": {
+     "wahr": 384,
+     "erkannt": 93,
+     "korrekt": 93,
+     "saetze": 48,
+     "exakt": 9,
+     "precision": 1,
+     "recall": 0.242,
+     "exaktAnteil": 0.188
+    },
+    "schraeg": {
+     "wahr": 384,
+     "erkannt": 334,
+     "korrekt": 330,
+     "saetze": 48,
+     "exakt": 34,
+     "precision": 0.988,
+     "recall": 0.859,
+     "exaktAnteil": 0.708
+    },
+    "gesamt": {
+     "wahr": 1152,
+     "erkannt": 700,
+     "korrekt": 695,
+     "saetze": 144,
+     "exakt": 76,
+     "precision": 0.993,
+     "recall": 0.603,
+     "exaktAnteil": 0.528
+    }
+   },
+   "fremd": {
+    "seitlich": {
+     "zaehlungen": 419,
+     "zellen": 52
+    },
+    "frontal": {
+     "zaehlungen": 46,
+     "zellen": 5
+    },
+    "schraeg": {
+     "zaehlungen": 588,
+     "zellen": 70
+    },
+    "gesamt": {
+     "zaehlungen": 1053,
+     "zellen": 84
+    }
+   },
+   "bildraten": null,
+   "jeUebung": {
+    "bizepscurl": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "kabelrudern": {
+     "wahr": 48,
+     "erkannt": 24,
+     "korrekt": 24,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.5,
+     "exaktAnteil": 0.333
+    },
+    "rudern_vorgebeugt": {
+     "wahr": 48,
+     "erkannt": 16,
+     "korrekt": 16,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.333,
+     "exaktAnteil": 0.333
+    },
+    "butterfly": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "clean_and_jerk": {
+     "wahr": 48,
+     "erkannt": 16,
+     "korrekt": 16,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.333,
+     "exaktAnteil": 0.333
+    },
+    "kb_clean_press": {
+     "wahr": 48,
+     "erkannt": 28,
+     "korrekt": 28,
+     "saetze": 6,
+     "exakt": 1,
+     "precision": 1,
+     "recall": 0.583,
+     "exaktAnteil": 0.167
+    },
+    "kniebeuge": {
+     "wahr": 48,
+     "erkannt": 31,
+     "korrekt": 31,
+     "saetze": 6,
+     "exakt": 3,
+     "precision": 1,
+     "recall": 0.646,
+     "exaktAnteil": 0.5
+    },
+    "frontkniebeuge": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "kreuzheben": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "rumaenisches_kreuzheben": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "schulterdruecken": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "bankdruecken": {
+     "wahr": 48,
+     "erkannt": 33,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 3,
+     "precision": 0.97,
+     "recall": 0.667,
+     "exaktAnteil": 0.5
+    },
+    "klimmzug": {
+     "wahr": 48,
+     "erkannt": 29,
+     "korrekt": 29,
+     "saetze": 6,
+     "exakt": 1,
+     "precision": 1,
+     "recall": 0.604,
+     "exaktAnteil": 0.167
+    },
+    "latzug": {
+     "wahr": 48,
+     "erkannt": 16,
+     "korrekt": 16,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.333,
+     "exaktAnteil": 0.333
+    },
+    "ausfallschritt": {
+     "wahr": 48,
+     "erkannt": 27,
+     "korrekt": 24,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 0.889,
+     "recall": 0.5,
+     "exaktAnteil": 0.333
+    },
+    "hip_thrust": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "hampelmann": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "strecksprung": {
+     "wahr": 48,
+     "erkannt": 33,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 3,
+     "precision": 0.97,
+     "recall": 0.667,
+     "exaktAnteil": 0.5
+    },
+    "liegestuetz": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "kettlebell_swing": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "dips": {
+     "wahr": 48,
+     "erkannt": 31,
+     "korrekt": 31,
+     "saetze": 6,
+     "exakt": 3,
+     "precision": 1,
+     "recall": 0.646,
+     "exaktAnteil": 0.5
+    },
+    "situp": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "crunch": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "thruster": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    }
+   },
+   "gruende": {
+    "frontal:nichtBewertbar:view": 262,
+    "schraeg:passtNicht:armAway": 8,
+    "schraeg:passtNicht:trunkInclined": 17,
+    "schraeg:nichtBewertbar:view": 3,
+    "seitlich:nichtBewertbar:view": 80,
+    "schraeg:nichtBewertbar:oblique": 16,
+    "schraeg:passtNicht:armsLocked": 3,
+    "frontal:passtNicht:armsLocked": 1,
+    "seitlich:passtNicht:armAway": 1,
+    "frontal:passtNicht:handsOverhead": 2,
+    "schraeg:passtNicht:handsOverhead": 1,
+    "seitlich:passtNicht:hipDescends": 13,
+    "schraeg:passtNicht:feetStayDown": 8,
+    "schraeg:passtNicht:hipDescends": 11,
+    "seitlich:passtNicht:landing": 15,
+    "schraeg:passtNicht:landing": 16,
+    "schraeg:passtNicht:upperArmBack": 1
+   },
+   "fremdJeZelle": {
+    "dip|kabelrudern": {
+     "schraeg": 3
+    },
+    "hip_hinge|rudern_vorgebeugt": {
+     "seitlich": 2,
+     "schraeg": 1
+    },
+    "push_up|rudern_vorgebeugt": {
+     "seitlich": 16
+    },
+    "dip|rudern_vorgebeugt": {
+     "schraeg": 15
+    },
+    "seated_cable_row|butterfly": {
+     "seitlich": 2
+    },
+    "deadlift|clean_and_jerk": {
+     "seitlich": 16
+    },
+    "thruster|clean_and_jerk": {
+     "seitlich": 16,
+     "schraeg": 16
+    },
+    "shoulder_press|clean_and_jerk": {
+     "frontal": 16,
+     "schraeg": 16
+    },
+    "back_squat|clean_and_jerk": {
+     "schraeg": 17
+    },
+    "front_squat|clean_and_jerk": {
+     "schraeg": 5
+    },
+    "lunge|clean_and_jerk": {
+     "schraeg": 17
+    },
+    "squat_jump|clean_and_jerk": {
+     "schraeg": 17
+    },
+    "hip_hinge|kb_clean_press": {
+     "seitlich": 31,
+     "schraeg": 1
+    },
+    "lunge|kniebeuge": {
+     "seitlich": 16,
+     "schraeg": 15
+    },
+    "squat_jump|kniebeuge": {
+     "seitlich": 16,
+     "schraeg": 15
+    },
+    "lunge|frontkniebeuge": {
+     "seitlich": 16,
+     "schraeg": 16
+    },
+    "squat_jump|frontkniebeuge": {
+     "seitlich": 16,
+     "schraeg": 14
+    },
+    "back_squat|kreuzheben": {
+     "schraeg": 14
+    },
+    "front_squat|kreuzheben": {
+     "schraeg": 14
+    },
+    "lunge|kreuzheben": {
+     "schraeg": 14
+    },
+    "squat_jump|kreuzheben": {
+     "schraeg": 14
+    },
+    "bent_over_row|kreuzheben": {
+     "seitlich": 1
+    },
+    "push_up|rumaenisches_kreuzheben": {
+     "seitlich": 2
+    },
+    "bent_over_row|rumaenisches_kreuzheben": {
+     "seitlich": 2
+    },
+    "lat_pulldown|schulterdruecken": {
+     "frontal": 14,
+     "schraeg": 14
+    },
+    "bent_over_row|bankdruecken": {
+     "seitlich": 16,
+     "schraeg": 17
+    },
+    "shoulder_press|latzug": {
+     "schraeg": 15
+    },
+    "back_squat|ausfallschritt": {
+     "seitlich": 8,
+     "schraeg": 12
+    },
+    "front_squat|ausfallschritt": {
+     "seitlich": 8,
+     "schraeg": 12
+    },
+    "thruster|ausfallschritt": {
+     "seitlich": 8,
+     "schraeg": 12
+    },
+    "squat_jump|ausfallschritt": {
+     "seitlich": 8,
+     "schraeg": 12
+    },
+    "back_squat|step_up": {
+     "seitlich": 12,
+     "schraeg": 11
+    },
+    "front_squat|step_up": {
+     "seitlich": 12,
+     "schraeg": 11
+    },
+    "deadlift|step_up": {
+     "seitlich": 1
+    },
+    "squat_jump|step_up": {
+     "seitlich": 11,
+     "schraeg": 10
+    },
+    "sit_up|hip_thrust": {
+     "seitlich": 14,
+     "schraeg": 14
+    },
+    "crunch|hip_thrust": {
+     "seitlich": 14,
+     "schraeg": 14
+    },
+    "sit_up|glute_bridge": {
+     "seitlich": 14,
+     "schraeg": 14
+    },
+    "crunch|glute_bridge": {
+     "seitlich": 14,
+     "schraeg": 14
+    },
+    "back_squat|glute_bridge": {
+     "schraeg": 7
+    },
+    "front_squat|glute_bridge": {
+     "schraeg": 7
+    },
+    "lunge|glute_bridge": {
+     "schraeg": 7
+    },
+    "bent_over_row|glute_bridge": {
+     "schraeg": 1
+    },
+    "thruster|glute_bridge": {
+     "schraeg": 7
+    },
+    "squat_jump|glute_bridge": {
+     "schraeg": 7
+    },
+    "lunge|strecksprung": {
+     "seitlich": 30,
+     "schraeg": 30
+    },
+    "biceps_curl|strecksprung": {
+     "seitlich": 1
+    },
+    "dip|strecksprung": {
+     "schraeg": 1
+    },
+    "bent_over_row|liegestuetz": {
+     "seitlich": 16,
+     "schraeg": 16
+    },
+    "hip_thrust|situp": {
+     "seitlich": 14,
+     "schraeg": 14
+    },
+    "hip_thrust|crunch": {
+     "schraeg": 1
+    },
+    "lunge|thruster": {
+     "seitlich": 16,
+     "schraeg": 16
+    },
+    "squat_jump|thruster": {
+     "seitlich": 16,
+     "schraeg": 16
+    },
+    "lat_pulldown|thruster": {
+     "frontal": 12,
+     "schraeg": 14
+    },
+    "back_squat|aufheben": {
+     "seitlich": 2,
+     "schraeg": 1
+    },
+    "front_squat|aufheben": {
+     "seitlich": 2,
+     "schraeg": 1
+    },
+    "lunge|aufheben": {
+     "seitlich": 2,
+     "schraeg": 1
+    },
+    "squat_jump|aufheben": {
+     "seitlich": 2,
+     "schraeg": 1
+    },
+    "hip_hinge|aufheben": {
+     "schraeg": 1
+    },
+    "back_squat|ablegen": {
+     "seitlich": 1,
+     "schraeg": 2
+    },
+    "front_squat|ablegen": {
+     "seitlich": 1,
+     "schraeg": 2
+    },
+    "lunge|ablegen": {
+     "seitlich": 1,
+     "schraeg": 2
+    },
+    "squat_jump|ablegen": {
+     "seitlich": 1,
+     "schraeg": 2
+    },
+    "hip_hinge|ablegen": {
+     "seitlich": 1
+    },
+    "back_squat|hinsetzen_aufstehen": {
+     "seitlich": 2,
+     "schraeg": 2
+    },
+    "front_squat|hinsetzen_aufstehen": {
+     "seitlich": 2
+    },
+    "lunge|hinsetzen_aufstehen": {
+     "seitlich": 2,
+     "schraeg": 2
+    },
+    "squat_jump|hinsetzen_aufstehen": {
+     "seitlich": 2,
+     "schraeg": 2
+    },
+    "biceps_curl|hinsetzen_aufstehen": {
+     "schraeg": 2,
+     "seitlich": 1
+    },
+    "lunge|gehen": {
+     "schraeg": 1
+    },
+    "jumping_jack|satzvorbereitung": {
+     "frontal": 2,
+     "schraeg": 4
+    },
+    "back_squat|satzvorbereitung": {
+     "schraeg": 1
+    },
+    "front_squat|satzvorbereitung": {
+     "schraeg": 1
+    },
+    "lunge|satzvorbereitung": {
+     "schraeg": 1
+    },
+    "squat_jump|satzvorbereitung": {
+     "schraeg": 1
+    },
+    "dip|trinken": {
+     "seitlich": 2
+    },
+    "biceps_curl|trinken": {
+     "schraeg": 1
+    },
+    "biceps_curl|handy": {
+     "seitlich": 2,
+     "schraeg": 2
+    },
+    "dip|handtuch": {
+     "seitlich": 2
+    },
+    "biceps_curl|handtuch": {
+     "schraeg": 2
+    },
+    "jumping_jack|dehnen": {
+     "frontal": 2,
+     "schraeg": 2
+    },
+    "hip_hinge|zufall": {
+     "seitlich": 3
+    },
+    "dip|zufall": {
+     "seitlich": 1
+    },
+    "biceps_curl|zufall": {
+     "schraeg": 1,
+     "seitlich": 2
+    }
+   }
+  },
+  "adaptiv": {
+   "eigen": {
+    "seitlich": {
+     "wahr": 384,
+     "erkannt": 272,
+     "korrekt": 272,
+     "saetze": 48,
+     "exakt": 34,
+     "precision": 1,
+     "recall": 0.708,
+     "exaktAnteil": 0.708
+    },
+    "frontal": {
+     "wahr": 384,
+     "erkannt": 93,
+     "korrekt": 93,
+     "saetze": 48,
+     "exakt": 9,
+     "precision": 1,
+     "recall": 0.242,
+     "exaktAnteil": 0.188
+    },
+    "schraeg": {
+     "wahr": 384,
+     "erkannt": 300,
+     "korrekt": 300,
+     "saetze": 48,
+     "exakt": 29,
+     "precision": 1,
+     "recall": 0.781,
+     "exaktAnteil": 0.604
+    },
+    "gesamt": {
+     "wahr": 1152,
+     "erkannt": 665,
+     "korrekt": 665,
+     "saetze": 144,
+     "exakt": 72,
+     "precision": 1,
+     "recall": 0.577,
+     "exaktAnteil": 0.5
+    }
+   },
+   "fremd": {
+    "seitlich": {
+     "zaehlungen": 402,
+     "zellen": 52
+    },
+    "frontal": {
+     "zaehlungen": 31,
+     "zellen": 6
+    },
+    "schraeg": {
+     "zaehlungen": 519,
+     "zellen": 69
+    },
+    "gesamt": {
+     "zaehlungen": 952,
+     "zellen": 83
+    }
+   },
+   "bildraten": null,
+   "jeUebung": {
+    "bizepscurl": {
+     "wahr": 48,
+     "erkannt": 31,
+     "korrekt": 31,
+     "saetze": 6,
+     "exakt": 3,
+     "precision": 1,
+     "recall": 0.646,
+     "exaktAnteil": 0.5
+    },
+    "kabelrudern": {
+     "wahr": 48,
+     "erkannt": 23,
+     "korrekt": 23,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.479,
+     "exaktAnteil": 0.333
+    },
+    "rudern_vorgebeugt": {
+     "wahr": 48,
+     "erkannt": 16,
+     "korrekt": 16,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.333,
+     "exaktAnteil": 0.333
+    },
+    "butterfly": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "clean_and_jerk": {
+     "wahr": 48,
+     "erkannt": 16,
+     "korrekt": 16,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.333,
+     "exaktAnteil": 0.333
+    },
+    "kb_clean_press": {
+     "wahr": 48,
+     "erkannt": 28,
+     "korrekt": 28,
+     "saetze": 6,
+     "exakt": 1,
+     "precision": 1,
+     "recall": 0.583,
+     "exaktAnteil": 0.167
+    },
+    "kniebeuge": {
+     "wahr": 48,
+     "erkannt": 26,
+     "korrekt": 26,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.542,
+     "exaktAnteil": 0.333
+    },
+    "frontkniebeuge": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "kreuzheben": {
+     "wahr": 48,
+     "erkannt": 28,
+     "korrekt": 28,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.583,
+     "exaktAnteil": 0.333
+    },
+    "rumaenisches_kreuzheben": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "schulterdruecken": {
+     "wahr": 48,
+     "erkannt": 20,
+     "korrekt": 20,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.417,
+     "exaktAnteil": 0.333
+    },
+    "bankdruecken": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "klimmzug": {
+     "wahr": 48,
+     "erkannt": 30,
+     "korrekt": 30,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.625,
+     "exaktAnteil": 0.333
+    },
+    "latzug": {
+     "wahr": 48,
+     "erkannt": 16,
+     "korrekt": 16,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.333,
+     "exaktAnteil": 0.333
+    },
+    "ausfallschritt": {
+     "wahr": 48,
+     "erkannt": 18,
+     "korrekt": 18,
+     "saetze": 6,
+     "exakt": 2,
+     "precision": 1,
+     "recall": 0.375,
+     "exaktAnteil": 0.333
+    },
+    "hip_thrust": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "hampelmann": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "strecksprung": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "liegestuetz": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "kettlebell_swing": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "dips": {
+     "wahr": 48,
+     "erkannt": 31,
+     "korrekt": 31,
+     "saetze": 6,
+     "exakt": 3,
+     "precision": 1,
+     "recall": 0.646,
+     "exaktAnteil": 0.5
+    },
+    "situp": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "crunch": {
+     "wahr": 48,
+     "erkannt": 32,
+     "korrekt": 32,
+     "saetze": 6,
+     "exakt": 4,
+     "precision": 1,
+     "recall": 0.667,
+     "exaktAnteil": 0.667
+    },
+    "thruster": {
+     "wahr": 48,
+     "erkannt": 30,
+     "korrekt": 30,
+     "saetze": 6,
+     "exakt": 3,
+     "precision": 1,
+     "recall": 0.625,
+     "exaktAnteil": 0.5
+    }
+   },
+   "gruende": {
+    "frontal:nichtBewertbar:view": 265,
+    "schraeg:nichtBewertbar:oblique": 55,
+    "schraeg:passtNicht:armAway": 9,
+    "schraeg:passtNicht:trunkInclined": 15,
+    "seitlich:nichtBewertbar:view": 80,
+    "schraeg:passtNicht:armsLocked": 3,
+    "frontal:passtNicht:armsLocked": 1,
+    "schraeg:nichtBewertbar:view": 1,
+    "frontal:passtNicht:handsOverhead": 3,
+    "schraeg:passtNicht:bodyRises": 1,
+    "seitlich:passtNicht:hipDescends": 14,
+    "schraeg:passtNicht:feetStayDown": 6,
+    "schraeg:passtNicht:hipDescends": 4,
+    "seitlich:passtNicht:landing": 16,
+    "schraeg:passtNicht:landing": 10
+   },
+   "fremdJeZelle": {
+    "hip_hinge|kabelrudern": {
+     "schraeg": 1
+    },
+    "dip|kabelrudern": {
+     "schraeg": 1
+    },
+    "hip_hinge|rudern_vorgebeugt": {
+     "seitlich": 2,
+     "schraeg": 1
+    },
+    "push_up|rudern_vorgebeugt": {
+     "seitlich": 16
+    },
+    "dip|rudern_vorgebeugt": {
+     "schraeg": 15
+    },
+    "seated_cable_row|butterfly": {
+     "seitlich": 1
+    },
+    "deadlift|clean_and_jerk": {
+     "seitlich": 16
+    },
+    "thruster|clean_and_jerk": {
+     "seitlich": 16,
+     "schraeg": 16
+    },
+    "shoulder_press|clean_and_jerk": {
+     "frontal": 3,
+     "schraeg": 6
+    },
+    "back_squat|clean_and_jerk": {
+     "schraeg": 18
+    },
+    "front_squat|clean_and_jerk": {
+     "schraeg": 12
+    },
+    "lunge|clean_and_jerk": {
+     "schraeg": 18
+    },
+    "squat_jump|clean_and_jerk": {
+     "schraeg": 18
+    },
+    "hip_hinge|kb_clean_press": {
+     "seitlich": 31,
+     "schraeg": 1
+    },
+    "lunge|kniebeuge": {
+     "seitlich": 16,
+     "schraeg": 10
+    },
+    "squat_jump|kniebeuge": {
+     "seitlich": 16,
+     "schraeg": 10
+    },
+    "lat_pulldown|kniebeuge": {
+     "frontal": 2
+    },
+    "lunge|frontkniebeuge": {
+     "seitlich": 16,
+     "schraeg": 16
+    },
+    "squat_jump|frontkniebeuge": {
+     "seitlich": 16,
+     "schraeg": 14
+    },
+    "back_squat|kreuzheben": {
+     "schraeg": 15
+    },
+    "front_squat|kreuzheben": {
+     "schraeg": 15
+    },
+    "lunge|kreuzheben": {
+     "schraeg": 15
+    },
+    "squat_jump|kreuzheben": {
+     "schraeg": 15
+    },
+    "lat_pulldown|schulterdruecken": {
+     "frontal": 14,
+     "schraeg": 13
+    },
+    "bent_over_row|bankdruecken": {
+     "seitlich": 16,
+     "schraeg": 16
+    },
+    "shoulder_press|latzug": {
+     "schraeg": 5
+    },
+    "back_squat|ausfallschritt": {
+     "seitlich": 8,
+     "schraeg": 3
+    },
+    "front_squat|ausfallschritt": {
+     "seitlich": 8,
+     "schraeg": 3
+    },
+    "thruster|ausfallschritt": {
+     "seitlich": 8,
+     "schraeg": 3
+    },
+    "squat_jump|ausfallschritt": {
+     "seitlich": 8,
+     "schraeg": 3
+    },
+    "back_squat|step_up": {
+     "seitlich": 8,
+     "schraeg": 8
+    },
+    "front_squat|step_up": {
+     "seitlich": 8,
+     "schraeg": 8
+    },
+    "squat_jump|step_up": {
+     "seitlich": 8,
+     "schraeg": 8
+    },
+    "sit_up|hip_thrust": {
+     "seitlich": 14,
+     "schraeg": 14
+    },
+    "crunch|hip_thrust": {
+     "seitlich": 14,
+     "schraeg": 14
+    },
+    "back_squat|hip_thrust": {
+     "schraeg": 3
+    },
+    "front_squat|hip_thrust": {
+     "schraeg": 3
+    },
+    "lunge|hip_thrust": {
+     "schraeg": 3
+    },
+    "squat_jump|hip_thrust": {
+     "schraeg": 3
+    },
+    "sit_up|glute_bridge": {
+     "seitlich": 11,
+     "schraeg": 14
+    },
+    "crunch|glute_bridge": {
+     "seitlich": 14,
+     "schraeg": 14
+    },
+    "back_squat|glute_bridge": {
+     "schraeg": 7
+    },
+    "front_squat|glute_bridge": {
+     "schraeg": 7
+    },
+    "lunge|glute_bridge": {
+     "schraeg": 7
+    },
+    "thruster|glute_bridge": {
+     "schraeg": 7
+    },
+    "squat_jump|glute_bridge": {
+     "schraeg": 7
+    },
+    "bent_over_row|glute_bridge": {
+     "seitlich": 1
+    },
+    "bench_press|glute_bridge": {
+     "seitlich": 1
+    },
+    "lunge|strecksprung": {
+     "seitlich": 29,
+     "schraeg": 24
+    },
+    "biceps_curl|strecksprung": {
+     "seitlich": 1
+    },
+    "dip|strecksprung": {
+     "schraeg": 1
+    },
+    "bent_over_row|liegestuetz": {
+     "seitlich": 16,
+     "schraeg": 16
+    },
+    "hip_thrust|situp": {
+     "seitlich": 14,
+     "schraeg": 14
+    },
+    "bent_over_row|crunch": {
+     "seitlich": 1,
+     "schraeg": 1
+    },
+    "bench_press|crunch": {
+     "seitlich": 1
+    },
+    "hip_thrust|crunch": {
+     "schraeg": 2
+    },
+    "lunge|thruster": {
+     "seitlich": 16,
+     "schraeg": 14
+    },
+    "squat_jump|thruster": {
+     "seitlich": 16,
+     "schraeg": 14
+    },
+    "lat_pulldown|thruster": {
+     "frontal": 8,
+     "schraeg": 12
+    },
+    "back_squat|aufheben": {
+     "seitlich": 2,
+     "schraeg": 1
+    },
+    "front_squat|aufheben": {
+     "seitlich": 2,
+     "schraeg": 1
+    },
+    "lunge|aufheben": {
+     "seitlich": 2,
+     "schraeg": 1
+    },
+    "squat_jump|aufheben": {
+     "seitlich": 2,
+     "schraeg": 1
+    },
+    "hip_hinge|aufheben": {
+     "schraeg": 1
+    },
+    "back_squat|ablegen": {
+     "seitlich": 1,
+     "schraeg": 2
+    },
+    "front_squat|ablegen": {
+     "seitlich": 1,
+     "schraeg": 2
+    },
+    "lunge|ablegen": {
+     "seitlich": 1,
+     "schraeg": 2
+    },
+    "squat_jump|ablegen": {
+     "seitlich": 1,
+     "schraeg": 2
+    },
+    "hip_hinge|ablegen": {
+     "seitlich": 1
+    },
+    "back_squat|hinsetzen_aufstehen": {
+     "seitlich": 2,
+     "schraeg": 2
+    },
+    "front_squat|hinsetzen_aufstehen": {
+     "seitlich": 2
+    },
+    "lunge|hinsetzen_aufstehen": {
+     "seitlich": 2,
+     "schraeg": 2
+    },
+    "squat_jump|hinsetzen_aufstehen": {
+     "seitlich": 2,
+     "schraeg": 2
+    },
+    "biceps_curl|hinsetzen_aufstehen": {
+     "schraeg": 2,
+     "seitlich": 1
+    },
+    "jumping_jack|satzvorbereitung": {
+     "frontal": 2,
+     "schraeg": 4
+    },
+    "dip|trinken": {
+     "seitlich": 2
+    },
+    "biceps_curl|handy": {
+     "seitlich": 2,
+     "schraeg": 1
+    },
+    "dip|handtuch": {
+     "seitlich": 2
+    },
+    "biceps_curl|handtuch": {
+     "schraeg": 2
+    },
+    "jumping_jack|dehnen": {
+     "frontal": 2,
+     "schraeg": 2
+    },
+    "hip_hinge|zufall": {
+     "seitlich": 3,
+     "schraeg": 1
+    },
+    "dip|zufall": {
+     "seitlich": 2
+    },
+    "biceps_curl|zufall": {
+     "seitlich": 2
+    }
+   }
+  }
+ },
+ "verlaesslichkeit": {
+  "shoulder|seitlich": {
+   "shoulder": 0.155
+  },
+  "shoulder|ruhe": {
+   "shoulder": 0.558
+  },
+  "elbow|seitlich": {
+   "elbow": 0.15
+  },
+  "elbow|ruhe": {
+   "elbow": 0.553
+  },
+  "wrist|seitlich": {
+   "wrist": 0.15
+  },
+  "wrist|ruhe": {
+   "wrist": 0.554
+  },
+  "hip|seitlich": {
+   "hip": 0.157
+  },
+  "hip|ruhe": {
+   "hip": 0.561
+  },
+  "knee|seitlich": {
+   "knee": 0.156
+  },
+  "knee|ruhe": {
+   "knee": 0.556
+  },
+  "ankle|seitlich": {
+   "ankle": 0.156
+  },
+  "ankle|ruhe": {
+   "ankle": 0.554
+  },
+  "shoulder|konzentrisch": {
+   "shoulder": 0.659
+  },
+  "elbow|konzentrisch": {
+   "elbow": 0.652
+  },
+  "wrist|konzentrisch": {
+   "wrist": 0.653
+  },
+  "hip|konzentrisch": {
+   "hip": 0.663
+  },
+  "knee|konzentrisch": {
+   "knee": 0.655
+  },
+  "ankle|konzentrisch": {
+   "ankle": 0.656
+  },
+  "shoulder|halten": {
+   "shoulder": 0.62
+  },
+  "elbow|halten": {
+   "elbow": 0.613
+  },
+  "wrist|halten": {
+   "wrist": 0.613
+  },
+  "hip|halten": {
+   "hip": 0.625
+  },
+  "knee|halten": {
+   "knee": 0.62
+  },
+  "ankle|halten": {
+   "ankle": 0.618
+  },
+  "shoulder|exzentrisch": {
+   "shoulder": 0.628
+  },
+  "elbow|exzentrisch": {
+   "elbow": 0.619
+  },
+  "wrist|exzentrisch": {
+   "wrist": 0.623
+  },
+  "hip|exzentrisch": {
+   "hip": 0.633
+  },
+  "knee|exzentrisch": {
+   "knee": 0.627
+  },
+  "ankle|exzentrisch": {
+   "ankle": 0.625
+  },
+  "shoulder|frontal": {
+   "shoulder": 0.863
+  },
+  "elbow|frontal": {
+   "elbow": 0.856
+  },
+  "wrist|frontal": {
+   "wrist": 0.861
+  },
+  "hip|frontal": {
+   "hip": 0.869
+  },
+  "knee|frontal": {
+   "knee": 0.861
+  },
+  "ankle|frontal": {
+   "ankle": 0.859
+  },
+  "shoulder|schraeg": {
+   "shoulder": 0.815
+  },
+  "elbow|schraeg": {
+   "elbow": 0.806
+  },
+  "wrist|schraeg": {
+   "wrist": 0.806
+  },
+  "hip|schraeg": {
+   "hip": 0.821
+  },
+  "knee|schraeg": {
+   "knee": 0.813
+  },
+  "ankle|schraeg": {
+   "ankle": 0.814
+  },
+  "shoulder|hin": {
+   "shoulder": 0.592
+  },
+  "elbow|hin": {
+   "elbow": 0.581
+  },
+  "wrist|hin": {
+   "wrist": 0.588
+  },
+  "hip|hin": {
+   "hip": 0.606
+  },
+  "knee|hin": {
+   "knee": 0.604
+  },
+  "ankle|hin": {
+   "ankle": 0.604
+  },
+  "shoulder|zurueck": {
+   "shoulder": 0.526
+  },
+  "elbow|zurueck": {
+   "elbow": 0.519
+  },
+  "wrist|zurueck": {
+   "wrist": 0.513
+  },
+  "hip|zurueck": {
+   "hip": 0.536
+  },
+  "knee|zurueck": {
+   "knee": 0.538
+  },
+  "ankle|zurueck": {
+   "ankle": 0.539
+  }
+ },
+ "befunde": {
+  "seitlich:missing": 248274,
+  "frontal:noise": 11655,
+  "frontal:swap": 6113,
+  "frontal:turn": 27573,
+  "frontal:bone": 3867,
+  "frontal:jump": 3367,
+  "schraeg:noise": 2155,
+  "schraeg:turn": 69528,
+  "schraeg:jump": 654,
+  "schraeg:bone": 2299,
+  "schraeg:swap": 2539,
+  "seitlich:jump": 139,
+  "seitlich:swap": 644,
+  "seitlich:bone": 630,
+  "seitlich:turn": 34301,
+  "seitlich:noise": 4
+ }
+}

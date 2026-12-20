@@ -71,11 +71,12 @@ export interface DepthParams {
 }
 
 /**
- * Vorgaben. Bestimmt am Prüfstand (docs/r12/raeumlich.md §3, Kalibrierkeime
- * 700–899, nicht die Keime der Matrix): Rauschgrenze und Sprung so, dass
- * die Tiefe des mittleren Rauschmodells in Seiten- und Schrägansicht
- * überwiegend «an» bleibt und Ausreißer, Seitentausch und Skalenfehler als
- * Befund erscheinen.
+ * Vorgaben. Geprüft am Prüfstand (docs/r12/raeumlich.md §3.1, Keime 700–702,
+ * nicht die Keime der Matrix, Tiefenmodell «mittel»): Die Rauschgrenze
+ * bindet dort nicht (0,03–0,12 gleiches Ergebnis); die Drehgrenze verschiebt
+ * nur, wie viel Tiefe durchkommt — mehr Tiefe gibt schräg mehr eigene und
+ * mehr fremde Zählungen zugleich. Keine Schwelle gewinnt nur, deshalb
+ * unverändert; an echter Tiefe neu zu messen.
  */
 export const DEFAULT_DEPTH: DepthParams = {
   minVisibility: 0.5,

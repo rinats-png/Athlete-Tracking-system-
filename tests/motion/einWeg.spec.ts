@@ -82,6 +82,9 @@ test.describe('Ein Vorverarbeitungsweg für Prüfstand, Prüfmodus und App (R12.
     const kal = ohneKommentare('src/features/workout/CalibrationScreen.tsx')
     expect(kal).toMatch(/stepPipeline\(pipe, /)
     expect(kal).not.toMatch(/detector\.detect\(/)
+    // Referenzwiederholungen (R12.19c) zählen über denselben Sitzungsweg, nicht mit eigenem Zähler.
+    expect(kal).toMatch(/stepSession\(r\.session, /)
+    expect(kal).not.toMatch(/\bstepCounter\(|startCounter\(/)
     const bank = ohneKommentare('tests/motion/zaehler.ts')
     expect(bank).toMatch(/from '\.\.\/\.\.\/src\/domain\/motionSession'/)
     expect(bank).toMatch(/countPrepared\(s, f\)/)
