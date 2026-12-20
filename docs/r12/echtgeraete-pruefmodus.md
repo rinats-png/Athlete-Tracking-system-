@@ -225,6 +225,70 @@ Einzelbildmodus (jedes Bild für sich). Ergebnis (`src/lib/camera/noise.ts`):
   die Rohdaten stehen nur in der JSON-Datei, wenn man vor dem Neuladen
   exportiert.
 
+## 5c. Akku und Wärme (R12.16 Teil 2)
+
+`src/lib/camera/energy.ts`, Anzeige `src/features/pruefmodus/EnergyParts.tsx`.
+Mitgeschrieben wird nur, **was der Browser anbietet**; fehlt etwas, steht
+dort «nicht verfügbar» (im Export `status: "unavailable"`), nie ein
+geschätzter Wert:
+
+- **Akku:** Ladestand und «lädt / lädt nicht» zu Beginn und am Ende
+  (`navigator.getBattery`; Chrome ja, Safari und Firefox nein).
+- **CPU-Druck:** Verlauf der Zustände normal / mäßig / hoch / kritisch
+  (`PressureObserver`, Quelle `cpu`, 1 s Abtastung). Der Browser leitet ihn
+  aus Auslastung und Wärme ab; eine Temperatur gibt es im Web nicht. Ob
+  Chrome auf Android ihn anbietet, zeigt der Prüfmodus selbst.
+- **Erkennungsrate über die Zeit:** Erkennungen je 10 s und ihre mittlere
+  Dauer — aus jeder Erkennung der App (Kamera, Lauf, Sprung, Prüfmodus).
+  Drosselt das Telefon, fällt die Rate und die Dauer steigt.
+
+Zwei Wege:
+
+1. **Je Durchgang:** in der Vorbereitung «Akku und Wärme mitschreiben»
+   (Vorgabe an). Gilt vom Öffnen der Kamera bis zum Ende des Durchgangs;
+   steht beim Durchgang zum Aufklappen und im Export.
+2. **Freie Messung:** im Kasten «Akku und Wärme» → «Messung starten», dann
+   beliebig in der App arbeiten (z. B. fünf Laufanalysen), zurück in den
+   Prüfmodus → «Messung beenden». Läuft nur im Arbeitsspeicher der Seite:
+   Neuladen beendet sie ohne Ergebnis. Gespeichert wird erst beim Beenden.
+
+### Ablauf auf dem Pixel 10 Pro XL
+
+Vorbereitung: Prüfweg aus §3, Chrome. Einmal mit Kabel und Netz die App
+öffnen, je einmal Kamerazählung und Laufanalyse starten (damit Modell und
+Erkennung im Speicher des Telefons liegen). Dann Kabel ab, Akku möglichst
+zwischen 50 und 90 %, Bildschirmhelligkeit fest (automatische Helligkeit
+aus), andere Apps schließen. Raumtemperatur und Startzeit notieren.
+
+**A. 10 min Kamerazählung**
+
+1. Prüfmodus → «Durchgang starten» → eine gezählte Übung (z. B.
+   Hampelmann), Vorgabe 10, «Akku und Wärme mitschreiben» an. In die Notiz:
+   «Akku 10 min», Raumtemperatur.
+2. «Kamera öffnen», aufstellen, **10 min** am Stück zählen lassen (in
+   Sätzen bewegen, dazwischen im Bild stehen bleiben; die Kamera nicht
+   schließen).
+3. «Satz fertig», echte Zahl eintragen, speichern.
+
+**B. 5 Videoanalysen hintereinander**
+
+1. Vorher fünf Laufvideos aufnehmen (je 10–20 s, seitlich), Kabel ab.
+2. Prüfmodus → «Akku und Wärme» → «Messung starten».
+3. Training → Laufanalyse: fünf Videos nacheinander auswerten, ohne Pause.
+4. Zurück in den Prüfmodus → «Messung beenden».
+
+Danach **exportieren** (JSON und CSV, §7) und mit der Notiz zurückgeben:
+Telefon, Systemfassung, Chrome-Fassung, Raumtemperatur, ob das Telefon
+spürbar warm war. Wer einen Rechner mit `adb` dabeihat, kann außerhalb der
+App vor und nach jedem Teil `adb shell dumpsys battery` (Stand, Temperatur
+in Zehntelgrad) und `adb shell dumpsys thermalservice` (Wärmestatus)
+festhalten — die App liest beides nicht.
+
+Was die Messung zeigt: ob die Erkennungsrate über 10 min oder fünf Videos
+abfällt (Drosselung), wie sich der CPU-Druck entwickelt und wie viel Akku
+eine Einheit kostet. Grenzwerte dafür legt dieser Bericht nicht fest; die
+Messung ist Entwicklungsstufe 6 und bisher **nicht gemacht**.
+
 ## 6. Rohdaten (ausdrücklich, begrenzt)
 
 **Standard: aus.** Ohne Rohdaten kann man nach einer Fehlzählung nur sagen,
@@ -271,6 +335,14 @@ Video zu speichern. Darum gibt es sie, nur hier und nur auf Wunsch:
       "pipeline": { "pose": { "model": "lite", "delegate": "GPU", "loadMs": 0, "gpuError": null },
                     "loop": "videoFrameCallback", "timeBase": "capture", "worker": false, "throttled": false },
       "telemetry": { /* Zusammenfassung §5: frames, inferenceFps, cameraFps, procMs{median,p95,max}, joints[] … */ },
+      // R12.16 Teil 2 (optional): Akku und Wärme dieses Durchgangs, sonst fehlt das Feld oder ist null
+      "energy": { "durationS": 612.4,
+                  "battery": { "status": "ok", "start": { "level": 0.82, "charging": false },
+                               "end": { "level": 0.77, "charging": false } },   // oder { "status": "unavailable", "start": null, "end": null }
+                  "pressure": { "status": "ok", "states": [ { "t": 0, "state": "nominal" }, { "t": 184.2, "state": "fair" } ],
+                                "truncated": false },                          // oder "unavailable"
+                  "timeline": { "binS": 10, "bins": [ { "t": 0, "frames": 287, "fps": 28.7, "procMsMean": 21.3 } ],
+                                "truncated": false } } | null,
       "raw": null   // oder { "format": "kydon.pose.raw", "version": 2, "points": 33, "scale": 10000,
                     //        "imageStride": 5, "worldStride": 4,
                     //        "frames": [{ "t": 33, "aspect": 0.5625,
@@ -291,6 +363,11 @@ Video zu speichern. Darum gibt es sie, nur hier und nur auf Wunsch:
       "summary": { "frames": 300, "durationS": 10, "poseShare": 1, "points": [ /* 33 × Rauschen */ ],
                    "videoNoise": 0.002, "imageNoise": 0.0045, "smoothingRatio": 0.45 },
       "raw": { /* wie oben, nur bis zum Neuladen */ } }
+  ],
+  // R12.16 Teil 2 (optional): freie Messungen «Akku und Wärme»
+  "energy": [
+    { "id": "…", "startedAt": "…", "endedAt": "…", "origin": "real", "appVersion": "…",
+      "record": { /* wie runs[].energy */ } }
   ]
 }
 ```
@@ -314,9 +391,17 @@ Video zu speichern. Darum gibt es sie, nur hier und nur auf Wunsch:
   `aspect`. Punktreihenfolge wie das
   Erkennungsmodell (33 Punkte, 0 Nase … 31/32 Fußspitze links/rechts; welche
   Punkte die Zählung nutzt: `POSE_INDEX` in `src/data/cameraExercises.ts`).
+- Akku und Wärme (§5c): `level` ist der Ladestand 0…1, wie der Browser
+  ihn meldet; `states[].t` und `bins[].t` in s ab Messbeginn, der erste
+  Druckeintrag ist der Ausgangszustand, danach nur Wechsel (höchstens 500);
+  `bins` je `binS` = 10 s (höchstens 720 = 2 h), `fps` = Erkennungen je
+  Sekunde (das letzte Fenster über seine tatsächliche Länge), `null` wo
+  nichts gemessen wurde. Die Beispielzahlen oben sind erfunden und zeigen
+  nur das Format.
 - Typen: `src/lib/camera/deviceCheck.ts` (`DeviceCheckRun`,
   `DeviceCheckExport`), `src/lib/camera/telemetry.ts`
-  (`TelemetrySummary`, `RawCapture`).
+  (`TelemetrySummary`, `RawCapture`), `src/lib/camera/energy.ts`
+  (`EnergyRecord`, `EnergySession`).
 
 ### CSV (`kydon-pruefmodus-<Zeit>.csv`)
 
@@ -335,11 +420,20 @@ tracked_share, tracking_losses, long_tracking_losses, lost_s,
 mean_visibility, setup_s, counting_s, detect_errors, errors, rep_times_s,
 platform, os_version, device_model, browser, browser_version, standalone,
 app_version, training_plan, raw_frames, note, skipped_frames,
-brightness_median, quality_warnings`
+brightness_median, quality_warnings, battery_status, battery_start_pct,
+battery_end_pct, charging_start, charging_end, pressure_status,
+pressure_states, energy_bin_s, fps_timeline, proc_ms_timeline`
 
 - R12.5 hat die letzten drei Spalten **angehängt**; alle früheren behalten
   ihren Platz. `quality_warnings`: Hinweis und Anteil der Stichproben, mit
   Leerzeichen getrennt (z. B. `tilted:0.25 far:1`).
+- R12.16 Teil 2 hat die zehn Spalten ab `battery_status` **angehängt**
+  (Akku und Wärme je Durchgang, §5c). Leer = nicht mitgeschrieben;
+  `unavailable` = der Browser bietet es nicht an. `battery_*_pct` in
+  Prozent, `charging_*` `true`/`false`, `pressure_states` als `t:zustand`
+  mit Leerzeichen getrennt (z. B. `0:nominal 184.2:fair`),
+  `fps_timeline`/`proc_ms_timeline` je Fenster mit Leerzeichen getrennt
+  (`na` = nicht gemessen). Freie Messungen stehen nur im JSON.
 
 - Leere Zelle = nicht gemessen. Zahlen bleiben Zahlen (auch −1); Text, der
   mit `= + - @` beginnt, bekommt wie überall in KYDON einen Apostroph davor
@@ -389,7 +483,12 @@ werden.
   Schemaänderung. Höchstens 100 Durchgänge und 1 MB; ältere fallen zuerst
   heraus. Scheitert das Speichern (Speicher voll), sagt die Seite es und
   bittet um sofortigen Export.
-- «Alle löschen» entfernt die Durchgänge auf dem Gerät vollständig.
+- **Akku und Wärme (§5c):** je Durchgang im Durchgang selbst; freie
+  Messungen unter `kydon.pruefmodus.energie.v1`, höchstens 20 (ältere
+  fallen heraus). Nur Zahlen der Technik (Ladestand, Druckzustand,
+  Erkennungen je 10 s) — kein Bild, keine Körperpunkte, kein Abgleich.
+- «Alle löschen» entfernt die Durchgänge und die freien Messungen auf dem
+  Gerät vollständig.
 - Die Gerätedaten (Modell, Systemfassung, Grafikchip) stehen in der
   Exportdatei, damit Messungen vergleichbar sind; sie sind für die
   Entwicklung gedacht und gehören nicht zu Athletendaten.
@@ -419,9 +518,16 @@ Ruhemessung mit Rauschen, Aufnahme-Hinweis, Rohdaten v2 mit z und Welt) und
   Durchgang mit Rohdaten, Inhalt von JSON und CSV, Löschen, keine
   Übertragung nach außen.
 
+R12.16 Teil 2 dazu (Akku und Wärme): `tests/deviceCheck.spec.ts` ›
+«Akku und Wärme» (rein: Fenster, Druckwechsel, ohne Schnittstellen
+«nicht verfügbar» auch in der CSV, eingespielte Schnittstellen, Ablage und
+Löschen) und `tests/deviceCheckCamera.spec.ts` › «Akku und Wärme» (ohne
+Schnittstellen wie Safari; mit eingespieltem Akku und Druck eine freie
+Messung über die Kamera hinweg, Anzeige, JSON, Löschen).
+
 Was die gefälschte Kamera **nicht** prüfen kann: ob echte Bewegungen richtig
 gezählt werden, echte Bildraten, GPU-Verhalten auf dem Telefon, echtes
-Sensorrauschen. Genau dafür ist der Prüfmodus da.
+Sensorrauschen, echter Akku und echte Wärme. Genau dafür ist der Prüfmodus da.
 
 ## 10. Offen
 
@@ -430,6 +536,8 @@ Sensorrauschen. Genau dafür ist der Prüfmodus da.
 - Übernahme der Exportdateien in den Validierungsrahmen, sobald R12.3 das
   Einlesen bereitstellt.
 - Prüf- oder Vorschaudeployment: Betreiberentscheidung, nicht vorweggenommen.
+- Akku und Wärme auf dem Pixel 10 Pro XL (§5c, Teile A und B): Werkzeug
+  fertig, Messung offen.
 - Ruhemessung und Messlauf auf dem Telefon: Glättungsverhältnis, Rauschen je
   Punkt und Abstand, GPU gegen CPU, lite gegen full — damit die
   Arbeitswerte in §5a und `QUALITY_LIMITS` nachgestellt werden.

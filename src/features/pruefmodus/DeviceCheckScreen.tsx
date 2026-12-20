@@ -10,7 +10,8 @@ import { requiredPoints } from '@/domain/repCounter'
 import { downloadFile } from '@/lib/export/csv'
 import { readDeviceInfo, type DeviceInfo } from '@/lib/camera/device'
 import { buildExport, countError, exportFileName, runDevice, runsToCsv, totals, type DeviceCheckRun, type LightCondition } from '@/lib/camera/deviceCheck'
-import { addRun, addStill, clearRuns, clearStills, loadRuns, loadStills, removeRun } from '@/lib/camera/deviceCheckStore'
+import { addEnergy, addRun, addStill, clearEnergy, clearRuns, clearStills, loadEnergy, loadRuns, loadStills, removeRun } from '@/lib/camera/deviceCheckStore'
+import { startEnergyRecorder, type EnergyRecorder, type EnergySession } from '@/lib/camera/energy'
 import { loadCameraSettings } from '@/lib/camera/settings'
 import type { StillRun } from '@/lib/camera/deviceCheck'
 import { createTelemetry, type CameraTelemetry } from '@/lib/camera/telemetry'
@@ -18,6 +19,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { CameraExerciseList, type CountableExercise } from '@/features/workout/CameraExerciseList'
 import { DevicePanelBody, MetricLine, RunDetails } from './DeviceCheckParts'
 import { CameraBenchmarkPanel, StillCheckPanel } from './MeasurePanels'
+import { EnergyPanel } from './EnergyParts'
 
 // Die Kameraerkennung (MediaPipe) wird erst geladen, wenn ein Durchgang startet.
 const CameraCounter = lazy(() => import('@/features/workout/CameraCounter'))
@@ -40,7 +42,7 @@ const CameraCounter = lazy(() => import('@/features/workout/CameraCounter'))
  * ausdrücklichen Wunsch, begrenzt auf 60 s, nur im Arbeitsspeicher.
  */
 
-type Step = { kind: 'idle' } | { kind: 'pick' } | { kind: 'prepare'; ex: CountableExercise } | { kind: 'running'; ex: CountableExercise; tel: CameraTelemetry; startedAt: string } | { kind: 'confirm'; run: DeviceCheckRun }
+type Step = { kind: 'idle' } | { kind: 'pick' } | { kind: 'prepare'; ex: CountableExercise } | { kind: 'running'; ex: CountableExercise; tel: CameraTelemetry; energy: EnergyRecorder | null; startedAt: string } | { kind: 'confirm'; run: DeviceCheckRun }
 
 /** Rohdatenmitschnitt: höchstens 60 s bei 30 Bildern/s. */
 const RAW_MAX_FRAMES = 1800
@@ -54,6 +56,7 @@ export function DeviceCheckScreen() {
   const [device, setDevice] = useState<DeviceInfo | null>(null)
   const [runs, setRuns] = useState<DeviceCheckRun[]>(() => loadRuns())
   const [stills, setStills] = useState<StillRun[]>(() => loadStills())
+  const [sessions, setSessions] = useState<EnergySession[]>(() => loadEnergy())
   const [step, setStep] = useState<Step>({ kind: 'idle' })
   const [guide, setGuide] = useState<'android' | 'ios'>('android')
   const [target, setTarget] = useState<number | null>(10)
@@ -61,6 +64,8 @@ export function DeviceCheckScreen() {
   const [distance, setDistance] = useState<number | null>(null)
   const [note, setNote] = useState('')
   const [raw, setRaw] = useState(false)
+  // Akku und Wärme mitschreiben (R12.16 Teil 2): nur, was der Browser anbietet.
+  const [energyOn, setEnergyOn] = useState(true)
   const [actual, setActual] = useState<number | null>(null)
   const [storeFailed, setStoreFailed] = useState(false)
   const [confirmClear, setConfirmClear] = useState(false)
@@ -82,7 +87,14 @@ export function DeviceCheckScreen() {
 
   const sum = useMemo(() => totals(runs), [runs])
   const hasRaw = runs.some((r) => r.raw) || stills.some((r) => r.raw)
-  const nothing = runs.length === 0 && stills.length === 0
+  const nothing = runs.length === 0 && stills.length === 0 && sessions.length === 0
+
+  // Durchgang verlassen ohne Ergebnis (Bildschirm zu): Akku-Mitschnitt abmelden.
+  useEffect(() => {
+    if (step.kind !== 'running') return
+    const rec = step.energy
+    return () => rec?.cancel()
+  }, [step])
 
   const save = (run: DeviceCheckRun) => {
     const res = addRun(run)
@@ -90,7 +102,7 @@ export function DeviceCheckScreen() {
     setStoreFailed(!res.ok)
   }
 
-  const makeRun = (ex: CountableExercise, tel: CameraTelemetry, startedAt: string, status: 'completed' | 'aborted', shown: number | null): DeviceCheckRun => {
+  const makeRun = (ex: CountableExercise, tel: CameraTelemetry, energy: EnergyRecorder | null, startedAt: string, status: 'completed' | 'aborted', shown: number | null): DeviceCheckRun => {
     const summary = tel.summary()
     const pipe = tel.pipeline()
     return {
@@ -108,24 +120,25 @@ export function DeviceCheckScreen() {
       pipeline: { pose: pipe.pose, loop: pipe.loop, timeBase: pipe.timeBase, worker: pipe.worker, throttled: pipe.throttled },
       telemetry: summary,
       raw: tel.raw(),
+      energy: energy ? energy.stop() : null,
     }
   }
 
   const open = (ex: CountableExercise) => {
     finished.current = false
     const tel = createTelemetry({ points: requiredPoints(ex.rule), raw: raw ? { maxFrames: RAW_MAX_FRAMES } : null })
-    setStep({ kind: 'running', ex, tel, startedAt: new Date().toISOString() })
+    setStep({ kind: 'running', ex, tel, energy: energyOn ? startEnergyRecorder() : null, startedAt: new Date().toISOString() })
   }
 
   const exportJson = () => {
     const stamp = new Date().toISOString()
-    downloadFile(exportFileName(stamp, 'json'), JSON.stringify(buildExport(runs, device, stamp, __APP_VERSION__, { camera: loadCameraSettings(), stills })), 'application/json')
+    downloadFile(exportFileName(stamp, 'json'), JSON.stringify(buildExport(runs, device, stamp, __APP_VERSION__, { camera: loadCameraSettings(), stills, energy: sessions })), 'application/json')
   }
   const exportCsv = () => downloadFile(exportFileName(new Date().toISOString(), 'csv'), runsToCsv(runs), 'text/csv')
   const share = async () => {
     const stamp = new Date().toISOString()
     const files = [
-      new File([JSON.stringify(buildExport(runs, device, stamp, __APP_VERSION__, { camera: loadCameraSettings(), stills }))], exportFileName(stamp, 'json'), { type: 'application/json' }),
+      new File([JSON.stringify(buildExport(runs, device, stamp, __APP_VERSION__, { camera: loadCameraSettings(), stills, energy: sessions }))], exportFileName(stamp, 'json'), { type: 'application/json' }),
       new File([runsToCsv(runs)], exportFileName(stamp, 'csv'), { type: 'text/csv' }),
     ]
     try {
@@ -136,7 +149,7 @@ export function DeviceCheckScreen() {
   }
 
   if (step.kind === 'running') {
-    const { ex, tel, startedAt } = step
+    const { ex, tel, energy, startedAt } = step
     return (
       <Suspense fallback={null}>
         <CameraCounter
@@ -146,14 +159,14 @@ export function DeviceCheckScreen() {
           telemetry={tel}
           onSet={(shown) => {
             finished.current = true
-            const run = makeRun(ex, tel, startedAt, 'completed', shown)
+            const run = makeRun(ex, tel, energy, startedAt, 'completed', shown)
             setActual(target ?? run.result.autoReps)
             setStep({ kind: 'confirm', run })
           }}
           onClose={() => {
             if (finished.current) return
             // Ohne «Satz fertig» geschlossen: als abgebrochener Durchgang festhalten.
-            save(makeRun(ex, tel, startedAt, 'aborted', null))
+            save(makeRun(ex, tel, energy, startedAt, 'aborted', null))
             setStep({ kind: 'idle' })
           }}
         />
@@ -235,6 +248,13 @@ export function DeviceCheckScreen() {
                       <span className="mt-0.5 block text-[12.5px] text-ink-secondary">{t('deviceCheck.run.rawHint')}</span>
                     </span>
                   </label>
+                  <label className="mt-3 flex min-h-11 items-start gap-3 text-[14px]">
+                    <input type="checkbox" checked={energyOn} onChange={(e) => setEnergyOn(e.target.checked)} data-testid="devicecheck-energy-record" className="mt-1 size-5 shrink-0 accent-[var(--accent)]" />
+                    <span>
+                      <span className="block">{t('deviceCheck.energy.record')}</span>
+                      <span className="mt-0.5 block text-[12.5px] text-ink-secondary">{t('deviceCheck.energy.recordHint')}</span>
+                    </span>
+                  </label>
                   <p className="mt-3 text-[13px] text-ink-secondary">{t('deviceCheck.run.noAdjust')}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <Button variant="primary" data-testid="devicecheck-go" disabled={target == null} onClick={() => open(step.ex)}>{t('deviceCheck.run.go')}</Button>
@@ -283,8 +303,10 @@ export function DeviceCheckScreen() {
                     <Button size="sm" data-testid="devicecheck-clear-yes" onClick={() => {
                       clearRuns()
                       clearStills()
+                      clearEnergy()
                       setRuns([])
                       setStills([])
+                      setSessions([])
                       setConfirmClear(false)
                     }}>{t('deviceCheck.runs.clearYes')}</Button>
                     <Button size="sm" variant="ghost" onClick={() => setConfirmClear(false)}>{t('deviceCheck.run.cancel')}</Button>
@@ -298,6 +320,16 @@ export function DeviceCheckScreen() {
         </Panel>
 
         <CameraBenchmarkPanel locale={locale} />
+
+        <EnergyPanel
+          locale={locale}
+          sessions={sessions}
+          onAdd={(s) => {
+            const res = addEnergy(s)
+            setSessions(res.sessions)
+            if (!res.ok) setStoreFailed(true)
+          }}
+        />
 
         <StillCheckPanel
           locale={locale}

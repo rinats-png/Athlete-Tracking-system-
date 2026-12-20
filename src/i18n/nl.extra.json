@@ -5639,6 +5639,32 @@
       "failed": "Meting niet mogelijk: {{message}}",
       "cancel": "Meting afbreken",
       "starting": "Camera en herkenning worden geladen …"
+    },
+    "energy": {
+      "title": "Accu en warmte",
+      "intro": "Accuniveau, CPU-belasting en beeldsnelheid in de tijd – over meerdere video-analyses of een lange camerasessie. Alleen wat de browser aanbiedt; wat ontbreekt staat er als ‘niet beschikbaar’. Blijft op dit toestel.",
+      "record": "Accu en warmte vastleggen",
+      "recordHint": "Accuniveau aan het begin en eind, CPU-belasting en beeldsnelheid per 10 s – alleen waar de browser het aanbiedt.",
+      "start": "Meting starten",
+      "stop": "Meting beëindigen",
+      "running": "Meting loopt sinds {{time}}. Gebruik nu video-analyses of de camera en beëindig de meting daarna hier.",
+      "session": "Meting · {{time}}",
+      "duration": "Duur",
+      "battery": "Accu (begin → eind)",
+      "batteryValue": "{{start}} → {{end}}",
+      "charging": "laadt",
+      "notCharging": "laadt niet",
+      "pressure": "CPU-belasting",
+      "stateAt": "{{s}} s {{state}}",
+      "state": {
+        "nominal": "normaal",
+        "fair": "matig",
+        "serious": "hoog",
+        "critical": "kritiek"
+      },
+      "fps": "Herkenningen/s per {{s}} s",
+      "proc": "Herkenning (ms) per {{s}} s",
+      "unavailable": "niet beschikbaar"
     }
   },
   "jump": {

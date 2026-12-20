@@ -39,34 +39,41 @@ export async function readJump(
 ): Promise<JumpRead | null> {
   const out: JumpRead = { t: [], frames: [], timing: 'frame', dropped: 0, truncated: false, width: h.width, height: h.height }
   const stop = new AbortController()
-  opts.signal?.addEventListener('abort', () => stop.abort(), { once: true })
-  let lastMs = -Infinity
-  // Fortlaufende Zeitachse des Detektors über alle Videos der Sitzung (R12.16, lib/videoPose.ts)
-  const clock = detector ? detectorClock(detector) : null
-  // Das Bild selbst braucht die Rechnung nicht (die Erkennung liest das Video);
-  // die Analysegröße ist deshalb winzig.
-  const read = await eachFrame(
-    h,
-    8,
-    8,
-    (t) => {
-      const ms = t * 1000
-      if (!(ms > lastMs)) return
-      lastMs = ms
-      const pts = detector && clock ? detectOrDiscard(detector, h.video, clock(ms)) : null
-      out.t.push(t)
-      out.frames.push(pts ? pts.map((p) => ({ x: p.x * h.width, y: p.y * h.height, v: p.visibility })) : null)
-      if (out.t.length >= JUMP_MAX_FRAMES) {
-        out.truncated = true
-        stop.abort()
-      }
-    },
-    { signal: stop.signal, onProgress: opts.onProgress },
-  )
-  if (opts.signal?.aborted) return null
-  out.timing = read.method === 'seek' ? 'seek' : 'frame'
-  out.dropped = read.dropped
-  return out
+  // Abbruch von außen weiterreichen — und den Horcher danach wieder abmelden: das Signal
+  // lebt länger als dieses Lesen und hielte sonst Video und Ergebnis fest (R12.16 V7).
+  const forward = () => stop.abort()
+  opts.signal?.addEventListener('abort', forward, { once: true })
+  try {
+    let lastMs = -Infinity
+    // Fortlaufende Zeitachse des Detektors über alle Videos der Sitzung (R12.16, lib/videoPose.ts)
+    const clock = detector ? detectorClock(detector) : null
+    // Das Bild selbst braucht die Rechnung nicht (die Erkennung liest das Video);
+    // die Analysegröße ist deshalb winzig.
+    const read = await eachFrame(
+      h,
+      8,
+      8,
+      (t) => {
+        const ms = t * 1000
+        if (!(ms > lastMs)) return
+        lastMs = ms
+        const pts = detector && clock ? detectOrDiscard(detector, h.video, clock(ms)) : null
+        out.t.push(t)
+        out.frames.push(pts ? pts.map((p) => ({ x: p.x * h.width, y: p.y * h.height, v: p.visibility })) : null)
+        if (out.t.length >= JUMP_MAX_FRAMES) {
+          out.truncated = true
+          stop.abort()
+        }
+      },
+      { signal: stop.signal, onProgress: opts.onProgress },
+    )
+    if (opts.signal?.aborted) return null
+    out.timing = read.method === 'seek' ? 'seek' : 'frame'
+    out.dropped = read.dropped
+    return out
+  } finally {
+    opts.signal?.removeEventListener('abort', forward)
+  }
 }
 
 /** Ein Bild zur Dateizeit `t` für die Bildkorrektur (knapp hinter dem Zeitstempel, damit genau dieses Bild kommt). */

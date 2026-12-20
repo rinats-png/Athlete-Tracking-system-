@@ -1,4 +1,5 @@
 import type { DeviceCheckRun, StillRun } from './deviceCheck'
+import type { EnergySession } from './energy'
 import type { RawCapture } from './telemetry'
 
 /**
@@ -119,6 +120,53 @@ export function clearStills(): void {
   stillRaw.clear()
   try {
     localStorage.removeItem(STILL_KEY)
+  } catch {
+    // nichts zu tun
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Freie Messungen «Akku und Wärme» (R12.16 Teil 2): eigener Schlüssel,
+// höchstens MAX_ENERGY; nur Zahlen der Technik (Akku, CPU-Druck, Bildrate).
+
+export const ENERGY_KEY = 'kydon.pruefmodus.energie.v1'
+export const MAX_ENERGY = 20
+
+export function loadEnergy(): EnergySession[] {
+  try {
+    const text = localStorage.getItem(ENERGY_KEY)
+    if (!text) return []
+    const parsed = JSON.parse(text) as { sessions?: EnergySession[] }
+    return Array.isArray(parsed.sessions) ? parsed.sessions : []
+  } catch {
+    return []
+  }
+}
+
+export function addEnergy(session: EnergySession): { sessions: EnergySession[]; ok: boolean } {
+  const keep = [...loadEnergy().filter((r) => r.id !== session.id), session].slice(-MAX_ENERGY)
+  try {
+    localStorage.setItem(ENERGY_KEY, JSON.stringify({ version: 1, sessions: keep }))
+    return { sessions: keep, ok: true }
+  } catch {
+    return { sessions: keep, ok: false }
+  }
+}
+
+export function removeEnergy(id: string): EnergySession[] {
+  const keep = loadEnergy().filter((r) => r.id !== id)
+  try {
+    if (keep.length) localStorage.setItem(ENERGY_KEY, JSON.stringify({ version: 1, sessions: keep }))
+    else localStorage.removeItem(ENERGY_KEY)
+  } catch {
+    // nichts zu tun
+  }
+  return loadEnergy()
+}
+
+export function clearEnergy(): void {
+  try {
+    localStorage.removeItem(ENERGY_KEY)
   } catch {
     // nichts zu tun
   }

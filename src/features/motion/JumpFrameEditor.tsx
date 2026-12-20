@@ -41,48 +41,63 @@ export function JumpFrameEditor({
   const [sel, setSel] = useState(0)
   const [cur, setCur] = useState(() => events[0]?.i ?? 0)
   const [orderError, setOrderError] = useState(false)
-  const [image, setImage] = useState<ImageData | null>(null)
+  // Gezeigtes Bild mit seiner Nummer: Anzeige, Fußpunkte und «Hier setzen» richten sich danach,
+  // nicht nach dem zuletzt verlangten Bild (R12.16 V2).
+  const [shown, setShown] = useState<{ k: number; image: ImageData | null } | null>(null)
   const scale = Math.min(1, 480 / Math.max(handle.width, handle.height))
   const sw = Math.max(1, Math.round(handle.width * scale))
   const sh = Math.max(1, Math.round(handle.height * scale))
   const fileStep = clip.timing.stepS * clip.timing.slowFactor
 
-  // Bild laden: immer nur das zuletzt verlangte (Suchen ist langsamer als Tippen).
-  const wanted = useRef(cur)
-  const busy = useRef(false)
+  // Bild laden: immer nur das zuletzt verlangte (Suchen ist langsamer als Tippen). Eine einzige
+  // Ladeschleife; jedes Tippen ändert nur den Wunsch, die Schleife holt so lange nach, bis das
+  // geladene Bild das zuletzt verlangte ist. Vorher blieb bei schnellem Tippen das Bild auf
+  // einem älteren stehen, während Nummer und Marke schon weiter waren.
+  const wanted = useRef<{ k: number; handle: VideoHandle; at: number; fileStep: number; sw: number; sh: number } | null>(null)
+  const loading = useRef(false)
+  const mounted = useRef(true)
   useEffect(() => {
-    wanted.current = cur
-    if (busy.current) return
-    let alive = true
-    const load = async () => {
-      busy.current = true
+    mounted.current = true
+    return () => {
+      mounted.current = false
+    }
+  }, [])
+  useEffect(() => {
+    wanted.current = { k: cur, handle, at: read.t[cur], fileStep, sw, sh }
+    if (loading.current) return
+    loading.current = true
+    void (async () => {
       try {
-        while (alive) {
-          const k = wanted.current
-          const img = await jumpFrame(handle, read.t[k], fileStep, sw, sh)
-          if (!alive) break
-          if (wanted.current === k) {
-            setImage(img)
+        for (;;) {
+          const w = wanted.current
+          if (!w || !mounted.current) break
+          let img: ImageData | null = null
+          try {
+            img = await jumpFrame(w.handle, w.at, w.fileStep, w.sw, w.sh)
+          } catch {
+            // Ein Bild, das sich nicht suchen lässt, bleibt leer; die Marken gehen trotzdem.
+          }
+          if (!mounted.current) break
+          if (wanted.current === w) {
+            setShown({ k: w.k, image: img })
             break
           }
         }
-      } catch {
-        // Ein Bild, das sich nicht suchen lässt, bleibt leer; die Marken gehen trotzdem.
       } finally {
-        busy.current = false
+        loading.current = false
       }
-    }
-    void load()
-    return () => {
-      alive = false
-    }
+    })()
   }, [cur, handle, read.t, fileStep, sw, sh])
 
   const canvas = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const ctx = canvas.current?.getContext('2d')
-    if (ctx && image) ctx.putImageData(image, 0, 0)
-  }, [image])
+    if (!ctx || !shown) return
+    if (shown.image) ctx.putImageData(shown.image, 0, 0)
+    else ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height)
+  }, [shown])
+  // Noch nicht das verlangte Bild: abgedunkelt, und gesetzt wird erst, wenn es da ist.
+  const ready = shown?.k === cur
 
   const go = (k: number) => {
     setOrderError(false)
@@ -94,6 +109,7 @@ export function JumpFrameEditor({
     setCur(events[k].i)
   }
   const setHere = () => {
+    if (!ready) return
     const next = replaceEvent(clip, events, sel, cur)
     if (!next) setOrderError(true)
     else onChange(next)
@@ -119,8 +135,8 @@ export function JumpFrameEditor({
     return t(`jump.editor.${e.kind}`, { n: nr })
   }
 
-  // Überlagerung: Fußpunkte und Bodenlinie in Anzeigepixeln
-  const pts = read.frames[cur]
+  // Überlagerung: Fußpunkte des gezeigten Bildes und Bodenlinie in Anzeigepixeln
+  const pts = shown ? read.frames[shown.k] : null
   const feet = pts
     ? [MP.heel.L, MP.toe.L, MP.ankle.L, MP.heel.R, MP.toe.R, MP.ankle.R]
         .map((j) => pts[j])
@@ -150,8 +166,8 @@ export function JumpFrameEditor({
         {clip.test === 'rj' && <button type="button" onClick={addJump} className="min-h-11 px-2 text-[13px] text-accent-text underline underline-offset-2" data-testid="jump-add-jump">{t('jump.editor.addJump')}</button>}
       </div>
 
-      <div className="relative mx-auto w-fit max-w-full" data-testid="jump-editor-frame" data-frame={cur}>
-        <canvas ref={canvas} width={sw} height={sh} className="block h-auto max-h-[55vh] w-auto max-w-full bg-surface-raised" />
+      <div className="relative mx-auto w-fit max-w-full" data-testid="jump-editor-frame" data-frame={cur} data-shown={shown?.k ?? ''} aria-busy={!ready}>
+        <canvas ref={canvas} width={sw} height={sh} className={cn('block h-auto max-h-[55vh] w-auto max-w-full bg-surface-raised transition-opacity', !ready && 'opacity-60')} />
         <svg viewBox={`0 0 ${sw} ${sh}`} className="pointer-events-none absolute inset-0 size-full" aria-hidden>
           {floor && <line x1={0} y1={floor.a * scale} x2={sw} y2={(floor.a + floor.b * handle.width) * scale} stroke="var(--accent)" strokeWidth={1} strokeDasharray="4 3" />}
           {feet.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={r} fill="var(--accent)" fillOpacity={0.85} />)}
@@ -171,7 +187,7 @@ export function JumpFrameEditor({
         <Button variant="outline" onClick={() => go(cur + 10)} aria-label={t('jump.editor.next10')} data-testid="jump-next10"><ChevronsRight size={18} aria-hidden /></Button>
       </div>
       <div className="flex flex-wrap gap-3 px-4 py-3">
-        <Button variant="primary" onClick={setHere} disabled={!ev} data-testid="jump-set">{t('jump.editor.set', { event: ev ? label(ev, sel) : '' })}</Button>
+        <Button variant="primary" onClick={setHere} disabled={!ev || !ready} data-testid="jump-set">{t('jump.editor.set', { event: ev ? label(ev, sel) : '' })}</Button>
         {autoEvents && autoEvents.length === events.length && ev?.source === 'manual' && <Button variant="ghost" onClick={restore} data-testid="jump-restore">{t('jump.editor.reset')}</Button>}
       </div>
       {ev && (

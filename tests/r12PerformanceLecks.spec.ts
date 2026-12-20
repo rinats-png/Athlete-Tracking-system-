@@ -205,9 +205,10 @@ test.describe('R12.16 Bewegungsbildschirme: Lecks und Abbrüche', () => {
     await page.waitForFunction(() => Number(document.querySelector('[role="progressbar"]')?.getAttribute('aria-valuenow') ?? 0) >= 10, null, { timeout: 60_000 })
     await nav(page, '/')
     await expect(page.locator('main h1').first()).toBeVisible()
-    // Vorher hielt das Lesen das Video bis zum Wächter (4 s) fest.
-    await page.waitForTimeout(1000)
-    expect(await zaehlen(page, cdp)).toEqual({ blobOffen: 0, videoLebend: 0 })
+    // Vorher hielt das Lesen das Video bis zum Wächter (4 s) fest. Unter Last (zwei Prüfläufe
+    // nebeneinander) braucht das Freigeben manchmal länger als 1 s; gewartet wird höchstens 3 s —
+    // weiter unter dem Wächter, der alte Fehler fällt also weiter auf.
+    await expect.poll(() => zaehlen(page, cdp), { timeout: 3000, intervals: [250, 500, 1000] }).toEqual({ blobOffen: 0, videoLebend: 0 })
   })
 
   for (const [path, setup, input] of [
