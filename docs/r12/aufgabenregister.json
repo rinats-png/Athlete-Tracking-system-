@@ -1,5 +1,5 @@
 {
-  "stand": "R12 Start",
+  "stand": "2026-12-20",
   "regeln": "docs/r12/agenten-briefing.md",
   "pakete": [
     {
@@ -18,10 +18,15 @@
         "docs/r11/abschlussbericht.md",
         "docs/r11/ux-ui.md"
       ],
-      "stand": "offen",
-      "basis": null,
-      "zweig": null,
-      "commits": []
+      "stand": "erledigt",
+      "basis": "0f588f4",
+      "zweig": "kydon-redesign",
+      "commits": [
+        "4ec35fa",
+        "a8fea3e",
+        "19bab26",
+        "6a718b0"
+      ]
     },
     {
       "id": "R12.2",
@@ -179,10 +184,13 @@
         "docs/r12/referenzdatensaetze.md"
       ],
       "quelle": [],
-      "stand": "offen",
-      "basis": null,
-      "zweig": null,
-      "commits": []
+      "stand": "erledigt (Stufe 0)",
+      "basis": "4ec35fa",
+      "zweig": "worktree-agent-a3f824c92d531bb1b",
+      "commits": [
+        "002c842",
+        "c94b054 (Zusammenführung)"
+      ]
     },
     {
       "id": "R12.15",

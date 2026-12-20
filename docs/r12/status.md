@@ -9,7 +9,7 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 
 | Paket | Inhalt | Welle | Stand | Bericht |
 |---|---|---|---|---|
-| R12.0 | Abschluss R11, Prüfkonfiguration, Breitenprüfung | 0 | in Arbeit | `status.md` |
+| R12.0 | Abschluss R11, Prüfkonfiguration, Breitenprüfung | 0 | erledigt (a8fea3e, 19bab26, 6a718b0) | `status.md` |
 | R12.1a | Funktionen Zustand 0–3 | 1 | gestartet | `funktionsmatrix.md` |
 | R12.1b | Nutzerabläufe für 62 Funktionen in Zustand 4 | 1 | gestartet | `funktionsmatrix.md` |
 | R12.2 | Übungsspezifische Bewegungsmodelle | 1 | gestartet | `bewegungsmodelle.md` |
@@ -22,7 +22,7 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 | R12.10 | Laufanalyse | 1 | gestartet | `laufanalyse.md` |
 | R12.11 | Hantelanalyse, VBT | 1 | gestartet | `hantelanalyse.md` |
 | R12.12 | Sprungdiagnostik | 1 | gestartet | `sprungdiagnostik.md` |
-| R12.13 + R12.14 | Technologien, Referenzdatensätze | 1 | gestartet | `technologievergleich.md`, `referenzdatensaetze.md` |
+| R12.13 + R12.14 | Technologien, Referenzdatensätze | 1 | Stufe 0 erledigt (002c842 → c94b054); Freigaben F1–F4, K2, D1–D5 offen | `technologievergleich.md`, `referenzdatensaetze.md` |
 | R12.15 | Sportwissenschaft, Abnahmemappe | 1 | gestartet | `sportwissenschaft.md` |
 | R12.16 | Leistung, Speicherlecks | 3 | wartet | `performance.md` |
 | R12.18 | Unabhängige Abschlussprüfung | 3 | wartet | `abschlussbericht.md` |
