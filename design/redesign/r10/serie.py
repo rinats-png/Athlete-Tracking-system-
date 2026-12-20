@@ -151,6 +151,20 @@ def prompt_korrektur2(key: str) -> str:
     phase, g, k, _ = KORREKTUR_LOS2[key]
     return f'Photorealistic studio photograph of a single adult male athlete performing {was}, shown at {phase}. Equipment: {g or geraet}. Camera: {k or kamera}. {ATHLET}'
 
+# Letzter Nachschuss nach der Sichtprüfung von Los 3 (Fassung 2).
+KORREKTUR_LOS3 = {
+ 'EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE': ('airborne on one leg only: the hopping leg is bent below the body with its foot just off the floor line, the other leg is clearly lifted with the thigh forward, the knee bent at 90 degrees and that foot held high behind, far away from the hopping foot; the two feet are clearly apart at different heights; arms balanced', None, None, 2),
+ 'EX_PLYO_059_BOUNDING': ('mid-flight of a long horizontal bound, both feet clearly off the floor line: an exaggerated stride far longer than running, the front thigh driven up to horizontal with the knee bent, the rear leg fully stretched back and straight from hip to toe, a wide split between the legs in the air, opposite arm driven forward high', None, None, 2),
+ 'EX_PLYO_065_DROP_LANDING_LANDUNGSTRAININ': ('the stuck landing on the floor line a full step in front of a plyo box: the box stands behind the athlete with a clear empty gap between body and box, nothing touches the box; both feet flat on the floor line, hips and knees bent in a half squat, knees over the toes, torso slightly forward, arms forward for balance', None, None, 2),
+ 'EX_PLYO_067_ZWEIBEINIGER_SPRUNG_AUF_TIEF': ('the held start of the squat jump, paused before jumping straight up: a clear half squat with the knees bent to about 90 degrees and the thighs at about 45 degrees to the floor line, torso upright, both hands on the hips, feet flat on the floor line', None, None, 2),
+ 'EX_OLY_072_CLEAN_PULL_SNATCH_PULL': ('the top of the explosive pull: rising high onto the toes with both heels clearly lifted off the floor line, ankles, knees and hips fully extended, shoulders shrugged up to the ears, torso slightly behind the bar, arms still straight, the bar at upper-thigh height touching the body', None, None, 2),
+}
+
+def prompt_korrektur3(key: str) -> str:
+    was, _, geraet, kamera = M[key]
+    phase, g, k, _ = KORREKTUR_LOS3[key]
+    return f'Photorealistic studio photograph of a single adult male athlete performing {was}, shown at {phase}. Equipment: {g or geraet}. Camera: {k or kamera}. {ATHLET}'
+
 def prompt(key: str) -> str:
     was, phase, geraet, kamera = M[key]
     wer = ZWEI + 'They perform' if phase.startswith('two athletes') else 'Photorealistic studio photograph of a single adult male athlete performing'
@@ -175,5 +189,7 @@ if __name__ == '__main__':
         prompts[i + '#2'] = {**prompts[i], 'los': 2, 'request_id': prompts[i]['request_id'][:-3] + '-02', 'prompt': prompt_korrektur(i, phase), 'korrektur': True}
     for i, (_, _, _, f) in KORREKTUR_LOS2.items():
         prompts[f'{i}#{f}'] = {**prompts[i], 'los': 3, 'request_id': prompts[i]['request_id'][:-3] + f'-0{f}', 'prompt': prompt_korrektur2(i), 'korrektur': True}
+    for i, (_, _, _, f) in KORREKTUR_LOS3.items():
+        prompts[f'{i}#{f}'] = {**prompts[i], 'los': 4, 'request_id': prompts[i]['request_id'][:-3] + f'-0{f}', 'prompt': prompt_korrektur3(i), 'korrektur': True}
     (R10 / 'prompts.json').write_text(json.dumps(prompts, ensure_ascii=False, indent=2), encoding='utf-8')
     print([len(l) for l in lose], len(prompts))
