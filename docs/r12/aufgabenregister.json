@@ -51,7 +51,8 @@
         "df6e6f6",
         "4153dba"
       ],
-      "zusammengefuehrt": "ad24dea"
+      "zusammengefuehrt": "ad24dea",
+      "folgeauftrag": "R12.2b: Befunde R12.3 (step_up×lunge rot, KB Swing 0/48, schräg 45° gilt als frontal, Strecksprung-Landung, Latzug/Drücken, KB Clean & Press, Dips, Seitenbindung); führt R12.3 mit zusammen"
     },
     {
       "id": "R12.3",
@@ -68,10 +69,14 @@
       "quelle": [
         "docs/r11/bewegungsanalyse.md"
       ],
-      "stand": "offen",
-      "basis": null,
-      "zweig": null,
-      "commits": []
+      "stand": "erledigt (Matrix gegen R12.2); Zusammenführung über R12.2b",
+      "basis": "4ec35fa",
+      "zweig": "worktree-agent-a7bae89374ab46ab5",
+      "commits": [
+        "38eb529",
+        "451c103",
+        "b3b0d74"
+      ]
     },
     {
       "id": "R12.4",

@@ -13,7 +13,7 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 | R12.1a | Funktionen Zustand 0–3 | 1 | erledigt: K03 2→4, N06 0→2, E12/Z03/Z04 begründet unverändert (s. `funktionen-0-3.md`) | `funktionsmatrix.md` |
 | R12.1b | Nutzerabläufe für 62 Funktionen in Zustand 4 | 1 | erledigt: 25 Funktionen 4→5 (Matrix 5: 141); N02, C12, C14, S07, R05 begründet bei 4 | `funktionsmatrix.md` |
 | R12.2 | Übungsspezifische Bewegungsmodelle | 1 | Stufe 3 erledigt: 24 Regeln mit eigenem Modell, die 5 Fehlzählungen behoben (5 Curls → 0), 120 Fälle | `bewegungsmodelle.md` |
-| R12.3 | Negativprüfung, Verwechslungsmatrix | 1 | gestartet | `verwechslungsmatrix.json`, `validierung.md` |
+| R12.3 | Negativprüfung, Verwechslungsmatrix | 1 | erledigt (Stufe 3): fremde Zellen ≥ 50 % 239 → 14; 1 Negativfall rot (step_up×lunge) → Folgeauftrag R12.2b | `verwechslungsmatrix.json`, `validierung.md` |
 | R12.4 | Skelett- und Gelenkerkennung | 1 | Stufe 3 erledigt (`src/domain/skeleton`, 83 Fälle); Anbindung an pose.ts bei R12.5 | `kamera-architektur.md` |
 | R12.5 + R12.17 | Kameramodus, Echtgeräte-Prüfmodus | 1 | gestartet | `kamera-architektur.md`, `echtgeraete-pruefmodus.md` |
 | R12.6 + R12.7 | Biomechanik, Kalibrierung | 2 | gestartet (Basis ba17d74) | `biomechanik.md`, `kalibrierung.md` |
@@ -149,3 +149,22 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
   dem Telefon.
 - Prüfkonfiguration (45f4836): Mit `KYDON_NO_SERVER=1` zeigt die Adresse auf einen gesperrten Port. Ein Seiten-Prüffall
   scheitert damit sichtbar und prüft nicht mehr still gegen einen fremden Server auf 4173.
+- R12.3 fertig (nicht direkt zusammengeführt, weil ein neuer Negativfall rot ist). Der Generator erzeugt künstliche
+  Bewegungen mit 4 Körperbauten, 28 Übungen, 13 Störungen sowie 5 Ansichten und Bildraten von 10 bis 60 B/s.
+  Dazu kommen der Validierungsrahmen `src/domain/motionValidation.ts` und das Importformat `kydon.bewegung.v1`
+  für den Prüfmodus. Vorher/nachher bei gleichen Bewegungen (R11 → R12.2):
+  - fremde Zellen mit Quote ≥ 50 %: 239 → 14;
+  - Zufallsbewegungen: 74,2 → 1,5 Zählungen;
+  - Genauigkeit in der eigenen Regel: 82 → 97 %.
+
+  Die Trefferquote fällt von 85 auf 45 %, fast nur, weil Zyklen in ungeeigneter Ansicht jetzt «nicht bewertbar»
+  sind. Neu befundet:
+  - Schräg 45° gilt als frontal.
+  - Kettlebell Swing: 0/48 gezählt.
+  - Strecksprung zählt Landungen.
+  - Latzug zählt Drückübungen.
+  - KB Clean & Press übersieht still.
+  - step_up zählt unter lunge (Negativfall rot).
+
+  Diese Befunde gehen als R12.2b an die Bewegungsmodelle zurück. R12.2b führt R12.3 mit zusammen und rechnet die
+  Matrix neu.
