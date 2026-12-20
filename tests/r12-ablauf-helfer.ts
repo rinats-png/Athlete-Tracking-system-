@@ -50,10 +50,17 @@ export async function seed(page: Page, fn: (store: Roh) => void) {
 
 const breit = (page: Page) => (page.viewportSize()?.width ?? 0) >= 1024
 
-/** Öffnet «Mehr» über die Hauptnavigation (Leiste oder Kopfzeile). */
+/**
+ * Öffnet «Mehr»: unter lg liegt es hinter dem Profil (Leiste hat nur fünf
+ * Plätze), ab lg in der Kopfzeile.
+ */
 export async function mehrOeffnen(page: Page) {
   const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
-  await nav.getByRole('button', { name: 'Mehr' }).click()
+  if (breit(page)) await nav.getByRole('button', { name: 'Mehr' }).click()
+  else {
+    await nav.getByRole('button', { name: 'Profil' }).click()
+    await page.getByTestId('profile-more').getByRole('link', { name: 'Mehr' }).click()
+  }
   await page.getByTestId('more-screen').waitFor()
 }
 
@@ -78,4 +85,26 @@ export const tag = (offset = 0) => {
   const d = new Date(Date.now() + offset * 86_400_000)
   const p = (n: number) => String(n).padStart(2, '0')
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
+}
+
+/**
+ * Eine Messung über die Oberfläche: Test öffnen, Pflichtwerte der Reihe nach
+ * eintragen (in der Reihenfolge des Formulars), optional ein Datum, speichern.
+ * Endet auf der Ergebnisseite.
+ */
+export async function messen(page: Page, slug: string, werte: Array<string | number>, datum?: string) {
+  await page.goto(`/tests/${slug}`, { waitUntil: 'domcontentloaded' })
+  await page.getByRole('button', { name: 'Ergebnis speichern' }).waitFor()
+  if (datum) await page.getByLabel('Datum', { exact: true }).fill(datum)
+  const felder = page.locator('main input:not([type=date]):not([type=file]):not([type=checkbox]):not([type=radio]):not([type=search])')
+  for (const [i, w] of werte.entries()) await felder.nth(i).fill(String(w))
+  await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
+  await page.waitForURL('**/ergebnis/**')
+}
+
+/** Profil über die Oberfläche: Geschlecht und Geburtsdatum (Referenzen brauchen beides). */
+export async function profilAngaben(page: Page, sex: 'Männlich' | 'Weiblich', geburt: string) {
+  await profilOeffnen(page)
+  await page.getByRole('radiogroup', { name: 'Geschlecht' }).getByRole('radio', { name: sex }).click()
+  await page.getByLabel('Geburtsdatum').fill(geburt)
 }
