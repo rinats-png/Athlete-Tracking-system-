@@ -556,6 +556,36 @@ export type VideoConditions = Partial<Pick<RunnerParams, 'dropShare' | 'jitter' 
 const p95 = (x: number[]) => percentile(x.filter(Number.isFinite).map(Math.abs), 95)
 
 /**
+ * Obere Schranke für den Fehler EINES weiteren Durchlaufs aus den Fehlern von
+ * n Durchläufen (je Durchlauf ein Wert: Mittel, Frequenz, Winkel …).
+ *
+ * Das 95. Perzentil von wenigen Werten ist zu eng: Bei austauschbaren Werten
+ * liegt ein neuer Wert mit Wahrscheinlichkeit k/(n+1) unter dem k-t kleinsten
+ * (Rangargument, ohne Annahme über die Verteilung). Das interpolierte
+ * Perzentil aus 8 Werten liegt zwischen dem 7. und 8. — im Mittel deckt es
+ * also nur etwa 85 % ab, nicht 95 %. Hier: k = ⌈0,95 · (n + 1)⌉, höchstens n.
+ * Ab 19 Durchläufen deckt die Schranke mindestens 95 % ab; mit weniger ist es
+ * der größte Wert und deckt n/(n+1) ab ({@link boundCoverage}).
+ * Für Werte je SCHRITT (viele je Durchlauf) bleibt das Perzentil (`p95`).
+ */
+export function bound95(x: number[]): number {
+  const a = x.filter(Number.isFinite).map(Math.abs).sort((u, v) => u - v)
+  const n = a.length
+  if (!n) return NaN
+  return a[Math.min(Math.ceil(0.95 * (n + 1)), n) - 1]
+}
+
+/** Anteil, den {@link bound95} bei n Durchläufen abdeckt: k/(n+1). */
+export const boundCoverage = (n: number): number => (n > 0 ? Math.min(Math.ceil(0.95 * (n + 1)), n) / (n + 1) : NaN)
+
+/**
+ * Durchläufe für das Band im Bildschirm: 24 (k = 24, deckt 24/25 = 96 % ab).
+ * Die Vorgabe der Funktionen bleibt 8 (Prüffälle, Rechenzeit); die App gibt
+ * diese Zahl ausdrücklich mit.
+ */
+export const BAND_RUNS = 24
+
+/**
  * Fehlerband für ein echtes Video (pruefung.py `fehler_fuer_video`): dieselbe
  * Kette am künstlichen Läufer mit der Bildrate des Videos und dem im Video
  * gemessenen Rauschen der Fußpunkte (Anteil der Beinlänge). Das Rauschen der
@@ -582,19 +612,19 @@ export async function errorBandForVideo(
     runs,
     found: res.found,
     expected: res.expected,
-    cadence95: p95(res.cadence),
+    cadence95: bound95(res.cadence),
     strikeStep95: p95(res.strikeStep),
-    strikeMean95: p95(res.strikeMean),
-    contactMean95Ms: p95(res.contactMeanMs),
+    strikeMean95: bound95(res.strikeMean),
+    contactMean95Ms: bound95(res.contactMeanMs),
     conditions,
     ...(opts.kinematics
       ? {
-          kin: Object.fromEntries(CYCLE_METRICS.map((m) => [m, p95(res.kin[m])])) as Record<CycleMetric, number>,
+          kin: Object.fromEntries(CYCLE_METRICS.map((m) => [m, bound95(res.kin[m])])) as Record<CycleMetric, number>,
           kinRuns: Math.min(...CYCLE_METRICS.map((m) => res.kin[m].length)),
-          stepAsym95: p95(res.stepAsym),
-          stepSd95Ms: p95(res.stepSdMs),
-          toeOff95Pct: p95(res.toeOffPct),
-          section95: Object.fromEntries(SECTION_METRICS.map((m) => [m, p95(res.section[m])])),
+          stepAsym95: bound95(res.stepAsym),
+          stepSd95Ms: bound95(res.stepSdMs),
+          toeOff95Pct: bound95(res.toeOffPct),
+          section95: Object.fromEntries(SECTION_METRICS.map((m) => [m, bound95(res.section[m])])),
         }
       : {}),
   }
@@ -675,10 +705,10 @@ export async function errorBandFrontal(
     noisePx,
     runs,
     found: res.found,
-    cadence95: p95(res.cadence),
-    stepAsym95: p95(res.asym),
-    stepSd95Ms: p95(res.sd),
-    pelvic95: p95(res.pelvic),
+    cadence95: bound95(res.cadence),
+    stepAsym95: bound95(res.asym),
+    stepSd95Ms: bound95(res.sd),
+    pelvic95: bound95(res.pelvic),
     conditions,
   }
 }

@@ -1064,7 +1064,9 @@ export function gaitReport(
  */
 export const GAIT_ANALYSIS_VERSION = '1.1.0'
 // 1.1.0 (R12.10): Schwellen an der wirksamen Bildrate, Kontaktzeit-Band nie
-// unter einem Bildintervall, Fehlerband mit nachgebildeten Bildausfällen.
+// unter einem Bildintervall, Fehlerband mit nachgebildeten Bildausfällen,
+// Band je Durchlauf als Rangschranke aus 24 Durchläufen statt Perzentil aus 8
+// (`bound95` in gaitSynthetic.ts) — Bänder werden dadurch breiter.
 
 export type GaitEntry = Extract<StoredMotionEntry, { kind: 'gait' }>
 

@@ -3,9 +3,10 @@ import { analyzeGait, gaitReport, GAIT_ANALYSIS_VERSION, type GaitErrorBand } fr
 import { analyzeFrontal } from '../src/domain/gaitFrontal'
 import { gaitKinematics, interiorAngle, jointFlexion, kinematicsInput, periodicRange, pooledPeriodicRange, segmentAngle, stepTiming, uprightAngle } from '../src/domain/gaitKinematics'
 import { compareProfiles, compareSections, FRONTAL_PERSPECTIVE_SHARE, gaitProfile, gateMetric, METRIC_REQUIREMENTS, PRO_ORDER, shownCurves, type GaitProfile } from '../src/domain/gaitProfile'
-import { errorBandForVideo, errorBandFrontal, rng, syntheticRunner, truthKinematics, RUNNER_DEFAULTS } from '../src/domain/gaitSynthetic'
+import { BAND_RUNS, bound95, boundCoverage, errorBandForVideo, errorBandFrontal, rng, syntheticRunner, truthKinematics, RUNNER_DEFAULTS } from '../src/domain/gaitSynthetic'
 import { gaitTimebase, slowMotionSuspect, intervalsOf } from '../src/domain/gaitTimebase'
 import { gaitView } from '../src/domain/gaitView'
+import { percentile } from '../src/domain/gaitSignals'
 import { framesUpTo, locateMoov, parseMp4Timing } from '../src/domain/mp4Timing'
 
 /**
@@ -77,6 +78,37 @@ test.describe('Laufanalyse R11.9: offene Befunde', () => {
 
   test('Fassung der Auswertung ist erhöht', () => {
     expect(GAIT_ANALYSIS_VERSION).toBe('1.1.0')
+  })
+})
+
+test.describe('Laufanalyse: Fehlerband aus wenigen Durchläufen', () => {
+  test('Schranke nach Rang: k = ⌈0,95·(n+1)⌉, Abdeckung k/(n+1)', () => {
+    const v = (n: number) => Array.from({ length: n }, (_, i) => (i % 2 ? -1 : 1) * (i + 1))
+    expect(bound95(v(8))).toBe(8)
+    expect(boundCoverage(8)).toBeCloseTo(8 / 9, 12)
+    expect(bound95(v(24))).toBe(24)
+    expect(boundCoverage(BAND_RUNS)).toBeCloseTo(0.96, 12)
+    expect(bound95(v(39))).toBe(38)
+    expect(boundCoverage(39)).toBeCloseTo(0.95, 12)
+    expect(bound95([NaN, 2, -3])).toBe(3)
+    expect(Number.isNaN(bound95([]))).toBe(true)
+  })
+
+  test('Befund: Perzentil aus 8 Durchläufen deckt nur etwa 85 % ab, die Schranke aus 24 mindestens 95 %', () => {
+    const r = rng(17)
+    const trials = 4000
+    let p8 = 0
+    let b24 = 0
+    for (let k = 0; k < trials; k++) {
+      const runs8 = Array.from({ length: 8 }, () => r.normal())
+      const runs24 = Array.from({ length: 24 }, () => r.normal())
+      const next = Math.abs(r.normal())
+      if (next <= percentile(runs8.map(Math.abs), 95)) p8++
+      if (next <= bound95(runs24)) b24++
+    }
+    expect(p8 / trials).toBeGreaterThan(0.8)
+    expect(p8 / trials).toBeLessThan(0.9)
+    expect(b24 / trials).toBeGreaterThan(0.95)
   })
 })
 

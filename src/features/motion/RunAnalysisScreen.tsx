@@ -14,7 +14,7 @@ import { analyzeGait, GAIT_MIN_FPS, gaitEntry, gaitReport, type GaitReport } fro
 import { analyzeFrontal } from '@/domain/gaitFrontal'
 import { gaitKinematics, kinematicsInput } from '@/domain/gaitKinematics'
 import { frontalReport, gaitProfile, type GaitProfile } from '@/domain/gaitProfile'
-import { errorBandForVideo, errorBandFrontal, syntheticRunner } from '@/domain/gaitSynthetic'
+import { BAND_RUNS, errorBandForVideo, errorBandFrontal, syntheticRunner } from '@/domain/gaitSynthetic'
 import { gaitTimebase, slowMotionSuspect } from '@/domain/gaitTimebase'
 import { gaitView, legFrequencyHz, type CameraView } from '@/domain/gaitView'
 import { framesUpTo, type Mp4Timing } from '@/domain/mp4Timing'
@@ -135,7 +135,7 @@ export function RunAnalysisScreen() {
     if (view === 'front' || view === 'back') {
       const fa = analyzeFrontal(tb.t, frames)
       if (!fa.ok) return failed(fa.reason)
-      const fband = await errorBandFrontal(fa.frameRate, fa.noiseRel, { onProgress, conditions })
+      const fband = await errorBandFrontal(fa.frameRate, fa.noiseRel, { onProgress, conditions, runs: BAND_RUNS })
       if (!ctrl.signal.aborted) setPhase({ step: 'done', ev: { ...base, side: null, frontal: { analysis: fa, band: fband } } })
       return
     }
@@ -145,6 +145,7 @@ export function RunAnalysisScreen() {
       onProgress,
       conditions: { ...conditions, lowVisShare: analysis.uncertainLegShare },
       kinematics: true,
+      runs: BAND_RUNS,
     })
     const kin = gaitKinematics(tb.t, frames, kinematicsInput(analysis))
     if (!ctrl.signal.aborted) setPhase({ step: 'done', ev: { ...base, side: { analysis, band, kin }, frontal: null } })
