@@ -110,3 +110,19 @@ test("R11.8 einzelne Links haben eine ausreichende Trefferfläche", async ({ pag
   await link.waitFor();
   expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
 });
+
+test("R12.0 Quellenlinks in Fuel sind mindestens 24 px hoch (WCAG 2.5.8)", async ({ page }) => {
+  // Einzeln stehende Literaturangaben in Listen sind kein Fließtext: die Ausnahme
+  // für Links im Satz greift nicht. Vorher 14 px hoch bei 2 px Abstand.
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await openDemo(page);
+  await page.goto("/fuel", { waitUntil: "domcontentloaded" });
+  const links = page.locator('li > a[href^="http"]');
+  await links.first().waitFor();
+  const n = await links.count();
+  expect(n).toBeGreaterThan(0);
+  for (let i = 0; i < n; i++) {
+    const b = await links.nth(i).boundingBox();
+    if (b) expect(b.height).toBeGreaterThanOrEqual(24);
+  }
+});

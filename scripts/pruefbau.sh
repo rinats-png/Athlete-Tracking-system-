@@ -15,3 +15,8 @@ export VITE_TRAINING_PLAN=preview
 echo "Prüfbau → $OUT (VITE_TRAINING_PLAN=$VITE_TRAINING_PLAN, VITE_BILLING=${VITE_BILLING:-}, VITE_PLAN_ASSIGN=${VITE_PLAN_ASSIGN:-})"
 npx tsc -b
 npx vite build --outDir "$OUT" --emptyOutDir
+# Die Schalter des Baus neben dem Bau ablegen (nicht darin: das Verzeichnis wird ausgeliefert).
+# playwright.config.ts liest sie bei KYDON_DIST, damit Prüffälle, die nach einem Schalter
+# fragen, denselben Stand sehen wie der Bau — sonst würden sie still übersprungen.
+env | grep -E '^VITE_(TRAINING_PLAN|BILLING|PLAN_ASSIGN|RACE_WEATHER|CHECKIN_SHARE|AI_PHRASE)=' | sort > "${OUT%/}.env"
+echo "Schalter: ${OUT%/}.env"
