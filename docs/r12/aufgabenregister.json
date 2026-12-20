@@ -409,7 +409,7 @@
         "docs/r12/bewegungsdaten.md"
       ],
       "quelle": [],
-      "stand": "erledigt (Stufe 3; Übergabe im Zähler Stufe 2)",
+      "stand": "erledigt (Stufe 3; Übergabe im Zähler verdrahtet, Stufe 2 bis Echtgerät)",
       "basis": "ba17d74",
       "zweig": "worktree-agent-ac0c3df915146a63d",
       "commits": [
@@ -419,14 +419,14 @@
       ],
       "befunde": [
         "Koordinator: Posenmodell fest «lite», obwohl R12.5 «full» laden kann → poseModelId",
-        "toPastSets ans Feedback verdrahtet (pastMotion), Zusatzlast an setStrain"
+        "toPastSets ans Feedback verdrahtet (pastMotion), Zusatzlast an setStrain",
+        "Kalibrierung dauerhaft über useCalibrations angeschlossen (2991f4c)"
       ],
       "offen": [
         "Budget je Training (100 000 Zeichen) bestätigen",
         "Servergröße pg_column_size auf Testdatenbank messen",
         "A13 Datenschutztext",
-        "Sprungbildschirm speichert noch nicht",
-        "Kalibrierung dauerhaft: Erzeuger R12.7 anschließen"
+        "Sprungbildschirm speichert noch nicht"
       ]
     },
     {
