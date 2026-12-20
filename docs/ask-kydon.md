@@ -83,4 +83,13 @@ Datenschutztext stehen.
 `phrase` ausrollen. Die Region ist nicht im Code festgelegt, weil sie vom
 Vertrag abhängt.
 
-**Noch nicht gebaut:** Wochenbericht für Eltern oder Verband (Baustein B2).
+**Wochenbericht (Baustein B2), gebaut:** dieselben Fakten wie der Montagsbrief,
+für Athlet, Eltern oder Verband (`src/domain/weeklyReport.ts`, Bildschirm
+`src/features/coach/WeeklyReportScreen.tsx`, Route `/trainer/wochenbericht`).
+KYDON sendet nichts: der Trainer ergänzt einen Satz, bestätigt, und erst dann
+lassen sich Kopieren und Drucken auslösen; jede Änderung hebt die Bestätigung
+auf. Je Empfänger fällt weg, was nicht dorthin gehört: Eltern sehen keine
+Check-ins, der Verband nur Datenlage, Befund und nächste Messung (keine
+Belastung, kein Wochenziel, kein Wettkampf-Countdown, kein Trainingsblock).
+Ein laufender Trainingsblock erscheint als Woche und Zählung der
+abgeschlossenen Einheiten, ohne Wertung. Prüffälle: `tests/weeklyReport.spec.ts`.
