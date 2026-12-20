@@ -5639,6 +5639,32 @@
       "failed": "Mesure impossible : {{message}}",
       "cancel": "Annuler la mesure",
       "starting": "Chargement de la caméra et de la détection …"
+    },
+    "energy": {
+      "title": "Batterie et chaleur",
+      "intro": "Niveau de batterie, charge du processeur et cadence d’images dans le temps – sur plusieurs analyses vidéo ou une longue session caméra. Seulement ce que le navigateur propose ; ce qui manque s’affiche « non disponible ». Reste sur cet appareil.",
+      "record": "Enregistrer batterie et chaleur",
+      "recordHint": "Niveau de batterie au début et à la fin, charge du processeur et cadence d’images par tranche de 10 s – seulement si le navigateur le propose.",
+      "start": "Démarrer la mesure",
+      "stop": "Terminer la mesure",
+      "running": "Mesure en cours depuis {{time}}. Utilise maintenant les analyses vidéo ou la caméra, puis termine ici.",
+      "session": "Mesure · {{time}}",
+      "duration": "Durée",
+      "battery": "Batterie (début → fin)",
+      "batteryValue": "{{start}} → {{end}}",
+      "charging": "en charge",
+      "notCharging": "pas en charge",
+      "pressure": "Charge du processeur",
+      "stateAt": "{{s}} s {{state}}",
+      "state": {
+        "nominal": "normale",
+        "fair": "modérée",
+        "serious": "élevée",
+        "critical": "critique"
+      },
+      "fps": "Détections/s par {{s}} s",
+      "proc": "Détection (ms) par {{s}} s",
+      "unavailable": "non disponible"
     }
   },
   "jump": {

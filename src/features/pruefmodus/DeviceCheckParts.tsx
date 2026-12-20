@@ -6,6 +6,7 @@ import type { AppLocale } from '@/i18n/locales'
 import type { DeviceInfo } from '@/lib/camera/device'
 import type { DeviceCheckRun } from '@/lib/camera/deviceCheck'
 import type { BodyPoint } from '@/data/cameraExercises'
+import { EnergyLines } from './EnergyParts'
 
 /**
  * Bausteine des Echtgeräte-Prüfmodus: Gerätedaten und die technischen
@@ -129,6 +130,12 @@ export function RunDetails({ run, locale, onDelete }: { run: DeviceCheckRun; loc
             <MetricLine key={p} label={`· ${t(`workout.camera.part.${p}`)}`} value={f.pct(tm.joints[p]!.visibleShare)} />
           ))}
         </div>
+        {run.energy && (
+          <div className="py-2">
+            <p className="label-tag pb-1">{t('deviceCheck.energy.title')}</p>
+            <EnergyLines record={run.energy} locale={locale} />
+          </div>
+        )}
         <div className="py-2">
           <MetricLine label={t('deviceCheck.metric.errors')} value={tm.errors.length === 0 && tm.detectErrors === 0 ? f.none : String(Math.max(tm.errors.length, tm.detectErrors))} />
           {tm.errors.map((er, i) => (

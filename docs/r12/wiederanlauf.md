@@ -28,3 +28,10 @@ Wenn die Sitzung neu startet oder der Kontext verdichtet wurde:
    Modellwechsel, Akku und Wärme über den Prüfmodus, Sammler-Kosten).
 8. Welle 3: R12.18 unabhängige Abschlussprüfung erst, wenn alle Pakete zusammengeführt sind; danach volle Suite
    und `docs/r12/abschlussbericht.md`, `offene-punkte.md`.
+9. **R12.19** (Auftrag `docs/r12/auftrag-r12-19.md`, Aufteilung a–g dort unten). Gestartet auf 7c50d0c:
+   R12.19a Skelett im Livepfad, 2D/räumlich/adaptiv, Perspektivstufen (Port 4322, Doku `raeumlich.md`);
+   R12.19b Verwechslungen und Kennzahlen (Port 4323, Doku `kennzahlen.md`); R12.19c Tempo, Vorzeichen, danach
+   Referenzwiederholungen (Port 4324, Doku `tempo.md`). Zuerst R12.16 Teil 2 und die technischen Reste zusammenführen,
+   dann den Agenten a–c `git merge kydon-redesign` melden (c wartet für Teil 2 auf die Reste). Danach R12.19d
+   (Pixel-Prüfablauf, USB-Anleitung) und R12.19e (Laufwinkel 3/7, kompakte Speicherung, Worker-Vergleich,
+   Vorabspeicher) starten. Zum Schluss f (Integrationsprüfung), g (unabhängige Abschlussprüfung, Gesamttest, Bericht).

@@ -113,6 +113,15 @@ test.describe('Auslieferung', () => {
     const scriptSrc = csp.match(/script-src ([^;]+)/)?.[1] ?? ''
     expect(scriptSrc).not.toContain('unsafe-inline')
   })
+
+  test('die Inhaltsrichtlinie lässt gewählte Videos als blob: öffnen, sonst nichts Fremdes', () => {
+    // Lauf-, Hantel- und Sprunganalyse öffnen das Video als blob:-Adresse
+    // (videoPose.ts, videoFrames.ts). Ohne media-src greift default-src 'self'
+    // und im Betrieb öffnet kein Video (R12.16 T2-3).
+    const csp = headers().match(/Content-Security-Policy: (.+)/)?.[1] ?? ''
+    const mediaSrc = csp.match(/media-src ([^;]+)/)?.[1]?.trim().split(/\s+/) ?? []
+    expect(mediaSrc.sort()).toEqual(["'self'", 'blob:'])
+  })
 })
 
 test.describe('Frontend als öffentlicher Raum', () => {

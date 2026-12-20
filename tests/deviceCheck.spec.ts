@@ -2,7 +2,8 @@ import { expect, test } from '@playwright/test'
 import { createTelemetry, quantile, spread, type PointLike } from '../src/lib/camera/telemetry'
 import { parseUserAgent } from '../src/lib/camera/device'
 import { buildExport, countError, CSV_COLUMNS, DEVICE_CHECK_FORMAT, runsToCsv, totals, type DeviceCheckRun } from '../src/lib/camera/deviceCheck'
-import { addRun, clearRuns, DEVICE_CHECK_KEY, loadRuns, MAX_RUNS } from '../src/lib/camera/deviceCheckStore'
+import { addEnergy, addRun, clearEnergy, clearRuns, DEVICE_CHECK_KEY, ENERGY_KEY, loadEnergy, loadRuns, MAX_ENERGY, MAX_RUNS } from '../src/lib/camera/deviceCheckStore'
+import { binsFrom, pushPressure, startEnergyRecorder, type EnergyRecord, type EnergySession } from '../src/lib/camera/energy'
 
 /**
  * R12.17 Echtgeräte-Prüfmodus: Telemetrie, Gerätelesen, Export und Ablage —
@@ -280,5 +281,141 @@ test.describe('Export und Ablage (rein)', () => {
     } finally {
       g.localStorage = before
     }
+  })
+})
+
+/** Kleiner Speicher statt localStorage (Node). */
+function withMemoryStorage<T>(fn: (mem: Map<string, string>) => T): T {
+  const mem = new Map<string, string>()
+  const g = globalThis as unknown as { localStorage?: Storage }
+  const before = g.localStorage
+  g.localStorage = {
+    getItem: (k: string) => mem.get(k) ?? null,
+    setItem: (k: string, v: string) => void mem.set(k, v),
+    removeItem: (k: string) => void mem.delete(k),
+    clear: () => mem.clear(),
+    key: () => null,
+    length: 0,
+  } as Storage
+  try {
+    return fn(mem)
+  } finally {
+    g.localStorage = before
+  }
+}
+
+const flush = () => new Promise((r) => setTimeout(r, 0))
+
+/** Durchgang ohne Kommas in Name und Notiz: die CSV-Zeile lässt sich dann einfach an «,» trennen. */
+const plainRun = (over: Partial<DeviceCheckRun> = {}) =>
+  run({ auto: 1, ref: 1, exercise: { ruleId: 'back_squat', exerciseId: 'EX_X', name: 'Kniebeuge', view: 'side' }, protocol: { targetReps: 10, light: 'normal', distanceM: 2.5, note: '' }, ...over })
+
+test.describe('Akku und Wärme (R12.16 Teil 2, rein)', () => {
+  test('Zeitfenster: Erkennungen je Fenster, letztes Fenster über seine echte Länge; mittlere Dauer', () => {
+    const bins = binsFrom([300, 280, 150], [6000, 7000, 4500], 10, 25)
+    expect(bins).toEqual([
+      { t: 0, frames: 300, fps: 30, procMsMean: 20 },
+      { t: 10, frames: 280, fps: 28, procMsMean: 25 },
+      { t: 20, frames: 150, fps: 30, procMsMean: 30 },
+    ])
+    // Fenster ohne Erkennung (z. B. Hintergrund) bleiben sichtbar: 0 statt Lücke.
+    expect(binsFrom([10], [50], 10, 30).map((b) => b.frames)).toEqual([10, 0, 0])
+    expect(binsFrom([], [], 10, 0)).toEqual([])
+  })
+
+  test('CPU-Druck: nur Wechsel, unbekannte Zustände verworfen', () => {
+    const states: { t: number; state: 'nominal' | 'fair' | 'serious' | 'critical' }[] = []
+    expect(pushPressure(states, 0, 'nominal')).toBe(true)
+    expect(pushPressure(states, 1, 'nominal')).toBe(false)
+    expect(pushPressure(states, 2.04, 'fair')).toBe(true)
+    expect(pushPressure(states, 3, 'hot')).toBe(false)
+    expect(states).toEqual([
+      { t: 0, state: 'nominal' },
+      { t: 2, state: 'fair' },
+    ])
+  })
+
+  test('ohne Schnittstellen: «nicht verfügbar», nichts geschätzt', async () => {
+    const g = globalThis as unknown as { PressureObserver?: unknown }
+    expect(g.PressureObserver).toBeUndefined()
+    const rec = startEnergyRecorder()
+    await flush()
+    const r = rec.stop()
+    expect(r.battery).toEqual({ status: 'unavailable', start: null, end: null })
+    expect(r.pressure).toEqual({ status: 'unavailable', states: [], truncated: false })
+    expect(r.timeline.binS).toBe(10)
+    // Zweites stop() liefert dasselbe Ergebnis (Durchgang und Abbruch rufen es beide).
+    expect(rec.stop()).toBe(r)
+    const csv = runsToCsv([plainRun({ energy: r })]).split('\r\n')
+    const head = csv[0].split(',')
+    const row = csv[1].split(',')
+    const col = (name: string) => row[head.indexOf(name)]
+    expect(col('battery_status')).toBe('unavailable')
+    expect(col('battery_start_pct')).toBe('')
+    expect(col('pressure_status')).toBe('unavailable')
+    // Ohne Mitschnitt: leer (nicht «unavailable»).
+    const plain = runsToCsv([plainRun()]).split('\r\n')[1].split(',')
+    expect(plain[head.indexOf('battery_status')]).toBe('')
+  })
+
+  test('mit Schnittstellen: Akku zu Beginn und am Ende, CPU-Druck als Verlauf der Wechsel', async () => {
+    const battery = { level: 0.8, charging: false }
+    const nav = globalThis.navigator as unknown as Record<string, unknown>
+    Object.defineProperty(nav, 'getBattery', { value: async () => battery, configurable: true })
+    let push: ((records: { state: string; time?: number }[]) => void) | null = null
+    let disconnected = false
+    const g = globalThis as unknown as { PressureObserver?: unknown }
+    g.PressureObserver = class {
+      constructor(cb: (records: { state: string; time?: number }[]) => void) {
+        push = cb
+      }
+      async observe() {}
+      disconnect() {
+        disconnected = true
+      }
+    }
+    try {
+      const rec = startEnergyRecorder()
+      await flush()
+      const t = performance.now()
+      push!([{ state: 'nominal', time: t }])
+      push!([{ state: 'nominal', time: t + 1000 }, { state: 'serious', time: t + 2000 }])
+      battery.level = 0.77
+      battery.charging = true
+      const r: EnergyRecord = rec.stop()
+      expect(r.battery.status).toBe('ok')
+      expect(r.battery.start).toEqual({ level: 0.8, charging: false })
+      expect(r.battery.end).toEqual({ level: 0.77, charging: true })
+      expect(r.pressure.status).toBe('ok')
+      expect(r.pressure.states.map((s) => s.state)).toEqual(['nominal', 'serious'])
+      expect(disconnected).toBe(true)
+      const csv = runsToCsv([plainRun({ energy: r })]).split('\r\n')
+      const head = csv[0].split(',')
+      const row = csv[1].split(',')
+      expect(row[head.indexOf('battery_start_pct')]).toBe('80')
+      expect(row[head.indexOf('battery_end_pct')]).toBe('77')
+      expect(row[head.indexOf('charging_end')]).toBe('true')
+      expect(row[head.indexOf('pressure_states')]).toMatch(/^0:nominal \d+(\.\d)?:serious$/)
+    } finally {
+      delete nav.getBattery
+      delete g.PressureObserver
+    }
+  })
+
+  test('freie Messungen: im JSON-Export, eigene Ablage, höchstens MAX_ENERGY, Löschen', () => {
+    const record: EnergyRecord = { durationS: 30, battery: { status: 'unavailable', start: null, end: null }, pressure: { status: 'unavailable', states: [], truncated: false }, timeline: { binS: 10, bins: binsFrom([290, 300, 310], [1, 2, 3], 10, 30), truncated: false } }
+    const session = (id: string): EnergySession => ({ id, startedAt: '2026-12-20T10:00:00.000Z', endedAt: '2026-12-20T10:00:30.000Z', origin: 'real', appVersion: '0.1.0', record })
+    const e = buildExport([], null, '2026-12-20T11:00:00.000Z', '0.1.0', { energy: [session('e-1')] })
+    expect(e.energy).toHaveLength(1)
+    expect(JSON.parse(JSON.stringify(e)).energy[0].record.timeline.bins[1].fps).toBe(30)
+    withMemoryStorage((mem) => {
+      clearEnergy()
+      for (let i = 0; i < MAX_ENERGY + 3; i++) addEnergy(session(`e-${i}`))
+      expect(loadEnergy()).toHaveLength(MAX_ENERGY)
+      expect(loadEnergy()[0].id).toBe('e-3')
+      expect(mem.has(ENERGY_KEY)).toBe(true)
+      clearEnergy()
+      expect(mem.has(ENERGY_KEY)).toBe(false)
+    })
   })
 })

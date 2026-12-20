@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 import {
   detectJumpEvents,
   eventsInOrder,
+  expectedMinimum,
   jumpClip,
   jumpEntry,
   jumpEntryWithheld,
@@ -145,6 +146,58 @@ test.describe('Sprung: automatische Erkennung gegen die Wahrheit', () => {
       expect(flightsIn / flights).toBeGreaterThanOrEqual(0.95)
     })
   }
+
+  // R12.R: Ab etwa 3 px Rauschen wurde der Absprung systematisch zu spät und die
+  // Landung zu früh erkannt (Flugzeit zu kurz, bis −3 Bildintervalle im Mittel
+  // beim Standweitsprung bei 5 px). Ursachen (sprungdiagnostik.md §6): Die
+  // Fußhöhe ist das Minimum mehrerer verrauschter Punkte und liegt deshalb im
+  // Mittel unter dem Boden; und das Fenster des Knickmodells hing an der
+  // verrauschten Schwellenüberschreitung. Grenzen: Der systematische Anteil
+  // der Flugzeit bleibt je Test unter der Hälfte (1 Δt) und über alle Tests
+  // unter einem Viertel (0,5 Δt) des schmalsten möglichen Flugzeitbandes
+  // (± 1 Δt je Ereignis = ± 2 Δt); das Band enthält weiterhin ≥ 95 % der Ereignisse.
+  test('Erwartetes Minimum verrauschter Punkte (Normalverteilung): bekannte Werte', () => {
+    // Zwei gleich tiefe Punkte: −σ/√π; vier: −1,0294 σ (Erwartungswert der kleinsten von vier Standardnormalen)
+    expect(expectedMinimum([0, 0], 1)).toBeCloseTo(-1 / Math.sqrt(Math.PI), 3)
+    expect(expectedMinimum([0, 0, 0, 0], 2)).toBeCloseTo(-2 * 1.0294, 2)
+    expect(expectedMinimum([0], 3)).toBeCloseTo(0, 3)
+    // Ein Punkt weit darüber zählt nicht; ohne Rauschen das Minimum selbst
+    expect(expectedMinimum([0, 50], 2)).toBeCloseTo(0, 3)
+    expect(expectedMinimum([1, 4], 0)).toBe(1)
+  })
+
+  test('Rauschen 1, 3 und 5 px (240 Bilder/s): keine systematische Verschiebung der Flugzeit', () => {
+    for (const noisePx of [1, 3, 5]) {
+      const perTest: number[] = []
+      let events = 0
+      let eventsIn = 0
+      for (const [testName, extra] of cases) {
+        const errs: number[] = []
+        // 30 Clips je Test: der Mittelwert soll den systematischen Anteil zeigen, nicht den Zufall
+        // (Streuung je Clip bei 5 px bis ≈ 1,5 Δt → Standardfehler ≈ 0,3 Δt).
+        for (let s = 0; s < 30; s++) {
+          const { d, det } = run({ test: testName, ...extra, realFps: 240, noisePx, seed: 101 + 13 * s, phase: (s * 0.381 + 0.05) % 1 })
+          if (!det.ok) throw new Error(`Erkennung scheiterte: ${det.reason}`)
+          expect(det.events.length).toBe(d.truth.events.length)
+          det.events.forEach((e, k) => {
+            events++
+            if (Math.abs(e.t - d.truth.events[k].t) <= e.u) eventsIn++
+            const next = det.events[k + 1]
+            if (e.kind === 'takeoff' && next?.kind === 'landing') {
+              const truth = d.truth.events[k + 1].t - d.truth.events[k].t
+              errs.push((next.t - e.t - truth) * 240)
+            }
+          })
+        }
+        const mean = errs.reduce((a, b) => a + b, 0) / errs.length
+        expect(Math.abs(mean), `${testName} bei ${noisePx} px: mittlerer Flugzeitfehler ${mean.toFixed(2)} Δt`).toBeLessThanOrEqual(1)
+        perTest.push(mean)
+      }
+      const pooled = perTest.reduce((a, b) => a + b, 0) / perTest.length
+      expect(Math.abs(pooled), `alle Tests bei ${noisePx} px: ${pooled.toFixed(2)} Δt`).toBeLessThanOrEqual(0.5)
+      expect(eventsIn / events).toBeGreaterThanOrEqual(0.95)
+    }
+  })
 
   test('Höhe aus der Flugzeit (Bosco 1983) mit Band; bei 240 Bildern/s angezeigt', () => {
     const { d, report } = analyse({ test: 'cmj', realFps: 240, seed: 3 })

@@ -38,7 +38,10 @@
   # setzen; Skripte laufen ohne diese Ausnahme. 'wasm-unsafe-eval' erlaubt
   # nur, WebAssembly zu übersetzen (Kameraerkennung, von der eigenen
   # Herkunft) — kein eval() für Skripte.
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://bsbionvnsvqghaqijmpl.supabase.co wss://bsbionvnsvqghaqijmpl.supabase.co https://world.openfoodfacts.org https://geocoding-api.open-meteo.com https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  # media-src blob: ist nötig, weil Lauf-, Hantel- und Sprunganalyse das
+  # gewählte Video als blob:-Adresse öffnen; ohne die Zeile fiele media-src
+  # auf default-src 'self' zurück und kein Video ginge auf (R12.16 T2-3).
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://bsbionvnsvqghaqijmpl.supabase.co wss://bsbionvnsvqghaqijmpl.supabase.co https://world.openfoodfacts.org https://geocoding-api.open-meteo.com https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 
 /sw.js
   Cache-Control: public, max-age=0, must-revalidate

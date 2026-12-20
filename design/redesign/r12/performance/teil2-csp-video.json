@@ -1,0 +1,39 @@
+{
+ "zweck": "R12.16 Teil 2, Befund T2-3: Videoanalyse unter der Betriebs-CSP aus public/_headers",
+ "stand": "2026-12-20, Bau /tmp/kydon-r1216b-dist (Zweig worktree-agent-a0496295575065f87), Headless-Chromium 158",
+ "verfahren": "Dokument-Antworten des Prüfbaus bekommen per page.route die CSP-Kopfzeile aus public/_headers (ohne upgrade-insecure-requests, weil lokal http). Demo, /plan/sprung, Video (WebM aus MediaRecorder) über das Dateifeld. Gemessen: erscheint «Auswerten» (Video geöffnet) und welche CSP-Verstöße meldet die Konsole.",
+ "faelle": [
+  {
+   "fall": "ohne CSP",
+   "videoGeoeffnet": true,
+   "verstoesse": [],
+   "seite": ""
+  },
+  {
+   "fall": "Betriebs-CSP",
+   "videoGeoeffnet": false,
+   "verstoesse": [
+    "Loading media from  'blob:http://127.0.0.1:4323/1e0f7d72-bb63-41a8-8357-6d0506ad863c' violates the following Content Security Policy directive: \"default-src 'se"
+   ],
+   "seite": null
+  },
+  {
+   "fall": "Betriebs-CSP + media-src blob:",
+   "videoGeoeffnet": true,
+   "verstoesse": [],
+   "seite": ""
+  }
+ ],
+ "nachstellung_ohne_app": {
+  "verfahren": "eigene Seite mit genau der CSP, <video src=blob:…>",
+  "betriebs_csp": {
+   "video": "MediaError 4",
+   "verstoss": "media-src blob:",
+   "fetch_blob": "gesperrt (connect-src)"
+  },
+  "mit_media_src_blob": {
+   "video": "loadeddata",
+   "verstoss": null
+  }
+ }
+}

@@ -47,6 +47,17 @@ import { toSkeletonFrame, type SkeletonFrame } from '@/domain/skeleton'
  * Fassung), steht das in `info.usageLog` ('notFound'), und der Prüffall
  * `tests/cameraModeFake.spec.ts` schlägt an.
  *
+ * ANLEGEN OHNE RESTE (R12.16 Teil 2, Leck Nr. 8 in docs/r12/performance.md):
+ * Das Modell wird zuerst selbst geholt und als Bytes übergeben
+ * (`modelAssetBuffer`). Scheitert das Laden (kein Netz, Datei fehlt), entsteht
+ * gar keine Erkennung — vorher blieb je Versuch eine halb angelegte Instanz
+ * mit Zeitgeber, Skript-Element und Horchern zurück. Scheitert das Anlegen
+ * danach (GPU), wird die halb angelegte Instanz vor dem CPU-Rückfall
+ * geschlossen (`closeHalfMade`). Angelegt wird immer nur eine Erkennung
+ * zugleich: Die Bibliothek legt dabei globale Namen an (`self.ModuleFactory`).
+ * Das Ladeskript der Bibliothek hängt sie je Anlegen neu in die Seite; es wird
+ * danach wieder entfernt.
+ *
  * Lizenz: @mediapipe/tasks-vision Apache-2.0; Modell siehe docs/kamera-zaehler.md.
  */
 
@@ -154,6 +165,16 @@ export function silenceUsageLog(task: object): 'off' | 'notFound' {
 const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e)).slice(0, 300)
 
 /** Weltpunkte gibt es nur, wenn sie zur ersten Person gehören (gleiche Länge). */
+/**
+ * Punkte für Zähler und Laufanalyse (x, y, Sichtbarkeit) aus der ersten
+ * Person. Fehlt die Sichtbarkeit, gilt 0 wie in `toResult` — der Zähler
+ * nähme `undefined` sonst als sicheren Punkt (R12.18). Die Tiefe `z` geht
+ * bewusst nicht mit (Produktentscheidung offen).
+ */
+export function flatPoints(first: readonly RawPoint[] | undefined): PosePoint[] | null {
+  return first ? first.map((q) => ({ x: q.x, y: q.y, visibility: q.visibility ?? 0 })) : null
+}
+
 function toResult(r: RawResult, timeMs: number, source: Source): PoseResult | null {
   const first = r.landmarks?.[0]
   if (!first) return null
@@ -166,29 +187,133 @@ function toResult(r: RawResult, timeMs: number, source: Source): PoseResult | nu
   }
 }
 
+/** Pfad der Modelldatei (public/models, nicht im Vorab-Zwischenspeicher). */
+const modelUrl = (model: PoseModel) => `/models/pose_landmarker_${model}.task`
+
+/**
+ * Holt das Modell, bevor irgendetwas von MediaPipe angelegt wird. Derselbe
+ * Weg wie vorher in der Bibliothek (fetch, also Service Worker und dessen
+ * Zwischenspeicher «pose»). Ohne Modell: klarer Fehler, keine Instanz.
+ */
+async function fetchModel(model: PoseModel): Promise<Uint8Array> {
+  try {
+    const res = await fetch(modelUrl(model))
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    return new Uint8Array(await res.arrayBuffer())
+  } catch (e) {
+    throw new Error(`Modell «${model}» nicht geladen: ${errorText(e)}`)
+  }
+}
+
+let creating: Promise<unknown> = Promise.resolve()
+
+/** Immer nur ein Anlegen zugleich (globale Namen der Bibliothek, siehe oben). */
+function oneAtATime<T>(task: () => Promise<T>): Promise<T> {
+  const run = creating.then(task, task)
+  creating = run.catch(() => undefined)
+  return run
+}
+
+/** Halb angelegte Instanz abbauen: erst das Protokoll stilllegen (close() schickt sonst), dann schließen. */
+function closeHalfMade(task: object) {
+  silenceUsageLog(task)
+  try {
+    ;(task as { close?: () => void }).close?.()
+  } catch {
+    // Schon kaputt angelegt — der Zeitgeber ist oben bereits gelöscht.
+  }
+}
+
+/** Ladeskripte der Bibliothek (je Anlegen eins) wieder aus der Seite nehmen. */
+function removeLoaderScripts() {
+  if (typeof document === 'undefined') return
+  for (const el of document.querySelectorAll('script[src*="/mediapipe/vision_wasm"]')) el.remove()
+}
+
+type TaskClass = {
+  prototype: object
+  createFromOptions(fileset: never, options: never): Promise<unknown>
+}
+
+/**
+ * Legt eine Erkennung an und merkt sich die Instanz, sobald die Bibliothek
+ * ihr den Graphen setzt (`setGraph`, öffentlicher Name der Basisklasse). Wirft
+ * das Anlegen danach (typisch: GPU-Dienst fehlt), wird diese halbe Instanz
+ * geschlossen. Der Haken liegt nur während dieses einen Anlegens auf der
+ * Klasse; Anlegen läuft nie parallel (`oneAtATime`).
+ */
+async function createTracked(Task: TaskClass, fileset: unknown, options: unknown): Promise<Landmarker> {
+  const proto = Task.prototype as { setGraph?: (...args: unknown[]) => unknown }
+  const inherited = proto.setGraph
+  const seen: { task: object | null } = { task: null }
+  if (typeof inherited === 'function') {
+    proto.setGraph = function (this: object, ...args: unknown[]) {
+      seen.task = this
+      return inherited.apply(this, args)
+    }
+  }
+  try {
+    return (await Task.createFromOptions(fileset as never, options as never)) as Landmarker
+  } catch (e) {
+    if (seen.task) closeHalfMade(seen.task)
+    throw e
+  } finally {
+    if (typeof inherited === 'function') delete proto.setGraph
+    removeLoaderScripts()
+  }
+}
+
 async function createLandmarker(model: PoseModel, want: PoseDelegate | 'auto', mode: 'VIDEO' | 'IMAGE' = 'VIDEO'): Promise<{ landmarker: Landmarker; info: PoseInfo }> {
   const started = performance.now()
-  const { FilesetResolver, PoseLandmarker } = await import('@mediapipe/tasks-vision')
-  const fileset = await FilesetResolver.forVisionTasks('/mediapipe')
-  const options = (delegate: PoseDelegate) => ({
-    baseOptions: { modelAssetPath: `/models/pose_landmarker_${model}.task`, delegate },
-    runningMode: mode,
-    numPoses: 1,
+  // Zuerst das Modell: scheitert es, ist noch nichts angelegt (Leck Nr. 8).
+  const modelAssetBuffer = await fetchModel(model)
+  return oneAtATime(async () => {
+    const { FilesetResolver, PoseLandmarker } = await import('@mediapipe/tasks-vision')
+    const fileset = await FilesetResolver.forVisionTasks('/mediapipe')
+    const options = (delegate: PoseDelegate) => ({
+      baseOptions: { modelAssetBuffer, delegate },
+      runningMode: mode,
+      numPoses: 1,
+    })
+    let delegate: PoseDelegate = want === 'CPU' ? 'CPU' : 'GPU'
+    let gpuError: string | null = null
+    let landmarker: Landmarker
+    try {
+      landmarker = await createTracked(PoseLandmarker, fileset, options(delegate))
+    } catch (e) {
+      // GPU ist schneller; wo WebGL fehlt oder versagt, rechnet die CPU.
+      if (want !== 'auto') throw e
+      gpuError = errorText(e)
+      delegate = 'CPU'
+      landmarker = await createTracked(PoseLandmarker, fileset, options('CPU'))
+    }
+    const usageLog = silenceUsageLog(landmarker)
+    return { landmarker, info: { model, delegate, loadMs: Math.round(performance.now() - started), gpuError, usageLog } }
   })
-  let delegate: PoseDelegate = want === 'CPU' ? 'CPU' : 'GPU'
-  let gpuError: string | null = null
-  let landmarker: Landmarker
-  try {
-    landmarker = (await PoseLandmarker.createFromOptions(fileset, options(delegate))) as unknown as Landmarker
-  } catch (e) {
-    // GPU ist schneller; wo WebGL fehlt oder versagt, rechnet die CPU.
-    if (want !== 'auto') throw e
-    gpuError = errorText(e)
-    delegate = 'CPU'
-    landmarker = (await PoseLandmarker.createFromOptions(fileset, options('CPU'))) as unknown as Landmarker
+}
+
+/**
+ * Messpunkt für den Prüfmodus (R12.16 Teil 2, «Akku und Wärme»): Dauer jeder
+ * Erkennung in ms, für Kamera- und Videoerkennung gleich. Kostet nichts,
+ * solange niemand horcht; heraus geht nur die Dauer, kein Bild, kein Punkt.
+ */
+export type PoseTimingListener = (ms: number) => void
+const timingListeners = new Set<PoseTimingListener>()
+
+export function observePoseTiming(fn: PoseTimingListener): () => void {
+  timingListeners.add(fn)
+  return () => {
+    timingListeners.delete(fn)
   }
-  const usageLog = silenceUsageLog(landmarker)
-  return { landmarker, info: { model, delegate, loadMs: Math.round(performance.now() - started), gpuError, usageLog } }
+}
+
+function timed(run: () => RawResult): RawResult {
+  if (timingListeners.size === 0) return run()
+  const t0 = performance.now()
+  const r = run()
+  const ms = performance.now() - t0
+  for (const fn of timingListeners) fn(ms)
+  return r
 }
 
 export interface PoseLoadOptions {
@@ -211,13 +336,11 @@ export function loadPoseDetector(opts: PoseLoadOptions = {}): Promise<PoseDetect
   if (existing) return existing
   const p = (async () => {
     const { landmarker, info } = await createLandmarker(model, delegate, mode)
-    const run = (source: Source, timeMs: number) => (mode === 'IMAGE' ? landmarker.detect(source) : landmarker.detectForVideo(source, timeMs))
+    const run = (source: Source, timeMs: number) => timed(() => (mode === 'IMAGE' ? landmarker.detect(source) : landmarker.detectForVideo(source, timeMs)))
     return {
       info,
       detect(video, timeMs) {
-        const r = run(video, timeMs)
-        const first = r.landmarks?.[0]
-        return first ? first.map((q) => ({ x: q.x, y: q.y, visibility: q.visibility })) : null
+        return flatPoints(run(video, timeMs).landmarks?.[0])
       },
       detectPose(source, timeMs) {
         return toResult(run(source, timeMs), timeMs, source)
@@ -256,12 +379,10 @@ export function loadVideoPoseDetector(model: PoseModel): Promise<VideoPoseDetect
       model,
       info,
       detect(source, timeMs) {
-        const r = landmarker.detectForVideo(source, timeMs)
-        const first = r.landmarks?.[0]
-        return first ? first.map((q) => ({ x: q.x, y: q.y, visibility: q.visibility ?? 0 })) : null
+        return flatPoints(timed(() => landmarker.detectForVideo(source, timeMs)).landmarks?.[0])
       },
       detectPose(source, timeMs) {
-        return toResult(landmarker.detectForVideo(source, timeMs), timeMs, source)
+        return toResult(timed(() => landmarker.detectForVideo(source, timeMs)), timeMs, source)
       },
       close() {
         landmarker.close()
