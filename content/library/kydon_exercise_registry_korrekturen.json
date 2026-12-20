@@ -709,6 +709,64 @@
         "side"
       ],
       "reason": "Einseitig ausgeführt (je Arm/Bein/Seite dosiert): Seitenangabe im Parametervertrag, wie bei den Mobilitätsübungen."
+    },
+    {
+      "exercise_id": "EX_STR_BAR_016_AUSFALLSCHRITT_MIT_LANGHANTE",
+      "field": "allowed_parameters",
+      "from": [
+        "sets",
+        "reps",
+        "load_kg",
+        "pct_1rm_optional",
+        "rpe",
+        "rir",
+        "rest_s",
+        "tempo_optional"
+      ],
+      "to": [
+        "sets",
+        "reps",
+        "load_kg",
+        "pct_1rm_optional",
+        "rpe",
+        "rir",
+        "rest_s",
+        "tempo_optional",
+        "side"
+      ],
+      "reason": "Ausfallschritt: Wiederholungen werden je Bein gezählt; Seitenangabe im Parametervertrag."
+    },
+    {
+      "exercise_id": "EX_COND_124_SANDBAG_CARRY_SANDBAG_TO_SHO",
+      "field": "allowed_parameters",
+      "from": [
+        "sets",
+        "reps",
+        "load_kg",
+        "pct_1rm_optional",
+        "rpe",
+        "rir",
+        "rest_s",
+        "tempo_optional",
+        "rounds",
+        "work_s_or_reps",
+        "load_optional"
+      ],
+      "to": [
+        "sets",
+        "distance_m",
+        "load_kg",
+        "rpe",
+        "rest_s"
+      ],
+      "reason": "Tragen (Muster CARRY, Ausführung «über 20–40 m») wird über Strecke dosiert; der generische Kraftsatz (pct_1rm, tempo, rir, Runden) passt nicht zu einem Sandsack."
+    },
+    {
+      "exercise_id": "EX_STR_BAR_014_PAUSEN_KNIEBEUGE",
+      "field": "execution",
+      "replace": "1–2) Wie Back Squat. 3) In der tiefsten Position 2–3 s vollständig anhalten (keine Entspannung, Spannung halten!). 4) Ohne",
+      "with": "1) Wie Back Squat. 2) In der tiefsten Position 2–3 s vollständig anhalten (keine Entspannung, Spannung halten!). 3) Ohne",
+      "reason": "Nummerierung «1–2)» zerlegte die Ausführung in einen leeren Schritt «1–»; die Übung zeigte ihn als ersten Schritt an."
     }
   ]
 }
