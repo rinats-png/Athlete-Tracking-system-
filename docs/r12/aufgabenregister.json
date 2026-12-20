@@ -555,6 +555,32 @@
         "Wortlaut workout.camera.gain bestätigen",
         "pose.ts detect: Sichtbarkeit undefined gilt als sicher (R12.16 Teil 2)"
       ]
+    },
+    {
+      "id": "R12.R",
+      "titel": "Technische Reste: Sprung-Flugzeit bei Rauschen, Unsicherheit u der Biomechanik, Kalibrierbildschirm über Bild-Rückruf",
+      "agent": "Reste",
+      "welle": 3,
+      "port": 4321,
+      "besitzt": [
+        "src/domain/jump.ts",
+        "src/domain/biomech/*",
+        "src/features/workout/CalibrationScreen.tsx",
+        "tests/jump.spec.ts",
+        "tests/biomech*.spec.ts",
+        "docs/r12/sprungdiagnostik.md",
+        "docs/r12/biomechanik.md",
+        "docs/r12/kalibrierung.md"
+      ],
+      "quelle": [
+        "docs/offen.md",
+        "docs/r12/aufgabenregister.json R12.6+R12.7 offen"
+      ],
+      "stand": "läuft",
+      "basis": "14729ce",
+      "zweig": null,
+      "commits": [],
+      "zusammengefuehrt": null
     }
   ]
 }
