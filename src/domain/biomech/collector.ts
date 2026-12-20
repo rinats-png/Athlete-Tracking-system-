@@ -106,7 +106,9 @@ function calibrated(f: BiomechFeature, fv: FeatureValue, rule: string, cals: rea
   if (!use || use.kind === 'view' || cals.length === 0) return {}
   const key = `${rule}:${f.id}`
   if (use.kind === 'range') {
-    const rec = (viewCal && viewCal.rom[key] ? viewCal : cals.find((c) => c.rom[key])) ?? null
+    // Nur der Umfang derselben Ansicht: Winkel im Bild hängen von ihr ab (kalibrierung.md §1, R12.18 —
+    // vorher galt ersatzweise der Umfang jeder Ansicht).
+    const rec = viewCal && viewCal.rom[key] ? viewCal : null
     const rom = rec?.rom[key]
     if (!rom || !(Math.abs(rom.max - rom.min) > 1e-6)) return { missing: { id: `${f.id}.rel`, reason: 'calibration' } }
     const span = rom.max - rom.min
