@@ -1,5 +1,8 @@
+import { readFileSync } from 'node:fs'
 import { expect, test, type Page, type Route } from '@playwright/test'
 import { blockFonts, openGuest } from './helpers'
+import { FOUNDER_OFFER, founderOfferVisible } from '../src/data/pricing'
+import { founderCouponFields } from '../supabase/functions/_shared/stripe'
 
 /**
  * R12.1a — Funktionen, die in der R11-Matrix in Zustand 0–3 standen.
@@ -213,5 +216,45 @@ test.describe('Z03 Kasse, Abbruch, Fehler und Kundenportal', () => {
     await page.getByRole('button', { name: 'Abo verwalten' }).click()
     await page.waitForURL(/billing\.stripe\.com/)
     expect(portal).toBe(1)
+  })
+})
+
+// --- Z04 Gründerpreis ----------------------------------------------------------
+
+test.describe('Z04 Gründerpreis', () => {
+  test('der Hinweis erscheint nur mit Schalter UND eingeschaltetem Bezahlweg', () => {
+    expect(founderOfferVisible('on', true)).toBe(true)
+    // Bis R12: Rabatt unter «Noch kann nichts gekauft werden».
+    expect(founderOfferVisible('on', false)).toBe(false)
+    expect(founderOfferVisible(undefined, true)).toBe(false)
+    expect(founderOfferVisible('off', true)).toBe(false)
+    expect(founderOfferVisible('ON', true)).toBe(false)
+  })
+
+  test('die Zahlen des Angebots stehen in der Preisliste, nicht im Bildschirm', () => {
+    const screen = readFileSync('src/features/profile/PricingScreen.tsx', 'utf-8')
+    expect(screen).toContain('founderOfferVisible(import.meta.env?.VITE_FOUNDER_OFFER, billing.enabled)')
+    expect(screen).toMatch(/percent: FOUNDER_OFFER\.percentOff, count: FOUNDER_OFFER\.firstCoaches/)
+    expect(Object.keys(FOUNDER_OFFER).sort()).toEqual(['firstCoaches', 'percentOff'])
+  })
+
+  test('der Gutschein gilt an der Kasse nur für Trainerstufen und nur, wenn einer hinterlegt ist', () => {
+    const fields = { mode: 'subscription', 'line_items[0][price]': 'price_x' }
+    for (const product of ['coach_start', 'coach_team', 'coach_pro', 'coach_club']) {
+      expect(founderCouponFields(fields, product, 'FOUNDER30')).toEqual({ ...fields, 'discounts[0][coupon]': 'FOUNDER30' })
+    }
+    for (const product of ['athlete_plus', 'athlete_pro', 'athlete_elite', 'athlete_termin', 'coach_free', 'irgendwas', null]) {
+      expect(founderCouponFields(fields, product, 'FOUNDER30'), String(product)).toBeNull()
+    }
+    expect(founderCouponFields(fields, 'coach_start', '')).toBeNull()
+    expect(founderCouponFields(fields, 'coach_start', undefined)).toBeNull()
+    // Die übergebenen Felder bleiben unverändert: der zweite Versuch ohne Gutschein braucht sie.
+    expect(fields).toEqual({ mode: 'subscription', 'line_items[0][price]': 'price_x' })
+  })
+
+  test('create-checkout: ist der Gutschein aufgebraucht, folgt ein Versuch ohne ihn — der Trainer sieht keinen Fehler', () => {
+    const s = readFileSync('supabase/functions/create-checkout/index.ts', 'utf-8')
+    expect(s).toContain("founderCouponFields(fields, choice.product, env('STRIPE_COUPON_FOUNDER'))")
+    expect(s).toMatch(/if \(withFounder && !res\.ok\) res = await stripePost\('checkout\/sessions', secretKey, fields\)/)
   })
 })
