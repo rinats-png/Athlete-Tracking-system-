@@ -58,3 +58,8 @@ Rechenlast: Posenläufe nur über `flock /home/user/kydon-daten/_rechenlauf.lock
 | R13.22-P | Pixel 10 Pro XL: Prüfweg A über USB, Skripte, Protokollierung, Export, Anleitung | fertig (zusammengeführt): `scripts/pixel/pixel-messung.sh`, Anleitung `docs/r13/pixel-pruefung.md`; nie an einem echten Pixel gelaufen |
 | R13.20-H | + Punkt 4 und 5 aus R13.22 (MoveNet, Flusshybride, Modelladapter) | fertig; heavy und Vollauf auf dem Lenovo offen |
 | R13.22-D | Dashboard-Erweiterungen (Punkt 8) | wartet auf S, T, N |
+
+## R13.23 (20.12.)
+
+- fuss2: bedingte Übernahme nach R13-Q; Diff-Skizze §8 verknüpft die Bedingungen falsch (ODER statt UND), vor Übernahme korrigieren (`docs/r13/auftrag-r13-20.md`, R13.23).
+- Laufzeiten freigegeben: TensorFlow.js und ONNX Runtime Web (Auflagen siehe Auftrag). MoveNet nur bei geklärter Lizenz; RTMPose und LiteHRNet ausgeschlossen.

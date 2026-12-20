@@ -142,3 +142,30 @@ Freigegeben: Umsetzung des Teilwiederholungsschutzes im Produktcode samt Oberfl�
 | 9 | Danach Integrationsprüfung, unabhängige Abschlussprüfung, volle Suite; Abschlussbericht trennt: Produktcode / Prüfstand / synthetisch / reale Entwicklungsdaten / unabhängige Testdaten / echte Smartphones / wissenschaftlich validiert | R12.19f/g, R13-Q |
 
 Grenzen unverändert: kein Merge in main, kein Deployment, keine kostenpflichtigen Dienste, keine Kontaktaufnahme mit Dritten, keine Betreiberentscheidungen vorziehen.
+
+## Ergänzung R13.23 (20.12., Betreiber): bedingte Übernahme fuss2 und Ergebnisstufen
+
+Freigegeben: `fuss2` (R13.22-N) in die Fachlogik **nach** der unabhängigen Endprüfung R13-Q, nur bei bestätigter Verbesserung und ohne relevante Regressionen. Bis dahin bleibt die Variante im Prüfstand. TensorFlow.js und ONNX Runtime Web sind als lokale Laufzeiten freigegeben (Auflagen: lokal, offline, keine unnötige Übertragung, Nachladen nur bei Bedarf, keine Vergrößerung des initialen Downloads, keine parallele Initialisierung mehrerer Modelle). MoveNet nur bei nachgewiesener Eignung und geklärter Lizenz. RTMPose und LiteHRNet bleiben bis zur Klärung ihrer Rechte ausgeschlossen.
+
+**Vor der Übernahme verbindlich zu prüfen:** Identische Berechnung in Prüfstand und Produktcode, Zeitfenster, Bezugsgrößen, Behandlung fehlender Gelenkpunkte, Sichtbarkeit, Rumpflänge und Grenzwertlogik. Automatisierter Vergleich mit identischen Eingaben.
+
+**Wahrheitstabelle der Regel:** Verworfen wird genau dann, wenn `abhebenP80 > 0,5` UND `knoechelWechsel > 0,6` gilt, und nur bei ausreichender Datengrundlage. Zu prüfen (Tests): beide unterschritten; nur der erste überschritten; nur der zweite überschritten; beide überschritten; Grenzwert exakt erreicht; ein Knöchel fehlt; beide fehlen; Sichtbarkeit unzureichend; wechselnde Körperseite.
+**Befund zur Diff-Skizze §8:** Die dort gewählte Verknüpfung über zwei `atMost`-Bedingungen in einer Anforderung verwirft bei Überschreitung **eines** der beiden Werte (ODER). Das weicht von der verlangten UND-Regel ab und muss vor der Übernahme korrigiert werden.
+
+**Bezeichnung:** Die Bezeichnung «Ein Fuß bleibt am Boden» wird ersetzt, etwa durch `excessiveFootLift` bzw. `incompatibleFootMovement`. Nutzertext sinngemäß: «Die Fußbewegung passt möglicherweise nicht zur ausgewählten Übung.» In allen 8 Sprachen; keine endgültige Aussage über eine fehlerhafte Ausführung, nur über eine Unsicherheit der Erkennung.
+
+**Übungsspezifische Ausnahmen:** Vor Aktivierung prüfen: gehende und rückwärtige Ausfallschritte, seitliche Ausfallschritte, Bulgarian Split Squat, einbeiniges Kreuzheben, einbeinige Kniebeuge, bewusster Fußwechsel, angepasste Ausführungen. Die Regel gilt nur für Übungen, für die sie fachlich geeignet und technisch geprüft ist; keine Aktivierung für eine ganze Bewegungsfamilie.
+
+**Ergebnisstufen (Oberfläche):** A zuverlässig erkannt (automatisch zählen); B unsicher erkannt (als Vorschlag vormerken, nach dem Satz bestätigen lassen); C nicht zuverlässig auswertbar (keine automatische Übernahme, verständlicher Hinweis, manuelle Eingabe). Beispiel: «8 Wiederholungen erkannt. 2 weitere möglicherweise ausgeführt.» Während des Satzes keine Dialoge. Keine Prozentangaben zur Sicherheit, solange sie nicht an unabhängigen Daten kalibriert sind.
+
+**Seitausfallschritt:** Die verbleibenden 64 Fehlzählungen mit Vorrang untersuchen (Gelenkpunkte beider Seiten, Frontal- und Schrägansicht, Hüftverschiebung, Standbreite, Knieasymmetrie, Schwerpunkt, Knierichtung, Fußposition relativ zur Hüfte). Ergebnis je Perspektive: zuverlässig verfügbar oder nicht. Künstlich ergänzte Körperseiten gelten nicht als unabhängige Messdaten. Sonst Status «unsicher» oder Anforderung einer geeigneteren Perspektive.
+
+**Satzkontext:** Phasen unterscheiden (Vorbereitung, Einnahme der Ausgangsstellung, aktiver Satz, Pause, Satzende, Ablegen des Geräts, Verlassen der Kameraposition). Einzelbewegung beim Aufheben oder Ablegen zählt nicht automatisch als Wiederholung. Keine starren Wartezeiten, die schnelle Bewegungen oder direkt beginnende Sätze verhindern.
+
+**Reale Daten:** Priorität Multi-View-Datensatz A, dann F-Kinect, soweit Lizenz und Datenschutz es erlauben. Marker-, Tiefen- und RGB-Daten getrennt ausweisen. Die Verbesserung 10,6 → 3,9 % ist im Dashboard ausdrücklich als Ergebnis auf Entwicklungsdaten mit Markerpunkten zu kennzeichnen, nicht als allgemeine Fehlerquote der Smartphone-Kamera.
+
+**Pixel-Benchmark:** Erfassen: Analysebilder pro Sekunde, Kamerabildrate getrennt, Ende-zu-Ende-Latenz (P50/P95/P99), Speicher, Modellwechsel, Akku, Wärme (soweit messbar), Leistungseinbruch nach 5/15/30 Minuten, Netzverlust, App-Wechsel. Nicht Verfügbares als nicht verfügbar kennzeichnen.
+
+**Dashboard-Zusatz:** bestätigte, unsichere, verworfene und manuell korrigierte Wiederholungen; Anteil automatischer Entscheidungen; Anteil nötiger Bestätigungen; Fehlerquote vor und nach Bestätigung; Fehlzählungen je Minute; Herkunft und Aussagekraft der Referenzdaten. Eine Verbesserung durch häufigeres Ablehnen gilt nicht als uneingeschränkte Verbesserung.
+
+Testsperren bleiben. Kein Merge in main, kein Deployment, keine kostenpflichtigen Dienste.
