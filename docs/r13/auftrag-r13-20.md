@@ -106,3 +106,21 @@ auswerten.
 
 **Produktive Übernahme:** Änderungen in `src` erst nach Beleg in den
 Abschnitten 3, 7 und 8; durch den Koordinator zusammengeführt.
+
+## Ergänzung R13.21 (Betreiber, 20.12.): Prioritäten und Verteilung
+
+Die neuen Anforderungen werden möglichst direkt in K, V, H und D eingearbeitet.
+Begonnene Untersuchungen werden nicht neu gestartet; vorhandene Ergebnisse und
+gespeicherte Gelenkkoordinaten werden wiederverwendet. Zusätzliche Agenten für
+unabhängige Recherche, Umsetzung und Auswertung sind zulässig. Modellläufe
+bleiben über die Rechensperre koordiniert, weil nur 4 Kerne zur Verfügung stehen.
+
+| Prio | Anforderung | Paket |
+|---|---|---|
+| P0 | MoveNet Thunder und Lightning mit echten Bewegungsdaten vergleichen | H |
+| P0 | Unabhängig klären, welchen Anteil die Konfidenzverarbeitung an RTMPose 106 → 120 hat | R13.21-C (neu, unabhängig von K) |
+| P0 | Mehrfachwiederholungen, Negativbeispiele, personenunabhängige Validierung | V (Prüfsatz), K (LOSO) |
+| P1 | MediaPipe bzw. MoveNet jeweils mit optischem Fluss kombinieren, gegen die Einzelverfahren | H (Hybride) |
+| P1 | ViTPose+ Small und LiteHRNet: tatsächliche kommerzielle Nutzbarkeit, lokale Ausführung | R13.21-R (Recherche), Ausführung ggf. H |
+| P1 | Austauschbare Modellarchitektur im Prüfstand, Smartphone-Benchmarks vorbereiten | H |
+| P2 | Kommerzielle SDKs und weitere Alternativen recherchieren | R13.21-R |
