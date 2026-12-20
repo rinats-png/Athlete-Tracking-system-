@@ -77,6 +77,9 @@ test('Prüfmodus: Durchgang mit Telemetrie, Bestätigung, Abbruch, Export JSON u
   await expect(page.getByTestId('camera-count')).toHaveText('0')
   await page.getByRole('button', { name: '+1' }).click()
   await page.getByTestId('camera-done').click()
+  // Satzzusammenfassung der Technik-Rückmeldung (R12.8, Vorgabe an) kommt vor der Bestätigung.
+  await expect(page.getByTestId('feedback-summary-done')).toContainText('1')
+  await page.getByTestId('feedback-summary-done').click()
   await expect(page.getByTestId('devicecheck-confirm')).toBeVisible()
   await expect(page.getByTestId('devicecheck-detected')).toContainText('0 gezählt')
   await expect(page.getByTestId('devicecheck-confirm-error')).toContainText('−5')

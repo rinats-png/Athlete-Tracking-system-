@@ -389,7 +389,7 @@ geschützt sind.
 - Gemessen (Glättungsprobe unten): Der Videomodus **hat ein Gedächtnis**.
   Nach dem ersten Bild schwingt er über ~6 Bilder (bei 30 B/s Dateizeit)
   auf einen um ~1 % der Bildhöhe anderen Wert ein; bei Rauschen im Bild ist
-  er ruhiger als der Einzelbildmodus (Verhältnis **0,45–0,51** in drei
+  er ruhiger als der Einzelbildmodus (Verhältnis **0,44–0,51** in vier
   Läufen, künstliches Rauschen ± 6 Graustufen, `cameraPersonFake`); eine schnelle Bewegung
   erreicht er bis zu ~17 ms später (Echtzeit).
 - Folgerung für den Tracker: Das Rauschen wird schon gedämpft. Ob die
@@ -455,6 +455,14 @@ Messplan im Bericht (Freigabe nötig).
   Telefons; der ist nicht eingebunden. Die Kameraneigung aus den
   Weltpunkten (`pitchDeg`) wird nur gemessen, nicht angemahnt (Tiefe ist
   die unsicherste Größe).
+- **Kriterienansage** (Vorschaubau, z. B. «Tiefe nach Wettkampfregel nicht
+  erreicht»): schweigt bei schweren Übungen im Satz — Belastungsklasse aus
+  der Feedback-Engine (`setStrain`, `src/domain/feedback/strain.ts`, R12.8);
+  gesprochen wird dann nur die Zahl, das Urteil steht in der
+  Zusammenfassung nach dem Satz. Ganz über die Planung der Engine
+  (Bestätigung, Ruhezeit, Sprachkanal) läuft sie noch nicht: Deren Sprache
+  ist ab Werk aus, die Ansage verschwände damit für alle — das ist eine
+  Produktentscheidung (R12.8/Koordination).
 - Entwicklungsstufe: 3 (rein und mit künstlicher Kamera, auch mit Person).
 
 ## Adaptive Leistung

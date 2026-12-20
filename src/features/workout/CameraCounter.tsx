@@ -4,6 +4,7 @@ import { Check, Loader2, SwitchCamera, X } from 'lucide-react'
 import { cameraVelocityLoss, criteriaForSession, estimateView, featureTally, finishCounter, missingPoints, startCounter, startReps, stepCounter, viewMatches, type CounterState, type Landmark, type RepState } from '@/domain/repCounter'
 import { isDegreeMeasure, type BodyPoint, type CameraExercise } from '@/data/cameraExercises'
 import { planMode } from '@/domain/planMode'
+import { setStrain } from '@/domain/feedback'
 import { loadPoseDetector, type PoseDetector, type WorldPoint } from '@/lib/pose'
 import { readTrackInfo } from '@/lib/camera/device'
 import type { CameraTelemetry, LiveStats, TelemetryStage } from '@/lib/camera/telemetry'
@@ -122,8 +123,12 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
   // Texte für die Ansage aus der Schleife heraus (ohne die Schleife neu zu starten).
   const sayRef = useRef<(n: number, missed: string | null) => void>(() => {})
   // Die Zahl kommt aus der eingebauten Stimme; «Ziel erreicht» und Tiefenhinweis spricht die Systemstimme (docs/stimmen.md).
+  // Belastung der Übung aus der Feedback-Engine (R12.8, `strain.ts`): Bei schweren Übungen (freie Last,
+  // Sprünge) schweigt die Kriterienansage im Satz — es bleibt die Zahl; das Urteil steht in der
+  // Zusammenfassung nach dem Satz.
+  const quietCriteria = setStrain({ ruleId: rule.id }) === 'heavy'
   sayRef.current = (n, missed) => {
-    if (missed) speak(t(`workout.camera.say.criterion.${missed}`, { count: n }), locale)
+    if (missed && !quietCriteria) speak(t(`workout.camera.say.criterion.${missed}`, { count: n }), locale)
     else if (target != null && n === target) speak(t('workout.camera.say.target', { count: n }), locale)
     else announce({ number: n }, t('workout.camera.say.count', { count: n }), locale)
   }

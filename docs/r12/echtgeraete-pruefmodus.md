@@ -117,6 +117,11 @@ Durchgang», je nach Gerät für Android oder iOS.
    vorgegebene Zahl ausführen und «Satz fertig» tippen.
    **−1/+1 nicht benutzen** — die Abweichung ist das Messergebnis. (Falls doch
    getippt: Die App hält Kamerazahl und angezeigte Zahl getrennt fest.)
+   Ist die Technik-Rückmeldung (R12.8) mit Zusammenfassung eingeschaltet
+   (Vorgabe), erscheint danach erst die Satzzusammenfassung; sie mit dem
+   Knopf unten übernehmen. Wird sie geschlossen, gilt der Durchgang als
+   abgebrochen («in der Satzzusammenfassung»); die Kamerazahl ist trotzdem
+   erfasst.
 6. **Bestätigen:** eintragen, wie viele es wirklich waren → «Durchgang
    speichern». Die technischen Messdaten stehen beim Durchgang zum
    Aufklappen.
@@ -211,7 +216,7 @@ Einzelbildmodus (jedes Bild für sich). Ergebnis (`src/lib/camera/noise.ts`):
   Schultern, Ellbogen, Handgelenke, Hüften, Knie, Knöchel). Deutlich unter 1
   spricht dafür, dass die Erkennung im Videomodus selbst glättet; die Seite
   sagt das unter 0,7 (Arbeitswert). Ergebnis im Prüflauf mit künstlichem
-  Bildrauschen: **0,45–0,51** (drei Läufe; s. `docs/r12/kamera-architektur.md`,
+  Bildrauschen: **0,44–0,51** (vier Läufe; s. `docs/r12/kamera-architektur.md`,
   «Glättungsprobe»). Auf dem Telefon offen.
 - Die **Rohdaten** der Ruhemessung (alle Bilder, Format §6) werden immer im
   Arbeitsspeicher mitgeschnitten, damit das Skelettmodul gegen echtes
