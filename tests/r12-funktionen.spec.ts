@@ -1,0 +1,217 @@
+import { expect, test, type Page, type Route } from '@playwright/test'
+import { blockFonts, openGuest } from './helpers'
+
+/**
+ * R12.1a — Funktionen, die in der R11-Matrix in Zustand 0–3 standen.
+ *
+ * Jeder Ablauf läuft über die echte Oberfläche, aber gegen einen
+ * NACHGEBILDETEN Dienst (Supabase- und Stripe-Antworten hier gestellt). Nach
+ * der Matrixregel aus R11 hebt das höchstens auf Zustand 4; ein Durchlauf
+ * gegen das echte Projekt ist nicht Teil dieses Pakets.
+ */
+
+const USER = { id: '00000000-0000-4000-8000-000000000001', email: 'pruef@baseline.test', aud: 'authenticated' }
+const DAY = 86_400_000
+
+// --- K03 Passwort vergessen: der erste Teil, die Anforderung der Mail ---------
+
+/** Ein Gerät ohne Konto vor der Anmeldung; nur `/auth/v1/recover` antwortet. */
+async function signInScreen(page: Page, recover: (route: Route) => Promise<void>) {
+  await blockFonts(page)
+  await page.route('**/*.supabase.co/**', async (route) => {
+    if (route.request().url().includes('/auth/v1/recover')) return recover(route)
+    return route.abort()
+  })
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await page.evaluate(() => {
+    localStorage.clear()
+    localStorage.setItem('kydon.theme', 'dark')
+    localStorage.setItem('kydon.locale', 'de')
+    localStorage.setItem('kydon.intro', 'off')
+    localStorage.setItem('kydon.analytics.consent.v1', JSON.stringify({ state: 'denied', at: '2026-01-01T00:00:00.000Z' }))
+  })
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  // Die Karte ist bedienbar erst, wenn die Punkte sie gebildet haben (`inert` bis dahin).
+  await expect(page.locator('[data-state="formed"]')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Passwort vergessen?' })).toBeVisible()
+}
+
+const json = (route: Route, status: number, body: unknown) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) })
+
+test.describe('K03 Passwort vergessen: die Mail anfordern', () => {
+  test('ohne Adresse geht nichts raus, und die App sagt, was fehlt — statt «unterwegs»', async ({ page }) => {
+    let calls = 0
+    await signInScreen(page, async (route) => {
+      calls += 1
+      await json(route, 200, {})
+    })
+    await page.getByRole('button', { name: 'Passwort vergessen?' }).click()
+    await expect(page.getByRole('alert')).toContainText('Gib zuerst oben deine E-Mail-Adresse ein')
+    await expect(page.getByText('ist eine Nachricht unterwegs')).toHaveCount(0)
+    // Eine halbe Adresse ist auch keine.
+    await page.getByLabel('E-Mail').fill('pruef@')
+    await page.getByRole('button', { name: 'Passwort vergessen?' }).click()
+    await expect(page.getByRole('alert')).toContainText('Gib zuerst oben deine E-Mail-Adresse ein')
+    expect(calls).toBe(0)
+  })
+
+  test('mit Adresse: die Anfrage nennt Adresse und Rücksprung, die Antwort verrät kein Konto', async ({ page }) => {
+    let body: { email?: string } | null = null
+    let target = ''
+    await signInScreen(page, async (route) => {
+      body = route.request().postDataJSON() as { email?: string }
+      target = new URL(route.request().url()).searchParams.get('redirect_to') ?? ''
+      await json(route, 200, {})
+    })
+    await page.getByLabel('E-Mail').fill('  pruef@baseline.test ')
+    await page.getByRole('button', { name: 'Passwort vergessen?' }).click()
+    await expect(page.getByText('Wenn es ein Konto zu dieser Adresse gibt, ist eine Nachricht unterwegs.')).toBeVisible()
+    expect(body!.email).toBe('pruef@baseline.test')
+    // Der Rücksprung landet auf /profil; dort fängt der Wiederherstellungsbildschirm
+    // den Anker ab, bevor das Tor eine Anmeldung verlangt (R11, S-02).
+    expect(new URL(target).pathname).toBe('/profil')
+  })
+
+  test('ein Fehler des Dienstes zu einer Adresse sieht aus wie ein Erfolg — keine Kontoauskunft', async ({ page }) => {
+    await signInScreen(page, (route) => json(route, 400, { code: 'user_not_found', msg: 'User not found' }))
+    await page.getByLabel('E-Mail').fill('niemand@baseline.test')
+    await page.getByRole('button', { name: 'Passwort vergessen?' }).click()
+    await expect(page.getByText('ist eine Nachricht unterwegs')).toBeVisible()
+    await expect(page.getByRole('alert')).toHaveCount(0)
+  })
+
+  test('ohne Netz und bei zu vielen Anfragen: die App sagt es, statt eine Mail zu versprechen', async ({ page }) => {
+    let mode: 'offline' | 'limit' = 'offline'
+    await signInScreen(page, async (route) => {
+      if (mode === 'offline') return route.abort()
+      return json(route, 429, { code: 'over_email_send_rate_limit', msg: 'For security purposes, you can only request this after 60 seconds.' })
+    })
+    await page.getByLabel('E-Mail').fill('pruef@baseline.test')
+    await page.getByRole('button', { name: 'Passwort vergessen?' }).click()
+    await expect(page.getByRole('alert')).toContainText('Keine Verbindung')
+    await expect(page.getByText('ist eine Nachricht unterwegs')).toHaveCount(0)
+
+    mode = 'limit'
+    await page.getByRole('button', { name: 'Passwort vergessen?' }).click()
+    await expect(page.getByRole('alert')).toContainText('zu viele Links angefordert')
+    await expect(page.getByText('ist eine Nachricht unterwegs')).toHaveCount(0)
+  })
+})
+
+// --- Z03 Kasse und Kundenportal (Bezahlweg über den Gerätespeicher an) -------
+
+type Row = { product: string; status: string; current_period_end: string | null }
+
+async function billingServer(page: Page, options: { rows?: Row[]; signedIn?: boolean; extra?: (url: string, route: Route) => Promise<boolean> } = {}) {
+  await page.route('**/*.supabase.co/**', async (route) => {
+    const url = route.request().url()
+    if (options.extra && (await options.extra(url, route))) return
+    if (url.includes('/auth/v1/user')) return options.signedIn === false ? json(route, 401, { message: 'unauthorized' }) : json(route, 200, USER)
+    if (url.includes('/rest/v1/entitlements')) return json(route, 200, options.rows ?? [])
+    if (url.includes('/rest/v1/rpc/my_coach_plan_grant')) return json(route, 200, false)
+    return route.abort()
+  })
+  // Stripe selbst ist hier nur das Ziel der Weiterleitung.
+  await page.route('https://checkout.stripe.com/**', (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<title>Stripe Checkout (Prüffall)</title>' }))
+  await page.route('https://billing.stripe.com/**', (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<title>Stripe Portal (Prüffall)</title>' }))
+}
+
+async function billingOn(page: Page, entitlements: { product: string; status: string; currentPeriodEnd: string | null }[] = []) {
+  await page.evaluate((e) => {
+    localStorage.setItem('kydon.billing.mode', 'on')
+    localStorage.setItem('kydon.billing.v1', JSON.stringify({ entitlements: e, coachGrant: false, checkedAt: e.length > 0 ? new Date().toISOString() : null }))
+  }, entitlements)
+}
+
+test.describe('Z03 Kasse, Abbruch, Fehler und Kundenportal', () => {
+  test('Plus jährlich wählen: die Kasse wird angelegt, die App leitet zu Stripe — der Körper nennt nur Stufe und Takt', async ({ page }) => {
+    await openGuest(page)
+    let sent: unknown = null
+    await billingServer(page, {
+      extra: async (url, route) => {
+        if (!url.includes('/functions/v1/create-checkout')) return false
+        sent = route.request().postDataJSON()
+        await json(route, 200, { url: 'https://checkout.stripe.com/c/pay/cs_test_pruef' })
+        return true
+      },
+    })
+    await billingOn(page)
+    await page.goto('/preise', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('billing-status')).toContainText('Deine Stufe: kostenlos')
+    await page.getByRole('button', { name: /Kydon Plus wählen/ }).click()
+    await page.waitForURL(/checkout\.stripe\.com/)
+    expect(sent).toEqual({ plan: 'plus', interval: 'yearly' })
+  })
+
+  test('Rückkehr nach Abbruch: «nichts wurde belastet», die Stufe bleibt kostenlos', async ({ page }) => {
+    await openGuest(page)
+    await billingServer(page)
+    await billingOn(page)
+    await page.goto('/preise?checkout=cancel', { waitUntil: 'domcontentloaded' })
+    const status = page.getByTestId('billing-status')
+    await expect(status).toContainText('Abgebrochen. Nichts wurde belastet.')
+    await expect(status).toContainText('Deine Stufe: kostenlos')
+  })
+
+  test('Kasse scheitert, kein Netz, nicht angemeldet: jeweils eine eigene Auskunft und keine Weiterleitung', async ({ page }) => {
+    await openGuest(page)
+    let answer: 'failed' | 'offline' = 'failed'
+    await billingServer(page, {
+      extra: async (url, route) => {
+        if (!url.includes('/functions/v1/create-checkout')) return false
+        if (answer === 'offline') await route.abort()
+        else await json(route, 502, { error: 'checkout_failed' })
+        return true
+      },
+    })
+    await billingOn(page)
+    await page.goto('/preise', { waitUntil: 'domcontentloaded' })
+    const buy = page.getByRole('button', { name: /Kydon Plus wählen/ })
+    await buy.click()
+    await expect(page.getByRole('alert').filter({ hasText: 'Die Kasse konnte nicht geöffnet werden' })).toBeVisible()
+    answer = 'offline'
+    await buy.click()
+    await expect(page.getByRole('alert').filter({ hasText: 'Zum Kaufen braucht es Netz' })).toBeVisible()
+    expect(page.url()).toContain('/preise')
+  })
+
+  test('ohne Anmeldung beim Dienst: der Kauf verweist aufs Konto, statt eine Kasse zu öffnen', async ({ page }) => {
+    await openGuest(page)
+    let checkouts = 0
+    await billingServer(page, {
+      signedIn: false,
+      extra: async (url, route) => {
+        if (!url.includes('/functions/v1/create-checkout')) return false
+        checkouts += 1
+        await json(route, 200, { url: 'https://checkout.stripe.com/c/pay/cs_test_pruef' })
+        return true
+      },
+    })
+    await billingOn(page)
+    await page.goto('/preise', { waitUntil: 'domcontentloaded' })
+    await page.getByRole('button', { name: /Kydon Plus wählen/ }).click()
+    await expect(page.getByRole('alert').filter({ hasText: 'Zum Kaufen musst du angemeldet sein' })).toBeVisible()
+    expect(checkouts).toBe(0)
+  })
+
+  test('Abo verwalten: mit laufendem Abo öffnet das Profil das Kundenportal bei Stripe', async ({ page }) => {
+    await openGuest(page)
+    const end = new Date(Date.now() + 200 * DAY).toISOString()
+    let portal = 0
+    await billingServer(page, {
+      rows: [{ product: 'athlete_plus', status: 'active', current_period_end: end }],
+      extra: async (url, route) => {
+        if (!url.includes('/functions/v1/billing-portal')) return false
+        portal += 1
+        await json(route, 200, { url: 'https://billing.stripe.com/p/session/test_pruef' })
+        return true
+      },
+    })
+    await billingOn(page, [{ product: 'athlete_plus', status: 'active', currentPeriodEnd: end }])
+    await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByText('Deine Stufe: Kydon Plus').first()).toBeVisible()
+    await page.getByRole('button', { name: 'Abo verwalten' }).click()
+    await page.waitForURL(/billing\.stripe\.com/)
+    expect(portal).toBe(1)
+  })
+})

@@ -1458,6 +1458,8 @@
     "backToSignIn": "Retour à la connexion",
     "forgotPassword": "Mot de passe oublié ?",
     "resetSent": "Si un compte existe pour cette adresse, un message est en route.",
+    "resetNeedsEmail": "Saisis d'abord ton adresse e-mail ci-dessus — c'est là que part le lien pour un nouveau mot de passe.",
+    "resetTooMany": "Trop de liens ont été demandés à l'instant. Patiente un moment, puis réessaie.",
     "working": "Un instant …",
     "error": {
       "invalid_credentials": "E-mail ou mot de passe incorrect.",
