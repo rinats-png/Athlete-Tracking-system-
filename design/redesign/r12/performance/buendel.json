@@ -1,0 +1,368 @@
+{
+  "r11": {
+    "jsDateien": 381,
+    "jsGesamt": {
+      "rawKb": 9937,
+      "gzKb": 3277,
+      "brKb": 2853
+    },
+    "cssGesamt": {
+      "rawKb": 130,
+      "gzKb": 25,
+      "brKb": 20
+    },
+    "einstieg": {
+      "datei": "index-DOSJPTKY.js",
+      "rawKb": 1261,
+      "gzKb": 378,
+      "brKb": 313
+    },
+    "startpaket": {
+      "dateien": [
+        "theme-init.js",
+        "assets/index-DOSJPTKY.js",
+        "assets/index-Dp71y6jE.css"
+      ],
+      "rawKb": 1392,
+      "gzKb": 403,
+      "brKb": 334
+    },
+    "vorabCache": {
+      "eintraege": 441,
+      "rawKb": 11916,
+      "gzKb": 5104,
+      "brKb": 4671,
+      "bewegungsTeilpakete": [
+        "vision_bundle",
+        "repCounter",
+        "pose",
+        "camera",
+        "barPath",
+        "RunAnalysisScreen",
+        "MotionEntryList",
+        "CameraStartScreen",
+        "CameraCounter",
+        "BarPathScreen"
+      ]
+    },
+    "bewegung": [
+      {
+        "datei": "barPath",
+        "rawKb": 17,
+        "gzKb": 7,
+        "brKb": 7
+      },
+      {
+        "datei": "BarPathScreen",
+        "rawKb": 16,
+        "gzKb": 6,
+        "brKb": 5
+      },
+      {
+        "datei": "camera",
+        "rawKb": 0,
+        "gzKb": 0,
+        "brKb": 0
+      },
+      {
+        "datei": "CameraCounter",
+        "rawKb": 13,
+        "gzKb": 5,
+        "brKb": 4
+      },
+      {
+        "datei": "CameraStartScreen",
+        "rawKb": 3,
+        "gzKb": 1,
+        "brKb": 1
+      },
+      {
+        "datei": "MotionEntryList",
+        "rawKb": 3,
+        "gzKb": 1,
+        "brKb": 1
+      },
+      {
+        "datei": "pose",
+        "rawKb": 1,
+        "gzKb": 1,
+        "brKb": 1
+      },
+      {
+        "datei": "repCounter",
+        "rawKb": 18,
+        "gzKb": 7,
+        "brKb": 6
+      },
+      {
+        "datei": "RunAnalysisScreen",
+        "rawKb": 40,
+        "gzKb": 15,
+        "brKb": 14
+      },
+      {
+        "datei": "vision_bundle",
+        "rawKb": 142,
+        "gzKb": 43,
+        "brKb": 36
+      }
+    ]
+  },
+  "r12": {
+    "jsDateien": 385,
+    "jsGesamt": {
+      "rawKb": 10248,
+      "gzKb": 3384,
+      "brKb": 2946
+    },
+    "cssGesamt": {
+      "rawKb": 130,
+      "gzKb": 25,
+      "brKb": 20
+    },
+    "einstieg": {
+      "datei": "index-BZ4frl8P.js",
+      "rawKb": 1265,
+      "gzKb": 379,
+      "brKb": 314
+    },
+    "startpaket": {
+      "dateien": [
+        "theme-init.js",
+        "assets/index-BZ4frl8P.js",
+        "assets/index-CaohQtZt.css"
+      ],
+      "rawKb": 1396,
+      "gzKb": 404,
+      "brKb": 335
+    },
+    "vorabCache": {
+      "eintraege": 445,
+      "rawKb": 12228,
+      "gzKb": 5210,
+      "brKb": 4764,
+      "bewegungsTeilpakete": [
+        "vision_bundle",
+        "videoPose",
+        "videoFrames",
+        "repCounter",
+        "pose",
+        "jumpValidation",
+        "camera",
+        "barPath",
+        "RunAnalysisScreen",
+        "MotionEntryList",
+        "JumpAnalysisScreen",
+        "CameraStartScreen",
+        "CameraCounter",
+        "BarPathScreen"
+      ]
+    },
+    "bewegung": [
+      {
+        "datei": "barPath",
+        "rawKb": 23,
+        "gzKb": 10,
+        "brKb": 9
+      },
+      {
+        "datei": "BarPathScreen",
+        "rawKb": 20,
+        "gzKb": 6,
+        "brKb": 6
+      },
+      {
+        "datei": "camera",
+        "rawKb": 0,
+        "gzKb": 0,
+        "brKb": 0
+      },
+      {
+        "datei": "CameraCounter",
+        "rawKb": 13,
+        "gzKb": 5,
+        "brKb": 4
+      },
+      {
+        "datei": "CameraStartScreen",
+        "rawKb": 3,
+        "gzKb": 1,
+        "brKb": 1
+      },
+      {
+        "datei": "JumpAnalysisScreen",
+        "rawKb": 46,
+        "gzKb": 15,
+        "brKb": 14
+      },
+      {
+        "datei": "jumpValidation",
+        "rawKb": 0,
+        "gzKb": 0,
+        "brKb": 0
+      },
+      {
+        "datei": "MotionEntryList",
+        "rawKb": 3,
+        "gzKb": 1,
+        "brKb": 1
+      },
+      {
+        "datei": "pose",
+        "rawKb": 1,
+        "gzKb": 1,
+        "brKb": 1
+      },
+      {
+        "datei": "repCounter",
+        "rawKb": 46,
+        "gzKb": 16,
+        "brKb": 14
+      },
+      {
+        "datei": "RunAnalysisScreen",
+        "rawKb": 60,
+        "gzKb": 21,
+        "brKb": 19
+      },
+      {
+        "datei": "videoFrames",
+        "rawKb": 3,
+        "gzKb": 1,
+        "brKb": 1
+      },
+      {
+        "datei": "videoPose",
+        "rawKb": 26,
+        "gzKb": 10,
+        "brKb": 9
+      },
+      {
+        "datei": "vision_bundle",
+        "rawKb": 142,
+        "gzKb": 43,
+        "brKb": 36
+      }
+    ]
+  },
+  "neu": [
+    {
+      "datei": "JumpAnalysisScreen",
+      "rawKb": 46,
+      "gzKb": 15,
+      "brKb": 14
+    },
+    {
+      "datei": "videoPose",
+      "rawKb": 26,
+      "gzKb": 10,
+      "brKb": 9
+    },
+    {
+      "datei": "videoFrames",
+      "rawKb": 3,
+      "gzKb": 1,
+      "brKb": 1
+    },
+    {
+      "datei": "film",
+      "rawKb": 1,
+      "gzKb": 0,
+      "brKb": 0
+    },
+    {
+      "datei": "jumpValidation",
+      "rawKb": 0,
+      "gzKb": 0,
+      "brKb": 0
+    }
+  ],
+  "weg": [
+    {
+      "datei": "EmptyState",
+      "rawKb": 1,
+      "gzKb": 0,
+      "brKb": 0
+    }
+  ],
+  "gewachsen": [
+    {
+      "datei": "repCounter",
+      "r11Kb": 18,
+      "r12Kb": 46,
+      "diffGzKb": 9
+    },
+    {
+      "datei": "fr.extra",
+      "r11Kb": 242,
+      "r12Kb": 266,
+      "diffGzKb": 8
+    },
+    {
+      "datei": "es.extra",
+      "r11Kb": 231,
+      "r12Kb": 254,
+      "diffGzKb": 8
+    },
+    {
+      "datei": "de.extra",
+      "r11Kb": 227,
+      "r12Kb": 248,
+      "diffGzKb": 7
+    },
+    {
+      "datei": "en.extra",
+      "r11Kb": 212,
+      "r12Kb": 233,
+      "diffGzKb": 7
+    },
+    {
+      "datei": "nl.extra",
+      "r11Kb": 224,
+      "r12Kb": 245,
+      "diffGzKb": 8
+    },
+    {
+      "datei": "sv.extra",
+      "r11Kb": 216,
+      "r12Kb": 237,
+      "diffGzKb": 7
+    },
+    {
+      "datei": "RunAnalysisScreen",
+      "r11Kb": 40,
+      "r12Kb": 60,
+      "diffGzKb": 6
+    },
+    {
+      "datei": "da.extra",
+      "r11Kb": 215,
+      "r12Kb": 235,
+      "diffGzKb": 7
+    },
+    {
+      "datei": "nb.extra",
+      "r11Kb": 213,
+      "r12Kb": 233,
+      "diffGzKb": 7
+    },
+    {
+      "datei": "barPath",
+      "r11Kb": 17,
+      "r12Kb": 23,
+      "diffGzKb": 3
+    },
+    {
+      "datei": "BarPathScreen",
+      "r11Kb": 16,
+      "r12Kb": 20,
+      "diffGzKb": 1
+    },
+    {
+      "datei": "index",
+      "r11Kb": 1660,
+      "r12Kb": 1662,
+      "diffGzKb": 1
+    }
+  ]
+}
