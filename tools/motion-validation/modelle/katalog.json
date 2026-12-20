@@ -1,0 +1,529 @@
+{
+  "format": "kydon.modelle.katalog.v1",
+  "hinweis": "R13.20-H: Modell- und Rechtekatalog für den Modellvergleich im Prüfstand. Nur Metadaten; Gewichte liegen außerhalb des Repositorys unter $KYDON_DATEN/_modelle/ und werden nur von scripts/r13/modelle-setup-wsl2.sh (mit SHA-256) oder von Hand geladen. Nichts davon ist Teil der ausgelieferten App außer mediapipe-lite und mediapipe-full (public/models). Quellenkürzel wie in docs/r12/technologievergleich.md §3; neu abgerufen am 20.12.2026: LIC-SG (raw.githubusercontent.com/Deci-AI/super-gradients/master/LICENSE.YOLONAS.md), LIC-SAP (…/facebookresearch/sapiens/main/LICENSE), LIC-LRT (…/google-ai-edge/LiteRT/main/LICENSE), RD-VIT (…/ViTAE-Transformer/ViTPose/main/README.md), F-MN (Weiterleitung tfhub.dev → kaggle.com, Kopfdaten), F-MPH (Kopfdaten storage.googleapis.com, x-goog-hash md5).",
+  "stand": "2026-12-20",
+  "modelle": [
+    {
+      "id": "mediapipe-lite",
+      "familie": "MediaPipe Pose Landmarker (BlazePose GHUM 3D)",
+      "schema": "mp33",
+      "ausfuehrung": "benchmark-seite",
+      "status": "ausgefuehrt",
+      "imProdukt": true,
+      "dateien": [
+        {
+          "name": "pose_landmarker_lite.task",
+          "ort": "public/models",
+          "bytes": 5777746,
+          "sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+          "url": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task"
+        }
+      ],
+      "lizenzCode": "Apache-2.0 [L-MP]",
+      "lizenzGewichte": "Apache-2.0 laut Modellkarte BlazePose GHUM 3D [K-MP]",
+      "trainingsdaten": "laut Modellkarte u. a. ~30 K eingewilligte Bilder und ~85 K Fitnessposen (Google-eigene Daten) [K-MP]",
+      "kommerziell": "ja",
+      "kommerziellQuelle": "K-MP (Modellkarte: «Licensed under Apache License, Version 2.0»), docs/kamera-zaehler.md",
+      "browser": {
+        "mediapipeTasks": "ja (WASM + WebGL-GPU)",
+        "tfjs": "ja (pose-detection, BlazePose)",
+        "ortWeb": "nein (TFLite im .task-Bündel)",
+        "wasm": "ja",
+        "webgpu": "nein (Tasks nutzt WebGL)"
+      },
+      "offline": "ja (in der App: nach dem ersten Laden)",
+      "personendetektor": "eingebaut (BlazePose-Detektor + Verfolgung)",
+      "eingang": "256×256 (Detektor 224×224)",
+      "gelenke": 33,
+      "fuesse": true,
+      "z": "ja (relativ) + Weltkoordinaten"
+    },
+    {
+      "id": "mediapipe-full",
+      "familie": "MediaPipe Pose Landmarker (BlazePose GHUM 3D)",
+      "schema": "mp33",
+      "ausfuehrung": "benchmark-seite",
+      "status": "ausgefuehrt",
+      "imProdukt": true,
+      "dateien": [
+        {
+          "name": "pose_landmarker_full.task",
+          "ort": "public/models",
+          "bytes": 9398198,
+          "url": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task",
+          "sha256": "4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad"
+        }
+      ],
+      "lizenzCode": "Apache-2.0 [L-MP]",
+      "lizenzGewichte": "Apache-2.0 [K-MP]",
+      "trainingsdaten": "wie lite [K-MP]",
+      "kommerziell": "ja",
+      "kommerziellQuelle": "K-MP",
+      "browser": {
+        "mediapipeTasks": "ja (WASM + WebGL-GPU)",
+        "tfjs": "ja",
+        "ortWeb": "nein",
+        "wasm": "ja",
+        "webgpu": "nein"
+      },
+      "offline": "ja",
+      "personendetektor": "eingebaut",
+      "eingang": "256×256",
+      "gelenke": 33,
+      "fuesse": true,
+      "z": "ja + Welt"
+    },
+    {
+      "id": "mediapipe-heavy",
+      "familie": "MediaPipe Pose Landmarker (BlazePose GHUM 3D)",
+      "schema": "mp33",
+      "ausfuehrung": "benchmark-seite (Datei aus $KYDON_DATEN/_modelle/mediapipe, nie in public/)",
+      "status": "ausgefuehrt",
+      "imProdukt": false,
+      "dateien": [
+        {
+          "name": "pose_landmarker_heavy.task",
+          "ort": "$KYDON_DATEN/_modelle/mediapipe",
+          "bytes": 30664242,
+          "sha256": "64437af838a65d18e5ba7a0d39b465540069bc8aae8308de3e318aad31fcbc7b",
+          "md5b64": "RT3sTQLMxNPOgStt6E+lFg==",
+          "url": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/1/pose_landmarker_heavy.task",
+          "serverLastModified": "Fri, 28 Apr 2023 00:46:25 GMT"
+        }
+      ],
+      "lizenzCode": "Apache-2.0 [L-MP]",
+      "lizenzGewichte": "Apache-2.0 laut Modellkarte (nennt lite, full und heavy) [K-MP]",
+      "trainingsdaten": "wie lite [K-MP]",
+      "kommerziell": "ja",
+      "kommerziellQuelle": "K-MP; Herkunft und md5 aus den Kopfdaten des Servers bestätigt [F-MPH]",
+      "browser": {
+        "mediapipeTasks": "ja (gleiche Laufzeit, 30,7 MB)",
+        "tfjs": "ja",
+        "ortWeb": "nein",
+        "wasm": "ja",
+        "webgpu": "nein"
+      },
+      "offline": "ja (zusätzlich 30,7 MB im Zwischenspeicher)",
+      "personendetektor": "eingebaut",
+      "eingang": "256×256",
+      "gelenke": 33,
+      "fuesse": true,
+      "z": "ja + Welt"
+    },
+    {
+      "id": "movenet-lightning",
+      "familie": "MoveNet SinglePose Lightning v4 (float16, TFLite)",
+      "schema": "coco17",
+      "ausfuehrung": "python-litert",
+      "status": "ausgefuehrt",
+      "imProdukt": false,
+      "dateien": [
+        {
+          "name": "movenet_lightning_f16.tflite",
+          "ort": "$KYDON_DATEN/_modelle/movenet",
+          "bytes": 4758512,
+          "sha256": "0fac2226112d0371903ca86e3853cec24ef603a0b2f96f589b180f0ebdd135ab",
+          "url": "https://tfhub.dev/google/lite-model/movenet/singlepose/lightning/tflite/float16/4?lite-format=tflite"
+        }
+      ],
+      "lizenzCode": "Apache-2.0 [L-TFJSM]; Laufzeit LiteRT Apache-2.0 [LIC-LRT]",
+      "lizenzGewichte": "Apache-2.0 laut Modellkarte MoveNet.SinglePose [K-MN]",
+      "trainingsdaten": "COCO (gefiltert) + Google-interner «Active»-Satz aus YouTube-Fitness-, Yoga- und Tanzvideos [K-MN]",
+      "kommerziell": "ja",
+      "kommerziellQuelle": "K-MN (Modellkarte: Apache-2.0); Trainingsbilder COCO stehen unter Flickr-Lizenzen der Einzelbilder – betrifft die Gewichte nach Modellkarte nicht, rechtlich nicht weiter geprüft",
+      "browser": {
+        "mediapipeTasks": "nein",
+        "tfjs": "ja (@tensorflow-models/pose-detection, WebGL/WASM/WebGPU-Backend)",
+        "ortWeb": "nur über Umwandlung (nicht amtlich)",
+        "wasm": "ja (tfjs-backend-wasm)",
+        "webgpu": "ja (tfjs-backend-webgpu)"
+      },
+      "offline": "ja (Modell lokal zwischenspeichern)",
+      "personendetektor": "keiner (Einzelperson, Ausschnitt aus dem Vorbild, eigener Algorithmus)",
+      "eingang": "192×192",
+      "gelenke": 17,
+      "fuesse": false,
+      "z": "nein"
+    },
+    {
+      "id": "movenet-thunder",
+      "familie": "MoveNet SinglePose Thunder v4 (float16, TFLite)",
+      "schema": "coco17",
+      "ausfuehrung": "python-litert",
+      "status": "ausgefuehrt",
+      "imProdukt": false,
+      "dateien": [
+        {
+          "name": "movenet_thunder_f16.tflite",
+          "ort": "$KYDON_DATEN/_modelle/movenet",
+          "bytes": 12584128,
+          "sha256": "41641538679ec79b07d4101e591dda47d098c09af29607674b2a40b8a3798dd3",
+          "url": "https://tfhub.dev/google/lite-model/movenet/singlepose/thunder/tflite/float16/4?lite-format=tflite"
+        }
+      ],
+      "lizenzCode": "Apache-2.0 [L-TFJSM, LIC-LRT]",
+      "lizenzGewichte": "Apache-2.0 [K-MN]",
+      "trainingsdaten": "wie Lightning [K-MN]",
+      "kommerziell": "ja",
+      "kommerziellQuelle": "K-MN",
+      "browser": {
+        "mediapipeTasks": "nein",
+        "tfjs": "ja",
+        "ortWeb": "nur über Umwandlung",
+        "wasm": "ja",
+        "webgpu": "ja"
+      },
+      "offline": "ja",
+      "personendetektor": "keiner",
+      "eingang": "256×256",
+      "gelenke": 17,
+      "fuesse": false,
+      "z": "nein"
+    },
+    {
+      "id": "rtmpose-t-halpe26",
+      "familie": "RTMPose-t Body8-Halpe26 + YOLOX-tiny (rtmlib)",
+      "schema": "halpe26",
+      "ausfuehrung": "python-rtmlib",
+      "status": "ausgefuehrt",
+      "imProdukt": false,
+      "dateien": [
+        {
+          "name": "rtmpose-t …halpe26_700e-256x192-6020f8a6 end2end.onnx",
+          "ort": "$KYDON_DATEN/_modelle/rtmlib/onnx",
+          "bytes": 14027777,
+          "sha256": "7d0075fbc44b2e696af21ac4555333fbb43405bf8dcc8d44c17c98d23818c710",
+          "zipSha256": "de5fa6ef754e1b19a0f8199d53affef122813e30c580c48be87fcf86c4ec47a7",
+          "zipBytes": 13179169,
+          "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/rtmpose-t_simcc-body7_pt-body7-halpe26_700e-256x192-6020f8a6_20230605.zip"
+        },
+        {
+          "name": "yolox-tiny-humanart end2end.onnx",
+          "sha256": "ceb11c07298f95c50d7c5abeb906d03340c85f23aa79e3e66966e7fb6c307250",
+          "siehe": "tools/motion-validation/altpose/gewichte.json",
+          "bytes": 20283006
+        }
+      ],
+      "lizenzCode": "Apache-2.0 [L-MMP, L-RTMLIB]",
+      "lizenzGewichte": "keine ausdrückliche Gewichtslizenz [RD-RTMPOSE]; Detektor ebenso",
+      "trainingsdaten": "Body8 = AI Challenger, COCO, CrowdPose, Halpe, MPII, PoseTrack18, sub-JHMDB (+ Halpe-Füße); Detektor COCO + Human-Art (nur nicht kommerziell nach Formular) [RD-RTMPOSE, RD-RTMLIB]",
+      "kommerziell": "ungeklärt",
+      "kommerziellQuelle": "RD-RTMLIB «Commercial Use Statement»; K2 in docs/offen.md",
+      "browser": {
+        "mediapipeTasks": "nein",
+        "tfjs": "nein",
+        "ortWeb": "ja (ONNX, WASM/WebGPU; plus Detektor)",
+        "wasm": "ja",
+        "webgpu": "ja (ORT Web)"
+      },
+      "offline": "ja",
+      "personendetektor": "YOLOX-tiny alle 10 Bilder, dazwischen Box aus den Punkten",
+      "eingang": "192×256 (Detektor 416×416)",
+      "gelenke": 26,
+      "fuesse": true,
+      "z": "nein"
+    },
+    {
+      "id": "rtmpose-s-halpe26",
+      "familie": "RTMPose-s Body8-Halpe26 + YOLOX-tiny",
+      "schema": "halpe26",
+      "ausfuehrung": "python-rtmlib",
+      "status": "ausgefuehrt",
+      "imProdukt": false,
+      "dateien": [
+        {
+          "name": "rtmpose-s …halpe26 end2end.onnx",
+          "sha256": "85c5d669aa0b0c7969799ea9e0620d3b8c1d3c2b6878243e98a1ef8351457986",
+          "siehe": "tools/motion-validation/altpose/gewichte.json",
+          "bytes": 22793379
+        }
+      ],
+      "lizenzCode": "Apache-2.0",
+      "lizenzGewichte": "ungeklärt (wie t)",
+      "trainingsdaten": "wie t",
+      "kommerziell": "ungeklärt",
+      "kommerziellQuelle": "K2",
+      "browser": {
+        "mediapipeTasks": "nein",
+        "tfjs": "nein",
+        "ortWeb": "ja (+ Detektor)",
+        "wasm": "ja",
+        "webgpu": "ja"
+      },
+      "offline": "ja",
+      "personendetektor": "YOLOX-tiny",
+      "eingang": "192×256",
+      "gelenke": 26,
+      "fuesse": true,
+      "z": "nein"
+    },
+    {
+      "id": "rtmpose-m-halpe26",
+      "familie": "RTMPose-m Body8-Halpe26 + YOLOX-tiny (Lauf R13-X1, alle 131 Videos)",
+      "schema": "halpe26",
+      "ausfuehrung": "python-rtmlib (Zwischenspeicher von R13-X1 wiederverwendet)",
+      "status": "ausgefuehrt",
+      "imProdukt": false,
+      "dateien": [
+        {
+          "name": "rtmpose-m …halpe26 end2end.onnx",
+          "sha256": "26f3a19e61304a600dfb82d1001d41d24343b89fc70a33ffc84657e0b0bf2ecf",
+          "siehe": "tools/motion-validation/altpose/gewichte.json",
+          "bytes": 55685444
+        }
+      ],
+      "lizenzCode": "Apache-2.0",
+      "lizenzGewichte": "ungeklärt",
+      "trainingsdaten": "wie t",
+      "kommerziell": "ungeklärt",
+      "kommerziellQuelle": "K2",
+      "browser": {
+        "mediapipeTasks": "nein",
+        "tfjs": "nein",
+        "ortWeb": "ja (+ Detektor)",
+        "wasm": "ja",
+        "webgpu": "ja"
+      },
+      "offline": "ja",
+      "personendetektor": "YOLOX-tiny",
+      "eingang": "192×256",
+      "gelenke": 26,
+      "fuesse": true,
+      "z": "nein"
+    },
+    {
+      "id": "rtmpose-l-halpe26",
+      "familie": "RTMPose-l Body8-Halpe26",
+      "schema": "halpe26",
+      "ausfuehrung": "nur Lenovo (modelle-lauf.sh --mit-gross)",
+      "status": "nur_dokumentiert",
+      "grund": "105 MB, für Telefone zu groß (Snapdragon 865 ncnn FP16 45 ms [RD-RTMPOSE]); hier wegen Platz und Rechenlast nicht geladen; Lenovo-Skript lädt es optional mit SHA-256-Erstabruf",
+      "imProdukt": false,
+      "dateien": [
+        {
+          "name": "rtmpose-l …halpe26_700e-256x192-2abb7558 zip",
+          "zipBytes": 104981673,
+          "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/rtmpose-l_simcc-body7_pt-body7-halpe26_700e-256x192-2abb7558_20230605.zip"
+        }
+      ],
+      "lizenzCode": "Apache-2.0",
+      "lizenzGewichte": "ungeklärt",
+      "trainingsdaten": "wie t",
+      "kommerziell": "ungeklärt",
+      "kommerziellQuelle": "K2",
+      "browser": {
+        "mediapipeTasks": "nein",
+        "tfjs": "nein",
+        "ortWeb": "technisch ja, praktisch zu groß",
+        "wasm": "ja",
+        "webgpu": "ja"
+      },
+      "offline": "ja",
+      "personendetektor": "YOLOX-tiny",
+      "eingang": "192×256",
+      "gelenke": 26,
+      "fuesse": true,
+      "z": "nein"
+    },
+    {
+      "id": "rtmo-s",
+      "familie": "RTMO-s (einstufig, ohne Detektor)",
+      "schema": "coco17",
+      "ausfuehrung": "–",
+      "status": "nur_dokumentiert",
+      "grund": "gleiche Gewichtsfrage wie RTMPose (K2); 640×640-Eingang ist für Einzelperson am Telefon unnötig teuer; ein zweites RTMPose-Derivat bringt für die Rechtefrage nichts Neues",
+      "imProdukt": false,
+      "dateien": [
+        {
+          "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmo/onnx_sdk/rtmo-s_8xb32-600e_body7-640x640-dac2bf74_20231211.zip"
+        }
+      ],
+      "lizenzCode": "Apache-2.0",
+      "lizenzGewichte": "ungeklärt",
+      "trainingsdaten": "Body7",
+      "kommerziell": "ungeklärt",
+      "kommerziellQuelle": "K2",
+      "browser": {
+        "mediapipeTasks": "nein",
+        "tfjs": "nein",
+        "ortWeb": "ja",
+        "wasm": "ja",
+        "webgpu": "ja"
+      },
+      "offline": "ja",
+      "personendetektor": "nicht nötig",
+      "eingang": "640×640",
+      "gelenke": 17,
+      "fuesse": false,
+      "z": "nein"
+    },
+    {
+      "id": "vitpose-s",
+      "familie": "ViTPose-S (kleinste Variante, 256×192)",
+      "schema": "coco17",
+      "ausfuehrung": "–",
+      "status": "nur_dokumentiert",
+      "grund": "Vortraining MAE unter CC BY-NC 4.0 [L-MAE]; Gewichte nur als PyTorch-Checkpoint (pickle) auf OneDrive [RD-VIT] – mit «kein pickle» nicht ladbar; in R12 ausgeschlossen (technologievergleich.md §9.7). Gelenkqualität gegen Marker liefert Datensatz P (FreeMoCap/Qualisys) über R13-B2",
+      "imProdukt": false,
+      "dateien": [],
+      "lizenzCode": "Apache-2.0 [L-VIT]",
+      "lizenzGewichte": "abgeleitet aus CC-BY-NC-4.0-Vortraining [L-MAE]",
+      "trainingsdaten": "MAE-Vortraining ImageNet; Feintuning COCO (bzw. COCO+AIC+MPII)",
+      "kommerziell": "nein",
+      "kommerziellQuelle": "L-MAE, RD-VIT",
+      "browser": {
+        "mediapipeTasks": "nein",
+        "tfjs": "nein",
+        "ortWeb": "nach Umwandlung, schwer (Transformer)",
+        "wasm": "langsam",
+        "webgpu": "denkbar"
+      },
+      "offline": "–",
+      "personendetektor": "nötig",
+      "eingang": "192×256",
+      "gelenke": 17,
+      "fuesse": false,
+      "z": "nein"
+    },
+    {
+      "id": "yolo-pose-ultralytics",
+      "familie": "Ultralytics YOLO-Pose (YOLOv8/11/26-pose)",
+      "schema": "coco17",
+      "ausfuehrung": "–",
+      "status": "nur_dokumentiert",
+      "grund": "AGPL-3.0 für Code UND trainierte Modelle; geschlossene Nutzung nur mit kostenpflichtiger Enterprise-Lizenz [L-ULT, D-ULT] – für das Produkt problematisch; in R12 ausgeschlossen",
+      "imProdukt": false,
+      "dateien": [],
+      "lizenzCode": "AGPL-3.0",
+      "lizenzGewichte": "AGPL-3.0 (oder Enterprise-Lizenz)",
+      "trainingsdaten": "COCO-Pose",
+      "kommerziell": "nein",
+      "kommerziellQuelle": "D-ULT (nur mit Enterprise-Lizenz)",
+      "browser": {
+        "mediapipeTasks": "nein",
+        "tfjs": "Export möglich",
+        "ortWeb": "Export möglich",
+        "wasm": "ja",
+        "webgpu": "ja"
+      },
+      "offline": "ja",
+      "personendetektor": "nicht nötig",
+      "eingang": "640×640",
+      "gelenke": 17,
+      "fuesse": false,
+      "z": "nein"
+    },
+    {
+      "id": "yolo-nas-pose",
+      "familie": "YOLO-NAS-Pose (super-gradients)",
+      "schema": "coco17",
+      "ausfuehrung": "–",
+      "status": "nur_dokumentiert",
+      "grund": "Gewichtslizenz «YOLO-NAS License»: keine kommerzielle Nutzung ohne gesonderten Vertrag, kein Verändern [LIC-SG]",
+      "imProdukt": false,
+      "dateien": [],
+      "lizenzCode": "Apache-2.0 (super-gradients)",
+      "lizenzGewichte": "YOLO-NAS License (Deci), «may not use the Software for any commercial use» [LIC-SG]",
+      "trainingsdaten": "COCO-Pose",
+      "kommerziell": "nein",
+      "kommerziellQuelle": "LIC-SG",
+      "browser": {
+        "mediapipeTasks": "nein",
+        "tfjs": "nein",
+        "ortWeb": "Export möglich",
+        "wasm": "ja",
+        "webgpu": "ja"
+      },
+      "offline": "ja",
+      "personendetektor": "nicht nötig",
+      "eingang": "640×640",
+      "gelenke": 17,
+      "fuesse": false,
+      "z": "nein"
+    },
+    {
+      "id": "sapiens",
+      "familie": "Sapiens Pose (Meta)",
+      "schema": "goliath308",
+      "ausfuehrung": "–",
+      "status": "nur_dokumentiert",
+      "grund": "Lizenz CC BY-NC 4.0 [LIC-SAP]; 0,3–2 Mrd. Parameter, nicht telefontauglich",
+      "imProdukt": false,
+      "dateien": [],
+      "lizenzCode": "CC BY-NC 4.0",
+      "lizenzGewichte": "CC BY-NC 4.0",
+      "trainingsdaten": "Humans-300M (Meta)",
+      "kommerziell": "nein",
+      "kommerziellQuelle": "LIC-SAP",
+      "browser": {
+        "mediapipeTasks": "nein",
+        "tfjs": "nein",
+        "ortWeb": "nein (zu groß)",
+        "wasm": "nein",
+        "webgpu": "nein"
+      },
+      "offline": "–",
+      "personendetektor": "nötig",
+      "eingang": "1024×768",
+      "gelenke": 308,
+      "fuesse": true,
+      "z": "nein"
+    },
+    {
+      "id": "openpose",
+      "familie": "OpenPose (CMU)",
+      "schema": "body25",
+      "ausfuehrung": "–",
+      "status": "nur_dokumentiert",
+      "grund": "nur nicht kommerzielle Forschung [L-OP]",
+      "imProdukt": false,
+      "dateien": [],
+      "lizenzCode": "nicht kommerziell",
+      "lizenzGewichte": "nicht kommerziell",
+      "trainingsdaten": "COCO, MPII, Fußdaten",
+      "kommerziell": "nein",
+      "kommerziellQuelle": "L-OP",
+      "browser": {
+        "mediapipeTasks": "nein",
+        "tfjs": "nein",
+        "ortWeb": "nein",
+        "wasm": "nein",
+        "webgpu": "nein"
+      },
+      "offline": "–",
+      "personendetektor": "nicht nötig",
+      "eingang": "variabel",
+      "gelenke": 25,
+      "fuesse": true,
+      "z": "nein"
+    },
+    {
+      "id": "dwpose-rtmw",
+      "familie": "DWPose / RTMW (Ganzkörper 133)",
+      "schema": "coco-wholebody",
+      "ausfuehrung": "–",
+      "status": "nur_dokumentiert",
+      "grund": "COCO-WholeBody laut rtmlib nicht kommerziell [RD-RTMLIB]; für Zählung keine zusätzlichen nötigen Punkte",
+      "imProdukt": false,
+      "dateien": [],
+      "lizenzCode": "Apache-2.0 [L-DW]",
+      "lizenzGewichte": "ungeklärt/nicht kommerziell (Trainingsdaten)",
+      "trainingsdaten": "COCO-WholeBody, UBody",
+      "kommerziell": "nein",
+      "kommerziellQuelle": "RD-RTMLIB",
+      "browser": {
+        "mediapipeTasks": "nein",
+        "tfjs": "nein",
+        "ortWeb": "ja",
+        "wasm": "ja",
+        "webgpu": "ja"
+      },
+      "offline": "ja",
+      "personendetektor": "nötig",
+      "eingang": "192×256 / 288×384",
+      "gelenke": 133,
+      "fuesse": true,
+      "z": "nein"
+    }
+  ]
+}
