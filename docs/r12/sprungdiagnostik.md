@@ -1,6 +1,7 @@
 # R12.12 Sprungdiagnostik per Kamera (M25) — experimentell
 
-Stand: R12.12, Speichern R12.12b; Auswertungsfassung `JUMP_ANALYSIS_VERSION = 0.1.0`.
+Stand: R12.12, Speichern R12.12b, Rauschverschiebung behoben R12.R; Auswertungsfassung `JUMP_ANALYSIS_VERSION = 0.2.0`
+(0.1.0 bis R12.R).
 **Entwicklungsstufe 3 (synthetisch geprüft).** Das Verfahren wurde nicht mit realen Aufnahmen
 geprüft (Stufe 4) und nicht gegen Kontaktmatte oder Kraftmessplatte validiert (Stufe 5). Der Bereich ist
 nur im Vorschaubau sichtbar (`VITE_TRAINING_PLAN=preview`, Freigabe `JUMP_VALIDATION.review = unreviewed`).
@@ -15,7 +16,7 @@ auf Tipp speichert der Bildschirm eine Zusammenfassung in den Bewegungsdaten (Ar
 | `src/features/motion/JumpAnalysisScreen.tsx`, `JumpResult.tsx`, `JumpFrameEditor.tsx` | Bildschirm `/plan/sprung`, Ergebnis, Bild-für-Bild-Korrektur |
 | `tests/jumpSynthetic.ts` | künstlicher Springer mit bekannter Wahrheit |
 | `src/features/motion/MotionEntryList.tsx` | Liste der gespeicherten Sprünge (mit Lauf und Hantel gemeinsam) |
-| `tests/jump.spec.ts` | 39 Fachlogik-Prüffälle (9 davon zur gespeicherten Zusammenfassung) |
+| `tests/jump.spec.ts` | 41 Fachlogik-Prüffälle (9 davon zur gespeicherten Zusammenfassung, 2 zur Rauschverschiebung R12.R) |
 | `tests/jumpScreen.spec.ts` | 2 Oberflächen-Prüffälle (Vorschaubau) |
 
 Erreichbar über den Plan-Hub («Sprung per Kamera», nur Vorschau) neben dem Hantelweg.
@@ -48,6 +49,7 @@ Gemessen wird die **Flugzeit**. Daraus werden die übrigen Werte berechnet.
   - Kleinste Quadrate über bis zu 5 Bodenbilder und 3 Luftbilder, nur Bilder mit Messwert.
   - Der Suchbereich für t₀ reicht drei Bilder über die Klammer hinaus, mit 121 Stützstellen.
   - t₀ liegt zwischen zwei Bildern. Es ist keine Bildnummer, sondern eine Zeit.
+  - Seit R12.R in zwei Durchgängen mit erwarteter Bodenlage des Minimums (§6, Nachtrag R12.R).
 
 ### Formeln und Quellen
 
@@ -356,6 +358,65 @@ Befunde:
   ein Wert mit zu breitem Band.
 - Wie stark echte MediaPipe-Fußpunkte rauschen, ist **nicht vermessen**. Welche Zeile der Wirklichkeit entspricht,
   zeigt erst Stufe 4.
+
+### Nachtrag R12.R: systematische Verschiebung bei Rauschen behoben
+
+Die Tabelle oben stammt aus Fassung 0.1.0. Dort wurde ab etwa 3 px Rauschen der Absprung zu spät und die Landung
+zu früh erkannt (Flugzeit zu kurz). **Ursachen** (am künstlichen Springer zerlegt, Rauschen gegen dasselbe Video
+ohne Rauschen):
+
+1. **Minimum verrauschter Punkte.** Die Fußhöhe `h` ist das Minimum von Ferse und Fußspitze beider Seiten. Jeder
+   Punkt ist gegen sein eigenes Standniveau unverzerrt, ihr Minimum aber nicht: Sind zwei Punkte gleich tief (beide
+   Fußspitzen beim Absprung, beide Fersen bei der Landung des Standweitsprungs), liegt `h` im Mittel um σ/√π ≈
+   0,56 σ unter dem Boden — am Boden wie in den ersten Luftbildern (gemessen: −0,53 σ). Das Knickmodell nahm den
+   Boden bei 0 an; der Knick rückte um 0,56 σ / v (Fußgeschwindigkeit) nach innen. CMJ bei 5 px und 240 B/s: ≈ 0,46
+   Bildintervalle je Ereignis, wie gemessen.
+2. **Fenster an der verrauschten Schwelle.** Die Bodenseite des Fensters zählte 5 Bilder rückwärts ab dem ersten
+   Bild über der Schwelle (3σ). Die Bilder zwischen Ereignis und Schwellenüberschreitung (≈ 3σ / v) sind gerade
+   die, deren Rauschwert unter der Schwelle blieb. Bei langsamem Fuß im Bild (Standweitsprung mit 350 px/m: ≈ 4 px
+   je Bild bei 5 px Rauschen) waren im Fenster kaum echte Bodenbilder; der Knick rückte zur Schwelle. Das war der
+   größere Anteil beim Standweitsprung, beim einbeinigen Sprung und bei der Serie.
+
+**Behebung** (`kinkFit`, Fassung 0.2.0, ohne neue Schwelle):
+
+- Erste Anpassung wie bisher. Dann die **erwartete Lage des Minimums** am Boden aus der Lage der einzelnen
+  Fußpunkte auf der Bodenseite (5 Bildabstände, relativ zum tiefsten Punkt) und σ aus dem Stand:
+  E[min] numerisch aus der Definition der Normalverteilung (`expectedMinimum`; dieselbe Annahme wie im Band). Ein
+  Punkt allein: 0; zwei gleich tiefe: −0,564 σ; ein Punkt weit darüber zählt nicht.
+- **Zweite Anpassung** gegen `h − E[min]` mit einem Fenster in der **Zeit** um den ersten Schätzwert (Bodenseite 5
+  Bildabstände; Luftseite mindestens wie im ersten Fenster und bis zur Schwelle bei geschätzter Geschwindigkeit
+  plus 3 Bildabstände; Suche ± 3 Bildabstände — die Entwurfszahlen des ersten Durchgangs).
+- Das Band (§3) ist unverändert. Weil die Fußgeschwindigkeit nicht mehr durch die Auswahl an der Schwelle
+  überschätzt wird, ist der Rauschanteil 2σ/v teils größer: beim Standweitsprung bei 5 px und 240 B/s werden 16
+  statt 6 von 20 Flugzeiten mit Grund `band` zurückgehalten. Das ist gewollt (lieber kein Wert).
+
+**Ergebnis** (Monte-Carlo wie oben, 20 Clips, Fehler in Bildintervallen; dazu 100 Clips je Test bei 240 B/s mit
+anderen Zufallsfolgen für die mittlere Flugzeitabweichung):
+
+| | Fassung 0.1.0 | Fassung 0.2.0 |
+|---|---|---|
+| mittlere Flugzeitabweichung, 100 Clips, 240 B/s, 5 px: CMJ / SJ / DJ / RJ / einbeinig / Standweit | −1,07 / −1,12 / −0,92 / −1,76 / −1,95 / −3,01 | −0,28 / −0,19 / −0,22 / −0,25 / +0,02 / −0,63 |
+| dasselbe bei 3 px | −0,53 / −0,51 / −0,51 / −0,62 / +0,03 / −0,95 | −0,11 / −0,09 / −0,16 / −0,12 / +0,15 / −0,24 |
+| dasselbe bei 1 px (rauscharm) | −0,12 / −0,13 / −0,14 / −0,14 / +0,15 / −0,19 | −0,00 / +0,01 / −0,03 / 0,00 / +0,15 / +0,02 |
+| ohne Rauschen (Krümmung der Flugbahn, beide Fassungen gleich) | +0,04 … +0,10 | +0,04 … +0,10 |
+| Ereignisse außerhalb des Bandes, 20 Clips, alle Tests, 240 B/s, 5 px | 7/380 | 1/380 |
+| Ereignisse außerhalb, 40 Clips, alle Tests, 120 + 240 B/s, je 1 / 2 / 3 / 5 px | 0 / 0 / 2 / 12 von 1520 | 0 / 0 / 0 / 2 von 1520 |
+| gezeigte Flugzeiten außerhalb des Bandes | 0 in allen Zeilen | 0 in allen Zeilen |
+| größter Einzelfehler, 40 Clips, 1 / 2 / 3 / 5 px | 1,14 / 1,87 / 1,99 / 4,37 | 1,14 / 1,87 / 2,49 / 3,60 |
+
+Rauscharme Fälle (≤ 2 px) sind nicht schlechter: gleicher größter Einzelfehler, keine Ereignisse außerhalb des
+Bandes, mittlere Abweichung näher an dem rauschfreien Wert. Bei 3 px ist der größte Einzelfehler größer (2,49
+statt 1,99 Bildintervalle, innerhalb seines Bandes von 4,0). Es bleibt ein kleiner Restanteil beim Standweitsprung
+bei 5 px (−0,63 Bildintervalle); er liegt weit innerhalb des schmalsten möglichen Flugzeitbandes (± 2 Δt).
+
+**Prüffälle** `tests/jump.spec.ts`: «Rauschen 1, 3 und 5 px (240 Bilder/s): keine systematische Verschiebung der
+Flugzeit» (30 Clips je Test; je Test mittlere Abweichung ≤ 1 Δt, über alle Tests ≤ 0,5 Δt — die Hälfte bzw. ein
+Viertel des schmalsten Flugzeitbandes; Ereignisse im Band ≥ 95 %). **Gegenprobe:** mit Fassung 0.1.0 rot
+(«alle Tests bei 3 px: −0,58 Δt»). Dazu «Erwartetes Minimum verrauschter Punkte»: bekannte Werte (−σ/√π,
+−1,029 σ).
+
+Grenze: Die Behebung gilt für das Modell «unabhängiges, gaußsches Punktrauschen». Zeitlich korreliertes oder
+schuhabhängiges Rauschen echter Fußpunkte ist nicht vermessen (Stufe 4).
 
 **Oberflächen-Prüffälle** `tests/jumpScreen.spec.ts` (Vorschaubau, Port 4309): 2 bestanden, 0 übersprungen.
 Gemeinsam mit `planHub` und `barPath`: 22 bestanden, 0 übersprungen. Geprüft wird:
