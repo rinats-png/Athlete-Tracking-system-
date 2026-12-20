@@ -5637,6 +5637,32 @@
       "failed": "Measurement not possible: {{message}}",
       "cancel": "Cancel measurement",
       "starting": "Loading camera and detection …"
+    },
+    "energy": {
+      "title": "Battery and heat",
+      "intro": "Battery level, CPU pressure and frame rate over time – across several video analyses or a long camera session. Only what the browser offers; anything missing shows as “not available”. Stays on this device.",
+      "record": "Record battery and heat",
+      "recordHint": "Battery level at start and end, CPU pressure and frame rate per 10 s – only where the browser offers it.",
+      "start": "Start measurement",
+      "stop": "End measurement",
+      "running": "Measurement running since {{time}}. Use video analyses or the camera now, then end it here.",
+      "session": "Measurement · {{time}}",
+      "duration": "Duration",
+      "battery": "Battery (start → end)",
+      "batteryValue": "{{start}} → {{end}}",
+      "charging": "charging",
+      "notCharging": "not charging",
+      "pressure": "CPU pressure",
+      "stateAt": "{{s}} s {{state}}",
+      "state": {
+        "nominal": "nominal",
+        "fair": "fair",
+        "serious": "serious",
+        "critical": "critical"
+      },
+      "fps": "Detections/s per {{s}} s",
+      "proc": "Detection (ms) per {{s}} s",
+      "unavailable": "not available"
     }
   },
   "jump": {

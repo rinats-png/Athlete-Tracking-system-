@@ -5637,6 +5637,32 @@
       "failed": "Måling ikke mulig: {{message}}",
       "cancel": "Avbryt måling",
       "starting": "Kamera og gjenkjenning lastes …"
+    },
+    "energy": {
+      "title": "Batteri og varme",
+      "intro": "Batterinivå, CPU-belastning og bildefrekvens over tid – over flere videoanalyser eller en lang kameraøkt. Bare det nettleseren tilbyr; mangler noe, står det «ikke tilgjengelig». Blir på denne enheten.",
+      "record": "Registrer batteri og varme",
+      "recordHint": "Batterinivå ved start og slutt, CPU-belastning og bildefrekvens per 10 s – bare der nettleseren tilbyr det.",
+      "start": "Start måling",
+      "stop": "Avslutt måling",
+      "running": "Målingen har pågått siden {{time}}. Bruk nå videoanalyser eller kameraet, og avslutt her etterpå.",
+      "session": "Måling · {{time}}",
+      "duration": "Varighet",
+      "battery": "Batteri (start → slutt)",
+      "batteryValue": "{{start}} → {{end}}",
+      "charging": "lader",
+      "notCharging": "lader ikke",
+      "pressure": "CPU-belastning",
+      "stateAt": "{{s}} s {{state}}",
+      "state": {
+        "nominal": "normal",
+        "fair": "moderat",
+        "serious": "høy",
+        "critical": "kritisk"
+      },
+      "fps": "Gjenkjenninger/s per {{s}} s",
+      "proc": "Gjenkjenning (ms) per {{s}} s",
+      "unavailable": "ikke tilgjengelig"
     }
   },
   "jump": {

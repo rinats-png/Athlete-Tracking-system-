@@ -5637,6 +5637,32 @@
       "failed": "Messung nicht möglich: {{message}}",
       "cancel": "Messung abbrechen",
       "starting": "Kamera und Erkennung werden geladen …"
+    },
+    "energy": {
+      "title": "Akku und Wärme",
+      "intro": "Akkustand, CPU-Druck und Bildrate über die Zeit – über mehrere Videoanalysen oder lange Kamerazeit. Nur, was der Browser anbietet; fehlt etwas, steht dort «nicht verfügbar». Bleibt auf diesem Gerät.",
+      "record": "Akku und Wärme mitschreiben",
+      "recordHint": "Akkustand zu Beginn und am Ende, CPU-Druck und Bildrate je 10 s – nur, wo der Browser es anbietet.",
+      "start": "Messung starten",
+      "stop": "Messung beenden",
+      "running": "Messung läuft seit {{time}}. Jetzt Videoanalysen oder die Kamera nutzen, dann hier beenden.",
+      "session": "Messung · {{time}}",
+      "duration": "Dauer",
+      "battery": "Akku (Beginn → Ende)",
+      "batteryValue": "{{start}} → {{end}}",
+      "charging": "lädt",
+      "notCharging": "lädt nicht",
+      "pressure": "CPU-Druck",
+      "stateAt": "{{s}} s {{state}}",
+      "state": {
+        "nominal": "normal",
+        "fair": "mäßig",
+        "serious": "hoch",
+        "critical": "kritisch"
+      },
+      "fps": "Erkennungen/s je {{s}} s",
+      "proc": "Erkennung (ms) je {{s}} s",
+      "unavailable": "nicht verfügbar"
     }
   },
   "jump": {

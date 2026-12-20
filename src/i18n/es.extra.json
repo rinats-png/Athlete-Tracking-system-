@@ -5637,6 +5637,32 @@
       "failed": "Medición no posible: {{message}}",
       "cancel": "Cancelar medición",
       "starting": "Cargando cámara y detección …"
+    },
+    "energy": {
+      "title": "Batería y calor",
+      "intro": "Nivel de batería, presión de CPU y tasa de imágenes a lo largo del tiempo – en varios análisis de vídeo o una sesión larga de cámara. Solo lo que ofrece el navegador; lo que falta aparece como «no disponible». Se queda en este dispositivo.",
+      "record": "Registrar batería y calor",
+      "recordHint": "Nivel de batería al inicio y al final, presión de CPU y tasa de imágenes cada 10 s – solo donde el navegador lo ofrece.",
+      "start": "Iniciar medición",
+      "stop": "Terminar medición",
+      "running": "Medición en curso desde {{time}}. Usa ahora los análisis de vídeo o la cámara y termina aquí.",
+      "session": "Medición · {{time}}",
+      "duration": "Duración",
+      "battery": "Batería (inicio → fin)",
+      "batteryValue": "{{start}} → {{end}}",
+      "charging": "cargando",
+      "notCharging": "sin cargar",
+      "pressure": "Presión de CPU",
+      "stateAt": "{{s}} s {{state}}",
+      "state": {
+        "nominal": "normal",
+        "fair": "moderada",
+        "serious": "alta",
+        "critical": "crítica"
+      },
+      "fps": "Detecciones/s cada {{s}} s",
+      "proc": "Detección (ms) cada {{s}} s",
+      "unavailable": "no disponible"
     }
   },
   "jump": {
