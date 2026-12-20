@@ -30,7 +30,7 @@
  * Rein: kein React, kein Netz, kein Speicher.
  */
 import { GAIT_MAX_OBLIQUE, MP, type GaitPoint } from './gait'
-import { median } from './gaitSignals'
+import { mainFrequency, median } from './gaitSignals'
 
 export type CameraView = 'side' | 'front' | 'back' | 'oblique' | 'unknown'
 export type RunnerMotion = 'crosses' | 'approaches' | 'stays' | 'unknown'
@@ -134,4 +134,21 @@ export function gaitView(frames: GaitPoint[][]): ViewInfo {
   // Widerspricht das dem Gesicht, ist das Video vielleicht gespiegelt.
   const sidesUncertain = (view === 'front' && leftOnRight < 0.5) || (view === 'back' && leftOnRight > 0.5)
   return { view, hipRatio, shoulderRatio, motion, travelLegs, scaleChange, faceShare, leftOnRight, sidesUncertain, frames: n }
+}
+
+/**
+ * Frequenz der Beinbewegung (Doppelschritte je Sekunde in Medienzeit): die
+ * Höhe des linken minus des rechten Knöchels schwingt einmal je
+ * Doppelschritt, in jeder Perspektive. Gesucht ab 0,05 Hz, damit eine
+ * Zeitlupe (Bewegung zu langsam für Laufen) auffällt (`slowMotionSuspect`).
+ */
+export function legFrequencyHz(t: ArrayLike<number>, frames: GaitPoint[][], minVisibility = 0.3): number {
+  const n = Math.min(t.length, frames.length)
+  const y = Float64Array.from({ length: n }, (_, i) => {
+    const l = frames[i][MP.ankle.L]
+    const r = frames[i][MP.ankle.R]
+    return l && r && l.v >= minVisibility && r.v >= minVisibility ? r.y - l.y : NaN
+  })
+  const tt = Float64Array.from({ length: n }, (_, i) => t[i])
+  return mainFrequency(tt, y, 0.05, 6)
 }

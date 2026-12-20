@@ -57,7 +57,6 @@ export type ProReason =
   | 'too_few_contacts'
   | 'no_speed'
   | 'no_band'
-  | 'far_leg_hidden'
   | 'needs_contact'
 
 export interface MetricRequirement {
@@ -153,6 +152,8 @@ export interface ProfileInput {
   fps: number
   seekTiming: boolean
   speedMs?: number | null
+  /** Hüftabstand / Rumpflänge aus der Ansichtserkennung: harte Grenze auch bei vom Nutzer gewählter Perspektive */
+  hipRatio?: number
   side?: { analysis: Extract<GaitAnalysis, { ok: true }>; report: GaitReport; band: GaitErrorBand; kin: Kinematics | null }
   frontal?: { analysis: FrontalAnalysis; band: FrontalErrorBand }
 }
@@ -260,7 +261,10 @@ export function gaitProfile(input: ProfileInput): GaitProfile {
       const value = v / (a.cadence.value / 60)
       metrics.stepLength = on('stepLength', value, (value * f.band.cadence95) / a.cadence.value, 0)
     }
-    if (!gateMetric('pelvicObliquity', view, fps, seekTiming, fileFps)) {
+    // Von der Seite gesehen (Hüften fast übereinander) gibt es keine Hüftlinie,
+    // auch wenn «von vorn» gewählt ist
+    if (input.hipRatio != null && input.hipRatio <= GAIT_MAX_OBLIQUE) metrics.pelvicObliquity = off('view', 'pelvicObliquity')
+    else if (!gateMetric('pelvicObliquity', view, fps, seekTiming, fileFps)) {
       const pr = a.pelvicRange
       metrics.pelvicObliquity =
         pr.n >= MIN_CYCLES && Number.isFinite(pr.value) ? on('pelvicObliquity', pr.value, Math.hypot(f.band.pelvic95, FRONTAL_PERSPECTIVE_SHARE * pr.value), pr.n) : off('too_few_cycles', 'pelvicObliquity')
@@ -429,4 +433,27 @@ export function shownCurves(p: GaitProfile): CycleCurveKey[] {
   if (p.metrics.trunkMean.shown) keys.push('trunk')
   if (p.metrics.armRange.shown) keys.push('arm')
   return keys
+}
+
+/**
+ * Bericht im Format von `gaitReport` für ein Video von vorn oder hinten —
+ * damit die gespeicherte Zusammenfassung (`gaitEntry`, Schema 48) dieselbe
+ * bleibt: Frequenz und Schrittlänge wie gezeigt, Kontaktzeit und Fußaufsatz
+ * leer (aus dieser Perspektive nicht bestimmbar). Die Perspektive selbst kann
+ * das Schema noch nicht speichern (R12.9).
+ */
+export function frontalReport(a: FrontalAnalysis, p: GaitProfile, warnings: GaitReport['warnings']): GaitReport {
+  const c = p.metrics.cadence
+  const s = p.metrics.stepLength
+  return {
+    frameRate: a.frameRate,
+    effectiveFrameRate: p.fps,
+    duration: a.duration,
+    cadence: c.shown ? { shown: true, value: c.value, band: c.band, contacts: c.n } : { shown: false, reason: c.reason },
+    contactTime: { shown: false, reason: 'view' },
+    footStrike: { shown: false, reason: 'view' },
+    stepLength: s.shown ? { shown: true, value: s.value, band: s.band } : { shown: false, reason: s.reason },
+    warnings: [...warnings],
+    nearSide: 'L',
+  }
 }
