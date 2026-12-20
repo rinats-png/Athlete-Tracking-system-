@@ -135,6 +135,12 @@ test.describe('Übungskatalog: Sonderfälle', () => {
     const so = textsOf('COND')[byId('EX_COND_126').id]
     expect([so.cues, so.abilities, so.sportsNote, so.transfer].join(' ')).not.toMatch(/HYROX-Station|Wettkampfstation|50 Wdh/)
   })
+
+  test('IMTP: ein zu langer Maximalversuch wird nicht «aerob»', () => {
+    const imtp = textsOf('COND')[byId('EX_COND_128').id]
+    expect(imtp.errors).not.toMatch(/aerob/)
+    expect(imtp.errors).toMatch(/> 6 s/)
+  })
 })
 
 test.describe('Übungskatalog: Übersetzungen', () => {

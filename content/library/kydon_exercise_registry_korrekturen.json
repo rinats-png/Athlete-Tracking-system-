@@ -767,6 +767,13 @@
       "replace": "1–2) Wie Back Squat. 3) In der tiefsten Position 2–3 s vollständig anhalten (keine Entspannung, Spannung halten!). 4) Ohne",
       "with": "1) Wie Back Squat. 2) In der tiefsten Position 2–3 s vollständig anhalten (keine Entspannung, Spannung halten!). 3) Ohne",
       "reason": "Nummerierung «1–2)» zerlegte die Ausführung in einen leeren Schritt «1–»; die Übung zeigte ihn als ersten Schritt an."
+    },
+    {
+      "exercise_id": "EX_COND_128_ISOMETRISCHER_MID_THIGH_PULL",
+      "field": "execution",
+      "replace": "zu lange Intervalle (> 6 s – aerob statt maximal)",
+      "with": "zu lange Versuche (> 6 s – Ermüdung statt Maximalkraft)",
+      "reason": "Ein isometrischer Maximalversuch über 6 s wird nicht «aerob»; was nachlässt, ist die Maximalkraft durch Ermüdung. Die 6 s stehen bereits in der Ausführung (3–6 s)."
     }
   ]
 }
