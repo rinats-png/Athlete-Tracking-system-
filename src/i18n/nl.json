@@ -2,7 +2,15 @@
   "app": {
     "name": "Kydon",
     "tagline": "Prestatiediagnostiek",
-    "fullName": "KYDON – Performance Diagnostics"
+    "fullName": "KYDON – Performance Diagnostics",
+    "routeError": {
+      "title": "Dit onderdeel kan nu niet worden geopend",
+      "chunk": "Een deel van de app kon niet worden geladen, meestal na een nieuwe versie. Opnieuw laden lost dit op. Je opgeslagen gegevens blijven behouden.",
+      "offline": "Dit onderdeel staat nog niet op dit apparaat en heeft één keer een verbinding nodig. Meten en alle al geopende onderdelen blijven werken.",
+      "generic": "Hier is een fout opgetreden. Je opgeslagen gegevens blijven behouden.",
+      "reload": "Opnieuw laden",
+      "home": "Naar de startpagina"
+    }
   },
   "nav": {
     "primary": "Hoofdnavigatie",
@@ -1458,6 +1466,8 @@
     "backToSignIn": "Terug naar aanmelden",
     "forgotPassword": "Wachtwoord vergeten?",
     "resetSent": "Als er een account bestaat voor dat adres, is er een bericht onderweg.",
+    "resetNeedsEmail": "Vul eerst hierboven je e-mailadres in — daar gaat de link voor een nieuw wachtwoord naartoe.",
+    "resetTooMany": "Er zijn zojuist te veel links aangevraagd. Wacht even en probeer het dan opnieuw.",
     "working": "Een ogenblik …",
     "error": {
       "invalid_credentials": "E-mail of wachtwoord klopt niet.",

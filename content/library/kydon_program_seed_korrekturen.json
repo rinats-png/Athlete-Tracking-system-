@@ -1,0 +1,705 @@
+{
+  "beschreibung": "Fachliche Korrekturen am Programm-Seed v4.1 (R12.15, docs/r12/sportwissenschaft.md, Prüfbögen in docs/r12/abnahmemappe/). Die Rohquelle bleibt unverändert. Jede Korrektur nennt den erwarteten alten Wert (from); passt er nicht, bricht scripts/buildLibrary.mjs ab. Der Prüfstatus (review_status) und die Kennungen sind nicht änderbar: eine Freigabe trägt nur ein Mensch ein (Regel 11). Alle Quellen sind an PubMed bzw. Crossref geprüft (Titel, Autoren, Jahr, Zeitschrift, DOI), aber nur auf Abstract-Ebene gelesen (fulltext_checked: false).",
+  "stand": "2026-12-20",
+  "corrections": [
+    {
+      "nr": 1,
+      "rule_id": "MR_K4",
+      "field": "evidence_refs",
+      "from": [
+        {
+          "doi": "10.1007/s40279-013-0029-y",
+          "cite": "Buchheit & Laursen 2013, Sports Med 43:313–338 (Part I)",
+          "fulltext_checked": false
+        }
+      ],
+      "to": [
+        {
+          "doi": "10.1007/s40279-013-0029-x",
+          "cite": "Buchheit & Laursen 2013, Sports Med 43:313–338 (Part I)",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "DOI-Tippfehler: 10.1007/s40279-013-0029-y existiert nicht (doi.org 404, Crossref 404). Buchheit & Laursen 2013 Part I ist 10.1007/s40279-013-0029-x (PMID 23539308, Sports Med 43(5):313–338). Der Link im Plandetail führte ins Leere."
+    },
+    {
+      "nr": 2,
+      "rule_id": "MR_L3",
+      "field": "evidence_refs",
+      "from": [
+        {
+          "doi": "10.1249/mss.0b013e3180304570",
+          "cite": "Helgerud et al. 2007, Med Sci Sports Exerc 39(4):665–671",
+          "fulltext_checked": true
+        },
+        {
+          "doi": "10.1007/s40279-013-0029-y",
+          "cite": "Buchheit & Laursen 2013, Sports Med 43:313–338 (Part I)",
+          "fulltext_checked": false
+        }
+      ],
+      "to": [
+        {
+          "doi": "10.1249/mss.0b013e3180304570",
+          "cite": "Helgerud et al. 2007, Med Sci Sports Exerc 39(4):665–671",
+          "fulltext_checked": true
+        },
+        {
+          "doi": "10.1007/s40279-013-0029-x",
+          "cite": "Buchheit & Laursen 2013, Sports Med 43:313–338 (Part I)",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "DOI-Tippfehler: 10.1007/s40279-013-0029-y existiert nicht (doi.org 404, Crossref 404). Buchheit & Laursen 2013 Part I ist 10.1007/s40279-013-0029-x (PMID 23539308, Sports Med 43(5):313–338). Der Link im Plandetail führte ins Leere."
+    },
+    {
+      "nr": 3,
+      "rule_id": "MR_TS7",
+      "field": "evidence_refs",
+      "from": [
+        {
+          "doi": "10.1007/s40279-013-0029-y",
+          "cite": "Buchheit & Laursen 2013, Sports Med 43:313–338 (Part I)",
+          "fulltext_checked": false
+        }
+      ],
+      "to": [
+        {
+          "doi": "10.1007/s40279-013-0029-x",
+          "cite": "Buchheit & Laursen 2013, Sports Med 43:313–338 (Part I)",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "DOI-Tippfehler: 10.1007/s40279-013-0029-y existiert nicht (doi.org 404, Crossref 404). Buchheit & Laursen 2013 Part I ist 10.1007/s40279-013-0029-x (PMID 23539308, Sports Med 43(5):313–338). Der Link im Plandetail führte ins Leere."
+    },
+    {
+      "nr": 4,
+      "rule_id": "MR_K1",
+      "field": "evidence_refs",
+      "from": [
+        {
+          "doi": "10.1007/s40279-013-0029-y",
+          "cite": "Buchheit & Laursen 2013, Sports Med 43:313–338 (Part I)",
+          "fulltext_checked": false
+        },
+        {
+          "doi": "10.1249/mss.0b013e3180304570",
+          "cite": "Helgerud et al. 2007, Med Sci Sports Exerc 39(4):665–671",
+          "fulltext_checked": true
+        }
+      ],
+      "to": [
+        {
+          "doi": "10.1007/s40279-013-0029-x",
+          "cite": "Buchheit & Laursen 2013, Sports Med 43:313–338 (Part I)",
+          "fulltext_checked": false
+        },
+        {
+          "doi": "10.1249/mss.0b013e3180304570",
+          "cite": "Helgerud et al. 2007, Med Sci Sports Exerc 39(4):665–671",
+          "fulltext_checked": true
+        }
+      ],
+      "grund": "DOI-Tippfehler: 10.1007/s40279-013-0029-y existiert nicht (doi.org 404, Crossref 404). Buchheit & Laursen 2013 Part I ist 10.1007/s40279-013-0029-x (PMID 23539308, Sports Med 43(5):313–338). Der Link im Plandetail führte ins Leere."
+    },
+    {
+      "nr": 5,
+      "rule_id": "MR_TS22",
+      "field": "evidence_refs",
+      "from": [
+        {
+          "doi": "10.3389/fphys.2014.00033",
+          "cite": "Stöggl & Sperlich 2014, Front Physiol 5:33",
+          "fulltext_checked": true
+        },
+        {
+          "doi": "10.1007/s40279-024-02034-z",
+          "cite": "Oliveira et al. 2024, Sports Med (Systematic Review/Meta)",
+          "fulltext_checked": true
+        }
+      ],
+      "to": [
+        {
+          "doi": "10.3389/fphys.2014.00033",
+          "cite": "Stöggl & Sperlich 2014, Front Physiol 5:33",
+          "fulltext_checked": true
+        },
+        {
+          "doi": "10.1007/s40279-024-02034-z",
+          "cite": "Silva Oliveira et al. 2024, Sports Med 54(8):2071–2095 (Systematic Review/Meta)",
+          "fulltext_checked": true
+        }
+      ],
+      "grund": "Erstautor laut PubMed (PMID 38717713) und Crossref: Silva Oliveira P. Fundstelle ergänzt. Die Angabe «Volltext geprüft» stammt aus dem Seed und ist hier nicht nachprüfbar (Abnahmemappe)."
+    },
+    {
+      "nr": 6,
+      "rule_id": "MR_TS2",
+      "field": "evidence_refs",
+      "from": [
+        {
+          "doi": "10.1080/02701367.2004.10609174",
+          "cite": "Rhea & Alderman 2004, Res Q Exerc Sport 75:413–422 (Meta Periodisierung)",
+          "fulltext_checked": true
+        }
+      ],
+      "to": [
+        {
+          "doi": "10.1080/02701367.2004.10609174",
+          "cite": "Rhea & Alderman 2004, Res Q Exerc Sport 75:413–422 (Meta Periodisierung)",
+          "fulltext_checked": true
+        },
+        {
+          "doi": "10.2165/11319770-000000000-00000",
+          "cite": "Issurin 2010, Sports Med 40(3):189–206",
+          "fulltext_checked": false
+        },
+        {
+          "doi": "10.1007/s40279-015-0425-5",
+          "cite": "Issurin 2016, Sports Med 46(3):329–338",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "Rhea & Alderman 2004 vergleicht periodisiertes mit nicht periodisiertem Training, nicht die Blockperiodisierung. Issurin 2010 (PMID 20199119) beschreibt das Blockmodell; Issurin 2016 (PMID 26573916) fasst Nutzen und Grenzen zusammen (beides narrative Übersichten desselben Autors, keine Meta-Analyse)."
+    },
+    {
+      "nr": 7,
+      "rule_id": "MR_H1",
+      "field": "evidence_refs",
+      "from": [],
+      "to": [
+        {
+          "doi": "10.3390/sports6030076",
+          "cite": "Feito et al. 2018, Sports (Basel) 6(3):76",
+          "fulltext_checked": false
+        },
+        {
+          "doi": "10.3390/jfmk10040365",
+          "cite": "Villarroel López & Juárez Santos-García 2025, J Funct Morphol Kinesiol 10(4):365",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "Bisher ohne Studienquelle (R11.4, E2). HIFT-Definition (Feito 2018, Übersicht) und Scoping-Review zu HIFT in Hybridwettkämpfen (Villarroel López 2025). Stützen das Verfahren, nicht die Dosis. Prüfstatus bleibt DRAFT_UNREVIEWED."
+    },
+    {
+      "nr": 8,
+      "rule_id": "MR_H2",
+      "field": "evidence_refs",
+      "from": [],
+      "to": [
+        {
+          "doi": "10.1519/JSC.0000000000000798",
+          "cite": "Robineau et al. 2016, J Strength Cond Res 30(3):672–683",
+          "fulltext_checked": false
+        },
+        {
+          "doi": "10.1007/s40279-017-0784-1",
+          "cite": "Eddens et al. 2018, Sports Med 48(1):177–188",
+          "fulltext_checked": false
+        },
+        {
+          "doi": "10.1007/s40279-026-02401-y",
+          "cite": "Held et al. 2026, Sports Med 56(6):1489–1512",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "Bisher ohne Studienquelle (R11.4, E2). Abstand: Robineau 2016 (RCT, 0/6/24 h; < 6 h vermeiden). Reihenfolge: Eddens 2018 (Meta-Analyse, Kraft zuerst +6,91 % dynamische Unterkörperkraft); Held 2026 (Umbrella-Review: kein signifikanter Reihenfolgeeffekt, Tendenz Kraft zuerst). Prüfstatus bleibt DRAFT_UNREVIEWED."
+    },
+    {
+      "nr": 9,
+      "rule_id": "MR_H4",
+      "field": "evidence_refs",
+      "from": [],
+      "to": [
+        {
+          "doi": "10.1249/MSS.0b013e318213fefb",
+          "cite": "Garber et al. 2011, Med Sci Sports Exerc 43(7):1334–1359",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "Bisher ohne Studienquelle (R11.4, E2). ACSM-Positionspapier für gesunde Erwachsene (Kraft 2–3 Tage/Woche für alle grossen Muskelgruppen). Leitlinie, keine Athletenstudie. Prüfstatus bleibt DRAFT_UNREVIEWED."
+    },
+    {
+      "nr": 10,
+      "rule_id": "MR_TS9",
+      "field": "evidence_refs",
+      "from": [],
+      "to": [
+        {
+          "doi": "10.1111/sms.12678",
+          "cite": "Pareja-Blanco et al. 2017, Scand J Med Sci Sports 27(7):724–735",
+          "fulltext_checked": false
+        },
+        {
+          "doi": "10.1007/s40279-022-01754-4",
+          "cite": "Jukic et al. 2023, Sports Med 53(1):177–214",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "Bisher ohne Studienquelle (R11.4, E2). Geschwindigkeitsverlust als Abbruchkriterium: Pareja-Blanco 2017 (RCT, VL20 gegen VL40) und Jukic 2023 (Meta-Analyse: niedrigere VL-Schwellen besser für Sprung und Sprint). Die feste Grenze 10 % steht so in keiner der Quellen. Prüfstatus bleibt DRAFT_UNREVIEWED."
+    },
+    {
+      "nr": 11,
+      "rule_id": "MR_TS11",
+      "field": "evidence_refs",
+      "from": [],
+      "to": [
+        {
+          "doi": "10.1249/MSS.0b013e3181915670",
+          "cite": "ACSM 2009, Med Sci Sports Exerc 41(3):687–708",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "Bisher ohne Studienquelle (R11.4, E2). ACSM 2009, lokale Muskelausdauer: 40–60 % 1RM, > 15 Wiederholungen, Pausen < 90 s (Konsens/Positionspapier). Prüfstatus bleibt DRAFT_UNREVIEWED."
+    },
+    {
+      "nr": 12,
+      "rule_id": "MR_TS13",
+      "field": "evidence_refs",
+      "from": [],
+      "to": [
+        {
+          "doi": "10.1186/s40798-023-00620-5",
+          "cite": "Sødal et al. 2023, Sports Med Open 9:66",
+          "fulltext_checked": false
+        },
+        {
+          "doi": "10.1007/s00421-016-3529-1",
+          "cite": "Angleri et al. 2017, Eur J Appl Physiol 117(2):359–369",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "Bisher ohne Studienquelle (R11.4, E2). Drop Sets: Meta-Analyse (Sødal 2023) und RCT (Angleri 2017) ohne Vorteil gegenüber normalen Sätzen bei gleichem Volumen. Die Absenkung 20–25 % ist nicht belegt. Prüfstatus bleibt DRAFT_UNREVIEWED."
+    },
+    {
+      "nr": 13,
+      "rule_id": "MR_TS14",
+      "field": "evidence_refs",
+      "from": [],
+      "to": [
+        {
+          "doi": "10.1519/JSC.0000000000001923",
+          "cite": "Prestes et al. 2019, J Strength Cond Res 33 Suppl 1:S113–S121",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "Bisher ohne Studienquelle (R11.4, E2). Rest-Pause gegen klassische Sätze (RCT, n = 18 Trainierte): gleiche Kraftzuwächse. Pausenlänge 10–20 s nicht am Volltext geprüft. Prüfstatus bleibt DRAFT_UNREVIEWED."
+    },
+    {
+      "nr": 14,
+      "rule_id": "MR_TS15",
+      "field": "evidence_refs",
+      "from": [],
+      "to": [
+        {
+          "doi": "10.1007/s40279-025-02176-8",
+          "cite": "Zhang et al. 2025, Sports Med 55(4):953–975",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "Bisher ohne Studienquelle (R11.4, E2). Supersätze: Meta-Analyse (Zhang 2025) — ähnliche Wiederholungen und Volumen in kürzerer Zeit; antagonistische Paarung erhält das Volumen besser. Prüfstatus bleibt DRAFT_UNREVIEWED."
+    },
+    {
+      "nr": 15,
+      "rule_id": "MR_TS16",
+      "field": "evidence_refs",
+      "from": [],
+      "to": [
+        {
+          "doi": "10.1007/s00421-016-3529-1",
+          "cite": "Angleri et al. 2017, Eur J Appl Physiol 117(2):359–369",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "Bisher ohne Studienquelle (R11.4, E2). Aufsteigende Pyramide gegen klassische Sätze (RCT, Angleri 2017): keine grösseren Zuwächse. Stützt «Gesamtvolumen einhalten», nicht eine Überlegenheit. Prüfstatus bleibt DRAFT_UNREVIEWED."
+    },
+    {
+      "nr": 16,
+      "rule_id": "MR_TS26",
+      "field": "evidence_refs",
+      "from": [],
+      "to": [
+        {
+          "doi": "10.1519/JSC.0000000000003964",
+          "cite": "Spiering et al. 2021, J Strength Cond Res 35(5):1449–1458",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "Bisher ohne Studienquelle (R11.4, E2). Erhaltungsdosis (narrative Übersicht): Ausdauer bis 15 Wochen mit 2 Einheiten/Woche oder −33 bis −66 % Umfang; Kraft bis 32 Wochen mit 1 Einheit und 1 Satz — jeweils bei gehaltener Intensität. Für Athleten laut Quelle zu wenig Daten. Prüfstatus bleibt DRAFT_UNREVIEWED."
+    },
+    {
+      "nr": 17,
+      "rule_id": "MR_TS27",
+      "field": "evidence_refs",
+      "from": [],
+      "to": [
+        {
+          "doi": "10.1249/MSS.0b013e318213fefb",
+          "cite": "Garber et al. 2011, Med Sci Sports Exerc 43(7):1334–1359",
+          "fulltext_checked": false
+        },
+        {
+          "doi": "10.1016/j.jshs.2023.06.002",
+          "cite": "Konrad et al. 2024, J Sport Health Sci 13(2):186–194",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "Bisher ohne Studienquelle (R11.4, E2). Beweglichkeit: ACSM 2011 (≥ 2 Tage/Woche, 60 s je Übung); Meta-Analyse zu chronischem Dehnen und Bewegungsumfang (Konrad 2024). Prüfstatus bleibt DRAFT_UNREVIEWED."
+    },
+    {
+      "nr": 18,
+      "rule_id": "MR_TS28",
+      "field": "evidence_refs",
+      "from": [],
+      "to": [
+        {
+          "doi": "10.1007/s40279-021-01637-0",
+          "cite": "Saeterbakken et al. 2022, Sports Med 52(7):1599–1622",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "Bisher ohne Studienquelle (R11.4, E2). Rumpftraining bei jungen und erwachsenen Athleten (Meta-Analyse, Saeterbakken 2022). Dosis der Regel nicht aus der Quelle. Prüfstatus bleibt DRAFT_UNREVIEWED."
+    },
+    {
+      "nr": 19,
+      "rule_id": "MR_TS29",
+      "field": "evidence_refs",
+      "from": [],
+      "to": [
+        {
+          "doi": "10.1016/j.sleh.2014.12.010",
+          "cite": "Hirshkowitz et al. 2015, Sleep Health 1(1):40–43",
+          "fulltext_checked": false
+        },
+        {
+          "doi": "10.1136/bjsports-2017-097608",
+          "cite": "Morton et al. 2018, Br J Sports Med 52(6):376–384",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "Bisher ohne Studienquelle (R11.4, E2). Schlaf 7–9 h für Erwachsene (National Sleep Foundation, Hirshkowitz 2015); Protein: kein weiterer Zuwachs an fettfreier Masse über ~1,6 g/kg/Tag (Meta-Analyse, Morton 2018). Prüfstatus bleibt DRAFT_UNREVIEWED."
+    },
+    {
+      "nr": 20,
+      "rule_id": "MR_K3",
+      "field": "evidence_refs",
+      "from": [],
+      "to": [
+        {
+          "doi": "10.3390/sports11020033",
+          "cite": "Ojeda-Aravena et al. 2023, Sports (Basel) 11(2):33",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "Bisher ohne Studienquelle (R11.4, E2). Plyometrie im Kampfsport (Meta-Analyse, Ojeda-Aravena 2023): 4–12 Wochen, 2–3 Einheiten/Woche, überwiegend männlich und unter 18. Die Regel nennt 1–2 Einheiten/Woche (Abnahmemappe). Prüfstatus bleibt DRAFT_UNREVIEWED."
+    },
+    {
+      "nr": 21,
+      "rule_id": "MR_K8",
+      "field": "evidence_refs",
+      "from": [],
+      "to": [
+        {
+          "doi": "10.1519/JSC.0000000000000798",
+          "cite": "Robineau et al. 2016, J Strength Cond Res 30(3):672–683",
+          "fulltext_checked": false
+        },
+        {
+          "doi": "10.1007/s40279-017-0784-1",
+          "cite": "Eddens et al. 2018, Sports Med 48(1):177–188",
+          "fulltext_checked": false
+        },
+        {
+          "doi": "10.1007/s40279-026-02401-y",
+          "cite": "Held et al. 2026, Sports Med 56(6):1489–1512",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "Bisher ohne Studienquelle (R11.4, E2). Wie MR_H2: Abstand ≥ 6 h (Robineau 2016), Reihenfolge Kraft vor Ausdauer (Eddens 2018; Held 2026 ohne signifikanten Reihenfolgeeffekt). Prüfstatus bleibt DRAFT_UNREVIEWED."
+    },
+    {
+      "nr": 22,
+      "rule_id": "MR_TS13",
+      "field": "evidence_note",
+      "from": "Supersatz-/Dichte-Module: Effizienzgewinn praxisbelegt, keine direkten Trials im MVP-Kontext.",
+      "to": "",
+      "grund": "Der Hinweis «Supersatz-/Dichte-Module …» gehört zu MR_TS15 (Supersätze), nicht zu Drop Sets. Die Quellenlage steht jetzt in den Quellen der Regel."
+    },
+    {
+      "nr": 23,
+      "rule_id": "MR_TS15",
+      "field": "evidence_note",
+      "from": "Cluster-Saetze: Kraft-/Power-Literatur uebertragen auf MVP-Templates.",
+      "to": "Supersatz-/Dichte-Module: Effizienzgewinn praxisbelegt, keine direkten Trials im MVP-Kontext.",
+      "grund": "Der bisherige Hinweis «Cluster-Saetze …» passt zu keiner Regel dieser Liste; der Supersatz-Hinweis stand versehentlich bei MR_TS13."
+    },
+    {
+      "nr": 24,
+      "rule_id": "MR_TS5",
+      "field": "evidence_note",
+      "from": " v4.1: Eigene Grenzen für Deload-Wochen — Volumen 50–70 % der Arbeitswoche, Intensität 50–70 %, RPE ≤ 6; Praxis-Orientierung (GENERAL), an Ermüdungsmarker gekoppelt, kein Pflicht-3:1. v4.1: Eigene Grenzen für Deload-Wochen — Volumen 50–70 % der Arbeitswoche, Intensität 50–70 %, RPE ≤ 6; Praxis-Orientierung (GENERAL), an Ermüdungsmarker gekoppelt, kein Pflicht-3:1.",
+      "to": "v4.1: Eigene Grenzen für Deload-Wochen — Volumen 50–70 % der Arbeitswoche, Intensität 50–70 %, RPE ≤ 6; Praxis-Orientierung (GENERAL), an Ermüdungsmarker gekoppelt, kein Pflicht-3:1.",
+      "grund": "Der Hinweis stand doppelt hintereinander (Kopierfehler im Seed)."
+    },
+    {
+      "nr": 25,
+      "rule_id": "MR_TS1",
+      "field": "evidence_refs",
+      "from": [
+        {
+          "doi": "10.1080/02701367.2004.10609174",
+          "cite": "Rhea & Alderman 2004, Res Q Exerc Sport 75:413–422 (Meta Periodisierung)",
+          "fulltext_checked": true
+        }
+      ],
+      "to": [
+        {
+          "doi": "10.1080/02701367.2004.10609174",
+          "cite": "Rhea & Alderman 2004, Res Q Exerc Sport 75:413–422 (Meta Periodisierung)",
+          "fulltext_checked": true
+        },
+        {
+          "doi": "10.1007/s40279-021-01636-1",
+          "cite": "Moesgaard et al. 2022, Sports Med 52(7):1647–1666",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "Rhea & Alderman 2004 ist nicht volumengleich. Moesgaard 2022 (Meta-Analyse, PMID 35044672): bei gleichem Volumen periodisiert > nicht periodisiert für 1RM, kein Unterschied für Hypertrophie. Die Wochensteigerung der Regel steht in keiner der Quellen. Prüfstatus bleibt DRAFT_UNREVIEWED."
+    },
+    {
+      "nr": 26,
+      "rule_id": "MR_TS3",
+      "field": "evidence_refs",
+      "from": [
+        {
+          "doi": "10.1080/02701367.2004.10609174",
+          "cite": "Rhea & Alderman 2004, Res Q Exerc Sport 75:413–422 (Meta Periodisierung)",
+          "fulltext_checked": true
+        }
+      ],
+      "to": [
+        {
+          "doi": "10.1080/02701367.2004.10609174",
+          "cite": "Rhea & Alderman 2004, Res Q Exerc Sport 75:413–422 (Meta Periodisierung)",
+          "fulltext_checked": true
+        },
+        {
+          "doi": "10.1007/s40279-021-01636-1",
+          "cite": "Moesgaard et al. 2022, Sports Med 52(7):1647–1666",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "Rhea & Alderman 2004 vergleicht keine undulierende mit linearer Periodisierung. Moesgaard 2022 (Meta-Analyse, PMID 35044672): undulierend > linear für 1RM, aber nur bei Trainierten; Hypertrophie ohne Unterschied. Die Prozentbereiche der Regel stehen so nicht in der Quelle. Prüfstatus bleibt DRAFT_UNREVIEWED."
+    },
+    {
+      "nr": 27,
+      "rule_id": "MR_TS21",
+      "field": "evidence_refs",
+      "from": [
+        {
+          "doi": "10.1007/s40279-015-0454-0",
+          "cite": "Scott et al. 2016, Sports Med 46(5):687–698 (RPE-Monitoring)",
+          "fulltext_checked": true
+        }
+      ],
+      "to": [
+        {
+          "doi": "10.1007/s40279-015-0454-0",
+          "cite": "Scott et al. 2016, Sports Med 46(5):687–698 (RPE-Monitoring)",
+          "fulltext_checked": true
+        },
+        {
+          "doi": "10.3389/fphys.2018.00247",
+          "cite": "Helms et al. 2018, Front Physiol 9:247",
+          "fulltext_checked": false
+        },
+        {
+          "doi": "10.1519/JSC.0000000000001049",
+          "cite": "Zourdos et al. 2016, J Strength Cond Res 30(1):267–275",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "Scott 2016 ist eine Übersicht zum Monitoring, keine Studie zur Laststeuerung. Helms 2018 (RCT, n = 21 trainierte Männer, PMID 29628895): RPE-Steuerung und %1RM beide wirksam, kleiner Vorteil für RPE möglich. Zourdos 2016 (PMID 26049792): RIR-basierte RPE-Skala. Prüfstatus bleibt DRAFT_UNREVIEWED."
+    },
+    {
+      "nr": 28,
+      "test_id": "TEST_5K_TT",
+      "field": "typical_error",
+      "from": {
+        "value": "1–2 % der Gesamtzeit",
+        "unit": "CV",
+        "source_ref": {
+          "doi": "10.2165/00007256-200030010-00001",
+          "cite": "Hopkins 2000, Sports Med 30(1):1–15 (Reliabilität/Typical Error)",
+          "fulltext_checked": true
+        },
+        "status": "DRAFT_UNREVIEWED",
+        "note": "Literatur-typische Größenordnung nach Hopkins (2000); labspezifisch zu kalibrieren, bevor die App daraus eine Bewertung ableitet (Regel 7)."
+      },
+      "to": null,
+      "grund": "Prüfbogen M1 (docs/r12/abnahmemappe/messgenauigkeit-belastung.md): Hopkins 2000 ist eine Methodenarbeit; der angezeigte testspezifische Wert steht dort nicht. Bis zur fachlichen Entscheidung ausgeblendet (Regel 6: kein Referenzwert ohne Quelle). Vorschlag für die Wiederaufnahme mit geprüfter Quelle steht im Bogen."
+    },
+    {
+      "nr": 29,
+      "test_id": "TEST_10K_TT",
+      "field": "typical_error",
+      "from": {
+        "value": "1–2 % der Gesamtzeit",
+        "unit": "CV",
+        "source_ref": {
+          "doi": "10.2165/00007256-200030010-00001",
+          "cite": "Hopkins 2000, Sports Med 30(1):1–15 (Reliabilität/Typical Error)",
+          "fulltext_checked": true
+        },
+        "status": "DRAFT_UNREVIEWED",
+        "note": "Literatur-typische Größenordnung nach Hopkins (2000); labspezifisch zu kalibrieren, bevor die App daraus eine Bewertung ableitet (Regel 7)."
+      },
+      "to": null,
+      "grund": "Prüfbogen M1 (docs/r12/abnahmemappe/messgenauigkeit-belastung.md): Hopkins 2000 ist eine Methodenarbeit; der angezeigte testspezifische Wert steht dort nicht. Bis zur fachlichen Entscheidung ausgeblendet (Regel 6: kein Referenzwert ohne Quelle). Vorschlag für die Wiederaufnahme mit geprüfter Quelle steht im Bogen."
+    },
+    {
+      "nr": 30,
+      "test_id": "TEST_5RM_DIRECT",
+      "field": "typical_error",
+      "from": {
+        "value": "2,5–5 kg je Lift",
+        "unit": "absolut",
+        "source_ref": {
+          "doi": "10.2165/00007256-200030010-00001",
+          "cite": "Hopkins 2000, Sports Med 30(1):1–15 (Reliabilität/Typical Error)",
+          "fulltext_checked": true
+        },
+        "status": "DRAFT_UNREVIEWED",
+        "note": "Literatur-typische Größenordnung nach Hopkins (2000); labspezifisch zu kalibrieren, bevor die App daraus eine Bewertung ableitet (Regel 7)."
+      },
+      "to": null,
+      "grund": "Prüfbogen M1 (docs/r12/abnahmemappe/messgenauigkeit-belastung.md): Hopkins 2000 ist eine Methodenarbeit; der angezeigte testspezifische Wert steht dort nicht. Bis zur fachlichen Entscheidung ausgeblendet (Regel 6: kein Referenzwert ohne Quelle). Vorschlag für die Wiederaufnahme mit geprüfter Quelle steht im Bogen."
+    },
+    {
+      "nr": 31,
+      "test_id": "TEST_3RM_DIRECT",
+      "field": "typical_error",
+      "from": {
+        "value": "~2,5 kg",
+        "unit": "absolut",
+        "source_ref": {
+          "doi": "10.2165/00007256-200030010-00001",
+          "cite": "Hopkins 2000, Sports Med 30(1):1–15 (Reliabilität/Typical Error)",
+          "fulltext_checked": true
+        },
+        "status": "DRAFT_UNREVIEWED",
+        "note": "Literatur-typische Größenordnung nach Hopkins (2000); labspezifisch zu kalibrieren, bevor die App daraus eine Bewertung ableitet (Regel 7)."
+      },
+      "to": null,
+      "grund": "Prüfbogen M1 (docs/r12/abnahmemappe/messgenauigkeit-belastung.md): Hopkins 2000 ist eine Methodenarbeit; der angezeigte testspezifische Wert steht dort nicht. Bis zur fachlichen Entscheidung ausgeblendet (Regel 6: kein Referenzwert ohne Quelle). Vorschlag für die Wiederaufnahme mit geprüfter Quelle steht im Bogen."
+    },
+    {
+      "nr": 32,
+      "test_id": "TEST_10RM_DIRECT",
+      "field": "typical_error",
+      "from": {
+        "value": "~5 % der Last",
+        "unit": "CV",
+        "source_ref": {
+          "doi": "10.2165/00007256-200030010-00001",
+          "cite": "Hopkins 2000, Sports Med 30(1):1–15 (Reliabilität/Typical Error)",
+          "fulltext_checked": true
+        },
+        "status": "DRAFT_UNREVIEWED",
+        "note": "Literatur-typische Größenordnung nach Hopkins (2000); labspezifisch zu kalibrieren, bevor die App daraus eine Bewertung ableitet (Regel 7)."
+      },
+      "to": null,
+      "grund": "Prüfbogen M1 (docs/r12/abnahmemappe/messgenauigkeit-belastung.md): Hopkins 2000 ist eine Methodenarbeit; der angezeigte testspezifische Wert steht dort nicht. Bis zur fachlichen Entscheidung ausgeblendet (Regel 6: kein Referenzwert ohne Quelle). Vorschlag für die Wiederaufnahme mit geprüfter Quelle steht im Bogen."
+    },
+    {
+      "nr": 33,
+      "test_id": "TEST_HYROX_HALF_SIM",
+      "field": "typical_error",
+      "from": {
+        "value": "3–5 % der Gesamtzeit (setup-abhängig)",
+        "unit": "CV",
+        "source_ref": {
+          "doi": "10.2165/00007256-200030010-00001",
+          "cite": "Hopkins 2000, Sports Med 30(1):1–15 (Reliabilität/Typical Error)",
+          "fulltext_checked": true
+        },
+        "status": "DRAFT_UNREVIEWED",
+        "note": "Literatur-typische Größenordnung nach Hopkins (2000); labspezifisch zu kalibrieren, bevor die App daraus eine Bewertung ableitet (Regel 7)."
+      },
+      "to": null,
+      "grund": "Prüfbogen M1 (docs/r12/abnahmemappe/messgenauigkeit-belastung.md): Hopkins 2000 ist eine Methodenarbeit; der angezeigte testspezifische Wert steht dort nicht. Bis zur fachlichen Entscheidung ausgeblendet (Regel 6: kein Referenzwert ohne Quelle). Vorschlag für die Wiederaufnahme mit geprüfter Quelle steht im Bogen."
+    },
+    {
+      "nr": 34,
+      "test_id": "TEST_GPP_CIRCUIT",
+      "field": "typical_error",
+      "from": {
+        "value": "3–5 % der Gesamtzeit",
+        "unit": "CV",
+        "source_ref": {
+          "doi": "10.2165/00007256-200030010-00001",
+          "cite": "Hopkins 2000, Sports Med 30(1):1–15 (Reliabilität/Typical Error)",
+          "fulltext_checked": true
+        },
+        "status": "DRAFT_UNREVIEWED",
+        "note": "Literatur-typische Größenordnung nach Hopkins (2000); labspezifisch zu kalibrieren, bevor die App daraus eine Bewertung ableitet (Regel 7)."
+      },
+      "to": null,
+      "grund": "Prüfbogen M1 (docs/r12/abnahmemappe/messgenauigkeit-belastung.md): Hopkins 2000 ist eine Methodenarbeit; der angezeigte testspezifische Wert steht dort nicht. Bis zur fachlichen Entscheidung ausgeblendet (Regel 6: kein Referenzwert ohne Quelle). Vorschlag für die Wiederaufnahme mit geprüfter Quelle steht im Bogen."
+    },
+    {
+      "nr": 35,
+      "test_id": "TEST_OPENER_SIM",
+      "field": "typical_error",
+      "from": {
+        "value": "qualitativ (Versuch ja/nein + RPE ±1)",
+        "unit": "ordinal",
+        "source_ref": {
+          "doi": "10.2165/00007256-200030010-00001",
+          "cite": "Hopkins 2000, Sports Med 30(1):1–15 (Reliabilität/Typical Error)",
+          "fulltext_checked": true
+        },
+        "status": "DRAFT_UNREVIEWED",
+        "note": "Literatur-typische Größenordnung nach Hopkins (2000); labspezifisch zu kalibrieren, bevor die App daraus eine Bewertung ableitet (Regel 7)."
+      },
+      "to": null,
+      "grund": "Prüfbogen M1 (docs/r12/abnahmemappe/messgenauigkeit-belastung.md): Hopkins 2000 ist eine Methodenarbeit; der angezeigte testspezifische Wert steht dort nicht. Bis zur fachlichen Entscheidung ausgeblendet (Regel 6: kein Referenzwert ohne Quelle). Vorschlag für die Wiederaufnahme mit geprüfter Quelle steht im Bogen."
+    },
+    {
+      "nr": 36,
+      "test_id": "TEST_MAX_REPS_KLIMMZUG",
+      "field": "typical_error",
+      "from": {
+        "value": "±1 Wiederholung",
+        "unit": "absolut",
+        "source_ref": {
+          "doi": "10.2165/00007256-200030010-00001",
+          "cite": "Hopkins 2000, Sports Med 30(1):1–15 (Reliabilität/Typical Error)",
+          "fulltext_checked": true
+        },
+        "status": "DRAFT_UNREVIEWED",
+        "note": "Literatur-typische Größenordnung nach Hopkins (2000); labspezifisch zu kalibrieren, bevor die App daraus eine Bewertung ableitet (Regel 7)."
+      },
+      "to": null,
+      "grund": "Prüfbogen M1 (docs/r12/abnahmemappe/messgenauigkeit-belastung.md): Hopkins 2000 ist eine Methodenarbeit; der angezeigte testspezifische Wert steht dort nicht. Bis zur fachlichen Entscheidung ausgeblendet (Regel 6: kein Referenzwert ohne Quelle). Vorschlag für die Wiederaufnahme mit geprüfter Quelle steht im Bogen."
+    },
+    {
+      "nr": 37,
+      "test_id": "TEST_HR_RECOVERY_60S",
+      "field": "typical_error",
+      "from": {
+        "value": "±5 Schläge/min",
+        "unit": "absolut",
+        "source_ref": {
+          "doi": "10.2165/00007256-200030010-00001",
+          "cite": "Hopkins 2000, Sports Med 30(1):1–15 (Reliabilität/Typical Error)",
+          "fulltext_checked": true
+        },
+        "status": "DRAFT_UNREVIEWED",
+        "note": "Literatur-typische Größenordnung nach Hopkins (2000); labspezifisch zu kalibrieren, bevor die App daraus eine Bewertung ableitet (Regel 7)."
+      },
+      "to": null,
+      "grund": "Prüfbogen M1 (docs/r12/abnahmemappe/messgenauigkeit-belastung.md): Hopkins 2000 ist eine Methodenarbeit; der angezeigte testspezifische Wert steht dort nicht. Bis zur fachlichen Entscheidung ausgeblendet (Regel 6: kein Referenzwert ohne Quelle). Vorschlag für die Wiederaufnahme mit geprüfter Quelle steht im Bogen."
+    }
+  ]
+}

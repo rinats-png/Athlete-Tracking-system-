@@ -67,9 +67,11 @@ Vorher/Nachher: `design/redesign/r11/ux/vorher-nachher/`
     /cockpit, /ernaehrung, /fuel, /profil, /tagebuch, /gesundheit und /verlauf/erinnerungen.
   - Stichprobe bei 320 px mit Demodaten, nach vollständigem Laden: Auf /profil, /tagebuch, /fuel
     und /cockpit liegt kein Eingabefeld unter 24 px. Kästchen sitzen in Labels mit 44–102 px Höhe.
-  - Die Feldmeldungen entstehen vermutlich, weil die Abtastung schon nach `domcontentloaded` misst.
-    Das ist nicht belegt und bleibt als kleiner Restpunkt offen. Zu klären ist, ob die Abtastung
-    zu früh misst; das betrifft das Prüfwerkzeug, nicht die App.
+  - **Nachtrag R12.0, Ursache gefunden:** Die Abtastung hat bei Feldern mit `<label for>` nur das Label gemessen,
+    nicht das Feld selbst. Alle Feldmeldungen betreffen 44 px hohe Felder mit 15–19 px hoher Beschriftung.
+    Es waren also Fehlalarme. Die Abtastung wertet jetzt die größere der beiden Flächen.
+  - Die Quellenlinks in den Listen von Fuel waren dagegen wirklich nur 14 px hoch, mit 2 px Abstand.
+    Sie sind jetzt mindestens 24 px hoch, mit Prüffall in `horizontal-overflow.spec.ts`.
 
 ## 4. Erfassen im Training
 

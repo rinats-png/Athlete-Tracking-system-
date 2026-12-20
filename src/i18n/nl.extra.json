@@ -4986,6 +4986,214 @@
     "discarded": "Verworpen: {{early}} valse starts, {{fast}} onder 100 ms, {{slow}} overgeslagen, {{wrong}} fout, {{out}} uitschieters.",
     "noNorms": "Milliseconden op een scherm hangen af van het apparaat (verversingsfrequentie, touch). Daarom geen beoordeling tegen normen en geen vergelijking met andere apparaten; sneller of langzamer alleen boven je eigen meetfout."
   },
+  "jump": {
+    "eyebrow": "Bewegingsanalyse",
+    "title": "Sprong met camera",
+    "intro": "Vluchttijd, spronghoogte, contacttijd en RSI uit een slow-motionvideo – geanalyseerd op je toestel.",
+    "entry": "Sprong met camera",
+    "entrySub": "Experimenteel · slow motion, van opzij gefilmd",
+    "unvalidated": "Experimenteel · niet gevalideerd",
+    "unvalidatedNote": "De waarden komen uit geschatte lichaamspunten en zijn nog niet getoetst aan een contactmat of krachtplatform. Elke waarde staat er met haar band. Niets wordt als testresultaat opgeslagen.",
+    "previewOnly": {
+      "title": "Nog in de proeffase",
+      "body": "De sprongmeting met camera is nog niet getoetst aan een meetapparaat en daarom alleen in de preview zichtbaar."
+    },
+    "test": {
+      "label": "Test",
+      "cmj": "CMJ",
+      "sj": "SJ",
+      "dj": "Drop jump",
+      "rj": "Reeks",
+      "single": "Eén been",
+      "slj": "Verspringen"
+    },
+    "testName": {
+      "cmj": "Countermovement jump",
+      "sj": "Squat jump",
+      "dj": "Drop jump",
+      "rj": "Sprongreeks",
+      "single": "Sprong op één been",
+      "slj": "Verspringen zonder aanloop"
+    },
+    "testHint": {
+      "cmj": "Handen in de zij, stilstaan, snel door de knieën en zonder pauze maximaal springen. Op beide voeten landen, daarna stilstaan.",
+      "sj": "In de hurkzit gaan en stil houden, dan zonder doorveren springen. De app meldt zakken vóór de afzet.",
+      "dj": "Van de box naar voren laten vallen, op beide voeten landen en meteen zo hoog mogelijk afzetten. Boxhoogte hieronder invullen.",
+      "rj": "Meerdere sprongen achter elkaar met kort grondcontact. Alle sprongen in de video tellen mee.",
+      "single": "Op één been staan, de andere voet blijft in de lucht. Voor de zijvergelijking één video per been.",
+      "slj": "Van opzij filmen, telefoon liggend. Voor de afstand twee punten op de grond met bekende afstand aantikken, bijvoorbeeld op een meetlint in het sprongvlak."
+    },
+    "setup": {
+      "title": "Zo film je",
+      "side": "Van opzij, telefoon stil op heuphoogte (statief of neergelegd), hele lichaam met voeten in beeld.",
+      "slow": "Slow motion met 120 of 240 beelden per seconde. Onder 100 beelden per seconde geeft de app geen waarden.",
+      "still": "Voor en na de sprong ongeveer een seconde stilstaan – daaruit bepaalt de app de grond.",
+      "light": "Fel licht, schoenen goed te onderscheiden van de grond, niets voor de voeten."
+    },
+    "slow": {
+      "label": "Slow-motionfactor",
+      "note": "Sommige telefoons slaan slow motion uitgerekt op: 240 beelden per seconde afgespeeld met 30 geeft factor 8. Speelt het bestand op normale snelheid, dan blijft de factor 1. De app controleert de factor aan de vluchtbaan van de heup.",
+      "x": "×{{n}}"
+    },
+    "drop": {
+      "label": "Boxhoogte",
+      "note": "Alleen voor het testprotocol. RSI-waarden van verschillende boxhoogtes zijn niet vergelijkbaar."
+    },
+    "record": "Opnemen",
+    "choose": "Video kiezen",
+    "loading": "Video wordt geopend …",
+    "unreadable": "Deze video kan hier niet worden gelezen. Probeer een ander bestand of een andere browser.",
+    "empty": "Er zijn te weinig beelden uit de video gelezen.",
+    "privacy": "De video blijft op je toestel. Video, lichaamspunten en waarden worden niet opgeslagen.",
+    "analyze": "Analyseren",
+    "again": "Nieuwe video",
+    "cancel": "Annuleren",
+    "progress": {
+      "model": "Posemodel wordt geladen …",
+      "reading": "Beeld voor beeld: {{percent}} %"
+    },
+    "modelError": "Het posemodel kon niet worden geladen. Afzet en landing kun je hieronder met de hand zetten.",
+    "settingsTitle": "Test en slow-motionfactor",
+    "settingsNote": "Een wijziging rekent opnieuw met dezelfde beelden; je correcties beginnen dan opnieuw.",
+    "calib": {
+      "title": "Kalibratie voor de afstand",
+      "note": "Twee punten op de grond in het sprongvlak waarvan je de afstand kent. Hoe verder uit elkaar, hoe nauwkeuriger.",
+      "hint": "Tik punt {{n}} van 2 aan.",
+      "set": "Beide punten gezet.",
+      "meters": "Afstand tussen de punten",
+      "clear": "Punten opnieuw zetten",
+      "missing": "Zonder kalibratie toont de app geen afstand."
+    },
+    "timing": {
+      "title": "Tijdbasis",
+      "note": "Er wordt geteld met de tijdstempels van de beelden zelf, niet met de opgave van het bestand. Elk tijdstip is minstens één beeldinterval onzeker.",
+      "fps": "{{fps}} beelden per echte seconde",
+      "frames": "{{count}} beelden, beeldinterval {{ms}} ms",
+      "file": "Bestand: {{fps}} beelden per seconde ({{ms}} ms), slow-motionfactor {{n}}",
+      "dropped": "Bij het lezen overgeslagen beelden: {{count}}",
+      "truncated": "Gestopt na {{count}} beelden – kies een kortere video.",
+      "issue": {
+        "seek": "Deze browser geeft geen tijdstempels van de beelden. Zonder die geeft de app geen tijden.",
+        "too_few_frames": "Te weinig beelden voor een analyse.",
+        "fps": "Slechts {{fps}} beelden per echte seconde – te grof, er zijn er minstens 100 nodig. Controleer bij slow motion de factor."
+      }
+    },
+    "timebase": {
+      "consistent": "De vluchtbaan van de heup past bij de zwaartekracht – tijdbasis aannemelijk.",
+      "inconsistent": "De vluchtbaan past niet bij de zwaartekracht – waarschijnlijk klopt de slow-motionfactor niet. Waarden achtergehouden.",
+      "suggest": "Opnieuw rekenen met factor {{n}}"
+    },
+    "signals": {
+      "no_person": "Geen persoon herkend. Afzet en landing kun je met de hand zetten.",
+      "no_legs": "Benen en voeten werden niet doorlopend herkend. Afzet en landing kun je met de hand zetten.",
+      "no_stand": "Geen rustige stand gevonden – daaruit komt de grond. Voor en na de sprong stilstaan. Met de hand zetten lukt toch."
+    },
+    "fail": {
+      "no_signals": "Zonder lichaamspunten zijn er geen voorstellen.",
+      "no_flight": "Geen vlucht herkend.",
+      "dj_no_drop": "Geen val van de box herkend. Is de juiste test gekozen?",
+      "too_few_jumps": "Minder dan twee sprongen herkend. Kies voor een enkele sprong CMJ."
+    },
+    "result": {
+      "title": "Meetwaarden",
+      "flightMs": "Vluchttijd",
+      "heightCm": "Spronghoogte",
+      "contactMs": "Contacttijd",
+      "rsi": "RSI",
+      "distance": "Afstand",
+      "count": "Sprongen",
+      "band": "Band {{lo}}–{{hi}}",
+      "best": "Hoogste: sprong {{n}}",
+      "meanNote": "Gemiddelden over alle sprongen met een getoonde waarde; ± is de halve band.",
+      "manual": "Met handmatige correctie · niet gevalideerd",
+      "incomplete": "Afzet en landing zijn nog niet volledig gezet.",
+      "formula": "Hoogte = g · t² / 8 uit de vluchttijd (Bosco e.a. 1983). RSI = hoogte in m / contacttijd in s.",
+      "sljHeight": "Bij verspringen geldt de hoogte uit de vluchttijd niet.",
+      "omit": {
+        "timing": "niet getoond – tijdbasis te grof",
+        "timebase": "achtergehouden – slow-motionfactor controleren",
+        "implausible": "niet getoond – buiten het aannemelijke bereik",
+        "band": "niet getoond – band te breed, meer beelden per seconde nodig"
+      }
+    },
+    "warn": {
+      "several_jumps": "Meerdere vluchten in de video – de langste telt.",
+      "landing_flexed": "Bij de landing stond de heup lager dan bij de afzet. Dan wordt de vluchttijd langer en de hoogte overschat (Linthorne 2001).",
+      "sj_countermovement": "Vóór de afzet zakte de heup – een tegenbeweging, geen zuivere squat jump.",
+      "sj_no_hold": "Geen rustig vasthouden in de hurkzit herkend.",
+      "irregular_frames": "De beeldintervallen schommelen sterk (variabele beeldsnelheid).",
+      "pose_gaps": "In veel beelden werd geen persoon herkend.",
+      "event_gap": "Bij de afzet of de landing ontbreken beelden – de band is daardoor breder.",
+      "single_both_feet": "Bij de afzet stonden beide voeten op de grond.",
+      "floor_from_contact": "Geen rustige stand: de grond is geschat uit de grondcontacten.",
+      "timebase_unchecked": "De tijdbasis kon niet aan de vluchtbaan worden gecontroleerd. Controleer de slow-motionfactor zelf."
+    },
+    "sides": {
+      "title": "Zijvergelijking",
+      "note": "Analyseer per been één video en onthoud de waarde. De waarden blijven alleen tot je deze pagina verlaat. Een verschil telt pas als de banden elkaar niet overlappen.",
+      "leg": "Sprongbeen: {{side}}",
+      "unknown": "Sprongbeen niet duidelijk herkend.",
+      "keep": "Onthouden als {{side}}",
+      "kept": "{{side}}: {{value}} cm (band {{lo}}–{{hi}})",
+      "within": "Het verschil valt binnen de meetfout.",
+      "outside": "{{side}} {{diff}} cm hoger – groter dan de meetfout."
+    },
+    "side": {
+      "L": "links",
+      "R": "rechts"
+    },
+    "feet": {
+      "title": "Linker- en rechtervoet",
+      "note": "Het tijdstip van elke voet afzonderlijk uit de voetpunten. Een verschil telt alleen als het groter is dan de meetfout van beide voeten.",
+      "takeoff": "Afzet: voet {{side}} {{ms}} ms later (meetfout ± {{u}} ms)",
+      "landing": "Landing: voet {{side}} {{ms}} ms later (meetfout ± {{u}} ms)",
+      "takeoffWithin": "Afzet: geen verschil boven de meetfout (± {{u}} ms)",
+      "landingWithin": "Landing: geen verschil boven de meetfout (± {{u}} ms)"
+    },
+    "kin": {
+      "title": "Beweging in beeld",
+      "side": "Kant naar de camera: {{side}}",
+      "note": "Hoeken in het beeld (2D), geen anatomische gewrichtshoeken en geen techniekoordeel. Ze kloppen alleen als loodrecht op de sprongrichting is gefilmd.",
+      "depth": "Bewegingsdiepte",
+      "depthValue": "{{pct}} % van de beenlengte",
+      "knee": "Kleinste kniehoek vóór de afzet",
+      "hip": "Kleinste heuphoek vóór de afzet",
+      "landingKnee": "Kleinste kniehoek na de landing"
+    },
+    "editor": {
+      "title": "Beeld voor beeld",
+      "note": "De voorstellen zijn te overschrijven: gebeurtenis kiezen, beeld zoeken, zetten. Afzet = eerste beeld zonder grondcontact, landing = eerste beeld met grondcontact.",
+      "events": "Gebeurtenissen",
+      "takeoff": "Afzet {{n}}",
+      "landing": "Landing {{n}}",
+      "auto": "voorstel",
+      "manual": "met de hand",
+      "frame": "Beeld {{n}} van {{total}} · {{ms}} ms",
+      "prev": "1 beeld terug",
+      "next": "1 beeld verder",
+      "prev10": "10 beelden terug",
+      "next10": "10 beelden verder",
+      "set": "{{event}} hier zetten",
+      "reset": "Voorstel herstellen",
+      "state": "{{event}}: beeld {{n}}, {{ms}} ms ± {{u}} ms",
+      "order": "Zo klopt de volgorde niet – elke afzet moet vóór zijn landing liggen.",
+      "timeline": "Hoogte van het laagste voetpunt boven de grond; gestippeld de herkenningsdrempel.",
+      "manualMode": "Met de hand zetten",
+      "addJump": "Nog een sprong toevoegen"
+    },
+    "ref": {
+      "title": "Vergelijking met een meetapparaat",
+      "note": "Om de camera te toetsen: dezelfde sprong tegelijk meten met een contactmat of krachtplatform en hier invullen. Er wordt niets verzonden; alleen jij downloadt het protocol.",
+      "device": "Apparaat",
+      "devicePlaceholder": "bijv. contactmat",
+      "flight": "Vluchttijd van het apparaat",
+      "contact": "Contacttijd van het apparaat",
+      "inBand": "De apparaatwaarde ligt binnen de band van de camera (afwijking {{diff}} ms).",
+      "outBand": "De apparaatwaarde ligt buiten de band van de camera (afwijking {{diff}} ms).",
+      "download": "Testprotocol downloaden",
+      "downloadNote": "JSON met tijdbasis, gebeurtenissen, waarden met band, meldingen en apparaatwaarde – geen video, geen lichaamspunten."
+    }
+  },
   "barPath": {
     "eyebrow": "Training",
     "title": "Stangbaan",
@@ -5115,6 +5323,47 @@
       "loss": "Snelheidsverlies −{{percent}} % (±{{band}})",
       "lossNoise": "Snelheidsverlies binnen de meetfout (±{{band}})",
       "velocity": "m/s, niet gecontroleerd: {{values}}"
+    }
+  },
+  "motionModel": {
+    "skipped": "Niet geteld: {{n}} · laatst {{reason}}",
+    "rejected": "past niet bij de oefening ({{feature}})",
+    "unassessable": "niet te beoordelen ({{why}})",
+    "reason": {
+      "view": "verkeerd aanzicht",
+      "occluded": "lichaamspunten bedekt",
+      "lowVisibility": "herkenning onzeker",
+      "fewFrames": "te weinig beelden",
+      "sequence": "verloop onvolledig",
+      "landing": "landing na de sprong"
+    },
+    "req": {
+      "trunkUpright": "bovenlichaam rechtop",
+      "trunkInclined": "bovenlichaam voorovergebogen",
+      "lying": "ruglig",
+      "armAway": "arm weg van de romp",
+      "armAtSide": "bovenarm langs het lichaam",
+      "upperArmBack": "bovenarm naar achteren",
+      "armsStraight": "armen gestrekt",
+      "armsLocked": "armen boven gestrekt",
+      "handRises": "hand gaat omhoog",
+      "handPathLevel": "hand trekt horizontaal",
+      "handsOverhead": "handen boven het hoofd",
+      "handsAtShoulder": "handen op schouderhoogte",
+      "handsAboveShoulders": "handen boven de schouders",
+      "handsLow": "handen laag",
+      "handsAtChest": "handen op borsthoogte",
+      "handsForward": "handen voor",
+      "handsBelowKnee": "handen onder kniehoogte",
+      "bodyRises": "lichaam gaat omhoog",
+      "hipDescends": "heup zakt",
+      "kneeAndHip": "knie en heup buigen samen",
+      "hipDominant": "buiging vanuit de heup",
+      "feetStayDown": "voeten blijven laag",
+      "legsStraight": "benen gestrekt",
+      "kneesBent": "knieën gebogen",
+      "seated": "zithouding",
+      "shouldersElevated": "schouders verhoogd"
     }
   }
 }

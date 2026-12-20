@@ -2,7 +2,15 @@
   "app": {
     "name": "Kydon",
     "tagline": "Prestasjonsdiagnostikk",
-    "fullName": "KYDON – Performance Diagnostics"
+    "fullName": "KYDON – Performance Diagnostics",
+    "routeError": {
+      "title": "Denne delen kan ikke åpnes akkurat nå",
+      "chunk": "En del av appen kunne ikke lastes, vanligvis etter en ny versjon. Last inn på nytt løser det. Lagrede data beholdes.",
+      "offline": "Denne delen finnes ikke på enheten ennå og trenger tilkobling én gang. Måling og alle deler du allerede har åpnet, fungerer fortsatt.",
+      "generic": "Det oppstod en feil her. Lagrede data beholdes.",
+      "reload": "Last inn på nytt",
+      "home": "Til startsiden"
+    }
   },
   "nav": {
     "primary": "Hovednavigasjon",
@@ -1458,6 +1466,8 @@
     "backToSignIn": "Tilbake til innlogging",
     "forgotPassword": "Glemt passordet?",
     "resetSent": "Finnes det en konto for den adressen, er en melding på vei.",
+    "resetNeedsEmail": "Skriv først inn e-postadressen din over — det er dit lenken til et nytt passord sendes.",
+    "resetTooMany": "Det er nettopp bedt om for mange lenker. Vent litt og prøv igjen.",
     "working": "Et øyeblikk …",
     "error": {
       "invalid_credentials": "E-post eller passord stemmer ikke.",

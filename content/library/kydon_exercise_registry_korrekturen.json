@@ -774,6 +774,118 @@
       "replace": "zu lange Intervalle (> 6 s – aerob statt maximal)",
       "with": "zu lange Versuche (> 6 s – Ermüdung statt Maximalkraft)",
       "reason": "Ein isometrischer Maximalversuch über 6 s wird nicht «aerob»; was nachlässt, ist die Maximalkraft durch Ermüdung. Die 6 s stehen bereits in der Ausführung (3–6 s)."
+    },
+    {
+      "exercise_id": "EX_BW_034_LIEGESTUTZ",
+      "field": "transfer",
+      "replace": "[Kotarsky et al., J Exerc Sci Fit](https://doi.org/10.1016/j.jesf.2018.03.002)",
+      "with": "[Kotarsky et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000002345)",
+      "reason": "R12.15: Der Link führte zu Sum et al. 2018 (Fragebogen zur körperlichen Bildung). Die Kotarsky-Studie (Liegestütz-Progression, Bankdrück-1RM) ist Kotarsky et al. 2018, J Strength Cond Res 32(3):651–659, PMID 29466268."
+    },
+    {
+      "exercise_id": "EX_BW_042_NORDIC_HAMSTRING_CURL",
+      "field": "transfer",
+      "replace": "[Nunes et al., J Sport Health Sci](https://doi.org/10.1016/j.jshs.2024.03.005)",
+      "with": "[Nunes et al., Healthcare](https://doi.org/10.3390/healthcare12151462)",
+      "reason": "R12.15: Der Link führte zu einem Kommentar über Blutflussrestriktion (Clarkson et al. 2024). Die zitierten Aussagen (bis 51 % weniger Verletzungen, 48 Wdh/Woche Erhaltung) stehen im Umbrella-Review Nunes et al. 2024, Healthcare 12(15):1462, PMID 39120165."
+    },
+    {
+      "exercise_id": "EX_BW_049_SEITSTUTZ",
+      "field": "transfer",
+      "replace": "[Rodríguez-Perea et al., Healthcare](https://pmc.ncbi.nlm.nih.gov/articles/PMC10588579/)",
+      "with": "[Rodríguez-Perea et al., Biol Sport](https://pmc.ncbi.nlm.nih.gov/articles/PMC10588579/)",
+      "reason": "R12.15: Zeitschrift falsch benannt: Rodríguez-Perea et al. 2023 erschien in Biol Sport 40(4):975–992 (PMID 37867742), nicht in Healthcare."
+    },
+    {
+      "exercise_id": "EX_CORE_107_UNTERARMSTUTZ",
+      "field": "transfer",
+      "replace": "[Rodríguez-Perea et al., Healthcare](https://pmc.ncbi.nlm.nih.gov/articles/PMC10588579/)",
+      "with": "[Rodríguez-Perea et al., Biol Sport](https://pmc.ncbi.nlm.nih.gov/articles/PMC10588579/)",
+      "reason": "R12.15: Wie bei EX_BW_049: Zeitschrift ist Biol Sport (PMID 37867742)."
+    },
+    {
+      "exercise_id": "EX_KB_078_KETTLEBELL_SWING",
+      "field": "transfer",
+      "replace": "[Falatic et al., SJSU](https://scholarworks.sjsu.edu/etd_theses/4542/)",
+      "with": "[Falatic et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000000845)",
+      "reason": "R12.15: Der Link führte zu einer fachfremden Abschlussarbeit (Bibliothekswesen). Die 15:15-Snatch-Studie (≈ 6 % VO2max bei Fussballerinnen) ist Falatic et al. 2015, J Strength Cond Res 29(7):1943–1947, PMID 26102260."
+    },
+    {
+      "exercise_id": "EX_KB_079_KETTLEBELL_SNATCH",
+      "field": "transfer",
+      "replace": "[Falatic et al., SJSU](https://scholarworks.sjsu.edu/etd_theses/4542/)",
+      "with": "[Falatic et al., J Strength Cond Res](https://doi.org/10.1519/JSC.0000000000000845)",
+      "reason": "R12.15: Wie bei EX_KB_078 (PMID 26102260)."
+    },
+    {
+      "exercise_id": "EX_SPD_091_REAKTIVE_AGILITAT",
+      "field": "transfer",
+      "replace": "[Nimphius et al., SciOpen](https://www.sciopen.com/article/10.1007/s42978-025-00333-z)",
+      "with": "[Carvajal-Espinoza et al., J Sci Sport Exerc](https://doi.org/10.1007/s42978-025-00333-z)",
+      "reason": "R12.15: Autor falsch: Die verlinkte Meta-Analyse (r = 0,46 zwischen Richtungswechsel und Agilität) ist Carvajal-Espinoza, Talpey & Salazar-Rojas 2025, J Sci Sport Exerc 7(3):253–264 (Crossref)."
+    },
+    {
+      "exercise_id": "EX_MOB_097_WORLD_S_GREATEST_STRETCH",
+      "field": "transfer",
+      "replace": "[Konrad et al., J Sport Health Sci](https://doi.org/10.1016/j.jshs.2023.10.003)",
+      "with": "[Behm et al., Appl Physiol Nutr Metab](https://doi.org/10.1139/apnm-2015-0235)",
+      "reason": "R12.15: Der Link führte zu einer Schlaganfallstudie (Farrell et al. 2024). Die Aussage betrifft die AKUTE Wirkung im Aufwärmen; Konrad et al. 2024 (J Sport Health Sci) untersucht die chronische. Die akute Wirkung (Bewegungsumfang, dynamisches Dehnen, langes statisches Dehnen) belegt die systematische Übersicht Behm et al. 2016, Appl Physiol Nutr Metab 41(1):1–11, PMID 26642915."
+    },
+    {
+      "exercise_id": "EX_MOB_098_TIEFE_HOCKEN_HALTEPOSITION",
+      "field": "transfer",
+      "replace": "[Konrad et al., J Sport Health Sci](https://doi.org/10.1016/j.jshs.2023.10.003)",
+      "with": "[Konrad et al., J Sport Health Sci](https://doi.org/10.1016/j.jshs.2023.06.002)",
+      "reason": "R12.15: Der Link führte zu einer Schlaganfallstudie. Gemeint ist Konrad et al. 2024, J Sport Health Sci 13(2):186–194 (chronisches Dehnen und Bewegungsumfang), PMID 37301370."
+    },
+    {
+      "exercise_id": "EX_MOB_102_COUCH_STRETCH",
+      "field": "transfer",
+      "replace": "[Konrad et al., J Sport Health Sci](https://doi.org/10.1016/j.jshs.2023.10.003)",
+      "with": "[Konrad et al., J Sport Health Sci](https://doi.org/10.1016/j.jshs.2023.06.002)",
+      "reason": "R12.15: Wie bei EX_MOB_098 (PMID 37301370)."
+    },
+    {
+      "exercise_id": "EX_STR_BAR_001_KNIEBEUGE",
+      "field": "transfer",
+      "replace": "[Seitz et al., Sports Med](https://doi.org/10.1007/s40279-014-0159-6)",
+      "with": "[Seitz et al., Sports Med](https://doi.org/10.1007/s40279-014-0227-1)",
+      "reason": "R12.15: DOI existiert nicht (doi.org 404). Die zitierte Korrelation r = −0,77 steht in Seitz et al. 2014, Sports Med 44(12):1693–1702, PMID 25059334."
+    },
+    {
+      "exercise_id": "EX_STR_BAR_003_KREUZHEBEN",
+      "field": "transfer",
+      "replace": "[Thiele et al., J Sports Sci](https://doi.org/10.1080/02640414.2020.1800927)",
+      "with": "[Thiele et al., J Sports Sci](https://doi.org/10.1080/02640414.2020.1745502)",
+      "reason": "R12.15: DOI existiert nicht (doi.org 404). Thiele et al. 2020, J Sports Sci 38(10):1186–1195, PMID 32216524 (Meta-Analyse Krafttraining bei Ruderern). Sie zeigt Trainingseffekte, keine Korrelationen — die Formulierung prüft die Abnahme."
+    },
+    {
+      "exercise_id": "EX_STR_BAR_005_BANKDRUCKEN",
+      "field": "transfer",
+      "replace": "[Kikuchi & Nakazato, J Sports Med Phys Fitness](https://pubmed.ncbi.nlm.nih.gov/28614062/)",
+      "with": "[Kikuchi & Nakazato, J Exerc Sci Fit](https://doi.org/10.1016/j.jesf.2017.06.003)",
+      "reason": "R12.15: PMID 28614062 ist in PubMed nicht vorhanden. Die Studie (Liegestütz mit ~40 % 1RM ≈ Bankdrücken bei Hypertrophie und Kraft) ist Kikuchi & Nakazato 2017, J Exerc Sci Fit 15(1):37–42, PMID 29541130."
+    },
+    {
+      "exercise_id": "EX_STR_BAR_009_SUMO_KREUZHEBEN",
+      "field": "transfer",
+      "replace": "[Harøy et al., Br J Sports Med](https://doi.org/10.1136/bjsports-2018-099661)",
+      "with": "[Harøy et al., Br J Sports Med](https://doi.org/10.1136/bjsports-2017-098937)",
+      "reason": "R12.15: DOI existiert nicht (doi.org 404). Harøy et al. 2019, Br J Sports Med 53(3):150–157, PMID 29891614 (Cluster-RCT, Adduktorenprogramm)."
+    },
+    {
+      "exercise_id": "EX_CORE_112_COPENHAGEN_ADDUKTION",
+      "field": "transfer",
+      "replace": "[Harøy et al., Br J Sports Med](https://doi.org/10.1136/bjsports-2018-099661)",
+      "with": "[Harøy et al., Br J Sports Med](https://doi.org/10.1136/bjsports-2017-098937)",
+      "reason": "R12.15: Wie bei EX_STR_BAR_009; die 41 % stehen dort (OR 0,59; PMID 29891614)."
+    },
+    {
+      "exercise_id": "EX_CORE_112_COPENHAGEN_ADDUKTION",
+      "field": "transfer",
+      "replace": "; [Critical Appraisal, PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC12363431/)",
+      "with": "",
+      "reason": "R12.15: Die verlinkte Arbeit (Quintana-Cepedal et al. 2025, Scand J Med Sci Sports, PMID 40827942) ist in PubMed als zurückgezogen markiert. Der Link entfällt; ob die Einschränkung stehen bleibt und welche Quelle sie trägt, entscheidet die Abnahme."
     }
   ]
 }

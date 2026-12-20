@@ -7,7 +7,6 @@
 "xzkvc3": "Primary: pectoralis major, triceps, anterior deltoids. Secondary: trunk stabilisers (plank component), serratus anterior.",
 "oyj69w": "Strength endurance/maximal strength (progressive), trunk stiffness, horizontal pressing strength.",
 "1kly6zj": "Combat sports (boxing, MMA, judo), tactical (pull-up/push-up tests), HYROX, team sports, swimming (dryland), bodybuilding/fitness (foundation), athletics.",
-"1hwnmgx": "With matched muscle activation, push-ups and the bench press produce comparable strength and muscle gains (Calatayud et al., J Strength Cond Res); progressive calisthenics push-up programmes increase bench press 1RM similarly to classic bench pressing (Kotarsky et al., J Exerc Sci Fit). The built-in plank component provides an additional trunk training stimulus – time-efficient for sports with a limited strength budget.",
 "1oflysr": "Hang from the bar, grip approx. 1.5× shoulder width, arms straight, shoulder blades active (no passive hanging).",
 "is4fl8": "Pull the chin over the bar: depress the shoulder blades first, then drive the elbows down and back.",
 "aplgja": "Return under control to full extension (dead hang on each rep for strength goals).",
@@ -79,7 +78,6 @@
 "1cszjr6": "Primary: hamstrings (eccentric, esp. biceps femoris long head). Secondary: calves, glutes (isometric), lower back.",
 "10qgknz": "Eccentric hamstring maximal strength, injury prevention (fascicle-length adaptation), sprint-specific robustness.",
 "t4624w": "Athletics (sprints), team sports (football, rugby – high hamstring risk), American football, handball, running (sprint/hurdles), skiing.",
-"v0afny": "The single exercise with the strongest evidence for hamstring injury prevention: meta-analyses show approx. 49–51 % risk reduction with programmes including Nordic curls (Al Attar et al., Sports Med, van Dyk et al., Br J Sports Med). The mechanism: eccentric loading lengthens the muscle fascicles and increases strength at long muscle lengths – exactly the range in which sprint injuries occur in the late swing phase; as few as ~48 repetitions/week maintain the effect (Nunes et al., J Sport Health Sci).",
 "1ld407a": "Rear foot placed on a bench/box behind the body, front foot far enough forward that the knee stays over the heel at the bottom.",
 "1uy3zvu": "Lower vertically until the front thigh is roughly parallel.",
 "x95nlg": "Press up through the front leg, upper body upright to slightly inclined.",
@@ -142,7 +140,6 @@
 "fd3saf": "Primary: obliques, quadratus lumborum, gluteus medius (isometric). Secondary: shoulder stabilisers, adductors (lower side).",
 "1cw4hjc": "Lateral trunk stiffness (anti-lateral flexion), isometric hip abductor work, shoulder support strength.",
 "y2xc4t": "Running, team sports, combat sports, cycling, rowing, swimming, athletics – practically all sports (prevention building block).",
-"po469q": "Lateral trunk stiffness limits pelvic drop in the single-leg stance phase (Trendelenburg control) and stabilises the trunk under one-sided forces (cutting, single-arm pulling). Core-training meta-analyses show the largest effects precisely for balance and stability parameters (Rodríguez-Perea et al., Healthcare); the side plank is their minimal-dose entry point.",
 "2boeh": "All-fours position, knees hovering approx. 2–3 cm above the floor, hands under the shoulders.",
 "1r5zxxf": "Move the diagonally opposite hand/foot forward in small steps, back stays flat (“glass of water on the back”).",
 "s6bd9q": "Even tempo, short steps, calm breathing.",
@@ -160,5 +157,8 @@
 "1b8cumk": "Primary: erector spinae, glutes. Secondary: hamstrings, posterior deltoids/rhomboids (with arm raise), multifidi.",
 "fdr79p": "Isometric/dynamic back-extensor strength endurance, postural muscles, posterior-chain balancing work.",
 "13ymmms": "Running, cycling (counterwork to the aero position), rowing, swimming, skiing, tactical, recreational/desk-bound athletes.",
-"euw1z5": "Anteriorly dominant training programmes (sitting, cycling in flexion, pressing exercises) call for dosed counter-training of back-extensor endurance. Isometric back-extensor capacity (Sørensen test level) correlates inversely with rates of lower-back complaints; as a floor-based, load-free exercise it can be fitted in and dosed anywhere."
+"euw1z5": "Anteriorly dominant training programmes (sitting, cycling in flexion, pressing exercises) call for dosed counter-training of back-extensor endurance. Isometric back-extensor capacity (Sørensen test level) correlates inversely with rates of lower-back complaints; as a floor-based, load-free exercise it can be fitted in and dosed anywhere.",
+"9lzfl": "With matched muscle activation, push-ups and the bench press produce comparable strength and muscle gains (Calatayud et al., J Strength Cond Res); progressive calisthenics push-up programmes increase bench press 1RM similarly to classic bench pressing (Kotarsky et al., J Strength Cond Res). The built-in plank component provides an additional trunk training stimulus – time-efficient for sports with a limited strength budget.",
+"12v4oh2": "The single exercise with the strongest evidence for hamstring injury prevention: meta-analyses show approx. 49–51 % risk reduction with programmes including Nordic curls (Al Attar et al., Sports Med, van Dyk et al., Br J Sports Med). The mechanism: eccentric loading lengthens the muscle fascicles and increases strength at long muscle lengths – exactly the range in which sprint injuries occur in the late swing phase; as few as ~48 repetitions/week maintain the effect (Nunes et al., Healthcare).",
+"bp0xtz": "Lateral trunk stiffness limits pelvic drop in the single-leg stance phase (Trendelenburg control) and stabilises the trunk under one-sided forces (cutting, single-arm pulling). Core-training meta-analyses show the largest effects precisely for balance and stability parameters (Rodríguez-Perea et al., Biol Sport); the side plank is their minimal-dose entry point."
 }

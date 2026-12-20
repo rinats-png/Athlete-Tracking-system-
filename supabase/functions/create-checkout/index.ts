@@ -17,7 +17,7 @@
 
 // @ts-expect-error — Deno-Modulauflösung; diese Datei läuft nicht im Browser-Bau.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { allowedOrigins, checkoutConflict, corsFor, customerFields, priceEnvName, productOf, RUNNING_STATUSES, stripePost } from '../_shared/stripe.ts'
+import { allowedOrigins, checkoutConflict, corsFor, customerFields, founderCouponFields, priceEnvName, productOf, RUNNING_STATUSES, stripePost } from '../_shared/stripe.ts'
 
 // @ts-expect-error — Deno steht nur zur Laufzeit der Edge Function bereit.
 const env = (key: string): string => Deno.env.get(key) ?? ''
@@ -121,8 +121,7 @@ Deno.serve(async (req: Request) => {
   // er aufgebraucht, lehnt Stripe die Kasse ab — dann ein zweiter Versuch
   // ohne ihn, statt dem Trainer eine Fehlermeldung für ein abgelaufenes
   // Angebot zu zeigen.
-  const founder = env('STRIPE_COUPON_FOUNDER')
-  const withFounder = founder && choice.product.startsWith('coach_') ? { ...fields, 'discounts[0][coupon]': founder } : null
+  const withFounder = founderCouponFields(fields, choice.product, env('STRIPE_COUPON_FOUNDER'))
 
   let res = await stripePost('checkout/sessions', secretKey, withFounder ?? fields)
   if (withFounder && !res.ok) res = await stripePost('checkout/sessions', secretKey, fields)

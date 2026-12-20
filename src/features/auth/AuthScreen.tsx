@@ -268,12 +268,20 @@ function SignInPane({ onDone }: { onDone: (account: Account) => void }) {
           size="sm"
           variant="ghost"
           className="w-full justify-center"
+          disabled={busy}
           onClick={async () => {
             setError(null)
+            setNotice(null)
             // Immer dieselbe Antwort, ob es das Konto gibt oder nicht: sonst
             // liesse sich über dieses Formular herausfinden, wer registriert ist.
-            await requestPasswordReset(email)
-            setNotice(t('auth.resetSent'))
+            // Unterschieden wird nur, was nichts über ein Konto sagt (R12.1a).
+            setBusy(true)
+            const outcome = await requestPasswordReset(email)
+            setBusy(false)
+            if (outcome.ok) setNotice(t('auth.resetSent'))
+            else if (outcome.reason === 'invalid_email') setError(t('auth.resetNeedsEmail'))
+            else if (outcome.reason === 'too_many_requests') setError(t('auth.resetTooMany'))
+            else setError(message(outcome.reason))
           }}
         >
           {t('auth.forgotPassword')}

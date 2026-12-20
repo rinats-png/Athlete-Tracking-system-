@@ -1,0 +1,265 @@
+/**
+ * Beobachtbare Merkmale je Kamerabild (R12.2, Bewegungsmodelle).
+ *
+ * Aus den 33 Körperpunkten der Pose-Erkennung (MediaPipe, Koordinaten 0..1,
+ * y wächst nach unten) werden je Bild wenige, körpergrößenunabhängige Werte
+ * gerechnet: Gelenkwinkel, Lage von Körperpunkten zueinander in Rumpflängen,
+ * Abstände im Verhältnis zur Schulter- bzw. Hüftbreite. Daraus prüft
+ * `evaluate.ts` je Wiederholung, ob die Bewegung zur gewählten Übung passt.
+ *
+ * MASSSTAB: die Rumpflänge (Schultermitte–Hüftmitte im Bild). Sie ist im
+ * Stehen, Sitzen und Liegen dieselbe Strecke am Körper, anders als die
+ * Körperhöhe im Bild. Werte in Rumpflängen sind Bildverhältnisse, keine
+ * Körpermaße; sie hängen von der Kameraperspektive ab (Neigung, Abstand).
+ *
+ * KEINE NORM: Ein Signal ist ein Messwert im Bild. Was eine Übung verlangt,
+ * steht in `models.ts` (mit Begründung je Schwelle).
+ *
+ * Rein: kein React, keine Kamera, keine Uhr.
+ */
+import { POSE_INDEX, type BodyPoint } from '@/data/cameraExercises'
+
+export interface PosePoint {
+  x: number
+  y: number
+  visibility?: number
+}
+
+/** Unter dieser Sichtbarkeit gilt ein Punkt als nicht erkannt (wie im Zähler). */
+export const SIGNAL_MIN_VISIBILITY = 0.5
+
+/**
+ * Die Signale. Winkel in Grad (Bildwinkel, nicht anatomisch), Lagen in
+ * Rumpflängen (+ = höher bzw. weiter), Verhältnisse ohne Einheit.
+ */
+export type SignalId =
+  /** Kniewinkel Hüfte–Knie–Knöchel (180 = gestreckt). */
+  | 'knee'
+  /** Hüftwinkel Schulter–Hüfte–Knie (180 = gestreckt). */
+  | 'hip'
+  /** Ellbogenwinkel Schulter–Ellbogen–Hand. */
+  | 'elbow'
+  /** Schulterwinkel Hüfte–Schulter–Ellbogen (0 = Oberarm am Rumpf). */
+  | 'shoulder'
+  /** Neigung des Rumpfs Hüfte→Schulter gegen die Waagerechte (90 = aufrecht, 0 = waagerecht, < 0 Schulter tiefer als Hüfte). */
+  | 'trunk'
+  /** Hand über (+) oder unter (−) der Schulter derselben Seite, Rumpflängen. */
+  | 'wristHeight'
+  /** Höhere der beiden Hände über der Schulter ihrer Seite (einarmige Übungen), Rumpflängen. */
+  | 'wristHeightMax'
+  /** Hand (Mitte beider) über (+) der Nase, Rumpflängen. */
+  | 'wristOverNose'
+  /** Hand über (+) dem Knie derselben Seite, Rumpflängen. */
+  | 'wristOverKnee'
+  /** Hüfte über (+) dem Knie derselben Seite, Rumpflängen. */
+  | 'hipOverKnee'
+  /** Kniebeugung / Hüftbeugung ((180 − Knie) / (180 − Hüfte)); fehlt, solange die Hüfte kaum gebeugt ist. */
+  | 'kneeHipRatio'
+  /** Schultermitte über (+) der Knöchelmitte, Rumpflängen. */
+  | 'shoulderOverAnkle'
+  /** Abstand der Hände / Schulterbreite (nur von vorn messbar). */
+  | 'wristSpread'
+  /** Abstand der Füße / Hüftbreite (nur von vorn messbar). */
+  | 'ankleSpread'
+  /** Höhe der Hüftmitte im Bild (−y), nur als Weg relativ zur Ausgangsstellung. */
+  | 'hipLevel'
+  /** Höhe der Schultermitte im Bild (−y), nur als Weg relativ zur Ausgangsstellung. */
+  | 'shoulderLevel'
+  /** Höhe des tieferen Fußes im Bild (−y), nur als Weg relativ zur Ausgangsstellung. */
+  | 'lowFootLevel'
+
+/** Signale, die eine absolute Bildhöhe sind: nur als Weg relativ zur Ausgangsstellung auswertbar (geteilt durch deren Rumpflänge). */
+export const LEVEL_SIGNALS: ReadonlySet<SignalId> = new Set<SignalId>(['hipLevel', 'shoulderLevel', 'lowFootLevel'])
+
+/** Welche Körperpunkte ein Signal braucht (für Aufstellhilfe und Sichtbarkeit). */
+export const SIGNAL_POINTS: Record<SignalId, readonly BodyPoint[]> = {
+  knee: ['hip', 'knee', 'ankle'],
+  hip: ['shoulder', 'hip', 'knee'],
+  elbow: ['shoulder', 'elbow', 'wrist'],
+  shoulder: ['hip', 'shoulder', 'elbow'],
+  trunk: ['hip', 'shoulder'],
+  wristHeight: ['wrist', 'shoulder', 'hip'],
+  wristHeightMax: ['wrist', 'shoulder', 'hip'],
+  wristOverNose: ['wrist', 'nose', 'shoulder', 'hip'],
+  wristOverKnee: ['wrist', 'knee', 'shoulder', 'hip'],
+  hipOverKnee: ['hip', 'knee', 'shoulder'],
+  kneeHipRatio: ['shoulder', 'hip', 'knee', 'ankle'],
+  shoulderOverAnkle: ['shoulder', 'ankle', 'hip'],
+  wristSpread: ['wrist', 'shoulder'],
+  ankleSpread: ['ankle', 'hip'],
+  hipLevel: ['hip', 'shoulder'],
+  shoulderLevel: ['shoulder', 'hip'],
+  lowFootLevel: ['ankle', 'shoulder', 'hip'],
+}
+
+export type Signals = Partial<Record<SignalId, number>>
+export type FrameView = 'side' | 'front' | 'unclear'
+
+/** Was je Bild gemessen wurde: Signale, Rumpflänge (Maßstab), Ansicht. */
+export interface FrameSignals {
+  values: Signals
+  /** Rumpflänge im Bild (Seitenverhältnis berücksichtigt); null, wenn Schulter oder Hüfte fehlt. */
+  torso: number | null
+  view: FrameView
+}
+
+const ok = (p: PosePoint | undefined): p is PosePoint =>
+  p != null && Number.isFinite(p.x) && Number.isFinite(p.y) && (p.visibility ?? 1) >= SIGNAL_MIN_VISIBILITY
+
+function angleAt(a: PosePoint, b: PosePoint, c: PosePoint, aspect: number): number {
+  const v1x = (a.x - b.x) * aspect
+  const v1y = a.y - b.y
+  const v2x = (c.x - b.x) * aspect
+  const v2y = c.y - b.y
+  const n = Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y)
+  if (n === 0) return 180
+  const cos = Math.min(1, Math.max(-1, (v1x * v2x + v1y * v2y) / n))
+  return (Math.acos(cos) * 180) / Math.PI
+}
+
+/** Schwellen der Ansicht wie im Zähler (`repCounter.estimateView`): Schulterbreite gegen Rumpflänge. */
+const FRONT_MIN = 0.5
+const SIDE_MAX = 0.3
+
+/**
+ * Unter dieser Hüftbeugung (Grad) wird `kneeHipRatio` nicht gerechnet: die
+ * Division durch einen fast verschwindenden Wert wäre Rauschen.
+ */
+const RATIO_MIN_HIP_FLEX = 15
+
+/**
+ * Alle Signale eines Bildes. `side` ist die Seite, auf der der Zähler den
+ * Winkel misst (0 links, 1 rechts); Signale einer Seite nehmen diese und nur
+ * dann die andere, wenn dort Punkte fehlen. `aspect` = Breite/Höhe des Bildes.
+ */
+export function frameSignals(lm: readonly PosePoint[] | null, side: 0 | 1, aspect = 1): FrameSignals {
+  const values: Signals = {}
+  if (!lm) return { values, torso: null, view: 'unclear' }
+  const at = (p: BodyPoint, s: 0 | 1): PosePoint | undefined => {
+    const q = lm[POSE_INDEX[p][s]]
+    return ok(q) ? q : undefined
+  }
+  const midOf = (p: BodyPoint): PosePoint | undefined => {
+    const a = at(p, 0)
+    const b = at(p, 1)
+    if (a && b) return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }
+    return a ?? b
+  }
+  const dist = (a: PosePoint, b: PosePoint) => Math.hypot((a.x - b.x) * aspect, a.y - b.y)
+  const set = (id: SignalId, v: number | null | undefined) => {
+    if (v != null && Number.isFinite(v)) values[id] = v
+  }
+
+  const sMid = midOf('shoulder')
+  const hMid = midOf('hip')
+  const torsoLen = sMid && hMid ? dist(sMid, hMid) : 0
+  const T = torsoLen > 1e-6 ? torsoLen : null
+
+  // Ansicht wie im Zähler: breite Schultern = von vorn, übereinander = seitlich.
+  const ls = at('shoulder', 0)
+  const rs = at('shoulder', 1)
+  const lh = at('hip', 0)
+  const rh = at('hip', 1)
+  let view: FrameView = 'unclear'
+  if (ls && rs && lh && rh && T) {
+    const r = dist(ls, rs) / T
+    view = r >= FRONT_MIN ? 'front' : r <= SIDE_MAX ? 'side' : 'unclear'
+  }
+
+  // Seitengebundene Signale: zuerst die Zählseite, sonst die andere.
+  const order: (0 | 1)[] = side === 0 ? [0, 1] : [1, 0]
+  const firstSide = (f: (s: 0 | 1) => number | null): number | null => {
+    for (const s of order) {
+      const v = f(s)
+      if (v != null) return v
+    }
+    return null
+  }
+  const joint = (a: BodyPoint, b: BodyPoint, c: BodyPoint) =>
+    firstSide((s) => {
+      const pa = at(a, s)
+      const pb = at(b, s)
+      const pc = at(c, s)
+      return pa && pb && pc ? angleAt(pa, pb, pc, aspect) : null
+    })
+
+  set('knee', joint('hip', 'knee', 'ankle'))
+  set('hip', joint('shoulder', 'hip', 'knee'))
+  set('elbow', joint('shoulder', 'elbow', 'wrist'))
+  set('shoulder', joint('hip', 'shoulder', 'elbow'))
+  set(
+    'trunk',
+    firstSide((s) => {
+      const h = at('hip', s)
+      const sh = at('shoulder', s)
+      return h && sh ? (Math.atan2(h.y - sh.y, Math.abs((sh.x - h.x) * aspect)) * 180) / Math.PI : null
+    }),
+  )
+  set(
+    'kneeHipRatio',
+    firstSide((s) => {
+      const sh = at('shoulder', s)
+      const h = at('hip', s)
+      const k = at('knee', s)
+      const a = at('ankle', s)
+      if (!sh || !h || !k || !a) return null
+      const hipFlex = 180 - angleAt(sh, h, k, aspect)
+      return hipFlex < RATIO_MIN_HIP_FLEX ? null : (180 - angleAt(h, k, a, aspect)) / hipFlex
+    }),
+  )
+  if (T) {
+    const above = (p: BodyPoint, ref: BodyPoint) =>
+      firstSide((s) => {
+        const a = at(p, s)
+        const b = at(ref, s)
+        return a && b ? (b.y - a.y) / T : null
+      })
+    set('wristHeight', above('wrist', 'shoulder'))
+    const hs: number[] = []
+    for (const s of [0, 1] as const) {
+      const w = at('wrist', s)
+      const sh = at('shoulder', s)
+      if (w && sh) hs.push((sh.y - w.y) / T)
+    }
+    if (hs.length) set('wristHeightMax', Math.max(...hs))
+    const nose = at('nose', 0)
+    const wMid = midOf('wrist')
+    if (nose && wMid) set('wristOverNose', (nose.y - wMid.y) / T)
+    set('wristOverKnee', above('wrist', 'knee'))
+    set('hipOverKnee', above('hip', 'knee'))
+    const aMid = midOf('ankle')
+    if (sMid && aMid) set('shoulderOverAnkle', (aMid.y - sMid.y) / T)
+    // Abstände quer zur Kamera: nur von vorn, seitlich liegen die Seiten übereinander.
+    if (view === 'front') {
+      const lw = at('wrist', 0)
+      const rw = at('wrist', 1)
+      if (lw && rw && ls && rs) {
+        const sw = Math.abs((ls.x - rs.x) * aspect)
+        if (sw > 1e-6) set('wristSpread', Math.abs((lw.x - rw.x) * aspect) / sw)
+      }
+      const la = at('ankle', 0)
+      const ra = at('ankle', 1)
+      if (la && ra && lh && rh) {
+        const hw = Math.abs((lh.x - rh.x) * aspect)
+        if (hw > 1e-6) set('ankleSpread', Math.abs((la.x - ra.x) * aspect) / hw)
+      }
+    }
+    if (hMid) set('hipLevel', -hMid.y)
+    if (sMid) set('shoulderLevel', -sMid.y)
+    const feet = [at('ankle', 0), at('ankle', 1)].filter((p): p is PosePoint => p != null)
+    if (feet.length) set('lowFootLevel', -Math.max(...feet.map((p) => p.y)))
+  }
+
+  return { values, torso: T, view }
+}
+
+/** Mittlere Sichtbarkeit der genannten Punkte (je Punkt die besser sichtbare Seite); null ohne Punkte. */
+export function pointsVisibility(lm: readonly PosePoint[] | null, points: readonly BodyPoint[]): number | null {
+  if (!lm || points.length === 0) return null
+  let sum = 0
+  for (const p of points) {
+    const [l, r] = POSE_INDEX[p]
+    sum += Math.max(lm[l]?.visibility ?? 0, lm[r]?.visibility ?? 0)
+  }
+  return sum / points.length
+}

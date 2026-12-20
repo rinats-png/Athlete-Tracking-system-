@@ -87,6 +87,31 @@ export function DiaryScreen() {
 
   const patch = (p: Parameters<typeof saveDiaryEntry>[1]) => saveDiaryEntry(day, p)
 
+  // Gewicht und Schlaf: ein Wert ausserhalb der angegebenen Grenzen wird
+  // markiert und NICHT gespeichert (R12.1b). Vorher landeten 30 h Schlaf oder
+  // 500 kg im Tagebuch, obwohl das Feld «0 – 24 h» ankündigte — und flossen in
+  // die Mittelwerte; das Schema (max 24) lehnt sie beim Abgleich ab.
+  const [rejected, setRejected] = useState<Record<string, number>>({})
+  const rangedPatch = (field: 'weightKg' | 'sleepHours', v: number | null, min: number, max: number) => {
+    const key = `${day}:${field}`
+    if (v != null && (v < min || v > max)) {
+      setRejected((r) => ({ ...r, [key]: v }))
+      return
+    }
+    setRejected(({ [key]: _gone, ...r }) => r)
+    patch({ [field]: v })
+  }
+  const rangeIssues = (field: 'weightKg' | 'sleepHours', min: number, max: number, unit: string) => {
+    const v = rejected[`${day}:${field}`]
+    if (v == null) return []
+    return [{
+      field,
+      severity: 'error' as const,
+      messageKey: v < min ? 'validation.min' : 'validation.max',
+      values: (v < min ? { min, unit } : { max, unit }) as Record<string, string | number>,
+    }]
+  }
+
   const addSession = () => {
     if (rpe == null) return
     const session: StoredDiarySession = { id: newId(), kind, durationMin, rpe, note: '', ...(canFuel ? fuel : {}) }
@@ -165,7 +190,8 @@ export function DiaryScreen() {
               label={t('diary.fields.weightKg')}
               unit="kg"
               value={entry?.weightKg ?? null}
-              onChange={(v) => patch({ weightKg: v })}
+              onChange={(v) => rangedPatch('weightKg', v, 20, 400)}
+              issues={rangeIssues('weightKg', 20, 400, 'kg')}
               min={20}
               max={400}
               step={0.1}
@@ -174,7 +200,8 @@ export function DiaryScreen() {
               label={t('diary.fields.sleepHours')}
               unit="h"
               value={entry?.sleepHours ?? null}
-              onChange={(v) => patch({ sleepHours: v })}
+              onChange={(v) => rangedPatch('sleepHours', v, 0, 24)}
+              issues={rangeIssues('sleepHours', 0, 24, 'h')}
               min={0}
               max={24}
               step={0.25}
