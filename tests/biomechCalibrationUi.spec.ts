@@ -81,3 +81,42 @@ test('Kalibrierung bleibt nach dem Neuladen (Ablage aus R12.9); Löschen je Ansi
   })
   expect(stored).toEqual(['cal-front-1'])
 })
+
+test('Kalibrierung liest Kamerabilder über den Bild-Rückruf und meldet ihn beim Verlassen ab (R12.R)', async ({ page }) => {
+  test.setTimeout(90_000)
+  // Zählt angemeldete und abgemeldete Bild-Rückrufe des Videos.
+  await page.addInitScript(() => {
+    const proto = HTMLVideoElement.prototype
+    const req = proto.requestVideoFrameCallback
+    const cancel = proto.cancelVideoFrameCallback
+    if (!req || !cancel) return
+    const w = window as unknown as { __vfc: { requested: number; fired: number; cancelled: number } }
+    w.__vfc = { requested: 0, fired: 0, cancelled: 0 }
+    proto.requestVideoFrameCallback = function (cb) {
+      w.__vfc.requested++
+      return req.call(this, (now, meta) => {
+        w.__vfc.fired++
+        cb(now, meta)
+      })
+    }
+    proto.cancelVideoFrameCallback = function (h) {
+      w.__vfc.cancelled++
+      return cancel.call(this, h)
+    }
+  })
+  await openDemo(page)
+  await page.goto('/plan/kamera/kalibrierung', { waitUntil: 'domcontentloaded' })
+  await page.getByTestId('calib-start').click()
+  await expect(page.getByTestId('calib-stand')).toBeVisible({ timeout: 60_000 })
+  // Chromium kennt den Bild-Rückruf; ohne ihn liefe der Bildschirm über requestAnimationFrame.
+  expect(await page.evaluate(() => 'requestVideoFrameCallback' in HTMLVideoElement.prototype)).toBe(true)
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __vfc: { fired: number } }).__vfc.fired), { timeout: 10_000 }).toBeGreaterThan(5)
+  await page.getByTestId('calib-close').click()
+  await expect(page.locator('video')).toHaveCount(0)
+  const c = await page.evaluate(() => (window as unknown as { __vfc: { requested: number; fired: number; cancelled: number } }).__vfc)
+  // Jeder angemeldete Rückruf ist entweder eingetroffen oder abgemeldet; danach läuft keiner mehr.
+  expect(c.requested - c.fired - c.cancelled).toBeLessThanOrEqual(0)
+  await page.waitForTimeout(500)
+  const after = await page.evaluate(() => (window as unknown as { __vfc: { requested: number } }).__vfc.requested)
+  expect(after).toBe(c.requested)
+})
