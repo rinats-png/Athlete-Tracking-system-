@@ -99,7 +99,7 @@ hole() { # <url> <ziel> <sha256|erst>
   if ! echo "$sha  $ziel.teil" | sha256sum -c --status; then rm -f "$ziel.teil"; kydon_fehler "Prüfsumme falsch: $url"; exit 1; fi
   mv "$ziel.teil" "$ziel"; kydon_log "geladen und geprüft: $(basename "$ziel")"
 }
-# Liste aus dem Katalog: url|ziel|sha|art (art: datei | zip:<onnx-sha>)
+# Liste aus dem Katalog: url|ziel|sha|art (art: datei | zip:<onnx-sha> | tflite:<tflite-sha>)
 liste() {
   python3 - "$MV/modelle/katalog.json" "$MV/altpose/gewichte.json" "$MOD" "$MIT_GROSS" <<'PY'
 import json, sys
@@ -114,6 +114,9 @@ for m in kat['modelle']:
     elif i == 'rtmpose-t-halpe26':
         d = m['dateien'][0]; z = d['url'].rsplit('/', 1)[1]
         print(f"{d['url']}|{mod}/rtmlib/zip/{z}|{d['zipSha256']}|zip:{d['sha256']}")
+    elif i == 'litehrnet-18-coco':
+        d = m['dateien'][0]; z = d['url'].rsplit('/', 1)[1]
+        print(f"{d['url']}|{mod}/litehrnet/zip/{z}|{d['zipSha256']}|tflite:{d['sha256']}")
     elif i == 'rtmpose-l-halpe26' and gross:
         d = m['dateien'][0]; z = d['url'].rsplit('/', 1)[1]
         print(f"{d['url']}|{mod}/rtmlib/zip/{z}|erst|zip:")
@@ -135,7 +138,17 @@ entpacke() { # <zip> <onnx-sha|leer>: nur end2end.onnx und JSON nach rtmlib/onnx
 while IFS='|' read -r URL ZIEL SHA ART; do
   [ -n "$URL" ] || continue
   hole "$URL" "$ZIEL" "$SHA"
-  case "$ART" in zip:*) entpacke "$ZIEL" "${ART#zip:}" ;; esac
+  case "$ART" in
+    zip:*) entpacke "$ZIEL" "${ART#zip:}" ;;
+    tflite:*) # nur die .tflite-Datei aus dem Zip (LiteHRNet, Qualcomm AI Hub), Prüfsumme danach
+      t="$(dirname "$(dirname "$ZIEL")")/litehrnet.tflite"
+      if ! { [ -f "$t" ] && echo "${ART#tflite:}  $t" | sha256sum -c --status 2>/dev/null; }; then
+        kydon_lauf unzip -o -j -q "$ZIEL" "*.tflite" -d "$(dirname "$t")"
+        if [ "$KYDON_DRY_RUN" != "1" ]; then
+          echo "${ART#tflite:}  $t" | sha256sum -c --status || { kydon_fehler "TFLite-Prüfsumme falsch: $t"; rm -f "$t"; exit 1; }
+        fi
+      fi ;;
+  esac
 done < <(liste)
 for v in lite full; do
   [ -f "$REPO/public/models/pose_landmarker_$v.task" ] && kydon_log "MediaPipe $v aus public/models (im Repo)" || kydon_warn "public/models/pose_landmarker_$v.task fehlt"

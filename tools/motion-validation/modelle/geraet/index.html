@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="kydon-benchmark" content="KYDON_MODELLE_GERAET" />
+    <title>KYDON Modellmessung am Gerät</title>
+    <style>
+      :root { color-scheme: light dark; --rand: #8888; }
+      body { font: 15px/1.4 system-ui, sans-serif; margin: 0 16px 24px; background: Canvas; color: CanvasText; }
+      h1 { font-size: 18px; margin: 12px 0 4px; }
+      p.hinweis { font-size: 13px; opacity: .8; margin: 0 0 12px; }
+      fieldset { border: 1px solid var(--rand); border-radius: 8px; margin: 0 0 12px; }
+      label { display: inline-flex; gap: 4px; align-items: center; margin: 2px 10px 2px 0; }
+      button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--rand); }
+      .medien { display: flex; gap: 8px; flex-wrap: wrap; }
+      video, canvas { width: 160px; max-width: 45vw; border: 1px solid var(--rand); border-radius: 6px; }
+      table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 12px 0; }
+      th, td { border-bottom: 1px solid var(--rand); padding: 4px 6px; text-align: right; }
+      th:first-child, td:first-child { text-align: left; }
+      pre { white-space: pre-wrap; font-size: 11px; max-height: 40vh; overflow: auto; border: 1px solid var(--rand); padding: 6px; }
+    </style>
+  </head>
+  <body>
+    <h1>Modellmessung am Gerät</h1>
+    <p class="hinweis">Nur Prüfstand (R13.20-H), nie im Produktionsbau. Bilder bleiben im Gerät; gespeichert werden nur Zeiten und Speicherwerte.</p>
+    <fieldset>
+      <legend>Modelle</legend>
+      <div id="modelle"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Lauf</legend>
+      <label>Rechenweg <select id="delegate"><option>GPU</option><option>CPU</option><option value="beide">beide</option></select></label>
+      <label>Quelle <select id="quelle"><option value="kamera">Kamera</option><option value="figur">künstliche Figur</option></select></label>
+      <label>Bilder je Modell <input id="bilder" type="number" value="300" min="30" max="20000" step="10" style="width:6em" /></label>
+      <label>Ziel-Bildrate <select id="ziel"><option value="0">so schnell wie möglich</option><option value="30">30/s</option><option value="20">20/s</option><option value="15">15/s</option></select></label>
+    </fieldset>
+    <button id="start">Messen</button>
+    <span id="stand"></span>
+    <div class="medien"><video id="video" muted playsinline></video><canvas id="figur" width="320" height="240"></canvas></div>
+    <table id="tabelle"></table>
+    <pre id="json"></pre>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

@@ -174,6 +174,64 @@ def gleichheit(a, b, ds, videos, ordner_b=None):
     return {'videos': n, 'max_abweichung_normiert': mx}
 
 
+def kombiniere(pose, grund, fluss, regel):
+    """K1 «min» und K2 «ersatz» (fluss.py); rein."""
+    if regel == 'min':
+        return min(pose, fluss)
+    if regel == 'ersatz':
+        pose_fehlt = pose == 0 and (grund is None or grund.startswith('Pose') or grund == 'kein Bewegungskandidat')
+        return fluss if pose_fehlt else pose
+    raise ValueError(regel)
+
+
+def fluss_auswertung(Z, ds, probe, personen):
+    """Posen allein, Fluss allein, K1, K2 – real (Stichprobe ∪ Kontrollvideos) und künstlich verändert."""
+    import fluss as F
+    kon_datei = g.ERGEBNISSE / ds / 'optflow' / '_kontrollen.json'
+    if not kon_datei.exists():
+        return {}
+    kon = {v['id']: v for v in json.loads(kon_datei.read_text())['videos']}
+    id_von = {e['sha256']: e['id'] for e in g.entwicklung(g.manifest(ds))}
+    aus = {'hinweis': 'künstlich veränderte Kontrollen getrennt von realen Aufnahmen lesen; Fluss = Median der drei Flusssignale (R13-X1)', 'real': {}, 'veraendert': {}}
+    # real: Stichprobe, Fluss aus optflow/<hash>.json
+    a_quelle = {'mediapipe-lite': ('mediapipe-lite', 'mp'), 'rtmpose-m': ('rtmpose-m-halpe26', 'schwelle'),
+                'movenet-lightning': ('movenet-lightning', 'schwelle'), 'movenet-thunder': ('movenet-thunder', 'schwelle')}
+    for modell, (q, art) in a_quelle.items():
+        werte = Z.get(q, {}).get(art, {})
+        zeilen = []
+        for sha in probe:
+            f = g.ERGEBNISSE / ds / 'optflow' / f'{sha}.json'
+            if sha not in werte or not f.exists():
+                continue
+            fl = json.loads(f.read_text())['zyklen']
+            w = werte[sha]
+            zeilen.append((w['wdh'], fl, kombiniere(w['wdh'], w['grund'], fl, 'min'), kombiniere(w['wdh'], w['grund'], fl, 'ersatz')))
+        if zeilen:
+            n = len(zeilen)
+            aus['real'][modell] = {'n': n, **{name: {'exakt': sum(1 for z in zeilen if z[i] == 1), 'ci': wilson(sum(1 for z in zeilen if z[i] == 1), n)}
+                                              for i, name in enumerate(['posen', 'fluss', 'K1_min', 'K2_ersatz'])}}
+    for modell in F.quellen(ds):
+        je = {}
+        for art in F.VERAENDERUNGEN:
+            werte = Z.get(f'kontrolle-{modell}-{art}', {}).get('mp', {})
+            zeilen = []
+            for sha, w in werte.items():
+                k = kon.get(id_von.get(sha))
+                if not k:
+                    continue
+                fl = k[art][0]
+                zeilen.append((w['wdh'], fl, kombiniere(w['wdh'], w['grund'], fl, 'min'), kombiniere(w['wdh'], w['grund'], fl, 'ersatz')))
+            if not zeilen:
+                continue
+            soll, n = F.ERWARTET[art], len(zeilen)
+            je[art] = {'erwartet': soll, 'n': n, **{name: {'richtig': sum(1 for z in zeilen if z[i] == soll),
+                                                           'verteilung': dict(Counter(str(z[i]) for z in zeilen))}
+                                                    for i, name in enumerate(['posen', 'fluss', 'K1_min', 'K2_ersatz'])}}
+        if je:
+            aus['veraendert'][modell] = je
+    return aus
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--datensatz', default='mydeadlift')
@@ -196,7 +254,9 @@ def main():
         return {art: Z[q][art] for art in Z[q]}
 
     zeilen = []
-    lite = Z.get('mediapipe-lite', {}).get('mp', {})
+    # Paarbezug MediaPipe lite: eigener Lauf (r13-20h); solange er fehlt, der R13-P-Lauf (gleiches Modell, gleiche Seite)
+    lite = Z.get('mediapipe-lite', {}).get('mp') or Z.get('mediapipe-lite-r13p', {}).get('mp', {})
+    detail['paarbezug_lite'] = 'mediapipe-lite (r13-20h)' if Z.get('mediapipe-lite', {}).get('mp') else 'mediapipe-lite-r13p (R13-P-Zwischenspeicher)'
     for mid, m in kat.items():
         if m['status'] != 'ausgefuehrt':
             continue
@@ -236,6 +296,14 @@ def main():
             vids = [v for v in alle if v in werte]
             kz = kennzahlen(werte, vids, personen)
             detail['modelle'].setdefault(q, {'zaehlung': {}})['zaehlung'][art] = kz
+            # dieselben Läufe auf der Stichprobe (gepaart mit den Einzelmodellen)
+            vp = [v for v in probe if v in werte]
+            kp = kennzahlen(werte, vp, personen)
+            gem = [v for v in vp if v in lite]
+            b = sum(1 for v in gem if lite[v]['wdh'] == 1 and werte[v]['wdh'] != 1)
+            c = sum(1 for v in gem if lite[v]['wdh'] != 1 and werte[v]['wdh'] == 1)
+            kp['gegen_lite'] = {'n': len(gem), 'nur_lite_richtig': b, 'nur_dieses_richtig': c, 'mcnemar_p': mcnemar(b, c)}
+            detail['modelle'][q].setdefault('stichprobe', {})[art] = kp
 
     # Wiederholbarkeit: gleicher Code, gleiches Modell, zweiter Lauf
     detail['wiederholbarkeit'] = {
@@ -278,6 +346,8 @@ def main():
         if mid not in kat or not e.get('laufzeit'):
             continue
         art = 'mp' if 'mp' in e['zaehlung'] else 'schwelle'
+        if art not in e['zaehlung']:
+            continue  # Punkte da, Zählung noch nicht
         acc = {30: e['zaehlung'][art]['exakt_anteil']}
         for fps in h.E_FPS:
             v = detail['geraete'].get(f"E-{mid.replace('-halpe26', '')}-{fps}fps")
@@ -316,6 +386,8 @@ def main():
             'rechenzeit_s_je_minute_satz': round(L['ms_mittel'] * 30 * 60 / 1000, 0),
             'puffer_mb_je_minute': {'30 fps, 480×848 I420': round(30 * 60 * 480 * 848 * 1.5 / 1e6), '10 fps, Ausschnitt 256×256 RGB': round(10 * 60 * 256 * 256 * 3 / 1e6)}}
 
+    detail['fluss'] = fluss_auswertung(Z, ds, probe, personen)
+
     # ---------------------------------------------------------------- Ausgabe
     (g.AUS / 'bericht-detail.json').write_text(json.dumps(detail, indent=1, ensure_ascii=False))
     metriken = ['exakt_anteil', 'ci_unten', 'ci_oben', 'ms_bild', 'ms_bild_p95', 'lade_ms', 'groesse_mb', 'knie_abstand_rumpf', 'kosten_relativ_lite', 'mcnemar_p_gegen_lite']
@@ -325,7 +397,7 @@ def main():
         'hinweis': 'Rechenzeiten: geteilter Container (4 Kerne, wechselnde Fremdlast), MediaPipe im Browser (WASM, CPU), andere nativ (LiteRT/ONNX Runtime) – Laufzeiten nicht direkt vergleichbar und nicht auf Telefone übertragbar. Je Video genau 1 Wiederholung (Datensatzaufbau). Wärme/Akku nur über Rechenzeit geschätzt.',
         'metriken': metriken, 'eintraege': zeilen,
         'geraeteklassen': {k: {'zulaessig': v['beste_zulaessig'], 'alle': v['beste_alle']} for k, v in wahl.items()},
-        'nachtraeglich': detail['nachtraeglich'], 'wiederholbarkeit': detail['wiederholbarkeit'],
+        'nachtraeglich': detail['nachtraeglich'], 'fluss': detail['fluss'], 'wiederholbarkeit': detail['wiederholbarkeit'],
         'vollauf131': {q: detail['modelle'][q]['zaehlung'] for q in ('mediapipe-lite-r13p', 'rtmpose-m-r13x1') if q in detail['modelle']},
     }
     (REPO / 'docs' / 'r13' / 'r13-20-modelle.json').write_text(json.dumps(oeffentlich, indent=1, ensure_ascii=False) + '\n')
@@ -336,6 +408,8 @@ def main():
         if not e:
             continue
         art = 'mp' if 'mp' in e['zaehlung'] else 'schwelle'
+        if art not in e['zaehlung']:
+            continue
         kz = e['zaehlung'][art]
         zeile = [kz['null'], kz['exakt'], kz['mehr']]
         (berichte / f'r13-20-modelle-matrix-{mid}.json').write_text(json.dumps({

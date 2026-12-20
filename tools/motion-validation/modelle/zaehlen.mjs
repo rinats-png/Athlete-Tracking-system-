@@ -13,6 +13,7 @@
  *   <r13-20h>/punkte/mediapipe-<v>/<ds>/<hash>.json   MediaPipe-Punkte (Benchmark-Seite, Sichtbarkeit wie in der App)
  *   <r13-20h>/punkte/<modell>/<hash>.json             andere Modelle, schon im MediaPipe-33-Format
  *   <r13-20h>/hybrid/<variante>/<hash>.json           simulierte Hybride (hybride.py), Sichtbarkeit schon auf MP-Skala
+ *   <r13-20h>/kontrolle/<modell>-<art>/<hash>.json    künstlich veränderte Punktfolgen (fluss.py), MP-Skala
  *   _ergebnisse/<ds>/<hash>.json                      MediaPipe lite, alle 131 (R13-P) – Quelle «mediapipe-lite-r13p»
  *   _ergebnisse/<ds>/altpose/rtmpose-m-halpe26/       RTMPose-m, alle 131 (R13-X1) – Quelle «rtmpose-m-r13x1»
  *
@@ -29,27 +30,21 @@ import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { SCHWELLE, sichtbarkeit } from './schnittstelle.mjs'
 
 const hier = path.dirname(fileURLToPath(import.meta.url))
 const mv = path.resolve(hier, '..')
 const wurzel = path.resolve(mv, '../..')
 const DATEN = process.env.KYDON_DATEN ?? '/home/user/kydon-daten'
 const AUS = path.join(DATEN, '_ergebnisse', 'r13-20h')
-export const SCHWELLE = 0.3
+export { SCHWELLE }
 
-/** Varianten der Sichtbarkeit für Fremdmodelle (rein, für Prüffälle exportiert). */
+/** Varianten der Sichtbarkeit für Fremdmodelle (rein, für Prüffälle exportiert); Umrechnung in schnittstelle.mjs. */
 export function variante(bilder, art) {
   return bilder.map((b) => ({
     ms: b.ms,
     ausgelassen: b.ausgelassen,
-    raw: b.raw && art === 'mp'
-      ? b.raw
-      : b.raw
-      ? b.raw.map(([x, y, z, v]) => {
-          const s = art === 'schwelle' ? (v >= SCHWELLE ? 1 : 0) : v
-          return [x, y, z, s, s]
-        })
-      : null,
+    raw: sichtbarkeit(b.raw, art),
     welt: art === 'mp' ? (b.welt ?? null) : null,
     aspect: b.aspect,
     luma: art === 'mp' ? (b.luma ?? null) : null,
@@ -72,6 +67,8 @@ export function quellen(ds = 'mydeadlift', daten = DATEN) {
   }
   const hyb = path.join(aus, 'hybrid')
   if (existsSync(hyb)) for (const h of readdirSync(hyb).sort()) liste.push({ id: `hybrid-${h}`, ordner: path.join(hyb, h), dateien: hashes(path.join(hyb, h)), varianten: ['mp'] })
+  const kon = path.join(aus, 'kontrolle')
+  if (existsSync(kon)) for (const k of readdirSync(kon).sort()) liste.push({ id: `kontrolle-${k}`, ordner: path.join(kon, k), dateien: hashes(path.join(kon, k)), varianten: ['mp'] })
   const r13p = path.join(daten, '_ergebnisse', ds)
   liste.push({ id: 'mediapipe-lite-r13p', ordner: r13p, dateien: hashes(r13p), varianten: ['mp'] })
   const x1 = path.join(daten, '_ergebnisse', ds, 'altpose', 'rtmpose-m-halpe26')

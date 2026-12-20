@@ -68,7 +68,7 @@ export function zusatzModell(name) {
   return path.join(process.env.KYDON_DATEN ?? '/home/user/kydon-daten', '_modelle', 'mediapipe', name)
 }
 
-function zusatzModelle() {
+export function zusatzModelle() {
   return {
     name: 'kydon-benchmark-zusatzmodelle',
     configureServer(server) {

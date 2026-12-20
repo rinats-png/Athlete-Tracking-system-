@@ -39,7 +39,8 @@
     "motion:fiftyone": "bash scripts/r13/fiftyone.sh",
     "motion:werkzeuge": "bash scripts/r13/werkzeuge-pruefen.sh",
     "motion:modelle": "node tools/motion-validation/modelle/modelle.mjs",
-    "motion:modelle:pruefen": "node --test tools/motion-validation/modelle/modelle.test.mjs"
+    "motion:modelle:pruefen": "node --test tools/motion-validation/modelle/modelle.test.mjs",
+    "motion:modelle:geraet": "node tools/motion-validation/modelle/geraet.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.8",

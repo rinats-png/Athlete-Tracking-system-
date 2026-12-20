@@ -13,6 +13,8 @@ import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { plan, PY_MODELLE, SCHRITTE } from './modelle.mjs'
 import { SCHWELLE, variante } from './zaehlen.mjs'
+import { adapter, appBild, nachMp33, pruefeKatalog, voll } from './schnittstelle.mjs'
+import { argumente as geraetArgumente, konfig as geraetKonfig, pruefeErgebnis } from './geraet.mjs'
 
 const hier = path.dirname(fileURLToPath(import.meta.url))
 const wurzel = path.resolve(hier, '../../..')
@@ -57,10 +59,10 @@ test('Ablauf: jede Posenerkennung hinter der gemeinsamen Rechensperre, Auswertun
     assert.match(x[1], /_rechenlauf\.lock$/)
   }
   const rest = b.filter((x) => !erkennung.includes(x))
-  assert.deepEqual(rest.map((x) => path.basename(x.find((s) => /\.(py|mjs)$/.test(s)))), ['hybride.py', 'zaehlen.mjs', 'bericht.py'])
+  assert.deepEqual(rest.map((x) => path.basename(x.find((s) => /\.(py|mjs)$/.test(s)))), ['hybride.py', 'fluss.py', 'zaehlen.mjs', 'bericht.py'])
   assert.ok(b.every((x) => !x.includes('--endtest')), 'nie die Testgruppe')
   assert.throws(() => plan({ schritt: 'loeschen' }, { py: 'py', gruppen: [null] }))
-  assert.deepEqual(SCHRITTE, ['erkennen', 'mediapipe', 'hybride', 'zaehlen', 'bericht'])
+  assert.deepEqual(SCHRITTE, ['erkennen', 'mediapipe', 'hybride', 'fluss', 'zaehlen', 'bericht'])
   const heavy = plan({ schritt: 'mediapipe', mp: 'heavy' }, { py: 'py', gruppen: [null] })[0]
   assert.ok(heavy.includes('heavy') && heavy.some((s) => s.includes('r13-20h/punkte/mediapipe-heavy')))
 })
@@ -77,6 +79,56 @@ test('Sichtbarkeit: Fremdmodelle roh/schwelle, MediaPipe unverändert', () => {
   assert.deepEqual(m.raw, bild.raw)
   assert.deepEqual(m.welt, bild.welt)
   assert.equal(variante([{ ...bild, raw: null }], 'schwelle')[0].raw, null)
+})
+
+test('Schnittstelle: jedes ausgeführte Modell hat genau einen Adapter, kein Adapter für nur dokumentierte', () => {
+  assert.deepEqual(pruefeKatalog(katalog), [])
+  assert.throws(() => adapter('yolo-pose-ultralytics'), /Kein Adapter/)
+  const kaputt = { modelle: [{ id: 'movenet-lightning', status: 'nur_dokumentiert', schema: 'coco17' }] }
+  assert.ok(pruefeKatalog(kaputt).some((f) => f.includes('nur dokumentiertes')))
+})
+
+test('Schnittstelle: Zuordnung JS = altpose/punktzuordnung.py (Punkt für Punkt)', (t) => {
+  const kp = Array.from({ length: 26 }, (_, i) => [10 + i * 7.5, 300 - i * 3.25])
+  const sc = Array.from({ length: 26 }, (_, i) => ((i * 37) % 100) / 80) // teils > 1 → wird begrenzt
+  const py = spawnSync('python3', ['-I', '-c', `import sys, json; sys.path.insert(0, ${JSON.stringify(path.join(hier, '..', 'altpose'))}); from punktzuordnung import nach_mp33; d = json.load(sys.stdin); print(json.dumps([nach_mp33(d['kp'], d['sc'], 640, 480, s) for s in ('coco17', 'halpe26')]))`], { input: JSON.stringify({ kp, sc }), encoding: 'utf8' })
+  if (py.status !== 0) return t.skip(`python3 nicht verfügbar: ${py.stderr}`)
+  const [coco, halpe] = JSON.parse(py.stdout)
+  const nah = (a, b) => a.every((p, i) => p.every((v, j) => Math.abs(v - b[i][j]) < 1e-12))
+  assert.ok(nah(nachMp33(kp, sc, 640, 480, 'coco17'), coco))
+  assert.ok(nah(nachMp33(kp, sc, 640, 480, 'halpe26'), halpe))
+})
+
+test('Schnittstelle: MoveNet-Ausschnitt und MediaPipe-Durchreichung', () => {
+  // MoveNet: (y, x) im Ausschnitt → Bildanteile; ganzes Bild 640×480 gepolstert auf 640×640
+  const roh = Array.from({ length: 17 }, () => [0.5, 0.5, 0.9])
+  const b = appBild('movenet-thunder', roh, { ms: 0, breite: 640, hoehe: 480 })
+  assert.deepEqual(voll(640, 480), [0, -80, 640])
+  assert.deepEqual(b.raw[25], [0.5, 0.5, 0, 1, 1]) // Knie, Variante «schwelle»
+  assert.deepEqual(b.raw[1], [0, 0, 0, 0, 0]) // Auge innen: kein Gegenstück
+  const r2 = appBild('movenet-thunder', roh, { ms: 0, breite: 640, hoehe: 480, ausschnitt: [100, 50, 200], art: 'roh' })
+  assert.deepEqual(r2.raw[11], [200 / 640, 150 / 480, 0, 0.9, 0.9])
+  // MediaPipe: Tasks-Objekte → Felder, Sichtbarkeit unverändert
+  const mp = Array.from({ length: 33 }, (_, i) => ({ x: i / 33, y: 0.5, z: 0.1, visibility: 0.42, presence: 0.9 }))
+  const m = appBild('mediapipe-lite', mp, { ms: 5, breite: 640, hoehe: 480 })
+  assert.deepEqual(m.raw[3], [3 / 33, 0.5, 0.1, 0.42, 0.9])
+})
+
+test('Gerätemessung: Optionen, Annahme nur von Messwerten, Seite außerhalb des App-Baus', () => {
+  assert.equal(geraetArgumente([]).port, 4173)
+  assert.equal(geraetArgumente(['--port', '4180', '--selbsttest']).selbsttest, true)
+  assert.throws(() => geraetArgumente(['--port', '80']))
+  assert.throws(() => pruefeErgebnis(JSON.stringify({ format: 'anders', eintraege: [] })))
+  assert.throws(() => pruefeErgebnis('x'.repeat(2_000_001)))
+  const { datei } = pruefeErgebnis(JSON.stringify({ format: 'kydon.modelle.geraet.v1', eintraege: [] }))
+  assert.match(datei, /^geraet-[0-9TZ-]+-[0-9a-f]{8}\.json$/)
+  const k = geraetKonfig(4173, '/tmp/x')
+  assert.equal(k.configFile, false)
+  assert.equal(k.server.host, '127.0.0.1')
+  assert.ok(k.root.endsWith(path.join('modelle', 'geraet')))
+  // Die App importiert nichts aus tools/ (die Prüfseite kann nie in den Produktionsbau geraten)
+  const g = spawnSync('grep', ['-rlE', "from ['\"][./]*tools/", path.join(wurzel, 'src')], { encoding: 'utf8' })
+  assert.equal(g.stdout.trim(), '')
 })
 
 test('Lenovo-Skripte: Syntax und Trockenlauf ohne Abruf', () => {

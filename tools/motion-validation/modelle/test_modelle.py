@@ -144,6 +144,28 @@ class Statistik(unittest.TestCase):
         self.assertEqual(b.mcnemar(3, 3), 1.0)
 
 
+class Fluss(unittest.TestCase):
+    def test_kombination(self):
+        self.assertEqual(b.kombiniere(1, None, 0, 'min'), 0)       # keine Bildbewegung → keine Zählung
+        self.assertEqual(b.kombiniere(2, None, 2, 'min'), 2)
+        self.assertEqual(b.kombiniere(0, 'Pose: occluded', 1, 'ersatz'), 1)
+        self.assertEqual(b.kombiniere(0, 'kein Bewegungskandidat', 1, 'ersatz'), 1)
+        self.assertEqual(b.kombiniere(0, 'Regel: hipDominant', 1, 'ersatz'), 0)  # Regel bleibt
+        self.assertEqual(b.kombiniere(1, None, 3, 'ersatz'), 1)
+
+    def test_veraenderungen(self):
+        import fluss as F
+        M = figur(30)
+        for art, laenge in (('unveraendert', 30), ('eingefroren', 30), ('doppelt', 60), ('zeitlupe', 60), ('rueckwaerts', 30)):
+            r, ms, _ = F.veraendere(M, art)
+            self.assertEqual(len(r), laenge)
+            self.assertTrue(np.all(np.diff(ms) > 0))
+        r, _, _ = F.veraendere(M, 'eingefroren')
+        self.assertLess(np.abs(r[:, 23, 1] - M['raw'][0, 23, 1]).max(), 0.02)
+        r, _, _ = F.veraendere(M, 'rueckwaerts')
+        self.assertTrue(np.allclose(r[0], M['raw'][-1]))
+
+
 @unittest.skipUnless(HAT_CV2, 'OpenCV fehlt (venv _venv-modelle)')
 class Zuschnitt(unittest.TestCase):
     def test_rueckabbildung(self):

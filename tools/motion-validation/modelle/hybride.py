@@ -56,7 +56,11 @@ def ordner_punkte(modell, ds):
 
 
 def lade(modell, sha, ds):
-    f = ordner_punkte(modell, ds) / f'{sha}.json'
+    return lade_datei(ordner_punkte(modell, ds) / f'{sha}.json', modell.startswith('mediapipe-'))
+
+
+def lade_datei(f, mp_skala):
+    """Punktdatei (kydon.benchmark.video.v1) → Felder; Fremdmodelle auf MP-Skala («schwelle»)."""
     if not f.exists():
         return None
     d = json.loads(f.read_text())
@@ -73,7 +77,7 @@ def lade(modell, sha, ds):
         if b.get('raw'):
             r = np.asarray([(p + [p[3]])[:5] if len(p) == 4 else p for p in b['raw']], dtype=float)
             raw[i] = r
-    if not modell.startswith('mediapipe-'):
+    if not mp_skala:
         # Konfidenz → MP-Skala (wie zaehlen.mjs «schwelle»)
         v = np.where(raw[:, :, 3] >= SCHWELLE_FREMD, 1.0, 0.0)
         v[np.isnan(raw[:, :, 3])] = np.nan
@@ -247,7 +251,9 @@ def main():
             o = g.AUS / 'hybrid' / hyb['variante']
             o.mkdir(parents=True, exist_ok=True)
             hyb['kostenMsJeBild'] = float(np.mean(proc[~weg] if weg is not None else proc))
-            (o / f'{sha}.json').write_text(json.dumps(datei(P, raw, proc, hyb, weg)))
+            obj = datei(P, raw, proc, hyb, weg)
+            obj['videohash'] = sha
+            (o / f'{sha}.json').write_text(json.dumps(obj))
             info[hyb['variante']] = {k: v for k, v in hyb.items() if k != 'variante'}
 
         for s in ZWEITE:

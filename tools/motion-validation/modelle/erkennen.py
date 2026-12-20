@@ -2,6 +2,7 @@
 
 Modelle (Katalog `katalog.json`, nur Einträge mit status «ausgefuehrt» und Ausführung python-*):
   movenet-lightning, movenet-thunder   TFLite über LiteRT (ai-edge-litert, Apache-2.0), CPU
+  litehrnet-18-coco                    TFLite (Export Qualcomm AI Hub), Personensuche MoveNet Lightning
   rtmpose-t-halpe26, rtmpose-s-halpe26, rtmpose-m-halpe26
                                        über den Weg von R13-X1 (altpose.py: rtmlib + YOLOX-tiny, ONNX Runtime)
 
@@ -46,6 +47,7 @@ RTMPOSE = {
     'rtmpose-m-halpe26': ('rtmpose-m_simcc-body7_pt-body7-halpe26_700e-256x192-4d3e73dd_20230605', 'halpe26'),
 }
 MOVENET = {'movenet-lightning': 'movenet_lightning_f16.tflite', 'movenet-thunder': 'movenet_thunder_f16.tflite'}
+LITEHRNET = {'litehrnet-18-coco': 'litehrnet.tflite'}
 
 
 def sha256(p):
@@ -175,6 +177,126 @@ def verarbeite_movenet(e, net, modell):
     }
 
 
+# ------------------------------------------------------------------ LiteHRNet-18 (Export Qualcomm AI Hub, R13.21-R)
+
+def box_34(kp, sc, W, H, schwelle=0.3, rand=1.25):
+    """Kasten 3:4 (Breite:Höhe, Modelleingang 192×256) um die sicheren Punkte; None bei < 5 Punkten."""
+    gut = sc >= schwelle
+    if gut.sum() < 5:
+        return None
+    p = kp[gut]
+    x0, y0 = p.min(axis=0)
+    x1, y1 = p.max(axis=0)
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    w, h = max(x1 - x0, 1.0) * rand, max(y1 - y0, 1.0) * rand
+    if w / h > 0.75:
+        h = w / 0.75
+    else:
+        w = h * 0.75
+    w = max(w, 0.15 * max(W, H) * 0.75)
+    h = w / 0.75
+    return (cx - w / 2, cy - h / 2, w)  # x0, y0, Breite (Höhe = Breite / 0,75)
+
+
+def voll_34(W, H):
+    w = max(W, H * 0.75)
+    return ((W - w) / 2, (H - w / 0.75) / 2, w)
+
+
+class LiteHRNet:
+    """LiteHRNet-18 COCO (mmpose td-hm_litehrnet-18, 256×192) als TFLite-Export von Qualcomm AI Hub.
+    Eingang 1×3×256×192 RGB 0..1, Ausgang Punkte im Wärmebildraster (48×64, ×4 = Eingangspixel) und Werte.
+    Personensuche: Kasten aus den Punkten des Vorbilds; fehlt er, sucht MoveNet Lightning (Apache-2.0) im
+    ganzen Bild. Bewusst KEIN YOLOX-humanart (nicht kommerziell) und KEIN Ultralytics (AGPL), R13.21-R."""
+
+    def __init__(self, modell, faeden, kat):
+        from ai_edge_litert.interpreter import Interpreter
+        datei = g.MODELLE / 'litehrnet' / LITEHRNET[modell]
+        soll = kat[modell]['dateien'][0].get('sha256')
+        self.sha = pruefe_gewicht(datei, soll)
+        t0 = time.perf_counter()
+        self.it = Interpreter(model_path=str(datei), num_threads=faeden)
+        self.it.allocate_tensors()
+        self.ein = self.it.get_input_details()[0]
+        aus = {d['name']: d['index'] for d in self.it.get_output_details()}
+        self.i_kp = next(i for n, i in aus.items() if 'keypoint' in n)
+        self.i_sc = next(i for n, i in aus.items() if 'score' in n)
+        self.it.set_tensor(self.ein['index'], np.zeros(self.ein['shape'], dtype=np.float32))
+        self.it.invoke()
+        self.such = MoveNet('movenet-lightning', faeden, kat)
+        self.ladeMs = (time.perf_counter() - t0) * 1000
+        self.datei = datei
+        self.schema = 'coco17'
+
+    def info(self):
+        return {'pose': {'datei': str(self.datei), 'sha256': self.sha, 'eingang': [192, 256]}, 'schema': self.schema,
+                'detektor': {'art': 'MoveNet Lightning bei Verlust', 'sha256': self.such.sha},
+                'laufzeit': 'ai-edge-litert (XNNPACK, CPU)', 'ladeMs': self.ladeMs}
+
+    def __call__(self, bild_rgb, q):
+        x0, y0, w = q
+        f = 192.0 / w
+        M = np.array([[f, 0, -x0 * f], [0, f, -y0 * f]], dtype=np.float32)
+        c = cv2.warpAffine(bild_rgb, M, (192, 256), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+        self.it.set_tensor(self.ein['index'], (c.astype(np.float32) / 255.0).transpose(2, 0, 1)[None])
+        self.it.invoke()
+        kp = self.it.get_tensor(self.i_kp)[0] * 4.0  # Rasterpunkte → Eingangspixel
+        sc = self.it.get_tensor(self.i_sc)[0]
+        return np.stack([x0 + kp[:, 0] / f, y0 + kp[:, 1] / f], axis=1), sc
+
+
+def verarbeite_litehrnet(e, net, modell):
+    import altpose
+    datei = e['datei']
+    zeiten = altpose.bildzeiten(datei)
+    t0z = zeiten[0] if zeiten else 0.0
+    cap = cv2.VideoCapture(datei)
+    W = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+    H = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    bilder, pose_ms, det_ms = [], [], []
+    q = None
+    i = 0
+    t_start = time.perf_counter()
+    while True:
+        ok, bild = cap.read()
+        if not ok:
+            break
+        ms = ((zeiten[i] - t0z) if i < len(zeiten) else (i / 30.0)) * 1000.0
+        a = time.perf_counter()
+        rgb = cv2.cvtColor(bild, cv2.COLOR_BGR2RGB)
+        if q is None:  # Person suchen
+            d0 = time.perf_counter()
+            mk, ms_ = net.such(rgb, voll_quadrat(W, H))
+            q = box_34(mk, ms_, W, H, schwelle=0.2) or voll_34(W, H)
+            det_ms.append((time.perf_counter() - d0) * 1000)
+        kp, sc = net(rgb, q)
+        b = time.perf_counter()
+        raw = nach_mp33(kp, sc, W, H, 'coco17')
+        q_alt = q
+        q = box_34(kp, sc, W, H)
+        pose_ms.append((b - a) * 1000)
+        bilder.append({'ms': ms, 'ausgelassen': False, 'raw': raw, 'welt': None, 'aspect': W / H, 'luma': None, 'procMs': (b - a) * 1000,
+                       'box': [float(q_alt[0] / W), float(q_alt[1] / H), float((q_alt[0] + q_alt[2]) / W), float((q_alt[1] + q_alt[2] / 0.75) / H)],
+                       'kp': [[round(float(x), 2), round(float(y), 2), round(float(s), 4)] for (x, y), s in zip(kp, sc)]})
+        i += 1
+    cap.release()
+    gesamt = (time.perf_counter() - t_start) * 1000
+    return {
+        'format': FORMAT, 'herkunft': f'modelle:{modell}', 'datensatz': e.get('_datensatz'), 'videohash': e['sha256'],
+        'videoMeta': e.get('meta'), 'erstellt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+        'umgebung': {'python': sys.version.split()[0], 'opencv': cv2.__version__, **net.info()},
+        'ergebnis': {
+            'meta': {'breite': W, 'hoehe': H, 'analyse': {'w': W, 'h': H}, 'bilder': len(bilder), 'verarbeitet': len(bilder),
+                     'ohnePerson': 0, 'zeitenAusFfprobe': len(zeiten) == len(bilder), 'dekodierung': 'opencv-sequenziell'},
+            'erkennung': {'model': f'modelle:{modell}', 'schema': 'coco17', 'detektor': 'MoveNet Lightning bei Verlust (< 5 Punkte ≥ 0,3)',
+                          'zuschnitt': 'Kasten 3:4 um Punkte des Vorbilds (×1,25)'},
+            'leistung': {'gesamtMs': gesamt, 'detMs': det_ms, 'poseMs': pose_ms, 'ladeMs': net.ladeMs,
+                         'maxRssMb': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024},
+            'bilder': bilder, 'auswertung': None,
+        },
+    }
+
+
 # ------------------------------------------------------------------ RTMPose (Weg R13-X1)
 
 def lade_rtmpose(modell, faeden, cuda=False):
@@ -208,7 +330,7 @@ def verarbeite_rtmpose(e, geladen, modell, det_alle):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--modell', required=True, choices=sorted([*MOVENET, *RTMPOSE]))
+    ap.add_argument('--modell', required=True, choices=sorted([*MOVENET, *RTMPOSE, *LITEHRNET]))
     ap.add_argument('--datensatz', default='mydeadlift')
     ap.add_argument('--stichprobe', type=int, default=6, help='Videos je Person (geschichtet)')
     ap.add_argument('--alle', action='store_true', help='alle Entwicklungsvideos (Lenovo)')
@@ -240,6 +362,9 @@ def main():
     if a.modell in MOVENET:
         net = MoveNet(a.modell, a.faeden, kat)
         rechne = lambda e: verarbeite_movenet(e, net, a.modell)  # noqa: E731
+    elif a.modell in LITEHRNET:
+        net = LiteHRNet(a.modell, a.faeden, kat)
+        rechne = lambda e: verarbeite_litehrnet(e, net, a.modell)  # noqa: E731
     else:
         geladen = lade_rtmpose(a.modell, a.faeden, a.cuda)
         rechne = lambda e: verarbeite_rtmpose(e, geladen, a.modell, a.det_alle)  # noqa: E731
