@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { openDemo } from './helpers'
+import { openDemo, querBlickDannHochkant } from './helpers'
 
 /**
  * Training starten und Zähler (Entscheidung 13.10.2026, Mockups A und C):
@@ -224,6 +224,7 @@ test.describe('Bildschirme', () => {
     await page.getByTestId('setlog-focus-reps').fill('10')
     await page.getByTestId('setlog-done-set').click()
     await expect(page.getByTestId('setlog-rest')).toBeVisible()
+    await querBlickDannHochkant(page, ['rest-plus', 'rest-minus'])
     await page.getByTestId('rest-plus').click()
     await expect(page.getByTestId('rest-next')).toContainText('2')
     await page.getByTestId('setlog-rest-skip').click()
@@ -257,6 +258,7 @@ test.describe('Bildschirme', () => {
     await expect(page.getByTestId('clock-rounds')).toHaveValue('8')
     await page.getByTestId('clock-start').click()
     await expect(page.getByTestId('clock-run')).toHaveAttribute('data-phase', 'prep')
+    await querBlickDannHochkant(page, ['clock-skip'])
     await page.getByTestId('clock-skip').click()
     await expect(page.getByTestId('clock-run')).toHaveAttribute('data-phase', /work|warn/)
     await expect(page.getByTestId('clock-phase')).toContainText('1')
@@ -284,6 +286,7 @@ test.describe('Bildschirme', () => {
     await page.waitForTimeout(3200)
     await context.setGeolocation({ latitude: 48.1 + 20 / 111_195, longitude: 11.5, accuracy: 5 })
     // Eine Nebenzahl (A6): ein Tipp wechselt von der Pace auf die Strecke.
+    await querBlickDannHochkant(page, ['run-sub'])
     await page.getByTestId('run-sub').click()
     await expect(page.getByTestId('run-distance')).toContainText(/0[,.]02/)
     await page.getByTestId('run-pause').click()
