@@ -1,0 +1,2769 @@
+{
+  "schema": "kydon.quelle.v1",
+  "erzeugt": "2026-12-20",
+  "agent": "R13-R",
+  "methode": "Suche: tools/motion-validation/sources/suche/suche.mjs (62 Abfragen in 8 Sprachen, 10 APIs); Prüfung am Original: pruefe.mjs; Bewertung manuell (siehe recherche.md).",
+  "klassen": {
+    "P": "zulässig (CC BY/CC0) und geeignet",
+    "P-": "zulässig, geringer Nutzen",
+    "F": "nicht kommerziell → «Freigabe nötig»",
+    "U": "Lizenz unklar/fehlt → «Freigabe nötig»",
+    "X": "gesperrt oder ungeeignet"
+  },
+  "kandidaten": [
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.5281/zenodo.23979972",
+      "name": "Motion capture, ground reaction forces and knee extension strength during repeated dumbbell squats to fatigue: dataset and symmetric OpenSim model",
+      "herkunft": "Zenodo",
+      "doi": "10.5281/zenodo.23979972",
+      "url": "https://zenodo.org/records/23979972",
+      "version": null,
+      "veroeffentlicht": "2026-11-05",
+      "quelleRoh": "zenodo:23979972",
+      "lizenz": {
+        "angabe": "cc-by-4.0",
+        "spdx": "cc-by-4.0",
+        "bedingungen": "offen, ohne Anmeldung",
+        "kommerziell": "ja",
+        "produktentwicklung": "ja",
+        "training": "ja",
+        "benchmarking": "ja",
+        "abgeleiteteDaten": "ja, mit Namensnennung (CC BY 4.0)",
+        "freigabeNoetig": false
+      },
+      "personen": 11,
+      "uebungen": [
+        "Kniebeuge mit Kurzhantel (Goblet-Haltung), bis Ermüdung"
+      ],
+      "videos": 0,
+      "wiederholungen": "Protokoll 3 Zyklen × 3 Sätze × 15 = 135 je Person (≈ 1 485); tatsächliche Zahl erst nach Import",
+      "perspektiven": null,
+      "aufloesung": null,
+      "bildrate": "Marker 100 Hz",
+      "referenzverfahren": "marker (OptiTrack, 18 Kameras, 37 Marker), kraftmessplatte (2 × AMTI), Start-/Tiefpunkt-/Endzeit je Wiederholung",
+      "eignung": "Höchster Nutzen ohne Video: unabhängige Wiederholungsgrenzen (Start, Tiefpunkt, Ende) + Marker + Bodenreaktionskraft für Zählung, Segmentierung, Tiefe, Ermüdung (Geschwindigkeitsverlust über Sätze). Validiert die nachgelagerte Logik (Stufe 5 nur für Punktdaten).",
+      "einschraenkungen": "Kein Video; Markerpositionen ≠ Kamerapunkte; nur eine Übung; Kurzhantel statt Langhantel.",
+      "rang": 1,
+      "klasse": "P",
+      "volumenBytes": 128958808,
+      "dateienAnzahl": 1,
+      "dateien": [
+        {
+          "name": "Fatigue_Squat_2026_dataset.zip",
+          "groesse": 128958808,
+          "url": "https://zenodo.org/api/records/23979972/files/Fatigue_Squat_2026_dataset.zip/content",
+          "pruefsumme": "md5:ae51793940720bcd0877bdad8c155e82"
+        }
+      ],
+      "download": "Zenodo-API https://zenodo.org/api/records/23979972 → files[].links.self (MD5 in files[].checksum)",
+      "bestaetigt": [
+        "dateien",
+        "lizenz.angabe",
+        "lizenz.bedingungen",
+        "name",
+        "version",
+        "volumenBytes"
+      ],
+      "beschreibung": "This dataset contains the experimental data and the musculoskeletal model used in the article \"Toward Real-Time Estimation of Muscle Force and Fatigue During Resistance Training Using a Neural Network Surrogate of OpenSim Musculotendon Kinematics\" (Michaud, Katwal, Porzio and Cuadrado). Participants. Eleven healthy young adults: four men and seven women. Median age was 20 years (IQR 19&ndash;25), ",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.5281/zenodo.7672767",
+      "name": "MM-Fit Dataset - physical exercise workout sessions (video)",
+      "herkunft": "Zenodo",
+      "doi": "10.5281/zenodo.7672767",
+      "url": "https://zenodo.org/records/7672767",
+      "version": null,
+      "veroeffentlicht": "2023-02-01",
+      "quelleRoh": "zenodo:7672767",
+      "lizenz": {
+        "angabe": "cc-by-4.0",
+        "spdx": "cc-by-4.0",
+        "bedingungen": "offen, ohne Anmeldung",
+        "kommerziell": "Video ja (CC BY 4.0); Marken unklar",
+        "produktentwicklung": "Video ja; Marken unklar",
+        "training": "Video ja; Marken unklar",
+        "benchmarking": "Video ja; Marken unklar",
+        "abgeleiteteDaten": "Video-Ableitungen mit Namensnennung; Marken unklar",
+        "freigabeNoetig": true
+      },
+      "personen": "laut Projektseite mehrere; 20 Einheiten (w00–w20)",
+      "uebungen": [
+        "Kniebeuge",
+        "Liegestütz",
+        "Kurzhantel-Schulterdrücken",
+        "Ausfallschritt",
+        "Kurzhantel-Rudern",
+        "Sit-up",
+        "Trizepsstrecken",
+        "Bizepscurl",
+        "Seitheben sitzend",
+        "Hampelmann"
+      ],
+      "videos": "21 Dateien (RGB-MP4 je Einheit)",
+      "wiederholungen": "Wiederholungsmarken nur im Hauptarchiv mm-fit.zip (S3, 1,74 GB) – dort keine Lizenz",
+      "perspektiven": "laut Projektseite RGB-D, mehrere Blickwinkel (unbestätigt)",
+      "aufloesung": null,
+      "bildrate": "30 Hz laut R12 (unbestätigt)",
+      "referenzverfahren": "manuell (Übungs- und Wiederholungsmarken der Autoren), Wearables (Beschleunigung, Gyroskop)",
+      "eignung": "Einzige gefundene CC-BY-Quelle mit echten Trainingsvideos von zehn Kraft-/Fitnessübungen in langen Einheiten → reale Verwechslungsmatrix, Negativphasen zwischen Sätzen, Zählung.",
+      "einschraenkungen": "Videos CC BY 4.0 (Zenodo); Marken im Hauptarchiv ohne Lizenz (Projektseite nur «Copyright © 2020\") → Marken erst nach Autorenklärung; bis dahin eigene Annotation (R13.6). Erkennbare Personen. 39 GB.",
+      "rang": 2,
+      "klasse": "U",
+      "volumenBytes": 39109960473,
+      "dateienAnzahl": 21,
+      "dateien": [
+        {
+          "name": "w12_rgb.mp4",
+          "groesse": 3090983399,
+          "url": "https://zenodo.org/api/records/7672767/files/w12_rgb.mp4/content",
+          "pruefsumme": "md5:e36092104fc685b87e4a53f5e35f151e"
+        },
+        {
+          "name": "w13_rgb.mp4",
+          "groesse": 2458296787,
+          "url": "https://zenodo.org/api/records/7672767/files/w13_rgb.mp4/content",
+          "pruefsumme": "md5:7b4b668bfee34adb9eef6002c0ef3957"
+        },
+        {
+          "name": "w14_rgb.mp4",
+          "groesse": 1595405911,
+          "url": "https://zenodo.org/api/records/7672767/files/w14_rgb.mp4/content",
+          "pruefsumme": "md5:1ab99377cdf25903a06fcc2c60125077"
+        },
+        {
+          "name": "w15_rgb.mp4",
+          "groesse": 1961867098,
+          "url": "https://zenodo.org/api/records/7672767/files/w15_rgb.mp4/content",
+          "pruefsumme": "md5:d032b203f0b5f534046e0b60d5d5a486"
+        },
+        {
+          "name": "w16_rgb.mp4",
+          "groesse": 693408886,
+          "url": "https://zenodo.org/api/records/7672767/files/w16_rgb.mp4/content",
+          "pruefsumme": "md5:fb72897e28c1481a0ca93a0716b3e238"
+        },
+        {
+          "name": "w17_rgb.mp4",
+          "groesse": 742972491,
+          "url": "https://zenodo.org/api/records/7672767/files/w17_rgb.mp4/content",
+          "pruefsumme": "md5:97b36eff9989b797368040d1ef8d4ebb"
+        },
+        {
+          "name": "w18_rgb.mp4",
+          "groesse": 1298572253,
+          "url": "https://zenodo.org/api/records/7672767/files/w18_rgb.mp4/content",
+          "pruefsumme": "md5:9f20bdd81af23c9e5205ecb5514660ee"
+        },
+        {
+          "name": "w19_rgb.mp4",
+          "groesse": 415360385,
+          "url": "https://zenodo.org/api/records/7672767/files/w19_rgb.mp4/content",
+          "pruefsumme": "md5:5d5f8dd6434deffba8842cfefe0101db"
+        },
+        {
+          "name": "w20_rgb.mp4",
+          "groesse": 962022405,
+          "url": "https://zenodo.org/api/records/7672767/files/w20_rgb.mp4/content",
+          "pruefsumme": "md5:83ca04239fb6d6d6db90092f43776bb4"
+        },
+        {
+          "name": "w00_rgb.mp4",
+          "groesse": 2169262910,
+          "url": "https://zenodo.org/api/records/7672767/files/w00_rgb.mp4/content",
+          "pruefsumme": "md5:faa0eadb0766a982d6c58f9a900dba48"
+        },
+        {
+          "name": "w01_rgb.mp4",
+          "groesse": 2436104958,
+          "url": "https://zenodo.org/api/records/7672767/files/w01_rgb.mp4/content",
+          "pruefsumme": "md5:e2cd7332fbd22535b2bd606c15be6cb5"
+        },
+        {
+          "name": "w02_rgb.mp4",
+          "groesse": 2503286677,
+          "url": "https://zenodo.org/api/records/7672767/files/w02_rgb.mp4/content",
+          "pruefsumme": "md5:fc468d615d6924afc94650f92fe4dbca"
+        },
+        {
+          "name": "w03_rgb.mp4",
+          "groesse": 2175623293,
+          "url": "https://zenodo.org/api/records/7672767/files/w03_rgb.mp4/content",
+          "pruefsumme": "md5:aa72110b5628207d2af09b9f44d8e456"
+        },
+        {
+          "name": "w04_rgb.mp4",
+          "groesse": 1911549364,
+          "url": "https://zenodo.org/api/records/7672767/files/w04_rgb.mp4/content",
+          "pruefsumme": "md5:10d50220d63aba111e5234ce92444499"
+        },
+        {
+          "name": "w05_rgb.mp4",
+          "groesse": 1911888546,
+          "url": "https://zenodo.org/api/records/7672767/files/w05_rgb.mp4/content",
+          "pruefsumme": "md5:d1dc24a6de76c7242c88f30a9974b353"
+        },
+        {
+          "name": "w06_rgb.mp4",
+          "groesse": 1659247631,
+          "url": "https://zenodo.org/api/records/7672767/files/w06_rgb.mp4/content",
+          "pruefsumme": "md5:4086843b14853e11020575679bc7c131"
+        },
+        {
+          "name": "w07_rgb.mp4",
+          "groesse": 2118692043,
+          "url": "https://zenodo.org/api/records/7672767/files/w07_rgb.mp4/content",
+          "pruefsumme": "md5:5b1c4323dc96f66c0d8114d8a03b8193"
+        },
+        {
+          "name": "w08_rgb.mp4",
+          "groesse": 1786236070,
+          "url": "https://zenodo.org/api/records/7672767/files/w08_rgb.mp4/content",
+          "pruefsumme": "md5:c979c65627c5eb494cdf308345af295f"
+        },
+        {
+          "name": "w09_rgb.mp4",
+          "groesse": 3073088948,
+          "url": "https://zenodo.org/api/records/7672767/files/w09_rgb.mp4/content",
+          "pruefsumme": "md5:a6342991353b6dea5f2d92928dc0bbd7"
+        },
+        {
+          "name": "w10_rgb.mp4",
+          "groesse": 2290787890,
+          "url": "https://zenodo.org/api/records/7672767/files/w10_rgb.mp4/content",
+          "pruefsumme": "md5:59177e4f4d5aa23f8b97f1440a4167e4"
+        },
+        {
+          "name": "w11_rgb.mp4",
+          "groesse": 1855302528,
+          "url": "https://zenodo.org/api/records/7672767/files/w11_rgb.mp4/content",
+          "pruefsumme": "md5:b72f32ae0e03c160a79cf5d03b2a379d"
+        }
+      ],
+      "download": "Zenodo-API /api/records/7672767 (Dateiliste mit MD5); Hauptarchiv https://s3.eu-west-2.amazonaws.com/vradu.uk/mm-fit.zip (Content-Length 1 742 309 258) erst nach Lizenzklärung",
+      "bestaetigt": [
+        "dateien",
+        "lizenz.angabe",
+        "lizenz.bedingungen",
+        "name",
+        "version",
+        "volumenBytes"
+      ],
+      "beschreibung": "This repository contains the video recording of 20 physical exercise workout sessions, which is part of the MM-Fit Dataset. Further details about our dataset and other time synchronised sensor data modalities (accelerometer, gyroscope, heart rate) collected with wearable devices during these workout sessions can be found on the project page: https://mmfit.github.io/ If you find our dataset useful ",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.5281/zenodo.6527283",
+      "name": "Evaluating 3D Human Motion Capture using Apple ARKit against the Vicon System: A Dataset",
+      "herkunft": "Zenodo",
+      "doi": "10.5281/zenodo.6527283",
+      "url": "https://zenodo.org/records/6527283",
+      "version": "1.0.0",
+      "veroeffentlicht": "2022-05-09",
+      "quelleRoh": "zenodo:6527283",
+      "lizenz": {
+        "angabe": "cc-by-4.0",
+        "spdx": "cc-by-4.0",
+        "bedingungen": "offen, ohne Anmeldung",
+        "kommerziell": "ja",
+        "produktentwicklung": "ja",
+        "training": "ja",
+        "benchmarking": "ja",
+        "abgeleiteteDaten": "ja, mit Namensnennung (CC BY 4.0)",
+        "freigabeNoetig": false
+      },
+      "personen": 10,
+      "uebungen": [
+        "Kniebeuge",
+        "Ausfallschritt vorwärts",
+        "Seitliche Kniebeuge",
+        "Einbeiniges Kreuzheben",
+        "Seitheben",
+        "Reverse Fly",
+        "Hampelmann",
+        "Leg Extension Crunch"
+      ],
+      "videos": 0,
+      "wiederholungen": "10 je Übung und Person (800 laut Artikel)",
+      "perspektiven": "frontal und 30° seitlich (2 iPads)",
+      "aufloesung": null,
+      "bildrate": "ARKit ≈ 57 Hz (variabel), Vicon 250 Hz",
+      "referenzverfahren": "marker (Vicon, 14 Kameras, Plug-in-Gait)",
+      "eignung": "Mobilgerät-Skelett (ARKit) gegen Vicon, 2 Perspektiven: Muster für Perspektivabhängigkeit und Zeitbasis-Abgleich; Vicon-Spuren als Referenz für Zählung/Phasen von 8 Übungen inkl. Hampelmann (Negativ-/Verwechslungsprüfung).",
+      "einschraenkungen": "Kein RGB-Video im Datensatz; ARKit ≠ MediaPipe; nicht synchronisiert (nachträglich über Korrelation ausgerichtet); Seitenansicht teils unvollständig.",
+      "rang": 3,
+      "klasse": "P",
+      "volumenBytes": 1149002823,
+      "dateienAnzahl": 1,
+      "dateien": [
+        {
+          "name": "ARKit-Vicon.zip",
+          "groesse": 1149002823,
+          "url": "https://zenodo.org/api/records/6527283/files/ARKit-Vicon.zip/content",
+          "pruefsumme": "md5:2df835256fad46fef9cc37b835ba6af1"
+        }
+      ],
+      "download": "Zenodo-API https://zenodo.org/api/records/6527283 → files[].links.self (MD5 in files[].checksum)",
+      "bestaetigt": [
+        "dateien",
+        "lizenz.angabe",
+        "lizenz.bedingungen",
+        "name",
+        "version",
+        "volumenBytes"
+      ],
+      "beschreibung": "A journal paper which was published in Applied Sciences gives detailed information about the dataset. Reimer, L.M.; Kapsecker, M.; Fukushima, T.; Jonas, S.M. Evaluating 3D Human Motion Capture on Mobile Devices. Appl. Sci. (2022) https://www.mdpi.com/2076-3417/12/10/4806 Please cite the corresponding paper when using the dataset. A dataset containing anonymized exercise data for eight exercises fr",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.5281/zenodo.25172972",
+      "name": "A multimodal biomechanics and electromyography dataset of drop vertical jump under virtual-reality visual height perturbations in individuals with and without chronic ankle instability",
+      "herkunft": "Zenodo",
+      "doi": "10.5281/zenodo.25172972",
+      "url": "https://zenodo.org/records/25172972",
+      "version": null,
+      "veroeffentlicht": "2026-12-14",
+      "quelleRoh": "zenodo:25172972",
+      "lizenz": {
+        "angabe": "cc-by-4.0",
+        "spdx": "cc-by-4.0",
+        "bedingungen": "offen, ohne Anmeldung",
+        "kommerziell": "ja",
+        "produktentwicklung": "ja",
+        "training": "ja",
+        "benchmarking": "ja",
+        "abgeleiteteDaten": "ja, mit Namensnennung (CC BY 4.0)",
+        "freigabeNoetig": false
+      },
+      "personen": 28,
+      "uebungen": [
+        "Drop Vertical Jump (30 cm real, VR-Höhen 0/10/30/50 cm)"
+      ],
+      "videos": 0,
+      "wiederholungen": null,
+      "perspektiven": null,
+      "aufloesung": null,
+      "bildrate": null,
+      "referenzverfahren": "marker (38 Marker, Plug-in-Gait), kraftmessplatte, EMG; C3D, TRC/MOT",
+      "eignung": "Drop-Jump-Referenz: Bodenkontakt/Absprung/Landung aus Kraft → Kontaktzeit, Flugzeit, RSI für die Sprunglogik (R13.12) auf Markerkurven; C3D-Import-Testfall.",
+      "einschraenkungen": "Teilnehmer mit chronischer Sprunggelenksinstabilität gemischt mit Gesunden; VR-Bedingung; kein Video.",
+      "rang": 4,
+      "klasse": "P",
+      "volumenBytes": 1440132882,
+      "dateienAnzahl": 1,
+      "dateien": [
+        {
+          "name": "Data.zip",
+          "groesse": 1440132882,
+          "url": "https://zenodo.org/api/records/25172972/files/Data.zip/content",
+          "pruefsumme": "md5:6d24c8b1f2b5fdaa383021cfb0c4835a"
+        }
+      ],
+      "download": "Zenodo-API https://zenodo.org/api/records/25172972 → files[].links.self (MD5 in files[].checksum)",
+      "bestaetigt": [
+        "dateien",
+        "lizenz.angabe",
+        "lizenz.bedingungen",
+        "name",
+        "version",
+        "volumenBytes"
+      ],
+      "beschreibung": "This dataset contains multimodal biomechanical data of drop vertical jump (DVJ) performed under controlled virtual-reality (VR) visual height perturbations. Data were collected from 28 participants, including individuals with chronic ankle instability (CAI) and healthy control participants. Each participant completed one real-world control condition (30 cm) and four VR visual-height conditions (0,",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.5281/zenodo.10076568",
+      "name": "Patellar Tendon Load Progression during Rehabilitation Exercises: Implications for the Treatment of Patellar Tendon Injuries",
+      "herkunft": "Zenodo",
+      "doi": "10.5281/zenodo.10076568",
+      "url": "https://zenodo.org/records/10076568",
+      "version": "1",
+      "veroeffentlicht": "2023-11-06",
+      "quelleRoh": "zenodo:10076568",
+      "lizenz": {
+        "angabe": "cc-by-4.0",
+        "spdx": "cc-by-4.0",
+        "bedingungen": "offen, ohne Anmeldung",
+        "kommerziell": "ja",
+        "produktentwicklung": "ja",
+        "training": "ja",
+        "benchmarking": "ja",
+        "abgeleiteteDaten": "ja, mit Namensnennung (CC BY 4.0)",
+        "freigabeNoetig": false
+      },
+      "personen": 20,
+      "uebungen": [
+        "35 Reha-Übungen: Kniebeugen-Varianten, Ausfallschritt, CMJ ein-/beidbeinig, Drop Vertical Jump, Hüpfer, Landungen, Laufen, Richtungswechsel, Step-up/-down"
+      ],
+      "videos": 0,
+      "wiederholungen": null,
+      "perspektiven": null,
+      "aufloesung": null,
+      "bildrate": null,
+      "referenzverfahren": "marker + kraftmessplatte (Visual3D-Arbeitsbereiche .cmz); exportierte Kniewinkel, Kniemomente und Ereignisse (.txt)",
+      "eignung": "Breites Übungsspektrum mit Kraftmessplatte: Sprung-, Kniebeugen- und Laufereignisse; Kniewinkelverläufe als Referenz für Winkellogik.",
+      "einschraenkungen": "Hauptdaten im proprietären Visual3D-Format (.cmz) – Inhalt ohne Visual3D ungeklärt; offen nutzbar sind nur die TXT-Exporte (rechtes Knie). 5,3 GB.",
+      "rang": 5,
+      "klasse": "P",
+      "volumenBytes": 5263113275,
+      "dateienAnzahl": 80,
+      "dateien": [
+        {
+          "name": "SUB02.cmz",
+          "groesse": 333168386,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB02.cmz/content",
+          "pruefsumme": "md5:baa94c1fe4529318f8adf0c6dbe50c57"
+        },
+        {
+          "name": "SUB10.cmz",
+          "groesse": 309987167,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB10.cmz/content",
+          "pruefsumme": "md5:43dca9e320c3388bac30f2bab25d42c4"
+        },
+        {
+          "name": "SUB01.cmz",
+          "groesse": 258305991,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB01.cmz/content",
+          "pruefsumme": "md5:a458892b4f694141fbbcf25392e81ae2"
+        },
+        {
+          "name": "SUB15.cmz",
+          "groesse": 223048015,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB15.cmz/content",
+          "pruefsumme": "md5:26f8b3e8269097e6eed7038180cfd531"
+        },
+        {
+          "name": "SUB14.cmz",
+          "groesse": 233514171,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB14.cmz/content",
+          "pruefsumme": "md5:11d7e39069b39fcd073d49e7737b8ab5"
+        },
+        {
+          "name": "SUB18.cmz",
+          "groesse": 267706669,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB18.cmz/content",
+          "pruefsumme": "md5:e1741550eb88286eee52d17d0dd0bee1"
+        },
+        {
+          "name": "SUB03.cmz",
+          "groesse": 300760315,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB03.cmz/content",
+          "pruefsumme": "md5:7d8ee70f88a3568029b9ca4f56cbe7c4"
+        },
+        {
+          "name": "SUB07.cmz",
+          "groesse": 291986067,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB07.cmz/content",
+          "pruefsumme": "md5:870fe3235d9327c6276db2ad69ffa0b9"
+        },
+        {
+          "name": "SUB06.cmz",
+          "groesse": 260363921,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB06.cmz/content",
+          "pruefsumme": "md5:967d2660c893117d749f9e221b9a1ef5"
+        },
+        {
+          "name": "SUB05.cmz",
+          "groesse": 247414903,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB05.cmz/content",
+          "pruefsumme": "md5:2e3613f1c8c6acff374bbe989052fa7c"
+        },
+        {
+          "name": "SUB09.cmz",
+          "groesse": 287701813,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB09.cmz/content",
+          "pruefsumme": "md5:3d98e56af580d43d74b3c8b97b2b40ac"
+        },
+        {
+          "name": "SUB12.cmz",
+          "groesse": 241207302,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB12.cmz/content",
+          "pruefsumme": "md5:727bb6a5f5f9afb930804018378f1c35"
+        },
+        {
+          "name": "SUB16.cmz",
+          "groesse": 260403699,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB16.cmz/content",
+          "pruefsumme": "md5:0b4d8a41751d8dd5cfc7c52d9965fb3a"
+        },
+        {
+          "name": "SUB17.cmz",
+          "groesse": 225923846,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB17.cmz/content",
+          "pruefsumme": "md5:eb25cb0e7de7389fe3228141c568a2f9"
+        },
+        {
+          "name": "SUB21.cmz",
+          "groesse": 261426626,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB21.cmz/content",
+          "pruefsumme": "md5:167ee53405044006d33b68dbfe7d4ccb"
+        },
+        {
+          "name": "SUB04.cmz",
+          "groesse": 242331541,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB04.cmz/content",
+          "pruefsumme": "md5:60adb833e6f76f3f32903d2c3d33e97c"
+        },
+        {
+          "name": "SUB19.cmz",
+          "groesse": 228786776,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB19.cmz/content",
+          "pruefsumme": "md5:2789ee9cee13e5e5d4b36d99bb1003bf"
+        },
+        {
+          "name": "SUB07_RKneeMmt.txt",
+          "groesse": 241629,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB07_RKneeMmt.txt/content",
+          "pruefsumme": "md5:31a71056cdfcae606dd29127639d577d"
+        },
+        {
+          "name": "SUB08.cmz",
+          "groesse": 306241974,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB08.cmz/content",
+          "pruefsumme": "md5:47585bd964da42b5968418e94ef3883d"
+        },
+        {
+          "name": "SUB04_RKneeAgl.txt",
+          "groesse": 246462,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB04_RKneeAgl.txt/content",
+          "pruefsumme": "md5:a059cf17aeb91a34772efe3c79a904f2"
+        },
+        {
+          "name": "SUB02_RKneeMmt.txt",
+          "groesse": 197419,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB02_RKneeMmt.txt/content",
+          "pruefsumme": "md5:dc5883cae128aabad450c52f64ab4908"
+        },
+        {
+          "name": "SUB14_RKneeMmt.txt",
+          "groesse": 217822,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB14_RKneeMmt.txt/content",
+          "pruefsumme": "md5:d0ef1730a49b823bb917ff32c9482668"
+        },
+        {
+          "name": "SUB19_RKneeMmt.txt",
+          "groesse": 194467,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB19_RKneeMmt.txt/content",
+          "pruefsumme": "md5:ac44073721570bdca0e9324991a7760d"
+        },
+        {
+          "name": "SUB06_RKneeMmt.txt",
+          "groesse": 216272,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB06_RKneeMmt.txt/content",
+          "pruefsumme": "md5:e35b638f771143d0b2577f2197fc3dc4"
+        },
+        {
+          "name": "SUB11_RKneeAgl.txt",
+          "groesse": 242055,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB11_RKneeAgl.txt/content",
+          "pruefsumme": "md5:ab0f7a6d78318ecc5d5e6a5706f982c8"
+        },
+        {
+          "name": "SUB12_RKneeMmt.txt",
+          "groesse": 216548,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB12_RKneeMmt.txt/content",
+          "pruefsumme": "md5:33ab2f9b660e922b6002638cca6463b6"
+        },
+        {
+          "name": "SUB15_RKneeMmt.txt",
+          "groesse": 193475,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB15_RKneeMmt.txt/content",
+          "pruefsumme": "md5:26307f10147bb02b389616e643de78e6"
+        },
+        {
+          "name": "SUB16_Events.txt",
+          "groesse": 5439,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB16_Events.txt/content",
+          "pruefsumme": "md5:0f2521669e0bfaa2bd5690634ae76f88"
+        },
+        {
+          "name": "SUB17_RKneeMmt.txt",
+          "groesse": 224605,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB17_RKneeMmt.txt/content",
+          "pruefsumme": "md5:13253d8a93932e6e8c0de433edc1a1cd"
+        },
+        {
+          "name": "SUB17_RKneeAgl.txt",
+          "groesse": 235590,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB17_RKneeAgl.txt/content",
+          "pruefsumme": "md5:db29339775debd5d2a86540c4fde6541"
+        },
+        {
+          "name": "SUB18_RKneeMmt.txt",
+          "groesse": 249155,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB18_RKneeMmt.txt/content",
+          "pruefsumme": "md5:0b4194374aadb82de915c0410976488e"
+        },
+        {
+          "name": "SUB22_RKneeMmt.txt",
+          "groesse": 209108,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB22_RKneeMmt.txt/content",
+          "pruefsumme": "md5:c079ec5b55fdd1e2522d293fbe93e457"
+        },
+        {
+          "name": "SUB04_Events.txt",
+          "groesse": 5599,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB04_Events.txt/content",
+          "pruefsumme": "md5:88274feafc3ffc76d6863dc0134000cb"
+        },
+        {
+          "name": "SUB07_RKneeAgl.txt",
+          "groesse": 252833,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB07_RKneeAgl.txt/content",
+          "pruefsumme": "md5:ca4cb21a2a083677145b54bbbfe5b94d"
+        },
+        {
+          "name": "SUB08_RKneeAgl.txt",
+          "groesse": 253796,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB08_RKneeAgl.txt/content",
+          "pruefsumme": "md5:03b976ec6cdd110dfc41bfda7fe379a0"
+        },
+        {
+          "name": "SUB12_RKneeAgl.txt",
+          "groesse": 230076,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB12_RKneeAgl.txt/content",
+          "pruefsumme": "md5:2026a7a5eb4ccd2316c3ee954f704412"
+        },
+        {
+          "name": "SUB11.cmz",
+          "groesse": 230472133,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB11.cmz/content",
+          "pruefsumme": "md5:71f22abc6a5b5e268b09b4d27b801f68"
+        },
+        {
+          "name": "SUB09_RKneeAgl.txt",
+          "groesse": 236364,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB09_RKneeAgl.txt/content",
+          "pruefsumme": "md5:ed8b4e3844d13662a008bc5c320b484b"
+        },
+        {
+          "name": "SUB10_RKneeAgl.txt",
+          "groesse": 231140,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB10_RKneeAgl.txt/content",
+          "pruefsumme": "md5:df0f402137f86527f8b63f90bff4ba3d"
+        },
+        {
+          "name": "SUB22_RKneeAgl.txt",
+          "groesse": 222094,
+          "url": "https://zenodo.org/api/records/10076568/files/SUB22_RKneeAgl.txt/content",
+          "pruefsumme": "md5:91d52041435116c301b811f180426d55"
+        }
+      ],
+      "dateienGekuerzt": true,
+      "download": "Zenodo-API https://zenodo.org/api/records/10076568 → files[].links.self (MD5 in files[].checksum)",
+      "bestaetigt": [
+        "dateien",
+        "lizenz.angabe",
+        "lizenz.bedingungen",
+        "name",
+        "version",
+        "volumenBytes"
+      ],
+      "beschreibung": "Purpose To evaluate patellar tendon loading profiles (loading index, based on loading peak, loading impulse, and loading rate) of rehabilitation exercises to develop clinical guidelines to incrementally increase the rate and magnitude of patellar tendon loading during rehabilitation. Methods Twenty healthy adults (10 females/10 males, 25.9 ± 5.7 years) performed 35 rehabilitation exercises, includ",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.57760/sciencedb.09412",
+      "name": "Kinetic and kinematic data set of 18 healthy adult male college students performing drop jump (40cm) tasks",
+      "herkunft": "Science Data Bank",
+      "doi": "10.57760/sciencedb.09412",
+      "url": "https://www.scidb.cn/detail?dataSetId=c02294dad1324d778d5ac33cf6b3d356",
+      "version": "V1",
+      "veroeffentlicht": "2023",
+      "quelleRoh": "datacite:10.57760/sciencedb.09412",
+      "lizenz": {
+        "angabe": "Creative Commons Zero v1.0 Universal",
+        "spdx": "cc0-1.0",
+        "bedingungen": null,
+        "kommerziell": "ja",
+        "produktentwicklung": "ja",
+        "training": "ja",
+        "benchmarking": "ja",
+        "abgeleiteteDaten": "ja (CC0)",
+        "freigabeNoetig": false
+      },
+      "personen": 18,
+      "uebungen": [
+        "Drop Jump aus 40 cm"
+      ],
+      "videos": 0,
+      "wiederholungen": "5 Sprünge je Person (Protokoll)",
+      "perspektiven": null,
+      "aufloesung": null,
+      "bildrate": "Vicon 200 Hz; Kraftmessplatten (Frequenz im Text unleserlich)",
+      "referenzverfahren": "marker (Vicon, 8 Kameras, 37 Marker), kraftmessplatte (2 × Kistler)",
+      "eignung": "Kleine, CC0-lizenzierte Drop-Jump-Referenz (Kinematik + Kinetik als Excel).",
+      "einschraenkungen": "Nur Excel-Auswertungen (Visual3D); Download über scidb.cn – Ablauf ohne Anmeldung nicht bestätigt; 417 MB laut DataCite.",
+      "rang": 6,
+      "klasse": "P",
+      "volumenBytes": 417390216,
+      "dateienAnzahl": 0,
+      "dateien": [],
+      "download": "https://www.scidb.cn/detail?dataSetId=c02294dad1324d778d5ac33cf6b3d356 (Downloadweg durch R13-D prüfen)",
+      "bestaetigt": [
+        "lizenz.angabe",
+        "name",
+        "version"
+      ],
+      "beschreibung": "1.科目这项研究招募了18名受过抵抗训练的成年参与者（年龄：22.8±1.8岁;身高：1.79±0.62米;质量：75.0±6.5公斤），他们自愿参加这项研究。该研究获得了北京体育大学体育与健康学术部的伦理批准（批准号：2021171H;批准日期：19年2021月1日）。纳入标准如下：（18）年龄在25至2岁之间的男性;（3）近3个月内无下肢损伤、神经损伤、前庭系统疾病、视力障碍等相关疾病史;（72）测试前2小时内没有剧烈的体力活动或肌肉疲劳。参与者报告进行了至少3年的定期阻力训练（定义为每周至少1次），平均143次重复最大平行后蹲为120公斤（范围：185-&lt;&gt;公斤）。在实验之前，所有参与者都收到了有关实验程序和潜在风险的全面信息。他们在参与研究之前提供了知情同意。2.协议使用八摄像机运动捕捉系统（200Hz，Vicon Motion Analysis，Inc.，英国牛津）来",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.5281/zenodo.23041222",
+      "name": "FreeMoCap Validation Dataset: Multi-Camera Markerless Motion Capture of Treadmill Gait and Standing Balance",
+      "herkunft": "Zenodo",
+      "doi": "10.5281/zenodo.23041222",
+      "url": "https://zenodo.org/records/23041223",
+      "version": null,
+      "veroeffentlicht": "2026-09-29",
+      "quelleRoh": "zenodo:23041222",
+      "lizenz": {
+        "angabe": "cc-by-4.0",
+        "spdx": "cc-by-4.0",
+        "bedingungen": "offen, ohne Anmeldung",
+        "kommerziell": "ja",
+        "produktentwicklung": "ja",
+        "training": "ja",
+        "benchmarking": "ja",
+        "abgeleiteteDaten": "ja, mit Namensnennung (CC BY 4.0)",
+        "freigabeNoetig": false
+      },
+      "personen": 6,
+      "uebungen": [
+        "Laufband-Gehen (mehrere Geschwindigkeiten)",
+        "Stand-Gleichgewicht (CTSIB-M)"
+      ],
+      "videos": 0,
+      "wiederholungen": null,
+      "perspektiven": "mehrere synchronisierte Low-Cost-Kameras (Anzahl unbestätigt)",
+      "aufloesung": null,
+      "bildrate": null,
+      "referenzverfahren": "marker (Qualisys, Gelenkzentren)",
+      "eignung": "Direkter Vergleich MediaPipe vs. RTMPose vs. ViTPose gegen Qualisys auf identischen Versuchen → Fehlerprofil der MediaPipe-Gelenkpunkte; Parquet, Prüfsummen vorhanden.",
+      "einschraenkungen": "Mehrkamera-Triangulation (nicht monokular wie KYDON); nur Gehen und Stehen; kein Rohvideo. Begleitcode AGPL-3.0 (nicht übernehmen).",
+      "rang": 7,
+      "klasse": "P",
+      "volumenBytes": 1440720022,
+      "dateienAnzahl": 8,
+      "dateien": [
+        {
+          "name": "freemocap_validation_dataset_v1.0_sub-002.zip",
+          "groesse": 230532140,
+          "url": "https://zenodo.org/api/records/23041223/files/freemocap_validation_dataset_v1.0_sub-002.zip/content",
+          "pruefsumme": "md5:8e0bb8cd73a73c9f51eab38857166945"
+        },
+        {
+          "name": "freemocap_validation_dataset_v1.0_sub-003.zip",
+          "groesse": 246615659,
+          "url": "https://zenodo.org/api/records/23041223/files/freemocap_validation_dataset_v1.0_sub-003.zip/content",
+          "pruefsumme": "md5:50ecff53093b3aba89133331f5b531d6"
+        },
+        {
+          "name": "freemocap_validation_dataset_v1.0_sub-004.zip",
+          "groesse": 249622113,
+          "url": "https://zenodo.org/api/records/23041223/files/freemocap_validation_dataset_v1.0_sub-004.zip/content",
+          "pruefsumme": "md5:f2567bf3cb8f98c347d74de85798c9ba"
+        },
+        {
+          "name": "freemocap_validation_dataset_v1.0_sub-001.zip",
+          "groesse": 252005355,
+          "url": "https://zenodo.org/api/records/23041223/files/freemocap_validation_dataset_v1.0_sub-001.zip/content",
+          "pruefsumme": "md5:2a12d99385f2a2a0afb8b3996399f846"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "groesse": 678,
+          "url": "https://zenodo.org/api/records/23041223/files/SHA256SUMS.txt/content",
+          "pruefsumme": "md5:43f5c346e6a6997b3f72c1c229b89da2"
+        },
+        {
+          "name": "freemocap_validation_dataset_v1.0_sub-006.zip",
+          "groesse": 218444320,
+          "url": "https://zenodo.org/api/records/23041223/files/freemocap_validation_dataset_v1.0_sub-006.zip/content",
+          "pruefsumme": "md5:ad10352e9ae1885f35d09b809648e4f3"
+        },
+        {
+          "name": "freemocap_validation_dataset_v1.0_sub-005.zip",
+          "groesse": 243495324,
+          "url": "https://zenodo.org/api/records/23041223/files/freemocap_validation_dataset_v1.0_sub-005.zip/content",
+          "pruefsumme": "md5:0a150190bb6a4967d62ea593ca80194b"
+        },
+        {
+          "name": "README.md",
+          "groesse": 4433,
+          "url": "https://zenodo.org/api/records/23041223/files/README.md/content",
+          "pruefsumme": "md5:f58099f81fbcb00e133e57b29742b9cd"
+        }
+      ],
+      "download": "Zenodo-API https://zenodo.org/api/records/23041222 → files[].links.self (MD5 in files[].checksum)",
+      "bestaetigt": [
+        "dateien",
+        "lizenz.angabe",
+        "lizenz.bedingungen",
+        "name",
+        "version",
+        "volumenBytes"
+      ],
+      "beschreibung": "This dataset contains the de-identified motion-capture data used to validate FreeMoCap, a free and open-source multi-camera markerless motion-capture system, during treadmill gait and standing balance tasks. Data were collected from six participants using synchronized low-cost cameras and a marker-based Qualisys motion-capture system as a reference. Markerless 3D trajectories are provided for thre",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.5281/zenodo.18903598",
+      "name": "Sana Exercise Pose Landmark Dataset",
+      "herkunft": "Zenodo",
+      "doi": "10.5281/zenodo.18903598",
+      "url": "https://zenodo.org/records/18903598",
+      "version": "1.0",
+      "veroeffentlicht": "2026-03-07",
+      "quelleRoh": "zenodo:18903598",
+      "lizenz": {
+        "angabe": "cc-by-4.0",
+        "spdx": "cc-by-4.0",
+        "bedingungen": "offen, ohne Anmeldung",
+        "kommerziell": "ja",
+        "produktentwicklung": "ja",
+        "training": "ja",
+        "benchmarking": "ja",
+        "abgeleiteteDaten": "ja, mit Namensnennung (CC BY 4.0)",
+        "freigabeNoetig": false
+      },
+      "personen": "unbekannt (Studio-Personal)",
+      "uebungen": [
+        "bicep_curl",
+        "crisscross",
+        "deadlift",
+        "donkey_kick",
+        "lateral_lunge",
+        "lateral_raise",
+        "leg_raise",
+        "lunge",
+        "other",
+        "plank",
+        "pushup",
+        "row",
+        "shoulder_press",
+        "situp",
+        "squat",
+        "step_up"
+      ],
+      "videos": 0,
+      "wiederholungen": null,
+      "perspektiven": null,
+      "aufloesung": null,
+      "bildrate": "10 Hz (abgeleitet)",
+      "referenzverfahren": "manuell (Übungsklasse); Winkel aus MediaPipe (gleiche Modellfamilie wie KYDON, keine unabhängige Geometrie)",
+      "eignung": "Reale Gym-Bewegungen als Winkelzeitreihen mit 16 Klassen inkl. «other» → Prüfung kNN/DTW-Klassifikation und «unbekannte Bewegung» auf realen Daten.",
+      "einschraenkungen": "Winkel aus MediaPipe (gleiche Modellfamilie → keine unabhängige Geometriereferenz); auf [0,1] normiert; 10 Hz; keine Wiederholungsmarken bestätigt; Personenzahl unbekannt.",
+      "rang": 8,
+      "klasse": "P",
+      "volumenBytes": 29232738,
+      "dateienAnzahl": 1,
+      "dateien": [
+        {
+          "name": "sana-exercise-dataset-v1.0.zip",
+          "groesse": 29232738,
+          "url": "https://zenodo.org/api/records/18903598/files/sana-exercise-dataset-v1.0.zip/content",
+          "pruefsumme": "md5:717f319fb935632589c464cd27200a24"
+        }
+      ],
+      "download": "Zenodo-API https://zenodo.org/api/records/18903598 → files[].links.self (MD5 in files[].checksum)",
+      "bestaetigt": [
+        "dateien",
+        "lizenz.angabe",
+        "lizenz.bedingungen",
+        "name",
+        "version",
+        "volumenBytes"
+      ],
+      "beschreibung": "Joint angle time series extracted from gym exercise demonstration videos using MediaPipe BlazePose (pose_landmarker_heavy). Released in support of the master's thesis \"Real-Time Exercise Recognition and Repetition Counting System from Monocular Gym Video\", Alma Mater Studiorum - Universita di Bologna, 2026. 330 CSV files, 117,658 rows, 16 exercise classes, ~60.5 MB. Format: CSV, 29 columns per row",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.17632/cjnv7m9tdx.1",
+      "name": "CMJ validity of five methods - Králik et al. 2025",
+      "herkunft": "Mendeley Data",
+      "doi": "10.17632/cjnv7m9tdx.1",
+      "url": "https://data.mendeley.com/datasets/cjnv7m9tdx/1",
+      "version": null,
+      "veroeffentlicht": "2025",
+      "quelleRoh": "datacite:10.17632/cjnv7m9tdx.1",
+      "lizenz": {
+        "angabe": "Creative Commons Attribution 4.0 International",
+        "spdx": "cc-by-4.0",
+        "bedingungen": null,
+        "kommerziell": "ja",
+        "produktentwicklung": "ja",
+        "training": "ja",
+        "benchmarking": "ja",
+        "abgeleiteteDaten": "ja, mit Namensnennung (CC BY 4.0)",
+        "freigabeNoetig": false
+      },
+      "personen": null,
+      "uebungen": [
+        "Countermovement Jump"
+      ],
+      "videos": 0,
+      "wiederholungen": null,
+      "perspektiven": null,
+      "aufloesung": null,
+      "bildrate": null,
+      "referenzverfahren": "kraftmessplatte (VALD ForceDecks, Impuls-Impuls-Methode) gegen gFlight, Enode, MyJump2 (Video-App), OptoJump",
+      "eignung": "Ergebnisebene: Abweichung einer Video-Flugzeit-App (MyJump2) gegen Kraftmessplatte → Erwartungswert für KYDONs kamerabasierte Sprunghöhe.",
+      "einschraenkungen": "Dateiliste über Mendeley nicht ohne Konto/API lesbar (robots.txt sperrt /api/); nur abgeleitete Höhen, keine Zeitreihen (unbestätigt).",
+      "rang": 9,
+      "klasse": "P",
+      "volumenBytes": null,
+      "dateienAnzahl": 0,
+      "dateien": [],
+      "download": "Mendeley-Seite https://data.mendeley.com/datasets/cjnv7m9tdx/1 («Download All»); Dateiliste durch R13-D",
+      "bestaetigt": [
+        "lizenz.angabe",
+        "name",
+        "version"
+      ],
+      "beschreibung": "This dataset is attached to the study that assessed the measurement of CMJ height validity of four portable devices gFlight, Enode, MyJump2, and OptoJump and force plates flight time method against the Vald ForceDecks system using the impulse-momentum method.",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.5281/zenodo.10559504",
+      "name": "Kuopio gait dataset: motion capture, inertial measurement and video-based sagittal-plane keypoint data from walking trials",
+      "herkunft": "Zenodo",
+      "doi": "10.5281/zenodo.10559504",
+      "url": "https://zenodo.org/records/10559504",
+      "version": "1.0.0",
+      "veroeffentlicht": "2024-01-24",
+      "quelleRoh": "zenodo:10559504",
+      "lizenz": {
+        "angabe": "cc-by-4.0",
+        "spdx": "cc-by-4.0",
+        "bedingungen": "offen, ohne Anmeldung",
+        "kommerziell": "ja",
+        "produktentwicklung": "ja",
+        "training": "ja",
+        "benchmarking": "ja",
+        "abgeleiteteDaten": "ja, mit Namensnennung (CC BY 4.0)",
+        "freigabeNoetig": false
+      },
+      "personen": 51,
+      "uebungen": [
+        "Gehen (barfuß)"
+      ],
+      "videos": 0,
+      "wiederholungen": null,
+      "perspektiven": "sagittal (OpenPose-Schlüsselpunkte)",
+      "aufloesung": null,
+      "bildrate": null,
+      "referenzverfahren": "marker + kraftmessplatte, IMU (Xsens)",
+      "eignung": "Gangereignisse aus Kraftmessplatte gegen sagittale Schlüsselpunkte – Muster für Gangereignis-Logik.",
+      "einschraenkungen": "Nur Gehen; Schlüsselpunkte aus OpenPose (Modell nicht kommerziell nutzbar – nur die Daten sind CC BY); 23,3 GB.",
+      "rang": 10,
+      "klasse": "P-",
+      "volumenBytes": 23298742902,
+      "dateienAnzahl": 6,
+      "dateien": [
+        {
+          "name": "OpenPose_to_keypoint_table.m",
+          "groesse": 6765,
+          "url": "https://zenodo.org/api/records/10559504/files/OpenPose_to_keypoint_table.m/content",
+          "pruefsumme": "md5:5127693f3fa93094e2eac430907006e3"
+        },
+        {
+          "name": "measurement_data_35_to_51.zip",
+          "groesse": 7336583345,
+          "url": "https://zenodo.org/api/records/10559504/files/measurement_data_35_to_51.zip/content",
+          "pruefsumme": "md5:200c10674354ce2d052b14816f93f408"
+        },
+        {
+          "name": "measurement_data_1_to_17.zip",
+          "groesse": 7259126563,
+          "url": "https://zenodo.org/api/records/10559504/files/measurement_data_1_to_17.zip/content",
+          "pruefsumme": "md5:edab84684570169b3f0d239b2d9fa629"
+        },
+        {
+          "name": "measurement_data_18_to_34.zip",
+          "groesse": 8703000947,
+          "url": "https://zenodo.org/api/records/10559504/files/measurement_data_18_to_34.zip/content",
+          "pruefsumme": "md5:8728c009f535d6198a03e853acc21d21"
+        },
+        {
+          "name": "readme.txt",
+          "groesse": 5638,
+          "url": "https://zenodo.org/api/records/10559504/files/readme.txt/content",
+          "pruefsumme": "md5:347ea503f7a19dd6b4f994b083cee6c3"
+        },
+        {
+          "name": "info_participants.xlsx",
+          "groesse": 19644,
+          "url": "https://zenodo.org/api/records/10559504/files/info_participants.xlsx/content",
+          "pruefsumme": "md5:013c2dc43224098bdd9ed94885146e50"
+        }
+      ],
+      "download": "Zenodo-API https://zenodo.org/api/records/10559504 → files[].links.self (MD5 in files[].checksum)",
+      "bestaetigt": [
+        "dateien",
+        "lizenz.angabe",
+        "lizenz.bedingungen",
+        "name",
+        "version",
+        "volumenBytes"
+      ],
+      "beschreibung": "This dataset contains motion capture (3D marker trajectories, ground reaction forces and moments), inertial measurement unit (wearable Movella Xsens MTw Awinda sensors on the pelvis, both thighs, both shanks, and both feet), and sagittal-plane video (anatomical keypoints identified with the OpenPose human pose estimation algorithm) data. The data is from 51 willing participants and collected in th",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.5281/zenodo.11522050",
+      "name": "Lower-body Inertial Sensor and Optical Motion Capture Recordings of Walking and Running",
+      "herkunft": "Zenodo",
+      "doi": "10.5281/zenodo.11522050",
+      "url": "https://zenodo.org/records/11522050",
+      "version": null,
+      "veroeffentlicht": "2024-06-07",
+      "quelleRoh": "zenodo:11522050",
+      "lizenz": {
+        "angabe": "cc-by-4.0",
+        "spdx": "cc-by-4.0",
+        "bedingungen": "offen, ohne Anmeldung",
+        "kommerziell": "ja",
+        "produktentwicklung": "ja",
+        "training": "ja",
+        "benchmarking": "ja",
+        "abgeleiteteDaten": "ja, mit Namensnennung (CC BY 4.0)",
+        "freigabeNoetig": false
+      },
+      "personen": 10,
+      "uebungen": [
+        "Gehen und Laufen über Grund, mehrere Geschwindigkeiten"
+      ],
+      "videos": 0,
+      "wiederholungen": null,
+      "perspektiven": null,
+      "aufloesung": null,
+      "bildrate": null,
+      "referenzverfahren": "marker (optisch), IMU; Kraftmessplatten laut Dorschky 2019 (unbestätigt)",
+      "eignung": "Laufreferenz (Kontakt, Frequenz) auf Markerdaten; Parquet.",
+      "einschraenkungen": "IMU-Dateien groß (je ≈ 1 GB); kein Video; 11,8 GB.",
+      "rang": 11,
+      "klasse": "P-",
+      "volumenBytes": 11813039592,
+      "dateienAnzahl": 32,
+      "dateien": [
+        {
+          "name": "P10_mean.parquet",
+          "groesse": 590468,
+          "url": "https://zenodo.org/api/records/11522050/files/P10_mean.parquet/content",
+          "pruefsumme": "md5:cf0173569e38f9de30f49ff9054f8ff6"
+        },
+        {
+          "name": "P02_IMU.parquet",
+          "groesse": 1064811074,
+          "url": "https://zenodo.org/api/records/11522050/files/P02_IMU.parquet/content",
+          "pruefsumme": "md5:dc86faf5c2e8c885bf5b49a34e62ca24"
+        },
+        {
+          "name": "P05_OMC.parquet",
+          "groesse": 22403126,
+          "url": "https://zenodo.org/api/records/11522050/files/P05_OMC.parquet/content",
+          "pruefsumme": "md5:47a60fade9d3b10e6ef963e6547239b2"
+        },
+        {
+          "name": "P02_mean.parquet",
+          "groesse": 590288,
+          "url": "https://zenodo.org/api/records/11522050/files/P02_mean.parquet/content",
+          "pruefsumme": "md5:c80ee2d2f72a9cca294fb4fb3e5e04ef"
+        },
+        {
+          "name": "P05_mean.parquet",
+          "groesse": 590730,
+          "url": "https://zenodo.org/api/records/11522050/files/P05_mean.parquet/content",
+          "pruefsumme": "md5:5c0bdda6de899da8bbd27bd7224f0ef2"
+        },
+        {
+          "name": "P08_OMC.parquet",
+          "groesse": 21073899,
+          "url": "https://zenodo.org/api/records/11522050/files/P08_OMC.parquet/content",
+          "pruefsumme": "md5:41c32adb295d40e265ff42cd2ae963ea"
+        },
+        {
+          "name": "P01_mean.parquet",
+          "groesse": 590174,
+          "url": "https://zenodo.org/api/records/11522050/files/P01_mean.parquet/content",
+          "pruefsumme": "md5:25d4310f494ed9e69cea0266e1f4991e"
+        },
+        {
+          "name": "P06_mean.parquet",
+          "groesse": 590561,
+          "url": "https://zenodo.org/api/records/11522050/files/P06_mean.parquet/content",
+          "pruefsumme": "md5:f9eff4e6e96a61171d455c5c7251fa93"
+        },
+        {
+          "name": "P10_OMC.parquet",
+          "groesse": 24002503,
+          "url": "https://zenodo.org/api/records/11522050/files/P10_OMC.parquet/content",
+          "pruefsumme": "md5:2015b203f7d85c6ee5a2bd95b5d0a8ee"
+        },
+        {
+          "name": "P04_OMC.parquet",
+          "groesse": 20179059,
+          "url": "https://zenodo.org/api/records/11522050/files/P04_OMC.parquet/content",
+          "pruefsumme": "md5:87160443fd2e74950c09fc837fc0f57e"
+        },
+        {
+          "name": "P06_IMU.parquet",
+          "groesse": 1051829418,
+          "url": "https://zenodo.org/api/records/11522050/files/P06_IMU.parquet/content",
+          "pruefsumme": "md5:d08a0867edf7b1647dd00f82f2ab6f58"
+        },
+        {
+          "name": "P04_mean.parquet",
+          "groesse": 590436,
+          "url": "https://zenodo.org/api/records/11522050/files/P04_mean.parquet/content",
+          "pruefsumme": "md5:3c917f32677846314b388f297a20e1cb"
+        },
+        {
+          "name": "P08_IMU.parquet",
+          "groesse": 1222302577,
+          "url": "https://zenodo.org/api/records/11522050/files/P08_IMU.parquet/content",
+          "pruefsumme": "md5:acf6b0bec43d8c6ade5f3e0a781e119f"
+        },
+        {
+          "name": "P06_OMC.parquet",
+          "groesse": 23501203,
+          "url": "https://zenodo.org/api/records/11522050/files/P06_OMC.parquet/content",
+          "pruefsumme": "md5:2d460ea88de66e5abaa9883db6a5774d"
+        },
+        {
+          "name": "P10_IMU.parquet",
+          "groesse": 1041234447,
+          "url": "https://zenodo.org/api/records/11522050/files/P10_IMU.parquet/content",
+          "pruefsumme": "md5:107701ebc48cc65a1c181a98cd614901"
+        },
+        {
+          "name": "P08_mean.parquet",
+          "groesse": 590630,
+          "url": "https://zenodo.org/api/records/11522050/files/P08_mean.parquet/content",
+          "pruefsumme": "md5:71a9929dfefc015002639fbac99f9d54"
+        },
+        {
+          "name": "ParticipantInfo.csv",
+          "groesse": 1473,
+          "url": "https://zenodo.org/api/records/11522050/files/ParticipantInfo.csv/content",
+          "pruefsumme": "md5:578623553069c2399d91c4f96ace63f1"
+        },
+        {
+          "name": "P07_IMU.parquet",
+          "groesse": 1771772503,
+          "url": "https://zenodo.org/api/records/11522050/files/P07_IMU.parquet/content",
+          "pruefsumme": "md5:ec7eb49e3d7d8c9a2f9b145493daa295"
+        },
+        {
+          "name": "P04_IMU.parquet",
+          "groesse": 1325072050,
+          "url": "https://zenodo.org/api/records/11522050/files/P04_IMU.parquet/content",
+          "pruefsumme": "md5:49f68194f31a4caa02ab77c580e52e95"
+        },
+        {
+          "name": "P07_OMC.parquet",
+          "groesse": 21284112,
+          "url": "https://zenodo.org/api/records/11522050/files/P07_OMC.parquet/content",
+          "pruefsumme": "md5:6e6557bcc0fb0ae6f987a08464de3380"
+        },
+        {
+          "name": "P09_OMC.parquet",
+          "groesse": 23413203,
+          "url": "https://zenodo.org/api/records/11522050/files/P09_OMC.parquet/content",
+          "pruefsumme": "md5:54e82d09714b0bab0aa756fa94178a05"
+        },
+        {
+          "name": "P02_OMC.parquet",
+          "groesse": 22050943,
+          "url": "https://zenodo.org/api/records/11522050/files/P02_OMC.parquet/content",
+          "pruefsumme": "md5:c150224753097aeeb42b9bd0784e7d58"
+        },
+        {
+          "name": "P01_OMC.parquet",
+          "groesse": 19546598,
+          "url": "https://zenodo.org/api/records/11522050/files/P01_OMC.parquet/content",
+          "pruefsumme": "md5:51c47e6e0f1f34c59030e6233235fc6d"
+        },
+        {
+          "name": "P01_IMU.parquet",
+          "groesse": 1175973037,
+          "url": "https://zenodo.org/api/records/11522050/files/P01_IMU.parquet/content",
+          "pruefsumme": "md5:54aca01f5cd9a0398b1f553ab4581129"
+        },
+        {
+          "name": "P03_OMC.parquet",
+          "groesse": 23269007,
+          "url": "https://zenodo.org/api/records/11522050/files/P03_OMC.parquet/content",
+          "pruefsumme": "md5:495fcb53fb4bbfbfb922e5e247c451ca"
+        },
+        {
+          "name": "P07_mean.parquet",
+          "groesse": 590076,
+          "url": "https://zenodo.org/api/records/11522050/files/P07_mean.parquet/content",
+          "pruefsumme": "md5:911ba8eccbb6f738f1457d46bcf6202b"
+        },
+        {
+          "name": "P03_IMU.parquet",
+          "groesse": 937835156,
+          "url": "https://zenodo.org/api/records/11522050/files/P03_IMU.parquet/content",
+          "pruefsumme": "md5:8f0a91a345178e103162e78cc9b2bd6e"
+        },
+        {
+          "name": "P03_mean.parquet",
+          "groesse": 590109,
+          "url": "https://zenodo.org/api/records/11522050/files/P03_mean.parquet/content",
+          "pruefsumme": "md5:d45a9af4282aa3569efa0b13dd4f2bdf"
+        },
+        {
+          "name": "P05_IMU.parquet",
+          "groesse": 1108264250,
+          "url": "https://zenodo.org/api/records/11522050/files/P05_IMU.parquet/content",
+          "pruefsumme": "md5:3da6df12561a8969dbc2043049c201ec"
+        },
+        {
+          "name": "P09_IMU.parquet",
+          "groesse": 887308200,
+          "url": "https://zenodo.org/api/records/11522050/files/P09_IMU.parquet/content",
+          "pruefsumme": "md5:83124078024c84475430019576ab8a3f"
+        },
+        {
+          "name": "P09_mean.parquet",
+          "groesse": 590970,
+          "url": "https://zenodo.org/api/records/11522050/files/P09_mean.parquet/content",
+          "pruefsumme": "md5:33ef8fe49604096069fcbc56e3732311"
+        },
+        {
+          "name": "README.txt",
+          "groesse": 7312,
+          "url": "https://zenodo.org/api/records/11522050/files/README.txt/content",
+          "pruefsumme": "md5:2d628f0d7c45f0c145df120e450201ef"
+        }
+      ],
+      "download": "Zenodo-API https://zenodo.org/api/records/11522050 → files[].links.self (MD5 in files[].checksum)",
+      "bestaetigt": [
+        "dateien",
+        "lizenz.angabe",
+        "lizenz.bedingungen",
+        "name",
+        "version",
+        "volumenBytes"
+      ],
+      "beschreibung": "This dataset contains lower-body inertial sensor (IMU) data and optical motion capture (OMC) data from ten participants walking and running overground at different speeds. The data recording is described in this publication: Dorschky, E., Nitschke, M., Seifer, A. K., van den Bogert, A. J., &amp; Eskofier, B. M. (2019). Estimation of gait kinematics and kinetics from inertial sensor data using opti",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.5281/zenodo.17935737",
+      "name": "UCOPhyRehab++: Multi-modal and multi-view dataset for human rehabilitation analysis",
+      "herkunft": "Zenodo",
+      "doi": "10.5281/zenodo.17935737",
+      "url": "https://zenodo.org/records/17935737",
+      "version": null,
+      "veroeffentlicht": "2025-12-15",
+      "quelleRoh": "zenodo:17935737",
+      "lizenz": {
+        "angabe": "cc-by-4.0",
+        "spdx": "cc-by-4.0",
+        "bedingungen": "offen, ohne Anmeldung",
+        "kommerziell": "ja",
+        "produktentwicklung": "ja",
+        "training": "ja",
+        "benchmarking": "ja",
+        "abgeleiteteDaten": "ja, mit Namensnennung (CC BY 4.0)",
+        "freigabeNoetig": false
+      },
+      "personen": null,
+      "uebungen": [
+        "standardisierte Reha-Übungen (links/rechts)"
+      ],
+      "videos": "keine RGB-Videos; Silhouetten, optischer Fluss, Segmentierung",
+      "wiederholungen": null,
+      "perspektiven": "mehrere synchronisierte Ansichten",
+      "aufloesung": null,
+      "bildrate": null,
+      "referenzverfahren": "marker (OptiTrack) mit Gelenkwinkeln (dataset_3d_with_angles.json, 230 MB)",
+      "eignung": "Mehransichts-Struktur mit OptiTrack-Winkeln; nur die 3D/Winkel-Datei ist für KYDON verwertbar.",
+      "einschraenkungen": "Ohne RGB kein MediaPipe-Lauf; Reha statt Kraft; 9,7 GB.",
+      "rang": 12,
+      "klasse": "P-",
+      "volumenBytes": 9745073335,
+      "dateienAnzahl": 8,
+      "dateien": [
+        {
+          "name": "sils_cropped.zip",
+          "groesse": 1561872956,
+          "url": "https://zenodo.org/api/records/17935737/files/sils_cropped.zip/content",
+          "pruefsumme": "md5:f64e6683f236877382992cb968120828"
+        },
+        {
+          "name": "samples.zip",
+          "groesse": 326836604,
+          "url": "https://zenodo.org/api/records/17935737/files/samples.zip/content",
+          "pruefsumme": "md5:6ce1e05b66f6fab711b8c6ecf5866a34"
+        },
+        {
+          "name": "sils.zip",
+          "groesse": 996496539,
+          "url": "https://zenodo.org/api/records/17935737/files/sils.zip/content",
+          "pruefsumme": "md5:8f09d604cbfad82cb6bd1589a33da3b7"
+        },
+        {
+          "name": "of_gmflow.zip",
+          "groesse": 1427569322,
+          "url": "https://zenodo.org/api/records/17935737/files/of_gmflow.zip/content",
+          "pruefsumme": "md5:245f297293d1ae4f0cd3edbf3cc7252e"
+        },
+        {
+          "name": "of_tvl1.zip",
+          "groesse": 2746996619,
+          "url": "https://zenodo.org/api/records/17935737/files/of_tvl1.zip/content",
+          "pruefsumme": "md5:72c979f06bb2cc1668ee866b127c219c"
+        },
+        {
+          "name": "dataset_3d_with_angles.json",
+          "groesse": 230334280,
+          "url": "https://zenodo.org/api/records/17935737/files/dataset_3d_with_angles.json/content",
+          "pruefsumme": "md5:73026a0b44ada0603a6de63dd70f9fd4"
+        },
+        {
+          "name": "ucophyrehab2_data.jsonl",
+          "groesse": 149416,
+          "url": "https://zenodo.org/api/records/17935737/files/ucophyrehab2_data.jsonl/content",
+          "pruefsumme": "md5:cd67039d464660600a564cfef4b25742"
+        },
+        {
+          "name": "semantic_segmentation.zip",
+          "groesse": 2454817599,
+          "url": "https://zenodo.org/api/records/17935737/files/semantic_segmentation.zip/content",
+          "pruefsumme": "md5:828eccb02c60b80804a80a3b099f4dc9"
+        }
+      ],
+      "download": "Zenodo-API https://zenodo.org/api/records/17935737 → files[].links.self (MD5 in files[].checksum)",
+      "bestaetigt": [
+        "dateien",
+        "lizenz.angabe",
+        "lizenz.bedingungen",
+        "name",
+        "version",
+        "volumenBytes"
+      ],
+      "beschreibung": "Dataset Description UCOPhyRehab++ is a multi-view, multi-modal video dataset designed for research on physical rehabilitation analysis , human motion understanding , and computer vision&ndash;based biomechanical assessment . The dataset captures subjects performing a set of standardized rehabilitation exercises under controlled conditions, enabling the study of motion patterns from both visual and",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.5281/zenodo.24265019",
+      "name": "Raw data + R-code: Sources of prediction error in velocity-based 1RM estimation for squat, bench press, and deadlift: Model shape, multilevel pooling, lifter consistency, and profile congruence",
+      "herkunft": "Zenodo",
+      "doi": "10.5281/zenodo.24265019",
+      "url": "https://zenodo.org/records/24265019",
+      "version": null,
+      "veroeffentlicht": "2026-11-15",
+      "quelleRoh": "zenodo:24265019",
+      "lizenz": {
+        "angabe": "cc-by-4.0",
+        "spdx": "cc-by-4.0",
+        "bedingungen": "offen, ohne Anmeldung",
+        "kommerziell": "ja",
+        "produktentwicklung": "ja",
+        "training": "ja",
+        "benchmarking": "ja",
+        "abgeleiteteDaten": "ja, mit Namensnennung (CC BY 4.0)",
+        "freigabeNoetig": false
+      },
+      "personen": null,
+      "uebungen": [
+        "Kniebeuge",
+        "Bankdrücken",
+        "Kreuzheben"
+      ],
+      "videos": 0,
+      "wiederholungen": null,
+      "perspektiven": null,
+      "aufloesung": null,
+      "bildrate": null,
+      "referenzverfahren": "VBT-Messgerät (Typ unbestätigt), Satzwerte",
+      "eignung": "Last-Geschwindigkeits-Werte für Plausibilitätsprüfung der Hantelgeschwindigkeit (Bereiche, nicht Zeitreihen).",
+      "einschraenkungen": "Nur Tabellenwerte; Gerät und Messmethode nicht geprüft.",
+      "rang": 13,
+      "klasse": "P-",
+      "volumenBytes": 706307,
+      "dateienAnzahl": 4,
+      "dateien": [
+        {
+          "name": "data_public.csv",
+          "groesse": 449474,
+          "url": "https://zenodo.org/api/records/24265019/files/data_public.csv/content",
+          "pruefsumme": "md5:cf1ec52fbc9a7886307d88b800fbffa2"
+        },
+        {
+          "name": "VBT STRENGTH PREDICTION CODE.R",
+          "groesse": 203904,
+          "url": "https://zenodo.org/api/records/24265019/files/VBT%20STRENGTH%20PREDICTION%20CODE.R/content",
+          "pruefsumme": "md5:55de5653b4a5cbdd95c2126e1e34f7c6"
+        },
+        {
+          "name": "VBT STRENGTH PREDICTION SENSITIVITY CODE.R",
+          "groesse": 51291,
+          "url": "https://zenodo.org/api/records/24265019/files/VBT%20STRENGTH%20PREDICTION%20SENSITIVITY%20CODE.R/content",
+          "pruefsumme": "md5:7a074d00e1907b67d17497d59b15dc8f"
+        },
+        {
+          "name": "desc_data_public.csv",
+          "groesse": 1638,
+          "url": "https://zenodo.org/api/records/24265019/files/desc_data_public.csv/content",
+          "pruefsumme": "md5:f912d64ae4cc8d45e0367938a1509f0a"
+        }
+      ],
+      "download": "Zenodo-API https://zenodo.org/api/records/24265019 → files[].links.self (MD5 in files[].checksum)",
+      "bestaetigt": [
+        "dateien",
+        "lizenz.angabe",
+        "lizenz.bedingungen",
+        "name",
+        "version",
+        "volumenBytes"
+      ],
+      "beschreibung": "",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.6084/m9.figshare.22615546",
+      "name": "Data for \"The validity of a smartphone app using artificial intelligence for the real time measurement of barbell velocity in the bench press exercise\"",
+      "herkunft": "Figshare",
+      "doi": "10.6084/m9.figshare.22615546",
+      "url": "https://figshare.com/articles/dataset/Data_for_The_validity_of_a_smartphone_app_using_artificial_intelligence_for_the_real_time_measurement_of_barbell_velocity_in_the_bench_press_exercise_/22615546",
+      "version": "1",
+      "veroeffentlicht": "2023-04-13",
+      "quelleRoh": "figshare:22615546",
+      "lizenz": {
+        "angabe": null,
+        "spdx": null,
+        "bedingungen": "offen, ohne Anmeldung",
+        "kommerziell": "unklar",
+        "produktentwicklung": "unklar",
+        "training": "unklar",
+        "benchmarking": "unklar",
+        "abgeleiteteDaten": "unklar",
+        "freigabeNoetig": true
+      },
+      "personen": null,
+      "uebungen": [
+        "Bankdrücken"
+      ],
+      "videos": 0,
+      "wiederholungen": null,
+      "perspektiven": null,
+      "aufloesung": null,
+      "bildrate": null,
+      "referenzverfahren": "Referenz laut Titel (Gerät unbestätigt) gegen KI-Smartphone-App",
+      "eignung": "Ergebnisebene: Abweichung einer kamerabasierten Hantelgeschwindigkeits-App.",
+      "einschraenkungen": "Figshare-Lizenzfeld leer, DataCite nennt «CC BY» → Widerspruch, vor Nutzung klären; 2,8 kB.",
+      "rang": 14,
+      "klasse": "U",
+      "volumenBytes": 2810,
+      "dateienAnzahl": 1,
+      "dateien": [
+        {
+          "name": "data_VBTapp.csv",
+          "groesse": 2810,
+          "url": "https://ndownloader.figshare.com/files/40138213",
+          "pruefsumme": null
+        }
+      ],
+      "download": "Figshare-API https://api.figshare.com/v2/articles/22615546 → files[].download_url (computed_md5)",
+      "bestaetigt": [
+        "dateien",
+        "name",
+        "version",
+        "volumenBytes"
+      ],
+      "beschreibung": "Raw data for the paper entitled \" The validity of a smartphone app using artificial intelligence for the real time measurement of barbell velocity in the bench press exercise\"",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.5281/zenodo.24013266",
+      "name": "Contribution of the countermovement to vertical jump performance in elite male handball players: a force-plate comparison of countermovement and squat jumps, eccentric-phase variables and bilateral asymmetry – data and code",
+      "herkunft": "Zenodo",
+      "doi": "10.5281/zenodo.24013266",
+      "url": "https://zenodo.org/records/24013266",
+      "version": null,
+      "veroeffentlicht": "2026-11-06",
+      "quelleRoh": "zenodo:24013266",
+      "lizenz": {
+        "angabe": "cc-by-4.0",
+        "spdx": "cc-by-4.0",
+        "bedingungen": "offen, ohne Anmeldung",
+        "kommerziell": "ja",
+        "produktentwicklung": "ja",
+        "training": "ja",
+        "benchmarking": "ja",
+        "abgeleiteteDaten": "ja, mit Namensnennung (CC BY 4.0)",
+        "freigabeNoetig": false
+      },
+      "personen": 17,
+      "uebungen": [
+        "CMJ",
+        "Squat Jump"
+      ],
+      "videos": 0,
+      "wiederholungen": "2 je Sprungart (Mittel/Max)",
+      "perspektiven": null,
+      "aufloesung": null,
+      "bildrate": null,
+      "referenzverfahren": "kraftmessplatte (ForceDecks, Exportwerte)",
+      "eignung": "Nur Bereichsprüfung (Plausibilität von Sprungkennzahlen).",
+      "einschraenkungen": "Aggregierte Exportwerte, keine Kraft-Zeit-Kurven.",
+      "rang": 15,
+      "klasse": "P-",
+      "volumenBytes": 62084,
+      "dateienAnzahl": 2,
+      "dateien": [
+        {
+          "name": "CMJ_SJ_Zenodo_package.zip",
+          "groesse": 57470,
+          "url": "https://zenodo.org/api/records/24013266/files/CMJ_SJ_Zenodo_package.zip/content",
+          "pruefsumme": "md5:832a69e86188d0f1f4402fa7f07ff5e0"
+        },
+        {
+          "name": "README.md",
+          "groesse": 4614,
+          "url": "https://zenodo.org/api/records/24013266/files/README.md/content",
+          "pruefsumme": "md5:8a2bf6e4773db7c0dd37d720e3c64281"
+        }
+      ],
+      "download": "Zenodo-API https://zenodo.org/api/records/24013266 → files[].links.self (MD5 in files[].checksum)",
+      "bestaetigt": [
+        "dateien",
+        "lizenz.angabe",
+        "lizenz.bedingungen",
+        "name",
+        "version",
+        "volumenBytes"
+      ],
+      "beschreibung": "Anonymised raw data and R code for the manuscript \"Contribution of the countermovement to vertical jump performance in elite male handball players\" (submitted to PeerJ). Seventeen elite male handball players performed two countermovement jump (CMJ) and two squat jump (SJ) trials on a dual force plate (ForceDecks, VALD Performance). The dataset contains the device export (two-trial means and maxima",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.5281/zenodo.16930067",
+      "name": "Dataset for: \"Biomechanical and Neuromuscular Differences Between Professional and Varsity Football Players During Countermovement and Approach Jumps\"",
+      "herkunft": "Zenodo",
+      "doi": "10.5281/zenodo.16930067",
+      "url": "https://zenodo.org/records/16930067",
+      "version": null,
+      "veroeffentlicht": "2025-08-22",
+      "quelleRoh": "zenodo:16930067",
+      "lizenz": {
+        "angabe": "cc-by-4.0",
+        "spdx": "cc-by-4.0",
+        "bedingungen": "offen, ohne Anmeldung",
+        "kommerziell": "ja",
+        "produktentwicklung": "ja",
+        "training": "ja",
+        "benchmarking": "ja",
+        "abgeleiteteDaten": "ja, mit Namensnennung (CC BY 4.0)",
+        "freigabeNoetig": false
+      },
+      "personen": null,
+      "uebungen": [
+        "CMJ",
+        "Approach Jump"
+      ],
+      "videos": 0,
+      "wiederholungen": null,
+      "perspektiven": null,
+      "aufloesung": null,
+      "bildrate": null,
+      "referenzverfahren": "kraftmessplatte, Bewegungsumfänge (System unbestätigt), EMG",
+      "eignung": "Bereichsprüfung Gelenkumfänge im CMJ.",
+      "einschraenkungen": "Aggregiert, Excel.",
+      "rang": 16,
+      "klasse": "P-",
+      "volumenBytes": 1063875,
+      "dateienAnzahl": 9,
+      "dateien": [
+        {
+          "name": "EMG_AJ_Females.xlsx",
+          "groesse": 111616,
+          "url": "https://zenodo.org/api/records/16930067/files/EMG_AJ_Females.xlsx/content",
+          "pruefsumme": "md5:0e710a8fcb47b510423dc91f05c8c0d4"
+        },
+        {
+          "name": "EMG_CMJ_Males.xlsx",
+          "groesse": 131065,
+          "url": "https://zenodo.org/api/records/16930067/files/EMG_CMJ_Males.xlsx/content",
+          "pruefsumme": "md5:09b518dc85a44ad338ab060605107301"
+        },
+        {
+          "name": "EMG_AJ_Males.xlsx",
+          "groesse": 110424,
+          "url": "https://zenodo.org/api/records/16930067/files/EMG_AJ_Males.xlsx/content",
+          "pruefsumme": "md5:a372fbdd0c200daff93c98bc05f7b9ea"
+        },
+        {
+          "name": "FORCE_CMJ.xlsx",
+          "groesse": 61375,
+          "url": "https://zenodo.org/api/records/16930067/files/FORCE_CMJ.xlsx/content",
+          "pruefsumme": "md5:1ef4c09fdf55d79f3f32b3960dbe9031"
+        },
+        {
+          "name": "EMG_CMJ_Females.xlsx",
+          "groesse": 128715,
+          "url": "https://zenodo.org/api/records/16930067/files/EMG_CMJ_Females.xlsx/content",
+          "pruefsumme": "md5:07444214a51e2b6594ce90924d350f91"
+        },
+        {
+          "name": "ROM_AJ_KneeHipAnkle.xlsx",
+          "groesse": 104662,
+          "url": "https://zenodo.org/api/records/16930067/files/ROM_AJ_KneeHipAnkle.xlsx/content",
+          "pruefsumme": "md5:48f85ac5158b09f7fb5c45107110efbc"
+        },
+        {
+          "name": "ROM_AJ_Pelvis.xlsx",
+          "groesse": 58053,
+          "url": "https://zenodo.org/api/records/16930067/files/ROM_AJ_Pelvis.xlsx/content",
+          "pruefsumme": "md5:d13d3ae2a5c6027df811812dedf1fbb8"
+        },
+        {
+          "name": "ROM_CMJ_Pelvis.xlsx",
+          "groesse": 70793,
+          "url": "https://zenodo.org/api/records/16930067/files/ROM_CMJ_Pelvis.xlsx/content",
+          "pruefsumme": "md5:76324b27ff0d21a6210d2b69987b3f76"
+        },
+        {
+          "name": "ROM_CMJ_KneeHipAnkle.xlsx",
+          "groesse": 287172,
+          "url": "https://zenodo.org/api/records/16930067/files/ROM_CMJ_KneeHipAnkle.xlsx/content",
+          "pruefsumme": "md5:4292a68ed02bb1ade7d05d7edcd7c7c9"
+        }
+      ],
+      "download": "Zenodo-API https://zenodo.org/api/records/16930067 → files[].links.self (MD5 in files[].checksum)",
+      "bestaetigt": [
+        "dateien",
+        "lizenz.angabe",
+        "lizenz.bedingungen",
+        "name",
+        "version",
+        "volumenBytes"
+      ],
+      "beschreibung": "Dataset for: \"Biomechanical and Neuromuscular Differences Between Professional and Varsity Football Players During Countermovement and Approach Jumps\"",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.5281/zenodo.10975077",
+      "name": "Two Wearable Sensor Datasets recording the Countermovement Jump",
+      "herkunft": "Zenodo",
+      "doi": "10.5281/zenodo.10975077",
+      "url": "https://zenodo.org/records/10975077",
+      "version": "1.0",
+      "veroeffentlicht": "2024-04-15",
+      "quelleRoh": "zenodo:10975077",
+      "lizenz": {
+        "angabe": "cc-by-4.0",
+        "spdx": "cc-by-4.0",
+        "bedingungen": "offen, ohne Anmeldung",
+        "kommerziell": "ja",
+        "produktentwicklung": "ja",
+        "training": "ja",
+        "benchmarking": "ja",
+        "abgeleiteteDaten": "ja, mit Namensnennung (CC BY 4.0)",
+        "freigabeNoetig": false
+      },
+      "personen": 32,
+      "uebungen": [
+        "CMJ"
+      ],
+      "videos": 0,
+      "wiederholungen": "119 gültige Sprünge (Smartphone-Teil)",
+      "perspektiven": null,
+      "aufloesung": null,
+      "bildrate": "128 Hz (Smartphone-IMU)",
+      "referenzverfahren": "Smartphone- und Delsys-IMU (Referenz im Eintrag nicht genannt)",
+      "eignung": "Smartphone-Sensor-Sprungdaten; nur indirekt (KYDON nutzt Kamera).",
+      "einschraenkungen": "MATLAB .mat (Version prüfen, kein pickle); Referenz unklar.",
+      "rang": 17,
+      "klasse": "P-",
+      "volumenBytes": 50634822,
+      "dateienAnzahl": 2,
+      "dateien": [
+        {
+          "name": "SmartphoneData.mat",
+          "groesse": 4062225,
+          "url": "https://zenodo.org/api/records/10975077/files/SmartphoneData.mat/content",
+          "pruefsumme": "md5:99ed3174247637d3776e753c794ab2f7"
+        },
+        {
+          "name": "DelsysJumpData.mat",
+          "groesse": 46572597,
+          "url": "https://zenodo.org/api/records/10975077/files/DelsysJumpData.mat/content",
+          "pruefsumme": "md5:6dd42cacc8d85a825a90617ae9d805c5"
+        }
+      ],
+      "download": "Zenodo-API https://zenodo.org/api/records/10975077 → files[].links.self (MD5 in files[].checksum)",
+      "bestaetigt": [
+        "dateien",
+        "lizenz.angabe",
+        "lizenz.bedingungen",
+        "name",
+        "version",
+        "volumenBytes"
+      ],
+      "beschreibung": "These datasets come from two independent studies using wearable inertial sensors to estimate countermovement jump performance. The participants were healthy sports science students, free of injury, all of whom had given their prior written consent. Ethical approval was given by the governing institutions&rsquo; ethics committees, which included further analysis of the data. Smartphone Dataset: 119",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.6084/m9.figshare.28508259",
+      "name": "Raw data from all participants.",
+      "herkunft": "Figshare",
+      "doi": "10.6084/m9.figshare.28508259",
+      "url": "https://plos.figshare.com/articles/dataset/Raw_data_from_all_participants_/28508259",
+      "version": "1",
+      "veroeffentlicht": "2025-02-27",
+      "quelleRoh": "figshare:28508259",
+      "lizenz": {
+        "angabe": "CC BY 4.0",
+        "spdx": "CC BY 4.0",
+        "bedingungen": "offen, ohne Anmeldung",
+        "kommerziell": "ja",
+        "produktentwicklung": "ja",
+        "training": "ja",
+        "benchmarking": "ja",
+        "abgeleiteteDaten": "ja, mit Namensnennung (CC BY 4.0)",
+        "freigabeNoetig": false
+      },
+      "personen": 13,
+      "uebungen": [
+        "1RM Kniebeuge",
+        "CMJ",
+        "Squat Jump"
+      ],
+      "videos": 0,
+      "wiederholungen": null,
+      "perspektiven": null,
+      "aufloesung": null,
+      "bildrate": "Kraftmessplatte 1000 Hz (Artikel)",
+      "referenzverfahren": "kraftmessplatte (Kistler), Auswertungswerte",
+      "eignung": "Bereichsprüfung.",
+      "einschraenkungen": "Nur Excel-Zusammenfassung.",
+      "rang": 18,
+      "klasse": "P-",
+      "volumenBytes": 18633,
+      "dateienAnzahl": 1,
+      "dateien": [
+        {
+          "name": "pone.0316636.s001.xlsx",
+          "groesse": 18633,
+          "url": "https://ndownloader.figshare.com/files/52665324",
+          "pruefsumme": "md5:f3c91319256cefc47fe95ff42180de47"
+        }
+      ],
+      "download": "Figshare-API https://api.figshare.com/v2/articles/28508259 → files[].download_url (computed_md5)",
+      "bestaetigt": [
+        "dateien",
+        "lizenz.angabe",
+        "name",
+        "version",
+        "volumenBytes"
+      ],
+      "beschreibung": "Determining the one-repetition maximum (1RM) is crucial for organizing training loads, but it also is time-consuming, physically demanding, and poses a risk of injury. Vertical jumps are a less demanding and well-established method to test the ability of the lower limbs to generate great forces over a short time, which may allow for the estimation of 1RM in squatting. The purpose of this study was",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.5281/zenodo.23556259",
+      "name": "Force-time signals of back squats",
+      "herkunft": "Zenodo",
+      "doi": "10.5281/zenodo.23556259",
+      "url": "https://zenodo.org/records/23556259",
+      "version": null,
+      "veroeffentlicht": "2026-10-22",
+      "quelleRoh": "zenodo:23556259",
+      "lizenz": {
+        "angabe": "cc-by-4.0",
+        "spdx": "cc-by-4.0",
+        "bedingungen": "Embargo bis 21.10.2027",
+        "kommerziell": "ja",
+        "produktentwicklung": "ja",
+        "training": "ja",
+        "benchmarking": "ja",
+        "abgeleiteteDaten": "ja, mit Namensnennung (CC BY 4.0)",
+        "freigabeNoetig": false
+      },
+      "personen": null,
+      "uebungen": [
+        "Langhantel-Kniebeuge"
+      ],
+      "videos": 0,
+      "wiederholungen": null,
+      "perspektiven": null,
+      "aufloesung": null,
+      "bildrate": "1000 Hz",
+      "referenzverfahren": "kraftmessplatte (Hawkin Dynamics, doppelt) mit Phasengrenzen exzentrisch/Umkehr/konzentrisch",
+      "eignung": "Sehr passend für Wiederholungssegmentierung (Phasengrenzen aus Kraft).",
+      "einschraenkungen": "Gesperrt bis 21.10.2027 (Zenodo-Embargo) – erst danach ladbar.",
+      "rang": 19,
+      "klasse": "P",
+      "volumenBytes": null,
+      "dateienAnzahl": 0,
+      "dateien": [],
+      "download": "Zenodo-API https://zenodo.org/api/records/23556259 → files[].links.self (MD5 in files[].checksum)",
+      "bestaetigt": [
+        "dateien",
+        "lizenz.angabe",
+        "lizenz.bedingungen",
+        "name",
+        "version",
+        "volumenBytes"
+      ],
+      "beschreibung": "This dataset contains the raw csv files exported from the Hawkin Dynamics software from back squats measured with a dual force platform system sampling at 1,000 Hz. These files were utilized for the development, training, and validation of a convolutional neural network model for the recognition of squat phase boundaries and automatic segmentation of repetitions according to (a) eccentric onset; (",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.5281/zenodo.22309771",
+      "name": "Neuromuscular OpenCap Dataset",
+      "herkunft": "Zenodo",
+      "doi": "10.5281/zenodo.22309771",
+      "url": "https://zenodo.org/records/22309771",
+      "version": "2.0",
+      "veroeffentlicht": "2026-09-30",
+      "quelleRoh": "zenodo:22309771",
+      "lizenz": {
+        "angabe": "cc-by-4.0",
+        "spdx": "cc-by-4.0",
+        "bedingungen": "offen, ohne Anmeldung",
+        "kommerziell": "ja",
+        "produktentwicklung": "ja",
+        "training": "ja",
+        "benchmarking": "ja",
+        "abgeleiteteDaten": "ja, mit Namensnennung (CC BY 4.0)",
+        "freigabeNoetig": false
+      },
+      "personen": 415,
+      "uebungen": [
+        "funktionelle Tests (Gehen, Aufstehen u. a.; Liste unbestätigt)"
+      ],
+      "videos": 0,
+      "wiederholungen": null,
+      "perspektiven": null,
+      "aufloesung": null,
+      "bildrate": null,
+      "referenzverfahren": "keine unabhängige (OpenCap-Ergebnis)",
+      "eignung": "Nur Struktur-/Formatbeispiel für OpenCap-Ausgaben; keine Referenz.",
+      "einschraenkungen": "Patientenkollektiv; keine Goldreferenz; 6,6 GB.",
+      "rang": 20,
+      "klasse": "P-",
+      "volumenBytes": 6585018643,
+      "dateienAnzahl": 3,
+      "dateien": [
+        {
+          "name": "nmd_opencap_participant_info.csv",
+          "groesse": 114884,
+          "url": "https://zenodo.org/api/records/22309771/files/nmd_opencap_participant_info.csv/content",
+          "pruefsumme": "md5:5a3c17112a9c9c7cd53fd8e2c9b3c246"
+        },
+        {
+          "name": "table1_diseases.csv",
+          "groesse": 956,
+          "url": "https://zenodo.org/api/records/22309771/files/table1_diseases.csv/content",
+          "pruefsumme": "md5:ac8805ecf233e3f3e6a4192157016f43"
+        },
+        {
+          "name": "Neuromuscular_OpenCap_Dataset.zip",
+          "groesse": 6584902803,
+          "url": "https://zenodo.org/api/records/22309771/files/Neuromuscular_OpenCap_Dataset.zip/content",
+          "pruefsumme": "md5:f8ccc72529c125950a30e43793f0dc46"
+        }
+      ],
+      "download": "Zenodo-API https://zenodo.org/api/records/22309771 → files[].links.self (MD5 in files[].checksum)",
+      "bestaetigt": [
+        "dateien",
+        "lizenz.angabe",
+        "lizenz.bedingungen",
+        "name",
+        "version",
+        "volumenBytes"
+      ],
+      "beschreibung": "The Neuromuscular OpenCap Dataset ( Neuromuscular_OpenCap_Dataset.zip ) contains time series of body segment kinematics, marker positions, scaled musculoskeltal models, and metadata dictionaries from 415 individuals (675 data collection visits) performing movement tasks. All data were recorded and processed using OpenCap , a video-based markerless motion capture smartphone application. Our cohort ",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.5281/zenodo.13305826",
+      "name": "REHAB24-6: A multi-modal dataset of physical rehabilitation exercises",
+      "herkunft": "Zenodo",
+      "doi": "10.5281/zenodo.13305826",
+      "url": "https://zenodo.org/records/13305826",
+      "version": null,
+      "veroeffentlicht": "2024-08-28",
+      "quelleRoh": "zenodo:13305826",
+      "lizenz": {
+        "angabe": "cc-by-nc-4.0",
+        "spdx": "cc-by-nc-4.0",
+        "bedingungen": "offen, ohne Anmeldung",
+        "kommerziell": "nein",
+        "produktentwicklung": "nein",
+        "training": "nein",
+        "benchmarking": "nur nicht kommerziell",
+        "abgeleiteteDaten": "nur nicht kommerziell",
+        "freigabeNoetig": true
+      },
+      "personen": null,
+      "uebungen": [
+        "6 Reha-Übungen"
+      ],
+      "videos": "65 Aufnahmen, 2 Kameras (videos.zip 2,65 GB)",
+      "wiederholungen": 1072,
+      "perspektiven": "2 Kameras (horizontal, vertikal), verschiedene Richtungen",
+      "aufloesung": null,
+      "bildrate": "30 Hz",
+      "referenzverfahren": "marker (41 Marker, 26 Gelenke 3D/2D projiziert), manuelle Segmentierung und Korrektheitslabel",
+      "eignung": "Fachlich sehr passend (Video + Mocap + Segmentierung + Fehlerlabels).",
+      "einschraenkungen": "CC BY-NC 4.0 → «Freigabe nötig».",
+      "rang": 21,
+      "klasse": "F",
+      "volumenBytes": 5670629324,
+      "dateienAnzahl": 9,
+      "dateien": [
+        {
+          "name": "3d_markers.zip",
+          "groesse": 668016975,
+          "url": "https://zenodo.org/api/records/13305826/files/3d_markers.zip/content",
+          "pruefsumme": "md5:1c84d3729af71351f5ab44965c989713"
+        },
+        {
+          "name": "2d_markers.zip",
+          "groesse": 1106241715,
+          "url": "https://zenodo.org/api/records/13305826/files/2d_markers.zip/content",
+          "pruefsumme": "md5:bbac9590be26025cd4a3d8e8bd0adc45"
+        },
+        {
+          "name": "3d_joints.zip",
+          "groesse": 551298977,
+          "url": "https://zenodo.org/api/records/13305826/files/3d_joints.zip/content",
+          "pruefsumme": "md5:c75ae3fc13fcf16d7f4ca36b93849c74"
+        },
+        {
+          "name": "videos.zip",
+          "groesse": 2651613914,
+          "url": "https://zenodo.org/api/records/13305826/files/videos.zip/content",
+          "pruefsumme": "md5:ed183a245a1b171638e422f7a288e5a8"
+        },
+        {
+          "name": "joints_names.txt",
+          "groesse": 395,
+          "url": "https://zenodo.org/api/records/13305826/files/joints_names.txt/content",
+          "pruefsumme": "md5:3f04a37cce43086b1ea1fa49f1e4514f"
+        },
+        {
+          "name": "marker_names.txt",
+          "groesse": 581,
+          "url": "https://zenodo.org/api/records/13305826/files/marker_names.txt/content",
+          "pruefsumme": "md5:40d7171ee72d44f40dfe54f941f0e083"
+        },
+        {
+          "name": "Segmentation.csv",
+          "groesse": 53290,
+          "url": "https://zenodo.org/api/records/13305826/files/Segmentation.csv/content",
+          "pruefsumme": "md5:90b8fbd7445dd050bf27b17126c78fbe"
+        },
+        {
+          "name": "Segmentation.txt",
+          "groesse": 1729,
+          "url": "https://zenodo.org/api/records/13305826/files/Segmentation.txt/content",
+          "pruefsumme": "md5:5f2a5b886c6f794f03e1a8f642738c86"
+        },
+        {
+          "name": "2d_joints.zip",
+          "groesse": 693401748,
+          "url": "https://zenodo.org/api/records/13305826/files/2d_joints.zip/content",
+          "pruefsumme": "md5:dbfbc09d3f087482abc3f6c23bcf48bd"
+        }
+      ],
+      "download": "Zenodo-API https://zenodo.org/api/records/13305826 → files[].links.self (MD5 in files[].checksum)",
+      "bestaetigt": [
+        "dateien",
+        "lizenz.angabe",
+        "lizenz.bedingungen",
+        "name",
+        "version",
+        "volumenBytes"
+      ],
+      "beschreibung": "To enable the evaluation of HPE models and the development of exercise feedback systems, we produced a new rehabilitation dataset (REHAB24-6). The main focus is on a diverse range of exercises, views, body heights, lighting conditions, and exercise mistakes. With the publicly available RGB videos, skeleton sequences, repetition segmentation, and exercise correctness labels, this dataset offers the",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.5281/zenodo.23018128",
+      "name": "REHAB26-ViewAngles: A multi-view dataset for studying camera viewpoint in rehabilitation exercises",
+      "herkunft": "Zenodo",
+      "doi": "10.5281/zenodo.23018128",
+      "url": "https://zenodo.org/records/23018128",
+      "version": null,
+      "veroeffentlicht": "2026-09-28",
+      "quelleRoh": "zenodo:23018128",
+      "lizenz": {
+        "angabe": "cc-by-nc-4.0",
+        "spdx": "cc-by-nc-4.0",
+        "bedingungen": "offen, ohne Anmeldung",
+        "kommerziell": "nein",
+        "produktentwicklung": "nein",
+        "training": "nein",
+        "benchmarking": "nur nicht kommerziell",
+        "abgeleiteteDaten": "nur nicht kommerziell",
+        "freigabeNoetig": true
+      },
+      "personen": 5,
+      "uebungen": [
+        "3 Reha-Übungen"
+      ],
+      "videos": "45 lange Aufnahmen, 3 synchronisierte Kameras (8,4 GB)",
+      "wiederholungen": 1665,
+      "perspektiven": "3 Kameras, dichte Blickwinkel",
+      "aufloesung": null,
+      "bildrate": "30 Hz",
+      "referenzverfahren": "manuell (Segmentierung, Korrektheit, Fehlertyp); MediaPipe-Gelenke (keine unabhängige Geometrie)",
+      "eignung": "Perspektivstudie.",
+      "einschraenkungen": "CC BY-NC 4.0 → «Freigabe nötig» (im Auftrag genannt).",
+      "rang": 22,
+      "klasse": "F",
+      "volumenBytes": 9120049145,
+      "dateienAnzahl": 6,
+      "dateien": [
+        {
+          "name": "Error_types.csv",
+          "groesse": 934,
+          "url": "https://zenodo.org/api/records/23018128/files/Error_types.csv/content",
+          "pruefsumme": "md5:2f89da48c2c26b4868a59deaa4fb3ed9"
+        },
+        {
+          "name": "Segmentation.txt",
+          "groesse": 2019,
+          "url": "https://zenodo.org/api/records/23018128/files/Segmentation.txt/content",
+          "pruefsumme": "md5:502475f709390d96b599da65fa45ffd3"
+        },
+        {
+          "name": "videos.zip",
+          "groesse": 8433934055,
+          "url": "https://zenodo.org/api/records/23018128/files/videos.zip/content",
+          "pruefsumme": "md5:f21dc596f4ef84e21060a43a65c2f30b"
+        },
+        {
+          "name": "joint_names.txt",
+          "groesse": 511,
+          "url": "https://zenodo.org/api/records/23018128/files/joint_names.txt/content",
+          "pruefsumme": "md5:2d6999cedf3775d3e9dded2e87b8d035"
+        },
+        {
+          "name": "Segmentation.csv",
+          "groesse": 83334,
+          "url": "https://zenodo.org/api/records/23018128/files/Segmentation.csv/content",
+          "pruefsumme": "md5:3d1cf6b552f60ef03eb8f5db977c139f"
+        },
+        {
+          "name": "jointSequences-mediapipe.zip",
+          "groesse": 686028292,
+          "url": "https://zenodo.org/api/records/23018128/files/jointSequences-mediapipe.zip/content",
+          "pruefsumme": "md5:303ba8e1c236ee52dac7c0b8ac23789f"
+        }
+      ],
+      "download": "Zenodo-API https://zenodo.org/api/records/23018128 → files[].links.self (MD5 in files[].checksum)",
+      "bestaetigt": [
+        "dateien",
+        "lizenz.angabe",
+        "lizenz.bedingungen",
+        "name",
+        "version",
+        "volumenBytes"
+      ],
+      "beschreibung": "To enable the study of camera placement in rehabilitation monitoring and the development of viewpoint-robust exercise feedback systems, we produced a new rehabilitation dataset (REHAB26-ViewAngles). The main focus is on a dense range of viewing angles, patient orientations, synchronized multi-camera views, and clinically relevant exercise mistakes. With the publicly available RGB videos from three",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.7910/dvn/grrrom",
+      "name": "SUMediPose",
+      "herkunft": "Dataverse (dataverse.harvard.edu)",
+      "doi": "10.7910/dvn/grrrom",
+      "url": "https://doi.org/10.7910/dvn/grrrom",
+      "version": "1.0",
+      "veroeffentlicht": "2024-10-27",
+      "quelleRoh": "dataverse:doi:10.7910/DVN/GRRROM",
+      "lizenz": {
+        "angabe": "CC BY-NC-SA 4.0",
+        "spdx": null,
+        "bedingungen": "offen",
+        "kommerziell": "nein",
+        "produktentwicklung": "nein",
+        "training": "nein",
+        "benchmarking": "nur nicht kommerziell",
+        "abgeleiteteDaten": "nur nicht kommerziell",
+        "freigabeNoetig": true
+      },
+      "personen": 28,
+      "uebungen": [
+        "7 Kraft- und Konditionsübungen in 3 Geschwindigkeiten"
+      ],
+      "videos": 3444,
+      "wiederholungen": null,
+      "perspektiven": "6 Kameras im Kreis (360°)",
+      "aufloesung": null,
+      "bildrate": null,
+      "referenzverfahren": "marker (Vicon), in Kamerabilder rückprojiziert",
+      "eignung": "Fachlich ideal (Video + Vicon, Kraftübungen, viele Ansichten).",
+      "einschraenkungen": "CC BY-NC-SA 4.0 → «Freigabe nötig»; 959 GB, 3 654 Dateien.",
+      "rang": 23,
+      "klasse": "F",
+      "volumenBytes": 958772552032,
+      "dateienAnzahl": 3654,
+      "dateien": [
+        {
+          "name": "frames/C1/S11/C1S11A1D1.zip",
+          "groesse": 302409956,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624232",
+          "pruefsumme": "md5:e4af2af7df6c72006de0dfdaa8ef4f14",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S11/C1S11A1D2.zip",
+          "groesse": 258749422,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624233",
+          "pruefsumme": "md5:1dd5b2e5a23025e97f58f112eed0f23e",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S11/C1S11A3D1.zip",
+          "groesse": 563979225,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624231",
+          "pruefsumme": "md5:79eeff48e6bc1ba9d6e6a36f30d71a9b",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S11/C1S11A3D2.zip",
+          "groesse": 406968004,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624235",
+          "pruefsumme": "md5:c13ee16ca6da75cab047de4d72d40f9d",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S11/C1S11A3D3.zip",
+          "groesse": 226234223,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624234",
+          "pruefsumme": "md5:04dbac3fafc98bd269fc30214aa007fd",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S11/C1S11A4D1.zip",
+          "groesse": 534495419,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624236",
+          "pruefsumme": "md5:67ebb9796c078fd985a4ce0981da3d54",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S11/C1S11A4D2.zip",
+          "groesse": 448737520,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624237",
+          "pruefsumme": "md5:a459c0cc8095e450746e35e4e9c01533",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S11/C1S11A4D3.zip",
+          "groesse": 346147945,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624239",
+          "pruefsumme": "md5:68442aa960a4d4e663cf5f9f35f5cc55",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S11/C1S11A5D1.zip",
+          "groesse": 776483372,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624238",
+          "pruefsumme": "md5:cbe77811382b2dfbcde5bc601bfe90a5",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S11/C1S11A5D2.zip",
+          "groesse": 541039939,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624240",
+          "pruefsumme": "md5:33468dcaed8970fde5f3b181249083ee",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S11/C1S11A5D3.zip",
+          "groesse": 437654015,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624242",
+          "pruefsumme": "md5:ae62c6fe98f438504a30dae5f658c2ef",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S11/C1S11A6D1.zip",
+          "groesse": 582142298,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624241",
+          "pruefsumme": "md5:6bdda26b147214dc7de4215531f21261",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S11/C1S11A6D2.zip",
+          "groesse": 413006228,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624243",
+          "pruefsumme": "md5:3afa9eb180c3fc4b3d14a3a278555a15",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S11/C1S11A6D3.zip",
+          "groesse": 337155260,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624245",
+          "pruefsumme": "md5:4f818d84764372f104d3094508afff1f",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S11/C1S11A7D1.zip",
+          "groesse": 485382867,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624244",
+          "pruefsumme": "md5:4e5387fa99256130ae9f296498e677cc",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S11/C1S11A7D2.zip",
+          "groesse": 346120420,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624248",
+          "pruefsumme": "md5:4778d9b707353b971e7bdb1fe85d03b5",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S11/C1S11A7D3.zip",
+          "groesse": 299506787,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624246",
+          "pruefsumme": "md5:9d8efcbd27ac8de1bd9ea14b07129cf2",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S11/C1S11A8D1.zip",
+          "groesse": 390179600,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624247",
+          "pruefsumme": "md5:73e12fb75cc127e8d5dcbe29f815c318",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S11/C1S11A8D2.zip",
+          "groesse": 398920764,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624251",
+          "pruefsumme": "md5:c2973f6a5ecc6b32c9a4146dc3860c00",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S11/C1S11A8D3.zip",
+          "groesse": 179033585,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624250",
+          "pruefsumme": "md5:b39ac5d90e5e9b1976dc6587415eca64",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S11/C1S11A9D1.zip",
+          "groesse": 253622304,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624249",
+          "pruefsumme": "md5:cb398da04d5f10af28affe4c5758212c",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S11/C1S11A9D2.zip",
+          "groesse": 185113245,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624254",
+          "pruefsumme": "md5:fc65cdc1561a33d0175560b9381d3bad",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S11/C1S11A9D3.zip",
+          "groesse": 132763663,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624253",
+          "pruefsumme": "md5:9f09472a2f805b7cf6f3bc4cfd209012",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S12/C1S12A1D2.zip",
+          "groesse": 302705987,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624252",
+          "pruefsumme": "md5:b250d2a1fb7d832a405efcc23a9a091e",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S12/C1S12A3D1.zip",
+          "groesse": 492988999,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624257",
+          "pruefsumme": "md5:673134d91fa8127e225772aae89b9d7c",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S12/C1S12A3D2.zip",
+          "groesse": 268484876,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624256",
+          "pruefsumme": "md5:81132f86be1d9441e22800156e54a893",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S12/C1S12A3D3.zip",
+          "groesse": 210620263,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624255",
+          "pruefsumme": "md5:7ed72816856b737b4f7bf1455f25deb1",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S12/C1S12A4D1.zip",
+          "groesse": 484079100,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624261",
+          "pruefsumme": "md5:2bde15fe8774209ae6a50420c91df5b7",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S12/C1S12A4D2.zip",
+          "groesse": 375361391,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624260",
+          "pruefsumme": "md5:e2f44d19a6bf0b0b086797794149487a",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S12/C1S12A4D3.zip",
+          "groesse": 328778829,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624259",
+          "pruefsumme": "md5:0f8b3076fee2f2565319317b837a8c3c",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S12/C1S12A5D1.zip",
+          "groesse": 367704023,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624262",
+          "pruefsumme": "md5:8e1b721bda2868eece4a92140ba97300",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S12/C1S12A5D2.zip",
+          "groesse": 303122330,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624264",
+          "pruefsumme": "md5:6577059eda464502b4d790cfe237852b",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S12/C1S12A5D3.zip",
+          "groesse": 249384240,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624263",
+          "pruefsumme": "md5:b6d1ff8e04199dd3c73de390b3c35601",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S12/C1S12A6D1.zip",
+          "groesse": 559780775,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624266",
+          "pruefsumme": "md5:23549f1f8312d2e666f4ebb58604779a",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S12/C1S12A6D2.zip",
+          "groesse": 316005760,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624268",
+          "pruefsumme": "md5:0728ec3e7dfd29d95a419255c7da804f",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S12/C1S12A6D3.zip",
+          "groesse": 278521373,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624267",
+          "pruefsumme": "md5:0fb72883222ea74dff9d75e777be739c",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S12/C1S12A7D1.zip",
+          "groesse": 601556313,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624269",
+          "pruefsumme": "md5:cef1075ebbbe0b25e750dd3c65b231c8",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S12/C1S12A7D2.zip",
+          "groesse": 385785178,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624270",
+          "pruefsumme": "md5:51ac7aee12124f6bbd2416e7c5e03085",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S12/C1S12A7D3.zip",
+          "groesse": 255700785,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624271",
+          "pruefsumme": "md5:a21d81097cd42434a370546cd4b2333f",
+          "eingeschraenkt": false
+        },
+        {
+          "name": "frames/C1/S12/C1S12A8D1.zip",
+          "groesse": 413946870,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10624278",
+          "pruefsumme": "md5:c6b5784a8763bfe295c2e3f92b345b78",
+          "eingeschraenkt": false
+        }
+      ],
+      "dateienGekuerzt": true,
+      "download": "Dataverse-API https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/GRRROM → /api/access/datafile/<id>",
+      "bestaetigt": [
+        "dateien",
+        "lizenz.angabe",
+        "lizenz.bedingungen",
+        "name",
+        "version",
+        "volumenBytes"
+      ],
+      "beschreibung": "This dataset was developed to aid in medical-grade markerless motion capture for 2D and 3D Pose Estimation. We introduce a multimodal dataset comprising 3,444 videos, 2,896,943 image frames, and 3,804,413 corresponding 3D and 2D marker-based motion capture keypoint coordinates. The dataset includes 28 participants performing seven strength and conditioning actions at three different speeds. Video ",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.57760/sciencedb.37242",
+      "name": "a landmine press test involving 24 male athletes, based on video-based and GymAware measurements",
+      "herkunft": "Science Data Bank",
+      "doi": "10.57760/sciencedb.37242",
+      "url": "https://www.scidb.cn/detail?dataSetId=1f7673e2bd62411b8067a6bfe9794758",
+      "version": "V1",
+      "veroeffentlicht": "2026",
+      "quelleRoh": "datacite:10.57760/sciencedb.37242",
+      "lizenz": {
+        "angabe": "Creative Commons Attribution Non Commercial 4.0 International",
+        "spdx": "cc-by-nc-4.0",
+        "bedingungen": null,
+        "kommerziell": "nein",
+        "produktentwicklung": "nein",
+        "training": "nein",
+        "benchmarking": "nur nicht kommerziell",
+        "abgeleiteteDaten": "nur nicht kommerziell",
+        "freigabeNoetig": true
+      },
+      "personen": 24,
+      "uebungen": [
+        "Landmine Press"
+      ],
+      "videos": null,
+      "wiederholungen": null,
+      "perspektiven": null,
+      "aufloesung": null,
+      "bildrate": null,
+      "referenzverfahren": "encoder (GymAware) gegen videobasiertes System",
+      "eignung": "Einzige gefundene Video-gegen-Linearwegaufnehmer-Quelle.",
+      "einschraenkungen": "CC BY-NC 4.0 → «Freigabe nötig»; ob Rohvideos enthalten sind, unbestätigt.",
+      "rang": 24,
+      "klasse": "F",
+      "volumenBytes": 11579839223,
+      "dateienAnzahl": 0,
+      "dateien": [],
+      "download": "Repositorium-Seite: https://www.scidb.cn/detail?dataSetId=1f7673e2bd62411b8067a6bfe9794758",
+      "bestaetigt": [
+        "lizenz.angabe",
+        "name",
+        "version"
+      ],
+      "beschreibung": "This dataset provides synchronized biomechanical measurements from 24 male athletes performing the barbell landmine press, capturing barbell velocity and power data from both a vision-based motion tracking system and the GymAware linear encoder. It is primarily intended for assessing the agreement between these two measurement methods and serves as a valuable resource for research in sports biomec",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.5281/zenodo.24095393",
+      "name": "Data for \"Comprehensive Evaluation of Monocular and Multi-view 3D Human Pose Estimation Models for Fitness Exercise Analysis\"",
+      "herkunft": "Zenodo",
+      "doi": "10.5281/zenodo.24095393",
+      "url": "https://zenodo.org/records/24095393",
+      "version": null,
+      "veroeffentlicht": "2026-11-10",
+      "quelleRoh": "zenodo:24095393",
+      "lizenz": {
+        "angabe": "cc-by-nc-4.0",
+        "spdx": "cc-by-nc-4.0",
+        "bedingungen": "offen, ohne Anmeldung",
+        "kommerziell": "nein",
+        "produktentwicklung": "nein",
+        "training": "nein",
+        "benchmarking": "nur nicht kommerziell",
+        "abgeleiteteDaten": "nur nicht kommerziell",
+        "freigabeNoetig": true
+      },
+      "personen": 8,
+      "uebungen": [
+        "28 Fit3D-Übungen"
+      ],
+      "videos": 0,
+      "wiederholungen": null,
+      "perspektiven": null,
+      "aufloesung": null,
+      "bildrate": null,
+      "referenzverfahren": "Fit3D-Referenz nicht enthalten",
+      "eignung": "Methodenvergleich 3D-Posen auf Fitnessübungen.",
+      "einschraenkungen": "CC BY-NC 4.0 und abgeleitet aus Fit3D (N) → «Freigabe nötig».",
+      "rang": 25,
+      "klasse": "F",
+      "volumenBytes": 1206742385,
+      "dateienAnzahl": 2,
+      "dateien": [
+        {
+          "name": "README.md",
+          "groesse": 6320,
+          "url": "https://zenodo.org/api/records/24095393/files/README.md/content",
+          "pruefsumme": "md5:91578a42b7c6ccb7db49e7695aef13d0"
+        },
+        {
+          "name": "Fit3D_Zenodo_package-20261110T010444Z-1-001.zip",
+          "groesse": 1206736065,
+          "url": "https://zenodo.org/api/records/24095393/files/Fit3D_Zenodo_package-20261110T010444Z-1-001.zip/content",
+          "pruefsumme": "md5:32ee8cbb990214daef0c3e83c8a6b578"
+        }
+      ],
+      "download": "Zenodo-API https://zenodo.org/api/records/24095393 → files[].links.self (MD5 in files[].checksum)",
+      "bestaetigt": [
+        "dateien",
+        "lizenz.angabe",
+        "lizenz.bedingungen",
+        "name",
+        "version",
+        "volumenBytes"
+      ],
+      "beschreibung": "2D keypoints (RTMPose and YOLO-Pose), 3D predictions and temporally filtered predictions generated for the paper \"Comprehensive Evaluation of Monocular and Multi-view 3D Human Pose Estimation Models for Fitness Exercise Analysis\" (arXiv:2611.02929). The record contains the predictions of TCPFormer, PoseMamba-L (monocular) and MVGFormer (multi-view) on the 224 sequences (8 subjects &times; 28 exerc",
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "url:https://github.com/lc-leonardo/CFRep",
+      "name": "CFRep – rep-based exercise validation (functional fitness)",
+      "herkunft": "GitHub lc-leonardo/CFRep (Commit 3809476, 13.12.2026)",
+      "doi": null,
+      "url": "https://github.com/lc-leonardo/CFRep",
+      "version": "Commit 3809476",
+      "veroeffentlicht": null,
+      "quelleRoh": null,
+      "lizenz": {
+        "angabe": "keine LICENSE-Datei → alle Rechte vorbehalten",
+        "spdx": null,
+        "bedingungen": null,
+        "kommerziell": "unklar",
+        "produktentwicklung": "unklar",
+        "training": "unklar",
+        "benchmarking": "unklar",
+        "abgeleiteteDaten": "unklar",
+        "freigabeNoetig": true
+      },
+      "personen": 8,
+      "uebungen": [
+        "Kreuzheben",
+        "Air Squat",
+        "Double-Unders"
+      ],
+      "videos": 64,
+      "wiederholungen": 856,
+      "perspektiven": "frontal, diagonal, seitlich",
+      "aufloesung": null,
+      "bildrate": null,
+      "referenzverfahren": "manuell (zertifizierter CrossFit-Kampfrichter: rep/no-rep je Wiederholung)",
+      "eignung": "Fachlich sehr passend: echte Videos aus 3 Perspektiven mit gültigen/ungültigen Wiederholungen (Tiefe, Streckung).",
+      "einschraenkungen": "Keine Lizenz → «Freigabe nötig» (Autorenanfrage). Repository enthält 64 MP4 (≈ 1,3 GB) und HRNet-Schlüsselpunkte.",
+      "rang": 26,
+      "klasse": "U",
+      "volumenBytes": 1309120000,
+      "dateien": [
+        {
+          "name": "CFRep/*.mp4 (64)",
+          "groesse": null
+        },
+        {
+          "name": "CFRep/video_config.csv",
+          "groesse": null
+        },
+        {
+          "name": "CFRep/json_keypoints/** (769 JSON)",
+          "groesse": null
+        }
+      ],
+      "dateienAnzahl": 3,
+      "download": "nicht freigegeben",
+      "bestaetigt": [
+        "lizenz.angabe"
+      ],
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.5281/zenodo.18844906",
+      "name": "FatigueFit4: multi-modal dataset of four fitness exercises to exhaustion",
+      "herkunft": "Zenodo",
+      "doi": "10.5281/zenodo.18844906",
+      "url": "https://zenodo.org/records/18844906",
+      "version": null,
+      "veroeffentlicht": null,
+      "quelleRoh": null,
+      "lizenz": {
+        "angabe": "CC BY-NC 4.0 (laut Suchindex)",
+        "spdx": null,
+        "bedingungen": null,
+        "kommerziell": null,
+        "produktentwicklung": "nein",
+        "training": "nein",
+        "benchmarking": "nein",
+        "abgeleiteteDaten": "nein",
+        "freigabeNoetig": true
+      },
+      "personen": null,
+      "uebungen": null,
+      "videos": null,
+      "wiederholungen": null,
+      "perspektiven": null,
+      "aufloesung": null,
+      "bildrate": null,
+      "referenzverfahren": null,
+      "eignung": "–",
+      "einschraenkungen": "Eintrag liefert HTTP 410 (entfernt) – nicht verfügbar; zusätzlich NC.",
+      "rang": 27,
+      "klasse": "X",
+      "volumenBytes": null,
+      "dateien": [],
+      "dateienAnzahl": 0,
+      "download": "nicht freigegeben",
+      "bestaetigt": [],
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.21227/tzck-3179",
+      "name": "2D Video-Based RFD Prediction",
+      "herkunft": "IEEE DataPort",
+      "doi": "10.21227/tzck-3179",
+      "url": "https://ieee-dataport.org/documents/2d-video-based-rfd-prediction",
+      "version": null,
+      "veroeffentlicht": null,
+      "quelleRoh": null,
+      "lizenz": {
+        "angabe": "CC BY 4.0",
+        "spdx": null,
+        "bedingungen": null,
+        "kommerziell": null,
+        "produktentwicklung": "nein",
+        "training": "nein",
+        "benchmarking": "nein",
+        "abgeleiteteDaten": "nein",
+        "freigabeNoetig": true
+      },
+      "personen": 263,
+      "uebungen": [
+        "CMJ"
+      ],
+      "videos": null,
+      "wiederholungen": 998,
+      "perspektiven": null,
+      "aufloesung": null,
+      "bildrate": "Video 60 Hz, Kraft 1000 Hz (Studie)",
+      "referenzverfahren": "kraftmessplatte (nur in der Studie)",
+      "eignung": "Inhaltlich passend, aber Datei enthält nur 998 × 7 Merkmale (17,5 kB).",
+      "einschraenkungen": "«requires an IEEE DataPort Subscription» → kostenpflichtig, gesperrt.",
+      "rang": 28,
+      "klasse": "X",
+      "volumenBytes": null,
+      "dateien": [],
+      "dateienAnzahl": 0,
+      "download": "nicht freigegeben",
+      "bestaetigt": [
+        "lizenz.angabe"
+      ],
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.21227/239d-y988",
+      "name": "Novel Multi-Exercise Pose Estimation (MEPE) Dataset",
+      "herkunft": "IEEE DataPort",
+      "doi": "10.21227/239d-y988",
+      "url": "https://ieee-dataport.org/documents/novel-multi-exercise-pose-estimation-mepe-dataset",
+      "version": null,
+      "veroeffentlicht": null,
+      "quelleRoh": null,
+      "lizenz": {
+        "angabe": "CC BY 4.0 (DataCite)",
+        "spdx": null,
+        "bedingungen": null,
+        "kommerziell": null,
+        "produktentwicklung": "nein",
+        "training": "nein",
+        "benchmarking": "nein",
+        "abgeleiteteDaten": "nein",
+        "freigabeNoetig": true
+      },
+      "personen": null,
+      "uebungen": null,
+      "videos": null,
+      "wiederholungen": null,
+      "perspektiven": null,
+      "aufloesung": null,
+      "bildrate": null,
+      "referenzverfahren": "kamera-fremdmodell (Schlüsselpunkte aus Posenframeworks)",
+      "eignung": "Keine unabhängige Referenz.",
+      "einschraenkungen": "Seite antwortet 403; IEEE DataPort verlangt in der Regel Abo/Anmeldung (unbestätigt) → gesperrt.",
+      "rang": 29,
+      "klasse": "X",
+      "volumenBytes": null,
+      "dateien": [],
+      "dateienAnzahl": 0,
+      "download": "nicht freigegeben",
+      "bestaetigt": [
+        "lizenz.angabe"
+      ],
+      "geprueft": "2026-12-20"
+    },
+    {
+      "schema": "kydon.quelle.v1",
+      "id": "doi:10.5281/zenodo.17784133",
+      "name": "MMSx-SCAN 870-Subject Raw Dataset – «The Death of Knees Out Study»",
+      "herkunft": "Zenodo",
+      "doi": "10.5281/zenodo.17784133",
+      "url": "https://zenodo.org/records/17784134",
+      "version": null,
+      "veroeffentlicht": null,
+      "quelleRoh": null,
+      "lizenz": {
+        "angabe": "CC BY 4.0",
+        "spdx": null,
+        "bedingungen": null,
+        "kommerziell": null,
+        "produktentwicklung": "nein",
+        "training": "nein",
+        "benchmarking": "nein",
+        "abgeleiteteDaten": "nein",
+        "freigabeNoetig": true
+      },
+      "personen": null,
+      "uebungen": null,
+      "videos": null,
+      "wiederholungen": null,
+      "perspektiven": null,
+      "aufloesung": null,
+      "bildrate": null,
+      "referenzverfahren": null,
+      "eignung": "Ungeeignet.",
+      "einschraenkungen": "Unplausibel: 870 Personen mit «3D-Mocap und Kraftmessplatten» in 0,1 MB, werbliche Aussagen, kein Peer-Review → nicht als Referenz verwenden.",
+      "rang": 30,
+      "klasse": "X",
+      "volumenBytes": null,
+      "dateien": [],
+      "dateienAnzahl": 0,
+      "download": "nicht freigegeben",
+      "bestaetigt": [
+        "lizenz.angabe"
+      ],
+      "geprueft": "2026-12-20"
+    }
+  ]
+}
