@@ -427,7 +427,7 @@ test.describe('Zusammenfassung und frühere Einheiten', () => {
     expect(s.rows.map((r) => r.reference)).toEqual([true, true, false, false, false, false])
     expect(s.rows[5]).toMatchObject({ timed: false, durationS: null, tempoPct: null })
     expect(s.rows[0]).toMatchObject({ durationS: 2, firstS: 1, secondS: 1, phases: ['eccentric', 'concentric'], tempoPct: 100 })
-    expect(s.notCounted).toEqual({ total: 2, unassessable: { occluded: 1 }, rejected: 1 })
+    expect(s.notCounted).toEqual({ total: 2, unassessable: { occluded: 1 }, rejected: 1, rejectedBy: { sequence: 1 } })
     // Gezeigt wird alles Belegte: Sichtbarkeit (Wdh 6 ohne Zeit, danach verdeckt) und Tempo; der Umfang erst einmal kleiner — unbestätigt.
     expect(ids(s.hints)).toEqual(['capture.visibility', 'obs.tempoSlower'])
   })

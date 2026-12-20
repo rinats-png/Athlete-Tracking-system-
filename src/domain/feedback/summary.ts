@@ -52,7 +52,7 @@ export interface SetSummary {
   romU: number | null
   velocityLoss: CameraVelocityLoss | null
   /** Nicht gezählte Zyklen (ohne das Abfangen nach Sprüngen). */
-  notCounted: { total: number; unassessable: Partial<Record<UnassessableReason, number>>; rejected: number }
+  notCounted: { total: number; unassessable: Partial<Record<UnassessableReason, number>>; rejected: number; rejectedBy: Partial<Record<string, number>> }
   hints: PlannedHint[]
   history: HistoryComparison | null
   /** Ungültige Eingänge aus Nachbarpaketen (Anzahl). */
@@ -97,12 +97,18 @@ export function summarizeSet(o: {
   })
   const skipped = o.skipped.filter((k) => k.assessment.reason !== 'landing')
   const unassessable: SetSummary['notCounted']['unassessable'] = {}
+  const rejectedBy: SetSummary['notCounted']['rejectedBy'] = {}
   let rejected = 0
   for (const k of skipped) {
     if (k.assessment.verdict === 'unassessable') {
       const r = k.assessment.reason as UnassessableReason
       unassessable[r] = (unassessable[r] ?? 0) + 1
-    } else rejected++
+    } else {
+      rejected++
+      // Grund: das erste nicht erfüllte Merkmal bzw. «sequence» (Bewegungsmodell).
+      const r = k.assessment.reason ?? 'sequence'
+      rejectedBy[r] = (rejectedBy[r] ?? 0) + 1
+    }
   }
   return {
     ruleId: o.ruleId,
@@ -112,7 +118,7 @@ export function summarizeSet(o: {
     romReference: rom.reference,
     romU: rom.uRep,
     velocityLoss: o.velocityLoss,
-    notCounted: { total: skipped.length, unassessable, rejected },
+    notCounted: { total: skipped.length, unassessable, rejected, rejectedBy },
     hints: [...o.hints],
     history: o.detection.history,
     contractIssues: o.detection.issues.length,
