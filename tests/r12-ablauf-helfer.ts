@@ -58,7 +58,13 @@ export async function mehrOeffnen(page: Page) {
   const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
   if (breit(page)) await nav.getByRole('button', { name: 'Mehr' }).click()
   else {
+    // Ein Tipp auf den schon aktiven Reiter tut nichts (BottomNav): wer in
+    // einem Unterbereich von «Mehr» steht, geht erst über «Heute».
+    if ((await nav.getByRole('button', { name: 'Profil' }).getAttribute('aria-current')) === 'page') {
+      await nav.getByRole('button', { name: 'Heute' }).click()
+    }
     await nav.getByRole('button', { name: 'Profil' }).click()
+    await page.waitForURL('**/profil')
     await page.getByTestId('profile-more').getByRole('link', { name: 'Mehr' }).click()
   }
   await page.getByTestId('more-screen').waitFor()
@@ -74,7 +80,11 @@ export async function ueberMehr(page: Page, titel: string | RegExp) {
 export async function profilOeffnen(page: Page) {
   const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
   if (!breit(page)) {
+    if ((await nav.getByRole('button', { name: 'Profil' }).getAttribute('aria-current')) === 'page') {
+      await nav.getByRole('button', { name: 'Heute' }).click()
+    }
     await nav.getByRole('button', { name: 'Profil' }).click()
+    await page.waitForURL('**/profil')
     return
   }
   await ueberMehr(page, 'Profil')
@@ -107,4 +117,25 @@ export async function profilAngaben(page: Page, sex: 'Männlich' | 'Weiblich', g
   await profilOeffnen(page)
   await page.getByRole('radiogroup', { name: 'Geschlecht' }).getByRole('radio', { name: sex }).click()
   await page.getByLabel('Geburtsdatum').fill(geburt)
+}
+
+/**
+ * Tagebuchtag über die Oberfläche (aktueller Tag der Seite): Energie, Schlaf,
+ * optional eine Einheit (Art, Dauer in Minuten, RPE). Die Eingaben werden
+ * beim Tippen gespeichert.
+ */
+export async function tagebuchEintrag(
+  page: Page,
+  e: { energie?: number; schlaf?: string; gewicht?: string; einheit?: { art: string; dauer: string; rpe: number } },
+) {
+  if (e.energie) await page.getByRole('radio', { name: `Energie: ${e.energie}` }).click()
+  if (e.schlaf) await page.getByLabel('Schlaf', { exact: true }).fill(e.schlaf)
+  if (e.gewicht) await page.getByLabel('Gewicht', { exact: true }).fill(e.gewicht)
+  if (e.einheit) {
+    await page.getByRole('button', { name: 'Einheit hinzufügen' }).click()
+    await page.getByRole('radio', { name: e.einheit.art, exact: true }).click()
+    await page.getByLabel('Dauer').fill(e.einheit.dauer)
+    await page.getByRole('radio', { name: `Anstrengung (RPE 1–10): ${e.einheit.rpe}` }).click()
+    await page.getByRole('button', { name: 'Einheit eintragen' }).click()
+  }
 }

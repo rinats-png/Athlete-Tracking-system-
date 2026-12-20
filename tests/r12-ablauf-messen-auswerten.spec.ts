@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { openGuest } from './helpers'
-import { ergebnisse, messen, mehrOeffnen, profilAngaben, tag, ueberMehr } from './r12-ablauf-helfer'
+import { ergebnisse, messen, profilAngaben, tag, ueberMehr } from './r12-ablauf-helfer'
 
 /**
  * R12.1b – Messen und Auswerten über die Oberfläche: Ausrüstungsfilter (M24),
