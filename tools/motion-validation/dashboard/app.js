@@ -3,6 +3,7 @@
 // Berichtsarten (Feld "art"), tolerant gelesen:
 //   uebersicht         { datensaetze, personen, videos, verarbeitet, wiederholungen_real }
 //   verwechslungsmatrix{ titel, quelle: real|synthetisch, klassen: [..], zeilen: [[..]] }  Zeilen = tatsächlich, Spalten = erkannt
+//                      optional spalten: [..] (Regeln), wenn Spalten ≠ Zeilen (reale Matrix R13-M: ausgeführte Übung × Regel)
 //   verfahrensvergleich{ metriken: [..], eintraege: [{ verfahren: '2D'|'3D'|'adaptiv'|…, uebung, <metrik>: wert, n }] }
 //   alt-neu            { eintraege: [{ uebung, metrik, alt, neu, n }] }
 //   winkelverlauf      { video, gelenk, t_ms: [], kydon: [], referenz: [], referenz_herkunft }
@@ -77,13 +78,16 @@ function uebersicht(d, quelle) {
 
 function matrix(d, quelle) {
   const kl = d.klassen || []
+  const sp = d.spalten || kl
   const z = d.zeilen || []
   const max = Math.max(1, ...z.flat())
   const zelle = 34, links = 110, oben = 90
-  const bw = links + kl.length * zelle + 60, bh = oben + kl.length * zelle + 4
+  const bw = links + sp.length * zelle + 60, bh = oben + kl.length * zelle + 4
   const svg = sv('svg', { viewBox: `0 0 ${bw} ${bh}`, width: bw, style: 'max-width:100%;height:auto', role: 'img', 'aria-label': d.titel || 'Verwechslungsmatrix' })
   kl.forEach((name, i) => {
     const tx = sv('text', { x: links - 6, y: oben + i * zelle + zelle / 2 + 4, 'text-anchor': 'end' }); tx.textContent = name; svg.append(tx)
+  })
+  sp.forEach((name, i) => {
     const ty = sv('text', { x: links + i * zelle + zelle / 2, y: oben - 6, transform: `rotate(-45 ${links + i * zelle + zelle / 2} ${oben - 6})` }); ty.textContent = name; svg.append(ty)
   })
   z.forEach((zeile, i) => zeile.forEach((w, j) => {
@@ -91,11 +95,11 @@ function matrix(d, quelle) {
     // sequentiell: eine Farbe, Deckkraft nach Anteil am Maximum
     g.append(sv('rect', { x: links + j * zelle + 1, y: oben + i * zelle + 1, width: zelle - 2, height: zelle - 2, rx: 3, fill: 'var(--seq-hoch)', 'fill-opacity': w ? 0.12 + 0.88 * (w / max) : 0.04 }))
     if (w) { const t = sv('text', { x: links + j * zelle + zelle / 2, y: oben + i * zelle + zelle / 2 + 4, 'text-anchor': 'middle' }); t.textContent = w; if (w / max > 0.55) t.setAttribute('style', 'fill:var(--surface-1)'); g.append(t) }
-    hover(g, `tatsächlich ${kl[i]} → erkannt ${kl[j]}: ${w}`)
+    hover(g, `tatsächlich ${kl[i]} → erkannt ${sp[j]}: ${w}`)
     svg.append(g)
   }))
   karte(d.titel || 'Verwechslungsmatrix', `${quelle} · Zeilen: tatsächliche Bewegung, Spalten: erkannt · Quelle der Referenz: ${d.quelle || 'nicht angegeben'}`,
-    svg, alsTabelle(['tatsächlich \\ erkannt', ...kl], z.map((r, i) => [kl[i], ...r])))
+    svg, alsTabelle(['tatsächlich \\ erkannt', ...sp], z.map((r, i) => [kl[i], ...r])))
 }
 
 function balken(eintraege, gruppe, serie, wert, titel, quelle, serienNamen) {

@@ -1,0 +1,8 @@
+{
+  "datensatz": "multiview",
+  "beschreibung": "Multi-View Fitness (A): reale Verwechslungsmatrix R13-M. JEDE Kamera-Regel des Katalogs läuft über jede Probe (ausgeführte Übung × Regel). Die Regeln kommen aus dem Katalog, nie aus Dateinamen oder Labels; welche Regel zur ausgeführten Übung gehört, steht nur in tools/motion-validation/matrix-real/zuordnung.mjs und wird erst in der Auswertung angelegt.",
+  "regeln": ["back_squat", "front_squat", "deadlift", "hip_hinge", "lunge", "push_up", "dip", "pull_up", "lat_pulldown", "bent_over_row", "shoulder_press", "bench_press", "biceps_curl", "sit_up", "crunch", "jumping_jack", "thruster", "kettlebell_swing", "hip_thrust", "squat_jump", "seated_cable_row", "butterfly", "clean_and_jerk", "kettlebell_clean_press"],
+  "dekodierung": "suchen",
+  "erkennung": { "model": "lite", "delegate": "CPU", "aufloesung": 480 },
+  "leistung": { "fps": null, "auslassen": null, "seed": 1, "geraetMs": null }
+}

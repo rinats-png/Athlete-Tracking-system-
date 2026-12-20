@@ -15,6 +15,7 @@ import { erkenneFormat, videoMeta } from './formate.mjs'
 
 const ADAPTER = {
   mydeadlift: { modul: './mydeadlift.mjs', wurzel: path.join(DATEN, 'B-mydeadlift', 'raw') },
+  multiview: { modul: './multiview.mjs', wurzel: path.join(DATEN, 'A-multiview-fitness') },
 }
 
 const arg = argumente()
@@ -35,5 +36,5 @@ m.wurzel = wurzel
 const ziel = path.join(MANIFESTE, `${arg.datensatz}.json`)
 schreibeJson(ziel, m, true)
 const n = (g) => m.eintraege.filter((e) => e.gruppe === g).length
-console.log(`${ziel}: ${m.eintraege.length} Videos — Entwicklung ${n('entwicklung')}, Test ${n('test')} (gesperrt), unbekannt ${n('unbekannt')} (gesperrt); CSV ${m.csv ?? 'fehlt'} mit ${m.csvVideos} Videos; Probleme ${m.probleme.length}`)
+console.log(`${ziel}: ${m.eintraege.length} Videos — Entwicklung ${n('entwicklung')}${n('kalibrierung') ? `, Kalibrierung ${n('kalibrierung')}` : ''}${m.ausschluss ? `, ausgeschlossen ${m.ausschluss.videos} (${m.ausschluss.gruppen} Widerspruchsgruppen)` : ''}, Test ${n('test')} (gesperrt), unbekannt ${n('unbekannt')} (gesperrt)${m.csv !== undefined ? `; CSV ${m.csv ?? 'fehlt'} mit ${m.csvVideos} Videos` : ''}; Probleme ${m.probleme.length}`)
 for (const p of m.probleme.slice(0, 10)) console.log(`  ${p.rel}: ${p.fehler}`)
