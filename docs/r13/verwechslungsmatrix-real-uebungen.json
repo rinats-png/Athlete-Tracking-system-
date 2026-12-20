@@ -1,0 +1,1109 @@
+{
+  "art": "verwechslungsuebungen",
+  "format": "kydon.r13m.uebungen.v1",
+  "titel": "R13-M: Übersicht je Übung und Reifegrad (Datensatz A, Multi-View)",
+  "kennzeichnung": "vorzeitig ausgewertet – keine unabhängige Endbewertung",
+  "stand": "2026-12-20",
+  "grundlage": "Entwicklung + Kalibrierung (94 Proben) und Testgruppe A (59 Proben, vorzeitig ausgewertet – keine unabhängige Endbewertung). Nur gespeicherte Zwischenergebnisse.",
+  "hinweis": "Ohne Wiederholungsmarken sind Präzision, Recall, F1 und Satztrefferquote nicht bestimmbar. Angegeben ist nur die Videoebene (kein Recall, keine Präzision). Reifegrad A und B sind ohne Marken nicht erreichbar.",
+  "kriterien": {
+    "E": {
+      "videos": 10,
+      "personen": 3
+    },
+    "C": {
+      "videos": 10,
+      "personen": 3,
+      "trefferUntergrenze": 0.5
+    },
+    "B": {
+      "videos": 20,
+      "personen": 4,
+      "praezisionUntergrenze": 0.75,
+      "recallUntergrenze": 0.75,
+      "perspektivenMin": 5,
+      "perspektivenAnzahl": 2
+    },
+    "A": {
+      "videos": 30,
+      "personen": 5,
+      "praezisionUntergrenze": 0.9,
+      "recallUntergrenze": 0.9,
+      "perspektivenMin": 5,
+      "perspektivenAnzahl": 2,
+      "negativVideos": 30
+    }
+  },
+  "zeilen": [
+    {
+      "uebung": "abs",
+      "name": "Seitbeuge mit Kurzhantel stehend",
+      "eigeneRegeln": [],
+      "personen": 8,
+      "videos": 23,
+      "qualitaet": {
+        "good": 6,
+        "bad": 17
+      },
+      "wiederholungenReferenz": "nicht bestimmbar (keine Wiederholungsmarken)",
+      "praezisionRecallF1": "nicht bestimmbar (keine Wiederholungsmarken)",
+      "satztrefferquote": "nicht bestimmbar (keine Wiederholungsmarken)",
+      "videoEigenZaehlt": null,
+      "videoEigenUebersehen": null,
+      "eigeneWiederholungen": null,
+      "videoFremdZaehlt": {
+        "anteil": 0.348,
+        "untergrenze": 0.188,
+        "obergrenze": 0.551,
+        "n": 23,
+        "k": 8
+      },
+      "fremdeWiederholungen": 70,
+      "nachAnsicht": {
+        "front": {
+          "videos": 7,
+          "eigenZaehlt": null,
+          "anteil": null,
+          "regelUnterstuetzt": null
+        },
+        "side": {
+          "videos": 8,
+          "eigenZaehlt": null,
+          "anteil": null,
+          "regelUnterstuetzt": null
+        },
+        "diagonal": {
+          "videos": 8,
+          "eigenZaehlt": null,
+          "anteil": null,
+          "regelUnterstuetzt": null
+        }
+      },
+      "topVerwechslungen": [
+        {
+          "regel": "hip_hinge",
+          "videos": 6,
+          "wiederholungen": 28,
+          "art": "fremd"
+        },
+        {
+          "regel": "kettlebell_swing",
+          "videos": 6,
+          "wiederholungen": 15,
+          "art": "fremd"
+        },
+        {
+          "regel": "biceps_curl",
+          "videos": 5,
+          "wiederholungen": 11,
+          "art": "fremd"
+        }
+      ],
+      "fehlerursachenUebersehen": {},
+      "reifegrad": "D",
+      "reifegradBegruendung": [
+        "keine KYDON-Regel für diese Übung (Negativkontrolle)"
+      ]
+    },
+    {
+      "uebung": "back",
+      "name": "vorgebeugtes Kurzhantelrudern",
+      "eigeneRegeln": [
+        "bent_over_row"
+      ],
+      "personen": 7,
+      "videos": 20,
+      "qualitaet": {
+        "good": 15,
+        "bad": 5
+      },
+      "wiederholungenReferenz": "nicht bestimmbar (keine Wiederholungsmarken)",
+      "praezisionRecallF1": "nicht bestimmbar (keine Wiederholungsmarken)",
+      "satztrefferquote": "nicht bestimmbar (keine Wiederholungsmarken)",
+      "videoEigenZaehlt": {
+        "anteil": 0.4,
+        "untergrenze": 0.219,
+        "obergrenze": 0.613,
+        "n": 20,
+        "k": 8
+      },
+      "videoEigenUebersehen": 12,
+      "eigeneWiederholungen": 71,
+      "videoFremdZaehlt": {
+        "anteil": 0.5,
+        "untergrenze": 0.299,
+        "obergrenze": 0.701,
+        "n": 20,
+        "k": 10
+      },
+      "fremdeWiederholungen": 90,
+      "nachAnsicht": {
+        "front": {
+          "videos": 7,
+          "eigenZaehlt": null,
+          "anteil": null,
+          "regelUnterstuetzt": false
+        },
+        "side": {
+          "videos": 7,
+          "eigenZaehlt": 6,
+          "anteil": {
+            "anteil": 0.857,
+            "untergrenze": 0.487,
+            "obergrenze": 0.974,
+            "n": 7,
+            "k": 6
+          },
+          "regelUnterstuetzt": true
+        },
+        "diagonal": {
+          "videos": 6,
+          "eigenZaehlt": null,
+          "anteil": null,
+          "regelUnterstuetzt": false
+        }
+      },
+      "topVerwechslungen": [
+        {
+          "regel": "deadlift",
+          "videos": 8,
+          "wiederholungen": 27,
+          "art": "fremd"
+        },
+        {
+          "regel": "hip_hinge",
+          "videos": 8,
+          "wiederholungen": 23,
+          "art": "verwandt"
+        },
+        {
+          "regel": "kettlebell_swing",
+          "videos": 5,
+          "wiederholungen": 13,
+          "art": "fremd"
+        }
+      ],
+      "fehlerursachenUebersehen": {
+        "perspektive": 10,
+        "bewegungsregel": 1,
+        "zaehlung": 1
+      },
+      "reifegrad": "D",
+      "reifegradBegruendung": [
+        "keine Wiederholungsmarken: Präzision und Recall nicht bestimmbar, daher nicht über C hinaus",
+        "Videoanteil mit eigener Zählung, Untergrenze 0.219 < 0.5: automatische Zählung nicht belastbar"
+      ]
+    },
+    {
+      "uebung": "bicep_curl",
+      "name": "Bizepscurl wechselseitig, Kurzhantel",
+      "eigeneRegeln": [
+        "biceps_curl"
+      ],
+      "personen": 8,
+      "videos": 21,
+      "qualitaet": {
+        "good": 11,
+        "bad": 10
+      },
+      "wiederholungenReferenz": "nicht bestimmbar (keine Wiederholungsmarken)",
+      "praezisionRecallF1": "nicht bestimmbar (keine Wiederholungsmarken)",
+      "satztrefferquote": "nicht bestimmbar (keine Wiederholungsmarken)",
+      "videoEigenZaehlt": {
+        "anteil": 0.238,
+        "untergrenze": 0.106,
+        "obergrenze": 0.451,
+        "n": 21,
+        "k": 5
+      },
+      "videoEigenUebersehen": 16,
+      "eigeneWiederholungen": 25,
+      "videoFremdZaehlt": {
+        "anteil": 0.143,
+        "untergrenze": 0.05,
+        "obergrenze": 0.346,
+        "n": 21,
+        "k": 3
+      },
+      "fremdeWiederholungen": 23,
+      "nachAnsicht": {
+        "front": {
+          "videos": 8,
+          "eigenZaehlt": null,
+          "anteil": null,
+          "regelUnterstuetzt": false
+        },
+        "side": {
+          "videos": 5,
+          "eigenZaehlt": 4,
+          "anteil": {
+            "anteil": 0.8,
+            "untergrenze": 0.376,
+            "obergrenze": 0.964,
+            "n": 5,
+            "k": 4
+          },
+          "regelUnterstuetzt": true
+        },
+        "diagonal": {
+          "videos": 8,
+          "eigenZaehlt": null,
+          "anteil": null,
+          "regelUnterstuetzt": false
+        }
+      },
+      "topVerwechslungen": [
+        {
+          "regel": "butterfly",
+          "videos": 2,
+          "wiederholungen": 5,
+          "art": "fremd"
+        },
+        {
+          "regel": "hip_hinge",
+          "videos": 2,
+          "wiederholungen": 4,
+          "art": "fremd"
+        },
+        {
+          "regel": "kettlebell_swing",
+          "videos": 2,
+          "wiederholungen": 4,
+          "art": "fremd"
+        }
+      ],
+      "fehlerursachenUebersehen": {
+        "perspektive": 15,
+        "bewegungsregel": 1
+      },
+      "reifegrad": "D",
+      "reifegradBegruendung": [
+        "keine Wiederholungsmarken: Präzision und Recall nicht bestimmbar, daher nicht über C hinaus",
+        "Videoanteil mit eigener Zählung, Untergrenze 0.106 < 0.5: automatische Zählung nicht belastbar"
+      ]
+    },
+    {
+      "uebung": "push_up",
+      "name": "Liegestütz",
+      "eigeneRegeln": [
+        "push_up"
+      ],
+      "personen": 7,
+      "videos": 21,
+      "qualitaet": {
+        "good": 18,
+        "bad": 3
+      },
+      "wiederholungenReferenz": "nicht bestimmbar (keine Wiederholungsmarken)",
+      "praezisionRecallF1": "nicht bestimmbar (keine Wiederholungsmarken)",
+      "satztrefferquote": "nicht bestimmbar (keine Wiederholungsmarken)",
+      "videoEigenZaehlt": {
+        "anteil": 0.286,
+        "untergrenze": 0.138,
+        "obergrenze": 0.5,
+        "n": 21,
+        "k": 6
+      },
+      "videoEigenUebersehen": 15,
+      "eigeneWiederholungen": 68,
+      "videoFremdZaehlt": {
+        "anteil": 0.524,
+        "untergrenze": 0.324,
+        "obergrenze": 0.717,
+        "n": 21,
+        "k": 11
+      },
+      "fremdeWiederholungen": 80,
+      "nachAnsicht": {
+        "front": {
+          "videos": 7,
+          "eigenZaehlt": null,
+          "anteil": null,
+          "regelUnterstuetzt": false
+        },
+        "side": {
+          "videos": 7,
+          "eigenZaehlt": 6,
+          "anteil": {
+            "anteil": 0.857,
+            "untergrenze": 0.487,
+            "obergrenze": 0.974,
+            "n": 7,
+            "k": 6
+          },
+          "regelUnterstuetzt": true
+        },
+        "diagonal": {
+          "videos": 7,
+          "eigenZaehlt": null,
+          "anteil": null,
+          "regelUnterstuetzt": false
+        }
+      },
+      "topVerwechslungen": [
+        {
+          "regel": "bent_over_row",
+          "videos": 8,
+          "wiederholungen": 70,
+          "art": "fremd"
+        },
+        {
+          "regel": "hip_hinge",
+          "videos": 3,
+          "wiederholungen": 3,
+          "art": "fremd"
+        },
+        {
+          "regel": "kettlebell_swing",
+          "videos": 2,
+          "wiederholungen": 2,
+          "art": "fremd"
+        }
+      ],
+      "fehlerursachenUebersehen": {
+        "perspektive": 7,
+        "posenerkennung": 7,
+        "bewegungsregel": 1
+      },
+      "reifegrad": "D",
+      "reifegradBegruendung": [
+        "keine Wiederholungsmarken: Präzision und Recall nicht bestimmbar, daher nicht über C hinaus",
+        "Videoanteil mit eigener Zählung, Untergrenze 0.138 < 0.5: automatische Zählung nicht belastbar"
+      ]
+    },
+    {
+      "uebung": "shoulder",
+      "name": "Schulterdrücken mit Kurzhanteln stehend",
+      "eigeneRegeln": [
+        "shoulder_press"
+      ],
+      "personen": 8,
+      "videos": 22,
+      "qualitaet": {
+        "good": 14,
+        "bad": 8
+      },
+      "wiederholungenReferenz": "nicht bestimmbar (keine Wiederholungsmarken)",
+      "praezisionRecallF1": "nicht bestimmbar (keine Wiederholungsmarken)",
+      "satztrefferquote": "nicht bestimmbar (keine Wiederholungsmarken)",
+      "videoEigenZaehlt": {
+        "anteil": 0.545,
+        "untergrenze": 0.347,
+        "obergrenze": 0.731,
+        "n": 22,
+        "k": 12
+      },
+      "videoEigenUebersehen": 10,
+      "eigeneWiederholungen": 91,
+      "videoFremdZaehlt": {
+        "anteil": 0.818,
+        "untergrenze": 0.615,
+        "obergrenze": 0.927,
+        "n": 22,
+        "k": 18
+      },
+      "fremdeWiederholungen": 181,
+      "nachAnsicht": {
+        "front": {
+          "videos": 8,
+          "eigenZaehlt": 7,
+          "anteil": {
+            "anteil": 0.875,
+            "untergrenze": 0.529,
+            "obergrenze": 0.978,
+            "n": 8,
+            "k": 7
+          },
+          "regelUnterstuetzt": true
+        },
+        "side": {
+          "videos": 6,
+          "eigenZaehlt": null,
+          "anteil": null,
+          "regelUnterstuetzt": false
+        },
+        "diagonal": {
+          "videos": 8,
+          "eigenZaehlt": null,
+          "anteil": null,
+          "regelUnterstuetzt": false
+        }
+      },
+      "topVerwechslungen": [
+        {
+          "regel": "lat_pulldown",
+          "videos": 15,
+          "wiederholungen": 162,
+          "art": "verwandt"
+        },
+        {
+          "regel": "biceps_curl",
+          "videos": 2,
+          "wiederholungen": 8,
+          "art": "fremd"
+        },
+        {
+          "regel": "butterfly",
+          "videos": 2,
+          "wiederholungen": 7,
+          "art": "fremd"
+        }
+      ],
+      "fehlerursachenUebersehen": {
+        "perspektive": 9,
+        "bewegungsregel": 1
+      },
+      "reifegrad": "D",
+      "reifegradBegruendung": [
+        "keine Wiederholungsmarken: Präzision und Recall nicht bestimmbar, daher nicht über C hinaus",
+        "Videoanteil mit eigener Zählung, Untergrenze 0.347 < 0.5: automatische Zählung nicht belastbar"
+      ]
+    },
+    {
+      "uebung": "squat",
+      "name": "Kniebeuge ohne Last",
+      "eigeneRegeln": [
+        "back_squat",
+        "front_squat"
+      ],
+      "personen": 8,
+      "videos": 24,
+      "qualitaet": {
+        "good": 9,
+        "bad": 15
+      },
+      "wiederholungenReferenz": "nicht bestimmbar (keine Wiederholungsmarken)",
+      "praezisionRecallF1": "nicht bestimmbar (keine Wiederholungsmarken)",
+      "satztrefferquote": "nicht bestimmbar (keine Wiederholungsmarken)",
+      "videoEigenZaehlt": {
+        "anteil": 0.375,
+        "untergrenze": 0.212,
+        "obergrenze": 0.573,
+        "n": 24,
+        "k": 9
+      },
+      "videoEigenUebersehen": 15,
+      "eigeneWiederholungen": 97,
+      "videoFremdZaehlt": {
+        "anteil": 0.542,
+        "untergrenze": 0.351,
+        "obergrenze": 0.721,
+        "n": 24,
+        "k": 13
+      },
+      "fremdeWiederholungen": 262,
+      "nachAnsicht": {
+        "front": {
+          "videos": 8,
+          "eigenZaehlt": null,
+          "anteil": null,
+          "regelUnterstuetzt": false
+        },
+        "side": {
+          "videos": 8,
+          "eigenZaehlt": 7,
+          "anteil": {
+            "anteil": 0.875,
+            "untergrenze": 0.529,
+            "obergrenze": 0.978,
+            "n": 8,
+            "k": 7
+          },
+          "regelUnterstuetzt": true
+        },
+        "diagonal": {
+          "videos": 8,
+          "eigenZaehlt": null,
+          "anteil": null,
+          "regelUnterstuetzt": false
+        }
+      },
+      "topVerwechslungen": [
+        {
+          "regel": "lunge",
+          "videos": 9,
+          "wiederholungen": 67,
+          "art": "verwandt"
+        },
+        {
+          "regel": "squat_jump",
+          "videos": 9,
+          "wiederholungen": 63,
+          "art": "verwandt"
+        },
+        {
+          "regel": "thruster",
+          "videos": 8,
+          "wiederholungen": 56,
+          "art": "verwandt"
+        }
+      ],
+      "fehlerursachenUebersehen": {
+        "perspektive": 14,
+        "zaehlung": 1
+      },
+      "reifegrad": "D",
+      "reifegradBegruendung": [
+        "keine Wiederholungsmarken: Präzision und Recall nicht bestimmbar, daher nicht über C hinaus",
+        "Videoanteil mit eigener Zählung, Untergrenze 0.212 < 0.5: automatische Zählung nicht belastbar"
+      ]
+    },
+    {
+      "uebung": "tricep",
+      "name": "Trizepsstrecken über Kopf, Kurzhantel",
+      "eigeneRegeln": [],
+      "personen": 8,
+      "videos": 22,
+      "qualitaet": {
+        "good": 14,
+        "bad": 8
+      },
+      "wiederholungenReferenz": "nicht bestimmbar (keine Wiederholungsmarken)",
+      "praezisionRecallF1": "nicht bestimmbar (keine Wiederholungsmarken)",
+      "satztrefferquote": "nicht bestimmbar (keine Wiederholungsmarken)",
+      "videoEigenZaehlt": null,
+      "videoEigenUebersehen": null,
+      "eigeneWiederholungen": null,
+      "videoFremdZaehlt": {
+        "anteil": 0.773,
+        "untergrenze": 0.566,
+        "obergrenze": 0.899,
+        "n": 22,
+        "k": 17
+      },
+      "fremdeWiederholungen": 151,
+      "nachAnsicht": {
+        "front": {
+          "videos": 7,
+          "eigenZaehlt": null,
+          "anteil": null,
+          "regelUnterstuetzt": null
+        },
+        "side": {
+          "videos": 7,
+          "eigenZaehlt": null,
+          "anteil": null,
+          "regelUnterstuetzt": null
+        },
+        "diagonal": {
+          "videos": 8,
+          "eigenZaehlt": null,
+          "anteil": null,
+          "regelUnterstuetzt": null
+        }
+      },
+      "topVerwechslungen": [
+        {
+          "regel": "lat_pulldown",
+          "videos": 12,
+          "wiederholungen": 101,
+          "art": "fremd"
+        },
+        {
+          "regel": "shoulder_press",
+          "videos": 4,
+          "wiederholungen": 17,
+          "art": "verwandt"
+        },
+        {
+          "regel": "bent_over_row",
+          "videos": 3,
+          "wiederholungen": 17,
+          "art": "fremd"
+        }
+      ],
+      "fehlerursachenUebersehen": {},
+      "reifegrad": "D",
+      "reifegradBegruendung": [
+        "keine KYDON-Regel für diese Übung (Negativkontrolle)"
+      ]
+    }
+  ],
+  "trizeps": {
+    "videos": 22,
+    "fehlzaehlungVideos": 17,
+    "wilson": {
+      "anteil": 0.773,
+      "untergrenze": 0.566,
+      "obergrenze": 0.899,
+      "n": 22,
+      "k": 17
+    },
+    "mittlererAnteilUnklar": {
+      "mitFehlzaehlung": 0.555,
+      "ohneFehlzaehlung": 0.235
+    },
+    "regelHaeufigkeit": {
+      "lat_pulldown": 12,
+      "shoulder_press": 4,
+      "bent_over_row": 3,
+      "push_up": 2,
+      "pull_up": 1,
+      "seated_cable_row": 1,
+      "lunge": 1,
+      "butterfly": 1,
+      "biceps_curl": 1
+    },
+    "je": [
+      {
+        "nr": 1,
+        "gruppe": "entwicklung",
+        "qualitaet": "bad",
+        "ansichtLabel": "diagonal",
+        "ansichtSchaetzung": "unclear",
+        "anteilUnklar": 0.933,
+        "fehlzaehlung": true,
+        "regeln": [
+          {
+            "regel": "lat_pulldown",
+            "wiederholungen": 4,
+            "art": "fremd",
+            "ansichtRegel": "front"
+          }
+        ],
+        "romMedianGrad": 115,
+        "kurzeWdh": 1,
+        "zyklenGesamt": 153
+      },
+      {
+        "nr": 2,
+        "gruppe": "entwicklung",
+        "qualitaet": "bad",
+        "ansichtLabel": "front",
+        "ansichtSchaetzung": "unclear",
+        "anteilUnklar": 0.441,
+        "fehlzaehlung": true,
+        "regeln": [
+          {
+            "regel": "lat_pulldown",
+            "wiederholungen": 13,
+            "art": "fremd",
+            "ansichtRegel": "front"
+          },
+          {
+            "regel": "shoulder_press",
+            "wiederholungen": 9,
+            "art": "verwandt",
+            "ansichtRegel": "front"
+          }
+        ],
+        "romMedianGrad": 99,
+        "kurzeWdh": 0,
+        "zyklenGesamt": 124
+      },
+      {
+        "nr": 3,
+        "gruppe": "entwicklung",
+        "qualitaet": "bad",
+        "ansichtLabel": "side",
+        "ansichtSchaetzung": "side",
+        "anteilUnklar": 0.002,
+        "fehlzaehlung": false,
+        "regeln": [],
+        "romMedianGrad": null,
+        "kurzeWdh": 0,
+        "zyklenGesamt": 166
+      },
+      {
+        "nr": 4,
+        "gruppe": "entwicklung",
+        "qualitaet": "good",
+        "ansichtLabel": "diagonal",
+        "ansichtSchaetzung": "unclear",
+        "anteilUnklar": 0.63,
+        "fehlzaehlung": false,
+        "regeln": [],
+        "romMedianGrad": null,
+        "kurzeWdh": 0,
+        "zyklenGesamt": 127
+      },
+      {
+        "nr": 5,
+        "gruppe": "entwicklung",
+        "qualitaet": "good",
+        "ansichtLabel": "front",
+        "ansichtSchaetzung": "unclear",
+        "anteilUnklar": 0.898,
+        "fehlzaehlung": true,
+        "regeln": [
+          {
+            "regel": "lat_pulldown",
+            "wiederholungen": 9,
+            "art": "fremd",
+            "ansichtRegel": "front"
+          }
+        ],
+        "romMedianGrad": 56,
+        "kurzeWdh": 0,
+        "zyklenGesamt": 107
+      },
+      {
+        "nr": 6,
+        "gruppe": "entwicklung",
+        "qualitaet": "good",
+        "ansichtLabel": "side",
+        "ansichtSchaetzung": "side",
+        "anteilUnklar": 0,
+        "fehlzaehlung": false,
+        "regeln": [],
+        "romMedianGrad": null,
+        "kurzeWdh": 0,
+        "zyklenGesamt": 158
+      },
+      {
+        "nr": 7,
+        "gruppe": "entwicklung",
+        "qualitaet": "bad",
+        "ansichtLabel": "diagonal",
+        "ansichtSchaetzung": "unclear",
+        "anteilUnklar": 0.419,
+        "fehlzaehlung": true,
+        "regeln": [
+          {
+            "regel": "pull_up",
+            "wiederholungen": 1,
+            "art": "fremd",
+            "ansichtRegel": "front"
+          },
+          {
+            "regel": "lat_pulldown",
+            "wiederholungen": 1,
+            "art": "fremd",
+            "ansichtRegel": "front"
+          }
+        ],
+        "romMedianGrad": 123,
+        "kurzeWdh": 0,
+        "zyklenGesamt": 107
+      },
+      {
+        "nr": 8,
+        "gruppe": "entwicklung",
+        "qualitaet": "bad",
+        "ansichtLabel": "side",
+        "ansichtSchaetzung": "side",
+        "anteilUnklar": 0.187,
+        "fehlzaehlung": true,
+        "regeln": [
+          {
+            "regel": "seated_cable_row",
+            "wiederholungen": 1,
+            "art": "fremd",
+            "ansichtRegel": "side"
+          }
+        ],
+        "romMedianGrad": 37,
+        "kurzeWdh": 0,
+        "zyklenGesamt": 91
+      },
+      {
+        "nr": 9,
+        "gruppe": "entwicklung",
+        "qualitaet": "good",
+        "ansichtLabel": "diagonal",
+        "ansichtSchaetzung": "unclear",
+        "anteilUnklar": 0.942,
+        "fehlzaehlung": true,
+        "regeln": [
+          {
+            "regel": "lat_pulldown",
+            "wiederholungen": 12,
+            "art": "fremd",
+            "ansichtRegel": "front"
+          }
+        ],
+        "romMedianGrad": 73.5,
+        "kurzeWdh": 0,
+        "zyklenGesamt": 106
+      },
+      {
+        "nr": 10,
+        "gruppe": "entwicklung",
+        "qualitaet": "good",
+        "ansichtLabel": "front",
+        "ansichtSchaetzung": "front",
+        "anteilUnklar": 0.261,
+        "fehlzaehlung": true,
+        "regeln": [
+          {
+            "regel": "lat_pulldown",
+            "wiederholungen": 12,
+            "art": "fremd",
+            "ansichtRegel": "front"
+          },
+          {
+            "regel": "shoulder_press",
+            "wiederholungen": 3,
+            "art": "verwandt",
+            "ansichtRegel": "front"
+          }
+        ],
+        "romMedianGrad": 105.5,
+        "kurzeWdh": 0,
+        "zyklenGesamt": 110
+      },
+      {
+        "nr": 11,
+        "gruppe": "entwicklung",
+        "qualitaet": "good",
+        "ansichtLabel": "side",
+        "ansichtSchaetzung": "side",
+        "anteilUnklar": 0.052,
+        "fehlzaehlung": true,
+        "regeln": [
+          {
+            "regel": "lunge",
+            "wiederholungen": 1,
+            "art": "fremd",
+            "ansichtRegel": "side"
+          },
+          {
+            "regel": "push_up",
+            "wiederholungen": 2,
+            "art": "fremd",
+            "ansichtRegel": "side"
+          },
+          {
+            "regel": "bent_over_row",
+            "wiederholungen": 6,
+            "art": "fremd",
+            "ansichtRegel": "side"
+          }
+        ],
+        "romMedianGrad": 61,
+        "kurzeWdh": 2,
+        "zyklenGesamt": 191
+      },
+      {
+        "nr": 12,
+        "gruppe": "kalibrierung",
+        "qualitaet": "good",
+        "ansichtLabel": "diagonal",
+        "ansichtSchaetzung": "side",
+        "anteilUnklar": 0.494,
+        "fehlzaehlung": false,
+        "regeln": [],
+        "romMedianGrad": null,
+        "kurzeWdh": 0,
+        "zyklenGesamt": 168
+      },
+      {
+        "nr": 13,
+        "gruppe": "kalibrierung",
+        "qualitaet": "good",
+        "ansichtLabel": "front",
+        "ansichtSchaetzung": "unclear",
+        "anteilUnklar": 0.561,
+        "fehlzaehlung": true,
+        "regeln": [
+          {
+            "regel": "lat_pulldown",
+            "wiederholungen": 5,
+            "art": "fremd",
+            "ansichtRegel": "front"
+          }
+        ],
+        "romMedianGrad": 69,
+        "kurzeWdh": 1,
+        "zyklenGesamt": 131
+      },
+      {
+        "nr": 14,
+        "gruppe": "kalibrierung",
+        "qualitaet": "good",
+        "ansichtLabel": "side",
+        "ansichtSchaetzung": "side",
+        "anteilUnklar": 0.148,
+        "fehlzaehlung": true,
+        "regeln": [
+          {
+            "regel": "push_up",
+            "wiederholungen": 9,
+            "art": "fremd",
+            "ansichtRegel": "side"
+          },
+          {
+            "regel": "bent_over_row",
+            "wiederholungen": 9,
+            "art": "fremd",
+            "ansichtRegel": "side"
+          }
+        ],
+        "romMedianGrad": 99,
+        "kurzeWdh": 6,
+        "zyklenGesamt": 239
+      },
+      {
+        "nr": 15,
+        "gruppe": "test",
+        "qualitaet": "good",
+        "ansichtLabel": "diagonal",
+        "ansichtSchaetzung": "unclear",
+        "anteilUnklar": 0.674,
+        "fehlzaehlung": true,
+        "regeln": [
+          {
+            "regel": "lat_pulldown",
+            "wiederholungen": 12,
+            "art": "fremd",
+            "ansichtRegel": "front"
+          },
+          {
+            "regel": "shoulder_press",
+            "wiederholungen": 1,
+            "art": "verwandt",
+            "ansichtRegel": "front"
+          },
+          {
+            "regel": "butterfly",
+            "wiederholungen": 1,
+            "art": "fremd",
+            "ansichtRegel": "front"
+          }
+        ],
+        "romMedianGrad": 134.5,
+        "kurzeWdh": 2,
+        "zyklenGesamt": 297
+      },
+      {
+        "nr": 16,
+        "gruppe": "test",
+        "qualitaet": "good",
+        "ansichtLabel": "front",
+        "ansichtSchaetzung": "unclear",
+        "anteilUnklar": 0.728,
+        "fehlzaehlung": true,
+        "regeln": [
+          {
+            "regel": "lat_pulldown",
+            "wiederholungen": 18,
+            "art": "fremd",
+            "ansichtRegel": "front"
+          },
+          {
+            "regel": "shoulder_press",
+            "wiederholungen": 4,
+            "art": "verwandt",
+            "ansichtRegel": "front"
+          }
+        ],
+        "romMedianGrad": 81.5,
+        "kurzeWdh": 0,
+        "zyklenGesamt": 160
+      },
+      {
+        "nr": 17,
+        "gruppe": "test",
+        "qualitaet": "good",
+        "ansichtLabel": "side",
+        "ansichtSchaetzung": "unclear",
+        "anteilUnklar": 0.63,
+        "fehlzaehlung": true,
+        "regeln": [
+          {
+            "regel": "bent_over_row",
+            "wiederholungen": 2,
+            "art": "fremd",
+            "ansichtRegel": "side"
+          }
+        ],
+        "romMedianGrad": 56.5,
+        "kurzeWdh": 0,
+        "zyklenGesamt": 16
+      },
+      {
+        "nr": 18,
+        "gruppe": "test",
+        "qualitaet": "bad",
+        "ansichtLabel": "diagonal",
+        "ansichtSchaetzung": "side",
+        "anteilUnklar": 0.05,
+        "fehlzaehlung": false,
+        "regeln": [],
+        "romMedianGrad": null,
+        "kurzeWdh": 0,
+        "zyklenGesamt": 136
+      },
+      {
+        "nr": 19,
+        "gruppe": "test",
+        "qualitaet": "bad",
+        "ansichtLabel": "front",
+        "ansichtSchaetzung": "unclear",
+        "anteilUnklar": 0.95,
+        "fehlzaehlung": true,
+        "regeln": [
+          {
+            "regel": "lat_pulldown",
+            "wiederholungen": 8,
+            "art": "fremd",
+            "ansichtRegel": "front"
+          }
+        ],
+        "romMedianGrad": 93,
+        "kurzeWdh": 0,
+        "zyklenGesamt": 90
+      },
+      {
+        "nr": 20,
+        "gruppe": "test",
+        "qualitaet": "bad",
+        "ansichtLabel": "side",
+        "ansichtSchaetzung": "side",
+        "anteilUnklar": 0.025,
+        "fehlzaehlung": true,
+        "regeln": [
+          {
+            "regel": "biceps_curl",
+            "wiederholungen": 1,
+            "art": "verwandt",
+            "ansichtRegel": "side"
+          }
+        ],
+        "romMedianGrad": 157,
+        "kurzeWdh": 1,
+        "zyklenGesamt": 127
+      },
+      {
+        "nr": 21,
+        "gruppe": "test",
+        "qualitaet": "good",
+        "ansichtLabel": "diagonal",
+        "ansichtSchaetzung": "unclear",
+        "anteilUnklar": 0.925,
+        "fehlzaehlung": true,
+        "regeln": [
+          {
+            "regel": "lat_pulldown",
+            "wiederholungen": 5,
+            "art": "fremd",
+            "ansichtRegel": "front"
+          }
+        ],
+        "romMedianGrad": 139,
+        "kurzeWdh": 0,
+        "zyklenGesamt": 120
+      },
+      {
+        "nr": 22,
+        "gruppe": "test",
+        "qualitaet": "good",
+        "ansichtLabel": "front",
+        "ansichtSchaetzung": "unclear",
+        "anteilUnklar": 0.667,
+        "fehlzaehlung": true,
+        "regeln": [
+          {
+            "regel": "lat_pulldown",
+            "wiederholungen": 2,
+            "art": "fremd",
+            "ansichtRegel": "front"
+          }
+        ],
+        "romMedianGrad": 46.5,
+        "kurzeWdh": 0,
+        "zyklenGesamt": 48
+      }
+    ]
+  }
+}

@@ -4,6 +4,10 @@ import { labelsAus, personenGruppen, widerspruchsGruppen, SEED } from '../../too
 import { stichprobe } from '../../tools/motion-validation/matrix-real/stichprobe.mjs'
 import { ansichtUnterstuetzt, paarArt, REGEL_ANSICHT, REGELN, UEBUNGEN } from '../../tools/motion-validation/matrix-real/zuordnung.mjs'
 import { abgleichSynthetisch, kennzahlen, probeAus, ursacheUebersehen } from '../../tools/motion-validation/matrix-real/auswertung.mjs'
+import { reifegrad, trizepsAnalyse, wilson } from '../../tools/motion-validation/matrix-real/uebungen.mjs'
+
+/** Muss mit KENNZEICHNUNG_A in matrix-real/index.mjs übereinstimmen. */
+const KENNZEICHNUNG_A = 'vorzeitig ausgewertet – keine unabhängige Endbewertung'
 
 /**
  * R13-M: reale Verwechslungsmatrix (Datensatz A). Geprüft wird das Verfahren,
@@ -115,5 +119,61 @@ test.describe('Reale Verwechslungsmatrix (R13-M)', () => {
     expect(q).toMatch(/existsSync\(ENDTEST_MARKE\)\) throw/)
     // Jede Posenerkennung unter der gemeinsamen Sperre.
     expect(q).toMatch(/spawnSync\('flock', args/)
+  })
+
+  test('Wilson-Intervall und Grenzfälle', () => {
+    expect(wilson(0, 0).anteil).toBeNull()
+    const w = wilson(8, 10)
+    expect(w.anteil).toBe(0.8)
+    expect(w.untergrenze).toBeCloseTo(0.49, 2)
+    expect(w.obergrenze).toBeCloseTo(0.943, 2)
+    expect(wilson(10, 10).obergrenze).toBe(1)
+  })
+
+  test('Reifegrad: ohne Wiederholungsmarken nie A oder B', () => {
+    const basis = { eigen: true, videos: 60, personen: 8, trefferUG: 0.9, referenz: false, praezisionUG: null, recallUG: null, perspektiven: { front: 30, side: 30, diagonal: 0 }, negativVideos: 90 }
+    expect(reifegrad(basis).stufe).toBe('C')
+    expect(reifegrad({ ...basis, trefferUG: 0.3 }).stufe).toBe('D')
+    expect(reifegrad({ ...basis, eigen: false }).stufe).toBe('D')
+    expect(reifegrad({ ...basis, videos: 9 }).stufe).toBe('E')
+    expect(reifegrad({ ...basis, personen: 2 }).stufe).toBe('E')
+  })
+
+  test('Reifegrad mit Referenz: A und B nur bei erfüllten Mindestwerten', () => {
+    const basis = { eigen: true, videos: 40, personen: 6, trefferUG: 0.9, referenz: true, praezisionUG: 0.95, recallUG: 0.92, perspektiven: { front: 6, side: 6, diagonal: 0 }, negativVideos: 50 }
+    expect(reifegrad(basis).stufe).toBe('A')
+    expect(reifegrad({ ...basis, praezisionUG: 0.8 }).stufe).toBe('B')
+    // Eine hohe Trefferquote bei wenigen Videos ergibt nie A.
+    expect(reifegrad({ ...basis, videos: 12, personen: 3 }).stufe).toBe('C')
+    // Nur eine Ansicht mit genug Videos: weder A noch B, aber als Vorschlag (C) tragbar.
+    expect(reifegrad({ ...basis, perspektiven: { front: 12, side: 2, diagonal: 0 } }).stufe).toBe('C')
+  })
+
+  test('Trizepsstrecken: Fehlzählung je Video und Untergrenze', () => {
+    const p = (jeRegel: Record<string, { n: number }>, ansicht: string, unklar: number) => ({
+      uebung: 'tricep', person: 'x', gruppe: 'test', qualitaet: 'good', ansicht, sichtMehrheit: 'unclear', sichtAnteile: { unclear: unklar }, bilder: 1,
+      jeRegel: Object.fromEntries(Object.entries(jeRegel).map(([k, v]) => [k, { n: v.n, zyklen: v.n, kurz: 0, romMedian: 90, unassessable: {}, rejected: {} }])),
+    })
+    const t = trizepsAnalyse([p({ lat_pulldown: { n: 3 } }, 'front', 0.9), p({}, 'side', 0.1)] as never[], ['test'])
+    expect(t.videos).toBe(2)
+    expect(t.fehlzaehlungVideos).toBe(1)
+    expect(t.regelHaeufigkeit).toEqual({ lat_pulldown: 1 })
+    expect(t.mittlererAnteilUnklar).toEqual({ mitFehlzaehlung: 0.9, ohneFehlzaehlung: 0.1 })
+  })
+
+  test('Repo-Aggregate: ohne Personenkennungen, mit Kennzeichnung', () => {
+    for (const datei of ['docs/r13/verwechslungsmatrix-real.json', 'docs/r13/verwechslungsmatrix-real-uebungen.json']) {
+      const text = readFileSync(datei, 'utf8')
+      expect(text).not.toMatch(/subject_\d{3}/)
+      expect(text).toContain(KENNZEICHNUNG_A)
+    }
+    const uebungen = JSON.parse(readFileSync('docs/r13/verwechslungsmatrix-real-uebungen.json', 'utf8'))
+    // Keine Gesamtkennzahl ohne Einzelübungen; Präzision und Recall nie ohne Marken.
+    expect(uebungen.zeilen.map((z: { uebung: string }) => z.uebung).sort()).toEqual([...Object.keys(UEBUNGEN)].sort())
+    for (const z of uebungen.zeilen) {
+      expect(z.praezisionRecallF1).toMatch(/nicht bestimmbar/)
+      expect(['A', 'B', 'C', 'D', 'E']).toContain(z.reifegrad)
+      expect(['A', 'B']).not.toContain(z.reifegrad)
+    }
   })
 })

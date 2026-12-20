@@ -1,6 +1,11 @@
 # Reale Verwechslungsmatrix – Datensatz A Multi-View (R13-M, R13.10)
 
 Stand 20.12.2026 · Paket R13-M · **Stufe 4 (reale Aufnahmen), keine unabhängige Referenz.**
+
+**Kennzeichnung der Testgruppe A: vorzeitig ausgewertet – keine unabhängige Endbewertung.** Die Testgruppe darf nicht
+mehr als unangetastete unabhängige Testgruppe bezeichnet werden. Ihre Ergebnisse dienen Entwicklung und Regression.
+Alle Ausgaben aus der Testgruppe tragen diese Kennzeichnung (Matrix-JSON, Dashboard, Bericht). Die Übersicht je Übung
+und der Reifegrad stehen in Abschnitt 10.
 Daten: `docs/r13/verwechslungsmatrix-real.json` (aggregiert, nur Personenzahlen). Rohwerte je Video nur lokal unter
 `/home/user/kydon-daten/_ergebnisse/r13m/`. Befehl: `npm run motion:compare` (Code `tools/motion-validation/matrix-real/`).
 
@@ -153,10 +158,13 @@ Genauigkeit 72,3 % (Baseline «häufigste Ansicht» 35,1 %), Bild-Genauigkeit 63
 die Aufstellhilfe eine frontale Regel (`shoulder_press`, `lat_pulldown`) freigeben. Die Schwellen
 (`VIEW_FRONT_MIN`, `VIEW_SIDE_MAX`) wurden nicht verändert.
 
-## 6 Endtest (einmal, eingefrorenes Verfahren)
+## 6 Testgruppe A: vorzeitig ausgewertet – keine unabhängige Endbewertung
 
 Eingefroren 20.12.2026 16:27 UTC, Hash `adc2f672e379…` (Commit `87ca99a`); Erkennung und Auswertung der Testgruppe
-mit unverändertem Hash, ausgewertet genau einmal (17:50 UTC). 3 Personen, 59 Videos, 0 ohne Ergebnis.
+mit unverändertem Hash, einmal ausgewertet (17:50 UTC, Sperrmarke `endtest-ausgewertet.json`). 3 Personen, 59 Videos,
+0 ohne Ergebnis. **Dieser Lauf ist eine Entwicklungs- und Diagnoseauswertung, keine unabhängige Endbewertung**: die
+Testgruppe ist verbraucht und wird für Entwicklung und Regression genutzt. Eine erneute Erkennung oder Auswertung
+dieser Videos ist ausgeschlossen (Sperre in `index.mjs`); die Abschnitte 10.x arbeiten nur mit gespeicherten Proben.
 
 | ausgeführt (Videos) | back_squat | front_squat | deadlift | hip_hinge | lunge | push_up | lat_pulldown | bent_over_row | shoulder_press | biceps_curl | thruster | kettlebell_swing | squat_jump | butterfly |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -242,3 +250,94 @@ bzw. realer Anteil der Videos mit Zählung ≥ 10 %. Die Maße sind verschieden;
 - Gezählt ab dem ersten Bild (wie «Ohne Haken zählen»); Aufstellhilfe nur ausgewertet, nicht wirksam.
 - Erkennung CPU, Modell lite, Analyse 270 × 480 (in 640 × 480 eingepasst), Dekodierung «abspielen».
 - Optischer Fluss als KYDON-unabhängige Hilfszählung wurde **nicht** gerechnet (Rechenbudget); offen.
+
+## 10 Übersicht je Übung, Reifegrad A–E, Trizepsstrecken (R13-M, Aufträge B und C)
+
+Daten: `docs/r13/verwechslungsmatrix-real-uebungen.json` (aggregiert, ohne Personenkennungen), gebaut von `npm run motion:compare -- doku`
+aus den gespeicherten Proben (Entwicklung + Kalibrierung 94 Videos, Testgruppe A 59 Videos; **vorzeitig ausgewertet**).
+Im Dashboard: Art `verwechslungsuebungen` und die vollständige Heatmap `verwechslungsmatrix`.
+
+**Wiederholungsmarken: keine.** Der Datensatz hat keine Wiederholungsmarken und keine belegte Wiederholungsreferenz.
+Deshalb sind **Präzision, Recall, F1 und die exakte Satztrefferquote in jeder Zeile nicht bestimmbar**. Angegeben wird
+nur die Videoebene: «eigene Zählung» = Video, in dem die Regel der ausgeführten Übung ≥ 1 Wiederholung zählt (kein Recall),
+«fremde Zählung» = Video, in dem eine fremde Regel ≥ 1 zählt (keine Präzision). Anteile mit Wilson-Intervall (95 %).
+
+### 10.1 Einzelübungen
+
+| Kennung | Übung | Personen | Videos | gut / schlecht | eigene Regel | eigene Zählung je Video (Wilson) | fremde Zählung je Video (Wilson) | häufigste Verwechslungen (Videos / Wdh.) | Fehlerarten übersehen | Reifegrad |
+|---|---|---|---|---|---|---|---|---|---|---|
+| abs | Seitbeuge mit Kurzhantel stehend | 8 | 23 | 6/17 | – (keine KYDON-Regel) | – | 35 % (19–55, 8/23) | hip_hinge 6/28, kettlebell_swing 6/15, biceps_curl 5/11 | – | D |
+| back | vorgebeugtes Kurzhantelrudern | 7 | 20 | 15/5 | bent_over_row | 40 % (22–61, 8/20) | 50 % (30–70, 10/20) | deadlift 8/27, hip_hinge 8/23, kettlebell_swing 5/13 | Perspektive 10, Regel 1, Zählung 1 | D |
+| bicep_curl | Bizepscurl wechselseitig, Kurzhantel | 8 | 21 | 11/10 | biceps_curl | 24 % (11–45, 5/21) | 14 % (5–35, 3/21) | butterfly 2/5, hip_hinge 2/4, kettlebell_swing 2/4 | Perspektive 15, Regel 1 | D |
+| push_up | Liegestütz | 7 | 21 | 18/3 | push_up | 29 % (14–50, 6/21) | 52 % (32–72, 11/21) | bent_over_row 8/70, hip_hinge 3/3, kettlebell_swing 2/2 | Perspektive 7, Pose 7, Regel 1 | D |
+| shoulder | Schulterdrücken mit Kurzhanteln stehend | 8 | 22 | 14/8 | shoulder_press | 55 % (35–73, 12/22) | 82 % (62–93, 18/22) | lat_pulldown 15/162, biceps_curl 2/8, butterfly 2/7 | Perspektive 9, Regel 1 | D |
+| squat | Kniebeuge ohne Last | 8 | 24 | 9/15 | back_squat, front_squat | 38 % (21–57, 9/24) | 54 % (35–72, 13/24) | lunge 9/67, squat_jump 9/63, thruster 8/56 | Perspektive 14, Zählung 1 | D |
+| tricep | Trizepsstrecken über Kopf, Kurzhantel | 8 | 22 | 14/8 | – (keine KYDON-Regel) | – | 77 % (57–90, 17/22) | lat_pulldown 12/101, shoulder_press 4/17, bent_over_row 3/17 | – | D |
+
+Präzision, Recall, F1 und Satztrefferquote: **nicht bestimmbar** (keine Wiederholungsmarken) in allen Zeilen.
+Die Zählungen sind Wiederholungen, nicht Referenzen. «Fehlerarten übersehen» ist die Ursache, warum die eigene Regel
+in einem Video gar nicht zählte (Perspektive = Ansicht nicht unterstützt; Pose = Regelpunkte fehlen; Regel = Zyklus
+durch ein Merkmal abgelehnt; Zählung = kein Zyklus geschlossen).
+
+### 10.2 Eigene Zählung nach Kameraansicht
+
+Die Regeln bewerten nur ihre Ansicht (`REGEL_ANSICHT`). In der nicht unterstützten Ansicht zählt die Regel nicht; das ist
+ein Ergebnis der Ansichtsprüfung, kein Fehler der Zählung.
+
+| Übung | Ansicht | Videos | eigene Zählung | Anteil |
+|---|---|---|---|---|
+| back | seitlich | 7 | 6 | 86 % |
+| bicep_curl | seitlich | 5 | 4 | 80 % |
+| push_up | seitlich | 7 | 6 | 86 % |
+| shoulder | frontal | 8 | 7 | 88 % |
+| squat | seitlich | 8 | 7 | 88 % |
+
+Frontal- bzw. seitlich-Labels mit Ansicht «diagonal» werden bei keiner Regel bewertet. Die Zahlen je Ansicht beruhen auf
+4–8 Videos je Zelle und sind keine belastbaren Untergrenzen.
+
+### 10.3 Kriterien für den Reifegrad (Festlegung vor der Auswertung)
+
+Die Schwellen stehen in `tools/motion-validation/matrix-real/uebungen.mjs` (`ZIELE`). Sie sind Festlegungen dieses Pakets,
+keine Normwerte und keine Quelle; sie wurden vor der Auswertung dieser Übersicht festgelegt.
+
+| Stufe | Bedeutung | Bedingungen |
+|---|---|---|
+| A | ausreichend belegte automatische Zählung | Wiederholungsmarken vorhanden; Videos ≥ 30, Personen ≥ 5; Präzision- und Recall-Untergrenze (Wilson) ≥ 0,9; ≥ 2 Ansichten mit je ≥ 5 Videos; ≥ 30 Negativvideos |
+| B | automatische Zählung mit Bestätigung bei Unsicherheit | Wiederholungsmarken vorhanden; Videos ≥ 20, Personen ≥ 4; Präzision- und Recall-Untergrenze ≥ 0,75; ≥ 2 Ansichten mit je ≥ 5 Videos |
+| C | nur Vorschlagsmodus | eigene Regel vorhanden; Videos ≥ 10, Personen ≥ 3; Untergrenze des Videoanteils mit eigener Zählung ≥ 0,5 |
+| D | nur manuelle Erfassung | Umfang ausreichend, aber keine eigene Regel, oder Untergrenze < 0,5 |
+| E | noch nicht ausreichend untersucht | Videos < 10 oder Personen < 3 |
+
+**Folgerung:** Ohne Wiederholungsmarken ist A und B nicht erreichbar; das ist im Code erzwungen (Prüffall).
+Mit den Gesamtzahlen (alle Ansichten) liegt die Untergrenze des Videoanteils bei allen Übungen unter 0,5, daher **D** für
+alle sieben Übungen. Eine hohe Trefferquote bei wenigen Videos ergibt nie A; das ist im Prüffall festgehalten.
+
+**Sensitivität (offen, nicht umgesetzt):** Würde man nur die unterstützte Ansicht zählen, läge die Untergrenze bei
+`shoulder` (7 von 8 Videos) und `squat` (7 von 8) knapp über 0,5, bei `back` und `push_up` (je 6 von 7) knapp darunter
+(≈ 0,49). Bei 7–8 Videos je Ansicht ist das keine belastbare Grundlage für C. Die Gesamtwertung bleibt deshalb D. Ob die
+Kriterien auf die unterstützte Ansicht umgestellt werden, ist eine Fachentscheidung und nicht Teil dieser Übersicht.
+
+### 10.4 Trizepsstrecken: Fehlzählungen (Testgruppe A und Entwicklung)
+
+Die Übung hat keine KYDON-Regel (Negativkontrolle). Jede Zählung ist daher eine Fehlzählung.
+
+- Ergebnis: **17 von 22 Videos** mit mindestens einer fremden Zählung (Untergrenze 57 %). Davon Entwicklung + Kalibrierung
+  10 von 14, Testgruppe A (vorzeitig ausgewertet) **7 von 8**. Die Zahl «sieben von acht» aus dem Auftrag bezieht sich auf
+  die Testgruppe A; die übrige Aufteilung steht hier daneben.
+- Die Zahl «fehlerhaft» bezieht sich hier auf die Fehlzählung, nicht auf das Qualitätslabel. In der Testgruppe A
+  sind drei Videos als «schlecht» gelabelt; zwei davon zählen fremd, eines nicht. Auch alle fünf «gut» gelabelten
+  Videos der Testgruppe A zählen fremd. Das Qualitätslabel erklärt die Fehlzählungen nicht.
+- Regeln, die zählen: `lat_pulldown` in 12 Videos (101 Wdh.), `shoulder_press` in 4, `bent_over_row` in 3, sowie je 1–2 bei
+  `push_up`, `pull_up`, `seated_cable_row`, `lunge`, `butterfly`, `biceps_curl`.
+- Merkmal: Videos mit Fehlzählung haben im Mittel einen Anteil «Ansicht unklar» von 0,56, ohne Fehlzählung 0,24. Die
+  Ansicht ist also bei den Fehlzählungen seltener eindeutig.
+- Erklärung (Hypothese, **nicht am Bild geprüft**): `lat_pulldown` und `shoulder_press` sind frontale Regeln. Die
+  Trizepsstreckung bewegt die Hände über den Kopf, also dieselbe vertikale Hand- und Ellbogenbewegung, auf die diese Regeln
+  achten. Das passt zur Verwechslungsrichtung, ist aber mit diesen Daten nicht trennbar.
+
+### 10.5 Änderungen gegenüber der Vorläufersicht
+
+- Die Testgruppe A ist als «vorzeitig ausgewertet – keine unabhängige Endbewertung» gekennzeichnet (Matrix-JSON,
+  Dashboard, Bericht). Die Überschrift «Endtest» wurde in Abschnitt 6 entsprechend ersetzt.
+- Es gibt keine neue Erkennung und keine erneute Auswertung der Testgruppe. Die Übersicht rechnet nur mit den gespeicherten
+  Proben (`proben-*.json`, lokal unter `_ergebnisse/r13m/`).

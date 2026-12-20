@@ -1,6 +1,6 @@
 {
   "art": "verwechslungsmatrix",
-  "titel": "Reale Verwechslungsmatrix A Multi-View (test)",
+  "titel": "Reale Verwechslungsmatrix A Multi-View (test) – vorzeitig ausgewertet – keine unabhängige Endbewertung",
   "quelle": "real",
   "referenz": "Original-Datensatzlabels (Übung, Ansicht); keine Wiederholungsmarken – Zelle = Videos, in denen die Regel ≥ 1 Wiederholung zählt",
   "klassen": [
@@ -231,11 +231,12 @@
     9,
     8
   ],
+  "kennzeichnung": "vorzeitig ausgewertet – keine unabhängige Endbewertung",
   "format": "kydon.r13m.matrix.v1",
   "stufe": 4,
   "herkunft": "real (Datensatz A Multi-View Fitness, CC BY 4.0, Mendeley 10.17632/kgbb3yn47p.3), echter App-Code in der Benchmark-Laufzeit",
   "stand": "2026-12-20",
-  "hinweis": "Keine Wiederholungsmarken: bewertet ist je Video und Regel nur «zählt / zählt nicht» und die Anzahl. Personen nur als Anzahl; Rohwerte nur lokal unter _ergebnisse/r13m.",
+  "hinweis": "Keine Wiederholungsmarken: bewertet ist je Video und Regel nur «zählt / zählt nicht» und die Anzahl. Personen nur als Anzahl; Rohwerte nur lokal unter _ergebnisse/r13m. vorzeitig ausgewertet – keine unabhängige Endbewertung (Testgruppe A ist keine unangetastete Testgruppe mehr).",
   "erkennung": {
     "model": "lite",
     "delegate": "CPU",
@@ -14656,7 +14657,8 @@
         "bestaetigt": 6,
         "nurSynthetisch": 0,
         "nurReal": 19
-      }
+      },
+      "kennzeichnung": "vorzeitig ausgewertet – keine unabhängige Endbewertung"
     }
   }
 }

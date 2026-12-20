@@ -30,7 +30,11 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { argumente, DATEN, ERGEBNISSE, leseJson, MANIFESTE, quellHash, schreibeJson, sha256Text, WURZEL } from '../lib/gemeinsam.mjs'
 import { stichprobe } from './stichprobe.mjs'
 import { abgleichSynthetisch, dashboardMatrix, FORMAT, kennzahlen, probeAus } from './auswertung.mjs'
+import { uebersichtJeUebung, trizepsAnalyse, ZIELE } from './uebungen.mjs'
 import { auswertungsDateien } from '../inference/laufzeit.mjs'
+
+/** Kennzeichnung jeder Ausgabe der Testgruppe A (R13-M, Verfahrenshinweis der Betreiber). */
+export const KENNZEICHNUNG_A = 'vorzeitig ausgewertet – keine unabhängige Endbewertung'
 
 const hier = path.dirname(new URL(import.meta.url).pathname)
 export const R13M = path.join(ERGEBNISSE, 'r13m')
@@ -131,7 +135,8 @@ function auswerten(arg) {
   schreibeJson(path.join(R13M, `proben-${name}.json`), aus, true)
   const bericht = { format: FORMAT, gruppen, fehlend: fehlend.length, verfahrensHash: verfahrensHash(), eingefroren: eingefroren?.hash ?? null, kennzahlen: kz, abgleichSynthetisch: abgleich }
   schreibeJson(path.join(R13M, `bericht-${name}.json`), bericht, true)
-  schreibeJson(path.join(ERGEBNISSE, 'berichte', `r13m-matrix-${name}.json`), dashboardMatrix(kz, `Reale Verwechslungsmatrix A Multi-View (${name})`), true)
+  const kennzeichnung = gruppen.includes('test') ? ` – ${KENNZEICHNUNG_A}` : ''
+  schreibeJson(path.join(ERGEBNISSE, 'berichte', `r13m-matrix-${name}.json`), dashboardMatrix(kz, `Reale Verwechslungsmatrix A Multi-View (${name})${kennzeichnung}`), true)
   if (gruppen.includes('test')) writeFileSync(ENDTEST_MARKE, JSON.stringify({ zeit: new Date().toISOString(), hash: bericht.verfahrensHash, videos: aus.length }, null, 1))
   console.log(`${name}: ${aus.length} Proben (${fehlend.length} ohne Ergebnis); fremde Paare mit Zählung ${kz.fremdePaareMitZaehlung}/${kz.fremdePaareGesamt}; Perspektive Video ${kz.perspektive.videoGenauigkeit}`)
   return bericht
@@ -142,24 +147,49 @@ function doku() {
   const teile = {}
   for (const name of ['entwicklung', 'kalibrierung', 'entwicklung+kalibrierung', 'test']) {
     const b = leseJson(path.join(R13M, `bericht-${name}.json`))
-    if (b) teile[name] = { verfahrensHash: b.verfahrensHash, eingefroren: b.eingefroren, fehlend: b.fehlend, kennzahlen: b.kennzahlen, abgleichSynthetisch: b.abgleichSynthetisch }
+    if (b) {
+      // Jede Testgruppen-Ausgabe trägt die Kennzeichnung; Entwicklungsteile nicht.
+      teile[name] = { verfahrensHash: b.verfahrensHash, eingefroren: b.eingefroren, fehlend: b.fehlend, kennzahlen: b.kennzahlen, abgleichSynthetisch: b.abgleichSynthetisch, ...(name === 'test' ? { kennzeichnung: KENNZEICHNUNG_A } : {}) }
+    }
   }
   const haupt = teile.test ?? teile['entwicklung+kalibrierung'] ?? teile.entwicklung
   if (!haupt) throw new Error('Kein Bericht — zuerst motion:compare -- auswerten')
   const hauptName = Object.keys(teile).find((k) => teile[k] === haupt)
+  const titel = `Reale Verwechslungsmatrix A Multi-View (${hauptName}) – ${haupt === teile.test ? KENNZEICHNUNG_A : 'Entwicklung'}`
+  const matrix = { ...dashboardMatrix(haupt.kennzahlen, titel), kennzeichnung: haupt === teile.test ? KENNZEICHNUNG_A : 'Entwicklungsergebnis' }
   const aus = {
-    ...dashboardMatrix(haupt.kennzahlen, `Reale Verwechslungsmatrix A Multi-View (${hauptName})`),
+    ...matrix,
     format: FORMAT,
     stufe: 4,
     herkunft: 'real (Datensatz A Multi-View Fitness, CC BY 4.0, Mendeley 10.17632/kgbb3yn47p.3), echter App-Code in der Benchmark-Laufzeit',
     stand: new Date().toISOString().slice(0, 10),
-    hinweis: 'Keine Wiederholungsmarken: bewertet ist je Video und Regel nur «zählt / zählt nicht» und die Anzahl. Personen nur als Anzahl; Rohwerte nur lokal unter _ergebnisse/r13m.',
+    hinweis: `Keine Wiederholungsmarken: bewertet ist je Video und Regel nur «zählt / zählt nicht» und die Anzahl. Personen nur als Anzahl; Rohwerte nur lokal unter _ergebnisse/r13m. ${KENNZEICHNUNG_A} (Testgruppe A ist keine unangetastete Testgruppe mehr).`,
     erkennung: { ...KONFIG.erkennung, dekodierung: DEKODIERUNG, zwischenspeicher: '<KYDON_DATEN>/_ergebnisse/r13m/posen/<modell>-<delegate>-<auflösung>-<dekodierung>/multiview/<sha256>.json' },
     hauptteil: hauptName,
     teile,
   }
   schreibeJson(path.join(WURZEL, 'docs/r13/verwechslungsmatrix-real.json'), aus, true)
-  console.log(`docs/r13/verwechslungsmatrix-real.json (Hauptteil ${hauptName})`)
+  schreibeJson(path.join(ERGEBNISSE, 'berichte', `r13m-matrix-${hauptName}.json`), matrix, true)
+
+  // Übersicht je Übung und Reifegrad (Auftrag B/C): nur aus gespeicherten Proben, keine Erkennung.
+  const ek = leseJson(path.join(R13M, 'proben-entwicklung+kalibrierung.json')) ?? []
+  const te = leseJson(path.join(R13M, 'proben-test.json')) ?? []
+  const uebungen = uebersichtJeUebung([...ek, ...te])
+  const uebersicht = {
+    art: 'verwechslungsuebungen',
+    format: 'kydon.r13m.uebungen.v1',
+    titel: 'R13-M: Übersicht je Übung und Reifegrad (Datensatz A, Multi-View)',
+    kennzeichnung: KENNZEICHNUNG_A,
+    stand: new Date().toISOString().slice(0, 10),
+    grundlage: `Entwicklung + Kalibrierung (${ek.length} Proben) und Testgruppe A (${te.length} Proben, ${KENNZEICHNUNG_A}). Nur gespeicherte Zwischenergebnisse.`,
+    hinweis: 'Ohne Wiederholungsmarken sind Präzision, Recall, F1 und Satztrefferquote nicht bestimmbar. Angegeben ist nur die Videoebene (kein Recall, keine Präzision). Reifegrad A und B sind ohne Marken nicht erreichbar.',
+    kriterien: ZIELE,
+    zeilen: uebungen,
+    trizeps: trizepsAnalyse([...ek, ...te]),
+  }
+  schreibeJson(path.join(WURZEL, 'docs/r13/verwechslungsmatrix-real-uebungen.json'), uebersicht, true)
+  console.log(`docs/r13/verwechslungsmatrix-real.json (Hauptteil ${hauptName}, ${KENNZEICHNUNG_A})`)
+  console.log(`docs/r13/verwechslungsmatrix-real-uebungen.json (${uebungen.length} Übungen, Reifegrade ${uebungen.map((z) => `${z.uebung}=${z.reifegrad}`).join(' ')})`)
 }
 
 function einfrieren() {

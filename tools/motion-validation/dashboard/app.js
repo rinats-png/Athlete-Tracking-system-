@@ -4,6 +4,8 @@
 //   uebersicht         { datensaetze, personen, videos, verarbeitet, wiederholungen_real }
 //   verwechslungsmatrix{ titel, quelle: real|synthetisch, klassen: [..], zeilen: [[..]] }  Zeilen = tatsächlich, Spalten = erkannt
 //                      optional spalten: [..] (Regeln), wenn Spalten ≠ Zeilen (reale Matrix R13-M: ausgeführte Übung × Regel)
+//   verwechslungsuebungen{ titel, kennzeichnung, grundlage, hinweis, zeilen: [{ uebung, name, personen, videos, reifegrad, ... }], trizeps }
+//                      R13-M-Übersicht je Übung mit Reifegrad A–E (Wilson-Intervalle, nur Videoebene ohne Wiederholungsmarken)
 //   verfahrensvergleich{ metriken: [..], eintraege: [{ verfahren: '2D'|'3D'|'adaptiv'|…, uebung, <metrik>: wert, n }] }
 //   alt-neu            { eintraege: [{ uebung, metrik, alt, neu, n }] }
 //   winkelverlauf      { video, gelenk, t_ms: [], kydon: [], referenz: [], referenz_herkunft }
@@ -227,7 +229,39 @@ function pixelMessung(d, quelle) {
     alsTabelle(['Abschnitt', 'Stand', 'Anmerkung'], Object.entries(d.abschnitte || {}).map(([n, a]) => [n, a.status, a.anmerkung])))
 }
 
-const ANSICHTEN = { uebersicht, verwechslungsmatrix: matrix, verfahrensvergleich: verfahren, 'alt-neu': altNeu, winkelverlauf: winkel, videos, 'pixel-messung': pixelMessung }
+// R13-M (Aufträge B und C): Übersicht je Übung mit Reifegrad A–E. Ohne Wiederholungsmarken steht bei
+// Präzision, Recall, F1 und Satztrefferquote «nicht bestimmbar»; angegeben wird nur die Videoebene.
+const wilsonText = (w) => (w && w.anteil != null ? `${(w.anteil * 100).toFixed(0)} % (${(w.untergrenze * 100).toFixed(0)}–${(w.obergrenze * 100).toFixed(0)} %, ${w.k}/${w.n})` : '–')
+const STUFE_TEXT = { A: 'A · automatisch gezählt', B: 'B · mit Bestätigung', C: 'C · nur Vorschlag', D: 'D · nur manuell', E: 'E · nicht ausreichend untersucht' }
+function uebungen(d, quelle) {
+  const kz = el('p', { class: 'unter' }, `${d.kennzeichnung || ''} · ${d.grundlage || ''}`)
+  const hinweis = el('p', { class: 'hinweis' }, d.hinweis || '')
+  const zeilen = (d.zeilen || []).map((z) => [
+    `${z.name} (${z.uebung})`,
+    z.personen,
+    z.videos,
+    `${z.qualitaet?.good ?? 0} / ${z.qualitaet?.bad ?? 0}`,
+    z.wiederholungenReferenz,
+    wilsonText(z.videoEigenZaehlt),
+    z.eigeneRegeln?.length ? z.eigeneRegeln.join(', ') : 'keine KYDON-Regel',
+    wilsonText(z.videoFremdZaehlt),
+    (z.topVerwechslungen || []).map((t) => `${t.regel} (${t.videos} V.)`).join(', ') || '–',
+    Object.entries(z.fehlerursachenUebersehen || {}).map(([k, v]) => `${k} ${v}`).join(', ') || '–',
+    `${STUFE_TEXT[z.reifegrad] || z.reifegrad}: ${(z.reifegradBegruendung || []).join('; ')}`,
+  ])
+  const t = tabelle(['Übung', 'Personen', 'Videos', 'gut / schlecht', 'Wdh. Referenz', 'eigene Zählung je Video (Wilson)', 'eigene Regel', 'fremde Zählung je Video (Wilson)', 'häufigste Verwechslungen', 'Fehlerarten übersehen', 'Reifegrad und Begründung'], zeilen)
+  karte(d.titel || 'Übungen', `${quelle}`, kz, hinweis, t)
+  if (d.trizeps) {
+    const tz = d.trizeps
+    const je = (tz.je || []).map((v) => [v.nr, v.gruppe, v.qualitaet, v.ansichtLabel, v.ansichtSchaetzung, zahl(v.anteilUnklar), v.regeln.map((r) => `${r.regel} ${r.wiederholungen}`).join(', ') || '–'])
+    karte('Trizepsstrecken: Fehlzählungen', `${d.kennzeichnung || ''} · Negativkontrolle, keine KYDON-Regel`,
+      tabelle(['Videos', 'mit fremder Zählung', 'Wilson'], [[tz.videos, tz.fehlzaehlungVideos, wilsonText(tz.wilson)]]),
+      tabelle(['Merkmal', 'Wert'], [['Ø Anteil «Ansicht unklar», mit Fehlzählung', tz.mittlererAnteilUnklar?.mitFehlzaehlung], ['Ø Anteil «Ansicht unklar», ohne Fehlzählung', tz.mittlererAnteilUnklar?.ohneFehlzaehlung]]),
+      el('details', {}, el('summary', {}, 'Videos (anonym nummeriert)'), tabelle(['Nr.', 'Gruppe', 'Qualität', 'Ansicht (Label)', 'Ansicht (Schätzung)', 'Anteil unklar', 'gezählte Regeln (Wdh.)'], je)))
+  }
+}
+
+const ANSICHTEN = { uebersicht, verwechslungsmatrix: matrix, verwechslungsuebungen: uebungen, verfahrensvergleich: verfahren, 'alt-neu': altNeu, winkelverlauf: winkel, videos, 'pixel-messung': pixelMessung }
 const REIHENFOLGE = Object.keys(ANSICHTEN)
 
 // Reiter (R13.20-D): «Vergleich aller Verfahren» (vergleich.js) und «Einzelberichte» (Ansichten oben)
