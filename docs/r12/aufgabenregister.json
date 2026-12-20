@@ -227,6 +227,27 @@
       "zusammengefuehrt": "550c0a6"
     },
     {
+      "id": "R12.12b",
+      "titel": "Sprungmessung speichern (Sprunghöhe aus Flugzeit, experimentell)",
+      "agent": "Sprung speichern",
+      "welle": 2,
+      "port": 4319,
+      "besitzt": [
+        "src/domain/jump*.ts",
+        "src/features/motion/Jump*.tsx",
+        "tests/jump*.spec.ts",
+        "docs/r12/sprungdiagnostik.md"
+      ],
+      "quelle": [
+        "docs/r12/sprungdiagnostik.md"
+      ],
+      "stand": "läuft",
+      "basis": "65917e7",
+      "zweig": null,
+      "commits": [],
+      "zusammengefuehrt": null
+    },
+    {
       "id": "R12.13+R12.14",
       "titel": "Technologie- und Datensatzrecherche",
       "agent": "Recherche",
