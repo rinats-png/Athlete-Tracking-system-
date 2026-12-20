@@ -1606,7 +1606,7 @@
       "removeSet": "Set verwijderen",
       "repeatSet": "Set herhalen",
       "newSet": "Lege set",
-      "e1rmUnsure": "(minder nauwkeurig boven 12 herh.)",
+      "e1rmUnsure": "(onzeker boven 10 herh. + RIR, geen record)",
       "duration": "Duur",
       "rpe": "Inspanning (RPE 1–10)",
       "toDiary": "Gaat in het dagboek van die dag als sessie met {{load}} AU.",

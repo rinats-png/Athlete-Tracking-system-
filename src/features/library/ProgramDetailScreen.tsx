@@ -5,7 +5,8 @@ import { ExternalLink } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { materializePlan, nextMonday, planFit } from '@/domain/library'
+import { libraryPlanUsable, materializePlan, nextMonday, planFit } from '@/domain/library'
+import { planMode } from '@/domain/planMode'
 import type { MethodRule } from '@/domain/libraryTypes'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId } from '@/lib/store/localStore'
@@ -48,7 +49,10 @@ export function ProgramDetailScreen() {
   const names = useMemo(() => new Map((exercises ?? []).map((e) => [e.id, e.name])), [exercises])
 
   if (!index || weeks === undefined || !exercises) return <p className="text-[14px] text-ink-secondary" data-testid="lib-loading">{t('lib.loading')}</p>
-  if (!plan || !weeks) return <EmptyState title={t('lib.notFound')} body={t('lib.notFoundBody')} />
+  // Ohne Vorschauschalter nur geprüfte Pläne (Regel 11) — auch über den direkten Link.
+  if (!plan || !weeks || !libraryPlanUsable(plan, index.methodRules, planMode(import.meta.env?.VITE_TRAINING_PLAN))) {
+    return <EmptyState title={t('lib.notFound')} body={t('lib.notFoundBody')} />
+  }
 
   const tests = plan.retest.test_ids.map((tid) => index.tests.find((x) => x.test_id === tid)).filter((x): x is NonNullable<typeof x> => !!x)
   const current = weeks.find((w) => w.week === week) ?? weeks[0]

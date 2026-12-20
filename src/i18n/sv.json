@@ -1606,7 +1606,7 @@
       "removeSet": "Ta bort set",
       "repeatSet": "Upprepa set",
       "newSet": "Tomt set",
-      "e1rmUnsure": "(mindre exakt över 12 rep)",
+      "e1rmUnsure": "(osäker över 10 rep + RIR, inget rekord)",
       "duration": "Längd",
       "rpe": "Ansträngning (RPE 1–10)",
       "toDiary": "Går in i dagens dagbok som pass med {{load}} AU.",

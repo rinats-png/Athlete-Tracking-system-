@@ -10,13 +10,16 @@ export * from './endurance'
  *
  *   Peak Power (W) = 60,7 × Sprunghöhe (cm) + 45,3 × Körpermasse (kg) − 2055
  *
- * Sie ist eine Schätzung aus Kraftmessplatten-Daten und ersetzt keine
- * Messung. Für den Squat Jump gilt sie mit grösserer Streuung; die App
- * benutzt sie dort ebenfalls, weil die Alternative wäre, gar keinen Wert
- * anzuzeigen — der Vorbehalt steht in der Oberfläche.
+ * Sie ist eine Schätzung aus Kraftmessplatten-Daten (108 Sportstudierende,
+ * SEE 355 W) und ersetzt keine Messung. Aufgestellt wurde sie an
+ * SQUAT-JUMP-Daten; mit CMJ-Höhen überschätzt sie die Spitzenleistung im
+ * Mittel um 2,7 % (Abstract, PMID 10211854). Bis R11 stand hier das
+ * Umgekehrte.
  *
- * Ausserhalb der Sprunghöhen, an denen die Gleichung aufgestellt wurde,
- * wird KEIN Wert geliefert. Bei 5 cm Sprunghöhe und 40 kg Masse rechnet sie
+ * Ausserhalb von 15–90 cm wird KEIN Wert geliefert. Die Spanne ist eine
+ * Festlegung dieser App (Heuristik): die Quelle nennt im Abstract keinen
+ * Gültigkeitsbereich, die Grenzen schliessen nur offensichtlich
+ * unplausible Eingaben aus. Bei 5 cm Sprunghöhe und 40 kg Masse rechnet sie
  * 60 W aus — eine Zahl, die formal positiv und inhaltlich Unsinn ist. Das
  * ist dieselbe Regel wie bei den Perzentilen: am Rand wird geklemmt, nicht
  * extrapoliert.

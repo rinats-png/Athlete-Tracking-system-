@@ -7,7 +7,7 @@ import { RangeField } from '@/components/ui/RangeField'
 import { useLocale } from '@/features/shared/useLocale'
 import { CUSTOM_EXERCISE, exerciseByKey, searchExercises } from '@/data/exercises'
 import { exerciseImageUrl } from '@/data/exerciseImages'
-import { e1rm, E1RM_RELIABLE_MAX_REPS, setVolume } from '@/domain/training'
+import { e1rm, e1rmReliable, setVolume } from '@/domain/training'
 import { newId } from '@/lib/store/localStore'
 import type { StoredWorkout, StoredWorkoutExercise, StoredWorkoutSet } from '@/lib/store/localStore'
 import { formatNumber } from '@/lib/format'
@@ -187,7 +187,7 @@ export function WorkoutEditor({
                         {set.weightKg > 0 ? (
                           <>
                             e1RM {formatNumber(est, locale, 1)} kg
-                            {set.reps > E1RM_RELIABLE_MAX_REPS && <span className="ml-1 text-ink-muted">{t('training.editor.e1rmUnsure')}</span>}
+                            {!e1rmReliable(set) && <span className="ml-1 text-ink-muted">{t('training.editor.e1rmUnsure')}</span>}
                             <span className="ml-2 text-ink-muted">{formatNumber(setVolume(set), locale, 0)} kg·Wdh</span>
                           </>
                         ) : (

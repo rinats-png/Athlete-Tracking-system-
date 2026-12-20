@@ -1606,7 +1606,7 @@
       "removeSet": "Remove set",
       "repeatSet": "Repeat set",
       "newSet": "Empty set",
-      "e1rmUnsure": "(less precise above 12 reps)",
+      "e1rmUnsure": "(uncertain above 10 reps + RIR, not a best)",
       "duration": "Duration",
       "rpe": "Effort (RPE 1–10)",
       "toDiary": "Goes into that day's diary as a session with {{load}} AU.",

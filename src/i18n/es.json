@@ -1606,7 +1606,7 @@
       "removeSet": "Quitar serie",
       "repeatSet": "Repetir serie",
       "newSet": "Serie vacía",
-      "e1rmUnsure": "(menos preciso por encima de 12 rep.)",
+      "e1rmUnsure": "(poco fiable por encima de 10 rep. + RIR, no cuenta como mejor marca)",
       "duration": "Duración",
       "rpe": "Esfuerzo (RPE 1–10)",
       "toDiary": "Entra en el diario de ese día como sesión de {{load}} AU.",

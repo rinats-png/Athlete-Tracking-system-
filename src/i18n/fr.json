@@ -1606,7 +1606,7 @@
       "removeSet": "Retirer la série",
       "repeatSet": "Répéter la série",
       "newSet": "Série vide",
-      "e1rmUnsure": "(moins précis au-delà de 12 rép.)",
+      "e1rmUnsure": "(incertain au-delà de 10 rép. + RIR, pas un record)",
       "duration": "Durée",
       "rpe": "Effort (RPE 1–10)",
       "toDiary": "Entre dans le journal de ce jour comme séance de {{load}} AU.",

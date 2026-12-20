@@ -152,9 +152,29 @@ export function auditPlan(plan: PlanHead, weeks: PlanWeek[], index: ProgramIndex
   return audit
 }
 
-/** Ein Plan gilt erst als geprüft, wenn ALLE seine Regeln fachlich geprüft sind (Regel 11). */
+/**
+ * Ein Plan gilt erst als geprüft, wenn ALLE seine Regeln fachlich geprüft
+ * sind UND eine Studienquelle tragen (Regel 11: keine Trainingsregel ohne
+ * Quelle). Ein Plan ohne Regeln ist nicht «geprüft», sondern unbelegt —
+ * bis R11 ergab `every` auf der leeren Liste hier `true`.
+ */
 export function planReviewed(plan: PlanHead, rules: MethodRule[]): boolean {
-  return plan.method_rule_ids.every((id) => rules.find((r) => r.rule_id === id)?.review_status === 'REVIEWED')
+  if (plan.method_rule_ids.length === 0) return false
+  return plan.method_rule_ids.every((id) => {
+    const rule = rules.find((r) => r.rule_id === id)
+    return rule?.review_status === 'REVIEWED' && (rule.evidence_refs?.length ?? 0) > 0
+  })
+}
+
+/**
+ * Darf ein Bibliotheksplan in diesem Bau gezeigt und übernommen werden?
+ * Vorschau: jeder (als ungeprüft gekennzeichnet). Ohne Vorschauschalter
+ * (`live`): nur geprüfte Pläne — dieselbe Regel wie `ruleUsable` für das
+ * Regelregister (Produktdoktrin Nachtrag 1, Punkt 4). Aus: keiner.
+ */
+export function libraryPlanUsable(plan: PlanHead, rules: MethodRule[], mode: 'off' | 'preview' | 'live'): boolean {
+  if (mode === 'off') return false
+  return mode === 'preview' || planReviewed(plan, rules)
 }
 
 // ---------------------------------------------------------------------------

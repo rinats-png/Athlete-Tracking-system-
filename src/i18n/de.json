@@ -1606,7 +1606,7 @@
       "removeSet": "Satz entfernen",
       "repeatSet": "Satz wiederholen",
       "newSet": "Leerer Satz",
-      "e1rmUnsure": "(über 12 Wdh ungenauer)",
+      "e1rmUnsure": "(über 10 Wdh + RIR unsicher, kein Bestwert)",
       "duration": "Dauer",
       "rpe": "Anstrengung (RPE 1–10)",
       "toDiary": "Fliesst als Einheit mit {{load}} AU ins Tagebuch dieses Tages.",
