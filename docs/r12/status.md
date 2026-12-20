@@ -119,3 +119,7 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
   Wiederholung mit Unsicherheit und Qualität (`FeatureValue`, `RepFeatures`), beobachtete Abweichung gegen eine eigene
   Referenz (`Observation`), Kalibrierungsformat (`CalibrationRecordV1`). Nur R12.9 ändert `schema.ts`; Kalibrierung
   und Feedback halten bis zur Zusammenführung nur im Speicher, die Verdrahtung macht der Koordinator.
+- Beobachtung aus R12.1b behoben: Ein Tipp auf den aktiven Reiter der unteren Leiste tat nichts. Jetzt führt er wie die
+  Kopfzeile zur Startseite des Bereichs (etwa von `/tagebuch` zu `/profil`); auf der Startseite scrollt er nach oben
+  (ohne Gleiten bei «Bewegung reduzieren»). Prüffall in `tests/navigation.spec.ts`. Offen bleibt die zweite
+  Beobachtung: Nach «Alle Daten löschen» ist der Import erst nach dem Onboarding erreichbar.
