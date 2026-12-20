@@ -30,3 +30,12 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 ## Verlauf
 - R12.0: Prüfkonfiguration vereinheitlicht (`KYDON_DIST`, `KYDON_PORT`, `KYDON_NO_SERVER`, `scripts/pruefbau.sh`);
   der Service-Worker-Prüffall liest den geprüften Bau statt eines liegengebliebenen `dist`.
+- R11 abgeschlossen (0f588f4): Volllauf 6 869 / 6 912 bestanden. Die 3 Fehlschläge kamen vom Service-Worker-Prüfaufbau,
+  die Ursache ist behoben. 40 Fälle sind bedingt übersprungen, alle schon vor R11.
+- R12.0 Breitenprüfung: Die 82 Meldungen waren Fehlalarme. Die Abtastung maß bei `<label for>` nur das Label, nicht das
+  44 px hohe Feld; das ist korrigiert. Echte Befunde: Quellenlinks in Fuel waren 14 px hoch, jetzt ≥ 24 px, mit Prüffall.
+- R12.0 Querformat: Die Vollbild-Bühnen sind quer bewusst ein Blickmodus («nur Phase und Zahl»). Die 5 Abläufe prüfen
+  quer jetzt, dass die Bedienelemente ausgeblendet sind, und bedienen dann hochkant (`querBlickDannHochkant`).
+  Quer fehlen weiterhin: Pause ±15 s, Gewicht/Wdh verstellen, Satzkarte, Runde überspringen, Pace/Strecke wechseln,
+  Beenden (Halten), Puls. Das bleibt Entscheidung A18.
+

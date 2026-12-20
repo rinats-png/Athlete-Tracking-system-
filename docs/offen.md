@@ -42,16 +42,15 @@ Stand und Belege: `docs/redesign.md` (Aufgaben R0–R10, Abschnitte «Abnahme»,
 | Fachliche Abnahme aller 128 Freisteller durch einen Trainer: Abnahmeseite `design/redesign/r11/abnahme/index.html` (Urteil je Motiv, JSON-Export), Befunde `docs/r11/bildabnahme.md` | bisher nur KI-Sichtprüfung (A 92 · B 36), keine Expertenfreigabe |
 | Übungskatalog (R11.2): Goblet-Squat-Dublette `EX_STR_ACC_021` / `EX_KB_082` zusammenführen (Alias) oder eine ausblenden? Fachliche Abnahme der offenen Punkte in `docs/r11/uebungskatalog-pruefung.md` §6 | `EX_STR_ACC_033` ist entschieden (Inhalt = Beinbeuger stehend am Kabel, Kennung bleibt); 54 Korrekturen sind Entwurf ohne Trainerfreigabe |
 | Merge in den Hauptzweig und Deployment | nur mit gesonderter Freigabe |
-| R11-Betreiberentscheidungen A1–A18 (Impressum, Stripe, bezahlte Merkmale ohne Schranke, IndexedDB als Hauptspeicher, Speicher-Vorwarnung, Satz-Fokus beim Start, Ausrollen der Server-Patches, Querformat im Training) | Liste mit Folgen: `docs/r11/offene-entscheidungen.md` |
+| R11-Betreiberentscheidungen A1–A18 (Impressum, Stripe, bezahlte Merkmale ohne Schranke, IndexedDB als Hauptspeicher, Speicher-Vorwarnung, Satz-Fokus beim Start, Ausrollen der Server-Patches, Querformat im Training) | für R12 zurückgestellt; Liste mit Folgen: `docs/r11/offene-entscheidungen.md` |
 
 | Wartet auf mich | Stand |
 |---|---|
 | Bildschirmleser-Durchgang (TalkBack/VoiceOver) und Systemschriftgröße am Telefon | braucht ein echtes Gerät; strukturell geprüft (`docs/redesign.md`, R7) |
 | Glas auf schwächeren Android-Geräten messen | braucht ein echtes Gerät; Simulation (CPU × 4) ohne Befund |
 | Kamera und Sensoren visuell | blockiert ohne echtes Gerät; funktional über `cameraCounter` geprüft |
-| R11.13: volle Suite auf Telefon/Tablet/Desktop, `docs/r11/abschlussbericht.md` §9 | Prüfung und Korrekturen fertig, Volllauf läuft |
-| Querformat-Telefon: 5 Trainingsprüffälle klicken Knöpfe, die das Vollbild unter 540 px Höhe bewusst ausblendet (u. a. «+15 s» Pause) | Entscheidung A18; ohne Freigabe nicht geändert (seit 9b8747c so) |
-| UX-Abtastung: 82 Restmeldungen kleiner Eingabefelder, vermutlich zu frühe Messung | Werkzeug prüfen, `docs/r11/ux-ui.md` §3 |
+| R12: technische Fertigstellung, Bewegungsanalyse, Leistungsdiagnostik (Stand je Paket: `docs/r12/status.md`) | in Arbeit, Welle 1 mit 11 Agenten |
+| Querformat-Telefon: Abläufe prüfen dort den Blickmodus und bedienen hochkant (R12.0); fehlende Bedienmöglichkeiten quer | Entscheidung A18 (zurückgestellt) |
 
 ## Wartet auf dich
 
