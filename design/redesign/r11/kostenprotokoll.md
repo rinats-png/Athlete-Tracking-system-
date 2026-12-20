@@ -1,7 +1,7 @@
 # R11.1 Kostenprotokoll Übungsbilder
 
-Freigabe: höchstens **30 Credits**. Verbraucht: **8,0** (Kontostand 1076,3 → 1068,3, vorher und nachher
-abgefragt). Rest 22 Credits, nicht verwendet.
+Freigabe: höchstens **30 Credits**. Verbraucht: **16,0**. R11.1 hat 8,0 gekostet (Kontostand 1076,3 → 1068,3), die
+Nachbesserung aus R11.3 ebenfalls 8,0 (1068,3 → 1060,3). Beide Kontostände wurden vorher und nachher abgefragt. Es bleiben 14 Credits, die nicht verwendet sind.
 
 ## Verfahren (neu gegenüber R9/R10)
 
@@ -45,3 +45,25 @@ diente ein neutrales Motiv (A-Skip, stehend) nur der Identität.
 
 Originale (1254 px) `originale/`, Ausschuss 512 px `verworfen/`, Kontaktbogen mit Nachbarmotiven bei
 276/92/64/40 px hell und dunkel `kontakt/r11-neu.webp`. **Fachliche Freigabe steht aus** (separat).
+
+## Nachbesserung nach der Bildabnahme R11.3 (6 Motive)
+
+Die unabhängige Bildprüfung (`docs/r11/bildabnahme.md`) hat 1 × D (Bird Dog mit drei Armen; am Original
+bestätigt) und 5 × C ergeben. Das Verfahren ist dasselbe wie oben: A-Skip-Motiv nur für die Identität und
+eine eigene Skizze für die Pose (`skizzen/skizze2.py`). Modell GPT Image 2, 1K, transparent.
+
+| Lauf | Motiv | Aufträge | berechnet | Ergebnis |
+|---|---|---:|---:|---|
+| 1 | Bird Dog | 2 | 1 | a aufgenommen (1 Fehllauf, erstattet) |
+| 1 | Beinpresse | 2 | 0 | 2 Fehlläufe, erstattet |
+| 1 | Open Book | 2 | 0 | 2 Fehlläufe, erstattet |
+| 1 | Sprunggelenk (Knie zur Wand) | 2 | 2 | b aufgenommen; a verworfen (Fuß an der Wand, Knie nicht vor den Zehen) |
+| 1 | SkiErg | 2 | 1 | b aufgenommen (1 Fehllauf, erstattet) |
+| 1 | Bergsprints | 2 | 2 | b aufgenommen; a gleichwertig, nicht verwendet |
+| 2 | Beinpresse | 2 | 1 | b aufgenommen (1 Fehllauf, erstattet) |
+| 2 | Open Book | 2 | 0 | 2 Fehlläufe, erstattet |
+| 3 | Open Book (vereinfachter Auftrag) | 2 | 1 | aufgenommen (1 Fehllauf, erstattet) |
+| | | **18** | **8** | |
+
+Stufen und Befunde: `docs/r11/bildabnahme.md`, Abschnitt «Nachbesserung». `CUTOUT_VERSION` steht jetzt auf
+`r11`, damit bestehende Installationen die ersetzten Dateien neu laden.

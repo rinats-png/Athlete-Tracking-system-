@@ -68,6 +68,26 @@ Ein-Zeilen-Änderung ohne Datenfolgen; die fünf C-Fälle bis zur Neuaufnahme de
 überlassen (Ersatzbild oder vorläufig behalten). Beim Ersetzen eines Bildes `CUTOUT_VERSION` hochzählen
 (Service-Worker-Cache).
 
+### Nachbesserung (Koordinator, nach der Prüfung)
+
+Alle sechs C/D-Motive sind ersetzt worden. Verwendet wurde das R11.1-Verfahren: das Bild eines neutralen
+eigenen Athleten diente nur als Referenz für Identität und Licht, dazu kam eine selbst gezeichnete
+Posen-Skizze (`design/redesign/r11/skizzen/skizze2.py`). `CUTOUT_VERSION` ist von `r9` auf `r11` gestiegen.
+Die Originale liegen in `design/redesign/r11/originale/`, der Kontaktbogen in hell und dunkel
+(276/92/64/40 px) in `design/redesign/r11/kontakt/r11-nachbesserung.webp`. Verbraucht wurden 8 Credits
+(R11 gesamt 16 von 30).
+
+| Übung | vorher | KI-Stufe neu | Befund neu |
+|---|:-:|:-:|---|
+| Bird Dog | D | B | Genau eine Stützhand, ein Arm und ein Bein in Rumpfverlängerung gestreckt, Rücken waagerecht. Ob Arm und Bein gegengleich sind, ist in der Seitenansicht nicht sicher erkennbar. |
+| Beinpresse | C | B | Klassischer 45°-Schlitten: Fußplatte senkrecht zu den Schienen, Scheibe am Schlitten, Knie ≈ 90°. |
+| Open Book | C | B | Seitlage, Knie gestapelt, Arme als T auf Schulterhöhe, Brustkorb aufgedreht. Der Blick geht zur Decke. |
+| Sprunggelenk-Dorsalflexion | C | B | Knie zur Wand, Ferse am Boden, Schienbein geneigt. Das Knie steht nur knapp vor den Zehen. |
+| SkiErg | C | B | Zwei Seile kommen von der oberen Rolle, Endphase des Zugs. Die Hüftbeugung ist eher gering. |
+| Bergsprints | C | B | Lauf bergauf auf einer breiten Rampe, Vorfuß auf der Steigung. |
+
+Neue Zählung (KI): **A 92 · B 36 · C 0 · D 0**. Die fachliche Trainerfreigabe steht für alle 128 Bilder weiter aus.
+
 ## B-Fälle nach Fehlerart
 
 - **Kernmerkmal fehlt / Verwechslungsgefahr im Katalog (11):** Burpee (nur Strecksprung), Thruster (nur

@@ -9,7 +9,7 @@ berechnet, nicht geschätzt.
 | R11.0 | Funktionsinventur, Matrix | fertig (Lücken in Arbeit) | `funktionsmatrix.{json,md}` |
 | R11.1 | Bilder Pendlay, Copenhagen, Einbeiniger Hop (≤ 30 Credits) | fertig, 8 Credits | `bildabnahme.md` |
 | R11.2 | Fachprüfung 128 Übungen, EX_STR_ACC_033 | läuft | `uebungskatalog-pruefung.md` |
-| R11.3 | Unabhängige Bildprüfung A–D, Abnahmeansicht | fertig (A 92 · B 30 · C 5 · D 1); Neuaufnahmen C/D in Arbeit | `bildabnahme.md` |
+| R11.3 | Unabhängige Bildprüfung A–D, Abnahmeansicht | fertig; nach Nachbesserung A 92 · B 36 · C 0 · D 0 (16 von 30 Credits) | `bildabnahme.md` |
 | R11.4 | Sportwissenschaftliche Validierung | läuft | `sportwissenschaft.md` |
 | R11.5 | Langzeitsimulation 20 Profile, 6/12 Monate | läuft | `langzeitsimulation.md` |
 | R11.6 | Offline und Datenintegrität | läuft | `datenintegritaet.md` |
@@ -30,3 +30,5 @@ berechnet, nicht geschätzt.
   Preiszeilen nur Deutsch (Regel 10).
 - R11.3 fertig: A 92 · B 30 · C 5 · D 1 (Bird Dog mit drei Armen, vom Koordinator am Original bestätigt).
   Neuaufnahme der 6 C/D-Motive aus dem Restbudget (22 Credits) mit Posen-Skizzen (`skizzen/skizze2.py`).
+- R11.3-Nachbesserung: 6 Motive ersetzt (Bird Dog, Beinpresse, Open Book, Sprunggelenk, SkiErg, Bergsprints),
+  8 Credits, `CUTOUT_VERSION` r11. Trainerfreigabe bleibt offen.

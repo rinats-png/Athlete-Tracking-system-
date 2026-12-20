@@ -262,8 +262,10 @@ export const CUTOUT_WIDTHS = [80, 128, 184, 276] as const
  * liefert `/uebungen/` aus dem Cache (CacheFirst, ein Jahr) — ein ersetztes
  * Bild käme bei bestehenden Installationen nie an. Die Kennung hängt an jeder
  * Adresse; wer ein Bild ersetzt, zählt sie hoch.
+ * r11: sechs Motive nach der Bildabnahme ersetzt (Bird Dog, Beinpresse, Open Book,
+ * Sprunggelenk-Dorsalflexion, SkiErg, Bergsprints; docs/r11/bildabnahme.md).
  */
-export const CUTOUT_VERSION = 'r9'
+export const CUTOUT_VERSION = 'r11'
 
 /**
  * Engerer Ausschnitt für den kleinsten Platz (40 px): wo das ganze Motiv dort

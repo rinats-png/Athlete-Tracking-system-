@@ -35,12 +35,11 @@ Stand: 19. Dezember 2026
 
 ## Redesign (Zweig `kydon-redesign`, nur Sicherung — kein Merge, kein Deployment)
 
-Stand und Belege: `docs/redesign.md` (Aufgaben R0–R10, Abschnitte «Abnahme», «R7» bis «R10»).
+Stand und Belege: `docs/redesign.md` (Aufgaben R0–R10, Abschnitte «Abnahme», «R7» bis «R10»); R11: `docs/r11/status.md`.
 
 | Wartet auf dich | Warum |
 |---|---|
-| Fachliche Abnahme aller 125 Freisteller durch einen Trainer (R9: `design/redesign/r9/kontakt/`, R10: `r10/kontakt/kontaktbogen-{1..4}.webp`), besonders Frontkniebeuge, Hang Power Clean, Clean Pull, A-Skip | bisher nur KI-Sichtprüfung, keine Expertenfreigabe |
-| Drei zurückgestellte Motive (Pendlay-Rudern, Copenhagen-Adduktion, Einbeiniger Hop): Foto oder Schemazeichnung? | Modell zeigte sie wiederholt fachlich falsch; bis dahin neutrales Ersatzbild |
+| Fachliche Abnahme aller 128 Freisteller durch einen Trainer: Abnahmeseite `design/redesign/r11/abnahme/index.html` (Urteil je Motiv, JSON-Export), Befunde `docs/r11/bildabnahme.md` | bisher nur KI-Sichtprüfung (A 92 · B 36), keine Expertenfreigabe |
 | `EX_STR_ACC_033`: Name «Hip Thrust Maschine/Sissy Squat», Inhalt Kabel-Beinbeuger — was ist gemeint? | Bild zeigt den Inhalt; Registry fachlich klären |
 | Merge in den Hauptzweig und Deployment | nur mit gesonderter Freigabe |
 
