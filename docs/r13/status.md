@@ -11,7 +11,8 @@ Stand: 20.12.2026. Auftrag `auftrag.md`, Nachtrag `nachtrag-werkzeuge.md`. Stufe
 | R13-V | Videowerkzeuge, adaptive Extraktion, Annotationsformat mit Herkunft, blinde Bildpakete, Fehleranalyse, Prüfliste | läuft (Basis d2af241) |
 | R13-X1 | Alternative Posen (rtmlib, lokal) und optischer Fluss als Vergleichswege | läuft (Basis d2af241) |
 | R13-X2 | Neuronaler Zähler, DTW, Vergleich A–E, Konfidenz, MyDeadlift-Gesamtbericht | läuft (Basis d2af241) |
-| Blindprüfung | visuelle Gegenprüfung in getrennten Agentenkontexten (Koordinator), sobald R13-V Pakete liefert | wartet |
+| R13-L | Abstrahierte Bewegungsdarstellung, Restrisiko-Analyse, lokale VLM-Studie, Lenovo-Skripte | läuft (Basis 1018534) |
+| Blindprüfung | visuelle Gegenprüfung in getrennten Agentenkontexten (Koordinator), sobald R13-V Pakete liefert | MyDeadlift gesperrt (Betreiber); nur für Datensätze mit `kiBildpruefung: zulaessig`, sonst lokal auf dem Lenovo |
 | R13-A | Annotation, Datentrennung | wartet auf erste Importe |
 | R13-M | Reale Matrix, Multi-View, hybride Erkennung, Verbesserungsschleife | wartet auf R12.19a/b und R13-P |
 | R13-B | Referenzvergleich, Statistik, Lauf/Sprung/Hantel | wartet auf Import C, D, G, H |
