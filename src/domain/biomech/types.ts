@@ -16,6 +16,21 @@ import type { DevelopmentStage } from '@/domain/motionModels/types'
 
 export type { DevelopmentStage }
 
+/**
+ * Algorithmusversion der Kalibrierung (`CalibrationRecordV1.algo`). Steht hier,
+ * im Vertrag ohne Laufzeit-Importe, damit der Gerätespeicher (`motionRecord`)
+ * sie prüfen kann, ohne die Biomechanik in das Startpaket zu ziehen.
+ *
+ * - `kydon-biomech-cal-1` (R12.7): Rohpunkte der Erkennung.
+ * - `kydon-biomech-cal-2` (R12.19f): Punkte über die Vorverarbeitung
+ *   (`motionPipeline`, Skelettmodul: Seitenzuordnung, verworfene Punkte) wie
+ *   der Zähler seit R12.19a; Umfang, Seitenunterschied und Tempo der
+ *   Referenzwiederholungen aus dem Zähler 1.1.0 (`MOTION_ALGO_VERSION`).
+ *   Ältere Datensätze bleiben gespeichert, gelten aber als veraltet und
+ *   werden nicht mehr angewandt (`latestCalibration`).
+ */
+export const CALIBRATION_ALGO = 'kydon-biomech-cal-2'
+
 /** Kameraansicht, für die ein Merkmal gilt bzw. in der gemessen wurde. */
 export type BiomechView = 'side' | 'front' | 'oblique'
 

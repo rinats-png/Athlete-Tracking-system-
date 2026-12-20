@@ -54,13 +54,14 @@ test('Kalibrierung ohne Person im Bild: Hinweis statt Datensatz, Abbrechen führ
 test('Kalibrierung bleibt nach dem Neuladen (Ablage aus R12.9); Löschen je Ansicht wirkt auch im Gerätespeicher', async ({ page }) => {
   await openDemo(page)
   // Zwei Seitenaufnahmen (die jüngere gilt) und eine von vorn, wie sie der Bildschirm speichert.
-  const rec = (id: string, view: 'side' | 'front', createdAt: string, quality: number) => ({ v: 1, id, createdAt, algo: '1.0.0', view, distance: null, segments: { thigh: 1 }, neutral: {}, rom: {}, sideDiff: {}, tempo: {}, quality })
+  // Fassung wie der Bildschirm sie heute schreibt (`CALIBRATION_ALGO`, R12.19f); eine ältere gilt als veraltet.
+  const rec = (id: string, view: 'side' | 'front', createdAt: string, quality: number, algo = 'kydon-biomech-cal-2') => ({ v: 1, id, createdAt, algo, view, distance: null, segments: { thigh: 1 }, neutral: {}, rom: {}, sideDiff: {}, tempo: {}, quality })
   await page.evaluate((list) => {
     const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
     const a = data.athletes.find((x: { id: string }) => x.id === data.activeAthleteId)
     a.calibrations = list
     localStorage.setItem('kydon.data.v1', JSON.stringify(data))
-  }, [rec('cal-side-2', 'side', '2026-12-02T09:00:00.000Z', 0.9), rec('cal-side-1', 'side', '2026-12-01T09:00:00.000Z', 0.5), rec('cal-front-1', 'front', '2026-12-01T09:05:00.000Z', 0.8)])
+  }, [rec('cal-side-2', 'side', '2026-12-02T09:00:00.000Z', 0.9), rec('cal-side-1', 'side', '2026-12-01T09:00:00.000Z', 0.5), rec('cal-front-1', 'front', '2026-12-01T09:05:00.000Z', 0.8), rec('cal-side-alt', 'side', '2026-12-03T09:00:00.000Z', 0.7, 'kydon-biomech-cal-1')])
   await page.goto('/plan/kamera', { waitUntil: 'domcontentloaded' })
   await expect(page.getByTestId('calib-link')).toContainText('Kalibriert: seitlich, von vorn')
   await page.getByTestId('calib-link').click()
@@ -68,6 +69,8 @@ test('Kalibrierung bleibt nach dem Neuladen (Ablage aus R12.9); Löschen je Ansi
   await expect(saved).toContainText('Gespeichert: seitlich · Qualität 90 %')
   await expect(saved).toContainText('Qualität 80 %')
   await expect(saved).not.toContainText('Qualität 50 %')
+  // Die jüngere, aber veraltete Seitenaufnahme (frühere Fassung) wird nicht angewandt und nicht gezeigt.
+  await expect(saved).not.toContainText('Qualität 70 %')
   await expect(saved).toContainText('geht mit dem Kontoabgleich mit')
   // Seitlich löschen: beide Seitenaufnahmen weg, von vorn bleibt — auch nach dem Neuladen.
   await page.getByTestId('calib-clear-side').click()
