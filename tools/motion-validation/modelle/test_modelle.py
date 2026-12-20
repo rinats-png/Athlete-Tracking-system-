@@ -189,6 +189,25 @@ class Zuschnitt(unittest.TestCase):
         self.assertAlmostEqual(y0 + s / 2, 400)
         self.assertEqual(e.quadrat_aus_punkten(kp, sc * 0.1, 480, 848), e.voll_quadrat(480, 848))
 
+    def test_kasten_34_und_feinpunkte(self):
+        import erkennen as e
+        kp = np.array([[100, 200], [140, 600], [120, 400], [110, 300], [130, 500]], dtype=float)
+        sc = np.full(5, 0.9)
+        x0, y0, w = e.box_34(kp, sc, 480, 848)
+        self.assertAlmostEqual(w / 0.75, 400 * 1.25)  # Höhe bestimmt, Breite = 3/4
+        self.assertAlmostEqual(y0 + w / 0.75 / 2, 400)
+        self.assertIsNone(e.box_34(kp, sc * 0.1, 480, 848))
+        x0, y0, w = e.voll_34(480, 848)
+        self.assertAlmostEqual(w / 0.75, 848)
+        # Wärmebild: Höchstwert bei (x=10, y=20), rechter und unterer Nachbar größer → +¼
+        hm = np.zeros((17, 64, 48), dtype=np.float32)
+        hm[:, 20, 10] = 0.9
+        hm[:, 20, 11] = 0.5
+        hm[:, 21, 10] = 0.4
+        p, s = e.feinpunkte(hm)
+        self.assertTrue(np.allclose(p, [[10.25, 20.25]] * 17))
+        self.assertTrue(np.allclose(s, 0.9))
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=1)

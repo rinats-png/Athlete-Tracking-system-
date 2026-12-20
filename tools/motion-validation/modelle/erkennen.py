@@ -205,7 +205,7 @@ def voll_34(W, H):
 
 class LiteHRNet:
     """LiteHRNet-18 COCO (mmpose td-hm_litehrnet-18, 256×192) als TFLite-Export von Qualcomm AI Hub.
-    Eingang 1×3×256×192 RGB 0..1, Ausgang Punkte im Wärmebildraster (48×64, ×4 = Eingangspixel) und Werte.
+    Eingang 1×3×256×192 (siehe __call__), Ausgang Wärmebilder 17×64×48 (×4 = Eingangspixel).
     Personensuche: Kasten aus den Punkten des Vorbilds; fehlt er, sucht MoveNet Lightning (Apache-2.0) im
     ganzen Bild. Bewusst KEIN YOLOX-humanart (nicht kommerziell) und KEIN Ultralytics (AGPL), R13.21-R."""
 
@@ -221,6 +221,7 @@ class LiteHRNet:
         aus = {d['name']: d['index'] for d in self.it.get_output_details()}
         self.i_kp = next(i for n, i in aus.items() if 'keypoint' in n)
         self.i_sc = next(i for n, i in aus.items() if 'score' in n)
+        self.i_hm = next(i for n, i in aus.items() if 'heatmap' in n)
         self.it.set_tensor(self.ein['index'], np.zeros(self.ein['shape'], dtype=np.float32))
         self.it.invoke()
         self.such = MoveNet('movenet-lightning', faeden, kat)
@@ -238,11 +239,32 @@ class LiteHRNet:
         f = 192.0 / w
         M = np.array([[f, 0, -x0 * f], [0, f, -y0 * f]], dtype=np.float32)
         c = cv2.warpAffine(bild_rgb, M, (192, 256), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
-        self.it.set_tensor(self.ein['index'], (c.astype(np.float32) / 255.0).transpose(2, 0, 1)[None])
+        # Eingang: der Export tauscht RGB→BGR und normiert mit den mmpose-Mittelwerten auf der Skala 0..255
+        # (qai_hub_models v0.70.0 litehrnet/model.py, forward). Damit das Netz das trainierte RGB 0..255 sieht,
+        # bekommt es BGR 0..255 – nicht 0..1 wie in der Metadatei (geprüft: Werte ~0,01 bei 0..1).
+        self.it.set_tensor(self.ein['index'], c[:, :, ::-1].astype(np.float32).transpose(2, 0, 1)[None].copy())
         self.it.invoke()
-        kp = self.it.get_tensor(self.i_kp)[0] * 4.0  # Rasterpunkte → Eingangspixel
-        sc = self.it.get_tensor(self.i_sc)[0]
+        hm = self.it.get_tensor(self.i_hm)[0]  # 17 × 64 × 48
+        kp, sc = feinpunkte(hm)
+        kp = kp * 4.0  # Raster → Eingangspixel (192×256)
         return np.stack([x0 + kp[:, 0] / f, y0 + kp[:, 1] / f], axis=1), sc
+
+
+def feinpunkte(hm):
+    """Höchstwert je Wärmebild, um ¼ Rasterpunkt zum größeren Nachbarn verschoben (Standard-Dekodierung
+    MSRAHeatmap ohne DARK). Der Export selbst liefert nur ganzzahlige Rasterpunkte."""
+    K, Hh, Wh = hm.shape
+    flach = hm.reshape(K, -1)
+    i = flach.argmax(axis=1)
+    sc = flach[np.arange(K), i]
+    y, x = (i // Wh).astype(float), (i % Wh).astype(float)
+    for k in range(K):
+        xi, yi = int(x[k]), int(y[k])
+        if 0 < xi < Wh - 1:
+            x[k] += 0.25 * np.sign(hm[k, yi, xi + 1] - hm[k, yi, xi - 1])
+        if 0 < yi < Hh - 1:
+            y[k] += 0.25 * np.sign(hm[k, yi + 1, xi] - hm[k, yi - 1, xi])
+    return np.stack([x, y], axis=1), sc
 
 
 def verarbeite_litehrnet(e, net, modell):

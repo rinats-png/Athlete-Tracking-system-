@@ -38,7 +38,7 @@ import gemeinsam as g  # noqa: E402
 PRIMAER = 'mediapipe-lite'
 ZWEITE = ['mediapipe-heavy', 'movenet-thunder', 'rtmpose-m-halpe26']
 E_MODELLE = ['mediapipe-lite', 'mediapipe-full', 'mediapipe-heavy', 'movenet-lightning', 'movenet-thunder',
-             'rtmpose-t-halpe26', 'rtmpose-s-halpe26', 'rtmpose-m-halpe26']
+             'litehrnet-18-coco', 'rtmpose-t-halpe26', 'rtmpose-s-halpe26', 'rtmpose-m-halpe26']
 E_FPS = [15, 10, 5]
 SCHWELLE_FREMD = 0.3      # Konfidenz → sichtbar (wie R13-X1, rtmlib/MMPose-Standard)
 MP_SICHTBAR = 0.5         # MIN_VISIBILITY des App-Zählers
@@ -52,6 +52,9 @@ SEITE_R = [12, 24, 26, 28]
 
 def ordner_punkte(modell, ds):
     p = g.AUS / 'punkte' / modell
+    if modell == 'rtmpose-m-halpe26' and not p.exists():
+        # gleicher Weg und gleiches Modell wie R13-X1 → dessen Zwischenspeicher (nichts neu rechnen)
+        return g.ERGEBNISSE / ds / 'altpose' / 'rtmpose-m-halpe26'
     return p / ds if modell.startswith('mediapipe-') else p
 
 

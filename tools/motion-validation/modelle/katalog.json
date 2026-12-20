@@ -578,8 +578,8 @@
    "lizenzCode": "Apache-2.0 (tfjs-models)",
    "lizenzGewichte": "Apache-2.0 laut tfjs-models",
    "trainingsdaten": "COCO",
-   "kommerziell": "nein",
-   "kommerziellQuelle": "Einstufung R13.21-R «NEIN» (fachlich/technisch ausgeschlossen, nicht wegen Lizenz)",
+   "kommerziell": "ja",
+   "kommerziellQuelle": "Lizenz erlaubt es (Apache-2.0, tfjs-models); ausgeschlossen ist es fachlich: R13.21-R «NEIN» (veraltet, durch MoveNet abgelöst)",
    "browser": {
     "mediapipeTasks": "nein",
     "tfjs": "ja",

@@ -244,6 +244,8 @@ def main():
     alle = [e['sha256'] for e in g.entwicklung(man)]
     personen = {e['sha256']: e['person'] for e in g.entwicklung(man)}
     Z = zaehlungen(ds)
+    if 'rtmpose-m-halpe26' not in Z and 'rtmpose-m-r13x1' in Z:
+        Z['rtmpose-m-halpe26'] = Z['rtmpose-m-r13x1']  # gleiche Punkte (R13-X1-Zwischenspeicher, s. hybride.ordner_punkte)
     detail = {'datensatz': ds, 'stichprobe': len(probe), 'alle': len(alle), 'modelle': {}, 'hybride': {}, 'geraete': {}, 'nachtraeglich': {}}
 
     # ---------------------------------------------------------------- A: Einzelmodelle
@@ -308,7 +310,9 @@ def main():
     # Wiederholbarkeit: gleicher Code, gleiches Modell, zweiter Lauf
     detail['wiederholbarkeit'] = {
         'mediapipe-lite (r13-20h gegen R13-P)': gleichheit('mediapipe-lite', None, ds, probe, g.ERGEBNISSE / ds),
-        'rtmpose-m (r13-20h gegen R13-X1)': gleichheit('rtmpose-m-halpe26', None, ds, probe, g.ERGEBNISSE / ds / 'altpose' / 'rtmpose-m-halpe26'),
+        'rtmpose-m (r13-20h gegen R13-X1)': (gleichheit('rtmpose-m-halpe26', None, ds, probe, g.ERGEBNISSE / ds / 'altpose' / 'rtmpose-m-halpe26')
+                                             if (g.AUS / 'punkte' / 'rtmpose-m-halpe26').exists() else
+                                             'nicht geprüft: hier nicht neu gerechnet, Punkte sind der R13-X1-Zwischenspeicher selbst'),
     }
 
     # ---------------------------------------------------------------- B, C, D: Hybride
