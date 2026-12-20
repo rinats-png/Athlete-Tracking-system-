@@ -372,6 +372,22 @@ export function weekChecks(block: StoredTrainingBlock, today: string): WeekCheck
   })
 }
 
+/**
+ * Erledigungen ohne Doppel: je Einheit und Plantermin eine (dieselbe Regel wie
+ * beim Erledigen im Provider). Ein Doppel kann nur von außen kommen — Abgleich
+ * zweier Geräte, Import —, und dann zählte der Bericht eine Einheit zweimal,
+ * die Wochenprüfung aber einmal (R11.5, Langzeitsimulation).
+ */
+export function uniqueCompletions(block: Pick<StoredTrainingBlock, 'completions'>): StoredPlanCompletion[] {
+  const seen = new Set<string>()
+  return block.completions.filter((c) => {
+    const key = `${c.sessionId}|${c.planDay ?? c.day}`
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+}
+
 export interface MetricReport {
   metric: string
   status: 'open' | 'measured'
@@ -392,7 +408,7 @@ export interface BlockReport {
  * gegen den typischen Messfehler (`changeReport`).
  */
 export function blockReport(block: StoredTrainingBlock, results: StoredResult[], today: string): BlockReport {
-  const done = block.completions.length
+  const done = uniqueCompletions(block).length
   const planned = plannedTotal(block)
   const from = dayNum(block.startDay) + (block.weeks - 1) * 7
   const to = dayNum(block.startDay) + block.weeks * 7 + 14

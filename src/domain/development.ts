@@ -1,4 +1,4 @@
-import { blockReport, type BlockReport } from '@/domain/trainingBlock'
+import { blockReport, uniqueCompletions, type BlockReport } from '@/domain/trainingBlock'
 import type { StoredResult, StoredTrainingBlock } from '@/lib/store/localStore'
 
 /**
@@ -45,7 +45,7 @@ export function developmentOf(blocks: StoredTrainingBlock[], results: StoredResu
   const counts = new Map(starts.map((s) => [s, 0]))
   let totalDone = 0
   for (const b of blocks) {
-    for (const c of b.completions) {
+    for (const c of uniqueCompletions(b)) {
       totalDone++
       const m = mondayOf(c.day)
       if (counts.has(m)) counts.set(m, (counts.get(m) ?? 0) + 1)

@@ -14,7 +14,7 @@ import type { AppLocale } from '@/i18n/locales'
 import { planMode } from '@/domain/planMode'
 import { riegelExponent, riegelGroup } from '@/domain/riegel'
 import { ageFromBirthDate } from '@/lib/format'
-import { progressionVisible, recentLastSets, suggestsIncrease, targetRepsOf } from '@/domain/progression'
+import { progressionBlockers, progressionVisible, recentLastSets, suggestsIncrease, targetRepsOf } from '@/domain/progression'
 import type { StoredPlannedSession, StoredResult, StoredTrainingBlock, StoredWorkout } from '@/lib/store/localStore'
 import { readTargets } from '@/lib/workoutPrefs'
 import { blockText } from './planText'
@@ -72,14 +72,16 @@ export function sheetParts(session: StoredPlannedSession, plan: StartPlan, ctx: 
 }
 
 /** Progressionshinweis je Position (nur, wo die Regel in diesem Bau gilt und spricht). */
-export function sheetProgression(session: StoredPlannedSession, parts: SheetPart[], blocks: StoredTrainingBlock[]): Record<number, boolean> {
+export function sheetProgression(session: StoredPlannedSession, parts: SheetPart[], blocks: StoredTrainingBlock[], today: string): Record<number, boolean> {
   const rule = PROGRESSION_RULES[0]
   const out: Record<number, boolean> = {}
   if (!progressionVisible(rule, planMode(import.meta.env?.VITE_TRAINING_PLAN))) return out
   for (const sp of parts) {
     const p = session.blocks[sp.part]
     if (p.type !== 'library_exercise' || !sp.load) continue
-    out[sp.part] = suggestsIncrease(rule, recentLastSets(p.exerciseId, blocks, rule.consecutiveSessions), targetRepsOf(p.reps))
+    const recent = recentLastSets(p.exerciseId, blocks, rule.consecutiveSessions)
+    // Kein Hinweis in der Entlastungswoche, bei Schmerz, nach einer Pause oder gegen eine Rücknahme (R11.5).
+    out[sp.part] = suggestsIncrease(rule, recent, targetRepsOf(p.reps)) && progressionBlockers({ today, session, blocks, recent }).length === 0
   }
   return out
 }
