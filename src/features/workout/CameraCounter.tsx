@@ -16,6 +16,7 @@ import { cn } from '@/lib/utils'
 import { formatNumber } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
 import { Row } from '@/components/ui/Row'
+import { CameraFeedback, SetFeedbackSummary, setSummaryFor, type FeedbackHandle } from './feedback'
 
 /**
  * Kamera zählt mit (Mockups «Vorher: aufstellen und prüfen», «Die Kamera
@@ -77,7 +78,7 @@ import { Row } from '@/components/ui/Row'
  *   Zahl nach links, damit beide neben dem Bild Platz haben.
  */
 
-type Stage = 'loading' | 'denied' | 'unsupported' | 'setup' | 'counting' | 'lost'
+type Stage = 'loading' | 'denied' | 'unsupported' | 'setup' | 'counting' | 'lost' | 'summary'
 
 /** So lange müssen alle Haken grün sein, bevor die Zählung startet (ms). */
 const READY_MS = 1500
@@ -115,6 +116,9 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
   const stageRef = useRef<Stage>('loading')
   stageRef.current = stage
   const counter = useRef<CounterState>(startCounter(rule))
+  // Technik-Rückmeldung (R12.8): Überlagerung im Bild, Zusammenfassung nach dem Satz.
+  const feedback = useRef<FeedbackHandle>(null)
+  const [summary, setSummary] = useState<{ s: NonNullable<ReturnType<typeof setSummaryFor>>; n: number } | null>(null)
   // Texte für die Ansage aus der Schleife heraus (ohne die Schleife neu zu starten).
   const sayRef = useRef<(n: number, missed: string | null) => void>(() => {})
   // Die Zahl kommt aus der eingebauten Stimme; «Ziel erreicht» und Tiefenhinweis spricht die Systemstimme (docs/stimmen.md).
@@ -135,7 +139,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
   const telemetryRef = useRef(telemetry)
   telemetryRef.current = telemetry
   useEffect(() => {
-    telemetryRef.current?.stage(stage as TelemetryStage, performance.now())
+    telemetryRef.current?.stage(stage satisfies TelemetryStage, performance.now())
   }, [stage])
   // Kameramodus: Einstellungen dieses Geräts (Kamera, Modell, Auflösung).
   const [config] = useState(() => effectiveConfig(loadCameraSettings()))
@@ -298,6 +302,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
           }
         }
         draw(lm)
+        if (stageRef.current === 'counting') feedback.current?.frame(lm, v, now / 1000)
         const aspect = (v.videoWidth || 4) / (v.videoHeight || 3)
         // Aufnahmequalität: Helligkeit und Hinweise in festen Abständen (in der Aufstellhilfe; im Prüfmodus auch beim Zählen).
         if (now - lastSample >= SAMPLE_MS && (stageRef.current === 'setup' || tel)) {
@@ -438,9 +443,15 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
   const finish = () => {
     unlockCues(locale)
     // Was noch im Glättungsfenster steckt, zählt mit.
-    const n = finishCounter(counter.current).reps.reps.length
-    telemetryRef.current?.finish(n)
-    onSet(Math.max(0, n + adjust))
+    const done = finishCounter(counter.current)
+    // Prüfmodus: die reine Kamerazahl (ohne −1/+1) für den Vergleich mit der Referenz.
+    telemetryRef.current?.finish(done.reps.reps.length)
+    const n = Math.max(0, done.reps.reps.length + adjust)
+    const s = stage === 'counting' ? setSummaryFor(done, cameraVelocityLoss(done), mode, criteria) : null
+    if (s) {
+      setSummary({ s, n })
+      setStage('summary')
+    } else onSet(n)
   }
   const startAnyway = () => {
     unlockCues(locale)
@@ -568,8 +579,10 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
         </div>
       )}
 
+      {stage === 'summary' && summary && <SetFeedbackSummary summary={summary.s} name={name} count={summary.n} onDone={() => onSet(summary.n)} />}
       {stage === 'counting' && (
         <>
+          <CameraFeedback ref={feedback} rule={rule} reps={reps} counter={counter} loss={loss} mode={mode} criteria={criteria} />
           <div className="pointer-events-none absolute top-24 right-5 text-right [@media(orientation:landscape)_and_(max-height:540px)]:top-20 [@media(orientation:landscape)_and_(max-height:540px)]:right-auto [@media(orientation:landscape)_and_(max-height:540px)]:left-5 [@media(orientation:landscape)_and_(max-height:540px)]:text-left">
             <p className="k-value text-[clamp(96px,32vw,150px)] text-[var(--k-image-ink)] [text-shadow:0_4px_24px_color-mix(in_oklab,var(--k-graphite)_70%,transparent)]" data-testid="camera-count" aria-live="polite">{count}</p>
             {target != null && <p className="text-[14px] font-medium text-[var(--k-image-ink)]">{t('workout.camera.ofTarget', { target })}</p>}

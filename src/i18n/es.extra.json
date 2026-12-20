@@ -5018,6 +5018,93 @@
     "stop": "Parar temporizador",
     "toClock": "Temporizador de rondas: rondas, Tabata, EMOM, AMRAP, intervalos"
   },
+  "feedback": {
+    "hint": {
+      "light": "Demasiado oscuro para una detección fiable. Añade luz o gírate hacia la luz.",
+      "viewSide": "Coloca la cámara más de lado.",
+      "viewFront": "Coloca la cámara de frente.",
+      "visibility": "No se ve lo suficiente para el análisis: {{parts}}.",
+      "fewFrames": "Demasiado pocas imágenes para el análisis. Más luz puede ayudar.",
+      "romReduced": "Recorrido reducido respecto al inicio de la serie.",
+      "romReducedUncertain": "Recorrido probablemente reducido respecto al inicio de la serie – justo por encima del error de medición.",
+      "romIncreased": "Recorrido mayor que al inicio de la serie.",
+      "romIncreasedUncertain": "Recorrido probablemente mayor que al inicio de la serie – justo por encima del error de medición.",
+      "tempoSlower": "Movimiento claramente más lento que al principio.",
+      "tempoSlowerUncertain": "Movimiento probablemente más lento que al principio – justo por encima del error de medición.",
+      "sideDiff": "El lado izquierdo y el derecho se mueven de forma distinta.",
+      "sideDiffUncertain": "El lado izquierdo y el derecho probablemente se mueven de forma distinta – justo por encima del error de medición.",
+      "romLowerThanBefore": "Recorrido menor que el {{date}}.",
+      "romLowerThanBeforeUncertain": "Recorrido probablemente menor que el {{date}} – justo por encima del error de medición.",
+      "romHigherThanBefore": "Recorrido mayor que el {{date}}.",
+      "romHigherThanBeforeUncertain": "Recorrido probablemente mayor que el {{date}} – justo por encima del error de medición.",
+      "tempoLowerThanBefore": "Tempo más bajo que el {{date}}.",
+      "tempoLowerThanBeforeUncertain": "Tempo probablemente más bajo que el {{date}} – justo por encima del error de medición.",
+      "tempoHigherThanBefore": "Tempo más alto que el {{date}}.",
+      "tempoHigherThanBeforeUncertain": "Tempo probablemente más alto que el {{date}} – justo por encima del error de medición.",
+      "technique": "{{criterion}}: no alcanzada en {{count}} repeticiones seguidas (estimación a partir de la imagen)."
+    },
+    "detail": {
+      "rom": "{{delta}} {{unit}} respecto al inicio de la serie, error de medición ± {{u}} {{unit}}",
+      "tempo": "{{percent}} % más lento, margen de error ± {{band}} %",
+      "history": "{{percent}} %, detectable a partir de ± {{band}} %"
+    },
+    "settings": "Feedback",
+    "settingsOpen": "Ajustes del feedback",
+    "overlay": "Marcas en la imagen",
+    "overlayHint": "Articulaciones según la calidad de detección, trazo del movimiento e indicaciones.",
+    "angles": "Mostrar ángulo",
+    "anglesHint": "Ángulo en la imagen de la cámara, no un ángulo articular medido.",
+    "tone": "Sonido en las indicaciones",
+    "speech": "Decir las indicaciones",
+    "speechHint": "Usa los avisos del entrenamiento; si están desactivados, no se oye nada.",
+    "summary": "Resumen después de la serie",
+    "heavyQuiet": "Ejercicio pesado: durante la serie solo indicaciones sobre la grabación, el resto después.",
+    "angleValue": "≈ {{deg}}° en la imagen",
+    "legend": {
+      "ok": "bien detectado",
+      "unsure": "inseguro",
+      "lost": "no detectado"
+    },
+    "sum": {
+      "title": "Resumen de la serie",
+      "count": "Repeticiones contadas: {{count}}",
+      "estimate": "Estimación a partir de la imagen de la cámara",
+      "rep": "Rep.",
+      "duration": "Duración",
+      "rom": "Recorrido",
+      "tempo": "Tempo",
+      "reference": "Referencia",
+      "below": "menor",
+      "above": "mayor",
+      "slower": "más lento",
+      "faster": "más rápido",
+      "within": "dentro del error",
+      "notTimed": "sin tiempo",
+      "romError": "Recorrido: referencia rep. {{reps}}, error de medición por repetición al menos ± {{u}} {{unit}}.",
+      "romUnknown": "Recorrido: no se puede determinar el error de medición – sin comparación con el inicio de la serie.",
+      "tempoNote": "Tempo en porcentaje del inicio de la serie (la más rápida de las dos primeras repeticiones).",
+      "hints": "Indicaciones",
+      "noHints": "Ninguna indicación en esta serie.",
+      "notCounted": "No contadas: {{count}}",
+      "history": "Sesiones anteriores",
+      "historyFirst": "No hay una serie anterior de este ejercicio para comparar.",
+      "historyMissing": "Faltan {{count}} series para un veredicto (error de medición propio).",
+      "metric": {
+        "duration": "Duración",
+        "rom": "Recorrido",
+        "speed": "Tempo"
+      },
+      "verdict": {
+        "higher": "más alto",
+        "lower": "más bajo",
+        "within_noise": "dentro del error de medición",
+        "unknown_error": "error de medición aún desconocido",
+        "first": "primera serie",
+        "notEnough": "demasiado pocas repeticiones"
+      },
+      "done": "Aceptar · {{count}}"
+    }
+  },
   "stage": {
     "locked": "Bloqueado – mantén para desbloquear",
     "lock": "Bloquear pantalla",
@@ -5439,7 +5526,8 @@
       "unsupported": "no compatible",
       "setup": "en la colocación",
       "counting": "al contar",
-      "lost": "cámara interrumpida"
+      "lost": "cámara interrumpida",
+      "summary": "en el resumen de la serie"
     },
     "facing": {
       "user": "delantera (selfie)",

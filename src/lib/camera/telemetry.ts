@@ -55,7 +55,8 @@ export interface TelemetryFrame {
   aspect?: number | null
 }
 
-export type TelemetryStage = 'loading' | 'denied' | 'unsupported' | 'setup' | 'counting' | 'lost'
+/** Stufen des Kamerazählers; `summary` = Satzzusammenfassung der Technik-Rückmeldung (R12.8) nach «Satz fertig». */
+export type TelemetryStage = 'loading' | 'denied' | 'unsupported' | 'setup' | 'counting' | 'lost' | 'summary'
 
 /** Eine gezählte Wiederholung, wie die Schleife sie meldet (klein, keine Punkte). */
 export interface TelemetryRep {

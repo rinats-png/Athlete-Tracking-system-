@@ -5018,6 +5018,93 @@
     "stop": "Timer beenden",
     "toClock": "Rundenuhr: Runden, Tabata, EMOM, AMRAP, Intervalle"
   },
+  "feedback": {
+    "hint": {
+      "light": "Zu dunkel für eine sichere Erkennung. Mehr Licht oder zum Licht drehen.",
+      "viewSide": "Kamera bitte weiter seitlich positionieren.",
+      "viewFront": "Kamera bitte frontal positionieren.",
+      "visibility": "Für die Auswertung nicht ausreichend sichtbar: {{parts}}.",
+      "fewFrames": "Zu wenige Bilder für die Auswertung. Mehr Licht kann helfen.",
+      "romReduced": "Bewegungsumfang gegenüber dem Satzbeginn reduziert.",
+      "romReducedUncertain": "Bewegungsumfang gegenüber dem Satzbeginn vermutlich reduziert – knapp über dem Messfehler.",
+      "romIncreased": "Bewegungsumfang gegenüber dem Satzbeginn größer.",
+      "romIncreasedUncertain": "Bewegungsumfang gegenüber dem Satzbeginn vermutlich größer – knapp über dem Messfehler.",
+      "tempoSlower": "Bewegung deutlich langsamer als zu Beginn.",
+      "tempoSlowerUncertain": "Bewegung vermutlich langsamer als zu Beginn – knapp über dem Messfehler.",
+      "sideDiff": "Linke und rechte Seite bewegen sich unterschiedlich.",
+      "sideDiffUncertain": "Linke und rechte Seite bewegen sich vermutlich unterschiedlich – knapp über dem Messfehler.",
+      "romLowerThanBefore": "Bewegungsumfang kleiner als am {{date}}.",
+      "romLowerThanBeforeUncertain": "Bewegungsumfang vermutlich kleiner als am {{date}} – knapp über dem Messfehler.",
+      "romHigherThanBefore": "Bewegungsumfang größer als am {{date}}.",
+      "romHigherThanBeforeUncertain": "Bewegungsumfang vermutlich größer als am {{date}} – knapp über dem Messfehler.",
+      "tempoLowerThanBefore": "Tempo niedriger als am {{date}}.",
+      "tempoLowerThanBeforeUncertain": "Tempo vermutlich niedriger als am {{date}} – knapp über dem Messfehler.",
+      "tempoHigherThanBefore": "Tempo höher als am {{date}}.",
+      "tempoHigherThanBeforeUncertain": "Tempo vermutlich höher als am {{date}} – knapp über dem Messfehler.",
+      "technique": "{{criterion}}: in {{count}} Wiederholungen in Folge nicht erreicht (Schätzung aus dem Bild)."
+    },
+    "detail": {
+      "rom": "{{delta}} {{unit}} gegenüber dem Satzbeginn, Messfehler ± {{u}} {{unit}}",
+      "tempo": "{{percent}} % langsamer, Fehlerband ± {{band}} %",
+      "history": "{{percent}} %, nachweisbar ab ± {{band}} %"
+    },
+    "settings": "Rückmeldung",
+    "settingsOpen": "Einstellungen der Rückmeldung",
+    "overlay": "Markierungen im Bild",
+    "overlayHint": "Gelenke nach Erkennungsqualität, Bewegungsspur und Hinweise.",
+    "angles": "Winkel anzeigen",
+    "anglesHint": "Winkel im Kamerabild, kein gemessener Gelenkwinkel.",
+    "tone": "Ton bei Hinweisen",
+    "speech": "Hinweise sprechen",
+    "speechHint": "Nutzt die Ansagen des Trainings; sind sie aus, bleibt es still.",
+    "summary": "Zusammenfassung nach dem Satz",
+    "heavyQuiet": "Schwere Übung: im Satz nur Hinweise zur Aufnahme, alles andere danach.",
+    "angleValue": "≈ {{deg}}° im Bild",
+    "legend": {
+      "ok": "gut erkannt",
+      "unsure": "unsicher",
+      "lost": "nicht erkannt"
+    },
+    "sum": {
+      "title": "Satz im Überblick",
+      "count": "Wiederholungen gezählt: {{count}}",
+      "estimate": "Schätzung aus dem Kamerabild",
+      "rep": "Wdh.",
+      "duration": "Dauer",
+      "rom": "Umfang",
+      "tempo": "Tempo",
+      "reference": "Bezug",
+      "below": "kleiner",
+      "above": "größer",
+      "slower": "langsamer",
+      "faster": "schneller",
+      "within": "im Messfehler",
+      "notTimed": "ohne Zeit",
+      "romError": "Umfang: Bezug Wdh. {{reps}}, Messfehler je Wiederholung mindestens ± {{u}} {{unit}}.",
+      "romUnknown": "Umfang: Messfehler nicht bestimmbar – kein Vergleich mit dem Satzbeginn.",
+      "tempoNote": "Tempo in Prozent des Satzbeginns (schnellere der ersten zwei Wiederholungen).",
+      "hints": "Hinweise",
+      "noHints": "Keine Hinweise in diesem Satz.",
+      "notCounted": "Nicht gezählt: {{count}}",
+      "history": "Frühere Einheiten",
+      "historyFirst": "Kein früherer Satz dieser Übung zum Vergleich.",
+      "historyMissing": "Für ein Urteil fehlen noch {{count}} Sätze (eigener Messfehler).",
+      "metric": {
+        "duration": "Dauer",
+        "rom": "Umfang",
+        "speed": "Tempo"
+      },
+      "verdict": {
+        "higher": "höher",
+        "lower": "niedriger",
+        "within_noise": "im Messfehler",
+        "unknown_error": "Messfehler noch unbekannt",
+        "first": "erster Satz",
+        "notEnough": "zu wenige Wiederholungen"
+      },
+      "done": "Übernehmen · {{count}}"
+    }
+  },
   "stage": {
     "locked": "Gesperrt – zum Entsperren halten",
     "lock": "Bildschirm sperren",
@@ -5439,7 +5526,8 @@
       "unsupported": "nicht unterstützt",
       "setup": "in der Aufstellhilfe",
       "counting": "beim Zählen",
-      "lost": "Kamera unterbrochen"
+      "lost": "Kamera unterbrochen",
+      "summary": "in der Satzzusammenfassung"
     },
     "facing": {
       "user": "vorne (Selfie)",

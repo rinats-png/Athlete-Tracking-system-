@@ -5018,6 +5018,93 @@
     "stop": "Stop timer",
     "toClock": "Rundeur: runder, Tabata, EMOM, AMRAP, intervaller"
   },
+  "feedback": {
+    "hint": {
+      "light": "For mørkt til en sikker genkendelse. Mere lys, eller drej dig mod lyset.",
+      "viewSide": "Placer kameraet mere fra siden.",
+      "viewFront": "Placer kameraet forfra.",
+      "visibility": "Ikke tydeligt nok til analysen: {{parts}}.",
+      "fewFrames": "For få billeder til analysen. Mere lys kan hjælpe.",
+      "romReduced": "Bevægeudslag mindre end ved sættets start.",
+      "romReducedUncertain": "Bevægeudslag formentlig mindre end ved sættets start – lige over målefejlen.",
+      "romIncreased": "Bevægeudslag større end ved sættets start.",
+      "romIncreasedUncertain": "Bevægeudslag formentlig større end ved sættets start – lige over målefejlen.",
+      "tempoSlower": "Bevægelsen er tydeligt langsommere end i starten.",
+      "tempoSlowerUncertain": "Bevægelsen er formentlig langsommere end i starten – lige over målefejlen.",
+      "sideDiff": "Venstre og højre side bevæger sig forskelligt.",
+      "sideDiffUncertain": "Venstre og højre side bevæger sig formentlig forskelligt – lige over målefejlen.",
+      "romLowerThanBefore": "Bevægeudslag mindre end den {{date}}.",
+      "romLowerThanBeforeUncertain": "Bevægeudslag formentlig mindre end den {{date}} – lige over målefejlen.",
+      "romHigherThanBefore": "Bevægeudslag større end den {{date}}.",
+      "romHigherThanBeforeUncertain": "Bevægeudslag formentlig større end den {{date}} – lige over målefejlen.",
+      "tempoLowerThanBefore": "Tempo lavere end den {{date}}.",
+      "tempoLowerThanBeforeUncertain": "Tempo formentlig lavere end den {{date}} – lige over målefejlen.",
+      "tempoHigherThanBefore": "Tempo højere end den {{date}}.",
+      "tempoHigherThanBeforeUncertain": "Tempo formentlig højere end den {{date}} – lige over målefejlen.",
+      "technique": "{{criterion}}: ikke nået i {{count}} gentagelser i træk (skøn ud fra billedet)."
+    },
+    "detail": {
+      "rom": "{{delta}} {{unit}} i forhold til sættets start, målefejl ± {{u}} {{unit}}",
+      "tempo": "{{percent}} % langsommere, fejlmargin ± {{band}} %",
+      "history": "{{percent}} %, påviselig fra ± {{band}} %"
+    },
+    "settings": "Feedback",
+    "settingsOpen": "Indstillinger for feedback",
+    "overlay": "Markeringer i billedet",
+    "overlayHint": "Led efter genkendelseskvalitet, bevægelsesspor og hint.",
+    "angles": "Vis vinkel",
+    "anglesHint": "Vinkel i kamerabilledet, ikke en målt ledvinkel.",
+    "tone": "Lyd ved hint",
+    "speech": "Læs hint op",
+    "speechHint": "Bruger træningens annonceringer; er de slået fra, forbliver det stille.",
+    "summary": "Opsummering efter sættet",
+    "heavyQuiet": "Tung øvelse: under sættet kun hint om optagelsen, resten bagefter.",
+    "angleValue": "≈ {{deg}}° i billedet",
+    "legend": {
+      "ok": "godt genkendt",
+      "unsure": "usikker",
+      "lost": "ikke genkendt"
+    },
+    "sum": {
+      "title": "Sættet i overblik",
+      "count": "Gentagelser talt: {{count}}",
+      "estimate": "Skøn ud fra kamerabilledet",
+      "rep": "Gent.",
+      "duration": "Varighed",
+      "rom": "Udslag",
+      "tempo": "Tempo",
+      "reference": "Reference",
+      "below": "mindre",
+      "above": "større",
+      "slower": "langsommere",
+      "faster": "hurtigere",
+      "within": "inden for målefejl",
+      "notTimed": "uden tid",
+      "romError": "Udslag: reference gent. {{reps}}, målefejl pr. gentagelse mindst ± {{u}} {{unit}}.",
+      "romUnknown": "Udslag: målefejlen kan ikke bestemmes – ingen sammenligning med sættets start.",
+      "tempoNote": "Tempo i procent af sættets start (den hurtigste af de første to gentagelser).",
+      "hints": "Hint",
+      "noHints": "Ingen hint i dette sæt.",
+      "notCounted": "Ikke talt: {{count}}",
+      "history": "Tidligere træninger",
+      "historyFirst": "Intet tidligere sæt af denne øvelse at sammenligne med.",
+      "historyMissing": "Der mangler stadig {{count}} sæt til en vurdering (egen målefejl).",
+      "metric": {
+        "duration": "Varighed",
+        "rom": "Udslag",
+        "speed": "Tempo"
+      },
+      "verdict": {
+        "higher": "højere",
+        "lower": "lavere",
+        "within_noise": "inden for målefejlen",
+        "unknown_error": "målefejl endnu ukendt",
+        "first": "første sæt",
+        "notEnough": "for få gentagelser"
+      },
+      "done": "Overfør · {{count}}"
+    }
+  },
   "stage": {
     "locked": "Låst – hold for at låse op",
     "lock": "Lås skærmen",
@@ -5439,7 +5526,8 @@
       "unsupported": "ikke understøttet",
       "setup": "i opstillingshjælpen",
       "counting": "under optælling",
-      "lost": "kamera afbrudt"
+      "lost": "kamera afbrudt",
+      "summary": "i sætoversigten"
     },
     "facing": {
       "user": "foran (selfie)",

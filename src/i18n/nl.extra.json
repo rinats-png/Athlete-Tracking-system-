@@ -5018,6 +5018,93 @@
     "stop": "Timer stoppen",
     "toClock": "Rondetimer: rondes, Tabata, EMOM, AMRAP, intervallen"
   },
+  "feedback": {
+    "hint": {
+      "light": "Te donker voor een betrouwbare herkenning. Meer licht of draai je naar het licht.",
+      "viewSide": "Zet de camera meer opzij.",
+      "viewFront": "Zet de camera recht voor je.",
+      "visibility": "Niet goed genoeg zichtbaar voor de analyse: {{parts}}.",
+      "fewFrames": "Te weinig beelden voor de analyse. Meer licht kan helpen.",
+      "romReduced": "Bewegingsuitslag kleiner dan aan het begin van de set.",
+      "romReducedUncertain": "Bewegingsuitslag waarschijnlijk kleiner dan aan het begin van de set – net boven de meetfout.",
+      "romIncreased": "Bewegingsuitslag groter dan aan het begin van de set.",
+      "romIncreasedUncertain": "Bewegingsuitslag waarschijnlijk groter dan aan het begin van de set – net boven de meetfout.",
+      "tempoSlower": "Beweging duidelijk langzamer dan aan het begin.",
+      "tempoSlowerUncertain": "Beweging waarschijnlijk langzamer dan aan het begin – net boven de meetfout.",
+      "sideDiff": "Linker- en rechterkant bewegen verschillend.",
+      "sideDiffUncertain": "Linker- en rechterkant bewegen waarschijnlijk verschillend – net boven de meetfout.",
+      "romLowerThanBefore": "Bewegingsuitslag kleiner dan op {{date}}.",
+      "romLowerThanBeforeUncertain": "Bewegingsuitslag waarschijnlijk kleiner dan op {{date}} – net boven de meetfout.",
+      "romHigherThanBefore": "Bewegingsuitslag groter dan op {{date}}.",
+      "romHigherThanBeforeUncertain": "Bewegingsuitslag waarschijnlijk groter dan op {{date}} – net boven de meetfout.",
+      "tempoLowerThanBefore": "Tempo lager dan op {{date}}.",
+      "tempoLowerThanBeforeUncertain": "Tempo waarschijnlijk lager dan op {{date}} – net boven de meetfout.",
+      "tempoHigherThanBefore": "Tempo hoger dan op {{date}}.",
+      "tempoHigherThanBeforeUncertain": "Tempo waarschijnlijk hoger dan op {{date}} – net boven de meetfout.",
+      "technique": "{{criterion}}: {{count}} herhalingen achter elkaar niet bereikt (schatting uit het beeld)."
+    },
+    "detail": {
+      "rom": "{{delta}} {{unit}} t.o.v. het begin van de set, meetfout ± {{u}} {{unit}}",
+      "tempo": "{{percent}} % langzamer, foutmarge ± {{band}} %",
+      "history": "{{percent}} %, aantoonbaar vanaf ± {{band}} %"
+    },
+    "settings": "Feedback",
+    "settingsOpen": "Instellingen feedback",
+    "overlay": "Markeringen in het beeld",
+    "overlayHint": "Gewrichten naar herkenningskwaliteit, bewegingsspoor en aanwijzingen.",
+    "angles": "Hoek tonen",
+    "anglesHint": "Hoek in het camerabeeld, geen gemeten gewrichtshoek.",
+    "tone": "Geluid bij aanwijzingen",
+    "speech": "Aanwijzingen uitspreken",
+    "speechHint": "Gebruikt de aankondigingen van de training; staan die uit, dan blijft het stil.",
+    "summary": "Samenvatting na de set",
+    "heavyQuiet": "Zware oefening: tijdens de set alleen aanwijzingen over de opname, de rest daarna.",
+    "angleValue": "≈ {{deg}}° in het beeld",
+    "legend": {
+      "ok": "goed herkend",
+      "unsure": "onzeker",
+      "lost": "niet herkend"
+    },
+    "sum": {
+      "title": "Set in het kort",
+      "count": "Herhalingen geteld: {{count}}",
+      "estimate": "Schatting uit het camerabeeld",
+      "rep": "Herh.",
+      "duration": "Duur",
+      "rom": "Uitslag",
+      "tempo": "Tempo",
+      "reference": "Referentie",
+      "below": "kleiner",
+      "above": "groter",
+      "slower": "langzamer",
+      "faster": "sneller",
+      "within": "binnen meetfout",
+      "notTimed": "zonder tijd",
+      "romError": "Uitslag: referentie herh. {{reps}}, meetfout per herhaling minstens ± {{u}} {{unit}}.",
+      "romUnknown": "Uitslag: meetfout niet te bepalen – geen vergelijking met het begin van de set.",
+      "tempoNote": "Tempo in procent van het begin van de set (snelste van de eerste twee herhalingen).",
+      "hints": "Aanwijzingen",
+      "noHints": "Geen aanwijzingen in deze set.",
+      "notCounted": "Niet geteld: {{count}}",
+      "history": "Eerdere trainingen",
+      "historyFirst": "Geen eerdere set van deze oefening om mee te vergelijken.",
+      "historyMissing": "Voor een oordeel zijn nog {{count}} sets nodig (eigen meetfout).",
+      "metric": {
+        "duration": "Duur",
+        "rom": "Uitslag",
+        "speed": "Tempo"
+      },
+      "verdict": {
+        "higher": "hoger",
+        "lower": "lager",
+        "within_noise": "binnen de meetfout",
+        "unknown_error": "meetfout nog onbekend",
+        "first": "eerste set",
+        "notEnough": "te weinig herhalingen"
+      },
+      "done": "Overnemen · {{count}}"
+    }
+  },
   "stage": {
     "locked": "Vergrendeld – vasthouden om te ontgrendelen",
     "lock": "Scherm vergrendelen",
@@ -5439,7 +5526,8 @@
       "unsupported": "niet ondersteund",
       "setup": "in de opstelhulp",
       "counting": "bij het tellen",
-      "lost": "camera onderbroken"
+      "lost": "camera onderbroken",
+      "summary": "in de setsamenvatting"
     },
     "facing": {
       "user": "voor (selfie)",
