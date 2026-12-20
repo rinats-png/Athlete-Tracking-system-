@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kydon.annotation.v1",
+  "title": "KYDON-Annotation v1 (Prüfinfrastruktur R13)",
+  "description": "Annotation eines Videos mit Herkunft je Angabe. Zusatzregeln (KYDON nie Referenz, kein Umschreiben automatischer Angaben in menschlich geprüfte oder professionelle) prüft validator.mjs.",
+  "type": "object",
+  "required": ["format", "video", "herkunft", "ereignisse"],
+  "additionalProperties": false,
+  "$defs": {
+    "herkunftArt": { "enum": ["original", "professionell", "mensch_geprueft", "auto_einzelmodell", "auto_mehrmodell", "ki_visuell_geprueft", "synthetisch"] },
+    "herkunft": {
+      "type": "object",
+      "required": ["art", "quelle", "verfahren", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "art": { "$ref": "#/$defs/herkunftArt" },
+        "quelle": { "type": "string", "minLength": 1 },
+        "verfahren": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "system": { "type": "string" },
+        "erstellt": { "type": "string" },
+        "pruefung": {
+          "type": "object",
+          "required": ["durch", "kennung", "zeitpunkt"],
+          "properties": { "durch": { "const": "mensch" }, "kennung": { "type": "string", "minLength": 1 }, "zeitpunkt": { "type": "string" }, "basiertAuf": { "type": "string" } }
+        }
+      }
+    },
+    "konfidenz": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "zeit": { "type": "number", "minimum": 0 }
+  },
+  "properties": {
+    "format": { "const": "kydon.annotation.v1" },
+    "video": {
+      "type": "object",
+      "required": ["datensatz", "sha256"],
+      "properties": { "datensatz": { "type": "string" }, "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }, "bilder": { "type": "integer" }, "fps": { "type": "number" }, "dauer": { "type": "number" } }
+    },
+    "herkunft": { "$ref": "#/$defs/herkunft" },
+    "uebung": { "type": "object", "required": ["wert", "konfidenz"], "properties": { "wert": { "type": "string" }, "konfidenz": { "$ref": "#/$defs/konfidenz" }, "herkunft": { "$ref": "#/$defs/herkunft" } } },
+    "beginn": { "type": "object", "required": ["t", "konfidenz"], "properties": { "t": { "$ref": "#/$defs/zeit" }, "konfidenz": { "$ref": "#/$defs/konfidenz" }, "herkunft": { "$ref": "#/$defs/herkunft" } } },
+    "ende": { "type": "object", "required": ["t", "konfidenz"], "properties": { "t": { "$ref": "#/$defs/zeit" }, "konfidenz": { "$ref": "#/$defs/konfidenz" }, "herkunft": { "$ref": "#/$defs/herkunft" } } },
+    "wiederholungen": {
+      "type": "object",
+      "required": ["vollstaendig", "teil", "konfidenz"],
+      "properties": { "vollstaendig": { "type": ["integer", "null"], "minimum": 0 }, "teil": { "type": ["integer", "null"], "minimum": 0 }, "konfidenz": { "$ref": "#/$defs/konfidenz" }, "herkunft": { "$ref": "#/$defs/herkunft" } }
+    },
+    "ereignisse": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "art", "konfidenz"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "art": { "enum": ["wiederholung", "teilwiederholung", "umkehrpunkt", "konzentrisch", "exzentrisch", "pause", "vorbereitung", "trackingverlust", "abbruch", "ungeeignete_perspektive", "unsicher"] },
+          "t": { "$ref": "#/$defs/zeit" },
+          "von": { "$ref": "#/$defs/zeit" },
+          "bis": { "$ref": "#/$defs/zeit" },
+          "bildVon": { "type": "integer", "minimum": 0 },
+          "bildBis": { "type": "integer", "minimum": 0 },
+          "konfidenz": { "$ref": "#/$defs/konfidenz" },
+          "herkunft": { "$ref": "#/$defs/herkunft" },
+          "details": { "type": "object" }
+        }
+      }
+    },
+    "labels": { "type": "array", "items": { "type": "object", "required": ["schluessel", "wert"], "properties": { "schluessel": { "type": "string" }, "wert": { "type": "string" }, "herkunft": { "$ref": "#/$defs/herkunft" } } } },
+    "messreihen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "einheit", "referenzTauglich", "herkunft", "werte"],
+        "properties": {
+          "name": { "type": "string" },
+          "einheit": { "type": "string" },
+          "referenzTauglich": { "type": "boolean" },
+          "herkunft": { "$ref": "#/$defs/herkunft" },
+          "werte": { "type": "array", "items": { "type": "object", "required": ["bild", "wert"], "properties": { "bild": { "type": "integer" }, "t": { "type": "number" }, "wert": { "type": ["number", "null"] } } } }
+        }
+      }
+    }
+  }
+}

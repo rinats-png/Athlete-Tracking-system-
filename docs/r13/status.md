@@ -8,14 +8,14 @@ Stand: 20.12.2026. Auftrag `auftrag.md`, Nachtrag `nachtrag-werkzeuge.md`. Stufe
 | R13-P | Ausgangsbasis, Pipeline-Gerüst, Benchmark-Laufzeit mit echtem KYDON-Code, MyDeadlift | läuft (Basis 4d9883f, Port 4330) |
 | R13-R | Erweiterte Recherche, Such-Abstraktion über offizielle APIs, Open-Source-Prüfung | fertig, zusammengeführt: 10 Schnittstellen, 62 Abfragen in 8 Sprachen, ≈ 1 400 Kandidaten, 45 am Original geprüft, 30 bewertet (`recherche.md`, `werkzeuge.md`) |
 | R13-W | aria2, Python-Werkzeuge, FiftyOne-Prüfung, DVC, `motion:all`, WSL2-Startskripte | **fertig** — FiftyOne als Explorer für Einzelaufnahmen (≈0,9 GB RAM), eigenes Dashboard `npm run motion:dashboard`, DVC-Stufen (bis zu den Befehlen von R13-P/D als Platzhalter), `motion:all`, `scripts/r13/setup-wsl2.sh` + `run-all.sh` (WSL2-Lauf selbst ungeprüft). Firecrawl weggelassen (Konto nötig), Ersatz Crawl4AI. Doku: `werkzeuge-installiert.md`, `fiftyone.md`, `lokaler-gesamtlauf.md` |
-| R13-V | Videowerkzeuge, adaptive Extraktion, Annotationsformat mit Herkunft, blinde Bildpakete, Fehleranalyse, Prüfliste | läuft (Basis d2af241) |
+| R13-V | Videowerkzeuge, adaptive Extraktion, Annotationsformat mit Herkunft, blinde Bildpakete, Fehleranalyse, Prüfliste | **fertig** — bildgenaue Videowerkzeuge (`video/vw.mjs`), Stufen A–D, Annotationsschema mit Herkunftsschutz (131 Original-, 29 KYDON-Annotationen), blinde Pakete nur bei zulässigem Datensatz und Ort (MyDeadlift: keine), Fehleranalyse (Stand 33/131: deadlift 2× knapp an Grenze kneeHipRatio 0,86 > 0,85; hip_hinge 28× Startphase), Prüfliste 30 Fälle automatisch erklärt, nicht menschlich geprüft. Doku: `videowerkzeuge.md`, `annotation.md`, `fehleranalyse.md`, `pruefliste-mensch.md` |
 | R13-X1 | Alternative Posen (rtmlib, lokal) und optischer Fluss als Vergleichswege | läuft (Basis d2af241) |
 | R13-X2 | Neuronaler Zähler, DTW, Vergleich A–E, Konfidenz, MyDeadlift-Gesamtbericht | läuft (Basis d2af241) |
-| R13-L | Abstrahierte Bewegungsdarstellung, Restrisiko-Analyse, lokale VLM-Studie, Lenovo-Skripte | läuft (Basis 1018534) |
+| R13-L | Abstrahierte Bewegungsdarstellung, Restrisiko-Analyse, lokale VLM-Studie, Lenovo-Skripte | **fertig** — Renderer nur aus Punktdaten (12/12 Prüffälle, Winkel exakt erhalten), Restrisiko: Personenzuordnung aus Winkelverläufen 0,86–0,89 bei 5 Personen (Zufall 0,20), nach Normalisierung der Proportionen 0,38 → abstrahiert ≠ anonymisiert; VLM-Lizenzübersicht, Lenovo-Skripte `vlm-setup-wsl2.sh`/`vlm-run.sh`; kein Modell lief hier. Doku: `abstraktion.md`, `lokale-vlm.md` |
 | Blindprüfung | visuelle Gegenprüfung in getrennten Agentenkontexten (Koordinator), sobald R13-V Pakete liefert | MyDeadlift gesperrt (Betreiber); nur für Datensätze mit `kiBildpruefung: zulaessig`, sonst lokal auf dem Lenovo |
 | R13-A | Annotation, Datentrennung | wartet auf erste Importe |
 | R13-M | Reale Matrix, Multi-View, hybride Erkennung, Verbesserungsschleife | wartet auf R12.19a/b und R13-P |
-| R13-B | Referenzvergleich, Statistik, Lauf/Sprung/Hantel | wartet auf Import C, D, G, H |
+| R13-B | Referenzvergleich, Statistik, Lauf/Sprung/Hantel | läuft (Basis 085814a): zuerst Zenodo 23979972 Ermüdungs-Kniebeugen als Referenz für Zählung, Phasen, Tempo, ROM; danach ARKit/Vicon, Drop Jump, Sana |
 | R13-S | Störungen, Dashboard, Performance | wartet auf R13-P und R13-W |
 | R13-Q | Unabhängige Prüfung, Endbenchmarks, volle Suite, Abschlussbericht | zuletzt |
 
