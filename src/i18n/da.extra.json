@@ -5665,6 +5665,124 @@
       "fps": "Genkendelser/s pr. {{s}} s",
       "proc": "Genkendelse (ms) pr. {{s}} s",
       "unavailable": "ikke tilgængelig"
+    },
+    "guided": {
+      "title": "Guidet testforløb",
+      "intro": "Fjorten trin til godkendelse på {{device}}. For hvert trin: læs vejledningen, udfør den, notér resultatet. Appen registrerer selv målinger, så vidt browseren leverer dem.",
+      "progress": "{{touched}} af {{total}} behandlet · {{passed}} bestået · {{defect}} mangel",
+      "open": "åben",
+      "stepOf": "Trin {{no}} af {{total}}",
+      "forStep": "Til trin {{no}} i det guidede forløb: {{title}}",
+      "loading": "Øvelser indlæses …",
+      "openCamera": "Åbn kamera",
+      "startReps": "Forbered gennemløb ({{n}} gentagelser)",
+      "auto": "Registreret automatisk",
+      "autoNone": "Intet registreret endnu.",
+      "runs": "Gennemløb",
+      "facings": "Kameraer",
+      "reps": "Gentagelser",
+      "repsValue": "genkendt {{detected}} · faktisk {{reference}}",
+      "exact": "Talt præcist",
+      "exactValue": "{{exact}} af {{runs}}",
+      "losses": "Sporingstab (antal · varighed)",
+      "lastAborted": "Sidste gennemløb blev afbrudt.",
+      "note": "Note",
+      "prev": "Tilbage",
+      "next": "Videre",
+      "exportHint": "JSON indeholder alle testtilstandens data inklusive forløbet; CSV én række pr. trin.",
+      "exportJson": "Forløb som JSON",
+      "exportCsv": "Forløb som CSV",
+      "reset": "Start forløbet forfra",
+      "resetConfirm": "Slet alle resultater i forløbet? Gennemløb bevares.",
+      "verdict": {
+        "label": "Resultat",
+        "passed": "Bestået",
+        "defect": "Mangel",
+        "not_tested": "Ikke testet"
+      },
+      "cycles": {
+        "open": "Åbn kamera (cyklus {{n}})",
+        "count": "Cyklusser",
+        "countValue": "{{count}} af mindst {{min}}",
+        "live": "Kameraet kørte",
+        "liveValue": "{{live}} af {{count}}",
+        "heap": "JS-hukommelse ved lukning (første / sidste / højeste)",
+        "mb": "{{v}} MB",
+        "reached": "Minimum nået."
+      },
+      "bench": {
+        "hint": "Start testen i boksen »Kameraydelse« med »Mål«; måleværdierne vises her.",
+        "notInBuild": "ikke med i buildet"
+      },
+      "energy": {
+        "check": "Tjek browserens udbud",
+        "battery": "Batterigrænseflade",
+        "pressure": "CPU-tryk (varme)",
+        "memory": "JS-hukommelse",
+        "temperature": "Temperatur",
+        "available": "tilgængelig",
+        "pressureValue": "{{n}} tilstande, højeste: {{max}}",
+        "none": "Ingen måling overtaget endnu. Først en fri måling i boksen »Batteri og varme« eller et gennemløb med »Registrér batteri og varme«, tjek derefter igen.",
+        "noTemp": "Browseren oplyser ingen temperatur. Skriv værdier fra adb (dumpsys battery, dumpsys thermalservice) i noten."
+      },
+      "step": {
+        "camera_basic": {
+          "title": "Kameraets grundfunktion",
+          "how": "Åbn kameraet og tillad adgang. Tjek: billedet vises og kører flydende, opstillingshjælpen reagerer, »Luk kamera« stopper kameraet (kameraikonet i statuslinjen forsvinder)."
+        },
+        "camera_switch": {
+          "title": "For- og bagkamera",
+          "how": "Åbn kameraet og skift mellem for og bag med skifteknappen. Afslut ét gennemløb med frontkameraet og ét med bagkameraet; appen registrerer, hvilket kamera der kørte. Tjek: spejlvendt foran, ikke spejlvendt bagpå."
+        },
+        "skeleton": {
+          "title": "Skeletvisning",
+          "how": "Stil dig helt i billedet og bevæg dig langsomt. Tjek: skelettet ligger på kroppen, følger uden synlig forsinkelse, er spejlet korrekt og springer ikke mellem venstre og højre."
+        },
+        "squat": {
+          "title": "Squats",
+          "how": "Fra siden i forhold til kameraet, hele kroppen i billedet. Udfør det angivne antal, tryk på »Sæt færdigt« og indtast det faktisk udførte antal. Brug ikke −1/+1: afvigelsen er resultatet."
+        },
+        "push_up": {
+          "title": "Armstrækninger",
+          "how": "Fra siden, telefonen i gulvhøjde. Udfør det angivne antal, tryk på »Sæt færdigt« og indtast det faktisk udførte antal. Brug ikke −1/+1."
+        },
+        "biceps_curl": {
+          "title": "Bicepscurls",
+          "how": "Fra siden, armen tydeligt synlig. Udfør det angivne antal, tryk på »Sæt færdigt« og indtast det faktisk udførte antal. Brug ikke −1/+1."
+        },
+        "lunge": {
+          "title": "Udfaldsskridt",
+          "how": "Fra siden i forhold til kameraet. Udfør det angivne antal, tryk på »Sæt færdigt« og indtast det faktisk udførte antal. Skriv i noten, hvordan der blev talt (pr. ben eller pr. par)."
+        },
+        "shoulder_press": {
+          "title": "Skulderpres",
+          "how": "Forfra mod kameraet, armene helt i billedet. Udfør det angivne antal, tryk på »Sæt færdigt« og indtast det faktisk udførte antal. Brug ikke −1/+1."
+        },
+        "bad_angle": {
+          "title": "Forkerte kameravinkler",
+          "how": "Stil kameraet bevidst forkert op: for tæt på (hoved eller fødder skåret af), stærkt oppefra, stærkt nedefra, liggende i stedet for stående. Ét gennemløb pr. vinkel, vinklen i noten. Tjek: opstillingshjælpen melder det, der tælles ikke forkert."
+        },
+        "occlusion": {
+          "title": "Tildækninger",
+          "how": "Dæk kropsdele til under tællingen: stol foran benene, arm bag kroppen, en anden person går gennem billedet. Tjek: ingen gentagelser uden bevægelse, en besked vises."
+        },
+        "tracking_loss": {
+          "title": "Sporingstab",
+          "how": "Gå ud af billedet i nogle sekunder under tællingen og kom tilbage. Tjek: tabet vises, og tællingen fortsætter korrekt bagefter. Appen registrerer antal og varighed af tabene."
+        },
+        "open_close": {
+          "title": "Gentagen åbning og lukning",
+          "how": "Åbn kameraet, vent til billedet står, luk med »Luk kamera« — mindst 20 gange. Appen tæller cyklusserne og registrerer, om kameraet kørte hver gang. Tjek: ingen hængning, intet sort billede, telefonen bliver ikke langsommere."
+        },
+        "model_compare": {
+          "title": "Modelsammenligning lite / full / heavy",
+          "how": "Tryk på »Mål« i boksen »Kameraydelse«, og stå stille i billedet i ca. 20 s. lite og full måles med GPU og CPU. Modellen heavy er ikke med i buildet og vises som ikke tilgængelig."
+        },
+        "energy": {
+          "title": "Strømforbrug og varme",
+          "how": "Kun ægte browserværdier. »Tjek browserens udbud« viser, hvad denne enhed leverer. Derefter en måling efter vejledningen (10 min kameratælling eller fem videoanalyser) og tjek igen; den nyeste måling overtages."
+        }
+      }
     }
   },
   "jump": {
