@@ -19,8 +19,8 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 | R12.6 + R12.7 | Biomechanik, Kalibrierung | 2 | gestartet (Basis ba17d74) | `biomechanik.md`, `kalibrierung.md` |
 | R12.8 | Technikfeedback | 2 | gestartet (Basis ba17d74) | `technikfeedback.md` |
 | R12.9 | Bewegungsdaten | 2 | gestartet (Basis ba17d74); Schema v49, nimmt Sprung und Kalibrierung mit | `bewegungsdaten.md` |
-| R12.10 | Laufanalyse | 1 | gestartet | `laufanalyse.md` |
-| R12.11 | Hantelanalyse, VBT | 1 | gestartet | `hantelanalyse.md` |
+| R12.10 | Laufanalyse | 1 | Stufe 3 erledigt: Zeitbasis, Perspektive, Winkel, Seiten, Ermüdung, Band aus 24 Läufen; A01 bleibt 4 | `laufanalyse.md` |
+| R12.11 | Hantelanalyse, VBT | 1 | Stufe 3 erledigt: keine interpolierten m/s, Scheibenwahl, Verwechslungsschutz, Prüfstand; A02 bleibt 4 | `hantelanalyse.md` |
 | R12.12 | Sprungdiagnostik | 1 | Stufe 3 erledigt, nur Vorschau (`/plan/sprung`); M25 0→4 | `sprungdiagnostik.md` |
 | R12.13 + R12.14 | Technologien, Referenzdatensätze | 1 | Stufe 0 erledigt (002c842 → c94b054); Freigaben F1–F4, K2, D1–D5 offen | `technologievergleich.md`, `referenzdatensaetze.md` |
 | R12.15 | Sportwissenschaft, Abnahmemappe | 1 | erledigt: 139 Prüfbögen (31 P1), Entscheidungen offen | `sportwissenschaft.md` |
@@ -123,3 +123,29 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
   Kopfzeile zur Startseite des Bereichs (etwa von `/tagebuch` zu `/profil`); auf der Startseite scrollt er nach oben
   (ohne Gleiten bei «Bewegung reduzieren»). Prüffall in `tests/navigation.spec.ts`. Offen bleibt die zweite
   Beobachtung: Nach «Alle Daten löschen» ist der Import erst nach dem Onboarding erreichbar.
+- R12.11 zusammengeführt (4d61e61). Behoben sind die R11-Befunde O1 und O3:
+  - O1: Bei zu geringer Erkennung zeigt die Hantelanalyse keine interpolierte Geschwindigkeit mehr, sondern «nicht bestimmbar» mit Grund.
+  - O3: Eine abgebrochene Auswertung ist jetzt als «unterbrochen» gekennzeichnet.
+
+  Neu:
+  - Scheibenerkennung mit Kandidaten zur Handauswahl.
+  - Schutz vor verwechselten Scheiben.
+  - Perspektivkorrektur aus der Ovalität.
+  - Phasen und Geschwindigkeitsminimum, nur als Beobachtung.
+  - Prüfstand gegen einen Linearwegaufnehmer, bereit für Stufe 5.
+
+  Absolute m/s gibt es nur ab Stufe 5 mit fachlicher Prüfung, eine Lastempfehlung nie. Die Validierungsangabe hat jetzt
+  die Pflichtangabe der Entwicklungsstufe; der Sprungeintrag ist nachgetragen (Stufe 3, 896bd5b).
+- R12.10 zusammengeführt (27fbb08). Die Laufanalyse aus Video hat jetzt:
+  - eine eigene Zeitbasis: wirksame Bildrate, Lücken, Zeitlupe aus der Datei oder der Nutzerangabe;
+  - eine Perspektivenerkennung;
+  - Winkel über den Schrittzyklus mit Diagramm;
+  - eine Kette von vorn: Becken;
+  - Seitenunterschied und Variabilität mit Messgrenze sowie einen Ermüdungsvergleich der Hälften.
+
+  Jede Kennzahl ohne Grundlage zeigt «nicht bestimmbar» mit Grund. Gefunden und behoben: Das Fehlerband aus dem
+  95. Perzentil von 8 Läufen deckte nur etwa 85 % ab. Jetzt gilt eine Rangschranke über 24 Läufe, die 96 % abdeckt.
+  Bleibt offen: 2 % Fehlalarme beim Seitenunterschied (Verschiebung des Aufsatzes bis 19 ms) und die Rechenzeit des Bandes auf
+  dem Telefon.
+- Prüfkonfiguration (45f4836): Mit `KYDON_NO_SERVER=1` zeigt die Adresse auf einen gesperrten Port. Ein Seiten-Prüffall
+  scheitert damit sichtbar und prüft nicht mehr still gegen einen fremden Server auf 4173.
