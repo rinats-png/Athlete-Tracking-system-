@@ -1,0 +1,144 @@
+import { expect, test, type Page } from '@playwright/test'
+import { openDemo } from './helpers'
+
+/**
+ * Inhalte mit Demodaten (R11.0): Wochenrückblick (H03), Montagsbrief (H04)
+ * und Leistungsprofil (V10). Geprüft wird nicht nur, dass die Karten da sind,
+ * sondern was darin steht — jede Zahl ist hier von Hand aus dem Demobestand
+ * (src/data/demoSeed.ts) nachgerechnet.
+ *
+ * Demotagebuch, letzte sieben Tage (heute − 6 … heute):
+ *   70 min × RPE 7 = 490, 45 × 6 = 270, Ruhetag, 80 × 8 = 640,
+ *   100 × 8 = 800, Ruhetag, 75 × 7 = 525  →  2725 AU, 5 Einheiten,
+ *   7 Check-ins (die Lücke im Tagebuch liegt vor diesem Fenster).
+ * Letzter Countermovement Jump der Demo: 42,0 cm.
+ */
+
+const DAY = 86_400_000
+const dateDe = (d: Date) => new Intl.DateTimeFormat('de-DE', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(d)
+
+async function messeCmj(page: Page, cm: string) {
+  await page.goto('/tests/countermovement_jump', { waitUntil: 'domcontentloaded' })
+  await page.getByLabel(/Sprunghöhe/).first().fill(cm)
+  await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
+  await page.waitForURL('**/ergebnis/**')
+}
+
+test.describe('Wochenrückblick mit Demodaten (H03)', () => {
+  test('Zeitraum, Last, Check-ins und überfällige Tests stimmen mit dem Tagebuch', async ({ page }) => {
+    await openDemo(page)
+    await page.goto('/woche')
+    const now = new Date()
+    await expect(page.getByTestId('week-review')).toContainText(`${dateDe(new Date(now.getTime() - 6 * DAY))} bis ${dateDe(now)}`)
+
+    const load = page.getByTestId('week-load')
+    await expect(load).toContainText('2.725 AU')
+    // Vier Wochen Tagebuch fehlen (die Demo hat 13 Einträge): kein Vergleich, keine Wertung.
+    await expect(load).toContainText('Für einen Vergleich fehlen vier Wochen Tagebuch.')
+
+    const activity = page.getByTestId('week-activity')
+    await expect(activity).toContainText('7/7')
+    await expect(activity).toContainText('0 neue Messungen')
+
+    // Ohne Messung in dieser Woche gibt es keinen belegten Fortschritt.
+    await expect(page.getByTestId('week-win')).toContainText('Diese Woche keine Veränderung über der Messschwankung.')
+
+    // Alle Demotests liegen ein halbes Jahr zurück: überfällig, mit Tagen.
+    const due = page.getByTestId('week-review-due')
+    await expect(due).toContainText('Klimmzüge maximal')
+    await expect(due).toContainText(/\d+ Tage überfällig/)
+    expect(await page.getByTestId('week-review').innerText()).not.toMatch(/week\.|\{\{|NaN|undefined/)
+  })
+
+  test('eine neue Messung über der Schwankung erscheint als Fortschritt und zählt mit', async ({ page }) => {
+    await openDemo(page)
+    // 48 / 42 − 1 = 14,3 % — mehr als die Schwankung der Demomessungen.
+    await messeCmj(page, '48')
+    await page.goto('/woche')
+    const win = page.getByTestId('week-win')
+    await expect(win).toContainText('Countermovement Jump')
+    await expect(win).toContainText('+14,3 %')
+    await expect(win).toContainText(/über der Messschwankung \(ab \d+,\d % belegt\)/)
+    await expect(page.getByTestId('week-activity')).toContainText('1 neue Messungen')
+  })
+
+  test('eine Messung innerhalb der Schwankung gilt nicht als Fortschritt', async ({ page }) => {
+    await openDemo(page)
+    // 42,5 / 42 − 1 = 1,2 % — deutlich unter der Schwankung.
+    await messeCmj(page, '42.5')
+    await page.goto('/woche')
+    await expect(page.getByTestId('week-win')).toContainText('Diese Woche keine Veränderung über der Messschwankung.')
+    await expect(page.getByTestId('week-activity')).toContainText('1 neue Messungen')
+  })
+})
+
+test.describe('Montagsbrief mit Demodaten (H04)', () => {
+  test('Datenlage, Last, Check-ins, Wettkampf und nächste Messung', async ({ page }) => {
+    await openDemo(page)
+    await page.goto('/brief')
+    await expect(page.getByTestId('brief-form')).toContainText('Datenlage deiner Messungen: hoch.')
+    await expect(page.getByTestId('brief-finding')).toContainText('In dieser Woche gibt es keine Veränderung')
+    const load = page.getByTestId('brief-load')
+    await expect(load).toContainText('Diese Woche 2.725 AU. Für einen Vergleich fehlen vier Wochen Tagebuch.')
+    await expect(load).toContainText('Check-in an 7 Tagen.')
+    // Der Demowettkampf liegt 70 Tage voraus.
+    await expect(page.getByTestId('brief-plan')).toContainText('Noch 70 Tage bis «Landesmeisterschaft».')
+    await expect(page.getByTestId('brief-next')).toContainText(/Klimmzüge maximal ist seit \d+ Tagen fällig\./)
+    // Ohne eigenes Wochenziel keine Gegenüberstellung.
+    await expect(page.getByTestId('brief-plan')).not.toContainText('geplanten')
+  })
+
+  test('Befund nach neuer Messung und Wochenziel aus dem Profil', async ({ page }) => {
+    await openDemo(page)
+    await messeCmj(page, '48')
+
+    await page.goto('/profil')
+    const target = page.getByTestId('weekly-target-settings')
+    await target.getByLabel('Ziel Einheiten').fill('4')
+    await target.getByLabel('Ziel Last').fill('3000')
+    await target.getByLabel('Ziel Last').blur()
+
+    await page.goto('/brief')
+    await expect(page.getByTestId('brief-finding')).toContainText(/Countermovement Jump: 14,3 % besser, über der Messschwankung \(belegt ab \d+,\d %\)\./)
+    const plan = page.getByTestId('brief-plan')
+    // Fünf Einheiten in den letzten sieben Tagen, 2725 AU.
+    await expect(plan).toContainText('Einheiten: 5 von 4 geplanten.')
+    await expect(plan).toContainText('Last: 2.725 AU bei einem Ziel von 3.000 AU.')
+    await expect(plan).toContainText('KYDON stellt nur gegenüber und bewertet nicht.')
+    // Das Ziel ist gespeichert, nicht nur angezeigt.
+    await page.reload()
+    await expect(page.getByTestId('brief-plan')).toContainText('Einheiten: 5 von 4 geplanten.')
+  })
+})
+
+test.describe('Leistungsprofil mit Demodaten (V10)', () => {
+  test('Abdeckung, fehlender Kerntest und Dimensionen', async ({ page }) => {
+    await openDemo(page)
+    await page.goto('/performance')
+    await expect(page.getByTestId('perf-confidence')).toContainText('hoch')
+    const coverage = page.getByTestId('perf-coverage')
+    await expect(coverage).toContainText('5 von 6 Kerntests')
+    await expect(page.getByTestId('perf-missing')).toContainText('Es fehlen: Uchi-komi Fitness Test.')
+    // Kraftausdauer ist die einzige Achse mit Referenz (Griffhängen 78 s).
+    await expect(page.getByTestId('dim-strength_endurance')).toContainText('P90')
+    await expect(page.getByTestId('perf-strongest')).toContainText('Kraftausdauer')
+    await expect(page.getByTestId('perf-change')).toContainText('Noch keine belegte Veränderung.')
+    await expect(page.getByTestId('perf-next')).toContainText('Countermovement Jump')
+  })
+
+  test('Messungen verändern das Profil: belegte Veränderung und vollständige Abdeckung', async ({ page }) => {
+    await openDemo(page)
+    await messeCmj(page, '48')
+    await page.goto('/tests/uchi_komi_fitness_test', { waitUntil: 'domcontentloaded' })
+    await page.getByLabel(/Wiederholungen/).first().fill('110')
+    await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
+    await page.waitForURL('**/ergebnis/**')
+
+    await page.goto('/performance')
+    await expect(page.getByTestId('perf-coverage')).toContainText('6 von 6 Kerntests')
+    await expect(page.getByTestId('perf-missing')).toHaveCount(0)
+    await expect(page.getByTestId('perf-change')).toContainText('Countermovement Jump')
+    await expect(page.getByTestId('perf-change')).toContainText('über der Messschwankung, besser')
+    expect(await page.getByRole('main').innerText()).not.toMatch(/perf\.|performance\.|\{\{|NaN/)
+  })
+})

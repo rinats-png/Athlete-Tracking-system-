@@ -167,6 +167,9 @@ export function TestRunScreen() {
     const kept = attempts
       .map((attempt, index) => ({ attempt, index }))
       .filter(({ attempt }) => Object.keys(attempt).length > 0)
+    const invalidAttempts = aggregated
+      ? kept.flatMap((k, i) => (invalid[k.index] != null ? [{ index: i, reason: invalid[k.index] }] : []))
+      : []
     const result = recordResult({
       testSlug: test.slug,
       performedAt: new Date(`${performedOn}T12:00:00`).toISOString(),
@@ -182,13 +185,12 @@ export function TestRunScreen() {
             tester: protocol.tester?.trim() ?? '',
             deviation: protocol.deviation?.trim() ?? '',
             abortReason: protocol.abortReason?.trim() ?? '',
-            invalidAttempts: aggregated
-              ? kept.flatMap((k, i) =>
-                  invalid[k.index] != null ? [{ index: i, reason: invalid[k.index] }] : [],
-                )
-              : [],
+            invalidAttempts,
           }
-        : undefined,
+        : // Auch ohne dokumentiertes Protokoll bleibt die Markierung
+          // erhalten (wie im Kiosk) — sonst stünde ein ungültiger Versuch
+          // später ununterscheidbar zwischen den gültigen.
+          { invalidAttempts },
       notes: notes.trim() || undefined,
     })
     if (result) {

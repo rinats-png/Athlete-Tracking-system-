@@ -36,7 +36,7 @@ import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { disciplineById } from '@/data/sportProfiles'
 import { pick } from '@/i18n/pick'
 import { introEnabled, setIntroEnabled } from '@/features/intro/introPreference'
-import { ageFromBirthDate, formatDate } from '@/lib/format'
+import { ageFromBirthDate, formatDate, formatNumber } from '@/lib/format'
 import type { Sex } from '@/types/domain'
 import { useLocale } from '@/features/shared/useLocale'
 
@@ -48,6 +48,9 @@ export function ProfileScreen() {
 
   const latestWeight = data.biometrics.find((b) => b.bodyWeightKg != null)
   const [weight, setWeight] = useState<number | null>(latestWeight?.bodyWeightKg ?? null)
+  // Freiwillig und ohne Vorbelegung: ein Körperfettwert gilt für den Tag
+  // seiner Messung, nicht für jedes spätere Wiegen.
+  const [bodyFat, setBodyFat] = useState<number | null>(null)
   const [confirmReset, setConfirmReset] = useState(false)
   const [importError, setImportError] = useState<string | null>(null)
   const [intro, setIntro] = useState(() => introEnabled())
@@ -195,17 +198,29 @@ export function ProfileScreen() {
                 max={400}
                 step={0.1}
               />
+              {/* Ohne Körperfett gibt es keine fettfreie Masse — und ohne die
+                  weder Fettmasse noch Energieverfügbarkeit. Bisher liess sich
+                  der Wert nirgends eintragen. Grenzen wie im Schema (0–70 %). */}
+              <NumberField
+                label={t('profile.bodyFat')}
+                unit="%"
+                value={bodyFat}
+                onChange={setBodyFat}
+                min={0}
+                max={70}
+                step={0.1}
+              />
               <Button
                 variant="primary"
                 size="md"
                 className="w-full"
-                disabled={weight == null}
+                disabled={weight == null || (bodyFat != null && (bodyFat < 0 || bodyFat > 70))}
                 onClick={() =>
                   weight != null &&
                   saveBiometric({
                     measuredOn: new Date().toISOString().slice(0, 10),
                     bodyWeightKg: weight,
-                    bodyFatPercent: null,
+                    bodyFatPercent: bodyFat,
                     restingHr: data.profile.restingHr,
                   })
                 }
@@ -220,7 +235,10 @@ export function ProfileScreen() {
                       <span className="text-ink-secondary">
                         {formatDate(entry.measuredOn, locale)}
                       </span>
-                      <span className="readout">{entry.bodyWeightKg} kg</span>
+                      <span className="readout">
+                        {entry.bodyWeightKg} kg
+                        {entry.bodyFatPercent != null && ` · ${formatNumber(entry.bodyFatPercent, locale, 1)} %`}
+                      </span>
                     </li>
                   ))}
                 </ul>
