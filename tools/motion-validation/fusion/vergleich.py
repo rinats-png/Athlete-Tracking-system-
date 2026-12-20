@@ -87,6 +87,7 @@ def main():
     ap.add_argument("--c", default="real+syn")
     ap.add_argument("--d", default="bibliothek")
     ap.add_argument("--endtest", action="store_true", help="nur nach Freigabe durch den Koordinator")
+    ap.add_argument("--alle", action="store_true", help="nicht auf die gemeinsame Folgenmenge von A, C, D beschränken")
     args = ap.parse_args()
     b = bestand.lade(endtest=args.endtest)
     folgen = [f for h in HERKUENFTE for f in b[h]]
@@ -98,6 +99,12 @@ def main():
     Cv = {v: lade_vorhersage(f"C-{v}") for v in ("real", "real+syn", "syn", "real+syn-gross")}
     Dv = {v: lade_vorhersage(f"D-{v}") for v in ("bibliothek", "individuell")}
     Cp, Dp = Cv.get(args.c) or {}, Dv.get(args.d) or {}
+    # Identische Daten: nur Folgen, für die A, das gewählte C und das gewählte D vorliegen.
+    vorher = len(folgen)
+    if not args.alle and Cp and Dp:
+        folgen = [f for f in folgen if f.A is not None and f.id in Cp and f.id in Dp]
+    gemeinsam = {"vorher": vorher, "nachher": len(folgen), "c": args.c, "d": args.d,
+                 "eingeschraenkt": bool(not args.alle and Cp and Dp)}
 
     verfahren = {"A": {}, "E": {}}
     for v, pr in Cv.items():
@@ -176,7 +183,7 @@ def main():
         stufen[f.herkunft][s][1] += int(verfahren["E"][f.id] == f.referenz)
 
     # --- Kennzahlen je Herkunft und Gruppe; Baselines je Falte ---
-    erg = {"paritaet_A": paritaet, "fehlend_ohne_R13P": b["fehlend"], "herkunft": {}, "laufzeit": {}, "konfidenz": konf,
+    erg = {"paritaet_A": paritaet, "gemeinsame_folgen": gemeinsam, "fehlend_ohne_R13P": b["fehlend"], "herkunft": {}, "laufzeit": {}, "konfidenz": konf,
            "konfidenz_gewichte_je_falte": gewichte, "stufen": stufen,
            "C_falten": {v: (pr.get("__meta__") or {}).get("falten") for v, pr in Cv.items() if pr},
            "D_falten": {v: (pr.get("__meta__") or {}).get("falten") for v, pr in Dv.items() if pr}}
@@ -223,7 +230,8 @@ def main():
             erg["laufzeit"][k] = {"ms_je_s_video_median": float(np.median(ms / np.maximum(s, 1e-6))), "folgen": len(l)}
     # Kategorie-Auswertung realer Clips (Datensatzlabel nur zur Gruppierung)
     kat = {}
-    for f in b["real"]:
+    ids_gem = {f.id for f in folgen}
+    for f in (f for f in b["real"] if f.id in ids_gem):
         c = next((c for c in b["clips"] if c.id == f.id), None)
         k = c.kategorie if c else "?"
         for v, pred in verfahren.items():
@@ -274,7 +282,9 @@ def main():
                         "Zeitbereiche, in denen die Verfahren A, C, D verschieden zählen; Eingabe für die Fehleranalyse (R13-V). Herkunft automatisch Mehrmodell, nicht geprüft.",
                         "folgen": abweichungen})
     # Markdown (nur aggregiert)
-    md = [f"Parität A (Regelbrücke vs. R13-P) auf realen Clips: {paritaet['gleich']}/{paritaet['clips']} gleiche Zählung.\n"]
+    md = [f"Parität A (Regelbrücke vs. R13-P) auf realen Clips: {paritaet['gleich']}/{paritaet['clips']} gleiche Zählung.\n",
+          f"Gemeinsame Folgenmenge (A, C:{args.c}, D:{args.d}): {gemeinsam['nachher']} von {gemeinsam['vorher']}"
+          f"{'' if gemeinsam['eingeschraenkt'] else ' (nicht eingeschränkt)'}.\n"]
     for h, blk in erg["herkunft"].items():
         md.append(f"\n### {h} ({blk['folgen']} Folgen, Gruppen: {', '.join(blk['personen'])})\n")
         zeilen = []
