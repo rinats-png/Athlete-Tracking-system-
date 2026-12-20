@@ -16,9 +16,9 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 | R12.3 | Negativprüfung, Verwechslungsmatrix | 1 | gestartet | `verwechslungsmatrix.json`, `validierung.md` |
 | R12.4 | Skelett- und Gelenkerkennung | 1 | Stufe 3 erledigt (`src/domain/skeleton`, 83 Fälle); Anbindung an pose.ts bei R12.5 | `kamera-architektur.md` |
 | R12.5 + R12.17 | Kameramodus, Echtgeräte-Prüfmodus | 1 | gestartet | `kamera-architektur.md`, `echtgeraete-pruefmodus.md` |
-| R12.6 + R12.7 | Biomechanik, Kalibrierung | 2 | bereit (R12.2 und R12.4 da) | `biomechanik.md`, `kalibrierung.md` |
-| R12.8 | Technikfeedback | 2 | bereit (R12.2 und R12.4 da) | `technikfeedback.md` |
-| R12.9 | Bewegungsdaten | 2 | bereit (R12.2 da); nimmt die Sprungspeicherung aus R12.12 mit | `bewegungsdaten.md` |
+| R12.6 + R12.7 | Biomechanik, Kalibrierung | 2 | gestartet (Basis ba17d74) | `biomechanik.md`, `kalibrierung.md` |
+| R12.8 | Technikfeedback | 2 | gestartet (Basis ba17d74) | `technikfeedback.md` |
+| R12.9 | Bewegungsdaten | 2 | gestartet (Basis ba17d74); Schema v49, nimmt Sprung und Kalibrierung mit | `bewegungsdaten.md` |
 | R12.10 | Laufanalyse | 1 | gestartet | `laufanalyse.md` |
 | R12.11 | Hantelanalyse, VBT | 1 | gestartet | `hantelanalyse.md` |
 | R12.12 | Sprungdiagnostik | 1 | Stufe 3 erledigt, nur Vorschau (`/plan/sprung`); M25 0→4 | `sprungdiagnostik.md` |
@@ -115,3 +115,7 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
   `bewegungsmodelle.md` benannt. Drei Pflichtmerkmale würden Bestandsprüffälle ändern und brauchen eine Entscheidung.
   Eine Erwartung wurde angepasst: Der Step-up zählt nicht mehr generisch als Kniebeuge (`toBeNull`), weil die generische
   Regel abgeschafft ist.
+- Welle 2 gestartet. Gemeinsamer Vertrag zuerst festgelegt (`src/domain/biomech/types.ts`, ba17d74): Messwert je
+  Wiederholung mit Unsicherheit und Qualität (`FeatureValue`, `RepFeatures`), beobachtete Abweichung gegen eine eigene
+  Referenz (`Observation`), Kalibrierungsformat (`CalibrationRecordV1`). Nur R12.9 ändert `schema.ts`; Kalibrierung
+  und Feedback halten bis zur Zusammenführung nur im Speicher, die Verdrahtung macht der Koordinator.

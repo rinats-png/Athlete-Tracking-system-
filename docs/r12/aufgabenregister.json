@@ -295,8 +295,8 @@
         "docs/r12/kalibrierung.md"
       ],
       "quelle": [],
-      "stand": "offen",
-      "basis": null,
+      "stand": "gestartet",
+      "basis": "ba17d74",
       "zweig": null,
       "commits": []
     },
@@ -311,8 +311,8 @@
         "docs/r12/technikfeedback.md"
       ],
       "quelle": [],
-      "stand": "offen",
-      "basis": null,
+      "stand": "gestartet",
+      "basis": "ba17d74",
       "zweig": null,
       "commits": []
     },
@@ -328,8 +328,8 @@
         "docs/r12/bewegungsdaten.md"
       ],
       "quelle": [],
-      "stand": "offen",
-      "basis": null,
+      "stand": "gestartet",
+      "basis": "ba17d74",
       "zweig": null,
       "commits": []
     },
