@@ -168,4 +168,7 @@ export function buildMetric<T = number>(
  * `derive` des Testkatalogs so ändert, dass derselbe Rohwert eine andere
  * Kennzahl ergibt. Neue Kennzahlen ohne Änderung bestehender erhöhen nicht.
  */
-export const DERIVE_VERSION = '2026.09.1'
+// 2026.12.1 (R11.4): Shuttle-Run nach Léger 1988 (Geschwindigkeit, Alter ab
+// 18 fest, ohne Alter kein Wert), Cooper unter 505 m kein Wert, Sinclair nur
+// für Tests, die ihn ausweisen.
+export const DERIVE_VERSION = '2026.12.1'

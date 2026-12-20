@@ -546,7 +546,15 @@
     "f0_n_per_kg": "Maximalkraft F0",
     "v0_m_s": "Maximalgeschwindigkeit v0",
     "pmax_w_per_kg_fv": "Maximalleistung Pmax (FV-Profil)",
-    "asymmetryPercent": "Seitenunterschied"
+    "asymmetryPercent": "Seitenunterschied",
+    "typical_error_percent": "Typischer Messfehler",
+    "load_monotony": "Monotonie und Strain",
+    "acute_chronic_ratio": "Akut-chronisches Lastverhältnis",
+    "run_volume_jump": "Sprung im Laufumfang",
+    "run_taper_projection": "Formprognose im Tapering",
+    "lactate_threshold_4mmol": "Laktatschwelle 4 mmol/l",
+    "readiness_band": "Bereitschaft gegen das eigene Band",
+    "e1rm_block_compare": "e1RM-Blockvergleich"
   },
   "categoriesShort": {
     "endurance": "Ausdauer",

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import {
   beepTestSpeedKmh,
@@ -285,6 +286,16 @@ test.describe('Regel 11: Trainingsregeln nur mit Quelle und Prüfung ohne Vorsch
     expect(libraryPlanUsable(plan(['C']), rules, 'live')).toBe(false)
     expect(libraryPlanUsable(plan(['A']), rules, 'live')).toBe(true)
     expect(libraryPlanUsable(plan(['A']), rules, 'off')).toBe(false)
+  })
+
+  test('jede Stelle, die Bibliothekspläne zur Auswahl anbietet, nutzt dieselbe Sperre', () => {
+    // Bibliothek, Freies Training und Suche: über jeden dieser Wege liesse
+    // sich sonst eine Einheit aus einem ungeprüften Plan starten (R11.13).
+    for (const file of ['src/features/library/ProgramLibraryScreen.tsx', 'src/features/library/ProgramDetailScreen.tsx', 'src/features/plan/FreeTraining.tsx', 'src/features/search/SearchScreen.tsx']) {
+      const src = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')
+      expect(src, file).toContain('libraryPlanUsable(')
+      expect(src, `${file}: keine ungefilterte Liste`).not.toMatch(/index\.plans\.map\(/)
+    }
   })
 })
 

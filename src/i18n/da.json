@@ -546,7 +546,15 @@
     "f0_n_per_kg": "Maksimal kraft F0",
     "v0_m_s": "Maksimal hastighed v0",
     "pmax_w_per_kg_fv": "Maksimal effekt Pmax (FV-profil)",
-    "asymmetryPercent": "Sideforskel"
+    "asymmetryPercent": "Sideforskel",
+    "typical_error_percent": "Typisk målefejl",
+    "load_monotony": "Monotoni og strain",
+    "acute_chronic_ratio": "Akut-kronisk belastningsratio",
+    "run_volume_jump": "Spring i løbemængde",
+    "run_taper_projection": "Formprognose ved nedtrapning",
+    "lactate_threshold_4mmol": "Laktattærskel 4 mmol/l",
+    "readiness_band": "Parathed i forhold til dit eget spænd",
+    "e1rm_block_compare": "e1RM-blokammenligning"
   },
   "categoriesShort": {
     "endurance": "Udholdenhed",

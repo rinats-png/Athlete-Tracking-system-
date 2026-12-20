@@ -13,7 +13,7 @@ import { DISCIPLINES } from '@/data/sportProfiles'
 import { TRAINING_FOCI, type TrainingFocus } from '@/data/searchFocus'
 import { testThumbImage } from '@/data/testImages'
 import { exerciseThumbImage, goalImage, intentImage } from '@/data/visuals'
-import { INTENT_OF_TEMPLATE, librarySession } from '@/domain/library'
+import { INTENT_OF_TEMPLATE, libraryPlanUsable, librarySession } from '@/domain/library'
 import { planMode } from '@/domain/planMode'
 import { exerciseDocs, focusFit, groupHits, planDocs, searchAll, sessionDocs, sportDocs, sportFocusRoles, testDocs, type SearchDoc, type SearchKind } from '@/domain/search'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -76,7 +76,10 @@ export function SearchScreen() {
   const library = useMemo(() => {
     if (!planOn || !index || !exercises) return []
     const w = weeks ?? {}
-    return [...sessionDocs(index.plans, w, exercises, DISCIPLINES), ...planDocs(index.plans, w, DISCIPLINES), ...exerciseDocs(exercises)]
+    // Regel 11: dieselbe Sperre wie in der Bibliothek — kein Treffer auf
+    // einen Plan oder eine Einheit, die im aktuellen Modus nicht nutzbar ist.
+    const plans = index.plans.filter((p) => libraryPlanUsable(p, index.methodRules, planMode(import.meta.env?.VITE_TRAINING_PLAN)))
+    return [...sessionDocs(plans, w, exercises, DISCIPLINES), ...planDocs(plans, w, DISCIPLINES), ...exerciseDocs(exercises)]
   }, [planOn, index, exercises, weeks])
   const groups = useMemo(() => groupHits(searchAll([...library, ...base], query, chip ? [chip] : [])), [library, base, query, chip])
   const active = query.trim() !== '' || chip != null

@@ -546,7 +546,15 @@
     "f0_n_per_kg": "Maximale kracht F0",
     "v0_m_s": "Maximale snelheid v0",
     "pmax_w_per_kg_fv": "Maximaal vermogen Pmax (FV-profiel)",
-    "asymmetryPercent": "Verschil links-rechts"
+    "asymmetryPercent": "Verschil links-rechts",
+    "typical_error_percent": "Typische meetfout",
+    "load_monotony": "Monotonie en strain",
+    "acute_chronic_ratio": "Acuut-chronische belastingsratio",
+    "run_volume_jump": "Sprong in loopvolume",
+    "run_taper_projection": "Vormprognose bij tapering",
+    "lactate_threshold_4mmol": "Lactaatdrempel 4 mmol/l",
+    "readiness_band": "Paraatheid ten opzichte van je eigen bandbreedte",
+    "e1rm_block_compare": "e1RM-blokvergelijking"
   },
   "categoriesShort": {
     "endurance": "Uithouding",

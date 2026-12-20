@@ -62,6 +62,14 @@ Vorher/Nachher: `design/redesign/r11/ux/vorher-nachher/`
   - Links im Fließtext der Rechtsseiten und Quellen
   - die Muskelkarte: Die Balkenliste direkt darüber zeigt dieselben Werte und ist bedienbar
   - Die Abtastung zählt diese Fälle seit dieser Runde richtig.
+  - Neuabtastung in R11.13 mit dieser Zählung: 82 Meldungen statt 119. Keine Konsolenmeldung mehr.
+  - Übrig sind Quellenangaben in Listen (Ernährung, Fuel) und Eingabefelder mit 15–19 px Höhe auf
+    /cockpit, /ernaehrung, /fuel, /profil, /tagebuch, /gesundheit und /verlauf/erinnerungen.
+  - Stichprobe bei 320 px mit Demodaten, nach vollständigem Laden: Auf /profil, /tagebuch, /fuel
+    und /cockpit liegt kein Eingabefeld unter 24 px. Kästchen sitzen in Labels mit 44–102 px Höhe.
+  - Die Feldmeldungen entstehen vermutlich, weil die Abtastung schon nach `domcontentloaded` misst.
+    Das ist nicht belegt und bleibt als kleiner Restpunkt offen. Zu klären ist, ob die Abtastung
+    zu früh misst; das betrifft das Prüfwerkzeug, nicht die App.
 
 ## 4. Erfassen im Training
 

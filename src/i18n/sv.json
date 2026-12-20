@@ -546,7 +546,15 @@
     "f0_n_per_kg": "Maximal kraft F0",
     "v0_m_s": "Maximal hastighet v0",
     "pmax_w_per_kg_fv": "Maximal effekt Pmax (FV-profil)",
-    "asymmetryPercent": "Sidoskillnad"
+    "asymmetryPercent": "Sidoskillnad",
+    "typical_error_percent": "Typiskt mätfel",
+    "load_monotony": "Monotoni och strain",
+    "acute_chronic_ratio": "Akut-kronisk belastningskvot",
+    "run_volume_jump": "Språng i löpvolym",
+    "run_taper_projection": "Formprognos vid nedtrappning",
+    "lactate_threshold_4mmol": "Laktattröskel 4 mmol/l",
+    "readiness_band": "Beredskap mot ditt eget spann",
+    "e1rm_block_compare": "e1RM-blockjämförelse"
   },
   "categoriesShort": {
     "endurance": "Uthållighet",

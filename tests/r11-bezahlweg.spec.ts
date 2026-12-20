@@ -341,6 +341,16 @@ test.describe('M-07: Webhook (Server, ohne Netz)', () => {
     expect(s).toMatch(/if \(!fresh\.ok\) \{[\s\S]*?return reply\(\{ error: 'stripe_unavailable' \}, 500\)/)
     expect(s).toContain('mayTakeOverRow(occupant, plan.subscriptionId)')
   })
+
+  test('nach einer Kontolöschung: «Abo beendet» ohne Zeile legt nichts an und löst keine Wiederholungen aus', () => {
+    const s = src('stripe-webhook')
+    // Beendet und keine Zeile getroffen: 200, kein Upsert (sonst Fremdschlüssel → 500 → Stripe wiederholt tagelang).
+    const noRow = s.indexOf("if ((updated?.length ?? 0) === 0 && plan.deleted) return reply({ ok: true, ignored: 'no_row' }, 200)")
+    expect(noRow, 'Sonderfall beendetes Abo ohne Zeile').toBeGreaterThan(0)
+    expect(noRow, 'vor dem Upsert des Abo-Zweigs').toBeLessThan(s.lastIndexOf(".upsert("))
+    // Nutzer gelöscht (Fremdschlüssel 23503): bestätigt, nicht 500.
+    expect(s).toMatch(/upsertError\?\.code === '23503'\) return reply\(\{ ok: true, ignored: 'unknown_user' \}, 200\)/)
+  })
 })
 
 // =============================================================================

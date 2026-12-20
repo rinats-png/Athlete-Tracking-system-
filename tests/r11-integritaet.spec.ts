@@ -473,6 +473,65 @@ test.describe('Zwei Tabs', () => {
     expect(await other.evaluate((k) => localStorage.getItem(k), DATA)).toBeNull()
     await expect(other.getByText('3.200 m')).toHaveCount(0)
   })
+
+  test('ein Tab löscht alles: die zurückgehaltene Zweitschrift des anderen bringt nichts zurück', async ({ page, context }) => {
+    // Uhr unter Kontrolle: so bleibt die zweite Sicherung von Tab 1
+    // zurückgehalten (Drosselung 1,5 s), bis der andere Tab gelöscht hat.
+    await page.clock.install({ time: new Date('2026-12-01T10:00:00') })
+    await openGuest(page)
+    await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    const other = await context.newPage()
+    await other.route('**fonts.g**', (r) => r.abort())
+    await other.goto('/favicon.svg')
+    const name = page.getByLabel('Vorname')
+    await expect(name).toBeVisible()
+    await page.clock.pauseAt(new Date('2026-12-01T11:00:00'))
+    // Erste Änderung: sofort gesichert. Zweite, in derselben (angehaltenen)
+    // Sekunde: zurückgehalten, bis die Drosselung abläuft.
+    await name.fill('Ada')
+    await name.fill('Grace')
+    expect(await page.evaluate((k) => localStorage.getItem(k), DATA)).toContain('Grace')
+    await page.waitForTimeout(300)
+
+    // Tab 2 löscht alles: Gerätespeicher und Zweitschrift (wie «alles löschen»).
+    await other.evaluate(async (k) => {
+      localStorage.removeItem(k)
+      await new Promise<void>((res) => {
+        const open = indexedDB.open('kydon')
+        open.onsuccess = () => {
+          try {
+            const tx = open.result.transaction('snapshots', 'readwrite')
+            tx.objectStore('snapshots').clear()
+            tx.oncomplete = tx.onerror = () => res()
+          } catch {
+            res()
+          }
+        }
+        open.onerror = () => res()
+      })
+    }, DATA)
+
+    // Jetzt läuft die Drosselung in Tab 1 ab.
+    await page.clock.runFor(5000)
+    await page.waitForTimeout(300)
+    const snapshot = await other.evaluate(
+      () =>
+        new Promise<string>((resolve) => {
+          const open = indexedDB.open('kydon')
+          open.onsuccess = () => {
+            try {
+              const get = open.result.transaction('snapshots', 'readonly').objectStore('snapshots').get('current')
+              get.onsuccess = () => resolve(JSON.stringify(get.result ?? null))
+              get.onerror = () => resolve('')
+            } catch {
+              resolve('')
+            }
+          }
+          open.onerror = () => resolve('')
+        }),
+    )
+    expect(snapshot, 'kein gelöschter Stand in der Zweitschrift').not.toContain('Grace')
+  })
 })
 
 // =============================================================================

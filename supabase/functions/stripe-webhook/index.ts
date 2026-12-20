@@ -126,6 +126,12 @@ Deno.serve(async (req: Request) => {
     console.error('stripe-webhook: update', error.message)
     return reply({ error: 'write_failed' }, 500)
   }
+  // Ein beendetes Abo, zu dem es keine Zeile gibt, schaltet nichts frei —
+  // nichts anzulegen. Der häufigste Fall: das Konto wurde gelöscht
+  // (delete-account beendet das Abo und löscht danach den Nutzer). Ein
+  // Upsert scheiterte dann am Fremdschlüssel, die Antwort wäre 500 und
+  // Stripe wiederholte das Ereignis tagelang (R11.13).
+  if ((updated?.length ?? 0) === 0 && plan.deleted) return reply({ ok: true, ignored: 'no_row' }, 200)
   if ((updated?.length ?? 0) === 0 && userId && product) {
     const { data: occupant } = await admin.from('entitlements').select('status, stripe_subscription_id').eq('user_id', userId).eq('product', product).maybeSingle()
     if (!mayTakeOverRow(occupant, plan.subscriptionId)) return reply({ ok: true, ignored: 'superseded' }, 200)
@@ -133,6 +139,9 @@ Deno.serve(async (req: Request) => {
       { user_id: userId, product, source: 'stripe', stripe_subscription_id: plan.subscriptionId, stripe_customer_id: customer, ...patch },
       { onConflict: 'user_id,product' },
     )
+    // Fremdschlüssel verletzt: den Nutzer gibt es nicht mehr (Konto
+    // gelöscht). Kein Grund für Wiederholungen.
+    if (upsertError?.code === '23503') return reply({ ok: true, ignored: 'unknown_user' }, 200)
     if (upsertError) {
       console.error('stripe-webhook: upsert', upsertError.message)
       return reply({ error: 'write_failed' }, 500)

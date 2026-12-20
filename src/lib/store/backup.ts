@@ -242,8 +242,12 @@ export function isBackupNewer(): boolean {
   }
 }
 
-/** Zurückgehaltenen Stand verwerfen — vor dem Löschen der Zweitschrift. */
-function dropPendingBackup(): void {
+/**
+ * Zurückgehaltenen Stand verwerfen — vor dem Löschen der Zweitschrift, und
+ * wenn ein anderer Tab alles gelöscht hat (sonst schriebe der Zeitgeber
+ * dieses Tabs den gelöschten Bestand zurück in die Zweitschrift).
+ */
+export function dropPendingBackup(): void {
   if (backupTimer != null) clearTimeout(backupTimer)
   backupTimer = null
   pendingBackup = null

@@ -1,6 +1,6 @@
 import { DERIVE_VERSION } from '@/domain/metricContract'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { backupNow, clearBackup, clearBackupNewer, isBackupNewer, markBackupNewer, recoverFromBackup, scheduleBackup } from './backup'
+import { backupNow, clearBackup, clearBackupNewer, dropPendingBackup, isBackupNewer, markBackupNewer, recoverFromBackup, scheduleBackup } from './backup'
 import { backupReminder, type BackupReminder } from '@/domain/backupReminder'
 import { buildDemoData, repairDemoTexts } from '@/data/demoSeed'
 import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
@@ -504,7 +504,9 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       }
       if (event.newValue == null) {
         // Ein anderer Tab hat alles gelöscht (Zurücksetzen, Gerät leeren):
-        // nichts davon darf dieser Tab beim nächsten Schreiben zurückbringen.
+        // nichts davon darf dieser Tab beim nächsten Schreiben zurückbringen —
+        // auch nicht über seine noch zurückgehaltene Zweitschrift (R11.13).
+        dropPendingBackup()
         const fresh = emptyData()
         storeRef.current = fresh
         setStore(fresh)

@@ -24,7 +24,7 @@
  * Rein: kein React, kein Speicher, keine Uhr.
  */
 import { judgeChange, typicalErrorOfSeries, type ChangeJudgement } from '@/domain/change'
-import { E1RM_RELIABLE_MAX_REPS, e1rm, isWorkSet } from '@/domain/training'
+import { e1rm, e1rmReliable, isWorkSet } from '@/domain/training'
 import type { SetLogEntry } from '@/domain/setLog'
 import type { StoredWorkout } from '@/lib/store/localStore'
 
@@ -64,7 +64,8 @@ const workoutKey = (e: StoredWorkout['exercises'][number]) => (e.exerciseKey && 
 
 /** Wert einer Übung in einer Einheit: bester e1RM (mit Gewicht) oder Wiederholungen gesamt. */
 function valueOf(sets: { weightKg: number | null; reps: number | null; rir: number | null }[]): { metric: SummaryMetric; value: number } | null {
-  const loaded = sets.filter((s) => s.weightKg != null && s.weightKg > 0 && s.reps != null && s.reps >= 1 && s.reps <= E1RM_RELIABLE_MAX_REPS)
+  // Dieselbe Grenze wie Trainingslog und Bestwerte: Wdh + RIR ≤ 10 (R11.4).
+  const loaded = sets.filter((s) => s.weightKg != null && s.weightKg > 0 && s.reps != null && e1rmReliable(s))
   if (loaded.length > 0) {
     const best = Math.max(...loaded.map((s) => e1rm({ weightKg: s.weightKg as number, reps: s.reps as number, rir: s.rir })))
     return { metric: 'e1rm', value: Math.round(best * 10) / 10 }

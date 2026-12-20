@@ -82,5 +82,8 @@ test.describe('Schema 27', () => {
 
   test('die Fassung der Ableitungen ist gesetzt', () => {
     expect(DERIVE_VERSION).toMatch(/^\d{4}\.\d{2}\.\d+$/)
+    // Die Formeln aus R11.4 (Shuttle-Run, Cooper, Sinclair) ergeben aus demselben
+    // Rohwert andere Kennzahlen — die Fassung muss das am Ergebnis belegen.
+    expect(DERIVE_VERSION > '2026.09.1').toBe(true)
   })
 })

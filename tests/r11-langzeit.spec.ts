@@ -762,6 +762,18 @@ test.describe('R11.5 Langzeitsimulation: Trainingslog', () => {
     expect(summary.volumeKg).toBe(workoutVolume(workout))
     expect(summary.sets).toBe(workoutSetCount(workout))
   })
+
+  test('Zusammenfassung und Trainingslog: dieselbe e1RM-Grenze (Wdh + RIR ≤ 10)', () => {
+    const legacyOf = () => 'squat'
+    const set = (n: number, reps: number, weightKg: number, rir: number) => ({ part: 0, exerciseId: 'EX_STR_BAR_001_KNIEBEUGE', name: 'Kniebeuge', set: n, reps, weightKg, rir, rpe: null, durationS: null, distanceM: null })
+    // 100 kg × 8 bei RIR 4: Anstrengung 12, ausserhalb des belegten Bereichs —
+    // kein e1RM von 140 kg. Es zählt der Satz mit 90 kg × 6 bei RIR 2 (8).
+    const summary = summarizeSession([set(1, 8, 100, 4), set(2, 6, 90, 2)], [], legacyOf)
+    expect(summary.exercises[0].metric).toBe('e1rm')
+    expect(summary.exercises[0].value).toBe(Math.round(e1rm({ weightKg: 90, reps: 6, rir: 2 }) * 10) / 10)
+    // Nur Sätze ausserhalb: kein e1RM, sondern Wiederholungen.
+    expect(summarizeSession([set(1, 8, 100, 4)], [], legacyOf).exercises[0].metric).toBe('reps')
+  })
 })
 
 test.describe('R11.5 Langzeitsimulation: Tagebuch, Last, Körpergewicht', () => {

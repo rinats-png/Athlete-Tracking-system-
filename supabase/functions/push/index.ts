@@ -136,7 +136,6 @@ async function countSince(db: Db, sender: string, kind: PushKind, hours: number,
   return count ?? 0
 }
 
-// @ts-expect-error — Deno-Laufzeit.
 /**
  * Cron-Geheimnis prüfen, ohne früh abzubrechen (R11.10, S-08): `!==` endet beim ersten
  * abweichenden Zeichen, die Laufzeit verriete so Stück für Stück das Geheimnis. Ein leeres
@@ -151,6 +150,7 @@ function sameSecret(given: string, expected: string | null | undefined): boolean
   return diff === 0
 }
 
+// @ts-expect-error — Deno-Laufzeit.
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsFor(req) })
   if (req.method !== 'POST') return reply(req, 405)

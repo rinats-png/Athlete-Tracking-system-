@@ -9,7 +9,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { readActiveWorkout } from '@/lib/activeWorkout'
 import { planMode } from '@/domain/planMode'
-import { librarySession } from '@/domain/library'
+import { libraryPlanUsable, librarySession } from '@/domain/library'
 import { canStartCustom, customSession, MAX_FREE_EXERCISES, type FreePick } from '@/domain/freeSession'
 import type { SetLogEntry } from '@/domain/setLog'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
@@ -56,7 +56,11 @@ export function FreeCatalogScreen() {
   const [planId, setPlanId] = useState<string | null>(null)
   const [week, setWeek] = useState(1)
   const weeks = usePlanWeeks(planId ?? undefined)
-  const plan = index?.plans.find((p) => p.plan_id === planId) ?? null
+  // Regel 11: nur Pläne, die im aktuellen Modus nutzbar sind — dieselbe
+  // Sperre wie in der Bibliothek, sonst liesse sich hier eine Einheit aus
+  // einem ungeprüften Plan starten.
+  const plans = useMemo(() => (index ? index.plans.filter((p) => libraryPlanUsable(p, index.methodRules, planMode(import.meta.env?.VITE_TRAINING_PLAN))) : []), [index])
+  const plan = plans.find((p) => p.plan_id === planId) ?? null
 
   if (off()) return <EmptyState title={t('plan.title')} body={t('plan.off')} />
   if (!index || !exercises) return <p className="text-[14px] text-ink-secondary" data-testid="lib-loading">{t('lib.loading')}</p>
@@ -74,7 +78,7 @@ export function FreeCatalogScreen() {
       <UnreviewedBanner />
       {!plan ? (
         <ul className="divide-y divide-line border-y border-line">
-          {index.plans.map((p) => (
+          {plans.map((p) => (
             <li key={p.plan_id}>
               <button type="button" onClick={() => { setPlanId(p.plan_id); setWeek(1) }} data-testid={`free-plan-${p.plan_id}`} className="flex min-h-16 w-full items-center gap-3 py-3 text-left">
                 <Thumb src={goalImage(p.goal)} />

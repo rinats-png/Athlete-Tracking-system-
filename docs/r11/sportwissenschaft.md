@@ -298,7 +298,8 @@ richtig.
 - **Vorher:** feste 5 % gegenüber der Vormessung (C, ohne Quelle, Verstoss
   gegen Regel 7).
 - **Jetzt:** `flagsFor`, `largestRegression` und die Färbung in
-  `AnalysisScreen` folgen `changeReport` bzw. `changeBeyondError`.
+  `AnalysisScreen` folgen `changeReport` bzw. `typicalErrorPercent × DETECTION_FACTOR`
+  (`changeBeyondError` wurde nach der Zusammenführung als ungenutzt entfernt, R11.13).
 - **Eingaben:** alle Messungen desselben Tests, richtungsbereinigt.
 - **Grenzfälle:** weniger als 4 Messungen oder Vormessung 0 ergeben keine
   Bewertung. Die Bestleistung bleibt als Tatsache stehen.
@@ -520,7 +521,7 @@ Zusammenführen in `kydon-redesign` (Merge `9f6d494`) habe ich jeden Befund am a
 - **Regel 7, Analysetabellen (`AnalysisScreen.tsx`):** Im aktuellen Stand erfüllt. Die Tabellen färben nur,
   wenn die Veränderung über `typicalErrorPercent × DETECTION_FACTOR` liegt; ohne bekannten Messfehler steht
   dort «keine Aussage». Den Konflikt habe ich zugunsten des aktuellen Codes gelöst; die
-  `changeBeyondError`-Variante wurde dort nicht übernommen.
+  `changeBeyondError`-Variante wurde dort nicht übernommen (in R11.13 als toter Code entfernt).
 - **Regel 7, `flags.ts` (feste 5 %):** Im aktuellen Stand war die Regel noch verletzt. Die Korrektur aus
   diesem Paket ist übernommen.
 - **Trendwort «verbessert/verschlechtert» (`analytics.ts`):** Im aktuellen Stand schon erfüllt. `trendFor`
