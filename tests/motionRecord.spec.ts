@@ -19,6 +19,9 @@ import {
   motionOverview,
   motionTrend,
   MOTION_ALGO_VERSION,
+  PAST_SETS_MAX,
+  pastSetsFromWorkouts,
+  toPastSets,
   MOTION_DETAILED_SETS,
   MOTION_FEATURE_MAX,
   MOTION_REP_DETAIL_MAX,
@@ -36,6 +39,7 @@ import { barPathEntry, type BarPathResult } from '../src/domain/barPath'
 import { gaitEntry, type GaitReport } from '../src/domain/gait'
 import type { GaitProfile } from '../src/domain/gaitProfile'
 import { emptyData, parseStoredData } from '../src/lib/store/schema'
+import { compareWithHistory, currentSetMeans } from '../src/domain/feedback/history'
 import type { StoredWorkout } from '../src/lib/store/localStore'
 
 /**
@@ -445,6 +449,64 @@ test.describe('Bewegungsdaten: langfristig, nur gegen den Messfehler', () => {
     expect(rows[0].duration.latest!.value).toBeCloseTo(2, 1)
     expect(rows[0].cvDuration.latest).not.toBeNull()
     expect(motionOverview([mkWorkout('p', '2026-12-01', [{}])])).toEqual([])
+  })
+})
+
+test.describe('Bewegungsdaten: frühere Sätze für das Feedback (R12.8)', () => {
+  test('toPastSets: gleiche Regel und Messung, neueste zuerst, begrenzt; je Wiederholung wie der laufende Satz gerechnet', () => {
+    // Echte Zählung (künstliche Kniebeuge) → gespeicherte Zusammenfassung → PastSet.
+    const st = squatSet([0.8, 0.9, 1.0, 1.1, 1.2])
+    const live = counterSummary(st)
+    const stored = fromCounterSummary(live, extras(st, { id: 'p0', at: '2026-12-01T10:00:00.000Z' }))
+    const [past] = toPastSets([stored], 'back_squat')
+    expect(past).toMatchObject({ date: '2026-12-01T10:00:00.000Z', ruleId: 'back_squat', unit: 'deg', view: 'side' })
+    expect(past.reps).toHaveLength(live.reps.length)
+    // Satzmittel aus den gespeicherten Zeilen = Satzmittel des laufenden Satzes (bis auf die Rundung).
+    const now = currentSetMeans(live.reps)
+    const mean = (xs: (number | null)[]) => xs.filter((x): x is number => x != null).reduce((a, b, _, all) => a + b / all.length, 0)
+    expect(mean(past.reps.map((r) => r.durationS))).toBeCloseTo(now.duration.value!, 1)
+    expect(mean(past.reps.map((r) => r.rom))).toBeCloseTo(now.rom.value!, 1)
+    expect(mean(past.reps.map((r) => r.speed))).toBeCloseTo(now.speed.value!, 0)
+
+    // Auswahl: andere Regel, andere Zählfassung, anderes Modell, verdichtet, doppelt, zu spät — alles fällt heraus.
+    const at = (k: number) => `2026-11-${String(10 + k).padStart(2, '0')}T10:00:00.000Z`
+    const many = Array.from({ length: 15 }, (_, k) => summaryWith(`s${k}`, at(k), repsWith(120 + k)))
+    const noise = [
+      summaryWith('other-rule', at(20), repsWith(120), { rule: 'front_squat' }),
+      summaryWith('old-algo', at(20), repsWith(120), { algo: '0.9.0' }),
+      summaryWith('other-model', at(20), repsWith(120), { model: 'pose_landmarker_full/0000000' }),
+      { ...summaryWith('compact', at(20), repsWith(120)), reps: [], cmp: true as const },
+      many[3],
+    ]
+    const list = toPastSets([...many, ...noise], 'back_squat')
+    expect(list).toHaveLength(PAST_SETS_MAX)
+    expect(list[0].date).toBe(at(14))
+    expect(list.map((p) => p.date)).toEqual([...list.map((p) => p.date)].sort().reverse())
+    expect(toPastSets(many, 'back_squat', { limit: 3, before: at(10) }).map((p) => p.date)).toEqual([at(9), at(8), at(7)])
+    expect(toPastSets(noise, 'back_squat', { algo: '0.9.0' }).map((p) => p.date)).toEqual([at(20)])
+
+    // Unsichere Wiederholung (Sichtbarkeit unter der Mindestqualität) fehlt; Lücke: Dauer und Tempo null, Umfang bleibt.
+    const reps = repsWith(120, 4)
+    reps[0] = { ...reps[0], assessment: { ...reps[0].assessment!, quality: { ...reps[0].assessment!.quality, visibility: 0.4 } } }
+    reps[1] = { ...reps[1], timed: false }
+    const [mixed] = toPastSets([summaryWith('mix', at(1), reps)], 'back_squat')
+    expect(mixed.reps).toHaveLength(3)
+    expect(mixed.reps[0]).toEqual({ durationS: null, rom: 120.4, speed: null })
+
+    // Aus dem Trainingslog: Aufwärmsätze zählen nicht.
+    const w = [mkWorkout('w1', '2026-11-20', [{ motion: many[0], kind: 'warmup' }, { motion: many[1] }])]
+    expect(pastSetsFromWorkouts(w, 'back_squat').map((p) => p.date)).toEqual([at(1)])
+
+    // Durchgereicht an den Vergleich der Engine: Verlauf über vier Sätze, eingeordnet gegen den Messfehler.
+    const series = [0.8, 0.82, 0.79, 0.81].map((c, k) => {
+      const s = squatSet([c, c, c, c], { seed: 11 + k })
+      return fromCounterSummary(counterSummary(s), extras(s, { id: `h${k}`, at: `2026-12-0${k + 1}T10:00:00.000Z` }))
+    })
+    const cur = counterSummary(squatSet([0.8, 0.8, 0.8, 0.8], { seed: 31 }))
+    const cmp = compareWithHistory({ ruleId: 'back_squat', unit: 'deg', view: 'side', date: '2026-12-10T10:00:00.000Z', reps: cur.reps }, toPastSets(series, 'back_squat'))
+    expect(cmp.sets).toBe(4)
+    for (const line of cmp.lines) expect(['higher', 'lower', 'within_noise']).toContain(line.verdict)
+    expect(cmp.lines.find((l) => l.metric === 'rom')!.verdict).toBe('within_noise')
   })
 })
 

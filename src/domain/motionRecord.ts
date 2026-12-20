@@ -21,6 +21,8 @@
  * Abhängigkeit zu React, Netz oder Speicher; Zeitpunkte werden übergeben.
  */
 import { judgeChange, typicalErrorOfSeries } from '@/domain/change'
+import { MIN_OBSERVATION_QUALITY } from '@/domain/feedback/catalog'
+import type { PastSet } from '@/domain/feedback/history'
 import type { CameraVelocityLoss, CounterSummary, Rep } from '@/domain/repCounter'
 import type { BiomechView, CalibrationRecordV1, RepFeatures } from '@/domain/biomech/types'
 import type { BarPathResult } from '@/domain/barPath'
@@ -606,6 +608,69 @@ export function motionOverview(workouts: StoredWorkout[]): MotionRuleOverview[] 
       }
     })
 }
+
+// ---------------------------------------------------------------------------
+// Frühere Sätze für das Feedback nach dem Satz (R12.8)
+// ---------------------------------------------------------------------------
+
+/** Höchstens so viele frühere Sätze gehen in den Vergleich (neueste zuerst). */
+export const PAST_SETS_MAX = 12
+
+export interface PastSetOptions {
+  /** Nur Sätze vor diesem Zeitpunkt (ISO); Vorgabe: alle. */
+  before?: string
+  /** Höchstzahl; Vorgabe {@link PAST_SETS_MAX}. */
+  limit?: number
+  /**
+   * Nur Sätze derselben Messung: Zählfassung und Posenmodell. Vorgabe: die
+   * des Live-Zählers ({@link MOTION_ALGO_VERSION}, {@link POSE_MODEL_LIVE}),
+   * denn der laufende Satz ist immer mit ihnen gemessen.
+   */
+  algo?: string
+  model?: string | null
+}
+
+/**
+ * Gespeicherte Kamerasätze → `PastSet[]` für `compareWithHistory`
+ * (`domain/feedback/history.ts`): gleiche Regel, neueste zuerst, begrenzt.
+ *
+ * Je Wiederholung so wie der laufende Satz gerechnet wird
+ * (`currentSetMeans`): nur Wiederholungen mit Mindestqualität
+ * (`MIN_OBSERVATION_QUALITY` auf der gespeicherten, auf 0,01 gerundeten
+ * Sichtbarkeit); Dauer = erste + zweite Phase und Tempo nur mit belastbarer
+ * Zeit, sonst null. Sätze ohne Zeilen je Wiederholung (verdichtet, `cmp`)
+ * tragen keine Wiederholungen und fallen heraus — erfunden wird nichts.
+ * Doppelte Kennungen zählen einmal.
+ */
+export function toPastSets(sets: readonly MotionSetSummaryV1[], ruleId: string, opt: PastSetOptions = {}): PastSet[] {
+  const algo = opt.algo ?? MOTION_ALGO_VERSION
+  const model = opt.model === undefined ? POSE_MODEL_LIVE : opt.model
+  const limit = Math.max(0, opt.limit ?? PAST_SETS_MAX)
+  const seen = new Set<string>()
+  const out: PastSet[] = []
+  for (const m of sets) {
+    if (m.rule !== ruleId || m.algo !== algo || m.model !== model || seen.has(m.id)) continue
+    if (opt.before != null && !(m.at < opt.before)) continue
+    seen.add(m.id)
+    const reps = m.reps
+      .filter((r) => r.q != null && r.q.vis != null && r.q.vis >= MIN_OBSERVATION_QUALITY)
+      .map((r) => ({ durationS: r.p1 != null && r.p2 != null ? r2(r.p1 + r.p2) : null, rom: fin(r.rom) ? r.rom : null, speed: r.v }))
+    if (reps.length === 0) continue
+    const view = m.qual?.view === 'side' || m.qual?.view === 'front' ? m.qual.view : undefined
+    out.push({ date: m.at, ruleId: m.rule, unit: m.unit, ...(view ? { view } : {}), reps })
+  }
+  return out.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)).slice(0, limit)
+}
+
+/** Dasselbe aus dem Trainingslog; Aufwärmsätze zählen nicht (wie im Verlauf). */
+export const pastSetsFromWorkouts = (workouts: StoredWorkout[], ruleId: string, opt: PastSetOptions = {}): PastSet[] =>
+  toPastSets(
+    motionHistory(workouts)
+      .filter((p) => p.kind !== 'warmup')
+      .map((p) => p.motion),
+    ruleId,
+    opt,
+  )
 
 // ---------------------------------------------------------------------------
 // Kalibrierung (R12.7)
