@@ -49,6 +49,7 @@ import { addSample, afterRequirements, AFTER_WINDOW_S, assessCycle, modelPoints,
 import { frameSignals, pointsVisibility, type Signals } from '@/domain/motionModels/signals'
 import { motionModelFor } from '@/domain/motionModels/models'
 import type { CycleAssessment, DevelopmentStage, MotionModel, UnassessableReason } from '@/domain/motionModels/types'
+import { addStability, isUnstableCycle, openStability, type StabilityAcc } from '@/domain/cycleStability'
 
 export type RepPattern = 'squat' | 'hinge' | 'push' | 'pull'
 
@@ -464,6 +465,8 @@ export interface RepState {
   /** Bilder des laufenden Zyklus mit Zählwinkel und davon räumlich gemessene (R12.19a, Schrägfreigabe). */
   cycleN?: number
   depthN?: number
+  /** Ruhe des laufenden Zyklus (R13.22-S): Weg, Richtungswechsel, Quellenwechsel der Körperseite. */
+  stab?: StabilityAcc | null
   /**
    * Letztes Bild des Zählwerts und die größten Geschwindigkeiten im laufenden
    * Zyklus (R12.19c): `down` im ersten Weg (seit der Ausgangsstellung),
@@ -584,6 +587,18 @@ const round2 = (v: number) => Math.round(v * 100) / 100
  * sonst bleibt er nicht bewertbar (`oblique`, Stufe «eingeschränkt
  * beobachtbar») wie bis R12.19.
  */
+/**
+ * Scheinwiederholungen (R13.22-S): Ein knapper Zyklus mit unruhigem Verlauf (Seitenwechsel mit Sprung, ineffizienter Weg)
+ * zählt nicht, sondern bleibt als «nicht bewertbar: Messung unruhig» im Prüfmodus sichtbar. Ein bereits abgelehnter oder
+ * nicht bewertbarer Zyklus bleibt, wie er ist; ohne Bewegungsmodell entsteht dafür eine leere Bewertung.
+ */
+function stabilityGuard(a: CycleAssessment | null, s: RepState, range: number, rule: CameraExercise): CycleAssessment | null {
+  // Nur Winkel in Grad: bei Prozent einer Körperstrecke (Handhöhe, Spreizung) sind Umfang und Sprung andere Größen.
+  if ((a && a.verdict !== 'counted') || !isDegreeMeasure(rule.count) || !isUnstableCycle(s.stab, range, rule.minAmplitudeDeg)) return a
+  if (a) return { ...a, verdict: 'unassessable', reason: 'unstable', perspective: 'eingeschraenktBeobachtbar' }
+  return { verdict: 'unassessable', reason: 'unstable', requirements: [], sequence: null, quality: { frames: s.cycleN ?? 0, visibility: null, view: 'unclear', viewShare: 0 }, fulfilment: null, perspective: 'eingeschraenktBeobachtbar' }
+}
+
 function obliqueGuard(a: CycleAssessment | null, s: RepState): CycleAssessment | null {
   if (!a || a.perspective !== 'eingeschraenkteZusatzwerte') return a
   const n = s.cycleN ?? 0
@@ -699,7 +714,7 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
       // ein Merkmal nach der Zählung, das bis zum nächsten Zyklus nicht erfüllt ist, entscheidet jetzt.
       let settled = s.awaiting ? settleAwaiting(s, model, null, t, true) : s
       if (settled.pending) settled = landingSkipped(settled)
-      const fresh: RepState = { ...settled, top, topT: s.topT ?? t, phase: 'down', bottom: x, bottomT: t, baseline, before, ranges: {}, margins: accumulate({}, repConds, ctx, baseline, riseY), gapS: gap, startSample, acc, afterFlight: s.airborne, airborne: false, cycleN: 1, depthN: ctx?.depth ? 1 : 0 }
+      const fresh: RepState = { ...settled, stab: openStability(x, ctx?.side ?? null, ctx?.raw ?? null), top, topT: s.topT ?? t, phase: 'down', bottom: x, bottomT: t, baseline, before, ranges: {}, margins: accumulate({}, repConds, ctx, baseline, riseY), gapS: gap, startSample, acc, afterFlight: s.airborne, airborne: false, cycleN: 1, depthN: ctx?.depth ? 1 : 0 }
       return recordAngles(fresh)
     }
     return recordAngles({ ...s, top, topT: nearTop ? t : (s.topT ?? t), baseline, before, ranges: nearTop ? {} : s.ranges, startSample })
@@ -714,7 +729,7 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
   if (x > top && s.bottom != null && top - s.bottom < amp) {
     return recordAngles({ ...s, phase: 'top', top: x, topT: t, bottom: null, bottomT: null, ranges: {}, margins: {}, gapS: 0, acc: null, startSample: hasSignals ? sample : null })
   }
-  s = recordAngles({ ...s, margins: accumulate(s.margins, repConds, ctx, s.baseline, riseY), cycleN: (s.cycleN ?? 0) + 1, depthN: (s.depthN ?? 0) + (ctx?.depth ? 1 : 0) })
+  s = recordAngles({ ...s, margins: accumulate(s.margins, repConds, ctx, s.baseline, riseY), cycleN: (s.cycleN ?? 0) + 1, depthN: (s.depthN ?? 0) + (ctx?.depth ? 1 : 0), stab: s.stab ? addStability(s.stab, x, ctx?.side ?? null, ctx?.raw ?? null) : s.stab })
   if (s.bottom == null || x < s.bottom) {
     const acc = model && s.acc && sample ? addSample(s.acc, model, sample, x) : s.acc
     return { ...s, phase: 'down', bottom: x, bottomT: t, acc }
@@ -730,7 +745,7 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
     const con = rule.firstPhase === 'eccentric' ? upS : rule.firstPhase === 'concentric' ? phase1S : null
     // Konzentrisch: im Rückweg sind es returnFraction des Umfangs, im ersten Weg der ganze.
     const speed = rule.firstPhase === 'concentric' ? range / phase1S : (range * rule.returnFraction) / upS
-    const assessment = obliqueGuard(model && s.acc ? assessCycle(model, s.acc, rule.view) : null, s)
+    const assessment = stabilityGuard(obliqueGuard(model && s.acc ? assessCycle(model, s.acc, rule.view) : null, s), s, range, rule)
     // Schräg aufgenommen (R12.19a): Die Wiederholung zählt über die Pflichtmerkmale, die
     // Technikmerkmale («rep», «before») entfallen als nicht messbar (null). «after» bleibt: es
     // entscheidet bei Sprüngen über das Zählen selbst (Flugphase).

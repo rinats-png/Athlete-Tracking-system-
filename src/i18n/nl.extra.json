@@ -6092,7 +6092,8 @@
       "sequence": "verloop onvolledig",
       "landing": "landing na de sprong",
       "oblique": "camera staat schuin – precies van opzij of van voren opstellen",
-      "workingHandMissing": "werkhand niet herkend"
+      "workingHandMissing": "werkhand niet herkend",
+      "unstable": "meting onrustig (lichaamszijde of gewrichtspunten wisselen)"
     },
     "req": {
       "trunkUpright": "bovenlichaam rechtop",

@@ -6092,7 +6092,8 @@
       "sequence": "förlopp ofullständigt",
       "landing": "landning efter hoppet",
       "oblique": "kameran står snett – ställ den exakt från sidan eller framifrån",
-      "workingHandMissing": "arbetshand inte igenkänd"
+      "workingHandMissing": "arbetshand inte igenkänd",
+      "unstable": "mätningen instabil (kroppssida eller ledpunkter växlar)"
     },
     "req": {
       "trunkUpright": "överkropp upprätt",

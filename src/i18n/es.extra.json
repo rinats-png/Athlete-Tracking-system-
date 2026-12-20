@@ -6092,7 +6092,8 @@
       "sequence": "secuencia incompleta",
       "landing": "aterrizaje tras el salto",
       "oblique": "cámara en diagonal – colócala exactamente de lado o de frente",
-      "workingHandMissing": "mano de trabajo no detectada"
+      "workingHandMissing": "mano de trabajo no detectada",
+      "unstable": "medición inestable (cambian el lado del cuerpo o los puntos articulares)"
     },
     "req": {
       "trunkUpright": "tronco erguido",

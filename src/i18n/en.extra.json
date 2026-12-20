@@ -6092,7 +6092,8 @@
       "sequence": "sequence incomplete",
       "landing": "landing after the jump",
       "oblique": "camera at an angle – place it exactly side-on or facing you",
-      "workingHandMissing": "working hand not detected"
+      "workingHandMissing": "working hand not detected",
+      "unstable": "measurement unsteady (body side or joint points keep switching)"
     },
     "req": {
       "trunkUpright": "upper body upright",

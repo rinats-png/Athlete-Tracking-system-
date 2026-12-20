@@ -6092,7 +6092,8 @@
       "sequence": "Ablauf unvollständig",
       "landing": "Landung nach dem Sprung",
       "oblique": "Kamera steht schräg – genau seitlich bzw. von vorn aufstellen",
-      "workingHandMissing": "Arbeitshand nicht erkannt"
+      "workingHandMissing": "Arbeitshand nicht erkannt",
+      "unstable": "Messung unruhig (Körperseite oder Gelenkpunkte wechseln)"
     },
     "req": {
       "trunkUpright": "Oberkörper aufrecht",
