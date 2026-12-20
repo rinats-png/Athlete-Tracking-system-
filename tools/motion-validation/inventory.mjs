@@ -9,8 +9,8 @@
 
 import { execFile } from 'node:child_process'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
-import { extname, join, relative } from 'node:path'
-import { args, DATEN_DIR, leseJson, MANIFEST_REPO_DIR, schreibeJson, zeit } from './lib/common.mjs'
+import { basename, extname, join, relative } from 'node:path'
+import { args, DATEN_DIR, ladeQuellen, leseJson, MANIFEST_REPO_DIR, schreibeJson, zeit } from './lib/common.mjs'
 import { SPEZIAL } from './inventory-spezial.mjs'
 
 const A = args()
@@ -178,7 +178,12 @@ async function main() {
   const ordner = verteilung(dateien.map((p) => rel(p).split('/').slice(0, 3).join('/')))
   const bytes = dateien.reduce((s, p) => s + statSync(p).size, 0)
 
-  const videos = dateien.filter((p) => VIDEO_ENDUNGEN.has(extname(p).toLowerCase()))
+  const alleVideos = dateien.filter((p) => VIDEO_ENDUNGEN.has(extname(p).toLowerCase()))
+  // Gesperrte Testgruppen (quellen.json → sperre.muster) werden VOR dem Öffnen ausgeschlossen:
+  // kein ffprobe, kein Fingerabdruck, keine Bildauszüge – nur Dateigröße und SHA-256 aus dem Manifest.
+  const sperre = ladeQuellen().quellen.find((q) => q.kennung === kennung)?.sperre
+  const gesperrt = (p) => Boolean(sperre && new RegExp(sperre.muster).test(basename(p)))
+  const videos = alleVideos.filter((p) => !gesperrt(p))
   const n = Number(A.parallel ?? 3)
   let fertig = 0
   // Zwischenspeicher je Video (Pfad+Größe+Änderungszeit) → Bestandsaufnahme ist fortsetzbar.
@@ -203,13 +208,14 @@ async function main() {
     return info
   })
   schreibeJson(cachePfad, cache)
+  const gesperrtInfos = alleVideos.filter(gesperrt).map((p) => ({ pfad: rel(p), groesse: statSync(p).size, gesperrt: true }))
 
   // SHA-256 aus dem Manifest bzw. Entpackliste übernehmen (bereits berechnet).
   const shaNach = new Map()
   for (const e of manifest.dateien ?? []) shaNach.set(`raw/${e.pfad}`, e.sha256)
   for (const info of Object.values(manifest.entpackt ?? {}))
     for (const d of info.liste ?? []) shaNach.set(`extracted/${info.ziel.split('/').slice(-1)[0]}/${d.pfad}`, d.sha256)
-  for (const v of videoInfos) v.sha256 = shaNach.get(v.pfad) ?? null
+  for (const v of [...videoInfos, ...gesperrtInfos]) v.sha256 = shaNach.get(v.pfad) ?? null
 
   const exakt = gruppen(videoInfos.filter((v) => v.sha256), (a, b) => a.sha256 === b.sha256)
   // Visuell: Stufe 1 grob (Dauer ±0,2 s, 16×16-Abstand < 2,5), Stufe 2 fein.
@@ -240,7 +246,9 @@ async function main() {
     formate,
     ordner,
     videos: {
-      anzahl: videos.length,
+      anzahl: alleVideos.length,
+      gesperrt: gesperrtInfos.length,
+      gesperrtRegel: sperre ? `${sperre.grund} – nicht geöffnet (kein ffprobe, kein Fingerabdruck); Kennzahlen unten nur über ${videos.length} Videos` : undefined,
       fehler: videoInfos.filter((v) => v.fehler).length,
       aufloesung: verteilung(videoInfos.map((v) => `${v.anzeigeBreite}x${v.anzeigeHoehe}`)),
       aufloesungGespeichert: verteilung(videoInfos.map((v) => `${v.breite}x${v.hoehe}${v.drehung ? ` rot${v.drehung}` : ''}`)),
@@ -261,8 +269,8 @@ async function main() {
     },
   }
   const spezial = SPEZIAL[kennung]
-  if (spezial) inventar.spezial = await spezial({ dir, dateien, videoInfos, manifest, rel, inventar })
-  schreibeJson(join(dir, 'inventar.json'), { ...inventar, videoListe: videoInfos })
+  if (spezial) inventar.spezial = await spezial({ dir, dateien, videoInfos: [...videoInfos, ...gesperrtInfos], manifest, rel, inventar })
+  schreibeJson(join(dir, 'inventar.json'), { ...inventar, videoListe: [...videoInfos, ...gesperrtInfos] })
   // Repo: nur Aggregate, keine Dateinamen (Personenbezug in Namen möglich).
   const { duplikate, ordner: _o, ...agg } = inventar
   schreibeJson(join(MANIFEST_REPO_DIR, `${kennung}.inventar.json`), {

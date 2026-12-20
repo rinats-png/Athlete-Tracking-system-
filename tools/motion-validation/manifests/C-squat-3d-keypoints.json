@@ -4,13 +4,17 @@
   "doi": "10.5281/zenodo.24918574",
   "version": 3,
   "lizenz": "CC-BY-4.0",
-  "abgerufen": "2026-12-20T11:30:24.555Z",
+  "abgerufen": "2026-12-20T12:08:20.628Z",
   "dateien": [
     {
       "pfad": "dataset.rar",
       "groesse": 109914016,
       "sha256": "41916b8cc523675e1d0503e3234a6accab968be6f6fdd0e058fdb6a3ea4f3dac",
-      "quellPruefsumme": "md5:cb1d6b75de6f0cc816b0ccfc10e53f8c"
+      "quellPruefsumme": "md5:cb1d6b75de6f0cc816b0ccfc10e53f8c",
+      "entfernt": {
+        "am": "2026-12-20T12:07:43.087Z",
+        "grund": "vollständig entpackt nach C-squat-3d-keypoints/extracted/dataset; Original-Prüfsumme bleibt dokumentiert, erneuter Download möglich"
+      }
     },
     {
       "pfad": "README.txt",

@@ -62,7 +62,11 @@
           "veroeffentlichung": "nur aggregierte Kennzahlen; keine Bilder, Videos, Einzelbilder oder Renderings"
         }
       },
-      "rechercheId": null
+      "rechercheId": null,
+      "sperre": {
+        "muster": "_S0[47]_",
+        "grund": "Offizielle Testgruppe (Personen S04, S07; 60 Videos) bis zur Endauswertung R13-Q gesperrt: nur Größe und SHA-256, keine Bild- oder Inhaltsmerkmale"
+      }
     },
     {
       "kennung": "A-multiview-fitness",
@@ -768,25 +772,34 @@
         "bedingungen": "CC BY 4.0; Zitierung des Artikels erbeten",
         "personen": "10",
         "uebungen": [
-          "8 Übungen (siehe Inventar)"
+          "Kniebeuge",
+          "Ausfallschritt vorwärts",
+          "Einbeiniges Kreuzheben",
+          "Seitheben",
+          "Reverse Fly",
+          "Hampelmann",
+          "Seitliche Kniebeuge",
+          "Leg Extension Crunch"
         ],
         "klassen": [],
-        "videos": "siehe Inventar",
-        "wiederholungen": "siehe Inventar",
+        "videos": "0 (nur ARKit-Gelenkpositionen; keine Bilder)",
+        "wiederholungen": "keine Wiederholungsmarken; 3 778 ARKit-Zeilen mit checkpointID (Bedeutung laut Artikel zu prüfen)",
         "perspektiven": [
           "frontal",
           "30°"
         ],
         "aufloesungLautEintrag": "–",
-        "bildrateLautEintrag": "siehe Inventar",
-        "referenzverfahren": "markerbasiert Vicon; Testsystem ARKit auf iPad",
+        "bildrateLautEintrag": "ARKit 60 Hz (gemessen); Vicon 250 Hz",
+        "referenzverfahren": "Vicon Nexus Plug-in Gait (Gelenkzentren und -winkel, 250 Hz) gegen ARKit-Körperverfolgung auf 2 iPads (frontal, 30°), 60 Hz",
         "eignung": [
           "Abweichung mobiler 3D-Pose gegen Markersystem",
           "Perspektiveneinfluss frontal/30°"
         ],
         "einschraenkungen": [
-          "ARKit ≠ MediaPipe",
-          "laut Eintrag anonymisiert"
+          "ARKit ≠ MediaPipe (anderes Posenmodell, mit LiDAR/Tiefe)",
+          "Zeitsynchronisation ARKit↔Vicon selbst herzustellen",
+          "Dateinamen mit Tippfehlern (revesere fly, leg extension clunch)",
+          "Sub0–Sub9: 80 Vicon-Aufnahmen statt 10×8"
         ],
         "kiBildpruefung": "zulaessig",
         "kiBildpruefungBegruendung": "Laut Eintrag anonymisierte Bewegungsdaten ohne Bilder (im Inventar zu bestätigen); CC BY 4.0. Gilt nur für aus Punktdaten gerenderte Darstellungen.",
@@ -816,7 +829,7 @@
       "entpacken": true,
       "hinweise": "R13-R-Kandidat: Drop Vertical Jump mit C3D und Kraftplatte (Sprungdiagnostik).",
       "steckbrief": {
-        "herkunft": "Zenodo (Autoren siehe attribution.md)",
+        "herkunft": "Wanli Zang, Jiarong Wu (Zenodo)",
         "bedingungen": "CC BY 4.0",
         "personen": "28 (CAI und gesund)",
         "uebungen": [
@@ -827,20 +840,22 @@
           "Kontrolle"
         ],
         "videos": "0",
-        "wiederholungen": "siehe Inventar",
+        "wiederholungen": "556 Sprungversuche (30 cm real 109; VR 0/10/30/50 cm 111/112/112/112) + 84 Kalibrierversuche",
         "perspektiven": [
           "3D Marker"
         ],
         "aufloesungLautEintrag": "–",
-        "bildrateLautEintrag": "siehe Inventar",
-        "referenzverfahren": "markerbasiert + Kraftplatten + EMG",
+        "bildrateLautEintrag": "Kraftplatten 1000 Hz (ASCII-Kopf); Marker siehe C3D",
+        "referenzverfahren": "markerbasiert (C3D/TRC, OpenSim-MOT) + 2 Kraftplatten 1000 Hz + 12-Kanal-EMG",
         "eignung": [
-          "Kontaktzeit, Flugzeit, Sprunghöhe gegen Kraftplatte",
-          "Landephase Knie"
+          "Kontaktzeit, Flugzeit, Sprunghöhe aus Kraftplatte als Referenz für die Sprungdiagnostik",
+          "Landephase Knie/Sprunggelenk (OpenSim-Winkel)"
         ],
         "einschraenkungen": [
-          "keine Videos",
-          "VR-Bedingungen verändern Bewegung"
+          "keine Videos → Kamerakette nicht prüfbar",
+          "VR-Bedingungen verändern die Bewegung",
+          "CAI-Gruppe: Gesundheitsangabe in participant log.xlsx (nur lokal)",
+          "3 688 __MACOSX-Ballastdateien im Archiv"
         ],
         "kiBildpruefung": "zulaessig",
         "kiBildpruefungBegruendung": "Keine Bilder/Videos laut Eintrag (im Inventar zu bestätigen); CC BY 4.0.",
@@ -872,7 +887,7 @@
         ]
       },
       "entpacken": true,
-      "hinweise": "R13-R-Kandidat (Konzept-DOI 10.5281/zenodo.23041222): MediaPipe, RTMPose, ViTPose gegen Qualisys.",
+      "hinweise": "R13-R-Kandidat (Konzept-DOI 10.5281/zenodo.23041222): MediaPipe, RTMPose, ViTPose gegen Qualisys. Nicht geladen: Speicherreserve (15 GB) wäre unterschritten; nachholen, sobald Platz frei ist.",
       "steckbrief": {
         "herkunft": "FreeMoCap-Projekt (Zenodo)",
         "bedingungen": "CC BY 4.0",

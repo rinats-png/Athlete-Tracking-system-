@@ -14,18 +14,18 @@ Allgemein:
 
 | Datei | Format | Inhalt |
 |---|---|---|
-| `Gerakan Benar/GB_Sxx_Ryy.mp4` (83), `Punggung Bungkuk/PB_…` (54), `Lutut Lebih Jari Kaki/LLK_…` (54) | MP4, H.264, 30 fps (150 Videos genau 30/1, 41 mit 30,01–30,21 fps Mittelwert) | eine Wiederholung je Datei; Klasse = Präfix, Person = `Sxx`, Nummer = `Ryy` |
-| Auflösung tatsächlich | 464×832 (151), 480×848 (24), 472×850 (10), 480×864 (5), 472×848 (1); 3 Dateien gespeichert 848×480 mit Rotation −90° | **Eintrag nennt 1920×1080** – Dateien sind hochkant und verkleinert |
+| `Gerakan Benar/GB_Sxx_Ryy.mp4` (83), `Punggung Bungkuk/PB_…` (54), `Lutut Lebih Jari Kaki/LLK_…` (54) | MP4, H.264, 30 fps (Entwicklungsgruppe: 113 genau 30/1, 18 mit 30,02–30,21 fps Mittelwert; Testgruppe gesperrt, nicht geöffnet) | eine Wiederholung je Datei; Klasse = Präfix, Person = `Sxx`, Nummer = `Ryy` |
+| Auflösung tatsächlich (131 Entwicklungsvideos) | 464×832 (97), 480×848 (23), 472×850 (10), 472×848 (1); einzelne Dateien gespeichert 848×480 mit Rotation −90° | **Eintrag nennt 1920×1080** – Dateien sind hochkant und verkleinert |
 | `Extracted_keypoints.csv` | CSV, Trenner `;`, **Dezimalkomma**, UTF-8 | `Split;Label;Video;Frame;Sudut_Lutut;Sudut_Pinggul;Sudut_Punggung_Vertikal` – 21 813 Zeilen, `Split ∈ {training, testing}`, `Label ∈ {gerakan_benar, punggung_bungkuk, lutut_lebih_jari_kaki}`, Frame ab 1; Winkel in Grad aus MediaPipe Pose |
 
-Prüfbefunde: Split-Spalte stimmt für alle 191 Videos mit der Personenregel (S04, S07 = Test) überein. Bei 20 Videos
+Prüfbefunde: Split-Spalte stimmt für alle 191 Videos mit der Personenregel (S04, S07 = Test) überein. Bei 20 Entwicklungsvideos
 weicht die Zeilenzahl der Tabelle um 1–3 von der Bildzahl des Videos ab (Tabelle kürzer).
 
 ## A Multi-View Fitness (`A-multiview-fitness/`)
 
 | Datei | Format | Inhalt |
 |---|---|---|
-| `raw/Dataset Subject-wise.zip` (entpackt nach `extracted/Dataset Subject-wise/Dataset Subject-wise/subject_NNN/<übung>/<good|bad>/<front|side|diagonal>/subject_NNN_<übung>_<qualität>_<ansicht>.mp4`) | ZIP mit 1 042 MP4 | Übungen: `abs`, `back`, `bicep_curl`, `push_up`, `shoulder`, `squat`, `tricep` |
+| `raw/Dataset Subject-wise.zip` (nach vollständiger, SHA-geprüfter Entpackung entfernt; entpackt nach `extracted/Dataset Subject-wise/Dataset Subject-wise/subject_NNN/<übung>/<good|bad>/<front|side|diagonal>/subject_NNN_<übung>_<qualität>_<ansicht>.mp4`) | ZIP mit 1 042 MP4 | Übungen: `abs`, `back`, `bicep_curl`, `push_up`, `shoulder`, `squat`, `tricep` |
 | `raw/Dataset Exercise-wise.zip`, `raw/Dataset Exercise Quality-wise.zip` | ZIP | **byte-identisch** zur Personen-Gliederung (gleiche Namen, gleiche SHA-256 aller 1 042 Einträge) → nach Prüfung entfernt (`motion:prune`), im Manifest als `entfernt` mit Begründung |
 | `raw/README.md` | Markdown | Namensschema, drei Gliederungen |
 | Videoeigenschaften | MP4 (Werte nach Abschluss von `motion:inventory -- --quelle A` in `manifests/A-multiview-fitness.inventar.json`) | |
@@ -69,7 +69,7 @@ nicht dokumentiert, beim Import über Bewegungsbeginn prüfen.
 
 | Datei | Format | Inhalt |
 |---|---|---|
-| 93 × `.MOV` | QuickTime/MOV, H.264, 1080×1920 hochkant (Stichprobe), 30 fps, ≈ 29 s (Werte nach `motion:inventory -- --quelle E`) | Laufband 8–13 km/h; Geschwindigkeit nur im Dateinamen (`… - 12km_h - Trim_norm.MOV`, `Name-10kmh - …`) |
+| 93 × `.MOV` | QuickTime/MOV, H.264, hochkant in 42 verschiedenen Größen (880×1280 bis 1088×1920; nur 16 × 1080×1920), 30 fps konstant, 29,0 s | Laufband 8–13 km/h; Geschwindigkeit nur im Dateinamen (`… - 12km_h - Trim_norm.MOV`, `Name-10kmh - …`) |
 
 Keine Labels, keine Referenzdaten. Dateinamen teils mit Vornamen → Import muss pseudonymisieren.
 
@@ -106,6 +106,53 @@ laut Aufsatz (Vakanski 2018). Keine Prüfsummen an der Quelle → SHA-256 selbst
 | `Notebooks/*.ipynb` (3) | Jupyter | nicht ausgeführt |
 | `*.jpg` (18), `summary_*` | Bland-Altman-Grafiken, Text | Autorenergebnisse |
 
+## M Fatigue Squat 2026 (`M-fatigue-squat/extracted/Fatigue_Squat_2026_dataset/Fatigue_Squat_2026_dataset/`)
+
+| Datei | Format | Inhalt |
+|---|---|---|
+| `participants/Sxx/Pnnn_markers.csv.gz` (99) | CSV gzip, `,`, Kopf `time,<Marker>_x,_y,_z…` | 37 Marker, m, Laborkoordinaten, 100 Hz, auf den Satz zugeschnitten |
+| `participants/Sxx/Pnnn_force_plates.csv.gz` (99) | CSV gzip | `time,PLATE_1_Fx…Mz,PLATE_2_Fx…Mz`, ungefiltert, N bzw. N·m, 100 Hz; Plattenmitten (−0,698; 0) und (0; 0) m |
+| `participants/Sxx/squat_repetitions.csv` (11) | CSV | `trial,rep,t_start,t_bottom,t_end` (s, gleiche Zeitbasis wie Marker) – **1 492 Wiederholungen** |
+| `participants/Sxx/MVCn_Pnnn_force.csv.gz` (55), `rest_schedule.csv` (11), `static_markers.csv.gz` (11) | CSV | Maximalkraft Knie, Pausen, statische Aufnahme |
+| `participants.csv`, `measured_mvc.csv`, `model/LaiUhlrich2022_symmetric.osim` | CSV, OpenSim-XML | Körpermasse, Hantelmasse, Skalierfaktoren; Modell |
+
+Auswertung: Paket R13-B.
+
+## N ARKit vs. Vicon (`N-arkit-vicon/extracted/ARKit-Vicon/SubN/`)
+
+| Datei | Format | Inhalt |
+|---|---|---|
+| `ARKit/SubN_{Frontal,Side}.csv` (20) | CSV, `,`, Index-Spalte | `uuid,sessionId,timestamp,exerciseName,checkpointID,<Gelenk>X/Y/Z…` (17 Gelenke), 60 Hz, Unix-Zeit in s |
+| `Vicon/<Übung>.csv` (80) | Vicon-Nexus-Export «Model Outputs», Zeile 2 = Rate (250), dann Gruppen-, Achsen-, Einheitenzeile | Plug-in-Gait-Gelenkzentren, -winkel, -kräfte, -momente |
+| `Vicon/<Übung>.xcp` (80) | Vicon-Kalibrier-XML | Kamerakalibrierung (nicht ausgeführt, nur Daten) |
+
+Dateinamen uneinheitlich (`Sub1 Squat.csv` vs. `squat.csv`, Tippfehler) → Leser normalisiert Übungsnamen.
+
+## O Drop Vertical Jump unter VR (`O-dvj-vr/extracted/Data/Data/`)
+
+| Datei | Format | Inhalt |
+|---|---|---|
+| `Kinematic Data/SubjectN/ASCII/<Bedingung>/<n>.csv` | Vicon-ASCII, Abschnitt `Devices`, Rate 1000 | Kraftplatten FP1/FP2 und kombiniert: Kraft, Moment, CoP |
+| `Kinematic Data/SubjectN/C3D/<Bedingung>/<n>.c3d` (584) | C3D | Marker + Analog (eigener C3D-Leser nötig) |
+| `Kinematic Data/SubjectN/Opensim/<Bedingung>/<n>.{trc,mot}` | TRC, MOT | Marker, OpenSim-Gelenkwinkel |
+| `EMG Data/SubjectN/<Bedingung>/<n>.csv` (337) | CSV | 12 Muskeln + `syncp` |
+| `Data Processing/participant log.xlsx`, `Opensim/VR-Model.osim`, `Matlab/calculate angles.m` | XLSX, OpenSim-XML, MATLAB | Teilnehmerangaben (Gesundheitsdatum, nur lokal), Modell, Skript (**nicht ausgeführt**) |
+
+Bedingungen: `30cm` (real), `VR0cm`, `VR10cm`, `VR30cm`, `VR50cm`; `__MACOSX/` und `.DS_Store` ignorieren.
+
+## P FreeMoCap-Validierung (`P-freemocap-validation/`)
+
+| Datei | Format | Inhalt |
+|---|---|---|
+| `sub-00N/task-{treadmill,balance}_trial-0N/{mediapipe,rtmpose,vitpose,qualisys}/aligned_3d_data/freemocap_data_by_frame.parquet` (je Person 16) | **Apache Parquet** | ausgerichtete 3D-Trajektorien je System; braucht einen Parquet-Leser (z. B. `pyarrow` im `_venv`) |
+| `README.md`, `SHA256SUMS.txt` | Text | Beschreibung, Prüfsummen |
+
+## Q Sana Pose Landmarks (`Q-sana-landmarks/extracted/sana-exercise-dataset-v1.0/sana-csv/<klasse>[/<unterklasse>]/*.csv`)
+
+| Datei | Format | Inhalt |
+|---|---|---|
+| 330 CSV | CSV, 29 Spalten | Bildindex + 14 normierte Gelenkwinkel [0,1] + 14 Sichtbarkeiten; 10 fps; MediaPipe BlazePose heavy |
+
 ## L BioCV (nicht geladen, nur öffentliche README)
 
 Für einen späteren Adapter (Quelle: `https://researchdata.bath.ac.uk/1258/1/README.md`, gelesen 20.12.2026):
@@ -121,8 +168,11 @@ fehlt, P28_RUN_10 fehlt, P08 Videoaussetzer, teils ohne `led.c3d`.
 | Format | Datensätze | Leser (Vorschlag, ohne neue App-Abhängigkeit) |
 |---|---|---|
 | MP4/MOV (H.264) | A, B, E | ffprobe/ffmpeg; im Browser-Prüfstand wie App |
-| CSV (`,`), CSV (`;`, Dezimalkomma) | B, C, D, G | eigener Leser |
-| TRC | C, D | eigener Leser (Kopf 5 Zeilen, Tab) |
+| CSV (`,`), CSV (`;`, Dezimalkomma), CSV gzip | B, C, D, G, M, N, O, Q | eigener Leser (gzip über `zlib`) |
+| TRC, MOT (OpenSim) | C, D, O | eigener Leser (Kopf 5 Zeilen, Tab) |
+| C3D | O | eigener Leser (Binärformat, Kopf + Parameter + Daten) |
+| Vicon-Nexus-CSV («Model Outputs»/«Devices») | N, O | eigener Leser (Abschnittsköpfe) |
+| Parquet | P | `pyarrow` im `_venv` |
 | Text-Matrix (Leerzeichen/Komma, ohne Kopf) | F | eigener Leser |
 | JSON, TOML | C | JSON nativ; TOML einfacher Leser |
 | MAT v5 | G, K | Python `scipy.io.loadmat` (rein, ohne Code) im `_venv` |

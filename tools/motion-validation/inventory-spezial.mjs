@@ -37,7 +37,8 @@ async function mydeadlift({ dir, videoInfos }) {
     const erwartet = ENTWICKLUNG.has(person) ? 'training' : 'testing'
     if (e.split !== erwartet) splitWidersprueche.push({ video, split: e.split, person })
   }
-  const bildAbgleich = vids.map((v) => {
+  // Gesperrte Testvideos wurden nicht geöffnet → kein Bildzahlabgleich für sie.
+  const bildAbgleich = vids.filter((v) => !v.gesperrt).map((v) => {
     const t = proVideo.get(basename(v.pfad))
     return { video: basename(v.pfad), bilderVideo: v.bilder, zeilenTabelle: t?.frames ?? 0 }
   })
@@ -64,6 +65,7 @@ async function mydeadlift({ dir, videoInfos }) {
         videosInTabelle: proVideo.size,
         videosOhneTabelle: ohneTabelle.length,
         bildzahlAbweichungen: abweichend.length,
+        bildzahlAbgleichNur: 'Entwicklungsgruppe (Testgruppe gesperrt)',
         herkunftWinkel: 'MediaPipe Pose (laut Datensatz) – keine Goldreferenz',
       },
       labels: { art: 'Original-Datensatzlabel (Dateiname/Ordner, Klasse je Video)', klassen: Object.values(KLASSE) },
@@ -382,7 +384,89 @@ async function sana({ dateien }) {
   return { aggregat: { csv: csv.length, zeilen, dateienJeOrdner: klassen, referenz: 'keine (MediaPipe-Ausgabe)' } }
 }
 
+async function arkitVicon({ dateien }) {
+  // ARKit (iPad, frontal + 30°) gegen Vicon (Plug-in-Gait-Modellausgaben).
+  const arkit = dateien.filter((p) => /\/ARKit\/[^/]+\.csv$/.test(p))
+  const vicon = dateien.filter((p) => /\/Vicon\/[^/]+\.csv$/.test(p))
+  const personen = new Set(dateien.map((p) => p.match(/\/(Sub\d+)\//)?.[1]).filter(Boolean))
+  const uebungen = {}
+  let zeilen = 0
+  let checkpoints = 0
+  let dt = []
+  for (const p of arkit) {
+    const z = readFileSync(p, 'utf8').trim().split(/\r?\n/)
+    const kopf = z[0].split(',')
+    const iU = kopf.indexOf('exerciseName'), iC = kopf.indexOf('checkpointID'), iT = kopf.indexOf('timestamp')
+    let tAlt
+    for (const zeile of z.slice(1)) {
+      const f = zeile.split(',')
+      uebungen[f[iU]] = (uebungen[f[iU]] ?? 0) + 1
+      if (f[iC] && f[iC] !== 'nil') checkpoints++
+      const t = Number(f[iT])
+      if (tAlt != null && dt.length < 5000 && t > tAlt) dt.push(t - tAlt)
+      tAlt = t
+      zeilen++
+    }
+  }
+  dt.sort((a, b) => a - b)
+  const viconUebungen = {}
+  for (const p of vicon) {
+    const u = basename(p).replace(/\.csv$/i, '').replace(/^Sub\d+\s*/, '').toLowerCase()
+    viconUebungen[u] = (viconUebungen[u] ?? 0) + 1
+  }
+  return {
+    aggregat: {
+      personen: personen.size,
+      arkitDateien: arkit.length,
+      arkitZeilen: zeilen,
+      arkitZeilenJeUebung: uebungen,
+      arkitAbtastrateHz: dt.length ? Math.round(1 / dt[Math.floor(dt.length / 2)]) : null,
+      arkitCheckpointZeilen: checkpoints,
+      viconDateien: vicon.length,
+      viconDateienJeUebung: viconUebungen,
+      viconXcp: dateien.filter((p) => /\.xcp$/i.test(p)).length,
+      viconFormat: 'Vicon Nexus «Model Outputs» (Plug-in Gait: Gelenkzentren, Winkel, Kräfte, Momente), 250 Zeilen/s laut Kopf',
+    },
+  }
+}
+
+async function dvjVr({ dateien }) {
+  // Drop Vertical Jump unter VR-Höhenreizen: C3D/TRC/MOT/ASCII je Versuch, Kraftplatten, EMG.
+  const echt = dateien.filter((p) => !p.includes('/__MACOSX/') && !/\.DS_Store$/.test(p))
+  const kin = echt.filter((p) => /Kinematic Data\/Subject\d+\/ASCII\/[^/]+\/\d+\.csv$/.test(p))
+  const jeBedingung = {}
+  const personen = new Set()
+  for (const p of kin) {
+    const m = p.match(/Subject(\d+)\/ASCII\/([^/]+)\//)
+    personen.add(m[1])
+    jeBedingung[m[2]] = (jeBedingung[m[2]] ?? 0) + 1
+  }
+  let kopf = null
+  if (kin[0]) {
+    const z = readFileSync(kin[0], 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/)
+    kopf = { abschnitt: z[0].trim(), rateHz: Number(z[1]), geraete: z[2].split(',').filter(Boolean) }
+  }
+  return {
+    aggregat: {
+      personen: personen.size,
+      versucheAscii: kin.length,
+      versucheJeBedingung: jeBedingung,
+      c3d: echt.filter((p) => /\.c3d$/i.test(p)).length,
+      trc: echt.filter((p) => /\.trc$/i.test(p)).length,
+      mot: echt.filter((p) => /\.mot$/i.test(p)).length,
+      emgCsv: echt.filter((p) => /EMG Data\/.+\.csv$/.test(p)).length,
+      kalibrierversuche: echt.filter((p) => / Cal \d+\./.test(p)).length,
+      asciiKopf: kopf,
+      macosxBallast: dateien.length - echt.length,
+      teilnehmerliste: 'participant log.xlsx: numerische IDs, Geschlecht, Alter, Körpermaße, Körperzusammensetzung, Instabilitätsseite (Gesundheitsdatum, pseudonym)',
+      fremdcode: 'calculate angles.m (nicht ausgeführt)',
+    },
+  }
+}
+
 export const SPEZIAL = {
+  'O-dvj-vr': dvjVr,
+  'N-arkit-vicon': arkitVicon,
   'M-fatigue-squat': fatigueSquat,
   'Q-sana-landmarks': sana,
   'E-running-posture': running,

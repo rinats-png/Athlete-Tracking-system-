@@ -10,7 +10,11 @@
       "pfad": "Fatigue_Squat_2026_dataset.zip",
       "groesse": 128958808,
       "sha256": "901112330ed234ad97ce24cb866bd5e7e33bef766861d21264953b3ac1875782",
-      "quellPruefsumme": "md5:ae51793940720bcd0877bdad8c155e82"
+      "quellPruefsumme": "md5:ae51793940720bcd0877bdad8c155e82",
+      "entfernt": {
+        "am": "2026-12-20T12:07:43.330Z",
+        "grund": "vollständig entpackt nach M-fatigue-squat/extracted/Fatigue_Squat_2026_dataset; Original-Prüfsumme bleibt dokumentiert, erneuter Download möglich"
+      }
     }
   ]
 }

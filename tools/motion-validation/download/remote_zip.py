@@ -22,6 +22,9 @@ import subprocess
 import sys
 import zipfile
 
+# Eindeutiger User-Agent ohne Kontaktdaten (docs/r13/entscheidungen-api-recherche.md).
+UA = "kydon-motion-validation/1.0 (Forschungsdaten-Import; curl)"
+
 BLOCK = 4 * 1024 * 1024
 
 
@@ -32,7 +35,7 @@ class HttpDatei(io.RawIOBase):
         self.url = url
         self.pos = 0
         self.cache = {}
-        kopf = subprocess.run(["curl", "-sS", "-L", "-r", "0-0", "-D", "-", "-o", "/dev/null", url],
+        kopf = subprocess.run(["curl", "-sS", "-L", "-A", UA, "--retry", "5", "-r", "0-0", "-D", "-", "-o", "/dev/null", url],
                               capture_output=True, text=True, check=True).stdout
         m = re.findall(r"content-range:\s*bytes\s+\d+-\d+/(\d+)", kopf, re.I)
         if not m:
@@ -58,7 +61,7 @@ class HttpDatei(io.RawIOBase):
             a = nr * BLOCK
             e = min(self.laenge, a + BLOCK) - 1
             for versuch in range(6):
-                r = subprocess.run(["curl", "-sS", "-L", "--fail", "-r", f"{a}-{e}", self.url], capture_output=True)
+                r = subprocess.run(["curl", "-sS", "-L", "-A", UA, "--fail", "--retry", "5", "-r", f"{a}-{e}", self.url], capture_output=True)
                 if r.returncode == 0 and len(r.stdout) == e - a + 1:
                     break
             else:

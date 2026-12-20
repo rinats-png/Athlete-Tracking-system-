@@ -10,7 +10,11 @@
       "pfad": "sana-exercise-dataset-v1.0.zip",
       "groesse": 29232738,
       "sha256": "13fb643d8e2858628a6851ade939acd75795f14dd8b79a60ccb3ab9483c5a98a",
-      "quellPruefsumme": "md5:717f319fb935632589c464cd27200a24"
+      "quellPruefsumme": "md5:717f319fb935632589c464cd27200a24",
+      "entfernt": {
+        "am": "2026-12-20T12:07:43.532Z",
+        "grund": "vollständig entpackt nach Q-sana-landmarks/extracted/sana-exercise-dataset-v1.0; Original-Prüfsumme bleibt dokumentiert, erneuter Download möglich"
+      }
     }
   ]
 }

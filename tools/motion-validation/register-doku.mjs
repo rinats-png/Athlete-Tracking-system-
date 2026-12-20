@@ -32,7 +32,10 @@ for (const q of reg.quellen.sort((a, b) => a.prioritaet - b.prioritaet)) {
     doi: q.doi,
     url: q.url,
     version: l.version ?? lokal?.version ?? null,
-    lizenz: { live: l.lizenzLive ?? null, norm: l.lizenzNorm ?? null, erwartet: q.lizenzErwartet, geprueft: l.geprueft ?? null },
+    // Ist die Quelle bei der Live-Prüfung nicht erreichbar, gilt die beim Download geprüfte Lizenz (Manifest).
+    lizenz: l.lizenzNorm
+      ? { live: l.lizenzLive ?? null, norm: l.lizenzNorm, erwartet: q.lizenzErwartet, geprueft: l.geprueft ?? null }
+      : { live: lokal?.lizenzRoh ?? lokal?.lizenz?.roh ?? null, norm: lokal?.lizenz?.norm ?? (typeof lokal?.lizenz === 'string' ? lokal.lizenz : null), erwartet: q.lizenzErwartet, geprueft: lokal?.abgerufen ?? null, hinweis: l.fehler ? `Live-Prüfung: ${String(l.fehler).slice(0, 120)}; Wert aus Download-Manifest` : 'Wert aus Download-Manifest' },
     bedingungen: s.bedingungen ?? null,
     statusRegister: q.status,
     personen: inv?.spezial?.personen ?? s.personen ?? null,

@@ -9,7 +9,7 @@
 
 import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { basename, join } from 'node:path'
-import { args, DATEN_DIR, leseJson, schreibeJson, zeit } from './lib/common.mjs'
+import { args, DATEN_DIR, leseJson, MANIFEST_REPO_DIR, schreibeJson, zeit } from './lib/common.mjs'
 
 const A = args()
 const kennung = readdirSync(DATEN_DIR).find((d) => d === A.quelle || d.startsWith(`${A.quelle}-`))
@@ -17,6 +17,10 @@ if (!kennung) throw new Error(`Kein Datensatz für ${A.quelle}`)
 const dir = join(DATEN_DIR, kennung)
 const mPfad = join(dir, 'manifest.json')
 const m = leseJson(mPfad)
+if (!m) {
+  console.log(`${kennung}: kein Manifest – nichts zu tun`)
+  process.exit(0)
+}
 const liste = (zip) => {
   const p = join(dir, 'analyse', `${zip.replace(/\.zip$/i, '')}.hashes.json`)
   return existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : null
@@ -47,3 +51,15 @@ if (A['entpackte-archive']) {
   }
 }
 if (!A.trocken) schreibeJson(mPfad, m)
+
+// Repo-Manifest (ohne Rohdaten) nachführen, damit «entfernt» auch dort steht.
+const repoPfad = join(MANIFEST_REPO_DIR, `${kennung}.json`)
+const repo = !A.trocken && leseJson(repoPfad)
+if (repo?.dateien) {
+  const nachPfad = new Map(m.dateien.map((e) => [e.pfad, e]))
+  for (const r of repo.dateien) {
+    const e = nachPfad.get(r.pfad) ?? m.dateien.find((x) => x.sha256 === r.sha256)
+    if (e?.entfernt) r.entfernt = e.entfernt
+  }
+  schreibeJson(repoPfad, repo)
+}

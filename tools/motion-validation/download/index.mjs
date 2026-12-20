@@ -61,6 +61,7 @@ function repoManifest(q, live, eintraege) {
       groesse: e.groesse,
       sha256: e.sha256,
       quellPruefsumme: e.pruefsumme ? `${e.pruefsumme.algo}:${e.pruefsumme.wert}` : null,
+      entfernt: e.entfernt,
     })),
   }
 }

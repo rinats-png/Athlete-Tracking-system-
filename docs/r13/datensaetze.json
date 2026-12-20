@@ -1,6 +1,6 @@
 {
   "schema": "kydon.r13.datensaetze.v1",
-  "erzeugt": "2026-12-20T11:56:14.653Z",
+  "erzeugt": "2026-12-20T12:21:29.339Z",
   "erzeugtVon": "tools/motion-validation/register-doku.mjs",
   "datensaetze": [
     {
@@ -36,11 +36,11 @@
         "seitlich (sagittal), feste Kamera ~2,5 m, Höhe 122,5–129,5 cm"
       ],
       "aufloesung": {
-        "gemessen": "464x832 (151), 480x848 (24), 472x850 (10), 480x864 (5), 472x848 (1)",
+        "gemessen": "464x832 (97), 480x848 (23), 472x850 (10), 472x848 (1)",
         "lautEintrag": "1920×1080"
       },
       "bildrate": {
-        "gemessen": "30 (191)",
+        "gemessen": "30 (131)",
         "lautEintrag": "30 fps"
       },
       "referenzverfahren": "keine unabhängige Referenz: Winkel (Knie, Hüfte, Rücken zur Vertikalen) aus MediaPipe Pose; Klassenlabels je Video durch die Autoren",
@@ -58,7 +58,7 @@
       },
       "duplikate": {
         "verfahren": "exakt: SHA-256 der Datei; visuell: Stufe 1 – 10 Bilder je Video auf 16×16 Graustufen, Dauer ±0,2 s, mittlere Differenz < 2,5; Stufe 2 – alle Bilder 64×64, Bildzahl ±2, Median < 0,6 und P90 < 1,0 Grauwerte",
-        "kandidatenStufe1": 8,
+        "kandidatenStufe1": 3,
         "exakteGruppen": 0,
         "visuelleGruppen": 0
       },
@@ -69,9 +69,9 @@
           "S01": 44,
           "S02": 11,
           "S03": 16,
-          "S04": 30,
           "S05": 30,
           "S06": 30,
+          "S04": 30,
           "S07": 30
         },
         "jeKlasse": {
@@ -109,6 +109,7 @@
           "videosInTabelle": 191,
           "videosOhneTabelle": 0,
           "bildzahlAbweichungen": 20,
+          "bildzahlAbgleichNur": "Entwicklungsgruppe (Testgruppe gesperrt)",
           "herkunftWinkel": "MediaPipe Pose (laut Datensatz) – keine Goldreferenz"
         },
         "labels": {
@@ -509,24 +510,51 @@
         "seitlich (laut Bildinhalt zu prüfen)"
       ],
       "aufloesung": {
-        "gemessen": null,
+        "gemessen": "1080x1920 (16), 1056x1872 (14), 1056x1888 (12), 1088x1920 (7), 1056x1856 (3), 1040x1856 (3), 1072x1888 (2), 1024x1440 (2), 1024x1824 (1), 1040x1840 (1), 1072x1904 (1), 1080x1642 (1), 1088x1584 (1), 992x1520 (1), 992x1488 (1), 1008x1536 (1), 1024x1568 (1), 1008x1440 (1), 1008x1520 (1), 1008x1504 (1), 912x1328 (1), 880x1280 (1), 896x1408 (1), 1024x1504 (1), 992x1440 (1), 1088x1536 (1), 1088x1600 (1), 1078x1590 (1), 1080x1588 (1), 1080x1530 (1), 1080x1538 (1), 1024x1376 (1), 946x1270 (1), 912x1280 (1), 1008x1376 (1), 1024x1408 (1), 944x1312 (1), 992x1344 (1), 1088x1504 (1), 1040x1456 (1), 944x1344 (1), 992x1360 (1)",
         "lautEintrag": null
       },
       "bildrate": {
-        "gemessen": null,
+        "gemessen": "30 (93)",
         "lautEintrag": null
       },
       "referenzverfahren": "keine; nur Geschwindigkeit im Dateinamen; Haltungslabels des zugehörigen Aufsatzes nicht im Eintrag",
       "volumen": {
         "eintragGB": 1.27,
         "oeffentlichGB": 1.27,
-        "lokalGB": null
+        "lokalGB": 1.27
       },
       "tatsaechlicheDateien": {
-        "anzahlImEintrag": 93
+        "anzahl": 93,
+        "formate": {
+          ".mov": 93
+        }
       },
-      "duplikate": null,
-      "spezial": null,
+      "duplikate": {
+        "verfahren": "exakt: SHA-256 der Datei; visuell: Stufe 1 – 10 Bilder je Video auf 16×16 Graustufen, Dauer ±0,2 s, mittlere Differenz < 2,5; Stufe 2 – alle Bilder 64×64, Bildzahl ±2, Median < 0,6 und P90 < 1,0 Grauwerte",
+        "kandidatenStufe1": 0,
+        "exakteGruppen": 0,
+        "visuelleGruppen": 0
+      },
+      "spezial": {
+        "videos": 93,
+        "geschwindigkeitKmh": {
+          "8": 7,
+          "9": 25,
+          "10": 5,
+          "12": 19,
+          "13": 37
+        },
+        "benennung": {
+          "vorname": 16,
+          "img-ohne-person": 44,
+          "runnerN": 33
+        },
+        "personenErkennbarMindestens": 21,
+        "videosOhnePersonenzuordnung": 44,
+        "labels": "nur Geschwindigkeit im Dateinamen; keine Haltungs-/Multi-Label-Annotationen, keine Schritt-/Kontaktmarken im Eintrag",
+        "referenz": "keine (keine Sensor- oder Laufbanddaten, keine manuellen Ereignisse)",
+        "datenschutz": "Dateinamen enthalten teils Vornamen → im Repository nur pseudonymisiert"
+      },
       "kiBildpruefung": "ungeklaert",
       "kiBildpruefungBegruendung": "Einwilligung/Ethikvotum nicht erwähnt; Personen erkennbar; Vornamen in Dateinamen; Archiv CC BY 4.0.",
       "verarbeitungsorte": {
@@ -662,14 +690,15 @@
       "url": "https://doi.org/10.35090/gatech/70296",
       "version": "2023",
       "lizenz": {
-        "live": null,
-        "norm": null,
+        "live": "Attribution 4.0 International",
+        "norm": "CC-BY-4.0",
         "erwartet": "CC-BY-4.0",
-        "geprueft": "2026-12-20T11:54:51.098Z"
+        "geprueft": "2026-12-20T12:08:22.204Z",
+        "hinweis": "Live-Prüfung: curl https://repository.gatech.edu/server/api/core/items/20860ffb-71fd-4049-a033-cd0ff308339e: curl: (22) The requested ; Wert aus Download-Manifest"
       },
       "bedingungen": "CC BY 4.0",
       "statusRegister": "freigegeben",
-      "personen": "12 (AB01–AB13 ohne AB04)",
+      "personen": 12,
       "uebungen": [
         "Kniebeugen",
         "Sprünge",
@@ -680,28 +709,193 @@
         "Gehen, Treppen, Rampen u. v. m. (insgesamt 26 Aufgaben)"
       ],
       "klassen": null,
-      "videos": "2 Erklärvideos (nicht aus der Messung)",
+      "videos": 2,
       "wiederholungen": "Zyklen-/Ereignissegmentierung je Aufgabe (Segmentation.mat), Aktivitätsmarken",
       "perspektiven": [
         "n. a. (Labor-Mocap)"
       ],
       "aufloesung": {
-        "gemessen": null,
+        "gemessen": "1920x1080 (2)",
         "lautEintrag": null
       },
       "bildrate": {
-        "gemessen": null,
+        "gemessen": "30 (2)",
         "lautEintrag": null
       },
       "referenzverfahren": "Vicon 200 Hz, Kraftmessplatten, OpenSim-Kinematik/Kinetik, EMG, IMU",
       "volumen": {
         "eintragGB": null,
         "oeffentlichGB": null,
-        "lokalGB": null
+        "lokalGB": 3.93
       },
-      "tatsaechlicheDateien": null,
-      "duplikate": null,
-      "spezial": null,
+      "tatsaechlicheDateien": {
+        "anzahl": 3317,
+        "formate": {
+          ".png": 1,
+          ".csv": 1530,
+          ".mat": 1776,
+          ".mp4": 2,
+          ".zip": 6,
+          ".txt": 2
+        }
+      },
+      "duplikate": {
+        "verfahren": "exakt: SHA-256 der Datei; visuell: Stufe 1 – 10 Bilder je Video auf 16×16 Graustufen, Dauer ±0,2 s, mittlere Differenz < 2,5; Stufe 2 – alle Bilder 64×64, Bildzahl ±2, Median < 0,6 und P90 < 1,0 Grauwerte",
+        "kandidatenStufe1": 0,
+        "exakteGruppen": 0,
+        "visuelleGruppen": 0
+      },
+      "spezial": {
+        "personen": 12,
+        "segmentationMat": 1776,
+        "segmentationAufgaben": {
+          "ball_toss": 37,
+          "ball_toss_1_center_segmented": 12,
+          "ball_toss_1_left_segmented": 12,
+          "ball_toss_1_right_segmented": 12,
+          "curb_down": 14,
+          "curb_down_1_segmented_left": 12,
+          "curb_down_1_segmented_right": 12,
+          "curb_up": 14,
+          "curb_up_1_segmented_left": 12,
+          "curb_up_1_segmented_right": 12,
+          "cutting": 48,
+          "cutting_1_left-fast_segmented": 12,
+          "cutting_1_left-slow_segmented": 12,
+          "cutting_1_right-fast_segmented": 12,
+          "cutting_1_right-slow_segmented": 12,
+          "dynamic_walk": 44,
+          "dynamic_walk_1_butt-kicks_segmented": 11,
+          "dynamic_walk_1_heel-walk_segmented": 11,
+          "dynamic_walk_1_high-knees_segmented": 11,
+          "dynamic_walk_1_toe-walk_segmented": 11,
+          "incline_walk": 44,
+          "incline_walk_1_down5_segmented": 11,
+          "incline_walk_1_up5_segmented": 11,
+          "incline_walk_2_down10_segmented": 11,
+          "incline_walk_2_up10_segmented": 11,
+          "jump": 80,
+          "jump_1_fb_segmented_backward": 10,
+          "jump_1_fb_segmented_forward": 10,
+          "jump_1_hop_segmented": 10,
+          "jump_1_vertical_segmented": 10,
+          "jump_2_180_segmented": 12,
+          "jump_2_90-2_segmented_left": 4,
+          "jump_2_90-2_segmented_right": 4,
+          "jump_2_lateral_segmented": 12,
+          "lift_weight": 96,
+          "lift_weight_1_25lbs-l-c_segmented": 12,
+          "lift_weight_1_25lbs-l-l_segmented": 12,
+          "lift_weight_1_25lbs-r-c_segmented": 12,
+          "lift_weight_1_25lbs-r-r_segmented": 12,
+          "lift_weight_2_0lbs-l-c_segmented": 12,
+          "lift_weight_2_0lbs-l-l_segmented": 12,
+          "lift_weight_2_0lbs-r-c_segmented": 12,
+          "lift_weight_2_0lbs-r-r_segmented": 12,
+          "lunges": 36,
+          "lunges_1_segmented_backward_left": 12,
+          "lunges_1_segmented_backward_right": 12,
+          "lunges_1_segmented_forward_left": 12,
+          "lunges_1_segmented_forward_right": 12,
+          "lunges_2_left_segmented": 12,
+          "lunges_2_right_segmented": 12,
+          "normal_walk": 77,
+          "normal_walk_1_0-6_segmented": 11,
+          "normal_walk_1_1-2_segmented": 11,
+          "normal_walk_1_1-8_segmented": 11,
+          "normal_walk_1_2-0_segmented": 11,
+          "normal_walk_1_2-5_segmented": 11,
+          "normal_walk_1_shuffle_segmented": 11,
+          "normal_walk_1_skip_segmented": 11,
+          "side_shuffle": 12,
+          "side_shuffle_1_segmented_left": 12,
+          "side_shuffle_1_segmented_right": 12,
+          "sit_to_stand": 36,
+          "sit_to_stand_1_short-arm_segmented_sitting": 10,
+          "sit_to_stand_1_short-arm_segmented_standing": 10,
+          "sit_to_stand_1_short-noarm_segmented_sitting": 12,
+          "sit_to_stand_1_short-noarm_segmented_standing": 12,
+          "sit_to_stand_2_tall-noarm_segmented_sitting": 12,
+          "sit_to_stand_2_tall-noarm_segmented_standing": 12,
+          "squats": 24,
+          "squats_1_0lbs_segmented": 11,
+          "squats_1_25lbs_segmented": 12,
+          "stairs": 124,
+          "stairs_1_10_down_segmented": 12,
+          "stairs_1_1_up_segmented": 12,
+          "stairs_1_2_down_segmented": 12,
+          "stairs_1_3_up_segmented": 12,
+          "stairs_1_4_down_segmented": 12,
+          "stairs_1_5_up_segmented": 12,
+          "stairs_1_6_down_segmented": 12,
+          "stairs_1_7_up_segmented": 12,
+          "stairs_1_8_down_segmented": 12,
+          "stairs_1_9_up_segmented": 12,
+          "stairs_1_up_segmented": 12,
+          "stairs_down_segmented": 1,
+          "step_ups": 22,
+          "step_ups_2_left_segmented_down": 1,
+          "step_ups_2_left_segmented_up": 1,
+          "step_ups_2_right_segmented_down": 1,
+          "step_ups_2_right_segmented_up": 1,
+          "tire_run": 12,
+          "tire_run_1_segmented_left": 12,
+          "tire_run_1_segmented_right": 12,
+          "turn_and_step": 24,
+          "turn_and_step_1_left-turn_segmented": 12,
+          "turn_and_step_1_right-turn_segmented": 12,
+          "walk_backward": 33,
+          "walk_backward_1_0-6_segmented": 11,
+          "walk_backward_2_0-8_segmented": 1,
+          "walk_backward_2_1-0_segmented": 1,
+          "weighted_walk": 10,
+          "weighted_walk_1_25lbs_segmented": 10,
+          "curb_down_1_left_segmented_left": 1,
+          "curb_down_1_left_segmented_right": 1,
+          "curb_down_1_right_segmented_left": 1,
+          "curb_down_1_right_segmented_right": 1,
+          "curb_up_1_left_segmented_left": 1,
+          "curb_up_1_left_segmented_right": 1,
+          "curb_up_1_right_segmented_left": 1,
+          "curb_up_1_right_segmented_right": 1,
+          "jump_1_2_fb_segmented_backward": 2,
+          "jump_1_2_fb_segmented_forward": 2,
+          "jump_1_2_hop_segmented": 2,
+          "jump_1_2_vertical_segmented": 2,
+          "jump_2_90-1_segmented_backward": 2,
+          "jump_2_90-1_segmented_forward": 2,
+          "sit_to_stand_1_2_short-arm_segmented_sitting": 2,
+          "sit_to_stand_1_2_short-arm_segmented_standing": 2,
+          "stairs_1_11_up_segmented": 2,
+          "stairs_1_12_down_segmented": 2,
+          "stairs_1_down_segmented": 11,
+          "walk_backward_1_0-8_segmented": 10,
+          "walk_backward_1_1-0_segmented": 10,
+          "ball_toss_1_left-2_segmented": 1,
+          "step_ups_1_left_segmented_down": 10,
+          "step_ups_1_left_segmented_up": 10,
+          "step_ups_1_right_segmented_down": 10,
+          "step_ups_1_right_segmented_up": 10,
+          "squats_2_0lbs_segmented": 1,
+          "jump_3_90-1_segmented_backward": 7,
+          "jump_3_90-1_segmented_forward": 7,
+          "jump_3_90-2_segmented_left": 7,
+          "jump_3_90-2_segmented_right": 7
+        },
+        "processedAuswahlCsv": 1530,
+        "processedAufgaben": {
+          "jump": 400,
+          "lift_weight": 480,
+          "lunges": 180,
+          "sit_to_stand": 180,
+          "squats": 120,
+          "step_ups": 110,
+          "tire_run": 60
+        },
+        "videosNurErklaerung": 2,
+        "herkunftReferenz": "Vicon-Marker 200 Hz, OpenSim-Kinematik/Kinetik, Kraftmessplatten (GRF 1000 Hz, verarbeitet 200 Hz), Aktivitätsmarken",
+        "hinweis": "Die beiden MP4 sind Erklärvideos (nicht während der Messung aufgenommen). Nicht geladen: C3Ds (36 GB), RawData (29 GB), Rest von ProcessedData."
+      },
       "kiBildpruefung": "zulaessig",
       "kiBildpruefungBegruendung": "Messdaten ohne Bildmaterial (pseudonym AB01–AB13), CC BY 4.0. Ausnahme: die zwei Erklärvideos zeigen Personen – für diese ungeklärt, nicht ansehen.",
       "verarbeitungsorte": {
@@ -734,10 +928,11 @@
       "url": "https://doi.org/10.6084/m9.figshare.4543435",
       "version": 5,
       "lizenz": {
-        "live": "(leer)",
+        "live": null,
         "norm": null,
         "erwartet": "CC-BY-4.0",
-        "geprueft": "2026-12-20T11:55:36.529Z"
+        "geprueft": null,
+        "hinweis": "Wert aus Download-Manifest"
       },
       "bedingungen": "unklar: figshare-Lizenzfeld leer; Aufsatz nennt CC BY",
       "statusRegister": "freigabe-noetig",
@@ -796,10 +991,11 @@
       "url": "https://doi.org/10.6084/m9.figshare.13333937.v1",
       "version": 1,
       "lizenz": {
-        "live": "(leer)",
+        "live": null,
         "norm": null,
         "erwartet": null,
-        "geprueft": "2026-12-20T11:55:37.710Z"
+        "geprueft": null,
+        "hinweis": "Wert aus Download-Manifest"
       },
       "bedingungen": "unklar: Lizenzfeld leer",
       "statusRegister": "freigabe-noetig",
@@ -862,7 +1058,8 @@
         "live": null,
         "norm": null,
         "erwartet": null,
-        "geprueft": "2026-12-20T11:55:38.531Z"
+        "geprueft": null,
+        "hinweis": "Live-Prüfung: curl https://entrepot.recherche.data.gouv.fr/api/datasets/:persistentId/?persistentId=doi:10.57745/LQI2MJ: curl: (22) Th; Wert aus Download-Manifest"
       },
       "bedingungen": "nicht prüfbar (Server 503)",
       "statusRegister": "nicht-erreichbar",
@@ -1177,13 +1374,20 @@
       },
       "bedingungen": "CC BY 4.0; Zitierung des Artikels erbeten",
       "statusRegister": "freigegeben",
-      "personen": "10",
+      "personen": 10,
       "uebungen": [
-        "8 Übungen (siehe Inventar)"
+        "Kniebeuge",
+        "Ausfallschritt vorwärts",
+        "Einbeiniges Kreuzheben",
+        "Seitheben",
+        "Reverse Fly",
+        "Hampelmann",
+        "Seitliche Kniebeuge",
+        "Leg Extension Crunch"
       ],
       "klassen": [],
-      "videos": "siehe Inventar",
-      "wiederholungen": "siehe Inventar",
+      "videos": 0,
+      "wiederholungen": "keine Wiederholungsmarken; 3 778 ARKit-Zeilen mit checkpointID (Bedeutung laut Artikel zu prüfen)",
       "perspektiven": [
         "frontal",
         "30°"
@@ -1193,20 +1397,62 @@
         "lautEintrag": "–"
       },
       "bildrate": {
-        "gemessen": null,
-        "lautEintrag": "siehe Inventar"
+        "gemessen": "",
+        "lautEintrag": "ARKit 60 Hz (gemessen); Vicon 250 Hz"
       },
-      "referenzverfahren": "markerbasiert Vicon; Testsystem ARKit auf iPad",
+      "referenzverfahren": "Vicon Nexus Plug-in Gait (Gelenkzentren und -winkel, 250 Hz) gegen ARKit-Körperverfolgung auf 2 iPads (frontal, 30°), 60 Hz",
       "volumen": {
         "eintragGB": 1.149,
         "oeffentlichGB": 1.149,
-        "lokalGB": null
+        "lokalGB": 3.41
       },
       "tatsaechlicheDateien": {
-        "anzahlImEintrag": 1
+        "anzahl": 180,
+        "formate": {
+          ".csv": 100,
+          ".xcp": 80
+        }
       },
-      "duplikate": null,
-      "spezial": null,
+      "duplikate": {
+        "verfahren": "exakt: SHA-256 der Datei; visuell: Stufe 1 – 10 Bilder je Video auf 16×16 Graustufen, Dauer ±0,2 s, mittlere Differenz < 2,5; Stufe 2 – alle Bilder 64×64, Bildzahl ±2, Median < 0,6 und P90 < 1,0 Grauwerte",
+        "kandidatenStufe1": 0,
+        "exakteGruppen": 0,
+        "visuelleGruppen": 0
+      },
+      "spezial": {
+        "personen": 10,
+        "arkitDateien": 20,
+        "arkitZeilen": 437908,
+        "arkitZeilenJeUebung": {
+          "Squat": 78190,
+          "Front Lunge": 59778,
+          "Single Leg Deadlift": 71123,
+          "Lateral Arm Raise": 49303,
+          "Reverse Fly": 47243,
+          "Jumping Jacks": 31107,
+          "Side Squat": 50785,
+          "Leg Extension Crunch": 50379
+        },
+        "arkitAbtastrateHz": 60,
+        "arkitCheckpointZeilen": 3778,
+        "viconDateien": 80,
+        "viconDateienJeUebung": {
+          "front lunge": 10,
+          "jumping jack": 9,
+          "lateral arm raise": 10,
+          "leg extension crunch": 9,
+          "reverse fly": 8,
+          "side squat": 10,
+          "single leg deadlift": 10,
+          "squat": 10,
+          "jumping jacks": 1,
+          "revesere fly": 1,
+          "leg extension clunch": 1,
+          "revere fly": 1
+        },
+        "viconXcp": 80,
+        "viconFormat": "Vicon Nexus «Model Outputs» (Plug-in Gait: Gelenkzentren, Winkel, Kräfte, Momente), 250 Zeilen/s laut Kopf"
+      },
       "kiBildpruefung": "zulaessig",
       "kiBildpruefungBegruendung": "Laut Eintrag anonymisierte Bewegungsdaten ohne Bilder (im Inventar zu bestätigen); CC BY 4.0. Gilt nur für aus Punktdaten gerenderte Darstellungen.",
       "verarbeitungsorte": {
@@ -1220,10 +1466,12 @@
         "Perspektiveneinfluss frontal/30°"
       ],
       "einschraenkungen": [
-        "ARKit ≠ MediaPipe",
-        "laut Eintrag anonymisiert"
+        "ARKit ≠ MediaPipe (anderes Posenmodell, mit LiDAR/Tiefe)",
+        "Zeitsynchronisation ARKit↔Vicon selbst herzustellen",
+        "Dateinamen mit Tippfehlern (revesere fly, leg extension clunch)",
+        "Sub0–Sub9: 80 Vicon-Aufnahmen statt 10×8"
       ],
-      "ladestatus": "nicht geladen",
+      "ladestatus": "vollständig geladen",
       "hinweise": "R13-R-Kandidat: Mobilgeräte-Pose (ARKit) gegen Vicon, zwei Perspektiven (frontal, 30°)."
     },
     {
@@ -1231,7 +1479,7 @@
       "kennung": "O-dvj-vr",
       "prioritaet": 14,
       "name": "A multimodal biomechanics and electromyography dataset of drop vertical jump under virtual reality visual height perturbations",
-      "herkunft": "Zenodo (Autoren siehe attribution.md)",
+      "herkunft": "Wanli Zang, Jiarong Wu (Zenodo)",
       "repository": "zenodo",
       "doi": "10.5281/zenodo.25172972",
       "url": "https://zenodo.org/records/25172972",
@@ -1244,7 +1492,7 @@
       },
       "bedingungen": "CC BY 4.0",
       "statusRegister": "freigegeben",
-      "personen": "28 (CAI und gesund)",
+      "personen": 28,
       "uebungen": [
         "Drop Vertical Jump (30 cm real; VR 0/10/30/50 cm)"
       ],
@@ -1252,8 +1500,8 @@
         "CAI",
         "Kontrolle"
       ],
-      "videos": "0",
-      "wiederholungen": "siehe Inventar",
+      "videos": 0,
+      "wiederholungen": "556 Sprungversuche (30 cm real 109; VR 0/10/30/50 cm 111/112/112/112) + 84 Kalibrierversuche",
       "perspektiven": [
         "3D Marker"
       ],
@@ -1262,20 +1510,70 @@
         "lautEintrag": "–"
       },
       "bildrate": {
-        "gemessen": null,
-        "lautEintrag": "siehe Inventar"
+        "gemessen": "",
+        "lautEintrag": "Kraftplatten 1000 Hz (ASCII-Kopf); Marker siehe C3D"
       },
-      "referenzverfahren": "markerbasiert + Kraftplatten + EMG",
+      "referenzverfahren": "markerbasiert (C3D/TRC, OpenSim-MOT) + 2 Kraftplatten 1000 Hz + 12-Kanal-EMG",
       "volumen": {
         "eintragGB": 1.44,
         "oeffentlichGB": 1.44,
-        "lokalGB": null
+        "lokalGB": 3.97
       },
       "tatsaechlicheDateien": {
-        "anzahlImEintrag": 1
+        "anzahl": 6330,
+        "formate": {
+          "(ohne)": 843,
+          ".m": 2,
+          ".osim": 2,
+          ".xlsx": 2,
+          ".csv": 1786,
+          ".c3d": 1168,
+          ".mot": 1162,
+          ".trc": 1160,
+          ".ds_store": 204,
+          ".log": 1
+        }
       },
-      "duplikate": null,
-      "spezial": null,
+      "duplikate": {
+        "verfahren": "exakt: SHA-256 der Datei; visuell: Stufe 1 – 10 Bilder je Video auf 16×16 Graustufen, Dauer ±0,2 s, mittlere Differenz < 2,5; Stufe 2 – alle Bilder 64×64, Bildzahl ±2, Median < 0,6 und P90 < 1,0 Grauwerte",
+        "kandidatenStufe1": 0,
+        "exakteGruppen": 0,
+        "visuelleGruppen": 0
+      },
+      "spezial": {
+        "personen": 28,
+        "versucheAscii": 556,
+        "versucheJeBedingung": {
+          "30cm": 109,
+          "VR0cm": 111,
+          "VR10cm": 112,
+          "VR30cm": 112,
+          "VR50cm": 112
+        },
+        "c3d": 584,
+        "trc": 580,
+        "mot": 581,
+        "emgCsv": 337,
+        "kalibrierversuche": 84,
+        "asciiKopf": {
+          "abschnitt": "Devices",
+          "rateHz": 1000,
+          "geraete": [
+            "FP1 - Force",
+            "FP1 - Moment",
+            "FP1 - CoP",
+            "FP2 - Force",
+            "FP2 - Moment",
+            "FP2 - CoP",
+            "Combined Force",
+            "Combined Moment",
+            "Combined CoP"
+          ]
+        },
+        "macosxBallast": 3688,
+        "teilnehmerliste": "participant log.xlsx: numerische IDs, Geschlecht, Alter, Körpermaße, Körperzusammensetzung, Instabilitätsseite (Gesundheitsdatum, pseudonym)",
+        "fremdcode": "calculate angles.m (nicht ausgeführt)"
+      },
       "kiBildpruefung": "zulaessig",
       "kiBildpruefungBegruendung": "Keine Bilder/Videos laut Eintrag (im Inventar zu bestätigen); CC BY 4.0.",
       "verarbeitungsorte": {
@@ -1285,14 +1583,16 @@
         "veroeffentlichung": "abgeleitete Kennzahlen und kleine Prüfkurven mit Namensnennung zulässig"
       },
       "eignung": [
-        "Kontaktzeit, Flugzeit, Sprunghöhe gegen Kraftplatte",
-        "Landephase Knie"
+        "Kontaktzeit, Flugzeit, Sprunghöhe aus Kraftplatte als Referenz für die Sprungdiagnostik",
+        "Landephase Knie/Sprunggelenk (OpenSim-Winkel)"
       ],
       "einschraenkungen": [
-        "keine Videos",
-        "VR-Bedingungen verändern Bewegung"
+        "keine Videos → Kamerakette nicht prüfbar",
+        "VR-Bedingungen verändern die Bewegung",
+        "CAI-Gruppe: Gesundheitsangabe in participant log.xlsx (nur lokal)",
+        "3 688 __MACOSX-Ballastdateien im Archiv"
       ],
-      "ladestatus": "nicht geladen",
+      "ladestatus": "vollständig geladen",
       "hinweise": "R13-R-Kandidat: Drop Vertical Jump mit C3D und Kraftplatte (Sprungdiagnostik)."
     },
     {
@@ -1360,7 +1660,7 @@
         "6 Personen"
       ],
       "ladestatus": "nicht geladen",
-      "hinweise": "R13-R-Kandidat (Konzept-DOI 10.5281/zenodo.23041222): MediaPipe, RTMPose, ViTPose gegen Qualisys."
+      "hinweise": "R13-R-Kandidat (Konzept-DOI 10.5281/zenodo.23041222): MediaPipe, RTMPose, ViTPose gegen Qualisys. Nicht geladen: Speicherreserve (15 GB) wäre unterschritten; nachholen, sobald Platz frei ist."
     },
     {
       "kurz": "Q",

@@ -16,7 +16,11 @@
       "pfad": "StepDetectionStudy-20210121T123804Z-001.zip",
       "groesse": 716182198,
       "sha256": "677e16f79476fc31df08cbc666fcc5f3edee2c63fbd7773cdb2e9bbf985bc06f",
-      "quellPruefsumme": "md5:2c04fe652c2edd61d75862aa87f09163"
+      "quellPruefsumme": "md5:2c04fe652c2edd61d75862aa87f09163",
+      "entfernt": {
+        "am": "2026-12-20T11:42:04.951Z",
+        "grund": "vollständig entpackt nach K-footnet/extracted/StepDetectionStudy-20210121T123804Z-001; Original-Prüfsumme bleibt dokumentiert, erneuter Download möglich"
+      }
     },
     {
       "pfad": "Technical-Details.md",

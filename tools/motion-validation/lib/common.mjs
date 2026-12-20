@@ -54,19 +54,43 @@ export function protokoll(q, stufe, text) {
   ziel.write(`[${q.kurz ?? q.kennung}] ${stufe}: ${text}\n`)
 }
 
-/** Führt curl aus und liefert stdout als Text. */
-export function curlText(url, { timeout = 120, extra = [] } = {}) {
-  return new Promise((res, rej) => {
+// Abrufschutz für Metadaten-APIs (Betreiberentscheid docs/r13/entscheidungen-api-recherche.md):
+// eindeutiger User-Agent ohne Kontaktdaten; curl wiederholt bei 408/429/5xx mit exponentieller
+// Wartezeit und beachtet «Retry-After» (keine feste --retry-delay, die beides abschalten würde);
+// höchstens ein Abruf je Host und Sekunde; gleiche URLs werden je Lauf nur einmal abgerufen.
+const ABRUF_CACHE = new Map()
+const LETZTER_ABRUF = new Map()
+const MIN_ABSTAND_MS = Number(process.env.KYDON_API_ABSTAND_MS ?? 1000)
+
+async function hoeflichWarten(url) {
+  let host = ''
+  try { host = new URL(url).host } catch { /* ungültige URL: curl meldet den Fehler */ }
+  const jetzt = Date.now()
+  const frei = (LETZTER_ABRUF.get(host) ?? 0) + MIN_ABSTAND_MS
+  LETZTER_ABRUF.set(host, Math.max(jetzt, frei))
+  if (frei > jetzt) await new Promise((r) => setTimeout(r, frei - jetzt))
+}
+
+/** Führt curl aus und liefert stdout als Text (zwischengespeichert je URL und Lauf). */
+export function curlText(url, { timeout = 120, extra = [], ohneCache = false } = {}) {
+  const schluessel = `${url} ${extra.join(' ')}`
+  if (!ohneCache && ABRUF_CACHE.has(schluessel)) return ABRUF_CACHE.get(schluessel)
+  const p = hoeflichWarten(url).then(() => new Promise((res, rej) => {
     execFile(
       'curl',
-      ['-sS', '-L', '--fail-with-body', '--retry', '4', '--retry-delay', '5', '-m', String(timeout), '-A', UA, ...extra, url],
+      ['-sS', '-L', '--fail-with-body', '--retry', '5', '--retry-max-time', '300', '-m', String(timeout), '-A', UA, ...extra, url],
       { maxBuffer: 256 * 1024 * 1024 },
       (err, stdout, stderr) => {
         if (err) rej(new Error(`curl ${url}: ${stderr || err.message} ${String(stdout).slice(0, 300)}`))
         else res(stdout)
       },
     )
-  })
+  }))
+  if (!ohneCache) {
+    ABRUF_CACHE.set(schluessel, p)
+    p.catch(() => ABRUF_CACHE.delete(schluessel))
+  }
+  return p
 }
 
 export async function curlJson(url, opts) {

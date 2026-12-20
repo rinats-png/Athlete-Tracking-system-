@@ -4,7 +4,7 @@
   "doi": "10.35090/gatech/70296",
   "version": "2023",
   "lizenz": "CC-BY-4.0",
-  "abgerufen": "2026-12-20T11:30:33.112Z",
+  "abgerufen": "2026-12-20T12:08:22.220Z",
   "dateien": [
     {
       "pfad": "Angle_Torque_Power_Plots.zip",
@@ -22,7 +22,11 @@
       "pfad": "LabSetting.zip",
       "groesse": 1148152,
       "sha256": "3a4aa96b0ffe6be89317faa726e6729145b0bd166093b6ca1f7f86b4c5c64476",
-      "quellPruefsumme": "md5:4c7d2131dd5a90013e8653a6c921fd00"
+      "quellPruefsumme": "md5:4c7d2131dd5a90013e8653a6c921fd00",
+      "entfernt": {
+        "am": "2026-12-20T12:07:42.480Z",
+        "grund": "vollständig entpackt nach G-gatech-lowerlimb/extracted/LabSetting; Original-Prüfsumme bleibt dokumentiert, erneuter Download möglich"
+      }
     },
     {
       "pfad": "marker_abbreviations.txt",
@@ -40,7 +44,11 @@
       "pfad": "Segmentation.zip",
       "groesse": 1150878319,
       "sha256": "22d9944e4ef6acab47b9eec0b438642f694d2d0248e5ed7f101f529688c88f76",
-      "quellPruefsumme": "md5:c616813730a6c65902a20a99e5108cf9"
+      "quellPruefsumme": "md5:c616813730a6c65902a20a99e5108cf9",
+      "entfernt": {
+        "am": "2026-12-20T12:07:42.781Z",
+        "grund": "vollständig entpackt nach G-gatech-lowerlimb/extracted/Segmentation; Original-Prüfsumme bleibt dokumentiert, erneuter Download möglich"
+      }
     },
     {
       "pfad": "Torque_Angle_Plots.zip",
@@ -52,7 +60,11 @@
       "pfad": "Videos.zip",
       "groesse": 108001850,
       "sha256": "00b15a8c3e768df9c704050b0550c917ccfd8cd954a9835391b69b1d92337707",
-      "quellPruefsumme": "md5:a3943c98f4587c11b3941ff21668cba4"
+      "quellPruefsumme": "md5:a3943c98f4587c11b3941ff21668cba4",
+      "entfernt": {
+        "am": "2026-12-20T12:07:42.812Z",
+        "grund": "vollständig entpackt nach G-gatech-lowerlimb/extracted/Videos; Original-Prüfsumme bleibt dokumentiert, erneuter Download möglich"
+      }
     }
   ]
 }
