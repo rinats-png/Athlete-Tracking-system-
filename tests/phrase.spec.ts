@@ -128,4 +128,15 @@ test.describe('Sperren', () => {
     expect(consent, 'Einwilligung vor dem Aufruf').toBeLessThan(upstream)
     expect(kind, 'Art vor dem Aufruf').toBeLessThan(upstream)
   })
+
+  // R11.11 M-10: Ein ausgebliebenes Webhook-Ereignis darf ein abgelaufenes Abo
+  // nicht verlängern — die Stufe gilt nur bis `current_period_end`.
+  test('die Edge Function prüft das Laufzeitende der Stufe, bevor sie den Anbieter ruft', async () => {
+    const { readFileSync } = await import('node:fs')
+    const src = readFileSync(new URL('../supabase/functions/phrase/index.ts', import.meta.url), 'utf8')
+    const periodEnd = src.search(/r\.current_period_end == null \|\| Date\.parse\(r\.current_period_end\) > now/)
+    expect(src).toMatch(/select\('product, current_period_end'\)/)
+    expect(periodEnd, 'Laufzeitende geprüft').toBeGreaterThan(0)
+    expect(periodEnd, 'vor dem Aufruf').toBeLessThan(src.indexOf('/v1/messages'))
+  })
 })

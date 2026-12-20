@@ -130,10 +130,12 @@ Messen selbst war nie betroffen (Kern, FREE_CORE).
 Zahlung mehrere Tage erneut; so lange fehlen dem Kunden die Merkmale. Üblich
 ist eine Kulanz während der Wiederholungen. Nicht geändert (Produktfrage).
 
-**M-10 — `phrase` prüft das Laufzeitende nicht** · *offen*
+**M-10 — `phrase` prüft das Laufzeitende nicht** · *behoben (Edge Function, nicht ausgerollt)*
 `supabase/functions/phrase/index.ts:65` liest nur den Status. Bleibt ein
 Ereignis aus, gilt ein abgelaufenes Abo weiter. Vorschlag:
 `.or('current_period_end.is.null,current_period_end.gt.' + now)`.
+*Umgesetzt* als Filter im Code (Einmalkauf ohne Ende gilt weiter), Prüffall in
+`tests/phrase.spec.ts`. Wirksam erst nach dem Ausrollen der Function (A7).
 
 **M-12 — Stufenlabels der Registrierung nur deutsch (K01)** · *behoben*
 `src/features/auth/account.ts` lieferte fertige deutsche Preiszeilen
@@ -194,7 +196,7 @@ Nicht simuliert: echte Stripe-Ereignisse, Rechnungen, Steuern, Portal.
 ## Was bis zum Verkauf fehlt (Reihenfolge)
 
 1. Entscheidungen M-02, M-03, M-04, M-08, Frist M-05.
-2. Server-Patches M-06, M-07, M-10 umsetzen und an einer Stripe-Testumgebung
+2. Server-Patches M-06, M-07 umsetzen (M-10 erledigt) und an einer Stripe-Testumgebung
    prüfen (Testmodus, keine echten Zahlungen).
 3. Rechtsprüfung (oben), Stripe-Konto und Secrets, `VITE_BILLING=on`.
 4. Ein vollständiger Testkauf je Stufe im Stripe-Testmodus.

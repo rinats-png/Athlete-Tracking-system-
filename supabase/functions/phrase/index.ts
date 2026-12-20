@@ -61,10 +61,21 @@ Deno.serve(async (req: Request) => {
 
   const admin = createClient(url, serviceKey, { auth: { persistSession: false } })
 
-  // Stufe: Pro oder darüber, aktiv oder in der Testphase.
-  const { data: rows, error: readError } = await admin.from('entitlements').select('product').eq('user_id', userId).in('status', ['active', 'trialing'])
+  // Stufe: Pro oder darüber, aktiv oder in der Testphase — und nicht über das
+  // Laufzeitende hinaus. Bleibt ein Webhook-Ereignis aus, steht der Status
+  // weiter auf «active»; ohne diese Prüfung gälte ein abgelaufenes Abo
+  // unbegrenzt (R11.11, M-10). Einmalkäufe tragen kein Ende (null).
+  const { data: rows, error: readError } = await admin
+    .from('entitlements')
+    .select('product, current_period_end')
+    .eq('user_id', userId)
+    .in('status', ['active', 'trialing'])
   if (readError) return json(req, { error: 'read_failed' }, 500)
-  if (!((rows ?? []) as { product: string }[]).some((r) => PHRASE_PRODUCTS.includes(r.product))) return json(req, { error: 'not_entitled' }, 403)
+  const now = Date.now()
+  const entitled = ((rows ?? []) as { product: string; current_period_end: string | null }[]).some(
+    (r) => PHRASE_PRODUCTS.includes(r.product) && (r.current_period_end == null || Date.parse(r.current_period_end) > now),
+  )
+  if (!entitled) return json(req, { error: 'not_entitled' }, 403)
 
   // Trainerentwürfe über Athleten: gesperrt bis zum Nachtrag des AV-Vertrags.
   if (!PHRASE_KINDS_ENABLED.includes(body.kind)) return json(req, { error: 'kind_disabled' }, 403)
