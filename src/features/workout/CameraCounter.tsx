@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, Loader2, SwitchCamera, X } from 'lucide-react'
-import { appLandmarks, cameraVelocityLoss, counterSummary, countUnit, criteriaForSession, estimateView, featureTally, finishCounter, missingPoints, startCounter, startReps, stepCounter, viewMatches, type CounterState, type Landmark, type RepState } from '@/domain/repCounter'
+import { appLandmarks, cameraVelocityLoss, counterQuality, counterSummary, countUnit, criteriaForSession, estimateView, featureTally, finishCounter, missingPoints, startCounter, startReps, stepCounter, viewMatches, type CounterState, type Landmark, type RepState } from '@/domain/repCounter'
 import { comparableView, fromCounterSummary, poseModelId, toPastSets, type MotionSetSummaryV1 } from '@/domain/motionRecord'
 import { newId } from '@/lib/store/localStore'
 import { isDegreeMeasure, type BodyPoint, type CameraExercise } from '@/data/cameraExercises'
 import { planMode } from '@/domain/planMode'
 import { setStrain } from '@/domain/feedback'
 import { assessTempo, tempoBandsFor } from '@/domain/repTempo'
+import { compareToReference, referenceFor } from '@/domain/referenceReps'
 import { collectNewReps, FEATURE_FAMILIES, pushBiomechFrame, setObservations, startBiomech, type BiomechState, type RepFeatures } from '@/domain/biomech'
 import { useCalibrations } from './useCalibrations'
 import { loadPoseDetector, type PoseDetector, type PoseModel, type WorldPoint } from '@/lib/pose'
@@ -22,7 +23,7 @@ import { cn } from '@/lib/utils'
 import { formatNumber } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
 import { Row } from '@/components/ui/Row'
-import { CameraFeedback, SetFeedbackSummary, setSummaryFor, tempoLineText, type FeedbackHandle } from './feedback'
+import { CameraFeedback, referenceLineText, SetFeedbackSummary, setSummaryFor, tempoLineText, type FeedbackHandle } from './feedback'
 
 /**
  * Kamera zählt mit (Mockups «Vorher: aufstellen und prüfen», «Die Kamera
@@ -142,7 +143,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
   const poseModel = useRef<PoseModel | null>(null)
   // Biomechanik (R12.6): Merkmale je gezählter Wiederholung, mit der Kalibrierung (R12.7), falls vorhanden.
   // Der Bildpuffer lebt nur im Speicher (≤ 20 s) und wird nach jeder Wiederholung geleert; behalten wird nur `RepFeatures`.
-  const { latest: calibrations } = useCalibrations()
+  const { latest: calibrations, references } = useCalibrations()
   const calibRef = useRef(calibrations)
   calibRef.current = calibrations
   const bio = useRef<BiomechState | null>(null)
@@ -500,6 +501,8 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rule, facing])
 
+  /** Ansicht für die Referenz: die der Regel, bei Regeln ohne feste Ansicht die erkannte. */
+  const refView = (seen: string | null | undefined) => (rule.view === 'side' || rule.view === 'front' ? rule.view : seen)
   const count = Math.max(0, reps.reps.length + adjust)
   const finish = () => {
     unlockCues(locale)
@@ -530,7 +533,9 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
     const view = comparableView(motion?.qual?.view)
     const past = pastMotion && motion?.model ? toPastSets(pastMotion, rule.id, { model: motion.model }) : null
     const history = past ? { past, date: motion?.at ?? new Date().toISOString(), unit: isDegreeMeasure(rule.count) ? ('deg' as const) : ('percent' as const), ...(view ? { view } : {}) } : undefined
-    const s = stage === 'counting' ? setSummaryFor(done, cameraVelocityLoss(done), mode, criteria, history, feats.length ? { repFeatures: feats, observations, families: FEATURE_FAMILIES } : undefined) : null
+    // Eigene Referenz (R12.19c): gleiche Übung, die Ansicht dieses Satzes, dasselbe Modell.
+    const reference = referenceFor(references, rule.id, refView(view), poseModelId(poseModel.current))
+    const s = stage === 'counting' ? setSummaryFor(done, cameraVelocityLoss(done), mode, criteria, history, feats.length ? { repFeatures: feats, observations, families: FEATURE_FAMILIES } : undefined, reference) : null
     if (s) {
       setSummary({ s, n, motion })
       setStage('summary')
@@ -583,6 +588,9 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
   // Tempo und Umfang getrennt (R12.19c): eigene künstliche Prüfung für die Messunsicherheit, ebenfalls nur bei neuer Wiederholung.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const tempoBands = useMemo(() => tempoBandsFor(counter.current), [reps.reps.length, reps.reps.at(-1)?.timed])
+  // Letzte Wiederholung gegen die eigenen Referenzwiederholungen der Kalibrierung (R12.19c), nur Umfang.
+  const liveReference = referenceFor(references, rule.id, refView(checks.seen), poseModelId(poseModel.current))
+  const referenceLine = liveReference && last ? referenceLineText(compareToReference([last], liveReference, { rule, noise: counterQuality(counter.current).noiseDeg, bands: null }), t, locale, countUnit(rule)) : null
   const pace = tempoLineText(assessTempo({ rule, reps: reps.reps, bands: tempoBands }), t, locale, countUnit(rule))
   const maxSpeed = Math.max(1, ...reps.reps.filter((r) => r.timed).map((r) => r.speed))
   const bars = Math.max(target ?? 0, reps.reps.length, 1)
@@ -684,6 +692,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
                 {pace.detail && <span className="block text-[12px]" data-testid="camera-pace-detail">{pace.detail}</span>}
               </p>
               {lastLine && <p className="mt-1 text-[13px] text-ink-secondary" data-testid="camera-last">{t('workout.camera.lastRep', { text: lastLine })}</p>}
+              {referenceLine && <p className="mt-1 text-[13px] text-ink-secondary" data-testid="camera-reference">{referenceLine}</p>}
               {skipReason && <p className="mt-1 text-[13px] text-[var(--warning)]" data-testid="camera-skipped">{t('motionModel.skipped', { n: skipped.length, reason: skipReason })}</p>}
               {featureLines.map((f) => (
                 <p key={f.id} className="mt-1 text-[13px] text-ink-secondary" data-testid={`camera-feature-${f.id}`}>{t('workout.camera.tally', { feature: t(`workout.camera.feature.${f.id}`), yes: f.tally.yes, of: f.tally.of })}</p>

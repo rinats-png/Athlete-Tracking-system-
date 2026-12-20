@@ -4793,6 +4793,10 @@
         "tilted": "Telefoon staat scheef",
         "low": "Telefoon staat erg laag",
         "high": "Telefoon staat erg hoog"
+      },
+      "ref": {
+        "within": "Uitslag binnen je referentie (± {{u}}).",
+        "change": "Uitslag ten opzichte van je referentie: {{delta}} (± {{u}})."
       }
     },
     "clock": {
@@ -5125,7 +5129,23 @@
         "first": "eerste set",
         "notEnough": "te weinig herhalingen"
       },
-      "done": "Overnemen · {{count}}"
+      "done": "Overnemen · {{count}}",
+      "ref": {
+        "title": "Ten opzichte van je referentie",
+        "rom": {
+          "within": "Uitslag binnen je referentie: {{value}} tegenover {{ref}} (± {{u}}).",
+          "change": "Uitslag ten opzichte van je referentie: {{delta}} ({{value}} tegenover {{ref}}, ± {{u}})."
+        },
+        "tempo": {
+          "within": "{{metric}} binnen je referentie: {{value}} s tegenover {{ref}} s (± {{u}}%).",
+          "change": "{{metric}} ten opzichte van je referentie: {{delta}}% ({{value}} s tegenover {{ref}} s, ± {{u}}%)."
+        },
+        "metric": {
+          "concentricS": "Hijsfase",
+          "totalS": "Duur per herhaling"
+        },
+        "basis": "Referentie uit je kalibratie: je eigen uitvoering als vergelijkingsbasis, geen voorschrift. Alleen veranderingen boven de meetfout."
+      }
     }
   },
   "stage": {
@@ -6005,6 +6025,43 @@
     "save": "Opslaan",
     "discard": "Weggooien",
     "link": "Camera kalibreren (vrijwillig)",
-    "linkDone": "Gekalibreerd: {{views}}"
+    "linkDone": "Gekalibreerd: {{views}}",
+    "ref": {
+      "title": "Referentieherhalingen (optioneel)",
+      "intro": "Doe na het stilstaan {{min}}–{{max}} herhalingen van één oefening. KYDON onthoudt je eigen bewegingsuitslag en verloop als vergelijkingsbasis voor je sets – niet als correcte ideale uitvoering.",
+      "pick": "Oefening kiezen",
+      "none": "Zonder referentieherhalingen",
+      "chosen": "Oefening: {{name}} · aanzicht {{view}}",
+      "repsTitle": "Nu {{min}}–{{max}} herhalingen: {{name}}",
+      "repsHint": "Beweeg zoals in je normale set. Onbruikbare pogingen worden met reden verworpen.",
+      "count": "Bruikbaar: {{ok}} (nodig {{min}}–{{max}})",
+      "finish": "Evalueren",
+      "retry": "Herhalen",
+      "attemptOk": "Poging {{n}}: gebruikt",
+      "attemptBad": "Poging {{n}}: verworpen – {{reason}}",
+      "reason": {
+        "notCounted": "niet geteld ({{why}})",
+        "untimed": "onderbreking in de herkenning, duur niet meetbaar",
+        "lowQuality": "lichaamspunten slecht zichtbaar",
+        "wrongView": "verkeerd aanzicht",
+        "romOutlier": "bewegingsuitslag wijkt sterk af van de andere",
+        "tempoOutlier": "duur wijkt sterk af van de andere",
+        "extra": "meer dan {{max}} herhalingen, niet nodig"
+      },
+      "doneTitle": "Referentie opgenomen: {{name}}",
+      "failed": "Te weinig bruikbare herhalingen ({{ok}}, minstens {{min}} nodig). Herhaal de opname of sla alleen de beginhouding op.",
+      "rom": "Je eigen bewegingsuitslag: {{value}} ± {{u}}",
+      "path": "Verloop: beginhouding {{top}}, keerpunt {{bottom}}",
+      "share": "Eerste fase: {{share}} % van de duur (± {{u}})",
+      "duration": "Duur per herhaling: {{value}} s ± {{u}} s",
+      "used": "{{n}} herhalingen gebruikt, {{rejected}} verworpen",
+      "basis": "Vergelijkingsbasis voor je volgende sets van deze oefening in dit aanzicht – geen correcte ideale uitvoering.",
+      "savedItem": "Referentie {{name}} ({{view}}): {{value}} ± {{u}}",
+      "reset": "Terugzetten",
+      "unit": {
+        "deg": "{{v}}°",
+        "percent": "{{v}}%"
+      }
+    }
   }
 }

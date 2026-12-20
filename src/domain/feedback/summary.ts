@@ -16,6 +16,7 @@ import type { HistoryComparison } from './history'
 import { repQuality, type SetStartReference } from './observe'
 import type { PlannedHint } from './types'
 import { assessTempo, type TempoAssessment, type TempoBands } from '@/domain/repTempo'
+import { compareToReference, type ReferenceComparison, type ReferenceRepsV1 } from '@/domain/referenceReps'
 
 export interface RepRow {
   index: number
@@ -58,6 +59,12 @@ export interface SetSummary {
    * der Anzeige die Zeile «Tempoverlust» (Grad/s vermengt Umfang und Tempo).
    */
   tempo: TempoAssessment
+  /**
+   * Satz gegen die eigenen Referenzwiederholungen der Kalibrierung (R12.19c):
+   * Umfang und Dauer, nur über dem Messfehler beider Seiten; null ohne
+   * passende Referenz (Übung, Ansicht, Modell).
+   */
+  reference: ReferenceComparison | null
   /** Nicht gezählte Zyklen (ohne das Abfangen nach Sprüngen). */
   notCounted: { total: number; unassessable: Partial<Record<UnassessableReason, number>>; rejected: number; rejectedBy: Partial<Record<string, number>> }
   hints: PlannedHint[]
@@ -93,6 +100,8 @@ export function summarizeSet(o: {
   /** Richtung der Wege (für die Hebephase); ohne sie gilt die Gesamtdauer. */
   firstPhase?: 'eccentric' | 'concentric' | null
   tempoBands?: TempoBands | null
+  reference?: ReferenceRepsV1 | null
+  noise?: number | null
   unit: 'deg' | 'percent'
   reps: readonly Rep[]
   skipped: readonly SkippedCycle[]
@@ -149,6 +158,7 @@ export function summarizeSet(o: {
     romU: rom.uRep,
     velocityLoss: o.velocityLoss,
     tempo: assessTempo({ rule: { firstPhase: o.firstPhase ?? null }, reps: o.reps, bands: o.tempoBands ?? null }),
+    reference: o.reference ? compareToReference(o.reps, o.reference, { rule: { firstPhase: o.firstPhase ?? null }, noise: o.noise ?? null, bands: o.tempoBands ?? null }) : null,
     notCounted: { total: skipped.length, unassessable, rejected, rejectedBy },
     hints: [...o.hints],
     history: o.detection.history,

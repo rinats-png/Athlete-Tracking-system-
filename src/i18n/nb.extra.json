@@ -4793,6 +4793,10 @@
         "tilted": "Telefonen står skjevt",
         "low": "Telefonen står svært lavt",
         "high": "Telefonen står svært høyt"
+      },
+      "ref": {
+        "within": "Utslag innenfor referansen din (± {{u}}).",
+        "change": "Utslag sammenlignet med referansen din: {{delta}} (± {{u}})."
       }
     },
     "clock": {
@@ -5125,7 +5129,23 @@
         "first": "første sett",
         "notEnough": "for få repetisjoner"
       },
-      "done": "Overfør · {{count}}"
+      "done": "Overfør · {{count}}",
+      "ref": {
+        "title": "Mot referansen din",
+        "rom": {
+          "within": "Utslag innenfor referansen din: {{value}} mot {{ref}} (± {{u}}).",
+          "change": "Utslag sammenlignet med referansen din: {{delta}} ({{value}} mot {{ref}}, ± {{u}})."
+        },
+        "tempo": {
+          "within": "{{metric}} innenfor referansen din: {{value}} s mot {{ref}} s (± {{u}} %).",
+          "change": "{{metric}} sammenlignet med referansen din: {{delta}} % ({{value}} s mot {{ref}} s, ± {{u}} %)."
+        },
+        "metric": {
+          "concentricS": "Løftefase",
+          "totalS": "Varighet per repetisjon"
+        },
+        "basis": "Referanse fra kalibreringen din: din egen utførelse som sammenligningsgrunnlag, ikke et krav. Bare endringer utover målefeilen."
+      }
     }
   },
   "stage": {
@@ -6005,6 +6025,43 @@
     "save": "Lagre",
     "discard": "Forkast",
     "link": "Kalibrer kameraet (frivillig)",
-    "linkDone": "Kalibrert: {{views}}"
+    "linkDone": "Kalibrert: {{views}}",
+    "ref": {
+      "title": "Referanserepetisjoner (valgfritt)",
+      "intro": "Gjør etter den rolige stillingen {{min}}–{{max}} repetisjoner av én øvelse. KYDON lagrer ditt eget bevegelsesutslag og forløp som sammenligningsgrunnlag for settene dine – ikke som korrekt idealutførelse.",
+      "pick": "Velg øvelse",
+      "none": "Uten referanserepetisjoner",
+      "chosen": "Øvelse: {{name}} · visning {{view}}",
+      "repsTitle": "Nå {{min}}–{{max}} repetisjoner: {{name}}",
+      "repsHint": "Beveg deg som i ditt vanlige sett. Ubrukelige forsøk forkastes med begrunnelse.",
+      "count": "Brukbare: {{ok}} (trengs {{min}}–{{max}})",
+      "finish": "Evaluer",
+      "retry": "Gjenta",
+      "attemptOk": "Forsøk {{n}}: brukt",
+      "attemptBad": "Forsøk {{n}}: forkastet – {{reason}}",
+      "reason": {
+        "notCounted": "ikke telt ({{why}})",
+        "untimed": "hull i gjenkjenningen, varighet kan ikke måles",
+        "lowQuality": "kroppspunkter dårlig synlige",
+        "wrongView": "feil visning",
+        "romOutlier": "bevegelsesutslaget avviker mye fra de andre",
+        "tempoOutlier": "varigheten avviker mye fra de andre",
+        "extra": "mer enn {{max}} repetisjoner, ikke nødvendig"
+      },
+      "doneTitle": "Referanse tatt opp: {{name}}",
+      "failed": "For få brukbare repetisjoner ({{ok}}, minst {{min}} trengs). Gjenta opptaket eller lagre bare utgangsstillingen.",
+      "rom": "Ditt eget bevegelsesutslag: {{value}} ± {{u}}",
+      "path": "Forløp: utgangsstilling {{top}}, vendepunkt {{bottom}}",
+      "share": "Første fase: {{share}} % av varigheten (± {{u}})",
+      "duration": "Varighet per repetisjon: {{value}} s ± {{u}} s",
+      "used": "{{n}} repetisjoner brukt, {{rejected}} forkastet",
+      "basis": "Sammenligningsgrunnlag for dine neste sett av denne øvelsen i denne visningen – ikke en korrekt idealutførelse.",
+      "savedItem": "Referanse {{name}} ({{view}}): {{value}} ± {{u}}",
+      "reset": "Tilbakestill",
+      "unit": {
+        "deg": "{{v}}°",
+        "percent": "{{v}} %"
+      }
+    }
   }
 }

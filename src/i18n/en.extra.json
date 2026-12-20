@@ -4793,6 +4793,10 @@
         "tilted": "Phone is tilted",
         "low": "Phone is very low",
         "high": "Phone is very high"
+      },
+      "ref": {
+        "within": "Range within your reference (± {{u}}).",
+        "change": "Range compared with your reference: {{delta}} (± {{u}})."
       }
     },
     "clock": {
@@ -5125,7 +5129,23 @@
         "first": "first set",
         "notEnough": "too few reps"
       },
-      "done": "Use · {{count}}"
+      "done": "Use · {{count}}",
+      "ref": {
+        "title": "Against your reference",
+        "rom": {
+          "within": "Range within your reference: {{value}} vs {{ref}} (± {{u}}).",
+          "change": "Range compared with your reference: {{delta}} ({{value}} vs {{ref}}, ± {{u}})."
+        },
+        "tempo": {
+          "within": "{{metric}} within your reference: {{value}} s vs {{ref}} s (± {{u}}%).",
+          "change": "{{metric}} compared with your reference: {{delta}}% ({{value}} s vs {{ref}} s, ± {{u}}%)."
+        },
+        "metric": {
+          "concentricS": "Lifting phase",
+          "totalS": "Duration per rep"
+        },
+        "basis": "Reference from your calibration: your own execution as a basis for comparison, not a target. Only changes beyond the measurement error."
+      }
     }
   },
   "stage": {
@@ -6005,6 +6025,43 @@
     "save": "Save",
     "discard": "Discard",
     "link": "Calibrate the camera (optional)",
-    "linkDone": "Calibrated: {{views}}"
+    "linkDone": "Calibrated: {{views}}",
+    "ref": {
+      "title": "Reference reps (optional)",
+      "intro": "After standing still, do {{min}}–{{max}} reps of one exercise. KYDON keeps your own range of motion and movement course as a basis for comparing your sets – not as a correct ideal technique.",
+      "pick": "Choose exercise",
+      "none": "Without reference reps",
+      "chosen": "Exercise: {{name}} · view {{view}}",
+      "repsTitle": "Now {{min}}–{{max}} reps: {{name}}",
+      "repsHint": "Move as in your normal set. Unusable attempts are discarded with a reason.",
+      "count": "Usable: {{ok}} (needed {{min}}–{{max}})",
+      "finish": "Evaluate",
+      "retry": "Repeat",
+      "attemptOk": "Attempt {{n}}: used",
+      "attemptBad": "Attempt {{n}}: discarded – {{reason}}",
+      "reason": {
+        "notCounted": "not counted ({{why}})",
+        "untimed": "gap in detection, duration not measurable",
+        "lowQuality": "body points poorly visible",
+        "wrongView": "wrong view",
+        "romOutlier": "range of motion differs strongly from the others",
+        "tempoOutlier": "duration differs strongly from the others",
+        "extra": "more than {{max}} reps, not needed"
+      },
+      "doneTitle": "Reference recorded: {{name}}",
+      "failed": "Too few usable reps ({{ok}}, at least {{min}} needed). Repeat the recording or save only the starting position.",
+      "rom": "Your range of motion: {{value}} ± {{u}}",
+      "path": "Course: starting position {{top}}, turning point {{bottom}}",
+      "share": "First phase: {{share}} % of the duration (± {{u}})",
+      "duration": "Duration per rep: {{value}} s ± {{u}} s",
+      "used": "{{n}} reps used, {{rejected}} discarded",
+      "basis": "Basis for comparing your next sets of this exercise in this view – not a correct ideal technique.",
+      "savedItem": "Reference {{name}} ({{view}}): {{value}} ± {{u}}",
+      "reset": "Reset",
+      "unit": {
+        "deg": "{{v}}°",
+        "percent": "{{v}}%"
+      }
+    }
   }
 }

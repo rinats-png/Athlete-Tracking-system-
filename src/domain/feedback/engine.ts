@@ -48,5 +48,5 @@ export function finishFeedback(input: DetectInput, o: { mode: PlanMode; settings
   const t = input.t ?? input.reps.at(-1)?.endT ?? 0
   const { emit } = planHints(startPlan(), detection.candidates, { t, moment: 'afterSet', strain: 'normal', mode: o.mode, settings: o.settings, criteria: input.criteria })
   const unit = o.unit ?? (isDegreeMeasure(input.rule.count) ? 'deg' : 'percent')
-  return summarizeSet({ ruleId: input.rule.id, firstPhase: input.rule.firstPhase ?? null, tempoBands: input.tempoBands ?? null, unit, reps: input.reps, skipped: input.skipped, velocityLoss: input.velocityLoss, detection, hints: emit })
+  return summarizeSet({ ruleId: input.rule.id, firstPhase: input.rule.firstPhase ?? null, tempoBands: input.tempoBands ?? null, reference: input.reference ?? null, noise: input.noise, unit, reps: input.reps, skipped: input.skipped, velocityLoss: input.velocityLoss, detection, hints: emit })
 }

@@ -4793,6 +4793,10 @@
         "tilted": "Le téléphone est penché",
         "low": "Le téléphone est très bas",
         "high": "Le téléphone est très haut"
+      },
+      "ref": {
+        "within": "Amplitude dans ta référence (± {{u}}).",
+        "change": "Amplitude par rapport à ta référence : {{delta}} (± {{u}})."
       }
     },
     "clock": {
@@ -5125,7 +5129,23 @@
         "first": "première série",
         "notEnough": "trop peu de répétitions"
       },
-      "done": "Valider · {{count}}"
+      "done": "Valider · {{count}}",
+      "ref": {
+        "title": "Par rapport à ta référence",
+        "rom": {
+          "within": "Amplitude dans ta référence : {{value}} contre {{ref}} (± {{u}}).",
+          "change": "Amplitude par rapport à ta référence : {{delta}} ({{value}} contre {{ref}}, ± {{u}})."
+        },
+        "tempo": {
+          "within": "{{metric}} dans ta référence : {{value}} s contre {{ref}} s (± {{u}} %).",
+          "change": "{{metric}} par rapport à ta référence : {{delta}} % ({{value}} s contre {{ref}} s, ± {{u}} %)."
+        },
+        "metric": {
+          "concentricS": "Phase de levée",
+          "totalS": "Durée par répétition"
+        },
+        "basis": "Référence issue de ta calibration : ta propre exécution comme base de comparaison, pas une consigne. Seuls les changements au-delà de l’erreur de mesure."
+      }
     }
   },
   "stage": {
@@ -6005,6 +6025,43 @@
     "save": "Enregistrer",
     "discard": "Abandonner",
     "link": "Calibrer la caméra (facultatif)",
-    "linkDone": "Calibré : {{views}}"
+    "linkDone": "Calibré : {{views}}",
+    "ref": {
+      "title": "Répétitions de référence (facultatif)",
+      "intro": "Après être resté immobile, fais {{min}} à {{max}} répétitions d’un exercice. KYDON retient ton amplitude et ton déroulé comme base de comparaison pour tes séries – pas comme exécution idéale correcte.",
+      "pick": "Choisir l’exercice",
+      "none": "Sans répétitions de référence",
+      "chosen": "Exercice : {{name}} · vue {{view}}",
+      "repsTitle": "Maintenant {{min}} à {{max}} répétitions : {{name}}",
+      "repsHint": "Bouge comme dans ta série habituelle. Les essais inutilisables sont écartés avec un motif.",
+      "count": "Utilisables : {{ok}} (requis {{min}} à {{max}})",
+      "finish": "Évaluer",
+      "retry": "Recommencer",
+      "attemptOk": "Essai {{n}} : utilisé",
+      "attemptBad": "Essai {{n}} : écarté – {{reason}}",
+      "reason": {
+        "notCounted": "non compté ({{why}})",
+        "untimed": "interruption de la détection, durée non mesurable",
+        "lowQuality": "points du corps peu visibles",
+        "wrongView": "mauvaise vue",
+        "romOutlier": "amplitude très différente des autres",
+        "tempoOutlier": "durée très différente des autres",
+        "extra": "plus de {{max}} répétitions, inutile"
+      },
+      "doneTitle": "Référence enregistrée : {{name}}",
+      "failed": "Trop peu de répétitions utilisables ({{ok}}, au moins {{min}} requises). Recommence l’enregistrement ou enregistre seulement la position de départ.",
+      "rom": "Ton amplitude : {{value}} ± {{u}}",
+      "path": "Déroulé : position de départ {{top}}, point de retournement {{bottom}}",
+      "share": "Première phase : {{share}} % de la durée (± {{u}})",
+      "duration": "Durée par répétition : {{value}} s ± {{u}} s",
+      "used": "{{n}} répétitions utilisées, {{rejected}} écartées",
+      "basis": "Base de comparaison pour tes prochaines séries de cet exercice dans cette vue – pas une exécution idéale correcte.",
+      "savedItem": "Référence {{name}} ({{view}}) : {{value}} ± {{u}}",
+      "reset": "Réinitialiser",
+      "unit": {
+        "deg": "{{v}}°",
+        "percent": "{{v}} %"
+      }
+    }
   }
 }

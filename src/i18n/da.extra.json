@@ -4793,6 +4793,10 @@
         "tilted": "Telefonen står skævt",
         "low": "Telefonen står meget lavt",
         "high": "Telefonen står meget højt"
+      },
+      "ref": {
+        "within": "Udslag inden for din reference (± {{u}}).",
+        "change": "Udslag i forhold til din reference: {{delta}} (± {{u}})."
       }
     },
     "clock": {
@@ -5125,7 +5129,23 @@
         "first": "første sæt",
         "notEnough": "for få gentagelser"
       },
-      "done": "Overfør · {{count}}"
+      "done": "Overfør · {{count}}",
+      "ref": {
+        "title": "I forhold til din reference",
+        "rom": {
+          "within": "Udslag inden for din reference: {{value}} mod {{ref}} (± {{u}}).",
+          "change": "Udslag i forhold til din reference: {{delta}} ({{value}} mod {{ref}}, ± {{u}})."
+        },
+        "tempo": {
+          "within": "{{metric}} inden for din reference: {{value}} s mod {{ref}} s (± {{u}} %).",
+          "change": "{{metric}} i forhold til din reference: {{delta}} % ({{value}} s mod {{ref}} s, ± {{u}} %)."
+        },
+        "metric": {
+          "concentricS": "Løftefase",
+          "totalS": "Varighed pr. gentagelse"
+        },
+        "basis": "Reference fra din kalibrering: din egen udførelse som sammenligningsgrundlag, ikke et krav. Kun ændringer ud over måleusikkerheden."
+      }
     }
   },
   "stage": {
@@ -6005,6 +6025,43 @@
     "save": "Gem",
     "discard": "Kassér",
     "link": "Kalibrér kameraet (frivilligt)",
-    "linkDone": "Kalibreret: {{views}}"
+    "linkDone": "Kalibreret: {{views}}",
+    "ref": {
+      "title": "Referencegentagelser (valgfrit)",
+      "intro": "Lav efter den rolige stilling {{min}}–{{max}} gentagelser af én øvelse. KYDON gemmer dit eget bevægeudslag og forløb som sammenligningsgrundlag for dine sæt – ikke som korrekt idealudførelse.",
+      "pick": "Vælg øvelse",
+      "none": "Uden referencegentagelser",
+      "chosen": "Øvelse: {{name}} · visning {{view}}",
+      "repsTitle": "Nu {{min}}–{{max}} gentagelser: {{name}}",
+      "repsHint": "Bevæg dig som i dit normale sæt. Ubrugelige forsøg kasseres med en begrundelse.",
+      "count": "Brugbare: {{ok}} (kræves {{min}}–{{max}})",
+      "finish": "Evaluer",
+      "retry": "Gentag",
+      "attemptOk": "Forsøg {{n}}: brugt",
+      "attemptBad": "Forsøg {{n}}: kasseret – {{reason}}",
+      "reason": {
+        "notCounted": "ikke talt ({{why}})",
+        "untimed": "hul i genkendelsen, varighed kan ikke måles",
+        "lowQuality": "kropspunkter dårligt synlige",
+        "wrongView": "forkert visning",
+        "romOutlier": "bevægeudslaget afviger meget fra de andre",
+        "tempoOutlier": "varigheden afviger meget fra de andre",
+        "extra": "mere end {{max}} gentagelser, ikke nødvendigt"
+      },
+      "doneTitle": "Reference optaget: {{name}}",
+      "failed": "For få brugbare gentagelser ({{ok}}, mindst {{min}} kræves). Gentag optagelsen eller gem kun udgangsstillingen.",
+      "rom": "Dit eget bevægeudslag: {{value}} ± {{u}}",
+      "path": "Forløb: udgangsstilling {{top}}, vendepunkt {{bottom}}",
+      "share": "Første fase: {{share}} % af varigheden (± {{u}})",
+      "duration": "Varighed pr. gentagelse: {{value}} s ± {{u}} s",
+      "used": "{{n}} gentagelser brugt, {{rejected}} kasseret",
+      "basis": "Sammenligningsgrundlag for dine næste sæt af denne øvelse i denne visning – ikke en korrekt idealudførelse.",
+      "savedItem": "Reference {{name}} ({{view}}): {{value}} ± {{u}}",
+      "reset": "Nulstil",
+      "unit": {
+        "deg": "{{v}}°",
+        "percent": "{{v}} %"
+      }
+    }
   }
 }

@@ -4793,6 +4793,10 @@
         "tilted": "Telefon steht schief",
         "low": "Telefon steht sehr tief",
         "high": "Telefon steht sehr hoch"
+      },
+      "ref": {
+        "within": "Umfang im Bereich deiner Referenz (± {{u}}).",
+        "change": "Umfang gegenüber deiner Referenz: {{delta}} (± {{u}})."
       }
     },
     "clock": {
@@ -5125,7 +5129,23 @@
         "first": "erster Satz",
         "notEnough": "zu wenige Wiederholungen"
       },
-      "done": "Übernehmen · {{count}}"
+      "done": "Übernehmen · {{count}}",
+      "ref": {
+        "title": "Gegen deine Referenz",
+        "rom": {
+          "within": "Umfang im Bereich deiner Referenz: {{value}} gegenüber {{ref}} (± {{u}}).",
+          "change": "Umfang gegenüber deiner Referenz: {{delta}} ({{value}} gegenüber {{ref}}, ± {{u}})."
+        },
+        "tempo": {
+          "within": "{{metric}} im Bereich deiner Referenz: {{value}} s gegenüber {{ref}} s (± {{u}} %).",
+          "change": "{{metric}} gegenüber deiner Referenz: {{delta}} % ({{value}} s gegenüber {{ref}} s, ± {{u}} %)."
+        },
+        "metric": {
+          "concentricS": "Hebephase",
+          "totalS": "Dauer je Wiederholung"
+        },
+        "basis": "Referenz aus deiner Kalibrierung: deine eigene Ausführung als Vergleichsbasis, keine Vorgabe. Nur Veränderungen über dem Messfehler."
+      }
     }
   },
   "stage": {
@@ -6005,6 +6025,43 @@
     "save": "Speichern",
     "discard": "Verwerfen",
     "link": "Kamera kalibrieren (freiwillig)",
-    "linkDone": "Kalibriert: {{views}}"
+    "linkDone": "Kalibriert: {{views}}",
+    "ref": {
+      "title": "Referenzwiederholungen (freiwillig)",
+      "intro": "Mach nach dem ruhigen Stehen {{min}}–{{max}} Wiederholungen einer Übung. KYDON merkt sich deinen eigenen Bewegungsumfang und Verlauf als Vergleichsbasis für deine Sätze – nicht als korrekte Idealausführung.",
+      "pick": "Übung wählen",
+      "none": "Ohne Referenzwiederholungen",
+      "chosen": "Übung: {{name}} · Ansicht {{view}}",
+      "repsTitle": "Jetzt {{min}}–{{max}} Wiederholungen: {{name}}",
+      "repsHint": "Bewege dich wie in deinem normalen Satz. Unbrauchbare Versuche werden mit Grund verworfen.",
+      "count": "Brauchbar: {{ok}} (nötig {{min}}–{{max}})",
+      "finish": "Auswerten",
+      "retry": "Wiederholen",
+      "attemptOk": "Versuch {{n}}: verwendet",
+      "attemptBad": "Versuch {{n}}: verworfen – {{reason}}",
+      "reason": {
+        "notCounted": "nicht gezählt ({{why}})",
+        "untimed": "Lücke in der Erkennung, Dauer nicht messbar",
+        "lowQuality": "Körperpunkte schlecht sichtbar",
+        "wrongView": "falsche Ansicht",
+        "romOutlier": "Bewegungsumfang weicht stark von den übrigen ab",
+        "tempoOutlier": "Dauer weicht stark von den übrigen ab",
+        "extra": "mehr als {{max}} Wiederholungen, nicht nötig"
+      },
+      "doneTitle": "Referenz aufgenommen: {{name}}",
+      "failed": "Zu wenige brauchbare Wiederholungen ({{ok}}, nötig mindestens {{min}}). Wiederhole die Aufnahme oder speichere nur die Ausgangsstellung.",
+      "rom": "Eigener Bewegungsumfang: {{value}} ± {{u}}",
+      "path": "Verlauf: Ausgangsstellung {{top}}, Umkehrpunkt {{bottom}}",
+      "share": "Erster Weg: {{share}} % der Dauer (± {{u}})",
+      "duration": "Dauer je Wiederholung: {{value}} s ± {{u}} s",
+      "used": "{{n}} Wiederholungen verwendet, {{rejected}} verworfen",
+      "basis": "Vergleichsbasis für deine nächsten Sätze dieser Übung in dieser Ansicht – keine korrekte Idealausführung.",
+      "savedItem": "Referenz {{name}} ({{view}}): {{value}} ± {{u}}",
+      "reset": "Zurücksetzen",
+      "unit": {
+        "deg": "{{v}}°",
+        "percent": "{{v}} %"
+      }
+    }
   }
 }

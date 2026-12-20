@@ -2,12 +2,13 @@ import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import type { TFunction } from 'i18next'
 import { CAMERA_EXERCISES, type CameraExercise } from '../src/data/cameraExercises'
-import { cameraVelocityLoss, counterQuality, finishCounter, startCounter, stepCounter, type CounterState, type Landmark } from '../src/domain/repCounter'
+import { cameraVelocityLoss, counterQuality, finishCounter, startCounter, stepCounter, type CounterState } from '../src/domain/repCounter'
 import { assessTempo, repTempo, tempoBands, tempoBandsFor, TEMPO_METRICS, type TempoAssessment } from '../src/domain/repTempo'
 import { finishFeedback, inputFromCounter, DEFAULT_SETTINGS } from '../src/domain/feedback'
 import { tempoLineText } from '../src/features/workout/feedback/hintText'
 import { APP_LOCALES as LOCALES, type AppLocale } from '../src/i18n/locales'
-import { BODIES, filmed, FRONT, MOVES, rng, SIDE, type Camera } from './motionModelsSynth'
+import { FRONT, MOVES, SIDE } from './motionModelsSynth'
+import { frames, type Cycle } from './repSynth'
 
 /**
  * Tempo und Bewegungsumfang getrennt (R12.19c, docs/r12/tempo.md): rein,
@@ -18,41 +19,6 @@ import { BODIES, filmed, FRONT, MOVES, rng, SIDE, type Camera } from './motionMo
  */
 
 const rule = (id: string) => CAMERA_EXERCISES.find((e) => e.id === id) as CameraExercise
-interface Cycle {
-  /** Dauer erster Weg / Rückweg (s). */
-  t1: number
-  t2: number
-  /** Anteil des vollen Wegs (1 = ganzer Umfang). */
-  depth?: number
-}
-
-/** Bildfolge mit eigener Dauer und Tiefe je Wiederholung (wie `takeFrames`, aber je Zyklus). */
-function frames(move: keyof typeof MOVES, cycles: Cycle[], o: { fps: number; noise: number; jitter?: number; seed: number }, cam: Camera) {
-  const gen = filmed(MOVES[move], BODIES.mittel, cam)
-  const r = rng(o.seed)
-  const out: { t: number; lm: Landmark[] }[] = []
-  let t = 0
-  const push = (u: number) => {
-    out.push({ t, lm: gen(u).map((p) => ({ ...p, x: p.x + r() * o.noise, y: p.y + r() * o.noise })) })
-    t += (1 / o.fps) * (1 + 2 * (o.jitter ?? 0) * r())
-  }
-  const hold = (d: number) => {
-    const end = t + d
-    while (t < end) push(0)
-  }
-  hold(0.7)
-  for (const c of cycles) {
-    const d = c.depth ?? 1
-    let s0 = t
-    while (t < s0 + c.t1) push((d * (1 - Math.cos((Math.PI * (t - s0)) / c.t1))) / 2)
-    s0 = t
-    while (t < s0 + c.t2) push((d * (1 + Math.cos((Math.PI * (t - s0)) / c.t2))) / 2)
-    hold(0.5)
-  }
-  hold(0.7)
-  return out
-}
-
 function counted(id: string, move: keyof typeof MOVES, cycles: Cycle[], o: Parameters<typeof frames>[2]): CounterState {
   // Kamera wie von der Regel verlangt (Klimmzug und Hampelmann von vorn).
   const cam = rule(id).view === 'front' ? FRONT : SIDE

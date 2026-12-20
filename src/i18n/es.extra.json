@@ -4793,6 +4793,10 @@
         "tilted": "El móvil está inclinado",
         "low": "El móvil está muy bajo",
         "high": "El móvil está muy alto"
+      },
+      "ref": {
+        "within": "Rango dentro de tu referencia (± {{u}}).",
+        "change": "Rango frente a tu referencia: {{delta}} (± {{u}})."
       }
     },
     "clock": {
@@ -5125,7 +5129,23 @@
         "first": "primera serie",
         "notEnough": "demasiado pocas repeticiones"
       },
-      "done": "Aceptar · {{count}}"
+      "done": "Aceptar · {{count}}",
+      "ref": {
+        "title": "Frente a tu referencia",
+        "rom": {
+          "within": "Rango dentro de tu referencia: {{value}} frente a {{ref}} (± {{u}}).",
+          "change": "Rango frente a tu referencia: {{delta}} ({{value}} frente a {{ref}}, ± {{u}})."
+        },
+        "tempo": {
+          "within": "{{metric}} dentro de tu referencia: {{value}} s frente a {{ref}} s (± {{u}} %).",
+          "change": "{{metric}} frente a tu referencia: {{delta}} % ({{value}} s frente a {{ref}} s, ± {{u}} %)."
+        },
+        "metric": {
+          "concentricS": "Fase de subida",
+          "totalS": "Duración por repetición"
+        },
+        "basis": "Referencia de tu calibración: tu propia ejecución como base de comparación, no una pauta. Solo cambios por encima del error de medición."
+      }
     }
   },
   "stage": {
@@ -6005,6 +6025,43 @@
     "save": "Guardar",
     "discard": "Descartar",
     "link": "Calibrar la cámara (opcional)",
-    "linkDone": "Calibrada: {{views}}"
+    "linkDone": "Calibrada: {{views}}",
+    "ref": {
+      "title": "Repeticiones de referencia (opcional)",
+      "intro": "Después de estar quieto, haz {{min}}–{{max}} repeticiones de un ejercicio. KYDON guarda tu propio rango de movimiento y recorrido como base de comparación para tus series, no como ejecución ideal correcta.",
+      "pick": "Elegir ejercicio",
+      "none": "Sin repeticiones de referencia",
+      "chosen": "Ejercicio: {{name}} · vista {{view}}",
+      "repsTitle": "Ahora {{min}}–{{max}} repeticiones: {{name}}",
+      "repsHint": "Muévete como en tu serie normal. Los intentos no aprovechables se descartan con un motivo.",
+      "count": "Aprovechables: {{ok}} (necesarias {{min}}–{{max}})",
+      "finish": "Evaluar",
+      "retry": "Repetir",
+      "attemptOk": "Intento {{n}}: usado",
+      "attemptBad": "Intento {{n}}: descartado – {{reason}}",
+      "reason": {
+        "notCounted": "no contado ({{why}})",
+        "untimed": "hueco en la detección, duración no medible",
+        "lowQuality": "puntos del cuerpo poco visibles",
+        "wrongView": "vista incorrecta",
+        "romOutlier": "el rango de movimiento difiere mucho de los demás",
+        "tempoOutlier": "la duración difiere mucho de las demás",
+        "extra": "más de {{max}} repeticiones, no necesario"
+      },
+      "doneTitle": "Referencia registrada: {{name}}",
+      "failed": "Muy pocas repeticiones aprovechables ({{ok}}, se necesitan al menos {{min}}). Repite la grabación o guarda solo la posición inicial.",
+      "rom": "Tu rango de movimiento: {{value}} ± {{u}}",
+      "path": "Recorrido: posición inicial {{top}}, punto de giro {{bottom}}",
+      "share": "Primera fase: {{share}} % de la duración (± {{u}})",
+      "duration": "Duración por repetición: {{value}} s ± {{u}} s",
+      "used": "{{n}} repeticiones usadas, {{rejected}} descartadas",
+      "basis": "Base de comparación para tus próximas series de este ejercicio en esta vista, no una ejecución ideal correcta.",
+      "savedItem": "Referencia {{name}} ({{view}}): {{value}} ± {{u}}",
+      "reset": "Restablecer",
+      "unit": {
+        "deg": "{{v}}°",
+        "percent": "{{v}} %"
+      }
+    }
   }
 }

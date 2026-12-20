@@ -7,7 +7,9 @@ import type { TFunction } from 'i18next'
 import type { AppLocale } from '@/i18n/locales'
 import type { LossLine, PlannedHint } from '@/domain/feedback'
 import type { TempoAssessment } from '@/domain/repTempo'
-import { formatDate, formatNumber } from '@/lib/format'
+import type { CycleAssessment } from '@/domain/motionModels/types'
+import type { ReferenceAttempt, ReferenceComparison } from '@/domain/referenceReps'
+import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 
 type HintLike = Pick<PlannedHint, 'id' | 'textKey' | 'uncertain' | 'kind' | 'params'>
 
@@ -71,4 +73,45 @@ export function hintDetail(t: TFunction, h: HintLike, unit: 'deg' | 'percent', l
   if (h.id === 'obs.tempoSlower' && p.percent != null && p.band != null) return t('feedback.detail.tempo', { percent: formatNumber(p.percent, locale, 0), band: formatNumber(p.band, locale, 0) })
   if (h.id.endsWith('ThanBefore') && p.percent != null && p.band != null) return t('feedback.detail.history', { percent: signed(p.percent, locale, 1), band: formatNumber(p.band, locale, 1) })
   return null
+}
+
+/** Grund eines nicht gezählten Zyklus (Bewegungsmodell, R12.2) — wie im Zähler angezeigt. */
+export function cycleReasonText(a: CycleAssessment, t: TFunction): string {
+  return a.verdict === 'unassessable'
+    ? t('motionModel.unassessable', { why: t(`motionModel.reason.${a.reason}`) })
+    : t('motionModel.rejected', { feature: a.reason === 'sequence' ? t('motionModel.reason.sequence') : t(`motionModel.req.${a.reason}`) })
+}
+
+/** Wert mit Einheit der Zählgröße (Grad oder Prozent); `signed`: mit Vorzeichen (+/−, 0 ohne). */
+export function unitValue(v: number, unit: 'deg' | 'percent', t: TFunction, locale: AppLocale, signed = false): string {
+  return t(`calib.ref.unit.${unit}`, { v: signed ? formatSigned(v, locale, 1) : formatNumber(v, locale, 1) })
+}
+
+/** Ein Versuch der Referenzaufnahme mit Grund (R12.19c). */
+export function attemptText(a: ReferenceAttempt, t: TFunction, maxReps: number): string {
+  if (a.ok) return t('calib.ref.attemptOk', { n: a.n })
+  const reason = a.reason === 'notCounted' && a.assessment ? t('calib.ref.reason.notCounted', { why: cycleReasonText(a.assessment, t) }) : t(`calib.ref.reason.${a.reason}`, { max: maxReps })
+  return t('calib.ref.attemptBad', { n: a.n, reason })
+}
+
+/** Live-Zeile im Zähler: letzte Wiederholung gegen die eigene Referenz (nur Umfang). */
+export function referenceLineText(c: ReferenceComparison | null, t: TFunction, locale: AppLocale, unit: 'deg' | 'percent'): string | null {
+  if (!c?.rom) return null
+  const u = unitValue(c.rom.u, unit, t, locale)
+  return c.rom.dir === 'within' ? t('workout.camera.ref.within', { u }) : t('workout.camera.ref.change', { delta: unitValue(c.rom.delta, unit, t, locale, true), u })
+}
+
+/** Zeilen der Zusammenfassung: Satz gegen die eigene Referenz (Umfang, Dauer). */
+export function referenceSummaryLines(c: ReferenceComparison | null, t: TFunction, locale: AppLocale, unit: 'deg' | 'percent'): { id: 'rom' | 'tempo'; text: string }[] {
+  if (!c) return []
+  const out: { id: 'rom' | 'tempo'; text: string }[] = []
+  if (c.rom) {
+    const o = { value: unitValue(c.rom.value, unit, t, locale), ref: unitValue(c.rom.ref, unit, t, locale), u: unitValue(c.rom.u, unit, t, locale), delta: unitValue(c.rom.delta, unit, t, locale, true) }
+    out.push({ id: 'rom', text: t(c.rom.dir === 'within' ? 'feedback.sum.ref.rom.within' : 'feedback.sum.ref.rom.change', o) })
+  }
+  if (c.tempo) {
+    const o = { metric: t(`feedback.sum.ref.metric.${c.tempo.metric}`), value: formatNumber(c.tempo.value, locale, 2), ref: formatNumber(c.tempo.ref, locale, 2), u: formatNumber(c.tempo.uPct, locale, 0), delta: formatSigned(c.tempo.deltaPct, locale, 0) }
+    out.push({ id: 'tempo', text: t(c.tempo.dir === 'within' ? 'feedback.sum.ref.tempo.within' : 'feedback.sum.ref.tempo.change', o) })
+  }
+  return out
 }

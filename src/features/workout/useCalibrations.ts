@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { latestCalibration } from '@/domain/motionRecord'
 import type { BiomechView, CalibrationRecordV1 } from '@/domain/biomech'
+import type { ReferenceRepsV1 } from '@/domain/referenceRecord'
 
 /**
  * Kalibrierungen des aktiven Athleten (R12.7) aus der dauerhaften Ablage
@@ -15,7 +16,7 @@ import type { BiomechView, CalibrationRecordV1 } from '@/domain/biomech'
 const VIEWS: readonly BiomechView[] = ['side', 'front', 'oblique']
 
 export function useCalibrations() {
-  const { calibrations, saveCalibration, deleteCalibration } = useAppData()
+  const { calibrations, saveCalibration, deleteCalibration, referenceReps, saveReferenceReps, deleteReferenceReps } = useAppData()
   // Je Ansicht die jüngste; ältere bleiben für eine spätere Neukalibrierung im Bestand.
   const latest = useMemo(() => VIEWS.flatMap((v) => latestCalibration(calibrations, v) ?? []), [calibrations])
   return {
@@ -25,5 +26,12 @@ export function useCalibrations() {
     clear: (view: BiomechView) => {
       for (const c of calibrations) if (c.view === view) deleteCalibration(c.id)
     },
+    /**
+     * Eigene Referenzwiederholungen (R12.19c): je Übung, Ansicht und Modell
+     * die jüngste. «Zurücksetzen» löscht genau eine.
+     */
+    references: referenceReps,
+    saveReference: (record: ReferenceRepsV1) => saveReferenceReps(record),
+    resetReference: (id: string) => deleteReferenceReps(id),
   }
 }

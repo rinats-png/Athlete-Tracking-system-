@@ -55,6 +55,7 @@ import {
 import { workoutFromSets, type SetLogEntry } from '@/domain/setLog'
 import { compactWorkoutsMotion, keepCalibrations, withoutMotion } from '@/domain/motionRecord'
 import type { CalibrationRecordV1 } from '@/domain/biomech/types'
+import { keepReferences, type ReferenceRepsV1 } from '@/domain/referenceRecord'
 import { completionResultFields } from '@/domain/workoutResult'
 import { applySubstitution } from '@/domain/adaptation'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
@@ -228,6 +229,13 @@ export interface AppDataValue {
   calibrations: StoredCalibration[]
   saveCalibration: (record: CalibrationRecordV1) => void
   deleteCalibration: (id: string) => void
+  /**
+   * Eigene Referenzwiederholungen (R12.19c, innerhalb Version 49): je Übung,
+   * Ansicht und Modell die jüngste (`keepReferences`).
+   */
+  referenceReps: ReferenceRepsV1[]
+  saveReferenceReps: (record: ReferenceRepsV1) => void
+  deleteReferenceReps: (id: string) => void
   /** Höchstalter je Test für den KYDON-Coach, je Athlet (ab Version 48; vorher `kydon.coachMaxAge.v1`). */
   coachMaxAge: MaxAgeSettings
   saveCoachMaxAge: (settings: MaxAgeSettings) => void
@@ -1022,6 +1030,15 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       deleteCalibration: (id) => {
         const current = storeRef.current
         commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, calibrations: (a.calibrations ?? []).filter((c) => c.id !== id) } : a)) })
+      },
+      referenceReps: store.athletes.find((a) => a.id === store.activeAthleteId)?.referenceReps ?? [],
+      saveReferenceReps: (record) => {
+        const current = storeRef.current
+        commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, referenceReps: keepReferences(a.referenceReps ?? [], record) } : a)) })
+      },
+      deleteReferenceReps: (id) => {
+        const current = storeRef.current
+        commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, referenceReps: (a.referenceReps ?? []).filter((r) => r.id !== id) } : a)) })
       },
       coachMaxAge: cleanMaxAgeSettings(store.athletes.find((a) => a.id === store.activeAthleteId)?.coachMaxAge ?? null),
       saveCoachMaxAge: (settings) => {

@@ -4,7 +4,7 @@ import type { SetSummary } from '@/domain/feedback'
 import { formatNumber } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useLocale } from '@/features/shared/useLocale'
-import { hintDetail, hintText, signed, tempoLineText, unitSymbol } from './hintText'
+import { hintDetail, hintText, referenceSummaryLines, signed, tempoLineText, unitSymbol } from './hintText'
 
 /**
  * Zusammenfassung nach dem Satz (R12.8, docs/r12/technikfeedback.md):
@@ -25,6 +25,8 @@ export function SetFeedbackSummary({ summary, name, count, onDone }: { summary: 
   const mark = (m: string | null) => (m ? <span className={cn('ml-1 text-[11.5px]', m === 'within' ? 'text-ink-secondary' : 'text-[var(--k-signal-note)]')}>{t(`feedback.sum.${m}`)}</span> : null)
   // Tempo und Umfang getrennt (R12.19c) statt «Tempoverlust» aus Grad/s.
   const pace = tempoLineText(summary.tempo, t, locale, summary.unit)
+  // Gegen die eigenen Referenzwiederholungen der Kalibrierung (R12.19c); fehlt ohne passende Referenz.
+  const refLines = referenceSummaryLines(summary.reference ?? null, t, locale, summary.unit)
   const fmt2 = (v: number | null) => (v == null ? '—' : formatNumber(v, locale, 2))
   const fmt0 = (v: number | null) => (v == null ? '—' : formatNumber(v, locale, 0))
   // Gründe wie im Zähler (`CameraCounter`): nicht bewertbar bzw. passt nicht zur Übung, je mit Anzahl.
@@ -115,6 +117,16 @@ export function SetFeedbackSummary({ summary, name, count, onDone }: { summary: 
               </tbody>
             </table>
             <p className="mt-2 text-[12px] text-ink-secondary">{t('feedback.sum.pace.note')}</p>
+          </div>
+        )}
+
+        {refLines.length > 0 && (
+          <div className="mt-3 rounded-[var(--radius-card)] border border-glass-border bg-[var(--k-cover)] px-3 py-2" data-testid="feedback-summary-reference">
+            <p className="text-[14px] font-medium">{t('feedback.sum.ref.title')}</p>
+            {refLines.map((l) => (
+              <p key={l.id} className="text-[13px]" data-testid={`feedback-reference-${l.id}`}>{l.text}</p>
+            ))}
+            <p className="mt-1 text-[12px] text-ink-secondary">{t('feedback.sum.ref.basis')}</p>
           </div>
         )}
 
