@@ -50,6 +50,7 @@ Stand und Belege: `docs/redesign.md` (Aufgaben R0–R10, Abschnitte «Abnahme»,
 | Glas auf schwächeren Android-Geräten messen | braucht ein echtes Gerät; Simulation (CPU × 4) ohne Befund |
 | Kamera und Sensoren visuell | blockiert ohne echtes Gerät; funktional über `cameraCounter` geprüft |
 | R12: technische Fertigstellung, Bewegungsanalyse, Leistungsdiagnostik (Stand je Paket: `docs/r12/status.md`) | in Arbeit: Welle 1–3 zusammengeführt; R12.16 Teil 2 und technische Reste laufen; R12.19 (`docs/r12/auftrag-r12-19.md`) gestartet mit a/b/c, d–g folgen |
+| R12.19b: Bestandsprüffälle Latzug (Klimmzugfigur) und Ausfallschritt (deckungsgleiche Beine) durch sitzende bzw. Schrittstellungsfigur ersetzen? | sonst bleiben «Sitzposition», «Hüfte ruhig» und «Füße hintereinander» nur Hinweis; Schulterdrücken/Klimmzug/Thruster unter Latzug und Strecksprung unter Ausfallschritt zählen weiter (`docs/r12/bewegungsmodelle.md` §6.2) |
 | R12.16 T2-4: fällt die GPU erst während des Zählens aus, bleibt die kaputte Erkennung (~120 MB) bis zum Neuladen | geht an R12.19e |
 | Akku- und Wärmemessung auf dem Pixel 10 Pro XL (Ablauf `docs/r12/echtgeraete-pruefmodus.md` §5c) | Betreiber am Gerät |
 | Inhaltsrichtlinie `media-src 'self' blob:` (R12.16 T2-3) ist im Repo nachgezogen; wirksam erst mit der nächsten Auslieferung | Auslieferung zurückgestellt |

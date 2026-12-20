@@ -6023,7 +6023,8 @@
       "fewFrames": "too few frames",
       "sequence": "sequence incomplete",
       "landing": "landing after the jump",
-      "oblique": "camera at an angle – place it exactly side-on or facing you"
+      "oblique": "camera at an angle – place it exactly side-on or facing you",
+      "workingHandMissing": "working hand not detected"
     },
     "req": {
       "trunkUpright": "upper body upright",
@@ -6055,7 +6056,20 @@
       "hipFollowsKnee": "hips lower with the knees",
       "otherHandLow": "other hand stays down",
       "handsBelowHead": "hands below head height",
-      "upperArmInPlane": "upper arm not towards the camera"
+      "upperArmInPlane": "upper arm not towards the camera",
+      "armsSteady": "arms steady",
+      "stepStance": "feet one behind the other",
+      "shouldersStill": "shoulders stay level",
+      "handsFixed": "hands stay on the bar",
+      "shouldersSink": "shoulders lower",
+      "hipStill": "hips stay still",
+      "handsNotOverhead": "hands not overhead"
+    },
+    "hint": {
+      "notSeated": "seated position not detected",
+      "hipMoves": "hips are moving too",
+      "workingHandMissing": "working hand not detected – turn your working side towards the camera",
+      "uncertainPoints": "some body points uncertain – rep not assessed"
     }
   },
   "motionTrend": {
