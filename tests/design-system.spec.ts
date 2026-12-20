@@ -14,22 +14,48 @@ import { openDemo, openGuest } from './helpers'
 
 const theme = () => readFileSync(new URL('../src/styles/theme.css', import.meta.url), 'utf-8')
 
-test.describe('Farbwelt bleibt', () => {
-  test('die fünf Töne der Palette stehen unverändert im System', () => {
+test.describe('Farbwelt nach den Referenzen 63461 und 63462', () => {
+  test('die gedruckten Grundfarben beider Tafeln stehen im System', () => {
     const css = theme()
-    // Mondlicht: Tinte, Jade, Moos, Nebelweiss — Mondstein: Nebel, tiefes Jade, kühle Tinte.
-    // Angehoben am 16.09.2026: die frühere Silberfamilie war chromaarm und
-    // las sich auf beiden Gründen als Grau. Hue gleich, Chroma höher.
-    for (const hex of ['#0B1014', '#7FE5B5', '#5E9B57', '#F2F7F8', '#EAF1F0', '#1E7D63', '#101A18']) {
+    // Hell (63461): Green, Amber, Red, Sand, Stone, Ink.
+    // Dunkel (63462): Bordeaux, Graphit, Mushroom, Gelb, Grün.
+    for (const hex of ['#16A34A', '#F59E0B', '#EF4444', '#F6F4F0', '#E7E5E1', '#0F172A', '#7A3E4E', '#1F2126', '#A89A8E', '#FFC43D', '#22C55E']) {
       expect(css, `${hex} fehlt`).toContain(hex)
     }
   })
 
-  test('der Schatten trägt die Markenfarbe, keine neue', () => {
-    // Die kühle Tinte als RGB: der Schatten ist eine Transparenz der
-    // Palette, keine erfundene Grauabstufung.
-    expect(theme()).toContain('--shadow-hue: 16 26 24')
+  test('der Schatten ist warm getönt, keine erfundene Grauabstufung', () => {
+    expect(theme()).toContain('--shadow-hue: 42 37 29')
   })
+
+  for (const mode of ['light', 'dark'] as const) {
+    test(`angewandte Rollen im Modus ${mode}`, async ({ page }) => {
+      await openGuest(page)
+      await page.evaluate((m) => localStorage.setItem('kydon.theme', m), mode)
+      await page.reload({ waitUntil: 'domcontentloaded' })
+      await expect(page.locator('html')).toHaveAttribute('data-theme', mode)
+      const roles = await page.evaluate(() => {
+        const cs = getComputedStyle(document.documentElement)
+        const probe = document.createElement('div')
+        document.body.appendChild(probe)
+        const rgb = (v: string) => { probe.style.color = v; return getComputedStyle(probe).color }
+        const out = { plane: rgb(cs.getPropertyValue('--plane')), ink: rgb(cs.getPropertyValue('--ink')), green: rgb(cs.getPropertyValue('--k-green')), body: getComputedStyle(document.body).backgroundColor, font: getComputedStyle(document.body).fontFamily }
+        probe.remove()
+        return out
+      })
+      if (mode === 'light') {
+        expect(roles.plane).toBe('rgb(246, 244, 240)')
+        expect(roles.ink).toBe('rgb(15, 23, 42)')
+        expect(roles.green).toBe('rgb(22, 163, 74)')
+      } else {
+        expect(roles.plane).toBe('rgb(31, 33, 38)')
+        expect(roles.ink).toBe('rgb(246, 244, 240)')
+        expect(roles.green).toBe('rgb(34, 197, 94)')
+      }
+      expect(roles.body, 'der Grund ist die Fläche des Modus').toBe(roles.plane)
+      expect(roles.font).toMatch(/Inter/)
+    })
+  }
 })
 
 test.describe('Tiefe und Bewegung', () => {
@@ -146,6 +172,33 @@ test.describe('Performance Orb', () => {
     expect(collisions, 'diese Beschriftungen liegen übereinander').toEqual([])
     await context.close()
   })
+
+  /*
+   * «Kampfausdauer» ragte links, «Schnellkraft» rechts über die Zeichenfläche
+   * und wurde abgeschnitten. Jede Beschriftung liegt ganz in der Fläche — auch
+   * in den Sprachen mit den längsten Wörtern.
+   */
+  for (const lang of ['de', 'fr', 'nl'] as const) {
+    test(`keine Achsenbeschriftung wird am Rand abgeschnitten (${lang})`, async ({ browser }) => {
+      const context = await browser.newContext({ reducedMotion: 'reduce' })
+      const page = await context.newPage()
+      await openDemo(page)
+      await page.evaluate((l) => localStorage.setItem('kydon.locale', l), lang)
+      await page.goto('/uebersicht', { waitUntil: 'domcontentloaded' })
+      await page.locator('[data-orb-label]').first().waitFor()
+      await page.waitForTimeout(300)
+      const cut = await page.evaluate(() => {
+        const svg = document.querySelector('[data-orb-label]')!.closest('svg')!
+        const vb = svg.viewBox.baseVal
+        return [...svg.querySelectorAll<SVGTextElement>('[data-orb-label]')]
+          .map((el) => ({ name: el.textContent ?? '', b: el.getBBox() }))
+          .filter(({ b }) => b.x < vb.x || b.x + b.width > vb.x + vb.width)
+          .map(({ name }) => name)
+      })
+      expect(cut, 'diese Beschriftungen ragen über die Zeichenfläche').toEqual([])
+      await context.close()
+    })
+  }
 })
 
 /**
@@ -168,62 +221,55 @@ async function floatingNav(page: import('@playwright/test').Page) {
 }
 
 test.describe('Schwebende Navigation', () => {
-  test('Lupen-Dock: alle zwölf Bereiche, der aktive steht vergrößert in der Mitte, Antippen holt ihn dorthin', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'no-preference' })
+  test('Dock nach Vorlage: Heute, Leistung, Plus, Ernährung, Profil — Plus in der Mitte, aktiver Eintrag markiert, Antippen wechselt', async ({ page }) => {
     await openDemo(page)
     const nav = await floatingNav(page)
     test.skip(nav == null, 'ab lg trägt die Kopfzeile die Navigation')
 
     const buttons = nav!.getByRole('button')
-    await expect(buttons).toHaveCount(12)
-    // Treffflächen mindestens 44 px und überlappungsfrei (die Lupe vergrößert nur das Bild).
+    await expect(buttons).toHaveCount(5)
+    const names = await buttons.evaluateAll((els) => els.map((el) => el.querySelector('.sr-only')?.textContent ?? el.getAttribute('aria-label')))
+    expect(names).toEqual(['Heute', 'Leistung', 'Schnellaktionen öffnen', 'Fuel', 'Profil'])
+    // Treffflächen mindestens 44 px und überlappungsfrei.
     const boxes = await buttons.evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return [r.left, r.right, r.width, r.height] }))
     for (const [, , w, h] of boxes) expect(Math.min(w, h)).toBeGreaterThanOrEqual(43.5)
     for (let i = 1; i < boxes.length; i++) expect(boxes[i][0] + 0.5).toBeGreaterThanOrEqual(boxes[i - 1][1])
+    // Plus in der Mitte des Docks.
+    const dock = (await page.getByTestId('nav-dock').boundingBox())!
+    const mid = (boxes[2][0] + boxes[2][1]) / 2
+    expect(Math.abs(mid - (dock.x + dock.width / 2)), 'Plus sitzt mittig').toBeLessThan(6)
 
-    const centred = async () =>
-      nav!.evaluate((el) => {
-        const dock = el.querySelector('[data-testid="nav-dock"]')!.getBoundingClientRect()
-        const mid = dock.left + dock.width / 2
-        const btn = [...el.querySelectorAll('button')].find((b) => { const r = b.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - mid) < 4 })
-        return btn ? { label: btn.querySelector('.sr-only')!.textContent, size: btn.querySelector('.nav-dot')!.getBoundingClientRect().width } : null
-      })
-    await expect.poll(async () => (await centred())?.label).toBe('Heute')
-    const big = (await centred())!.size
-    const small = await buttons.nth(5).evaluate((el) => el.querySelector('.nav-dot')!.getBoundingClientRect().width)
-    expect(big, 'die Mitte ist vergrößert').toBeGreaterThan(small + 8)
-
-    // Ein Bereich jenseits des Rands: antippen wählt ihn und holt ihn in die Mitte.
-    await nav!.getByRole('button', { name: 'Tagebuch' }).click()
-    await expect(page).toHaveURL(/tagebuch/)
-    await expect.poll(async () => (await centred())?.label).toBe('Tagebuch')
-    await expect(nav!.getByRole('button', { name: 'Tagebuch' })).toHaveAttribute('aria-current', 'page')
+    await expect(nav!.getByRole('button', { name: 'Heute' })).toHaveAttribute('aria-current', 'page')
+    await nav!.getByRole('button', { name: 'Profil' }).click()
+    await expect(page).toHaveURL(/\/profil$/)
+    await expect(nav!.getByRole('button', { name: 'Profil' })).toHaveAttribute('aria-current', 'page')
+    // Vom Profil direkt zu allen weiteren Bereichen.
+    await page.getByTestId('profile-more').getByRole('link').click()
+    await expect(page).toHaveURL(/\/mehr$/)
+    await expect(nav!.getByRole('button', { name: 'Profil' }), 'Mehr gehört zum Profil').toHaveAttribute('aria-current', 'page')
   })
 
-  test('Wischen: was in der Mitte einrastet, ist gewählt; programmatisches Scrollen wählt nicht', async ({ page }) => {
+  test('was nicht mehr im Dock steht, bleibt erreichbar: Plus führt zur Diagnose, Mehr zu Plan, Tagebuch, Belastung, Gesundheit, Freigaben', async ({ page }) => {
     await openDemo(page)
     const nav = await floatingNav(page)
     test.skip(nav == null, 'ab lg trägt die Kopfzeile die Navigation')
-    const dock = page.getByTestId('nav-dock')
-    // Ohne Berührung: Scrollen allein wechselt die Seite nicht.
-    await dock.evaluate((el) => el.scrollTo({ left: 56 * 2 }))
-    await page.waitForTimeout(400)
-    expect(page.url()).not.toMatch(/plan/)
-    // Mit Berührung (Wischen): Fuel rastet ein und wird gewählt.
-    await dock.dispatchEvent('pointerdown')
-    await dock.evaluate((el) => el.scrollTo({ left: 56 * 4 + 10 }))
-    await expect(page).toHaveURL(/\/fuel$/)
+    await page.getByRole('button', { name: 'Schnellaktionen öffnen' }).click()
+    await page.getByRole('button', { name: 'Test durchführen' }).click()
+    await expect(page).toHaveURL(/\/diagnostik$/)
+    await expect(nav!.locator('[aria-current="page"]'), 'keine falsche Markierung auf fremden Seiten').toHaveCount(0)
+    await page.goto('/mehr', { waitUntil: 'domcontentloaded' })
+    for (const to of ['/tagebuch', '/belastung', '/gesundheit', '/freigaben', '/diagnostik', '/tests']) {
+      await expect(page.locator(`main a[href="${to}"]`), to).toHaveCount(1)
+    }
   })
 
-  test('bei «Bewegung reduzieren» wählt Antippen sofort, ohne Vergrößerung', async ({ page }) => {
+  test('bei «Bewegung reduzieren» wählt Antippen sofort', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await openDemo(page)
     const nav = await floatingNav(page)
     test.skip(nav == null, 'ab lg trägt die Kopfzeile die Navigation')
     await nav!.getByRole('button', { name: 'Leistung' }).click()
     await expect(page).toHaveURL(/performance/, { timeout: 300 })
-    const sizes = await nav!.getByRole('button').evaluateAll((els) => els.map((el) => el.querySelector('.nav-dot')!.getBoundingClientRect().width))
-    expect(Math.max(...sizes) - Math.min(...sizes)).toBeLessThan(1)
   })
 
   test('Ton: standardmäßig an, unter Mehr abschaltbar, bleibt nach dem Neuladen aus', async ({ page }) => {
@@ -251,25 +297,46 @@ test.describe('Action Orb', () => {
     // Beschriftet, nicht nur Symbol: ein Symbolfächer ist beim ersten Mal
     // ein Rätsel.
     await expect(page.getByRole('button', { name: 'Test durchführen' })).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Aus Tabelle übernehmen' })).toBeVisible()
+    await expect(page.getByTestId('orb-timer').filter({ visible: true })).toBeVisible()
 
     await page.keyboard.press('Escape')
     await expect(page.getByRole('button', { name: 'Test durchführen' })).toBeHidden()
   })
 
-  test('er verdeckt die Navigation nicht', async ({ page }) => {
+  test('er sitzt in der Mitte des Docks, innerhalb der Leiste', async ({ page }) => {
     await openDemo(page)
     const nav = await floatingNav(page)
-    test.skip(nav == null, 'ab lg trägt die Kopfzeile die Navigation')
+    test.skip(nav == null, 'ab lg sitzt er in der Kopfzeile')
+    const orbBox = (await page.getByRole('button', { name: 'Schnellaktionen öffnen' }).boundingBox())!
+    const dock = (await page.getByTestId('nav-dock').boundingBox())!
+    expect(orbBox.y).toBeGreaterThanOrEqual(dock.y - 1)
+    expect(orbBox.y + orbBox.height).toBeLessThanOrEqual(dock.y + dock.height + 1)
+    expect(Math.abs(orbBox.x + orbBox.width / 2 - (dock.x + dock.width / 2))).toBeLessThan(6)
+  })
 
-    const orbBox = await page.getByRole('button', { name: 'Schnellaktionen öffnen' }).boundingBox()
-    const navBox = await nav!.boundingBox()
-    expect(orbBox).toBeTruthy()
-    expect(navBox).toBeTruthy()
-    expect(
-      orbBox!.y + orbBox!.height,
-      'der Orb sitzt über der Leiste, nicht darauf',
-    ).toBeLessThanOrEqual(navBox!.y + 2)
+  test('er überdeckt keinen Inhalt der Seite, auch nicht beim Scrollen', async ({ page }) => {
+    await openDemo(page)
+    const nav = await floatingNav(page)
+    test.skip(nav == null, 'ab lg sitzt er in der Kopfzeile, ausserhalb des Inhalts')
+    await page.goto('/suche?q=kraft', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('search-screen')).toBeVisible()
+    // Das Dock ist deckendes Glas: was darunter durchläuft, stört die Symbole nicht.
+    // Seit R6 liegt das Glas auf ::before (Weichzeichner isoliert vom Element,
+    // damit das Dock kein Bezugsrahmen für position: fixed wird) — gemessen
+    // wird die deckendere der beiden Ebenen.
+    const alpha = await page.getByTestId('nav-dock').evaluate((e) => {
+      const a = (c: string) => Number(c.match(/rgba?\(([^)]+)\)/)?.[1].split(',')[3] ?? (c.startsWith('rgb(') ? 1 : 0))
+      return Math.max(a(getComputedStyle(e).backgroundColor), a(getComputedStyle(e, '::before').backgroundColor))
+    })
+    expect(alpha, 'das Dock ist nicht durchsichtig').toBeGreaterThanOrEqual(0.8)
+    const dock = (await page.getByTestId('nav-dock').boundingBox())!
+    // Ganz unten bleibt Platz: kein Treffer liegt unter dem Dock.
+    await page.evaluate(() => window.scrollTo(0, 1e6))
+    const last = await page.evaluate(() => {
+      const items = [...document.querySelectorAll('main a, main button')].map((e) => e.getBoundingClientRect()).filter((r) => r.height > 0)
+      return Math.max(...items.map((r) => r.bottom))
+    })
+    expect(last, 'letzter Inhalt endet über dem Dock').toBeLessThanOrEqual(dock.y)
   })
 })
 
@@ -349,6 +416,30 @@ test('Leiste: jeder Eintrag führt auf seine eigene Adresse, für Athlet und Tra
     const items = dockItemsFor(role)
     for (const item of items) expect(pathForNavKey(item.key), `${role} ${item.key}`).toBe(item.path)
     expect(new Set(items.map((i) => i.path)).size, `${role}: keine Adresse doppelt`).toBe(items.length)
-    expect(items.at(-1)!.path).toBe('/mehr')
+    expect(items).toHaveLength(4)
+    expect(items.at(-1)!.path, 'Profil rechts, mit Zugang zu Mehr').toBe('/profil')
+    expect(items.at(-1)!.alsoMatches).toContain('/mehr')
+  }
+})
+
+test.describe('Aktionsfläche als Verlauf', () => {
+  /*
+   * --k-action ist ein Verlauf, keine Farbe. Als background-color gesetzt
+   * (bg-[var(--k-action)]) ist er ungültig und die Fläche durchsichtig — die
+   * gewählte Stufe einer Skala sah dann aus wie keine, im Dunkeln stand
+   * dunkle Schrift auf dunklem Glas.
+   */
+  for (const scheme of ['light', 'dark'] as const) {
+    test(`die gewählte Stufe der Tagebuchskala trägt den Verlauf (${scheme})`, async ({ page }) => {
+      await openDemo(page)
+      await page.emulateMedia({ colorScheme: scheme })
+      await page.evaluate((s) => localStorage.setItem('kydon.theme', s), scheme)
+      await page.goto('/tagebuch', { waitUntil: 'domcontentloaded' })
+      const step = page.getByTestId('diary-focus').getByRole('radio', { name: /: 3$/ })
+      if ((await step.getAttribute('aria-checked')) !== 'true') await step.click()
+      await expect(step).toHaveAttribute('aria-checked', 'true')
+      const bg = await step.evaluate((el) => getComputedStyle(el).backgroundImage)
+      expect(bg).toContain('gradient')
+    })
   }
 })

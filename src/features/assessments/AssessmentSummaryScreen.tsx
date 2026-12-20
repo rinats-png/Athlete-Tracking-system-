@@ -63,7 +63,7 @@ export function AssessmentSummaryScreen() {
       <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
         <span className="label-tag">{t('assessments.summary')}</span>
-        <h1 className="mt-1 font-display text-[28px] leading-tight font-bold sm:text-[34px]">
+        <h1 className="mt-1 font-display text-[28px] leading-tight font-semibold sm:text-[34px]">
           {assessment.title ?? formatDate(assessment.performedOn, locale)}
         </h1>
         <p className="mt-1.5 text-[14px] text-ink-secondary">
@@ -92,7 +92,7 @@ export function AssessmentSummaryScreen() {
       )}
 
       <Panel>
-        <PanelHeader title={t('assessments.results')} subtitle={t('assessments.resultsHint')} />
+        <PanelHeader title={t('assessments.results')} note={t('assessments.resultsHint')} />
         {results.length === 0 ? (
           <p className="px-4 py-6 text-[14px] text-ink-secondary">{t('assessments.noResults')}</p>
         ) : (
@@ -167,7 +167,7 @@ export function AssessmentSummaryScreen() {
               onChange={(e) =>
                 saveAssessment({ ...assessment, nextAssessmentOn: e.target.value || null })
               }
-              className="mt-1.5 h-11 border border-line bg-surface-sunken px-3 text-[16px]"
+              className="mt-1.5 h-11 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
             />
           </label>
           <p className="max-w-[46ch] flex-1 text-[12px] leading-relaxed text-ink-muted">

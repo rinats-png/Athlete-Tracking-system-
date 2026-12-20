@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { HaloField } from '@/components/signature/HaloField'
+import { Atmosphere } from '@/features/auth/Atmosphere'
+import { BrandMark } from '@/components/kydon/BrandMark'
 import { ParticleSphere } from '@/components/signature/ParticleSphere'
 import { useLocale } from '@/features/shared/useLocale'
 import { loadData } from '@/lib/store/localStore'
@@ -154,20 +155,22 @@ export function IntroSequence({ onDone }: { onDone: () => void }) {
      * wie die App, deshalb genügt hier der normale Grund.
      */
     <div
-      className="fixed inset-0 z-[60] flex flex-col overflow-hidden bg-plane text-ink"
+      className="fixed inset-0 z-[60] isolate flex flex-col overflow-hidden bg-plane text-ink"
       onPointerDown={finish}
       role="dialog"
       aria-label={t('intro.label')}
     >
-      <HaloField className="opacity-80" />
+      {/* Ruhiges Morgen- bzw. Abendlicht wie im Einstieg (Redesign 63461/63462). */}
+      <Atmosphere lasur="mitte" />
 
       {/* Kopfzeile der Vorlage. Rechts steht, bei welcher Szene die Sequenz
           ist — kein Ladebalken, sondern eine Zahl, die stimmt. */}
-      <div className="relative flex items-start justify-between px-6 pt-[max(1.5rem,env(safe-area-inset-top))] sm:px-10">
-        <span className="readout text-[10px] tracking-[0.4em] text-ink-muted uppercase">
-          [ {t('intro.system')} ]
+      <div className="relative flex items-center justify-between gap-4 px-[var(--k-gutter)] pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-10">
+        <span className="flex min-w-0 flex-col gap-1">
+          <BrandMark size={26} />
+          <span className="text-[12.5px] text-ink-muted">{t('intro.system')}</span>
         </span>
-        <span className="readout text-[10px] tracking-[0.4em] text-ink uppercase">
+        <span className="readout rounded-pill border border-glass-border bg-glass px-3 py-1 text-[13px] text-ink-secondary">
           {atFinale
             ? 'KYDON'
             : `${String(Math.max(1, index + 1)).padStart(3, '0')} / ${String(scenes.length).padStart(3, '0')}`}
@@ -218,10 +221,10 @@ export function IntroSequence({ onDone }: { onDone: () => void }) {
             atFinale ? 'opacity-100' : 'pointer-events-none opacity-0',
           )}
         >
-          <p className="font-display text-[clamp(34px,9vw,84px)] leading-none font-extrabold tracking-[0.42em] indent-[0.42em] uppercase">
-            BASE<span className="text-accent-text">LINE</span>
+          <p className="font-display text-[clamp(40px,11vw,88px)] leading-none font-semibold tracking-[-0.03em]">
+            Base<span className="text-accent-text">line</span>
           </p>
-          <p className="mt-4 text-[clamp(10px,2.6vw,14px)] tracking-[0.34em] indent-[0.34em] text-ink-muted uppercase">
+          <p className="mt-3 text-[clamp(15px,3.6vw,18px)] text-ink-secondary">
             {t('intro.tagline')}
           </p>
         </div>
@@ -229,14 +232,14 @@ export function IntroSequence({ onDone }: { onDone: () => void }) {
 
       {/* Der wechselnde Systemtext der Vorlage — er benennt, was die App
           tut, nicht was sie gerade lädt. */}
-      <p className="relative mb-3 text-center text-[11px] tracking-[0.5em] text-ink uppercase">
-        / {stage}
+      <p className="relative mb-3 text-center text-[13px] text-ink-secondary">
+        {stage}
       </p>
 
       <button
         type="button"
         onClick={finish}
-        className="mx-auto mb-[max(1rem,env(safe-area-inset-bottom))] min-h-11 rounded-pill px-5 text-[12px] tracking-[0.14em] text-ink-muted uppercase"
+        className="relative mx-auto mb-[max(1rem,env(safe-area-inset-bottom))] min-h-11 rounded-pill border border-glass-border bg-glass-strong px-5 text-[14px] font-medium text-ink shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)]"
       >
         {t('intro.skip')}
       </button>
@@ -279,10 +282,10 @@ function Callout({
         }}
       />
       <span className={cn('flex flex-col gap-0.5', side === 'left' && 'items-end text-right')}>
-        <span className="text-[8.5px] tracking-[0.24em] whitespace-nowrap text-ink-muted uppercase sm:text-[10px]">
+        <span className="text-[11px] whitespace-nowrap text-ink-muted sm:text-[12.5px]">
           {callout.label}
         </span>
-        <span className="readout text-[15px] leading-none font-bold whitespace-nowrap text-accent-text sm:text-[19px]">
+        <span className="readout text-[15px] leading-none font-semibold whitespace-nowrap text-accent-text sm:text-[19px]">
           {callout.value ?? (callout.unit ? `— ${callout.unit}` : t('intro.notMeasured'))}
         </span>
         <span

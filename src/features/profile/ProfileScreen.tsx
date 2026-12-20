@@ -12,6 +12,7 @@ import { CoachPlanPanel } from '@/features/billing/CoachPlanPanel'
 import { TeamPanel } from '@/features/coach/TeamPanel'
 import { AccountPanel } from '@/features/auth/AccountPanel'
 import { SyncPanel } from './SyncPanel'
+import { TrainingSettings } from './TrainingSettings'
 import { downloadFile } from '@/lib/export/csv'
 import { useTranslation } from 'react-i18next'
 import { Download, ShieldCheck, Trash2, Upload } from 'lucide-react'
@@ -22,10 +23,18 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { LanguageToggle } from '@/components/ui/LanguageToggle'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { AnalyticsConsentSetting } from '@/features/shared/AnalyticsConsent'
+import { AiConsentSetting } from '@/features/shared/AiConsent'
+import { SensitiveConsentSetting } from '@/features/shared/SensitiveConsent'
 import { AdminLink } from '@/features/admin/AdminLink'
 import { CoachPushPanel } from '@/features/push/CoachPushPanel'
 import { provisionalFormulas } from '@/domain/formulaRegistry'
 import { useAppData } from '@/lib/store/AppDataProvider'
+import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { Row, RowGroup } from '@/components/ui/Row'
+import { SportArt } from '@/components/signature/SportArt'
+import { KydonCurve } from '@/components/kydon/KydonFormen'
+import { disciplineById } from '@/data/sportProfiles'
+import { pick } from '@/i18n/pick'
 import { introEnabled, setIntroEnabled } from '@/features/intro/introPreference'
 import { ageFromBirthDate, formatDate } from '@/lib/format'
 import type { Sex } from '@/types/domain'
@@ -44,6 +53,7 @@ export function ProfileScreen() {
   const [intro, setIntro] = useState(() => introEnabled())
 
   const age = ageFromBirthDate(data.profile.birthDate)
+  const profileDiscipline = disciplineById(data.profile.disciplineId)
 
   const download = () => {
     downloadFile(
@@ -69,14 +79,31 @@ export function ProfileScreen() {
 
   return (
     <>
-      <header className="mb-4">
-        <span className="label-tag">{t('nav.profile')}</span>
-        <h1 className="mt-1 font-display text-[30px] leading-none font-bold sm:text-[38px]">
-          {t('profile.title')}
-        </h1>
-      </header>
+      {/* Profilkopf mit gezielter Rundung (Redesign 63461/63462): breite
+          Glasfläche, ruhige Welle am Fuß wie die Wochenbilanz. */}
+      <section className="k-glass relative mb-3 overflow-hidden px-[18px] pt-5 pb-6 sm:px-6" data-depth="hero">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%]">
+          <KydonCurve type="focus" />
+        </div>
+        <ScreenHeader
+          className="relative mb-0"
+          eyebrow={profileDiscipline ? `${t('nav.profile')} · ${pick(profileDiscipline.name, locale)}` : t('nav.profile')}
+          title={data.profile.firstName || t('profile.title')}
+          art={profileDiscipline && <SportArt disciplineId={profileDiscipline.id} categoryId={profileDiscipline.categoryId} className="size-[72px] shrink-0 overflow-hidden rounded-pill border-2 border-[var(--glass-edge)] shadow-[var(--elev-2)]" />}
+        />
+      </section>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      {/* Seit dem Dock mit fünf Positionen führt das Profil direkt zu allen
+          weiteren Bereichen (Mehr). */}
+      <div className="mb-4">
+        <RowGroup testId="profile-more">
+          <Row to="/mehr" title={t('nav.athleteMore')} />
+        </RowGroup>
+      </div>
+
+      {/* grid-cols-1 = minmax(0,1fr): bei großer Systemschrift darf die Karte
+          nicht auf die Mindestbreite des Datumsfelds wachsen (R7, 200 % Text). */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Panel>
           <PanelHeader title={t('profile.person')} subtitle={t('profile.personHint')} />
           <div className="space-y-4 px-4 py-4">
@@ -86,7 +113,7 @@ export function ProfileScreen() {
                 value={data.profile.firstName}
                 onChange={(e) => saveProfile({ firstName: e.target.value })}
                 autoComplete="off"
-                className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
+                className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
               />
             </label>
 
@@ -116,7 +143,7 @@ export function ProfileScreen() {
                 value={data.profile.birthDate ?? ''}
                 max={new Date().toISOString().slice(0, 10)}
                 onChange={(e) => saveProfile({ birthDate: e.target.value || null })}
-                className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+                className="mt-1.5 h-11 w-full min-w-0 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
               />
               {age != null && (
                 <span className="mt-1 block text-[11px] text-ink-muted">
@@ -157,7 +184,7 @@ export function ProfileScreen() {
 
         <div className="space-y-4">
           <Panel>
-            <PanelHeader title={t('profile.bodyWeight')} subtitle={t('profile.bodyWeightHint')} />
+            <PanelHeader title={t('profile.bodyWeight')} note={t('profile.bodyWeightHint')} />
             <div className="space-y-3 px-4 py-4">
               <NumberField
                 label={t('dashboard.bodyWeight')}
@@ -202,7 +229,7 @@ export function ProfileScreen() {
           </Panel>
 
           <Panel data-testid="competition-settings">
-            <PanelHeader title={t('profile.competition.title')} subtitle={t('profile.competition.hint')} />
+            <PanelHeader title={t('profile.competition.title')} note={t('profile.competition.hint')} />
             <div className="grid gap-3 px-4 py-4 sm:grid-cols-2">
               <label className="block">
                 <span className="label-tag">{t('profile.competition.name')}</span>
@@ -216,7 +243,7 @@ export function ProfileScreen() {
                     data.profile.competition &&
                     saveProfile({ competition: { ...data.profile.competition, name: e.target.value } })
                   }
-                  className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px] disabled:opacity-50"
+                  className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px] disabled:opacity-50"
                 />
               </label>
               <label className="block">
@@ -231,7 +258,7 @@ export function ProfileScreen() {
                         : null,
                     })
                   }
-                  className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+                  className="mt-1.5 h-11 w-full min-w-0 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
                 />
               </label>
             </div>
@@ -245,7 +272,7 @@ export function ProfileScreen() {
           </Panel>
 
           <Panel data-testid="weekly-target-settings">
-            <PanelHeader title={t('profile.weeklyTarget.title')} subtitle={t('profile.weeklyTarget.hint')} />
+            <PanelHeader title={t('profile.weeklyTarget.title')} note={t('profile.weeklyTarget.hint')} />
             <div className="grid gap-3 px-4 py-4 sm:grid-cols-2">
               <NumberField
                 label={t('profile.weeklyTarget.sessions')}
@@ -300,10 +327,14 @@ export function ProfileScreen() {
             </div>
           </Panel>
 
+          <TrainingSettings />
+
           <Panel>
             <PanelHeader title={t('profile.data')} />
             <div className="space-y-3 px-4 py-4">
               <AnalyticsConsentSetting />
+              <AiConsentSetting />
+              <SensitiveConsentSetting />
               <p className="flex gap-2 text-[13px] leading-relaxed text-ink-secondary">
                 <ShieldCheck size={16} className="mt-px shrink-0 text-accent-text" aria-hidden />
                 <span>{t('profile.privacy')}</span>
@@ -361,7 +392,7 @@ export function ProfileScreen() {
 
               {recoveredAt != null && (
                 <p
-                  className="rounded-md border border-line bg-sunken px-3 py-2 text-[13px] leading-relaxed"
+                  className="rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 py-2 text-[13px] leading-relaxed"
                   role="status"
                 >
                   {t('profile.recovered', { date: formatDate(recoveredAt, locale) })}
@@ -370,7 +401,7 @@ export function ProfileScreen() {
 
               {backupDue.due && (
                 <p
-                  className="rounded-md border border-warning/40 bg-sunken px-3 py-2 text-[13px] leading-relaxed"
+                  className="rounded-[var(--radius-sm)] border border-warning/40 bg-warning/10 px-3 py-2 text-[13px] leading-relaxed"
                   role="status"
                 >
                   {t(`profile.backupDue.${backupDue.reason}`, {
@@ -401,13 +432,13 @@ export function ProfileScreen() {
                   {/* min-h-11 = 44 px: dieselbe Trefferfläche wie jeder
                       Knopf. Als <span> im <label> entgeht das Element sonst
                       der Messung. */}
-                  <span className="inline-flex min-h-11 cursor-pointer items-center gap-2 border border-line-strong px-3 font-display text-[11px] font-semibold tracking-[0.1em] uppercase">
+                  <span className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill border border-glass-border bg-glass-strong px-4 text-[14px] font-medium text-ink shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)] hover:bg-surface-raised">
                     <Upload size={14} aria-hidden />
                     {t('profile.import')}
                   </span>
                 </label>
 
-                {mode === 'guest' && data.results.length === 0 && (
+                {mode === 'own' && data.results.length === 0 && (
                   <Button variant="ghost" size="sm" onClick={loadDemo}>
                     {t('profile.loadDemo')}
                   </Button>

@@ -1,0 +1,44 @@
+[
+  {
+    "datei": "kniebeuge-original-2048.webp",
+    "bildschluessel": "back_squat",
+    "auftrag": "738f6a07-e742-4a27-b387-e4ab97950816",
+    "request_id": "kydon-r8-pilot-kniebeuge-01",
+    "modell": "seedream-5-5",
+    "parameter": {
+      "aspect": "1:1",
+      "resolution": "2K",
+      "background": "transparent"
+    },
+    "max_credits": 1,
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a barbell back squat, shown at the bottom position: thighs parallel to the floor, torso inclined forward about 40 degrees with a neutral flat back, knees tracking over the toes, heels flat on the floor, chest up, eyes forward. Olympic barbell resting on the upper back (high-bar position on the trapezius), both hands gripping the bar evenly just outside the shoulders with a full closed grip, five fingers visible and anatomically correct, elbows pointing down and back. Complete barbell with one large black bumper plate on each side, fully visible from end to end, bar horizontal. Camera: clean side view at hip height, slightly three-quarter, full body and full barbell in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no decorative effects."
+  },
+  {
+    "datei": "rdl-original-2048.webp",
+    "bildschluessel": "romanian_deadlift",
+    "auftrag": "9162fa0f-ff8d-4a5d-b0c3-18dabbb6db90",
+    "request_id": "kydon-r8-pilot-rdl-01",
+    "modell": "seedream-5-5",
+    "parameter": {
+      "aspect": "1:1",
+      "resolution": "2K",
+      "background": "transparent"
+    },
+    "max_credits": 1,
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a barbell Romanian deadlift, shown at the lowest point of the movement: hips pushed far back, knees only slightly bent and soft, torso hinged forward to about 45 degrees with a neutral flat back from hips to head, shoulder blades set, neck neutral, arms straight and vertical. Both hands hold an Olympic barbell with a pronated overhand grip just outside the thighs, five fingers wrapped around the bar and anatomically correct; the bar travels close to the legs and is just below the knees at mid-shin height. Complete barbell with one large black bumper plate on each side, fully visible from end to end, bar horizontal. Camera: clean side view at hip height, full body and full barbell in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no decorative effects."
+  },
+  {
+    "datei": "klimmzug-original-2048.webp",
+    "bildschluessel": "pull_up",
+    "auftrag": "97e30f8e-8b8d-4064-8209-7b345bf2d132",
+    "request_id": "kydon-r8-pilot-klimmzug-01",
+    "modell": "seedream-5-5",
+    "parameter": {
+      "aspect": "1:1",
+      "resolution": "2K",
+      "background": "transparent"
+    },
+    "max_credits": 1,
+    "prompt": "Photorealistic studio photograph of a single adult male athlete performing a strict pull-up with an overhand (pronated) grip, shown at the top position: chin clearly above a straight horizontal pull-up bar, elbows bent and pulled down toward the ribs, shoulders depressed, chest lifted toward the bar, body vertical and controlled, legs straight together with feet slightly in front, feet off the ground. Both hands grip the bar slightly wider than shoulder width with palms facing away from the athlete, thumbs wrapped around the bar, five fingers visible and anatomically correct on each hand. Equipment: one plain black steel pull-up bar, shown as a short straight bar segment extending a little beyond both hands, nothing else. Camera: three-quarter front view slightly below chest height, full body and the bar in frame with margin. Athlete: late twenties, natural athletic build (not a bodybuilder), short dark hair, natural skin texture, calm focused expression. Clothing: plain fitted charcoal short-sleeve training t-shirt, plain black training shorts, black training shoes, no logos, no text, no visible brands. Lighting: soft, even professional studio light from the front left, gentle realistic shading on the body. Isolated subject on a fully transparent background, no floor, no ground shadow, no backdrop, no particles, no motion blur, no multiple exposure, no decorative effects."
+  }
+]

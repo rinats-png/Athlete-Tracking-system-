@@ -149,7 +149,7 @@ export function DashboardScreen() {
       <section className="mb-4 flex flex-wrap items-end justify-between gap-4">
         <div>
           <span className="label-tag">{t('dashboard.greeting')}</span>
-          <h1 className="mt-1 font-display text-[30px] leading-none font-bold tracking-[0.01em] sm:text-[38px]">
+          <h1 className="mt-1 font-display text-[30px] leading-none font-semibold tracking-[-0.02em] sm:text-[38px]">
             {athlete.firstName} {athlete.lastName ?? ''}
           </h1>
           <p className="mt-1.5 text-[13px] text-ink-secondary">
@@ -183,7 +183,7 @@ export function DashboardScreen() {
       {!discipline && (
         <Link
           to="/tests"
-          className="mb-4 flex min-h-14 items-center justify-between gap-3 border border-accent/40 bg-accent/8 px-4 py-3 transition-colors hover:bg-accent/14"
+          className="mb-4 flex min-h-14 items-center justify-between gap-3 rounded-[var(--radius-md)] border border-glass-border bg-accent-quiet px-4 py-3 transition-colors hover:bg-accent/14"
         >
           <span className="min-w-0">
             <span className="label-tag text-accent-text">{t('dashboard.noSportTitle')}</span>
@@ -198,7 +198,7 @@ export function DashboardScreen() {
       <DecisionRow locale={locale} />
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-        <Panel ticked className="md:col-span-2 lg:col-span-3">
+        <Panel className="md:col-span-2 lg:col-span-3">
           <PanelHeader
             title={t('body.index')}
             subtitle={mode === 'population' ? t('radar.modePopulation') : t('radar.modePersonalBest')}
@@ -214,7 +214,7 @@ export function DashboardScreen() {
               />
             }
           />
-          <div className="bg-display px-3 pt-3 text-white/90">
+          <div className="px-3 pt-3">
             <BodyHero axes={current} mode={mode} locale={locale} index={index} />
           </div>
         </Panel>
@@ -246,14 +246,17 @@ export function DashboardScreen() {
               </span>
             }
           />
-          <RadarProfile
-            axes={current}
-            previousAxes={previous}
-            mode={mode}
-            locale={locale}
-            disciplineWeights={discipline?.dimensionWeights}
-            disciplineLabel={pick(discipline?.name, locale)}
-          />
+          {/* Datenfarbe (Reihe 1) statt Aktionsfarbe. */}
+          <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
+            <RadarProfile
+              axes={current}
+              previousAxes={previous}
+              mode={mode}
+              locale={locale}
+              disciplineWeights={discipline?.dimensionWeights}
+              disciplineLabel={pick(discipline?.name, locale)}
+            />
+          </div>
         </Panel>
 
         {sportScores.length > 0 && (
@@ -313,12 +316,15 @@ export function DashboardScreen() {
               subtitle={`${pick(trend.test.name, locale)} · ${trend.test.primaryUnit}`}
             />
             <div className="px-2 py-3">
-              <TrendChart
-                points={trend.points}
-                unit={trend.test.primaryUnit === 's' ? 's' : trend.test.primaryUnit}
-                locale={locale}
-                label={pick(trend.test.name, locale)}
-              />
+              {/* Datenfarbe (Reihe 1) statt Aktionsfarbe. */}
+              <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
+                <TrendChart
+                  points={trend.points}
+                  unit={trend.test.primaryUnit === 's' ? 's' : trend.test.primaryUnit}
+                  locale={locale}
+                  label={pick(trend.test.name, locale)}
+                />
+              </div>
             </div>
           </Panel>
         )}

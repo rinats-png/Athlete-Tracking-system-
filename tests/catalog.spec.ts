@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { TEST_CATALOG, getTest } from "../src/data/testCatalog";
 import { DELIBERATELY_OMITTED } from "../src/data/testCatalogAdditions";
+import { NO_AXIS_TESTS } from "../src/data/testClassification";
 import { deriveMetrics } from "../src/lib/metrics/derive";
 import {
   peakPowerSayers,
@@ -44,6 +45,8 @@ test.describe("Katalogstruktur", () => {
 
   test("jede Achsenzuordnung zeigt auf eine echte Achse", () => {
     for (const t of TEST_CATALOG) {
+      // Bewusst ohne Achse (mit Grund): testClassification.ts, NO_AXIS_TESTS.
+      if (NO_AXIS_TESTS[t.slug]) continue;
       const dims = Object.keys(t.dimensionMetrics);
       expect(dims.length, t.slug).toBeGreaterThan(0);
       for (const d of dims) {

@@ -32,6 +32,67 @@ export function formatNumber(
   }).format(value)
 }
 
+/** Eingabewert (Gewicht, Wiederholungen) im Format der Sprache: höchstens
+ * zwei Nachkommastellen, keine angehängten Nullen (102,5 · 42,5 · 100). */
+export function formatAmount(value: number | null | undefined, locale: AppLocale): string {
+  if (value == null || !Number.isFinite(value)) return '—'
+  return new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value)
+}
+
+/** Zahl für ein Eingabefeld: Dezimalzeichen der Sprache, ohne
+ * Tausendertrennung (die ließe sich nicht zurücktippen), höchstens zwei
+ * Nachkommastellen. Leer, wenn kein Wert da ist. */
+export function formatInputNumber(value: number | null | undefined, locale: AppLocale): string {
+  if (value == null || !Number.isFinite(value)) return ''
+  return new Intl.NumberFormat(locale, { maximumFractionDigits: 2, useGrouping: false }).format(value)
+}
+
+/** Zustand einer getippten Zahl: leer, gültig, angefangen («92,» · «-») oder ungültig. */
+export type InputNumberState = 'empty' | 'ok' | 'partial' | 'invalid'
+
+/** Dezimalzeichen einer Sprache («,» auf Deutsch, «.» auf Englisch). */
+export function decimalSeparator(locale: AppLocale): ',' | '.' {
+  return new Intl.NumberFormat(locale).formatToParts(1.5).find((p) => p.type === 'decimal')?.value === '.' ? '.' : ','
+}
+
+/**
+ * Getippte Zahl lesen, ohne still umzudeuten. «92,5» und «92.5» gelten beide,
+ * «92,» ist angefangen (92). Ungültig statt geraten:
+ * - Leerzeichen in der Zahl («92 5» — nie 925),
+ * - zwei Trennzeichen («1.234,5», «9.2.5»),
+ * - fremde Zeichen («92;5», «92 kg»),
+ * - mit Sprache: das fremde Trennzeichen vor genau drei Ziffern («1.234» auf
+ *   Deutsch, «1,234» auf Englisch) — das kann Tausendertrennung sein.
+ */
+export function readInputNumber(raw: string, locale?: AppLocale): { value: number | null; state: InputNumberState } {
+  const text = raw.trim()
+  if (text === '') return { value: null, state: 'empty' }
+  if (/^[-+]?[.,]?$/.test(text)) return { value: null, state: 'partial' }
+  const m = /^([-+]?)(\d*)([.,]?)(\d*)$/.exec(text)
+  if (!m || (m[2] === '' && m[4] === '')) return { value: null, state: 'invalid' }
+  const [, sign, int, sep, frac] = m
+  if (locale && sep && sep !== decimalSeparator(locale) && /^[1-9]\d{0,2}$/.test(int) && /^\d{3}$/.test(frac)) {
+    return { value: null, state: 'invalid' }
+  }
+  const value = Number(`${sign}${int || '0'}.${frac || '0'}`)
+  if (!Number.isFinite(value)) return { value: null, state: 'invalid' }
+  return { value, state: sep && frac === '' ? 'partial' : 'ok' }
+}
+
+/** Getippte Zahl als Wert; `null` für leer, unvollständig ohne Zahl oder ungültig (siehe `readInputNumber`). */
+export function parseInputNumber(raw: string, locale?: AppLocale): number | null {
+  return readInputNumber(raw, locale).value
+}
+
+/** Schritt für Pfeiltasten: Wert ± Schritt, auf die Stellen des Schritts gerundet, in den Grenzen. */
+export function stepInputNumber(value: number | null, dir: 1 | -1, step = 1, min?: number, max?: number): number {
+  const digits = (String(step).split('.')[1] ?? '').length
+  let next = Number(((value ?? min ?? 0) + dir * step).toFixed(digits))
+  if (min != null && next < min) next = min
+  if (max != null && next > max) next = max
+  return next
+}
+
 /** Vorzeichenbehaftete Prozentangabe für Delta-Anzeigen. */
 export function formatDelta(value: number | null | undefined, locale: AppLocale): string {
   if (value == null || !Number.isFinite(value)) return '—'

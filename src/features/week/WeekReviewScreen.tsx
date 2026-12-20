@@ -1,14 +1,20 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { ArrowRight, Sparkles, TrendingUp } from 'lucide-react'
+import { KydonArc, KydonCurve } from '@/components/kydon/KydonFormen'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { InfoNote } from '@/components/ui/InfoNote'
+import { Thumb } from '@/components/ui/PhotoCard'
+import { testThumbImage } from '@/data/testImages'
 import { useLocale } from '@/features/shared/useLocale'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { weekReview } from '@/domain/weekReview'
 import { getTest } from '@/data/testCatalog'
 import { formatDate, formatNumber } from '@/lib/format'
+import { CoverImage } from '@/components/ui/CoverImage'
 import { pick } from '@/i18n/pick'
 
 /**
@@ -27,75 +33,106 @@ export function WeekReviewScreen() {
   const name = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
   const win = review.win
 
+  const firstDue = review.overdue[0] ?? null
+  const restDue = review.overdue.slice(1, 3)
+  const checkFrac = Math.min(1, review.checkinDays / 7)
+
   return (
     <div data-testid="week-review">
-      <ScreenHeader eyebrow={t('week.eyebrow')} title={t('week.title')} intro={t('week.range', { from: d(review.from), to: d(review.to) })} />
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Panel float data-testid="week-load">
-          <PanelHeader title={t('week.load.title')} />
-          <div className="px-4 pb-4">
-            <p className="readout text-[34px] font-light leading-none">
-              {formatNumber(review.load.week, locale, 0)} <span className="text-[13px] text-ink-muted">AU</span>
-            </p>
-            <p className="mt-2 text-[13px] text-ink-secondary">
-              {review.load.previousWeeklyMean != null
-                ? t('week.load.compare', { mean: formatNumber(review.load.previousWeeklyMean, locale, 0) })
-                : t('week.load.noBaseline')}
-            </p>
-            <p className="mt-2 text-[11px] text-ink-muted">{t('week.load.note')}</p>
+      <ScreenHeader className="mb-3" eyebrow={t('week.range', { from: d(review.from), to: d(review.to) })} title={t('week.title')} />
+      {/* Segmentleiste der Vorlage: echte Wege zu den bestehenden Bereichen; aktiv ist die Woche. */}
+      <nav aria-label={t('week.title')} className="mb-3">
+        <ul className="inline-flex max-w-full gap-0.5 overflow-x-auto rounded-pill bg-[var(--k-track)] p-1 shadow-[inset_0_1px_2px_rgb(var(--shadow-hue)/calc(var(--k-scale)*0.9))]">
+          {([['segWeek', '/woche'], ['segNutrition', '/ernaehrung'], ['segTraining', '/plan'], ['segInsights', '/hinweise']] as const).map(([k, to]) => (
+            <li key={k}>
+              <Link to={to} aria-current={to === '/woche' ? 'page' : undefined} className={to === '/woche' ? 'flex h-10 items-center rounded-pill bg-[#FBFAF7] px-4 text-[14px] font-medium whitespace-nowrap text-[#0F172A] shadow-[inset_0_1px_0_#fff,var(--elev-1)]' : 'flex h-10 items-center rounded-pill px-3.5 text-[14px] font-medium whitespace-nowrap text-ink-secondary hover:text-ink'}>
+                {t(`week.coach.${k}`)}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {/* Persönlicher Coach nach der rechten Ansicht von 63461/63462 (R6):
+          kompakte Bilanz mit kräftiger Innenwelle, darunter ein asymmetrisches
+          Paar und die Fotofläche — so, dass sie bei 390 × 844 über dem Dock
+          vollständig sichtbar bleibt. Daten wie bisher aus weekReview(). */}
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4">
+        {/* Wochenbilanz: Text links (≈ 62 %), die Welle steigt rechts an (Dekoration, keine Messkurve). */}
+        <section data-testid="week-load" data-depth="raised" data-light="green" className="k-glass k-shape-leaf relative min-h-[150px] overflow-hidden px-5 pt-4 pb-5 lg:col-span-2">
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[30%] bottom-0 -z-10 [--k-opacity:.74]"><KydonCurve type="balance" fade /></div>
+          <div className="flex items-center gap-2">
+            <Sparkles size={17} aria-hidden className="shrink-0 text-[var(--k-signal-note)]" />
+            <p className="min-w-0 text-[14px] text-ink-secondary">{t('week.coach.balance')}</p>
+            <InfoNote text={t('week.load.note')} className="-my-3 ml-auto inline-block" />
           </div>
-        </Panel>
+          <p className="mt-1 max-w-[64%] text-[14px] font-medium text-ink">{t('week.load.title')}</p>
+          <p className="readout text-[clamp(30px,9vw,38px)] leading-none font-semibold text-ink">
+            {formatNumber(review.load.week, locale, 0)} <span className="text-[14px] font-normal text-ink-secondary">AU</span>
+          </p>
+          <p className="mt-2 max-w-[62%] text-[13.5px] leading-snug text-ink-secondary">
+            {review.load.previousWeeklyMean != null ? t('week.load.compare', { mean: formatNumber(review.load.previousWeeklyMean, locale, 0) }) : t('week.load.noBaseline')}
+          </p>
+        </section>
 
-        <Panel data-testid="week-activity">
-          <PanelHeader title={t('week.activity.title')} />
-          <dl className="px-4 pb-4 text-[14px]">
-            <div className="flex justify-between border-t border-line py-2 first:border-t-0">
-              <dt className="text-ink-secondary">{t('week.activity.checkins')}</dt>
-              <dd className="readout">{t('week.activity.of7', { count: review.checkinDays })}</dd>
-            </div>
-            <div className="flex justify-between border-t border-line py-2">
-              <dt className="text-ink-secondary">{t('week.activity.results')}</dt>
-              <dd className="readout">{review.results}</dd>
-            </div>
-          </dl>
-        </Panel>
-
-        <Panel data-testid="week-win">
-          <PanelHeader title={t('week.win.title')} />
-          <div className="px-4 pb-4">
+        {/* Asymmetrisches Paar (≈ 56 : 44) mit gegenläufigen Konturen: belegter Fortschritt links, Check-ins als Ring rechts. */}
+        <div className="grid grid-cols-[minmax(0,1.28fr)_minmax(0,1fr)] gap-3 lg:col-span-2">
+          <section data-testid="week-win" data-light="warm" className="k-glass k-shape-drop relative flex flex-col p-4 pb-3">
+            <p className="flex items-start gap-2 text-[13px] leading-snug text-ink-secondary">
+              <TrendingUp size={20} aria-hidden className="shrink-0 text-[var(--k-signal-note)]" />
+              <span className="min-w-0">{t('week.win.title')}</span>
+            </p>
             {win ? (
               <>
-                <p className="font-display text-[22px] leading-tight font-bold">{name(win.slug)}</p>
-                <p className="mt-1 text-[14px]">
-                  +{formatNumber(win.report.changePercent ?? 0, locale, 1)} % · {t('week.win.beyond', { detectable: formatNumber(win.report.detectablePercent ?? 0, locale, 1) })}
-                </p>
-                <p className="mt-1 text-[11px] text-ink-muted">{t('week.win.note')}</p>
+                <p className="mt-2 text-[19px] leading-tight font-semibold text-ink hyphens-auto [overflow-wrap:anywhere]">{name(win.slug)}</p>
+                <p className="mt-1 text-[13.5px] leading-snug text-ink-secondary">+{formatNumber(win.report.changePercent ?? 0, locale, 1)} % · {t('week.win.beyond', { detectable: formatNumber(win.report.detectablePercent ?? 0, locale, 1) })}</p>
+                <InfoNote text={t('week.win.note')} />
               </>
             ) : (
-              <p className="text-[14px] text-ink-secondary">{t('week.win.none')}</p>
+              <p className="mt-2 text-[14px] leading-snug text-ink">{t('week.win.none')}</p>
             )}
-          </div>
-        </Panel>
+            <Link to="/verlauf" aria-label={t('athleteToday.changes.all')} className="k-chip mt-auto ml-auto grid size-11 place-items-center rounded-full text-ink"><ArrowRight size={18} aria-hidden /></Link>
+          </section>
+          <section data-testid="week-activity" data-depth="raised" className="k-glass k-shape-leaf-r flex flex-col items-center px-2 pt-3 pb-3 text-center hyphens-auto [overflow-wrap:anywhere]">
+            <p className="text-[14px] font-medium text-ink">{t('week.coach.ring')}</p>
+            <span className="relative mt-1.5 grid aspect-square w-[78%] max-w-[150px] place-items-center">
+              <KydonArc fraction={checkFrac} variant="nutrition" />
+              <span className="block text-[26px] leading-none font-semibold tabular-nums text-ink">{review.checkinDays}/7</span>
+            </span>
+            <p className="mt-1.5 text-[12.5px] leading-snug text-ink-secondary">{t('week.coach.results', { count: review.results })}</p>
+          </section>
+        </div>
 
-        <Panel data-testid="week-review-due">
-          <PanelHeader title={t('week.due.title')} />
-          <div className="px-4 pb-4">
-            {review.overdue.length === 0 ? (
-              <p className="text-[14px] text-ink-secondary">{t('week.due.none')}</p>
-            ) : (
-              <ul>
-                {review.overdue.slice(0, 3).map((o) => (
-                  <li key={o.slug} className="border-t border-line py-2 first:border-t-0">
-                    <Link to={`/tests/${o.slug}`} className="flex min-h-11 items-center justify-between gap-3 text-[14px]">
-                      <span>{name(o.slug)}</span>
-                      <span className="text-[12px] text-ink-muted">{t('week.due.days', { count: Math.max(0, o.overdueDays) })}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </Panel>
+        {/* Breite Fotofläche: der fällige Test mit seinem Bild — oder ein ruhiger Hinweis. */}
+        <section data-testid="week-review-due" className="lg:col-span-2">
+          {firstDue ? (
+            <Link to={`/tests/${firstDue.slug}`} className="photo-card k-shape-pebble block min-h-[172px] p-5 pr-20">
+              <CoverImage src={testThumbImage(firstDue.slug)} className="photo-card__img" />
+              <span className="block text-[13.5px] text-white/85">{t('week.due.title')}</span>
+              <span className="mt-0.5 block text-[24px] leading-tight font-semibold text-white hyphens-auto [overflow-wrap:anywhere]">{name(firstDue.slug)}</span>
+              <span className="mt-1 block text-[14px] text-white/85">{t('week.due.days', { count: Math.max(0, firstDue.overdueDays) })}</span>
+              <span aria-hidden className="absolute right-4 bottom-4 grid size-11 place-items-center rounded-full bg-white/90 text-[#0F172A] shadow-[inset_0_1px_0_#fff,0_6px_16px_rgb(0_0_0/0.35)]"><ArrowRight size={20} /></span>
+            </Link>
+          ) : (
+            <Panel>
+              <PanelHeader title={t('week.due.title')} />
+              <p className="px-4 pb-4 text-[14px] text-ink-secondary">{t('week.due.none')}</p>
+            </Panel>
+          )}
+          {restDue.length > 0 && (
+            <ul className="panel mt-3 divide-y divide-line px-4">
+              {restDue.map((o) => (
+                <li key={o.slug}>
+                  <Link to={`/tests/${o.slug}`} className="flex min-h-14 items-center gap-3 text-[14px]">
+                    <Thumb src={testThumbImage(o.slug)} />
+                    <span className="min-w-0 flex-1">{name(o.slug)}</span>
+                    <span className="text-[12.5px] text-ink-secondary">{t('week.due.days', { count: Math.max(0, o.overdueDays) })}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       </div>
     </div>
   )

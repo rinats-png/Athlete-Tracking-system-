@@ -58,10 +58,10 @@ export function TapScale({
               aria-label={`${label}: ${step}`}
               onClick={() => onChange(selected ? null : step)}
               className={cn(
-                'readout min-h-11 border text-[15px] transition-colors duration-[var(--motion-fast)]',
+                'readout min-h-11 rounded-[var(--radius-sm)] border text-[15px] transition-colors duration-[var(--motion-fast)]',
                 selected
-                  ? 'border-accent bg-accent text-accent-ink'
-                  : 'border-line bg-surface-sunken text-ink-secondary hover:border-accent',
+                  ? 'border-transparent [background:var(--k-action)] text-[var(--k-action-ink)] shadow-[inset_0_1px_0_var(--glass-edge)]'
+                  : 'border-glass-border bg-glass-strong text-ink-secondary hover:border-line-strong',
               )}
             >
               {step}
@@ -70,7 +70,7 @@ export function TapScale({
         })}
       </div>
       {(lowLabel || highLabel) && (
-        <div className="mt-1 flex justify-between text-[10px] tracking-wide text-ink-muted uppercase">
+        <div className="mt-1 flex justify-between text-[11px] text-ink-muted">
           <span>{lowLabel}</span>
           <span>{highLabel}</span>
         </div>

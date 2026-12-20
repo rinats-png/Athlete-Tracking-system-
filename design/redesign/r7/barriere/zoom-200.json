@@ -1,0 +1,270 @@
+[
+ {
+  "path": "/",
+  "overflow": 0
+ },
+ {
+  "path": "/diagnostik",
+  "overflow": 0
+ },
+ {
+  "path": "/diagnostik/termine",
+  "overflow": 0
+ },
+ {
+  "path": "/diagnostik/neu",
+  "overflow": 0
+ },
+ {
+  "path": "/tests",
+  "overflow": 0
+ },
+ {
+  "path": "/verlauf",
+  "overflow": 0
+ },
+ {
+  "path": "/verlauf/werte",
+  "overflow": 0
+ },
+ {
+  "path": "/verlauf/kalender",
+  "overflow": 0
+ },
+ {
+  "path": "/verlauf/erinnerungen",
+  "overflow": 0
+ },
+ {
+  "path": "/analyse",
+  "overflow": 0
+ },
+ {
+  "path": "/analyse/laeufe",
+  "overflow": 0
+ },
+ {
+  "path": "/analyse/jahr",
+  "overflow": 0
+ },
+ {
+  "path": "/community",
+  "overflow": 0
+ },
+ {
+  "path": "/fragen",
+  "overflow": 0
+ },
+ {
+  "path": "/brief",
+  "overflow": 0
+ },
+ {
+  "path": "/plan",
+  "overflow": 0
+ },
+ {
+  "path": "/plan/waehlen",
+  "overflow": 0
+ },
+ {
+  "path": "/plan/vorlagen",
+  "overflow": 0
+ },
+ {
+  "path": "/plan/kalender",
+  "overflow": 0
+ },
+ {
+  "path": "/plan/eigen",
+  "overflow": 0
+ },
+ {
+  "path": "/plan/pruefung",
+  "overflow": 0
+ },
+ {
+  "path": "/plan/entwicklung",
+  "overflow": 0
+ },
+ {
+  "path": "/plan/uebungen",
+  "overflow": 0
+ },
+ {
+  "path": "/plan/programme",
+  "overflow": 0
+ },
+ {
+  "path": "/plan/neu",
+  "overflow": 0
+ },
+ {
+  "path": "/plan/block",
+  "overflow": 0
+ },
+ {
+  "path": "/plan/heute",
+  "overflow": 0
+ },
+ {
+  "path": "/suche",
+  "overflow": 0
+ },
+ {
+  "path": "/plan/start",
+  "overflow": 0
+ },
+ {
+  "path": "/plan/frei",
+  "overflow": 0
+ },
+ {
+  "path": "/plan/frei/katalog",
+  "overflow": 0
+ },
+ {
+  "path": "/plan/frei/neu",
+  "overflow": 0
+ },
+ {
+  "path": "/plan/uhr",
+  "overflow": 0
+ },
+ {
+  "path": "/plan/lauf",
+  "overflow": 0
+ },
+ {
+  "path": "/plan/kamera",
+  "overflow": 0
+ },
+ {
+  "path": "/plan/hantelweg",
+  "overflow": 0
+ },
+ {
+  "path": "/plan/fertig",
+  "overflow": 0
+ },
+ {
+  "path": "/woche",
+  "overflow": 0
+ },
+ {
+  "path": "/checkin",
+  "overflow": 0
+ },
+ {
+  "path": "/performance",
+  "overflow": 0
+ },
+ {
+  "path": "/uebersicht",
+  "overflow": 0
+ },
+ {
+  "path": "/mehr",
+  "overflow": 0
+ },
+ {
+  "path": "/bericht",
+  "overflow": 0
+ },
+ {
+  "path": "/hrv-messung",
+  "overflow": 0
+ },
+ {
+  "path": "/beobachtung",
+  "overflow": 0
+ },
+ {
+  "path": "/tagebuch",
+  "overflow": 0
+ },
+ {
+  "path": "/training",
+  "overflow": 0
+ },
+ {
+  "path": "/training/laufanalyse",
+  "overflow": 0
+ },
+ {
+  "path": "/cockpit",
+  "overflow": 0
+ },
+ {
+  "path": "/ernaehrung",
+  "overflow": 0
+ },
+ {
+  "path": "/fuel",
+  "overflow": 0
+ },
+ {
+  "path": "/gesundheit",
+  "overflow": 0
+ },
+ {
+  "path": "/peakweek",
+  "overflow": 0
+ },
+ {
+  "path": "/sportmodul",
+  "overflow": 0
+ },
+ {
+  "path": "/freigaben",
+  "overflow": 0
+ },
+ {
+  "path": "/einseiter",
+  "overflow": 0
+ },
+ {
+  "path": "/sportanalyse",
+  "overflow": 0
+ },
+ {
+  "path": "/belastung",
+  "overflow": 0
+ },
+ {
+  "path": "/hinweise",
+  "overflow": 0
+ },
+ {
+  "path": "/profil",
+  "overflow": 0
+ },
+ {
+  "path": "/team/beitreten",
+  "overflow": 0
+ },
+ {
+  "path": "/preise",
+  "overflow": 0
+ },
+ {
+  "path": "/profil/import",
+  "overflow": 0
+ },
+ {
+  "path": "/impressum",
+  "overflow": 0
+ },
+ {
+  "path": "/datenschutz",
+  "overflow": 0
+ },
+ {
+  "path": "/nutzungsbedingungen",
+  "overflow": 0
+ },
+ {
+  "path": "/auftragsverarbeitung",
+  "overflow": 0
+ }
+]

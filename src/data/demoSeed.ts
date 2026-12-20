@@ -109,11 +109,11 @@ const DEMO_DIARY = demoDiary()
 function demoWorkouts(): StoredWorkout[] {
   const strength = DEMO_DIARY.filter((e) => e.sessions.some((s) => s.kind === 'strength'))
   const plans = [
-    { title: 'Unterkoerper', ex: [['back_squat', [[100, 5, 2], [100, 5, 2], [105, 4, 1]]], ['romanian_deadlift', [[90, 8, 2], [90, 8, 2]]], ['leg_press', [[180, 10, 2], [180, 10, 1]]]] },
-    { title: 'Oberkoerper', ex: [['bench_press', [[80, 5, 2], [80, 5, 1], [82.5, 4, 1]]], ['barbell_row', [[75, 8, 2], [75, 8, 2]]], ['overhead_press', [[50, 6, 2], [50, 6, 1]]]] },
-    { title: 'Unterkoerper', ex: [['back_squat', [[102.5, 5, 2], [102.5, 5, 1], [107.5, 3, 1]]], ['romanian_deadlift', [[92.5, 8, 2], [92.5, 8, 2]]], ['leg_press', [[185, 10, 2], [185, 10, 1]]]] },
-    { title: 'Oberkoerper', ex: [['bench_press', [[80, 6, 2], [82.5, 5, 1], [85, 3, 1]]], ['pull_up', [[0, 8, 2], [0, 7, 1]]], ['overhead_press', [[52.5, 5, 2], [52.5, 5, 1]]]] },
-    { title: 'Unterkoerper', ex: [['deadlift', [[140, 3, 2], [140, 3, 1], [145, 2, 1]]], ['back_squat', [[100, 6, 3], [100, 6, 2]]]] },
+    { title: 'Unterkörper', ex: [['back_squat', [[100, 5, 2], [100, 5, 2], [105, 4, 1]]], ['romanian_deadlift', [[90, 8, 2], [90, 8, 2]]], ['leg_press', [[180, 10, 2], [180, 10, 1]]]] },
+    { title: 'Oberkörper', ex: [['bench_press', [[80, 5, 2], [80, 5, 1], [82.5, 4, 1]]], ['barbell_row', [[75, 8, 2], [75, 8, 2]]], ['overhead_press', [[50, 6, 2], [50, 6, 1]]]] },
+    { title: 'Unterkörper', ex: [['back_squat', [[102.5, 5, 2], [102.5, 5, 1], [107.5, 3, 1]]], ['romanian_deadlift', [[92.5, 8, 2], [92.5, 8, 2]]], ['leg_press', [[185, 10, 2], [185, 10, 1]]]] },
+    { title: 'Oberkörper', ex: [['bench_press', [[80, 6, 2], [82.5, 5, 1], [85, 3, 1]]], ['pull_up', [[0, 8, 2], [0, 7, 1]]], ['overhead_press', [[52.5, 5, 2], [52.5, 5, 1]]]] },
+    { title: 'Unterkörper', ex: [['deadlift', [[140, 3, 2], [140, 3, 1], [145, 2, 1]]], ['back_squat', [[100, 6, 3], [100, 6, 2]]]] },
   ] as const
   return strength.map((e, i) => {
     const plan = plans[i % plans.length]
@@ -142,7 +142,7 @@ const DEMO_WORKOUTS = demoWorkouts()
 
 /**
  * Die Naehrwerte der Demo-Mahlzeiten liegen hier als Kopie aus dem Kern,
- * nicht als Import: der Kern (245 Eintraege) gehoert in das nachgeladene
+ * nicht als Import: der Kern (245 Einträge) gehört in das nachgeladene
  * Ernaehrungspaket, nicht ins Startpaket.
  */
 const DEMO_FOODS: Record<string, { name: string; per100: StoredMealItem['per100'] }> = {
@@ -287,8 +287,8 @@ function demoDecisions(): StoredDecision[] {
       area: 'recovery',
       observation: 'Schlaf in der Vorwoche im Mittel unter 6,5 h, Energie bei 3.',
       decision: 'Letzte Einheit des Tages vor 19 Uhr beenden, kein Koffein nach 14 Uhr.',
-      rationale: 'Beobachtung, kein Befund: die spaeten Einheiten fallen mit den kurzen Naechten zusammen.',
-      expected: 'Schlaf zurueck in den Bereich der letzten vier Wochen.',
+      rationale: 'Beobachtung, kein Befund: die späten Einheiten fallen mit den kurzen Nächten zusammen.',
+      expected: 'Schlaf zurück in den Bereich der letzten vier Wochen.',
       reviewOn: review,
       actual: '',
       status: 'open',
@@ -544,8 +544,38 @@ export function buildDemoData(): StoredData {
         focuses: DEMO_FOCUSES,
         audit: [],
         insightState: [],
+        motionEntries: [],
+        coachMaxAge: { defaultDays: null, perTest: {} },
         createdAt: new Date().toISOString(),
       },
     ],
   }
+}
+
+/**
+ * Demotexte, die früher mit Ersatzschreibweise (ae/oe/ue) ausgeliefert
+ * wurden. Ein schon befüllter Demobestand wird nicht neu erzeugt; darum
+ * bessert `repairDemoTexts` beim Öffnen genau diese Texte nach — nur in
+ * Einträgen mit Demokennung (`demo-…`), nur wenn der alte Wortlaut noch dasteht.
+ */
+const DEMO_TEXT_FIX: Record<string, string> = {
+  Unterkoerper: 'Unterkörper',
+  Oberkoerper: 'Oberkörper',
+  'Beobachtung, kein Befund: die spaeten Einheiten fallen mit den kurzen Naechten zusammen.': 'Beobachtung, kein Befund: die späten Einheiten fallen mit den kurzen Nächten zusammen.',
+  'Schlaf zurueck in den Bereich der letzten vier Wochen.': 'Schlaf zurück in den Bereich der letzten vier Wochen.',
+}
+
+export function repairDemoTexts(data: StoredData): StoredData {
+  const fix = (v: string) => DEMO_TEXT_FIX[v] ?? v
+  let changed = false
+  const athletes = data.athletes.map((a) => {
+    const workouts = a.workouts?.map((w) => (w.id.startsWith('demo-') && fix(w.title) !== w.title ? ((changed = true), { ...w, title: fix(w.title) }) : w))
+    const decisions = a.decisions?.map((d) =>
+      d.id.startsWith('demo-') && (fix(d.rationale) !== d.rationale || fix(d.expected) !== d.expected)
+        ? ((changed = true), { ...d, rationale: fix(d.rationale), expected: fix(d.expected) })
+        : d,
+    )
+    return { ...a, ...(workouts ? { workouts } : {}), ...(decisions ? { decisions } : {}) }
+  })
+  return changed ? { ...data, athletes } : data
 }

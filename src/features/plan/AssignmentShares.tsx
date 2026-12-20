@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { planAssignEnabled } from '@/lib/planAssign'
-import { fetchMyAssignments, setShares, type Shares } from '@/lib/supabase/planAssign'
+import { fetchMyAssignments, setDetailsShare, setShares, type Shares } from '@/lib/supabase/planAssign'
 import { syncAssignedCompletions } from '@/lib/assignSync'
 import type { StoredTrainingBlock } from '@/lib/store/localStore'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -13,6 +13,8 @@ import { cn } from '@/lib/utils'
 export function AssignmentShares({ block }: { block: StoredTrainingBlock }) {
   const { t } = useTranslation()
   const [shares, setLocal] = useState<Shares | null>(null)
+  /** «Verschiebungen und Sätze an den Trainer melden» (Schema 47, Bereich 17). */
+  const [details, setDetails] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
   const id = block.assignmentId
   const { data } = useAppData()
@@ -24,7 +26,10 @@ export function AssignmentShares({ block }: { block: StoredTrainingBlock }) {
     void fetchMyAssignments().then((r) => {
       if (!alive || !r.ok) return
       const a = r.value.find((x) => x.id === id && x.status === 'accepted')
-      if (a) setLocal({ done: a.shareDone, results: a.shareResults, hr: a.shareHr })
+      if (a) {
+        setLocal({ done: a.shareDone, results: a.shareResults, hr: a.shareHr })
+        setDetails(a.shareDetails)
+      }
     })
     // Nachmelden, was ohne Netz liegen blieb.
     void syncAssignedCompletions(block)
@@ -46,6 +51,15 @@ export function AssignmentShares({ block }: { block: StoredTrainingBlock }) {
     if (next.done) void syncAssignedCompletions(block)
   }
 
+  const changeDetails = async () => {
+    const next = !details
+    const r = await setDetailsShare(id, next)
+    if (!r.ok || !r.value) return setMessage(t('offers.failed'))
+    setMessage(null)
+    setDetails(next)
+    if (next) void syncAssignedCompletions(block)
+  }
+
   return (
     <Panel className="mb-4" data-testid="assignment-shares">
       <PanelHeader title={t('offers.sharesTitle')} subtitle={t('offers.sharesSub')} />
@@ -56,6 +70,11 @@ export function AssignmentShares({ block }: { block: StoredTrainingBlock }) {
             <span>{t(label)}</span>
           </label>
         ))}
+        <label className={cn('flex min-h-11 items-start gap-3 text-[14px]', !shares.done && 'opacity-50')}>
+          <input type="checkbox" checked={shares.done && details} disabled={!shares.done} onChange={() => void changeDetails()} data-testid="share-details" className="mt-1 h-5 w-5" />
+          <span>{t('offers.shareDetails')}</span>
+        </label>
+        <p className="text-[12px] text-ink-secondary" data-testid="share-details-note">{t('offers.detailsNote')}</p>
         {minor && <p className="text-[12px] text-accent-text" data-testid="shares-minor">{t('offers.minor')}</p>}
         <p className="text-[12px] text-ink-muted">{t('offers.revocable')}</p>
         {message && <p role="alert" className="text-[13px] text-accent-text" data-testid="shares-message">{message}</p>}

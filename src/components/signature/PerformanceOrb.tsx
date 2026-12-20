@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocale } from '@/features/shared/useLocale'
 import { axisLabel } from '@/data/profileAxes'
@@ -189,10 +189,34 @@ export function PerformanceOrb({
     [dims],
   )
 
+  /*
+   * Die Beschriftungen sind je Sprache verschieden lang («Kampfausdauer»,
+   * «Endurance de combat»). Statt eine Breite anzunehmen, wird gemessen und
+   * die Zeichenfläche seitlich so weit geöffnet, dass kein Wort am Rand
+   * abgeschnitten wird; die Form wird dafür eher etwas kleiner.
+   */
+  const svgRef = useRef<SVGSVGElement>(null)
+  const [span, setSpan] = useState<[number, number]>([0, W])
+  useLayoutEffect(() => {
+    const svg = svgRef.current
+    if (!svg) return
+    let x0 = 0
+    let x1 = W
+    for (const el of svg.querySelectorAll<SVGTextElement>('[data-orb-label]')) {
+      const b = el.getBBox()
+      x0 = Math.min(x0, b.x - 4)
+      x1 = Math.max(x1, b.x + b.width + 4)
+    }
+    // Symmetrisch, damit die Form in der Mitte bleibt.
+    const pad = Math.ceil(Math.max(-x0, x1 - W))
+    setSpan((cur) => (cur[0] === -pad && cur[1] === W + 2 * pad ? cur : [-pad, W + 2 * pad]))
+  }, [labels, locale])
+
   return (
     <div className={className}>
       <svg
-        viewBox={`0 0 ${W} ${H}`}
+        ref={svgRef}
+        viewBox={`${span[0]} 0 ${span[1]} ${H}`}
         className="mx-auto block w-full max-w-[360px]"
         role="img"
         aria-label={
@@ -222,8 +246,8 @@ export function PerformanceOrb({
 
         <path
           ref={pathRef}
-          fill="color-mix(in oklab, var(--accent-glow) 55%, transparent)"
-          stroke="var(--accent)"
+          fill="color-mix(in oklab, var(--series-1) 30%, transparent)"
+          stroke="var(--series-1)"
           strokeWidth={1.4}
         />
 
@@ -237,8 +261,8 @@ export function PerformanceOrb({
             }}
             r={4.5}
             data-orb-node={dim.axisId}
-            fill={dim.score == null ? 'var(--surface)' : 'var(--accent)'}
-            stroke="var(--accent)"
+            fill={dim.score == null ? 'var(--surface)' : 'var(--series-1)'}
+            stroke="var(--series-1)"
             strokeWidth={dim.score == null ? 1.4 : 0}
           />
         ))}

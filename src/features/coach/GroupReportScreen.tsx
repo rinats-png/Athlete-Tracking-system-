@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { axisLabel } from '@/data/profileAxes'
 import { ArrowLeft, Printer } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
@@ -11,7 +12,6 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { groupAxisStats } from '@/domain/groupCompare'
 import { athleteRows } from '@/domain/coach'
 import { formatDate } from '@/lib/format'
-import { pick } from '@/i18n/pick'
 
 /**
  * Die Gruppe als Verteilung (§37, §38).
@@ -71,7 +71,7 @@ export function GroupReportScreen() {
       </p>
 
       <Panel>
-        <PanelHeader title={t('compare.axes')} subtitle={t('compare.group.medianHint')} />
+        <PanelHeader title={t('compare.axes')} note={t('compare.group.medianHint')} />
         <div className="overflow-x-auto">
           <table className="report-table w-full min-w-[520px] border-collapse text-[13px]">
             <thead>
@@ -85,7 +85,7 @@ export function GroupReportScreen() {
             <tbody>
               {stats.map((axis) => (
                 <tr key={axis.axisId} className="border-b border-line/60">
-                  <td className="px-3 py-2">{pick(axis.label, locale) ?? axis.axisId}</td>
+                  <td className="px-3 py-2">{axisLabel(axis.axisId, t, locale)}</td>
                   <td className="px-3 py-2">
                     <span
                       className="coverage-bar mr-2 align-middle"

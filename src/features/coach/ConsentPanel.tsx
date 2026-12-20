@@ -132,7 +132,7 @@ export function ConsentForm({ athlete }: { athlete: StoredAthlete }) {
 
   return (
     <section className="hidden break-after-page px-2 py-6 print:block">
-      <h2 className="font-display text-[22px] font-bold">{t('consent.formTitle')}</h2>
+      <h2 className="font-display text-[22px] font-semibold">{t('consent.formTitle')}</h2>
       <p className="mt-3 max-w-[70ch] text-[12px] leading-relaxed">{t('consent.formBody')}</p>
       {team && (
         <p className="mt-2 max-w-[70ch] text-[12px] leading-relaxed">
@@ -152,8 +152,8 @@ export function ConsentForm({ athlete }: { athlete: StoredAthlete }) {
           [t('consent.formPlaceDate'), ''],
           [t('consent.formSignature'), ''],
         ].map(([label, value]) => (
-          <div key={label} className="border-b border-black/40 pb-1">
-            <dt className="text-[10px] tracking-[0.1em] uppercase">{label}</dt>
+          <div key={label} className="border-b border-current/40 pb-1">
+            <dt className="text-[11px] font-medium">{label}</dt>
             <dd className="min-h-6 pt-1">{value}</dd>
           </div>
         ))}

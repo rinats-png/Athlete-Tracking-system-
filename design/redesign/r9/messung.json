@@ -1,0 +1,191 @@
+{
+ "stand": "R8-Bau 87fd3af (vorher) gegen R9-Bau (nachher), 390 x 844, ohne Service Worker und Browser-Cache, Demobestand",
+ "vorher": {
+  "kaltstart": {
+   "antworten": 8,
+   "kb": 1460,
+   "bilder_kb": 28,
+   "originale": 0
+  },
+  "routen": {
+   "/": {
+    "bilder": 3,
+    "kb": 86,
+    "testbilder": 1,
+    "freisteller": 0,
+    "originale": 0
+   },
+   "/plan": {
+    "bilder": 5,
+    "kb": 380,
+    "testbilder": 4,
+    "freisteller": 0,
+    "originale": 0
+   },
+   "/plan/start": {
+    "bilder": 2,
+    "kb": 127,
+    "testbilder": 1,
+    "freisteller": 0,
+    "originale": 0
+   },
+   "/training": {
+    "bilder": 9,
+    "kb": 692,
+    "testbilder": 6,
+    "freisteller": 2,
+    "originale": 0
+   },
+   "/woche": {
+    "bilder": 4,
+    "kb": 219,
+    "testbilder": 3,
+    "freisteller": 0,
+    "originale": 0
+   },
+   "/plan/programme": {
+    "bilder": 10,
+    "kb": 849,
+    "testbilder": 9,
+    "freisteller": 0,
+    "originale": 0
+   },
+   "/plan/uebungen": {
+    "bilder": 33,
+    "kb": 3197,
+    "testbilder": 29,
+    "freisteller": 3,
+    "originale": 0
+   },
+   "/plan/frei/neu": {
+    "bilder": 1,
+    "kb": 1,
+    "testbilder": 0,
+    "freisteller": 0,
+    "originale": 0
+   },
+   "/diagnostik": {
+    "bilder": 6,
+    "kb": 431,
+    "testbilder": 5,
+    "freisteller": 0,
+    "originale": 0
+   },
+   "/tests": {
+    "bilder": 73,
+    "kb": 6081,
+    "testbilder": 72,
+    "freisteller": 0,
+    "originale": 0
+   },
+   "/suche?q=klimm": {
+    "bilder": 9,
+    "kb": 622,
+    "testbilder": 7,
+    "freisteller": 1,
+    "originale": 0
+   },
+   "/gesundheit": {
+    "bilder": 3,
+    "kb": 157,
+    "testbilder": 2,
+    "freisteller": 0,
+    "originale": 0
+   }
+  }
+ },
+ "nachher": {
+  "kaltstart": {
+   "antworten": 8,
+   "kb": 1462,
+   "bilder_kb": 28,
+   "originale": 0
+  },
+  "routen": {
+   "/": {
+    "bilder": 3,
+    "kb": 32,
+    "testbilder": 0,
+    "freisteller": 0,
+    "originale": 0
+   },
+   "/plan": {
+    "bilder": 5,
+    "kb": 14,
+    "testbilder": 0,
+    "freisteller": 3,
+    "originale": 0
+   },
+   "/plan/start": {
+    "bilder": 2,
+    "kb": 6,
+    "testbilder": 0,
+    "freisteller": 1,
+    "originale": 0
+   },
+   "/training": {
+    "bilder": 8,
+    "kb": 32,
+    "testbilder": 0,
+    "freisteller": 7,
+    "originale": 0
+   },
+   "/woche": {
+    "bilder": 5,
+    "kb": 18,
+    "testbilder": 0,
+    "freisteller": 2,
+    "originale": 0
+   },
+   "/plan/programme": {
+    "bilder": 7,
+    "kb": 25,
+    "testbilder": 0,
+    "freisteller": 5,
+    "originale": 0
+   },
+   "/plan/uebungen": {
+    "bilder": 43,
+    "kb": 109,
+    "testbilder": 0,
+    "freisteller": 41,
+    "originale": 0
+   },
+   "/plan/frei/neu": {
+    "bilder": 1,
+    "kb": 1,
+    "testbilder": 0,
+    "freisteller": 0,
+    "originale": 0
+   },
+   "/diagnostik": {
+    "bilder": 7,
+    "kb": 27,
+    "testbilder": 0,
+    "freisteller": 4,
+    "originale": 0
+   },
+   "/tests": {
+    "bilder": 16,
+    "kb": 59,
+    "testbilder": 0,
+    "freisteller": 13,
+    "originale": 0
+   },
+   "/suche?q=klimm": {
+    "bilder": 5,
+    "kb": 18,
+    "testbilder": 0,
+    "freisteller": 3,
+    "originale": 0
+   },
+   "/gesundheit": {
+    "bilder": 2,
+    "kb": 1,
+    "testbilder": 0,
+    "freisteller": 0,
+    "originale": 0
+   }
+  }
+ }
+}

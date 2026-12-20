@@ -94,8 +94,15 @@ async function asCoach(page: import('@playwright/test').Page) {
 test('Bildschirm: Trainer sieht Heute mit Teamstatus, Priorität und sechs Bereichen (mit Trainingsbereich)', async ({ page }) => {
   await asCoach(page)
   const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
-  await expect(nav.getByRole('button')).toHaveCount(10)
-  for (const label of ['Heute', 'Athleten', 'Plan', 'Test', 'Team', 'Wochenbericht', 'Fragen', 'Analyse', 'Profil', 'Einstellungen']) await expect(nav.getByRole('button', { name: label })).toBeVisible()
+  // Dock nach Vorlage: fünf Positionen; Testtag über das Plus, alles Weitere über Profil → Mehr.
+  // Ab lg gibt es das Dock nicht — dort steht die Schnellaktion in der Kopfzeile.
+  if ((page.viewportSize()?.width ?? 0) < 1024) {
+    await expect(nav.getByRole('button')).toHaveCount(5)
+    for (const label of ['Heute', 'Athleten', 'Schnellaktionen öffnen', 'Team', 'Profil']) await expect(nav.getByRole('button', { name: label })).toBeVisible()
+  } else {
+    await expect(nav.getByRole('button', { name: 'Heute' })).toBeVisible()
+    await expect(page.getByRole('banner').getByRole('button', { name: 'Schnellaktionen öffnen' })).toBeVisible()
+  }
   const nums = await Promise.all(['current', 'review', 'overdue'].map(async (k) => Number(await page.getByTestId(`status-${k}`).locator('.readout').innerText())))
   expect(nums.reduce((a, b) => a + b, 0)).toBe(5)
   await expect(page.getByTestId('today-priority')).toBeVisible()
@@ -106,12 +113,17 @@ test('Bildschirm: Trainer sieht Heute mit Teamstatus, Priorität und sechs Berei
   expect(text).not.toMatch(/\b(bereit|ready|Risiko|risk)\b/i)
 })
 
-test('Bildschirm: Team, Einstellungen (Mehr) und Athleten sind über die Leiste erreichbar', async ({ page }) => {
+test('Bildschirm: Team, Profil → Mehr, Testtag (Plus) und Athleten sind über die Leiste erreichbar', async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) >= 1024, 'die schwebende Leiste gibt es erst unter lg; darüber übernimmt die Kopfzeile')
   await asCoach(page)
   const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
   await nav.getByRole('button', { name: 'Team' }).click()
   await expect(page.getByTestId('team-hub')).toBeVisible()
-  await nav.getByRole('button', { name: 'Einstellungen' }).click()
+  await nav.getByRole('button', { name: 'Schnellaktionen öffnen' }).click()
+  await nav.getByTestId('orb-testday').click()
+  await expect(page).toHaveURL(/\/trainer\/testtag$/)
+  await nav.getByRole('button', { name: 'Profil' }).click()
+  await page.getByTestId('profile-more').getByRole('link').click()
   await expect(page.getByTestId('more-screen')).toBeVisible()
   await expect(page.getByTestId('more-measure')).toBeVisible()
   await nav.getByRole('button', { name: 'Athleten' }).click()
@@ -134,7 +146,34 @@ test('Bildschirm: kein seitliches Überlaufen, hell und dunkel', async ({ page }
   }
 })
 
-test('Athleten sehen alle ihre Bereiche in der Leiste', async ({ page }) => {
+test('Athleten sehen die fünf Positionen der Vorlage in der Leiste', async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) >= 1024, 'die schwebende Leiste gibt es erst unter lg; darüber übernimmt die Kopfzeile')
   await openDemo(page)
-  await expect(page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button')).toHaveCount(12)
+  await expect(page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button')).toHaveCount(5)
+})
+
+/**
+ * R7: Ersatz für den übersprungenen Leistenweg ab 1024 px. Dort führt die
+ * Kopfzeile: Trainer (Athleten) → Testtag (Schnellaktion im Kopf) → Mehr →
+ * Profil — jeder Schritt über ein sichtbares Bedienelement, nicht über die
+ * Adresszeile.
+ */
+test('Bildschirm ab 1024 px: Trainer → Testtag → Mehr → Profil über die Kopfzeile', async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) < 1024, 'unter lg führt die schwebende Leiste (Prüffall oben)')
+  await asCoach(page)
+  const header = page.getByRole('banner')
+  const nav = header.getByRole('navigation', { name: 'Hauptnavigation' })
+  await expect(page.getByRole('navigation', { name: 'Hauptnavigation' }).filter({ visible: true })).toHaveCount(1)
+  await nav.getByRole('button', { name: 'Athleten' }).click()
+  await expect(page).toHaveURL(/\/trainer$/)
+  await header.getByRole('button', { name: 'Schnellaktionen öffnen' }).click()
+  // Die Leiste mit ihrem eigenen Orb ist ab lg ausgeblendet; geklickt wird der sichtbare Eintrag.
+  await page.getByTestId('orb-testday').filter({ visible: true }).click()
+  await expect(page).toHaveURL(/\/trainer\/testtag$/)
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await nav.getByRole('button', { name: 'Mehr' }).click()
+  await expect(page.getByTestId('more-screen')).toBeVisible()
+  await page.locator('main a[href="/profil"]').first().click()
+  await expect(page).toHaveURL(/\/profil$/)
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 })

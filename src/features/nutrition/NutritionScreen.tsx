@@ -15,9 +15,13 @@ import { newId } from '@/lib/store/localStore'
 import type { StoredMeal, StoredMealItem } from '@/lib/store/localStore'
 import { ageFromBirthDate, formatDate, formatNumber } from '@/lib/format'
 import { FoodSearch } from './FoodSearch'
-import { MacroBar } from './MacroBar'
+import { MacroRing, MACRO_COLORS } from './MacroBar'
 import { FuelingPanels } from './FuelingPanels'
+import { CoachSegments } from '@/features/insights/CoachSegments'
 import { MetricMeta } from '@/features/shared/MetricMeta'
+import { useTheme } from '@/lib/theme'
+import foodLight from '@/assets/foto/essen-hell.webp'
+import foodDark from '@/assets/foto/essen-dunkel.webp'
 
 const SLOTS: StoredMeal['slot'][] = ['breakfast', 'lunch', 'dinner', 'snack', 'pre', 'intra', 'post']
 
@@ -77,19 +81,21 @@ export function NutritionScreen() {
   }
 
   return (
-    <>
+    <div className="relative isolate">
+      <NutritionPhoto />
       <ScreenHeader eyebrow={t('nutrition.eyebrow')} title={t('nutrition.title')} intro={role === 'coach' ? t('nutrition.introCoach') : t('nutrition.intro')} />
+      {role !== 'coach' && <CoachSegments active="/ernaehrung" />}
 
-      {/* --- Der Tag ---------------------------------------------------- */}
-      <Panel ticked float className="mb-4">
-        <div className="flex items-center justify-between gap-2 border-b border-line px-2 py-2">
+      {/* --- Der Tag: Datum als Orientierung, dann Energiering links und Makros rechts (Muster «Ernährung» aus 63461). --- */}
+      <section data-frost="" data-depth="raised" className="k-glass k-shape-leaf mb-3 overflow-hidden" data-testid="nutrition-day">
+        <div className="flex items-center justify-between gap-2 px-2 pt-2">
           <Button variant="ghost" size="icon" aria-label={t('diary.prevDay')} onClick={() => setDay(shift(day, -1))}>
             <ChevronLeft size={18} aria-hidden />
           </Button>
           <div className="text-center">
-            <p className="font-display text-[18px] font-bold uppercase tracking-[0.06em]">{day === today ? t('diary.today') : day === shift(today, -1) ? t('diary.yesterday') : formatDate(`${day}T12:00:00Z`, locale)}</p>
+            <p className="text-[17px] font-semibold text-ink">{day === today ? t('diary.today') : day === shift(today, -1) ? t('diary.yesterday') : formatDate(`${day}T12:00:00Z`, locale)}</p>
             {day !== today && (
-              <button type="button" onClick={() => setDay(today)} className="text-[11px] text-accent-text underline-offset-2 hover:underline">
+              <button type="button" onClick={() => setDay(today)} className="min-h-11 px-2 text-[13px] text-accent-text underline-offset-2 hover:underline">
                 {t('diary.backToToday')}
               </button>
             )}
@@ -99,19 +105,43 @@ export function NutritionScreen() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-2 divide-x divide-y divide-line sm:grid-cols-4 sm:divide-y-0">
-          <StatTile label={t('nutrition.day.kcal')} value={formatNumber(totals.kcal, locale, 0)} unit="kcal" emphasis />
-          <StatTile label={t('nutrition.macros.protein')} value={formatNumber(totals.protein, locale, 0)} unit="g" />
-          <StatTile label={t('nutrition.macros.carbs')} value={formatNumber(totals.carbs, locale, 0)} unit="g" />
-          <StatTile label={t('nutrition.macros.fat')} value={formatNumber(totals.fat, locale, 0)} unit="g" meta={t('nutrition.day.fiber', { g: formatNumber(totals.fiber, locale, 0) })} />
+        {/* R7: asymmetrisch — der Ring führt, die Nährwerte stehen als ruhige
+            Zeilen daneben (Punkt, Name, Wert), ohne eigene Kästen in der Karte. */}
+        <div className="grid grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] items-center gap-3 px-4 pt-2 pb-4 sm:grid-cols-[220px_minmax(0,1fr)] sm:gap-6 sm:px-6">
+          <div className="relative isolate grid aspect-square w-full max-w-[220px] place-items-center justify-self-center">
+            <MacroRing macros={totals} />
+            <p className="text-center">
+              <span className="readout block text-[32px] leading-none font-semibold text-ink">{formatNumber(totals.kcal, locale, 0)}</span>
+              <span className="block text-[13px] text-ink-secondary">kcal</span>
+            </p>
+          </div>
+          <ul className="divide-y divide-line">
+            {(
+              [
+                ['protein', totals.protein, null],
+                ['carbs', totals.carbs, null],
+                ['fat', totals.fat, t('nutrition.day.fiber', { g: formatNumber(totals.fiber, locale, 0) })],
+              ] as const
+            ).map(([key, g, meta]) => (
+              <li key={key} className="py-2 first:pt-0 last:pb-0">
+                <p className="flex flex-wrap items-baseline justify-between gap-x-2">
+                  <span className="flex min-w-0 items-center gap-2 text-[13px] text-ink-secondary">
+                    <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: MACRO_COLORS[key] }} />
+                    <span className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">{t(`nutrition.macros.${key}`)}</span>
+                  </span>
+                  <span className="readout ml-auto text-[17px] leading-tight font-semibold text-ink">
+                    {formatNumber(g, locale, 0)} <span className="text-[12px] font-normal text-ink-secondary">g</span>
+                  </span>
+                </p>
+                {meta && <p className="text-right text-[12px] text-ink-muted">{meta}</p>}
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="border-t border-line px-4 py-3">
-          <MacroBar macros={totals} />
-          <p className="mt-2 text-[11px] text-ink-muted" data-testid="micro-coverage">
-            {coverage.total > 0 ? t('nutrition.day.coverage', { covered: coverage.covered, total: coverage.total }) : t('nutrition.day.empty')}
-          </p>
-        </div>
-      </Panel>
+        <p className="border-t border-line px-5 py-3 text-[12.5px] text-ink-secondary" data-testid="micro-coverage">
+          {coverage.total > 0 ? t('nutrition.day.coverage', { covered: coverage.covered, total: coverage.total }) : t('nutrition.day.empty')}
+        </p>
+      </section>
 
       {/* --- Mahlzeiten ------------------------------------------------ */}
       <div className="mb-4 space-y-3">
@@ -134,7 +164,7 @@ export function NutritionScreen() {
                         <div className="min-w-0">
                           <p className="truncate text-[14px]">
                             {item.name}
-                            <span className="ml-2 text-[10px] tracking-wide text-ink-muted uppercase">{t(`nutrition.source.${item.source}`)}</span>
+                            <span className="ml-2 text-[11px] text-ink-muted">{t(`nutrition.source.${item.source}`)}</span>
                           </p>
                           <p className="readout text-[12px] text-ink-muted">
                             {item.grams} g · {formatNumber(im.kcal, locale, 0)} kcal · P {formatNumber(im.protein, locale, 0)} · KH {formatNumber(im.carbs, locale, 0)} · F {formatNumber(im.fat, locale, 0)}
@@ -188,7 +218,7 @@ export function NutritionScreen() {
 
       {/* --- Referenz, kein Ziel ------------------------------------------ */}
       <Panel className="mb-4" data-testid="nutrition-reference">
-        <PanelHeader title={t('nutrition.reference.title')} subtitle={t('nutrition.reference.why')} />
+        <PanelHeader title={t('nutrition.reference.title')} note={t('nutrition.reference.why')} />
         <div className="grid grid-cols-1 divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           <StatTile
             label={t('nutrition.reference.observed')}
@@ -239,6 +269,23 @@ export function NutritionScreen() {
           </div>
         </div>
       </Panel>
-    </>
+    </div>
+  )
+}
+
+/**
+ * Fotofläche rechts neben dem Kopf (R6): eine Mahlzeit im Licht des Modus —
+ * Hell auf hellem Stein, Dunkel auf Schiefer. Rein dekorativ (alt=""), läuft
+ * nach unten und zur Schrift hin aus, damit Titel und Segmentleiste lesbar
+ * bleiben. Die
+ * Tageskarte darunter zeichnet das Foto weich (data-frost). Je Modus wird nur
+ * ein Bild geladen.
+ */
+function NutritionPhoto() {
+  const { resolved } = useTheme()
+  return (
+    <div aria-hidden data-testid="nutrition-photo" className="nutrition-photo pointer-events-none absolute -z-10 overflow-hidden">
+      <img src={resolved === 'dark' ? foodDark : foodLight} alt="" decoding="async" className="size-full object-cover" />
+    </div>
   )
 }

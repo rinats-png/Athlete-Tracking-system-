@@ -72,7 +72,7 @@ export function PlanLibraryScreen() {
           {list.map((x) => (
             <li key={x.id}>
               <Link to={`/plan/vorlagen/${x.id}`} data-testid={`tpl-card-${x.id}`} className="block rounded-lg border border-line bg-surface-raised p-4">
-                <p className="font-display text-[17px] font-bold">{t(`tpl.t.${x.id}.name`)}</p>
+                <p className="font-display text-[17px] font-semibold">{t(`tpl.t.${x.id}.name`)}</p>
                 <p className="mt-1 text-[13px] text-ink-secondary">{t(`tpl.t.${x.id}.sum`)}</p>
                 <FitTag fit={planFit(GOAL_OF_FAMILY[x.family], discipline)} sport={sport} testId={`tpl-fit-${x.id}`} />
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -96,7 +96,7 @@ function SlotRow({ tpl, slot }: { tpl: PlanTemplate; slot: PlanTemplate['slots']
   const rule = slot.ruleId ? TRAINING_RULES.find((r) => r.id === slot.ruleId) : null
   return (
     <li className="border-t border-line px-4 py-3 first:border-t-0" data-testid={`tpl-slot-${slot.key}`}>
-      <p className="font-display text-[15px] font-bold">
+      <p className="font-display text-[15px] font-semibold">
         {t(`plan.intent.${slot.intent}`)}
         <span className="ml-2 text-[12px] font-normal text-ink-muted"><WeeksText from={slot.weekFrom} to={slot.weekTo} weeks={tpl.weeks} /></span>
       </p>
@@ -131,7 +131,7 @@ export function PlanTemplateDetailScreen() {
         <ul>{tpl.slots.map((s) => <SlotRow key={s.key} tpl={tpl} slot={s} />)}</ul>
         <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('tpl.structureNote')}</p>
       </Panel>
-      <Link to={`/plan/vorlagen/${tpl.id}/anpassen`} data-testid="tpl-fit-link" className="inline-flex min-h-11 items-center rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink">
+      <Link to={`/plan/vorlagen/${tpl.id}/anpassen`} data-testid="tpl-fit-link" className="k-action inline-flex min-h-11 items-center px-5 text-[13px] font-semibold">
         {t('tpl.fit.cta')}
       </Link>
     </div>
@@ -243,7 +243,7 @@ export function PlanTemplateFitScreen() {
           <ul>
             {fit.sessions.map((s) => (
               <li key={s.id} className="border-t border-line px-4 py-3 first:border-t-0" data-testid={`fit-session-${s.id}`}>
-                <p className="font-display text-[15px] font-bold">
+                <p className="font-display text-[15px] font-semibold">
                   {t(`plan.day.${s.day}`)} · {t(`plan.intent.${s.primaryIntent}`)}
                   <span className="ml-2 text-[12px] font-normal text-ink-muted"><WeeksText from={s.weekFrom} to={s.weekTo} weeks={tpl.weeks} /></span>
                 </p>
@@ -268,7 +268,7 @@ export function PlanTemplateFitScreen() {
         </Panel>
       )}
 
-      <button type="button" data-testid="fit-adopt" disabled={fit.sessions.length === 0} onClick={adopt} className="min-h-11 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink disabled:opacity-45">
+      <button type="button" data-testid="fit-adopt" disabled={fit.sessions.length === 0} onClick={adopt} className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45">
         {t('plan.adopt.button')}
       </button>
       <p className="mt-2 text-[12px] text-ink-secondary">{t('plan.adopt.hint')}</p>

@@ -1,0 +1,146 @@
+[
+ {
+  "path": "/",
+  "landed": "/",
+  "h1": [
+   "Heute"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/trainer",
+  "landed": "/trainer",
+  "h1": [
+   "Trainerbereich"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 2
+ },
+ {
+  "path": "/trainer/team",
+  "landed": "/trainer/team",
+  "h1": [
+   "Team"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/plan/zuweisen",
+  "landed": "/plan/zuweisen",
+  "h1": [
+   "Plan zuweisen"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/trainer/gruppentest",
+  "landed": "/trainer/gruppentest",
+  "h1": [
+   "Gruppentest"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/trainer/kiosk",
+  "landed": "/trainer/kiosk",
+  "h1": [
+   "Test wählen"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 1,
+  "nav": 0
+ },
+ {
+  "path": "/trainer/testtag",
+  "landed": "/trainer/testtag",
+  "h1": [
+   "Testtage"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/trainer/vergleich",
+  "landed": "/trainer/vergleich",
+  "h1": [
+   "Athletenvergleich"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/trainer/wochenbericht",
+  "landed": "/trainer/wochenbericht",
+  "h1": [
+   "Wochenbericht"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/trainer/gruppenbericht",
+  "landed": "/trainer/gruppenbericht",
+  "h1": [
+   "Gruppenbericht"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/trainer/heatmap",
+  "landed": "/trainer/heatmap",
+  "h1": [
+   "Gruppen-Heatmap"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/trainer/nachweis",
+  "landed": "/trainer/nachweis",
+  "h1": [
+   "Wirksamkeitsnachweis"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ }
+]

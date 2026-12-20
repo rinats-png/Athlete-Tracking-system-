@@ -7,13 +7,12 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId } from '@/lib/store/localStore'
 import { planMode } from '@/domain/planMode'
 import { MUSCLES, type Muscle } from '@/data/exercises'
-import { exerciseImageUrl } from '@/data/exerciseImages'
+import { exerciseThumbUrl, pictureProps } from '@/data/exerciseImages'
 import { addCustomExercise, removeCustomExercise, searchLibrary } from '@/domain/exerciseLibrary'
 import { cn } from '@/lib/utils'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { LEGACY_TO_REGISTRY } from '@/data/library/legacyExerciseMap'
 import { ExerciseDatabase } from '@/features/library/ExerciseDatabase'
-import { GermanOnlyNote } from '@/features/library/bits'
 import { useLibrary } from '@/features/library/useLibrary'
 
 /**
@@ -63,7 +62,6 @@ export function ExerciseLibraryScreen() {
       />
       {tab === 'db' ? (
         <>
-          <GermanOnlyNote />
           {exercises ? <ExerciseDatabase exercises={exercises} /> : <p className="text-[14px] text-ink-secondary" data-testid="lib-loading">{t('lib.loading')}</p>}
         </>
       ) : (
@@ -79,7 +77,7 @@ export function ExerciseLibraryScreen() {
               {MUSCLES.map((m) => <option key={m} value={m}>{t(`training.muscles.names.${m}`)}</option>)}
             </select>
           </label>
-          <button type="button" data-testid="exlib-add-button" onClick={add} className="min-h-11 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink">{t('exlib.add')}</button>
+          <button type="button" data-testid="exlib-add-button" onClick={add} className="k-action min-h-11 px-5 text-[13px] font-semibold">{t('exlib.add')}</button>
           {message && <p role="alert" className="text-[13px] text-accent-text" data-testid="exlib-message">{message}</p>}
           <p className="text-[12px] text-ink-secondary">{t('exlib.note')}</p>
         </div>
@@ -100,10 +98,10 @@ export function ExerciseLibraryScreen() {
         ) : (
           <ul>
             {entries.map((e) => {
-              const img = e.key ? exerciseImageUrl(e.key) : null
+              const img = exerciseThumbUrl(e.key)
               return (
                 <li key={e.key ?? e.customId} className="flex items-center gap-3 border-t border-line px-4 py-2 first:border-t-0" data-testid={e.customId ? `exlib-custom-${e.customId}` : `exlib-item-${e.key}`}>
-                  {img ? <img src={img} alt="" width={40} height={40} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" /> : <span className="h-10 w-10 shrink-0 rounded bg-surface-sunken" aria-hidden />}
+                  {img ? <img {...pictureProps(img, 40)} alt="" width={40} height={40} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" /> : <span className="h-10 w-10 shrink-0 rounded bg-surface-sunken" aria-hidden />}
                   <span className="min-w-0 flex-1">
                     <span className="block text-[14px]">{e.name}</span>
                     <span className="block text-[11px] text-ink-secondary">{e.muscle ? t(`training.muscles.names.${e.muscle}`) : t('exlib.noMuscle')}{e.customId ? ` · ${t('exlib.own')}` : ''}</span>

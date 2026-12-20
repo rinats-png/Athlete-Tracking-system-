@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { TEST_CATALOG, type TestDefinition, type TestField } from '../src/data/testCatalog'
-import { TEST_CLASSIFICATION } from '../src/data/testClassification'
+import { NO_AXIS_TESTS, TEST_CLASSIFICATION } from '../src/data/testClassification'
 import { deriveMetrics } from '../src/lib/metrics/derive'
 import { PERFORMANCE_DIMENSIONS } from '../src/types/domain'
 
@@ -28,6 +28,12 @@ const allMetrics = (testDef: TestDefinition): Record<string, number> => {
   if (values.durationSeconds != null && values.bikeMinutes != null) {
     values.bikeMinutes = Math.max(1, Math.round((values.durationSeconds * 0.6) / 60))
   }
+  // Critical Speed braucht verschieden lange Läufe von 2–15 min.
+  if (values.run1DistanceM != null && values.run2DistanceM != null) {
+    Object.assign(values, { run1DistanceM: 1200, run1Seconds: 240, run2DistanceM: 3600, run2Seconds: 800 })
+    delete values.run3DistanceM
+    delete values.run3Seconds
+  }
   return deriveMetrics(testDef, values, { bodyWeightKg: 78, ageYears: 28, sex: 'male' })
 }
 
@@ -45,10 +51,14 @@ test.describe('Einordnung der Tests', () => {
     expect(orphans).toEqual([])
   })
 
-  test('jeder Test zahlt auf mindestens eine Achse ein', () => {
+  test('jeder Test zahlt auf mindestens eine Achse ein (Ausnahmen nur mit Grund)', () => {
     const without = TEST_CATALOG.filter(
-      (t) => Object.keys(t.dimensionMetrics).length === 0,
+      (t) => Object.keys(t.dimensionMetrics).length === 0 && !NO_AXIS_TESTS[t.slug],
     ).map((t) => t.slug)
+    for (const [slug, reason] of Object.entries(NO_AXIS_TESTS)) {
+      expect(reason.trim(), slug).not.toBe('')
+      expect(Object.keys(TEST_CLASSIFICATION[slug]?.dimensionMetrics ?? { x: 1 }), slug).toEqual([])
+    }
     expect(without).toEqual([])
   })
 

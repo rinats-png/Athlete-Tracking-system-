@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Kydon \u2014 Progressive Web App f\u00fcr periodische Leistungsdiagnostik. Measure. Benchmark. Develop.",
+  "description": "Kydon — Progressive Web App für periodische Leistungsdiagnostik. Measure. Benchmark. Develop.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -21,9 +21,11 @@
     "library:build": "node scripts/buildLibrary.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.2.8",
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "@fontsource/ibm-plex-sans": "^5.3.0",
     "@fontsource/saira-condensed": "^5.3.0",
+    "@mediapipe/tasks-vision": "1.1.0",
     "@radix-ui/react-slot": "^1.1.2",
     "@supabase/supabase-js": "^2.114.0",
     "class-variance-authority": "^0.7.1",
@@ -37,15 +39,18 @@
     "react-i18next": "^15.4.1",
     "react-router-dom": "^7.1.5",
     "tailwind-merge": "^3.0.1",
-    "zod": "^3.24.2"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
     "@playwright/test": "^1.62.1",
     "@tailwindcss/vite": "^4.0.6",
     "@types/node": "^26.4.0",
     "@types/react": "^19.0.8",
     "@types/react-dom": "^19.0.3",
     "@vitejs/plugin-react": "^4.3.4",
+    "pixelmatch": "^7.1.0",
+    "pngjs": "^7.0.0",
     "tailwindcss": "^4.0.6",
     "typescript": "^5.7.3",
     "vite": "^6.1.0",

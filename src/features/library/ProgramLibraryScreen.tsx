@@ -1,3 +1,4 @@
+import { pictureProps } from '@/data/exerciseImages'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -7,9 +8,10 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { planMode } from '@/domain/planMode'
 import { FIT_ORDER, GOAL_OF_FAMILY, planFit, type PlanFit } from '@/domain/library'
 import { PLAN_TEMPLATES } from '@/data/planTemplates'
+import { goalImage } from '@/data/visuals'
 import { cn } from '@/lib/utils'
 import { useLibrary } from './useLibrary'
-import { FitTag, GermanOnlyNote, UnreviewedBanner, useMySport } from './bits'
+import { FitTag, UnreviewedBanner, useMySport } from './bits'
 
 /**
  * Fertige Pläne: alle an einem Ort — die 16 Pläne der Programmbibliothek und
@@ -40,7 +42,7 @@ export function ProgramLibraryScreen() {
       key: p.plan_id,
       to: `/plan/programme/${p.plan_id}`,
       title: p.title,
-      meta: `${t('prog.metaShort', { weeks: p.weeks, days: p.sessions_per_week })} · ${p.level.startsWith('Einsteiger') ? t('prog.levels.beginner') : t('prog.levels.advanced')}`,
+      meta: `${t('prog.metaShort', { weeks: p.weeks, days: p.sessions_per_week })} · ${t(`prog.levels.${p.levelClass}`)}`,
       goal: p.goal,
       fit: planFit(p.goal, discipline),
     }))
@@ -66,7 +68,6 @@ export function ProgramLibraryScreen() {
     <div data-testid="program-library">
       <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('prog.title')} />
       <UnreviewedBanner />
-      <GermanOnlyNote />
       <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label={t('prog.goal')}>
         <button type="button" aria-pressed={goal == null && !fitting} onClick={() => { setGoal(null); setFitting(false) }} className={chip(goal == null && !fitting)} data-testid="prog-goal-all">{t('tpl.goal.all')}</button>
         {discipline && <button type="button" aria-pressed={fitting} onClick={() => setFitting(!fitting)} className={chip(fitting)} data-testid="prog-fitting">{t('fit.filter', { sport })}</button>}
@@ -77,8 +78,9 @@ export function ProgramLibraryScreen() {
         {shown.map((i) => (
           <li key={i.key}>
             <Link to={i.to} data-testid={`prog-${i.key}`} className="flex min-h-16 items-center gap-3 py-3">
+              <img {...pictureProps(goalImage(i.goal), 48)} alt="" loading="lazy" decoding="async" className="thumb" />
               <div className="min-w-0 flex-1">
-                <p className="font-display text-[16px] leading-tight font-bold">{i.title}</p>
+                <p className="font-display text-[16px] leading-tight font-semibold">{i.title}</p>
                 <p className="mt-0.5 text-[12px] text-ink-secondary">{i.meta}</p>
                 <FitTag fit={i.fit} sport={sport} testId={`prog-fit-${i.key}`} />
               </div>

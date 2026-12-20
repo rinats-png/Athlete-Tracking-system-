@@ -6,6 +6,7 @@ import { NumberField } from '@/components/ui/NumberField'
 import { DurationField } from '@/components/ui/DurationField'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { SportList } from './SportList'
+import { Atmosphere } from '@/features/auth/Atmosphere'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { disciplineById } from '@/data/sportProfiles'
 import { getTest } from '@/data/testCatalog'
@@ -284,12 +285,18 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
   }
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-4 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6">
-      <header className="shrink-0 border-b-2 border-ink pb-4">
-        <span className="label-tag">
-          {t('onboarding.stepOf', { step: clamped + 1, total: steps.length })}
-        </span>
-        <h1 className="mt-1.5 font-display text-[30px] leading-none font-bold uppercase sm:text-[40px]">
+    <div className="relative isolate mx-auto flex min-h-dvh max-w-2xl flex-col overflow-x-clip px-[var(--k-gutter)] pt-[max(1.75rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6">
+      <Atmosphere className="h-[300px]" />
+      <header className="shrink-0 pb-2">
+        <div className="flex items-center gap-3">
+          <span className="label-tag">
+            {t('onboarding.stepOf', { step: clamped + 1, total: steps.length })}
+          </span>
+          <span aria-hidden className="h-1 max-w-28 flex-1 overflow-hidden rounded-pill bg-[var(--k-track)]">
+            <span className="block h-full rounded-pill bg-[var(--k-green)]" style={{ width: `${((clamped + 1) / steps.length) * 100}%` }} />
+          </span>
+        </div>
+        <h1 className="mt-2 font-display text-[30px] leading-[1.1] font-semibold text-ink sm:text-[40px]">
           {t(`onboarding.${step}.title`)}
         </h1>
         <p className="mt-2.5 max-w-[56ch] text-[14px] leading-relaxed text-ink-secondary">
@@ -309,10 +316,10 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
                   aria-pressed={role === option}
                   onClick={() => setRole(option)}
                   className={cn(
-                    'flex min-h-24 w-full flex-col items-start gap-1 border px-4 py-3 text-left transition-colors',
+                    'flex min-h-24 w-full flex-col items-start gap-1 rounded-[var(--radius-md)] border px-4 shadow-[inset_0_1px_0_var(--glass-edge)] py-3 text-left transition-colors',
                     role === option
                       ? 'border-accent bg-accent-quiet'
-                      : 'border-line hover:bg-accent-quiet',
+                      : 'border-glass-border bg-surface-raised hover:bg-accent-quiet',
                   )}
                 >
                   <span className="text-[16px] font-medium">
@@ -337,7 +344,7 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
                 vollständige Sportartenlisten übereinander sind lang, und
                 dieselbe Sportart stünde zweimal da. */}
             {draft.disciplineId ? (
-              <div className="flex flex-wrap items-center justify-between gap-3 border border-accent bg-accent-quiet px-4 py-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-md)] border border-accent bg-accent-quiet px-4 py-3">
                 <span className="text-[15px]">
                   <span className="label-tag block">{t('onboarding.sport.main')}</span>
                   {pick(disciplineById(draft.disciplineId)?.name, lang)}
@@ -403,8 +410,8 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
                     aria-pressed={active}
                     onClick={() => patch({ goalKey: active ? null : key })}
                     className={cn(
-                      'flex min-h-12 w-full items-center justify-between gap-3 border px-4 py-3 text-left text-[15px] transition-colors',
-                      active ? 'border-accent bg-accent-quiet' : 'border-line hover:bg-accent-quiet',
+                      'flex min-h-12 w-full items-center justify-between gap-3 rounded-[var(--radius-md)] border px-4 shadow-[inset_0_1px_0_var(--glass-edge)] py-3 text-left text-[15px] transition-colors',
+                      active ? 'border-accent bg-accent-quiet' : 'border-glass-border bg-surface-raised hover:bg-accent-quiet',
                     )}
                   >
                     {t(`onboarding.goal.options.${key}`)}
@@ -434,10 +441,10 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
                         })
                       }
                       className={cn(
-                        'flex min-h-20 w-full flex-col items-start gap-1 border px-4 py-3 text-left transition-colors',
+                        'flex min-h-20 w-full flex-col items-start gap-1 rounded-[var(--radius-md)] border px-4 shadow-[inset_0_1px_0_var(--glass-edge)] py-3 text-left transition-colors',
                         active
                           ? 'border-accent bg-accent-quiet'
-                          : 'border-line hover:bg-accent-quiet',
+                          : 'border-glass-border bg-surface-raised hover:bg-accent-quiet',
                       )}
                     >
                       <span className="text-[15px] font-medium">{pick(preset.name, lang)}</span>
@@ -492,7 +499,7 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
 
         {step === 'existing' && (
           <div className="space-y-4">
-            <div className="border border-line px-4 py-3">
+            <div className="rounded-[var(--radius-md)] border border-glass-border bg-surface-raised px-4 py-3">
               <h2 className="label-tag">{t('onboarding.existing.fromTable')}</h2>
               <label className="mt-2 inline-flex min-h-11 cursor-pointer items-center gap-2 text-[14px]">
                 <Upload size={16} aria-hidden />
@@ -565,7 +572,7 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
         )}
       </div>
 
-      <footer className="mt-4 flex shrink-0 items-center justify-between gap-3 border-t border-line pt-4">
+      <footer className="mt-5 flex shrink-0 items-center justify-between gap-3 pt-2">
         <Button variant="ghost" onClick={back} disabled={clamped === 0}>
           <ArrowLeft size={15} aria-hidden />
           {t('onboarding.back')}
@@ -586,14 +593,15 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
   )
 }
 
-/** Was die App ist — und was sie ausdrücklich nicht ist (§81, §82). */
+/** Was die App ist, was sie nicht ist (§81, §82), und wo die Daten liegen. */
 function IntroStep() {
   const { t } = useTranslation()
   return (
-    <ul className="space-y-3">
-      {(['measures', 'compares', 'notPlan', 'notMedical', 'onDevice'] as const).map((key) => (
-        <li key={key} className="flex gap-3 border-l-2 border-accent bg-accent-quiet px-4 py-3">
-          <span className="text-[14px] leading-relaxed">{t(`onboarding.intro.points.${key}`)}</span>
+    <ul className="panel divide-y divide-line overflow-hidden">
+      {(['measures', 'compares', 'plan', 'notMedical', 'data'] as const).map((key) => (
+        <li key={key} className="flex gap-3 px-[18px] py-3.5">
+          <Check size={16} className="mt-[3px] shrink-0 text-accent-text" aria-hidden />
+          <span className="text-[15px] leading-relaxed">{t(`onboarding.intro.points.${key}`)}</span>
         </li>
       ))}
     </ul>
@@ -639,7 +647,7 @@ function AthletesStep({
                 add()
               }
             }}
-            className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+            className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
           />
         </label>
         <Button variant="outline" onClick={add} disabled={value.trim() === ''}>
@@ -651,7 +659,7 @@ function AthletesStep({
       {names.length === 0 ? (
         <p className="text-[13px] text-ink-secondary">{t('onboarding.athletes.none')}</p>
       ) : (
-        <ul className="divide-y divide-line border border-line">
+        <ul className="divide-y divide-line overflow-hidden rounded-[var(--radius-md)] border border-glass-border bg-surface-raised">
           {names.map((name, i) => (
             <li key={`${name}-${i}`} className="flex items-center gap-3 px-4 py-2.5 text-[14px]">
               <Check size={15} className="shrink-0 text-accent-text" aria-hidden />
@@ -711,7 +719,7 @@ function ProfileStep({
             value={draft.birthDate}
             max={new Date().toISOString().slice(0, 10)}
             onChange={(e) => patch({ birthDate: e.target.value })}
-            className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+            className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
           />
           <span className="mt-1 block text-[11px] leading-snug text-ink-muted">
             {age != null
@@ -739,7 +747,7 @@ function ProfileStep({
           <select
             value={draft.performanceLevel ?? ''}
             onChange={(e) => patch({ performanceLevel: (e.target.value || null) as PerformanceLevel | null })}
-            className="mt-1.5 h-11 w-full min-w-0 border border-line bg-surface-sunken px-3 text-[16px]"
+            className="mt-1.5 h-11 w-full min-w-0 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
           >
             <option value="">{t('onboarding.profile.levelNone')}</option>
             {PERFORMANCE_LEVELS.map((level) => (
@@ -829,10 +837,11 @@ function PlanStep({
   }
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-4 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6">
-      <header className="shrink-0 border-b-2 border-ink pb-4">
+    <div className="relative isolate mx-auto flex min-h-dvh max-w-2xl flex-col overflow-x-clip px-[var(--k-gutter)] pt-[max(1.75rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6">
+      <Atmosphere className="h-[300px]" />
+      <header className="shrink-0 pb-2">
         <span className="label-tag">{t('onboarding.result.eyebrow')}</span>
-        <h1 className="mt-1.5 font-display text-[30px] leading-none font-bold uppercase sm:text-[40px]">
+        <h1 className="mt-2 font-display text-[30px] leading-[1.1] font-semibold text-ink sm:text-[40px]">
           {discipline
             ? t('onboarding.result.title', { sport: pick(discipline.name, lang) })
             : t('onboarding.result.titleGeneral')}

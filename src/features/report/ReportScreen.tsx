@@ -154,7 +154,7 @@ export function ReportScreen() {
         {t('report.printHint')}
       </p>
 
-      <p className="no-print mb-5 border-l-2 border-accent bg-accent-quiet px-3 py-2 text-[12px] leading-relaxed text-ink-secondary">
+      <p className="no-print mb-5 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2 text-[12px] leading-relaxed text-ink-secondary">
         {t('report.themeHint')}
       </p>
 
@@ -168,8 +168,8 @@ export function ReportScreen() {
         grösstes Element machte daraus ein Formular. Die Dokumentart steht als
         Zeile darüber, die Eckwerte als Ableseleiste darunter, und das Motiv
         der Sportart liegt ruhig im Hintergrund. Alles aus den Rollenfarben —
-        deshalb sieht die dunkle Fassung wirklich dunkel aus und nicht wie
-        dieselbe Seite in Grau.
+        am Bildschirm folgt das Deckblatt dem Modus, im Druck bekommen die
+        Rollen die helle Druckpalette (src/styles/print.css).
       */}
       <section className="report-cover corner-brackets">
         {data.profile.disciplineId && (
@@ -194,7 +194,7 @@ export function ReportScreen() {
               className="max-h-10 max-w-[120px] object-contain"
             />
           ) : (
-            <p className="font-display text-[12px] font-bold tracking-[0.22em] uppercase text-ink-muted">
+            <p className="font-display text-[12px] font-semibold text-ink-muted">
               {t('app.name')}
             </p>
           )}
@@ -276,16 +276,20 @@ export function ReportScreen() {
             beantworten «wo stehe ich» schlechter als ein Netz. Die
             Tabellenansicht liegt darunter und macht es ohne Diagramm
             lesbar. */}
-        <RadarProfile
-          axes={axes}
-          mode="population"
-          locale={locale}
-          disciplineWeights={discipline?.dimensionWeights}
-          disciplineLabel={pick(discipline?.name, locale)}
-        />
+        {/* Datenfarbe (Reihe 1) statt Aktionsfarbe. */}
+        <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
+          <RadarProfile
+            axes={axes}
+            mode="population"
+            locale={locale}
+            disciplineWeights={discipline?.dimensionWeights}
+            disciplineLabel={pick(discipline?.name, locale)}
+          />
+        </div>
       </Section>
 
       <Section no={++sectionNo} title={t('coverage.title')}>
+        <div className="overflow-x-auto print:overflow-visible">
         <table className="report-table text-[12px]">
           <thead>
             <tr>
@@ -318,10 +322,12 @@ export function ReportScreen() {
             ))}
           </tbody>
         </table>
+        </div>
         <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">{t('coverage.explain')}</p>
       </Section>
 
       <Section no={++sectionNo} title={t('report.measurements')}>
+        <div className="overflow-x-auto print:overflow-visible">
         <table className="report-table text-[12px]">
           <thead>
             <tr>
@@ -357,6 +363,7 @@ export function ReportScreen() {
             })}
           </tbody>
         </table>
+        </div>
         {results.length === 0 && (
           <p className="text-[13px] text-ink-secondary">{t('assessments.noResults')}</p>
         )}
@@ -364,6 +371,7 @@ export function ReportScreen() {
 
       {comparisons.length > 0 && (
         <Section no={++sectionNo} title={t('analysis.sinceBaseline')}>
+          <div className="overflow-x-auto print:overflow-visible">
           <table className="report-table text-[12px]">
             <thead>
               <tr>
@@ -408,6 +416,7 @@ export function ReportScreen() {
               })}
             </tbody>
           </table>
+          </div>
         </Section>
       )}
 
@@ -447,6 +456,7 @@ export function ReportScreen() {
             date: formatDate(previousAssessment.performedOn, locale),
           })}
         >
+          <div className="overflow-x-auto print:overflow-visible">
           <table className="report-table text-[12px]">
             <thead>
               <tr>
@@ -483,6 +493,7 @@ export function ReportScreen() {
               ))}
             </tbody>
           </table>
+          </div>
         </Section>
       )}
 
@@ -541,6 +552,7 @@ export function ReportScreen() {
       {openFocuses.length > 0 && (
         <Section no={++sectionNo} title={t('focus.reportTitle')}>
           <p className="mb-2 text-[11px] leading-relaxed text-ink-muted">{t('focus.reportIntro')}</p>
+          <div className="overflow-x-auto print:overflow-visible">
           <table className="report-table text-[11px] leading-relaxed">
             <thead>
               <tr>
@@ -585,6 +597,7 @@ export function ReportScreen() {
               })}
             </tbody>
           </table>
+          </div>
           <p className="mt-2 text-[10px] leading-relaxed text-ink-muted">
             {t('focus.notATrainingPlan')}
           </p>
@@ -638,7 +651,7 @@ export function ReportScreen() {
             leise, in der Farbe der Linien, ohne Werbeanspruch. */}
         <p
           aria-hidden
-          className="font-display mt-4 text-center text-[8vw] leading-none font-bold tracking-[0.14em] whitespace-nowrap text-ink/10 uppercase select-none sm:text-[52px]"
+          className="font-display mt-4 text-center text-[8vw] leading-none font-semibold whitespace-nowrap text-ink/10 select-none sm:text-[52px]"
         >
           {t('app.name')}
         </p>
@@ -668,7 +681,7 @@ function Section({
     <section className="report-section mt-7">
       <div className="report-head mb-2.5">
         {no != null && <span className="report-head-no">{String(no).padStart(2, '0')}</span>}
-        <h2 className="font-display text-[12px] font-semibold tracking-[0.14em] uppercase">
+        <h2 className="font-display text-[12px] font-semibold">
           {title}
         </h2>
         <span className="report-head-line" aria-hidden />

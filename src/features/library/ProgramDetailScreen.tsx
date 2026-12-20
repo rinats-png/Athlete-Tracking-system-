@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { ExternalLink } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
-import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { PhotoCard } from '@/components/ui/PhotoCard'
+import { goalImage } from '@/data/visuals'
 import { materializePlan, nextMonday, planFit } from '@/domain/library'
 import type { MethodRule } from '@/domain/libraryTypes'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -12,7 +13,7 @@ import { newId } from '@/lib/store/localStore'
 import { cn } from '@/lib/utils'
 import { SEED_TEST_TO_SLUG } from '@/data/library/testMap'
 import { useLibrary, usePlanWeeks } from './useLibrary'
-import { FitTag, GermanOnlyNote, UnreviewedBanner, useMySport } from './bits'
+import { FitTag, UnreviewedBanner, useMySport } from './bits'
 
 const field = 'mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]'
 
@@ -63,16 +64,19 @@ export function ProgramDetailScreen() {
 
   return (
     <div data-testid="program-detail">
-      <ScreenHeader eyebrow={t(`prog.goals.${plan.goal}`)} title={plan.title} intro={t('prog.meta', { weeks: plan.weeks, days: plan.sessions_per_week, sessions: plan.sessionCount })} />
+      <PhotoCard image={goalImage(plan.goal)} className="mb-4 min-h-[170px] gap-1 p-4" data-testid="prog-hero">
+        <span className="label-tag">{t(`prog.goals.${plan.goal}`)}</span>
+        <h1 className="font-display text-[30px] leading-none font-semibold">{plan.title}</h1>
+        <span className="text-[14px] opacity-85">{t('prog.meta', { weeks: plan.weeks, days: plan.sessions_per_week, sessions: plan.sessionCount })}</span>
+      </PhotoCard>
       <div className="-mt-2 mb-3"><FitTag fit={planFit(plan.goal, discipline)} sport={sport} testId="prog-fit" /></div>
       <UnreviewedBanner />
-      <GermanOnlyNote />
       <Panel float className="mb-4 border-accent" data-testid="prog-adopt">
         <div className="space-y-3 px-4 py-4">
           <label className="block text-[13px]"><span className="label-tag">{t('prog.start')}</span><input type="date" value={startDay} min={today} onChange={(e) => setStartDay(e.target.value || today)} className={field} data-testid="prog-start" /></label>
           <p className="text-[12px] text-ink-secondary">{t('prog.startNote', { day: nextMonday(startDay) })}</p>
           {replace && <p className="text-[13px]" data-testid="prog-replace-note">{t('prog.replaceNote')}</p>}
-          <button type="button" onClick={adopt} data-testid="prog-adopt-button" className="min-h-11 w-full rounded-pill bg-accent px-5 text-[14px] font-semibold text-accent-ink">{t(active ? (replace ? 'prog.replaceConfirm' : 'prog.replaceButton') : 'prog.adoptButton')}</button>
+          <button type="button" onClick={adopt} data-testid="prog-adopt-button" className="k-action min-h-11 w-full px-5 text-[14px] font-semibold">{t(active ? (replace ? 'prog.replaceConfirm' : 'prog.replaceButton') : 'prog.adoptButton')}</button>
         </div>
       </Panel>
 

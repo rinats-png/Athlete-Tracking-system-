@@ -105,14 +105,14 @@ function Dashboard() {
     <div className="space-y-4" data-testid="analytics-dashboard">
       <header>
         <p className="label-tag">Admin</p>
-        <h1 className="font-display text-[28px] leading-tight font-bold sm:text-[34px]">Nutzungsstatistik</h1>
+        <h1 className="font-display text-[28px] leading-tight font-semibold sm:text-[34px]">Nutzungsstatistik</h1>
         <p className="mt-1.5 max-w-[70ch] text-[14px] leading-relaxed text-ink-secondary">
           Nur Ereignisse von Menschen, die eingewilligt haben. Nichts aus der Gesundheitsschicht, keine Messwerte, keine
           IP-Adressen. Alles älter als 90 Tage ist gelöscht.
         </p>
       </header>
 
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Zeitraum">
+      <div className="grid max-w-md grid-cols-3 gap-1 rounded-[var(--radius-card)] border border-glass-border bg-[var(--k-track)] p-1" role="group" aria-label="Zeitraum">
         {WINDOWS.map((w) => (
           <button
             key={w.key}
@@ -120,8 +120,8 @@ function Dashboard() {
             aria-pressed={windowKey === w.key}
             onClick={() => setWindowKey(w.key)}
             className={cn(
-              'min-h-11 rounded-pill border px-4 text-[13px]',
-              windowKey === w.key ? 'border-accent bg-accent text-accent-ink' : 'border-line text-ink-secondary',
+              'min-h-11 rounded-pill border px-2 text-[13px] leading-tight',
+              windowKey === w.key ? 'border-glass-border bg-surface-raised font-semibold text-ink shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)]' : 'border-transparent text-ink-secondary hover:text-ink',
             )}
           >
             {w.label}
@@ -130,7 +130,7 @@ function Dashboard() {
       </div>
 
       {error && (
-        <p role="alert" className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px]">
+        <p role="alert" className="rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2 text-[13px]">
           Laden fehlgeschlagen: {error}
         </p>
       )}
@@ -189,7 +189,7 @@ function Bars({ rows }: { rows: { label: string; value: number; note?: string }[
               {r.note && <span className="ml-2 text-[11px] text-ink-muted">{r.note}</span>}
             </span>
           </div>
-          <div className="mt-1 h-2 w-full bg-surface-sunken">
+          <div className="mt-1 h-2 w-full overflow-hidden rounded-pill bg-surface-sunken">
             <div className="h-2 bg-accent" style={{ width: `${(r.value / max) * 100}%` }} />
           </div>
         </li>
@@ -249,7 +249,7 @@ function PagesPanel({ pages }: { pages: PageRow[] }) {
           <p className="text-[13px] text-ink-muted">Noch keine Seitenaufrufe im Zeitraum.</p>
         ) : (
           <table className="w-full text-left text-[13px]">
-            <thead className="text-[11px] text-ink-muted uppercase">
+            <thead className="text-[11px] text-ink-muted">
               <tr>
                 <th className="py-1 pr-3 font-normal">Seite</th>
                 <th className="py-1 pr-3 text-right font-normal">Aufrufe</th>
@@ -313,7 +313,7 @@ function FunnelPanel({ range, names }: { range: Range; names: string[] }) {
 
         <ol className="flex flex-wrap items-center gap-2 text-[12px]">
           {steps.map((s, i) => (
-            <li key={`${s}-${i}`} className="flex items-center gap-1 border border-line px-2 py-1 font-mono">
+            <li key={`${s}-${i}`} className="flex items-center gap-1 rounded-pill border border-line px-2.5 py-1 font-mono">
               <span>
                 {i + 1}. {s}
               </span>
@@ -324,7 +324,7 @@ function FunnelPanel({ range, names }: { range: Range; names: string[] }) {
           ))}
           {steps.length < 10 && (
             <li className="flex items-center gap-1">
-              <select aria-label="Schritt hinzufügen" value={adding} onChange={(e) => setAdding(e.target.value)} className="min-h-9 border border-line bg-surface-sunken px-2 text-[13px]">
+              <select aria-label="Schritt hinzufügen" value={adding} onChange={(e) => setAdding(e.target.value)} className="min-h-9 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-2 text-[13px]">
                 <option value="">Schritt hinzufügen …</option>
                 {names.map((n) => (
                   <option key={n} value={n}>
@@ -369,7 +369,7 @@ function FunnelPanel({ range, names }: { range: Range; names: string[] }) {
                     )}
                   </span>
                 </div>
-                <div className="mt-1 h-3 w-full bg-surface-sunken">
+                <div className="mt-1 h-3 w-full overflow-hidden rounded-pill bg-surface-sunken">
                   <div className="h-3 bg-accent" style={{ width: `${s.ofStart * 100}%` }} />
                 </div>
               </li>
@@ -413,7 +413,7 @@ function LogPanel({ range }: { range: Range }) {
           <p className="text-[13px] text-ink-muted">Noch keine Ereignisse im Zeitraum.</p>
         ) : (
           <table className="w-full text-left text-[12px]">
-            <thead className="text-[11px] text-ink-muted uppercase">
+            <thead className="text-[11px] text-ink-muted">
               <tr>
                 <th className="py-1 pr-3 font-normal">Zeit</th>
                 <th className="py-1 pr-3 font-normal">Ereignis</th>

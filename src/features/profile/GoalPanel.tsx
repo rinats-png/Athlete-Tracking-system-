@@ -12,7 +12,7 @@ export function GoalPanel() {
   const goal = data.profile.goalKey
   return (
     <Panel>
-      <PanelHeader title={t('profile.goalTitle')} subtitle={t('profile.goalHint')} />
+      <PanelHeader title={t('profile.goalTitle')} note={t('profile.goalHint')} />
       <ul className="grid gap-1.5 px-4 py-3 sm:grid-cols-2">
         {GOAL_KEYS.map((key) => {
           const active = goal === key
@@ -23,8 +23,8 @@ export function GoalPanel() {
                 aria-pressed={active}
                 onClick={() => saveProfile({ goalKey: active ? null : key })}
                 className={cn(
-                  'flex min-h-11 w-full items-center justify-between gap-2 border px-3 py-2 text-left text-[13px]',
-                  active ? 'border-accent bg-accent-quiet' : 'border-line hover:bg-accent-quiet',
+                  'flex min-h-11 w-full items-center justify-between gap-2 rounded-[var(--radius-sm)] border px-3 py-2 text-left text-[13px]',
+                  active ? 'border-accent bg-accent-quiet' : 'border-glass-border bg-surface-raised hover:bg-accent-quiet',
                 )}
               >
                 {t(`onboarding.goal.options.${key}`)}

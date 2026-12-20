@@ -1,380 +1,413 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Kydon — Designsystem
+   KYDON — Designsystem (Redesign nach 63461 Hell und 63462 Dunkel)
    --------------------------------------------------------------------------
-   Gestaltungsrichtung: "Performance OS". Die App bleibt ein Messgerät — die
-   Messwerte in Mono-Ziffern und die gesperrte Versal-Kondensschrift für
-   Beschriftungen tragen das weiter. Was sich geändert hat, ist der RAUM:
-   Informationen liegen nicht mehr flach nebeneinander in einem Raster,
-   sondern auf Ebenen mit einer erkennbaren Ordnung.
+   Verbindliche Vorlage sind die beiden Referenzbilder in
+   design/redesign/referenzen/ (docs/redesign.md). Die gedruckten Hexwerte
+   der Farbtafeln sind die Grundfarben; Schrift- und Flächenrollen sind
+   daraus abgeleitet und gegen die zusammengesetzten Flächen auf WCAG 2.1 AA
+   gerechnet (contrast.spec.ts misst die gerenderten Rollen):
 
-   Vier Ebenen, und jede hat eine Bedeutung — nicht nur einen Schatten:
+     Hell  · Sand #F6F4F0, Stone #E7E5E1, Ink #0F172A, Green #16A34A,
+             Amber #F59E0B, Red #EF4444 — perliges Milchglas, warme Schatten.
+     Dunkel· Graphit #1F2126, Mushroom #A89A8E, Gelb #FFC43D, Grün #22C55E,
+             Bordeaux #7A3E4E (nur als lokaler Lichtreflex) — Rauchglas.
 
-     Ebene 0  der Grund, das Messraster
-     Ebene 1  Flächen, die Kontext tragen (ruhig, tief liegend)
-     Ebene 2  Karten, die einen Messwert tragen (angehoben)
-     Ebene 3  was gerade im Zugriff ist (Navigation, geöffnete Karte)
+   Signalfarben (Green, Gelb) sind auf hellem Glas als Fläche oder Ring
+   erlaubt, nie als einziger Träger einer Aussage: Zahl, Text oder Symbol
+   steht immer dabei. Für Schrift gibt es eigene, dunklere bzw. hellere
+   Rollen (--accent-text, --good, --warning, --critical).
 
-   Eine Karte steigt eine Ebene, wenn sie in den Fokus rückt, und fällt
-   zurück, wenn sie ihn verliert. Damit ist die Tiefe eine Aussage über
-   Zustand, keine Dekoration — und genau deshalb gibt es sie nur in diesen
-   vier Stufen und nicht in beliebigen Schattenwerten.
+   Formen: Radien 8, 12, 16, 24, 32 px; große Flächen mit eigener Kontur aus
+   skalierten SVG-Pfaden (src/components/kydon/). Tiefe aus ruhigem
+   Farbfeld, mattiertem Glas, schmaler oberer Lichtkante und breitem,
+   schwachem Schatten — kein Neon, keine Dauerglüheffekte.
 
-   Farbrollen sind vollständig unter :root definiert (Light als Basis) und in
-   zwei Dark-Scopes überschrieben: der Media Query für die Systemeinstellung
-   und [data-theme] für den manuellen Umschalter, der in beide Richtungen
-   gewinnen muss.
-
-   Die Serienfarben der Charts sind mit dem Validator der dataviz-Methode
-   gegen genau diese Oberflächen geprüft (Helligkeitsband, Chroma, CVD-
-   Trennung, Normalsicht-Abstand, Kontrast) — nicht nach Augenmass gewählt.
+   Rollen stehen vollständig unter :root (Hell als Basis) und in zwei
+   Dunkel-Scopes: Systemeinstellung (Media Query) und [data-theme]/
+   .scope-dark für die manuelle Wahl, die in beide Richtungen gewinnt.
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* ------------------------------------------------------------------
-     MONDSTEIN — Mondlicht bei Tag.
+  /* Grundfarben der Tafel (Hell). */
+  --k-green: #16A34A;
+  --k-amber: #F59E0B;
+  --k-red:   #EF4444;
+  --k-sand:  #F6F4F0;
+  --k-stone: #E7E5E1;
+  --k-ink:   #0F172A;
 
-     Dieselbe kühle Präzision wie im Dunkeln, aber hell: silbriger Nebel
-     wird zur Fläche, die Tinte bleibt kühl und dunkel. Sternkarten, bei
-     Tageslicht gelesen.
+  /* Flächen: Sand als Grund, perliges Weiß als Fläche. */
+  --plane:          var(--k-sand);
+  --plane-glow-1:   #FFF9F2;
+  --plane-glow-2:   #E1E9DD;
+  --surface:        #FBFAF7;
+  --surface-raised: #FFFFFF;
+  --surface-sunken: var(--k-stone);
 
-     Die beiden Themes sind ein umgekehrtes Paar mit EINER Akzentlogik:
-     im Mondlicht leuchtet das helle Jade (#7FE5B5) als Hellstes und trägt
-     den Akzent; im Mondstein wäre derselbe Ton auf hellem Grund nicht
-     lesbar — dort trägt sein tiefes Gegenstück (#1E7D63), und das helle
-     Jade (#3FBF93) bleibt zweite Verlaufsstufe und Glühen. Moos (#5E9B57)
-     ist die Brücke.
+  /* Schrift. */
+  --ink:            var(--k-ink);
+  --ink-secondary:  #3E4648;
+  --ink-muted:      #52595E;
 
-     Die Sättigung ist bewusst angehoben worden: die frühere Silberfamilie
-     (#B9C7BC / #5E7470) war so chromaarm, dass der Akzent auf beiden
-     Gründen wie ein Grauton las — eine Marke, die nicht zu sehen war.
-     Der Hue ist geblieben, das Chroma ist gestiegen.
+  /* Linien. */
+  --line:           #DDDAD4;
+  --line-strong:    #787772;
+  --grid:           #DFDCD5;
 
-     Jeder Wert ist gegen die vier Flächen nachgerechnet (WCAG 2.1 AA,
-     4,5:1 Text, 3:1 Bedienelemente); der niedrigste Textwert im System
-     steht bei 4,78:1.
-     ------------------------------------------------------------------ */
-
-  /* Flächen. Der Grund ist silbriger Nebel, nie reines Weiss — reines
-     Weiss ist den Karten vorbehalten, damit sie sich vom Nebel abheben. */
-  --plane:            #EAF1F0;
-  --plane-glow-1:     #E1EBEA;
-  --plane-glow-2:     #D6E3E2;
-  --surface:          #FFFFFF;
-  --surface-raised:   #FFFFFF;
-  --surface-sunken:   #D6E3E2;
-
-  /* Schrift: kühle Tinte. Gegen die tiefste Fläche (#DFE7E9):
-       Tinte        13,1:1
-       zweite Stufe  6,4:1
-       stille Stufe  5,0:1 */
-  --ink:              #101A18;
-  --ink-secondary:    #41544F;
-  --ink-muted:        #4B5E5A;
-
-  /* Linien: silbrig, ohne Bedeutung. */
-  --line:             #C3D2CF;
-  --line-strong:      #93A8A3;
-  --grid:             #D3E0DE;
-
-  /* Marke. Der tiefe Silbergrün-Ton trägt Fläche und Schrift, das helle
-     Silber ist Verlaufsende und Glühen. */
-  --accent-glow:      #3FBF93;  /* accent-2 der Vorlage */
-  --accent:           #1E7D63;
-  --accent-ink:       #F4FBF8;
-  --accent-text:      #17614D;
-  --accent-quiet:     rgba(30, 125, 99, 0.14);
+  /* Aktion: das tiefe Grün trägt Schrift und kontraststarke Flächen, der
+     Verlauf zum Blattgrün die Aktionsfläche (--k-action). */
+  --accent-glow:    #9ACF61;
+  --accent:         #1D613A;
+  --accent-ink:     #FFFFFF;
+  --accent-text:    #13542C;
+  --accent-quiet:   rgb(22 163 74 / 0.10);
   --card-image-opacity: 0.42;
-  --focus:            #1E7D63;
-  --brand-bridge:     #5E9B57;  /* Moos — in beiden Themes gleich */
+  --focus:          #15532F;
+  --brand-bridge:   #7DBA4D;
 
-  /* Chart-Serien: Serie 1 ist die Marke, 2 und 3 bleiben unterscheidbar
-     (ΔE paarweise über 25, alle über 3:1 gegen jede Fläche). */
-  --series-1:         #1E7D63;
-  --series-2:         #0B5FB0;
-  --series-3:         #A93C06;
-  --reference:        #4B5E5A;
+  /* Diagrammreihen (Text- und Linienkontrast ≥ 3:1 gegen alle Flächen). */
+  --series-1:       #16733E;
+  --series-2:       #8F5807;
+  --series-3:       #994356;
+  --reference:      #52595E;
 
-  /* Status. Ausserhalb der Palette, damit nichts wie die Marke aussieht. */
-  --good:             #0A6E0A;
-  --warning:          #7A4F00;
-  --critical:         #B3261E;
-  --delta-up:         #0F6B0F;
-  --delta-down:       #A81E1E;
+  /* Status als Schriftfarbe; Signalflächen nutzen --k-signal-*. */
+  --good:           #084225;
+  --warning:        #653802;
+  --critical:       #80202B;
+  --delta-up:       var(--good);
+  --delta-down:     var(--critical);
 
-  /* Typografie */
-  --font-display: "Saira Condensed", "Arial Narrow", system-ui, sans-serif;
-  --font-body:    "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono:    "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+  /* Typografie: Inter (lokal, @fontsource-variable/inter), sonst runde
+     Systemschrift. Normale Großschreibung, tabellarische Ziffern. Die
+     Rolle «mono» bleibt für Messwerte erhalten, ist aber dieselbe Familie
+     mit festen Ziffernbreiten (.readout). */
+  --font-body:    "Inter Variable", Inter, ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-display: "Inter Variable", Inter, ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono:    "Inter Variable", Inter, ui-rounded, system-ui, sans-serif;
 
   /* Ton der Körperanzeige: in beiden Themes dunkel. */
   --display:        #070A0D;
   --display-raised: #141C21;
 
-  /* Milchglas über dem Nebel. */
-  --glass:        rgba(255, 255, 255, 0.58);
-  --glass-strong: rgba(255, 255, 255, 0.74);
-  --glass-border: rgba(255, 255, 255, 0.85);
-  --glass-edge:   rgba(255, 255, 255, 0.9);
+  /* Milchglas. */
+  --glass:        rgb(255 255 255 / 0.61);
+  --glass-strong: rgb(255 255 255 / 0.85);
+  --glass-border: rgb(255 255 255 / 0.86);
+  --glass-edge:   rgb(255 255 255 / 0.96);
 
-  /* Karten als Milchglas: der Nebel des Grundes scheint durch, die weisse
-     Kante hebt sie ab. Die Deckkraft ist so gewählt, dass die Schriftrollen
-     weiter gegen die vier Flächen gelten (contrast.spec.ts). */
-  --card:         rgba(255, 255, 255, 0.66);
-  --card-raised:  rgba(255, 255, 255, 0.82);
-  --card-border:  rgba(255, 255, 255, 0.92);
+  /* Karten als Glas. */
+  --card:         var(--glass);
+  --card-raised:  var(--glass-strong);
+  --card-border:  var(--glass-border);
 
-  /* Das Glühen der Karten: auf dem Nebel stärker als auf der Tinte —
-     dort ersetzt es, was auf dunklem Grund der Schlagschatten tut. */
-  --glow:         rgba(63, 191, 147, 0.32);
+  /* Kein Glühen mehr als Dauerzustand; die Rolle bleibt für Fokus-Höfe. */
+  --glow:         rgb(22 163 74 / 0.18);
+  --headline-glow: transparent;
+  --headline-glow-strong: transparent;
+  --halo-plume-1: rgb(154 207 97 / 0.16);
+  --halo-plume-2: rgb(245 158 11 / 0.08);
 
-  /* Der Schein um die grossen Versalzeilen und die Wolke hinter dem Halo. */
-  --headline-glow: rgba(16, 26, 24, 0.34);
-  --headline-glow-strong: rgba(16, 26, 24, 0.46);
-  --halo-plume-1: rgba(30, 125, 99, 0.18);
-  --halo-plume-2: rgba(63, 191, 147, 0.14);
+  /* Formrollen der Vorlage. */
+  --k-action: linear-gradient(142deg, #5DAF62, #A1D157);
+  --k-action-ink: #0F2619;
+  --k-signal-ok: var(--k-green);
+  --k-signal-note: var(--k-amber);
+  --k-signal-error: var(--k-red);
+  --k-ring-1: #4BA757;
+  --k-ring-2: #B0D768;
+  --k-ring-3: #69B389;
+  --k-track: rgb(74 74 64 / 0.095);
+  --k-wave: #82BE59;
+  --k-halo: #E6EBA6;
+  --k-opacity: 0.48;
+  --k-field: linear-gradient(155deg, #F9F6F2 7%, #F2EDE8 44%, #E9E8E2 73%, #F6F4F0);
+  --k-glaze: linear-gradient(145deg, rgb(255 255 255 / 0.83), rgb(255 255 255 / 0.48) 69%, rgb(236 236 225 / 0.60));
+  /* Material (R6): mehrere Schichten statt einer Glasur.
+       fill   — Verlauf innerhalb der Karte (oben heller, unten wärmer)
+       sheen  — lokale Lichtquelle oben links, läuft früh aus
+       tint   — zweite, farbige Lichtquelle (nur wo gesetzt, data-light)
+       rim    — Lichtkante mit wechselnder Stärke: oben links hell, an den
+                Flanken fast null, unten rechts ein schwacher Gegenreflex
+       inner  — innerer Reflex oben, Tiefe unten (eingelassene Schattenkante)
+     Kein gleichmäßig weißer Rahmen, kein Leuchten nach außen. */
+  --k-fill: linear-gradient(162deg, rgb(255 255 255 / 0.84) 0%, rgb(255 255 255 / 0.60) 48%, rgb(246 243 236 / 0.70) 100%);
+  --k-fill-raised: linear-gradient(162deg, rgb(255 255 255 / 0.95) 0%, rgb(255 255 255 / 0.80) 50%, rgb(249 247 242 / 0.86) 100%);
+  --k-fill-focus: linear-gradient(178deg, rgb(255 255 255 / 0.40) 0%, rgb(255 255 255 / 0.66) 42%, rgb(250 248 243 / 0.84) 100%);
+  --k-sheen: radial-gradient(120% 85% at 4% -8%, rgb(255 255 255 / 0.80), rgb(255 255 255 / 0) 55%);
+  --k-tint: radial-gradient(95% 80% at 96% 112%, rgb(154 207 97 / 0.20), rgb(154 207 97 / 0) 68%);
+  --k-tint-warm: radial-gradient(90% 75% at 100% -10%, rgb(255 227 188 / 0.45), rgb(255 227 188 / 0) 62%);
+  /* R7: EINE Kontur. Die Lichtkante trägt allein die Oberkante (keine zweite
+     1-px-Innenlinie mehr in --k-inner); unten rechts nur ein Hauch. */
+  --k-rim: linear-gradient(158deg, rgb(255 255 255 / 0.86) 0%, rgb(255 255 255 / 0.40) 16%, rgb(255 255 255 / 0) 42%, rgb(255 255 255 / 0) 72%, rgb(255 255 255 / 0.22) 100%);
+  --k-rim-stop-1: rgb(255 255 255 / 1);
+  --k-rim-stop-2: rgb(255 255 255 / 0.10);
+  --k-inner: inset 0 -18px 30px -24px rgb(var(--shadow-hue) / 0.34);
+  --k-shade: rgb(92 80 60 / 0.20);
+  --k-veil: rgb(246 244 240 / 0.66);
+  --k-photo-base: radial-gradient(75% 95% at 96% 0%, rgb(255 214 160 / 0.30), transparent 62%), radial-gradient(60% 80% at 70% 100%, rgb(154 207 97 / 0.22), transparent 70%), linear-gradient(135deg, #24312A, #17221D 55%, #1C2521);
+  --k-veil-top: rgb(246 244 240 / 0.38);
+  --k-solid: #F9F8F5;
+  --k-cover: rgb(252 250 245 / 0.93);
+  --k-image-ink: #FFFFFF;
+  --k-glass-blur: 16px;
+  --k-gap: 12px;
+  --k-gutter: clamp(18px, 5vw, 24px);
+  --k-scale: 0.085;
+  --k-reflex: transparent;
+  /* Vier-Kachel-Marke (R8): Graphit mit grüner Akzentkachel. */
+  --k-logo: #2A2E35;
+  --k-logo-accent: #16A34A;
+  /* Landschaft hinter «Heute» (Rückfall ohne Foto): Morgenlicht. */
+  --k-sky-1: #F1E4D6;
+  --k-sky-2: #F6F1EA;
+  --k-sun: #FFE3BC;
+  --k-ridge-1: #B8B0A4;
+  --k-ridge-2: #E7E5E1;
+  --k-ridge-lit: #F4CF9F;
 
-  /* Die Atmosphäre: silbriges Aufblühen oben, zwei kühle Nebelbecken
-     unten — der Grund ist nie eine flache Farbe. */
+  /* Hintergrund: ruhiger, durchgehender Lichtverlauf. */
   --atmo:
-    radial-gradient(65% 50% at 50% 12%, rgba(255, 255, 255, 0.92), transparent 62%),
-    radial-gradient(42% 30% at 78% 6%, rgba(63, 191, 147, 0.34), transparent 68%),
-    radial-gradient(50% 40% at 20% 85%, rgba(63, 191, 147, 0.22), transparent 60%),
-    radial-gradient(45% 35% at 85% 75%, rgba(30, 125, 99, 0.18), transparent 58%),
-    linear-gradient(180deg, #E1EBEA, #D6E3E2 55%, #BFD5D2);
+    radial-gradient(120% 60% at 85% -10%, rgb(255 249 242 / 0.95), transparent 65%),
+    radial-gradient(90% 50% at 0% 100%, rgb(225 233 221 / 0.85), transparent 70%),
+    var(--k-field);
 
-  /* Höhe der Navigationsleiste. Eine fixierte Leiste nimmt keinen Platz im
-     Fluss ein — die App-Hülle reserviert ihn über genau diesen Wert, sonst
-     liegt der letzte Inhalt unerreichbar darunter. */
-  --bottom-nav-h: 122px;
+  /* Die schwebende Navigation hält sich aus dem Fluss; die Hülle reserviert
+     ihren Platz über genau diesen Wert. */
+  --bottom-nav-h: 104px;
 
-  /* Kanten. Eine Karte, die schwebt, braucht eine weiche Kante — eine
-     scharfe Ecke liegt optisch auf dem Grund auf. Die Skala ist klein
-     gehalten: drei Werte, damit Grössenunterschiede zwischen Karten aus
-     ihrer Fläche kommen und nicht aus verschiedenen Rundungen. */
-  --radius:       16px;  /* Karten, Bildschirmrahmen (r-lg) */
-  --radius-md:    10px;  /* innere Felder, Wertkarten (r-md) */
-  --radius-sm:     4px;  /* Chips, kleine Felder (r-sm) */
-  --radius-pill: 999px;  /* Navigation, Orb, Knöpfe */
+  /* Radien: 8, 12, 16, 24, 32. */
+  --radius-xs:    8px;
+  --radius-sm:   12px;
+  --radius-md:   16px;
+  --radius:      16px;
+  --radius-card: 24px;
+  --radius-hero: 32px;
+  --radius-pill: 999px;
 
-  /* Tiefe. Zwei Schatten je Stufe: ein enger, dunkler für die Kante, ein
-     weiter, weicher für den Abstand zum Grund. Ein einzelner Schatten sieht
-     entweder aufgeklebt oder verwaschen aus.
+  /* Schatten: warm getönt, drei Stufen. Jede Stufe ist räumlich gebaut:
+     eine enge Kontaktschattenkante, ein mittlerer Körperschatten und ein
+     breiter, nach unten versetzter Umgebungsschatten (R6). */
+  --shadow-hue: 42 37 29;
+  --elev-1:
+    0 1px 2px rgb(var(--shadow-hue) / calc(var(--k-scale) * 0.35)),
+    0 6px 16px -6px rgb(var(--shadow-hue) / var(--k-scale)),
+    0 18px 34px -22px rgb(var(--shadow-hue) / calc(var(--k-scale) * 1.6));
+  --elev-2:
+    0 1px 3px rgb(var(--shadow-hue) / calc(var(--k-scale) * 0.45)),
+    0 14px 30px -10px rgb(var(--shadow-hue) / calc(var(--k-scale) * 1.45)),
+    0 30px 54px -30px rgb(var(--shadow-hue) / calc(var(--k-scale) * 1.9));
+  --elev-3:
+    0 2px 4px rgb(var(--shadow-hue) / calc(var(--k-scale) * 0.6)),
+    0 18px 40px -12px rgb(var(--shadow-hue) / calc(var(--k-scale) * 1.5)),
+    0 42px 70px -34px rgb(var(--shadow-hue) / calc(var(--k-scale) * 2.2));
 
-     Die Werte sind bewusst zurückhaltend — sichtbar, aber nicht dramatisch.
-     Was hier Aufmerksamkeit erzeugt, ist der UNTERSCHIED zwischen den
-     Stufen, nicht ihre absolute Stärke. */
-  /* Der Schatten trägt die Tinte, und jede Stufe bekommt dazu das
-     Silberglühen der Vorlage: Schlagschatten UND Halo, in beiden Themes. */
-  --shadow-hue: 16 26 24;
-  --elev-1: 0 8px 24px rgb(var(--shadow-hue) / 0.10),
-            0 1px 3px  rgb(var(--shadow-hue) / 0.08),
-            0 0 40px -16px var(--glow);
-  --elev-2: 0 18px 44px rgb(var(--shadow-hue) / 0.16),
-            0 2px 6px   rgb(var(--shadow-hue) / 0.08),
-            0 0 80px -20px var(--glow);
-  --elev-3: 0 50px 100px -20px rgb(0 0 0 / 0.55),
-            0 0 80px -20px var(--glow);
-
-  /* Bewegung. Kurz, weich, vorhersehbar: eine Animation ist hier ein Hinweis
-     darauf, WOHIN etwas gegangen ist, keine Vorstellung.
-
-     Die Kurve hat kein Überschwingen. Ein Bounce sagt «schau her»; das ist
-     bei einem Messwert die falsche Aussage. */
-  --motion-fast: 250ms;
-  --motion-base: 450ms;
-  --motion-slow: 700ms;
-  /* Die Standardkurve der Spezifikation: weich, physikalisch, ohne
-     Überschwingen. Ein Bounce sagt «schau her» — bei einem Messwert ist das
-     die falsche Aussage. */
+  --motion-fast: 200ms;
+  --motion-base: 320ms;
+  --motion-slow: 520ms;
   --ease-out: cubic-bezier(0.3, 0.85, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.3, 0.85, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.25, 1);
 }
 
+/* Dunkel (63462): dieselben Rollen. Zweimal geschrieben — Systemeinstellung
+   und manuelle Wahl —, weil eine Media Query keine Klasse teilen kann. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-
-    /* ----------------------------------------------------------------
-       MONDLICHT — Mitternacht über dem Steingarten.
-
-       Kühle, blaugetönte Tinte als Grund, nie reines Schwarz; silbriger
-       Nebel wird zur Lichtquelle und trägt fast alles — Werte, Diagramme,
-       Akzente. Moos zieht sich in den Schatten zurück. Ruhig, präzise,
-       fast klinisch: Daten wie Sternkarten.
-       ---------------------------------------------------------------- */
-    --plane:          #0B1014;
-    --plane-glow-1:   #0E1418;
-    --plane-glow-2:   #070A0D;
-    --surface:        #141C21;
-    --surface-raised: #1B252B;
-    --surface-sunken: #070A0D;
-
-    /* Gegen die höchste Fläche (#1F282E):
-         Nebelweiss   13,4:1
-         zweite Stufe  8,0:1
-         stille Stufe  4,9:1 */
-    --ink:            #F2F7F8;
-    --ink-secondary:  #BFCCD0;
-    --ink-muted:      #90A0A4;
-
-    --line:           #2F3A3F;
-    --line-strong:    #46555B;
-    --grid:           #1B2429;
-
-    /* Silber trägt den Akzent: es glüht gegen den dunklen Grund. */
-    --accent-glow:    #A6F0CE;
-    --accent:         #7FE5B5;
-    --accent-ink:     #06100B;
-    --accent-text:    #7FE5B5;
-    --accent-quiet:   rgba(127, 229, 181, 0.18);
-  --card-image-opacity: 0.7;
-    --focus:          #7FE5B5;
-    --brand-bridge:   #5E9B57;
-
-    --series-1:       #7FE5B5;
-    --series-2:       #4FB6FF;
-    --series-3:       #FF9448;
-    --reference:      #90A0A4;
-
-    /* Statusfarben, gemessen gegen den Akzent, nicht nach Gefühl gesetzt:
-       seit der Akzent ein sattes Jade ist, war das frühere helle Grün
-       (#3FD97A) mit 1,21 nicht mehr von der Marke zu trennen — eine
-       Statusfarbe, die aussieht wie die Marke, sagt nichts mehr aus.
-       Grün und Bernstein stehen deshalb dunkler und satter; die
-       Abstände liegen jetzt bei 1,69 (gut), 1,60 (Warnung), 1,83
-       (kritisch), alle über der Schwelle von 1,25. */
-    --good:           #2FB85E;
-    --warning:        #E89312;
-    --critical:       #FF6B5E;
-    --delta-up:       #35C167;
-    --delta-down:     #FF7F72;
-
-    --display:        #070A0D;
-    --display-raised: #141C21;
-
-    --glass:        rgba(237, 241, 242, 0.07);
-    --glass-strong: rgba(237, 241, 242, 0.12);
-    --glass-border: rgba(237, 241, 242, 0.14);
-    --glass-edge:   rgba(237, 241, 242, 0.28);
-
-    /* Karten als Milchglas, dunkel: eine Spur Nebelweiss über dem Grund. */
-    --card:         rgba(237, 241, 242, 0.07);
-    --card-raised:  rgba(237, 241, 242, 0.11);
-    --card-border:  rgba(237, 241, 242, 0.14);
-
-    --glow:         rgba(127, 229, 181, 0.42);
-
-    --headline-glow: rgba(237, 241, 242, 0.20);
-    --headline-glow-strong: rgba(237, 241, 242, 0.30);
-    --halo-plume-1: rgba(127, 229, 181, 0.24);
-    --halo-plume-2: rgba(40, 60, 62, 0.14);
-
-    /* Mondlichtbecken von oben, kühle Tiefe von unten. */
+    --k-bordeaux: #7A3E4E;
+    --k-graphite: #1F2126;
+    --k-mushroom: #A89A8E;
+    --k-yellow: #FFC43D;
+    --k-green: #22C55E;
+    --plane: var(--k-graphite);
+    --plane-glow-1: #2B3033;
+    --plane-glow-2: #1A2825;
+    --surface: #272C30;
+    --surface-raised: #303539;
+    --surface-sunken: #1B1F22;
+    --ink: #F6F4F0;
+    --ink-secondary: #E7E5E1;
+    --ink-muted: #C7C7C4;
+    --line: #474D4E;
+    --line-strong: #8E9893;
+    --grid: #353E40;
+    --accent: var(--k-yellow);
+    --accent-ink: #1F2126;
+    --accent-glow: #FFDA76;
+    --accent-text: #FFCF62;
+    --accent-quiet: rgb(255 196 61 / 0.11);
+    --card-image-opacity: 0.62;
+    --focus: #FFD564;
+    --brand-bridge: #9ACA65;
+    --series-1: #5FD281;
+    --series-2: #FFC43D;
+    --series-3: #F49BAD;
+    --reference: #C7C7C4;
+    --good: var(--k-green);
+    --warning: #E7AA32;
+    --critical: #FF9896;
+    --delta-up: var(--good);
+    --delta-down: var(--critical);
+    --glass: rgb(39 44 48 / 0.68);
+    --glass-strong: rgb(43 48 52 / 0.90);
+    --glass-border: rgb(238 244 239 / 0.12);
+    --glass-edge: rgb(255 252 241 / 0.27);
+    --card: var(--glass);
+    --card-raised: var(--glass-strong);
+    --card-border: var(--glass-border);
+    --glow: rgb(255 196 61 / 0.16);
+    --headline-glow: transparent;
+    --headline-glow-strong: transparent;
+    --halo-plume-1: rgb(34 197 94 / 0.14);
+    --halo-plume-2: rgb(122 62 78 / 0.18);
+    --k-action: linear-gradient(142deg, #FFDC65, #FFC43D 60%, #EFA91F);
+    --k-action-ink: #1F2126;
+    --k-signal-ok: var(--k-green);
+    --k-signal-note: var(--k-yellow);
+    --k-signal-error: #EF4444;
+    --k-ring-1: #FFDA5E;
+    --k-ring-2: #F5BB32;
+    --k-ring-3: #22C55E;
+    --k-track: rgb(247 251 248 / 0.10);
+    --k-wave: #23BB58;
+    --k-halo: #A6D17B;
+    --k-opacity: 0.56;
+    --k-field: radial-gradient(93% 59% at 87% 48%, rgb(26 92 64 / 0.18), transparent 80%), linear-gradient(150deg, #2A2F35, #1F2126 45%, #18201F 72%, #202328);
+    --k-glaze: linear-gradient(149deg, rgb(240 239 231 / 0.15), rgb(159 170 169 / 0.07) 58%, rgb(255 255 255 / 0.08)), rgb(30 34 37 / 0.57);
+    --k-fill: linear-gradient(162deg, rgb(255 255 255 / 0.085) 0%, rgb(255 255 255 / 0.03) 46%, rgb(255 255 255 / 0.05) 100%), rgb(31 35 39 / 0.62);
+    --k-fill-raised: linear-gradient(162deg, rgb(255 255 255 / 0.11) 0%, rgb(255 255 255 / 0.04) 50%, rgb(255 255 255 / 0.06) 100%), rgb(38 43 47 / 0.84);
+    --k-fill-focus: linear-gradient(176deg, rgb(255 255 255 / 0.10) 0%, rgb(255 255 255 / 0.035) 40%, rgb(255 255 255 / 0.03) 100%), linear-gradient(180deg, rgb(30 33 37 / 0.30), rgb(27 30 34 / 0.62) 55%, rgb(25 28 31 / 0.80));
+    --k-sheen: radial-gradient(115% 85% at 6% -12%, rgb(255 244 226 / 0.11), rgb(255 244 226 / 0) 56%);
+    --k-tint: radial-gradient(100% 90% at 0% 115%, rgb(34 197 94 / 0.30), rgb(34 197 94 / 0.08) 45%, rgb(34 197 94 / 0) 72%);
+    --k-tint-warm: radial-gradient(90% 80% at 100% -10%, rgb(122 62 78 / 0.30), rgb(122 62 78 / 0) 64%);
+    --k-rim: linear-gradient(158deg, rgb(255 250 238 / 0.32) 0%, rgb(255 250 238 / 0.10) 20%, rgb(255 250 238 / 0) 48%, rgb(255 250 238 / 0) 72%, rgb(255 250 238 / 0.07) 100%);
+    --k-rim-stop-1: rgb(255 250 238 / 0.55);
+    --k-rim-stop-2: rgb(255 250 238 / 0.04);
+    --k-inner: inset 0 -20px 32px -26px rgb(0 0 0 / 0.60);
+    --k-shade: rgb(0 0 0 / 0.55);
+    --k-veil: rgb(22 24 28 / 0.58);
+    --k-photo-base: radial-gradient(75% 95% at 96% 0%, rgb(255 196 61 / 0.14), transparent 60%), radial-gradient(60% 80% at 70% 100%, rgb(34 197 94 / 0.16), transparent 70%), linear-gradient(135deg, #2A2E33, #1B1E22 55%, #202326);
+    --k-veil-top: rgb(22 24 28 / 0.42);
+    --k-solid: #292F32;
+    --k-cover: rgb(29 34 38 / 0.92);
+    --k-image-ink: #FFFFFF;
+    --k-scale: 0.23;
+    --k-reflex: rgb(122 62 78 / 0.55);
+  --k-logo: #C9CDD2;
+  --k-logo-accent: #E6D8BE;
+  --k-sky-1: #2E2D30;
+  --k-sky-2: #25262B;
+  --k-sun: #B9784D;
+  --k-ridge-1: #3D3634;
+  --k-ridge-2: #1F2126;
+  --k-ridge-lit: #D08A57;
+    --shadow-hue: 7 10 12;
     --atmo:
-      radial-gradient(60% 45% at 50% 8%, rgba(127, 229, 181, 0.26), transparent 60%),
-      radial-gradient(70% 50% at 50% 115%, rgba(30, 125, 99, 0.26), transparent 60%),
-      linear-gradient(180deg, #0E1418, #0B1014 55%, #070A0D);
-
-    --shadow-hue: 0 0 0;
-    --elev-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 8px rgb(0 0 0 / 0.3), 0 0 40px -16px var(--glow);
-    --elev-2: 0 1px 2px rgb(0 0 0 / 0.45), 0 6px 18px rgb(0 0 0 / 0.42), 0 0 80px -20px var(--glow);
-    --elev-3: 0 50px 100px -20px rgb(0 0 0 / 0.55), 0 0 80px -20px var(--glow);
+      radial-gradient(110% 55% at 80% -8%, rgb(168 154 142 / 0.16), transparent 65%),
+      radial-gradient(80% 45% at 10% 100%, rgb(26 92 64 / 0.20), transparent 70%),
+      var(--k-field);
   }
 }
 
-/* Der Dunkelmodus über den Umschalter — dieselben Werte wie oben. */
-:root[data-theme="dark"] {
-    color-scheme: dark;
-
-  /* ----------------------------------------------------------------
-     MONDLICHT — Mitternacht über dem Steingarten.
-
-     Kühle, blaugetönte Tinte als Grund, nie reines Schwarz; silbriger
-     Nebel wird zur Lichtquelle und trägt fast alles — Werte, Diagramme,
-     Akzente. Moos zieht sich in den Schatten zurück. Ruhig, präzise,
-     fast klinisch: Daten wie Sternkarten.
-     ---------------------------------------------------------------- */
-  --plane:          #0B1014;
-  --plane-glow-1:   #0E1418;
-  --plane-glow-2:   #070A0D;
-  --surface:        #141C21;
-  --surface-raised: #1B252B;
-  --surface-sunken: #070A0D;
-
-  /* Gegen die höchste Fläche (#1F282E):
-       Nebelweiss   13,4:1
-       zweite Stufe  8,0:1
-       stille Stufe  4,9:1 */
-  --ink:            #F2F7F8;
-  --ink-secondary:  #BFCCD0;
-  --ink-muted:      #90A0A4;
-
-  --line:           #2F3A3F;
-  --line-strong:    #46555B;
-  --grid:           #1B2429;
-
-  /* Silber trägt den Akzent: es glüht gegen den dunklen Grund. */
-  --accent-glow:    #A6F0CE;
-  --accent:         #7FE5B5;
-  --accent-ink:     #06100B;
-  --accent-text:    #7FE5B5;
-  --accent-quiet:   rgba(127, 229, 181, 0.18);
-  --card-image-opacity: 0.7;
-  --focus:          #7FE5B5;
-  --brand-bridge:   #5E9B57;
-
-  --series-1:       #7FE5B5;
-  --series-2:       #4FB6FF;
-  --series-3:       #FF9448;
-  --reference:      #90A0A4;
-
-  /* Statusfarben, gemessen gegen den Akzent, nicht nach Gefühl gesetzt:
-     seit der Akzent ein sattes Jade ist, war das frühere helle Grün
-     (#3FD97A) mit 1,21 nicht mehr von der Marke zu trennen — eine
-     Statusfarbe, die aussieht wie die Marke, sagt nichts mehr aus.
-     Grün und Bernstein stehen deshalb dunkler und satter; die Abstände
-     liegen jetzt bei 1,69 (gut), 1,60 (Warnung), 1,83 (kritisch), alle
-     über der Schwelle von 1,25. */
-  --good:           #2FB85E;
-  --warning:        #E89312;
-  --critical:       #FF6B5E;
-  --delta-up:       #35C167;
-  --delta-down:     #FF7F72;
-
-  --display:        #070A0D;
-  --display-raised: #141C21;
-
-  --glass:        rgba(237, 241, 242, 0.07);
-  --glass-strong: rgba(237, 241, 242, 0.12);
-  --glass-border: rgba(237, 241, 242, 0.14);
-  --glass-edge:   rgba(237, 241, 242, 0.28);
-
-  /* Karten als Milchglas, dunkel: eine Spur Nebelweiss über dem Grund. */
-  --card:         rgba(237, 241, 242, 0.07);
-  --card-raised:  rgba(237, 241, 242, 0.11);
-  --card-border:  rgba(237, 241, 242, 0.14);
-
-  --glow:         rgba(127, 229, 181, 0.42);
-
-  --headline-glow: rgba(237, 241, 242, 0.20);
-  --headline-glow-strong: rgba(237, 241, 242, 0.30);
-  --halo-plume-1: rgba(127, 229, 181, 0.24);
-  --halo-plume-2: rgba(40, 60, 62, 0.14);
-
-  /* Mondlichtbecken von oben, kühle Tiefe von unten. */
+:root[data-theme="dark"],
+.scope-dark {
+  color-scheme: dark;
+  --k-bordeaux: #7A3E4E;
+  --k-graphite: #1F2126;
+  --k-mushroom: #A89A8E;
+  --k-yellow: #FFC43D;
+  --k-green: #22C55E;
+  --plane: var(--k-graphite);
+  --plane-glow-1: #2B3033;
+  --plane-glow-2: #1A2825;
+  --surface: #272C30;
+  --surface-raised: #303539;
+  --surface-sunken: #1B1F22;
+  --ink: #F6F4F0;
+  --ink-secondary: #E7E5E1;
+  --ink-muted: #C7C7C4;
+  --line: #474D4E;
+  --line-strong: #8E9893;
+  --grid: #353E40;
+  --accent: var(--k-yellow);
+  --accent-ink: #1F2126;
+  --accent-glow: #FFDA76;
+  --accent-text: #FFCF62;
+  --accent-quiet: rgb(255 196 61 / 0.11);
+  --card-image-opacity: 0.62;
+  --focus: #FFD564;
+  --brand-bridge: #9ACA65;
+  --series-1: #5FD281;
+  --series-2: #FFC43D;
+  --series-3: #F49BAD;
+  --reference: #C7C7C4;
+  --good: var(--k-green);
+  --warning: #E7AA32;
+  --critical: #FF9896;
+  --delta-up: var(--good);
+  --delta-down: var(--critical);
+  --glass: rgb(39 44 48 / 0.68);
+  --glass-strong: rgb(43 48 52 / 0.90);
+  --glass-border: rgb(238 244 239 / 0.12);
+  --glass-edge: rgb(255 252 241 / 0.27);
+  --card: var(--glass);
+  --card-raised: var(--glass-strong);
+  --card-border: var(--glass-border);
+  --glow: rgb(255 196 61 / 0.16);
+  --headline-glow: transparent;
+  --headline-glow-strong: transparent;
+  --halo-plume-1: rgb(34 197 94 / 0.14);
+  --halo-plume-2: rgb(122 62 78 / 0.18);
+  --k-action: linear-gradient(142deg, #FFDC65, #FFC43D 60%, #EFA91F);
+  --k-action-ink: #1F2126;
+  --k-signal-ok: var(--k-green);
+  --k-signal-note: var(--k-yellow);
+  --k-signal-error: #EF4444;
+  --k-ring-1: #FFDA5E;
+  --k-ring-2: #F5BB32;
+  --k-ring-3: #22C55E;
+  --k-track: rgb(247 251 248 / 0.10);
+  --k-wave: #23BB58;
+  --k-halo: #A6D17B;
+  --k-opacity: 0.56;
+  --k-field: radial-gradient(93% 59% at 87% 48%, rgb(26 92 64 / 0.18), transparent 80%), linear-gradient(150deg, #2A2F35, #1F2126 45%, #18201F 72%, #202328);
+  --k-glaze: linear-gradient(149deg, rgb(240 239 231 / 0.15), rgb(159 170 169 / 0.07) 58%, rgb(255 255 255 / 0.08)), rgb(30 34 37 / 0.57);
+  --k-fill: linear-gradient(162deg, rgb(255 255 255 / 0.085) 0%, rgb(255 255 255 / 0.03) 46%, rgb(255 255 255 / 0.05) 100%), rgb(31 35 39 / 0.62);
+  --k-fill-raised: linear-gradient(162deg, rgb(255 255 255 / 0.11) 0%, rgb(255 255 255 / 0.04) 50%, rgb(255 255 255 / 0.06) 100%), rgb(38 43 47 / 0.84);
+  --k-fill-focus: linear-gradient(176deg, rgb(255 255 255 / 0.10) 0%, rgb(255 255 255 / 0.035) 40%, rgb(255 255 255 / 0.03) 100%), linear-gradient(180deg, rgb(30 33 37 / 0.30), rgb(27 30 34 / 0.62) 55%, rgb(25 28 31 / 0.80));
+  --k-sheen: radial-gradient(115% 85% at 6% -12%, rgb(255 244 226 / 0.11), rgb(255 244 226 / 0) 56%);
+  --k-tint: radial-gradient(100% 90% at 0% 115%, rgb(34 197 94 / 0.30), rgb(34 197 94 / 0.08) 45%, rgb(34 197 94 / 0) 72%);
+  --k-tint-warm: radial-gradient(90% 80% at 100% -10%, rgb(122 62 78 / 0.30), rgb(122 62 78 / 0) 64%);
+  --k-rim: linear-gradient(158deg, rgb(255 250 238 / 0.32) 0%, rgb(255 250 238 / 0.10) 20%, rgb(255 250 238 / 0) 48%, rgb(255 250 238 / 0) 72%, rgb(255 250 238 / 0.07) 100%);
+  --k-rim-stop-1: rgb(255 250 238 / 0.55);
+  --k-rim-stop-2: rgb(255 250 238 / 0.04);
+  --k-inner: inset 0 -20px 32px -26px rgb(0 0 0 / 0.60);
+  --k-shade: rgb(0 0 0 / 0.55);
+    --k-veil: rgb(22 24 28 / 0.58);
+    --k-photo-base: radial-gradient(75% 95% at 96% 0%, rgb(255 196 61 / 0.14), transparent 60%), radial-gradient(60% 80% at 70% 100%, rgb(34 197 94 / 0.16), transparent 70%), linear-gradient(135deg, #2A2E33, #1B1E22 55%, #202326);
+    --k-veil-top: rgb(22 24 28 / 0.42);
+  --k-solid: #292F32;
+  --k-cover: rgb(29 34 38 / 0.92);
+  --k-image-ink: #FFFFFF;
+  --k-scale: 0.23;
+  --k-reflex: rgb(122 62 78 / 0.55);
+  --k-logo: #C9CDD2;
+  --k-logo-accent: #E6D8BE;
+  --k-sky-1: #2E2D30;
+  --k-sky-2: #25262B;
+  --k-sun: #B9784D;
+  --k-ridge-1: #3D3634;
+  --k-ridge-2: #1F2126;
+  --k-ridge-lit: #D08A57;
+  --shadow-hue: 7 10 12;
   --atmo:
-    radial-gradient(60% 45% at 50% 8%, rgba(127, 229, 181, 0.26), transparent 60%),
-    radial-gradient(70% 50% at 50% 115%, rgba(30, 125, 99, 0.26), transparent 60%),
-    linear-gradient(180deg, #0E1418, #0B1014 55%, #070A0D);
-
-    --shadow-hue: 0 0 0;
-  --elev-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 8px rgb(0 0 0 / 0.3), 0 0 40px -16px var(--glow);
-  --elev-2: 0 1px 2px rgb(0 0 0 / 0.45), 0 6px 18px rgb(0 0 0 / 0.42), 0 0 80px -20px var(--glow);
-  --elev-3: 0 50px 100px -20px rgb(0 0 0 / 0.55), 0 0 80px -20px var(--glow);
+    radial-gradient(110% 55% at 80% -8%, rgb(168 154 142 / 0.16), transparent 65%),
+    radial-gradient(80% 45% at 10% 100%, rgb(26 92 64 / 0.20), transparent 70%),
+    var(--k-field);
 }
 
 /* Tailwind-Utilities aus denselben Rollen ableiten, damit es genau eine
@@ -419,6 +452,13 @@
   --radius-panel: var(--radius);
   --radius-soft:  var(--radius-md);
   --radius-pill:  var(--radius-pill);
+  --radius-card:  var(--radius-card);
+  --radius-hero:  var(--radius-hero);
+  --color-k-green:  var(--k-green);
+  --color-k-signal-ok:    var(--k-signal-ok);
+  --color-k-signal-note:  var(--k-signal-note);
+  --color-k-signal-error: var(--k-signal-error);
+  --color-k-solid:  var(--k-solid);
   --shadow-elev-1: var(--elev-1);
   --shadow-elev-2: var(--elev-2);
   --shadow-elev-3: var(--elev-3);
@@ -441,6 +481,7 @@ body {
   font-size: 15px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
   /* Die Atmosphäre: kein flacher Grund, sondern eine geschichtete
      Lichtsituation — fest hinter allem. */
   background-image: var(--atmo);
@@ -461,13 +502,15 @@ body {
 /* --- Wiederkehrende Bausteine ------------------------------------------- */
 
 /* Gesperrte Versal-Kondensschrift: Achsen- und Feldbeschriftungen. */
+/* Kennung über Titeln und Feldern. Ruhiges Design (27.10.): ein leiser
+   Satz statt gesperrter Versalien — die Versalzeilen machten jede Fläche
+   laut, und zwanzig davon auf einem Bildschirm lesen sich wie Rauschen. */
 .label-tag {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+  color: var(--ink-secondary);
 }
 
 /* Messwerte. Tabellenziffern, damit Spalten und Verläufe nicht springen. */
@@ -476,6 +519,10 @@ body {
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }
+
+/* Inter für Überschriften: normale Großschreibung, leicht verdichtet. */
+.font-display { letter-spacing: -0.015em; }
+h1.font-display, h2.font-display { letter-spacing: -0.02em; }
 
 /* --- Flächen und Ebenen -------------------------------------------------
  *
@@ -490,35 +537,51 @@ body {
  * hebt und nichts tut, ist eine Lüge über ihre Bedienbarkeit.
  */
 .panel {
-  /* `relative`, damit die Lichtkante von `.float` und der Akzentbalken von
-     `.panel-ticked` einen Bezugsrahmen haben. */
+  /* Ruhige Gruppe aus Milchglas (63461) bzw. Rauchglas (63462), mehrschichtig
+     (R6): Verlauf in der Fläche, lokale Lichtquelle oben links, innerer Reflex
+     und eingelassene Tiefe, räumlicher Schatten. Statt eines gleichmäßig
+     hellen Rahmens zeichnet ::after eine Lichtkante mit wechselnder Stärke
+     genau auf der Außenkante (kein eigener Rand, sonst liefen die Radien von
+     Kante und Rand an den Ecken sichtbar auseinander). Bezugsrahmen für
+     .panel-ticked. */
   position: relative;
-  background-color: var(--card);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius);
-  box-shadow: var(--elev-1);
+  background: var(--k-sheen), var(--k-fill);
+  border: 0;
+  border-radius: var(--radius-card);
+  box-shadow: var(--k-inner), var(--elev-1);
 }
-
-.float {
-  background-color: var(--card-raised);
-  box-shadow: var(--elev-2);
-}
-
-/* Die obere Kante fängt Licht — auf dunklem Grund ist das der einzige
-   Hinweis auf Höhe, weil ein Schatten dort nicht sichtbar wird. */
-.float::before {
+/* Kein backdrop-filter auf dem Element selbst: er machte jede Karte zum
+   Bezugsrahmen für fest positionierte Kinder (das Vollbild des Satzes lag
+   dann in der Karte statt über der App). Weichzeichner stehen nur auf
+   isolierten Pseudoelementen (.k-glass[data-frost]::before, .k-sculpt::before,
+   .nav-glass::before) — ein Pseudoelement ist Geschwister des Inhalts, nie
+   sein Vorfahr, und kann deshalb keinen Bezugsrahmen bilden. */
+.panel::after {
   content: "";
   position: absolute;
-  inset: 0 0 auto 0;
-  height: 1px;
-  border-radius: var(--radius) var(--radius) 0 0;
-  background: linear-gradient(
-    to right,
-    transparent,
-    color-mix(in oklab, var(--glass-edge) 60%, transparent),
-    transparent
-  );
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--k-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   pointer-events: none;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .panel { background: var(--k-solid); }
+}
+@media (forced-colors: active) {
+  .panel { border-color: CanvasText; }
+  .panel::after { display: none; }
+}
+
+/* Ebene 2: dichtere Füllung, tieferer Schatten. Die Lichtkante kommt aus
+   .panel::after — auf dunklem Grund ist sie der Hinweis auf Höhe, weil ein
+   Schatten dort kaum sichtbar wird. */
+.float {
+  background: var(--k-sheen), var(--k-fill-raised);
+  box-shadow: var(--k-inner), var(--elev-2);
 }
 
 .float-lift {
@@ -542,22 +605,12 @@ body {
   transform: translateY(0);
 }
 
-/* Der Akzentbalken ersetzt die früheren Eckmarken: an einer gerundeten Ecke
-   sassen zwei Winkel wie ein Fremdkörper. Der Balken sagt dasselbe — «diese
-   Fläche ist die wichtigste hier» — und folgt der Kante. */
+/* «ticked» markierte früher die wichtigste Fläche mit einem Akzentbalken.
+   Die Vorlagen (63461/63462) kennen keinen Balken: der Blickfang entsteht
+   über Form und Grösse. Die Klasse bleibt, damit bestehende Aufrufe gültig
+   bleiben, zeichnet aber nichts mehr. */
 .panel-ticked {
   position: relative;
-  overflow: hidden;
-}
-.panel-ticked::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 3px;
-  background: var(--accent);
-  pointer-events: none;
 }
 
 /* --- Eintreten ----------------------------------------------------------
@@ -853,109 +906,7 @@ body {
 :root[data-theme="dark"] .only-light { display: none; }
 :root[data-theme="dark"] .only-dark { display: block; }
 
-/* --- Druck -------------------------------------------------------------- */
-
-/*
- * Der Bericht wird über die Druckfunktion des Browsers zu PDF. Das ersetzt
- * eine PDF-Bibliothek vollständig: Seitenumbruch, Schriftbild und
- * Textauswahl kommen von der Engine des Systems, nicht aus nachgebautem
- * Code — und der Bericht bleibt am Bildschirm dieselbe Seite.
- *
- * Erzwungen wird hier ausschliesslich Helligkeit und Kontrast: ein Bericht,
- * der im Dunkelmodus gedruckt wird, verbraucht eine Tonerpatrone und ist
- * schlechter lesbar als das Original.
- */
-@media print {
-  /*
-   * DIE HELLE FASSUNG behält ihre eigenen Farben.
-   *
-   * Bis hierher wurde sie auf Reinweiss und Reinschwarz gezwungen. Das war
-   * gut gemeint — maximaler Kontrast auf Papier —, hatte aber zwei Folgen:
-   * der Bericht sah aus wie ein beliebiger Ausdruck, und die dunkle Fassung
-   * sah GENAUSO aus, weil beide auf dasselbe Weiss gezogen wurden. Zwei
-   * Themes, ein Ergebnis.
-   *
-   * Jetzt bleibt Mondstein Mondstein: Deep Brown auf Papierweiss. Der Grund
-   * wird auf reines Weiss gehoben (Toner sparen, kein Vollflächendruck), die
-   * Schrift bleibt die des Systems und liegt mit 13,9:1 weit über der
-   * Anforderung.
-   */
-  :root:not([data-theme='dark']) {
-    --plane: #ffffff;
-    --surface: #ffffff;
-    --surface-raised: #ffffff;
-    --surface-sunken: #eef5f3;
-  }
-
-  /*
-   * DIE DUNKLE FASSUNG bleibt dunkel.
-   *
-   * Ein PDF wird heute meist gelesen und nicht gedruckt, und wer im
-   * Dunkelmodus arbeitet, will seinen Bericht auch dort so sehen. Wer ihn
-   * auf Papier bringt, schaltet vorher um — der Hinweis dazu steht am
-   * Druckknopf. Erzwungen wird hier gar nichts mehr: eine App mit zwei
-   * Fassungen, die ein Dokument mit einer ausliefert, hat eine davon
-   * unterschlagen.
-   */
-  :root[data-theme='dark'] {
-    --glow: transparent;
-  }
-
-  @page {
-    margin: 16mm 14mm;
-  }
-
-  html,
-  body {
-    /* Der Grund der jeweiligen Fassung, nicht ein erzwungenes Weiss. */
-    background: var(--plane) !important;
-  }
-
-  /* Bedienelemente gehören nicht auf Papier. */
-  .no-print,
-  header.sticky,
-  nav[aria-label] {
-    display: none !important;
-  }
-
-  main {
-    max-width: none !important;
-    padding: 0 !important;
-  }
-
-  /* Ein Abschnitt soll nicht mitten in der Überschrift umbrechen. */
-  .report-section {
-    break-inside: auto;
-  }
-  .report-section h2 {
-    break-after: avoid;
-  }
-  .report-head {
-    break-after: avoid;
-  }
-  tr {
-    break-inside: avoid;
-  }
-  thead {
-    display: table-header-group;
-  }
-
-  /* Hintergrundflächen (z. B. der Lückenhinweis) müssen mitgedruckt werden —
-     sonst verschwindet genau die Warnung, die im Bericht stehen muss. */
-  * {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-}
-
-/* Das Deckblatt bekommt eine eigene Seite, damit der Bericht wie ein
-   Dokument beginnt und nicht wie der Ausdruck einer Webseite. */
-@media print {
-  .report-cover {
-    break-after: page;
-    padding-bottom: 24px;
-  }
-}
+/* --- Druck: src/styles/print.css (immer hell, docs/redesign.md R6 Punkt 8). */
 
 /* --- Bericht -------------------------------------------------------------
  *
@@ -1061,9 +1012,7 @@ body {
   text-align: left;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--ink-muted);
   border-bottom: 1px solid var(--line-strong);
   padding: 0 0.5rem 0.35rem 0;
@@ -1082,17 +1031,6 @@ body {
   font-variant-numeric: tabular-nums;
   text-align: right;
   white-space: nowrap;
-}
-
-@media print {
-  /* Auf Papier ist die Höhe eine Seite, kein Bildschirm. */
-  .report-cover {
-    min-height: 0;
-    padding: 1.25rem;
-  }
-  .report-motif {
-    opacity: 0.1;
-  }
 }
 
 /* Die Wellen am Referenzspektrum (Ergebnisbildschirm).
@@ -1178,6 +1116,251 @@ body {
   mask-image: linear-gradient(to left, #000 0%, transparent 100%);
 }
 
+/* Fotokarte (Neugestaltung): Bild füllt die Karte, Text hell unten auf
+   einem dunklen Verlauf — gleicher Kontrast hell wie dunkel. */
+.photo-card {
+  /* Breite, angeschnittene Fotofläche (Coach-Foto der Vorlage): Motiv
+     rechts, ruhiger Text links unten auf eigenem Kontrastverlauf; im
+     Dunkeln ein lokaler Bordeaux-Reflex links (--k-reflex). R6: Lichtkante
+     mit wechselnder Stärke (::after), räumlicher Schatten, organische
+     Kontur über --k-radius. */
+  position: relative; overflow: hidden; isolation: isolate;
+  border-radius: var(--k-radius, var(--radius-card)); color: var(--k-image-ink); background: var(--k-photo-base);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  box-shadow: var(--elev-2);
+}
+.photo-card__img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: -2; pointer-events: none;
+}
+.photo-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(70% 80% at 0% 30%, var(--k-reflex), transparent 70%),
+    linear-gradient(20deg, rgb(15 17 20 / 0.86) 8%, rgb(15 17 20 / 0.42) 52%, rgb(15 17 20 / 0.04) 82%);
+}
+.photo-card::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(158deg, rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.06) 30%, transparent 60%, rgb(255 255 255 / 0.12));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.photo-card .label-tag { color: rgb(255 255 255 / 0.86); }
+
+/* Der immer dunkle Bereich braucht seinen eigenen Grund und seine Schrift. */
+.scope-dark {
+  background-color: var(--plane);
+  background-image: var(--atmo);
+  color: var(--ink);
+}
+
+/* Kleines Vorschaubild in Listen (Pläne, Tests, Einheiten). */
+.thumb { width: 48px; height: 48px; border-radius: var(--radius-sm); object-fit: cover; flex-shrink: 0; background: var(--surface-sunken); }
+
+/* Übungsdatenbank (R10.4): Schnellmuster in einer Zeile, seitlich scrollbar
+   ohne Balken; rechts blendet die Zeile weich aus, damit erkennbar ist, dass
+   weitere Muster folgen. */
+.exdb-rail { scrollbar-width:none; scroll-snap-type:x proximity; padding-block:2px;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);
+  mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent); }
+.exdb-rail::-webkit-scrollbar { display:none; }
+.exdb-rail > * { scroll-snap-align:start; }
+
 /* Lupen-Dock (BottomNav): seitlich scrollbar, ohne sichtbaren Balken. */
-.nav-dock { scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
-.nav-dock::-webkit-scrollbar { display: none; }
+.nav-glass {
+  /* Schwebendes Dock (63461/63462): helles bzw. rauchiges Glas, Lichtkante
+     oben, räumlicher Schatten. Deckend genug, dass Inhalt darunter die
+     Symbole nicht stört. Der Weichzeichner liegt auf ::before (Regel in der
+     Ebene components), nicht auf dem Element: so bleibt das Dock kein
+     Bezugsrahmen für fest positionierte Kinder. */
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  border: 0;
+  box-shadow: var(--k-inner), var(--elev-2);
+}
+.nav-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--k-sheen), var(--glass-strong);
+  pointer-events: none;
+}
+.nav-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--k-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+@media (prefers-reduced-transparency: reduce) { .nav-glass::before { background: var(--k-solid); } }
+
+/* ==========================================================================
+   Formen des Redesigns (63461/63462): Glas, geschwungene Fokusfläche, Ring,
+   Welle, asymmetrisches Paar. Bausteine in src/components/kydon/.
+   ========================================================================== */
+/* Die App-Fläche liegt hinter dem Inhalt. Keine Vollbild-Blur-Schicht. */
+/* In der Ebene «components», damit Tailwind-Utilities (fixed, rounded-*,
+   Abstände) an derselben Stelle gewinnen. */
+@layer components {
+.k-shell { min-block-size:100dvh; background:var(--k-field); color:var(--ink); font-family:var(--font-body); }
+/* Glas (R6): Füllung und Licht als Schichtenstapel in --k-layers, damit
+   data-light und data-frost dieselben Schichten nur umordnen. Die Lichtkante
+   liegt auf ::after (Maske: nur der 1-px-Ring), der Weichzeichner — wo er
+   sichtbar ist — auf ::before. Beides Pseudoelemente: das Element selbst
+   trägt weder backdrop-filter noch filter, transform, clip-path oder mask
+   und bleibt damit nie Bezugsrahmen für position: fixed. */
+.k-glass, .k-sculpt { position:relative; isolation:isolate; min-width:0; border-radius:var(--k-radius,var(--radius-card)); }
+.k-glass { --k-layers:var(--k-sheen),var(--k-fill); background:var(--k-layers); border:0;
+  box-shadow:var(--k-inner),var(--elev-1); }
+.k-glass::after { content:""; position:absolute; inset:0; border-radius:inherit; padding:1px; background:var(--k-rim);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0); pointer-events:none; }
+.k-glass[data-depth="raised"] { --k-layers:var(--k-sheen),var(--k-fill-raised); box-shadow:var(--k-inner),var(--elev-2); }
+.k-glass[data-depth="hero"] { border-radius:var(--k-radius,var(--radius-hero)); box-shadow:var(--k-inner),var(--elev-2); }
+/* Zweite, farbige Lichtquelle: grün (Hell unten rechts, Dunkel unten links
+   wie die Ringkarte der Vorlage) oder warm (Morgenlicht bzw. Bordeaux). */
+.k-glass[data-light="green"] { --k-layers:var(--k-sheen),var(--k-tint),var(--k-fill); }
+.k-glass[data-light="warm"] { --k-layers:var(--k-sheen),var(--k-tint-warm),var(--k-fill); }
+.k-glass[data-depth="raised"][data-light="green"] { --k-layers:var(--k-sheen),var(--k-tint),var(--k-fill-raised); }
+/* Weichzeichner nur, wo hinter der Karte ein Bild liegt (data-frost): auf
+   ruhigem Grund kostet er auf dem Telefon Leistung und zeigt nichts. */
+.k-glass[data-frost] { background:transparent; }
+.k-glass[data-frost]::before { content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit;
+  background:var(--k-layers); box-shadow:var(--k-inner); pointer-events:none; }
+/* Reihenfolge: Präfix zuerst. Der Minifier fasst beide Angaben mit var()
+   zu EINER zusammen und behält die letzte — stünde -webkit- hinten, bliebe
+   Chromium ohne Weichzeichner. */
+.k-glass[data-frost]::before,.k-sculpt::before,.nav-glass::before { -webkit-backdrop-filter:blur(var(--k-glass-blur)) saturate(118%); backdrop-filter:blur(var(--k-glass-blur)) saturate(118%); }
+/* Geschwungene Fläche (KydonSculpt/KydonFocus): Kontur als clip-path auf
+   ::before, nie auf dem Element (clip-path beschnitte sonst auch Fokusring
+   und fest positionierte Kinder). Schatten und Lichtkante zeichnet das
+   Bauteil als eigene, dekorative SVG-Ebenen. */
+.k-sculpt { padding:clamp(40px,11vw,60px) 20% 20px 20px; border-radius:var(--radius-hero); }
+.k-sculpt::before { content:""; position:absolute; inset:0; z-index:-2; border-radius:inherit;
+  background:var(--k-sheen),var(--k-sculpt-fill,var(--k-fill-focus)); box-shadow:var(--k-inner);
+  clip-path:var(--k-clip,none); pointer-events:none; }
+.k-curve { position:absolute; width:100%; height:100%; inset:0; z-index:-1; pointer-events:none; border-radius:inherit; overflow:hidden; }
+.k-curve[data-clip] { clip-path:var(--k-clip,none); }
+/* Räumlicher Schatten der Kontur: dieselbe Form, weich, nach unten versetzt. */
+.k-curve[data-shadow] { z-index:-3; overflow:visible; filter:blur(10px); }
+.k-tile { --k-radius:18px; }
+/* Organische Konturen ohne Beschnitt: asymmetrische Radien. Schatten,
+   Lichtkante und Fokusring bleiben vollständig. Über --k-radius, damit
+   rounded-*-Utilities an derselben Stelle weiter gewinnen. */
+.k-shape-leaf { --k-radius:34px 22px 30px 16px / 30px 20px 34px 18px; }
+.k-shape-leaf-r { --k-radius:22px 34px 16px 30px / 20px 30px 18px 34px; }
+.k-shape-pebble { --k-radius:26px 30px 22px 28px / 30px 24px 28px 22px; }
+.k-shape-drop { --k-radius:16px 30px 30px 30px / 16px 34px 30px 30px; }
+/* Kleine Glasflächen: Etikett (Chip) und Kachel (Schnellstart, Messzeile). */
+.k-chip { position:relative; background:var(--k-sheen),var(--k-fill-raised); box-shadow:var(--k-inner),0 1px 2px rgb(var(--shadow-hue)/calc(var(--k-scale)*.6)); }
+.k-stack { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); gap:var(--k-gap); align-items:stretch; }
+.k-stack > * { min-inline-size:0; }
+.k-stats { display:grid; gap:6px; grid-auto-rows:minmax(44px,auto); }
+.k-stats > * { border-radius:16px; }
+.k-stage { position:relative; display:grid; place-items:center; inline-size:min(81vw,340px,56dvh); aspect-ratio:1; margin-inline:auto; isolation:isolate; }
+.k-ring { position:absolute; width:100%; height:100%; inset:0; z-index:-1; pointer-events:none; overflow:visible; }
+.k-value { font-family:var(--font-body); font-weight:500; line-height:1.04; letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
+.k-stage .k-value { font-size:clamp(40px,min(16vw,11dvh),68px); }
+.k-action { min-block-size:48px; min-inline-size:48px; border:0; border-radius:999px;
+  background:var(--k-action); color:var(--k-action-ink); box-shadow:inset 0 1px 0 var(--glass-edge),var(--elev-1); }
+.k-shell :focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+}
+@supports (corner-shape:squircle) {
+  .k-glass, .k-sculpt, .k-sculpt::before { corner-shape:squircle; }
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .k-glass[data-frost]::before, .k-sculpt::before { background:var(--k-solid); }
+}
+@media (prefers-reduced-transparency:reduce) {
+  .k-glass,.k-chip { background:var(--k-solid); }
+  .k-glass[data-frost]::before,.k-sculpt::before,.nav-glass::before { -webkit-backdrop-filter:none; backdrop-filter:none; background:var(--k-solid); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .k-glass,.k-action,.k-ring,.k-curve { transition:none; animation:none; }
+}
+@media (forced-colors:active) {
+  .k-glass,.k-sculpt,.k-action { border:1px solid CanvasText; background:Canvas; color:CanvasText; }
+  .k-sculpt::before,.k-curve,.k-glass::after { display:none; }
+  .k-ring [data-track] { stroke:GrayText; }
+  .k-ring [data-arc] { stroke:CanvasText; }
+}
+
+/* Fokuskarte auf «Heute»: Text links, runde Starttaste rechts unten im
+   geschützten Bereich (Vorlage). Ersetzt den Platzhalter-Innenabstand der
+   allgemeinen .k-sculpt. */
+.today-focus { padding: 22px 22px 20px 22px; }
+
+/* Landschaftsfoto hinter der Begrüßung (R6). Läuft nach unten über eine
+   Maske in den Grund aus — ohne Kante zur Atmosphäre darunter; der Schleier
+   links hält die Begrüßung in beiden Modi lesbar. Ab sm reicht das Foto
+   seitlich weich aus, damit es auf breiten Flächen nicht als Kasten steht. */
+.today-landscape { block-size: clamp(470px, 128vw, 540px); }
+.today-landscape, .k-photo-band {
+  -webkit-mask-image: linear-gradient(180deg, #000 50%, rgb(0 0 0 / 0.55) 74%, transparent 97%);
+  mask-image: linear-gradient(180deg, #000 50%, rgb(0 0 0 / 0.55) 74%, transparent 97%);
+}
+.today-landscape img { object-position: 74% 30%; }
+.today-landscape::after, .k-photo-band::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, var(--k-veil-top), transparent 24%),
+    linear-gradient(98deg, var(--k-veil) 0%, color-mix(in oklab, var(--k-veil) 45%, transparent) 38%, transparent 64%);
+}
+/* Ernährung: Mahlzeit rechts oben neben Kennung und Titel. Schmaler als die
+   Seite, damit das Motiv (im Ausgangsbild unten) bei voller Höhe neben dem
+   Titel steht; Maske nach unten (Segmentleiste) und nach links (Titel). */
+.nutrition-photo {
+  top: -196px; right: -20px; inline-size: min(80%, 560px); block-size: 330px;
+  -webkit-mask-image: linear-gradient(180deg, #000 46%, transparent 86%), linear-gradient(90deg, transparent, #000 38%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(180deg, #000 46%, transparent 86%), linear-gradient(90deg, transparent, #000 38%);
+  mask-composite: intersect;
+}
+.nutrition-photo img { object-position: 100% 100%; }
+:root[data-theme="dark"] .nutrition-photo { top: -150px; }
+:root[data-theme="dark"] .nutrition-photo img { object-position: 82% 60%; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .nutrition-photo { top: -150px; }
+  :root:not([data-theme="light"]) .nutrition-photo img { object-position: 82% 60%; }
+}
+@media (min-width: 640px) {
+  .today-landscape { block-size: 520px; }
+  .today-landscape, .k-photo-band {
+    -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 96%), linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(180deg, #000 45%, transparent 96%), linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+    mask-composite: intersect;
+  }
+  .today-landscape img { object-position: 70% 42%; }
+}
+
+/* Vollbild-Bühnen des Trainings (Satz, Pause, Uhr, Lauf): Hintergrund und
+   Schrift des Modus — Sand bzw. Graphit wie die App, nicht mehr immer dunkel. */
+.k-scene { background: var(--k-field); color: var(--ink); }
+/* Freier Ring der Vorlage: rund 80 % der Breite, optische Mitte bei etwa
+   36 % der Höhe; Inhalt in der Mitte, Bogen dahinter. */
+.k-stage-ring {
+  position: relative; display: grid; place-items: center; isolation: isolate;
+  inline-size: min(80vw, 340px, 48dvh); aspect-ratio: 1; margin-inline: auto;
+}
+.k-stage-ring .k-value { font-size: clamp(56px, min(19vw, 12dvh), 84px); }
+@media (orientation: landscape) and (max-height: 540px) {
+  .k-stage-ring { inline-size: min(70vh, 46vw); }
+}
+
+/* R10: Zahlenfeld mit uneindeutigem Inhalt («92 5», «1.234,5») oder Wert
+   außerhalb der Grenzen — sichtbar markiert statt still umgedeutet. */
+input[data-number-state='invalid'],
+input[data-number-state='range'] {
+  color: var(--critical);
+  box-shadow: inset 0 0 0 2px var(--critical);
+}

@@ -51,8 +51,8 @@ export function RemindersScreen() {
       </Button>
       <ScreenHeader eyebrow={t('reminders.eyebrow')} title={t('reminders.title')} intro={t('reminders.intro')} />
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Panel ticked>
+      <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
+        <Panel>
           <PanelHeader title={settings.remindersEnabled ? t('reminders.enabled') : t('reminders.disabled')} />
           <div className="px-4 py-3">
             <label className="flex min-h-11 items-center gap-3 text-[14px]">
@@ -153,7 +153,7 @@ export function RemindersScreen() {
                       className="w-40"
                     />
                     {suggestion != null ? (
-                      <Button variant="ghost" size="sm" onClick={() => setInterval(d.slug, suggestion)}>
+                      <Button variant="ghost" size="sm" className="h-auto min-h-11 max-w-full whitespace-normal text-left" onClick={() => setInterval(d.slug, suggestion)}>
                         {t('reminders.suggest', { days: suggestion })} · {t('reminders.apply')}
                       </Button>
                     ) : (

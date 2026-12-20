@@ -58,7 +58,7 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
       <Panel>
         <PanelHeader
           title={t('coachDash.roster')}
-          subtitle={t('coachDash.sortedBy')}
+          note={t('coachDash.sortedBy')}
           action={
             <Button
               variant={onlyAttention ? 'primary' : 'ghost'}
@@ -209,7 +209,7 @@ function Stat({
       <span className="label-tag">{label}</span>
       <p
         className={cn(
-          'readout mt-1 font-display text-[26px] leading-none font-bold tabular-nums',
+          'readout mt-1 font-display text-[26px] leading-none font-semibold tabular-nums',
           tone === 'good' && 'text-accent-text',
           tone === 'warn' && value > 0 && 'text-warning',
         )}

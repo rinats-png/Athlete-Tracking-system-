@@ -142,7 +142,7 @@ function GroupBlock({ group }: { group: HeatmapGroup }) {
                 {group.columns.map((column) => (
                   <td
                     key={column.axisId}
-                    className={cn('readout px-2 py-2 text-center text-[12px] tabular-nums', column.pattern && 'font-bold text-warning')}
+                    className={cn('readout px-2 py-2 text-center text-[12px] tabular-nums', column.pattern && 'font-semibold text-warning')}
                     data-testid="heatmap-foot"
                   >
                     {column.covered === 0 ? '—' : `${column.openCount} / ${column.covered}`}

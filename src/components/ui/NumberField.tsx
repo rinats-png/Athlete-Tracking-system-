@@ -2,6 +2,7 @@ import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
 import type { ValidationIssue } from '@/domain/validation'
+import { DecimalInput } from './DecimalInput'
 
 /**
  * Zahleneingabe für Messwerte.
@@ -17,7 +18,7 @@ export function NumberField({
   onChange,
   min,
   max,
-  step = 0.1,
+  step,
   required = false,
   issues = [],
   className,
@@ -28,6 +29,7 @@ export function NumberField({
   onChange: (value: number | null) => void
   min?: number
   max?: number
+  /** Schritt für Pfeil hoch/runter (Standard 1). */
   step?: number
   required?: boolean
   /** Meldungen zu genau diesem Feld. */
@@ -51,23 +53,16 @@ export function NumberField({
           errors.length > 0 ? 'border-critical' : 'border-line',
         )}
       >
-        <input
+        <DecimalInput
           id={id}
-          type="number"
-          inputMode="decimal"
-          value={value ?? ''}
+          value={value}
           min={min}
           max={max}
           step={step}
           required={required}
           aria-invalid={errors.length > 0 || undefined}
           aria-describedby={errors.length > 0 ? errorId : undefined}
-          onChange={(e) => {
-            const raw = e.target.value
-            if (raw === '') return onChange(null)
-            const parsed = Number(raw)
-            onChange(Number.isFinite(parsed) ? parsed : null)
-          }}
+          onValue={onChange}
           className={cn(
             'readout h-11 w-full bg-transparent px-3 text-[16px] outline-none',
             // 16 px verhindert den Auto-Zoom von iOS Safari beim Fokus.

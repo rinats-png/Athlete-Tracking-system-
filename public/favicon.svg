@@ -1,5 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#0B1014"/>
-  <path d="M5 21h4l4-11 4 16 4-13 2 8h4" fill="none" stroke="#7FE5B5" stroke-width="2.2"
-        stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- KYDON Vier-Kachel-Marke (R8, docs/redesign.md «Logo»): vier gerundete,
+       schräg gestellte Kacheln, die rechte obere als Akzent. Hell Graphit mit
+       Grün, dunkel Silber mit Champagner. Geometrie wie BrandMark.tsx. -->
+  <style>
+    .k { fill: #2A2E35; } .a { fill: #16A34A; }
+    @media (prefers-color-scheme: dark) { .k { fill: #C9CDD2; } .a { fill: #E6D8BE; } }
+  </style>
+  <g transform="translate(2.65 0) skewX(-17)">
+    <rect class="k" x="7.6" y="6" width="10" height="9.6" rx="3.4" />
+    <rect class="a" x="19.1" y="6" width="10" height="9.6" rx="3.4" />
+    <rect class="k" x="7.6" y="17.1" width="10" height="9.6" rx="3.4" />
+    <rect class="k" x="19.1" y="17.1" width="10" height="9.6" rx="3.4" />
+  </g>
 </svg>

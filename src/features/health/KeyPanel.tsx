@@ -71,7 +71,7 @@ export function KeyPanel() {
             ) : (
               <>
                 <p className="label-tag mt-2">{t('health.key.phraseLabel')}</p>
-                <p className="readout border border-line-strong bg-surface-sunken px-3 py-2 text-[18px] tracking-[0.18em]" data-testid="health-phrase">
+                <p className="readout border border-line-strong bg-surface-sunken px-3 py-2 text-[18px]" data-testid="health-phrase">
                   {phrase}
                 </p>
                 <p role="alert" className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px]">
@@ -115,7 +115,7 @@ export function KeyPanel() {
                 onChange={(e) => setInput(e.target.value)}
                 autoComplete="off"
                 spellCheck={false}
-                className="readout mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px] tracking-[0.12em] uppercase"
+                className="readout mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
               />
             </label>
             <Button

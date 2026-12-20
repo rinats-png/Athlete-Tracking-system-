@@ -1,0 +1,20 @@
+{
+  "sichtbar-light": 4,
+  "eintrag-light": {
+    "hoehe": 60,
+    "bild": "40×40",
+    "klasse": "h-10 w-10 shrink-0 rounded object-cover"
+  },
+  "listeOben-light": 338,
+  "sichtbar-dark": 4,
+  "eintrag-dark": {
+    "hoehe": 60,
+    "bild": "40×40",
+    "klasse": "h-10 w-10 shrink-0 rounded object-cover"
+  },
+  "listeOben-dark": 338,
+  "alsNaechstes": {
+    "text": "Kniebeuge (Back Squat)Satz 2 von 3 · 92,5 kg × 5",
+    "zeilen": 2
+  }
+}

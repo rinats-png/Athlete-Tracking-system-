@@ -1,0 +1,1430 @@
+[
+ {
+  "pattern": "/",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/",
+  "landed": "/",
+  "h1": "Guten Abend, Alex",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/start.png"
+ },
+ {
+  "pattern": "/diagnostik",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/diagnostik",
+  "landed": "/diagnostik",
+  "h1": "Was möchtest du testen?",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/diagnostik.png"
+ },
+ {
+  "pattern": "/diagnostik/bereich/:area",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/diagnostik/bereich/strength",
+  "landed": "/diagnostik/bereich/strength",
+  "h1": "Kraft",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/diagnostik_bereich_area.png"
+ },
+ {
+  "pattern": "/diagnostik/termine",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/diagnostik/termine",
+  "landed": "/diagnostik/termine",
+  "h1": "Diagnostik",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/diagnostik_termine.png"
+ },
+ {
+  "pattern": "/sport/:id",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/sport/judo",
+  "landed": "/sport/judo",
+  "h1": "Judo",
+  "overflow": 0,
+  "wide": "button.h-11 min-w-11 rounded-pill px-3.5 text-[14px] font-medium whitespace-nowrap tran",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/sport_id.png"
+ },
+ {
+  "pattern": "/batterie/:slug",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/batterie/discipline%3Ajudo",
+  "landed": "/batterie/discipline%3Ajudo",
+  "h1": "Judo",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/batterie_slug.png"
+ },
+ {
+  "pattern": "/ergebnis/:id",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/ergebnis/cac7702f-4db8-4240-8949-e3bb0a820dad",
+  "landed": "/ergebnis/cac7702f-4db8-4240-8949-e3bb0a820dad",
+  "h1": "Special Judo Fitness Test",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/ergebnis_id.png"
+ },
+ {
+  "pattern": "/diagnostik/neu",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/diagnostik/neu",
+  "landed": "/diagnostik/neu",
+  "h1": "Neue Diagnostik",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/diagnostik_neu.png"
+ },
+ {
+  "pattern": "/diagnostik/:id",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/diagnostik/9e951d17-485d-4c72-bd0a-24b6ebc9ae47",
+  "landed": "/diagnostik/9e951d17-485d-4c72-bd0a-24b6ebc9ae47",
+  "h1": "14. Juni 2026",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/diagnostik_id.png"
+ },
+ {
+  "pattern": "/diagnostik/:id/abschluss",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/diagnostik/9e951d17-485d-4c72-bd0a-24b6ebc9ae47/abschluss",
+  "landed": "/diagnostik/9e951d17-485d-4c72-bd0a-24b6ebc9ae47/abschluss",
+  "h1": "14. Juni 2026",
+  "overflow": 0,
+  "wide": "th.px-4 py-2 font-medium",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/diagnostik_id_abschluss.png"
+ },
+ {
+  "pattern": "/tests",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/tests",
+  "landed": "/tests",
+  "h1": "Testkatalog",
+  "overflow": 0,
+  "wide": "button.h-11 min-w-11 rounded-pill px-3.5 text-[14px] font-medium whitespace-nowrap tran",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/tests.png"
+ },
+ {
+  "pattern": "/tests/:slug",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/tests/special_judo_fitness_test",
+  "landed": "/tests/special_judo_fitness_test",
+  "h1": "Special Judo Fitness Test",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/tests_slug.png"
+ },
+ {
+  "pattern": "/tests/:slug/details",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/tests/special_judo_fitness_test/details",
+  "landed": "/tests/special_judo_fitness_test/details",
+  "h1": "Special Judo Fitness Test",
+  "overflow": 0,
+  "wide": "th.label-tag px-3 py-2 font-semibold",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/tests_slug_details.png"
+ },
+ {
+  "pattern": "/verlauf",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/verlauf",
+  "landed": "/verlauf",
+  "h1": "Entwicklung",
+  "overflow": 0,
+  "wide": "span.relative z-10 mx-auto block size-3 rounded-pill border-[1.5px] border-line-stron",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/verlauf.png"
+ },
+ {
+  "pattern": "/verlauf/test/:slug",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/verlauf/test/special_judo_fitness_test",
+  "landed": "/verlauf/test/special_judo_fitness_test",
+  "h1": "Entwicklung",
+  "overflow": 0,
+  "wide": "span.relative z-10 mx-auto block size-3 rounded-pill border-[1.5px] border-line-stron",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/verlauf_test_slug.png"
+ },
+ {
+  "pattern": "/verlauf/werte",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/verlauf/werte",
+  "landed": "/verlauf/werte",
+  "h1": "Verlauf",
+  "overflow": 0,
+  "wide": "span.ml-1 text-[11px] text-ink-muted",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/verlauf_werte.png"
+ },
+ {
+  "pattern": "/verlauf/kalender",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/verlauf/kalender",
+  "landed": "/verlauf/kalender",
+  "h1": "Kalender",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/verlauf_kalender.png"
+ },
+ {
+  "pattern": "/verlauf/erinnerungen",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/verlauf/erinnerungen",
+  "landed": "/verlauf/erinnerungen",
+  "h1": "Erinnerungen",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/verlauf_erinnerungen.png"
+ },
+ {
+  "pattern": "/analyse",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/analyse",
+  "landed": "/analyse",
+  "h1": "Wo bin ich stark — und wo ist Potenzial?",
+  "overflow": 0,
+  "wide": "path.[object SVGAnimatedString]",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/analyse.png"
+ },
+ {
+  "pattern": "/analyse/laeufe",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/analyse/laeufe",
+  "landed": "/analyse/laeufe",
+  "h1": "Läufe",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/analyse_laeufe.png"
+ },
+ {
+  "pattern": "/analyse/jahr",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/analyse/jahr",
+  "landed": "/analyse/jahr",
+  "h1": "Dein Jahr 2026",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/analyse_jahr.png"
+ },
+ {
+  "pattern": "/community",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/community",
+  "landed": "/community",
+  "h1": "Anonymisiertes Benchmarking",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/community.png"
+ },
+ {
+  "pattern": "/trainer",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/trainer",
+  "landed": "/trainer",
+  "h1": "Trainerbereich",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/trainer.png"
+ },
+ {
+  "pattern": "/trainer/team",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/trainer/team",
+  "landed": "/trainer/team",
+  "h1": "Team",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/trainer_team.png"
+ },
+ {
+  "pattern": "/fragen",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/fragen",
+  "landed": "/fragen",
+  "h1": "Fragen an KYDON",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/fragen.png"
+ },
+ {
+  "pattern": "/brief",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/brief",
+  "landed": "/brief",
+  "h1": "Dein Montagsbrief",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/brief.png"
+ },
+ {
+  "pattern": "/plan",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan",
+  "landed": "/plan",
+  "h1": "Training",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan.png"
+ },
+ {
+  "pattern": "/plan/waehlen",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/waehlen",
+  "landed": "/plan/waehlen",
+  "h1": "Plan wählen",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_waehlen.png"
+ },
+ {
+  "pattern": "/plan/vorlagen",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/vorlagen",
+  "landed": "/plan/vorlagen",
+  "h1": "Planbibliothek",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_vorlagen.png"
+ },
+ {
+  "pattern": "/plan/vorlagen/:id",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/vorlagen/grappling_gpp",
+  "landed": "/plan/vorlagen/grappling_gpp",
+  "h1": "Grappling: Basis",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_vorlagen_id.png"
+ },
+ {
+  "pattern": "/plan/vorlagen/:id/anpassen",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/vorlagen/grappling_gpp/anpassen",
+  "landed": "/plan/vorlagen/grappling_gpp/anpassen",
+  "h1": "Plan anpassen",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_vorlagen_id_anpassen.png"
+ },
+ {
+  "pattern": "/plan/kalender",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/kalender",
+  "landed": "/plan/kalender",
+  "h1": "Plankalender",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_kalender.png"
+ },
+ {
+  "pattern": "/plan/eigen",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/eigen",
+  "landed": "/plan/eigen",
+  "h1": "Plan selbst erstellen",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_eigen.png"
+ },
+ {
+  "pattern": "/plan/pruefung",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/pruefung",
+  "landed": "/plan/pruefung",
+  "h1": "Bereit für den Planvorschlag?",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_pruefung.png"
+ },
+ {
+  "pattern": "/plan/zuweisen",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/zuweisen",
+  "landed": "/plan/zuweisen",
+  "h1": "Plan zuweisen",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_zuweisen.png"
+ },
+ {
+  "pattern": "/plan/entwicklung",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/entwicklung",
+  "landed": "/plan/entwicklung",
+  "h1": "Langzeitentwicklung",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_entwicklung.png"
+ },
+ {
+  "pattern": "/plan/uebungen",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/uebungen",
+  "landed": "/plan/uebungen",
+  "h1": "Übungsbibliothek",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_uebungen.png"
+ },
+ {
+  "pattern": "/plan/uebungen/:id",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/uebungen/EX_STR_BAR_001_KNIEBEUGE",
+  "landed": "/plan/uebungen/EX_STR_BAR_001_KNIEBEUGE",
+  "h1": "Kniebeuge (Back Squat)",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_uebungen_id.png"
+ },
+ {
+  "pattern": "/plan/programme",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/programme",
+  "landed": "/plan/programme",
+  "h1": "Fertige Pläne",
+  "overflow": 0,
+  "wide": "button.min-h-10 shrink-0 rounded-pill border px-4 text-[13px] border-line",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_programme.png"
+ },
+ {
+  "pattern": "/plan/programme/:id",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/programme/PLN_COMBAT_GRAPPLING_BASE_8W",
+  "landed": "/plan/programme/PLN_COMBAT_GRAPPLING_BASE_8W",
+  "h1": "Kampfsport Grappling — physische Basis (8 Wochen)",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_programme_id.png"
+ },
+ {
+  "pattern": "/plan/neu",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/neu",
+  "landed": "/plan/neu",
+  "h1": "Trainingsplan (Vorschau)",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_neu.png"
+ },
+ {
+  "pattern": "/plan/block",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/block",
+  "landed": "/plan/block",
+  "h1": "Trainingsblock",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_block.png"
+ },
+ {
+  "pattern": "/plan/heute",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/heute",
+  "landed": "/plan/heute",
+  "h1": "Einheit des Tages",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_heute.png"
+ },
+ {
+  "pattern": "/suche",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/suche",
+  "landed": "/suche",
+  "h1": "Finden, was du trainieren willst",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/suche.png"
+ },
+ {
+  "pattern": "/plan/start",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/start",
+  "landed": "/plan/start",
+  "h1": "Training starten",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_start.png"
+ },
+ {
+  "pattern": "/plan/frei",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/frei",
+  "landed": "/plan/frei",
+  "h1": "Freies Training",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_frei.png"
+ },
+ {
+  "pattern": "/plan/frei/katalog",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/frei/katalog",
+  "landed": "/plan/frei/katalog",
+  "h1": "Einheit aus dem Katalog",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_frei_katalog.png"
+ },
+ {
+  "pattern": "/plan/frei/neu",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/frei/neu",
+  "landed": "/plan/frei/neu",
+  "h1": "Eigene Einheit",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_frei_neu.png"
+ },
+ {
+  "pattern": "/plan/uhr",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/uhr",
+  "landed": "/plan/uhr",
+  "h1": "Runden und Intervalle",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_uhr.png"
+ },
+ {
+  "pattern": "/plan/lauf",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/lauf",
+  "landed": "/plan/lauf",
+  "h1": "Lauf",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_lauf.png"
+ },
+ {
+  "pattern": "/plan/kamera",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/kamera",
+  "landed": "/plan/kamera",
+  "h1": "Kamera zählt",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_kamera.png"
+ },
+ {
+  "pattern": "/plan/hantelweg",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/hantelweg",
+  "landed": "/plan/hantelweg",
+  "h1": "Hantelweg",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_hantelweg.png"
+ },
+ {
+  "pattern": "/plan/fertig",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/plan/fertig",
+  "landed": "/plan/fertig",
+  "h1": "Zusammenfassung",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/plan_fertig.png"
+ },
+ {
+  "pattern": "/woche",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/woche",
+  "landed": "/woche",
+  "h1": "Deine Woche",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/woche.png"
+ },
+ {
+  "pattern": "/checkin",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/checkin",
+  "landed": "/checkin",
+  "h1": "Check-in",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/checkin.png"
+ },
+ {
+  "pattern": "/performance",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/performance",
+  "landed": "/performance",
+  "h1": "Leistungsprofil",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/performance.png"
+ },
+ {
+  "pattern": "/uebersicht",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/uebersicht",
+  "landed": "/uebersicht",
+  "h1": "Alex",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/uebersicht.png"
+ },
+ {
+  "pattern": "/mehr",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/mehr",
+  "landed": "/mehr",
+  "h1": "Mehr",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/mehr.png"
+ },
+ {
+  "pattern": "/trainer/gruppentest",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/trainer/gruppentest",
+  "landed": "/trainer/gruppentest",
+  "h1": "Der Gruppentest gehört zum Trainermodus",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/trainer_gruppentest.png"
+ },
+ {
+  "pattern": "/trainer/kiosk",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/trainer/kiosk",
+  "landed": "/trainer/kiosk",
+  "h1": "Der Gruppentest gehört zum Trainermodus",
+  "overflow": 0,
+  "wide": "",
+  "errors": [],
+  "shot": "athlete-dark/trainer_kiosk.png"
+ },
+ {
+  "pattern": "/trainer/testtag",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/trainer/testtag",
+  "landed": "/trainer/testtag",
+  "h1": "Testtage",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/trainer_testtag.png"
+ },
+ {
+  "pattern": "/trainer/testtag/:id",
+  "role": "athlete",
+  "theme": "dark",
+  "url": null,
+  "landed": "",
+  "h1": "",
+  "overflow": 0,
+  "errors": [],
+  "shot": null
+ },
+ {
+  "pattern": "/trainer/vergleich",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/trainer/vergleich",
+  "landed": "/trainer/vergleich",
+  "h1": "Athletenvergleich",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/trainer_vergleich.png"
+ },
+ {
+  "pattern": "/trainer/wochenbericht",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/trainer/wochenbericht",
+  "landed": "/trainer/wochenbericht",
+  "h1": "Wochenbericht",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/trainer_wochenbericht.png"
+ },
+ {
+  "pattern": "/trainer/gruppenbericht",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/trainer/gruppenbericht",
+  "landed": "/trainer/gruppenbericht",
+  "h1": "Gruppenbericht",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/trainer_gruppenbericht.png"
+ },
+ {
+  "pattern": "/trainer/heatmap",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/trainer/heatmap",
+  "landed": "/trainer/heatmap",
+  "h1": "Gruppen-Heatmap",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/trainer_heatmap.png"
+ },
+ {
+  "pattern": "/trainer/nachweis",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/trainer/nachweis",
+  "landed": "/trainer/nachweis",
+  "h1": "Wirksamkeitsnachweis",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/trainer_nachweis.png"
+ },
+ {
+  "pattern": "/bericht",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/bericht",
+  "landed": "/bericht",
+  "h1": "Leistungsprofil",
+  "overflow": 0,
+  "wide": "table.report-table text-[12px]",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/bericht.png"
+ },
+ {
+  "pattern": "/hrv-messung",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/hrv-messung",
+  "landed": "/hrv-messung",
+  "h1": "HRV-Messung",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/hrv-messung.png"
+ },
+ {
+  "pattern": "/beobachtung",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/beobachtung",
+  "landed": "/beobachtung",
+  "h1": "Beobachtungswerte",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/beobachtung.png"
+ },
+ {
+  "pattern": "/tagebuch",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/tagebuch",
+  "landed": "/tagebuch",
+  "h1": "Tagebuch",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/tagebuch.png"
+ },
+ {
+  "pattern": "/training",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/training",
+  "landed": "/training",
+  "h1": "Training",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/training.png"
+ },
+ {
+  "pattern": "/training/laufanalyse",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/training/laufanalyse",
+  "landed": "/training/laufanalyse",
+  "h1": "Laufanalyse",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/training_laufanalyse.png"
+ },
+ {
+  "pattern": "/cockpit",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/cockpit",
+  "landed": "/cockpit",
+  "h1": "Cockpit",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/cockpit.png"
+ },
+ {
+  "pattern": "/ernaehrung",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/ernaehrung",
+  "landed": "/ernaehrung",
+  "h1": "Ernährung",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/ernaehrung.png"
+ },
+ {
+  "pattern": "/fuel",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/fuel",
+  "landed": "/fuel",
+  "h1": "Fuel",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/fuel.png"
+ },
+ {
+  "pattern": "/gesundheit",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/gesundheit",
+  "landed": "/gesundheit",
+  "h1": "Gesundheit",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/gesundheit.png"
+ },
+ {
+  "pattern": "/peakweek",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/peakweek",
+  "landed": "/peakweek",
+  "h1": "Peak Week",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/peakweek.png"
+ },
+ {
+  "pattern": "/sportmodul",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/sportmodul",
+  "landed": "/sportmodul",
+  "h1": "Die Zahlen deiner Sportart",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/sportmodul.png"
+ },
+ {
+  "pattern": "/freigaben",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/freigaben",
+  "landed": "/freigaben",
+  "h1": "Mir freigegeben",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/freigaben.png"
+ },
+ {
+  "pattern": "/admin/analytics",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/admin/analytics",
+  "landed": "/",
+  "h1": "Guten Abend, Alex",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/admin_analytics.png"
+ },
+ {
+  "pattern": "/einseiter",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/einseiter",
+  "landed": "/einseiter",
+  "h1": "Alex",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/einseiter.png"
+ },
+ {
+  "pattern": "/bericht/:id",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/bericht/9e951d17-485d-4c72-bd0a-24b6ebc9ae47",
+  "landed": "/bericht/9e951d17-485d-4c72-bd0a-24b6ebc9ae47",
+  "h1": "Diagnostikbericht",
+  "overflow": 0,
+  "wide": "table.report-table text-[12px]",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/bericht_id.png"
+ },
+ {
+  "pattern": "/sportanalyse",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/sportanalyse",
+  "landed": "/sportanalyse",
+  "h1": "HYROX und Kampfsport",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/sportanalyse.png"
+ },
+ {
+  "pattern": "/belastung",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/belastung",
+  "landed": "/belastung",
+  "h1": "Trainingslast und Ermüdungsresistenz",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/belastung.png"
+ },
+ {
+  "pattern": "/hinweise",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/hinweise",
+  "landed": "/hinweise",
+  "h1": "Was einen Blick lohnt",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/hinweise.png"
+ },
+ {
+  "pattern": "/profil",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/profil",
+  "landed": "/profil",
+  "h1": "Alex",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/rest/v1/rpc/push_my_athletes",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/profil.png"
+ },
+ {
+  "pattern": "/team/beitreten",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/team/beitreten",
+  "landed": "/team/beitreten",
+  "h1": "Einem Team beitreten",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/team_beitreten.png"
+ },
+ {
+  "pattern": "/preise",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/preise",
+  "landed": "/preise",
+  "h1": "Preise",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/preise.png"
+ },
+ {
+  "pattern": "/profil/import",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/profil/import",
+  "landed": "/profil/import",
+  "h1": "Aus einer Tabelle übernehmen",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/profil_import.png"
+ },
+ {
+  "pattern": "/impressum",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/impressum",
+  "landed": "/impressum",
+  "h1": "Impressum",
+  "overflow": 0,
+  "wide": "",
+  "errors": [],
+  "shot": "athlete-dark/impressum.png"
+ },
+ {
+  "pattern": "/datenschutz",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/datenschutz",
+  "landed": "/datenschutz",
+  "h1": "Datenschutzerklärung",
+  "overflow": 0,
+  "wide": "",
+  "errors": [],
+  "shot": "athlete-dark/datenschutz.png"
+ },
+ {
+  "pattern": "/nutzungsbedingungen",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/nutzungsbedingungen",
+  "landed": "/nutzungsbedingungen",
+  "h1": "Nutzungsbedingungen",
+  "overflow": 0,
+  "wide": "",
+  "errors": [],
+  "shot": "athlete-dark/nutzungsbedingungen.png"
+ },
+ {
+  "pattern": "/auftragsverarbeitung",
+  "role": "athlete",
+  "theme": "dark",
+  "url": "/auftragsverarbeitung",
+  "landed": "/auftragsverarbeitung",
+  "h1": "Vertrag zur Auftragsverarbeitung",
+  "overflow": 0,
+  "wide": "",
+  "errors": [
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user",
+   "Anfrage net::ERR_FAILED: https://bsbionvnsvqghaqijmpl.supabase.co/auth/v1/user"
+  ],
+  "shot": "athlete-dark/auftragsverarbeitung.png"
+ }
+]

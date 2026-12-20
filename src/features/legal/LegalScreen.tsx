@@ -50,7 +50,7 @@ export function ImprintScreen() {
       {missing.length > 0 && (
         <p
           role="alert"
-          className="mb-4 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px] leading-relaxed"
+          className="mb-4 rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2 text-[13px] leading-relaxed"
         >
           {t('legal.imprint.incomplete', {
             fields: missing.map((f) => t(`legal.imprint.${f === 'street' || f === 'city' ? 'address' : f}`)).join(', '),
@@ -100,6 +100,17 @@ export function ImprintScreen() {
             </a>
           </li>
         </ul>
+      </Panel>
+      {/* Fremdcode und Fremddaten mit Lizenztext (MIT verlangt den Hinweis in jeder Kopie): public/third-party-notices.txt, docs/fremdquellen.md. */}
+      <Panel className="mt-4" data-testid="imprint-opensource">
+        <PanelHeader title={t('legal.imprint.openSource')} subtitle={t('legal.imprint.openSourceIntro')} />
+        <p className="px-4 py-3 text-[13px] leading-relaxed">
+          <span className="text-ink-secondary">GymCoach (MIT) · MuscleMap (MIT) · free-exercise-db (Unlicense)</span>
+          <br />
+          <a href="/third-party-notices.txt" target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center text-[12px] underline underline-offset-2">
+            {t('legal.imprint.openSourceLink')}
+          </a>
+        </p>
       </Panel>
       <p className="mt-4 text-[12px] leading-relaxed text-ink-muted">{t('legal.imprint.note')}</p>
     </Frame>
@@ -173,7 +184,7 @@ export function DpaScreen() {
     <DocumentScreen document={dpaDocument(locale)}>
       <Panel className="mt-4" data-testid="dpa-acceptance">
         <PanelHeader title={t('legal.dpa.acceptTitle')} subtitle={t('legal.dpa.version', { version: DPA_VERSION })} />
-        <div className="space-y-2 px-4 py-3 text-[13px] leading-relaxed">
+        <div className="space-y-2.5 px-[18px] py-3.5 text-[15px] leading-[1.65] text-ink-secondary">
           {account?.role !== 'coach' ? (
             <p className="text-ink-secondary">{t('legal.dpa.coachOnly')}</p>
           ) : current ? (
@@ -223,12 +234,12 @@ function DocumentScreen({
   return (
     <Frame title={document.title} intro={document.intro}>
       <LanguageNote />
-      <p className="readout mb-4 text-[12px] text-ink-muted">{document.updated}</p>
+      <p className="mb-4 text-[13px] text-ink-muted">{document.updated}</p>
       <div className="space-y-4">
         {document.sections.map((section) => (
           <Panel key={section.heading}>
             <PanelHeader title={section.heading} />
-            <div className="space-y-2 px-4 py-3 text-[13px] leading-relaxed">
+            <div className="space-y-2.5 px-[18px] py-3.5 text-[15px] leading-[1.65] text-ink-secondary">
               {section.body.filter(Boolean).map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -261,7 +272,7 @@ function LanguageNote() {
     <p
       role="note"
       data-testid="legal-language-note"
-      className="mb-4 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px] leading-relaxed text-ink-secondary"
+      className="mb-4 rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2 text-[13px] leading-relaxed text-ink-secondary"
     >
       {t('legal.languageNote')}
     </p>
@@ -288,8 +299,9 @@ function Frame({
     { to: '/nutzungsbedingungen', label: t('legal.terms.title') },
     { to: '/auftragsverarbeitung', label: t('legal.dpa.title') },
   ]
+  // Öffentliche Texte in EINER lesbaren Spalte (Redesign, Bereiche.md).
   return (
-    <>
+    <div className="max-w-[46rem]">
       <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2">
         <a href="/">
           <ArrowLeft size={14} aria-hidden />
@@ -305,11 +317,11 @@ function Frame({
             size="sm"
             variant={pathname === link.to ? 'primary' : 'outline'}
           >
-            <a href={link.to}>{link.label}</a>
+            <a href={link.to} aria-current={pathname === link.to ? 'page' : undefined}>{link.label}</a>
           </Button>
         ))}
       </nav>
       {children}
-    </>
+    </div>
   )
 }

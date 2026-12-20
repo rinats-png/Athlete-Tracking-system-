@@ -1,0 +1,806 @@
+[
+ {
+  "path": "/",
+  "landed": "/",
+  "h1": [
+   "Guten Abend, Alex"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/diagnostik",
+  "landed": "/diagnostik",
+  "h1": [
+   "Was möchtest du testen?"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/diagnostik/termine",
+  "landed": "/diagnostik/termine",
+  "h1": [
+   "Diagnostik"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/diagnostik/neu",
+  "landed": "/diagnostik/neu",
+  "h1": [
+   "Neue Diagnostik"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/tests",
+  "landed": "/tests",
+  "h1": [
+   "Testkatalog"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/verlauf",
+  "landed": "/verlauf",
+  "h1": [
+   "Entwicklung"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/verlauf/werte",
+  "landed": "/verlauf/werte",
+  "h1": [
+   "Verlauf"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/verlauf/kalender",
+  "landed": "/verlauf/kalender",
+  "h1": [
+   "Kalender"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/verlauf/erinnerungen",
+  "landed": "/verlauf/erinnerungen",
+  "h1": [
+   "Erinnerungen"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/analyse",
+  "landed": "/analyse",
+  "h1": [
+   "Wo bin ich stark — und wo ist Potenzial?"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/analyse/laeufe",
+  "landed": "/analyse/laeufe",
+  "h1": [
+   "Läufe"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/analyse/jahr",
+  "landed": "/analyse/jahr",
+  "h1": [
+   "Dein Jahr 2026"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/community",
+  "landed": "/community",
+  "h1": [
+   "Anonymisiertes Benchmarking"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/fragen",
+  "landed": "/fragen",
+  "h1": [
+   "Fragen an KYDON"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/brief",
+  "landed": "/brief",
+  "h1": [
+   "Dein Montagsbrief"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/plan",
+  "landed": "/plan",
+  "h1": [
+   "Training"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 2
+ },
+ {
+  "path": "/plan/waehlen",
+  "landed": "/plan/waehlen",
+  "h1": [
+   "Plan wählen"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/plan/vorlagen",
+  "landed": "/plan/vorlagen",
+  "h1": [
+   "Planbibliothek"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/plan/kalender",
+  "landed": "/plan/kalender",
+  "h1": [
+   "Plankalender"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 1,
+  "nav": 1
+ },
+ {
+  "path": "/plan/eigen",
+  "landed": "/plan/eigen",
+  "h1": [
+   "Plan selbst erstellen"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/plan/pruefung",
+  "landed": "/plan/pruefung",
+  "h1": [
+   "Bereit für den Planvorschlag?"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/plan/entwicklung",
+  "landed": "/plan/entwicklung",
+  "h1": [
+   "Langzeitentwicklung"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 1,
+  "nav": 1
+ },
+ {
+  "path": "/plan/uebungen",
+  "landed": "/plan/uebungen",
+  "h1": [
+   "Übungsbibliothek"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/plan/programme",
+  "landed": "/plan/programme",
+  "h1": [
+   "Fertige Pläne"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/plan/neu",
+  "landed": "/plan/neu",
+  "h1": [
+   "Trainingsplan (Vorschau)"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/plan/block",
+  "landed": "/plan/block",
+  "h1": [
+   "Trainingsblock"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 1,
+  "nav": 1
+ },
+ {
+  "path": "/plan/heute",
+  "landed": "/plan/heute",
+  "h1": [
+   "Einheit des Tages"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 1,
+  "nav": 1
+ },
+ {
+  "path": "/suche",
+  "landed": "/suche",
+  "h1": [
+   "Finden, was du trainieren willst"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/plan/start",
+  "landed": "/plan/start",
+  "h1": [
+   "Training starten"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/plan/frei",
+  "landed": "/plan/frei",
+  "h1": [
+   "Freies Training"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 1,
+  "nav": 1
+ },
+ {
+  "path": "/plan/frei/katalog",
+  "landed": "/plan/frei/katalog",
+  "h1": [
+   "Einheit aus dem Katalog"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/plan/frei/neu",
+  "landed": "/plan/frei/neu",
+  "h1": [
+   "Eigene Einheit"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/plan/uhr",
+  "landed": "/plan/uhr",
+  "h1": [
+   "Runden und Intervalle"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 1,
+  "nav": 1
+ },
+ {
+  "path": "/plan/lauf",
+  "landed": "/plan/lauf",
+  "h1": [
+   "Lauf"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 1,
+  "nav": 1
+ },
+ {
+  "path": "/plan/kamera",
+  "landed": "/plan/kamera",
+  "h1": [
+   "Kamera zählt"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 1,
+  "nav": 1
+ },
+ {
+  "path": "/plan/hantelweg",
+  "landed": "/plan/hantelweg",
+  "h1": [
+   "Hantelweg"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/plan/fertig",
+  "landed": "/plan/fertig",
+  "h1": [
+   "Zusammenfassung"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 1,
+  "nav": 1
+ },
+ {
+  "path": "/woche",
+  "landed": "/woche",
+  "h1": [
+   "Deine Woche"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 2
+ },
+ {
+  "path": "/checkin",
+  "landed": "/checkin",
+  "h1": [
+   "Check-in"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/performance",
+  "landed": "/performance",
+  "h1": [
+   "Leistungsprofil"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/uebersicht",
+  "landed": "/uebersicht",
+  "h1": [
+   "Alex"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/mehr",
+  "landed": "/mehr",
+  "h1": [
+   "Mehr"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/bericht",
+  "landed": "/bericht",
+  "h1": [
+   "Leistungsprofil"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 1,
+  "nav": 1
+ },
+ {
+  "path": "/hrv-messung",
+  "landed": "/hrv-messung",
+  "h1": [
+   "HRV-Messung"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/beobachtung",
+  "landed": "/beobachtung",
+  "h1": [
+   "Beobachtungswerte"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/tagebuch",
+  "landed": "/tagebuch",
+  "h1": [
+   "Tagebuch"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/training",
+  "landed": "/training",
+  "h1": [
+   "Training"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/training/laufanalyse",
+  "landed": "/training/laufanalyse",
+  "h1": [
+   "Laufanalyse"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/cockpit",
+  "landed": "/cockpit",
+  "h1": [
+   "Cockpit"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/ernaehrung",
+  "landed": "/ernaehrung",
+  "h1": [
+   "Ernährung"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 2
+ },
+ {
+  "path": "/fuel",
+  "landed": "/fuel",
+  "h1": [
+   "Fuel"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/gesundheit",
+  "landed": "/gesundheit",
+  "h1": [
+   "Gesundheit"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/peakweek",
+  "landed": "/peakweek",
+  "h1": [
+   "Peak Week"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/sportmodul",
+  "landed": "/sportmodul",
+  "h1": [
+   "Die Zahlen deiner Sportart"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/freigaben",
+  "landed": "/freigaben",
+  "h1": [
+   "Mir freigegeben"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/einseiter",
+  "landed": "/einseiter",
+  "h1": [
+   "ALEX"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/sportanalyse",
+  "landed": "/sportanalyse",
+  "h1": [
+   "HYROX und Kampfsport"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/belastung",
+  "landed": "/belastung",
+  "h1": [
+   "Trainingslast und Ermüdungsresistenz"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/hinweise",
+  "landed": "/hinweise",
+  "h1": [
+   "Was einen Blick lohnt"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 2
+ },
+ {
+  "path": "/profil",
+  "landed": "/profil",
+  "h1": [
+   "Alex"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/team/beitreten",
+  "landed": "/team/beitreten",
+  "h1": [
+   "Einem Team beitreten"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/preise",
+  "landed": "/preise",
+  "h1": [
+   "Preise"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/profil/import",
+  "landed": "/profil/import",
+  "h1": [
+   "Aus einer Tabelle übernehmen"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 1
+ },
+ {
+  "path": "/impressum",
+  "landed": "/impressum",
+  "h1": [
+   "Impressum"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 1,
+  "nav": 1
+ },
+ {
+  "path": "/datenschutz",
+  "landed": "/datenschutz",
+  "h1": [
+   "Datenschutzerklärung"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 1,
+  "nav": 1
+ },
+ {
+  "path": "/nutzungsbedingungen",
+  "landed": "/nutzungsbedingungen",
+  "h1": [
+   "Nutzungsbedingungen"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 1,
+  "nav": 1
+ },
+ {
+  "path": "/auftragsverarbeitung",
+  "landed": "/auftragsverarbeitung",
+  "h1": [
+   "Vertrag zur Auftragsverarbeitung"
+  ],
+  "unnamed": [],
+  "imgNoAlt": [],
+  "main": 1,
+  "banner": 2,
+  "nav": 2
+ }
+]

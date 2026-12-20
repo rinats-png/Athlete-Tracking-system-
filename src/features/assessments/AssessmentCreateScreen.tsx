@@ -18,6 +18,7 @@ import { cn } from '@/lib/utils'
 import type { PerformanceDimension, TestCategory } from '@/types/domain'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
+import { ScreenHeader } from '@/features/shared/ScreenHeader'
 
 type Filter = TestCategory | 'all'
 
@@ -185,7 +186,7 @@ export function AssessmentCreateScreen() {
           />
           <span className="min-w-0 flex-1">
             <span className="block text-[15px] font-medium">{pick(test.name, locale)}</span>
-            <span className="mt-0.5 block text-[11px] tracking-wide text-ink-muted uppercase">
+            <span className="mt-0.5 block text-[11px] tracking-wide text-ink-muted">
               {t(`dimensions.${test.dimension}`)}
               {isCore && ` · ${t('assessments.core')}`}
               {origin(test.slug) === 'document' && ` · ${t('assessments.fromDocument')}`}
@@ -229,14 +230,7 @@ export function AssessmentCreateScreen() {
         </Link>
       </Button>
 
-      <header className="mb-4">
-        <h1 className="font-display text-[28px] leading-tight font-bold sm:text-[34px]">
-          {t('assessments.newTitle')}
-        </h1>
-        <p className="mt-1.5 max-w-[62ch] text-[14px] leading-relaxed text-ink-secondary">
-          {t('assessments.newIntro')}
-        </p>
-      </header>
+      <ScreenHeader eyebrow={t('diag.eyebrow')} title={t('assessments.newTitle')} intro={t('assessments.newIntro')} />
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
         <div className="min-w-0 space-y-4 md:col-span-2 lg:col-span-3">
@@ -254,7 +248,7 @@ export function AssessmentCreateScreen() {
                 <Panel>
                   <PanelHeader
                     title={t('assessments.moreForSport', { sport: pick(discipline.name, locale) })}
-                    subtitle={t('assessments.moreForSportHint')}
+                    note={t('assessments.moreForSportHint')}
                   />
                   <ul>{optionalTests.map((test) => testRow(test, false))}</ul>
                 </Panel>
@@ -264,7 +258,7 @@ export function AssessmentCreateScreen() {
             <Panel>
               <PanelHeader
                 title={t('assessments.noSportTitle')}
-                subtitle={t('assessments.noSportHint')}
+                note={t('assessments.noSportHint')}
               />
               <div className="px-4 py-3">
                 <Button asChild variant="outline" size="sm">
@@ -283,7 +277,7 @@ export function AssessmentCreateScreen() {
             <Panel>
               <PanelHeader
                 title={t('assessments.alsoIncluded')}
-                subtitle={t('assessments.alsoIncludedHint')}
+                note={t('assessments.alsoIncludedHint')}
               />
               <ul>{extraSelected.map((test) => testRow(test, false))}</ul>
             </Panel>
@@ -294,7 +288,7 @@ export function AssessmentCreateScreen() {
           <Panel>
             <PanelHeader
               title={t('assessments.otherTests')}
-              subtitle={t('assessments.otherTestsHint')}
+              note={t('assessments.otherTestsHint')}
               action={
                 <Button variant="ghost" size="sm" onClick={() => setShowOther((v) => !v)}>
                   {showOther ? t('actions.close') : t('assessments.showOther')}
@@ -332,7 +326,7 @@ export function AssessmentCreateScreen() {
           <Panel>
             <PanelHeader
               title={t('assessments.generalBatteries')}
-              subtitle={t('assessments.generalBatteriesHint')}
+              note={t('assessments.generalBatteriesHint')}
             />
             <ul className="grid gap-px bg-line sm:grid-cols-2">
               {batteries.map((battery) => (
@@ -351,7 +345,7 @@ export function AssessmentCreateScreen() {
                     <span className="text-[14px] font-semibold">
                       {pick(battery.name, locale)}
                       {battery.slug === suggested?.slug ? (
-                        <span className="ml-2 align-middle text-[10px] font-medium tracking-wide text-accent uppercase">
+                        <span className="ml-2 align-middle text-[10px] font-medium tracking-wide text-accent">
                           {t('assessments.suggested')}
                         </span>
                       ) : null}
@@ -378,11 +372,11 @@ export function AssessmentCreateScreen() {
               macht die EINORDNUNG belastbarer, nicht die einzelne Messung
               genauer. Der Unterschied ist wichtig, sonst verspricht die App
               Präzision, die kein Test liefert. */}
-          <Panel ticked>
+          <Panel>
             <PanelHeader title={t('assessments.scope')} />
             <div className="flex items-baseline gap-4 px-4 pt-3">
               <span>
-                <span className="readout font-display text-[30px] leading-none font-bold">
+                <span className="readout font-display text-[30px] leading-none font-semibold">
                   {selected.length}
                 </span>
                 <span className="ml-1.5 text-[12px] text-ink-muted">
@@ -390,7 +384,7 @@ export function AssessmentCreateScreen() {
                 </span>
               </span>
               <span>
-                <span className="readout font-display text-[30px] leading-none font-bold">
+                <span className="readout font-display text-[30px] leading-none font-semibold">
                   {covered.size}
                   <span className="text-[16px] text-ink-muted">/{PERFORMANCE_DIMENSIONS.length}</span>
                 </span>
@@ -439,7 +433,7 @@ export function AssessmentCreateScreen() {
                   type="date"
                   value={performedOn}
                   onChange={(e) => setPerformedOn(e.target.value)}
-                  className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+                  className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
                 />
               </label>
               <label className="block">
@@ -450,7 +444,7 @@ export function AssessmentCreateScreen() {
                   maxLength={120}
                   placeholder={defaultAssessmentTitle(batterySlug, performedOn, locale)}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+                  className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
                 />
               </label>
               <p className="text-[12px] text-ink-muted">

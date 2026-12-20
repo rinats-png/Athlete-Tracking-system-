@@ -4,9 +4,10 @@ import { useTranslation } from 'react-i18next'
 import { Bluetooth, Check, HeartPulse, Square } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
-import { StatTile } from '@/components/ui/StatTile'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
+import { KydonArc, KydonCurve } from '@/components/kydon/KydonFormen'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { AREA_IMAGES } from '@/data/visuals'
 import { MetricMeta } from '@/features/shared/MetricMeta'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -167,7 +168,7 @@ export function HrvMeasureScreen() {
 
   return (
     <>
-      <ScreenHeader eyebrow={t('hrv.eyebrow')} title={t('hrv.title')} intro={t('hrv.intro')} />
+      <ScreenHeader eyebrow={t('hrv.eyebrow')} title={t('hrv.title')} intro={t('hrv.intro')} image={AREA_IMAGES.hrv} />
 
       {support === 'unsupported' && (
         <Panel className="mb-4" data-testid="hrv-unsupported">
@@ -200,7 +201,7 @@ export function HrvMeasureScreen() {
         </Panel>
       ) : (
         <Panel ticked float className="mb-4" data-testid="hrv-measure">
-          <PanelHeader title={t('hrv.protocol.title')} subtitle={t('hrv.protocol.subtitle')} />
+          <PanelHeader title={t('hrv.protocol.title')} note={t('hrv.protocol.subtitle')} />
           {phase === 'idle' && (
             <div className="space-y-4 px-4 py-4">
               <ol className="list-decimal space-y-1 pl-5 text-[13px] leading-relaxed text-ink-secondary">
@@ -231,34 +232,60 @@ export function HrvMeasureScreen() {
 
           {phase === 'measuring' && (
             <div className="px-4 py-5" data-testid="hrv-live">
-              <p className="label-tag">{settling ? t('hrv.settling') : t('hrv.measuring')}</p>
-              <p className="readout mt-1 font-display text-[44px] font-bold tabular-nums" aria-live="off">
-                {formatDuration(remaining)}
-              </p>
-              <div className="mt-3 flex flex-wrap items-center gap-4 text-[13px]">
+              {/* Zeitring: echter Anteil der gewählten Messdauer; Restzeit und Puls stehen im HTML. */}
+              <div className="relative isolate mx-auto grid aspect-square w-[min(68%,260px)] place-items-center">
+                <KydonArc fraction={duration > 0 ? elapsed / duration : null} variant="timer" dot />
+                <p className="text-center">
+                  <span className="block text-[14px] text-ink-secondary">{settling ? t('hrv.settling') : t('hrv.measuring')}</span>
+                  <span className="readout block text-[44px] leading-none font-semibold tabular-nums text-ink" aria-live="off">
+                    {formatDuration(remaining)}
+                  </span>
+                </p>
+              </div>
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-[13px]">
                 <span className="inline-flex items-center gap-1.5">
-                  <HeartPulse size={15} className="text-accent" aria-hidden />
+                  <HeartPulse size={15} className="text-[var(--k-green)]" aria-hidden />
                   <span className="readout tabular-nums">{liveHr ?? '—'}</span> bpm
                 </span>
                 <span className="text-ink-muted">{t('hrv.beats', { count: beatCount })}</span>
                 <span className="text-ink-muted">{device}</span>
               </div>
-              {contact === false && <p className="mt-2 text-[12px] text-warning">{t('hrv.noContact')}</p>}
-              <Button variant="ghost" size="sm" className="mt-3 -ml-3" onClick={cancel}>
-                <Square size={13} aria-hidden />
-                {t('hrv.cancel')}
-              </Button>
+              {contact === false && <p className="mt-2 text-center text-[12px] text-warning">{t('hrv.noContact')}</p>}
+              <div className="mt-3 flex justify-center">
+                <Button variant="ghost" size="sm" onClick={cancel}>
+                  <Square size={13} aria-hidden />
+                  {t('hrv.cancel')}
+                </Button>
+              </div>
             </div>
           )}
 
           {phase === 'done' && result && (
             <div data-testid="hrv-result">
-              <div className="grid grid-cols-2 divide-x divide-y divide-line sm:grid-cols-4 sm:divide-y-0">
-                <StatTile label={t('hrv.result.rmssd')} value={result.rmssd.value == null ? '—' : formatNumber(result.rmssd.value, locale, 0)} unit="ms" emphasis />
-                <StatTile label={t('hrv.result.hr')} value={result.meanHr == null ? '—' : String(result.meanHr)} unit="bpm" />
-                <StatTile label={t('hrv.result.analysed')} value={String(result.analysisSeconds)} unit="s" />
-                <StatTile label={t('hrv.result.artifacts')} value={formatNumber(result.artifactPct, locale, 1)} unit="%" />
+              {/* Muster «Recovery» der Vorlage: ein Wert groß, leiser grüner Verlauf; Nebenwerte als Zeilen. */}
+              <div className="relative isolate px-5 pt-4 pb-12">
+                <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[62%]"><KydonCurve type="focus" /></div>
+                <p className="text-[14px] text-ink-secondary">{t('hrv.result.rmssd')}</p>
+                <p className="readout text-[52px] leading-none font-semibold text-ink">
+                  {result.rmssd.value == null ? '—' : formatNumber(result.rmssd.value, locale, 0)} <span className="text-[16px] font-normal text-ink-secondary">ms</span>
+                </p>
               </div>
+              <dl className="divide-y divide-line border-t border-line px-4">
+                {(
+                  [
+                    [t('hrv.result.hr'), result.meanHr == null ? '—' : String(result.meanHr), 'bpm'],
+                    [t('hrv.result.analysed'), String(result.analysisSeconds), 's'],
+                    [t('hrv.result.artifacts'), formatNumber(result.artifactPct, locale, 1), '%'],
+                  ] as const
+                ).map(([label, value, unit]) => (
+                  <div key={unit} className="flex min-h-11 items-baseline justify-between gap-3 py-2">
+                    <dt className="text-[14px] text-ink-secondary">{label}</dt>
+                    <dd className="readout text-[17px] font-semibold text-ink">
+                      {value} <span className="text-[12px] font-normal text-ink-secondary">{unit}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
               <div className="border-t border-line px-4 py-3">
                 <MetricMeta metric={result.rmssd} />
                 {failure === 'no_rr' ? (
@@ -291,14 +318,14 @@ export function HrvMeasureScreen() {
       )}
 
       <Panel className="mb-4" data-testid="hrv-straps">
-        <PanelHeader title={t('hrv.straps.title')} subtitle={t('hrv.straps.why')} />
+        <PanelHeader title={t('hrv.straps.title')} note={t('hrv.straps.why')} />
         <ul className="divide-y divide-line">
           {HEART_RATE_STRAPS.map((s) => (
             <li key={s.id} className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-2.5 text-[13px]" data-strap={s.id}>
               <span>
                 <span className="block">
                   {s.id === 'watch' ? t('hrv.straps.watch') : s.name}
-                  {s.recommended && <span className="ml-2 text-[10px] uppercase tracking-[0.14em] text-accent-text">{t('hrv.straps.recommended')}</span>}
+                  {s.recommended && <span className="ml-2 text-[11px] text-accent-text">{t('hrv.straps.recommended')}</span>}
                 </span>
                 <span className="block text-[11px] text-ink-muted">{t(`hrv.strapNote.${s.note}`)}</span>
               </span>

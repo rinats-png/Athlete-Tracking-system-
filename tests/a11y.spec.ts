@@ -13,7 +13,7 @@ import { openDemo } from './helpers'
  * benutzt die App nicht.
  */
 
-const ROUTES = ['/', '/tests', '/verlauf', '/profil', '/analyse']
+const ROUTES = ['/', '/tests', '/verlauf', '/profil', '/analyse', '/suche?q=kraft']
 
 test.describe('Bedienbar ohne Zeigegerät', () => {
   for (const route of ROUTES) {

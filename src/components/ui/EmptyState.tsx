@@ -6,6 +6,9 @@ import { cn } from '@/lib/utils'
  * Bewusst als eigene Komponente: ein Diagnostikwerkzeug ist am Anfang immer
  * leer, und ein leeres Radar wäre kein Fehler, sondern nur unverständlich.
  * Der Leerzustand sagt deshalb, was zu tun ist, statt eine Null zu zeichnen.
+ *
+ * `heading="h2"`, wenn die Seite schon eine eigene Hauptüberschrift trägt
+ * (ScreenHeader, Kioskkopf): je Seite genau eine H1 (R7, Bildschirmleser).
  */
 export function EmptyState({
   title,
@@ -13,12 +16,14 @@ export function EmptyState({
   action,
   secondary,
   className,
+  heading: Heading = 'h1',
 }: {
   title: string
   body: string
   action?: React.ReactNode
   secondary?: React.ReactNode
   className?: string
+  heading?: 'h1' | 'h2'
 }) {
   return (
     <div
@@ -39,7 +44,7 @@ export function EmptyState({
       >
         <span className="size-2.5 rounded-pill bg-accent" />
       </span>
-      <h1 className="font-display text-[26px] leading-tight font-bold sm:text-[32px]">{title}</h1>
+      <Heading className="font-display text-[26px] leading-tight font-semibold sm:text-[32px]">{title}</Heading>
       <p className="mx-auto mt-3 max-w-[38ch] text-[14px] leading-relaxed text-ink-secondary">
         {body}
       </p>

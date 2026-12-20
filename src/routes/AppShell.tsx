@@ -1,8 +1,8 @@
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { AppHeader } from '@/features/dashboard/AppHeader'
-import { BottomNav, dockItemsFor, navItemsFor, navKeyForPath, pathForNavKey } from '@/features/dashboard/BottomNav'
-import { DataLoadNotice } from '@/features/dashboard/DataLoadNotice'
-import { ActionOrb } from '@/components/signature/ActionOrb'
+import { BottomNav, dockItemsFor, dockKeyForPath, navItemsFor, navKeyForPath, pathForNavKey } from '@/features/dashboard/BottomNav'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { loadExtra } from '@/i18n'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { useTranslation } from 'react-i18next'
 import { useOverdueNotice } from '@/features/shared/useOverdueNotice'
@@ -10,7 +10,30 @@ import { usePageTracking } from '@/features/shared/usePageTracking'
 import { AnalyticsConsentStrip } from '@/features/shared/AnalyticsConsent'
 import { AdminBar } from '@/features/admin/AdminLink'
 import { usePushDueSync } from '@/features/push/usePushDueSync'
+import { useTrainingReminders } from '@/features/push/useTrainingReminders'
+import { useCalendarFeedRefresh } from '@/features/plan/useCalendarFeedRefresh'
 import { WhatsNewDialog } from '@/features/whatsNew/WhatsNewDialog'
+import { useAutoSync } from '@/features/shared/useAutoSync'
+import { SyncAttentionNotice } from '@/features/shared/SyncAttentionNotice'
+import { useActiveWorkout } from '@/lib/activeWorkout'
+import { useQuickTimer, useQuickTimerOpen } from '@/lib/quickTimer'
+import { useForgottenWorkout } from '@/features/workout/useForgottenWorkout'
+import { onAutoSavedChange, readAutoSaved } from '@/lib/workoutPrefs'
+
+// Nur nachgeladen, wenn beim Laden etwas zu melden war — das Startpaket
+// bleibt so unter seiner Grenze (tests/loading.spec.ts).
+const DataLoadNotice = lazy(() =>
+  Promise.all([import('@/features/dashboard/DataLoadNotice'), loadExtra()]).then(([m]) => ({ default: m.DataLoadNotice })),
+)
+
+// «Training läuft»: nur nachgeladen, wenn eine Einheit läuft.
+const ActiveWorkoutBar = lazy(() => Promise.all([import('@/features/workout/ActiveWorkoutBar'), loadExtra()]).then(([m]) => m))
+
+// Vergessene Einheit gesichert (3-h-Regel): nur nachgeladen, wenn es etwas zu melden gibt.
+const ForgottenNotice = lazy(() => Promise.all([import('@/features/workout/ForgottenNotice'), loadExtra()]).then(([m]) => m))
+
+// Timer für überall: nur nachgeladen, wenn er läuft oder geöffnet wird.
+const QuickTimerPanel = lazy(() => Promise.all([import('@/features/workout/QuickTimerPanel'), loadExtra()]).then(([m]) => m))
 
 /**
  * App-Hülle: Kopfzeile, Inhalt, Navigationsleiste.
@@ -27,12 +50,23 @@ export function AppShell() {
   const { pathname } = useLocation()
   useOverdueNotice()
   usePushDueSync()
+  useTrainingReminders()
+  useCalendarFeedRefresh()
+  const syncAttention = useAutoSync()
   usePageTracking(pathname)
-  const { mode, storageBlocked, storageReadOnly, role } = useAppData()
+  const { mode, storageBlocked, role, loadReport } = useAppData()
+  const workout = useActiveWorkout()
+  useForgottenWorkout()
+  const [autoSaved, setAutoSaved] = useState(() => readAutoSaved() != null)
+  useEffect(() => onAutoSavedChange(() => setAutoSaved(readAutoSaved() != null)), [])
+  const timer = useQuickTimer()
+  const [timerOpen, setTimerOpen] = useQuickTimerOpen()
+  // Auf dem eigenen Bildschirm der Einheit (und in der Zusammenfassung) braucht es die Leiste nicht.
+  const showWorkout = workout != null && !pathname.startsWith(workout.path.split('?')[0]) && pathname !== '/plan/fertig'
   const items = navItemsFor(role)
   const active = navKeyForPath(pathname, role)
   const dock = dockItemsFor(role)
-  const dockActive = navKeyForPath(pathname, role, dock)
+  const dockActive = dockKeyForPath(pathname, dock)
   // Der Kiosk-Modus ist ein eigener Raum: keine Kopfzeile, keine Leiste, kein Fächer.
   const kiosk = pathname.startsWith('/trainer/kiosk')
   if (kiosk) {
@@ -69,29 +103,43 @@ export function AppShell() {
           // Seitliche sichere Bereiche: im Querformat liegen sonst die ersten
           // Zeichen jeder Zeile unter der abgerundeten Ecke.
           'mx-auto w-full max-w-6xl flex-1 py-5 ' +
-          'pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] ' +
+          'pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] ' +
           'sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] ' +
           'pb-[calc(var(--bottom-nav-h)+env(safe-area-inset-bottom)+1.5rem)] lg:pb-8'
         }
       >
         {storageBlocked && (
-          <p role="alert" data-testid="storage-blocked" className="mb-4 border-l-2 border-critical bg-critical/10 px-3 py-2 text-[13px] text-ink-secondary">
+          <p className="mb-4 border-l-2 border-critical bg-critical/10 px-3 py-2 text-[13px] text-ink-secondary">
             {t('storage.blocked')}
           </p>
         )}
-        {storageReadOnly && (
-          <p role="alert" data-testid="storage-readonly" className="mb-4 border-l-2 border-critical bg-critical/10 px-3 py-2 text-[13px] text-ink-secondary">
-            {t('storage.readOnly')}
-          </p>
+        {(loadReport.migratedFrom != null || loadReport.fromNewerVersion || loadReport.rejected.length > 0) && (
+          <Suspense fallback={null}>
+            <DataLoadNotice />
+          </Suspense>
         )}
-        <DataLoadNotice />
+        <SyncAttentionNotice attention={syncAttention} />
         <AdminBar />
         <AnalyticsConsentStrip />
+        {autoSaved && (
+          <Suspense fallback={null}>
+            <ForgottenNotice />
+          </Suspense>
+        )}
         <Outlet />
+        {showWorkout && (
+          <Suspense fallback={null}>
+            <ActiveWorkoutBar workout={workout} />
+          </Suspense>
+        )}
       </main>
 
       <WhatsNewDialog />
-      <ActionOrb />
+      {(timer || timerOpen) && (
+        <Suspense fallback={null}>
+          <QuickTimerPanel timer={timer} open={timerOpen} onOpen={() => setTimerOpen(true)} onClose={() => setTimerOpen(false)} />
+        </Suspense>
+      )}
       <BottomNav active={dockActive} items={dock} onNavigate={(key) => navigate(pathForNavKey(key))} />
     </div>
   )

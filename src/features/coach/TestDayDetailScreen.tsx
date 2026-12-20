@@ -72,7 +72,7 @@ export function TestDayDetailScreen() {
 
       {/* --- Laufplan ------------------------------------------------- */}
       <Panel className="mb-4">
-        <PanelHeader title={t('testDay.plan')} subtitle={t('testDay.planHint')} />
+        <PanelHeader title={t('testDay.plan')} note={t('testDay.planHint')} />
         <div className="overflow-x-auto">
           <table className="w-full min-w-[520px] border-collapse text-[13px]">
             <thead>
@@ -120,7 +120,7 @@ export function TestDayDetailScreen() {
 
       {/* --- Bedingungen des Tages ------------------------------------- */}
       <Panel className="mb-4 no-print">
-        <PanelHeader title={t('testDay.conditions')} subtitle={t('testDay.conditionsHint')} />
+        <PanelHeader title={t('testDay.conditions')} note={t('testDay.conditionsHint')} />
         <div className="grid gap-3 px-4 py-3 sm:grid-cols-3">
           <label className="text-[13px]">
             <span className="label-tag">{t('testDay.surface')}</span>
@@ -173,14 +173,15 @@ export function TestDayDetailScreen() {
 
       {/* --- Stationen mit Fortschritt --------------------------------- */}
       <Panel className="mb-4 no-print">
-        <PanelHeader title={t('testDay.stations')} subtitle={t('testDay.sheetsHint')} />
+        <PanelHeader title={t('testDay.stations')} note={t('testDay.sheetsHint')} />
         <ul className="divide-y divide-line">
           {plan.stations.map((station) => {
             const state = progress.find((p) => p.slug === station.slug)
             const done = state != null && state.planned > 0 && state.measured === state.planned
             return (
-              <li key={station.slug} className="flex items-center justify-between gap-3 px-4 py-3">
-                <div>
+              <li key={station.slug} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+                {/* Auf dem Telefon rutschen die Knöpfe unter den Namen, statt die Zeile zu sprengen. */}
+                <div className="min-w-0 flex-1 basis-48">
                   <p className="text-[14px] font-medium">
                     <span className="readout mr-2">{station.number}</span>
                     {pick(getTest(station.slug)?.name, locale) ?? station.slug}
@@ -287,10 +288,10 @@ function StationSheet({
 
   return (
     <section className="break-after-page px-2 py-4">
-      <p className="readout text-[10px] tracking-[0.2em] uppercase">
+      <p className="readout text-[11px] font-medium">
         {day.title || t('testDay.title')} · {day.plannedOn}
       </p>
-      <h2 className="font-display mt-1 text-[22px] font-bold">
+      <h2 className="font-display mt-1 text-[22px] font-semibold">
         {t('testDay.sheetTitle', { n: number, test: pick(test.name, locale) })}
       </h2>
       <p className="mt-1 text-[12px]">{pick(test.equipment, locale)}</p>
@@ -308,7 +309,7 @@ function StationSheet({
 
       <table className="mt-4 w-full border-collapse text-[12px]">
         <thead>
-          <tr className="border-b border-black/60 text-left">
+          <tr className="border-b border-current/60 text-left">
             <th className="py-1.5 pr-2">{t('testDay.participants')}</th>
             <th className="w-32 py-1.5 pr-2">
               {t('testDay.sheetValue')} ({test.primaryUnit})
@@ -318,7 +319,7 @@ function StationSheet({
         </thead>
         <tbody>
           {names.map((name, i) => (
-            <tr key={i} className="border-b border-black/20">
+            <tr key={i} className="border-b border-current/20">
               <td className="py-3 pr-2">{name}</td>
               <td className="py-3 pr-2" />
               <td className="py-3" />

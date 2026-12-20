@@ -138,7 +138,7 @@ export function YearReviewScreen() {
       )}
 
       <div className="grid gap-4 md:grid-cols-2">
-        <Panel ticked>
+        <Panel>
           <PanelHeader title={t('year.numbers')} />
           <dl className="space-y-1 px-4 py-4 text-[14px]">
             <Row label={t('year.results')} value={String(review.results)} />
@@ -153,7 +153,7 @@ export function YearReviewScreen() {
         </Panel>
 
         <Panel>
-          <PanelHeader title={t('year.development')} subtitle={t('year.developmentHint')} />
+          <PanelHeader title={t('year.development')} note={t('year.developmentHint')} />
           <div className="px-4 py-4 text-[14px] leading-relaxed">
             {review.biggestGain ? (
               <p className="text-good">
@@ -180,6 +180,14 @@ export function YearReviewScreen() {
                 })}
               </p>
             )}
+            {/* Ohne bekannten Messfehler kein Urteil (Regel 7) — gesagt, nicht verschwiegen. */}
+            {review.changes.some((c) => c.proven === null) && (
+              <p className="mt-2 text-[13px] text-ink-muted" data-testid="year-no-verdict">
+                {t('year.noVerdict', {
+                  count: review.changes.filter((c) => c.proven === null).length,
+                })}
+              </p>
+            )}
           </div>
         </Panel>
       </div>
@@ -191,7 +199,7 @@ export function YearReviewScreen() {
             ref={canvasRef}
             width={CARD_WIDTH}
             height={CARD_HEIGHT}
-            className="max-w-full border border-line"
+            className="max-w-full rounded-[var(--radius-md)] border border-line"
             aria-label={t('year.cardAlt')}
           />
           <Button variant="outline" size="sm" className="mt-3" onClick={download}>

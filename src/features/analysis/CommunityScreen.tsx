@@ -16,7 +16,7 @@ export function CommunityScreen() {
     <>
       <ScreenHeader eyebrow={t('community.eyebrow')} title={t('community.title')} intro={t('community.body')} />
       <div className="grid gap-4 lg:grid-cols-2">
-        <Panel ticked>
+        <Panel>
           <PanelHeader title={t('community.status')} />
           <div className="flex gap-3 px-4 py-4">
             <Users size={22} className="shrink-0 text-ink-muted" aria-hidden />

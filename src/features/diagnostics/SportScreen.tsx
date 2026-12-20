@@ -162,8 +162,11 @@ export function SportScreen() {
         </Panel>
 
         <Panel>
-          <PanelHeader title={t('sport.profileTitle', { sport: pick(sport.name, locale) })} subtitle={t('overview.profileHint')} />
-          <RadarProfile axes={axes} mode="population" locale={locale} disciplineWeights={sport.dimensionWeights} disciplineLabel={pick(sport.name, locale)} />
+          <PanelHeader title={t('sport.profileTitle', { sport: pick(sport.name, locale) })} note={t('overview.profileHint')} />
+          {/* Datenfarbe (Reihe 1) statt Aktionsfarbe. */}
+          <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
+            <RadarProfile axes={axes} mode="population" locale={locale} disciplineWeights={sport.dimensionWeights} disciplineLabel={pick(sport.name, locale)} />
+          </div>
         </Panel>
       </div>
 

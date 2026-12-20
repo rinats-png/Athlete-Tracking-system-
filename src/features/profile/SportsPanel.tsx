@@ -41,7 +41,7 @@ export function SportsPanel() {
 
   return (
     <Panel>
-      <PanelHeader title={t('profile.sports')} subtitle={t('profile.sportsHint')} />
+      <PanelHeader title={t('profile.sports')} note={t('profile.sportsHint')} />
       <div className="space-y-4 px-4 py-4">
         <div>
           <span className="label-tag">{t('profile.mainSport')}</span>
@@ -66,7 +66,7 @@ export function SportsPanel() {
           ) : (
             <ul className="mt-1 flex flex-wrap gap-2">
               {additional.map((d) => (
-                <li key={d.id} className="flex items-center gap-1 border border-line pl-3 text-[13px]">
+                <li key={d.id} className="flex items-center gap-1 rounded-pill border border-glass-border bg-glass-strong pl-3 text-[13px]">
                   <Link to={`/sport/${d.id}`} className="inline-flex min-h-11 min-w-11 items-center hover:underline">{pick(d.name, locale)}</Link>
                   <button type="button" aria-label={`${t('profile.remove')}: ${pick(d.name, locale)}`} onClick={() => toggleAdditional(d.id)} className="ml-1 flex size-11 items-center justify-center text-ink-muted hover:text-ink">
                     <X size={12} aria-hidden />

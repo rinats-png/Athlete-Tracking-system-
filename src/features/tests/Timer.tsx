@@ -122,7 +122,7 @@ export function Timer({ seconds }: { seconds: number }) {
         <output
           aria-live="polite"
           className={
-            'readout absolute inset-0 flex items-center justify-center text-[46px] leading-none font-bold tabular-nums ' +
+            'readout absolute inset-0 flex items-center justify-center text-[46px] leading-none font-semibold tabular-nums ' +
             (done ? 'text-accent-text' : '')
           }
         >

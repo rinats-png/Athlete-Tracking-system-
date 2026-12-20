@@ -1,10 +1,9 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ChevronRight } from 'lucide-react'
-import { Panel, PanelHeader } from '@/components/ui/Panel'
+import { Row, RowGroup } from '@/components/ui/Row'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useAppData } from '@/lib/store/AppDataProvider'
+import { planEnabled } from '@/domain/planMode'
 import { navPick, navSoundEnabled, primeNavSound, setNavSoundEnabled } from '@/lib/navSound'
 
 /**
@@ -14,10 +13,13 @@ import { navPick, navSoundEnabled, primeNavSound, setNavSoundEnabled } from '@/l
  * dieselbe Adresse wie vorher. Für Trainer stehen die Messbereiche mit
  * dabei, weil dort der Testkatalog nicht mehr in der Leiste liegt.
  */
-const GROUPS: { key: string; items: { key: string; to: string }[] }[] = [
+/** `label`: vorhandener Navigationsname, wo die Seite früher in der Leiste stand. */
+type MoreItem = { key: string; to: string; label?: string; coach?: boolean; plan?: boolean }
+const GROUPS: { key: string; items: MoreItem[] }[] = [
   {
     key: 'measure',
     items: [
+      { key: 'testday', to: '/trainer/testtag', label: 'nav.short.coachTest', coach: true },
       { key: 'catalog', to: '/tests' },
       { key: 'diagnostics', to: '/diagnostik' },
       { key: 'observation', to: '/beobachtung' },
@@ -40,12 +42,23 @@ const GROUPS: { key: string; items: { key: string; to: string }[] }[] = [
   {
     key: 'between',
     items: [
+      { key: 'plan', to: '/plan', label: 'nav.short.athletePlan', plan: true },
       { key: 'diary', to: '/tagebuch' },
       { key: 'training', to: '/training' },
       { key: 'load', to: '/belastung' },
       { key: 'cockpit', to: '/cockpit' },
       { key: 'fuel', to: '/fuel' },
       { key: 'hrv', to: '/hrv-messung' },
+      { key: 'health', to: '/gesundheit', label: 'nav.short.dockHealth' },
+      { key: 'peakweek', to: '/peakweek', label: 'nav.short.dockPeakWeek' },
+    ],
+  },
+  {
+    key: 'team',
+    items: [
+      { key: 'athletes', to: '/trainer', label: 'nav.short.coachAthletes', coach: true },
+      { key: 'coachTeam', to: '/trainer/team', label: 'nav.short.coachTeam', coach: true },
+      { key: 'shares', to: '/freigaben', label: 'nav.short.dockShares' },
     ],
   },
   {
@@ -71,24 +84,18 @@ export function MoreScreen() {
         <SettingsPanel />
         {GROUPS.map((group) => {
           // Der Messbereich ist für Trainer hier, für Athleten liegt er in der Leiste.
+          // Seit dem Dock mit fünf Positionen stehen die Messbereiche für
+          // alle Rollen hier (vorher nur für Trainer, Athleten hatten «Test»
+          // in der Leiste).
           const items = group.items
-            .filter(() => group.key !== 'measure' || role === 'coach')
             .filter((i) => i.key !== 'weeklyReport' || role === 'coach')
+            .filter((i) => !i.coach || role === 'coach')
+            .filter((i) => !i.plan || planEnabled())
           if (items.length === 0) return null
           return (
-            <Panel key={group.key} data-testid={`more-${group.key}`}>
-              <PanelHeader title={t(`more.group.${group.key}`)} />
-              <ul className="px-2 pb-2">
-                {items.map((item) => (
-                  <li key={item.key}>
-                    <Link to={item.to} className="flex min-h-12 items-center gap-3 rounded-md px-2 text-[14px] hover:bg-surface-sunken">
-                      <span className="flex-1">{t(`more.item.${item.key}`)}</span>
-                      <ChevronRight size={16} aria-hidden className="text-ink-muted" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </Panel>
+            <RowGroup key={group.key} testId={`more-${group.key}`} title={group.key === 'team' ? t('nav.short.coachTeam') : t(`more.group.${group.key}`)}>
+              {items.map((item) => <Row key={item.key} to={item.to} title={t(item.label ?? `more.item.${item.key}`)} />)}
+            </RowGroup>
           )
         })}
       </div>
@@ -101,12 +108,11 @@ function SettingsPanel() {
   const { t } = useTranslation()
   const [sound, setSound] = useState(navSoundEnabled)
   return (
-    <Panel data-testid="more-settings">
-      <PanelHeader title={t('more.settings.title')} />
-      <label className="flex min-h-12 items-center gap-3 px-4 pb-3 text-[14px]">
+    <RowGroup testId="more-settings" title={t('more.settings.title')}>
+      <label className="flex min-h-14 items-center gap-3 py-3 text-[16px]">
         <span className="flex-1">
           {t('more.settings.navSound')}
-          <span className="block text-[12px] text-ink-muted">{t('more.settings.navSoundHint')}</span>
+          <span className="block text-[13px] text-ink-secondary">{t('more.settings.navSoundHint')}</span>
         </span>
         <input
           type="checkbox"
@@ -124,6 +130,6 @@ function SettingsPanel() {
           className="size-5 accent-[var(--accent)]"
         />
       </label>
-    </Panel>
+    </RowGroup>
   )
 }

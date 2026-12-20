@@ -97,6 +97,11 @@ test.describe('VDOT und Prognosen', () => {
     expect(raceOutlook(half.high + 60, half)).toBe('safe')
     expect(raceOutlook(Math.round((half.low + half.high) / 2), half)).toBe('realistic')
   })
+  test('Prognose: Riegel mit Exponent der Gruppe (Frauen 1,08283)', () => {
+    const acts = [act(shiftDay(TODAY, -10), { km: 10, min: 45 })]
+    const half = predictions(acts, TODAY, 1.08283)!.list.find((x) => x.key === 'half')!
+    expect(half.riegelTime).toBe(Math.round(2700 * Math.pow(21097.5 / 10000, 1.08283)))
+  })
   test('Lockerbereich: schnelles Ende schneller als langsames, beide langsamer als 10-km-Tempo', () => {
     const fast = paceAtVo2Fraction(50, 0.7)
     const slow = paceAtVo2Fraction(50, 0.62)

@@ -1,0 +1,56 @@
+[
+ {
+  "path": "/",
+  "theme": "light",
+  "backdropBlurElements": 12,
+  "frames": 182,
+  "avgMs": 16.5,
+  "p95Ms": 16.8,
+  "over50ms": 0
+ },
+ {
+  "path": "/woche",
+  "theme": "light",
+  "backdropBlurElements": 11,
+  "frames": 182,
+  "avgMs": 16.5,
+  "p95Ms": 16.7,
+  "over50ms": 0
+ },
+ {
+  "path": "/ernaehrung",
+  "theme": "light",
+  "backdropBlurElements": 12,
+  "frames": 182,
+  "avgMs": 16.6,
+  "p95Ms": 16.8,
+  "over50ms": 0
+ },
+ {
+  "path": "/",
+  "theme": "dark",
+  "backdropBlurElements": 12,
+  "frames": 182,
+  "avgMs": 16.5,
+  "p95Ms": 16.8,
+  "over50ms": 0
+ },
+ {
+  "path": "/woche",
+  "theme": "dark",
+  "backdropBlurElements": 11,
+  "frames": 182,
+  "avgMs": 16.6,
+  "p95Ms": 16.8,
+  "over50ms": 0
+ },
+ {
+  "path": "/ernaehrung",
+  "theme": "dark",
+  "backdropBlurElements": 12,
+  "frames": 182,
+  "avgMs": 16.6,
+  "p95Ms": 16.7,
+  "over50ms": 0
+ }
+]

@@ -6,6 +6,31 @@
 
 **Für alle Übungen gilt:** ein Athlet führt die Übung sauber aus. Bei dynamischen Übungen 2–3 Phasen als Mehrfachbelichtung, bei statischen eine Haltung. Das Gerät ist realistisch, schwarz oder anthrazit, ohne Logos. Keine Zahlen, keine Technikhinweise, keine Beschriftung. Wechselnde Athleten (männlich und weiblich) sind erwünscht.
 
+## Freigestellte Vorschaubilder (R7, Dezember 2026)
+
+Neben den Bewegungssequenzen (`U_<key>.jpg`, für ausführliche Anleitungen) gibt es einen zweiten Pfad für
+kleine Vorschaubilder: **ein** Athlet, **eine** Phase, freigestellt (transparent), natürliche Haut, gleiches
+Licht und gleiche Kleidung für alle Motive, Gerät vollständig, keine Partikel, keine Mehrfachbelichtung.
+
+- Dateien: `public/uebungen/<schlüssel>-<80|128|184|276>.webp` (quadratisch, Alpha), erzeugt mit
+  `python3 design/redesign/r7/freisteller.py <png> <schlüssel> [zielordner]` aus einer transparenten PNG.
+- **Schlüssel (R8):** eine Auflösung für alle 128 Datenbankübungen — `exerciseImageKey` in
+  `src/data/exerciseImages.ts`: mit alter Zuordnung (`legacyExerciseMap.ts`) der alte Schlüssel
+  (`back_squat`), sonst die Datenbankkennung (`EX_STR_ACC_021_GOBLET_SQUAT`). Keine Doppeldateien.
+- Freischalten: Schlüssel in `EXERCISE_CUTOUT_KEYS` eintragen; der Prüffall `tests/exerciseImages.spec.ts`
+  verlangt alle vier Breiten, keine verwaisten Dateien und einen gültigen Schlüssel.
+- Anzeige: Übersichten und Vorschaubilder über `exerciseThumbUrl` (Freisteller, sonst neutrales Ersatzbild
+  `/bilder/kydon-neutral.svg`, klein `kydon-neutral-klein.svg`), Tests über `testThumbImage`
+  (`src/data/testImages.ts`), Karten über `CoverImage`; ausführliche Anleitungen weiter `exerciseImageUrl`
+  (Sequenz). `pictureProps` liefert das srcset je Anzeigegröße (40/44/48/64/92 px). Auf Fotos keine Filter,
+  keine Invertierung, keine Mischmodi.
+- Stand (R10, 20.12.): **125 Freisteller** von 128 Datenbankübungen (R8/R9: 64, R10: 61). Zurückgestellt,
+  weil das Modell sie wiederholt fachlich falsch zeigte, und darum beim neutralen Ersatzbild:
+  Pendlay-Rudern, Copenhagen-Adduktion, Einbeiniger Hop (Empfehlung: Foto oder Schemazeichnung). Originale
+  `design/redesign/r{9,10}/originale/` (R8-Piloten `r8/piloten/`), Prompts `r{9,10}/prompts.json`, Kosten,
+  Ausschuss und Sichtprüfung `r{9,10}/kostenprotokoll.md`, Kontaktbögen `r10/kontakt/`. Prüffall
+  «R10.5 Bildzuordnung» prüft alle 128 einzeln. **Die fachliche Freigabe aller Motive steht aus.**
+
 ## Beine (13)
 
 | Übung (Dateiname) | Was auf dem Bild zu sehen sein soll |

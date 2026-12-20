@@ -113,7 +113,7 @@ export function PlanPreviewScreen() {
               const rule = TRAINING_RULES.find((r) => r.id === s.ruleId)!
               return (
                 <li key={s.id} className="border-t border-line px-4 py-3 first:border-t-0" data-testid={`plan-session-${s.day}`}>
-                  <p className="font-display text-[15px] font-bold">
+                  <p className="font-display text-[15px] font-semibold">
                     {t('plan.session.line', { day: t(`plan.day.${s.day}`), intent: t(`plan.intent.${s.primaryIntent}`) })}
                   </p>
                   <p className="text-[12px] text-ink-secondary">{t(`plan.rules.${rule.id}.title`)}</p>
@@ -198,7 +198,7 @@ export function PlanPreviewScreen() {
               saveTrainingBlock(adoptBlock(plan, { id: newId(), family, disciplineId: profile.disciplineId, phase, startDay: now.slice(0, 10), now }))
               navigate('/plan/block')
             }}
-            className="min-h-11 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink disabled:opacity-45"
+            className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45"
           >
             {t('plan.adopt.button')}
           </button>

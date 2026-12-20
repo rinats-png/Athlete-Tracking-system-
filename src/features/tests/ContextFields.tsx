@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { ValidatedContext } from '@/lib/store/schema'
+import { DecimalInput } from '@/components/ui/DecimalInput'
 
 /**
  * Bedingungen der Messung (§27).
@@ -63,24 +64,17 @@ export function ContextFields({
               maxLength={60}
               placeholder={t('context.surfacePlaceholder')}
               onChange={(e) => onChange({ surface: e.target.value })}
-              className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+              className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
             />
           </label>
 
           <div className="grid grid-cols-2 gap-3">
             <label className="block">
               <span className="label-tag">{t('context.temperature')}</span>
-              <input
-                type="number"
-                inputMode="decimal"
-                min={-30}
-                max={55}
-                step={1}
-                value={value.temperatureC ?? ''}
-                onChange={(e) =>
-                  onChange({ temperatureC: e.target.value === '' ? null : Number(e.target.value) })
-                }
-                className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+              <DecimalInput
+                value={value.temperatureC}
+                onValue={(x) => onChange({ temperatureC: x == null ? null : Math.min(55, Math.max(-30, x)) })}
+                className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
               />
             </label>
             <label className="block">
@@ -89,7 +83,7 @@ export function ContextFields({
                 type="time"
                 value={value.timeOfDay ?? ''}
                 onChange={(e) => onChange({ timeOfDay: e.target.value || null })}
-                className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+                className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
               />
             </label>
           </div>
@@ -102,7 +96,7 @@ export function ContextFields({
               maxLength={80}
               placeholder={t('context.equipmentPlaceholder')}
               onChange={(e) => onChange({ equipment: e.target.value })}
-              className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+              className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
             />
           </label>
 
@@ -114,7 +108,7 @@ export function ContextFields({
               maxLength={60}
               placeholder={t('context.trainingStatusPlaceholder')}
               onChange={(e) => onChange({ trainingStatus: e.target.value })}
-              className="mt-1.5 h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+              className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
             />
           </label>
         </div>

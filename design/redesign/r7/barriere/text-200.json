@@ -1,0 +1,85 @@
+[
+ {
+  "path": "/",
+  "overflow": 0,
+  "clipped": [
+   "a «Zum Inhalt springen»",
+   "span «Energie 4 · Muskelkater 2 · St»",
+   "span «Heute»",
+   "span «Leistung»",
+   "span «Fuel»",
+   "span «Profil»"
+  ]
+ },
+ {
+  "path": "/woche",
+  "overflow": 0,
+  "clipped": [
+   "a «Zum Inhalt springen»",
+   "span «Heute»",
+   "span «Leistung»",
+   "span «Fuel»",
+   "span «Profil»"
+  ]
+ },
+ {
+  "path": "/ernaehrung",
+  "overflow": 0,
+  "clipped": [
+   "a «Zum Inhalt springen»",
+   "p «Haferflocken (zart)Kern»",
+   "p «Reis, Basmati (roh)Kern»",
+   "p «Hähnchenbrust (roh)Kern»",
+   "p «Ei, Größe M (ca. 58 g) – pro 1»",
+   "span «Heute»",
+   "span «Leistung»",
+   "span «Fuel»",
+   "span «Profil»"
+  ]
+ },
+ {
+  "path": "/training",
+  "overflow": 0,
+  "clipped": [
+   "a «Zum Inhalt springen»",
+   "p «Kniebeuge (Langhantel)»",
+   "p «Rumänisches Kreuzheben»",
+   "p «Bankdrücken (Langhantel)»",
+   "p «Schulterdrücken (Langhantel)»",
+   "p «Kreuzheben konventionell»",
+   "span «Schultern»",
+   "span «Heute»",
+   "span «Leistung»",
+   "span «Fuel»",
+   "span «Profil»"
+  ]
+ },
+ {
+  "path": "/diagnostik",
+  "overflow": 0,
+  "clipped": [
+   "a «Zum Inhalt springen»",
+   "span «Heute»",
+   "span «Leistung»",
+   "span «Fuel»",
+   "span «Profil»"
+  ]
+ },
+ {
+  "path": "/profil",
+  "overflow": 0,
+  "clipped": [
+   "a «Zum Inhalt springen»",
+   "span «Mondstein (hell)»",
+   "span «Mondlicht (dunkel)»",
+   "span «System»",
+   "span «Sprache»",
+   "span «Importieren»",
+   "span «Notizen»",
+   "span «Heute»",
+   "span «Leistung»",
+   "span «Fuel»",
+   "span «Profil»"
+  ]
+ }
+]

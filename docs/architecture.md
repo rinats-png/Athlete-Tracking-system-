@@ -32,9 +32,14 @@ die Regeln. Wer eine davon brechen müsste, hält an und fragt (Abschnitt 21).
 
 Drei Grundentscheidungen tragen alles Weitere:
 
-1. **Lokal zuerst.** Die App ist ohne Konto und ohne Netz vollständig
-   benutzbar. Das Gerät hält den maßgeblichen Stand; der Server ist Sicherung,
-   Abgleich zwischen Geräten und Zusammenarbeit im Team.
+1. **Konto Pflicht, Gerät zuerst.** Ohne Konto kommt niemand in die App
+   (seit 13.10.2026). Gemessen und gespeichert wird trotzdem zuerst auf dem
+   Gerät — ist die Anmeldung einmal da, startet die App auch ohne Netz. Mit
+   dem Konto gleicht das Gerät automatisch ab (`useAutoSync`); der Server ist
+   Sicherung, Abgleich zwischen Geräten und Zusammenarbeit im Team. Im Profil
+   lässt sich der Abgleich ausschalten, mit einem Fenster, das die Folgen
+   nennt. Die Demo gleicht nie ab, die Gesundheitsschicht hat ihren eigenen,
+   verschlüsselten Weg.
 2. **Fachlogik ist rein.** Alles, was rechnet (Einordnung, Messfehler, Score,
    Berechtigungen), liegt in `src/domain` als Funktion ohne React und ohne I/O —
    deshalb in Playwright ohne Browser prüfbar.
@@ -202,7 +207,7 @@ Gemeinsamer Code: `_shared/stripe.ts` (ohne SDK, rein und prüfbar),
 | Referenzen | `data/referenceModel.ts`, `references*.ts` | Methode (mean_sd, Perzentile, Bänder …), Qualität A–D, Quelle {Studie, n}, Lückenliste |
 | Radar | `lib/scoring.ts` | Bestleistung oder Perzentil, Fenster 18 Monate |
 | Score | `domain/performanceScore.ts` | erst ab 3 Achsen mit Referenz |
-| Messfehler | `domain/change.ts` | typischer Fehler je Athlet und Test ab 4 Messungen; Schwelle 1,96·√2; Urteile besser / schlechter / Rauschen / unbekannt / erste |
+| Messfehler | `domain/change.ts` | typischer Fehler je Athlet und Test ab 4 Messungen; Schwelle 1,96·√2; Urteile besser / schlechter / Rauschen / unbekannt / erste. `judgeChange` ist das einzige Urteil: auch der Trend (`analytics.ts`, Veränderung entlang der Geraden über den Zeitraum) und der Trainernachweis (`coachProof.ts`) urteilen darüber; unbekannter Messfehler = «unklar», keine Ersatzschwelle |
 
 ## 9. Internationalisierung
 
@@ -259,7 +264,7 @@ Gemeinsamer Code: `_shared/stripe.ts` (ohne SDK, rein und prüfbar),
 | Eigene SVG-Diagramme | volle Kontrolle über Darstellung und Barrierefreiheit | mehr eigener Code |
 | Fachlogik ohne React | prüfbar ohne Browser, wiederverwendbar im Server | Disziplin beim Import |
 | Freischaltung nur per Webhook | kein Client kann sich selbst freischalten | kurze Verzögerung nach dem Kauf |
-| Sync nur auf Knopfdruck | der Nutzer sieht, wann Daten das Gerät verlassen; kein stiller Upload in der Halle | Abgleich kann vergessen werden |
+| Abgleich automatisch, abschaltbar (seit 13.10.2026; vorher nur auf Knopfdruck) | Trainer, zweites Gerät und Pläne brauchen einen aktuellen Stand; ein vergessener Abgleich war ein verlorener Verlauf | Daten verlassen das Gerät ohne eigenen Handgriff — die Datenschutzerklärung sagt es, das Profil zeigt beim Ausschalten die Folgen |
 | Löschen im Team nur durch den Inhaber | ein Trainer kann nicht versehentlich den Bestand des Vereins leeren | lokales Löschen eines Mitglieds wirkt nicht auf dem Server |
 | Nie mitten am Testtag sperren (14 Tage Frist) | eine Sperre in der Halle kostet Vertrauen mehr als ein nachgezahltes Abo | Grenze wird zeitweise überschritten |
 | Zählen im Server, nicht im Client | eine Zahl, die Geld auslöst, darf nicht manipulierbar sein | Zählstand braucht Netz; offline gilt der letzte bekannte |
@@ -295,6 +300,7 @@ ein zweiter gebaut.
 | Athleten zählen, Frist | SQL `my_coach_status()`; Anzeige `src/domain/upgrade.ts` |
 | Sperren in der Oberfläche | `<Gate feature=…>` (`src/features/billing/Gate.tsx`) |
 | Tests, Protokolle, Wertung | `src/data/testCatalog*.ts`, `testProcedure.ts` |
+| Suche über Sportarten, Tests, Einheiten, Pläne, Übungen | `src/domain/search.ts` (`searchAll`); Trainingsziele und ihre Zuordnung `src/data/searchFocus.ts`; Bildschirm `/suche` |
 | Referenzwerte und Quellen | `src/data/referenceModel.ts`, `references*.ts` |
 | Einordnung, Profil, Score | `src/lib/scoring.ts`, `src/domain/performanceScore.ts` |
 | Veränderung gegen Messfehler | `src/domain/change.ts` |
@@ -303,6 +309,9 @@ ein zweiter gebaut.
 | Texte der Inhalte (Testnamen …) | `{ de, en }` im Datenmodul + `src/i18n/content/<lang>.json` |
 | Gesundheitsdaten verschlüsseln | `src/lib/health/crypto.ts` |
 | Erinnerungen versenden | Edge Function `push` + Cron |
+| Termine eines Blocks (Datum, Uhrzeit, Verschiebung) und Erinnerungszeitpunkte | `src/domain/trainingBlock.ts` (`occurrences`), `src/domain/trainingReminder.ts`; Ortszeit → Zeitpunkt nur in `src/lib/trainingReminders.ts` |
+| Kalenderdatei des Plans (UID, SEQUENCE, Absagen, «Plan seit Export geändert») | `src/lib/export/ics.ts` (`buildPlanIcs`), `src/lib/export/icsSync.ts` (`planExport`); Merkzettel `src/lib/calendarExport.ts` (`kydon.calendar.export.v1`) |
+| Kalender-Abo (webcal): Schlüssel, Kalendertext hochladen, Auslieferung | `src/lib/supabase/calendarFeed.ts` (Text aus `buildPlanIcs`, gerechnet nur in der App); Edge Function `calendar-feed` liefert nur aus (docs/kalender-erinnerung.md) |
 | Farben, Flächen, Tiefe | `src/styles/theme.css` (Tokens) |
 | Vertrag einer abgeleiteten Kennzahl (Stichprobe, Konfidenz, Warnungen, Fassung) | `src/domain/metricContract.ts` → `buildMetric()` |
 | Hinweise (Regeln, Belege, Sperrfristen, Zustand) | `src/domain/insightEngine.ts` (`INSIGHT_RULES`); Zustand in `athlete.insightState` |
@@ -316,6 +325,15 @@ ein zweiter gebaut.
 | Rechtelage der Referenzquellen | Feld `license` in `referenceModel.ts`; offene Fälle `docs/referenzlizenzen.md` |
 | Verbindung zum Brustgurt (Bluetooth) | `src/lib/bluetooth/heartRate.ts` (Web Bluetooth; nativ später Capacitor-Plugin, docs/native-app.md) |
 | HRV-Rechnung (Paket lesen, Artefakte, RMSSD) | `src/domain/hrv.ts`; Gurtliste `src/data/heartRateStraps.ts` |
+| Anpassung eigener und berechneter Pläne (Grenzen, Kappung ohne Regel) | `src/domain/ownAdaptation.ts`; Übernahme/Rücknahme `src/domain/adaptation.ts`; eigene Grenzen am Block (`ownBounds`, ab Schema 48; Übernahme vom Gerät `src/lib/store/legacySettings.ts`) |
+| Planempfehlung nach dem Bewertungstor (KYDON-Coach), Pflichttests, Höchstalter | `src/domain/coachRecommend.ts`; Einstellungen `src/data/coachSettings.ts`; eingestelltes Höchstalter je Athlet im Bestand (`coachMaxAge`, ab Schema 48) |
+| Reaktionszeit am Bildschirm (Reizfolge, Auswertung, Geräteangabe) | `src/domain/reactionTime.ts`; Tests `src/data/testCatalogReaction.ts` |
+| Hantelweg aus Video (Scheibe finden, Kalman/RTS, Wiederholungen, m/s, Fehlerband, Freigabe) | `src/domain/barPath.ts`; Prüfstatus `src/data/barPathValidation.ts`; Videobilder lesen `src/lib/videoFrames.ts`; Bildschirm `src/features/motion/BarPathScreen.tsx` (docs/hantelweg-app.md) |
+| Training starten: Art, Blatt, Startweg je Einheit; Zielwerte (Pace, Watt, Split), Zielpace aus Test | `src/domain/trainingStart.ts`, `src/domain/targetPace.ts`; Ableitungsregel `src/data/paceRules.ts` |
+| Laufanalyse aus Video (Messkette, Fehlerband, was gezeigt wird) | `src/domain/gait.ts`, Signale `src/domain/gaitSignals.ts`, künstlicher Läufer `src/domain/gaitSynthetic.ts`; Video Bild für Bild `src/lib/videoPose.ts`; Referenz der Rechnung `bewegungsanalyse/` (Prüfstand) |
+| Vergessene Einheit (3-h-Regel, letzte Aktivität, Sicherung; Tagebuch mit RPE «nicht erfasst» ab Schema 48) | `src/domain/activeWorkout.ts`, `src/domain/forgottenWorkout.ts`; ausgelöst in `src/features/workout/useForgottenWorkout.ts`; Tagebuch-Einheit `saveWorkout(…, { rpeNotRecorded })` |
+| Gespeicherte Zusammenfassung einer Bewegungsanalyse (nur Kennzahlen, «nicht validiert», Fassung) | `gaitEntry` in `src/domain/gait.ts`, `barPathEntry` in `src/domain/barPath.ts`; Store `motionEntries`; Liste `src/features/motion/MotionEntryList.tsx` |
+| Kamera-Zählregeln je Übung (Winkel, Ansicht, Bedingungen, Technikurteile mit Quelle) | `src/data/cameraExercises.ts`; Zählwerk `src/domain/repCounter.ts`; Glättung von Messreihen `src/domain/smoothing.ts` |
 
 ## 17. Grenzen: was darf was berühren
 
@@ -362,9 +380,15 @@ TestRunScreen  →  useAppData().recordResult(input)
 Kein Netz beteiligt. Fehlt Speicherplatz, meldet `saveData()` `false` und
 die Oberfläche sagt es.
 
-### Abgleich (nur mit Konto, auf Knopfdruck)
+### Abgleich (mit dem Konto, automatisch)
 ```
-SyncPanel „Jetzt abgleichen“  →  syncOnce()
+useAutoSync (AppShell): Start +2 s, Änderung +12 s, Netz zurück, Rückkehr nach 5 min
+  — aus bei Demo, ohne Anmeldung oder wenn kydon.sync.enabled = 'off'
+SyncPanel „Jetzt abgleichen“ (von Hand, derselbe Weg)
+  →  syncOnce()
+  →  Besitzermarke kydon.sync.user: fremdes Konto auf dem Gerät? dann nichts schreiben
+  →  sensitive_consents: gesundheitsnahe Angaben nur mit Einwilligung, sonst
+     athleteWithoutSensitive (docs/datenschutz-art9-abgleich.md)
   →  rpc('my_pool_owner')  (Pool wechseln? dann lokalen Bestand ersetzen)
   →  Dokumente: lesen, vergleichen, schreiben mit .eq('updated_at', erwartet)
        ↳ abgelehnt → Konflikt, beide Stände bleiben

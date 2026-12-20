@@ -61,6 +61,8 @@ test.describe('Live-Puls: Bildschirm', () => {
     await expect(page.getByTestId('live-hr')).toBeVisible()
     // Handeingabe zählt erst, wenn die Uhr läuft.
     await page.getByTestId('player-toggle').click()
+    // Zurück aus dem Vollbild in die Einheit; die Uhr läuft weiter.
+    await page.getByTestId('player-stage-close').click()
     for (const v of ['160', '175', '172']) {
       await page.getByTestId('hr-manual').fill(v)
       await page.getByTestId('hr-manual-add').click()
@@ -75,7 +77,7 @@ test.describe('Live-Puls: Bildschirm', () => {
     await expect(page.getByTestId('hr-error')).toContainText('30 bis 230')
     await page.getByTestId('player-rpe-8').click()
     await page.getByTestId('player-done').click()
-    await expect(page).toHaveURL(/\/plan\/block/)
+    await expect(page).toHaveURL(/\/plan\/fertig/)
     const c = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') as string).athletes[0].trainingBlocks[0].completions[0])
     expect(c).toMatchObject({ avgHr: 164, maxHr: 175 })
   })

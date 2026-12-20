@@ -273,8 +273,9 @@ export const LIBRARY_TESTS: TestBlueprint[] = [
     deviceBound: 'critical',
     derivedMetrics: [],
     sortOrder: 722,
-    name: { de: "Kraft-Geschwindigkeits-Sprungprofil", en: "Force-velocity jump profile" },
-    shortName: { de: "F-v-Profil", en: "F-v profile" },
+    // «(Messsystem)» unterscheidet den Labortest vom Feldtest `fv_profile_jump` (Katalog-Vorschlag A2).
+    name: { de: "Kraft-Geschwindigkeits-Sprungprofil (Messsystem)", en: "Force-velocity jump profile (measurement system)" },
+    shortName: { de: "F-v-Profil (Messsystem)", en: "F-v profile (measurement system)" },
     summary: { de: "Neuromuskuläres Kraft-Geschwindigkeits-Profil über Sprünge mit unterschiedlichen Lasten.", en: "Neuromuscular force-velocity profile from jumps with different loads." },
     instructions: { de: "CMJ ohne Zusatzlast messen. Weitere CMJ mit mehreren definierten Zusatzlasten durchführen. Je Last 2–3 gültige Versuche.", en: "Measure CMJ without additional load. Perform further CMJs with several defined additional loads. 2–3 valid attempts per load." },
     equipmentIds: [['force_plate', 'jump_mat'], ['added_load']],

@@ -51,7 +51,7 @@ export function CalendarScreen() {
       </Button>
       <ScreenHeader eyebrow={t('calendar.eyebrow')} title={t('calendar.title')} />
 
-      <Panel ticked className="max-w-2xl">
+      <Panel className="max-w-2xl">
         <PanelHeader
           title={monthLabel}
           action={
@@ -82,13 +82,13 @@ export function CalendarScreen() {
                 className={cn(
                   'flex min-h-12 flex-col items-center justify-start gap-1 border-b border-r border-line py-1 text-[13px]',
                   !d.inMonth && 'text-ink-muted/60',
-                  d.date === todayKey && 'font-bold',
+                  d.date === todayKey && 'font-semibold',
                   selectedDay === d.date && 'bg-accent-quiet',
                 )}
               >
                 <span className="readout">{Number(d.date.slice(8))}</span>
                 <span className="flex gap-0.5">
-                  {d.results.length > 0 && <span className="size-1.5 rounded-full bg-accent" aria-hidden />}
+                  {d.results.length > 0 && <span className="size-1.5 rounded-full bg-[var(--series-1)]" aria-hidden />}
                   {d.due.length > 0 && <span className="size-1.5 rounded-full bg-warning" aria-hidden />}
                 </span>
               </button>
@@ -96,7 +96,7 @@ export function CalendarScreen() {
           </div>
         ))}
         <p className="flex gap-4 px-4 py-2 text-[11px] text-ink-muted">
-          <span><span className="mr-1 inline-block size-1.5 rounded-full bg-accent" aria-hidden />{t('calendar.legendResult')}</span>
+          <span><span className="mr-1 inline-block size-1.5 rounded-full bg-[var(--series-1)]" aria-hidden />{t('calendar.legendResult')}</span>
           <span><span className="mr-1 inline-block size-1.5 rounded-full bg-warning" aria-hidden />{t('calendar.legendDue')}</span>
         </p>
       </Panel>

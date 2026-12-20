@@ -61,7 +61,7 @@ export function BillingProvider({ children }: { children: ReactNode }) {
   // Im Team kommt die Stufe vom Inhaber: die eigene Freischaltung gibt es nicht.
   const teamTier = isCoach && coach && !coach.isOwner ? coach.tier : null
   const access = useMemo(
-    () => accessFor(isCoach ? 'coach' : 'athlete', state.entitlements, state.coachGrant, new Date(), teamTier),
+    () => accessFor(isCoach ? 'coach' : 'athlete', state.entitlements, state.coachGrant, new Date(), teamTier, state.checkedAt),
     [isCoach, state, teamTier],
   )
 

@@ -33,13 +33,13 @@ export function MyTemplates() {
 
   return (
     <Panel className="mb-4" data-testid="my-templates">
-      <PanelHeader title={t('lib.mine')} subtitle={t('lib.mineSub')} />
+      <PanelHeader title={t('lib.mine')} note={t('lib.mineSub')} />
       <ul>
         {planTemplates.map((tpl) => {
           const current = picked[tpl.id] ?? latestVersion(tpl).version
           return (
             <li key={tpl.id} className="border-t border-line px-4 py-3 first:border-t-0" data-testid={`my-template-${tpl.id}`}>
-              <p className="font-display text-[15px] font-bold">{tpl.name}</p>
+              <p className="font-display text-[15px] font-semibold">{tpl.name}</p>
               <p className="text-[12px] text-ink-secondary">{t('tpl.weeksTotal', { n: tpl.weeks })} · {t('lib.versionOf', { v: latestVersion(tpl).version })}</p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <label className="text-[12px]">
@@ -48,7 +48,7 @@ export function MyTemplates() {
                     {[...tpl.versions].reverse().map((v) => <option key={v.version} value={v.version}>{t('lib.versionLabel', { v: v.version, date: v.savedAt.slice(0, 10) })}</option>)}
                   </select>
                 </label>
-                <button type="button" data-testid={`my-template-use-${tpl.id}`} disabled={hasActive} onClick={() => use(tpl.id)} className="min-h-11 rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink disabled:opacity-45">{t('lib.use')}</button>
+                <button type="button" data-testid={`my-template-use-${tpl.id}`} disabled={hasActive} onClick={() => use(tpl.id)} className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45">{t('lib.use')}</button>
                 <button type="button" data-testid={`my-template-delete-version-${tpl.id}`} disabled={tpl.versions.length < 2} onClick={() => savePlanTemplates(deleteVersion(planTemplates, tpl.id, current))} className="min-h-11 px-3 text-[13px] text-accent-text underline underline-offset-2 disabled:opacity-40">{t('lib.deleteVersion')}</button>
                 <button type="button" data-testid={`my-template-delete-${tpl.id}`} onClick={() => savePlanTemplates(deleteTemplate(planTemplates, tpl.id))} className="min-h-11 px-3 text-[13px] text-accent-text underline underline-offset-2">{t('lib.delete')}</button>
               </div>

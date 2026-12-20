@@ -8,7 +8,8 @@ import { computeRunMetrics, raceOutlook, shiftDay, weekStart, zoneBounds, type R
 import { findFinding, findInsights, type Insight } from '@/domain/runFinding'
 import { forecastWindow, msToKmh, type Place, type RaceWeather } from '@/domain/raceWeather'
 import { findPlaces, METEO_ATTRIBUTION, raceDayWeather, raceWeatherEnabled } from '@/lib/openMeteo'
-import { formatDate, formatNumber } from '@/lib/format'
+import { ageFromBirthDate, formatDate, formatNumber } from '@/lib/format'
+import { riegelExponent, riegelGroup } from '@/domain/riegel'
 import type { StoredActivity } from '@/lib/store/localStore'
 import type { AppLocale } from '@/i18n/locales'
 
@@ -37,7 +38,8 @@ const monthName = (locale: AppLocale, ym: string) => new Intl.DateTimeFormat(loc
 export function RunsDashboard({ activities }: { activities: StoredActivity[] }) {
   const { t } = useTranslation()
   const { data } = useAppData()
-  const m = useMemo(() => computeRunMetrics(activities, { restHr: data.profile.restingHr ?? null }), [activities, data.profile.restingHr])
+  const exponent = riegelExponent(riegelGroup(data.profile.sex, ageFromBirthDate(data.profile.birthDate)))
+  const m = useMemo(() => computeRunMetrics(activities, { restHr: data.profile.restingHr ?? null, riegelExponent: exponent }), [activities, data.profile.restingHr, exponent])
   if (!m || m.totals.runs === 0) return null
   return (
     <div data-testid="runs-dashboard">
@@ -72,10 +74,10 @@ function FindingPanel({ m }: { m: RunMetrics }) {
     <Panel float className="mb-4" data-testid="runs-finding" data-kind={f.kind}>
       <div className="px-4 pt-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="rounded-pill bg-accent-quiet px-3 py-0.5 font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-accent-text">{t('runs.dash.finding')}</span>
+          <span className="rounded-pill bg-accent-quiet px-3 py-0.5 font-display text-[11px] font-semibold text-accent-text">{t('runs.dash.finding')}</span>
           <span className="rounded-pill border border-line px-3 py-0.5 text-[11px] text-ink-secondary">{t(`runs.dash.basis.${f.basis}`)}</span>
         </div>
-        <h2 className="mt-3 font-display text-[28px] font-bold uppercase leading-[1.02] tracking-[0.02em]">
+        <h2 className="mt-3 font-display text-[28px] font-semibold leading-[1.02] tracking-[0.02em]">
           {t(`runs.finding.${f.kind}.lead`)} <span className="whitespace-nowrap text-accent-text">{t(`runs.finding.${f.kind}.accent`)}</span>
         </h2>
         <p className="mt-2 text-[14px] text-ink-secondary">{t(`runs.finding.${f.kind}.text`, f.params)}</p>
@@ -120,11 +122,11 @@ function FormPanel({ m }: { m: RunMetrics }) {
   const sign = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${formatNumber(Math.abs(Math.round(n)), locale, 0)}`
   return (
     <Panel className="mb-4" data-testid="runs-form">
-      <PanelHeader title={t('runs.dash.form.title')} subtitle={t('runs.dash.form.sub')} />
+      <PanelHeader title={t('runs.dash.form.title')} note={t('runs.dash.form.sub')} />
       <div className="px-4 py-3">
         <div className="flex items-center justify-between gap-3">
           <p className="readout text-[44px] font-light leading-none">{sign(m.form.value)}</p>
-          <span className="rounded-pill bg-accent-quiet px-3 py-1 font-display text-[12px] font-semibold uppercase tracking-[0.12em] text-accent-text">{t(`runs.dash.form.words.${word}`)}</span>
+          <span className="rounded-pill bg-accent-quiet px-3 py-1 font-display text-[12px] font-semibold text-accent-text">{t(`runs.dash.form.words.${word}`)}</span>
         </div>
         <div className="relative mt-4" aria-hidden>
           <div className="flex gap-1">
@@ -361,7 +363,7 @@ function PredictionPanel({ m }: { m: RunMetrics }) {
         </div>
         {target != null && (
           <p className="mt-2 text-[13px]" data-testid="pred-outlook">
-            <span className="rounded-pill bg-accent-quiet px-2.5 py-0.5 font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-accent-text">{t(`runs.dash.pred.outlook.${raceOutlook(target, sel)}`)}</span>{' '}
+            <span className="rounded-pill bg-accent-quiet px-2.5 py-0.5 font-display text-[11px] font-semibold text-accent-text">{t(`runs.dash.pred.outlook.${raceOutlook(target, sel)}`)}</span>{' '}
             {t('runs.dash.pred.outlookText', { target: clock(target), low: clock(sel.low), high: clock(sel.high) })}
           </p>
         )}
@@ -443,7 +445,7 @@ function RaceWeatherBlock() {
           onClick={search}
           disabled={place.trim().length < 2 || !day || st.s === 'busy'}
           data-testid="weather-go"
-          className="h-11 rounded-md bg-accent px-4 font-display text-[13px] font-semibold uppercase tracking-[0.1em] text-accent-ink disabled:opacity-40"
+          className="k-action h-11 px-4 text-[13px] font-semibold disabled:opacity-40"
         >
           {t('runs.dash.weather.go')}
         </button>
@@ -546,7 +548,7 @@ function InsightsGrid({ m }: { m: RunMetrics }) {
             </p>
           </div>
           <div className="px-4 pb-4 pt-2">
-            <h3 className="font-display text-[16px] font-bold uppercase tracking-[0.04em]">{t(`runs.insight.${i.key}.title`)}</h3>
+            <h3 className="font-display text-[16px] font-semibold">{t(`runs.insight.${i.key}.title`)}</h3>
             <p className="mt-1 text-[13px] text-ink-secondary">
               {t(`runs.insight.${i.key}.text`, {
                 ...i.params,

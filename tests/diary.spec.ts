@@ -158,7 +158,7 @@ test.describe('Im Bildschirm', () => {
     await expect(page.getByText('Tageslast 420 AU')).toBeVisible()
 
     await page.reload({ waitUntil: 'domcontentloaded' })
-    await expect(page.getByLabel('Gewicht', { exact: true })).toHaveValue('82.5')
+    await expect(page.getByLabel('Gewicht', { exact: true })).toHaveValue('82,5')
     await expect(page.getByRole('radio', { name: 'Energie: 4' })).toHaveAttribute('aria-checked', 'true')
     await expect(page.getByText('Tageslast 420 AU')).toBeVisible()
   })

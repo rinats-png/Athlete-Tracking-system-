@@ -1,8 +1,9 @@
 import { useMemo } from 'react'
-import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ShieldCheck } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
+import { InfoNote } from '@/components/ui/InfoNote'
+import { Row as UiRow, RowGroup } from '@/components/ui/Row'
 import { RadarProfile } from '@/components/charts/RadarProfile'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
@@ -69,19 +70,22 @@ export function PerformanceScreen() {
           {today.coverage && today.coverage.stale.length > 0 && (
             <p className="px-4 pb-2 text-[12px] text-ink-secondary">{t('performance.basis.stale', { count: today.coverage.stale.length })}</p>
           )}
-          <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('performance.basis.noTotal')}</p>
+          <InfoNote text={t('performance.basis.noTotal')} className="px-4" />
         </Panel>
 
         <Panel>
           <PanelHeader title={t('performance.radar.title')} />
           <div className="px-2 pb-2">
-            <RadarProfile axes={axes} mode="population" locale={locale} />
+            {/* Datenfarbe (Reihe 1) statt Aktionsfarbe. */}
+            <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
+              <RadarProfile axes={axes} mode="population" locale={locale} />
+            </div>
           </div>
           <p className="px-4 pb-3 text-center text-[12px] text-ink-muted">{t('performance.radar.note')}</p>
         </Panel>
 
         <Panel className="lg:col-span-2" data-testid="perf-dimensions">
-          <PanelHeader title={t('performance.dimensions.title')} subtitle={t('performance.dimensions.sub')} />
+          <PanelHeader title={t('performance.dimensions.title')} note={t('performance.dimensions.sub')} />
           <ul className="px-4 pb-3">
             {today.dimensions.map((d) => (
               <li key={d.axisId} className="border-t border-line py-3 first:border-t-0" data-testid={`dim-${d.axisId}`}>
@@ -90,14 +94,14 @@ export function PerformanceScreen() {
                   {d.status === 'referenced' ? (
                     <span className="readout text-[18px]">P{Math.round(d.score ?? 0)}</span>
                   ) : (
-                    <span className="rounded-pill border border-line px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.1em] text-ink-secondary uppercase">
+                    <span className="rounded-md bg-surface-raised px-2 py-0.5 text-[12px] text-ink-secondary">
                       {t(`performance.status.${d.status}`)}
                     </span>
                   )}
                 </div>
                 <div className="mt-1.5 h-2 overflow-hidden rounded-pill bg-surface-sunken" aria-hidden>
                   {d.status === 'referenced' ? (
-                    <i className="block h-full rounded-pill bg-accent" style={{ width: `${Math.max(2, Math.min(100, d.score ?? 0))}%` }} />
+                    <i className="block h-full rounded-pill bg-[var(--k-green)]" style={{ width: `${Math.max(2, Math.min(100, d.score ?? 0))}%` }} />
                   ) : (
                     <i className="block h-full w-full" style={{ background: 'repeating-linear-gradient(135deg, var(--line) 0 2px, transparent 2px 6px)' }} />
                   )}
@@ -122,7 +126,7 @@ export function PerformanceScreen() {
           <Card title={t('performance.cards.strongest')} testId="perf-strongest">
             {best ? (
               <>
-                <p className="font-display text-[22px] leading-tight font-bold">{axisLabel(best.axisId, t, locale)}</p>
+                <p className="font-display text-[22px] leading-tight font-semibold">{axisLabel(best.axisId, t, locale)}</p>
                 <p className="text-[12px] text-ink-secondary">P{Math.round(best.score ?? 0)}</p>
               </>
             ) : (
@@ -132,7 +136,7 @@ export function PerformanceScreen() {
           <Card title={t('performance.cards.gap')} testId="perf-gap">
             {today.gap ? (
               <>
-                <p className="font-display text-[22px] leading-tight font-bold">{axisLabel(today.gap.axisId, t, locale)}</p>
+                <p className="font-display text-[22px] leading-tight font-semibold">{axisLabel(today.gap.axisId, t, locale)}</p>
                 <p className="text-[12px] text-ink-secondary">{t('performance.cards.gapNote', { score: Math.round(today.gap.score ?? 0) })}</p>
               </>
             ) : (
@@ -142,7 +146,7 @@ export function PerformanceScreen() {
           <Card title={t('performance.cards.change')} testId="perf-change">
             {change ? (
               <>
-                <p className="font-display text-[22px] leading-tight font-bold">{pick(getTest(change.slug)?.name, locale) ?? change.slug}</p>
+                <p className="font-display text-[22px] leading-tight font-semibold">{pick(getTest(change.slug)?.name, locale) ?? change.slug}</p>
                 <p className="text-[12px] text-ink-secondary">{t(`athleteToday.changes.verdict.${change.report.verdict}`)}</p>
               </>
             ) : (
@@ -152,7 +156,7 @@ export function PerformanceScreen() {
           <Card title={t('performance.cards.next')} testId="perf-next">
             {nextTest && today.nextTest ? (
               <>
-                <p className="font-display text-[22px] leading-tight font-bold">{pick(nextTest.name, locale)}</p>
+                <p className="font-display text-[22px] leading-tight font-semibold">{pick(nextTest.name, locale)}</p>
                 <p className="text-[12px] text-ink-secondary">{t(`overview.reasons.${today.nextTest.reasons[0] ?? 'core'}`)}</p>
               </>
             ) : (
@@ -161,24 +165,16 @@ export function PerformanceScreen() {
           </Card>
         </div>
 
-        <Panel className="lg:col-span-2">
-          <ul className="grid gap-px bg-line sm:grid-cols-4">
-            {(
-              [
-                ['/verlauf', 'history'],
-                ['/analyse', 'analysis'],
-                ['/bericht', 'report'],
-                ['/uebersicht', 'overview'],
-              ] as const
-            ).map(([to, key]) => (
-              <li key={key} className="bg-surface">
-                <Link to={to} className="flex min-h-12 items-center px-4 text-[14px] text-accent-text underline-offset-2 hover:underline">
-                  {t(`performance.links.${key}`)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Panel>
+        <RowGroup className="lg:col-span-2" title={t('performance.linksTitle')}>
+          {(
+            [
+              ['/verlauf', 'history'],
+              ['/analyse', 'analysis'],
+              ['/bericht', 'report'],
+              ['/uebersicht', 'overview'],
+            ] as const
+          ).map(([to, key]) => <UiRow key={key} to={to} title={t(`performance.links.${key}`)} />)}
+        </RowGroup>
       </div>
     </div>
   )

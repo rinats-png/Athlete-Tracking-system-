@@ -29,7 +29,7 @@ export function SegmentedControl<T extends string>({
     <div
       role="radiogroup"
       aria-label={label}
-      className={cn('inline-flex items-stretch border border-line bg-surface-sunken p-[2px]', className)}
+      className={cn('inline-flex max-w-full flex-wrap items-stretch gap-0.5 rounded-[26px] border border-glass-border bg-[var(--k-track)] p-1', className)}
     >
       {options.map((option) => {
         const selected = option.value === value
@@ -42,10 +42,11 @@ export function SegmentedControl<T extends string>({
             title={option.hint}
             onClick={() => onChange(option.value)}
             className={cn(
-              'h-11 min-w-11 px-3 font-display text-[11px] font-semibold tracking-[0.1em] whitespace-nowrap uppercase transition-colors',
+              // Aktives Segment in beiden Modi hell mit dunkler Schrift (Vorlage).
+              'h-11 min-w-11 rounded-pill px-3.5 text-[14px] font-medium whitespace-nowrap transition-[background-color,color,box-shadow]',
               selected
-                ? 'bg-accent text-accent-ink'
-                : 'text-ink-muted hover:text-ink',
+                ? 'bg-[#FBFAF7] text-[#0F172A] shadow-[0_2px_8px_rgb(0_0_0/0.10)]'
+                : 'text-ink-secondary hover:text-ink',
             )}
           >
             {option.label}

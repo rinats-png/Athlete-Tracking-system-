@@ -149,7 +149,7 @@ export function BodyHero({
         {/* Detailkarte zur gewählten Achse — erscheint nur auf Anforderung,
             damit der Ruhezustand ruhig bleibt. */}
         {detail && (
-          <div className="absolute inset-x-3 bottom-2 border border-white/12 bg-display-raised/92 p-3 backdrop-blur-sm sm:inset-x-auto sm:right-0 sm:w-[190px]">
+          <div className="absolute inset-x-3 bottom-2 rounded-[var(--radius-md)] border border-glass-border bg-glass-strong p-3 shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-2)] sm:inset-x-auto sm:right-0 sm:w-[190px]">
             <span className="label-tag">{t(`dimensions.${detail.dimension}`)}</span>
             <p className="mt-1 flex items-baseline gap-1">
               <span className="readout text-[26px] leading-none">

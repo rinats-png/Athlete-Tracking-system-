@@ -33,7 +33,7 @@ export function AnalyticsConsentStrip() {
       role="region"
       aria-label={t('analytics.consent.title')}
       data-testid="analytics-consent"
-      className="mb-4 border border-line bg-surface px-4 py-3 text-[13px] leading-relaxed"
+      className="mb-4 rounded-[var(--radius-card)] border border-glass-border bg-surface-raised px-[18px] py-4 text-[14px] leading-relaxed shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)]"
     >
       <p className="font-medium">{t('analytics.consent.title')}</p>
       <p className="mt-1 max-w-[70ch] text-ink-secondary">{t('analytics.consent.body')}</p>

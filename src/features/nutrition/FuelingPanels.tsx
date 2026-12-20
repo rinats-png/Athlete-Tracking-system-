@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { EvidenceDrawer } from '@/components/ui/EvidenceDrawer'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
@@ -153,7 +154,7 @@ function WeightBandPanel({ day }: { day: string }) {
 
   return (
     <Panel className="mb-4" data-testid="weight-band">
-      <PanelHeader title={t('fueling.weight.title')} subtitle={t('fueling.weight.why')} />
+      <PanelHeader title={t('fueling.weight.title')} note={t('fueling.weight.why')} />
       <div className="px-4 py-3 text-[13px]">
         <p>
           {t('fueling.weight.thisWeek')}: <span className="readout">{pct(thisWeek)}</span> · {t('fueling.weight.lastWeek')}: <span className="readout">{pct(lastWeek)}</span>
@@ -226,23 +227,29 @@ function FuelRulePanel({ weightKg }: { weightKg: number | null }) {
   const badges = [t(`fueling.rule.evidence.strength.${ev.strength}`), t(`fueling.rule.evidence.type.${ev.type}`), t(`fueling.rule.evidence.specificity.${specificity}`), t(`fueling.rule.evidence.verification.${ev.verification}`)]
 
   return (
-    <Panel className="mb-4" data-testid="fuel-rule">
-      <PanelHeader title={t('fueling.rule.title')} subtitle={pick(discipline.name, locale)} />
-      <div className="grid grid-cols-1 gap-4 px-4 py-4 sm:grid-cols-2">
-        <div>
-          <span className="label-tag">{t('nutrition.macros.carbs')}</span>
-          <p className="readout text-[13px]">
-            {formatNumber(rule.carbsPerKg[0], locale, 0)}–{formatNumber(rule.carbsPerKg[1], locale, 0)} g/kg
-            {need && ` · ${formatNumber(need.carbsG[0], locale, 0)}–${formatNumber(need.carbsG[1], locale, 0)} g`}
-          </p>
-          <p className="mt-1 text-[11px] text-ink-muted">{t('fueling.rule.carbsHow')}</p>
+    <Panel className="mb-4 overflow-hidden" data-testid="fuel-rule">
+      {/* Blickfang der Seite: die Tagesspanne der Disziplin, Kohlenhydrate betont, Protein daneben (≈ 54 : 46). */}
+      <div className="relative isolate px-5 pt-4 pb-12">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[46%]"><KydonCurve type="week" /></div>
+        <h2 className="text-[17px] font-semibold text-ink">{t('fueling.rule.title')}</h2>
+        <p className="text-[13.5px] text-ink-secondary">{pick(discipline.name, locale)}</p>
+        <div className="mt-3 grid grid-cols-[minmax(0,1.17fr)_minmax(0,1fr)] gap-4">
+          <div>
+            <p className="flex items-center gap-2 text-[13px] text-ink-secondary"><span aria-hidden className="size-2.5 rounded-full bg-[var(--k-signal-note)]" />{t('nutrition.macros.carbs')}</p>
+            <p className="readout mt-1 text-[24px] leading-tight font-semibold text-ink">
+              {formatNumber(rule.carbsPerKg[0], locale, 0)}–{formatNumber(rule.carbsPerKg[1], locale, 0)} <span className="text-[13px] font-normal text-ink-secondary">g/kg</span>
+            </p>
+            {need && <p className="readout text-[14px] text-ink-secondary">{formatNumber(need.carbsG[0], locale, 0)}–{formatNumber(need.carbsG[1], locale, 0)} g</p>}
+          </div>
+          <div>
+            <p className="flex items-center gap-2 text-[13px] text-ink-secondary"><span aria-hidden className="size-2.5 rounded-full bg-[var(--k-green)]" />{t('nutrition.macros.protein')}</p>
+            <p className="readout mt-1 text-[24px] leading-tight font-semibold text-ink">
+              1,6–2,2 <span className="text-[13px] font-normal text-ink-secondary">g/kg</span>
+            </p>
+            {need && <p className="readout text-[14px] text-ink-secondary">{formatNumber(need.proteinG[0], locale, 0)}–{formatNumber(need.proteinG[1], locale, 0)} g</p>}
+          </div>
         </div>
-        <div>
-          <span className="label-tag">{t('nutrition.macros.protein')}</span>
-          <p className="readout text-[13px]">
-            1,6–2,2 g/kg{need && ` · ${formatNumber(need.proteinG[0], locale, 0)}–${formatNumber(need.proteinG[1], locale, 0)} g`}
-          </p>
-        </div>
+        <p className="mt-2 max-w-[42ch] text-[12.5px] leading-snug text-ink-secondary">{t('fueling.rule.carbsHow')}</p>
       </div>
       <ul className="space-y-1.5 border-t border-line px-4 py-3 text-[13px] text-ink-secondary">
         <li data-testid="fuel-rule-intra">{t(`fueling.rule.intra.${rule.intra}`)}</li>
@@ -470,7 +477,7 @@ function FuelPlanPanel({ day, weightKg }: { day: string; weightKg: number | null
               {t(`fueling.context.notes.${n.id}`)}
               <span className="ml-2 inline-flex flex-wrap gap-1 align-middle">
                 {[t(`fueling.rule.evidence.strength.${n.evidence.strength}`), t(`fueling.rule.evidence.type.${n.evidence.type}`)].map((b) => (
-                  <span key={b} className="rounded-pill border border-line px-2 py-0.5 text-[10px] text-ink-muted">
+                  <span key={b} className="rounded-pill border border-line px-2 py-0.5 text-[11px] text-ink-muted">
                     {b}
                   </span>
                 ))}
@@ -564,7 +571,7 @@ function SupplementPanel() {
         {SUPPLEMENTS.map((sup) => (
           <li key={sup.id} className="space-y-1.5 px-4 py-3 text-[13px]" data-testid={`fuel-supp-${sup.id}`}>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <span className="font-display text-[16px] font-bold uppercase tracking-[0.05em]">{t(`fueling.supplements.items.${sup.id}.name`)}</span>
+              <span className="font-display text-[16px] font-semibold">{t(`fueling.supplements.items.${sup.id}.name`)}</span>
               <span className="flex flex-wrap gap-1.5">
                 {[t(`fueling.rule.evidence.strength.${sup.strength}`), t(`fueling.rule.evidence.type.${sup.type}`), t('fueling.rule.evidence.verification.not_reverified')].map((b) => (
                   <span key={b} className="rounded-pill border border-line px-2.5 py-0.5 text-[11px] text-ink-secondary">

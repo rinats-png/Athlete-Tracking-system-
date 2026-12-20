@@ -1,0 +1,231 @@
+/* ==========================================================================
+   KYDON — Druck (Entscheidung des Auftraggebers, docs/redesign.md R6 Punkt 8)
+   --------------------------------------------------------------------------
+   Druckausgaben und PDF-Berichte stehen IMMER auf hellem, tintensparendem
+   Grund — unabhängig davon, ob die App hell, dunkel oder nach dem System
+   läuft. Die Bildschirmdarstellung bleibt davon unberührt: alles hier
+   steht in @media print.
+
+   Der Bericht wird über die Druckfunktion des Browsers zu PDF. Das ersetzt
+   eine PDF-Bibliothek vollständig: Seitenumbruch, Schriftbild und
+   Textauswahl kommen von der Engine des Systems, nicht aus nachgebautem
+   Code — und der Bericht bleibt am Bildschirm dieselbe Seite.
+
+   So funktioniert es: Jede Farbe der App kommt aus einer Farbrolle
+   (src/styles/theme.css). Hier bekommen alle Rollen eine eigene
+   Druckpalette — Papierweiss als Grund, Sand für zurückhaltende Flächen,
+   Ink für Schrift, die Diagrammreihen in ihren auf Weiss lesbaren Tönen;
+   kein Glas, kein Schatten, kein Glühen. Die Selektoren sind bewusst
+   spezifischer als die Dunkel-Scopes der Bildschirmfassung
+   (:root[data-theme="dark"], die Media Query für die Systemeinstellung und
+   .scope-dark), damit diese im Druck nie gewinnen.
+
+   Diese Datei wird in src/main.tsx NACH theme.css eingebunden und steht
+   ausserhalb der Ebenen; sie gewinnt damit auch gegen die k-Klassen in
+   @layer components.
+   ========================================================================== */
+
+@media print {
+  :root:root:root,
+  :root .scope-dark,
+  :root [data-theme] {
+    color-scheme: light;
+
+    /* Grund und Flächen: Papier statt Sand, Sand nur für leise Flächen. */
+    --plane: #FFFFFF;
+    --plane-glow-1: #FFFFFF;
+    --plane-glow-2: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-raised: #FFFFFF;
+    --surface-sunken: #F6F4F0;
+
+    /* Schrift. */
+    --ink: #0F172A;
+    --ink-secondary: #3E4648;
+    --ink-muted: #52595E;
+
+    /* Linien: Haarlinien tragen auf Papier die Gliederung, die am
+       Bildschirm Glas und Schatten übernehmen. */
+    --line: #DDDAD4;
+    --line-strong: #787772;
+    --grid: #E7E5E1;
+
+    /* Aktion und Marke: das tiefe Grün der hellen Fassung. */
+    --accent: #1D613A;
+    --accent-ink: #FFFFFF;
+    --accent-text: #13542C;
+    --accent-glow: #9ACF61;
+    --accent-quiet: rgb(22 163 74 / 0.08);
+    --focus: #15532F;
+    --brand-bridge: #7DBA4D;
+
+    /* Diagrammreihen und Status: die auf Weiss geprüften Töne. */
+    --series-1: #16733E;
+    --series-2: #8F5807;
+    --series-3: #994356;
+    --reference: #52595E;
+    --good: #084225;
+    --warning: #653802;
+    --critical: #80202B;
+    --delta-up: #084225;
+    --delta-down: #80202B;
+
+    /* Kein Glas: Karten sind Papier mit Haarlinie. */
+    --glass: #FFFFFF;
+    --glass-strong: #FFFFFF;
+    --glass-border: #DDDAD4;
+    --glass-edge: transparent;
+    --card: #FFFFFF;
+    --card-raised: #FFFFFF;
+    --card-border: #DDDAD4;
+    --card-image-opacity: 0.42;
+
+    /* Kein Glühen, kein Schatten. */
+    --glow: transparent;
+    --headline-glow: transparent;
+    --headline-glow-strong: transparent;
+    --halo-plume-1: transparent;
+    --halo-plume-2: transparent;
+    --k-scale: 0;
+    --elev-1: none;
+    --elev-2: none;
+    --elev-3: none;
+
+    /* Formrollen: Ringe, Wellen und Signale der hellen Fassung. */
+    --k-green: #16A34A;
+    --k-yellow: #F59E0B;
+    --k-action: #1D613A;
+    --k-action-ink: #FFFFFF;
+    --k-signal-ok: #16A34A;
+    --k-signal-note: #F59E0B;
+    --k-signal-error: #EF4444;
+    --k-ring-1: #4BA757;
+    --k-ring-2: #B0D768;
+    --k-ring-3: #69B389;
+    --k-track: rgb(74 74 64 / 0.12);
+    --k-wave: #82BE59;
+    --k-halo: #E6EBA6;
+    --k-opacity: 0.48;
+    --k-field: #FFFFFF;
+    --k-glaze: #FFFFFF;
+    --k-solid: #FFFFFF;
+    --k-cover: #FFFFFF;
+    --k-reflex: transparent;
+    --k-logo: #2A2E35;
+    --k-logo-accent: #16A34A;
+    --k-sky-1: #FFFFFF;
+    --k-sky-2: #FFFFFF;
+    --k-sun: #FFFFFF;
+    --k-ridge-1: #E7E5E1;
+    --k-ridge-2: #F6F4F0;
+    --k-ridge-lit: #F4CF9F;
+
+    /* Keine Atmosphäre: Vollflächen kosten Tinte. */
+    --atmo: none;
+  }
+
+  @page {
+    margin: 16mm 14mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: var(--ink);
+  }
+
+  /* Motive in zwei Fassungen: auf Papier immer die helle. */
+  :root:root:root .only-light { display: block; }
+  :root:root:root .only-dark { display: none; }
+
+  /* Bedienelemente gehören nicht auf Papier. */
+  .no-print,
+  header.sticky,
+  nav[aria-label] {
+    display: none !important;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  /* Glasflächen werden zu Papier mit Haarlinie; Weichzeichner, Schatten
+     und dekorative Wellen entfallen. */
+  .k-shell,
+  .k-scene,
+  .scope-dark {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: var(--ink);
+  }
+  .k-glass,
+  .k-sculpt,
+  .panel {
+    background: #FFFFFF !important;
+    color: var(--ink);
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .k-glass,
+  .panel {
+    border-color: var(--line) !important;
+  }
+  .k-curve,
+  .k-sculpt::before {
+    display: none !important;
+  }
+
+  /* Ein Abschnitt soll nicht mitten in der Überschrift umbrechen. */
+  .report-section {
+    break-inside: auto;
+  }
+  .report-section h2 {
+    break-after: avoid;
+  }
+  .report-head {
+    break-after: avoid;
+  }
+  tr {
+    break-inside: avoid;
+  }
+  thead {
+    display: table-header-group;
+  }
+
+  /* Das Deckblatt: eine eigene Seite, die wie ein Titel wirkt — Papier mit
+     einer schmalen Markenkante in Grün statt einer Vollfläche. Auf Papier
+     ist die Höhe eine Seite, kein Bildschirm. */
+  .report-cover {
+    break-after: page;
+    min-height: 0;
+    padding: 1.25rem 1.25rem 24px;
+    background: #FFFFFF !important;
+    background-image: none !important;
+    border-color: var(--line) !important;
+    border-top: 3px solid #16733E !important;
+  }
+  .report-motif {
+    opacity: 0.1;
+  }
+
+  /* Hintergrundflächen (z. B. der Lückenhinweis) müssen mitgedruckt werden —
+     sonst verschwindet genau die Warnung, die im Bericht stehen muss. Die
+     Flächen sind durch die Palette oben hell und sparsam. */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Im Druck blendet nichts: ein Übergang startet aus dem Bildschirmzustand,
+     und ein Ausdruck in diesem Moment stünde mit Zwischentönen auf dem
+     Papier (die Schrift des body blendet am Bildschirm 0,5 s). */
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

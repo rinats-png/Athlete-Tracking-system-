@@ -23,7 +23,7 @@ export function StatTile({
   return (
     <div className={cn('flex flex-col justify-between gap-2 px-4 py-3', className)}>
       <span className="label-tag">{label}</span>
-      <div className="flex items-baseline gap-1.5">
+      <div className="flex flex-wrap items-baseline gap-x-1.5">
         <span
           className={cn(
             'readout leading-none',

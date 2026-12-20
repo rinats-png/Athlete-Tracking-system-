@@ -87,13 +87,13 @@ export function OnePagerScreen() {
         <span className="text-[12px] text-ink-muted">{t('onePager.intro')}</span>
       </div>
 
-      <article className="report-sheet mx-auto max-w-[820px] border border-line p-6 print:border-0 print:p-0">
+      <article className="report-sheet mx-auto max-w-[820px] rounded-[var(--radius-card)] border border-line bg-surface p-6 print:rounded-none print:border-0 print:p-0">
         {/* --- Kopf ------------------------------------------------------ */}
         <header className="border-b border-line pb-3">
-          <p className="readout text-[10px] tracking-[0.2em] uppercase text-ink-muted">
+          <p className="text-[12px] font-medium text-ink-muted">
             KYDON · {t('onePager.title')}
           </p>
-          <h1 className="report-name font-display mt-1 text-[30px] leading-none font-bold">{name}</h1>
+          <h1 className="report-name font-display mt-1 text-[30px] leading-none font-semibold">{name}</h1>
           <dl className="mt-2 grid grid-cols-2 gap-x-6 gap-y-1 text-[12px] sm:grid-cols-3">
             <Fact label={t('onePager.date')} value={formatDate(new Date().toISOString(), locale)} />
             <Fact label={t('onePager.discipline')} value={pick(discipline?.name, locale) ?? '—'} />
@@ -114,6 +114,7 @@ export function OnePagerScreen() {
         {/* --- Profil ----------------------------------------------------- */}
         <section className="mt-4">
           <h2 className="label-tag">{t('onePager.profile')}</h2>
+          <div className="overflow-x-auto print:overflow-visible">
           <table className="report-table mt-1 w-full border-collapse text-[12px]">
             <thead>
               <tr className="border-b border-line text-left">
@@ -143,11 +144,13 @@ export function OnePagerScreen() {
               ))}
             </tbody>
           </table>
+          </div>
         </section>
 
         {/* --- Messwerte -------------------------------------------------- */}
         <section className="mt-4">
           <h2 className="label-tag">{t('onePager.measured')}</h2>
+          <div className="overflow-x-auto print:overflow-visible">
           <table className="report-table mt-1 w-full border-collapse text-[12px]">
             <thead>
               <tr className="border-b border-line text-left">
@@ -181,6 +184,7 @@ export function OnePagerScreen() {
               })}
             </tbody>
           </table>
+          </div>
         </section>
 
         {/* --- Was das hier nicht ist ------------------------------------- */}

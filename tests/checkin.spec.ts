@@ -108,11 +108,13 @@ test('Bildschirm: Check-in speichert ins Tagebuch; ohne Schalter kein Teilen', a
   const panel = page.getByTestId('checkin-panel')
   await expect(panel).toBeVisible()
   await expect(panel.getByText('Selbsteinschätzung, keine Messung.', { exact: false })).toBeVisible()
-  await expect(panel.getByRole('radiogroup')).toHaveCount(3)
-  const groups = panel.getByRole('radiogroup')
-  await groups.nth(0).getByRole('radio').nth(3).click() // Energie 4
-  await groups.nth(1).getByRole('radio').nth(1).click() // Muskelkater 2
-  await groups.nth(2).getByRole('radio').nth(2).click() // Stress 3
+  // Ruhiges Design: eine Frage je Schritt im Blatt.
+  await expect(panel.getByRole('radiogroup')).toHaveCount(1)
+  await panel.getByRole('radiogroup').getByRole('radio').nth(3).click() // Energie 4
+  await page.getByTestId('checkin-next').click()
+  await panel.getByRole('radiogroup').getByRole('radio').nth(1).click() // Muskelkater 2
+  await page.getByTestId('checkin-next').click()
+  await panel.getByRole('radiogroup').getByRole('radio').nth(2).click() // Stress 3
   await page.getByTestId('checkin-save').click()
   await expect(page.getByTestId('checkin-saved')).toBeVisible()
   const entry = await page.evaluate(() => {
@@ -128,7 +130,10 @@ test('Bildschirm: Check-in speichert ins Tagebuch; ohne Schalter kein Teilen', a
 
 test('Bildschirm: Heute trägt den Check-in und den Weg zum Wochenrückblick', async ({ page }) => {
   await openDemo(page)
+  await expect(page.getByTestId('checkin-row')).toBeVisible()
+  await page.getByTestId('checkin-open').click()
   await expect(page.getByTestId('checkin-panel')).toBeVisible()
+  await page.getByTestId('checkin-panel-close').click()
   await page.getByTestId('today-week-link').click()
   await expect(page).toHaveURL(/\/woche$/)
   await expect(page.getByTestId('week-review')).toBeVisible()
@@ -177,7 +182,9 @@ test('Teilen ohne Konto: Schalter merkt sich die Wahl, nichts geht ins Netz, der
   await openGuest(page)
   await page.goto('/checkin', { waitUntil: 'domcontentloaded' })
   const panel = page.getByTestId('checkin-panel')
-  await panel.getByRole('radiogroup').nth(0).getByRole('radio').nth(2).click()
+  await panel.getByRole('radiogroup').getByRole('radio').nth(2).click()
+  await page.getByTestId('checkin-next').click()
+  await page.getByTestId('checkin-next').click()
   await page.getByTestId('checkin-save').click()
   await page.getByTestId('checkin-share-toggle').check()
   await expect(page.getByTestId('checkin-share-note')).toContainText('angemeldet')

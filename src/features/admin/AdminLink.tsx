@@ -16,7 +16,7 @@ export function AdminLink() {
     <Link
       to="/admin/analytics"
       data-testid="admin-link"
-      className="flex min-h-14 items-center justify-between gap-3 border border-line bg-surface px-4 py-3 hover:bg-accent-quiet"
+      className="flex min-h-14 items-center justify-between gap-3 rounded-[var(--radius-md)] border border-glass-border bg-surface-raised px-4 py-3 shadow-[inset_0_1px_0_var(--glass-edge)] hover:bg-accent-quiet"
     >
       <span className="flex items-center gap-3">
         <Gauge size={18} className="text-ink-muted" aria-hidden />
@@ -42,7 +42,7 @@ export function AdminBar() {
     <Link
       to="/admin/analytics"
       data-testid="admin-bar"
-      className="mb-4 flex min-h-11 items-center justify-between gap-3 border border-line bg-accent-quiet px-3 py-2 text-[13px]"
+      className="mb-4 flex min-h-11 items-center justify-between gap-3 rounded-pill border border-glass-border bg-accent-quiet px-4 py-2 text-[13px]"
     >
       <span className="flex items-center gap-2">
         <Gauge size={16} aria-hidden />

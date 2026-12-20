@@ -85,4 +85,19 @@ test.describe('Gruppenbericht', () => {
     // ihn gezielt auf.
     await expect(page.getByRole('main').getByText('Athlet B')).toHaveCount(0)
   })
+
+  /*
+   * Die sechs allgemeinen Fähigkeiten heissen in der App unter `dimensions.*`.
+   * Wer den Namen am Achsenobjekt sucht, findet keinen und zeigt die interne
+   * Kennung («strength_endurance») — für einen Trainer ist das kein Wort.
+   */
+  for (const path of ['/trainer/vergleich', '/trainer/gruppenbericht']) {
+    test(`${path}: Achsen heissen wie überall in der App, nie nach ihrer Kennung`, async ({ page }) => {
+      await coachWithTwo(page)
+      await page.goto(path, { waitUntil: 'domcontentloaded' })
+      const main = page.getByRole('main')
+      await expect(main.getByText('Kraftausdauer', { exact: true }).first()).toBeVisible()
+      await expect(main.getByText(/\b(strength_endurance|relative_strength|power|speed|endurance)\b/)).toHaveCount(0)
+    })
+  }
 })

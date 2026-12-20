@@ -1,9 +1,12 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Info } from 'lucide-react'
+import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { AREA_IMAGES } from '@/data/visuals'
+import { ImageCard } from '@/components/ui/ImageCard'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { ageAllows, hasConsent } from '@/domain/health'
 import { HEALTH_MIN_AGE } from '@/lib/store/schema'
@@ -40,10 +43,13 @@ export function HealthScreen() {
 
   return (
     <>
-      <ScreenHeader eyebrow={t('health.eyebrow')} title={t('health.title')} intro={t('health.intro')} />
+      <ScreenHeader eyebrow={t('health.eyebrow')} title={t('health.title')} intro={t('health.intro')} image={AREA_IMAGES.health} />
 
-      <p role="note" className="mb-4 border-l-2 border-line-strong px-3 py-2 text-[13px] leading-relaxed text-ink-secondary" data-testid="health-scope">
-        {t('health.scope')}
+      {/* Fester Platz für den Grundsatzhinweis: immer oben, gleiche Form — mit leisem grünem Verlauf der Recovery-Vorlage. */}
+      <p role="note" className="k-glass relative isolate mb-4 flex gap-3 overflow-hidden rounded-[var(--radius-md)] px-4 py-3 text-[13.5px] leading-relaxed text-ink-secondary" data-testid="health-scope">
+        <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[60%]"><KydonCurve type="exercise" /></span>
+        <Info size={18} aria-hidden className="mt-0.5 shrink-0 text-[var(--k-green)]" />
+        <span>{t('health.scope')}</span>
       </p>
 
       {!allowed ? (
@@ -68,9 +74,9 @@ export function HealthScreen() {
           {hasConsent(health, 'photos') && <PhotoPanel />}
           <EnergyPanel />
           <SharePanel />
-          <Panel>
+          <ImageCard image={AREA_IMAGES.peak}>
             <div className="px-4 py-3">
-              <p className="text-[13px] leading-relaxed text-ink-secondary">{t('health.toPeak')}</p>
+              <p className="max-w-[40ch] text-[13px] leading-relaxed text-ink-secondary">{t('health.toPeak')}</p>
               <Button asChild variant="ghost" size="sm" className="mt-1 -ml-3">
                 <Link to="/peakweek">
                   {t('peak.title')}
@@ -78,7 +84,7 @@ export function HealthScreen() {
                 </Link>
               </Button>
             </div>
-          </Panel>
+          </ImageCard>
         </div>
       )}
     </>

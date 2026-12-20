@@ -1,12 +1,25 @@
+import { useState } from 'react'
+import { pictureProps } from '@/data/exerciseImages'
+import { useTranslation } from 'react-i18next'
+import { Info } from 'lucide-react'
+import { Sheet, SheetText } from '@/components/ui/Sheet'
 import { cn } from '@/lib/utils'
 
-/** Kopf eines Bereichs: Kennung, Titel, ein Satz Einleitung, optional Aktionen. */
+/**
+ * Kopf eines Bereichs: Kennung, Titel, optional Aktionen.
+ *
+ * Ruhiges Design (docs/design-ruhig.md, Entscheidung 27.10.): das Titelfoto
+ * steht nicht mehr als große Fotokarte, sondern klein in der Zeile neben dem
+ * Titel. Die Einleitung liegt hinter dem ⓘ in einem Blatt von unten; sichtbar
+ * bleibt nur, was man zum Bedienen braucht.
+ */
 export function ScreenHeader({
   eyebrow,
   title,
   intro,
   action,
   art,
+  image,
   className,
 }: {
   eyebrow: string
@@ -15,17 +28,43 @@ export function ScreenHeader({
   action?: React.ReactNode
   /** Ein Bild links vom Text — die Sportart als Motiv. */
   art?: React.ReactNode
+  /** Titelfoto: klein in der Zeile neben dem Titel. */
+  image?: string | null
   className?: string
 }) {
+  const { t } = useTranslation()
+  const [open, setOpen] = useState(false)
   return (
-    <header className={cn('mb-4 flex flex-wrap items-end justify-between gap-3', className)}>
+    <header className={cn('mb-5 flex flex-wrap items-center justify-between gap-3', className)} data-testid={image ? 'screen-hero' : undefined}>
       {art}
+      {image && <img {...pictureProps(image, 56)} alt="" decoding="async" className="size-14 shrink-0 rounded-[var(--radius-md)] bg-surface-sunken object-cover shadow-[var(--elev-1)]" data-testid="screen-thumb" />}
       <div className="min-w-0 flex-1">
-        <span className="label-tag">{eyebrow}</span>
-        <h1 className="mt-1 font-display text-[30px] leading-none font-bold sm:text-[38px]">{title}</h1>
-        {intro && <p className="mt-1.5 max-w-[60ch] text-[13px] leading-relaxed text-ink-secondary">{intro}</p>}
+        <span className="text-[14px] text-ink-secondary">{eyebrow}</span>
+        <div className="flex items-center gap-1">
+          <h1 className="min-w-0 hyphens-auto [overflow-wrap:anywhere] font-display text-[30px] leading-[1.1] font-semibold sm:text-[36px]">{title}</h1>
+          {intro && (
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-haspopup="dialog"
+              aria-label={t('look.info')}
+              onClick={() => setOpen(true)}
+              data-testid="header-info"
+              className={cn('-my-2 inline-flex size-11 shrink-0 items-center justify-center rounded-pill', open ? 'text-accent-text' : 'text-ink-muted')}
+            >
+              <Info size={17} aria-hidden />
+            </button>
+          )}
+        </div>
       </div>
-      {action && <div className="flex shrink-0 gap-2">{action}</div>}
+      {action && <div className="flex w-full shrink-0 flex-wrap gap-2 sm:w-auto">{action}</div>}
+      {intro && (
+        <Sheet open={open} onClose={() => setOpen(false)} title={title} testId="info-sheet">
+          <SheetText>
+            <p>{intro}</p>
+          </SheetText>
+        </Sheet>
+      )}
     </header>
   )
 }

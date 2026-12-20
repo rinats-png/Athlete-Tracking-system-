@@ -36,7 +36,16 @@ Deno.serve(async (req: Request) => {
   if (userError || !userData?.user?.id) return json(req, { error: 'unauthorized' }, 401)
 
   // Mit den Rechten des Aufrufers: RLS lässt nur die eigenen Zeilen durch.
-  const { data: rows } = await asCaller.from('entitlements').select('stripe_customer_id').not('stripe_customer_id', 'is', null).limit(1)
+  // Der Filter auf die eigene Kennung steht trotzdem da — käme je eine
+  // Leseregel dazu (etwa für Teaminhaber), öffnete sonst das erste
+  // gefundene fremde Kundenkonto das Portal mit Rechnungen und Adresse.
+  const { data: rows } = await asCaller
+    .from('entitlements')
+    .select('stripe_customer_id')
+    .eq('user_id', userData.user.id)
+    .not('stripe_customer_id', 'is', null)
+    .order('granted_at', { ascending: false })
+    .limit(1)
   const customer: string | undefined = rows?.[0]?.stripe_customer_id
   if (!customer) return json(req, { error: 'no_customer' }, 404)
 

@@ -45,7 +45,7 @@ export function LeverPanel({
   if (!billing.can('requirementGap')) return <GateNotice feature="requirementGap" />
 
   return (
-    <Panel ticked className={className} style={style} data-testid="lever-panel">
+    <Panel className={className} style={style} data-testid="lever-panel">
       <PanelHeader title={t('lever.title')} subtitle={compact ? undefined : t('lever.intro')} />
       {gap.disciplineId == null ? (
         <p className="px-4 py-3 text-[13px] leading-relaxed text-ink-secondary">{t('lever.noDiscipline')}</p>

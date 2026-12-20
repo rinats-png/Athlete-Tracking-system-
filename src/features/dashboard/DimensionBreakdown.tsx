@@ -34,7 +34,7 @@ export function DimensionBreakdown({
         return (
           <li key={axis.dimension} className="px-4 py-3">
             <div className="flex items-baseline justify-between gap-3">
-              <span className="font-display text-[13px] font-semibold uppercase tracking-[0.08em]">
+              <span className="font-display text-[13px] font-semibold">
                 {t(`dimensions.${axis.dimension}`)}
               </span>
               <div className="flex items-baseline gap-3">

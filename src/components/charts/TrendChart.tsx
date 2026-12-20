@@ -177,7 +177,7 @@ export function TrendChart({
                 y1={H - 26}
                 x2={px}
                 y2={y(v)}
-                stroke="var(--accent)"
+                stroke="var(--series-1)"
                 strokeWidth={1}
                 opacity={0.32}
               />
@@ -207,7 +207,7 @@ export function TrendChart({
               y1={H - 26}
               x2={x(i)}
               y2={y(p.value) - 4}
-              stroke="var(--accent)"
+              stroke="var(--series-1)"
               strokeWidth={2}
             />
             <line

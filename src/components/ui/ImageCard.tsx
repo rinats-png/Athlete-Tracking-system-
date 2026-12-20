@@ -1,4 +1,5 @@
 import { Panel } from '@/components/ui/Panel'
+import { NEUTRAL_IMAGE, pictureProps } from '@/data/exerciseImages'
 import { cn } from '@/lib/utils'
 
 /**
@@ -16,9 +17,12 @@ export function ImageCard({
   children,
   ...rest
 }: React.HTMLAttributes<HTMLDivElement> & { image: string | null; float?: boolean; lift?: boolean }) {
+  // R9: das neutrale Ersatzbild ist für Fotoflächen gedacht — auf einer
+  // hellen Karte bleibt die Fläche lieber ruhig.
+  if (image === NEUTRAL_IMAGE) image = null
   return (
     <Panel float={float} lift={lift} className={cn(image && 'image-card', className)} {...rest}>
-      {image && <img src={image} alt="" loading="lazy" decoding="async" className="image-card__img" />}
+      {image && <img {...pictureProps(image, 160)} alt="" loading="lazy" decoding="async" className="image-card__img" />}
       {children}
     </Panel>
   )

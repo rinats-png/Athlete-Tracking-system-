@@ -30,3 +30,7 @@ baseline-sport.zip
 mockups/bilder/
 baseline-login.zip
 baseline-grafik-neu.zip
+public/mediapipe/
+
+# Arbeitskopien paralleler Stränge (lokal)
+.claude/worktrees/

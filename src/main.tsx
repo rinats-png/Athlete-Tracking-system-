@@ -10,15 +10,13 @@ import { createRoot } from 'react-dom/client'
 // von einem fremden Server holen — und ein externer Aufruf beim Start ist
 // zugleich ein vermeidbarer Datenabfluss. Eingebunden sind nur die
 // tatsächlich benutzten Schnitte im Latin-Subset.
-import '@fontsource/saira-condensed/latin-600.css'
-import '@fontsource/saira-condensed/latin-700.css'
-import '@fontsource/ibm-plex-sans/latin-400.css'
-import '@fontsource/ibm-plex-sans/latin-500.css'
-import '@fontsource/ibm-plex-sans/latin-600.css'
-import '@fontsource/ibm-plex-mono/latin-300.css'
-import '@fontsource/ibm-plex-mono/latin-400.css'
-import '@fontsource/ibm-plex-mono/latin-500.css'
+import './styles/fonts.css'
 import './styles/theme.css'
+// Trainingsbühnen (R6): Material und Formen von Ring, Übungskarte, Vorschau.
+import './styles/training.css'
+// Druck immer hell, unabhängig vom App-Modus — zuletzt, damit die
+// Druckpalette die Dunkel-Scopes überschreibt (docs/redesign.md R6 Punkt 8).
+import './styles/print.css'
 import { i18nReady } from './i18n'
 import { setupPwaUpdates } from './lib/pwaUpdate'
 import { installErrorCapture } from './lib/errorCapture'

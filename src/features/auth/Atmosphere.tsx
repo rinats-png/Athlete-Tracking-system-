@@ -1,57 +1,63 @@
-import { BodyFigure } from '@/components/body/BodyFigure'
+import landschaftHell from '@/assets/foto/landschaft-hell-b.webp'
+import landschaftDunkel from '@/assets/foto/landschaft-dunkel-b.webp'
+import { useTheme } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 
 /**
- * Hintergrund des Willkommensbildschirms.
+ * Hintergrund des Einstiegs (Anmeldung, Bestandswahl, Einrichtung, Sequenz).
  *
- * Bewusst kein Stockfoto: die Stimmung entsteht aus weichgezeichneten
- * Farbfeldern, einem Filmkorn und der Markenfigur als Wasserzeichen. Das lädt
- * sofort, skaliert auf jedes Format, funktioniert in beiden Themes und lässt
- * sich mit dem Farbsystem umfärben — ein Foto könnte davon nichts.
+ * Redesign R6 nach 63461/63462: eine fotografische Landschaft statt des
+ * früher gezeichneten Lichtmotivs — Hell alpines Morgenlicht mit dem Gipfel
+ * rechts, Dunkel Gegenlicht am Grat mit dunklem Vordergrund (dieselben Fotos
+ * wie «Heute», src/assets/foto/). Das Bild läuft nach unten weich in den
+ * Grund der App aus; eine leise Lasur von links hält die Schrift ruhig, wo
+ * sie über dem Himmel steht.
+ *
+ * `lasur="mitte"` (Einführungssequenz): die Schrift steht dort mittig über
+ * den Flanken; ein weicher Hof aus dem Grund hinter der Bildmitte hält sie
+ * lesbar, ohne das Foto abzudecken.
+ *
+ * Geladen wird nur das Foto des aktiven Modus (`resolved`), nicht beide.
+ *
+ * Reine Dekoration: `aria-hidden`, leerer Alternativtext, fängt keine
+ * Berührung ab. Der Aufrufer gibt `relative isolate` und schneidet seitlich
+ * ab (overflow-x-clip).
  */
-export function Atmosphere({ className }: { className?: string }) {
+export function Atmosphere({ className, lasur = 'seite' }: { className?: string; lasur?: 'seite' | 'mitte' }) {
+  const { resolved } = useTheme()
+  const dark = resolved === 'dark'
   return (
-    <div className={cn('pointer-events-none absolute inset-0 overflow-hidden', className)} aria-hidden>
-      {/* Farbfelder aus der Palette — Moss Shadow, die helle Grünspitze und
-          Stone Path. Vorher standen hier ein Türkis und ein Bernstein, die
-          zu keinem Ton der App gehörten; auf Mist White wirkten sie wie ein
-          fremdes Bild hinter der eigenen Oberfläche. */}
-      <div
-        className="absolute -top-[18%] -left-[22%] h-[75vh] w-[85vw] rounded-full opacity-60 blur-[110px]"
-        style={{ background: 'radial-gradient(circle, var(--accent) 0%, transparent 68%)' }}
+    <div
+      aria-hidden
+      className={cn(
+        'pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(74vh,620px)] overflow-hidden',
+        '[mask-image:linear-gradient(to_bottom,#000_42%,rgb(0_0_0/0.55)_68%,transparent)]',
+        // Breit: das Foto steht rechts (Gipfel rechts wie in der Vorlage) und
+        // läuft nach links aus — kein hochskaliertes Vollbild hinter der Schrift.
+        'lg:left-auto lg:w-[min(68vw,1100px)] lg:[mask-composite:intersect] lg:[mask-image:linear-gradient(to_bottom,#000_42%,rgb(0_0_0/0.55)_68%,transparent),linear-gradient(to_right,transparent,#000_40%)]',
+        className,
+      )}
+    >
+      <img
+        src={dark ? landschaftDunkel : landschaftHell}
+        alt=""
+        decoding="async"
+        draggable={false}
+        className={cn(
+          'size-full object-cover object-[72%_32%] select-none lg:object-[70%_28%]',
+          // Hell dezent zurückgenommen (Morgendunst), dunkel voll: der
+          // Lichtsaum am Grat trägt die Stimmung.
+          dark ? 'opacity-95' : 'opacity-90',
+        )}
       />
-      <div
-        className="absolute top-[22%] -right-[28%] h-[70vh] w-[80vw] rounded-full opacity-45 blur-[120px]"
-        style={{ background: 'radial-gradient(circle, var(--accent-glow) 0%, transparent 70%)' }}
-      />
-      <div
-        className="absolute -bottom-[25%] left-[8%] h-[65vh] w-[75vw] rounded-full opacity-38 blur-[120px]"
-        style={{ background: 'radial-gradient(circle, var(--line-strong) 0%, transparent 72%)' }}
-      />
-
-      {/* Markenfigur als Wasserzeichen — verbindet den Einstieg mit dem
-          Dashboard, ohne sich in den Vordergrund zu drängen. */}
-      <div className="absolute inset-x-0 top-[9%] bottom-[4%] flex justify-center opacity-[0.16]">
-        <BodyFigure scores={{}} plain className="h-full" ariaLabel="" />
-      </div>
-
-      {/* Filmkorn. Ohne das wirken grosse Verläufe auf OLED-Displays gebändert. */}
-      <svg className="absolute inset-0 h-full w-full opacity-[0.22] mix-blend-overlay">
-        <filter id="atmosphere-grain">
-          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#atmosphere-grain)" />
-      </svg>
-
-      {/* Abdunkeln nach unten, damit die Glasfläche darauf lesbar bleibt. */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(to bottom, color-mix(in oklab, var(--plane) 55%, transparent) 0%, color-mix(in oklab, var(--plane) 20%, transparent) 38%, color-mix(in oklab, var(--plane) 82%, transparent) 100%)',
-        }}
-      />
+      {/* Lasur: links und oben ein Hauch Grund, damit Kopfzeile und
+          Überschrift auf dem Himmel ruhig stehen; rechts bleibt der Gipfel frei. */}
+      {lasur === 'seite' ? (
+        <div className="absolute inset-0 bg-[linear-gradient(100deg,var(--plane)_0%,color-mix(in_oklab,var(--plane)_62%,transparent)_30%,transparent_62%)] opacity-80" />
+      ) : (
+        <div className="absolute inset-0 bg-[radial-gradient(64%_26%_at_50%_50%,color-mix(in_oklab,var(--plane)_88%,transparent)_0%,color-mix(in_oklab,var(--plane)_50%,transparent)_55%,transparent_100%)]" />
+      )}
+      <div className="absolute inset-x-0 top-0 h-24 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--plane)_55%,transparent),transparent)]" />
     </div>
   )
 }

@@ -6,6 +6,7 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { TrendChart } from '@/components/charts/TrendChart'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { PhotoCard } from '@/components/ui/PhotoCard'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf } from '@/features/shared/profileContext'
@@ -14,6 +15,7 @@ import { describeTest } from '@/domain/testModel'
 import { rateResult } from '@/domain/rating'
 import { EQUIPMENT_BY_ID } from '@/data/equipment'
 import { ProcedurePanel } from './ProcedurePanel'
+import { testImageUrl } from '@/data/testImages'
 import { formatDate, formatDuration, formatNumber } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { gapsForTest } from '@/data/references'
@@ -71,17 +73,21 @@ export function TestDetailScreen() {
         eyebrow={`${t(`categories.${test.category}`)} · ${t(`dimensions.${test.dimension}`)}`}
         title={pick(test.name, locale)}
         intro={pick(test.summary, locale)}
-        action={
-          <Button asChild variant="primary">
-            <Link to={`/tests/${test.slug}`}>
-              <Play size={14} strokeWidth={2.5} aria-hidden />
-              {t('testInfo.run')}
-            </Link>
-          </Button>
-        }
       />
 
-      <div className="grid gap-4 lg:grid-cols-5">
+      {/* Der Test als Blickfang mit dem nächsten Schritt (Fotokarte der
+          Vorlage: Text links unten, Aktion rechts unten). */}
+      <PhotoCard image={testImageUrl(test.slug)} className="mb-4 min-h-[188px] gap-3 p-5" data-testid="test-detail-hero">
+        <span className="line-clamp-3 max-w-[30ch] text-[17px] leading-snug font-semibold">{pick(test.summary, locale)}</span>
+        <Button asChild variant="primary" className="self-start">
+          <Link to={`/tests/${test.slug}`}>
+            <Play size={14} strokeWidth={2.5} aria-hidden />
+            {t('testInfo.run')}
+          </Link>
+        </Button>
+      </PhotoCard>
+
+      <div className="grid gap-4 lg:grid-cols-5 [&>*]:min-w-0">
         <div className="space-y-4 lg:col-span-3">
           <Panel>
             <PanelHeader title={t('testInfo.protocol')} />
@@ -201,7 +207,7 @@ export function TestDetailScreen() {
         </div>
 
         <div className="space-y-4 lg:col-span-2">
-          <Panel ticked>
+          <Panel>
             <PanelHeader title={t('testInfo.standing')} action={rating && <RatingWord level={rating.level} />} />
             {latest == null ? (
               <p className="px-4 py-4 text-[13px] text-ink-secondary">{t('testDetail.noResults')}</p>
@@ -226,7 +232,10 @@ export function TestDetailScreen() {
             <Panel>
               <PanelHeader title={t('testInfo.history')} subtitle={test.primaryUnit} />
               <div className="px-2 py-3">
-                <TrendChart points={points} unit={test.primaryUnit} locale={locale} label={pick(test.name, locale)} showFit />
+                {/* Datenfarbe (Reihe 1) statt Aktionsfarbe. */}
+                <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
+                  <TrendChart points={points} unit={test.primaryUnit} locale={locale} label={pick(test.name, locale)} showFit />
+                </div>
               </div>
               <Button asChild variant="ghost" size="sm" className="m-2">
                 <Link to={`/verlauf/test/${test.slug}`}>{t('result.toHistory')}</Link>

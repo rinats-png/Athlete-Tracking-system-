@@ -30,7 +30,6 @@ import { NextTestCard } from '@/components/signature/NextTestCard'
 import { performanceScore } from '@/domain/performanceScore'
 import { requirementGap } from '@/domain/requirementGap'
 import { LeverPanel } from './LeverPanel'
-import { CompetitionPanel } from './CompetitionPanel'
 import { BetweenTestsPanel } from './BetweenTestsPanel'
 import { DiaryTodayCard } from './DiaryTodayCard'
 // Hinweise und Tageskontext werden nachgeladen: Regelwerk und Rechnungen
@@ -39,6 +38,10 @@ import { DiaryTodayCard } from './DiaryTodayCard'
 const InsightsSummary = lazy(() => import('@/features/insights/InsightsSummary').then((m) => ({ default: m.InsightsSummary })))
 const ReadinessContextPanel = lazy(() => import('@/features/readiness/ReadinessContextPanel').then((m) => ({ default: m.ReadinessContextPanel })))
 import { pick } from '@/i18n/pick'
+
+// Die Wettkampfkarte steht weit unten und erscheint verzögert (rise 600 ms) —
+// sie wird nachgeladen, damit das Startpaket unter 1100 KB bleibt.
+const CompetitionPanel = lazy(() => import('./CompetitionPanel').then((m) => ({ default: m.CompetitionPanel })))
 
 /**
  * Die Übersicht (Konzept §6): nur das Wichtigste.
@@ -165,24 +168,25 @@ export function OverviewScreen() {
       />
 
       {overdue.length > 0 && (
-        <Link to="/verlauf/erinnerungen" className="mb-4 flex min-h-12 items-center justify-between gap-3 border border-warning/60 bg-warning/10 px-4 py-2 text-[13px]">
+        <Link to="/verlauf/erinnerungen" className="mb-4 flex min-h-12 items-center justify-between gap-3 rounded-[var(--radius-md)] border border-warning/40 bg-warning/10 px-4 py-2 text-[13px]">
           <span>{t('overview.overdue', { count: overdue.length })}</span>
           <ArrowRight size={16} aria-hidden />
         </Link>
       )}
 
       {/*
-       * Das Leistungsprofil als Orb — das Signature-Element. Darunter die
-       * drei bestbelegten Achsen als versetzte Wertkarten: die Versetzung
-       * ist kontrolliert (feste Offsets), nicht zufällig, damit die Gruppe
-       * lebendig wirkt und trotzdem lesbar bleibt.
+       * Das Leistungsprofil als Orb — der eine Blickfang (Datenfarbe Reihe 1).
+       * Darunter die drei bestbelegten Achsen als Wertkarten auf gemeinsamer
+       * Grundlinie (Vorlage: Kanten an gemeinsamen Achsen, kein Versatz).
        */}
       <section className="rise mb-4">
-        <PerformanceOrb axes={axes} score={score} />
+        <div style={{ ['--accent' as string]: 'var(--series-1)', ['--accent-glow' as string]: 'color-mix(in srgb, var(--series-1) 60%, var(--plane))' }}>
+          <PerformanceOrb axes={axes} score={score} />
+        </div>
 
         <ul className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
           {topAxes.map((axis, i) => (
-            <li key={axis.axisId} style={{ marginTop: [4, 22, 0][i] ?? 0 }}>
+            <li key={axis.axisId}>
               <ValueCard
                 className="rise"
                 style={{ ['--rise-delay' as string]: `${150 + i * 90}ms` }}
@@ -219,7 +223,9 @@ export function OverviewScreen() {
        */}
       <div className="mb-4 grid gap-4 md:grid-cols-2 md:items-start">
         <LeverPanel gap={gap} compact className="rise" style={{ ['--rise-delay' as string]: '520ms' }} />
-        <CompetitionPanel data={data} className="rise" style={{ ['--rise-delay' as string]: '600ms' }} />
+        <Suspense fallback={null}>
+          <CompetitionPanel data={data} className="rise" style={{ ['--rise-delay' as string]: '600ms' }} />
+        </Suspense>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
@@ -245,7 +251,7 @@ export function OverviewScreen() {
             <div className="px-4 py-3">
               {potential ? (
                 <>
-                  <p className="font-display text-[22px] leading-none font-bold">
+                  <p className="font-display text-[22px] leading-none font-semibold">
                     {axisLabel(potential.axisId, t, locale)}
                   </p>
                   <p className="mt-1.5 text-[13px] text-ink-secondary">

@@ -82,12 +82,74 @@ test.describe('Programmbibliothek', () => {
       const a = auditPlan(p, weeksOf(p.plan_id), index, exercises)
       positions += a.positions
       expect(a.unknownExercises, p.plan_id).toEqual([])
+      expect(a.unresolvedTextRefs, p.plan_id).toEqual([])
       expect(a.intentMismatches, p.plan_id).toEqual([])
       expect(a.templateMismatches, p.plan_id).toEqual([])
       expect(a.autonomyTooLoose, p.plan_id).toBe(false)
       expect(a.violations, `${p.plan_id}: ${JSON.stringify(a.violations.slice(0, 3))}`).toEqual([])
     }
     expect(positions).toBe(2089)
+  })
+
+  test('R10.2 Übungskennungen in Beschreibungen: Kurz- und Vollform lösen auf, falscher Bereich nicht', async () => {
+    const { exerciseTextRefs } = await import('../src/domain/library')
+    const ref = (t: string) => exerciseTextRefs(t, exercises).map((r) => r.id)
+    expect(ref('EX_SPD_093 A-/B-Skip')).toEqual(['EX_SPD_093_A_SKIP_B_SKIP'])
+    expect(ref('EX_SPD_093_A_SKIP_B_SKIP')).toEqual(['EX_SPD_093_A_SKIP_B_SKIP'])
+    expect(ref('EX_PLYO_093 A-/B-Skip')).toEqual([null])
+    expect(ref('EX_SPD_999')).toEqual([null])
+    expect(ref('EX_MOB_106 Beinschwingen + EX_SPD_093')).toEqual(['EX_MOB_106_AKTIVE_BEINSCHWINGEN', 'EX_SPD_093_A_SKIP_B_SKIP'])
+    expect(ref('ohne Kennung')).toEqual([])
+  })
+
+  test('R10.2 alle Übungskennungen in Plänen und Übersetzungen existieren', async () => {
+    const { exerciseTextRefs } = await import('../src/domain/library')
+    const bad: string[] = []
+    for (const p of index.plans) {
+      for (const w of weeksOf(p.plan_id)) for (const s of w.sessions) for (const it of s.items) {
+        const id = (it as { exercise_id?: string }).exercise_id
+        if (id && !exercises.some((e) => e.id === id)) bad.push(`${p.plan_id}: ${id}`)
+      }
+    }
+    for (const lang of readdirSync(new URL('i18n/', dir))) {
+      const table = JSON.parse(readFileSync(new URL(`i18n/${lang}/plans.json`, dir), 'utf8')) as Record<string, string>
+      for (const v of Object.values(table)) for (const r of exerciseTextRefs(v, exercises)) if (!r.id) bad.push(`${lang}: ${r.token}`)
+    }
+    expect(bad).toEqual([])
+  })
+
+  test('weitere Grenzen: Pause und Prozent des 1RM jeder Position liegen in ihrer Regel', async () => {
+    const { auditPlan, parsePct1rm, checkDoseExtra } = await import('../src/domain/library')
+    expect(parsePct1rm('70 % 1RM')).toEqual({ min: 70, max: 70 })
+    expect(parsePct1rm('72,5 % 1RM')).toEqual({ min: 72.5, max: 72.5 })
+    expect(parsePct1rm('60–65 % 1RM')).toEqual({ min: 60, max: 65 })
+    expect(parsePct1rm('60–65 %')).toBeNull()
+    expect(parsePct1rm(null)).toBeNull()
+    const rule = { dose_bounds: { rest_s: [90, 300], intensity_pct_1rm: [75, 90] } } as never
+    const item = { kind: 'exercise', rest_s: 60, intensity: '95 % 1RM' } as never
+    expect(checkDoseExtra(item, rule).map((f) => f.field)).toEqual(['rest_s', 'intensity_pct_1rm'])
+    for (const p of index.plans) {
+      const a = auditPlan(p, weeksOf(p.plan_id), index, exercises)
+      expect(a.findings, `${p.plan_id}: ${JSON.stringify(a.findings.slice(0, 3))}`).toEqual([])
+    }
+  })
+
+  test('Entlastungs- und Taperwochen: RPE unter der Obergrenze; Umfang gegenüber den Regeln als Befund', async () => {
+    const { auditDeload } = await import('../src/domain/library')
+    const found: Record<string, string[]> = {}
+    for (const p of index.plans) {
+      const d = auditDeload(p, weeksOf(p.plan_id), index)
+      expect(d.filter((x) => x.kind === 'rpe'), `${p.plan_id}: RPE`).toEqual([])
+      const vol = d.filter((x) => x.kind === 'volume_share')
+      if (vol.length) found[p.plan_id] = vol.map((x) => `W${x.week}=${x.value}`)
+    }
+    // Befund für den Seed-Autor (docs/trainingsbibliothek.md, Bereich 7): diese Entlastungswochen
+    // liegen mit ihrem Umfang (Sätze) außerhalb des Bandes ihrer Regel. Ändert der Seed sich,
+    // schlägt dieser Fall an und die Liste wird neu bewertet — sie wird nicht stillschweigend gepflegt.
+    expect(found).toEqual({
+      PLN_HYROX_PERF_12W: ['W4=0.94', 'W8=0.94', 'W12=0.84'],
+      PLN_PL_PEAK_8W: ['W8=0.29'],
+    })
   })
 
   test('alle Regeln ungeprüft → kein Plan gilt als geprüft; Quellen nur mit DOI', async () => {
@@ -142,6 +204,10 @@ test.describe('Übungsdatenbank: Bildschirm', () => {
     await page.getByTestId('exdb-pattern-JUMP_PLYOMETRIC').click()
     await expect(page.getByTestId('exdb-item-EX_PLYO_053_DEPTH_JUMP')).toBeVisible()
     await expect(page.getByTestId('exdb-item-EX_STR_BAR_001_KNIEBEUGE')).toHaveCount(0)
+    // R10.4: erweiterte Filter liegen im zugeklappten Glasfeld.
+    await expect(page.getByTestId('exdb-self')).toBeHidden()
+    await page.getByTestId('exdb-filter-toggle').click()
+    await expect(page.getByTestId('exdb-filter-toggle')).toHaveAttribute('aria-expanded', 'true')
     await page.getByTestId('exdb-self').check()
     await expect(page.getByTestId('exdb-item-EX_PLYO_053_DEPTH_JUMP')).toHaveCount(0)
     await page.getByTestId('exdb-pattern-all').click()
@@ -160,6 +226,46 @@ test.describe('Übungsdatenbank: Bildschirm', () => {
     await expect(page).toHaveURL(/\/plan\/uebungen\/EX_/)
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(over).toBeLessThanOrEqual(0)
+  })
+  test('R10.4 Datenbank mobil: Liste beim Öffnen sichtbar, Filter im Glas, aktive Filter entfernbar, Zurücksetzen', async ({ page }) => {
+    const { openDemo } = await import('./helpers')
+    await openDemo(page)
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/plan/uebungen', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('exdb-list')).toContainText('128')
+    // Mehrere Übungen ganz sichtbar oberhalb der Navigation, ohne zu scrollen.
+    const visible = await page.evaluate(() => {
+      const bottom = Math.min(document.querySelector('[data-testid="nav-dock"]')?.getBoundingClientRect().top ?? innerHeight, innerHeight)
+      return [...document.querySelectorAll('[data-testid^="exdb-item-"]')].filter((a) => { const b = a.getBoundingClientRect(); return b.top >= 0 && b.bottom <= bottom }).length
+    })
+    expect(visible).toBeGreaterThanOrEqual(3)
+    // Schnellmuster: eine Zeile, Seite ohne waagrechten Überlauf.
+    const tops = await page.locator('[data-testid^="exdb-pattern-"]').evaluateAll((els) => new Set(els.filter((e) => e.tagName === 'BUTTON').map((e) => Math.round(e.getBoundingClientRect().top))).size)
+    expect(tops).toBe(1)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
+    // Glasfeld zu, Suche direkt erreichbar.
+    await expect(page.getByTestId('exdb-filters')).toBeHidden()
+    await expect(page.getByTestId('exdb-search')).toBeInViewport()
+    await expect(page.getByTestId('exdb-active')).toHaveCount(0)
+    await page.getByTestId('exdb-filter-toggle').click()
+    await expect(page.getByTestId('exdb-filters')).toBeVisible()
+    await expect(page.getByTestId('exdb-filters')).toHaveClass(/k-glass/)
+    await page.getByTestId('exdb-complexity').selectOption('LOW')
+    await page.getByTestId('exdb-self').check()
+    await page.getByTestId('exdb-pattern-JUMP_PLYOMETRIC').click()
+    await expect(page.getByTestId('exdb-filter-count')).toHaveText('3')
+    await expect(page.getByTestId('exdb-active')).toContainText('Allein ausführbar')
+    // Einzelnen Filter entfernen …
+    await page.getByTestId('exdb-active-self').click()
+    await expect(page.getByTestId('exdb-self')).not.toBeChecked()
+    await expect(page.getByTestId('exdb-filter-count')).toHaveText('2')
+    // … oder alle zurücksetzen; die Suche bleibt stehen.
+    await page.getByTestId('exdb-search').fill('sprung')
+    await page.getByTestId('exdb-reset').click()
+    await expect(page.getByTestId('exdb-active')).toHaveCount(0)
+    await expect(page.getByTestId('exdb-complexity')).toHaveValue('')
+    await expect(page.getByTestId('exdb-pattern-all')).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByTestId('exdb-search')).toHaveValue('sprung')
   })
 })
 
@@ -329,7 +435,9 @@ test('Sportarten-Entscheid v4: Muay Thai, 800 m, 1500 m mit Kerntests aus dem Ge
     expect(d, id).toBeTruthy()
     const core = d.tests.filter((t) => t.role === 'core')
     expect(core.length, id).toBeGreaterThanOrEqual(4)
-    for (const t of core) expect(t.documentLabel, `${id} ${t.slug}`).toMatch(/^Gesamtmaster v3, 8\.\d/)
+    // Hinter dem Kernsatz aus dem Gesamtmaster dürfen nur «Kern»-Nennungen der Mastertabelle v2 stehen (sportProfilesCore.spec.ts).
+    for (const t of core) expect(t.documentLabel, `${id} ${t.slug}`).toMatch(/^(Gesamtmaster v3, 8\.\d|Mastertabelle v2 \(Kern\)$)/)
+    expect(core.filter((t) => t.documentLabel?.startsWith('Gesamtmaster')).length, id).toBeGreaterThanOrEqual(4)
   }
   expect(DISCIPLINES.find((d) => d.id === 'muay_thai')!.dimensionWeights).toEqual({ strength_endurance: 1, power: 0.9, endurance: 0.8, agility: 0.6, relative_strength: 0.6 })
   for (const slug of ['strength_5rm', 'strength_3rm', 'strength_10rm', 'hyrox_half_sim', 'gpp_circuit', 'hr_recovery_60s', 'opener_simulation']) expect(getTest(slug), slug).toBeTruthy()

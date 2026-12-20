@@ -16,6 +16,8 @@ import { disciplineById } from '@/data/sportProfiles'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
 import { cn } from '@/lib/utils'
+import { GOALS_OF_DISCIPLINE } from '@/domain/library'
+import { CoachRecommendation } from '@/features/plan/CoachRecommendation'
 
 /**
  * Bewertungstor und Leistungsprofil vor dem Planvorschlag (Trainingsbereich Etappe 6).
@@ -31,16 +33,20 @@ export function PlanGateScreen() {
   const mode = planMode(import.meta.env?.VITE_TRAINING_PLAN)
   const profile = data.profile
   const discipline = disciplineById(profile.disciplineId)
+  // Berechnen kann KYDON nur für die Pilotfamilien; empfehlen (KYDON-Coach) auch
+  // für Sportarten, denen der Programm-Seed Bibliothekspläne zuordnet.
   const supported = familyOfDiscipline(profile.disciplineId) != null
+  const hasLibrary = (GOALS_OF_DISCIPLINE[profile.disciplineId ?? ''] ?? []).length > 0
 
-  const gate = useMemo(() => {
+  const { gate, gap } = useMemo(() => {
     const asOf = new Date()
     const axes = radarProfile(data.results, 'population', asOf, profile.disciplineId)
-    return assessmentGate(requirementGap(axes, profile.disciplineId), axes, dataConfidence(data.results, asOf).level, asOf)
+    const gap = requirementGap(axes, profile.disciplineId)
+    return { gap, gate: assessmentGate(gap, axes, dataConfidence(data.results, asOf).level, asOf) }
   }, [data.results, profile.disciplineId])
 
   if (mode === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
-  if (!discipline || !supported) return <EmptyState title={t('gate.title')} body={discipline ? t('plan.unsupported') : t('plan.noDiscipline')} />
+  if (!discipline || (!supported && !hasLibrary)) return <EmptyState title={t('gate.title')} body={discipline ? t('plan.unsupported') : t('plan.noDiscipline')} />
 
   return (
     <div data-testid="plan-gate">
@@ -55,7 +61,7 @@ export function PlanGateScreen() {
               <li key={l} data-testid={`gate-level-${l}`} data-reached={reached} className={cn('flex gap-3 border-t border-line px-4 py-3 first:border-t-0', !reached && 'opacity-70')}>
                 <Icon size={18} className="mt-0.5 shrink-0" aria-hidden />
                 <div>
-                  <p className="font-display text-[15px] font-bold">{t(`gate.level.${l}.name`)}<span className="ml-2 text-[12px] font-normal text-ink-secondary">{t(reached ? 'gate.reached' : 'gate.locked')}</span></p>
+                  <p className="font-display text-[15px] font-semibold">{t(`gate.level.${l}.name`)}<span className="ml-2 text-[12px] font-normal text-ink-secondary">{t(reached ? 'gate.reached' : 'gate.locked')}</span></p>
                   <p className="text-[13px] text-ink-secondary">{t(`gate.level.${l}.body`)}</p>
                 </div>
               </li>
@@ -71,7 +77,7 @@ export function PlanGateScreen() {
           {gate.rows.map((r) => (
             <li key={r.axisId} data-testid={`gate-row-${r.dimension}`} data-status={r.status} className="flex items-start justify-between gap-3 border-t border-line px-4 py-3">
               <div>
-                <p className="font-display text-[14px] font-bold">{t(`dimensions.${r.dimension}`)}</p>
+                <p className="font-display text-[14px] font-semibold">{t(`dimensions.${r.dimension}`)}</p>
                 <p className="text-[12px] text-ink-secondary">
                   {t(r.required ? 'gate.required' : 'gate.recommended')} · {t(`gate.status.${r.status}`, { n: r.measurements, days: r.ageDays ?? 0, max: GATE_MAX_AGE_DAYS })}
                 </p>
@@ -88,7 +94,7 @@ export function PlanGateScreen() {
           {gate.open ? (
             <>
               <p className="text-[14px]">{t('gate.open')}</p>
-              <Link to="/plan/neu" data-testid="gate-compute" className="inline-flex min-h-11 items-center rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink">{t('gate.compute')}</Link>
+              {supported && <Link to="/plan/neu" data-testid="gate-compute" className="k-action inline-flex min-h-11 items-center px-5 text-[13px] font-semibold">{t('gate.compute')}</Link>}
             </>
           ) : (
             <>
@@ -97,12 +103,14 @@ export function PlanGateScreen() {
                 {gate.missing.map((m) => <li key={m.axisId} data-testid={`gate-missing-${m.dimension}`}>{t(`dimensions.${m.dimension}`)}</li>)}
                 {gate.missing.length === 0 && <li>{t('gate.reliabilityMissing')}</li>}
               </ul>
-              <Link to="/diagnostik" data-testid="gate-plan-tests" className="inline-flex min-h-11 items-center rounded-pill bg-accent px-5 text-[13px] font-semibold text-accent-ink">{t('gate.planTests')}</Link>
-              {mode === 'preview' && <p><Link to="/plan/neu" data-testid="gate-preview" className="inline-flex min-h-11 items-center text-[12px] text-ink-muted underline underline-offset-2">{t('gate.preview')}</Link></p>}
+              <Link to="/diagnostik" data-testid="gate-plan-tests" className="k-action inline-flex min-h-11 items-center px-5 text-[13px] font-semibold">{t('gate.planTests')}</Link>
+              {mode === 'preview' && supported && <p><Link to="/plan/neu" data-testid="gate-preview" className="inline-flex min-h-11 items-center text-[12px] text-ink-muted underline underline-offset-2">{t('gate.preview')}</Link></p>}
             </>
           )}
         </div>
       </Panel>
+
+      <CoachRecommendation discipline={discipline} gate={gate} gap={gap} mode={mode} />
     </div>
   )
 }

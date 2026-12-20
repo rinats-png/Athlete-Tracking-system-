@@ -1,0 +1,282 @@
+/* ==========================================================================
+   KYDON — Trainingsbühnen (R6, Vorlagen 63461 Hell und 63462 Dunkel)
+   --------------------------------------------------------------------------
+   Material und Formen der Vollbild-Bühnen: Satz (SetStage), Pause
+   (RestRing), Zeit (TimeStage), Rundenuhr, Lauf, Player und der Ring des
+   Schnelltimers. Eigene Datei, damit das allgemeine Designsystem
+   (theme.css) unberührt bleibt; benutzt dessen Rollen (--k-ring-*, --ink,
+   --focus, --shadow-hue …) und ergänzt nur --kt-* für das Material.
+
+   Bausteine (src/features/workout/Stage.tsx):
+     .kt-scene   Bühnenfläche: Feld des Modus, Lichtquelle oben, Welle am Fuß
+     .kt-ring    Ring mit Glasscheibe; [data-open] = offene Zeitmessung ohne
+                 Ganzes: nur Scheibe, keine Spur, kein Bogen
+     .kt-at-*    Bedienelemente in den freien Ecken bzw. am Fuß der Scheibe
+     .kt-btn     runde Glastaste (mehrschichtig, Lichtkante oben)
+     .kt-card    Übungskarte mit geschwungener Unterkante (Maske) und
+                 Lichtlinie (CardEdge)
+     .kt-next    «Als Nächstes»: kleine geschwungene Bildkarte
+
+   Bewusst unlayered und nach theme.css geladen (main.tsx): gleiche
+   Spezifität gewinnt hier. Kein backdrop-filter — die Bühnen liegen über
+   einem ruhigen Feld, Glas entsteht aus Verlauf, Kante und Schatten. Kein
+   Neon, kein Dauerleuchten: Lichtpunkt und Lichtlinie sind klein und matt.
+   ========================================================================== */
+
+:root {
+  /* Ring: flache Rinne, Schatten, Glanz, Lichtpunkt. */
+  --kt-track: rgb(74 74 64 / 0.075);
+  --kt-groove-in: rgb(60 52 40 / 0.10);
+  --kt-groove-out: rgb(255 255 255 / 0.95);
+  --kt-arc-shadow: rgb(46 92 40 / 0.11);
+  --kt-sheen: #FFFFFF;
+  --kt-sheen-o: 0.7;
+  --kt-dot-core: #FFFFFF;
+  --kt-dot-mid: #BFE68F;
+  --kt-dot-edge: rgb(255 255 255 / 0.95);
+  --kt-dot-halo: 0.16;
+  /* Glasscheibe im Ring: perlweiß, oben links belichtet, weicher Bodenschatten. */
+  --kt-disc: radial-gradient(110% 92% at 32% 14%, #FFFFFF 0%, #FCFBF8 40%, #F1EEE8 100%);
+  --kt-disc-shadow: 0 26px 48px -24px rgb(70 58 40 / 0.36), 0 4px 12px -4px rgb(70 58 40 / 0.10), inset 0 1.5px 0 #FFFFFF, inset 0 -18px 30px -8px rgb(120 108 84 / 0.09);
+  --kt-rim-hi: rgb(255 255 255 / 0.95);
+  --kt-rim-lo: rgb(70 58 40 / 0.07);
+  /* Tasten und kleine Glasflächen. */
+  --kt-btn: linear-gradient(165deg, #FFFFFF 0%, #F9F7F3 55%, #EFECE6 100%);
+  --kt-btn-shadow: inset 0 1px 0 #FFFFFF, inset 0 -2px 4px rgb(120 105 80 / 0.10), 0 12px 22px -12px rgb(70 58 40 / 0.45), 0 1px 3px rgb(70 58 40 / 0.10);
+  --kt-soft: linear-gradient(165deg, rgb(255 255 255 / 0.78), rgb(255 255 255 / 0.52));
+  --kt-soft-shadow: inset 0 1px 0 #FFFFFF, 0 8px 18px -12px rgb(70 58 40 / 0.35);
+  --kt-pick: rgb(255 255 255 / 0.95);
+  --kt-hair: rgb(70 58 40 / 0.10);
+  /* Übungskarte: helles Glas, blattgrüner Schein unten rechts, Lichtlinie. */
+  --kt-card-bg:
+    radial-gradient(62% 92% at 80% 112%, rgb(166 214 112 / 0.34), transparent 72%),
+    radial-gradient(80% 70% at 8% -12%, rgb(255 255 255 / 0.9), transparent 62%),
+    linear-gradient(160deg, rgb(255 255 255 / 0.97), rgb(253 252 249 / 0.90) 56%, rgb(244 245 236 / 0.92));
+  --kt-card-edge: #FFFFFF;
+  --kt-card-side: rgb(255 255 255 / 0.75);
+  --kt-card-drop: 0 16px 20px rgb(70 58 40 / 0.12);
+  --kt-line: #7DBA4D;
+  --kt-line-glow: 0.20;
+  --kt-next-bg: radial-gradient(70% 120% at 100% 100%, rgb(198 226 150 / 0.36), transparent 70%), linear-gradient(160deg, rgb(255 255 255 / 0.96), rgb(252 251 247 / 0.86));
+  --kt-next-shadow: inset 0 1px 0 #FFFFFF, 0 14px 26px -18px rgb(70 58 40 / 0.45);
+  /* Bühnenfläche: Morgenlicht oben rechts, Blattgrün am Fuß. */
+  --kt-scene-light:
+    radial-gradient(80% 42% at 90% -4%, rgb(255 243 224 / 0.95), transparent 70%),
+    radial-gradient(70% 36% at 0% 104%, rgb(216 234 196 / 0.55), transparent 70%);
+  --kt-scene-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23E6EBA6' stop-opacity='0'/%3E%3Cstop offset='.55' stop-color='%23C3E096' stop-opacity='.42'/%3E%3Cstop offset='1' stop-color='%2382BE59' stop-opacity='.30'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 158C92 128 168 182 258 126S362 66 400 74V200H0Z' fill='url(%23g)'/%3E%3Cpath d='M0 158C92 128 168 182 258 126S362 66 400 74' fill='none' stroke='white' stroke-opacity='.85' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --kt-track: rgb(247 251 248 / 0.065);
+    --kt-groove-in: rgb(0 0 0 / 0.50);
+    /* R9: dunkle Athleten und Geräte auf dunklem Glas — ein schwacher, runder
+       Lichthof hinter dem Motiv, der zum Rand hin ganz ausläuft (keine Kante). */
+    --cutout-glow: radial-gradient(closest-side, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.05) 62%, transparent);
+    --kt-groove-out: rgb(255 255 255 / 0.075);
+    --kt-arc-shadow: rgb(0 0 0 / 0.38);
+    --kt-sheen: #FFF7DC;
+    --kt-sheen-o: 0.5;
+    --kt-dot-core: #F3FFE8;
+    --kt-dot-mid: #79E19A;
+    --kt-dot-edge: rgb(255 255 255 / 0.38);
+    --kt-dot-halo: 0.20;
+    --kt-disc: radial-gradient(78% 62% at 20% 90%, rgb(34 197 94 / 0.17), transparent 64%), radial-gradient(110% 90% at 36% 8%, rgb(255 255 255 / 0.075), transparent 58%), linear-gradient(165deg, #2C3135, #1E2225 72%);
+    --kt-disc-shadow: 0 32px 58px -24px rgb(0 0 0 / 0.78), 0 2px 10px rgb(0 0 0 / 0.26), inset 0 1px 0 rgb(255 252 241 / 0.14), inset 0 -22px 34px -10px rgb(0 0 0 / 0.34);
+    --kt-rim-hi: rgb(255 252 241 / 0.12);
+    --kt-rim-lo: rgb(0 0 0 / 0.40);
+    --kt-btn: linear-gradient(165deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.04) 60%), #262B2F;
+    --kt-btn-shadow: inset 0 1px 0 rgb(255 252 241 / 0.20), inset 0 -2px 5px rgb(0 0 0 / 0.30), 0 14px 26px -14px rgb(0 0 0 / 0.85);
+    --kt-soft: linear-gradient(165deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.03)), rgb(34 38 41 / 0.72);
+    --kt-soft-shadow: inset 0 1px 0 rgb(255 252 241 / 0.13), 0 10px 22px -14px rgb(0 0 0 / 0.8);
+    --kt-pick: rgb(255 255 255 / 0.10);
+    --kt-hair: rgb(255 255 255 / 0.08);
+    --kt-card-bg:
+      radial-gradient(58% 86% at 78% 114%, rgb(34 197 94 / 0.24), transparent 70%),
+      radial-gradient(90% 70% at 6% -14%, rgb(255 255 255 / 0.10), transparent 60%),
+      linear-gradient(160deg, rgb(62 67 70 / 0.80), rgb(36 40 43 / 0.88));
+    --kt-card-edge: rgb(255 252 241 / 0.22);
+    --kt-card-side: rgb(255 255 255 / 0.06);
+    --kt-card-drop: 0 18px 24px rgb(0 0 0 / 0.42);
+    --kt-line: #34D274;
+    --kt-line-glow: 0.30;
+    --kt-next-bg: radial-gradient(70% 120% at 100% 100%, rgb(34 197 94 / 0.12), transparent 70%), linear-gradient(160deg, rgb(255 255 255 / 0.085), rgb(255 255 255 / 0.03)), rgb(34 38 41 / 0.70);
+    --kt-next-shadow: inset 0 1px 0 rgb(255 252 241 / 0.14), 0 16px 28px -18px rgb(0 0 0 / 0.85);
+    --kt-scene-light:
+      radial-gradient(70% 40% at 94% -2%, rgb(122 62 78 / 0.17), transparent 70%),
+      radial-gradient(80% 42% at 50% 36%, rgb(34 197 94 / 0.06), transparent 72%);
+    --kt-scene-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2323BB58' stop-opacity='.10'/%3E%3Cstop offset='1' stop-color='%2323BB58' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='l' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23A89A8E' stop-opacity='0'/%3E%3Cstop offset='.55' stop-color='%2322C55E' stop-opacity='.42'/%3E%3Cstop offset='1' stop-color='%23A6D17B' stop-opacity='.18'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 158C92 128 168 182 258 126S362 66 400 74V200H0Z' fill='url(%23g)'/%3E%3Cpath d='M0 158C92 128 168 182 258 126S362 66 400 74' fill='none' stroke='url(%23l)' stroke-width='1.4'/%3E%3C/svg%3E");
+  }
+}
+
+:root[data-theme="dark"],
+.scope-dark {
+  /* R9: dunkle Athleten und Geräte auf dunklem Glas — ein schwacher, runder
+     Lichthof hinter dem Motiv, der zum Rand hin ganz ausläuft (keine Kante). */
+  --cutout-glow: radial-gradient(closest-side, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.05) 62%, transparent);
+  --kt-track: rgb(247 251 248 / 0.065);
+  --kt-groove-in: rgb(0 0 0 / 0.50);
+  --kt-groove-out: rgb(255 255 255 / 0.075);
+  --kt-arc-shadow: rgb(0 0 0 / 0.38);
+  --kt-sheen: #FFF7DC;
+  --kt-sheen-o: 0.5;
+  --kt-dot-core: #F3FFE8;
+  --kt-dot-mid: #79E19A;
+  --kt-dot-edge: rgb(255 255 255 / 0.38);
+  --kt-dot-halo: 0.20;
+  --kt-disc: radial-gradient(78% 62% at 20% 90%, rgb(34 197 94 / 0.17), transparent 64%), radial-gradient(110% 90% at 36% 8%, rgb(255 255 255 / 0.075), transparent 58%), linear-gradient(165deg, #2C3135, #1E2225 72%);
+  --kt-disc-shadow: 0 32px 58px -24px rgb(0 0 0 / 0.78), 0 2px 10px rgb(0 0 0 / 0.26), inset 0 1px 0 rgb(255 252 241 / 0.14), inset 0 -22px 34px -10px rgb(0 0 0 / 0.34);
+  --kt-rim-hi: rgb(255 252 241 / 0.12);
+  --kt-rim-lo: rgb(0 0 0 / 0.40);
+  --kt-btn: linear-gradient(165deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.04) 60%), #262B2F;
+  --kt-btn-shadow: inset 0 1px 0 rgb(255 252 241 / 0.20), inset 0 -2px 5px rgb(0 0 0 / 0.30), 0 14px 26px -14px rgb(0 0 0 / 0.85);
+  --kt-soft: linear-gradient(165deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.03)), rgb(34 38 41 / 0.72);
+  --kt-soft-shadow: inset 0 1px 0 rgb(255 252 241 / 0.13), 0 10px 22px -14px rgb(0 0 0 / 0.8);
+  --kt-pick: rgb(255 255 255 / 0.10);
+  --kt-hair: rgb(255 255 255 / 0.08);
+  --kt-card-bg:
+    radial-gradient(58% 86% at 78% 114%, rgb(34 197 94 / 0.24), transparent 70%),
+    radial-gradient(90% 70% at 6% -14%, rgb(255 255 255 / 0.10), transparent 60%),
+    linear-gradient(160deg, rgb(62 67 70 / 0.80), rgb(36 40 43 / 0.88));
+  --kt-card-edge: rgb(255 252 241 / 0.22);
+  --kt-card-side: rgb(255 255 255 / 0.06);
+  --kt-card-drop: 0 18px 24px rgb(0 0 0 / 0.42);
+  --kt-line: #34D274;
+  --kt-line-glow: 0.30;
+  --kt-next-bg: radial-gradient(70% 120% at 100% 100%, rgb(34 197 94 / 0.12), transparent 70%), linear-gradient(160deg, rgb(255 255 255 / 0.085), rgb(255 255 255 / 0.03)), rgb(34 38 41 / 0.70);
+  --kt-next-shadow: inset 0 1px 0 rgb(255 252 241 / 0.14), 0 16px 28px -18px rgb(0 0 0 / 0.85);
+  --kt-scene-light:
+    radial-gradient(70% 40% at 94% -2%, rgb(122 62 78 / 0.17), transparent 70%),
+    radial-gradient(80% 42% at 50% 36%, rgb(34 197 94 / 0.06), transparent 72%);
+  --kt-scene-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2323BB58' stop-opacity='.10'/%3E%3Cstop offset='1' stop-color='%2323BB58' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='l' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23A89A8E' stop-opacity='0'/%3E%3Cstop offset='.55' stop-color='%2322C55E' stop-opacity='.42'/%3E%3Cstop offset='1' stop-color='%23A6D17B' stop-opacity='.18'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 158C92 128 168 182 258 126S362 66 400 74V200H0Z' fill='url(%23g)'/%3E%3Cpath d='M0 158C92 128 168 182 258 126S362 66 400 74' fill='none' stroke='url(%23l)' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+
+/* --- Bühnenfläche ------------------------------------------------------- */
+.kt-scene { background: var(--kt-scene-light), var(--k-field); }
+/* Welle am Fuß: fest am Bildschirm, hinter allem Inhalt der Bühne. */
+.kt-scene::after {
+  content: ""; position: fixed; inset-inline: 0; bottom: 0; block-size: 26%; z-index: -1;
+  background: var(--kt-scene-wave) bottom / 100% 100% no-repeat; pointer-events: none;
+}
+/* Die Bühne hängt im Portal außerhalb von .k-shell: Fokusring hier selbst setzen. */
+.kt-scene :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* --- Ring mit Glasscheibe -------------------------------------------------- */
+.kt-ring::before {
+  content: ""; position: absolute; inset: 9.5%; z-index: -2; border-radius: 50%; pointer-events: none;
+  background: var(--kt-disc); box-shadow: var(--kt-disc-shadow);
+}
+/* Offene Zeitmessung: größere Scheibe, gleichmäßiger Rand und eine innere
+   Linsenkante — rundum gleich, ohne Anfang und Ende, also ohne Aussage. */
+.kt-ring[data-open]::before { inset: 4%; box-shadow: var(--kt-disc-shadow), inset 0 0 0 1px var(--kt-rim-hi); }
+.kt-ring[data-open]::after {
+  content: ""; position: absolute; inset: 11%; z-index: -1; border-radius: 50%; pointer-events: none;
+  box-shadow: inset 0 1.5px 0 var(--kt-rim-hi), inset 0 -1.5px 0 var(--kt-rim-lo), 0 1px 0 var(--kt-rim-hi);
+}
+/* Ringgröße: Telefon wie bisher (rund 80 % der Breite), auf Tablets größer
+   statt bei 340 px zu enden. Wo unter dem Ring wenig steht (Pause, Zeit),
+   etwas größer (`kt-ring-lg`) — die freie Fläche nutzen. Querformat nach Höhe. */
+.kt-ring.k-stage-ring { inline-size: min(80vw, 420px, 46dvh); }
+.kt-ring.kt-ring-lg { inline-size: min(86vw, 440px, 50dvh); }
+.kt-ring.k-stage-ring .k-value { font-size: clamp(56px, min(19vw, 12dvh), 96px); }
+@media (orientation: landscape) and (max-height: 540px) {
+  .kt-ring.k-stage-ring, .kt-ring.kt-ring-lg { inline-size: min(70vh, 46vw); }
+}
+.kt-face { display: flex; flex-direction: column; align-items: center; text-align: center; max-inline-size: 76%; }
+/* Taste am Fuß der Scheibe: Inhalt ein Stück nach oben. */
+.kt-ring-lift .kt-face { padding-block-end: 17%; }
+/* Bedienelemente in den freien Ecken des quadratischen Ringfelds (außerhalb
+   des Kreises) bzw. am Fuß der Scheibe (Vorlage: Pausentaste). */
+.kt-ring > .kt-at-start { position: absolute; left: -3%; bottom: -3%; }
+.kt-ring > .kt-at-end { position: absolute; right: -3%; bottom: -3%; }
+.kt-ring > .kt-at-bottom { position: absolute; left: 50%; top: 80%; translate: -50% -50%; }
+
+/* --- Tasten und kleine Glasflächen ---------------------------------------- */
+/* Druck: leicht kleiner und flacher — über `scale`, damit die Lage (translate) der Taste bleibt. */
+.kt-btn { border: 0; background: var(--kt-btn); box-shadow: var(--kt-btn-shadow); transition: scale var(--motion-fast) var(--ease-out), box-shadow var(--motion-fast) var(--ease-out); }
+.kt-btn:active:not(:disabled) { scale: 0.97; box-shadow: inset 0 1px 0 var(--kt-rim-hi), 0 4px 10px -8px rgb(0 0 0 / 0.5); }
+.kt-pill, .kt-hold { border: 0; background: var(--kt-soft); box-shadow: var(--kt-soft-shadow); }
+.kt-chip { border: 0; border-radius: 20px 20px 20px 14px; background: var(--kt-soft); box-shadow: var(--kt-soft-shadow); }
+.kt-picked { background: var(--kt-pick); box-shadow: 0 0 0 2px var(--focus); }
+.kt-done { background: color-mix(in oklab, var(--k-green) 22%, transparent); color: var(--good); box-shadow: inset 0 1px 0 var(--kt-rim-hi); }
+
+/* --- Bilder ------------------------------------------------------------- */
+/* Übungsbilder bleiben Fotos (R7): keine Umkehrung, keine Graustufen, kein
+   Mischmodus. Die Sequenzen (helle Figuren auf Schwarz) stehen darum in
+   beiden Modi als dunkle Bildkachel mit runden Ecken. Freigestellte Fotos
+   (`data-cutout`, transparenter Grund) stehen ohne Kachel frei auf dem
+   Material; der Vorrang (!important) übertrumpft auch `object-cover` aus den
+   Hilfsklassen der Listen. Im Dunkelmodus liegt hinter dem Motiv der
+   Lichthof `--cutout-glow` — auf dem Hintergrund, nicht auf dem Athleten. */
+.kt-photo { object-fit: cover; }
+/* R9: Freisteller auf einer Fotofläche (CoverImage). Grund ist das neutrale
+   Ersatzbild; der Athlet steht rechts, ganz sichtbar, auf einem weichen
+   Lichthof — die Fotoflächen sind in beiden Modi dunkel, darum gilt der
+   Lichthof hier immer. Keine Maske, kein Mischmodus. */
+img.cover-cutout[data-cutout] {
+  position: absolute; inset: 5% 3% 0 auto; width: 58%; height: 95%;
+  object-position: right bottom; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.15), rgb(255 255 255 / 0.05) 62%, transparent) !important;
+}
+.photo-card img.cover-cutout[data-cutout] { z-index: -2; }
+/* Neutrales Ersatzbild auf kleinem Platz: ruhige Kachelfläche des Systems. */
+img[data-neutral] { background: var(--surface-sunken) !important; object-fit: cover; }
+/* Freisteller auf heller Karte (ImageCard): voll deckend, rechts, schmaler.
+   R10.4: der Selektor war in R9 durch einen eingeschobenen Kommentar zu
+   `img[data-cutout]` zerfallen und machte jedes kleine Listenbild 40 % breit. */
+.image-card__img[data-cutout] { opacity: 1; width: 40%; inset-block: 6% 0; height: 94%; object-position: right bottom; }
+img[data-cutout] {
+  object-fit: contain !important; background: var(--cutout-glow, transparent) !important;
+  filter: none !important; mix-blend-mode: normal !important;
+  -webkit-mask-image: none !important; mask-image: none !important;
+}
+.kt-card-img { inline-size: 92px; block-size: 68px; flex: none; border-radius: 16px 16px 16px 10px; }
+.kt-next-img { inline-size: 64px; block-size: 48px; flex: none; border-radius: 14px; }
+
+/* --- Übungskarte mit geschwungener Unterkante ------------------------------ */
+.kt-card { position: relative; filter: drop-shadow(var(--kt-card-drop)); }
+.kt-card-body {
+  position: relative; isolation: isolate; padding: 12px 14px 26px 12px; border-radius: 26px 26px 0 0;
+  background: var(--kt-card-bg);
+  box-shadow: inset 0 1px 0 var(--kt-card-edge), inset 1px 0 0 var(--kt-card-side), inset -1px 0 0 var(--kt-card-side);
+  /* Oben das Rechteck, unten die geschwungene Kante — beide überlappen um 1 px gegen eine Naht. */
+  -webkit-mask-image: linear-gradient(#000, #000), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V9C100 13 98 15.5 95 15.6C86 16 80 12 69 14.6C56 17.6 48 29.8 22 29.8H7C2.8 29.8 0 26 0 20Z'/%3E%3C/svg%3E");
+  mask-image: linear-gradient(#000, #000), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V9C100 13 98 15.5 95 15.6C86 16 80 12 69 14.6C56 17.6 48 29.8 22 29.8H7C2.8 29.8 0 26 0 20Z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% calc(100% - 29px), 100% 30px;
+  mask-size: 100% calc(100% - 29px), 100% 30px;
+  -webkit-mask-position: top, bottom;
+  mask-position: top, bottom;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.kt-card-edge { position: absolute; inset-inline: 0; bottom: 0; inline-size: 100%; block-size: 30px; overflow: visible; pointer-events: none; }
+/* Dreierzeile (Hell): ruhige Spalten mit Haarlinie, keine Einzelkacheln. */
+.kt-stat { display: flex; min-inline-size: 0; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0; padding-inline: 4px; }
+.kt-stat + .kt-stat { border-inline-start: 1px solid var(--kt-hair); }
+.kt-stat-label { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; line-height: 1.2; color: var(--ink-secondary); white-space: nowrap; }
+/* Wertzeile so hoch wie die Gewichtstaste (48 px), damit die drei Spalten auf einer Linie stehen. */
+.kt-stat-value { display: inline-flex; align-items: center; min-block-size: 48px; font-size: 21px; line-height: 1.15; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+
+/* --- «Als Nächstes» -------------------------------------------------------- */
+/* Anzeige (display) setzt die Komponente per Utility, damit «hidden» im Querformat greift. */
+.kt-next {
+  position: relative; isolation: isolate; min-block-size: 68px;
+  padding: 10px 22px 10px 10px; border-radius: 20px 38px 38px 20px / 20px 50% 50% 20px;
+  background: var(--kt-next-bg); box-shadow: var(--kt-next-shadow);
+}
+/* Kurze Schirme: die Vorschau weicht, Ring und «Satz fertig» bleiben ohne Scrollen sichtbar. */
+@media (max-height: 760px) {
+  .kt-next-opt { display: none; }
+}
+
+/* --- Erzwungene Farben ----------------------------------------------------- */
+@media (forced-colors: active) {
+  .kt-ring::before, .kt-ring::after, .kt-scene::after, .kt-card-edge { display: none; }
+  .k-ring [data-deco] { display: none; }
+  .kt-card { filter: none; }
+  .kt-card-body { -webkit-mask-image: none; mask-image: none; border: 1px solid CanvasText; border-radius: 16px; }
+  .kt-btn, .kt-pill, .kt-hold, .kt-chip, .kt-next { border: 1px solid ButtonText; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kt-btn { transition: none; }
+}

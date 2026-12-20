@@ -43,7 +43,7 @@ export function ScoreSummary({ score, axes }: { score: PerformanceScore; axes: R
           {t('score.coverage', { rated: score.ratedAxes, total: score.totalAxes })}
         </span>
       </div>
-      <div className="mt-3 h-1.5 bg-surface-sunken" aria-hidden>
+      <div className="mt-3 h-1.5 overflow-hidden rounded-pill bg-surface-sunken" aria-hidden>
         <div
           className="h-full bg-accent"
           style={{ width: `${Math.round(score.coverage * 100)}%` }}

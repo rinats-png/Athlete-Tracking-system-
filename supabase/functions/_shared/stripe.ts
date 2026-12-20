@@ -111,6 +111,36 @@ export async function stripeGet(path: string, secretKey: string): Promise<{ ok: 
   return { ok: res.ok, status: res.status, body: json }
 }
 
+/** Ein Abo bei Stripe sofort beenden (DELETE). */
+export async function stripeDelete(path: string, secretKey: string): Promise<{ ok: boolean; status: number; body: Record<string, unknown> }> {
+  const res = await fetch(`https://api.stripe.com/v1/${path}`, { method: 'DELETE', headers: { Authorization: `Bearer ${secretKey}` } })
+  const json = (await res.json().catch(() => ({}))) as Record<string, unknown>
+  return { ok: res.ok, status: res.status, body: json }
+}
+
+// =============================================================================
+// Kontolöschung (delete-account)
+// =============================================================================
+
+/**
+ * Welche Stripe-Abos vor dem Löschen eines Kontos enden müssen.
+ *
+ * Die Freischaltungszeile fällt mit dem Konto (Fremdschlüssel auf
+ * auth.users, on delete cascade) — das Abo bei Stripe aber nicht. Ohne diesen
+ * Schritt buchte Stripe weiter ab, und der Mensch käme nicht einmal mehr ins
+ * Kundenportal, um zu kündigen: die Verbindung Konto → Stripe-Kunde stand nur
+ * in der gelöschten Zeile. Gemeint sind laufende Abos (auch in Probe und in
+ * Zahlungsverzug); ein Einmalkauf hat keins.
+ */
+export function subscriptionsToCancel(rows: readonly { status?: unknown; stripe_subscription_id?: unknown }[]): string[] {
+  const out = new Set<string>()
+  for (const r of rows) {
+    if (r.status !== 'active' && r.status !== 'trialing' && r.status !== 'past_due') continue
+    if (typeof r.stripe_subscription_id === 'string' && r.stripe_subscription_id) out.add(r.stripe_subscription_id)
+  }
+  return [...out]
+}
+
 // =============================================================================
 // Stufenwechsel der Trainer (change-plan)
 // =============================================================================

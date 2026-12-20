@@ -31,7 +31,7 @@ export function LanguageToggle() {
           trackEvent('language_changed', { lang: e.target.value })
         }}
         aria-label={t('language.label')}
-        className="min-h-11 appearance-none bg-transparent pr-6 font-display text-[12px] font-semibold tracking-[0.08em] uppercase text-ink outline-none"
+        className="min-h-11 appearance-none bg-transparent pr-6 font-display text-[12px] font-semibold text-ink outline-none"
         data-testid="language-select"
       >
         {APP_LOCALES.map((code) => (

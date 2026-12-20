@@ -80,7 +80,7 @@ export function TestCard({
         </div>
         <span
           className={cn(
-            'label-tag shrink-0 border px-1.5 py-0.5',
+            'label-tag shrink-0 rounded-pill border px-2 py-0.5',
             status === 'measured' && 'border-accent/50 text-accent-text',
             status === 'overdue' && 'border-warning text-warning',
             status === 'questionable' && 'border-warning text-warning',

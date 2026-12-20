@@ -1,6 +1,11 @@
+import { useEffect, useState } from 'react'
+import { BrandMark } from '@/components/kydon/BrandMark'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
+import { Search } from 'lucide-react'
 import { AthleteSwitcher } from '@/features/coach/AthleteSwitcher'
 import { NAV_ITEMS, type NavItem, type NavKey } from './BottomNav'
+import { ActionOrb } from '@/components/signature/ActionOrb'
 import { cn } from '@/lib/utils'
 
 /**
@@ -20,13 +25,22 @@ export function AppHeader({
   onNavigate,
   items = NAV_ITEMS,
 }: {
-  /** 'guest' = lokale Daten ohne Konto, 'demo' = mitgelieferter Beispielsatz. */
-  mode: 'guest' | 'demo'
+  /** 'own' = eigener Bestand, mit dem Konto abgeglichen; 'demo' = mitgelieferter Beispielsatz. */
+  mode: 'own' | 'demo'
   active?: NavKey
   onNavigate?: (key: NavKey) => void
   items?: readonly NavItem[]
 }) {
   const { t } = useTranslation()
+  // Oben liegt die Kopfzeile durchsichtig über der Landschaft (Vorlage);
+  // erst beim Scrollen bekommt sie einen gedeckten Grund.
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   // Sichere Bereiche: als installierte App läuft die Seite unter die
   // Statusleiste und — im Querformat — unter die abgerundeten Ecken und die
@@ -34,9 +48,10 @@ export function AppHeader({
   // und der Athletenumschalter halb hinter der Notch.
   return (
     <header
-      className="sticky top-0 z-20 border-b border-line bg-plane/92 pt-[env(safe-area-inset-top)] backdrop-blur-sm"
+      data-scrolled={scrolled || undefined}
+      className={cn('sticky top-0 z-20 pt-[env(safe-area-inset-top)] transition-[background-color,box-shadow] duration-[var(--motion-fast)]', scrolled ? 'bg-[color-mix(in_oklab,var(--plane)_86%,transparent)] shadow-[0_1px_0_var(--line)] backdrop-blur-md' : 'bg-transparent')}
     >
-      <div className="mx-auto flex max-w-6xl items-center gap-3 py-3 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]">
+      <div className="mx-auto flex max-w-6xl items-center gap-3 py-2.5 pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]">
         <Wordmark />
         <div className="hidden min-w-0 flex-1 sm:block">
 
@@ -52,10 +67,10 @@ export function AppHeader({
                     onClick={() => onNavigate?.(key)}
                     aria-current={active === key ? 'page' : undefined}
                     className={cn(
-                      'flex min-h-11 items-center rounded-[2px] px-3 font-display text-[12px] font-semibold tracking-[0.1em] uppercase transition-colors',
+                      'flex min-h-11 items-center rounded-pill px-3.5 text-[13.5px] font-medium transition-colors',
                       active === key
-                        ? 'text-ink'
-                        : 'text-ink-muted hover:text-ink',
+                        ? 'bg-surface-raised text-ink shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)]'
+                        : 'text-ink-secondary hover:text-ink',
                     )}
                   >
                     {t(`nav.${key}`)}
@@ -66,12 +81,24 @@ export function AppHeader({
           </nav>
         </div>
         <div className="ml-auto flex items-center gap-2">
-          <AthleteSwitcher />
-          <span
-            className="hidden border border-line px-2 py-1 font-display text-[10px] font-semibold tracking-[0.14em] uppercase text-ink-muted sm:inline-block"
-            title={t(mode === 'demo' ? 'badges.demoHint' : 'badges.guestHint')}
+          {/* Suche: Sportart, Test, Training oder Ziel — von jedem Bildschirm aus. */}
+          <Link
+            to="/suche"
+            aria-label={t('search.open')}
+            title={t('search.open')}
+            data-testid="header-search"
+            className="inline-flex size-11 items-center justify-center rounded-pill text-ink-muted transition-colors hover:text-ink"
           >
-            {t(mode === 'demo' ? 'badges.demo' : 'badges.guest')}
+            <Search size={20} aria-hidden />
+          </Link>
+          <AthleteSwitcher />
+          {/* Ab lg die Schnellaktion der Kopfzeile; auf dem Telefon sitzt sie in der Leiste unten. */}
+          <ActionOrb placement="header" />
+          <span
+            className="hidden rounded-pill border border-line px-2.5 py-1 text-[11.5px] font-medium text-ink-secondary sm:inline-block"
+            title={t(mode === 'demo' ? 'badges.demoHint' : 'badges.ownHint')}
+          >
+            {t(mode === 'demo' ? 'badges.demo' : 'badges.own')}
           </span>
         </div>
       </div>
@@ -80,27 +107,6 @@ export function AppHeader({
 }
 
 function Wordmark() {
-  return (
-    <div className="flex items-center gap-2">
-      {/* Die Marke ist eine Messkurve: Grundlinie, Ausschlag, neue Grundlinie. */}
-      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden className="shrink-0">
-        <rect width="32" height="32" rx="2" fill="var(--ink)" />
-        <path
-          d="M5 21h4l4-11 4 16 4-13 2 8h4"
-          fill="none"
-          /* Die Welle ist aus der Kachel AUSGESCHNITTEN: sie trägt die Farbe
-             des Seitengrunds. Vorher stand hier der Akzent — mit Deep Brown
-             als Akzentfläche im hellen Thema war die Welle auf der ebenso
-             dunklen Kachel unsichtbar. */
-          stroke="var(--plane)"
-          strokeWidth="2.2"
-          strokeLinecap="square"
-        />
-      </svg>
-      <span className="flex flex-col leading-none">
-        <span className="font-display text-[19px] font-bold uppercase tracking-[0.16em]">Kydon</span>
-        <span className="label-tag mt-0.5 text-[9px] tracking-[0.18em]">Performance Diagnostics</span>
-      </span>
-    </div>
-  )
+  // Eine Marke für App und Einstieg: src/components/kydon/BrandMark.tsx.
+  return <BrandMark size={30} />
 }

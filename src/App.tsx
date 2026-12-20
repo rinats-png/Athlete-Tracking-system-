@@ -48,7 +48,10 @@ import { loadExtra } from '@/i18n'
 import { IntroSequence } from '@/features/intro/IntroSequence'
 import { introEnabled, markIntroSeen } from '@/features/intro/introPreference'
 import { AuthScreen } from '@/features/auth/AuthScreen'
+import { RecoveryScreen } from '@/features/auth/RecoveryScreen'
+import { recoveryLinkOf, type RecoveryLink } from '@/lib/supabase/session'
 import { readAccount, type Account } from '@/features/auth/account'
+import { hasStoredSession } from '@/lib/supabase/session'
 import { BillingProvider } from '@/features/billing/BillingProvider'
 import { Gate } from '@/features/billing/Gate'
 
@@ -64,14 +67,17 @@ import { Gate } from '@/features/billing/Gate'
  *   3. Einstieg — die neun Schritte, solange der Bestand sie nicht kennt.
  *   4. Die App.
  *
- * Die Anmeldung prüft nichts (siehe `features/auth/account.ts`): es gibt
- * keinen Server. Sie ordnet den Einstieg und sagt das auch. Der Bestand
- * bleibt davon unberührt lokal — angemeldet oder nicht, gemessen wird auf
- * diesem Gerät.
+ * Ohne Konto kein Zugang. Das Tor lässt nur durch, wer eine gespeicherte
+ * Anmeldung hat (`lib/supabase/session.ts`) — geprüft ohne Netz, damit die
+ * App in der Halle auch ohne Empfang startet. Ob die Anmeldung noch gilt,
+ * merkt der automatische Abgleich und bittet dann um eine neue.
+ *
+ * Mit dem Konto gleicht das Gerät von selbst ab (`useAutoSync`); gemessen
+ * wird trotzdem zuerst auf dem Gerät.
  *
  * Zwei Bestandsarten hinter der Anmeldung:
- *   'guest' — leerer Bestand, alles bleibt auf dem Gerät
- *   'demo'  — mitgelieferter Beispielsatz, ebenfalls lokal und bearbeitbar
+ *   'own'  — der eigene Bestand, mit dem Konto abgeglichen
+ *   'demo' — mitgelieferter Beispielsatz, nur auf diesem Gerät, nie abgeglichen
  */
 
 
@@ -161,6 +167,18 @@ const router = createBrowserRouter([
       { path: 'plan/neu', element: screen(() => import('@/features/plan/PlanPreviewScreen'), 'PlanPreviewScreen') },
       { path: 'plan/block', element: screen(() => import('@/features/plan/BlockScreen'), 'BlockScreen') },
       { path: 'plan/heute', element: screen(() => import('@/features/plan/SessionPlayerScreen'), 'SessionPlayerScreen') },
+      { path: 'suche', element: screen(() => import('@/features/search/SearchScreen'), 'SearchScreen') },
+      { path: 'plan/start', element: screen(() => import('@/features/plan/TrainingStartScreen'), 'TrainingStartScreen') },
+      { path: 'plan/frei', element: screen(() => import('@/features/plan/FreeTraining'), 'FreePlayerScreen') },
+      { path: 'plan/frei/katalog', element: screen(() => import('@/features/plan/FreeTraining'), 'FreeCatalogScreen') },
+      { path: 'plan/frei/neu', element: screen(() => import('@/features/plan/FreeTraining'), 'FreeBuildScreen') },
+      // Zähler (Training starten): Rundenuhr, Lauf, Kamera, Zusammenfassung. Ohne
+      // Bezahlschranke und ohne Bau-Schalter — keiner davon enthält eine Trainingsregel.
+      { path: 'plan/uhr', element: screen(() => import('@/features/workout/ClockScreen'), 'ClockScreen') },
+      { path: 'plan/lauf', element: screen(() => import('@/features/workout/RunScreen'), 'RunScreen') },
+      { path: 'plan/kamera', element: screen(() => import('@/features/workout/CameraStartScreen'), 'CameraStartScreen') },
+      { path: 'plan/hantelweg', element: screen(() => import('@/features/motion/BarPathScreen'), 'BarPathScreen') },
+      { path: 'plan/fertig', element: screen(() => import('@/features/workout/WorkoutSummaryScreen'), 'WorkoutSummaryScreen') },
       { path: 'woche', element: screen(() => import('@/features/week/WeekReviewScreen'), 'WeekReviewScreen') },
       { path: 'checkin', element: screen(() => import('@/features/today/CheckInScreen'), 'CheckInScreen') },
       { path: 'performance', element: screen(() => import('@/features/performance/PerformanceScreen'), 'PerformanceScreen') },
@@ -182,6 +200,9 @@ const router = createBrowserRouter([
       // Die Schranken sitzen an der Route, nicht im Bildschirm: so kann kein
       // Bildschirm sie vergessen, und ohne Bezahlweg rendern sie nur den Inhalt.
       { path: 'training', element: <Gate feature="trainingLog">{screen(() => import('@/features/training/TrainingScreen'), 'TrainingScreen')}</Gate> },
+      // Laufanalyse aus einem Video (docs/laufanalyse-app.md): alles auf dem Gerät,
+      // ohne Bezahlschranke — sie misst, sie empfiehlt nichts.
+      { path: 'training/laufanalyse', element: screen(() => import('@/features/motion/RunAnalysisScreen'), 'RunAnalysisScreen') },
       { path: 'cockpit', element: <Gate feature="decisionLog">{screen(() => import('@/features/cockpit/CockpitScreen'), 'CockpitScreen')}</Gate> },
       { path: 'ernaehrung', element: <Gate feature="nutrition">{screen(() => import('@/features/nutrition/NutritionScreen'), 'NutritionScreen')}</Gate> },
       { path: 'fuel', element: <Gate feature="nutrition">{screen(() => import('@/features/fuel/FuelScreen'), 'FuelScreen')}</Gate> },
@@ -240,6 +261,8 @@ export default function App() {
    * Animation.
    */
   const [intro, setIntro] = useState(false)
+  // Rücksprung aus der Mail «Passwort vergessen» — einmal beim Start gelesen.
+  const [recovery, setRecovery] = useState<RecoveryLink>(() => (typeof window === 'undefined' ? null : recoveryLinkOf(window.location.hash)))
 
   const enter = useCallback((next: AppMode) => {
     writeMode(next)
@@ -261,8 +284,23 @@ export default function App() {
     )
   }
 
-  // 1. Das Tor. Ohne Konto kommt niemand weiter.
-  if (!account) {
+  // 0b. Neues Passwort setzen. Steht vor dem Tor: wer hier ankommt, kann
+  // sich gerade nicht anmelden.
+  if (recovery) {
+    return (
+      <RecoveryScreen
+        link={recovery}
+        onDone={(next) => {
+          setRecovery(null)
+          if (next) signedIn(next)
+        }}
+      />
+    )
+  }
+
+  // 1. Das Tor. Ohne Konto kommt niemand weiter — auch kein Gerätekonto
+  // ohne Anmeldung beim Dienst.
+  if (!account || !hasStoredSession()) {
     return <AuthScreen onSignedIn={signedIn} />
   }
 
@@ -327,17 +365,17 @@ function RoleFromAccount({ role }: { role: Account['role'] }) {
  * und «alles löschen» führt ehrlich wieder durch den Einstieg.
  */
 function OnboardingGate() {
-  const { data, storageReadOnly } = useAppData()
+  const { data, loadReport } = useAppData()
   const [target, setTarget] = useState<string | null>(null)
 
   // Die Rolle wird IM Einstieg gewählt — er läuft deshalb für beide. Ein
   // Athlet, den ein Trainer anlegt, gilt als eingerichtet und kommt hier gar
   // nicht an: ein Einstieg je Kunde wäre ein Fragebogen an die falsche
   // Person.
-  // Stand aus einer neueren Fassung (R11.6): kein Einstieg — er würde einen
-  // Bestand «einrichten», der gar nicht leer ist, sondern nur nicht lesbar.
-  // Die App zeigt stattdessen die Meldung, warum nichts zu sehen ist.
-  if (data.profile.onboardingCompletedAt == null && !storageReadOnly) {
+  // Liegt ein Bestand aus einer neueren Fassung auf dem Gerät, ist der leere
+  // Bestand dieser Sitzung nur ein Platzhalter: kein Einstieg, sondern die
+  // App mit der Meldung, dass sie zu alt ist (DataLoadNotice).
+  if (data.profile.onboardingCompletedAt == null && !loadReport.fromNewerVersion) {
     return (
       <Suspense fallback={null}>
         <OnboardingFlow onDone={setTarget} />

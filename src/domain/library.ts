@@ -88,6 +88,91 @@ export function checkDose(item: PlanExerciseItem, rule: MethodRule): DoseViolati
   return out
 }
 
+/**
+ * Weitere Grenzen der Regeln, gegen die geprüft wird: Pause und Intensität in
+ * Prozent des 1RM. Getrennt von `checkDose`, weil hier Befunde für den
+ * Seed-Autor entstehen, kein Fehler im Bau: wie sich eine Pause oder eine
+ * Prozentangabe zu einer Grenze verhält, hängt an der Methode und gehört zum
+ * fachlichen Review (offener Bereich 8).
+ */
+export interface DoseFinding {
+  field: 'rest_s' | 'intensity_pct_1rm'
+  value: number
+  bounds: [number, number]
+}
+
+/** «70 % 1RM», «72,5 % 1RM», «Opener (≈92 % 1RM)» → 70; «60–65 %» ohne 1RM-Angabe zählt nicht. */
+export function parsePct1rm(raw: string | null | undefined): { min: number; max: number } | null {
+  if (!raw || !/1\s*RM|NRM/i.test(raw) && !/rm\b/i.test(raw)) return null
+  const m = raw.replace(',', '.').match(/(\d+(?:\.\d+)?)\s*(?:[–-]\s*(\d+(?:\.\d+)?))?\s*%/)
+  if (!m) return null
+  const a = Number(m[1])
+  return { min: a, max: m[2] != null ? Number(m[2]) : a }
+}
+
+export function checkDoseExtra(item: PlanExerciseItem, rule: MethodRule): DoseFinding[] {
+  const out: DoseFinding[] = []
+  const b = rule.dose_bounds
+  const rest = range(b.rest_s) ?? range(b.pause_s)
+  if (item.rest_s != null && rest && (item.rest_s < rest[0] || item.rest_s > rest[1])) out.push({ field: 'rest_s', value: item.rest_s, bounds: rest })
+  const pct = parsePct1rm(item.intensity)
+  const pctBound = range(b.intensity_pct_1rm) ?? range(b.load_pct_1rm)
+  if (pct && pctBound && (pct.min < pctBound[0] || pct.max > pctBound[1])) out.push({ field: 'intensity_pct_1rm', value: pct.min < pctBound[0] ? pct.min : pct.max, bounds: pctBound })
+  return out
+}
+
+/**
+ * Entlastungs- und Taperwochen (`reduced`) gegen die Regeln, die der Plan dafür
+ * nennt (Deload TS5, Tapering K6 und L7). Zwei Prüfungen:
+ *
+ *  - RPE jeder Übung nicht über der Obergrenze der genannten Regeln;
+ *  - Umfang (Sätze aller Übungen) gegenüber dem Mittel der Arbeitswochen, nur bei
+ *    Plänen mit TS5 (`volume_share_of_normal`); K6/L7 geben die Kürzung in
+ *    Prozent des Umfangs an, der bei Laufplänen aus Strecke und Zeit besteht,
+ *    nicht aus Sätzen. Bei Plänen mit K6 oder L7 zusätzlich gilt deren Band.
+ *
+ * Der Umfang aus Sätzen ist eine Näherung; die Toleranz steht in
+ * `DELOAD_SHARE_TOLERANCE`. Das Ergebnis sind Befunde, kein Urteil.
+ */
+export const DELOAD_RULES = ['MR_TS5', 'MR_K6', 'MR_L7'] as const
+export const DELOAD_SHARE_TOLERANCE = 0.05
+
+export interface DeloadFinding {
+  week: number
+  kind: 'rpe' | 'volume_share'
+  value: number
+  bounds: [number, number]
+  ruleIds: string[]
+}
+
+export function auditDeload(plan: PlanHead, weeks: PlanWeek[], index: ProgramIndex): DeloadFinding[] {
+  const listed = (DELOAD_RULES as readonly string[]).filter((id) => plan.method_rule_ids.includes(id))
+  if (listed.length === 0) return []
+  const rules = listed.map((id) => index.methodRules.find((r) => r.rule_id === id)).filter((r): r is MethodRule => !!r)
+  const setsOf = (w: PlanWeek) => w.sessions.reduce((n, s) => n + s.items.reduce((m, it) => m + (it.kind === 'exercise' ? (it.sets ?? 0) : 0), 0), 0)
+  const work = weeks.filter((w) => !w.reduced)
+  const mean = work.length ? work.reduce((n, w) => n + setsOf(w), 0) / work.length : 0
+  const out: DeloadFinding[] = []
+  for (const w of weeks.filter((x) => x.reduced)) {
+    const rpeCap = Math.max(...rules.map((r) => range(r.dose_bounds.rpe)?.[1] ?? -Infinity))
+    const worst = Math.max(-Infinity, ...w.sessions.flatMap((s) => s.items.flatMap((it) => (it.kind === 'exercise' && it.rpe != null ? [it.rpe] : []))))
+    if (Number.isFinite(rpeCap) && worst > rpeCap) out.push({ week: w.week, kind: 'rpe', value: worst, bounds: [0, rpeCap], ruleIds: listed })
+    if (listed.includes('MR_TS5') && mean > 0) {
+      const share = setsOf(w) / mean
+      const bands: [number, number][] = []
+      const ts5 = range(rules.find((r) => r.rule_id === 'MR_TS5')?.dose_bounds.volume_share_of_normal)
+      if (ts5) bands.push(ts5)
+      for (const r of rules.filter((x) => x.rule_id !== 'MR_TS5')) {
+        const cut = range(r.dose_bounds.volume_reduction_pct)
+        if (cut) bands.push([1 - cut[1] / 100, 1 - cut[0] / 100])
+      }
+      const ok = bands.some(([lo, hi]) => share >= lo - DELOAD_SHARE_TOLERANCE && share <= hi + DELOAD_SHARE_TOLERANCE)
+      if (bands.length && !ok) out.push({ week: w.week, kind: 'volume_share', value: Math.round(share * 100) / 100, bounds: bands[0], ruleIds: listed })
+    }
+  }
+  return out
+}
+
 const AUTONOMY_RANK: Record<Autonomy, number> = { AUTO_WITH_RULES: 0, COACH_SENSITIVE: 1, COACH_TEMPLATE: 2, COACH_ONLY: 3 }
 
 /** Strengste Autonomie-Decke der Methoden eines Plans. */
@@ -100,17 +185,56 @@ export function strictestAutonomy(plan: PlanHead, rules: MethodRule[]): Autonomy
   return worst
 }
 
+// ---------------------------------------------------------------------------
+// Übungskennungen in Freitexten
+// ---------------------------------------------------------------------------
+
+/** Kennung im Text: voll (`EX_SPD_093_A_SKIP_B_SKIP`) oder kurz (`EX_SPD_093`). */
+const TEXT_REF = /\bEX_[A-Z0-9]+(?:_[A-Z0-9]+)*\b/g
+
+/**
+ * Findet Übungskennungen in einem Freitext (Beschreibung, Hinweise eines
+ * Planpunkts) und löst sie gegen die Datenbank auf. Die Kurzform
+ * `EX_<Bereich>_<Nr.>` gilt nur, wenn genau eine Übung so beginnt; eine
+ * Kennung mit falschem Bereich (`EX_PLYO_093` statt `EX_SPD_093`) bleibt
+ * unaufgelöst (`id: null`).
+ */
+export function exerciseTextRefs(text: string, exercises: { id: string }[]): { token: string; id: string | null }[] {
+  const out: { token: string; id: string | null }[] = []
+  for (const token of text.match(TEXT_REF) ?? []) {
+    const exact = exercises.find((e) => e.id === token)
+    if (exact) { out.push({ token, id: exact.id }); continue }
+    const short = /^EX_[A-Z_]+?_\d{3}$/.test(token) ? exercises.filter((e) => e.id.startsWith(token + '_')) : []
+    out.push({ token, id: short.length === 1 ? short[0].id : null })
+  }
+  return out
+}
+
+/** Freitexte eines Planpunkts, in denen Kennungen stehen können. */
+function itemText(item: object): string {
+  return Object.entries(item)
+    .filter(([k, v]) => k !== 'exercise_id' && typeof v === 'string')
+    .map(([, v]) => v as string)
+    .join(' ')
+}
+
 export interface PlanAudit {
   positions: number
   /** Positionen in Arbeitswochen außerhalb der Grenzen ihrer Regel. */
   violations: { week: number; session: string; exerciseId: string; ruleId: string; violation: DoseViolation }[]
   unknownExercises: string[]
+  /** Übungskennungen in Beschreibung und Hinweisen, die keine Datenbankübung treffen (R10). */
+  unresolvedTextRefs: string[]
   intentMismatches: { exerciseId: string; intent: string }[]
   templateMismatches: { session: string; intent: string }[]
   /** Plan-Autonomie ist lockerer als die strengste seiner Methoden. */
   autonomyTooLoose: boolean
   /** Regeln des Plans ohne Studienquelle. */
   unsourcedRules: string[]
+  /** Weitere Grenzen (Pause, Prozent des 1RM) in Arbeitswochen: Befunde für den Seed-Autor. */
+  findings: { week: number; session: string; exerciseId: string; ruleId: string; finding: DoseFinding }[]
+  /** Entlastungs- und Taperwochen gegen Deload-/Taper-Regeln. */
+  deload: DeloadFinding[]
 }
 
 /**
@@ -127,16 +251,20 @@ export function auditPlan(plan: PlanHead, weeks: PlanWeek[], index: ProgramIndex
     positions: 0,
     violations: [],
     unknownExercises: [],
+    unresolvedTextRefs: [],
     intentMismatches: [],
     templateMismatches: [],
     autonomyTooLoose: AUTONOMY_RANK[plan.autonomy] < AUTONOMY_RANK[strictestAutonomy(plan, index.methodRules)],
     unsourcedRules: plan.method_rule_ids.filter((id) => !(rules.get(id)?.evidence_refs?.length)),
+    findings: [],
+    deload: auditDeload(plan, weeks, index),
   }
   for (const w of weeks) {
     for (const s of w.sessions) {
       const t = templates.get(s.session_template_id)
       for (const item of s.items) {
         audit.positions++
+        for (const ref of exerciseTextRefs(itemText(item), exercises)) if (!ref.id) audit.unresolvedTextRefs.push(ref.token)
         if (item.kind !== 'exercise') continue
         if (!byId.has(item.exercise_id)) audit.unknownExercises.push(item.exercise_id)
         if (!intents.get(item.exercise_intent)?.has(item.exercise_id)) audit.intentMismatches.push({ exerciseId: item.exercise_id, intent: item.exercise_intent })
@@ -146,6 +274,7 @@ export function auditPlan(plan: PlanHead, weeks: PlanWeek[], index: ProgramIndex
         const rule = ruleId ? rules.get(ruleId) : undefined
         if (!rule || !ruleId) continue
         for (const v of checkDose(item, rule)) audit.violations.push({ week: w.week, session: s.name, exerciseId: item.exercise_id, ruleId, violation: v })
+        for (const f of checkDoseExtra(item, rule)) audit.findings.push({ week: w.week, session: s.name, exerciseId: item.exercise_id, ruleId, finding: f })
       }
     }
   }
@@ -261,6 +390,22 @@ export function filterExercises(list: LibraryExercise[], f: ExerciseFilter): Lib
 const COMPLEXITY_RANK: Record<Complexity, number> = { LOW: 0, MODERATE: 1, HIGH: 2 }
 
 /**
+ * Geht die Übung mit dem, was da ist? Körpergewicht ist immer da. Eine leere
+ * Auswahl heisst «nicht angegeben» und filtert nichts — sonst stünde nach dem
+ * ersten Öffnen kein einziger Ersatz mehr da.
+ *
+ * Die Geräteliste der Übungsdatenbank nennt fast immer ALTERNATIVEN (Face
+ * Pull: Kabel oder Band; Farmers Walk: Kurzhanteln oder Kettlebells). Darum
+ * genügt eines. Zwei Übungen brauchen zusätzlich ein Zubehör (Step-up den
+ * Kasten, Mid-Thigh Pull das Rack); dort ist der Filter zu großzügig — er
+ * zeigt dann eine Übung, die nicht geht, statt eine zu verstecken, die geht.
+ */
+export function hasGear(e: Pick<LibraryExercise, 'equipment'>, available: string[]): boolean {
+  if (available.length === 0) return true
+  return e.equipment.some((q) => q === 'eq_bodyweight' || available.includes(q))
+}
+
+/**
  * Ersatzübungen nach der Kette der Übungsdatenbank (Kap. 19): erst gleiches
  * Bewegungsmuster, dann vorhandenes Gerät, dann nicht komplexer, dann ohne
  * zusätzliche Belastungshinweise. Ein Muskel allein macht keinen Ersatz.
@@ -270,7 +415,7 @@ export function substitutes(target: LibraryExercise, list: LibraryExercise[], av
   const shared = (e: LibraryExercise) => e.patterns.filter((p) => target.patterns.includes(p)).length
   return list
     .filter((e) => e.id !== target.id && shared(e) > 0)
-    .filter((e) => available.length === 0 || e.equipment.every((q) => q === 'eq_bodyweight' || available.includes(q)))
+    .filter((e) => hasGear(e, available))
     .map((e) => ({
       e,
       score:
@@ -291,7 +436,8 @@ export function substitutes(target: LibraryExercise, list: LibraryExercise[], av
  */
 export function substituteOptions(target: LibraryExercise, list: LibraryExercise[], planSubs: Record<string, string[]> = {}, available: string[] = []): { exercise: LibraryExercise; fromPlan: boolean }[] {
   const allowed = (e: LibraryExercise) => e.coachGate !== 'COACH_REQUIRED' || target.coachGate === 'COACH_REQUIRED'
-  const fromPlan = (planSubs[target.id] ?? []).map((id) => list.find((e) => e.id === id)).filter((e): e is LibraryExercise => e != null && allowed(e))
+  // Auch die Ersatzübungen des Plans brauchen ihr Gerät: ein Tausch auf die Langhantel hilft ohne Langhantel nicht.
+  const fromPlan = (planSubs[target.id] ?? []).map((id) => list.find((e) => e.id === id)).filter((e): e is LibraryExercise => e != null && allowed(e) && hasGear(e, available))
   const chain = substitutes(target, list, available, 8).filter((e) => allowed(e) && !fromPlan.some((p) => p.id === e.id))
   return [...fromPlan.map((exercise) => ({ exercise, fromPlan: true })), ...chain.slice(0, 5).map((exercise) => ({ exercise, fromPlan: false }))]
 }
@@ -369,6 +515,82 @@ const FAMILY_OF_GOAL: Record<string, StoredTrainingBlock['family']> = {
   HYROX: 'hybrid',
 }
 
+/** Lookups für die Abbildung einer Seed-Einheit (einmal je Plan bauen). */
+function sessionLookups(index: ProgramIndex, exercises: LibraryExercise[]) {
+  return {
+    names: new Map(exercises.map((e) => [e.id, e.name])),
+    templates: new Map(index.sessionTemplates.map((t) => [t.session_template_id, t])),
+    rules: new Map(index.methodRules.map((r) => [r.rule_id, r])),
+  }
+}
+
+/** Eine Einheit des Seeds als geplante Einheit (gleiche Abbildung wie beim Übernehmen eines Plans). */
+function toPlanned(plan: PlanHead, w: PlanWeek, i: number, s: PlanWeek['sessions'][number], L: ReturnType<typeof sessionLookups>): StoredPlannedSession {
+  const { names, templates, rules } = L
+  const tpl = templates.get(s.session_template_id)
+  const rule = tpl ? rules.get(tpl.dose_bounds_rule_id) : undefined
+  const durations = s.items.flatMap((it) => (it.kind === 'conditioning' && it.duration_min != null ? [it.duration_min] : []))
+  return {
+    id: librarySessionId(plan.plan_id, w.week, i),
+    day: DAY[s.day] ?? 1,
+    weekFrom: w.week,
+    weekTo: w.week,
+    kind: 'library',
+    title: s.name.slice(0, 60),
+    note: w.reduced ? 'reduced' : '',
+    ruleId: tpl?.dose_bounds_rule_id ?? null,
+    ruleVersion: plan.version,
+    primaryIntent: INTENT_OF_TEMPLATE[s.session_template_id] ?? 'GPP',
+    evidenceStrength: null,
+    evidenceSpecificity: rule?.evidence_default ?? null,
+    plannedDurationMin: durations.length ? Math.min(600, Math.round(durations.reduce((a, b) => a + b, 0))) : null,
+    highIntensity: HIGH_INTENSITY_TEMPLATES.has(s.session_template_id) && !w.reduced,
+    blocks: s.items.slice(0, 12).map((it) =>
+      it.kind === 'exercise'
+        ? {
+            type: 'library_exercise' as const,
+            exerciseId: it.exercise_id,
+            name: (names.get(it.exercise_id) ?? it.exercise_id).slice(0, 120),
+            sets: it.sets,
+            reps: it.reps != null ? String(it.reps).slice(0, 40) : null,
+            rpe: it.rpe,
+            restS: it.rest_s,
+            intensity: it.intensity ? String(it.intensity).slice(0, 40) : null,
+            intent: it.exercise_intent,
+            role: it.role,
+            ruleId: ruleIdForItem(it, tpl),
+            note: (it.notes ?? '').slice(0, 200),
+          }
+        : {
+            type: 'library_conditioning' as const,
+            modality: it.modality.slice(0, 40),
+            description: it.description.slice(0, 200),
+            durationMin: it.duration_min,
+            distance: it.distance,
+            zone: it.zone ? it.zone.slice(0, 80) : null,
+            note: (it.notes ?? '').slice(0, 200),
+          },
+    ),
+    retestMetric: '',
+    coachModified: false,
+    coachModificationReason: null,
+    removed: false,
+  }
+}
+
+/**
+ * Eine einzelne Einheit aus der Programmbibliothek, ohne den Plan zu
+ * übernehmen — für ein freies Training aus dem Katalog. Inhalt und Dosis
+ * sind dieselben wie im Plan; `id` ist eigen, damit kein Termin berührt wird.
+ */
+export function librarySession(plan: PlanHead, weeks: PlanWeek[], week: number, index: number, programIndex: ProgramIndex, exercises: LibraryExercise[], id: string): StoredPlannedSession | null {
+  const w = weeks.find((x) => x.week === week)
+  const s = w?.sessions[index]
+  if (!w || !s) return null
+  return { ...toPlanned(plan, w, index, s, sessionLookups(programIndex, exercises)), id: id.slice(0, 80), weekFrom: 1, weekTo: null }
+}
+
+
 /**
  * Macht aus einem Bibliotheksplan einen Block: jede Einheit jeder Woche wird
  * eine Einheit mit `weekFrom = weekTo = Woche`; die Dosis ist Momentaufnahme
@@ -381,63 +603,9 @@ export function materializePlan(
   exercises: LibraryExercise[],
   ctx: { id: string; startDay: string; now: string; disciplineId: string | null },
 ): StoredTrainingBlock {
-  const names = new Map(exercises.map((e) => [e.id, e.name]))
-  const templates = new Map(index.sessionTemplates.map((t) => [t.session_template_id, t]))
-  const rules = new Map(index.methodRules.map((r) => [r.rule_id, r]))
+  const L = sessionLookups(index, exercises)
   const sessions: StoredPlannedSession[] = []
-  for (const w of weeks) {
-    w.sessions.forEach((s, i) => {
-      const tpl = templates.get(s.session_template_id)
-      const rule = tpl ? rules.get(tpl.dose_bounds_rule_id) : undefined
-      const durations = s.items.flatMap((it) => (it.kind === 'conditioning' && it.duration_min != null ? [it.duration_min] : []))
-      sessions.push({
-        id: librarySessionId(plan.plan_id, w.week, i),
-        day: DAY[s.day] ?? 1,
-        weekFrom: w.week,
-        weekTo: w.week,
-        kind: 'library',
-        title: s.name.slice(0, 60),
-        note: w.reduced ? 'reduced' : '',
-        ruleId: tpl?.dose_bounds_rule_id ?? null,
-        ruleVersion: plan.version,
-        primaryIntent: INTENT_OF_TEMPLATE[s.session_template_id] ?? 'GPP',
-        evidenceStrength: null,
-        evidenceSpecificity: rule?.evidence_default ?? null,
-        plannedDurationMin: durations.length ? Math.min(600, Math.round(durations.reduce((a, b) => a + b, 0))) : null,
-        highIntensity: HIGH_INTENSITY_TEMPLATES.has(s.session_template_id) && !w.reduced,
-        blocks: s.items.slice(0, 12).map((it) =>
-          it.kind === 'exercise'
-            ? {
-                type: 'library_exercise' as const,
-                exerciseId: it.exercise_id,
-                name: (names.get(it.exercise_id) ?? it.exercise_id).slice(0, 120),
-                sets: it.sets,
-                reps: it.reps != null ? String(it.reps).slice(0, 40) : null,
-                rpe: it.rpe,
-                restS: it.rest_s,
-                intensity: it.intensity ? String(it.intensity).slice(0, 40) : null,
-                intent: it.exercise_intent,
-                role: it.role,
-                ruleId: ruleIdForItem(it, tpl),
-                note: (it.notes ?? '').slice(0, 200),
-              }
-            : {
-                type: 'library_conditioning' as const,
-                modality: it.modality.slice(0, 40),
-                description: it.description.slice(0, 200),
-                durationMin: it.duration_min,
-                distance: it.distance,
-                zone: it.zone ? it.zone.slice(0, 80) : null,
-                note: (it.notes ?? '').slice(0, 200),
-              },
-        ),
-        retestMetric: '',
-        coachModified: false,
-        coachModificationReason: null,
-        removed: false,
-      })
-    })
-  }
+  for (const w of weeks) w.sessions.forEach((s, i) => sessions.push(toPlanned(plan, w, i, s, L)))
   return {
     moves: [],
     id: ctx.id,

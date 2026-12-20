@@ -106,7 +106,7 @@ export function GoalBlock({ testSlug }: { testSlug: string }) {
       </p>
       {progress?.percent != null && (
         <>
-          <div className="mt-2 h-1.5 bg-surface-sunken" aria-hidden>
+          <div className="mt-2 h-1.5 overflow-hidden rounded-pill bg-surface-sunken" aria-hidden>
             <div
               className={progress.reached ? 'h-full bg-good' : 'h-full bg-accent'}
               style={{ width: `${progress.percent}%` }}

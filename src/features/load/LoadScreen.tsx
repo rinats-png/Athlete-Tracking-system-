@@ -4,7 +4,9 @@ import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { StatTile } from '@/components/ui/StatTile'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { AREA_IMAGES } from '@/data/visuals'
 import { MetricMeta } from '@/features/shared/MetricMeta'
 import { useLocale } from '@/features/shared/useLocale'
 import { Gate } from '@/features/billing/Gate'
@@ -36,7 +38,7 @@ export function LoadScreen() {
 
   return (
     <>
-      <ScreenHeader eyebrow={t('load.eyebrow')} title={t('load.title')} intro={t('load.intro')} />
+      <ScreenHeader eyebrow={t('load.eyebrow')} title={t('load.title')} intro={t('load.intro')} image={AREA_IMAGES.load} />
 
       {!hasLoad ? (
         <EmptyState
@@ -70,24 +72,35 @@ function LoadPanels({ summary }: { summary: LoadSummary }) {
 
   return (
     <>
-      <Panel className="mb-4" data-testid="load-sums">
-        <PanelHeader title={t('load.sums.title')} subtitle={t('load.sums.why')} />
-        <div className="grid grid-cols-1 divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      {/* Blickfang: die Last der letzten sieben Tage groß mit ruhiger Welle; 28 und 90 Tage als Zeilen darunter. */}
+      <section className="k-glass mb-3 overflow-hidden rounded-[var(--radius-card)]" data-testid="load-sums">
+        <div className="relative isolate px-5 pt-4 pb-12">
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[52%]"><KydonCurve type="week" /></div>
+          <h2 className="text-[14px] font-medium text-ink-secondary">{t('load.sums.title')}</h2>
+          <p className="mt-2 text-[15px] font-medium text-ink">{t('load.sums.days', { days: '7' })}</p>
+          <p className="readout text-[40px] leading-none font-semibold text-ink">
+            {n(summary.load7)} <span className="text-[14px] font-normal text-ink-secondary">AU</span>
+          </p>
+          <MetricMeta metric={summary.load7} className="mt-2" />
+        </div>
+        <ul className="divide-y divide-line border-t border-line px-5">
           {([
-            ['7', summary.load7],
             ['28', summary.load28],
             ['90', summary.load90],
           ] as const).map(([days, metric]) => (
-            <StatTile
-              key={days}
-              label={t('load.sums.days', { days })}
-              value={n(metric)}
-              unit="AU"
-              meta={<MetricMeta metric={metric} />}
-            />
+            <li key={days} className="py-3">
+              <p className="flex items-baseline justify-between gap-3">
+                <span className="text-[14px] text-ink-secondary">{t('load.sums.days', { days })}</span>
+                <span className="readout text-[20px] font-semibold text-ink">
+                  {n(metric)} <span className="text-[12px] font-normal text-ink-secondary">AU</span>
+                </span>
+              </p>
+              <MetricMeta metric={metric} className="mt-1" />
+            </li>
           ))}
-        </div>
-      </Panel>
+        </ul>
+        <p className="border-t border-line px-5 py-3 text-[12.5px] leading-relaxed text-ink-secondary">{t('load.sums.why')}</p>
+      </section>
 
       <Panel className="mb-4" data-testid="load-weeks">
         <PanelHeader
@@ -106,7 +119,7 @@ function LoadPanels({ summary }: { summary: LoadSummary }) {
                   data-week={w.end}
                   className={cn(
                     'w-full rounded-t-[3px]',
-                    w.daysWithEntry === 0 ? 'h-px bg-line' : i === summary.weeks.length - 1 ? 'bg-accent' : 'bg-ink-muted/50',
+                    w.daysWithEntry === 0 ? 'h-px bg-line' : i === summary.weeks.length - 1 ? 'bg-[var(--k-green)]' : 'bg-ink-muted/50',
                     w.daysWithEntry > 0 && w.daysWithEntry < 3 && 'opacity-50',
                   )}
                   style={w.daysWithEntry === 0 ? undefined : { height: `${Math.max(2, (w.load / max) * 100)}%` }}
@@ -123,7 +136,7 @@ function LoadPanels({ summary }: { summary: LoadSummary }) {
       </Panel>
 
       <Panel className="mb-4" data-testid="load-week-detail">
-        <PanelHeader title={t('load.detail.title')} subtitle={t('load.detail.why')} />
+        <PanelHeader title={t('load.detail.title')} note={t('load.detail.why')} />
         <div className="grid grid-cols-1 divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           <StatTile
             label={t('load.detail.change')}

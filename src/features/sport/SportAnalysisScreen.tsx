@@ -43,7 +43,7 @@ function StartPanel({ slug, title, body }: { slug: string; title: string; body: 
       <PanelHeader title={title} />
       <div className="px-4 py-4 text-[13px] leading-relaxed text-ink-secondary">
         <p>{body}</p>
-        <Link to={`/tests/${slug}`} className="mt-2 inline-block underline underline-offset-2">
+        <Link to={`/tests/${slug}`} className="mt-1 inline-flex min-h-11 items-center underline underline-offset-2">
           {t('sportAnalysis.start')}
         </Link>
       </div>
@@ -128,7 +128,7 @@ function HyroxPanels({ b }: { b: HyroxBreakdown }) {
                 <span className="readout tabular-nums">{mmss(row.seconds)}</span>
               </div>
               <div className="mt-1 h-1.5 w-full rounded-pill bg-surface-sunken">
-                <div className={cn('h-full rounded-pill', row.verdict === 'slower' ? 'bg-warning' : 'bg-accent/70')} style={{ width: `${Math.min(100, row.sharePct * 3)}%` }} />
+                <div className={cn('h-full rounded-pill', row.verdict === 'slower' ? 'bg-warning' : 'bg-[var(--series-1)]')} style={{ width: `${Math.min(100, row.sharePct * 3)}%` }} />
               </div>
               <p className="mt-1 text-[11px] text-ink-muted">
                 {t('sportAnalysis.hyrox.share', { pct: formatNumber(row.sharePct, locale, 1) })}

@@ -32,7 +32,12 @@ export function WhatsNewDialog() {
 
   useEffect(() => {
     const el = ref.current
-    if (ready && open && el && !el.open) el.showModal()
+    if (ready && open && el && !el.open) {
+      el.showModal()
+      // Der Fokus gehört auf «Verstanden», nicht auf die scrollbare Liste
+      // (showModal nimmt sonst das erste fokussierbare Element).
+      el.querySelector<HTMLButtonElement>('[data-autofocus]')?.focus()
+    }
   }, [ready, open])
 
   if (!open || releases.length === 0 || !ready) return null
@@ -53,15 +58,15 @@ export function WhatsNewDialog() {
       onClick={(e) => {
         if (e.target === e.currentTarget) e.currentTarget.close()
       }}
-      className="m-auto w-[min(92vw,32rem)] rounded-panel border border-card-border bg-surface-raised p-0 text-ink shadow-elev-3 backdrop:bg-black/50"
+      className="m-auto w-[min(92vw,32rem)] rounded-[var(--radius-card)] border border-glass-border bg-surface-raised p-0 text-ink shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-3)] backdrop:bg-[rgb(var(--shadow-hue)/0.45)] backdrop:backdrop-blur-[2px]"
     >
-      <div className="px-5 pt-5 pb-3">
+      <div className="px-[22px] pt-6 pb-3">
         <p className="label-tag">{t('whatsNew.eyebrow')}</p>
-        <h2 id="whats-new-title" className="mt-1 font-display text-[26px] font-bold uppercase tracking-[0.04em]">
+        <h2 id="whats-new-title" className="mt-1 font-display text-[26px] font-semibold">
           {t('whatsNew.title')}
         </h2>
       </div>
-      <ul className="max-h-[55vh] space-y-2.5 overflow-y-auto px-5 pb-4 text-[14px] leading-relaxed text-ink-secondary" data-testid="whats-new-list">
+      <ul className="max-h-[55vh] space-y-2.5 overflow-y-auto px-[22px] pb-4 text-[15px] leading-relaxed text-ink-secondary" data-testid="whats-new-list">
         {items.map((key) => (
           <li key={key} className="flex gap-2.5">
             <span aria-hidden className="mt-[9px] h-1.5 w-1.5 flex-none rounded-full bg-accent" />
@@ -69,8 +74,8 @@ export function WhatsNewDialog() {
           </li>
         ))}
       </ul>
-      <div className="flex justify-end border-t border-line px-5 py-3">
-        <Button type="button" variant="primary" size="sm" autoFocus onClick={() => ref.current?.close()}>
+      <div className="flex justify-end px-5 pt-1 pb-5">
+        <Button type="button" variant="primary" size="sm" data-autofocus autoFocus onClick={() => ref.current?.close()}>
           {t('whatsNew.close')}
         </Button>
       </div>

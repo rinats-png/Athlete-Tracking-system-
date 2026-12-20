@@ -13,6 +13,8 @@ import { bestInputIndex, doneOnDay, kioskResult, kioskSupported, MAX_ATTEMPTS, n
 import { formatNumber } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
+import { testImageUrl } from '@/data/testImages'
+import { AREA_IMAGES } from '@/data/visuals'
 
 /**
  * Kiosk-Modus (Produktdoktrin §16): ein Gerät an der Station.
@@ -91,7 +93,7 @@ export function KioskScreen() {
       <header className="flex items-center justify-between gap-3 py-3">
         <div className="min-w-0">
           <p className="label-tag">{t('kiosk.title')}</p>
-          <p className="truncate font-display text-[22px] leading-tight font-bold">{test ? `${pick(test.name, locale)} · ${test.primaryUnit}` : t('kiosk.chooseTest')}</p>
+          <h1 className="truncate font-display text-[22px] leading-tight font-semibold">{test ? `${pick(test.name, locale)} · ${test.primaryUnit}` : t('kiosk.chooseTest')}</h1>
         </div>
         <Button variant="outline" size="md" onClick={exit} data-testid="kiosk-exit">
           <X size={16} aria-hidden />
@@ -119,18 +121,23 @@ export function KioskScreen() {
       )}
 
       {test && !kioskSupported(slug) && (
-        <EmptyState title={t('kiosk.unsupportedTitle')} body={t('kiosk.unsupportedBody')} action={<Button asChild variant="primary" size="md"><Link to={`/trainer/gruppentest?test=${slug}&tag=${day}`}>{t('group.title')}</Link></Button>} />
+        <EmptyState heading="h2" title={t('kiosk.unsupportedTitle')} body={t('kiosk.unsupportedBody')} action={<Button asChild variant="primary" size="md"><Link to={`/trainer/gruppentest?test=${slug}&tag=${day}`}>{t('group.title')}</Link></Button>} />
       )}
 
       {test && kioskSupported(slug) && (
         <>
+          {/* Das Testbild als Band: erkennbar aus der Distanz, ohne Text. */}
+          <div className="relative mb-3 h-28 overflow-hidden rounded-xl" aria-hidden data-testid="kiosk-photo">
+            <img src={testImageUrl(slug) ?? AREA_IMAGES.testDay} alt="" decoding="async" className="size-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[color-mix(in_oklab,var(--k-ink)_55%,transparent)] to-transparent" />
+          </div>
           <div className="mb-3" aria-live="polite">
             <div className="flex items-center justify-between text-[13px] text-ink-secondary">
               <span data-testid="kiosk-progress">{t('kiosk.progress', { done: done.size, total: roster.length })}</span>
               {flash && <span role="status" className="text-accent-text" data-testid="kiosk-flash">{flash}</span>}
             </div>
             <div className="mt-1.5 h-2 rounded-pill bg-surface-sunken" aria-hidden>
-              <i className="block h-full rounded-pill bg-accent" style={{ width: `${roster.length === 0 ? 0 : (done.size / roster.length) * 100}%` }} />
+              <i className="block h-full rounded-pill bg-[var(--k-green)]" style={{ width: `${roster.length === 0 ? 0 : (done.size / roster.length) * 100}%` }} />
             </div>
           </div>
 
@@ -138,7 +145,7 @@ export function KioskScreen() {
 
           {!selectedAthlete && roster.length > 0 && done.size === roster.length && (
             <div className="rounded-lg border border-line p-6 text-center" data-testid="kiosk-all-done">
-              <p className="font-display text-[26px] font-bold">{t('kiosk.allDone')}</p>
+              <p className="font-display text-[26px] font-semibold">{t('kiosk.allDone')}</p>
               <p className="mt-1 text-[14px] text-ink-secondary">{t('kiosk.allDoneBody')}</p>
               <Button asChild variant="primary" size="lg" className="mt-4"><Link to="/trainer/gruppenbericht">{t('kiosk.report')}</Link></Button>
             </div>
@@ -176,7 +183,7 @@ export function KioskScreen() {
 
           {selectedAthlete && (
             <section data-testid="kiosk-entry" aria-label={selectedAthlete.name}>
-              <p className="font-display text-[34px] leading-tight font-bold" data-testid="kiosk-athlete-name">{selectedAthlete.name || t('group.unnamed')}</p>
+              <p className="font-display text-[34px] leading-tight font-semibold" data-testid="kiosk-athlete-name">{selectedAthlete.name || t('group.unnamed')}</p>
               <ul className="mt-3 space-y-3">
                 {fields.map((f, i) => {
                   const isBest = bestIdx === i

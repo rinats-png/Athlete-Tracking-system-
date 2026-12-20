@@ -6849,7 +6849,7 @@
         {
          "kind": "conditioning",
          "modality": "LAUF-ABC",
-         "description": "EX_PLYO_093 A-/B-Skip + EX_MOB_106 Beinschwingen, je 2×20 m",
+         "description": "EX_SPD_093 A-/B-Skip + EX_MOB_106 Beinschwingen, je 2×20 m",
          "duration_min": 8,
          "distance": null,
          "zone": "Technik",
@@ -6972,7 +6972,7 @@
         {
          "kind": "conditioning",
          "modality": "LAUF-ABC",
-         "description": "EX_PLYO_093 A-/B-Skip + EX_MOB_106 Beinschwingen, je 2×20 m",
+         "description": "EX_SPD_093 A-/B-Skip + EX_MOB_106 Beinschwingen, je 2×20 m",
          "duration_min": 8,
          "distance": null,
          "zone": "Technik",
@@ -7095,7 +7095,7 @@
         {
          "kind": "conditioning",
          "modality": "LAUF-ABC",
-         "description": "EX_PLYO_093 A-/B-Skip + EX_MOB_106 Beinschwingen, je 2×20 m",
+         "description": "EX_SPD_093 A-/B-Skip + EX_MOB_106 Beinschwingen, je 2×20 m",
          "duration_min": 8,
          "distance": null,
          "zone": "Technik",
@@ -7305,7 +7305,7 @@
         {
          "kind": "conditioning",
          "modality": "LAUF-ABC",
-         "description": "EX_PLYO_093 A-/B-Skip + EX_MOB_106 Beinschwingen, je 2×20 m",
+         "description": "EX_SPD_093 A-/B-Skip + EX_MOB_106 Beinschwingen, je 2×20 m",
          "duration_min": 8,
          "distance": null,
          "zone": "Technik",
@@ -7428,7 +7428,7 @@
         {
          "kind": "conditioning",
          "modality": "LAUF-ABC",
-         "description": "EX_PLYO_093 A-/B-Skip + EX_MOB_106 Beinschwingen, je 2×20 m",
+         "description": "EX_SPD_093 A-/B-Skip + EX_MOB_106 Beinschwingen, je 2×20 m",
          "duration_min": 8,
          "distance": null,
          "zone": "Technik",
@@ -7551,7 +7551,7 @@
         {
          "kind": "conditioning",
          "modality": "LAUF-ABC",
-         "description": "EX_PLYO_093 A-/B-Skip + EX_MOB_106 Beinschwingen, je 2×20 m",
+         "description": "EX_SPD_093 A-/B-Skip + EX_MOB_106 Beinschwingen, je 2×20 m",
          "duration_min": 8,
          "distance": null,
          "zone": "Technik",
@@ -7674,7 +7674,7 @@
         {
          "kind": "conditioning",
          "modality": "LAUF-ABC",
-         "description": "EX_PLYO_093 A-/B-Skip + EX_MOB_106 Beinschwingen, je 2×20 m",
+         "description": "EX_SPD_093 A-/B-Skip + EX_MOB_106 Beinschwingen, je 2×20 m",
          "duration_min": 8,
          "distance": null,
          "zone": "Technik",
@@ -9003,7 +9003,7 @@
         {
          "kind": "conditioning",
          "modality": "LAUF-ABC",
-         "description": "EX_PLYO_093 A-/B-Skip, EX_MOB_106 Beinschwingen je 2×20 m",
+         "description": "EX_SPD_093 A-/B-Skip, EX_MOB_106 Beinschwingen je 2×20 m",
          "duration_min": 8,
          "distance": null,
          "zone": "Technik",
@@ -9142,7 +9142,7 @@
         {
          "kind": "conditioning",
          "modality": "LAUF-ABC",
-         "description": "EX_PLYO_093 A-/B-Skip, EX_MOB_106 Beinschwingen je 2×20 m",
+         "description": "EX_SPD_093 A-/B-Skip, EX_MOB_106 Beinschwingen je 2×20 m",
          "duration_min": 8,
          "distance": null,
          "zone": "Technik",
@@ -9281,7 +9281,7 @@
         {
          "kind": "conditioning",
          "modality": "LAUF-ABC",
-         "description": "EX_PLYO_093 A-/B-Skip, EX_MOB_106 Beinschwingen je 2×20 m",
+         "description": "EX_SPD_093 A-/B-Skip, EX_MOB_106 Beinschwingen je 2×20 m",
          "duration_min": 8,
          "distance": null,
          "zone": "Technik",
@@ -9523,7 +9523,7 @@
         {
          "kind": "conditioning",
          "modality": "LAUF-ABC",
-         "description": "EX_PLYO_093 A-/B-Skip, EX_MOB_106 Beinschwingen je 2×20 m",
+         "description": "EX_SPD_093 A-/B-Skip, EX_MOB_106 Beinschwingen je 2×20 m",
          "duration_min": 8,
          "distance": null,
          "zone": "Technik",
@@ -9662,7 +9662,7 @@
         {
          "kind": "conditioning",
          "modality": "LAUF-ABC",
-         "description": "EX_PLYO_093 A-/B-Skip, EX_MOB_106 Beinschwingen je 2×20 m",
+         "description": "EX_SPD_093 A-/B-Skip, EX_MOB_106 Beinschwingen je 2×20 m",
          "duration_min": 8,
          "distance": null,
          "zone": "Technik",
@@ -9801,7 +9801,7 @@
         {
          "kind": "conditioning",
          "modality": "LAUF-ABC",
-         "description": "EX_PLYO_093 A-/B-Skip, EX_MOB_106 Beinschwingen je 2×20 m",
+         "description": "EX_SPD_093 A-/B-Skip, EX_MOB_106 Beinschwingen je 2×20 m",
          "duration_min": 8,
          "distance": null,
          "zone": "Technik",
@@ -10043,7 +10043,7 @@
         {
          "kind": "conditioning",
          "modality": "LAUF-ABC",
-         "description": "EX_PLYO_093 A-/B-Skip, EX_MOB_106 Beinschwingen je 2×20 m",
+         "description": "EX_SPD_093 A-/B-Skip, EX_MOB_106 Beinschwingen je 2×20 m",
          "duration_min": 8,
          "distance": null,
          "zone": "Technik",
@@ -10182,7 +10182,7 @@
         {
          "kind": "conditioning",
          "modality": "LAUF-ABC",
-         "description": "EX_PLYO_093 A-/B-Skip, EX_MOB_106 Beinschwingen je 2×20 m",
+         "description": "EX_SPD_093 A-/B-Skip, EX_MOB_106 Beinschwingen je 2×20 m",
          "duration_min": 8,
          "distance": null,
          "zone": "Technik",
