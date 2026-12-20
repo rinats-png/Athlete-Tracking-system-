@@ -489,3 +489,76 @@ Betreiberfragen in §10 bleiben offen.
   nichts ausgeführt.
 - **Negativ- und Mehrfachsatz mit Videos** fehlt. Ohne ihn sind Fluss-Hybride
   und Fehlzählungen der Modelle nicht bewertbar.
+
+## Ergebnisbericht (Nachlauf, Stand 2026-12-20)
+
+**Status: teilweise abgeschlossen.** Auf den Entwicklungsvideos (MyDeadlift, nur Gruppe «entwicklung») sind alle
+Modelle mit zulässiger Ausführung auf der Stichprobe von 30 Videos gelaufen. Der Vollauf über 131 Videos fehlt
+für alle Modelle außer MediaPipe lite und RTMPose-m (dort wiederverwendet aus R13-P bzw. R13-X1). Nicht
+ausgeführt sind die nur dokumentierten Modelle (§2). Die Testgruppen S04/S07 (MyDeadlift), M, F und N/P wurden
+nicht gelesen.
+
+**Diese Sitzung neu gelaufen** (Entwicklungsgruppe, Stichprobe 30, jeweils unter `flock _rechenlauf.lock`):
+
+- MediaPipe Pose heavy (Browser, CPU, Auflösung 480): Punkte für 30 Videos, Ausgabe `r13-20h/punkte/mediapipe-heavy/`.
+- RTMPose-s Halpe26 (ONNX Runtime, YOLOX-tiny-humanart als Detektor): Punkte für 30 Videos, Ausgabe `r13-20h/punkte/rtmpose-s-halpe26/`.
+- Zählung aller Punktfolgen durch den App-Zähler (`zaehlen.mjs`): Zählcode `algo 1.3.0`, codeHash `4e5e00df…`. Alle
+  Zählungen in `r13-20h/zaehlung/` tragen jetzt diesen Hash. Die Trefferzahl je Modell wird aus der Regel `deadlift`
+  gelesen (Anzahl Wiederholungen = 1 gilt als richtig).
+
+**Ergebnisbericht je Modell** (richtig von 30; Hauptvariante «Schwelle 0,3», Varianten in Klammern):
+
+| Modell | Status | Datensatz | Videos | richtig (Stichprobe) | Vollauf 131 | Lauf in dieser Sitzung | Anmerkung |
+|---|---|---|---|---|---|---|---|
+| MediaPipe lite | ausgeführt, Produkt | MyDeadlift entwicklung | 30 (131) | **25** (mp: 23) | 107 (R13-P) | nein, wiederverwendet | bitgleich zu R13-P |
+| MediaPipe full | ausgeführt, Produkt (Laufanalyse) | MyDeadlift entwicklung | 30 | **23** (mp: 20) | offen | nein | – |
+| MediaPipe heavy | ausgeführt, nur Prüfstand | MyDeadlift entwicklung | 30 | **23** (mp: 18) | offen | **ja** | erstmals gemessen |
+| MoveNet Lightning | ausgeführt, nur Prüfstand | MyDeadlift entwicklung | 30 | **20** (roh 8, skaliert 20) | offen | nein | Bericht vorher 21, siehe Abweichung |
+| MoveNet Thunder | ausgeführt, nur Prüfstand | MyDeadlift entwicklung | 30 | **21** (roh 13, skaliert 21) | offen | nein | Bericht vorher 22, siehe Abweichung |
+| RTMPose-s Halpe26 | ausgeführt, nur intern (K2) | MyDeadlift entwicklung | 30 | **26** (roh 20, skaliert 25) | offen | **ja** | erstmals gemessen |
+| RTMPose-t Halpe26 | ausgeführt, nur intern (K2) | MyDeadlift entwicklung | 30 | **26** (roh 20, skaliert 27) | offen | nein | – |
+| RTMPose-m Halpe26 | ausgeführt, nur intern (K2) | MyDeadlift entwicklung | 30 (131) | **29** Stichprobe; 120 bei 131 (R13-X1) | 120 (R13-X1) | nein | Bericht vorher 29 |
+| LiteHRNet-18 COCO | ausgeführt, nur intern (K2) | MyDeadlift entwicklung | 30 | **13** (skaliert 14) | offen | nein | – |
+| ViTPose+ S | **nicht ausgeführt** | – | 0 | – | – | nein | R13.21-R: nicht ausführen; Gewichte nicht geladen |
+| RTMPose-l, RTMO-s, YOLO-Pose, YOLO-NAS-Pose, Sapiens, OpenPose, DWPose/RTMW, PoseNet | **nur dokumentiert, theoretisch** | – | 0 | – | – | nein | keine Messung, nur Katalogbewertung |
+| Hybride A–F | **simuliert** aus gespeicherten Punkten (§5) | MyDeadlift entwicklung | 30 | siehe §5 | – | nein | keine neue Modellausführung |
+| Optischer Fluss (K1/K2) | ausgewertet (§4) | MyDeadlift entwicklung | 30 + 44 Kontrollen | siehe §4 | – | nein | – |
+
+**Abweichung MoveNet (offen).** Die Zählung über den Code 1.3.0 ergibt für MoveNet Thunder 21 (vorher berichtet 22)
+und für Lightning 20 (vorher 21). Die Werte von MediaPipe lite, full, RTMPose-t und LiteHRNet bleiben gleich. Die
+Ursache ist nicht geklärt; der Bericht in §3 ist nicht geändert. Der Unterschied liegt bei einem Video je Modell.
+Vor einer Aussage über MoveNet ist zu prüfen, welche Codestände die alten Zählungen hatten.
+
+**Nicht erreichte Läufe und Gründe:**
+
+- **Vollauf 131 Videos** für MediaPipe full und heavy, MoveNet Thunder und Lightning, RTMPose-s und -t sowie LiteHRNet:
+  nicht begonnen. Priorität lag auf den Stichproben; ein Vollauf je Modell braucht etwa eine Stunde Rechenzeit
+  unter der geteilten Rechensperre.
+- **ViTPose+ S:** nicht ausgeführt. Der Katalog und die Entscheidung R13.21-R sagen «nicht ausführen»
+  (Vortraining aus CC-BY-NC-Daten). Die Vorgabe «nur als Benchmark» ist damit nicht umgesetzt. Das ist eine offene
+  Entscheidung für den Betreiber, keine technische Grenze.
+- **Gewichte** der übrigen dokumentierten Modelle (RTMPose-l, RTMO-s, YOLO-Pose, YOLO-NAS, Sapiens, OpenPose,
+  DWPose/RTMW, PoseNet) sind nicht geladen.
+
+**Heruntergeladene Gewichte (SHA-256 geprüft gegen den Katalog):**
+
+| Datei | Lizenz (Katalog) | SHA-256 (Anfang) | Status |
+|---|---|---|---|
+| pose_landmarker_lite.task | Apache-2.0 | 59929e1d… | Produkt (public/models) |
+| pose_landmarker_full.task | Apache-2.0 | 4eaa5eb7… | Produkt (public/models) |
+| pose_landmarker_heavy.task | Apache-2.0 | 64437af8… | nur Prüfstand |
+| movenet_lightning_f16.tflite | Apache-2.0 | 0fac2226… | nur Prüfstand |
+| movenet_thunder_f16.tflite | Apache-2.0 | 41641538… | nur Prüfstand |
+| litehrnet.tflite | ungeklärt | 05eb7e93… | nur intern (K2) |
+| rtmpose-t/s/m Halpe26 end2end.onnx | ungeklärt | 7d0075fb… / 85c5d669… / 26f3a19e… | nur intern (K2) |
+| yolox_tiny humanart end2end.onnx | nicht kommerziell | ceb11c07… | nur intern (K2) |
+
+Nicht heruntergeladen: ViTPose+ und die übrigen Modelle aus §2. Die Gewichte liegen unter
+`$KYDON_DATEN/_modelle/`, nicht im Repository.
+
+**Hinweis Testsperre.** Die heavy- und RTMPose-s-Läufe sind vor dem Zusammenführen der zentralen Testsperre
+gelaufen, auf der Entwicklungsgruppe (Gruppenprüfung in `gemeinsam.py`). Die Zählung danach las nur Punktfolgen.
+Künftige Läufe über `laufzeit.mjs` gehen über das Gate in `lib/testsperre.mjs`.
+
+**Offene Punkte:** Vollauf 131 für die oben genannten Modelle; Klärung der MoveNet-Abweichung; Entscheidung zu
+ViTPose+ (Benchmark trotz R13.21-R?); Lizenzklärung RTMPose und LiteHRNet vor jeder Produktnutzung.
