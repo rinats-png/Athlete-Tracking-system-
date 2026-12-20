@@ -306,3 +306,4 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
   `media-src 'self' blob:` mit Prüffall in `tests/security.spec.ts`. Offen: T2-4 (kaputte GPU-Erkennung nach Laufzeit-
   Rückfall bleibt im Speicher). 65 Prüffälle grün (security, r12KameraLecks, deviceCheck*, r12Performance, jumpScreen, loading).
 - R12.19 gestartet (`auftrag-r12-19.md`): a Skelett/räumlich/Perspektive, b Verwechslungen/Kennzahlen, c Tempo/Referenzen.
+- R12.R zusammengeführt: Sprung-Flugzeit ohne Rauschverschiebung (0.2.0), Kalibrierbildschirm über Bild-Rückruf; Biomechanik u nachgeprüft (Strecksprung-Befund veraltet, jetzt Liegestütz/Rudern +0,1–0,3°).

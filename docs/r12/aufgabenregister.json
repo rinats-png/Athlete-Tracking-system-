@@ -584,10 +584,14 @@
         "docs/offen.md",
         "docs/r12/aufgabenregister.json R12.6+R12.7 offen"
       ],
-      "stand": "läuft",
+      "stand": "fertig, zusammengeführt; Biomechanik teils offen (Lagen aus Punkten verschiedener Tiefe 4–10 % zu groß; 5 Winkel bei flachen Extremen bis +0,3° über u)",
       "basis": "14729ce",
-      "zweig": null,
-      "commits": [],
+      "zweig": "worktree-agent-a2fa320971e45cec2",
+      "commits": [
+        "2f8c174",
+        "387f105",
+        "3808bfe"
+      ],
       "zusammengefuehrt": null
     },
     {
