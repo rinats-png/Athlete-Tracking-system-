@@ -24,7 +24,7 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 | R12.12 | Sprungdiagnostik | 1 | Stufe 3 erledigt, nur Vorschau (`/plan/sprung`); M25 0→4; Speichern (R12.12b, Art `jump`) erledigt | `sprungdiagnostik.md` |
 | R12.13 + R12.14 | Technologien, Referenzdatensätze | 1 | Stufe 0 erledigt (002c842 → c94b054); Freigaben F1–F4, K2, D1–D5 offen | `technologievergleich.md`, `referenzdatensaetze.md` |
 | R12.15 | Sportwissenschaft, Abnahmemappe | 1 | erledigt: 139 Prüfbögen (31 P1), Entscheidungen offen | `sportwissenschaft.md` |
-| R12.16 | Leistung, Speicherlecks | 2/3 | Teil 1 erledigt (b4ccc1f): 7 Fehler behoben, 1 kritisch; Teil 2 (Kamera, Akku/Wärme) läuft | `performance.md` |
+| R12.16 | Leistung, Speicherlecks | 3 | Teil 1 (b4ccc1f) und Teil 2 (38ea5cd) erledigt: Erkennung ohne Reste, Kamera-Lecks, Sichtbarkeit für den Zähler, Akku/Wärme im Prüfmodus; CSP `media-src blob:` nachgezogen (Videoanalyse war im Betrieb gesperrt); Telefonmessung offen | `performance.md` |
 | R12.18 | Unabhängige Abschlussprüfung | 3 | erledigt (ce2298d): 4 Befunde behoben (Prüfstand/Prüfmodus ohne Tiefe wie die App, «−-» im Tempo, Verlauf und Kalibrierung je Ansicht); keine Herabstufung | `abschlusspruefung.md`, `abschlussbericht.md` |
 
 ## Verlauf
@@ -300,3 +300,9 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
   Zähler als sicher (pose.ts, R12.16 Teil 2); Referenzwiederholungen der Kalibrierung ohne Oberfläche; «Tempoverlust»
   aus Winkelgeschwindigkeit vermengt Umfang und Tempo. Koordinator: dieselbe «−-»-Art bei den Kampfsport-Runden
   (`sportAnalysis.combat.decayUp`, 8 Sprachen, Prüffall in `raceSim.spec.ts`) behoben.
+- R12.16 Teil 2 zusammengeführt (38ea5cd): Leck Nr. 8 (Modell doppelt geholt, zwei Instanzen) behoben, Kamera-Bildrückruf
+  abgemeldet, Merkmale nach Kamerawechsel richtig zugeordnet, fehlende Sichtbarkeit gilt als 0. Neuer Befund T2-3: die
+  Inhaltsrichtlinie (`public/_headers`) hatte kein `media-src`, Videos als `blob:` öffneten im Betrieb nicht. Nachgezogen:
+  `media-src 'self' blob:` mit Prüffall in `tests/security.spec.ts`. Offen: T2-4 (kaputte GPU-Erkennung nach Laufzeit-
+  Rückfall bleibt im Speicher). 65 Prüffälle grün (security, r12KameraLecks, deviceCheck*, r12Performance, jumpScreen, loading).
+- R12.19 gestartet (`auftrag-r12-19.md`): a Skelett/räumlich/Perspektive, b Verwechslungen/Kennzahlen, c Tempo/Referenzen.

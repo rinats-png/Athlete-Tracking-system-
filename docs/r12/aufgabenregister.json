@@ -468,7 +468,7 @@
       "quelle": [
         "docs/r11/performance.md"
       ],
-      "stand": "Teil 1 erledigt (Stufe 3, Headless-Chromium); Teil 2 läuft",
+      "stand": "Teil 1 und 2 erledigt (Stufe 3); Messung Akku/Wärme auf dem Telefon (Stufe 6) offen",
       "basis": "9aa7b79",
       "zweig": "worktree-agent-ad319dc2f8d653f62",
       "commits": [
@@ -507,15 +507,23 @@
         "src/features/motion/jumpRun.ts",
         "tests/loading.spec.ts",
         "tests/r12Performance*.spec.ts",
-        "docs/r12/performance.md"
+        "docs/r12/performance.md",
+        "tests/r12KameraLecks.spec.ts",
+        "src/lib/camera/energy.ts",
+        "src/features/pruefmodus/EnergyParts.tsx"
       ],
       "quelle": [
         "docs/r12/performance.md §10"
       ],
-      "stand": "läuft",
+      "stand": "erledigt, zusammengeführt 38ea5cd; CSP media-src blob: nachgezogen (T2-3); T2-4 offen",
       "basis": "1bd4b38",
       "zweig": null,
-      "commits": [],
+      "commits": [
+        "f3180f0",
+        "54aafef",
+        "58e1ff9",
+        "38ea5cd"
+      ],
       "zusammengefuehrt": null
     },
     {
@@ -581,6 +589,51 @@
       "zweig": null,
       "commits": [],
       "zusammengefuehrt": null
+    },
+    {
+      "id": "R12.19a",
+      "titel": "Skelettmodul im Livepfad, 2D/räumlich/adaptiv, Perspektivstufen",
+      "agent": "R12.19a",
+      "welle": 4,
+      "port": 4322,
+      "besitzt": [
+        "docs/r12/raeumlich.md"
+      ],
+      "stand": "läuft",
+      "basis": "7c50d0c",
+      "quelle": [
+        "docs/r12/auftrag-r12-19.md"
+      ]
+    },
+    {
+      "id": "R12.19b",
+      "titel": "Verwechslungen, Zustandsautomaten, Kennzahlen, neue Prüfdaten, Dips/Latzug/Arbeitshand",
+      "agent": "R12.19b",
+      "welle": 4,
+      "port": 4323,
+      "besitzt": [
+        "docs/r12/kennzahlen.md"
+      ],
+      "stand": "läuft",
+      "basis": "7c50d0c",
+      "quelle": [
+        "docs/r12/auftrag-r12-19.md"
+      ]
+    },
+    {
+      "id": "R12.19c",
+      "titel": "Tempo und Bewegungsqualität, Vorzeichen, Referenzwiederholungen",
+      "agent": "R12.19c",
+      "welle": 4,
+      "port": 4324,
+      "besitzt": [
+        "docs/r12/tempo.md"
+      ],
+      "stand": "läuft",
+      "basis": "7c50d0c",
+      "quelle": [
+        "docs/r12/auftrag-r12-19.md"
+      ]
     }
   ]
 }
