@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
 
 /**
  * Gemeinsame Hilfen der Nutzerablauf-Prüffälle (R12.1b).
@@ -62,6 +62,10 @@ export async function mehrOeffnen(page: Page) {
     // einem Unterbereich von «Mehr» steht, geht erst über «Heute».
     if ((await nav.getByRole('button', { name: 'Profil' }).getAttribute('aria-current')) === 'page') {
       await nav.getByRole('button', { name: 'Heute' }).click()
+      // Erst weiter, wenn «Profil» nicht mehr aktiv ist — sonst verwirft die
+      // Leiste den nächsten Tipp als Tipp auf den aktiven Reiter (R12.1b,
+      // Tablet-Aussetzer unter Last).
+      await expect(nav.getByRole('button', { name: 'Profil' })).not.toHaveAttribute('aria-current', 'page')
     }
     await nav.getByRole('button', { name: 'Profil' }).click()
     await page.waitForURL('**/profil')
@@ -82,6 +86,10 @@ export async function profilOeffnen(page: Page) {
   if (!breit(page)) {
     if ((await nav.getByRole('button', { name: 'Profil' }).getAttribute('aria-current')) === 'page') {
       await nav.getByRole('button', { name: 'Heute' }).click()
+      // Erst weiter, wenn «Profil» nicht mehr aktiv ist — sonst verwirft die
+      // Leiste den nächsten Tipp als Tipp auf den aktiven Reiter (R12.1b,
+      // Tablet-Aussetzer unter Last).
+      await expect(nav.getByRole('button', { name: 'Profil' })).not.toHaveAttribute('aria-current', 'page')
     }
     await nav.getByRole('button', { name: 'Profil' }).click()
     await page.waitForURL('**/profil')

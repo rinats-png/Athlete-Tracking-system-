@@ -116,7 +116,8 @@ function ComponentRow({ c, locale }: { c: ReadinessComponent; locale: ReturnType
           )}
         >
           {t(`readinessCtx.status.${c.status}`)}
-          {c.z != null && ` · ${c.z > 0 ? '+' : ''}${formatNumber(c.z, locale, 1)} σ`}
+          {/* σ nur, wenn eine echte Streuung dahintersteht (siehe `scaleFloored`). */}
+          {c.z != null && !c.scaleFloored && ` · ${c.z > 0 ? '+' : ''}${formatNumber(c.z, locale, 1)} σ`}
         </span>
       </span>
     </li>

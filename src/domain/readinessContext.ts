@@ -86,6 +86,13 @@ export interface ReadinessComponent {
   baselineScale: number | null
   /** Abweichung in Streuungen. Positiv: über dem eigenen Median. */
   z: number | null
+  /**
+   * Die gemessene Streuung lag unter `minScale`; gerechnet wurde mit der
+   * Untergrenze. Dann ist `z` keine Abweichung in echten Streuungen, sondern
+   * nur Grundlage der Einordnung — bei siebenmal genau 7,0 h Schlaf wären
+   * 3,5 h sonst «−14 σ» (R12.1b). Die Oberfläche zeigt `z` dann nicht als Zahl.
+   */
+  scaleFloored: boolean
   status: ComponentStatus
   /** Liegt ausserhalb UND in der Richtung, die als Marker zählt. */
   marker: boolean
@@ -194,13 +201,16 @@ function evaluate(spec: ComponentSpec, current: number | null, currentDay: strin
     baselineMedian: null,
     baselineScale: null,
     z: null,
+    scaleFloored: false,
     status: 'insufficient',
     marker: false,
     baselinePoints: baseline.length,
   }
   if (baseline.length < MIN_BASELINE_POINTS) return base
   const m = median(baseline) as number
-  const scale = Math.max(robustScale(baseline) ?? 0, spec.minScale)
+  const measured = robustScale(baseline) ?? 0
+  const scale = Math.max(measured, spec.minScale)
+  base.scaleFloored = measured < spec.minScale
   base.baselineMedian = Math.round(m * 100) / 100
   base.baselineScale = Math.round(scale * 100) / 100
   if (current == null) return { ...base, status: 'no_current' }
