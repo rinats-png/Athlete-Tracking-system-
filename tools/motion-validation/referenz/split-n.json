@@ -1,0 +1,22 @@
+{
+ "seed": 20261220,
+ "verfahren": "sortiert, mulberry32-Fisher-Yates, dann Test | Kalibrierung | Entwicklung",
+ "entwicklung": [
+  "Sub0",
+  "Sub2",
+  "Sub3",
+  "Sub7",
+  "Sub8"
+ ],
+ "kalibrierung": [
+  "Sub1",
+  "Sub6"
+ ],
+ "test": [
+  "Sub4",
+  "Sub5",
+  "Sub9"
+ ],
+ "datensatz": "N-arkit-vicon (doi:10.5281/zenodo.6527283)",
+ "festgelegt": "2026-12-20, vor jeder Auswertung (nur Ordnernamen gelesen)"
+}
