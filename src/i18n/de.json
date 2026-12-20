@@ -1667,6 +1667,7 @@
       "empty": "Noch keine Einheit. Die erste dauert eine Minute: Übung suchen, Gewicht, Wiederholungen, fertig.",
       "edit": "Bearbeiten",
       "delete": "Löschen",
+      "more": "Ältere Einheiten anzeigen ({{count}})",
       "sets_one": "{{count}} Satz",
       "sets_other": "{{count}} Sätze"
     },

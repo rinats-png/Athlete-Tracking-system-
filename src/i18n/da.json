@@ -1667,6 +1667,7 @@
       "empty": "Intet pas endnu. Det første tager et minut: find øvelsen, vægt, gentagelser, færdig.",
       "edit": "Redigér",
       "delete": "Slet",
+      "more": "Vis ældre pas ({{count}})",
       "sets_one": "{{count}} sæt",
       "sets_other": "{{count}} sæt"
     },

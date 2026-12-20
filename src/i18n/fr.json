@@ -1667,6 +1667,7 @@
       "empty": "Pas encore de séance. La première prend une minute : exercice, charge, répétitions, terminé.",
       "edit": "Modifier",
       "delete": "Supprimer",
+      "more": "Afficher les séances plus anciennes ({{count}})",
       "sets_one": "{{count}} série",
       "sets_other": "{{count}} séries"
     },

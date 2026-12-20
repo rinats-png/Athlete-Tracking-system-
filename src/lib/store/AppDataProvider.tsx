@@ -1,6 +1,6 @@
 import { DERIVE_VERSION } from '@/domain/metricContract'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { clearBackup, recoverFromBackup, writeBackup } from './backup'
+import { backupNow, clearBackup, clearBackupNewer, isBackupNewer, markBackupNewer, recoverFromBackup, scheduleBackup } from './backup'
 import { backupReminder, type BackupReminder } from '@/domain/backupReminder'
 import { buildDemoData, repairDemoTexts } from '@/data/demoSeed'
 import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
@@ -437,16 +437,28 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     if (initial.unavailable) return
     // Lag ein Eintrag vor, ist er die Wahrheit — auch ein leerer. Sonst
     // überschriebe eine alte Sicherung einen absichtlich geleerten Bestand.
-    if (!initial.absent) return
+    // AUSNAHME: die Marke sagt, dass der localStorage zuletzt nicht mehr
+    // speichern konnte (Quote voll) und die Zweitschrift den neueren Stand
+    // trägt (backup.ts, R11.7). Ein Bestand aus einer neueren Fassung bleibt
+    // in jedem Fall unangetastet.
+    const newer = !initial.absent && !initial.locked && isBackupNewer()
+    if (!initial.absent && !newer) return
     let abgebrochen = false
     void recoverFromBackup().then((recovery) => {
-      if (abgebrochen || !recovery) return
+      if (abgebrochen) return
+      if (!recovery) {
+        if (newer) clearBackupNewer()
+        return
+      }
       // In der Zwischenzeit wurde schon geschrieben: dann gilt das Neue.
       if (storeRef.current !== initial.data) return
       storeRef.current = recovery.data
       setStore(recovery.data)
-      setRecoveredAt(recovery.savedAt)
-      saveData(recovery.data)
+      // «Wiederhergestellt» heisst: der Gerätespeicher war geräumt. Bei der
+      // vollen Quote war er das nicht — dort steht der Speicherhinweis.
+      if (!newer) setRecoveredAt(recovery.savedAt)
+      if (saveData(recovery.data)) clearBackupNewer()
+      else if (!isWriteLocked()) setStorageBlocked(true)
     })
     return () => {
       abgebrochen = true
@@ -463,6 +475,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode])
 
+  /** Zählt Schreibvorgänge, damit ein spät fertiger Rückfall keine veraltete Marke setzt. */
+  const writeGen = useRef(0)
   const commitStore = useCallback(
     (next: StoredData) => {
       storeRef.current = next
@@ -471,10 +485,26 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       // gespeichert (localStore.ts) — das ist kein voller Speicher, und die
       // Zweitschrift darf ihn ebenso wenig ersetzen.
       if (isWriteLocked()) return
-      if (!saveData(next)) setStorageBlocked(true)
+      const gen = ++writeGen.current
+      if (!saveData(next)) {
+        setStorageBlocked(true)
+        // Der localStorage hält jetzt einen ÄLTEREN Stand. Die Zweitschrift
+        // wird sofort geschrieben und, sobald sie ihn hat, als neuer markiert —
+        // sonst ginge diese Eingabe beim nächsten Start verloren (backup.ts).
+        if (mode !== 'demo') {
+          void backupNow(next).then((ok) => {
+            if (ok && gen === writeGen.current) markBackupNewer()
+          })
+        }
+        return
+      }
+      // Wieder vollständig gespeichert: der localStorage ist die Wahrheit.
+      clearBackupNewer()
       // Die Zweitschrift läuft nebenher: sie darf die Eingabe nicht bremsen,
-      // und ihr Scheitern ist kein Fehler der Sitzung.
-      if (mode !== 'demo') void writeBackup(next)
+      // und ihr Scheitern ist kein Fehler der Sitzung. Gedrosselt — Folgen
+      // von Änderungen (Tippen in einer Notiz) klonen den Bestand nur einmal
+      // nachlaufend statt je Tastendruck (backup.ts, R11.7).
+      if (mode !== 'demo') scheduleBackup(next)
     },
     [mode],
   )

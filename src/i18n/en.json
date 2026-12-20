@@ -1667,6 +1667,7 @@
       "empty": "No session yet. The first takes a minute: find the exercise, weight, reps, done.",
       "edit": "Edit",
       "delete": "Delete",
+      "more": "Show older sessions ({{count}})",
       "sets_one": "{{count}} set",
       "sets_other": "{{count}} sets"
     },

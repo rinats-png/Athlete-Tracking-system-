@@ -1667,6 +1667,7 @@
       "empty": "Aún no hay sesiones. La primera lleva un minuto: ejercicio, peso, repeticiones, listo.",
       "edit": "Editar",
       "delete": "Eliminar",
+      "more": "Mostrar sesiones anteriores ({{count}})",
       "sets_one": "{{count}} serie",
       "sets_other": "{{count}} series"
     },

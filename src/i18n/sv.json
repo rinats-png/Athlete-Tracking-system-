@@ -1667,6 +1667,7 @@
       "empty": "Inget pass ännu. Det första tar en minut: hitta övningen, vikt, repetitioner, klart.",
       "edit": "Redigera",
       "delete": "Ta bort",
+      "more": "Visa äldre pass ({{count}})",
       "sets_one": "{{count}} set",
       "sets_other": "{{count}} set"
     },

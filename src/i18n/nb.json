@@ -1667,6 +1667,7 @@
       "empty": "Ingen økt ennå. Den første tar ett minutt: finn øvelsen, vekt, repetisjoner, ferdig.",
       "edit": "Rediger",
       "delete": "Slett",
+      "more": "Vis eldre økter ({{count}})",
       "sets_one": "{{count}} sett",
       "sets_other": "{{count}} sett"
     },

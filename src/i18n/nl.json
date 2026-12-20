@@ -1667,6 +1667,7 @@
       "empty": "Nog geen sessie. De eerste duurt een minuut: oefening zoeken, gewicht, herhalingen, klaar.",
       "edit": "Bewerken",
       "delete": "Verwijderen",
+      "more": "Oudere sessies tonen ({{count}})",
       "sets_one": "{{count}} set",
       "sets_other": "{{count}} sets"
     },
