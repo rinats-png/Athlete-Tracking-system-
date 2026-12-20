@@ -27,6 +27,7 @@ import { pick } from '@/i18n/pick'
  */
 export function GroupHeatmapScreen() {
   const { t } = useTranslation()
+  const locale = useLocale()
   const { athletes, role } = useAppData()
   const groups = useMemo(() => groupHeatmap(athletes), [athletes])
   const measured = groups.reduce((n, g) => n + g.athletes.length, 0)
@@ -48,7 +49,7 @@ export function GroupHeatmapScreen() {
       )}
 
       <p className="mt-4 max-w-[70ch] text-[12px] leading-relaxed text-ink-muted">
-        {t('coachDash.heatmap.method', { req: OPEN_AXIS_MIN_REQUIREMENT, score: OPEN_AXIS_MAX_SCORE, min: PATTERN_MIN_ATHLETES })}
+        {t('coachDash.heatmap.method', { req: formatNumber(OPEN_AXIS_MIN_REQUIREMENT, locale, 1), score: OPEN_AXIS_MAX_SCORE, min: PATTERN_MIN_ATHLETES })}
       </p>
     </>
   )

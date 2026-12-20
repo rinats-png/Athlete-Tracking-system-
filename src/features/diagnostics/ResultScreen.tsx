@@ -130,6 +130,7 @@ export function ResultScreen() {
             )}
             {result.notes && <p className="mt-3 text-[12px] text-ink-secondary">{t('result.note')}: {result.notes}</p>}
             <ProtocolLine protocol={result.protocol} />
+            <ContextLine context={result.context} />
           </div>
           <ChangeBlock change={change} missing={missingForError(data.results, result.testSlug, result.context?.equipment ?? null)} />
           <GoalBlock testSlug={result.testSlug} />
@@ -468,13 +469,42 @@ function ChangeBlock({ change, missing }: { change: ChangeReport; missing: numbe
 }
 
 /**
+ * Die Messbedingungen, die beim Erfassen eingetragen wurden. Das Eingabefeld
+ * verspricht, dass sie «später beim Einordnen» helfen — dann müssen sie am
+ * Ergebnis auch zu sehen sein. Leere Angaben erscheinen nicht.
+ */
+function ContextLine({ context }: { context: StoredResult['context'] | undefined }) {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  if (!context) return null
+  const parts = [
+    context.surface ? `${t('context.surface')}: ${context.surface}` : null,
+    context.temperatureC != null ? `${t('context.temperature')}: ${formatNumber(context.temperatureC, locale, Number.isInteger(context.temperatureC) ? 0 : 1)}` : null,
+    context.timeOfDay ? `${t('context.timeOfDay')}: ${context.timeOfDay}` : null,
+    context.equipment ? `${t('context.equipment')}: ${context.equipment}` : null,
+    context.trainingStatus ? `${t('context.trainingStatus')}: ${context.trainingStatus}` : null,
+  ].filter(Boolean)
+  if (parts.length === 0) return null
+  return (
+    <p className="mt-1 text-[12px] text-ink-secondary" data-testid="result-context">
+      <span className="font-medium">{t('context.title')}</span> · {parts.join(' · ')}
+    </p>
+  )
+}
+
+/**
  * Unter welchem Protokoll gemessen wurde. «Protokoll unbekannt» ist keine
  * Abwertung, nur die ehrliche Angabe für Ergebnisse von vor v1.0.
  */
 function ProtocolLine({ protocol }: { protocol: StoredResult['protocol'] | undefined }) {
   const { t } = useTranslation()
   if (!protocol?.version) {
-    return <p className="mt-3 text-[12px] text-ink-muted" data-testid="result-protocol">{t('protocol.unknown')}</p>
+    return (
+      <div className="mt-3 space-y-1 text-[12px] text-ink-muted" data-testid="result-protocol">
+        <p>{t('protocol.unknown')}</p>
+        {(protocol?.invalidAttempts.length ?? 0) > 0 && <p>{t('protocol.invalidCount', { count: protocol!.invalidAttempts.length })}</p>}
+      </div>
+    )
   }
   const parts = [
     t('protocol.version', { version: protocol.version }),

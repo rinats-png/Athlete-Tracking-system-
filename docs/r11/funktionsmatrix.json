@@ -6,8 +6,8 @@
   "1": 1,
   "2": 3,
   "3": 2,
-  "4": 79,
-  "5": 99,
+  "4": 62,
+  "5": 116,
   "6": 0
  },
  "eintraege": [
@@ -341,7 +341,7 @@
    "flag": null,
    "externeFreigabe": null,
    "luecken": [
-    "Prüffälle prüfen Anzeige und Rechnung, keinen vollständigen Erfassungsablauf"
+    "Körperfett ist seit R11.0 im Profil erfassbar (Gewicht-Panel); ein Prüffall für die Anzeige von Fettmasse und fettfreier Masse im Profil nach dieser Erfassung fehlt noch (die Energieverfügbarkeit nutzt sie: gesundheitAblauf.spec.ts)"
    ],
    "behebbarImUmfang": true
   },
@@ -444,7 +444,7 @@
   {
    "id": "M01",
    "bereich": "Messen",
-   "funktion": "Testkatalog (ca. 134 Tests) mit Protokoll, Ausrüstung und Wertung",
+   "funktion": "Testkatalog (160 Tests) mit Protokoll, Ausrüstung und Wertung",
    "zustand": 5,
    "belege": {
     "code": [
@@ -464,9 +464,7 @@
    "plan": "frei",
    "flag": null,
    "externeFreigabe": null,
-   "luecken": [
-    "docs/prd.md nennt noch 82 Tests und 49 Disziplinen (veraltet)"
-   ],
+   "luecken": [],
    "behebbarImUmfang": true
   },
   {
@@ -520,7 +518,7 @@
    "id": "M04",
    "bereich": "Messen",
    "funktion": "Mehrere Versuche mit Auswahl (bester, Mittel, Median, ungültig)",
-   "zustand": 4,
+   "zustand": 5,
    "belege": {
     "code": [
      "src/features/tests/AttemptTable.tsx",
@@ -529,16 +527,16 @@
     "route": "/tests/:slug",
     "tests": [
      "assessment-flow.spec.ts › Median ist robust gegen einen einzelnen Ausrutscher",
-     "assessment-flow.spec.ts › unbrauchbare Versuche werden übergangen statt gerechnet"
+     "assessment-flow.spec.ts › unbrauchbare Versuche werden übergangen statt gerechnet",
+     "messenAblauf.spec.ts › ungültiger Versuch bleibt stehen, zählt nicht und bleibt als ungültig gespeichert; Mittelwert der gültigen",
+     "messenAblauf.spec.ts › die Wertung lässt sich umstellen: Median und Schlechtester"
     ],
     "doku": []
    },
    "plan": "frei",
    "flag": null,
    "externeFreigabe": null,
-   "luecken": [
-    "Auswahlregeln nur als Fachlogik geprüft; kein Oberflächen-Prüffall, der mehrere Versuche einträgt und die Auswahl umstellt"
-   ],
+   "luecken": [],
    "behebbarImUmfang": true
   },
   {
@@ -774,7 +772,7 @@
    "id": "M15",
    "bereich": "Messen",
    "funktion": "Messbedingungen und Protokollangaben (Protokoll v1)",
-   "zustand": 4,
+   "zustand": 5,
    "belege": {
     "code": [
      "src/features/tests/ContextFields.tsx",
@@ -784,7 +782,10 @@
     "route": "/tests/:slug",
     "tests": [
      "protocol-v1.spec.ts › die Entscheidungen landen in der Durchführungsvorschrift",
-     "testDayConditions.spec.ts › einmal eingetragen, stehen sie an jeder Messung dieses Tages"
+     "testDayConditions.spec.ts › einmal eingetragen, stehen sie an jeder Messung dieses Tages",
+     "messenAblauf.spec.ts › Bedingungen im Einzeltest stehen im Bestand und am Ergebnis",
+     "messenAblauf.spec.ts › ohne Bedingungen keine leere Zeile",
+     "messenAblauf.spec.ts › Protokollangaben: Methode, Testleiter, Abweichung und Abbruchgrund am Ergebnis"
     ],
     "doku": []
    },
@@ -792,7 +793,7 @@
    "flag": null,
    "externeFreigabe": null,
    "luecken": [
-    "Kein Prüffall, der Bedingungen im Einzeltest einträgt und am Ergebnis wiederfindet"
+    "Ergebnisse von Tests ausserhalb der Protokoll-Dokumentation zeigen «Protokoll unbekannt — gemessen vor Einführung von Protokoll v1.0», auch wenn sie heute gemessen wurden (src/features/diagnostics/ResultScreen.tsx ProtocolLine; Text in 8 Sprachen)"
    ],
    "behebbarImUmfang": true
   },
@@ -800,23 +801,24 @@
    "id": "M16",
    "bereich": "Messen",
    "funktion": "Plausibilitätsprüfung der Eingaben (Feldgrenzen)",
-   "zustand": 4,
+   "zustand": 5,
    "belege": {
     "code": [
      "src/domain/validation.ts"
     ],
     "route": "/tests/:slug",
     "tests": [
-     "validation.spec.ts › ein Tippfehler jenseits der Feldgrenze blockiert das Speichern"
+     "validation.spec.ts › ein Tippfehler jenseits der Feldgrenze blockiert das Speichern",
+     "messenAblauf.spec.ts › ein Tippfehler jenseits der Feldgrenze sperrt das Speichern, die Korrektur gibt es frei",
+     "messenAblauf.spec.ts › ein Pflichtfeld fehlt: Speichern bleibt gesperrt und das Feld ist benannt",
+     "messenAblauf.spec.ts › Wiederholungen mit Komma werden abgewiesen"
     ],
     "doku": []
    },
    "plan": "frei",
    "flag": null,
    "externeFreigabe": null,
-   "luecken": [
-    "Nur Fachlogik geprüft; kein Oberflächen-Prüffall für die blockierte Eingabe"
-   ],
+   "luecken": [],
    "behebbarImUmfang": true
   },
   {
@@ -1251,7 +1253,7 @@
    "id": "E10",
    "bereich": "Einordnen und Auswerten",
    "funktion": "Hinweise aus festen Regeln mit Belegen, Erledigt/Ausblenden",
-   "zustand": 4,
+   "zustand": 5,
    "belege": {
     "code": [
      "src/features/insights/InsightsScreen.tsx",
@@ -1261,16 +1263,17 @@
     "route": "/hinweise",
     "tests": [
      "insightEngine.spec.ts › bestätigt: steht unter «Erledigt», nicht mehr offen",
-     "insights.spec.ts › jede Aussage trägt ihre Belegstärke sichtbar mit"
+     "insights.spec.ts › jede Aussage trägt ihre Belegstärke sichtbar mit",
+     "hinweiseAblauf.spec.ts › erledigt wandert nach «Erledigt», ausgeblendet ruht — beides übersteht das Neuladen",
+     "hinweiseAblauf.spec.ts › nach Ablauf der Sperrfrist sind beide wieder offen",
+     "hinweiseAblauf.spec.ts › eine neue Messung beantwortet den Hinweis — er verschwindet ohne Knopfdruck"
     ],
     "doku": []
    },
    "plan": "frei",
    "flag": null,
    "externeFreigabe": null,
-   "luecken": [
-    "Kein Oberflächen-Prüffall für /hinweise (Erledigt, Ausblenden, Sperrfrist)"
-   ],
+   "luecken": [],
    "behebbarImUmfang": true
   },
   {
@@ -1634,23 +1637,23 @@
    "id": "V10",
    "bereich": "Verlauf und Berichte",
    "funktion": "Performance-Bereich (Datenbasis, Dimensionen, vier Karten)",
-   "zustand": 4,
+   "zustand": 5,
    "belege": {
     "code": [
      "src/features/performance/PerformanceScreen.tsx"
     ],
     "route": "/performance",
     "tests": [
-     "athleteToday.spec.ts › Bildschirm: Leistung zeigt Datenbasis, Dimensionen und die vier Karten, ohne Gesamtwert"
+     "athleteToday.spec.ts › Bildschirm: Leistung zeigt Datenbasis, Dimensionen und die vier Karten, ohne Gesamtwert",
+     "inhalteDemo.spec.ts › Abdeckung, fehlender Kerntest und Dimensionen",
+     "inhalteDemo.spec.ts › Messungen verändern das Profil: belegte Veränderung und vollständige Abdeckung"
     ],
     "doku": []
    },
    "plan": "frei",
    "flag": null,
    "externeFreigabe": null,
-   "luecken": [
-    "Nur Anzeige geprüft"
-   ],
+   "luecken": [],
    "behebbarImUmfang": true
   },
   {
@@ -1778,7 +1781,7 @@
    "id": "H03",
    "bereich": "Heute und Begleitung",
    "funktion": "Wochenrückblick",
-   "zustand": 4,
+   "zustand": 5,
    "belege": {
     "code": [
      "src/features/week/WeekReviewScreen.tsx",
@@ -1786,23 +1789,24 @@
     ],
     "route": "/woche",
     "tests": [
-     "checkin.spec.ts › Bildschirm: Heute trägt den Check-in und den Weg zum Wochenrückblick"
+     "checkin.spec.ts › Bildschirm: Heute trägt den Check-in und den Weg zum Wochenrückblick",
+     "inhalteDemo.spec.ts › Zeitraum, Last, Check-ins und überfällige Tests stimmen mit dem Tagebuch",
+     "inhalteDemo.spec.ts › eine neue Messung über der Schwankung erscheint als Fortschritt und zählt mit",
+     "inhalteDemo.spec.ts › eine Messung innerhalb der Schwankung gilt nicht als Fortschritt"
     ],
     "doku": []
    },
    "plan": "frei",
    "flag": null,
    "externeFreigabe": null,
-   "luecken": [
-    "Kein Prüffall öffnet und prüft den Inhalt von /woche (nur Strukturprüfung in a11yStruktur)"
-   ],
+   "luecken": [],
    "behebbarImUmfang": true
   },
   {
    "id": "H04",
    "bereich": "Heute und Begleitung",
    "funktion": "Montagsbrief mit Wochenziel gegen Ist",
-   "zustand": 4,
+   "zustand": 5,
    "belege": {
     "code": [
      "src/features/brief/BriefScreen.tsx",
@@ -1810,16 +1814,16 @@
     ],
     "route": "/brief",
     "tests": [
-     "mondayBrief.spec.ts › Bildschirm: Brief zeigt vier Karten ohne rohe Schlüssel"
+     "mondayBrief.spec.ts › Bildschirm: Brief zeigt vier Karten ohne rohe Schlüssel",
+     "inhalteDemo.spec.ts › Datenlage, Last, Check-ins, Wettkampf und nächste Messung",
+     "inhalteDemo.spec.ts › Befund nach neuer Messung und Wochenziel aus dem Profil"
     ],
     "doku": []
    },
    "plan": "frei",
    "flag": null,
    "externeFreigabe": null,
-   "luecken": [
-    "Nur Anzeige geprüft"
-   ],
+   "luecken": [],
    "behebbarImUmfang": true
   },
   {
@@ -2000,7 +2004,7 @@
    "id": "T04",
    "bereich": "Training und Plan",
    "funktion": "Berechneter Plan hinter dem Prüftor (Pflichtbereiche, Zuverlässigkeit, KYDON-Coach)",
-   "zustand": 4,
+   "zustand": 5,
    "belege": {
     "code": [
      "src/features/plan/PlanGateScreen.tsx",
@@ -2013,7 +2017,9 @@
     "tests": [
      "planGate.spec.ts › mit einer einzigen Messung gesperrt mit Liste und Weg zu den Tests; Abdeckung als Anzahl",
      "coachRecommend.spec.ts › keine Empfehlung vor dem Tor und ohne aktuelle Pflichttests",
-     "trainingPlan.spec.ts › Bildschirm Plan: HYROX zeigt Hinweise zur Studienlage mit Quellen"
+     "trainingPlan.spec.ts › Bildschirm Plan: HYROX zeigt Hinweise zur Studienlage mit Quellen",
+     "planTorAblauf.spec.ts › alte Messungen: das Tor bleibt zu, es gibt keinen Weg zum Berechnen",
+     "planTorAblauf.spec.ts › aktuelle Messungen öffnen das Tor; der Plan zielt auf die offene Lücke und wird als Block übernommen"
     ],
     "doku": []
    },
@@ -2021,8 +2027,8 @@
    "flag": "VITE_TRAINING_PLAN=preview",
    "externeFreigabe": "fachlich",
    "luecken": [
-    "Kein Prüffall, der das Tor mit ausreichender Datenlage öffnet und einen berechneten Plan bis zum Block übernimmt",
-    "Regeln ungeprüft"
+    "Regeln ungeprüft",
+    "Kampfsport (combat_grappling): beide Maximalkraft-Einheiten landen auf aufeinanderfolgenden Tagen (Mo, Di); die Abstandsregel greift nur für hybrid (src/domain/trainingPlan.ts planBlock) – fachlich prüfen"
    ],
    "behebbarImUmfang": true
   },
@@ -2265,7 +2271,7 @@
    "id": "T15",
    "bereich": "Training und Plan",
    "funktion": "Entwicklung über Blöcke (Wochenbalken, Retest-Zählung)",
-   "zustand": 4,
+   "zustand": 5,
    "belege": {
     "code": [
      "src/features/plan/DevelopmentScreen.tsx",
@@ -2273,16 +2279,15 @@
     ],
     "route": "/plan/entwicklung",
     "tests": [
-     "development.spec.ts › zeigt Blöcke und Wochenbalken ohne Prognose; ohne Block ein Hinweis"
+     "development.spec.ts › zeigt Blöcke und Wochenbalken ohne Prognose; ohne Block ein Hinweis",
+     "planTorAblauf.spec.ts › der übernommene Block erscheint als laufend mit offener Messung; zwölf Wochen ohne Prognose"
     ],
     "doku": []
    },
    "plan": "frei",
    "flag": "VITE_TRAINING_PLAN=preview",
    "externeFreigabe": null,
-   "luecken": [
-    "Nur Anzeige geprüft"
-   ],
+   "luecken": [],
    "behebbarImUmfang": true
   },
   {
@@ -3298,7 +3303,7 @@
    "id": "G02",
    "bereich": "Gesundheitsschicht (Art. 9)",
    "funktion": "Laborwerte, Symptome, Zyklus, Medikation im Verlauf",
-   "zustand": 4,
+   "zustand": 5,
    "belege": {
     "code": [
      "src/features/health/LabPanel.tsx",
@@ -3309,16 +3314,16 @@
     "route": "/gesundheit",
     "tests": [
      "health.spec.ts › der Verlauf steht chronologisch, die Übersicht mit der neuesten Messung",
-     "health.spec.ts › die App bewertet nichts — kein Wort auf dem Bildschirm stuft ein"
+     "health.spec.ts › die App bewertet nichts — kein Wort auf dem Bildschirm stuft ein",
+     "gesundheitAblauf.spec.ts › Laborwerte: zwei Befunde ergeben einen Verlauf mit dem neuesten Wert vorn und dem Referenzbereich des Labors",
+     "gesundheitAblauf.spec.ts › Symptome, Zyklus und Medikation: je ein Eintrag, nach dem Neuladen unverändert"
     ],
     "doku": []
    },
    "plan": "elite",
    "flag": null,
    "externeFreigabe": "rechtlich",
-   "luecken": [
-    "Kein Prüffall, der je Kategorie einen Eintrag über die Oberfläche anlegt und im Verlauf wiederfindet"
-   ],
+   "luecken": [],
    "behebbarImUmfang": true
   },
   {
@@ -3400,7 +3405,7 @@
    "id": "G06",
    "bereich": "Gesundheitsschicht (Art. 9)",
    "funktion": "Peak Week als Protokoll (ohne Vorgaben)",
-   "zustand": 4,
+   "zustand": 5,
    "belege": {
     "code": [
      "src/features/health/PeakWeekScreen.tsx"
@@ -3408,23 +3413,22 @@
     "route": "/peakweek",
     "tests": [
      "health.spec.ts › Peak Week protokolliert, ohne etwas vorzugeben",
-     "peakWeekDoc.spec.ts › die Peak-Week-Texte schreiben nichts vor"
+     "peakWeekDoc.spec.ts › die Peak-Week-Texte schreiben nichts vor",
+     "gesundheitAblauf.spec.ts › drei Tage: erstes und letztes Gewicht, Differenz, gewogene Tage; ein Tag ohne Gewicht zählt nicht als gewogen"
     ],
     "doku": []
    },
    "plan": "elite",
    "flag": null,
    "externeFreigabe": null,
-   "luecken": [
-    "Nur Anzeige und Texte geprüft"
-   ],
+   "luecken": [],
    "behebbarImUmfang": true
   },
   {
    "id": "G07",
    "bereich": "Gesundheitsschicht (Art. 9)",
    "funktion": "Energieverfügbarkeit aus Gewicht, Aufnahme und Trainingsumsatz",
-   "zustand": 4,
+   "zustand": 5,
    "belege": {
     "code": [
      "src/features/health/EnergyPanel.tsx"
@@ -3432,16 +3436,16 @@
     "route": "/gesundheit",
     "tests": [
      "health.spec.ts › die Formel rechnet, sobald alle drei Zahlen da sind",
-     "health.spec.ts › fehlt eine Zahl, gibt es keine — besonders der Trainingsumsatz wird nicht geschätzt"
+     "health.spec.ts › fehlt eine Zahl, gibt es keine — besonders der Trainingsumsatz wird nicht geschätzt",
+     "gesundheitAblauf.spec.ts › Körperfett im Profil, Mahlzeit in der Ernährung, Trainingsumsatz als Selbstauskunft: die Zahl stimmt",
+     "gesundheitAblauf.spec.ts › ein Körperfettwert ausserhalb 0–70 % lässt sich nicht speichern"
     ],
     "doku": []
    },
    "plan": "elite",
    "flag": null,
    "externeFreigabe": "fachlich",
-   "luecken": [
-    "Nur Fachlogik"
-   ],
+   "luecken": [],
    "behebbarImUmfang": true
   },
   {
@@ -3571,30 +3575,30 @@
    "id": "C06",
    "bereich": "Trainer und Team",
    "funktion": "Gruppenbericht (druckbar)",
-   "zustand": 4,
+   "zustand": 5,
    "belege": {
     "code": [
      "src/features/coach/GroupReportScreen.tsx"
     ],
     "route": "/trainer/gruppenbericht",
     "tests": [
-     "compare.spec.ts › ${path}: Achsen heissen wie überall in der App, nie nach ihrer Kennung"
+     "compare.spec.ts › ${path}: Achsen heissen wie überall in der App, nie nach ihrer Kennung",
+     "trainerGruppe.spec.ts › Verteilung je Achse mit Nenner, Median und Spanne im Zahlenformat der Sprache — ohne Namen",
+     "trainerGruppe.spec.ts › der Knopf druckt, und der Ausdruck zeigt den Bericht ohne Rückweg"
     ],
     "doku": []
    },
    "plan": "coach",
    "flag": null,
    "externeFreigabe": null,
-   "luecken": [
-    "Nur Benennung der Achsen geprüft, kein Inhalts-/Druckablauf"
-   ],
+   "luecken": [],
    "behebbarImUmfang": true
   },
   {
    "id": "C07",
    "bereich": "Trainer und Team",
    "funktion": "Gruppen-Heatmap",
-   "zustand": 4,
+   "zustand": 5,
    "belege": {
     "code": [
      "src/features/coach/GroupHeatmapScreen.tsx",
@@ -3602,23 +3606,23 @@
     ],
     "route": "/trainer/heatmap",
     "tests": [
-     "advantage.spec.ts › die Heatmap und der Nachweis sagen, was ihnen fehlt, statt leer zu bleiben"
+     "advantage.spec.ts › die Heatmap und der Nachweis sagen, was ihnen fehlt, statt leer zu bleiben",
+     "trainerGruppe.spec.ts › vier von fünf unter der Anforderung werden als Muster der Gruppe benannt, mit Nenner",
+     "trainerGruppe.spec.ts › ein archivierter Athlet fällt aus Zeilen und Nenner heraus"
     ],
     "doku": []
    },
    "plan": "coach_start",
    "flag": null,
    "externeFreigabe": null,
-   "luecken": [
-    "Nur Leerzustand geprüft"
-   ],
+   "luecken": [],
    "behebbarImUmfang": true
   },
   {
    "id": "C08",
    "bereich": "Trainer und Team",
    "funktion": "Wirksamkeitsnachweis je Athlet",
-   "zustand": 4,
+   "zustand": 5,
    "belege": {
     "code": [
      "src/features/coach/CoachProofScreen.tsx",
@@ -3626,7 +3630,9 @@
     ],
     "route": "/trainer/nachweis",
     "tests": [
-     "advantage.spec.ts › die Heatmap und der Nachweis sagen, was ihnen fehlt, statt leer zu bleiben"
+     "advantage.spec.ts › die Heatmap und der Nachweis sagen, was ihnen fehlt, statt leer zu bleiben",
+     "trainerGruppe.spec.ts › Verbesserung, Rückgang und Schwankung stehen nebeneinander, je Athlet und je Test",
+     "trainerGruppe.spec.ts › der Knopf druckt, und im Ausdruck bleibt der Nachweis ohne Bedienelemente"
     ],
     "doku": []
    },
@@ -3634,7 +3640,6 @@
    "flag": null,
    "externeFreigabe": null,
    "luecken": [
-    "Nur Leerzustand geprüft",
     "Reaktionszeit: erste/letzte Messung nicht gerätegetrennt (docs/offen.md)"
    ],
    "behebbarImUmfang": true
@@ -3653,14 +3658,14 @@
     "tests": [
      "weeklyReport.spec.ts › Bildschirm: Weitergabe erst nach Bestätigung, Verband sieht keine Belastung"
     ],
-    "doku": []
+    "doku": [
+     "docs/ask-kydon.md"
+    ]
    },
    "plan": "coach",
    "flag": null,
    "externeFreigabe": null,
-   "luecken": [
-    "docs/ask-kydon.md nennt den Wochenbericht noch «nicht gebaut» (Doku veraltet)"
-   ],
+   "luecken": [],
    "behebbarImUmfang": true
   },
   {
@@ -3743,21 +3748,22 @@
    "id": "C13",
    "bereich": "Trainer und Team",
    "funktion": "Notizen je Athlet",
-   "zustand": 4,
+   "zustand": 5,
    "belege": {
     "code": [
      "src/features/coach/AthleteNotes.tsx"
     ],
     "route": "/profil",
-    "tests": [],
+    "tests": [
+     "trainerGruppe.spec.ts › jede Notiz gehört genau einem Athleten und übersteht das Neuladen",
+     "trainerGruppe.spec.ts › die Notiz ist auf 4000 Zeichen begrenzt"
+    ],
     "doku": []
    },
    "plan": "coach",
    "flag": null,
    "externeFreigabe": null,
-   "luecken": [
-    "Kein Prüffall"
-   ],
+   "luecken": [],
    "behebbarImUmfang": true
   },
   {
@@ -3788,21 +3794,23 @@
    "id": "C15",
    "bereich": "Trainer und Team",
    "funktion": "Eigenes Branding (Organisation, Logo im Bericht)",
-   "zustand": 4,
+   "zustand": 5,
    "belege": {
     "code": [
      "src/features/profile/BrandingSettings.tsx",
      "src/features/report/ReportScreen.tsx:185"
     ],
     "route": "/profil",
-    "tests": [],
+    "tests": [
+     "trainerGruppe.spec.ts › Organisation, Logo und Fusszeile aus dem Profil stehen im Bericht",
+     "trainerGruppe.spec.ts › ein falscher Dateityp wird abgelehnt, und ein entferntes Logo verschwindet aus dem Bericht"
+    ],
     "doku": []
    },
    "plan": "coach_team",
    "flag": null,
    "externeFreigabe": null,
    "luecken": [
-    "Kein Prüffall für Logo hochladen → im Bericht",
     "Merkmal whiteLabel (ab Coach Team) wird nicht gesperrt"
    ],
    "behebbarImUmfang": true
@@ -4615,5 +4623,6 @@
    ],
    "behebbarImUmfang": true
   }
- ]
+ ],
+ "nachgefuehrt": "R11.0-Lücken: 17 Einträge 4 → 5, Doku-Lücken M01/C09 geschlossen, toter Code entfernt"
 }

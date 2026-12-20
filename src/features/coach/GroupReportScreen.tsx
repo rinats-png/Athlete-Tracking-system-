@@ -11,7 +11,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { groupAxisStats } from '@/domain/groupCompare'
 import { athleteRows } from '@/domain/coach'
-import { formatDate } from '@/lib/format'
+import { formatDate, formatNumber } from '@/lib/format'
 
 /**
  * Die Gruppe als Verteilung (§37, §38).
@@ -38,6 +38,8 @@ export function GroupReportScreen() {
   )
   const rows = useMemo(() => athleteRows(roster), [roster])
   const withResults = rows.filter((r) => r.resultCount > 0).length
+  // Im Zahlenformat der Sprache (sonst stand «95.1» auch im deutschen Bericht).
+  const num = (v: number | null) => formatNumber(v, locale, v != null && Number.isInteger(v) ? 0 : 1)
 
   if (role !== 'coach' || roster.length === 0) {
     return (
@@ -104,11 +106,11 @@ export function GroupReportScreen() {
                     {axis.median == null ? (
                       <span className="text-[12px] text-ink-muted">{t('compare.group.noData')}</span>
                     ) : (
-                      axis.median
+                      num(axis.median)
                     )}
                   </td>
                   <td className="readout px-3 py-2 text-ink-secondary">
-                    {axis.min == null ? '—' : `${axis.min} – ${axis.max}`}
+                    {axis.min == null ? '—' : `${num(axis.min)} – ${num(axis.max)}`}
                   </td>
                 </tr>
               ))}

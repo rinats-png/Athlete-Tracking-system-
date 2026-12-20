@@ -118,8 +118,8 @@ Status: ✅ gebaut · 🟡 teilweise / hinter Schalter · ⬜ offen.
 ### 7.1 Messen
 | ID | Anforderung | Status |
 |---|---|---|
-| M-1 | Testkatalog mit Protokoll, Ausrüstung, Wertung (derzeit 82 Tests) | ✅ |
-| M-2 | Sportprofile je Disziplin mit eigenem Achsensatz (derzeit 49 Disziplinen in 11 Kategorien) | ✅ |
+| M-1 | Testkatalog mit Protokoll, Ausrüstung, Wertung (derzeit 160 Tests, `TEST_CATALOG` in `src/data/testCatalog.ts`) | ✅ |
+| M-2 | Sportprofile je Disziplin mit eigenem Achsensatz (derzeit 53 Disziplinen in 11 Kategorien, `src/data/sportProfiles.ts`) | ✅ |
 | M-3 | Testbatterien (derzeit 11, z. B. Judo, HYROX, Tactical) | ✅ |
 | M-4 | Durchführung mit Timer, Zähler, Stufen; Wert nachträglich bearbeitbar | ✅ |
 | M-5 | Beobachtungswerte als zweite Messart (Einschätzung statt Zahl) | ✅ |
@@ -222,7 +222,7 @@ gesperrt. Auto-Hochstufung nur mit Zustimmung des Inhabers.
 | **Sprachen** | 8 Sprachen vollständig; Rechtstexte nur DE/EN, in den übrigen Sprachen ausdrücklich so benannt. |
 | **Geräte** | Telefon hoch und quer, Tablet, Desktop. Getestet in fünf Playwright-Profilen. |
 | **Zugänglichkeit** | Tastaturbedienung, sichtbarer Fokus, Kontrast WCAG 2.1 AA (niedrigster Textwert 4,78:1), `prefers-reduced-motion`. |
-| **Datenhaltung** | Schema versioniert (derzeit v26) mit Migrationen ohne Datenverlust; Import validiert. |
+| **Datenhaltung** | Schema versioniert (derzeit v48, `CURRENT_SCHEMA_VERSION` in `src/lib/store/schema.ts`) mit Migrationen ohne Datenverlust; Import validiert. |
 | **Leistung** | Bildschirme nachgeladen (Route-Splitting); Start ohne Netz. |
 
 ## 10. Erfolgskennzahlen
