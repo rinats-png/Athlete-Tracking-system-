@@ -1112,7 +1112,7 @@ export type RepOmitReason = 'gap' | 'coverage' | 'truncated'
  * künstlichen Messreihe (`tests/barPathMessung.spec.ts`,
  * docs/r12/hantelanalyse.md §4) blieb die mittlere Geschwindigkeit bei
  * Lücken bis 0,3 s an Anfang, Spitze und Ende der Phase im Fehlerband, und
- * ein Tempominimum wurde bis 0,2 s Lücke noch gefunden. Die künstliche
+ * ein Geschwindigkeitsminimum wurde bis 0,2 s Lücke noch gefunden. Die künstliche
  * Bewegung ist aber glatt (Kosinus); echte Bewegungen haben Rucke, die in
  * einer Lücke verschwinden. 0,1 s (3 Bilder bei 30 B/s, 6 bei 60 B/s) liegt
  * mit Abstand unter allem, was künstlich noch hielt — bis echte Messreihen

@@ -5069,12 +5069,12 @@
     "plateSource": "45 cm haben die großen Wettkampfscheiben im Gewichtheben (Regeln des Weltverbands IWF). Andere Scheiben vorher nachmessen.",
     "phase": {
       "title": "Phasen und Beobachtungen",
-      "note": "Ab = Abwärtsbewegung, Pause = Halt unten, Auf = Aufwärtsbewegung, in Sekunden. «Tempominimum» ist eine Beobachtung, keine Bewertung: Die Hantel wurde nach einem ersten Höchstwert langsamer und dann wieder schneller. Ob das an der Technik liegt, sagt die Messung nicht.",
+      "note": "Ab = Abwärtsbewegung, Pause = Halt unten, Auf = Aufwärtsbewegung, in Sekunden. «Geschwindigkeitsminimum in der konzentrischen Phase» ist eine Beobachtung, keine Bewertung: Die Hantel wurde in der Aufwärtsbewegung nach einem ersten Höchstwert langsamer und dann wieder schneller. Ob das an der Technik liegt, sagt die Messung nicht.",
       "ecc": "Ab s",
       "pause": "Pause s",
       "conc": "Auf s",
       "obs": "Beobachtung",
-      "dip": "Tempominimum bei {{pos}} % des Weges (−{{drop}} %)"
+      "dip": "Geschwindigkeitsminimum bei {{pos}} % des Weges (−{{drop}} %)"
     },
     "load": {
       "title": "Lasten vergleichen",
