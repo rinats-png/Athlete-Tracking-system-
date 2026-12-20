@@ -159,7 +159,7 @@ flock /home/user/kydon-daten/_rechenlauf.lock nice -n 19 \
   npm run motion:mehrfach -- --variante tools/motion-validation/zweistufig/variante-fuss2.ts --name zweistufig-fuss2
 ```
 
-Ergebnis der Gegenprobe: siehe §10 (wird nachgetragen, sobald der Lauf die gemeinsame Rechensperre erhält).
+Ergebnis der Gegenprobe: siehe §10.
 
 ## 5. Statistik getrennt (Auftragspunkt 5)
 
@@ -285,7 +285,9 @@ Dashboard-Berichte (`/home/user/kydon-daten/_ergebnisse/berichte/`): `r13-22n-ve
 
 ### Ergebnis der Gegenprobe über `motion:mehrfach`
 
-*(wird nachgetragen)*
+Lauf über die Schnittstelle des Prüfsatzes (alle 2 297 Fälle Entwicklung + Kalibrierung, Hash-Abweichungen 0, Bericht `…/r13-20v/zweistufig-fuss2/bericht.json`):
+Fehlzählrate real **0,039**, real_verändert 0,065, synthetisch 0,161; exakte Sätze real 0,663, real_verändert 0,702, synthetisch 0,685; F1 0,940 / 0,917 / 0,960.
+Das stimmt in allen Größen mit der Auswertung aus dem Zwischenspeicher (§4.3, §4.4) überein: die Tabellenauswertung und der echte Lauf rechnen dasselbe.
 
 ## 11. Offene Punkte
 
