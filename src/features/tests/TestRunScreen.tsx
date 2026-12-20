@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check, Info } from 'lucide-react'
@@ -160,8 +160,16 @@ export function TestRunScreen() {
   const overLimit = role === 'coach' && activeAthlete != null && !billing.mayMeasure(activeAthlete)
   const blocked = hasErrors(issues) || consentMissing || overLimit
 
+  /**
+   * Doppeltes Tippen (R11.6): `saved` sperrt den Knopf erst nach dem nächsten
+   * Rendern. Zwei Auslösungen davor — ein prellender Finger, ein Doppelklick
+   * in derselben Aufgabe — legten das Ergebnis zweimal an. Die Referenz
+   * sperrt sofort.
+   */
+  const savingRef = useRef(false)
   const save = () => {
-    if (blocked) return
+    if (blocked || savingRef.current) return
+    savingRef.current = true
     // Gespeichert werden nur ausgefüllte Versuche; die Markierung der
     // ungültigen folgt ihrem neuen Index.
     const kept = attempts
@@ -191,6 +199,7 @@ export function TestRunScreen() {
         : undefined,
       notes: notes.trim() || undefined,
     })
+    if (!result) savingRef.current = false
     if (result) {
       setSaved(true)
       // Kurz die Bestätigung zeigen, dann weiter: innerhalb eines Termins

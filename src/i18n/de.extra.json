@@ -4433,6 +4433,7 @@
     "paused": "Der Abgleich ist seit {{date}} ausgeschaltet.",
     "frozen": "Die Kopie in deinem Konto steht auf dem Stand vom {{date}}; was danach dazukam, liegt nur auf diesem Gerät und im Export.",
     "frozenNever": "In deinem Konto liegt noch keine Kopie; alles liegt nur auf diesem Gerät und im Export.",
+    "failed": "Der Abgleich wurde abgebrochen (Verbindung oder Server). Auf diesem Gerät ist nichts verloren; ein neuer Abgleich setzt dort fort, ohne doppelte Einträge.",
     "offDialog": {
       "eyebrow": "Abgleich ausschalten",
       "title": "Was dann nicht mehr geht",

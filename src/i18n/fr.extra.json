@@ -4433,6 +4433,7 @@
     "paused": "La synchronisation est désactivée depuis le {{date}}.",
     "frozen": "La copie dans ton compte date du {{date}} ; ce qui a été ajouté depuis n’existe que sur cet appareil et dans l’export.",
     "frozenNever": "Ton compte ne contient encore aucune copie ; tout n’existe que sur cet appareil et dans l’export.",
+    "failed": "La synchronisation a été interrompue (connexion ou serveur). Rien n’est perdu sur cet appareil ; la prochaine synchronisation reprend sans doublons.",
     "offDialog": {
       "eyebrow": "Désactiver la synchronisation",
       "title": "Ce qui ne fonctionnera plus",

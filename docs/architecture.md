@@ -59,7 +59,7 @@ Drei Grundentscheidungen tragen alles Weitere:
 | i18n | i18next + react-i18next, 8 Sprachen |
 | Validierung | zod |
 | Backend | Supabase (`@supabase/supabase-js` 2) |
-| PWA | vite-plugin-pwa (Workbox, `autoUpdate`) |
+| PWA | vite-plugin-pwa (Workbox, `prompt`, übernommen beim Bildschirmwechsel) |
 | Tests | Playwright 1.62 |
 | Auslieferung | Netlify, statisch |
 
@@ -234,7 +234,7 @@ Gemeinsamer Code: `_shared/stripe.ts` (ohne SDK, rein und prüfbar),
 
 - Workbox precacht JS, CSS, HTML, Bilder, Schriften; Navigation fällt auf
   `index.html` zurück.
-- Neue Version: `autoUpdate`, Registrierung in `src/lib/pwaUpdate.ts`.
+- Neue Version: `prompt` — die neue Fassung wartet und wird beim nächsten Wechsel des Bildschirmpfads übernommen (`applyPendingUpdate` in `src/lib/pwaUpdate.ts`, ausgelöst in `src/App.tsx`), nie mitten in einer Eingabe (R11.6).
 - Web Push über `public/push-sw.js` im selben Service Worker.
 
 ## 12. Qualitätssicherung

@@ -4433,6 +4433,7 @@
     "paused": "Synkroniseringen har været slået fra siden {{date}}.",
     "frozen": "Kopien på din konto er fra {{date}}; det, der er kommet til siden, findes kun på denne enhed og i eksporten.",
     "frozenNever": "Der ligger endnu ingen kopi på din konto; alt findes kun på denne enhed og i eksporten.",
+    "failed": "Synkroniseringen blev afbrudt (forbindelse eller server). Intet går tabt på denne enhed; næste synkronisering fortsætter uden dobbelte poster.",
     "offDialog": {
       "eyebrow": "Slå synkronisering fra",
       "title": "Hvad der så ikke længere virker",

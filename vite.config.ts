@@ -51,7 +51,10 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
-      registerType: 'autoUpdate',
+      // `prompt`: die neue Fassung wartet und wird beim nächsten
+      // Bildschirmwechsel übernommen, nie mitten in einer Eingabe
+      // (src/lib/pwaUpdate.ts, R11.6).
+      registerType: 'prompt',
       // Die mitgelieferte Registrierung ruft nur einmal `register()` auf und
       // fragt nie wieder nach einer neuen Fassung. Wir registrieren selbst,
       // siehe src/lib/pwaUpdate.ts.

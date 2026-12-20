@@ -4433,6 +4433,7 @@
     "paused": "Synkningen har varit avstängd sedan {{date}}.",
     "frozen": "Kopian i ditt konto är från {{date}}; det som tillkommit sedan finns bara på den här enheten och i exporten.",
     "frozenNever": "Det finns ännu ingen kopia i ditt konto; allt finns bara på den här enheten och i exporten.",
+    "failed": "Synkningen avbröts (anslutning eller server). Inget går förlorat på den här enheten; nästa synkning fortsätter utan dubbla poster.",
     "offDialog": {
       "eyebrow": "Stäng av synkningen",
       "title": "Det här slutar fungera",

@@ -17,6 +17,7 @@ import {
   importData,
   loadData,
   newId,
+  STORAGE_KEY,
   removeAssessment,
   removeResult,
   saveData,
@@ -411,6 +412,11 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
   )
   const [storageBlocked, setStorageBlocked] = useState(initial.unavailable)
   /**
+   * Bericht des Ladens. Ein zweiter Tab kann ihn ändern: schreibt dort eine
+   * neuere Fassung, gilt die Sperre auch hier — und die Meldung dazu (R11.6).
+   */
+  const [loadReport, setLoadReport] = useState(initial.report)
+  /**
    * Der jeweils letzte geschriebene Stand, synchron.
    *
    * DER FEHLER, DEN DAS BEHEBT: Drei Schreibvorgänge hintereinander im
@@ -463,6 +469,46 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode])
 
+  /**
+   * Zweiter Tab (R11.6). Ohne das hielt jeder Tab seinen eigenen Stand im
+   * Arbeitsspeicher, und der zuletzt schreibende überschrieb still, was der
+   * andere eingetragen hatte. Jetzt übernimmt ein Tab jeden Stand, den ein
+   * anderer geschrieben hat, bevor er selbst wieder schreibt — Schreibvorgänge
+   * bauen immer auf `storeRef` auf, also auf dem zuletzt übernommenen Stand.
+   */
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== STORAGE_KEY) return
+      try {
+        if (event.storageArea && event.storageArea !== localStorage) return
+      } catch {
+        return
+      }
+      if (event.newValue == null) {
+        // Ein anderer Tab hat alles gelöscht (Zurücksetzen, Gerät leeren):
+        // nichts davon darf dieser Tab beim nächsten Schreiben zurückbringen.
+        const fresh = emptyData()
+        storeRef.current = fresh
+        setStore(fresh)
+        return
+      }
+      // Derselbe Weg wie beim Start: Migration, Prüfung, Quarantäne — und
+      // die Schreibsperre, falls der andere Tab eine neuere Fassung ist.
+      const outcome = loadData()
+      if (outcome.locked) {
+        setLoadReport(outcome.report)
+        return
+      }
+      // Unlesbares nicht übernehmen — und nichts darüberschreiben, was dieser
+      // Tab nicht gelesen hat: lieber der eigene, bekannte Stand.
+      if (outcome.absent || outcome.unavailable) return
+      storeRef.current = outcome.data
+      setStore(outcome.data)
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
+
   const commitStore = useCallback(
     (next: StoredData) => {
       storeRef.current = next
@@ -471,7 +517,9 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       // gespeichert (localStore.ts) — das ist kein voller Speicher, und die
       // Zweitschrift darf ihn ebenso wenig ersetzen.
       if (isWriteLocked()) return
-      if (!saveData(next)) setStorageBlocked(true)
+      // Gelingt das Schreiben wieder (Platz frei geworden), verschwindet auch
+      // die Meldung — sie soll den Zustand zeigen, nicht die Vergangenheit (R11.6).
+      setStorageBlocked(!saveData(next))
       // Die Zweitschrift läuft nebenher: sie darf die Eingabe nicht bremsen,
       // und ihr Scheitern ist kein Fehler der Sitzung.
       if (mode !== 'demo') void writeBackup(next)
@@ -1064,7 +1112,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           activeAthleteId: id === active.id ? rest[0].id : store.activeAthleteId,
         })
       },
-      loadReport: initial.report,
+      loadReport,
       bodyWeightAt: (iso) => bodyWeightAt(data, iso),
       saveProfile: (patch) =>
         commitAthlete((current) => ({ ...current, profile: { ...current.profile, ...patch } })),
@@ -1380,19 +1428,23 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       audit: active.audit,
       exportJson: () => exportData(store),
       backupDue: backupReminder(store),
-      markExported: () => commitStore({ ...store, lastExportAt: new Date().toISOString() }),
+      markExported: () => commitStore({ ...storeRef.current, lastExportAt: new Date().toISOString() }),
       recoveredAt,
       importJson: (json) => {
         const outcome = importData(json)
         if (outcome.ok && outcome.data) {
           storeRef.current = outcome.data
           setStore(outcome.data)
+          setStorageBlocked(false)
+          // Auch die Zweitschrift: sonst brächte eine Räumung des Speichers
+          // den Stand von vor dem Import zurück.
+          if (mode !== 'demo') void writeBackup(outcome.data)
         }
         return outcome
       },
       storageBlocked,
     }),
-    [mode, data, store, active.id, active.focuses, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, storageBlocked, recoveredAt],
+    [mode, data, store, active.id, active.focuses, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, storageBlocked, loadReport, recoveredAt],
   )
 
   // Die Zählung hängt an den Aktionen, nicht an den Bildschirmen — siehe

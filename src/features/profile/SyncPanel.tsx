@@ -77,8 +77,16 @@ export function SyncPanel() {
 
   const run = async () => {
     setBusy(true)
-    const outcome = await syncOnce(store, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes)
-    setBusy(false)
+    // Ein Wurf mitten im Abgleich (Netz bricht weg) darf den Knopf nicht für
+    // immer auf «läuft» stehen lassen (R11.6).
+    let outcome: SyncReport
+    try {
+      outcome = await syncOnce(store, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes)
+    } catch {
+      outcome = { ok: false, pushed: 0, pulled: 0, seriesPushed: 0, seriesPulled: 0, conflicts: [], reason: 'unknown' }
+    } finally {
+      setBusy(false)
+    }
     setReport(outcome)
     setState(readSyncState())
   }
@@ -120,6 +128,8 @@ export function SyncPanel() {
             <p className="text-[12px] text-ink-muted">{t('sync.auto')}</p>
 
             {report?.reason === 'offline' && <p className="text-ink-secondary">{t('sync.offline')}</p>}
+            {report?.reason === 'not_signed_in' && <p className="text-ink-secondary" data-testid="sync-signed-out">{t('sync.signedOut')}</p>}
+            {report?.reason === 'unknown' && <p className="text-ink-secondary" data-testid="sync-failed" role="status">{t('sync.failed')}</p>}
             {report?.reason === 'newer_version' && <p className="text-ink-secondary">{t('storage.newerTitle')}</p>}
             {report?.reason === 'other_account' && <p className="text-ink-secondary">{t('syncAttention.otherAccount')}</p>}
             {report && report.reason == null && (

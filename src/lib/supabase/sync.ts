@@ -1,7 +1,7 @@
 import { getSupabase } from './client'
 import { CURRENT_SCHEMA_VERSION, parseAthlete } from '@/lib/store/schema'
 import { isWriteLocked, type StoredAthlete, type StoredData } from '@/lib/store/localStore'
-import { carriesSeries, mergeSeries, planSeriesPush, stripSeries, type SeriesRow } from './series'
+import { documentAction, mergeSeries, planSeriesPush, stripSeries, type SeriesRow } from './series'
 import { clearCarryChoice, readCarryChoice } from '@/lib/coachStatus'
 import { isBlankPlaceholder } from '@/lib/store/placeholder'
 import { planDeletions, type RemoteDocHead } from './deletions'
@@ -182,17 +182,29 @@ export async function syncOnce(
   let pulled = 0
   let seriesPushed = 0
   let seriesPulled = 0
+  /**
+   * Bei einem Abbruch mittendrin (Netz weg, Serverfehler) das bis dahin
+   * Gesehene trotzdem festhalten (R11.6). Sonst hielte dieses Gerät beim
+   * nächsten Mal die eigenen, eben geschriebenen Stände für fremde — und
+   * meldete Konflikte, die es selbst verursacht hat. Auch der Bestandswechsel
+   * gilt dann als erledigt und wird nicht ein zweites Mal ausgeführt.
+   */
+  // Offene eigene Löschungen; was hochgeht, fällt heraus (siehe 1a).
+  const pendingDeleted = { ...state.deleted }
+  const failAfter = (base: Omit<SyncReport, 'ok' | 'reason'>): SyncReport => {
+    writeSyncState({ ...state, seen, pool: uid, deleted: pendingDeleted })
+    return { ...base, ok: false, reason: 'unknown' }
+  }
 
   // --- 1. Dokumente holen -----------------------------------------------------
   const { data: rows, error: readError } = await supabase
     .from('athlete_documents')
     .select('athlete_id, schema_version, document, updated_at, device_id, deleted_at')
     .eq('owner_id', uid)
-  if (readError) return fail('unknown')
+  if (readError) return failAfter({ pushed, pulled, seriesPushed, seriesPulled, conflicts })
 
   // --- 1a. Löschungen: Grabsteine anderer Geräte übernehmen, eigene schreiben ---
   const deletions = planDeletions((rows ?? []) as RemoteDocHead[], store.athletes.map((a) => a.id), state.deleted)
-  const pendingDeleted = { ...state.deleted }
   for (const id of deletions.clearPending) delete pendingDeleted[id]
   for (const t of deletions.pushTombstones) {
     const { error } = await supabase
@@ -200,7 +212,7 @@ export async function syncOnce(
       .update({ deleted_at: t.at, device_id: device })
       .eq('owner_id', uid)
       .eq('athlete_id', t.id)
-    if (error) return fail('unknown')
+    if (error) return failAfter({ pushed, pulled, seriesPushed, seriesPulled, conflicts })
     delete pendingDeleted[t.id]
     pushed += 1
   }
@@ -246,7 +258,7 @@ export async function syncOnce(
     .eq('owner_id', uid)
   if (state.seriesSyncedAt) seriesQuery = seriesQuery.gt('updated_at', state.seriesSyncedAt)
   const { data: seriesRowsRemote, error: seriesError } = await seriesQuery
-  if (seriesError) return { ok: false, pushed, pulled, seriesPushed, seriesPulled, conflicts, reason: 'unknown' }
+  if (seriesError) return failAfter({ pushed, pulled, seriesPushed, seriesPulled, conflicts })
   const remoteSeries = (seriesRowsRemote ?? []) as SeriesRow[]
 
   // Der Serverstand, gegen den die Grabsteine gerechnet werden: was der
@@ -265,10 +277,16 @@ export async function syncOnce(
   for (const athlete of athletesNow) {
     const row = remote.get(athlete.id)
     const expected = seen[athlete.id] ?? null
+    const action = documentAction(row, expected, stripSeries(shape(athlete)))
 
-    if (row && row.updated_at !== expected) {
+    if (action === 'conflict') {
       // Fremder Stand: nicht schreiben, sondern melden.
       conflicts.push(athlete.id)
+      continue
+    }
+    if (action === 'adopt' && row) {
+      // Derselbe Inhalt unter fremdem Zeitstempel: die eigene Antwort ging verloren.
+      seen[athlete.id] = row.updated_at
       continue
     }
 
@@ -285,10 +303,15 @@ export async function syncOnce(
 
     if (!row) {
       const { data, error } = await supabase.from('athlete_documents').insert(payload).select('updated_at').maybeSingle()
-      // Ein Doppelschlüssel heisst: ein anderes Gerät war schneller.
+      // Ein Doppelschlüssel heisst: ein anderes Gerät war schneller. Jeder
+      // andere Fehler (Netz, Server) ist kein Konflikt, sondern ein Abbruch —
+      // beim nächsten Abgleich wird erneut eingefügt.
       if (error) {
-        conflicts.push(athlete.id)
-        continue
+        if ((error as { code?: string }).code === '23505') {
+          conflicts.push(athlete.id)
+          continue
+        }
+        return failAfter({ pushed, pulled, seriesPushed, seriesPulled, conflicts })
       }
       if (data?.updated_at) seen[athlete.id] = data.updated_at
       pushed += 1
@@ -297,8 +320,9 @@ export async function syncOnce(
 
     // Unverändertes Dokument nicht neu schreiben: ein Schreibvorgang ohne
     // Änderung wäre nur ein neuer Zeitstempel, der auf dem zweiten Gerät als
-    // Konflikt erscheint.
-    if (!carriesSeries(row.document) && JSON.stringify(row.document) === JSON.stringify(payload.document)) continue
+    // Konflikt erscheint. Verglichen wird der INHALT (`documentAction`), nicht
+    // die Zeichenfolge — jsonb ordnet die Schlüssel um.
+    if (action === 'skip') continue
 
     /*
      * Vergleich-und-Setze: die Bedingung `updated_at = expected` steht IN der
@@ -315,7 +339,7 @@ export async function syncOnce(
       .select('updated_at')
       .maybeSingle()
 
-    if (error) return { ok: false, pushed, pulled, seriesPushed, seriesPulled, conflicts, reason: 'unknown' }
+    if (error) return failAfter({ pushed, pulled, seriesPushed, seriesPulled, conflicts })
     if (!data) {
       conflicts.push(athlete.id)
       continue
@@ -338,7 +362,7 @@ export async function syncOnce(
     for (let i = 0; i < plan.upserts.length; i += 200) {
       const batch = plan.upserts.slice(i, i + 200).map((r) => ({ owner_id: uid, ...r, deleted_at: null }))
       const { error } = await supabase.from('athlete_series').upsert(batch, { onConflict: 'owner_id,athlete_id,kind,entry_id' })
-      if (error) return { ok: false, pushed, pulled, seriesPushed, seriesPulled, conflicts, reason: 'unknown' }
+      if (error) return failAfter({ pushed, pulled, seriesPushed, seriesPulled, conflicts })
       seriesPushed += batch.length
     }
     for (const t of plan.tombstones) {
@@ -349,7 +373,7 @@ export async function syncOnce(
         .eq('athlete_id', athlete.id)
         .eq('kind', t.kind)
         .eq('entry_id', t.entry_id)
-      if (error) return { ok: false, pushed, pulled, seriesPushed, seriesPulled, conflicts, reason: 'unknown' }
+      if (error) return failAfter({ pushed, pulled, seriesPushed, seriesPulled, conflicts })
       seriesPushed += 1
     }
   }

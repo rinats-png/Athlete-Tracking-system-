@@ -122,8 +122,17 @@ export function SessionPlayerScreen() {
   const elsewhere = auto && (plan?.target === 'run' || plan?.target === 'clock')
   // Geplante Dauer: über drei Stunden verschiebt sie das automatische Sichern (domain/activeWorkout.ts).
   const run = useWorkoutSession({ kind: 'plan', title: session ? sessionName(session, t) : '', path, autoStart: !elsewhere, plannedMin: session?.plannedDurationMin ?? null })
-  const saved = run.workout?.data as { logger?: SetLoggerState } | null
+  const saved = run.workout?.data as { logger?: SetLoggerState; sets?: SetLogEntry[]; finish?: unknown } | null
   const [initial] = useState<SetLoggerState | null>(() => saved?.logger ?? null)
+  /**
+   * Abschlussangaben im Zwischenstand (R11.6): Anstrengung, Dauer, Rückmeldung
+   * und Beschwerden gingen beim Neuladen verloren, die Sätze nicht. Wer nach
+   * dem letzten Satz die RPE gewählt hat und dann das Handy sperrt, soll sie
+   * nicht noch einmal suchen müssen.
+   */
+  const restoreFinish = useRef<FinishDraft | null>(finishDraftOf(saved?.finish))
+  const lastFinish = useRef<FinishDraft>(restoreFinish.current ?? EMPTY_FINISH)
+  const lastLogged = useRef<{ logger: SetLoggerState; sets: SetLogEntry[] } | null>(saved?.logger ? { logger: saved.logger, sets: saved.sets ?? [] } : null)
 
   const steps = useMemo(() => (session ? stepsOf(session) : []), [session])
   const [step, setStep] = useState(0)
@@ -131,11 +140,11 @@ export function SessionPlayerScreen() {
   const [remaining, setRemaining] = useState(0)
   const endAt = useRef(0)
   const startedAt = useRef<number | null>(null)
-  const [rpe, setRpe] = useState<number | null>(null)
-  const [minutes, setMinutes] = useState<number | null>(null)
+  const [rpe, setRpe] = useState<number | null>(() => restoreFinish.current?.rpe ?? null)
+  const [minutes, setMinutes] = useState<number | null>(() => restoreFinish.current?.minutes ?? null)
   const [hr, setHr] = useState<HrSummary | null>(null)
-  const [feedback, setFeedback] = useState<number | null>(null)
-  const [pain, setPain] = useState(false)
+  const [feedback, setFeedback] = useState<number | null>(() => restoreFinish.current?.feedback ?? null)
+  const [pain, setPain] = useState(() => restoreFinish.current?.pain ?? false)
   // Vollbild der Intervalle (Ansatz A): öffnet beim Start, ✕ führt zurück in die Einheit.
   const [stage, setStage] = useState(false)
   const [locked, setLocked] = useState(false)
@@ -172,10 +181,23 @@ export function SessionPlayerScreen() {
     setRunning(false)
     setRemaining(steps[0]?.seconds ?? 0)
     startedAt.current = null
-    // Leer = die gemessene Dauer (steht als Platzhalter im Feld).
-    setMinutes(null)
+    // Leer = die gemessene Dauer (steht als Platzhalter im Feld). Beim
+    // Fortsetzen nach dem Neuladen die gesicherte Angabe — einmal.
+    setMinutes(restoreFinish.current?.minutes ?? null)
+    restoreFinish.current = null
     setHr(null)
   }, [session?.id, steps])
+
+  // Abschlussangaben in den Zwischenstand, nur bei echter Änderung: das
+  // Wiederherstellen selbst ist keine Aktivität und darf die 3-h-Regel
+  // nicht aufschieben.
+  useEffect(() => {
+    const finish: FinishDraft = { rpe, minutes, feedback, pain }
+    if (JSON.stringify(finish) === JSON.stringify(lastFinish.current)) return
+    lastFinish.current = finish
+    if (run.workout) run.setData({ ...(lastLogged.current ?? {}), finish })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rpe, minutes, feedback, pain])
 
   useEffect(() => {
     if (!running) return
@@ -410,7 +432,8 @@ export function SessionPlayerScreen() {
               setLog(next)
               setOpenSets(Object.values(next.logger.rows).flat().filter((r) => !r.done).length)
               // Die erfassten Sätze stehen mit im Zwischenstand: gesichert, falls die Einheit vergessen wird (A8).
-              if (run.workout) run.setData({ logger: next.logger, sets: next.sets })
+              lastLogged.current = { logger: next.logger, sets: next.sets }
+              if (run.workout) run.setData({ logger: next.logger, sets: next.sets, finish: lastFinish.current })
             }}
           />
           <SessionWhy session={session} block={block} />
@@ -545,4 +568,22 @@ export function SessionPlayerScreen() {
       </Panel>
     </div>
   )
+}
+
+/** Abschlussangaben der laufenden Einheit, wie sie im Zwischenstand liegen. */
+interface FinishDraft {
+  rpe: number | null
+  minutes: number | null
+  feedback: number | null
+  pain: boolean
+}
+
+const EMPTY_FINISH: FinishDraft = { rpe: null, minutes: null, feedback: null, pain: false }
+
+/** Gelesen, nicht geglaubt: der Zwischenstand liegt im Gerätespeicher. */
+function finishDraftOf(raw: unknown): FinishDraft | null {
+  if (!raw || typeof raw !== 'object') return null
+  const r = raw as Record<string, unknown>
+  const int = (v: unknown, lo: number, hi: number) => (typeof v === 'number' && Number.isInteger(v) && v >= lo && v <= hi ? v : null)
+  return { rpe: int(r.rpe, 1, 10), minutes: int(r.minutes, 1, 600), feedback: int(r.feedback, 1, 5), pain: r.pain === true }
 }

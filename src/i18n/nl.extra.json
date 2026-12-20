@@ -4433,6 +4433,7 @@
     "paused": "De synchronisatie staat sinds {{date}} uit.",
     "frozen": "De kopie in je account heeft de stand van {{date}}; wat daarna is toegevoegd, staat alleen op dit apparaat en in de export.",
     "frozenNever": "In je account staat nog geen kopie; alles staat alleen op dit apparaat en in de export.",
+    "failed": "De synchronisatie is afgebroken (verbinding of server). Op dit apparaat gaat niets verloren; de volgende synchronisatie gaat verder zonder dubbele invoer.",
     "offDialog": {
       "eyebrow": "Synchronisatie uitschakelen",
       "title": "Wat dan niet meer werkt",

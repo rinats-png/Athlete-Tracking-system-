@@ -4433,6 +4433,7 @@
     "paused": "Sync has been off since {{date}}.",
     "frozen": "The copy in your account reflects {{date}}; anything added since then exists only on this device and in your export.",
     "frozenNever": "There is no copy in your account yet; everything exists only on this device and in your export.",
+    "failed": "The sync was interrupted (connection or server). Nothing is lost on this device; the next sync picks up from there without duplicate entries.",
     "offDialog": {
       "eyebrow": "Turn off sync",
       "title": "What stops working",

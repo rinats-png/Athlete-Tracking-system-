@@ -1,5 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState, type ComponentType } from 'react'
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
+import { applyPendingUpdate } from '@/lib/pwaUpdate'
 import { AppShell } from '@/routes/AppShell'
 import { OverviewScreen } from '@/features/overview/OverviewScreen'
 import { AthleteToday } from '@/features/today/AthleteToday'
@@ -237,6 +238,18 @@ const router = createBrowserRouter([
     ],
   },
 ])
+
+/**
+ * Eine bereitliegende neue Fassung beim Wechsel des Bildschirms übernehmen
+ * (siehe lib/pwaUpdate.ts). Nur beim Wechsel des PFADS — ein Wechsel der
+ * Abfrage (?tab=…) bleibt auf demselben Bildschirm und dessen Eingaben.
+ */
+let lastPath = typeof window === 'undefined' ? '' : window.location.pathname
+router.subscribe((state) => {
+  if (state.location.pathname === lastPath) return
+  lastPath = state.location.pathname
+  applyPendingUpdate()
+})
 
 export default function App() {
   const [account, setAccount] = useState<Account | null>(() => readAccount())
