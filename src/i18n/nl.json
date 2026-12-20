@@ -1466,6 +1466,8 @@
     "backToSignIn": "Terug naar aanmelden",
     "forgotPassword": "Wachtwoord vergeten?",
     "resetSent": "Als er een account bestaat voor dat adres, is er een bericht onderweg.",
+    "resetNeedsEmail": "Vul eerst hierboven je e-mailadres in — daar gaat de link voor een nieuw wachtwoord naartoe.",
+    "resetTooMany": "Er zijn zojuist te veel links aangevraagd. Wacht even en probeer het dan opnieuw.",
     "working": "Een ogenblik …",
     "error": {
       "invalid_credentials": "E-mail of wachtwoord klopt niet.",

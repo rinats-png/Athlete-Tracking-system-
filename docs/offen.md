@@ -93,7 +93,7 @@ Stand und Belege: `docs/redesign.md` (Aufgaben R0–R10, Abschnitte «Abnahme»,
 | Was | Wer |
 |---|---|
 | Fachliche Prüfung der 2-für-2-Regel und der 37 Methodenregeln | Fachexperte |
-| USDA-/BLS-Daten | Netzfreigabe für `fdc.nal.usda.gov` und Lizenzfrage BLS |
+| USDA-/BLS-Daten | Netz und Lizenzen geklärt (R12.1a, `docs/lebensmitteldaten.md` §8): Vorschläge liegen in `scripts/foodCore.proposals.json`; ein Mensch bestätigt die Zuordnungen in `scripts/foodCore.curation.json`. BLS 4.0 ist seit 12/2025 CC BY 4.0 — ob der Kern aus dem BLS wachsen soll, ist eine Produktentscheidung |
 | Offene Bereiche 1, 3, 5, 6, 15, 16 (Fachprüfung, Messfehler, Redaktion, Seed-Inhalt) | Fachexperte bzw. Autor des Seeds; Einordnung siehe Antwort vom 27.10. |
 
 ## Agent C, 28.10.: Kerntests 800/1500 m und Quellenprüfung online

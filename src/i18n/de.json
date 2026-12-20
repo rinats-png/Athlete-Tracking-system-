@@ -1466,6 +1466,8 @@
     "backToSignIn": "Zurück zur Anmeldung",
     "forgotPassword": "Passwort vergessen?",
     "resetSent": "Wenn es ein Konto zu dieser Adresse gibt, ist eine Nachricht unterwegs.",
+    "resetNeedsEmail": "Gib zuerst oben deine E-Mail-Adresse ein — dorthin geht der Link zum neuen Passwort.",
+    "resetTooMany": "Gerade wurden zu viele Links angefordert. Bitte einen Moment warten und es dann erneut versuchen.",
     "working": "Einen Moment …",
     "error": {
       "invalid_credentials": "E-Mail oder Passwort stimmt nicht.",

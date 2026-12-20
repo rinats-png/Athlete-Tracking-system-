@@ -23,8 +23,12 @@
  * lieber kein Kern als ein falscher (§89).
  *
  * Daten: https://fdc.nal.usda.gov/download-datasets.html (CSV, Foundation
- * Foods oder SR Legacy). Erwartet werden food.csv, food_nutrient.csv und
- * nutrient.csv in einem Verzeichnis.
+ * Foods und/oder SR Legacy). Erwartet werden food.csv, food_nutrient.csv und
+ * nutrient.csv je Verzeichnis. Lizenz: CC0 1.0, «public domain»
+ * (https://fdc.nal.usda.gov/api-guide, Abschnitt «Licensing», geprueft am
+ * 20.12.2026). ACHTUNG: Der Foundation-Download vom 29.10.2026 enthaelt
+ * weder food.csv noch food_nutrient.csv; die Ausgabe vom 30.04.2026 ist
+ * vollstaendig.
  */
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
@@ -197,8 +201,25 @@ export function scoreMatch(term, description) {
   return hits / t.length - Math.min(0.4, d.split(' ').length / 100)
 }
 
+/**
+ * Welche Zeilen von food.csv ueberhaupt als Lebensmittel taugen.
+ *
+ * WARUM DAS EINE SCHRANKE IST: Der Foundation-Download enthaelt neben den
+ * rund 470 eigentlichen Lebensmitteln (`foundation_food`) gut 87.000
+ * Proben- und Einkaufszeilen (`sample_food`, `sub_sample_food`,
+ * `market_acquisition`, `agricultural_acquisition`). Eine solche Zeile ist
+ * EINE Probe mit einer Teilanalyse, kein Mittelwert. Ohne diese Schranke
+ * bestanden die Vorschlaege fast nur aus Proben, und eine bestaetigte Probe
+ * gaebe einem Eintrag die Zahlen eines einzelnen Einkaufs.
+ */
+export const FOOD_TYPES = new Set(['foundation_food', 'sr_legacy_food'])
+
+export function usableFoods(foods) {
+  return foods.filter((f) => FOOD_TYPES.has(String(f.data_type)))
+}
+
 export function proposeFor(term, foods, limit = 5) {
-  return foods
+  return usableFoods(foods)
     .map((f) => ({ fdcId: Number(f.fdc_id), description: f.description, dataType: f.data_type, score: scoreMatch(term, f.description) }))
     .filter((c) => c.score > 0)
     .sort((a, b) => b.score - a.score)
@@ -250,34 +271,83 @@ ${body}
 }
 
 // --- Befehlszeile --------------------------------------------------------------
+//
+// `--data` nimmt ein Verzeichnis oder mehrere, durch Komma getrennt — so
+// kommen Foundation Foods und SR Legacy in einem Lauf zusammen. Die
+// Kennungen (fdc_id) sind ueber alle Bestaende von FoodData Central
+// eindeutig; ein doppelter Eintrag waere ein Fehler beim Entpacken.
 
-function load(dir) {
+function loadOne(dir) {
   for (const f of ['food.csv', 'food_nutrient.csv', 'nutrient.csv']) {
     if (!existsSync(join(dir, f))) throw new Error(`${f} fehlt in ${dir}. Bulk-Download von fdc.nal.usda.gov entpacken.`)
   }
   const foods = parseCsv(readFileSync(join(dir, 'food.csv'), 'utf-8'))
   const nutrients = parseCsv(readFileSync(join(dir, 'nutrient.csv'), 'utf-8'))
-  const index = buildNutrientIndex(nutrients)
-  return { dir, foods, index }
+  return { foods, index: buildNutrientIndex(nutrients) }
+}
+
+/**
+ * Die Naehrstoffzuordnung muss in jedem Bestand dieselbe sein. Weicht sie
+ * ab, rechnete derselbe Eintrag je nach Herkunft mit anderen Kennungen —
+ * dann lieber abbrechen.
+ */
+export function sameIndex(a, b) {
+  return JSON.stringify(a) === JSON.stringify(b)
+}
+
+function load(dirSpec) {
+  const dirs = String(dirSpec)
+    .split(',')
+    .map((d) => d.trim())
+    .filter(Boolean)
+  const loaded = dirs.map((dir) => ({ dir, ...loadOne(dir) }))
+  const index = loaded[0].index
+  for (const l of loaded.slice(1)) {
+    if (!sameIndex(index, l.index)) throw new Error(`Die Naehrstoffkennungen in ${l.dir} weichen von ${loaded[0].dir} ab.`)
+  }
+  const foods = []
+  const seen = new Set()
+  for (const l of loaded) {
+    for (const f of l.foods) {
+      const id = Number(f.fdc_id)
+      if (seen.has(id)) throw new Error(`FDC ${id} steht in mehreren Bestaenden.`)
+      seen.add(id)
+      foods.push(f)
+    }
+  }
+  return { dirs, foods, index }
 }
 
 /** Mengen je Lebensmittel, aber nur fuer die gewuenschten Kennungen. */
-function amountsFor(dir, wantedFdcIds, index) {
+function amountsFor(dirs, wantedFdcIds, index) {
   const wanted = new Set(wantedFdcIds)
   const keep = new Set(Object.values(index).flatMap((s) => s.ids))
   const out = new Map()
-  const text = readFileSync(join(dir, 'food_nutrient.csv'), 'utf-8')
-  for (const row of parseCsv(text)) {
-    const fdcId = Number(row.fdc_id)
-    if (!wanted.has(fdcId)) continue
-    const nid = Number(row.nutrient_id)
-    if (!keep.has(nid)) continue
-    const amount = Number(row.amount)
-    if (!Number.isFinite(amount)) continue
-    if (!out.has(fdcId)) out.set(fdcId, new Map())
-    out.get(fdcId).set(nid, amount)
+  for (const dir of dirs) {
+    const text = readFileSync(join(dir, 'food_nutrient.csv'), 'utf-8')
+    for (const row of parseCsv(text)) {
+      const fdcId = Number(row.fdc_id)
+      if (!wanted.has(fdcId)) continue
+      const nid = Number(row.nutrient_id)
+      if (!keep.has(nid)) continue
+      const amount = Number(row.amount)
+      if (!Number.isFinite(amount)) continue
+      if (!out.has(fdcId)) out.set(fdcId, new Map())
+      out.get(fdcId).set(nid, amount)
+    }
   }
   return out
+}
+
+/**
+ * Was ein Kandidat mitbringt — damit der Mensch, der zuordnet, die Zahlen
+ * sieht und nicht nur den Namen. Roh und gekocht unterscheiden sich in der
+ * Beschreibung um ein Wort, in den Kalorien oft um das Dreifache.
+ */
+export function previewOf(amounts, index) {
+  const mapped = mapFood(amounts ?? new Map(), index)
+  if (!mapped) return { per100: null, microComplete: false }
+  return { per100: mapped.per100, microComplete: mapped.micro != null }
 }
 
 function main(argv) {
@@ -285,25 +355,38 @@ function main(argv) {
     const i = argv.indexOf(name)
     return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : fallback
   }
-  const dir = arg('--data', '/tmp/fdc')
+  const dirSpec = arg('--data', '/tmp/fdc')
 
   if (argv.includes('--search')) {
     const term = arg('--search')
     if (!term) throw new Error('--search braucht einen Begriff')
-    const { foods } = load(dir)
+    const { foods } = load(dirSpec)
     for (const c of proposeFor(term, foods, 15)) console.log(`${c.fdcId}\t${c.dataType}\t${c.description}`)
     return
   }
 
   if (argv.includes('--propose')) {
-    const { foods } = load(dir)
+    const { dirs, foods, index } = load(dirSpec)
     const queries = JSON.parse(readFileSync('scripts/foodCore.queries.json', 'utf-8'))
+    const byId = new Map(foods.map((f) => [Number(f.fdc_id), f]))
     const out = {}
     for (const [key, entry] of Object.entries(queries.entries)) {
       out[key] = { name: entry.name, query: entry.query, candidates: proposeFor(entry.query, foods) }
     }
+    const ids = Object.values(out).flatMap((o) => o.candidates.map((c) => c.fdcId))
+    const amounts = amountsFor(dirs, ids, index)
+    for (const o of Object.values(out)) {
+      o.candidates = o.candidates.map((c) => ({ ...c, publicationDate: byId.get(c.fdcId)?.publication_date ?? '', ...previewOf(amounts.get(c.fdcId), index) }))
+    }
     const path = arg('--out', 'scripts/foodCore.proposals.json')
-    writeFileSync(path, JSON.stringify(out, null, 2) + '\n')
+    const file = {
+      _hinweis:
+        'VORSCHLAEGE, KEINE ZUORDNUNG. Erzeugt von scripts/buildFoodCore.mjs --propose. Je Kern-Eintrag die aehnlichsten Lebensmittel aus USDA FoodData Central (nur foundation_food und sr_legacy_food), mit Naehrwertvorschau je 100 g. per100 = null heisst: Makros unvollstaendig, nicht baubar. Bestaetigt wird von Hand in scripts/foodCore.curation.json.',
+      _daten: dirs.map((d) => d.split('/').filter(Boolean).pop()),
+      _lizenz: 'USDA FoodData Central: CC0 1.0 (public domain), Namensnennung erbeten — https://fdc.nal.usda.gov/api-guide',
+      entries: out,
+    }
+    writeFileSync(path, JSON.stringify(file, null, 2) + '\n')
     const withHit = Object.values(out).filter((o) => o.candidates.length > 0).length
     console.log(`${withHit} von ${Object.keys(out).length} Begriffen haben Kandidaten. Geschrieben: ${path}`)
     console.log('Jetzt durchsehen und bestaetigte Zuordnungen nach scripts/foodCore.curation.json uebernehmen.')
@@ -311,7 +394,7 @@ function main(argv) {
   }
 
   if (argv.includes('--build')) {
-    const { foods, index } = load(dir)
+    const { dirs, foods, index } = load(dirSpec)
     const curation = JSON.parse(readFileSync('scripts/foodCore.curation.json', 'utf-8'))
     const rows = Object.entries(curation.entries)
     if (rows.length === 0) {
@@ -319,13 +402,17 @@ function main(argv) {
       return
     }
     const byId = new Map(foods.map((f) => [Number(f.fdc_id), f]))
-    const amounts = amountsFor(dir, rows.map(([, v]) => v.fdcId), index)
+    const amounts = amountsFor(dirs, rows.map(([, v]) => v.fdcId), index)
     const entries = []
     const skipped = []
     for (const [key, v] of rows) {
       const food = byId.get(v.fdcId)
       if (!food) {
         skipped.push(`${key}: FDC ${v.fdcId} steht nicht in food.csv`)
+        continue
+      }
+      if (!FOOD_TYPES.has(String(food.data_type))) {
+        skipped.push(`${key}: FDC ${v.fdcId} ist eine Probe (${food.data_type}), kein Lebensmittel`)
         continue
       }
       const mapped = mapFood(amounts.get(v.fdcId) ?? new Map(), index)
@@ -341,7 +428,7 @@ function main(argv) {
     return
   }
 
-  console.log('Gebrauch: --search "term" | --propose | --build  [--data <verzeichnis>]')
+  console.log('Gebrauch: --search "term" | --propose | --build  [--data <verzeichnis>[,<verzeichnis>]]')
 }
 
 if (process.argv[1] && process.argv[1].endsWith('buildFoodCore.mjs')) {

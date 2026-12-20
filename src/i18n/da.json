@@ -1466,6 +1466,8 @@
     "backToSignIn": "Tilbage til login",
     "forgotPassword": "Glemt adgangskode?",
     "resetSent": "Hvis der findes en konto for den adresse, er en besked på vej.",
+    "resetNeedsEmail": "Skriv først din e-mailadresse ovenfor — det er dertil, linket til en ny adgangskode bliver sendt.",
+    "resetTooMany": "Der er lige bedt om for mange links. Vent et øjeblik, og prøv så igen.",
     "working": "Et øjeblik …",
     "error": {
       "invalid_credentials": "E-mail eller adgangskode er ikke korrekt.",

@@ -1466,6 +1466,8 @@
     "backToSignIn": "Back to sign in",
     "forgotPassword": "Forgot your password?",
     "resetSent": "If an account exists for that address, a message is on its way.",
+    "resetNeedsEmail": "Enter your email address above first — that is where the link for a new password goes.",
+    "resetTooMany": "Too many links have been requested just now. Please wait a moment and try again.",
     "working": "One moment …",
     "error": {
       "invalid_credentials": "Email or password is not right.",

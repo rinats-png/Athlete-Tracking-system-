@@ -153,6 +153,21 @@ export function isCoachProduct(value: unknown): value is Product {
 }
 
 /** Rang einer Trainerstufe; −1 für alles andere. */
+/**
+ * Der Gründerpreis an der Kasse (Z04): ein Gutschein bei Stripe, NUR für
+ * Trainerstufen. Gibt die Felder mit Gutschein zurück — oder null, wenn keiner
+ * gilt (kein Gutschein hinterlegt, oder eine Athletenstufe).
+ *
+ * Wie oft und wie lange er gilt, steht im Gutschein selbst (`max_redemptions`,
+ * `duration`), nicht hier. Der Text der Preisseite verspricht «das erste Jahr»;
+ * bei monatlicher Zahlung trägt das nur ein Gutschein mit
+ * `duration=repeating` und `duration_in_months=12` (Einrichtung A4).
+ */
+export function founderCouponFields(fields: Record<string, string>, product: unknown, coupon: string | undefined | null): Record<string, string> | null {
+  if (!coupon || !isCoachProduct(product)) return null
+  return { ...fields, 'discounts[0][coupon]': coupon }
+}
+
 export function coachRank(product: unknown): number {
   return COACH_PRODUCTS.indexOf(product as Product)
 }
