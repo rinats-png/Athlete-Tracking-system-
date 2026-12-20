@@ -45,3 +45,5 @@ Auftrag: [auftrag-r13-20.md](auftrag-r13-20.md).
 Rechenlast: Posenläufe nur über `flock /home/user/kydon-daten/_rechenlauf.lock`.
 
 - R13-B2 zusammengeführt (20.12.): ARKit/Vicon (N) und FreeMoCap/Qualisys (P), Testgruppen je einmal ausgewertet (`docs/r13/arkit-vicon.md`, `docs/r13/freemocap-qualisys.md`). Kein Einzelhandy-Video gegen Marker vorhanden; Vorschläge an die Fachlogik (estimateView, armsStraight, cadence95, Laufen unter back_squat/lunge) in `docs/offen.md`.
+
+- R13-X2 zusammengeführt (20.12.): Vergleich A–E auf 131 MyDeadlift-Entwicklungsvideos (`docs/r13/mydeadlift-vergleich.md`, `docs/r13/klassifikationsverfahren.md`). Real exakt: A 0,79, C (TCN, eigen trainiert) 0,98–0,99, DTW-Bibliothek 0,95, E 0,97; konstante «1» 1,00 — kein Verfahren schlägt die Grundlinie auf Einzelvideos. Synthetisch trainiert überträgt sich nicht (0,27 real). pose-rep-counter-Gewichte nicht verwendet (ohne Lizenz, RepCount-A nur Forschung). Kein neuronales Modell ins Produkt ohne reale Kreuzheben-Mehrfachsätze.
