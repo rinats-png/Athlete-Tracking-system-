@@ -135,7 +135,11 @@
           "veroeffentlichung": "nur aggregierte Kennzahlen; keine Bilder, Videos, Einzelbilder oder Renderings"
         }
       },
-      "rechercheId": null
+      "rechercheId": null,
+      "sperre": {
+        "muster": "^subject_0(04|08|11|14|16|17|19|20)_",
+        "grund": "Testpersonen der R13-M-Trennung (8 Personen, Startwert R13-M/A-multiview/2026-12-20, importers/multiview.mjs) bis zur Endauswertung gesperrt: nur Größe und SHA-256, keine Bild- oder Inhaltsmerkmale. Das Inventar vom 20.12.2026 (vor der Trennung) enthält noch Merkmale aller Videos; R13-M liest davon nur Pfad, Größe und SHA-256."
+      }
     },
     {
       "kennung": "C-squat-3d-keypoints",

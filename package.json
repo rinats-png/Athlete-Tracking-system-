@@ -23,6 +23,7 @@
     "motion:import": "node tools/motion-validation/importers/import.mjs",
     "motion:extract": "node tools/motion-validation/inference/laufzeit.mjs --schritt extract",
     "motion:benchmark": "node tools/motion-validation/inference/laufzeit.mjs --schritt benchmark",
+    "motion:compare": "node tools/motion-validation/matrix-real/index.mjs",
     "motion:report": "node tools/motion-validation/reports/report.mjs",
     "motion:sources": "node tools/motion-validation/sources.mjs",
     "motion:download": "node tools/motion-validation/download/index.mjs",

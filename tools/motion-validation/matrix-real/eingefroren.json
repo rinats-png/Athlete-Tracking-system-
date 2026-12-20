@@ -1,0 +1,6 @@
+{
+ "zeit": "2026-12-20T16:27:03.658Z",
+ "hash": "adc2f672e37912294d10fba0047d31bedbdfa3aa664990f5957031331d853581",
+ "dateien": 204,
+ "hinweis": "Vor dem Endtest festgeschrieben. motion:compare verweigert Erkennung und Auswertung der Testgruppe, wenn sich eine dieser Dateien ändert."
+}

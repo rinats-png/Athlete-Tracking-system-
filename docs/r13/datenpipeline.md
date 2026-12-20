@@ -112,6 +112,7 @@ Bewusste Abweichungen vom Livebetrieb (Konfiguration statt Bedienung):
 | `motion:benchmark -- --datensatz <id>` | R13-P | gespeicherte Punkte mit aktuellem Code neu auswerten |
 | `motion:report -- --datensatz <id>` | R13-P | aggregierte, anonyme Ergebnisse nach `docs/r13/<id>-ergebnisse.json` |
 | `motion:all -- --datensatz <id>` | R13-P | alle vorhandenen Schritte nacheinander |
+| `motion:compare -- stichprobe|erkennen|auswerten|einfrieren|doku` | R13-M | reale Verwechslungsmatrix Multi-View (A): Erkennung unter `flock _rechenlauf.lock`, Zwischenspeicher je Video und Modell `_ergebnisse/r13m/posen/<modell>-<delegate>-<auflösung>-<dekodierung>/multiview/<sha256>.json`; siehe `verwechslungsmatrix-real.md` |
 
 Optionen von extract und benchmark: `--nur`, `--limit`, `--neu`, `--endtest` (nur zur Endbewertung), `--modell`,
 `--delegate`, `--aufloesung`, `--dekodierung`, `--fps`, `--auslassen`, `--seed`, `--geraet-ms`, `--drosselung`,
