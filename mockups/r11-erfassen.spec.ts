@@ -54,7 +54,7 @@ test('R11.8 Erfassen im Training', async ({ page }) => {
           fertigGroesse: { w: Math.round(fertig.width), h: Math.round(fertig.height) },
         }
       })
-      await page.screenshot({ path: `${OUT}/${theme}-${lage.name}.png` })
+      await page.screenshot({ path: `${OUT}/${theme}-${lage.name}.jpeg`, type: 'jpeg', quality: 70 })
       // Tipps für einen Satz mit vorbelegten Werten: «Satz erledigt» genügt?
       const vorher = await page.getByTestId('setlog-focus-set').textContent()
       await page.getByTestId('setlog-done-set').click()

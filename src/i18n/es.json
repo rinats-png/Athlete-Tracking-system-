@@ -255,7 +255,7 @@
     "detail_personalBest_other": "A partir de {{count}} tests, medido frente a tu mejor marca personal."
   },
   "storage": {
-    "blocked": "El almacenamiento del dispositivo no está disponible (modo privado o lleno). Las entradas valen solo para esta sesión.",
+    "blocked": "El almacenamiento del dispositivo está lleno o no disponible (modo privado). Las nuevas entradas no se guardan de forma segura: exporta tus datos ahora.",
     "migrated": "Tus datos proceden de una versión anterior (versión {{from}}) y se han migrado. No se perdió nada.",
     "newerVersion": "Estos datos se guardaron con una versión más reciente de KYDON. Esta app es más antigua y no los toca: no se muestran y los cambios de esta sesión no se guardan. Actualiza la app antes de continuar.",
     "rejected_one": "Un registro no pudo leerse y falta en el análisis:",
@@ -1683,6 +1683,7 @@
       "empty": "Aún no hay sesiones. La primera lleva un minuto: ejercicio, peso, repeticiones, listo.",
       "edit": "Editar",
       "delete": "Eliminar",
+      "more": "Mostrar sesiones anteriores ({{count}})",
       "sets_one": "{{count}} serie",
       "sets_other": "{{count}} series"
     },

@@ -34,6 +34,9 @@ import { WorkoutImportPanel } from './WorkoutImportPanel'
 // Die Körperumrisse (rund 100 KB) kommen erst, wenn die Karte gezeigt wird.
 const MuscleMap = lazy(() => import('./MuscleMap'))
 
+/** Einheiten je Seite der Liste. */
+const LIST_PAGE = 30
+
 function blank(day: string): StoredWorkout {
   const now = new Date().toISOString()
   return { id: newId(), day, title: '', exercises: [], durationMin: null, rpe: null, diarySessionId: null, note: '', createdAt: now, updatedAt: now }
@@ -65,12 +68,32 @@ export function TrainingScreen() {
   const [editing, setEditing] = useState<StoredWorkout | null>(() => (params.get('neu') === '1' ? blank(today) : null))
 
   const sorted = useMemo(() => [...workouts].sort((a, b) => b.day.localeCompare(a.day) || b.createdAt.localeCompare(a.createdAt)), [workouts])
+  // Die Liste wächst über Jahre auf Tausende Einheiten (R11.7: 2 600 Einheiten
+  // = 10 s Aufbau, 11 000 DOM-Änderungen bei 4× gedrosselter CPU). Gezeigt
+  // werden die neuesten; ältere kommen seitenweise auf Wunsch dazu.
+  const [shown, setShown] = useState(LIST_PAGE)
   const summary = useMemo(() => exerciseSummary(workouts), [workouts])
+  // Verlauf und Blockvergleich laufen je Übung über ALLE Einheiten — nur neu
+  // rechnen, wenn sich die Einheiten ändern, nicht bei jedem Öffnen des Editors.
+  const bests = useMemo(
+    () =>
+      summary.slice(0, 12).map((s) => {
+        const def = exerciseByKey(s.exerciseKey)
+        return {
+          s,
+          def,
+          history: def ? e1rmHistory(workouts, s.exerciseKey) : [],
+          block: def ? blockCompare(workouts, s.exerciseKey, today) : null,
+        }
+      }),
+    [summary, workouts, today],
+  )
   const muscles = useMemo(() => setsPerMuscle(workouts, today, 7), [workouts, today])
   const weekSets = Object.values(muscles).reduce((a, b) => a + b, 0)
-  const weekVolume = workouts
-    .filter((w) => w.day > new Date(Date.parse(`${today}T00:00:00Z`) - 7 * 86_400_000).toISOString().slice(0, 10) && w.day <= today)
-    .reduce((s, w) => s + workoutVolume(w), 0)
+  const weekVolume = useMemo(() => {
+    const from = new Date(Date.parse(`${today}T00:00:00Z`) - 7 * 86_400_000).toISOString().slice(0, 10)
+    return workouts.filter((w) => w.day > from && w.day <= today).reduce((s, w) => s + workoutVolume(w), 0)
+  }, [workouts, today])
 
   const nameOf = (w: StoredWorkout) =>
     w.title ||
@@ -121,29 +144,38 @@ export function TrainingScreen() {
             {sorted.length === 0 ? (
               <p className="px-4 py-4 text-[13px] text-ink-secondary">{t('training.list.empty')}</p>
             ) : (
-              <ul className="divide-y divide-line">
-                {sorted.map((w) => (
-                  <li key={w.id} className="flex items-center justify-between gap-3 px-4 py-3">
-                    <Thumb src={workoutImage(w)} />
-                    <button type="button" className="min-w-0 flex-1 text-left" onClick={() => setEditing(w)} aria-label={`${t('training.list.edit')}: ${nameOf(w)}`}>
-                      <p className="truncate font-display text-[15px] font-semibold">{nameOf(w)}</p>
-                      <p className="text-[12px] text-ink-muted">
-                        {formatDate(`${w.day}T12:00:00Z`, locale)} · {t('training.list.sets', { count: workoutSetCount(w) })} ·{' '}
-                        <span className="readout">{formatNumber(workoutVolume(w), locale, 0)}</span> kg·Wdh
-                        {w.durationMin && w.rpe ? ` · ${w.durationMin * w.rpe} AU` : ''}
-                      </p>
-                    </button>
-                    <div className="flex shrink-0 gap-1">
-                      <Button variant="ghost" size="icon" aria-label={`${t('training.list.edit')}: ${nameOf(w)}`} onClick={() => setEditing(w)}>
-                        <Pencil size={14} aria-hidden />
-                      </Button>
-                      <Button variant="ghost" size="icon" aria-label={`${t('training.list.delete')}: ${nameOf(w)}`} onClick={() => deleteWorkout(w.id)}>
-                        <Trash2 size={14} aria-hidden />
-                      </Button>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+              <>
+                <ul className="divide-y divide-line" data-testid="training-list">
+                  {sorted.slice(0, shown).map((w) => (
+                    <li key={w.id} className="flex items-center justify-between gap-3 px-4 py-3">
+                      <Thumb src={workoutImage(w)} />
+                      <button type="button" className="min-w-0 flex-1 text-left" onClick={() => setEditing(w)} aria-label={`${t('training.list.edit')}: ${nameOf(w)}`}>
+                        <p className="truncate font-display text-[15px] font-semibold">{nameOf(w)}</p>
+                        <p className="text-[12px] text-ink-muted">
+                          {formatDate(`${w.day}T12:00:00Z`, locale)} · {t('training.list.sets', { count: workoutSetCount(w) })} ·{' '}
+                          <span className="readout">{formatNumber(workoutVolume(w), locale, 0)}</span> kg·Wdh
+                          {w.durationMin && w.rpe ? ` · ${w.durationMin * w.rpe} AU` : ''}
+                        </p>
+                      </button>
+                      <div className="flex shrink-0 gap-1">
+                        <Button variant="ghost" size="icon" aria-label={`${t('training.list.edit')}: ${nameOf(w)}`} onClick={() => setEditing(w)}>
+                          <Pencil size={14} aria-hidden />
+                        </Button>
+                        <Button variant="ghost" size="icon" aria-label={`${t('training.list.delete')}: ${nameOf(w)}`} onClick={() => deleteWorkout(w.id)}>
+                          <Trash2 size={14} aria-hidden />
+                        </Button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                {sorted.length > shown && (
+                  <div className="border-t border-line px-4 py-2">
+                    <Button variant="ghost" size="sm" data-testid="training-list-more" onClick={() => setShown((n) => n + LIST_PAGE)}>
+                      {t('training.list.more', { count: sorted.length - shown })}
+                    </Button>
+                  </div>
+                )}
+              </>
             )}
           </Panel>
 
@@ -153,11 +185,8 @@ export function TrainingScreen() {
               <p className="px-4 py-4 text-[13px] text-ink-secondary">{t('training.best.empty')}</p>
             ) : (
               <ul className="divide-y divide-line">
-                {summary.slice(0, 12).map((s) => {
-                  const def = exerciseByKey(s.exerciseKey)
+                {bests.map(({ s, def, history, block }) => {
                   const name = def ? pick(def.name, locale) : s.customName
-                  const history = def ? e1rmHistory(workouts, s.exerciseKey) : []
-                  const block = def ? blockCompare(workouts, s.exerciseKey, today) : null
                   return (
                     <li key={`${s.exerciseKey}:${s.customName}`} className="grid gap-2 px-4 py-3 sm:grid-cols-[1fr_10rem]">
                       <div className="flex min-w-0 items-center gap-3">

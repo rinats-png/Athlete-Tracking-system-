@@ -255,7 +255,7 @@
     "detail_personalBest_other": "Fra {{count}} tests, målt mod din personlige rekord."
   },
   "storage": {
-    "blocked": "Enhedens lager er utilgængeligt (privat tilstand eller fuldt). Indtastninger gælder kun for denne session.",
+    "blocked": "Enhedens lager er fuldt eller utilgængeligt (privat tilstand). Nye indtastninger er ikke sikkert gemt — eksportér dine data nu.",
     "migrated": "Dine data stammer fra en ældre version (version {{from}}) og er blevet overført. Intet er gået tabt.",
     "newerVersion": "Disse data er gemt af en nyere version af KYDON. Denne app er ældre og rører dem ikke: de vises ikke, og ændringer i denne session gemmes ikke. Opdater appen, før du fortsætter.",
     "rejected_one": "Én post kunne ikke læses og mangler i analysen:",
@@ -1683,6 +1683,7 @@
       "empty": "Intet pas endnu. Det første tager et minut: find øvelsen, vægt, gentagelser, færdig.",
       "edit": "Redigér",
       "delete": "Slet",
+      "more": "Vis ældre pas ({{count}})",
       "sets_one": "{{count}} sæt",
       "sets_other": "{{count}} sæt"
     },

@@ -107,7 +107,12 @@ export function bestE1rmInWorkout(workout: StoredWorkout, exerciseKey: string): 
 
 /** Der e1RM je Einheit, chronologisch — die Zeitreihe einer Übung. */
 export function e1rmHistory(workouts: StoredWorkout[], exerciseKey: string): TrendPoint[] {
-  return [...workouts]
+  // Erst die Einheiten mit dieser Übung, dann sortieren: bei Tausenden
+  // Einheiten sortierte die alte Fassung je Übung den ganzen Bestand (R11.7).
+  // Das Ergebnis ist dasselbe — die Sortierung ist stabil, der Filter erhält
+  // die Reihenfolge.
+  return workouts
+    .filter((w) => w.exercises.some((e) => e.exerciseKey === exerciseKey))
     .sort((a, b) => a.day.localeCompare(b.day))
     .map((w) => ({ performedAt: `${w.day}T12:00:00.000Z`, value: bestE1rmInWorkout(w, exerciseKey) }))
     .filter((p): p is TrendPoint => p.value != null)
@@ -187,7 +192,14 @@ export function blockCompare(
 ): { verdict: BlockVerdict; deltaPercent: number | null; current: number | null; previous: number | null } {
   const cur: number[] = []
   const prev: number[] = []
+  // Nur die beiden Blöcke zählen. Der Tagesvergleich als Text (ISO-Tage
+  // sortieren wie Daten) schliesst alles Ältere aus, BEVOR je Einheit der
+  // e1RM gerechnet wird — sonst lief jede Übung über den ganzen Bestand,
+  // und das Cockpit rechnete bei 10 000 Einheiten über eine halbe Sekunde (R11.7).
+  const endMs = Date.parse(`${endDay}T00:00:00Z`)
+  const oldest = Number.isNaN(endMs) ? null : new Date(endMs - (BLOCK_DAYS * 2 + 1) * 86_400_000).toISOString().slice(0, 10)
   for (const w of workouts) {
+    if (oldest != null && (w.day > endDay || w.day < oldest)) continue
     const best = bestE1rmInWorkout(w, exerciseKey)
     if (best == null) continue
     const age = daysBetween(w.day, endDay)

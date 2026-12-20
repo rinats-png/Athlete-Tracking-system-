@@ -144,6 +144,120 @@ export async function writeBackup(data: StoredData): Promise<boolean> {
   })
 }
 
+/**
+ * Zweitschrift gedrosselt schreiben (R11.7).
+ *
+ * Das Ablegen in IndexedDB klont den GANZEN Bestand synchron im Hauptthread:
+ * bei einem Bestand an der Speichergrenze (≈ 5 Mio. Zeichen) rund 240 ms bei
+ * 4× gedrosselter CPU, zusätzlich zu `JSON.stringify` und `setItem` des
+ * `localStorage`. Ein Notizfeld, das je Tastendruck speichert, zahlte das bei
+ * jedem Buchstaben.
+ *
+ * Deshalb: der erste Schreibvorgang geht sofort durch, weitere innerhalb von
+ * `BACKUP_THROTTLE_MS` werden zu EINEM nachlaufenden zusammengefasst — mit dem
+ * jeweils letzten Stand. Der `localStorage` bleibt davon unberührt und wird
+ * weiter bei jeder Änderung synchron geschrieben; er ist der Arbeitsspeicher.
+ * Die Zweitschrift hinkt höchstens so lange hinterher und wird beim Verlassen
+ * der Seite (pagehide, Tab im Hintergrund) sofort nachgeschrieben.
+ */
+export const BACKUP_THROTTLE_MS = 1500
+let pendingBackup: StoredData | null = null
+let backupTimer: ReturnType<typeof setTimeout> | null = null
+let lastBackupAt = Number.NEGATIVE_INFINITY
+let flushHooked = false
+
+export function scheduleBackup(data: StoredData): void {
+  hookFlush()
+  const now = Date.now()
+  if (backupTimer == null && now - lastBackupAt >= BACKUP_THROTTLE_MS) {
+    lastBackupAt = now
+    void writeBackup(data)
+    return
+  }
+  pendingBackup = data
+  if (backupTimer == null) backupTimer = setTimeout(flushBackup, Math.max(0, BACKUP_THROTTLE_MS - (now - lastBackupAt)))
+}
+
+/** Einen zurückgehaltenen Stand jetzt schreiben. */
+export function flushBackup(): Promise<boolean> {
+  if (backupTimer != null) {
+    clearTimeout(backupTimer)
+    backupTimer = null
+  }
+  const data = pendingBackup
+  if (!data) return Promise.resolve(false)
+  pendingBackup = null
+  lastBackupAt = Date.now()
+  return writeBackup(data)
+}
+
+/**
+ * Diesen Stand sofort und ungedrosselt schreiben; ein zurückgehaltener älterer
+ * Stand entfällt. Für den Fall, dass der `localStorage` ihn nicht mehr
+ * aufnimmt (Quote voll) — dann ist die Zweitschrift die einzige Ablage.
+ */
+export function backupNow(data: StoredData): Promise<boolean> {
+  hookFlush()
+  pendingBackup = data
+  return flushBackup()
+}
+
+/**
+ * Marke «die Zweitschrift ist neuer als der localStorage».
+ *
+ * DER FEHLER, DEN DAS BEHEBT (R11.7): Ist die Quote des `localStorage` voll,
+ * scheitert jedes Speichern; der alte Stand bleibt dort stehen, der neue
+ * landet nur in IndexedDB. Beim nächsten Start galt der `localStorage` als
+ * Wahrheit, die Zweitschrift wurde übergangen — und mit dem nächsten
+ * Speichern überschrieben. Jede Eingabe nach Erreichen der Grenze ging so
+ * beim Neustart verloren. Die Marke ist wenige Zeichen lang und passt in der
+ * Regel noch in den Rest der Quote; sie wird erst gesetzt, wenn die
+ * Zweitschrift den neueren Stand sicher hat, und fällt weg, sobald der
+ * `localStorage` wieder vollständig schreiben kann.
+ */
+const NEWER_KEY = 'kydon.data.backupNewer'
+
+export function markBackupNewer(): boolean {
+  try {
+    localStorage.setItem(NEWER_KEY, new Date().toISOString())
+    return true
+  } catch {
+    return false
+  }
+}
+
+export function clearBackupNewer(): void {
+  try {
+    localStorage.removeItem(NEWER_KEY)
+  } catch {
+    /* Ohne Speicher gibt es keine Marke. */
+  }
+}
+
+export function isBackupNewer(): boolean {
+  try {
+    return localStorage.getItem(NEWER_KEY) != null
+  } catch {
+    return false
+  }
+}
+
+/** Zurückgehaltenen Stand verwerfen — vor dem Löschen der Zweitschrift. */
+function dropPendingBackup(): void {
+  if (backupTimer != null) clearTimeout(backupTimer)
+  backupTimer = null
+  pendingBackup = null
+}
+
+function hookFlush(): void {
+  if (flushHooked || typeof window === 'undefined') return
+  flushHooked = true
+  window.addEventListener('pagehide', () => void flushBackup())
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') void flushBackup()
+  })
+}
+
 export async function readBackup(): Promise<BackupRecord | null> {
   const db = await openDb()
   if (!db) return null
@@ -155,6 +269,9 @@ export async function readBackup(): Promise<BackupRecord | null> {
 }
 
 export async function clearBackup(): Promise<void> {
+  // Ein noch ausstehender Stand darf das Löschen nicht überleben.
+  dropPendingBackup()
+  clearBackupNewer()
   const db = await openDb()
   if (!db) return
   try {

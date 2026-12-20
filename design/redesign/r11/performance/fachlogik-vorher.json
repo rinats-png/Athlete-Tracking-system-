@@ -1,0 +1,72 @@
+{
+  "100": {
+    "JSON.parse + Schema (Start)": 28,
+    "JSON.stringify (Schreiben)": 0.4,
+    "exerciseSummary": 0.2,
+    "e1rmHistory ×12": 0.3,
+    "blockCompare ×12": 0.2,
+    "setsPerMuscle": 0,
+    "acuteChronic + weightTrend + completeness": 0.1,
+    "cockpitSignals + cockpitOverview": 1.3,
+    "loadSummary": 0.2,
+    "athleteToday": 0.4,
+    "weekStrip + weekMinutes": 0,
+    "runInsights": 1.5
+  },
+  "1000": {
+    "JSON.parse + Schema (Start)": 105.6,
+    "JSON.stringify (Schreiben)": 8.5,
+    "exerciseSummary": 1,
+    "e1rmHistory ×12": 1.8,
+    "blockCompare ×12": 1.5,
+    "setsPerMuscle": 0.2,
+    "acuteChronic + weightTrend + completeness": 0.4,
+    "cockpitSignals + cockpitOverview": 21.8,
+    "loadSummary": 0.2,
+    "athleteToday": 1.8,
+    "weekStrip + weekMinutes": 0.1,
+    "runInsights": 26
+  },
+  "2600": {
+    "JSON.parse + Schema (Start)": 181.2,
+    "JSON.stringify (Schreiben)": 27.6,
+    "exerciseSummary": 2.7,
+    "e1rmHistory ×12": 16,
+    "blockCompare ×12": 15.9,
+    "setsPerMuscle": 0.5,
+    "acuteChronic + weightTrend + completeness": 1,
+    "cockpitSignals + cockpitOverview": 62.8,
+    "loadSummary": 0.3,
+    "athleteToday": 7.1,
+    "weekStrip + weekMinutes": 0.1,
+    "runInsights": 53
+  },
+  "5000": {
+    "JSON.parse + Schema (Start)": 328.7,
+    "JSON.stringify (Schreiben)": 65.2,
+    "exerciseSummary": 13.1,
+    "e1rmHistory ×12": 24,
+    "blockCompare ×12": 17.9,
+    "setsPerMuscle": 1.2,
+    "acuteChronic + weightTrend + completeness": 1.5,
+    "cockpitSignals + cockpitOverview": 144.6,
+    "loadSummary": 0.3,
+    "athleteToday": 4.1,
+    "weekStrip + weekMinutes": 0.2,
+    "runInsights": 155.4
+  },
+  "10000": {
+    "JSON.parse + Schema (Start)": 745.3,
+    "JSON.stringify (Schreiben)": 120.8,
+    "exerciseSummary": 40.1,
+    "e1rmHistory ×12": 180.7,
+    "blockCompare ×12": 121.3,
+    "setsPerMuscle": 4.5,
+    "acuteChronic + weightTrend + completeness": 1.4,
+    "cockpitSignals + cockpitOverview": 718.7,
+    "loadSummary": 0.4,
+    "athleteToday": 16.7,
+    "weekStrip + weekMinutes": 0.6,
+    "runInsights": 767
+  }
+}

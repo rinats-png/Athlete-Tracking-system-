@@ -255,7 +255,7 @@
     "detail_personalBest_other": "D'après {{count}} tests, rapporté à ton record personnel."
   },
   "storage": {
-    "blocked": "Le stockage de l'appareil est indisponible (mode privé ou plein). Les saisies ne valent que pour cette session.",
+    "blocked": "Le stockage de l'appareil est plein ou indisponible (mode privé). Les nouvelles saisies ne sont pas enregistrées de façon sûre — exporte tes données maintenant.",
     "migrated": "Tes données proviennent d'une version antérieure (version {{from}}) et ont été reprises. Rien n'a été perdu.",
     "newerVersion": "Ces données ont été enregistrées par une version plus récente de KYDON. Cette app est plus ancienne et n'y touche pas : elles ne sont pas affichées et les modifications de cette session ne sont pas enregistrées. Mets l'app à jour avant de continuer.",
     "rejected_one": "Un enregistrement n'a pas pu être lu et manque dans l'analyse :",
@@ -1683,6 +1683,7 @@
       "empty": "Pas encore de séance. La première prend une minute : exercice, charge, répétitions, terminé.",
       "edit": "Modifier",
       "delete": "Supprimer",
+      "more": "Afficher les séances plus anciennes ({{count}})",
       "sets_one": "{{count}} série",
       "sets_other": "{{count}} séries"
     },

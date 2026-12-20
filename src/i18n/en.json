@@ -255,7 +255,7 @@
     "detail_personalBest_other": "From {{count}} tests, measured against your personal best."
   },
   "storage": {
-    "blocked": "Device storage is unavailable (private mode or full). Entries apply to this session only.",
+    "blocked": "Device storage is full or unavailable (private mode). New entries are not safely stored — export your data now.",
     "migrated": "Your data comes from an older version (version {{from}}) and has been carried over. Nothing was lost.",
     "newerVersion": "This data was saved by a newer version of KYDON. This app is older and leaves it untouched: it is not shown, and changes made in this session are not saved. Please update the app before you continue.",
     "rejected_one": "One record could not be read and is missing from the analysis:",
@@ -1683,6 +1683,7 @@
       "empty": "No session yet. The first takes a minute: find the exercise, weight, reps, done.",
       "edit": "Edit",
       "delete": "Delete",
+      "more": "Show older sessions ({{count}})",
       "sets_one": "{{count}} set",
       "sets_other": "{{count}} sets"
     },

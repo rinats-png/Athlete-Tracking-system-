@@ -255,7 +255,7 @@
     "detail_personalBest_other": "Från {{count}} tester, mätt mot ditt personbästa."
   },
   "storage": {
-    "blocked": "Enhetens lagring är inte tillgänglig (privat läge eller fullt). Inmatningar gäller bara den här sessionen.",
+    "blocked": "Enhetens lagring är full eller otillgänglig (privat läge). Nya inmatningar är inte säkert sparade — exportera dina data nu.",
     "migrated": "Dina data kommer från en äldre version (version {{from}}) och har förts över. Inget gick förlorat.",
     "newerVersion": "Dessa data sparades av en nyare version av KYDON. Den här appen är äldre och rör dem inte: de visas inte och ändringar i den här sessionen sparas inte. Uppdatera appen innan du fortsätter.",
     "rejected_one": "En post kunde inte läsas och saknas i analysen:",
@@ -1683,6 +1683,7 @@
       "empty": "Inget pass ännu. Det första tar en minut: hitta övningen, vikt, repetitioner, klart.",
       "edit": "Redigera",
       "delete": "Ta bort",
+      "more": "Visa äldre pass ({{count}})",
       "sets_one": "{{count}} set",
       "sets_other": "{{count}} set"
     },
