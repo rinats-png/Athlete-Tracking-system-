@@ -15,7 +15,7 @@ Stand: 20.12.2026. Auftrag `auftrag.md`, Nachtrag `nachtrag-werkzeuge.md`. Stufe
 | Blindprüfung | visuelle Gegenprüfung in getrennten Agentenkontexten (Koordinator), sobald R13-V Pakete liefert | MyDeadlift gesperrt (Betreiber); nur für Datensätze mit `kiBildpruefung: zulaessig`, sonst lokal auf dem Lenovo |
 | R13-A | Annotation, Datentrennung | wartet auf erste Importe |
 | R13-M | Reale Matrix, Multi-View, hybride Erkennung, Verbesserungsschleife | wartet auf R12.19a/b und R13-P |
-| R13-B | Referenzvergleich, Statistik, Lauf/Sprung/Hantel | wartet auf Import C, D, G, H |
+| R13-B | Referenzvergleich, Statistik, Lauf/Sprung/Hantel | läuft (Basis 085814a): zuerst Zenodo 23979972 Ermüdungs-Kniebeugen als Referenz für Zählung, Phasen, Tempo, ROM; danach ARKit/Vicon, Drop Jump, Sana |
 | R13-S | Störungen, Dashboard, Performance | wartet auf R13-P und R13-W |
 | R13-Q | Unabhängige Prüfung, Endbenchmarks, volle Suite, Abschlussbericht | zuletzt |
 
