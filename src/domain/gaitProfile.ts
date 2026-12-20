@@ -17,7 +17,11 @@
  *     `GAIT_MIN_FPS`); Kniebeugung beim Aufsatz 60 B/s (künstliche Prüfung:
  *     95 %-Fehler bei 30 B/s 7,6°, Winkel an einem einzelnen Zeitpunkt);
  *     übrige Winkel und Zeiten 25 B/s (Gipfel und Mittel über den Zyklus).
- *   - mindestens 3 Doppelschritte für Winkel; für die Streuung der
+ *   - mindestens 3 Doppelschritte für Winkel (R12.19e gemessen,
+ *     docs/r12/performance.md §12.4: mit 2 ist der Fehler 1,4- bis 2,7-mal so
+ *     groß wie ab 7, und das t-Quantil 12,7 macht das Band unbrauchbar breit;
+ *     ab 3 deckt das Band mit dem t-Quantil den Fehler so ab wie ab 7, siehe
+ *     `meanBand`); für die Streuung der
  *     Schrittzeit mindestens 8 Schrittzeiten.
  *   - Seitenunterschied der WINKEL nicht aus der Seitenansicht: das
  *     kamerafernere Bein ist großteils verdeckt; Winkel nur vom kameranahen
@@ -172,8 +176,32 @@ export function gateMetric(m: ProMetric, view: CameraView, fps: number, seekTimi
   return null
 }
 
-/** 95-%-Band eines Mittels: Kettenfehler und Streuung im Video, quadratisch addiert. */
-const meanBand = (chain: number | undefined, sd: number, n: number) => Math.hypot(Number.isFinite(chain) ? (chain as number) : NaN, n >= 2 && Number.isFinite(sd) ? (1.96 * sd) / Math.sqrt(n) : 0)
+/** 97,5-%-Quantile der t-Verteilung für 1…30 Freiheitsgrade (Tabellenwerte). */
+const T975 = [12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.16, 2.145, 2.131, 2.12, 2.11, 2.101, 2.093, 2.086, 2.08, 2.074, 2.069, 2.064, 2.06, 2.056, 2.052, 2.048, 2.045, 2.042]
+
+/**
+ * 97,5-%-Quantil der t-Verteilung (zweiseitig 95 %) für `df` Freiheitsgrade;
+ * über 30 die Cornish-Fisher-Näherung (Fehler unter 0,001). NaN unter 1.
+ */
+export function studentT975(df: number): number {
+  if (!(df >= 1)) return NaN
+  const d = Math.floor(df)
+  if (d <= 30) return T975[d - 1]
+  const z = 1.959964
+  return z + (z ** 3 + z) / (4 * d) + (5 * z ** 5 + 16 * z ** 3 + 3 * z) / (96 * d * d)
+}
+
+/**
+ * 95-%-Band eines Mittels: Kettenfehler und Streuung im Video, quadratisch
+ * addiert. Die Streuung geht mit dem t-Quantil für n − 1 Freiheitsgrade ein,
+ * nicht mit 1,96: bei 3 Doppelschritten ist sd selbst nur aus drei Werten
+ * geschätzt (R12.19e, gemessen mit `scripts/r12/gaitCyclesBench.ts`,
+ * docs/r12/performance.md §12.4: mit 1,96 deckte das Band die Kniebeugung im
+ * Schwung bei 3 Doppelschritten nur in 92 % der Fälle ab, die Armspanne bei
+ * 2 in 81 %; mit dem t-Quantil 98 % bzw. 97 %). Ab etwa 30 Doppelschritten
+ * ist der Unterschied unter 5 %.
+ */
+export const meanBand = (chain: number | undefined, sd: number, n: number) => Math.hypot(Number.isFinite(chain) ? (chain as number) : NaN, n >= 2 && Number.isFinite(sd) ? (studentT975(n - 1) * sd) / Math.sqrt(n) : 0)
 
 export function gaitProfile(input: ProfileInput): GaitProfile {
   const { view, fps, seekTiming } = input

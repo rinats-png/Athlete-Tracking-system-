@@ -3,7 +3,7 @@ import { createTelemetry, quantile, spread, type PointLike } from '../src/lib/ca
 import { parseUserAgent } from '../src/lib/camera/device'
 import { buildExport, countError, CSV_COLUMNS, DEVICE_CHECK_FORMAT, runsToCsv, totals, type DeviceCheckRun } from '../src/lib/camera/deviceCheck'
 import { addEnergy, addRun, clearEnergy, clearRuns, DEVICE_CHECK_KEY, ENERGY_KEY, loadEnergy, loadRuns, MAX_ENERGY, MAX_RUNS } from '../src/lib/camera/deviceCheckStore'
-import { binsFrom, pushPressure, startEnergyRecorder, type EnergyRecord, type EnergySession } from '../src/lib/camera/energy'
+import { binsFrom, energyCapabilities, isBatteryDefault, pushPressure, startEnergyRecorder, type EnergyRecord, type EnergySession } from '../src/lib/camera/energy'
 
 /**
  * R12.17 Echtgeräte-Prüfmodus: Telemetrie, Gerätelesen, Export und Ablage —
@@ -399,6 +399,36 @@ test.describe('Akku und Wärme (R12.16 Teil 2, rein)', () => {
     } finally {
       delete nav.getBattery
       delete g.PressureObserver
+    }
+  })
+
+  test('Akku-Vorgabe ohne Akku (voll, lädt, 0, unendlich) zu Beginn und am Ende gilt als «nicht verfügbar» (R12.19e)', async () => {
+    // So meldet Headless-Chromium 158 auf einem Rechner ohne Akku: kein Messwert.
+    const battery = { level: 1, charging: true, chargingTime: 0, dischargingTime: Infinity }
+    expect(isBatteryDefault(battery)).toBe(true)
+    expect(isBatteryDefault({ ...battery, dischargingTime: 7200 })).toBe(false)
+    expect(isBatteryDefault({ level: 1, charging: true })).toBe(false)
+    const nav = globalThis.navigator as unknown as Record<string, unknown>
+    Object.defineProperty(nav, 'getBattery', { value: async () => battery, configurable: true })
+    try {
+      const rec = startEnergyRecorder()
+      await flush()
+      const r = rec.stop()
+      expect(r.battery).toEqual({ status: 'unavailable', start: null, end: null })
+      // Auch die Abfrage für Schritt 14 (R12.19d) weist keinen Akku aus.
+      expect((await energyCapabilities()).battery).toBe(false)
+      // Wird das Gerät unterwegs vom Netz getrennt, ist es ein echter Akku: gemessen.
+      const rec2 = startEnergyRecorder()
+      await flush()
+      battery.charging = false
+      battery.dischargingTime = 20_000
+      battery.level = 0.99
+      const r2 = rec2.stop()
+      expect(r2.battery.status).toBe('ok')
+      expect(r2.battery.start).toEqual({ level: 1, charging: true })
+      expect(r2.battery.end).toEqual({ level: 0.99, charging: false })
+    } finally {
+      delete nav.getBattery
     }
   })
 

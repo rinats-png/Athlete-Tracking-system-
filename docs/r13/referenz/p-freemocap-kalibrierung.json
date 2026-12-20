@@ -1,0 +1,9821 @@
+{
+ "schema": "kydon.r13b2.referenz.v1",
+ "art": "referenzvergleich",
+ "datensatz": {
+  "kennung": "P-freemocap",
+  "doi": "10.5281/zenodo.23041223",
+  "titel": "FreeMoCap Validation Dataset v1.0",
+  "lizenz": "CC-BY-4.0"
+ },
+ "gruppe": "kalibrierung",
+ "personen": [
+  "sub-004"
+ ],
+ "split": {
+  "seed": 20261220,
+  "entwicklung": [
+   "sub-002",
+   "sub-005",
+   "sub-006"
+  ],
+  "kalibrierung": [
+   "sub-004"
+  ],
+  "test": [
+   "sub-001",
+   "sub-003"
+  ]
+ },
+ "verfahren": {
+  "hash": "40eefceb0dbbff14",
+  "quellHashKydon": "4bfa4835d6e93ba8",
+  "quellHashGang": "46be8bf192cdcd72",
+  "gangFassung": "1.1.0",
+  "kamera": {
+   "breitePx": 1080,
+   "hoehePx": 1920,
+   "vfovGrad": 65,
+   "abstandM": 2.5,
+   "hoeheM": 1
+  },
+  "seitenverhaeltnis": 0.5625,
+  "fs": 30,
+  "posenSchritt": 3,
+  "rauschenSigmaBildhoehe": 0.004,
+  "sichtbarkeit": {
+   "nah": 0.95,
+   "fern": 0.6
+  },
+  "zuordnungsfensterS": 0.3,
+  "bandLaeufe": 24,
+  "negativkontrolle": [
+   [
+    "back_squat",
+    "seite_rechts"
+   ],
+   [
+    "lunge",
+    "seite_rechts"
+   ]
+  ],
+  "punkte": [
+   0,
+   7,
+   8,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "punkteGang": [
+   7,
+   8,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32
+  ]
+ },
+ "erstellt": "2026-12-20T14:11:01.318Z",
+ "herkunft": "FreeMoCap (MediaPipe, RTMPose, ViTPose; mehrere Kameras, trianguliert, vom Datensatz auf Qualisys ausgerichtet) gegen Qualisys (Marker, gemittelt auf Kamerabilder); KEINE Videos; Referenzereignisse auto_einzelmodell aus Qualisys, nicht menschlich geprüft",
+ "uebertragbarkeit": "Triangulierte 3D-Punkte aus mehreren Kameras: Fehler sind eine Untergrenze für ein Einzelbild-Modell; nicht auf ein Einzelhandy übertragbar",
+ "umfang": {
+  "personen": 1,
+  "versuche": 4,
+  "jeAufgabe": {
+   "laufband": 2,
+   "gleichgewicht": 2
+  },
+  "bilder30Hz": 42510,
+  "bilderInBedingungen": 18800,
+  "gangfenster": 10,
+  "referenzaufsaetze": 392
+ },
+ "posen": {
+  "raumPunktMm": {
+   "gleichgewicht|mediapipe|0": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 77.4,
+    "sd": 13.2,
+    "mae": 77.4,
+    "rmse": 78.6,
+    "p95": 91.4
+   },
+   "gleichgewicht|mediapipe|11": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 40.3,
+    "sd": 3.9,
+    "mae": 40.3,
+    "rmse": 40.5,
+    "p95": 46.8
+   },
+   "gleichgewicht|mediapipe|12": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 29.5,
+    "sd": 4.2,
+    "mae": 29.5,
+    "rmse": 29.8,
+    "p95": 35.5
+   },
+   "gleichgewicht|mediapipe|13": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 13.4,
+    "sd": 2.9,
+    "mae": 13.4,
+    "rmse": 13.7,
+    "p95": 18.2
+   },
+   "gleichgewicht|mediapipe|14": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 22.7,
+    "sd": 5.4,
+    "mae": 22.7,
+    "rmse": 23.4,
+    "p95": 31
+   },
+   "gleichgewicht|mediapipe|15": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 13.5,
+    "sd": 4.4,
+    "mae": 13.5,
+    "rmse": 14.2,
+    "p95": 19.5
+   },
+   "gleichgewicht|mediapipe|16": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 20.1,
+    "sd": 4.6,
+    "mae": 20.1,
+    "rmse": 20.6,
+    "p95": 27.6
+   },
+   "gleichgewicht|mediapipe|23": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 41.3,
+    "sd": 3.7,
+    "mae": 41.3,
+    "rmse": 41.5,
+    "p95": 46
+   },
+   "gleichgewicht|mediapipe|24": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 38.5,
+    "sd": 5.6,
+    "mae": 38.5,
+    "rmse": 39,
+    "p95": 45.9
+   },
+   "gleichgewicht|mediapipe|25": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 20.1,
+    "sd": 4,
+    "mae": 20.1,
+    "rmse": 20.5,
+    "p95": 26.6
+   },
+   "gleichgewicht|mediapipe|26": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 45.4,
+    "sd": 4.4,
+    "mae": 45.4,
+    "rmse": 45.6,
+    "p95": 52.4
+   },
+   "gleichgewicht|mediapipe|27": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 6.9,
+    "sd": 2.3,
+    "mae": 6.9,
+    "rmse": 7.3,
+    "p95": 10.7
+   },
+   "gleichgewicht|mediapipe|28": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 11,
+    "sd": 2,
+    "mae": 11,
+    "rmse": 11.1,
+    "p95": 14.3
+   },
+   "gleichgewicht|mediapipe|29": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 37.6,
+    "sd": 2.4,
+    "mae": 37.6,
+    "rmse": 37.6,
+    "p95": 41.5
+   },
+   "gleichgewicht|mediapipe|30": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 45.7,
+    "sd": 6.1,
+    "mae": 45.7,
+    "rmse": 46.1,
+    "p95": 56.7
+   },
+   "gleichgewicht|mediapipe|31": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 37.7,
+    "sd": 15.2,
+    "mae": 37.7,
+    "rmse": 40.6,
+    "p95": 58.2
+   },
+   "gleichgewicht|mediapipe|32": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 27.4,
+    "sd": 5.3,
+    "mae": 27.4,
+    "rmse": 27.9,
+    "p95": 38
+   },
+   "gleichgewicht|mediapipe|7": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 106.8,
+    "sd": 3.4,
+    "mae": 106.8,
+    "rmse": 106.8,
+    "p95": 112.5
+   },
+   "gleichgewicht|mediapipe|8": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 81.7,
+    "sd": 7.6,
+    "mae": 81.7,
+    "rmse": 82.1,
+    "p95": 93.4
+   },
+   "gleichgewicht|rtmpose|0": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 67.6,
+    "sd": 7.3,
+    "mae": 67.6,
+    "rmse": 68,
+    "p95": 76.3
+   },
+   "gleichgewicht|rtmpose|11": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 35.7,
+    "sd": 3.4,
+    "mae": 35.7,
+    "rmse": 35.8,
+    "p95": 39.6
+   },
+   "gleichgewicht|rtmpose|12": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 34.3,
+    "sd": 2,
+    "mae": 34.3,
+    "rmse": 34.3,
+    "p95": 37.5
+   },
+   "gleichgewicht|rtmpose|13": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 14.6,
+    "sd": 1.8,
+    "mae": 14.6,
+    "rmse": 14.7,
+    "p95": 17.3
+   },
+   "gleichgewicht|rtmpose|14": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 20.3,
+    "sd": 4.1,
+    "mae": 20.3,
+    "rmse": 20.7,
+    "p95": 26.3
+   },
+   "gleichgewicht|rtmpose|15": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 13.9,
+    "sd": 4.1,
+    "mae": 13.9,
+    "rmse": 14.5,
+    "p95": 21.4
+   },
+   "gleichgewicht|rtmpose|16": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 14.5,
+    "sd": 6,
+    "mae": 14.5,
+    "rmse": 15.7,
+    "p95": 27.7
+   },
+   "gleichgewicht|rtmpose|23": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 37.6,
+    "sd": 3.3,
+    "mae": 37.6,
+    "rmse": 37.8,
+    "p95": 42.4
+   },
+   "gleichgewicht|rtmpose|24": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 37,
+    "sd": 3.2,
+    "mae": 37,
+    "rmse": 37.2,
+    "p95": 41.9
+   },
+   "gleichgewicht|rtmpose|25": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 28.8,
+    "sd": 1.7,
+    "mae": 28.8,
+    "rmse": 28.8,
+    "p95": 31.6
+   },
+   "gleichgewicht|rtmpose|26": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 43.3,
+    "sd": 2,
+    "mae": 43.3,
+    "rmse": 43.3,
+    "p95": 46.2
+   },
+   "gleichgewicht|rtmpose|27": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 14.6,
+    "sd": 2.8,
+    "mae": 14.6,
+    "rmse": 14.8,
+    "p95": 18.6
+   },
+   "gleichgewicht|rtmpose|28": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 11.4,
+    "sd": 2.3,
+    "mae": 11.4,
+    "rmse": 11.6,
+    "p95": 14.7
+   },
+   "gleichgewicht|rtmpose|29": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 36,
+    "sd": 2.6,
+    "mae": 36,
+    "rmse": 36.1,
+    "p95": 40.5
+   },
+   "gleichgewicht|rtmpose|30": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 34.9,
+    "sd": 2,
+    "mae": 34.9,
+    "rmse": 34.9,
+    "p95": 37.8
+   },
+   "gleichgewicht|rtmpose|31": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 31.6,
+    "sd": 6.1,
+    "mae": 31.6,
+    "rmse": 32.2,
+    "p95": 40.7
+   },
+   "gleichgewicht|rtmpose|32": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 24.2,
+    "sd": 6.9,
+    "mae": 24.2,
+    "rmse": 25.1,
+    "p95": 35.7
+   },
+   "gleichgewicht|rtmpose|7": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 81.4,
+    "sd": 1.8,
+    "mae": 81.4,
+    "rmse": 81.4,
+    "p95": 84.9
+   },
+   "gleichgewicht|rtmpose|8": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 69.3,
+    "sd": 5.6,
+    "mae": 69.3,
+    "rmse": 69.5,
+    "p95": 77.6
+   },
+   "gleichgewicht|vitpose|0": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 46.2,
+    "sd": 7.2,
+    "mae": 46.2,
+    "rmse": 46.7,
+    "p95": 53.8
+   },
+   "gleichgewicht|vitpose|11": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 16.8,
+    "sd": 2.4,
+    "mae": 16.8,
+    "rmse": 17,
+    "p95": 20.8
+   },
+   "gleichgewicht|vitpose|12": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 19.3,
+    "sd": 3.1,
+    "mae": 19.3,
+    "rmse": 19.5,
+    "p95": 24.3
+   },
+   "gleichgewicht|vitpose|13": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 32.3,
+    "sd": 2.2,
+    "mae": 32.3,
+    "rmse": 32.3,
+    "p95": 35.3
+   },
+   "gleichgewicht|vitpose|14": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 32.7,
+    "sd": 3.4,
+    "mae": 32.7,
+    "rmse": 32.9,
+    "p95": 38.1
+   },
+   "gleichgewicht|vitpose|15": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 29.7,
+    "sd": 5.2,
+    "mae": 29.7,
+    "rmse": 30.1,
+    "p95": 37.3
+   },
+   "gleichgewicht|vitpose|16": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 24.7,
+    "sd": 5,
+    "mae": 24.7,
+    "rmse": 25.2,
+    "p95": 36.6
+   },
+   "gleichgewicht|vitpose|23": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 30,
+    "sd": 3.7,
+    "mae": 30,
+    "rmse": 30.2,
+    "p95": 35.9
+   },
+   "gleichgewicht|vitpose|24": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 30.4,
+    "sd": 3.4,
+    "mae": 30.4,
+    "rmse": 30.6,
+    "p95": 35.8
+   },
+   "gleichgewicht|vitpose|25": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 29.4,
+    "sd": 1.7,
+    "mae": 29.4,
+    "rmse": 29.4,
+    "p95": 32.1
+   },
+   "gleichgewicht|vitpose|26": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 36.7,
+    "sd": 1.4,
+    "mae": 36.7,
+    "rmse": 36.8,
+    "p95": 39.1
+   },
+   "gleichgewicht|vitpose|27": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 18.1,
+    "sd": 3.3,
+    "mae": 18.1,
+    "rmse": 18.4,
+    "p95": 23.2
+   },
+   "gleichgewicht|vitpose|28": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 18.8,
+    "sd": 2.5,
+    "mae": 18.8,
+    "rmse": 18.9,
+    "p95": 22.7
+   },
+   "gleichgewicht|vitpose|29": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 28,
+    "sd": 2.5,
+    "mae": 28,
+    "rmse": 28.1,
+    "p95": 31.8
+   },
+   "gleichgewicht|vitpose|30": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 29.9,
+    "sd": 2,
+    "mae": 29.9,
+    "rmse": 30,
+    "p95": 33.1
+   },
+   "gleichgewicht|vitpose|31": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 40.5,
+    "sd": 7.9,
+    "mae": 40.5,
+    "rmse": 41.3,
+    "p95": 53.6
+   },
+   "gleichgewicht|vitpose|32": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 21.4,
+    "sd": 6.7,
+    "mae": 21.4,
+    "rmse": 22.4,
+    "p95": 34
+   },
+   "gleichgewicht|vitpose|7": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 62.2,
+    "sd": 4.2,
+    "mae": 62.2,
+    "rmse": 62.4,
+    "p95": 70.4
+   },
+   "gleichgewicht|vitpose|8": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 45.3,
+    "sd": 6.3,
+    "mae": 45.3,
+    "rmse": 45.7,
+    "p95": 57.5
+   },
+   "laufband|mediapipe|0": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 82.3,
+    "sd": 10.3,
+    "mae": 82.3,
+    "rmse": 83,
+    "p95": 99
+   },
+   "laufband|mediapipe|11": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 39,
+    "sd": 8.9,
+    "mae": 39,
+    "rmse": 40,
+    "p95": 52.3
+   },
+   "laufband|mediapipe|12": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 33,
+    "sd": 7.7,
+    "mae": 33,
+    "rmse": 33.9,
+    "p95": 45.4
+   },
+   "laufband|mediapipe|13": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 27.5,
+    "sd": 12,
+    "mae": 27.5,
+    "rmse": 30,
+    "p95": 48.1
+   },
+   "laufband|mediapipe|14": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 35.9,
+    "sd": 17.7,
+    "mae": 35.9,
+    "rmse": 40.1,
+    "p95": 68.1
+   },
+   "laufband|mediapipe|15": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 29.1,
+    "sd": 16.6,
+    "mae": 29.1,
+    "rmse": 33.5,
+    "p95": 61.5
+   },
+   "laufband|mediapipe|16": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 33.4,
+    "sd": 19.4,
+    "mae": 33.4,
+    "rmse": 38.6,
+    "p95": 72.9
+   },
+   "laufband|mediapipe|23": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 32.6,
+    "sd": 10.9,
+    "mae": 32.6,
+    "rmse": 34.3,
+    "p95": 52.2
+   },
+   "laufband|mediapipe|24": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 29,
+    "sd": 9.5,
+    "mae": 29,
+    "rmse": 30.6,
+    "p95": 44.9
+   },
+   "laufband|mediapipe|25": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 33.4,
+    "sd": 17.1,
+    "mae": 33.4,
+    "rmse": 37.6,
+    "p95": 69.4
+   },
+   "laufband|mediapipe|26": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 40.1,
+    "sd": 22.1,
+    "mae": 40.1,
+    "rmse": 45.8,
+    "p95": 84.8
+   },
+   "laufband|mediapipe|27": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 37.1,
+    "sd": 22.6,
+    "mae": 37.1,
+    "rmse": 43.5,
+    "p95": 83.2
+   },
+   "laufband|mediapipe|28": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 35.5,
+    "sd": 25,
+    "mae": 35.5,
+    "rmse": 43.4,
+    "p95": 86.6
+   },
+   "laufband|mediapipe|29": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 49.3,
+    "sd": 23.3,
+    "mae": 49.3,
+    "rmse": 54.5,
+    "p95": 91.9
+   },
+   "laufband|mediapipe|30": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 49.2,
+    "sd": 24,
+    "mae": 49.2,
+    "rmse": 54.8,
+    "p95": 93.9
+   },
+   "laufband|mediapipe|31": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 40.5,
+    "sd": 27.4,
+    "mae": 40.5,
+    "rmse": 48.9,
+    "p95": 94.1
+   },
+   "laufband|mediapipe|32": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 38.8,
+    "sd": 29.2,
+    "mae": 38.8,
+    "rmse": 48.6,
+    "p95": 98.2
+   },
+   "laufband|mediapipe|7": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 108.7,
+    "sd": 10,
+    "mae": 108.7,
+    "rmse": 109.2,
+    "p95": 124.9
+   },
+   "laufband|mediapipe|8": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 81.4,
+    "sd": 9.7,
+    "mae": 81.4,
+    "rmse": 82,
+    "p95": 96.9
+   },
+   "laufband|rtmpose|0": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 76.2,
+    "sd": 4.5,
+    "mae": 76.2,
+    "rmse": 76.3,
+    "p95": 83.4
+   },
+   "laufband|rtmpose|11": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 40.3,
+    "sd": 4.1,
+    "mae": 40.3,
+    "rmse": 40.6,
+    "p95": 46.6
+   },
+   "laufband|rtmpose|12": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 32.8,
+    "sd": 4.6,
+    "mae": 32.8,
+    "rmse": 33.2,
+    "p95": 40.7
+   },
+   "laufband|rtmpose|13": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 20.6,
+    "sd": 6.3,
+    "mae": 20.6,
+    "rmse": 21.5,
+    "p95": 29.8
+   },
+   "laufband|rtmpose|14": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 23.6,
+    "sd": 8.3,
+    "mae": 23.6,
+    "rmse": 25.1,
+    "p95": 37.6
+   },
+   "laufband|rtmpose|15": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 18,
+    "sd": 10,
+    "mae": 18,
+    "rmse": 20.6,
+    "p95": 38.2
+   },
+   "laufband|rtmpose|16": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 18.8,
+    "sd": 12.5,
+    "mae": 18.8,
+    "rmse": 22.6,
+    "p95": 44
+   },
+   "laufband|rtmpose|23": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 26.7,
+    "sd": 12.7,
+    "mae": 26.7,
+    "rmse": 29.5,
+    "p95": 49.8
+   },
+   "laufband|rtmpose|24": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 30.8,
+    "sd": 13.8,
+    "mae": 30.8,
+    "rmse": 33.8,
+    "p95": 55.1
+   },
+   "laufband|rtmpose|25": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 28.1,
+    "sd": 7.7,
+    "mae": 28.1,
+    "rmse": 29.1,
+    "p95": 42.6
+   },
+   "laufband|rtmpose|26": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 34.2,
+    "sd": 10.4,
+    "mae": 34.2,
+    "rmse": 35.8,
+    "p95": 50.8
+   },
+   "laufband|rtmpose|27": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 21.5,
+    "sd": 15.3,
+    "mae": 21.5,
+    "rmse": 26.4,
+    "p95": 53.8
+   },
+   "laufband|rtmpose|28": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 18.3,
+    "sd": 16,
+    "mae": 18.3,
+    "rmse": 24.3,
+    "p95": 50.3
+   },
+   "laufband|rtmpose|29": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 38.8,
+    "sd": 14.5,
+    "mae": 38.8,
+    "rmse": 41.4,
+    "p95": 65.4
+   },
+   "laufband|rtmpose|30": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 39,
+    "sd": 15.1,
+    "mae": 39,
+    "rmse": 41.8,
+    "p95": 68.3
+   },
+   "laufband|rtmpose|31": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 27.6,
+    "sd": 19.1,
+    "mae": 27.6,
+    "rmse": 33.6,
+    "p95": 63.3
+   },
+   "laufband|rtmpose|32": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 27.7,
+    "sd": 20.3,
+    "mae": 27.7,
+    "rmse": 34.4,
+    "p95": 64.7
+   },
+   "laufband|rtmpose|7": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 88.2,
+    "sd": 4.4,
+    "mae": 88.2,
+    "rmse": 88.3,
+    "p95": 94.9
+   },
+   "laufband|rtmpose|8": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 71,
+    "sd": 5,
+    "mae": 71,
+    "rmse": 71.1,
+    "p95": 79.3
+   },
+   "laufband|vitpose|0": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 62.4,
+    "sd": 4.7,
+    "mae": 62.4,
+    "rmse": 62.6,
+    "p95": 70.2
+   },
+   "laufband|vitpose|11": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 25.5,
+    "sd": 4.6,
+    "mae": 25.5,
+    "rmse": 25.9,
+    "p95": 31.6
+   },
+   "laufband|vitpose|12": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 22.9,
+    "sd": 4.9,
+    "mae": 22.9,
+    "rmse": 23.4,
+    "p95": 30.4
+   },
+   "laufband|vitpose|13": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 29.3,
+    "sd": 7.6,
+    "mae": 29.3,
+    "rmse": 30.3,
+    "p95": 41.2
+   },
+   "laufband|vitpose|14": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 29.5,
+    "sd": 7.9,
+    "mae": 29.5,
+    "rmse": 30.6,
+    "p95": 41.7
+   },
+   "laufband|vitpose|15": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 23.6,
+    "sd": 9.2,
+    "mae": 23.6,
+    "rmse": 25.3,
+    "p95": 40.9
+   },
+   "laufband|vitpose|16": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 23.8,
+    "sd": 14.2,
+    "mae": 23.8,
+    "rmse": 27.7,
+    "p95": 50.9
+   },
+   "laufband|vitpose|23": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 26.8,
+    "sd": 11.5,
+    "mae": 26.8,
+    "rmse": 29.2,
+    "p95": 49
+   },
+   "laufband|vitpose|24": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 27.9,
+    "sd": 11.7,
+    "mae": 27.9,
+    "rmse": 30.3,
+    "p95": 48.5
+   },
+   "laufband|vitpose|25": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 28.3,
+    "sd": 7.6,
+    "mae": 28.3,
+    "rmse": 29.3,
+    "p95": 43.6
+   },
+   "laufband|vitpose|26": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 33.4,
+    "sd": 11,
+    "mae": 33.4,
+    "rmse": 35.2,
+    "p95": 52
+   },
+   "laufband|vitpose|27": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 25.9,
+    "sd": 13.5,
+    "mae": 25.9,
+    "rmse": 29.2,
+    "p95": 53.4
+   },
+   "laufband|vitpose|28": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 28.5,
+    "sd": 13.4,
+    "mae": 28.5,
+    "rmse": 31.5,
+    "p95": 54.8
+   },
+   "laufband|vitpose|29": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 37.4,
+    "sd": 16.4,
+    "mae": 37.4,
+    "rmse": 40.9,
+    "p95": 69.6
+   },
+   "laufband|vitpose|30": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 38.6,
+    "sd": 17.9,
+    "mae": 38.6,
+    "rmse": 42.6,
+    "p95": 73.3
+   },
+   "laufband|vitpose|31": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 41.2,
+    "sd": 22.2,
+    "mae": 41.2,
+    "rmse": 46.8,
+    "p95": 80.3
+   },
+   "laufband|vitpose|32": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 36.5,
+    "sd": 25.2,
+    "mae": 36.5,
+    "rmse": 44.3,
+    "p95": 85.7
+   },
+   "laufband|vitpose|7": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 73.8,
+    "sd": 5,
+    "mae": 73.8,
+    "rmse": 73.9,
+    "p95": 82
+   },
+   "laufband|vitpose|8": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 55.4,
+    "sd": 5.5,
+    "mae": 55.4,
+    "rmse": 55.7,
+    "p95": 64.5
+   }
+  },
+  "raumPunktJeBedingungMm": {
+   "gleichgewicht|eyes_closed_foam|mediapipe": {
+    "n": 20292,
+    "personen": 1,
+    "bias": 38.7,
+    "sd": 25.1,
+    "mae": 38.7,
+    "rmse": 46.1,
+    "p95": 100
+   },
+   "gleichgewicht|eyes_closed_foam|rtmpose": {
+    "n": 20292,
+    "personen": 1,
+    "bias": 34,
+    "sd": 19,
+    "mae": 34,
+    "rmse": 39,
+    "p95": 79.3
+   },
+   "gleichgewicht|eyes_closed_foam|vitpose": {
+    "n": 20292,
+    "personen": 1,
+    "bias": 30.7,
+    "sd": 11.4,
+    "mae": 30.7,
+    "rmse": 32.8,
+    "p95": 56
+   },
+   "gleichgewicht|eyes_closed_solid|mediapipe": {
+    "n": 20292,
+    "personen": 1,
+    "bias": 37.7,
+    "sd": 27.6,
+    "mae": 37.7,
+    "rmse": 46.7,
+    "p95": 105.4
+   },
+   "gleichgewicht|eyes_closed_solid|rtmpose": {
+    "n": 20292,
+    "personen": 1,
+    "bias": 34.5,
+    "sd": 21.1,
+    "mae": 34.5,
+    "rmse": 40.4,
+    "p95": 79.8
+   },
+   "gleichgewicht|eyes_closed_solid|vitpose": {
+    "n": 20292,
+    "personen": 1,
+    "bias": 31.3,
+    "sd": 11.6,
+    "mae": 31.3,
+    "rmse": 33.4,
+    "p95": 59.6
+   },
+   "gleichgewicht|eyes_open_foam|mediapipe": {
+    "n": 20292,
+    "personen": 1,
+    "bias": 37,
+    "sd": 23.7,
+    "mae": 37,
+    "rmse": 44,
+    "p95": 100.9
+   },
+   "gleichgewicht|eyes_open_foam|rtmpose": {
+    "n": 20292,
+    "personen": 1,
+    "bias": 33.8,
+    "sd": 18.4,
+    "mae": 33.8,
+    "rmse": 38.5,
+    "p95": 79.1
+   },
+   "gleichgewicht|eyes_open_foam|vitpose": {
+    "n": 20292,
+    "personen": 1,
+    "bias": 31,
+    "sd": 12.4,
+    "mae": 31,
+    "rmse": 33.4,
+    "p95": 59.3
+   },
+   "gleichgewicht|eyes_open_solid|mediapipe": {
+    "n": 20292,
+    "personen": 1,
+    "bias": 37.6,
+    "sd": 28.1,
+    "mae": 37.6,
+    "rmse": 46.9,
+    "p95": 104
+   },
+   "gleichgewicht|eyes_open_solid|rtmpose": {
+    "n": 20292,
+    "personen": 1,
+    "bias": 34.7,
+    "sd": 20.4,
+    "mae": 34.7,
+    "rmse": 40.3,
+    "p95": 78.9
+   },
+   "gleichgewicht|eyes_open_solid|vitpose": {
+    "n": 20292,
+    "personen": 1,
+    "bias": 31.7,
+    "sd": 12.1,
+    "mae": 31.7,
+    "rmse": 33.9,
+    "p95": 61
+   },
+   "laufband|speed_0_5|mediapipe": {
+    "n": 7600,
+    "personen": 1,
+    "bias": 38,
+    "sd": 25.9,
+    "mae": 38,
+    "rmse": 46,
+    "p95": 97.8
+   },
+   "laufband|speed_0_5|rtmpose": {
+    "n": 7600,
+    "personen": 1,
+    "bias": 34.2,
+    "sd": 22.3,
+    "mae": 34.2,
+    "rmse": 40.8,
+    "p95": 83.9
+   },
+   "laufband|speed_0_5|vitpose": {
+    "n": 7600,
+    "personen": 1,
+    "bias": 32.9,
+    "sd": 16,
+    "mae": 32.9,
+    "rmse": 36.5,
+    "p95": 68.7
+   },
+   "laufband|speed_1_0|mediapipe": {
+    "n": 7600,
+    "personen": 1,
+    "bias": 40.6,
+    "sd": 26.6,
+    "mae": 40.6,
+    "rmse": 48.6,
+    "p95": 100
+   },
+   "laufband|speed_1_0|rtmpose": {
+    "n": 7600,
+    "personen": 1,
+    "bias": 34.1,
+    "sd": 22.4,
+    "mae": 34.1,
+    "rmse": 40.8,
+    "p95": 84.8
+   },
+   "laufband|speed_1_0|vitpose": {
+    "n": 7600,
+    "personen": 1,
+    "bias": 33.6,
+    "sd": 17.1,
+    "mae": 33.6,
+    "rmse": 37.7,
+    "p95": 71.8
+   },
+   "laufband|speed_1_5|mediapipe": {
+    "n": 7600,
+    "personen": 1,
+    "bias": 43.6,
+    "sd": 26.1,
+    "mae": 43.6,
+    "rmse": 50.8,
+    "p95": 97.5
+   },
+   "laufband|speed_1_5|rtmpose": {
+    "n": 7600,
+    "personen": 1,
+    "bias": 34.9,
+    "sd": 22.9,
+    "mae": 34.9,
+    "rmse": 41.8,
+    "p95": 85.5
+   },
+   "laufband|speed_1_5|vitpose": {
+    "n": 7600,
+    "personen": 1,
+    "bias": 34.3,
+    "sd": 17.6,
+    "mae": 34.3,
+    "rmse": 38.6,
+    "p95": 71.5
+   },
+   "laufband|speed_2_0|mediapipe": {
+    "n": 7600,
+    "personen": 1,
+    "bias": 48.6,
+    "sd": 28.2,
+    "mae": 48.6,
+    "rmse": 56.2,
+    "p95": 103.4
+   },
+   "laufband|speed_2_0|rtmpose": {
+    "n": 7600,
+    "personen": 1,
+    "bias": 37.1,
+    "sd": 23.8,
+    "mae": 37.1,
+    "rmse": 44.1,
+    "p95": 84.5
+   },
+   "laufband|speed_2_0|vitpose": {
+    "n": 7600,
+    "personen": 1,
+    "bias": 36.7,
+    "sd": 19.9,
+    "mae": 36.7,
+    "rmse": 41.8,
+    "p95": 73
+   },
+   "laufband|speed_2_5|mediapipe": {
+    "n": 7600,
+    "personen": 1,
+    "bias": 54.4,
+    "sd": 30.1,
+    "mae": 54.4,
+    "rmse": 62.2,
+    "p95": 111.1
+   },
+   "laufband|speed_2_5|rtmpose": {
+    "n": 7600,
+    "personen": 1,
+    "bias": 39.2,
+    "sd": 23.7,
+    "mae": 39.2,
+    "rmse": 45.8,
+    "p95": 85.1
+   },
+   "laufband|speed_2_5|vitpose": {
+    "n": 7600,
+    "personen": 1,
+    "bias": 39,
+    "sd": 21.5,
+    "mae": 39,
+    "rmse": 44.5,
+    "p95": 77.4
+   }
+  },
+  "raumVersatzKoerperMm": {
+   "mediapipe|0|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -1.8,
+    "sd": 6.3,
+    "mae": 5.2,
+    "rmse": 6.6,
+    "p95": 12.5
+   },
+   "mediapipe|0|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -54.7,
+    "sd": 11.1,
+    "mae": 54.7,
+    "rmse": 55.8,
+    "p95": 76.2
+   },
+   "mediapipe|0|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 53.9,
+    "sd": 18.4,
+    "mae": 54,
+    "rmse": 56.9,
+    "p95": 74.9
+   },
+   "mediapipe|11|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 29.1,
+    "sd": 5.3,
+    "mae": 29.1,
+    "rmse": 29.6,
+    "p95": 36.4
+   },
+   "mediapipe|11|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -23.6,
+    "sd": 8.2,
+    "mae": 24.1,
+    "rmse": 25,
+    "p95": 32.7
+   },
+   "mediapipe|11|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 9.4,
+    "sd": 6.1,
+    "mae": 10,
+    "rmse": 11.2,
+    "p95": 19.9
+   },
+   "mediapipe|12|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -20.6,
+    "sd": 5.4,
+    "mae": 20.6,
+    "rmse": 21.3,
+    "p95": 30.7
+   },
+   "mediapipe|12|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -17.3,
+    "sd": 8.3,
+    "mae": 18.1,
+    "rmse": 19.2,
+    "p95": 28.4
+   },
+   "mediapipe|12|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -7.4,
+    "sd": 9.8,
+    "mae": 10.9,
+    "rmse": 12.3,
+    "p95": 19.8
+   },
+   "mediapipe|13|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -3.2,
+    "sd": 5.6,
+    "mae": 4.8,
+    "rmse": 6.4,
+    "p95": 13.5
+   },
+   "mediapipe|13|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 8.2,
+    "sd": 10.4,
+    "mae": 9.2,
+    "rmse": 13.2,
+    "p95": 31.6
+   },
+   "mediapipe|13|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 10.6,
+    "sd": 9.3,
+    "mae": 12.4,
+    "rmse": 14.1,
+    "p95": 26.7
+   },
+   "mediapipe|14|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 6.2,
+    "sd": 5.8,
+    "mae": 7.6,
+    "rmse": 8.5,
+    "p95": 13.4
+   },
+   "mediapipe|14|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 7.7,
+    "sd": 10.9,
+    "mae": 9.4,
+    "rmse": 13.4,
+    "p95": 30.7
+   },
+   "mediapipe|14|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 20.4,
+    "sd": 14.7,
+    "mae": 21.8,
+    "rmse": 25.2,
+    "p95": 45.8
+   },
+   "mediapipe|15|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -1.8,
+    "sd": 8.5,
+    "mae": 5.9,
+    "rmse": 8.7,
+    "p95": 20
+   },
+   "mediapipe|15|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 7.5,
+    "sd": 12,
+    "mae": 10.5,
+    "rmse": 14.2,
+    "p95": 27
+   },
+   "mediapipe|15|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -8.4,
+    "sd": 12.2,
+    "mae": 11.6,
+    "rmse": 14.8,
+    "p95": 29.1
+   },
+   "mediapipe|16|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 8.6,
+    "sd": 8.5,
+    "mae": 10.2,
+    "rmse": 12.1,
+    "p95": 21
+   },
+   "mediapipe|16|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 11.3,
+    "sd": 13.3,
+    "mae": 14.7,
+    "rmse": 17.5,
+    "p95": 29.2
+   },
+   "mediapipe|16|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -4.4,
+    "sd": 17.2,
+    "mae": 12.9,
+    "rmse": 17.7,
+    "p95": 37.3
+   },
+   "mediapipe|23|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -0.8,
+    "sd": 6,
+    "mae": 3.9,
+    "rmse": 6,
+    "p95": 15.1
+   },
+   "mediapipe|23|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -35.4,
+    "sd": 12,
+    "mae": 36,
+    "rmse": 37.4,
+    "p95": 45.5
+   },
+   "mediapipe|23|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -2.3,
+    "sd": 10.4,
+    "mae": 8.6,
+    "rmse": 10.6,
+    "p95": 22.1
+   },
+   "mediapipe|24|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 3.7,
+    "sd": 5.3,
+    "mae": 4.7,
+    "rmse": 6.5,
+    "p95": 14.9
+   },
+   "mediapipe|24|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -29,
+    "sd": 11,
+    "mae": 29.6,
+    "rmse": 31,
+    "p95": 39.6
+   },
+   "mediapipe|24|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -11.7,
+    "sd": 13.8,
+    "mae": 16.8,
+    "rmse": 18.1,
+    "p95": 25.4
+   },
+   "mediapipe|25|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 7,
+    "sd": 4.6,
+    "mae": 7.7,
+    "rmse": 8.4,
+    "p95": 13.2
+   },
+   "mediapipe|25|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 7.7,
+    "sd": 9.4,
+    "mae": 8.3,
+    "rmse": 12.2,
+    "p95": 26.2
+   },
+   "mediapipe|25|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -18.7,
+    "sd": 12.9,
+    "mae": 20.1,
+    "rmse": 22.7,
+    "p95": 41
+   },
+   "mediapipe|26|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -0.9,
+    "sd": 4.3,
+    "mae": 2.9,
+    "rmse": 4.4,
+    "p95": 10.1
+   },
+   "mediapipe|26|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -15.8,
+    "sd": 11.8,
+    "mae": 18.3,
+    "rmse": 19.7,
+    "p95": 28.2
+   },
+   "mediapipe|26|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -38.4,
+    "sd": 14.1,
+    "mae": 38.8,
+    "rmse": 40.9,
+    "p95": 57.7
+   },
+   "mediapipe|27|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 5.5,
+    "sd": 4.4,
+    "mae": 6.1,
+    "rmse": 7,
+    "p95": 12.3
+   },
+   "mediapipe|27|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 4.5,
+    "sd": 10.8,
+    "mae": 7.6,
+    "rmse": 11.7,
+    "p95": 25.3
+   },
+   "mediapipe|27|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -1.3,
+    "sd": 21.2,
+    "mae": 10.3,
+    "rmse": 21.2,
+    "p95": 51.9
+   },
+   "mediapipe|28|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 0.4,
+    "sd": 6.4,
+    "mae": 4.7,
+    "rmse": 6.4,
+    "p95": 14.5
+   },
+   "mediapipe|28|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -3.1,
+    "sd": 11.1,
+    "mae": 10.1,
+    "rmse": 11.6,
+    "p95": 20
+   },
+   "mediapipe|28|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -4.3,
+    "sd": 22.2,
+    "mae": 11.9,
+    "rmse": 22.6,
+    "p95": 56
+   },
+   "mediapipe|29|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -11.6,
+    "sd": 8.8,
+    "mae": 13.4,
+    "rmse": 14.5,
+    "p95": 21.6
+   },
+   "mediapipe|29|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -5.7,
+    "sd": 15.6,
+    "mae": 12.5,
+    "rmse": 16.6,
+    "p95": 35.1
+   },
+   "mediapipe|29|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 27.9,
+    "sd": 25.4,
+    "mae": 34.8,
+    "rmse": 37.8,
+    "p95": 63.5
+   },
+   "mediapipe|30|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 6.8,
+    "sd": 10.8,
+    "mae": 11.4,
+    "rmse": 12.8,
+    "p95": 20.7
+   },
+   "mediapipe|30|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -13.3,
+    "sd": 16.8,
+    "mae": 19,
+    "rmse": 21.5,
+    "p95": 31.8
+   },
+   "mediapipe|30|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 31.5,
+    "sd": 28.1,
+    "mae": 39.3,
+    "rmse": 42.2,
+    "p95": 66.1
+   },
+   "mediapipe|31|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 23.5,
+    "sd": 17.2,
+    "mae": 24.2,
+    "rmse": 29.1,
+    "p95": 48.9
+   },
+   "mediapipe|31|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -4.7,
+    "sd": 12.8,
+    "mae": 10.6,
+    "rmse": 13.7,
+    "p95": 22.7
+   },
+   "mediapipe|31|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -16,
+    "sd": 24.4,
+    "mae": 22.3,
+    "rmse": 29.2,
+    "p95": 60.3
+   },
+   "mediapipe|32|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -11.3,
+    "sd": 13.4,
+    "mae": 13.7,
+    "rmse": 17.6,
+    "p95": 34.8
+   },
+   "mediapipe|32|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -5.6,
+    "sd": 11.2,
+    "mae": 10.2,
+    "rmse": 12.5,
+    "p95": 21.9
+   },
+   "mediapipe|32|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -11.4,
+    "sd": 26.2,
+    "mae": 19.6,
+    "rmse": 28.6,
+    "p95": 60.8
+   },
+   "mediapipe|7|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -49,
+    "sd": 6.5,
+    "mae": 49,
+    "rmse": 49.4,
+    "p95": 58.1
+   },
+   "mediapipe|7|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -59.5,
+    "sd": 13.1,
+    "mae": 59.5,
+    "rmse": 60.9,
+    "p95": 87.7
+   },
+   "mediapipe|7|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 71.6,
+    "sd": 17,
+    "mae": 71.7,
+    "rmse": 73.6,
+    "p95": 88.3
+   },
+   "mediapipe|8|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 45.3,
+    "sd": 7,
+    "mae": 45.3,
+    "rmse": 45.9,
+    "p95": 57
+   },
+   "mediapipe|8|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -50,
+    "sd": 10.4,
+    "mae": 50,
+    "rmse": 51,
+    "p95": 66
+   },
+   "mediapipe|8|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 36.1,
+    "sd": 26.7,
+    "mae": 42.1,
+    "rmse": 44.9,
+    "p95": 63.2
+   },
+   "rtmpose|0|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -0.9,
+    "sd": 3.4,
+    "mae": 2.7,
+    "rmse": 3.5,
+    "p95": 7
+   },
+   "rtmpose|0|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -60.9,
+    "sd": 7.8,
+    "mae": 60.9,
+    "rmse": 61.4,
+    "p95": 76.8
+   },
+   "rtmpose|0|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 29.9,
+    "sd": 18,
+    "mae": 32.1,
+    "rmse": 34.9,
+    "p95": 48.9
+   },
+   "rtmpose|11|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 25.9,
+    "sd": 3.8,
+    "mae": 25.9,
+    "rmse": 26.1,
+    "p95": 32.1
+   },
+   "rtmpose|11|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -25.6,
+    "sd": 3.4,
+    "mae": 25.6,
+    "rmse": 25.8,
+    "p95": 30.1
+   },
+   "rtmpose|11|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 5.5,
+    "sd": 4.4,
+    "mae": 5.6,
+    "rmse": 7,
+    "p95": 14.2
+   },
+   "rtmpose|12|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -26,
+    "sd": 3,
+    "mae": 26,
+    "rmse": 26.1,
+    "p95": 30.9
+   },
+   "rtmpose|12|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -16.6,
+    "sd": 4,
+    "mae": 16.7,
+    "rmse": 17.1,
+    "p95": 22.7
+   },
+   "rtmpose|12|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -10.3,
+    "sd": 8.4,
+    "mae": 11.9,
+    "rmse": 13.3,
+    "p95": 20.5
+   },
+   "rtmpose|13|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -3.9,
+    "sd": 3.4,
+    "mae": 4.3,
+    "rmse": 5.2,
+    "p95": 9
+   },
+   "rtmpose|13|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 8.9,
+    "sd": 5.4,
+    "mae": 9.2,
+    "rmse": 10.4,
+    "p95": 20.9
+   },
+   "rtmpose|13|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 11.5,
+    "sd": 5.2,
+    "mae": 11.8,
+    "rmse": 12.6,
+    "p95": 20.7
+   },
+   "rtmpose|14|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 4.9,
+    "sd": 4.3,
+    "mae": 5.9,
+    "rmse": 6.6,
+    "p95": 10.5
+   },
+   "rtmpose|14|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 9.3,
+    "sd": 6.5,
+    "mae": 10,
+    "rmse": 11.4,
+    "p95": 20.2
+   },
+   "rtmpose|14|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 16,
+    "sd": 7.8,
+    "mae": 16.5,
+    "rmse": 17.9,
+    "p95": 26.5
+   },
+   "rtmpose|15|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -0.6,
+    "sd": 5.4,
+    "mae": 4.3,
+    "rmse": 5.5,
+    "p95": 10.1
+   },
+   "rtmpose|15|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 10,
+    "sd": 7.1,
+    "mae": 10.9,
+    "rmse": 12.2,
+    "p95": 19.1
+   },
+   "rtmpose|15|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -7,
+    "sd": 7.2,
+    "mae": 8,
+    "rmse": 10,
+    "p95": 16.6
+   },
+   "rtmpose|16|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 3.8,
+    "sd": 6.3,
+    "mae": 6.1,
+    "rmse": 7.4,
+    "p95": 12
+   },
+   "rtmpose|16|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 4.8,
+    "sd": 8.1,
+    "mae": 6.9,
+    "rmse": 9.4,
+    "p95": 16.3
+   },
+   "rtmpose|16|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -4.2,
+    "sd": 13,
+    "mae": 10.4,
+    "rmse": 13.7,
+    "p95": 28.5
+   },
+   "rtmpose|23|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -0.9,
+    "sd": 3.4,
+    "mae": 2.8,
+    "rmse": 3.5,
+    "p95": 6.9
+   },
+   "rtmpose|23|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -30.3,
+    "sd": 12.1,
+    "mae": 31,
+    "rmse": 32.7,
+    "p95": 41.3
+   },
+   "rtmpose|23|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -4.6,
+    "sd": 12.2,
+    "mae": 10.8,
+    "rmse": 13.1,
+    "p95": 24.8
+   },
+   "rtmpose|24|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 0.7,
+    "sd": 5.4,
+    "mae": 4.1,
+    "rmse": 5.5,
+    "p95": 11.6
+   },
+   "rtmpose|24|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -28.9,
+    "sd": 11.9,
+    "mae": 29.7,
+    "rmse": 31.3,
+    "p95": 39.4
+   },
+   "rtmpose|24|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -5.6,
+    "sd": 16.3,
+    "mae": 14.9,
+    "rmse": 17.2,
+    "p95": 34.7
+   },
+   "rtmpose|25|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 9.1,
+    "sd": 5.6,
+    "mae": 9.5,
+    "rmse": 10.7,
+    "p95": 16.5
+   },
+   "rtmpose|25|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 8.6,
+    "sd": 7.8,
+    "mae": 8.7,
+    "rmse": 11.7,
+    "p95": 27.1
+   },
+   "rtmpose|25|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -23.3,
+    "sd": 6.6,
+    "mae": 23.6,
+    "rmse": 24.2,
+    "p95": 29.6
+   },
+   "rtmpose|26|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -1.9,
+    "sd": 4.2,
+    "mae": 3.7,
+    "rmse": 4.6,
+    "p95": 8.6
+   },
+   "rtmpose|26|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -12.8,
+    "sd": 7.8,
+    "mae": 14.1,
+    "rmse": 15,
+    "p95": 20.4
+   },
+   "rtmpose|26|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -37.1,
+    "sd": 7.8,
+    "mae": 37.2,
+    "rmse": 38,
+    "p95": 43.6
+   },
+   "rtmpose|27|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 8.9,
+    "sd": 5.7,
+    "mae": 9.2,
+    "rmse": 10.5,
+    "p95": 16.8
+   },
+   "rtmpose|27|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 7.7,
+    "sd": 4.9,
+    "mae": 7.9,
+    "rmse": 9.1,
+    "p95": 14.1
+   },
+   "rtmpose|27|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -4.5,
+    "sd": 12.6,
+    "mae": 7.6,
+    "rmse": 13.3,
+    "p95": 28.4
+   },
+   "rtmpose|28|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 0.1,
+    "sd": 5.3,
+    "mae": 4.7,
+    "rmse": 5.3,
+    "p95": 8.3
+   },
+   "rtmpose|28|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -1.1,
+    "sd": 5.7,
+    "mae": 4.4,
+    "rmse": 5.8,
+    "p95": 10.3
+   },
+   "rtmpose|28|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -9,
+    "sd": 11.7,
+    "mae": 11.2,
+    "rmse": 14.8,
+    "p95": 28.1
+   },
+   "rtmpose|29|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -2.8,
+    "sd": 6.5,
+    "mae": 5.8,
+    "rmse": 7.1,
+    "p95": 12.9
+   },
+   "rtmpose|29|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 11.9,
+    "sd": 12.4,
+    "mae": 15.7,
+    "rmse": 17.2,
+    "p95": 30.6
+   },
+   "rtmpose|29|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 29.3,
+    "sd": 15,
+    "mae": 31.3,
+    "rmse": 33,
+    "p95": 43.9
+   },
+   "rtmpose|30|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 0.1,
+    "sd": 8.6,
+    "mae": 6.7,
+    "rmse": 8.6,
+    "p95": 15.4
+   },
+   "rtmpose|30|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 6.8,
+    "sd": 12.1,
+    "mae": 11,
+    "rmse": 13.9,
+    "p95": 27.9
+   },
+   "rtmpose|30|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 29.7,
+    "sd": 15.5,
+    "mae": 31.9,
+    "rmse": 33.5,
+    "p95": 45.1
+   },
+   "rtmpose|31|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 18.8,
+    "sd": 10.2,
+    "mae": 19.3,
+    "rmse": 21.4,
+    "p95": 32
+   },
+   "rtmpose|31|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 3.1,
+    "sd": 7.6,
+    "mae": 6.2,
+    "rmse": 8.3,
+    "p95": 17.3
+   },
+   "rtmpose|31|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -16.8,
+    "sd": 16,
+    "mae": 19.6,
+    "rmse": 23.2,
+    "p95": 34.9
+   },
+   "rtmpose|32|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -13.1,
+    "sd": 8.7,
+    "mae": 14.1,
+    "rmse": 15.7,
+    "p95": 26
+   },
+   "rtmpose|32|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 3.6,
+    "sd": 8.8,
+    "mae": 7.2,
+    "rmse": 9.5,
+    "p95": 19.3
+   },
+   "rtmpose|32|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -13.1,
+    "sd": 17.2,
+    "mae": 16.7,
+    "rmse": 21.6,
+    "p95": 36.7
+   },
+   "rtmpose|7|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -25.4,
+    "sd": 4.5,
+    "mae": 25.4,
+    "rmse": 25.8,
+    "p95": 31.5
+   },
+   "rtmpose|7|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -64.6,
+    "sd": 9.7,
+    "mae": 64.6,
+    "rmse": 65.3,
+    "p95": 86.4
+   },
+   "rtmpose|7|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 42.5,
+    "sd": 16,
+    "mae": 43.8,
+    "rmse": 45.4,
+    "p95": 57
+   },
+   "rtmpose|8|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 23.7,
+    "sd": 4.2,
+    "mae": 23.7,
+    "rmse": 24.1,
+    "p95": 30.2
+   },
+   "rtmpose|8|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -57.2,
+    "sd": 7.2,
+    "mae": 57.2,
+    "rmse": 57.7,
+    "p95": 68.5
+   },
+   "rtmpose|8|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 17.2,
+    "sd": 26.5,
+    "mae": 28.3,
+    "rmse": 31.6,
+    "p95": 51.9
+   },
+   "vitpose|0|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -5.7,
+    "sd": 3.6,
+    "mae": 6,
+    "rmse": 6.7,
+    "p95": 10.7
+   },
+   "vitpose|0|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -40.3,
+    "sd": 9.7,
+    "mae": 40.3,
+    "rmse": 41.4,
+    "p95": 59.1
+   },
+   "vitpose|0|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 27,
+    "sd": 15.7,
+    "mae": 28.5,
+    "rmse": 31.2,
+    "p95": 46.3
+   },
+   "vitpose|11|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 17.7,
+    "sd": 3.8,
+    "mae": 17.7,
+    "rmse": 18.1,
+    "p95": 24.2
+   },
+   "vitpose|11|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -3.6,
+    "sd": 5.5,
+    "mae": 4.4,
+    "rmse": 6.6,
+    "p95": 14.2
+   },
+   "vitpose|11|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 4,
+    "sd": 4.9,
+    "mae": 4.6,
+    "rmse": 6.3,
+    "p95": 13.3
+   },
+   "vitpose|12|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -18,
+    "sd": 3,
+    "mae": 18,
+    "rmse": 18.3,
+    "p95": 22.9
+   },
+   "vitpose|12|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -3.6,
+    "sd": 4,
+    "mae": 4.2,
+    "rmse": 5.4,
+    "p95": 10.8
+   },
+   "vitpose|12|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 3,
+    "sd": 7.9,
+    "mae": 7.1,
+    "rmse": 8.5,
+    "p95": 15.4
+   },
+   "vitpose|13|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 1.5,
+    "sd": 2.3,
+    "mae": 1.9,
+    "rmse": 2.8,
+    "p95": 5.8
+   },
+   "vitpose|13|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 29.7,
+    "sd": 6,
+    "mae": 29.7,
+    "rmse": 30.3,
+    "p95": 35.6
+   },
+   "vitpose|13|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 7.3,
+    "sd": 5.2,
+    "mae": 7.9,
+    "rmse": 9,
+    "p95": 16.9
+   },
+   "vitpose|14|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -2.8,
+    "sd": 3.7,
+    "mae": 3.3,
+    "rmse": 4.6,
+    "p95": 9.5
+   },
+   "vitpose|14|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 28.6,
+    "sd": 7.5,
+    "mae": 28.8,
+    "rmse": 29.6,
+    "p95": 36.8
+   },
+   "vitpose|14|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 8.9,
+    "sd": 7.7,
+    "mae": 10.1,
+    "rmse": 11.8,
+    "p95": 19.9
+   },
+   "vitpose|15|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 6.1,
+    "sd": 4.3,
+    "mae": 6.7,
+    "rmse": 7.5,
+    "p95": 11.3
+   },
+   "vitpose|15|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 24.2,
+    "sd": 8.9,
+    "mae": 24.5,
+    "rmse": 25.8,
+    "p95": 34.9
+   },
+   "vitpose|15|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -7.7,
+    "sd": 6.5,
+    "mae": 8.7,
+    "rmse": 10.1,
+    "p95": 17.3
+   },
+   "vitpose|16|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -4.8,
+    "sd": 4.9,
+    "mae": 5.3,
+    "rmse": 6.9,
+    "p95": 12
+   },
+   "vitpose|16|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 17.7,
+    "sd": 8.4,
+    "mae": 18.3,
+    "rmse": 19.6,
+    "p95": 27.8
+   },
+   "vitpose|16|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -12,
+    "sd": 10.2,
+    "mae": 13.7,
+    "rmse": 15.8,
+    "p95": 27.9
+   },
+   "vitpose|23|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 12.9,
+    "sd": 4,
+    "mae": 12.9,
+    "rmse": 13.5,
+    "p95": 18.9
+   },
+   "vitpose|23|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -21.6,
+    "sd": 11,
+    "mae": 22.8,
+    "rmse": 24.2,
+    "p95": 32.6
+   },
+   "vitpose|23|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 3.4,
+    "sd": 10.7,
+    "mae": 7.6,
+    "rmse": 11.2,
+    "p95": 26.5
+   },
+   "vitpose|24|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -1.7,
+    "sd": 3.3,
+    "mae": 2.8,
+    "rmse": 3.7,
+    "p95": 7.2
+   },
+   "vitpose|24|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -20.3,
+    "sd": 10.5,
+    "mae": 21.6,
+    "rmse": 22.9,
+    "p95": 30.1
+   },
+   "vitpose|24|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 17.2,
+    "sd": 9.9,
+    "mae": 18.1,
+    "rmse": 19.8,
+    "p95": 35.9
+   },
+   "vitpose|25|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 12.1,
+    "sd": 4.1,
+    "mae": 12.2,
+    "rmse": 12.8,
+    "p95": 17.4
+   },
+   "vitpose|25|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 16.1,
+    "sd": 6.3,
+    "mae": 16.1,
+    "rmse": 17.3,
+    "p95": 25.5
+   },
+   "vitpose|25|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -19.2,
+    "sd": 5.7,
+    "mae": 19.6,
+    "rmse": 20.1,
+    "p95": 26.2
+   },
+   "vitpose|26|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -7.3,
+    "sd": 3.7,
+    "mae": 7.6,
+    "rmse": 8.2,
+    "p95": 11.3
+   },
+   "vitpose|26|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -6.5,
+    "sd": 6.5,
+    "mae": 8,
+    "rmse": 9.2,
+    "p95": 17.4
+   },
+   "vitpose|26|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -33.2,
+    "sd": 7.7,
+    "mae": 33.4,
+    "rmse": 34.1,
+    "p95": 41.5
+   },
+   "vitpose|27|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 12.7,
+    "sd": 4.7,
+    "mae": 12.8,
+    "rmse": 13.5,
+    "p95": 18.3
+   },
+   "vitpose|27|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -11.2,
+    "sd": 5.8,
+    "mae": 11.7,
+    "rmse": 12.6,
+    "p95": 19.7
+   },
+   "vitpose|27|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -2.2,
+    "sd": 12.4,
+    "mae": 5.8,
+    "rmse": 12.6,
+    "p95": 27.1
+   },
+   "vitpose|28|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -4,
+    "sd": 4.4,
+    "mae": 4.9,
+    "rmse": 6,
+    "p95": 10.2
+   },
+   "vitpose|28|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -17,
+    "sd": 5.5,
+    "mae": 17.3,
+    "rmse": 17.9,
+    "p95": 22.9
+   },
+   "vitpose|28|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -4.1,
+    "sd": 13.7,
+    "mae": 7.5,
+    "rmse": 14.3,
+    "p95": 33.7
+   },
+   "vitpose|29|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -1.4,
+    "sd": 6.3,
+    "mae": 5,
+    "rmse": 6.5,
+    "p95": 12.5
+   },
+   "vitpose|29|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -11.1,
+    "sd": 10.7,
+    "mae": 12.5,
+    "rmse": 15.4,
+    "p95": 30.9
+   },
+   "vitpose|29|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 24,
+    "sd": 14.6,
+    "mae": 26,
+    "rmse": 28.1,
+    "p95": 44.9
+   },
+   "vitpose|30|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 0.2,
+    "sd": 8.1,
+    "mae": 5.9,
+    "rmse": 8.1,
+    "p95": 16
+   },
+   "vitpose|30|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -14.7,
+    "sd": 10.9,
+    "mae": 15.9,
+    "rmse": 18.3,
+    "p95": 33.1
+   },
+   "vitpose|30|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 23,
+    "sd": 16.1,
+    "mae": 25.7,
+    "rmse": 28.1,
+    "p95": 45.3
+   },
+   "vitpose|31|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 21.1,
+    "sd": 8.9,
+    "mae": 21.4,
+    "rmse": 22.9,
+    "p95": 32.1
+   },
+   "vitpose|31|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -22.8,
+    "sd": 9.6,
+    "mae": 23.1,
+    "rmse": 24.7,
+    "p95": 38.8
+   },
+   "vitpose|31|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -19.6,
+    "sd": 18.4,
+    "mae": 22.2,
+    "rmse": 26.8,
+    "p95": 45.9
+   },
+   "vitpose|32|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -14.7,
+    "sd": 8.4,
+    "mae": 15.3,
+    "rmse": 16.9,
+    "p95": 27.8
+   },
+   "vitpose|32|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -9.4,
+    "sd": 10.7,
+    "mae": 9.9,
+    "rmse": 14.2,
+    "p95": 31.8
+   },
+   "vitpose|32|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -6.3,
+    "sd": 21,
+    "mae": 13.4,
+    "rmse": 21.9,
+    "p95": 47
+   },
+   "vitpose|7|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -24.7,
+    "sd": 5.2,
+    "mae": 24.7,
+    "rmse": 25.3,
+    "p95": 30.8
+   },
+   "vitpose|7|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -44.4,
+    "sd": 11.2,
+    "mae": 44.4,
+    "rmse": 45.8,
+    "p95": 67.6
+   },
+   "vitpose|7|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 37.7,
+    "sd": 15.4,
+    "mae": 38.7,
+    "rmse": 40.7,
+    "p95": 59
+   },
+   "vitpose|8|links": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 13.3,
+    "sd": 4,
+    "mae": 13.3,
+    "rmse": 13.9,
+    "p95": 19.5
+   },
+   "vitpose|8|oben": {
+    "n": 6272,
+    "personen": 1,
+    "bias": -36.2,
+    "sd": 9.4,
+    "mae": 36.2,
+    "rmse": 37.4,
+    "p95": 52.4
+   },
+   "vitpose|8|vorn": {
+    "n": 6272,
+    "personen": 1,
+    "bias": 16.3,
+    "sd": 23.6,
+    "mae": 25.7,
+    "rmse": 28.7,
+    "p95": 49.6
+   }
+  },
+  "raumVersatzKalibrierungMm": null,
+  "raumWinkelGrad": {
+   "gleichgewicht|mediapipe|ellbogen_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 5.9,
+    "sd": 1.5,
+    "mae": 5.9,
+    "rmse": 6.1,
+    "p95": 8.4
+   },
+   "gleichgewicht|mediapipe|ellbogen_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 9.7,
+    "sd": 2.1,
+    "mae": 9.7,
+    "rmse": 10,
+    "p95": 13.1
+   },
+   "gleichgewicht|mediapipe|huefte_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -3.3,
+    "sd": 0.5,
+    "mae": 3.3,
+    "rmse": 3.4,
+    "p95": 4.1
+   },
+   "gleichgewicht|mediapipe|huefte_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -1.9,
+    "sd": 1,
+    "mae": 2,
+    "rmse": 2.2,
+    "p95": 3.3
+   },
+   "gleichgewicht|mediapipe|knie_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 3.8,
+    "sd": 1.3,
+    "mae": 3.8,
+    "rmse": 4,
+    "p95": 5.9
+   },
+   "gleichgewicht|mediapipe|knie_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 7.6,
+    "sd": 1,
+    "mae": 7.6,
+    "rmse": 7.7,
+    "p95": 9.5
+   },
+   "gleichgewicht|mediapipe|schulter_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -1.5,
+    "sd": 0.5,
+    "mae": 1.5,
+    "rmse": 1.6,
+    "p95": 2.3
+   },
+   "gleichgewicht|mediapipe|schulter_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -1.2,
+    "sd": 0.7,
+    "mae": 1.2,
+    "rmse": 1.4,
+    "p95": 2.7
+   },
+   "gleichgewicht|mediapipe|sprung_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 5.5,
+    "sd": 1.7,
+    "mae": 5.5,
+    "rmse": 5.8,
+    "p95": 8.6
+   },
+   "gleichgewicht|mediapipe|sprung_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 5.8,
+    "sd": 1.1,
+    "mae": 5.8,
+    "rmse": 5.9,
+    "p95": 7.3
+   },
+   "gleichgewicht|rtmpose|ellbogen_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 6.1,
+    "sd": 0.7,
+    "mae": 6.1,
+    "rmse": 6.1,
+    "p95": 7.6
+   },
+   "gleichgewicht|rtmpose|ellbogen_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 10.5,
+    "sd": 2,
+    "mae": 10.5,
+    "rmse": 10.7,
+    "p95": 13.7
+   },
+   "gleichgewicht|rtmpose|huefte_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -4.1,
+    "sd": 0.6,
+    "mae": 4.1,
+    "rmse": 4.1,
+    "p95": 5
+   },
+   "gleichgewicht|rtmpose|huefte_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -1.9,
+    "sd": 1.2,
+    "mae": 2,
+    "rmse": 2.3,
+    "p95": 3.6
+   },
+   "gleichgewicht|rtmpose|knie_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 5,
+    "sd": 1.1,
+    "mae": 5,
+    "rmse": 5.1,
+    "p95": 6.8
+   },
+   "gleichgewicht|rtmpose|knie_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 7.4,
+    "sd": 0.8,
+    "mae": 7.4,
+    "rmse": 7.5,
+    "p95": 8.8
+   },
+   "gleichgewicht|rtmpose|schulter_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -1.2,
+    "sd": 0.4,
+    "mae": 1.2,
+    "rmse": 1.2,
+    "p95": 1.8
+   },
+   "gleichgewicht|rtmpose|schulter_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -2,
+    "sd": 0.7,
+    "mae": 2,
+    "rmse": 2.1,
+    "p95": 3.2
+   },
+   "gleichgewicht|rtmpose|sprung_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 5,
+    "sd": 0.9,
+    "mae": 5,
+    "rmse": 5,
+    "p95": 6.2
+   },
+   "gleichgewicht|rtmpose|sprung_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 2.2,
+    "sd": 0.9,
+    "mae": 2.2,
+    "rmse": 2.4,
+    "p95": 3.8
+   },
+   "gleichgewicht|vitpose|ellbogen_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 4.5,
+    "sd": 0.9,
+    "mae": 4.5,
+    "rmse": 4.6,
+    "p95": 5.8
+   },
+   "gleichgewicht|vitpose|ellbogen_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 5.8,
+    "sd": 1.6,
+    "mae": 5.8,
+    "rmse": 6,
+    "p95": 8.3
+   },
+   "gleichgewicht|vitpose|huefte_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -0.6,
+    "sd": 1,
+    "mae": 1,
+    "rmse": 1.2,
+    "p95": 2.4
+   },
+   "gleichgewicht|vitpose|huefte_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -4,
+    "sd": 1.9,
+    "mae": 4,
+    "rmse": 4.4,
+    "p95": 6.8
+   },
+   "gleichgewicht|vitpose|knie_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 3.9,
+    "sd": 1.5,
+    "mae": 3.9,
+    "rmse": 4.2,
+    "p95": 6.2
+   },
+   "gleichgewicht|vitpose|knie_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 8,
+    "sd": 2.4,
+    "mae": 8,
+    "rmse": 8.3,
+    "p95": 11.9
+   },
+   "gleichgewicht|vitpose|schulter_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -1.2,
+    "sd": 0.6,
+    "mae": 1.2,
+    "rmse": 1.3,
+    "p95": 1.9
+   },
+   "gleichgewicht|vitpose|schulter_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 0.6,
+    "sd": 0.5,
+    "mae": 0.6,
+    "rmse": 0.8,
+    "p95": 1.3
+   },
+   "gleichgewicht|vitpose|sprung_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 7.3,
+    "sd": 2.8,
+    "mae": 7.3,
+    "rmse": 7.8,
+    "p95": 12.6
+   },
+   "gleichgewicht|vitpose|sprung_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 1.3,
+    "sd": 2,
+    "mae": 2,
+    "rmse": 2.4,
+    "p95": 4.8
+   },
+   "laufband|mediapipe|ellbogen_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 4.7,
+    "sd": 4.3,
+    "mae": 5.5,
+    "rmse": 6.4,
+    "p95": 11.1
+   },
+   "laufband|mediapipe|ellbogen_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 9.4,
+    "sd": 5.8,
+    "mae": 9.8,
+    "rmse": 11.1,
+    "p95": 18.1
+   },
+   "laufband|mediapipe|huefte_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -1,
+    "sd": 2.8,
+    "mae": 2.4,
+    "rmse": 3,
+    "p95": 5.6
+   },
+   "laufband|mediapipe|huefte_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 1.4,
+    "sd": 4.1,
+    "mae": 3.6,
+    "rmse": 4.3,
+    "p95": 8.2
+   },
+   "laufband|mediapipe|knie_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 4.8,
+    "sd": 5,
+    "mae": 5.5,
+    "rmse": 6.9,
+    "p95": 14
+   },
+   "laufband|mediapipe|knie_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 7,
+    "sd": 4.8,
+    "mae": 7.3,
+    "rmse": 8.5,
+    "p95": 15.5
+   },
+   "laufband|mediapipe|schulter_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 0.4,
+    "sd": 1.6,
+    "mae": 1.3,
+    "rmse": 1.7,
+    "p95": 3.5
+   },
+   "laufband|mediapipe|schulter_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 0.6,
+    "sd": 2.3,
+    "mae": 1.7,
+    "rmse": 2.4,
+    "p95": 4.8
+   },
+   "laufband|mediapipe|sprung_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 5.5,
+    "sd": 4.7,
+    "mae": 6,
+    "rmse": 7.2,
+    "p95": 12.9
+   },
+   "laufband|mediapipe|sprung_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 2.8,
+    "sd": 5.1,
+    "mae": 4.8,
+    "rmse": 5.8,
+    "p95": 10.7
+   },
+   "laufband|rtmpose|ellbogen_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 5.1,
+    "sd": 3.3,
+    "mae": 5.5,
+    "rmse": 6.1,
+    "p95": 9.1
+   },
+   "laufband|rtmpose|ellbogen_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 8.4,
+    "sd": 4.2,
+    "mae": 8.6,
+    "rmse": 9.4,
+    "p95": 13.8
+   },
+   "laufband|rtmpose|huefte_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -0.1,
+    "sd": 3.5,
+    "mae": 2.9,
+    "rmse": 3.5,
+    "p95": 6.5
+   },
+   "laufband|rtmpose|huefte_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 1.2,
+    "sd": 5.6,
+    "mae": 4.9,
+    "rmse": 5.7,
+    "p95": 10
+   },
+   "laufband|rtmpose|knie_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 4.4,
+    "sd": 3.2,
+    "mae": 4.8,
+    "rmse": 5.5,
+    "p95": 9.3
+   },
+   "laufband|rtmpose|knie_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 7.3,
+    "sd": 3.9,
+    "mae": 7.5,
+    "rmse": 8.2,
+    "p95": 13
+   },
+   "laufband|rtmpose|schulter_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 0.5,
+    "sd": 1.7,
+    "mae": 1.5,
+    "rmse": 1.8,
+    "p95": 3.4
+   },
+   "laufband|rtmpose|schulter_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 0.4,
+    "sd": 2.1,
+    "mae": 1.5,
+    "rmse": 2.1,
+    "p95": 4
+   },
+   "laufband|rtmpose|sprung_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 3.8,
+    "sd": 3.7,
+    "mae": 4.3,
+    "rmse": 5.3,
+    "p95": 9.9
+   },
+   "laufband|rtmpose|sprung_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 1.6,
+    "sd": 3.2,
+    "mae": 2.7,
+    "rmse": 3.6,
+    "p95": 7.3
+   },
+   "laufband|vitpose|ellbogen_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 4.1,
+    "sd": 3.4,
+    "mae": 4.9,
+    "rmse": 5.3,
+    "p95": 8.1
+   },
+   "laufband|vitpose|ellbogen_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 6.4,
+    "sd": 3.9,
+    "mae": 6.7,
+    "rmse": 7.5,
+    "p95": 11.8
+   },
+   "laufband|vitpose|huefte_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 2.1,
+    "sd": 3.3,
+    "mae": 3.1,
+    "rmse": 4,
+    "p95": 7.8
+   },
+   "laufband|vitpose|huefte_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 3.6,
+    "sd": 6.5,
+    "mae": 6.6,
+    "rmse": 7.4,
+    "p95": 12
+   },
+   "laufband|vitpose|knie_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 4.6,
+    "sd": 3.2,
+    "mae": 4.9,
+    "rmse": 5.6,
+    "p95": 9.5
+   },
+   "laufband|vitpose|knie_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 8.7,
+    "sd": 3.5,
+    "mae": 8.8,
+    "rmse": 9.4,
+    "p95": 13.9
+   },
+   "laufband|vitpose|schulter_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 0.1,
+    "sd": 1.7,
+    "mae": 1.4,
+    "rmse": 1.7,
+    "p95": 3.1
+   },
+   "laufband|vitpose|schulter_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 1.1,
+    "sd": 1.6,
+    "mae": 1.3,
+    "rmse": 2,
+    "p95": 4
+   },
+   "laufband|vitpose|sprung_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 6,
+    "sd": 5.3,
+    "mae": 6.6,
+    "rmse": 8.1,
+    "p95": 15.7
+   },
+   "laufband|vitpose|sprung_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 2,
+    "sd": 4.6,
+    "mae": 3.7,
+    "rmse": 5,
+    "p95": 10.8
+   }
+  },
+  "raumWinkelJeBedingungGrad": {
+   "gleichgewicht|eyes_closed_foam|mediapipe|ellbogen_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 7.5,
+    "sd": 0.9,
+    "mae": 7.5,
+    "rmse": 7.6,
+    "p95": 8.9
+   },
+   "gleichgewicht|eyes_closed_foam|mediapipe|ellbogen_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 10,
+    "sd": 1.8,
+    "mae": 10,
+    "rmse": 10.2,
+    "p95": 12.8
+   },
+   "gleichgewicht|eyes_closed_foam|mediapipe|huefte_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -3.5,
+    "sd": 0.5,
+    "mae": 3.5,
+    "rmse": 3.6,
+    "p95": 4.3
+   },
+   "gleichgewicht|eyes_closed_foam|mediapipe|huefte_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -2,
+    "sd": 1,
+    "mae": 2,
+    "rmse": 2.2,
+    "p95": 3.5
+   },
+   "gleichgewicht|eyes_closed_foam|mediapipe|knie_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 3.6,
+    "sd": 1.8,
+    "mae": 3.6,
+    "rmse": 4.1,
+    "p95": 6.4
+   },
+   "gleichgewicht|eyes_closed_foam|mediapipe|knie_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 7.9,
+    "sd": 1.2,
+    "mae": 7.9,
+    "rmse": 8,
+    "p95": 10.4
+   },
+   "gleichgewicht|eyes_closed_foam|mediapipe|schulter_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -1.6,
+    "sd": 0.4,
+    "mae": 1.6,
+    "rmse": 1.6,
+    "p95": 2.2
+   },
+   "gleichgewicht|eyes_closed_foam|mediapipe|schulter_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -1.3,
+    "sd": 0.6,
+    "mae": 1.3,
+    "rmse": 1.4,
+    "p95": 2.4
+   },
+   "gleichgewicht|eyes_closed_foam|mediapipe|sprung_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 7.4,
+    "sd": 1.1,
+    "mae": 7.4,
+    "rmse": 7.5,
+    "p95": 9.2
+   },
+   "gleichgewicht|eyes_closed_foam|mediapipe|sprung_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 5.3,
+    "sd": 1,
+    "mae": 5.3,
+    "rmse": 5.4,
+    "p95": 7
+   },
+   "gleichgewicht|eyes_closed_foam|rtmpose|ellbogen_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 6.9,
+    "sd": 0.7,
+    "mae": 6.9,
+    "rmse": 7,
+    "p95": 8
+   },
+   "gleichgewicht|eyes_closed_foam|rtmpose|ellbogen_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 10.6,
+    "sd": 2.3,
+    "mae": 10.6,
+    "rmse": 10.9,
+    "p95": 14
+   },
+   "gleichgewicht|eyes_closed_foam|rtmpose|huefte_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -4.1,
+    "sd": 0.5,
+    "mae": 4.1,
+    "rmse": 4.2,
+    "p95": 4.9
+   },
+   "gleichgewicht|eyes_closed_foam|rtmpose|huefte_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -1.8,
+    "sd": 1.2,
+    "mae": 1.9,
+    "rmse": 2.2,
+    "p95": 3.6
+   },
+   "gleichgewicht|eyes_closed_foam|rtmpose|knie_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 4.9,
+    "sd": 1.1,
+    "mae": 4.9,
+    "rmse": 5,
+    "p95": 6.7
+   },
+   "gleichgewicht|eyes_closed_foam|rtmpose|knie_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 7.1,
+    "sd": 1,
+    "mae": 7.1,
+    "rmse": 7.1,
+    "p95": 9
+   },
+   "gleichgewicht|eyes_closed_foam|rtmpose|schulter_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -0.8,
+    "sd": 0.3,
+    "mae": 0.8,
+    "rmse": 0.9,
+    "p95": 1.3
+   },
+   "gleichgewicht|eyes_closed_foam|rtmpose|schulter_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -1.6,
+    "sd": 0.5,
+    "mae": 1.6,
+    "rmse": 1.7,
+    "p95": 2.5
+   },
+   "gleichgewicht|eyes_closed_foam|rtmpose|sprung_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 5.4,
+    "sd": 0.6,
+    "mae": 5.4,
+    "rmse": 5.4,
+    "p95": 6.5
+   },
+   "gleichgewicht|eyes_closed_foam|rtmpose|sprung_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 2,
+    "sd": 0.8,
+    "mae": 2,
+    "rmse": 2.2,
+    "p95": 3.3
+   },
+   "gleichgewicht|eyes_closed_foam|vitpose|ellbogen_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 5.2,
+    "sd": 0.6,
+    "mae": 5.2,
+    "rmse": 5.2,
+    "p95": 6
+   },
+   "gleichgewicht|eyes_closed_foam|vitpose|ellbogen_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 6.6,
+    "sd": 1.4,
+    "mae": 6.6,
+    "rmse": 6.8,
+    "p95": 8.8
+   },
+   "gleichgewicht|eyes_closed_foam|vitpose|huefte_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -0.6,
+    "sd": 0.8,
+    "mae": 0.8,
+    "rmse": 1,
+    "p95": 2.3
+   },
+   "gleichgewicht|eyes_closed_foam|vitpose|huefte_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -3.9,
+    "sd": 2,
+    "mae": 3.9,
+    "rmse": 4.3,
+    "p95": 7
+   },
+   "gleichgewicht|eyes_closed_foam|vitpose|knie_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 4.2,
+    "sd": 1.6,
+    "mae": 4.2,
+    "rmse": 4.5,
+    "p95": 6.9
+   },
+   "gleichgewicht|eyes_closed_foam|vitpose|knie_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 6.6,
+    "sd": 2.5,
+    "mae": 6.6,
+    "rmse": 7.1,
+    "p95": 12.2
+   },
+   "gleichgewicht|eyes_closed_foam|vitpose|schulter_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -0.9,
+    "sd": 0.4,
+    "mae": 0.9,
+    "rmse": 1,
+    "p95": 1.5
+   },
+   "gleichgewicht|eyes_closed_foam|vitpose|schulter_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 0.4,
+    "sd": 0.3,
+    "mae": 0.4,
+    "rmse": 0.5,
+    "p95": 0.8
+   },
+   "gleichgewicht|eyes_closed_foam|vitpose|sprung_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 9.1,
+    "sd": 1.7,
+    "mae": 9.1,
+    "rmse": 9.3,
+    "p95": 12.1
+   },
+   "gleichgewicht|eyes_closed_foam|vitpose|sprung_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 2.7,
+    "sd": 1,
+    "mae": 2.7,
+    "rmse": 2.9,
+    "p95": 4.6
+   },
+   "gleichgewicht|eyes_closed_solid|mediapipe|ellbogen_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 4.6,
+    "sd": 0.6,
+    "mae": 4.6,
+    "rmse": 4.6,
+    "p95": 5.5
+   },
+   "gleichgewicht|eyes_closed_solid|mediapipe|ellbogen_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 9.1,
+    "sd": 1.1,
+    "mae": 9.1,
+    "rmse": 9.1,
+    "p95": 11
+   },
+   "gleichgewicht|eyes_closed_solid|mediapipe|huefte_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -3.1,
+    "sd": 0.4,
+    "mae": 3.1,
+    "rmse": 3.1,
+    "p95": 3.6
+   },
+   "gleichgewicht|eyes_closed_solid|mediapipe|huefte_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -2,
+    "sd": 0.9,
+    "mae": 2,
+    "rmse": 2.2,
+    "p95": 3.2
+   },
+   "gleichgewicht|eyes_closed_solid|mediapipe|knie_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 3.7,
+    "sd": 0.7,
+    "mae": 3.7,
+    "rmse": 3.7,
+    "p95": 4.7
+   },
+   "gleichgewicht|eyes_closed_solid|mediapipe|knie_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 7.2,
+    "sd": 0.6,
+    "mae": 7.2,
+    "rmse": 7.2,
+    "p95": 8.1
+   },
+   "gleichgewicht|eyes_closed_solid|mediapipe|schulter_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -1.5,
+    "sd": 0.3,
+    "mae": 1.5,
+    "rmse": 1.5,
+    "p95": 2
+   },
+   "gleichgewicht|eyes_closed_solid|mediapipe|schulter_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -0.6,
+    "sd": 0.4,
+    "mae": 0.7,
+    "rmse": 0.8,
+    "p95": 1.4
+   },
+   "gleichgewicht|eyes_closed_solid|mediapipe|sprung_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 4.1,
+    "sd": 0.6,
+    "mae": 4.1,
+    "rmse": 4.2,
+    "p95": 5.1
+   },
+   "gleichgewicht|eyes_closed_solid|mediapipe|sprung_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 5.7,
+    "sd": 0.6,
+    "mae": 5.7,
+    "rmse": 5.7,
+    "p95": 6.6
+   },
+   "gleichgewicht|eyes_closed_solid|rtmpose|ellbogen_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 5.7,
+    "sd": 0.4,
+    "mae": 5.7,
+    "rmse": 5.7,
+    "p95": 6.3
+   },
+   "gleichgewicht|eyes_closed_solid|rtmpose|ellbogen_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 10.2,
+    "sd": 1,
+    "mae": 10.2,
+    "rmse": 10.3,
+    "p95": 11.7
+   },
+   "gleichgewicht|eyes_closed_solid|rtmpose|huefte_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -4.1,
+    "sd": 0.4,
+    "mae": 4.1,
+    "rmse": 4.2,
+    "p95": 4.8
+   },
+   "gleichgewicht|eyes_closed_solid|rtmpose|huefte_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -2,
+    "sd": 1.2,
+    "mae": 2.1,
+    "rmse": 2.3,
+    "p95": 3.5
+   },
+   "gleichgewicht|eyes_closed_solid|rtmpose|knie_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 5.1,
+    "sd": 0.4,
+    "mae": 5.1,
+    "rmse": 5.1,
+    "p95": 5.7
+   },
+   "gleichgewicht|eyes_closed_solid|rtmpose|knie_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 8,
+    "sd": 0.7,
+    "mae": 8,
+    "rmse": 8,
+    "p95": 9
+   },
+   "gleichgewicht|eyes_closed_solid|rtmpose|schulter_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -1.5,
+    "sd": 0.2,
+    "mae": 1.5,
+    "rmse": 1.5,
+    "p95": 1.8
+   },
+   "gleichgewicht|eyes_closed_solid|rtmpose|schulter_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -2,
+    "sd": 0.2,
+    "mae": 2,
+    "rmse": 2,
+    "p95": 2.4
+   },
+   "gleichgewicht|eyes_closed_solid|rtmpose|sprung_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 4.1,
+    "sd": 0.7,
+    "mae": 4.1,
+    "rmse": 4.2,
+    "p95": 5.3
+   },
+   "gleichgewicht|eyes_closed_solid|rtmpose|sprung_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 1.9,
+    "sd": 0.5,
+    "mae": 1.9,
+    "rmse": 2,
+    "p95": 2.9
+   },
+   "gleichgewicht|eyes_closed_solid|vitpose|ellbogen_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 4.5,
+    "sd": 0.4,
+    "mae": 4.5,
+    "rmse": 4.6,
+    "p95": 5.2
+   },
+   "gleichgewicht|eyes_closed_solid|vitpose|ellbogen_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 6.5,
+    "sd": 1.3,
+    "mae": 6.5,
+    "rmse": 6.6,
+    "p95": 8.8
+   },
+   "gleichgewicht|eyes_closed_solid|vitpose|huefte_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -0.8,
+    "sd": 0.6,
+    "mae": 0.8,
+    "rmse": 1,
+    "p95": 1.7
+   },
+   "gleichgewicht|eyes_closed_solid|vitpose|huefte_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -4,
+    "sd": 1.9,
+    "mae": 4,
+    "rmse": 4.4,
+    "p95": 7.1
+   },
+   "gleichgewicht|eyes_closed_solid|vitpose|knie_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 3.9,
+    "sd": 0.4,
+    "mae": 3.9,
+    "rmse": 3.9,
+    "p95": 4.5
+   },
+   "gleichgewicht|eyes_closed_solid|vitpose|knie_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 8.5,
+    "sd": 1.1,
+    "mae": 8.5,
+    "rmse": 8.5,
+    "p95": 9.8
+   },
+   "gleichgewicht|eyes_closed_solid|vitpose|schulter_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -1.6,
+    "sd": 0.2,
+    "mae": 1.6,
+    "rmse": 1.6,
+    "p95": 2
+   },
+   "gleichgewicht|eyes_closed_solid|vitpose|schulter_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 0.5,
+    "sd": 0.3,
+    "mae": 0.5,
+    "rmse": 0.6,
+    "p95": 1
+   },
+   "gleichgewicht|eyes_closed_solid|vitpose|sprung_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 4.4,
+    "sd": 0.6,
+    "mae": 4.4,
+    "rmse": 4.5,
+    "p95": 5.4
+   },
+   "gleichgewicht|eyes_closed_solid|vitpose|sprung_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -0.4,
+    "sd": 0.9,
+    "mae": 0.8,
+    "rmse": 1,
+    "p95": 1.7
+   },
+   "gleichgewicht|eyes_open_foam|mediapipe|ellbogen_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 6.5,
+    "sd": 1.2,
+    "mae": 6.5,
+    "rmse": 6.6,
+    "p95": 8.3
+   },
+   "gleichgewicht|eyes_open_foam|mediapipe|ellbogen_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 11.5,
+    "sd": 1.8,
+    "mae": 11.5,
+    "rmse": 11.6,
+    "p95": 14
+   },
+   "gleichgewicht|eyes_open_foam|mediapipe|huefte_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -3.4,
+    "sd": 0.5,
+    "mae": 3.4,
+    "rmse": 3.4,
+    "p95": 4.3
+   },
+   "gleichgewicht|eyes_open_foam|mediapipe|huefte_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -1.4,
+    "sd": 1.2,
+    "mae": 1.5,
+    "rmse": 1.8,
+    "p95": 3.3
+   },
+   "gleichgewicht|eyes_open_foam|mediapipe|knie_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 4,
+    "sd": 1.2,
+    "mae": 4,
+    "rmse": 4.2,
+    "p95": 5.6
+   },
+   "gleichgewicht|eyes_open_foam|mediapipe|knie_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 7.8,
+    "sd": 1.3,
+    "mae": 7.8,
+    "rmse": 7.9,
+    "p95": 9.8
+   },
+   "gleichgewicht|eyes_open_foam|mediapipe|schulter_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -1.4,
+    "sd": 0.5,
+    "mae": 1.4,
+    "rmse": 1.5,
+    "p95": 2.1
+   },
+   "gleichgewicht|eyes_open_foam|mediapipe|schulter_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -1.1,
+    "sd": 0.4,
+    "mae": 1.1,
+    "rmse": 1.2,
+    "p95": 1.8
+   },
+   "gleichgewicht|eyes_open_foam|mediapipe|sprung_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 6.5,
+    "sd": 1,
+    "mae": 6.5,
+    "rmse": 6.6,
+    "p95": 8.4
+   },
+   "gleichgewicht|eyes_open_foam|mediapipe|sprung_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 5.6,
+    "sd": 1.3,
+    "mae": 5.6,
+    "rmse": 5.8,
+    "p95": 7.5
+   },
+   "gleichgewicht|eyes_open_foam|rtmpose|ellbogen_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 6,
+    "sd": 0.5,
+    "mae": 6,
+    "rmse": 6,
+    "p95": 6.8
+   },
+   "gleichgewicht|eyes_open_foam|rtmpose|ellbogen_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 11.8,
+    "sd": 1.7,
+    "mae": 11.8,
+    "rmse": 11.9,
+    "p95": 14.3
+   },
+   "gleichgewicht|eyes_open_foam|rtmpose|huefte_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -3.5,
+    "sd": 0.5,
+    "mae": 3.5,
+    "rmse": 3.6,
+    "p95": 4.3
+   },
+   "gleichgewicht|eyes_open_foam|rtmpose|huefte_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -1.5,
+    "sd": 1.6,
+    "mae": 1.8,
+    "rmse": 2.2,
+    "p95": 4
+   },
+   "gleichgewicht|eyes_open_foam|rtmpose|knie_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 4.8,
+    "sd": 1.1,
+    "mae": 4.8,
+    "rmse": 4.9,
+    "p95": 6.3
+   },
+   "gleichgewicht|eyes_open_foam|rtmpose|knie_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 7.2,
+    "sd": 0.7,
+    "mae": 7.2,
+    "rmse": 7.2,
+    "p95": 8.4
+   },
+   "gleichgewicht|eyes_open_foam|rtmpose|schulter_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -0.9,
+    "sd": 0.3,
+    "mae": 0.9,
+    "rmse": 1,
+    "p95": 1.5
+   },
+   "gleichgewicht|eyes_open_foam|rtmpose|schulter_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -1.5,
+    "sd": 0.5,
+    "mae": 1.5,
+    "rmse": 1.6,
+    "p95": 2.3
+   },
+   "gleichgewicht|eyes_open_foam|rtmpose|sprung_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 5.2,
+    "sd": 0.8,
+    "mae": 5.2,
+    "rmse": 5.2,
+    "p95": 6.4
+   },
+   "gleichgewicht|eyes_open_foam|rtmpose|sprung_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 2.3,
+    "sd": 1.4,
+    "mae": 2.3,
+    "rmse": 2.7,
+    "p95": 4.4
+   },
+   "gleichgewicht|eyes_open_foam|vitpose|ellbogen_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 3.9,
+    "sd": 1.2,
+    "mae": 3.9,
+    "rmse": 4.1,
+    "p95": 5.9
+   },
+   "gleichgewicht|eyes_open_foam|vitpose|ellbogen_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 4.6,
+    "sd": 1.4,
+    "mae": 4.6,
+    "rmse": 4.8,
+    "p95": 6.8
+   },
+   "gleichgewicht|eyes_open_foam|vitpose|huefte_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 0.2,
+    "sd": 1.1,
+    "mae": 1,
+    "rmse": 1.2,
+    "p95": 2.2
+   },
+   "gleichgewicht|eyes_open_foam|vitpose|huefte_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -3.4,
+    "sd": 2.2,
+    "mae": 3.5,
+    "rmse": 4,
+    "p95": 6.5
+   },
+   "gleichgewicht|eyes_open_foam|vitpose|knie_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 3.8,
+    "sd": 1.9,
+    "mae": 3.9,
+    "rmse": 4.3,
+    "p95": 6
+   },
+   "gleichgewicht|eyes_open_foam|vitpose|knie_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 8.3,
+    "sd": 3.4,
+    "mae": 8.3,
+    "rmse": 9,
+    "p95": 12.4
+   },
+   "gleichgewicht|eyes_open_foam|vitpose|schulter_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -0.9,
+    "sd": 0.7,
+    "mae": 0.9,
+    "rmse": 1.1,
+    "p95": 1.8
+   },
+   "gleichgewicht|eyes_open_foam|vitpose|schulter_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 0.9,
+    "sd": 0.3,
+    "mae": 0.9,
+    "rmse": 1,
+    "p95": 1.6
+   },
+   "gleichgewicht|eyes_open_foam|vitpose|sprung_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 10.1,
+    "sd": 2.1,
+    "mae": 10.1,
+    "rmse": 10.3,
+    "p95": 14.2
+   },
+   "gleichgewicht|eyes_open_foam|vitpose|sprung_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 2.9,
+    "sd": 1.8,
+    "mae": 2.9,
+    "rmse": 3.4,
+    "p95": 6.1
+   },
+   "gleichgewicht|eyes_open_solid|mediapipe|ellbogen_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 4.9,
+    "sd": 0.8,
+    "mae": 4.9,
+    "rmse": 4.9,
+    "p95": 6
+   },
+   "gleichgewicht|eyes_open_solid|mediapipe|ellbogen_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 8.4,
+    "sd": 1.9,
+    "mae": 8.4,
+    "rmse": 8.6,
+    "p95": 11
+   },
+   "gleichgewicht|eyes_open_solid|mediapipe|huefte_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -3.4,
+    "sd": 0.4,
+    "mae": 3.4,
+    "rmse": 3.4,
+    "p95": 3.9
+   },
+   "gleichgewicht|eyes_open_solid|mediapipe|huefte_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -2.3,
+    "sd": 0.3,
+    "mae": 2.3,
+    "rmse": 2.4,
+    "p95": 2.9
+   },
+   "gleichgewicht|eyes_open_solid|mediapipe|knie_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 3.8,
+    "sd": 1.1,
+    "mae": 3.8,
+    "rmse": 4,
+    "p95": 5.8
+   },
+   "gleichgewicht|eyes_open_solid|mediapipe|knie_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 7.6,
+    "sd": 0.5,
+    "mae": 7.6,
+    "rmse": 7.6,
+    "p95": 8.4
+   },
+   "gleichgewicht|eyes_open_solid|mediapipe|schulter_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -1.6,
+    "sd": 0.7,
+    "mae": 1.6,
+    "rmse": 1.7,
+    "p95": 2.5
+   },
+   "gleichgewicht|eyes_open_solid|mediapipe|schulter_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -1.8,
+    "sd": 0.8,
+    "mae": 1.8,
+    "rmse": 2,
+    "p95": 3.2
+   },
+   "gleichgewicht|eyes_open_solid|mediapipe|sprung_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 4,
+    "sd": 0.9,
+    "mae": 4,
+    "rmse": 4.1,
+    "p95": 5.5
+   },
+   "gleichgewicht|eyes_open_solid|mediapipe|sprung_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 6.6,
+    "sd": 0.6,
+    "mae": 6.6,
+    "rmse": 6.6,
+    "p95": 7.5
+   },
+   "gleichgewicht|eyes_open_solid|rtmpose|ellbogen_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 5.8,
+    "sd": 0.4,
+    "mae": 5.8,
+    "rmse": 5.8,
+    "p95": 6.5
+   },
+   "gleichgewicht|eyes_open_solid|rtmpose|ellbogen_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 9.2,
+    "sd": 1.8,
+    "mae": 9.2,
+    "rmse": 9.4,
+    "p95": 11.7
+   },
+   "gleichgewicht|eyes_open_solid|rtmpose|huefte_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -4.5,
+    "sd": 0.4,
+    "mae": 4.5,
+    "rmse": 4.5,
+    "p95": 5.2
+   },
+   "gleichgewicht|eyes_open_solid|rtmpose|huefte_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -2.4,
+    "sd": 0.5,
+    "mae": 2.4,
+    "rmse": 2.4,
+    "p95": 3.2
+   },
+   "gleichgewicht|eyes_open_solid|rtmpose|knie_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 5.1,
+    "sd": 1.5,
+    "mae": 5.1,
+    "rmse": 5.3,
+    "p95": 7.3
+   },
+   "gleichgewicht|eyes_open_solid|rtmpose|knie_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 7.5,
+    "sd": 0.6,
+    "mae": 7.5,
+    "rmse": 7.6,
+    "p95": 8.7
+   },
+   "gleichgewicht|eyes_open_solid|rtmpose|schulter_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -1.4,
+    "sd": 0.4,
+    "mae": 1.4,
+    "rmse": 1.5,
+    "p95": 2
+   },
+   "gleichgewicht|eyes_open_solid|rtmpose|schulter_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -2.8,
+    "sd": 0.4,
+    "mae": 2.8,
+    "rmse": 2.8,
+    "p95": 3.5
+   },
+   "gleichgewicht|eyes_open_solid|rtmpose|sprung_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 5.2,
+    "sd": 0.6,
+    "mae": 5.2,
+    "rmse": 5.2,
+    "p95": 6.1
+   },
+   "gleichgewicht|eyes_open_solid|rtmpose|sprung_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 2.5,
+    "sd": 0.6,
+    "mae": 2.5,
+    "rmse": 2.6,
+    "p95": 3.4
+   },
+   "gleichgewicht|eyes_open_solid|vitpose|ellbogen_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 4.5,
+    "sd": 0.6,
+    "mae": 4.5,
+    "rmse": 4.6,
+    "p95": 5.6
+   },
+   "gleichgewicht|eyes_open_solid|vitpose|ellbogen_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 5.5,
+    "sd": 1.3,
+    "mae": 5.5,
+    "rmse": 5.7,
+    "p95": 7.7
+   },
+   "gleichgewicht|eyes_open_solid|vitpose|huefte_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -1.4,
+    "sd": 0.8,
+    "mae": 1.4,
+    "rmse": 1.6,
+    "p95": 2.8
+   },
+   "gleichgewicht|eyes_open_solid|vitpose|huefte_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -4.6,
+    "sd": 1,
+    "mae": 4.6,
+    "rmse": 4.7,
+    "p95": 6.1
+   },
+   "gleichgewicht|eyes_open_solid|vitpose|knie_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 3.7,
+    "sd": 1.6,
+    "mae": 3.7,
+    "rmse": 4.1,
+    "p95": 6.3
+   },
+   "gleichgewicht|eyes_open_solid|vitpose|knie_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 8.5,
+    "sd": 1.4,
+    "mae": 8.5,
+    "rmse": 8.6,
+    "p95": 10.7
+   },
+   "gleichgewicht|eyes_open_solid|vitpose|schulter_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": -1.4,
+    "sd": 0.4,
+    "mae": 1.4,
+    "rmse": 1.4,
+    "p95": 2
+   },
+   "gleichgewicht|eyes_open_solid|vitpose|schulter_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 0.6,
+    "sd": 0.6,
+    "mae": 0.6,
+    "rmse": 0.8,
+    "p95": 1.4
+   },
+   "gleichgewicht|eyes_open_solid|vitpose|sprung_l": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 5.7,
+    "sd": 1,
+    "mae": 5.7,
+    "rmse": 5.8,
+    "p95": 7.5
+   },
+   "gleichgewicht|eyes_open_solid|vitpose|sprung_r": {
+    "n": 1068,
+    "personen": 1,
+    "bias": 0.1,
+    "sd": 1.6,
+    "mae": 1.5,
+    "rmse": 1.6,
+    "p95": 2.2
+   },
+   "laufband|speed_0_5|mediapipe|ellbogen_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 5.9,
+    "sd": 2.8,
+    "mae": 6,
+    "rmse": 6.5,
+    "p95": 10.6
+   },
+   "laufband|speed_0_5|mediapipe|ellbogen_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 11.1,
+    "sd": 4.7,
+    "mae": 11.1,
+    "rmse": 12.1,
+    "p95": 19.2
+   },
+   "laufband|speed_0_5|mediapipe|huefte_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": -1.7,
+    "sd": 2.5,
+    "mae": 2.5,
+    "rmse": 3,
+    "p95": 5.5
+   },
+   "laufband|speed_0_5|mediapipe|huefte_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0.4,
+    "sd": 3.8,
+    "mae": 3.2,
+    "rmse": 3.8,
+    "p95": 6.8
+   },
+   "laufband|speed_0_5|mediapipe|knie_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 4.4,
+    "sd": 3.2,
+    "mae": 4.6,
+    "rmse": 5.4,
+    "p95": 10.3
+   },
+   "laufband|speed_0_5|mediapipe|knie_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 6.4,
+    "sd": 3.1,
+    "mae": 6.4,
+    "rmse": 7.1,
+    "p95": 13.4
+   },
+   "laufband|speed_0_5|mediapipe|schulter_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": -0.3,
+    "sd": 1.4,
+    "mae": 1.1,
+    "rmse": 1.5,
+    "p95": 2.6
+   },
+   "laufband|speed_0_5|mediapipe|schulter_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0.3,
+    "sd": 1.4,
+    "mae": 1.1,
+    "rmse": 1.4,
+    "p95": 3
+   },
+   "laufband|speed_0_5|mediapipe|sprung_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 6.6,
+    "sd": 3.4,
+    "mae": 6.7,
+    "rmse": 7.5,
+    "p95": 11.6
+   },
+   "laufband|speed_0_5|mediapipe|sprung_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 4.1,
+    "sd": 3,
+    "mae": 4.4,
+    "rmse": 5.1,
+    "p95": 9.2
+   },
+   "laufband|speed_0_5|rtmpose|ellbogen_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 7.1,
+    "sd": 2,
+    "mae": 7.2,
+    "rmse": 7.4,
+    "p95": 9.9
+   },
+   "laufband|speed_0_5|rtmpose|ellbogen_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 10.3,
+    "sd": 3.1,
+    "mae": 10.4,
+    "rmse": 10.8,
+    "p95": 15.1
+   },
+   "laufband|speed_0_5|rtmpose|huefte_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": -0.1,
+    "sd": 3.7,
+    "mae": 3.3,
+    "rmse": 3.7,
+    "p95": 6.2
+   },
+   "laufband|speed_0_5|rtmpose|huefte_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": -0.1,
+    "sd": 5.6,
+    "mae": 4.9,
+    "rmse": 5.6,
+    "p95": 8.9
+   },
+   "laufband|speed_0_5|rtmpose|knie_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 4.6,
+    "sd": 2.1,
+    "mae": 4.7,
+    "rmse": 5.1,
+    "p95": 8
+   },
+   "laufband|speed_0_5|rtmpose|knie_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 7.3,
+    "sd": 2.7,
+    "mae": 7.3,
+    "rmse": 7.8,
+    "p95": 11.6
+   },
+   "laufband|speed_0_5|rtmpose|schulter_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": -0.2,
+    "sd": 1.7,
+    "mae": 1.3,
+    "rmse": 1.7,
+    "p95": 3
+   },
+   "laufband|speed_0_5|rtmpose|schulter_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0.3,
+    "sd": 1.1,
+    "mae": 0.8,
+    "rmse": 1.2,
+    "p95": 2.1
+   },
+   "laufband|speed_0_5|rtmpose|sprung_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 3.1,
+    "sd": 2.6,
+    "mae": 3.3,
+    "rmse": 4,
+    "p95": 6.9
+   },
+   "laufband|speed_0_5|rtmpose|sprung_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 1.5,
+    "sd": 2.2,
+    "mae": 2.1,
+    "rmse": 2.7,
+    "p95": 6
+   },
+   "laufband|speed_0_5|vitpose|ellbogen_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 5.7,
+    "sd": 1.6,
+    "mae": 5.7,
+    "rmse": 5.9,
+    "p95": 7.8
+   },
+   "laufband|speed_0_5|vitpose|ellbogen_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 6.3,
+    "sd": 3,
+    "mae": 6.4,
+    "rmse": 7,
+    "p95": 10.7
+   },
+   "laufband|speed_0_5|vitpose|huefte_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 3,
+    "sd": 4,
+    "mae": 4,
+    "rmse": 5,
+    "p95": 8.8
+   },
+   "laufband|speed_0_5|vitpose|huefte_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 1.9,
+    "sd": 6.9,
+    "mae": 6.4,
+    "rmse": 7.1,
+    "p95": 11.3
+   },
+   "laufband|speed_0_5|vitpose|knie_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 4.3,
+    "sd": 2.5,
+    "mae": 4.4,
+    "rmse": 5,
+    "p95": 8.3
+   },
+   "laufband|speed_0_5|vitpose|knie_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 8.9,
+    "sd": 2.6,
+    "mae": 8.9,
+    "rmse": 9.2,
+    "p95": 13.3
+   },
+   "laufband|speed_0_5|vitpose|schulter_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": -0.2,
+    "sd": 1.9,
+    "mae": 1.5,
+    "rmse": 1.9,
+    "p95": 3.4
+   },
+   "laufband|speed_0_5|vitpose|schulter_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0.8,
+    "sd": 0.8,
+    "mae": 0.9,
+    "rmse": 1.1,
+    "p95": 2.2
+   },
+   "laufband|speed_0_5|vitpose|sprung_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 5,
+    "sd": 3.9,
+    "mae": 5,
+    "rmse": 6.3,
+    "p95": 13.7
+   },
+   "laufband|speed_0_5|vitpose|sprung_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 1.1,
+    "sd": 3.4,
+    "mae": 2.7,
+    "rmse": 3.6,
+    "p95": 8.3
+   },
+   "laufband|speed_1_0|mediapipe|ellbogen_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 6.5,
+    "sd": 2.9,
+    "mae": 6.5,
+    "rmse": 7.1,
+    "p95": 11.4
+   },
+   "laufband|speed_1_0|mediapipe|ellbogen_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 11.4,
+    "sd": 4.7,
+    "mae": 11.5,
+    "rmse": 12.4,
+    "p95": 18.9
+   },
+   "laufband|speed_1_0|mediapipe|huefte_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": -1.7,
+    "sd": 2.1,
+    "mae": 2.2,
+    "rmse": 2.7,
+    "p95": 5
+   },
+   "laufband|speed_1_0|mediapipe|huefte_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0.8,
+    "sd": 3.4,
+    "mae": 2.9,
+    "rmse": 3.4,
+    "p95": 6.5
+   },
+   "laufband|speed_1_0|mediapipe|knie_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 5,
+    "sd": 4.1,
+    "mae": 5.4,
+    "rmse": 6.4,
+    "p95": 12.6
+   },
+   "laufband|speed_1_0|mediapipe|knie_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 7.1,
+    "sd": 3.9,
+    "mae": 7.1,
+    "rmse": 8.1,
+    "p95": 13.8
+   },
+   "laufband|speed_1_0|mediapipe|schulter_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0,
+    "sd": 1.1,
+    "mae": 0.9,
+    "rmse": 1.1,
+    "p95": 2.1
+   },
+   "laufband|speed_1_0|mediapipe|schulter_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0.8,
+    "sd": 2,
+    "mae": 1.4,
+    "rmse": 2.1,
+    "p95": 4.9
+   },
+   "laufband|speed_1_0|mediapipe|sprung_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 6,
+    "sd": 4.5,
+    "mae": 6.3,
+    "rmse": 7.5,
+    "p95": 13.3
+   },
+   "laufband|speed_1_0|mediapipe|sprung_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 3.3,
+    "sd": 4.2,
+    "mae": 4.4,
+    "rmse": 5.3,
+    "p95": 10
+   },
+   "laufband|speed_1_0|rtmpose|ellbogen_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 6.9,
+    "sd": 1.5,
+    "mae": 6.9,
+    "rmse": 7,
+    "p95": 9.3
+   },
+   "laufband|speed_1_0|rtmpose|ellbogen_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 10.3,
+    "sd": 3.4,
+    "mae": 10.4,
+    "rmse": 10.9,
+    "p95": 14.5
+   },
+   "laufband|speed_1_0|rtmpose|huefte_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0.5,
+    "sd": 3.4,
+    "mae": 3,
+    "rmse": 3.4,
+    "p95": 6.1
+   },
+   "laufband|speed_1_0|rtmpose|huefte_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0.8,
+    "sd": 5.5,
+    "mae": 5,
+    "rmse": 5.5,
+    "p95": 8.5
+   },
+   "laufband|speed_1_0|rtmpose|knie_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 5,
+    "sd": 2.4,
+    "mae": 5,
+    "rmse": 5.5,
+    "p95": 8.8
+   },
+   "laufband|speed_1_0|rtmpose|knie_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 8.2,
+    "sd": 2.8,
+    "mae": 8.3,
+    "rmse": 8.7,
+    "p95": 12.4
+   },
+   "laufband|speed_1_0|rtmpose|schulter_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": -0.1,
+    "sd": 1.6,
+    "mae": 1.4,
+    "rmse": 1.6,
+    "p95": 2.8
+   },
+   "laufband|speed_1_0|rtmpose|schulter_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0.4,
+    "sd": 1.8,
+    "mae": 1.4,
+    "rmse": 1.9,
+    "p95": 3.3
+   },
+   "laufband|speed_1_0|rtmpose|sprung_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 3.8,
+    "sd": 3.1,
+    "mae": 4.1,
+    "rmse": 4.9,
+    "p95": 9.5
+   },
+   "laufband|speed_1_0|rtmpose|sprung_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 1.8,
+    "sd": 2.9,
+    "mae": 2.6,
+    "rmse": 3.4,
+    "p95": 7.3
+   },
+   "laufband|speed_1_0|vitpose|ellbogen_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 5.6,
+    "sd": 1.5,
+    "mae": 5.6,
+    "rmse": 5.8,
+    "p95": 8.1
+   },
+   "laufband|speed_1_0|vitpose|ellbogen_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 8,
+    "sd": 3.1,
+    "mae": 8.1,
+    "rmse": 8.5,
+    "p95": 12.1
+   },
+   "laufband|speed_1_0|vitpose|huefte_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 2.6,
+    "sd": 3.4,
+    "mae": 3.5,
+    "rmse": 4.3,
+    "p95": 7.5
+   },
+   "laufband|speed_1_0|vitpose|huefte_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 2.8,
+    "sd": 6.4,
+    "mae": 6.5,
+    "rmse": 7,
+    "p95": 10.2
+   },
+   "laufband|speed_1_0|vitpose|knie_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 4.9,
+    "sd": 2.5,
+    "mae": 5,
+    "rmse": 5.5,
+    "p95": 8.7
+   },
+   "laufband|speed_1_0|vitpose|knie_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 8.9,
+    "sd": 2.4,
+    "mae": 8.9,
+    "rmse": 9.3,
+    "p95": 12.5
+   },
+   "laufband|speed_1_0|vitpose|schulter_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": -0.4,
+    "sd": 1.6,
+    "mae": 1.5,
+    "rmse": 1.6,
+    "p95": 2.6
+   },
+   "laufband|speed_1_0|vitpose|schulter_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 1,
+    "sd": 1.4,
+    "mae": 1.1,
+    "rmse": 1.7,
+    "p95": 3.7
+   },
+   "laufband|speed_1_0|vitpose|sprung_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 5.7,
+    "sd": 4.6,
+    "mae": 6,
+    "rmse": 7.4,
+    "p95": 15.7
+   },
+   "laufband|speed_1_0|vitpose|sprung_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 1.3,
+    "sd": 4,
+    "mae": 3.2,
+    "rmse": 4.2,
+    "p95": 9.3
+   },
+   "laufband|speed_1_5|mediapipe|ellbogen_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 5.9,
+    "sd": 3.4,
+    "mae": 6,
+    "rmse": 6.8,
+    "p95": 11.6
+   },
+   "laufband|speed_1_5|mediapipe|ellbogen_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 11.4,
+    "sd": 4.2,
+    "mae": 11.4,
+    "rmse": 12.1,
+    "p95": 18.8
+   },
+   "laufband|speed_1_5|mediapipe|huefte_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": -1.1,
+    "sd": 2.3,
+    "mae": 2.1,
+    "rmse": 2.6,
+    "p95": 4.8
+   },
+   "laufband|speed_1_5|mediapipe|huefte_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 1.6,
+    "sd": 3.9,
+    "mae": 3.5,
+    "rmse": 4.3,
+    "p95": 7.7
+   },
+   "laufband|speed_1_5|mediapipe|knie_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 5.1,
+    "sd": 4.5,
+    "mae": 5.4,
+    "rmse": 6.8,
+    "p95": 14.1
+   },
+   "laufband|speed_1_5|mediapipe|knie_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 7.5,
+    "sd": 4,
+    "mae": 7.5,
+    "rmse": 8.5,
+    "p95": 14.7
+   },
+   "laufband|speed_1_5|mediapipe|schulter_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0.4,
+    "sd": 1.3,
+    "mae": 1,
+    "rmse": 1.3,
+    "p95": 2.7
+   },
+   "laufband|speed_1_5|mediapipe|schulter_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0.8,
+    "sd": 2.3,
+    "mae": 1.7,
+    "rmse": 2.5,
+    "p95": 4.7
+   },
+   "laufband|speed_1_5|mediapipe|sprung_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 4.8,
+    "sd": 4.5,
+    "mae": 5.4,
+    "rmse": 6.6,
+    "p95": 12
+   },
+   "laufband|speed_1_5|mediapipe|sprung_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 2.8,
+    "sd": 4.2,
+    "mae": 4.3,
+    "rmse": 5,
+    "p95": 8.5
+   },
+   "laufband|speed_1_5|rtmpose|ellbogen_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 5.9,
+    "sd": 1.9,
+    "mae": 5.9,
+    "rmse": 6.2,
+    "p95": 8.6
+   },
+   "laufband|speed_1_5|rtmpose|ellbogen_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 9.8,
+    "sd": 2.8,
+    "mae": 9.8,
+    "rmse": 10.2,
+    "p95": 13.9
+   },
+   "laufband|speed_1_5|rtmpose|huefte_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0.7,
+    "sd": 3.5,
+    "mae": 2.8,
+    "rmse": 3.5,
+    "p95": 7.3
+   },
+   "laufband|speed_1_5|rtmpose|huefte_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 1.7,
+    "sd": 5.4,
+    "mae": 5.1,
+    "rmse": 5.7,
+    "p95": 9.6
+   },
+   "laufband|speed_1_5|rtmpose|knie_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 4.8,
+    "sd": 2.7,
+    "mae": 5,
+    "rmse": 5.5,
+    "p95": 8.8
+   },
+   "laufband|speed_1_5|rtmpose|knie_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 7.9,
+    "sd": 2.8,
+    "mae": 8,
+    "rmse": 8.4,
+    "p95": 12.2
+   },
+   "laufband|speed_1_5|rtmpose|schulter_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0.2,
+    "sd": 1.6,
+    "mae": 1.4,
+    "rmse": 1.6,
+    "p95": 3
+   },
+   "laufband|speed_1_5|rtmpose|schulter_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0.4,
+    "sd": 2.4,
+    "mae": 1.7,
+    "rmse": 2.4,
+    "p95": 3.6
+   },
+   "laufband|speed_1_5|rtmpose|sprung_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 3.5,
+    "sd": 3.2,
+    "mae": 4.1,
+    "rmse": 4.7,
+    "p95": 8.3
+   },
+   "laufband|speed_1_5|rtmpose|sprung_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 1.4,
+    "sd": 3,
+    "mae": 2.5,
+    "rmse": 3.2,
+    "p95": 7.3
+   },
+   "laufband|speed_1_5|vitpose|ellbogen_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 5.5,
+    "sd": 1.9,
+    "mae": 5.5,
+    "rmse": 5.8,
+    "p95": 8.3
+   },
+   "laufband|speed_1_5|vitpose|ellbogen_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 7.7,
+    "sd": 2.6,
+    "mae": 7.7,
+    "rmse": 8.1,
+    "p95": 11.4
+   },
+   "laufband|speed_1_5|vitpose|huefte_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 2.4,
+    "sd": 3.3,
+    "mae": 3.1,
+    "rmse": 4,
+    "p95": 7.5
+   },
+   "laufband|speed_1_5|vitpose|huefte_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 3.9,
+    "sd": 6.5,
+    "mae": 6.8,
+    "rmse": 7.6,
+    "p95": 12.2
+   },
+   "laufband|speed_1_5|vitpose|knie_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 4.9,
+    "sd": 2.9,
+    "mae": 5.1,
+    "rmse": 5.7,
+    "p95": 8.9
+   },
+   "laufband|speed_1_5|vitpose|knie_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 9,
+    "sd": 2.7,
+    "mae": 9,
+    "rmse": 9.4,
+    "p95": 12.6
+   },
+   "laufband|speed_1_5|vitpose|schulter_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": -0.3,
+    "sd": 1.5,
+    "mae": 1.4,
+    "rmse": 1.5,
+    "p95": 2.4
+   },
+   "laufband|speed_1_5|vitpose|schulter_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 1,
+    "sd": 1.7,
+    "mae": 1.1,
+    "rmse": 1.9,
+    "p95": 2.7
+   },
+   "laufband|speed_1_5|vitpose|sprung_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 6,
+    "sd": 5.3,
+    "mae": 6.7,
+    "rmse": 8,
+    "p95": 15.3
+   },
+   "laufband|speed_1_5|vitpose|sprung_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 1.8,
+    "sd": 4.5,
+    "mae": 3.5,
+    "rmse": 4.9,
+    "p95": 11.5
+   },
+   "laufband|speed_2_0|mediapipe|ellbogen_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 4.4,
+    "sd": 4.5,
+    "mae": 5.2,
+    "rmse": 6.4,
+    "p95": 11.4
+   },
+   "laufband|speed_2_0|mediapipe|ellbogen_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 9,
+    "sd": 5.1,
+    "mae": 9.2,
+    "rmse": 10.3,
+    "p95": 16.2
+   },
+   "laufband|speed_2_0|mediapipe|huefte_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": -0.9,
+    "sd": 2.4,
+    "mae": 2.1,
+    "rmse": 2.5,
+    "p95": 4.8
+   },
+   "laufband|speed_2_0|mediapipe|huefte_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 1.7,
+    "sd": 4.2,
+    "mae": 3.8,
+    "rmse": 4.5,
+    "p95": 8.8
+   },
+   "laufband|speed_2_0|mediapipe|knie_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 4.9,
+    "sd": 5.4,
+    "mae": 5.7,
+    "rmse": 7.3,
+    "p95": 14.1
+   },
+   "laufband|speed_2_0|mediapipe|knie_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 7.8,
+    "sd": 5.2,
+    "mae": 8,
+    "rmse": 9.4,
+    "p95": 18.1
+   },
+   "laufband|speed_2_0|mediapipe|schulter_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0.9,
+    "sd": 1.8,
+    "mae": 1.5,
+    "rmse": 2,
+    "p95": 3.9
+   },
+   "laufband|speed_2_0|mediapipe|schulter_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0.5,
+    "sd": 2.6,
+    "mae": 1.8,
+    "rmse": 2.6,
+    "p95": 4.6
+   },
+   "laufband|speed_2_0|mediapipe|sprung_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 5.2,
+    "sd": 4.1,
+    "mae": 5.5,
+    "rmse": 6.6,
+    "p95": 11.9
+   },
+   "laufband|speed_2_0|mediapipe|sprung_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 2.6,
+    "sd": 4.6,
+    "mae": 4.5,
+    "rmse": 5.3,
+    "p95": 9.3
+   },
+   "laufband|speed_2_0|rtmpose|ellbogen_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 4.7,
+    "sd": 2.8,
+    "mae": 4.8,
+    "rmse": 5.4,
+    "p95": 9.1
+   },
+   "laufband|speed_2_0|rtmpose|ellbogen_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 7.7,
+    "sd": 3.2,
+    "mae": 7.7,
+    "rmse": 8.3,
+    "p95": 12.4
+   },
+   "laufband|speed_2_0|rtmpose|huefte_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": -0.4,
+    "sd": 2.8,
+    "mae": 2.3,
+    "rmse": 2.8,
+    "p95": 5.5
+   },
+   "laufband|speed_2_0|rtmpose|huefte_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 1.3,
+    "sd": 4.8,
+    "mae": 4.1,
+    "rmse": 4.9,
+    "p95": 9.4
+   },
+   "laufband|speed_2_0|rtmpose|knie_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 4.1,
+    "sd": 3.6,
+    "mae": 4.6,
+    "rmse": 5.5,
+    "p95": 9.4
+   },
+   "laufband|speed_2_0|rtmpose|knie_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 7.2,
+    "sd": 3.8,
+    "mae": 7.4,
+    "rmse": 8.1,
+    "p95": 12.5
+   },
+   "laufband|speed_2_0|rtmpose|schulter_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0.7,
+    "sd": 1.6,
+    "mae": 1.4,
+    "rmse": 1.7,
+    "p95": 3.6
+   },
+   "laufband|speed_2_0|rtmpose|schulter_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0.4,
+    "sd": 2.6,
+    "mae": 1.8,
+    "rmse": 2.6,
+    "p95": 4.3
+   },
+   "laufband|speed_2_0|rtmpose|sprung_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 3.6,
+    "sd": 4,
+    "mae": 4.6,
+    "rmse": 5.3,
+    "p95": 9.2
+   },
+   "laufband|speed_2_0|rtmpose|sprung_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 1.3,
+    "sd": 4,
+    "mae": 3,
+    "rmse": 4.2,
+    "p95": 8.5
+   },
+   "laufband|speed_2_0|vitpose|ellbogen_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 4.4,
+    "sd": 2.8,
+    "mae": 4.6,
+    "rmse": 5.2,
+    "p95": 8.8
+   },
+   "laufband|speed_2_0|vitpose|ellbogen_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 6,
+    "sd": 4.2,
+    "mae": 6.4,
+    "rmse": 7.3,
+    "p95": 11.9
+   },
+   "laufband|speed_2_0|vitpose|huefte_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 1.4,
+    "sd": 2.6,
+    "mae": 2.2,
+    "rmse": 2.9,
+    "p95": 6.5
+   },
+   "laufband|speed_2_0|vitpose|huefte_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 3.7,
+    "sd": 6.3,
+    "mae": 6.5,
+    "rmse": 7.3,
+    "p95": 11.9
+   },
+   "laufband|speed_2_0|vitpose|knie_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 4.3,
+    "sd": 3.6,
+    "mae": 4.8,
+    "rmse": 5.6,
+    "p95": 9.8
+   },
+   "laufband|speed_2_0|vitpose|knie_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 8.6,
+    "sd": 3.7,
+    "mae": 8.7,
+    "rmse": 9.4,
+    "p95": 14.3
+   },
+   "laufband|speed_2_0|vitpose|schulter_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": -0.1,
+    "sd": 1.4,
+    "mae": 1.1,
+    "rmse": 1.4,
+    "p95": 2.5
+   },
+   "laufband|speed_2_0|vitpose|schulter_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0.9,
+    "sd": 1.8,
+    "mae": 1.3,
+    "rmse": 2,
+    "p95": 3.3
+   },
+   "laufband|speed_2_0|vitpose|sprung_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 5.8,
+    "sd": 6.2,
+    "mae": 7.2,
+    "rmse": 8.5,
+    "p95": 16.1
+   },
+   "laufband|speed_2_0|vitpose|sprung_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 2.2,
+    "sd": 5.6,
+    "mae": 4.5,
+    "rmse": 6,
+    "p95": 13.3
+   },
+   "laufband|speed_2_5|mediapipe|ellbogen_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 1,
+    "sd": 5,
+    "mae": 3.9,
+    "rmse": 5.1,
+    "p95": 10.2
+   },
+   "laufband|speed_2_5|mediapipe|ellbogen_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 4.1,
+    "sd": 6.5,
+    "mae": 5.7,
+    "rmse": 7.7,
+    "p95": 16.6
+   },
+   "laufband|speed_2_5|mediapipe|huefte_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0.4,
+    "sd": 3.9,
+    "mae": 3.3,
+    "rmse": 4,
+    "p95": 7.1
+   },
+   "laufband|speed_2_5|mediapipe|huefte_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 2.8,
+    "sd": 4.4,
+    "mae": 4.5,
+    "rmse": 5.2,
+    "p95": 9.5
+   },
+   "laufband|speed_2_5|mediapipe|knie_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 4.7,
+    "sd": 6.8,
+    "mae": 6.4,
+    "rmse": 8.3,
+    "p95": 16.2
+   },
+   "laufband|speed_2_5|mediapipe|knie_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 6.4,
+    "sd": 6.7,
+    "mae": 7.4,
+    "rmse": 9.3,
+    "p95": 17.4
+   },
+   "laufband|speed_2_5|mediapipe|schulter_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0.9,
+    "sd": 2,
+    "mae": 1.7,
+    "rmse": 2.2,
+    "p95": 4.5
+   },
+   "laufband|speed_2_5|mediapipe|schulter_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0.6,
+    "sd": 3,
+    "mae": 2.4,
+    "rmse": 3,
+    "p95": 6.2
+   },
+   "laufband|speed_2_5|mediapipe|sprung_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 4.9,
+    "sd": 6.3,
+    "mae": 5.9,
+    "rmse": 8,
+    "p95": 17.4
+   },
+   "laufband|speed_2_5|mediapipe|sprung_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 1,
+    "sd": 7.8,
+    "mae": 6.3,
+    "rmse": 7.8,
+    "p95": 15.1
+   },
+   "laufband|speed_2_5|rtmpose|ellbogen_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0.8,
+    "sd": 3.2,
+    "mae": 2.6,
+    "rmse": 3.3,
+    "p95": 6.6
+   },
+   "laufband|speed_2_5|rtmpose|ellbogen_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 4,
+    "sd": 4.6,
+    "mae": 4.9,
+    "rmse": 6.1,
+    "p95": 11.5
+   },
+   "laufband|speed_2_5|rtmpose|huefte_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": -1.1,
+    "sd": 3.7,
+    "mae": 3.1,
+    "rmse": 3.8,
+    "p95": 7.1
+   },
+   "laufband|speed_2_5|rtmpose|huefte_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 2,
+    "sd": 6.3,
+    "mae": 5.5,
+    "rmse": 6.6,
+    "p95": 12.4
+   },
+   "laufband|speed_2_5|rtmpose|knie_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 3.7,
+    "sd": 4.4,
+    "mae": 4.6,
+    "rmse": 5.8,
+    "p95": 11.6
+   },
+   "laufband|speed_2_5|rtmpose|knie_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 5.7,
+    "sd": 5.9,
+    "mae": 6.6,
+    "rmse": 8.2,
+    "p95": 15.9
+   },
+   "laufband|speed_2_5|rtmpose|schulter_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 1.8,
+    "sd": 1.4,
+    "mae": 1.9,
+    "rmse": 2.3,
+    "p95": 4.3
+   },
+   "laufband|speed_2_5|rtmpose|schulter_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 0.7,
+    "sd": 2.2,
+    "mae": 1.8,
+    "rmse": 2.3,
+    "p95": 4.9
+   },
+   "laufband|speed_2_5|rtmpose|sprung_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 5,
+    "sd": 4.8,
+    "mae": 5.5,
+    "rmse": 6.9,
+    "p95": 12.4
+   },
+   "laufband|speed_2_5|rtmpose|sprung_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 2,
+    "sd": 3.7,
+    "mae": 3.2,
+    "rmse": 4.3,
+    "p95": 8.7
+   },
+   "laufband|speed_2_5|vitpose|ellbogen_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": -0.4,
+    "sd": 3.5,
+    "mae": 2.9,
+    "rmse": 3.6,
+    "p95": 6.6
+   },
+   "laufband|speed_2_5|vitpose|ellbogen_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 4.2,
+    "sd": 4.9,
+    "mae": 5.1,
+    "rmse": 6.4,
+    "p95": 12.6
+   },
+   "laufband|speed_2_5|vitpose|huefte_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 1.2,
+    "sd": 3,
+    "mae": 2.5,
+    "rmse": 3.2,
+    "p95": 6.5
+   },
+   "laufband|speed_2_5|vitpose|huefte_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 5.5,
+    "sd": 5.9,
+    "mae": 6.9,
+    "rmse": 8.1,
+    "p95": 13.5
+   },
+   "laufband|speed_2_5|vitpose|knie_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 4.7,
+    "sd": 4,
+    "mae": 5.2,
+    "rmse": 6.1,
+    "p95": 11.8
+   },
+   "laufband|speed_2_5|vitpose|knie_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 8.1,
+    "sd": 5.2,
+    "mae": 8.4,
+    "rmse": 9.6,
+    "p95": 16.8
+   },
+   "laufband|speed_2_5|vitpose|schulter_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 1.5,
+    "sd": 1.5,
+    "mae": 1.7,
+    "rmse": 2.1,
+    "p95": 3.9
+   },
+   "laufband|speed_2_5|vitpose|schulter_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 2,
+    "sd": 2,
+    "mae": 2.2,
+    "rmse": 2.8,
+    "p95": 5.8
+   },
+   "laufband|speed_2_5|vitpose|sprung_l": {
+    "n": 400,
+    "personen": 1,
+    "bias": 7.7,
+    "sd": 5.8,
+    "mae": 7.9,
+    "rmse": 9.7,
+    "p95": 18.6
+   },
+   "laufband|speed_2_5|vitpose|sprung_r": {
+    "n": 400,
+    "personen": 1,
+    "bias": 3.3,
+    "sd": 4.7,
+    "mae": 4.4,
+    "rmse": 5.7,
+    "p95": 12.4
+   }
+  },
+  "bildPunktProzentRumpf": {
+   "gleichgewicht|front|mediapipe": {
+    "n": 81168,
+    "personen": 1,
+    "bias": 5.3,
+    "sd": 3.5,
+    "mae": 5.3,
+    "rmse": 6.3,
+    "p95": 11.8
+   },
+   "gleichgewicht|front|qualisys_verrauscht": {
+    "n": 81168,
+    "personen": 1,
+    "bias": 3.2,
+    "sd": 1.7,
+    "mae": 3.2,
+    "rmse": 3.6,
+    "p95": 6.3
+   },
+   "gleichgewicht|front|rtmpose": {
+    "n": 81168,
+    "personen": 1,
+    "bias": 4.7,
+    "sd": 3.3,
+    "mae": 4.7,
+    "rmse": 5.8,
+    "p95": 11
+   },
+   "gleichgewicht|front|vitpose": {
+    "n": 81168,
+    "personen": 1,
+    "bias": 4.9,
+    "sd": 1.6,
+    "mae": 4.9,
+    "rmse": 5.2,
+    "p95": 7.5
+   },
+   "gleichgewicht|seite_rechts|mediapipe": {
+    "n": 81168,
+    "personen": 1,
+    "bias": 6.8,
+    "sd": 4.8,
+    "mae": 6.8,
+    "rmse": 8.3,
+    "p95": 17.2
+   },
+   "gleichgewicht|seite_rechts|qualisys_verrauscht": {
+    "n": 81168,
+    "personen": 1,
+    "bias": 3.2,
+    "sd": 1.7,
+    "mae": 3.2,
+    "rmse": 3.6,
+    "p95": 6.3
+   },
+   "gleichgewicht|seite_rechts|rtmpose": {
+    "n": 81168,
+    "personen": 1,
+    "bias": 6.3,
+    "sd": 4,
+    "mae": 6.3,
+    "rmse": 7.4,
+    "p95": 14.5
+   },
+   "gleichgewicht|seite_rechts|vitpose": {
+    "n": 81168,
+    "personen": 1,
+    "bias": 5.5,
+    "sd": 2.7,
+    "mae": 5.5,
+    "rmse": 6.1,
+    "p95": 9.9
+   },
+   "laufband|front|mediapipe": {
+    "n": 38000,
+    "personen": 1,
+    "bias": 6,
+    "sd": 4.1,
+    "mae": 6,
+    "rmse": 7.3,
+    "p95": 14.5
+   },
+   "laufband|front|qualisys_verrauscht": {
+    "n": 38000,
+    "personen": 1,
+    "bias": 3.2,
+    "sd": 1.7,
+    "mae": 3.2,
+    "rmse": 3.6,
+    "p95": 6.2
+   },
+   "laufband|front|rtmpose": {
+    "n": 38000,
+    "personen": 1,
+    "bias": 5.3,
+    "sd": 4.2,
+    "mae": 5.3,
+    "rmse": 6.7,
+    "p95": 14.4
+   },
+   "laufband|front|vitpose": {
+    "n": 38000,
+    "personen": 1,
+    "bias": 5.2,
+    "sd": 2.8,
+    "mae": 5.2,
+    "rmse": 5.9,
+    "p95": 10.8
+   },
+   "laufband|seite_rechts|mediapipe": {
+    "n": 38000,
+    "personen": 1,
+    "bias": 8.2,
+    "sd": 5.4,
+    "mae": 8.2,
+    "rmse": 9.9,
+    "p95": 18.4
+   },
+   "laufband|seite_rechts|qualisys_verrauscht": {
+    "n": 38000,
+    "personen": 1,
+    "bias": 3.2,
+    "sd": 1.7,
+    "mae": 3.2,
+    "rmse": 3.6,
+    "p95": 6.3
+   },
+   "laufband|seite_rechts|rtmpose": {
+    "n": 38000,
+    "personen": 1,
+    "bias": 6.7,
+    "sd": 4.6,
+    "mae": 6.7,
+    "rmse": 8.1,
+    "p95": 15.8
+   },
+   "laufband|seite_rechts|vitpose": {
+    "n": 38000,
+    "personen": 1,
+    "bias": 6.5,
+    "sd": 3.9,
+    "mae": 6.5,
+    "rmse": 7.6,
+    "p95": 13.3
+   }
+  },
+  "bildWinkelGrad": {
+   "gleichgewicht|front|ellbogen_l|mediapipe": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 4.4,
+    "sd": 0.9,
+    "mae": 4.4,
+    "rmse": 4.4,
+    "p95": 5.6
+   },
+   "gleichgewicht|front|ellbogen_l|qualisys_verrauscht": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 0,
+    "sd": 6,
+    "mae": 4.9,
+    "rmse": 6,
+    "p95": 11.4
+   },
+   "gleichgewicht|front|ellbogen_l|rtmpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 3.9,
+    "sd": 0.6,
+    "mae": 3.9,
+    "rmse": 3.9,
+    "p95": 4.8
+   },
+   "gleichgewicht|front|ellbogen_l|vitpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 2,
+    "sd": 0.5,
+    "mae": 2,
+    "rmse": 2,
+    "p95": 2.8
+   },
+   "gleichgewicht|front|ellbogen_r|mediapipe": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 2.2,
+    "sd": 0.9,
+    "mae": 2.2,
+    "rmse": 2.3,
+    "p95": 3.5
+   },
+   "gleichgewicht|front|ellbogen_r|qualisys_verrauscht": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -0.4,
+    "sd": 5.8,
+    "mae": 4.6,
+    "rmse": 5.8,
+    "p95": 11.1
+   },
+   "gleichgewicht|front|ellbogen_r|rtmpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 3.4,
+    "sd": 0.9,
+    "mae": 3.4,
+    "rmse": 3.5,
+    "p95": 4.7
+   },
+   "gleichgewicht|front|ellbogen_r|vitpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 0.7,
+    "sd": 0.9,
+    "mae": 0.9,
+    "rmse": 1.1,
+    "p95": 2.1
+   },
+   "gleichgewicht|front|huefte_l|mediapipe": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -3.7,
+    "sd": 0.5,
+    "mae": 3.7,
+    "rmse": 3.7,
+    "p95": 4.5
+   },
+   "gleichgewicht|front|huefte_l|qualisys_verrauscht": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -0.1,
+    "sd": 3.5,
+    "mae": 2.8,
+    "rmse": 3.5,
+    "p95": 6.3
+   },
+   "gleichgewicht|front|huefte_l|rtmpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -4.2,
+    "sd": 0.4,
+    "mae": 4.2,
+    "rmse": 4.2,
+    "p95": 4.9
+   },
+   "gleichgewicht|front|huefte_l|vitpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 0.2,
+    "sd": 0.6,
+    "mae": 0.5,
+    "rmse": 0.6,
+    "p95": 1.2
+   },
+   "gleichgewicht|front|huefte_r|mediapipe": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -2.6,
+    "sd": 0.5,
+    "mae": 2.6,
+    "rmse": 2.6,
+    "p95": 3.3
+   },
+   "gleichgewicht|front|huefte_r|qualisys_verrauscht": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -0.8,
+    "sd": 2.9,
+    "mae": 2.4,
+    "rmse": 3,
+    "p95": 6.3
+   },
+   "gleichgewicht|front|huefte_r|rtmpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -2.3,
+    "sd": 0.5,
+    "mae": 2.3,
+    "rmse": 2.4,
+    "p95": 3.1
+   },
+   "gleichgewicht|front|huefte_r|vitpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -1.9,
+    "sd": 0.5,
+    "mae": 1.9,
+    "rmse": 2,
+    "p95": 2.7
+   },
+   "gleichgewicht|front|knie_l|mediapipe": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 1,
+    "sd": 0.6,
+    "mae": 1,
+    "rmse": 1.1,
+    "p95": 1.9
+   },
+   "gleichgewicht|front|knie_l|qualisys_verrauscht": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -1.6,
+    "sd": 2.8,
+    "mae": 2.3,
+    "rmse": 3.2,
+    "p95": 6.8
+   },
+   "gleichgewicht|front|knie_l|rtmpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 1.6,
+    "sd": 0.4,
+    "mae": 1.6,
+    "rmse": 1.6,
+    "p95": 2.2
+   },
+   "gleichgewicht|front|knie_l|vitpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -0.2,
+    "sd": 0.4,
+    "mae": 0.3,
+    "rmse": 0.4,
+    "p95": 0.8
+   },
+   "gleichgewicht|front|knie_r|mediapipe": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 0.5,
+    "sd": 0.5,
+    "mae": 0.6,
+    "rmse": 0.7,
+    "p95": 1.2
+   },
+   "gleichgewicht|front|knie_r|qualisys_verrauscht": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -2.5,
+    "sd": 2.6,
+    "mae": 2.7,
+    "rmse": 3.6,
+    "p95": 7.4
+   },
+   "gleichgewicht|front|knie_r|rtmpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 0.2,
+    "sd": 0.3,
+    "mae": 0.3,
+    "rmse": 0.4,
+    "p95": 0.7
+   },
+   "gleichgewicht|front|knie_r|vitpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 0.7,
+    "sd": 0.4,
+    "mae": 0.7,
+    "rmse": 0.8,
+    "p95": 1.3
+   },
+   "gleichgewicht|front|schulter_l|mediapipe": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -1.2,
+    "sd": 0.5,
+    "mae": 1.2,
+    "rmse": 1.3,
+    "p95": 1.9
+   },
+   "gleichgewicht|front|schulter_l|qualisys_verrauscht": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -0.1,
+    "sd": 2.8,
+    "mae": 2.3,
+    "rmse": 2.8,
+    "p95": 5.4
+   },
+   "gleichgewicht|front|schulter_l|rtmpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -0.7,
+    "sd": 0.4,
+    "mae": 0.7,
+    "rmse": 0.8,
+    "p95": 1.4
+   },
+   "gleichgewicht|front|schulter_l|vitpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -1,
+    "sd": 0.5,
+    "mae": 1.1,
+    "rmse": 1.1,
+    "p95": 1.7
+   },
+   "gleichgewicht|front|schulter_r|mediapipe": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -0.6,
+    "sd": 0.7,
+    "mae": 0.7,
+    "rmse": 0.9,
+    "p95": 1.7
+   },
+   "gleichgewicht|front|schulter_r|qualisys_verrauscht": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -0.1,
+    "sd": 2.8,
+    "mae": 2.2,
+    "rmse": 2.8,
+    "p95": 5.4
+   },
+   "gleichgewicht|front|schulter_r|rtmpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -1.3,
+    "sd": 0.4,
+    "mae": 1.3,
+    "rmse": 1.3,
+    "p95": 2.1
+   },
+   "gleichgewicht|front|schulter_r|vitpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 0.5,
+    "sd": 0.4,
+    "mae": 0.6,
+    "rmse": 0.6,
+    "p95": 1
+   },
+   "gleichgewicht|front|sprung_l|mediapipe": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -9.2,
+    "sd": 8.2,
+    "mae": 10.5,
+    "rmse": 12.3,
+    "p95": 19.4
+   },
+   "gleichgewicht|front|sprung_l|qualisys_verrauscht": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -5.2,
+    "sd": 6.3,
+    "mae": 6,
+    "rmse": 8.1,
+    "p95": 17
+   },
+   "gleichgewicht|front|sprung_l|rtmpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -4.6,
+    "sd": 4.2,
+    "mae": 6,
+    "rmse": 6.3,
+    "p95": 8.8
+   },
+   "gleichgewicht|front|sprung_l|vitpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -3.7,
+    "sd": 3.3,
+    "mae": 4.7,
+    "rmse": 5,
+    "p95": 7.4
+   },
+   "gleichgewicht|front|sprung_r|mediapipe": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -7.4,
+    "sd": 4.5,
+    "mae": 7.4,
+    "rmse": 8.7,
+    "p95": 16.1
+   },
+   "gleichgewicht|front|sprung_r|qualisys_verrauscht": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -1.4,
+    "sd": 7.5,
+    "mae": 6,
+    "rmse": 7.6,
+    "p95": 15
+   },
+   "gleichgewicht|front|sprung_r|rtmpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -9.1,
+    "sd": 2,
+    "mae": 9.1,
+    "rmse": 9.3,
+    "p95": 12
+   },
+   "gleichgewicht|front|sprung_r|vitpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -7.3,
+    "sd": 3.1,
+    "mae": 7.3,
+    "rmse": 7.9,
+    "p95": 14.5
+   },
+   "gleichgewicht|seite_rechts|ellbogen_l|mediapipe": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 4.1,
+    "sd": 1.4,
+    "mae": 4.1,
+    "rmse": 4.4,
+    "p95": 6.6
+   },
+   "gleichgewicht|seite_rechts|ellbogen_l|qualisys_verrauscht": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 0,
+    "sd": 6.4,
+    "mae": 5.1,
+    "rmse": 6.4,
+    "p95": 12.8
+   },
+   "gleichgewicht|seite_rechts|ellbogen_l|rtmpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 4.6,
+    "sd": 0.7,
+    "mae": 4.6,
+    "rmse": 4.7,
+    "p95": 6.1
+   },
+   "gleichgewicht|seite_rechts|ellbogen_l|vitpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 4,
+    "sd": 0.9,
+    "mae": 4,
+    "rmse": 4.1,
+    "p95": 5.3
+   },
+   "gleichgewicht|seite_rechts|ellbogen_r|mediapipe": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 9.8,
+    "sd": 2.2,
+    "mae": 9.8,
+    "rmse": 10,
+    "p95": 13.2
+   },
+   "gleichgewicht|seite_rechts|ellbogen_r|qualisys_verrauscht": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 0,
+    "sd": 5.3,
+    "mae": 4.2,
+    "rmse": 5.3,
+    "p95": 10.3
+   },
+   "gleichgewicht|seite_rechts|ellbogen_r|rtmpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 9.9,
+    "sd": 1.9,
+    "mae": 9.9,
+    "rmse": 10.1,
+    "p95": 12.8
+   },
+   "gleichgewicht|seite_rechts|ellbogen_r|vitpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 6,
+    "sd": 1.5,
+    "mae": 6,
+    "rmse": 6.2,
+    "p95": 8.4
+   },
+   "gleichgewicht|seite_rechts|huefte_l|mediapipe": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 0.6,
+    "sd": 1,
+    "mae": 0.9,
+    "rmse": 1.2,
+    "p95": 2.4
+   },
+   "gleichgewicht|seite_rechts|huefte_l|qualisys_verrauscht": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -1.8,
+    "sd": 2.9,
+    "mae": 2.6,
+    "rmse": 3.4,
+    "p95": 7.1
+   },
+   "gleichgewicht|seite_rechts|huefte_l|rtmpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -0.1,
+    "sd": 1.1,
+    "mae": 0.9,
+    "rmse": 1.1,
+    "p95": 2.1
+   },
+   "gleichgewicht|seite_rechts|huefte_l|vitpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -1.7,
+    "sd": 1.9,
+    "mae": 2.2,
+    "rmse": 2.6,
+    "p95": 4.3
+   },
+   "gleichgewicht|seite_rechts|huefte_r|mediapipe": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 1.1,
+    "sd": 1.7,
+    "mae": 1.8,
+    "rmse": 2,
+    "p95": 3.4
+   },
+   "gleichgewicht|seite_rechts|huefte_r|qualisys_verrauscht": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -1.3,
+    "sd": 2.7,
+    "mae": 2.3,
+    "rmse": 3,
+    "p95": 6.1
+   },
+   "gleichgewicht|seite_rechts|huefte_r|rtmpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 0.6,
+    "sd": 2.5,
+    "mae": 2.2,
+    "rmse": 2.5,
+    "p95": 4.3
+   },
+   "gleichgewicht|seite_rechts|huefte_r|vitpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -3.5,
+    "sd": 3.1,
+    "mae": 3.9,
+    "rmse": 4.7,
+    "p95": 7.9
+   },
+   "gleichgewicht|seite_rechts|knie_l|mediapipe": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 3.8,
+    "sd": 1.3,
+    "mae": 3.8,
+    "rmse": 4,
+    "p95": 5.9
+   },
+   "gleichgewicht|seite_rechts|knie_l|qualisys_verrauscht": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -0.4,
+    "sd": 3.8,
+    "mae": 3.1,
+    "rmse": 3.8,
+    "p95": 7.3
+   },
+   "gleichgewicht|seite_rechts|knie_l|rtmpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 4.7,
+    "sd": 1.3,
+    "mae": 4.7,
+    "rmse": 4.9,
+    "p95": 6.7
+   },
+   "gleichgewicht|seite_rechts|knie_l|vitpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 4.9,
+    "sd": 1.6,
+    "mae": 4.9,
+    "rmse": 5.2,
+    "p95": 7.1
+   },
+   "gleichgewicht|seite_rechts|knie_r|mediapipe": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 7.7,
+    "sd": 1,
+    "mae": 7.7,
+    "rmse": 7.8,
+    "p95": 9.6
+   },
+   "gleichgewicht|seite_rechts|knie_r|qualisys_verrauscht": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 0.1,
+    "sd": 3.9,
+    "mae": 3.1,
+    "rmse": 3.9,
+    "p95": 7.5
+   },
+   "gleichgewicht|seite_rechts|knie_r|rtmpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 7.6,
+    "sd": 0.9,
+    "mae": 7.6,
+    "rmse": 7.6,
+    "p95": 9.2
+   },
+   "gleichgewicht|seite_rechts|knie_r|vitpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 7.9,
+    "sd": 2.4,
+    "mae": 7.9,
+    "rmse": 8.3,
+    "p95": 12
+   },
+   "gleichgewicht|seite_rechts|schulter_l|mediapipe": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -1.6,
+    "sd": 0.9,
+    "mae": 1.7,
+    "rmse": 1.8,
+    "p95": 2.8
+   },
+   "gleichgewicht|seite_rechts|schulter_l|qualisys_verrauscht": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 0.4,
+    "sd": 2.6,
+    "mae": 2,
+    "rmse": 2.6,
+    "p95": 5.2
+   },
+   "gleichgewicht|seite_rechts|schulter_l|rtmpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -2,
+    "sd": 1.2,
+    "mae": 2.1,
+    "rmse": 2.3,
+    "p95": 3.3
+   },
+   "gleichgewicht|seite_rechts|schulter_l|vitpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -0.7,
+    "sd": 0.6,
+    "mae": 0.9,
+    "rmse": 1,
+    "p95": 1.6
+   },
+   "gleichgewicht|seite_rechts|schulter_r|mediapipe": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 0.3,
+    "sd": 4.2,
+    "mae": 3.6,
+    "rmse": 4.2,
+    "p95": 7.2
+   },
+   "gleichgewicht|seite_rechts|schulter_r|qualisys_verrauscht": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 0.6,
+    "sd": 2.3,
+    "mae": 1.8,
+    "rmse": 2.3,
+    "p95": 4.6
+   },
+   "gleichgewicht|seite_rechts|schulter_r|rtmpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -0.6,
+    "sd": 3.8,
+    "mae": 3.5,
+    "rmse": 3.9,
+    "p95": 5.9
+   },
+   "gleichgewicht|seite_rechts|schulter_r|vitpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 0.4,
+    "sd": 0.8,
+    "mae": 0.7,
+    "rmse": 0.9,
+    "p95": 1.8
+   },
+   "gleichgewicht|seite_rechts|sprung_l|mediapipe": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 3.3,
+    "sd": 1.2,
+    "mae": 3.3,
+    "rmse": 3.5,
+    "p95": 5.5
+   },
+   "gleichgewicht|seite_rechts|sprung_l|qualisys_verrauscht": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 0.1,
+    "sd": 5.7,
+    "mae": 4.5,
+    "rmse": 5.7,
+    "p95": 11.5
+   },
+   "gleichgewicht|seite_rechts|sprung_l|rtmpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 3.7,
+    "sd": 0.9,
+    "mae": 3.7,
+    "rmse": 3.8,
+    "p95": 5
+   },
+   "gleichgewicht|seite_rechts|sprung_l|vitpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 6.3,
+    "sd": 2.8,
+    "mae": 6.3,
+    "rmse": 6.8,
+    "p95": 11.4
+   },
+   "gleichgewicht|seite_rechts|sprung_r|mediapipe": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 7.9,
+    "sd": 1.1,
+    "mae": 7.9,
+    "rmse": 7.9,
+    "p95": 9.8
+   },
+   "gleichgewicht|seite_rechts|sprung_r|qualisys_verrauscht": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 0.2,
+    "sd": 5.5,
+    "mae": 4.5,
+    "rmse": 5.6,
+    "p95": 10.7
+   },
+   "gleichgewicht|seite_rechts|sprung_r|rtmpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 4.4,
+    "sd": 1.1,
+    "mae": 4.4,
+    "rmse": 4.5,
+    "p95": 6.4
+   },
+   "gleichgewicht|seite_rechts|sprung_r|vitpose": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 3,
+    "sd": 2.2,
+    "mae": 3.1,
+    "rmse": 3.7,
+    "p95": 6.1
+   },
+   "laufband|front|ellbogen_l|mediapipe": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 3,
+    "sd": 9.2,
+    "mae": 5.7,
+    "rmse": 9.7,
+    "p95": 17
+   },
+   "laufband|front|ellbogen_l|qualisys_verrauscht": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -0.9,
+    "sd": 8.1,
+    "mae": 5.9,
+    "rmse": 8.1,
+    "p95": 15.4
+   },
+   "laufband|front|ellbogen_l|rtmpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 3.6,
+    "sd": 6.2,
+    "mae": 4.9,
+    "rmse": 7.2,
+    "p95": 12.3
+   },
+   "laufband|front|ellbogen_l|vitpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 2.1,
+    "sd": 5.7,
+    "mae": 3.6,
+    "rmse": 6,
+    "p95": 10.5
+   },
+   "laufband|front|ellbogen_r|mediapipe": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 1,
+    "sd": 8.1,
+    "mae": 4.7,
+    "rmse": 8.2,
+    "p95": 16.4
+   },
+   "laufband|front|ellbogen_r|qualisys_verrauscht": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -1,
+    "sd": 6.9,
+    "mae": 5.3,
+    "rmse": 6.9,
+    "p95": 14
+   },
+   "laufband|front|ellbogen_r|rtmpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 2.6,
+    "sd": 5.2,
+    "mae": 3.9,
+    "rmse": 5.8,
+    "p95": 9.4
+   },
+   "laufband|front|ellbogen_r|vitpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 1.4,
+    "sd": 5.6,
+    "mae": 3.1,
+    "rmse": 5.8,
+    "p95": 10.5
+   },
+   "laufband|front|huefte_l|mediapipe": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -4.9,
+    "sd": 1.9,
+    "mae": 4.9,
+    "rmse": 5.2,
+    "p95": 8.1
+   },
+   "laufband|front|huefte_l|qualisys_verrauscht": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -0.5,
+    "sd": 3.4,
+    "mae": 2.7,
+    "rmse": 3.4,
+    "p95": 6.8
+   },
+   "laufband|front|huefte_l|rtmpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -4,
+    "sd": 1.4,
+    "mae": 4,
+    "rmse": 4.2,
+    "p95": 6.1
+   },
+   "laufband|front|huefte_l|vitpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -0.1,
+    "sd": 1.6,
+    "mae": 1.3,
+    "rmse": 1.6,
+    "p95": 3.1
+   },
+   "laufband|front|huefte_r|mediapipe": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -3.8,
+    "sd": 2.1,
+    "mae": 3.8,
+    "rmse": 4.3,
+    "p95": 6.8
+   },
+   "laufband|front|huefte_r|qualisys_verrauscht": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -0.7,
+    "sd": 3.4,
+    "mae": 2.7,
+    "rmse": 3.5,
+    "p95": 7
+   },
+   "laufband|front|huefte_r|rtmpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -4,
+    "sd": 1.4,
+    "mae": 4,
+    "rmse": 4.3,
+    "p95": 6.4
+   },
+   "laufband|front|huefte_r|vitpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -1.9,
+    "sd": 1.3,
+    "mae": 2,
+    "rmse": 2.3,
+    "p95": 3.9
+   },
+   "laufband|front|knie_l|mediapipe": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 0.3,
+    "sd": 3.2,
+    "mae": 2,
+    "rmse": 3.2,
+    "p95": 6.8
+   },
+   "laufband|front|knie_l|qualisys_verrauscht": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -2.1,
+    "sd": 4.6,
+    "mae": 3.5,
+    "rmse": 5,
+    "p95": 9.8
+   },
+   "laufband|front|knie_l|rtmpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 0.7,
+    "sd": 2,
+    "mae": 1.3,
+    "rmse": 2.1,
+    "p95": 4.3
+   },
+   "laufband|front|knie_l|vitpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 0.2,
+    "sd": 2.4,
+    "mae": 1.6,
+    "rmse": 2.4,
+    "p95": 4.7
+   },
+   "laufband|front|knie_r|mediapipe": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 0.3,
+    "sd": 3.6,
+    "mae": 2.3,
+    "rmse": 3.6,
+    "p95": 6.9
+   },
+   "laufband|front|knie_r|qualisys_verrauscht": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -1.4,
+    "sd": 4.4,
+    "mae": 3.2,
+    "rmse": 4.6,
+    "p95": 9
+   },
+   "laufband|front|knie_r|rtmpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 0.3,
+    "sd": 2.4,
+    "mae": 1.7,
+    "rmse": 2.5,
+    "p95": 5
+   },
+   "laufband|front|knie_r|vitpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 0.4,
+    "sd": 2.2,
+    "mae": 1.5,
+    "rmse": 2.2,
+    "p95": 4.8
+   },
+   "laufband|front|schulter_l|mediapipe": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -0.4,
+    "sd": 1.4,
+    "mae": 1.1,
+    "rmse": 1.5,
+    "p95": 2.7
+   },
+   "laufband|front|schulter_l|qualisys_verrauscht": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -0.1,
+    "sd": 2.9,
+    "mae": 2.3,
+    "rmse": 2.9,
+    "p95": 5.7
+   },
+   "laufband|front|schulter_l|rtmpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -0.1,
+    "sd": 1.3,
+    "mae": 1,
+    "rmse": 1.3,
+    "p95": 2.4
+   },
+   "laufband|front|schulter_l|vitpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -0.4,
+    "sd": 1.4,
+    "mae": 1.2,
+    "rmse": 1.5,
+    "p95": 2.6
+   },
+   "laufband|front|schulter_r|mediapipe": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 0.7,
+    "sd": 1.8,
+    "mae": 1.3,
+    "rmse": 2,
+    "p95": 4
+   },
+   "laufband|front|schulter_r|qualisys_verrauscht": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 0,
+    "sd": 2.9,
+    "mae": 2.3,
+    "rmse": 2.9,
+    "p95": 5.6
+   },
+   "laufband|front|schulter_r|rtmpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 0.5,
+    "sd": 1.5,
+    "mae": 0.9,
+    "rmse": 1.6,
+    "p95": 2.7
+   },
+   "laufband|front|schulter_r|vitpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 1.2,
+    "sd": 1.3,
+    "mae": 1.2,
+    "rmse": 1.8,
+    "p95": 3.2
+   },
+   "laufband|front|sprung_l|mediapipe": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -0.5,
+    "sd": 5.9,
+    "mae": 4.5,
+    "rmse": 5.9,
+    "p95": 11.4
+   },
+   "laufband|front|sprung_l|qualisys_verrauscht": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -2.5,
+    "sd": 8.5,
+    "mae": 6.6,
+    "rmse": 8.8,
+    "p95": 17
+   },
+   "laufband|front|sprung_l|rtmpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -0.5,
+    "sd": 3.9,
+    "mae": 3,
+    "rmse": 4,
+    "p95": 8.1
+   },
+   "laufband|front|sprung_l|vitpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -0.1,
+    "sd": 4.9,
+    "mae": 3,
+    "rmse": 4.9,
+    "p95": 7.6
+   },
+   "laufband|front|sprung_r|mediapipe": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 0.2,
+    "sd": 4.7,
+    "mae": 3.6,
+    "rmse": 4.7,
+    "p95": 8.8
+   },
+   "laufband|front|sprung_r|qualisys_verrauscht": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -0.3,
+    "sd": 8.7,
+    "mae": 6.8,
+    "rmse": 8.7,
+    "p95": 16.4
+   },
+   "laufband|front|sprung_r|rtmpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -2,
+    "sd": 4.5,
+    "mae": 3.7,
+    "rmse": 4.9,
+    "p95": 9.6
+   },
+   "laufband|front|sprung_r|vitpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -3.4,
+    "sd": 5.4,
+    "mae": 4.6,
+    "rmse": 6.4,
+    "p95": 12.3
+   },
+   "laufband|seite_rechts|ellbogen_l|mediapipe": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 3.9,
+    "sd": 4.4,
+    "mae": 5.1,
+    "rmse": 5.8,
+    "p95": 10.4
+   },
+   "laufband|seite_rechts|ellbogen_l|qualisys_verrauscht": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 0.1,
+    "sd": 6.3,
+    "mae": 5.1,
+    "rmse": 6.3,
+    "p95": 12.5
+   },
+   "laufband|seite_rechts|ellbogen_l|rtmpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 4.2,
+    "sd": 3.2,
+    "mae": 4.8,
+    "rmse": 5.3,
+    "p95": 8
+   },
+   "laufband|seite_rechts|ellbogen_l|vitpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 3.9,
+    "sd": 3.2,
+    "mae": 4.6,
+    "rmse": 5,
+    "p95": 7.7
+   },
+   "laufband|seite_rechts|ellbogen_r|mediapipe": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 10.5,
+    "sd": 6.3,
+    "mae": 10.9,
+    "rmse": 12.2,
+    "p95": 20.4
+   },
+   "laufband|seite_rechts|ellbogen_r|qualisys_verrauscht": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 0.4,
+    "sd": 5.5,
+    "mae": 4.4,
+    "rmse": 5.5,
+    "p95": 10.7
+   },
+   "laufband|seite_rechts|ellbogen_r|rtmpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 8.3,
+    "sd": 4.2,
+    "mae": 8.6,
+    "rmse": 9.3,
+    "p95": 13.7
+   },
+   "laufband|seite_rechts|ellbogen_r|vitpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 6.9,
+    "sd": 4,
+    "mae": 7.1,
+    "rmse": 8,
+    "p95": 12.5
+   },
+   "laufband|seite_rechts|huefte_l|mediapipe": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 2,
+    "sd": 2.9,
+    "mae": 2.8,
+    "rmse": 3.5,
+    "p95": 6.7
+   },
+   "laufband|seite_rechts|huefte_l|qualisys_verrauscht": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -0.4,
+    "sd": 3.8,
+    "mae": 3,
+    "rmse": 3.8,
+    "p95": 7.4
+   },
+   "laufband|seite_rechts|huefte_l|rtmpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 2.5,
+    "sd": 3.3,
+    "mae": 3.2,
+    "rmse": 4.1,
+    "p95": 8.5
+   },
+   "laufband|seite_rechts|huefte_l|vitpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 2.5,
+    "sd": 3.3,
+    "mae": 3.3,
+    "rmse": 4.1,
+    "p95": 8
+   },
+   "laufband|seite_rechts|huefte_r|mediapipe": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 3.7,
+    "sd": 4.3,
+    "mae": 4.7,
+    "rmse": 5.7,
+    "p95": 10.2
+   },
+   "laufband|seite_rechts|huefte_r|qualisys_verrauscht": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -0.4,
+    "sd": 3.4,
+    "mae": 2.7,
+    "rmse": 3.4,
+    "p95": 7
+   },
+   "laufband|seite_rechts|huefte_r|rtmpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 4,
+    "sd": 6.4,
+    "mae": 6.4,
+    "rmse": 7.6,
+    "p95": 13.4
+   },
+   "laufband|seite_rechts|huefte_r|vitpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 5.3,
+    "sd": 7.4,
+    "mae": 8.2,
+    "rmse": 9.1,
+    "p95": 14.3
+   },
+   "laufband|seite_rechts|knie_l|mediapipe": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 4.9,
+    "sd": 4.9,
+    "mae": 5.6,
+    "rmse": 6.9,
+    "p95": 13.9
+   },
+   "laufband|seite_rechts|knie_l|qualisys_verrauscht": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -0.2,
+    "sd": 3.8,
+    "mae": 3.1,
+    "rmse": 3.8,
+    "p95": 7.5
+   },
+   "laufband|seite_rechts|knie_l|rtmpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 4.4,
+    "sd": 3.2,
+    "mae": 4.8,
+    "rmse": 5.5,
+    "p95": 9.2
+   },
+   "laufband|seite_rechts|knie_l|vitpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 4.9,
+    "sd": 3.1,
+    "mae": 5.1,
+    "rmse": 5.8,
+    "p95": 9.6
+   },
+   "laufband|seite_rechts|knie_r|mediapipe": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 7.2,
+    "sd": 4.8,
+    "mae": 7.4,
+    "rmse": 8.6,
+    "p95": 15.8
+   },
+   "laufband|seite_rechts|knie_r|qualisys_verrauscht": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 0,
+    "sd": 3.8,
+    "mae": 3,
+    "rmse": 3.8,
+    "p95": 7.3
+   },
+   "laufband|seite_rechts|knie_r|rtmpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 7.5,
+    "sd": 4,
+    "mae": 7.7,
+    "rmse": 8.5,
+    "p95": 13.3
+   },
+   "laufband|seite_rechts|knie_r|vitpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 8.9,
+    "sd": 3.6,
+    "mae": 9,
+    "rmse": 9.6,
+    "p95": 14.2
+   },
+   "laufband|seite_rechts|schulter_l|mediapipe": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 1.6,
+    "sd": 2.9,
+    "mae": 2.5,
+    "rmse": 3.3,
+    "p95": 6.8
+   },
+   "laufband|seite_rechts|schulter_l|qualisys_verrauscht": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 0.3,
+    "sd": 2.8,
+    "mae": 2.2,
+    "rmse": 2.8,
+    "p95": 5.5
+   },
+   "laufband|seite_rechts|schulter_l|rtmpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 1.4,
+    "sd": 2.2,
+    "mae": 2.1,
+    "rmse": 2.6,
+    "p95": 4.9
+   },
+   "laufband|seite_rechts|schulter_l|vitpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 1.3,
+    "sd": 2,
+    "mae": 1.9,
+    "rmse": 2.4,
+    "p95": 4.5
+   },
+   "laufband|seite_rechts|schulter_r|mediapipe": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 0.3,
+    "sd": 5.7,
+    "mae": 4.6,
+    "rmse": 5.7,
+    "p95": 10.7
+   },
+   "laufband|seite_rechts|schulter_r|qualisys_verrauscht": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 0.2,
+    "sd": 2.8,
+    "mae": 2.2,
+    "rmse": 2.8,
+    "p95": 5.5
+   },
+   "laufband|seite_rechts|schulter_r|rtmpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 0.2,
+    "sd": 3.7,
+    "mae": 2.8,
+    "rmse": 3.7,
+    "p95": 6.6
+   },
+   "laufband|seite_rechts|schulter_r|vitpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 0.5,
+    "sd": 3.1,
+    "mae": 2.1,
+    "rmse": 3.1,
+    "p95": 5.8
+   },
+   "laufband|seite_rechts|sprung_l|mediapipe": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 5.1,
+    "sd": 5,
+    "mae": 5.8,
+    "rmse": 7.1,
+    "p95": 12.9
+   },
+   "laufband|seite_rechts|sprung_l|qualisys_verrauscht": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -0.1,
+    "sd": 6.2,
+    "mae": 5,
+    "rmse": 6.2,
+    "p95": 11.8
+   },
+   "laufband|seite_rechts|sprung_l|rtmpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 3.5,
+    "sd": 3.8,
+    "mae": 4.1,
+    "rmse": 5.2,
+    "p95": 10.2
+   },
+   "laufband|seite_rechts|sprung_l|vitpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 6,
+    "sd": 5.5,
+    "mae": 6.5,
+    "rmse": 8.1,
+    "p95": 16.6
+   },
+   "laufband|seite_rechts|sprung_r|mediapipe": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 3,
+    "sd": 5,
+    "mae": 4.8,
+    "rmse": 5.8,
+    "p95": 10.4
+   },
+   "laufband|seite_rechts|sprung_r|qualisys_verrauscht": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -0.2,
+    "sd": 6,
+    "mae": 4.7,
+    "rmse": 6,
+    "p95": 11.8
+   },
+   "laufband|seite_rechts|sprung_r|rtmpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 2.1,
+    "sd": 2.9,
+    "mae": 2.8,
+    "rmse": 3.6,
+    "p95": 6.8
+   },
+   "laufband|seite_rechts|sprung_r|vitpose": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 2.8,
+    "sd": 4.3,
+    "mae": 3.9,
+    "rmse": 5.1,
+    "p95": 10.9
+   }
+  },
+  "projektionWinkelGrad": {
+   "gleichgewicht|front|ellbogen_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 17.3,
+    "sd": 2.1,
+    "mae": 17.3,
+    "rmse": 17.4,
+    "p95": 21.4
+   },
+   "gleichgewicht|front|ellbogen_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 21,
+    "sd": 2.5,
+    "mae": 21,
+    "rmse": 21.1,
+    "p95": 23.6
+   },
+   "gleichgewicht|front|huefte_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 0.5,
+    "sd": 0.6,
+    "mae": 0.5,
+    "rmse": 0.7,
+    "p95": 1.7
+   },
+   "gleichgewicht|front|huefte_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 0.9,
+    "sd": 0.9,
+    "mae": 0.9,
+    "rmse": 1.3,
+    "p95": 2.7
+   },
+   "gleichgewicht|front|knie_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 4.9,
+    "sd": 2.4,
+    "mae": 4.9,
+    "rmse": 5.4,
+    "p95": 10.1
+   },
+   "gleichgewicht|front|knie_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 8.9,
+    "sd": 1.7,
+    "mae": 8.9,
+    "rmse": 9.1,
+    "p95": 12.3
+   },
+   "gleichgewicht|front|schulter_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -0.7,
+    "sd": 0.5,
+    "mae": 0.7,
+    "rmse": 0.8,
+    "p95": 1.5
+   },
+   "gleichgewicht|front|schulter_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -0.6,
+    "sd": 0.4,
+    "mae": 0.6,
+    "rmse": 0.7,
+    "p95": 1.3
+   },
+   "gleichgewicht|front|sprung_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 79.8,
+    "sd": 2.7,
+    "mae": 79.8,
+    "rmse": 79.9,
+    "p95": 84.4
+   },
+   "gleichgewicht|front|sprung_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 70.3,
+    "sd": 2.9,
+    "mae": 70.3,
+    "rmse": 70.3,
+    "p95": 74.9
+   },
+   "gleichgewicht|seite_rechts|ellbogen_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 4.6,
+    "sd": 1,
+    "mae": 4.6,
+    "rmse": 4.7,
+    "p95": 6.5
+   },
+   "gleichgewicht|seite_rechts|ellbogen_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 2.8,
+    "sd": 1.2,
+    "mae": 2.8,
+    "rmse": 3,
+    "p95": 4.4
+   },
+   "gleichgewicht|seite_rechts|huefte_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 4.7,
+    "sd": 1.4,
+    "mae": 4.7,
+    "rmse": 4.9,
+    "p95": 6.9
+   },
+   "gleichgewicht|seite_rechts|huefte_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 1.9,
+    "sd": 1,
+    "mae": 1.9,
+    "rmse": 2.1,
+    "p95": 4
+   },
+   "gleichgewicht|seite_rechts|knie_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 0.4,
+    "sd": 0.2,
+    "mae": 0.4,
+    "rmse": 0.5,
+    "p95": 0.8
+   },
+   "gleichgewicht|seite_rechts|knie_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 0.1,
+    "sd": 0.1,
+    "mae": 0.1,
+    "rmse": 0.1,
+    "p95": 0.2
+   },
+   "gleichgewicht|seite_rechts|schulter_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -20.2,
+    "sd": 1.6,
+    "mae": 20.2,
+    "rmse": 20.3,
+    "p95": 22.4
+   },
+   "gleichgewicht|seite_rechts|schulter_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": -19.9,
+    "sd": 1.4,
+    "mae": 19.9,
+    "rmse": 20,
+    "p95": 22.5
+   },
+   "gleichgewicht|seite_rechts|sprung_l": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 0.5,
+    "sd": 0.7,
+    "mae": 0.6,
+    "rmse": 0.8,
+    "p95": 2.1
+   },
+   "gleichgewicht|seite_rechts|sprung_r": {
+    "n": 4272,
+    "personen": 1,
+    "bias": 1.3,
+    "sd": 0.5,
+    "mae": 1.3,
+    "rmse": 1.4,
+    "p95": 1.9
+   },
+   "laufband|front|ellbogen_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 20.5,
+    "sd": 18.3,
+    "mae": 24.4,
+    "rmse": 27.5,
+    "p95": 52.9
+   },
+   "laufband|front|ellbogen_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 22.2,
+    "sd": 16,
+    "mae": 24.7,
+    "rmse": 27.3,
+    "p95": 51.1
+   },
+   "laufband|front|huefte_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 10.4,
+    "sd": 7.9,
+    "mae": 10.4,
+    "rmse": 13.1,
+    "p95": 24.2
+   },
+   "laufband|front|huefte_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 12.1,
+    "sd": 9.6,
+    "mae": 12.1,
+    "rmse": 15.4,
+    "p95": 28.1
+   },
+   "laufband|front|knie_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 24.7,
+    "sd": 18.1,
+    "mae": 24.7,
+    "rmse": 30.6,
+    "p95": 57.9
+   },
+   "laufband|front|knie_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 26.2,
+    "sd": 18.5,
+    "mae": 26.2,
+    "rmse": 32.1,
+    "p95": 61.2
+   },
+   "laufband|front|schulter_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -1.9,
+    "sd": 3.7,
+    "mae": 2.1,
+    "rmse": 4.2,
+    "p95": 10.6
+   },
+   "laufband|front|schulter_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -3.3,
+    "sd": 5.8,
+    "mae": 3.5,
+    "rmse": 6.7,
+    "p95": 18.3
+   },
+   "laufband|front|sprung_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 69,
+    "sd": 13.4,
+    "mae": 69,
+    "rmse": 70.3,
+    "p95": 87
+   },
+   "laufband|front|sprung_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 53.5,
+    "sd": 11.6,
+    "mae": 53.5,
+    "rmse": 54.7,
+    "p95": 70.1
+   },
+   "laufband|seite_rechts|ellbogen_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 3.9,
+    "sd": 3.8,
+    "mae": 4,
+    "rmse": 5.4,
+    "p95": 11.4
+   },
+   "laufband|seite_rechts|ellbogen_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 3.8,
+    "sd": 6.2,
+    "mae": 4.9,
+    "rmse": 7.2,
+    "p95": 15.9
+   },
+   "laufband|seite_rechts|huefte_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 1.8,
+    "sd": 2.2,
+    "mae": 1.8,
+    "rmse": 2.9,
+    "p95": 6.6
+   },
+   "laufband|seite_rechts|huefte_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 1.4,
+    "sd": 1.7,
+    "mae": 1.4,
+    "rmse": 2.2,
+    "p95": 5
+   },
+   "laufband|seite_rechts|knie_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 0.3,
+    "sd": 0.6,
+    "mae": 0.4,
+    "rmse": 0.6,
+    "p95": 1.5
+   },
+   "laufband|seite_rechts|knie_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -0.1,
+    "sd": 0.4,
+    "mae": 0.3,
+    "rmse": 0.4,
+    "p95": 0.8
+   },
+   "laufband|seite_rechts|schulter_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -18.1,
+    "sd": 5.7,
+    "mae": 18.1,
+    "rmse": 18.9,
+    "p95": 30.7
+   },
+   "laufband|seite_rechts|schulter_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -14.7,
+    "sd": 6.5,
+    "mae": 14.9,
+    "rmse": 16.1,
+    "p95": 26
+   },
+   "laufband|seite_rechts|sprung_l": {
+    "n": 2000,
+    "personen": 1,
+    "bias": -0.5,
+    "sd": 1.5,
+    "mae": 1.2,
+    "rmse": 1.6,
+    "p95": 3.2
+   },
+   "laufband|seite_rechts|sprung_r": {
+    "n": 2000,
+    "personen": 1,
+    "bias": 3.5,
+    "sd": 2.1,
+    "mae": 3.6,
+    "rmse": 4.1,
+    "p95": 7.3
+   }
+  },
+  "hinweis": "Schlüssel: aufgabe|modell|gelenkIndex (MediaPipe-Nummern; 0 = Ohrmitte) bzw. aufgabe|bedingung|modell(|winkel); Bild: aufgabe|ansicht|(winkel|)quelle. Raum wie vom Datensatz ausgerichtet (keine eigene Anlage)."
+ },
+ "gang": {
+  "qualisys": {
+   "fenster": 10,
+   "ausgewertet": 10,
+   "fehlschlaege": {},
+   "kadenzFehler": {
+    "n": 10,
+    "fehlend": 0,
+    "bias": -0.162,
+    "sd": 1.232,
+    "mae": 0.612,
+    "rmse": 1.18,
+    "p95": 3.602,
+    "max": 3.602,
+    "grenzen": {
+     "unten": -2.577,
+     "oben": 2.254
+    }
+   },
+   "kadenzImBand": {
+    "anteil": 0.6,
+    "von": 10,
+    "bandMedian": 0.373
+   },
+   "kontakte": {
+    "gefunden": 382,
+    "uebersehen": 10,
+    "zusaetzlich": 4,
+    "recall": 0.974,
+    "precision": 0.99
+   },
+   "aufsatzMs": {
+    "n": 382,
+    "fehlend": 0,
+    "bias": 87.514,
+    "sd": 58.09,
+    "mae": 90.875,
+    "rmse": 104.997,
+    "p95": 164.4,
+    "max": 247.3,
+    "grenzen": {
+     "unten": -26.343,
+     "oben": 201.371
+    }
+   },
+   "abdruckMs": {
+    "n": 373,
+    "fehlend": 0,
+    "bias": -101.057,
+    "sd": 130.564,
+    "mae": 116.757,
+    "rmse": 164.966,
+    "p95": 162.4,
+    "max": 1191.5,
+    "grenzen": {
+     "unten": -356.962,
+     "oben": 154.848
+    }
+   },
+   "kontaktzeitMs": {
+    "n": 373,
+    "fehlend": 0,
+    "bias": -188.912,
+    "sd": 127.596,
+    "mae": 203.084,
+    "rmse": 227.87,
+    "p95": 321.1,
+    "max": 1013.3,
+    "grenzen": {
+     "unten": -439.001,
+     "oben": 61.176
+    }
+   },
+   "gezeigt": {
+    "kadenz": {
+     "true": 10
+    },
+    "kontaktzeit": {
+     "frame_rate": 10
+    },
+    "fussaufsatz": {
+     "frame_rate": 10
+    }
+   },
+   "warnungen": {},
+   "richtungsquelle": {
+    "toe": 10
+   },
+   "ansicht": {
+    "seiteErwartetSide": {
+     "side": 10
+    },
+    "frontErwartetFrontOderBack": {
+     "back": 8,
+     "oblique": 2
+    }
+   },
+   "jeGeschwindigkeit": {
+    "speed_0_5": {
+     "fenster": 2,
+     "kadenzFehler": {
+      "n": 2,
+      "fehlend": 0,
+      "bias": -1.538,
+      "sd": 2.918,
+      "mae": 2.064,
+      "rmse": 2.574,
+      "p95": 3.602,
+      "max": 3.602,
+      "grenzen": null
+     },
+     "aufsatzMs": {
+      "n": 46,
+      "fehlend": 0,
+      "bias": 125.176,
+      "sd": 65.511,
+      "mae": 125.176,
+      "rmse": 140.952,
+      "p95": 238.8,
+      "max": 247.3,
+      "grenzen": {
+       "unten": -3.225,
+       "oben": 253.577
+      }
+     },
+     "kontaktzeitMs": {
+      "n": 43,
+      "fehlend": 0,
+      "bias": -201.672,
+      "sd": 203.552,
+      "mae": 248.802,
+      "rmse": 284.853,
+      "p95": 356.1,
+      "max": 1013.3,
+      "grenzen": {
+       "unten": -600.633,
+       "oben": 197.289
+      }
+     }
+    },
+    "speed_1_0": {
+     "fenster": 2,
+     "kadenzFehler": {
+      "n": 2,
+      "fehlend": 0,
+      "bias": 0.206,
+      "sd": 0.269,
+      "mae": 0.206,
+      "rmse": 0.28,
+      "p95": 0.396,
+      "max": 0.396,
+      "grenzen": null
+     },
+     "aufsatzMs": {
+      "n": 67,
+      "fehlend": 0,
+      "bias": 94.715,
+      "sd": 39.644,
+      "mae": 94.715,
+      "rmse": 102.563,
+      "p95": 147.1,
+      "max": 163.5,
+      "grenzen": {
+       "unten": 17.013,
+       "oben": 172.417
+      }
+     },
+     "kontaktzeitMs": {
+      "n": 65,
+      "fehlend": 0,
+      "bias": -178.092,
+      "sd": 54.623,
+      "mae": 178.092,
+      "rmse": 186.158,
+      "p95": 272.8,
+      "max": 321.1,
+      "grenzen": {
+       "unten": -285.154,
+       "oben": -71.031
+      }
+     }
+    },
+    "speed_1_5": {
+     "fenster": 2,
+     "kadenzFehler": {
+      "n": 2,
+      "fehlend": 0,
+      "bias": 0.167,
+      "sd": 0.136,
+      "mae": 0.167,
+      "rmse": 0.192,
+      "p95": 0.263,
+      "max": 0.263,
+      "grenzen": null
+     },
+     "aufsatzMs": {
+      "n": 76,
+      "fehlend": 0,
+      "bias": 60.608,
+      "sd": 45.113,
+      "mae": 63.558,
+      "rmse": 75.377,
+      "p95": 125.5,
+      "max": 146.1,
+      "grenzen": {
+       "unten": -27.813,
+       "oben": 149.029
+      }
+     },
+     "kontaktzeitMs": {
+      "n": 75,
+      "fehlend": 0,
+      "bias": -152.115,
+      "sd": 101.044,
+      "mae": 163.227,
+      "rmse": 182.243,
+      "p95": 250.1,
+      "max": 670.3,
+      "grenzen": {
+       "unten": -350.161,
+       "oben": 45.931
+      }
+     }
+    },
+    "speed_2_0": {
+     "fenster": 2,
+     "kadenzFehler": {
+      "n": 2,
+      "fehlend": 0,
+      "bias": -0.004,
+      "sd": 0.368,
+      "mae": 0.26,
+      "rmse": 0.26,
+      "p95": 0.264,
+      "max": 0.264,
+      "grenzen": null
+     },
+     "aufsatzMs": {
+      "n": 88,
+      "fehlend": 0,
+      "bias": 32.724,
+      "sd": 41.405,
+      "mae": 44.767,
+      "rmse": 52.591,
+      "p95": 102.7,
+      "max": 126.5,
+      "grenzen": {
+       "unten": -48.431,
+       "oben": 113.879
+      }
+     },
+     "kontaktzeitMs": {
+      "n": 86,
+      "fehlend": 0,
+      "bias": -168.621,
+      "sd": 184.127,
+      "mae": 196.833,
+      "rmse": 248.88,
+      "p95": 626.5,
+      "max": 643.9,
+      "grenzen": {
+       "unten": -529.509,
+       "oben": 192.267
+      }
+     }
+    },
+    "speed_2_5": {
+     "fenster": 2,
+     "kadenzFehler": {
+      "n": 2,
+      "fehlend": 0,
+      "bias": 0.362,
+      "sd": 0.232,
+      "mae": 0.362,
+      "rmse": 0.397,
+      "p95": 0.526,
+      "max": 0.526,
+      "grenzen": null
+     },
+     "aufsatzMs": {
+      "n": 105,
+      "fehlend": 0,
+      "bias": 131.814,
+      "sd": 29.913,
+      "mae": 131.814,
+      "rmse": 135.134,
+      "p95": 166,
+      "max": 181.3,
+      "grenzen": {
+       "unten": 73.184,
+       "oben": 190.444
+      }
+     },
+     "kontaktzeitMs": {
+      "n": 104,
+      "fehlend": 0,
+      "bias": -233.714,
+      "sd": 35.214,
+      "mae": 233.714,
+      "rmse": 236.327,
+      "p95": 276.3,
+      "max": 296.5,
+      "grenzen": {
+       "unten": -302.733,
+       "oben": -164.696
+      }
+     }
+    }
+   }
+  },
+  "mediapipe": {
+   "fenster": 10,
+   "ausgewertet": 10,
+   "fehlschlaege": {},
+   "kadenzFehler": {
+    "n": 10,
+    "fehlend": 0,
+    "bias": -0.166,
+    "sd": 1.226,
+    "mae": 0.599,
+    "rmse": 1.174,
+    "p95": 3.582,
+    "max": 3.582,
+    "grenzen": {
+     "unten": -2.568,
+     "oben": 2.236
+    }
+   },
+   "kadenzImBand": {
+    "anteil": 0.6,
+    "von": 10,
+    "bandMedian": 0.376
+   },
+   "kontakte": {
+    "gefunden": 236,
+    "uebersehen": 156,
+    "zusaetzlich": 149,
+    "recall": 0.602,
+    "precision": 0.613
+   },
+   "aufsatzMs": {
+    "n": 236,
+    "fehlend": 0,
+    "bias": 196.806,
+    "sd": 73.787,
+    "mae": 196.806,
+    "rmse": 210.129,
+    "p95": 289.5,
+    "max": 299.9,
+    "grenzen": {
+     "unten": 52.184,
+     "oben": 341.429
+    }
+   },
+   "abdruckMs": {
+    "n": 228,
+    "fehlend": 0,
+    "bias": -35.152,
+    "sd": 149.249,
+    "mae": 90.996,
+    "rmse": 153.013,
+    "p95": 331.8,
+    "max": 869.1,
+    "grenzen": {
+     "unten": -327.679,
+     "oben": 257.375
+    }
+   },
+   "kontaktzeitMs": {
+    "n": 228,
+    "fehlend": 0,
+    "bias": -231.95,
+    "sd": 133.505,
+    "mae": 243.629,
+    "rmse": 267.481,
+    "p95": 485.3,
+    "max": 685.8,
+    "grenzen": {
+     "unten": -493.619,
+     "oben": 29.72
+    }
+   },
+   "gezeigt": {
+    "kadenz": {
+     "true": 10
+    },
+    "kontaktzeit": {
+     "frame_rate": 10
+    },
+    "fussaufsatz": {
+     "frame_rate": 10
+    }
+   },
+   "warnungen": {},
+   "richtungsquelle": {
+    "toe": 10
+   },
+   "ansicht": {
+    "seiteErwartetSide": {
+     "side": 10
+    },
+    "frontErwartetFrontOderBack": {
+     "back": 10
+    }
+   },
+   "jeGeschwindigkeit": {
+    "speed_0_5": {
+     "fenster": 2,
+     "kadenzFehler": {
+      "n": 2,
+      "fehlend": 0,
+      "bias": -1.518,
+      "sd": 2.919,
+      "mae": 2.064,
+      "rmse": 2.562,
+      "p95": 3.582,
+      "max": 3.582,
+      "grenzen": null
+     },
+     "aufsatzMs": {
+      "n": 12,
+      "fehlend": 0,
+      "bias": 117.725,
+      "sd": 96.54,
+      "mae": 117.725,
+      "rmse": 149.674,
+      "p95": 262.9,
+      "max": 262.9,
+      "grenzen": {
+       "unten": -71.493,
+       "oben": 306.943
+      }
+     },
+     "kontaktzeitMs": {
+      "n": 10,
+      "fehlend": 0,
+      "bias": -49.9,
+      "sd": 281.714,
+      "mae": 184.94,
+      "rmse": 271.876,
+      "p95": 668.9,
+      "max": 668.9,
+      "grenzen": {
+       "unten": -602.059,
+       "oben": 502.259
+      }
+     }
+    },
+    "speed_1_0": {
+     "fenster": 2,
+     "kadenzFehler": {
+      "n": 2,
+      "fehlend": 0,
+      "bias": 0.211,
+      "sd": 0.254,
+      "mae": 0.211,
+      "rmse": 0.277,
+      "p95": 0.39,
+      "max": 0.39,
+      "grenzen": null
+     },
+     "aufsatzMs": {
+      "n": 31,
+      "fehlend": 0,
+      "bias": 181.458,
+      "sd": 95.356,
+      "mae": 181.458,
+      "rmse": 204.271,
+      "p95": 294,
+      "max": 295.1,
+      "grenzen": {
+       "unten": -5.44,
+       "oben": 368.357
+      }
+     },
+     "kontaktzeitMs": {
+      "n": 29,
+      "fehlend": 0,
+      "bias": -292.383,
+      "sd": 179.622,
+      "mae": 292.383,
+      "rmse": 341.525,
+      "p95": 629.1,
+      "max": 685.8,
+      "grenzen": {
+       "unten": -644.442,
+       "oben": 59.677
+      }
+     }
+    },
+    "speed_1_5": {
+     "fenster": 2,
+     "kadenzFehler": {
+      "n": 2,
+      "fehlend": 0,
+      "bias": 0.12,
+      "sd": 0.153,
+      "mae": 0.12,
+      "rmse": 0.161,
+      "p95": 0.228,
+      "max": 0.228,
+      "grenzen": null
+     },
+     "aufsatzMs": {
+      "n": 35,
+      "fehlend": 0,
+      "bias": 196.223,
+      "sd": 80.796,
+      "mae": 196.223,
+      "rmse": 211.766,
+      "p95": 290.7,
+      "max": 298.9,
+      "grenzen": {
+       "unten": 37.862,
+       "oben": 354.584
+      }
+     },
+     "kontaktzeitMs": {
+      "n": 35,
+      "fehlend": 0,
+      "bias": -323.103,
+      "sd": 123.649,
+      "mae": 323.103,
+      "rmse": 345.323,
+      "p95": 550.7,
+      "max": 556.6,
+      "grenzen": {
+       "unten": -565.455,
+       "oben": -80.75
+      }
+     }
+    },
+    "speed_2_0": {
+     "fenster": 2,
+     "kadenzFehler": {
+      "n": 2,
+      "fehlend": 0,
+      "bias": 0.028,
+      "sd": 0.38,
+      "mae": 0.269,
+      "rmse": 0.27,
+      "p95": 0.297,
+      "max": 0.297,
+      "grenzen": null
+     },
+     "aufsatzMs": {
+      "n": 53,
+      "fehlend": 0,
+      "bias": 188.6,
+      "sd": 97.897,
+      "mae": 188.6,
+      "rmse": 212.068,
+      "p95": 294.7,
+      "max": 299.9,
+      "grenzen": {
+       "unten": -3.277,
+       "oben": 380.477
+      }
+     },
+     "kontaktzeitMs": {
+      "n": 50,
+      "fehlend": 0,
+      "bias": -229.684,
+      "sd": 139.932,
+      "mae": 255.932,
+      "rmse": 268.224,
+      "p95": 409,
+      "max": 466.3,
+      "grenzen": {
+       "unten": -503.951,
+       "oben": 44.583
+      }
+     }
+    },
+    "speed_2_5": {
+     "fenster": 2,
+     "kadenzFehler": {
+      "n": 2,
+      "fehlend": 0,
+      "bias": 0.33,
+      "sd": 0.31,
+      "mae": 0.33,
+      "rmse": 0.396,
+      "p95": 0.549,
+      "max": 0.549,
+      "grenzen": null
+     },
+     "aufsatzMs": {
+      "n": 105,
+      "fehlend": 0,
+      "bias": 214.712,
+      "sd": 24.857,
+      "mae": 214.712,
+      "rmse": 216.133,
+      "p95": 254.4,
+      "max": 265.7,
+      "grenzen": {
+       "unten": 165.992,
+       "oben": 263.433
+      }
+     },
+     "kontaktzeitMs": {
+      "n": 104,
+      "fehlend": 0,
+      "bias": -203.015,
+      "sd": 36.004,
+      "mae": 203.015,
+      "rmse": 206.153,
+      "p95": 271.7,
+      "max": 293.2,
+      "grenzen": {
+       "unten": -273.583,
+       "oben": -132.448
+      }
+     }
+    }
+   }
+  },
+  "rtmpose": {
+   "fenster": 10,
+   "ausgewertet": 10,
+   "fehlschlaege": {},
+   "kadenzFehler": {
+    "n": 10,
+    "fehlend": 0,
+    "bias": -0.16,
+    "sd": 1.232,
+    "mae": 0.607,
+    "rmse": 1.179,
+    "p95": 3.591,
+    "max": 3.591,
+    "grenzen": {
+     "unten": -2.574,
+     "oben": 2.255
+    }
+   },
+   "kadenzImBand": {
+    "anteil": 0.6,
+    "von": 10,
+    "bandMedian": 0.374
+   },
+   "kontakte": {
+    "gefunden": 379,
+    "uebersehen": 13,
+    "zusaetzlich": 7,
+    "recall": 0.967,
+    "precision": 0.982
+   },
+   "aufsatzMs": {
+    "n": 379,
+    "fehlend": 0,
+    "bias": 157.313,
+    "sd": 56.281,
+    "mae": 157.914,
+    "rmse": 167.052,
+    "p95": 234.6,
+    "max": 296.4,
+    "grenzen": {
+     "unten": 47.002,
+     "oben": 267.623
+    }
+   },
+   "abdruckMs": {
+    "n": 369,
+    "fehlend": 0,
+    "bias": -78.89,
+    "sd": 161.759,
+    "mae": 101.824,
+    "rmse": 179.774,
+    "p95": 379.2,
+    "max": 1224.7,
+    "grenzen": {
+     "unten": -395.938,
+     "oben": 238.158
+    }
+   },
+   "kontaktzeitMs": {
+    "n": 369,
+    "fehlend": 0,
+    "bias": -235.669,
+    "sd": 156.048,
+    "mae": 248.107,
+    "rmse": 282.533,
+    "p95": 511.3,
+    "max": 1033.8,
+    "grenzen": {
+     "unten": -541.523,
+     "oben": 70.185
+    }
+   },
+   "gezeigt": {
+    "kadenz": {
+     "true": 10
+    },
+    "kontaktzeit": {
+     "frame_rate": 10
+    },
+    "fussaufsatz": {
+     "frame_rate": 10
+    }
+   },
+   "warnungen": {},
+   "richtungsquelle": {
+    "toe": 10
+   },
+   "ansicht": {
+    "seiteErwartetSide": {
+     "side": 10
+    },
+    "frontErwartetFrontOderBack": {
+     "back": 10
+    }
+   },
+   "jeGeschwindigkeit": {
+    "speed_0_5": {
+     "fenster": 2,
+     "kadenzFehler": {
+      "n": 2,
+      "fehlend": 0,
+      "bias": -1.496,
+      "sd": 2.963,
+      "mae": 2.095,
+      "rmse": 2.574,
+      "p95": 3.591,
+      "max": 3.591,
+      "grenzen": null
+     },
+     "aufsatzMs": {
+      "n": 43,
+      "fehlend": 0,
+      "bias": 201.412,
+      "sd": 69.768,
+      "mae": 201.412,
+      "rmse": 212.887,
+      "p95": 290.3,
+      "max": 296.4,
+      "grenzen": {
+       "unten": 64.666,
+       "oben": 338.157
+      }
+     },
+     "kontaktzeitMs": {
+      "n": 41,
+      "fehlend": 0,
+      "bias": -308.412,
+      "sd": 285.572,
+      "mae": 358.841,
+      "rmse": 417.948,
+      "p95": 802.5,
+      "max": 1033.8,
+      "grenzen": {
+       "unten": -868.134,
+       "oben": 251.309
+      }
+     }
+    },
+    "speed_1_0": {
+     "fenster": 2,
+     "kadenzFehler": {
+      "n": 2,
+      "fehlend": 0,
+      "bias": 0.219,
+      "sd": 0.267,
+      "mae": 0.219,
+      "rmse": 0.289,
+      "p95": 0.408,
+      "max": 0.408,
+      "grenzen": null
+     },
+     "aufsatzMs": {
+      "n": 67,
+      "fehlend": 0,
+      "bias": 145.431,
+      "sd": 62.491,
+      "mae": 146.99,
+      "rmse": 158.105,
+      "p95": 228.3,
+      "max": 236.4,
+      "grenzen": {
+       "unten": 22.949,
+       "oben": 267.914
+      }
+     },
+     "kontaktzeitMs": {
+      "n": 65,
+      "fehlend": 0,
+      "bias": -289.925,
+      "sd": 173.31,
+      "mae": 289.925,
+      "rmse": 337.091,
+      "p95": 555.8,
+      "max": 799.7,
+      "grenzen": {
+       "unten": -629.611,
+       "oben": 49.762
+      }
+     }
+    },
+    "speed_1_5": {
+     "fenster": 2,
+     "kadenzFehler": {
+      "n": 2,
+      "fehlend": 0,
+      "bias": 0.14,
+      "sd": 0.121,
+      "mae": 0.14,
+      "rmse": 0.164,
+      "p95": 0.225,
+      "max": 0.225,
+      "grenzen": null
+     },
+     "aufsatzMs": {
+      "n": 76,
+      "fehlend": 0,
+      "bias": 151.23,
+      "sd": 56.353,
+      "mae": 151.33,
+      "rmse": 161.259,
+      "p95": 223.8,
+      "max": 235.3,
+      "grenzen": {
+       "unten": 40.778,
+       "oben": 261.682
+      }
+     },
+     "kontaktzeitMs": {
+      "n": 73,
+      "fehlend": 0,
+      "bias": -262.126,
+      "sd": 138.969,
+      "mae": 270.345,
+      "rmse": 296.24,
+      "p95": 501.2,
+      "max": 509.7,
+      "grenzen": {
+       "unten": -534.505,
+       "oben": 10.253
+      }
+     }
+    },
+    "speed_2_0": {
+     "fenster": 2,
+     "kadenzFehler": {
+      "n": 2,
+      "fehlend": 0,
+      "bias": 0.01,
+      "sd": 0.359,
+      "mae": 0.254,
+      "rmse": 0.254,
+      "p95": 0.263,
+      "max": 0.263,
+      "grenzen": null
+     },
+     "aufsatzMs": {
+      "n": 88,
+      "fehlend": 0,
+      "bias": 156.62,
+      "sd": 54.029,
+      "mae": 157.936,
+      "rmse": 165.577,
+      "p95": 217.6,
+      "max": 234.6,
+      "grenzen": {
+       "unten": 50.724,
+       "oben": 262.517
+      }
+     },
+     "kontaktzeitMs": {
+      "n": 86,
+      "fehlend": 0,
+      "bias": -214.335,
+      "sd": 122.618,
+      "mae": 236.684,
+      "rmse": 246.576,
+      "p95": 330.3,
+      "max": 605.8,
+      "grenzen": {
+       "unten": -454.666,
+       "oben": 25.997
+      }
+     }
+    },
+    "speed_2_5": {
+     "fenster": 2,
+     "kadenzFehler": {
+      "n": 2,
+      "fehlend": 0,
+      "bias": 0.33,
+      "sd": 0.299,
+      "mae": 0.33,
+      "rmse": 0.392,
+      "p95": 0.541,
+      "max": 0.541,
+      "grenzen": null
+     },
+     "aufsatzMs": {
+      "n": 105,
+      "fehlend": 0,
+      "bias": 151.817,
+      "sd": 37.199,
+      "mae": 151.817,
+      "rmse": 156.266,
+      "p95": 195.7,
+      "max": 215,
+      "grenzen": {
+       "unten": 78.908,
+       "oben": 224.727
+      }
+     },
+     "kontaktzeitMs": {
+      "n": 104,
+      "fehlend": 0,
+      "bias": -172.153,
+      "sd": 42.974,
+      "mae": 172.153,
+      "rmse": 177.385,
+      "p95": 246.9,
+      "max": 274.4,
+      "grenzen": {
+       "unten": -256.381,
+       "oben": -87.924
+      }
+     }
+    }
+   }
+  },
+  "vitpose": {
+   "fenster": 10,
+   "ausgewertet": 10,
+   "fehlschlaege": {},
+   "kadenzFehler": {
+    "n": 10,
+    "fehlend": 0,
+    "bias": -0.156,
+    "sd": 1.239,
+    "mae": 0.618,
+    "rmse": 1.186,
+    "p95": 3.608,
+    "max": 3.608,
+    "grenzen": {
+     "unten": -2.585,
+     "oben": 2.272
+    }
+   },
+   "kadenzImBand": {
+    "anteil": 0.6,
+    "von": 10,
+    "bandMedian": 0.374
+   },
+   "kontakte": {
+    "gefunden": 337,
+    "uebersehen": 55,
+    "zusaetzlich": 49,
+    "recall": 0.86,
+    "precision": 0.873
+   },
+   "aufsatzMs": {
+    "n": 337,
+    "fehlend": 0,
+    "bias": 149.82,
+    "sd": 63.569,
+    "mae": 149.82,
+    "rmse": 162.712,
+    "p95": 257.9,
+    "max": 299.3,
+    "grenzen": {
+     "unten": 25.225,
+     "oben": 274.416
+    }
+   },
+   "abdruckMs": {
+    "n": 327,
+    "fehlend": 0,
+    "bias": -201.214,
+    "sd": 217.23,
+    "mae": 222.202,
+    "rmse": 295.858,
+    "p95": 540.8,
+    "max": 724.8,
+    "grenzen": {
+     "unten": -626.986,
+     "oben": 224.558
+    }
+   },
+   "kontaktzeitMs": {
+    "n": 327,
+    "fehlend": 0,
+    "bias": -350.508,
+    "sd": 199.925,
+    "mae": 356.393,
+    "rmse": 403.365,
+    "p95": 678.6,
+    "max": 918.3,
+    "grenzen": {
+     "unten": -742.361,
+     "oben": 41.345
+    }
+   },
+   "gezeigt": {
+    "kadenz": {
+     "true": 10
+    },
+    "kontaktzeit": {
+     "frame_rate": 10
+    },
+    "fussaufsatz": {
+     "frame_rate": 10
+    }
+   },
+   "warnungen": {},
+   "richtungsquelle": {
+    "toe": 10
+   },
+   "ansicht": {
+    "seiteErwartetSide": {
+     "side": 10
+    },
+    "frontErwartetFrontOderBack": {
+     "back": 10
+    }
+   },
+   "jeGeschwindigkeit": {
+    "speed_0_5": {
+     "fenster": 2,
+     "kadenzFehler": {
+      "n": 2,
+      "fehlend": 0,
+      "bias": -1.519,
+      "sd": 2.954,
+      "mae": 2.089,
+      "rmse": 2.583,
+      "p95": 3.608,
+      "max": 3.608,
+      "grenzen": null
+     },
+     "aufsatzMs": {
+      "n": 38,
+      "fehlend": 0,
+      "bias": 142.624,
+      "sd": 63.857,
+      "mae": 142.624,
+      "rmse": 155.923,
+      "p95": 268.9,
+      "max": 270.2,
+      "grenzen": {
+       "unten": 17.464,
+       "oben": 267.784
+      }
+     },
+     "kontaktzeitMs": {
+      "n": 36,
+      "fehlend": 0,
+      "bias": -620.247,
+      "sd": 280.942,
+      "mae": 656.181,
+      "rmse": 679.295,
+      "p95": 887.8,
+      "max": 918.3,
+      "grenzen": {
+       "unten": -1170.893,
+       "oben": -69.602
+      }
+     }
+    },
+    "speed_1_0": {
+     "fenster": 2,
+     "kadenzFehler": {
+      "n": 2,
+      "fehlend": 0,
+      "bias": 0.213,
+      "sd": 0.267,
+      "mae": 0.213,
+      "rmse": 0.284,
+      "p95": 0.401,
+      "max": 0.401,
+      "grenzen": null
+     },
+     "aufsatzMs": {
+      "n": 62,
+      "fehlend": 0,
+      "bias": 92.195,
+      "sd": 51.592,
+      "mae": 92.195,
+      "rmse": 105.446,
+      "p95": 175.2,
+      "max": 248.3,
+      "grenzen": {
+       "unten": -8.926,
+       "oben": 193.316
+      }
+     },
+     "kontaktzeitMs": {
+      "n": 60,
+      "fehlend": 0,
+      "bias": -491.777,
+      "sd": 73.224,
+      "mae": 491.777,
+      "rmse": 497.108,
+      "p95": 586.7,
+      "max": 677.9,
+      "grenzen": {
+       "unten": -635.296,
+       "oben": -348.258
+      }
+     }
+    },
+    "speed_1_5": {
+     "fenster": 2,
+     "kadenzFehler": {
+      "n": 2,
+      "fehlend": 0,
+      "bias": 0.155,
+      "sd": 0.125,
+      "mae": 0.155,
+      "rmse": 0.178,
+      "p95": 0.243,
+      "max": 0.243,
+      "grenzen": null
+     },
+     "aufsatzMs": {
+      "n": 54,
+      "fehlend": 0,
+      "bias": 146.828,
+      "sd": 73.41,
+      "mae": 146.828,
+      "rmse": 163.853,
+      "p95": 293,
+      "max": 299.3,
+      "grenzen": {
+       "unten": 2.944,
+       "oben": 290.712
+      }
+     },
+     "kontaktzeitMs": {
+      "n": 52,
+      "fehlend": 0,
+      "bias": -376.569,
+      "sd": 139.209,
+      "mae": 377.212,
+      "rmse": 401.012,
+      "p95": 530.9,
+      "max": 592.7,
+      "grenzen": {
+       "unten": -649.419,
+       "oben": -103.72
+      }
+     }
+    },
+    "speed_2_0": {
+     "fenster": 2,
+     "kadenzFehler": {
+      "n": 2,
+      "fehlend": 0,
+      "bias": 0.012,
+      "sd": 0.388,
+      "mae": 0.274,
+      "rmse": 0.275,
+      "p95": 0.287,
+      "max": 0.287,
+      "grenzen": null
+     },
+     "aufsatzMs": {
+      "n": 78,
+      "fehlend": 0,
+      "bias": 179.203,
+      "sd": 58.286,
+      "mae": 179.203,
+      "rmse": 188.328,
+      "p95": 278.9,
+      "max": 294.7,
+      "grenzen": {
+       "unten": 64.962,
+       "oben": 293.443
+      }
+     },
+     "kontaktzeitMs": {
+      "n": 75,
+      "fehlend": 0,
+      "bias": -338.856,
+      "sd": 141.538,
+      "mae": 346.821,
+      "rmse": 366.864,
+      "p95": 495.5,
+      "max": 536.2,
+      "grenzen": {
+       "unten": -616.27,
+       "oben": -61.442
+      }
+     }
+    },
+    "speed_2_5": {
+     "fenster": 2,
+     "kadenzFehler": {
+      "n": 2,
+      "fehlend": 0,
+      "bias": 0.358,
+      "sd": 0.293,
+      "mae": 0.358,
+      "rmse": 0.414,
+      "p95": 0.565,
+      "max": 0.565,
+      "grenzen": null
+     },
+     "aufsatzMs": {
+      "n": 105,
+      "fehlend": 0,
+      "bias": 166.163,
+      "sd": 43.148,
+      "mae": 166.163,
+      "rmse": 171.622,
+      "p95": 229.9,
+      "max": 246.7,
+      "grenzen": {
+       "unten": 81.593,
+       "oben": 250.733
+      }
+     },
+     "kontaktzeitMs": {
+      "n": 104,
+      "fehlend": 0,
+      "bias": -171.008,
+      "sd": 50.956,
+      "mae": 171.008,
+      "rmse": 178.368,
+      "p95": 248.6,
+      "max": 313.7,
+      "grenzen": {
+       "unten": -270.881,
+       "oben": -71.134
+      }
+     }
+    }
+   }
+  }
+ },
+ "zaehlerNegativkontrolle": {
+  "gleichgewicht|back_squat|qualisys": {
+   "fenster": 8,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 7.1,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|lunge|qualisys": {
+   "fenster": 8,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 7.1,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|back_squat|mediapipe": {
+   "fenster": 8,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 7.1,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|lunge|mediapipe": {
+   "fenster": 8,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 7.1,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|back_squat|rtmpose": {
+   "fenster": 8,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 7.1,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|lunge|rtmpose": {
+   "fenster": 8,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 7.1,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|back_squat|vitpose": {
+   "fenster": 8,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 7.1,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|lunge|vitpose": {
+   "fenster": 8,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 7.1,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|back_squat|qualisys": {
+   "fenster": 10,
+   "mitZaehlung": 2,
+   "gezaehltSumme": 9,
+   "minutenGesamt": 3.3,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 2.73
+  },
+  "laufband|lunge|qualisys": {
+   "fenster": 10,
+   "mitZaehlung": 2,
+   "gezaehltSumme": 9,
+   "minutenGesamt": 3.3,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 2.73
+  },
+  "laufband|back_squat|mediapipe": {
+   "fenster": 10,
+   "mitZaehlung": 1,
+   "gezaehltSumme": 1,
+   "minutenGesamt": 3.3,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0.3
+  },
+  "laufband|lunge|mediapipe": {
+   "fenster": 10,
+   "mitZaehlung": 1,
+   "gezaehltSumme": 1,
+   "minutenGesamt": 3.3,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0.3
+  },
+  "laufband|back_squat|rtmpose": {
+   "fenster": 10,
+   "mitZaehlung": 2,
+   "gezaehltSumme": 5,
+   "minutenGesamt": 3.3,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 1.52
+  },
+  "laufband|lunge|rtmpose": {
+   "fenster": 10,
+   "mitZaehlung": 2,
+   "gezaehltSumme": 5,
+   "minutenGesamt": 3.3,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 1.52
+  },
+  "laufband|back_squat|vitpose": {
+   "fenster": 10,
+   "mitZaehlung": 2,
+   "gezaehltSumme": 2,
+   "minutenGesamt": 3.3,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0.61
+  },
+  "laufband|lunge|vitpose": {
+   "fenster": 10,
+   "mitZaehlung": 2,
+   "gezaehltSumme": 2,
+   "minutenGesamt": 3.3,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0.61
+  }
+ },
+ "zaehlerNegativkontrolleJeBedingung": {
+  "gleichgewicht|eyes_open_solid|back_squat|qualisys": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_open_solid|lunge|qualisys": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_open_solid|back_squat|mediapipe": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_open_solid|lunge|mediapipe": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_open_solid|back_squat|rtmpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_open_solid|lunge|rtmpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_open_solid|back_squat|vitpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_open_solid|lunge|vitpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_closed_solid|back_squat|qualisys": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_closed_solid|lunge|qualisys": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_closed_solid|back_squat|mediapipe": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_closed_solid|lunge|mediapipe": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_closed_solid|back_squat|rtmpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_closed_solid|lunge|rtmpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_closed_solid|back_squat|vitpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_closed_solid|lunge|vitpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_open_foam|back_squat|qualisys": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_open_foam|lunge|qualisys": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_open_foam|back_squat|mediapipe": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_open_foam|lunge|mediapipe": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_open_foam|back_squat|rtmpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_open_foam|lunge|rtmpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_open_foam|back_squat|vitpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_open_foam|lunge|vitpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_closed_foam|back_squat|qualisys": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_closed_foam|lunge|qualisys": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_closed_foam|back_squat|mediapipe": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_closed_foam|lunge|mediapipe": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_closed_foam|back_squat|rtmpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_closed_foam|lunge|rtmpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_closed_foam|back_squat|vitpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "gleichgewicht|eyes_closed_foam|lunge|vitpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 1.8,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_0_5|back_squat|qualisys": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_0_5|lunge|qualisys": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_0_5|back_squat|mediapipe": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_0_5|lunge|mediapipe": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_0_5|back_squat|rtmpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_0_5|lunge|rtmpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_0_5|back_squat|vitpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_0_5|lunge|vitpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_1_0|back_squat|qualisys": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_1_0|lunge|qualisys": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_1_0|back_squat|mediapipe": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_1_0|lunge|mediapipe": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_1_0|back_squat|rtmpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_1_0|lunge|rtmpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_1_0|back_squat|vitpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_1_0|lunge|vitpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_1_5|back_squat|qualisys": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_1_5|lunge|qualisys": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_1_5|back_squat|mediapipe": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_1_5|lunge|mediapipe": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_1_5|back_squat|rtmpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_1_5|lunge|rtmpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_1_5|back_squat|vitpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_1_5|lunge|vitpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_2_0|back_squat|qualisys": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_2_0|lunge|qualisys": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_2_0|back_squat|mediapipe": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_2_0|lunge|mediapipe": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_2_0|back_squat|rtmpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_2_0|lunge|rtmpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_2_0|back_squat|vitpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_2_0|lunge|vitpose": {
+   "fenster": 2,
+   "mitZaehlung": 0,
+   "gezaehltSumme": 0,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 0
+  },
+  "laufband|speed_2_5|back_squat|qualisys": {
+   "fenster": 2,
+   "mitZaehlung": 2,
+   "gezaehltSumme": 9,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 12.86
+  },
+  "laufband|speed_2_5|lunge|qualisys": {
+   "fenster": 2,
+   "mitZaehlung": 2,
+   "gezaehltSumme": 9,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 12.86
+  },
+  "laufband|speed_2_5|back_squat|mediapipe": {
+   "fenster": 2,
+   "mitZaehlung": 1,
+   "gezaehltSumme": 1,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 1.43
+  },
+  "laufband|speed_2_5|lunge|mediapipe": {
+   "fenster": 2,
+   "mitZaehlung": 1,
+   "gezaehltSumme": 1,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 1.43
+  },
+  "laufband|speed_2_5|back_squat|rtmpose": {
+   "fenster": 2,
+   "mitZaehlung": 2,
+   "gezaehltSumme": 5,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 7.14
+  },
+  "laufband|speed_2_5|lunge|rtmpose": {
+   "fenster": 2,
+   "mitZaehlung": 2,
+   "gezaehltSumme": 5,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 7.14
+  },
+  "laufband|speed_2_5|back_squat|vitpose": {
+   "fenster": 2,
+   "mitZaehlung": 2,
+   "gezaehltSumme": 2,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 2.86
+  },
+  "laufband|speed_2_5|lunge|vitpose": {
+   "fenster": 2,
+   "mitZaehlung": 2,
+   "gezaehltSumme": 2,
+   "minutenGesamt": 0.7,
+   "ansichtSeiteMittel": 1,
+   "falschJeMinute": 2.86
+  }
+ },
+ "baselines": {
+  "kadenzKonstant": {
+   "vorhersage": 118,
+   "mae": 23.43
+  },
+  "kadenzMedianJeGeschwindigkeit": {
+   "vorhersage": {
+    "speed_0_5": 75.3,
+    "speed_1_0": 101.8,
+    "speed_1_5": 118,
+    "speed_2_0": 134.6,
+    "speed_2_5": 159.6
+   },
+   "mae": 0.27
+  },
+  "zaehlerNegativ": "Vorhersage «0 Wiederholungen» ist in der Negativkontrolle immer richtig; jede Zählung ist ein Fehler",
+  "hinweis": "Median im eigenen Kollektiv (optimistisch)"
+ }
+}
