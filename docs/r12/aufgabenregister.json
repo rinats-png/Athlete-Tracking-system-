@@ -359,8 +359,8 @@
       "quelle": [
         "docs/r11/performance.md"
       ],
-      "stand": "offen",
-      "basis": null,
+      "stand": "Teil 1 gestartet (ohne Kamera/Welle 2)",
+      "basis": "9aa7b79",
       "zweig": null,
       "commits": []
     },
