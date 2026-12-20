@@ -110,6 +110,13 @@ export interface GaitStep {
   visibility: number
   near: boolean
   scored: boolean
+  /**
+   * Richtung des Bodens im Bild dieses Schritts (Grad, im normierten Bild:
+   * Laufrichtung nach rechts, y nach oben): die Fußlinie im flachen Stand,
+   * über die Nachbarschritte geglättet. Bezug für Winkel gegen die Senkrechte
+   * (R12.10); NaN, wenn kein flacher Stand gefunden wurde.
+   */
+  groundAngle: number
 }
 
 export interface GaitAnalysis {
@@ -117,6 +124,8 @@ export interface GaitAnalysis {
   direction: 1 | -1
   directionSource: 'nose' | 'toe' | 'unknown'
   frameRate: number
+  /** Gelesene Bilder je Sekunde, Lücken eingerechnet ((N−1)/Dauer, R11.9 O2). */
+  effectiveFrameRate: number
   duration: number
   stepTime: number
   legLengthPx: number
@@ -846,6 +855,7 @@ export function analyzeGait(
       visibility: v.visibility,
       near,
       scored: near && v.visibility >= opt.scoreVisibility && Number.isFinite(v.strikeAngle),
+      groundAngle: Number.isFinite(st.flatFootLine ?? NaN) ? st.groundAngle : NaN,
     }
   })
 
@@ -871,6 +881,7 @@ export function analyzeGait(
     direction,
     directionSource: source,
     frameRate: 1 / medianStep(t),
+    effectiveFrameRate: t[N - 1] > t[0] ? (N - 1) / (t[N - 1] - t[0]) : 1 / medianStep(t),
     duration: t[N - 1] - t[0],
     stepTime: T,
     legLengthPx: legLength,
@@ -931,18 +942,36 @@ export interface GaitErrorBand {
   strikeMean95: number
   /** Kontaktzeit, Mittel je Durchlauf, 95 % der Abweichung, ms */
   contactMean95Ms: number
+  /** Nachgebildete Störungen des Videos (R11.9 O2); fehlt bei älteren Bändern. */
+  conditions?: { dropShare: number; jitter: number; lowVisShare: number }
+  /** Kinematik (R12.10): 95 % der Abweichung des Mittels je Durchlauf, je Kennzahl (`CycleMetric`) */
+  kin?: Record<string, number>
+  /** Durchläufe mit Kinematik (die wenigsten je Kennzahl) */
+  kinRuns?: number
+  /** Seitenunterschied der Schrittzeit, 95 % der Abweichung, Prozentpunkte */
+  stepAsym95?: number
+  /** Streuung der Schrittzeit eines streng gleichmäßigen Läufers (Messrauschen), 95 %, ms */
+  stepSd95Ms?: number
+  /** Abdruck in Prozent des Zyklus, 95 % der Abweichung */
+  toeOff95Pct?: number
+  /** Unterschied zweite − erste Hälfte des Videos, 95 % der Abweichung, je Abschnitt-Kennzahl (`SectionMetric`) */
+  section95?: Record<string, number>
 }
+
+export type GaitWarning = 'short' | 'oblique' | 'uncertain_legs' | 'feet_swapped' | 'seek_timing' | 'dropped_frames' | 'interrupted'
 
 export type Shown<T> = ({ shown: true } & T) | { shown: false; reason: string }
 
 export interface GaitReport {
   frameRate: number
+  /** Gelesene Bilder je Sekunde, Lücken eingerechnet: daran hängen die Schwellen (R11.9 O2). Fehlt nur bei Berichten vor 1.1.0. */
+  effectiveFrameRate?: number
   duration: number
   cadence: Shown<{ value: number; band: number; contacts: number }>
   contactTime: Shown<{ valueMs: number; bandMs: number; n: number }>
   footStrike: Shown<{ angle: number; band: number; stepBand: number; n: number; cls: StrikeClass | null; between: [StrikeClass, StrikeClass] | null }>
   stepLength: Shown<{ value: number; band: number }>
-  warnings: ('short' | 'oblique' | 'uncertain_legs' | 'feet_swapped' | 'seek_timing' | 'dropped_frames')[]
+  warnings: GaitWarning[]
   nearSide: Side
 }
 
@@ -954,7 +983,7 @@ export interface GaitReport {
 export function gaitReport(
   a: GaitAnalysis,
   band: GaitErrorBand,
-  opts: { speedMs?: number | null; seekTiming?: boolean; droppedShare?: number } = {},
+  opts: { speedMs?: number | null; seekTiming?: boolean; droppedShare?: number; interrupted?: boolean } = {},
 ): GaitReport {
   const warnings: GaitReport['warnings'] = []
   if (a.duration < GAIT_MIN_DURATION_S) warnings.push('short')
@@ -963,6 +992,13 @@ export function gaitReport(
   if (a.swappedFrames > 0.2 * a.duration * a.frameRate) warnings.push('feet_swapped')
   if (opts.seekTiming) warnings.push('seek_timing')
   if ((opts.droppedShare ?? 0) > 0.05) warnings.push('dropped_frames')
+  // R11.9 O3: Lesen vorzeitig beendet (App im Hintergrund, Stillstand)
+  if (opts.interrupted) warnings.push('interrupted')
+
+  // R11.9 O2: Schwellen an der wirksamen Bildrate, nicht am Median der
+  // Abstände — fehlen Bilder, liegen Ereignisse öfter in einer Lücke.
+  const fps = Number.isFinite(a.effectiveFrameRate) ? Math.min(a.effectiveFrameRate, a.frameRate) : a.frameRate
+  const fpsReason = (min: number) => (opts.seekTiming ? 'seek_timing' : a.frameRate >= min ? 'missing_frames' : 'frame_rate')
 
   const cadence: GaitReport['cadence'] = Number.isFinite(a.cadence.value)
     ? { shown: true, value: a.cadence.value, band: band.cadence95, contacts: a.cadence.contacts }
@@ -971,19 +1007,21 @@ export function gaitReport(
   const scored = a.steps.filter((s) => s.scored)
   let contactTime: GaitReport['contactTime']
   // Zeitpunkte aus Suchschritten sind nicht die Bildzeitpunkte: keine Kontaktzeit
-  if (opts.seekTiming || a.frameRate < GAIT_MIN_FPS.contact) contactTime = { shown: false, reason: opts.seekTiming ? 'seek_timing' : 'frame_rate' }
+  if (opts.seekTiming || fps < GAIT_MIN_FPS.contact) contactTime = { shown: false, reason: fpsReason(GAIT_MIN_FPS.contact) }
   else {
     const ct = scored.map((s) => s.contactTime).filter(Number.isFinite)
     if (ct.length < 3) contactTime = { shown: false, reason: 'too_few_contacts' }
     else {
       const sd = std(ct, 1)
       const stat = (1.96 * sd) / Math.sqrt(ct.length)
-      contactTime = { shown: true, valueMs: 1000 * mean(ct), bandMs: Math.hypot(band.contactMean95Ms, 1000 * stat), n: ct.length }
+      // Untergrenze: ein Bildintervall (wirksam). Was zwischen zwei Bildern
+      // geschah, hat keine Kamera gesehen (R12.10).
+      contactTime = { shown: true, valueMs: 1000 * mean(ct), bandMs: Math.max(Math.hypot(band.contactMean95Ms, 1000 * stat), 1000 / fps), n: ct.length }
     }
   }
 
   let footStrike: GaitReport['footStrike']
-  if (opts.seekTiming || a.frameRate < GAIT_MIN_FPS.strike) footStrike = { shown: false, reason: opts.seekTiming ? 'seek_timing' : 'frame_rate' }
+  if (opts.seekTiming || fps < GAIT_MIN_FPS.strike) footStrike = { shown: false, reason: fpsReason(GAIT_MIN_FPS.strike) }
   // Schräge Kamera: der Winkel fällt um einen unbekannten Betrag zu klein aus;
   // das Fehlerband aus der künstlichen Prüfung (Seitenansicht) deckt das nicht.
   // Ein Winkel ± Band und gar eine Klasse wären dann erfundene Genauigkeit (R11.9).
@@ -1012,7 +1050,7 @@ export function gaitReport(
     stepLength = { shown: true, value, band: (value * cadence.band) / cadence.value }
   }
 
-  return { frameRate: a.frameRate, duration: a.duration, cadence, contactTime, footStrike, stepLength, warnings, nearSide: a.nearSide }
+  return { frameRate: a.frameRate, effectiveFrameRate: fps, duration: a.duration, cadence, contactTime, footStrike, stepLength, warnings, nearSide: a.nearSide }
 }
 
 // ---------------------------------------------------------------------------
@@ -1024,7 +1062,9 @@ export function gaitReport(
  * Wert später seiner Rechnung zugeordnet werden kann. Erhöhen, wenn sich an
  * der Messkette oder am Fehlerband etwas ändert, das Werte verschiebt.
  */
-export const GAIT_ANALYSIS_VERSION = '1.0.0'
+export const GAIT_ANALYSIS_VERSION = '1.1.0'
+// 1.1.0 (R12.10): Schwellen an der wirksamen Bildrate, Kontaktzeit-Band nie
+// unter einem Bildintervall, Fehlerband mit nachgebildeten Bildausfällen.
 
 export type GaitEntry = Extract<StoredMotionEntry, { kind: 'gait' }>
 
