@@ -214,10 +214,14 @@
         "docs/r11/uebungskatalog-pruefung.md",
         "docs/training-engine.md"
       ],
-      "stand": "offen",
-      "basis": null,
-      "zweig": null,
-      "commits": []
+      "stand": "erledigt (Abnahme offen)",
+      "basis": "4ec35fa",
+      "zweig": "worktree-agent-ac8faaf0d3378cf8d",
+      "commits": [
+        "bb70292",
+        "240ff8d",
+        "e6b5889 (M1, Koordinator)"
+      ]
     },
     {
       "id": "R12.1a",

@@ -23,7 +23,7 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 | R12.11 | Hantelanalyse, VBT | 1 | gestartet | `hantelanalyse.md` |
 | R12.12 | Sprungdiagnostik | 1 | gestartet | `sprungdiagnostik.md` |
 | R12.13 + R12.14 | Technologien, Referenzdatensätze | 1 | Stufe 0 erledigt (002c842 → c94b054); Freigaben F1–F4, K2, D1–D5 offen | `technologievergleich.md`, `referenzdatensaetze.md` |
-| R12.15 | Sportwissenschaft, Abnahmemappe | 1 | gestartet | `sportwissenschaft.md` |
+| R12.15 | Sportwissenschaft, Abnahmemappe | 1 | erledigt: 139 Prüfbögen (31 P1), Entscheidungen offen | `sportwissenschaft.md` |
 | R12.16 | Leistung, Speicherlecks | 3 | wartet | `performance.md` |
 | R12.18 | Unabhängige Abschlussprüfung | 3 | wartet | `abschlussbericht.md` |
 
@@ -82,3 +82,15 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
   - Plausibilität, Seitentausch, Personenwechsel, Tracker mit getrennten Mess- und Anzeigewerten;
   - kameranahe Seite; Knöchelwinkel nicht zur Bewertung.
   - 83 Fälle, nur synthetisch geprüft (Stufe 3). Die Anbindung an `pose.ts` ist an R12.5/R12.17 übergeben.
+- R12.15 zusammengeführt:
+  - Quellen geprüft: 56 DOIs im Bestand, 58 neue Kandidaten.
+  - 13 fehlerhafte Quellenangaben an 21 Stellen berichtigt.
+  - 15 von 18 Regeln ohne Quelle tragen jetzt geprüfte Quellen (nur Abstracts gelesen, `fulltext_checked: false`).
+  - Beobachteter Energieumsatz: Die Gewichtsänderung wurde über 28 statt 21 Tage verteilt, Defizit und Überschuss waren
+    damit um ein Viertel zu klein (algorithmVersion 1.1.0).
+  - Laktatschwelle: wird jetzt in Stufenfolge gelesen statt nach Laktat sortiert.
+  - Abnahmemappe `docs/r12/abnahmemappe/` mit 139 Bögen; keine Entscheidung eingetragen.
+  - Alle 37 Regeln bleiben `DRAFT_UNREVIEWED`.
+- Vom Koordinator nachgezogen (Regel 6, Bogen M1): Das Plandetail zeigte bei 10 Seed-Tests einen «typischen Messfehler
+  (Literatur)» mit Hopkins 2000 als Quelle, die diese Werte nicht enthält. Bis zur Entscheidung ausgeblendet
+  (Seed-Korrekturen 28–37, jetzt auch für Tests); mit Prüffall.
