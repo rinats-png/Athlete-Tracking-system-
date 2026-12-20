@@ -15,3 +15,11 @@ Stand: 20.12.2026. Auftrag `auftrag.md`, Nachtrag `nachtrag-werkzeuge.md`. Stufe
 | R13-Q | Unabhängige Prüfung, Endbenchmarks, volle Suite, Abschlussbericht | zuletzt |
 
 Noch keine realen Daten verarbeitet; Zahlen folgen erst aus Messungen.
+
+## Erste reale Ergebnisse (Zwischenstand, noch nicht zusammengeführt)
+- MyDeadlift: 191 Videos geladen, Prüfsummen bestätigt. Gruppen nach Personen: 131 Entwicklung (S01, S02, S03, S05, S06),
+  60 Test (S04, S07), gesperrt. Tatsächliches Format 480×848 hochkant, 30 fps, ≈ 4 s (Eintrag nennt 1920×1080).
+- Erster vollständiger Ablauf (echtes Modell lite/CPU, produktiver Weg `detectPose` → `appLandmarks` → `stepCounter`):
+  3 Entwicklungsvideos, Regel `deadlift` 3/3 genau 1 Wiederholung; `hip_hinge` 0/3 (Regel erwartet Beginn im Stand).
+  Hüftwinkel gegen Datensatz-CSV (selbst MediaPipe, keine Referenz): Bias +2…+3°, MAE 4–7°. ≈ 36–50 ms je Erkennung.
+  Stufe 4 (real, Entwicklungsdaten, n = 3) – keine Verallgemeinerung. Restliche 128 Entwicklungsvideos laufen.
