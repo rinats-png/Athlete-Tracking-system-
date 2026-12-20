@@ -24,6 +24,7 @@ Belege zu jedem Punkt: `funktionsmatrix.md` (Kennungen in Klammern) und die Pake
 | A15 | **Vorwarnung ab etwa 80 % Speicher:** Schwelle und Text | Produkt- und Textentscheidung | Erst die Meldung bei vollem Speicher warnt | R11.7 E3 |
 | A16 | **Satz-Fokus beim Start einer Einheit in den Blick holen** (360 × 780: Eingabe liegt unter der Navigation) | Verändert das Erscheinungsbild der Trainingsansicht | Einmal scrollen; Erfassen sonst mit einem Tipp je Satz | `ux-ui.md` §4 |
 | A17 | **Stripe-Webhook:** Ereignisse `checkout.session.async_payment_succeeded/failed` im Dashboard abonnieren; Server-Patches M-06/07/10 ausrollen | Konto- und Ausrollschritt (A4, A7) | Code fertig, nicht ausgerollt | M-06, M-07, M-10 |
+| A18 | **Flaches Querformat im Training** (Höhe unter 540 px): Das Vollbild blendet Nebenknöpfe aus, z. B. «+15 s» in der Pause und die Gewichtsverstellung | Verändert das Erscheinungsbild der Trainingsansicht | Im Querformat Pause nicht verlängerbar; 5 Prüffälle sind im Querformat-Projekt deshalb rot, auf Telefon, Tablet und Desktop grün | `Stage.tsx` `LAND_HIDE`, R11.13 |
 | A13 | **Datenschutzerklärung:** Satz zu Kamera, Mikrofon, Standort und lokalem Video | Rechtstext | Verarbeitung findet statt (nur auf dem Gerät), ist aber nicht beschrieben | R11.9 O6 |
 
 ## B. Fachliche Freigaben (Trainer, Sportwissenschaft)

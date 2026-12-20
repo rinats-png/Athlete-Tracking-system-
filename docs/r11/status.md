@@ -11,7 +11,7 @@ berechnet, nicht geschätzt.
 | R11.2 | Fachprüfung 128 Übungen, EX_STR_ACC_033 | fertig: 54 Korrekturen (Entwurf), 033 = Beinbeuger stehend am Kabel | `uebungskatalog-pruefung.md` |
 | R11.3 | Unabhängige Bildprüfung A–D, Abnahmeansicht | fertig; nach Nachbesserung A 92 · B 36 · C 0 · D 0 (16 von 30 Credits) | `bildabnahme.md` |
 | R11.4 | Sportwissenschaftliche Validierung | fertig: 68 Formeln (A 30 · B 18 · C 20), Shuttle-Run kritisch behoben | `sportwissenschaft.md` |
-| R11.5 | Langzeitsimulation 20 Profile, 6/12 Monate | fertig: 24 Profile; Umstellung «heute» = Ortstag läuft | `langzeitsimulation.md` |
+| R11.5 | Langzeitsimulation 20 Profile, 6/12 Monate | fertig: 24 Profile; «heute» und alle Tageszuordnungen = Ortstag (8ec4392) | `langzeitsimulation.md` |
 | R11.6 | Offline und Datenintegrität | fertig: 2 hoch, 6 mittel, 4 gering behoben (Abgleich über Tabs gesperrt) | `datenintegritaet.md` |
 | R11.7 | Performance und Skalierung | fertig: /training an der Speichergrenze 5,0 s → 0,55 s, 59 755 → 1 234 Knoten; IndexedDB als Hauptspeicher zur Entscheidung | `performance.md` |
 | R11.8 | UX/UI alle Breiten, 8 Sprachen | fertig: 2 442 Ansichten, 5 Befunde behoben (Satz-Fokus 320–390 px hoch); 1 Gestaltungsfrage | `ux-ui.md` |
@@ -19,7 +19,7 @@ berechnet, nicht geschätzt.
 | R11.10 | Sicherheit und Datenschutz | fertig: 2 hoch behoben, S-08 und S-10 nachgezogen; npm audit offen (Freigabe) | `sicherheit.md` |
 | R11.11 | Freemium und Monetarisierung | fertig: M-06/07/10 im Code behoben (nicht ausgerollt); Schranken als Betreiberentscheidung | `monetarisierung.md` |
 | R11.12 | Wettbewerbsvergleich | fertig | `wettbewerbsvergleich.md` |
-| R11.13 | Unabhängige Abschlussprüfung, volle Suite | wartet | `abschlussbericht.md` |
+| R11.13 | Unabhängige Abschlussprüfung, volle Suite | Prüfung fertig: 0 kritisch, 5 mittel behoben (3f3c6e2); Volllauf läuft | `abschlussbericht.md` |
 
 ## Verlauf
 - 20.12.: Start R11, Stand geprüft (keine Zwischenänderungen seit `077b5a8`).
@@ -53,3 +53,6 @@ berechnet, nicht geschätzt.
 - R11.7 zusammengeführt (a9a8d7c): Liste seitenweise, Verläufe als Pfad, Notsicherung in IndexedDB bei vollem
   Speicher. Beim Zusammenführen Pfad-Schwelle 90 → 40 Punkte (mit vollem Katalog sonst 2 598 Knoten).
 - Abgleich über alle Tabs gesperrt (`navigator.locks`), Bestand erst in der Sperre gelesen; M-13 Stripe-Kunde wiederverwendet.
+- R11.13 unabhängige Prüfung: keine kritischen Befunde. Behoben: e1RM-Grenze der Zusammenfassung, `DERIVE_VERSION`,
+  Regel-11-Sperre in Freiem Training und Suche, Zweitschrift nach Löschen im anderen Tab, Webhook nach Kontolöschung;
+  dazu Formelnamen in 8 Sprachen. Ortstag-Umstellung (100 Stellen, 81 Dateien) zusammengeführt.
