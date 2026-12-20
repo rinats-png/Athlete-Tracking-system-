@@ -127,6 +127,31 @@ export function jointAngle(a: Landmark, b: Landmark, c: Landmark, aspect = 1): n
   return (Math.acos(cos) * 180) / Math.PI
 }
 
+/**
+ * Räumlicher Winkel am Punkt b (R12.19a, Verfahren «räumlich» und «adaptiv»):
+ * wie `jointAngle`, aber mit der geschätzten Tiefe z (im Maßstab von x, also
+ * wie x mit `aspect` auf Bildhöhen umgerechnet). Fehlt z an einem der drei
+ * Punkte, gilt der Bildwinkel. Die Tiefe ist eine Modellschätzung
+ * (skeleton/landmarks.ts); ob sie hier eingeht, entscheidet allein, welche
+ * Punkte `motionPipeline` mit z weitergibt.
+ */
+export function jointAngle3d(a: Landmark, b: Landmark, c: Landmark, aspect = 1): number {
+  if (a.z == null || b.z == null || c.z == null || !Number.isFinite(a.z + b.z + c.z)) return jointAngle(a, b, c, aspect)
+  const v1 = { x: (a.x - b.x) * aspect, y: a.y - b.y, z: (a.z - b.z) * aspect }
+  const v2 = { x: (c.x - b.x) * aspect, y: c.y - b.y, z: (c.z - b.z) * aspect }
+  const n = Math.hypot(v1.x, v1.y, v1.z) * Math.hypot(v2.x, v2.y, v2.z)
+  if (n === 0) return 180
+  const cos = Math.min(1, Math.max(-1, (v1.x * v2.x + v1.y * v2.y + v1.z * v2.z) / n))
+  return (Math.acos(cos) * 180) / Math.PI
+}
+
+/** Räumliche Neigung a → b gegen die Waagerechte: waagerechter Anteil aus x und z (R12.19a); ohne z wie `inclineAngle`. */
+export function inclineAngle3d(a: Landmark, b: Landmark, aspect = 1): number {
+  if (a.z == null || b.z == null || !Number.isFinite(a.z + b.z)) return inclineAngle(a, b, aspect)
+  const dx = Math.hypot((b.x - a.x) * aspect, (b.z - a.z) * aspect)
+  return (Math.atan2(a.y - b.y, dx) * 180) / Math.PI
+}
+
 /** Neigung des Segments a → b gegen die Waagerechte (0 = waagerecht, 90 = senkrecht nach oben, bis 180). */
 export function inclineAngle(a: Landmark, b: Landmark, aspect = 1): number {
   const dx = Math.abs((b.x - a.x) * aspect)
@@ -153,7 +178,7 @@ function torsoLength(lm: Landmark[], aspect: number): number | null {
 }
 
 /** Zählgröße auf einer Seite; null, wenn ein Punkt fehlt. Liefert auch die schlechteste Sichtbarkeit. */
-function angleOnSide(id: AngleId, lm: Landmark[], side: 0 | 1, aspect: number): { angle: number; vis: number } | null {
+function angleOnSide(id: AngleId, lm: Landmark[], side: 0 | 1, aspect: number, spatial = false): { angle: number; vis: number } | null {
   const spec = ANGLES[id]
   const visOf = (ps: Landmark[]) => Math.min(...ps.map((p) => p.visibility ?? 1))
   if (spec.kind === 'spread') {
@@ -181,7 +206,7 @@ function angleOnSide(id: AngleId, lm: Landmark[], side: 0 | 1, aspect: number): 
   if (!pts.every(visible)) return null
   const vis = visOf(pts as Landmark[])
   const [a, b, c] = pts as Landmark[]
-  const angle = spec.kind === 'joint' ? jointAngle(a, b, c, aspect) : inclineAngle(a, b, aspect)
+  const angle = spec.kind === 'joint' ? (spatial ? jointAngle3d : jointAngle)(a, b, c, aspect) : (spatial ? inclineAngle3d : inclineAngle)(a, b, aspect)
   return { angle, vis }
 }
 
@@ -190,13 +215,13 @@ function angleOnSide(id: AngleId, lm: Landmark[], side: 0 | 1, aspect: number): 
  * wenn keine erkannt ist. Bei «height» mit «higher» (einarmig) zählt die
  * höhere Seite — die arbeitende Hand.
  */
-export function bestAngle(id: AngleId, lm: Landmark[] | null, aspect = 1): { angle: number; side: 0 | 1 } | null {
+export function bestAngle(id: AngleId, lm: Landmark[] | null, aspect = 1, spatial = false): { angle: number; side: 0 | 1 } | null {
   if (!lm) return null
   const spec = ANGLES[id]
   const higher = spec.kind === 'height' && spec.pick === 'higher'
   let best: { angle: number; side: 0 | 1; vis: number } | null = null
   for (const side of [0, 1] as const) {
-    const r = angleOnSide(id, lm, side, aspect)
+    const r = angleOnSide(id, lm, side, aspect, spatial)
     if (r && (!best || (higher ? r.angle > best.angle : r.vis > best.vis))) best = { ...r, side }
   }
   return best ? { angle: best.angle, side: best.side } : null
@@ -712,6 +737,12 @@ export interface CounterState {
   quality: CounterQualityState
   /** Für den Satz gebundene Seite des Zählwinkels (R12.2b); null bis zum ersten erkannten Winkel. */
   side?: SideBinding | null
+  /**
+   * Zählwinkel räumlich (R12.19a): Gelenk- und Neigungswinkel nehmen die Tiefe z der Punkte
+   * mit, wo sie geliefert wird (`jointAngle3d`). Nur die Verfahren «räumlich» und «adaptiv» der
+   * `motionPipeline` setzen das; ohne (Standard) zählt der Bildwinkel wie bisher.
+   */
+  spatial?: boolean
 }
 
 /**
@@ -742,10 +773,10 @@ export const SIDE_SWITCH_S = 0.5
  * Zählgröße auf der gebundenen Seite (R12.2b). «higher» (die höhere Hand)
  * und «spread» (beide Seiten zugleich) wählen wie bisher je Bild.
  */
-export function boundAngle(id: AngleId, lm: Landmark[] | null, aspect: number, bind: SideBinding | null, t: number): { best: { angle: number; side: 0 | 1 } | null; bind: SideBinding | null } {
+export function boundAngle(id: AngleId, lm: Landmark[] | null, aspect: number, bind: SideBinding | null, t: number, spatial = false): { best: { angle: number; side: 0 | 1 } | null; bind: SideBinding | null } {
   const spec = ANGLES[id]
-  if (!lm || spec.kind === 'spread' || (spec.kind === 'height' && spec.pick === 'higher')) return { best: bestAngle(id, lm, aspect), bind }
-  const r = [angleOnSide(id, lm, 0, aspect), angleOnSide(id, lm, 1, aspect)] as const
+  if (!lm || spec.kind === 'spread' || (spec.kind === 'height' && spec.pick === 'higher')) return { best: bestAngle(id, lm, aspect, spatial), bind }
+  const r = [angleOnSide(id, lm, 0, aspect, spatial), angleOnSide(id, lm, 1, aspect, spatial)] as const
   if (!bind) {
     const side: 0 | 1 | null = r[0] && (!r[1] || r[0].vis >= r[1].vis) ? 0 : r[1] ? 1 : null
     return side == null ? { best: null, bind: null } : { best: { angle: (r[side] as { angle: number }).angle, side }, bind: { side, since: null } }
@@ -779,7 +810,7 @@ export interface CounterQualityState {
 
 const QUALITY_KEEP = 150
 
-export const startCounter = (rule: CameraExercise): CounterState => ({ rule, stream: startStream<FrameContext>(), reps: startReps(), quality: { dts: [], resid: [], lastT: null }, side: null })
+export const startCounter = (rule: CameraExercise, opt: { spatial?: boolean } = {}): CounterState => ({ rule, stream: startStream<FrameContext>(), reps: startReps(), quality: { dts: [], resid: [], lastT: null }, side: null, ...(opt.spatial ? { spatial: true } : {}) })
 
 const keep = (xs: number[], v: number) => (xs.length >= QUALITY_KEEP ? [...xs.slice(xs.length - QUALITY_KEEP + 1), v] : [...xs, v])
 
@@ -790,7 +821,7 @@ const keep = (xs: number[], v: number) => (xs.length >= QUALITY_KEEP ? [...xs.sl
  * länger verdeckt zählt nichts.
  */
 export function stepCounter(state: CounterState, t: number, landmarks: Landmark[] | null, aspect = 1): CounterState {
-  const { best, bind } = boundAngle(state.rule.count, landmarks, aspect, state.side ?? null, t)
+  const { best, bind } = boundAngle(state.rule.count, landmarks, aspect, state.side ?? null, t, state.spatial ?? false)
   const ctx: FrameContext = { landmarks, side: best?.side ?? 0, aspect, raw: best?.angle ?? null }
   const { state: stream, out } = stepStream(state.stream, t, best?.angle ?? null, ctx, DEFAULT_STREAM)
   let reps = state.reps
