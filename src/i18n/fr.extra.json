@@ -5665,6 +5665,124 @@
       "fps": "Détections/s par {{s}} s",
       "proc": "Détection (ms) par {{s}} s",
       "unavailable": "non disponible"
+    },
+    "guided": {
+      "title": "Procédure de test guidée",
+      "intro": "Quatorze étapes pour la recette sur le {{device}}. Pour chaque étape : lire les instructions, les exécuter, noter le résultat. L'app saisit elle-même les mesures, dans la mesure où le navigateur les fournit.",
+      "progress": "{{touched}} sur {{total}} traitées · {{passed}} réussies · {{defect}} défaut",
+      "open": "ouvert",
+      "stepOf": "Étape {{no}} sur {{total}}",
+      "forStep": "Pour l'étape {{no}} de la procédure guidée : {{title}}",
+      "loading": "Chargement des exercices …",
+      "openCamera": "Ouvrir la caméra",
+      "startReps": "Préparer le passage ({{n}} répétitions)",
+      "auto": "Saisi automatiquement",
+      "autoNone": "Rien de saisi pour l'instant.",
+      "runs": "Passages",
+      "facings": "Caméras",
+      "reps": "Répétitions",
+      "repsValue": "détectées {{detected}} · réelles {{reference}}",
+      "exact": "Comptées exactement",
+      "exactValue": "{{exact}} sur {{runs}}",
+      "losses": "Pertes de suivi (nombre · durée)",
+      "lastAborted": "Dernier passage interrompu.",
+      "note": "Note",
+      "prev": "Retour",
+      "next": "Suivant",
+      "exportHint": "Le JSON contient toutes les données du mode test, procédure comprise ; le CSV une ligne par étape.",
+      "exportJson": "Procédure en JSON",
+      "exportCsv": "Procédure en CSV",
+      "reset": "Recommencer la procédure",
+      "resetConfirm": "Supprimer tous les résultats de la procédure ? Les passages sont conservés.",
+      "verdict": {
+        "label": "Résultat",
+        "passed": "Réussi",
+        "defect": "Défaut",
+        "not_tested": "Non testé"
+      },
+      "cycles": {
+        "open": "Ouvrir la caméra (cycle {{n}})",
+        "count": "Cycles",
+        "countValue": "{{count}} sur au moins {{min}}",
+        "live": "Caméra active",
+        "liveValue": "{{live}} sur {{count}}",
+        "heap": "Mémoire JS à la fermeture (premier / dernier / maximum)",
+        "mb": "{{v}} Mo",
+        "reached": "Minimum atteint."
+      },
+      "bench": {
+        "hint": "Lancer le test dans l'encadré « Performance caméra » avec « Mesurer » ; les mesures apparaissent ici.",
+        "notInBuild": "non inclus dans la version"
+      },
+      "energy": {
+        "check": "Vérifier ce que propose le navigateur",
+        "battery": "Interface batterie",
+        "pressure": "Pression CPU (chaleur)",
+        "memory": "Mémoire JS",
+        "temperature": "Température",
+        "available": "disponible",
+        "pressureValue": "{{n}} états, le plus élevé : {{max}}",
+        "none": "Aucune mesure reprise pour l'instant. Faire d'abord une mesure libre dans l'encadré « Batterie et chaleur » ou un passage avec « Enregistrer batterie et chaleur », puis vérifier à nouveau.",
+        "noTemp": "Le navigateur ne fournit pas de température. Merci de noter les valeurs adb (dumpsys battery, dumpsys thermalservice) dans la note."
+      },
+      "step": {
+        "camera_basic": {
+          "title": "Fonction de base de la caméra",
+          "how": "Ouvrir la caméra et autoriser l'accès. Vérifier : l'image apparaît et reste fluide, l'aide au placement réagit, « Fermer la caméra » arrête la caméra (l'icône caméra disparaît de la barre d'état)."
+        },
+        "camera_switch": {
+          "title": "Caméra avant et arrière",
+          "how": "Ouvrir la caméra et basculer entre avant et arrière avec le bouton. Terminer un passage avec la caméra avant et un avec la caméra arrière ; l'app note quelle caméra a tourné. Vérifier : image en miroir à l'avant, pas à l'arrière."
+        },
+        "skeleton": {
+          "title": "Affichage du squelette",
+          "how": "Se placer entièrement dans l'image et bouger lentement. Vérifier : le squelette est sur le corps, suit sans retard visible, est correctement en miroir et ne saute pas entre gauche et droite."
+        },
+        "squat": {
+          "title": "Squats",
+          "how": "De profil par rapport à la caméra, tout le corps dans l'image. Faire le nombre prévu, toucher « Série terminée » et saisir le nombre réellement fait. Ne pas utiliser −1/+1 : l'écart est le résultat."
+        },
+        "push_up": {
+          "title": "Pompes",
+          "how": "De profil, téléphone au niveau du sol. Faire le nombre prévu, toucher « Série terminée » et saisir le nombre réellement fait. Ne pas utiliser −1/+1."
+        },
+        "biceps_curl": {
+          "title": "Curls biceps",
+          "how": "De profil, bras bien visible. Faire le nombre prévu, toucher « Série terminée » et saisir le nombre réellement fait. Ne pas utiliser −1/+1."
+        },
+        "lunge": {
+          "title": "Fentes",
+          "how": "De profil par rapport à la caméra. Faire le nombre prévu, toucher « Série terminée » et saisir le nombre réellement fait. Noter comment on a compté (par jambe ou par paire)."
+        },
+        "shoulder_press": {
+          "title": "Développé épaules",
+          "how": "Face à la caméra, bras entièrement dans l'image. Faire le nombre prévu, toucher « Série terminée » et saisir le nombre réellement fait. Ne pas utiliser −1/+1."
+        },
+        "bad_angle": {
+          "title": "Mauvaises perspectives",
+          "how": "Placer volontairement mal la caméra : trop près (tête ou pieds coupés), très en plongée, très en contre-plongée, paysage au lieu de portrait. Un passage par perspective, perspective dans la note. Vérifier : l'aide au placement le signale, rien n'est mal compté."
+        },
+        "occlusion": {
+          "title": "Occultations",
+          "how": "Pendant le comptage, masquer des parties du corps : chaise devant les jambes, bras derrière le corps, une deuxième personne traverse l'image. Vérifier : pas de répétitions sans mouvement, un message apparaît."
+        },
+        "tracking_loss": {
+          "title": "Perte de suivi",
+          "how": "Pendant le comptage, sortir de l'image quelques secondes puis revenir. Vérifier : la perte est signalée et le comptage reprend correctement. L'app saisit le nombre et la durée des pertes."
+        },
+        "open_close": {
+          "title": "Ouvertures et fermetures répétées",
+          "how": "Ouvrir la caméra, attendre que l'image soit stable, fermer avec « Fermer la caméra » — au moins 20 fois. L'app compte les cycles et note si la caméra a fonctionné à chaque fois. Vérifier : pas de blocage, pas d'image noire, le téléphone ne ralentit pas."
+        },
+        "model_compare": {
+          "title": "Comparaison des modèles lite / full / heavy",
+          "how": "Dans l'encadré « Performance caméra », toucher « Mesurer » et rester immobile dans l'image environ 20 s. lite et full sont mesurés avec GPU et CPU. Le modèle heavy n'est pas inclus dans la version et apparaît comme non disponible."
+        },
+        "energy": {
+          "title": "Consommation et chaleur",
+          "how": "Uniquement des valeurs réelles du navigateur. « Vérifier ce que propose le navigateur » montre ce que fournit cet appareil. Ensuite une mesure selon le guide (10 min de comptage caméra ou cinq analyses vidéo), puis vérifier à nouveau ; la mesure la plus récente est reprise."
+        }
+      }
     }
   },
   "jump": {

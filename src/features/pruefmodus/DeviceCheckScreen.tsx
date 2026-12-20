@@ -9,17 +9,19 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { requiredPoints } from '@/domain/repCounter'
 import { downloadFile } from '@/lib/export/csv'
 import { readDeviceInfo, type DeviceInfo } from '@/lib/camera/device'
-import { buildExport, countError, exportFileName, runDevice, runsToCsv, totals, type DeviceCheckRun, type LightCondition } from '@/lib/camera/deviceCheck'
-import { addEnergy, addRun, addStill, clearEnergy, clearRuns, clearStills, loadEnergy, loadRuns, loadStills, removeRun } from '@/lib/camera/deviceCheckStore'
-import { startEnergyRecorder, type EnergyRecorder, type EnergySession } from '@/lib/camera/energy'
+import { benchEntries, buildExport, countError, exportFileName, protocolToCsv, runDevice, runLink, runsToCsv, totals, type DeviceCheckRun, type LightCondition } from '@/lib/camera/deviceCheck'
+import { addEnergy, addRun, addStill, clearEnergy, clearProtocol, clearRuns, clearStills, loadEnergy, loadProtocol, loadRuns, loadStills, removeRun, saveProtocol } from '@/lib/camera/deviceCheckStore'
+import { energyCapabilities, energyProbe, heapMb, startEnergyRecorder, type EnergyRecorder, type EnergySession } from '@/lib/camera/energy'
+import { addCycle, linkRun, newProtocol, nextOpenStep, setBench, setEnergyProbe, stepDef, type DeviceProtocol, type ProtocolStepId } from '@/domain/deviceProtocol'
 import { loadCameraSettings } from '@/lib/camera/settings'
 import type { StillRun } from '@/lib/camera/deviceCheck'
 import { createTelemetry, type CameraTelemetry } from '@/lib/camera/telemetry'
 import { useLocale } from '@/features/shared/useLocale'
-import { CameraExerciseList, type CountableExercise } from '@/features/workout/CameraExerciseList'
+import { CameraExerciseList, useCountableExercises, type CountableExercise } from '@/features/workout/CameraExerciseList'
 import { DevicePanelBody, MetricLine, RunDetails } from './DeviceCheckParts'
 import { CameraBenchmarkPanel, StillCheckPanel } from './MeasurePanels'
 import { EnergyPanel } from './EnergyParts'
+import { GuidedProtocol } from './GuidedProtocol'
 
 // Die Kameraerkennung (MediaPipe) wird erst geladen, wenn ein Durchgang startet.
 const CameraCounter = lazy(() => import('@/features/workout/CameraCounter'))
@@ -42,12 +44,20 @@ const CameraCounter = lazy(() => import('@/features/workout/CameraCounter'))
  * ausdrücklichen Wunsch, begrenzt auf 60 s, nur im Arbeitsspeicher.
  */
 
-type Step = { kind: 'idle' } | { kind: 'pick' } | { kind: 'prepare'; ex: CountableExercise } | { kind: 'running'; ex: CountableExercise; tel: CameraTelemetry; energy: EnergyRecorder | null; startedAt: string } | { kind: 'confirm'; run: DeviceCheckRun }
+type Step =
+  | { kind: 'idle' }
+  | { kind: 'pick' }
+  | { kind: 'prepare'; ex: CountableExercise }
+  | { kind: 'running'; ex: CountableExercise; tel: CameraTelemetry; energy: EnergyRecorder | null; startedAt: string }
+  | { kind: 'confirm'; run: DeviceCheckRun }
+  /** Geführter Ablauf, Schritt 12: Kamera öffnen und wieder schließen (ein Zyklus). */
+  | { kind: 'cycle'; stepId: ProtocolStepId; ex: CountableExercise; tel: CameraTelemetry }
 
 /** Rohdatenmitschnitt: höchstens 60 s bei 30 Bildern/s. */
 const RAW_MAX_FRAMES = 1800
 
 const newId = () => `run-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`
+const newProtocolId = () => `ablauf-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`
 const trainingPlanFlag = () => String(import.meta.env?.VITE_TRAINING_PLAN ?? 'off')
 
 export function DeviceCheckScreen() {
@@ -70,6 +80,18 @@ export function DeviceCheckScreen() {
   const [storeFailed, setStoreFailed] = useState(false)
   const [confirmClear, setConfirmClear] = useState(false)
   const finished = useRef(false)
+  // Geführter Ablauf (R12.19d): Protokoll, gewählter Schritt, und für welchen Schritt der laufende Durchgang ist.
+  const countable = useCountableExercises()
+  const [protocol, setProtocol] = useState<DeviceProtocol>(() => loadProtocol() ?? newProtocol(newProtocolId(), new Date().toISOString()))
+  const [guidedStep, setGuidedStep] = useState<ProtocolStepId>(() => nextOpenStep(protocol))
+  const [energyBusy, setEnergyBusy] = useState(false)
+  const guidedFor = useRef<ProtocolStepId | null>(null)
+  const updateProtocol = (fn: (p: DeviceProtocol) => DeviceProtocol) =>
+    setProtocol((prev) => {
+      const next = fn(prev)
+      if (!saveProtocol(next)) setStoreFailed(true)
+      return next
+    })
 
   useEffect(() => {
     let alive = true
@@ -100,6 +122,46 @@ export function DeviceCheckScreen() {
     const res = addRun(run)
     setRuns(res.runs)
     setStoreFailed(!res.ok)
+    const forStep = guidedFor.current
+    guidedFor.current = null
+    if (forStep) updateProtocol((p) => linkRun(p, forStep, runLink(run), new Date().toISOString()))
+  }
+
+  const startGuidedRun = (id: ProtocolStepId, ex: CountableExercise, stepTarget: number | null) => {
+    guidedFor.current = id
+    if (stepTarget != null) setTarget(stepTarget)
+    setStep({ kind: 'prepare', ex })
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0 })
+  }
+
+  const startCycle = (id: ProtocolStepId, ex: CountableExercise) => {
+    guidedFor.current = null
+    setStep({ kind: 'cycle', stepId: id, ex, tel: createTelemetry({ points: requiredPoints(ex.rule), raw: null }) })
+  }
+
+  const endCycle = (id: ProtocolStepId, tel: CameraTelemetry) => {
+    const summary = tel.summary()
+    const pipe = tel.pipeline()
+    const lastError = summary.errors.at(-1)
+    updateProtocol((p) =>
+      addCycle(p, id, { at: new Date().toISOString(), cameraLive: pipe.track != null, modelLoaded: pipe.pose != null, stage: summary.lastStage, loadMs: pipe.pose?.loadMs ?? null, heapMb: heapMb(), error: lastError ? `${lastError.code}: ${lastError.message}` : null }, new Date().toISOString()),
+    )
+    setStep({ kind: 'idle' })
+  }
+
+  /** Schritt 14: Angebot des Browsers prüfen; letzte Messung (freie Messung oder Durchgang) übernehmen. */
+  const checkEnergy = async (id: ProtocolStepId) => {
+    setEnergyBusy(true)
+    try {
+      const caps = await energyCapabilities()
+      const lastSession = sessions.at(-1) ?? null
+      const lastRun = [...runs].reverse().find((r) => r.energy) ?? null
+      const sessionNewer = lastSession && (!lastRun || lastSession.endedAt >= lastRun.startedAt)
+      const source = sessionNewer && lastSession ? { kind: 'session' as const, id: lastSession.id, record: lastSession.record } : lastRun?.energy ? { kind: 'run' as const, id: lastRun.id, record: lastRun.energy } : null
+      updateProtocol((p) => setEnergyProbe(p, id, energyProbe(caps, source, new Date().toISOString()), new Date().toISOString()))
+    } finally {
+      setEnergyBusy(false)
+    }
   }
 
   const makeRun = (ex: CountableExercise, tel: CameraTelemetry, energy: EnergyRecorder | null, startedAt: string, status: 'completed' | 'aborted', shown: number | null): DeviceCheckRun => {
@@ -130,22 +192,33 @@ export function DeviceCheckScreen() {
     setStep({ kind: 'running', ex, tel, energy: energyOn ? startEnergyRecorder() : null, startedAt: new Date().toISOString() })
   }
 
-  const exportJson = () => {
+  const exportJson = (kind: 'pruefmodus' | 'pruefablauf' = 'pruefmodus') => {
     const stamp = new Date().toISOString()
-    downloadFile(exportFileName(stamp, 'json'), JSON.stringify(buildExport(runs, device, stamp, __APP_VERSION__, { camera: loadCameraSettings(), stills, energy: sessions })), 'application/json')
+    downloadFile(exportFileName(stamp, 'json', kind), JSON.stringify(buildExport(runs, device, stamp, __APP_VERSION__, { camera: loadCameraSettings(), stills, energy: sessions, protocol })), 'application/json')
   }
+  const exportProtocolCsv = () => downloadFile(exportFileName(new Date().toISOString(), 'csv', 'pruefablauf'), protocolToCsv(protocol), 'text/csv')
   const exportCsv = () => downloadFile(exportFileName(new Date().toISOString(), 'csv'), runsToCsv(runs), 'text/csv')
   const share = async () => {
     const stamp = new Date().toISOString()
     const files = [
-      new File([JSON.stringify(buildExport(runs, device, stamp, __APP_VERSION__, { camera: loadCameraSettings(), stills, energy: sessions }))], exportFileName(stamp, 'json'), { type: 'application/json' }),
+      new File([JSON.stringify(buildExport(runs, device, stamp, __APP_VERSION__, { camera: loadCameraSettings(), stills, energy: sessions, protocol }))], exportFileName(stamp, 'json'), { type: 'application/json' }),
       new File([runsToCsv(runs)], exportFileName(stamp, 'csv'), { type: 'text/csv' }),
+      new File([protocolToCsv(protocol)], exportFileName(stamp, 'csv', 'pruefablauf'), { type: 'text/csv' }),
     ]
     try {
       await navigator.share({ files, title: t('deviceCheck.title') })
     } catch {
       // Abgebrochen oder nicht möglich: Herunterladen bleibt.
     }
+  }
+
+  if (step.kind === 'cycle') {
+    const { ex, tel, stepId } = step
+    return (
+      <Suspense fallback={null}>
+        <CameraCounter rule={ex.rule} name={ex.name} target={null} telemetry={tel} onSet={() => endCycle(stepId, tel)} onClose={() => endCycle(stepId, tel)} />
+      </Suspense>
+    )
   }
 
   if (step.kind === 'running') {
@@ -203,7 +276,10 @@ export function DeviceCheckScreen() {
                   save({ ...run, reference: { method: 'manual', reps: actual }, result: { ...run.result, countError: countError(run.result.autoReps, actual) } })
                   setStep({ kind: 'idle' })
                 }}>{t('deviceCheck.confirm.save')}</Button>
-                <Button data-testid="devicecheck-discard" onClick={() => setStep({ kind: 'idle' })}>{t('deviceCheck.confirm.discard')}</Button>
+                <Button data-testid="devicecheck-discard" onClick={() => {
+                  guidedFor.current = null
+                  setStep({ kind: 'idle' })
+                }}>{t('deviceCheck.confirm.discard')}</Button>
               </div>
             </div>
           </Panel>
@@ -220,11 +296,19 @@ export function DeviceCheckScreen() {
                 <>
                   <p className="text-[14px] text-ink-secondary">{t('deviceCheck.run.pick')}</p>
                   <CameraExerciseList onPick={(ex) => setStep({ kind: 'prepare', ex })} limit={60} />
-                  <Button className="mt-3" onClick={() => setStep({ kind: 'idle' })}>{t('deviceCheck.run.cancel')}</Button>
+                  <Button className="mt-3" onClick={() => {
+                    guidedFor.current = null
+                    setStep({ kind: 'idle' })
+                  }}>{t('deviceCheck.run.cancel')}</Button>
                 </>
               )}
               {step.kind === 'prepare' && (
                 <div data-testid="devicecheck-prepare">
+                  {guidedFor.current && (
+                    <p className="mb-1 text-[13px] text-accent-text" data-testid="devicecheck-prepare-guided">
+                      {t('deviceCheck.guided.forStep', { no: stepDef(guidedFor.current).no, title: t(`deviceCheck.guided.step.${guidedFor.current}.title`) })}
+                    </p>
+                  )}
                   <p className="text-[16px] font-semibold">{step.ex.name}</p>
                   <p className="text-[13px] text-ink-secondary">{step.ex.rule.view === 'any' ? t(`workout.camera.pattern.${step.ex.rule.id.slice('pattern_'.length)}`) : t(`workout.camera.viewLabel.${step.ex.rule.view}`)}</p>
                   <NumberField className="mt-3" label={t('deviceCheck.run.target')} value={target} onChange={setTarget} min={1} max={200} step={1} />
@@ -266,6 +350,27 @@ export function DeviceCheckScreen() {
           </Panel>
         )}
 
+        <GuidedProtocol
+          protocol={protocol}
+          selected={guidedStep}
+          onSelect={setGuidedStep}
+          locale={locale}
+          countable={countable}
+          onChange={updateProtocol}
+          onStartRun={startGuidedRun}
+          onStartCycle={startCycle}
+          onCheckEnergy={(id) => void checkEnergy(id)}
+          energyBusy={energyBusy}
+          onExportJson={() => exportJson('pruefablauf')}
+          onExportCsv={exportProtocolCsv}
+          onReset={() => {
+            clearProtocol()
+            const fresh = newProtocol(newProtocolId(), new Date().toISOString())
+            setProtocol(fresh)
+            setGuidedStep(nextOpenStep(fresh))
+          }}
+        />
+
         <Panel data-testid="devicecheck-runs">
           <PanelHeader title={t('deviceCheck.runs.title')} subtitle={runs.length === 0 ? t('deviceCheck.runs.empty') : t('deviceCheck.runs.summary', { runs: sum.runs, exact: sum.exact, withRef: sum.withReference, aborted: sum.aborted })} />
           {runs.length > 0 && (
@@ -291,7 +396,7 @@ export function DeviceCheckScreen() {
             {storeFailed && <p className="mb-2 text-[13px] text-[var(--warning)]" data-testid="devicecheck-store-failed">{t('deviceCheck.export.failed')}</p>}
             {hasRaw && <p className="mb-2 text-[13px] text-[var(--warning)]">{t('deviceCheck.export.rawWarn')}</p>}
             <div className="flex flex-wrap gap-2">
-              <Button data-testid="devicecheck-export-json" disabled={nothing} onClick={exportJson}>{t('deviceCheck.export.json')}</Button>
+              <Button data-testid="devicecheck-export-json" disabled={nothing} onClick={() => exportJson()}>{t('deviceCheck.export.json')}</Button>
               <Button data-testid="devicecheck-export-csv" disabled={runs.length === 0} onClick={exportCsv}>{t('deviceCheck.export.csv')}</Button>
               {device?.features.shareFiles && <Button data-testid="devicecheck-share" disabled={nothing} onClick={share}>{t('deviceCheck.export.share')}</Button>}
             </div>
@@ -319,7 +424,7 @@ export function DeviceCheckScreen() {
           </div>
         </Panel>
 
-        <CameraBenchmarkPanel locale={locale} />
+        <CameraBenchmarkPanel locale={locale} onMeasured={(run) => updateProtocol((p) => setBench(p, 'model_compare', benchEntries(run.results), new Date().toISOString()))} />
 
         <EnergyPanel
           locale={locale}

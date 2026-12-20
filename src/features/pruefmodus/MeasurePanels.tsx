@@ -29,7 +29,7 @@ type Phase<T> = { kind: 'idle' } | { kind: 'running'; progress: string | null } 
 
 const resLabel = (r: { model: string; delegate: string; resolution: 480 | 720 }) => `${r.model} · ${r.delegate} · ${RESOLUTION[r.resolution].width} × ${RESOLUTION[r.resolution].height}`
 
-export function CameraBenchmarkPanel({ locale }: { locale: AppLocale }) {
+export function CameraBenchmarkPanel({ locale, onMeasured }: { locale: AppLocale; /** R12.19d: Messwerte an den geführten Ablauf (Schritt 13). */ onMeasured?: (run: BenchRun) => void }) {
   const { t } = useTranslation()
   const [settings, setSettings] = useState<CameraSettings>(() => loadCameraSettings())
   const [phase, setPhase] = useState<Phase<BenchRun>>({ kind: 'idle' })
@@ -87,7 +87,10 @@ export function CameraBenchmarkPanel({ locale }: { locale: AppLocale }) {
           onFail={(message) => setPhase({ kind: 'failed', message })}
           measure={async (video, track, cancelled) => {
             const run = await runCameraBenchmark(video, track, { onProgress: (p) => !cancelled() && setPhase({ kind: 'running', progress: progressText(p) }), cancelled })
-            if (!cancelled()) setPhase({ kind: 'done', value: run })
+            if (!cancelled()) {
+              setPhase({ kind: 'done', value: run })
+              onMeasured?.(run)
+            }
           }}
         />
       )}

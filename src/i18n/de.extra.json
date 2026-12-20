@@ -5665,6 +5665,124 @@
       "fps": "Erkennungen/s je {{s}} s",
       "proc": "Erkennung (ms) je {{s}} s",
       "unavailable": "nicht verfügbar"
+    },
+    "guided": {
+      "title": "Geführter Testablauf",
+      "intro": "Vierzehn Schritte für die Abnahme auf dem {{device}}. Je Schritt: Anleitung lesen, ausführen, Ergebnis festhalten. Messwerte erfasst die App selbst, soweit der Browser sie liefert.",
+      "progress": "{{touched}} von {{total}} bearbeitet · {{passed}} bestanden · {{defect}} Mangel",
+      "open": "offen",
+      "stepOf": "Schritt {{no}} von {{total}}",
+      "forStep": "Für Schritt {{no}} des geführten Ablaufs: {{title}}",
+      "loading": "Übungen werden geladen …",
+      "openCamera": "Kamera öffnen",
+      "startReps": "Durchgang vorbereiten ({{n}} Wiederholungen)",
+      "auto": "Automatisch erfasst",
+      "autoNone": "Noch nichts erfasst.",
+      "runs": "Durchgänge",
+      "facings": "Kameras",
+      "reps": "Wiederholungen",
+      "repsValue": "erkannt {{detected}} · tatsächlich {{reference}}",
+      "exact": "Exakt gezählt",
+      "exactValue": "{{exact}} von {{runs}}",
+      "losses": "Trackingverluste (Anzahl · Dauer)",
+      "lastAborted": "Letzter Durchgang abgebrochen.",
+      "note": "Notiz",
+      "prev": "Zurück",
+      "next": "Weiter",
+      "exportHint": "JSON enthält alle Prüfmodus-Daten samt Ablauf; CSV eine Zeile je Schritt.",
+      "exportJson": "Ablauf als JSON",
+      "exportCsv": "Ablauf als CSV",
+      "reset": "Ablauf neu beginnen",
+      "resetConfirm": "Alle Ergebnisse des Ablaufs löschen? Durchgänge bleiben.",
+      "verdict": {
+        "label": "Ergebnis",
+        "passed": "Bestanden",
+        "defect": "Mangel",
+        "not_tested": "Nicht geprüft"
+      },
+      "cycles": {
+        "open": "Kamera öffnen (Zyklus {{n}})",
+        "count": "Zyklen",
+        "countValue": "{{count}} von mindestens {{min}}",
+        "live": "Kamera lief",
+        "liveValue": "{{live}} von {{count}}",
+        "heap": "JS-Speicher beim Schließen (erster / letzter / höchster)",
+        "mb": "{{v}} MB",
+        "reached": "Mindestzahl erreicht."
+      },
+      "bench": {
+        "hint": "Den Test im Kasten «Kameraleistung» mit «Messen» starten; die Messwerte landen hier.",
+        "notInBuild": "nicht im Bau enthalten"
+      },
+      "energy": {
+        "check": "Angebot des Browsers prüfen",
+        "battery": "Akku-Schnittstelle",
+        "pressure": "CPU-Druck (Wärme)",
+        "memory": "JS-Speicher",
+        "temperature": "Temperatur",
+        "available": "verfügbar",
+        "pressureValue": "{{n}} Zustände, höchster: {{max}}",
+        "none": "Noch keine Messung übernommen. Erst eine freie Messung im Kasten «Akku und Wärme» oder einen Durchgang mit «Akku und Wärme mitschreiben», dann erneut prüfen.",
+        "noTemp": "Eine Temperatur gibt der Browser nicht heraus. Werte von adb (dumpsys battery, dumpsys thermalservice) bitte in die Notiz."
+      },
+      "step": {
+        "camera_basic": {
+          "title": "Kamera-Grundfunktion",
+          "how": "Kamera öffnen und den Zugriff erlauben. Prüfen: Das Bild erscheint und läuft flüssig, die Aufstellhilfe reagiert, «Kamera schließen» beendet die Kamera (Kamerasymbol in der Statusleiste verschwindet)."
+        },
+        "camera_switch": {
+          "title": "Front- und Rückkamera",
+          "how": "Kamera öffnen und mit dem Umschaltknopf zwischen vorn und hinten wechseln. Einen Durchgang mit der Frontkamera und einen mit der Rückkamera beenden; die App hält fest, welche Kamera lief. Prüfen: Spiegelung vorn, keine Spiegelung hinten."
+        },
+        "skeleton": {
+          "title": "Skelettdarstellung",
+          "how": "Ganz ins Bild stellen und langsam bewegen. Prüfen: Das Skelett liegt auf dem Körper, folgt ohne sichtbare Verzögerung, ist richtig gespiegelt und springt nicht zwischen linker und rechter Seite."
+        },
+        "squat": {
+          "title": "Kniebeugen",
+          "how": "Seitlich zur Kamera, ganzer Körper im Bild. Die Vorgabe ausführen, «Satz fertig» tippen und die tatsächlich gemachte Zahl eintragen. −1/+1 nicht benutzen: die Abweichung ist das Ergebnis."
+        },
+        "push_up": {
+          "title": "Liegestütze",
+          "how": "Seitlich zur Kamera, Telefon auf Bodenhöhe. Die Vorgabe ausführen, «Satz fertig» tippen und die tatsächlich gemachte Zahl eintragen. −1/+1 nicht benutzen."
+        },
+        "biceps_curl": {
+          "title": "Bizepscurls",
+          "how": "Seitlich zur Kamera, Arm gut sichtbar. Die Vorgabe ausführen, «Satz fertig» tippen und die tatsächlich gemachte Zahl eintragen. −1/+1 nicht benutzen."
+        },
+        "lunge": {
+          "title": "Ausfallschritte",
+          "how": "Seitlich zur Kamera. Die Vorgabe ausführen, «Satz fertig» tippen und die tatsächlich gemachte Zahl eintragen. In die Notiz, wie gezählt wurde (je Bein oder je Paar)."
+        },
+        "shoulder_press": {
+          "title": "Schulterdrücken",
+          "how": "Frontal zur Kamera, Arme ganz im Bild. Die Vorgabe ausführen, «Satz fertig» tippen und die tatsächlich gemachte Zahl eintragen. −1/+1 nicht benutzen."
+        },
+        "bad_angle": {
+          "title": "Fehlerhafte Kameraperspektiven",
+          "how": "Kamera bewusst falsch aufstellen: zu nah (Kopf oder Füße abgeschnitten), stark von oben, stark von unten, quer statt hochkant. Je Perspektive ein Durchgang, Perspektive in die Notiz. Prüfen: Die Aufstellhilfe meldet es, es wird nicht falsch gezählt."
+        },
+        "occlusion": {
+          "title": "Verdeckungen",
+          "how": "Während des Zählens Körperteile verdecken: Stuhl vor den Beinen, Arm hinter dem Körper, eine zweite Person geht durchs Bild. Prüfen: keine Wiederholungen ohne Bewegung, ein Hinweis erscheint."
+        },
+        "tracking_loss": {
+          "title": "Trackingverlust",
+          "how": "Während des Zählens einige Sekunden aus dem Bild gehen und zurückkommen. Prüfen: Der Verlust wird angezeigt, die Zählung setzt danach richtig fort. Die App erfasst Zahl und Dauer der Verluste."
+        },
+        "open_close": {
+          "title": "Wiederholtes Öffnen und Schließen",
+          "how": "Kamera öffnen, warten bis das Bild steht, mit «Kamera schließen» schließen — mindestens 20-mal. Die App zählt die Zyklen und hält fest, ob die Kamera jedes Mal lief. Prüfen: kein Hänger, kein schwarzes Bild, das Telefon wird nicht langsamer."
+        },
+        "model_compare": {
+          "title": "Modellvergleich lite / full / heavy",
+          "how": "Im Kasten «Kameraleistung» «Messen» tippen und etwa 20 s ruhig im Bild stehen. Gemessen werden lite und full mit GPU und CPU. Das Modell heavy ist im Bau nicht enthalten und steht als nicht verfügbar da."
+        },
+        "energy": {
+          "title": "Leistungsaufnahme und Wärme",
+          "how": "Nur echte Browserwerte. «Angebot des Browsers prüfen» zeigt, was dieses Gerät liefert. Danach eine Messung nach der Anleitung (10 min Kamerazählung oder fünf Videoanalysen) und erneut prüfen; die jüngste Messung wird übernommen."
+        }
+      }
     }
   },
   "jump": {
