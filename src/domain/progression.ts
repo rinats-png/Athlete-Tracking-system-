@@ -13,9 +13,9 @@ import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/loca
  * («6–8» → 8): Wer am oberen Ende zwei darüber liegt, liegt über der Spanne.
  */
 
-/** Obere Zahl einer Wiederholungsangabe: «8» → 8, «6–8» → 8, «8 je Seite» → 8; ohne Zahl oder mit Zeiteinheit null. */
+/** Obere Zahl einer Wiederholungsangabe: «8» → 8, «6–8» → 8, «8 je Seite» → 8; ohne Zahl, mit Zeiteinheit oder Strecke («45 m») null. */
 export function targetRepsOf(planned: string | null | undefined): number | null {
-  if (!planned || /\d\s*(s|sek|sec|min)\b/i.test(planned)) return null
+  if (!planned || /\d\s*(s|sek|sec|min|m)\b/i.test(planned)) return null
   const nums = planned.match(/\d+/g)?.map(Number) ?? []
   return nums.length > 0 ? Math.max(...nums) : null
 }
