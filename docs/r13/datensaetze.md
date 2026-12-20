@@ -16,7 +16,7 @@ ohne Dateinamen).
 | K | Datensatz | Lizenz | geladen | Personen | Videos | Wiederholungen / Marken | Referenz | KI-Bild |
 |---|---|---|---|---|---|---|---|---|
 | B | MyDeadlift | CC BY 4.0 | vollständig, 192 Dateien, 0,13 GB | 7 | 191 MP4 | 191 (je Video 1, laut Datensatz) | keine (MediaPipe-Winkel) | ungeklärt |
-| A | Multi-View Fitness | CC BY 4.0 | vollständig, 9,34 GB Archiv → 1 042 MP4 (3,0 GB) | 26 | 1 042 Dateien, **1 008 verschiedene Inhalte** | **keine Marken** | keine | ungeklärt |
+| A | Multi-View Fitness | CC BY 4.0 | vollständig, 9,34 GB Archiv → 1 042 MP4 (3,0 GB) | 26 | 1 042 Dateien (15 fps, 8,25 h), **1 008 verschiedene Inhalte** | **keine Marken** | keine | ungeklärt |
 | C | 3D Keypoints for Squats | CC BY 4.0 | vollständig, 1 191 Dateien | 19 | 0 | 1 340 automatisch erkannt | markerlos (RTMPose + Pose2Sim) | zulässig¹ |
 | D | Dual-System Mocap | CC BY 4.0 | vollständig, 398 Dateien | 21 | **0** (Eintrag nennt Video) | keine | Marker (TRC 120 Hz) + markerlos | zulässig¹ |
 | E | Running Posture | CC BY 4.0 | vollständig, 93 MOV, 1,27 GB | ≥ 21 erkennbar, 44 Videos ohne Zuordnung | 93 (hochkant, 42 Größen ≤ 1088×1920, 30 fps, 29 s) | keine | keine | ungeklärt |
@@ -78,8 +78,14 @@ erneuter Download ist jederzeit möglich (`npm run motion:download -- --quelle X
   `/home/user/kydon-daten/A-multiview-fitness/inventar.json` (lokal, mit Dateinamen).
 - Erwartet bei Vollständigkeit 26 Personen × 7 Übungen × 2 Qualitäten × 3 Perspektiven = 1 092; vorhanden 1 042.
 - **Keine Wiederholungsmarken** (nur MP4 und README) – Zählung nur mit eigener Annotation.
-- Visueller Duplikatabgleich (über SHA-256 hinaus): läuft (`motion:inventory -- --quelle A`, fortsetzbar); Stand im
-  Bericht des Pakets.
+- Visueller Duplikatabgleich (über SHA-256 hinaus, alle 1 042 Videos): **0 Kandidaten** der Stufe 1 – außer den 33
+  exakten Gruppen keine Bild-Duplikate (etwa umkodierte Kopien).
+- Gemessen (ffprobe): H.264, **15 fps** (alle), 11 verschiedene Auflösungen – 810×1440 (717), 540×960 (156),
+  358×636 (69), 1440×810 (46), 1620×2880 (14), 960×540 (14), 348×624 (10), 360×648 (8) u. a.; Dauer 1,4–46,4 s,
+  zusammen 8,25 h, 445 673 Bilder.
+- Personen: subject_001–024 je 42 Videos, subject_025 nur 4, subject_026 30. Ansichten front 348, diagonal 348,
+  side 346; 345 von 349 Aufnahmeereignissen mit allen drei Ansichten. Ein Video liegt unter `bicep` statt
+  `bicep_curl` (Ordner/Dateiname-Widerspruch).
 
 ### C, D, F, G, K, M, N, O, P, Q – Punkt-/Signaldaten ohne Rohvideo
 
@@ -150,7 +156,7 @@ Zuordnung zu `recherche.json` (R13-R, Schema `kydon.quelle.v1`): `quellen.json` 
     npm run motion:verify  [-- --schnell]        # Größe/SHA-256 gegen Manifest, inkl. entpackter Dateien
     npm run motion:inventory -- --quelle A       # ffprobe, Personen, Labels, Duplikate (fortsetzbar)
     npm run motion:prune -- --quelle A --entpackte-archive
-    node tools/motion-validation/register-doku.mjs   # erzeugt docs/r13/datensaetze.json
+    npm run motion:register                      # erzeugt docs/r13/datensaetze.json
 
 Sicherheitsregeln (in den Werkzeugen erzwungen): Lizenz live vor jedem Download; Abbruch bei Abweichung; keine
 Anmeldung, keine Zustimmung, keine Bot-Umgehung; Entpacken mit Pfad-, Link-, Größen- und Verhältnisprüfung; keine

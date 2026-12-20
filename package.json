@@ -24,6 +24,7 @@
     "motion:verify": "node tools/motion-validation/verify.mjs",
     "motion:inventory": "node tools/motion-validation/inventory.mjs",
     "motion:prune": "node tools/motion-validation/prune.mjs",
+    "motion:register": "node tools/motion-validation/register-doku.mjs",
     "motion:all": "node tools/motion-validation/infra/all.mjs",
     "motion:dashboard": "node tools/motion-validation/dashboard/serve.mjs",
     "motion:fiftyone": "bash scripts/r13/fiftyone.sh",

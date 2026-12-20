@@ -28,7 +28,7 @@ weicht die Zeilenzahl der Tabelle um 1–3 von der Bildzahl des Videos ab (Tabel
 | `raw/Dataset Subject-wise.zip` (nach vollständiger, SHA-geprüfter Entpackung entfernt; entpackt nach `extracted/Dataset Subject-wise/Dataset Subject-wise/subject_NNN/<übung>/<good|bad>/<front|side|diagonal>/subject_NNN_<übung>_<qualität>_<ansicht>.mp4`) | ZIP mit 1 042 MP4 | Übungen: `abs`, `back`, `bicep_curl`, `push_up`, `shoulder`, `squat`, `tricep` |
 | `raw/Dataset Exercise-wise.zip`, `raw/Dataset Exercise Quality-wise.zip` | ZIP | **byte-identisch** zur Personen-Gliederung (gleiche Namen, gleiche SHA-256 aller 1 042 Einträge) → nach Prüfung entfernt (`motion:prune`), im Manifest als `entfernt` mit Begründung |
 | `raw/README.md` | Markdown | Namensschema, drei Gliederungen |
-| Videoeigenschaften | MP4 (Werte nach Abschluss von `motion:inventory -- --quelle A` in `manifests/A-multiview-fitness.inventar.json`) | |
+| Videoeigenschaften | MP4, H.264, **15 fps**, 11 Auflösungen (überwiegend 810×1440 hochkant; auch quer und 1620×2880), 1,4–46,4 s | Werte: `manifests/A-multiview-fitness.inventar.json` |
 
 Keine Wiederholungsmarken, keine CSV/JSON-Labels – Labels nur aus Pfad und Dateiname.
 

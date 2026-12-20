@@ -1,6 +1,6 @@
 {
   "schema": "kydon.r13.datensaetze.v1",
-  "erzeugt": "2026-12-20T12:32:20.166Z",
+  "erzeugt": "2026-12-20T12:59:32.261Z",
   "erzeugtVon": "tools/motion-validation/register-doku.mjs",
   "datensaetze": [
     {
@@ -163,7 +163,7 @@
       },
       "bedingungen": "CC BY 4.0",
       "statusRegister": "freigegeben",
-      "personen": "26 (subject_001–026)",
+      "personen": 26,
       "uebungen": [
         "Seitbeuge Kurzhantel (abs)",
         "vorgebeugtes Kurzhantelrudern (back)",
@@ -177,7 +177,7 @@
         "good",
         "bad (Ausführungsqualität)"
       ],
-      "videos": "1042 Dateien je Gliederung, 1008 verschiedene Inhalte (drei Gliederungen byte-identisch)",
+      "videos": 1042,
       "wiederholungen": "unbekannt – keine Wiederholungsmarken im Datensatz",
       "perspektiven": [
         "frontal",
@@ -185,24 +185,128 @@
         "diagonal"
       ],
       "aufloesung": {
-        "gemessen": null,
+        "gemessen": "810x1440 (717), 540x960 (156), 358x636 (69), 1440x810 (46), 960x540 (14), 1620x2880 (14), 348x624 (10), 360x648 (8), 636x360 (4), 624x348 (2), 636x358 (2)",
         "lautEintrag": null
       },
       "bildrate": {
-        "gemessen": null,
+        "gemessen": "15 (1042)",
         "lautEintrag": null
       },
       "referenzverfahren": "keine Mess-Referenz; manuelle Übungs- und Qualitätslabels der Autoren je Video",
       "volumen": {
         "eintragGB": 9.341,
         "oeffentlichGB": 9.341,
-        "lokalGB": null
+        "lokalGB": 6.23
       },
       "tatsaechlicheDateien": {
-        "anzahlImEintrag": 4
+        "anzahl": 1044,
+        "formate": {
+          ".mp4": 1042,
+          ".zip": 1,
+          ".md": 1
+        }
       },
-      "duplikate": null,
-      "spezial": null,
+      "duplikate": {
+        "verfahren": "exakt: SHA-256 der Datei; visuell: Stufe 1 – 10 Bilder je Video auf 16×16 Graustufen, Dauer ±0,2 s, mittlere Differenz < 2,5; Stufe 2 – alle Bilder 64×64, Bildzahl ±2, Median < 0,6 und P90 < 1,0 Grauwerte",
+        "kandidatenStufe1": 0,
+        "exakteGruppen": 33,
+        "visuelleGruppen": 0
+      },
+      "spezial": {
+        "videos": 1042,
+        "personen": 26,
+        "uebungen": [
+          "abs",
+          "back",
+          "bicep",
+          "bicep_curl",
+          "push_up",
+          "shoulder",
+          "squat",
+          "tricep"
+        ],
+        "jeUebung": {
+          "abs": 150,
+          "back": 144,
+          "bicep_curl": 149,
+          "push_up": 144,
+          "shoulder": 150,
+          "squat": 150,
+          "tricep": 154,
+          "bicep": 1
+        },
+        "jeQualitaet": {
+          "bad": 521,
+          "good": 521
+        },
+        "jeAnsicht": {
+          "diagonal": 348,
+          "front": 348,
+          "side": 346
+        },
+        "videosJePerson": {
+          "subject_001": 42,
+          "subject_002": 42,
+          "subject_003": 42,
+          "subject_004": 42,
+          "subject_005": 42,
+          "subject_006": 42,
+          "subject_007": 42,
+          "subject_008": 42,
+          "subject_009": 42,
+          "subject_010": 42,
+          "subject_011": 42,
+          "subject_012": 42,
+          "subject_013": 42,
+          "subject_014": 42,
+          "subject_015": 42,
+          "subject_016": 42,
+          "subject_017": 42,
+          "subject_018": 42,
+          "subject_019": 42,
+          "subject_020": 42,
+          "subject_021": 42,
+          "subject_022": 42,
+          "subject_023": 42,
+          "subject_024": 42,
+          "subject_025": 4,
+          "subject_026": 30
+        },
+        "aufnahmeereignisse": 349,
+        "aufnahmeereignisseMitAllenDreiAnsichten": 345,
+        "erwartetBeiVollstaendigkeit": 1248,
+        "fehlendeKombinationen": 206,
+        "dateinameUnlesbar": 0,
+        "ordnerDateinameWidersprueche": 1,
+        "dauerStundenGesamt": 8.25,
+        "gliederungen": {
+          "Dataset Subject-wise": {
+            "eintraege": 1042,
+            "videos": 1042,
+            "eindeutigeSha": 1008
+          },
+          "Dataset Exercise-wise": {
+            "eintraege": 1042,
+            "videos": 1042,
+            "eindeutigeSha": 1008
+          },
+          "Dataset Exercise Quality-wise": {
+            "eintraege": 1042,
+            "videos": 1042,
+            "eindeutigeSha": 1008
+          }
+        },
+        "shaVerteilungUeberGliederungen": {
+          "alle3": 1008
+        },
+        "gleicherInhaltVerschiedeneNamen": 33,
+        "mehrfachInnerhalbEinerGliederung": 99,
+        "wiederholungsmarken": "keine vorhanden (nur MP4 und README); Wiederholungen müssen gesondert annotiert werden (Herkunft: menschlich geprüft)",
+        "labels": {
+          "art": "Original-Datensatzlabel aus Dateiname/Ordner: Person, Übung, Qualität good/bad, Ansicht",
+          "herkunft": "manuell durch die Datensatzautoren (laut Eintrag)"
+        }
+      },
       "kiBildpruefung": "ungeklaert",
       "kiBildpruefungBegruendung": "Einwilligung und Ethikvotum im Eintrag nicht erwähnt; Personen erkennbar (Studio, Gesicht); Archiv CC BY 4.0.",
       "verarbeitungsorte": {
