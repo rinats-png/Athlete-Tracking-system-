@@ -200,6 +200,10 @@ function strengerDetektor() {
   let geschlossen = 0
   const d: VideoPoseDetector = {
     model: 'full',
+    info: { model: 'full', delegate: 'CPU', loadMs: 0, gpuError: null },
+    detectPose() {
+      return null
+    },
     detect(_src, t) {
       if (kaputt) throw new Error('Graph has errors')
       if (!(t > last)) {
