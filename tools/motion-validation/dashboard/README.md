@@ -35,6 +35,7 @@ Standard (überschreibbar mit `KYDON_BERICHTE`, Einträge durch `:` getrennt):
 | `$KYDON_DATEN/_ergebnisse/berichte/*.json` | Berichte der Pakete K, C, B, H (Feld `art`) |
 | `$KYDON_DATEN/_ergebnisse/r13-20v/*/bericht.json` | Mehrfach-Prüfsatz je Variante (V, K, C); nie `faelle.json` |
 | `$KYDON_DATEN/_ergebnisse/r13-20h/geraet/*.json` | Gerätemessungen von H |
+| `$KYDON_DATEN/_ergebnisse/pixel/*/pixel-messung.json`, `…/r13-20-modelle-pixel.json` | Pixel-Messung (R13.22-P, `scripts/pixel/pixel-messung.sh`): Ziele «erreicht / nicht erreicht / nicht gemessen» und Gerätemessung im H-Format; Simulationsläufe sind gekennzeichnet |
 | `docs/r13/*.json`, `docs/r13/mehrfach/*.json` | kleine, aggregierte Repo-Kopien, Kennzahlen und Kennzeichnung |
 
 Nur Dateien mit Feld `art` werden geliefert. Findet der Server keinen Bericht, zeigt das Dashboard die
