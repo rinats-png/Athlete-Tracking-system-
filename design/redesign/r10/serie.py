@@ -137,6 +137,20 @@ def prompt_korrektur(key: str, phase: str) -> str:
     return f'Photorealistic studio photograph of a single adult male athlete performing {was}, shown at {phase}. Equipment: {geraet}. Camera: {kamera}. {ATHLET}'
 
 
+# Nachschuss nach der Sichtprüfung von Los 2 (mit Los 3 abgesandt):
+# Schlüssel -> (Phase, Gerät oder None, Kamera oder None, Fassung).
+KORREKTUR_LOS2 = {
+ 'EX_STR_BAR_013_PENDLAY_RUDERN': ('the top of the pull with the torso exactly horizontal like a table top: back flat and parallel to the floor line, hips at the same height as the shoulders, knees slightly bent, shins nearly vertical, the barbell touching the lower chest, elbows pointing up behind the torso, overhand grip, the plates hanging well below the torso', None, None, 2),
+ 'EX_COND_119_RUDERERGOMETER': ('the finish of the stroke: the athlete sits on the sliding seat facing the flywheel, legs extended toward the flywheel with both feet strapped into the foot stretchers right next to the flywheel housing, torso leaning back slightly, one single chain running straight from the flywheel housing to the handle at the lower ribs, elbows behind the body', 'a complete indoor rowing machine: flywheel housing at the front end, foot stretchers directly behind it, then a long rail with the sliding seat; one chain from the flywheel to the handle. The machine is a complete, simplified, clearly recognizable gym machine in matte black and brushed steel, no logos, readable as a clear silhouette even at small size, hands anatomically correct with five fingers each, joints in natural alignment', None, 2),
+ 'EX_COND_128_ISOMETRISCHER_MID_THIGH_PULL': ('the maximal isometric pull, not standing upright: knees clearly bent at about 130 degrees, hips bent at about 145 degrees, torso inclined slightly forward, shoulders over the bar, arms straight, overhand grip; the barbell touches the mid-thigh and is blocked from above by the two horizontal safety pins of the rack lying directly on top of the bar', 'a complete black power rack; the barbell sits inside the rack between the uprights, directly under two horizontal safety pins set at mid-thigh height, hands anatomically correct with five fingers each, joints in natural alignment', None, 2),
+ 'EX_CORE_112_COPENHAGEN_ADDUKTION': ('the hold of a Copenhagen side plank: the bottom forearm rests flat on a black exercise mat lying on the ground next to the bench, elbow directly under the shoulder; the top leg is straight and its inner knee and lower leg rest on the bench seat; only the forearm and the top leg touch anything; the hips are lifted high in one straight line with the shoulders and the top leg, with clear empty space under the hips; the bottom leg hangs free below the bench', 'a complete flat bench in matte black and a thin black exercise mat on the ground beside it at the level of the bench feet, hands anatomically correct with five fingers each, joints in natural alignment', None, 3),
+}
+
+def prompt_korrektur2(key: str) -> str:
+    was, _, geraet, kamera = M[key]
+    phase, g, k, _ = KORREKTUR_LOS2[key]
+    return f'Photorealistic studio photograph of a single adult male athlete performing {was}, shown at {phase}. Equipment: {g or geraet}. Camera: {k or kamera}. {ATHLET}'
+
 def prompt(key: str) -> str:
     was, phase, geraet, kamera = M[key]
     wer = ZWEI + 'They perform' if phase.startswith('two athletes') else 'Photorealistic studio photograph of a single adult male athlete performing'
@@ -159,5 +173,7 @@ if __name__ == '__main__':
                           'prompt': prompt(i), **({'notiz': NOTIZ[i]} if i in NOTIZ else {})}
     for i, phase in KORREKTUR_LOS1.items():
         prompts[i + '#2'] = {**prompts[i], 'los': 2, 'request_id': prompts[i]['request_id'][:-3] + '-02', 'prompt': prompt_korrektur(i, phase), 'korrektur': True}
+    for i, (_, _, _, f) in KORREKTUR_LOS2.items():
+        prompts[f'{i}#{f}'] = {**prompts[i], 'los': 3, 'request_id': prompts[i]['request_id'][:-3] + f'-0{f}', 'prompt': prompt_korrektur2(i), 'korrektur': True}
     (R10 / 'prompts.json').write_text(json.dumps(prompts, ensure_ascii=False, indent=2), encoding='utf-8')
     print([len(l) for l in lose], len(prompts))
