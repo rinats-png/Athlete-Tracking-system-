@@ -1,0 +1,15 @@
+{
+  "browser": {
+    "browserName": "chromium",
+    "isolated": true,
+    "launchOptions": {
+      "headless": true,
+      "executablePath": "/opt/pw-browsers/chromium",
+      "chromiumSandbox": false
+    },
+    "contextOptions": {
+      "viewport": { "width": 1280, "height": 900 },
+      "acceptDownloads": true
+    }
+  }
+}

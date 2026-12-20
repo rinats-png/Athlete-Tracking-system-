@@ -1,0 +1,27 @@
+{
+ "hinweis": "SYNTHETISCHES BEISPIEL zur Gerüstprüfung des Dashboards – keine Messergebnisse.",
+ "art": "alt-neu",
+ "eintraege": [
+  {
+   "uebung": "Kniebeuge",
+   "metrik": "F1",
+   "alt": 0.84,
+   "neu": 0.9,
+   "n": 20
+  },
+  {
+   "uebung": "Kreuzheben",
+   "metrik": "F1",
+   "alt": 0.8,
+   "neu": 0.83,
+   "n": 20
+  },
+  {
+   "uebung": "Ausfallschritt",
+   "metrik": "F1",
+   "alt": 0.78,
+   "neu": 0.77,
+   "n": 20
+  }
+ ]
+}
