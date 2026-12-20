@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { openGuest } from './helpers'
-import { bestand, messen, profilAngaben, profilOeffnen, tag, tagebuchEintrag, ueberMehr } from './r12-ablauf-helfer'
+import { bestand, messen, profilAngaben, profilOeffnen, tagebuchEintrag, ueberMehr } from './r12-ablauf-helfer'
 
 /**
  * R12.1b (Nachtrag) – Abläufe über die Oberfläche: Sportmodul (E14),
