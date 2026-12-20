@@ -153,9 +153,14 @@
           "doi": "10.2165/11319770-000000000-00000",
           "cite": "Issurin 2010, Sports Med 40(3):189–206",
           "fulltext_checked": false
+        },
+        {
+          "doi": "10.1007/s40279-015-0425-5",
+          "cite": "Issurin 2016, Sports Med 46(3):329–338",
+          "fulltext_checked": false
         }
       ],
-      "grund": "Rhea & Alderman 2004 vergleicht periodisiertes mit nicht periodisiertem Training, nicht die Blockperiodisierung. Issurin 2010 (PMID 20199119) beschreibt das Blockmodell (Übersicht, keine Wirksamkeitsstudie)."
+      "grund": "Rhea & Alderman 2004 vergleicht periodisiertes mit nicht periodisiertem Training, nicht die Blockperiodisierung. Issurin 2010 (PMID 20199119) beschreibt das Blockmodell; Issurin 2016 (PMID 26573916) fasst Nutzen und Grenzen zusammen (beides narrative Übersichten desselben Autors, keine Meta-Analyse)."
     },
     {
       "nr": 7,
@@ -435,6 +440,86 @@
       "from": " v4.1: Eigene Grenzen für Deload-Wochen — Volumen 50–70 % der Arbeitswoche, Intensität 50–70 %, RPE ≤ 6; Praxis-Orientierung (GENERAL), an Ermüdungsmarker gekoppelt, kein Pflicht-3:1. v4.1: Eigene Grenzen für Deload-Wochen — Volumen 50–70 % der Arbeitswoche, Intensität 50–70 %, RPE ≤ 6; Praxis-Orientierung (GENERAL), an Ermüdungsmarker gekoppelt, kein Pflicht-3:1.",
       "to": "v4.1: Eigene Grenzen für Deload-Wochen — Volumen 50–70 % der Arbeitswoche, Intensität 50–70 %, RPE ≤ 6; Praxis-Orientierung (GENERAL), an Ermüdungsmarker gekoppelt, kein Pflicht-3:1.",
       "grund": "Der Hinweis stand doppelt hintereinander (Kopierfehler im Seed)."
+    },
+    {
+      "nr": 25,
+      "rule_id": "MR_TS1",
+      "field": "evidence_refs",
+      "from": [
+        {
+          "doi": "10.1080/02701367.2004.10609174",
+          "cite": "Rhea & Alderman 2004, Res Q Exerc Sport 75:413–422 (Meta Periodisierung)",
+          "fulltext_checked": true
+        }
+      ],
+      "to": [
+        {
+          "doi": "10.1080/02701367.2004.10609174",
+          "cite": "Rhea & Alderman 2004, Res Q Exerc Sport 75:413–422 (Meta Periodisierung)",
+          "fulltext_checked": true
+        },
+        {
+          "doi": "10.1007/s40279-021-01636-1",
+          "cite": "Moesgaard et al. 2022, Sports Med 52(7):1647–1666",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "Rhea & Alderman 2004 ist nicht volumengleich. Moesgaard 2022 (Meta-Analyse, PMID 35044672): bei gleichem Volumen periodisiert > nicht periodisiert für 1RM, kein Unterschied für Hypertrophie. Die Wochensteigerung der Regel steht in keiner der Quellen. Prüfstatus bleibt DRAFT_UNREVIEWED."
+    },
+    {
+      "nr": 26,
+      "rule_id": "MR_TS3",
+      "field": "evidence_refs",
+      "from": [
+        {
+          "doi": "10.1080/02701367.2004.10609174",
+          "cite": "Rhea & Alderman 2004, Res Q Exerc Sport 75:413–422 (Meta Periodisierung)",
+          "fulltext_checked": true
+        }
+      ],
+      "to": [
+        {
+          "doi": "10.1080/02701367.2004.10609174",
+          "cite": "Rhea & Alderman 2004, Res Q Exerc Sport 75:413–422 (Meta Periodisierung)",
+          "fulltext_checked": true
+        },
+        {
+          "doi": "10.1007/s40279-021-01636-1",
+          "cite": "Moesgaard et al. 2022, Sports Med 52(7):1647–1666",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "Rhea & Alderman 2004 vergleicht keine undulierende mit linearer Periodisierung. Moesgaard 2022 (Meta-Analyse, PMID 35044672): undulierend > linear für 1RM, aber nur bei Trainierten; Hypertrophie ohne Unterschied. Die Prozentbereiche der Regel stehen so nicht in der Quelle. Prüfstatus bleibt DRAFT_UNREVIEWED."
+    },
+    {
+      "nr": 27,
+      "rule_id": "MR_TS21",
+      "field": "evidence_refs",
+      "from": [
+        {
+          "doi": "10.1007/s40279-015-0454-0",
+          "cite": "Scott et al. 2016, Sports Med 46(5):687–698 (RPE-Monitoring)",
+          "fulltext_checked": true
+        }
+      ],
+      "to": [
+        {
+          "doi": "10.1007/s40279-015-0454-0",
+          "cite": "Scott et al. 2016, Sports Med 46(5):687–698 (RPE-Monitoring)",
+          "fulltext_checked": true
+        },
+        {
+          "doi": "10.3389/fphys.2018.00247",
+          "cite": "Helms et al. 2018, Front Physiol 9:247",
+          "fulltext_checked": false
+        },
+        {
+          "doi": "10.1519/JSC.0000000000001049",
+          "cite": "Zourdos et al. 2016, J Strength Cond Res 30(1):267–275",
+          "fulltext_checked": false
+        }
+      ],
+      "grund": "Scott 2016 ist eine Übersicht zum Monitoring, keine Studie zur Laststeuerung. Helms 2018 (RCT, n = 21 trainierte Männer, PMID 29628895): RPE-Steuerung und %1RM beide wirksam, kleiner Vorteil für RPE möglich. Zourdos 2016 (PMID 26049792): RIR-basierte RPE-Skala. Prüfstatus bleibt DRAFT_UNREVIEWED."
     }
   ]
 }
