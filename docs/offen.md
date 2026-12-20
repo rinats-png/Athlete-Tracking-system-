@@ -49,7 +49,7 @@ Stand und Belege: `docs/redesign.md` (Aufgaben R0–R10, Abschnitte «Abnahme»,
 | Bildschirmleser-Durchgang (TalkBack/VoiceOver) und Systemschriftgröße am Telefon | braucht ein echtes Gerät; strukturell geprüft (`docs/redesign.md`, R7) |
 | Glas auf schwächeren Android-Geräten messen | braucht ein echtes Gerät; Simulation (CPU × 4) ohne Befund |
 | Kamera und Sensoren visuell | blockiert ohne echtes Gerät; funktional über `cameraCounter` geprüft |
-| R12: technische Fertigstellung, Bewegungsanalyse, Leistungsdiagnostik (Stand je Paket: `docs/r12/status.md`) | in Arbeit: Welle 1 und 2 zusammengeführt und verdrahtet bis auf R12.2b (läuft); R12.16 Teil 1 und R12.12b zusammengeführt, R12.16 Teil 2 läuft; danach R12.18 |
+| R12: technische Fertigstellung, Bewegungsanalyse, Leistungsdiagnostik (Stand je Paket: `docs/r12/status.md`) | in Arbeit: Welle 1–3 zusammengeführt; R12.16 Teil 2 und technische Reste laufen; R12.19 (`docs/r12/auftrag-r12-19.md`) gestartet mit a/b/c, d–g folgen |
 | Querformat-Telefon: Abläufe prüfen dort den Blickmodus und bedienen hochkant (R12.0); fehlende Bedienmöglichkeiten quer | Entscheidung A18 (zurückgestellt) |
 | R12.13 Freigaben neuer Pakete/Modelle (F1 tasks-vision 1.5.0, F2 `heavy` nur Dateianalyse, F3 mp4box + WebCodecs, F4 onnxruntime-web + RTMPose) | Rückfrage beim Betreiber (keine neuen Bibliotheken ohne Rückfrage); Begründung und Messplan `docs/r12/technologievergleich.md` §9–§10 |
 | R12.13 K2: Nutzungsrechte RTMPose-/YOLOX-Gewichte, betrifft auch den Python-Prüfstand aus R11 | Betreiber, ggf. Rechtsberatung |
