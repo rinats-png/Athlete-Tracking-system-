@@ -10,6 +10,9 @@ import { gauss, kamera, keim, knie3d, projiziere, SEITENVERHAELTNIS, zeitreihe }
 import { f1, median, pearson, spearman } from './statistik.mjs'
 import { innenFenster, mitHjc } from './m_auswerten.mjs'
 import { ladeBruecke } from './bruecke.mjs'
+import { kameraFuer, projiziereSicher, Sammler, winkel2, winkel3 } from './gemeinsam.mjs'
+import { bildIndizes } from './n_auswerten.mjs'
+import { ordneZu, referenzKadenz, referenzKontakte } from './p_auswerten.mjs'
 
 const ACHSEN = { vorn: [0, -1, 0], links: [1, 0, 0], oben: [0, 0, 1], beckenMitte: [0, 0, 0.95] }
 
@@ -148,4 +151,80 @@ test('Echter KYDON-Zähler zählt künstliche Goblet-Kniebeugen aus der Projekti
   const v = b.vergleicheZaehlung(Array.from({ length: n }, (_, i) => ({ start: 1 + 2 * i, ende: 3 + 2 * i })), l.ereignisse)
   assert.equal(v.korrekt, n)
   assert.ok(l.ansicht.filter((a) => a === 'side').length > 0.9 * l.ansicht.length)
+})
+
+// --- R13-B2 (ARKit gegen Vicon, FreeMoCap gegen Qualisys) ------------------------------------------
+
+test('Personentrennung N und P: aus Seed und Personenliste reproduzierbar', () => {
+  const n = teile(Array.from({ length: 10 }, (_, i) => `Sub${i}`), { kalibrierung: 2, test: 3 })
+  const fn = JSON.parse(readFileSync(new URL('./split-n.json', import.meta.url)))
+  assert.deepEqual({ e: fn.entwicklung, k: fn.kalibrierung, t: fn.test }, { e: n.entwicklung, k: n.kalibrierung, t: n.test })
+  const p = teile(Array.from({ length: 6 }, (_, i) => `sub-00${i + 1}`), { kalibrierung: 1, test: 2 })
+  const fp = JSON.parse(readFileSync(new URL('./split-p.json', import.meta.url)))
+  assert.deepEqual({ e: fp.entwicklung, k: fp.kalibrierung, t: fp.test }, { e: p.entwicklung, k: p.kalibrierung, t: p.test })
+})
+
+test('30-Hz-Bilder aus 60 Hz: jedes zweite, Lücken bleiben Lücken', () => {
+  const t = Array.from({ length: 61 }, (_, i) => i / 60)
+  assert.equal(bildIndizes(t).length, 31)
+  // Lücke von 0,2 s: kein erfundenes Bild dazwischen
+  const mitLuecke = [...t.slice(0, 30), ...t.slice(42)]
+  const idx = bildIndizes(mitLuecke)
+  for (let i = 1; i < idx.length; i++) assert.ok(mitLuecke[idx[i]] - mitLuecke[idx[i - 1]] > 1 / 30 - 1e-3)
+})
+
+test('Kamera links30 liegt zwischen frontal und seitlich', () => {
+  const p = figur(170)
+  const f = projiziereSicher(p, kameraFuer(ACHSEN, 'front'), [11, 12, 23, 24])
+  const s = projiziereSicher(p, kameraFuer(ACHSEN, 'seite_links'), [11, 12, 23, 24])
+  const m = projiziereSicher(p, kameraFuer(ACHSEN, 'links30'), [11, 12, 23, 24])
+  const breite = (q) => Math.abs(q[11].x - q[12].x)
+  assert.ok(breite(m) < breite(f) && breite(m) > breite(s))
+  assert.ok(Math.abs(breite(m) / breite(f) - Math.cos(Math.PI / 6)) < 0.08)
+})
+
+test('Projektion sicher: Füller und Lücken unsichtbar, Winkel wie im Raum', () => {
+  const p = figur(120)
+  p[25] = [NaN, NaN, NaN]
+  const q = projiziereSicher(p, kameraFuer(ACHSEN, 'seite_rechts'), [23, 24, 25, 26, 27, 28])
+  assert.equal(q[25].visibility, 0)
+  assert.equal(q[0].visibility, 0)
+  assert.ok(q[26].visibility > 0)
+  assert.equal(winkel3(p[23], p[25], p[27]), null)
+  assert.ok(Math.abs(winkel3(p[24], p[26], p[28]) - 120) < 1e-6)
+  assert.ok(Math.abs(winkel2(q[24], q[26], q[28]) - 120) < 1.5)
+})
+
+test('Sammler: Bias, MAE, P95 je Schlüssel und Personenzahl', () => {
+  const s = new Sammler()
+  for (const x of [1, -1, 3, -3]) s.add('a', 'p1', x)
+  s.add('a', 'p2', NaN)
+  s.add('a', 'p2', 0)
+  const z = s.zusammen((x) => x).a
+  assert.equal(z.n, 5)
+  assert.equal(z.personen, 2)
+  assert.equal(z.bias, 0)
+  assert.equal(z.mae, 8 / 5)
+  assert.equal(z.p95, 3)
+})
+
+test('Gang: Referenzkadenz, Kontaktzeit und Zuordnung der Aufsätze', () => {
+  const e = { L: { aufsatz: [0, 1, 2], abdruck: [0.3, 1.3, 2.3] }, R: { aufsatz: [0.5, 1.5, 2.5], abdruck: [0.8, 1.8] } }
+  assert.equal(referenzKadenz(e), 120)
+  const r = referenzKontakte(e, 'R')
+  assert.ok(Math.abs(r[0].kontakt - 0.3) < 1e-9)
+  assert.equal(r[2].abdruck, null)
+  const steps = [{ tContact: 0.04 }, { tContact: 1.4 }, { tContact: 2.0 }, { tContact: 3 }]
+  const z = ordneZu(steps, referenzKontakte(e, 'L'))
+  assert.equal(z.paare.length, 2)
+  assert.equal(z.uebersehen, 1)
+  assert.equal(z.zusaetzlich, 2)
+})
+
+test('Echte KYDON-Laufkette ist über die Brücke erreichbar', async () => {
+  const g = await ladeBruecke('bruecke-gang.ts')
+  assert.equal(typeof g.analyzeGait, 'function')
+  assert.equal(typeof g.gaitReport, 'function')
+  assert.equal(typeof g.gaitView, 'function')
+  assert.ok(g.GAIT_MIN_FPS.contact >= 100)
 })

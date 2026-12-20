@@ -1,0 +1,18 @@
+{
+ "seed": 20261220,
+ "verfahren": "sortiert, mulberry32-Fisher-Yates, dann Test | Kalibrierung | Entwicklung",
+ "entwicklung": [
+  "sub-002",
+  "sub-005",
+  "sub-006"
+ ],
+ "kalibrierung": [
+  "sub-004"
+ ],
+ "test": [
+  "sub-001",
+  "sub-003"
+ ],
+ "datensatz": "P-freemocap-validation (doi:10.5281/zenodo.23041223)",
+ "festgelegt": "2026-12-20, vor jeder Auswertung (nur Ordnernamen gelesen)"
+}
