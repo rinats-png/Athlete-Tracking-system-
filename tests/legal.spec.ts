@@ -157,5 +157,12 @@ test.describe('Die Landeseite verweist auf die Dokumente', () => {
     await page.reload({ waitUntil: 'domcontentloaded' })
     await expect(page.getByRole('link', { name: 'Nutzungsbedingungen' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Datenschutzerklärung' })).toBeVisible()
+    // R11.0: der Impressum-Link zeigte den rohen Schlüssel `legal.imprint.title`,
+    // weil dieser Text erst mit den nachgeladenen Bildschirmen kommt.
+    await expect(page.getByRole('link', { name: 'Impressum' })).toBeVisible()
+    await expect(page.getByText('legal.imprint.title')).toHaveCount(0)
+    await page.evaluate(() => localStorage.setItem('kydon.locale', 'en'))
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect(page.getByRole('link', { name: 'Imprint' })).toBeVisible()
   })
 })

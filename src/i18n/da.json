@@ -243,7 +243,8 @@
       "missionBody": "Vi omsætter rå målinger til klare profiler — fra testprotokol over præstationsprofil til langsigtet udvikling. Vi påstår ikke, hvad der ikke kan vises: uden en dokumenteret reference er der ingen percentil, og under din egen typiske målefejl er der ingen ændring."
     },
     "legalTerms": "Brugsbetingelser",
-    "legalPrivacy": "Privatlivspolitik"
+    "legalPrivacy": "Privatlivspolitik",
+    "legalImprint": "Kolofon"
   },
   "body": {
     "figureLabel": "Kropsvisning med fremhævede præstationsdimensioner",

@@ -15,6 +15,12 @@ Belege zu jedem Punkt: `funktionsmatrix.md` (Kennungen in Klammern) und die Pake
 | A5 | **Strava/Garmin:** echte Konto-Anbindung bauen oder Werbetext auf «Dateiexport» präzisieren | Entscheidung F4 ist offen; Werbetexte ändern wir nur nach Rückfrage | Die Formulierung «Import aus Strava/Garmin» kann als Konto-Anbindung verstanden werden | D09 |
 | A6 | **Rechtstexte:** anwaltliche Prüfung von Datenschutz, Nutzungsbedingungen und AVV; Entscheidung zu Art. 9 DSGVO und zur Abgrenzung von der Medizinprodukte-Verordnung | Rechtsberatung | Die Texte sind vorhanden, aber ungeprüft | R01, G01, C04, C19 |
 | A7 | **Merge in den Hauptzweig, Deployment, Umzug auf den IONOS-Server** | Gesonderte Freigabe ist ausdrücklich vorbehalten | Zweig `kydon-redesign` bleibt eine Sicherung | — |
+| A8 | **Bezahlte Merkmale ohne Schranke** (`seasonPlan`, `percentile`, `card`, `multiAthlete`, `reportPdf`, `whiteLabel`): je Merkmal sperren oder aus der Paketliste nehmen | Sperren ändert, was Bestandsnutzer heute frei nutzen | Mit eingeschaltetem Bezahlweg zahlte ein Kunde für Freies | M-04 |
+| A9 | **Termin-Laufzeit:** Text «bis zum Termin + 30 Tage» oder Umsetzung (heute unbefristet) angleichen | Produkt- und Preisfrage | Versprechen und Umsetzung weichen ab | M-03 |
+| A10 | **Zahlungsverzug (`past_due`):** Kulanz während der Stripe-Wiederholungen ja/nein, wie lange | Produktfrage | Heute sofortige Sperre | M-08 |
+| A11 | **`npm audit fix`** (10 Befunde, teils Entwicklungswerkzeuge) | Hebt Abhängigkeiten an; neue Fassungen nur nach Rückfrage | Bekannte Schwachstellen bleiben im Bau | S-06 |
+| A12 | **Gespeicherte Nutzerwerte nachrechnen:** Shuttle-Run-VO2max (alte, zu niedrige Formel) und fälschlich gespeicherte `sinclair_points` an Kniebeuge/Bank/Kreuzheben | Ändert gespeicherte Nutzerdaten, braucht Migration | Altwerte bleiben sichtbar falsch, neue Messungen stimmen | R11.4 E1 |
+| A13 | **Datenschutzerklärung:** Satz zu Kamera, Mikrofon, Standort und lokalem Video | Rechtstext | Verarbeitung findet statt (nur auf dem Gerät), ist aber nicht beschrieben | R11.9 O6 |
 
 ## B. Fachliche Freigaben (Trainer, Sportwissenschaft)
 
@@ -24,7 +30,16 @@ Belege zu jedem Punkt: `funktionsmatrix.md` (Kennungen in Klammern) und die Pake
 | B2 | 37 Methodenregeln, Progressions-, Pace- und Fuel-Regeln | alle «ungeprüft»; Training nur als Vorschau | `docs/training-engine.md`, `docs/r11/sportwissenschaft.md` |
 | B3 | Sportmodul-Kennzahlen, Energieverfügbarkeit | Quellen vorhanden, Prüfung offen | `docs/r11/sportwissenschaft.md` |
 | B4 | Muttersprachliche Abnahme der 7 Übersetzungen | Schlüssel vollständig (checkLocale); sprachlich nicht abgenommen | `src/i18n/*.json` |
-| B5 | `EX_STR_ACC_033`: Name und Inhalt | Ergebnis aus R11.2 | `docs/r11/uebungskatalog-pruefung.md` |
+| B5 | `EX_STR_ACC_033`: Name und Inhalt | umbenannt in «Beinbeuger stehend am Kabel», Kennung unverändert; fachlich bestätigen | `docs/r11/uebungskatalog-pruefung.md` §3 |
+| B6 | 18 Methodenregeln ohne Quelle in allen 16 Plänen: Quellen nachtragen, Positionen streichen oder Pläne bis dahin ausblenden | ohne Vorschauschalter schon ausgeblendet (Regel 11) | `sportwissenschaft.md` §6, §8 E2 |
+| B7 | Rekordregel: e1RM nur aus Sätzen mit Wdh + RIR ≤ 10 (seit R11.4) — sichtbare Rekorde bestehender Nutzer können sich ändern | umgesetzt, Bestätigung offen | `sportwissenschaft.md` K2, `langzeitsimulation.md` |
+| B8 | Plan nach langer Pause: belegte Rückkehrregel beschaffen oder neutraler Hinweis «Plan neu starten?» | offen; Regel ohne Quelle verboten | `langzeitsimulation.md` Offen 1 |
+| B9 | Plausibilitätsfrage bei Tippfehlern (z. B. 9999 kg → wird Rekord): Schwelle festlegen | offen | `langzeitsimulation.md` Offen 2 |
+| B10 | Übungskatalog: Goblet-Dublette (`EX_STR_ACC_021`/`EX_KB_082`), Zahlen ohne Quelle in 7 Coachingtexten, Musterzuordnungen, Komplexität | offen | `uebungskatalog-pruefung.md` §6 |
+| B11 | Trendwort und Leave-one-out beim Messfehler; Formvorhersage ohne Steigungsunsicherheit; Blockvergleich 1 % ohne Quelle | offen; ändert, wann die App «besser/schlechter» sagt | `sportwissenschaft.md` U1b, U2, K5, §8 E5 |
+| B12 | Kampfsport-Block: beide Maximalkraft-Einheiten an aufeinanderfolgenden Tagen (Abstandsregel nur für `hybrid`) | offen | `funktionsmatrix.md` T04 |
+| B13 | Sinclair-Koeffizienten 2025–2028 bei der IWF klären | offen | `sportwissenschaft.md` §8 E4 |
+| B14 | Text «Protokoll unbekannt — gemessen vor Einführung von Protokoll v1.0» auch bei heutigen Messungen ohne Protokolldoku: umformulieren (8 Sprachen) | offen | `funktionsmatrix.md` M15 |
 
 ## C. Echtgeräte und Messgeräte
 

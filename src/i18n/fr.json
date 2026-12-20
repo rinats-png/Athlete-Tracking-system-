@@ -243,7 +243,8 @@
       "missionBody": "Nous transformons des mesures brutes en profils clairs — du protocole de test au profil de performance jusqu'à l'évolution à long terme. Nous n'affirmons pas ce qui ne peut être montré : sans référence documentée, pas de percentile, et en dessous de ta propre erreur typique, pas de changement."
     },
     "legalTerms": "Conditions d'utilisation",
-    "legalPrivacy": "Politique de confidentialité"
+    "legalPrivacy": "Politique de confidentialité",
+    "legalImprint": "Éditeur"
   },
   "body": {
     "figureLabel": "Vue du corps avec les dimensions de performance mises en évidence",

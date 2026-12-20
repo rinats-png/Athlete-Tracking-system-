@@ -207,7 +207,7 @@ export function WelcomeScreen({ onEnter }: { onEnter: (mode: 'own' | 'demo') => 
             </a>{' '}
             ·{' '}
             <a href="/impressum" className="underline underline-offset-2">
-              {t('legal.imprint.title')}
+              {t('welcome.legalImprint')}
             </a>
           </p>
           <div className="mt-8 flex justify-center">

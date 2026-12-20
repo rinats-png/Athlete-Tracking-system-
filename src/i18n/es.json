@@ -243,7 +243,8 @@
       "missionBody": "Convertimos mediciones brutas en perfiles claros — del protocolo de test al perfil de rendimiento y a la evolución a largo plazo. No afirmamos lo que no se puede demostrar: sin referencia documentada no hay percentil, y por debajo de tu propio error típico no hay cambio."
     },
     "legalTerms": "Condiciones de uso",
-    "legalPrivacy": "Política de privacidad"
+    "legalPrivacy": "Política de privacidad",
+    "legalImprint": "Aviso legal"
   },
   "body": {
     "figureLabel": "Vista corporal con las dimensiones de rendimiento resaltadas",

@@ -243,7 +243,8 @@
       "missionBody": "Vi gjør rå målinger om til tydelige profiler — fra testprotokoll via prestasjonsprofil til langsiktig utvikling. Vi påstår ikke det som ikke kan vises: uten dokumentert referanse finnes ingen persentil, og under din egen typiske målefeil finnes ingen endring."
     },
     "legalTerms": "Bruksvilkår",
-    "legalPrivacy": "Personvernerklæring"
+    "legalPrivacy": "Personvernerklæring",
+    "legalImprint": "Utgiverinformasjon"
   },
   "body": {
     "figureLabel": "Kroppsvisning med uthevede prestasjonsdimensjoner",

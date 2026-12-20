@@ -243,7 +243,8 @@
       "missionBody": "Vi gör råa mätvärden till tydliga profiler — från testprotokollet via prestationsprofilen till långsiktig utveckling. Vi påstår inget som inte kan visas: utan dokumenterad referens ingen percentil, och under ditt eget typiska mätfel ingen förändring."
     },
     "legalTerms": "Användarvillkor",
-    "legalPrivacy": "Integritetspolicy"
+    "legalPrivacy": "Integritetspolicy",
+    "legalImprint": "Ansvarig utgivare"
   },
   "body": {
     "figureLabel": "Kroppsvy med markerade prestationsdimensioner",
