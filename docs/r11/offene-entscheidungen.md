@@ -20,6 +20,10 @@ Belege zu jedem Punkt: `funktionsmatrix.md` (Kennungen in Klammern) und die Pake
 | A10 | **Zahlungsverzug (`past_due`):** Kulanz während der Stripe-Wiederholungen ja/nein, wie lange | Produktfrage | Heute sofortige Sperre | M-08 |
 | A11 | **`npm audit fix`** (10 Befunde, teils Entwicklungswerkzeuge) | Hebt Abhängigkeiten an; neue Fassungen nur nach Rückfrage | Bekannte Schwachstellen bleiben im Bau | S-06 |
 | A12 | **Gespeicherte Nutzerwerte nachrechnen:** Shuttle-Run-VO2max (alte, zu niedrige Formel) und fälschlich gespeicherte `sinclair_points` an Kniebeuge/Bank/Kreuzheben | Ändert gespeicherte Nutzerdaten, braucht Migration | Altwerte bleiben sichtbar falsch, neue Messungen stimmen | R11.4 E1 |
+| A14 | **IndexedDB als Hauptspeicher** (statt 5 MB localStorage), Fotos als Blob | Eingriff in die Speicherung aller Nutzerdaten, Schema +1, Prüfung auf iOS | Grenze bei rund 2 650 Einheiten; danach Meldung «Speicher voll», Notsicherung in IndexedDB greift | R11.7 E1, E4 |
+| A15 | **Vorwarnung ab etwa 80 % Speicher:** Schwelle und Text | Produkt- und Textentscheidung | Erst die Meldung bei vollem Speicher warnt | R11.7 E3 |
+| A16 | **Satz-Fokus beim Start einer Einheit in den Blick holen** (360 × 780: Eingabe liegt unter der Navigation) | Verändert das Erscheinungsbild der Trainingsansicht | Einmal scrollen; Erfassen sonst mit einem Tipp je Satz | `ux-ui.md` §4 |
+| A17 | **Stripe-Webhook:** Ereignisse `checkout.session.async_payment_succeeded/failed` im Dashboard abonnieren; Server-Patches M-06/07/10 ausrollen | Konto- und Ausrollschritt (A4, A7) | Code fertig, nicht ausgerollt | M-06, M-07, M-10 |
 | A13 | **Datenschutzerklärung:** Satz zu Kamera, Mikrofon, Standort und lokalem Video | Rechtstext | Verarbeitung findet statt (nur auf dem Gerät), ist aber nicht beschrieben | R11.9 O6 |
 
 ## B. Fachliche Freigaben (Trainer, Sportwissenschaft)

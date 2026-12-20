@@ -11,13 +11,13 @@ berechnet, nicht geschätzt.
 | R11.2 | Fachprüfung 128 Übungen, EX_STR_ACC_033 | fertig: 54 Korrekturen (Entwurf), 033 = Beinbeuger stehend am Kabel | `uebungskatalog-pruefung.md` |
 | R11.3 | Unabhängige Bildprüfung A–D, Abnahmeansicht | fertig; nach Nachbesserung A 92 · B 36 · C 0 · D 0 (16 von 30 Credits) | `bildabnahme.md` |
 | R11.4 | Sportwissenschaftliche Validierung | fertig: 68 Formeln (A 30 · B 18 · C 20), Shuttle-Run kritisch behoben | `sportwissenschaft.md` |
-| R11.5 | Langzeitsimulation 20 Profile, 6/12 Monate | fertig: 24 Profile; UTC-Tag offen (hoch) | `langzeitsimulation.md` |
+| R11.5 | Langzeitsimulation 20 Profile, 6/12 Monate | fertig: 24 Profile; Umstellung «heute» = Ortstag läuft | `langzeitsimulation.md` |
 | R11.6 | Offline und Datenintegrität | fertig: 2 hoch, 5 mittel, 4 gering behoben; Sperre Abgleich ↔ zwei Tabs offen | `datenintegritaet.md` |
-| R11.7 | Performance und Skalierung | läuft | `performance.md` |
-| R11.8 | UX/UI alle Breiten, 8 Sprachen | läuft (Abtastung) | `ux-ui.md` |
+| R11.7 | Performance und Skalierung | fertig: /training an der Speichergrenze 5,0 s → 0,55 s, 59 755 → 1 234 Knoten; IndexedDB als Hauptspeicher zur Entscheidung | `performance.md` |
+| R11.8 | UX/UI alle Breiten, 8 Sprachen | fertig: 2 442 Ansichten, 5 Befunde behoben (Satz-Fokus 320–390 px hoch); 1 Gestaltungsfrage | `ux-ui.md` |
 | R11.9 | Kamera, Sensoren, Bewegungsanalyse | fertig: B1–B6 behoben, Echtgeräteplan | `bewegungsanalyse.md`, `echtgeraete-pruefplan.md` |
 | R11.10 | Sicherheit und Datenschutz | fertig: 2 hoch behoben, S-08 und S-10 nachgezogen; npm audit offen (Freigabe) | `sicherheit.md` |
-| R11.11 | Freemium und Monetarisierung | fertig: Schranken- und Abo-Lücken als Betreiberentscheidung | `monetarisierung.md` |
+| R11.11 | Freemium und Monetarisierung | fertig: M-06/07/10 im Code behoben (nicht ausgerollt); Schranken als Betreiberentscheidung | `monetarisierung.md` |
 | R11.12 | Wettbewerbsvergleich | fertig | `wettbewerbsvergleich.md` |
 | R11.13 | Unabhängige Abschlussprüfung, volle Suite | wartet | `abschlussbericht.md` |
 
@@ -43,3 +43,12 @@ berechnet, nicht geschätzt.
 - R11.6 zusammengeführt: zwei Tabs verlieren keine Einträge mehr, verlorene Abgleichsantwort erzeugt keinen
   Scheinkonflikt, neue App-Fassung lädt nicht mitten in der Eingabe, doppeltes Speichern im Testlauf abgefangen.
   Offen (mittel): Abgleich und zweiter Tab sind nicht gegeneinander gesperrt (`navigator.locks`).
+- R11.0-Lücken zusammengeführt: 36 neue Prüffälle (Hinweise, Inhalte, Trainergruppe, Messen, Plan-Tor, Gesundheit),
+  Körperfett im Profil, ungültige Versuche gespeichert, Zahlenformate je Sprache, toter Code entfernt.
+- M-10 (Laufzeitende in `phrase`), M15 (Protokollhinweis) und Impressumslink der Startseite behoben.
+- R11.8: Satz-Fokus zeigte bei 320–390 px «1» statt «100» (Container-Abfrage, Schrift folgt der Spalte);
+  niederländisches Langwort brach die Übersicht bei 320 px. Abtastung dunkel (66) und 8 Sprachen (1 584).
+- R11.11 M-06/M-07 zusammengeführt: kein zweites Abo derselben Stufe, Athletenwechsel über `change-plan`,
+  Webhook liest Abos frisch und kennt SEPA-Nachzahlungen. 20 Prüffälle.
+- R11.7 zusammengeführt (a9a8d7c): Liste seitenweise, Verläufe als Pfad, Notsicherung in IndexedDB bei vollem
+  Speicher. Beim Zusammenführen Pfad-Schwelle 90 → 40 Punkte (mit vollem Katalog sonst 2 598 Knoten).
