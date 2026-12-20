@@ -166,3 +166,41 @@ eigener Generator). R13-Entwicklungsmaterial, kein Produkt.
   nicht gezählt (Übungszuordnung). θ nur an der inneren Validierungsgruppe.
 - Unterschied zu 1.4/1.5: dort DTW **je segmentierter Wiederholung** (Bestätigung), hier **je Bild** (Strom).
   Kosten siehe `docs/r13/mydeadlift-vergleich.md` §Laufzeit.
+
+## 4. Verfahren E, Konfidenz und gemeinsame Fehlerquellen (R13-X2)
+
+### 4.1 Kombination E
+- Eingänge: A (produktiver Regelzähler), C (TCN, Variante `real+syn`), D (DTW, Variante `bibliothek`) auf
+  derselben Folge. Mehrheit aus mindestens zwei gleichen Zählungen; ohne Mehrheit der untere Median.
+- Adaptiver Zweig: verwirft A die Folge (Zählung 0) und ist die Ansicht nicht seitlich (Seitenmaß < 0,5), zählt
+  der Median aus C und D. Hintergrund: A lehnt schräge und frontale Aufnahmen absichtlich als «nicht bewertbar» ab.
+- Keine Gewichte, keine an Daten abgestimmten Schwellen in E selbst; damit bleibt E ohne eigenen Fitting-Schritt
+  und kann die herausgehaltene Falte nicht sehen.
+
+### 4.2 Konfidenzmerkmale (alle ohne Referenz berechenbar)
+| Merkmal | Bedeutung |
+|---|---|
+| zustimmung | Anteil der Verfahren A, C, D, die mit E übereinstimmen |
+| spreizung | größte minus kleinste Zählung |
+| sicht | mittlere Sichtbarkeit von Schultern, Hüften, Knien, Knöcheln |
+| praesenz | Anteil der Bilder mit erkannter Person |
+| rauschen | Median der 2. Differenz des Hüftwinkels (Zittern der Punkte) |
+| seitenansicht | 1 − Median(Schulterabstand quer / Rumpflänge) |
+| vollstaendig | keine gezählte Wiederholung berührt den Folgenrand |
+| zeitlich | mittlere beste Überlappung (IoU) der A-Wiederholungen mit C oder D |
+
+### 4.3 Gemeinsame Fehlerquellen
+A, C und D rechnen alle auf denselben MediaPipe-Punkten. Ihre Übereinstimmung ist keine unabhängige Bestätigung:
+ein falsch erkannter Punktverlauf täuscht alle drei gleich. Deshalb:
+1. Es werden **Verfahrensfamilien** gezählt, nicht Verfahren. Familien: MediaPipe (A, C, D), anderes Posenmodell
+   (RTMPose aus R13-X1; gleiche Regel wie A, also gemeinsame Regelfehler möglich), optischer Fluss (R13-X1; ohne
+   Posenmodell und ohne Regel).
+2. Die Stufe «hoch» verlangt eine Wahrscheinlichkeit ≥ 0,9 **und** mindestens zwei Familien mit derselben
+   Zählung. Mit nur der MediaPipe-Familie ist die höchste Stufe «mittel (eine Quelle)».
+3. Die Wirkung der Zustimmung auf die Wahrscheinlichkeit wird gelernt (logistische Regression mit L2, numpy), je
+   Falte auf den übrigen Falten, nur an Folgen mit Referenz. Ohne Referenz gibt es nur eine Rangordnung.
+4. Auch zwei Familien sind nicht vollständig unabhängig (gleiche Aufnahme, gleiche Bildrate, gleiche Ausleuchtung);
+   eine unabhängige Referenzmessung (Marker, Kraftmessplatte) ersetzen sie nicht.
+
+### 4.4 Ergebnisse
+Kennzahlen, Kalibrierungskurve und Stufen: `docs/r13/mydeadlift-vergleich.md`.

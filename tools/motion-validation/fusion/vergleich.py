@@ -60,6 +60,32 @@ def lade_vorhersage(name: str) -> dict:
     return {r["id"]: r for r in d["ergebnisse"]} | {"__meta__": {k: v for k, v in d.items() if k != "ergebnisse"}}
 
 
+X1 = daten.AUSGABE.parent / "mydeadlift"
+
+
+def lade_x1() -> dict:
+    """R13-X1 je realem Clip: RTMPose (anderes Posenmodell, gleiche Regel) und optischer Fluss (ohne Posenmodell).
+    Rückgabe: {verfahren: {id16: {"anzahl", "wdh"}}}."""
+    p = X1 / "altpose" / "rtmpose-m-halpe26" / "_vergleich-alle.json"
+    if not p.exists():
+        return {}
+    aus = {"X1:rtmpose-roh": {}, "X1:rtmpose-schwelle": {}, "X1:fluss": {}}
+    for v in json.loads(p.read_text())["videos"]:
+        i = v["videohash"][:16]
+        z = v.get("zaehlung") or {}
+        for k, q in (("X1:rtmpose-roh", "roh"), ("X1:rtmpose-schwelle", "schwelle")):
+            d = (z.get(q) or {}).get("deadlift")
+            if d is not None:
+                aus[k][i] = {"anzahl": d["n"], "wdh": [(r["startT"], r["endT"]) for r in d.get("reps", [])]}
+        of = v.get("optflow")
+        if of and of.get("zyklen") is not None:
+            u = [x for x in of.get("umkehr") or []]
+            tief = [x[1] for x in u if x[2] == "tief"]
+            wdh = list(zip(tief[:-1], tief[1:]))
+            aus["X1:fluss"][i] = {"anzahl": of["zyklen"], "wdh": wdh, "einig": of.get("einig")}
+    return aus
+
+
 def kombiniere(a, c, d, seitenansicht):
     werte = [v for v in (a, c, d) if v is not None]
     if not werte:
@@ -106,13 +132,19 @@ def main():
     gemeinsam = {"vorher": vorher, "nachher": len(folgen), "c": args.c, "d": args.d,
                  "eingeschraenkt": bool(not args.alle and Cp and Dp)}
 
+    Av = lade_vorhersage("A-r1219")
+    x1 = lade_x1()
     verfahren = {"A": {}, "E": {}}
+    if Av:
+        verfahren["A:R12.19"] = {}
     for v, pr in Cv.items():
         if pr:
             verfahren[f"C:{v}"] = {}
     for v, pr in Dv.items():
         if pr:
             verfahren[f"D:{v}"] = {}
+    for k in x1:
+        verfahren[k] = {}
     zeiten = {k: {} for k in verfahren}
     laufzeit = {k: [] for k in verfahren}
     konf_daten = []
@@ -133,6 +165,15 @@ def main():
                 verfahren[f"D:{v}"][f.id] = pr[f.id]["anzahl"]
                 zeiten[f"D:{v}"][f.id] = pr[f.id]["wdh"]
                 laufzeit[f"D:{v}"].append((pr[f.id]["ms"], pr[f.id]["bilder15"] / 15.0))
+        if Av and f.id in Av:
+            verfahren["A:R12.19"][f.id] = Av[f.id]["anzahl"]
+            zeiten["A:R12.19"][f.id] = Av[f.id]["wdh"]
+            laufzeit["A:R12.19"].append((Av[f.id]["ms"], max(Av[f.id]["bilder15"], 1) / 15.0))
+        if f.herkunft == "real":
+            for k, pr in x1.items():
+                if f.id in pr:
+                    verfahren[k][f.id] = pr[f.id]["anzahl"]
+                    zeiten[k][f.id] = pr[f.id]["wdh"]
         c = Cp.get(f.id, {}).get("anzahl") if Cp else None
         d = Dp.get(f.id, {}).get("anzahl") if Dp else None
         reps = {"A": zeiten["A"][f.id], "C": (Cp.get(f.id) or {}).get("wdh"), "D": (Dp.get(f.id) or {}).get("wdh")}
@@ -176,8 +217,15 @@ def main():
     zust = X[:, MERKMALE.index("zustimmung")]
     konf["nur_zustimmung_alle"] = kalibrierung(zust, y)
     stufen = {}
+    quellen_je = {}
     for (f, _, _, _), pi in zip(konf_daten, p):
-        s = stufe(float(pi), quellen=1)
+        e = verfahren["E"][f.id]
+        q = 1 if e is not None else 0  # MediaPipe-Familie (A, C, D)
+        if f.herkunft == "real":
+            q += int(x1.get("X1:rtmpose-roh", {}).get(f.id, {}).get("anzahl") == e)  # anderes Posenmodell, gleiche Regel
+            q += int(x1.get("X1:fluss", {}).get(f.id, {}).get("anzahl") == e)  # ohne Posenmodell
+        quellen_je[f.id] = q
+        s = stufe(float(pi), quellen=q)
         stufen.setdefault(f.herkunft, {}).setdefault(s, [0, 0])
         stufen[f.herkunft][s][0] += 1
         stufen[f.herkunft][s][1] += int(verfahren["E"][f.id] == f.referenz)
@@ -185,6 +233,8 @@ def main():
     # --- Kennzahlen je Herkunft und Gruppe; Baselines je Falte ---
     erg = {"paritaet_A": paritaet, "gemeinsame_folgen": gemeinsam, "fehlend_ohne_R13P": b["fehlend"], "herkunft": {}, "laufzeit": {}, "konfidenz": konf,
            "konfidenz_gewichte_je_falte": gewichte, "stufen": stufen,
+           "quellen_verteilung": {h: {str(q): sum(1 for f, _, _, _ in konf_daten if f.herkunft == h and quellen_je[f.id] == q)
+                                      for q in range(4)} for h in HERKUENFTE},
            "C_falten": {v: (pr.get("__meta__") or {}).get("falten") for v, pr in Cv.items() if pr},
            "D_falten": {v: (pr.get("__meta__") or {}).get("falten") for v, pr in Dv.items() if pr}}
     for h in HERKUENFTE:
@@ -269,11 +319,11 @@ def main():
             if art:
                 arten.setdefault(f.herkunft, {}).setdefault(k, {}).setdefault(art, 0)
                 arten[f.herkunft][k][art] += 1
-            if f.herkunft == "real" and n != f.referenz and not k.startswith("Baseline"):
+            if f.herkunft == "real" and n != f.referenz and not k.startswith(("Baseline", "X1:")):
                 rz = zeiten[k].get(f.id) or []
                 von = min([x for x, _ in rz], default=0.0)
                 bis = max([y for _, y in rz], default=float(f.t[-1]))
-                r13v.append({"video": f.id, "verfahren": f"R13-X2 {k}", "regel": "deadlift" if k == "A" else k,
+                r13v.append({"video": f.id, "verfahren": f"R13-X2 {k}", "regel": "deadlift" if k.startswith("A") else k,
                              "erwartet": f.referenz, "erkannt": n, "zeitraum": {"von": round(von, 2), "bis": round(bis, 2)}})
     erg["fehlerarten"] = arten
     daten.schreibe_json(daten.AUSGABE / "abweichungen-r13v.json", r13v)
