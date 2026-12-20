@@ -4780,6 +4780,23 @@
         "tilted": "El móvil está inclinado",
         "low": "El móvil está muy bajo",
         "high": "El móvil está muy alto"
+      },
+      "fix": {
+        "left": "Cortado a la izquierda de la imagen: mueve el móvil un poco a la izquierda o acércate al centro de la imagen.",
+        "right": "Cortado a la derecha de la imagen: mueve el móvil un poco a la derecha o acércate al centro de la imagen.",
+        "up": "Cortado arriba: coloca el móvil más alto o da un paso atrás.",
+        "down": "Cortado abajo: coloca el móvil más bajo o da un paso atrás.",
+        "back": "Demasiado cerca: aleja el móvil o da un paso atrás."
+      },
+      "viewOblique": {
+        "side": "En diagonal a la cámara: se cuentan las repeticiones, los valores adicionales se omiten. Para todos los valores, ponte de lado a la cámara.",
+        "front": "En diagonal a la cámara: se cuentan las repeticiones, los valores adicionales se omiten. Para todos los valores, ponte de frente a la cámara."
+      },
+      "stage": {
+        "zuverlaessig": "Fiable",
+        "eingeschraenkteZusatzwerte": "Valores adicionales limitados",
+        "eingeschraenktBeobachtbar": "Observable con limitaciones",
+        "nichtBewertbar": "No evaluable"
       }
     },
     "clock": {
@@ -5511,7 +5528,9 @@
       "adjusted": "Adoptado con −1/+1: {{count}}",
       "actual": "Hechas realmente",
       "save": "Guardar prueba",
-      "discard": "Descartar"
+      "discard": "Descartar",
+      "methods": "Por método: 2D {{d2}} · espacial {{raeumlich}} · adaptativo {{adaptiv}}",
+      "perspective": "Vista: {{stage}} · cambios de vista: {{changes}}"
     },
     "runs": {
       "title": "Pruebas",
@@ -5665,6 +5684,13 @@
       "fps": "Detecciones/s cada {{s}} s",
       "proc": "Detección (ms) cada {{s}} s",
       "unavailable": "no disponible"
+    },
+    "method": {
+      "title": "Análisis",
+      "hint": "2D es el estándar. Espacial y adaptativo usan la profundidad estimada y son experimentales. En el modo de prueba siempre cuentan los tres en paralelo.",
+      "2d": "2D (estándar)",
+      "raeumlich": "Espacial (experimental)",
+      "adaptiv": "Adaptativo (experimental)"
     }
   },
   "jump": {

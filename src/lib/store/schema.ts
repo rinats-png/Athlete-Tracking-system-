@@ -706,6 +706,12 @@ const motionRepSchema = z.object({
       /** «oblique» seit R12.2b, noch innerhalb von Version 49 (unveröffentlicht, main steht auf 42): nur erweitert, bestehende v49-Daten bleiben gültig. */
       view: z.enum(['side', 'front', 'oblique', 'unclear']),
       vs: finite.min(0).max(1),
+      /**
+       * Perspektivstufe der Wiederholung (R12.19a, `motionModels/types.PerspectiveStage`), noch
+       * innerhalb von Version 49 (unveröffentlicht): optional, fehlt in älteren Daten. Bei
+       * `eingeschraenkteZusatzwerte` (schräg gezählt) sind die Positionsmerkmale `ft` entfallen (null).
+       */
+      ps: z.enum(['zuverlaessig', 'eingeschraenkteZusatzwerte', 'eingeschraenktBeobachtbar', 'nichtBewertbar']).optional(),
     })
     .nullable()
     .default(null),

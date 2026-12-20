@@ -268,6 +268,13 @@ export const CSV_COLUMNS = [
   'energy_bin_s',
   'fps_timeline',
   'proc_ms_timeline',
+  // R12.19a (angehängt): Hauptverfahren, Zahl je parallel gezähltem Verfahren (leer = nicht gezählt), Ansichtswechsel, häufigste Perspektivstufe.
+  'eval_method',
+  'reps_2d',
+  'reps_raeumlich',
+  'reps_adaptiv',
+  'view_changes',
+  'perspective_stage',
 ] as const
 
 /**
@@ -371,6 +378,12 @@ export function runsToCsv(runs: readonly DeviceCheckRun[]): string {
       energy_bin_s: en?.timeline.binS ?? '',
       fps_timeline: en ? en.timeline.bins.map((b) => (b.fps == null ? 'na' : b.fps)).join(' ') : '',
       proc_ms_timeline: en ? en.timeline.bins.map((b) => (b.procMsMean == null ? 'na' : b.procMsMean)).join(' ') : '',
+      eval_method: tm.evaluation?.method ?? '',
+      reps_2d: tm.evaluation?.methods['2d'] ?? '',
+      reps_raeumlich: tm.evaluation?.methods.raeumlich ?? '',
+      reps_adaptiv: tm.evaluation?.methods.adaptiv ?? '',
+      view_changes: tm.evaluation?.viewChanges ?? '',
+      perspective_stage: tm.evaluation?.stage ?? '',
     }
     return CSV_COLUMNS.map((c) => cell(cells[c])).join(',')
   })

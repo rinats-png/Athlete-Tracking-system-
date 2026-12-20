@@ -4780,6 +4780,23 @@
         "tilted": "Telefoon staat scheef",
         "low": "Telefoon staat erg laag",
         "high": "Telefoon staat erg hoog"
+      },
+      "fix": {
+        "left": "Links in beeld afgesneden: zet de telefoon een stukje naar links of ga zelf naar het midden van het beeld.",
+        "right": "Rechts in beeld afgesneden: zet de telefoon een stukje naar rechts of ga zelf naar het midden van het beeld.",
+        "up": "Boven afgesneden: zet de telefoon hoger of doe een stap achteruit.",
+        "down": "Onder afgesneden: zet de telefoon lager of doe een stap achteruit.",
+        "back": "Te dichtbij: zet de telefoon verder weg of doe een stap achteruit."
+      },
+      "viewOblique": {
+        "side": "Schuin naar de camera: herhalingen worden geteld, extra waarden vervallen. Voor alle waarden: draai je zijwaarts naar de camera.",
+        "front": "Schuin naar de camera: herhalingen worden geteld, extra waarden vervallen. Voor alle waarden: draai je met je gezicht naar de camera."
+      },
+      "stage": {
+        "zuverlaessig": "Betrouwbaar",
+        "eingeschraenkteZusatzwerte": "Extra waarden beperkt",
+        "eingeschraenktBeobachtbar": "Beperkt waarneembaar",
+        "nichtBewertbar": "Niet te beoordelen"
       }
     },
     "clock": {
@@ -5511,7 +5528,9 @@
       "adjusted": "Met −1/+1 overgenomen: {{count}}",
       "actual": "Echt gedaan",
       "save": "Doorgang opslaan",
-      "discard": "Verwerpen"
+      "discard": "Verwerpen",
+      "methods": "Per methode: 2D {{d2}} · ruimtelijk {{raeumlich}} · adaptief {{adaptiv}}",
+      "perspective": "Aanzicht: {{stage}} · wisselingen: {{changes}}"
     },
     "runs": {
       "title": "Doorgangen",
@@ -5665,6 +5684,13 @@
       "fps": "Herkenningen/s per {{s}} s",
       "proc": "Herkenning (ms) per {{s}} s",
       "unavailable": "niet beschikbaar"
+    },
+    "method": {
+      "title": "Analyse",
+      "hint": "2D is de standaard. Ruimtelijk en adaptief gebruiken de geschatte diepte en zijn experimenteel. In de testmodus tellen altijd alle drie mee.",
+      "2d": "2D (standaard)",
+      "raeumlich": "Ruimtelijk (experimenteel)",
+      "adaptiv": "Adaptief (experimenteel)"
     }
   },
   "jump": {

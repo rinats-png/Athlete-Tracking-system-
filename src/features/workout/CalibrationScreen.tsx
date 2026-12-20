@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Check, Loader2, X } from 'lucide-react'
 import { BLOCKING_ISSUES, calibrate, CALIBRATION_WINDOW_S, calibrationIssues, pushCalibrationFrame, startCalibration, summarizeCalibration, type CalibrationIssue, type CalibrationRecordV1 } from '@/domain/biomech'
 import type { Landmark } from '@/domain/repCounter'
+import { startPipeline, stepPipeline, STANDARD_METHOD } from '@/domain/motionPipeline'
 import { loadPoseDetector, type PoseDetector } from '@/lib/pose'
 import { useWakeLock } from '@/lib/useWakeLock'
 import { formatNumber } from '@/lib/format'
@@ -67,6 +68,8 @@ export function CalibrationScreen() {
     let lastTime = -Infinity
     let goodSince: number | null = null
     let state = startCalibration()
+    // R12.19a: dieselbe Vorverarbeitung wie Zähler und Prüfstand (Skelettmodul, `domain/motionPipeline`).
+    let pipe = startPipeline()
 
     type FrameVideo = HTMLVideoElement & {
       requestVideoFrameCallback?: (cb: (now: number, meta: { captureTime?: number }) => void) => number
@@ -93,12 +96,15 @@ export function CalibrationScreen() {
         const now = stamp > lastTime ? stamp : lastTime + 0.001
         lastTime = now
         let lm: Landmark[] | null = null
+        const aspect = (v.videoWidth || 4) / (v.videoHeight || 3)
         try {
-          lm = detector.detect(v, now)
+          const res = detector.detectPose(v, now)
+          const step = stepPipeline(pipe, { t: now / 1000, aspect, image: res?.image ?? null, world: res?.world ?? null })
+          pipe = step.state
+          lm = step.frame.points[STANDARD_METHOD]
         } catch {
           lm = null
         }
-        const aspect = (v.videoWidth || 4) / (v.videoHeight || 3)
         const before = state
         state = pushCalibrationFrame(state, now / 1000, lm, aspect)
         // Kein Körper in diesem Bild: der Puffer bleibt gleich — nicht mit alten Bildern weiterzählen.

@@ -4780,6 +4780,23 @@
         "tilted": "Telefonen står skjevt",
         "low": "Telefonen står svært lavt",
         "high": "Telefonen står svært høyt"
+      },
+      "fix": {
+        "left": "Kuttet til venstre i bildet: flytt telefonen litt til venstre, eller gå selv mot midten av bildet.",
+        "right": "Kuttet til høyre i bildet: flytt telefonen litt til høyre, eller gå selv mot midten av bildet.",
+        "up": "Kuttet øverst: sett telefonen høyere, eller ta et skritt tilbake.",
+        "down": "Kuttet nederst: sett telefonen lavere, eller ta et skritt tilbake.",
+        "back": "For nærme: sett telefonen lenger unna, eller ta et skritt tilbake."
+      },
+      "viewOblique": {
+        "side": "På skrå mot kameraet: repetisjoner telles, ekstra verdier utelates. For alle verdier: still deg med siden mot kameraet.",
+        "front": "På skrå mot kameraet: repetisjoner telles, ekstra verdier utelates. For alle verdier: still deg med ansiktet mot kameraet."
+      },
+      "stage": {
+        "zuverlaessig": "Pålitelig",
+        "eingeschraenkteZusatzwerte": "Ekstra verdier begrenset",
+        "eingeschraenktBeobachtbar": "Delvis observerbar",
+        "nichtBewertbar": "Kan ikke vurderes"
       }
     },
     "clock": {
@@ -5511,7 +5528,9 @@
       "adjusted": "Overtatt med −1/+1: {{count}}",
       "actual": "Faktisk gjort",
       "save": "Lagre gjennomgang",
-      "discard": "Forkast"
+      "discard": "Forkast",
+      "methods": "Per metode: 2D {{d2}} · romlig {{raeumlich}} · adaptiv {{adaptiv}}",
+      "perspective": "Visning: {{stage}} · visningsbytter: {{changes}}"
     },
     "runs": {
       "title": "Gjennomganger",
@@ -5665,6 +5684,13 @@
       "fps": "Gjenkjenninger/s per {{s}} s",
       "proc": "Gjenkjenning (ms) per {{s}} s",
       "unavailable": "ikke tilgjengelig"
+    },
+    "method": {
+      "title": "Analyse",
+      "hint": "2D er standarden. Romlig og adaptiv bruker den anslåtte dybden og er eksperimentelle. I testmodus teller alle tre alltid med.",
+      "2d": "2D (standard)",
+      "raeumlich": "Romlig (eksperimentell)",
+      "adaptiv": "Adaptiv (eksperimentell)"
     }
   },
   "jump": {

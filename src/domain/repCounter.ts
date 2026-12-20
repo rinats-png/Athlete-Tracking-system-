@@ -666,16 +666,20 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
     const con = rule.firstPhase === 'eccentric' ? upS : rule.firstPhase === 'concentric' ? phase1S : null
     // Konzentrisch: im Rückweg sind es returnFraction des Umfangs, im ersten Weg der ganze.
     const speed = rule.firstPhase === 'concentric' ? range / phase1S : (range * rule.returnFraction) / upS
+    const assessment = model && s.acc ? assessCycle(model, s.acc, rule.view) : null
+    // Schräg aufgenommen (R12.19a): Die Wiederholung zählt über die Pflichtmerkmale, die
+    // Technikmerkmale («rep», «before») entfallen als nicht messbar (null). «after» bleibt: es
+    // entscheidet bei Sprüngen über das Zählen selbst (Flugphase).
+    const dropped = assessment?.perspective === 'eingeschraenkteZusatzwerte'
     const features: Rep['features'] = {}
     for (const c of rule.conditions) {
-      features[c.feature] = c.window === 'rep' ? toFeature(s.margins[c.feature]) : c.window === 'before' ? toFeature(s.before[c.feature]) : null
+      features[c.feature] = dropped ? null : c.window === 'rep' ? toFeature(s.margins[c.feature]) : c.window === 'before' ? toFeature(s.before[c.feature]) : null
     }
     const angles: Rep['angles'] = {}
     for (const [id, r] of Object.entries(s.ranges) as [AngleId, { min: number; max: number }][]) angles[id] = { min: Math.round(r.min), max: Math.round(r.max) }
     const startT = round2(s.topT ?? s.bottomT ?? t)
     const turnT = round2(s.bottomT ?? t)
     const endT = round2(t)
-    const assessment = model && s.acc ? assessCycle(model, s.acc, rule.view) : null
     // Nach dem Zyklus beginnt die Ausgangsstellung neu (die Zählung liegt auf dem Rückweg).
     const after: Partial<RepState> = { phase: 'top', top: x, topT: t, bottom: null, bottomT: null, ranges: {}, margins: {}, before: {}, baseline: s.baseline, gapS: 0, acc: null, startSample: hasSignals ? sample : null }
     if (assessment && assessment.verdict !== 'counted') {

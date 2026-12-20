@@ -4780,6 +4780,23 @@
         "tilted": "Phone is tilted",
         "low": "Phone is very low",
         "high": "Phone is very high"
+      },
+      "fix": {
+        "left": "Cut off on the left of the picture: move the phone a little to the left or step towards the middle of the picture.",
+        "right": "Cut off on the right of the picture: move the phone a little to the right or step towards the middle of the picture.",
+        "up": "Cut off at the top: place the phone higher or take a step back.",
+        "down": "Cut off at the bottom: place the phone lower or take a step back.",
+        "back": "Too close: place the phone further away or take a step back."
+      },
+      "viewOblique": {
+        "side": "At an angle to the camera: reps are counted, extra values are left out. For all values, turn side-on to the camera.",
+        "front": "At an angle to the camera: reps are counted, extra values are left out. For all values, face the camera."
+      },
+      "stage": {
+        "zuverlaessig": "Reliable",
+        "eingeschraenkteZusatzwerte": "Extra values limited",
+        "eingeschraenktBeobachtbar": "Partly observable",
+        "nichtBewertbar": "Cannot be assessed"
       }
     },
     "clock": {
@@ -5511,7 +5528,9 @@
       "adjusted": "Taken over with −1/+1: {{count}}",
       "actual": "Actually done",
       "save": "Save run",
-      "discard": "Discard"
+      "discard": "Discard",
+      "methods": "Per method: 2D {{d2}} · spatial {{raeumlich}} · adaptive {{adaptiv}}",
+      "perspective": "View: {{stage}} · view changes: {{changes}}"
     },
     "runs": {
       "title": "Runs",
@@ -5665,6 +5684,13 @@
       "fps": "Detections/s per {{s}} s",
       "proc": "Detection (ms) per {{s}} s",
       "unavailable": "not available"
+    },
+    "method": {
+      "title": "Analysis",
+      "hint": "2D is the standard. Spatial and adaptive use the estimated depth and are experimental. In check mode all three always count along.",
+      "2d": "2D (standard)",
+      "raeumlich": "Spatial (experimental)",
+      "adaptiv": "Adaptive (experimental)"
     }
   },
   "jump": {

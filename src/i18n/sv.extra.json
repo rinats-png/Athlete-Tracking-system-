@@ -4780,6 +4780,23 @@
         "tilted": "Telefonen står snett",
         "low": "Telefonen står mycket lågt",
         "high": "Telefonen står mycket högt"
+      },
+      "fix": {
+        "left": "Avskuren till vänster i bilden: flytta telefonen en bit åt vänster eller gå själv mot mitten av bilden.",
+        "right": "Avskuren till höger i bilden: flytta telefonen en bit åt höger eller gå själv mot mitten av bilden.",
+        "up": "Avskuren upptill: ställ telefonen högre eller ta ett steg bakåt.",
+        "down": "Avskuren nedtill: ställ telefonen lägre eller ta ett steg bakåt.",
+        "back": "För nära: ställ telefonen längre bort eller ta ett steg bakåt."
+      },
+      "viewOblique": {
+        "side": "Snett mot kameran: repetitioner räknas, extra värden utelämnas. För alla värden: ställ dig med sidan mot kameran.",
+        "front": "Snett mot kameran: repetitioner räknas, extra värden utelämnas. För alla värden: ställ dig med ansiktet mot kameran."
+      },
+      "stage": {
+        "zuverlaessig": "Tillförlitlig",
+        "eingeschraenkteZusatzwerte": "Extra värden begränsade",
+        "eingeschraenktBeobachtbar": "Delvis observerbar",
+        "nichtBewertbar": "Kan inte bedömas"
       }
     },
     "clock": {
@@ -5511,7 +5528,9 @@
       "adjusted": "Övertaget med −1/+1: {{count}}",
       "actual": "Faktiskt gjorda",
       "save": "Spara genomgång",
-      "discard": "Kasta"
+      "discard": "Kasta",
+      "methods": "Per metod: 2D {{d2}} · rumslig {{raeumlich}} · adaptiv {{adaptiv}}",
+      "perspective": "Vy: {{stage}} · vybyten: {{changes}}"
     },
     "runs": {
       "title": "Genomgångar",
@@ -5665,6 +5684,13 @@
       "fps": "Igenkänningar/s per {{s}} s",
       "proc": "Igenkänning (ms) per {{s}} s",
       "unavailable": "inte tillgängligt"
+    },
+    "method": {
+      "title": "Analys",
+      "hint": "2D är standard. Rumslig och adaptiv använder det uppskattade djupet och är experimentella. I testläget räknar alltid alla tre med.",
+      "2d": "2D (standard)",
+      "raeumlich": "Rumslig (experimentell)",
+      "adaptiv": "Adaptiv (experimentell)"
     }
   },
   "jump": {

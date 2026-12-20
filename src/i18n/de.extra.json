@@ -4780,6 +4780,23 @@
         "tilted": "Telefon steht schief",
         "low": "Telefon steht sehr tief",
         "high": "Telefon steht sehr hoch"
+      },
+      "fix": {
+        "left": "Links im Bild abgeschnitten: Handy ein Stück nach links rücken oder selbst zur Bildmitte gehen.",
+        "right": "Rechts im Bild abgeschnitten: Handy ein Stück nach rechts rücken oder selbst zur Bildmitte gehen.",
+        "up": "Oben abgeschnitten: Handy höher stellen oder einen Schritt zurückgehen.",
+        "down": "Unten abgeschnitten: Handy tiefer stellen oder einen Schritt zurückgehen.",
+        "back": "Zu nah: Handy weiter weg stellen oder einen Schritt zurückgehen."
+      },
+      "viewOblique": {
+        "side": "Schräg zur Kamera: Gezählt wird, Zusatzwerte entfallen. Für alle Werte dreh dich seitlich zur Kamera.",
+        "front": "Schräg zur Kamera: Gezählt wird, Zusatzwerte entfallen. Für alle Werte dreh dich mit dem Gesicht zur Kamera."
+      },
+      "stage": {
+        "zuverlaessig": "Zuverlässig",
+        "eingeschraenkteZusatzwerte": "Zusatzwerte eingeschränkt",
+        "eingeschraenktBeobachtbar": "Eingeschränkt beobachtbar",
+        "nichtBewertbar": "Nicht bewertbar"
       }
     },
     "clock": {
@@ -5511,7 +5528,9 @@
       "adjusted": "Mit −1/+1 übernommen: {{count}}",
       "actual": "Tatsächlich gemacht",
       "save": "Durchgang speichern",
-      "discard": "Verwerfen"
+      "discard": "Verwerfen",
+      "methods": "Je Verfahren: 2D {{d2}} · räumlich {{raeumlich}} · adaptiv {{adaptiv}}",
+      "perspective": "Ansicht: {{stage}} · Ansichtswechsel: {{changes}}"
     },
     "runs": {
       "title": "Durchgänge",
@@ -5665,6 +5684,13 @@
       "fps": "Erkennungen/s je {{s}} s",
       "proc": "Erkennung (ms) je {{s}} s",
       "unavailable": "nicht verfügbar"
+    },
+    "method": {
+      "title": "Auswertung",
+      "hint": "2D ist der Standard. Räumlich und adaptiv nutzen die geschätzte Tiefe und sind experimentell. Im Prüfmodus zählen immer alle drei mit.",
+      "2d": "2D (Standard)",
+      "raeumlich": "Räumlich (experimentell)",
+      "adaptiv": "Adaptiv (experimentell)"
     }
   },
   "jump": {
