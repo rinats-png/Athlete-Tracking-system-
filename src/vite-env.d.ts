@@ -4,7 +4,6 @@
 interface ImportMetaEnv {
   readonly VITE_SUPABASE_URL: string
   readonly VITE_SUPABASE_PUBLISHABLE_KEY: string
-  readonly VITE_DEMO_MODE?: string
   readonly VITE_BILLING?: string
   readonly VITE_RACE_WEATHER?: string
   readonly VITE_CHECKIN_SHARE?: string
