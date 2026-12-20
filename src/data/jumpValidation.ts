@@ -74,6 +74,8 @@ export const JUMP_VALIDATION: MeasureValidation = {
   id: 'jump_video_flight_time',
   version: '0.1.0',
   title: 'Flugzeit, Sprunghöhe, Kontaktzeit und RSI aus dem Video (Fußpunkte)',
+  // Entwicklungsstufe (docs/r12/agenten-briefing.md): 3 = synthetisch geprüft (künstlicher Springer, Monte-Carlo).
+  stage: 3,
   evidence: {
     // Belegt sind die Formeln und Videoverfahren mit Handmarkierung (My Jump),
     // nicht die automatische Erkennung aus geschätzten Körperpunkten.
