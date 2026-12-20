@@ -733,11 +733,16 @@ test.describe('Abgleich in zwei Tabs (gestubbter Server)', () => {
     await page.evaluate(() => {
       void navigator.locks.request('kydon-sync', () => new Promise<void>((release) => ((window as unknown as { __release: () => void }).__release = release)))
     })
+    // Erst wenn TAB 1 die Sperre hat (`__release` wird im Sperr-Rückruf
+    // gesetzt), ist ein noch laufender Eröffnungsabgleich von Tab 2 sicher
+    // durch. Nur «irgendwer hält die Sperre» zu prüfen, ließ unter Last dessen
+    // letzte Lesezugriffe in die Zählung fallen (R12.0).
+    await expect.poll(() => page.evaluate(() => typeof (window as unknown as { __release?: unknown }).__release === 'function')).toBe(true)
     await expect.poll(() => other.evaluate(async () => (await navigator.locks.query()).held?.length ?? 0)).toBe(1)
     const before = server.calls.length
     await other.getByRole('button', { name: 'Jetzt abgleichen' }).click()
     await other.waitForTimeout(800)
-    expect(server.calls.length, 'kein Zugriff auf den Server, solange ein anderer Abgleich läuft').toBe(before)
+    expect(server.calls.length, `kein Zugriff auf den Server, solange ein anderer Abgleich läuft: ${JSON.stringify(server.calls.slice(before))}`).toBe(before)
 
     // Während Tab 2 wartet, ändert Tab 1 den Bestand.
     await page.evaluate((key) => {

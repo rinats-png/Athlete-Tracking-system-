@@ -2,7 +2,15 @@
   "app": {
     "name": "Kydon",
     "tagline": "Præstationsdiagnostik",
-    "fullName": "KYDON – Performance Diagnostics"
+    "fullName": "KYDON – Performance Diagnostics",
+    "routeError": {
+      "title": "Dette område kan ikke åbnes lige nu",
+      "chunk": "En del af appen kunne ikke indlæses, typisk efter en ny version. Genindlæs løser det. Dine gemte data bevares.",
+      "offline": "Dette område findes endnu ikke på enheden og kræver forbindelse én gang. Måling og alle områder, du allerede har åbnet, virker fortsat.",
+      "generic": "Der opstod en fejl her. Dine gemte data bevares.",
+      "reload": "Genindlæs",
+      "home": "Til forsiden"
+    }
   },
   "nav": {
     "primary": "Hovednavigation",

@@ -2,7 +2,15 @@
   "app": {
     "name": "Kydon",
     "tagline": "Prestationsdiagnostik",
-    "fullName": "KYDON – Performance Diagnostics"
+    "fullName": "KYDON – Performance Diagnostics",
+    "routeError": {
+      "title": "Den här delen kan inte öppnas just nu",
+      "chunk": "En del av appen kunde inte laddas, oftast efter en ny version. Ladda om löser det. Dina sparade data finns kvar.",
+      "offline": "Den här delen finns inte på enheten än och behöver anslutning en gång. Mätning och alla delar du redan har öppnat fungerar fortfarande.",
+      "generic": "Ett fel uppstod här. Dina sparade data finns kvar.",
+      "reload": "Ladda om",
+      "home": "Till startsidan"
+    }
   },
   "nav": {
     "primary": "Huvudnavigering",

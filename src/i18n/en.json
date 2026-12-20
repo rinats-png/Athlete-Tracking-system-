@@ -2,7 +2,15 @@
   "app": {
     "name": "Kydon",
     "tagline": "Performance diagnostics",
-    "fullName": "KYDON – Performance Diagnostics"
+    "fullName": "KYDON – Performance Diagnostics",
+    "routeError": {
+      "title": "This section can't be opened right now",
+      "chunk": "Part of the app could not be loaded, usually after a new version. Reloading fixes this. Your saved data is kept.",
+      "offline": "This section isn't on this device yet and needs a connection once. Measuring and every section you've already opened keep working.",
+      "generic": "Something went wrong here. Your saved data is kept.",
+      "reload": "Reload",
+      "home": "Go to home"
+    }
   },
   "nav": {
     "primary": "Main navigation",

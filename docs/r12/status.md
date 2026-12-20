@@ -39,3 +39,21 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
   Quer fehlen weiterhin: Pause ±15 s, Gewicht/Wdh verstellen, Satzkarte, Runde überspringen, Pace/Strecke wechseln,
   Beenden (Halten), Puls. Das bleibt Entscheidung A18.
 
+- R12.0 Breitenprüfung erneut, mit korrigierter Abtastung (`design/redesign/r12/ux/breiten.json`): 792 Ansichten,
+  **0** Bedienflächen unter 24 px, kein Überlauf, nichts abgeschnitten. Übrig waren 2 Konsolenmeldungen
+  (`/ernaehrung` 1280 px, `/plan/heute` 1440 px): ein nachgeladenes Teilpaket kam nicht an (`ERR_ABORTED`), und
+  React Router zeigte seine englische Entwicklerseite. Das Abbrechen selbst ist ein Zeitproblem der Abtastung
+  (450 ms je Ansicht bei voller Last), nicht nachstellbar; die fehlende Fehleransicht ist echt. Behoben mit
+  `src/routes/RouteError.tsx`:
+  - Teilpaket fehlt mit Netz: einmal selbst neu laden, mit Sitzungssperre gegen eine Schleife.
+  - Teilpaket fehlt ohne Netz: Hinweis, dass der Bereich einmal eine Verbindung braucht.
+  - Jeder andere Fehler: Hinweis, dass gespeicherte Daten erhalten bleiben.
+  - Kopf und Navigation bleiben stehen. Texte in 8 Sprachen.
+  - Prüffall `tests/routeError.spec.ts`.
+- R12.0 Doku-Abgleich: Alle Dateiverweise in `docs/*.md`, `README.md` und `CLAUDE.md` gegen den Bestand geprüft. Vier
+  veraltete Verweise und die Schemaversion in der Architekturskizze (v26 → v48) korrigiert (19bab26).
+- R12.0 Prüffall «Abgleich in zwei Tabs» (`tests/r11-integritaet.spec.ts`) schlug unter Last 1 von 3 fehl:
+  3 Lesezugriffe während der Sperre. Ursache lag im Prüfaufbau: Er wartete nur darauf, dass irgendjemand die
+  Sperre hielt. Das konnte noch der Eröffnungsabgleich von Tab 2 sein. Jetzt wartet der Fall, bis Tab 1 die Sperre
+  hält; die Zusicherung bleibt unverändert. 8 von 8 Läufen grün bei Last 22. Die Meldung nennt jetzt die
+  unerwarteten Anfragen.

@@ -2,7 +2,15 @@
   "app": {
     "name": "Kydon",
     "tagline": "Diagnostic de performance",
-    "fullName": "KYDON – Performance Diagnostics"
+    "fullName": "KYDON – Performance Diagnostics",
+    "routeError": {
+      "title": "Cette section ne peut pas s'ouvrir pour le moment",
+      "chunk": "Une partie de l'app n'a pas pu être chargée, généralement après une nouvelle version. Recharger résout le problème. Tes données enregistrées sont conservées.",
+      "offline": "Cette section n'est pas encore sur cet appareil et a besoin d'une connexion une fois. Les mesures et toutes les sections déjà ouvertes continuent de fonctionner.",
+      "generic": "Une erreur s'est produite ici. Tes données enregistrées sont conservées.",
+      "reload": "Recharger",
+      "home": "Aller à l'accueil"
+    }
   },
   "nav": {
     "primary": "Navigation principale",
