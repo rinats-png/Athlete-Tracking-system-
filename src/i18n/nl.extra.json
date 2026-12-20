@@ -3162,7 +3162,11 @@
     "allDone": "Alle stappen zijn gedaan.",
     "minutes": "Duur in minuten",
     "rpe": "Inspanning (RPE 1–10)",
-    "save": "Training vastleggen"
+    "save": "Training vastleggen",
+    "draftRestored": "Begonnen training hersteld: afgevinkte sets en invoer zijn er nog.",
+    "draftStale": "Een begonnen training ({{when}}) is niet afgerond.",
+    "draftResume": "Hervatten",
+    "draftDiscard": "Verwerpen"
   },
   "planHub": {
     "eyebrow": "Training",

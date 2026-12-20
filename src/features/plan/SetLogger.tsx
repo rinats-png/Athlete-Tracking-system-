@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, Plus, Repeat2, X } from 'lucide-react'
 import { firstNumber, setFieldsFor, substituteOptions, type SetField } from '@/domain/library'
@@ -31,10 +31,11 @@ export interface Swap {
   toName: string
   keep: boolean
 }
-interface Row {
+export interface SetRow {
   done: boolean
   values: Partial<Record<SetField, number | null>>
 }
+type Row = SetRow
 
 const LEGACY_FIELDS: SetField[] = ['weightKg', 'reps', 'rir']
 
@@ -70,16 +71,18 @@ const LIMITS: Record<SetField, { min: number; max: number; step: number }> = {
   distanceM: { min: 0, max: 100000, step: 1 },
 }
 
-export function SetLogger({ session, exercises, planSubs, blocks, onChange }: {
+export function SetLogger({ session, exercises, planSubs, blocks, onChange, initial = null }: {
   session: StoredPlannedSession
   /** Übungsdatenbank; `null`, solange sie lädt (dann gelten Standardfelder, Ersatz wartet). */
   exercises: LibraryExercise[] | null
   planSubs: Record<string, string[]>
   blocks: StoredTrainingBlock[]
-  onChange: (state: { sets: SetLogEntry[]; swaps: Swap[] }) => void
+  onChange: (state: { sets: SetLogEntry[]; swaps: Swap[]; rows: Record<number, SetRow[]> }) => void
+  /** Wiederhergestellter Zwischenstand (angefangene Einheit nach Neuladen). Nur beim Einhängen gelesen. */
+  initial?: { rows: Record<number, SetRow[]>; swaps: Swap[] } | null
 }) {
   const { t } = useTranslation()
-  const [swaps, setSwaps] = useState<Swap[]>([])
+  const [swaps, setSwaps] = useState<Swap[]>(() => initial?.swaps ?? [])
   const [rows, setRows] = useState<Record<number, Row[]>>({})
   const [picking, setPicking] = useState<number | null>(null)
   const [restEnd, setRestEnd] = useState<number | null>(null)
@@ -102,14 +105,39 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange }: {
   }
 
   // Neue Einheit oder getauschte Übung: Zeilen neu anlegen (mit dem, was beim letzten Mal war).
+  //
+  // DER FEHLER, DEN `seenIds` BEHEBT (R11.6): Der Schlüssel ändert sich auch,
+  // wenn die Übungsdatenbank nachlädt (andere Felder je Übung). Früher wurden
+  // dann ALLE Zeilen neu angelegt — schon abgehakte Sätze waren weg. Jetzt
+  // bleibt eine Zeile, solange an ihrer Position dieselbe Übung steht; nur
+  // Felder, die neu dazukommen, werden vorbefüllt.
   const key = parts.map(({ p, i }) => `${i}:${current(i, p).id}:${fieldsOf(i, p).join(',')}`).join('|')
+  const seenIds = useRef<{ session: string; ids: Record<number, string | null> } | null>(null)
+  const restore = useRef(initial?.rows ?? null)
   useEffect(() => {
-    const next: Record<number, Row[]> = {}
-    for (const { p, i } of parts) {
-      const id = current(i, p).id
-      next[i] = seed(p, fieldsOf(i, p), id ? lastSetsFor(id, blocks)?.sets : undefined)
-    }
-    setRows(next)
+    const before = seenIds.current
+    const sameSession = before?.session === session.id
+    const restored = restore.current
+    const ids: Record<number, string | null> = {}
+    for (const { p, i } of parts) ids[i] = current(i, p).id
+    setRows((prev) => {
+      const next: Record<number, Row[]> = {}
+      for (const { p, i } of parts) {
+        const id = ids[i]
+        const fields = fieldsOf(i, p)
+        const fresh = seed(p, fields, id ? lastSetsFor(id, blocks)?.sets : undefined)
+        const kept = restored?.[i] ?? (sameSession && before?.ids[i] === id ? prev[i] : undefined)
+        next[i] = kept
+          ? kept.map((row, n) => ({
+              done: row.done,
+              values: Object.fromEntries(fields.map((f) => [f, row.values[f] !== undefined ? row.values[f] : (fresh[n]?.values[f] ?? null)])),
+            }))
+          : fresh
+      }
+      return next
+    })
+    restore.current = null
+    seenIds.current = { session: session.id, ids }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session.id, key])
 
@@ -122,7 +150,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, onChange }: {
         sets.push({ part: i, exerciseId: c.id, name: c.name.slice(0, 120) || '—', set: n + 1, reps: r.values.reps ?? null, weightKg: r.values.weightKg ?? null, rir: r.values.rir ?? null, rpe: r.values.rpe ?? null, durationS: r.values.durationS ?? null, distanceM: r.values.distanceM ?? null })
       })
     }
-    onChange({ sets, swaps })
+    onChange({ sets, swaps, rows })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rows, swaps])
 

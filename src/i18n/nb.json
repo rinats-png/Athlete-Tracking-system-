@@ -266,7 +266,10 @@
       "biometric": "Biometrisk oppføring",
       "profile": "Profil",
       "file": "Fil"
-    }
+    },
+    "readOnly": "Denne versjonen av KYDON er eldre enn de lagrede dataene. Nye registreringer lagres derfor ikke. Last inn appen på nytt for å få den gjeldende versjonen.",
+    "rawKept": "De opprinnelige dataene ligger uendret på denne enheten.",
+    "downloadRaw": "Last ned opprinnelige data"
   },
   "tests": {
     "title": "Testkatalog",
@@ -1407,12 +1410,13 @@
     "last": "Sist synkronisert: {{date}}",
     "never": "Aldri synkronisert.",
     "result": "{{pushed}} lastet opp, {{pulled}} hentet, {{series}} oppføringer synkronisert.",
-    "offline": "Ingen tilkobling. Synkroniseringen tar igjen når du er på nett igjen.",
+    "offline": "Ingen tilkobling. Alt blir værende på denne enheten — synkroniser på nytt når du er på nett igjen.",
     "conflictTitle": "Avvikende tilstand",
     "conflictBody": "Denne utøveren ble endret på en annen enhet. KYDON overskrev ingenting — begge tilstander er intakte. Lagre eksporten din først, og bestem deretter.",
     "conflictKeepLocal": "Last opp denne journalen",
     "conflictExplain": "Servertilstanden erstattes. Den andre veien — å hente servertilstanden — går via eksport, «slett alt» og en ny synkronisering.",
-    "whatLeaves": "Overføres: målinger, profilopplysninger, notater, treningsfokus samt dagbok, økter, beslutninger og måltider — de siste som enkeltoppføringer, ikke som ett helt dokument. Passordet ditt overføres aldri."
+    "whatLeaves": "Overføres: målinger, profilopplysninger, notater, treningsfokus samt dagbok, økter, beslutninger og måltider — de siste som enkeltoppføringer, ikke som ett helt dokument. Passordet ditt overføres aldri.",
+    "failed": "Synkroniseringen ble avbrutt (tilkobling eller server). Ingenting går tapt på denne enheten; neste synkronisering fortsetter uten doble oppføringer."
   },
   "editResult": {
     "open": "Korriger verdi",

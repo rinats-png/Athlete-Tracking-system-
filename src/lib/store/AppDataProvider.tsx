@@ -16,6 +16,8 @@ import {
   importData,
   loadData,
   newId,
+  parseRaw,
+  STORAGE_KEY,
   removeAssessment,
   removeResult,
   saveData,
@@ -332,6 +334,11 @@ export interface AppDataValue {
   importJson: (json: string) => ImportOutcome
   /** Meldet, ob der letzte Schreibvorgang gescheitert ist. */
   storageBlocked: boolean
+  /**
+   * Der Gerätespeicher trägt einen Stand aus einer NEUEREN Fassung. Dann
+   * schreibt diese Fassung nichts — sonst überschriebe sie ihn (R11.6).
+   */
+  storageReadOnly: boolean
   /** Ob und warum eine Sicherung fällig ist (§32). */
   backupDue: BackupReminder
   /** Der Export ist erfolgt — Grundlage der nächsten Erinnerung. */
@@ -377,6 +384,16 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     mode === 'demo' && countResults(initial.data) === 0 ? buildDemoData() : initial.data,
   )
   const [storageBlocked, setStorageBlocked] = useState(initial.unavailable)
+  /**
+   * Schreibsperre bei einem Stand aus einer neueren Fassung.
+   *
+   * DER FEHLER, DEN DAS BEHEBT (R11.6): Die Meldung versprach «nicht
+   * überschrieben» — aber der erste Handgriff schrieb den leeren Bestand
+   * dieser Fassung über den neueren. Das passiert genau dann, wenn nach
+   * einem Update ein zweiter Tab noch die alte Fassung zeigt.
+   */
+  const readOnlyRef = useRef(initial.report.fromNewerVersion)
+  const [storageReadOnly, setStorageReadOnly] = useState(initial.report.fromNewerVersion)
   /**
    * Der jeweils letzte geschriebene Stand, synchron.
    *
@@ -424,17 +441,59 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
 
   useEffect(() => {
     if (mode === 'demo' && countResults(initial.data) === 0 && countResults(store) > 0) {
-      if (!saveData(store)) setStorageBlocked(true)
+      if (!readOnlyRef.current && !saveData(store)) setStorageBlocked(true)
     }
     // Nur beim Moduswechsel, nicht bei jeder Änderung.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode])
 
+  /**
+   * Zweiter Tab (R11.6). Ohne das hielt jeder Tab seinen eigenen Stand im
+   * Arbeitsspeicher, und der zuletzt schreibende überschrieb still, was der
+   * andere eingetragen hatte. Jetzt übernimmt ein Tab jeden Stand, den ein
+   * anderer geschrieben hat, bevor er selbst wieder schreibt — Schreibvorgänge
+   * bauen immer auf `storeRef` auf, also auf dem zuletzt übernommenen Stand.
+   */
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== STORAGE_KEY) return
+      try {
+        if (event.storageArea && event.storageArea !== localStorage) return
+      } catch {
+        return
+      }
+      if (event.newValue == null) {
+        // Ein anderer Tab hat alles gelöscht (Zurücksetzen, Gerät leeren):
+        // nichts davon darf dieser Tab beim nächsten Schreiben zurückbringen.
+        const fresh = emptyData()
+        storeRef.current = fresh
+        setStore(fresh)
+        return
+      }
+      const outcome = parseRaw(event.newValue)
+      if (outcome.report.fromNewerVersion) {
+        readOnlyRef.current = true
+        setStorageReadOnly(true)
+        return
+      }
+      // Unlesbares nicht übernehmen — und nichts darüberschreiben, was dieser
+      // Tab nicht gelesen hat: lieber der eigene, bekannte Stand.
+      if (outcome.absent) return
+      storeRef.current = outcome.data
+      setStore(outcome.data)
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
+
   const commitStore = useCallback(
     (next: StoredData) => {
       storeRef.current = next
       setStore(next)
-      if (!saveData(next)) setStorageBlocked(true)
+      if (readOnlyRef.current) return
+      // Gelingt das Schreiben wieder (Platz frei geworden), verschwindet auch
+      // die Meldung — sie soll den Zustand zeigen, nicht die Vergangenheit.
+      setStorageBlocked(!saveData(next))
       // Die Zweitschrift läuft nebenher: sie darf die Eingabe nicht bremsen,
       // und ihr Scheitern ist kein Fehler der Sitzung.
       if (mode !== 'demo') void writeBackup(next)
@@ -1259,19 +1318,25 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       audit: active.audit,
       exportJson: () => exportData(store),
       backupDue: backupReminder(store),
-      markExported: () => commitStore({ ...store, lastExportAt: new Date().toISOString() }),
+      markExported: () => commitStore({ ...storeRef.current, lastExportAt: new Date().toISOString() }),
       recoveredAt,
       importJson: (json) => {
+        if (readOnlyRef.current) return { ok: false, data: null, report: initial.report, error: 'newer_version' as const }
         const outcome = importData(json)
         if (outcome.ok && outcome.data) {
           storeRef.current = outcome.data
           setStore(outcome.data)
+          setStorageBlocked(false)
+          // Auch die Zweitschrift: sonst brächte eine Räumung des Speichers
+          // den Stand von vor dem Import zurück.
+          if (mode !== 'demo') void writeBackup(outcome.data)
         }
         return outcome
       },
       storageBlocked,
+      storageReadOnly,
     }),
-    [mode, data, store, active.id, active.focuses, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, storageBlocked, recoveredAt],
+    [mode, data, store, active.id, active.focuses, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, storageBlocked, storageReadOnly, recoveredAt],
   )
 
   // Die Zählung hängt an den Aktionen, nicht an den Bildschirmen — siehe

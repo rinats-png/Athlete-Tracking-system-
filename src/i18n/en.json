@@ -266,7 +266,10 @@
       "biometric": "Biometric entry",
       "profile": "Profile",
       "file": "File"
-    }
+    },
+    "readOnly": "This version of KYDON is older than the saved data, so new entries are not saved. Reload the app to get the current version.",
+    "rawKept": "The original data is kept unchanged on this device.",
+    "downloadRaw": "Download original data"
   },
   "tests": {
     "title": "Test catalog",
@@ -1407,12 +1410,13 @@
     "last": "Last synced: {{date}}",
     "never": "Never synced.",
     "result": "{{pushed}} uploaded, {{pulled}} fetched, {{series}} entries synced.",
-    "offline": "No connection. The sync will catch up once you are online again.",
+    "offline": "No connection. Everything stays on this device — sync again once you are back online.",
     "conflictTitle": "Diverging state",
     "conflictBody": "This athlete was changed on another device. KYDON overwrote nothing — both states are intact. Save your export first, then decide.",
     "conflictKeepLocal": "Upload this record",
     "conflictExplain": "The server state is replaced. The other direction — fetching the server state — goes through export, “delete everything” and a fresh sync.",
-    "whatLeaves": "Transferred: measurements, profile details, notes, training focus, plus diary, workouts, decisions and meals — the latter as individual entries, not one whole document. Your password is never transferred."
+    "whatLeaves": "Transferred: measurements, profile details, notes, training focus, plus diary, workouts, decisions and meals — the latter as individual entries, not one whole document. Your password is never transferred.",
+    "failed": "The sync was interrupted (connection or server). Nothing is lost on this device; the next sync picks up from there without duplicate entries."
   },
   "editResult": {
     "open": "Correct value",

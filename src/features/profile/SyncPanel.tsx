@@ -61,8 +61,16 @@ export function SyncPanel() {
 
   const run = async () => {
     setBusy(true)
-    const outcome = await syncOnce(store, mergeAthletes, mergeSeriesRows, replacePool)
-    setBusy(false)
+    // Ein Wurf mitten im Abgleich (Netz bricht weg) darf den Knopf nicht für
+    // immer auf «läuft» stehen lassen (R11.6).
+    let outcome: SyncReport
+    try {
+      outcome = await syncOnce(store, mergeAthletes, mergeSeriesRows, replacePool)
+    } catch {
+      outcome = { ok: false, pushed: 0, pulled: 0, seriesPushed: 0, seriesPulled: 0, conflicts: [], reason: 'unknown' }
+    } finally {
+      setBusy(false)
+    }
     setReport(outcome)
     setState(readSyncState())
   }
@@ -107,6 +115,8 @@ export function SyncPanel() {
             </p>
 
             {report?.reason === 'offline' && <p className="text-ink-secondary">{t('sync.offline')}</p>}
+            {report?.reason === 'not_signed_in' && <p className="text-ink-secondary" data-testid="sync-signed-out">{t('sync.signedOut')}</p>}
+            {report?.reason === 'unknown' && <p className="text-ink-secondary" data-testid="sync-failed" role="status">{t('sync.failed')}</p>}
             {report && report.reason == null && (
               <p className="text-ink-secondary">
                 {t('sync.result', { pushed: report.pushed, pulled: report.pulled, series: report.seriesPushed + report.seriesPulled })}

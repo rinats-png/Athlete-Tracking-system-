@@ -3162,7 +3162,11 @@
     "allDone": "Alle stegene er gjort.",
     "minutes": "Varighet i minutter",
     "rpe": "Anstrengelse (RPE 1–10)",
-    "save": "Registrer økt"
+    "save": "Registrer økt",
+    "draftRestored": "Påbegynt økt gjenopprettet: avkryssede sett og registreringer er der fortsatt.",
+    "draftStale": "En påbegynt økt ({{when}}) ble ikke fullført.",
+    "draftResume": "Fortsett",
+    "draftDiscard": "Forkast"
   },
   "planHub": {
     "eyebrow": "Trening",

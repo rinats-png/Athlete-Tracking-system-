@@ -266,7 +266,10 @@
       "biometric": "Entrada biométrica",
       "profile": "Perfil",
       "file": "Archivo"
-    }
+    },
+    "readOnly": "Esta versión de KYDON es más antigua que los datos guardados, por lo que las nuevas entradas no se guardan. Recarga la app para obtener la versión actual.",
+    "rawKept": "Los datos originales se conservan sin cambios en este dispositivo.",
+    "downloadRaw": "Descargar datos originales"
   },
   "tests": {
     "title": "Catálogo de tests",
@@ -1407,12 +1410,13 @@
     "last": "Última sincronización: {{date}}",
     "never": "Nunca sincronizado.",
     "result": "{{pushed}} subidos, {{pulled}} descargados, {{series}} entradas sincronizadas.",
-    "offline": "Sin conexión. La sincronización se pondrá al día cuando vuelvas a estar en línea.",
+    "offline": "Sin conexión. Todo se queda en este dispositivo: vuelve a sincronizar cuando estés en línea.",
     "conflictTitle": "Estado divergente",
     "conflictBody": "Este atleta se modificó en otro dispositivo. KYDON no ha sobrescrito nada — ambos estados están intactos. Guarda primero tu exportación y luego decide.",
     "conflictKeepLocal": "Subir este registro",
     "conflictExplain": "El estado del servidor se sustituye. La otra dirección — descargar el estado del servidor — pasa por exportar, «borrar todo» y una sincronización nueva.",
-    "whatLeaves": "Se transfieren mediciones, datos de perfil, notas, enfoques de entrenamiento, además de diario, sesiones, decisiones y comidas — estas últimas como entradas individuales, no como un documento completo. Tu contraseña nunca se transfiere."
+    "whatLeaves": "Se transfieren mediciones, datos de perfil, notas, enfoques de entrenamiento, además de diario, sesiones, decisiones y comidas — estas últimas como entradas individuales, no como un documento completo. Tu contraseña nunca se transfiere.",
+    "failed": "La sincronización se interrumpió (conexión o servidor). No se pierde nada en este dispositivo; la próxima sincronización continúa sin entradas duplicadas."
   },
   "editResult": {
     "open": "Corregir valor",

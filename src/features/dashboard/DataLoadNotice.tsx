@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { useAppData } from '@/lib/store/AppDataProvider'
+import { readQuarantine } from '@/lib/store/localStore'
+import { downloadFile } from '@/lib/export/csv'
 
 /**
  * Meldung über den Zustand des geladenen Bestands.
@@ -41,8 +43,33 @@ export function DataLoadNotice() {
               </li>
             ))}
           </ul>
+          <RawCopy />
         </>
       )}
     </div>
+  )
+}
+
+/**
+ * Das zurückgelegte Original (R11.6). Wurde beim Laden etwas abgewiesen,
+ * liegt der unveränderte Stand daneben — hier kann er als Datei gesichert
+ * werden, bevor irgendwer versucht, ihn von Hand zu retten.
+ */
+function RawCopy() {
+  const { t } = useTranslation()
+  const copy = readQuarantine()
+  if (!copy) return null
+  return (
+    <p className="mt-2">
+      {t('storage.rawKept')}{' '}
+      <button
+        type="button"
+        data-testid="storage-raw-download"
+        onClick={() => downloadFile(`kydon-original-${copy.savedAt.slice(0, 10)}.json`, copy.raw, 'application/json')}
+        className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-2"
+      >
+        {t('storage.downloadRaw')}
+      </button>
+    </p>
   )
 }

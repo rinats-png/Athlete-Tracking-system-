@@ -3162,7 +3162,11 @@
     "allDone": "Todos los pasos están hechos.",
     "minutes": "Duración en minutos",
     "rpe": "Esfuerzo (RPE 1–10)",
-    "save": "Registrar sesión"
+    "save": "Registrar sesión",
+    "draftRestored": "Sesión empezada restaurada: las series marcadas y los datos siguen ahí.",
+    "draftStale": "Una sesión empezada ({{when}}) no se terminó.",
+    "draftResume": "Continuar",
+    "draftDiscard": "Descartar"
   },
   "planHub": {
     "eyebrow": "Entrenamiento",

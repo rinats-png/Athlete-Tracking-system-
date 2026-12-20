@@ -266,7 +266,10 @@
       "biometric": "Körperwert",
       "profile": "Profil",
       "file": "Datei"
-    }
+    },
+    "readOnly": "Diese Fassung von KYDON ist älter als die gespeicherten Daten. Neue Eingaben werden deshalb nicht gespeichert. Lade die App neu, um die aktuelle Fassung zu bekommen.",
+    "rawKept": "Die ursprünglichen Daten liegen unverändert auf diesem Gerät.",
+    "downloadRaw": "Originaldaten herunterladen"
   },
   "tests": {
     "title": "Testkatalog",
@@ -1407,12 +1410,13 @@
     "last": "Zuletzt abgeglichen: {{date}}",
     "never": "Noch nie abgeglichen.",
     "result": "{{pushed}} hochgeladen, {{pulled}} geholt, {{series}} Einträge abgeglichen.",
-    "offline": "Keine Verbindung. Der Abgleich holt es nach, sobald du wieder online bist.",
+    "offline": "Keine Verbindung. Auf diesem Gerät bleibt alles erhalten — gleiche erneut ab, sobald du wieder online bist.",
     "conflictTitle": "Abweichender Stand",
     "conflictBody": "Dieser Athlet wurde auf einem anderen Gerät geändert. KYDON hat nichts überschrieben — beide Stände sind unversehrt. Sichere zuerst deinen Export, dann entscheide.",
     "conflictKeepLocal": "Diesen Bestand hochladen",
     "conflictExplain": "Der Serverstand wird dabei ersetzt. Der andere Weg — den Serverstand holen — führt über Export, «alles löschen» und einen neuen Abgleich.",
-    "whatLeaves": "Übertragen werden Messwerte, Profilangaben, Notizen, Trainingsschwerpunkte sowie Tagebuch, Einheiten, Entscheidungen und Mahlzeiten — Letztere als einzelne Einträge, nicht als ganzes Dokument. Nicht übertragen wird dein Passwort."
+    "whatLeaves": "Übertragen werden Messwerte, Profilangaben, Notizen, Trainingsschwerpunkte sowie Tagebuch, Einheiten, Entscheidungen und Mahlzeiten — Letztere als einzelne Einträge, nicht als ganzes Dokument. Nicht übertragen wird dein Passwort.",
+    "failed": "Der Abgleich wurde abgebrochen (Verbindung oder Server). Auf diesem Gerät ist nichts verloren; ein neuer Abgleich setzt dort fort, ohne doppelte Einträge."
   },
   "editResult": {
     "open": "Wert korrigieren",

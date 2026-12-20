@@ -266,7 +266,10 @@
       "biometric": "Biometrisk post",
       "profile": "Profil",
       "file": "Fil"
-    }
+    },
+    "readOnly": "Den här versionen av KYDON är äldre än de sparade uppgifterna. Nya inmatningar sparas därför inte. Ladda om appen för att få den aktuella versionen.",
+    "rawKept": "De ursprungliga uppgifterna ligger oförändrade på den här enheten.",
+    "downloadRaw": "Ladda ner ursprungliga uppgifter"
   },
   "tests": {
     "title": "Testkatalog",
@@ -1407,12 +1410,13 @@
     "last": "Senast synkroniserat: {{date}}",
     "never": "Aldrig synkroniserat.",
     "result": "{{pushed}} uppladdade, {{pulled}} hämtade, {{series}} poster synkade.",
-    "offline": "Ingen anslutning. Synkroniseringen kommer ikapp när du är online igen.",
+    "offline": "Ingen anslutning. Allt finns kvar på den här enheten — synka igen när du är online.",
     "conflictTitle": "Avvikande tillstånd",
     "conflictBody": "Den här atleten ändrades på en annan enhet. KYDON skrev inte över något — båda tillstånden är intakta. Spara din export först, bestäm sedan.",
     "conflictKeepLocal": "Ladda upp den här posten",
     "conflictExplain": "Servertillståndet ersätts. Andra riktningen — att hämta servertillståndet — går via export, ”radera allt” och en ny synkronisering.",
-    "whatLeaves": "Överförs: mätvärden, profiluppgifter, anteckningar, träningsfokus samt dagbok, pass, beslut och måltider — de senare som enskilda poster, inte som ett helt dokument. Ditt lösenord överförs aldrig."
+    "whatLeaves": "Överförs: mätvärden, profiluppgifter, anteckningar, träningsfokus samt dagbok, pass, beslut och måltider — de senare som enskilda poster, inte som ett helt dokument. Ditt lösenord överförs aldrig.",
+    "failed": "Synkningen avbröts (anslutning eller server). Inget går förlorat på den här enheten; nästa synkning fortsätter utan dubbla poster."
   },
   "editResult": {
     "open": "Rätta värde",

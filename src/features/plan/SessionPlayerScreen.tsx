@@ -14,7 +14,9 @@ import { blockText, diaryKindOf, sessionName, sessionSource } from '@/features/p
 import { trainingPlanMode } from '@/features/plan/PlanPreviewScreen'
 import { cn } from '@/lib/utils'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
-import { SetLogger, type Swap } from '@/features/plan/SetLogger'
+import { SetLogger, type SetRow, type Swap } from '@/features/plan/SetLogger'
+import { clearPlayerDraft, draftHasContent, isStaleDraft, readPlayerDraft, writePlayerDraft, type PlayerDraft } from '@/lib/store/playerDraft'
+import { useLocale } from '@/features/shared/useLocale'
 import { useLibrary } from '@/features/library/useLibrary'
 import type { SetLogEntry } from '@/domain/setLog'
 
@@ -61,14 +63,26 @@ export function SessionPlayerScreen() {
   const block = trainingBlocks.find((b) => b.status === 'active') ?? null
   const today = new Date().toISOString().slice(0, 10)
   const open = block ? openOccurrencesOn(block, today) : []
-  const [pickedKey, setPickedKey] = useState<string | null>(null)
+  const locale = useLocale()
+  /**
+   * Angefangene Einheit (R11.6). Einmal beim Öffnen gelesen. Frisch (unter
+   * drei Stunden) wird sie still fortgesetzt; vergessen wird gefragt.
+   */
+  const [draft, setDraft] = useState<PlayerDraft | null>(() => readPlayerDraft())
+  const [draftChoice, setDraftChoice] = useState<'auto' | 'resumed' | 'discarded'>('auto')
+  const draftOpen = draft && block ? open.find((o) => `${block.id}|${o.session.id}|${o.planned}` === draft.key) ?? null : null
+  const staleDraft = !!draft && !!draftOpen && isStaleDraft(draft) && draftChoice === 'auto'
+  const useDraft = !!draft && !!draftOpen && (draftChoice === 'resumed' || (draftChoice === 'auto' && !isStaleDraft(draft)))
   const keyOf = (o: { session: StoredPlannedSession; planned: string }) => `${o.session.id}|${o.planned}`
+  const [pickedKey, setPickedKey] = useState<string | null>(() => (draftOpen ? keyOf(draftOpen) : null))
   const occurrence = open.find((o) => keyOf(o) === pickedKey) ?? open[0] ?? null
   const session = occurrence?.session ?? null
   const hasLibrary = session?.blocks.some((b) => b.type === 'library_exercise') ?? false
   const { exercises, index } = useLibrary(hasLibrary)
   const planSubs = index?.plans.find((p) => p.plan_id === block?.libraryPlanId)?.substitutions ?? {}
-  const [log, setLog] = useState<{ sets: SetLogEntry[]; swaps: Swap[] }>({ sets: [], swaps: [] })
+  const [log, setLog] = useState<{ sets: SetLogEntry[]; swaps: Swap[]; rows: Record<number, SetRow[]> }>({ sets: [], swaps: [], rows: {} })
+  const draftKey = block && occurrence ? `${block.id}|${occurrence.session.id}|${occurrence.planned}` : null
+  const restoring = useDraft && draft?.key === draftKey ? draft : null
 
   const steps = useMemo(() => (session ? stepsOf(session) : []), [session])
   const [step, setStep] = useState(0)
@@ -86,10 +100,37 @@ export function SessionPlayerScreen() {
     setStep(0)
     setRunning(false)
     setRemaining(steps[0]?.seconds ?? 0)
-    startedAt.current = null
-    setMinutes(session?.plannedDurationMin ?? null)
+    startedAt.current = restoring?.startedAt ?? null
+    setMinutes(restoring?.minutes ?? session?.plannedDurationMin ?? null)
+    setRpe(restoring?.rpe ?? null)
+    setFeedback(restoring?.feedback ?? null)
+    setPain(restoring?.pain ?? false)
     setHr(null)
-  }, [session?.id, steps])
+    // Der Entwurf zählt nur beim Öffnen bzw. beim «Fortsetzen».
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session?.id, steps, restoring])
+
+  /**
+   * Zwischenstand bei jeder Änderung festhalten — erst, wenn wirklich etwas
+   * getan wurde (abgehakt, getauscht, bewertet, Uhr gestartet). Solange ein
+   * vergessener Entwurf zur Wahl steht, wird er nicht überschrieben.
+   */
+  useEffect(() => {
+    if (!draftKey || staleDraft) return
+    const next: PlayerDraft = {
+      v: 1,
+      key: draftKey,
+      savedAt: Date.now(),
+      startedAt: startedAt.current,
+      rows: log.rows,
+      swaps: log.swaps,
+      rpe,
+      minutes,
+      feedback,
+      pain,
+    }
+    if (draftHasContent(next)) writePlayerDraft(next)
+  }, [draftKey, staleDraft, log, rpe, minutes, feedback, pain, running])
 
   useEffect(() => {
     if (!running) return
@@ -137,6 +178,7 @@ export function SessionPlayerScreen() {
 
   const done = () => {
     if (rpe == null) return
+    clearPlayerDraft()
     const durationMin = Math.min(600, Math.max(1, minutes ?? elapsedMin ?? 30))
     const planDay = occurrence.planned === today ? null : occurrence.planned
     const swaps = log.swaps.map(({ part, from, to, toName }) => ({ part, from, to, toName }))
@@ -173,12 +215,24 @@ export function SessionPlayerScreen() {
           ))}
         </div>
       )}
+      {staleDraft && draft && (
+        <div role="status" data-testid="player-draft-stale" className="mb-4 border-l-2 border-accent bg-accent/10 px-3 py-2 text-[13px]">
+          <p>{t('player.draftStale', { when: new Intl.DateTimeFormat(locale, { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(draft.savedAt)) })}</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button type="button" data-testid="player-draft-resume" onClick={() => setDraftChoice('resumed')} className="min-h-11 rounded-pill bg-accent px-4 text-[13px] font-semibold text-accent-ink">{t('player.draftResume')}</button>
+            <button type="button" data-testid="player-draft-discard" onClick={() => { clearPlayerDraft(); setDraft(null); setDraftChoice('discarded') }} className="min-h-11 rounded-pill border border-line px-4 text-[13px]">{t('player.draftDiscard')}</button>
+          </div>
+        </div>
+      )}
+      {restoring && (
+        <p role="status" data-testid="player-draft-restored" className="mb-4 border-l-2 border-accent bg-accent/10 px-3 py-2 text-[13px]">{t('player.draftRestored')}</p>
+      )}
       <Panel className="mb-4">
         <PanelHeader title={sessionName(session, t)} subtitle={sessionSource(session, t)} />
         <div className="px-4 pb-4">
           {occurrence.moved && <p className="mb-2 text-[12px] text-ink-secondary" data-testid="player-moved">{t('cal.movedFrom', { date: `${occurrence.planned.slice(8, 10)}.${occurrence.planned.slice(5, 7)}.` })}</p>}
           {session.blocks.map((b, i) => (b.type === 'library_exercise' || b.type === 'strength' || b.type === 'exercise' ? null : <p key={i} className="text-[14px]">{blockText(b, t)}</p>))}
-          <SetLogger session={session} exercises={exercises} planSubs={planSubs} blocks={trainingBlocks} onChange={setLog} />
+          <SetLogger key={`${draftKey}|${restoring ? 'draft' : 'fresh'}`} session={session} exercises={exercises} planSubs={planSubs} blocks={trainingBlocks} onChange={setLog} initial={restoring ? { rows: restoring.rows as Record<number, SetRow[]>, swaps: restoring.swaps } : null} />
           <SessionWhy session={session} block={block} />
           {steps.length > 0 && (
             <div className="mt-4 text-center" data-testid="player-timer">

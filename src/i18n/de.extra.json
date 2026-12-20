@@ -3162,7 +3162,11 @@
     "allDone": "Alle Schritte sind durch.",
     "minutes": "Dauer in Minuten",
     "rpe": "Anstrengung (RPE 1–10)",
-    "save": "Einheit eintragen"
+    "save": "Einheit eintragen",
+    "draftRestored": "Angefangene Einheit wiederhergestellt: abgehakte Sätze und Eingaben sind noch da.",
+    "draftStale": "Eine angefangene Einheit ({{when}}) wurde nicht abgeschlossen.",
+    "draftResume": "Fortsetzen",
+    "draftDiscard": "Verwerfen"
   },
   "planHub": {
     "eyebrow": "Training",

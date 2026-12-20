@@ -266,7 +266,10 @@
       "biometric": "Biometrische invoer",
       "profile": "Profiel",
       "file": "Bestand"
-    }
+    },
+    "readOnly": "Deze versie van KYDON is ouder dan de opgeslagen gegevens. Nieuwe invoer wordt daarom niet opgeslagen. Laad de app opnieuw om de actuele versie te krijgen.",
+    "rawKept": "De oorspronkelijke gegevens blijven ongewijzigd op dit apparaat.",
+    "downloadRaw": "Oorspronkelijke gegevens downloaden"
   },
   "tests": {
     "title": "Testcatalogus",
@@ -1407,12 +1410,13 @@
     "last": "Laatst gesynchroniseerd: {{date}}",
     "never": "Nooit gesynchroniseerd.",
     "result": "{{pushed}} geüpload, {{pulled}} opgehaald, {{series}} items gesynchroniseerd.",
-    "offline": "Geen verbinding. De synchronisatie haalt het in zodra je weer online bent.",
+    "offline": "Geen verbinding. Alles blijft op dit apparaat — synchroniseer opnieuw zodra je weer online bent.",
     "conflictTitle": "Afwijkende toestand",
     "conflictBody": "Deze atleet is op een ander apparaat gewijzigd. KYDON heeft niets overschreven — beide toestanden zijn intact. Sla eerst je export op, beslis dan.",
     "conflictKeepLocal": "Dit dossier uploaden",
     "conflictExplain": "De servertoestand wordt vervangen. De andere richting — de servertoestand ophalen — loopt via export, “alles verwijderen” en een nieuwe synchronisatie.",
-    "whatLeaves": "Overgedragen worden meetwaarden, profielgegevens, notities, trainingsaccenten plus dagboek, sessies, beslissingen en maaltijden — die laatste als losse items, niet als één heel document. Je wachtwoord wordt nooit overgedragen."
+    "whatLeaves": "Overgedragen worden meetwaarden, profielgegevens, notities, trainingsaccenten plus dagboek, sessies, beslissingen en maaltijden — die laatste als losse items, niet als één heel document. Je wachtwoord wordt nooit overgedragen.",
+    "failed": "De synchronisatie is afgebroken (verbinding of server). Op dit apparaat gaat niets verloren; de volgende synchronisatie gaat verder zonder dubbele invoer."
   },
   "editResult": {
     "open": "Waarde corrigeren",

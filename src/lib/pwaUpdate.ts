@@ -26,13 +26,49 @@ import { registerSW } from 'virtual:pwa-register'
  *  stören, und häufig genug, damit eine Korrektur am selben Tag ankommt. */
 const CHECK_INTERVAL_MS = 60 * 60 * 1000
 
+/**
+ * WANN DIE NEUE FASSUNG ÜBERNOMMEN WIRD (R11.6).
+ *
+ * Bis R11 lief `autoUpdate`: sobald die neue Fassung bereit war, lud die
+ * Seite SOFORT neu — auch mitten in einer Eingabe. Ausgelöst wurde das
+ * typischerweise durch die Rückkehr zur App (Prüfung bei `visibilitychange`),
+ * also genau dann, wenn jemand zwischen zwei Sätzen kurz die Musik-App
+ * offen hatte. Ein halb eingetragenes Testergebnis oder der Satz-Log der
+ * laufenden Einheit war danach weg.
+ *
+ * Jetzt wartet die neue Fassung (`prompt`) und wird beim NÄCHSTEN
+ * BILDSCHIRMWECHSEL übernommen. Ein Bildschirmwechsel verwirft den
+ * Arbeitsstand des alten Bildschirms ohnehin — ein Neuladen in diesem
+ * Moment kostet nichts, was nicht gespeichert ist. Kein Hinweis, kein Knopf:
+ * der Nutzer merkt nur, dass er auf dem neuesten Stand ist.
+ */
+let pendingUpdate: ((reloadPage?: boolean) => Promise<void>) | null = null
+
+/** Eine bereitliegende Fassung übernehmen. Ohne bereitliegende Fassung: nichts. */
+export function applyPendingUpdate(): boolean {
+  if (!pendingUpdate) return false
+  const apply = pendingUpdate
+  pendingUpdate = null
+  void apply(true)
+  return true
+}
+
+/** Nur für Prüffälle: liegt eine neue Fassung bereit? */
+export function hasPendingUpdate(): boolean {
+  return pendingUpdate != null
+}
+
 export function setupPwaUpdates() {
   // In der Testumgebung und bei deaktiviertem Service Worker gibt es nichts
   // zu registrieren — dann still zurückkehren statt zu werfen.
   if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return
 
-  registerSW({
+  const updateSW = registerSW({
     immediate: true,
+
+    onNeedRefresh() {
+      pendingUpdate = updateSW
+    },
 
     onRegisteredSW(_swUrl, registration) {
       if (!registration) return

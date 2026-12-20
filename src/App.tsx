@@ -1,5 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState, type ComponentType } from 'react'
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
+import { applyPendingUpdate } from '@/lib/pwaUpdate'
 import { AppShell } from '@/routes/AppShell'
 import { OverviewScreen } from '@/features/overview/OverviewScreen'
 import { AthleteToday } from '@/features/today/AthleteToday'
@@ -217,6 +218,18 @@ const router = createBrowserRouter([
   },
 ])
 
+/**
+ * Eine bereitliegende neue Fassung beim Wechsel des Bildschirms übernehmen
+ * (siehe lib/pwaUpdate.ts). Nur beim Wechsel des PFADS — ein Wechsel der
+ * Abfrage (?tab=…) bleibt auf demselben Bildschirm und dessen Eingaben.
+ */
+let lastPath = typeof window === 'undefined' ? '' : window.location.pathname
+router.subscribe((state) => {
+  if (state.location.pathname === lastPath) return
+  lastPath = state.location.pathname
+  applyPendingUpdate()
+})
+
 export default function App() {
   const [account, setAccount] = useState<Account | null>(() => readAccount())
   const [mode, setMode] = useState<AppMode | null>(() => readMode())
@@ -314,14 +327,17 @@ function RoleFromAccount({ role }: { role: Account['role'] }) {
  * und «alles löschen» führt ehrlich wieder durch den Einstieg.
  */
 function OnboardingGate() {
-  const { data } = useAppData()
+  const { data, storageReadOnly } = useAppData()
   const [target, setTarget] = useState<string | null>(null)
 
   // Die Rolle wird IM Einstieg gewählt — er läuft deshalb für beide. Ein
   // Athlet, den ein Trainer anlegt, gilt als eingerichtet und kommt hier gar
   // nicht an: ein Einstieg je Kunde wäre ein Fragebogen an die falsche
   // Person.
-  if (data.profile.onboardingCompletedAt == null) {
+  // Stand aus einer neueren Fassung (R11.6): kein Einstieg — er würde einen
+  // Bestand «einrichten», der gar nicht leer ist, sondern nur nicht lesbar.
+  // Die App zeigt stattdessen die Meldung, warum nichts zu sehen ist.
+  if (data.profile.onboardingCompletedAt == null && !storageReadOnly) {
     return (
       <Suspense fallback={null}>
         <OnboardingFlow onDone={setTarget} />

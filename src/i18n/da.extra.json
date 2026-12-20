@@ -3162,7 +3162,11 @@
     "allDone": "Alle trin er gjort.",
     "minutes": "Varighed i minutter",
     "rpe": "Anstrengelse (RPE 1–10)",
-    "save": "Registrer session"
+    "save": "Registrer session",
+    "draftRestored": "Påbegyndt træning gendannet: afkrydsede sæt og indtastninger er der stadig.",
+    "draftStale": "En påbegyndt træning ({{when}}) blev ikke afsluttet.",
+    "draftResume": "Fortsæt",
+    "draftDiscard": "Kassér"
   },
   "planHub": {
     "eyebrow": "Træning",

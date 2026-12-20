@@ -201,3 +201,55 @@ export function carriesSeries(document: unknown): boolean {
     return Array.isArray(list) && list.length > 0
   })
 }
+
+/**
+ * Inhaltsgleichheit zweier Dokumente, unabhängig von der Reihenfolge der Schlüssel.
+ *
+ * DER FEHLER, DEN DAS BEHEBT (R11.6): Der Abgleich verglich das Serverdokument
+ * mit `JSON.stringify` — Zeichen für Zeichen. Postgres legt `jsonb` aber mit
+ * eigener Schlüsselreihenfolge ab (kürzere Schlüssel zuerst), das
+ * zurückkommende Dokument ist also nie zeichengleich. Folge: jedes Dokument
+ * galt bei jedem Abgleich als geändert, wurde neu geschrieben, bekam einen
+ * neuen Zeitstempel — und das ZWEITE Gerät sah bei jedem Abgleich einen
+ * Konflikt, den niemand verursacht hatte.
+ *
+ * `undefined` zählt wie «fehlt» — so, wie es auch in `jsonb` ankommt.
+ */
+export function canonicalJson(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map((v) => (v === undefined ? 'null' : canonicalJson(v))).join(',')}]`
+  if (value && typeof value === 'object') {
+    const record = value as Record<string, unknown>
+    const keys = Object.keys(record).filter((k) => record[k] !== undefined).sort()
+    return `{${keys.map((k) => `${JSON.stringify(k)}:${canonicalJson(record[k])}`).join(',')}}`
+  }
+  return JSON.stringify(value) ?? 'null'
+}
+
+export function sameDocument(a: unknown, b: unknown): boolean {
+  return canonicalJson(a) === canonicalJson(b)
+}
+
+/**
+ * Was mit dem Dokument eines Athleten geschehen soll.
+ *
+ *  - `insert`   — der Server kennt ihn nicht.
+ *  - `skip`     — der Server trägt inhaltlich genau diesen Stand.
+ *  - `adopt`    — der Server trägt genau diesen Stand, aber unter einem
+ *                 Zeitstempel, den dieses Gerät nicht kennt. Das passiert,
+ *                 wenn die Antwort auf den eigenen Schreibvorgang unterwegs
+ *                 verloren ging (Funkloch, Zeitüberschreitung). Kein
+ *                 Konflikt: beide Stände sind gleich, der Zeitstempel wird
+ *                 übernommen.
+ *  - `conflict` — fremder Stand mit anderem Inhalt: nicht schreiben, melden.
+ *  - `update`   — bekannter Stand, lokal geändert: Vergleich-und-Setze.
+ */
+export function documentAction(
+  row: { document: unknown; updated_at: string } | undefined,
+  expected: string | null,
+  localDocument: unknown,
+): 'insert' | 'skip' | 'adopt' | 'conflict' | 'update' {
+  if (!row) return 'insert'
+  const same = !carriesSeries(row.document) && sameDocument(row.document, localDocument)
+  if (row.updated_at !== expected) return same ? 'adopt' : 'conflict'
+  return same ? 'skip' : 'update'
+}

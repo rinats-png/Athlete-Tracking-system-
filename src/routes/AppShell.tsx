@@ -28,7 +28,7 @@ export function AppShell() {
   useOverdueNotice()
   usePushDueSync()
   usePageTracking(pathname)
-  const { mode, storageBlocked, role } = useAppData()
+  const { mode, storageBlocked, storageReadOnly, role } = useAppData()
   const items = navItemsFor(role)
   const active = navKeyForPath(pathname, role)
   const dock = dockItemsFor(role)
@@ -75,8 +75,13 @@ export function AppShell() {
         }
       >
         {storageBlocked && (
-          <p className="mb-4 border-l-2 border-critical bg-critical/10 px-3 py-2 text-[13px] text-ink-secondary">
+          <p role="alert" data-testid="storage-blocked" className="mb-4 border-l-2 border-critical bg-critical/10 px-3 py-2 text-[13px] text-ink-secondary">
             {t('storage.blocked')}
+          </p>
+        )}
+        {storageReadOnly && (
+          <p role="alert" data-testid="storage-readonly" className="mb-4 border-l-2 border-critical bg-critical/10 px-3 py-2 text-[13px] text-ink-secondary">
+            {t('storage.readOnly')}
           </p>
         )}
         <DataLoadNotice />

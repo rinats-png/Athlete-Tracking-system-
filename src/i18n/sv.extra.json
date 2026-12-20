@@ -3162,7 +3162,11 @@
     "allDone": "Alla steg är klara.",
     "minutes": "Längd i minuter",
     "rpe": "Ansträngning (RPE 1–10)",
-    "save": "Registrera pass"
+    "save": "Registrera pass",
+    "draftRestored": "Påbörjat pass återställt: avbockade set och inmatningar finns kvar.",
+    "draftStale": "Ett påbörjat pass ({{when}}) avslutades inte.",
+    "draftResume": "Fortsätt",
+    "draftDiscard": "Släng"
   },
   "planHub": {
     "eyebrow": "Träning",

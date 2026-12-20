@@ -2150,28 +2150,17 @@ export function parseStoredData(raw: unknown): ParseOutcome {
   const whole = storedDataSchema.safeParse(working)
   if (whole.success) return { data: whole.data, report }
 
-  const branding = brandingSchema.safeParse(working.branding ?? {})
-
-  const collect = <T>(
-    kind: 'biometric' | 'assessment' | 'result',
-    list: unknown,
-    schema: z.ZodType<T>,
-    athleteId: string,
-  ): T[] => {
-    const target: T[] = []
-    if (!Array.isArray(list)) return target
-    for (const entry of list) {
-      const parsed = schema.safeParse(entry)
-      if (parsed.success) target.push(parsed.data)
-      else
-        report.rejected.push({
-          kind,
-          id: `${athleteId}/${String((entry as any)?.id ?? '?')}`,
-          reason: firstIssue(parsed.error),
-        })
-    }
-    return target
-  }
+  /*
+   * DER FEHLER, DEN DIESER WEG BEHEBT (R11.6): Die Rettung übernahm früher nur
+   * Profil, Körperwerte, Termine und Ergebnisse. Ein einziger kaputter Satz
+   * in einem Trainingslog liess so Tagebuch, Trainingslog, Pläne, Mahlzeiten,
+   * Gesundheitsschicht und Testtage verschwinden — und der nächste
+   * Speichervorgang schrieb den gekürzten Bestand zurück. Jetzt wird JEDES
+   * Feld des Schemas einzeln gerettet: Listen Eintrag für Eintrag, Behälter
+   * (Profil, Gesundheit, Einstellungen) Feld für Feld. Abgewiesen wird nur,
+   * was wirklich nicht passt, und jedes Abgewiesene steht im Bericht.
+   */
+  const rejected = report.rejected
 
   // Athletenweise retten. Ein beschädigter Datensatz bei einem Kunden darf
   // weder dessen übrige Historie noch die der anderen Kunden kosten.
@@ -2179,29 +2168,29 @@ export function parseStoredData(raw: unknown): ParseOutcome {
   const athletes: ValidatedAthlete[] = []
 
   for (const [index, raw] of rawAthletes.entries()) {
-    const entry = (raw ?? {}) as any
+    const entry = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>
     const id = typeof entry.id === 'string' && entry.id ? entry.id : `athlete-${index + 1}`
-    const profile = profileSchema.safeParse(entry.profile ?? {})
-    if (!profile.success) {
-      report.rejected.push({ kind: 'profile', id, reason: firstIssue(profile.error) })
+    const candidate: Record<string, unknown> = {
+      id,
+      createdAt:
+        typeof entry.createdAt === 'string' && !Number.isNaN(Date.parse(entry.createdAt))
+          ? entry.createdAt
+          : new Date().toISOString(),
     }
-    // Über das Schema geparst statt zusammengesetzt: nur so greifen die
-    // Vorgabewerte der einzelnen Felder, und der Typ ist wirklich erfüllt.
-    athletes.push(
-      athleteSchema.parse({
-        id,
-        name: typeof entry.name === 'string' ? entry.name.slice(0, 120) : '',
-        profile: profile.success ? profile.data : profileSchema.parse({}),
-        biometrics: collect('biometric', entry.biometrics, biometricSchema, id),
-        assessments: collect('assessment', entry.assessments, assessmentSchema, id),
-        results: collect('result', entry.results, resultSchema, id),
-        archived: entry.archived === true,
-        createdAt:
-          typeof entry.createdAt === 'string' && !Number.isNaN(Date.parse(entry.createdAt))
-            ? entry.createdAt
-            : new Date().toISOString(),
-      }),
-    )
+    for (const [key, fieldSchema] of Object.entries(athleteSchema.shape)) {
+      if (key === 'id' || key === 'createdAt' || entry[key] === undefined) continue
+      const kind = SALVAGE_KIND[key] ?? key
+      const value = salvageValue(fieldSchema as z.ZodTypeAny, entry[key], kind, id, rejected)
+      if (value !== undefined) candidate[key] = value
+    }
+    const parsed = athleteSchema.safeParse(candidate)
+    if (parsed.success) athletes.push(parsed.data)
+    else {
+      // Kann nach der Feldrettung eigentlich nicht mehr passieren; falls doch,
+      // bleibt wenigstens der Athlet als Hülle bestehen.
+      rejected.push({ kind: 'profile', id, reason: firstIssue(parsed.error) })
+      athletes.push({ ...emptyAthlete(id), createdAt: candidate.createdAt as string })
+    }
   }
 
   // Ein Bestand ohne Athleten wäre nicht darstellbar — lieber ein leerer
@@ -2214,10 +2203,13 @@ export function parseStoredData(raw: unknown): ParseOutcome {
       ? working.activeAthleteId
       : athletes[0].id
 
+  const branding = salvageValue(storedDataSchema.shape.branding, working.branding, 'branding', 'device', rejected)
+  const testDays = salvageValue(storedDataSchema.shape.testDays, working.testDays, 'testDay', 'device', rejected)
+
   const salvaged: ValidatedData = {
     version: CURRENT_SCHEMA_VERSION,
-    testDays: [],
-    branding: branding.success ? branding.data : brandingSchema.parse({}),
+    testDays: (testDays as ValidatedTestDay[] | undefined) ?? [],
+    branding: (branding as ValidatedData['branding'] | undefined) ?? brandingSchema.parse({}),
     lastExportAt:
       typeof working.lastExportAt === 'string' && !Number.isNaN(Date.parse(working.lastExportAt))
         ? working.lastExportAt
@@ -2228,6 +2220,88 @@ export function parseStoredData(raw: unknown): ParseOutcome {
   }
 
   return { data: salvaged, report }
+}
+
+/** Die Arten, unter denen die Ladeanzeige abgewiesene Einträge benennt (storage.kind.*). */
+const SALVAGE_KIND: Record<string, string> = {
+  results: 'result',
+  assessments: 'assessment',
+  biometrics: 'biometric',
+  profile: 'profile',
+}
+
+/** Vorgabe, Optional und Nullable abschälen, um an Liste oder Objekt zu kommen. */
+function unwrapSchema(schema: z.ZodTypeAny): z.ZodTypeAny {
+  let inner = schema
+  for (;;) {
+    if (inner instanceof z.ZodDefault) inner = inner._def.innerType as z.ZodTypeAny
+    else if (inner instanceof z.ZodOptional || inner instanceof z.ZodNullable) inner = inner.unwrap() as z.ZodTypeAny
+    else return inner
+  }
+}
+
+/**
+ * Einen Wert so weit retten wie möglich.
+ *
+ * - Passt er, bleibt er, wie er ist.
+ * - Eine Liste wird Eintrag für Eintrag geprüft. Ein Eintrag ist ein
+ *   Datensatz und gilt GANZ oder GAR NICHT — ein halber Satz oder eine halbe
+ *   Mahlzeit wäre ein stiller Schaden (Zusage 2 oben).
+ * - Ein Behälter (Profil, Gesundheit, Einstellungen) wird Feld für Feld
+ *   gerettet; ein kaputtes Feld fällt auf seine Vorgabe zurück.
+ *
+ * `undefined` heisst: nichts zu retten, die Vorgabe des Schemas greift.
+ */
+function salvageValue(
+  schema: z.ZodTypeAny,
+  value: unknown,
+  kind: string,
+  id: string,
+  rejected: LoadReport['rejected'],
+): unknown {
+  if (value === undefined) return undefined
+  const whole = schema.safeParse(value)
+  if (whole.success) return whole.data
+  const inner = unwrapSchema(schema)
+
+  if (inner instanceof z.ZodArray && Array.isArray(value)) {
+    const element = inner.element as z.ZodTypeAny
+    const kept: unknown[] = []
+    for (const item of value) {
+      const parsed = element.safeParse(item)
+      if (parsed.success) kept.push(parsed.data)
+      else
+        rejected.push({
+          kind,
+          id: `${id}/${String((item as { id?: unknown } | null)?.id ?? '?')}`,
+          reason: firstIssue(parsed.error),
+        })
+    }
+    const again = schema.safeParse(kept)
+    if (again.success) return again.data
+    // Mehr Einträge als erlaubt: die ersten bleiben, der Rest wird benannt.
+    const checks = (inner._def as { checks?: { _zod: { def: { check?: string; maximum?: number } } }[] }).checks ?? []
+    const max = checks.map((c) => c._zod.def).find((d) => d.check === 'max_length')?.maximum
+    if (max != null && kept.length > max) {
+      const cut = schema.safeParse(kept.slice(0, max))
+      if (cut.success) {
+        rejected.push({ kind, id, reason: `mehr als ${max} Einträge` })
+        return cut.data
+      }
+    }
+  } else if (inner instanceof z.ZodObject && value && typeof value === 'object' && !Array.isArray(value)) {
+    const source = value as Record<string, unknown>
+    const out: Record<string, unknown> = {}
+    for (const [key, fieldSchema] of Object.entries(inner.shape as Record<string, z.ZodTypeAny>)) {
+      const field = salvageValue(fieldSchema, source[key], kind, `${id}.${key}`, rejected)
+      if (field !== undefined) out[key] = field
+    }
+    const again = schema.safeParse(out)
+    if (again.success) return again.data
+  }
+
+  rejected.push({ kind, id, reason: firstIssue(whole.error) })
+  return undefined
 }
 
 function firstIssue(error: z.ZodError): string {

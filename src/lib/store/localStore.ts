@@ -1,4 +1,5 @@
 import { OFF_NOTICE } from '@/lib/offNotice'
+import { PLAYER_DRAFT_KEY } from './playerDraft'
 import {
   CURRENT_SCHEMA_VERSION,
   emptyData,
@@ -58,7 +59,7 @@ import {
  * Validierung und Migration liegen in `schema.ts` und laufen bei jedem Laden.
  */
 
-const STORAGE_KEY = 'kydon.data.v1'
+export const STORAGE_KEY = 'kydon.data.v1'
 
 export type StoredData = ValidatedData
 /**
@@ -129,7 +130,21 @@ export function loadData(): LoadResult {
   } catch {
     return { data: emptyData(), report: emptyReport(), unavailable: true, absent: true }
   }
+  const outcome = parseRaw(raw)
+  // Alles, was nicht unverändert übernommen werden konnte, wird vor dem
+  // ersten Schreibvorgang zurückgelegt (R11.6). Gerettet heisst sonst: beim
+  // nächsten Speichern ist das Original weg.
+  if (raw && (outcome.report.rejected.length > 0 || (outcome.absent && !outcome.report.fromNewerVersion))) {
+    quarantineRaw(raw)
+  }
+  return outcome
+}
 
+/**
+ * Einen gelesenen Rohstand prüfen — beim Start und wenn ein anderer Tab
+ * geschrieben hat (`storage`-Ereignis). Schreibt nichts.
+ */
+export function parseRaw(raw: string | null): LoadResult {
   if (!raw) return { data: emptyData(), report: emptyReport(), unavailable: false, absent: true }
 
   let parsedJson: unknown
@@ -147,15 +162,58 @@ export function loadData(): LoadResult {
   }
 
   const { data, report } = parseStoredData(parsedJson)
-  return { data: data ?? emptyData(), report, unavailable: false, absent: data == null }
+  return {
+    data: data ?? emptyData(),
+    report,
+    unavailable: false,
+    // Ein Stand aus einer NEUEREN Fassung ist vorhanden, nur nicht lesbar.
+    // Als «fehlend» gemeldet, sprang früher die Zweitschrift ein — und eine
+    // ältere Zweitschrift hätte den neueren Stand überschrieben (R11.6).
+    absent: data == null && !report.fromNewerVersion,
+  }
 }
 
 function emptyReport(): LoadReport {
   return { migratedFrom: null, fromNewerVersion: false, rejected: [] }
 }
 
+/**
+ * Zurückgelegtes Original eines Bestands, der nicht unverändert lesbar war.
+ *
+ * Genau ein Eintrag, und er wird nie überschrieben: das ERSTE Original ist
+ * das vollständigste — jeder spätere Stand ist schon aus der Rettung
+ * entstanden. Scheitert das Zurücklegen am Speicherplatz, bleibt es beim
+ * Bericht; die laufende Sitzung geht vor.
+ */
+export const QUARANTINE_KEY = 'kydon.data.v1.quarantine'
+
+function quarantineRaw(raw: string): void {
+  try {
+    if (localStorage.getItem(QUARANTINE_KEY) != null) return
+    localStorage.setItem(QUARANTINE_KEY, JSON.stringify({ savedAt: new Date().toISOString(), raw }))
+  } catch {
+    /* Kein Platz: der Bericht nennt die abgewiesenen Einträge trotzdem. */
+  }
+}
+
+/** Das zurückgelegte Original als Text — zum Herunterladen. Null, wenn keins da ist. */
+export function readQuarantine(): { savedAt: string; raw: string } | null {
+  try {
+    const value = localStorage.getItem(QUARANTINE_KEY)
+    if (!value) return null
+    const parsed = JSON.parse(value) as { savedAt?: unknown; raw?: unknown }
+    return typeof parsed.raw === 'string' && typeof parsed.savedAt === 'string'
+      ? { savedAt: parsed.savedAt, raw: parsed.raw }
+      : null
+  } catch {
+    return null
+  }
+}
+
 export function saveData(data: StoredData): boolean {
   try {
+    // Ein einziger setItem-Aufruf: entweder steht danach der neue Stand oder
+    // — bei voller Quote — unverändert der alte. Halbe Stände gibt es nicht.
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...data, version: CURRENT_SCHEMA_VERSION }))
     return true
   } catch {
@@ -168,6 +226,10 @@ export function saveData(data: StoredData): boolean {
 export function clearData(): void {
   try {
     localStorage.removeItem(STORAGE_KEY)
+    // Wer alles löscht, meint auch das zurückgelegte Original und eine
+    // angefangene Einheit.
+    localStorage.removeItem(QUARANTINE_KEY)
+    localStorage.removeItem(PLAYER_DRAFT_KEY)
   } catch {
     /* Der Speicher war ohnehin nicht verfügbar. */
   }
