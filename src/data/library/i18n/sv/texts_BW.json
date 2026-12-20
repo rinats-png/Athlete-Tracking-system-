@@ -7,7 +7,6 @@
 "xzkvc3": "Primärt: stora bröstmuskeln, triceps, främre deltamuskler. Sekundärt: bålstabilisatorer (plankkomponent), serratus anterior.",
 "oyj69w": "Styrkeuthållighet/maximal styrka (progressiv), bålstyvhet, horisontell pressstyrka.",
 "1kly6zj": "Kampsport (boxning, MMA, judo), taktiskt (chins-/armhävningstester), HYROX, lagidrotter, simning (landträning), bodybuilding/fitness (bas), friidrott.",
-"1hwnmgx": "Vid matchad muskelaktivering ger armhävningar och bänkpress jämförbara styrke- och muskelökningar (Calatayud et al., J Strength Cond Res); progressiva calisthenics-program med armhävningar ökar 1RM i bänkpress på liknande sätt som klassisk bänkpress (Kotarsky et al., J Exerc Sci Fit). Den inbyggda plankkomponenten ger en extra träningsstimulus för bålen – tidseffektivt för idrotter med en begränsad styrkebudget.",
 "1oflysr": "Häng i stången, grepp ca 1,5× axelbredd, armarna raka, skulderbladen aktiva (inget passivt häng).",
 "is4fl8": "Dra hakan över stången: sänk först skulderbladen (depression), för sedan armbågarna nedåt-bakåt.",
 "aplgja": "Kontrollerat tillbaka till full sträckning (dead hang varje repetition vid styrkemål).",
@@ -79,7 +78,6 @@
 "1cszjr6": "Primärt: hamstrings (excentriskt, särskilt långa huvudet av biceps femoris). Sekundärt: vader, säte (isometriskt), ländrygg.",
 "10qgknz": "Excentrisk maximal hamstringsstyrka, skadeförebyggande (anpassning av fiberlängden), sprintspecifik robusthet.",
 "t4624w": "Friidrott (sprint), lagidrotter (fotboll, rugby – hög hamstringsrisk), amerikansk fotboll, handboll, löpning (sprint/häck), skidåkning.",
-"v0afny": "Den enskilda övningen med starkast evidens för förebyggande av hamstringsskador: metaanalyser visar ca 49–51 % riskminskning med program som innehåller Nordic curls (Al Attar et al., Sports Med, van Dyk et al., Br J Sports Med). Mekanismen: excentrisk belastning förlänger muskelfasciklarna och ökar styrkan vid långa muskellängder – precis det avsnitt där sprintskador uppstår i den sena svingfasen; redan ~48 repetitioner/vecka bibehåller effekten (Nunes et al., J Sport Health Sci).",
 "1ld407a": "Bakre foten placerad på en bänk/låda bakom kroppen, främre foten så långt fram att knät i djupet stannar över hälen.",
 "1uy3zvu": "Sänk lodrätt tills det främre låret är ungefär parallellt.",
 "x95nlg": "Pressa upp via det främre benet, överkroppen upprätt till lätt framåtlutad.",
@@ -142,7 +140,6 @@
 "fd3saf": "Primärt: sneda bukmuskler, quadratus lumborum, gluteus medius (isometriskt). Sekundärt: axelstabilisatorer, adduktorer (nedre sidan).",
 "1cw4hjc": "Lateral bålstyvhet (anti-sidoböjning), isometriskt arbete för höftabduktorerna, stödstyrka i axeln.",
 "y2xc4t": "Löpning, lagidrotter, kampsport, cykling, rodd, simning, friidrott – praktiskt taget alla idrotter (förebyggande byggsten).",
-"po469q": "Lateral bålstyvhet begränsar bäckenets sidolutning i enbensstödfasen (Trendelenburgkontroll) och stabiliserar bålen vid ensidiga krafter (riktningsförändringar, enarmsdrag). Metaanalyser om bålträning visar de största effekterna just för balans- och stabilitetsparametrar (Rodríguez-Perea et al., Healthcare); sidoplankan är deras ingång med minimal dos.",
 "2boeh": "Fyrfotaställning, knäna svävar ca 2–3 cm ovanför golvet, händerna under axlarna.",
 "1r5zxxf": "Flytta diagonalt motsatt hand/fot framåt i små steg, ryggen förblir platt (”ett vattenglas på ryggen”).",
 "s6bd9q": "Jämnt tempo, korta steg, lugn andning.",
@@ -160,5 +157,8 @@
 "1b8cumk": "Primärt: erector spinae, säte. Sekundärt: hamstrings, bakre deltamuskler/rhomboideus (vid armlyft), multifidi.",
 "fdr79p": "Isometrisk/dynamisk styrkeuthållighet i ryggsträckarna, hållningsmuskulatur, kompenserande arbete för bakre kedjan.",
 "13ymmms": "Löpning, cykling (motvikt till aeropositionen), rodd, simning, skidåkning, taktiskt, motionärer/kontorsidrottare.",
-"euw1z5": "Träningsprogram med framsidesdominans (sittande, cykling i flexion, pressövningar) kräver doserad motträning av ryggsträckarnas uthållighet. Isometrisk ryggsträckarkapacitet (Sørensen-testnivå) korrelerar omvänt med förekomsten av ländryggsbesvär; som golvnära, belastningsfri övning kan den byggas in och doseras överallt."
+"euw1z5": "Träningsprogram med framsidesdominans (sittande, cykling i flexion, pressövningar) kräver doserad motträning av ryggsträckarnas uthållighet. Isometrisk ryggsträckarkapacitet (Sørensen-testnivå) korrelerar omvänt med förekomsten av ländryggsbesvär; som golvnära, belastningsfri övning kan den byggas in och doseras överallt.",
+"9lzfl": "Vid matchad muskelaktivering ger armhävningar och bänkpress jämförbara styrke- och muskelökningar (Calatayud et al., J Strength Cond Res); progressiva calisthenics-program med armhävningar ökar 1RM i bänkpress på liknande sätt som klassisk bänkpress (Kotarsky et al., J Strength Cond Res). Den inbyggda plankkomponenten ger en extra träningsstimulus för bålen – tidseffektivt för idrotter med en begränsad styrkebudget.",
+"12v4oh2": "Den enskilda övningen med starkast evidens för förebyggande av hamstringsskador: metaanalyser visar ca 49–51 % riskminskning med program som innehåller Nordic curls (Al Attar et al., Sports Med, van Dyk et al., Br J Sports Med). Mekanismen: excentrisk belastning förlänger muskelfasciklarna och ökar styrkan vid långa muskellängder – precis det avsnitt där sprintskador uppstår i den sena svingfasen; redan ~48 repetitioner/vecka bibehåller effekten (Nunes et al., Healthcare).",
+"bp0xtz": "Lateral bålstyvhet begränsar bäckenets sidolutning i enbensstödfasen (Trendelenburgkontroll) och stabiliserar bålen vid ensidiga krafter (riktningsförändringar, enarmsdrag). Metaanalyser om bålträning visar de största effekterna just för balans- och stabilitetsparametrar (Rodríguez-Perea et al., Biol Sport); sidoplankan är deras ingång med minimal dos."
 }
