@@ -15,6 +15,7 @@ Prüffall sah je die Kopfzeilen, mit denen Netlify die App ausliefert.
 | Konfiguration | `playwright.auslieferung.config.ts` | eigenes Projekt `auslieferung`, Port **4340** (`KYDON_AUSLIEFERUNG_PORT`), nur `tests/auslieferung*.spec.ts`; Service Worker erlaubt; künstliche Kamera und Mikrofon; **alle fremden Namen gesperrt** (`--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1`, `--no-proxy-server`). |
 | Prüffälle | `tests/auslieferung.spec.ts`, `tests/auslieferungGeraete.spec.ts`, Helfer `tests/auslieferungHelfer.ts` | siehe §3. Jeder CSP-Verstoß (`securitypolicyviolation` in der Seite, «Refused to …» in der Konsole von Seite und Service Worker) und jeder Permissions-Policy-Verstoß lässt den Fall scheitern. |
 | Startbefehl | `scripts/auslieferungspruefung.sh` | baut und prüft die Build-Konfigurationen nacheinander. |
+| Pixel-Test | `scripts/pixel/start-pixel-test.sh` (R12.19d) | nimmt diesen Server als ersten Kandidaten (`--dist` gleichwertig zu `--dir`). |
 
 `npm run preview` und `playwright.config.ts` bleiben unverändert in Gebrauch; dort
 sind die neuen Dateien ausgenommen (`testIgnore`), weil sie die Kopfzeilen brauchen.
@@ -51,7 +52,7 @@ dauerte die erste Erkennung gemessen gut 2,5 min.
 
 ## 3 Geprüfte Bedingungen
 
-Stand 20.12.2026, `--workers=1`, 4 Kerne unter Last anderer Agenten: **Prüfbau 17/17, Betriebsbau 17/17** (20,5 bzw. 12,2 min); `ohne-plan` siehe unten. Gegenprobe: derselbe Bau mit der alten CSP ohne `media-src` → «Hantelweg» scheitert (das Video geht nicht auf) — die Prüfung hätte T2-3 gefunden.
+Stand 20.12.2026, `--workers=1`, 4 Kerne unter Last anderer Agenten: **Prüfbau 17/17, Betriebsbau 17/17** (20,5 bzw. 12,2 min); **`ohne-plan` 11 bestanden, 6 übersprungen** (Kamerazähler, Modellnachladung, Mikrofon, Hantelweg, Sprung, Plan liegen im gesperrten Trainingsbereich; Kamera und Modell prüft dort der Prüfmodus-Fall, MP4 die Laufanalyse; die Offline-Modellnachladung ist in diesem Bau nicht abgedeckt). Gegenprobe: derselbe Bau mit der alten CSP ohne `media-src` → «Hantelweg» scheitert (das Video geht nicht auf) — die Prüfung hätte T2-3 gefunden.
 
 | Bedingung | Prüffall | Ergebnis Prüfbau | Ergebnis Betriebsbau |
 |---|---|---|---|

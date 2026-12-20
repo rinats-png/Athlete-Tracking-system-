@@ -3,6 +3,7 @@
  * Auslieferungsnaher Prüfserver (R12.19h).
  *
  *   node scripts/auslieferungsServer.mjs --dir <Bau> [--port 4340] [--host 127.0.0.1]
+ *   (statt --dir auch --dist; so ruft ihn scripts/pixel/start-pixel-test.sh auf)
  *
  * Liefert einen fertigen Bau so aus, wie Netlify ihn ausliefert — anders als
  * `vite preview`, das `_headers` und `_redirects` nicht kennt. Genau diese
@@ -241,7 +242,8 @@ export function starte({ dir, port, host }) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const dir = argument('dir', process.env.KYDON_DIST)
+  // --dist als gleichwertige Schreibweise (scripts/pixel/start-pixel-test.sh, R12.19d).
+  const dir = argument('dir', argument('dist', process.env.KYDON_DIST))
   if (!dir) {
     console.error('Aufruf: node scripts/auslieferungsServer.mjs --dir <Bau> [--port 4340] [--host 127.0.0.1]')
     process.exit(2)

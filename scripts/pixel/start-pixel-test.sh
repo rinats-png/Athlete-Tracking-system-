@@ -146,7 +146,7 @@ say "3/6 Server"
 # Erwartete Aufrufform: node <Skript> --dist <DIR> --port <PORT> --host <ADR>
 SERVER_SCRIPT="${KYDON_PIXEL_SERVER:-}"
 if [[ -z "$SERVER_SCRIPT" ]]; then
-  for cand in scripts/pruefserver.mjs scripts/r12/pruefserver.mjs scripts/auslieferung/pruefserver.mjs scripts/serveDist.mjs; do
+  for cand in scripts/auslieferungsServer.mjs scripts/pruefserver.mjs scripts/r12/pruefserver.mjs scripts/auslieferung/pruefserver.mjs scripts/serveDist.mjs; do
     if [[ -f "$cand" ]]; then SERVER_SCRIPT="$cand"; break; fi
   done
 fi

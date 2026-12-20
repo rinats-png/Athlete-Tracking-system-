@@ -187,21 +187,16 @@ Hinweise:
 
 Die echte Auslieferung setzt die Header aus `public/_headers` (CSP,
 Permissions-Policy für Kamera/Mikrofon/Standort, COOP, CORP …). Der
-Startbefehl nimmt den **auslieferungsnahen Prüfserver aus R12.19h**, sobald er
-im Projekt liegt (gesucht: `scripts/pruefserver.mjs`,
-`scripts/r12/pruefserver.mjs`, `scripts/auslieferung/pruefserver.mjs`,
-`scripts/serveDist.mjs`, oder ausdrücklich `KYDON_PIXEL_SERVER=<Skript>`;
-Aufruf `node <Skript> --dist <DIR> --port <PORT> --host <ADR>`).
+Startbefehl nimmt den **auslieferungsnahen Prüfserver aus R12.19h**
+(`scripts/auslieferungsServer.mjs`, erster Kandidat in `start-pixel-test.sh`;
+abweichend `KYDON_PIXEL_SERVER=<Skript>`; Aufruf
+`node <Skript> --dist <DIR> --port <PORT> --host <ADR>`). Er liefert `_headers`
+und `_redirects` wie Netlify aus und startet nicht, wenn im Bau die
+Erkennungslaufzeit oder die Modelle lite/full fehlen. Aufbau und Befunde:
+[auslieferungspruefung.md](auslieferungspruefung.md).
 
-**Stand jetzt (R12.19d): dieser Server ist noch nicht im Projekt.** Der
-Startbefehl nimmt deshalb `vite preview` und sagt das beim Start deutlich:
-**`vite preview` liefert die Header aus `public/_headers` nicht aus.** Was am
-Telefon dann geht, kann unter den echten Auslieferungsbedingungen trotzdem
-scheitern (genau der Befund aus R12.19: Videoanalyse ging in Tests, nicht in
-der Auslieferung). Die Header-Probe im Schritt 4 zeigt, welche Header
-tatsächlich ankommen. Nach dem Merge von R12.19h ist nichts weiter zu tun,
-falls sein Skript einen der Namen oben trägt — sonst `KYDON_PIXEL_SERVER`
-setzen oder die Kandidatenliste in `start-pixel-test.sh` ergänzen.
+`vite preview` nimmt der Startbefehl nur noch, wenn das Skript fehlt — und sagt
+dann deutlich, dass die Header aus `public/_headers` **nicht** ankommen.
 
 ## 7. Fehlerbehebung
 
