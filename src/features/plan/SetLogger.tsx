@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Camera, Check, Copy, Maximize2, Minus, Plus, Repeat2, Trash2, X } from 'lucide-react'
-import { firstNumber, setFieldsFor, substituteOptions, type SetField } from '@/domain/library'
+import { plannedDose, setFieldsFor, substituteOptions, type SetField } from '@/domain/library'
 import { readGear, writeGear } from '@/features/plan/gear'
 import { carryForward, lastSetsAnywhere, type SetLogEntry } from '@/domain/setLog'
 import type { LibraryExercise } from '@/domain/libraryTypes'
@@ -129,15 +129,14 @@ const plannedReps = (p: Part): string | null => (p.type === 'library_exercise' ?
 const restOf = (p: Part) => (p.type === 'library_exercise' ? p.restS : null)
 
 function seed(p: Part, fields: SetField[], last: SetLogEntry[] | undefined, override?: SetOverrides[number]): Row[] {
-  const reps = plannedReps(p)
-  const n = firstNumber(reps)
-  const timeUnit = reps != null && /\d\s*(s|sek|sec|min)\b/i.test(reps)
+  const dose = plannedDose(plannedReps(p))
   const rows = Array.from({ length: Math.min(20, override?.sets ?? plannedSets(p)) }, (_, i) => {
     const prev = last?.find((s) => s.set === i + 1) ?? last?.[last.length - 1]
     const values: Row['values'] = {}
     for (const f of fields) {
-      if (f === 'reps') values.reps = timeUnit ? null : n
-      else if (f === 'durationS') values.durationS = timeUnit && n != null ? (/min/i.test(reps ?? '') ? n * 60 : n) : null
+      if (f === 'reps') values.reps = dose.reps
+      else if (f === 'durationS') values.durationS = dose.durationS
+      else if (f === 'distanceM') values.distanceM = dose.distanceM
       else if (f === 'weightKg') values.weightKg = prev?.weightKg ?? null
       else if (f === 'rpe') values.rpe = p.type === 'library_exercise' ? p.rpe : null
       else values[f] = null
@@ -437,7 +436,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         // Nur das Bild DIESER Übung, sonst ein neutrales Sportbild (A7).
         image: exerciseStageImage(c.id ?? (p.type === 'strength' || p.type === 'exercise' ? p.exerciseKey : null)),
         target: [reps, p.type === 'library_exercise' && p.rpe != null ? `RPE ${p.rpe}` : null].filter(Boolean).join(' · ') || null,
-        targetReps: firstNumber(reps),
+        targetReps: plannedDose(reps).reps,
         summary: [values.weightKg != null ? `${kg(values.weightKg)} kg` : null, values.reps != null ? `× ${values.reps}` : null].filter(Boolean).join(' '),
         last: lastSet ? t('workout.focus.last', { value: [lastSet.weightKg != null ? `${kg(lastSet.weightKg)} kg` : '', lastSet.reps != null ? `× ${lastSet.reps}` : '', lastSet.durationS != null ? `${lastSet.durationS} s` : ''].filter(Boolean).join(' ') }) : null,
         countable: fieldsOf(i, p).includes('reps') ? cameraRuleFor(c.id, ex?.patterns) : null,
