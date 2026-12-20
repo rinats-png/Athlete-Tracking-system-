@@ -5068,6 +5068,7 @@
     "sum": {
       "title": "Satz im Überblick",
       "count": "Wiederholungen gezählt: {{count}}",
+      "countAdjusted": "Kamera: {{camera}} gezählt · von Hand auf {{count}} geändert",
       "estimate": "Schätzung aus dem Kamerabild",
       "rep": "Wdh.",
       "duration": "Dauer",

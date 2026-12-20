@@ -59,6 +59,17 @@ Im Nutzerablauf geprüft (≥ 5): **141 von 190** (R11: 116). Echtgeräte-Abnahm
 
 - **M25** Sprunghöhe per Kamera 0 → 4: gebaut (`src/domain/jump.ts`, `/plan/sprung`), Einstieg im Plan über die Oberfläche geprüft (`jumpScreen.spec.ts`), Rechenweg in `jump.spec.ts`. Bewusst nicht 5: nur synthetisch geprüft (Stufe 3), nur in der Vorschau sichtbar, kein Vergleich gegen Kraftplatte oder Sprungmatte. Siehe [`sprungdiagnostik.md`](sprungdiagnostik.md).
 
+## Von R12.5/R12.17 nachgeführt
+
+- **W12** Kamera-Wiederholungszähler bleibt 4. Neu belegt:
+  - Kameramodus: Qualitätsprüfung, adaptive Leistung, Skelett an `pose.ts`.
+  - Echtgeräte-Prüfmodus (`/profil/pruefmodus`).
+  - Satzzusammenfassung.
+  - Prüffälle: `cameraModeFake`, `cameraPersonFake`, `deviceCheckCamera`, `poseLag`, `feedbackUi`.
+
+  Bewusst nicht 5: Die künstliche Kamera zeigt keine Person, und auf dem Telefon ist noch nicht gemessen. Siehe
+  [`echtgeraete-pruefmodus.md`](echtgeraete-pruefmodus.md).
+
 ## Mit Prüffall, aber bei 4 geblieben
 
 - **K05** Konto löschen: Ablauf nur gegen nachgebildete Funktion `delete-account` (`r12-ablauf-profil.spec.ts`).

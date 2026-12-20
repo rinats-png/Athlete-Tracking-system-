@@ -5068,6 +5068,7 @@
     "sum": {
       "title": "Set in het kort",
       "count": "Herhalingen geteld: {{count}}",
+      "countAdjusted": "Camera: {{camera}} geteld · met de hand aangepast naar {{count}}",
       "estimate": "Schatting uit het camerabeeld",
       "rep": "Herh.",
       "duration": "Duur",

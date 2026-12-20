@@ -86,7 +86,10 @@ glätten.
 
 ### Einbindung und was die Pipeline zusätzlich liefern muss
 
-`src/lib/pose.ts` gehört dem Kamerapaket und ist **nicht** geändert. Heute
+> **Nachtrag nach R12.5:** Die unten genannten Punkte liefert `pose.ts` inzwischen (`t`, `aspect`, `z`, `presence`,
+> `world`, `skeletonFrame(r)`); siehe Abschnitt «Pipeline». Der folgende Text beschreibt den Stand bei Abschluss von R12.4.
+
+`src/lib/pose.ts` gehört dem Kamerapaket und war bei Abschluss von R12.4 **nicht** geändert. Damals
 gibt `detect()` je Punkt nur `{x, y, visibility}` zurück; z, `presence` und
 die Weltkoordinaten werden verworfen. Für das Skelettmodul braucht es:
 

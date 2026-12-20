@@ -5068,6 +5068,7 @@
     "sum": {
       "title": "Set overview",
       "count": "Reps counted: {{count}}",
+      "countAdjusted": "Camera counted {{camera}} · changed by hand to {{count}}",
       "estimate": "Estimate from the camera image",
       "rep": "Rep",
       "duration": "Duration",

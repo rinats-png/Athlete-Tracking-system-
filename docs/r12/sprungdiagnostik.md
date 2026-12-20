@@ -374,6 +374,10 @@ Gemeinsam mit `planHub` und `barPath`: 22 bestanden, 0 übersprungen. Geprüft w
 
 1. **Zeitliche Glättung der Pose im VIDEO-Modus**:
    - `loadVideoPoseDetector` arbeitet mit `runningMode: 'VIDEO'`, also mit Verfolgung zwischen den Bildern.
+   - **Nachtrag R12.5 (Glättungsprobe, `tests/poseLag.spec.ts`):** Der VIDEO-Modus glättet intern. Am starren
+     Prüfsignal verschiebt das Absprung und Landung um 0 bis +16,5 ms (Zeitlupe −0,5 bis +10,5 ms); der Flugzeitfehler
+     liegt bei −7 bis +11 ms. Der IMAGE-Modus ist nicht besser (+16 bis +27 ms Flugzeit). `pose.ts` bleibt im
+     VIDEO-Modus; Einzelheiten in `kamera-architektur.md`, Abschnitt «Glättungsprobe». Ursprünglicher Text:
    - Ob dabei Punkte zeitlich geglättet werden, ist **nicht geprüft**. Glättung würde Absprung und Landung
      verschieben, und zwar abhängig von der Geschwindigkeit.
    - Bei Zeitlupen bekommt der Detektor Dateizeiten. Sein Zeitverhalten entspricht dann 30 B/s.

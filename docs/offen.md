@@ -49,7 +49,7 @@ Stand und Belege: `docs/redesign.md` (Aufgaben R0–R10, Abschnitte «Abnahme»,
 | Bildschirmleser-Durchgang (TalkBack/VoiceOver) und Systemschriftgröße am Telefon | braucht ein echtes Gerät; strukturell geprüft (`docs/redesign.md`, R7) |
 | Glas auf schwächeren Android-Geräten messen | braucht ein echtes Gerät; Simulation (CPU × 4) ohne Befund |
 | Kamera und Sensoren visuell | blockiert ohne echtes Gerät; funktional über `cameraCounter` geprüft |
-| R12: technische Fertigstellung, Bewegungsanalyse, Leistungsdiagnostik (Stand je Paket: `docs/r12/status.md`) | in Arbeit, Welle 1 mit 11 Agenten |
+| R12: technische Fertigstellung, Bewegungsanalyse, Leistungsdiagnostik (Stand je Paket: `docs/r12/status.md`) | in Arbeit: Welle 1 zusammengeführt bis auf R12.2b; Welle 2 läuft (R12.6+7, R12.9 fertig), R12.16 Teil 1 läuft |
 | Querformat-Telefon: Abläufe prüfen dort den Blickmodus und bedienen hochkant (R12.0); fehlende Bedienmöglichkeiten quer | Entscheidung A18 (zurückgestellt) |
 | R12.13 Freigaben neuer Pakete/Modelle (F1 tasks-vision 1.5.0, F2 `heavy` nur Dateianalyse, F3 mp4box + WebCodecs, F4 onnxruntime-web + RTMPose) | Rückfrage beim Betreiber (keine neuen Bibliotheken ohne Rückfrage); Begründung und Messplan `docs/r12/technologievergleich.md` §9–§10 |
 | R12.13 K2: Nutzungsrechte RTMPose-/YOLOX-Gewichte, betrifft auch den Python-Prüfstand aus R11 | Betreiber, ggf. Rechtsberatung |
@@ -62,6 +62,8 @@ Stand und Belege: `docs/redesign.md` (Aufgaben R0–R10, Abschnitte «Abnahme»,
 | R12.10 Lauf: echte Videos (Stufe 4), Referenzdaten BioCV/Fukuchi (Stufe 5), Mindestzahl Doppelschritte für Winkel (3 statt der empfohlenen 7, Dingenen 2018), Rechenzeit des Bandes auf dem Telefon | Aufnahmen über den Prüfmodus; Datensätze nach D1–D5; fachliche Entscheidung |
 | R12.11 Hantel: echte Aufnahmen (Stufe 4), Vergleich mit Linearwegaufnehmer (Stufe 5), danach fachliche Prüfung mit Name und Datum; IWF-Scheibendurchmesser nur aus Auszug belegt | Gerät, Personen, fachliche Prüfung |
 | R12.8 Feedback: Belastungsklassen (schwer/normal je Übungsart) und Gestaltungsparameter (Bestätigung 2, Abstand 8 s, höchstens 2 Hinweise im Satz, Ruhezeit 20 s) erproben; `ipf_squat_depth` fachlich prüfen; Satzzusammenfassung in die Pause verlegen (Pausenuhr ab Satzende) | Trainingsfachperson, Erprobung mit Athleten; Produktentscheidung zur Pause |
+| R12.17 Prüfmodus auf dem Pixel 10 Pro XL (und einem iPhone): Zählprüfung, Messlauf, Ruhemessung (`/profil/pruefmodus`). Kamera braucht HTTPS: Weg A Kabel + `chrome://inspect`-Portweiterleitung (nur Android, dein Rechner mit dem Projekt); Weg B Tunnel und Weg C Vorschaudeployment sind Betreiberentscheidungen | Anleitung `docs/r12/echtgeraete-pruefmodus.md` §3; ohne Messung bleibt die Kamera Stufe 3 |
+| R12.5 Kamera: Glättung des Trackers (VIDEO-Modus glättet selbst, Versatz 0 bis +16,5 ms) festlegen; Rechnen im Worker erst nach Messung; Vorschläge schweres Modell (Apache-2.0, ~26–30 MB, nicht geladen), CSP zusätzlich als `<meta>`, Neigung über DeviceOrientation, Datenschutztext (A13) | Messung am Gerät; Freigabe F2 bzw. Betreiber |
 
 ## Wartet auf dich
 

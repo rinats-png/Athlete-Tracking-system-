@@ -47,7 +47,10 @@ export function SetFeedbackSummary({ summary, name, count, onDone }: { summary: 
           <span className="shrink-0 text-[13px] font-medium text-[var(--warning)]">{t('feedback.sum.estimate')}</span>
         </div>
         <h2 className="mt-1 text-[22px] font-semibold">{t('feedback.sum.title')}</h2>
-        <p className="text-[14px] text-ink-secondary">{t('feedback.sum.count', { count: summary.count })}</p>
+        <p className="text-[14px] text-ink-secondary" data-testid="feedback-summary-count">
+          {/* Von Hand korrigiert (±): beide Zahlen nennen, damit Zeile und Knopf nicht widersprechen. */}
+          {count !== summary.count ? t('feedback.sum.countAdjusted', { camera: summary.count, count }) : t('feedback.sum.count', { count: summary.count })}
+        </p>
 
         {summary.rows.length > 0 && (
           <div className="mt-3 rounded-[var(--radius-card)] border border-glass-border bg-[var(--k-cover)] px-3 py-2">

@@ -5068,6 +5068,7 @@
     "sum": {
       "title": "Resumen de la serie",
       "count": "Repeticiones contadas: {{count}}",
+      "countAdjusted": "Cámara: {{camera}} contadas · cambiado a mano a {{count}}",
       "estimate": "Estimación a partir de la imagen de la cámara",
       "rep": "Rep.",
       "duration": "Duración",

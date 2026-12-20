@@ -63,6 +63,8 @@ test('Rückmeldung: Markierungen abschaltbar, Ton und Sprache aus, Zusammenfassu
   await expect(sum).toContainText('Satz im Überblick')
   await expect(sum).toContainText('Schätzung aus dem Kamerabild')
   await expect(page.getByTestId('feedback-summary-done')).toContainText('1')
+  // Von Hand +1: Zeile und Knopf widersprechen sich nicht (Kamera 0, übernommen 1).
+  await expect(page.getByTestId('feedback-summary-count')).toHaveText('Kamera: 0 gezählt · von Hand auf 1 geändert')
   await page.getByTestId('feedback-summary-done').click()
   await expect(page.getByTestId('camera-counter')).toHaveCount(0)
   await expect(page.getByTestId('setlog-count')).toContainText('1')

@@ -121,10 +121,29 @@
         "docs/r11/echtgeraete-pruefplan.md",
         "docs/r11/bewegungsanalyse.md"
       ],
-      "stand": "offen",
-      "basis": null,
-      "zweig": null,
-      "commits": []
+      "stand": "erledigt (Stufe 3); Messung am Echtgerät offen",
+      "basis": "4ec35fa",
+      "zweig": "worktree-agent-a0207f70e4e679238",
+      "commits": [
+        "594f30e",
+        "5d47102",
+        "75585a4",
+        "92afb04",
+        "c2d5ec7",
+        "d61bb65"
+      ],
+      "merge": "d61bb65",
+      "befunde": [
+        "tasks-vision-Nutzungsmeldung an odml.pa.googleapis.com abgeschaltet (silenceUsageLog)",
+        "Neigungswarnung falsch herum (quality.ts)",
+        "Satzzusammenfassung nach Handkorrektur: beide Zahlen (Koordinator)"
+      ],
+      "offen": [
+        "Messlauf und Ruhemessung auf Pixel 10 Pro XL und iPhone (Zugang A/B/C, B und C Betreiberentscheidung)",
+        "Glättung des Trackers entscheiden",
+        "Rechnen im Worker erst nach Messung",
+        "Vorschläge: schweres Modell, CSP als meta, DeviceOrientation, Datenschutztext A13"
+      ]
     },
     {
       "id": "R12.10",

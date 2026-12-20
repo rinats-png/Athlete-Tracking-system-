@@ -5068,6 +5068,7 @@
     "sum": {
       "title": "Setet i översikt",
       "count": "Repetitioner räknade: {{count}}",
+      "countAdjusted": "Kamera: {{camera}} räknade · ändrat för hand till {{count}}",
       "estimate": "Uppskattning från kamerabilden",
       "rep": "Rep.",
       "duration": "Längd",

@@ -2809,15 +2809,26 @@
           "src/features/workout/CameraStartScreen.tsx",
           "src/domain/repCounter.ts",
           "src/data/cameraExercises.ts",
-          "src/lib/pose.ts"
+          "src/lib/pose.ts",
+          "src/lib/camera/quality.ts",
+          "src/lib/camera/adaptive.ts",
+          "src/domain/skeleton/index.ts"
         ],
         "route": "/plan/kamera",
         "tests": [
           "workout.spec.ts › Kamera: Übungsauswahl nur mit zählbarem Muster; ohne Kamera ein klarer Ausweg",
-          "cameraCounter.spec.ts › Kniebeuge: Tiefe erreicht nur, wenn die Hüfte unter das Knie kommt"
+          "cameraCounter.spec.ts › Kniebeuge: Tiefe erreicht nur, wenn die Hüfte unter das Knie kommt",
+          "cameraModeFake.spec.ts",
+          "cameraPersonFake.spec.ts",
+          "deviceCheckCamera.spec.ts",
+          "poseLag.spec.ts",
+          "feedbackUi.spec.ts"
         ],
         "doku": [
-          "docs/kamera-zaehler.md"
+          "docs/kamera-zaehler.md",
+          "docs/r12/kamera-architektur.md",
+          "docs/r12/echtgeraete-pruefmodus.md",
+          "docs/r12/technikfeedback.md"
         ]
       },
       "plan": "frei",
@@ -2825,9 +2836,11 @@
       "externeFreigabe": "echtgeraet",
       "luecken": [
         "Zählung nur an synthetischen Körperpunkten geprüft; echte Aufnahmen je Übung fehlen",
-        "IPF-Tiefenregel am Volltext ungeprüft (nur Vorschau)"
+        "IPF-Tiefenregel am Volltext ungeprüft (nur Vorschau)",
+        "Echtgeräte-Prüfmodus (/profil/pruefmodus) steht bereit, auf dem Telefon aber noch nicht gemessen (Zugang braucht HTTPS)"
       ],
-      "behebbarImUmfang": false
+      "behebbarImUmfang": false,
+      "r12": "R12.5/R12.17/R12.8: Kameramodus, Prüfmodus und Satzzusammenfassung ergänzt; bewusst 4, bis am Echtgerät gemessen ist"
     },
     {
       "id": "W13",
@@ -4670,5 +4683,5 @@
       "behebbarImUmfang": true
     }
   ],
-  "nachgefuehrt": "R12.1b: 20 Einträge 4 → 5 durch Nutzerablauf-Prüffälle; K03 2 → 4 und N06 0 → 2 von R12.1a übernommen | Nachtrag: E14, N03, N05, C18, X01 4 → 5 | R12.12: M25 0 → 4 (nur Vorschau, Stufe 3) | R12.10/R12.11: A01, A02 Belege ergänzt, Zustand unverändert 4"
+  "nachgefuehrt": "R12.1b: 20 Einträge 4 → 5 durch Nutzerablauf-Prüffälle; K03 2 → 4 und N06 0 → 2 von R12.1a übernommen | Nachtrag: E14, N03, N05, C18, X01 4 → 5 | R12.12: M25 0 → 4 (nur Vorschau, Stufe 3) | R12.10/R12.11: A01, A02 Belege ergänzt, Zustand unverändert 4 | R12.5/R12.17: W12 Belege ergänzt (Kameramodus, Prüfmodus), Zustand unverändert 4"
 }

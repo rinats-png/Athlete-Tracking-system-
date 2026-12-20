@@ -5068,6 +5068,7 @@
     "sum": {
       "title": "Sættet i overblik",
       "count": "Gentagelser talt: {{count}}",
+      "countAdjusted": "Kamera: {{camera}} talt · ændret manuelt til {{count}}",
       "estimate": "Skøn ud fra kamerabilledet",
       "rep": "Gent.",
       "duration": "Varighed",

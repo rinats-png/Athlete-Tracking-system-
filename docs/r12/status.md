@@ -15,7 +15,7 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 | R12.2 | Übungsspezifische Bewegungsmodelle | 1 | Stufe 3 erledigt: 24 Regeln mit eigenem Modell, die 5 Fehlzählungen behoben (5 Curls → 0), 120 Fälle | `bewegungsmodelle.md` |
 | R12.3 | Negativprüfung, Verwechslungsmatrix | 1 | erledigt (Stufe 3): fremde Zellen ≥ 50 % 239 → 14; 1 Negativfall rot (step_up×lunge) → Folgeauftrag R12.2b | `verwechslungsmatrix.json`, `validierung.md` |
 | R12.4 | Skelett- und Gelenkerkennung | 1 | Stufe 3 erledigt (`src/domain/skeleton`, 83 Fälle); Anbindung an pose.ts bei R12.5 | `kamera-architektur.md` |
-| R12.5 + R12.17 | Kameramodus, Echtgeräte-Prüfmodus | 1 | gestartet | `kamera-architektur.md`, `echtgeraete-pruefmodus.md` |
+| R12.5 + R12.17 | Kameramodus, Echtgeräte-Prüfmodus | 1 | Stufe 3 erledigt (d61bb65): Prüfmodus `/profil/pruefmodus`, Kameramodus, adaptive Leistung, Skelett an pose.ts; Messung am Pixel offen (Zugang A/B/C) | `kamera-architektur.md`, `echtgeraete-pruefmodus.md` |
 | R12.6 + R12.7 | Biomechanik, Kalibrierung | 2 | gestartet (Basis ba17d74) | `biomechanik.md`, `kalibrierung.md` |
 | R12.8 | Technikfeedback | 2 | erledigt: Engine Stufe 3, Überlagerung und Satzzusammenfassung Stufe 2; Verdrahtung mit R12.6/R12.9 offen | `technikfeedback.md` |
 | R12.9 | Bewegungsdaten | 2 | gestartet (Basis ba17d74); Schema v49, nimmt Sprung und Kalibrierung mit | `bewegungsdaten.md` |
@@ -183,3 +183,24 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
   - Das Gewicht kommt nicht im Zähler an.
   - Die Pausenuhr startet erst mit «Übernehmen».
   - Die Kriterienansage der Tiefe läuft noch an der Engine vorbei (an den Kamera-Agenten weitergegeben).
+- R12.17 + R12.5 zusammengeführt (d61bb65, ohne Konflikte). Echtgeräte-Prüfmodus unter Profil → «Echtgeräte-Prüfmodus
+  (Entwicklung)» bzw. `/profil/pruefmodus`:
+  - Übung wählen, Soll-Wiederholungen ausführen, Referenz von Hand eintragen.
+  - Abgelegt werden Kamerazahl, Fehlzählung, Bildrate, Rechenzeit, Spurverluste, Gerätedaten.
+  - Export als JSON und CSV, ohne Umbau im Validierungsrahmen von R12.3 lesbar.
+  - Dazu Messlauf (Rechenzeit je Modell und Auflösung) und Ruhemessung (Rauschen bei stillstehender Person).
+
+  Kameramodus: Qualitätsprüfung (Licht, Neigung, Abstand, Sichtbarkeit), adaptive Leistung (Auflösung und Bildrate
+  nach gemessener Rechenzeit), Verzögerungsmessung. `pose.ts` liefert jetzt Zeitstempel, Seitenverhältnis, Tiefe,
+  Präsenz, Weltkoordinaten und das Skelettmodul aus R12.4.
+
+  Gefunden und behoben:
+  - tasks-vision meldete Nutzungsdaten an `odml.pa.googleapis.com`. Jetzt abgeschaltet (`silenceUsageLog`,
+    `pose.ts`); die Produktions-CSP hatte es ohnehin blockiert.
+  - Die Neigungswarnung kam falsch herum (`quality.ts`).
+  - Die Satzzusammenfassung nannte nach einer Handkorrektur (±) die alte Zahl, der Knopf die neue. Jetzt stehen
+    beide da («Kamera: 0 gezählt · von Hand auf 1 geändert»), in 8 Sprachen, mit Prüffall.
+
+  Alles Stufe 3; auf einem echten Telefon ist nichts gemessen. Prüfläufe nach dem Merge: 251 Fachlogikfälle und
+  69 Oberflächenfälle grün.
+

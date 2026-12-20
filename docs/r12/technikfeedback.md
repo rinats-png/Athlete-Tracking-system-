@@ -226,7 +226,8 @@ der Zusammenfassung trägt es den Hinweis «Regel ungeprüft · Vorschau». Im L
 - Die schwere Übung richtet sich nach der Übungsart. Die Zusatzlast bei Körpergewichtsübungen wird heute nicht
   übergeben (§11).
 - Die bestehende Tiefenansage des Zählers im Vorschaubau («… Tiefe nach Wettkampfregel nicht erreicht») läuft
-  weiter über `CameraCounter` und nicht über die Engine. Sie spricht also auch bei der Kniebeuge im Satz (§11).
+  weiter über `CameraCounter` und nicht über die Planung der Engine. Seit R12.5 fragt sie aber die Belastungsklasse
+  (`setStrain`) ab und schweigt bei schweren Übungen im Satz; das Urteil steht dann in der Zusammenfassung (§11).
 - Während die Zusammenfassung offen ist, läuft die Kamera weiter. Die Satzpause im Satz-Log beginnt erst mit
   «Übernehmen» (§11).
 
