@@ -47,3 +47,14 @@ Rechenlast: Posenläufe nur über `flock /home/user/kydon-daten/_rechenlauf.lock
 - R13-B2 zusammengeführt (20.12.): ARKit/Vicon (N) und FreeMoCap/Qualisys (P), Testgruppen je einmal ausgewertet (`docs/r13/arkit-vicon.md`, `docs/r13/freemocap-qualisys.md`). Kein Einzelhandy-Video gegen Marker vorhanden; Vorschläge an die Fachlogik (estimateView, armsStraight, cadence95, Laufen unter back_squat/lunge) in `docs/offen.md`.
 
 - R13-X2 zusammengeführt (20.12.): Vergleich A–E auf 131 MyDeadlift-Entwicklungsvideos (`docs/r13/mydeadlift-vergleich.md`, `docs/r13/klassifikationsverfahren.md`). Real exakt: A 0,79, C (TCN, eigen trainiert) 0,98–0,99, DTW-Bibliothek 0,95, E 0,97; konstante «1» 1,00 — kein Verfahren schlägt die Grundlinie auf Einzelvideos. Synthetisch trainiert überträgt sich nicht (0,27 real). pose-rep-counter-Gewichte nicht verwendet (ohne Lizenz, RepCount-A nur Forschung). Kein neuronales Modell ins Produkt ohne reale Kreuzheben-Mehrfachsätze.
+
+## R13.22 (gestartet 20.12., Basis ae669ea)
+
+| Paket | Inhalt | Stand |
+|---|---|---|
+| R13.22-S | Scheinwiederholungen durch Seitenwechsel/falsche Gelenkpunkte, Negativsatz, Lösungsvarianten, beste in den Produktcode (höchste Priorität) | läuft |
+| R13.22-T | Teilwiederholungsschutz `romRel` 0,5 in den Produktcode, vier Klassen, Oberfläche, 8 Sprachen, Tests | läuft |
+| R13.22-N | Ursachenmatrix der 10,6 % Fehlzählungen, zweistufige Erkennung gegen direkte Zählung, Ziele < 5/2/1 % (höchste Priorität) | läuft |
+| R13.22-P | Pixel 10 Pro XL: Prüfweg A über USB, Skripte, Protokollierung, Export, Anleitung | läuft |
+| R13.20-H | + Punkt 4 und 5 aus R13.22 (MoveNet, Flusshybride, Modelladapter) | läuft |
+| R13.22-D | Dashboard-Erweiterungen (Punkt 8) | wartet auf S, T, N |
