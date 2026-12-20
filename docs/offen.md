@@ -41,7 +41,7 @@ Stand und Belege: `docs/redesign.md` (Aufgaben R0–R10, Abschnitte «Abnahme»,
 |---|---|
 | Fachliche Abnahme aller 125 Freisteller durch einen Trainer (R9: `design/redesign/r9/kontakt/`, R10: `r10/kontakt/kontaktbogen-{1..4}.webp`), besonders Frontkniebeuge, Hang Power Clean, Clean Pull, A-Skip | bisher nur KI-Sichtprüfung, keine Expertenfreigabe |
 | Drei zurückgestellte Motive (Pendlay-Rudern, Copenhagen-Adduktion, Einbeiniger Hop): Foto oder Schemazeichnung? | Modell zeigte sie wiederholt fachlich falsch; bis dahin neutrales Ersatzbild |
-| `EX_STR_ACC_033`: Name «Hip Thrust Maschine/Sissy Squat», Inhalt Kabel-Beinbeuger — was ist gemeint? | Bild zeigt den Inhalt; Registry fachlich klären |
+| Übungskatalog (R11.2): Goblet-Squat-Dublette `EX_STR_ACC_021` / `EX_KB_082` zusammenführen (Alias) oder eine ausblenden? Fachliche Abnahme der offenen Punkte in `docs/r11/uebungskatalog-pruefung.md` §6 | `EX_STR_ACC_033` ist entschieden (Inhalt = Beinbeuger stehend am Kabel, Kennung bleibt); 54 Korrekturen sind Entwurf ohne Trainerfreigabe |
 | Merge in den Hauptzweig und Deployment | nur mit gesonderter Freigabe |
 
 | Wartet auf mich | Stand |
