@@ -5665,6 +5665,142 @@
       "fps": "Detecciones/s cada {{s}} s",
       "proc": "Detección (ms) cada {{s}} s",
       "unavailable": "no disponible"
+    },
+    "guided": {
+      "title": "Procedimiento de prueba guiado",
+      "intro": "Catorce pasos para la aceptación en el {{device}}. En cada paso: leer las instrucciones, ejecutarlas, anotar el resultado. La app registra las mediciones por sí misma en la medida en que el navegador las ofrece.",
+      "progress": "{{touched}} de {{total}} trabajados · {{passed}} superados · {{defect}} defecto",
+      "open": "pendiente",
+      "stepOf": "Paso {{no}} de {{total}}",
+      "forStep": "Para el paso {{no}} del procedimiento guiado: {{title}}",
+      "loading": "Cargando ejercicios …",
+      "openCamera": "Abrir cámara",
+      "startReps": "Preparar pasada ({{n}} repeticiones)",
+      "auto": "Registrado automáticamente",
+      "autoNone": "Aún no hay nada registrado.",
+      "runs": "Pasadas",
+      "facings": "Cámaras",
+      "reps": "Repeticiones",
+      "repsValue": "detectadas {{detected}} · reales {{reference}}",
+      "exact": "Contadas exactamente",
+      "exactValue": "{{exact}} de {{runs}}",
+      "losses": "Pérdidas de seguimiento (número · duración)",
+      "lastAborted": "La última pasada se interrumpió.",
+      "note": "Nota",
+      "prev": "Atrás",
+      "next": "Siguiente",
+      "exportHint": "El JSON contiene todos los datos del modo de prueba, incluido el procedimiento; el CSV, una fila por paso.",
+      "exportJson": "Procedimiento como JSON",
+      "exportCsv": "Procedimiento como CSV",
+      "reset": "Reiniciar procedimiento",
+      "resetConfirm": "¿Borrar todos los resultados del procedimiento? Las pasadas se conservan.",
+      "verdict": {
+        "label": "Resultado",
+        "passed": "Superado",
+        "defect": "Defecto",
+        "not_tested": "No probado"
+      },
+      "cycles": {
+        "open": "Abrir cámara (ciclo {{n}})",
+        "count": "Ciclos",
+        "countValue": "{{count}} de al menos {{min}}",
+        "live": "Cámara activa",
+        "liveValue": "{{live}} de {{count}}",
+        "heap": "Memoria JS al cerrar (primero / último / máximo)",
+        "mb": "{{v}} MB",
+        "reached": "Mínimo alcanzado."
+      },
+      "bench": {
+        "hint": "Iniciar la prueba en el recuadro «Rendimiento de la cámara» con «Medir»; los valores aparecen aquí.",
+        "notInBuild": "no incluido en la versión"
+      },
+      "energy": {
+        "check": "Comprobar qué ofrece el navegador",
+        "battery": "Interfaz de batería",
+        "pressure": "Presión de CPU (calor)",
+        "memory": "Memoria JS",
+        "temperature": "Temperatura",
+        "available": "disponible",
+        "pressureValue": "{{n}} estados, el más alto: {{max}}",
+        "none": "Aún no se ha tomado ninguna medición. Primero una medición libre en el recuadro «Batería y calor» o una pasada con «Registrar batería y calor», después comprobar de nuevo.",
+        "noTemp": "El navegador no proporciona temperatura. Anotar en la nota los valores de adb (dumpsys battery, dumpsys thermalservice)."
+      },
+      "step": {
+        "camera_basic": {
+          "title": "Función básica de la cámara",
+          "how": "Abrir la cámara y permitir el acceso. Comprobar: la imagen aparece y va fluida, la ayuda de colocación reacciona, «Cerrar cámara» detiene la cámara (el icono de cámara desaparece de la barra de estado)."
+        },
+        "camera_switch": {
+          "title": "Cámara frontal y trasera",
+          "how": "Abrir la cámara y cambiar entre frontal y trasera con el botón. Terminar una pasada con la cámara frontal y otra con la trasera; la app registra qué cámara funcionó. Comprobar: imagen en espejo delante, sin espejo detrás."
+        },
+        "skeleton": {
+          "title": "Visualización del esqueleto",
+          "how": "Colocarse por completo en la imagen y moverse despacio. Comprobar: el esqueleto está sobre el cuerpo, sigue sin retraso visible, está bien reflejado y no salta entre izquierda y derecha."
+        },
+        "squat": {
+          "title": "Sentadillas",
+          "how": "De lado a la cámara, todo el cuerpo en la imagen. Hacer las repeticiones previstas, tocar «Serie terminada» e introducir el número realmente hecho. No usar −1/+1: la diferencia es el resultado."
+        },
+        "push_up": {
+          "title": "Flexiones",
+          "how": "De lado a la cámara, teléfono a ras de suelo. Hacer las repeticiones previstas, tocar «Serie terminada» e introducir el número realmente hecho. No usar −1/+1."
+        },
+        "biceps_curl": {
+          "title": "Curl de bíceps",
+          "how": "De lado a la cámara, brazo bien visible. Hacer las repeticiones previstas, tocar «Serie terminada» e introducir el número realmente hecho. No usar −1/+1."
+        },
+        "lunge": {
+          "title": "Zancadas",
+          "how": "De lado a la cámara. Hacer las repeticiones previstas, tocar «Serie terminada» e introducir el número realmente hecho. Anotar cómo se contó (por pierna o por par)."
+        },
+        "shoulder_press": {
+          "title": "Press de hombros",
+          "how": "De frente a la cámara, brazos por completo en la imagen. Hacer las repeticiones previstas, tocar «Serie terminada» e introducir el número realmente hecho. No usar −1/+1."
+        },
+        "bad_angle": {
+          "title": "Perspectivas de cámara erróneas",
+          "how": "Colocar la cámara mal a propósito: demasiado cerca (cabeza o pies cortados), muy desde arriba, muy desde abajo, horizontal en lugar de vertical. Una pasada por perspectiva, perspectiva en la nota. Comprobar: la ayuda de colocación lo indica, no se cuenta mal."
+        },
+        "occlusion": {
+          "title": "Oclusiones",
+          "how": "Durante el conteo, tapar partes del cuerpo: silla delante de las piernas, brazo detrás del cuerpo, una segunda persona cruza la imagen. Comprobar: sin repeticiones sin movimiento, aparece un aviso."
+        },
+        "tracking_loss": {
+          "title": "Pérdida de seguimiento",
+          "how": "Durante el conteo, salir de la imagen unos segundos y volver. Comprobar: la pérdida se muestra y el conteo continúa correctamente. La app registra número y duración de las pérdidas."
+        },
+        "open_close": {
+          "title": "Abrir y cerrar repetidamente",
+          "how": "Abrir la cámara, esperar a que la imagen esté estable, cerrar con «Cerrar cámara»: al menos 20 veces. La app cuenta los ciclos y registra si la cámara funcionó cada vez. Comprobar: sin bloqueos, sin imagen negra, el teléfono no se vuelve más lento."
+        },
+        "model_compare": {
+          "title": "Comparación de modelos lite / full / heavy",
+          "how": "En el recuadro «Rendimiento de la cámara», tocar «Medir» y quedarse quieto en la imagen unos 20 s. Se miden lite y full con GPU y CPU. El modelo heavy no está incluido en la versión y aparece como no disponible."
+        },
+        "energy": {
+          "title": "Consumo y calor",
+          "how": "Solo valores reales del navegador. «Comprobar qué ofrece el navegador» muestra lo que proporciona este dispositivo. Después una medición según la guía (10 min de conteo con cámara o cinco análisis de vídeo) y comprobar de nuevo; se toma la medición más reciente."
+        }
+      }
+    },
+    "features": {
+      "title": "Rasgos del movimiento",
+      "intro": "Media ± incertidumbre de medida sobre las repeticiones de esta pasada. Los rasgos marcados no se muestran en la vista normal o solo con reservas.",
+      "status": {
+        "verlaesslich": "fiable",
+        "eingeschraenkt": "fiable con limitaciones",
+        "nurPruefmodus": "solo modo de prueba – no es un valor de medida fiable"
+      },
+      "deviation": "Desviación en la figura sintética: hasta {{max}} %, a 4 m {{at4}} % (cámara lateral, {{from}}–{{to}} m; no comprobado con grabaciones reales)",
+      "causes": "Causas: {{list}}",
+      "cause": {
+        "depthPlane": "los pies no están en el plano de imagen de la medida",
+        "depthDiff": "mano y pie a distinta distancia de la cámara",
+        "lateralOffset": "cámara en ángulo o mano al lado del cuerpo",
+        "cameraHeight": "cámara muy por encima o por debajo de la cadera",
+        "handNotBar": "se mide la mano, no la barra"
+      }
     }
   },
   "jump": {

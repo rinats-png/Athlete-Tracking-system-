@@ -5665,6 +5665,142 @@
       "fps": "Gjenkjenninger/s per {{s}} s",
       "proc": "Gjenkjenning (ms) per {{s}} s",
       "unavailable": "ikke tilgjengelig"
+    },
+    "guided": {
+      "title": "Veiledet testforløp",
+      "intro": "Fjorten trinn for godkjenning på {{device}}. For hvert trinn: les veiledningen, utfør den, noter resultatet. Appen registrerer selv målinger så langt nettleseren leverer dem.",
+      "progress": "{{touched}} av {{total}} behandlet · {{passed}} bestått · {{defect}} mangel",
+      "open": "åpen",
+      "stepOf": "Trinn {{no}} av {{total}}",
+      "forStep": "For trinn {{no}} i det veiledede forløpet: {{title}}",
+      "loading": "Øvelser lastes inn …",
+      "openCamera": "Åpne kamera",
+      "startReps": "Forbered gjennomløp ({{n}} repetisjoner)",
+      "auto": "Registrert automatisk",
+      "autoNone": "Ingenting registrert ennå.",
+      "runs": "Gjennomløp",
+      "facings": "Kameraer",
+      "reps": "Repetisjoner",
+      "repsValue": "gjenkjent {{detected}} · faktisk {{reference}}",
+      "exact": "Telt nøyaktig",
+      "exactValue": "{{exact}} av {{runs}}",
+      "losses": "Sporingstap (antall · varighet)",
+      "lastAborted": "Siste gjennomløp ble avbrutt.",
+      "note": "Notat",
+      "prev": "Tilbake",
+      "next": "Videre",
+      "exportHint": "JSON inneholder alle data fra testmodus inkludert forløpet; CSV én rad per trinn.",
+      "exportJson": "Forløp som JSON",
+      "exportCsv": "Forløp som CSV",
+      "reset": "Start forløpet på nytt",
+      "resetConfirm": "Slette alle resultater i forløpet? Gjennomløp beholdes.",
+      "verdict": {
+        "label": "Resultat",
+        "passed": "Bestått",
+        "defect": "Mangel",
+        "not_tested": "Ikke testet"
+      },
+      "cycles": {
+        "open": "Åpne kamera (syklus {{n}})",
+        "count": "Sykluser",
+        "countValue": "{{count}} av minst {{min}}",
+        "live": "Kameraet kjørte",
+        "liveValue": "{{live}} av {{count}}",
+        "heap": "JS-minne ved lukking (første / siste / høyeste)",
+        "mb": "{{v}} MB",
+        "reached": "Minimum nådd."
+      },
+      "bench": {
+        "hint": "Start testen i boksen «Kameraytelse» med «Mål»; måleverdiene vises her.",
+        "notInBuild": "ikke med i bygget"
+      },
+      "energy": {
+        "check": "Sjekk nettleserens tilbud",
+        "battery": "Batterigrensesnitt",
+        "pressure": "CPU-trykk (varme)",
+        "memory": "JS-minne",
+        "temperature": "Temperatur",
+        "available": "tilgjengelig",
+        "pressureValue": "{{n}} tilstander, høyeste: {{max}}",
+        "none": "Ingen måling overtatt ennå. Først en fri måling i boksen «Batteri og varme» eller et gjennomløp med «Registrer batteri og varme», sjekk deretter på nytt.",
+        "noTemp": "Nettleseren oppgir ingen temperatur. Skriv verdier fra adb (dumpsys battery, dumpsys thermalservice) i notatet."
+      },
+      "step": {
+        "camera_basic": {
+          "title": "Kameraets grunnfunksjon",
+          "how": "Åpne kameraet og tillat tilgang. Sjekk: bildet vises og går jevnt, oppstillingshjelpen reagerer, «Lukk kamera» stopper kameraet (kameraikonet i statuslinjen forsvinner)."
+        },
+        "camera_switch": {
+          "title": "Front- og bakkamera",
+          "how": "Åpne kameraet og bytt mellom front og bak med bytteknappen. Fullfør ett gjennomløp med frontkameraet og ett med bakkameraet; appen registrerer hvilket kamera som kjørte. Sjekk: speilvendt foran, ikke speilvendt bak."
+        },
+        "skeleton": {
+          "title": "Skjelettvisning",
+          "how": "Still deg helt i bildet og beveg deg langsomt. Sjekk: skjelettet ligger på kroppen, følger uten synlig forsinkelse, er riktig speilvendt og hopper ikke mellom venstre og høyre."
+        },
+        "squat": {
+          "title": "Knebøy",
+          "how": "Fra siden mot kameraet, hele kroppen i bildet. Utfør angitt antall, trykk «Sett ferdig» og skriv inn antallet som faktisk ble gjort. Ikke bruk −1/+1: avviket er resultatet."
+        },
+        "push_up": {
+          "title": "Armhevinger",
+          "how": "Fra siden, telefonen i gulvhøyde. Utfør angitt antall, trykk «Sett ferdig» og skriv inn antallet som faktisk ble gjort. Ikke bruk −1/+1."
+        },
+        "biceps_curl": {
+          "title": "Bicepscurl",
+          "how": "Fra siden, armen godt synlig. Utfør angitt antall, trykk «Sett ferdig» og skriv inn antallet som faktisk ble gjort. Ikke bruk −1/+1."
+        },
+        "lunge": {
+          "title": "Utfall",
+          "how": "Fra siden mot kameraet. Utfør angitt antall, trykk «Sett ferdig» og skriv inn antallet som faktisk ble gjort. Skriv i notatet hvordan det ble telt (per bein eller per par)."
+        },
+        "shoulder_press": {
+          "title": "Skulderpress",
+          "how": "Rett mot kameraet, armene helt i bildet. Utfør angitt antall, trykk «Sett ferdig» og skriv inn antallet som faktisk ble gjort. Ikke bruk −1/+1."
+        },
+        "bad_angle": {
+          "title": "Feil kameravinkler",
+          "how": "Still kameraet bevisst feil: for nær (hode eller føtter kuttet), sterkt ovenfra, sterkt nedenfra, liggende i stedet for stående. Ett gjennomløp per vinkel, vinkelen i notatet. Sjekk: oppstillingshjelpen melder det, det telles ikke feil."
+        },
+        "occlusion": {
+          "title": "Tildekking",
+          "how": "Dekk til kroppsdeler under tellingen: stol foran beina, arm bak kroppen, en annen person går gjennom bildet. Sjekk: ingen repetisjoner uten bevegelse, en melding vises."
+        },
+        "tracking_loss": {
+          "title": "Sporingstap",
+          "how": "Gå ut av bildet noen sekunder under tellingen og kom tilbake. Sjekk: tapet vises, og tellingen fortsetter riktig etterpå. Appen registrerer antall og varighet av tapene."
+        },
+        "open_close": {
+          "title": "Gjentatt åpning og lukking",
+          "how": "Åpne kameraet, vent til bildet står, lukk med «Lukk kamera» — minst 20 ganger. Appen teller syklusene og registrerer om kameraet kjørte hver gang. Sjekk: ingen heng, ikke svart bilde, telefonen blir ikke tregere."
+        },
+        "model_compare": {
+          "title": "Modellsammenligning lite / full / heavy",
+          "how": "Trykk «Mål» i boksen «Kameraytelse» og stå stille i bildet i ca. 20 s. lite og full måles med GPU og CPU. Modellen heavy er ikke med i bygget og vises som ikke tilgjengelig."
+        },
+        "energy": {
+          "title": "Strømforbruk og varme",
+          "how": "Bare ekte nettleserverdier. «Sjekk nettleserens tilbud» viser hva denne enheten leverer. Deretter en måling etter veiledningen (10 min kameratelling eller fem videoanalyser) og sjekk på nytt; den nyeste målingen overtas."
+        }
+      }
+    },
+    "features": {
+      "title": "Bevegelsestrekk",
+      "intro": "Snitt ± måleusikkerhet over repetisjonene i denne gjennomkjøringen. Merkede trekk vises ikke i vanlig visning eller bare med forbehold.",
+      "status": {
+        "verlaesslich": "pålitelig",
+        "eingeschraenkt": "begrenset pålitelig",
+        "nurPruefmodus": "bare testmodus – ingen pålitelig måleverdi"
+      },
+      "deviation": "Avvik på den kunstige figuren: høyst {{max}} %, ved 4 m {{at4}} % (kamera fra siden, {{from}}–{{to}} m; ikke prøvd på ekte opptak)",
+      "causes": "Årsaker: {{list}}",
+      "cause": {
+        "depthPlane": "føttene ikke i målingens bildeplan",
+        "depthDiff": "hånd og fot i ulik avstand fra kameraet",
+        "lateralOffset": "kameraet på skrå eller hånden ved siden av kroppen",
+        "cameraHeight": "kameraet godt over eller under hoftehøyde",
+        "handNotBar": "hånden måles, ikke stangen"
+      }
     }
   },
   "jump": {

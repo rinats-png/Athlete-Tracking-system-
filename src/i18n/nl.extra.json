@@ -5665,6 +5665,142 @@
       "fps": "Herkenningen/s per {{s}} s",
       "proc": "Herkenning (ms) per {{s}} s",
       "unavailable": "niet beschikbaar"
+    },
+    "guided": {
+      "title": "Begeleide testprocedure",
+      "intro": "Veertien stappen voor de acceptatietest op de {{device}}. Per stap: instructie lezen, uitvoeren, resultaat vastleggen. De app legt metingen zelf vast voor zover de browser ze levert.",
+      "progress": "{{touched}} van {{total}} bewerkt · {{passed}} geslaagd · {{defect}} gebrek",
+      "open": "open",
+      "stepOf": "Stap {{no}} van {{total}}",
+      "forStep": "Voor stap {{no}} van de begeleide procedure: {{title}}",
+      "loading": "Oefeningen worden geladen …",
+      "openCamera": "Camera openen",
+      "startReps": "Doorloop voorbereiden ({{n}} herhalingen)",
+      "auto": "Automatisch vastgelegd",
+      "autoNone": "Nog niets vastgelegd.",
+      "runs": "Doorlopen",
+      "facings": "Camera's",
+      "reps": "Herhalingen",
+      "repsValue": "herkend {{detected}} · werkelijk {{reference}}",
+      "exact": "Exact geteld",
+      "exactValue": "{{exact}} van {{runs}}",
+      "losses": "Trackingverlies (aantal · duur)",
+      "lastAborted": "Laatste doorloop afgebroken.",
+      "note": "Notitie",
+      "prev": "Terug",
+      "next": "Verder",
+      "exportHint": "JSON bevat alle testmodusgegevens inclusief procedure; CSV één regel per stap.",
+      "exportJson": "Procedure als JSON",
+      "exportCsv": "Procedure als CSV",
+      "reset": "Procedure opnieuw beginnen",
+      "resetConfirm": "Alle resultaten van de procedure verwijderen? Doorlopen blijven bewaard.",
+      "verdict": {
+        "label": "Resultaat",
+        "passed": "Geslaagd",
+        "defect": "Gebrek",
+        "not_tested": "Niet getest"
+      },
+      "cycles": {
+        "open": "Camera openen (cyclus {{n}})",
+        "count": "Cycli",
+        "countValue": "{{count}} van minstens {{min}}",
+        "live": "Camera liep",
+        "liveValue": "{{live}} van {{count}}",
+        "heap": "JS-geheugen bij sluiten (eerste / laatste / hoogste)",
+        "mb": "{{v}} MB",
+        "reached": "Minimum bereikt."
+      },
+      "bench": {
+        "hint": "Start de test in het vak ‘Cameraprestaties’ met ‘Meten’; de meetwaarden verschijnen hier.",
+        "notInBuild": "niet in de build opgenomen"
+      },
+      "energy": {
+        "check": "Aanbod van de browser controleren",
+        "battery": "Batterij-interface",
+        "pressure": "CPU-druk (warmte)",
+        "memory": "JS-geheugen",
+        "temperature": "Temperatuur",
+        "available": "beschikbaar",
+        "pressureValue": "{{n}} toestanden, hoogste: {{max}}",
+        "none": "Nog geen meting overgenomen. Eerst een vrije meting in het vak ‘Batterij en warmte’ of een doorloop met ‘Batterij en warmte vastleggen’, daarna opnieuw controleren.",
+        "noTemp": "De browser geeft geen temperatuur door. Waarden van adb (dumpsys battery, dumpsys thermalservice) graag in de notitie."
+      },
+      "step": {
+        "camera_basic": {
+          "title": "Basisfunctie camera",
+          "how": "Camera openen en toegang toestaan. Controleren: het beeld verschijnt en loopt vloeiend, de opstelhulp reageert, ‘Camera sluiten’ stopt de camera (camera-icoon in de statusbalk verdwijnt)."
+        },
+        "camera_switch": {
+          "title": "Voor- en achtercamera",
+          "how": "Camera openen en met de wisselknop tussen voor en achter wisselen. Eén doorloop met de voorcamera en één met de achtercamera afronden; de app legt vast welke camera liep. Controleren: gespiegeld voor, niet gespiegeld achter."
+        },
+        "skeleton": {
+          "title": "Skeletweergave",
+          "how": "Volledig in beeld gaan staan en langzaam bewegen. Controleren: het skelet ligt op het lichaam, volgt zonder zichtbare vertraging, is juist gespiegeld en springt niet tussen links en rechts."
+        },
+        "squat": {
+          "title": "Squats",
+          "how": "Zijdelings naar de camera, hele lichaam in beeld. Het voorgeschreven aantal uitvoeren, op ‘Set klaar’ tikken en het werkelijk gedane aantal invullen. −1/+1 niet gebruiken: de afwijking is het resultaat."
+        },
+        "push_up": {
+          "title": "Opdrukken",
+          "how": "Zijdelings naar de camera, telefoon op vloerhoogte. Het voorgeschreven aantal uitvoeren, op ‘Set klaar’ tikken en het werkelijk gedane aantal invullen. −1/+1 niet gebruiken."
+        },
+        "biceps_curl": {
+          "title": "Bicepscurls",
+          "how": "Zijdelings naar de camera, arm goed zichtbaar. Het voorgeschreven aantal uitvoeren, op ‘Set klaar’ tikken en het werkelijk gedane aantal invullen. −1/+1 niet gebruiken."
+        },
+        "lunge": {
+          "title": "Uitvalspassen",
+          "how": "Zijdelings naar de camera. Het voorgeschreven aantal uitvoeren, op ‘Set klaar’ tikken en het werkelijk gedane aantal invullen. In de notitie hoe geteld is (per been of per paar)."
+        },
+        "shoulder_press": {
+          "title": "Schouderdrukken",
+          "how": "Frontaal naar de camera, armen volledig in beeld. Het voorgeschreven aantal uitvoeren, op ‘Set klaar’ tikken en het werkelijk gedane aantal invullen. −1/+1 niet gebruiken."
+        },
+        "bad_angle": {
+          "title": "Verkeerde cameraperspectieven",
+          "how": "De camera bewust verkeerd opstellen: te dichtbij (hoofd of voeten afgesneden), sterk van boven, sterk van onder, liggend in plaats van staand. Per perspectief één doorloop, perspectief in de notitie. Controleren: de opstelhulp meldt het, er wordt niet verkeerd geteld."
+        },
+        "occlusion": {
+          "title": "Bedekkingen",
+          "how": "Tijdens het tellen lichaamsdelen bedekken: stoel voor de benen, arm achter het lichaam, een tweede persoon loopt door het beeld. Controleren: geen herhalingen zonder beweging, er verschijnt een melding."
+        },
+        "tracking_loss": {
+          "title": "Trackingverlies",
+          "how": "Tijdens het tellen enkele seconden uit beeld gaan en terugkomen. Controleren: het verlies wordt getoond en het tellen gaat daarna juist verder. De app legt aantal en duur van de verliezen vast."
+        },
+        "open_close": {
+          "title": "Herhaald openen en sluiten",
+          "how": "Camera openen, wachten tot het beeld staat, sluiten met ‘Camera sluiten’ — minstens 20 keer. De app telt de cycli en legt vast of de camera elke keer liep. Controleren: niet vastlopen, geen zwart beeld, de telefoon wordt niet trager."
+        },
+        "model_compare": {
+          "title": "Modelvergelijking lite / full / heavy",
+          "how": "In het vak ‘Cameraprestaties’ op ‘Meten’ tikken en ongeveer 20 s stil in beeld staan. Gemeten worden lite en full met GPU en CPU. Het model heavy zit niet in de build en staat als niet beschikbaar."
+        },
+        "energy": {
+          "title": "Stroomverbruik en warmte",
+          "how": "Alleen echte browserwaarden. ‘Aanbod van de browser controleren’ toont wat dit toestel levert. Daarna een meting volgens de handleiding (10 min cameratelling of vijf videoanalyses) en opnieuw controleren; de recentste meting wordt overgenomen."
+        }
+      }
+    },
+    "features": {
+      "title": "Bewegingskenmerken",
+      "intro": "Gemiddelde ± meetonzekerheid over de herhalingen van deze doorloop. Gemarkeerde kenmerken zie je in de normale weergave niet of alleen met voorbehoud.",
+      "status": {
+        "verlaesslich": "betrouwbaar",
+        "eingeschraenkt": "beperkt betrouwbaar",
+        "nurPruefmodus": "alleen testmodus – geen betrouwbare meetwaarde"
+      },
+      "deviation": "Afwijking bij de kunstmatige figuur: hoogstens {{max}} %, op 4 m {{at4}} % (camera van opzij, {{from}}–{{to}} m; niet getoetst aan echte opnamen)",
+      "causes": "Oorzaken: {{list}}",
+      "cause": {
+        "depthPlane": "voeten niet in het beeldvlak van de meting",
+        "depthDiff": "hand en voet op verschillende afstand van de camera",
+        "lateralOffset": "camera schuin of hand naast het lichaam",
+        "cameraHeight": "camera duidelijk boven of onder heuphoogte",
+        "handNotBar": "de hand wordt gemeten, niet de stang"
+      }
     }
   },
   "jump": {

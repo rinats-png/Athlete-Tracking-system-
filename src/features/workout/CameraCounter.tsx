@@ -7,7 +7,7 @@ import { newId } from '@/lib/store/localStore'
 import { isDegreeMeasure, type BodyPoint, type CameraExercise } from '@/data/cameraExercises'
 import { planMode } from '@/domain/planMode'
 import { lossLine, setStrain } from '@/domain/feedback'
-import { collectNewReps, FEATURE_FAMILIES, pushBiomechFrame, setObservations, startBiomech, type BiomechState, type RepFeatures } from '@/domain/biomech'
+import { collectNewReps, FEATURE_FAMILIES, pushBiomechFrame, repFeaturesFor, setObservations, startBiomech, type BiomechState, type RepFeatures } from '@/domain/biomech'
 import { useCalibrations } from './useCalibrations'
 import { loadPoseDetector, type PoseDetector, type PoseModel, type WorldPoint } from '@/lib/pose'
 import { readTrackInfo } from '@/lib/camera/device'
@@ -501,11 +501,16 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
     // Was noch im Glättungsfenster steckt, zählt mit.
     const done = finishCounter(counter.current)
     // Wiederholungen aus dem Glättungsfenster bekommen ihre Merkmale noch; am Satzende Beobachtungen gegen den Satzbeginn.
+    // Gespeichert wird jedes Merkmal; gezeigt (Hinweise, Beobachtungen) in der
+    // Nutzeransicht nur, was die Domänenregel freigibt (R12.19i, `featureStatus`).
+    // Mit `telemetry` läuft der Zähler im Prüfmodus und zeigt alles.
     let feats: RepFeatures[] = repFeatures.current
+    let shown: RepFeatures[] = []
     let observations: ReturnType<typeof setObservations> = []
     try {
       if (bio.current) feats = [...feats, ...collectNewReps(bio.current, done.reps.reps).features]
-      observations = feats.length ? setObservations(feats, 'setStart') : []
+      shown = repFeaturesFor(feats, rule.id, telemetryRef.current ? 'pruefmodus' : 'nutzer')
+      observations = shown.length ? setObservations(shown, 'setStart') : []
     } catch {
       observations = []
     }
@@ -525,7 +530,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
     const view = comparableView(motion?.qual?.view)
     const past = pastMotion && motion?.model ? toPastSets(pastMotion, rule.id, { model: motion.model }) : null
     const history = past ? { past, date: motion?.at ?? new Date().toISOString(), unit: isDegreeMeasure(rule.count) ? ('deg' as const) : ('percent' as const), ...(view ? { view } : {}) } : undefined
-    const s = stage === 'counting' ? setSummaryFor(done, cameraVelocityLoss(done), mode, criteria, history, feats.length ? { repFeatures: feats, observations, families: FEATURE_FAMILIES } : undefined) : null
+    const s = stage === 'counting' ? setSummaryFor(done, cameraVelocityLoss(done), mode, criteria, history, shown.length ? { repFeatures: shown, observations, families: FEATURE_FAMILIES } : undefined) : null
     if (s) {
       setSummary({ s, n, motion })
       setStage('summary')

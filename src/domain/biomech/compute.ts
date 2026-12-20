@@ -8,7 +8,7 @@
  * Rein: kein React, kein DOM.
  */
 import type { Rep } from '@/domain/repCounter'
-import { jointAngle2, type Vec2 } from '@/domain/skeleton'
+import { jointAngle2, quantile, type Vec2 } from '@/domain/skeleton'
 import {
   hipLateral,
   inclination,
@@ -287,11 +287,37 @@ export function depth(ctx: RepContext): ComputeResult {
   return [{ value: e.value, u: combine(e.uNoise, e.uRate), uView: 0, quality: pointsQuality(ctx.frames, ['hip', 'knee'], [side]), side }]
 }
 
-/** Waagerechter Weg eines Punkts (max − min) in Rumpflängen, kameranahe Seite. */
-export function horizontalPath(ctx: RepContext, name: BioPoint): ComputeResult {
+/**
+ * Bezugsebene der kameranahen Seite (R12.19i): Rumpflänge aus Schulter und
+ * Hüfte DIESER Seite (0,9-Quantil der Bilder) statt aus den Mittelpunkten.
+ *
+ * Lagen aus Punkten der kameranahen Seite (Hand, Fuß) liegen um die halbe
+ * Schulter- bzw. Beckenbreite näher an der Kamera als die Körpermitte und
+ * erscheinen darum um d / (d − z) vergrößert (bei 4 m und 0,1–0,19 m rund
+ * 2,5–5 %). Die Rumpflinie derselben Seite liegt in derselben Tiefe wie
+ * Schulter und Hüfte, also zwischen Hand- und Fußebene; als Maßstab hebt sie
+ * die gemeinsame Vergrößerung auf. Ohne Perspektive (parallele Kamera, reine
+ * Seitenansicht) ist sie so lang wie die Rumpflinie der Mitte.
+ * Annahme: Hand und Fuß liegen etwa in der Tiefe von Schulter und Hüfte
+ * (Langhantel, Griff außerhalb der Beine). Restfehler: docs/r12/biomechanik.md § 8.
+ */
+export function nearSideScale(ctx: RepContext, side: BodySide): number | null {
+  const ls: number[] = []
+  for (const f of ctx.frames) {
+    const sh = pt(f, 'shoulder', side)
+    const h = pt(f, 'hip', side)
+    if (sh && h) ls.push(Math.hypot(sh.x - h.x, sh.y - h.y))
+  }
+  if (ls.length < Math.max(3, ctx.frames.length / 2)) return ctx.scale
+  const v = quantile(ls, 0.9)
+  return v > 0 ? v : ctx.scale
+}
+
+/** Waagerechter Weg eines Punkts (max − min) in Rumpflängen, kameranahe Seite. `near`: Maßstab der kameranahen Seite. */
+export function horizontalPath(ctx: RepContext, name: BioPoint, near = false): ComputeResult {
   if (!ctx.scale) return 'other'
-  const scale = ctx.scale
   const side = nearSide(ctx.frames, [name])
+  const scale = (near ? nearSideScale(ctx, side) : ctx.scale) as number
   const s = seriesOf(ctx.frames, (f) => {
     const p = pt(f, name, side)
     return p ? p.x / scale : null
@@ -314,8 +340,9 @@ function midFoot(s: BiomechSample, side: BodySide): P | Vec2 | null {
 /** Größter waagerechter Abstand Hand ↔ Mittelfuß in Rumpflängen (Hantel ↔ Körper, soweit erkennbar). */
 export function handFootMax(ctx: RepContext): ComputeResult {
   if (!ctx.scale) return 'other'
-  const scale = ctx.scale
   const side = nearSide(ctx.frames, ['wrist', 'ankle'])
+  // Bezugsebene der kameranahen Seite (R12.19i, s. `nearSideScale`).
+  const scale = nearSideScale(ctx, side) as number
   const s = seriesOf(ctx.frames, (f) => {
     const w = pt(f, 'wrist', side)
     const m = midFoot(f, side)

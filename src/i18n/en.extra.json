@@ -5665,6 +5665,142 @@
       "fps": "Detections/s per {{s}} s",
       "proc": "Detection (ms) per {{s}} s",
       "unavailable": "not available"
+    },
+    "guided": {
+      "title": "Guided test procedure",
+      "intro": "Fourteen steps for acceptance testing on the {{device}}. For each step: read the instructions, carry them out, record the result. The app captures measurements itself wherever the browser provides them.",
+      "progress": "{{touched}} of {{total}} worked on · {{passed}} passed · {{defect}} defect",
+      "open": "open",
+      "stepOf": "Step {{no}} of {{total}}",
+      "forStep": "For step {{no}} of the guided procedure: {{title}}",
+      "loading": "Loading exercises …",
+      "openCamera": "Open camera",
+      "startReps": "Prepare run ({{n}} reps)",
+      "auto": "Captured automatically",
+      "autoNone": "Nothing captured yet.",
+      "runs": "Runs",
+      "facings": "Cameras",
+      "reps": "Repetitions",
+      "repsValue": "detected {{detected}} · actual {{reference}}",
+      "exact": "Counted exactly",
+      "exactValue": "{{exact}} of {{runs}}",
+      "losses": "Tracking losses (count · duration)",
+      "lastAborted": "Last run was aborted.",
+      "note": "Note",
+      "prev": "Back",
+      "next": "Next",
+      "exportHint": "JSON contains all test mode data including the procedure; CSV has one row per step.",
+      "exportJson": "Procedure as JSON",
+      "exportCsv": "Procedure as CSV",
+      "reset": "Restart procedure",
+      "resetConfirm": "Delete all results of the procedure? Runs are kept.",
+      "verdict": {
+        "label": "Result",
+        "passed": "Passed",
+        "defect": "Defect",
+        "not_tested": "Not tested"
+      },
+      "cycles": {
+        "open": "Open camera (cycle {{n}})",
+        "count": "Cycles",
+        "countValue": "{{count}} of at least {{min}}",
+        "live": "Camera ran",
+        "liveValue": "{{live}} of {{count}}",
+        "heap": "JS memory on close (first / last / highest)",
+        "mb": "{{v}} MB",
+        "reached": "Minimum reached."
+      },
+      "bench": {
+        "hint": "Start the test in the “Camera performance” box with “Measure”; the results appear here.",
+        "notInBuild": "not included in the build"
+      },
+      "energy": {
+        "check": "Check what the browser offers",
+        "battery": "Battery interface",
+        "pressure": "CPU pressure (heat)",
+        "memory": "JS memory",
+        "temperature": "Temperature",
+        "available": "available",
+        "pressureValue": "{{n}} states, highest: {{max}}",
+        "none": "No measurement linked yet. First do a free measurement in the “Battery and heat” box or a run with “Record battery and heat”, then check again.",
+        "noTemp": "The browser does not expose a temperature. Please put adb values (dumpsys battery, dumpsys thermalservice) in the note."
+      },
+      "step": {
+        "camera_basic": {
+          "title": "Camera basics",
+          "how": "Open the camera and allow access. Check: the image appears and runs smoothly, the setup guide reacts, “Close camera” stops the camera (camera icon in the status bar disappears)."
+        },
+        "camera_switch": {
+          "title": "Front and rear camera",
+          "how": "Open the camera and switch between front and rear with the switch button. Finish one run with the front camera and one with the rear camera; the app records which camera ran. Check: mirrored in front, not mirrored at the rear."
+        },
+        "skeleton": {
+          "title": "Skeleton overlay",
+          "how": "Stand fully in frame and move slowly. Check: the skeleton sits on the body, follows without visible delay, is mirrored correctly and does not jump between left and right."
+        },
+        "squat": {
+          "title": "Squats",
+          "how": "Side-on to the camera, whole body in frame. Do the target reps, tap “Set done” and enter the number actually done. Do not use −1/+1: the difference is the result."
+        },
+        "push_up": {
+          "title": "Push-ups",
+          "how": "Side-on to the camera, phone at floor level. Do the target reps, tap “Set done” and enter the number actually done. Do not use −1/+1."
+        },
+        "biceps_curl": {
+          "title": "Biceps curls",
+          "how": "Side-on to the camera, arm clearly visible. Do the target reps, tap “Set done” and enter the number actually done. Do not use −1/+1."
+        },
+        "lunge": {
+          "title": "Lunges",
+          "how": "Side-on to the camera. Do the target reps, tap “Set done” and enter the number actually done. Note how you counted (per leg or per pair)."
+        },
+        "shoulder_press": {
+          "title": "Shoulder press",
+          "how": "Facing the camera, arms fully in frame. Do the target reps, tap “Set done” and enter the number actually done. Do not use −1/+1."
+        },
+        "bad_angle": {
+          "title": "Wrong camera angles",
+          "how": "Set up the camera wrongly on purpose: too close (head or feet cut off), steeply from above, steeply from below, landscape instead of portrait. One run per angle, angle in the note. Check: the setup guide reports it, nothing is miscounted."
+        },
+        "occlusion": {
+          "title": "Occlusions",
+          "how": "While counting, cover body parts: chair in front of the legs, arm behind the body, a second person walks through the frame. Check: no reps without movement, a hint appears."
+        },
+        "tracking_loss": {
+          "title": "Tracking loss",
+          "how": "While counting, step out of frame for a few seconds and come back. Check: the loss is shown and counting resumes correctly. The app records the number and duration of losses."
+        },
+        "open_close": {
+          "title": "Repeated opening and closing",
+          "how": "Open the camera, wait until the image is stable, close with “Close camera” — at least 20 times. The app counts the cycles and records whether the camera ran each time. Check: no hang, no black image, the phone does not get slower."
+        },
+        "model_compare": {
+          "title": "Model comparison lite / full / heavy",
+          "how": "In the “Camera performance” box tap “Measure” and stand still in frame for about 20 s. lite and full are measured with GPU and CPU. The heavy model is not included in the build and is shown as not available."
+        },
+        "energy": {
+          "title": "Power draw and heat",
+          "how": "Real browser values only. “Check what the browser offers” shows what this device provides. Then do a measurement as described in the guide (10 min camera counting or five video analyses) and check again; the latest measurement is taken over."
+        }
+      }
+    },
+    "features": {
+      "title": "Movement features",
+      "intro": "Mean ± measurement uncertainty across the reps of this run. Marked features are hidden in the normal view or shown only with a caveat.",
+      "status": {
+        "verlaesslich": "reliable",
+        "eingeschraenkt": "reliable with limits",
+        "nurPruefmodus": "test mode only – not a reliable measurement"
+      },
+      "deviation": "Deviation on the synthetic figure: up to {{max}} %, at 4 m {{at4}} % (side camera, {{from}}–{{to}} m; not checked on real recordings)",
+      "causes": "Causes: {{list}}",
+      "cause": {
+        "depthPlane": "feet not in the measuring image plane",
+        "depthDiff": "hand and foot at different distances from the camera",
+        "lateralOffset": "camera at an angle or hand beside the body",
+        "cameraHeight": "camera well above or below hip height",
+        "handNotBar": "the hand is measured, not the bar"
+      }
     }
   },
   "jump": {
