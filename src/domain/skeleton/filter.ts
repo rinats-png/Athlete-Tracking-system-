@@ -23,8 +23,17 @@
  * und nicht an echten Aufnahmen geprüft (Entwicklungsstufe 3).
  *
  * KAUSAL: Der Filter sieht nur Vergangenes — für die Live-Anzeige und
- * Live-Rückmeldung. Für die Auswertung eines ganzen Satzes/Videos ist die
- * zweiseitige Glättung (`domain/smoothing.ts`) ohne Verzögerung besser.
+ * Live-Rückmeldung. Er halbiert das Zittern in Ruhe, verzögert aber in
+ * schneller Bewegung (künstlich: Fehler an Hand und Fuß bis rund das
+ * Doppelte des ungefilterten Rauschens). Für MESSWERTE (Winkelverläufe,
+ * Umkehrpunkte) darum die ungefilterten, geprüften Lagen (`measured` im
+ * Tracker) und die zweiseitige Glättung (`domain/smoothing.ts`) nehmen.
+ *
+ * DOPPELT GLÄTTEN VERMEIDEN: Ob der Pose Landmarker im VIDEO-Modus intern
+ * schon glättet, ist hier nicht geprüft (MediaPipe enthält eine
+ * Landmarken-Glättung; ob und wie sie in tasks-vision 1.1.0 wirkt, ist am
+ * Gerät zu messen, s. docs/r12/kamera-architektur.md). Darum ist die
+ * Glättung im Tracker abschaltbar (`smooth`).
  *
  * Rein: kein React, kein DOM, keine Uhr.
  */
@@ -78,14 +87,20 @@ export const FILTER_CLASS_OF: readonly FilterClass[] = LANDMARK_NAMES.map((n, i)
 })
 
 /**
- * Vorgaben je Klasse (Erkennungsparameter, synthetisch abgestimmt, s. Kopf).
- * Einheiten: Hz bzw. 1/(Rumpflänge/s).
+ * Vorgaben je Klasse (Erkennungsparameter). Abgestimmt an künstlichen
+ * Signalen (`tests/skeletonFilter.spec.ts`, Annahme: Rauschen σ = 0,03
+ * Rumpflängen, 30 Bilder/s): je Klasse die Einstellung mit dem kleinsten
+ * Fehler in einer typischen Bewegung der Klasse unter der Nebenbedingung,
+ * dass das Zittern in Ruhe höchstens halb so groß bleibt wie das angenommene σ.
+ * Ergebnis: Rumpf und Kopf ruhig (f_min 1 Hz, β 5, Ableitung 1 Hz),
+ * Gliedmaßen schneller nachgeführt (f_min 0,5 Hz, β 3, Ableitung 4 Hz).
+ * Einheiten: Hz bzw. 1/(Rumpflänge/s). Kein Messwert über Menschen.
  */
 export const DEFAULT_FILTER: Record<FilterClass, OneEuroParams> = {
-  head: { minCutoffHz: 1.5, beta: 0.5, dCutoffHz: 1 },
-  torso: { minCutoffHz: 1.2, beta: 0.5, dCutoffHz: 1 },
-  limb: { minCutoffHz: 1.5, beta: 1, dCutoffHz: 1 },
-  distal: { minCutoffHz: 1.8, beta: 1.5, dCutoffHz: 1 },
+  head: { minCutoffHz: 1, beta: 5, dCutoffHz: 1 },
+  torso: { minCutoffHz: 1, beta: 5, dCutoffHz: 1 },
+  limb: { minCutoffHz: 0.5, beta: 3, dCutoffHz: 4 },
+  distal: { minCutoffHz: 0.5, beta: 3, dCutoffHz: 4 },
 }
 
 /** Filterzustand eines Punkts: je Koordinate einer (z nur, wenn geliefert). */

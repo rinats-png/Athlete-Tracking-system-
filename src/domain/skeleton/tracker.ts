@@ -67,8 +67,16 @@ export type TrackerEvent =
   | { kind: 'staleFrame' }
 
 export interface TrackedFrame extends SkeletonFrame {
+  /** Geglättet (One-Euro) und gehalten: für Anzeige und Live-Rückmeldung. */
   image: readonly (TrackedPoint | null)[]
   world: readonly (TrackedWorldPoint | null)[] | null
+  /**
+   * Für Messwerte: dieselben Punkte seitenkorrigiert und geprüft, aber
+   * UNGEGLÄTTET und nicht gehalten (verworfen/fehlend = null). Ein
+   * nachgelagertes Modul glättet zweiseitig selbst (`domain/smoothing.ts`).
+   */
+  measured: readonly (ImagePoint | null)[]
+  measuredWorld: readonly (WorldPoint | null)[] | null
   /** Je Punkt: was in diesem Bild geschah. */
   status: readonly PointStatus[]
   tracking: TrackingState
@@ -236,7 +244,7 @@ export function stepTracker(state: TrackerState, t: number, frame: SkeletonFrame
     const last = state.lastOutput
     const out: TrackedFrame = last
       ? { ...last, events: [{ kind: 'staleFrame' }] }
-      : { t, aspect: frame?.aspect ?? 1, image: new Array(LANDMARK_COUNT).fill(null), world: null, depthEstimated: true, status: new Array(LANDMARK_COUNT).fill('missing'), tracking: state.tracking, identity: state.identity, sides: 'unknown', scale: null, events: [{ kind: 'staleFrame' }] }
+      : { t, aspect: frame?.aspect ?? 1, image: new Array(LANDMARK_COUNT).fill(null), world: null, measured: new Array(LANDMARK_COUNT).fill(null), measuredWorld: null, depthEstimated: true, status: new Array(LANDMARK_COUNT).fill('missing'), tracking: state.tracking, identity: state.identity, sides: 'unknown', scale: null, events: [{ kind: 'staleFrame' }] }
     return { state, frame: out }
   }
 
@@ -323,6 +331,8 @@ export function stepTracker(state: TrackerState, t: number, frame: SkeletonFrame
   const status: PointStatus[] = []
   const image: (TrackedPoint | null)[] = []
   const world: (TrackedWorldPoint | null)[] = []
+  const measured: (ImagePoint | null)[] = []
+  const measuredWorld: (WorldPoint | null)[] = []
   const points: PointTrack[] = s.points.map((pt, i) => {
     const p = f?.image[i] ?? null
     const ok = isUsable(p, q)
@@ -337,7 +347,9 @@ export function stepTracker(state: TrackerState, t: number, frame: SkeletonFrame
       next = { ...next, last: { p: iso, t }, before: fresh ? null : pt.last, filter: filtered.filter, out }
       status.push('measured')
       image.push(out)
+      measured.push(p)
     } else {
+      measured.push(null)
       const holding = pt.out != null && pt.last != null && t - pt.last.t <= P.holdS
       status.push(ok ? 'rejected' : holding ? 'held' : 'missing')
       image.push(holding ? { ...(pt.out as TrackedPoint), status: 'held' } : null)
@@ -351,7 +363,9 @@ export function stepTracker(state: TrackerState, t: number, frame: SkeletonFrame
       const wo: TrackedWorldPoint = { x: filtered.value.x, y: filtered.value.y, z: filtered.value.z ?? w.z, visibility: w.visibility, presence: w.presence, status: 'measured' }
       next = { ...next, worldFilter: filtered.filter, worldOut: wo, worldT: t }
       world.push(wo)
+      measuredWorld.push(w)
     } else {
+      measuredWorld.push(null)
       const holding = next.worldOut != null && next.worldT != null && t - next.worldT <= P.holdS
       world.push(holding ? { ...(next.worldOut as TrackedWorldPoint), status: 'held' } : null)
       if (!holding) next = { ...next, worldOut: null }
@@ -423,6 +437,8 @@ export function stepTracker(state: TrackerState, t: number, frame: SkeletonFrame
     aspect,
     image,
     world: world.some((w) => w != null) ? world : null,
+    measured,
+    measuredWorld: measuredWorld.some((w) => w != null) ? measuredWorld : null,
     depthEstimated: true,
     status,
     tracking: s.tracking,
