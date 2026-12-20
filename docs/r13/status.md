@@ -39,5 +39,7 @@ Auftrag: [auftrag-r13-20.md](auftrag-r13-20.md).
 | R13.20-V | Gemeinsamer Prüfsatz Mehrfachsätze und Negativbeispiele, Kennzahlen je Ereignis, Basislauf aktuell und vor R12.19 | läuft (Basis e0e4927) |
 | R13.20-H | Modellvergleich mit Rechteprüfung, hybride Architekturen A–F, Lenovo-Skripte | läuft (Basis e0e4927) |
 | R13.20-D | Dashboard: Vergleich aller Verfahren | wartet auf K, V, H |
+| R13.21-C | Unabhängige Ablation: Anteil der Konfidenzverarbeitung an RTMPose 106 → 120 (Kreuztausch Positionen × Sichtbarkeit, Schwellenkurve, LOSO, Gegenprobe Negative) | läuft (Basis e74206e) |
+| R13.21-R | Rechte ViTPose+ Small, LiteHRNet, MoveNet u. a. (Code, Gewichte, Trainingsdaten, kommerziell, lokal/Browser); kommerzielle SDKs und Alternativen | läuft (Basis e74206e) |
 
 Rechenlast: Posenläufe nur über `flock /home/user/kydon-daten/_rechenlauf.lock`.
