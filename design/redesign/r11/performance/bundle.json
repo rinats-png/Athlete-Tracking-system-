@@ -1,0 +1,134 @@
+{
+  "vorher": {
+    "jsDateien": 380,
+    "jsGesamt": {
+      "rawKb": 9893,
+      "gzKb": 3262
+    },
+    "cssGesamt": {
+      "rawKb": 130,
+      "gzKb": 25
+    },
+    "einstieg": {
+      "datei": "index-CNa8myLb.js",
+      "rawKb": 1252,
+      "gzKb": 375
+    },
+    "startpaket": {
+      "dateien": [
+        "index-CNa8myLb.js",
+        "index-C3ox4tfG.css"
+      ],
+      "rawKb": 1382,
+      "gzKb": 400
+    },
+    "groesste": [
+      {
+        "datei": "index-CNa8myLb.js",
+        "rawKb": 1252,
+        "gzKb": 375
+      },
+      {
+        "datei": "fr-CopQKjrV.js",
+        "rawKb": 287,
+        "gzKb": 91
+      },
+      {
+        "datei": "es-CyiIgO6h.js",
+        "rawKb": 284,
+        "gzKb": 90
+      },
+      {
+        "datei": "nl-Dw7XqB0l.js",
+        "rawKb": 271,
+        "gzKb": 87
+      },
+      {
+        "datei": "sv-DqKlawcd.js",
+        "rawKb": 266,
+        "gzKb": 88
+      },
+      {
+        "datei": "da-XNZEN3V6.js",
+        "rawKb": 265,
+        "gzKb": 87
+      },
+      {
+        "datei": "nb-57_uvlF0.js",
+        "rawKb": 262,
+        "gzKb": 87
+      },
+      {
+        "datei": "fr.extra-DmoBftKQ.js",
+        "rawKb": 241,
+        "gzKb": 83
+      }
+    ]
+  },
+  "nachher": {
+    "jsDateien": 380,
+    "jsGesamt": {
+      "rawKb": 9896,
+      "gzKb": 3263
+    },
+    "cssGesamt": {
+      "rawKb": 130,
+      "gzKb": 25
+    },
+    "einstieg": {
+      "datei": "index-oI2LjAGA.js",
+      "rawKb": 1253,
+      "gzKb": 376
+    },
+    "startpaket": {
+      "dateien": [
+        "index-oI2LjAGA.js",
+        "index-C3ox4tfG.css"
+      ],
+      "rawKb": 1383,
+      "gzKb": 400
+    },
+    "groesste": [
+      {
+        "datei": "index-oI2LjAGA.js",
+        "rawKb": 1253,
+        "gzKb": 376
+      },
+      {
+        "datei": "fr-CopQKjrV.js",
+        "rawKb": 287,
+        "gzKb": 91
+      },
+      {
+        "datei": "es-CyiIgO6h.js",
+        "rawKb": 284,
+        "gzKb": 90
+      },
+      {
+        "datei": "nl-Dw7XqB0l.js",
+        "rawKb": 271,
+        "gzKb": 87
+      },
+      {
+        "datei": "sv-DqKlawcd.js",
+        "rawKb": 266,
+        "gzKb": 88
+      },
+      {
+        "datei": "da-XNZEN3V6.js",
+        "rawKb": 265,
+        "gzKb": 87
+      },
+      {
+        "datei": "nb-57_uvlF0.js",
+        "rawKb": 262,
+        "gzKb": 87
+      },
+      {
+        "datei": "fr.extra-DmoBftKQ.js",
+        "rawKb": 241,
+        "gzKb": 83
+      }
+    ]
+  }
+}
