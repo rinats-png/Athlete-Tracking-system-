@@ -61,6 +61,7 @@ Stand und Belege: `docs/redesign.md` (Aufgaben R0–R10, Abschnitte «Abnahme»,
 | R12.12 Sprung: Flugzeit ab 3 px Rauschen systematisch verschoben (`kinkFit`) | technisch offen, in R12 weiter |
 | R12.10 Lauf: echte Videos (Stufe 4), Referenzdaten BioCV/Fukuchi (Stufe 5), Mindestzahl Doppelschritte für Winkel (3 statt der empfohlenen 7, Dingenen 2018), Rechenzeit des Bandes auf dem Telefon | Aufnahmen über den Prüfmodus; Datensätze nach D1–D5; fachliche Entscheidung |
 | R12.11 Hantel: echte Aufnahmen (Stufe 4), Vergleich mit Linearwegaufnehmer (Stufe 5), danach fachliche Prüfung mit Name und Datum; IWF-Scheibendurchmesser nur aus Auszug belegt | Gerät, Personen, fachliche Prüfung |
+| R12.8 Feedback: Belastungsklassen (schwer/normal je Übungsart) und Gestaltungsparameter (Bestätigung 2, Abstand 8 s, höchstens 2 Hinweise im Satz, Ruhezeit 20 s) erproben; `ipf_squat_depth` fachlich prüfen; Satzzusammenfassung in die Pause verlegen (Pausenuhr ab Satzende) | Trainingsfachperson, Erprobung mit Athleten; Produktentscheidung zur Pause |
 
 ## Wartet auf dich
 

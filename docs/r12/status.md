@@ -17,7 +17,7 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 | R12.4 | Skelett- und Gelenkerkennung | 1 | Stufe 3 erledigt (`src/domain/skeleton`, 83 Fälle); Anbindung an pose.ts bei R12.5 | `kamera-architektur.md` |
 | R12.5 + R12.17 | Kameramodus, Echtgeräte-Prüfmodus | 1 | gestartet | `kamera-architektur.md`, `echtgeraete-pruefmodus.md` |
 | R12.6 + R12.7 | Biomechanik, Kalibrierung | 2 | gestartet (Basis ba17d74) | `biomechanik.md`, `kalibrierung.md` |
-| R12.8 | Technikfeedback | 2 | gestartet (Basis ba17d74) | `technikfeedback.md` |
+| R12.8 | Technikfeedback | 2 | erledigt: Engine Stufe 3, Überlagerung und Satzzusammenfassung Stufe 2; Verdrahtung mit R12.6/R12.9 offen | `technikfeedback.md` |
 | R12.9 | Bewegungsdaten | 2 | gestartet (Basis ba17d74); Schema v49, nimmt Sprung und Kalibrierung mit | `bewegungsdaten.md` |
 | R12.10 | Laufanalyse | 1 | Stufe 3 erledigt: Zeitbasis, Perspektive, Winkel, Seiten, Ermüdung, Band aus 24 Läufen; A01 bleibt 4 | `laufanalyse.md` |
 | R12.11 | Hantelanalyse, VBT | 1 | Stufe 3 erledigt: keine interpolierten m/s, Scheibenwahl, Verwechslungsschutz, Prüfstand; A02 bleibt 4 | `hantelanalyse.md` |
@@ -168,3 +168,18 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 
   Diese Befunde gehen als R12.2b an die Bewegungsmodelle zurück. R12.2b führt R12.3 mit zusammen und rechnet die
   Matrix neu.
+- R12.8 zusammengeführt (f6583e1). Die Feedback-Engine (`src/domain/feedback`, rein) arbeitet mit einem Hinweiskatalog
+  in drei Arten:
+  - Aufnahme: Licht, Ansicht, Sichtbarkeit.
+  - Beobachtung gegen Satzbeginn oder frühere Einheit: Umfang, Tempo, Seiten.
+  - Technikurteil: nur aus einem Kriterium mit Quelle, sonst nur in der Vorschau.
+
+  Die Planung ist deterministisch und berücksichtigt Mindestqualität, die Bedingung «über dem Messfehler», die
+  Bestätigung über mehrere Wiederholungen, Ruhezeit, Konfliktgruppen und Stille bei schweren Übungen. In der Kamera
+  gibt es eine Überlagerung (Gelenke nach Erkennungsqualität, Bewegungsspur, Winkel nur auf Wunsch) und eine
+  Satzzusammenfassung. Ton und Sprache sind von Haus aus aus. Gefunden und behoben: «langsamer» kam schon, wenn nur
+  der Umfang kleiner wurde. Offen:
+  - Merkmale aus R12.6 und frühere Sätze aus R12.9 anschließen (Koordinator).
+  - Das Gewicht kommt nicht im Zähler an.
+  - Die Pausenuhr startet erst mit «Übernehmen».
+  - Die Kriterienansage der Tiefe läuft noch an der Engine vorbei (an den Kamera-Agenten weitergegeben).
