@@ -42,7 +42,36 @@ export function dayLoad(entry: Pick<StoredDiaryEntry, 'sessions'>): number {
   return entry.sessions.reduce((sum, s) => sum + sessionLoad(s), 0)
 }
 
-/** YYYY-MM-DD eines Zeitpunkts, in UTC — dieselbe Regel wie in availability.ts. */
+/**
+ * Der KALENDERTAG eines Zeitpunkts in Ortszeit — «heute» aus Sicht des
+ * Menschen, der vor dem Gerät steht.
+ *
+ * Gebraucht überall, wo aus der Uhr ein Tag wird, an den etwas gebucht wird
+ * (Tagebuch, Trainingslog, Plantermin, Wochenleiste). `toDay` liefert den
+ * UTC-Tag; der weicht in Berlin zwischen Mitternacht und 1 Uhr (Sommerzeit
+ * 2 Uhr) um einen Tag ab, in New York ab 19/20 Uhr, in Tokio bis 9 Uhr
+ * morgens — eine Einheit am Abend in New York stand sonst am nächsten Tag,
+ * ein Lauf aus dem Uhrenimport (Ortszeit) aber am richtigen (R11.5).
+ *
+ * `timeZone` (IANA, etwa `Europe/Berlin`) nur für Prüffälle und Importe mit
+ * fremder Zone; ohne Angabe gilt die Zeitzone des Geräts. Tagesarithmetik
+ * auf «JJJJ-MM-TT» bleibt in UTC (`toDay`, `shiftDay`): dort ist sie
+ * eindeutig und kennt keine Zeitumstellung.
+ */
+const zoneFormats = new Map<string, Intl.DateTimeFormat>()
+export function localDay(at: Date = new Date(), timeZone?: string): string {
+  if (timeZone) {
+    let format = zoneFormats.get(timeZone)
+    if (!format) zoneFormats.set(timeZone, (format = new Intl.DateTimeFormat('en-US', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' })))
+    const parts = format.formatToParts(at)
+    const part = (t: string) => parts.find((p) => p.type === t)?.value ?? ''
+    return `${part('year')}-${part('month')}-${part('day')}`
+  }
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${at.getFullYear()}-${pad(at.getMonth() + 1)}-${pad(at.getDate())}`
+}
+
+/** YYYY-MM-DD eines Zeitpunkts, in UTC — für Tagesarithmetik; «heute» kommt aus {@link localDay}. */
 export function toDay(at: Date): string {
   return at.toISOString().slice(0, 10)
 }

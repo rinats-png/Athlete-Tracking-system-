@@ -18,7 +18,8 @@ import { SetStage } from '@/features/workout/SetStage'
 import { announce, cueCount, cueDone } from '@/lib/workoutCues'
 import { BAR_WEIGHTS_KG, plateLine, plateLoad } from '@/domain/plates'
 import { PROGRESSION_RULES } from '@/data/progressionRules'
-import { progressionVisible, recentLastSets, suggestsIncrease, targetRepsOf } from '@/domain/progression'
+import { progressionBlockers, progressionVisible, recentLastSets, suggestsIncrease, targetRepsOf } from '@/domain/progression'
+import { localDay } from '@/domain/diary'
 import { planMode } from '@/domain/planMode'
 import { nextPart, restAfter, supersetGroups } from '@/domain/superset'
 import { formatAmount, formatNumber } from '@/lib/format'
@@ -448,7 +449,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
           const target = targetRepsOf(reps)
           if (n !== 0 || !c.id || !fieldsOf(i, p).includes('weightKg') || !progressionVisible(rule, planMode(import.meta.env?.VITE_TRAINING_PLAN))) return null
           const recent = recentLastSets(c.id, blocks, rule.consecutiveSessions)
-          return suggestsIncrease(rule, recent, target) ? { rule, target: target as number, recent } : null
+          // Kein Hinweis in der Entlastungswoche, bei Schmerz, nach einer Pause oder gegen eine Rücknahme (R11.5).
+          return suggestsIncrease(rule, recent, target) && progressionBlockers({ today: localDay(), session, blocks, recent }).length === 0 ? { rule, target: target as number, recent } : null
         })(),
         kind: list[n].kind,
         doneInPart: list.filter((r) => r.done).length,
