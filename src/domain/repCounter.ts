@@ -65,6 +65,18 @@ export interface Landmark {
   visibility?: number
 }
 
+/**
+ * Die Punkte, mit denen die App zählt: x, y und Sichtbarkeit, ohne Tiefe —
+ * wie `detect` in `src/lib/pose.ts`. Der Prüfmodus liest für seine Rohdaten
+ * die volle Erkennung (mit Tiefe und Weltpunkten); zählen muss er mit diesen
+ * Punkten, sonst misst er einen anderen Zähler als den der App (mit Tiefe
+ * ordnet `frameView` 45° als «schräg» ein, ohne oft als «von vorn»). Ob die App
+ * die Tiefe weitergibt, ist offen (bewegungsmodelle.md §9 Nr. 6). R12.18.
+ */
+export function appLandmarks(lm: readonly Landmark[] | null): Landmark[] | null {
+  return lm ? lm.map((p) => ({ x: p.x, y: p.y, visibility: p.visibility })) : null
+}
+
 /** Unter dieser Sichtbarkeit gilt ein Punkt als nicht erkannt. */
 export const MIN_VISIBILITY = 0.5
 /** Mindest-Amplitude einer Wiederholung in Grad (Muster ohne Katalogeintrag). */

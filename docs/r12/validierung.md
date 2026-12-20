@@ -243,11 +243,11 @@ angezeigte Zahl stieg, die gewählte Regel und die tatsächlich ausgeführte
 Übung, Ansicht und Bildrate; die Markierung von Hand (Live-Mitzählen mit
 Zeitstempel oder Nachzählen am Video, das auf dem Gerät bleibt).
 
-## 6. Ergebnisse gegen den aktuellen Zähler (Stand R12.2)
+## 6. Ergebnisse gegen den aktuellen Zähler (Stand R12.2; seit R12.18 ohne Tiefe wie in der App, §8.8)
 
 <!-- matrix:anfang (erzeugt von tests/motion/matrix.spec.ts, nicht von Hand ändern) -->
 
-Stand Zähler `4d1ec00c6676988e`, Bewegungserzeugung `f0905b7b650ed1de`, Prüfstand `e9c813a001094411` — Herkunft **synthetisch**, höchstens Stufe 3. Rohdaten: `docs/r12/verwechslungsmatrix.json`.
+Stand Zähler `9e1965a60388c9c6`, Bewegungserzeugung `f0905b7b650ed1de`, Prüfstand `bcb645c8bb7bbd14` — Herkunft **synthetisch**, höchstens Stufe 3. Rohdaten: `docs/r12/verwechslungsmatrix.json`.
 
 ### Teil A — Eigene Regel (Diagonale), 6 Läufe je Übung
 
@@ -259,14 +259,14 @@ Je Ansicht: gezählt/wahr (davon richtig). Gezählt über wahr heißt Doppel- od
 | kabelrudern | seated_cable_row | 48 | 16 | 16 | 0 (0) | 32 | 0 | 16 | 33 % | 100 % | 16/16 (16) | 0/16 (0) | 0/16 (0) |
 | rudern_vorgebeugt | bent_over_row | 48 | 16 | 16 | 0 (0) | 32 | 0 | 32 | 33 % | 100 % | 16/16 (16) | 0/16 (0) | 0/16 (0) |
 | butterfly | butterfly | 48 | 32 | 32 | 0 (0) | 16 | 0 | 0 | 67 % | 100 % | 0/16 (0) | 16/16 (16) | 16/16 (16) |
-| clean_and_jerk | clean_and_jerk | 48 | 16 | 16 | 0 (0) | 32 | 0 | 32 | 33 % | 100 % | 0/16 (0) | 16/16 (16) | 0/16 (0) |
+| clean_and_jerk | clean_and_jerk | 48 | 32 | 32 | 0 (0) | 16 | 0 | 16 | 67 % | 100 % | 0/16 (0) | 16/16 (16) | 16/16 (16) |
 | kb_clean_press | kettlebell_clean_press | 48 | 28 | 28 | 0 (0) | 20 | 4 | 0 | 58 % | 100 % | 0/16 (0) | 15/16 (15) | 13/16 (13) |
 | kniebeuge | back_squat | 48 | 16 | 16 | 0 (0) | 32 | 0 | 32 | 33 % | 100 % | 16/16 (16) | 0/16 (0) | 0/16 (0) |
 | frontkniebeuge | front_squat | 48 | 16 | 16 | 0 (0) | 32 | 0 | 32 | 33 % | 100 % | 16/16 (16) | 0/16 (0) | 0/16 (0) |
 | kreuzheben | deadlift | 48 | 16 | 16 | 0 (0) | 32 | 0 | 16 | 33 % | 100 % | 16/16 (16) | 0/16 (0) | 0/16 (0) |
-| rumaenisches_kreuzheben | hip_hinge | 48 | 32 | 32 | 0 (0) | 16 | 0 | 16 | 67 % | 100 % | 16/16 (16) | 0/16 (0) | 16/16 (16) |
-| schulterdruecken | shoulder_press | 48 | 16 | 16 | 0 (0) | 32 | 0 | 18 | 33 % | 100 % | 0/16 (0) | 16/16 (16) | 0/16 (0) |
-| bankdruecken | bench_press | 48 | 32 | 32 | 0 (0) | 16 | 0 | 17 | 67 % | 100 % | 16/16 (16) | 0/16 (0) | 16/16 (16) |
+| rumaenisches_kreuzheben | hip_hinge | 48 | 16 | 16 | 0 (0) | 32 | 0 | 32 | 33 % | 100 % | 16/16 (16) | 0/16 (0) | 0/16 (0) |
+| schulterdruecken | shoulder_press | 48 | 18 | 16 | 2 (0) | 32 | 0 | 16 | 33 % | 89 % | 0/16 (0) | 16/16 (16) | 2/16 (0) |
+| bankdruecken | bench_press | 48 | 16 | 16 | 0 (0) | 32 | 0 | 33 | 33 % | 100 % | 16/16 (16) | 0/16 (0) | 0/16 (0) |
 | klimmzug | pull_up | 48 | 30 | 30 | 0 (0) | 18 | 3 | 16 | 63 % | 100 % | 0/16 (0) | 14/16 (14) | 16/16 (16) |
 | latzug | lat_pulldown | 48 | 32 | 32 | 0 (0) | 16 | 4 | 16 | 67 % | 100 % | 0/16 (0) | 16/16 (16) | 16/16 (16) |
 | ausfallschritt | lunge | 48 | 8 | 8 | 0 (0) | 40 | 14 | 33 | 17 % | 100 % | 8/16 (8) | 0/16 (0) | 0/16 (0) |
@@ -274,36 +274,37 @@ Je Ansicht: gezählt/wahr (davon richtig). Gezählt über wahr heißt Doppel- od
 | hampelmann | jumping_jack | 48 | 32 | 32 | 0 (0) | 16 | 0 | 16 | 67 % | 100 % | 0/16 (0) | 16/16 (16) | 16/16 (16) |
 | strecksprung | squat_jump | 48 | 16 | 16 | 0 (0) | 32 | 16 | 32 | 33 % | 100 % | 16/16 (16) | 0/16 (0) | 0/16 (0) |
 | liegestuetz | push_up | 48 | 16 | 16 | 0 (0) | 32 | 0 | 32 | 33 % | 100 % | 16/16 (16) | 0/16 (0) | 0/16 (0) |
-| kettlebell_swing | kettlebell_swing | 48 | 32 | 32 | 0 (0) | 16 | 0 | 0 | 67 % | 100 % | 16/16 (16) | 0/16 (0) | 16/16 (16) |
+| kettlebell_swing | kettlebell_swing | 48 | 16 | 16 | 0 (0) | 32 | 0 | 16 | 33 % | 100 % | 16/16 (16) | 0/16 (0) | 0/16 (0) |
 | dips | dip | 48 | 16 | 16 | 0 (0) | 32 | 0 | 17 | 33 % | 100 % | 16/16 (16) | 0/16 (0) | 0/16 (0) |
 | situp | sit_up | 48 | 16 | 16 | 0 (0) | 32 | 0 | 17 | 33 % | 100 % | 16/16 (16) | 0/16 (0) | 0/16 (0) |
-| crunch | crunch | 48 | 32 | 32 | 0 (0) | 16 | 0 | 16 | 67 % | 100 % | 16/16 (16) | 0/16 (0) | 16/16 (16) |
+| crunch | crunch | 48 | 16 | 16 | 0 (0) | 32 | 0 | 32 | 33 % | 100 % | 16/16 (16) | 0/16 (0) | 0/16 (0) |
 | thruster | thruster | 48 | 16 | 16 | 0 (0) | 32 | 0 | 32 | 33 % | 100 % | 16/16 (16) | 0/16 (0) | 0/16 (0) |
 
 Gründe der nicht gezählten Zyklen mit der eigenen Regel (Urteil:Grund Anzahl):
 
-- bizepscurl: nichtBewertbar:oblique 16, nichtBewertbar:view 16
-- kabelrudern: nichtBewertbar:oblique 16
-- rudern_vorgebeugt: nichtBewertbar:oblique 16, nichtBewertbar:view 16
-- clean_and_jerk: nichtBewertbar:oblique 16, nichtBewertbar:view 16
+- bizepscurl: nichtBewertbar:view 32
+- kabelrudern: nichtBewertbar:view 16
+- rudern_vorgebeugt: nichtBewertbar:view 32
+- clean_and_jerk: nichtBewertbar:view 16
 - kb_clean_press: passtNicht:armsLocked 4
-- kniebeuge: nichtBewertbar:oblique 16, nichtBewertbar:view 16
-- frontkniebeuge: nichtBewertbar:oblique 16, nichtBewertbar:view 16
-- kreuzheben: nichtBewertbar:oblique 16
-- rumaenisches_kreuzheben: nichtBewertbar:view 16
-- schulterdruecken: nichtBewertbar:oblique 2, nichtBewertbar:view 16
-- bankdruecken: nichtBewertbar:view 17
+- kniebeuge: nichtBewertbar:view 32
+- frontkniebeuge: nichtBewertbar:view 32
+- kreuzheben: nichtBewertbar:view 16
+- rumaenisches_kreuzheben: nichtBewertbar:view 32
+- schulterdruecken: nichtBewertbar:view 16
+- bankdruecken: nichtBewertbar:view 33
 - klimmzug: nichtBewertbar:view 16, passtNicht:bodyRises 1, passtNicht:handsOverhead 2
 - latzug: nichtBewertbar:view 16, passtNicht:handsOverhead 4
-- ausfallschritt: nichtBewertbar:oblique 17, nichtBewertbar:occluded 8, nichtBewertbar:view 8, passtNicht:hipDescends 14
-- hip_thrust: nichtBewertbar:oblique 16, nichtBewertbar:view 16
+- ausfallschritt: nichtBewertbar:occluded 8, nichtBewertbar:view 25, passtNicht:hipDescends 14
+- hip_thrust: nichtBewertbar:view 32
 - hampelmann: nichtBewertbar:view 16
-- strecksprung: nichtBewertbar:oblique 32, passtNicht:landing 16
-- liegestuetz: nichtBewertbar:oblique 16, nichtBewertbar:view 16
-- dips: nichtBewertbar:oblique 16, nichtBewertbar:view 1
-- situp: nichtBewertbar:oblique 16, nichtBewertbar:view 1
-- crunch: nichtBewertbar:view 16
-- thruster: nichtBewertbar:oblique 16, nichtBewertbar:view 16
+- strecksprung: nichtBewertbar:view 32, passtNicht:landing 16
+- liegestuetz: nichtBewertbar:view 32
+- kettlebell_swing: nichtBewertbar:view 16
+- dips: nichtBewertbar:view 17
+- situp: nichtBewertbar:view 17
+- crunch: nichtBewertbar:view 32
+- thruster: nichtBewertbar:view 32
 
 Ohne Kameraregel (in der App nicht zählbar): medizinball_brustwurf, step_up, glute_bridge, seitheben.
 
@@ -316,20 +317,20 @@ Quote = Zählungen der gewählten Regel / wahre Wiederholungen der tatsächlich 
 | clean_and_jerk | clean_and_jerk | back_squat 56 %, front_squat 56 %, lunge 56 %, thruster 56 %, squat_jump 52 % |
 | kb_clean_press | kettlebell_clean_press | hip_hinge 65 % |
 | schulterdruecken | shoulder_press | lat_pulldown 58 % |
-| hip_thrust | hip_thrust | crunch 58 % |
-| glute_bridge | – | crunch 58 % |
+| klimmzug | pull_up | shoulder_press 58 % |
+| latzug | lat_pulldown | shoulder_press 67 % |
 | strecksprung | squat_jump | thruster 67 % †, lunge 60 % † |
 
 Fremde Zellen (Regel × Übung) mit mindestens einer Zählung: 45 von 672; mit Quote ≥ 50 %: 11 (davon bekannte Grenze: 2); mit Quote ≥ 90 %: 0.
 
-**Nicht als bekannte Grenze dokumentiert, Quote ≥ 50 %** (fremd F und verwandt V): situp unter crunch 67 % (V); kb_clean_press unter hip_hinge 65 % (F); glute_bridge unter crunch 58 % (F); hip_thrust unter crunch 58 % (F); schulterdruecken unter lat_pulldown 58 % (F); clean_and_jerk unter back_squat 56 % (F); clean_and_jerk unter front_squat 56 % (F); clean_and_jerk unter lunge 56 % (F); clean_and_jerk unter thruster 56 % (F); clean_and_jerk unter squat_jump 52 % (F).
+**Nicht als bekannte Grenze dokumentiert, Quote ≥ 50 %** (fremd F und verwandt V): latzug unter shoulder_press 67 % (F); kb_clean_press unter hip_hinge 65 % (F); thruster unter shoulder_press 63 % (V); schulterdruecken unter lat_pulldown 58 % (F); klimmzug unter shoulder_press 58 % (F); clean_and_jerk unter back_squat 56 % (F); clean_and_jerk unter front_squat 56 % (F); clean_and_jerk unter lunge 56 % (F); clean_and_jerk unter thruster 56 % (F); clean_and_jerk unter squat_jump 52 % (F).
 
 ### Teil A — Störungen ohne Satz (Zählungen je Aufnahme)
 
 | Störung | Regeln mit Zählung (je Aufnahme) |
 |---|---|
 | stehen | keine |
-| aufheben | back_squat 0,33, front_squat 0,33, lunge 0,33, squat_jump 0,33, thruster 0,33, hip_hinge 0,17 |
+| aufheben | back_squat 0,33, front_squat 0,33, lunge 0,33, squat_jump 0,33, thruster 0,33 |
 | ablegen | back_squat 0,17, front_squat 0,17, hip_hinge 0,17, lunge 0,17, squat_jump 0,17, thruster 0,17 |
 | hinsetzen_aufstehen | back_squat 0,33, front_squat 0,33, lunge 0,33, squat_jump 0,33, thruster 0,33, biceps_curl 0,17 |
 | gehen | keine |
@@ -338,7 +339,7 @@ Fremde Zellen (Regel × Übung) mit mindestens einer Zählung: 45 von 672; mit Q
 | handy | biceps_curl 0,33 |
 | handtuch | dip 0,33 |
 | dehnen | jumping_jack 0,67 |
-| zufall | hip_hinge 0,67, dip 0,5, biceps_curl 0,33 |
+| zufall | dip 0,5, hip_hinge 0,5, biceps_curl 0,33 |
 | kamera_verstellt | keine |
 | zweite_person | keine |
 
@@ -350,8 +351,8 @@ Fremde Zellen (Regel × Übung) mit mindestens einer Zählung: 45 von 672; mit Q
 | ansicht:seitlich | 192 | 133 | 132 | 1 | 60 | 1 | 0 | 12 | 44 | 69 % | 99 % | 16/24 | 4,32 | 0,37 |
 | ansicht:seitlich_rechts | 192 | 132 | 132 | 0 | 60 | 0 | 0 | 16 | 52 | 69 % | 100 % | 16/24 | 4,82 | 0,37 |
 | ansicht:frontal | 192 | 55 | 55 | 0 | 137 | 0 | 0 | 3 | 85 | 29 % | 100 % | 6/24 | 34,51 | 0,28 |
-| ansicht:schraeg | 192 | 70 | 70 | 0 | 122 | 0 | 0 | 3 | 121 | 37 % | 100 % | 7/24 | 9,8 | 0,32 |
-| ansicht:schraeg_hinten | 192 | 72 | 72 | 0 | 120 | 0 | 0 | 0 | 118 | 38 % | 100 % | 9/24 | 7,15 | 0,39 |
+| ansicht:schraeg | 192 | 47 | 46 | 1 | 146 | 0 | 0 | 3 | 144 | 24 % | 98 % | 4/24 | 9,8 | 0,32 |
+| ansicht:schraeg_hinten | 192 | 51 | 51 | 0 | 141 | 0 | 0 | 5 | 134 | 27 % | 100 % | 6/24 | 7,15 | 0,39 |
 | bildrate:10 | 192 | 179 | 179 | 0 | 13 | 0 | 0 | 10 | 12 | 93 % | 100 % | 21/24 | 3,26 | 0,35 |
 | bildrate:15 | 192 | 179 | 179 | 0 | 13 | 0 | 0 | 11 | 12 | 93 % | 100 % | 21/24 | 3,14 | 0,28 |
 | bildrate:24 | 192 | 180 | 180 | 0 | 12 | 0 | 0 | 17 | 12 | 94 % | 100 % | 22/24 | 3,16 | 0,31 |
@@ -370,11 +371,11 @@ Fremde Zellen (Regel × Übung) mit mindestens einer Zählung: 45 von 672; mit Q
 | koerper:langer_rumpf | 192 | 179 | 179 | 0 | 13 | 0 | 0 | 19 | 12 | 93 % | 100 % | 21/24 | 3,03 | 0,28 |
 | koerper:gross_langarmig | 192 | 179 | 179 | 0 | 13 | 0 | 0 | 16 | 12 | 93 % | 100 % | 21/24 | 3,15 | 0,32 |
 | koerper:klein_breit | 192 | 182 | 180 | 2 | 12 | 2 | 0 | 16 | 12 | 94 % | 99 % | 22/24 | 3,44 | 0,34 |
-| kamera:tief | 192 | 181 | 179 | 2 | 13 | 2 | 0 | 16 | 12 | 93 % | 99 % | 21/24 | 4,06 | 0,32 |
-| kamera:hoch | 192 | 181 | 172 | 9 | 20 | 9 | 0 | 18 | 10 | 90 % | 95 % | 18/24 | 2,92 | 0,27 |
+| kamera:tief | 192 | 170 | 168 | 2 | 24 | 2 | 0 | 16 | 23 | 88 % | 99 % | 18/24 | 4,06 | 0,32 |
+| kamera:hoch | 192 | 130 | 121 | 9 | 71 | 9 | 0 | 17 | 62 | 63 % | 93 % | 11/24 | 2,92 | 0,36 |
 | kamera:nah | 192 | 149 | 147 | 2 | 45 | 0 | 0 | 14 | 18 | 77 % | 99 % | 17/24 | 3,15 | 0,29 |
 | kamera:formatGewechselt | 192 | 181 | 179 | 2 | 13 | 2 | 0 | 17 | 12 | 93 % | 99 % | 21/24 | 4,03 | 0,37 |
-| kamera:versetzt | 192 | 126 | 125 | 1 | 67 | 1 | 0 | 8 | 71 | 65 % | 99 % | 8/24 | 6,55 | 0,28 |
+| kamera:versetzt | 192 | 116 | 115 | 1 | 77 | 1 | 0 | 10 | 79 | 60 % | 99 % | 4/24 | 6,55 | 0,27 |
 | tempo:schnell | 192 | 179 | 179 | 0 | 13 | 0 | 0 | 12 | 12 | 93 % | 100 % | 21/24 | 3,32 | 0,21 |
 | tempo:langsam | 192 | 181 | 180 | 1 | 12 | 1 | 0 | 17 | 12 | 94 % | 99 % | 22/24 | 3,22 | 0,66 |
 | teilwdh:0.3 | 192 | 196 | 179 | 17 | 13 | 3 | 14 | 23 | 12 | 93 % | 91 % | 14/24 | 3,37 | 0,37 |
@@ -407,15 +408,16 @@ Fremde Zellen (Regel × Übung) mit mindestens einer Zählung: 45 von 672; mit Q
 | front_squat | 11 | 12 | 11 | 0 | 0 | 0 | 8 | 8 | 11 | 13 |
 | deadlift | 8 | 8 | 8 | 0 | 0 | 0 | 8 | 8 | 8 | 8 |
 | lunge | 11 | 12 | 11 | 0 | 0 | 0 | 8 | 8 | 11 | 13 |
+| shoulder_press | 0 | 0 | 0 | 0 | 8 | 8 | 0 | 0 | 0 | 0 |
 | thruster | 11 | 12 | 11 | 0 | 0 | 0 | 8 | 8 | 11 | 13 |
 | squat_jump | 10 | 11 | 10 | 0 | 0 | 0 | 8 | 8 | 9 | 11 |
-| **clean_and_jerk** | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **clean_and_jerk** | 0 | 0 | 0 | 8 | 8 | 4 | 0 | 0 | 0 | 0 |
 
 **kb_clean_press** (eigene Regel: kettlebell_clean_press; wahr je Variante: 8/8/8/8/8/8/8/8/8/8)
 
 | Regel | basis | ansicht:seitlich | ansicht:seitlich_rechts | ansicht:frontal | ansicht:schraeg | ansicht:schraeg_hinten | bildrate:10 | bildrate:15 | bildrate:24 | bildrate:60 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| hip_hinge | 0 | 16 | 15 | 0 | 0 | 16 | 0 | 0 | 0 | 0 |
+| hip_hinge | 0 | 16 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | kettlebell_swing | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | **kettlebell_clean_press** | 8 | 0 | 0 | 8 | 7 | 8 | 8 | 8 | 8 | 8 |
 
@@ -471,7 +473,7 @@ Fremde Zellen (Regel × Übung) mit mindestens einer Zählung: 45 von 672; mit Q
 
 <!-- vergleich:anfang (erzeugt von tests/motion/matrix.spec.ts, nicht von Hand ändern) -->
 
-Vorher: Zähler `3c4e5efda413d3db` (R11, Datei `docs/r12/verwechslungsmatrix-r11.json`, eingefroren). Nachher: Zähler `4d1ec00c6676988e` (Datei `docs/r12/verwechslungsmatrix.json`). Beide Läufe mit denselben künstlichen Bewegungen (gleiche Keime); Herkunft **synthetisch**.
+Vorher: Zähler `3c4e5efda413d3db` (R11, Datei `docs/r12/verwechslungsmatrix-r11.json`, eingefroren). Nachher: Zähler `9e1965a60388c9c6` (Datei `docs/r12/verwechslungsmatrix.json`). Beide Läufe mit denselben künstlichen Bewegungen (gleiche Keime); Herkunft **synthetisch**.
 
 **Teil A, eigene Regel, nach Ansicht** (alle Übungen, die im jeweiligen Stand eine Regel haben):
 
@@ -479,8 +481,8 @@ Vorher: Zähler `3c4e5efda413d3db` (R11, Datei `docs/r12/verwechslungsmatrix-r11
 |---|---:|---:|---:|---:|---:|---:|
 | seitlich | 432 / 475 / 404 | 94 % | 85 % | 384 / 264 / 264 | 69 % | 100 % |
 | frontal | 432 / 429 / 315 | 73 % | 73 % | 384 / 109 / 109 | 28 % | 100 % |
-| schraeg | 432 / 448 / 388 | 90 % | 87 % | 384 / 141 / 141 | 37 % | 100 % |
-| alle | 1296 / 1352 / 1107 | 85 % | 82 % | 1152 / 514 / 514 | 45 % | 100 % |
+| schraeg | 432 / 448 / 388 | 90 % | 87 % | 384 / 95 / 93 | 24 % | 98 % |
+| alle | 1296 / 1352 / 1107 | 85 % | 82 % | 1152 / 468 / 466 | 40 % | 100 % |
 
 **Teil A, eigene Regel je Übung** (gezählt/richtig von 48; nachher dazu passt nicht / nicht bewertbar):
 
@@ -490,15 +492,15 @@ Vorher: Zähler `3c4e5efda413d3db` (R11, Datei `docs/r12/verwechslungsmatrix-r11
 | kabelrudern | pattern_pull | 32/32 | 67 % / 100 % | seated_cable_row | 16/16 | 0 / 16 | 33 % / 100 % |
 | rudern_vorgebeugt | bent_over_row | 48/48 | 100 % / 100 % | bent_over_row | 16/16 | 0 / 32 | 33 % / 100 % |
 | butterfly | pattern_push | 98/48 | 100 % / 49 % | butterfly | 32/32 | 0 / 0 | 67 % / 100 % |
-| clean_and_jerk | pattern_push | 96/48 | 100 % / 50 % | clean_and_jerk | 16/16 | 0 / 32 | 33 % / 100 % |
+| clean_and_jerk | pattern_push | 96/48 | 100 % / 50 % | clean_and_jerk | 32/32 | 0 / 16 | 67 % / 100 % |
 | kb_clean_press | pattern_push | 62/16 | 33 % / 26 % | kettlebell_clean_press | 28/28 | 4 / 0 | 58 % / 100 % |
 | medizinball_brustwurf | pattern_push | 44/42 | 88 % / 96 % | keine Regel | – | – | – |
 | kniebeuge | back_squat | 48/48 | 100 % / 100 % | back_squat | 16/16 | 0 / 32 | 33 % / 100 % |
 | frontkniebeuge | front_squat | 48/48 | 100 % / 100 % | front_squat | 16/16 | 0 / 32 | 33 % / 100 % |
 | kreuzheben | deadlift | 32/32 | 67 % / 100 % | deadlift | 16/16 | 0 / 16 | 33 % / 100 % |
-| rumaenisches_kreuzheben | hip_hinge | 48/48 | 100 % / 100 % | hip_hinge | 32/32 | 0 / 16 | 67 % / 100 % |
-| schulterdruecken | shoulder_press | 34/32 | 67 % / 94 % | shoulder_press | 16/16 | 0 / 18 | 33 % / 100 % |
-| bankdruecken | bench_press | 48/48 | 100 % / 100 % | bench_press | 32/32 | 0 / 17 | 67 % / 100 % |
+| rumaenisches_kreuzheben | hip_hinge | 48/48 | 100 % / 100 % | hip_hinge | 16/16 | 0 / 32 | 33 % / 100 % |
+| schulterdruecken | shoulder_press | 34/32 | 67 % / 94 % | shoulder_press | 18/16 | 0 / 16 | 33 % / 89 % |
+| bankdruecken | bench_press | 48/48 | 100 % / 100 % | bench_press | 16/16 | 0 / 33 | 33 % / 100 % |
 | klimmzug | pull_up | 49/48 | 100 % / 98 % | pull_up | 30/30 | 3 / 16 | 63 % / 100 % |
 | latzug | lat_pulldown | 52/48 | 100 % / 92 % | lat_pulldown | 32/32 | 4 / 16 | 67 % / 100 % |
 | ausfallschritt | lunge | 92/48 | 100 % / 52 % | lunge | 8/8 | 14 / 33 | 17 % / 100 % |
@@ -509,10 +511,10 @@ Vorher: Zähler `3c4e5efda413d3db` (R11, Datei `docs/r12/verwechslungsmatrix-r11
 | seitheben | – | – | – | keine Regel | – | – | – |
 | strecksprung | squat_jump | 64/32 | 67 % / 50 % | squat_jump | 16/16 | 16 / 32 | 33 % / 100 % |
 | liegestuetz | push_up | 48/48 | 100 % / 100 % | push_up | 16/16 | 0 / 32 | 33 % / 100 % |
-| kettlebell_swing | kettlebell_swing | 32/32 | 67 % / 100 % | kettlebell_swing | 32/32 | 0 / 0 | 67 % / 100 % |
+| kettlebell_swing | kettlebell_swing | 32/32 | 67 % / 100 % | kettlebell_swing | 16/16 | 0 / 16 | 33 % / 100 % |
 | dips | dip | 32/32 | 67 % / 100 % | dip | 16/16 | 0 / 17 | 33 % / 100 % |
 | situp | sit_up | 32/32 | 67 % / 100 % | sit_up | 16/16 | 0 / 17 | 33 % / 100 % |
-| crunch | crunch | 48/48 | 100 % / 100 % | crunch | 32/32 | 0 / 16 | 67 % / 100 % |
+| crunch | crunch | 48/48 | 100 % / 100 % | crunch | 16/16 | 0 / 32 | 33 % / 100 % |
 | thruster | thruster | 48/48 | 100 % / 100 % | thruster | 16/16 | 0 / 32 | 33 % / 100 % |
 
 **Fehlzählungen der externen Prüfung R11:** Bizepscurls, gezählt unter der Regel, die die App für die genannte Übung wählt (Quote über alle drei Ansichten).
@@ -539,7 +541,7 @@ Regeln nur vorher: pattern_squat, pattern_hinge, pattern_push, pattern_pull. Nur
 | Störung | vorher | nachher |
 |---|---:|---:|
 | stehen | 0 (0) | 0 (0) |
-| aufheben | 7 (10) | 1,82 (6) |
+| aufheben | 7 (10) | 1,65 (5) |
 | ablegen | 8,19 (11) | 1,02 (6) |
 | hinsetzen_aufstehen | 16,03 (20) | 1,82 (6) |
 | gehen | 6 (6) | 0 (0) |
@@ -548,7 +550,7 @@ Regeln nur vorher: pattern_squat, pattern_hinge, pattern_push, pattern_pull. Nur
 | handy | 9 (9) | 0,33 (1) |
 | handtuch | 9 (9) | 0,33 (1) |
 | dehnen | 1,5 (2) | 0,67 (1) |
-| zufall | 74,15 (18) | 1,5 (3) |
+| zufall | 74,15 (18) | 1,33 (3) |
 | kamera_verstellt | 0,5 (1) | 0 (0) |
 | zweite_person | 1,01 (5) | 0 (0) |
 
@@ -560,8 +562,8 @@ Regeln nur vorher: pattern_squat, pattern_hinge, pattern_push, pattern_pull. Nur
 | ansicht:seitlich | 94 % / 87 % / 19/27 | 69 % / 99 % / 16/24 | 12 / 44 |
 | ansicht:seitlich_rechts | 97 % / 85 % / 19/27 | 69 % / 100 % / 16/24 | 16 / 52 |
 | ansicht:frontal | 75 % / 76 % / 13/27 | 29 % / 100 % / 6/24 | 3 / 85 |
-| ansicht:schraeg | 90 % / 87 % / 18/27 | 37 % / 100 % / 7/24 | 3 / 121 |
-| ansicht:schraeg_hinten | 90 % / 91 % / 19/27 | 38 % / 100 % / 9/24 | 0 / 118 |
+| ansicht:schraeg | 90 % / 87 % / 18/27 | 24 % / 98 % / 4/24 | 3 / 144 |
+| ansicht:schraeg_hinten | 90 % / 91 % / 19/27 | 27 % / 100 % / 6/24 | 5 / 134 |
 | bildrate:10 | 97 % / 85 % / 19/27 | 93 % / 100 % / 21/24 | 10 / 12 |
 | bildrate:15 | 97 % / 82 % / 19/27 | 93 % / 100 % / 21/24 | 11 / 12 |
 | bildrate:24 | 97 % / 78 % / 18/27 | 94 % / 100 % / 22/24 | 17 / 12 |
@@ -580,11 +582,11 @@ Regeln nur vorher: pattern_squat, pattern_hinge, pattern_push, pattern_pull. Nur
 | koerper:langer_rumpf | 97 % / 78 % / 18/27 | 93 % / 100 % / 21/24 | 19 / 12 |
 | koerper:gross_langarmig | 97 % / 78 % / 18/27 | 93 % / 100 % / 21/24 | 16 / 12 |
 | koerper:klein_breit | 97 % / 76 % / 18/27 | 94 % / 99 % / 22/24 | 16 / 12 |
-| kamera:tief | 94 % / 78 % / 18/27 | 93 % / 99 % / 21/24 | 16 / 12 |
-| kamera:hoch | 97 % / 81 % / 19/27 | 90 % / 95 % / 18/24 | 18 / 10 |
+| kamera:tief | 94 % / 78 % / 18/27 | 88 % / 99 % / 18/24 | 16 / 23 |
+| kamera:hoch | 97 % / 81 % / 19/27 | 63 % / 93 % / 11/24 | 17 / 62 |
 | kamera:nah | 82 % / 74 % / 14/27 | 77 % / 99 % / 17/24 | 14 / 18 |
 | kamera:formatGewechselt | 97 % / 79 % / 18/27 | 93 % / 99 % / 21/24 | 17 / 12 |
-| kamera:versetzt | 95 % / 84 % / 18/27 | 65 % / 99 % / 8/24 | 8 / 71 |
+| kamera:versetzt | 95 % / 84 % / 18/27 | 60 % / 99 % / 4/24 | 10 / 79 |
 | tempo:schnell | 97 % / 83 % / 18/27 | 93 % / 100 % / 21/24 | 12 / 12 |
 | tempo:langsam | 97 % / 71 % / 18/27 | 94 % / 99 % / 22/24 | 17 / 12 |
 | teilwdh:0.3 | 97 % / 72 % / 9/27 | 93 % / 91 % / 14/24 | 23 / 12 |
@@ -834,6 +836,52 @@ Neu über 50 %:
   verschluckte den folgenden.
 - **Crunch zählt Hip Thrust und Glute Bridge (je 58 %):** Die Regel trägt
   jetzt schräg, und schräg zählt sie diese Übungen so oft wie seitlich.
+
+### 8.8 Stand R12.18: Prüfstand ohne Tiefe, wie in der App (Nachtrag)
+
+Die unabhängige Prüfung R12.18 fand: Der Prüfstand gab dem Zähler die
+**rauschfreie Tiefe** (`z`) des Generators mit. Die App gibt keine Tiefe
+weiter (`detect` in `src/lib/pose.ts`; bewegungsmodelle.md §9 Nr. 6). Mit
+Tiefe ordnet `frameView` 45° als «schräg» ein, ohne Tiefe oft als «von
+vorn». Die Zahlen in 8.7 galten also für einen Zähler, den die App nicht hat.
+Seit R12.18 zählt `tests/motion/zaehler.ts` wie die App (`appLandmarks`: x, y,
+Sichtbarkeit); `zaehle(…, { mitTiefe: true })` bleibt für die Bewertung von
+§9 Nr. 6 und ist mit der Generator-Tiefe eine obere Schranke.
+Abschnitte 6 und 7 zeigen diesen Stand (Zähler `9e1965a60388c9c6`, Prüfstand
+`bcb645c8bb7bbd14`, Bewegungserzeugung unverändert). Der Zähler selbst ist
+unverändert; neu ist nur die Hilfsfunktion `appLandmarks`. Alles synthetisch,
+Stufe 3.
+
+| Kennzahl | R12.2b (mit Tiefe) | R12.18 (ohne Tiefe, wie die App) |
+|---|---:|---:|
+| Teil A eigene Regel, Genauigkeit (alle Ansichten) | 100 % (514/514) | 99,6 % (466/468) |
+| Teil A eigene Regel, Trefferquote seitlich / frontal / schräg | 69 % / 28 % / 37 % | 69 % / 28 % / 24 % |
+| Fremde Zellen mit Zählung (von 672) / Quote ≥ 50 % / ≥ 90 % | 45 / 11 / 0 | 45 / 11 / 0 (andere Zellen) |
+| Teil B «basis»: Treffer / Genauigkeit / Sätze exakt | 93 % / 99 % / 21 von 24 | unverändert |
+| Teil B «ansicht:schraeg» / «schraeg_hinten»: Treffer | 37 % / 38 % | 24 % / 27 % |
+| Teil B «kamera:hoch»: Treffer / Genauigkeit / Sätze exakt | 90 % / 95 % / 18 von 24 | 63 % / 93 % / 11 von 24 |
+
+Seitlich und frontal ändert sich nichts. Was sich ändert:
+- **Schräg tragen vier Regeln in der App nicht:** Hüftbeugen, Bankdrücken,
+  Kettlebell Swing und Crunch zählen schräg 16 → 0 von 16 (ohne Tiefe gilt
+  45° als «von vorn», die Regeln verlangen seitlich: «nicht bewertbar»,
+  Grund `view`, nicht `oblique`). Umsetzen und Stoßen zählt schräg 0 → 16 von
+  16 (gilt als «von vorn»). Den Grund `oblique` gibt es in Teil A nicht mehr.
+- **Schulterdrücken zählt Ziehen von oben schräg öfter:** Latzug 33 % → 67 %,
+  Klimmzug 29 % → 58 %, Umsetzen und Stoßen 8 % → 42 %, Thruster (verwandt)
+  29 % → 63 %. Mit Tiefe war die Regel schräg «nicht bewertbar».
+- **Crunch zählt Hip Thrust und Glute Bridge seltener:** je 58 % → 29 %
+  (schräg nicht bewertbar statt gezählt), Sit-up (verwandt) 67 % → 33 %.
+- **Schulterdrücken schräg:** 2 Zählungen nach dem Satz (Nachbereitung),
+  vorher 0 — die einzigen Fehlzählungen der Diagonale.
+- **Kamera hoch:** Treffer 90 % → 63 %. Von oben wirkt die Schulterlinie
+  breiter; ohne Tiefe gilt die Seitenansicht dann öfter als «schräg» oder
+  «von vorn», und die Seitenregeln sind nicht bewertbar.
+
+Ob die App die Tiefe weitergeben soll, bleibt die Entscheidung aus
+bewegungsmodelle.md §9 Nr. 6. Die Werte «mit Tiefe» sind mit rauschfreier
+Tiefe gerechnet; wie stark die geschätzte Tiefe der Erkennung rauscht, zeigen
+erst reale Aufnahmen.
 
 ## 9. Grenzen der synthetischen Daten
 

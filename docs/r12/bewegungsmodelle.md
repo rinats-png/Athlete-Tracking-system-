@@ -410,6 +410,11 @@ in `tests/motionModels.spec.ts`, Abschnitte «R12.2b». Dazu kommt die Matrix in
 | 7 | Dips zählen Butterfly, Umsetzen und Stoßen und Kabelrudern seitlich | Projektion: Der Ellbogenwinkel im Bild ändert sich auch, wenn der Oberarm zur Kamera zeigt. | «Hände unter Kopfhöhe» (≤ 0,75), «Oberarm in der Bildebene» (≥ 0,42 Rumpflängen), «Oberarm am Start am Körper» (≤ 40°). «Schultern sinken» bricht den Bestandsablauf R11 und ist deshalb keine Pflicht (§9). | je 0 von 40, auch Schulterdrücken und Klimmzug; Dips 40 von 40; Kabelrudern zählt Butterfly nicht mehr |
 | 8 | Seite je Bild (`repCounter.ts:647`) | Von vorn sind beide Seiten gleich gut sichtbar, und die Wahl je Bild folgte dem Rauschen. `skeleton/sides.ts` hat keine Bindung mit Hysterese. | Seite für den Satz gebunden (§2.8) | Bestand R11 grün |
 
+**Nachtrag R12.18:** Die Ergebnisse «mit Tiefe» (Nr. 3 und die Matrix in R12.2b) galten für einen Zähler mit der
+rauschfreien Tiefe des Generators. Die App gibt keine Tiefe weiter (§9 Nr. 6); ohne Tiefe zählen Hüftbeugen,
+Bankdrücken, Kettlebell Swing und Crunch schräg nicht (nicht bewertbar, Grund `view`). Zahlen ohne Tiefe:
+`docs/r12/validierung.md` §8.8.
+
 Dazu kamen drei Korrekturen, die erst die neu berechnete Matrix zeigte:
 - **Zyklus ohne Mindestumfang** (§2.1, Fehler schon in R12.2): Schulterdrücken zählte mit Rauschen (1,2 % und
   2,5 %) und mit Bewegung vor dem Satz 0 von 8. Mit hoher Kamera kam es nach Einführung der Seitenbindung dazu.
@@ -515,6 +520,10 @@ Aus R12.2b:
    - Ohne `z` gilt 45° oft als «von vorn». Dann zählen Frontregeln schräg wie frontal.
    - Wie stark die geschätzte Tiefe der Pose-Erkennung rauscht, zeigen erst reale Aufnahmen (R12.17).
    - Die Datei gehört dem Kamerapaket.
+   - R12.18: Prüfstand und Prüfmodus zählen jetzt ohne Tiefe wie die App (`appLandmarks`). Was die Tiefe im
+     Generator ausmacht (rauschfrei, obere Schranke), steht in `docs/r12/validierung.md` §8.8: schräg Trefferquote
+     24 % ohne gegen 37 % mit Tiefe, «Kamera hoch» 63 % gegen 90 %; ohne Tiefe zählt Schulterdrücken schräg
+     Latzug 67 % und Klimmzug 58 %.
 7. **Frontregeln auch seitlich zulassen?**
    - Klimmzug, Latzug, Hampelmann, Schulterdrücken und Umsetzen und Stoßen zählten im Generator R12.3 seitlich richtig,
      solange die Seitenansicht als «unklar» durchging. Jetzt sind sie dort *nicht bewertbar*.

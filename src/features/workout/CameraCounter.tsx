@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, Loader2, SwitchCamera, X } from 'lucide-react'
-import { cameraVelocityLoss, counterSummary, criteriaForSession, estimateView, featureTally, finishCounter, missingPoints, startCounter, startReps, stepCounter, viewMatches, type CounterState, type Landmark, type RepState } from '@/domain/repCounter'
+import { appLandmarks, cameraVelocityLoss, counterSummary, criteriaForSession, estimateView, featureTally, finishCounter, missingPoints, startCounter, startReps, stepCounter, viewMatches, type CounterState, type Landmark, type RepState } from '@/domain/repCounter'
 import { comparableView, fromCounterSummary, poseModelId, toPastSets, type MotionSetSummaryV1 } from '@/domain/motionRecord'
 import { newId } from '@/lib/store/localStore'
 import { isDegreeMeasure, type BodyPoint, type CameraExercise } from '@/data/cameraExercises'
@@ -296,11 +296,14 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
         let lm: Landmark[] | null = null
         const t0 = performance.now()
         let world: WorldPoint[] | null = null
+        let raw: Landmark[] | null = null
         const active = detector
         try {
           if (tel) {
+            // Rohdaten mit Tiefe nur für die Telemetrie; gezählt wird mit denselben Punkten wie ohne Prüfmodus (R12.18).
             const res = active.detectPose(v, now)
-            lm = res?.image ?? null
+            raw = res?.image ?? null
+            lm = appLandmarks(raw)
             world = res?.world ?? null
           } else lm = active.detect(v, now)
           errorsInRow = 0
@@ -325,7 +328,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
         const done = performance.now()
         gate.report(done - t0)
         if (tel) {
-          tel.frame({ t: now, procMs: done - t0, latencyMs: isCapture ? done - stamp : null, presented, landmarks: lm, world, counting: stageRef.current === 'counting', aspect: v.videoWidth && v.videoHeight ? v.videoWidth / v.videoHeight : null })
+          tel.frame({ t: now, procMs: done - t0, latencyMs: isCapture ? done - stamp : null, presented, landmarks: raw ?? lm, world, counting: stageRef.current === 'counting', aspect: v.videoWidth && v.videoHeight ? v.videoWidth / v.videoHeight : null })
           if (now - lastStats >= 500) {
             lastStats = now
             setStats(tel.live())

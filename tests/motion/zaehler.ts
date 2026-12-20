@@ -11,13 +11,21 @@
  * ihren Messwerten am Satzende und — seit R12.2 — die NICHT gezählten
  * Zyklen mit Urteil und Grund (`counterSummary`).
  *
+ * Wie in der App bekommt der Zähler nur x, y und Sichtbarkeit
+ * (`appLandmarks`): Die App gibt die Tiefe nicht weiter
+ * (bewegungsmodelle.md §9 Nr. 6). Bis R12.18 bekam der Prüfstand die
+ * rauschfreie Tiefe des Generators und ordnete schräge Aufnahmen darum
+ * anders ein als die App. `mitTiefe` zählt wie mit weitergegebener Tiefe —
+ * nur zur Bewertung jenes Vorschlags, und mit der Tiefe des Generators
+ * (ohne Rauschen) eine obere Schranke.
+ *
  * Seit R12.2 wählt `cameraRuleFor` keine Muster-Regel mehr (kein Rückfall
  * auf `patternRule`): geprüft werden nur die Regeln, die die App wählen kann
  * — der Katalog. Der Stand vor R12.2 (mit den vier Muster-Regeln) liegt
  * eingefroren in `docs/r12/verwechslungsmatrix-r11.json`.
  */
 import { CAMERA_EXERCISES, type AngleId, type CameraExercise } from '../../src/data/cameraExercises'
-import { bestAngle, cameraOnlyId, cameraRuleFor, counterSummary, countUnit, finishCounter, missingPoints, startCounter, stepCounter, type Landmark, type Rep } from '../../src/domain/repCounter'
+import { appLandmarks, bestAngle, cameraOnlyId, cameraRuleFor, counterSummary, countUnit, finishCounter, missingPoints, startCounter, stepCounter, type Landmark, type Rep } from '../../src/domain/repCounter'
 import type { Aufnahme } from './aufnahme'
 import type { Bibliotheksbezug } from './uebungen'
 
@@ -70,15 +78,15 @@ export interface Zaehllauf {
   verworfen: Verworfen[]
 }
 
-/** Eine Aufnahme mit einer Regel durch den Zähler schicken. */
-export function zaehle(a: Aufnahme, r: Regel, mitWinkel = false): Zaehllauf {
+/** Eine Aufnahme mit einer Regel durch den Zähler schicken (ohne Tiefe wie in der App; `mitTiefe` s. oben). */
+export function zaehle(a: Aufnahme, r: Regel, mitWinkel = false, opt: { mitTiefe?: boolean } = {}): Zaehllauf {
   let st = startCounter(r.regel)
   const ereignisse: number[] = []
   const fehlend: boolean[] = []
   const winkel: (number | null)[] = []
   const seite: (0 | 1 | null)[] = []
   for (const b of a.bilder) {
-    const lm = b.punkte as Landmark[] | null
+    const lm = opt.mitTiefe ? (b.punkte as Landmark[] | null) : appLandmarks(b.punkte as Landmark[] | null)
     const vor = st.reps.reps.length
     st = stepCounter(st, b.t, lm, a.seitenverhaeltnis)
     const nach = st.reps.reps.length
