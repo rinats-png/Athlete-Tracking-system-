@@ -5365,5 +5365,50 @@
       "seated": "Sitzposition",
       "shouldersElevated": "Schultern erhöht"
     }
+  },
+  "calib": {
+    "title": "Kalibrieren",
+    "intro": "Einige Sekunden ruhig stehen: Die Kamera erfasst deine Ausgangsstellung und deine Körperproportionen im Bild. Manche Werte liest sie danach gegen deine eigene Referenz – nicht gegen einen Idealwert.",
+    "optional": "Freiwillig. Ohne Kalibrierung zählt und misst die Kamera wie bisher. Du kannst sie jederzeit wiederholen oder löschen.",
+    "viewLabel": "Wie filmst du?",
+    "view": {
+      "side": "Seitlich",
+      "front": "Von vorn"
+    },
+    "viewName": {
+      "side": "seitlich",
+      "front": "von vorn"
+    },
+    "start": "Kalibrierung starten",
+    "skip": "Überspringen",
+    "none": "Noch keine Kalibrierung.",
+    "saved": "Gespeichert: {{view}} · Qualität {{quality}} %",
+    "clear": "Löschen",
+    "memoryOnly": "Wird vorerst nur behalten, bis die App neu geladen wird.",
+    "close": "Kalibrierung abbrechen",
+    "standTitle": "Ruhig stehen",
+    "standHint": {
+      "side": "Seitlich zur Kamera, aufrecht, Arme locker hängen lassen, ganzer Körper im Bild.",
+      "front": "Gesicht zur Kamera, aufrecht, Arme locker hängen lassen, ganzer Körper im Bild."
+    },
+    "holding": "Gut so – noch kurz halten …",
+    "issue": {
+      "noBody": "Noch kein Körper im Bild.",
+      "notStill": "Bitte ruhig stehen.",
+      "wrongView": {
+        "side": "Bitte seitlich zur Kamera stellen.",
+        "front": "Bitte mit dem Gesicht zur Kamera stellen."
+      },
+      "tooFar": "Zu weit weg – näher an die Kamera.",
+      "tooClose": "Zu nah oder nicht ganz im Bild – etwas zurück.",
+      "lowVisibility": "Körper schlecht zu erkennen – mehr Licht oder enger anliegende Kleidung."
+    },
+    "doneTitle": "Kalibrierung fertig",
+    "quality": "Qualität {{quality}} %",
+    "doneText": "Gilt für diese Aufstellung ({{view}}). Anderes Telefon, anderer Abstand oder andere Höhe: neu kalibrieren.",
+    "save": "Speichern",
+    "discard": "Verwerfen",
+    "link": "Kamera kalibrieren (freiwillig)",
+    "linkDone": "Kalibriert: {{views}}"
   }
 }

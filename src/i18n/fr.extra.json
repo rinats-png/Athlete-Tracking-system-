@@ -5365,5 +5365,50 @@
       "seated": "position assise",
       "shouldersElevated": "épaules surélevées"
     }
+  },
+  "calib": {
+    "title": "Calibrer",
+    "intro": "Restez immobile quelques secondes : la caméra enregistre votre position de départ et vos proportions dans l’image. Certaines valeurs sont ensuite lues par rapport à votre propre référence – pas par rapport à une valeur idéale.",
+    "optional": "Facultatif. Sans calibrage, la caméra compte et mesure comme avant. Vous pouvez le refaire ou le supprimer à tout moment.",
+    "viewLabel": "Comment filmez-vous ?",
+    "view": {
+      "side": "De côté",
+      "front": "De face"
+    },
+    "viewName": {
+      "side": "de côté",
+      "front": "de face"
+    },
+    "start": "Lancer le calibrage",
+    "skip": "Passer",
+    "none": "Pas encore de calibrage.",
+    "saved": "Enregistré : {{view}} · qualité {{quality}} %",
+    "clear": "Supprimer",
+    "memoryOnly": "Conservé pour l’instant seulement jusqu’au rechargement de l’app.",
+    "close": "Annuler le calibrage",
+    "standTitle": "Restez immobile",
+    "standHint": {
+      "side": "De profil face à la caméra, droit, bras relâchés, corps entier dans l’image.",
+      "front": "Face à la caméra, droit, bras relâchés, corps entier dans l’image."
+    },
+    "holding": "Bien – tenez encore un instant …",
+    "issue": {
+      "noBody": "Aucun corps dans l’image pour l’instant.",
+      "notStill": "Restez immobile, s’il vous plaît.",
+      "wrongView": {
+        "side": "Placez-vous de profil par rapport à la caméra.",
+        "front": "Placez-vous face à la caméra."
+      },
+      "tooFar": "Trop loin – rapprochez-vous de la caméra.",
+      "tooClose": "Trop près ou pas entièrement dans l’image – reculez un peu.",
+      "lowVisibility": "Corps difficile à distinguer – plus de lumière ou des vêtements plus ajustés."
+    },
+    "doneTitle": "Calibrage terminé",
+    "quality": "Qualité {{quality}} %",
+    "doneText": "Valable pour cette installation ({{view}}). Autre téléphone, autre distance ou autre hauteur : recalibrez.",
+    "save": "Enregistrer",
+    "discard": "Abandonner",
+    "link": "Calibrer la caméra (facultatif)",
+    "linkDone": "Calibré : {{views}}"
   }
 }

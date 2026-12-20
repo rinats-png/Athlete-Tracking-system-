@@ -1,13 +1,14 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useSyncExternalStore } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Camera, X } from 'lucide-react'
+import { Camera, SlidersHorizontal, X } from 'lucide-react'
 import { Thumb } from '@/components/ui/PhotoCard'
 import { cameraOnlyId, cameraOnlyRules, cameraRuleFor } from '@/domain/repCounter'
 import type { CameraExercise } from '@/data/cameraExercises'
 import { customSession } from '@/domain/freeSession'
 import { exerciseThumbImage } from '@/data/visuals'
 import { useLibrary } from '@/features/library/useLibrary'
+import { calibrationStore } from './calibrationStore'
 
 /**
  * Schnellstart «Kamera»: eine Übung wählen, für die es eine Zählregel gibt
@@ -21,6 +22,7 @@ export function CameraStartScreen() {
   const navigate = useNavigate()
   const { exercises } = useLibrary()
   const [query, setQuery] = useState('')
+  const calibrated = useSyncExternalStore(calibrationStore.subscribe, calibrationStore.load)
   const countable = useMemo(() => {
     const lib = (exercises ?? [])
       .filter((e) => e.parameters.some((p) => p.startsWith('reps') || p.endsWith('_or_reps')))
@@ -46,6 +48,11 @@ export function CameraStartScreen() {
       <Link to="/plan" className="mb-2 inline-flex min-h-11 items-center gap-1 text-[13px] text-accent-text"><X size={16} aria-hidden />{t('workout.close')}</Link>
       <h1 className="font-display text-[34px] leading-none font-semibold">{t('workout.camera.startTitle')}</h1>
       <p className="mt-1 text-[14px] text-ink-secondary">{t('workout.camera.startIntro')}</p>
+      {/* Kalibrierung (R12.7): freiwillig — der Zähler arbeitet auch ohne. */}
+      <Link to="/plan/kamera/kalibrierung" data-testid="calib-link" className="mt-3 flex min-h-11 items-center gap-2 text-[14px] text-accent-text">
+        <SlidersHorizontal size={16} aria-hidden />
+        <span>{calibrated.length ? t('calib.linkDone', { views: calibrated.map((c) => t(`calib.viewName.${c.view}`)).join(', ') }) : t('calib.link')}</span>
+      </Link>
       <label className="mt-4 block text-[13px]">
         <span className="label-tag">{t('free.search')}</span>
         <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} data-testid="camera-search" className="mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]" />

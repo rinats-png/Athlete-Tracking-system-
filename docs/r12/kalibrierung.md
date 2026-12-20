@@ -2,7 +2,7 @@
 
 Stand: R12.7. Code: `src/domain/biomech/calibration.ts` (rein), Speicher bis R12.9:
 `src/features/workout/calibrationStore.ts` (nur im Arbeitsspeicher). Vertrag: `CalibrationRecordV1` in
-`src/domain/biomech/types.ts` (unverändert). Prüffälle: `tests/biomechCalibration.spec.ts`. Merkmale:
+`src/domain/biomech/types.ts` (unverändert). Prüffälle: `tests/biomechCalibration.spec.ts`, `tests/biomechCalibrationUi.spec.ts`. Merkmale:
 [biomechanik.md](biomechanik.md). **Stufe 3 (synthetisch geprüft)** — keine Aufnahme echter Menschen, keine
 Referenzmessung.
 
@@ -21,16 +21,25 @@ Referenzmessung.
 
 ## 2 Ablauf
 
-1. **Einleitung** — was gemessen wird, dass nichts gespeichert oder gesendet wird außer dem Datensatz, und dass der
-   Schritt übersprungen werden kann.
+Oberfläche: `src/features/workout/CalibrationScreen.tsx`, Route `/plan/kamera/kalibrierung`, erreichbar über den
+Verweis «Kamera kalibrieren (freiwillig)» im Kamera-Schnellstart (`CameraStartScreen.tsx`). Texte `calib.*` in allen
+8 Sprachen (`*.extra.json`).
+
+1. **Einleitung** — was erfasst wird (eigene Ausgangsstellung und Proportionen, kein Idealwert), dass es freiwillig
+   ist, gespeicherte Kalibrierungen je Ansicht mit Qualität und «Löschen», Hinweis «nur bis zum Neuladen».
+   «Überspringen» führt zurück zum Schnellstart.
 2. **Ansicht wählen** — seitlich oder von vorn (wie die Übung gefilmt wird).
-3. **Ruhig stehen** — aufrecht, Arme locker hängend, ganzer Körper im Bild. Puffer 8 s im Speicher, ausgewertet
-   werden die letzten 3 s (`CALIBRATION_BUFFER_S`, `CALIBRATION_WINDOW_S`). Die Qualitätsprüfung (§ 3) läuft live;
-   ein Problem wird mit Text benannt, kein Datensatz entsteht, solange ein blockierendes Problem besteht.
-4. **Optional: Referenzwiederholungen** — mindestens 3 Wiederholungen einer Kamera-Übung im eigenen vollen Umfang
-   und Tempo (`CalibrationReference`). Daraus: `rom`, `sideDiff`, `tempo`. Weniger als 3 → Problem `fewReps`; die
-   Standkalibrierung gilt trotzdem (Qualität · 0,8).
-5. **Speichern oder verwerfen.** Speichern ersetzt den bisherigen Datensatz derselben Ansicht.
+3. **Ruhig stehen** — aufrecht, Arme locker hängend, ganzer Körper im Bild. Puffer 8 s nur im Speicher des
+   Bildschirms, ausgewertet werden die letzten 3 s (`CALIBRATION_BUFFER_S`, `CALIBRATION_WINDOW_S`). Die
+   Qualitätsprüfung (§ 3) läuft live und nennt immer nur das wichtigste Problem; erst wenn 3 s ohne blockierendes
+   Problem vergangen sind, entsteht der Datensatz. Ohne Körper im Bild läuft die Uhr nicht weiter.
+4. **Ergebnis** — Qualität in Prozent, Hinweis «gilt für diese Aufstellung», dann **Speichern** (ersetzt den
+   Datensatz derselben Ansicht) oder **Verwerfen**. Abbrechen und Überspringen gehen in jedem Schritt.
+5. **Referenzwiederholungen (optional, nur Domäne)** — mindestens 3 Wiederholungen einer Kamera-Übung im eigenen
+   vollen Umfang und Tempo (`CalibrationReference`) ergeben `rom`, `sideDiff`, `tempo`. Weniger als 3 → Problem
+   `fewReps`; die Standkalibrierung gilt trotzdem (Qualität · 0,8). Die Oberfläche bietet das noch nicht an: Es
+   gehört an das Ende eines Kamerasatzes («diesen Satz als Referenz übernehmen»), also in `CameraCounter.tsx`
+   (nicht Teil dieses Pakets, Vorschlag).
 
 Rein-Funktionen: `startCalibration()` → `pushCalibrationFrame(state, t, landmarks, aspect)` je Bild →
 `summarizeCalibration(state)` → `calibrationIssues(summary, requireView)` (live) →
@@ -183,7 +192,7 @@ Der Datensatz enthält **keine Bilder, keine Punktfolgen, keinen Namen**, nur Ve
 ## 6 Speicher
 
 - **Bis R12.9:** `src/features/workout/calibrationStore.ts` — `calibrationStore.load()` (alle Datensätze, je Ansicht
-  höchstens einer), `calibrationStore.load(view)`, `calibrationStore.save(record)` (ersetzt dieselbe Ansicht),
+  höchstens einer), `calibrationStore.loadView(view)`, `calibrationStore.save(record)` (ersetzt dieselbe Ansicht),
   `calibrationStore.clear(view?)`, `calibrationStore.subscribe(fn)`; nur im Arbeitsspeicher, nach dem Neuladen leer. Kein `localStorage`, keine Schemaänderung (Regel 2: Schema gehört R12.9).
 - **R12.9:** dauerhafte Ablage je Konto/Athlet in `schema.ts` mit Migration (`v: 1` erlaubt spätere Formate);
   Abgleich nach den Regeln des Abgleichs. Bis dahin ist die Kalibrierung nach dem Neuladen weg — das ist gewollt
@@ -191,7 +200,8 @@ Der Datensatz enthält **keine Bilder, keine Punktfolgen, keinen Namen**, nur Ve
 
 ## 7 Prüfungen (synthetisch, Stufe 3)
 
-`tests/biomechCalibration.spec.ts`, 12 Prüffälle:
+`tests/biomechCalibration.spec.ts`, 13 Prüffälle (rein), und `tests/biomechCalibrationUi.spec.ts`, 2 Prüffälle
+(Oberfläche, Chromiums künstliche Kamera ohne Person, gegen den eigenen Bau):
 
 | Prüfung | Ergebnis |
 |---|---|
@@ -206,6 +216,8 @@ Der Datensatz enthält **keine Bilder, keine Punktfolgen, keinen Namen**, nur Ve
 | Hüftverschiebung | `hip_shift` hat mit Frontkalibrierung kleineres `u` |
 | andere Ansicht | Seitenkalibrierung bei Frontaufnahme → `.rel` mit Grund `calibration` |
 | `calibrationBenefits` | liefert genau die Merkmale mit `benefits`/`required` |
+| Ablage bis R12.9 | je Ansicht ein Datensatz, Speichern ersetzt dieselbe Ansicht, Löschen je Ansicht, Änderungen gemeldet |
+| Oberfläche | Verweis im Schnellstart, Überspringen führt zurück; Kamera ohne Person: Hinweis «Noch kein Körper im Bild.», nach 3,5 s kein Datensatz, Abbrechen gibt die Kamera frei |
 
 ## 8 Grenzen
 

@@ -5365,5 +5365,50 @@
       "seated": "sittende stilling",
       "shouldersElevated": "skuldre hevet"
     }
+  },
+  "calib": {
+    "title": "Kalibrer",
+    "intro": "Stå stille i noen sekunder: Kameraet registrerer utgangsstillingen din og kroppsproporsjonene dine i bildet. Noen verdier leses deretter mot din egen referanse – ikke mot en idealverdi.",
+    "optional": "Frivillig. Uten kalibrering teller og måler kameraet som før. Du kan gjenta eller slette den når som helst.",
+    "viewLabel": "Hvordan filmer du?",
+    "view": {
+      "side": "Fra siden",
+      "front": "Forfra"
+    },
+    "viewName": {
+      "side": "fra siden",
+      "front": "forfra"
+    },
+    "start": "Start kalibrering",
+    "skip": "Hopp over",
+    "none": "Ingen kalibrering ennå.",
+    "saved": "Lagret: {{view}} · kvalitet {{quality}} %",
+    "clear": "Slett",
+    "memoryOnly": "Beholdes foreløpig bare til appen lastes inn på nytt.",
+    "close": "Avbryt kalibrering",
+    "standTitle": "Stå stille",
+    "standHint": {
+      "side": "Med siden mot kameraet, oppreist, armene hengende løst, hele kroppen i bildet.",
+      "front": "Med ansiktet mot kameraet, oppreist, armene hengende løst, hele kroppen i bildet."
+    },
+    "holding": "Bra – hold litt til …",
+    "issue": {
+      "noBody": "Ingen kropp i bildet ennå.",
+      "notStill": "Stå stille, er du snill.",
+      "wrongView": {
+        "side": "Still deg med siden mot kameraet.",
+        "front": "Still deg med ansiktet mot kameraet."
+      },
+      "tooFar": "For langt unna – gå nærmere kameraet.",
+      "tooClose": "For nær eller ikke helt i bildet – gå litt bakover.",
+      "lowVisibility": "Kroppen er vanskelig å se – mer lys eller tettere klær."
+    },
+    "doneTitle": "Kalibrering ferdig",
+    "quality": "Kvalitet {{quality}} %",
+    "doneText": "Gjelder for dette oppsettet ({{view}}). Annen telefon, annen avstand eller annen høyde: kalibrer på nytt.",
+    "save": "Lagre",
+    "discard": "Forkast",
+    "link": "Kalibrer kameraet (frivillig)",
+    "linkDone": "Kalibrert: {{views}}"
   }
 }

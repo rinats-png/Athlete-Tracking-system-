@@ -238,3 +238,27 @@ test('Übersicht: jedes Merkmal mit Kalibrierungsnutzen hat eine Art der Anwendu
     expect(x.note.length).toBeGreaterThan(10)
   }
 })
+
+test('Ablage bis R12.9 (nur Arbeitsspeicher): je Ansicht ein Datensatz, Speichern ersetzt, Löschen je Ansicht', async () => {
+  const { calibrationStore } = await import('../src/features/workout/calibrationStore')
+  calibrationStore.clear()
+  let changes = 0
+  const off = calibrationStore.subscribe(() => changes++)
+  const side = standCalibration('mittel', ORTHO_SIDE).record as CalibrationRecordV1
+  const front = standCalibration('mittel', ORTHO_FRONT).record as CalibrationRecordV1
+  expect(side.view).toBe('side')
+  expect(front.view).toBe('front')
+  calibrationStore.save(side)
+  calibrationStore.save(front)
+  calibrationStore.save({ ...side, id: 'zweite' })
+  expect(calibrationStore.load().length).toBe(2)
+  expect(calibrationStore.loadView('side')?.id).toBe('zweite')
+  expect(calibrationStore.loadView('front')?.id).toBe(front.id)
+  calibrationStore.clear('side')
+  expect(calibrationStore.loadView('side')).toBeNull()
+  expect(calibrationStore.load().length).toBe(1)
+  off()
+  calibrationStore.clear()
+  expect(changes).toBe(4)
+  expect(calibrationStore.load()).toEqual([])
+})

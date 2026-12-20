@@ -5365,5 +5365,50 @@
       "seated": "siddende stilling",
       "shouldersElevated": "skuldre hævet"
     }
+  },
+  "calib": {
+    "title": "Kalibrér",
+    "intro": "Stå stille i et par sekunder: Kameraet registrerer din udgangsstilling og dine kropsproportioner i billedet. Nogle værdier læses derefter i forhold til din egen reference – ikke i forhold til en idealværdi.",
+    "optional": "Frivilligt. Uden kalibrering tæller og måler kameraet som hidtil. Du kan gentage eller slette den når som helst.",
+    "viewLabel": "Hvordan filmer du?",
+    "view": {
+      "side": "Fra siden",
+      "front": "Forfra"
+    },
+    "viewName": {
+      "side": "fra siden",
+      "front": "forfra"
+    },
+    "start": "Start kalibrering",
+    "skip": "Spring over",
+    "none": "Ingen kalibrering endnu.",
+    "saved": "Gemt: {{view}} · kvalitet {{quality}} %",
+    "clear": "Slet",
+    "memoryOnly": "Gemmes indtil videre kun, indtil appen genindlæses.",
+    "close": "Afbryd kalibrering",
+    "standTitle": "Stå stille",
+    "standHint": {
+      "side": "Med siden til kameraet, oprejst, armene hængende løst, hele kroppen i billedet.",
+      "front": "Med ansigtet mod kameraet, oprejst, armene hængende løst, hele kroppen i billedet."
+    },
+    "holding": "Godt – hold lige lidt endnu …",
+    "issue": {
+      "noBody": "Endnu ingen krop i billedet.",
+      "notStill": "Stå venligst stille.",
+      "wrongView": {
+        "side": "Stil dig med siden til kameraet.",
+        "front": "Stil dig med ansigtet mod kameraet."
+      },
+      "tooFar": "For langt væk – gå tættere på kameraet.",
+      "tooClose": "For tæt på eller ikke helt i billedet – gå lidt tilbage.",
+      "lowVisibility": "Kroppen er svær at se – mere lys eller tættere siddende tøj."
+    },
+    "doneTitle": "Kalibrering færdig",
+    "quality": "Kvalitet {{quality}} %",
+    "doneText": "Gælder for denne opstilling ({{view}}). Anden telefon, anden afstand eller anden højde: kalibrér igen.",
+    "save": "Gem",
+    "discard": "Kassér",
+    "link": "Kalibrér kameraet (frivilligt)",
+    "linkDone": "Kalibreret: {{views}}"
   }
 }

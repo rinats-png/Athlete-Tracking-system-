@@ -50,7 +50,7 @@ dem Einhängepunkt von R12.8 (`feedback.current?.frame(lm, v, now / 1000)`), nic
 
 ```ts
 // beim Start des Satzes
-bio.current = startBiomech(rule, loadCalibrations())            // Kalibrierung optional
+bio.current = startBiomech(rule, calibrationStore.load())      // Kalibrierung optional (R12.7)
 front.current = FRONT_REP_RULES.includes(rule.id) && view === 'front' ? startFrontReps(rule) : null
 // je Bild, direkt neben feedback.current?.frame(...)
 bio.current = pushBiomechFrame(bio.current, now / 1000, lm, v, aspect)
@@ -242,7 +242,8 @@ wird; «messung»: Messfehler bzw. Grenzen der Videomessung. Keine Quelle liefer
 
 `KYDON_NO_SERVER=1 npx playwright test tests/biomech*.spec.ts --project=phone --workers=1`
 
-61 Prüffälle (49 in `tests/biomech.spec.ts`, 12 in `tests/biomechCalibration.spec.ts`), alle grün, rund 6 s.
+62 reine Prüffälle (49 in `tests/biomech.spec.ts`, 13 in `tests/biomechCalibration.spec.ts`), alle grün, rund 6 s;
+dazu 2 Oberflächenprüffälle der Kalibrierung (`tests/biomechCalibrationUi.spec.ts`, eigener Bau).
 Wahrheit = Winkel bzw. Lage der 3D-Strichfigur (`tests/biomechSynth.ts`), Bildpunkte mit Rauschen (Standard
 σ = 0,003 Bildanteile, 30 Bilder/s, 3 Körperbauten). Synthetische Prüfung, keine Messdaten.
 

@@ -5365,5 +5365,50 @@
       "seated": "posición sentada",
       "shouldersElevated": "hombros elevados"
     }
+  },
+  "calib": {
+    "title": "Calibrar",
+    "intro": "Quédate quieto unos segundos: la cámara registra tu posición inicial y las proporciones de tu cuerpo en la imagen. Después, algunos valores se leen frente a tu propia referencia, no frente a un valor ideal.",
+    "optional": "Opcional. Sin calibración, la cámara cuenta y mide como antes. Puedes repetirla o borrarla cuando quieras.",
+    "viewLabel": "¿Cómo grabas?",
+    "view": {
+      "side": "De lado",
+      "front": "De frente"
+    },
+    "viewName": {
+      "side": "de lado",
+      "front": "de frente"
+    },
+    "start": "Iniciar calibración",
+    "skip": "Omitir",
+    "none": "Aún no hay calibración.",
+    "saved": "Guardada: {{view}} · calidad {{quality}} %",
+    "clear": "Borrar",
+    "memoryOnly": "Por ahora solo se conserva hasta que se recargue la app.",
+    "close": "Cancelar calibración",
+    "standTitle": "Quédate quieto",
+    "standHint": {
+      "side": "De lado a la cámara, erguido, brazos sueltos, todo el cuerpo en la imagen.",
+      "front": "De cara a la cámara, erguido, brazos sueltos, todo el cuerpo en la imagen."
+    },
+    "holding": "Bien, aguanta un momento más …",
+    "issue": {
+      "noBody": "Todavía no hay ningún cuerpo en la imagen.",
+      "notStill": "Quédate quieto, por favor.",
+      "wrongView": {
+        "side": "Colócate de lado a la cámara.",
+        "front": "Colócate de cara a la cámara."
+      },
+      "tooFar": "Demasiado lejos: acércate a la cámara.",
+      "tooClose": "Demasiado cerca o no del todo en la imagen: retrocede un poco.",
+      "lowVisibility": "El cuerpo se distingue mal: más luz o ropa más ajustada."
+    },
+    "doneTitle": "Calibración lista",
+    "quality": "Calidad {{quality}} %",
+    "doneText": "Vale para esta colocación ({{view}}). Otro móvil, otra distancia u otra altura: vuelve a calibrar.",
+    "save": "Guardar",
+    "discard": "Descartar",
+    "link": "Calibrar la cámara (opcional)",
+    "linkDone": "Calibrada: {{views}}"
   }
 }
