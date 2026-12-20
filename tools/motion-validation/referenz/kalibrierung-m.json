@@ -1,0 +1,82 @@
+{
+ "gruppe": [
+  "S07",
+  "S10"
+ ],
+ "bestimmt": "2026-12-20T12:46:15.953Z",
+ "verfahren": "Median der Zeitfehler (KYDON − Marke, s) über die inneren Wiederholungen je Variante",
+ "versatzS": {
+  "seite_rechts_30_unverrauscht": {
+   "zaehlT": 0.017,
+   "beginn": 0.37,
+   "tief": 0.01,
+   "ende": -0.12,
+   "exz": -0.37,
+   "konz": -0.12
+  },
+  "seite_rechts_30_verrauscht": {
+   "zaehlT": 0.02,
+   "beginn": 0.35,
+   "tief": 0,
+   "ende": -0.11,
+   "exz": -0.33,
+   "konz": -0.13
+  },
+  "seite_rechts_30_unverrauscht_hjc": {
+   "zaehlT": 0.013,
+   "beginn": 0.33,
+   "tief": 0.01,
+   "ende": -0.12,
+   "exz": -0.32,
+   "konz": -0.13
+  },
+  "seite_rechts_30_verrauscht_hjc": {
+   "zaehlT": 0.02,
+   "beginn": 0.31,
+   "tief": 0.01,
+   "ende": -0.11,
+   "exz": -0.31,
+   "konz": -0.12
+  },
+  "seite_links_30_verrauscht": {
+   "zaehlT": 0.017,
+   "beginn": 0.35,
+   "tief": 0.01,
+   "ende": -0.12,
+   "exz": -0.33,
+   "konz": -0.13
+  },
+  "seite_rechts_30_unverrauscht_ohneStand": {
+   "zaehlT": 0.017,
+   "beginn": 0.37,
+   "tief": 0.01,
+   "ende": -0.12,
+   "exz": -0.37,
+   "konz": -0.12
+  },
+  "seite_rechts_15_verrauscht": {
+   "zaehlT": 0.033,
+   "beginn": 0.33,
+   "tief": 0.01,
+   "ende": -0.1,
+   "exz": -0.33,
+   "konz": -0.11
+  },
+  "schraeg45_30_verrauscht": {
+   "zaehlT": null,
+   "beginn": null,
+   "tief": null,
+   "ende": null,
+   "exz": null,
+   "konz": null
+  },
+  "front_30_verrauscht": {
+   "zaehlT": null,
+   "beginn": null,
+   "tief": null,
+   "ende": null,
+   "exz": null,
+   "konz": null
+  }
+ }
+}
