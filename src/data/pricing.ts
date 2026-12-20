@@ -474,6 +474,18 @@ export const COACH_RANK: readonly CoachTierId[] = COACH_TIERS.map((tier) => tier
  */
 export const FOUNDER_OFFER = { percentOff: 30, firstCoaches: 100 } as const
 
+/**
+ * Ob der Hinweis auf den Gründerpreis erscheint.
+ *
+ * Beides muss an sein: der Schalter des Baus UND der Bezahlweg. Bis R12 hing
+ * der Hinweis nur am Schalter — mit `VITE_FOUNDER_OFFER=on` und ausgeschaltetem
+ * Bezahlweg stand ein Rabatt direkt unter «Noch kann nichts gekauft werden».
+ * Ein Angebot, das man nicht einlösen kann, ist keins (R12.1a, Z04).
+ */
+export function founderOfferVisible(flag: string | undefined, billingEnabled: boolean): boolean {
+  return flag === 'on' && billingEnabled
+}
+
 export function coachTier(id: CoachTierId): CoachTier {
   return COACH_TIERS.find((tier) => tier.id === id)!
 }

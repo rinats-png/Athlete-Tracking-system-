@@ -1,5 +1,5 @@
 {
-  "stand": "R12 Start",
+  "stand": "2026-12-20",
   "regeln": "docs/r12/agenten-briefing.md",
   "pakete": [
     {
@@ -18,10 +18,15 @@
         "docs/r11/abschlussbericht.md",
         "docs/r11/ux-ui.md"
       ],
-      "stand": "offen",
-      "basis": null,
-      "zweig": null,
-      "commits": []
+      "stand": "erledigt",
+      "basis": "0f588f4",
+      "zweig": "kydon-redesign",
+      "commits": [
+        "4ec35fa",
+        "a8fea3e",
+        "19bab26",
+        "6a718b0"
+      ]
     },
     {
       "id": "R12.2",
@@ -78,10 +83,16 @@
       "quelle": [
         "docs/r11/bewegungsanalyse.md"
       ],
-      "stand": "offen",
-      "basis": null,
-      "zweig": null,
-      "commits": []
+      "stand": "erledigt (Stufe 3)",
+      "basis": "4ec35fa",
+      "zweig": "worktree-agent-a5214e199babea38c",
+      "commits": [
+        "8f58356",
+        "74d3e29",
+        "f7ecd95",
+        "d53e44e",
+        "b0641cb"
+      ]
     },
     {
       "id": "R12.17+R12.5",
@@ -179,10 +190,13 @@
         "docs/r12/referenzdatensaetze.md"
       ],
       "quelle": [],
-      "stand": "offen",
-      "basis": null,
-      "zweig": null,
-      "commits": []
+      "stand": "erledigt (Stufe 0)",
+      "basis": "4ec35fa",
+      "zweig": "worktree-agent-a3f824c92d531bb1b",
+      "commits": [
+        "002c842",
+        "c94b054 (Zusammenführung)"
+      ]
     },
     {
       "id": "R12.15",
@@ -200,10 +214,14 @@
         "docs/r11/uebungskatalog-pruefung.md",
         "docs/training-engine.md"
       ],
-      "stand": "offen",
-      "basis": null,
-      "zweig": null,
-      "commits": []
+      "stand": "erledigt (Abnahme offen)",
+      "basis": "4ec35fa",
+      "zweig": "worktree-agent-ac8faaf0d3378cf8d",
+      "commits": [
+        "bb70292",
+        "240ff8d",
+        "e6b5889 (M1, Koordinator)"
+      ]
     },
     {
       "id": "R12.1a",
@@ -217,10 +235,16 @@
       "quelle": [
         "docs/r11/funktionsmatrix.json"
       ],
-      "stand": "offen",
-      "basis": null,
-      "zweig": null,
-      "commits": []
+      "stand": "erledigt",
+      "basis": "4ec35fa",
+      "zweig": "worktree-agent-af90c0ebb41d96866",
+      "commits": [
+        "5012946",
+        "953f288",
+        "a71c868",
+        "e474982",
+        "62b6d97"
+      ]
     },
     {
       "id": "R12.1b",
@@ -236,10 +260,16 @@
       "quelle": [
         "docs/r11/funktionsmatrix.json"
       ],
-      "stand": "offen",
-      "basis": null,
-      "zweig": null,
-      "commits": []
+      "stand": "teilweise (20 von 62 auf 5)",
+      "basis": "4ec35fa",
+      "zweig": "worktree-agent-aa92f685b8aa1625f",
+      "commits": [
+        "6dbb748",
+        "b1ef706",
+        "d825fc2",
+        "20fbc2b",
+        "cd19bef"
+      ]
     },
     {
       "id": "R12.6+R12.7",

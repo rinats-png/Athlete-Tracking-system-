@@ -5134,6 +5134,214 @@
     "discarded": "Descartados: {{early}} salidas en falso, {{fast}} por debajo de 100 ms, {{slow}} omitidos, {{wrong}} erróneos, {{out}} valores atípicos.",
     "noNorms": "Los milisegundos en pantalla dependen del dispositivo (frecuencia de refresco, táctil). Por eso no hay valoración frente a normas ni comparación con otros dispositivos; más rápido o más lento solo por encima de tu propio error de medición."
   },
+  "jump": {
+    "eyebrow": "Análisis del movimiento",
+    "title": "Salto con cámara",
+    "intro": "Tiempo de vuelo, altura de salto, tiempo de contacto y RSI a partir de un vídeo a cámara lenta, analizados en tu dispositivo.",
+    "entry": "Salto con cámara",
+    "entrySub": "Experimental · cámara lenta, grabado de lado",
+    "unvalidated": "Experimental · no validado",
+    "unvalidatedNote": "Los valores proceden de puntos corporales estimados y aún no se han comprobado con una plataforma de contacto o de fuerza. Cada valor va con su banda. Nada se guarda como resultado de test.",
+    "previewOnly": {
+      "title": "Todavía en prueba",
+      "body": "El análisis del salto con cámara aún no se ha comprobado con un aparato de medida y por eso solo se ve en la vista previa."
+    },
+    "test": {
+      "label": "Test",
+      "cmj": "CMJ",
+      "sj": "SJ",
+      "dj": "Drop jump",
+      "rj": "Serie",
+      "single": "Una pierna",
+      "slj": "Salto horizontal"
+    },
+    "testName": {
+      "cmj": "Countermovement jump",
+      "sj": "Squat jump",
+      "dj": "Drop jump",
+      "rj": "Serie de saltos",
+      "single": "Salto a una pierna",
+      "slj": "Salto horizontal sin carrera"
+    },
+    "testHint": {
+      "cmj": "Manos en la cadera, quieto, baja rápido y salta al máximo sin pausa. Aterriza con los dos pies y quédate quieto.",
+      "sj": "Ponte en sentadilla y mantén la posición, luego salta sin rebote. La app avisa si bajas antes del despegue.",
+      "dj": "Déjate caer del cajón hacia delante, aterriza con los dos pies y salta de inmediato lo más alto posible. Indica abajo la altura del cajón.",
+      "rj": "Varios saltos seguidos con contacto corto con el suelo. Se cuentan todos los saltos del vídeo.",
+      "single": "De pie sobre una pierna, el otro pie queda en el aire. Para comparar lados, un vídeo por pierna.",
+      "slj": "Graba de lado, móvil en horizontal. Para la distancia, toca dos puntos del suelo con distancia conocida, por ejemplo en una cinta métrica en el plano del salto."
+    },
+    "setup": {
+      "title": "Cómo grabar",
+      "side": "De lado, móvil fijo a la altura de la cadera (trípode o apoyado), todo el cuerpo con los pies en la imagen.",
+      "slow": "Cámara lenta a 120 o 240 fotogramas por segundo. Por debajo de 100 fotogramas por segundo la app no da valores.",
+      "still": "Quédate quieto un segundo antes y después del salto: así la app determina el suelo.",
+      "light": "Buena luz, zapatillas bien distinguibles del suelo, nada delante de los pies."
+    },
+    "slow": {
+      "label": "Factor de cámara lenta",
+      "note": "Algunos móviles guardan la cámara lenta estirada: 240 fotogramas por segundo reproducidos a 30 dan el factor 8. Si el archivo se reproduce a velocidad normal, deja el factor 1. La app comprueba el factor con la trayectoria de vuelo de la cadera.",
+      "x": "×{{n}}"
+    },
+    "drop": {
+      "label": "Altura del cajón",
+      "note": "Solo para el protocolo de prueba. Los valores de RSI con alturas de cajón distintas no son comparables."
+    },
+    "record": "Grabar",
+    "choose": "Elegir vídeo",
+    "loading": "Abriendo el vídeo …",
+    "unreadable": "Este vídeo no se puede leer aquí. Prueba otro archivo u otro navegador.",
+    "empty": "Se leyeron muy pocos fotogramas del vídeo.",
+    "privacy": "El vídeo se queda en tu dispositivo. No se guardan ni el vídeo, ni los puntos corporales, ni los valores.",
+    "analyze": "Analizar",
+    "again": "Nuevo vídeo",
+    "cancel": "Cancelar",
+    "progress": {
+      "model": "Cargando el modelo de pose …",
+      "reading": "Fotograma a fotograma: {{percent}} %"
+    },
+    "modelError": "No se pudo cargar el modelo de pose. Puedes marcar despegue y aterrizaje a mano más abajo.",
+    "settingsTitle": "Test y factor de cámara lenta",
+    "settingsNote": "Un cambio recalcula con los mismos fotogramas; tus correcciones empiezan de nuevo.",
+    "calib": {
+      "title": "Calibración para la distancia",
+      "note": "Dos puntos del suelo en el plano del salto cuya distancia conoces. Cuanto más separados, más preciso.",
+      "hint": "Toca el punto {{n}} de 2.",
+      "set": "Los dos puntos están marcados.",
+      "meters": "Distancia entre los puntos",
+      "clear": "Marcar los puntos de nuevo",
+      "missing": "Sin calibración la app no muestra la distancia."
+    },
+    "timing": {
+      "title": "Base de tiempo",
+      "note": "El tiempo se cuenta con las marcas de tiempo de los propios fotogramas, no con el dato del archivo. Cada instante tiene una incertidumbre de al menos un intervalo de fotograma.",
+      "fps": "{{fps}} fotogramas por segundo real",
+      "frames": "{{count}} fotogramas, intervalo {{ms}} ms",
+      "file": "Archivo: {{fps}} fotogramas por segundo ({{ms}} ms), factor de cámara lenta {{n}}",
+      "dropped": "Fotogramas saltados al leer: {{count}}",
+      "truncated": "Detenido tras {{count}} fotogramas: elige un vídeo más corto.",
+      "issue": {
+        "seek": "Este navegador no da marcas de tiempo de los fotogramas. Sin ellas la app no da tiempos.",
+        "too_few_frames": "Muy pocos fotogramas para un análisis.",
+        "fps": "Solo {{fps}} fotogramas por segundo real: demasiado poco, se necesitan al menos 100. Si es cámara lenta, revisa el factor."
+      }
+    },
+    "timebase": {
+      "consistent": "La trayectoria de vuelo de la cadera encaja con la gravedad: base de tiempo plausible.",
+      "inconsistent": "La trayectoria de vuelo no encaja con la gravedad: probablemente el factor de cámara lenta es incorrecto. Valores retenidos.",
+      "suggest": "Recalcular con el factor {{n}}"
+    },
+    "signals": {
+      "no_person": "No se detectó ninguna persona. Puedes marcar despegue y aterrizaje a mano.",
+      "no_legs": "Las piernas y los pies no se detectaron de forma continua. Puedes marcar despegue y aterrizaje a mano.",
+      "no_stand": "No se encontró una posición quieta, de la que sale el suelo. Quédate quieto antes y después del salto. Marcar a mano sigue funcionando."
+    },
+    "fail": {
+      "no_signals": "Sin puntos corporales no hay propuestas.",
+      "no_flight": "No se detectó ningún vuelo.",
+      "dj_no_drop": "No se detectó la caída desde el cajón. ¿Has elegido el test correcto?",
+      "too_few_jumps": "Se detectaron menos de dos saltos. Para un salto único, elige CMJ."
+    },
+    "result": {
+      "title": "Mediciones",
+      "flightMs": "Tiempo de vuelo",
+      "heightCm": "Altura de salto",
+      "contactMs": "Tiempo de contacto",
+      "rsi": "RSI",
+      "distance": "Distancia",
+      "count": "Saltos",
+      "band": "Banda {{lo}}–{{hi}}",
+      "best": "Más alto: salto {{n}}",
+      "meanNote": "Medias de todos los saltos con valor mostrado; ± es media banda.",
+      "manual": "Con corrección manual · no validado",
+      "incomplete": "Despegue y aterrizaje aún no están marcados por completo.",
+      "formula": "Altura = g · t² / 8 a partir del tiempo de vuelo (Bosco et al. 1983). RSI = altura en m / tiempo de contacto en s.",
+      "sljHeight": "En el salto horizontal no vale la altura a partir del tiempo de vuelo.",
+      "omit": {
+        "timing": "no se muestra: base de tiempo demasiado gruesa",
+        "timebase": "retenido: revisa el factor de cámara lenta",
+        "implausible": "no se muestra: fuera del rango plausible",
+        "band": "no se muestra: banda demasiado ancha, hacen falta más fotogramas por segundo"
+      }
+    },
+    "warn": {
+      "several_jumps": "Varios vuelos en el vídeo: cuenta el más largo.",
+      "landing_flexed": "Al aterrizar, la cadera estaba más baja que en el despegue. Así se alarga el tiempo de vuelo y se sobrestima la altura (Linthorne 2001).",
+      "sj_countermovement": "La cadera bajó antes del despegue: es un contramovimiento, no un squat jump puro.",
+      "sj_no_hold": "No se detectó una pausa quieta en la sentadilla.",
+      "irregular_frames": "Los intervalos entre fotogramas varían mucho (frecuencia de fotogramas variable).",
+      "pose_gaps": "En muchos fotogramas no se detectó ninguna persona.",
+      "event_gap": "Faltan fotogramas en el despegue o el aterrizaje: la banda es más ancha.",
+      "single_both_feet": "En el despegue los dos pies estaban en el suelo.",
+      "floor_from_contact": "Sin posición quieta: el suelo se estimó a partir de los contactos.",
+      "timebase_unchecked": "No se pudo comprobar la base de tiempo con la trayectoria de vuelo. Revisa tú el factor de cámara lenta."
+    },
+    "sides": {
+      "title": "Comparación de lados",
+      "note": "Analiza un vídeo por pierna y guarda el valor. Los valores solo se mantienen hasta que salgas de esta página. Una diferencia solo cuenta si las bandas no se solapan.",
+      "leg": "Pierna de salto: {{side}}",
+      "unknown": "Pierna de salto no detectada con claridad.",
+      "keep": "Guardar como {{side}}",
+      "kept": "{{side}}: {{value}} cm (banda {{lo}}–{{hi}})",
+      "within": "La diferencia está dentro del error de medida.",
+      "outside": "{{side}} {{diff}} cm más alto: más que el error de medida."
+    },
+    "side": {
+      "L": "izquierda",
+      "R": "derecha"
+    },
+    "feet": {
+      "title": "Pie izquierdo y derecho",
+      "note": "El instante de cada pie por separado a partir de los puntos del pie. Una diferencia solo cuenta si supera el error de medida de ambos pies.",
+      "takeoff": "Despegue: pie {{side}} {{ms}} ms más tarde (error de medida ± {{u}} ms)",
+      "landing": "Aterrizaje: pie {{side}} {{ms}} ms más tarde (error de medida ± {{u}} ms)",
+      "takeoffWithin": "Despegue: ninguna diferencia por encima del error de medida (± {{u}} ms)",
+      "landingWithin": "Aterrizaje: ninguna diferencia por encima del error de medida (± {{u}} ms)"
+    },
+    "kin": {
+      "title": "Movimiento en la imagen",
+      "side": "Lado hacia la cámara: {{side}}",
+      "note": "Ángulos en la imagen (2D), no ángulos articulares anatómicos ni un juicio técnico. Solo son correctos si se graba perpendicular a la dirección del salto.",
+      "depth": "Profundidad del movimiento",
+      "depthValue": "{{pct}} % de la longitud de la pierna",
+      "knee": "Menor ángulo de rodilla antes del despegue",
+      "hip": "Menor ángulo de cadera antes del despegue",
+      "landingKnee": "Menor ángulo de rodilla tras el aterrizaje"
+    },
+    "editor": {
+      "title": "Fotograma a fotograma",
+      "note": "Las propuestas se pueden cambiar: elige un evento, busca el fotograma, márcalo. Despegue = primer fotograma sin contacto con el suelo, aterrizaje = primer fotograma con contacto.",
+      "events": "Eventos",
+      "takeoff": "Despegue {{n}}",
+      "landing": "Aterrizaje {{n}}",
+      "auto": "propuesta",
+      "manual": "a mano",
+      "frame": "Fotograma {{n}} de {{total}} · {{ms}} ms",
+      "prev": "1 fotograma atrás",
+      "next": "1 fotograma adelante",
+      "prev10": "10 fotogramas atrás",
+      "next10": "10 fotogramas adelante",
+      "set": "Marcar {{event}} aquí",
+      "reset": "Restaurar la propuesta",
+      "state": "{{event}}: fotograma {{n}}, {{ms}} ms ± {{u}} ms",
+      "order": "El orden no encaja: cada despegue debe ir antes de su aterrizaje.",
+      "timeline": "Altura del punto más bajo del pie sobre el suelo; en discontinuo, el umbral de detección.",
+      "manualMode": "Marcar a mano",
+      "addJump": "Añadir otro salto"
+    },
+    "ref": {
+      "title": "Comparación con un aparato de medida",
+      "note": "Para comprobar la cámara: mide el mismo salto a la vez con una plataforma de contacto o de fuerza e introdúcelo aquí. No se envía nada; solo tú descargas el protocolo.",
+      "device": "Aparato",
+      "devicePlaceholder": "p. ej. plataforma de contacto",
+      "flight": "Tiempo de vuelo del aparato",
+      "contact": "Tiempo de contacto del aparato",
+      "inBand": "El valor del aparato está dentro de la banda de la cámara (diferencia {{diff}} ms).",
+      "outBand": "El valor del aparato está fuera de la banda de la cámara (diferencia {{diff}} ms).",
+      "download": "Descargar el protocolo de prueba",
+      "downloadNote": "JSON con base de tiempo, eventos, valores con banda, avisos y valor del aparato: sin vídeo ni puntos corporales."
+    }
+  },
   "barPath": {
     "eyebrow": "Entrenamiento",
     "title": "Trayectoria de la barra",
@@ -5263,6 +5471,47 @@
       "loss": "Pérdida de velocidad −{{percent}} % (±{{band}})",
       "lossNoise": "Pérdida de velocidad dentro del error de medida (±{{band}})",
       "velocity": "m/s, sin verificar: {{values}}"
+    }
+  },
+  "motionModel": {
+    "skipped": "No contadas: {{n}} · última {{reason}}",
+    "rejected": "no corresponde al ejercicio ({{feature}})",
+    "unassessable": "no evaluable ({{why}})",
+    "reason": {
+      "view": "vista incorrecta",
+      "occluded": "puntos del cuerpo ocultos",
+      "lowVisibility": "detección insegura",
+      "fewFrames": "demasiado pocas imágenes",
+      "sequence": "secuencia incompleta",
+      "landing": "aterrizaje tras el salto"
+    },
+    "req": {
+      "trunkUpright": "tronco erguido",
+      "trunkInclined": "tronco inclinado hacia delante",
+      "lying": "tumbado boca arriba",
+      "armAway": "brazo separado del tronco",
+      "armAtSide": "brazo pegado al cuerpo",
+      "upperArmBack": "brazo hacia atrás",
+      "armsStraight": "brazos estirados",
+      "armsLocked": "brazos estirados arriba",
+      "handRises": "la mano sube",
+      "handPathLevel": "la mano tira en horizontal",
+      "handsOverhead": "manos por encima de la cabeza",
+      "handsAtShoulder": "manos a la altura de los hombros",
+      "handsAboveShoulders": "manos por encima de los hombros",
+      "handsLow": "manos abajo",
+      "handsAtChest": "manos a la altura del pecho",
+      "handsForward": "manos delante",
+      "handsBelowKnee": "manos por debajo de la rodilla",
+      "bodyRises": "el cuerpo sube",
+      "hipDescends": "la cadera baja",
+      "kneeAndHip": "rodillas y cadera se flexionan juntas",
+      "hipDominant": "flexión desde la cadera",
+      "feetStayDown": "los pies se quedan abajo",
+      "legsStraight": "piernas estiradas",
+      "kneesBent": "rodillas flexionadas",
+      "seated": "posición sentada",
+      "shouldersElevated": "hombros elevados"
     }
   }
 }

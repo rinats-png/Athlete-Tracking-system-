@@ -5134,6 +5134,214 @@
     "discarded": "Écartés : {{early}} faux départs, {{fast}} sous 100 ms, {{slow}} manqués, {{wrong}} erronés, {{out}} valeurs aberrantes.",
     "noNorms": "Les millisecondes à l’écran dépendent de l’appareil (fréquence d’affichage, tactile). Donc pas d’évaluation par rapport à des normes ni de comparaison avec d’autres appareils ; plus rapide ou plus lent seulement au-delà de ta propre erreur de mesure."
   },
+  "jump": {
+    "eyebrow": "Analyse du mouvement",
+    "title": "Saut par caméra",
+    "intro": "Temps de vol, hauteur de saut, temps de contact et RSI à partir d’une vidéo au ralenti – analysés sur ton appareil.",
+    "entry": "Saut par caméra",
+    "entrySub": "Expérimental · ralenti, filmé de côté",
+    "unvalidated": "Expérimental · non validé",
+    "unvalidatedNote": "Les valeurs proviennent de points du corps estimés et n’ont pas encore été vérifiées avec un tapis de contact ou une plateforme de force. Chaque valeur est donnée avec sa bande. Rien n’est enregistré comme résultat de test.",
+    "previewOnly": {
+      "title": "Encore à l’essai",
+      "body": "L’analyse du saut par caméra n’a pas encore été vérifiée avec un appareil de mesure et n’est donc visible qu’en aperçu."
+    },
+    "test": {
+      "label": "Test",
+      "cmj": "CMJ",
+      "sj": "SJ",
+      "dj": "Drop jump",
+      "rj": "Série",
+      "single": "Une jambe",
+      "slj": "Saut en longueur"
+    },
+    "testName": {
+      "cmj": "Countermovement jump",
+      "sj": "Squat jump",
+      "dj": "Drop jump",
+      "rj": "Série de sauts",
+      "single": "Saut sur une jambe",
+      "slj": "Saut en longueur sans élan"
+    },
+    "testHint": {
+      "cmj": "Mains sur les hanches, rester immobile, descendre rapidement et sauter au maximum sans pause. Atterrir sur les deux pieds, puis rester immobile.",
+      "sj": "Prendre la position accroupie et la tenir, puis sauter sans rebond. L’app signale toute descente avant l’impulsion.",
+      "dj": "Se laisser tomber de la box vers l’avant, atterrir sur les deux pieds et sauter immédiatement le plus haut possible. Saisir la hauteur de la box ci-dessous.",
+      "rj": "Plusieurs sauts à la suite avec un contact au sol court. Tous les sauts de la vidéo sont pris en compte.",
+      "single": "Se tenir sur une jambe, l’autre pied reste en l’air. Pour comparer les côtés, une vidéo par jambe.",
+      "slj": "Filmer de côté, téléphone à l’horizontale. Pour la distance, toucher deux points au sol à distance connue, par exemple sur un mètre ruban dans le plan du saut."
+    },
+    "setup": {
+      "title": "Comment filmer",
+      "side": "De côté, téléphone stable à hauteur de hanche (trépied ou posé), corps entier avec les pieds dans l’image.",
+      "slow": "Ralenti à 120 ou 240 images par seconde. En dessous de 100 images par seconde, l’app ne donne aucune valeur.",
+      "still": "Rester immobile environ une seconde avant et après le saut – l’app en déduit le sol.",
+      "light": "Lumière vive, chaussures bien distinctes du sol, rien devant les pieds."
+    },
+    "slow": {
+      "label": "Facteur de ralenti",
+      "note": "Certains téléphones enregistrent le ralenti étiré : 240 images par seconde lues à 30 donnent le facteur 8. Si le fichier est lu à vitesse normale, garder le facteur 1. L’app vérifie le facteur sur la trajectoire de vol de la hanche.",
+      "x": "×{{n}}"
+    },
+    "drop": {
+      "label": "Hauteur de la box",
+      "note": "Uniquement pour le protocole de contrôle. Les valeurs de RSI de hauteurs de box différentes ne sont pas comparables."
+    },
+    "record": "Filmer",
+    "choose": "Choisir une vidéo",
+    "loading": "Ouverture de la vidéo …",
+    "unreadable": "Cette vidéo ne peut pas être lue ici. Essaie un autre fichier ou un autre navigateur.",
+    "empty": "Trop peu d’images ont été lues dans la vidéo.",
+    "privacy": "La vidéo reste sur ton appareil. Ni la vidéo, ni les points du corps, ni les valeurs ne sont enregistrés.",
+    "analyze": "Analyser",
+    "again": "Nouvelle vidéo",
+    "cancel": "Annuler",
+    "progress": {
+      "model": "Chargement du modèle de pose …",
+      "reading": "Image par image : {{percent}} %"
+    },
+    "modelError": "Le modèle de pose n’a pas pu être chargé. Tu peux placer l’impulsion et l’atterrissage à la main ci-dessous.",
+    "settingsTitle": "Test et facteur de ralenti",
+    "settingsNote": "Une modification recalcule à partir des mêmes images ; tes corrections recommencent alors à zéro.",
+    "calib": {
+      "title": "Calibrage pour la distance",
+      "note": "Deux points au sol dans le plan du saut dont tu connais l’écart. Plus ils sont éloignés, plus c’est précis.",
+      "hint": "Touche le point {{n}} sur 2.",
+      "set": "Les deux points sont placés.",
+      "meters": "Écart entre les points",
+      "clear": "Replacer les points",
+      "missing": "Sans calibrage, l’app n’affiche pas de distance."
+    },
+    "timing": {
+      "title": "Base de temps",
+      "note": "Le temps est compté avec les horodatages des images elles-mêmes, pas avec l’indication du fichier. Chaque instant est incertain d’au moins un intervalle d’image.",
+      "fps": "{{fps}} images par seconde réelle",
+      "frames": "{{count}} images, intervalle {{ms}} ms",
+      "file": "Fichier : {{fps}} images par seconde ({{ms}} ms), facteur de ralenti {{n}}",
+      "dropped": "Images sautées à la lecture : {{count}}",
+      "truncated": "Arrêté après {{count}} images – choisis une vidéo plus courte.",
+      "issue": {
+        "seek": "Ce navigateur ne fournit pas d’horodatage des images. Sans eux, l’app ne donne aucun temps.",
+        "too_few_frames": "Trop peu d’images pour une analyse.",
+        "fps": "Seulement {{fps}} images par seconde réelle – trop grossier, il en faut au moins 100. Pour un ralenti, vérifie le facteur."
+      }
+    },
+    "timebase": {
+      "consistent": "La trajectoire de vol de la hanche correspond à la pesanteur – base de temps plausible.",
+      "inconsistent": "La trajectoire de vol ne correspond pas à la pesanteur – le facteur de ralenti est probablement faux. Valeurs retenues.",
+      "suggest": "Recalculer avec le facteur {{n}}"
+    },
+    "signals": {
+      "no_person": "Aucune personne détectée. Tu peux placer l’impulsion et l’atterrissage à la main.",
+      "no_legs": "Les jambes et les pieds n’ont pas été détectés en continu. Tu peux placer l’impulsion et l’atterrissage à la main.",
+      "no_stand": "Aucune position immobile trouvée – le sol en est déduit. Rester immobile avant et après le saut. Le placement à la main reste possible."
+    },
+    "fail": {
+      "no_signals": "Sans points du corps, pas de propositions.",
+      "no_flight": "Aucun vol détecté.",
+      "dj_no_drop": "Aucune chute depuis la box détectée. Le bon test est-il choisi ?",
+      "too_few_jumps": "Moins de deux sauts détectés. Pour un saut unique, choisis CMJ."
+    },
+    "result": {
+      "title": "Mesures",
+      "flightMs": "Temps de vol",
+      "heightCm": "Hauteur de saut",
+      "contactMs": "Temps de contact",
+      "rsi": "RSI",
+      "distance": "Distance",
+      "count": "Sauts",
+      "band": "Bande {{lo}}–{{hi}}",
+      "best": "Le plus haut : saut {{n}}",
+      "meanNote": "Moyennes sur tous les sauts avec valeur affichée ; ± correspond à la demi-bande.",
+      "manual": "Avec correction manuelle · non validé",
+      "incomplete": "L’impulsion et l’atterrissage ne sont pas encore entièrement placés.",
+      "formula": "Hauteur = g · t² / 8 à partir du temps de vol (Bosco et al. 1983). RSI = hauteur en m / temps de contact en s.",
+      "sljHeight": "Pour le saut en longueur sans élan, la hauteur tirée du temps de vol ne s’applique pas.",
+      "omit": {
+        "timing": "non affiché – base de temps trop grossière",
+        "timebase": "retenu – vérifier le facteur de ralenti",
+        "implausible": "non affiché – hors de la plage plausible",
+        "band": "non affiché – bande trop large, il faut plus d’images par seconde"
+      }
+    },
+    "warn": {
+      "several_jumps": "Plusieurs vols dans la vidéo – le plus long est pris en compte.",
+      "landing_flexed": "À l’atterrissage, la hanche était plus basse qu’à l’impulsion. Le temps de vol s’allonge alors et la hauteur est surestimée (Linthorne 2001).",
+      "sj_countermovement": "La hanche est descendue avant l’impulsion – un contre-mouvement, pas un squat jump pur.",
+      "sj_no_hold": "Aucun maintien immobile en position accroupie détecté.",
+      "irregular_frames": "Les intervalles entre images varient fortement (fréquence d’images variable).",
+      "pose_gaps": "Aucune personne détectée sur de nombreuses images.",
+      "event_gap": "Des images manquent à l’impulsion ou à l’atterrissage – la bande est d’autant plus large.",
+      "single_both_feet": "Les deux pieds étaient au sol à l’impulsion.",
+      "floor_from_contact": "Pas de position immobile : le sol a été estimé à partir des contacts au sol.",
+      "timebase_unchecked": "La base de temps n’a pas pu être vérifiée sur la trajectoire de vol. Vérifie toi-même le facteur de ralenti."
+    },
+    "sides": {
+      "title": "Comparaison des côtés",
+      "note": "Analyser une vidéo par jambe et garder la valeur. Les valeurs ne restent que jusqu’à ce que tu quittes cette page. Une différence ne compte que si les bandes ne se chevauchent pas.",
+      "leg": "Jambe d’appel : {{side}}",
+      "unknown": "Jambe d’appel non détectée clairement.",
+      "keep": "Garder comme {{side}}",
+      "kept": "{{side}} : {{value}} cm (bande {{lo}}–{{hi}})",
+      "within": "La différence est dans l’erreur de mesure.",
+      "outside": "{{side}} plus haut de {{diff}} cm – plus que l’erreur de mesure."
+    },
+    "side": {
+      "L": "gauche",
+      "R": "droite"
+    },
+    "feet": {
+      "title": "Pied gauche et pied droit",
+      "note": "L’instant de chaque pied séparément à partir des points du pied. Une différence ne compte que si elle dépasse l’erreur de mesure des deux pieds.",
+      "takeoff": "Impulsion : pied {{side}} {{ms}} ms plus tard (erreur de mesure ± {{u}} ms)",
+      "landing": "Atterrissage : pied {{side}} {{ms}} ms plus tard (erreur de mesure ± {{u}} ms)",
+      "takeoffWithin": "Impulsion : aucune différence au-delà de l’erreur de mesure (± {{u}} ms)",
+      "landingWithin": "Atterrissage : aucune différence au-delà de l’erreur de mesure (± {{u}} ms)"
+    },
+    "kin": {
+      "title": "Mouvement dans l’image",
+      "side": "Côté face à la caméra : {{side}}",
+      "note": "Angles dans l’image (2D), pas des angles articulaires anatomiques ni un jugement technique. Ils ne sont justes que si l’on filme perpendiculairement à la direction du saut.",
+      "depth": "Profondeur du mouvement",
+      "depthValue": "{{pct}} % de la longueur de jambe",
+      "knee": "Plus petit angle du genou avant l’impulsion",
+      "hip": "Plus petit angle de la hanche avant l’impulsion",
+      "landingKnee": "Plus petit angle du genou après l’atterrissage"
+    },
+    "editor": {
+      "title": "Image par image",
+      "note": "Les propositions peuvent être remplacées : choisir un événement, chercher l’image, placer. Impulsion = première image sans contact au sol, atterrissage = première image avec contact au sol.",
+      "events": "Événements",
+      "takeoff": "Impulsion {{n}}",
+      "landing": "Atterrissage {{n}}",
+      "auto": "proposition",
+      "manual": "à la main",
+      "frame": "Image {{n}} sur {{total}} · {{ms}} ms",
+      "prev": "1 image en arrière",
+      "next": "1 image en avant",
+      "prev10": "10 images en arrière",
+      "next10": "10 images en avant",
+      "set": "Placer {{event}} ici",
+      "reset": "Rétablir la proposition",
+      "state": "{{event}} : image {{n}}, {{ms}} ms ± {{u}} ms",
+      "order": "L’ordre ne convient pas – chaque impulsion doit précéder son atterrissage.",
+      "timeline": "Hauteur du point du pied le plus bas au-dessus du sol ; en pointillé le seuil de détection.",
+      "manualMode": "Placer à la main",
+      "addJump": "Ajouter un saut"
+    },
+    "ref": {
+      "title": "Comparaison avec un appareil de mesure",
+      "note": "Pour vérifier la caméra : mesurer le même saut en même temps avec un tapis de contact ou une plateforme de force et le saisir ici. Rien n’est transmis ; toi seul télécharges le protocole.",
+      "device": "Appareil",
+      "devicePlaceholder": "p. ex. tapis de contact",
+      "flight": "Temps de vol de l’appareil",
+      "contact": "Temps de contact de l’appareil",
+      "inBand": "La valeur de l’appareil est dans la bande de la caméra (écart {{diff}} ms).",
+      "outBand": "La valeur de l’appareil est hors de la bande de la caméra (écart {{diff}} ms).",
+      "download": "Télécharger le protocole de contrôle",
+      "downloadNote": "JSON avec base de temps, événements, valeurs avec bande, remarques et valeur de l’appareil – pas de vidéo, pas de points du corps."
+    }
+  },
   "barPath": {
     "eyebrow": "Entraînement",
     "title": "Trajectoire de la barre",
@@ -5263,6 +5471,47 @@
       "loss": "Perte de vitesse −{{percent}} % (±{{band}})",
       "lossNoise": "Perte de vitesse dans l'erreur de mesure (±{{band}})",
       "velocity": "m/s, non vérifié : {{values}}"
+    }
+  },
+  "motionModel": {
+    "skipped": "Non comptées : {{n}} · dernière {{reason}}",
+    "rejected": "ne correspond pas à l’exercice ({{feature}})",
+    "unassessable": "non évaluable ({{why}})",
+    "reason": {
+      "view": "mauvais angle de vue",
+      "occluded": "points du corps masqués",
+      "lowVisibility": "détection incertaine",
+      "fewFrames": "trop peu d’images",
+      "sequence": "enchaînement incomplet",
+      "landing": "réception après le saut"
+    },
+    "req": {
+      "trunkUpright": "buste droit",
+      "trunkInclined": "buste penché en avant",
+      "lying": "allongé sur le dos",
+      "armAway": "bras écarté du tronc",
+      "armAtSide": "bras le long du corps",
+      "upperArmBack": "bras vers l’arrière",
+      "armsStraight": "bras tendus",
+      "armsLocked": "bras tendus en haut",
+      "handRises": "la main monte",
+      "handPathLevel": "la main tire à l’horizontale",
+      "handsOverhead": "mains au-dessus de la tête",
+      "handsAtShoulder": "mains à hauteur d’épaules",
+      "handsAboveShoulders": "mains au-dessus des épaules",
+      "handsLow": "mains en bas",
+      "handsAtChest": "mains à hauteur de poitrine",
+      "handsForward": "mains devant",
+      "handsBelowKnee": "mains sous le genou",
+      "bodyRises": "le corps monte",
+      "hipDescends": "les hanches descendent",
+      "kneeAndHip": "genoux et hanches fléchissent ensemble",
+      "hipDominant": "flexion depuis les hanches",
+      "feetStayDown": "les pieds restent au sol",
+      "legsStraight": "jambes tendues",
+      "kneesBent": "genoux fléchis",
+      "seated": "position assise",
+      "shouldersElevated": "épaules surélevées"
     }
   }
 }

@@ -32,6 +32,13 @@ import type { StoredDiaryEntry, StoredMeal, StoredMealItem } from '@/lib/store/l
 export const KCAL_PER_KG_BODY_MASS = 7700
 export const OBSERVED_MIN_DAYS = 14
 export const OBSERVED_WINDOW_DAYS = 28
+/**
+ * Abstand der beiden 7-Tage-Gewichtsmittel (Mitte zu Mitte): erstes Mittel
+ * über Tag 1–7, letztes über Tag 22–28 → 21 Tage. Über diese Spanne ist die
+ * Gewichtsänderung entstanden; durch 28 zu teilen unterschätzte das
+ * Energiedefizit um ein Viertel (R12.15, docs/r12/sportwissenschaft.md).
+ */
+export const OBSERVED_WEIGHT_SPAN_DAYS = OBSERVED_WINDOW_DAYS - 7
 export const MIFFLIN_ERROR_PCT = 10
 
 /** Die PAL-Stufen, wie v4 sie führt. Eine Selbstauskunft, keine Messung. */
@@ -109,7 +116,7 @@ export function observedTdee(meals: StoredMeal[], diary: StoredDiaryEntry[], end
   if (endW.mean == null || startW.mean == null || endW.n < 2 || startW.n < 2) return null
   const intakeMean = intakes.reduce((a, b) => a + b, 0) / intakes.length
   const weightDelta = endW.mean - startW.mean
-  const tdee = Math.round(intakeMean - (weightDelta * KCAL_PER_KG_BODY_MASS) / OBSERVED_WINDOW_DAYS)
+  const tdee = observedTdeeFormula(intakeMean, weightDelta, OBSERVED_WEIGHT_SPAN_DAYS)
   return { tdee, intakeMean, weightDelta, days: intakes.length }
 }
 
@@ -140,7 +147,8 @@ export function observedTdeeMetric(meals: StoredMeal[], diary: StoredDiaryEntry[
     {
       key: 'observed_tdee',
       algorithm: 'observed_tdee_energy_balance',
-      algorithmVersion: '1.0.0',
+      // 1.1.0 (R12.15): Gewichtsänderung über 21 statt 28 Tage verteilt.
+      algorithmVersion: '1.1.0',
       unit: 'kcal',
       minSample: OBSERVED_MIN_DAYS,
       targetSample: 24,

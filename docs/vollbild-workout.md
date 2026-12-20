@@ -137,6 +137,11 @@ Kraft bekommt Bild oben und Zahl Mitte. C nur als späteres Extra.
 
 ## Bauweise
 
+> Stand R12.0: gebaut als `src/features/workout/Stage.tsx` (Bühne),
+> `SetStage.tsx` und `TimeStage.tsx`; die Anzeigelogik liegt in
+> `src/domain/workoutClock.ts` und `src/domain/workoutResult.ts`. Die Namen
+> unten sind der ursprüngliche Plan.
+
 1. `src/domain/workoutStage.ts` (rein): aus Uhr-, Lauf- oder Satzzustand die
    Anzeige machen (große Zahl, Phase, Unterzeile, Fortschritt, Farbe).
    Prüffall in `tests/`.

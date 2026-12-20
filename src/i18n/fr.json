@@ -2,7 +2,15 @@
   "app": {
     "name": "Kydon",
     "tagline": "Diagnostic de performance",
-    "fullName": "KYDON – Performance Diagnostics"
+    "fullName": "KYDON – Performance Diagnostics",
+    "routeError": {
+      "title": "Cette section ne peut pas s'ouvrir pour le moment",
+      "chunk": "Une partie de l'app n'a pas pu être chargée, généralement après une nouvelle version. Recharger résout le problème. Tes données enregistrées sont conservées.",
+      "offline": "Cette section n'est pas encore sur cet appareil et a besoin d'une connexion une fois. Les mesures et toutes les sections déjà ouvertes continuent de fonctionner.",
+      "generic": "Une erreur s'est produite ici. Tes données enregistrées sont conservées.",
+      "reload": "Recharger",
+      "home": "Aller à l'accueil"
+    }
   },
   "nav": {
     "primary": "Navigation principale",
@@ -1458,6 +1466,8 @@
     "backToSignIn": "Retour à la connexion",
     "forgotPassword": "Mot de passe oublié ?",
     "resetSent": "Si un compte existe pour cette adresse, un message est en route.",
+    "resetNeedsEmail": "Saisis d'abord ton adresse e-mail ci-dessus — c'est là que part le lien pour un nouveau mot de passe.",
+    "resetTooMany": "Trop de liens ont été demandés à l'instant. Patiente un moment, puis réessaie.",
     "working": "Un instant …",
     "error": {
       "invalid_credentials": "E-mail ou mot de passe incorrect.",

@@ -50,6 +50,27 @@ for (const c of corrections) {
   }
 }
 
+/**
+ * Korrekturen am Programm-Seed (R12.15, docs/r12/sportwissenschaft.md):
+ * Quellen und Evidenzhinweise der Methodenregeln. Gleiches Verfahren wie
+ * oben — ganzes Feld mit erwartetem altem Wert (`from`), sonst Abbruch.
+ * Prüfstatus und Kennung sind gesperrt: «geprüft» trägt nur ein Mensch ein
+ * (Regel 11), nie eine Korrekturliste.
+ */
+const seedCorrections = JSON.parse(readFileSync(join(src, 'kydon_program_seed_korrekturen.json'), 'utf8')).corrections
+for (const c of seedCorrections) {
+  // Ziel: eine Methodenregel (`rule_id`) oder ein Test des Katalogs (`test_id`,
+  // R12.15 M1). Für Tests sind nur die Literaturangaben änderbar.
+  const isTest = c.test_id != null
+  const r = isTest ? seed.test_catalog.find((x) => x.test_id === c.test_id) : seed.method_rules.find((x) => x.rule_id === c.rule_id)
+  const id = isTest ? c.test_id : c.rule_id
+  if (!r) throw new Error(`Seed-Korrektur ${c.nr}: ${isTest ? 'Test' : 'Regel'} ${id} fehlt`)
+  const allowed = isTest ? ['typical_error'].includes(c.field) : !['rule_id', 'method_id', 'review_status'].includes(c.field)
+  if (!allowed || !(c.field in r)) throw new Error(`Seed-Korrektur ${c.nr}: Feld ${c.field} unzulässig`)
+  if (JSON.stringify(r[c.field]) !== JSON.stringify(c.from)) throw new Error(`Seed-Korrektur ${c.nr} ${id}.${c.field}: alter Wert passt nicht`)
+  r[c.field] = c.to
+}
+
 const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g
 
 /** Fließtext ohne Markdown-Links plus die Links als Quellenliste. */
@@ -161,4 +182,4 @@ writeFileSync(join(out, 'exerciseRegistry.json'), JSON.stringify(exercises))
 writeFileSync(join(out, 'programIndex.json'), JSON.stringify(index))
 for (const p of seed.plans) writeFileSync(join(out, 'plans', `${p.plan_id}.json`), JSON.stringify(p.weekly))
 
-console.log(`${corrections.length} Korrekturen, ${exercises.length} Übungen, ${index.plans.length} Pläne, ${index.methodRules.length} Regeln, ${index.tests.length} Tests`)
+console.log(`${corrections.length} Korrekturen, ${seedCorrections.length} Seed-Korrekturen, ${exercises.length} Übungen, ${index.plans.length} Pläne, ${index.methodRules.length} Regeln, ${index.tests.length} Tests`)

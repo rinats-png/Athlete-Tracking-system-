@@ -5134,6 +5134,214 @@
     "discarded": "Discarded: {{early}} false starts, {{fast}} under 100 ms, {{slow}} skipped, {{wrong}} wrong, {{out}} outliers.",
     "noNorms": "Milliseconds on a screen depend on the device (refresh rate, touch). So there is no rating against norms and no comparison with other devices; faster or slower is only stated beyond your own measurement error."
   },
+  "jump": {
+    "eyebrow": "Movement analysis",
+    "title": "Jump by camera",
+    "intro": "Flight time, jump height, contact time and RSI from a slow-motion video – analysed on your device.",
+    "entry": "Jump by camera",
+    "entrySub": "Experimental · slow motion, filmed from the side",
+    "unvalidated": "Experimental · not validated",
+    "unvalidatedNote": "The values come from estimated body points and have not yet been checked against a contact mat or force plate. Every value comes with its band. None of it is saved as a test result.",
+    "previewOnly": {
+      "title": "Still in trial",
+      "body": "Jump analysis by camera has not yet been checked against a measuring device and is therefore only visible in the preview."
+    },
+    "test": {
+      "label": "Test",
+      "cmj": "CMJ",
+      "sj": "SJ",
+      "dj": "Drop jump",
+      "rj": "Series",
+      "single": "Single leg",
+      "slj": "Broad jump"
+    },
+    "testName": {
+      "cmj": "Countermovement jump",
+      "sj": "Squat jump",
+      "dj": "Drop jump",
+      "rj": "Repeated jumps",
+      "single": "Single-leg jump",
+      "slj": "Standing broad jump"
+    },
+    "testHint": {
+      "cmj": "Hands on hips, stand still, dip quickly and jump maximally without pausing. Land on both feet, then stand still.",
+      "sj": "Get into the squat and hold still, then jump without dipping. The app reports any sinking before take-off.",
+      "dj": "Step forward off the box, land on both feet and jump as high as possible straight away. Enter the box height below.",
+      "rj": "Several jumps in a row with short ground contact. All jumps in the video are counted.",
+      "single": "Stand on one leg, the other foot stays in the air. For a side comparison, one video per leg.",
+      "slj": "Film from the side, phone in landscape. For the distance, tap two floor points a known distance apart, for example on a tape measure in the jumping plane."
+    },
+    "setup": {
+      "title": "How to film",
+      "side": "From the side, phone steady at hip height (tripod or propped up), whole body including feet in the frame.",
+      "slow": "Slow motion at 120 or 240 frames per second. Below 100 frames per second the app gives no values.",
+      "still": "Stand still for about a second before and after the jump – the app uses this to find the floor.",
+      "light": "Bright light, shoes clearly distinguishable from the floor, nothing in front of the feet."
+    },
+    "slow": {
+      "label": "Slow-motion factor",
+      "note": "Some phones save slow motion stretched: 240 frames per second played back at 30 gives factor 8. If the file plays at normal speed, keep factor 1. The app checks the factor against the flight path of the hip.",
+      "x": "×{{n}}"
+    },
+    "drop": {
+      "label": "Box height",
+      "note": "Only for the test protocol. RSI values from different box heights are not comparable."
+    },
+    "record": "Record",
+    "choose": "Choose video",
+    "loading": "Opening video …",
+    "unreadable": "This video can't be read here. Try another file or another browser.",
+    "empty": "Too few frames were read from the video.",
+    "privacy": "The video stays on your device. Neither the video, the body points nor the values are saved.",
+    "analyze": "Analyse",
+    "again": "New video",
+    "cancel": "Cancel",
+    "progress": {
+      "model": "Loading pose model …",
+      "reading": "Frame by frame: {{percent}} %"
+    },
+    "modelError": "The pose model could not be loaded. You can set take-off and landing by hand below.",
+    "settingsTitle": "Test and slow-motion factor",
+    "settingsNote": "A change recalculates from the same frames; your corrections then start over.",
+    "calib": {
+      "title": "Calibration for distance",
+      "note": "Two points on the floor in the jumping plane whose distance you know. The further apart, the more precise.",
+      "hint": "Tap point {{n}} of 2.",
+      "set": "Both points set.",
+      "meters": "Distance between the points",
+      "clear": "Set points again",
+      "missing": "Without calibration the app shows no distance."
+    },
+    "timing": {
+      "title": "Time base",
+      "note": "Time is counted from the timestamps of the frames themselves, not from the file's frame rate. Every moment is uncertain by at least one frame interval.",
+      "fps": "{{fps}} frames per real second",
+      "frames": "{{count}} frames, frame interval {{ms}} ms",
+      "file": "File: {{fps}} frames per second ({{ms}} ms), slow-motion factor {{n}}",
+      "dropped": "Frames skipped while reading: {{count}}",
+      "truncated": "Stopped after {{count}} frames – choose a shorter video.",
+      "issue": {
+        "seek": "This browser provides no frame timestamps. Without them the app gives no times.",
+        "too_few_frames": "Too few frames for an analysis.",
+        "fps": "Only {{fps}} frames per real second – too coarse, at least 100 are needed. For slow motion, check the factor."
+      }
+    },
+    "timebase": {
+      "consistent": "The flight path of the hip matches gravity – time base plausible.",
+      "inconsistent": "The flight path does not match gravity – the slow-motion factor is probably wrong. Values withheld.",
+      "suggest": "Recalculate with factor {{n}}"
+    },
+    "signals": {
+      "no_person": "No person detected. You can set take-off and landing by hand.",
+      "no_legs": "Legs and feet were not detected throughout. You can set take-off and landing by hand.",
+      "no_stand": "No quiet stance found – the floor is taken from it. Stand still before and after the jump. Setting by hand still works."
+    },
+    "fail": {
+      "no_signals": "Without body points there are no suggestions.",
+      "no_flight": "No flight detected.",
+      "dj_no_drop": "No drop from the box detected. Is the right test selected?",
+      "too_few_jumps": "Fewer than two jumps detected. For a single jump choose CMJ."
+    },
+    "result": {
+      "title": "Measurements",
+      "flightMs": "Flight time",
+      "heightCm": "Jump height",
+      "contactMs": "Contact time",
+      "rsi": "RSI",
+      "distance": "Distance",
+      "count": "Jumps",
+      "band": "Band {{lo}}–{{hi}}",
+      "best": "Highest: jump {{n}}",
+      "meanNote": "Means over all jumps with a shown value; ± is half the band.",
+      "manual": "With manual correction · not validated",
+      "incomplete": "Take-off and landing are not yet fully set.",
+      "formula": "Height = g · t² / 8 from flight time (Bosco et al. 1983). RSI = height in m / contact time in s.",
+      "sljHeight": "For the standing broad jump, height from flight time does not apply.",
+      "omit": {
+        "timing": "not shown – time base too coarse",
+        "timebase": "withheld – check the slow-motion factor",
+        "implausible": "not shown – outside the plausible range",
+        "band": "not shown – band too wide, more frames per second needed"
+      }
+    },
+    "warn": {
+      "several_jumps": "Several flights in the video – the longest one counts.",
+      "landing_flexed": "At landing the hip was lower than at take-off. That lengthens the flight time and overestimates the height (Linthorne 2001).",
+      "sj_countermovement": "The hip sank before take-off – a countermovement, not a pure squat jump.",
+      "sj_no_hold": "No quiet hold in the squat detected.",
+      "irregular_frames": "The frame intervals vary strongly (variable frame rate).",
+      "pose_gaps": "No person was detected in many frames.",
+      "event_gap": "Frames are missing at take-off or landing – the band is wider accordingly.",
+      "single_both_feet": "Both feet were on the floor at take-off.",
+      "floor_from_contact": "No quiet stance: the floor was estimated from the ground contacts.",
+      "timebase_unchecked": "The time base could not be checked against the flight path. Check the slow-motion factor yourself."
+    },
+    "sides": {
+      "title": "Side comparison",
+      "note": "Analyse one video per leg and keep the value. The values stay only until you leave this page. A difference only counts if the bands do not overlap.",
+      "leg": "Jumping leg: {{side}}",
+      "unknown": "Jumping leg not clearly detected.",
+      "keep": "Keep as {{side}}",
+      "kept": "{{side}}: {{value}} cm (band {{lo}}–{{hi}})",
+      "within": "The difference is within the measurement error.",
+      "outside": "{{side}} {{diff}} cm higher – larger than the measurement error."
+    },
+    "side": {
+      "L": "left",
+      "R": "right"
+    },
+    "feet": {
+      "title": "Left and right foot",
+      "note": "The moment of each foot separately from the foot points. A difference only counts if it is larger than the measurement error of both feet.",
+      "takeoff": "Take-off: {{side}} foot {{ms}} ms later (measurement error ± {{u}} ms)",
+      "landing": "Landing: {{side}} foot {{ms}} ms later (measurement error ± {{u}} ms)",
+      "takeoffWithin": "Take-off: no difference beyond the measurement error (± {{u}} ms)",
+      "landingWithin": "Landing: no difference beyond the measurement error (± {{u}} ms)"
+    },
+    "kin": {
+      "title": "Movement in the image",
+      "side": "Side facing the camera: {{side}}",
+      "note": "Angles in the image (2D), not anatomical joint angles and no judgement of technique. They are only right if filmed perpendicular to the jumping direction.",
+      "depth": "Movement depth",
+      "depthValue": "{{pct}} % of leg length",
+      "knee": "Smallest knee angle before take-off",
+      "hip": "Smallest hip angle before take-off",
+      "landingKnee": "Smallest knee angle after landing"
+    },
+    "editor": {
+      "title": "Frame by frame",
+      "note": "The suggestions can be overridden: choose an event, find the frame, set it. Take-off = first frame without ground contact, landing = first frame with ground contact.",
+      "events": "Events",
+      "takeoff": "Take-off {{n}}",
+      "landing": "Landing {{n}}",
+      "auto": "suggestion",
+      "manual": "by hand",
+      "frame": "Frame {{n}} of {{total}} · {{ms}} ms",
+      "prev": "1 frame back",
+      "next": "1 frame forward",
+      "prev10": "10 frames back",
+      "next10": "10 frames forward",
+      "set": "Set {{event}} here",
+      "reset": "Restore suggestion",
+      "state": "{{event}}: frame {{n}}, {{ms}} ms ± {{u}} ms",
+      "order": "The order doesn't fit – every take-off must come before its landing.",
+      "timeline": "Height of the lowest foot point above the floor; dashed: the detection threshold.",
+      "manualMode": "Set by hand",
+      "addJump": "Add another jump"
+    },
+    "ref": {
+      "title": "Comparison with a measuring device",
+      "note": "To check the camera: measure the same jump at the same time with a contact mat or force plate and enter it here. Nothing is transmitted; only you download the protocol.",
+      "device": "Device",
+      "devicePlaceholder": "e.g. contact mat",
+      "flight": "Flight time from the device",
+      "contact": "Contact time from the device",
+      "inBand": "The device value lies within the camera's band (difference {{diff}} ms).",
+      "outBand": "The device value lies outside the camera's band (difference {{diff}} ms).",
+      "download": "Download test protocol",
+      "downloadNote": "JSON with time base, events, values with band, notes and device value – no video, no body points."
+    }
+  },
   "barPath": {
     "eyebrow": "Training",
     "title": "Bar path",
@@ -5263,6 +5471,47 @@
       "loss": "Velocity loss −{{percent}} % (±{{band}})",
       "lossNoise": "Velocity loss within measurement error (±{{band}})",
       "velocity": "m/s, unverified: {{values}}"
+    }
+  },
+  "motionModel": {
+    "skipped": "Not counted: {{n}} · last {{reason}}",
+    "rejected": "does not match the exercise ({{feature}})",
+    "unassessable": "not assessable ({{why}})",
+    "reason": {
+      "view": "wrong view",
+      "occluded": "body points hidden",
+      "lowVisibility": "detection uncertain",
+      "fewFrames": "too few frames",
+      "sequence": "sequence incomplete",
+      "landing": "landing after the jump"
+    },
+    "req": {
+      "trunkUpright": "upper body upright",
+      "trunkInclined": "upper body leaning forward",
+      "lying": "lying on the back",
+      "armAway": "arm away from the trunk",
+      "armAtSide": "upper arm at the side",
+      "upperArmBack": "upper arm back",
+      "armsStraight": "arms straight",
+      "armsLocked": "arms straight at the top",
+      "handRises": "hand rises",
+      "handPathLevel": "hand pulls horizontally",
+      "handsOverhead": "hands overhead",
+      "handsAtShoulder": "hands at shoulder height",
+      "handsAboveShoulders": "hands above the shoulders",
+      "handsLow": "hands low",
+      "handsAtChest": "hands at chest height",
+      "handsForward": "hands in front",
+      "handsBelowKnee": "hands below knee height",
+      "bodyRises": "body rises",
+      "hipDescends": "hips lower",
+      "kneeAndHip": "knees and hips bend together",
+      "hipDominant": "bend from the hips",
+      "feetStayDown": "feet stay down",
+      "legsStraight": "legs straight",
+      "kneesBent": "knees bent",
+      "seated": "seated position",
+      "shouldersElevated": "shoulders raised"
     }
   }
 }

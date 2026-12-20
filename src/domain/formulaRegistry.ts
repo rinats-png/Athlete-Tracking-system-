@@ -265,7 +265,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'lactate_threshold_4mmol',
     source: 'published',
-    formula: 'Lineare Interpolation zwischen den Stufen, die 4 mmol/l einschliessen',
+    formula: 'Lineare Interpolation zwischen den Stufen, die 4 mmol/l einschliessen; gelesen in Stufenfolge (erster Anstieg über 4 mmol/l)',
     reference: 'Heck, Mader, Hess et al. (1985), Justification of the 4-mmol/l lactate threshold, Int J Sports Med 6(3):117–130',
     note: 'Feste Schwelle, keine individuelle. Bei Ausdauertrainierten liegt das maximale Laktat-Gleichgewicht oft unter 4 mmol/l. Ein Verfahren mit individueller Schwelle braucht mehr Stufen und eine Kurvenanpassung.',
   },
