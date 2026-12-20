@@ -329,3 +329,225 @@ Im synthetischen Lauf gefundene und behobene Fehler (je ein Regressionsfall):
    die Schwellen nachstellen.
 4. Kniewinkel der kameranahen Seite gegen annotierte Schlüsselbilder
    (Umkehrpunkte) prüfen; Grenzfrequenz je Bewegung festlegen.
+
+## Pipeline
+
+*Paket R12.5 (mit R12.17). Stand 20.12.2026. Code: `src/lib/pose.ts`,
+`src/lib/camera/`, `src/features/workout/CameraCounter.tsx`. Der Abschnitt
+«Skelettmodul» oben beschreibt den Stand vor dieser Änderung; was die
+Pipeline heute liefert, steht hier.*
+
+```
+getUserMedia (vorn/hinten, 640×480 oder gemessene 1280×720)
+  → <video> (Anzeige gespiegelt nur vorn; die Erkennung bekommt nie ein gespiegeltes Bild)
+  → requestVideoFrameCallback (Aufnahmezeit, sonst Rückrufzeit; ohne rVFC Bildwiederholung)
+  → Takt-Drossel (adaptive.ts: höchstens 30/s, bei Überlast jedes zweite Bild, nie unter 15/s)
+  → pose.ts detectPose (VIDEO, lite/full, GPU mit CPU-Rückfall)
+      PoseResult { image[33]: x, y, z, visibility, presence?; world[33] | null; t (s); aspect }
+  ├→ Zähler / Bewegungsmodelle (x, y, Sichtbarkeit wie bisher)
+  ├→ skeletonFrame(r) → toSkeletonFrame (Skelettmodul R12.4)
+  ├→ Aufnahmegüte alle 250 ms (quality.ts, Einrichtung; im Prüfmodus immer)
+  └→ Telemetrie (nur Prüfmodus; Rohdaten nur auf Wunsch bzw. in der Ruhemessung)
+```
+
+**Was die Pipeline liefert** (Anforderungen aus «Einbindung» oben):
+
+| Feld | Stand | Prüfung |
+|---|---|---|
+| `z`, `presence` je Punkt | geliefert; `presence` nur, wo das Modell sie setzt | `cameraPersonFake` (z in > 20 Punkten ≠ 0) |
+| `worldLandmarks[0]` | geliefert, nur wenn gleich lang wie die Bildpunkte | `cameraPersonFake` (Hüfte ≈ 0, Nase > 0,3 m darüber) |
+| Zeit in s | `t` = übergebener Zeitstempel / 1000 (Aufnahmezeit bzw. Dateizeit) | rein (Telemetrie) |
+| `aspect` | Breite/Höhe des **erkannten** Bildes | `cameraPersonFake` (640/480) |
+| Modellvariante | `info.model`, `info.delegate`, `info.gpuError`, `info.usageLog` | Export im Prüfmodus |
+| Rahmen fürs Skelettmodul | `skeletonFrame(r)` in `pose.ts` | Typprüfung; Einbindung in Zähler/Analysen gehört den Fachpaketen |
+
+Entwicklungsstufe: 3 (synthetisch geprüft, mit künstlicher Kamera und einem
+Standbild mit Person). Stufe 4 braucht den Prüfmodus auf dem Telefon.
+
+**Nutzungsprotokoll (Befund, Datenschutz):** tasks-vision 1.1.0 enthält
+einen Protokollierer, der jede Minute und beim Schließen Nutzungszahlen
+(Aufgabe, Modus, Laufzeiten — keine Bilder, keine Punkte) per POST an einen
+Google-Dienst schicken will. Gefunden, weil der Prüffall mit zwei Kameras
+7 solche Anfragen sah. Im Betrieb sperrt die Content-Security-Policy
+(`public/_headers`, `connect-src`) das; in `vite preview`/`dev` — also im
+Prüfweg A auf dem Telefon — und bei jedem Hosting ohne diese Kopfzeilen
+nicht. `silenceUsageLog` legt ihn nach dem Anlegen jeder Erkennung still
+(Zeitgeber aus, Warteschlange leer, Fehlerzustand gesetzt). Die Stelle hängt
+an inneren Namen der Bibliothek; bei einer anderen Fassung meldet
+`info.usageLog = 'notFound'`, und die Kamera-Prüffälle schlagen an (keine
+Anfrage nach außen). Vorschlag (Freigabe nötig): dieselbe CSP zusätzlich
+als `<meta>` in `index.html`, damit auch Vorschau und fremdes Hosting
+geschützt sind.
+
+**Interne Glättung im Videomodus — Antwort für R12.4 und R12.12:**
+
+- Belege in der Bibliothek: Die WebAssembly enthält
+  `LandmarksSmoothingCalculator` (One-Euro- und Geschwindigkeitsfilter) und
+  die Meldung «Currently pose landmarks smoothing only supports a single
+  pose.» Abschalten lässt sich das über die JS-Schnittstelle nicht; nur der
+  Einzelbildmodus (`mode: 'IMAGE'`) arbeitet ohne Gedächtnis.
+- Gemessen (Glättungsprobe unten): Der Videomodus **hat ein Gedächtnis**.
+  Nach dem ersten Bild schwingt er über ~6 Bilder (bei 30 B/s Dateizeit)
+  auf einen um ~1 % der Bildhöhe anderen Wert ein; bei Rauschen im Bild ist
+  er ruhiger als der Einzelbildmodus (Verhältnis **0,44–0,51** in vier
+  Läufen, künstliches Rauschen ± 6 Graustufen, `cameraPersonFake`); eine schnelle Bewegung
+  erreicht er bis zu ~17 ms später (Echtzeit).
+- Folgerung für den Tracker: Das Rauschen wird schon gedämpft. Ob die
+  One-Euro-Glättung des Skelettmoduls zusätzlich nötig ist, entscheidet die
+  Ruhemessung am Telefon (`smoothingRatio`, Rauschen je Punkt). Für
+  zeitkritische Auswertungen (Sprung, Umkehrpunkte) keine zweite kausale
+  Glättung (`smooth: false`), sondern nullphasig über die Datei.
+
+**Worker/OffscreenCanvas (untersucht, nicht umgesetzt):** Der Lader der
+Bibliothek nutzt `importScripts` und fällt bei einem Modul-Worker auf
+`import()` zurück; die Erkennung ließe sich also in einen Worker legen
+(`VideoFrame`/`ImageBitmap` übertragen, Ergebnis zurück). Gewinn wäre ein
+freier Hauptfaden (Anzeige, Ton), nicht schnellere Erkennung; Kosten sind
+ein Bild Versatz und die Übertragung je Bild. Ohne Telefon ist der Gewinn
+nicht messbar (der Prüflauf hat keine echte GPU), darum nach der Vorgabe
+«nur wenn messbar besser» **nicht** eingebaut. Messplan: im Prüfmodus
+Rechenzeit, verworfene Bilder und Bildwiederholrate der Anzeige mit und
+ohne Worker vergleichen; das Feld `pipeline.worker` ist dafür schon im
+Export.
+
+**Modelle:** lite (Standard) und full liegen in `public/models` und werden
+erst geladen, wenn sie gebraucht werden. Ein drittes, größeres Modell
+(«heavy», etwa 26–30 MB) ist **nicht** heruntergeladen; Vorschlag mit
+Messplan im Bericht (Freigabe nötig).
+
+## Kameramodus
+
+*Paket R12.5. Code: `CameraCounter.tsx`, `src/lib/camera/quality.ts`,
+`src/lib/camera/settings.ts`. Prüffälle: `tests/cameraMode.spec.ts`,
+`tests/cameraModeFake.spec.ts`, `tests/cameraPersonFake.spec.ts`.*
+
+- **Vorn/hinten:** Wechselknopf in der Einrichtung, sobald das Gerät mehr als
+  eine Kamera meldet. Nach dem Wechsel zuerst `facingMode: exact`, dann die
+  nächste `deviceId`, dann `ideal` (Geräte, die `exact` nicht kennen). Die
+  Wahl bleibt gespeichert (`kydon.camera.v1`).
+- **Spiegelung:** nur die Anzeige, nur bei der Frontkamera
+  (`getSettings().facingMode`, sonst die gewählte Richtung). Die Erkennung
+  und alle Koordinaten sind ungespiegelt.
+- **Hoch- und Querformat:** Im flachen Querformat (Höhe ≤ 540 px) steht die
+  Aufstellhilfe rechts neben dem Bild und ist scrollbar, die Zahl links.
+  Der Querformat-Ausblender des Trainingsplayers (A18) ist nicht berührt.
+- **Aufnahmegüte** (alle 250 ms in der Einrichtung, im Prüfmodus immer; eine
+  Zeile unter den Haken). Alles sind **Schätzungen** mit Arbeitswerten ohne
+  Quelle (`QUALITY_LIMITS`), keine Normen:
+
+| Hinweis | Messgröße | Arbeitswert |
+|---|---|---|
+| zu dunkel | mittlere Helligkeit (der bisherige Licht-Haken) | < 45 / 255 |
+| zu hell | Anteil Pixel ≥ 245 | > 25 % |
+| Gegenlicht | Hintergrund heller als der Körperkasten **und** selbst hell | Abstand ≥ 50, Hintergrund ≥ 150 |
+| zu nah / abgeschnitten | Körper (Nase bis Füße) über Bildanteil oder Punkte am Rand | > 92 % bzw. Rand 2 % |
+| zu weit | Körper unter Bildanteil | < 35 % |
+| Telefon schief | Rumpfachse, Schulter- **und** Hüftlinie gemeinsam gedreht | ≥ 10° |
+| Kamera zu tief / zu hoch | Bildmitte unter den Füßen / über dem Kopf | — |
+
+  «Telefon schief» nur frontal (Schultern ≥ 60 %, Hüften ≥ 30 % der
+  Rumpflänge), wenn die drei Linien höchstens 12° auseinanderliegen und
+  unter 45°: Eine schräge Rumpfachse allein ist Haltung (Vorlage,
+  Liegestütz, Laufen), nicht das Telefon. Gefunden im Prüflauf mit Person:
+  Ein Läufer in Vorlage und Dreivierteldrehung meldete «Telefon schief»
+  (23,7°; als Regressionsfall mit den erkannten Punkten in
+  `cameraMode.spec.ts`). Die echte Lage kennt nur der Lagesensor des
+  Telefons; der ist nicht eingebunden. Die Kameraneigung aus den
+  Weltpunkten (`pitchDeg`) wird nur gemessen, nicht angemahnt (Tiefe ist
+  die unsicherste Größe).
+- **Kriterienansage** (Vorschaubau, z. B. «Tiefe nach Wettkampfregel nicht
+  erreicht»): schweigt bei schweren Übungen im Satz — Belastungsklasse aus
+  der Feedback-Engine (`setStrain`, `src/domain/feedback/strain.ts`, R12.8);
+  gesprochen wird dann nur die Zahl, das Urteil steht in der
+  Zusammenfassung nach dem Satz. Ganz über die Planung der Engine
+  (Bestätigung, Ruhezeit, Sprachkanal) läuft sie noch nicht: Deren Sprache
+  ist ab Werk aus, die Ansage verschwände damit für alle — das ist eine
+  Produktentscheidung (R12.8/Koordination).
+- Entwicklungsstufe: 3 (rein und mit künstlicher Kamera, auch mit Person).
+
+## Adaptive Leistung
+
+*Paket R12.5. Code: `src/lib/camera/adaptive.ts` (rein),
+`src/lib/camera/benchmark.ts`, Bedienung im Prüfmodus
+(`src/features/pruefmodus/MeasurePanels.tsx`).*
+
+- **Takt-Drossel** (`createRateGate`): höchstens 30 Erkennungen/s, auch bei
+  60-B/s-Kameras (halbes Bild Toleranz); ist die geglättete Rechenzeit
+  größer als 85 % des Kamera-Bildabstands, jedes zweite Bild, nie unter
+  15/s. Übersprungene Bilder zählt die Telemetrie getrennt.
+- **GPU → CPU:** Drei Erkennungsfehler in Folge auf der GPU laden dieselbe
+  Erkennung auf der CPU (Telemetrie `fallback`); von der CPU wird nie zurück
+  gewechselt.
+- **Messlauf** im Prüfmodus: lite/full × GPU/CPU bei 640 × 480, dann die
+  Wahl bei 1280 × 720; Regeln und Arbeitswerte in
+  `docs/r12/echtgeraete-pruefmodus.md` §5a. Die übernommene Wahl gilt nur für
+  denselben Browser; GPU wird als «GPU mit CPU-Rückfall» geladen.
+- **Gemessen im Prüflauf** (Chromium ohne echte GPU, 4 Kerne, Standbild mit
+  Person; **kein** Telefonwert): lite CPU 26,6 ms (p95 30,6), full CPU
+  47,4 ms (p95 63,9), GPU (Software-Grafik) ~163 ms; 1280 × 720 lite CPU
+  31,0 ms. Gewählt: lite · CPU · 640 × 480 («keine schafft die volle
+  Bildrate», «CPU schneller», «full zu langsam»). Auf dem Telefon erwartet
+  ist GPU vorn — das klärt der Messlauf dort.
+- Entwicklungsstufe: 3. Arbeitswerte (`RATE_DEFAULTS`, `REALTIME_LOAD`
+  0,85, `FULL_GAIN` 0,2, `GPU_ERRORS_TO_CPU` 3) mit dem Prüfmodus nachstellen.
+
+## Glättungsprobe
+
+*Paket R12.5, Frage aus R12.12 («Verzögert die Glättung im VIDEO-Modus
+Absprung und Landung bei Zeitlupe?»). Code: `src/lib/camera/lag.ts` (rein),
+Prüffall `tests/poseLag.spec.ts` (Anhang `glaettungsprobe.json`).*
+
+**Verfahren:** Ein Bild mit einer Person (Läuferbild der Landingpage, ganzer
+Körper, 480 × 720) wird Bild für Bild starr nach einer Wurfparabel
+verschoben: 0,8 s Stand, 0,5 s Flug (≈ 31 cm), 0,6 s Stand. Umrechnung
+m → Bild über die Annahme «Nase–Ferse 1,65 m» (Prüfparameter, nur für die
+Größe der Auslenkung). Jedes Bild geht an lite/CPU im Videomodus — mit
+**Dateizeit** wie die Sprunganalyse — und im Einzelbildmodus. Um Absprung
+und Landung wird getrennt die Zeitverschiebung δ gesucht, mit der die
+erkannte Auslenkung am besten zur Wahrheit passt (kleinste Quadrate, freie
+Verstärkung, ein Ausreißer-Durchgang). δ > 0: Die Erkennung folgt später.
+Ergebnisse in **Echtzeit-ms**, deterministisch (zwei Läufe gleich).
+
+**Hüfte** (Mittel 23/24), δ Absprung / δ Landung in ms:
+
+| Aufnahme | Bildabstand Datei | Videomodus | Einzelbild |
+|---|---|---|---|
+| 30 B/s Echtzeit | 33,3 ms | +7,0 / 0,0 | −10,0 / +16,5 |
+| 60 B/s Echtzeit | 16,7 ms | +10,5 / +14,0 | −8,0 / +12,5 |
+| 240 B/s Echtzeit | 4,2 ms | +13,5 / +16,5 | −8,0 / +8,0 |
+| Zeitlupe ×4 (120 B/s) | 33,3 ms | −0,5 / +10,5 | −10,5 / +9,5 |
+| Zeitlupe ×8 (240 B/s) | 33,3 ms | +3,0 / +6,5 | −8,0 / +8,0 |
+
+Knöchel und Fußpunkte liegen im selben Bereich (Videomodus −17,5 … +13,5 ms,
+Einzelbild −9 … +13 ms), sind aber in diesem Bild unsicherer (Verstärkung
+bis 1,14, Rest bis 7,6 % der Höhe).
+
+**Weitere Befunde:**
+
+- **Einzelbildmodus ist nicht «die Wahrheit»:** Er sieht den Flug
+  symmetrisch früher und länger (Absprung −8 … −10,5 ms, Landung
+  +8 … +16,5 ms) — die Erkennung gibt kleine Verschiebungen nicht linear
+  wieder. Die Flugzeit wäre damit um 16–27 ms zu lang; im Videomodus liegt
+  der Flugzeitfehler (δ Landung − δ Absprung) bei −7 … +11 ms.
+- **Unruhe auf gleichen Bildern:** Der Videomodus schwankt auch bei völlig
+  gleichen Bildern (Spannweite Hüfte 4,5–13 %, Füße 18–36 % der
+  Höchstauslenkung, also bis rund 3 % der Bildhöhe), weil der Bildausschnitt
+  aus dem vorigen Ergebnis kommt. Der Einzelbildmodus liefert auf gleichen
+  Bildern exakt gleiche Punkte.
+
+**Antwort an R12.12:** Ja, der Videomodus hat ein Gedächtnis und folgt mit
+Verzögerung — aber klein: in Echtzeit bis ~17 ms (bei 240 B/s 3–4 Bilder),
+bei Zeitlupe ×4/×8 höchstens 10,5 ms Echtzeit (1,3 Bilder bei 120 B/s,
+1,6 bei 240 B/s);
+Absprung und Landung verschieben sich gleichsinnig, die Flugzeit ändert sich
+um −7 … +11 ms. Ein Wechsel der Sprunganalyse auf den Einzelbildmodus ist
+nach dieser Probe **nicht** besser (eigener, systematischer Fehler von
+16–27 ms in der Flugzeit) und bleibt darum aus; `pose.ts` bietet ihn über
+`loadPoseDetector({ mode: 'IMAGE' })`, falls ein Vergleich an echten
+Sprüngen gewünscht ist.
+
+**Grenzen:** starre Verschiebung, kein echter Sprung (keine Gelenkbewegung,
+Hintergrund wandert mit); ein Bild, ein Modell (lite), CPU; die Probe misst
+das Zeitverhalten der Erkennung, nicht das Kontaktverfahren der
+Sprunganalyse. Entwicklungsstufe 3. Für Stufe 4–5: echte Sprünge mit
+Hochgeschwindigkeitsvideo und Handmarkierung (oder Kraftmessplatte).

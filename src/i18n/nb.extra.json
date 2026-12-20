@@ -4765,6 +4765,19 @@
         "criterion": {
           "ipf_squat_depth": "{{count}}. Konkurransedybde ikke nådd."
         }
+      },
+      "flip": "Bytt kamera",
+      "stats": "{{fps}} gjenkjenninger/s · {{ms}} ms",
+      "quality": {
+        "title": "Bilde",
+        "hint": "Merk",
+        "over": "For lyst – ikke film mot lyset",
+        "backlight": "Motlys – lys forfra fungerer bedre",
+        "near": "For nær – hode og føtter helt i bildet",
+        "far": "Langt unna – kom litt nærmere",
+        "tilted": "Telefonen står skjevt",
+        "low": "Telefonen står svært lavt",
+        "high": "Telefonen står svært høyt"
       }
     },
     "clock": {
@@ -5221,6 +5234,404 @@
     "discarded": "Forkastet: {{early}} tyvstarter, {{fast}} under 100 ms, {{slow}} hoppet over, {{wrong}} feil, {{out}} uteliggere.",
     "noNorms": "Millisekunder på en skjerm avhenger av enheten (oppdateringsfrekvens, touch). Derfor ingen vurdering mot normer og ingen sammenligning med andre enheter; raskere eller tregere bare utover din egen målefeil."
   },
+  "barPath": {
+    "eyebrow": "Trening",
+    "title": "Stangbane",
+    "intro": "Bane, repetisjoner og tempo for vektstangen fra en video – analysert på enheten din. Vektskiven følges; diameteren gir målestokken.",
+    "exercise": "Øvelse: {{name}}",
+    "setup": {
+      "title": "Slik filmer du",
+      "side": "Still deg fra siden, telefonen i stanghøyde og i ro (stativ eller støttet).",
+      "axis": "Stangen peker mot kameraet – skiven ser rund ut, ikke oval.",
+      "plate": "Hele skiven blir i bildet gjennom hele settet.",
+      "fps": "Film med 60 bilder per sekund hvis du kan."
+    },
+    "privacy": "Videoen blir på enheten din og verken lastes opp eller lagres. Du kan bare lagre nøkkeltallene (knappen over), aldri videoen eller banen.",
+    "record": "Ta opp",
+    "choose": "Velg video",
+    "loading": "Laster inn video …",
+    "unreadable": "Nettleseren kan ikke åpne denne videoen. Prøv et annet opptak.",
+    "tapTitle": "Trykk på skiven (valgfritt)",
+    "tapHint": "Trykk på midten av vektskiven. Uten trykk leter KYDON etter skiven som beveger seg.",
+    "tapSet": "Skive markert.",
+    "tapClear": "Fjern markering",
+    "plate": "Skivediameter",
+    "plateNote": "Standard 45 cm (konkurranseskive), tillatt 20–60 cm. Den gir målestokken for absolutte verdier.",
+    "analyze": "Analyser",
+    "analyzing": "Analyserer … {{percent}} %",
+    "cancel": "Avbryt",
+    "again": "Annen video",
+    "entry": "Mål stangbanen",
+    "entrySub": "Fra en video filmet fra siden",
+    "result": {
+      "path": "Stangbane",
+      "reps": "Repetisjoner",
+      "lossLabel": "Hastighetstap i settet",
+      "tempo": "Tempo per repetisjon",
+      "estimate": "i forhold til den raskeste · anslag",
+      "rep": "Rep {{n}}",
+      "loss": "Hastighetstap i settet: −{{percent}} % (raskeste mot siste repetisjon).",
+      "lossBand": "Målefeil ±{{band}} prosentpoeng.",
+      "lossNoise": "Forskjellen ligger innenfor målefeilen (±{{band}} prosentpoeng) – det sees ikke noe hastighetstap.",
+      "lossNone": "Hastighetstapet vises fra to repetisjoner.",
+      "noCompare": "En sammenligning med andre dager kommer først når metoden er kontrollert mot et måleinstrument.",
+      "notDeterminable": "kan ikke bestemmes",
+      "omit": {
+        "gap": "skiven var skjult for lenge",
+        "coverage": "for få bilder med skiven",
+        "truncated": "videoen slutter før bevegelsen"
+      },
+      "approx": "≈ Forskjellen til den raskeste repetisjonen ligger innenfor målefeilen.",
+      "lossLastUnmeasured": "Ikke noe hastighetstap: den siste repetisjonen kan ikke bestemmes.",
+      "lossFewReps": "Ikke noe hastighetstap: færre enn to repetisjoner kan bestemmes."
+    },
+    "abs": {
+      "title": "Absolutte verdier",
+      "unreviewed": "ikke kontrollert",
+      "note": "Bare i forhåndsvisningen. Ikke kontrollert mot et måleinstrument. Feilbåndet (±) kommer fra syntetiske tester med rendrede skiver og er en nedre grense for ekte videoer.",
+      "rep": "Rep",
+      "mean": "Snitt m/s",
+      "peak": "Topp m/s",
+      "travel": "Vei cm",
+      "lateral": "Sideveis cm",
+      "meta": "{{fps}} bilder/s · skive {{px}} px · målestokk ±{{scale}} %",
+      "stage": "ikke validert · utviklingstrinn {{stage}} av 6",
+      "perspective": "skrå kamera ({{deg}}°) tilbakeregnet",
+      "noAdvice": "Ingen belastningsanbefaling: det krever kontroll mot et måleinstrument og en kontrollert treningsregel."
+    },
+    "hint": {
+      "notFound": "Ingen skive funnet. Trykk på skiven i det første bildet, eller film nærmere.",
+      "fewDetections": "Skiven var ikke synlig i mange bilder (dekket, uskarp eller utenfor bildet).",
+      "tilted": "Skiven ser oval ut: kameraet står skrått i forhold til stangen. Les verdiene med forsiktighet, og film nøyaktig fra siden neste gang.",
+      "lowFps": "Under 50 bilder per sekund blir start og slutt på hver repetisjon unøyaktige. Film med 60 bilder per sekund hvis du kan.",
+      "smallPlate": "Skiven er liten i bildet. Går du nærmere, blir målingen mer nøyaktig.",
+      "edge": "Skiven berører bildekanten. Hele skiven bør være i bildet.",
+      "noReps": "Ingen repetisjon funnet (vei under 15 cm eller ingen loddrett bevegelse).",
+      "tapMissed": "Det var ingen skive der du trykket; KYDON søkte selv.",
+      "dropped": "{{count}} bilder ble hoppet over under lesingen.",
+      "longGap": "Til tider manglet skiven i mer enn {{gap}} s. De delene av banen er ikke tegnet; repetisjoner i dem kan ikke bestemmes.",
+      "confusion": "I noen bilder lå det flere like sirkler nær skiven, eller bare sirkler av en annen størrelse – de bildene ble ikke regnet med. Ser banen feil ut, trykk på skiven.",
+      "interrupted": "Analysen stoppet før slutten av videoen (for eksempel fordi appen var i bakgrunnen). Senere repetisjoner mangler – analyser på nytt."
+    },
+    "tapCandidates": "Stiplet: funnede sirkler. Trykk på midten av vektskiven – uten trykk leter KYDON etter skiven som beveger seg.",
+    "plateSource": "45 cm er diameteren på de store konkurranseskivene i vektløfting (regler fra verdensforbundet IWF). Mål andre skiver først.",
+    "phase": {
+      "title": "Faser og observasjoner",
+      "note": "Ned = nedadgående bevegelse, Pause = stopp i bunnen, Opp = oppadgående bevegelse, i sekunder. Et «hastighetsminimum» er en observasjon, ikke en vurdering: stangen ble langsommere etter et første maksimum og deretter raskere igjen. Om det skyldes teknikken, sier ikke målingen.",
+      "ecc": "Ned s",
+      "pause": "Pause s",
+      "conc": "Opp s",
+      "obs": "Observasjon",
+      "dip": "Hastighetsminimum ved {{pos}} % av banen (−{{drop}} %)"
+    },
+    "load": {
+      "title": "Sammenlign belastninger",
+      "subtitle": "bare i denne økten",
+      "note": "Hvert sett teller med sin raskeste repetisjon som kan bestemmes. Det sammenlignes bare mot målefeilen – ikke noe estimert maksimum, ingen anbefaling.",
+      "label": "Belastning i dette settet",
+      "add": "Husk sett",
+      "row": "{{from}} → {{to}} kg: {{delta}} m/s (målefeil ±{{band}})",
+      "within": "innenfor målefeilen",
+      "beyond": "større enn målefeilen",
+      "empty": "Skriv inn belastningen og husk settet. Sammenligningen vises fra to sett.",
+      "clear": "Tøm listen"
+    },
+    "bench": {
+      "export": "Lagre måledata for testbenken",
+      "note": "Bare i forhåndsvisningen: en fil med stangens tidsserie og nøkkeltall (ikke bilde, ikke video) for sammenligning med et måleinstrument. Den lages bare når du trykker, lagres ikke i KYDON og lastes ikke opp."
+    }
+  },
+  "startSheet": {
+    "eyebrow": "Før start",
+    "close": "Lukk uten å starte",
+    "onlyToday": "Gjelder bare denne økten; planen forblir som den er.",
+    "sets": "Sett",
+    "restS": "Pause (sek)",
+    "restKind": "Type pause",
+    "target": "Mål",
+    "mode": {
+      "pace": "Måltempo",
+      "seg": "Måltid per drag",
+      "dur": "Målvarighet",
+      "dist": "Måldistanse"
+    },
+    "field": {
+      "pace": "Måltempo (min:s per km)",
+      "seg": "Måltid per drag (min:s)",
+      "dur": "Målvarighet (minutter)",
+      "dist": "Måldistanse (km)"
+    },
+    "fromPlan": "Plan: {{pace}} /km",
+    "fromLast": "Forrige gang: {{pace}} /km",
+    "fromTest": "Fra test: {{pace}} /km",
+    "testWhy": "Konkurransetempo over denne distansen, forutsagt fra {{test}} den {{day}}.",
+    "riegelGroup": "Eksponent {{exp}} ({{group}}).",
+    "decimal": ",",
+    "riegel": {
+      "men": "menn",
+      "women": "kvinner",
+      "men_over_40": "menn 40+",
+      "unknown": "kjønn ikke oppgitt, tilnærming"
+    },
+    "unit": {
+      "watt": "Måleffekt (watt)",
+      "split_500": "Måltid per 500 m (min:s)",
+      "split_100": "Måltid per 100 m (min:s)"
+    },
+    "sub": {
+      "watt": "Mål {{value}} W",
+      "split_500": "Mål {{value}} /500 m",
+      "split_100": "Mål {{value}} /100 m"
+    },
+    "go": "Start"
+  },
+  "motionLog": {
+    "title": "Lagrede analyser",
+    "save": "Lagre sammendrag",
+    "saved": "Lagret",
+    "saveNote": "Bare nøkkeltallene lagres, med dato – ingen video, intet bilde, ingen kropps- eller banepunkter. Hver oppføring er merket «ikke validert»; oppføringene sammenlignes ikke med hverandre.",
+    "unvalidated": "ikke validert",
+    "version": "Analyse {{version}}",
+    "delete": "Slett oppføring",
+    "fps": "{{fps}} bilder/s",
+    "gait": {
+      "cadence": "{{value}} ± {{band}} skritt/min",
+      "contact": "Kontakt {{value}} ± {{band}} ms",
+      "strike": "Fotisetting {{value}} ± {{band}}°",
+      "step": "Skritt {{value}} ± {{band}} m"
+    },
+    "bar": {
+      "reps": "Repetisjoner: {{n}}",
+      "loss": "Hastighetstap −{{percent}} % (±{{band}})",
+      "lossNoise": "Hastighetstap innenfor målefeilen (±{{band}})",
+      "velocity": "m/s, ikke kontrollert: {{values}}"
+    }
+  },
+  "deviceCheck": {
+    "entry": "Testmodus på ekte enhet (utvikling)",
+    "title": "Testmodus på ekte enhet",
+    "back": "Profil",
+    "intro": "For utvikling og godkjenning: utfør en øvelse, sammenlign kameraets telling med din egen, se de tekniske måledataene og lagre dem som fil.",
+    "privacy": "Alt blir på denne enheten. Ingen video lagres, og ingenting sendes av seg selv – en fil opprettes bare når du eksporterer.",
+    "version": "Versjon {{version}} · treningsplan-bryter {{plan}}",
+    "device": {
+      "title": "Denne enheten",
+      "reading": "Enhetsdata leses …",
+      "model": "Modell",
+      "system": "Operativsystem",
+      "browser": "Nettleser",
+      "source": "Data fra",
+      "sourceUaData": "Client Hints (userAgentData)",
+      "sourceUa": "User-Agent (reserve)",
+      "reduced": "Nettleseren forkorter opplysningene sine; modell og versjon mangler derfor.",
+      "cores": "Prosessorkjerner",
+      "memory": "Arbeidsminne",
+      "memoryValue": "ca. {{v}} GB",
+      "gpu": "Grafikk (WebGL)",
+      "installed": "Installert som app",
+      "secure": "Sikker tilkobling (HTTPS)",
+      "camera": "Kameratilgang mulig",
+      "frameCallback": "Tilbakekall per kamerabilde",
+      "webgl2": "WebGL 2",
+      "offscreen": "OffscreenCanvas",
+      "yes": "ja",
+      "no": "nei"
+    },
+    "platform": {
+      "android": "Android",
+      "ios": "iOS",
+      "ipados": "iPadOS",
+      "macos": "macOS",
+      "windows": "Windows",
+      "linux": "Linux",
+      "chromeos": "ChromeOS",
+      "other": "annet system"
+    },
+    "browser": {
+      "chrome": "Chrome",
+      "safari": "Safari",
+      "firefox": "Firefox",
+      "edge": "Edge",
+      "samsung": "Samsung Internet",
+      "other": "annen nettleser"
+    },
+    "guide": {
+      "title": "Slik foregår en gjennomgang",
+      "android": "Android",
+      "ios": "iOS",
+      "open": {
+        "android": "Åpne KYDON i Chrome via HTTPS-testadressen – uten HTTPS frigir ikke Chrome kameraet.",
+        "ios": "Åpne KYDON i Safari via HTTPS-testadressen – uten HTTPS frigir ikke Safari kameraet."
+      },
+      "place": "Sett telefonen på høykant på et stativ, omtrent i hoftehøyde og 2–3 m unna; hele kroppen din må være i bildet.",
+      "choose": "Trykk «Start gjennomgang», velg øvelsen, skriv inn fastsatt antall repetisjoner og forholdene, og åpne kameraet.",
+      "permission": {
+        "android": "Tillat kameratilgang når Chrome spør. Avslått? Låsikonet til venstre i adressefeltet → Tillatelser → Kamera → Tillat, og åpne på nytt.",
+        "ios": "Tillat kameratilgang når Safari spør. Avslått? «Aa» i adressefeltet → Nettstedinnstillinger → Kamera → Tillat (eller Innstillinger → Apper → Safari → Kamera)."
+      },
+      "run": "Vent til alle hakene er grønne, gjør nøyaktig de fastsatte repetisjonene og trykk «Sett ferdig». Ikke bruk −1/+1: avviket er måleresultatet.",
+      "confirm": "Skriv inn hvor mange repetisjoner du faktisk gjorde, og lagre gjennomgangen. De tekniske måledataene kan foldes ut ved gjennomgangen.",
+      "export": {
+        "android": "Etter flere gjennomganger «Eksporter JSON» og «Eksporter CSV»: filene havner i «Nedlastinger» eller kan deles via «Del».",
+        "ios": "Etter flere gjennomganger «Del» (eller «Eksporter JSON/CSV»): lagre via «Arkiver i Filer» eller del videre."
+      }
+    },
+    "run": {
+      "title": "Ny gjennomgang",
+      "start": "Start gjennomgang",
+      "pick": "Hvilken øvelse tester du?",
+      "target": "Fastsatte repetisjoner",
+      "light": "Lys",
+      "distance": "Avstand til kameraet (anslått)",
+      "note": "Notat (valgfritt)",
+      "raw": "Ta opp rådata (kroppspunkter, maks. 60 s)",
+      "rawHint": "Bare for feilsøking: de 33 kroppspunktene per bilde, avrundet, i denne sidens arbeidsminne – ikke bilde, ikke video. De går tapt når siden lukkes, og kommer bare med i JSON-filen hvis du eksporterer.",
+      "noAdjust": "Ikke trykk −1/+1 under gjennomgangen – du skriver inn det riktige tallet etterpå.",
+      "go": "Åpne kamera",
+      "change": "Annen øvelse",
+      "cancel": "Avbryt"
+    },
+    "light": {
+      "normal": "normalt",
+      "dim": "mørkt",
+      "backlight": "motlys"
+    },
+    "confirm": {
+      "title": "Hvor mange gjorde du faktisk?",
+      "detected": "Kameraet telte {{count}}.",
+      "adjusted": "Overtatt med −1/+1: {{count}}",
+      "actual": "Faktisk gjort",
+      "save": "Lagre gjennomgang",
+      "discard": "Forkast"
+    },
+    "runs": {
+      "title": "Gjennomganger",
+      "empty": "Ingen gjennomganger på denne enheten ennå.",
+      "summary": "{{runs}} gjennomganger · {{exact}} av {{withRef}} telt nøyaktig · {{aborted}} avbrutt",
+      "line": "{{done}} gjort · {{auto}} gjenkjent",
+      "aborted": "avbrutt: {{stage}}",
+      "repsTotal": "Repetisjoner gjort / gjenkjent",
+      "repsTotalValue": "{{reference}} / {{detected}}",
+      "overUnder": "Telt for mange / for få",
+      "overUnderValue": "+{{over}} / −{{under}}",
+      "rawKept": "Med rådata ({{frames}} bilder, bare til siden lukkes).",
+      "delete": "Slett gjennomgang",
+      "clear": "Slett alle gjennomganger",
+      "clearConfirm": "Slette alle gjennomganger på denne enheten?",
+      "clearYes": "Ja, slett"
+    },
+    "stage": {
+      "loading": "under lasting",
+      "denied": "kamera avslått",
+      "unsupported": "ikke støttet",
+      "setup": "i oppstillingshjelpen",
+      "counting": "under telling",
+      "lost": "kamera avbrutt",
+      "summary": "i settoppsummeringen"
+    },
+    "facing": {
+      "user": "foran (selfie)",
+      "environment": "bak",
+      "other": "annet"
+    },
+    "timeBase": {
+      "capture": "kameraets opptakstidspunkt",
+      "callback": "tilbakekall per kamerabilde",
+      "animation": "skjermoppdatering (reserve)"
+    },
+    "export": {
+      "title": "Eksport",
+      "hint": "Én fil med alle gjennomganger og enhetsdataene. Ingenting overføres av seg selv.",
+      "json": "Eksporter JSON",
+      "csv": "Eksporter CSV",
+      "share": "Del",
+      "rawWarn": "Rådata ligger bare i arbeidsminnet – eksporter før siden lukkes.",
+      "failed": "Lagring på enheten mislyktes (minnet fullt?). Eksporter nå."
+    },
+    "metric": {
+      "none": "–",
+      "fpsValue": "{{v}} b/s",
+      "msValue": "{{v}} ms",
+      "sValue": "{{v}} s",
+      "pctValue": "{{v}} %",
+      "spread": "{{median}} (95 %: {{p95}})",
+      "target": "Fastsatt",
+      "reference": "Faktisk gjort",
+      "auto": "Gjenkjent av kameraet",
+      "countError": "Avvik",
+      "adjust": "Rettelser −1/+1",
+      "setup": "Oppstillingshjelp",
+      "setupPassed": "alle haker grønne",
+      "setupSkipped": "telt uten haker",
+      "cameraSetting": "Kamera (levert)",
+      "facing": "Kamera",
+      "cameraFps": "Kamerabilder (målt)",
+      "inference": "Gjenkjenninger",
+      "dropped": "Hoppet over bilder",
+      "proc": "Behandling per bilde",
+      "latency": "Forsinkelse etter opptak",
+      "model": "Modell · akselerasjon",
+      "gpuError": "GPU ikke brukbar: {{message}}",
+      "load": "Lasting av gjenkjenningen",
+      "timeBase": "Tidsbase",
+      "frames": "Bilder · varighet",
+      "pose": "Person gjenkjent",
+      "tracked": "Alle nødvendige ledd synlige",
+      "losses": "Sporingstap",
+      "lossesValue": "{{n}} ({{long}} lengre enn 0,24 s) · {{s}} s",
+      "visibility": "Leddenes synlighet",
+      "errors": "Tekniske feilmeldinger",
+      "brightness": "Lysstyrke (median, 0–255)",
+      "warnings": "Bildemerknader",
+      "skipped": "Bevisst hoppet over (ytelse)"
+    },
+    "bench": {
+      "title": "Kameraytelse",
+      "intro": "Måler på denne enheten hvilken gjenkjenningsinnstilling som er rask nok og gjenkjenner roligst. Den større modellen bare hvis den er målbart bedre.",
+      "current": "Innstilt: {{label}} (målt {{date}})",
+      "default": "Innstilt: standard (lite, GPU med CPU-reserve, 640 × 480)",
+      "run": "Mål (ca. 20 s)",
+      "instruction": "Still deg helt i bildet og stå stille til målingen er ferdig.",
+      "progress": "{{i}} av {{n}}: {{label}}",
+      "choice": "Forslag: {{label}}",
+      "apply": "Bruk",
+      "discard": "Forkast",
+      "reset": "Tilbake til standard",
+      "unavailable": "ikke tilgjengelig",
+      "value": "{{median}} ms (95 %: {{p95}}) · {{fps}}/s · uro {{jitter}}",
+      "reason": {
+        "gpuFaster": "GPU-en regner raskere enn CPU-en.",
+        "cpuFaster": "Her regner CPU-en raskere enn GPU-en.",
+        "gpuFailed": "GPU-en kan ikke brukes.",
+        "noneRealtime": "Ingen innstilling klarer full bildefrekvens; den raskeste er valgt.",
+        "fullBetter": "Den større modellen gjenkjenner målbart roligere og klarer bildefrekvensen.",
+        "fullNoGain": "Den større modellen er ikke målbart bedre – den lille blir.",
+        "fullSlow": "Den større modellen er for treg for denne enheten.",
+        "noPerson": "Ingen person i bildet – uten person kan kvaliteten ikke sammenlignes.",
+        "hdBetter": "Den høyere oppløsningen gjenkjenner målbart roligere."
+      }
+    },
+    "still": {
+      "title": "Hvilemåling",
+      "intro": "Stå stille i 10 s: måler støyen for hvert kroppspunkt og om gjenkjenningen selv glatter i videomodus. Til avstemming av skjelettmodulen.",
+      "run": "Start hvilemåling (10 s)",
+      "instruction": "Still deg helt i bildet og stå stille i 10 sekunder.",
+      "progress": "Måling pågår … {{p}} %",
+      "count": "Hvilemålinger",
+      "noiseVideo": "Støy kropp/lemmer (videomodus)",
+      "noiseImage": "Støy kropp/lemmer (enkeltbilder)",
+      "noiseValue": "{{v}} ‰ av bildehøyden",
+      "smoothing": "Video / enkeltbilde",
+      "smoothingYes": "tyder på glatting i videomodus",
+      "smoothingNo": "ingen tydelig tegn på glatting",
+      "smoothingUnknown": "kan ikke bestemmes"
+    },
+    "measure": {
+      "failed": "Måling ikke mulig: {{message}}",
+      "cancel": "Avbryt måling",
+      "starting": "Kamera og gjenkjenning lastes …"
+    }
+  },
   "jump": {
     "eyebrow": "Bevegelsesanalyse",
     "title": "Hopp med kamera",
@@ -5427,179 +5838,6 @@
       "outBand": "Instrumentets verdi ligger utenfor kameraets bånd (avvik {{diff}} ms).",
       "download": "Last ned testprotokoll",
       "downloadNote": "JSON med tidsbasis, hendelser, verdier med bånd, merknader og instrumentverdi – ingen video, ingen kroppspunkter."
-    }
-  },
-  "barPath": {
-    "eyebrow": "Trening",
-    "title": "Stangbane",
-    "intro": "Bane, repetisjoner og tempo for vektstangen fra en video – analysert på enheten din. Vektskiven følges; diameteren gir målestokken.",
-    "exercise": "Øvelse: {{name}}",
-    "setup": {
-      "title": "Slik filmer du",
-      "side": "Still deg fra siden, telefonen i stanghøyde og i ro (stativ eller støttet).",
-      "axis": "Stangen peker mot kameraet – skiven ser rund ut, ikke oval.",
-      "plate": "Hele skiven blir i bildet gjennom hele settet.",
-      "fps": "Film med 60 bilder per sekund hvis du kan."
-    },
-    "privacy": "Videoen blir på enheten din og verken lastes opp eller lagres. Du kan bare lagre nøkkeltallene (knappen over), aldri videoen eller banen.",
-    "record": "Ta opp",
-    "choose": "Velg video",
-    "loading": "Laster inn video …",
-    "unreadable": "Nettleseren kan ikke åpne denne videoen. Prøv et annet opptak.",
-    "tapTitle": "Trykk på skiven (valgfritt)",
-    "tapHint": "Trykk på midten av vektskiven. Uten trykk leter KYDON etter skiven som beveger seg.",
-    "tapSet": "Skive markert.",
-    "tapClear": "Fjern markering",
-    "plate": "Skivediameter",
-    "plateNote": "Standard 45 cm (konkurranseskive), tillatt 20–60 cm. Den gir målestokken for absolutte verdier.",
-    "analyze": "Analyser",
-    "analyzing": "Analyserer … {{percent}} %",
-    "cancel": "Avbryt",
-    "again": "Annen video",
-    "entry": "Mål stangbanen",
-    "entrySub": "Fra en video filmet fra siden",
-    "result": {
-      "path": "Stangbane",
-      "reps": "Repetisjoner",
-      "lossLabel": "Hastighetstap i settet",
-      "tempo": "Tempo per repetisjon",
-      "estimate": "i forhold til den raskeste · anslag",
-      "rep": "Rep {{n}}",
-      "loss": "Hastighetstap i settet: −{{percent}} % (raskeste mot siste repetisjon).",
-      "lossBand": "Målefeil ±{{band}} prosentpoeng.",
-      "lossNoise": "Forskjellen ligger innenfor målefeilen (±{{band}} prosentpoeng) – det sees ikke noe hastighetstap.",
-      "lossNone": "Hastighetstapet vises fra to repetisjoner.",
-      "noCompare": "En sammenligning med andre dager kommer først når metoden er kontrollert mot et måleinstrument.",
-      "notDeterminable": "kan ikke bestemmes",
-      "omit": {
-        "gap": "skiven var skjult for lenge",
-        "coverage": "for få bilder med skiven",
-        "truncated": "videoen slutter før bevegelsen"
-      },
-      "approx": "≈ Forskjellen til den raskeste repetisjonen ligger innenfor målefeilen.",
-      "lossLastUnmeasured": "Ikke noe hastighetstap: den siste repetisjonen kan ikke bestemmes.",
-      "lossFewReps": "Ikke noe hastighetstap: færre enn to repetisjoner kan bestemmes."
-    },
-    "abs": {
-      "title": "Absolutte verdier",
-      "unreviewed": "ikke kontrollert",
-      "note": "Bare i forhåndsvisningen. Ikke kontrollert mot et måleinstrument. Feilbåndet (±) kommer fra syntetiske tester med rendrede skiver og er en nedre grense for ekte videoer.",
-      "rep": "Rep",
-      "mean": "Snitt m/s",
-      "peak": "Topp m/s",
-      "travel": "Vei cm",
-      "lateral": "Sideveis cm",
-      "meta": "{{fps}} bilder/s · skive {{px}} px · målestokk ±{{scale}} %",
-      "stage": "ikke validert · utviklingstrinn {{stage}} av 6",
-      "perspective": "skrå kamera ({{deg}}°) tilbakeregnet",
-      "noAdvice": "Ingen belastningsanbefaling: det krever kontroll mot et måleinstrument og en kontrollert treningsregel."
-    },
-    "hint": {
-      "notFound": "Ingen skive funnet. Trykk på skiven i det første bildet, eller film nærmere.",
-      "fewDetections": "Skiven var ikke synlig i mange bilder (dekket, uskarp eller utenfor bildet).",
-      "tilted": "Skiven ser oval ut: kameraet står skrått i forhold til stangen. Les verdiene med forsiktighet, og film nøyaktig fra siden neste gang.",
-      "lowFps": "Under 50 bilder per sekund blir start og slutt på hver repetisjon unøyaktige. Film med 60 bilder per sekund hvis du kan.",
-      "smallPlate": "Skiven er liten i bildet. Går du nærmere, blir målingen mer nøyaktig.",
-      "edge": "Skiven berører bildekanten. Hele skiven bør være i bildet.",
-      "noReps": "Ingen repetisjon funnet (vei under 15 cm eller ingen loddrett bevegelse).",
-      "tapMissed": "Det var ingen skive der du trykket; KYDON søkte selv.",
-      "dropped": "{{count}} bilder ble hoppet over under lesingen.",
-      "longGap": "Til tider manglet skiven i mer enn {{gap}} s. De delene av banen er ikke tegnet; repetisjoner i dem kan ikke bestemmes.",
-      "confusion": "I noen bilder lå det flere like sirkler nær skiven, eller bare sirkler av en annen størrelse – de bildene ble ikke regnet med. Ser banen feil ut, trykk på skiven.",
-      "interrupted": "Analysen stoppet før slutten av videoen (for eksempel fordi appen var i bakgrunnen). Senere repetisjoner mangler – analyser på nytt."
-    },
-    "tapCandidates": "Stiplet: funnede sirkler. Trykk på midten av vektskiven – uten trykk leter KYDON etter skiven som beveger seg.",
-    "plateSource": "45 cm er diameteren på de store konkurranseskivene i vektløfting (regler fra verdensforbundet IWF). Mål andre skiver først.",
-    "phase": {
-      "title": "Faser og observasjoner",
-      "note": "Ned = nedadgående bevegelse, Pause = stopp i bunnen, Opp = oppadgående bevegelse, i sekunder. Et «hastighetsminimum» er en observasjon, ikke en vurdering: stangen ble langsommere etter et første maksimum og deretter raskere igjen. Om det skyldes teknikken, sier ikke målingen.",
-      "ecc": "Ned s",
-      "pause": "Pause s",
-      "conc": "Opp s",
-      "obs": "Observasjon",
-      "dip": "Hastighetsminimum ved {{pos}} % av banen (−{{drop}} %)"
-    },
-    "load": {
-      "title": "Sammenlign belastninger",
-      "subtitle": "bare i denne økten",
-      "note": "Hvert sett teller med sin raskeste repetisjon som kan bestemmes. Det sammenlignes bare mot målefeilen – ikke noe estimert maksimum, ingen anbefaling.",
-      "label": "Belastning i dette settet",
-      "add": "Husk sett",
-      "row": "{{from}} → {{to}} kg: {{delta}} m/s (målefeil ±{{band}})",
-      "within": "innenfor målefeilen",
-      "beyond": "større enn målefeilen",
-      "empty": "Skriv inn belastningen og husk settet. Sammenligningen vises fra to sett.",
-      "clear": "Tøm listen"
-    },
-    "bench": {
-      "export": "Lagre måledata for testbenken",
-      "note": "Bare i forhåndsvisningen: en fil med stangens tidsserie og nøkkeltall (ikke bilde, ikke video) for sammenligning med et måleinstrument. Den lages bare når du trykker, lagres ikke i KYDON og lastes ikke opp."
-    }
-  },
-  "startSheet": {
-    "eyebrow": "Før start",
-    "close": "Lukk uten å starte",
-    "onlyToday": "Gjelder bare denne økten; planen forblir som den er.",
-    "sets": "Sett",
-    "restS": "Pause (sek)",
-    "restKind": "Type pause",
-    "target": "Mål",
-    "mode": {
-      "pace": "Måltempo",
-      "seg": "Måltid per drag",
-      "dur": "Målvarighet",
-      "dist": "Måldistanse"
-    },
-    "field": {
-      "pace": "Måltempo (min:s per km)",
-      "seg": "Måltid per drag (min:s)",
-      "dur": "Målvarighet (minutter)",
-      "dist": "Måldistanse (km)"
-    },
-    "fromPlan": "Plan: {{pace}} /km",
-    "fromLast": "Forrige gang: {{pace}} /km",
-    "fromTest": "Fra test: {{pace}} /km",
-    "testWhy": "Konkurransetempo over denne distansen, forutsagt fra {{test}} den {{day}}.",
-    "riegelGroup": "Eksponent {{exp}} ({{group}}).",
-    "decimal": ",",
-    "riegel": {
-      "men": "menn",
-      "women": "kvinner",
-      "men_over_40": "menn 40+",
-      "unknown": "kjønn ikke oppgitt, tilnærming"
-    },
-    "unit": {
-      "watt": "Måleffekt (watt)",
-      "split_500": "Måltid per 500 m (min:s)",
-      "split_100": "Måltid per 100 m (min:s)"
-    },
-    "sub": {
-      "watt": "Mål {{value}} W",
-      "split_500": "Mål {{value}} /500 m",
-      "split_100": "Mål {{value}} /100 m"
-    },
-    "go": "Start"
-  },
-  "motionLog": {
-    "title": "Lagrede analyser",
-    "save": "Lagre sammendrag",
-    "saved": "Lagret",
-    "saveNote": "Bare nøkkeltallene lagres, med dato – ingen video, intet bilde, ingen kropps- eller banepunkter. Hver oppføring er merket «ikke validert»; oppføringene sammenlignes ikke med hverandre.",
-    "unvalidated": "ikke validert",
-    "version": "Analyse {{version}}",
-    "delete": "Slett oppføring",
-    "fps": "{{fps}} bilder/s",
-    "gait": {
-      "cadence": "{{value}} ± {{band}} skritt/min",
-      "contact": "Kontakt {{value}} ± {{band}} ms",
-      "strike": "Fotisetting {{value}} ± {{band}}°",
-      "step": "Skritt {{value}} ± {{band}} m"
-    },
-    "bar": {
-      "reps": "Repetisjoner: {{n}}",
-      "loss": "Hastighetstap −{{percent}} % (±{{band}})",
-      "lossNoise": "Hastighetstap innenfor målefeilen (±{{band}})",
-      "velocity": "m/s, ikke kontrollert: {{values}}"
     }
   },
   "motionModel": {

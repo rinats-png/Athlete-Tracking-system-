@@ -4765,6 +4765,19 @@
         "criterion": {
           "ipf_squat_depth": "{{count}}. Profondeur de compétition non atteinte."
         }
+      },
+      "flip": "Changer de caméra",
+      "stats": "{{fps}} détections/s · {{ms}} ms",
+      "quality": {
+        "title": "Image",
+        "hint": "Remarque",
+        "over": "Trop clair – ne filme pas face à la lumière",
+        "backlight": "Contre-jour – mieux vaut une lumière de face",
+        "near": "Trop près – tête et pieds entièrement dans l’image",
+        "far": "Loin – rapproche-toi un peu",
+        "tilted": "Le téléphone est penché",
+        "low": "Le téléphone est très bas",
+        "high": "Le téléphone est très haut"
       }
     },
     "clock": {
@@ -5221,6 +5234,404 @@
     "discarded": "Écartés : {{early}} faux départs, {{fast}} sous 100 ms, {{slow}} manqués, {{wrong}} erronés, {{out}} valeurs aberrantes.",
     "noNorms": "Les millisecondes à l’écran dépendent de l’appareil (fréquence d’affichage, tactile). Donc pas d’évaluation par rapport à des normes ni de comparaison avec d’autres appareils ; plus rapide ou plus lent seulement au-delà de ta propre erreur de mesure."
   },
+  "barPath": {
+    "eyebrow": "Entraînement",
+    "title": "Trajectoire de la barre",
+    "intro": "Trajectoire, répétitions et vitesse de la barre à partir d'une vidéo – analysées sur ton appareil. Le disque est suivi ; son diamètre donne l'échelle.",
+    "exercise": "Exercice : {{name}}",
+    "setup": {
+      "title": "Comment filmer",
+      "side": "Place-toi de côté, téléphone à hauteur de la barre et immobile (trépied ou appui).",
+      "axis": "L'axe de la barre pointe vers la caméra – le disque paraît rond, pas ovale.",
+      "plate": "Le disque reste entièrement dans l'image pendant toute la série.",
+      "fps": "Filme à 60 images par seconde si possible."
+    },
+    "privacy": "La vidéo reste sur ton appareil ; elle n'est ni envoyée ni enregistrée. Tu peux enregistrer uniquement les valeurs (bouton ci-dessus), jamais la vidéo ni la trajectoire.",
+    "record": "Filmer",
+    "choose": "Choisir une vidéo",
+    "loading": "Chargement de la vidéo …",
+    "unreadable": "Le navigateur ne peut pas ouvrir cette vidéo. Essaie avec un autre enregistrement.",
+    "tapTitle": "Toucher le disque (facultatif)",
+    "tapHint": "Touche le centre du disque. Sans toucher, KYDON cherche le disque qui bouge.",
+    "tapSet": "Disque marqué.",
+    "tapClear": "Effacer le repère",
+    "plate": "Diamètre du disque",
+    "plateNote": "Par défaut 45 cm (disque de compétition), entre 20 et 60 cm. Il donne l'échelle des valeurs absolues.",
+    "analyze": "Analyser",
+    "analyzing": "Analyse en cours … {{percent}} %",
+    "cancel": "Annuler",
+    "again": "Autre vidéo",
+    "entry": "Mesurer la trajectoire de la barre",
+    "entrySub": "À partir d'une vidéo filmée de côté",
+    "result": {
+      "path": "Trajectoire de la barre",
+      "reps": "Répétitions",
+      "lossLabel": "Perte de vitesse dans la série",
+      "tempo": "Vitesse par répétition",
+      "estimate": "par rapport à la plus rapide · estimation",
+      "rep": "Rép. {{n}}",
+      "loss": "Perte de vitesse dans la série : −{{percent}} % (plus rapide contre dernière répétition).",
+      "lossBand": "Erreur de mesure ±{{band}} points de pourcentage.",
+      "lossNoise": "La différence reste dans l'erreur de mesure (±{{band}} points de pourcentage) – aucune perte de vitesse visible.",
+      "lossNone": "La perte de vitesse apparaît à partir de deux répétitions.",
+      "noCompare": "Une comparaison avec d'autres jours ne viendra qu'une fois la méthode vérifiée avec un appareil de mesure.",
+      "notDeterminable": "non déterminable",
+      "omit": {
+        "gap": "disque masqué trop longtemps",
+        "coverage": "trop peu d’images avec le disque",
+        "truncated": "la vidéo s’arrête avant la fin du mouvement"
+      },
+      "approx": "≈ L’écart avec la répétition la plus rapide est dans l’erreur de mesure.",
+      "lossLastUnmeasured": "Pas de perte de vitesse : la dernière répétition n’est pas déterminable.",
+      "lossFewReps": "Pas de perte de vitesse : moins de deux répétitions sont déterminables."
+    },
+    "abs": {
+      "title": "Valeurs absolues",
+      "unreviewed": "non vérifié",
+      "note": "Uniquement en aperçu. Non vérifié avec un appareil de mesure. La marge d'erreur (±) provient de tests synthétiques avec des disques rendus et constitue une limite basse pour de vraies vidéos.",
+      "rep": "Rép.",
+      "mean": "Moy. m/s",
+      "peak": "Pic m/s",
+      "travel": "Course cm",
+      "lateral": "Latéral cm",
+      "meta": "{{fps}} images/s · disque {{px}} px · échelle ±{{scale}} %",
+      "stage": "non validé · stade de développement {{stage}} sur 6",
+      "perspective": "caméra oblique ({{deg}}°) corrigée",
+      "noAdvice": "Pas de recommandation de charge : il faudrait une vérification avec un appareil de mesure et une règle d’entraînement vérifiée."
+    },
+    "hint": {
+      "notFound": "Aucun disque trouvé. Touche le disque sur la première image ou filme de plus près.",
+      "fewDetections": "Le disque n'était pas visible sur de nombreuses images (masqué, flou ou hors champ).",
+      "tilted": "Le disque paraît ovale : la caméra est en biais par rapport à la barre. Lis les valeurs avec prudence et filme exactement de côté la prochaine fois.",
+      "lowFps": "En dessous de 50 images par seconde, le début et la fin de chaque répétition deviennent imprécis. Filme à 60 images par seconde si possible.",
+      "smallPlate": "Le disque est petit dans l'image. Se rapprocher rend la mesure plus précise.",
+      "edge": "Le disque touche le bord de l'image. Le disque entier doit rester visible.",
+      "noReps": "Aucune répétition détectée (course inférieure à 15 cm ou pas de mouvement vertical).",
+      "tapMissed": "Aucun disque à l'endroit touché ; KYDON a cherché lui-même.",
+      "dropped": "{{count}} images ont été sautées à la lecture.",
+      "longGap": "Par moments, le disque a manqué plus de {{gap}} s. Ces parties du trajet ne sont pas tracées ; les répétitions concernées ne sont pas déterminables.",
+      "confusion": "Sur certaines images, plusieurs cercles semblables se trouvaient près du disque, ou seulement des cercles d’une autre taille – ces images n’ont pas été comptées. Si le trajet paraît faux, touche le disque.",
+      "interrupted": "L’analyse s’est arrêtée avant la fin de la vidéo (par exemple parce que l’app était en arrière-plan). Les répétitions suivantes manquent – relance l’analyse."
+    },
+    "tapCandidates": "En pointillés : cercles trouvés. Touche le centre du disque – sans toucher, KYDON cherche le disque qui bouge.",
+    "plateSource": "45 cm est le diamètre des grands disques de compétition en haltérophilie (règles de la fédération mondiale IWF). Mesure d’abord les autres disques.",
+    "phase": {
+      "title": "Phases et observations",
+      "note": "Desc. = descente, Pause = arrêt en bas, Mont. = montée, en secondes. Un « minimum de vitesse » est une observation, pas une évaluation : la barre a ralenti après un premier maximum puis a de nouveau accéléré. La mesure ne dit pas si cela tient à la technique.",
+      "ecc": "Desc. s",
+      "pause": "Pause s",
+      "conc": "Mont. s",
+      "obs": "Observation",
+      "dip": "Minimum de vitesse à {{pos}} % du trajet (−{{drop}} %)"
+    },
+    "load": {
+      "title": "Comparer les charges",
+      "subtitle": "uniquement pendant cette session",
+      "note": "Chaque série compte avec sa répétition déterminable la plus rapide. Comparaison uniquement face à l’erreur de mesure – pas de maximum estimé, pas de recommandation.",
+      "label": "Charge de cette série",
+      "add": "Retenir la série",
+      "row": "{{from}} → {{to}} kg : {{delta}} m/s (erreur de mesure ±{{band}})",
+      "within": "dans l’erreur de mesure",
+      "beyond": "supérieur à l’erreur de mesure",
+      "empty": "Saisis la charge et retiens la série. La comparaison apparaît à partir de deux séries.",
+      "clear": "Vider la liste"
+    },
+    "bench": {
+      "export": "Enregistrer les données pour le banc d’essai",
+      "note": "Uniquement en aperçu : un fichier avec la série temporelle de la barre et les indicateurs (ni image, ni vidéo) pour la comparaison avec un appareil de mesure. Il n’est créé que si tu touches le bouton, n’est pas enregistré dans KYDON et n’est pas envoyé."
+    }
+  },
+  "startSheet": {
+    "eyebrow": "Avant le départ",
+    "close": "Fermer sans démarrer",
+    "onlyToday": "Vaut pour cette séance seulement ; le plan ne change pas.",
+    "sets": "Séries",
+    "restS": "Récup (s)",
+    "restKind": "Type de récup",
+    "target": "Objectif",
+    "mode": {
+      "pace": "Allure cible",
+      "seg": "Temps cible par fraction",
+      "dur": "Durée cible",
+      "dist": "Distance cible"
+    },
+    "field": {
+      "pace": "Allure cible (min:s par km)",
+      "seg": "Temps cible par fraction (min:s)",
+      "dur": "Durée cible (minutes)",
+      "dist": "Distance cible (km)"
+    },
+    "fromPlan": "Plan : {{pace}} /km",
+    "fromLast": "Dernière fois : {{pace}} /km",
+    "fromTest": "D’après le test : {{pace}} /km",
+    "testWhy": "Allure de compétition sur cette distance, prédite à partir de {{test}} du {{day}}.",
+    "riegelGroup": "Exposant {{exp}} ({{group}}).",
+    "decimal": ",",
+    "riegel": {
+      "men": "hommes",
+      "women": "femmes",
+      "men_over_40": "hommes 40 ans et +",
+      "unknown": "sexe non indiqué, approximation"
+    },
+    "unit": {
+      "watt": "Puissance cible (watts)",
+      "split_500": "Temps cible par 500 m (min:s)",
+      "split_100": "Temps cible par 100 m (min:s)"
+    },
+    "sub": {
+      "watt": "Objectif {{value}} W",
+      "split_500": "Objectif {{value}} /500 m",
+      "split_100": "Objectif {{value}} /100 m"
+    },
+    "go": "Démarrer"
+  },
+  "motionLog": {
+    "title": "Analyses enregistrées",
+    "save": "Enregistrer le résumé",
+    "saved": "Enregistré",
+    "saveNote": "Seules les valeurs sont enregistrées, avec la date – ni vidéo, ni image, ni points du corps ou de la trajectoire. Chaque entrée est marquée « non validé » ; les entrées ne sont pas comparées entre elles.",
+    "unvalidated": "non validé",
+    "version": "Analyse {{version}}",
+    "delete": "Supprimer l'entrée",
+    "fps": "{{fps}} images/s",
+    "gait": {
+      "cadence": "{{value}} ± {{band}} pas/min",
+      "contact": "Contact {{value}} ± {{band}} ms",
+      "strike": "Pose du pied {{value}} ± {{band}}°",
+      "step": "Pas {{value}} ± {{band}} m"
+    },
+    "bar": {
+      "reps": "Répétitions : {{n}}",
+      "loss": "Perte de vitesse −{{percent}} % (±{{band}})",
+      "lossNoise": "Perte de vitesse dans l'erreur de mesure (±{{band}})",
+      "velocity": "m/s, non vérifié : {{values}}"
+    }
+  },
+  "deviceCheck": {
+    "entry": "Mode test sur appareil réel (développement)",
+    "title": "Mode test sur appareil réel",
+    "back": "Profil",
+    "intro": "Pour le développement et la recette : réaliser un exercice, comparer le comptage de la caméra avec le tien, consulter les mesures techniques et les enregistrer dans un fichier.",
+    "privacy": "Tout reste sur cet appareil. Aucune vidéo n'est enregistrée et rien n'est envoyé automatiquement – un fichier n'est créé que lorsque tu exportes.",
+    "version": "Version {{version}} · commutateur plan d'entraînement {{plan}}",
+    "device": {
+      "title": "Cet appareil",
+      "reading": "Lecture des données de l'appareil …",
+      "model": "Modèle",
+      "system": "Système d'exploitation",
+      "browser": "Navigateur",
+      "source": "Données issues de",
+      "sourceUaData": "Client Hints (userAgentData)",
+      "sourceUa": "User-Agent (repli)",
+      "reduced": "Le navigateur abrège ses informations ; le modèle et la version manquent donc.",
+      "cores": "Cœurs du processeur",
+      "memory": "Mémoire vive",
+      "memoryValue": "env. {{v}} Go",
+      "gpu": "Graphisme (WebGL)",
+      "installed": "Installée comme app",
+      "secure": "Connexion sécurisée (HTTPS)",
+      "camera": "Accès à la caméra possible",
+      "frameCallback": "Rappel par image de la caméra",
+      "webgl2": "WebGL 2",
+      "offscreen": "OffscreenCanvas",
+      "yes": "oui",
+      "no": "non"
+    },
+    "platform": {
+      "android": "Android",
+      "ios": "iOS",
+      "ipados": "iPadOS",
+      "macos": "macOS",
+      "windows": "Windows",
+      "linux": "Linux",
+      "chromeos": "ChromeOS",
+      "other": "autre système"
+    },
+    "browser": {
+      "chrome": "Chrome",
+      "safari": "Safari",
+      "firefox": "Firefox",
+      "edge": "Edge",
+      "samsung": "Samsung Internet",
+      "other": "autre navigateur"
+    },
+    "guide": {
+      "title": "Déroulement d'un passage",
+      "android": "Android",
+      "ios": "iOS",
+      "open": {
+        "android": "Ouvre KYDON dans Chrome via l'adresse de test HTTPS – sans HTTPS, Chrome ne libère pas la caméra.",
+        "ios": "Ouvre KYDON dans Safari via l'adresse de test HTTPS – sans HTTPS, Safari ne libère pas la caméra."
+      },
+      "place": "Place le téléphone à la verticale sur un trépied, à hauteur de hanche environ et à 2–3 m ; tout ton corps doit être dans l'image.",
+      "choose": "Touche « Démarrer un passage », choisis l'exercice, saisis le nombre de répétitions prévu et les conditions, puis ouvre la caméra.",
+      "permission": {
+        "android": "Autorise l'accès à la caméra quand Chrome le demande. Refusé ? Cadenas à gauche de la barre d'adresse → Autorisations → Caméra → Autoriser, puis rouvre.",
+        "ios": "Autorise l'accès à la caméra quand Safari le demande. Refusé ? « Aa » dans la barre d'adresse → Réglages du site web → Caméra → Autoriser (ou Réglages → Apps → Safari → Caméra)."
+      },
+      "run": "Attends que toutes les coches soient vertes, fais exactement les répétitions prévues et touche « Série terminée ». N'utilise pas −1/+1 : l'écart est le résultat de la mesure.",
+      "confirm": "Saisis combien de répétitions tu as vraiment faites et enregistre le passage. Les mesures techniques se déplient sur le passage.",
+      "export": {
+        "android": "Après plusieurs passages, « Exporter JSON » et « Exporter CSV » : les fichiers arrivent dans « Téléchargements » ou se transmettent via « Partager ».",
+        "ios": "Après plusieurs passages, « Partager » (ou « Exporter JSON/CSV ») : enregistrer via « Enregistrer dans Fichiers » ou transmettre."
+      }
+    },
+    "run": {
+      "title": "Nouveau passage",
+      "start": "Démarrer un passage",
+      "pick": "Quel exercice testes-tu ?",
+      "target": "Répétitions prévues",
+      "light": "Lumière",
+      "distance": "Distance à la caméra (estimée)",
+      "note": "Note (facultative)",
+      "raw": "Enregistrer les données brutes (points du corps, 60 s max.)",
+      "rawHint": "Uniquement pour le dépannage : les 33 points du corps par image, arrondis, dans la mémoire de cette page – aucune image, aucune vidéo. Ils sont perdus à la fermeture de la page et ne figurent dans le fichier JSON que si tu exportes.",
+      "noAdjust": "Ne touche pas −1/+1 pendant le passage – tu saisis le vrai nombre ensuite.",
+      "go": "Ouvrir la caméra",
+      "change": "Autre exercice",
+      "cancel": "Annuler"
+    },
+    "light": {
+      "normal": "normale",
+      "dim": "sombre",
+      "backlight": "contre-jour"
+    },
+    "confirm": {
+      "title": "Combien en as-tu vraiment fait ?",
+      "detected": "La caméra en a compté {{count}}.",
+      "adjusted": "Repris avec −1/+1 : {{count}}",
+      "actual": "Réellement faites",
+      "save": "Enregistrer le passage",
+      "discard": "Rejeter"
+    },
+    "runs": {
+      "title": "Passages",
+      "empty": "Aucun passage sur cet appareil pour l'instant.",
+      "summary": "{{runs}} passages · {{exact}} sur {{withRef}} comptés exactement · {{aborted}} interrompus",
+      "line": "{{done}} faites · {{auto}} détectées",
+      "aborted": "interrompu : {{stage}}",
+      "repsTotal": "Répétitions faites / détectées",
+      "repsTotalValue": "{{reference}} / {{detected}}",
+      "overUnder": "Comptées en trop / en moins",
+      "overUnderValue": "+{{over}} / −{{under}}",
+      "rawKept": "Avec données brutes ({{frames}} images, seulement jusqu'à la fermeture de la page).",
+      "delete": "Supprimer le passage",
+      "clear": "Supprimer tous les passages",
+      "clearConfirm": "Supprimer tous les passages de cet appareil ?",
+      "clearYes": "Oui, supprimer"
+    },
+    "stage": {
+      "loading": "au chargement",
+      "denied": "caméra refusée",
+      "unsupported": "non pris en charge",
+      "setup": "pendant la mise en place",
+      "counting": "pendant le comptage",
+      "lost": "caméra interrompue",
+      "summary": "dans le résumé de la série"
+    },
+    "facing": {
+      "user": "avant (selfie)",
+      "environment": "arrière",
+      "other": "autre"
+    },
+    "timeBase": {
+      "capture": "heure de capture de la caméra",
+      "callback": "rappel par image de la caméra",
+      "animation": "rafraîchissement d'écran (repli)"
+    },
+    "export": {
+      "title": "Export",
+      "hint": "Un fichier avec tous les passages et les données de l'appareil. Rien n'est transmis automatiquement.",
+      "json": "Exporter JSON",
+      "csv": "Exporter CSV",
+      "share": "Partager",
+      "rawWarn": "Les données brutes ne sont qu'en mémoire – exporte avant de fermer la page.",
+      "failed": "L'enregistrement sur l'appareil a échoué (mémoire pleine ?). Exporte maintenant."
+    },
+    "metric": {
+      "none": "–",
+      "fpsValue": "{{v}} i/s",
+      "msValue": "{{v}} ms",
+      "sValue": "{{v}} s",
+      "pctValue": "{{v}} %",
+      "spread": "{{median}} (95 % : {{p95}})",
+      "target": "Prévu",
+      "reference": "Réellement faites",
+      "auto": "Détectées par la caméra",
+      "countError": "Écart",
+      "adjust": "Corrections −1/+1",
+      "setup": "Aide à la mise en place",
+      "setupPassed": "toutes les coches vertes",
+      "setupSkipped": "compté sans coches",
+      "cameraSetting": "Caméra (fournie)",
+      "facing": "Caméra",
+      "cameraFps": "Images caméra (mesurées)",
+      "inference": "Détections",
+      "dropped": "Images sautées",
+      "proc": "Traitement par image",
+      "latency": "Délai après capture",
+      "model": "Modèle · accélération",
+      "gpuError": "GPU inutilisable : {{message}}",
+      "load": "Chargement de la détection",
+      "timeBase": "Base de temps",
+      "frames": "Images · durée",
+      "pose": "Personne détectée",
+      "tracked": "Toutes les articulations nécessaires visibles",
+      "losses": "Pertes de suivi",
+      "lossesValue": "{{n}} ({{long}} de plus de 0,24 s) · {{s}} s",
+      "visibility": "Visibilité des articulations",
+      "errors": "Messages d'erreur techniques",
+      "brightness": "Luminosité (médiane, 0–255)",
+      "warnings": "Remarques sur l’image",
+      "skipped": "Ignorées volontairement (performance)"
+    },
+    "bench": {
+      "title": "Performance de la caméra",
+      "intro": "Mesure sur cet appareil quel réglage de détection est assez rapide et le plus stable. Le grand modèle seulement s’il est mesurablement meilleur.",
+      "current": "Réglé : {{label}} (mesuré le {{date}})",
+      "default": "Réglé : standard (lite, GPU avec repli CPU, 640 × 480)",
+      "run": "Mesurer (env. 20 s)",
+      "instruction": "Place-toi entièrement dans l’image et reste immobile jusqu’à la fin de la mesure.",
+      "progress": "{{i}} sur {{n}} : {{label}}",
+      "choice": "Proposition : {{label}}",
+      "apply": "Appliquer",
+      "discard": "Ignorer",
+      "reset": "Revenir au standard",
+      "unavailable": "indisponible",
+      "value": "{{median}} ms (95 % : {{p95}}) · {{fps}}/s · instabilité {{jitter}}",
+      "reason": {
+        "gpuFaster": "Le GPU calcule plus vite que le CPU.",
+        "cpuFaster": "Ici, le CPU calcule plus vite que le GPU.",
+        "gpuFailed": "Le GPU n’est pas utilisable.",
+        "noneRealtime": "Aucun réglage n’atteint la cadence complète ; le plus rapide est choisi.",
+        "fullBetter": "Le grand modèle détecte de façon mesurablement plus stable et suit la cadence.",
+        "fullNoGain": "Le grand modèle n’est pas mesurablement meilleur – on garde le petit.",
+        "fullSlow": "Le grand modèle est trop lent pour cet appareil.",
+        "noPerson": "Personne dans l’image – sans personne, pas de comparaison de qualité.",
+        "hdBetter": "La résolution plus élevée détecte de façon mesurablement plus stable."
+      }
+    },
+    "still": {
+      "title": "Mesure au repos",
+      "intro": "Rester immobile 10 s : mesure le bruit de chaque point du corps et si la détection lisse d’elle-même en mode vidéo. Sert à régler le module squelette.",
+      "run": "Lancer la mesure au repos (10 s)",
+      "instruction": "Place-toi entièrement dans l’image et reste immobile 10 secondes.",
+      "progress": "Mesure en cours … {{p}} %",
+      "count": "Mesures au repos",
+      "noiseVideo": "Bruit tronc/membres (mode vidéo)",
+      "noiseImage": "Bruit tronc/membres (images isolées)",
+      "noiseValue": "{{v}} ‰ de la hauteur d’image",
+      "smoothing": "Vidéo / image isolée",
+      "smoothingYes": "indique un lissage en mode vidéo",
+      "smoothingNo": "pas d’indice net de lissage",
+      "smoothingUnknown": "non déterminable"
+    },
+    "measure": {
+      "failed": "Mesure impossible : {{message}}",
+      "cancel": "Annuler la mesure",
+      "starting": "Chargement de la caméra et de la détection …"
+    }
+  },
   "jump": {
     "eyebrow": "Analyse du mouvement",
     "title": "Saut par caméra",
@@ -5427,179 +5838,6 @@
       "outBand": "La valeur de l’appareil est hors de la bande de la caméra (écart {{diff}} ms).",
       "download": "Télécharger le protocole de contrôle",
       "downloadNote": "JSON avec base de temps, événements, valeurs avec bande, remarques et valeur de l’appareil – pas de vidéo, pas de points du corps."
-    }
-  },
-  "barPath": {
-    "eyebrow": "Entraînement",
-    "title": "Trajectoire de la barre",
-    "intro": "Trajectoire, répétitions et vitesse de la barre à partir d'une vidéo – analysées sur ton appareil. Le disque est suivi ; son diamètre donne l'échelle.",
-    "exercise": "Exercice : {{name}}",
-    "setup": {
-      "title": "Comment filmer",
-      "side": "Place-toi de côté, téléphone à hauteur de la barre et immobile (trépied ou appui).",
-      "axis": "L'axe de la barre pointe vers la caméra – le disque paraît rond, pas ovale.",
-      "plate": "Le disque reste entièrement dans l'image pendant toute la série.",
-      "fps": "Filme à 60 images par seconde si possible."
-    },
-    "privacy": "La vidéo reste sur ton appareil ; elle n'est ni envoyée ni enregistrée. Tu peux enregistrer uniquement les valeurs (bouton ci-dessus), jamais la vidéo ni la trajectoire.",
-    "record": "Filmer",
-    "choose": "Choisir une vidéo",
-    "loading": "Chargement de la vidéo …",
-    "unreadable": "Le navigateur ne peut pas ouvrir cette vidéo. Essaie avec un autre enregistrement.",
-    "tapTitle": "Toucher le disque (facultatif)",
-    "tapHint": "Touche le centre du disque. Sans toucher, KYDON cherche le disque qui bouge.",
-    "tapSet": "Disque marqué.",
-    "tapClear": "Effacer le repère",
-    "plate": "Diamètre du disque",
-    "plateNote": "Par défaut 45 cm (disque de compétition), entre 20 et 60 cm. Il donne l'échelle des valeurs absolues.",
-    "analyze": "Analyser",
-    "analyzing": "Analyse en cours … {{percent}} %",
-    "cancel": "Annuler",
-    "again": "Autre vidéo",
-    "entry": "Mesurer la trajectoire de la barre",
-    "entrySub": "À partir d'une vidéo filmée de côté",
-    "result": {
-      "path": "Trajectoire de la barre",
-      "reps": "Répétitions",
-      "lossLabel": "Perte de vitesse dans la série",
-      "tempo": "Vitesse par répétition",
-      "estimate": "par rapport à la plus rapide · estimation",
-      "rep": "Rép. {{n}}",
-      "loss": "Perte de vitesse dans la série : −{{percent}} % (plus rapide contre dernière répétition).",
-      "lossBand": "Erreur de mesure ±{{band}} points de pourcentage.",
-      "lossNoise": "La différence reste dans l'erreur de mesure (±{{band}} points de pourcentage) – aucune perte de vitesse visible.",
-      "lossNone": "La perte de vitesse apparaît à partir de deux répétitions.",
-      "noCompare": "Une comparaison avec d'autres jours ne viendra qu'une fois la méthode vérifiée avec un appareil de mesure.",
-      "notDeterminable": "non déterminable",
-      "omit": {
-        "gap": "disque masqué trop longtemps",
-        "coverage": "trop peu d’images avec le disque",
-        "truncated": "la vidéo s’arrête avant la fin du mouvement"
-      },
-      "approx": "≈ L’écart avec la répétition la plus rapide est dans l’erreur de mesure.",
-      "lossLastUnmeasured": "Pas de perte de vitesse : la dernière répétition n’est pas déterminable.",
-      "lossFewReps": "Pas de perte de vitesse : moins de deux répétitions sont déterminables."
-    },
-    "abs": {
-      "title": "Valeurs absolues",
-      "unreviewed": "non vérifié",
-      "note": "Uniquement en aperçu. Non vérifié avec un appareil de mesure. La marge d'erreur (±) provient de tests synthétiques avec des disques rendus et constitue une limite basse pour de vraies vidéos.",
-      "rep": "Rép.",
-      "mean": "Moy. m/s",
-      "peak": "Pic m/s",
-      "travel": "Course cm",
-      "lateral": "Latéral cm",
-      "meta": "{{fps}} images/s · disque {{px}} px · échelle ±{{scale}} %",
-      "stage": "non validé · stade de développement {{stage}} sur 6",
-      "perspective": "caméra oblique ({{deg}}°) corrigée",
-      "noAdvice": "Pas de recommandation de charge : il faudrait une vérification avec un appareil de mesure et une règle d’entraînement vérifiée."
-    },
-    "hint": {
-      "notFound": "Aucun disque trouvé. Touche le disque sur la première image ou filme de plus près.",
-      "fewDetections": "Le disque n'était pas visible sur de nombreuses images (masqué, flou ou hors champ).",
-      "tilted": "Le disque paraît ovale : la caméra est en biais par rapport à la barre. Lis les valeurs avec prudence et filme exactement de côté la prochaine fois.",
-      "lowFps": "En dessous de 50 images par seconde, le début et la fin de chaque répétition deviennent imprécis. Filme à 60 images par seconde si possible.",
-      "smallPlate": "Le disque est petit dans l'image. Se rapprocher rend la mesure plus précise.",
-      "edge": "Le disque touche le bord de l'image. Le disque entier doit rester visible.",
-      "noReps": "Aucune répétition détectée (course inférieure à 15 cm ou pas de mouvement vertical).",
-      "tapMissed": "Aucun disque à l'endroit touché ; KYDON a cherché lui-même.",
-      "dropped": "{{count}} images ont été sautées à la lecture.",
-      "longGap": "Par moments, le disque a manqué plus de {{gap}} s. Ces parties du trajet ne sont pas tracées ; les répétitions concernées ne sont pas déterminables.",
-      "confusion": "Sur certaines images, plusieurs cercles semblables se trouvaient près du disque, ou seulement des cercles d’une autre taille – ces images n’ont pas été comptées. Si le trajet paraît faux, touche le disque.",
-      "interrupted": "L’analyse s’est arrêtée avant la fin de la vidéo (par exemple parce que l’app était en arrière-plan). Les répétitions suivantes manquent – relance l’analyse."
-    },
-    "tapCandidates": "En pointillés : cercles trouvés. Touche le centre du disque – sans toucher, KYDON cherche le disque qui bouge.",
-    "plateSource": "45 cm est le diamètre des grands disques de compétition en haltérophilie (règles de la fédération mondiale IWF). Mesure d’abord les autres disques.",
-    "phase": {
-      "title": "Phases et observations",
-      "note": "Desc. = descente, Pause = arrêt en bas, Mont. = montée, en secondes. Un « minimum de vitesse » est une observation, pas une évaluation : la barre a ralenti après un premier maximum puis a de nouveau accéléré. La mesure ne dit pas si cela tient à la technique.",
-      "ecc": "Desc. s",
-      "pause": "Pause s",
-      "conc": "Mont. s",
-      "obs": "Observation",
-      "dip": "Minimum de vitesse à {{pos}} % du trajet (−{{drop}} %)"
-    },
-    "load": {
-      "title": "Comparer les charges",
-      "subtitle": "uniquement pendant cette session",
-      "note": "Chaque série compte avec sa répétition déterminable la plus rapide. Comparaison uniquement face à l’erreur de mesure – pas de maximum estimé, pas de recommandation.",
-      "label": "Charge de cette série",
-      "add": "Retenir la série",
-      "row": "{{from}} → {{to}} kg : {{delta}} m/s (erreur de mesure ±{{band}})",
-      "within": "dans l’erreur de mesure",
-      "beyond": "supérieur à l’erreur de mesure",
-      "empty": "Saisis la charge et retiens la série. La comparaison apparaît à partir de deux séries.",
-      "clear": "Vider la liste"
-    },
-    "bench": {
-      "export": "Enregistrer les données pour le banc d’essai",
-      "note": "Uniquement en aperçu : un fichier avec la série temporelle de la barre et les indicateurs (ni image, ni vidéo) pour la comparaison avec un appareil de mesure. Il n’est créé que si tu touches le bouton, n’est pas enregistré dans KYDON et n’est pas envoyé."
-    }
-  },
-  "startSheet": {
-    "eyebrow": "Avant le départ",
-    "close": "Fermer sans démarrer",
-    "onlyToday": "Vaut pour cette séance seulement ; le plan ne change pas.",
-    "sets": "Séries",
-    "restS": "Récup (s)",
-    "restKind": "Type de récup",
-    "target": "Objectif",
-    "mode": {
-      "pace": "Allure cible",
-      "seg": "Temps cible par fraction",
-      "dur": "Durée cible",
-      "dist": "Distance cible"
-    },
-    "field": {
-      "pace": "Allure cible (min:s par km)",
-      "seg": "Temps cible par fraction (min:s)",
-      "dur": "Durée cible (minutes)",
-      "dist": "Distance cible (km)"
-    },
-    "fromPlan": "Plan : {{pace}} /km",
-    "fromLast": "Dernière fois : {{pace}} /km",
-    "fromTest": "D’après le test : {{pace}} /km",
-    "testWhy": "Allure de compétition sur cette distance, prédite à partir de {{test}} du {{day}}.",
-    "riegelGroup": "Exposant {{exp}} ({{group}}).",
-    "decimal": ",",
-    "riegel": {
-      "men": "hommes",
-      "women": "femmes",
-      "men_over_40": "hommes 40 ans et +",
-      "unknown": "sexe non indiqué, approximation"
-    },
-    "unit": {
-      "watt": "Puissance cible (watts)",
-      "split_500": "Temps cible par 500 m (min:s)",
-      "split_100": "Temps cible par 100 m (min:s)"
-    },
-    "sub": {
-      "watt": "Objectif {{value}} W",
-      "split_500": "Objectif {{value}} /500 m",
-      "split_100": "Objectif {{value}} /100 m"
-    },
-    "go": "Démarrer"
-  },
-  "motionLog": {
-    "title": "Analyses enregistrées",
-    "save": "Enregistrer le résumé",
-    "saved": "Enregistré",
-    "saveNote": "Seules les valeurs sont enregistrées, avec la date – ni vidéo, ni image, ni points du corps ou de la trajectoire. Chaque entrée est marquée « non validé » ; les entrées ne sont pas comparées entre elles.",
-    "unvalidated": "non validé",
-    "version": "Analyse {{version}}",
-    "delete": "Supprimer l'entrée",
-    "fps": "{{fps}} images/s",
-    "gait": {
-      "cadence": "{{value}} ± {{band}} pas/min",
-      "contact": "Contact {{value}} ± {{band}} ms",
-      "strike": "Pose du pied {{value}} ± {{band}}°",
-      "step": "Pas {{value}} ± {{band}} m"
-    },
-    "bar": {
-      "reps": "Répétitions : {{n}}",
-      "loss": "Perte de vitesse −{{percent}} % (±{{band}})",
-      "lossNoise": "Perte de vitesse dans l'erreur de mesure (±{{band}})",
-      "velocity": "m/s, non vérifié : {{values}}"
     }
   },
   "motionModel": {

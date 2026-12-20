@@ -233,6 +233,8 @@ const router = createBrowserRouter([
           { path: 'belastung', element: <Gate feature="loadMonitoring">{screen(() => import('@/features/load/LoadScreen'), 'LoadScreen')}</Gate> },
           { path: 'hinweise', element: screen(() => import('@/features/insights/InsightsScreen'), 'InsightsScreen') },
           { path: 'profil', element: screen(() => import('@/features/profile/ProfileScreen'), 'ProfileScreen') },
+          // Echtgeräte-Prüfmodus (R12.17): nur Entwicklung und Abnahme, nicht in der Navigation.
+          { path: 'profil/pruefmodus', element: screen(() => import('@/features/pruefmodus/DeviceCheckScreen'), 'DeviceCheckScreen') },
           { path: 'team/beitreten', element: screen(() => import('@/features/coach/JoinTeamScreen'), 'JoinTeamScreen') },
           { path: 'preise', element: screen(() => import('@/features/profile/PricingScreen'), 'PricingScreen') },
           { path: 'profil/import', element: screen(() => import('@/features/profile/CsvImportScreen'), 'CsvImportScreen') },

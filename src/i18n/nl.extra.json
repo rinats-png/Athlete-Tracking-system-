@@ -4765,6 +4765,19 @@
         "criterion": {
           "ipf_squat_depth": "{{count}}. Wedstrijddiepte niet gehaald."
         }
+      },
+      "flip": "Camera wisselen",
+      "stats": "{{fps}} herkenningen/s · {{ms}} ms",
+      "quality": {
+        "title": "Beeld",
+        "hint": "Let op",
+        "over": "Te licht – niet tegen het licht in filmen",
+        "backlight": "Tegenlicht – licht van voren werkt beter",
+        "near": "Te dichtbij – hoofd en voeten helemaal in beeld",
+        "far": "Ver weg – kom wat dichterbij",
+        "tilted": "Telefoon staat scheef",
+        "low": "Telefoon staat erg laag",
+        "high": "Telefoon staat erg hoog"
       }
     },
     "clock": {
@@ -5221,6 +5234,404 @@
     "discarded": "Verworpen: {{early}} valse starts, {{fast}} onder 100 ms, {{slow}} overgeslagen, {{wrong}} fout, {{out}} uitschieters.",
     "noNorms": "Milliseconden op een scherm hangen af van het apparaat (verversingsfrequentie, touch). Daarom geen beoordeling tegen normen en geen vergelijking met andere apparaten; sneller of langzamer alleen boven je eigen meetfout."
   },
+  "barPath": {
+    "eyebrow": "Training",
+    "title": "Stangbaan",
+    "intro": "Baan, herhalingen en tempo van de halter uit een video – geanalyseerd op je toestel. De halterschijf wordt gevolgd; haar diameter geeft de schaal.",
+    "exercise": "Oefening: {{name}}",
+    "setup": {
+      "title": "Zo film je",
+      "side": "Zijdelings opstellen, telefoon op stanghoogte en stil (statief of gesteund).",
+      "axis": "De stang wijst naar de camera – de schijf lijkt rond, niet ovaal.",
+      "plate": "De hele schijf blijft de hele set in beeld.",
+      "fps": "Film indien mogelijk met 60 beelden per seconde."
+    },
+    "privacy": "De video blijft op je apparaat en wordt niet geüpload of opgeslagen. Je kunt alleen de kengetallen opslaan (knop hierboven), nooit de video of de baan.",
+    "record": "Opnemen",
+    "choose": "Video kiezen",
+    "loading": "Video wordt geladen …",
+    "unreadable": "De browser kan deze video niet openen. Probeer een andere opname.",
+    "tapTitle": "Schijf aantikken (optioneel)",
+    "tapHint": "Tik op het midden van de halterschijf. Zonder tik zoekt KYDON de schijf die beweegt.",
+    "tapSet": "Schijf gemarkeerd.",
+    "tapClear": "Markering wissen",
+    "plate": "Schijfdiameter",
+    "plateNote": "Standaard 45 cm (wedstrijdschijf), toegestaan 20–60 cm. Hij geeft de schaal voor absolute waarden.",
+    "analyze": "Analyseren",
+    "analyzing": "Bezig met analyseren … {{percent}} %",
+    "cancel": "Annuleren",
+    "again": "Andere video",
+    "entry": "Stangbaan meten",
+    "entrySub": "Uit een zijdelings gefilmde video",
+    "result": {
+      "path": "Stangbaan",
+      "reps": "Herhalingen",
+      "lossLabel": "Snelheidsverlies in de set",
+      "tempo": "Tempo per herhaling",
+      "estimate": "relatief tot de snelste · schatting",
+      "rep": "Hh {{n}}",
+      "loss": "Snelheidsverlies in de set: −{{percent}} % (snelste tegenover laatste herhaling).",
+      "lossBand": "Meetfout ±{{band}} procentpunten.",
+      "lossNoise": "Het verschil valt binnen de meetfout (±{{band}} procentpunten) – er is geen snelheidsverlies te zien.",
+      "lossNone": "Het snelheidsverlies verschijnt vanaf twee herhalingen.",
+      "noCompare": "Een vergelijking met andere dagen komt pas als de methode met een meetapparaat is gecontroleerd.",
+      "notDeterminable": "niet te bepalen",
+      "omit": {
+        "gap": "schijf te lang bedekt",
+        "coverage": "te weinig beelden met de schijf",
+        "truncated": "video eindigt vóór het einde van de beweging"
+      },
+      "approx": "≈ Het verschil met de snelste herhaling valt binnen de meetfout.",
+      "lossLastUnmeasured": "Geen snelheidsverlies: de laatste herhaling is niet te bepalen.",
+      "lossFewReps": "Geen snelheidsverlies: minder dan twee herhalingen zijn te bepalen."
+    },
+    "abs": {
+      "title": "Absolute waarden",
+      "unreviewed": "niet gecontroleerd",
+      "note": "Alleen in de preview. Niet gecontroleerd met een meetapparaat. De foutmarge (±) komt uit synthetische tests met gerenderde schijven en is een ondergrens voor echte video's.",
+      "rep": "Hh",
+      "mean": "Gem. m/s",
+      "peak": "Piek m/s",
+      "travel": "Weg cm",
+      "lateral": "Zijwaarts cm",
+      "meta": "{{fps}} beelden/s · schijf {{px}} px · schaal ±{{scale}} %",
+      "stage": "niet gevalideerd · ontwikkelingsfase {{stage}} van 6",
+      "perspective": "schuine camera ({{deg}}°) teruggerekend",
+      "noAdvice": "Geen belastingsadvies: daarvoor ontbreken de controle met een meetapparaat en een gecontroleerde trainingsregel."
+    },
+    "hint": {
+      "notFound": "Geen schijf gevonden. Tik de schijf aan in het eerste beeld of film van dichterbij.",
+      "fewDetections": "De schijf was in veel beelden niet te herkennen (bedekt, onscherp of buiten beeld).",
+      "tilted": "De schijf lijkt ovaal: de camera staat schuin ten opzichte van de stang. Lees de waarden voorzichtig en film de volgende keer precies van opzij.",
+      "lowFps": "Onder 50 beelden per seconde worden begin en einde van elke herhaling onnauwkeurig. Film indien mogelijk met 60 beelden per seconde.",
+      "smallPlate": "De schijf is klein in beeld. Dichterbij gaan maakt de meting nauwkeuriger.",
+      "edge": "De schijf raakt de beeldrand. De hele schijf moet in beeld blijven.",
+      "noReps": "Geen herhaling herkend (weg onder 15 cm of geen verticale beweging).",
+      "tapMissed": "Op de getikte plek lag geen schijf; KYDON heeft zelf gezocht.",
+      "dropped": "Bij het lezen zijn {{count}} beelden overgeslagen.",
+      "longGap": "Soms ontbrak de schijf langer dan {{gap}} s. Die stukken van de baan zijn niet getekend; herhalingen daarin zijn niet te bepalen.",
+      "confusion": "In sommige beelden lagen meerdere gelijke cirkels bij de schijf, of alleen cirkels van een andere grootte – die beelden zijn niet meegeteld. Ziet de baan er verkeerd uit, tik dan op de schijf.",
+      "interrupted": "De analyse stopte vóór het einde van de video (bijvoorbeeld omdat de app op de achtergrond stond). Latere herhalingen ontbreken – analyseer opnieuw."
+    },
+    "tapCandidates": "Gestreept: gevonden cirkels. Tik op het midden van de halterschijf – zonder tik zoekt KYDON de schijf die beweegt.",
+    "plateSource": "45 cm is de diameter van de grote wedstrijdschijven bij gewichtheffen (regels van de wereldbond IWF). Meet andere schijven eerst na.",
+    "phase": {
+      "title": "Fasen en waarnemingen",
+      "note": "Neer = neerwaartse beweging, Pauze = stilstand onderin, Op = opwaartse beweging, in seconden. Een „snelheidsminimum” is een waarneming, geen beoordeling: de halter werd na een eerste maximum langzamer en daarna weer sneller. Of dat aan de techniek ligt, zegt de meting niet.",
+      "ecc": "Neer s",
+      "pause": "Pauze s",
+      "conc": "Op s",
+      "obs": "Waarneming",
+      "dip": "Snelheidsminimum bij {{pos}} % van de baan (−{{drop}} %)"
+    },
+    "load": {
+      "title": "Belastingen vergelijken",
+      "subtitle": "alleen in deze sessie",
+      "note": "Per set telt de snelste herhaling die te bepalen is. Er wordt alleen vergeleken met de meetfout – geen geschat maximum, geen advies.",
+      "label": "Belasting van deze set",
+      "add": "Set onthouden",
+      "row": "{{from}} → {{to}} kg: {{delta}} m/s (meetfout ±{{band}})",
+      "within": "binnen de meetfout",
+      "beyond": "groter dan de meetfout",
+      "empty": "Vul de belasting in en onthoud de set. Vanaf twee sets verschijnt de vergelijking.",
+      "clear": "Lijst leegmaken"
+    },
+    "bench": {
+      "export": "Meetgegevens voor de testbank opslaan",
+      "note": "Alleen in de preview: een bestand met de tijdreeks van de halter en de kerncijfers (geen beeld, geen video) voor vergelijking met een meetapparaat. Het ontstaat alleen als je tikt, wordt niet in KYDON opgeslagen en niet geüpload."
+    }
+  },
+  "startSheet": {
+    "eyebrow": "Voor de start",
+    "close": "Sluiten zonder te starten",
+    "onlyToday": "Geldt alleen voor deze training; het plan blijft zoals het is.",
+    "sets": "Sets",
+    "restS": "Pauze (sec)",
+    "restKind": "Soort pauze",
+    "target": "Doel",
+    "mode": {
+      "pace": "Doeltempo",
+      "seg": "Doeltijd per stuk",
+      "dur": "Doelduur",
+      "dist": "Doelafstand"
+    },
+    "field": {
+      "pace": "Doeltempo (min:s per km)",
+      "seg": "Doeltijd per stuk (min:s)",
+      "dur": "Doelduur (minuten)",
+      "dist": "Doelafstand (km)"
+    },
+    "fromPlan": "Plan: {{pace}} /km",
+    "fromLast": "Vorige keer: {{pace}} /km",
+    "fromTest": "Uit test: {{pace}} /km",
+    "testWhy": "Wedstrijdtempo over deze afstand, voorspeld uit {{test}} van {{day}}.",
+    "riegelGroup": "Exponent {{exp}} ({{group}}).",
+    "decimal": ",",
+    "riegel": {
+      "men": "mannen",
+      "women": "vrouwen",
+      "men_over_40": "mannen 40+",
+      "unknown": "geen geslacht opgegeven, benadering"
+    },
+    "unit": {
+      "watt": "Doelvermogen (watt)",
+      "split_500": "Doeltijd per 500 m (min:s)",
+      "split_100": "Doeltijd per 100 m (min:s)"
+    },
+    "sub": {
+      "watt": "Doel {{value}} W",
+      "split_500": "Doel {{value}} /500 m",
+      "split_100": "Doel {{value}} /100 m"
+    },
+    "go": "Start"
+  },
+  "motionLog": {
+    "title": "Opgeslagen analyses",
+    "save": "Samenvatting opslaan",
+    "saved": "Opgeslagen",
+    "saveNote": "Alleen de kengetallen worden opgeslagen, met datum – geen video, geen beeld, geen lichaams- of baanpunten. Elke invoer is gemarkeerd als „niet gevalideerd”; invoeren worden niet met elkaar vergeleken.",
+    "unvalidated": "niet gevalideerd",
+    "version": "Analyse {{version}}",
+    "delete": "Invoer verwijderen",
+    "fps": "{{fps}} beelden/s",
+    "gait": {
+      "cadence": "{{value}} ± {{band}} passen/min",
+      "contact": "Contact {{value}} ± {{band}} ms",
+      "strike": "Voetlanding {{value}} ± {{band}}°",
+      "step": "Pas {{value}} ± {{band}} m"
+    },
+    "bar": {
+      "reps": "Herhalingen: {{n}}",
+      "loss": "Snelheidsverlies −{{percent}} % (±{{band}})",
+      "lossNoise": "Snelheidsverlies binnen de meetfout (±{{band}})",
+      "velocity": "m/s, niet gecontroleerd: {{values}}"
+    }
+  },
+  "deviceCheck": {
+    "entry": "Testmodus op echt toestel (ontwikkeling)",
+    "title": "Testmodus op echt toestel",
+    "back": "Profiel",
+    "intro": "Voor ontwikkeling en acceptatie: voer een oefening uit, vergelijk de telling van de camera met je eigen telling, bekijk de technische meetgegevens en sla ze op als bestand.",
+    "privacy": "Alles blijft op dit toestel. Er wordt geen video opgeslagen en niets vanzelf verstuurd – er ontstaat alleen een bestand als je exporteert.",
+    "version": "Versie {{version}} · schakelaar trainingsplan {{plan}}",
+    "device": {
+      "title": "Dit toestel",
+      "reading": "Toestelgegevens worden gelezen …",
+      "model": "Model",
+      "system": "Besturingssysteem",
+      "browser": "Browser",
+      "source": "Gegevens uit",
+      "sourceUaData": "Client Hints (userAgentData)",
+      "sourceUa": "User-Agent (terugval)",
+      "reduced": "De browser kort zijn gegevens in; model en versie ontbreken daarom.",
+      "cores": "Processorkernen",
+      "memory": "Werkgeheugen",
+      "memoryValue": "ca. {{v}} GB",
+      "gpu": "Grafisch (WebGL)",
+      "installed": "Als app geïnstalleerd",
+      "secure": "Veilige verbinding (HTTPS)",
+      "camera": "Cameratoegang mogelijk",
+      "frameCallback": "Terugroep per camerabeeld",
+      "webgl2": "WebGL 2",
+      "offscreen": "OffscreenCanvas",
+      "yes": "ja",
+      "no": "nee"
+    },
+    "platform": {
+      "android": "Android",
+      "ios": "iOS",
+      "ipados": "iPadOS",
+      "macos": "macOS",
+      "windows": "Windows",
+      "linux": "Linux",
+      "chromeos": "ChromeOS",
+      "other": "ander systeem"
+    },
+    "browser": {
+      "chrome": "Chrome",
+      "safari": "Safari",
+      "firefox": "Firefox",
+      "edge": "Edge",
+      "samsung": "Samsung Internet",
+      "other": "andere browser"
+    },
+    "guide": {
+      "title": "Zo verloopt een doorgang",
+      "android": "Android",
+      "ios": "iOS",
+      "open": {
+        "android": "Open KYDON in Chrome via het HTTPS-testadres – zonder HTTPS geeft Chrome de camera niet vrij.",
+        "ios": "Open KYDON in Safari via het HTTPS-testadres – zonder HTTPS geeft Safari de camera niet vrij."
+      },
+      "place": "Zet de telefoon rechtop op een statief, ongeveer op heuphoogte en 2–3 m weg; je hele lichaam moet in beeld zijn.",
+      "choose": "Tik op ‘Doorgang starten’, kies de oefening, vul het voorgeschreven aantal herhalingen en de omstandigheden in en open de camera.",
+      "permission": {
+        "android": "Sta cameratoegang toe als Chrome erom vraagt. Geweigerd? Slotje links in de adresbalk → Rechten → Camera → Toestaan, daarna opnieuw openen.",
+        "ios": "Sta cameratoegang toe als Safari erom vraagt. Geweigerd? ‘Aa’ in de adresbalk → Website-instellingen → Camera → Sta toe (of Instellingen → Apps → Safari → Camera)."
+      },
+      "run": "Wacht tot alle vinkjes groen zijn, doe precies de voorgeschreven herhalingen en tik op ‘Set klaar’. Gebruik −1/+1 niet: de afwijking is het meetresultaat.",
+      "confirm": "Vul in hoeveel herhalingen je echt hebt gedaan en sla de doorgang op. De technische meetgegevens klap je open bij de doorgang.",
+      "export": {
+        "android": "Na meerdere doorgangen ‘JSON exporteren’ en ‘CSV exporteren’: de bestanden komen in ‘Downloads’ of zijn te delen via ‘Delen’.",
+        "ios": "Na meerdere doorgangen ‘Delen’ (of ‘JSON/CSV exporteren’): opslaan via ‘Bewaar in Bestanden’ of doorgeven."
+      }
+    },
+    "run": {
+      "title": "Nieuwe doorgang",
+      "start": "Doorgang starten",
+      "pick": "Welke oefening test je?",
+      "target": "Voorgeschreven herhalingen",
+      "light": "Licht",
+      "distance": "Afstand tot de camera (geschat)",
+      "note": "Notitie (optioneel)",
+      "raw": "Ruwe gegevens opnemen (lichaamspunten, max. 60 s)",
+      "rawHint": "Alleen voor foutopsporing: per beeld de 33 lichaamspunten afgerond in het werkgeheugen van deze pagina – geen beeld, geen video. Ze gaan verloren als de pagina sluit en komen alleen in het JSON-bestand als je exporteert.",
+      "noAdjust": "Tik tijdens de doorgang niet op −1/+1 – je vult het echte aantal daarna in.",
+      "go": "Camera openen",
+      "change": "Andere oefening",
+      "cancel": "Annuleren"
+    },
+    "light": {
+      "normal": "normaal",
+      "dim": "donker",
+      "backlight": "tegenlicht"
+    },
+    "confirm": {
+      "title": "Hoeveel heb je echt gedaan?",
+      "detected": "De camera telde {{count}}.",
+      "adjusted": "Met −1/+1 overgenomen: {{count}}",
+      "actual": "Echt gedaan",
+      "save": "Doorgang opslaan",
+      "discard": "Verwerpen"
+    },
+    "runs": {
+      "title": "Doorgangen",
+      "empty": "Nog geen doorgangen op dit toestel.",
+      "summary": "{{runs}} doorgangen · {{exact}} van {{withRef}} exact geteld · {{aborted}} afgebroken",
+      "line": "{{done}} gedaan · {{auto}} herkend",
+      "aborted": "afgebroken: {{stage}}",
+      "repsTotal": "Herhalingen gedaan / herkend",
+      "repsTotalValue": "{{reference}} / {{detected}}",
+      "overUnder": "Te veel / te weinig geteld",
+      "overUnderValue": "+{{over}} / −{{under}}",
+      "rawKept": "Met ruwe gegevens ({{frames}} beelden, alleen tot de pagina sluit).",
+      "delete": "Doorgang verwijderen",
+      "clear": "Alle doorgangen verwijderen",
+      "clearConfirm": "Alle doorgangen op dit toestel verwijderen?",
+      "clearYes": "Ja, verwijderen"
+    },
+    "stage": {
+      "loading": "bij het laden",
+      "denied": "camera geweigerd",
+      "unsupported": "niet ondersteund",
+      "setup": "in de opstelhulp",
+      "counting": "bij het tellen",
+      "lost": "camera onderbroken",
+      "summary": "in de setsamenvatting"
+    },
+    "facing": {
+      "user": "voor (selfie)",
+      "environment": "achter",
+      "other": "andere"
+    },
+    "timeBase": {
+      "capture": "opnametijd van de camera",
+      "callback": "terugroep per camerabeeld",
+      "animation": "beeldverversing (terugval)"
+    },
+    "export": {
+      "title": "Export",
+      "hint": "Eén bestand met alle doorgangen en de toestelgegevens. Er wordt niets vanzelf verstuurd.",
+      "json": "JSON exporteren",
+      "csv": "CSV exporteren",
+      "share": "Delen",
+      "rawWarn": "Ruwe gegevens staan alleen in het werkgeheugen – exporteer voordat je de pagina sluit.",
+      "failed": "Opslaan op het toestel lukte niet (geheugen vol?). Exporteer nu."
+    },
+    "metric": {
+      "none": "–",
+      "fpsValue": "{{v}} b/s",
+      "msValue": "{{v}} ms",
+      "sValue": "{{v}} s",
+      "pctValue": "{{v}} %",
+      "spread": "{{median}} (95 %: {{p95}})",
+      "target": "Voorgeschreven",
+      "reference": "Echt gedaan",
+      "auto": "Herkend door de camera",
+      "countError": "Afwijking",
+      "adjust": "Correcties −1/+1",
+      "setup": "Opstelhulp",
+      "setupPassed": "alle vinkjes groen",
+      "setupSkipped": "zonder vinkjes geteld",
+      "cameraSetting": "Camera (geleverd)",
+      "facing": "Camera",
+      "cameraFps": "Camerabeelden (gemeten)",
+      "inference": "Herkenningen",
+      "dropped": "Overgeslagen beelden",
+      "proc": "Verwerking per beeld",
+      "latency": "Vertraging na opname",
+      "model": "Model · versnelling",
+      "gpuError": "GPU niet bruikbaar: {{message}}",
+      "load": "Laden van de herkenning",
+      "timeBase": "Tijdbasis",
+      "frames": "Beelden · duur",
+      "pose": "Persoon herkend",
+      "tracked": "Alle benodigde gewrichten zichtbaar",
+      "losses": "Trackingverliezen",
+      "lossesValue": "{{n}} ({{long}} langer dan 0,24 s) · {{s}} s",
+      "visibility": "Zichtbaarheid van de gewrichten",
+      "errors": "Technische foutmeldingen",
+      "brightness": "Helderheid (mediaan, 0–255)",
+      "warnings": "Beeldaanwijzingen",
+      "skipped": "Bewust overgeslagen (prestaties)"
+    },
+    "bench": {
+      "title": "Cameraprestaties",
+      "intro": "Meet op dit apparaat welke herkenningsinstelling snel genoeg is en het rustigst herkent. Het grotere model alleen als het meetbaar beter is.",
+      "current": "Ingesteld: {{label}} (gemeten {{date}})",
+      "default": "Ingesteld: standaard (lite, GPU met CPU-terugval, 640 × 480)",
+      "run": "Meten (ca. 20 s)",
+      "instruction": "Ga helemaal in beeld staan en blijf stil tot de meting klaar is.",
+      "progress": "{{i}} van {{n}}: {{label}}",
+      "choice": "Voorstel: {{label}}",
+      "apply": "Overnemen",
+      "discard": "Verwerpen",
+      "reset": "Terug naar standaard",
+      "unavailable": "niet beschikbaar",
+      "value": "{{median}} ms (95%: {{p95}}) · {{fps}}/s · onrust {{jitter}}",
+      "reason": {
+        "gpuFaster": "De GPU rekent sneller dan de CPU.",
+        "cpuFaster": "Hier rekent de CPU sneller dan de GPU.",
+        "gpuFailed": "De GPU is niet bruikbaar.",
+        "noneRealtime": "Geen instelling haalt de volle beeldsnelheid; de snelste is gekozen.",
+        "fullBetter": "Het grotere model herkent meetbaar rustiger en haalt de beeldsnelheid.",
+        "fullNoGain": "Het grotere model is niet meetbaar beter – het kleine blijft.",
+        "fullSlow": "Het grotere model is te traag voor dit apparaat.",
+        "noPerson": "Niemand in beeld – zonder persoon is geen kwaliteitsvergelijking mogelijk.",
+        "hdBetter": "De hogere resolutie herkent meetbaar rustiger."
+      }
+    },
+    "still": {
+      "title": "Rustmeting",
+      "intro": "10 s stilstaan: meet de ruis van elk lichaamspunt en of de herkenning in videomodus zelf gladstrijkt. Voor het afstemmen van de skeletmodule.",
+      "run": "Rustmeting starten (10 s)",
+      "instruction": "Ga helemaal in beeld staan en blijf 10 seconden stil.",
+      "progress": "Meting loopt … {{p}}%",
+      "count": "Rustmetingen",
+      "noiseVideo": "Ruis romp/ledematen (videomodus)",
+      "noiseImage": "Ruis romp/ledematen (losse beelden)",
+      "noiseValue": "{{v}} ‰ van de beeldhoogte",
+      "smoothing": "Video / los beeld",
+      "smoothingYes": "wijst op gladstrijken in videomodus",
+      "smoothingNo": "geen duidelijke aanwijzing voor gladstrijken",
+      "smoothingUnknown": "niet te bepalen"
+    },
+    "measure": {
+      "failed": "Meting niet mogelijk: {{message}}",
+      "cancel": "Meting afbreken",
+      "starting": "Camera en herkenning worden geladen …"
+    }
+  },
   "jump": {
     "eyebrow": "Bewegingsanalyse",
     "title": "Sprong met camera",
@@ -5427,179 +5838,6 @@
       "outBand": "De apparaatwaarde ligt buiten de band van de camera (afwijking {{diff}} ms).",
       "download": "Testprotocol downloaden",
       "downloadNote": "JSON met tijdbasis, gebeurtenissen, waarden met band, meldingen en apparaatwaarde – geen video, geen lichaamspunten."
-    }
-  },
-  "barPath": {
-    "eyebrow": "Training",
-    "title": "Stangbaan",
-    "intro": "Baan, herhalingen en tempo van de halter uit een video – geanalyseerd op je toestel. De halterschijf wordt gevolgd; haar diameter geeft de schaal.",
-    "exercise": "Oefening: {{name}}",
-    "setup": {
-      "title": "Zo film je",
-      "side": "Zijdelings opstellen, telefoon op stanghoogte en stil (statief of gesteund).",
-      "axis": "De stang wijst naar de camera – de schijf lijkt rond, niet ovaal.",
-      "plate": "De hele schijf blijft de hele set in beeld.",
-      "fps": "Film indien mogelijk met 60 beelden per seconde."
-    },
-    "privacy": "De video blijft op je apparaat en wordt niet geüpload of opgeslagen. Je kunt alleen de kengetallen opslaan (knop hierboven), nooit de video of de baan.",
-    "record": "Opnemen",
-    "choose": "Video kiezen",
-    "loading": "Video wordt geladen …",
-    "unreadable": "De browser kan deze video niet openen. Probeer een andere opname.",
-    "tapTitle": "Schijf aantikken (optioneel)",
-    "tapHint": "Tik op het midden van de halterschijf. Zonder tik zoekt KYDON de schijf die beweegt.",
-    "tapSet": "Schijf gemarkeerd.",
-    "tapClear": "Markering wissen",
-    "plate": "Schijfdiameter",
-    "plateNote": "Standaard 45 cm (wedstrijdschijf), toegestaan 20–60 cm. Hij geeft de schaal voor absolute waarden.",
-    "analyze": "Analyseren",
-    "analyzing": "Bezig met analyseren … {{percent}} %",
-    "cancel": "Annuleren",
-    "again": "Andere video",
-    "entry": "Stangbaan meten",
-    "entrySub": "Uit een zijdelings gefilmde video",
-    "result": {
-      "path": "Stangbaan",
-      "reps": "Herhalingen",
-      "lossLabel": "Snelheidsverlies in de set",
-      "tempo": "Tempo per herhaling",
-      "estimate": "relatief tot de snelste · schatting",
-      "rep": "Hh {{n}}",
-      "loss": "Snelheidsverlies in de set: −{{percent}} % (snelste tegenover laatste herhaling).",
-      "lossBand": "Meetfout ±{{band}} procentpunten.",
-      "lossNoise": "Het verschil valt binnen de meetfout (±{{band}} procentpunten) – er is geen snelheidsverlies te zien.",
-      "lossNone": "Het snelheidsverlies verschijnt vanaf twee herhalingen.",
-      "noCompare": "Een vergelijking met andere dagen komt pas als de methode met een meetapparaat is gecontroleerd.",
-      "notDeterminable": "niet te bepalen",
-      "omit": {
-        "gap": "schijf te lang bedekt",
-        "coverage": "te weinig beelden met de schijf",
-        "truncated": "video eindigt vóór het einde van de beweging"
-      },
-      "approx": "≈ Het verschil met de snelste herhaling valt binnen de meetfout.",
-      "lossLastUnmeasured": "Geen snelheidsverlies: de laatste herhaling is niet te bepalen.",
-      "lossFewReps": "Geen snelheidsverlies: minder dan twee herhalingen zijn te bepalen."
-    },
-    "abs": {
-      "title": "Absolute waarden",
-      "unreviewed": "niet gecontroleerd",
-      "note": "Alleen in de preview. Niet gecontroleerd met een meetapparaat. De foutmarge (±) komt uit synthetische tests met gerenderde schijven en is een ondergrens voor echte video's.",
-      "rep": "Hh",
-      "mean": "Gem. m/s",
-      "peak": "Piek m/s",
-      "travel": "Weg cm",
-      "lateral": "Zijwaarts cm",
-      "meta": "{{fps}} beelden/s · schijf {{px}} px · schaal ±{{scale}} %",
-      "stage": "niet gevalideerd · ontwikkelingsfase {{stage}} van 6",
-      "perspective": "schuine camera ({{deg}}°) teruggerekend",
-      "noAdvice": "Geen belastingsadvies: daarvoor ontbreken de controle met een meetapparaat en een gecontroleerde trainingsregel."
-    },
-    "hint": {
-      "notFound": "Geen schijf gevonden. Tik de schijf aan in het eerste beeld of film van dichterbij.",
-      "fewDetections": "De schijf was in veel beelden niet te herkennen (bedekt, onscherp of buiten beeld).",
-      "tilted": "De schijf lijkt ovaal: de camera staat schuin ten opzichte van de stang. Lees de waarden voorzichtig en film de volgende keer precies van opzij.",
-      "lowFps": "Onder 50 beelden per seconde worden begin en einde van elke herhaling onnauwkeurig. Film indien mogelijk met 60 beelden per seconde.",
-      "smallPlate": "De schijf is klein in beeld. Dichterbij gaan maakt de meting nauwkeuriger.",
-      "edge": "De schijf raakt de beeldrand. De hele schijf moet in beeld blijven.",
-      "noReps": "Geen herhaling herkend (weg onder 15 cm of geen verticale beweging).",
-      "tapMissed": "Op de getikte plek lag geen schijf; KYDON heeft zelf gezocht.",
-      "dropped": "Bij het lezen zijn {{count}} beelden overgeslagen.",
-      "longGap": "Soms ontbrak de schijf langer dan {{gap}} s. Die stukken van de baan zijn niet getekend; herhalingen daarin zijn niet te bepalen.",
-      "confusion": "In sommige beelden lagen meerdere gelijke cirkels bij de schijf, of alleen cirkels van een andere grootte – die beelden zijn niet meegeteld. Ziet de baan er verkeerd uit, tik dan op de schijf.",
-      "interrupted": "De analyse stopte vóór het einde van de video (bijvoorbeeld omdat de app op de achtergrond stond). Latere herhalingen ontbreken – analyseer opnieuw."
-    },
-    "tapCandidates": "Gestreept: gevonden cirkels. Tik op het midden van de halterschijf – zonder tik zoekt KYDON de schijf die beweegt.",
-    "plateSource": "45 cm is de diameter van de grote wedstrijdschijven bij gewichtheffen (regels van de wereldbond IWF). Meet andere schijven eerst na.",
-    "phase": {
-      "title": "Fasen en waarnemingen",
-      "note": "Neer = neerwaartse beweging, Pauze = stilstand onderin, Op = opwaartse beweging, in seconden. Een „snelheidsminimum” is een waarneming, geen beoordeling: de halter werd na een eerste maximum langzamer en daarna weer sneller. Of dat aan de techniek ligt, zegt de meting niet.",
-      "ecc": "Neer s",
-      "pause": "Pauze s",
-      "conc": "Op s",
-      "obs": "Waarneming",
-      "dip": "Snelheidsminimum bij {{pos}} % van de baan (−{{drop}} %)"
-    },
-    "load": {
-      "title": "Belastingen vergelijken",
-      "subtitle": "alleen in deze sessie",
-      "note": "Per set telt de snelste herhaling die te bepalen is. Er wordt alleen vergeleken met de meetfout – geen geschat maximum, geen advies.",
-      "label": "Belasting van deze set",
-      "add": "Set onthouden",
-      "row": "{{from}} → {{to}} kg: {{delta}} m/s (meetfout ±{{band}})",
-      "within": "binnen de meetfout",
-      "beyond": "groter dan de meetfout",
-      "empty": "Vul de belasting in en onthoud de set. Vanaf twee sets verschijnt de vergelijking.",
-      "clear": "Lijst leegmaken"
-    },
-    "bench": {
-      "export": "Meetgegevens voor de testbank opslaan",
-      "note": "Alleen in de preview: een bestand met de tijdreeks van de halter en de kerncijfers (geen beeld, geen video) voor vergelijking met een meetapparaat. Het ontstaat alleen als je tikt, wordt niet in KYDON opgeslagen en niet geüpload."
-    }
-  },
-  "startSheet": {
-    "eyebrow": "Voor de start",
-    "close": "Sluiten zonder te starten",
-    "onlyToday": "Geldt alleen voor deze training; het plan blijft zoals het is.",
-    "sets": "Sets",
-    "restS": "Pauze (sec)",
-    "restKind": "Soort pauze",
-    "target": "Doel",
-    "mode": {
-      "pace": "Doeltempo",
-      "seg": "Doeltijd per stuk",
-      "dur": "Doelduur",
-      "dist": "Doelafstand"
-    },
-    "field": {
-      "pace": "Doeltempo (min:s per km)",
-      "seg": "Doeltijd per stuk (min:s)",
-      "dur": "Doelduur (minuten)",
-      "dist": "Doelafstand (km)"
-    },
-    "fromPlan": "Plan: {{pace}} /km",
-    "fromLast": "Vorige keer: {{pace}} /km",
-    "fromTest": "Uit test: {{pace}} /km",
-    "testWhy": "Wedstrijdtempo over deze afstand, voorspeld uit {{test}} van {{day}}.",
-    "riegelGroup": "Exponent {{exp}} ({{group}}).",
-    "decimal": ",",
-    "riegel": {
-      "men": "mannen",
-      "women": "vrouwen",
-      "men_over_40": "mannen 40+",
-      "unknown": "geen geslacht opgegeven, benadering"
-    },
-    "unit": {
-      "watt": "Doelvermogen (watt)",
-      "split_500": "Doeltijd per 500 m (min:s)",
-      "split_100": "Doeltijd per 100 m (min:s)"
-    },
-    "sub": {
-      "watt": "Doel {{value}} W",
-      "split_500": "Doel {{value}} /500 m",
-      "split_100": "Doel {{value}} /100 m"
-    },
-    "go": "Start"
-  },
-  "motionLog": {
-    "title": "Opgeslagen analyses",
-    "save": "Samenvatting opslaan",
-    "saved": "Opgeslagen",
-    "saveNote": "Alleen de kengetallen worden opgeslagen, met datum – geen video, geen beeld, geen lichaams- of baanpunten. Elke invoer is gemarkeerd als „niet gevalideerd”; invoeren worden niet met elkaar vergeleken.",
-    "unvalidated": "niet gevalideerd",
-    "version": "Analyse {{version}}",
-    "delete": "Invoer verwijderen",
-    "fps": "{{fps}} beelden/s",
-    "gait": {
-      "cadence": "{{value}} ± {{band}} passen/min",
-      "contact": "Contact {{value}} ± {{band}} ms",
-      "strike": "Voetlanding {{value}} ± {{band}}°",
-      "step": "Pas {{value}} ± {{band}} m"
-    },
-    "bar": {
-      "reps": "Herhalingen: {{n}}",
-      "loss": "Snelheidsverlies −{{percent}} % (±{{band}})",
-      "lossNoise": "Snelheidsverlies binnen de meetfout (±{{band}})",
-      "velocity": "m/s, niet gecontroleerd: {{values}}"
     }
   },
   "motionModel": {

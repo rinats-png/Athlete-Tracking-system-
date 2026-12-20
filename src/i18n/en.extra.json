@@ -4765,6 +4765,19 @@
         "criterion": {
           "ipf_squat_depth": "{{count}}. Competition depth not reached."
         }
+      },
+      "flip": "Switch camera",
+      "stats": "{{fps}} detections/s · {{ms}} ms",
+      "quality": {
+        "title": "Picture",
+        "hint": "Note",
+        "over": "Too bright – don’t film into the light",
+        "backlight": "Backlight – light from the front works better",
+        "near": "Too close – get head and feet fully in frame",
+        "far": "Far away – come a little closer",
+        "tilted": "Phone is tilted",
+        "low": "Phone is very low",
+        "high": "Phone is very high"
       }
     },
     "clock": {
@@ -5221,6 +5234,404 @@
     "discarded": "Discarded: {{early}} false starts, {{fast}} under 100 ms, {{slow}} skipped, {{wrong}} wrong, {{out}} outliers.",
     "noNorms": "Milliseconds on a screen depend on the device (refresh rate, touch). So there is no rating against norms and no comparison with other devices; faster or slower is only stated beyond your own measurement error."
   },
+  "barPath": {
+    "eyebrow": "Training",
+    "title": "Bar path",
+    "intro": "Path, reps and tempo of the barbell from a video – analysed on your device. The weight plate is tracked; its diameter sets the scale.",
+    "exercise": "Exercise: {{name}}",
+    "setup": {
+      "title": "How to film",
+      "side": "Stand side-on, phone at bar height and steady (tripod or propped up).",
+      "axis": "The bar points at the camera – the plate looks round, not oval.",
+      "plate": "Keep the whole plate in the frame for the whole set.",
+      "fps": "Film at 60 frames per second if you can."
+    },
+    "privacy": "The video stays on your device and is neither uploaded nor saved. You can save only the figures (button above), never the video or the path.",
+    "record": "Record",
+    "choose": "Choose video",
+    "loading": "Loading video …",
+    "unreadable": "The browser cannot open this video. Try another recording.",
+    "tapTitle": "Tap the plate (optional)",
+    "tapHint": "Tap the centre of the weight plate. Without a tap, KYDON looks for the plate that moves.",
+    "tapSet": "Plate marked.",
+    "tapClear": "Clear mark",
+    "plate": "Plate diameter",
+    "plateNote": "Default 45 cm (competition plate), allowed 20–60 cm. It sets the scale for absolute values.",
+    "analyze": "Analyse",
+    "analyzing": "Analysing … {{percent}} %",
+    "cancel": "Cancel",
+    "again": "Another video",
+    "entry": "Measure bar path",
+    "entrySub": "From a video filmed side-on",
+    "result": {
+      "path": "Bar path",
+      "reps": "Reps",
+      "lossLabel": "Velocity loss in the set",
+      "tempo": "Tempo per rep",
+      "estimate": "relative to the fastest · estimate",
+      "rep": "Rep {{n}}",
+      "loss": "Velocity loss in the set: −{{percent}} % (fastest vs last rep).",
+      "lossBand": "Measurement error ±{{band}} percentage points.",
+      "lossNoise": "The difference is within the measurement error (±{{band}} percentage points) – no velocity loss can be seen.",
+      "lossNone": "Velocity loss appears from two reps on.",
+      "noCompare": "A comparison with other days comes only once the method has been checked against a measuring device.",
+      "notDeterminable": "not determinable",
+      "omit": {
+        "gap": "plate hidden for too long",
+        "coverage": "too few frames with the plate",
+        "truncated": "video ends before the movement does"
+      },
+      "approx": "≈ The difference to the fastest rep is within the measurement error.",
+      "lossLastUnmeasured": "No velocity loss: the last rep is not determinable.",
+      "lossFewReps": "No velocity loss: fewer than two reps are determinable."
+    },
+    "abs": {
+      "title": "Absolute values",
+      "unreviewed": "unreviewed",
+      "note": "Preview only. Not checked against a measuring device. The error band (±) comes from synthetic tests with rendered plates and is a lower bound for real videos.",
+      "rep": "Rep",
+      "mean": "Mean m/s",
+      "peak": "Peak m/s",
+      "travel": "Travel cm",
+      "lateral": "Sideways cm",
+      "meta": "{{fps}} frames/s · plate {{px}} px · scale ±{{scale}} %",
+      "stage": "not validated · development stage {{stage}} of 6",
+      "perspective": "oblique camera ({{deg}}°) corrected",
+      "noAdvice": "No load recommendation: that requires a check against a measuring device and a reviewed training rule."
+    },
+    "hint": {
+      "notFound": "No plate found. Tap the plate in the first frame or film from closer.",
+      "fewDetections": "The plate could not be seen in many frames (covered, blurred or out of frame).",
+      "tilted": "The plate looks oval: the camera is at an angle to the bar. Read the values with care and film exactly side-on next time.",
+      "lowFps": "Below 50 frames per second, the start and end of each rep become imprecise. Film at 60 frames per second if you can.",
+      "smallPlate": "The plate is small in the frame. Moving closer makes the measurement more precise.",
+      "edge": "The plate touches the edge of the frame. Keep the whole plate in view.",
+      "noReps": "No rep detected (travel below 15 cm or no vertical movement).",
+      "tapMissed": "There was no plate at the tap; KYDON searched on its own.",
+      "dropped": "{{count}} frames were skipped while reading.",
+      "longGap": "At times the plate was missing for longer than {{gap}} s. Those parts of the path are not drawn; reps within them are not determinable.",
+      "confusion": "In some frames there were several similar circles near the plate, or only circles of another size – those frames were not counted. If the path looks wrong, tap the plate.",
+      "interrupted": "The analysis ended before the end of the video (for example because the app was in the background). Later reps are missing – please analyse again."
+    },
+    "tapCandidates": "Dashed: circles found. Tap the centre of the barbell plate – without a tap, KYDON looks for the plate that moves.",
+    "plateSource": "45 cm is the diameter of the large competition plates in weightlifting (rules of the world federation IWF). Measure other plates first.",
+    "phase": {
+      "title": "Phases and observations",
+      "note": "Down = lowering, Pause = hold at the bottom, Up = lifting, in seconds. A “velocity minimum” is an observation, not a rating: the bar slowed down after a first peak and then sped up again. Whether that is down to technique, the measurement does not say.",
+      "ecc": "Down s",
+      "pause": "Pause s",
+      "conc": "Up s",
+      "obs": "Observation",
+      "dip": "Velocity minimum at {{pos}} % of the path (−{{drop}} %)"
+    },
+    "load": {
+      "title": "Compare loads",
+      "subtitle": "this session only",
+      "note": "Each set counts with its fastest determinable rep. Compared only against the measurement error – no estimated maximum, no recommendation.",
+      "label": "Load of this set",
+      "add": "Keep set",
+      "row": "{{from}} → {{to}} kg: {{delta}} m/s (measurement error ±{{band}})",
+      "within": "within the measurement error",
+      "beyond": "larger than the measurement error",
+      "empty": "Enter the load and keep the set. The comparison appears from two sets.",
+      "clear": "Clear list"
+    },
+    "bench": {
+      "export": "Save measurement data for the test bench",
+      "note": "Preview only: a file with the bar’s time series and key figures (no image, no video) for comparison with a measuring device. It is only created when you tap, is not stored in KYDON and is not uploaded."
+    }
+  },
+  "startSheet": {
+    "eyebrow": "Before you start",
+    "close": "Close without starting",
+    "onlyToday": "Applies to this session only; the plan stays as it is.",
+    "sets": "Sets",
+    "restS": "Rest (sec)",
+    "restKind": "Type of rest",
+    "target": "Target",
+    "mode": {
+      "pace": "Target pace",
+      "seg": "Target time per segment",
+      "dur": "Target duration",
+      "dist": "Target distance"
+    },
+    "field": {
+      "pace": "Target pace (min:s per km)",
+      "seg": "Target time per segment (min:s)",
+      "dur": "Target duration (minutes)",
+      "dist": "Target distance (km)"
+    },
+    "fromPlan": "Plan: {{pace}} /km",
+    "fromLast": "Last time: {{pace}} /km",
+    "fromTest": "From test: {{pace}} /km",
+    "testWhy": "Race pace over this distance, predicted from {{test}} on {{day}}.",
+    "riegelGroup": "Exponent {{exp}} ({{group}}).",
+    "decimal": ".",
+    "riegel": {
+      "men": "men",
+      "women": "women",
+      "men_over_40": "men 40+",
+      "unknown": "no sex given, approximation"
+    },
+    "unit": {
+      "watt": "Target power (watts)",
+      "split_500": "Target time per 500 m (min:s)",
+      "split_100": "Target time per 100 m (min:s)"
+    },
+    "sub": {
+      "watt": "Target {{value}} W",
+      "split_500": "Target {{value}} /500 m",
+      "split_100": "Target {{value}} /100 m"
+    },
+    "go": "Start"
+  },
+  "motionLog": {
+    "title": "Saved analyses",
+    "save": "Save summary",
+    "saved": "Saved",
+    "saveNote": "Only the figures are saved, with the date – no video, no image, no body or path points. Every entry is marked “not validated”; entries are not compared with each other.",
+    "unvalidated": "not validated",
+    "version": "Analysis {{version}}",
+    "delete": "Delete entry",
+    "fps": "{{fps}} frames/s",
+    "gait": {
+      "cadence": "{{value}} ± {{band}} steps/min",
+      "contact": "Contact {{value}} ± {{band}} ms",
+      "strike": "Foot strike {{value}} ± {{band}}°",
+      "step": "Step {{value}} ± {{band}} m"
+    },
+    "bar": {
+      "reps": "Reps: {{n}}",
+      "loss": "Velocity loss −{{percent}} % (±{{band}})",
+      "lossNoise": "Velocity loss within measurement error (±{{band}})",
+      "velocity": "m/s, unverified: {{values}}"
+    }
+  },
+  "deviceCheck": {
+    "entry": "Real-device test mode (development)",
+    "title": "Real-device test mode",
+    "back": "Profile",
+    "intro": "For development and acceptance testing: perform an exercise, compare the camera's count with your own, view the technical measurements and save them as a file.",
+    "privacy": "Everything stays on this device. No video is stored and nothing is sent automatically – a file is only created when you export.",
+    "version": "Version {{version}} · training plan switch {{plan}}",
+    "device": {
+      "title": "This device",
+      "reading": "Reading device data …",
+      "model": "Model",
+      "system": "Operating system",
+      "browser": "Browser",
+      "source": "Data from",
+      "sourceUaData": "Client hints (userAgentData)",
+      "sourceUa": "User agent (fallback)",
+      "reduced": "The browser shortens its details, so model and version are missing.",
+      "cores": "CPU cores",
+      "memory": "Memory",
+      "memoryValue": "approx. {{v}} GB",
+      "gpu": "Graphics (WebGL)",
+      "installed": "Installed as app",
+      "secure": "Secure connection (HTTPS)",
+      "camera": "Camera access possible",
+      "frameCallback": "Callback per camera frame",
+      "webgl2": "WebGL 2",
+      "offscreen": "OffscreenCanvas",
+      "yes": "yes",
+      "no": "no"
+    },
+    "platform": {
+      "android": "Android",
+      "ios": "iOS",
+      "ipados": "iPadOS",
+      "macos": "macOS",
+      "windows": "Windows",
+      "linux": "Linux",
+      "chromeos": "ChromeOS",
+      "other": "other system"
+    },
+    "browser": {
+      "chrome": "Chrome",
+      "safari": "Safari",
+      "firefox": "Firefox",
+      "edge": "Edge",
+      "samsung": "Samsung Internet",
+      "other": "other browser"
+    },
+    "guide": {
+      "title": "How a run works",
+      "android": "Android",
+      "ios": "iOS",
+      "open": {
+        "android": "Open KYDON in Chrome via the HTTPS test address – without HTTPS, Chrome does not release the camera.",
+        "ios": "Open KYDON in Safari via the HTTPS test address – without HTTPS, Safari does not release the camera."
+      },
+      "place": "Put the phone upright on a tripod, roughly at hip height and 2–3 m away; your whole body must be in the picture.",
+      "choose": "Tap “Start run”, choose the exercise, enter the prescribed number of reps and the conditions, and open the camera.",
+      "permission": {
+        "android": "Allow camera access when Chrome asks. Declined? Lock icon on the left of the address bar → Permissions → Camera → Allow, then open again.",
+        "ios": "Allow camera access when Safari asks. Declined? “Aa” in the address bar → Website Settings → Camera → Allow (or Settings → Apps → Safari → Camera)."
+      },
+      "run": "Wait until all checks are green, do exactly the prescribed reps and tap “Set done”. Please don't use −1/+1: the deviation is the measurement result.",
+      "confirm": "Enter how many reps you actually did and save the run. The technical measurements can be expanded on the run.",
+      "export": {
+        "android": "After several runs, “Export JSON” and “Export CSV”: the files end up in “Downloads” or can be passed on via “Share”.",
+        "ios": "After several runs, “Share” (or “Export JSON/CSV”): store via “Save to Files” or pass on."
+      }
+    },
+    "run": {
+      "title": "New run",
+      "start": "Start run",
+      "pick": "Which exercise are you testing?",
+      "target": "Prescribed reps",
+      "light": "Light",
+      "distance": "Distance to camera (estimated)",
+      "note": "Note (optional)",
+      "raw": "Record raw data (body points, max. 60 s)",
+      "rawHint": "For troubleshooting only: the 33 body points per frame, rounded, in this page's memory – no image, no video. They are lost when the page closes and only end up in the JSON file if you export.",
+      "noAdjust": "Please don't tap −1/+1 during the run – you enter the real number afterwards.",
+      "go": "Open camera",
+      "change": "Other exercise",
+      "cancel": "Cancel"
+    },
+    "light": {
+      "normal": "normal",
+      "dim": "dark",
+      "backlight": "backlight"
+    },
+    "confirm": {
+      "title": "How many did you actually do?",
+      "detected": "The camera counted {{count}}.",
+      "adjusted": "Taken over with −1/+1: {{count}}",
+      "actual": "Actually done",
+      "save": "Save run",
+      "discard": "Discard"
+    },
+    "runs": {
+      "title": "Runs",
+      "empty": "No runs on this device yet.",
+      "summary": "{{runs}} runs · {{exact}} of {{withRef}} counted exactly · {{aborted}} aborted",
+      "line": "{{done}} done · {{auto}} detected",
+      "aborted": "aborted: {{stage}}",
+      "repsTotal": "Reps done / detected",
+      "repsTotalValue": "{{reference}} / {{detected}}",
+      "overUnder": "Counted too many / too few",
+      "overUnderValue": "+{{over}} / −{{under}}",
+      "rawKept": "With raw data ({{frames}} frames, only until the page closes).",
+      "delete": "Delete run",
+      "clear": "Delete all runs",
+      "clearConfirm": "Delete all runs on this device?",
+      "clearYes": "Yes, delete"
+    },
+    "stage": {
+      "loading": "while loading",
+      "denied": "camera denied",
+      "unsupported": "not supported",
+      "setup": "during setup",
+      "counting": "while counting",
+      "lost": "camera interrupted",
+      "summary": "in the set summary"
+    },
+    "facing": {
+      "user": "front (selfie)",
+      "environment": "back",
+      "other": "other"
+    },
+    "timeBase": {
+      "capture": "camera capture time",
+      "callback": "callback per camera frame",
+      "animation": "display refresh (fallback)"
+    },
+    "export": {
+      "title": "Export",
+      "hint": "One file with all runs and the device data. Nothing is transferred automatically.",
+      "json": "Export JSON",
+      "csv": "Export CSV",
+      "share": "Share",
+      "rawWarn": "Raw data is only kept in memory – export before closing the page.",
+      "failed": "Saving on the device failed (storage full?). Please export now."
+    },
+    "metric": {
+      "none": "–",
+      "fpsValue": "{{v}} fps",
+      "msValue": "{{v}} ms",
+      "sValue": "{{v}} s",
+      "pctValue": "{{v}} %",
+      "spread": "{{median}} (95 %: {{p95}})",
+      "target": "Prescribed",
+      "reference": "Actually done",
+      "auto": "Detected by the camera",
+      "countError": "Deviation",
+      "adjust": "Corrections −1/+1",
+      "setup": "Setup guide",
+      "setupPassed": "all checks green",
+      "setupSkipped": "counted without checks",
+      "cameraSetting": "Camera (delivered)",
+      "facing": "Camera",
+      "cameraFps": "Camera frames (measured)",
+      "inference": "Detections",
+      "dropped": "Skipped frames",
+      "proc": "Processing per frame",
+      "latency": "Delay after capture",
+      "model": "Model · acceleration",
+      "gpuError": "GPU not usable: {{message}}",
+      "load": "Loading the detection",
+      "timeBase": "Time base",
+      "frames": "Frames · duration",
+      "pose": "Person detected",
+      "tracked": "All required joints visible",
+      "losses": "Tracking losses",
+      "lossesValue": "{{n}} ({{long}} longer than 0.24 s) · {{s}} s",
+      "visibility": "Joint visibility",
+      "errors": "Technical error messages",
+      "brightness": "Brightness (median, 0–255)",
+      "warnings": "Picture notes",
+      "skipped": "Deliberately skipped (performance)"
+    },
+    "bench": {
+      "title": "Camera performance",
+      "intro": "Measures on this device which detection setting is fast enough and detects most steadily. The larger model only if it is measurably better.",
+      "current": "Set: {{label}} (measured {{date}})",
+      "default": "Set: default (lite, GPU with CPU fallback, 640 × 480)",
+      "run": "Measure (about 20 s)",
+      "instruction": "Stand fully in frame and keep still until the measurement is done.",
+      "progress": "{{i}} of {{n}}: {{label}}",
+      "choice": "Suggestion: {{label}}",
+      "apply": "Apply",
+      "discard": "Discard",
+      "reset": "Back to default",
+      "unavailable": "not available",
+      "value": "{{median}} ms (95%: {{p95}}) · {{fps}}/s · jitter {{jitter}}",
+      "reason": {
+        "gpuFaster": "The GPU is faster than the CPU.",
+        "cpuFaster": "The CPU is faster than the GPU here.",
+        "gpuFailed": "The GPU cannot be used.",
+        "noneRealtime": "No setting reaches the full frame rate; the fastest one is chosen.",
+        "fullBetter": "The larger model detects measurably more steadily and keeps up with the frame rate.",
+        "fullNoGain": "The larger model is not measurably better – staying with the small one.",
+        "fullSlow": "The larger model is too slow for this device.",
+        "noPerson": "No person in frame – quality can’t be compared without a person.",
+        "hdBetter": "The higher resolution detects measurably more steadily."
+      }
+    },
+    "still": {
+      "title": "Stillness measurement",
+      "intro": "Stand still for 10 s: measures the noise of every body point and whether detection smooths by itself in video mode. Used to tune the skeleton module.",
+      "run": "Start stillness measurement (10 s)",
+      "instruction": "Stand fully in frame and keep still for 10 seconds.",
+      "progress": "Measuring … {{p}}%",
+      "count": "Stillness measurements",
+      "noiseVideo": "Noise torso/limbs (video mode)",
+      "noiseImage": "Noise torso/limbs (single images)",
+      "noiseValue": "{{v}} ‰ of image height",
+      "smoothing": "Video / single image",
+      "smoothingYes": "suggests smoothing in video mode",
+      "smoothingNo": "no clear sign of smoothing",
+      "smoothingUnknown": "cannot be determined"
+    },
+    "measure": {
+      "failed": "Measurement not possible: {{message}}",
+      "cancel": "Cancel measurement",
+      "starting": "Loading camera and detection …"
+    }
+  },
   "jump": {
     "eyebrow": "Movement analysis",
     "title": "Jump by camera",
@@ -5427,179 +5838,6 @@
       "outBand": "The device value lies outside the camera's band (difference {{diff}} ms).",
       "download": "Download test protocol",
       "downloadNote": "JSON with time base, events, values with band, notes and device value – no video, no body points."
-    }
-  },
-  "barPath": {
-    "eyebrow": "Training",
-    "title": "Bar path",
-    "intro": "Path, reps and tempo of the barbell from a video – analysed on your device. The weight plate is tracked; its diameter sets the scale.",
-    "exercise": "Exercise: {{name}}",
-    "setup": {
-      "title": "How to film",
-      "side": "Stand side-on, phone at bar height and steady (tripod or propped up).",
-      "axis": "The bar points at the camera – the plate looks round, not oval.",
-      "plate": "Keep the whole plate in the frame for the whole set.",
-      "fps": "Film at 60 frames per second if you can."
-    },
-    "privacy": "The video stays on your device and is neither uploaded nor saved. You can save only the figures (button above), never the video or the path.",
-    "record": "Record",
-    "choose": "Choose video",
-    "loading": "Loading video …",
-    "unreadable": "The browser cannot open this video. Try another recording.",
-    "tapTitle": "Tap the plate (optional)",
-    "tapHint": "Tap the centre of the weight plate. Without a tap, KYDON looks for the plate that moves.",
-    "tapSet": "Plate marked.",
-    "tapClear": "Clear mark",
-    "plate": "Plate diameter",
-    "plateNote": "Default 45 cm (competition plate), allowed 20–60 cm. It sets the scale for absolute values.",
-    "analyze": "Analyse",
-    "analyzing": "Analysing … {{percent}} %",
-    "cancel": "Cancel",
-    "again": "Another video",
-    "entry": "Measure bar path",
-    "entrySub": "From a video filmed side-on",
-    "result": {
-      "path": "Bar path",
-      "reps": "Reps",
-      "lossLabel": "Velocity loss in the set",
-      "tempo": "Tempo per rep",
-      "estimate": "relative to the fastest · estimate",
-      "rep": "Rep {{n}}",
-      "loss": "Velocity loss in the set: −{{percent}} % (fastest vs last rep).",
-      "lossBand": "Measurement error ±{{band}} percentage points.",
-      "lossNoise": "The difference is within the measurement error (±{{band}} percentage points) – no velocity loss can be seen.",
-      "lossNone": "Velocity loss appears from two reps on.",
-      "noCompare": "A comparison with other days comes only once the method has been checked against a measuring device.",
-      "notDeterminable": "not determinable",
-      "omit": {
-        "gap": "plate hidden for too long",
-        "coverage": "too few frames with the plate",
-        "truncated": "video ends before the movement does"
-      },
-      "approx": "≈ The difference to the fastest rep is within the measurement error.",
-      "lossLastUnmeasured": "No velocity loss: the last rep is not determinable.",
-      "lossFewReps": "No velocity loss: fewer than two reps are determinable."
-    },
-    "abs": {
-      "title": "Absolute values",
-      "unreviewed": "unreviewed",
-      "note": "Preview only. Not checked against a measuring device. The error band (±) comes from synthetic tests with rendered plates and is a lower bound for real videos.",
-      "rep": "Rep",
-      "mean": "Mean m/s",
-      "peak": "Peak m/s",
-      "travel": "Travel cm",
-      "lateral": "Sideways cm",
-      "meta": "{{fps}} frames/s · plate {{px}} px · scale ±{{scale}} %",
-      "stage": "not validated · development stage {{stage}} of 6",
-      "perspective": "oblique camera ({{deg}}°) corrected",
-      "noAdvice": "No load recommendation: that requires a check against a measuring device and a reviewed training rule."
-    },
-    "hint": {
-      "notFound": "No plate found. Tap the plate in the first frame or film from closer.",
-      "fewDetections": "The plate could not be seen in many frames (covered, blurred or out of frame).",
-      "tilted": "The plate looks oval: the camera is at an angle to the bar. Read the values with care and film exactly side-on next time.",
-      "lowFps": "Below 50 frames per second, the start and end of each rep become imprecise. Film at 60 frames per second if you can.",
-      "smallPlate": "The plate is small in the frame. Moving closer makes the measurement more precise.",
-      "edge": "The plate touches the edge of the frame. Keep the whole plate in view.",
-      "noReps": "No rep detected (travel below 15 cm or no vertical movement).",
-      "tapMissed": "There was no plate at the tap; KYDON searched on its own.",
-      "dropped": "{{count}} frames were skipped while reading.",
-      "longGap": "At times the plate was missing for longer than {{gap}} s. Those parts of the path are not drawn; reps within them are not determinable.",
-      "confusion": "In some frames there were several similar circles near the plate, or only circles of another size – those frames were not counted. If the path looks wrong, tap the plate.",
-      "interrupted": "The analysis ended before the end of the video (for example because the app was in the background). Later reps are missing – please analyse again."
-    },
-    "tapCandidates": "Dashed: circles found. Tap the centre of the barbell plate – without a tap, KYDON looks for the plate that moves.",
-    "plateSource": "45 cm is the diameter of the large competition plates in weightlifting (rules of the world federation IWF). Measure other plates first.",
-    "phase": {
-      "title": "Phases and observations",
-      "note": "Down = lowering, Pause = hold at the bottom, Up = lifting, in seconds. A “velocity minimum” is an observation, not a rating: the bar slowed down after a first peak and then sped up again. Whether that is down to technique, the measurement does not say.",
-      "ecc": "Down s",
-      "pause": "Pause s",
-      "conc": "Up s",
-      "obs": "Observation",
-      "dip": "Velocity minimum at {{pos}} % of the path (−{{drop}} %)"
-    },
-    "load": {
-      "title": "Compare loads",
-      "subtitle": "this session only",
-      "note": "Each set counts with its fastest determinable rep. Compared only against the measurement error – no estimated maximum, no recommendation.",
-      "label": "Load of this set",
-      "add": "Keep set",
-      "row": "{{from}} → {{to}} kg: {{delta}} m/s (measurement error ±{{band}})",
-      "within": "within the measurement error",
-      "beyond": "larger than the measurement error",
-      "empty": "Enter the load and keep the set. The comparison appears from two sets.",
-      "clear": "Clear list"
-    },
-    "bench": {
-      "export": "Save measurement data for the test bench",
-      "note": "Preview only: a file with the bar’s time series and key figures (no image, no video) for comparison with a measuring device. It is only created when you tap, is not stored in KYDON and is not uploaded."
-    }
-  },
-  "startSheet": {
-    "eyebrow": "Before you start",
-    "close": "Close without starting",
-    "onlyToday": "Applies to this session only; the plan stays as it is.",
-    "sets": "Sets",
-    "restS": "Rest (sec)",
-    "restKind": "Type of rest",
-    "target": "Target",
-    "mode": {
-      "pace": "Target pace",
-      "seg": "Target time per segment",
-      "dur": "Target duration",
-      "dist": "Target distance"
-    },
-    "field": {
-      "pace": "Target pace (min:s per km)",
-      "seg": "Target time per segment (min:s)",
-      "dur": "Target duration (minutes)",
-      "dist": "Target distance (km)"
-    },
-    "fromPlan": "Plan: {{pace}} /km",
-    "fromLast": "Last time: {{pace}} /km",
-    "fromTest": "From test: {{pace}} /km",
-    "testWhy": "Race pace over this distance, predicted from {{test}} on {{day}}.",
-    "riegelGroup": "Exponent {{exp}} ({{group}}).",
-    "decimal": ".",
-    "riegel": {
-      "men": "men",
-      "women": "women",
-      "men_over_40": "men 40+",
-      "unknown": "no sex given, approximation"
-    },
-    "unit": {
-      "watt": "Target power (watts)",
-      "split_500": "Target time per 500 m (min:s)",
-      "split_100": "Target time per 100 m (min:s)"
-    },
-    "sub": {
-      "watt": "Target {{value}} W",
-      "split_500": "Target {{value}} /500 m",
-      "split_100": "Target {{value}} /100 m"
-    },
-    "go": "Start"
-  },
-  "motionLog": {
-    "title": "Saved analyses",
-    "save": "Save summary",
-    "saved": "Saved",
-    "saveNote": "Only the figures are saved, with the date – no video, no image, no body or path points. Every entry is marked “not validated”; entries are not compared with each other.",
-    "unvalidated": "not validated",
-    "version": "Analysis {{version}}",
-    "delete": "Delete entry",
-    "fps": "{{fps}} frames/s",
-    "gait": {
-      "cadence": "{{value}} ± {{band}} steps/min",
-      "contact": "Contact {{value}} ± {{band}} ms",
-      "strike": "Foot strike {{value}} ± {{band}}°",
-      "step": "Step {{value}} ± {{band}} m"
-    },
-    "bar": {
-      "reps": "Reps: {{n}}",
-      "loss": "Velocity loss −{{percent}} % (±{{band}})",
-      "lossNoise": "Velocity loss within measurement error (±{{band}})",
-      "velocity": "m/s, unverified: {{values}}"
     }
   },
   "motionModel": {

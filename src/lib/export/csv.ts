@@ -50,7 +50,7 @@ const COLUMNS = [
  * Exportdatei, die beim Öffnen etwas ausführt, ist ein Sicherheitsproblem —
  * nicht nur ein Anzeigefehler.
  */
-function escapeField(value: unknown): string {
+export function escapeField(value: unknown): string {
   if (value == null) return ''
   let text = String(value)
   if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`

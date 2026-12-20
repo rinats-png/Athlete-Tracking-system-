@@ -4765,6 +4765,19 @@
         "criterion": {
           "ipf_squat_depth": "{{count}}. Tiefe nach Wettkampfregel nicht erreicht."
         }
+      },
+      "flip": "Kamera wechseln",
+      "stats": "{{fps}} Erkennungen/s · {{ms}} ms",
+      "quality": {
+        "title": "Aufnahme",
+        "hint": "Hinweis",
+        "over": "Zu hell – nicht ins Licht filmen",
+        "backlight": "Gegenlicht – Licht besser von vorn",
+        "near": "Zu nah – Kopf und Füße ganz ins Bild",
+        "far": "Weit weg – etwas näher kommen",
+        "tilted": "Telefon steht schief",
+        "low": "Telefon steht sehr tief",
+        "high": "Telefon steht sehr hoch"
       }
     },
     "clock": {
@@ -5221,6 +5234,404 @@
     "discarded": "Verworfen: {{early}} Fehlstarts, {{fast}} unter 100 ms, {{slow}} ausgelassen, {{wrong}} falsch, {{out}} Ausreißer.",
     "noNorms": "Millisekunden am Bildschirm hängen am Gerät (Bildwiederholrate, Touch). Darum keine Bewertung gegen Normen und kein Vergleich mit anderen Geräten; schneller oder langsamer heißt es nur über deinem eigenen Messfehler."
   },
+  "barPath": {
+    "eyebrow": "Training",
+    "title": "Hantelweg",
+    "intro": "Bahn, Wiederholungen und Tempo der Hantel aus einem Video – ausgewertet auf deinem Gerät. Gemessen wird die Hantelscheibe; ihr Durchmesser ist der Maßstab.",
+    "exercise": "Übung: {{name}}",
+    "setup": {
+      "title": "So filmst du",
+      "side": "Seitlich aufstellen, Telefon auf Höhe der Hantel und ruhig (Stativ oder abgestützt).",
+      "axis": "Die Hantelachse zeigt zur Kamera – die Scheibe erscheint rund, nicht oval.",
+      "plate": "Die ganze Scheibe bleibt im ganzen Satz im Bild.",
+      "fps": "Wenn möglich mit 60 Bildern pro Sekunde filmen."
+    },
+    "privacy": "Das Video bleibt auf deinem Gerät und wird weder hochgeladen noch gespeichert. Speichern kannst du nur die Kennzahlen (Knopf oben), nie das Video oder die Bahn.",
+    "record": "Aufnehmen",
+    "choose": "Video wählen",
+    "loading": "Video wird geladen …",
+    "unreadable": "Dieses Video kann der Browser nicht öffnen. Versuch es mit einer anderen Aufnahme.",
+    "tapTitle": "Scheibe antippen (optional)",
+    "tapHint": "Tippe auf die Mitte der Hantelscheibe. Ohne Tipp sucht KYDON die Scheibe, die sich bewegt.",
+    "tapSet": "Scheibe markiert.",
+    "tapClear": "Markierung löschen",
+    "plate": "Scheibendurchmesser",
+    "plateNote": "Standard 45 cm (Wettkampfscheibe), erlaubt 20–60 cm. Er ist der Maßstab für absolute Werte.",
+    "analyze": "Auswerten",
+    "analyzing": "Wird ausgewertet … {{percent}} %",
+    "cancel": "Abbrechen",
+    "again": "Anderes Video",
+    "entry": "Hantelweg messen",
+    "entrySub": "Aus einem Video, seitlich gefilmt",
+    "result": {
+      "path": "Hantelweg",
+      "reps": "Wiederholungen",
+      "lossLabel": "Tempoverlust im Satz",
+      "tempo": "Tempo je Wiederholung",
+      "estimate": "relativ zur schnellsten · Schätzung",
+      "rep": "Wdh {{n}}",
+      "loss": "Tempoverlust im Satz: −{{percent}} % (schnellste gegen letzte Wiederholung).",
+      "lossBand": "Messfehler ±{{band}} Prozentpunkte.",
+      "lossNoise": "Der Unterschied liegt im Messfehler (±{{band}} Prozentpunkte) – ein Tempoverlust ist nicht erkennbar.",
+      "lossNone": "Der Tempoverlust erscheint ab zwei Wiederholungen.",
+      "noCompare": "Ein Vergleich mit anderen Tagen kommt erst, wenn das Verfahren gegen ein Messgerät geprüft ist.",
+      "notDeterminable": "nicht bestimmbar",
+      "omit": {
+        "gap": "Scheibe zu lange verdeckt",
+        "coverage": "zu wenige Bilder mit Scheibe",
+        "truncated": "Video endet vor dem Ende der Bewegung"
+      },
+      "approx": "≈ Der Unterschied zur schnellsten Wiederholung liegt im Messfehler.",
+      "lossLastUnmeasured": "Kein Tempoverlust: Die letzte Wiederholung ist nicht bestimmbar.",
+      "lossFewReps": "Kein Tempoverlust: Weniger als zwei Wiederholungen sind bestimmbar."
+    },
+    "abs": {
+      "title": "Absolute Werte",
+      "unreviewed": "ungeprüft",
+      "note": "Nur in der Vorschau. Nicht gegen ein Messgerät geprüft. Das Fehlerband (±) stammt aus künstlichen Prüfungen mit gerenderten Scheiben und ist eine Untergrenze für echte Videos.",
+      "rep": "Wdh",
+      "mean": "Mittel m/s",
+      "peak": "Spitze m/s",
+      "travel": "Weg cm",
+      "lateral": "Seitlich cm",
+      "meta": "{{fps}} Bilder/s · Scheibe {{px}} px · Maßstab ±{{scale}} %",
+      "stage": "nicht validiert · Entwicklungsstufe {{stage}} von 6",
+      "perspective": "schräge Kamera ({{deg}}°) zurückgerechnet",
+      "noAdvice": "Keine Lastempfehlung: Dafür fehlen die Prüfung gegen ein Messgerät und eine geprüfte Trainingsregel."
+    },
+    "hint": {
+      "notFound": "Keine Scheibe gefunden. Tippe die Scheibe im ersten Bild an oder filme näher.",
+      "fewDetections": "Die Scheibe war in vielen Bildern nicht zu erkennen (verdeckt, unscharf oder außerhalb des Bildes).",
+      "tilted": "Die Scheibe erscheint oval: Die Kamera steht schräg zur Hantelachse. Lies die Werte mit Vorsicht und filme beim nächsten Mal genau von der Seite.",
+      "lowFps": "Unter 50 Bildern pro Sekunde werden Beginn und Ende jeder Wiederholung ungenau. Wenn möglich mit 60 Bildern pro Sekunde filmen.",
+      "smallPlate": "Die Scheibe ist im Bild klein. Näher herangehen macht die Messung genauer.",
+      "edge": "Die Scheibe berührt den Bildrand. Die ganze Scheibe sollte im Bild bleiben.",
+      "noReps": "Keine Wiederholung erkannt (Hub unter 15 cm oder keine senkrechte Bewegung).",
+      "tapMissed": "Am Tipp lag keine Scheibe; KYDON hat selbst gesucht.",
+      "dropped": "{{count}} Bilder wurden beim Lesen übersprungen.",
+      "longGap": "Die Scheibe fehlte zeitweise länger als {{gap}} s. Diese Stücke der Bahn sind nicht gezeichnet; Wiederholungen darin sind nicht bestimmbar.",
+      "confusion": "In einigen Bildern lagen mehrere ähnliche Kreise nahe der Scheibe oder nur Kreise anderer Größe – diese Bilder wurden nicht gewertet. Sieht die Bahn falsch aus, tippe die Scheibe an.",
+      "interrupted": "Die Auswertung endete vor dem Ende des Videos (zum Beispiel, weil die App im Hintergrund war). Spätere Wiederholungen fehlen – bitte neu auswerten."
+    },
+    "tapCandidates": "Gestrichelt: gefundene Kreise. Tippe auf die Mitte der Hantelscheibe – ohne Tipp sucht KYDON die Scheibe, die sich bewegt.",
+    "plateSource": "45 cm haben die großen Wettkampfscheiben im Gewichtheben (Regeln des Weltverbands IWF). Andere Scheiben vorher nachmessen.",
+    "phase": {
+      "title": "Phasen und Beobachtungen",
+      "note": "Ab = Abwärtsbewegung, Pause = Halt unten, Auf = Aufwärtsbewegung, in Sekunden. «Geschwindigkeitsminimum in der konzentrischen Phase» ist eine Beobachtung, keine Bewertung: Die Hantel wurde in der Aufwärtsbewegung nach einem ersten Höchstwert langsamer und dann wieder schneller. Ob das an der Technik liegt, sagt die Messung nicht.",
+      "ecc": "Ab s",
+      "pause": "Pause s",
+      "conc": "Auf s",
+      "obs": "Beobachtung",
+      "dip": "Geschwindigkeitsminimum bei {{pos}} % des Weges (−{{drop}} %)"
+    },
+    "load": {
+      "title": "Lasten vergleichen",
+      "subtitle": "nur in dieser Sitzung",
+      "note": "Je Satz zählt die schnellste bestimmbare Wiederholung. Verglichen wird nur gegen den Messfehler – kein geschätztes Maximum, keine Empfehlung.",
+      "label": "Last dieses Satzes",
+      "add": "Satz merken",
+      "row": "{{from}} → {{to}} kg: {{delta}} m/s (Messfehler ±{{band}})",
+      "within": "im Messfehler",
+      "beyond": "größer als der Messfehler",
+      "empty": "Last eintragen und Satz merken. Ab zwei Sätzen erscheint der Vergleich.",
+      "clear": "Liste leeren"
+    },
+    "bench": {
+      "export": "Messdaten für den Prüfstand sichern",
+      "note": "Nur in der Vorschau: eine Datei mit der Zeitreihe der Hantel und den Kennzahlen (kein Bild, kein Video) für den Vergleich mit einem Messgerät. Sie entsteht nur auf deinen Tipp, wird nicht in KYDON gespeichert und nicht hochgeladen."
+    }
+  },
+  "startSheet": {
+    "eyebrow": "Vor dem Start",
+    "close": "Schließen, ohne zu starten",
+    "onlyToday": "Gilt nur für diese Einheit; der Plan bleibt, wie er ist.",
+    "sets": "Sätze",
+    "restS": "Pause (Sek.)",
+    "restKind": "Pausenart",
+    "target": "Zielvorgabe",
+    "mode": {
+      "pace": "Zielpace",
+      "seg": "Zielzeit je Abschnitt",
+      "dur": "Zieldauer",
+      "dist": "Zielstrecke"
+    },
+    "field": {
+      "pace": "Zielpace (min:s je km)",
+      "seg": "Zielzeit je Abschnitt (min:s)",
+      "dur": "Zieldauer (Minuten)",
+      "dist": "Zielstrecke (km)"
+    },
+    "fromPlan": "Plan: {{pace}} /km",
+    "fromLast": "Letztes Mal: {{pace}} /km",
+    "fromTest": "Aus Test: {{pace}} /km",
+    "testWhy": "Wettkampftempo über diese Strecke, vorhergesagt aus {{test}} vom {{day}}.",
+    "riegelGroup": "Exponent {{exp}} ({{group}}).",
+    "decimal": ",",
+    "riegel": {
+      "men": "Männer",
+      "women": "Frauen",
+      "men_over_40": "Männer ab 40",
+      "unknown": "ohne Geschlechtsangabe, Näherung"
+    },
+    "unit": {
+      "watt": "Zielleistung (Watt)",
+      "split_500": "Zielzeit je 500 m (min:s)",
+      "split_100": "Zielzeit je 100 m (min:s)"
+    },
+    "sub": {
+      "watt": "Ziel {{value}} W",
+      "split_500": "Ziel {{value}} /500 m",
+      "split_100": "Ziel {{value}} /100 m"
+    },
+    "go": "Start"
+  },
+  "motionLog": {
+    "title": "Gespeicherte Auswertungen",
+    "save": "Zusammenfassung speichern",
+    "saved": "Gespeichert",
+    "saveNote": "Gespeichert werden nur die Kennzahlen mit Datum – kein Video, kein Bild, keine Körper- oder Bahnpunkte. Jeder Eintrag ist als «nicht validiert» gekennzeichnet; Einträge werden nicht miteinander verglichen.",
+    "unvalidated": "nicht validiert",
+    "version": "Auswertung {{version}}",
+    "delete": "Eintrag löschen",
+    "fps": "{{fps}} Bilder/s",
+    "gait": {
+      "cadence": "{{value}} ± {{band}} Schritte/min",
+      "contact": "Kontakt {{value}} ± {{band}} ms",
+      "strike": "Fußaufsatz {{value}} ± {{band}}°",
+      "step": "Schritt {{value}} ± {{band}} m"
+    },
+    "bar": {
+      "reps": "Wiederholungen: {{n}}",
+      "loss": "Tempoverlust −{{percent}} % (±{{band}})",
+      "lossNoise": "Tempoverlust im Messfehler (±{{band}})",
+      "velocity": "m/s, ungeprüft: {{values}}"
+    }
+  },
+  "deviceCheck": {
+    "entry": "Echtgeräte-Prüfmodus (Entwicklung)",
+    "title": "Echtgeräte-Prüfmodus",
+    "back": "Profil",
+    "intro": "Für Entwicklung und Abnahme: Übung ausführen, die Zahl der Kamera mit deiner eigenen Zählung vergleichen, technische Messdaten ansehen und als Datei sichern.",
+    "privacy": "Alles bleibt auf diesem Gerät. Es wird kein Video gespeichert und nichts von selbst verschickt – eine Datei entsteht nur, wenn du exportierst.",
+    "version": "Fassung {{version}} · Trainingsplan-Schalter {{plan}}",
+    "device": {
+      "title": "Dieses Gerät",
+      "reading": "Gerätedaten werden gelesen …",
+      "model": "Modell",
+      "system": "Betriebssystem",
+      "browser": "Browser",
+      "source": "Angaben aus",
+      "sourceUaData": "Client Hints (userAgentData)",
+      "sourceUa": "User-Agent (Rückfall)",
+      "reduced": "Der Browser kürzt seine Angaben; Modell und Fassung fehlen deshalb.",
+      "cores": "Prozessorkerne",
+      "memory": "Arbeitsspeicher",
+      "memoryValue": "ca. {{v}} GB",
+      "gpu": "Grafik (WebGL)",
+      "installed": "Als App installiert",
+      "secure": "Sichere Verbindung (HTTPS)",
+      "camera": "Kamerazugriff möglich",
+      "frameCallback": "Bild-Rückruf je Kamerabild",
+      "webgl2": "WebGL 2",
+      "offscreen": "OffscreenCanvas",
+      "yes": "ja",
+      "no": "nein"
+    },
+    "platform": {
+      "android": "Android",
+      "ios": "iOS",
+      "ipados": "iPadOS",
+      "macos": "macOS",
+      "windows": "Windows",
+      "linux": "Linux",
+      "chromeos": "ChromeOS",
+      "other": "anderes System"
+    },
+    "browser": {
+      "chrome": "Chrome",
+      "safari": "Safari",
+      "firefox": "Firefox",
+      "edge": "Edge",
+      "samsung": "Samsung Internet",
+      "other": "anderer Browser"
+    },
+    "guide": {
+      "title": "So läuft ein Durchgang",
+      "android": "Android",
+      "ios": "iOS",
+      "open": {
+        "android": "Öffne KYDON in Chrome über die HTTPS-Prüfadresse – ohne HTTPS gibt Chrome die Kamera nicht frei.",
+        "ios": "Öffne KYDON in Safari über die HTTPS-Prüfadresse – ohne HTTPS gibt Safari die Kamera nicht frei."
+      },
+      "place": "Stell das Telefon hochkant auf ein Stativ, etwa auf Hüfthöhe und 2–3 m entfernt; dein ganzer Körper muss im Bild sein.",
+      "choose": "Tippe «Durchgang starten», wähle die Übung, trag die vorgegebene Zahl der Wiederholungen und die Bedingungen ein und öffne die Kamera.",
+      "permission": {
+        "android": "Erlaube den Kamerazugriff, wenn Chrome fragt. Abgelehnt? Schloss-Symbol links in der Adressleiste → Berechtigungen → Kamera → Zulassen, dann neu öffnen.",
+        "ios": "Erlaube den Kamerazugriff, wenn Safari fragt. Abgelehnt? «Aa» in der Adressleiste → Website-Einstellungen → Kamera → Erlauben (oder Einstellungen → Apps → Safari → Kamera)."
+      },
+      "run": "Warte, bis alle Haken grün sind, mach genau die vorgegebenen Wiederholungen und tippe «Satz fertig». Bitte −1/+1 nicht benutzen: die Abweichung ist das Messergebnis.",
+      "confirm": "Trag ein, wie viele Wiederholungen du wirklich gemacht hast, und speichere den Durchgang. Die technischen Messdaten stehen beim Durchgang zum Aufklappen.",
+      "export": {
+        "android": "Nach mehreren Durchgängen «JSON exportieren» und «CSV exportieren»: die Dateien landen unter «Downloads» oder lassen sich über «Teilen» weitergeben.",
+        "ios": "Nach mehreren Durchgängen «Teilen» (oder «JSON/CSV exportieren»): über «In Dateien sichern» ablegen oder weitergeben."
+      }
+    },
+    "run": {
+      "title": "Neuer Durchgang",
+      "start": "Durchgang starten",
+      "pick": "Welche Übung prüfst du?",
+      "target": "Vorgegebene Wiederholungen",
+      "light": "Licht",
+      "distance": "Abstand zur Kamera (geschätzt)",
+      "note": "Notiz (optional)",
+      "raw": "Rohdaten mitschneiden (Körperpunkte, höchstens 60 s)",
+      "rawHint": "Nur für die Fehlersuche: je Bild die 33 Körperpunkte gerundet im Arbeitsspeicher dieser Seite – kein Bild, kein Video. Sie gehen beim Schließen der Seite verloren und landen nur in der JSON-Datei, wenn du exportierst.",
+      "noAdjust": "Tipp −1/+1 im Durchgang bitte nicht an – du trägst die echte Zahl danach ein.",
+      "go": "Kamera öffnen",
+      "change": "Andere Übung",
+      "cancel": "Abbrechen"
+    },
+    "light": {
+      "normal": "normal",
+      "dim": "dunkel",
+      "backlight": "Gegenlicht"
+    },
+    "confirm": {
+      "title": "Wie viele hast du wirklich gemacht?",
+      "detected": "Die Kamera hat {{count}} gezählt.",
+      "adjusted": "Mit −1/+1 übernommen: {{count}}",
+      "actual": "Tatsächlich gemacht",
+      "save": "Durchgang speichern",
+      "discard": "Verwerfen"
+    },
+    "runs": {
+      "title": "Durchgänge",
+      "empty": "Noch keine Durchgänge auf diesem Gerät.",
+      "summary": "{{runs}} Durchgänge · {{exact}} von {{withRef}} exakt gezählt · {{aborted}} abgebrochen",
+      "line": "{{done}} gemacht · {{auto}} erkannt",
+      "aborted": "abgebrochen: {{stage}}",
+      "repsTotal": "Wiederholungen gemacht / erkannt",
+      "repsTotalValue": "{{reference}} / {{detected}}",
+      "overUnder": "Zu viel / zu wenig gezählt",
+      "overUnderValue": "+{{over}} / −{{under}}",
+      "rawKept": "Mit Rohdaten ({{frames}} Bilder, nur bis zum Schließen der Seite).",
+      "delete": "Durchgang löschen",
+      "clear": "Alle Durchgänge löschen",
+      "clearConfirm": "Alle Durchgänge auf diesem Gerät löschen?",
+      "clearYes": "Ja, löschen"
+    },
+    "stage": {
+      "loading": "beim Laden",
+      "denied": "Kamera verweigert",
+      "unsupported": "nicht unterstützt",
+      "setup": "in der Aufstellhilfe",
+      "counting": "beim Zählen",
+      "lost": "Kamera unterbrochen",
+      "summary": "in der Satzzusammenfassung"
+    },
+    "facing": {
+      "user": "vorne (Selfie)",
+      "environment": "hinten",
+      "other": "andere"
+    },
+    "timeBase": {
+      "capture": "Aufnahmezeit der Kamera",
+      "callback": "Rückruf je Kamerabild",
+      "animation": "Bildwiederholung (Rückfall)"
+    },
+    "export": {
+      "title": "Export",
+      "hint": "Eine Datei mit allen Durchgängen und den Gerätedaten. Nichts wird von selbst übertragen.",
+      "json": "JSON exportieren",
+      "csv": "CSV exportieren",
+      "share": "Teilen",
+      "rawWarn": "Rohdaten liegen nur im Arbeitsspeicher – vor dem Schließen der Seite exportieren.",
+      "failed": "Speichern auf dem Gerät ging nicht (Speicher voll?). Bitte jetzt exportieren."
+    },
+    "metric": {
+      "none": "–",
+      "fpsValue": "{{v}} B/s",
+      "msValue": "{{v}} ms",
+      "sValue": "{{v}} s",
+      "pctValue": "{{v}} %",
+      "spread": "{{median}} (95 %: {{p95}})",
+      "target": "Vorgegeben",
+      "reference": "Tatsächlich gemacht",
+      "auto": "Von der Kamera erkannt",
+      "countError": "Abweichung",
+      "adjust": "Korrekturen −1/+1",
+      "setup": "Aufstellhilfe",
+      "setupPassed": "alle Haken grün",
+      "setupSkipped": "ohne Haken gezählt",
+      "cameraSetting": "Kamera (geliefert)",
+      "facing": "Kamera",
+      "cameraFps": "Kamerabilder (gemessen)",
+      "inference": "Erkennungen",
+      "dropped": "Ausgelassene Bilder",
+      "proc": "Verarbeitung je Bild",
+      "latency": "Verzögerung ab Aufnahme",
+      "model": "Modell · Beschleunigung",
+      "gpuError": "GPU nicht nutzbar: {{message}}",
+      "load": "Laden der Erkennung",
+      "timeBase": "Zeitbasis",
+      "frames": "Bilder · Dauer",
+      "pose": "Person erkannt",
+      "tracked": "Alle nötigen Gelenke sichtbar",
+      "losses": "Trackingverluste",
+      "lossesValue": "{{n}} ({{long}} länger als 0,24 s) · {{s}} s",
+      "visibility": "Sichtbarkeit der Gelenke",
+      "errors": "Technische Fehlermeldungen",
+      "brightness": "Helligkeit (Median, 0–255)",
+      "warnings": "Aufnahmehinweise",
+      "skipped": "Bewusst ausgelassen (Leistung)"
+    },
+    "bench": {
+      "title": "Kameraleistung",
+      "intro": "Misst auf diesem Gerät, welche Einstellung der Erkennung schnell genug ist und am ruhigsten erkennt. Das größere Modell nur, wenn es messbar besser ist.",
+      "current": "Eingestellt: {{label}} (gemessen {{date}})",
+      "default": "Eingestellt: Standard (lite, GPU mit CPU-Rückfall, 640 × 480)",
+      "run": "Messen (etwa 20 s)",
+      "instruction": "Stell dich ganz ins Bild und halte still, bis die Messung fertig ist.",
+      "progress": "{{i}} von {{n}}: {{label}}",
+      "choice": "Vorschlag: {{label}}",
+      "apply": "Übernehmen",
+      "discard": "Verwerfen",
+      "reset": "Auf Standard zurück",
+      "unavailable": "nicht verfügbar",
+      "value": "{{median}} ms (95 %: {{p95}}) · {{fps}}/s · Unruhe {{jitter}}",
+      "reason": {
+        "gpuFaster": "Die GPU rechnet schneller als die CPU.",
+        "cpuFaster": "Die CPU rechnet hier schneller als die GPU.",
+        "gpuFailed": "Die GPU ist nicht nutzbar.",
+        "noneRealtime": "Keine Einstellung schafft die volle Bildrate; gewählt ist die schnellste.",
+        "fullBetter": "Das größere Modell erkennt messbar ruhiger und schafft die Bildrate.",
+        "fullNoGain": "Das größere Modell ist nicht messbar besser – es bleibt beim kleinen.",
+        "fullSlow": "Das größere Modell ist zu langsam für dieses Gerät.",
+        "noPerson": "Keine Person im Bild – ohne Person ist kein Qualitätsvergleich möglich.",
+        "hdBetter": "Die höhere Auflösung erkennt messbar ruhiger."
+      }
+    },
+    "still": {
+      "title": "Ruhemessung",
+      "intro": "10 s still stehen: misst das Rauschen jedes Körperpunkts und ob die Erkennung im Videomodus selbst glättet. Für die Abstimmung des Skelettmoduls.",
+      "run": "Ruhemessung starten (10 s)",
+      "instruction": "Stell dich ganz ins Bild und halte 10 Sekunden still.",
+      "progress": "Messung läuft … {{p}} %",
+      "count": "Ruhemessungen",
+      "noiseVideo": "Rauschen Rumpf/Glieder (Videomodus)",
+      "noiseImage": "Rauschen Rumpf/Glieder (Einzelbilder)",
+      "noiseValue": "{{v}} ‰ der Bildhöhe",
+      "smoothing": "Video / Einzelbild",
+      "smoothingYes": "spricht für Glättung im Videomodus",
+      "smoothingNo": "kein deutlicher Hinweis auf Glättung",
+      "smoothingUnknown": "nicht bestimmbar"
+    },
+    "measure": {
+      "failed": "Messung nicht möglich: {{message}}",
+      "cancel": "Messung abbrechen",
+      "starting": "Kamera und Erkennung werden geladen …"
+    }
+  },
   "jump": {
     "eyebrow": "Bewegungsanalyse",
     "title": "Sprung per Kamera",
@@ -5427,179 +5838,6 @@
       "outBand": "Der Gerätewert liegt außerhalb des Bandes der Kamera (Abweichung {{diff}} ms).",
       "download": "Prüfprotokoll herunterladen",
       "downloadNote": "JSON mit Zeitbasis, Ereignissen, Werten mit Band, Hinweisen und Gerätewert – kein Video, keine Körperpunkte."
-    }
-  },
-  "barPath": {
-    "eyebrow": "Training",
-    "title": "Hantelweg",
-    "intro": "Bahn, Wiederholungen und Tempo der Hantel aus einem Video – ausgewertet auf deinem Gerät. Gemessen wird die Hantelscheibe; ihr Durchmesser ist der Maßstab.",
-    "exercise": "Übung: {{name}}",
-    "setup": {
-      "title": "So filmst du",
-      "side": "Seitlich aufstellen, Telefon auf Höhe der Hantel und ruhig (Stativ oder abgestützt).",
-      "axis": "Die Hantelachse zeigt zur Kamera – die Scheibe erscheint rund, nicht oval.",
-      "plate": "Die ganze Scheibe bleibt im ganzen Satz im Bild.",
-      "fps": "Wenn möglich mit 60 Bildern pro Sekunde filmen."
-    },
-    "privacy": "Das Video bleibt auf deinem Gerät und wird weder hochgeladen noch gespeichert. Speichern kannst du nur die Kennzahlen (Knopf oben), nie das Video oder die Bahn.",
-    "record": "Aufnehmen",
-    "choose": "Video wählen",
-    "loading": "Video wird geladen …",
-    "unreadable": "Dieses Video kann der Browser nicht öffnen. Versuch es mit einer anderen Aufnahme.",
-    "tapTitle": "Scheibe antippen (optional)",
-    "tapHint": "Tippe auf die Mitte der Hantelscheibe. Ohne Tipp sucht KYDON die Scheibe, die sich bewegt.",
-    "tapSet": "Scheibe markiert.",
-    "tapClear": "Markierung löschen",
-    "plate": "Scheibendurchmesser",
-    "plateNote": "Standard 45 cm (Wettkampfscheibe), erlaubt 20–60 cm. Er ist der Maßstab für absolute Werte.",
-    "analyze": "Auswerten",
-    "analyzing": "Wird ausgewertet … {{percent}} %",
-    "cancel": "Abbrechen",
-    "again": "Anderes Video",
-    "entry": "Hantelweg messen",
-    "entrySub": "Aus einem Video, seitlich gefilmt",
-    "result": {
-      "path": "Hantelweg",
-      "reps": "Wiederholungen",
-      "lossLabel": "Tempoverlust im Satz",
-      "tempo": "Tempo je Wiederholung",
-      "estimate": "relativ zur schnellsten · Schätzung",
-      "rep": "Wdh {{n}}",
-      "loss": "Tempoverlust im Satz: −{{percent}} % (schnellste gegen letzte Wiederholung).",
-      "lossBand": "Messfehler ±{{band}} Prozentpunkte.",
-      "lossNoise": "Der Unterschied liegt im Messfehler (±{{band}} Prozentpunkte) – ein Tempoverlust ist nicht erkennbar.",
-      "lossNone": "Der Tempoverlust erscheint ab zwei Wiederholungen.",
-      "noCompare": "Ein Vergleich mit anderen Tagen kommt erst, wenn das Verfahren gegen ein Messgerät geprüft ist.",
-      "notDeterminable": "nicht bestimmbar",
-      "omit": {
-        "gap": "Scheibe zu lange verdeckt",
-        "coverage": "zu wenige Bilder mit Scheibe",
-        "truncated": "Video endet vor dem Ende der Bewegung"
-      },
-      "approx": "≈ Der Unterschied zur schnellsten Wiederholung liegt im Messfehler.",
-      "lossLastUnmeasured": "Kein Tempoverlust: Die letzte Wiederholung ist nicht bestimmbar.",
-      "lossFewReps": "Kein Tempoverlust: Weniger als zwei Wiederholungen sind bestimmbar."
-    },
-    "abs": {
-      "title": "Absolute Werte",
-      "unreviewed": "ungeprüft",
-      "note": "Nur in der Vorschau. Nicht gegen ein Messgerät geprüft. Das Fehlerband (±) stammt aus künstlichen Prüfungen mit gerenderten Scheiben und ist eine Untergrenze für echte Videos.",
-      "rep": "Wdh",
-      "mean": "Mittel m/s",
-      "peak": "Spitze m/s",
-      "travel": "Weg cm",
-      "lateral": "Seitlich cm",
-      "meta": "{{fps}} Bilder/s · Scheibe {{px}} px · Maßstab ±{{scale}} %",
-      "stage": "nicht validiert · Entwicklungsstufe {{stage}} von 6",
-      "perspective": "schräge Kamera ({{deg}}°) zurückgerechnet",
-      "noAdvice": "Keine Lastempfehlung: Dafür fehlen die Prüfung gegen ein Messgerät und eine geprüfte Trainingsregel."
-    },
-    "hint": {
-      "notFound": "Keine Scheibe gefunden. Tippe die Scheibe im ersten Bild an oder filme näher.",
-      "fewDetections": "Die Scheibe war in vielen Bildern nicht zu erkennen (verdeckt, unscharf oder außerhalb des Bildes).",
-      "tilted": "Die Scheibe erscheint oval: Die Kamera steht schräg zur Hantelachse. Lies die Werte mit Vorsicht und filme beim nächsten Mal genau von der Seite.",
-      "lowFps": "Unter 50 Bildern pro Sekunde werden Beginn und Ende jeder Wiederholung ungenau. Wenn möglich mit 60 Bildern pro Sekunde filmen.",
-      "smallPlate": "Die Scheibe ist im Bild klein. Näher herangehen macht die Messung genauer.",
-      "edge": "Die Scheibe berührt den Bildrand. Die ganze Scheibe sollte im Bild bleiben.",
-      "noReps": "Keine Wiederholung erkannt (Hub unter 15 cm oder keine senkrechte Bewegung).",
-      "tapMissed": "Am Tipp lag keine Scheibe; KYDON hat selbst gesucht.",
-      "dropped": "{{count}} Bilder wurden beim Lesen übersprungen.",
-      "longGap": "Die Scheibe fehlte zeitweise länger als {{gap}} s. Diese Stücke der Bahn sind nicht gezeichnet; Wiederholungen darin sind nicht bestimmbar.",
-      "confusion": "In einigen Bildern lagen mehrere ähnliche Kreise nahe der Scheibe oder nur Kreise anderer Größe – diese Bilder wurden nicht gewertet. Sieht die Bahn falsch aus, tippe die Scheibe an.",
-      "interrupted": "Die Auswertung endete vor dem Ende des Videos (zum Beispiel, weil die App im Hintergrund war). Spätere Wiederholungen fehlen – bitte neu auswerten."
-    },
-    "tapCandidates": "Gestrichelt: gefundene Kreise. Tippe auf die Mitte der Hantelscheibe – ohne Tipp sucht KYDON die Scheibe, die sich bewegt.",
-    "plateSource": "45 cm haben die großen Wettkampfscheiben im Gewichtheben (Regeln des Weltverbands IWF). Andere Scheiben vorher nachmessen.",
-    "phase": {
-      "title": "Phasen und Beobachtungen",
-      "note": "Ab = Abwärtsbewegung, Pause = Halt unten, Auf = Aufwärtsbewegung, in Sekunden. «Geschwindigkeitsminimum in der konzentrischen Phase» ist eine Beobachtung, keine Bewertung: Die Hantel wurde in der Aufwärtsbewegung nach einem ersten Höchstwert langsamer und dann wieder schneller. Ob das an der Technik liegt, sagt die Messung nicht.",
-      "ecc": "Ab s",
-      "pause": "Pause s",
-      "conc": "Auf s",
-      "obs": "Beobachtung",
-      "dip": "Geschwindigkeitsminimum bei {{pos}} % des Weges (−{{drop}} %)"
-    },
-    "load": {
-      "title": "Lasten vergleichen",
-      "subtitle": "nur in dieser Sitzung",
-      "note": "Je Satz zählt die schnellste bestimmbare Wiederholung. Verglichen wird nur gegen den Messfehler – kein geschätztes Maximum, keine Empfehlung.",
-      "label": "Last dieses Satzes",
-      "add": "Satz merken",
-      "row": "{{from}} → {{to}} kg: {{delta}} m/s (Messfehler ±{{band}})",
-      "within": "im Messfehler",
-      "beyond": "größer als der Messfehler",
-      "empty": "Last eintragen und Satz merken. Ab zwei Sätzen erscheint der Vergleich.",
-      "clear": "Liste leeren"
-    },
-    "bench": {
-      "export": "Messdaten für den Prüfstand sichern",
-      "note": "Nur in der Vorschau: eine Datei mit der Zeitreihe der Hantel und den Kennzahlen (kein Bild, kein Video) für den Vergleich mit einem Messgerät. Sie entsteht nur auf deinen Tipp, wird nicht in KYDON gespeichert und nicht hochgeladen."
-    }
-  },
-  "startSheet": {
-    "eyebrow": "Vor dem Start",
-    "close": "Schließen, ohne zu starten",
-    "onlyToday": "Gilt nur für diese Einheit; der Plan bleibt, wie er ist.",
-    "sets": "Sätze",
-    "restS": "Pause (Sek.)",
-    "restKind": "Pausenart",
-    "target": "Zielvorgabe",
-    "mode": {
-      "pace": "Zielpace",
-      "seg": "Zielzeit je Abschnitt",
-      "dur": "Zieldauer",
-      "dist": "Zielstrecke"
-    },
-    "field": {
-      "pace": "Zielpace (min:s je km)",
-      "seg": "Zielzeit je Abschnitt (min:s)",
-      "dur": "Zieldauer (Minuten)",
-      "dist": "Zielstrecke (km)"
-    },
-    "fromPlan": "Plan: {{pace}} /km",
-    "fromLast": "Letztes Mal: {{pace}} /km",
-    "fromTest": "Aus Test: {{pace}} /km",
-    "testWhy": "Wettkampftempo über diese Strecke, vorhergesagt aus {{test}} vom {{day}}.",
-    "riegelGroup": "Exponent {{exp}} ({{group}}).",
-    "decimal": ",",
-    "riegel": {
-      "men": "Männer",
-      "women": "Frauen",
-      "men_over_40": "Männer ab 40",
-      "unknown": "ohne Geschlechtsangabe, Näherung"
-    },
-    "unit": {
-      "watt": "Zielleistung (Watt)",
-      "split_500": "Zielzeit je 500 m (min:s)",
-      "split_100": "Zielzeit je 100 m (min:s)"
-    },
-    "sub": {
-      "watt": "Ziel {{value}} W",
-      "split_500": "Ziel {{value}} /500 m",
-      "split_100": "Ziel {{value}} /100 m"
-    },
-    "go": "Start"
-  },
-  "motionLog": {
-    "title": "Gespeicherte Auswertungen",
-    "save": "Zusammenfassung speichern",
-    "saved": "Gespeichert",
-    "saveNote": "Gespeichert werden nur die Kennzahlen mit Datum – kein Video, kein Bild, keine Körper- oder Bahnpunkte. Jeder Eintrag ist als «nicht validiert» gekennzeichnet; Einträge werden nicht miteinander verglichen.",
-    "unvalidated": "nicht validiert",
-    "version": "Auswertung {{version}}",
-    "delete": "Eintrag löschen",
-    "fps": "{{fps}} Bilder/s",
-    "gait": {
-      "cadence": "{{value}} ± {{band}} Schritte/min",
-      "contact": "Kontakt {{value}} ± {{band}} ms",
-      "strike": "Fußaufsatz {{value}} ± {{band}}°",
-      "step": "Schritt {{value}} ± {{band}} m"
-    },
-    "bar": {
-      "reps": "Wiederholungen: {{n}}",
-      "loss": "Tempoverlust −{{percent}} % (±{{band}})",
-      "lossNoise": "Tempoverlust im Messfehler (±{{band}})",
-      "velocity": "m/s, ungeprüft: {{values}}"
     }
   },
   "motionModel": {
