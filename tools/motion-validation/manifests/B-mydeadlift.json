@@ -1,0 +1,1162 @@
+{
+  "schema": "kydon.datensatz-manifest.v1",
+  "kennung": "B-mydeadlift",
+  "doi": "10.17632/w5prmmxyt9.1",
+  "version": 1,
+  "lizenz": "CC-BY-4.0",
+  "abgerufen": "2026-12-20T11:42:43.142Z",
+  "dateien": [
+    {
+      "pfad": "Extracted_keypoints.csv",
+      "groesse": 1395496,
+      "sha256": "1d823d39364f924c81a83f842264bd157c9eceb5c1a2fa683ee3e16a45679383",
+      "quellPruefsumme": "sha256:1d823d39364f924c81a83f842264bd157c9eceb5c1a2fa683ee3e16a45679383"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S01_R01.mp4",
+      "groesse": 804132,
+      "sha256": "00ac077b0468064837f37d627867d975c4d89923da1879a9c23d61449eb807db",
+      "quellPruefsumme": "sha256:00ac077b0468064837f37d627867d975c4d89923da1879a9c23d61449eb807db"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S01_R02.mp4",
+      "groesse": 885021,
+      "sha256": "bcecb6cf72e80003cb6e02f811a6ac95d382983abaec5f9849de94dd5c17a465",
+      "quellPruefsumme": "sha256:bcecb6cf72e80003cb6e02f811a6ac95d382983abaec5f9849de94dd5c17a465"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S01_R03.mp4",
+      "groesse": 858443,
+      "sha256": "30aee9442944f0a48290fed48e54622ac64dd6669795bd28dc8a1044748cca88",
+      "quellPruefsumme": "sha256:30aee9442944f0a48290fed48e54622ac64dd6669795bd28dc8a1044748cca88"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S01_R04.mp4",
+      "groesse": 859794,
+      "sha256": "e9e9ae7d342a3b75e5f75dbfbd9ed5b415978dd046c5273ced24afd87c6cd9e4",
+      "quellPruefsumme": "sha256:e9e9ae7d342a3b75e5f75dbfbd9ed5b415978dd046c5273ced24afd87c6cd9e4"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S01_R05.mp4",
+      "groesse": 832398,
+      "sha256": "c7ff1d2103fdedcddb044a96997f9456b4c02d7e31da4136f232b3b271dc6281",
+      "quellPruefsumme": "sha256:c7ff1d2103fdedcddb044a96997f9456b4c02d7e31da4136f232b3b271dc6281"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S01_R06.mp4",
+      "groesse": 819145,
+      "sha256": "5eb96368237467b5e7697eb56bed36db383bcb0c98922a0599d56d5d90f45366",
+      "quellPruefsumme": "sha256:5eb96368237467b5e7697eb56bed36db383bcb0c98922a0599d56d5d90f45366"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S01_R07.mp4",
+      "groesse": 920581,
+      "sha256": "f33631e17430d0e80fb231668f9f298164d07fb8f456de594b550f65e56514cc",
+      "quellPruefsumme": "sha256:f33631e17430d0e80fb231668f9f298164d07fb8f456de594b550f65e56514cc"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S01_R08.mp4",
+      "groesse": 1041824,
+      "sha256": "ec553c87213451d79f66ae04ebdfd4378ec847fafe8d9023238d902f8eee40e9",
+      "quellPruefsumme": "sha256:ec553c87213451d79f66ae04ebdfd4378ec847fafe8d9023238d902f8eee40e9"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S01_R09.mp4",
+      "groesse": 1006241,
+      "sha256": "bdb6d6c9209642d731f99498f4c33a04e78e8f9533881df3d7cc8c0039e563aa",
+      "quellPruefsumme": "sha256:bdb6d6c9209642d731f99498f4c33a04e78e8f9533881df3d7cc8c0039e563aa"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S01_R10.mp4",
+      "groesse": 855280,
+      "sha256": "c26fa9a361072fee056f3bb9c38f6765278470d467f77e724b03522d4d9d1bf6",
+      "quellPruefsumme": "sha256:c26fa9a361072fee056f3bb9c38f6765278470d467f77e724b03522d4d9d1bf6"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S01_R11.mp4",
+      "groesse": 868416,
+      "sha256": "fc3adc0a6d7dcde2c12dba4ab15e5b8c79ac27df79066ff3739d50cd5a29e3a2",
+      "quellPruefsumme": "sha256:fc3adc0a6d7dcde2c12dba4ab15e5b8c79ac27df79066ff3739d50cd5a29e3a2"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S01_R12.mp4",
+      "groesse": 858435,
+      "sha256": "32c1e00ba9193fc3b2277ec61bc2d7bd831f03ffb2b552c8ae8a8f9d8e6889ef",
+      "quellPruefsumme": "sha256:32c1e00ba9193fc3b2277ec61bc2d7bd831f03ffb2b552c8ae8a8f9d8e6889ef"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S01_R13.mp4",
+      "groesse": 791841,
+      "sha256": "7ac3bca2a6e804a45d908a9fef5e40a559ed048942f817401ad7a08ac9997f8b",
+      "quellPruefsumme": "sha256:7ac3bca2a6e804a45d908a9fef5e40a559ed048942f817401ad7a08ac9997f8b"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S01_R14.mp4",
+      "groesse": 871773,
+      "sha256": "c5bd39ff851d5636dce8a114d329abda033b0345ed6467c62a4fd6a1f9735767",
+      "quellPruefsumme": "sha256:c5bd39ff851d5636dce8a114d329abda033b0345ed6467c62a4fd6a1f9735767"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S01_R15.mp4",
+      "groesse": 882758,
+      "sha256": "f06be9f8597d9247dc2629a2b123c8868e32bccffc1fd7a242563dd2e387690d",
+      "quellPruefsumme": "sha256:f06be9f8597d9247dc2629a2b123c8868e32bccffc1fd7a242563dd2e387690d"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S01_R16.mp4",
+      "groesse": 965630,
+      "sha256": "b73aa1d9b4103ca09c549e64be9686f98d82dc8285a39a59c97a920a8e493243",
+      "quellPruefsumme": "sha256:b73aa1d9b4103ca09c549e64be9686f98d82dc8285a39a59c97a920a8e493243"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S01_R17.mp4",
+      "groesse": 900076,
+      "sha256": "340d8b637c52ecb546b84490f4e304a35987cd01f03ab72ddc37f0cfebd17604",
+      "quellPruefsumme": "sha256:340d8b637c52ecb546b84490f4e304a35987cd01f03ab72ddc37f0cfebd17604"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S01_R18.mp4",
+      "groesse": 865994,
+      "sha256": "4760532304ce60d7ed5e69408866e310ed93db5b6812e893af0b62d3670ab475",
+      "quellPruefsumme": "sha256:4760532304ce60d7ed5e69408866e310ed93db5b6812e893af0b62d3670ab475"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S01_R19.mp4",
+      "groesse": 1034825,
+      "sha256": "8c51b59007814aaadd74dcb77d191a0174eb16b6da05de88c699089f39b3aec5",
+      "quellPruefsumme": "sha256:8c51b59007814aaadd74dcb77d191a0174eb16b6da05de88c699089f39b3aec5"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S01_R20.mp4",
+      "groesse": 904503,
+      "sha256": "1c0fe80123fe5ab0cc6c4629f70c923c20f1b1a3615c6051a3d2ed4b5dd5521e",
+      "quellPruefsumme": "sha256:1c0fe80123fe5ab0cc6c4629f70c923c20f1b1a3615c6051a3d2ed4b5dd5521e"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S01_R21.mp4",
+      "groesse": 1012159,
+      "sha256": "ffb26e58d25020d6a88090e9c73b784f882c5275c240070c2fe8d8fa02fe5300",
+      "quellPruefsumme": "sha256:ffb26e58d25020d6a88090e9c73b784f882c5275c240070c2fe8d8fa02fe5300"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S01_R22.mp4",
+      "groesse": 918696,
+      "sha256": "4d30300dc64fb6c12ebefb853109cd10c1177b15406711897a5fdbc64c133840",
+      "quellPruefsumme": "sha256:4d30300dc64fb6c12ebefb853109cd10c1177b15406711897a5fdbc64c133840"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S01_R23.mp4",
+      "groesse": 885188,
+      "sha256": "aed345cc36e5468fc27816a1d9944721f465f2bb5d9cc24ccbfbaa80dd991fc5",
+      "quellPruefsumme": "sha256:aed345cc36e5468fc27816a1d9944721f465f2bb5d9cc24ccbfbaa80dd991fc5"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S01_R24.mp4",
+      "groesse": 1013131,
+      "sha256": "c5836b0b1c1b7674ba87971521ebf06e554efc5175b0ac3d8864f9a67e19e662",
+      "quellPruefsumme": "sha256:c5836b0b1c1b7674ba87971521ebf06e554efc5175b0ac3d8864f9a67e19e662"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S02_R25.mp4",
+      "groesse": 541338,
+      "sha256": "fe52dc59ddf08bbc047747f33275d84d6866f6d77a9651cbc4f8ffbcb79878a9",
+      "quellPruefsumme": "sha256:fe52dc59ddf08bbc047747f33275d84d6866f6d77a9651cbc4f8ffbcb79878a9"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S02_R26.mp4",
+      "groesse": 534638,
+      "sha256": "cb548369f291b2567b81462f344000aa4c6b6443c8a32073597b95fb67723a3a",
+      "quellPruefsumme": "sha256:cb548369f291b2567b81462f344000aa4c6b6443c8a32073597b95fb67723a3a"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S02_R27.mp4",
+      "groesse": 568084,
+      "sha256": "a3c10f3592d09731280b9f00f1932ff1e6d65170e9c4fee92320170ff60ace9d",
+      "quellPruefsumme": "sha256:a3c10f3592d09731280b9f00f1932ff1e6d65170e9c4fee92320170ff60ace9d"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S02_R28.mp4",
+      "groesse": 565573,
+      "sha256": "94582cc8bf8b49fa47e013fc382ca81186acf030528dfd810236919c20403ba2",
+      "quellPruefsumme": "sha256:94582cc8bf8b49fa47e013fc382ca81186acf030528dfd810236919c20403ba2"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S02_R29.mp4",
+      "groesse": 572462,
+      "sha256": "32aa8a4bb62e8beaa538097a5aad593ae1619d030173437632b5b16fbb5c28cf",
+      "quellPruefsumme": "sha256:32aa8a4bb62e8beaa538097a5aad593ae1619d030173437632b5b16fbb5c28cf"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S02_R30.mp4",
+      "groesse": 558926,
+      "sha256": "eabde52da6e5bd473bd679f604befbf7fb6c0a1d5c3fb291cc90f6fc54da3fe4",
+      "quellPruefsumme": "sha256:eabde52da6e5bd473bd679f604befbf7fb6c0a1d5c3fb291cc90f6fc54da3fe4"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S02_R31.mp4",
+      "groesse": 539014,
+      "sha256": "b2ea98a9ca15401e709d632d2fba16137499c90b88e99c7363efba4addb513b1",
+      "quellPruefsumme": "sha256:b2ea98a9ca15401e709d632d2fba16137499c90b88e99c7363efba4addb513b1"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S02_R32.mp4",
+      "groesse": 486095,
+      "sha256": "4d7e1baa5bb8f7a63871323a098c556bdb005bcb4f20f514c979835dace71b25",
+      "quellPruefsumme": "sha256:4d7e1baa5bb8f7a63871323a098c556bdb005bcb4f20f514c979835dace71b25"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S02_R33.mp4",
+      "groesse": 560794,
+      "sha256": "35166b84ba2e30ab1d19570f301ddf52f1960eaba37a472681e813905a83fa7e",
+      "quellPruefsumme": "sha256:35166b84ba2e30ab1d19570f301ddf52f1960eaba37a472681e813905a83fa7e"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S02_R34.mp4",
+      "groesse": 580498,
+      "sha256": "e261715bc33d72e4cadb31ff87e5bf14fb31c5dc1e724b0f72e2030da2e5af4f",
+      "quellPruefsumme": "sha256:e261715bc33d72e4cadb31ff87e5bf14fb31c5dc1e724b0f72e2030da2e5af4f"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S02_R35.mp4",
+      "groesse": 642557,
+      "sha256": "6dde140dca0666771f4e6e6f3b6056c76028d132a2f8c207b3feb2cc73519b0c",
+      "quellPruefsumme": "sha256:6dde140dca0666771f4e6e6f3b6056c76028d132a2f8c207b3feb2cc73519b0c"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S03_R36.mp4",
+      "groesse": 571210,
+      "sha256": "3f06bfef1ff29520247c2b82bdd659912f1e3740cdd872c7968e4afe7d6ff0aa",
+      "quellPruefsumme": "sha256:3f06bfef1ff29520247c2b82bdd659912f1e3740cdd872c7968e4afe7d6ff0aa"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S03_R37.mp4",
+      "groesse": 613389,
+      "sha256": "ee280eb86030bb1a80074665986f77b3102a70bc21f4ff72557435e236fdb22e",
+      "quellPruefsumme": "sha256:ee280eb86030bb1a80074665986f77b3102a70bc21f4ff72557435e236fdb22e"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S03_R38.mp4",
+      "groesse": 601115,
+      "sha256": "e5a17a427bd6bfb179c8154b18dbf985650fc73179cb3b42b1c2f8cf08ab81a1",
+      "quellPruefsumme": "sha256:e5a17a427bd6bfb179c8154b18dbf985650fc73179cb3b42b1c2f8cf08ab81a1"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S03_R39.mp4",
+      "groesse": 433704,
+      "sha256": "976d1ad8ed2da812e4a1c92199cf56936ddae421ea955f913ccd96b65cf0db17",
+      "quellPruefsumme": "sha256:976d1ad8ed2da812e4a1c92199cf56936ddae421ea955f913ccd96b65cf0db17"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S03_R40.mp4",
+      "groesse": 575729,
+      "sha256": "8dfec5debe05cf65baf34b11b5cc23e5f572b2b17925623dea37c76aeb32ce17",
+      "quellPruefsumme": "sha256:8dfec5debe05cf65baf34b11b5cc23e5f572b2b17925623dea37c76aeb32ce17"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S03_R41.mp4",
+      "groesse": 606718,
+      "sha256": "e93e1aeec85c4d5942ce57d18681389aa3fcba16959907ac99c7f6ff52f33801",
+      "quellPruefsumme": "sha256:e93e1aeec85c4d5942ce57d18681389aa3fcba16959907ac99c7f6ff52f33801"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S03_R42.mp4",
+      "groesse": 411250,
+      "sha256": "5dffc2d3290d54e776c817e16b9ed79f162559f972ef3ba76bded8e3013debcd",
+      "quellPruefsumme": "sha256:5dffc2d3290d54e776c817e16b9ed79f162559f972ef3ba76bded8e3013debcd"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S03_R43.mp4",
+      "groesse": 404469,
+      "sha256": "e640150fae5269faf4641dc1e9263f6d1ef4d14a350e48846c597dea34ea3710",
+      "quellPruefsumme": "sha256:e640150fae5269faf4641dc1e9263f6d1ef4d14a350e48846c597dea34ea3710"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S04_R01.mp4",
+      "groesse": 558713,
+      "sha256": "a45c7186f109df4b79c35d051a9094fd0fd44237879a98b5f8681ab3d9732f8b",
+      "quellPruefsumme": "sha256:a45c7186f109df4b79c35d051a9094fd0fd44237879a98b5f8681ab3d9732f8b"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S04_R02.mp4",
+      "groesse": 581829,
+      "sha256": "a82946e4d4a868ae82c2230d1b8ca7cfb852ec509845b5eb65e892edbea4ab2b",
+      "quellPruefsumme": "sha256:a82946e4d4a868ae82c2230d1b8ca7cfb852ec509845b5eb65e892edbea4ab2b"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S04_R03.mp4",
+      "groesse": 565821,
+      "sha256": "2221ec40f552102026f7b1218abfd998f2e4b1cb8ee6f15d47a3e417e0b79c05",
+      "quellPruefsumme": "sha256:2221ec40f552102026f7b1218abfd998f2e4b1cb8ee6f15d47a3e417e0b79c05"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S04_R04.mp4",
+      "groesse": 609892,
+      "sha256": "673e0e3594c01a4c0897cc077384bace8e82ebf2cd4b246b2c3393ee51e669db",
+      "quellPruefsumme": "sha256:673e0e3594c01a4c0897cc077384bace8e82ebf2cd4b246b2c3393ee51e669db"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S04_R05.mp4",
+      "groesse": 576279,
+      "sha256": "59fca6cdc5e130aac4d521c13af3094fa98458c6fada0f73d3ea9db637a08539",
+      "quellPruefsumme": "sha256:59fca6cdc5e130aac4d521c13af3094fa98458c6fada0f73d3ea9db637a08539"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S04_R06.mp4",
+      "groesse": 630563,
+      "sha256": "a8a09dc99d86f60fcd068b751b7d8f8a5394663b8021c382dd24a072c0539935",
+      "quellPruefsumme": "sha256:a8a09dc99d86f60fcd068b751b7d8f8a5394663b8021c382dd24a072c0539935"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S04_R07.mp4",
+      "groesse": 577161,
+      "sha256": "3e442cedc94b1257c79b4db730136644ad6ea9d9786a4e3ba8e9f441ec2156d9",
+      "quellPruefsumme": "sha256:3e442cedc94b1257c79b4db730136644ad6ea9d9786a4e3ba8e9f441ec2156d9"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S04_R08.mp4",
+      "groesse": 646955,
+      "sha256": "1dca9ab23f99bffb0fb744977b17a5efc201cdb7b1a87a2ab1196b1cad16099b",
+      "quellPruefsumme": "sha256:1dca9ab23f99bffb0fb744977b17a5efc201cdb7b1a87a2ab1196b1cad16099b"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S04_R09.mp4",
+      "groesse": 587399,
+      "sha256": "67efee33239dbbaa492d469929a1fa983d16a558188fd1c3487de02bd4066015",
+      "quellPruefsumme": "sha256:67efee33239dbbaa492d469929a1fa983d16a558188fd1c3487de02bd4066015"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S04_R10.mp4",
+      "groesse": 593708,
+      "sha256": "0ea04f37a283dd1278996bdb52fefea66913448d2e2a83297e8b979d8aad3b3e",
+      "quellPruefsumme": "sha256:0ea04f37a283dd1278996bdb52fefea66913448d2e2a83297e8b979d8aad3b3e"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S05_R44.mp4",
+      "groesse": 547554,
+      "sha256": "7da951a09535756dd752a1daa888373db250111215d26a4e765c55ed66afc750",
+      "quellPruefsumme": "sha256:7da951a09535756dd752a1daa888373db250111215d26a4e765c55ed66afc750"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S05_R45.mp4",
+      "groesse": 527621,
+      "sha256": "cc0a98ec3759abeed8e35f1577dfabf75fa6df730cfa04ba2b6db818003cf67f",
+      "quellPruefsumme": "sha256:cc0a98ec3759abeed8e35f1577dfabf75fa6df730cfa04ba2b6db818003cf67f"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S05_R46.mp4",
+      "groesse": 584598,
+      "sha256": "ff83e25f0e138658bbfd527edf1a8401194bed559af72fa2bc1cff222761ab13",
+      "quellPruefsumme": "sha256:ff83e25f0e138658bbfd527edf1a8401194bed559af72fa2bc1cff222761ab13"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S05_R47.mp4",
+      "groesse": 520143,
+      "sha256": "25e0e71f5f76092c6ce486f10c93c367e1c32fc22a52c743ffe1fb5910e0a697",
+      "quellPruefsumme": "sha256:25e0e71f5f76092c6ce486f10c93c367e1c32fc22a52c743ffe1fb5910e0a697"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S05_R48.mp4",
+      "groesse": 559687,
+      "sha256": "1539142db9a4acdd9995a92643490cc68c6354614ff7d7d2f197ad8c11dffd38",
+      "quellPruefsumme": "sha256:1539142db9a4acdd9995a92643490cc68c6354614ff7d7d2f197ad8c11dffd38"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S05_R49.mp4",
+      "groesse": 502735,
+      "sha256": "a04df2ea15ddfe848810c70620a9ff063425b83532bdc2fb3f25c4564373d367",
+      "quellPruefsumme": "sha256:a04df2ea15ddfe848810c70620a9ff063425b83532bdc2fb3f25c4564373d367"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S05_R50.mp4",
+      "groesse": 458585,
+      "sha256": "0d16e17a41f40e21aef40f7fe0a3933153cb057232335bfe1fb11b38d585e0f3",
+      "quellPruefsumme": "sha256:0d16e17a41f40e21aef40f7fe0a3933153cb057232335bfe1fb11b38d585e0f3"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S05_R51.mp4",
+      "groesse": 587246,
+      "sha256": "44d8d2f2c8e3b1214521cfe5c10ffbb02b2b5289ee3845529e87f3688a9ebdc6",
+      "quellPruefsumme": "sha256:44d8d2f2c8e3b1214521cfe5c10ffbb02b2b5289ee3845529e87f3688a9ebdc6"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S05_R52.mp4",
+      "groesse": 581989,
+      "sha256": "12d4a60cf84ed3bce61187b2f1fabbe867f4301472afaa85301b474144de24fc",
+      "quellPruefsumme": "sha256:12d4a60cf84ed3bce61187b2f1fabbe867f4301472afaa85301b474144de24fc"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S05_R53.mp4",
+      "groesse": 588486,
+      "sha256": "75ca726e65e663fb8e07cc177da0711b9cb23888e59f2adb94d9eecd44cefc9a",
+      "quellPruefsumme": "sha256:75ca726e65e663fb8e07cc177da0711b9cb23888e59f2adb94d9eecd44cefc9a"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S06_R54.mp4",
+      "groesse": 612987,
+      "sha256": "c28d7db2f05512c6c92033ae480ba0622b61d3f325707aa083aaf8ad95ca1230",
+      "quellPruefsumme": "sha256:c28d7db2f05512c6c92033ae480ba0622b61d3f325707aa083aaf8ad95ca1230"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S06_R55.mp4",
+      "groesse": 600832,
+      "sha256": "a28e600c6c9a7de138580db845662dce9ef2da7ee3f7d1104104dde590d9a2a1",
+      "quellPruefsumme": "sha256:a28e600c6c9a7de138580db845662dce9ef2da7ee3f7d1104104dde590d9a2a1"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S06_R56.mp4",
+      "groesse": 583506,
+      "sha256": "7ffe26b4cba0a9f054d538514c1c8d3fd7ee830dd5b76f2ee47984019a5d00fd",
+      "quellPruefsumme": "sha256:7ffe26b4cba0a9f054d538514c1c8d3fd7ee830dd5b76f2ee47984019a5d00fd"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S06_R57.mp4",
+      "groesse": 653800,
+      "sha256": "364908f5fb84564315fc3aee4b3b54a0e2aadf9e86eacf8ec824e77db44e45e3",
+      "quellPruefsumme": "sha256:364908f5fb84564315fc3aee4b3b54a0e2aadf9e86eacf8ec824e77db44e45e3"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S06_R58.mp4",
+      "groesse": 583613,
+      "sha256": "24d9b7b86af16d4cf2e3d5cda421f0a720986cefa985f6cd593090fd757406a1",
+      "quellPruefsumme": "sha256:24d9b7b86af16d4cf2e3d5cda421f0a720986cefa985f6cd593090fd757406a1"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S06_R59.mp4",
+      "groesse": 602880,
+      "sha256": "074baeb48c4908d2e58e3b237b221b22c8526aa66500be22635ef4a508d4187f",
+      "quellPruefsumme": "sha256:074baeb48c4908d2e58e3b237b221b22c8526aa66500be22635ef4a508d4187f"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S06_R60.mp4",
+      "groesse": 643359,
+      "sha256": "949eed8ce92eace471f228cf87ef0ce57ab0d6fa5c447b70bc66f4db91e6918f",
+      "quellPruefsumme": "sha256:949eed8ce92eace471f228cf87ef0ce57ab0d6fa5c447b70bc66f4db91e6918f"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S06_R61.mp4",
+      "groesse": 592746,
+      "sha256": "f816b513bb816eac8078566937ce9e8f946211369b279d600da01f5b790d7c38",
+      "quellPruefsumme": "sha256:f816b513bb816eac8078566937ce9e8f946211369b279d600da01f5b790d7c38"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S06_R62.mp4",
+      "groesse": 536070,
+      "sha256": "aed9a6804aee857ddfb7a6ff09ba71fc4ee3d4c0c212e7a2f9b4a241c309b151",
+      "quellPruefsumme": "sha256:aed9a6804aee857ddfb7a6ff09ba71fc4ee3d4c0c212e7a2f9b4a241c309b151"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S06_R63.mp4",
+      "groesse": 644832,
+      "sha256": "c42a21f6a9d75328148643d00a3b9afb026bc98941adad643bba7c0665cfb3b3",
+      "quellPruefsumme": "sha256:c42a21f6a9d75328148643d00a3b9afb026bc98941adad643bba7c0665cfb3b3"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S07_R11.mp4",
+      "groesse": 735225,
+      "sha256": "2ccf15ef900487b602ddce320f9dbbaf0736fe081136f79244495e83e151b969",
+      "quellPruefsumme": "sha256:2ccf15ef900487b602ddce320f9dbbaf0736fe081136f79244495e83e151b969"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S07_R12.mp4",
+      "groesse": 760638,
+      "sha256": "0c230663252133567f3b9bfa657ffafa5964806e024f585ad26c639053241bc5",
+      "quellPruefsumme": "sha256:0c230663252133567f3b9bfa657ffafa5964806e024f585ad26c639053241bc5"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S07_R13.mp4",
+      "groesse": 761118,
+      "sha256": "64e0eceb0c88bb0962629ae327895672d786ec268a9e77f25318dad35309c292",
+      "quellPruefsumme": "sha256:64e0eceb0c88bb0962629ae327895672d786ec268a9e77f25318dad35309c292"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S07_R14.mp4",
+      "groesse": 818409,
+      "sha256": "5cc4e850cba7837c80633f3583941321401a573188fb0b6e62265baa43fbcfd8",
+      "quellPruefsumme": "sha256:5cc4e850cba7837c80633f3583941321401a573188fb0b6e62265baa43fbcfd8"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S07_R15.mp4",
+      "groesse": 705051,
+      "sha256": "2f7a6cb8a38a6fac591f5a93ee042abe3992482d95133f5a57e3249744481620",
+      "quellPruefsumme": "sha256:2f7a6cb8a38a6fac591f5a93ee042abe3992482d95133f5a57e3249744481620"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S07_R16.mp4",
+      "groesse": 755129,
+      "sha256": "11abcc7c56eff7efd459c17fa47ebc6e5348bef197c2358f17168164b4c40589",
+      "quellPruefsumme": "sha256:11abcc7c56eff7efd459c17fa47ebc6e5348bef197c2358f17168164b4c40589"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S07_R17.mp4",
+      "groesse": 748252,
+      "sha256": "ba0bf79b7bd1361b94fc3933566adad5cafef4fc456fbc48ab820c540e1a3514",
+      "quellPruefsumme": "sha256:ba0bf79b7bd1361b94fc3933566adad5cafef4fc456fbc48ab820c540e1a3514"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S07_R18.mp4",
+      "groesse": 759757,
+      "sha256": "c6f14299349b6e463c28f84a74a8a06b6db2df255b34f2f9d3e69d2b8777d775",
+      "quellPruefsumme": "sha256:c6f14299349b6e463c28f84a74a8a06b6db2df255b34f2f9d3e69d2b8777d775"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S07_R19.mp4",
+      "groesse": 733687,
+      "sha256": "051e00e93db467d606c952f696d57100eda51fdfa6e876693dbdba9dd5d99826",
+      "quellPruefsumme": "sha256:051e00e93db467d606c952f696d57100eda51fdfa6e876693dbdba9dd5d99826"
+    },
+    {
+      "pfad": "Gerakan Benar/GB_S07_R20.mp4",
+      "groesse": 727395,
+      "sha256": "0154e07f5ca5516157414391eb973378fcdcb76a9516b854bfcb1fe7b2709aa0",
+      "quellPruefsumme": "sha256:0154e07f5ca5516157414391eb973378fcdcb76a9516b854bfcb1fe7b2709aa0"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S01_R01.mp4",
+      "groesse": 691219,
+      "sha256": "d6de1c5e619b0f3f77438a576788c528173d06b1d4eb64013d1bfde82a356bd0",
+      "quellPruefsumme": "sha256:d6de1c5e619b0f3f77438a576788c528173d06b1d4eb64013d1bfde82a356bd0"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S01_R02.mp4",
+      "groesse": 680356,
+      "sha256": "0271e11079198880dec7e08f6f998976a2564afa27f76f90a9eb99bb122d946a",
+      "quellPruefsumme": "sha256:0271e11079198880dec7e08f6f998976a2564afa27f76f90a9eb99bb122d946a"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S01_R03.mp4",
+      "groesse": 764242,
+      "sha256": "87279358ef15d58e5fd3165b351d975c6be445509642da25ff91038831a01220",
+      "quellPruefsumme": "sha256:87279358ef15d58e5fd3165b351d975c6be445509642da25ff91038831a01220"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S01_R04.mp4",
+      "groesse": 712177,
+      "sha256": "f90989d6d8f0d0db0e03b5c237142136b89bddd205de62bb0583a117bf0105eb",
+      "quellPruefsumme": "sha256:f90989d6d8f0d0db0e03b5c237142136b89bddd205de62bb0583a117bf0105eb"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S01_R05.mp4",
+      "groesse": 819844,
+      "sha256": "56fb14869afb5ac1b60f431c765eb1288d5493b00073ac98f74b204c8666d92c",
+      "quellPruefsumme": "sha256:56fb14869afb5ac1b60f431c765eb1288d5493b00073ac98f74b204c8666d92c"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S01_R06.mp4",
+      "groesse": 691353,
+      "sha256": "ef591c1c45054b4f713aa3ecd0d98c147e8ddb287a23e39d833b374686f1cc61",
+      "quellPruefsumme": "sha256:ef591c1c45054b4f713aa3ecd0d98c147e8ddb287a23e39d833b374686f1cc61"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S01_R07.mp4",
+      "groesse": 954965,
+      "sha256": "023092f319bf880b65e6311f6598dda174281f9eced92d24e12b1f466f6df96b",
+      "quellPruefsumme": "sha256:023092f319bf880b65e6311f6598dda174281f9eced92d24e12b1f466f6df96b"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S01_R08.mp4",
+      "groesse": 705899,
+      "sha256": "8abd56308501bbe235e70427059deb685bf8845e245ad0a6bd5c242aaa6589dc",
+      "quellPruefsumme": "sha256:8abd56308501bbe235e70427059deb685bf8845e245ad0a6bd5c242aaa6589dc"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S01_R09.mp4",
+      "groesse": 615830,
+      "sha256": "ee93d59bc097570f208749b82347c8f15a17806342c74eca7ea1b6b594776aeb",
+      "quellPruefsumme": "sha256:ee93d59bc097570f208749b82347c8f15a17806342c74eca7ea1b6b594776aeb"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S01_R10.mp4",
+      "groesse": 760445,
+      "sha256": "edf57d6cb30f230dfff102e05b10a8c68d573a46b04c165cdcb28183c3b8a5dd",
+      "quellPruefsumme": "sha256:edf57d6cb30f230dfff102e05b10a8c68d573a46b04c165cdcb28183c3b8a5dd"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S03_R11.mp4",
+      "groesse": 749915,
+      "sha256": "0b3c31c39a78162d1d4d208b821b56b9fb5bb9fceeeaaeb69da93cec6be4a9c4",
+      "quellPruefsumme": "sha256:0b3c31c39a78162d1d4d208b821b56b9fb5bb9fceeeaaeb69da93cec6be4a9c4"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S03_R12.mp4",
+      "groesse": 440261,
+      "sha256": "1fe950a8d4b26de09139e51bbdf4bf172abec4e6effcc46e2b9f35ed3e49de84",
+      "quellPruefsumme": "sha256:1fe950a8d4b26de09139e51bbdf4bf172abec4e6effcc46e2b9f35ed3e49de84"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S03_R13.mp4",
+      "groesse": 769711,
+      "sha256": "857677d8d287deac6d971ea646ae9c4926c493c0b899bf38a6e71b25b89af41b",
+      "quellPruefsumme": "sha256:857677d8d287deac6d971ea646ae9c4926c493c0b899bf38a6e71b25b89af41b"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S03_R14.mp4",
+      "groesse": 462927,
+      "sha256": "e5eb24612b77255b842709d8fc4a8d474aab3d306c8bec8cb699cb5fbcbec832",
+      "quellPruefsumme": "sha256:e5eb24612b77255b842709d8fc4a8d474aab3d306c8bec8cb699cb5fbcbec832"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S04_R01.mp4",
+      "groesse": 700829,
+      "sha256": "1d501079a011ecbe1eeb88d6411271b30aecb8fbc35302ec9f54b7b6287279bf",
+      "quellPruefsumme": "sha256:1d501079a011ecbe1eeb88d6411271b30aecb8fbc35302ec9f54b7b6287279bf"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S04_R02.mp4",
+      "groesse": 720016,
+      "sha256": "b73475e500718aee09ed00ed9817f031c705922978ed4afa236505afef17f945",
+      "quellPruefsumme": "sha256:b73475e500718aee09ed00ed9817f031c705922978ed4afa236505afef17f945"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S04_R03.mp4",
+      "groesse": 669256,
+      "sha256": "a6a5f548b57648cd7f380fb7070d2ab9fc6c61d5d44495e489a1395ad6d53ad9",
+      "quellPruefsumme": "sha256:a6a5f548b57648cd7f380fb7070d2ab9fc6c61d5d44495e489a1395ad6d53ad9"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S04_R04.mp4",
+      "groesse": 726363,
+      "sha256": "4386bb7038d14dbf4bc8027f871b493a910003c269477006c355e69a54181667",
+      "quellPruefsumme": "sha256:4386bb7038d14dbf4bc8027f871b493a910003c269477006c355e69a54181667"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S04_R05.mp4",
+      "groesse": 638568,
+      "sha256": "9a36697fe0c57636a094b8df5d4435ab093500bc93cc4600ee7b963c14332a60",
+      "quellPruefsumme": "sha256:9a36697fe0c57636a094b8df5d4435ab093500bc93cc4600ee7b963c14332a60"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S04_R06.mp4",
+      "groesse": 730085,
+      "sha256": "09bbc808c85c189e9e2c325202e88bbdfda37edd32711f5f16c643b19eccbc3b",
+      "quellPruefsumme": "sha256:09bbc808c85c189e9e2c325202e88bbdfda37edd32711f5f16c643b19eccbc3b"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S04_R07.mp4",
+      "groesse": 588341,
+      "sha256": "a6ad7e4d2c34f2c1003d9b6cdcf77dcc344dfc11b76d4f201da26bbbd8d03dac",
+      "quellPruefsumme": "sha256:a6ad7e4d2c34f2c1003d9b6cdcf77dcc344dfc11b76d4f201da26bbbd8d03dac"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S04_R08.mp4",
+      "groesse": 660409,
+      "sha256": "5793bf6c60f05efa9dec904a272f241c5cf5b348c87123bcb0df5f9bafec681c",
+      "quellPruefsumme": "sha256:5793bf6c60f05efa9dec904a272f241c5cf5b348c87123bcb0df5f9bafec681c"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S04_R09.mp4",
+      "groesse": 600597,
+      "sha256": "0f502871dcae71bd45f95d87c85ca03140760d0da1114317d02449a11f3114d4",
+      "quellPruefsumme": "sha256:0f502871dcae71bd45f95d87c85ca03140760d0da1114317d02449a11f3114d4"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S04_R10.mp4",
+      "groesse": 584155,
+      "sha256": "aa46ce2773be5394df2d3329e0c76ed26773aab3da22e41445d16e26c8da81ec",
+      "quellPruefsumme": "sha256:aa46ce2773be5394df2d3329e0c76ed26773aab3da22e41445d16e26c8da81ec"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S05_R15.mp4",
+      "groesse": 577772,
+      "sha256": "3d134d7269ba9b0f8c0bce67acb47786943ac42c6bd12c50cecf868a82510dea",
+      "quellPruefsumme": "sha256:3d134d7269ba9b0f8c0bce67acb47786943ac42c6bd12c50cecf868a82510dea"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S05_R16.mp4",
+      "groesse": 571122,
+      "sha256": "fc954eddeff0c1f207d44a37e16723919d50c336c3fef503b0edb0347417387a",
+      "quellPruefsumme": "sha256:fc954eddeff0c1f207d44a37e16723919d50c336c3fef503b0edb0347417387a"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S05_R17.mp4",
+      "groesse": 513887,
+      "sha256": "a9fbc5f180b9fa324dff90f26a388f2d7338dbd9f55d1bfef8b5f0fdc90759a9",
+      "quellPruefsumme": "sha256:a9fbc5f180b9fa324dff90f26a388f2d7338dbd9f55d1bfef8b5f0fdc90759a9"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S05_R18.mp4",
+      "groesse": 514841,
+      "sha256": "844ec5a50589ff99dbbb0bd56fab6d8381324e597424f25bbef1614d8f9fc959",
+      "quellPruefsumme": "sha256:844ec5a50589ff99dbbb0bd56fab6d8381324e597424f25bbef1614d8f9fc959"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S05_R19.mp4",
+      "groesse": 560032,
+      "sha256": "591a813d6aedf302963ddd07a1a7937994109e6f6b7454665df0bf30c06535a1",
+      "quellPruefsumme": "sha256:591a813d6aedf302963ddd07a1a7937994109e6f6b7454665df0bf30c06535a1"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S05_R20.mp4",
+      "groesse": 605641,
+      "sha256": "08ffa24afec24a1c672123eeb119b8edbbad39213feaf6b9bfb48508fd2fd4c9",
+      "quellPruefsumme": "sha256:08ffa24afec24a1c672123eeb119b8edbbad39213feaf6b9bfb48508fd2fd4c9"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S05_R21.mp4",
+      "groesse": 509519,
+      "sha256": "752b3de6dc95810455307ea6ef8adfcdea51bfbc1dfc8ca408aed44d225e8e6d",
+      "quellPruefsumme": "sha256:752b3de6dc95810455307ea6ef8adfcdea51bfbc1dfc8ca408aed44d225e8e6d"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S05_R22.mp4",
+      "groesse": 488543,
+      "sha256": "f6cdd568fe90322cfc9b998eeb4fadc14c1f50d2471f73459f4fe9f04d50168f",
+      "quellPruefsumme": "sha256:f6cdd568fe90322cfc9b998eeb4fadc14c1f50d2471f73459f4fe9f04d50168f"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S05_R23.mp4",
+      "groesse": 540366,
+      "sha256": "6d7fbf54fc9357c3eeceaa334a38aba2e28a6262c21cb4dddf2c7fc1ff1f56f6",
+      "quellPruefsumme": "sha256:6d7fbf54fc9357c3eeceaa334a38aba2e28a6262c21cb4dddf2c7fc1ff1f56f6"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S05_R24.mp4",
+      "groesse": 543265,
+      "sha256": "7e5fc12bc1879eac401824db3afd5f2096cfa12bc248df1bbe4a2612a7acaf85",
+      "quellPruefsumme": "sha256:7e5fc12bc1879eac401824db3afd5f2096cfa12bc248df1bbe4a2612a7acaf85"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S06_R25.mp4",
+      "groesse": 701859,
+      "sha256": "2626f3a5837acfcb83abc9a24e71d6c74634abb33b16ac01e4048cfd1696eccc",
+      "quellPruefsumme": "sha256:2626f3a5837acfcb83abc9a24e71d6c74634abb33b16ac01e4048cfd1696eccc"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S06_R26.mp4",
+      "groesse": 672585,
+      "sha256": "0b7dc1a2e5c11592413b64548d8a4455b878a52c1a2d2a522efc1da87fd1a4cf",
+      "quellPruefsumme": "sha256:0b7dc1a2e5c11592413b64548d8a4455b878a52c1a2d2a522efc1da87fd1a4cf"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S06_R27.mp4",
+      "groesse": 656738,
+      "sha256": "404b08a91fbf33b66d7f28b07fafd41f851dab05512418b88a3f1c36db1a7bef",
+      "quellPruefsumme": "sha256:404b08a91fbf33b66d7f28b07fafd41f851dab05512418b88a3f1c36db1a7bef"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S06_R28.mp4",
+      "groesse": 667707,
+      "sha256": "893276982ff51daeb24c7f29f7a3c2d5f7c44383d812a62d54e6d8ab924fd09b",
+      "quellPruefsumme": "sha256:893276982ff51daeb24c7f29f7a3c2d5f7c44383d812a62d54e6d8ab924fd09b"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S06_R29.mp4",
+      "groesse": 705837,
+      "sha256": "1a3d744cf9a218bd13fb57a5d5b29452087d9d015d0852fe00a55158783add63",
+      "quellPruefsumme": "sha256:1a3d744cf9a218bd13fb57a5d5b29452087d9d015d0852fe00a55158783add63"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S06_R30.mp4",
+      "groesse": 678069,
+      "sha256": "67b900c9f3318c7386f767f654c209af828e9cf2c33dec352467b7272a33da7d",
+      "quellPruefsumme": "sha256:67b900c9f3318c7386f767f654c209af828e9cf2c33dec352467b7272a33da7d"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S06_R31.mp4",
+      "groesse": 660337,
+      "sha256": "b6ec1ff9ad3a6680870e541092a8587c75a725b0a1db17d7774ffc9d5621359d",
+      "quellPruefsumme": "sha256:b6ec1ff9ad3a6680870e541092a8587c75a725b0a1db17d7774ffc9d5621359d"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S06_R32.mp4",
+      "groesse": 699708,
+      "sha256": "e26926692d50dab10415effaf086c1e7c0c59b0a6d6f0c120d3ac7e5fe74109a",
+      "quellPruefsumme": "sha256:e26926692d50dab10415effaf086c1e7c0c59b0a6d6f0c120d3ac7e5fe74109a"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S06_R33.mp4",
+      "groesse": 712712,
+      "sha256": "4eb0171af983247e5728dfebe99460e4356f61d9bc6a3831d042d3046353166f",
+      "quellPruefsumme": "sha256:4eb0171af983247e5728dfebe99460e4356f61d9bc6a3831d042d3046353166f"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S06_R34.mp4",
+      "groesse": 675574,
+      "sha256": "3e71c9cd1f86b18325e441c1f25024c74e7776d32c9555f68b2c2f14f5c21348",
+      "quellPruefsumme": "sha256:3e71c9cd1f86b18325e441c1f25024c74e7776d32c9555f68b2c2f14f5c21348"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S07_R11.mp4",
+      "groesse": 867288,
+      "sha256": "47147c6759406c92fc0225472b153cfc288ec62bfc0965298a98508b69740f85",
+      "quellPruefsumme": "sha256:47147c6759406c92fc0225472b153cfc288ec62bfc0965298a98508b69740f85"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S07_R12.mp4",
+      "groesse": 730868,
+      "sha256": "26c69c1ea8fb63a6184c18764258ef51bf3a520bd8baadb8a9ac11c9cc9da354",
+      "quellPruefsumme": "sha256:26c69c1ea8fb63a6184c18764258ef51bf3a520bd8baadb8a9ac11c9cc9da354"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S07_R13.mp4",
+      "groesse": 909511,
+      "sha256": "ec272308882d16254f92afe89bc1db28bb3ec188ede1220cafe37b9f3bf785c2",
+      "quellPruefsumme": "sha256:ec272308882d16254f92afe89bc1db28bb3ec188ede1220cafe37b9f3bf785c2"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S07_R14.mp4",
+      "groesse": 979958,
+      "sha256": "c0904b41f0db608ecb0ccf376d07944fd2461c17b4f5954b784f859b4ddfe8a1",
+      "quellPruefsumme": "sha256:c0904b41f0db608ecb0ccf376d07944fd2461c17b4f5954b784f859b4ddfe8a1"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S07_R15.mp4",
+      "groesse": 829103,
+      "sha256": "e19f04d2ab80a5f89f928c8749da17276f89382a6e4ef0c0ea1a15365ae120e5",
+      "quellPruefsumme": "sha256:e19f04d2ab80a5f89f928c8749da17276f89382a6e4ef0c0ea1a15365ae120e5"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S07_R16.mp4",
+      "groesse": 872376,
+      "sha256": "a86d8495787860d55bec789dbb03302486f607b741d54b954a99fd3258b8913e",
+      "quellPruefsumme": "sha256:a86d8495787860d55bec789dbb03302486f607b741d54b954a99fd3258b8913e"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S07_R17.mp4",
+      "groesse": 924739,
+      "sha256": "00e464101df17788d120c0faffcbd436a928b47e619727e561e30218bf234c45",
+      "quellPruefsumme": "sha256:00e464101df17788d120c0faffcbd436a928b47e619727e561e30218bf234c45"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S07_R18.mp4",
+      "groesse": 855399,
+      "sha256": "79cb344a2c5ec30b0016add2200ca6236991bca1080695921830c7e04cdd1ac6",
+      "quellPruefsumme": "sha256:79cb344a2c5ec30b0016add2200ca6236991bca1080695921830c7e04cdd1ac6"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S07_R19.mp4",
+      "groesse": 903985,
+      "sha256": "89a4dd4f19da305147dc826e8e763bdd8dc1f91f774e2f6373c73a4f5c47a06a",
+      "quellPruefsumme": "sha256:89a4dd4f19da305147dc826e8e763bdd8dc1f91f774e2f6373c73a4f5c47a06a"
+    },
+    {
+      "pfad": "Lutut Lebih Jari Kaki/LLK_S07_R20.mp4",
+      "groesse": 947717,
+      "sha256": "fea01b7987319935d970159a5a31ef61ba6c6140ea68377bac2f693127fd3821",
+      "quellPruefsumme": "sha256:fea01b7987319935d970159a5a31ef61ba6c6140ea68377bac2f693127fd3821"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S01_R01.mp4",
+      "groesse": 674262,
+      "sha256": "6828b5542b936345297ed84db8fe9178d0f3a048a04f0833d040ac4e0ac301c1",
+      "quellPruefsumme": "sha256:6828b5542b936345297ed84db8fe9178d0f3a048a04f0833d040ac4e0ac301c1"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S01_R02.mp4",
+      "groesse": 591482,
+      "sha256": "34dfd2cd904f696e431e0105e20d3247143b89484ba5fd79f60bbb02bdd88607",
+      "quellPruefsumme": "sha256:34dfd2cd904f696e431e0105e20d3247143b89484ba5fd79f60bbb02bdd88607"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S01_R03.mp4",
+      "groesse": 824877,
+      "sha256": "072185dad448e0ba3b066b463ef571f2fc1407ccba4dfa64b8649478a31dce8a",
+      "quellPruefsumme": "sha256:072185dad448e0ba3b066b463ef571f2fc1407ccba4dfa64b8649478a31dce8a"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S01_R04.mp4",
+      "groesse": 852916,
+      "sha256": "bc8241d923e6e082b202bfb38b40d2b447b87e0fc70433d33b1786165ed9b0f1",
+      "quellPruefsumme": "sha256:bc8241d923e6e082b202bfb38b40d2b447b87e0fc70433d33b1786165ed9b0f1"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S01_R05.mp4",
+      "groesse": 833847,
+      "sha256": "fc6d0949dda597ab80f9b64f5e00e4038898744a1526fe5b23b1969e83da5ade",
+      "quellPruefsumme": "sha256:fc6d0949dda597ab80f9b64f5e00e4038898744a1526fe5b23b1969e83da5ade"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S01_R06.mp4",
+      "groesse": 869353,
+      "sha256": "e2180a562ab86dde91e5afe219cbc529339ca65dc0a7fa7d176ae925611c6f35",
+      "quellPruefsumme": "sha256:e2180a562ab86dde91e5afe219cbc529339ca65dc0a7fa7d176ae925611c6f35"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S01_R07.mp4",
+      "groesse": 667038,
+      "sha256": "d08e803888a6555c01a3afa94864ba995bcabb4141cbabf9b34c8d9f0f95a974",
+      "quellPruefsumme": "sha256:d08e803888a6555c01a3afa94864ba995bcabb4141cbabf9b34c8d9f0f95a974"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S01_R08.mp4",
+      "groesse": 554812,
+      "sha256": "271d05b8a8ae289ce54053daf6599b55fb5ecf2b6df042e8406526bcb82d7aad",
+      "quellPruefsumme": "sha256:271d05b8a8ae289ce54053daf6599b55fb5ecf2b6df042e8406526bcb82d7aad"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S01_R09.mp4",
+      "groesse": 605077,
+      "sha256": "a91aef2f08973b8274e9843382dd8d090850dc105b6a5151859eab1c8fbf6784",
+      "quellPruefsumme": "sha256:a91aef2f08973b8274e9843382dd8d090850dc105b6a5151859eab1c8fbf6784"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S01_R10.mp4",
+      "groesse": 829870,
+      "sha256": "8623f548646a12cc3b1448ff3ecd192f3bfa294babb78748225dd21d10c7203a",
+      "quellPruefsumme": "sha256:8623f548646a12cc3b1448ff3ecd192f3bfa294babb78748225dd21d10c7203a"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S03_R11.mp4",
+      "groesse": 527123,
+      "sha256": "06e9aef46c600d81d356ed9835a27cc5fe80c0991fb14195349dcaa791bd4a6c",
+      "quellPruefsumme": "sha256:06e9aef46c600d81d356ed9835a27cc5fe80c0991fb14195349dcaa791bd4a6c"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S03_R12.mp4",
+      "groesse": 666497,
+      "sha256": "04196317d47f4fd20986541e7f65ab0169b2b45c0414032132cc5ec2b7cb5daa",
+      "quellPruefsumme": "sha256:04196317d47f4fd20986541e7f65ab0169b2b45c0414032132cc5ec2b7cb5daa"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S03_R13.mp4",
+      "groesse": 571476,
+      "sha256": "b2f20a3cb166552c77abb4b487dec2435221de2071d294396525f42abbcf10b0",
+      "quellPruefsumme": "sha256:b2f20a3cb166552c77abb4b487dec2435221de2071d294396525f42abbcf10b0"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S03_R14.mp4",
+      "groesse": 682236,
+      "sha256": "21db30ca2877ef106cbe20b9d6a3db757238940c1eecdfdf809228bcb5ad9dd2",
+      "quellPruefsumme": "sha256:21db30ca2877ef106cbe20b9d6a3db757238940c1eecdfdf809228bcb5ad9dd2"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S04_R01.mp4",
+      "groesse": 995413,
+      "sha256": "75549d20af2db7ef4ee56df41c8c33a27734516fc8dfd6c76cfdfd521653a936",
+      "quellPruefsumme": "sha256:75549d20af2db7ef4ee56df41c8c33a27734516fc8dfd6c76cfdfd521653a936"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S04_R02.mp4",
+      "groesse": 847255,
+      "sha256": "d065e69b0e354db62b660f255fd6b8af3afc8ca4dd5b24ebcbd0eed7afc50ec5",
+      "quellPruefsumme": "sha256:d065e69b0e354db62b660f255fd6b8af3afc8ca4dd5b24ebcbd0eed7afc50ec5"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S04_R03.mp4",
+      "groesse": 912762,
+      "sha256": "a62bd6734ab21299e156008b5b1753ae821ddcb4f5d927c28fa02af655ab7531",
+      "quellPruefsumme": "sha256:a62bd6734ab21299e156008b5b1753ae821ddcb4f5d927c28fa02af655ab7531"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S04_R04.mp4",
+      "groesse": 630072,
+      "sha256": "355d94b1f5b84f26f8dfbda473641bce59bbb51f4d62ebda5e1f2cb90aeaaba0",
+      "quellPruefsumme": "sha256:355d94b1f5b84f26f8dfbda473641bce59bbb51f4d62ebda5e1f2cb90aeaaba0"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S04_R05.mp4",
+      "groesse": 771760,
+      "sha256": "126a113ff0b03bc9e98eb25cabc07628047d636f953985015036b998f8b219bd",
+      "quellPruefsumme": "sha256:126a113ff0b03bc9e98eb25cabc07628047d636f953985015036b998f8b219bd"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S04_R06.mp4",
+      "groesse": 774392,
+      "sha256": "2d097bf09fa0b874fa270156f76695e2dfb831b88d53c5e9dae348f6fa949536",
+      "quellPruefsumme": "sha256:2d097bf09fa0b874fa270156f76695e2dfb831b88d53c5e9dae348f6fa949536"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S04_R07.mp4",
+      "groesse": 856617,
+      "sha256": "058bb3af08e1764daab61d321c034e610cdab2b6feeff05e621aeea101165dea",
+      "quellPruefsumme": "sha256:058bb3af08e1764daab61d321c034e610cdab2b6feeff05e621aeea101165dea"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S04_R08.mp4",
+      "groesse": 860489,
+      "sha256": "eac7cff303d0ee4300157617ddb6c28ce9e317121a06a613151978a5b6b5bc49",
+      "quellPruefsumme": "sha256:eac7cff303d0ee4300157617ddb6c28ce9e317121a06a613151978a5b6b5bc49"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S04_R09.mp4",
+      "groesse": 882202,
+      "sha256": "88c0eaea90ab65d62c817695ec4f8e818b1a7bb4b64710f0b6c7fcf57ed0bab3",
+      "quellPruefsumme": "sha256:88c0eaea90ab65d62c817695ec4f8e818b1a7bb4b64710f0b6c7fcf57ed0bab3"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S04_R10.mp4",
+      "groesse": 914302,
+      "sha256": "2625f1acfcb8105cd074b38e87569bb3e35a526d514f465fd9fa2d014d845467",
+      "quellPruefsumme": "sha256:2625f1acfcb8105cd074b38e87569bb3e35a526d514f465fd9fa2d014d845467"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S05_R15.mp4",
+      "groesse": 641105,
+      "sha256": "baebf494ff56eeef0d20b3e766016bc146a2ebad91c3c08bb6b77613eaf362a5",
+      "quellPruefsumme": "sha256:baebf494ff56eeef0d20b3e766016bc146a2ebad91c3c08bb6b77613eaf362a5"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S05_R16.mp4",
+      "groesse": 563640,
+      "sha256": "d143d43a1404d1228f08024bc62c3cb8c6795716e4309d7aef9c47285fd78732",
+      "quellPruefsumme": "sha256:d143d43a1404d1228f08024bc62c3cb8c6795716e4309d7aef9c47285fd78732"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S05_R17.mp4",
+      "groesse": 614275,
+      "sha256": "39b5abf2d4cd078653882a80e31f4b3fb01f625497d4e63f07954f3b945f5840",
+      "quellPruefsumme": "sha256:39b5abf2d4cd078653882a80e31f4b3fb01f625497d4e63f07954f3b945f5840"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S05_R18.mp4",
+      "groesse": 572139,
+      "sha256": "ac1b09b272452edb1f8cc6b66c33d6cb9354781f68d15b8b8ace910024a34950",
+      "quellPruefsumme": "sha256:ac1b09b272452edb1f8cc6b66c33d6cb9354781f68d15b8b8ace910024a34950"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S05_R19.mp4",
+      "groesse": 518526,
+      "sha256": "92d2cb9eee5ae9b4b6b1f3992df57646b04a46fdfd0f9b8947f9201ba8206519",
+      "quellPruefsumme": "sha256:92d2cb9eee5ae9b4b6b1f3992df57646b04a46fdfd0f9b8947f9201ba8206519"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S05_R20.mp4",
+      "groesse": 634668,
+      "sha256": "70a8fb4381db788ee54bbb84dde040140ad0185d722b2c1521f3c6a48b5d08cd",
+      "quellPruefsumme": "sha256:70a8fb4381db788ee54bbb84dde040140ad0185d722b2c1521f3c6a48b5d08cd"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S05_R21.mp4",
+      "groesse": 534285,
+      "sha256": "af2d759ec7b77cab9fa416bf2d8c38e28eb7cc677e166a1205acca64778f331f",
+      "quellPruefsumme": "sha256:af2d759ec7b77cab9fa416bf2d8c38e28eb7cc677e166a1205acca64778f331f"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S05_R22.mp4",
+      "groesse": 590949,
+      "sha256": "1c3741983ab5d9b779a3061442d5f108c6e49ef5e73c7daa76a6a38b90799558",
+      "quellPruefsumme": "sha256:1c3741983ab5d9b779a3061442d5f108c6e49ef5e73c7daa76a6a38b90799558"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S05_R23.mp4",
+      "groesse": 572663,
+      "sha256": "76b025ffe2a511683a5310a0671b08d086c9246a46f04cad8e7795483bd7e23d",
+      "quellPruefsumme": "sha256:76b025ffe2a511683a5310a0671b08d086c9246a46f04cad8e7795483bd7e23d"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S05_R24.mp4",
+      "groesse": 603321,
+      "sha256": "4187848f6150c3a39577fffd80642095f4c0dc0048019f8c51d224999f22ee50",
+      "quellPruefsumme": "sha256:4187848f6150c3a39577fffd80642095f4c0dc0048019f8c51d224999f22ee50"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S06_R25.mp4",
+      "groesse": 715431,
+      "sha256": "9e362d3b817603bfc61ff48be0eec11724e2c7787c42a199bb772312d707a3b1",
+      "quellPruefsumme": "sha256:9e362d3b817603bfc61ff48be0eec11724e2c7787c42a199bb772312d707a3b1"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S06_R26.mp4",
+      "groesse": 708504,
+      "sha256": "2f217b22fd3bdb6910cd4b7fc2f63a0205cbf875c615f4bca4f1735b309d9c96",
+      "quellPruefsumme": "sha256:2f217b22fd3bdb6910cd4b7fc2f63a0205cbf875c615f4bca4f1735b309d9c96"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S06_R27.mp4",
+      "groesse": 707897,
+      "sha256": "b132053a465613c6107c97f5b8516b1819e2cb349a37e629b58d2ceb22137e83",
+      "quellPruefsumme": "sha256:b132053a465613c6107c97f5b8516b1819e2cb349a37e629b58d2ceb22137e83"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S06_R28.mp4",
+      "groesse": 749414,
+      "sha256": "a004f518bcb1ce0a4976100330fa5bdc006d80c22b472dca71be1cf775e5c72d",
+      "quellPruefsumme": "sha256:a004f518bcb1ce0a4976100330fa5bdc006d80c22b472dca71be1cf775e5c72d"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S06_R29.mp4",
+      "groesse": 730753,
+      "sha256": "dc8aad6d7f613776366eeba2940b426022dda367d96105ea39a6f79b67e0d845",
+      "quellPruefsumme": "sha256:dc8aad6d7f613776366eeba2940b426022dda367d96105ea39a6f79b67e0d845"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S06_R30.mp4",
+      "groesse": 717782,
+      "sha256": "39aeec7761a9f364586adac019aea5baaecaca9dbdb50115af33901867f0a101",
+      "quellPruefsumme": "sha256:39aeec7761a9f364586adac019aea5baaecaca9dbdb50115af33901867f0a101"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S06_R31.mp4",
+      "groesse": 690951,
+      "sha256": "7d00449981c6ce716b8238f979b2456fdcead6f7175f617a6840f7f950243f2f",
+      "quellPruefsumme": "sha256:7d00449981c6ce716b8238f979b2456fdcead6f7175f617a6840f7f950243f2f"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S06_R32.mp4",
+      "groesse": 753403,
+      "sha256": "6ab81a3a401fcc4748242af5404d47ed008596278c6728f27f0325d321e4c265",
+      "quellPruefsumme": "sha256:6ab81a3a401fcc4748242af5404d47ed008596278c6728f27f0325d321e4c265"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S06_R33.mp4",
+      "groesse": 761402,
+      "sha256": "f45213938622a79f4c8d3abfa33a3a75f5410db678ff45798011a7573af8da1e",
+      "quellPruefsumme": "sha256:f45213938622a79f4c8d3abfa33a3a75f5410db678ff45798011a7573af8da1e"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S06_R34.mp4",
+      "groesse": 718990,
+      "sha256": "9a7938cb9d8cb4b0873a0cd22429cae7bfe50455d77139fa4058b099f5417cb6",
+      "quellPruefsumme": "sha256:9a7938cb9d8cb4b0873a0cd22429cae7bfe50455d77139fa4058b099f5417cb6"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S07_R11.mp4",
+      "groesse": 708051,
+      "sha256": "91fee4a7cc09e13390c738552ee5196262a12292eec182ba05952d6d4302c16b",
+      "quellPruefsumme": "sha256:91fee4a7cc09e13390c738552ee5196262a12292eec182ba05952d6d4302c16b"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S07_R12.mp4",
+      "groesse": 707944,
+      "sha256": "e77e69f8adf3bd11ff2cd5ac129b3bdbbf1f5a3dd5498206ee3c832c0eeb55c4",
+      "quellPruefsumme": "sha256:e77e69f8adf3bd11ff2cd5ac129b3bdbbf1f5a3dd5498206ee3c832c0eeb55c4"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S07_R13.mp4",
+      "groesse": 725617,
+      "sha256": "7155f3ba3a922b78973fcb1b5113fb95cb8b17588c9b39a7e81eff2ef334f960",
+      "quellPruefsumme": "sha256:7155f3ba3a922b78973fcb1b5113fb95cb8b17588c9b39a7e81eff2ef334f960"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S07_R14.mp4",
+      "groesse": 748348,
+      "sha256": "f703b7f139ee606e7744a8dea7cb5571a1c687b81866ac78262f432d3b588e7d",
+      "quellPruefsumme": "sha256:f703b7f139ee606e7744a8dea7cb5571a1c687b81866ac78262f432d3b588e7d"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S07_R15.mp4",
+      "groesse": 831933,
+      "sha256": "32486af36e557a07ad6b325f6a3e216b4b8d575d2232ffa8bbc6a77cec00937c",
+      "quellPruefsumme": "sha256:32486af36e557a07ad6b325f6a3e216b4b8d575d2232ffa8bbc6a77cec00937c"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S07_R16.mp4",
+      "groesse": 679872,
+      "sha256": "50bc376d9420839bc032a72e8362a53971d423e97c3c844eebb726e8838aca83",
+      "quellPruefsumme": "sha256:50bc376d9420839bc032a72e8362a53971d423e97c3c844eebb726e8838aca83"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S07_R17.mp4",
+      "groesse": 773809,
+      "sha256": "4ac3932e69f2870b31cbc579f5ec85fc0b3ee5cc269a490506513a9b7e05377f",
+      "quellPruefsumme": "sha256:4ac3932e69f2870b31cbc579f5ec85fc0b3ee5cc269a490506513a9b7e05377f"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S07_R18.mp4",
+      "groesse": 721208,
+      "sha256": "19f936b52d3a39a77539ea50f0ba62691a2ecace9b298fda62063a4ed1bdfb10",
+      "quellPruefsumme": "sha256:19f936b52d3a39a77539ea50f0ba62691a2ecace9b298fda62063a4ed1bdfb10"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S07_R19.mp4",
+      "groesse": 798620,
+      "sha256": "5b8fb22d685ba13c27d2eb62557adfe6e78e24b0255afac942bbaf0cc96ad242",
+      "quellPruefsumme": "sha256:5b8fb22d685ba13c27d2eb62557adfe6e78e24b0255afac942bbaf0cc96ad242"
+    },
+    {
+      "pfad": "Punggung Bungkuk/PB_S07_R20.mp4",
+      "groesse": 602425,
+      "sha256": "ee118b8346271f80b5725f36653a83fc5f56da7b2b8380d63b7d23bd2073854c",
+      "quellPruefsumme": "sha256:ee118b8346271f80b5725f36653a83fc5f56da7b2b8380d63b7d23bd2073854c"
+    }
+  ]
+}

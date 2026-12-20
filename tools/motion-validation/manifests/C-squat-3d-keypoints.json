@@ -1,0 +1,22 @@
+{
+  "schema": "kydon.datensatz-manifest.v1",
+  "kennung": "C-squat-3d-keypoints",
+  "doi": "10.5281/zenodo.24918574",
+  "version": 3,
+  "lizenz": "CC-BY-4.0",
+  "abgerufen": "2026-12-20T11:30:24.555Z",
+  "dateien": [
+    {
+      "pfad": "dataset.rar",
+      "groesse": 109914016,
+      "sha256": "41916b8cc523675e1d0503e3234a6accab968be6f6fdd0e058fdb6a3ea4f3dac",
+      "quellPruefsumme": "md5:cb1d6b75de6f0cc816b0ccfc10e53f8c"
+    },
+    {
+      "pfad": "README.txt",
+      "groesse": 779,
+      "sha256": "a11aa9bb6ea4891989614b2a582d3da864f66db287f368de04e78620419f2e75",
+      "quellPruefsumme": "md5:c0fdc64bd63eb8b651589f0ed59452e4"
+    }
+  ]
+}

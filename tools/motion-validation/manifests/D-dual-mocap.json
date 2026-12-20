@@ -1,0 +1,34 @@
+{
+  "schema": "kydon.datensatz-manifest.v1",
+  "kennung": "D-dual-mocap",
+  "doi": "10.5281/zenodo.18399031",
+  "version": 8,
+  "lizenz": "CC-BY-4.0",
+  "abgerufen": "2026-12-20T11:40:18.235Z",
+  "dateien": [
+    {
+      "pfad": "01_participant_metadata.zip",
+      "groesse": 10315,
+      "sha256": "45fb6dff951b2a16e12157ee6b906a09b1e58d5f9d6b96c383eb02c8cb4907a4",
+      "quellPruefsumme": "md5:394dda1748369c139bd9d2d5b86b8268"
+    },
+    {
+      "pfad": "02_marker_based_data.zip",
+      "groesse": 654188118,
+      "sha256": "cd352ee37e1547419909a69bdb9064c58a800d7efe70a241abe37637b39982d2",
+      "quellPruefsumme": "md5:b86d930761d3cd85105376559f6e1880"
+    },
+    {
+      "pfad": "03_markerless_data.zip",
+      "groesse": 485784173,
+      "sha256": "4ac19f935729dd0403d92fa4193818d4342248a86d9a9153405957a8dd370857",
+      "quellPruefsumme": "md5:cb3a5d235bf847196466adac8281e754"
+    },
+    {
+      "pfad": "04_ code_and_model_data.zip",
+      "groesse": 45392,
+      "sha256": "87be0c324eff6585c5465e9ff672c1a6155df2345a699dceac672b30d1dafcf4",
+      "quellPruefsumme": "md5:99d4e165a3805fcc71e3e745fc95b741"
+    }
+  ]
+}

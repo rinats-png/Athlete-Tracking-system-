@@ -1,0 +1,142 @@
+{
+  "schema": "kydon.datensatz-inventar.v1",
+  "kennung": "B-mydeadlift",
+  "erstellt": "2026-12-20T11:39:46.600Z",
+  "dateien": 192,
+  "bytes": 134474469,
+  "formate": {
+    ".csv": 1,
+    ".mp4": 191
+  },
+  "videos": {
+    "anzahl": 191,
+    "fehler": 0,
+    "aufloesung": {
+      "480x848": 24,
+      "464x832": 151,
+      "472x850": 10,
+      "472x848": 1,
+      "480x864": 5
+    },
+    "aufloesungGespeichert": {
+      "480x848": 21,
+      "464x832": 151,
+      "472x850": 10,
+      "472x848": 1,
+      "848x480 rot-90": 3,
+      "480x864": 5
+    },
+    "bildrate": {
+      "30": 150,
+      "30.064": 1,
+      "30.155": 2,
+      "30.082": 2,
+      "30.17": 1,
+      "30.101": 2,
+      "30.041": 1,
+      "30.168": 1,
+      "30.149": 1,
+      "30.032": 1,
+      "30.081": 1,
+      "30.093": 2,
+      "30.173": 1,
+      "30.198": 1,
+      "30.175": 1,
+      "30.046": 1,
+      "30.033": 1,
+      "30.022": 1,
+      "30.127": 1,
+      "30.045": 1,
+      "30.097": 1,
+      "30.139": 1,
+      "30.096": 1,
+      "30.135": 1,
+      "30.009": 1,
+      "30.214": 1,
+      "30.185": 1,
+      "30.143": 1,
+      "30.167": 1,
+      "30.133": 1,
+      "30.029": 1,
+      "30.067": 1,
+      "30.011": 1,
+      "30.145": 1,
+      "30.065": 1,
+      "30.137": 1,
+      "30.115": 1,
+      "30.191": 1
+    },
+    "vfrVerdacht": 0,
+    "codec": {
+      "h264": 191
+    },
+    "dauerSumme": 735.5,
+    "dauerMin": 2.16,
+    "dauerMax": 6.13,
+    "bilderSumme": 21838
+  },
+  "spezial": {
+    "videos": 191,
+    "personen": 7,
+    "jePerson": {
+      "S01": 44,
+      "S02": 11,
+      "S03": 16,
+      "S04": 30,
+      "S05": 30,
+      "S06": 30,
+      "S07": 30
+    },
+    "jeKlasse": {
+      "korrekt": 83,
+      "knie_ueber_zehen": 54,
+      "runder_ruecken": 54
+    },
+    "trennung": {
+      "regel": "offiziell nach Personen: Entwicklung S01,S02,S03,S05,S06; Test S04,S07",
+      "entwicklung": 131,
+      "test": 60,
+      "testJeKlasse": {
+        "korrekt": 20,
+        "knie_ueber_zehen": 20,
+        "runder_ruecken": 20
+      },
+      "splitSpalteWiderspruecheZurPersonenregel": 0
+    },
+    "wiederholungenLautDatensatz": {
+      "jeVideo": 1,
+      "gesamt": 191,
+      "herkunft": "Datensatzbeschreibung (jede MP4 = eine Wiederholung); nicht unabhängig geprüft"
+    },
+    "tabelle": {
+      "spalten": [
+        "Split",
+        "Label",
+        "Video",
+        "Frame",
+        "Sudut_Lutut",
+        "Sudut_Pinggul",
+        "Sudut_Punggung_Vertikal"
+      ],
+      "zeilen": 21813,
+      "videosInTabelle": 191,
+      "videosOhneTabelle": 0,
+      "bildzahlAbweichungen": 20,
+      "herkunftWinkel": "MediaPipe Pose (laut Datensatz) – keine Goldreferenz"
+    },
+    "labels": {
+      "art": "Original-Datensatzlabel (Dateiname/Ordner, Klasse je Video)",
+      "klassen": [
+        "korrekt",
+        "runder_ruecken",
+        "knie_ueber_zehen"
+      ]
+    }
+  },
+  "duplikate": {
+    "verfahren": "exakt: SHA-256 der Datei; visuell: Stufe 1 – 10 Bilder je Video auf 16×16 Graustufen, Dauer ±0,2 s, mittlere Differenz < 2,5; Stufe 2 – alle Bilder 64×64, Bildzahl ±2, Median < 0,6 und P90 < 1,0 Grauwerte",
+    "kandidatenStufe1": 8,
+    "exakteGruppen": 0,
+    "visuelleGruppen": 0
+  }
+}

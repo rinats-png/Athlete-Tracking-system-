@@ -34,3 +34,19 @@ public/mediapipe/
 
 # Arbeitskopien paralleler Stränge (lokal)
 .claude/worktrees/
+
+# R13: Bewegungsdatensätze liegen nur in /home/user/kydon-daten (nie im Repository).
+kydon-daten/
+tools/motion-validation/**/*.mp4
+tools/motion-validation/**/*.mov
+tools/motion-validation/**/*.MOV
+tools/motion-validation/**/*.avi
+tools/motion-validation/**/*.zip
+tools/motion-validation/**/*.rar
+tools/motion-validation/**/*.tar
+tools/motion-validation/**/*.npy
+tools/motion-validation/**/*.npz
+tools/motion-validation/**/*.c3d
+tools/motion-validation/**/*.trc
+tools/motion-validation/**/*.mat
+tools/motion-validation/**/*.part

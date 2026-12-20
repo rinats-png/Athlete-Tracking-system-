@@ -1,0 +1,687 @@
+{
+  "schema": "kydon.quellen.v1",
+  "stand": "2026-12-20",
+  "hinweis": "Register aller Bewegungsdatenquellen für R13. Lizenz und Zugang werden vor jedem Download live am Originaleintrag geprüft (motion:sources); die Felder hier sind die erwartete Lage und dürfen den Download nicht allein freigeben. status: freigegeben | freigabe-noetig | zustimmung-noetig | nicht-erreichbar | manuell.",
+  "quellen": [
+    {
+      "kennung": "B-mydeadlift",
+      "kurz": "B",
+      "prioritaet": 1,
+      "name": "MyDeadlift Dataset: Labeled Deadlift Videos and Biomechanical Angle Data",
+      "repository": "mendeley",
+      "id": "w5prmmxyt9",
+      "version": 1,
+      "doi": "10.17632/w5prmmxyt9.1",
+      "url": "https://data.mendeley.com/datasets/w5prmmxyt9/1",
+      "lizenzErwartet": "CC-BY-4.0",
+      "status": "freigegeben",
+      "ladeplan": {
+        "modus": "vollstaendig"
+      },
+      "entpacken": false,
+      "hinweise": "Offizielle Trennung nach Personen: S01,S02,S03,S05,S06 Entwicklung (131 Videos), S04,S07 Test (60 Videos).",
+      "steckbrief": {
+        "herkunft": "Duta Wacana Christian University (Indonesien); Conanta, Virginia",
+        "bedingungen": "CC BY 4.0: Namensnennung, Lizenzhinweis, Änderungen kennzeichnen; keine Andeutung einer Billigung",
+        "personen": "7 (männlich), S01–S07",
+        "uebungen": [
+          "Kreuzheben (konventionell)"
+        ],
+        "klassen": [
+          "korrekt (GB, 83)",
+          "runder Rücken (PB, 54)",
+          "Knie über Zehen (LLK, 54)"
+        ],
+        "videos": 191,
+        "wiederholungen": "191 (je Video genau eine laut Datensatz)",
+        "perspektiven": [
+          "seitlich (sagittal), feste Kamera ~2,5 m, Höhe 122,5–129,5 cm"
+        ],
+        "aufloesungLautEintrag": "1920×1080",
+        "bildrateLautEintrag": "30 fps",
+        "referenzverfahren": "keine unabhängige Referenz: Winkel (Knie, Hüfte, Rücken zur Vertikalen) aus MediaPipe Pose; Klassenlabels je Video durch die Autoren",
+        "eignung": [
+          "Ende-zu-Ende-Lauf der KYDON-Kamerakette auf realen Videos",
+          "Zählung 0/1/mehrere Wdh. je Video (Soll: 1)",
+          "Technikmerkmale Kreuzheben (Rücken, Knie) gegen Datensatzlabels",
+          "Vergleich KYDON-Winkel ↔ MediaPipe-Winkel der Autoren (nur Übereinstimmung, keine Validierung)"
+        ],
+        "einschraenkungen": [
+          "nur eine Übung, nur Männer, nur Seitenansicht",
+          "Winkel stammen aus MediaPipe → Selbstbestätigung, keine Goldreferenz",
+          "je Video nur eine Wiederholung → Zählung von Sätzen nicht prüfbar",
+          "Dateien 464–480×832–864 hochkant statt 1920×1080 (Eintrag widerspricht Dateien)",
+          "20 Videos: Bildzahl im Video ≠ Zeilen in der Tabelle (1–3 Bilder)"
+        ],
+        "kiBildpruefung": "ungeklaert",
+        "kiBildpruefungBegruendung": "Methode nennt «obtain consent before recording», Umfang (Veröffentlichung/Weitergabe an Dritte, KI-Dienste) nicht beschrieben; kein Ethikvotum genannt; Gesichter und Körper erkennbar; Archiv: CC BY 4.0. Betreiber: externe KI-Bildprüfung gesperrt (geprüft R13-V).",
+        "verarbeitungsorte": {
+          "lenovoLokal": "zulässig (Lizenz erlaubt Nutzung; algorithmische Verarbeitung, keine Weitergabe)",
+          "gehosteteUmgebung": "zulässig nur algorithmisch (Betreiberentscheid 20.12.2026); Bilder werden von keinem Agenten angesehen",
+          "externesKiModell": "gesperrt, solange kiBildpruefung nicht «zulaessig»",
+          "veroeffentlichung": "nur aggregierte Kennzahlen; keine Bilder, Videos, Einzelbilder oder Renderings"
+        }
+      }
+    },
+    {
+      "kennung": "A-multiview-fitness",
+      "kurz": "A",
+      "prioritaet": 2,
+      "name": "A Multi-View Raw Video Dataset of Seven Fitness Exercises with Good/Bad Form Labels",
+      "repository": "mendeley",
+      "id": "kgbb3yn47p",
+      "version": 3,
+      "doi": "10.17632/kgbb3yn47p.3",
+      "url": "https://data.mendeley.com/datasets/kgbb3yn47p/3",
+      "lizenzErwartet": "CC-BY-4.0",
+      "status": "freigegeben",
+      "ladeplan": {
+        "modus": "vollstaendig",
+        "stichprobe": [
+          "README.md"
+        ]
+      },
+      "entpacken": [
+        "Dataset Subject-wise.zip"
+      ],
+      "hinweise": "Dieselben Videos in drei ZIP-Gliederungen (Übung, Qualität, Person). Nur eine Gliederung wird entpackt; die anderen werden über Prüfsummen der Einträge abgeglichen.",
+      "steckbrief": {
+        "herkunft": "Studio-Aufnahmen mit Smartphones; Autoren Duddela Sai Prashanth et al. (Mendeley)",
+        "bedingungen": "CC BY 4.0",
+        "personen": "26 (subject_001–026)",
+        "uebungen": [
+          "Seitbeuge Kurzhantel (abs)",
+          "vorgebeugtes Kurzhantelrudern (back)",
+          "Bizepscurl wechselseitig",
+          "Liegestütz",
+          "Schulterdrücken Kurzhantel stehend",
+          "Kniebeuge ohne Last",
+          "Trizepsstrecken über Kopf"
+        ],
+        "klassen": [
+          "good",
+          "bad (Ausführungsqualität)"
+        ],
+        "videos": "1042 Dateien je Gliederung, 1008 verschiedene Inhalte (drei Gliederungen byte-identisch)",
+        "wiederholungen": "unbekannt – keine Wiederholungsmarken im Datensatz",
+        "perspektiven": [
+          "frontal",
+          "seitlich",
+          "diagonal"
+        ],
+        "referenzverfahren": "keine Mess-Referenz; manuelle Übungs- und Qualitätslabels der Autoren je Video",
+        "eignung": [
+          "reale Verwechslungsmatrix über 7 Übungen",
+          "Perspektivvergleich frontal/seitlich/diagonal",
+          "Gut/Schlecht-Ausführung",
+          "Negativ-/Fremdübungs-Prüfung der Zählregeln"
+        ],
+        "einschraenkungen": [
+          "keine Wiederholungsmarken → gesonderte Annotation nötig",
+          "33 Inhaltsgruppen: dieselbe Datei unter verschiedenen Labels (Qualität, Übung oder Person) → ausschließen oder klären",
+          "Label good/bad ohne Fehlerbeschreibung"
+        ],
+        "kiBildpruefung": "ungeklaert",
+        "kiBildpruefungBegruendung": "Einwilligung und Ethikvotum im Eintrag nicht erwähnt; Personen erkennbar (Studio, Gesicht); Archiv CC BY 4.0.",
+        "verarbeitungsorte": {
+          "lenovoLokal": "zulässig (Lizenz erlaubt Nutzung; algorithmische Verarbeitung, keine Weitergabe)",
+          "gehosteteUmgebung": "zulässig nur algorithmisch (Betreiberentscheid 20.12.2026); Bilder werden von keinem Agenten angesehen",
+          "externesKiModell": "gesperrt, solange kiBildpruefung nicht «zulaessig»",
+          "veroeffentlichung": "nur aggregierte Kennzahlen; keine Bilder, Videos, Einzelbilder oder Renderings"
+        }
+      }
+    },
+    {
+      "kennung": "C-squat-3d-keypoints",
+      "kurz": "C",
+      "prioritaet": 3,
+      "name": "3D Keypoints for Squats (Exercise) Analysis",
+      "repository": "zenodo",
+      "id": "24918574",
+      "doi": "10.5281/zenodo.24918574",
+      "url": "https://zenodo.org/records/24918574",
+      "lizenzErwartet": "CC-BY-4.0",
+      "status": "freigegeben",
+      "ladeplan": {
+        "modus": "vollstaendig",
+        "stichprobe": [
+          "README.txt"
+        ]
+      },
+      "entpacken": [
+        "dataset.rar"
+      ],
+      "hinweise": "RAR-Archiv; Entpacken braucht ein RAR-fähiges Werkzeug (bsdtar/7z).",
+      "steckbrief": {
+        "herkunft": "Yadav, Senthilkumar, L K (Zenodo); Pose2Sim-Pipeline",
+        "bedingungen": "CC BY 4.0",
+        "personen": "19 (A–S)",
+        "uebungen": [
+          "Kniebeuge ohne Last"
+        ],
+        "klassen": [
+          "correct",
+          "insufficient_depth",
+          "forward_lean",
+          "knee_valgus",
+          "knee_varus",
+          "heel_lift",
+          "abnormal_tempo"
+        ],
+        "videos": "0 (Rohvideos nicht enthalten); 132 Aufzeichnungen",
+        "wiederholungen": "1340 automatisch erkannt (Median 10 je Aufzeichnung)",
+        "perspektiven": [
+          "seitlich + frontal (≈ 90°), 3D trianguliert"
+        ],
+        "aufloesungLautEintrag": "1920×1080 (Rohvideo, nicht enthalten)",
+        "bildrateLautEintrag": "29,97 fps",
+        "referenzverfahren": "markerlos: RTMPose 2D in 2 Kameras → Pose2Sim-Triangulation, Filter 6 Hz; Wiederholungen automatisch; Bedingung je Aufzeichnung vorgegeben",
+        "eignung": [
+          "Zähllogik und Segmentierung auf realen 3D-Verläufen",
+          "Tiefe, Rumpfneigung, Knievalgus/-varus, Fersenheben je Wdh.",
+          "Fehlerklassen der Kniebeuge"
+        ],
+        "einschraenkungen": [
+          "keine Rohvideos → Kamerakette nicht prüfbar",
+          "Referenz ist selbst markerlos (fremdes Posenmodell), keine Goldreferenz",
+          "Wiederholungen automatisch erkannt (p105: 0, p50/70/76: 1)",
+          "Weltkoordinaten je Aufzeichnung anders definiert"
+        ],
+        "kiBildpruefung": "zulaessig",
+        "kiBildpruefungBegruendung": "Keine Originalbilder im Datensatz (Rohvideos nicht enthalten); nur 3D-Punkte/Winkel pseudonymer Personen (A–S); CC BY 4.0. Gilt nur für aus Punktdaten gerenderte Diagramme/Skelette.",
+        "verarbeitungsorte": {
+          "lenovoLokal": "zulässig",
+          "gehosteteUmgebung": "zulässig",
+          "externesKiModell": "Diagramme/Skelette aus Punktdaten zulässig; Restrisiko Identifizierbarkeit über Proportionen/Bewegungsmuster beachten",
+          "veroeffentlichung": "abgeleitete Kennzahlen und kleine Prüfkurven mit Namensnennung zulässig"
+        }
+      }
+    },
+    {
+      "kennung": "D-dual-mocap",
+      "kurz": "D",
+      "prioritaet": 4,
+      "name": "A Synchronized Dual-System Marker-based and Markerless Motion Capture Dataset for Gait and Fundamental Fitness Activities",
+      "repository": "zenodo",
+      "id": "18399031",
+      "doi": "10.5281/zenodo.18399031",
+      "url": "https://zenodo.org/records/18399031",
+      "lizenzErwartet": "CC-BY-4.0",
+      "status": "freigegeben",
+      "ladeplan": {
+        "modus": "vollstaendig",
+        "stichprobe": [
+          "01_participant_metadata.zip",
+          "04_ code_and_model_data.zip"
+        ]
+      },
+      "entpacken": true,
+      "hinweise": "Code-Archiv wird entpackt, aber nie ausgeführt.",
+      "steckbrief": {
+        "herkunft": "Capital University of Physical Education and Sports (Zenodo)",
+        "bedingungen": "CC BY 4.0",
+        "personen": "21 (männlich, Sportstudenten)",
+        "uebungen": [
+          "Gehen 2 km/h",
+          "Gehen 5 km/h",
+          "Gehen/Laufen 8 km/h",
+          "Kniebeuge",
+          "Ausfallschritt",
+          "Kniehebelauf",
+          "Hampelmann"
+        ],
+        "videos": "0 (keine Videos im Eintrag)",
+        "wiederholungen": "keine Wiederholungsmarken",
+        "perspektiven": [
+          "Smartphone frontal",
+          "Smartphone seitlich"
+        ],
+        "aufloesungLautEintrag": "n. a.",
+        "bildrateLautEintrag": "Marker 120 Hz (TRC), Smartphones 30 Hz",
+        "referenzverfahren": "OptiTrack-Marker 7 Kameras (TRC, 39 Marker) als unabhängige Referenz; markerlos YOLOv8-Pose 2D aus 2 Smartphones",
+        "eignung": [
+          "Gelenkwinkel/Zeitverläufe Marker ↔ 2D-Schätzung",
+          "Zählung Kniebeuge, Ausfallschritt, Hampelmann, Kniehebelauf auf Markerverläufen",
+          "Gang-/Laufereignisse aus Markern"
+        ],
+        "einschraenkungen": [
+          "keine Videos und keine C3D (Eintrag nennt beides)",
+          "Markerdaten nur für 99 von 147 Person×Aktion",
+          "2D-Punkte aus YOLOv8, nicht MediaPipe",
+          "Synchronisierung Marker↔Smartphone im Eintrag nicht dokumentiert – prüfen"
+        ],
+        "kiBildpruefung": "zulaessig",
+        "kiBildpruefungBegruendung": "Keine Videos im Eintrag; nur Marker-TRC und 2D-Punkte-CSV pseudonymer Personen; CC BY 4.0. Gilt nur für aus Punktdaten gerenderte Darstellungen.",
+        "verarbeitungsorte": {
+          "lenovoLokal": "zulässig",
+          "gehosteteUmgebung": "zulässig",
+          "externesKiModell": "Diagramme/Skelette aus Punktdaten zulässig; Restrisiko Identifizierbarkeit über Proportionen/Bewegungsmuster beachten",
+          "veroeffentlichung": "abgeleitete Kennzahlen und kleine Prüfkurven mit Namensnennung zulässig"
+        }
+      }
+    },
+    {
+      "kennung": "E-running-posture",
+      "kurz": "E",
+      "prioritaet": 5,
+      "name": "Running Posture Analysis Dataset",
+      "repository": "mendeley",
+      "id": "9cr3fjhrzy",
+      "version": 1,
+      "doi": "10.17632/9cr3fjhrzy.1",
+      "url": "https://data.mendeley.com/datasets/9cr3fjhrzy/1",
+      "lizenzErwartet": "CC-BY-4.0",
+      "status": "freigegeben",
+      "ladeplan": {
+        "modus": "vollstaendig",
+        "stichprobe": {
+          "anzahl": 5
+        }
+      },
+      "entpacken": false,
+      "hinweise": "Dateinamen enthalten teils Vornamen: im Repository nur pseudonymisierte Kennungen.",
+      "steckbrief": {
+        "herkunft": "Fitnessstudios auf den Philippinen; Tabumpama (Mendeley)",
+        "bedingungen": "CC BY 4.0",
+        "personen": ">30 laut Eintrag; aus Dateinamen nicht sicher zuordenbar",
+        "uebungen": [
+          "Laufen auf dem Laufband 8–13 km/h"
+        ],
+        "videos": 93,
+        "wiederholungen": "n. a. (Laufschritte, keine Marken)",
+        "perspektiven": [
+          "seitlich (laut Bildinhalt zu prüfen)"
+        ],
+        "referenzverfahren": "keine; nur Geschwindigkeit im Dateinamen; Haltungslabels des zugehörigen Aufsatzes nicht im Eintrag",
+        "eignung": [
+          "Robustheit der Laufanalyse auf realen Smartphone-Videos",
+          "Schrittfrequenz gegen manuelle Zählung (gesondert annotieren)"
+        ],
+        "einschraenkungen": [
+          "keine Referenz, keine Labels",
+          "Vornamen in Dateinamen (Datenschutz)",
+          "Personen über Dateien nicht sicher zuordenbar → Gruppentrennung schwierig"
+        ],
+        "kiBildpruefung": "ungeklaert",
+        "kiBildpruefungBegruendung": "Einwilligung/Ethikvotum nicht erwähnt; Personen erkennbar; Vornamen in Dateinamen; Archiv CC BY 4.0.",
+        "verarbeitungsorte": {
+          "lenovoLokal": "zulässig (Lizenz erlaubt Nutzung; algorithmische Verarbeitung, keine Weitergabe)",
+          "gehosteteUmgebung": "zulässig nur algorithmisch (Betreiberentscheid 20.12.2026); Bilder werden von keinem Agenten angesehen",
+          "externesKiModell": "gesperrt, solange kiBildpruefung nicht «zulaessig»",
+          "veroeffentlichung": "nur aggregierte Kennzahlen; keine Bilder, Videos, Einzelbilder oder Renderings"
+        }
+      }
+    },
+    {
+      "kennung": "F-ui-prmd",
+      "kurz": "F",
+      "prioritaet": 6,
+      "name": "University of Idaho – Physical Rehabilitation Movements Data Set (UI-PRMD)",
+      "repository": "http",
+      "doi": "10.3390/data3010002",
+      "url": "https://www.idahofallshighered.org/vakanski/ui-prmd.html",
+      "lizenzSeite": "https://www.idahofallshighered.org/vakanski/ui-prmd.html",
+      "lizenzMuster": [
+        "Open Data Commons Public Domain Dedication and License",
+        "opendatacommons.org/licenses/pddl/1-0"
+      ],
+      "lizenzErwartet": "PDDL-1.0",
+      "status": "freigegeben",
+      "ladeplan": {
+        "modus": "vollstaendig"
+      },
+      "entpacken": true,
+      "dateien": [],
+      "downloadLinks": {
+        "Movements": "https://1drv.ms/u/c/2600ce6ff81ee427/IQAcusSzzHjZS5GtPdumIvCGAb0RB1kKbYKkdseDGkUeWq8?e=QRTicO",
+        "Segmented Movements": "https://1drv.ms/u/c/2600ce6ff81ee427/IQC9eKnEtNuXSa7xBkqyQ4F8Af7UWPXERZQuiBzuXYKbkLs?e=5L0syk",
+        "Incorrect Movements": "https://1drv.ms/u/c/2600ce6ff81ee427/IQBzn14qbghvQYjxyx6gQs2aAbf62ekK0cX60ec5w-JHg_k?e=XSWshG",
+        "Incorrect Segmented Movements": "https://1drv.ms/u/c/2600ce6ff81ee427/IQDrDiTy9kFQSpNint0GXr8AAe0ehfx9slOVh4kG6PPuWHE?e=gN0pP4"
+      },
+      "hinweise": "Offizielle Bezugswege sind öffentliche OneDrive-Freigaben auf der Projektseite (keine Prüfsummen). Die anonyme OneDrive-API verlangt inzwischen Anmeldung (401); geladen wird über die öffentliche Download-Schaltfläche im Browser (Playwright, ohne Anmeldung, ohne Tarnung); SHA-256 selbst berechnet.",
+      "steckbrief": {
+        "herkunft": "University of Idaho; Vakanski, Jun, Paul, Baker (2018), Data 3(1):2",
+        "bedingungen": "PDDL 1.0 (gemeinfrei gewidmet); Zitierbitte",
+        "personen": "10 Gesunde",
+        "uebungen": [
+          "Deep Squat",
+          "Hurdle Step",
+          "Inline Lunge",
+          "Side Lunge",
+          "Sit to Stand",
+          "Standing Active Straight Leg Raise",
+          "Shoulder Abduction",
+          "Shoulder Extension",
+          "Shoulder Internal-External Rotation",
+          "Shoulder Scaption"
+        ],
+        "klassen": [
+          "korrekt",
+          "fehlerhaft (absichtlich)"
+        ],
+        "videos": "0 (kein RGB-Video)",
+        "wiederholungen": "je Person/Bewegung 10 korrekt + 10 fehlerhaft; 7 960 segmentierte Episoden",
+        "perspektiven": [
+          "Vicon 3D",
+          "Kinect v2 Skelett"
+        ],
+        "referenzverfahren": "Vicon 8 Kameras 100 Hz (Positionen, Winkel), Kinect 30 Hz; Segmentierung durch Autoren",
+        "eignung": [
+          "Zählung/Segmentierung gegen autorensegmentierte Episoden",
+          "Fehlerklassifikation korrekt/fehlerhaft",
+          "Kniebeuge/Ausfallschritt/Aufstehen auf Markerdaten"
+        ],
+        "einschraenkungen": [
+          "kein Video",
+          "Kinect-/Vicon-Gelenkmodelle ≠ MediaPipe",
+          "keine Prüfsummen an der Quelle"
+        ],
+        "kiBildpruefung": "zulaessig",
+        "kiBildpruefungBegruendung": "Kein Bildmaterial; Vicon/Kinect-Punktdaten pseudonymer Personen (s01–s10); PDDL 1.0.",
+        "verarbeitungsorte": {
+          "lenovoLokal": "zulässig",
+          "gehosteteUmgebung": "zulässig",
+          "externesKiModell": "Diagramme/Skelette aus Punktdaten zulässig; Restrisiko Identifizierbarkeit über Proportionen/Bewegungsmuster beachten",
+          "veroeffentlichung": "abgeleitete Kennzahlen und kleine Prüfkurven mit Namensnennung zulässig"
+        }
+      }
+    },
+    {
+      "kennung": "G-gatech-lowerlimb",
+      "kurz": "G",
+      "prioritaet": 7,
+      "name": "A Human Lower-Limb Biomechanics and Wearable Sensors Dataset During Cyclic and Non-Cyclic Activities",
+      "repository": "dspace",
+      "host": "repository.gatech.edu",
+      "id": "20860ffb-71fd-4049-a033-cd0ff308339e",
+      "doi": "10.35090/gatech/70296",
+      "url": "https://doi.org/10.35090/gatech/70296",
+      "lizenzErwartet": "CC-BY-4.0",
+      "status": "freigegeben",
+      "ladeplan": {
+        "modus": "auswahl",
+        "dateien": [
+          "readme.txt",
+          "marker_abbreviations.txt",
+          "Code.zip",
+          "LabSetting.zip",
+          "Videos.zip",
+          "Segmentation.zip",
+          "Angle_Torque_Power_Plots.zip",
+          "Torque_Angle_Plots.zip"
+        ],
+        "stichprobe": [
+          "readme.txt",
+          "marker_abbreviations.txt"
+        ]
+      },
+      "entpacken": [
+        "LabSetting.zip",
+        "Videos.zip",
+        "Segmentation.zip"
+      ],
+      "hinweise": "Gesamt ≈ 79 GB (C3Ds 36 GB, RawData 29 GB, ProcessedData 13 GB) – über dem Budget. Geladen wird eine Auswahl; ProcessedData später gezielt (Teilentnahme aus dem ZIP).",
+      "steckbrief": {
+        "herkunft": "Georgia Tech EPIC Lab; Scherpereel, Molinaro, Inan, Shepherd, Young (2023)",
+        "bedingungen": "CC BY 4.0",
+        "personen": "12 (AB01–AB13 ohne AB04)",
+        "uebungen": [
+          "Kniebeugen",
+          "Sprünge",
+          "Ausfallschritte",
+          "Gewicht heben",
+          "Aufstehen",
+          "Step-ups",
+          "Gehen, Treppen, Rampen u. v. m. (insgesamt 26 Aufgaben)"
+        ],
+        "videos": "2 Erklärvideos (nicht aus der Messung)",
+        "wiederholungen": "Zyklen-/Ereignissegmentierung je Aufgabe (Segmentation.mat), Aktivitätsmarken",
+        "perspektiven": [
+          "n. a. (Labor-Mocap)"
+        ],
+        "referenzverfahren": "Vicon 200 Hz, Kraftmessplatten, OpenSim-Kinematik/Kinetik, EMG, IMU",
+        "eignung": [
+          "Sprungphasen und Bodenkontakt aus Kraft",
+          "Kniebeuge/Ausfallschritt/Heben: Gelenkwinkel-Verläufe",
+          "Zyklische vs. nichtzyklische Bewegungen"
+        ],
+        "einschraenkungen": [
+          "kein Bewegungsvideo",
+          "≈ 79 GB gesamt – nur Auswahl geladen",
+          "Laufband-Kräfte teils ungültig (siehe readme)"
+        ],
+        "kiBildpruefung": "zulaessig",
+        "kiBildpruefungBegruendung": "Messdaten ohne Bildmaterial (pseudonym AB01–AB13), CC BY 4.0. Ausnahme: die zwei Erklärvideos zeigen Personen – für diese ungeklärt, nicht ansehen.",
+        "verarbeitungsorte": {
+          "lenovoLokal": "zulässig",
+          "gehosteteUmgebung": "zulässig",
+          "externesKiModell": "Diagramme/Skelette aus Punktdaten zulässig; Restrisiko Identifizierbarkeit über Proportionen/Bewegungsmuster beachten",
+          "veroeffentlichung": "abgeleitete Kennzahlen und kleine Prüfkurven mit Namensnennung zulässig"
+        }
+      }
+    },
+    {
+      "kennung": "H-fukuchi-running",
+      "kurz": "H",
+      "prioritaet": 8,
+      "name": "A public data set of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics",
+      "repository": "figshare",
+      "id": "4543435",
+      "doi": "10.6084/m9.figshare.4543435",
+      "url": "https://doi.org/10.6084/m9.figshare.4543435",
+      "lizenzErwartet": "CC-BY-4.0",
+      "status": "freigabe-noetig",
+      "ladeplan": {
+        "modus": "vollstaendig"
+      },
+      "entpacken": false,
+      "hinweise": "Lizenzfeld im figshare-Eintrag (v5) leer; nur der Datenaufsatz (PeerJ 2017) nennt CC BY. Unklare Lizenz am Originaleintrag → nicht geladen, Freigabe des Betreibers nötig.",
+      "steckbrief": {
+        "herkunft": "Fukuchi, Fukuchi, Duarte (2017), PeerJ 5:e3298",
+        "bedingungen": "unklar: figshare-Lizenzfeld leer; Aufsatz nennt CC BY",
+        "personen": "39 laut figshare-Beschreibung (R12-Recherche nannte 28)",
+        "uebungen": [
+          "Laufband 2,5/3,5/4,5 m/s"
+        ],
+        "videos": 0,
+        "referenzverfahren": "Marker 150 Hz, Kraft 300 Hz",
+        "eignung": [
+          "Kontaktzeit, Fußaufsatz, Schrittfrequenz"
+        ],
+        "einschraenkungen": [
+          "Lizenz am Originaleintrag nicht angegeben → nicht geladen"
+        ],
+        "kiBildpruefung": "ungeklaert",
+        "kiBildpruefungBegruendung": "Lizenz am Originaleintrag unklar; nicht geladen.",
+        "verarbeitungsorte": {
+          "lenovoLokal": "nicht geladen",
+          "gehosteteUmgebung": "nicht geladen",
+          "externesKiModell": "nicht zulässig",
+          "veroeffentlichung": "nicht zulässig"
+        }
+      }
+    },
+    {
+      "kennung": "I-weightlifting-clean",
+      "kurz": "I",
+      "prioritaet": 9,
+      "name": "How do movement patterns in weightlifting (clean) change when using lighter or heavier barbell loads?",
+      "repository": "figshare",
+      "id": "13333937",
+      "doi": "10.6084/m9.figshare.13333937.v1",
+      "url": "https://doi.org/10.6084/m9.figshare.13333937.v1",
+      "lizenzErwartet": null,
+      "status": "freigabe-noetig",
+      "ladeplan": {
+        "modus": "vollstaendig"
+      },
+      "entpacken": false,
+      "hinweise": "Lizenzfeld im figshare-Eintrag leer. Daten als MATLAB-.mat (5,6 MB) plus MATLAB-Skripte. Nicht geladen; Freigabe nötig.",
+      "steckbrief": {
+        "herkunft": "figshare 13333937 (Clean, PCA-Studie)",
+        "bedingungen": "unklar: Lizenzfeld leer",
+        "personen": "9 Gewichtheber",
+        "uebungen": [
+          "Umsetzen (Clean) 60/85/95 % 1RM"
+        ],
+        "videos": 0,
+        "referenzverfahren": "Vicon 8 Kameras 100 Hz, 39 Marker",
+        "eignung": [
+          "Phasen Clean, Verwechslung Clean/Kniebeuge"
+        ],
+        "einschraenkungen": [
+          "Lizenz unklar → nicht geladen",
+          "Daten nur als MATLAB .mat"
+        ],
+        "kiBildpruefung": "ungeklaert",
+        "kiBildpruefungBegruendung": "Lizenz am Originaleintrag unklar; nicht geladen.",
+        "verarbeitungsorte": {
+          "lenovoLokal": "nicht geladen",
+          "gehosteteUmgebung": "nicht geladen",
+          "externesKiModell": "nicht zulässig",
+          "veroeffentlichung": "nicht zulässig"
+        }
+      }
+    },
+    {
+      "kennung": "J-benchmarking-markerless",
+      "kurz": "J",
+      "prioritaet": 10,
+      "name": "Benchmarking markerless motion capture (LBMC Lyon)",
+      "repository": "dataverse",
+      "host": "entrepot.recherche.data.gouv.fr",
+      "doi": "10.57745/LQI2MJ",
+      "url": "https://doi.org/10.57745/LQI2MJ",
+      "lizenzErwartet": null,
+      "status": "nicht-erreichbar",
+      "ladeplan": {
+        "modus": "stichprobe",
+        "stichprobe": {
+          "maxBytes": 1500000000
+        }
+      },
+      "entpacken": true,
+      "hinweise": "≈ 25 GB, nur Stichprobe. Recherche Data Gouv meldete am 20.12.2026 «Maintenance en cours» (HTTP 503); erneut versuchen.",
+      "steckbrief": {
+        "herkunft": "LBMC Lyon (Recherche Data Gouv)",
+        "bedingungen": "nicht prüfbar (Server 503)",
+        "personen": "n. b.",
+        "uebungen": [
+          "n. b."
+        ],
+        "videos": "9 Kameras laut Auftrag",
+        "referenzverfahren": "Marker",
+        "eignung": [
+          "markerlos vs. Marker"
+        ],
+        "einschraenkungen": [
+          "Repository in Wartung (503) am 20.12.2026"
+        ],
+        "kiBildpruefung": "ungeklaert",
+        "kiBildpruefungBegruendung": "Eintrag nicht erreichbar (503); Videos von 9 Kameras laut Beschreibung; Bedingungen unbekannt.",
+        "verarbeitungsorte": {
+          "lenovoLokal": "nicht geladen",
+          "gehosteteUmgebung": "nicht geladen",
+          "externesKiModell": "nicht zulässig",
+          "veroeffentlichung": "nicht zulässig"
+        }
+      }
+    },
+    {
+      "kennung": "K-footnet",
+      "kurz": "K",
+      "prioritaet": 11,
+      "name": "Dataset for \"Development and validation of FootNet; a new kinematic algorithm to improve foot-strike and toe-off detection in treadmill running\"",
+      "repository": "bath",
+      "id": "965",
+      "doi": "10.15125/BATH-00965",
+      "url": "https://researchdata.bath.ac.uk/965/",
+      "lizenzErwartet": "LGPL",
+      "status": "freigegeben",
+      "ladeplan": {
+        "modus": "vollstaendig",
+        "stichprobe": [
+          "README.md",
+          "Technical-Details.md"
+        ]
+      },
+      "entpacken": true,
+      "hinweise": "Lizenz im EPrints-Eintrag: cc_gnu_lgpl (GNU LGPL). Enthält Merkmale und Ziel-Labels sowie Bodenreaktionskräfte; Archiv kann Python-Objekte enthalten – keine pickle-Dateien laden.",
+      "steckbrief": {
+        "herkunft": "University of Bath; Rodriguez Rivadulla et al. (2021)",
+        "bedingungen": "GNU LGPL (EPrints-Lizenzfeld «cc_gnu_lgpl»)",
+        "personen": "n. b. (5 Teildatensätze aus 3 Laboren)",
+        "uebungen": [
+          "Laufband-Laufen (Geschwindigkeit, Steigung, Schuhwerk, Dauer, Fußaufsatz)"
+        ],
+        "videos": 0,
+        "referenzverfahren": "Bodenreaktionskraft als Referenz für Fußaufsatz/Abdruck; Kinematik-Merkmale",
+        "eignung": [
+          "Initial Contact, Toe-Off, Kontaktzeit (nach Freigabe einer sicheren Leseroutine)"
+        ],
+        "einschraenkungen": [
+          "Daten nur als NumPy-Objekt-Pickle → nicht gelesen (Regel: keine unsichere Deserialisierung)",
+          "Modelle TensorFlow SavedModel – nicht ausgeführt"
+        ],
+        "kiBildpruefung": "zulaessig",
+        "kiBildpruefungBegruendung": "Keine Bilddaten (Kinematik-Merkmale); Daten derzeit ohnehin nicht lesbar (Pickle).",
+        "verarbeitungsorte": {
+          "lenovoLokal": "zulässig",
+          "gehosteteUmgebung": "zulässig",
+          "externesKiModell": "Diagramme/Skelette aus Punktdaten zulässig; Restrisiko Identifizierbarkeit über Proportionen/Bewegungsmuster beachten",
+          "veroeffentlichung": "abgeleitete Kennzahlen und kleine Prüfkurven mit Namensnennung zulässig"
+        }
+      }
+    },
+    {
+      "kennung": "L-biocv",
+      "kurz": "L",
+      "prioritaet": 12,
+      "name": "BioCV Motion Capture Dataset",
+      "repository": "bath",
+      "id": "1258",
+      "doi": "10.15125/BATH-01258",
+      "url": "https://researchdata.bath.ac.uk/1258/",
+      "lizenzErwartet": "ALLE-RECHTE-VORBEHALTEN",
+      "status": "zustimmung-noetig",
+      "ladeplan": {
+        "modus": "nur-oeffentliche-doku",
+        "dateien": [
+          "README.md",
+          "LICENSE.md"
+        ]
+      },
+      "entpacken": false,
+      "hinweise": "Datenarchive «staffonly», Zugang nur auf Antrag mit Zustimmung zu einer Nutzungsvereinbarung. Keine Antragstellung, keine Zustimmung. Nur README/LICENSE (öffentlich) für einen späteren Importadapter.",
+      "steckbrief": {
+        "herkunft": "University of Bath CAMERA; Evans et al. (2024), Sci Data 11:1300",
+        "bedingungen": "All Rights Reserved; Zugang nur auf Antrag mit Zustimmung zur Nutzungsvereinbarung; nur Forschung",
+        "personen": "15 (8 w, 7 m)",
+        "uebungen": [
+          "CMJ maximal",
+          "CMJ selbstgewählt",
+          "Laufen",
+          "Gehen",
+          "Hüpfen"
+        ],
+        "videos": "9 Kameras je Versuch, 200 fps, 1920×1280 (laut README)",
+        "referenzverfahren": "Qualisys-Marker 200 Hz, 4 Kistler-Kraftmessplatten 1000 Hz, Fotogrammetrie",
+        "eignung": [
+          "Sprung (Flugzeit, Absprung/Landung), Laufen – Stufe 5"
+        ],
+        "einschraenkungen": [
+          "nicht geladen (Zustimmung nötig)",
+          "nur Importadapter nach öffentlicher README"
+        ],
+        "kiBildpruefung": "nicht_zulaessig",
+        "kiBildpruefungBegruendung": "All Rights Reserved; Nutzungsvereinbarung nicht abgeschlossen; «research purposes only»; Identifikationsverbot; Videos erkennbarer Personen.",
+        "verarbeitungsorte": {
+          "lenovoLokal": "nicht geladen",
+          "gehosteteUmgebung": "nicht geladen",
+          "externesKiModell": "nicht zulässig",
+          "veroeffentlichung": "nicht zulässig"
+        }
+      }
+    }
+  ]
+}
