@@ -440,8 +440,8 @@ export function shownCurves(p: GaitProfile): CycleCurveKey[] {
  * Bericht im Format von `gaitReport` für ein Video von vorn oder hinten —
  * damit die gespeicherte Zusammenfassung (`gaitEntry`, Schema 48) dieselbe
  * bleibt: Frequenz und Schrittlänge wie gezeigt, Kontaktzeit und Fußaufsatz
- * leer (aus dieser Perspektive nicht bestimmbar). Die Perspektive selbst kann
- * das Schema noch nicht speichern (R12.9).
+ * leer (aus dieser Perspektive nicht bestimmbar). Die Perspektive selbst
+ * speichert ab Schema 49 der Zusatz `gait.pro` (`withGaitProfile`, R12.9).
  */
 export function frontalReport(a: FrontalAnalysis, p: GaitProfile, warnings: GaitReport['warnings']): GaitReport {
   const c = p.metrics.cadence

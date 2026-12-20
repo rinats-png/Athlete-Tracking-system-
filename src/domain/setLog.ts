@@ -1,4 +1,4 @@
-import type { StoredPlanCompletion, StoredTrainingBlock, StoredWorkout } from '@/lib/store/localStore'
+import type { StoredMotionSet, StoredPlanCompletion, StoredTrainingBlock, StoredWorkout } from '@/lib/store/localStore'
 
 /**
  * Satz-Log des Session Players → Trainingslog.
@@ -14,7 +14,13 @@ import type { StoredPlanCompletion, StoredTrainingBlock, StoredWorkout } from '@
  * Arbeitssatz je Muskel, aber nicht ins Volumen in kg·Wdh und nicht in den e1RM.
  */
 
-export type SetLogEntry = StoredPlanCompletion['sets'][number]
+/**
+ * Ein Satz im Satz-Log. `motion` (ab Schema 49, R12.9) trägt die Bewegungsdaten,
+ * wenn die Kamera gezählt hat — nur unterwegs zum Trainingslog: die
+ * Plan-Erledigung speichert den Satz ohne sie (`withoutMotion`), das Training
+ * mit ihnen.
+ */
+export type SetLogEntry = StoredPlanCompletion['sets'][number] & { motion?: StoredMotionSet }
 
 export function workoutFromSets(
   sets: SetLogEntry[],
@@ -41,7 +47,7 @@ export function workoutFromSets(
       sets: list
         .sort((a, b) => a.set - b.set)
         .slice(0, 20)
-        .map((s) => ({ id: ctx.newId(), weightKg: s.weightKg ?? 0, reps: repsOk(s) ? (s.reps as number) : null, ...(!repsOk(s) && timeOk(s) ? { durationS: Math.round(s.durationS as number) } : {}), ...(!repsOk(s) && distOk(s) ? { distanceM: Math.round(s.distanceM as number) } : {}), rir: s.rir != null && s.rir <= 5 ? s.rir : null, ...(s.kind ? { kind: s.kind } : {}) })),
+        .map((s) => ({ id: ctx.newId(), weightKg: s.weightKg ?? 0, reps: repsOk(s) ? (s.reps as number) : null, ...(!repsOk(s) && timeOk(s) ? { durationS: Math.round(s.durationS as number) } : {}), ...(!repsOk(s) && distOk(s) ? { distanceM: Math.round(s.distanceM as number) } : {}), rir: s.rir != null && s.rir <= 5 ? s.rir : null, ...(s.kind ? { kind: s.kind } : {}), ...(s.motion ? { motion: s.motion } : {}) })),
     }
   })
   return { id: ctx.id, day: ctx.day, title: ctx.title.slice(0, 60), exercises, durationMin: null, rpe: null, diarySessionId: ctx.diarySessionId, note: '', createdAt: ctx.now, updatedAt: ctx.now }

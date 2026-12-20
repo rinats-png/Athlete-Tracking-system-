@@ -2537,7 +2537,7 @@
       "sub": "Seulement pendant cette session, non enregistré. Une différence ne compte qu'au-delà des erreurs des deux vidéos réunies.",
       "none": "Aucune mesure n'a été affichée dans les deux vidéos."
     },
-    "saveScope": "Sont enregistrés cadence, temps de contact, attaque du pied et longueur de pas avec erreur – pas encore les angles ni les côtés."
+    "saveScope": "Sont enregistrés les indicateurs affichés avec erreur ou motif, la perspective, l’environnement, les côtés et les moitiés – pas de courbes d’angles, pas de vidéo."
   },
   "runs": {
     "eyebrow": "Analyse",
@@ -5513,6 +5513,10 @@
       "loss": "Perte de vitesse −{{percent}} % (±{{band}})",
       "lossNoise": "Perte de vitesse dans l'erreur de mesure (±{{band}})",
       "velocity": "m/s, non vérifié : {{values}}"
+    },
+    "jump": {
+      "jumps": "Sauts : {{n}}",
+      "height": "Hauteur {{value}} cm ({{lo}}–{{hi}})"
     }
   },
   "motionModel": {
@@ -5554,6 +5558,24 @@
       "kneesBent": "genoux fléchis",
       "seated": "position assise",
       "shouldersElevated": "épaules surélevées"
+    }
+  },
+  "motionTrend": {
+    "title": "Mouvement capté par la caméra",
+    "why": "Pour chaque exercice, la dernière série comptée par la caméra : amplitude, durée par répétition et sa variation, avec bande. KYDON n’affiche un changement qu’au-delà de l’erreur de mesure et ne compare que ce qui est comparable. Non vérifié avec un appareil de mesure ; aucune évaluation.",
+    "sets": "Séries caméra : {{count}} · dernière le {{date}}",
+    "rom": "Amplitude",
+    "duration": "Durée par répétition",
+    "cv": "Variation de la durée",
+    "value": "{{value}}{{unit}}",
+    "valueBand": "{{value}} ± {{band}}{{unit}}",
+    "notMeasured": "non mesuré",
+    "unnamed": "Exercice sans nom",
+    "change": {
+      "higher": "plus élevé que la série comparable précédente : +{{pct}} % (détectable à partir de {{min}} %)",
+      "lower": "plus bas que la série comparable précédente : −{{pct}} % (détectable à partir de {{min}} %)",
+      "within_noise": "comme la série comparable précédente – dans l’erreur de mesure (détectable à partir de {{min}} %)",
+      "unknown_error": "Un changement ne peut être évalué qu’à partir de quatre séries comparables"
     }
   }
 }

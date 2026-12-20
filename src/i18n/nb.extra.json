@@ -2537,7 +2537,7 @@
       "sub": "Bare i denne økten, ikke lagret. En forskjell teller først over feilene til begge videoene samlet.",
       "none": "Ingen nøkkeltall ble vist i begge videoene."
     },
-    "saveScope": "Lagret blir skrittfrekvens, kontakttid, fotisett og skrittlengde med feil – ennå ikke vinkler og sider."
+    "saveScope": "Lagret blir de viste nøkkeltallene med feil eller årsak, perspektiv, omgivelser, sider og halvdeler – ingen vinkelkurver, ingen video."
   },
   "runs": {
     "eyebrow": "Analyse",
@@ -5513,6 +5513,10 @@
       "loss": "Hastighetstap −{{percent}} % (±{{band}})",
       "lossNoise": "Hastighetstap innenfor målefeilen (±{{band}})",
       "velocity": "m/s, ikke kontrollert: {{values}}"
+    },
+    "jump": {
+      "jumps": "Hopp: {{n}}",
+      "height": "Høyde {{value}} cm ({{lo}}–{{hi}})"
     }
   },
   "motionModel": {
@@ -5554,6 +5558,24 @@
       "kneesBent": "knær bøyd",
       "seated": "sittende stilling",
       "shouldersElevated": "skuldre hevet"
+    }
+  },
+  "motionTrend": {
+    "title": "Bevegelse fra kameraet",
+    "why": "For hver øvelse det siste settet kameraet telte: bevegelsesutslag, varighet per repetisjon og variasjonen i den, med bånd. KYDON viser bare en endring over målefeilen og sammenligner bare det som er sammenlignbart. Ikke kontrollert mot et måleapparat; ingen vurdering.",
+    "sets": "Kamerasett: {{count}} · sist {{date}}",
+    "rom": "Bevegelsesutslag",
+    "duration": "Varighet per repetisjon",
+    "cv": "Variasjon i varigheten",
+    "value": "{{value}}{{unit}}",
+    "valueBand": "{{value}} ± {{band}}{{unit}}",
+    "notMeasured": "ikke målt",
+    "unnamed": "Øvelse uten navn",
+    "change": {
+      "higher": "høyere enn forrige sammenlignbare sett: +{{pct}} % (påvisbar fra {{min}} %)",
+      "lower": "lavere enn forrige sammenlignbare sett: −{{pct}} % (påvisbar fra {{min}} %)",
+      "within_noise": "som forrige sammenlignbare sett – innenfor målefeilen (påvisbar fra {{min}} %)",
+      "unknown_error": "En endring kan først vurderes fra fire sammenlignbare sett"
     }
   }
 }

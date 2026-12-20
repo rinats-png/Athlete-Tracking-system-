@@ -40,6 +40,7 @@ import {
   type StoredCockpit,
   type StoredInsightState,
   type StoredMotionEntry,
+  type StoredCalibration,
   type StoredMeal,
   type StoredNutrition,
   type StoredHealth,
@@ -51,7 +52,9 @@ import {
   type StoredResult,
   type StoredPlanCompletion,
 } from './localStore'
-import { workoutFromSets } from '@/domain/setLog'
+import { workoutFromSets, type SetLogEntry } from '@/domain/setLog'
+import { compactWorkoutsMotion, keepCalibrations, withoutMotion } from '@/domain/motionRecord'
+import type { CalibrationRecordV1 } from '@/domain/biomech/types'
 import { completionResultFields } from '@/domain/workoutResult'
 import { applySubstitution } from '@/domain/adaptation'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
@@ -185,9 +188,9 @@ export interface AppDataValue {
   saveTrainingBlock: (block: StoredTrainingBlock) => void
   deleteTrainingBlock: (id: string) => void
   /** Eine geplante Einheit als erledigt eintragen: Block und Tagebuch (Last) in einem Schritt. */
-  completePlannedSession: (input: { blockId: string; sessionId: string; day: string; durationMin: number; rpe: number; kind: 'strength' | 'endurance'; hr?: { avg: number; max: number } | null; feedback?: number | null; pain?: boolean; planDay?: string | null; sets?: StoredPlanCompletion['sets']; swaps?: StoredPlanCompletion['swaps']; title?: string; substitutions?: { from: string; fromName: string; to: string; toName: string }[]; result?: { rounds?: number | null; reps?: number | null; distanceM?: number | null } | null }) => void
+  completePlannedSession: (input: { blockId: string; sessionId: string; day: string; durationMin: number; rpe: number; kind: 'strength' | 'endurance'; hr?: { avg: number; max: number } | null; feedback?: number | null; pain?: boolean; planDay?: string | null; sets?: SetLogEntry[]; swaps?: StoredPlanCompletion['swaps']; title?: string; substitutions?: { from: string; fromName: string; to: string; toName: string }[]; result?: { rounds?: number | null; reps?: number | null; distanceM?: number | null } | null }) => void
   /** Freies Training (ohne Termin im Plan): Einheit ins Tagebuch, Sätze ins Trainingslog. Hakt keinen Termin ab. */
-  logFreeSession: (input: { day: string; title: string; durationMin: number; rpe: number; kind: 'strength' | 'endurance'; sets?: StoredPlanCompletion['sets']; result?: { rounds?: number; reps?: number; distanceM?: number }; note?: string }) => void
+  logFreeSession: (input: { day: string; title: string; durationMin: number; rpe: number; kind: 'strength' | 'endurance'; sets?: SetLogEntry[]; result?: { rounds?: number; reps?: number; distanceM?: number }; note?: string }) => void
   /** Aktivitäten aus einem Import übernehmen; schon vorhandene (gleiche Kennung) bleiben, wie sie sind. Gibt die Zahl neuer zurück. */
   importActivities: (list: StoredActivity[]) => number
   /** Einheiten aus Strong/Hevy übernehmen; schon vorhandene (gleiche Kennung) bleiben unberührt. Gibt die Zahl der neuen zurück. */
@@ -218,6 +221,13 @@ export interface AppDataValue {
   motionEntries: StoredMotionEntry[]
   saveMotionEntry: (entry: StoredMotionEntry) => void
   deleteMotionEntry: (id: string) => void
+  /**
+   * Individuelle Kalibrierungen der Kamera (R12.7, ab Version 49): jüngste
+   * zuerst, je Ansicht höchstens drei (`keepCalibrations`).
+   */
+  calibrations: StoredCalibration[]
+  saveCalibration: (record: CalibrationRecordV1) => void
+  deleteCalibration: (id: string) => void
   /** Höchstalter je Test für den KYDON-Coach, je Athlet (ab Version 48; vorher `kydon.coachMaxAge.v1`). */
   coachMaxAge: MaxAgeSettings
   saveCoachMaxAge: (settings: MaxAgeSettings) => void
@@ -892,7 +902,9 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             }
             diary = diary.filter((e) => !isEmptyEntry(e))
             const saved: StoredWorkout = { ...workout, diarySessionId: wantsSession ? sessionId : null, updatedAt: now }
-            return { ...a, diary, workouts: [...a.workouts.filter((w) => w.id !== workout.id), saved] }
+            const others = a.workouts.filter((w) => w.id !== workout.id)
+            // Mit Bewegungsdaten: Grenzen im Gerätespeicher (R12.9) einhalten.
+            return { ...a, diary, workouts: saved.exercises.some((ex) => ex.sets.some((x) => x.motion)) ? compactWorkoutsMotion([...others, saved]) : [...others, saved] }
           }),
         })
       },
@@ -935,12 +947,14 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             const diary = existing
               ? a.diary.map((e) => (e.day === day ? { ...e, sessions: [...e.sessions, session], updatedAt: now } : e))
               : [...a.diary, { id: newId(), day, weightKg: null, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [session], note: '', createdAt: now, updatedAt: now }]
-            const completion = { sessionId, day, durationMin, rpe, diarySessionId, avgHr: hr?.avg ?? null, maxHr: hr?.max ?? null, feedback: feedback ?? null, pain: pain ?? false, planDay: planned === day ? null : planned, sets: (sets ?? []).slice(0, 160), swaps: (swaps ?? []).slice(0, 12), ...completionResultFields(result) }
+            const logged = (sets ?? []).slice(0, 160)
+            // Bewegungsdaten (R12.9) stehen nur am Training, nicht doppelt an der Erledigung.
+            const completion = { sessionId, day, durationMin, rpe, diarySessionId, avgHr: hr?.avg ?? null, maxHr: hr?.max ?? null, feedback: feedback ?? null, pain: pain ?? false, planDay: planned === day ? null : planned, sets: logged.map(withoutMotion), swaps: (swaps ?? []).slice(0, 12), ...completionResultFields(result) }
             // Sätze mit Wiederholungen auch ins Trainingslog (Verlauf, e1RM); die Last bleibt beim Tagebuch.
-            const workout = workoutFromSets(completion.sets, { id: newId(), day, title: title ?? '', diarySessionId, now, newId, legacyOf: (id) => REGISTRY_TO_LEGACY[id] })
+            const workout = workoutFromSets(logged, { id: newId(), day, title: title ?? '', diarySessionId, now, newId, legacyOf: (id) => REGISTRY_TO_LEGACY[id] })
             // Ersatz «auch künftig»: in den folgenden Einheiten tauschen, als neue Planversion (rücknehmbar).
             const withSubs = (b: StoredTrainingBlock) => (substitutions ?? []).reduce((acc, sub) => applySubstitution(acc, sub, { id: newId(), now, today: day }), b)
-            return { ...a, diary, workouts: workout ? [...a.workouts, workout] : a.workouts, trainingBlocks: a.trainingBlocks.map((b) => (b.id === blockId ? withSubs({ ...b, completions: [...b.completions, completion], updatedAt: now }) : b)) }
+            return { ...a, diary, workouts: workout ? compactWorkoutsMotion([...a.workouts, workout]) : a.workouts, trainingBlocks: a.trainingBlocks.map((b) => (b.id === blockId ? withSubs({ ...b, completions: [...b.completions, completion], updatedAt: now }) : b)) }
           }),
         })
       },
@@ -959,7 +973,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
               ? a.diary.map((e) => (e.day === day ? { ...e, sessions: [...e.sessions, session], updatedAt: now } : e))
               : [...a.diary, { id: newId(), day, weightKg: null, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [session], note: '', createdAt: now, updatedAt: now }]
             const workout = workoutFromSets((sets ?? []).slice(0, 160), { id: newId(), day, title, diarySessionId, now, newId, legacyOf: (id) => REGISTRY_TO_LEGACY[id] })
-            return { ...a, diary, workouts: workout ? [...a.workouts, workout] : a.workouts }
+            return { ...a, diary, workouts: workout ? compactWorkoutsMotion([...a.workouts, workout]) : a.workouts }
           }),
         })
       },
@@ -999,6 +1013,15 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       deleteMotionEntry: (id) => {
         const current = storeRef.current
         commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, motionEntries: (a.motionEntries ?? []).filter((m) => m.id !== id) } : a)) })
+      },
+      calibrations: store.athletes.find((a) => a.id === store.activeAthleteId)?.calibrations ?? [],
+      saveCalibration: (record) => {
+        const current = storeRef.current
+        commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, calibrations: keepCalibrations(a.calibrations ?? [], record) } : a)) })
+      },
+      deleteCalibration: (id) => {
+        const current = storeRef.current
+        commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, calibrations: (a.calibrations ?? []).filter((c) => c.id !== id) } : a)) })
       },
       coachMaxAge: cleanMaxAgeSettings(store.athletes.find((a) => a.id === store.activeAthleteId)?.coachMaxAge ?? null),
       saveCoachMaxAge: (settings) => {

@@ -22,6 +22,7 @@ import {
   type LoadSet,
   type PlateFit,
 } from '@/domain/barPath'
+import { withBarPathDetail } from '@/domain/motionRecord'
 import { cameraRecordFrom } from '@/domain/barPathBench'
 import { BAR_PATH_VALIDATION } from '@/data/barPathValidation'
 import { openVideoFile, type VideoHandle } from '@/lib/videoFrames'
@@ -236,7 +237,12 @@ export function BarPathScreen() {
           release={release}
           num={num}
           onAgain={reset}
-          onSave={(run) => saveMotionEntry(barPathEntry(run.result, { id: newId(), now: new Date().toISOString(), exerciseId, plateCm: plateCmOf(plateM), withAbsolute: showAbsolute }))}
+          onSave={(run, loadKg) =>
+            saveMotionEntry(
+              // Ab Schema 49: je Wiederholung Phasen, Minimum, seitliche Abweichung mit Grund; Last und Stufe (R12.9).
+              withBarPathDetail(barPathEntry(run.result, { id: newId(), now: new Date().toISOString(), exerciseId, plateCm: plateCmOf(plateM), withAbsolute: showAbsolute }), run.result, { loadKg, stage: release.stage, withAbsolute: showAbsolute }),
+            )
+          }
           loadSets={loadSets}
           onAddLoad={(set) => setLoadSets((l) => [...l, set])}
           onClearLoads={() => setLoadSets([])}
@@ -337,7 +343,7 @@ function Result({
   release: BarPathRelease
   num: (v: number, d: number) => string
   onAgain: () => void
-  onSave: (run: BarPathRun) => void
+  onSave: (run: BarPathRun, loadKg: number | null) => void
   loadSets: LoadSet[]
   onAddLoad: (set: LoadSet) => void
   onClearLoads: () => void
@@ -570,7 +576,7 @@ function Result({
           saved={saved}
           testId="bar-path-save"
           onSave={() => {
-            onSave(run)
+            onSave(run, Number.isFinite(kg) && kg > 0 ? kg : null)
             setSaved(true)
           }}
         />

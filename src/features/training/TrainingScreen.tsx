@@ -30,6 +30,7 @@ import { WorkoutEditor } from './WorkoutEditor'
 import { MuscleBars } from './MuscleBars'
 import { E1rmTrend } from './E1rmTrend'
 import { WorkoutImportPanel } from './WorkoutImportPanel'
+import { MotionTrendPanel } from './MotionTrendPanel'
 
 // Die Körperumrisse (rund 100 KB) kommen erst, wenn die Karte gezeigt wird.
 const MuscleMap = lazy(() => import('./MuscleMap'))
@@ -210,6 +211,9 @@ export function TrainingScreen() {
               </ul>
             )}
           </Panel>
+
+          {/* Bewegung aus der Kamera je Übung (R12.9); erscheint nur mit Kamerasätzen. */}
+          <MotionTrendPanel workouts={workouts} />
         </div>
 
         <div className="space-y-4">

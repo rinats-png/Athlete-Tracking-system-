@@ -28,6 +28,9 @@ import {
   type ValidatedDecision,
   type ValidatedInsightState,
   type ValidatedMotionEntry,
+  type ValidatedMotionSet,
+  type ValidatedMotionRep,
+  type ValidatedCalibration,
   type ValidatedCoachMaxAge,
   type ValidatedCockpit,
   type ValidatedMeal,
@@ -109,6 +112,11 @@ export type StoredDecision = ValidatedDecision
 export type StoredInsightState = ValidatedInsightState
 /** Gespeicherte Lauf- oder Hantelanalyse: nur Kennzahlen, fest «nicht validiert» (ab Version 48). */
 export type StoredMotionEntry = ValidatedMotionEntry
+/** Bewegungsdaten eines Kamerasatzes am Trainingssatz (ab Version 49, `domain/motionRecord.ts`). */
+export type StoredMotionSet = ValidatedMotionSet
+export type StoredMotionRep = ValidatedMotionRep
+/** Individuelle Kalibrierung der Kamera (ab Version 49, R12.7). */
+export type StoredCalibration = ValidatedCalibration
 export type StoredCoachMaxAge = ValidatedCoachMaxAge
 export type StoredCockpit = ValidatedCockpit
 export type StoredMeal = ValidatedMeal

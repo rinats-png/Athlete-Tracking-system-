@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { FOCUS_HARD_LIMIT, FOCUS_NOTE_MAX } from '@/domain/trainingFocus'
+import { CALIBRATION_KEYS_MAX, CALIBRATION_MAX, MOTION_FEATURE_MAX, MOTION_REP_DETAIL_MAX } from '@/domain/motionRecord'
 
 /**
  * Schema, Validierung und Migration des lokalen Bestands.
@@ -18,7 +19,7 @@ import { FOCUS_HARD_LIMIT, FOCUS_NOTE_MAX } from '@/domain/trainingFocus'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 48
+export const CURRENT_SCHEMA_VERSION = 49
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -667,6 +668,137 @@ const diaryEntrySchema = z.object({
  */
 const setKindSchema = z.enum(['warmup', 'drop']).optional()
 
+/**
+ * Bewegungsdaten eines Kamerasatzes (ab Version 49, R12.9,
+ * `domain/motionRecord.ts`, Format in docs/r12/bewegungsdaten.md).
+ *
+ * NUR VERDICHTETE ZAHLEN: kein Video, kein Bild, keine Bild-für-Bild-Punkte.
+ * Je Wiederholung eine Zeile (höchstens {@link MOTION_REP_DETAIL_MAX}), je
+ * Satz die Kennzahlen. Ältere Sätze verlieren die Zeilen je Wiederholung
+ * (`compactWorkoutsMotion`), die Satzkennzahlen bleiben. «Nicht gemessen» ist
+ * null, nie 0. Kurze Schlüssel, weil jeder Satz im Gerätespeicher liegt.
+ *
+ * Kennungen von Merkmalen, Winkeln und Gründen sind bewusst freie Zeichen-
+ * ketten: kommt ein neues Merkmal dazu, bleibt ein älterer Stand lesbar.
+ */
+const motionRepSchema = z.object({
+  /** `Rep.index` des Zählers. */
+  i: z.number().int().min(0).max(999),
+  /** Beginn relativ zum Beginn der ersten Wiederholung, s. */
+  t: finite.min(0).max(36000),
+  /** Dauer Beginn → Zählung, erster Weg, Rückweg (s); null ohne belastbare Zeit. */
+  d: finite.min(0).max(600).nullable().default(null),
+  p1: finite.min(0).max(600).nullable().default(null),
+  p2: finite.min(0).max(600).nullable().default(null),
+  /** Bewegungsumfang, Ausgangs- und Umkehrwert der Zählgröße (Einheit des Satzes). */
+  rom: finite.min(-1000).max(1000),
+  top: finite.min(-1000).max(1000),
+  bot: finite.min(-1000).max(1000),
+  /** Weitere Winkel: kleinster und größter Wert in der Wiederholung. */
+  ang: z.record(z.string().max(30), z.tuple([finite, finite])).optional(),
+  /** Relatives Tempo im Rückweg (Einheit/s); null ohne belastbare Zeit. */
+  v: finite.min(-100000).max(100000).nullable().default(null),
+  /** Messqualität: Bilder, mittlere Sichtbarkeit, erkannte Ansicht und ihr Anteil. */
+  q: z
+    .object({
+      f: z.number().int().min(0).max(100000),
+      vis: finite.min(0).max(1).nullable(),
+      view: z.enum(['side', 'front', 'unclear']),
+      vs: finite.min(0).max(1),
+    })
+    .nullable()
+    .default(null),
+  /** Anteil erfüllter, messbarer Pflichtmerkmale (0..1); null ohne Bewegungsmodell. */
+  ful: finite.min(0).max(1).nullable().default(null),
+  /** Beobachtete Positionsmerkmale: 1 ja, 0 nein, null nicht messbar. */
+  ft: z.record(z.string().max(30), z.union([z.literal(0), z.literal(1)]).nullable()).optional(),
+  /** Erkennung unterbrochen: Lücke länger als die Glättung überbrückt. */
+  gap: z.literal(true).optional(),
+})
+
+const motionStatSchema = z.object({ mean: finite, sd: finite.min(0).nullable(), min: finite, max: finite })
+
+const motionSetSchema = z.object({
+  /** Fassung des Formats. Eine neue Fassung bekommt eine Migration. */
+  v: z.literal(1),
+  id: z.string().min(1).max(60),
+  /** Satzende (ISO). */
+  at: isoDate,
+  /** Kameraregel (`data/cameraExercises.ts`). */
+  rule: z.string().min(1).max(60),
+  unit: z.enum(['deg', 'percent']),
+  /** Fassung von Zählung und Verdichtung (`MOTION_ALGO_VERSION`); verglichen wird nur Gleiches. */
+  algo: z.string().min(1).max(20),
+  /** Posenmodell mit Prüfsummenanfang, z. B. `pose_landmarker_lite/59929e1d`. */
+  model: z.string().max(60).nullable().default(null),
+  /** Entwicklungsstufe und Eignung des Bewegungsmodells zum Messzeitpunkt. */
+  stage: z.number().int().min(0).max(6).nullable().default(null),
+  suit: z.enum(['suitable', 'limited']).nullable().default(null),
+  /** Tatsächliche Verarbeitungsrate (Bilder mit Winkel je s) und Rauschen des Rohwinkels. */
+  fps: finite.min(0).max(1000).nullable().default(null),
+  noise: finite.min(0).max(1000).nullable().default(null),
+  /** Von der Kamera gezählt; Korrektur von Hand (−/+). */
+  counted: z.number().int().min(0).max(1000),
+  adjust: z.number().int().min(-1000).max(1000).default(0),
+  /** Aufstellhilfe erfüllt. */
+  setup: z.boolean().default(false),
+  /** Was `p1`/`p2` sind: exzentrisch zuerst, konzentrisch zuerst, oder ohne Richtung (null). */
+  order: z.enum(['ecc-con', 'con-ecc']).nullable().default(null),
+  /** Wiederholungen und davon mit belastbarer Zeit. */
+  n: z.number().int().min(0).max(1000),
+  nt: z.number().int().min(0).max(1000),
+  dur: motionStatSchema.nullable().default(null),
+  vel: motionStatSchema.nullable().default(null),
+  /** Schnellste und langsamste Wiederholung nach Tempo (`i`). */
+  fast: z.number().int().min(0).max(999).nullable().default(null),
+  slow: z.number().int().min(0).max(999).nullable().default(null),
+  /** Tempoverlust gegen den Messfehler (`cameraVelocityLoss`). */
+  loss: z.object({ pct: finite, band: finite.min(0).nullable(), noise: z.boolean() }).nullable().default(null),
+  rom: motionStatSchema.nullable().default(null),
+  /** Umfang zweite gegen erste Hälfte (je `k` Wiederholungen, mindestens drei), mit 95-%-Band aus der Streuung im Satz. */
+  romCh: z.object({ d: finite, band: finite.min(0), beyond: z.boolean(), k: z.number().int().min(1).max(500) }).nullable().default(null),
+  /** Variationskoeffizient (%) von Dauer und Umfang; null unter drei Werten. */
+  cv: z.object({ dur: finite.min(0).nullable(), rom: finite.min(0).nullable() }).default(() => ({ dur: null, rom: null })),
+  /** Messzuverlässigkeit des Satzes. */
+  qual: z
+    .object({
+      vis: finite.min(0).max(1).nullable(),
+      view: z.enum(['side', 'front', 'unclear']).nullable(),
+      vs: finite.min(0).max(1).nullable(),
+      frames: z.number().int().min(0).max(100000).nullable(),
+    })
+    .nullable()
+    .default(null),
+  /** Nicht gezählte Zyklen je Grund. */
+  skip: z
+    .object({ rej: z.record(z.string().max(40), z.number().int().min(0).max(1000)), una: z.record(z.string().max(40), z.number().int().min(0).max(1000)) })
+    .default(() => ({ rej: {}, una: {} })),
+  /** Links-rechts je Merkmal (R12.6), nur über der Unsicherheit beider Seiten «beyond». */
+  lr: z
+    .array(z.object({ id: z.string().max(60), unit: z.string().max(10), l: finite, r: finite, d: finite, u: finite.min(0), beyond: z.boolean() }))
+    .max(MOTION_FEATURE_MAX)
+    .default([]),
+  /** Merkmale je Satz verdichtet: Mittel, Streuung, mittlere Unsicherheit und Qualität. */
+  feat: z
+    .array(
+      z.object({
+        id: z.string().max(60),
+        unit: z.string().max(10),
+        side: z.enum(['L', 'R']).optional(),
+        n: z.number().int().min(1).max(1000),
+        m: finite,
+        sd: finite.min(0).nullable(),
+        u: finite.min(0),
+        q: finite.min(0).max(1),
+      }),
+    )
+    .max(MOTION_FEATURE_MAX)
+    .default([]),
+  reps: z.array(motionRepSchema).max(MOTION_REP_DETAIL_MAX).default([]),
+  /** Zeilen je Wiederholung wurden zugunsten des Speichers entfernt. */
+  cmp: z.literal(true).optional(),
+})
+
 const workoutSetSchema = z.object({
   id: z.string().min(1),
   weightKg: finite.min(0).max(1000),
@@ -688,6 +820,12 @@ const workoutSetSchema = z.object({
    * e1RM; ein Drop-Satz ist ein Arbeitssatz mit reduzierter Last direkt danach.
    */
   kind: setKindSchema,
+  /**
+   * Bewegungsdaten, wenn die Kamera mitgezählt hat (ab Version 49). Eine
+   * beschädigte Zusammenfassung fällt allein weg (`catch`) — sie darf nie den
+   * Satz oder das Training kosten, das nur ganz oder gar nicht geladen wird.
+   */
+  motion: motionSetSchema.optional().catch(undefined),
 })
 
 const workoutExerciseSchema = z.object({
@@ -1371,6 +1509,67 @@ const insightStateSchema = z.object({
  * kein Messfehler aus echten Videos vorliegt.
  */
 const bandValue = z.object({ value: finite, band: finite.min(0) })
+/**
+ * Erweiterte Laufanalyse (ab Version 49, optional; `domain/gaitProfile.ts`,
+ * R12.10): Perspektive, Umgebung, wirksame Bildrate, je Kennzahl Wert mit
+ * Band oder «nicht bestimmbar» mit Grund, Seitenunterschied der Schrittzeit,
+ * erste gegen zweite Hälfte. Keine Winkelkurven, keine Zeitreihen.
+ * Kennungen und Gründe als Zeichenketten: neue Kennzahlen bleiben lesbar.
+ */
+const gaitProSchema = z.object({
+  view: z.enum(['side', 'front', 'back', 'oblique', 'unknown']),
+  setting: z.enum(['treadmill', 'outdoor']).nullable().default(null),
+  fps: finite.min(0).max(2000),
+  metrics: z
+    .array(
+      z.object({
+        id: z.string().min(1).max(30),
+        unit: z.string().max(10),
+        value: finite.nullable().default(null),
+        band: finite.min(0).nullable().default(null),
+        n: z.number().int().min(0).max(100000).nullable().default(null),
+        /** Wert unter der Messgrenze (nur Streuung). */
+        floor: z.literal(true).optional(),
+        /** Grund für «nicht bestimmbar»; null, wenn ein Wert steht. */
+        reason: z.string().max(30).nullable().default(null),
+      }),
+    )
+    .max(30)
+    .default([]),
+  sides: z.object({ lMs: finite, rMs: finite, asymPct: finite, bandPct: finite.min(0), beyond: z.boolean() }).nullable().default(null),
+  sections: z
+    .array(
+      z.object({
+        metric: z.string().min(1).max(30),
+        unit: z.string().max(10),
+        first: z.object({ mean: finite, n: z.number().int().min(0).max(100000) }),
+        second: z.object({ mean: finite, n: z.number().int().min(0).max(100000) }),
+        diff: finite,
+        threshold: finite.min(0),
+        beyond: z.boolean(),
+      }),
+    )
+    .max(10)
+    .default([]),
+})
+/** Eine Wiederholung der Hantelanalyse (ab Version 49), s. `barPathSummarySchema.repDetail`. */
+const barRepDetailSchema = z.object({
+  i: z.number().int().min(0).max(999),
+  /** Warum die Geschwindigkeit fehlt: Lücke, geringe Abdeckung, abgeschnitten; null = gemessen. */
+  omit: z.enum(['gap', 'coverage', 'truncated']).nullable().default(null),
+  /** Tempo relativ zur schnellsten (%); m/s (nur mit Freigabe). */
+  rel: finite.min(0).max(1000).nullable().default(null),
+  mv: finite.min(0).max(20).nullable().default(null),
+  /** Phasen (s): Exzentrik, Pause unten, Konzentrik, Dauer. */
+  ecc: finite.min(0).max(60).nullable().default(null),
+  pause: finite.min(0).max(60).nullable().default(null),
+  con: finite.min(0).max(60).nullable().default(null),
+  dur: finite.min(0).max(120).nullable().default(null),
+  /** Geschwindigkeitsminimum: Lage im Weg (0..1 von unten) und Einbruch (%). */
+  dip: z.object({ pos: finite.min(0).max(1), drop: finite.min(0).max(100) }).nullable().default(null),
+  /** Seitliche Abweichung in % des senkrechten Wegs. */
+  lat: finite.min(0).max(1000).nullable().default(null),
+})
 const gaitSummarySchema = z.object({
   frameRate: finite.min(0).max(2000),
   durationS: finite.min(0).max(600),
@@ -1388,6 +1587,8 @@ const gaitSummarySchema = z.object({
     .default(null),
   stepLengthM: bandValue.nullable().default(null),
   warnings: z.array(z.string().max(40)).max(10).default([]),
+  /** Ab Version 49, optional. */
+  pro: gaitProSchema.optional(),
 })
 const barPathSummarySchema = z.object({
   /** Übung aus der Bibliothek, wenn der Bildschirm von einer Übung aus geöffnet wurde. */
@@ -1404,6 +1605,45 @@ const barPathSummarySchema = z.object({
    */
   meanVelocity: z.array(finite.min(0).max(20)).max(100).default([]),
   plateCm: finite.min(20).max(60).nullable().default(null),
+  /**
+   * Ab Version 49 (Wunsch aus docs/r12/hantelanalyse.md §12), optional: je
+   * Wiederholung eine Zeile mit Grund, wenn etwas fehlt — anders als
+   * `relativePct`/`meanVelocity`, die bei einer Lücke ganz leer bleiben.
+   * Skalenfrei bis auf `mv` (m/s nur, wenn absolute Werte gezeigt werden
+   * durften). Keine Bahn, keine Zeitreihe.
+   */
+  repDetail: z.array(barRepDetailSchema).max(100).optional(),
+  /** Last in kg, wenn eingegeben (ab Version 49). */
+  loadKg: finite.min(0).max(1000).nullable().optional(),
+  /** Entwicklungsstufe der Auswertung zum Messzeitpunkt (`barPathRelease().stage`, ab Version 49). */
+  stage: z.number().int().min(0).max(6).optional(),
+})
+/**
+ * Sprungauswertung (ab Version 49, Vorschlag docs/r12/sprungdiagnostik.md §8,
+ * unverändert übernommen): nur gezeigte Werte mit Band, verweigerte als null.
+ */
+const bandedSchema = z.object({ value: finite, lo: finite, hi: finite })
+const jumpSummarySchema = z.object({
+  test: z.enum(['cmj', 'sj', 'dj', 'rj', 'single', 'slj']),
+  realFps: finite.min(0).max(2000),
+  slowFactor: z.number().int().min(1).max(16),
+  /** Mindestens ein Ereignis von Hand gesetzt. */
+  manual: z.boolean(),
+  timebase: z.enum(['consistent', 'inconsistent', 'unchecked']),
+  dropHeightCm: finite.min(0).max(150).nullable().default(null),
+  reps: z
+    .array(
+      z.object({
+        flightMs: bandedSchema.nullable(),
+        heightCm: bandedSchema.nullable(),
+        contactMs: bandedSchema.nullable(),
+        rsi: bandedSchema.nullable(),
+      }),
+    )
+    .max(60),
+  distanceCm: bandedSchema.nullable().default(null),
+  jumpSide: z.enum(['L', 'R']).nullable().default(null),
+  warnings: z.array(z.string().max(40)).max(20).default([]),
 })
 const motionEntryBase = {
   id: z.string().min(1),
@@ -1418,7 +1658,31 @@ const motionEntryBase = {
 const motionEntrySchema = z.discriminatedUnion('kind', [
   z.object({ ...motionEntryBase, kind: z.literal('gait'), gait: gaitSummarySchema }),
   z.object({ ...motionEntryBase, kind: z.literal('bar_path'), barPath: barPathSummarySchema }),
+  z.object({ ...motionEntryBase, kind: z.literal('jump'), jump: jumpSummarySchema }),
 ])
+
+/**
+ * Individuelle Kalibrierung (R12.7, `CalibrationRecordV1` in
+ * `domain/biomech/types.ts`; ab Version 49). Wenige Einträge, je Ansicht die
+ * neuesten (`keepCalibrations`). Schlüssel sind Merkmals- und
+ * Segmentkennungen; höchstens {@link CALIBRATION_KEYS_MAX} je Tabelle.
+ */
+const calibrationTable = <T extends z.ZodTypeAny>(value: T) =>
+  z.record(z.string().max(60), value).refine((o) => Object.keys(o).length <= CALIBRATION_KEYS_MAX, { message: `höchstens ${CALIBRATION_KEYS_MAX} Einträge` })
+const calibrationSchema = z.object({
+  v: z.literal(1),
+  id: z.string().min(1).max(60),
+  createdAt: isoDate,
+  algo: z.string().min(1).max(20),
+  view: z.enum(['side', 'front', 'oblique']),
+  distance: finite.min(0).max(10).nullable(),
+  segments: calibrationTable(finite),
+  neutral: calibrationTable(finite),
+  rom: calibrationTable(z.object({ min: finite, max: finite })),
+  sideDiff: calibrationTable(finite),
+  tempo: calibrationTable(finite.min(0).max(600)),
+  quality: finite.min(0).max(1),
+})
 
 /**
  * Höchstalter je Test für den KYDON-Coach (ab Version 48,
@@ -1515,6 +1779,8 @@ const athleteSchema = z.object({
   motionEntries: z.array(motionEntrySchema).max(200).default([]),
   /** Eingestelltes Höchstalter je Test für den KYDON-Coach (ab Version 48). */
   coachMaxAge: coachMaxAgeSchema.default(() => ({ defaultDays: null, perTest: {} })),
+  /** Individuelle Kalibrierungen der Kamera (ab Version 49), höchstens {@link CALIBRATION_MAX}. */
+  calibrations: z.array(calibrationSchema).max(CALIBRATION_MAX).default([]),
   createdAt: isoDate,
 })
 
@@ -1565,6 +1831,9 @@ export type ValidatedWorkoutSet = z.infer<typeof workoutSetSchema>
 export type ValidatedDecision = z.infer<typeof decisionSchema>
 export type ValidatedInsightState = z.infer<typeof insightStateSchema>
 export type ValidatedMotionEntry = z.infer<typeof motionEntrySchema>
+export type ValidatedMotionSet = z.infer<typeof motionSetSchema>
+export type ValidatedMotionRep = z.infer<typeof motionRepSchema>
+export type ValidatedCalibration = z.infer<typeof calibrationSchema>
 export type ValidatedCoachMaxAge = z.infer<typeof coachMaxAgeSchema>
 export type ValidatedCockpit = z.infer<typeof cockpitThresholdsSchema>
 export type ValidatedMeal = z.infer<typeof mealSchema>
@@ -2269,6 +2538,18 @@ export const MIGRATIONS: Migration[] = [
       })),
     }),
   },
+  {
+    from: 48,
+    to: 49,
+    describe: 'Bewegungsdaten je Kamerasatz am Trainingssatz, Kalibrierungen der Kamera am Athleten, Sprungauswertung als Bewegungsanalyse; erweiterte Lauf- und Hantelzusammenfassung (alles optional, nur verdichtete Zahlen)',
+    // Nur die neue Liste beginnt leer. Bestehende Sätze und Bewegungsanalysen
+    // bleiben, wie sie sind: alle neuen Felder sind optional.
+    run: (data: any) => ({
+      ...data,
+      version: 49,
+      athletes: (data.athletes ?? []).map((athlete: any) => ({ ...athlete, calibrations: athlete.calibrations ?? [] })),
+    }),
+  },
 ]
 
 export interface LoadReport {
@@ -2342,6 +2623,7 @@ export function emptyAthlete(id = 'athlete-1'): ValidatedAthlete {
     insightState: [],
     motionEntries: [],
     coachMaxAge: { defaultDays: null, perTest: {} },
+    calibrations: [],
     createdAt: new Date().toISOString(),
   }
 }
@@ -2388,6 +2670,11 @@ export function parseStoredData(raw: unknown): ParseOutcome {
       if (working.version === migration.from) working = migration.run(working)
     }
   }
+
+  // Bewegungsdaten an Trainingssätzen (ab Version 49) vorab prüfen: eine
+  // beschädigte Zusammenfassung kommt mit Rohwert in den Bericht und fällt
+  // allein weg, statt das ganze Training mitzunehmen.
+  working = quarantineSetMotion(working, report)
 
   // Erst das Ganze versuchen; scheitert es, Datensatz für Datensatz retten.
   const whole = storedDataSchema.safeParse(working)
@@ -2460,6 +2747,48 @@ export function parseStoredData(raw: unknown): ParseOutcome {
   // dann nur mit den Athleten — die Felder oben sind im Bericht benannt.
   reject(report, 'store', '-', firstIssue(salvaged.error), top)
   return { data: { ...emptyData(), athletes, activeAthleteId: activeId }, report }
+}
+
+/**
+ * Bewegungsdaten an Trainingssätzen prüfen, bevor der Bestand geprüft wird.
+ * Ungültige Zusammenfassungen landen mit Rohwert in der Quarantäne und werden
+ * entfernt; alles andere bleibt unberührt (dieselben Objekte, wo nichts
+ * fehlte). Ohne diesen Schritt würde `motion.catch` sie still verwerfen.
+ */
+function quarantineSetMotion(working: any, report: LoadReport): any {
+  if (!isPlainObject(working) || !Array.isArray(working.athletes)) return working
+  let changed = false
+  const athletes = working.athletes.map((athlete: unknown) => {
+    if (!isPlainObject(athlete) || !Array.isArray(athlete.workouts)) return athlete
+    let touched = false
+    const workouts = athlete.workouts.map((workout: unknown) => {
+      if (!isPlainObject(workout) || !Array.isArray(workout.exercises)) return workout
+      let hit = false
+      const exercises = workout.exercises.map((exercise: unknown) => {
+        if (!isPlainObject(exercise) || !Array.isArray(exercise.sets)) return exercise
+        let bad = false
+        const sets = exercise.sets.map((set: unknown) => {
+          if (!isPlainObject(set) || set.motion === undefined) return set
+          const parsed = motionSetSchema.safeParse(set.motion)
+          if (parsed.success) return set
+          bad = true
+          reject(report, 'workout.motion', `${String(athlete.id ?? '-')}/${String(workout.id ?? '-')}/${String(set.id ?? '-')}`, firstIssue(parsed.error), set.motion)
+          const { motion: _motion, ...rest } = set
+          return rest
+        })
+        if (!bad) return exercise
+        hit = true
+        return { ...exercise, sets }
+      })
+      if (!hit) return workout
+      touched = true
+      return { ...workout, exercises }
+    })
+    if (!touched) return athlete
+    changed = true
+    return { ...athlete, workouts }
+  })
+  return changed ? { ...working, athletes } : working
 }
 
 /** Die Form hinter `.default()`, `.optional()` und `.nullable()`. */

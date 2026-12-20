@@ -2537,7 +2537,7 @@
       "sub": "Kun i denne session, ikke gemt. En forskel tæller først over begge videoers fejl tilsammen.",
       "none": "Intet nøgletal blev vist i begge videoer."
     },
-    "saveScope": "Gemt bliver skridtfrekvens, kontakttid, fodisætning og skridtlængde med fejl – endnu ikke vinkler og sider."
+    "saveScope": "Gemt bliver de viste nøgletal med fejl eller årsag, perspektiv, omgivelser, sider og halvdele – ingen vinkelkurver, ingen video."
   },
   "runs": {
     "eyebrow": "Analyse",
@@ -5513,6 +5513,10 @@
       "loss": "Hastighedstab −{{percent}} % (±{{band}})",
       "lossNoise": "Hastighedstab inden for målefejlen (±{{band}})",
       "velocity": "m/s, ikke kontrolleret: {{values}}"
+    },
+    "jump": {
+      "jumps": "Hop: {{n}}",
+      "height": "Højde {{value}} cm ({{lo}}–{{hi}})"
     }
   },
   "motionModel": {
@@ -5554,6 +5558,24 @@
       "kneesBent": "knæ bøjede",
       "seated": "siddende stilling",
       "shouldersElevated": "skuldre hævet"
+    }
+  },
+  "motionTrend": {
+    "title": "Bevægelse fra kameraet",
+    "why": "For hver øvelse det seneste sæt, kameraet talte: bevægeudslag, varighed pr. gentagelse og dens udsving, med bånd. KYDON viser kun en ændring over målefejlen og sammenligner kun det sammenlignelige. Ikke kontrolleret mod et måleapparat; ingen vurdering.",
+    "sets": "Kamerasæt: {{count}} · senest {{date}}",
+    "rom": "Bevægeudslag",
+    "duration": "Varighed pr. gentagelse",
+    "cv": "Udsving i varigheden",
+    "value": "{{value}}{{unit}}",
+    "valueBand": "{{value}} ± {{band}}{{unit}}",
+    "notMeasured": "ikke målt",
+    "unnamed": "Øvelse uden navn",
+    "change": {
+      "higher": "højere end det forrige sammenlignelige sæt: +{{pct}} % (påviselig fra {{min}} %)",
+      "lower": "lavere end det forrige sammenlignelige sæt: −{{pct}} % (påviselig fra {{min}} %)",
+      "within_noise": "som det forrige sammenlignelige sæt – inden for målefejlen (påviselig fra {{min}} %)",
+      "unknown_error": "En ændring kan først vurderes fra fire sammenlignelige sæt"
     }
   }
 }

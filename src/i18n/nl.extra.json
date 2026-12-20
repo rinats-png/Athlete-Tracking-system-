@@ -2537,7 +2537,7 @@
       "sub": "Alleen in deze sessie, niet opgeslagen. Een verschil telt pas boven de fouten van beide video's samen.",
       "none": "Geen kengetal werd in beide video's getoond."
     },
-    "saveScope": "Opgeslagen worden cadans, contacttijd, voetlanding en staplengte met fout – hoeken en kanten nog niet."
+    "saveScope": "Opgeslagen worden de getoonde kengetallen met fout of reden, perspectief, omgeving, kanten en helften – geen hoekcurves, geen video."
   },
   "runs": {
     "eyebrow": "Analyse",
@@ -5513,6 +5513,10 @@
       "loss": "Snelheidsverlies −{{percent}} % (±{{band}})",
       "lossNoise": "Snelheidsverlies binnen de meetfout (±{{band}})",
       "velocity": "m/s, niet gecontroleerd: {{values}}"
+    },
+    "jump": {
+      "jumps": "Sprongen: {{n}}",
+      "height": "Hoogte {{value}} cm ({{lo}}–{{hi}})"
     }
   },
   "motionModel": {
@@ -5554,6 +5558,24 @@
       "kneesBent": "knieën gebogen",
       "seated": "zithouding",
       "shouldersElevated": "schouders verhoogd"
+    }
+  },
+  "motionTrend": {
+    "title": "Beweging uit de camera",
+    "why": "Per oefening de laatste set die de camera telde: bewegingsuitslag, duur per herhaling en de spreiding daarvan, met band. KYDON toont een verandering alleen boven de meetfout en vergelijkt alleen gelijke metingen. Niet getoetst aan een meetapparaat; geen beoordeling.",
+    "sets": "Camerasets: {{count}} · laatst {{date}}",
+    "rom": "Bewegingsuitslag",
+    "duration": "Duur per herhaling",
+    "cv": "Spreiding van de duur",
+    "value": "{{value}}{{unit}}",
+    "valueBand": "{{value}} ± {{band}}{{unit}}",
+    "notMeasured": "niet gemeten",
+    "unnamed": "Oefening zonder naam",
+    "change": {
+      "higher": "hoger dan de vorige vergelijkbare set: +{{pct}} % (aantoonbaar vanaf {{min}} %)",
+      "lower": "lager dan de vorige vergelijkbare set: −{{pct}} % (aantoonbaar vanaf {{min}} %)",
+      "within_noise": "gelijk aan de vorige vergelijkbare set – binnen de meetfout (aantoonbaar vanaf {{min}} %)",
+      "unknown_error": "Een verandering is pas vanaf vier vergelijkbare sets te beoordelen"
     }
   }
 }

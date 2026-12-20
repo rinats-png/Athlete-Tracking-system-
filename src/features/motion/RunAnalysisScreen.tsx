@@ -11,6 +11,7 @@ import { loadVideoPoseDetector } from '@/lib/pose'
 import { openVideo, readVideoPoses, VIDEO_MAX_SECONDS, type VideoPoses } from '@/lib/videoPose'
 import { readVideoTiming } from '@/lib/videoMeta'
 import { analyzeGait, GAIT_MIN_FPS, gaitEntry, gaitReport, type GaitReport } from '@/domain/gait'
+import { withGaitProfile } from '@/domain/motionRecord'
 import { analyzeFrontal } from '@/domain/gaitFrontal'
 import { gaitKinematics, kinematicsInput } from '@/domain/gaitKinematics'
 import { frontalReport, gaitProfile, type GaitProfile } from '@/domain/gaitProfile'
@@ -39,9 +40,11 @@ import { GaitResult, type Evaluated, type RunSetting } from './GaitResult'
  * GESPEICHERT WIRD NUR AUF WUNSCH UND NUR DIE ZUSAMMENFASSUNG (ab Schema 48):
  * die gezeigten Kennzahlen mit Fehlerband, fest «nicht validiert», mit der
  * Fassung der Auswertung (`gaitEntry`). Video, Bilder und Körperpunkte nie.
- * Winkel, Seiten und Kurven werden (noch) nicht gespeichert — dafür fehlt ein
- * Schemafeld (R12.9). Der Vergleich mit dem vorigen Video lebt nur im
- * Speicher dieser Sitzung.
+ * Ab Schema 49 (R12.9) kommen verdichtete Zahlen dazu (`withGaitProfile`):
+ * Perspektive und Untergrund, je Winkelkennzahl Wert und Band oder «nicht
+ * bestimmbar» mit Grund, Seitenunterschied der Schrittzeit, erste/zweite
+ * Hälfte. Kurven und Zeitreihen nie. Der Vergleich mit dem vorigen Video lebt
+ * nur im Speicher dieser Sitzung.
  *
  * DEMO: Im Demo-Modus gibt es einen künstlichen Läufer statt eines Videos —
  * dieselbe Kette, sichtbar als «künstlich» markiert, ohne Speichern.
@@ -305,7 +308,7 @@ export function RunAnalysisScreen() {
           onApplyCapture={() => again({ kind: ev.source, poses: ev.poses, meta: ev.meta }, { view: ev.view, captureFps })}
           onAgain={reset}
           onHow={() => setHowOpen(true)}
-          onSave={ev.source === 'video' ? (report) => saveMotionEntry(gaitEntry(report, { id: newId(), now: new Date().toISOString(), speedKmh })) : null}
+          onSave={ev.source === 'video' ? (report) => saveMotionEntry(withGaitProfile(gaitEntry(report, { id: newId(), now: new Date().toISOString(), speedKmh }), computed.profile, runSetting)) : null}
         />
       )}
 

@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, Loader2, X } from 'lucide-react'
-import { cameraVelocityLoss, criteriaForSession, estimateView, featureTally, finishCounter, missingPoints, startCounter, startReps, stepCounter, viewMatches, type CounterState, type Landmark, type RepState } from '@/domain/repCounter'
+import { cameraVelocityLoss, counterSummary, criteriaForSession, estimateView, featureTally, finishCounter, missingPoints, startCounter, startReps, stepCounter, viewMatches, type CounterState, type Landmark, type RepState } from '@/domain/repCounter'
+import { fromCounterSummary, POSE_MODEL_LIVE, type MotionSetSummaryV1 } from '@/domain/motionRecord'
+import { newId } from '@/lib/store/localStore'
 import { isDegreeMeasure, type BodyPoint, type CameraExercise } from '@/data/cameraExercises'
 import { planMode } from '@/domain/planMode'
 import { loadPoseDetector, type PoseDetector } from '@/lib/pose'
@@ -25,8 +27,10 @@ import { Row } from '@/components/ui/Row'
  * Was gezählt und mitgemessen wird, steht im Regelkatalog
  * (`data/cameraExercises.ts`); gezählt wird in `domain/repCounter.ts`.
  * Merkmale je Wiederholung sind Messwerte; ein Urteil nur, wo ein
- * Kriterium mit Quelle sichtbar ist (Vorschau oder geprüft). Gespeichert
- * wird davon nichts — nur die Wiederholungszahl geht ins Satz-Log.
+ * Kriterium mit Quelle sichtbar ist (Vorschau oder geprüft). Mit der
+ * Wiederholungszahl geht beim «Satz fertig» die verdichtete Zusammenfassung
+ * des Satzes ins Satz-Log (`domain/motionRecord.ts`, R12.9): Zeiten, Umfang,
+ * relatives Tempo, Qualität je Wiederholung — keine Bilder, keine Punkte.
  *
  * Ansage: die Wiederholungszahl über die Sprachausgabe (`speak`), abschaltbar
  * wie alle Ansagen im Training.
@@ -68,7 +72,8 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
   rule: CameraExercise
   name: string
   target: number | null
-  onSet: (reps: number) => void
+  /** Wiederholungszahl und Bewegungsdaten des Satzes (null: nichts gezählt oder nicht berechenbar). */
+  onSet: (reps: number, motion: MotionSetSummaryV1 | null) => void
   onClose: () => void
 }) {
   const { t } = useTranslation()
@@ -274,8 +279,16 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
   const finish = () => {
     unlockCues(locale)
     // Was noch im Glättungsfenster steckt, zählt mit.
-    const n = finishCounter(counter.current).reps.reps.length
-    onSet(Math.max(0, n + adjust))
+    const done = finishCounter(counter.current)
+    const n = done.reps.reps.length
+    // Die Zusammenfassung darf den Satz nie aufhalten: scheitert sie, geht nur die Zahl ins Log.
+    let motion: MotionSetSummaryV1 | null = null
+    try {
+      if (n > 0) motion = fromCounterSummary(counterSummary(done), { id: newId(), at: new Date().toISOString(), model: POSE_MODEL_LIVE, loss: cameraVelocityLoss(done), adjust, setup: setupPassed })
+    } catch {
+      motion = null
+    }
+    onSet(Math.max(0, n + adjust), motion)
   }
   const startAnyway = () => {
     unlockCues(locale)

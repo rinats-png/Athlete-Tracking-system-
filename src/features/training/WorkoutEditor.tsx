@@ -15,6 +15,7 @@ import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 import { DecimalInput } from '@/components/ui/DecimalInput'
 import { localDay } from '@/domain/diary'
+import { withoutMotion } from '@/domain/motionRecord'
 
 /**
  * Eine Einheit erfassen — ohne Tabelle.
@@ -64,7 +65,8 @@ export function WorkoutEditor({
 
   const addSet = (ex: StoredWorkoutExercise, copyLast: boolean) => {
     const last = ex.sets[ex.sets.length - 1]
-    const next: StoredWorkoutSet = copyLast && last ? { ...last, id: newId() } : { id: newId(), weightKg: 0, reps: 8, rir: null }
+    // Die Kopie übernimmt die Zahlen, nicht die Bewegungsdaten: die gehören zum gemessenen Satz.
+    const next: StoredWorkoutSet = copyLast && last ? { ...withoutMotion(last), id: newId() } : { id: newId(), weightKg: 0, reps: 8, rir: null }
     updateExercise(ex.id, (e) => ({ ...e, sets: [...e.sets, next] }))
   }
   const patchSet = (exId: string, setId: string, p: Partial<StoredWorkoutSet>) =>

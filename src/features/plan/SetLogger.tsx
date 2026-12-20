@@ -4,6 +4,7 @@ import { Camera, Check, Copy, Maximize2, Minus, Plus, Repeat2, Trash2, X } from 
 import { plannedDose, setFieldsFor, substituteOptions, type SetField } from '@/domain/library'
 import { readGear, writeGear } from '@/features/plan/gear'
 import { carryForward, lastSetsAnywhere, type SetLogEntry } from '@/domain/setLog'
+import type { MotionSetSummaryV1 } from '@/domain/motionRecord'
 import type { LibraryExercise } from '@/domain/libraryTypes'
 import type { StoredPlannedSession, StoredTrainingBlock, StoredWorkout } from '@/lib/store/localStore'
 import { ComplexityDot } from '@/features/library/bits'
@@ -89,6 +90,8 @@ export interface Row {
   kind?: 'warmup' | 'drop'
   /** Von Hand geändert: dann übernimmt die Zeile nichts vom vorigen Satz. */
   edited?: boolean
+  /** Bewegungsdaten, wenn die Kamera den Satz gezählt hat (R12.9); wird nicht mitkopiert. */
+  motion?: MotionSetSummaryV1
 }
 
 /** Werte des Einstellungsblatts je Position (nur für diese Einheit). */
@@ -282,7 +285,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       const c = current(i, p)
       ;(rows[i] ?? []).forEach((r, n) => {
         if (!r.done) return
-        sets.push({ part: i, exerciseId: c.id, name: c.name.slice(0, 120) || '—', set: n + 1, reps: r.values.reps ?? null, weightKg: r.values.weightKg ?? null, rir: r.values.rir ?? null, rpe: r.values.rpe ?? null, durationS: r.values.durationS ?? null, distanceM: r.values.distanceM ?? null, ...(r.kind ? { kind: r.kind } : {}) })
+        sets.push({ part: i, exerciseId: c.id, name: c.name.slice(0, 120) || '—', set: n + 1, reps: r.values.reps ?? null, weightKg: r.values.weightKg ?? null, rir: r.values.rir ?? null, rpe: r.values.rpe ?? null, durationS: r.values.durationS ?? null, distanceM: r.values.distanceM ?? null, ...(r.kind ? { kind: r.kind } : {}), ...(r.motion ? { motion: r.motion } : {}) })
       })
     }
     onChange({ sets, swaps, logger: { rows, swaps, restEnd, restTotal, stage } })
@@ -613,8 +616,9 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
             name={focus.name}
             target={focus.targetReps}
             onClose={() => setCamera(false)}
-            onSet={(reps) => {
+            onSet={(reps, motion) => {
               setValue(focus.i, focus.n, 'reps', String(reps))
+              setRows((r) => ({ ...r, [focus.i]: r[focus.i].map((row, k) => (k === focus.n ? { ...row, motion: motion ?? undefined } : row)) }))
               setCamera(false)
               tick(focus.i, focus.n, focus.p, true)
             }}
