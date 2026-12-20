@@ -13,6 +13,7 @@ import { formatDate, formatNumber } from '@/lib/format'
 import { ProcedureContent } from '@/features/tests/ProcedurePanel'
 import type { LibraryProcedure } from '@/data/testProcedureLibrary'
 import type { TestProcedure } from '@/data/testProcedure'
+import { localDay } from '@/domain/diary'
 
 const GROUPS: ObservationGroup[] = ['recovery', 'load', 'environment', 'sensor', 'body', 'screening', 'skill']
 
@@ -35,7 +36,7 @@ export function ObservationScreen() {
 
   const [key, setKey] = useState(ACTIVE_OBSERVATIONS[0].key)
   const [value, setValue] = useState('')
-  const [observedAt, setObservedAt] = useState(() => new Date().toISOString().slice(0, 10))
+  const [observedAt, setObservedAt] = useState(() => localDay())
   const [device, setDevice] = useState('')
   const [note, setNote] = useState('')
 

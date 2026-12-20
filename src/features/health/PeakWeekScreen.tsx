@@ -15,6 +15,7 @@ import { hasConsent, peakSummary, photosOfDay } from '@/domain/health'
 import { PEAK_STAGES } from '@/lib/store/schema'
 import type { StoredPeakDay, StoredPeakWeek } from '@/lib/store/localStore'
 import { cn } from '@/lib/utils'
+import { localDay } from '@/domain/diary'
 
 /**
  * Peak Week als PROTOKOLL.
@@ -110,7 +111,7 @@ export function PeakWeekScreen() {
 
   function NewWeek({ onCreate, onCancel }: { onCreate: (name: string, eventDate: string) => void; onCancel: () => void }) {
     const [name, setName] = useState('')
-    const [eventDate, setEventDate] = useState(new Date().toISOString().slice(0, 10))
+    const [eventDate, setEventDate] = useState(localDay())
     return (
       <div className="mb-3 border border-dashed border-line-strong p-3" data-testid="peak-form">
         <div className="grid gap-3 sm:grid-cols-2">
@@ -239,7 +240,7 @@ export function PeakWeekScreen() {
   }
 
   function DayForm({ week, onSave, onDone }: { week: StoredPeakWeek; onSave: (day: StoredPeakDay) => void; onDone: () => void }) {
-    const [day, setDay] = useState(new Date().toISOString().slice(0, 10))
+    const [day, setDay] = useState(localDay())
     const [stage, setStage] = useState<(typeof PEAK_STAGES)[number]>('peak')
     const [weight, setWeight] = useState('')
     const [look, setLook] = useState<number | null>(null)

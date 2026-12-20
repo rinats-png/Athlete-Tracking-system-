@@ -28,6 +28,7 @@ import { blockText, diaryKindOf, sessionName, sessionSource } from '@/features/p
 import { cn } from '@/lib/utils'
 import { CoverImage } from '@/components/ui/CoverImage'
 import { startWithCard } from '@/lib/workoutPrefs'
+import { localDay } from '@/domain/diary'
 
 /**
  * Freies Training: Einheiten ohne Termin im Plan (`domain/freeSession.ts`).
@@ -227,7 +228,7 @@ export function FreePlayerScreen() {
 
   const save = () => {
     if (rpe == null) return
-    const today = new Date().toISOString().slice(0, 10)
+    const today = localDay()
     const durationMin = Math.min(600, Math.max(1, minutes ?? (run.workout ? measuredMinutes(run.workout, Date.now()) : 30)))
     const summary = summarizeSession(log.sets, workouts, (id) => REGISTRY_TO_LEGACY[id])
     logFreeSession({ day: today, title: sessionName(session, t), durationMin, rpe, kind: diaryKindOf(session.primaryIntent), sets: log.sets })

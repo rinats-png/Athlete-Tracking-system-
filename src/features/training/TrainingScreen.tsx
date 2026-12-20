@@ -21,7 +21,7 @@ import {
   workoutSetCount,
   workoutVolume,
 } from '@/domain/training'
-import { toDay } from '@/domain/diary'
+import { localDay } from '@/domain/diary'
 import { newId } from '@/lib/store/localStore'
 import type { StoredWorkout } from '@/lib/store/localStore'
 import { formatDate, formatNumber } from '@/lib/format'
@@ -62,7 +62,7 @@ export function TrainingScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { workouts, saveWorkout, deleteWorkout, role, data } = useAppData()
-  const today = toDay(new Date())
+  const today = localDay()
   // `?neu=1` (aus «Training starten → Etwas eintragen») öffnet gleich den Editor.
   const [params] = useSearchParams()
   const [editing, setEditing] = useState<StoredWorkout | null>(() => (params.get('neu') === '1' ? blank(today) : null))

@@ -25,6 +25,7 @@ import {
   dayLoad,
   entryOn,
   loadSum,
+  localDay,
   rollingMean,
   sessionLoad,
   toDay,
@@ -69,7 +70,7 @@ export function DiaryScreen() {
   const locale = useLocale()
   const { diary, saveDiaryEntry, diaryFields, setDiaryFields, role } = useAppData()
   const billing = useBilling()
-  const today = toDay(new Date())
+  const today = localDay()
   const [day, setDay] = useState(today)
   const entry = useMemo(() => entryOn(diary, day), [diary, day])
   const enabled = (field: DiaryOptionalField) => diaryFields.includes(field)

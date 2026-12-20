@@ -8,7 +8,7 @@ import type { StoredDecision, StoredResult, StoredWorkout } from '@/lib/store/lo
 import { exerciseByKey } from '@/data/exercises'
 import { getTest } from '@/data/testCatalog'
 import { exerciseSummary } from '@/domain/training'
-import { toDay } from '@/domain/diary'
+import { localDay, toDay } from '@/domain/diary'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 
@@ -86,7 +86,7 @@ export function DecisionForm({
 }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const today = toDay(new Date())
+  const today = localDay()
   const [d, setD] = useState<StoredDecision>({
     id: initial.id ?? newId(),
     decidedOn: initial.decidedOn ?? today,

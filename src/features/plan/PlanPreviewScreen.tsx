@@ -21,6 +21,7 @@ import { disciplineById } from '@/data/sportProfiles'
 import { pick } from '@/i18n/pick'
 import type { Phase } from '@/domain/trainingTypes'
 import type { PerformanceDimension } from '@/types/domain'
+import { localDay } from '@/domain/diary'
 
 /**
  * Trainingsplan, Vorschau (docs/training-engine.md). Nur mit Bau-Schalter.
@@ -195,7 +196,8 @@ export function PlanPreviewScreen() {
             disabled={plan.sessions.length === 0}
             onClick={() => {
               const now = new Date().toISOString()
-              saveTrainingBlock(adoptBlock(plan, { id: newId(), family, disciplineId: profile.disciplineId, phase, startDay: now.slice(0, 10), now }))
+              saveTrainingBlock(adoptBlock(plan, { id: newId(), family, disciplineId: profile.disciplineId, phase, startDay: localDay()
+, now }))
               navigate('/plan/block')
             }}
             className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45"

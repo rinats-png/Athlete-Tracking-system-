@@ -1,6 +1,18 @@
 import { getTest } from '@/data/testCatalog'
 import { comparableResults, typicalErrorPercent, DETECTION_FACTOR } from '@/domain/change'
 import type { StoredResult } from '@/lib/store/localStore'
+import { localDay } from '@/domain/diary'
+
+/**
+ * Jahr eines Zeitpunkts nach dem ORTSTAG des Geräts (R11.5): eine Messung an
+ * Silvester um 23 Uhr in Berlin gehört ins alte Jahr, auch wenn es in UTC
+ * schon das neue ist. `timeZone` nur für Prüffälle.
+ */
+export function yearOf(iso: string, timeZone?: string): number {
+  return Number(localDay(new Date(iso), timeZone).slice(0, 4))
+}
+
+const monthOf = (iso: string): number => Number(localDay(new Date(iso)).slice(5, 7))
 
 /**
  * Was in einem Jahr passiert ist.
@@ -52,7 +64,7 @@ export function yearReview(
   year: number,
 ): YearReview {
   const inYear = results.filter(
-    (r) => r.score != null && new Date(r.performedAt).getUTCFullYear() === year,
+    (r) => r.score != null && yearOf(r.performedAt) === year,
   )
 
   const bySlug = new Map<string, StoredResult[]>()
@@ -111,7 +123,7 @@ export function yearReview(
     biggestGain,
     biggestDrop,
     changes,
-    activeMonths: new Set(inYear.map((r) => new Date(r.performedAt).getUTCMonth())).size,
+    activeMonths: new Set(inYear.map((r) => monthOf(r.performedAt))).size,
   }
 }
 
@@ -144,7 +156,8 @@ function countPersonalBests(results: StoredResult[], year: number): number {
           : test.direction === 'lower_is_better'
             ? score < best
             : score > best
-      if (isBest && new Date(result.performedAt).getUTCFullYear() === year) count++
+      if (isBest && yearOf(result.performedAt) === year) count++
+
       best =
         best == null
           ? score

@@ -12,6 +12,7 @@ import { CYCLE_PHASES } from '@/lib/store/schema'
 import { LAB_GROUPS, LAB_MARKERS, labMarkerByKey } from '@/data/labMarkers'
 import type { StoredLabEntry } from '@/lib/store/localStore'
 import { cn } from '@/lib/utils'
+import { localDay } from '@/domain/diary'
 
 /**
  * Laborwerte: eintragen, wiederfinden, den Verlauf sehen.
@@ -156,7 +157,7 @@ export function LabPanel() {
   }
 
   function LabForm({ onDone }: { onDone: () => void }) {
-    const today = new Date().toISOString().slice(0, 10)
+    const today = localDay()
     const [day, setDay] = useState(today)
     const [key, setKey] = useState(LAB_MARKERS[0].key)
     const [custom, setCustom] = useState('')

@@ -14,6 +14,7 @@ import { openToDo, type Occurrence } from '@/domain/trainingBlock'
 import { AREA_IMAGES, sessionThumbImage } from '@/data/visuals'
 import { sessionName } from '@/features/plan/planText'
 import { SearchEntry } from '@/features/search/SearchEntry'
+import { localDay } from '@/domain/diary'
 
 /**
  * Training starten: ein Ort für alles, was man heute tun kann.
@@ -31,7 +32,7 @@ export function TrainingStartScreen() {
   const locale = useLocale()
   const { trainingBlocks } = useAppData()
   const block = trainingBlocks.find((b) => b.status === 'active') ?? null
-  const today = new Date().toISOString().slice(0, 10)
+  const today = localDay()
   const todo = useMemo(() => (block ? openToDo(block, today) : null), [block, today])
   const review = useReviewState(block)
 

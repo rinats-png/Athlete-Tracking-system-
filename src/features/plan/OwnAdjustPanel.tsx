@@ -8,6 +8,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId, type StoredTrainingBlock } from '@/lib/store/localStore'
 import { blockText, sessionName } from '@/features/plan/planText'
 import { cn } from '@/lib/utils'
+import { localDay } from '@/domain/diary'
 
 /**
  * «Training anpassen» für eigene und berechnete Pläne (Bereich 9): dieselbe
@@ -18,7 +19,7 @@ import { cn } from '@/lib/utils'
 export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
   const { t } = useTranslation()
   const { saveTrainingBlock, saveOwnBounds } = useAppData()
-  const today = new Date().toISOString().slice(0, 10)
+  const today = localDay()
   const review = useMemo(() => reviewFeedback(block, today), [block, today])
   // Eigene Grenzen liegen ab Schema 48 am Block (`ownBounds`). Hier lokal
   // gehalten, damit eine halb eingetippte Spanne nicht verschwindet; gespeichert

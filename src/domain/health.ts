@@ -1,6 +1,7 @@
 import { HEALTH_CATEGORIES, HEALTH_CONSENT_VERSION, HEALTH_MIN_AGE, PHOTO_POSES, type HealthCategory } from '@/lib/store/schema'
 import { ageFromBirthDate } from '@/lib/format'
 import type { StoredHealth, StoredLabEntry, StoredPeakWeek, StoredPhotoEntry, StoredSymptomEntry } from '@/lib/store/localStore'
+import { localDay } from '@/domain/diary'
 
 /**
  * Die Gesundheitsschicht (S5) — die Rechnung dahinter.
@@ -200,7 +201,7 @@ export interface PeakSummary {
   daysToEvent: number | null
 }
 
-export function peakSummary(week: StoredPeakWeek, today = new Date().toISOString().slice(0, 10)): PeakSummary {
+export function peakSummary(week: StoredPeakWeek, today = localDay()): PeakSummary {
   const sorted = [...week.days].sort((a, b) => a.day.localeCompare(b.day))
   const weighed = sorted.filter((d) => d.weightKg != null)
   const from = weighed[0]?.weightKg ?? null

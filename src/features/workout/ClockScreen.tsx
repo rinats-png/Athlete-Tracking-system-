@@ -19,6 +19,7 @@ import { FinishSheet, type ResultField } from './FinishSheet'
 import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, STAGE_BTN, STAGE_HOLD, STAGE_SCENE, STAGE_COL, StageBackdrop, type StagePhase, StageChip, StageHeader, StagePortal, StageRing } from './Stage'
 import { PunchCounter } from './PunchCounter'
 import type { SummaryState } from './WorkoutSummaryScreen'
+import { localDay } from '@/domain/diary'
 
 /**
  * Rundenuhr (Mockup «Rundenuhr im Querformat lesbar»): ein Motor für Runden,
@@ -133,7 +134,7 @@ export function ClockScreen() {
     const rounds = result?.rounds ?? clockRoundsDone(active, state, data?.amrapRounds ?? 0)
     const reps = result ? totalReps(result) : null
     // Aus dem Player: die Einheit trägt dort die Last — hier kein zweiter Tagebucheintrag.
-    if (!back) logFreeSession({ day: new Date().toISOString().slice(0, 10), title: run.workout.title, durationMin, rpe, kind: 'endurance', result: result ? resultFields(result) : { rounds }, note: extra?.note })
+    if (!back) logFreeSession({ day: localDay(), title: run.workout.title, durationMin, rpe, kind: 'endurance', result: result ? resultFields(result) : { rounds }, note: extra?.note })
     run.clear()
     if (back) {
       navigate(back, { state: { fromWorkout: { durationMin, rpe, distanceM: result?.distanceM ?? null, rounds, reps } } })

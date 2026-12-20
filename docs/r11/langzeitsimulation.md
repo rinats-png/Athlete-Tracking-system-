@@ -130,33 +130,48 @@ Je Profil gibt der Prüffall «Kennzahlen» ein JSON aus.
 
 ## Befunde
 
-### Hoch – «heute» ist ein UTC-Tag (offen, Plan unten)
+### Hoch – «heute» ist ein UTC-Tag (behoben)
 
-Fast alle Stellen, die «heute» bestimmen, rechnen
-`new Date().toISOString().slice(0, 10)` oder `toDay(new Date())`
-(107 Aufrufe in 82 Dateien unter `src/features`, `src/domain`, `src/lib`),
-dazu `asOf.toISOString().slice(0, 10)` in
-`src/domain/coachRecommend.ts:188`, `insights.ts:356`, `weeklyPlan.ts:36/58`,
-`weeklyReport.ts:36` und `getUTCFullYear` in `src/domain/yearReview.ts:55,147`.
-Der Aktivitätenimport rechnet dagegen in Ortszeit
-(`src/domain/activityImport.ts:162`).
+Fast alle Stellen, die «heute» bestimmten, rechneten
+`new Date().toISOString().slice(0, 10)` oder `toDay(new Date())`, dazu
+`asOf.toISOString().slice(0, 10)` in mehreren Domänenfunktionen und
+`getUTCFullYear` im Jahresrückblick. Der Aktivitätenimport rechnete dagegen
+schon in Ortszeit (`src/domain/activityImport.ts:162`).
 
 Folgen in der Simulation: 187 von 3 805 Eingaben landeten nach altem
 Rechenweg am falschen Tag — in Berlin zwischen 0 und 1/2 Uhr, in New York
 ab 19/20 Uhr, in Tokio bis 9 Uhr. Ein Lauf und eine Krafteinheit desselben
-Abends liegen dann an verschiedenen Tagen; Tageslast, Wochenstreifen,
-Plantermin und Jahresrückblick verschieben sich.
+Abends lagen dann an verschiedenen Tagen; Tageslast, Wochenstreifen,
+Plantermin und Jahresrückblick verschoben sich.
 
-Behoben ist der Baustein: `localDay(at?, timeZone?)` in
-`src/domain/diary.ts:62` (Ortstag des Geräts oder einer Zone). Die
-Aufrufstellen sind **nicht** umgestellt: ein halber Umbau (Domäne in
-Ortszeit, Oberfläche in UTC) wäre schlechter als der heutige einheitliche
-Stand, und parallel arbeitende Pakete ändern dieselben Bildschirme.
-Plan: nach dem Zusammenführen der R11-Zweige in einem Commit alle «heute»
-auf `localDay()` umstellen, `yearReview` auf den Ortstag von `performedAt`,
-und die gespeicherten `day`-Felder unverändert lassen (bestehende Daten
-werden nicht umgeschrieben). Der Prüffall «Tag einer Eingabe» deckt den
-Umbau bereits ab.
+Behoben in einem Commit: «heute» ist überall der Ortstag des Geräts
+(`localDay()` in `src/domain/diary.ts:62`), 100 Stellen in 85 Dateien unter `src`:
+
+| Muster | Stellen |
+|---|---|
+| `new Date().toISOString().slice(0, 10)` → `localDay()` | 48 |
+| `toDay(new Date())` → `localDay()`, auch als Vorgabe in `cockpit.ts`, `load.ts`, `nutrition.ts`, `readinessContext.ts` | 18 |
+| `asOf`/`now` als Tag oder Monat (`coachRecommend`, `insights`, `weeklyPlan` ×2, `weeklyReport`, `coach`) | 6 |
+| Tageshelfer auf «jetzt» und Wochentag daraus (`coachToday` ×2, `checkin` ×2, `weekReview`, `performanceView`, `availability`, `coachProof` ×2, `insightEngine`, `journey`, `forgottenWorkout`) | 12 |
+| Jahr/Monat einer Messung nach Ortstag (`yearOf` in `yearReview.ts` ×3, Jahresrückblick ×2, Analyse ×1) | 6 |
+| Planstart `now.slice(0, 10)` (Vorschau, Datei, Angebote, eigene Vorlagen) | 4 |
+| Fenster ab heute über `shiftDay(localDay(), −n)` statt `jetzt − n × 24 h` (Gesundheit ×2, Trainer-Check-ins, `checkinShare`, Demobestand ×2) | 6 |
+
+`shiftDay` aus `src/domain/diary.ts` ist dafür exportiert. Bewusst in UTC
+bleiben: Tagesarithmetik auf «JJJJ-MM-TT» (UTC-Mitternacht/-Mittag + n Tage,
+`toDay`, `shiftDay`, `mondayOf`, `nextMonday`, `seasonPlan`), Fälligkeiten
+aus `performedAt` + Intervall (`reminders.ts`, Mittag Ortszeit + n Tage
+bleibt am selben Ortstag), `performedAt.slice(0, 10)` (gespeichert als
+Mittag Ortszeit, sein UTC-Datum ist der Ortstag), alle gespeicherten Felder
+(`day`, `performedOn`, `measuredOn` …; keine Datenmigration),
+Zeitstempel `createdAt`/`updatedAt` und alles in `supabase/functions`.
+
+Prüffälle: «Tag einer Eingabe» (Simulation) und neu in
+`tests/diary.spec.ts` «Ortstag statt UTC-Tag (R11.5)»: Browser in
+`America/New_York`, Uhr fest auf 2026-03-10 21:30 (UTC schon der 11.) —
+neuer Tagebucheintrag, Anzeige «Heute», Wochenstreifen und Demobestand
+stehen auf dem 10. März. Auf dem alten Stand scheitern beide Fälle
+(«11. März 2026», «Mi»).
 
 ### Mittel – Steigerungshinweis widersprach dem Plan (behoben)
 

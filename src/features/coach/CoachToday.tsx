@@ -17,6 +17,7 @@ import { PhraseButton } from '@/components/PhraseButton'
 import { checkinShareEnabled } from '@/lib/checkinShare'
 import { CoverImage } from '@/components/ui/CoverImage'
 import { fetchLinkedCheckins, type LinkedCheckins } from '@/lib/supabase/checkinShare'
+import { localDay, shiftDay } from '@/domain/diary'
 
 /**
  * Heute — die Startseite des Trainers (Produktdoktrin §36).
@@ -262,7 +263,8 @@ function CheckinsCard() {
   useEffect(() => {
     if (!checkinShareEnabled()) return
     let alive = true
-    void fetchLinkedCheckins(new Date(Date.now() - 35 * 86_400_000).toISOString().slice(0, 10)).then((r) => alive && r && setLinked(r))
+    void fetchLinkedCheckins(shiftDay(localDay(), -35))
+.then((r) => alive && r && setLinked(r))
     return () => {
       alive = false
     }

@@ -2,6 +2,7 @@ import type { Fact } from '@/domain/askKydon'
 import { mondayBrief, type BriefInput, type MondayBrief } from '@/domain/mondayBrief'
 import { blockWeek, weekChecks, shownBlock } from '@/domain/trainingBlock'
 import type { StoredTrainingBlock } from '@/lib/store/localStore'
+import { localDay } from '@/domain/diary'
 
 /**
  * Wochenbericht des Trainers (Baustein B2): dieselben Fakten wie der
@@ -33,7 +34,8 @@ export function weeklyReport(input: BriefInput & { trainingBlocks?: StoredTraini
   const facts: Fact[] = [...brief.facts]
   // Laufender Trainingsblock: Woche und Zählung der abgeschlossenen Einheiten, ohne Wertung.
   const block = shownBlock(input.trainingBlocks ?? [])
-  const today = asOf.toISOString().slice(0, 10)
+  const today = localDay(asOf)
+
   if (block && block.status === 'active') {
     const week = blockWeek(block, today)
     if (typeof week === 'number') {

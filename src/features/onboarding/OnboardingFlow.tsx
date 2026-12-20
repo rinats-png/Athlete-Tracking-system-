@@ -23,6 +23,7 @@ import { parseCsv, previewImport, suggestRoles } from '@/lib/csvImport'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
 import { importFileTooBig } from '@/domain/fileLimits'
+import { localDay } from '@/domain/diary'
 
 /**
  * Der Einstieg (Konzept §3).
@@ -163,7 +164,7 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
 
   /** Was der Schritt gesammelt hat, sofort in den Bestand. */
   const persist = (nextIndex: number) => {
-    const today = new Date().toISOString().slice(0, 10)
+    const today = localDay()
     const discipline = draft.disciplineId ? disciplineById(draft.disciplineId) : undefined
 
     if (step === 'person') {
@@ -730,7 +731,7 @@ function ProfileStep({
           <input
             type="date"
             value={draft.birthDate}
-            max={new Date().toISOString().slice(0, 10)}
+            max={localDay()}
             onChange={(e) => patch({ birthDate: e.target.value })}
             className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
           />
@@ -815,7 +816,7 @@ function PlanStep({
 
   const startAssessment = () => {
     const id = newId()
-    const today = new Date().toISOString().slice(0, 10)
+    const today = localDay()
     saveAssessment({
       id,
       title: discipline ? discipline.name.de : t('onboarding.plan.firstTitle'),

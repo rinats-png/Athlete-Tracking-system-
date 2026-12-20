@@ -1,4 +1,5 @@
 import type { StoredAthlete, StoredDiaryEntry } from '@/lib/store/localStore'
+import { localDay } from '@/domain/diary'
 
 /**
  * Der 15-Sekunden-Check-in (Produktdoktrin §4, §32).
@@ -36,7 +37,8 @@ export const RECENT_MIN = 2
 export const DEVIATION_POINTS = 1
 
 const DAY = 86_400_000
-const dayOf = (d: Date) => d.toISOString().slice(0, 10)
+/** Ortstag des Geräts, nicht der UTC-Tag (R11.5). */
+const dayOf = (d: Date) => localDay(d)
 const dayNumber = (day: string) => Date.parse(`${day}T00:00:00Z`) / DAY
 
 const has = (e: Pick<CheckIn, CheckinField>) => e.energy != null || e.soreness != null || e.stress != null
@@ -113,8 +115,10 @@ export interface TeamCheckins {
 }
 
 export function weekStartOf(asOf: Date): string {
-  const weekday = (asOf.getUTCDay() + 6) % 7
-  return new Date((dayNumber(dayOf(asOf)) - weekday) * DAY).toISOString().slice(0, 10)
+  const today = dayOf(asOf)
+  const weekday = (new Date(`${today}T00:00:00Z`).getUTCDay() + 6) % 7
+  return new Date((dayNumber(today) - weekday) * DAY).toISOString().slice(0, 10)
+
 }
 
 /** Aus Check-ins je Athlet die Lage des Teams: wer hat sich gemeldet, wer weicht von sich selbst ab. */

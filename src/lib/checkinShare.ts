@@ -1,4 +1,5 @@
 import type { CheckIn } from '@/domain/checkin'
+import { localDay, shiftDay } from '@/domain/diary'
 
 /**
  * Die Freigabe der Check-ins an den Trainer ist hinter einem Bau-Schalter,
@@ -19,7 +20,8 @@ export interface SharedRow {
 
 /** Die Zeilen, die auf den Server gehen: nur die drei Werte und der Tag, nie ein Name oder eine Notiz. */
 export function sharedRows(checkins: CheckIn[], today: Date = new Date()): SharedRow[] {
-  const from = new Date(today.getTime() - SHARE_DAYS * 86_400_000).toISOString().slice(0, 10)
+  const from = shiftDay(localDay(today), -SHARE_DAYS)
+
   return checkins
     .filter((c) => c.day >= from)
     .map((c) => ({ day: c.day, energy: c.energy, soreness: c.soreness, stress: c.stress }))

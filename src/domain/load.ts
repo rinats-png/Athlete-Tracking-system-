@@ -1,5 +1,5 @@
 import type { StoredDiaryEntry } from '@/lib/store/localStore'
-import { dayLoad, toDay } from '@/domain/diary'
+import { dayLoad, localDay, toDay } from '@/domain/diary'
 import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
 
 /**
@@ -66,7 +66,7 @@ function sumWindow(byDay: Map<string, StoredDiaryEntry>, end: string, days: numb
   return { load, daysWithEntry }
 }
 
-export function loadSummary(diary: StoredDiaryEntry[], today: string = toDay(new Date())): LoadSummary {
+export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay()): LoadSummary {
   const byDay = new Map(diary.map((e) => [e.day, e]))
   const period = (days: number) => ({ from: shift(today, -(days - 1)), to: today })
 

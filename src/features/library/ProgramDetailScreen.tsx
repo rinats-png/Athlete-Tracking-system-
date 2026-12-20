@@ -15,6 +15,7 @@ import { cn } from '@/lib/utils'
 import { SEED_TEST_TO_SLUG } from '@/data/library/testMap'
 import { useLibrary, usePlanWeeks } from './useLibrary'
 import { FitTag, UnreviewedBanner, useMySport } from './bits'
+import { localDay } from '@/domain/diary'
 
 const field = 'mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]'
 
@@ -44,7 +45,7 @@ export function ProgramDetailScreen() {
   const weeks = usePlanWeeks(id)
   const plan = index?.plans.find((p) => p.plan_id === id) ?? null
   const [week, setWeek] = useState(1)
-  const today = new Date().toISOString().slice(0, 10)
+  const today = localDay()
   const [startDay, setStartDay] = useState(nextMonday(today))
   const rules = useMemo(() => (plan && index ? plan.method_rule_ids.map((r) => index.methodRules.find((x) => x.rule_id === r)).filter((r): r is MethodRule => !!r) : []), [plan, index])
   const names = useMemo(() => new Map((exercises ?? []).map((e) => [e.id, e.name])), [exercises])

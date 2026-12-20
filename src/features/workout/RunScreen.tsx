@@ -22,6 +22,7 @@ import { WorkoutConflict } from './WorkoutConflict'
 import { FinishSheet } from './FinishSheet'
 import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, STAGE_BTN, STAGE_HOLD, STAGE_SCENE, STAGE_COL, StageBackdrop, StageHeader, StagePortal, StageRing } from './Stage'
 import type { SummaryState } from './WorkoutSummaryScreen'
+import { localDay } from '@/domain/diary'
 
 /**
  * Lauf (Mockup «Zeit, Strecke, Tempo, Puls»): frei oder als Intervalle nach
@@ -176,7 +177,7 @@ export function RunScreen() {
     const now = Date.now()
     const durationMin = measuredMinutes(run.workout, now)
     const moving = Math.round(workoutElapsedS(run.workout, now))
-    const day = new Date().toISOString().slice(0, 10)
+    const day = localDay()
     const startedAt = new Date(run.workout.startedAt).toISOString()
     // Die Strecke im Abschluss gilt (korrigiert oder gemessen); unter 10 m ist keine.
     const measuredM = data.run.distanceM >= 10 ? Math.round(data.run.distanceM) : null

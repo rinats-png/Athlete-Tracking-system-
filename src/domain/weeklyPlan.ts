@@ -1,4 +1,4 @@
-import { dayLoad } from '@/domain/diary'
+import { dayLoad, localDay } from '@/domain/diary'
 import type { StoredDiaryEntry } from '@/lib/store/localStore'
 
 /**
@@ -33,7 +33,7 @@ export const hasTarget = (t: WeeklyTarget): boolean => t.sessions != null || t.l
 
 /** Die letzten `weeks` Fenster zu je sieben Tagen, das jüngste zuerst. */
 export function weeksAgainstTarget(diary: StoredDiaryEntry[], target: WeeklyTarget, asOf: Date = new Date(), weeks = 4): WeekVsTarget[] {
-  const today = asOf.toISOString().slice(0, 10)
+  const today = localDay(asOf)
   const out: WeekVsTarget[] = []
   for (let w = 0; w < weeks; w++) {
     const to = shift(today, -7 * w)
@@ -55,5 +55,6 @@ export function weeksAgainstTarget(diary: StoredDiaryEntry[], target: WeeklyTarg
 
 /** Tage bis zum Wettkampf; negativ = vorbei. */
 export function daysTo(day: string, asOf: Date = new Date()): number {
-  return Math.round((Date.parse(`${day}T00:00:00Z`) - Date.parse(`${asOf.toISOString().slice(0, 10)}T00:00:00Z`)) / DAY)
+  return Math.round((Date.parse(`${day}T00:00:00Z`) - Date.parse(`${localDay(asOf)}T00:00:00Z`)
+) / DAY)
 }

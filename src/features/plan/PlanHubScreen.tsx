@@ -24,6 +24,7 @@ import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 import { QuickStarts } from '@/features/today/QuickStarts'
 import { TodayFocus } from '@/features/today/TodayHero'
+import { localDay } from '@/domain/diary'
 
 /**
  * Training-Hub (Tab «Training», bis 13.10.2026 «Plan»): in drei Sekunden
@@ -43,7 +44,7 @@ export function PlanHubScreen() {
   const locale = useLocale()
   const { data, trainingBlocks, role } = useAppData()
   const mode = planMode(import.meta.env?.VITE_TRAINING_PLAN)
-  const today = new Date().toISOString().slice(0, 10)
+  const today = localDay()
   const block = trainingBlocks.find((b) => b.status === 'active') ?? null
   const review = useReviewState(block)
 

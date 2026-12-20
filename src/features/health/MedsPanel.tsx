@@ -9,6 +9,7 @@ import { newId } from '@/lib/store/localStore'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import type { StoredMedEntry } from '@/lib/store/localStore'
 import { cn } from '@/lib/utils'
+import { localDay } from '@/domain/diary'
 
 /**
  * Supplemente und Medikamente als LISTE.
@@ -26,7 +27,7 @@ export function MedsPanel() {
   const locale = useLocale()
   const { health, updateHealth } = useAppData()
   const [open, setOpen] = useState(false)
-  const today = new Date().toISOString().slice(0, 10)
+  const today = localDay()
   const active = health.meds.filter((m) => m.to == null || m.to >= today)
   const past = health.meds.filter((m) => m.to != null && m.to < today)
 

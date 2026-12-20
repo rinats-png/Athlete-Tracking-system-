@@ -14,6 +14,7 @@ import { formatNumber } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 import { DecimalInput } from '@/components/ui/DecimalInput'
+import { localDay } from '@/domain/diary'
 
 /**
  * Eine Einheit erfassen — ohne Tabelle.
@@ -98,7 +99,7 @@ export function WorkoutEditor({
             type="date"
             aria-label={t('training.editor.day')}
             value={workout.day}
-            max={new Date().toISOString().slice(0, 10)}
+            max={localDay()}
             onChange={(e) => e.target.value && update({ day: e.target.value })}
             className="mt-1.5 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
           />

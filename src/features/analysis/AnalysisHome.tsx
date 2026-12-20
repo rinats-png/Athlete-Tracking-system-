@@ -23,6 +23,8 @@ import { axisLabel } from '@/data/profileAxes'
 import { radarProfile } from '@/lib/scoring'
 import { limiters, strengths } from '@/domain/insights'
 import { requirementGap } from '@/domain/requirementGap'
+
+
 import { LeverPanel } from '@/features/overview/LeverPanel'
 import { nextTests } from '@/domain/nextTest'
 import { rateResult, ratingFromPercentile } from '@/domain/rating'
@@ -209,7 +211,7 @@ export function AnalysisHome() {
           keine eigene Ebene. Hinter der Stufe Elite — der Gate an der Route
           sagt es, wenn sie fehlt. */}
       <RowGroup className="mt-4">
-        <Row to="/analyse/jahr" lead={<RowThumb><CalendarRange aria-hidden /></RowThumb>} title={t('year.title', { year: new Date().getUTCFullYear() })} sub={t('year.intro')} />
+        <Row to="/analyse/jahr" lead={<RowThumb><CalendarRange aria-hidden /></RowThumb>} title={t('year.title', { year: new Date().getFullYear() })} sub={t('year.intro')} />
         <Row to="/hinweise" lead={<RowThumb><Lightbulb aria-hidden /></RowThumb>} title={t('hints.title')} sub={t('hints.summarySub')} />
         <Row to="/belastung" lead={<RowThumb><Activity aria-hidden /></RowThumb>} title={t('load.title')} sub={t('load.eyebrow')} />
         <Row to="/sportanalyse" lead={<RowThumb><Timer aria-hidden /></RowThumb>} title={t('sportAnalysis.title')} sub={t('sportAnalysis.eyebrow')} />

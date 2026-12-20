@@ -12,6 +12,7 @@ import { PHOTO_POSES, type PhotoPose } from '@/lib/store/schema'
 import { HEALTH_LIMITS, preparePhoto, type PhotoError } from '@/lib/photo'
 import type { StoredPhotoEntry } from '@/lib/store/localStore'
 import { cn } from '@/lib/utils'
+import { localDay } from '@/domain/diary'
 
 /**
  * Vergleichsfotos.
@@ -161,7 +162,7 @@ export function PhotoPanel() {
   }
 
   function PhotoForm({ onDone }: { onDone: () => void }) {
-    const [day, setDay] = useState(() => new Date().toISOString().slice(0, 10))
+    const [day, setDay] = useState(() => localDay())
     const [pose, setPose] = useState<PhotoPose>('frontRelaxed')
     const [note, setNote] = useState('')
     const [dataUrl, setDataUrl] = useState('')

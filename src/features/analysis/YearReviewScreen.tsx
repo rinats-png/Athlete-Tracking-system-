@@ -13,7 +13,7 @@ import { disciplineById } from '@/data/sportProfiles'
 import { axisLabel } from '@/data/profileAxes'
 import { radarProfile } from '@/lib/scoring'
 import { performanceScore } from '@/domain/performanceScore'
-import { yearReview } from '@/domain/yearReview'
+import { yearOf, yearReview } from '@/domain/yearReview'
 import { CARD_HEIGHT, CARD_WIDTH, drawPerformanceCard } from '@/lib/performanceCard'
 import { formatNumber } from '@/lib/format'
 import { pick } from '@/i18n/pick'
@@ -33,12 +33,14 @@ export function YearReviewScreen() {
 
   const years = useMemo(
     () =>
-      [...new Set(data.results.map((r) => new Date(r.performedAt).getUTCFullYear()))].sort(
+      [...new Set(data.results.map((r) => yearOf(r.performedAt)))].sort(
         (a, b) => b - a,
       ),
     [data.results],
   )
-  const [year, setYear] = useState(() => years[0] ?? new Date().getUTCFullYear())
+  const [year, setYear] = useState(() => years[0] ?? new Date().getFullYear())
+
+
 
   const review = useMemo(
     () => yearReview(data.results, data.assessments, year),

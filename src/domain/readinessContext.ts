@@ -1,5 +1,5 @@
 import type { StoredDiaryEntry, StoredObservation } from '@/lib/store/localStore'
-import { dayLoad, toDay } from '@/domain/diary'
+import { dayLoad, localDay, toDay } from '@/domain/diary'
 import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
 
 /**
@@ -214,7 +214,7 @@ function evaluate(spec: ComponentSpec, current: number | null, currentDay: strin
 export function readinessContext(
   diary: StoredDiaryEntry[],
   observations: StoredObservation[],
-  today: string = toDay(new Date()),
+  today: string = localDay(),
 ): ReadinessContext {
   const components = COMPONENTS.map((spec) => {
     if (spec.key === 'load7') {

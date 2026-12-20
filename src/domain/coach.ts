@@ -6,6 +6,7 @@ import { limiters } from '@/domain/insights'
 import { nextAssessment } from '@/domain/insights'
 import type { PerformanceDimension } from '@/types/domain'
 import type { AthleteData, StoredAthlete } from '@/lib/store/localStore'
+import { localDay } from '@/domain/diary'
 
 /**
  * Übersicht über betreute Athleten (§37, §38).
@@ -158,7 +159,8 @@ export function coachSummary(
   asOf: Date = new Date(),
 ): CoachSummary {
   const rows = athleteRows(athletes, asOf)
-  const month = asOf.toISOString().slice(0, 7)
+  const month = localDay(asOf).slice(0, 7)
+
 
   const assessmentsThisMonth = athletes
     .filter((a) => !a.archived)

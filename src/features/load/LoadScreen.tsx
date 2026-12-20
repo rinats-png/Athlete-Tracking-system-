@@ -11,7 +11,7 @@ import { MetricMeta } from '@/features/shared/MetricMeta'
 import { useLocale } from '@/features/shared/useLocale'
 import { Gate } from '@/features/billing/Gate'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { toDay } from '@/domain/diary'
+import { localDay } from '@/domain/diary'
 import { LOAD_SPIKE_PCT, loadSpike, loadSummary, type LoadSummary } from '@/domain/load'
 import type { DerivedMetric } from '@/domain/metricContract'
 import { formatDate, formatNumber } from '@/lib/format'
@@ -32,7 +32,7 @@ import { DurabilityPanel } from './DurabilityPanel'
 export function LoadScreen() {
   const { t } = useTranslation()
   const { diary } = useAppData()
-  const today = toDay(new Date())
+  const today = localDay()
   const summary = useMemo(() => loadSummary(diary, today), [diary, today])
   const hasLoad = summary.weeks.some((w) => w.daysWithEntry > 0)
 

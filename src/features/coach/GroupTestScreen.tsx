@@ -18,6 +18,7 @@ import { kioskSupported } from '@/domain/kiosk'
 import { formatNumber } from '@/lib/format'
 import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
+import { localDay } from '@/domain/diary'
 
 /**
  * Ein Test, alle Athleten nacheinander (Konzept §37).
@@ -47,7 +48,7 @@ export function GroupTestScreen() {
     return wanted && getTest(wanted) ? wanted : ''
   })
   const [day, setDay] = useState(
-    () => params.get('tag') ?? new Date().toISOString().slice(0, 10),
+    () => params.get('tag') ?? localDay(),
   )
   const [entries, setEntries] = useState<Record<string, number | null>>({})
   const [written, setWritten] = useState<number | null>(null)

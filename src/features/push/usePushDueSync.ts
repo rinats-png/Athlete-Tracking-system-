@@ -4,6 +4,7 @@ import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { agendaDates } from '@/domain/pushAgenda'
 import { PUSH_CHANGED, pushFlag, syncPushAgenda, syncPushDue } from '@/lib/push'
 import { useAppData } from '@/lib/store/AppDataProvider'
+import { localDay } from '@/domain/diary'
 
 /**
  * Meldet dem Server das nächste Fälligkeitsdatum und die Erinnerungstage für
@@ -22,7 +23,7 @@ export function usePushDueSync(): void {
   }, [data.results, data.profile])
 
   // Erinnerungstage für Wettkampf (Vortag) und den nächsten geplanten Testtermin.
-  const agenda = useMemo(() => agendaDates({ profile: data.profile, assessments: data.assessments }, new Date().toISOString().slice(0, 10)), [data.profile, data.assessments])
+  const agenda = useMemo(() => agendaDates({ profile: data.profile, assessments: data.assessments }, localDay()), [data.profile, data.assessments])
 
   const [epoch, setEpoch] = useState(0)
   useEffect(() => {

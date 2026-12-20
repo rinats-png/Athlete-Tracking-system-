@@ -14,6 +14,7 @@ import { DEFAULT_RETEST_DAYS } from '@/domain/nextTest'
 import { formatDate } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { pick } from '@/i18n/pick'
+import { localDay } from '@/domain/diary'
 
 /**
  * Eine Testbatterie (Konzept §10) als Checkliste.
@@ -55,7 +56,7 @@ export function BatteryScreen() {
 
   const start = () => {
     const id = newId()
-    const today = new Date().toISOString().slice(0, 10)
+    const today = localDay()
     saveAssessment({
       id,
       title: pick(battery.name, locale),

@@ -11,13 +11,15 @@ import { symptomSeries, symptomsUsed } from '@/domain/health'
 import { CYCLE_PHASES, SYMPTOM_KEYS } from '@/lib/store/schema'
 import type { StoredCycleEntry, StoredSelfImageEntry, StoredSymptomEntry } from '@/lib/store/localStore'
 import { cn } from '@/lib/utils'
+import { localDay, shiftDay } from '@/domain/diary'
 
 const DAYS_SHOWN = 14
 
 function lastDays(n: number): string[] {
   const out: string[] = []
-  const today = new Date()
-  for (let i = n - 1; i >= 0; i--) out.push(new Date(today.getTime() - i * 86_400_000).toISOString().slice(0, 10))
+  const today = localDay()
+  for (let i = n - 1; i >= 0; i--) out.push(shiftDay(today, -i))
+
   return out
 }
 
@@ -78,7 +80,7 @@ export function SymptomPanel() {
   )
 
   function SymptomForm({ onDone }: { onDone: () => void }) {
-    const today = new Date().toISOString().slice(0, 10)
+    const today = localDay()
     const [day, setDay] = useState(today)
     const existing = health.symptoms.find((s) => s.day === day)
     const [items, setItems] = useState<Record<string, number>>(() => Object.fromEntries((existing?.items ?? []).map((i) => [i.key, i.severity])))
@@ -152,7 +154,7 @@ export function CyclePanel() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { health, updateHealth } = useAppData()
-  const today = new Date().toISOString().slice(0, 10)
+  const today = localDay()
   const [day, setDay] = useState(today)
   const entry = health.cycle.find((c) => c.day === day)
   const recent = [...health.cycle].sort((a, b) => b.day.localeCompare(a.day)).slice(0, 10)
@@ -215,7 +217,7 @@ export function SelfImagePanel() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { health, updateHealth } = useAppData()
-  const today = new Date().toISOString().slice(0, 10)
+  const today = localDay()
   const [day, setDay] = useState(today)
   const entry = health.selfImage.find((s) => s.day === day)
   const recent = [...health.selfImage].sort((a, b) => b.day.localeCompare(a.day)).slice(0, 7)

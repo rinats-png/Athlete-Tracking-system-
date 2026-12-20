@@ -18,6 +18,7 @@ import { EQUIPMENT, PLAN_TEMPLATES, templateById, type Equipment, type PlanTempl
 import { cn } from '@/lib/utils'
 import { GOAL_OF_FAMILY, planFit } from '@/domain/library'
 import { FitTag, useMySport } from '@/features/library/bits'
+import { localDay } from '@/domain/diary'
 
 /**
  * Planbibliothek, Plan-Detail und «Plan anpassen» (Trainingsbereich Etappe 2).
@@ -26,7 +27,7 @@ import { FitTag, useMySport } from '@/features/library/bits'
  * Jede Einheit zeigt, ob ihre Dosis aus einer Regel stammt oder offen ist.
  */
 const GOALS = ['all', 'base', 'strength', 'power', 'event'] as const
-const today = () => new Date().toISOString().slice(0, 10)
+const today = () => localDay()
 
 function Off() {
   const { t } = useTranslation()
