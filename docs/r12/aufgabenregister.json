@@ -241,11 +241,22 @@
       "quelle": [
         "docs/r12/sprungdiagnostik.md"
       ],
-      "stand": "läuft",
+      "stand": "erledigt (Stufe 3, nur Vorschau)",
       "basis": "65917e7",
-      "zweig": null,
-      "commits": [],
-      "zusammengefuehrt": null
+      "zweig": "worktree-agent-a4294c610a24849be",
+      "commits": [
+        "4568e6c"
+      ],
+      "zusammengefuehrt": "1bd4b38",
+      "befunde": [
+        "Datenschutzhinweis jump.privacy sagte, auch Werte würden nie gespeichert; neu in 8 Sprachen",
+        "Liste zeigte beim Standweitsprung keinen Wert; zeigt jetzt die Weite"
+      ],
+      "offen": [
+        "Katalogtests erst ab Stufe 5 mit Messmethode vorbelegen",
+        "Gespeicherte Sprünge gehen mit dem Kontoabgleich (A13)",
+        "barPath-Bildschirmfall wackelt unter Last"
+      ]
     },
     {
       "id": "R12.13+R12.14",
@@ -441,10 +452,55 @@
       "quelle": [
         "docs/r11/performance.md"
       ],
-      "stand": "Teil 1 gestartet (ohne Kamera/Welle 2)",
+      "stand": "Teil 1 erledigt (Stufe 3, Headless-Chromium); Teil 2 läuft",
       "basis": "9aa7b79",
+      "zweig": "worktree-agent-ad319dc2f8d653f62",
+      "commits": [
+        "3180174",
+        "e0f073e",
+        "255ed3f"
+      ],
+      "zusammengefuehrt": "b4ccc1f",
+      "befunde": [
+        "Kritisch: zweite Lauf-/Sprunganalyse einer Sitzung endete immer mit «Video nicht lesbar» (Zeitstempel des Video-Detektors); behoben (detectorClock, detectOrDiscard)",
+        "Hoch: blob:-Adresse blieb beim Verlassen während des Öffnens offen (BarPath, Sprung); behoben",
+        "Mittel: eachFrame hielt nach Abbruch 4 s Video/Canvas/Bilder; behoben",
+        "Mittel: Abbrechen während Modell lädt ließ Lauf- und Sprunganzeige stehen; behoben",
+        "Niedrig: Abbruch-Hörer nicht abgemeldet, Decoder unlesbarer Videos gehalten; behoben",
+        "Mittel, offen in Teil 2: gescheiterter Modellabruf hinterlässt Erkennungs-Instanz (lib/pose.ts)",
+        "Koordinator: Prüffall-Detektor um info/detectPose ergänzt (Vertrag aus R12.5)"
+      ],
+      "offen": [
+        "Teil 2: Kamera öffnen/schließen, Kamera-/Modellwechsel, Hintergrund, mehrere Sätze, Sammler-Kosten, Akku/Wärme im Prüfmodus (Port 4320)",
+        "V1 Worker für das Lauf-Fehlerband (neue Bauart, Freigabe)",
+        "V3 Erkennungs-Einzelstücke beim Verlassen schließen oder behalten",
+        "V5 Bewegungs-Teilpakete im Vorabspeicher (Betreiber)"
+      ]
+    },
+    {
+      "id": "R12.16b",
+      "titel": "Leistungsfähigkeit Teil 2: Kamera, Lecks, Akku/Wärme im Prüfmodus",
+      "agent": "Leistung Teil 2",
+      "welle": 3,
+      "port": 4320,
+      "besitzt": [
+        "src/lib/pose.ts",
+        "src/features/workout/CameraCounter.tsx (nur Lecks/Speicher)",
+        "src/features/pruefmodus/*",
+        "src/features/motion/JumpFrameEditor.tsx",
+        "src/features/motion/jumpRun.ts",
+        "tests/loading.spec.ts",
+        "tests/r12Performance*.spec.ts",
+        "docs/r12/performance.md"
+      ],
+      "quelle": [
+        "docs/r12/performance.md §10"
+      ],
+      "stand": "läuft",
+      "basis": "1bd4b38",
       "zweig": null,
-      "commits": []
+      "commits": [],
+      "zusammengefuehrt": null
     },
     {
       "id": "R12.18",

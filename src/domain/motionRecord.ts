@@ -21,7 +21,7 @@
  * Abhängigkeit zu React, Netz oder Speicher; Zeitpunkte werden übergeben.
  */
 import { judgeChange, typicalErrorOfSeries } from '@/domain/change'
-import { MIN_OBSERVATION_QUALITY } from '@/domain/feedback/catalog'
+import { MIN_OBSERVATION_QUALITY } from '@/domain/feedback/quality'
 import type { PastSet } from '@/domain/feedback/history'
 import type { CameraVelocityLoss, CounterSummary, Rep } from '@/domain/repCounter'
 import type { BiomechView, CalibrationRecordV1, RepFeatures } from '@/domain/biomech/types'

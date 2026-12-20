@@ -57,7 +57,7 @@ Im Nutzerablauf geprüft (≥ 5): **141 von 190** (R11: 116). Echtgeräte-Abnahm
 
 ## Von R12.12 übernommen
 
-- **M25** Sprunghöhe per Kamera 0 → 4: gebaut (`src/domain/jump.ts`, `/plan/sprung`), Einstieg im Plan über die Oberfläche geprüft (`jumpScreen.spec.ts`), Rechenweg in `jump.spec.ts`. Bewusst nicht 5: nur synthetisch geprüft (Stufe 3), nur in der Vorschau sichtbar, kein Vergleich gegen Kraftplatte oder Sprungmatte. Siehe [`sprungdiagnostik.md`](sprungdiagnostik.md).
+- **M25** Sprunghöhe per Kamera 0 → 4 (R12.12b: Speichern auf Tipp, Liste mit Löschen, Zustand unverändert 4): gebaut (`src/domain/jump.ts`, `/plan/sprung`), Einstieg im Plan über die Oberfläche geprüft (`jumpScreen.spec.ts`), Rechenweg in `jump.spec.ts`. Bewusst nicht 5: nur synthetisch geprüft (Stufe 3), nur in der Vorschau sichtbar, kein Vergleich gegen Kraftplatte oder Sprungmatte. Siehe [`sprungdiagnostik.md`](sprungdiagnostik.md).
 
 ## Von R12.5/R12.17 nachgeführt
 
