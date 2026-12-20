@@ -640,6 +640,14 @@ test.describe('R11.5 Langzeitsimulation: Trainingslog', () => {
     }
   })
 
+  /**
+   * Fachregel aus R11.4 (docs/r11/sportwissenschaft.md): Ein Satz trägt einen e1RM-Bestwert nur im
+   * belegten Bereich, also mit mindestens 1 Wiederholung und Wiederholungen + RIR ≤ 10 (Reynolds 2006).
+   * Die Grenze steht hier bewusst als eigene Zahl und nicht als Import, damit die Erwartung unabhängig
+   * von der geprüften Funktion bleibt.
+   */
+  const bestwertTauglich = (x: { reps: number | null; rir?: number | null }) => (x.reps ?? 0) >= 1 && (x.reps ?? 0) + (x.rir ?? 0) <= 10
+
   test('Rekorde (bester e1RM je Übung) und Verlauf stimmen mit den Rohdaten', () => {
     for (const s of SIMS) {
       for (const day of checkpoints(s)) {
@@ -648,7 +656,7 @@ test.describe('R11.5 Langzeitsimulation: Trainingslog', () => {
         for (const w of led) {
           const seen = new Set<string>()
           for (const e of w.ex) {
-            const loaded = e.sets.filter((x) => !x.warmup && x.weightKg > 0 && x.reps != null)
+            const loaded = e.sets.filter((x) => !x.warmup && x.weightKg > 0 && x.reps != null && bestwertTauglich(x))
             if (loaded.length === 0) continue
             const b = Math.max(...loaded.map((x) => epley(x.weightKg, x.reps, x.rir)))
             const cur = best.get(e.key)
@@ -690,7 +698,7 @@ test.describe('R11.5 Langzeitsimulation: Trainingslog', () => {
           const cur: number[] = []
           const prev: number[] = []
           for (const w of ledgerOf(s, day)) {
-            const sets = w.ex.filter((e) => e.key === key).flatMap((e) => e.sets).filter((x) => !x.warmup && x.weightKg > 0 && x.reps != null)
+            const sets = w.ex.filter((e) => e.key === key).flatMap((e) => e.sets).filter((x) => !x.warmup && x.weightKg > 0 && x.reps != null && bestwertTauglich(x))
             if (sets.length === 0) continue
             const b = Math.max(...sets.map((x) => epley(x.weightKg, x.reps, x.rir)))
             const age = dayNo(day) - dayNo(w.day)
