@@ -90,6 +90,16 @@ Profil abschalten — die Prüfmodusdaten werden ohnehin nie abgeglichen, §8).
 Die gleichen Schritte stehen in der App im Abschnitt «So läuft ein
 Durchgang», je nach Gerät für Android oder iOS.
 
+**Einmal vorweg je Gerät (R12.5):**
+
+- **Kameraleistung** «Messen (etwa 20 s)»: ganz ins Bild stellen und
+  ruhig stehen. Gemessen werden lite/full × GPU/CPU und für die beste Wahl
+  zusätzlich 1280 × 720 (§5a). «Übernehmen» stellt die Kamerazählung auf
+  diesem Browser darauf ein, «Zurücksetzen» geht auf den Standard zurück.
+- **Ruhemessung** «Ruhemessung starten (10 s)»: 10 s still stehen, Licht und
+  Abstand vorher eintragen (§5b). Am besten je Licht (normal, dunkel,
+  Gegenlicht) und bei zwei Abständen (z. B. 2 m und 4 m) einmal.
+
 1. **Aufstellen:** Telefon hochkant auf ein Stativ, etwa auf Hüfthöhe,
    2–3 m entfernt; der ganze Körper muss im Bild sein. (Das ist die
    Aufstellanweisung der Kamerazählung, kein Grenzwert.)
@@ -152,12 +162,63 @@ Alles wird **während** des Durchgangs aus der Erkennungsschleife abgeleitet
 | Sichtbarkeit je Gelenk | mittlere Sichtbarkeit und Anteil «sichtbar» (≥ 0,5, Schwelle des Zählers) je nötigem Punkt |
 | Aufstellhilfe, Zählen | Dauer bis «alles grün», Dauer des Zählens, «trotzdem starten» benutzt |
 | Wiederholungen | Zeitpunkt, Bewegungsumfang (falls die Regel ihn misst), Dauer; −1/+1 einzeln |
-| Fehler | Kamera verweigert/fehlt/beendet, Laden, Erkennung (je Art gedeckelt) |
+| Fehler | Kamera verweigert/fehlt/beendet, Laden, Erkennung (je Art gedeckelt), Rückfall GPU → CPU (`fallback`) |
+| Übersprungene Bilder | Bilder, die die Takt-Drossel bewusst ausgelassen hat (Kamera schneller als 30/s oder Rechenzeit zu lang, `src/lib/camera/adaptive.ts`) — getrennt von «verworfen» |
+| Aufnahmegüte | alle 250 ms: mittlere Helligkeit (Median im Export) und Anteil der Stichproben je Hinweis (zu hell, Gegenlicht, zu nah, zu weit, Telefon schief, Kamera zu tief/hoch). Schätzungen aus Bild und Körperpunkten mit Arbeitswerten (`QUALITY_LIMITS` in `src/lib/camera/quality.ts`, keine Normen) |
 
 Die Seite zeigt nur Summen (Durchgänge, exakt gezählt, zu viel/zu wenig
 gezählt). Eine «Genauigkeit in Prozent» wird bewusst nicht ausgerechnet:
 dafür sind die Stichproben zu klein, und die Auswertung gehört in den
 Validierungsrahmen.
+
+## 5a. Kameraleistung (Messlauf, R12.5)
+
+`src/lib/camera/benchmark.ts`, Auswahl rein in `src/lib/camera/adaptive.ts`.
+Je Kandidat (lite/full × GPU/CPU bei 640 × 480) 8 Bilder Anlauf, dann
+2,5 s Messung: Rechenzeit (Median, p95), erreichbare Bildrate, Anteil
+Bilder mit Person und die **Unruhe** (Median der Rumpfbewegung von Bild zu
+Bild, in Promille der Bildhöhe — bei ruhig stehender Person überwiegend
+Erkennungsrauschen). Danach die gewählte Einstellung noch einmal bei
+1280 × 720.
+
+Wahl (Arbeitswerte, ohne Quelle — mit dem Prüfmodus nachstellen):
+
+1. **Echtzeit** heißt: p95 der Rechenzeit ≤ 85 % des Bildabstands der
+   Kamera. Schafft es keiner, gewinnt der schnellste.
+2. **GPU oder CPU** nach dem p95 (am Telefon meist GPU; im Prüflauf ohne
+   echte Grafik rechnet die CPU schneller).
+3. **full** nur, wenn es in Echtzeit läuft **und** mindestens 20 % ruhiger
+   ist als lite, bei nicht schlechterer Sichtbarkeit. Kein pauschaler
+   Vorrang für das größere Modell.
+4. **1280 × 720** nur bei messbarem Gewinn an Ruhe und weiter in Echtzeit.
+5. Ohne Person im Bild bleibt lite: kein Qualitätsvergleich möglich.
+
+Die übernommene Einstellung gilt nur für denselben Browser (die Kennung
+wird mitgespeichert); GPU wird als «GPU mit CPU-Rückfall» eingestellt.
+Ablage `kydon.camera.v1` (`src/lib/camera/settings.ts`), dort auch vorn/hinten.
+
+## 5b. Ruhemessung (R12.5/R12.17, für das Skelettmodul R12.4)
+
+10 s still stehen (1 s Anlauf). Jedes Kamerabild geht an **zwei**
+Erkennungen derselben Einstellung: Videomodus (wie der Zähler) und
+Einzelbildmodus (jedes Bild für sich). Ergebnis (`src/lib/camera/noise.ts`):
+
+- **Rauschen je Punkt** als Streuung der Bild-zu-Bild-Differenzen / √2 (das
+  schätzt weißes Rauschen und ist unempfindlich gegen langsames Schwanken):
+  Bild x/y in Bildhöhen, z, Welt x/y/z in mm, Einzelbild x/y; dazu mittlere
+  Sichtbarkeit und Präsenz.
+- **Glättungsverhältnis** = Rauschen Video / Rauschen Einzelbild (Median über
+  Schultern, Ellbogen, Handgelenke, Hüften, Knie, Knöchel). Deutlich unter 1
+  spricht dafür, dass die Erkennung im Videomodus selbst glättet; die Seite
+  sagt das unter 0,7 (Arbeitswert). Ergebnis im Prüflauf mit künstlichem
+  Bildrauschen: **0,45–0,51** (drei Läufe; s. `docs/r12/kamera-architektur.md`,
+  «Glättungsprobe»). Auf dem Telefon offen.
+- Die **Rohdaten** der Ruhemessung (alle Bilder, Format §6) werden immer im
+  Arbeitsspeicher mitgeschnitten, damit das Skelettmodul gegen echtes
+  Rauschen kalibriert werden kann — gespeichert wird nur die
+  Zusammenfassung (`kydon.pruefmodus.ruhe.v1`, höchstens 20 Messungen);
+  die Rohdaten stehen nur in der JSON-Datei, wenn man vor dem Neuladen
+  exportiert.
 
 ## 6. Rohdaten (ausdrücklich, begrenzt)
 
@@ -166,9 +227,11 @@ Validierungsrahmen.
 Rechner exakt nachspielen und der Fehler im Algorithmus finden — ohne ein
 Video zu speichern. Darum gibt es sie, nur hier und nur auf Wunsch:
 
-- Je Bild die 33 Körperpunkte, gerundet (Bildkoordinaten × 10 000 als
-  Ganzzahl, Weltkoordinaten in mm), Zeitstempel und «zählt gerade». Kein
-  Bild, kein Video, keine Gesichtsdaten über die Körperpunkte hinaus.
+- Je Bild die 33 Körperpunkte, gerundet: Bild x, y, z, Sichtbarkeit und
+  Präsenz (× 10 000 als Ganzzahl), Welt x, y, z in mm und Sichtbarkeit
+  (× 10 000); dazu Zeitstempel, Seitenverhältnis des erkannten Bildes und
+  «zählt gerade» (Format `kydon.pose.raw` Fassung 2, §7). Kein Bild, kein
+  Video, keine Gesichtsdaten über die Körperpunkte hinaus.
 - **Höchstens 1800 Bilder (≈ 60 s bei 30 Bildern/s)**, danach wird abgeschnitten
   (`truncated: true`).
 - Liegen **nur im Arbeitsspeicher** der Seite. Sie gehen beim Schließen oder
@@ -203,11 +266,26 @@ Video zu speichern. Darum gibt es sie, nur hier und nur auf Wunsch:
       "pipeline": { "pose": { "model": "lite", "delegate": "GPU", "loadMs": 0, "gpuError": null },
                     "loop": "videoFrameCallback", "timeBase": "capture", "worker": false, "throttled": false },
       "telemetry": { /* Zusammenfassung §5: frames, inferenceFps, cameraFps, procMs{median,p95,max}, joints[] … */ },
-      "raw": null   // oder { "format": "kydon.pose.raw", "version": 1, "points": 33, "scale": 10000,
-                    //        "frames": [{ "t": 33, "image": [x0,y0,z0,v0, x1,y1,…] | null,
-                    //                     "world": [x0,y0,z0, x1,…] | null, "counting": true }],
+      "raw": null   // oder { "format": "kydon.pose.raw", "version": 2, "points": 33, "scale": 10000,
+                    //        "imageStride": 5, "worldStride": 4,
+                    //        "frames": [{ "t": 33, "aspect": 0.5625,
+                    //                     "image": [x0,y0,z0,v0,p0, x1,y1,…] | null,
+                    //                     "world": [x0,y0,z0,v0, x1,…] | null, "counting": true }],
                     //        "truncated": false }
     }
+  ],
+  // R12.5 (optional, ältere Leser ignorieren es):
+  "camera": { "facing": "user", "tuning": { "model": "lite", "delegate": "GPU", "resolution": 480,
+              "reasons": ["gpuFaster", "fullNoGain"], "measuredAt": "…", "agent": "…", "results": [ /* je Kandidat */ ] } } | null,
+  "stills": [
+    { "id": "…", "startedAt": "…", "origin": "real", "appVersion": "…",
+      "protocol": { "light": "normal", "distanceM": 2.5, "note": "" },
+      "device": { }, "camera": { },
+      "video": { "model": "lite", "delegate": "GPU", "loadMs": 0, "gpuError": null, "usageLog": "off" },
+      "image": { /* dasselbe im Einzelbildmodus */ } | null,
+      "summary": { "frames": 300, "durationS": 10, "poseShare": 1, "points": [ /* 33 × Rauschen */ ],
+                   "videoNoise": 0.002, "imageNoise": 0.0045, "smoothingRatio": 0.45 },
+      "raw": { /* wie oben, nur bis zum Neuladen */ } }
   ]
 }
 ```
@@ -220,10 +298,15 @@ Video zu speichern. Darum gibt es sie, nur hier und nur auf Wunsch:
   Zählungen und Rohbilder übereinanderlegen lassen); Fehler vor dem ersten
   Bild haben `t: null`. Dauern (`durationS`, `setupS`, `countingS`, `lostS`)
   in Sekunden.
-- Rohbilder: `image` flach, 33 × (x, y, z, Sichtbarkeit), je Wert ×
-  `scale` gerundet (Bildanteile 0…1 → 0…10 000); `world` flach, 33 × (x, y,
-  z) in Millimetern um die Hüftmitte; `null`, wenn kein Mensch erkannt wurde
-  bzw. die Erkennung keine Weltkoordinaten lieferte. Punktreihenfolge wie das
+- Rohbilder (Fassung 2): `image` flach, 33 × `imageStride` = (x, y, z,
+  Sichtbarkeit, Präsenz), je Wert × `scale` gerundet (Bildanteile 0…1 →
+  0…10 000; Präsenz `null`, wo das Modell sie nicht liefert); `world` flach,
+  33 × `worldStride` = (x, y, z in Millimetern um die Hüftmitte, Achsen der
+  Kamera, Sichtbarkeit × `scale`); `aspect` = Breite/Höhe des erkannten
+  (nie gespiegelten) Bildes auf 4 Stellen; `image`/`world` `null`, wenn kein
+  Mensch erkannt wurde bzw. die Erkennung keine Weltkoordinaten lieferte.
+  Fassung 1 (bis R12.17) hatte 4 Bild- und 3 Weltwerte je Punkt und kein
+  `aspect`. Punktreihenfolge wie das
   Erkennungsmodell (33 Punkte, 0 Nase … 31/32 Fußspitze links/rechts; welche
   Punkte die Zählung nutzt: `POSE_INDEX` in `src/data/cameraExercises.ts`).
 - Typen: `src/lib/camera/deviceCheck.ts` (`DeviceCheckRun`,
@@ -246,7 +329,12 @@ loop, time_base, worker, throttled, frames, duration_s, pose_share,
 tracked_share, tracking_losses, long_tracking_losses, lost_s,
 mean_visibility, setup_s, counting_s, detect_errors, errors, rep_times_s,
 platform, os_version, device_model, browser, browser_version, standalone,
-app_version, training_plan, raw_frames, note`
+app_version, training_plan, raw_frames, note, skipped_frames,
+brightness_median, quality_warnings`
+
+- R12.5 hat die letzten drei Spalten **angehängt**; alle früheren behalten
+  ihren Platz. `quality_warnings`: Hinweis und Anteil der Stichproben, mit
+  Leerzeichen getrennt (z. B. `tilted:0.25 far:1`).
 
 - Leere Zelle = nicht gemessen. Zahlen bleiben Zahlen (auch −1); Text, der
   mit `= + - @` beginnt, bekommt wie überall in KYDON einen Apostroph davor
@@ -275,6 +363,13 @@ werden.
 
 ## 8. Datenschutz und Speicher
 
+- **Nutzungsprotokoll der Erkennungsbibliothek (Befund R12.5):** Die
+  Bibliothek enthält einen Protokollierer, der jede Minute und beim
+  Schließen Nutzungszahlen an einen Google-Dienst schicken will. Im Betrieb
+  sperrt das die Content-Security-Policy; im Prüfweg A (lokale Vorschau)
+  nicht. KYDON legt ihn nach dem Laden still (`silenceUsageLog` in
+  `src/lib/pose.ts`; Export: `video.usageLog = "off"`). Die Prüffälle mit
+  Kamera schlagen an, falls doch eine Anfrage nach außen geht.
 - **Nichts wird von selbst übertragen.** Der Prüfmodus lädt nur das
   Erkennungsmodell von der eigenen Adresse und schickt nichts weg; Dateien
   entstehen nur auf Knopfdruck (Herunterladen oder
@@ -299,6 +394,15 @@ werden.
 
 ## 9. Prüffälle
 
+R12.5 dazu: `tests/cameraMode.spec.ts` (rein: Aufnahmegüte, Takt-Drossel,
+GPU-Rückfall, Wahl im Messlauf, Einstellungen, Ruhemessung,
+Glättungsprobe), `tests/cameraModeFake.spec.ts` (zwei künstliche Kameras:
+Wechsel, Spiegelung, Querformat, Messlauf und Ruhemessung ohne Person,
+Export), `tests/cameraPersonFake.spec.ts` (künstliche Kamera **mit Person**
+aus einer im Prüflauf erzeugten MJPEG-Datei: Messlauf mit Erkennung,
+Ruhemessung mit Rauschen, Aufnahme-Hinweis, Rohdaten v2 mit z und Welt) und
+`tests/poseLag.spec.ts` (Glättungsprobe).
+
 - `tests/deviceCheck.spec.ts` (rein, ohne Server): Telemetrie-Kennzahlen,
   Bildraten und verworfene Bilder, Takt ohne `requestVideoFrameCallback`,
   Spurverluste, Wiederholungen/−1/+1/Fehlerdeckel, Rohdatengrenze,
@@ -311,8 +415,8 @@ werden.
   Übertragung nach außen.
 
 Was die gefälschte Kamera **nicht** prüfen kann: ob echte Bewegungen richtig
-gezählt werden, echte Bildraten, GPU-Verhalten auf dem Telefon. Genau dafür
-ist der Prüfmodus da.
+gezählt werden, echte Bildraten, GPU-Verhalten auf dem Telefon, echtes
+Sensorrauschen. Genau dafür ist der Prüfmodus da.
 
 ## 10. Offen
 
@@ -321,3 +425,6 @@ ist der Prüfmodus da.
 - Übernahme der Exportdateien in den Validierungsrahmen, sobald R12.3 das
   Einlesen bereitstellt.
 - Prüf- oder Vorschaudeployment: Betreiberentscheidung, nicht vorweggenommen.
+- Ruhemessung und Messlauf auf dem Telefon: Glättungsverhältnis, Rauschen je
+  Punkt und Abstand, GPU gegen CPU, lite gegen full — damit die
+  Arbeitswerte in §5a und `QUALITY_LIMITS` nachgestellt werden.

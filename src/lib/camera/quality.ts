@@ -54,8 +54,16 @@ export const QUALITY_LIMITS = {
   nearShare: 0.92,
   /** Körper unter diesem Bildanteil: unnötig weit weg (wenig Bildpunkte je Gelenk). */
   farShare: 0.35,
-  /** Schieflage des Körpers im Bild, ab der «Telefon schief» gemeldet wird (Grad). */
+  /** Schieflage im Bild, ab der «Telefon schief» gemeldet wird (Grad). */
   rollDeg: 10,
+  /** Frontal genug: Schulterbreite mindestens dieser Anteil der Rumpflänge … */
+  frontalShare: 0.6,
+  /** … und Hüftbreite mindestens dieser Anteil. */
+  frontalHipShare: 0.3,
+  /** Rumpfachse, Schulter- und Hüftlinie dürfen so weit auseinanderliegen und gelten noch als gemeinsam gedreht (Grad). */
+  rollAgree: 12,
+  /** Darüber ist es die Haltung (Liegen, Seitlage), nicht das Telefon (Grad). */
+  rollMax: 45,
 } as const
 
 export interface LumaStats {
@@ -171,10 +179,22 @@ export function framing(lm: readonly QPoint[] | null): Framing | null {
 }
 
 /**
- * Schieflage im Bild: Winkel der Linie Hüftmitte → Schultermitte gegen die
- * Senkrechte (Grad, positiv = oben nach rechts im Kamerabild). Steht der
- * Mensch aufrecht, ist das die Schieflage des Telefons. `aspect` =
- * Bildbreite / Bildhöhe (Bildanteile sind nicht quadratisch).
+ * Schieflage des Telefons (Grad, positiv = Bild im Uhrzeigersinn gedreht),
+ * geschätzt aus drei Linien, die sich bei aufrecht stehender Person mit dem
+ * Telefon mitdrehen: Hüftmitte → Schultermitte gegen die Senkrechte,
+ * Schulter- und Hüftlinie gegen die Waagrechte. `aspect` = Bildbreite /
+ * Bildhöhe (Bildanteile sind nicht quadratisch).
+ *
+ * null, wenn das Bild es nicht hergibt — dann ist eine schräge Rumpfachse die
+ * Haltung, nicht das Telefon (Fund aus dem Prüflauf mit Person: ein Läufer in
+ * Vorlage und Dreivierteldrehung meldete «Telefon schief»):
+ * - nicht frontal (Schultern schmaler als `frontalShare`, Hüften schmaler als
+ *   `frontalHipShare` der Rumpflänge),
+ * - die drei Linien weichen mehr als `rollAgree` voneinander ab (Vorlage,
+ *   Seitneigung, Drehung),
+ * - mehr als `rollMax` (Liegen, Seitlage).
+ * Die echte Lage des Telefons kennt nur sein Lagesensor; den nutzt KYDON hier
+ * nicht (Berechtigung unter iOS, kein Mehrwert ohne Messung am Gerät).
  */
 export function rollDeg(lm: readonly QPoint[] | null, aspect: number): number | null {
   if (!lm) return null
@@ -183,8 +203,25 @@ export function rollDeg(lm: readonly QPoint[] | null, aspect: number): number | 
   if (!s || !h) return null
   const dx = (s.x - h.x) * aspect
   const dy = h.y - s.y
-  if (Math.hypot(dx, dy) < 1e-3) return null
-  return (Math.atan2(dx, dy) * 180) / Math.PI
+  const torso = Math.hypot(dx, dy)
+  if (torso < 1e-3) return null
+  // Linie von links nach rechts im Bild (gleich, ob Vorder- oder Rückseite zur Kamera): Winkel und Länge.
+  const line = (a: QPoint, b: QPoint) => {
+    let x = (a.x - b.x) * aspect
+    let y = a.y - b.y
+    if (x < 0) {
+      x = -x
+      y = -y
+    }
+    return { deg: (Math.atan2(y, x) * 180) / Math.PI, len: Math.hypot(x, y) }
+  }
+  const shoulders = line(lm[11], lm[12])
+  const hips = line(lm[23], lm[24])
+  if (shoulders.len < QUALITY_LIMITS.frontalShare * torso || hips.len < QUALITY_LIMITS.frontalHipShare * torso) return null
+  const angles = [(Math.atan2(dx, dy) * 180) / Math.PI, shoulders.deg, hips.deg]
+  if (Math.max(...angles) - Math.min(...angles) > QUALITY_LIMITS.rollAgree) return null
+  const roll = (angles[0] + angles[1] + angles[2]) / 3
+  return Math.abs(roll) > QUALITY_LIMITS.rollMax ? null : roll
 }
 
 /**

@@ -3,6 +3,7 @@ import { assessCapture, framing, heightBand, lumaStats, personBox, pitchDeg, rol
 import { chooseConfig, createRateGate, isRealtime, shouldFallBackToCpu, torsoJitter, type BenchResult } from '../src/lib/camera/adaptive'
 import { effectiveConfig, type CameraSettings } from '../src/lib/camera/settings'
 import { summarizeNoise, type NoiseFrame } from '../src/lib/camera/noise'
+import { analyzeLag, GRAVITY, jumpHeightM, probeFrames, PROBE_PATH } from '../src/lib/camera/lag'
 
 /**
  * R12.5 Kameramodus, rein (ohne Server, ohne Kamera): Aufnahmequalität,
@@ -80,12 +81,31 @@ test.describe('Aufnahmequalität (rein)', () => {
     expect(box.y1).toBeGreaterThan(0.83)
   })
 
-  test('Schieflage aus der Körperachse, Neigung aus Weltpunkten, Kamerahöhe aus der Bildmitte', () => {
+  test('Schieflage aus Rumpfachse und Schulterlinie (nicht bei Vorlage, Seitenansicht, Liegen), Neigung aus Weltpunkten, Kamerahöhe aus der Bildmitte', () => {
     expect(rollDeg(standing(0.7, 0.5, 0), 1)).toBeCloseTo(0, 5)
     // Gedreht im Uhrzeigersinn (Bildkoordinaten): Schultern rechts der Hüften.
     expect(Math.abs(rollDeg(standing(0.7, 0.5, 15), 1)!)).toBeCloseTo(15, 3)
     expect(assessCapture({ luma: null, lm: standing(0.7, 0.5, 15), aspect: 1 }).warnings).toContain('tilted')
     expect(assessCapture({ luma: null, lm: standing(0.7, 0.5, 4), aspect: 1 }).warnings).not.toContain('tilted')
+    // Haltung statt Telefon: Vorlage (Rumpf schräg, Schultern waagrecht), Seitenansicht, Liegen → keine Aussage.
+    const lean = standing(0.7, 0.5, 0)
+    for (const i of [0, 2, 5, 7, 8, 11, 12, 13, 14, 15, 16]) lean[i] = { ...lean[i], x: lean[i].x + 0.12 }
+    expect(rollDeg(lean, 1)).toBeNull()
+    expect(assessCapture({ luma: null, lm: lean, aspect: 1 }).warnings).not.toContain('tilted')
+    const side = standing(0.7, 0.5, 15).map((q, i) => ([12, 14, 16, 24, 26, 28, 30, 32].includes(i) ? { ...q } : q))
+    side[11] = { ...side[12], x: side[12].x + 0.01 }
+    side[23] = { ...side[24], x: side[24].x + 0.01 }
+    expect(rollDeg(side, 1)).toBeNull()
+    expect(rollDeg(standing(0.7, 0.5, 90), 1)).toBeNull()
+    // Echte Erkennung (Läufer in Vorlage, Dreivierteldrehung, 640 × 480) meldete vorher «schief» (23,7°).
+    const runner = standing(0.7, 0.5, 0)
+    runner[11] = { x: 0.58, y: 0.281, visibility: 1 }
+    runner[12] = { x: 0.51, y: 0.228, visibility: 1 }
+    runner[23] = { x: 0.51, y: 0.478, visibility: 1 }
+    runner[24] = { x: 0.474, y: 0.466, visibility: 1 }
+    expect(rollDeg(runner, 640 / 480)).toBeNull()
+    // Querformat: x in Bildbreiten wird mit dem Seitenverhältnis gestreckt — aufrecht bleibt 0.
+    expect(rollDeg(standing(0.7, 0.5, 0), 16 / 9)).toBeCloseTo(0, 5)
     // Welt: Schulter 0,5 m über der Hüfte, oben 0,2 m näher an der Kamera → Kamera schaut herab.
     const world = Array.from({ length: 33 }, () => ({ x: 0, y: 0, z: 0, visibility: 0.9 }))
     world[11] = world[12] = { x: 0, y: -0.5, z: -0.2, visibility: 0.9 }
@@ -251,4 +271,37 @@ test.describe('Einstellungen und Ruhemessung (rein)', () => {
     expect(noImage.smoothingRatio).toBeNull()
     expect(noImage.points[11].y).not.toBeNull()
   })
+})
+
+test('Glättungsprobe: Prüfsignal (Wurfparabel, Zeitlupe) und Verschiebung mit freier Verstärkung', () => {
+  const T = PROBE_PATH.flightS
+  expect(jumpHeightM(PROBE_PATH.beforeS - 0.01)).toBe(0)
+  expect(jumpHeightM(PROBE_PATH.beforeS + T + 0.01)).toBe(0)
+  expect(jumpHeightM(PROBE_PATH.beforeS + T / 2)).toBeCloseTo((GRAVITY * T * T) / 8, 9)
+  const rt = probeFrames({ id: 'a', fps: 30, slowFactor: 1 })
+  const slow = probeFrames({ id: 'b', fps: 240, slowFactor: 8 })
+  expect(rt.real.length).toBe(Math.round(1.9 * 30) + 1)
+  expect(slow.real.length).toBe(Math.round(1.9 * 240) + 1)
+  // Zeitlupe: Dateizeit = 8 × Echtzeit, also 30 B/s Dateizeit bei 240 B/s Echtzeit.
+  expect(slow.fileMs[1] - slow.fileMs[0]).toBeCloseTo(1000 / 30, 9)
+  expect(Math.max(...slow.heightM)).toBeCloseTo((GRAVITY * T * T) / 8, 3)
+
+  // Videomodus: 20 ms später, 10 % zu groß; Einzelbild exakt, mit einem groben Ausreißer im Flug.
+  const scale = 0.25
+  const base = 0.6
+  const y = (d: number, gain: number) => slow.real.map((t) => base - gain * scale * jumpHeightM(t - d))
+  const image: (number | null)[] = y(0, 1)
+  const spike = slow.real.findIndex((t) => t > PROBE_PATH.beforeS + 0.1)
+  image[spike] = (image[spike] as number) + 0.05
+  image[spike + 3] = null
+  const r = analyzeLag({ real: slow.real, scale, video: y(0.02, 1.1), image })
+  expect(r.peak).toBeCloseTo(scale * ((GRAVITY * T * T) / 8), 3)
+  expect(r.video.takeoff!.shiftMs).toBeCloseTo(20, 0)
+  expect(r.video.landing!.shiftMs).toBeCloseTo(20, 0)
+  expect(r.video.takeoff!.gain).toBeCloseTo(1.1, 2)
+  expect(r.image.takeoff!.shiftMs).toBeCloseTo(0, 0)
+  expect(r.image.landing!.shiftMs).toBeCloseTo(0, 0)
+  expect(r.image.takeoff!.residual).toBeLessThan(0.001)
+  expect(r.image.found).toBeLessThan(1)
+  expect(r.video.restSpread).toBe(0)
 })
