@@ -81,9 +81,14 @@ export function BarPathScreen() {
   const [loadSets, setLoadSets] = useState<LoadSet[]>([])
   const abort = useRef<AbortController | null>(null)
   const handleRef = useRef<VideoHandle | null>(null)
+  // Zählt jedes Zurücksetzen und das Verlassen (R12.16): ein Video, das erst
+  // danach fertig geöffnet ist, gehört zu keinem Bildschirm mehr und wird gleich
+  // wieder geschlossen — sonst blieb seine blob:-Adresse offen.
+  const generation = useRef(0)
 
   // Video schließen, wenn der Bildschirm verlassen wird (blob:-Adresse freigeben).
   useEffect(() => () => {
+    generation.current++
     abort.current?.abort()
     handleRef.current?.close()
   }, [])
@@ -94,6 +99,7 @@ export function BarPathScreen() {
   }, [plateCm])
 
   const reset = () => {
+    generation.current++
     abort.current?.abort()
     handleRef.current?.close()
     handleRef.current = null
@@ -104,14 +110,18 @@ export function BarPathScreen() {
   const onFile = async (file: File | undefined) => {
     if (!file) return
     reset()
+    const mine = generation.current
     setPhase({ kind: 'loading' })
     try {
       const handle = await openVideoFile(file)
+      if (mine !== generation.current) return handle.close()
       handleRef.current = handle
       const still = await firstFrame(handle)
+      if (mine !== generation.current) return
       const { width, height } = runSize(handle)
       setPhase({ kind: 'ready', handle, still, width, height, candidates: plateCandidates(still, width, height) })
     } catch {
+      if (mine !== generation.current) return
       handleRef.current?.close()
       handleRef.current = null
       setPhase({ kind: 'error' })

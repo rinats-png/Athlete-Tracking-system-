@@ -46,6 +46,49 @@ export const VIDEO_MAX_SECONDS = 15
 const SEEK_STEP = 1 / 30
 const STALL_MS = 4000
 
+/**
+ * Zeitachse der Erkennung über alle Videos einer Sitzung (R12.16).
+ *
+ * Der Detektor ist ein Einzelstück (`loadVideoPoseDetector`) und verlangt im
+ * Videomodus streng steigende Zeitstempel — auch über Videos hinweg. Jedes
+ * Video beginnt aber bei 0 s: ab der zweiten Auswertung einer Sitzung meldete
+ * die Erkennung «Packet timestamp mismatch», blieb im Fehlerzustand, und jede
+ * weitere Lauf- oder Sprunganalyse endete bis zum Neuladen mit «Video nicht
+ * lesbar». Jede Lesung bekommt deshalb einen Versatz hinter den letzten
+ * Zeitstempel (mit einer Sekunde Abstand, wie ein Schnitt); innerhalb eines
+ * Videos bleiben die Abstände die echten, und die erste Lesung rechnet wie
+ * bisher ab 0.
+ */
+const lastStamp = new WeakMap<VideoPoseDetector, number>()
+const CUT_MS = 1000
+export function detectorClock(detector: VideoPoseDetector): (mediaMs: number) => number {
+  const before = lastStamp.get(detector)
+  const offset = before == null ? 0 : before + CUT_MS
+  return (mediaMs) => {
+    const t = offset + mediaMs
+    lastStamp.set(detector, Math.max(lastStamp.get(detector) ?? -Infinity, t))
+    return t
+  }
+}
+
+/**
+ * Erkennung eines Bildes; scheitert sie, wird der Detektor verworfen (R12.16):
+ * sein Graph bleibt sonst im Fehlerzustand, und jede weitere Auswertung der
+ * Sitzung scheitert mit. Der nächste Aufruf von `loadVideoPoseDetector` lädt neu.
+ */
+export function detectOrDiscard(detector: VideoPoseDetector, source: HTMLVideoElement, timeMs: number) {
+  try {
+    return detector.detect(source, timeMs)
+  } catch (e) {
+    try {
+      detector.close()
+    } catch {
+      // schon geschlossen
+    }
+    throw e
+  }
+}
+
 type FrameMeta = { mediaTime: number; presentedFrames: number }
 type VideoWithFrames = HTMLVideoElement & {
   requestVideoFrameCallback?: (cb: (now: number, meta: FrameMeta) => void) => number
@@ -53,19 +96,30 @@ type VideoWithFrames = HTMLVideoElement & {
 
 function waitFor(video: HTMLVideoElement, event: string, signal?: AbortSignal): Promise<void> {
   return new Promise((resolve, reject) => {
-    const done = () => {
+    // Alle drei Wege räumen alle drei Hörer ab (R12.16): sonst blieb je gesuchtem
+    // Bild ein Abbruch-Hörer am Signal hängen, und nach einem Abbruch hingen
+    // `seeked`/`error` weiter am Videoelement.
+    const off = () => {
       video.removeEventListener(event, done)
       video.removeEventListener('error', fail)
+      signal?.removeEventListener('abort', aborted)
+    }
+    const done = () => {
+      off()
       resolve()
     }
     const fail = () => {
-      video.removeEventListener(event, done)
-      video.removeEventListener('error', fail)
+      off()
       reject(new Error('unreadable'))
     }
+    const aborted = () => {
+      off()
+      reject(new DOMException('aborted', 'AbortError'))
+    }
+    if (signal?.aborted) return aborted()
     video.addEventListener(event, done)
     video.addEventListener('error', fail)
-    signal?.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')), { once: true })
+    signal?.addEventListener('abort', aborted, { once: true })
   })
 }
 
@@ -110,6 +164,7 @@ export async function readVideoPoses(
     out.frames.push(pts.map((p) => ({ x: p.x * width, y: p.y * height, v: p.visibility })))
   }
   const v = video as VideoWithFrames
+  const clock = detectorClock(detector)
   if (typeof v.requestVideoFrameCallback === 'function') {
     video.currentTime = 0
     await new Promise<void>((resolve, reject) => {
@@ -132,6 +187,7 @@ export async function readVideoPoses(
         window.clearTimeout(stall)
         video.removeEventListener('ended', ended)
         document.removeEventListener('visibilitychange', onVisibility)
+        opts.signal?.removeEventListener('abort', onAbort)
       }
       const finish = () => {
         cleanup()
@@ -148,17 +204,15 @@ export async function readVideoPoses(
         window.clearTimeout(stall)
         if (!hidden) stall = window.setTimeout(stalled, STALL_MS)
       }
-      document.addEventListener('visibilitychange', onVisibility)
       // Abbruch auch, während im Hintergrund kein Bild kommt
-      opts.signal?.addEventListener(
-        'abort',
-        () => {
-          cleanup()
-          video.pause()
-          reject(new DOMException('aborted', 'AbortError'))
-        },
-        { once: true },
-      )
+      const onAbort = () => {
+        cleanup()
+        video.pause()
+        reject(new DOMException('aborted', 'AbortError'))
+      }
+      if (opts.signal?.aborted) return onAbort()
+      document.addEventListener('visibilitychange', onVisibility)
+      opts.signal?.addEventListener('abort', onAbort, { once: true })
       const onFrame = (_now: number, meta: FrameMeta) => {
         video.pause()
         if (opts.signal?.aborted) {
@@ -172,7 +226,7 @@ export async function readVideoPoses(
         // Die Erkennung verlangt streng steigende Zeitstempel; doppelte Bilder fallen weg
         if (ms > lastMs) {
           try {
-            push(meta.mediaTime, detector.detect(video, ms))
+            push(meta.mediaTime, detectOrDiscard(detector, video, clock(ms)))
           } catch (e) {
             cleanup()
             reject(e)
@@ -207,7 +261,7 @@ export async function readVideoPoses(
     const seeked = waitFor(video, 'seeked', opts.signal)
     video.currentTime = ts
     await seeked
-    push(video.currentTime, detector.detect(video, video.currentTime * 1000))
+    push(video.currentTime, detectOrDiscard(detector, video, clock(video.currentTime * 1000)))
     opts.onProgress?.(ts / limit)
   }
   return out
