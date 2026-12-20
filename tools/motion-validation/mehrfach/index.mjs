@@ -159,7 +159,10 @@ export async function schreibeManifest({ fortschritt = () => {} } = {}) {
     },
     faelle: out,
   }
-  writeFileSync(MANIFEST, JSON.stringify(manifest, null, 1) + '\n')
+  // Kopf lesbar, Fälle je eine Zeile (kleinere Datei, gut zu vergleichen)
+  const { faelle: liste, ...kopfteil } = manifest
+  const kopfText = JSON.stringify(kopfteil, null, 1).replace(/\n}$/, '')
+  writeFileSync(MANIFEST, `${kopfText},\n "faelle": [\n${liste.map((f) => `  ${JSON.stringify(f)}`).join(',\n')}\n ]\n}\n`)
   return manifest
 }
 
