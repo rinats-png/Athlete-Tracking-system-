@@ -27,14 +27,28 @@
  * eine halbe Fensterbreite verzögert. `stepReps` selbst rechnet mit dem,
  * was es bekommt.
  *
+ * BEWEGUNGSMODELL (R12.2): Ein Zyklus des Zählwinkels zählt nur, wenn die
+ * Pflichtmerkmale des Modells der Übung erfüllt sind (`domain/motionModels`):
+ * Haltung, Lage der Hände, Weg der Hüfte, Phasenfolge, Ansicht. Sonst wird
+ * er nicht gezählt — als «passt nicht» (Merkmal gemessen, nicht erfüllt) oder
+ * «nicht bewertbar» (Ansicht falsch, Punkte verdeckt, Erkennung unsicher) —
+ * und mit Grund in `RepState.skipped` mitgeführt. Ohne Körperpunkte (nur
+ * Winkel, `stepReps` ohne `ctx`) und für die Muster der Übungsdatenbank gilt
+ * kein Modell. Generisches Zählen über das Muster gibt es für
+ * Bibliotheksübungen nicht mehr (`cameraRuleFor`).
+ *
  * Die Punkte kommen von der Pose-Erkennung auf dem Gerät (MediaPipe Pose,
  * 33 Punkte, Koordinaten 0..1). Kein Bild erreicht diese Datei.
  *
  * Rein: kein React, keine Kamera, keine Uhr.
  */
-import { ANGLES, CAMERA_EXERCISE_BY_ID, CAMERA_EXERCISES, CAMERA_ONLY_PREFIX, POSE_INDEX, type AngleId, type BodyPoint, type CameraExercise, type CameraView, type FeatureId, type PointRef, type PositionCondition, type TechniqueCriterion } from '@/data/cameraExercises'
+import { ANGLES, anglePoints, CAMERA_EXERCISE_BY_ID, CAMERA_EXERCISES, CAMERA_ONLY_PREFIX, isDegreeMeasure, POSE_INDEX, type AngleId, type BodyPoint, type CameraExercise, type CameraView, type FeatureId, type PointRef, type PositionCondition, type TechniqueCriterion } from '@/data/cameraExercises'
 import type { PlanMode } from '@/domain/planMode'
 import { DEFAULT_STREAM, startStream, stepStream, flushStream, smoothSeries, type StreamState } from '@/domain/smoothing'
+import { addSample, assessCycle, modelPoints, openCycle, type FrameSample, type ModelAccumulator } from '@/domain/motionModels/evaluate'
+import { frameSignals, pointsVisibility } from '@/domain/motionModels/signals'
+import { motionModelFor } from '@/domain/motionModels/models'
+import type { CycleAssessment, DevelopmentStage, MotionModel, UnassessableReason } from '@/domain/motionModels/types'
 
 export type RepPattern = 'squat' | 'hinge' | 'push' | 'pull'
 
@@ -107,28 +121,71 @@ const visible = (p: Landmark | undefined): p is Landmark =>
 
 const pointOf = (lm: Landmark[], point: BodyPoint, side: 0 | 1): Landmark | undefined => lm[POSE_INDEX[point][side]]
 
-/** Winkel auf einer Seite; null, wenn ein Punkt fehlt. Liefert auch die schlechteste Sichtbarkeit. */
+/** Rumpflänge im Bild (Schultermitte–Hüftmitte, sichtbare Seiten); null, wenn Schulter oder Hüfte fehlt. */
+function torsoLength(lm: Landmark[], aspect: number): number | null {
+  const mid = (p: BodyPoint) => {
+    const ps = [pointOf(lm, p, 0), pointOf(lm, p, 1)].filter(visible)
+    return ps.length ? { x: ps.reduce((s, q) => s + q.x, 0) / ps.length, y: ps.reduce((s, q) => s + q.y, 0) / ps.length } : null
+  }
+  const s = mid('shoulder')
+  const h = mid('hip')
+  if (!s || !h) return null
+  const d = Math.hypot((s.x - h.x) * aspect, s.y - h.y)
+  return d > 1e-6 ? d : null
+}
+
+/** Zählgröße auf einer Seite; null, wenn ein Punkt fehlt. Liefert auch die schlechteste Sichtbarkeit. */
 function angleOnSide(id: AngleId, lm: Landmark[], side: 0 | 1, aspect: number): { angle: number; vis: number } | null {
   const spec = ANGLES[id]
+  const visOf = (ps: Landmark[]) => Math.min(...ps.map((p) => p.visibility ?? 1))
+  if (spec.kind === 'spread') {
+    // Beide Seiten zugleich: Abstand quer im Bild gegen den Abstand der Bezugspunkte.
+    const pts = [pointOf(lm, spec.point, 0), pointOf(lm, spec.point, 1), pointOf(lm, spec.ref, 0), pointOf(lm, spec.ref, 1)]
+    if (!pts.every(visible)) return null
+    const [a, b, r0, r1] = pts as Landmark[]
+    const ref = Math.abs((r0.x - r1.x) * aspect)
+    // Seitlich decken sich die Bezugspunkte: das Verhältnis wäre Rauschen. Nur ab der
+    // Schwelle der Ansicht «nicht seitlich» (Schulterbreite gegen Rumpf, `estimateView`).
+    const T = torsoLength(lm, aspect)
+    if (ref < 1e-6 || T == null || ref / T < VIEW_SIDE_MAX) return null
+    return { angle: (100 * Math.abs((a.x - b.x) * aspect)) / ref, vis: visOf(pts as Landmark[]) }
+  }
+  if (spec.kind === 'height') {
+    const p = pointOf(lm, spec.point, side)
+    const ref = pointOf(lm, spec.ref, side)
+    if (!visible(p) || !visible(ref)) return null
+    const T = torsoLength(lm, aspect)
+    if (T == null) return null
+    return { angle: (100 * (ref.y - p.y)) / T, vis: visOf([p, ref]) }
+  }
   const names = spec.kind === 'joint' ? spec.points : [spec.from, spec.to]
   const pts = names.map((n) => pointOf(lm, n, side))
   if (!pts.every(visible)) return null
-  const vis = Math.min(...pts.map((p) => (p as Landmark).visibility ?? 1))
+  const vis = visOf(pts as Landmark[])
   const [a, b, c] = pts as Landmark[]
   const angle = spec.kind === 'joint' ? jointAngle(a, b, c, aspect) : inclineAngle(a, b, aspect)
   return { angle, vis }
 }
 
-/** Der Winkel der besser sichtbaren Seite und welche Seite das ist; null, wenn keine erkannt ist. */
+/**
+ * Die Zählgröße der besser sichtbaren Seite und welche Seite das ist; null,
+ * wenn keine erkannt ist. Bei «height» mit «higher» (einarmig) zählt die
+ * höhere Seite — die arbeitende Hand.
+ */
 export function bestAngle(id: AngleId, lm: Landmark[] | null, aspect = 1): { angle: number; side: 0 | 1 } | null {
   if (!lm) return null
+  const spec = ANGLES[id]
+  const higher = spec.kind === 'height' && spec.pick === 'higher'
   let best: { angle: number; side: 0 | 1; vis: number } | null = null
   for (const side of [0, 1] as const) {
     const r = angleOnSide(id, lm, side, aspect)
-    if (r && (!best || r.vis > best.vis)) best = { ...r, side }
+    if (r && (!best || (higher ? r.angle > best.angle : r.vis > best.vis))) best = { ...r, side }
   }
   return best ? { angle: best.angle, side: best.side } : null
 }
+
+/** Einheit der Zählgröße einer Regel: Grad oder Prozent (Höhe, Abstand). */
+export const countUnit = (rule: CameraExercise): 'deg' | 'percent' => (isDegreeMeasure(rule.count) ? 'deg' : 'percent')
 
 /** Der Winkel der besser sichtbaren Seite; null, wenn keine Seite erkannt ist. */
 export function patternAngle(pattern: RepPattern, landmarks: Landmark[]): number | null {
@@ -142,14 +199,12 @@ export function bodyVisible(pattern: RepPattern, landmarks: Landmark[] | null): 
 
 // --- Aufstellhilfe -------------------------------------------------------------------
 
-/** Welche Punkte eine Regel braucht (Zählwinkel, weitere Winkel, Bedingungen). */
+/** Welche Punkte eine Regel braucht (Zählgröße, Bedingungen, Pflichtmerkmale des Bewegungsmodells). */
 export function requiredPoints(rule: CameraExercise): BodyPoint[] {
   const out = new Set<BodyPoint>()
-  const add = (id: AngleId) => {
-    const s = ANGLES[id]
-    for (const p of s.kind === 'joint' ? s.points : [s.from, s.to]) out.add(p)
-  }
-  add(rule.count)
+  for (const p of anglePoints(ANGLES[rule.count])) out.add(p)
+  const model = motionModelFor(rule.id)
+  if (model) for (const p of modelPoints(model)) out.add(p)
   for (const c of rule.conditions) {
     const t = c.test
     if (t.kind === 'rise') {
@@ -274,6 +329,32 @@ export interface Rep {
   angles: Partial<Record<AngleId, { min: number; max: number }>>
   /** Positionsmerkmale: true/false, null = nicht messbar (verdeckt). */
   features: Partial<Record<FeatureId, boolean | null>>
+  /** Zeitpunkte (s, Zeitbasis des Zählers): Beginn des ersten Wegs, Umkehrpunkt, Zählung. */
+  startT: number
+  turnT: number
+  endT: number
+  /** Phasen mit Zeitraum: exzentrisch/konzentrisch, wo die Regel die Richtung kennt, sonst «hin»/«zurück». */
+  phases: RepPhase[]
+  /** Bewertung durch das Bewegungsmodell (Merkmale, Messqualität); null ohne Modell oder ohne Körperpunkte. */
+  assessment: CycleAssessment | null
+}
+
+export interface RepPhase {
+  kind: 'eccentric' | 'concentric' | 'out' | 'back'
+  startT: number
+  endT: number
+}
+
+/**
+ * Ein Bewegungszyklus, der NICHT gezählt wurde: das Bewegungsmodell hat ihn
+ * abgelehnt (Merkmal nicht erfüllt) oder konnte ihn nicht bewerten.
+ */
+export interface SkippedCycle {
+  startT: number
+  turnT: number
+  endT: number
+  romDeg: number
+  assessment: CycleAssessment
 }
 
 /** Was je Bild zum Winkel dazukommt, damit Bedingungen und weitere Winkel gemessen werden können. */
@@ -306,9 +387,42 @@ export interface RepState {
   seenT: number | null
   /** Längste Lücke ohne Winkel seit Beginn der laufenden Wiederholung (s). */
   gapS: number
+  /** Nicht gezählte Zyklen mit Grund (R12.2). */
+  skipped: SkippedCycle[]
+  /** War der letzte abgeschlossene Zyklus ein nicht gezählter? Dann gehört «danach» zu keiner Wiederholung. */
+  lastSkipped: boolean
+  /** Signale der Ausgangsstellung (letztes Bild nahe dem Start) für das Bewegungsmodell. */
+  startSample: FrameSample | null
+  /** Gesammelte Signale des laufenden Zyklus; null ohne Modell. */
+  acc: ModelAccumulator | null
+  /** Sprünge (`MotionModel.landing`): seit dem letzten Zyklus war eine Flugphase. */
+  airborne: boolean
+  /** Der laufende Zyklus folgt einer Flugphase (Landung). */
+  afterFlight: boolean
+  /** Gezählter Zyklus nach einer Flugphase, der erst mit der nächsten Flugphase zählt. */
+  pending: Rep | null
 }
 
-export const startReps = (): RepState => ({ phase: 'top', top: null, topT: null, bottom: null, bottomT: null, reps: [], lastT: null, ranges: {}, margins: {}, before: {}, baseline: null, seenT: null, gapS: 0 })
+export const startReps = (): RepState => ({ phase: 'top', top: null, topT: null, bottom: null, bottomT: null, reps: [], lastT: null, ranges: {}, margins: {}, before: {}, baseline: null, seenT: null, gapS: 0, skipped: [], lastSkipped: false, startSample: null, acc: null, airborne: false, afterFlight: false, pending: null })
+
+/** Ein wartender Landungszyklus ohne folgende Flugphase: Abfangen des letzten Sprungs, zählt nicht. */
+function landingSkipped(s: RepState): RepState {
+  const p = s.pending
+  if (!p || !p.assessment) return { ...s, pending: null }
+  const assessment: CycleAssessment = { ...p.assessment, verdict: 'rejected', reason: 'landing' }
+  return { ...s, pending: null, skipped: [...s.skipped, { startT: p.startT, turnT: p.turnT, endT: p.endT, romDeg: p.romDeg, assessment }] }
+}
+
+/** Satzende für den Zähler: Wartendes auflösen (eine Landung ohne folgenden Sprung zählt nicht). */
+export const settleReps = (s: RepState): RepState => (s.pending ? landingSkipped(s) : s)
+
+/** Benötigte Punkte je Regel, einmal gerechnet (für die Sichtbarkeit je Bild). */
+const pointsCache = new WeakMap<CameraExercise, BodyPoint[]>()
+const neededPoints = (rule: CameraExercise): BodyPoint[] => {
+  let p = pointsCache.get(rule)
+  if (!p) pointsCache.set(rule, (p = requiredPoints(rule)))
+  return p
+}
 
 /**
  * Längste Lücke ohne erkannten Winkel, über die hinweg Dauer und Tempo einer
@@ -352,6 +466,10 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
   const lm = ctx?.landmarks ?? null
   const gap = state.seenT == null ? 0 : Math.max(0, t - state.seenT)
   let s: RepState = { ...state, lastT: t, seenT: t, gapS: state.phase === 'top' ? 0 : Math.max(state.gapS, gap) }
+  // Bewegungsmodell nur mit Körperpunkten (ohne `ctx` zählt der Winkel allein, wie bisher).
+  const model: MotionModel | null = ctx ? motionModelFor(rule.id) : null
+  const sample: FrameSample | null = model && ctx ? { t, signals: frameSignals(lm, ctx.side, ctx.aspect), visibility: pointsVisibility(lm, neededPoints(rule)) } : null
+  const hasSignals = sample != null && Object.keys(sample.signals.values).length > 0
 
   // Weitere Winkel und Bedingungen der laufenden Wiederholung bzw. danach.
   const recordAngles = (r: RepState): RepState => {
@@ -380,29 +498,51 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
     const top = s.top == null ? x : Math.max(s.top, x)
     const nearTop = x >= top - TOP_TOLERANCE_DEG
     const baseline = s.baseline
-    // «after» gehört zur letzten gezählten Wiederholung.
-    if (afterConds.length && s.reps.length && lm) {
-      const last = s.reps[s.reps.length - 1]
-      const margins = accumulate(Object.fromEntries(afterConds.map((c) => [c.feature, last.features[c.feature] === true ? 1 : last.features[c.feature] === false ? -1 : null])), afterConds, ctx, s.baseline)
-      const features = { ...last.features }
+    // «after» gehört zur letzten gezählten Wiederholung (nicht, wenn der letzte Zyklus nicht gezählt wurde)
+    // bzw. zum wartenden Landungszyklus.
+    const target = s.pending ?? (s.reps.length && !s.lastSkipped ? s.reps[s.reps.length - 1] : null)
+    if (afterConds.length && target && lm) {
+      const margins = accumulate(Object.fromEntries(afterConds.map((c) => [c.feature, target.features[c.feature] === true ? 1 : target.features[c.feature] === false ? -1 : null])), afterConds, ctx, s.baseline)
+      const features = { ...target.features }
       for (const c of afterConds) features[c.feature] = toFeature(margins[c.feature])
-      s = { ...s, reps: [...s.reps.slice(0, -1), { ...last, features }] }
+      if (s.pending) s = { ...s, pending: { ...target, features } }
+      else s = { ...s, reps: [...s.reps.slice(0, -1), { ...target, features }] }
+      // Sprünge: Flugphase nach dem Zyklus. Ein wartender Landungszyklus war zugleich Ausholen — er zählt jetzt.
+      const landing = model?.landing
+      if (landing && features[landing.feature as FeatureId] === true) {
+        s = { ...s, airborne: true }
+        if (s.pending) s = { ...s, reps: [...s.reps, { ...s.pending, index: s.reps.length + 1 }], pending: null, lastSkipped: false }
+      }
     }
     const before = beforeConds.length ? accumulate(s.before, beforeConds, ctx, baseline) : s.before
+    // Ausgangsstellung fürs Modell: das letzte Bild nahe dem Start (mit Körperpunkten).
+    const startSample = nearTop && hasSignals ? sample : s.startSample
     if (x < top - amp / 2) {
       // Erster Weg beginnt: Messung der Wiederholung neu aufsetzen.
       // Eine Lücke direkt davor gehört zum ersten Weg (er beginnt beim letzten Bild nahe der Ausgangsstellung).
-      const fresh: RepState = { ...s, top, topT: s.topT ?? t, phase: 'down', bottom: x, bottomT: t, baseline, before, ranges: {}, margins: accumulate({}, repConds, ctx, baseline), gapS: gap }
+      let acc: ModelAccumulator | null = null
+      if (model) {
+        acc = openCycle(model, startSample)
+        if (sample) acc = addSample(acc, model, sample, x)
+      }
+      // Ein wartender Landungszyklus ohne folgende Flugphase war nur das Abfangen.
+      const settled = s.pending ? landingSkipped(s) : s
+      const fresh: RepState = { ...settled, top, topT: s.topT ?? t, phase: 'down', bottom: x, bottomT: t, baseline, before, ranges: {}, margins: accumulate({}, repConds, ctx, baseline), gapS: gap, startSample, acc, afterFlight: s.airborne, airborne: false }
       return recordAngles(fresh)
     }
-    return recordAngles({ ...s, top, topT: nearTop ? t : (s.topT ?? t), baseline, before, ranges: nearTop ? {} : s.ranges })
+    return recordAngles({ ...s, top, topT: nearTop ? t : (s.topT ?? t), baseline, before, ranges: nearTop ? {} : s.ranges, startSample })
   }
 
   const top = s.top ?? x
   s = recordAngles({ ...s, margins: accumulate(s.margins, repConds, ctx, s.baseline) })
-  if (s.bottom == null || x < s.bottom) return { ...s, phase: 'down', bottom: x, bottomT: t }
-  const range = top - s.bottom
-  const back = s.bottom + range * rule.returnFraction
+  if (s.bottom == null || x < s.bottom) {
+    const acc = model && s.acc && sample ? addSample(s.acc, model, sample, x) : s.acc
+    return { ...s, phase: 'down', bottom: x, bottomT: t, acc }
+  }
+  const bottom = s.bottom
+  if (model && s.acc && sample) s = { ...s, acc: addSample(s.acc, model, sample, x) }
+  const range = top - bottom
+  const back = bottom + range * rule.returnFraction
   if (range >= amp && x >= back) {
     const phase1S = Math.max(0.05, (s.bottomT ?? t) - (s.topT ?? s.bottomT ?? t))
     const upS = Math.max(0.05, t - (s.bottomT ?? t))
@@ -416,9 +556,21 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
     }
     const angles: Rep['angles'] = {}
     for (const [id, r] of Object.entries(s.ranges) as [AngleId, { min: number; max: number }][]) angles[id] = { min: Math.round(r.min), max: Math.round(r.max) }
+    const startT = round2(s.topT ?? s.bottomT ?? t)
+    const turnT = round2(s.bottomT ?? t)
+    const endT = round2(t)
+    const assessment = model && s.acc ? assessCycle(model, s.acc, rule.view) : null
+    // Nach dem Zyklus beginnt die Ausgangsstellung neu (die Zählung liegt auf dem Rückweg).
+    const after: Partial<RepState> = { phase: 'top', top: x, topT: t, bottom: null, bottomT: null, ranges: {}, margins: {}, before: {}, baseline: s.baseline, gapS: 0, acc: null, startSample: hasSignals ? sample : null }
+    if (assessment && assessment.verdict !== 'counted') {
+      const skipped: SkippedCycle = { startT, turnT, endT, romDeg: Math.round(range), assessment }
+      return { ...s, ...after, skipped: [...s.skipped, skipped], lastSkipped: true }
+    }
+    const first: RepPhase['kind'] = rule.firstPhase === 'eccentric' ? 'eccentric' : rule.firstPhase === 'concentric' ? 'concentric' : 'out'
+    const second: RepPhase['kind'] = rule.firstPhase === 'eccentric' ? 'concentric' : rule.firstPhase === 'concentric' ? 'eccentric' : 'back'
     const rep: Rep = {
       index: s.reps.length + 1,
-      bottomDeg: Math.round(sign * s.bottom),
+      bottomDeg: Math.round(sign * bottom),
       topDeg: Math.round(sign * top),
       romDeg: Math.round(range),
       phase1S: round2(phase1S),
@@ -429,8 +581,18 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
       timed: s.gapS <= MAX_TIMED_GAP_S,
       angles,
       features,
+      startT,
+      turnT,
+      endT,
+      phases: [
+        { kind: first, startT, endT: turnT },
+        { kind: second, startT: turnT, endT },
+      ],
+      assessment,
     }
-    return { ...s, phase: 'top', top: x, topT: t, bottom: null, bottomT: null, reps: [...s.reps, rep], ranges: {}, margins: {}, before: {}, baseline: s.baseline, gapS: 0 }
+    // Nach einer Flugphase: erst zählen, wenn wieder eine folgt (sonst Abfangen der Landung).
+    if (model?.landing && s.afterFlight) return { ...s, ...after, pending: rep, lastSkipped: false }
+    return { ...s, ...after, reps: [...s.reps, rep], lastSkipped: false }
   }
   return { ...s, phase: 'up' }
 }
@@ -502,7 +664,7 @@ export function stepCounter(state: CounterState, t: number, landmarks: Landmark[
 export function finishCounter(state: CounterState): CounterState {
   let reps = state.reps
   for (const o of flushStream(state.stream, DEFAULT_STREAM)) reps = stepReps(reps, o.t, o.value, state.rule, o.payload)
-  return { ...state, stream: startStream<FrameContext>(), reps }
+  return { ...state, stream: startStream<FrameContext>(), reps: settleReps(reps) }
 }
 
 const medianOf = (xs: number[]): number => {
@@ -676,17 +838,63 @@ export function patternForExercise(patterns: readonly string[] | null | undefine
 export const cameraOnlyId = (ruleId: string): string => `${CAMERA_ONLY_PREFIX}${ruleId}`
 
 /**
- * Die Zählregel einer Übung: zuerst der Katalog (Bibliotheks-Id oder eigene
- * Kamera-Kennung), sonst das Muster der Übungsdatenbank. Null: nicht zählbar.
+ * Die Zählregel einer Übung: nur der Katalog (Bibliotheks-Id oder eigene
+ * Kamera-Kennung). Null: nicht zählbar.
+ *
+ * Bis R11 fiel jede Übung mit einem Kraftmuster der Übungsdatenbank auf
+ * eine generische Regel über EINEN Winkel zurück (`patternRule`) — dann
+ * zählten bei «Kabelrudern», «Butterfly», «Umsetzen und Stoßen»,
+ * «Kettlebell Clean & Press» und «Medizinball-Brustwurf» fünf Bizepscurls als
+ * fünf Wiederholungen (externe Prüfung R11). Seit R12.2 zählt nur, was ein
+ * eigenes Bewegungsmodell hat; `patterns` bleibt als Parameter, damit die
+ * Aufrufer unverändert bleiben, und wird nicht mehr ausgewertet. Die Eignung
+ * je Übung mit Grund: `cameraSuitability` (domain/motionModels).
  */
-export function cameraRuleFor(exerciseId: string | null | undefined, patterns?: readonly string[] | null): CameraExercise | null {
-  if (exerciseId) {
-    if (exerciseId.startsWith(CAMERA_ONLY_PREFIX)) return CAMERA_EXERCISE_BY_ID.get(exerciseId.slice(CAMERA_ONLY_PREFIX.length)) ?? null
-    const hit = CAMERA_EXERCISES.find((e) => e.libraryIds.includes(exerciseId))
-    if (hit) return hit
+export function cameraRuleFor(exerciseId: string | null | undefined, _patterns?: readonly string[] | null): CameraExercise | null {
+  if (!exerciseId) return null
+  if (exerciseId.startsWith(CAMERA_ONLY_PREFIX)) return CAMERA_EXERCISE_BY_ID.get(exerciseId.slice(CAMERA_ONLY_PREFIX.length)) ?? null
+  return CAMERA_EXERCISES.find((e) => e.libraryIds.includes(exerciseId)) ?? null
+}
+
+/**
+ * Ergebnis eines Satzes für die spätere Speicherung (R12.9): je gezählter
+ * Wiederholung Zeiten, Phasen, Bewegungsumfang, erfüllte Merkmale und
+ * Messqualität; je nicht gezähltem Zyklus der Grund. Keine Bilder, keine
+ * Bild-für-Bild-Punkte.
+ */
+export interface CounterSummary {
+  ruleId: string
+  /** Einheit von `romDeg`, `topDeg`, `bottomDeg`: Grad oder Prozent (Höhe/Abstand gegen Rumpf bzw. Schulterbreite). */
+  unit: 'deg' | 'percent'
+  model: { stage: DevelopmentStage; suitability: MotionModel['suitability'] } | null
+  reps: Rep[]
+  skipped: SkippedCycle[]
+  /** Nicht bewertbare Zyklen je Grund. */
+  unassessable: Partial<Record<UnassessableReason, number>>
+  /** Abgelehnte Zyklen je fehlendem Merkmal. */
+  rejected: Partial<Record<string, number>>
+  quality: { fps: number | null; noiseDeg: number | null }
+}
+
+export function counterSummary(state: CounterState): CounterSummary {
+  const model = motionModelFor(state.rule.id)
+  const unassessable: CounterSummary['unassessable'] = {}
+  const rejected: CounterSummary['rejected'] = {}
+  for (const c of state.reps.skipped) {
+    const { verdict, reason } = c.assessment
+    if (verdict === 'unassessable') unassessable[reason as UnassessableReason] = (unassessable[reason as UnassessableReason] ?? 0) + 1
+    else if (reason) rejected[reason] = (rejected[reason] ?? 0) + 1
   }
-  const p = patternForExercise(patterns)
-  return p ? patternRule(p) : null
+  return {
+    ruleId: state.rule.id,
+    unit: countUnit(state.rule),
+    model: model ? { stage: model.stage, suitability: model.suitability } : null,
+    reps: state.reps.reps,
+    skipped: state.reps.skipped,
+    unassessable,
+    rejected,
+    quality: counterQuality(state),
+  }
 }
 
 /** Regeln ohne Bibliotheksübung (Sit-up, Crunch, Hampelmann). */

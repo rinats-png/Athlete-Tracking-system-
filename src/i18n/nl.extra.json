@@ -5116,5 +5116,46 @@
       "lossNoise": "Snelheidsverlies binnen de meetfout (±{{band}})",
       "velocity": "m/s, niet gecontroleerd: {{values}}"
     }
+  },
+  "motionModel": {
+    "skipped": "Niet geteld: {{n}} · laatst {{reason}}",
+    "rejected": "past niet bij de oefening ({{feature}})",
+    "unassessable": "niet te beoordelen ({{why}})",
+    "reason": {
+      "view": "verkeerd aanzicht",
+      "occluded": "lichaamspunten bedekt",
+      "lowVisibility": "herkenning onzeker",
+      "fewFrames": "te weinig beelden",
+      "sequence": "verloop onvolledig",
+      "landing": "landing na de sprong"
+    },
+    "req": {
+      "trunkUpright": "bovenlichaam rechtop",
+      "trunkInclined": "bovenlichaam voorovergebogen",
+      "lying": "ruglig",
+      "armAway": "arm weg van de romp",
+      "armAtSide": "bovenarm langs het lichaam",
+      "upperArmBack": "bovenarm naar achteren",
+      "armsStraight": "armen gestrekt",
+      "armsLocked": "armen boven gestrekt",
+      "handRises": "hand gaat omhoog",
+      "handPathLevel": "hand trekt horizontaal",
+      "handsOverhead": "handen boven het hoofd",
+      "handsAtShoulder": "handen op schouderhoogte",
+      "handsAboveShoulders": "handen boven de schouders",
+      "handsLow": "handen laag",
+      "handsAtChest": "handen op borsthoogte",
+      "handsForward": "handen voor",
+      "handsBelowKnee": "handen onder kniehoogte",
+      "bodyRises": "lichaam gaat omhoog",
+      "hipDescends": "heup zakt",
+      "kneeAndHip": "knie en heup buigen samen",
+      "hipDominant": "buiging vanuit de heup",
+      "feetStayDown": "voeten blijven laag",
+      "legsStraight": "benen gestrekt",
+      "kneesBent": "knieën gebogen",
+      "seated": "zithouding",
+      "shouldersElevated": "schouders verhoogd"
+    }
   }
 }

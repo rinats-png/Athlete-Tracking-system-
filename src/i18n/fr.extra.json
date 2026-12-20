@@ -5116,5 +5116,46 @@
       "lossNoise": "Perte de vitesse dans l'erreur de mesure (±{{band}})",
       "velocity": "m/s, non vérifié : {{values}}"
     }
+  },
+  "motionModel": {
+    "skipped": "Non comptées : {{n}} · dernière {{reason}}",
+    "rejected": "ne correspond pas à l’exercice ({{feature}})",
+    "unassessable": "non évaluable ({{why}})",
+    "reason": {
+      "view": "mauvais angle de vue",
+      "occluded": "points du corps masqués",
+      "lowVisibility": "détection incertaine",
+      "fewFrames": "trop peu d’images",
+      "sequence": "enchaînement incomplet",
+      "landing": "réception après le saut"
+    },
+    "req": {
+      "trunkUpright": "buste droit",
+      "trunkInclined": "buste penché en avant",
+      "lying": "allongé sur le dos",
+      "armAway": "bras écarté du tronc",
+      "armAtSide": "bras le long du corps",
+      "upperArmBack": "bras vers l’arrière",
+      "armsStraight": "bras tendus",
+      "armsLocked": "bras tendus en haut",
+      "handRises": "la main monte",
+      "handPathLevel": "la main tire à l’horizontale",
+      "handsOverhead": "mains au-dessus de la tête",
+      "handsAtShoulder": "mains à hauteur d’épaules",
+      "handsAboveShoulders": "mains au-dessus des épaules",
+      "handsLow": "mains en bas",
+      "handsAtChest": "mains à hauteur de poitrine",
+      "handsForward": "mains devant",
+      "handsBelowKnee": "mains sous le genou",
+      "bodyRises": "le corps monte",
+      "hipDescends": "les hanches descendent",
+      "kneeAndHip": "genoux et hanches fléchissent ensemble",
+      "hipDominant": "flexion depuis les hanches",
+      "feetStayDown": "les pieds restent au sol",
+      "legsStraight": "jambes tendues",
+      "kneesBent": "genoux fléchis",
+      "seated": "position assise",
+      "shouldersElevated": "épaules surélevées"
+    }
   }
 }

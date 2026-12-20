@@ -37,14 +37,26 @@ export const POSE_INDEX: Record<BodyPoint, readonly [number, number]> = {
   ankle: [27, 28],
 }
 
-export type AngleId = 'knee' | 'hip' | 'elbow' | 'shoulder' | 'trunk'
+export type AngleId = 'knee' | 'hip' | 'elbow' | 'shoulder' | 'trunk' | 'wristHeight' | 'wristHeightMax' | 'wristSpread'
 
 /**
- * Winkel: «joint» = Gelenkwinkel am mittleren Punkt (0..180°, 180 = gestreckt);
- * «incline» = Neigung des Segments von → nach gegen die Waagerechte
- * (0 = waagerecht, 90 = senkrecht nach oben).
+ * Zählgrößen («Winkel» im weiten Sinn, R12.2 um Lagen erweitert):
+ * - «joint» = Gelenkwinkel am mittleren Punkt (0..180°, 180 = gestreckt);
+ * - «incline» = Neigung des Segments von → nach gegen die Waagerechte
+ *   (0 = waagerecht, 90 = senkrecht nach oben);
+ * - «height» = Höhe des Punkts über dem Bezugspunkt derselben Seite in
+ *   PROZENT der Rumpflänge (Schultermitte–Hüftmitte); «higher»: die höhere
+ *   der beiden Seiten zählt (einarmige Übungen);
+ * - «spread» = Abstand der beiden Punkte quer im Bild in PROZENT des
+ *   Abstands der Bezugspunkte (nur von vorn sinnvoll).
+ * Mindest-Amplitude und Umfang (`romDeg`) sind bei «height» und «spread»
+ * Prozentpunkte, keine Grad.
  */
-export type AngleSpec = { kind: 'joint'; points: readonly [BodyPoint, BodyPoint, BodyPoint] } | { kind: 'incline'; from: BodyPoint; to: BodyPoint }
+export type AngleSpec =
+  | { kind: 'joint'; points: readonly [BodyPoint, BodyPoint, BodyPoint] }
+  | { kind: 'incline'; from: BodyPoint; to: BodyPoint }
+  | { kind: 'height'; point: BodyPoint; ref: BodyPoint; pick: 'visible' | 'higher' }
+  | { kind: 'spread'; point: BodyPoint; ref: BodyPoint }
 
 export const ANGLES: Record<AngleId, AngleSpec> = {
   knee: { kind: 'joint', points: ['hip', 'knee', 'ankle'] },
@@ -52,7 +64,27 @@ export const ANGLES: Record<AngleId, AngleSpec> = {
   elbow: { kind: 'joint', points: ['shoulder', 'elbow', 'wrist'] },
   shoulder: { kind: 'joint', points: ['hip', 'shoulder', 'elbow'] },
   trunk: { kind: 'incline', from: 'hip', to: 'shoulder' },
+  wristHeight: { kind: 'height', point: 'wrist', ref: 'shoulder', pick: 'visible' },
+  wristHeightMax: { kind: 'height', point: 'wrist', ref: 'shoulder', pick: 'higher' },
+  wristSpread: { kind: 'spread', point: 'wrist', ref: 'shoulder' },
 }
+
+/** Körperpunkte einer Zählgröße (Nachschlagen). «height» braucht die Hüfte für die Rumpflänge. */
+export function anglePoints(spec: AngleSpec): BodyPoint[] {
+  switch (spec.kind) {
+    case 'joint':
+      return [...spec.points]
+    case 'incline':
+      return [spec.from, spec.to]
+    case 'height':
+      return [spec.point, spec.ref, 'hip']
+    case 'spread':
+      return [spec.point, spec.ref]
+  }
+}
+
+/** Ist die Zählgröße ein Winkel in Grad (sonst Prozent einer Körperstrecke)? */
+export const isDegreeMeasure = (id: AngleId): boolean => ANGLES[id].kind === 'joint' || ANGLES[id].kind === 'incline'
 
 /** Ein Punkt der zählenden Seite («same») oder die Mitte beider Seiten («mid»). */
 export interface PointRef {
@@ -112,7 +144,7 @@ export interface CameraExercise {
   direction: 'flex' | 'extend'
   /** Ist der erste Weg nachgebend (exzentrisch) oder überwindend (konzentrisch)? null: keins von beiden (Hampelmann). */
   firstPhase: 'eccentric' | 'concentric' | null
-  /** Mindest-Amplitude des zählenden Winkels in Grad (Erkennungsschwelle). */
+  /** Mindest-Amplitude der Zählgröße in Grad, bei «height»/«spread» in Prozentpunkten (Erkennungsschwelle). */
   minAmplitudeDeg: number
   /** Gezählt wird, wenn dieser Anteil des Wegs zurückgelegt ist. */
   returnFraction: number
@@ -301,7 +333,8 @@ export const CAMERA_EXERCISES: CameraExercise[] = [
     minAmplitudeDeg: 35,
     record: ['shoulder'],
     conditions: [{ feature: 'wristsOverhead', window: 'rep', test: { kind: 'above', a: mid('wrist'), b: same('nose') } }],
-    libraryIds: ['EX_STR_BAR_007_UBERKOPFDRUCKEN', 'EX_STR_ACC_020_SCHULTERDRUCKEN_MIT_KURZHANT', 'EX_OLY_073_PUSH_PRESS'],
+    // Split Jerk (R12.2): gleicher Armweg Schulter → über Kopf; die Beinarbeit wird nicht ausgewertet.
+    libraryIds: ['EX_STR_BAR_007_UBERKOPFDRUCKEN', 'EX_STR_ACC_020_SCHULTERDRUCKEN_MIT_KURZHANT', 'EX_OLY_073_PUSH_PRESS', 'EX_OLY_074_SPLIT_JERK'],
   },
   {
     ...base,
@@ -403,6 +436,59 @@ export const CAMERA_EXERCISES: CameraExercise[] = [
     conditions: [{ feature: 'flight', window: 'after', test: { kind: 'rise', point: mid('ankle'), fraction: 0.1, scale: ['hip', 'ankle'] } }],
     libraryIds: ['EX_PLYO_067_ZWEIBEINIGER_SPRUNG_AUF_TIEF'],
   },
+  // R12.2: vier Übungen, die bis R11 generisch über den Ellbogen zählten (und Bizepscurls mitzählten),
+  // mit eigener Zählgröße und eigenem Bewegungsmodell (`src/domain/motionModels/models.ts`).
+  {
+    ...base,
+    id: 'seated_cable_row',
+    view: 'side',
+    count: 'elbow',
+    direction: 'flex',
+    firstPhase: 'concentric',
+    minAmplitudeDeg: 35,
+    record: ['shoulder', 'trunk'],
+    libraryIds: ['EX_STR_ACC_026_KABEL_RUDERN_SITZEND'],
+  },
+  {
+    ...base,
+    id: 'butterfly',
+    view: 'front',
+    // Abstand der Hände quer im Bild: der Ellbogenwinkel bleibt beim Fliegen fast gleich.
+    count: 'wristSpread',
+    direction: 'flex',
+    firstPhase: 'concentric',
+    // Prozent der Schulterbreite: weit (über 200 %) → zusammen (unter 100 %). Erkennungsschwelle.
+    minAmplitudeDeg: 100,
+    // Kein Ellbogenwinkel: von vorn zeigt der Oberarm zur Kamera, der Winkel wäre verkürzt.
+    record: [],
+    libraryIds: ['EX_STR_ACC_029_BUTTERFLY_CABLE_FLY'],
+  },
+  {
+    ...base,
+    id: 'clean_and_jerk',
+    view: 'front',
+    // Höhe der Hände über der Schulter: Boden → Schulter → über Kopf → zurück ist ein Zyklus.
+    count: 'wristHeight',
+    direction: 'extend',
+    firstPhase: 'concentric',
+    // Prozent der Rumpflänge: hängende Arme (um −100) bis über Kopf (um +100). Erkennungsschwelle;
+    // Curl, Seitheben und Drücken aus der Ablage bleiben darunter (um 90–100).
+    minAmplitudeDeg: 150,
+    record: ['elbow', 'hip'],
+    libraryIds: ['EX_OLY_069_UMSETZEN_UND_STOEN'],
+  },
+  {
+    ...base,
+    id: 'kettlebell_clean_press',
+    view: 'front',
+    // Einarmig: die höhere Hand zählt.
+    count: 'wristHeightMax',
+    direction: 'extend',
+    firstPhase: 'concentric',
+    minAmplitudeDeg: 150,
+    record: ['elbow'],
+    libraryIds: ['EX_KB_080_KETTLEBELL_CLEAN_AND_PRESS'],
+  },
 ]
 
 /**
@@ -416,5 +502,7 @@ export const CAMERA_ONLY_PREFIX = 'CAM_'
  * Box Jump (Landung auf dem Kasten verschiebt die Ausgangsstellung, Absteigen
  * ist kein Sprung), einbeinige Varianten (Pistol, Single-Leg RDL: die
  * sichtbare Seite ist oft das freie Bein), Würfe, Läufe, Halten.
+ * Seit R12.2 auch kein generisches Zählen über das Muster der Übungsdatenbank
+ * mehr: Eignung je Übung in `src/domain/motionModels/suitability.ts`.
  */
 export const CAMERA_EXERCISE_BY_ID: ReadonlyMap<string, CameraExercise> = new Map(CAMERA_EXERCISES.map((e) => [e.id, e]))

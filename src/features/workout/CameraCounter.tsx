@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, Loader2, X } from 'lucide-react'
 import { cameraVelocityLoss, criteriaForSession, estimateView, featureTally, finishCounter, missingPoints, startCounter, startReps, stepCounter, viewMatches, type CounterState, type Landmark, type RepState } from '@/domain/repCounter'
-import type { BodyPoint, CameraExercise } from '@/data/cameraExercises'
+import { isDegreeMeasure, type BodyPoint, type CameraExercise } from '@/data/cameraExercises'
 import { planMode } from '@/domain/planMode'
 import { loadPoseDetector, type PoseDetector } from '@/lib/pose'
 import { useWakeLock } from '@/lib/useWakeLock'
@@ -213,8 +213,8 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
             const last = after[after.length - 1]
             sayRef.current(after.length, criteriaRef.current.find((c) => last.features[c.feature] === false)?.id ?? null)
           }
-          // Merkmale «danach» ändern die letzte Wiederholung noch: Anzeige nachziehen.
-          setReps((r) => (r.reps === counter.current.reps.reps ? r : counter.current.reps))
+          // Merkmale «danach» ändern die letzte Wiederholung noch: Anzeige nachziehen (auch nicht gezählte Zyklen).
+          setReps((r) => (r.reps === counter.current.reps.reps && r.skipped === counter.current.reps.skipped ? r : counter.current.reps))
         }
       }
       schedule()
@@ -288,7 +288,8 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
   const fmt = (v: number) => formatNumber(v, locale, 1)
   const lastLine = last
     ? [
-        t('workout.camera.rom', { deg: last.romDeg }),
+        // Umfang in Grad nur bei Winkeln; Höhe und Abstand der Hände (Prozent) zeigen keinen Umfang.
+        isDegreeMeasure(rule.count) ? t('workout.camera.rom', { deg: last.romDeg }) : null,
         // Dauer nur mit belastbarer Zeit (keine Lücke in der Erkennung).
         !last.timed
           ? null
@@ -299,6 +300,15 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
         .filter(Boolean)
         .join(' · ')
     : null
+  // Nicht gezählte Zyklen (Bewegungsmodell, R12.2): passt nicht zur Übung oder nicht bewertbar, mit dem
+  // letzten Grund. Das Abfangen nach einem Sprung gehört zum Sprung und wird nicht gemeldet.
+  const skipped = reps.skipped.filter((k) => k.assessment.reason !== 'landing')
+  const lastSkip = skipped.at(-1)?.assessment
+  const skipReason = !lastSkip
+    ? null
+    : lastSkip.verdict === 'unassessable'
+    ? t('motionModel.unassessable', { why: t(`motionModel.reason.${lastSkip.reason}`) })
+    : t('motionModel.rejected', { feature: lastSkip.reason === 'sequence' ? t('motionModel.reason.sequence') : t(`motionModel.req.${lastSkip.reason}`) })
   const judged = new Set(criteria.map((c) => c.feature))
   const featureLines = rule.conditions
     .filter((c) => !judged.has(c.feature))
@@ -395,6 +405,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
               </div>
               <p className="mt-2 text-[13px] text-ink-secondary" data-testid="camera-loss">{lossText}</p>
               {lastLine && <p className="mt-1 text-[13px] text-ink-secondary" data-testid="camera-last">{t('workout.camera.lastRep', { text: lastLine })}</p>}
+              {skipReason && <p className="mt-1 text-[13px] text-[var(--warning)]" data-testid="camera-skipped">{t('motionModel.skipped', { n: skipped.length, reason: skipReason })}</p>}
               {featureLines.map((f) => (
                 <p key={f.id} className="mt-1 text-[13px] text-ink-secondary" data-testid={`camera-feature-${f.id}`}>{t('workout.camera.tally', { feature: t(`workout.camera.feature.${f.id}`), yes: f.tally.yes, of: f.tally.of })}</p>
               ))}
