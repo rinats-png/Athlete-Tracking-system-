@@ -4617,6 +4617,19 @@
         "criterion": {
           "ipf_squat_depth": "{{count}}. Tävlingsdjup inte nått."
         }
+      },
+      "flip": "Byt kamera",
+      "stats": "{{fps}} igenkänningar/s · {{ms}} ms",
+      "quality": {
+        "title": "Bild",
+        "hint": "Obs",
+        "over": "För ljust – filma inte mot ljuset",
+        "backlight": "Motljus – ljus framifrån fungerar bättre",
+        "near": "För nära – huvud och fötter helt i bild",
+        "far": "Långt bort – kom lite närmare",
+        "tilted": "Telefonen står snett",
+        "low": "Telefonen står mycket lågt",
+        "high": "Telefonen står mycket högt"
       }
     },
     "clock": {
@@ -5289,7 +5302,56 @@
       "losses": "Spårningsförluster",
       "lossesValue": "{{n}} ({{long}} längre än 0,24 s) · {{s}} s",
       "visibility": "Ledernas synlighet",
-      "errors": "Tekniska felmeddelanden"
+      "errors": "Tekniska felmeddelanden",
+      "brightness": "Ljusstyrka (median, 0–255)",
+      "warnings": "Bildanmärkningar",
+      "skipped": "Medvetet överhoppade (prestanda)"
+    },
+    "bench": {
+      "title": "Kameraprestanda",
+      "intro": "Mäter på den här enheten vilken igenkänningsinställning som är snabb nog och känner igen lugnast. Den större modellen bara om den är mätbart bättre.",
+      "current": "Inställt: {{label}} (mätt {{date}})",
+      "default": "Inställt: standard (lite, GPU med CPU-reserv, 640 × 480)",
+      "run": "Mät (ca 20 s)",
+      "instruction": "Ställ dig helt i bild och stå still tills mätningen är klar.",
+      "progress": "{{i}} av {{n}}: {{label}}",
+      "choice": "Förslag: {{label}}",
+      "apply": "Använd",
+      "discard": "Kasta",
+      "reset": "Tillbaka till standard",
+      "unavailable": "inte tillgänglig",
+      "value": "{{median}} ms (95 %: {{p95}}) · {{fps}}/s · oro {{jitter}}",
+      "reason": {
+        "gpuFaster": "GPU:n räknar snabbare än CPU:n.",
+        "cpuFaster": "Här räknar CPU:n snabbare än GPU:n.",
+        "gpuFailed": "GPU:n kan inte användas.",
+        "noneRealtime": "Ingen inställning klarar full bildfrekvens; den snabbaste har valts.",
+        "fullBetter": "Den större modellen känner igen mätbart lugnare och klarar bildfrekvensen.",
+        "fullNoGain": "Den större modellen är inte mätbart bättre – den lilla blir kvar.",
+        "fullSlow": "Den större modellen är för långsam för den här enheten.",
+        "noPerson": "Ingen person i bild – utan person går kvaliteten inte att jämföra.",
+        "hdBetter": "Den högre upplösningen känner igen mätbart lugnare."
+      }
+    },
+    "still": {
+      "title": "Vilomätning",
+      "intro": "Stå still i 10 s: mäter bruset för varje kroppspunkt och om igenkänningen själv jämnar ut i videoläge. För att stämma av skelettmodulen.",
+      "run": "Starta vilomätning (10 s)",
+      "instruction": "Ställ dig helt i bild och stå still i 10 sekunder.",
+      "progress": "Mätning pågår … {{p}} %",
+      "count": "Vilomätningar",
+      "noiseVideo": "Brus bål/lemmar (videoläge)",
+      "noiseImage": "Brus bål/lemmar (enskilda bilder)",
+      "noiseValue": "{{v}} ‰ av bildhöjden",
+      "smoothing": "Video / enskild bild",
+      "smoothingYes": "tyder på utjämning i videoläge",
+      "smoothingNo": "inget tydligt tecken på utjämning",
+      "smoothingUnknown": "kan inte bestämmas"
+    },
+    "measure": {
+      "failed": "Mätning inte möjlig: {{message}}",
+      "cancel": "Avbryt mätning",
+      "starting": "Kamera och igenkänning laddas …"
     }
   }
 }

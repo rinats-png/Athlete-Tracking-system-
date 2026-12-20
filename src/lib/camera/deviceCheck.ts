@@ -3,6 +3,8 @@ import { escapeField } from '@/lib/export/csv'
 import type { DeviceInfo, TrackInfo } from './device'
 import type { PoseInfo } from '@/lib/pose'
 import type { RawCapture, TelemetryStage, TelemetrySummary } from './telemetry'
+import type { NoiseSummary } from './noise'
+import type { CameraSettings } from './settings'
 
 /**
  * Echtgeräte-Prüfmodus (R12.17): ein Durchgang = eine Übung mit vorgegebener
@@ -46,6 +48,23 @@ export interface RunPipeline {
   worker: boolean
   /** Verarbeitung gedrosselt (jedes n-te Bild), falls die adaptive Leistung eingriff. */
   throttled: boolean
+}
+
+/** Eine Ruhemessung (Rauschen je Punkt, Glättung im Videomodus) — `lib/camera/noise`. */
+export interface StillRun {
+  id: string
+  startedAt: string
+  origin: 'real'
+  appVersion: string
+  protocol: { light: LightCondition | null; distanceM: number | null; note: string }
+  device: RunDevice | null
+  camera: TrackInfo | null
+  /** Erkennung im Videomodus (wie der Zähler) und im Einzelbildmodus (Vergleich). */
+  video: PoseInfo | null
+  image: PoseInfo | null
+  summary: NoiseSummary
+  /** Rohmitschnitt des Videomodus (nur Arbeitsspeicher, nur im Export). */
+  raw?: RawCapture | null
 }
 
 export interface DeviceCheckRun {
@@ -142,10 +161,14 @@ export interface DeviceCheckExport {
   device: DeviceInfo | null
   totals: DeviceCheckTotals
   runs: DeviceCheckRun[]
+  /** R12.5: Kameraeinstellungen dieses Geräts (Kamera, Leistungstest). */
+  camera?: CameraSettings | null
+  /** R12.17 für R12.4: Ruhemessungen (Rauschen, Glättung). */
+  stills?: StillRun[]
 }
 
-export function buildExport(runs: readonly DeviceCheckRun[], device: DeviceInfo | null, exportedAt: string, appVersion: string): DeviceCheckExport {
-  return { format: DEVICE_CHECK_FORMAT, version: DEVICE_CHECK_VERSION, exportedAt, appVersion, device, totals: totals(runs), runs: runs.map((r) => ({ ...r })) }
+export function buildExport(runs: readonly DeviceCheckRun[], device: DeviceInfo | null, exportedAt: string, appVersion: string, extra: { camera?: CameraSettings | null; stills?: readonly StillRun[] } = {}): DeviceCheckExport {
+  return { format: DEVICE_CHECK_FORMAT, version: DEVICE_CHECK_VERSION, exportedAt, appVersion, device, totals: totals(runs), runs: runs.map((r) => ({ ...r })), camera: extra.camera ?? null, stills: (extra.stills ?? []).map((r) => ({ ...r })) }
 }
 
 /** Spalten der CSV (eine Zeile je Durchgang), Reihenfolge fest — siehe Doku. */
@@ -214,6 +237,10 @@ export const CSV_COLUMNS = [
   'training_plan',
   'raw_frames',
   'note',
+  // R12.5 (angehängt, damit bestehende Spalten ihren Platz behalten):
+  'skipped_frames',
+  'brightness_median',
+  'quality_warnings',
 ] as const
 
 /**
@@ -296,6 +323,13 @@ export function runsToCsv(runs: readonly DeviceCheckRun[]): string {
       training_plan: r.build.trainingPlan,
       raw_frames: r.raw?.frames.length ?? '',
       note: r.protocol.note,
+      skipped_frames: tm.skippedFrames ?? '',
+      brightness_median: r1(tm.quality?.brightnessMedian),
+      quality_warnings: tm.quality
+        ? Object.entries(tm.quality.warnings)
+            .map(([k, v]) => `${k}:${Math.round(v * 100) / 100}`)
+            .join(' ')
+        : '',
     }
     return CSV_COLUMNS.map((c) => cell(cells[c])).join(',')
   })

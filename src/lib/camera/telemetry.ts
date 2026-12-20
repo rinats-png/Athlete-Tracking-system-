@@ -51,6 +51,8 @@ export interface TelemetryFrame {
   world?: readonly PointLike[] | null
   /** Zählt die Schleife gerade (sonst: Aufstellhilfe)? */
   counting: boolean
+  /** Breite / Höhe des erkannten (ungespiegelten) Bildes. */
+  aspect?: number | null
 }
 
 export type TelemetryStage = 'loading' | 'denied' | 'unsupported' | 'setup' | 'counting' | 'lost'
@@ -139,17 +141,33 @@ export interface TelemetrySummary {
   autoReps: number | null
   errors: TelemetryError[]
   detectErrors: number
+  /** Kamerabilder, die die adaptive Leistung bewusst ausließ (Teil von `droppedFrames`). */
+  skippedFrames: number
+  /** Aufnahmequalität (R12.5), Stichproben während der Aufstellhilfe und des Zählens. */
+  quality: QualitySummary
 }
 
-/** Gerundeter Mitschnitt: je Bild Zeit (ms ab erstem Bild) und Punkte als ganze Zahlen. */
+/**
+ * Gerundeter Mitschnitt: je Bild Zeit (ms ab erstem Bild) und Punkte als
+ * ganze Zahlen — die Rohwerte des Skelettrahmens (R12.4), damit das
+ * Skelettmodul gegen Echtgerät-Rauschen kalibriert werden kann.
+ *
+ * Version 2 (R12.5): je Bildpunkt fünf Werte x, y, z, Sichtbarkeit, Anwesenheit
+ * (Anwesenheit `null`, wenn das Modell sie nicht liefert); je Weltpunkt vier
+ * Werte x, y, z in Millimetern und Sichtbarkeit × scale; dazu `aspect` des
+ * erkannten Bildes je Bild.
+ */
 export interface RawCapture {
   format: 'kydon.pose.raw'
-  version: 1
+  version: 2
   /** Punkte je Bild (MediaPipe Pose: 33). */
   points: number
-  /** Bildanteile × scale, gerundet: x, y, z, Sichtbarkeit; Welt in Millimetern: x, y, z. */
+  /** Werte je Bildpunkt bzw. Weltpunkt in den flachen Feldern. */
+  imageStride: 5
+  worldStride: 4
+  /** Bildanteile × scale, gerundet; Welt x, y, z in Millimetern. */
   scale: number
-  frames: { t: number; image: number[] | null; world: number[] | null; counting: boolean }[]
+  frames: { t: number; aspect: number | null; image: (number | null)[] | null; world: (number | null)[] | null; counting: boolean }[]
   truncated: boolean
 }
 
@@ -177,10 +195,27 @@ export interface CameraTelemetry {
   startAnyway(): void
   error(code: string, message: string, t?: number | null): void
   detectError(message: string, t: number): void
+  /** Ein Bild bewusst nicht erkannt (adaptive Leistung). */
+  skip(): void
+  /** Stichprobe der Aufnahmequalität: mittlere Helligkeit (0..255) und Hinweise. */
+  quality(sample: QualitySample): void
   /** Werte der letzten `windowMs` (Anzeige während der Aufnahme). */
   live(windowMs?: number): LiveStats
   summary(): TelemetrySummary
   raw(): RawCapture | null
+}
+
+export interface QualitySample {
+  brightness: number
+  warnings: readonly string[]
+}
+
+export interface QualitySummary {
+  samples: number
+  /** Median der mittleren Helligkeit (0..255). */
+  brightnessMedian: number | null
+  /** Anteil der Stichproben je Hinweis (0..1). */
+  warnings: Record<string, number>
 }
 
 export interface LiveStats {
@@ -281,6 +316,10 @@ export function createTelemetry(opts: TelemetryOptions = {}): CameraTelemetry {
   let autoReps: number | null = null
   const errors: TelemetryError[] = []
   let detectErrors = 0
+  let skipped = 0
+  const brightness = new Float32Array(Math.min(cap, 4000))
+  let qualityN = 0
+  const warnCount: Record<string, number> = {}
   const rawCfg = opts.raw && opts.raw.maxFrames > 0 ? opts.raw : null
   const RAW_SCALE = 10_000
   const rawFrames: RawCapture['frames'] = []
@@ -351,8 +390,9 @@ export function createTelemetry(opts: TelemetryOptions = {}): CameraTelemetry {
           const q = (v: number | undefined, s: number) => (v == null || !Number.isFinite(v) ? 0 : Math.round(v * s))
           rawFrames.push({
             t: Math.round(f.t - (firstT ?? f.t)),
-            image: lm ? lm.flatMap((p) => [q(p.x, RAW_SCALE), q(p.y, RAW_SCALE), q(p.z, RAW_SCALE), q(p.visibility ?? 1, RAW_SCALE)]) : null,
-            world: f.world ? f.world.flatMap((p) => [q(p.x, 1000), q(p.y, 1000), q(p.z, 1000)]) : null,
+            aspect: f.aspect != null && Number.isFinite(f.aspect) ? Math.round(f.aspect * 10_000) / 10_000 : null,
+            image: lm ? lm.flatMap((p) => [q(p.x, RAW_SCALE), q(p.y, RAW_SCALE), q(p.z, RAW_SCALE), q(p.visibility ?? 1, RAW_SCALE), p.presence == null ? null : q(p.presence, RAW_SCALE)]) : null,
+            world: f.world ? f.world.flatMap((p) => [q(p.x, 1000), q(p.y, 1000), q(p.z, 1000), q(p.visibility ?? 1, RAW_SCALE)]) : null,
             counting: f.counting,
           })
         } else rawTruncated = true
@@ -396,6 +436,14 @@ export function createTelemetry(opts: TelemetryOptions = {}): CameraTelemetry {
     error(code, message, t = null) {
       // Gleiche Meldung nicht hundertfach (Schleife): höchstens 20 Einträge.
       if (errors.length < 20) errors.push({ code, message: message.slice(0, 300), t })
+    },
+    skip() {
+      skipped++
+    },
+    quality(q) {
+      if (qualityN < brightness.length) brightness[qualityN] = q.brightness
+      qualityN++
+      for (const w of q.warnings) warnCount[w] = (warnCount[w] ?? 0) + 1
     },
     detectError(message, t) {
       detectErrors++
@@ -457,11 +505,17 @@ export function createTelemetry(opts: TelemetryOptions = {}): CameraTelemetry {
         autoReps,
         errors: errors.map((e) => ({ ...e, t: e.t != null && firstT != null ? Math.round(e.t - firstT) : null })),
         detectErrors,
+        skippedFrames: skipped,
+        quality: {
+          samples: qualityN,
+          brightnessMedian: qualityN > 0 ? quantile(Array.from(brightness.subarray(0, Math.min(qualityN, brightness.length))), 0.5) : null,
+          warnings: Object.fromEntries(Object.entries(warnCount).map(([k, v]) => [k, qualityN > 0 ? v / qualityN : 0])),
+        },
       }
     },
     raw() {
       if (!rawCfg) return null
-      return { format: 'kydon.pose.raw', version: 1, points: 33, scale: RAW_SCALE, frames: rawFrames.map((f) => ({ ...f })), truncated: rawTruncated }
+      return { format: 'kydon.pose.raw', version: 2, points: 33, imageStride: 5, worldStride: 4, scale: RAW_SCALE, frames: rawFrames.map((f) => ({ ...f })), truncated: rawTruncated }
     },
   }
 }

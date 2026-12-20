@@ -4617,6 +4617,19 @@
         "criterion": {
           "ipf_squat_depth": "{{count}}. Profondeur de compétition non atteinte."
         }
+      },
+      "flip": "Changer de caméra",
+      "stats": "{{fps}} détections/s · {{ms}} ms",
+      "quality": {
+        "title": "Image",
+        "hint": "Remarque",
+        "over": "Trop clair – ne filme pas face à la lumière",
+        "backlight": "Contre-jour – mieux vaut une lumière de face",
+        "near": "Trop près – tête et pieds entièrement dans l’image",
+        "far": "Loin – rapproche-toi un peu",
+        "tilted": "Le téléphone est penché",
+        "low": "Le téléphone est très bas",
+        "high": "Le téléphone est très haut"
       }
     },
     "clock": {
@@ -5289,7 +5302,56 @@
       "losses": "Pertes de suivi",
       "lossesValue": "{{n}} ({{long}} de plus de 0,24 s) · {{s}} s",
       "visibility": "Visibilité des articulations",
-      "errors": "Messages d'erreur techniques"
+      "errors": "Messages d'erreur techniques",
+      "brightness": "Luminosité (médiane, 0–255)",
+      "warnings": "Remarques sur l’image",
+      "skipped": "Ignorées volontairement (performance)"
+    },
+    "bench": {
+      "title": "Performance de la caméra",
+      "intro": "Mesure sur cet appareil quel réglage de détection est assez rapide et le plus stable. Le grand modèle seulement s’il est mesurablement meilleur.",
+      "current": "Réglé : {{label}} (mesuré le {{date}})",
+      "default": "Réglé : standard (lite, GPU avec repli CPU, 640 × 480)",
+      "run": "Mesurer (env. 20 s)",
+      "instruction": "Place-toi entièrement dans l’image et reste immobile jusqu’à la fin de la mesure.",
+      "progress": "{{i}} sur {{n}} : {{label}}",
+      "choice": "Proposition : {{label}}",
+      "apply": "Appliquer",
+      "discard": "Ignorer",
+      "reset": "Revenir au standard",
+      "unavailable": "indisponible",
+      "value": "{{median}} ms (95 % : {{p95}}) · {{fps}}/s · instabilité {{jitter}}",
+      "reason": {
+        "gpuFaster": "Le GPU calcule plus vite que le CPU.",
+        "cpuFaster": "Ici, le CPU calcule plus vite que le GPU.",
+        "gpuFailed": "Le GPU n’est pas utilisable.",
+        "noneRealtime": "Aucun réglage n’atteint la cadence complète ; le plus rapide est choisi.",
+        "fullBetter": "Le grand modèle détecte de façon mesurablement plus stable et suit la cadence.",
+        "fullNoGain": "Le grand modèle n’est pas mesurablement meilleur – on garde le petit.",
+        "fullSlow": "Le grand modèle est trop lent pour cet appareil.",
+        "noPerson": "Personne dans l’image – sans personne, pas de comparaison de qualité.",
+        "hdBetter": "La résolution plus élevée détecte de façon mesurablement plus stable."
+      }
+    },
+    "still": {
+      "title": "Mesure au repos",
+      "intro": "Rester immobile 10 s : mesure le bruit de chaque point du corps et si la détection lisse d’elle-même en mode vidéo. Sert à régler le module squelette.",
+      "run": "Lancer la mesure au repos (10 s)",
+      "instruction": "Place-toi entièrement dans l’image et reste immobile 10 secondes.",
+      "progress": "Mesure en cours … {{p}} %",
+      "count": "Mesures au repos",
+      "noiseVideo": "Bruit tronc/membres (mode vidéo)",
+      "noiseImage": "Bruit tronc/membres (images isolées)",
+      "noiseValue": "{{v}} ‰ de la hauteur d’image",
+      "smoothing": "Vidéo / image isolée",
+      "smoothingYes": "indique un lissage en mode vidéo",
+      "smoothingNo": "pas d’indice net de lissage",
+      "smoothingUnknown": "non déterminable"
+    },
+    "measure": {
+      "failed": "Mesure impossible : {{message}}",
+      "cancel": "Annuler la mesure",
+      "starting": "Chargement de la caméra et de la détection …"
     }
   }
 }

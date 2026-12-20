@@ -4617,6 +4617,19 @@
         "criterion": {
           "ipf_squat_depth": "{{count}}. Wedstrijddiepte niet gehaald."
         }
+      },
+      "flip": "Camera wisselen",
+      "stats": "{{fps}} herkenningen/s · {{ms}} ms",
+      "quality": {
+        "title": "Beeld",
+        "hint": "Let op",
+        "over": "Te licht – niet tegen het licht in filmen",
+        "backlight": "Tegenlicht – licht van voren werkt beter",
+        "near": "Te dichtbij – hoofd en voeten helemaal in beeld",
+        "far": "Ver weg – kom wat dichterbij",
+        "tilted": "Telefoon staat scheef",
+        "low": "Telefoon staat erg laag",
+        "high": "Telefoon staat erg hoog"
       }
     },
     "clock": {
@@ -5289,7 +5302,56 @@
       "losses": "Trackingverliezen",
       "lossesValue": "{{n}} ({{long}} langer dan 0,24 s) · {{s}} s",
       "visibility": "Zichtbaarheid van de gewrichten",
-      "errors": "Technische foutmeldingen"
+      "errors": "Technische foutmeldingen",
+      "brightness": "Helderheid (mediaan, 0–255)",
+      "warnings": "Beeldaanwijzingen",
+      "skipped": "Bewust overgeslagen (prestaties)"
+    },
+    "bench": {
+      "title": "Cameraprestaties",
+      "intro": "Meet op dit apparaat welke herkenningsinstelling snel genoeg is en het rustigst herkent. Het grotere model alleen als het meetbaar beter is.",
+      "current": "Ingesteld: {{label}} (gemeten {{date}})",
+      "default": "Ingesteld: standaard (lite, GPU met CPU-terugval, 640 × 480)",
+      "run": "Meten (ca. 20 s)",
+      "instruction": "Ga helemaal in beeld staan en blijf stil tot de meting klaar is.",
+      "progress": "{{i}} van {{n}}: {{label}}",
+      "choice": "Voorstel: {{label}}",
+      "apply": "Overnemen",
+      "discard": "Verwerpen",
+      "reset": "Terug naar standaard",
+      "unavailable": "niet beschikbaar",
+      "value": "{{median}} ms (95%: {{p95}}) · {{fps}}/s · onrust {{jitter}}",
+      "reason": {
+        "gpuFaster": "De GPU rekent sneller dan de CPU.",
+        "cpuFaster": "Hier rekent de CPU sneller dan de GPU.",
+        "gpuFailed": "De GPU is niet bruikbaar.",
+        "noneRealtime": "Geen instelling haalt de volle beeldsnelheid; de snelste is gekozen.",
+        "fullBetter": "Het grotere model herkent meetbaar rustiger en haalt de beeldsnelheid.",
+        "fullNoGain": "Het grotere model is niet meetbaar beter – het kleine blijft.",
+        "fullSlow": "Het grotere model is te traag voor dit apparaat.",
+        "noPerson": "Niemand in beeld – zonder persoon is geen kwaliteitsvergelijking mogelijk.",
+        "hdBetter": "De hogere resolutie herkent meetbaar rustiger."
+      }
+    },
+    "still": {
+      "title": "Rustmeting",
+      "intro": "10 s stilstaan: meet de ruis van elk lichaamspunt en of de herkenning in videomodus zelf gladstrijkt. Voor het afstemmen van de skeletmodule.",
+      "run": "Rustmeting starten (10 s)",
+      "instruction": "Ga helemaal in beeld staan en blijf 10 seconden stil.",
+      "progress": "Meting loopt … {{p}}%",
+      "count": "Rustmetingen",
+      "noiseVideo": "Ruis romp/ledematen (videomodus)",
+      "noiseImage": "Ruis romp/ledematen (losse beelden)",
+      "noiseValue": "{{v}} ‰ van de beeldhoogte",
+      "smoothing": "Video / los beeld",
+      "smoothingYes": "wijst op gladstrijken in videomodus",
+      "smoothingNo": "geen duidelijke aanwijzing voor gladstrijken",
+      "smoothingUnknown": "niet te bepalen"
+    },
+    "measure": {
+      "failed": "Meting niet mogelijk: {{message}}",
+      "cancel": "Meting afbreken",
+      "starting": "Camera en herkenning worden geladen …"
     }
   }
 }

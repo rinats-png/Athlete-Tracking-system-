@@ -114,6 +114,17 @@ export function RunDetails({ run, locale, onDelete }: { run: DeviceCheckRun; loc
           <MetricLine label={t('deviceCheck.metric.tracked')} value={f.pct(tm.trackedShare)} />
           <MetricLine label={t('deviceCheck.metric.losses')} value={t('deviceCheck.metric.lossesValue', { n: tm.trackingLosses, long: tm.longTrackingLosses, s: f.num(tm.lostS, 1) })} testId="devicecheck-losses" />
           <MetricLine label={t('deviceCheck.metric.visibility')} value={f.pct(tm.meanVisibility)} />
+          {tm.quality && (
+            <>
+              <MetricLine label={t('deviceCheck.metric.brightness')} value={f.num(tm.quality.brightnessMedian, 0)} testId="devicecheck-brightness" />
+              <MetricLine
+                label={t('deviceCheck.metric.warnings')}
+                value={Object.keys(tm.quality.warnings).length === 0 ? f.none : Object.entries(tm.quality.warnings).map(([k, v]) => `${t(`workout.camera.quality.${k}`)} ${f.pct(v)}`).join(' · ')}
+                testId="devicecheck-warnings"
+              />
+            </>
+          )}
+          {tm.skippedFrames != null && tm.skippedFrames > 0 && <MetricLine label={t('deviceCheck.metric.skipped')} value={String(tm.skippedFrames)} />}
           {JOINT_ORDER.filter((p) => tm.joints[p]).map((p) => (
             <MetricLine key={p} label={`· ${t(`workout.camera.part.${p}`)}`} value={f.pct(tm.joints[p]!.visibleShare)} />
           ))}

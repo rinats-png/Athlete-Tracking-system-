@@ -4617,6 +4617,19 @@
         "criterion": {
           "ipf_squat_depth": "{{count}}. Tiefe nach Wettkampfregel nicht erreicht."
         }
+      },
+      "flip": "Kamera wechseln",
+      "stats": "{{fps}} Erkennungen/s · {{ms}} ms",
+      "quality": {
+        "title": "Aufnahme",
+        "hint": "Hinweis",
+        "over": "Zu hell – nicht ins Licht filmen",
+        "backlight": "Gegenlicht – Licht besser von vorn",
+        "near": "Zu nah – Kopf und Füße ganz ins Bild",
+        "far": "Weit weg – etwas näher kommen",
+        "tilted": "Telefon steht schief",
+        "low": "Telefon steht sehr tief",
+        "high": "Telefon steht sehr hoch"
       }
     },
     "clock": {
@@ -5289,7 +5302,56 @@
       "losses": "Trackingverluste",
       "lossesValue": "{{n}} ({{long}} länger als 0,24 s) · {{s}} s",
       "visibility": "Sichtbarkeit der Gelenke",
-      "errors": "Technische Fehlermeldungen"
+      "errors": "Technische Fehlermeldungen",
+      "brightness": "Helligkeit (Median, 0–255)",
+      "warnings": "Aufnahmehinweise",
+      "skipped": "Bewusst ausgelassen (Leistung)"
+    },
+    "bench": {
+      "title": "Kameraleistung",
+      "intro": "Misst auf diesem Gerät, welche Einstellung der Erkennung schnell genug ist und am ruhigsten erkennt. Das größere Modell nur, wenn es messbar besser ist.",
+      "current": "Eingestellt: {{label}} (gemessen {{date}})",
+      "default": "Eingestellt: Standard (lite, GPU mit CPU-Rückfall, 640 × 480)",
+      "run": "Messen (etwa 20 s)",
+      "instruction": "Stell dich ganz ins Bild und halte still, bis die Messung fertig ist.",
+      "progress": "{{i}} von {{n}}: {{label}}",
+      "choice": "Vorschlag: {{label}}",
+      "apply": "Übernehmen",
+      "discard": "Verwerfen",
+      "reset": "Auf Standard zurück",
+      "unavailable": "nicht verfügbar",
+      "value": "{{median}} ms (95 %: {{p95}}) · {{fps}}/s · Unruhe {{jitter}}",
+      "reason": {
+        "gpuFaster": "Die GPU rechnet schneller als die CPU.",
+        "cpuFaster": "Die CPU rechnet hier schneller als die GPU.",
+        "gpuFailed": "Die GPU ist nicht nutzbar.",
+        "noneRealtime": "Keine Einstellung schafft die volle Bildrate; gewählt ist die schnellste.",
+        "fullBetter": "Das größere Modell erkennt messbar ruhiger und schafft die Bildrate.",
+        "fullNoGain": "Das größere Modell ist nicht messbar besser – es bleibt beim kleinen.",
+        "fullSlow": "Das größere Modell ist zu langsam für dieses Gerät.",
+        "noPerson": "Keine Person im Bild – ohne Person ist kein Qualitätsvergleich möglich.",
+        "hdBetter": "Die höhere Auflösung erkennt messbar ruhiger."
+      }
+    },
+    "still": {
+      "title": "Ruhemessung",
+      "intro": "10 s still stehen: misst das Rauschen jedes Körperpunkts und ob die Erkennung im Videomodus selbst glättet. Für die Abstimmung des Skelettmoduls.",
+      "run": "Ruhemessung starten (10 s)",
+      "instruction": "Stell dich ganz ins Bild und halte 10 Sekunden still.",
+      "progress": "Messung läuft … {{p}} %",
+      "count": "Ruhemessungen",
+      "noiseVideo": "Rauschen Rumpf/Glieder (Videomodus)",
+      "noiseImage": "Rauschen Rumpf/Glieder (Einzelbilder)",
+      "noiseValue": "{{v}} ‰ der Bildhöhe",
+      "smoothing": "Video / Einzelbild",
+      "smoothingYes": "spricht für Glättung im Videomodus",
+      "smoothingNo": "kein deutlicher Hinweis auf Glättung",
+      "smoothingUnknown": "nicht bestimmbar"
+    },
+    "measure": {
+      "failed": "Messung nicht möglich: {{message}}",
+      "cancel": "Messung abbrechen",
+      "starting": "Kamera und Erkennung werden geladen …"
     }
   }
 }

@@ -4617,6 +4617,19 @@
         "criterion": {
           "ipf_squat_depth": "{{count}}. Competition depth not reached."
         }
+      },
+      "flip": "Switch camera",
+      "stats": "{{fps}} detections/s · {{ms}} ms",
+      "quality": {
+        "title": "Picture",
+        "hint": "Note",
+        "over": "Too bright – don’t film into the light",
+        "backlight": "Backlight – light from the front works better",
+        "near": "Too close – get head and feet fully in frame",
+        "far": "Far away – come a little closer",
+        "tilted": "Phone is tilted",
+        "low": "Phone is very low",
+        "high": "Phone is very high"
       }
     },
     "clock": {
@@ -5289,7 +5302,56 @@
       "losses": "Tracking losses",
       "lossesValue": "{{n}} ({{long}} longer than 0.24 s) · {{s}} s",
       "visibility": "Joint visibility",
-      "errors": "Technical error messages"
+      "errors": "Technical error messages",
+      "brightness": "Brightness (median, 0–255)",
+      "warnings": "Picture notes",
+      "skipped": "Deliberately skipped (performance)"
+    },
+    "bench": {
+      "title": "Camera performance",
+      "intro": "Measures on this device which detection setting is fast enough and detects most steadily. The larger model only if it is measurably better.",
+      "current": "Set: {{label}} (measured {{date}})",
+      "default": "Set: default (lite, GPU with CPU fallback, 640 × 480)",
+      "run": "Measure (about 20 s)",
+      "instruction": "Stand fully in frame and keep still until the measurement is done.",
+      "progress": "{{i}} of {{n}}: {{label}}",
+      "choice": "Suggestion: {{label}}",
+      "apply": "Apply",
+      "discard": "Discard",
+      "reset": "Back to default",
+      "unavailable": "not available",
+      "value": "{{median}} ms (95%: {{p95}}) · {{fps}}/s · jitter {{jitter}}",
+      "reason": {
+        "gpuFaster": "The GPU is faster than the CPU.",
+        "cpuFaster": "The CPU is faster than the GPU here.",
+        "gpuFailed": "The GPU cannot be used.",
+        "noneRealtime": "No setting reaches the full frame rate; the fastest one is chosen.",
+        "fullBetter": "The larger model detects measurably more steadily and keeps up with the frame rate.",
+        "fullNoGain": "The larger model is not measurably better – staying with the small one.",
+        "fullSlow": "The larger model is too slow for this device.",
+        "noPerson": "No person in frame – quality can’t be compared without a person.",
+        "hdBetter": "The higher resolution detects measurably more steadily."
+      }
+    },
+    "still": {
+      "title": "Stillness measurement",
+      "intro": "Stand still for 10 s: measures the noise of every body point and whether detection smooths by itself in video mode. Used to tune the skeleton module.",
+      "run": "Start stillness measurement (10 s)",
+      "instruction": "Stand fully in frame and keep still for 10 seconds.",
+      "progress": "Measuring … {{p}}%",
+      "count": "Stillness measurements",
+      "noiseVideo": "Noise torso/limbs (video mode)",
+      "noiseImage": "Noise torso/limbs (single images)",
+      "noiseValue": "{{v}} ‰ of image height",
+      "smoothing": "Video / single image",
+      "smoothingYes": "suggests smoothing in video mode",
+      "smoothingNo": "no clear sign of smoothing",
+      "smoothingUnknown": "cannot be determined"
+    },
+    "measure": {
+      "failed": "Measurement not possible: {{message}}",
+      "cancel": "Cancel measurement",
+      "starting": "Loading camera and detection …"
     }
   }
 }

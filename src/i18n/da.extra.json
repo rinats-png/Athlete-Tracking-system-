@@ -4617,6 +4617,19 @@
         "criterion": {
           "ipf_squat_depth": "{{count}}. Konkurrencedybde ikke nået."
         }
+      },
+      "flip": "Skift kamera",
+      "stats": "{{fps}} genkendelser/s · {{ms}} ms",
+      "quality": {
+        "title": "Billede",
+        "hint": "Bemærk",
+        "over": "For lyst – film ikke mod lyset",
+        "backlight": "Modlys – lys forfra virker bedre",
+        "near": "For tæt på – hoved og fødder helt i billedet",
+        "far": "Langt væk – kom lidt nærmere",
+        "tilted": "Telefonen står skævt",
+        "low": "Telefonen står meget lavt",
+        "high": "Telefonen står meget højt"
       }
     },
     "clock": {
@@ -5289,7 +5302,56 @@
       "losses": "Sporingstab",
       "lossesValue": "{{n}} ({{long}} længere end 0,24 s) · {{s}} s",
       "visibility": "Leddenes synlighed",
-      "errors": "Tekniske fejlmeddelelser"
+      "errors": "Tekniske fejlmeddelelser",
+      "brightness": "Lysstyrke (median, 0–255)",
+      "warnings": "Billedbemærkninger",
+      "skipped": "Bevidst sprunget over (ydelse)"
+    },
+    "bench": {
+      "title": "Kameraydelse",
+      "intro": "Måler på denne enhed, hvilken genkendelsesindstilling der er hurtig nok og genkender roligst. Den større model kun, hvis den er målbart bedre.",
+      "current": "Indstillet: {{label}} (målt {{date}})",
+      "default": "Indstillet: standard (lite, GPU med CPU-reserve, 640 × 480)",
+      "run": "Mål (ca. 20 s)",
+      "instruction": "Stil dig helt i billedet og stå stille, til målingen er færdig.",
+      "progress": "{{i}} af {{n}}: {{label}}",
+      "choice": "Forslag: {{label}}",
+      "apply": "Brug",
+      "discard": "Kassér",
+      "reset": "Tilbage til standard",
+      "unavailable": "ikke tilgængelig",
+      "value": "{{median}} ms (95 %: {{p95}}) · {{fps}}/s · uro {{jitter}}",
+      "reason": {
+        "gpuFaster": "GPU’en regner hurtigere end CPU’en.",
+        "cpuFaster": "Her regner CPU’en hurtigere end GPU’en.",
+        "gpuFailed": "GPU’en kan ikke bruges.",
+        "noneRealtime": "Ingen indstilling klarer den fulde billedhastighed; den hurtigste er valgt.",
+        "fullBetter": "Den større model genkender målbart roligere og klarer billedhastigheden.",
+        "fullNoGain": "Den større model er ikke målbart bedre – den lille bliver.",
+        "fullSlow": "Den større model er for langsom til denne enhed.",
+        "noPerson": "Ingen person i billedet – uden person kan kvaliteten ikke sammenlignes.",
+        "hdBetter": "Den højere opløsning genkender målbart roligere."
+      }
+    },
+    "still": {
+      "title": "Hvilemåling",
+      "intro": "Stå stille i 10 s: måler støjen for hvert kropspunkt, og om genkendelsen selv udglatter i videotilstand. Til afstemning af skeletmodulet.",
+      "run": "Start hvilemåling (10 s)",
+      "instruction": "Stil dig helt i billedet og stå stille i 10 sekunder.",
+      "progress": "Måling i gang … {{p}} %",
+      "count": "Hvilemålinger",
+      "noiseVideo": "Støj krop/lemmer (videotilstand)",
+      "noiseImage": "Støj krop/lemmer (enkeltbilleder)",
+      "noiseValue": "{{v}} ‰ af billedhøjden",
+      "smoothing": "Video / enkeltbillede",
+      "smoothingYes": "tyder på udglatning i videotilstand",
+      "smoothingNo": "intet tydeligt tegn på udglatning",
+      "smoothingUnknown": "kan ikke bestemmes"
+    },
+    "measure": {
+      "failed": "Måling ikke mulig: {{message}}",
+      "cancel": "Afbryd måling",
+      "starting": "Kamera og genkendelse indlæses …"
     }
   }
 }

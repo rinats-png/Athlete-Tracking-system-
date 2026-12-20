@@ -10,11 +10,14 @@ import { requiredPoints } from '@/domain/repCounter'
 import { downloadFile } from '@/lib/export/csv'
 import { readDeviceInfo, type DeviceInfo } from '@/lib/camera/device'
 import { buildExport, countError, exportFileName, runDevice, runsToCsv, totals, type DeviceCheckRun, type LightCondition } from '@/lib/camera/deviceCheck'
-import { addRun, clearRuns, loadRuns, removeRun } from '@/lib/camera/deviceCheckStore'
+import { addRun, addStill, clearRuns, clearStills, loadRuns, loadStills, removeRun } from '@/lib/camera/deviceCheckStore'
+import { loadCameraSettings } from '@/lib/camera/settings'
+import type { StillRun } from '@/lib/camera/deviceCheck'
 import { createTelemetry, type CameraTelemetry } from '@/lib/camera/telemetry'
 import { useLocale } from '@/features/shared/useLocale'
 import { CameraExerciseList, type CountableExercise } from '@/features/workout/CameraExerciseList'
 import { DevicePanelBody, MetricLine, RunDetails } from './DeviceCheckParts'
+import { CameraBenchmarkPanel, StillCheckPanel } from './MeasurePanels'
 
 // Die Kameraerkennung (MediaPipe) wird erst geladen, wenn ein Durchgang startet.
 const CameraCounter = lazy(() => import('@/features/workout/CameraCounter'))
@@ -50,6 +53,7 @@ export function DeviceCheckScreen() {
   const locale = useLocale()
   const [device, setDevice] = useState<DeviceInfo | null>(null)
   const [runs, setRuns] = useState<DeviceCheckRun[]>(() => loadRuns())
+  const [stills, setStills] = useState<StillRun[]>(() => loadStills())
   const [step, setStep] = useState<Step>({ kind: 'idle' })
   const [guide, setGuide] = useState<'android' | 'ios'>('android')
   const [target, setTarget] = useState<number | null>(10)
@@ -77,7 +81,8 @@ export function DeviceCheckScreen() {
   }, [])
 
   const sum = useMemo(() => totals(runs), [runs])
-  const hasRaw = runs.some((r) => r.raw)
+  const hasRaw = runs.some((r) => r.raw) || stills.some((r) => r.raw)
+  const nothing = runs.length === 0 && stills.length === 0
 
   const save = (run: DeviceCheckRun) => {
     const res = addRun(run)
@@ -114,13 +119,13 @@ export function DeviceCheckScreen() {
 
   const exportJson = () => {
     const stamp = new Date().toISOString()
-    downloadFile(exportFileName(stamp, 'json'), JSON.stringify(buildExport(runs, device, stamp, __APP_VERSION__)), 'application/json')
+    downloadFile(exportFileName(stamp, 'json'), JSON.stringify(buildExport(runs, device, stamp, __APP_VERSION__, { camera: loadCameraSettings(), stills })), 'application/json')
   }
   const exportCsv = () => downloadFile(exportFileName(new Date().toISOString(), 'csv'), runsToCsv(runs), 'text/csv')
   const share = async () => {
     const stamp = new Date().toISOString()
     const files = [
-      new File([JSON.stringify(buildExport(runs, device, stamp, __APP_VERSION__))], exportFileName(stamp, 'json'), { type: 'application/json' }),
+      new File([JSON.stringify(buildExport(runs, device, stamp, __APP_VERSION__, { camera: loadCameraSettings(), stills }))], exportFileName(stamp, 'json'), { type: 'application/json' }),
       new File([runsToCsv(runs)], exportFileName(stamp, 'csv'), { type: 'text/csv' }),
     ]
     try {
@@ -266,18 +271,20 @@ export function DeviceCheckScreen() {
             {storeFailed && <p className="mb-2 text-[13px] text-[var(--warning)]" data-testid="devicecheck-store-failed">{t('deviceCheck.export.failed')}</p>}
             {hasRaw && <p className="mb-2 text-[13px] text-[var(--warning)]">{t('deviceCheck.export.rawWarn')}</p>}
             <div className="flex flex-wrap gap-2">
-              <Button data-testid="devicecheck-export-json" disabled={runs.length === 0} onClick={exportJson}>{t('deviceCheck.export.json')}</Button>
+              <Button data-testid="devicecheck-export-json" disabled={nothing} onClick={exportJson}>{t('deviceCheck.export.json')}</Button>
               <Button data-testid="devicecheck-export-csv" disabled={runs.length === 0} onClick={exportCsv}>{t('deviceCheck.export.csv')}</Button>
-              {device?.features.shareFiles && <Button data-testid="devicecheck-share" disabled={runs.length === 0} onClick={share}>{t('deviceCheck.export.share')}</Button>}
+              {device?.features.shareFiles && <Button data-testid="devicecheck-share" disabled={nothing} onClick={share}>{t('deviceCheck.export.share')}</Button>}
             </div>
-            {runs.length > 0 && (
+            {!nothing && (
               <div className="mt-3">
                 {confirmClear ? (
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-[13px]">{t('deviceCheck.runs.clearConfirm')}</span>
                     <Button size="sm" data-testid="devicecheck-clear-yes" onClick={() => {
                       clearRuns()
+                      clearStills()
                       setRuns([])
+                      setStills([])
                       setConfirmClear(false)
                     }}>{t('deviceCheck.runs.clearYes')}</Button>
                     <Button size="sm" variant="ghost" onClick={() => setConfirmClear(false)}>{t('deviceCheck.run.cancel')}</Button>
@@ -289,6 +296,19 @@ export function DeviceCheckScreen() {
             )}
           </div>
         </Panel>
+
+        <CameraBenchmarkPanel locale={locale} />
+
+        <StillCheckPanel
+          locale={locale}
+          device={device}
+          stills={stills}
+          onAdd={(run) => {
+            const res = addStill(run)
+            setStills(res.stills)
+            if (!res.ok) setStoreFailed(true)
+          }}
+        />
 
         <Panel data-testid="devicecheck-guide">
           <PanelHeader title={t('deviceCheck.guide.title')} />

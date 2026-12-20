@@ -130,16 +130,27 @@ test.describe('Telemetrie (rein)', () => {
 
     const tel = createTelemetry({ raw: { maxFrames: 5 }, keep: 100 })
     const world = pose().map((p) => ({ x: p.x - 0.5, y: p.y - 0.5, z: 0.12345, visibility: 0.9 }))
-    for (let i = 0; i < 8; i++) tel.frame({ t: 100 + i * 33, procMs: i, landmarks: i === 2 ? null : pose(), world, counting: i > 3 })
+    // Bild 0 mit Anwesenheit je Punkt (liefert nicht jedes Modell), die anderen ohne.
+    const withPresence = pose().map((p) => ({ ...p, z: -0.05, presence: 0.97 }))
+    for (let i = 0; i < 8; i++) tel.frame({ t: 100 + i * 33, procMs: i, landmarks: i === 2 ? null : i === 0 ? withPresence : pose(), world, counting: i > 3, aspect: 9 / 16 })
     const raw = tel.raw()!
+    expect(raw.version).toBe(2)
+    expect(raw.imageStride).toBe(5)
+    expect(raw.worldStride).toBe(4)
+    expect(raw.frames[0].aspect).toBe(0.5625)
+    // x, y, z, Sichtbarkeit, Anwesenheit (× 10 000)
+    expect(raw.frames[0].image!.slice(2, 5)).toEqual([-500, 9500, 9700])
+    expect(raw.frames[1].image![4]).toBeNull()
     expect(raw.frames).toHaveLength(5)
     expect(raw.truncated).toBe(true)
     expect(raw.frames[0].t).toBe(0)
     expect(raw.frames[1].t).toBe(33)
     expect(raw.frames[2].image).toBeNull()
-    expect(raw.frames[0].image).toHaveLength(33 * 4)
+    expect(raw.frames[0].image).toHaveLength(33 * 5)
     expect(raw.frames[0].image!.every((v) => Number.isInteger(v))).toBe(true)
+    expect(raw.frames[0].world).toHaveLength(33 * 4)
     expect(raw.frames[0].world![2]).toBe(123) // 0,12345 m → 123 mm
+    expect(raw.frames[0].world![3]).toBe(9000)
     // Reihe der Einzelwerte bleibt begrenzt.
     const big = createTelemetry({ keep: 100 })
     for (let i = 0; i < 500; i++) big.frame({ t: i, procMs: i, landmarks: null, counting: false })
@@ -253,7 +264,7 @@ test.describe('Export und Ablage (rein)', () => {
     } as Storage
     try {
       clearRuns()
-      const withRaw = { ...run({ id: 'r-raw', auto: 3, ref: 3 }), raw: { format: 'kydon.pose.raw' as const, version: 1 as const, points: 33, scale: 10000, frames: [{ t: 0, image: [1, 2, 3, 4], world: null, counting: true }], truncated: false } }
+      const withRaw = { ...run({ id: 'r-raw', auto: 3, ref: 3 }), raw: { format: 'kydon.pose.raw' as const, version: 2 as const, points: 33, imageStride: 5 as const, worldStride: 4 as const, scale: 10000, frames: [{ t: 0, aspect: 0.75, image: [1, 2, 3, 4, null], world: null, counting: true }], truncated: false } }
       const res = addRun(withRaw)
       expect(res.ok).toBe(true)
       expect(mem.get(DEVICE_CHECK_KEY)).not.toContain('kydon.pose.raw')

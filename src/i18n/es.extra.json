@@ -4617,6 +4617,19 @@
         "criterion": {
           "ipf_squat_depth": "{{count}}. Profundidad de competición no alcanzada."
         }
+      },
+      "flip": "Cambiar de cámara",
+      "stats": "{{fps}} detecciones/s · {{ms}} ms",
+      "quality": {
+        "title": "Imagen",
+        "hint": "Aviso",
+        "over": "Demasiado claro: no grabes hacia la luz",
+        "backlight": "Contraluz: mejor con la luz de frente",
+        "near": "Demasiado cerca: cabeza y pies completos en la imagen",
+        "far": "Lejos: acércate un poco",
+        "tilted": "El móvil está inclinado",
+        "low": "El móvil está muy bajo",
+        "high": "El móvil está muy alto"
       }
     },
     "clock": {
@@ -5289,7 +5302,56 @@
       "losses": "Pérdidas de seguimiento",
       "lossesValue": "{{n}} ({{long}} de más de 0,24 s) · {{s}} s",
       "visibility": "Visibilidad de las articulaciones",
-      "errors": "Mensajes de error técnicos"
+      "errors": "Mensajes de error técnicos",
+      "brightness": "Brillo (mediana, 0–255)",
+      "warnings": "Avisos de imagen",
+      "skipped": "Omitidas a propósito (rendimiento)"
+    },
+    "bench": {
+      "title": "Rendimiento de la cámara",
+      "intro": "Mide en este dispositivo qué ajuste de detección es lo bastante rápido y detecta con más estabilidad. El modelo grande solo si es mediblemente mejor.",
+      "current": "Ajustado: {{label}} (medido el {{date}})",
+      "default": "Ajustado: estándar (lite, GPU con respaldo de CPU, 640 × 480)",
+      "run": "Medir (unos 20 s)",
+      "instruction": "Colócate entero en la imagen y quédate quieto hasta que termine la medición.",
+      "progress": "{{i}} de {{n}}: {{label}}",
+      "choice": "Propuesta: {{label}}",
+      "apply": "Aplicar",
+      "discard": "Descartar",
+      "reset": "Volver al estándar",
+      "unavailable": "no disponible",
+      "value": "{{median}} ms (95 %: {{p95}}) · {{fps}}/s · inestabilidad {{jitter}}",
+      "reason": {
+        "gpuFaster": "La GPU calcula más rápido que la CPU.",
+        "cpuFaster": "Aquí la CPU calcula más rápido que la GPU.",
+        "gpuFailed": "La GPU no se puede usar.",
+        "noneRealtime": "Ningún ajuste alcanza la frecuencia completa; se elige el más rápido.",
+        "fullBetter": "El modelo grande detecta de forma mediblemente más estable y mantiene la frecuencia.",
+        "fullNoGain": "El modelo grande no es mediblemente mejor: se queda el pequeño.",
+        "fullSlow": "El modelo grande es demasiado lento para este dispositivo.",
+        "noPerson": "No hay nadie en la imagen: sin persona no se puede comparar la calidad.",
+        "hdBetter": "La resolución más alta detecta de forma mediblemente más estable."
+      }
+    },
+    "still": {
+      "title": "Medición en reposo",
+      "intro": "Quedarse quieto 10 s: mide el ruido de cada punto del cuerpo y si la detección suaviza por sí misma en modo vídeo. Sirve para ajustar el módulo de esqueleto.",
+      "run": "Iniciar medición en reposo (10 s)",
+      "instruction": "Colócate entero en la imagen y quédate quieto 10 segundos.",
+      "progress": "Midiendo … {{p}} %",
+      "count": "Mediciones en reposo",
+      "noiseVideo": "Ruido tronco/extremidades (modo vídeo)",
+      "noiseImage": "Ruido tronco/extremidades (imágenes sueltas)",
+      "noiseValue": "{{v}} ‰ de la altura de imagen",
+      "smoothing": "Vídeo / imagen suelta",
+      "smoothingYes": "indica suavizado en modo vídeo",
+      "smoothingNo": "sin indicio claro de suavizado",
+      "smoothingUnknown": "no determinable"
+    },
+    "measure": {
+      "failed": "Medición no posible: {{message}}",
+      "cancel": "Cancelar medición",
+      "starting": "Cargando cámara y detección …"
     }
   }
 }

@@ -1,4 +1,4 @@
-import type { DeviceCheckRun } from './deviceCheck'
+import type { DeviceCheckRun, StillRun } from './deviceCheck'
 import type { RawCapture } from './telemetry'
 
 /**
@@ -75,6 +75,50 @@ export function clearRuns(): void {
   rawById.clear()
   try {
     localStorage.removeItem(DEVICE_CHECK_KEY)
+  } catch {
+    // nichts zu tun
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Ruhemessungen (Rauschen und Glättung, R12.17 für R12.4): eigener Schlüssel,
+// höchstens MAX_STILLS; Rohdaten wie oben nur im Arbeitsspeicher.
+
+export const STILL_KEY = 'kydon.pruefmodus.ruhe.v1'
+export const MAX_STILLS = 20
+const stillRaw = new Map<string, RawCapture>()
+
+export function loadStills(): StillRun[] {
+  try {
+    const text = localStorage.getItem(STILL_KEY)
+    if (!text) return []
+    const parsed = JSON.parse(text) as { stills?: StillRun[] }
+    return (Array.isArray(parsed.stills) ? parsed.stills : []).map((r) => ({ ...r, raw: stillRaw.get(r.id) ?? null }))
+  } catch {
+    return []
+  }
+}
+
+export function addStill(run: StillRun): { stills: StillRun[]; ok: boolean } {
+  if (run.raw) stillRaw.set(run.id, run.raw)
+  const keep = [...loadStills().filter((r) => r.id !== run.id), run].slice(-MAX_STILLS).map(({ raw, ...rest }) => {
+    void raw
+    return rest
+  })
+  try {
+    localStorage.setItem(STILL_KEY, JSON.stringify({ version: 1, stills: keep }))
+    const ids = new Set(keep.map((r) => r.id))
+    for (const id of [...stillRaw.keys()]) if (!ids.has(id)) stillRaw.delete(id)
+    return { stills: loadStills(), ok: true }
+  } catch {
+    return { stills: [...loadStills(), run], ok: false }
+  }
+}
+
+export function clearStills(): void {
+  stillRaw.clear()
+  try {
+    localStorage.removeItem(STILL_KEY)
   } catch {
     // nichts zu tun
   }
