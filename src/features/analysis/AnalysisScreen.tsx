@@ -25,7 +25,7 @@ import { getTest } from '@/data/testCatalog'
 import { formatDate, formatNumber } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { cn } from '@/lib/utils'
-import { DETECTION_FACTOR, typicalErrorPercent } from '@/domain/change'
+import { changeBeyondError, typicalErrorPercent } from '@/domain/change'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
 
@@ -200,13 +200,17 @@ export function AnalysisDeepDive() {
                         </span>
                       </td>
                       <td className="px-4 py-2.5">
-                        <ChangeBadge value={row.changePercent} />
+                        <ChangeBadge
+                          value={row.changePercent}
+                          beyondError={changeBeyondError(data.results, row.testSlug, row.changePercent)}
+                        />
                         {/* Ohne dieses Mass sähe eine Tagesschwankung genauso
                             aus wie eine Entwicklung über ein Jahr. */}
                         {(() => {
                           const error = typicalErrorPercent(data.results, row.testSlug)
                           if (error == null || row.changePercent == null) return null
-                          const belegt = Math.abs(row.changePercent) > error * DETECTION_FACTOR
+                          const belegt =
+                            changeBeyondError(data.results, row.testSlug, row.changePercent) === true
                           return (
                             <span className="mt-0.5 block text-[11px] text-ink-muted">
                               {t(belegt ? 'analysis.beyondNoise' : 'analysis.withinNoise', {
@@ -308,7 +312,14 @@ export function AnalysisDeepDive() {
                               {t(`analysis.onlyIn.${row.onlyIn}`)}
                             </span>
                           ) : (
-                            <ChangeBadge value={row.changePercent} />
+                            <ChangeBadge
+                              value={row.changePercent}
+                              beyondError={changeBeyondError(
+                                data.results,
+                                row.testSlug,
+                                row.changePercent,
+                              )}
+                            />
                           )}
                         </td>
                       </tr>
@@ -332,9 +343,11 @@ export function AnalysisDeepDive() {
  * Veränderung in Prozent.
  *
  * Richtung über Pfeil UND Vorzeichen, nicht über Farbe allein — sonst ist die
- * Aussage für rot-grün-blinde Leser weg.
+ * Aussage für rot-grün-blinde Leser weg. Gefärbt als besser/schlechter wird
+ * nur, was über der eigenen Messstreuung liegt (Regel 7, `change.ts`);
+ * alles andere bleibt neutral, auch wenn die Zahl gross aussieht.
  */
-function ChangeBadge({ value }: { value: number | null }) {
+function ChangeBadge({ value, beyondError }: { value: number | null; beyondError: boolean | null }) {
   const { t } = useTranslation()
   if (value == null) return <span className="text-[12px] text-ink-muted">—</span>
 
@@ -343,7 +356,11 @@ function ChangeBadge({ value }: { value: number | null }) {
     <span
       className={cn(
         'inline-flex items-center gap-1 text-[13px] tabular-nums',
-        value > 0.05 ? 'text-accent-text' : value < -0.05 ? 'text-critical' : 'text-ink-secondary',
+        beyondError !== true
+          ? 'text-ink-secondary'
+          : value > 0
+            ? 'text-accent-text'
+            : 'text-critical',
       )}
       title={t('analysis.changeHint')}
     >

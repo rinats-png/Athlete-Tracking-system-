@@ -1,10 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { openDemo } from "./helpers";
-import {
-  SIGNIFICANT_CHANGE_PERCENT,
-  flagsFor,
-  largestRegression,
-} from "../src/domain/flags";
+import { flagsFor, largestRegression } from "../src/domain/flags";
+import { DETECTION_FACTOR, changeReport, typicalErrorPercent } from "../src/domain/change";
 import { allEmphasis, emphasisConfidence, emphasisFor } from "../src/domain/emphasis";
 import { testsForDimension } from "../src/domain/insights";
 import { PERFORMANCE_DIMENSIONS } from "../src/types/domain";
@@ -42,6 +39,24 @@ const result = (
     ...over,
   }) as StoredResult;
 
+/**
+ * Eine Messreihe desselben Tests, monatlich. Seit R11.4 entscheidet über
+ * «deutlich besser/schlechter» die eigene Messstreuung aus `change.ts`
+ * (Regel 7) statt einer festen 5-%-Schwelle. Dafür braucht es mindestens
+ * vier Messungen — die Reihen hier sind deshalb länger als zwei Werte.
+ */
+const series = (
+  testSlug: string,
+  scores: number[],
+  over: (i: number) => Partial<StoredResult> = () => ({}),
+): StoredResult[] =>
+  scores.map((score, i) =>
+    result(testSlug, `2026-${String(i + 1).padStart(2, "0")}-01`, score, {
+      id: `${testSlug}-${i}`,
+      ...over(i),
+    }),
+  );
+
 test.describe("Markierungen", () => {
   test("die erste Messung wird als solche markiert, nicht bewertet", () => {
     const first = result("back_squat_1rm", "2026-01-01", 150);
@@ -54,64 +69,85 @@ test.describe("Markierungen", () => {
   });
 
   test("eine deutliche Verbesserung wird mit ihrem Beleg genannt", () => {
-    const history = [
-      result("back_squat_1rm", "2026-01-01", 150, { id: "a" }),
-      result("back_squat_1rm", "2026-03-01", 165, { id: "b" }),
-    ];
-    const flag = flagsFor(history[1], history).find(
+    // Stabile Reihe (± 1 kg), dann +15 kg: weit über der eigenen Streuung.
+    const history = series("back_squat_1rm", [150, 151, 150, 151, 150, 165]);
+    const flag = flagsFor(history[5], history).find(
       (f) => f.kind === "significant_improvement",
     );
     expect(flag?.values.changePercent).toBe(10);
+    // Der Beleg nennt auch die Schwelle, ab der eine Änderung nachweisbar ist.
+    expect(flag?.values.detectablePercent).toBeGreaterThan(0);
+    expect(flag?.values.detectablePercent).toBeLessThan(10);
   });
 
   test("eine Verschlechterung wird genauso benannt wie eine Verbesserung", () => {
-    const history = [
-      result("back_squat_1rm", "2026-01-01", 165, { id: "a" }),
-      result("back_squat_1rm", "2026-03-01", 150, { id: "b" }),
-    ];
-    const kinds = flagsFor(history[1], history).map((f) => f.kind);
+    const history = series("back_squat_1rm", [165, 164, 165, 164, 165, 150]);
+    const kinds = flagsFor(history[5], history).map((f) => f.kind);
     expect(kinds).toContain("significant_regression");
     expect(kinds).not.toContain("personal_best");
   });
 
-  test("knapp unter der Schwelle wird nichts gemeldet", () => {
-    const history = [
-      result("back_squat_1rm", "2026-01-01", 100, { id: "a" }),
-      result("back_squat_1rm", "2026-03-01", 104, { id: "b" }),
-    ];
-    expect(SIGNIFICANT_CHANGE_PERCENT).toBe(5);
+  test("Regel 7: innerhalb der eigenen Streuung wird nichts gemeldet", () => {
+    // Unruhige Reihe: ± 4–6 % von Messung zu Messung. +4 % ist hier Rauschen.
+    const history = series("back_squat_1rm", [100, 104, 99, 105, 100, 104]);
+    const report = changeReport(history, history[5]);
+    expect(report.verdict).toBe("within_noise");
+    const kinds = flagsFor(history[5], history).map((f) => f.kind);
+    expect(kinds).not.toContain("significant_improvement");
+    expect(kinds).not.toContain("significant_regression");
+  });
+
+  test("Regel 7: ohne bekannte Streuung (unter vier Messungen) keine Bewertung, auch nicht bei 10 %", () => {
+    // Früher: feste 5-%-Schwelle, hier also «deutliche Verbesserung».
+    const history = series("back_squat_1rm", [150, 165]);
+    expect(typicalErrorPercent(history, "back_squat_1rm")).toBeNull();
     const kinds = flagsFor(history[1], history).map((f) => f.kind);
     expect(kinds).not.toContain("significant_improvement");
+    expect(kinds).not.toContain("efficiency_gain");
+    // Die Bestleistung ist eine Tatsache, keine Bewertung — sie bleibt.
+    expect(kinds).toContain("personal_best");
+  });
+
+  test("Regel 7: dieselbe Schwelle wie change.ts, von Hand nachgerechnet", () => {
+    // Reihe 100, 101, 100, 101, 100, 106.
+    // Differenzen in %: +1, −0,990099, +1, −0,990099, +6.
+    // Mittel 1,203960; Abweichungen² ergeben die Summe 32,712989,
+    // Varianz /4 = 8,178247, SD 2,859763, TE = SD/√2 = 2,022158 → 2,02.
+    // Schwelle 2,02 · 1,96 · √2 = 5,599 → 5,6 %. Änderung +6 % → besser.
+    const history = series("back_squat_1rm", [100, 101, 100, 101, 100, 106]);
+    expect(typicalErrorPercent(history, "back_squat_1rm")).toBe(2.02);
+    const report = changeReport(history, history[5]);
+    expect(report.detectablePercent).toBe(Math.round(2.02 * DETECTION_FACTOR * 10) / 10);
+    expect(report.detectablePercent).toBe(5.6);
+    expect(report.verdict).toBe("better");
+    expect(flagsFor(history[5], history).map((f) => f.kind)).toContain(
+      "significant_improvement",
+    );
   });
 
   test("bei Zeitmessungen ist schneller eine Verbesserung", () => {
-    const history = [
-      result("illinois_agility", "2026-01-01", 18, { id: "a" }),
-      result("illinois_agility", "2026-03-01", 17, { id: "b" }),
-    ];
-    const kinds = flagsFor(history[1], history).map((f) => f.kind);
+    const history = series("illinois_agility", [18, 18.1, 18, 18.1, 18, 17]);
+    const kinds = flagsFor(history[5], history).map((f) => f.kind);
     expect(kinds).toContain("significant_improvement");
     expect(kinds).toContain("personal_best");
   });
 
   test("mehr Leistung bei weniger Anstrengung wird als solche erkannt", () => {
     // §26: RPE wird nicht nur gespeichert, sondern gelesen.
-    const history = [
-      result("back_squat_1rm", "2026-01-01", 150, { id: "a", values: { rpe: 9 } }),
-      result("back_squat_1rm", "2026-03-01", 165, { id: "b", values: { rpe: 8 } }),
-    ];
-    const flag = flagsFor(history[1], history).find((f) => f.kind === "efficiency_gain");
+    const history = series("back_squat_1rm", [150, 151, 150, 151, 150, 165], (i) =>
+      i === 4 ? { values: { rpe: 9 } } : i === 5 ? { values: { rpe: 8 } } : {},
+    );
+    const flag = flagsFor(history[5], history).find((f) => f.kind === "efficiency_gain");
     expect(flag?.values.changePercent).toBe(10);
     expect(flag?.values.rpeDelta).toBe(1);
   });
 
   test("mehr Leistung bei MEHR Anstrengung ist kein Effizienzgewinn", () => {
-    const history = [
-      result("back_squat_1rm", "2026-01-01", 150, { id: "a", values: { rpe: 7 } }),
-      result("back_squat_1rm", "2026-03-01", 165, { id: "b", values: { rpe: 10 } }),
-    ];
+    const history = series("back_squat_1rm", [150, 151, 150, 151, 150, 165], (i) =>
+      i === 4 ? { values: { rpe: 7 } } : i === 5 ? { values: { rpe: 10 } } : {},
+    );
     expect(
-      flagsFor(history[1], history).some((f) => f.kind === "efficiency_gain"),
+      flagsFor(history[5], history).some((f) => f.kind === "efficiency_gain"),
     ).toBe(false);
   });
 
@@ -125,22 +161,25 @@ test.describe("Markierungen", () => {
 test.describe("Grösste Verschlechterung", () => {
   test("gefunden wird die stärkste, nicht die jüngste", () => {
     const results = [
-      result("back_squat_1rm", "2026-01-01", 165, { id: "a" }),
-      result("back_squat_1rm", "2026-02-01", 150, { id: "b" }), // −9,1 %
-      result("cooper_12min", "2026-01-01", 3000, { id: "c" }),
-      result("cooper_12min", "2026-03-01", 2400, { id: "d" }), // −20 %
+      ...series("back_squat_1rm", [165, 164, 165, 164, 165, 150]), // −9,1 %
+      ...series("cooper_12min", [3000, 3010, 3000, 3010, 3000, 2400]), // −20 %
     ];
     const worst = largestRegression(results);
-    expect(worst?.result.id).toBe("d");
+    expect(worst?.result.id).toBe("cooper_12min-5");
     expect(worst?.changePercent).toBe(-20);
   });
 
-  test("ohne Verschlechterung über der Schwelle gibt es keine Meldung", () => {
-    const results = [
-      result("back_squat_1rm", "2026-01-01", 150, { id: "a" }),
-      result("back_squat_1rm", "2026-02-01", 165, { id: "b" }),
-    ];
+  test("ohne Verschlechterung über der eigenen Streuung gibt es keine Meldung", () => {
+    const results = series("back_squat_1rm", [150, 151, 150, 151, 150, 165]);
     expect(largestRegression(results)).toBeNull();
+  });
+
+  test("Regel 7: ein Rückgang ohne bekannte Streuung wird nicht als Verschlechterung gemeldet", () => {
+    // Zwei Messungen, −9,1 %: früher gemeldet (feste 5 %), jetzt nicht.
+    const results = series("back_squat_1rm", [165, 150]);
+    expect(largestRegression(results)).toBeNull();
+    // Und ein Rückgang innerhalb der Streuung ebenso wenig.
+    expect(largestRegression(series("back_squat_1rm", [100, 96, 101, 95, 100, 96]))).toBeNull();
   });
 });
 

@@ -172,3 +172,21 @@ export function missingForError(results: StoredResult[], testSlug: string): numb
   const count = results.filter((r) => r.testSlug === testSlug && r.score != null).length
   return Math.max(0, MIN_POINTS_FOR_ERROR - count)
 }
+
+/**
+ * Liegt eine beliebige Veränderung (in Prozent, richtungsbereinigt) über der
+ * eigenen Messstreuung dieses Tests? `null`, solange die Streuung unbekannt
+ * ist. Für Vergleiche, die nicht «diese gegen die vorige Messung» sind —
+ * etwa erste gegen letzte Messung oder Testtag gegen Testtag. Damit hängt
+ * jede Färbung als «besser/schlechter» an derselben Schwelle (Regel 7).
+ */
+export function changeBeyondError(
+  results: StoredResult[],
+  testSlug: string,
+  changePercent: number | null,
+): boolean | null {
+  if (changePercent == null || !Number.isFinite(changePercent)) return null
+  const typical = typicalErrorPercent(results, testSlug)
+  if (typical == null) return null
+  return Math.abs(changePercent) > typical * DETECTION_FACTOR
+}
