@@ -225,10 +225,16 @@
       "quelle": [
         "docs/r11/funktionsmatrix.json"
       ],
-      "stand": "offen",
-      "basis": null,
-      "zweig": null,
-      "commits": []
+      "stand": "erledigt",
+      "basis": "4ec35fa",
+      "zweig": "worktree-agent-af90c0ebb41d96866",
+      "commits": [
+        "5012946",
+        "953f288",
+        "a71c868",
+        "e474982",
+        "62b6d97"
+      ]
     },
     {
       "id": "R12.1b",

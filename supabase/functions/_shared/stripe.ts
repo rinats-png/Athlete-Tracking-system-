@@ -152,7 +152,6 @@ export function isCoachProduct(value: unknown): value is Product {
   return typeof value === 'string' && (COACH_PRODUCTS as string[]).includes(value)
 }
 
-/** Rang einer Trainerstufe; −1 für alles andere. */
 /**
  * Der Gründerpreis an der Kasse (Z04): ein Gutschein bei Stripe, NUR für
  * Trainerstufen. Gibt die Felder mit Gutschein zurück — oder null, wenn keiner
@@ -168,6 +167,7 @@ export function founderCouponFields(fields: Record<string, string>, product: unk
   return { ...fields, 'discounts[0][coupon]': coupon }
 }
 
+/** Rang einer Trainerstufe; −1 für alles andere. */
 export function coachRank(product: unknown): number {
   return COACH_PRODUCTS.indexOf(product as Product)
 }

@@ -258,6 +258,10 @@ export async function deleteAccount(): Promise<DeleteAccountOutcome> {
   try {
     const { data, error } = await supabase.functions.invoke('delete-account', { method: 'POST' })
     if (error) {
+      // Ohne Netz WIRFT `functions.invoke` nicht, sondern gibt einen
+      // `FunctionsFetchError` zurück (wie bei der Kasse, lib/billing.ts) —
+      // das ist «keine Verbindung», nicht «fehlgeschlagen» (R12.1a, K05).
+      if ((error as { name?: string }).name === 'FunctionsFetchError') return { ok: false, reason: 'offline' }
       // Ein 401 heisst: die Sitzung trägt nicht mehr. Das ist etwas anderes
       // als ein Fehler auf dem Server, und der Bildschirm sagt etwas anderes
       // dazu — anmelden statt es später versuchen.

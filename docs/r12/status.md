@@ -10,7 +10,7 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 | Paket | Inhalt | Welle | Stand | Bericht |
 |---|---|---|---|---|
 | R12.0 | Abschluss R11, Prüfkonfiguration, Breitenprüfung | 0 | erledigt (a8fea3e, 19bab26, 6a718b0) | `status.md` |
-| R12.1a | Funktionen Zustand 0–3 | 1 | gestartet | `funktionsmatrix.md` |
+| R12.1a | Funktionen Zustand 0–3 | 1 | erledigt: K03 2→4, N06 0→2, E12/Z03/Z04 begründet unverändert (s. `funktionen-0-3.md`) | `funktionsmatrix.md` |
 | R12.1b | Nutzerabläufe für 62 Funktionen in Zustand 4 | 1 | gestartet | `funktionsmatrix.md` |
 | R12.2 | Übungsspezifische Bewegungsmodelle | 1 | gestartet | `bewegungsmodelle.md` |
 | R12.3 | Negativprüfung, Verwechslungsmatrix | 1 | gestartet | `verwechslungsmatrix.json`, `validierung.md` |
@@ -57,3 +57,13 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
   Sperre hielt. Das konnte noch der Eröffnungsabgleich von Tab 2 sein. Jetzt wartet der Fall, bis Tab 1 die Sperre
   hält; die Zusicherung bleibt unverändert. 8 von 8 Läufen grün bei Last 22. Die Meldung nennt jetzt die
   unerwarteten Anfragen.
+- R12.1a zusammengeführt:
+  - K03: Passwort-Mail meldet ehrlich «keine Adresse / offline / zu viele Anfragen».
+  - Z03: Netzfehler an der Kasse heißt «keine Verbindung».
+  - Z04: Gründerpreis nur mit eingeschaltetem Bezahlweg.
+  - N06: USDA-Vorschläge erzeugt, eine menschliche Bestätigung steht aus; BLS-Lizenzangabe berichtigt (CC BY 4.0, nicht eingebunden).
+  - E12: Kohortenregeln als reine Fachlogik, nicht eingebunden.
+  - Prüfung: 141 Fälle grün, die Konto-Fälle 23 grün. Vom Koordinator nachgezogen: `deleteAccount` meldet ohne Netz «Keine
+    Verbindung» statt «fehlgeschlagen» (gleiches Muster wie die Kasse), mit Prüffall.
+  - Hinweise zu A1 (nicht geändert): Leere optionale Impressumzeilen stehen in Warnfarbe da, `OPERATOR.dataContact`
+    wird nirgends angezeigt.
