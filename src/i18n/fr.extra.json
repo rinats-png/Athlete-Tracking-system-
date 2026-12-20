@@ -5409,7 +5409,9 @@
     },
     "jump": {
       "jumps": "Sauts : {{n}}",
-      "height": "Hauteur {{value}} cm ({{lo}}–{{hi}})"
+      "height": "Hauteur {{value}} cm ({{lo}}–{{hi}})",
+      "distance": "Distance {{value}} cm ({{lo}}–{{hi}})",
+      "noCalibration": "pas de distance sans calibrage"
     }
   },
   "deviceCheck": {
@@ -5695,7 +5697,8 @@
     "loading": "Ouverture de la vidéo …",
     "unreadable": "Cette vidéo ne peut pas être lue ici. Essaie un autre fichier ou un autre navigateur.",
     "empty": "Trop peu d’images ont été lues dans la vidéo.",
-    "privacy": "La vidéo reste sur ton appareil. Ni la vidéo, ni les points du corps, ni les valeurs ne sont enregistrés.",
+    "privacy": "La vidéo reste sur ton appareil. La vidéo et les points du corps ne sont jamais enregistrés ; les valeurs seulement quand tu touches « enregistrer ».",
+    "saveScope": "Sont enregistrés le test, la fréquence d’images, le facteur de ralenti, la base de temps et, pour chaque saut, le temps de vol, la hauteur, le temps de contact et le RSI avec leur bande (plus la hauteur de la box, la distance ou la jambe d’appel, le cas échéant). Les valeurs retenues restent vides, avec le motif – jamais sous forme de nombre.",
     "analyze": "Analyser",
     "again": "Nouvelle vidéo",
     "cancel": "Annuler",

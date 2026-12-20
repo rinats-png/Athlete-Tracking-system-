@@ -4,10 +4,11 @@ import { RowGroup } from '@/components/ui/Row'
 import { Button } from '@/components/ui/Button'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatNumber } from '@/lib/format'
+import { jumpEntryWithheld } from '@/domain/jump'
 import type { StoredMotionEntry } from '@/lib/store/localStore'
 
 /**
- * Gespeicherte Lauf- oder Hantelanalysen (ab Schema 48): die letzten Einträge
+ * Gespeicherte Lauf-, Hantel- oder Sprunganalysen (ab Schema 48, Sprung ab 49): die letzten Einträge
  * einer Art, je mit Datum, Kennzahlen, Kennzeichen «nicht validiert» und der
  * Fassung der Auswertung. Löschbar.
  *
@@ -46,13 +47,18 @@ export function MotionEntryList({ entries, kind, onDelete, exerciseName }: {
       ].filter((x): x is string => !!x)
     }
     if (e.kind === 'jump') {
-      // Sprungauswertung (ab Schema 49): Test, Zahl der Sprünge, Höhe des ersten gezeigten Sprungs mit Band.
+      // Sprungauswertung (ab Schema 49): Test, Zahl der Sprünge, Höhe des ersten gezeigten Sprungs mit Band
+      // (Standweitsprung: Weite); fehlt der Wert, steht der Grund da — nie eine Zahl.
       const j = e.jump
-      const height = j.reps.find((r) => r.heightCm)?.heightCm ?? null
+      const height = j.test === 'slj' ? null : j.reps.find((r) => r.heightCm)?.heightCm ?? null
+      const distance = j.test === 'slj' ? j.distanceCm : null
+      const withheld = jumpEntryWithheld(j)
       return [
         t(`jump.testName.${j.test}`),
         t('motionLog.jump.jumps', { n: j.reps.length }),
         height ? t('motionLog.jump.height', { value: n(height.value, 1), lo: n(height.lo, 1), hi: n(height.hi, 1) }) : null,
+        distance ? t('motionLog.jump.distance', { value: n(distance.value, 0), lo: n(distance.lo, 0), hi: n(distance.hi, 0) }) : null,
+        withheld ? (withheld === 'no_calibration' ? t('motionLog.jump.noCalibration') : t(`jump.result.omit.${withheld}`)) : null,
         t('motionLog.fps', { fps: n(j.realFps, 0) }),
       ].filter((x): x is string => !!x)
     }

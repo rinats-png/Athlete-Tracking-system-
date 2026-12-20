@@ -10,14 +10,17 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { planMode } from '@/domain/planMode'
 import { absoluteVisible } from '@/domain/barPath'
-import { detectJumpEvents, eventPattern, jumpClip, jumpReport, JUMP_SLOW_FACTORS, JUMP_TESTS, manualEvent, type Banded, type JumpCalibration, type JumpEvent, type JumpTest } from '@/domain/jump'
+import { detectJumpEvents, eventPattern, jumpClip, jumpEntry, jumpReport, JUMP_SLOW_FACTORS, JUMP_TESTS, manualEvent, type Banded, type JumpCalibration, type JumpEvent, type JumpReport, type JumpTest } from '@/domain/jump'
 import type { Side } from '@/domain/gait'
 import { JUMP_VALIDATION } from '@/data/jumpValidation'
 import { loadVideoPoseDetector } from '@/lib/pose'
 import { frameAt, openVideoFile, type VideoHandle } from '@/lib/videoFrames'
+import { useAppData } from '@/lib/store/AppDataProvider'
+import { newId } from '@/lib/store/localStore'
 import { readJump, type JumpRead } from './jumpRun'
 import { JumpResult } from './JumpResult'
 import { JumpFrameEditor } from './JumpFrameEditor'
+import { MotionEntryList, MotionSaveButton } from './MotionEntryList'
 
 /**
  * Sprungdiagnostik per Kamera (R12.12, M25, docs/r12/sprungdiagnostik.md) —
@@ -30,10 +33,13 @@ import { JumpFrameEditor } from './JumpFrameEditor'
  * Prüfprotokoll zum Herunterladen.
  *
  * Sichtbar nur im Vorschaubau oder nach fachlicher Prüfung
- * (`data/jumpValidation.ts`). Gespeichert wird NICHTS: kein Video, keine
- * Körperpunkte, keine Werte im Bestand (dafür fehlt die Validierung und ein
- * Eintragstyp im Schema, docs/r12/sprungdiagnostik.md §Speicherung). Das
- * Protokoll lädt nur, wer es ausdrücklich herunterlädt.
+ * (`data/jumpValidation.ts`). Video und Körperpunkte werden nie gespeichert.
+ * Auf Tipp wird die Zusammenfassung gespeichert (R12.12b, Art `jump` ab
+ * Schema 49, `jumpEntry`): nur die Kennzahlen mit Band, zurückgehaltene als
+ * leer mit Grund, fest «nicht validiert», mit der Fassung der Auswertung. Die
+ * Liste darunter zeigt die Einträge mit Datum, ohne Vergleich zwischen Tagen
+ * (Regel 7: dafür fehlt der Messfehler). Das Prüfprotokoll lädt nur, wer es
+ * ausdrücklich herunterlädt (docs/r12/sprungdiagnostik.md §8).
  */
 
 type Phase =
@@ -62,6 +68,7 @@ export function JumpAnalysisScreen() {
   const [calibMeters, setCalibMeters] = useState<number | null>(null)
   // Einbeinig: je Seite der zuletzt gemerkte Wert (nur im Speicher dieses Bildschirms).
   const [sides, setSides] = useState<Partial<Record<Side, Banded>>>({})
+  const { motionEntries, saveMotionEntry, deleteMotionEntry } = useAppData()
   const abort = useRef<AbortController | null>(null)
   const handleRef = useRef<VideoHandle | null>(null)
 
@@ -243,8 +250,18 @@ export function JumpAnalysisScreen() {
           dropHeightCm={test === 'dj' ? dropHeightCm : null}
           sides={sides}
           onKeepSide={(side, v) => setSides((m) => ({ ...m, [side]: v }))}
+          onSave={(report, drop) => {
+            const entry = jumpEntry(report, { id: newId(), now: new Date().toISOString(), dropHeightCm: drop })
+            if (entry) saveMotionEntry(entry)
+          }}
           onAgain={reset}
         />
+      )}
+
+      {(phase.kind === 'idle' || phase.kind === 'done' || phase.kind === 'error') && (
+        <div className="mt-6">
+          <MotionEntryList entries={motionEntries} kind="jump" onDelete={deleteMotionEntry} />
+        </div>
       )}
     </div>
   )
@@ -262,6 +279,7 @@ function Analysis({
   dropHeightCm,
   sides,
   onKeepSide,
+  onSave,
   onAgain,
 }: {
   phase: Extract<Phase, { kind: 'done' }>
@@ -274,6 +292,7 @@ function Analysis({
   dropHeightCm: number | null
   sides: Partial<Record<Side, Banded>>
   onKeepSide: (side: Side, v: Banded) => void
+  onSave: (report: JumpReport, dropHeightCm: number | null) => void
   onAgain: () => void
 }) {
   const { t } = useTranslation()
@@ -286,6 +305,9 @@ function Analysis({
     () => (events ? jumpReport(clip, events, { calibration, imageSize: { width: read.width, height: read.height }, extraFlights: detection.ok ? detection.extraFlights : 0 }) : null),
     [clip, events, calibration, read.width, read.height, detection],
   )
+
+  // Gespeichert gilt für genau diesen Stand; eine Korrektur, Kalibrierung oder Boxhöhe ergibt einen neuen Eintrag.
+  const [savedFor, setSavedFor] = useState<{ report: JumpReport; drop: number | null } | null>(null)
 
   const startManual = () => {
     const pattern = eventPattern(test)
@@ -328,6 +350,19 @@ function Analysis({
         />
       )}
       {calibrationUi}
+      {events && report?.complete && (
+        <div className="space-y-1.5" data-testid="jump-save-block">
+          <MotionSaveButton
+            saved={savedFor?.report === report && savedFor.drop === dropHeightCm}
+            testId="jump-save"
+            onSave={() => {
+              onSave(report, dropHeightCm)
+              setSavedFor({ report, drop: dropHeightCm })
+            }}
+          />
+          <p className="text-[12px] text-ink-muted">{t('jump.saveScope')}</p>
+        </div>
+      )}
       <Panel>
         <PanelHeader title={t('jump.settingsTitle')} note={t('jump.settingsNote')} />
         <div className="px-4 pb-4">{settings}</div>

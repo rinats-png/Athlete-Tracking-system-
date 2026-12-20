@@ -1,17 +1,28 @@
 import { readFileSync } from 'node:fs'
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { openDemo } from './helpers'
+import { JUMP_ANALYSIS_VERSION } from '../src/domain/jump'
 
 /**
  * Sprung per Kamera (R12.12): der Bildschirm im Vorschaubau. Ohne
  * Posenmodell (Abruf gesperrt) bleibt die Handmarkierung — so prüft der Fall
  * den ganzen Weg im Browser ohne Modell: Video lesen mit echten
  * Bildzeitstempeln, Zeitbasis, Bild-für-Bild-Korrektur, zurückgehaltene Werte,
- * Prüfprotokoll ohne Körperpunkte, nichts gespeichert.
+ * Prüfprotokoll ohne Körperpunkte, ohne Tipp nichts gespeichert; auf Tipp die
+ * Zusammenfassung (R12.12b: zurückgehaltene Werte leer mit Grund, nie 0),
+ * nach dem Neuladen in der Liste, löschbar.
  *
  * Bau: `scripts/pruefbau.sh <dist>` (VITE_TRAINING_PLAN=preview); ohne
  * Vorschau ist der Bereich gesperrt (Leerzustand) und der Einstieg fehlt.
  */
+
+/** Sprungeinträge des aktiven Athleten im Gerätespeicher. */
+const storedJumps = (page: Page) =>
+  page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+    const active = data.athletes.find((a: { id: string }) => a.id === data.activeAthleteId)
+    return (active.motionEntries ?? []).filter((e: { kind: string }) => e.kind === 'jump')
+  })
 
 test.describe('Sprung per Kamera: Bildschirm', () => {
   test.skip(process.env.VITE_TRAINING_PLAN !== 'preview', 'Bereich nur im Vorschaubau sichtbar (VITE_TRAINING_PLAN=preview)')
@@ -44,7 +55,7 @@ test.describe('Sprung per Kamera: Bildschirm', () => {
     expect(await page.evaluate(() => localStorage.getItem('kydon.data.v1'))).toBe(before)
   })
 
-  test('ganzer Weg ohne Modell: Video → Zeitbasis zu grob → Handmarkierung Bild für Bild → Werte zurückgehalten → Protokoll ohne Körperpunkte', async ({ page }) => {
+  test('ganzer Weg ohne Modell: Video → Zeitbasis zu grob → Handmarkierung Bild für Bild → Werte zurückgehalten → Protokoll ohne Körperpunkte → Speichern, Neuladen, Liste, Löschen', async ({ page }) => {
     test.setTimeout(150_000)
     // Posenmodell nicht erreichbar: die App muss auf Handmarkierung ausweichen.
     await page.route(/\/models\/pose_landmarker_.*\.task$/, (r) => r.abort())
@@ -141,5 +152,41 @@ test.describe('Sprung per Kamera: Bildschirm', () => {
 
     // Nichts gespeichert
     expect(await page.evaluate(() => localStorage.getItem('kydon.data.v1'))).toBe(before)
+
+    // Speichern nur auf Tipp (R12.12b): zurückgehaltene Werte leer (null, nie 0), mit Grund und Zustand der Zeitbasis.
+    await expect(page.getByTestId('jump-unvalidated')).toBeVisible()
+    await expect(page.getByTestId('jump-save-block')).toContainText('nie als Zahl')
+    await page.getByTestId('jump-save').click()
+    await expect(page.getByTestId('jump-save')).toBeDisabled()
+    const jumps = await storedJumps(page)
+    expect(jumps).toHaveLength(1)
+    expect(jumps[0]).toMatchObject({ kind: 'jump', unvalidated: true, analysisVersion: JUMP_ANALYSIS_VERSION, jump: { test: 'cmj', manual: true, slowFactor: 1, timebase: 'unchecked', dropHeightCm: null, distanceCm: null } })
+    expect(jumps[0].jump.reps).toEqual([{ flightMs: null, heightCm: null, contactMs: null, rsi: null }])
+    expect(jumps[0].jump.realFps).toBeGreaterThan(0)
+    expect(jumps[0].jump.realFps).toBeLessThan(100)
+    expect(jumps[0].jump.warnings).toEqual(expect.arrayContaining(['timing_fps', 'timebase_unchecked']))
+    expect(JSON.stringify(jumps[0])).not.toMatch(/"x":|"y":|"v":|"frames"|"events"/)
+    // Darunter die Liste: Datum, «nicht validiert», Grund statt einer Zahl
+    const list = page.getByTestId('motion-list-jump')
+    await expect(list.getByTestId('motion-entry')).toHaveCount(1)
+    await expect(list.getByTestId('motion-entry-unvalidated')).toHaveText('nicht validiert')
+    await expect(list).toContainText('nicht ausgegeben – Zeitbasis zu grob')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+
+    // Neu laden: der Eintrag bleibt und steht unter der Aufnahme
+    await page.reload()
+    await expect(page.getByTestId('jump-setup')).toBeVisible()
+    await expect(page.getByTestId('jump-unvalidated')).toBeVisible()
+    await expect(list.getByTestId('motion-entry')).toHaveCount(1)
+    await expect(list).toContainText('Countermovement Jump')
+    await expect(list).toContainText('Sprünge: 1')
+    await expect(list).toContainText('nicht ausgegeben – Zeitbasis zu grob')
+    await expect(list).toContainText('nicht validiert')
+    await expect(list).not.toContainText(/besser|schlechter/)
+
+    // Löschen
+    await list.getByTestId('motion-entry-delete').click()
+    await expect(list).toHaveCount(0)
+    expect(await storedJumps(page)).toEqual([])
   })
 })

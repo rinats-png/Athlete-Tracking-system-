@@ -3,16 +3,24 @@ import {
   detectJumpEvents,
   eventsInOrder,
   jumpClip,
+  jumpEntry,
+  jumpEntryWithheld,
   jumpProtocol,
   jumpReport,
   jumpTiming,
   manualEvent,
   replaceEvent,
   sideDifference,
+  JUMP_ANALYSIS_VERSION,
+  JUMP_ENTRY_LIMITS,
   type JumpClip,
+  type JumpEntry,
   type JumpEvent,
+  type JumpReport,
   type JumpTest,
+  type JumpValue,
 } from '../src/domain/jump'
+import { emptyData, parseStoredData } from '../src/lib/store/schema'
 import { syntheticJump, type SynthJump, type SynthJumpParams } from './jumpSynthetic'
 import { JUMP_SOURCES, JUMP_VALIDATION } from '../src/data/jumpValidation'
 import { absoluteVisible } from '../src/domain/barPath'
@@ -342,4 +350,173 @@ test('Generator: Wahrheit zur Flugzeit passt, Zeitlupe dehnt die Dateizeit', () 
   expect(d.truth.flights[0]).toBeCloseTo(0.5, 3)
   const step = d.t[1] - d.t[0]
   expect(step).toBeCloseTo(4 / 240, 6)
+})
+
+// ---------------------------------------------------------------------------
+// Gespeicherte Zusammenfassung (R12.12b, Art `jump` ab Schema 49)
+// ---------------------------------------------------------------------------
+
+test.describe('Sprung: gespeicherte Zusammenfassung (Art «jump»)', () => {
+  const ctx = { id: 'j-1', now: '2026-12-20T10:00:00.000Z' }
+
+  /** Über den Ladeweg des Bestands prüfen: nichts abgewiesen, nichts verändert. */
+  const roundTrip = (entries: JumpEntry[]) => {
+    const d = emptyData() as any
+    d.athletes[0].motionEntries = entries
+    const parsed = parseStoredData(d)
+    expect(parsed.report.rejected).toEqual([])
+    expect(parsed.report.quarantine ?? []).toEqual([])
+    expect(parsed.data!.athletes[0].motionEntries).toEqual(entries)
+  }
+
+  /** Gespeichertes Band: Wert gerundet, Band nach außen gerundet (nie schmaler als gerechnet). */
+  const expectStored = (stored: { value: number; lo: number; hi: number } | null, v: JumpValue | null) => {
+    expect(v && v.shown).toBeTruthy()
+    if (!v || !v.shown) return
+    expect(stored).not.toBeNull()
+    expect(Math.abs((stored as { value: number }).value - v.value)).toBeLessThan(0.051)
+    expect(stored!.lo).toBeLessThanOrEqual(v.lo)
+    expect(stored!.hi).toBeGreaterThanOrEqual(v.hi)
+    expect(v.lo - stored!.lo).toBeLessThan(0.11)
+    expect(stored!.hi - v.hi).toBeLessThan(0.11)
+  }
+
+  test('Countermovement Jump bei 240 Bildern/s: Werte mit Band, fest «nicht validiert», Fassung; schema-gültig; keine Punkte, keine Ereignisse', () => {
+    const { report } = analyse({ test: 'cmj', realFps: 240, seed: 3 })
+    const e = jumpEntry(report, ctx) as JumpEntry
+    expect(e).not.toBeNull()
+    expect(e).toMatchObject({ id: 'j-1', kind: 'jump', measuredAt: ctx.now, createdAt: ctx.now, unvalidated: true, analysisVersion: JUMP_ANALYSIS_VERSION })
+    expect(e.jump).toMatchObject({ test: 'cmj', slowFactor: 1, manual: false, timebase: 'consistent', dropHeightCm: null, distanceCm: null, jumpSide: null })
+    expect(e.jump.realFps).toBeCloseTo(240, 0)
+    expect(e.jump.reps).toHaveLength(1)
+    expectStored(e.jump.reps[0].flightMs, report.reps[0].flightMs)
+    expectStored(e.jump.reps[0].heightCm, report.reps[0].heightCm)
+    // Kein Kontakt vor dem Sprung: leer, nicht 0
+    expect(e.jump.reps[0].contactMs).toBeNull()
+    expect(e.jump.reps[0].rsi).toBeNull()
+    expect(e.jump.warnings).toEqual(report.warnings)
+    expect(jumpEntryWithheld(e.jump)).toBeNull()
+    roundTrip([e])
+    // Nur Kennzahlen: keine Bildkoordinaten, keine Bildnummern, keine Bildwinkel, kein Referenzgerät
+    const json = JSON.stringify(e)
+    expect(json).not.toMatch(/"x":|"y":|"v":|"frames"|"events"|"kinematics"|"feet"|"reference"|"knee/)
+    expect(json.length).toBeLessThan(1000)
+  })
+
+  test('Zeitbasis zu grob: alle Zeiten null (nie 0), Grund und Zustand der Zeitbasis gespeichert; Suchmodus ebenso', () => {
+    // 240 B/s als 30-fps-Datei, ohne Faktor gelesen: 30 Bilder je echte Sekunde
+    const coarse = analyse({ test: 'cmj', realFps: 240, slowFactor: 8 }, { slowFactor: 1 })
+    const e = jumpEntry(coarse.report, ctx) as JumpEntry
+    expect(e.jump.reps).toEqual([{ flightMs: null, heightCm: null, contactMs: null, rsi: null }])
+    expect(e.jump.slowFactor).toBe(1)
+    expect(e.jump.realFps).toBeCloseTo(30, 0)
+    expect(e.jump.timebase).toBe('inconsistent')
+    expect(e.jump.warnings).toContain('timing_fps')
+    expect(jumpEntryWithheld(e.jump)).toBe('timing')
+    expect(JSON.stringify(e.jump.reps)).not.toMatch(/:0[,}]/)
+    roundTrip([e])
+    const seek = jumpEntry(analyse({ test: 'cmj', realFps: 240 }, { timing: 'seek' }).report, ctx) as JumpEntry
+    expect(seek.jump.reps[0]).toEqual({ flightMs: null, heightCm: null, contactMs: null, rsi: null })
+    expect(seek.jump.warnings).toContain('timing_seek')
+    expect(jumpEntryWithheld(seek.jump)).toBe('timing')
+  })
+
+  test('Flugbahn passt nicht zur Schwerkraft: Werte null, Zeitbasis «inconsistent», Grund «timebase»', () => {
+    const hidden = analyse({ test: 'cmj', realFps: 480, slowFactor: 4 }, { slowFactor: 1 })
+    const e = jumpEntry(hidden.report, ctx) as JumpEntry
+    expect(e.jump.reps[0]).toEqual({ flightMs: null, heightCm: null, contactMs: null, rsi: null })
+    expect(e.jump.timebase).toBe('inconsistent')
+    expect(e.jump.warnings.some((w) => w.startsWith('timing_'))).toBe(false)
+    expect(jumpEntryWithheld(e.jump)).toBe('timebase')
+    roundTrip([e])
+  })
+
+  test('Niedersprung: Kontaktzeit und RSI mit Band, Boxhöhe nur beim Niedersprung und nur im Bereich; Zeitlupe ×8', () => {
+    const { report } = analyse({ test: 'dj', realFps: 240, slowFactor: 8, seed: 2 })
+    const e = jumpEntry(report, { ...ctx, dropHeightCm: 40 }) as JumpEntry
+    expect(e.jump.slowFactor).toBe(8)
+    expect(e.jump.dropHeightCm).toBe(40)
+    expectStored(e.jump.reps[0].contactMs, report.reps[0].contactMs)
+    expectStored(e.jump.reps[0].rsi, report.reps[0].rsi)
+    roundTrip([e])
+    expect((jumpEntry(report, { ...ctx, dropHeightCm: 151 }) as JumpEntry).jump.dropHeightCm).toBeNull()
+    expect((jumpEntry(report, { ...ctx, dropHeightCm: Number.NaN }) as JumpEntry).jump.dropHeightCm).toBeNull()
+    expect((jumpEntry(report, { ...ctx, dropHeightCm: 0 }) as JumpEntry).jump.dropHeightCm).toBeNull()
+    // Boxhöhe bei einem anderen Test: nicht gespeichert
+    const cmj = analyse({ test: 'cmj', realFps: 240 })
+    expect((jumpEntry(cmj.report, { ...ctx, dropHeightCm: 40 }) as JumpEntry).jump.dropHeightCm).toBeNull()
+  })
+
+  test('Sprungserie: je Sprung eine Zeile, erster Sprung ohne Kontakt; zu breites Band → null mit Grund «band»', () => {
+    const { report } = analyse({ test: 'rj', ...SERIES, realFps: 240 })
+    const e = jumpEntry(report, ctx) as JumpEntry
+    expect(e.jump.reps).toHaveLength(report.reps.length)
+    expect(e.jump.reps[0].contactMs).toBeNull()
+    report.reps.slice(1).forEach((r, k) => (r.contactMs && r.contactMs.shown ? expectStored(e.jump.reps[k + 1].contactMs, r.contactMs) : expect(e.jump.reps[k + 1].contactMs).toBeNull()))
+    roundTrip([e])
+    // Zurückgehaltene Werte einzelner Sprünge: null, Grund einmal je Eintrag
+    const band: JumpValue = { shown: false, reason: 'band' }
+    const partly: JumpReport = { ...report, reps: report.reps.map((r, k) => (k === 1 ? { ...r, flightMs: band, heightCm: band, rsi: band } : r)) }
+    const p = jumpEntry(partly, ctx) as JumpEntry
+    expect(p.jump.reps[1]).toMatchObject({ flightMs: null, heightCm: null, rsi: null })
+    expect(p.jump.reps[0].heightCm).not.toBeNull()
+    expect(p.jump.warnings.filter((w) => w === 'omitted_band')).toHaveLength(1)
+    expect(jumpEntryWithheld(p.jump)).toBeNull()
+    // Keine einzige Höhe: der Grund steht für die Liste bereit
+    const none: JumpReport = { ...report, reps: report.reps.map((r) => ({ ...r, flightMs: band, heightCm: band, rsi: r.rsi ? band : null })) }
+    expect(jumpEntryWithheld((jumpEntry(none, ctx) as JumpEntry).jump)).toBe('band')
+  })
+
+  test('Standweitsprung: Weite nur mit Kalibrierung, Höhe leer ohne Grund «implausibel»; ohne Kalibrierung vermerkt', () => {
+    const withCal = analyse({ test: 'slj', flightS: [0.55], pxPerM: 350, seed: 1 })
+    const e = jumpEntry(withCal.report, ctx) as JumpEntry
+    expectStored(e.jump.distanceCm, withCal.report.distanceCm)
+    expect(e.jump.reps[0].heightCm).toBeNull()
+    expect(e.jump.reps[0].flightMs).not.toBeNull()
+    expect(e.jump.warnings).not.toContain('omitted_implausible')
+    expect(e.jump.warnings).not.toContain('no_calibration')
+    expect(jumpEntryWithheld(e.jump)).toBeNull()
+    roundTrip([e])
+    const noCal = jumpEntry(jumpReport(withCal.clip, withCal.events), ctx) as JumpEntry
+    expect(noCal.jump.distanceCm).toBeNull()
+    expect(noCal.jump.warnings).toContain('no_calibration')
+    expect(jumpEntryWithheld(noCal.jump)).toBe('no_calibration')
+    roundTrip([noCal])
+  })
+
+  test('Einbeinig: Sprungbein gespeichert; Handkorrektur vermerkt', () => {
+    const one = analyse({ test: 'single', flightS: [0.35] })
+    const e = jumpEntry(one.report, ctx) as JumpEntry
+    expect(e.jump.jumpSide).toBe(one.d.truth.jumpSide)
+    expect(e.jump.test).toBe('single')
+    const moved = replaceEvent(one.clip, one.events, 0, one.events[0].i + 1) as JumpEvent[]
+    const m = jumpEntry(jumpReport(one.clip, moved), ctx) as JumpEntry
+    expect(m.jump.manual).toBe(true)
+    roundTrip([e, { ...m, id: 'j-2' }])
+  })
+
+  test('Ohne vollständige Ereignisse kein Eintrag', () => {
+    const { clip, events } = analyse({ test: 'cmj', realFps: 240 })
+    expect(jumpEntry(jumpReport(clip, events.slice(0, 1)), ctx)).toBeNull()
+    expect(jumpEntry(jumpReport(clip, [events[1], events[0]]), ctx)).toBeNull()
+  })
+
+  test('Kappungen wie im Schema: höchstens 60 Sprünge (vermerkt), 20 Hinweise zu je 40 Zeichen; nicht endliche Werte → null', () => {
+    const { report } = analyse({ test: 'rj', ...SERIES, realFps: 240 })
+    const many: JumpReport = { ...report, reps: Array.from({ length: 75 }, (_, k) => ({ ...report.reps[k % report.reps.length], n: k + 1 })) }
+    const e = jumpEntry(many, ctx) as JumpEntry
+    expect(e.jump.reps).toHaveLength(JUMP_ENTRY_LIMITS.reps)
+    expect(e.jump.warnings).toContain('reps_truncated')
+    roundTrip([e])
+    const noisy = { ...report, warnings: Array.from({ length: 30 }, (_, k) => `hinweis_${k}_${'x'.repeat(60)}`) } as unknown as JumpReport
+    const w = jumpEntry(noisy, ctx) as JumpEntry
+    expect(w.jump.warnings.length).toBeLessThanOrEqual(JUMP_ENTRY_LIMITS.warnings)
+    expect(w.jump.warnings.every((x) => x.length <= JUMP_ENTRY_LIMITS.warningChars)).toBe(true)
+    roundTrip([w])
+    const nan: JumpReport = { ...report, reps: report.reps.map((r, k) => (k === 0 ? { ...r, flightMs: { shown: true, value: Number.NaN, lo: 1, hi: 2 } } : r)) }
+    const n = jumpEntry(nan, ctx) as JumpEntry
+    expect(n.jump.reps[0].flightMs).toBeNull()
+    expect(n.jump.warnings).toContain('omitted_implausible')
+    roundTrip([n])
+  })
 })

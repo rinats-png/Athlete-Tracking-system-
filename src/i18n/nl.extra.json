@@ -5409,7 +5409,9 @@
     },
     "jump": {
       "jumps": "Sprongen: {{n}}",
-      "height": "Hoogte {{value}} cm ({{lo}}–{{hi}})"
+      "height": "Hoogte {{value}} cm ({{lo}}–{{hi}})",
+      "distance": "Afstand {{value}} cm ({{lo}}–{{hi}})",
+      "noCalibration": "zonder kalibratie geen afstand"
     }
   },
   "deviceCheck": {
@@ -5695,7 +5697,8 @@
     "loading": "Video wordt geopend …",
     "unreadable": "Deze video kan hier niet worden gelezen. Probeer een ander bestand of een andere browser.",
     "empty": "Er zijn te weinig beelden uit de video gelezen.",
-    "privacy": "De video blijft op je toestel. Video, lichaamspunten en waarden worden niet opgeslagen.",
+    "privacy": "De video blijft op je toestel. Video en lichaamspunten worden nooit opgeslagen, kengetallen alleen als jij op opslaan tikt.",
+    "saveScope": "Opgeslagen worden test, beeldsnelheid, slow-motionfactor, tijdbasis en per sprong vluchttijd, hoogte, contacttijd en RSI met band (plus boxhoogte, afstand of sprongbeen waar van toepassing). Achtergehouden waarden blijven leeg, met reden – nooit als getal.",
     "analyze": "Analyseren",
     "again": "Nieuwe video",
     "cancel": "Annuleren",
