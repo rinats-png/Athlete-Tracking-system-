@@ -5858,7 +5858,8 @@
       "lowVisibility": "gjenkjenning usikker",
       "fewFrames": "for få bilder",
       "sequence": "forløp ufullstendig",
-      "landing": "landing etter hoppet"
+      "landing": "landing etter hoppet",
+      "oblique": "kameraet står på skrå – still det nøyaktig fra siden eller forfra"
     },
     "req": {
       "trunkUpright": "overkropp oppreist",
@@ -5886,7 +5887,11 @@
       "legsStraight": "bein strake",
       "kneesBent": "knær bøyd",
       "seated": "sittende stilling",
-      "shouldersElevated": "skuldre hevet"
+      "shouldersElevated": "skuldre hevet",
+      "hipFollowsKnee": "hoften senkes med kneet",
+      "otherHandLow": "den andre hånden blir nede",
+      "handsBelowHead": "hender under hodehøyde",
+      "upperArmInPlane": "overarm ikke mot kameraet"
     }
   },
   "motionTrend": {

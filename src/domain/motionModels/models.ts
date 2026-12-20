@@ -19,6 +19,13 @@
  * Begründung (`why`). Die synthetischen Werte in den Begründungen stammen aus
  * den Prüffällen (Strichfigur), nicht aus Messungen an Menschen.
  * Keine Idealwinkel, keine Normen, keine Technikurteile.
+ *
+ * SCHRÄGE AUFSTELLUNG (R12.2b, `oblique`): je Modell im Prüfstand R12.3
+ * gemessen (45° und 135°, fünf Körperbauten, je 8 Wiederholungen, alle
+ * Übungen des Generators unter jeder Regel). «Trägt» heißt: zählt die eigene
+ * Übung und zählt fremde nicht häufiger als in der verlangten Ansicht.
+ * Sonst ist ein überwiegend schräger Zyklus «nicht bewertbar» (Grund
+ * `oblique`, Kamerahinweis). Synthetisch, Stufe 3.
  */
 import type { MotionModel, MotionRequirement } from './types'
 
@@ -42,6 +49,24 @@ const HIP_DESCENDS: MotionRequirement = {
   value: 0.05,
   basis: 'parameter',
   why: 'Die Hüfte senkt sich sichtbar. Schon die flachste gezählte Kniebeuge (35° Kniebeugung, Mindestumfang der Regel) senkt sie synthetisch um rund 0,09 Rumpflängen, tiefe um 0,5–1,0. Beugen des Knies ohne Absenken der Hüfte (Beinbeuger im Stand, Beinstrecker im Sitzen) bleibt nahe 0. 0,05 liegt über dem Rauschen der Hüfthöhe (synthetisch etwa 0,01–0,03 Rumpflängen) und unter der flachsten Kniebeuge.',
+}
+
+/**
+ * R12.2b (Befund R12.3, validierung.md §8.2 Nr. 9): Beim Step-up unter der
+ * Ausfallschritt-Regel zählten Zyklen, in denen der Fuß auf den Kasten
+ * gehoben wird — das Knie beugt sich um rund 95°, die Hüfte sinkt aber kaum
+ * (0,01–0,08 Rumpflängen) und erfüllte knapp `hipDescends`. Eine höhere
+ * Schwelle dort hätte flache Kniebeugen gekostet; das Merkmal setzt das
+ * Absenken stattdessen ins Verhältnis zur Kniebeugung.
+ */
+const HIP_FOLLOWS_KNEE: MotionRequirement = {
+  id: 'hipFollowsKnee',
+  signal: 'hipLevel',
+  take: 'dropPerKnee',
+  op: 'atLeast',
+  value: 0.8,
+  basis: 'parameter',
+  why: 'Steht der Fuß am Boden, senkt jede Kniebeugung die Hüfte mindestens um Beinlänge × (1 − cos(Kniebeugung/2)) — am wenigsten, wenn Ober- und Unterschenkel gleich weit gekippt sind (Geometrie zweier gleich langer Glieder). Die Beinlänge Hüfte–Knöchel ist etwa 1,7 Rumpflängen (Körperanteile nach Drillis & Contini 1966: 0,491 bzw. 0,288 der Körperhöhe). Gemessen wird dieses Absenken geteilt durch (1 − cos(Kniebeugung/2)); verlangt ist weniger als die Hälfte von 1,7. Hebt sich der Fuß mit dem Knie (Fuß auf den Kasten, Schwungbein, Knieheben), sinkt die Hüfte kaum (synthetisch 0,02–0,3).',
 }
 
 const TRUNK_UPRIGHT = (value: number, why: string): MotionRequirement => ({ id: 'trunkUpright', signal: 'trunk', take: 'min', op: 'atLeast', value, basis: 'parameter', why })
@@ -75,6 +100,30 @@ const HANDS_OVERHEAD_TURN = (value: number): MotionRequirement => ({
   basis: 'definition',
   why: `Definition «Hände über dem Kopf»: Handmitte im Umkehrpunkt über der Nase; ${String(value).replace('.', ',')} Rumpflängen Abstand, damit die Hände sicher über dem Kopf und nicht auf Kopfhöhe liegen (synthetisch 0,65–0,67).`,
 })
+
+/** R12.2b (Befund R12.3 §8.2 Nr. 7): Umsetzen und Stoßen zählte seitlich unter der Dip-Regel (zwei je Wiederholung). */
+const HANDS_BELOW_HEAD: MotionRequirement = {
+  id: 'handsBelowHead',
+  signal: 'wristHeight',
+  take: 'max',
+  op: 'atMost',
+  value: 0.75,
+  basis: 'definition',
+  why: 'Definition «Stütz»: die Hände stützen auf Holmen neben dem Körper und kommen nicht über den Kopf. Gestreckt über dem Kopf liegen sie 1,0–1,25 Rumpflängen über der Schulter (Stoßen, synthetisch), der Scheitel etwa 0,5. Der Bestandsablauf R11 erreicht im Umkehrpunkt 0,48 (Unterarm nach oben gebeugt), der Generator R12.3 bleibt unter −0,5. 0,75 liegt zwischen Kopfhöhe und gestreckten Armen.',
+}
+
+/** R12.2b (Befund R12.3 §8.2 Nr. 7): Projektion in der Seitenansicht — der Ellbogenwinkel im Bild ändert sich, wenn der Oberarm zur Kamera zeigt. */
+const UPPER_ARM_IN_PLANE = (value: number, why: string): MotionRequirement => ({
+  id: 'upperArmInPlane',
+  signal: 'upperArmLength',
+  take: 'min',
+  op: 'atLeast',
+  value,
+  basis: 'parameter',
+  why: `Der Oberarm bewegt sich in der Bildebene: seitlich gefilmt ist er etwa so lang wie im Körper, rund 0,65 Rumpflängen (Drillis & Contini 1966: Oberarm 0,186, Rumpf 0,288 der Körperhöhe). Zeigt er zur Kamera (Butterfly seitlich gefilmt), ist er im Bild verkürzt (synthetisch 0,02–0,07). ${why}`,
+})
+const UPPER_ARM_IN_PLANE_DIP = UPPER_ARM_IN_PLANE(0.42, 'Dips: der Oberarm bleibt am Körper (synthetisch ab 0,52, Prüfstand R12.3 ab 0,53, Bestandsablauf R11 0,54). Beim Einnehmen der Butterfly-Haltung zählte der Prüfstand R12.3 bis 0,35 einen Zyklus. 0,42 ≈ 0,65 · cos 50°: der Oberarm darf bis etwa 50° aus der Bildebene zeigen.')
+const UPPER_ARM_IN_PLANE_ROW = UPPER_ARM_IN_PLANE(0.3, 'Kabelrudern: der Oberarm zeigt beim Zug nach hinten unten und ist bei tiefer Kamera schon im Ablauf verkürzt (synthetisch ab 0,39 bei Kamerahöhe 0,6 m, Prüfstand R12.3 ab 0,59). 0,3 lässt die Hälfte der Länge als Verkürzung durch Drehung zu.')
 
 const KNEES_BENT = (value: number, why: string): MotionRequirement => ({ id: 'kneesBent', signal: 'knee', take: 'max', op: 'atMost', value, basis: 'parameter', why })
 
@@ -117,24 +166,26 @@ const CLEAN_RACK_HOLD_S = 0.5
 const KB_RACK_HOLD_S = 0.3
 
 export const MOTION_MODELS: Record<string, MotionModel> = {
-  back_squat: { id: 'back_squat', laterality: 'bilateral', requires: [KNEE_AND_HIP, HIP_DESCENDS], sequence: [], suitability: 'suitable', stage: 3, limits: SQUAT_LIMITS },
-  front_squat: { id: 'front_squat', laterality: 'bilateral', requires: [KNEE_AND_HIP, HIP_DESCENDS], sequence: [], suitability: 'suitable', stage: 3, limits: SQUAT_LIMITS },
+  back_squat: { id: 'back_squat', laterality: 'bilateral', requires: [KNEE_AND_HIP, HIP_DESCENDS, HIP_FOLLOWS_KNEE], sequence: [], suitability: 'suitable', stage: 3, oblique: { assessable: false, why: 'Schräg zählt die eigene Übung, unterscheidet aber schlechter: im Prüfstand R12.3 (45° und 135°, fünf Körperbauten) zählte die Regel Kreuzheben 43 von 40 (seitlich 0), Hip Thrust 36 von 80 (seitlich 0) und Glute Bridge 35 von 80 (seitlich 7). Der Bildwinkel von Knie und Hüfte ist schräg verzerrt.' }, limits: SQUAT_LIMITS },
+  front_squat: { id: 'front_squat', laterality: 'bilateral', requires: [KNEE_AND_HIP, HIP_DESCENDS, HIP_FOLLOWS_KNEE], sequence: [], suitability: 'suitable', stage: 3, oblique: { assessable: false, why: 'Wie Kniebeuge: schräg Kreuzheben, Hip Thrust und Glute Bridge mitgezählt (Prüfstand R12.3).' }, limits: SQUAT_LIMITS },
   thruster: {
     id: 'thruster',
     laterality: 'bilateral',
-    requires: [KNEE_AND_HIP, HIP_DESCENDS],
+    requires: [KNEE_AND_HIP, HIP_DESCENDS, HIP_FOLLOWS_KNEE],
     sequence: [],
     suitability: 'limited',
     stage: 3,
+    oblique: { assessable: false, why: 'Wie Kniebeuge: schräg Kreuzheben, Hip Thrust und Glute Bridge mitgezählt (Prüfstand R12.3).' },
     limits: [...SQUAT_LIMITS, 'Das Drücken über Kopf ist Merkmal (Messwert), keine Pflicht: der Bestandsprüffall verlangt, dass ein Thruster ohne Drücken zählt und das Merkmal «nein» zeigt.'],
   },
   squat_jump: {
     id: 'squat_jump',
     laterality: 'bilateral',
-    requires: [KNEE_AND_HIP, HIP_DESCENDS],
+    requires: [KNEE_AND_HIP, HIP_DESCENDS, HIP_FOLLOWS_KNEE],
     sequence: [],
     suitability: 'limited',
     stage: 3,
+    oblique: { assessable: false, why: 'Wie Kniebeuge: schräg Kreuzheben, Hip Thrust und Glute Bridge mitgezählt (Prüfstand R12.3).' },
     limits: [
       'Die Flugphase folgt nach der Zählung und ist Merkmal, keine Pflicht: eine Kniebeuge ohne Absprung zählt als Wiederholung mit «Füße vom Boden: nein» (Bestandsprüffall). Kniebeugen und Strecksprünge sind deshalb nicht unterscheidbar, solange nicht abgesprungen wird.',
       'Das Abfangen nach der Landung beugt das Knie wie das Ausholen. Bis R12.2 zählte es als zweite Wiederholung je Sprung; jetzt zählt ein Zyklus nach einer Flugphase nur, wenn wieder eine folgt (`landing`).',
@@ -151,6 +202,7 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
     requires: [
       KNEE_AND_HIP,
       HIP_DESCENDS,
+      HIP_FOLLOWS_KNEE,
       {
         id: 'feetStayDown',
         signal: 'lowFootLevel',
@@ -164,6 +216,7 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
     sequence: [],
     suitability: 'limited',
     stage: 3,
+    oblique: { assessable: false, why: 'Schräg zählte die Regel im Prüfstand R12.3 nur 4 von 40 Ausfallschritten (45°), dazu wie die Kniebeuge fremde Übungen.' },
     limits: ['Ausfallschritt und Kniebeuge sind nicht unterscheidbar (Schrittstellung wird nicht verlangt: in der Seitenansicht vertauscht die Erkennung linkes und rechtes Bein häufig).', 'Gezählt wird die sichtbare Seite; beim Seitenwechsel im Satz ändert sich die gemessene Seite.'],
   },
   deadlift: {
@@ -192,6 +245,7 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
     sequence: [],
     suitability: 'suitable',
     stage: 3,
+    oblique: { assessable: false, why: 'Schräg (45°) im Prüfstand R12.3 32 von 40 Wiederholungen (8 als «Beugung aus der Hüfte» verworfen), dazu Step-up 19 von 40 (seitlich 1).' },
     limits: ['Rumänisches Kreuzheben bis unter das Knie erfüllt beide Merkmale und zählt als Kreuzheben (Ablegen der Hantel wird nicht erkannt).', 'Seitlich verdeckt die Hantelscheibe Hand und Knie der nahen Seite; gemessen wird dann die ferne Seite.'],
   },
   hip_hinge: {
@@ -211,6 +265,7 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
     sequence: [],
     suitability: 'limited',
     stage: 3,
+    oblique: { assessable: true, why: 'Im Prüfstand R12.3 schräg (45° und 135°) 80 von 80 gezählt; fremde Übungen wie seitlich (Kettlebell Swing und Clean & Press sind bekannte Grenzen).' },
     limits: ['Kettlebell-Schwung erfüllt das Merkmal und zählt hier mit (die Armhaltung wird nicht verlangt, weil Good Morning die Hände an den Schultern hat).'],
   },
   kettlebell_swing: {
@@ -229,16 +284,17 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
       {
         id: 'handsForward',
         signal: 'wristHeight',
-        take: 'start',
+        take: 'afterMax',
         op: 'atLeast',
         value: -0.65,
         basis: 'parameter',
-        why: 'Oben fliegt die Glocke nach vorn etwa bis Brusthöhe (synthetisch 0,44 Rumpflängen unter der Schulter); beim Rumänischen Kreuzheben hängen die Hände an der Hüfte (um 1 Rumpflänge darunter). −0,65 liegt dazwischen.',
+        why: 'Nach dem Strecken der Hüfte schwebt die Glocke nach vorn etwa bis Brusthöhe (synthetisch 0,44 Rumpflängen unter der Schulter); beim Rumänischen Kreuzheben hängen die Hände an der Hüfte (um 1 Rumpflänge darunter). −0,65 liegt dazwischen. Seit R12.2b NACH der Zählung gemessen (bis 1 s, `AFTER_WINDOW_S`): bis dahin in der Ausgangsstellung, dann fehlte jede Wiederholung, die aus dem Hang beginnt — die erste jedes Satzes und jeder Dead-Stop-Swing (Befund R12.3, validierung.md §8.2 Nr. 1).',
       },
     ],
     sequence: [],
     suitability: 'suitable',
     stage: 3,
+    oblique: { assessable: true, why: 'Im Prüfstand R12.3 schräg 77 von 80 gezählt, keine fremde Übung.' },
     limits: ['Good Morning (Hände an den Schultern) erfüllt beide Merkmale.'],
   },
   hip_thrust: {
@@ -259,6 +315,7 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
     sequence: [],
     suitability: 'suitable',
     stage: 3,
+    oblique: { assessable: false, why: 'Schräg zählte die Regel im Prüfstand R12.3 die Glute Bridge 40 von 40 (seitlich 0): der Abstand der Schultern über den Knöcheln ist schräg nicht trennscharf.' },
     limits: ['Die Bankhöhe muss im Bild deutlich über den Füßen liegen; eine Kamera auf Bankhöhe verkleinert den Abstand.'],
   },
   push_up: {
@@ -280,6 +337,7 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
     sequence: [],
     suitability: 'suitable',
     stage: 3,
+    oblique: { assessable: false, why: 'Schräg von hinten (135°) zählte die Regel im Prüfstand R12.3 keinen Liegestütz (0 von 40).' },
     limits: ['Liegestütz auf den Knien wird nicht gezählt (Beine gebeugt).', 'Lage der Hände unter den Schultern wird nicht verlangt (der synthetische Bestandsablauf zeigt sie darüber).'],
   },
   dip: {
@@ -296,10 +354,22 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
         basis: 'parameter',
         why: 'Im Umkehrpunkt steht der Oberarm nach hinten vom Rumpf ab (synthetisch 50°); beim Curl bleibt er am Rumpf (synthetisch 15°).',
       },
+      HANDS_BELOW_HEAD,
+      UPPER_ARM_IN_PLANE_DIP,
+      {
+        id: 'armAtSide',
+        signal: 'shoulder',
+        take: 'start',
+        op: 'atMost',
+        value: 40,
+        basis: 'parameter',
+        why: 'Oben im Stütz liegt der Oberarm am Rumpf (synthetisch um 10°). Beim Kabelrudern ist er in der Ausgangsstellung nach vorn gestreckt (über 60°) — R12.2b: das zählte die Dip-Regel im Prüfstand R12.3 seitlich bei jeder Wiederholung. 40° wie beim Curl.',
+      },
     ],
     sequence: [],
     suitability: 'suitable',
     stage: 3,
+    oblique: { assessable: false, why: 'Schräg von hinten (135°) im Prüfstand R12.3 2 von 40 Dips; schräg (45°) zählte sie vorgebeugtes Rudern 40 von 40 und Medizinball-Brustwürfe.' },
     limits: ['Bankdips (Hände hinter dem Körper auf einer Bank) erfüllen die Merkmale je nach Rumpfneigung.'],
   },
   pull_up: {
@@ -328,6 +398,7 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
     sequence: [],
     suitability: 'suitable',
     stage: 3,
+    oblique: { assessable: true, why: 'Hände und Körper bewegen sich senkrecht, das ist von vorn wie schräg gleich: im Prüfstand R12.3 schräg 76 von 80 gezählt, fremde Übungen seltener als frontal.' },
     limits: ['Von hinten gefilmt gilt dieselbe Ansicht wie von vorn.'],
   },
   lat_pulldown: {
@@ -337,16 +408,27 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
       {
         id: 'handsOverhead',
         signal: 'wristOverNose',
-        take: 'start',
+        take: 'preTurnMax',
         op: 'atLeast',
         value: 0.2,
         basis: 'definition',
-        why: 'Definition: die Hände greifen die Stange über dem Kopf (Handmitte über der Nase; synthetisch 0,76).',
+        why: 'Definition: die Hände greifen die Stange über dem Kopf (Handmitte über der Nase; synthetisch 0,76), vor dem Zug. R12.2b: größter Wert bis zum Umkehrpunkt statt Ausgangsstellung — im Prüfstand R12.3 begann der Zyklus schon mit den gestreckt hängenden Armen vor dem Griff zur Stange (der Ellbogen ist dort gestreckter als an der Stange), und der erste Zug wurde an «Hände unten» gemessen.',
       },
+      {
+        id: 'handsOverhead',
+        signal: 'wristOverNose',
+        take: 'end',
+        op: 'atLeast',
+        value: 0.2,
+        basis: 'definition',
+        why: 'Wie oben, bei der Zählung (Rückweg der Stange nach oben, synthetisch 0,71). R12.2b (Befund R12.3): am Satzende zählte das Absenken der Arme nach dem Loslassen der Stange als weitere Wiederholung — dabei kommen die Hände nicht wieder über den Kopf.',
+      },
+      TRUNK_UPRIGHT(55, 'Latzug im Sitz: Rumpf aufrecht bis leicht zurückgelehnt (synthetisch 80–90°). Bankdrücken im Liegen (Rumpf waagerecht) nicht — R12.2b, Befund R12.3 §8.2 Nr. 4: es zählte bis dahin zu 100 %.'),
     ],
     sequence: [],
     suitability: 'limited',
     stage: 3,
+    oblique: { assessable: true, why: 'Wie Klimmzug: senkrechter Weg, im Prüfstand R12.3 schräg 78 von 80 gezählt, fremde Übungen wie frontal.' },
     limits: ['Ein Klimmzug zählt hier mit: dass der Körper sitzen bleibt, wird nicht verlangt (der synthetische Bestandsablauf hebt den Körper).'],
   },
   bent_over_row: {
@@ -356,6 +438,7 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
     sequence: [],
     suitability: 'suitable',
     stage: 3,
+    oblique: { assessable: false, why: 'Schräg (45°) zählte die Regel im Prüfstand R12.3 kein vorgebeugtes Rudern (0 von 40, Rumpf im Bild steiler).' },
     limits: ['Ein Curl mit vorgeneigtem Oberkörper erfüllt die Merkmale.'],
   },
   seated_cable_row: {
@@ -373,6 +456,7 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
         why: 'Beim Rudern zieht die Hand etwa waagerecht zum Rumpf (synthetisch Höhenunterschied unter 0,3 Rumpflängen); beim Curl steigt sie von der Hüfte zur Schulter (synthetisch 0,83). 0,45 lässt eine leicht ansteigende Zugrichtung zu.',
       },
       TRUNK_UPRIGHT(50, 'Sitzend, Oberkörper aufrecht bis leicht zurückgelehnt (synthetisch um 75°); vorgebeugtes Rudern (unter 55°) gehört zur eigenen Regel.'),
+      UPPER_ARM_IN_PLANE_ROW,
       {
         id: 'seated',
         signal: 'hip',
@@ -386,6 +470,7 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
     sequence: [],
     suitability: 'suitable',
     stage: 3,
+    oblique: { assessable: false, why: 'Schräg (45°) im Prüfstand R12.3 18 von 40 Wiederholungen; Butterfly 80 von 40 mitgezählt.' },
     limits: ['Nur seitlich: von vorn zeigen die Arme zur Kamera und der Ellbogenwinkel ist verkürzt.'],
   },
   shoulder_press: {
@@ -407,6 +492,7 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
     sequence: [],
     suitability: 'suitable',
     stage: 3,
+    oblique: { assessable: false, why: 'Schräg (45°) zählte die Regel im Prüfstand R12.3 5 von 40 Wiederholungen (frontal 32).' },
     limits: ['Schulterdrücken, Push Press und Split Jerk sind nicht unterscheidbar (Beinarbeit wird nicht ausgewertet).'],
   },
   bench_press: {
@@ -437,6 +523,7 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
     sequence: [],
     suitability: 'suitable',
     stage: 3,
+    oblique: { assessable: true, why: 'Im Prüfstand R12.3 schräg 80 von 80 gezählt, keine fremde Übung.' },
     limits: ['Schrägbankdrücken über 35° Rumpfneigung wird nicht gezählt.'],
   },
   biceps_curl: {
@@ -466,10 +553,11 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
     sequence: [],
     suitability: 'suitable',
     stage: 3,
+    oblique: { assessable: false, why: 'Zählt schräg die eigene Übung, aber im Prüfstand R12.3 von hinten schräg auch Dips 38 von 40 (seitlich 0).' },
     limits: ['Hammercurls und Kurzhantelcurls sind gleich (Handdrehung ist nicht sichtbar).'],
   },
-  sit_up: { id: 'sit_up', laterality: 'bilateral', requires: [LYING_START, KNEES_BENT(130, 'Füße aufgestellt: Knie gebeugt (synthetisch 80°).')], sequence: [], suitability: 'suitable', stage: 3, limits: ['Sit-up und Crunch unterscheiden sich nur im Umfang des Aufrichtens.'] },
-  crunch: { id: 'crunch', laterality: 'bilateral', requires: [LYING_START, KNEES_BENT(130, 'Füße aufgestellt: Knie gebeugt (synthetisch 101°).')], sequence: [], suitability: 'suitable', stage: 3, limits: ['Ein Sit-up enthält den Weg eines Crunchs und zählt hier mit.'] },
+  sit_up: { id: 'sit_up', laterality: 'bilateral', requires: [LYING_START, KNEES_BENT(130, 'Füße aufgestellt: Knie gebeugt (synthetisch 80°).')], sequence: [], suitability: 'suitable', stage: 3, oblique: { assessable: false, why: 'Schräg von hinten zählte die Regel im Prüfstand R12.3 Crunches 40 von 40 (seitlich 1): der Umfang des Aufrichtens ist schräg verkürzt.' }, limits: ['Sit-up und Crunch unterscheiden sich nur im Umfang des Aufrichtens.'] },
+  crunch: { id: 'crunch', laterality: 'bilateral', requires: [LYING_START, KNEES_BENT(130, 'Füße aufgestellt: Knie gebeugt (synthetisch 101°).')], sequence: [], suitability: 'suitable', stage: 3, oblique: { assessable: true, why: 'Im Prüfstand R12.3 schräg 80 von 80 gezählt; fremde Übungen wie seitlich (Sit-up ist bekannte Grenze).' }, limits: ['Ein Sit-up enthält den Weg eines Crunchs und zählt hier mit.'] },
   jumping_jack: {
     id: 'jumping_jack',
     laterality: 'bilateral',
@@ -498,6 +586,7 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
     sequence: [],
     suitability: 'limited',
     stage: 3,
+    oblique: { assessable: true, why: 'Hände über dem Kopf und Arme gestreckt sind schräg so sichtbar wie von vorn: im Prüfstand R12.3 schräg 80 von 80, keine fremde Übung.' },
     limits: ['Seitheben der gestreckten Arme bis über den Kopf ohne Sprung zählt mit: gespreizte Beine werden nicht verlangt (der synthetische Bestandsablauf bewegt nur die Arme).', 'Seitheben nur bis Schulterhöhe zählt nicht (Hände nicht über dem Kopf).'],
   },
   butterfly: {
@@ -526,6 +615,7 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
     sequence: [],
     suitability: 'limited',
     stage: 3,
+    oblique: { assessable: true, why: 'Der Handabstand wird gegen die Schulterbreite gemessen; beide verkürzen sich schräg gleich. Im Prüfstand R12.3 schräg 80 von 80, keine fremde Übung.' },
     limits: [
       'Nur von vorn: gezählt wird der Abstand der Hände quer im Bild; seitlich ist er nicht sichtbar.',
       'Kein Merkmal «Arme fast gestreckt»: zeigt der Oberarm zur Kamera, ist der Ellbogenwinkel im Bild verkürzt und nicht messbar.',
@@ -569,6 +659,7 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
     ],
     suitability: 'limited',
     stage: 3,
+    oblique: { assessable: false, why: 'Schräg von hinten (135°) im Prüfstand R12.3 15 von 40 (Hände in der Ausgangsstellung nicht unter Kniehöhe erkannt).' },
     limits: [
       'Zählt nur den vollständigen Ablauf Zug → Umsetzen → Stoß; Fehlversuche und Teilbewegungen zählen nicht.',
       'Reißen (ohne Halt auf den Schultern) zählt nicht.',
@@ -598,6 +689,15 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
         basis: 'parameter',
         why: 'Oben ist der Arm gestreckt (synthetisch 175°).',
       },
+      {
+        id: 'otherHandLow',
+        signal: 'wristHeightMin',
+        take: 'turn',
+        op: 'atMost',
+        value: 0.3,
+        basis: 'definition',
+        why: 'Definition «einarmig»: wenn die Arbeitshand oben ist, bleibt die andere unter Kopfhöhe (Scheitel etwa 0,5 Rumpflängen über der Schulterlinie) — hängend, an der Hüfte oder zur Seite gestreckt (um 0). Beim Umsetzen und Stoßen sind beide Hände oben (synthetisch 1,0–1,25). R12.2b, Befund R12.3 §8.2 Nr. 5: das zählte bis dahin zu 100 %. Ist die andere Hand nicht erkannt, ist der Zyklus nicht bewertbar.',
+      },
     ],
     sequence: [
       { id: 'low', when: [{ signal: 'wristHeightMax', op: 'atMost', value: -0.6 }], holdS: 0, why: 'Glocke unten: Hand unter Brusthöhe (Schwung zwischen den Beinen oder hängend).' },
@@ -611,9 +711,10 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
     ],
     suitability: 'limited',
     stage: 3,
+    oblique: { assessable: true, why: 'Im Prüfstand R12.3 schräg 77 von 80 gezählt, keine fremde Übung.' },
     limits: [
       'Je Wiederholung ein vollständiger Ablauf unten → Schulter → über Kopf → zurück nach unten; mehrfaches Drücken aus der Ablage zählt als eine Wiederholung.',
-      'Gemessen wird die höhere Hand; mit zwei Glocken zählt der Ablauf einmal.',
+      'Gemessen wird die höhere Hand; die andere muss dabei unten bleiben. Clean & Press mit zwei Glocken zählt deshalb nicht (wie Umsetzen und Stoßen).',
       'Kettlebell-Reißen ohne Halt auf der Schulter zählt nicht.',
     ],
   },

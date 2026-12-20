@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, Loader2, SwitchCamera, X } from 'lucide-react'
 import { cameraVelocityLoss, counterSummary, criteriaForSession, estimateView, featureTally, finishCounter, missingPoints, startCounter, startReps, stepCounter, viewMatches, type CounterState, type Landmark, type RepState } from '@/domain/repCounter'
-import { fromCounterSummary, poseModelId, toPastSets, type MotionSetSummaryV1 } from '@/domain/motionRecord'
+import { comparableView, fromCounterSummary, poseModelId, toPastSets, type MotionSetSummaryV1 } from '@/domain/motionRecord'
 import { newId } from '@/lib/store/localStore'
 import { isDegreeMeasure, type BodyPoint, type CameraExercise } from '@/data/cameraExercises'
 import { planMode } from '@/domain/planMode'
@@ -507,7 +507,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
       motion = null
     }
     // Verlauf nur, wenn frühere Sätze übergeben wurden; Ansicht und Zeitpunkt aus den Bewegungsdaten dieses Satzes.
-    const view = motion?.qual?.view === 'side' || motion?.qual?.view === 'front' ? motion.qual.view : undefined
+    const view = comparableView(motion?.qual?.view)
     const past = pastMotion && motion?.model ? toPastSets(pastMotion, rule.id, { model: motion.model }) : null
     const history = past ? { past, date: motion?.at ?? new Date().toISOString(), unit: isDegreeMeasure(rule.count) ? ('deg' as const) : ('percent' as const), ...(view ? { view } : {}) } : undefined
     const s = stage === 'counting' ? setSummaryFor(done, cameraVelocityLoss(done), mode, criteria, history, feats.length ? { repFeatures: feats, observations, families: FEATURE_FAMILIES } : undefined) : null

@@ -182,6 +182,11 @@ export interface Camera {
   distance: number
   /** Höhe der Kamera über dem Boden (m); Punkte näher an der Kamera erscheinen von ihr weg vergrößert. */
   height?: number
+  /**
+   * Tiefe je Punkt mitgeben (z wie bei der Pose-Erkennung: kleiner = näher,
+   * im Maßstab von x; R12.2b). Standard: ja; `false` prüft die Ansicht ohne Tiefe.
+   */
+  depth?: boolean
 }
 
 const INDEX: Record<keyof Joints, number> = { nose: 0, shoulder0: 11, shoulder1: 12, elbow0: 13, elbow1: 14, wrist0: 15, wrist1: 16, hip0: 23, hip1: 24, knee0: 25, knee1: 26, ankle0: 27, ankle1: 28 }
@@ -223,10 +228,11 @@ export function filmed(m: Movement, b: Proportions, cam: Camera): (u: number) =>
     const mid = proj(v3(0, 0, 0)).D
     const lm: Landmark[] = []
     const nose = proj(j.nose)
-    for (let i = 0; i < 33; i++) lm.push({ x: 0.5 + ((nose.X - cx) * scale) / cam.aspect, y: 0.5 + (nose.Y - cy) * scale, visibility: 0.97 })
+    const z = (D: number) => (cam.depth === false ? {} : { z: (-(D - mid) * scale) / cam.aspect })
+    for (let i = 0; i < 33; i++) lm.push({ x: 0.5 + ((nose.X - cx) * scale) / cam.aspect, y: 0.5 + (nose.Y - cy) * scale, ...z(nose.D), visibility: 0.97 })
     for (const k of Object.keys(INDEX) as (keyof Joints)[]) {
       const p = proj(j[k])
-      lm[INDEX[k]] = { x: 0.5 + ((p.X - cx) * scale) / cam.aspect, y: 0.5 + (p.Y - cy) * scale, visibility: k === 'nose' ? 0.97 : far(p.D, mid) }
+      lm[INDEX[k]] = { x: 0.5 + ((p.X - cx) * scale) / cam.aspect, y: 0.5 + (p.Y - cy) * scale, ...z(p.D), visibility: k === 'nose' ? 0.97 : far(p.D, mid) }
     }
     return lm
   }
@@ -260,10 +266,12 @@ export interface Take {
 /** Bildfolge: Ruhe, n Wiederholungen (erster Weg, Halt, Rückweg, Pause), Ruhe. */
 export function takeFrames(gen: (u: number) => Landmark[], n: number, take: Take): { t: number; lm: Landmark[] | null }[] {
   const r = rng(take.seed)
+  const rz = rng(take.seed + 7919)
   const out: { t: number; lm: Landmark[] | null }[] = []
   let t = 0
   const push = (u: number, rep: number) => {
-    let lm: Landmark[] | null = gen(u).map((p) => ({ ...p, x: p.x + r() * take.noise, y: p.y + r() * take.noise }))
+    // Tiefe rauscht stärker als die Bildlage (eigener Zufall, damit x und y wie bisher rauschen).
+    let lm: Landmark[] | null = gen(u).map((p) => ({ ...p, x: p.x + r() * take.noise, y: p.y + r() * take.noise, ...(p.z == null ? {} : { z: p.z + rz() * 3 * take.noise }) }))
     if (take.edit) lm = take.edit(t, lm, rep, u)
     out.push({ t, lm })
     t += (1 / take.fps) * (1 + 2 * (take.jitter ?? 0) * r())

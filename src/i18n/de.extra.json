@@ -5858,7 +5858,8 @@
       "lowVisibility": "Erkennung unsicher",
       "fewFrames": "zu wenige Bilder",
       "sequence": "Ablauf unvollständig",
-      "landing": "Landung nach dem Sprung"
+      "landing": "Landung nach dem Sprung",
+      "oblique": "Kamera steht schräg – genau seitlich bzw. von vorn aufstellen"
     },
     "req": {
       "trunkUpright": "Oberkörper aufrecht",
@@ -5886,7 +5887,11 @@
       "legsStraight": "Beine gestreckt",
       "kneesBent": "Knie gebeugt",
       "seated": "Sitzposition",
-      "shouldersElevated": "Schultern erhöht"
+      "shouldersElevated": "Schultern erhöht",
+      "hipFollowsKnee": "Hüfte sinkt mit dem Knie",
+      "otherHandLow": "andere Hand bleibt unten",
+      "handsBelowHead": "Hände unter Kopfhöhe",
+      "upperArmInPlane": "Oberarm nicht zur Kamera"
     }
   },
   "motionTrend": {

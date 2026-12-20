@@ -5858,7 +5858,8 @@
       "lowVisibility": "detection uncertain",
       "fewFrames": "too few frames",
       "sequence": "sequence incomplete",
-      "landing": "landing after the jump"
+      "landing": "landing after the jump",
+      "oblique": "camera at an angle – place it exactly side-on or facing you"
     },
     "req": {
       "trunkUpright": "upper body upright",
@@ -5886,7 +5887,11 @@
       "legsStraight": "legs straight",
       "kneesBent": "knees bent",
       "seated": "seated position",
-      "shouldersElevated": "shoulders raised"
+      "shouldersElevated": "shoulders raised",
+      "hipFollowsKnee": "hips lower with the knees",
+      "otherHandLow": "other hand stays down",
+      "handsBelowHead": "hands below head height",
+      "upperArmInPlane": "upper arm not towards the camera"
     }
   },
   "motionTrend": {

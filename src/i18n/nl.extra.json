@@ -5858,7 +5858,8 @@
       "lowVisibility": "herkenning onzeker",
       "fewFrames": "te weinig beelden",
       "sequence": "verloop onvolledig",
-      "landing": "landing na de sprong"
+      "landing": "landing na de sprong",
+      "oblique": "camera staat schuin – precies van opzij of van voren opstellen"
     },
     "req": {
       "trunkUpright": "bovenlichaam rechtop",
@@ -5886,7 +5887,11 @@
       "legsStraight": "benen gestrekt",
       "kneesBent": "knieën gebogen",
       "seated": "zithouding",
-      "shouldersElevated": "schouders verhoogd"
+      "shouldersElevated": "schouders verhoogd",
+      "hipFollowsKnee": "heup zakt mee met de knie",
+      "otherHandLow": "andere hand blijft laag",
+      "handsBelowHead": "handen onder hoofdhoogte",
+      "upperArmInPlane": "bovenarm niet naar de camera"
     }
   },
   "motionTrend": {

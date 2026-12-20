@@ -24,6 +24,7 @@ import {
   POSE_MODEL_IDS,
   poseModelId,
   toPastSets,
+  comparableView,
   MOTION_DETAILED_SETS,
   MOTION_FEATURE_MAX,
   MOTION_REP_DETAIL_MAX,
@@ -513,6 +514,28 @@ test.describe('Bewegungsdaten: frühere Sätze für das Feedback (R12.8)', () =>
     expect(cmp.sets).toBe(4)
     for (const line of cmp.lines) expect(['higher', 'lower', 'within_noise']).toContain(line.verdict)
     expect(cmp.lines.find((l) => l.metric === 'rom')!.verdict).toBe('within_noise')
+  })
+  test('schräge Aufstellung (R12.2b): Ansicht wird gespeichert, verglichen wird nur mit gleicher Ansicht', () => {
+    const at = (k: number) => `2026-11-${String(10 + k).padStart(2, '0')}T10:00:00.000Z`
+    const schraeg = repsWith(120, 4).map((r) => ({ ...r, assessment: { ...r.assessment!, quality: { ...r.assessment!.quality, view: 'oblique' as const } } }))
+    const obl = summaryWith('obl', at(1), schraeg)
+    expect(obl.qual?.view).toBe('oblique')
+    expect(obl.reps.every((r) => r.q?.view === 'oblique')).toBe(true)
+    // Schema 49 nimmt «schräg» an: nichts abgewiesen, Ansicht bleibt erhalten.
+    const parsed = parseWorkouts([mkWorkout('w-obl', '2026-11-11', [{ motion: obl }])])
+    expect(parsed.report.rejected).toEqual([])
+    expect(parsed.data!.athletes[0].workouts[0].exercises[0].sets[0].motion?.qual?.view).toBe('oblique')
+    // Für den Vergleich: schräg bleibt schräg, «unklar» ergibt keine Ansicht.
+    expect(toPastSets([obl], 'back_squat')[0].view).toBe('oblique')
+    expect(comparableView('oblique')).toBe('oblique')
+    expect(comparableView('unclear')).toBeUndefined()
+    expect(comparableView(null)).toBeUndefined()
+    // Ein seitlicher Satz wird nicht mit einem schrägen verglichen (andere Winkel im Bild).
+    const seitlich = summaryWith('side', at(2), repsWith(120, 4))
+    const past = toPastSets([obl, seitlich], 'back_squat')
+    const cur = repsWith(120, 4)
+    expect(compareWithHistory({ ruleId: 'back_squat', unit: 'deg', view: 'side', date: at(5), reps: cur }, past).sets).toBe(1)
+    expect(compareWithHistory({ ruleId: 'back_squat', unit: 'deg', view: 'oblique', date: at(5), reps: cur }, past).sets).toBe(1)
   })
 })
 

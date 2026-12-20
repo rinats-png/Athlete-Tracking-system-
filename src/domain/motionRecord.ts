@@ -24,6 +24,7 @@ import { judgeChange, typicalErrorOfSeries } from '@/domain/change'
 import { MIN_OBSERVATION_QUALITY } from '@/domain/feedback/quality'
 import type { PastSet } from '@/domain/feedback/history'
 import type { CameraVelocityLoss, CounterSummary, Rep } from '@/domain/repCounter'
+import type { FrameView } from '@/domain/motionModels/signals'
 import type { BiomechView, CalibrationRecordV1, RepFeatures } from '@/domain/biomech/types'
 import type { BarPathResult } from '@/domain/barPath'
 import type { GaitProfile } from '@/domain/gaitProfile'
@@ -259,7 +260,7 @@ export function fromCounterSummary(summary: CounterSummary, extras: MotionExtras
   let qual: MotionSetSummaryV1['qual'] = null
   if (assessed.length > 0) {
     const vis = assessed.map((a) => a.quality.visibility).filter(fin)
-    const views = new Map<'side' | 'front' | 'unclear', number>()
+    const views = new Map<FrameView, number>()
     for (const a of assessed) views.set(a.quality.view, (views.get(a.quality.view) ?? 0) + 1)
     const view = [...views.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null
     qual = {
@@ -640,6 +641,12 @@ export interface PastSetOptions {
 }
 
 /**
+ * Ansicht eines Satzes für den Vergleich mit früheren Sätzen: seitlich, von
+ * vorn oder schräg (R12.2b); «unklar» oder fehlend ergibt keine Ansicht.
+ */
+export const comparableView = (v: FrameView | null | undefined): BiomechView | undefined => (v === 'side' || v === 'front' || v === 'oblique' ? v : undefined)
+
+/**
  * Gespeicherte Kamerasätze → `PastSet[]` für `compareWithHistory`
  * (`domain/feedback/history.ts`): gleiche Regel, neueste zuerst, begrenzt.
  *
@@ -665,7 +672,7 @@ export function toPastSets(sets: readonly MotionSetSummaryV1[], ruleId: string, 
       .filter((r) => r.q != null && r.q.vis != null && r.q.vis >= MIN_OBSERVATION_QUALITY)
       .map((r) => ({ durationS: r.p1 != null && r.p2 != null ? r2(r.p1 + r.p2) : null, rom: fin(r.rom) ? r.rom : null, speed: r.v }))
     if (reps.length === 0) continue
-    const view = m.qual?.view === 'side' || m.qual?.view === 'front' ? m.qual.view : undefined
+    const view = comparableView(m.qual?.view)
     out.push({ date: m.at, ruleId: m.rule, unit: m.unit, ...(view ? { view } : {}), reps })
   }
   return out.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)).slice(0, limit)

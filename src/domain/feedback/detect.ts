@@ -18,7 +18,7 @@ import { ANGLES, anglePoints, type BodyPoint, type CameraExercise, type Techniqu
 import type { CameraVelocityLoss, Rep, SkippedCycle } from '@/domain/repCounter'
 import type { CycleAssessment } from '@/domain/motionModels/types'
 import { SIGNAL_POINTS } from '@/domain/motionModels/signals'
-import type { Observation } from '@/domain/biomech/types'
+import type { BiomechView, Observation } from '@/domain/biomech/types'
 import { readObservations, readRepFeatures, type ContractIssue } from './contract'
 import { compareWithHistory, type HistoryComparison, type PastSet } from './history'
 import { observeFeatures, observeRom, observeSides, observeTempo, repQuality, type ObservationFamily, type RepObservation, type SideObservation } from './observe'
@@ -45,7 +45,7 @@ export interface DetectInput {
   /** Familie je Merkmalskennung (Katalog von R12.6); ohne Eintrag kein Hinweis aus diesem Merkmal. */
   families?: Readonly<Record<string, ObservationFamily>>
   /** Optional: frühere Sätze derselben Regel (R12.9) und das Datum dieses Satzes. */
-  history?: { past: readonly PastSet[]; date: string; unit: 'deg' | 'percent'; view?: 'side' | 'front' }
+  history?: { past: readonly PastSet[]; date: string; unit: 'deg' | 'percent'; view?: BiomechView }
 }
 
 export interface Detection {
