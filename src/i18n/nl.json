@@ -1977,6 +1977,7 @@
     "title": "Protocol",
     "version": "Protocol v{{version}}",
     "unknown": "Protocol onbekend — gemeten vóór de invoering van protocol v1.0.",
+    "undocumented": "Voor deze test is nog geen protocol vastgelegd.",
     "method": "Meetmethode",
     "tester": "Testleider",
     "testerPlaceholder": "Naam van de persoon die heeft gemeten",

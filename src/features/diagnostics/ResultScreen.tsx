@@ -28,6 +28,7 @@ import { preparePhoto, type PhotoError } from '@/lib/photo'
 import { EditResultPanel } from './EditResultPanel'
 import type { ReferenceComparison } from '@/data/references'
 import { pick } from '@/i18n/pick'
+import { protocolSpecFor } from '@/data/protocolV1'
 
 /**
  * Die Ergebnisanalyse (Konzept §15–§18).
@@ -129,7 +130,7 @@ export function ResultScreen() {
               </dl>
             )}
             {result.notes && <p className="mt-3 text-[12px] text-ink-secondary">{t('result.note')}: {result.notes}</p>}
-            <ProtocolLine protocol={result.protocol} />
+            <ProtocolLine protocol={result.protocol} documented={protocolSpecFor(result.testSlug) != null} />
             <ContextLine context={result.context} />
           </div>
           <ChangeBlock change={change} missing={missingForError(data.results, result.testSlug, result.context?.equipment ?? null)} />
@@ -494,14 +495,16 @@ function ContextLine({ context }: { context: StoredResult['context'] | undefined
 
 /**
  * Unter welchem Protokoll gemessen wurde. «Protokoll unbekannt» ist keine
- * Abwertung, nur die ehrliche Angabe für Ergebnisse von vor v1.0.
+ * Abwertung, nur die ehrliche Angabe für Ergebnisse von vor v1.0. Hat der
+ * Test gar kein dokumentiertes Protokoll, sagt die Zeile genau das — sonst
+ * behauptete sie bei einer heutigen Messung «gemessen vor Einführung» (R11.0, M15).
  */
-function ProtocolLine({ protocol }: { protocol: StoredResult['protocol'] | undefined }) {
+function ProtocolLine({ protocol, documented }: { protocol: StoredResult['protocol'] | undefined; documented: boolean }) {
   const { t } = useTranslation()
   if (!protocol?.version) {
     return (
       <div className="mt-3 space-y-1 text-[12px] text-ink-muted" data-testid="result-protocol">
-        <p>{t('protocol.unknown')}</p>
+        <p>{t(documented ? 'protocol.unknown' : 'protocol.undocumented')}</p>
         {(protocol?.invalidAttempts.length ?? 0) > 0 && <p>{t('protocol.invalidCount', { count: protocol!.invalidAttempts.length })}</p>}
       </div>
     )

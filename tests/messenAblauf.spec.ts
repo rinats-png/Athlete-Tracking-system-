@@ -50,6 +50,9 @@ test.describe('Mehrere Versuche mit Wertung (M04)', () => {
     // Die Markierung geht auch ohne dokumentiertes Protokoll nicht verloren.
     expect(r.protocol.invalidAttempts).toEqual([{ index: 1, reason: 'line_missed' }])
     await expect(page.getByTestId('result-protocol')).toContainText('1 ungültiger Versuch, nicht gewertet')
+    // Heute gemessen, Test ohne dokumentiertes Protokoll: kein «gemessen vor Einführung».
+    await expect(page.getByTestId('result-protocol')).toContainText('Für diesen Test ist noch kein Protokoll dokumentiert.')
+    await expect(page.getByTestId('result-protocol')).not.toContainText('vor Einführung')
   })
 
   test('die Wertung lässt sich umstellen: Median und Schlechtester', async ({ page }) => {

@@ -39,7 +39,7 @@ Belege zu jedem Punkt: `funktionsmatrix.md` (Kennungen in Klammern) und die Pake
 | B11 | Trendwort und Leave-one-out beim Messfehler; Formvorhersage ohne Steigungsunsicherheit; Blockvergleich 1 % ohne Quelle | offen; ändert, wann die App «besser/schlechter» sagt | `sportwissenschaft.md` U1b, U2, K5, §8 E5 |
 | B12 | Kampfsport-Block: beide Maximalkraft-Einheiten an aufeinanderfolgenden Tagen (Abstandsregel nur für `hybrid`) | offen | `funktionsmatrix.md` T04 |
 | B13 | Sinclair-Koeffizienten 2025–2028 bei der IWF klären | offen | `sportwissenschaft.md` §8 E4 |
-| B14 | Text «Protokoll unbekannt — gemessen vor Einführung von Protokoll v1.0» auch bei heutigen Messungen ohne Protokolldoku: umformulieren (8 Sprachen) | offen | `funktionsmatrix.md` M15 |
+| B14 | ~~Text «Protokoll unbekannt …» bei heutigen Messungen~~ — behoben: Tests ohne dokumentiertes Protokoll zeigen «Für diesen Test ist noch kein Protokoll dokumentiert» (8 Sprachen) | erledigt | `funktionsmatrix.md` M15 |
 
 ## C. Echtgeräte und Messgeräte
 

@@ -1977,6 +1977,7 @@
     "title": "Protokoll",
     "version": "Protokoll v{{version}}",
     "unknown": "Protokoll unbekannt — gemessen vor Einführung von Protokoll v1.0.",
+    "undocumented": "Für diesen Test ist noch kein Protokoll dokumentiert.",
     "method": "Messmethode",
     "tester": "Testleiter",
     "testerPlaceholder": "Name der Person, die gemessen hat",

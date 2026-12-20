@@ -1977,6 +1977,7 @@
     "title": "Protokol",
     "version": "Protokol v{{version}}",
     "unknown": "Protokol ukendt — målt før protokol v1.0 blev indført.",
+    "undocumented": "Der er endnu ikke dokumenteret en protokol for denne test.",
     "method": "Målemetode",
     "tester": "Testleder",
     "testerPlaceholder": "Navn på personen, der målte",
