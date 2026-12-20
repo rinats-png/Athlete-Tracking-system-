@@ -516,12 +516,16 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
               const v = rows[focus.i]?.[focus.n]?.values[f] ?? null
               const step = STEP[f]
               return (
-                <div key={f} className="text-center">
+                <div key={f} className="@container text-center">
                   <p className="label-tag mb-1.5">{t(`setlog.f.${f}`)}</p>
-                  <div className="flex items-center justify-between rounded-xl bg-plane p-1.5">
-                    <button type="button" aria-label={t('workout.focus.less', { field: t(`setlog.f.${f}`) })} onClick={() => setValue(focus.i, focus.n, f, String(Math.max(LIMITS[f].min, (v ?? 0) - step)))} data-testid={`setlog-focus-minus-${f}`} className="grid size-11 shrink-0 place-items-center rounded-lg bg-line"><Minus size={18} aria-hidden /></button>
-                    <DecimalInput value={v} step={STEP[f]} min={LIMITS[f].min} max={LIMITS[f].max} onValue={(x) => setValue(focus.i, focus.n, f, x == null ? '' : String(x))} aria-label={`${focus.name} ${t('setlog.set')} ${focus.n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-focus-${f}`} className="readout w-full min-w-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent text-center font-display text-[40px] leading-none font-semibold outline-none" />
-                    <button type="button" aria-label={t('workout.focus.more', { field: t(`setlog.f.${f}`) })} onClick={() => setValue(focus.i, focus.n, f, String(Math.min(LIMITS[f].max, (v ?? 0) + step)))} data-testid={`setlog-focus-plus-${f}`} className="grid size-11 shrink-0 place-items-center rounded-lg bg-line"><Plus size={18} aria-hidden /></button>
+                  {/* R11.8: In schmalen Spalten (zwei Felder bei 320–390 px) blieben
+                      neben den beiden 44-px-Knöpfen ~21 px für die Zahl — «100» las
+                      sich als «1». Unter 14rem steht der Wert deshalb über den Knöpfen,
+                      und die Schrift folgt der Spaltenbreite (28–40 px), damit «102,5» passt. */}
+                  <div className="flex flex-wrap items-center justify-between gap-x-1 gap-y-1.5 rounded-xl bg-plane p-1.5 @max-[14rem]:p-1">
+                    <button type="button" aria-label={t('workout.focus.less', { field: t(`setlog.f.${f}`) })} onClick={() => setValue(focus.i, focus.n, f, String(Math.max(LIMITS[f].min, (v ?? 0) - step)))} data-testid={`setlog-focus-minus-${f}`} className="grid size-11 shrink-0 place-items-center rounded-lg bg-line @max-[14rem]:w-auto @max-[14rem]:flex-1"><Minus size={18} aria-hidden /></button>
+                    <DecimalInput value={v} step={STEP[f]} min={LIMITS[f].min} max={LIMITS[f].max} onValue={(x) => setValue(focus.i, focus.n, f, x == null ? '' : String(x))} aria-label={`${focus.name} ${t('setlog.set')} ${focus.n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-focus-${f}`} className="readout w-full min-w-0 flex-1 @max-[14rem]:order-first @max-[14rem]:basis-full [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent text-center font-display text-[clamp(28px,calc((100cqi_-_12px)/2.7),40px)] leading-none font-semibold outline-none" />
+                    <button type="button" aria-label={t('workout.focus.more', { field: t(`setlog.f.${f}`) })} onClick={() => setValue(focus.i, focus.n, f, String(Math.min(LIMITS[f].max, (v ?? 0) + step)))} data-testid={`setlog-focus-plus-${f}`} className="grid size-11 shrink-0 place-items-center rounded-lg bg-line @max-[14rem]:w-auto @max-[14rem]:flex-1"><Plus size={18} aria-hidden /></button>
                   </div>
                 </div>
               )

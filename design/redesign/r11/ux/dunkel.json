@@ -1,0 +1,231 @@
+{
+  "stufe": "dunkel",
+  "ansichten": 66,
+  "befunde": [
+    {
+      "route": "/diagnostik/neu",
+      "breite": 390,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/mehr",
+      "breite": 390,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "nav-sound",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/lauf",
+      "breite": 390,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/uhr",
+      "breite": 390,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "clock-voice",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/profil",
+      "breite": 390,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "settings-voice",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "settings-start-card",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/trainer/wochenbericht",
+      "breite": 390,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "report-checked",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/training",
+      "breite": 390,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "muscle-map-front-biceps",
+          "w": 76,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-front-deltoids",
+          "w": 70,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-front-trapezius",
+          "w": 33,
+          "h": 7
+        },
+        {
+          "n": "muscle-map-front-neck",
+          "w": 15,
+          "h": 16
+        },
+        {
+          "n": "muscle-map-back-neck",
+          "w": 25,
+          "h": 15
+        },
+        {
+          "n": "muscle-map-back-deltoids",
+          "w": 70,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-back-rhomboids",
+          "w": 27,
+          "h": 17
+        },
+        {
+          "n": "muscle-map-back-adductors",
+          "w": 18,
+          "h": 16
+        }
+      ]
+    },
+    {
+      "route": "/verlauf/erinnerungen",
+      "breite": 390,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 390,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/impressum",
+      "breite": 390,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://world.openfoodfacts.org",
+          "w": 181,
+          "h": 15
+        },
+        {
+          "n": "ODbL 1.0",
+          "w": 51,
+          "h": 15
+        }
+      ]
+    }
+  ]
+}

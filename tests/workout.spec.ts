@@ -158,6 +158,36 @@ test.describe('Bildschirme', () => {
     await expect(page.getByTestId('hub-go')).toBeVisible()
   })
 
+  // R11.8: Bei 320–390 px blieben neben − und + nur ~21 px für die Zahl; «100» las sich als «1».
+  for (const width of [320, 360, 390]) {
+    test(`R11.8 Satz-Fokus: «102,5» ist ganz lesbar, Knöpfe ≥ 44 px (${width} px)`, async ({ page }) => {
+      await openDemo(page)
+      await page.setViewportSize({ width, height: 780 })
+      await page.goto('/plan/frei/neu', { waitUntil: 'domcontentloaded' })
+      await page.getByTestId('free-search').fill('Kniebeuge')
+      await page.getByTestId('free-add-EX_STR_BAR_001_KNIEBEUGE').click()
+      await page.getByTestId('free-build-start').click()
+      await page.getByTestId('setlog-stage-close').click()
+      await page.getByTestId('setlog-focus-weightKg').fill('102,5')
+      await page.getByTestId('setlog-focus-reps').fill('10')
+      const m = await page.evaluate(() => {
+        const box = (id: string) => document.querySelector(`[data-testid="${id}"]`) as HTMLElement
+        const input = (id: string) => { const e = box(id) as HTMLInputElement; return { clipped: e.scrollWidth > e.clientWidth + 1, w: e.clientWidth } }
+        const size = (id: string) => { const b = box(id).getBoundingClientRect(); return Math.min(b.width, b.height) }
+        return {
+          kg: input('setlog-focus-weightKg'),
+          reps: input('setlog-focus-reps'),
+          buttons: ['minus-weightKg', 'plus-weightKg', 'minus-reps', 'plus-reps'].map((k) => size(`setlog-focus-${k}`)),
+          page: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        }
+      })
+      expect(m.kg.clipped, `kg-Feld ${m.kg.w} px schneidet «102,5» ab`).toBe(false)
+      expect(m.reps.clipped).toBe(false)
+      for (const b of m.buttons) expect(b).toBeGreaterThanOrEqual(44)
+      expect(m.page).toBeLessThanOrEqual(1)
+    })
+  }
+
   test('R10.4 «Als Nächstes»: Satz und Last brechen nie in der Mitte (360 px)', async ({ page }) => {
     await openDemo(page)
     await page.setViewportSize({ width: 360, height: 780 })

@@ -57,8 +57,17 @@ test(`UX-Abtastung ${STUFE}`, async ({ page }) => {
             .slice(0, 5).map(name)
           const klein = [...document.querySelectorAll('button, a[href], input:not([type=hidden]), select, [role=button], [role=tab], [role=switch]')]
             .filter(sichtbar)
+            // WCAG 2.5.8, Ausnahmen: Links im Fliesstext („inline“), Bedienelemente mit
+            // gleichwertiger Alternative (Muskelkarte ↔ Balkenliste darüber).
             .filter((e) => !(e.tagName === 'A' && e.closest('p, li > span')) && !e.closest('[aria-hidden="true"]'))
-            .map((e) => { const b = e.getBoundingClientRect(); return { n: name(e), w: Math.round(b.width), h: Math.round(b.height) } })
+            .filter((e) => !(e.tagName === 'A' && e.parentElement && (e.parentElement.textContent ?? '').trim().length > (e.textContent ?? '').trim().length + 3))
+            .filter((e) => !e.closest('[data-testid="muscle-map"]'))
+            .map((e) => {
+              // Wirksame Fläche: ein Kästchen im <label> ist über das ganze Label bedienbar.
+              const label = e.tagName === 'INPUT' ? (e.closest('label') ?? (e.id ? document.querySelector(`label[for="${e.id}"]`) : null)) : null
+              const b = (label ?? e).getBoundingClientRect()
+              return { n: name(e), w: Math.round(b.width), h: Math.round(b.height) }
+            })
             .filter((x) => x.w < 24 || x.h < 24)
             .slice(0, 8)
           const abgeschnitten = [...document.querySelectorAll('h1, h2, h3, p, span, button, a, label, td, th')]

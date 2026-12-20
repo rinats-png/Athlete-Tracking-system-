@@ -1,0 +1,1852 @@
+[
+  {
+    "theme": "light",
+    "lage": "320-hoch",
+    "ueberlauf": 0,
+    "ziele": [
+      {
+        "id": "setlog-focus-minus-weightKg",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-focus-weightKg",
+        "w": 1,
+        "h": 49,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-focus-plus-weightKg",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-focus-minus-reps",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-focus-reps",
+        "w": 1,
+        "h": 49,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-focus-plus-reps",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-bar",
+        "w": 75,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-stage-open",
+        "w": 100,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-camera",
+        "w": 136,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-done-set",
+        "w": 248,
+        "h": 64,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-swap-0",
+        "w": 96,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-0",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-weightKg",
+        "w": 38,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-reps",
+        "w": 40,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-rir",
+        "w": 38,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-0",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-1",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-weightKg",
+        "w": 38,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-reps",
+        "w": 40,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-rir",
+        "w": 38,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-1",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-2",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-weightKg",
+        "w": 38,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-reps",
+        "w": 40,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-rir",
+        "w": 38,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-2",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-add-0",
+        "w": 120,
+        "h": 44,
+        "sichtbar": false
+      }
+    ],
+    "unter44": [
+      "setlog-focus-weightKg",
+      "setlog-focus-reps",
+      "setlog-menu-0-0",
+      "setlog-0-0-weightKg",
+      "setlog-0-0-reps",
+      "setlog-0-0-rir",
+      "setlog-menu-0-1",
+      "setlog-0-1-weightKg",
+      "setlog-0-1-reps",
+      "setlog-0-1-rir",
+      "setlog-menu-0-2",
+      "setlog-0-2-weightKg",
+      "setlog-0-2-reps",
+      "setlog-0-2-rir"
+    ],
+    "fertigImBild": true,
+    "fertigGroesse": {
+      "w": 248,
+      "h": 64
+    },
+    "einTippGespeichert": true,
+    "satzVorher": "Satz 1 von 3",
+    "satzNachher": "Satz 2 von 3"
+  },
+  {
+    "theme": "light",
+    "lage": "360-hoch",
+    "ueberlauf": 0,
+    "ziele": [
+      {
+        "id": "setlog-focus-minus-weightKg",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-weightKg",
+        "w": 21,
+        "h": 49,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-plus-weightKg",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-minus-reps",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-reps",
+        "w": 21,
+        "h": 49,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-plus-reps",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-bar",
+        "w": 75,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-stage-open",
+        "w": 100,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-camera",
+        "w": 136,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-done-set",
+        "w": 288,
+        "h": 64,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-swap-0",
+        "w": 96,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-0",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-weightKg",
+        "w": 51,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-reps",
+        "w": 54,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-rir",
+        "w": 51,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-0",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-1",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-weightKg",
+        "w": 51,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-reps",
+        "w": 54,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-rir",
+        "w": 51,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-1",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-2",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-weightKg",
+        "w": 51,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-reps",
+        "w": 54,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-rir",
+        "w": 51,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-2",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-add-0",
+        "w": 120,
+        "h": 44,
+        "sichtbar": false
+      }
+    ],
+    "unter44": [
+      "setlog-focus-weightKg",
+      "setlog-focus-reps",
+      "setlog-menu-0-0",
+      "setlog-menu-0-1",
+      "setlog-menu-0-2"
+    ],
+    "fertigImBild": true,
+    "fertigGroesse": {
+      "w": 288,
+      "h": 64
+    },
+    "einTippGespeichert": true,
+    "satzVorher": "Satz 1 von 3",
+    "satzNachher": "Satz 2 von 3"
+  },
+  {
+    "theme": "light",
+    "lage": "390-hoch",
+    "ueberlauf": 0,
+    "ziele": [
+      {
+        "id": "setlog-focus-minus-weightKg",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-weightKg",
+        "w": 36,
+        "h": 49,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-plus-weightKg",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-minus-reps",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-reps",
+        "w": 36,
+        "h": 49,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-plus-reps",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-bar",
+        "w": 75,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-stage-open",
+        "w": 100,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-camera",
+        "w": 136,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-done-set",
+        "w": 318,
+        "h": 64,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-swap-0",
+        "w": 96,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-0",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-weightKg",
+        "w": 61,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-reps",
+        "w": 63,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-rir",
+        "w": 61,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-0",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-1",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-weightKg",
+        "w": 61,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-reps",
+        "w": 63,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-rir",
+        "w": 61,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-1",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-2",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-weightKg",
+        "w": 61,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-reps",
+        "w": 63,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-rir",
+        "w": 61,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-2",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-add-0",
+        "w": 120,
+        "h": 44,
+        "sichtbar": false
+      }
+    ],
+    "unter44": [
+      "setlog-focus-weightKg",
+      "setlog-focus-reps",
+      "setlog-menu-0-0",
+      "setlog-menu-0-1",
+      "setlog-menu-0-2"
+    ],
+    "fertigImBild": true,
+    "fertigGroesse": {
+      "w": 318,
+      "h": 64
+    },
+    "einTippGespeichert": true,
+    "satzVorher": "Satz 1 von 3",
+    "satzNachher": "Satz 2 von 3"
+  },
+  {
+    "theme": "light",
+    "lage": "667-quer",
+    "ueberlauf": 0,
+    "ziele": [
+      {
+        "id": "setlog-focus-minus-weightKg",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-weightKg",
+        "w": 171,
+        "h": 49,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-plus-weightKg",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-minus-reps",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-reps",
+        "w": 171,
+        "h": 49,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-plus-reps",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-bar",
+        "w": 75,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-stage-open",
+        "w": 100,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-camera",
+        "w": 136,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-done-set",
+        "w": 587,
+        "h": 64,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-swap-0",
+        "w": 96,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-0",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-weightKg",
+        "w": 151,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-reps",
+        "w": 152,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-rir",
+        "w": 151,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-0",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-1",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-weightKg",
+        "w": 151,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-reps",
+        "w": 152,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-rir",
+        "w": 151,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-1",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-2",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-weightKg",
+        "w": 151,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-reps",
+        "w": 152,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-rir",
+        "w": 151,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-2",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-add-0",
+        "w": 120,
+        "h": 44,
+        "sichtbar": false
+      }
+    ],
+    "unter44": [
+      "setlog-menu-0-0",
+      "setlog-menu-0-1",
+      "setlog-menu-0-2"
+    ],
+    "fertigImBild": true,
+    "fertigGroesse": {
+      "w": 587,
+      "h": 64
+    },
+    "einTippGespeichert": true,
+    "satzVorher": "Satz 1 von 3",
+    "satzNachher": "Satz 2 von 3"
+  },
+  {
+    "theme": "light",
+    "lage": "844-quer",
+    "ueberlauf": 0,
+    "ziele": [
+      {
+        "id": "setlog-focus-minus-weightKg",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-weightKg",
+        "w": 259,
+        "h": 49,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-plus-weightKg",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-minus-reps",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-reps",
+        "w": 259,
+        "h": 49,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-plus-reps",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-bar",
+        "w": 75,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-stage-open",
+        "w": 100,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-camera",
+        "w": 136,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-done-set",
+        "w": 764,
+        "h": 64,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-swap-0",
+        "w": 96,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-0",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-weightKg",
+        "w": 211,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-reps",
+        "w": 211,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-rir",
+        "w": 211,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-0",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-1",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-weightKg",
+        "w": 211,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-reps",
+        "w": 211,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-rir",
+        "w": 211,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-1",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-2",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-weightKg",
+        "w": 211,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-reps",
+        "w": 211,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-rir",
+        "w": 211,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-2",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-add-0",
+        "w": 120,
+        "h": 44,
+        "sichtbar": false
+      }
+    ],
+    "unter44": [
+      "setlog-menu-0-0",
+      "setlog-menu-0-1",
+      "setlog-menu-0-2"
+    ],
+    "fertigImBild": true,
+    "fertigGroesse": {
+      "w": 764,
+      "h": 64
+    },
+    "einTippGespeichert": true,
+    "satzVorher": "Satz 1 von 3",
+    "satzNachher": "Satz 2 von 3"
+  },
+  {
+    "theme": "dark",
+    "lage": "320-hoch",
+    "ueberlauf": 0,
+    "ziele": [
+      {
+        "id": "setlog-focus-minus-weightKg",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-focus-weightKg",
+        "w": 1,
+        "h": 49,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-focus-plus-weightKg",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-focus-minus-reps",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-focus-reps",
+        "w": 1,
+        "h": 49,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-focus-plus-reps",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-bar",
+        "w": 75,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-stage-open",
+        "w": 100,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-camera",
+        "w": 136,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-done-set",
+        "w": 248,
+        "h": 64,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-swap-0",
+        "w": 96,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-0",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-weightKg",
+        "w": 38,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-reps",
+        "w": 40,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-rir",
+        "w": 38,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-0",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-1",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-weightKg",
+        "w": 38,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-reps",
+        "w": 40,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-rir",
+        "w": 38,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-1",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-2",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-weightKg",
+        "w": 38,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-reps",
+        "w": 40,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-rir",
+        "w": 38,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-2",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-add-0",
+        "w": 120,
+        "h": 44,
+        "sichtbar": false
+      }
+    ],
+    "unter44": [
+      "setlog-focus-weightKg",
+      "setlog-focus-reps",
+      "setlog-menu-0-0",
+      "setlog-0-0-weightKg",
+      "setlog-0-0-reps",
+      "setlog-0-0-rir",
+      "setlog-menu-0-1",
+      "setlog-0-1-weightKg",
+      "setlog-0-1-reps",
+      "setlog-0-1-rir",
+      "setlog-menu-0-2",
+      "setlog-0-2-weightKg",
+      "setlog-0-2-reps",
+      "setlog-0-2-rir"
+    ],
+    "fertigImBild": true,
+    "fertigGroesse": {
+      "w": 248,
+      "h": 64
+    },
+    "einTippGespeichert": true,
+    "satzVorher": "Satz 1 von 3",
+    "satzNachher": "Satz 2 von 3"
+  },
+  {
+    "theme": "dark",
+    "lage": "360-hoch",
+    "ueberlauf": 0,
+    "ziele": [
+      {
+        "id": "setlog-focus-minus-weightKg",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-weightKg",
+        "w": 21,
+        "h": 49,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-plus-weightKg",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-minus-reps",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-reps",
+        "w": 21,
+        "h": 49,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-plus-reps",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-bar",
+        "w": 75,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-stage-open",
+        "w": 100,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-camera",
+        "w": 136,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-done-set",
+        "w": 288,
+        "h": 64,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-swap-0",
+        "w": 96,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-0",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-weightKg",
+        "w": 51,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-reps",
+        "w": 54,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-rir",
+        "w": 51,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-0",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-1",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-weightKg",
+        "w": 51,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-reps",
+        "w": 54,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-rir",
+        "w": 51,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-1",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-2",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-weightKg",
+        "w": 51,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-reps",
+        "w": 54,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-rir",
+        "w": 51,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-2",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-add-0",
+        "w": 120,
+        "h": 44,
+        "sichtbar": false
+      }
+    ],
+    "unter44": [
+      "setlog-focus-weightKg",
+      "setlog-focus-reps",
+      "setlog-menu-0-0",
+      "setlog-menu-0-1",
+      "setlog-menu-0-2"
+    ],
+    "fertigImBild": true,
+    "fertigGroesse": {
+      "w": 288,
+      "h": 64
+    },
+    "einTippGespeichert": true,
+    "satzVorher": "Satz 1 von 3",
+    "satzNachher": "Satz 2 von 3"
+  },
+  {
+    "theme": "dark",
+    "lage": "390-hoch",
+    "ueberlauf": 0,
+    "ziele": [
+      {
+        "id": "setlog-focus-minus-weightKg",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-weightKg",
+        "w": 36,
+        "h": 49,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-plus-weightKg",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-minus-reps",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-reps",
+        "w": 36,
+        "h": 49,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-plus-reps",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-bar",
+        "w": 75,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-stage-open",
+        "w": 100,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-camera",
+        "w": 136,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-done-set",
+        "w": 318,
+        "h": 64,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-swap-0",
+        "w": 96,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-0",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-weightKg",
+        "w": 61,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-reps",
+        "w": 63,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-rir",
+        "w": 61,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-0",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-1",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-weightKg",
+        "w": 61,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-reps",
+        "w": 63,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-rir",
+        "w": 61,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-1",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-2",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-weightKg",
+        "w": 61,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-reps",
+        "w": 63,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-rir",
+        "w": 61,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-2",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-add-0",
+        "w": 120,
+        "h": 44,
+        "sichtbar": false
+      }
+    ],
+    "unter44": [
+      "setlog-focus-weightKg",
+      "setlog-focus-reps",
+      "setlog-menu-0-0",
+      "setlog-menu-0-1",
+      "setlog-menu-0-2"
+    ],
+    "fertigImBild": true,
+    "fertigGroesse": {
+      "w": 318,
+      "h": 64
+    },
+    "einTippGespeichert": true,
+    "satzVorher": "Satz 1 von 3",
+    "satzNachher": "Satz 2 von 3"
+  },
+  {
+    "theme": "dark",
+    "lage": "667-quer",
+    "ueberlauf": 0,
+    "ziele": [
+      {
+        "id": "setlog-focus-minus-weightKg",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-weightKg",
+        "w": 171,
+        "h": 49,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-plus-weightKg",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-minus-reps",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-reps",
+        "w": 171,
+        "h": 49,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-plus-reps",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-bar",
+        "w": 75,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-stage-open",
+        "w": 100,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-camera",
+        "w": 136,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-done-set",
+        "w": 587,
+        "h": 64,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-swap-0",
+        "w": 96,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-0",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-weightKg",
+        "w": 151,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-reps",
+        "w": 152,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-rir",
+        "w": 151,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-0",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-1",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-weightKg",
+        "w": 151,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-reps",
+        "w": 152,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-rir",
+        "w": 151,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-1",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-2",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-weightKg",
+        "w": 151,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-reps",
+        "w": 152,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-rir",
+        "w": 151,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-2",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-add-0",
+        "w": 120,
+        "h": 44,
+        "sichtbar": false
+      }
+    ],
+    "unter44": [
+      "setlog-menu-0-0",
+      "setlog-menu-0-1",
+      "setlog-menu-0-2"
+    ],
+    "fertigImBild": true,
+    "fertigGroesse": {
+      "w": 587,
+      "h": 64
+    },
+    "einTippGespeichert": true,
+    "satzVorher": "Satz 1 von 3",
+    "satzNachher": "Satz 2 von 3"
+  },
+  {
+    "theme": "dark",
+    "lage": "844-quer",
+    "ueberlauf": 0,
+    "ziele": [
+      {
+        "id": "setlog-focus-minus-weightKg",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-weightKg",
+        "w": 259,
+        "h": 49,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-plus-weightKg",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-minus-reps",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-reps",
+        "w": 259,
+        "h": 49,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-focus-plus-reps",
+        "w": 44,
+        "h": 44,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-bar",
+        "w": 75,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-stage-open",
+        "w": 100,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-camera",
+        "w": 136,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-done-set",
+        "w": 764,
+        "h": 64,
+        "sichtbar": true
+      },
+      {
+        "id": "setlog-swap-0",
+        "w": 96,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-0",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-weightKg",
+        "w": 211,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-reps",
+        "w": 211,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-0-rir",
+        "w": 211,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-0",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-1",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-weightKg",
+        "w": 211,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-reps",
+        "w": 211,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-1-rir",
+        "w": 211,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-1",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-menu-0-2",
+        "w": 36,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-weightKg",
+        "w": 211,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-reps",
+        "w": 211,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-0-2-rir",
+        "w": 211,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-tick-0-2",
+        "w": 44,
+        "h": 44,
+        "sichtbar": false
+      },
+      {
+        "id": "setlog-add-0",
+        "w": 120,
+        "h": 44,
+        "sichtbar": false
+      }
+    ],
+    "unter44": [
+      "setlog-menu-0-0",
+      "setlog-menu-0-1",
+      "setlog-menu-0-2"
+    ],
+    "fertigImBild": true,
+    "fertigGroesse": {
+      "w": 764,
+      "h": 64
+    },
+    "einTippGespeichert": true,
+    "satzVorher": "Satz 1 von 3",
+    "satzNachher": "Satz 2 von 3"
+  }
+]

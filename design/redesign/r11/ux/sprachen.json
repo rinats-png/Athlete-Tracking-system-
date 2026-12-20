@@ -1,0 +1,5075 @@
+{
+  "stufe": "sprachen",
+  "ansichten": 1584,
+  "befunde": [
+    {
+      "route": "/diagnostik/neu",
+      "breite": 320,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/mehr",
+      "breite": 320,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "nav-sound",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/lauf",
+      "breite": 320,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/uhr",
+      "breite": 320,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "clock-voice",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/profil",
+      "breite": 320,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "settings-voice",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "settings-start-card",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/trainer/wochenbericht",
+      "breite": 320,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "report-checked",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/training",
+      "breite": 320,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "muscle-map-front-chest",
+          "w": 35,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-front-abs",
+          "w": 19,
+          "h": 46
+        },
+        {
+          "n": "muscle-map-front-biceps",
+          "w": 59,
+          "h": 14
+        },
+        {
+          "n": "muscle-map-front-triceps",
+          "w": 53,
+          "h": 21
+        },
+        {
+          "n": "muscle-map-front-deltoids",
+          "w": 55,
+          "h": 15
+        },
+        {
+          "n": "muscle-map-front-trapezius",
+          "w": 26,
+          "h": 5
+        },
+        {
+          "n": "muscle-map-front-neck",
+          "w": 12,
+          "h": 12
+        },
+        {
+          "n": "muscle-map-back-neck",
+          "w": 20,
+          "h": 12
+        }
+      ]
+    },
+    {
+      "route": "/verlauf/erinnerungen",
+      "breite": 320,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 320,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/impressum",
+      "breite": 320,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://world.openfoodfacts.org",
+          "w": 181,
+          "h": 15
+        },
+        {
+          "n": "ODbL 1.0",
+          "w": 51,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/diagnostik/neu",
+      "breite": 320,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/mehr",
+      "breite": 320,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "nav-sound",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/lauf",
+      "breite": 320,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/uhr",
+      "breite": 320,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "clock-voice",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/profil",
+      "breite": 320,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "settings-voice",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "settings-start-card",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/trainer/wochenbericht",
+      "breite": 320,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "report-checked",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/training",
+      "breite": 320,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "muscle-map-front-chest",
+          "w": 35,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-front-abs",
+          "w": 19,
+          "h": 46
+        },
+        {
+          "n": "muscle-map-front-biceps",
+          "w": 59,
+          "h": 14
+        },
+        {
+          "n": "muscle-map-front-triceps",
+          "w": 53,
+          "h": 21
+        },
+        {
+          "n": "muscle-map-front-deltoids",
+          "w": 55,
+          "h": 15
+        },
+        {
+          "n": "muscle-map-front-trapezius",
+          "w": 26,
+          "h": 5
+        },
+        {
+          "n": "muscle-map-front-neck",
+          "w": 12,
+          "h": 12
+        },
+        {
+          "n": "muscle-map-back-neck",
+          "w": 20,
+          "h": 12
+        }
+      ]
+    },
+    {
+      "route": "/verlauf/erinnerungen",
+      "breite": 320,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 320,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/impressum",
+      "breite": 320,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://world.openfoodfacts.org",
+          "w": 181,
+          "h": 15
+        },
+        {
+          "n": "ODbL 1.0",
+          "w": 51,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/diagnostik/neu",
+      "breite": 320,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/mehr",
+      "breite": 320,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "nav-sound",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/lauf",
+      "breite": 320,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/uhr",
+      "breite": 320,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "clock-voice",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/profil",
+      "breite": 320,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "settings-voice",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "settings-start-card",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/trainer/wochenbericht",
+      "breite": 320,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "report-checked",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/training",
+      "breite": 320,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "muscle-map-front-chest",
+          "w": 35,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-front-abs",
+          "w": 19,
+          "h": 46
+        },
+        {
+          "n": "muscle-map-front-biceps",
+          "w": 59,
+          "h": 14
+        },
+        {
+          "n": "muscle-map-front-triceps",
+          "w": 53,
+          "h": 21
+        },
+        {
+          "n": "muscle-map-front-deltoids",
+          "w": 55,
+          "h": 15
+        },
+        {
+          "n": "muscle-map-front-trapezius",
+          "w": 26,
+          "h": 5
+        },
+        {
+          "n": "muscle-map-front-neck",
+          "w": 12,
+          "h": 12
+        },
+        {
+          "n": "muscle-map-back-neck",
+          "w": 20,
+          "h": 12
+        }
+      ]
+    },
+    {
+      "route": "/verlauf",
+      "breite": 320,
+      "lang": "fr",
+      "art": "ueberlauf",
+      "wert": 28
+    },
+    {
+      "route": "/verlauf/erinnerungen",
+      "breite": 320,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 320,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/impressum",
+      "breite": 320,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://world.openfoodfacts.org",
+          "w": 181,
+          "h": 15
+        },
+        {
+          "n": "ODbL 1.0",
+          "w": 51,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/diagnostik/neu",
+      "breite": 320,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/mehr",
+      "breite": 320,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "nav-sound",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/lauf",
+      "breite": 320,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/profil",
+      "breite": 320,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "settings-voice",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "settings-start-card",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/trainer/wochenbericht",
+      "breite": 320,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "report-checked",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/training",
+      "breite": 320,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "muscle-map-front-chest",
+          "w": 35,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-front-abs",
+          "w": 19,
+          "h": 46
+        },
+        {
+          "n": "muscle-map-front-biceps",
+          "w": 59,
+          "h": 14
+        },
+        {
+          "n": "muscle-map-front-triceps",
+          "w": 53,
+          "h": 21
+        },
+        {
+          "n": "muscle-map-front-deltoids",
+          "w": 54,
+          "h": 15
+        },
+        {
+          "n": "muscle-map-front-trapezius",
+          "w": 26,
+          "h": 5
+        },
+        {
+          "n": "muscle-map-front-neck",
+          "w": 12,
+          "h": 12
+        },
+        {
+          "n": "muscle-map-back-neck",
+          "w": 20,
+          "h": 12
+        }
+      ]
+    },
+    {
+      "route": "/verlauf/erinnerungen",
+      "breite": 320,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 320,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/impressum",
+      "breite": 320,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://world.openfoodfacts.org",
+          "w": 181,
+          "h": 15
+        },
+        {
+          "n": "ODbL 1.0",
+          "w": 51,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/profil",
+      "breite": 320,
+      "lang": "nl",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "settings-voice",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "settings-start-card",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/uebersicht",
+      "breite": 320,
+      "lang": "nl",
+      "art": "ueberlauf",
+      "wert": 43
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 320,
+      "lang": "nl",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/plan/lauf",
+      "breite": 320,
+      "lang": "da",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 320,
+      "lang": "da",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/impressum",
+      "breite": 320,
+      "lang": "da",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://world.openfoodfacts.org",
+          "w": 181,
+          "h": 15
+        },
+        {
+          "n": "ODbL 1.0",
+          "w": 51,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/plan/uhr",
+      "breite": 320,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "clock-voice",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/profil",
+      "breite": 320,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "settings-voice",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "settings-start-card",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/trainer/wochenbericht",
+      "breite": 320,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "report-checked",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/training",
+      "breite": 320,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "muscle-map-front-chest",
+          "w": 35,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-front-abs",
+          "w": 19,
+          "h": 46
+        },
+        {
+          "n": "muscle-map-front-biceps",
+          "w": 59,
+          "h": 14
+        },
+        {
+          "n": "muscle-map-front-triceps",
+          "w": 53,
+          "h": 21
+        },
+        {
+          "n": "muscle-map-front-deltoids",
+          "w": 55,
+          "h": 15
+        },
+        {
+          "n": "muscle-map-front-trapezius",
+          "w": 26,
+          "h": 5
+        },
+        {
+          "n": "muscle-map-front-neck",
+          "w": 12,
+          "h": 12
+        },
+        {
+          "n": "muscle-map-back-neck",
+          "w": 20,
+          "h": 12
+        }
+      ]
+    },
+    {
+      "route": "/verlauf",
+      "breite": 320,
+      "lang": "nb",
+      "art": "ueberlauf",
+      "wert": 28
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 320,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/impressum",
+      "breite": 320,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://world.openfoodfacts.org",
+          "w": 181,
+          "h": 15
+        },
+        {
+          "n": "ODbL 1.0",
+          "w": 51,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/diagnostik/neu",
+      "breite": 320,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/mehr",
+      "breite": 320,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "nav-sound",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/lauf",
+      "breite": 320,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/uhr",
+      "breite": 320,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "clock-voice",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/profil",
+      "breite": 320,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "settings-voice",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "settings-start-card",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/trainer/wochenbericht",
+      "breite": 320,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "report-checked",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/training",
+      "breite": 320,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "muscle-map-front-chest",
+          "w": 35,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-front-abs",
+          "w": 19,
+          "h": 46
+        },
+        {
+          "n": "muscle-map-front-biceps",
+          "w": 59,
+          "h": 14
+        },
+        {
+          "n": "muscle-map-front-triceps",
+          "w": 53,
+          "h": 21
+        },
+        {
+          "n": "muscle-map-front-deltoids",
+          "w": 55,
+          "h": 15
+        },
+        {
+          "n": "muscle-map-front-trapezius",
+          "w": 26,
+          "h": 5
+        },
+        {
+          "n": "muscle-map-front-neck",
+          "w": 12,
+          "h": 12
+        },
+        {
+          "n": "muscle-map-back-neck",
+          "w": 20,
+          "h": 12
+        }
+      ]
+    },
+    {
+      "route": "/verlauf/erinnerungen",
+      "breite": 320,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 320,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/impressum",
+      "breite": 320,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://world.openfoodfacts.org",
+          "w": 181,
+          "h": 15
+        },
+        {
+          "n": "ODbL 1.0",
+          "w": 51,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/diagnostik/neu",
+      "breite": 390,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/mehr",
+      "breite": 390,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "nav-sound",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/lauf",
+      "breite": 390,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/uhr",
+      "breite": 390,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "clock-voice",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/profil",
+      "breite": 390,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "settings-voice",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "settings-start-card",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/trainer/wochenbericht",
+      "breite": 390,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "report-checked",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/training",
+      "breite": 390,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "muscle-map-front-biceps",
+          "w": 76,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-front-deltoids",
+          "w": 70,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-front-trapezius",
+          "w": 33,
+          "h": 7
+        },
+        {
+          "n": "muscle-map-front-neck",
+          "w": 15,
+          "h": 16
+        },
+        {
+          "n": "muscle-map-back-neck",
+          "w": 25,
+          "h": 15
+        },
+        {
+          "n": "muscle-map-back-deltoids",
+          "w": 70,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-back-rhomboids",
+          "w": 27,
+          "h": 17
+        },
+        {
+          "n": "muscle-map-back-adductors",
+          "w": 18,
+          "h": 16
+        }
+      ]
+    },
+    {
+      "route": "/verlauf/erinnerungen",
+      "breite": 390,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 390,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/impressum",
+      "breite": 390,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://world.openfoodfacts.org",
+          "w": 181,
+          "h": 15
+        },
+        {
+          "n": "ODbL 1.0",
+          "w": 51,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/diagnostik/neu",
+      "breite": 390,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/mehr",
+      "breite": 390,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "nav-sound",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/lauf",
+      "breite": 390,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/uhr",
+      "breite": 390,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "clock-voice",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/profil",
+      "breite": 390,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "settings-voice",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "settings-start-card",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/trainer/wochenbericht",
+      "breite": 390,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "report-checked",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/training",
+      "breite": 390,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "muscle-map-front-biceps",
+          "w": 76,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-front-deltoids",
+          "w": 70,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-front-trapezius",
+          "w": 33,
+          "h": 7
+        },
+        {
+          "n": "muscle-map-front-neck",
+          "w": 15,
+          "h": 16
+        },
+        {
+          "n": "muscle-map-back-neck",
+          "w": 25,
+          "h": 15
+        },
+        {
+          "n": "muscle-map-back-deltoids",
+          "w": 70,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-back-rhomboids",
+          "w": 27,
+          "h": 17
+        },
+        {
+          "n": "muscle-map-back-adductors",
+          "w": 18,
+          "h": 16
+        }
+      ]
+    },
+    {
+      "route": "/verlauf/erinnerungen",
+      "breite": 390,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 390,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/impressum",
+      "breite": 390,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://world.openfoodfacts.org",
+          "w": 181,
+          "h": 15
+        },
+        {
+          "n": "ODbL 1.0",
+          "w": 51,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/diagnostik/neu",
+      "breite": 390,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/mehr",
+      "breite": 390,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "nav-sound",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/lauf",
+      "breite": 390,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/uhr",
+      "breite": 390,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "clock-voice",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/trainer/wochenbericht",
+      "breite": 390,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "report-checked",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/training",
+      "breite": 390,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "muscle-map-front-biceps",
+          "w": 76,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-front-deltoids",
+          "w": 70,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-front-trapezius",
+          "w": 33,
+          "h": 7
+        },
+        {
+          "n": "muscle-map-front-neck",
+          "w": 15,
+          "h": 16
+        },
+        {
+          "n": "muscle-map-back-neck",
+          "w": 25,
+          "h": 15
+        },
+        {
+          "n": "muscle-map-back-deltoids",
+          "w": 70,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-back-rhomboids",
+          "w": 27,
+          "h": 17
+        },
+        {
+          "n": "muscle-map-back-adductors",
+          "w": 18,
+          "h": 16
+        }
+      ]
+    },
+    {
+      "route": "/verlauf/erinnerungen",
+      "breite": 390,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 390,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/impressum",
+      "breite": 390,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://world.openfoodfacts.org",
+          "w": 181,
+          "h": 15
+        },
+        {
+          "n": "ODbL 1.0",
+          "w": 51,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/plan/uhr",
+      "breite": 390,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "clock-voice",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/profil",
+      "breite": 390,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "settings-voice",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "settings-start-card",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/trainer/wochenbericht",
+      "breite": 390,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "report-checked",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/training",
+      "breite": 390,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "muscle-map-front-biceps",
+          "w": 76,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-front-deltoids",
+          "w": 70,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-front-trapezius",
+          "w": 33,
+          "h": 7
+        },
+        {
+          "n": "muscle-map-front-neck",
+          "w": 15,
+          "h": 16
+        },
+        {
+          "n": "muscle-map-back-neck",
+          "w": 25,
+          "h": 15
+        },
+        {
+          "n": "muscle-map-back-deltoids",
+          "w": 70,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-back-rhomboids",
+          "w": 27,
+          "h": 17
+        },
+        {
+          "n": "muscle-map-back-adductors",
+          "w": 18,
+          "h": 16
+        }
+      ]
+    },
+    {
+      "route": "/verlauf/erinnerungen",
+      "breite": 390,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 390,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/impressum",
+      "breite": 390,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://world.openfoodfacts.org",
+          "w": 181,
+          "h": 15
+        },
+        {
+          "n": "ODbL 1.0",
+          "w": 51,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/diagnostik/neu",
+      "breite": 390,
+      "lang": "nl",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/mehr",
+      "breite": 390,
+      "lang": "nl",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "nav-sound",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/trainer/wochenbericht",
+      "breite": 390,
+      "lang": "nl",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "report-checked",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/training",
+      "breite": 390,
+      "lang": "nl",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "muscle-map-front-biceps",
+          "w": 76,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-front-deltoids",
+          "w": 70,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-front-trapezius",
+          "w": 33,
+          "h": 7
+        },
+        {
+          "n": "muscle-map-front-neck",
+          "w": 15,
+          "h": 16
+        },
+        {
+          "n": "muscle-map-back-neck",
+          "w": 25,
+          "h": 15
+        },
+        {
+          "n": "muscle-map-back-deltoids",
+          "w": 70,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-back-rhomboids",
+          "w": 27,
+          "h": 17
+        },
+        {
+          "n": "muscle-map-back-adductors",
+          "w": 18,
+          "h": 16
+        }
+      ]
+    },
+    {
+      "route": "/verlauf/erinnerungen",
+      "breite": 390,
+      "lang": "nl",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 390,
+      "lang": "nl",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/impressum",
+      "breite": 390,
+      "lang": "nl",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://world.openfoodfacts.org",
+          "w": 181,
+          "h": 15
+        },
+        {
+          "n": "ODbL 1.0",
+          "w": 51,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/diagnostik/neu",
+      "breite": 390,
+      "lang": "da",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/mehr",
+      "breite": 390,
+      "lang": "da",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "nav-sound",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/lauf",
+      "breite": 390,
+      "lang": "da",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/trainer/wochenbericht",
+      "breite": 390,
+      "lang": "da",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "report-checked",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/training",
+      "breite": 390,
+      "lang": "da",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "muscle-map-front-biceps",
+          "w": 76,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-front-deltoids",
+          "w": 70,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-front-trapezius",
+          "w": 33,
+          "h": 7
+        },
+        {
+          "n": "muscle-map-front-neck",
+          "w": 15,
+          "h": 16
+        },
+        {
+          "n": "muscle-map-back-neck",
+          "w": 25,
+          "h": 15
+        },
+        {
+          "n": "muscle-map-back-deltoids",
+          "w": 70,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-back-rhomboids",
+          "w": 27,
+          "h": 17
+        },
+        {
+          "n": "muscle-map-back-adductors",
+          "w": 18,
+          "h": 16
+        }
+      ]
+    },
+    {
+      "route": "/verlauf/erinnerungen",
+      "breite": 390,
+      "lang": "da",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 390,
+      "lang": "da",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/impressum",
+      "breite": 390,
+      "lang": "da",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://world.openfoodfacts.org",
+          "w": 181,
+          "h": 15
+        },
+        {
+          "n": "ODbL 1.0",
+          "w": 51,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/diagnostik/neu",
+      "breite": 390,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/mehr",
+      "breite": 390,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "nav-sound",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/lauf",
+      "breite": 390,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/uhr",
+      "breite": 390,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "clock-voice",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/profil",
+      "breite": 390,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "settings-voice",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "settings-start-card",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/trainer/wochenbericht",
+      "breite": 390,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "report-checked",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/training",
+      "breite": 390,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "muscle-map-front-biceps",
+          "w": 76,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-front-deltoids",
+          "w": 70,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-front-trapezius",
+          "w": 33,
+          "h": 7
+        },
+        {
+          "n": "muscle-map-front-neck",
+          "w": 15,
+          "h": 16
+        },
+        {
+          "n": "muscle-map-back-neck",
+          "w": 25,
+          "h": 15
+        },
+        {
+          "n": "muscle-map-back-deltoids",
+          "w": 70,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-back-rhomboids",
+          "w": 27,
+          "h": 17
+        },
+        {
+          "n": "muscle-map-back-adductors",
+          "w": 18,
+          "h": 16
+        }
+      ]
+    },
+    {
+      "route": "/verlauf/erinnerungen",
+      "breite": 390,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 390,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/impressum",
+      "breite": 390,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://world.openfoodfacts.org",
+          "w": 181,
+          "h": 15
+        },
+        {
+          "n": "ODbL 1.0",
+          "w": 51,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/diagnostik/neu",
+      "breite": 390,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/mehr",
+      "breite": 390,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "nav-sound",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/lauf",
+      "breite": 390,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/uhr",
+      "breite": 390,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "clock-voice",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/profil",
+      "breite": 390,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "settings-voice",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "settings-start-card",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/trainer/wochenbericht",
+      "breite": 390,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "report-checked",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/training",
+      "breite": 390,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "muscle-map-front-biceps",
+          "w": 76,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-front-deltoids",
+          "w": 70,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-front-trapezius",
+          "w": 33,
+          "h": 7
+        },
+        {
+          "n": "muscle-map-front-neck",
+          "w": 15,
+          "h": 16
+        },
+        {
+          "n": "muscle-map-back-neck",
+          "w": 25,
+          "h": 15
+        },
+        {
+          "n": "muscle-map-back-deltoids",
+          "w": 70,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-back-rhomboids",
+          "w": 27,
+          "h": 17
+        },
+        {
+          "n": "muscle-map-back-adductors",
+          "w": 18,
+          "h": 16
+        }
+      ]
+    },
+    {
+      "route": "/verlauf/erinnerungen",
+      "breite": 390,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 390,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/impressum",
+      "breite": 390,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://world.openfoodfacts.org",
+          "w": 181,
+          "h": 15
+        },
+        {
+          "n": "ODbL 1.0",
+          "w": 51,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/diagnostik/neu",
+      "breite": 1280,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/fuel",
+      "breite": 1280,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "Ricci et al. (2025). International Socie",
+          "w": 937,
+          "h": 14
+        },
+        {
+          "n": "Reale, Slater & Burke (2017). Acute-weig",
+          "w": 812,
+          "h": 14
+        },
+        {
+          "n": "Thomas, Erdman & Burke (2016). ACSM/AND/",
+          "w": 767,
+          "h": 14
+        },
+        {
+          "n": "Ricci et al. (2025). International Socie",
+          "w": 937,
+          "h": 14
+        },
+        {
+          "n": "Reale, Slater & Burke (2017). Acute-weig",
+          "w": 812,
+          "h": 14
+        },
+        {
+          "n": "Mountjoy et al. (2023). 2023 Internation",
+          "w": 838,
+          "h": 14
+        },
+        {
+          "n": "Guest et al. (2021). International socie",
+          "w": 702,
+          "h": 14
+        },
+        {
+          "n": "Maughan et al. (2018). IOC consensus sta",
+          "w": 699,
+          "h": 14
+        }
+      ]
+    },
+    {
+      "route": "/mehr",
+      "breite": 1280,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "nav-sound",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/lauf",
+      "breite": 1280,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/uhr",
+      "breite": 1280,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "clock-voice",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/profil",
+      "breite": 1280,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "settings-voice",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "settings-start-card",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/trainer/wochenbericht",
+      "breite": 1280,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "report-checked",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/training",
+      "breite": 1280,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "muscle-map-front-biceps",
+          "w": 80,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-front-deltoids",
+          "w": 75,
+          "h": 21
+        },
+        {
+          "n": "muscle-map-front-trapezius",
+          "w": 35,
+          "h": 7
+        },
+        {
+          "n": "muscle-map-front-neck",
+          "w": 16,
+          "h": 17
+        },
+        {
+          "n": "muscle-map-back-neck",
+          "w": 27,
+          "h": 16
+        },
+        {
+          "n": "muscle-map-back-deltoids",
+          "w": 75,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-back-rhomboids",
+          "w": 29,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-back-adductors",
+          "w": 19,
+          "h": 17
+        }
+      ]
+    },
+    {
+      "route": "/verlauf/erinnerungen",
+      "breite": 1280,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 1280,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/impressum",
+      "breite": 1280,
+      "lang": "de",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://world.openfoodfacts.org",
+          "w": 181,
+          "h": 15
+        },
+        {
+          "n": "ODbL 1.0",
+          "w": 51,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/diagnostik/neu",
+      "breite": 1280,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/fuel",
+      "breite": 1280,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "Ricci et al. (2025). International Socie",
+          "w": 937,
+          "h": 14
+        },
+        {
+          "n": "Reale, Slater & Burke (2017). Acute-weig",
+          "w": 812,
+          "h": 14
+        },
+        {
+          "n": "Thomas, Erdman & Burke (2016). ACSM/AND/",
+          "w": 767,
+          "h": 14
+        },
+        {
+          "n": "Ricci et al. (2025). International Socie",
+          "w": 937,
+          "h": 14
+        },
+        {
+          "n": "Reale, Slater & Burke (2017). Acute-weig",
+          "w": 812,
+          "h": 14
+        },
+        {
+          "n": "Mountjoy et al. (2023). 2023 Internation",
+          "w": 838,
+          "h": 14
+        },
+        {
+          "n": "Guest et al. (2021). International socie",
+          "w": 702,
+          "h": 14
+        },
+        {
+          "n": "Maughan et al. (2018). IOC consensus sta",
+          "w": 699,
+          "h": 14
+        }
+      ]
+    },
+    {
+      "route": "/mehr",
+      "breite": 1280,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "nav-sound",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/lauf",
+      "breite": 1280,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/uhr",
+      "breite": 1280,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "clock-voice",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/profil",
+      "breite": 1280,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "settings-voice",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "settings-start-card",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/trainer/wochenbericht",
+      "breite": 1280,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "report-checked",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/training",
+      "breite": 1280,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "muscle-map-front-biceps",
+          "w": 80,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-front-deltoids",
+          "w": 75,
+          "h": 21
+        },
+        {
+          "n": "muscle-map-front-trapezius",
+          "w": 35,
+          "h": 7
+        },
+        {
+          "n": "muscle-map-front-neck",
+          "w": 16,
+          "h": 17
+        },
+        {
+          "n": "muscle-map-back-neck",
+          "w": 27,
+          "h": 16
+        },
+        {
+          "n": "muscle-map-back-deltoids",
+          "w": 75,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-back-rhomboids",
+          "w": 29,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-back-adductors",
+          "w": 19,
+          "h": 17
+        }
+      ]
+    },
+    {
+      "route": "/verlauf/erinnerungen",
+      "breite": 1280,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 1280,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/impressum",
+      "breite": 1280,
+      "lang": "en",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://world.openfoodfacts.org",
+          "w": 181,
+          "h": 15
+        },
+        {
+          "n": "ODbL 1.0",
+          "w": 51,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/brief",
+      "breite": 1280,
+      "lang": "fr",
+      "art": "konsole",
+      "wert": [
+        "netz http://127.0.0.1:4173/assets/equipment-Df_8dou0.js net::ERR_ABORTED",
+        "netz http://127.0.0.1:4173/assets/testProcedureLibrary-6thih3lM.js net::ERR_ABORTED",
+        "netz http://127.0.0.1:4173/assets/testProcedure-lrIY6oPp.js net::ERR_ABORTED"
+      ]
+    },
+    {
+      "route": "/diagnostik/neu",
+      "breite": 1280,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/fuel",
+      "breite": 1280,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "Ricci et al. (2025). International Socie",
+          "w": 937,
+          "h": 14
+        },
+        {
+          "n": "Reale, Slater & Burke (2017). Acute-weig",
+          "w": 812,
+          "h": 14
+        },
+        {
+          "n": "Thomas, Erdman & Burke (2016). ACSM/AND/",
+          "w": 767,
+          "h": 14
+        },
+        {
+          "n": "Ricci et al. (2025). International Socie",
+          "w": 937,
+          "h": 14
+        },
+        {
+          "n": "Reale, Slater & Burke (2017). Acute-weig",
+          "w": 812,
+          "h": 14
+        },
+        {
+          "n": "Mountjoy et al. (2023). 2023 Internation",
+          "w": 838,
+          "h": 14
+        },
+        {
+          "n": "Guest et al. (2021). International socie",
+          "w": 702,
+          "h": 14
+        },
+        {
+          "n": "Maughan et al. (2018). IOC consensus sta",
+          "w": 699,
+          "h": 14
+        }
+      ]
+    },
+    {
+      "route": "/mehr",
+      "breite": 1280,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "nav-sound",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/lauf",
+      "breite": 1280,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/uhr",
+      "breite": 1280,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "clock-voice",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 1280,
+      "lang": "fr",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/diagnostik/neu",
+      "breite": 1280,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/fuel",
+      "breite": 1280,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "Ricci et al. (2025). International Socie",
+          "w": 937,
+          "h": 14
+        },
+        {
+          "n": "Reale, Slater & Burke (2017). Acute-weig",
+          "w": 812,
+          "h": 14
+        },
+        {
+          "n": "Thomas, Erdman & Burke (2016). ACSM/AND/",
+          "w": 767,
+          "h": 14
+        },
+        {
+          "n": "Ricci et al. (2025). International Socie",
+          "w": 937,
+          "h": 14
+        },
+        {
+          "n": "Reale, Slater & Burke (2017). Acute-weig",
+          "w": 812,
+          "h": 14
+        },
+        {
+          "n": "Mountjoy et al. (2023). 2023 Internation",
+          "w": 838,
+          "h": 14
+        },
+        {
+          "n": "Guest et al. (2021). International socie",
+          "w": 702,
+          "h": 14
+        },
+        {
+          "n": "Maughan et al. (2018). IOC consensus sta",
+          "w": 699,
+          "h": 14
+        }
+      ]
+    },
+    {
+      "route": "/mehr",
+      "breite": 1280,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "nav-sound",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/lauf",
+      "breite": 1280,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/uhr",
+      "breite": 1280,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "clock-voice",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/profil",
+      "breite": 1280,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "settings-voice",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "settings-start-card",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/trainer/wochenbericht",
+      "breite": 1280,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "report-checked",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/training",
+      "breite": 1280,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "muscle-map-front-biceps",
+          "w": 80,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-front-deltoids",
+          "w": 75,
+          "h": 21
+        },
+        {
+          "n": "muscle-map-front-trapezius",
+          "w": 35,
+          "h": 7
+        },
+        {
+          "n": "muscle-map-front-neck",
+          "w": 16,
+          "h": 17
+        },
+        {
+          "n": "muscle-map-back-neck",
+          "w": 27,
+          "h": 16
+        },
+        {
+          "n": "muscle-map-back-deltoids",
+          "w": 75,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-back-rhomboids",
+          "w": 29,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-back-adductors",
+          "w": 19,
+          "h": 17
+        }
+      ]
+    },
+    {
+      "route": "/verlauf/erinnerungen",
+      "breite": 1280,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 1280,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/impressum",
+      "breite": 1280,
+      "lang": "es",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://world.openfoodfacts.org",
+          "w": 181,
+          "h": 15
+        },
+        {
+          "n": "ODbL 1.0",
+          "w": 51,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/diagnostik/neu",
+      "breite": 1280,
+      "lang": "nl",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/fuel",
+      "breite": 1280,
+      "lang": "nl",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "Ricci et al. (2025). International Socie",
+          "w": 937,
+          "h": 14
+        },
+        {
+          "n": "Reale, Slater & Burke (2017). Acute-weig",
+          "w": 812,
+          "h": 14
+        },
+        {
+          "n": "Thomas, Erdman & Burke (2016). ACSM/AND/",
+          "w": 767,
+          "h": 14
+        },
+        {
+          "n": "Ricci et al. (2025). International Socie",
+          "w": 937,
+          "h": 14
+        },
+        {
+          "n": "Reale, Slater & Burke (2017). Acute-weig",
+          "w": 812,
+          "h": 14
+        },
+        {
+          "n": "Mountjoy et al. (2023). 2023 Internation",
+          "w": 838,
+          "h": 14
+        },
+        {
+          "n": "Guest et al. (2021). International socie",
+          "w": 702,
+          "h": 14
+        },
+        {
+          "n": "Maughan et al. (2018). IOC consensus sta",
+          "w": 699,
+          "h": 14
+        }
+      ]
+    },
+    {
+      "route": "/mehr",
+      "breite": 1280,
+      "lang": "nl",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "nav-sound",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/lauf",
+      "breite": 1280,
+      "lang": "nl",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/uhr",
+      "breite": 1280,
+      "lang": "nl",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "clock-voice",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/profil",
+      "breite": 1280,
+      "lang": "nl",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "settings-voice",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "settings-start-card",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/trainer/wochenbericht",
+      "breite": 1280,
+      "lang": "nl",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "report-checked",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/training",
+      "breite": 1280,
+      "lang": "nl",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "muscle-map-front-biceps",
+          "w": 80,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-front-deltoids",
+          "w": 75,
+          "h": 21
+        },
+        {
+          "n": "muscle-map-front-trapezius",
+          "w": 35,
+          "h": 7
+        },
+        {
+          "n": "muscle-map-front-neck",
+          "w": 16,
+          "h": 17
+        },
+        {
+          "n": "muscle-map-back-neck",
+          "w": 27,
+          "h": 16
+        },
+        {
+          "n": "muscle-map-back-deltoids",
+          "w": 75,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-back-rhomboids",
+          "w": 29,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-back-adductors",
+          "w": 19,
+          "h": 17
+        }
+      ]
+    },
+    {
+      "route": "/verlauf/erinnerungen",
+      "breite": 1280,
+      "lang": "nl",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 1280,
+      "lang": "nl",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/impressum",
+      "breite": 1280,
+      "lang": "nl",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://world.openfoodfacts.org",
+          "w": 181,
+          "h": 15
+        },
+        {
+          "n": "ODbL 1.0",
+          "w": 51,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/diagnostik/neu",
+      "breite": 1280,
+      "lang": "da",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/fuel",
+      "breite": 1280,
+      "lang": "da",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "Ricci et al. (2025). International Socie",
+          "w": 937,
+          "h": 14
+        },
+        {
+          "n": "Reale, Slater & Burke (2017). Acute-weig",
+          "w": 812,
+          "h": 14
+        },
+        {
+          "n": "Thomas, Erdman & Burke (2016). ACSM/AND/",
+          "w": 767,
+          "h": 14
+        },
+        {
+          "n": "Ricci et al. (2025). International Socie",
+          "w": 937,
+          "h": 14
+        },
+        {
+          "n": "Reale, Slater & Burke (2017). Acute-weig",
+          "w": 812,
+          "h": 14
+        },
+        {
+          "n": "Mountjoy et al. (2023). 2023 Internation",
+          "w": 838,
+          "h": 14
+        },
+        {
+          "n": "Guest et al. (2021). International socie",
+          "w": 702,
+          "h": 14
+        },
+        {
+          "n": "Maughan et al. (2018). IOC consensus sta",
+          "w": 699,
+          "h": 14
+        }
+      ]
+    },
+    {
+      "route": "/mehr",
+      "breite": 1280,
+      "lang": "da",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "nav-sound",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/lauf",
+      "breite": 1280,
+      "lang": "da",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/uhr",
+      "breite": 1280,
+      "lang": "da",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "clock-voice",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/profil",
+      "breite": 1280,
+      "lang": "da",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "settings-voice",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "settings-start-card",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/trainer/wochenbericht",
+      "breite": 1280,
+      "lang": "da",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "report-checked",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/training",
+      "breite": 1280,
+      "lang": "da",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "muscle-map-front-biceps",
+          "w": 80,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-front-deltoids",
+          "w": 75,
+          "h": 21
+        },
+        {
+          "n": "muscle-map-front-trapezius",
+          "w": 35,
+          "h": 7
+        },
+        {
+          "n": "muscle-map-front-neck",
+          "w": 16,
+          "h": 17
+        },
+        {
+          "n": "muscle-map-back-neck",
+          "w": 27,
+          "h": 16
+        },
+        {
+          "n": "muscle-map-back-deltoids",
+          "w": 75,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-back-rhomboids",
+          "w": 29,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-back-adductors",
+          "w": 19,
+          "h": 17
+        }
+      ]
+    },
+    {
+      "route": "/verlauf/erinnerungen",
+      "breite": 1280,
+      "lang": "da",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 1280,
+      "lang": "da",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/impressum",
+      "breite": 1280,
+      "lang": "da",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://world.openfoodfacts.org",
+          "w": 181,
+          "h": 15
+        },
+        {
+          "n": "ODbL 1.0",
+          "w": 51,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/diagnostik/neu",
+      "breite": 1280,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/fuel",
+      "breite": 1280,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "Ricci et al. (2025). International Socie",
+          "w": 937,
+          "h": 14
+        },
+        {
+          "n": "Reale, Slater & Burke (2017). Acute-weig",
+          "w": 812,
+          "h": 14
+        },
+        {
+          "n": "Thomas, Erdman & Burke (2016). ACSM/AND/",
+          "w": 767,
+          "h": 14
+        },
+        {
+          "n": "Ricci et al. (2025). International Socie",
+          "w": 937,
+          "h": 14
+        },
+        {
+          "n": "Reale, Slater & Burke (2017). Acute-weig",
+          "w": 812,
+          "h": 14
+        },
+        {
+          "n": "Mountjoy et al. (2023). 2023 Internation",
+          "w": 838,
+          "h": 14
+        },
+        {
+          "n": "Guest et al. (2021). International socie",
+          "w": 702,
+          "h": 14
+        },
+        {
+          "n": "Maughan et al. (2018). IOC consensus sta",
+          "w": 699,
+          "h": 14
+        }
+      ]
+    },
+    {
+      "route": "/mehr",
+      "breite": 1280,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "nav-sound",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/lauf",
+      "breite": 1280,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/uhr",
+      "breite": 1280,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "clock-voice",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/profil",
+      "breite": 1280,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "settings-voice",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "settings-start-card",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/trainer/wochenbericht",
+      "breite": 1280,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "report-checked",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/training",
+      "breite": 1280,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "muscle-map-front-biceps",
+          "w": 80,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-front-deltoids",
+          "w": 75,
+          "h": 21
+        },
+        {
+          "n": "muscle-map-front-trapezius",
+          "w": 35,
+          "h": 7
+        },
+        {
+          "n": "muscle-map-front-neck",
+          "w": 16,
+          "h": 17
+        },
+        {
+          "n": "muscle-map-back-neck",
+          "w": 27,
+          "h": 16
+        },
+        {
+          "n": "muscle-map-back-deltoids",
+          "w": 75,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-back-rhomboids",
+          "w": 29,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-back-adductors",
+          "w": 19,
+          "h": 17
+        }
+      ]
+    },
+    {
+      "route": "/verlauf/erinnerungen",
+      "breite": 1280,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 1280,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/impressum",
+      "breite": 1280,
+      "lang": "nb",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://world.openfoodfacts.org",
+          "w": 181,
+          "h": 15
+        },
+        {
+          "n": "ODbL 1.0",
+          "w": 51,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/diagnostik/neu",
+      "breite": 1280,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/fuel",
+      "breite": 1280,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "Ricci et al. (2025). International Socie",
+          "w": 937,
+          "h": 14
+        },
+        {
+          "n": "Reale, Slater & Burke (2017). Acute-weig",
+          "w": 812,
+          "h": 14
+        },
+        {
+          "n": "Thomas, Erdman & Burke (2016). ACSM/AND/",
+          "w": 767,
+          "h": 14
+        },
+        {
+          "n": "Ricci et al. (2025). International Socie",
+          "w": 937,
+          "h": 14
+        },
+        {
+          "n": "Reale, Slater & Burke (2017). Acute-weig",
+          "w": 812,
+          "h": 14
+        },
+        {
+          "n": "Mountjoy et al. (2023). 2023 Internation",
+          "w": 838,
+          "h": 14
+        },
+        {
+          "n": "Guest et al. (2021). International socie",
+          "w": 702,
+          "h": 14
+        },
+        {
+          "n": "Maughan et al. (2018). IOC consensus sta",
+          "w": 699,
+          "h": 14
+        }
+      ]
+    },
+    {
+      "route": "/mehr",
+      "breite": 1280,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "nav-sound",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/lauf",
+      "breite": 1280,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/plan/uhr",
+      "breite": 1280,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "clock-voice",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/profil",
+      "breite": 1280,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "settings-voice",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "settings-start-card",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/trainer/wochenbericht",
+      "breite": 1280,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "report-checked",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/training",
+      "breite": 1280,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "muscle-map-front-biceps",
+          "w": 80,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-front-deltoids",
+          "w": 75,
+          "h": 21
+        },
+        {
+          "n": "muscle-map-front-trapezius",
+          "w": 35,
+          "h": 7
+        },
+        {
+          "n": "muscle-map-front-neck",
+          "w": 16,
+          "h": 17
+        },
+        {
+          "n": "muscle-map-back-neck",
+          "w": 27,
+          "h": 16
+        },
+        {
+          "n": "muscle-map-back-deltoids",
+          "w": 75,
+          "h": 19
+        },
+        {
+          "n": "muscle-map-back-rhomboids",
+          "w": 29,
+          "h": 18
+        },
+        {
+          "n": "muscle-map-back-adductors",
+          "w": 19,
+          "h": 17
+        }
+      ]
+    },
+    {
+      "route": "/verlauf/erinnerungen",
+      "breite": 1280,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ]
+    },
+    {
+      "route": "/datenschutz",
+      "breite": 1280,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://supabase.com/privacy",
+          "w": 170,
+          "h": 15
+        },
+        {
+          "n": "https://www.netlify.com/privacy/",
+          "w": 185,
+          "h": 15
+        },
+        {
+          "n": "https://www.anthropic.com/legal/privacy",
+          "w": 232,
+          "h": 15
+        }
+      ]
+    },
+    {
+      "route": "/impressum",
+      "breite": 1280,
+      "lang": "sv",
+      "art": "ziel<24px",
+      "wert": [
+        {
+          "n": "https://world.openfoodfacts.org",
+          "w": 181,
+          "h": 15
+        },
+        {
+          "n": "ODbL 1.0",
+          "w": 51,
+          "h": 15
+        }
+      ]
+    }
+  ]
+}

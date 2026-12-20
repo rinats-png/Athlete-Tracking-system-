@@ -251,7 +251,7 @@ export function OverviewScreen() {
             <div className="px-4 py-3">
               {potential ? (
                 <>
-                  <p className="font-display text-[22px] leading-none font-semibold">
+                  <p className="font-display text-[22px] leading-tight font-semibold hyphens-auto [overflow-wrap:anywhere]">
                     {axisLabel(potential.axisId, t, locale)}
                   </p>
                   <p className="mt-1.5 text-[13px] text-ink-secondary">

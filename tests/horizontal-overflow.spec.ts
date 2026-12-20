@@ -87,6 +87,21 @@ test("R11.8 Tagebuch passt bei 320 px in die Breite", async ({ page }) => {
   expect(scrollWidth, `${scrollWidth} statt ${clientWidth}`).toBeLessThanOrEqual(clientWidth + 1);
 });
 
+/** R11.8: Lange zusammengesetzte Wörter (nl «Wedstrijduithoudingsvermogen») brechen um, statt die Seite zu verbreitern. */
+test("R11.8 Übersicht passt bei 320 px auch auf Niederländisch", async ({ page }) => {
+  await openDemo(page);
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.evaluate(() => localStorage.setItem("kydon.locale", "nl"));
+  await page.goto("/uebersicht", { waitUntil: "domcontentloaded" });
+  await page.getByText("Grootste potentieel").waitFor();
+  await page.waitForTimeout(300);
+  const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }));
+  expect(scrollWidth, `${scrollWidth} statt ${clientWidth}`).toBeLessThanOrEqual(clientWidth + 1);
+});
+
 /** R11.8: Einzeln stehende Links sind mindestens 44 px hoch, nicht nur so hoch wie ihre Textzeile. */
 test("R11.8 einzelne Links haben eine ausreichende Trefferfläche", async ({ page }) => {
   await openDemo(page);
