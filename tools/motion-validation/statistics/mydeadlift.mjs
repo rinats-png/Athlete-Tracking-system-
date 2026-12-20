@@ -42,17 +42,17 @@ export function ursache(v, regel) {
   if (n === 1) return null
   const b = regel.bilder
   const mitWinkel = b.filter((x) => x.hueft != null).length
-  if (v.ergebnis.meta.verarbeitet === 0 || mitWinkel / Math.max(1, b.length) < 0.5) return { art: 'trackingverlust', stelle: 'src/lib/pose.ts (Erkennung) / repCounter.missingPoints', text: 'Zählwinkel in weniger als der Hälfte der Bilder messbar' }
-  if (n > 1) return { art: 'doppelt', stelle: 'src/domain/repCounter.ts stepReps (Umkehr/Hysterese)', text: `${n} Wiederholungen gezählt` }
+  if (v.ergebnis.meta.verarbeitet === 0 || mitWinkel / Math.max(1, b.length) < 0.5) return { art: 'trackingverlust', fehlerart: 'Posenerkennung', stelle: 'src/lib/pose.ts (Erkennung) / repCounter.missingPoints', text: 'Zählwinkel in weniger als der Hälfte der Bilder messbar' }
+  if (n > 1) return { art: 'doppelt', fehlerart: 'Wiederholungszählung', stelle: 'src/domain/repCounter.ts stepReps (Umkehr/Hysterese)', text: `${n} Wiederholungen gezählt` }
   const sk = regel.summary.skipped
   if (sk.length) {
     const g = sk.map((s) => `${s.assessment.verdict}:${s.assessment.reason}`).join(',')
-    return { art: 'modellAbgelehnt', stelle: 'src/domain/motionModels (Bewertung des Zyklus)', text: `Zyklus erkannt, nicht gezählt (${g})` }
+    return { art: 'modellAbgelehnt', fehlerart: 'Bewegungsregel', stelle: 'src/domain/motionModels (Bewertung des Zyklus)', text: `Zyklus erkannt, nicht gezählt (${g})` }
   }
   const h = b.map((x) => x.hueft).filter((x) => x != null)
   const umfang = h.length ? Math.max(...h) - Math.min(...h) : 0
-  if (umfang < 35) return { art: 'umfangZuKlein', stelle: 'src/data/cameraExercises.ts minAmplitudeDeg / repCounter.stepReps', text: `Hüftwinkel-Umfang ${r1(umfang)}° < 35°` }
-  return { art: 'zyklusNichtGeschlossen', stelle: 'src/domain/repCounter.ts stepReps (Richtung/firstPhase der Regel)', text: `Umfang ${r1(umfang)}°, aber kein vollständiger Zyklus in der Richtung der Regel` }
+  if (umfang < 35) return { art: 'umfangZuKlein', fehlerart: 'Wiederholungszählung', stelle: 'src/data/cameraExercises.ts minAmplitudeDeg / repCounter.stepReps', text: `Hüftwinkel-Umfang ${r1(umfang)}° < 35°` }
+  return { art: 'zyklusNichtGeschlossen', fehlerart: 'Bewegungsregel', stelle: 'src/domain/repCounter.ts stepReps (Richtung/firstPhase der Regel)', text: `Umfang ${r1(umfang)}°, aber kein vollständiger Zyklus in der Richtung der Regel` }
 }
 
 export function auswerten({ endtest = false } = {}) {

@@ -102,7 +102,12 @@ async function starteBrowser(port, videos) {
   const cfg = benchmarkKonfig(videos, port)
   cfg.cacheDir = path.join(os.tmpdir(), 'kydon-benchmark-vite')
   const server = await createServer(cfg)
-  await server.listen()
+  try {
+    await server.listen()
+  } catch (err) {
+    await server.close().catch(() => {})
+    throw err
+  }
   const { chromium } = await import('playwright')
   const exe = existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined
   const browser = await chromium.launch({ executablePath: exe, args: ['--autoplay-policy=no-user-gesture-required', '--renderer-process-limit=1'] })
@@ -169,8 +174,18 @@ export async function lauf(eingabe) {
         bericht.videos.push({ id: e.id, status: 'ohnePunkte' })
         continue
       }
+      if (!br) {
+        // Startet die Seite nicht (z. B. Port belegt), scheitern alle weiteren
+        // Videos gleich: Lauf abbrechen statt jedes Video als Fehler zu zählen.
+        try {
+          br = await starteBrowser(port, videos)
+        } catch (err) {
+          bericht.abbruch = `Benchmark-Seite startet nicht: ${String(err).slice(0, 300)}`
+          protokolliereFehler(fehlerDatei, { id: e.id, art: 'start', fehler: bericht.abbruch })
+          break
+        }
+      }
       try {
-        br ??= await starteBrowser(port, videos)
         if (k.drosselung && !br.cdp) {
           br.cdp = await br.page.context().newCDPSession(br.page)
           await br.cdp.send('Emulation.setCPUThrottlingRate', { rate: k.drosselung })
@@ -225,13 +240,19 @@ export async function lauf(eingabe) {
   bericht.dauerS = Math.round((performance.now() - t0) / 100) / 10
   bericht.umgebung = umgebung
   schreibeJson(path.join(ausgabe, `_lauf-${schritt}-${bericht.start.replace(/[:.]/g, '-')}.json`), bericht, true)
+  if (bericht.abbruch) console.error(`ABGEBROCHEN: ${bericht.abbruch}`)
   console.log(`fertig: neu ${bericht.neu}, neu ausgewertet ${bericht.ausgewertet}, aktuell ${bericht.zwischenspeicher}, ohne Punkte ${bericht.ohnePunkte}, Fehler ${bericht.fehler}, ${bericht.dauerS} s (Daten: ${DATEN})`)
   return bericht
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  lauf(argumente()).catch((e) => {
-    console.error(e)
-    process.exit(1)
-  })
+  // Ausdrücklich beenden: offene Handles von Vite oder Playwright halten den
+  // Prozess sonst nach «fertig» am Leben.
+  lauf(argumente()).then(
+    (b) => process.exit(b.abbruch ? 2 : 0),
+    (e) => {
+      console.error(e)
+      process.exit(1)
+    },
+  )
 }

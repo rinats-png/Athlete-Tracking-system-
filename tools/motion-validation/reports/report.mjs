@@ -57,7 +57,7 @@ for (const r of regelIds) {
   for (const v of a.videos) {
     const u = v.regeln[r]?.ursache
     if (!u) continue
-    ursachen[u.art] ??= { anzahl: 0, stelle: u.stelle, beispiele: [] }
+    ursachen[u.art] ??= { anzahl: 0, fehlerart: u.fehlerart, stelle: u.stelle, beispiele: [] }
     ursachen[u.art].anzahl++
     if (ursachen[u.art].beispiele.length < 3) ursachen[u.art].beispiele.push(u.text)
   }
@@ -89,6 +89,15 @@ for (const r of regelIds) {
       for (const [k, n] of Object.entries(v.regeln[r]?.ansicht ?? {})) o[k] = (o[k] ?? 0) + n
       return o
     }, {}),
+    fehlerarten: {
+      hinweis: 'Getrennt nach Fehlerart (Betreiberentscheidung API-Recherche). Winkelberechnung ohne unabhängige Referenz nicht als Fehler bewertbar (nur Vergleich mit den MediaPipe-Winkeln des Datensatzes).',
+      Posenerkennung: { videosMitTrackingverlust: a.videos.filter((v) => (v.regeln[r]?.trackingverluste ?? 0) > 0).length, bilderOhneRegelpunkte: a.videos.reduce((s, v) => s + (v.regeln[r]?.bilderOhneRegelpunkte ?? 0), 0), bilderOhnePerson: a.videos.reduce((s, v) => s + v.ohnePerson, 0), zaehlfehlerDadurch: a.videos.filter((v) => v.regeln[r]?.ursache?.fehlerart === 'Posenerkennung').length },
+      Bewegungsregel: { zaehlfehler: a.videos.filter((v) => v.regeln[r]?.ursache?.fehlerart === 'Bewegungsregel').length },
+      Wiederholungszaehlung: { zaehlfehler: a.videos.filter((v) => v.regeln[r]?.ursache?.fehlerart === 'Wiederholungszählung').length },
+      Winkelberechnung: { bewertbar: false },
+      zeitlicheAuswertung: { wiederholungenOhneBelastbareZeit: reps.filter((x) => !x.zeitBelastbar).length, wiederholungen: reps.length, zeitstempelAbweichungMaxS: Math.max(0, ...a.videos.map((v) => v.zeitabweichungMax ?? 0)) },
+      Perspektiverkennung: { videosMehrheitNichtSeitlich: a.videos.filter((v) => { const an = v.regeln[r]?.ansicht ?? {}; return (an.side ?? 0) < (an.front ?? 0) + (an.unclear ?? 0) }).length },
+    },
     abweichungZuMitgeliefertenWinkeln: { hinweis: 'Mitgelieferte Winkel stammen aus MediaPipe: Vergleich zweier Kameraverfahren, KEINE unabhängige Referenz. KYDON-Rumpf als 90° − Neigung gegen die Waagerechte.', huefte: abw('huefte'), knie: abw('knie'), rumpf: abw('rumpf') },
     ursachen,
   }
