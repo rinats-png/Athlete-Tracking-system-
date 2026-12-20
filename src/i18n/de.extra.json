@@ -5353,5 +5353,254 @@
       "cancel": "Messung abbrechen",
       "starting": "Kamera und Erkennung werden geladen …"
     }
+  },
+  "jump": {
+    "eyebrow": "Bewegungsanalyse",
+    "title": "Sprung per Kamera",
+    "intro": "Flugzeit, Sprunghöhe, Kontaktzeit und RSI aus einem Zeitlupenvideo – ausgewertet auf deinem Gerät.",
+    "entry": "Sprung per Kamera",
+    "entrySub": "Experimentell · Zeitlupe, seitlich gefilmt",
+    "unvalidated": "Experimentell · nicht validiert",
+    "unvalidatedNote": "Die Werte stammen aus geschätzten Körperpunkten und sind noch nicht gegen Kontaktmatte oder Kraftmessplatte geprüft. Jeder Wert steht mit seinem Band. Nichts davon wird als Testergebnis gespeichert.",
+    "previewOnly": {
+      "title": "Noch im Versuch",
+      "body": "Die Sprungauswertung per Kamera ist noch nicht gegen ein Messgerät geprüft und deshalb nur in der Vorschau sichtbar."
+    },
+    "test": {
+      "label": "Test",
+      "cmj": "CMJ",
+      "sj": "SJ",
+      "dj": "Drop Jump",
+      "rj": "Serie",
+      "single": "Einbeinig",
+      "slj": "Weitsprung"
+    },
+    "testName": {
+      "cmj": "Countermovement Jump",
+      "sj": "Squat Jump",
+      "dj": "Drop Jump",
+      "rj": "Sprungserie",
+      "single": "Einbeiniger Sprung",
+      "slj": "Standweitsprung"
+    },
+    "testHint": {
+      "cmj": "Hände in die Hüften, ruhig stehen, zügig in die Hocke und ohne Pause maximal springen. Auf beiden Füßen landen, danach ruhig stehen.",
+      "sj": "Hocke einnehmen und ruhig halten, dann ohne Nachfedern springen. Ein Absinken vor dem Absprung meldet die App.",
+      "dj": "Von der Box nach vorn fallen lassen, beidbeinig landen und sofort so hoch wie möglich abspringen. Boxhöhe unten eintragen.",
+      "rj": "Mehrere Sprünge nacheinander mit kurzem Bodenkontakt. Gewertet werden alle Sprünge im Video.",
+      "single": "Auf einem Bein stehen, der andere Fuß bleibt in der Luft. Für den Seitenvergleich je Bein ein Video.",
+      "slj": "Seitlich filmen, Telefon quer. Für die Weite zwei Bodenpunkte mit bekanntem Abstand antippen, zum Beispiel an einem Maßband in der Sprungebene."
+    },
+    "setup": {
+      "title": "So filmen",
+      "side": "Seitlich, Telefon ruhig auf Hüfthöhe (Stativ oder abgelegt), ganzer Körper mit Füßen im Bild.",
+      "slow": "Zeitlupe mit 120 oder 240 Bildern je Sekunde. Unter 100 Bildern je Sekunde gibt die App keine Werte aus.",
+      "still": "Vor und nach dem Sprung etwa eine Sekunde ruhig stehen – daraus bestimmt die App den Boden.",
+      "light": "Helles Licht, Schuhe gut vom Boden unterscheidbar, nichts vor den Füßen."
+    },
+    "slow": {
+      "label": "Zeitlupenfaktor",
+      "note": "Manche Telefone speichern Zeitlupen gedehnt: 240 Bilder je Sekunde, abgespielt mit 30, ergibt Faktor 8. Läuft die Datei normal schnell, bleibt der Faktor 1. Die App prüft den Faktor an der Flugbahn der Hüfte.",
+      "x": "×{{n}}"
+    },
+    "drop": {
+      "label": "Boxhöhe",
+      "note": "Nur für das Prüfprotokoll. RSI-Werte verschiedener Boxhöhen sind nicht vergleichbar."
+    },
+    "record": "Aufnehmen",
+    "choose": "Video wählen",
+    "loading": "Video wird geöffnet …",
+    "unreadable": "Dieses Video lässt sich hier nicht lesen. Versuche eine andere Datei oder einen anderen Browser.",
+    "empty": "Im Video wurden zu wenige Bilder gelesen.",
+    "privacy": "Das Video bleibt auf deinem Gerät. Gespeichert werden weder Video noch Körperpunkte noch Werte.",
+    "analyze": "Auswerten",
+    "again": "Neues Video",
+    "cancel": "Abbrechen",
+    "progress": {
+      "model": "Posenmodell wird geladen …",
+      "reading": "Bild für Bild: {{percent}} %"
+    },
+    "modelError": "Das Posenmodell ließ sich nicht laden. Absprung und Landung kannst du unten von Hand setzen.",
+    "settingsTitle": "Test und Zeitlupenfaktor",
+    "settingsNote": "Eine Änderung rechnet aus denselben Bildern neu; deine Korrekturen beginnen dann von vorn.",
+    "calib": {
+      "title": "Kalibrierung für die Weite",
+      "note": "Zwei Punkte am Boden in der Sprungebene, deren Abstand du kennst. Je weiter auseinander, desto genauer.",
+      "hint": "Tippe Punkt {{n}} von 2 an.",
+      "set": "Beide Punkte gesetzt.",
+      "meters": "Abstand der Punkte",
+      "clear": "Punkte neu setzen",
+      "missing": "Ohne Kalibrierung zeigt die App keine Weite."
+    },
+    "timing": {
+      "title": "Zeitbasis",
+      "note": "Gezählt wird mit den Zeitstempeln der Bilder selbst, nicht mit der Angabe der Datei. Jeder Zeitpunkt ist mindestens auf einen Bildabstand unsicher.",
+      "fps": "{{fps}} Bilder je echte Sekunde",
+      "frames": "{{count}} Bilder, Bildabstand {{ms}} ms",
+      "file": "Datei: {{fps}} Bilder je Sekunde ({{ms}} ms), Zeitlupenfaktor {{n}}",
+      "dropped": "Beim Lesen übersprungene Bilder: {{count}}",
+      "truncated": "Nach {{count}} Bildern abgebrochen – kürzeres Video wählen.",
+      "issue": {
+        "seek": "Dieser Browser liefert keine Bildzeitstempel. Ohne sie gibt die App keine Zeiten aus.",
+        "too_few_frames": "Zu wenige Bilder für eine Auswertung.",
+        "fps": "Nur {{fps}} Bilder je echte Sekunde – zu grob, mindestens 100 sind nötig. Bei einer Zeitlupe den Faktor prüfen."
+      }
+    },
+    "timebase": {
+      "consistent": "Die Flugbahn der Hüfte passt zur Schwerkraft – Zeitbasis plausibel.",
+      "inconsistent": "Die Flugbahn passt nicht zur Schwerkraft – vermutlich stimmt der Zeitlupenfaktor nicht. Werte zurückgehalten.",
+      "suggest": "Mit Faktor {{n}} neu rechnen"
+    },
+    "signals": {
+      "no_person": "Keine Person erkannt. Absprung und Landung kannst du von Hand setzen.",
+      "no_legs": "Beine und Füße wurden nicht durchgehend erkannt. Absprung und Landung kannst du von Hand setzen.",
+      "no_stand": "Kein ruhiger Stand gefunden – daraus kommt der Boden. Vor und nach dem Sprung ruhig stehen. Von Hand setzen geht trotzdem."
+    },
+    "fail": {
+      "no_signals": "Ohne Körperpunkte gibt es keine Vorschläge.",
+      "no_flight": "Kein Flug erkannt.",
+      "dj_no_drop": "Kein Fallen von der Box erkannt. Ist der richtige Test gewählt?",
+      "too_few_jumps": "Weniger als zwei Sprünge erkannt. Für einen Einzelsprung CMJ wählen."
+    },
+    "result": {
+      "title": "Messwerte",
+      "flightMs": "Flugzeit",
+      "heightCm": "Sprunghöhe",
+      "contactMs": "Kontaktzeit",
+      "rsi": "RSI",
+      "distance": "Weite",
+      "count": "Sprünge",
+      "band": "Band {{lo}}–{{hi}}",
+      "best": "Höchster: Sprung {{n}}",
+      "meanNote": "Mittelwerte über alle Sprünge mit gezeigtem Wert; ± ist das halbe Band.",
+      "manual": "Mit Handkorrektur · nicht validiert",
+      "incomplete": "Absprung und Landung sind noch nicht vollständig gesetzt.",
+      "formula": "Höhe = g · t² / 8 aus der Flugzeit (Bosco u. a. 1983). RSI = Höhe in m / Kontaktzeit in s.",
+      "sljHeight": "Beim Standweitsprung gilt die Höhe aus der Flugzeit nicht.",
+      "omit": {
+        "timing": "nicht ausgegeben – Zeitbasis zu grob",
+        "timebase": "zurückgehalten – Zeitlupenfaktor prüfen",
+        "implausible": "nicht ausgegeben – außerhalb des plausiblen Bereichs",
+        "band": "nicht ausgegeben – Band zu breit, mehr Bilder je Sekunde nötig"
+      }
+    },
+    "warn": {
+      "several_jumps": "Mehrere Flüge im Video – gewertet ist der längste.",
+      "landing_flexed": "Bei der Landung war die Hüfte tiefer als beim Absprung. Dann verlängert sich die Flugzeit und die Höhe wird überschätzt (Linthorne 2001).",
+      "sj_countermovement": "Vor dem Absprung ist die Hüfte abgesunken – eine Gegenbewegung, kein reiner Squat Jump.",
+      "sj_no_hold": "Kein ruhiges Halten in der Hocke erkannt.",
+      "irregular_frames": "Die Bildabstände schwanken stark (variable Bildrate).",
+      "pose_gaps": "In vielen Bildern wurde keine Person erkannt.",
+      "event_gap": "Am Absprung oder an der Landung fehlen Bilder – das Band ist entsprechend breiter.",
+      "single_both_feet": "Beim Absprung waren beide Füße am Boden.",
+      "floor_from_contact": "Kein ruhiger Stand: der Boden wurde aus den Bodenkontakten geschätzt.",
+      "timebase_unchecked": "Die Zeitbasis ließ sich nicht an der Flugbahn prüfen. Zeitlupenfaktor selbst prüfen."
+    },
+    "sides": {
+      "title": "Seitenvergleich",
+      "note": "Je Bein ein Video auswerten und den Wert merken. Die Werte bleiben nur, bis du diese Seite verlässt. Ein Unterschied zählt erst, wenn sich die Bänder nicht überlappen.",
+      "leg": "Sprungbein: {{side}}",
+      "unknown": "Sprungbein nicht eindeutig erkannt.",
+      "keep": "Als {{side}} merken",
+      "kept": "{{side}}: {{value}} cm (Band {{lo}}–{{hi}})",
+      "within": "Der Unterschied liegt im Messfehler.",
+      "outside": "{{side}} {{diff}} cm höher – größer als der Messfehler."
+    },
+    "side": {
+      "L": "links",
+      "R": "rechts"
+    },
+    "feet": {
+      "title": "Linker und rechter Fuß",
+      "note": "Zeitpunkt jedes Fußes einzeln aus den Fußpunkten. Ein Unterschied zählt nur, wenn er größer ist als der Messfehler beider Füße.",
+      "takeoff": "Absprung: Fuß {{side}} {{ms}} ms später (Messfehler ± {{u}} ms)",
+      "landing": "Landung: Fuß {{side}} {{ms}} ms später (Messfehler ± {{u}} ms)",
+      "takeoffWithin": "Absprung: kein Unterschied über dem Messfehler (± {{u}} ms)",
+      "landingWithin": "Landung: kein Unterschied über dem Messfehler (± {{u}} ms)"
+    },
+    "kin": {
+      "title": "Bewegung im Bild",
+      "side": "Seite zur Kamera: {{side}}",
+      "note": "Winkel im Bild (2D), keine anatomischen Gelenkwinkel und kein Technikurteil. Sie stimmen nur, wenn senkrecht zur Sprungrichtung gefilmt wurde.",
+      "depth": "Bewegungstiefe",
+      "depthValue": "{{pct}} % der Beinlänge",
+      "knee": "Kleinster Kniewinkel vor dem Absprung",
+      "hip": "Kleinster Hüftwinkel vor dem Absprung",
+      "landingKnee": "Kleinster Kniewinkel nach der Landung"
+    },
+    "editor": {
+      "title": "Bild für Bild",
+      "note": "Die Vorschläge lassen sich überschreiben: Ereignis wählen, Bild suchen, setzen. Absprung = erstes Bild ohne Bodenkontakt, Landung = erstes Bild mit Bodenkontakt.",
+      "events": "Ereignisse",
+      "takeoff": "Absprung {{n}}",
+      "landing": "Landung {{n}}",
+      "auto": "Vorschlag",
+      "manual": "von Hand",
+      "frame": "Bild {{n}} von {{total}} · {{ms}} ms",
+      "prev": "1 Bild zurück",
+      "next": "1 Bild vor",
+      "prev10": "10 Bilder zurück",
+      "next10": "10 Bilder vor",
+      "set": "{{event}} hier setzen",
+      "reset": "Vorschlag wiederherstellen",
+      "state": "{{event}}: Bild {{n}}, {{ms}} ms ± {{u}} ms",
+      "order": "So passt die Reihenfolge nicht – jeder Absprung muss vor seiner Landung liegen.",
+      "timeline": "Höhe des tiefsten Fußpunkts über dem Boden; gestrichelt die Erkennungsschwelle.",
+      "manualMode": "Von Hand setzen",
+      "addJump": "Weiteren Sprung anfügen"
+    },
+    "ref": {
+      "title": "Abgleich mit einem Messgerät",
+      "note": "Zum Prüfen der Kamera: denselben Sprung zugleich mit Kontaktmatte oder Kraftmessplatte messen und hier eintragen. Nichts wird übertragen; das Protokoll lädst nur du herunter.",
+      "device": "Gerät",
+      "devicePlaceholder": "z. B. Kontaktmatte",
+      "flight": "Flugzeit vom Gerät",
+      "contact": "Kontaktzeit vom Gerät",
+      "inBand": "Der Gerätewert liegt im Band der Kamera (Abweichung {{diff}} ms).",
+      "outBand": "Der Gerätewert liegt außerhalb des Bandes der Kamera (Abweichung {{diff}} ms).",
+      "download": "Prüfprotokoll herunterladen",
+      "downloadNote": "JSON mit Zeitbasis, Ereignissen, Werten mit Band, Hinweisen und Gerätewert – kein Video, keine Körperpunkte."
+    }
+  },
+  "motionModel": {
+    "skipped": "Nicht gezählt: {{n}} · zuletzt {{reason}}",
+    "rejected": "passt nicht zur Übung ({{feature}})",
+    "unassessable": "nicht bewertbar ({{why}})",
+    "reason": {
+      "view": "falsche Ansicht",
+      "occluded": "Körperpunkte verdeckt",
+      "lowVisibility": "Erkennung unsicher",
+      "fewFrames": "zu wenige Bilder",
+      "sequence": "Ablauf unvollständig",
+      "landing": "Landung nach dem Sprung"
+    },
+    "req": {
+      "trunkUpright": "Oberkörper aufrecht",
+      "trunkInclined": "Oberkörper vorgeneigt",
+      "lying": "Rückenlage",
+      "armAway": "Arm vom Rumpf weg",
+      "armAtSide": "Oberarm am Körper",
+      "upperArmBack": "Oberarm nach hinten",
+      "armsStraight": "Arme gestreckt",
+      "armsLocked": "Arme oben gestreckt",
+      "handRises": "Hand steigt",
+      "handPathLevel": "Hand zieht waagerecht",
+      "handsOverhead": "Hände über dem Kopf",
+      "handsAtShoulder": "Hände auf Schulterhöhe",
+      "handsAboveShoulders": "Hände über den Schultern",
+      "handsLow": "Hände unten",
+      "handsAtChest": "Hände auf Brusthöhe",
+      "handsForward": "Hände vorn",
+      "handsBelowKnee": "Hände unter Kniehöhe",
+      "bodyRises": "Körper steigt",
+      "hipDescends": "Hüfte senkt sich",
+      "kneeAndHip": "Knie und Hüfte beugen gemeinsam",
+      "hipDominant": "Beugung aus der Hüfte",
+      "feetStayDown": "Füße bleiben unten",
+      "legsStraight": "Beine gestreckt",
+      "kneesBent": "Knie gebeugt",
+      "seated": "Sitzposition",
+      "shouldersElevated": "Schultern erhöht"
+    }
   }
 }

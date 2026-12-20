@@ -2,12 +2,12 @@
   "stand": "R12.1b",
   "erstellt": "20.12.2026",
   "zaehlung": {
-    "0": 5,
+    "0": 4,
     "1": 1,
     "2": 3,
     "3": 2,
-    "4": 43,
-    "5": 136,
+    "4": 39,
+    "5": 141,
     "6": 0
   },
   "eintraege": [
@@ -1019,22 +1019,32 @@
       "id": "M25",
       "bereich": "Messen",
       "funktion": "Sprunghöhe per Kamera (Analyse einer Zeitlupenaufnahme)",
-      "zustand": 0,
+      "zustand": 4,
       "belege": {
-        "code": [],
-        "route": null,
-        "tests": [],
+        "code": [
+          "src/domain/jump.ts",
+          "src/features/motion/JumpAnalysisScreen.tsx"
+        ],
+        "route": "/plan/sprung",
+        "tests": [
+          "tests/jump.spec.ts",
+          "tests/jumpScreen.spec.ts"
+        ],
         "doku": [
-          "docs/offen.md"
+          "docs/r12/sprungdiagnostik.md"
         ]
       },
-      "plan": "unbekannt",
-      "flag": null,
+      "plan": "Vorschau",
+      "flag": "VITE_TRAINING_PLAN=preview (Freigabe «ungeprüft»)",
       "externeFreigabe": "messgeraet",
       "luecken": [
-        "Beschlossen, nicht gebaut; erst nach Prüfung gegen Kraftplatte/Sprungmatte (docs/offen.md «Wartet auf mich»)"
+        "Entwicklungsstufe 3 (synthetisch geprüft); keine echten Aufnahmen, kein Vergleich gegen Kraftplatte oder Sprungmatte",
+        "Sichtbar nur in der Vorschau; Werte werden als «nicht validiert» gekennzeichnet",
+        "Systematische Abweichung der Flugzeit ab ≥ 3 px Rauschen (src/domain/jump.ts, kinkFit) offen",
+        "Speicherung wartet auf R12.9 (eigene Art «jump» in den Bewegungsdaten)"
       ],
-      "behebbarImUmfang": false
+      "behebbarImUmfang": false,
+      "r12": "R12.12: 0 → 4. Einstieg im Plan über die Oberfläche geprüft (jumpScreen.spec.ts); bewusst nicht 5, solange nur synthetisch geprüft"
     },
     {
       "id": "E01",
@@ -1362,7 +1372,7 @@
       "id": "E14",
       "bereich": "Einordnen und Auswerten",
       "funktion": "Sportmodul: Kennzahlen der eigenen Sportart, Feldphysiologie",
-      "zustand": 4,
+      "zustand": 5,
       "belege": {
         "code": [
           "src/features/sport/SportModuleScreen.tsx",
@@ -1372,17 +1382,17 @@
         "route": "/sportmodul",
         "tests": [
           "sport-module.spec.ts › mit Sportart stehen die Kennzahlen da — auch die ungemessenen",
-          "sport-module.spec.ts › der Bildschirm bewertet nichts"
+          "sport-module.spec.ts › der Bildschirm bewertet nichts",
+          "r12-ablauf-rest.spec.ts › ohne Sportart führt der Weg ins Profil; mit Sportart stehen die Kennzahlen da, eine Messung zählt, Neuladen bleibt"
         ],
         "doku": []
       },
       "plan": "elite",
       "flag": null,
       "externeFreigabe": "fachlich",
-      "luecken": [
-        "Nur Anzeige geprüft"
-      ],
-      "behebbarImUmfang": false
+      "luecken": [],
+      "behebbarImUmfang": false,
+      "r12": "R12.1b (Nachtrag): Nutzerablauf über die Oberfläche belegt"
     },
     {
       "id": "E15",
@@ -3181,13 +3191,14 @@
       "luecken": [
         "Nur gegen nachgebildete Antworten geprüft"
       ],
-      "behebbarImUmfang": false
+      "behebbarImUmfang": false,
+      "r12": "R12.1b (Nachtrag): Ablauf nur gegen nachgebildete Open-Food-Facts-Antworten (tests/nutrition.spec.ts); ohne Netz nicht belegbar → bleibt 4"
     },
     {
       "id": "N03",
       "bereich": "Ernährung und Fuel",
       "funktion": "Energiebedarf (Grundumsatz, PAL, beobachteter Umsatz)",
-      "zustand": 4,
+      "zustand": 5,
       "belege": {
         "code": [
           "src/domain/nutrition.ts",
@@ -3196,17 +3207,17 @@
         "route": "/ernaehrung",
         "tests": [
           "nutrition.spec.ts › beobachteter Umsatz: Zielsteuerung!C11 = 2909",
-          "nutrition.spec.ts › die Referenz ist kein Ziel"
+          "nutrition.spec.ts › die Referenz ist kein Ziel",
+          "r12-ablauf-rest.spec.ts › Profil und Gewicht ergeben den berechneten Umsatz; PAL bleibt nach Neuladen; Mahlzeit anlegen, abbrechen, ungültig, löschen"
         ],
         "doku": []
       },
       "plan": "pro",
       "flag": null,
       "externeFreigabe": null,
-      "luecken": [
-        "Nur Fachlogik und Anzeige"
-      ],
-      "behebbarImUmfang": true
+      "luecken": [],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b (Nachtrag): Nutzerablauf über die Oberfläche belegt"
     },
     {
       "id": "N04",
@@ -3239,7 +3250,7 @@
       "id": "N05",
       "bereich": "Ernährung und Fuel",
       "funktion": "Fuel-Kontext (Hitze, Kälte, Reise) und Kampfsport-Hinweise zur Gewichtsklasse",
-      "zustand": 4,
+      "zustand": 5,
       "belege": {
         "code": [
           "src/data/fuelContext.ts",
@@ -3248,7 +3259,8 @@
         "route": "/fuel",
         "tests": [
           "fuelContext.spec.ts › Hitze, Kälte, Reise, Zeitzonen wählen die passenden Hinweise",
-          "fuelCombat.spec.ts › Kampfsport mit Gewichtsklasse trägt den Hinweis, Fechten und Teamsport nicht"
+          "fuelCombat.spec.ts › Kampfsport mit Gewichtsklasse trägt den Hinweis, Fechten und Teamsport nicht",
+          "r12-ablauf-rest.spec.ts › Marathon: Hitze ergänzt Hinweise, ohne die Spanne zu ändern; Judo: Gewichtsklasse und Turniertag; Sportwechsel bleibt nach Neuladen"
         ],
         "doku": []
       },
@@ -3256,9 +3268,10 @@
       "flag": null,
       "externeFreigabe": "fachlich",
       "luecken": [
-        "Regeln mit Evidenz «low/expert»; fachliche Prüfung offen"
+        "Regeln mit Evidenz «low/expert»; fachliche Prüfung offen (Inhalt, nicht Ablauf)"
       ],
-      "behebbarImUmfang": false
+      "behebbarImUmfang": false,
+      "r12": "R12.1b (Nachtrag): Nutzerablauf über die Oberfläche belegt"
     },
     {
       "id": "N06",
@@ -3754,7 +3767,8 @@
       "luecken": [
         "Nur gegen nachgebildeten Server; Einladung → Beitritt mit zwei echten Konten nicht durchlaufen"
       ],
-      "behebbarImUmfang": false
+      "behebbarImUmfang": false,
+      "r12": "R12.1b (Nachtrag): Einladung → Beitritt braucht zwei echte Konten am Server; nur nachgebildet → bleibt 4"
     },
     {
       "id": "C13",
@@ -3800,7 +3814,8 @@
       "luecken": [
         "Zustellung am echten Gerät nicht belegt"
       ],
-      "behebbarImUmfang": false
+      "behebbarImUmfang": false,
+      "r12": "R12.1b (Nachtrag): Zustellung am Endgerät (Push) nicht lokal belegbar → bleibt 4"
     },
     {
       "id": "C15",
@@ -3881,7 +3896,7 @@
       "id": "C18",
       "bereich": "Trainer und Team",
       "funktion": "Höchstalter je Test für die Coach-Empfehlung",
-      "zustand": 4,
+      "zustand": 5,
       "belege": {
         "code": [
           "src/features/plan/CoachMaxAgeSheet.tsx",
@@ -3889,17 +3904,17 @@
         ],
         "route": "/plan/pruefung",
         "tests": [
-          "coachRecommend.spec.ts › Höchstalter einstellbar: Grenzen 14–730 Tage, Auflösung Test vor Produktwert je Test vor eigenem Standard vor Produktstandard"
+          "coachRecommend.spec.ts › Höchstalter einstellbar: Grenzen 14–730 Tage, Auflösung Test vor Produktwert je Test vor eigenem Standard vor Produktstandard",
+          "r12-ablauf-rest.spec.ts › über Training → Plan wählen → berechnen: Standard und Wert je Test einstellen, Grenze, zurücksetzen, nach Neuladen erhalten"
         ],
         "doku": []
       },
       "plan": "frei",
       "flag": "VITE_TRAINING_PLAN=preview",
       "externeFreigabe": null,
-      "luecken": [
-        "Kein Oberflächen-Prüffall für das Einstellblatt"
-      ],
-      "behebbarImUmfang": true
+      "luecken": [],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b (Nachtrag): Nutzerablauf über die Oberfläche belegt"
     },
     {
       "id": "C19",
@@ -4098,7 +4113,8 @@
       "luecken": [
         "Kein Prüffall"
       ],
-      "behebbarImUmfang": true
+      "behebbarImUmfang": true,
+      "r12": "R12.1b (Nachtrag): Service-Worker-Update braucht zwei aufeinanderfolgende Baufassungen und einen echten Browser-Update-Zyklus; kein stabiler lokaler Prüffall → bleibt 4"
     },
     {
       "id": "U01",
@@ -4448,13 +4464,14 @@
       "luecken": [
         "Kein Prüffall für die Erfassung selbst"
       ],
-      "behebbarImUmfang": true
+      "behebbarImUmfang": true,
+      "r12": "R12.1b (Nachtrag): Fehlererfassung sendet an die Funktion «track» (Server) hinter Einwilligung; nur nachgebildet prüfbar → bleibt 4"
     },
     {
       "id": "X01",
       "bereich": "Plattform und Qualität",
       "funktion": "Acht Sprachen (de, en, fr, es, nl, da, nb, sv)",
-      "zustand": 4,
+      "zustand": 5,
       "belege": {
         "code": [
           "src/i18n/*.json",
@@ -4463,7 +4480,8 @@
         "route": "(global)",
         "tests": [
           "i18n.spec.ts › ${lang}: dieselben Schlüssel, dieselben Platzhalter, keine Leerstelle",
-          "libraryI18n.spec.ts › ${lang}: jeder sichtbare Text übersetzt, Zahlen und Kennungen gleich, keine verwaisten Einträge"
+          "libraryI18n.spec.ts › ${lang}: jeder sichtbare Text übersetzt, Zahlen und Kennungen gleich, keine verwaisten Einträge",
+          "r12-ablauf-rest.spec.ts › Sprache im Profil wechseln: Oberfläche und Dokumentsprache folgen, nach Neuladen erhalten, Messdaten bleiben, zurück auf Deutsch"
         ],
         "doku": []
       },
@@ -4475,7 +4493,8 @@
         "Admin-Bereich nur deutsch",
         "Muttersprachliche Prüfung der Übersetzungen offen"
       ],
-      "behebbarImUmfang": true
+      "behebbarImUmfang": true,
+      "r12": "R12.1b (Nachtrag): Nutzerablauf über die Oberfläche belegt"
     },
     {
       "id": "X02",
@@ -4643,5 +4662,5 @@
       "behebbarImUmfang": true
     }
   ],
-  "nachgefuehrt": "R12.1b: 20 Einträge 4 → 5 durch Nutzerablauf-Prüffälle; K03 2 → 4 und N06 0 → 2 von R12.1a übernommen"
+  "nachgefuehrt": "R12.1b: 20 Einträge 4 → 5 durch Nutzerablauf-Prüffälle; K03 2 → 4 und N06 0 → 2 von R12.1a übernommen | Nachtrag: E14, N03, N05, C18, X01 4 → 5 | R12.12: M25 0 → 4 (nur Vorschau, Stufe 3)"
 }

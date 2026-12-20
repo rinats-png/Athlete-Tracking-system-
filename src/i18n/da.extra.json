@@ -5353,5 +5353,254 @@
       "cancel": "Afbryd måling",
       "starting": "Kamera og genkendelse indlæses …"
     }
+  },
+  "jump": {
+    "eyebrow": "Bevægelsesanalyse",
+    "title": "Spring med kamera",
+    "intro": "Flyvetid, springhøjde, kontakttid og RSI fra en slowmotion-video – analyseret på din enhed.",
+    "entry": "Spring med kamera",
+    "entrySub": "Eksperimentel · slowmotion, filmet fra siden",
+    "unvalidated": "Eksperimentel · ikke valideret",
+    "unvalidatedNote": "Værdierne stammer fra estimerede kropspunkter og er endnu ikke kontrolleret mod en kontaktmåtte eller kraftplatform. Hver værdi står med sit bånd. Intet gemmes som testresultat.",
+    "previewOnly": {
+      "title": "Stadig på forsøgsstadiet",
+      "body": "Springanalysen med kamera er endnu ikke kontrolleret mod et måleinstrument og er derfor kun synlig i forhåndsvisningen."
+    },
+    "test": {
+      "label": "Test",
+      "cmj": "CMJ",
+      "sj": "SJ",
+      "dj": "Drop jump",
+      "rj": "Serie",
+      "single": "Ét ben",
+      "slj": "Længdespring"
+    },
+    "testName": {
+      "cmj": "Countermovement jump",
+      "sj": "Squat jump",
+      "dj": "Drop jump",
+      "rj": "Springserie",
+      "single": "Spring på ét ben",
+      "slj": "Stående længdespring"
+    },
+    "testHint": {
+      "cmj": "Hænderne i siden, stå stille, gå hurtigt ned i knæ og spring maksimalt uden pause. Land på begge fødder, og stå derefter stille.",
+      "sj": "Gå ned i squat og hold stillingen, spring derefter uden at fjedre. Appen melder, hvis du synker før afsættet.",
+      "dj": "Lad dig falde fremad fra kassen, land på begge fødder, og spring straks så højt som muligt. Indtast kassens højde nedenfor.",
+      "rj": "Flere spring i træk med kort jordkontakt. Alle spring i videoen tælles.",
+      "single": "Stå på ét ben, den anden fod bliver i luften. Til sidesammenligning én video pr. ben.",
+      "slj": "Film fra siden med telefonen på tværs. Til længden trykker du på to punkter på gulvet med kendt afstand, fx på et målebånd i springets plan."
+    },
+    "setup": {
+      "title": "Sådan filmer du",
+      "side": "Fra siden, telefonen roligt i hoftehøjde (stativ eller lagt fra), hele kroppen med fødder i billedet.",
+      "slow": "Slowmotion med 120 eller 240 billeder i sekundet. Under 100 billeder i sekundet giver appen ingen værdier.",
+      "still": "Stå stille cirka et sekund før og efter springet – ud fra det finder appen gulvet.",
+      "light": "Godt lys, sko tydeligt adskilt fra gulvet, intet foran fødderne."
+    },
+    "slow": {
+      "label": "Slowmotion-faktor",
+      "note": "Nogle telefoner gemmer slowmotion strakt: 240 billeder i sekundet afspillet med 30 giver faktor 8. Afspilles filen i normal hastighed, bliver faktoren 1. Appen kontrollerer faktoren ud fra hoftens flyvebane.",
+      "x": "×{{n}}"
+    },
+    "drop": {
+      "label": "Kassehøjde",
+      "note": "Kun til testprotokollen. RSI-værdier fra forskellige kassehøjder kan ikke sammenlignes."
+    },
+    "record": "Optag",
+    "choose": "Vælg video",
+    "loading": "Åbner video …",
+    "unreadable": "Denne video kan ikke læses her. Prøv en anden fil eller en anden browser.",
+    "empty": "Der blev læst for få billeder fra videoen.",
+    "privacy": "Videoen bliver på din enhed. Hverken video, kropspunkter eller værdier gemmes.",
+    "analyze": "Analysér",
+    "again": "Ny video",
+    "cancel": "Annullér",
+    "progress": {
+      "model": "Indlæser posemodel …",
+      "reading": "Billede for billede: {{percent}} %"
+    },
+    "modelError": "Posemodellen kunne ikke indlæses. Du kan sætte afsæt og landing manuelt nedenfor.",
+    "settingsTitle": "Test og slowmotion-faktor",
+    "settingsNote": "En ændring regner igen ud fra de samme billeder; dine rettelser starter så forfra.",
+    "calib": {
+      "title": "Kalibrering til længden",
+      "note": "To punkter på gulvet i springets plan, hvis afstand du kender. Jo længere fra hinanden, jo mere præcist.",
+      "hint": "Tryk på punkt {{n}} af 2.",
+      "set": "Begge punkter er sat.",
+      "meters": "Afstand mellem punkterne",
+      "clear": "Sæt punkterne igen",
+      "missing": "Uden kalibrering viser appen ingen længde."
+    },
+    "timing": {
+      "title": "Tidsbasis",
+      "note": "Der tælles med billedernes egne tidsstempler, ikke med filens angivelse. Hvert tidspunkt er usikkert med mindst ét billedinterval.",
+      "fps": "{{fps}} billeder pr. ægte sekund",
+      "frames": "{{count}} billeder, billedinterval {{ms}} ms",
+      "file": "Fil: {{fps}} billeder i sekundet ({{ms}} ms), slowmotion-faktor {{n}}",
+      "dropped": "Billeder sprunget over under læsning: {{count}}",
+      "truncated": "Stoppet efter {{count}} billeder – vælg en kortere video.",
+      "issue": {
+        "seek": "Denne browser giver ingen tidsstempler for billederne. Uden dem giver appen ingen tider.",
+        "too_few_frames": "For få billeder til en analyse.",
+        "fps": "Kun {{fps}} billeder pr. ægte sekund – for groft, der skal mindst 100 til. Ved slowmotion skal faktoren kontrolleres."
+      }
+    },
+    "timebase": {
+      "consistent": "Hoftens flyvebane passer til tyngdekraften – tidsbasis plausibel.",
+      "inconsistent": "Flyvebanen passer ikke til tyngdekraften – slowmotion-faktoren er sandsynligvis forkert. Værdier tilbageholdt.",
+      "suggest": "Regn igen med faktor {{n}}"
+    },
+    "signals": {
+      "no_person": "Ingen person genkendt. Du kan sætte afsæt og landing manuelt.",
+      "no_legs": "Ben og fødder blev ikke genkendt hele vejen. Du kan sætte afsæt og landing manuelt.",
+      "no_stand": "Ingen rolig stilling fundet – ud fra den findes gulvet. Stå stille før og efter springet. Manuel markering virker stadig."
+    },
+    "fail": {
+      "no_signals": "Uden kropspunkter er der ingen forslag.",
+      "no_flight": "Ingen flyvning genkendt.",
+      "dj_no_drop": "Intet fald fra kassen genkendt. Er den rigtige test valgt?",
+      "too_few_jumps": "Færre end to spring genkendt. Vælg CMJ til et enkelt spring."
+    },
+    "result": {
+      "title": "Måleværdier",
+      "flightMs": "Flyvetid",
+      "heightCm": "Springhøjde",
+      "contactMs": "Kontakttid",
+      "rsi": "RSI",
+      "distance": "Længde",
+      "count": "Spring",
+      "band": "Bånd {{lo}}–{{hi}}",
+      "best": "Højeste: spring {{n}}",
+      "meanNote": "Gennemsnit over alle spring med vist værdi; ± er det halve bånd.",
+      "manual": "Med manuel rettelse · ikke valideret",
+      "incomplete": "Afsæt og landing er endnu ikke sat helt.",
+      "formula": "Højde = g · t² / 8 ud fra flyvetiden (Bosco m.fl. 1983). RSI = højde i m / kontakttid i s.",
+      "sljHeight": "Ved stående længdespring gælder højden ud fra flyvetiden ikke.",
+      "omit": {
+        "timing": "ikke vist – tidsbasis for grov",
+        "timebase": "tilbageholdt – kontrollér slowmotion-faktoren",
+        "implausible": "ikke vist – uden for det plausible område",
+        "band": "ikke vist – båndet er for bredt, flere billeder i sekundet er nødvendige"
+      }
+    },
+    "warn": {
+      "several_jumps": "Flere flyvninger i videoen – den længste tæller.",
+      "landing_flexed": "Ved landingen var hoften lavere end ved afsættet. Så bliver flyvetiden længere, og højden overvurderes (Linthorne 2001).",
+      "sj_countermovement": "Hoften sank før afsættet – en modbevægelse, ikke et rent squat jump.",
+      "sj_no_hold": "Intet roligt hold i squat genkendt.",
+      "irregular_frames": "Billedintervallerne svinger meget (variabel billedhastighed).",
+      "pose_gaps": "I mange billeder blev ingen person genkendt.",
+      "event_gap": "Der mangler billeder ved afsæt eller landing – båndet er tilsvarende bredere.",
+      "single_both_feet": "Ved afsættet var begge fødder på gulvet.",
+      "floor_from_contact": "Ingen rolig stilling: gulvet blev estimeret ud fra jordkontakterne.",
+      "timebase_unchecked": "Tidsbasen kunne ikke kontrolleres ud fra flyvebanen. Kontrollér selv slowmotion-faktoren."
+    },
+    "sides": {
+      "title": "Sidesammenligning",
+      "note": "Analysér én video pr. ben, og gem værdien. Værdierne bliver kun, til du forlader siden. En forskel tæller først, når båndene ikke overlapper.",
+      "leg": "Springben: {{side}}",
+      "unknown": "Springbenet blev ikke tydeligt genkendt.",
+      "keep": "Gem som {{side}}",
+      "kept": "{{side}}: {{value}} cm (bånd {{lo}}–{{hi}})",
+      "within": "Forskellen ligger inden for målefejlen.",
+      "outside": "{{side}} {{diff}} cm højere – større end målefejlen."
+    },
+    "side": {
+      "L": "venstre",
+      "R": "højre"
+    },
+    "feet": {
+      "title": "Venstre og højre fod",
+      "note": "Tidspunktet for hver fod for sig ud fra fodpunkterne. En forskel tæller kun, hvis den er større end målefejlen for begge fødder.",
+      "takeoff": "Afsæt: {{side}} fod {{ms}} ms senere (målefejl ± {{u}} ms)",
+      "landing": "Landing: {{side}} fod {{ms}} ms senere (målefejl ± {{u}} ms)",
+      "takeoffWithin": "Afsæt: ingen forskel ud over målefejlen (± {{u}} ms)",
+      "landingWithin": "Landing: ingen forskel ud over målefejlen (± {{u}} ms)"
+    },
+    "kin": {
+      "title": "Bevægelse i billedet",
+      "side": "Side mod kameraet: {{side}}",
+      "note": "Vinkler i billedet (2D), ikke anatomiske ledvinkler og ingen teknikvurdering. De passer kun, hvis der er filmet vinkelret på springretningen.",
+      "depth": "Bevægelsesdybde",
+      "depthValue": "{{pct}} % af benlængden",
+      "knee": "Mindste knævinkel før afsættet",
+      "hip": "Mindste hoftevinkel før afsættet",
+      "landingKnee": "Mindste knævinkel efter landingen"
+    },
+    "editor": {
+      "title": "Billede for billede",
+      "note": "Forslagene kan overskrives: vælg en hændelse, find billedet, sæt det. Afsæt = første billede uden jordkontakt, landing = første billede med jordkontakt.",
+      "events": "Hændelser",
+      "takeoff": "Afsæt {{n}}",
+      "landing": "Landing {{n}}",
+      "auto": "forslag",
+      "manual": "manuelt",
+      "frame": "Billede {{n}} af {{total}} · {{ms}} ms",
+      "prev": "1 billede tilbage",
+      "next": "1 billede frem",
+      "prev10": "10 billeder tilbage",
+      "next10": "10 billeder frem",
+      "set": "Sæt {{event}} her",
+      "reset": "Gendan forslag",
+      "state": "{{event}}: billede {{n}}, {{ms}} ms ± {{u}} ms",
+      "order": "Rækkefølgen passer ikke – hvert afsæt skal ligge før sin landing.",
+      "timeline": "Højden af det laveste fodpunkt over gulvet; stiplet er genkendelsestærsklen.",
+      "manualMode": "Sæt manuelt",
+      "addJump": "Tilføj endnu et spring"
+    },
+    "ref": {
+      "title": "Sammenligning med et måleinstrument",
+      "note": "Til kontrol af kameraet: mål det samme spring samtidig med en kontaktmåtte eller kraftplatform, og indtast det her. Intet overføres; kun du downloader protokollen.",
+      "device": "Instrument",
+      "devicePlaceholder": "fx kontaktmåtte",
+      "flight": "Flyvetid fra instrumentet",
+      "contact": "Kontakttid fra instrumentet",
+      "inBand": "Instrumentets værdi ligger inden for kameraets bånd (afvigelse {{diff}} ms).",
+      "outBand": "Instrumentets værdi ligger uden for kameraets bånd (afvigelse {{diff}} ms).",
+      "download": "Download testprotokol",
+      "downloadNote": "JSON med tidsbasis, hændelser, værdier med bånd, bemærkninger og instrumentværdi – ingen video, ingen kropspunkter."
+    }
+  },
+  "motionModel": {
+    "skipped": "Ikke talt: {{n}} · senest {{reason}}",
+    "rejected": "passer ikke til øvelsen ({{feature}})",
+    "unassessable": "kan ikke vurderes ({{why}})",
+    "reason": {
+      "view": "forkert vinkel",
+      "occluded": "kropspunkter skjult",
+      "lowVisibility": "genkendelse usikker",
+      "fewFrames": "for få billeder",
+      "sequence": "forløb ufuldstændigt",
+      "landing": "landing efter springet"
+    },
+    "req": {
+      "trunkUpright": "overkrop oprejst",
+      "trunkInclined": "overkrop foroverbøjet",
+      "lying": "rygliggende",
+      "armAway": "arm væk fra kroppen",
+      "armAtSide": "overarm ind til kroppen",
+      "upperArmBack": "overarm bagud",
+      "armsStraight": "arme strakte",
+      "armsLocked": "arme strakte øverst",
+      "handRises": "hånden stiger",
+      "handPathLevel": "hånden trækker vandret",
+      "handsOverhead": "hænder over hovedet",
+      "handsAtShoulder": "hænder i skulderhøjde",
+      "handsAboveShoulders": "hænder over skuldrene",
+      "handsLow": "hænder nede",
+      "handsAtChest": "hænder i brysthøjde",
+      "handsForward": "hænder foran",
+      "handsBelowKnee": "hænder under knæhøjde",
+      "bodyRises": "kroppen stiger",
+      "hipDescends": "hoften sænkes",
+      "kneeAndHip": "knæ og hofte bøjer sammen",
+      "hipDominant": "bøjning fra hoften",
+      "feetStayDown": "fødderne bliver nede",
+      "legsStraight": "ben strakte",
+      "kneesBent": "knæ bøjede",
+      "seated": "siddende stilling",
+      "shouldersElevated": "skuldre hævet"
+    }
   }
 }

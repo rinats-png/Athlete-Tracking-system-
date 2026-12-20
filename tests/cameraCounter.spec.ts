@@ -151,6 +151,38 @@ const sideGen = (rest: SidePose, turn: Partial<SidePose>): Gen => (u) => {
 }
 
 const STAND: SidePose = { knee: 178, hip: 178, shoulder: 5, elbow: 170 }
+
+/** Von vorn, frei gesetzte Punkte der linken Seite; die rechte gespiegelt (oder ein eigener rechter Arm). */
+type Body = { nose: V; shoulder: V; elbow: V; wrist: V; hip: V; knee: V; ankle: V }
+function mirrored(p: Body, arm?: { elbow: V; wrist: V }): Landmark[] {
+  const m = (v: V): V => ({ x: 1 - v.x, y: v.y })
+  return figure({ nose: p.nose, shoulder: [p.shoulder, m(p.shoulder)], elbow: [p.elbow, arm ? arm.elbow : m(p.elbow)], wrist: [p.wrist, arm ? arm.wrist : m(p.wrist)], hip: [p.hip, m(p.hip)], knee: [p.knee, m(p.knee)], ankle: [p.ankle, m(p.ankle)] }, 0)
+}
+const mix = (a: V, b: V, u: number): V => ({ x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u) })
+const mixBody = (a: Body, b: Body, u: number): Body => ({ nose: mix(a.nose, b.nose, u), shoulder: mix(a.shoulder, b.shoulder, u), elbow: mix(a.elbow, b.elbow, u), wrist: mix(a.wrist, b.wrist, u), hip: mix(a.hip, b.hip, u), knee: mix(a.knee, b.knee, u), ankle: mix(a.ankle, b.ankle, u) })
+/** Stationen nacheinander; `at` = Fortschritt, an dem die Station erreicht ist (dazwischen geradlinig). */
+const stations = (list: { at: number; body: Body }[]) => (u: number): Body => {
+  for (let i = 1; i < list.length; i++) if (u <= list[i].at) return mixBody(list[i - 1].body, list[i].body, (u - list[i - 1].at) / Math.max(1e-9, list[i].at - list[i - 1].at))
+  return list[list.length - 1].body
+}
+const STAND_FRONT: Body = { nose: { x: 0.5, y: 0.27 }, shoulder: { x: 0.39, y: 0.35 }, elbow: { x: 0.37, y: 0.48 }, wrist: { x: 0.37, y: 0.6 }, hip: { x: 0.44, y: 0.6 }, knee: { x: 0.44, y: 0.75 }, ankle: { x: 0.44, y: 0.9 } }
+/** Hantel am Boden, von vorn: Rumpf zur Kamera geneigt (verkürzt), Hände unter den Knien. */
+const FLOOR_FRONT: Body = { nose: { x: 0.5, y: 0.43 }, shoulder: { x: 0.39, y: 0.5 }, elbow: { x: 0.395, y: 0.625 }, wrist: { x: 0.4, y: 0.75 }, hip: { x: 0.43, y: 0.66 }, knee: { x: 0.44, y: 0.72 }, ankle: { x: 0.44, y: 0.9 } }
+/** Ablage auf den Schultern (Umsetzen), Ellbogen vorn. */
+const RACK_FRONT: Body = { ...STAND_FRONT, elbow: { x: 0.37, y: 0.4 }, wrist: { x: 0.41, y: 0.34 } }
+const OVERHEAD_FRONT: Body = { ...STAND_FRONT, elbow: { x: 0.395, y: 0.21 }, wrist: { x: 0.4, y: 0.08 } }
+/** Umsetzen und Stoßen: Zug → Ablage (Halt) → Stoß; der Halt dauert bei 1 s je Weg rund 0,6 s. */
+const cleanAndJerk = stations([{ at: 0, body: FLOOR_FRONT }, { at: 0.1, body: RACK_FRONT }, { at: 0.9, body: RACK_FRONT }, { at: 1, body: OVERHEAD_FRONT }])
+/** Kettlebell Clean & Press einarmig (linke Hand), die rechte hängt. */
+const kbCleanPress = stations([{ at: 0, body: { ...STAND_FRONT, elbow: { x: 0.42, y: 0.49 }, wrist: { x: 0.47, y: 0.62 } } }, { at: 0.1, body: RACK_FRONT }, { at: 0.9, body: RACK_FRONT }, { at: 1, body: OVERHEAD_FRONT }])
+const HANGING_RIGHT = { elbow: { x: 0.63, y: 0.48 }, wrist: { x: 0.63, y: 0.6 } }
+/** Butterfly von vorn: Arme waagerecht, im Schultergelenk von der Seite (0°) nach vorn (90°); Ellbogen 30° gebeugt. */
+const butterfly: Gen = (u) => {
+  const phi = (lerp(0, 90, u) * Math.PI) / 180
+  const ex = 0.39 - 0.13 * Math.cos(phi)
+  return mirrored({ ...STAND_FRONT, elbow: { x: ex, y: 0.37 }, wrist: { x: ex - 0.12 * Math.cos(phi + Math.PI / 6), y: 0.38 } })
+}
+
 const GENERATORS: Record<string, Gen> = {
   back_squat: sideGen(STAND, { knee: 50, hip: 50, shin: 35 }),
   front_squat: sideGen(STAND, { knee: 50, hip: 55, shin: 35 }),
@@ -172,6 +204,11 @@ const GENERATORS: Record<string, Gen> = {
   kettlebell_swing: sideGen({ ...STAND, shoulder: 80 }, { hip: 95, knee: 150, shoulder: 10 }),
   hip_thrust: sideGen({ ...STAND, knee: 90, hip: 95, tilt: -70 }, { hip: 175 }),
   squat_jump: sideGen(STAND, { knee: 85, hip: 80, shin: 30 }),
+  // R12.2: eigene Regeln für vier bisher generisch gezählte Übungen.
+  seated_cable_row: sideGen({ knee: 165, hip: 95, shoulder: 80, elbow: 175, shin: -80 }, { elbow: 70, shoulder: 15 }),
+  butterfly,
+  clean_and_jerk: (u) => mirrored(cleanAndJerk(u)),
+  kettlebell_clean_press: (u) => mirrored(kbCleanPress(u), HANGING_RIGHT),
 }
 
 interface Cycle {
@@ -432,7 +469,9 @@ test.describe('Kamera-Zähler: Zuordnung und Urteile', () => {
   test('Zuordnung: Katalog vor Muster, eigene Kamera-Übungen, sonst nichts', () => {
     expect(cameraRuleFor('EX_STR_BAR_001_KNIEBEUGE')?.id).toBe('back_squat')
     expect(cameraRuleFor('EX_BW_035_KLIMMZUG', ['VERTICAL_PULL'])?.id).toBe('pull_up')
-    expect(cameraRuleFor('EX_STR_BAR_017_STEP_UP', ['SQUAT_KNEE_DOMINANT'])?.id).toBe('pattern_squat')
+    // R12.2: kein generisches Muster mehr — der Step-up hat kein Bewegungsmodell (Seitenwahl,
+    // Kasten verdeckt den Fuß) und zählt nicht. Bis R11 zählte er als «pattern_squat».
+    expect(cameraRuleFor('EX_STR_BAR_017_STEP_UP', ['SQUAT_KNEE_DOMINANT'])).toBeNull()
     expect(cameraRuleFor(cameraOnlyId('sit_up'))?.id).toBe('sit_up')
     expect(cameraRuleFor('CAM_unbekannt')).toBeNull()
     expect(cameraRuleFor('EX_KB_085_FARMERS_WALK', ['CARRY'])).toBeNull()
@@ -597,5 +636,45 @@ test.describe('Kamera-Zähler: Bildrate, Lücken, Tempoverlust gegen den Messfeh
     expect(criteriaForSession(squat, 'preview', false)).toEqual([])
     expect(criteriaForSession(squat, 'preview', true).map((c) => c.id)).toEqual(['ipf_squat_depth'])
     expect(criteriaForSession(squat, 'off', true)).toEqual([])
+  })
+})
+
+/**
+ * R12.2: Die Bewegungsmodelle dürfen den Bestand nicht verschlechtern. Wie in
+ * der externen Prüfung R11: jede der 20 Bestandsregeln mit ihrem Prüffall in
+ * sieben Bildraten und drei Geschwindigkeiten (420 Läufe), fünf
+ * Wiederholungen je Lauf — jede wird gezählt. Dazu die vier neuen Regeln
+ * (84 Läufe).
+ */
+test.describe('Kamera-Zähler: Bildraten und Tempi mit Bewegungsmodell (R12.2)', () => {
+  const NEW = ['seated_cable_row', 'butterfly', 'clean_and_jerk', 'kettlebell_clean_press']
+  const FPS = [12, 15, 20, 24, 30, 48, 60]
+  const SPEEDS = [0.6, 1, 1.8]
+  // Umsetzen und Stoßen enthält im ersten Weg Zug, Aufstehen mit Ablage und Stoß: dreifache Dauer
+  // (die Ablage muss 0,5 s halten; ein ganzer Ablauf in 0,6 s ist keine Ausführung dieser Übung).
+  const SLOWER: Record<string, number> = { clean_and_jerk: 3 }
+  const runAll = (ids: string[]) => {
+    let runs = 0
+    for (const id of ids) {
+      for (const fps of FPS) {
+        for (const speed of SPEEDS) {
+          const s = speed * (SLOWER[id] ?? 1)
+          const got = count(rule(id), frames(GENERATORS[id], reps(5, s, s), { fps }))
+          expect(got.length, `${id} ${fps} Bilder/s, ${s} s je Weg`).toBe(5)
+          runs++
+        }
+      }
+    }
+    return runs
+  }
+
+  test('20 Bestandsregeln × 7 Bildraten × 3 Tempi: alle 420 Läufe zählen fünf', () => {
+    const old = CAMERA_EXERCISES.map((e) => e.id).filter((id) => !NEW.includes(id))
+    expect(old).toHaveLength(20)
+    expect(runAll(old)).toBe(420)
+  })
+
+  test('die vier neuen Regeln ebenso (84 Läufe)', () => {
+    expect(runAll(NEW)).toBe(84)
   })
 })

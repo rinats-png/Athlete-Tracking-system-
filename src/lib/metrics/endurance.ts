@@ -107,6 +107,13 @@ export interface LactateStage {
  * Bewusst das einfache Schwellenmodell: Verfahren wie Dmax oder die
  * individuelle anaerobe Schwelle brauchen mehr Stufen und eine Kurvenanpassung
  * und kommen erst, wenn genügend echte Testdaten vorliegen.
+ *
+ * Gelesen wird die Laktat-Leistungs-Kurve in Stufenfolge (nach steigender
+ * Belastung geordnet): massgeblich ist der ERSTE Anstieg über die Schwelle.
+ * Bis R12.15 wurde nach Laktat sortiert; ein erhöhter Anfangswert (etwa nach
+ * dem Einfahren) oder ein Ausreisser verschob dann die Schwelle auf eine
+ * frühere Stufe (V6, docs/r11/sportwissenschaft.md). Keine Extrapolation:
+ * wird die Schwelle nicht überschritten, gibt es keinen Wert.
  */
 export function powerAtLactateThreshold(
   stages: LactateStage[],
@@ -115,21 +122,21 @@ export function powerAtLactateThreshold(
 ): number | null {
   const usable = stages
     .filter((s) => s.lactateMmolL != null && s[key] != null)
-    .sort((a, b) => (a.lactateMmolL as number) - (b.lactateMmolL as number))
+    .sort((a, b) => (a[key] as number) - (b[key] as number))
 
   if (usable.length < 2) return null
 
-  const below = [...usable].reverse().find((s) => (s.lactateMmolL as number) <= thresholdMmolL)
-  const above = usable.find((s) => (s.lactateMmolL as number) >= thresholdMmolL)
-
-  if (!below || !above) return null
-  if (below === above) return below[key] as number
-
-  const lactateSpan = (above.lactateMmolL as number) - (below.lactateMmolL as number)
-  if (lactateSpan === 0) return below[key] as number
-
-  const ratio = (thresholdMmolL - (below.lactateMmolL as number)) / lactateSpan
-  return (below[key] as number) + ratio * ((above[key] as number) - (below[key] as number))
+  for (let i = 0; i < usable.length; i++) {
+    const lac = usable[i].lactateMmolL as number
+    if (lac === thresholdMmolL) return usable[i][key] as number
+    const next = usable[i + 1]
+    if (!next || lac > thresholdMmolL) continue
+    const nextLac = next.lactateMmolL as number
+    if (nextLac < thresholdMmolL) continue
+    const ratio = (thresholdMmolL - lac) / (nextLac - lac)
+    return (usable[i][key] as number) + ratio * ((next[key] as number) - (usable[i][key] as number))
+  }
+  return null
 }
 
 /**

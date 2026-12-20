@@ -53,7 +53,12 @@ Stand und Belege: `docs/redesign.md` (Aufgaben R0–R10, Abschnitte «Abnahme»,
 | Querformat-Telefon: Abläufe prüfen dort den Blickmodus und bedienen hochkant (R12.0); fehlende Bedienmöglichkeiten quer | Entscheidung A18 (zurückgestellt) |
 | R12.13 Freigaben neuer Pakete/Modelle (F1 tasks-vision 1.5.0, F2 `heavy` nur Dateianalyse, F3 mp4box + WebCodecs, F4 onnxruntime-web + RTMPose) | Rückfrage beim Betreiber (keine neuen Bibliotheken ohne Rückfrage); Begründung und Messplan `docs/r12/technologievergleich.md` §9–§10 |
 | R12.13 K2: Nutzungsrechte RTMPose-/YOLOX-Gewichte, betrifft auch den Python-Prüfstand aus R11 | Betreiber, ggf. Rechtsberatung |
+| R12.15 Abnahmemappe: 139 Prüfbögen, zuerst die 31 P1 (u. a. MR_TS25 widerspricht Harrison 2019; Messfehler der Seed-Tests M1, derzeit ausgeblendet; zwei A:C-Definitionen im Tagebuch und bei Läufen) | fachliche Abnahme durch einen Menschen; `docs/r12/abnahmemappe/README.md` |
+| R12.15 Volltextprüfung: 23 Regelquellen mit Markierung «Volltext geprüft» und 68 Referenzwerte (R11 V9) | Volltextzugang nötig |
 | R12.14 Datensätze D1–D5 (Übernahme UI-PRMD/AddBiomechanics/Fukuchi bestätigen, Lizenz- und Zugangsfragen an Autoren, OpenCap/BioCV) | Betreiber; Liste `docs/r12/referenzdatensaetze.md` |
+| R12.2 Bewegungsmodelle: Pflichtmerkmale Hampelmann-Beine, Flugphase beim Strecksprung, Abfangen nach Flug bei der Kniebeuge nicht zählen; eingeschränkte Regeln im Kamerastart kennzeichnen | Produktentscheidung; ändert Bestandsprüffälle (`docs/r12/bewegungsmodelle.md`) |
+| R12.2/R12.12 echte Aufnahmen: alle Kamera- und Sprungmodelle nur synthetisch geprüft (Stufe 3) | Aufnahmen auf dem Pixel 10 Pro XL über den Prüfmodus (R12.17); für Sprünge zusätzlich Kraftplatte oder Sprungmatte |
+| R12.12 Sprung: Flugzeit ab 3 px Rauschen systematisch verschoben (`kinkFit`) | technisch offen, in R12 weiter |
 
 ## Wartet auf dich
 
