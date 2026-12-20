@@ -1,0 +1,1292 @@
+{
+ "hinweis": "SYNTHETISCHES BEISPIEL zur Gerüstprüfung des Dashboards – keine Messergebnisse.",
+ "schema": "kydon.r13-20.mehrfach.v1",
+ "art": "mehrfach",
+ "name": "vor-r12-19",
+ "variante": {
+  "name": "beispiel"
+ },
+ "pruefsatz": {
+  "gruppen": [
+   "entwicklung",
+   "kalibrierung"
+  ],
+  "quellen": [
+   "M",
+   "F",
+   "S"
+  ]
+ },
+ "erstellt": "2026-01-01T00:00:00.000Z",
+ "positiv": {
+  "real": {
+   "gesamt": {
+    "saetze": 40,
+    "personen": 4,
+    "abgelehnt": {
+     "n": 0,
+     "anteil": 0.0,
+     "ki": {
+      "unten": 0,
+      "oben": 0.088
+     },
+     "gruende": {}
+    },
+    "auswertbar": 40,
+    "exakt": {
+     "n": 27,
+     "anteil": 0.675,
+     "wilson": {
+      "unten": 0.52,
+      "oben": 0.799
+     },
+     "bootstrapPerson": null
+    },
+    "maeZaehlung": 0.5,
+    "wahr": 400,
+    "erkannt": 306,
+    "korrekt": 306,
+    "falschPositiv": 0,
+    "praezision": 1,
+    "trefferquote": 0.765,
+    "f1": 0.867,
+    "zeit": {
+     "umkehr": {
+      "n": 306,
+      "biasMs": -5,
+      "maeMs": 50,
+      "p95AbsMs": 120
+     }
+    }
+   },
+   "je": {
+    "quelle": {
+     "M": {
+      "saetze": 20,
+      "personen": 4,
+      "abgelehnt": {
+       "n": 0,
+       "anteil": 0.0,
+       "ki": {
+        "unten": 0,
+        "oben": 0.161
+       },
+       "gruende": {}
+      },
+      "auswertbar": 20,
+      "exakt": {
+       "n": 13,
+       "anteil": 0.65,
+       "wilson": {
+        "unten": 0.433,
+        "oben": 0.819
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 200,
+      "erkannt": 153,
+      "korrekt": 153,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.765,
+      "f1": 0.867,
+      "zeit": {
+       "umkehr": {
+        "n": 153,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     },
+     "F": {
+      "saetze": 20,
+      "personen": 4,
+      "abgelehnt": {
+       "n": 0,
+       "anteil": 0.0,
+       "ki": {
+        "unten": 0,
+        "oben": 0.161
+       },
+       "gruende": {}
+      },
+      "auswertbar": 20,
+      "exakt": {
+       "n": 14,
+       "anteil": 0.7,
+       "wilson": {
+        "unten": 0.481,
+        "oben": 0.855
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 200,
+      "erkannt": 153,
+      "korrekt": 153,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.765,
+      "f1": 0.867,
+      "zeit": {
+       "umkehr": {
+        "n": 153,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     }
+    },
+    "person": {
+     "P01": {
+      "saetze": 10,
+      "personen": 1,
+      "abgelehnt": {
+       "n": 0,
+       "anteil": 0.0,
+       "ki": {
+        "unten": 0,
+        "oben": 0.278
+       },
+       "gruende": {}
+      },
+      "auswertbar": 10,
+      "exakt": {
+       "n": 6,
+       "anteil": 0.6,
+       "wilson": {
+        "unten": 0.313,
+        "oben": 0.832
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 100,
+      "erkannt": 76,
+      "korrekt": 76,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.76,
+      "f1": 0.864,
+      "zeit": {
+       "umkehr": {
+        "n": 76,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     },
+     "P02": {
+      "saetze": 10,
+      "personen": 1,
+      "abgelehnt": {
+       "n": 0,
+       "anteil": 0.0,
+       "ki": {
+        "unten": 0,
+        "oben": 0.278
+       },
+       "gruende": {}
+      },
+      "auswertbar": 10,
+      "exakt": {
+       "n": 5,
+       "anteil": 0.5,
+       "wilson": {
+        "unten": 0.237,
+        "oben": 0.763
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 100,
+      "erkannt": 72,
+      "korrekt": 72,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.72,
+      "f1": 0.837,
+      "zeit": {
+       "umkehr": {
+        "n": 72,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     }
+    },
+    "uebung": {
+     "kniebeuge": {
+      "saetze": 20,
+      "personen": 4,
+      "abgelehnt": {
+       "n": 0,
+       "anteil": 0.0,
+       "ki": {
+        "unten": 0,
+        "oben": 0.161
+       },
+       "gruende": {}
+      },
+      "auswertbar": 20,
+      "exakt": {
+       "n": 13,
+       "anteil": 0.65,
+       "wilson": {
+        "unten": 0.433,
+        "oben": 0.819
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 200,
+      "erkannt": 153,
+      "korrekt": 153,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.765,
+      "f1": 0.867,
+      "zeit": {
+       "umkehr": {
+        "n": 153,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     },
+     "ausfallschritt": {
+      "saetze": 20,
+      "personen": 4,
+      "abgelehnt": {
+       "n": 0,
+       "anteil": 0.0,
+       "ki": {
+        "unten": 0,
+        "oben": 0.161
+       },
+       "gruende": {}
+      },
+      "auswertbar": 20,
+      "exakt": {
+       "n": 11,
+       "anteil": 0.55,
+       "wilson": {
+        "unten": 0.342,
+        "oben": 0.742
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 200,
+      "erkannt": 144,
+      "korrekt": 144,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.72,
+      "f1": 0.837,
+      "zeit": {
+       "umkehr": {
+        "n": 144,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     }
+    },
+    "perspektive": {
+     "seite": {
+      "saetze": 20,
+      "personen": 4,
+      "abgelehnt": {
+       "n": 0,
+       "anteil": 0.0,
+       "ki": {
+        "unten": 0,
+        "oben": 0.161
+       },
+       "gruende": {}
+      },
+      "auswertbar": 20,
+      "exakt": {
+       "n": 13,
+       "anteil": 0.65,
+       "wilson": {
+        "unten": 0.433,
+        "oben": 0.819
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 200,
+      "erkannt": 153,
+      "korrekt": 153,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.765,
+      "f1": 0.867,
+      "zeit": {
+       "umkehr": {
+        "n": 153,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     },
+     "schraeg45": {
+      "saetze": 10,
+      "personen": 4,
+      "abgelehnt": {
+       "n": 10,
+       "anteil": 1.0,
+       "ki": {
+        "unten": 0.722,
+        "oben": 1
+       },
+       "gruende": {
+        "view": 10
+       }
+      },
+      "auswertbar": 0,
+      "exakt": {
+       "n": 0,
+       "anteil": null,
+       "wilson": {
+        "unten": 0,
+        "oben": 0
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 100,
+      "erkannt": 0,
+      "korrekt": 0,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.0,
+      "f1": 0,
+      "zeit": {
+       "umkehr": {
+        "n": 0,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     }
+    },
+    "kategorie": {
+     "satz": {
+      "saetze": 20,
+      "personen": 4,
+      "abgelehnt": {
+       "n": 0,
+       "anteil": 0.0,
+       "ki": {
+        "unten": 0,
+        "oben": 0.161
+       },
+       "gruende": {}
+      },
+      "auswertbar": 20,
+      "exakt": {
+       "n": 13,
+       "anteil": 0.65,
+       "wilson": {
+        "unten": 0.433,
+        "oben": 0.819
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 200,
+      "erkannt": 153,
+      "korrekt": 153,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.765,
+      "f1": 0.867,
+      "zeit": {
+       "umkehr": {
+        "n": 153,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     }
+    }
+   },
+   "baselines": {
+    "M": {
+     "konstant1": {
+      "vorhersage": 1,
+      "exakt": 0
+     },
+     "medianTraining": {
+      "vorhersage": 12,
+      "exakt": 0.8
+     }
+    },
+    "F": {
+     "konstant1": {
+      "vorhersage": 1,
+      "exakt": 0.1
+     },
+     "medianTraining": {
+      "vorhersage": 10,
+      "exakt": 0.3
+     }
+    }
+   }
+  },
+  "real_veraendert": {
+   "gesamt": {
+    "saetze": 80,
+    "personen": 4,
+    "abgelehnt": {
+     "n": 10,
+     "anteil": 0.125,
+     "ki": {
+      "unten": 0.069,
+      "oben": 0.215
+     },
+     "gruende": {
+      "view": 10
+     }
+    },
+    "auswertbar": 70,
+    "exakt": {
+     "n": 45,
+     "anteil": 0.643,
+     "wilson": {
+      "unten": 0.526,
+      "oben": 0.745
+     },
+     "bootstrapPerson": null
+    },
+    "maeZaehlung": 0.5,
+    "wahr": 800,
+    "erkannt": 612,
+    "korrekt": 612,
+    "falschPositiv": 0,
+    "praezision": 1,
+    "trefferquote": 0.765,
+    "f1": 0.867,
+    "zeit": {
+     "umkehr": {
+      "n": 612,
+      "biasMs": -5,
+      "maeMs": 50,
+      "p95AbsMs": 120
+     }
+    }
+   },
+   "je": {
+    "quelle": {
+     "M": {
+      "saetze": 40,
+      "personen": 4,
+      "abgelehnt": {
+       "n": 5,
+       "anteil": 0.125,
+       "ki": {
+        "unten": 0.055,
+        "oben": 0.261
+       },
+       "gruende": {
+        "view": 5
+       }
+      },
+      "auswertbar": 35,
+      "exakt": {
+       "n": 22,
+       "anteil": 0.629,
+       "wilson": {
+        "unten": 0.463,
+        "oben": 0.768
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 400,
+      "erkannt": 306,
+      "korrekt": 306,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.765,
+      "f1": 0.867,
+      "zeit": {
+       "umkehr": {
+        "n": 306,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     },
+     "F": {
+      "saetze": 40,
+      "personen": 4,
+      "abgelehnt": {
+       "n": 5,
+       "anteil": 0.125,
+       "ki": {
+        "unten": 0.055,
+        "oben": 0.261
+       },
+       "gruende": {
+        "view": 5
+       }
+      },
+      "auswertbar": 35,
+      "exakt": {
+       "n": 23,
+       "anteil": 0.657,
+       "wilson": {
+        "unten": 0.492,
+        "oben": 0.792
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 400,
+      "erkannt": 306,
+      "korrekt": 306,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.765,
+      "f1": 0.867,
+      "zeit": {
+       "umkehr": {
+        "n": 306,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     }
+    },
+    "person": {
+     "P01": {
+      "saetze": 10,
+      "personen": 1,
+      "abgelehnt": {
+       "n": 0,
+       "anteil": 0.0,
+       "ki": {
+        "unten": 0,
+        "oben": 0.278
+       },
+       "gruende": {}
+      },
+      "auswertbar": 10,
+      "exakt": {
+       "n": 6,
+       "anteil": 0.6,
+       "wilson": {
+        "unten": 0.313,
+        "oben": 0.832
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 100,
+      "erkannt": 76,
+      "korrekt": 76,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.76,
+      "f1": 0.864,
+      "zeit": {
+       "umkehr": {
+        "n": 76,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     },
+     "P02": {
+      "saetze": 10,
+      "personen": 1,
+      "abgelehnt": {
+       "n": 0,
+       "anteil": 0.0,
+       "ki": {
+        "unten": 0,
+        "oben": 0.278
+       },
+       "gruende": {}
+      },
+      "auswertbar": 10,
+      "exakt": {
+       "n": 5,
+       "anteil": 0.5,
+       "wilson": {
+        "unten": 0.237,
+        "oben": 0.763
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 100,
+      "erkannt": 72,
+      "korrekt": 72,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.72,
+      "f1": 0.837,
+      "zeit": {
+       "umkehr": {
+        "n": 72,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     }
+    },
+    "uebung": {
+     "kniebeuge": {
+      "saetze": 20,
+      "personen": 4,
+      "abgelehnt": {
+       "n": 0,
+       "anteil": 0.0,
+       "ki": {
+        "unten": 0,
+        "oben": 0.161
+       },
+       "gruende": {}
+      },
+      "auswertbar": 20,
+      "exakt": {
+       "n": 13,
+       "anteil": 0.65,
+       "wilson": {
+        "unten": 0.433,
+        "oben": 0.819
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 200,
+      "erkannt": 153,
+      "korrekt": 153,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.765,
+      "f1": 0.867,
+      "zeit": {
+       "umkehr": {
+        "n": 153,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     },
+     "ausfallschritt": {
+      "saetze": 20,
+      "personen": 4,
+      "abgelehnt": {
+       "n": 0,
+       "anteil": 0.0,
+       "ki": {
+        "unten": 0,
+        "oben": 0.161
+       },
+       "gruende": {}
+      },
+      "auswertbar": 20,
+      "exakt": {
+       "n": 11,
+       "anteil": 0.55,
+       "wilson": {
+        "unten": 0.342,
+        "oben": 0.742
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 200,
+      "erkannt": 144,
+      "korrekt": 144,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.72,
+      "f1": 0.837,
+      "zeit": {
+       "umkehr": {
+        "n": 144,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     }
+    },
+    "perspektive": {
+     "seite": {
+      "saetze": 20,
+      "personen": 4,
+      "abgelehnt": {
+       "n": 0,
+       "anteil": 0.0,
+       "ki": {
+        "unten": 0,
+        "oben": 0.161
+       },
+       "gruende": {}
+      },
+      "auswertbar": 20,
+      "exakt": {
+       "n": 13,
+       "anteil": 0.65,
+       "wilson": {
+        "unten": 0.433,
+        "oben": 0.819
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 200,
+      "erkannt": 153,
+      "korrekt": 153,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.765,
+      "f1": 0.867,
+      "zeit": {
+       "umkehr": {
+        "n": 153,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     },
+     "schraeg45": {
+      "saetze": 10,
+      "personen": 4,
+      "abgelehnt": {
+       "n": 10,
+       "anteil": 1.0,
+       "ki": {
+        "unten": 0.722,
+        "oben": 1
+       },
+       "gruende": {
+        "view": 10
+       }
+      },
+      "auswertbar": 0,
+      "exakt": {
+       "n": 0,
+       "anteil": null,
+       "wilson": {
+        "unten": 0,
+        "oben": 0
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 100,
+      "erkannt": 0,
+      "korrekt": 0,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.0,
+      "f1": 0,
+      "zeit": {
+       "umkehr": {
+        "n": 0,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     }
+    },
+    "kategorie": {
+     "satz": {
+      "saetze": 20,
+      "personen": 4,
+      "abgelehnt": {
+       "n": 0,
+       "anteil": 0.0,
+       "ki": {
+        "unten": 0,
+        "oben": 0.161
+       },
+       "gruende": {}
+      },
+      "auswertbar": 20,
+      "exakt": {
+       "n": 13,
+       "anteil": 0.65,
+       "wilson": {
+        "unten": 0.433,
+        "oben": 0.819
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 200,
+      "erkannt": 153,
+      "korrekt": 153,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.765,
+      "f1": 0.867,
+      "zeit": {
+       "umkehr": {
+        "n": 153,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     }
+    }
+   },
+   "baselines": {
+    "M": {
+     "konstant1": {
+      "vorhersage": 1,
+      "exakt": 0
+     },
+     "medianTraining": {
+      "vorhersage": 12,
+      "exakt": 0.8
+     }
+    },
+    "F": {
+     "konstant1": {
+      "vorhersage": 1,
+      "exakt": 0.1
+     },
+     "medianTraining": {
+      "vorhersage": 10,
+      "exakt": 0.3
+     }
+    }
+   }
+  },
+  "synthetisch": {
+   "gesamt": {
+    "saetze": 60,
+    "personen": 4,
+    "abgelehnt": {
+     "n": 0,
+     "anteil": 0.0,
+     "ki": {
+      "unten": 0,
+      "oben": 0.06
+     },
+     "gruende": {}
+    },
+    "auswertbar": 60,
+    "exakt": {
+     "n": 36,
+     "anteil": 0.6,
+     "wilson": {
+      "unten": 0.474,
+      "oben": 0.714
+     },
+     "bootstrapPerson": null
+    },
+    "maeZaehlung": 0.5,
+    "wahr": 600,
+    "erkannt": 459,
+    "korrekt": 459,
+    "falschPositiv": 0,
+    "praezision": 1,
+    "trefferquote": 0.765,
+    "f1": 0.867,
+    "zeit": {
+     "umkehr": {
+      "n": 459,
+      "biasMs": -5,
+      "maeMs": 50,
+      "p95AbsMs": 120
+     }
+    }
+   },
+   "je": {
+    "quelle": {
+     "S": {
+      "saetze": 60,
+      "personen": 4,
+      "abgelehnt": {
+       "n": 0,
+       "anteil": 0.0,
+       "ki": {
+        "unten": 0,
+        "oben": 0.06
+       },
+       "gruende": {}
+      },
+      "auswertbar": 60,
+      "exakt": {
+       "n": 36,
+       "anteil": 0.6,
+       "wilson": {
+        "unten": 0.474,
+        "oben": 0.714
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 600,
+      "erkannt": 459,
+      "korrekt": 459,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.765,
+      "f1": 0.867,
+      "zeit": {
+       "umkehr": {
+        "n": 459,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     }
+    },
+    "person": {
+     "P01": {
+      "saetze": 10,
+      "personen": 1,
+      "abgelehnt": {
+       "n": 0,
+       "anteil": 0.0,
+       "ki": {
+        "unten": 0,
+        "oben": 0.278
+       },
+       "gruende": {}
+      },
+      "auswertbar": 10,
+      "exakt": {
+       "n": 6,
+       "anteil": 0.6,
+       "wilson": {
+        "unten": 0.313,
+        "oben": 0.832
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 100,
+      "erkannt": 76,
+      "korrekt": 76,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.76,
+      "f1": 0.864,
+      "zeit": {
+       "umkehr": {
+        "n": 76,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     },
+     "P02": {
+      "saetze": 10,
+      "personen": 1,
+      "abgelehnt": {
+       "n": 0,
+       "anteil": 0.0,
+       "ki": {
+        "unten": 0,
+        "oben": 0.278
+       },
+       "gruende": {}
+      },
+      "auswertbar": 10,
+      "exakt": {
+       "n": 5,
+       "anteil": 0.5,
+       "wilson": {
+        "unten": 0.237,
+        "oben": 0.763
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 100,
+      "erkannt": 72,
+      "korrekt": 72,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.72,
+      "f1": 0.837,
+      "zeit": {
+       "umkehr": {
+        "n": 72,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     }
+    },
+    "uebung": {
+     "kniebeuge": {
+      "saetze": 20,
+      "personen": 4,
+      "abgelehnt": {
+       "n": 0,
+       "anteil": 0.0,
+       "ki": {
+        "unten": 0,
+        "oben": 0.161
+       },
+       "gruende": {}
+      },
+      "auswertbar": 20,
+      "exakt": {
+       "n": 13,
+       "anteil": 0.65,
+       "wilson": {
+        "unten": 0.433,
+        "oben": 0.819
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 200,
+      "erkannt": 153,
+      "korrekt": 153,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.765,
+      "f1": 0.867,
+      "zeit": {
+       "umkehr": {
+        "n": 153,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     },
+     "ausfallschritt": {
+      "saetze": 20,
+      "personen": 4,
+      "abgelehnt": {
+       "n": 0,
+       "anteil": 0.0,
+       "ki": {
+        "unten": 0,
+        "oben": 0.161
+       },
+       "gruende": {}
+      },
+      "auswertbar": 20,
+      "exakt": {
+       "n": 11,
+       "anteil": 0.55,
+       "wilson": {
+        "unten": 0.342,
+        "oben": 0.742
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 200,
+      "erkannt": 144,
+      "korrekt": 144,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.72,
+      "f1": 0.837,
+      "zeit": {
+       "umkehr": {
+        "n": 144,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     }
+    },
+    "perspektive": {
+     "seite": {
+      "saetze": 20,
+      "personen": 4,
+      "abgelehnt": {
+       "n": 0,
+       "anteil": 0.0,
+       "ki": {
+        "unten": 0,
+        "oben": 0.161
+       },
+       "gruende": {}
+      },
+      "auswertbar": 20,
+      "exakt": {
+       "n": 13,
+       "anteil": 0.65,
+       "wilson": {
+        "unten": 0.433,
+        "oben": 0.819
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 200,
+      "erkannt": 153,
+      "korrekt": 153,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.765,
+      "f1": 0.867,
+      "zeit": {
+       "umkehr": {
+        "n": 153,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     },
+     "schraeg45": {
+      "saetze": 10,
+      "personen": 4,
+      "abgelehnt": {
+       "n": 10,
+       "anteil": 1.0,
+       "ki": {
+        "unten": 0.722,
+        "oben": 1
+       },
+       "gruende": {
+        "view": 10
+       }
+      },
+      "auswertbar": 0,
+      "exakt": {
+       "n": 0,
+       "anteil": null,
+       "wilson": {
+        "unten": 0,
+        "oben": 0
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 100,
+      "erkannt": 0,
+      "korrekt": 0,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.0,
+      "f1": 0,
+      "zeit": {
+       "umkehr": {
+        "n": 0,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     }
+    },
+    "kategorie": {
+     "satz": {
+      "saetze": 20,
+      "personen": 4,
+      "abgelehnt": {
+       "n": 0,
+       "anteil": 0.0,
+       "ki": {
+        "unten": 0,
+        "oben": 0.161
+       },
+       "gruende": {}
+      },
+      "auswertbar": 20,
+      "exakt": {
+       "n": 13,
+       "anteil": 0.65,
+       "wilson": {
+        "unten": 0.433,
+        "oben": 0.819
+       },
+       "bootstrapPerson": null
+      },
+      "maeZaehlung": 0.5,
+      "wahr": 200,
+      "erkannt": 153,
+      "korrekt": 153,
+      "falschPositiv": 0,
+      "praezision": 1,
+      "trefferquote": 0.765,
+      "f1": 0.867,
+      "zeit": {
+       "umkehr": {
+        "n": 153,
+        "biasMs": -5,
+        "maeMs": 50,
+        "p95AbsMs": 120
+       }
+      }
+     }
+    }
+   },
+   "baselines": {
+    "S": {
+     "konstant1": {
+      "vorhersage": 1,
+      "exakt": 0.05
+     },
+     "medianTraining": {
+      "vorhersage": 10,
+      "exakt": 0.4
+     }
+    }
+   }
+  }
+ },
+ "negativ": {
+  "real": {
+   "gesamt": {
+    "faelle": 100,
+    "personen": 4,
+    "mitZaehlung": 9,
+    "fehlzaehlrate": 0.09,
+    "wilson": {
+     "unten": 0.048,
+     "oben": 0.162
+    }
+   },
+   "je": {
+    "regel": {
+     "squat": {
+      "faelle": 50,
+      "mitZaehlung": 3,
+      "fehlzaehlrate": 0.06,
+      "wilson": {
+       "unten": 0.021,
+       "oben": 0.162
+      }
+     }
+    }
+   }
+  }
+ },
+ "verwandt": {}
+}

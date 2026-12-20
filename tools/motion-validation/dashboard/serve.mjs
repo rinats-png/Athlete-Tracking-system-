@@ -4,9 +4,14 @@
 // - bindet nur an 127.0.0.1, liest nur, kennt keine Uploads
 // - liefert die Dateien dieses Ordners und JSON-Berichte aus den Berichtsordnern
 // - Berichtsordner: KYDON_BERICHTE (durch ':' getrennt), Standard:
-//     $KYDON_DATEN/_ergebnisse/berichte  (Standard KYDON_DATEN=/home/user/kydon-daten)
-//     <repo>/docs/r13                    (nur *.json, nur aggregierte Ergebnisse)
-//   Fehlt jeder Bericht, zeigt das Dashboard die mitgelieferten Beispieldaten (synthetisch, gekennzeichnet).
+//     $KYDON_DATEN/_ergebnisse/berichte          (Standard KYDON_DATEN=/home/user/kydon-daten)
+//     $KYDON_DATEN/_ergebnisse/r13-20v/*/bericht.json  (R13.20-V/K/C: Kennzahlen je Variante, nie faelle.json)
+//     $KYDON_DATEN/_ergebnisse/r13-20h/geraet    (R13.20-H: Gerätemessungen)
+//     <repo>/docs/r13, <repo>/docs/r13/mehrfach  (nur *.json, nur aggregierte Ergebnisse)
+//   Ein Eintrag ist ein Ordner (alle *.json darin, nicht rekursiv) oder ein Muster mit genau einem «*»
+//   als Ordnername und festem Dateinamen. Nur Dateien mit Feld «art» werden geliefert.
+//   Fehlt jeder Bericht, zeigt das Dashboard die mitgelieferten Beispieldaten (synthetisch, gekennzeichnet),
+//   dazu die Kennzeichnung aus docs/r13/r13-20d-kennzeichnung.json.
 //
 // Dieses Dashboard gehört nie in den App-Produktionsbau: es liegt unter tools/, nicht unter src/ oder public/.
 // Prüffall: tests/r13Werkzeuge.spec.ts.
@@ -21,22 +26,41 @@ import { fileURLToPath } from 'node:url'
 const HIER = fileURLToPath(new URL('.', import.meta.url))
 const REPO = resolve(HIER, '../../..')
 const DATEN = process.env.KYDON_DATEN || '/home/user/kydon-daten'
-const ORDNER = (process.env.KYDON_BERICHTE || `${join(DATEN, '_ergebnisse', 'berichte')}:${join(REPO, 'docs', 'r13')}`)
-  .split(':').filter(Boolean)
+const STANDARD = [
+  join(DATEN, '_ergebnisse', 'berichte'),
+  join(DATEN, '_ergebnisse', 'r13-20v', '*', 'bericht.json'),
+  join(DATEN, '_ergebnisse', 'r13-20h', 'geraet'),
+  join(REPO, 'docs', 'r13'),
+  join(REPO, 'docs', 'r13', 'mehrfach'),
+]
+const ORDNER = (process.env.KYDON_BERICHTE ? process.env.KYDON_BERICHTE.split(':') : STANDARD).filter(Boolean)
 const port = Number(process.argv[process.argv.indexOf('--port') + 1]) || Number(process.env.PORT) || 5180
 
 const TYPEN = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8' }
 
+// Dateien eines Eintrags: Ordner → *.json; Muster «…/*/name.json» → je Unterordner diese eine Datei
+function dateienVon(eintrag) {
+  const teile = eintrag.split(sep)
+  const stern = teile.indexOf('*')
+  if (stern < 0) {
+    if (!existsSync(eintrag) || !statSync(eintrag).isDirectory()) return []
+    return readdirSync(eintrag).filter((f) => f.endsWith('.json')).map((f) => ({ pfad: join(eintrag, f), datei: f, ordner: eintrag }))
+  }
+  const basis = teile.slice(0, stern).join(sep) || sep
+  const rest = teile.slice(stern + 1).join(sep)
+  if (!existsSync(basis)) return []
+  return readdirSync(basis, { withFileTypes: true }).filter((e) => e.isDirectory())
+    .map((e) => ({ pfad: join(basis, e.name, rest), datei: `${e.name}/${rest}`, ordner: basis }))
+    .filter((x) => x.pfad.endsWith('.json') && existsSync(x.pfad))
+}
+
 function berichte() {
   const liste = []
   for (const o of ORDNER) {
-    if (!existsSync(o)) continue
-    for (const f of readdirSync(o)) {
-      if (!f.endsWith('.json')) continue
-      const p = join(o, f)
+    for (const { pfad: p, datei, ordner } of dateienVon(o)) {
       try {
         const d = JSON.parse(readFileSync(p, 'utf8'))
-        if (d && typeof d === 'object' && d.art) liste.push({ datei: f, ordner: o, geaendert: statSync(p).mtime.toISOString(), daten: d })
+        if (d && typeof d === 'object' && d.art) liste.push({ datei, ordner, geaendert: statSync(p).mtime.toISOString(), daten: d })
       } catch { /* kein gültiges JSON – übergehen */ }
     }
   }
@@ -44,6 +68,9 @@ function berichte() {
     const b = join(HIER, 'beispiel')
     for (const f of readdirSync(b).filter((x) => x.endsWith('.json')))
       liste.push({ datei: f, ordner: 'beispiel', beispiel: true, daten: JSON.parse(readFileSync(join(b, f), 'utf8')) })
+    // Kennzeichnung (Paketstand, Modellrechte, Ziele) ist keine Messung: auch im Beispielmodus die echte
+    const ken = join(REPO, 'docs', 'r13', 'r13-20d-kennzeichnung.json')
+    if (existsSync(ken)) liste.push({ datei: 'r13-20d-kennzeichnung.json', ordner: 'docs/r13', daten: JSON.parse(readFileSync(ken, 'utf8')) })
   }
   return { ordner: ORDNER, berichte: liste }
 }

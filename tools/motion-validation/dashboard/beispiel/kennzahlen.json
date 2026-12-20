@@ -1,0 +1,49 @@
+{
+ "hinweis": "SYNTHETISCHES BEISPIEL zur Gerüstprüfung des Dashboards – keine Messergebnisse.",
+ "art": "kennzahlen",
+ "bloecke": [
+  {
+   "gemeinsam": {
+    "paket": "X2",
+    "datensatz": "Beispiel",
+    "herkunft": "real",
+    "evidenz": "video",
+    "abstimmung": "entwicklung",
+    "kennzahl": "genau1",
+    "n": 50,
+    "nEinheit": "Videos",
+    "fehlerkategorie": "zaehlung",
+    "uebung": "Kreuzheben",
+    "quelle": "Beispiel"
+   },
+   "zeilen": [
+    {
+     "verfahren": "Beispiel A",
+     "modell": "mediapipe",
+     "k": 40
+    },
+    {
+     "verfahren": "Beispiel B",
+     "modell": "rtmpose",
+     "k": 45
+    },
+    {
+     "verfahren": "Grundlinie konstant 1",
+     "modell": "kein-modell",
+     "grundlinie": "konstant 1",
+     "k": 48
+    }
+   ]
+  }
+ ],
+ "altNeu": [
+  {
+   "bericht": "Beispiel",
+   "kennzahl": "genau1",
+   "herkunft": "real",
+   "alt": 0.8,
+   "neu": 0.82,
+   "n": 50
+  }
+ ]
+}

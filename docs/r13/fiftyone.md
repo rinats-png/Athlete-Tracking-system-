@@ -85,6 +85,7 @@ KYDON-spezifische Ergänzungen, die selbst gebaut sind: Matrix-Heatmap (mit Klas
 Negativkontrollen), Verfahrensvergleich, alt/neu, Winkelverlauf gegen Referenz mit Herkunftsangabe, Export.
 Berichtsformate siehe Kopf von `tools/motion-validation/dashboard/app.js` (Feld `art`). Ohne Berichte zeigt das
 Dashboard deutlich gekennzeichnete synthetische Beispieldaten.
+Vergleich aller Verfahren (R13.20-D), Quellen und Formate: `tools/motion-validation/dashboard/README.md`.
 
 ```bash
 npm run motion:dashboard   # http://127.0.0.1:5180/ (liest kydon-daten/_ergebnisse/berichte und docs/r13/*.json mit Feld "art")

@@ -1,0 +1,46 @@
+{
+ "hinweis": "SYNTHETISCHES BEISPIEL zur Gerüstprüfung des Dashboards – keine Messergebnisse.",
+ "art": "verfahrensvergleich",
+ "titel": "R13.20-H Beispiel (synthetisch)",
+ "eintraege": [
+  {
+   "verfahren": "mediapipe-lite",
+   "architektur": "B",
+   "uebung": "Kreuzheben",
+   "perspektive": "seite",
+   "person": "alle",
+   "exakt_anteil": 0.8,
+   "ci_unten": 0.63,
+   "ci_oben": 0.9,
+   "ms_bild": 20,
+   "n": 30,
+   "kommerziell": "ja"
+  },
+  {
+   "verfahren": "movenet-thunder",
+   "architektur": "B",
+   "uebung": "Kreuzheben",
+   "perspektive": "seite",
+   "person": "alle",
+   "exakt_anteil": 0.7,
+   "ci_unten": 0.52,
+   "ci_oben": 0.83,
+   "ms_bild": 40,
+   "n": 30,
+   "kommerziell": "ja"
+  },
+  {
+   "verfahren": "litehrnet-18",
+   "architektur": "B",
+   "uebung": "Kreuzheben",
+   "perspektive": "seite",
+   "person": "alle",
+   "exakt_anteil": 0.9,
+   "ci_unten": 0.74,
+   "ci_oben": 0.97,
+   "ms_bild": 60,
+   "n": 30,
+   "kommerziell": "k2"
+  }
+ ]
+}
