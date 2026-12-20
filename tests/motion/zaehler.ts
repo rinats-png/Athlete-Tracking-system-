@@ -8,37 +8,48 @@
  *
  * Gemessen wird wie in der App: Zeitpunkt, zu dem die Zahl springt (dann
  * spricht und zeigt die App die neue Zahl), plus die Wiederholungen mit
- * ihren Messwerten am Satzende.
+ * ihren Messwerten am Satzende und — seit R12.2 — die NICHT gezählten
+ * Zyklen mit Urteil und Grund (`counterSummary`).
+ *
+ * Seit R12.2 wählt `cameraRuleFor` keine Muster-Regel mehr (kein Rückfall
+ * auf `patternRule`): geprüft werden nur die Regeln, die die App wählen kann
+ * — der Katalog. Der Stand vor R12.2 (mit den vier Muster-Regeln) liegt
+ * eingefroren in `docs/r12/verwechslungsmatrix-r11.json`.
  */
 import { CAMERA_EXERCISES, type AngleId, type CameraExercise } from '../../src/data/cameraExercises'
-import { bestAngle, cameraOnlyId, cameraRuleFor, finishCounter, missingPoints, patternRule, startCounter, stepCounter, type Landmark, type Rep, type RepPattern } from '../../src/domain/repCounter'
+import { bestAngle, cameraOnlyId, cameraRuleFor, counterSummary, countUnit, finishCounter, missingPoints, startCounter, stepCounter, type Landmark, type Rep } from '../../src/domain/repCounter'
 import type { Aufnahme } from './aufnahme'
 import type { Bibliotheksbezug } from './uebungen'
 
 export interface Regel {
-  /** Kennung der Regel (Katalog-Id oder `pattern_<muster>`). */
+  /** Kennung der Regel (Katalog-Id). */
   id: string
-  /** Zählender Winkel der Regel (nur zur Auswertung von Winkel und Tempo). */
+  /** Zählgröße der Regel (nur zur Auswertung von Winkel und Tempo). */
   winkel: AngleId
+  /** Einheit der Zählgröße: Grad (Gelenkwinkel) oder Prozent (Höhe, Abstand; kein 3D-Gegenstück im Generator). */
+  einheit: 'grad' | 'prozent'
   regel: CameraExercise
 }
 
-const MUSTER: RepPattern[] = ['squat', 'hinge', 'push', 'pull']
+const alsRegel = (r: CameraExercise): Regel => ({ id: r.id, winkel: r.count, einheit: countUnit(r) === 'deg' ? 'grad' : 'prozent', regel: r })
 
-/** Alle Regeln, mit denen die App zählen kann: Katalog plus die vier Muster-Rückfälle. */
+/** Alle Regeln, mit denen die App zählen kann: der Katalog. */
 export function alleRegeln(): Regel[] {
-  const katalog = CAMERA_EXERCISES.map((r) => ({ id: r.id, winkel: r.count, regel: r }))
-  const muster = MUSTER.map((m) => {
-    const r = patternRule(m)
-    return { id: r.id, winkel: r.count, regel: r }
-  })
-  return [...katalog, ...muster]
+  return CAMERA_EXERCISES.map(alsRegel)
 }
 
 /** Die Regel, die die App für eine Bibliotheksübung wählt (wie im Satz-Log); null = nicht zählbar. */
 export function regelFuer(b: Bibliotheksbezug): Regel | null {
   const r = b.kamera ? cameraRuleFor(cameraOnlyId(b.kamera)) : cameraRuleFor(b.id, b.muster)
-  return r ? { id: r.id, winkel: r.count, regel: r } : null
+  return r ? alsRegel(r) : null
+}
+
+/** Ein nicht gezählter Zyklus: Urteil des Bewegungsmodells und Grund. */
+export interface Verworfen {
+  /** Zeitpunkt, zu dem der Zyklus abgeschlossen war (Zeitbasis des Zählers). */
+  t: number
+  urteil: 'passtNicht' | 'nichtBewertbar'
+  grund: string
 }
 
 export interface Zaehllauf {
@@ -55,6 +66,8 @@ export interface Zaehllauf {
   winkel: (number | null)[]
   /** Seite, von der der Winkel stammt (0 = links), je Bild; null = nicht messbar. */
   seite: (0 | 1 | null)[]
+  /** Nicht gezählte Zyklen mit Urteil und Grund (leer ohne Bewegungsmodell). */
+  verworfen: Verworfen[]
 }
 
 /** Eine Aufnahme mit einer Regel durch den Zähler schicken. */
@@ -81,5 +94,10 @@ export function zaehle(a: Aufnahme, r: Regel, mitWinkel = false): Zaehllauf {
   st = finishCounter(st)
   const ende = a.bilder.length ? a.bilder[a.bilder.length - 1].t : 0
   for (let j = vorEnde; j < st.reps.reps.length; j++) ereignisse.push(ende)
-  return { regel: r.id, ereignisse, wdh: st.reps.reps, nachzaehlung: st.reps.reps.length - vorEnde, fehlend, winkel, seite }
+  const verworfen: Verworfen[] = counterSummary(st).skipped.map((c) => ({
+    t: c.endT,
+    urteil: c.assessment.verdict === 'unassessable' ? 'nichtBewertbar' : 'passtNicht',
+    grund: c.assessment.reason ?? '–',
+  }))
+  return { regel: r.id, ereignisse, wdh: st.reps.reps, nachzaehlung: st.reps.reps.length - vorEnde, fehlend, winkel, seite, verworfen }
 }
