@@ -174,6 +174,9 @@ export function RunAnalysisScreen() {
       if (!ctrl.signal.aborted) setPhase({ step: 'error', reason: 'model' })
       return
     }
+    // Abgebrochen, während das Modell lud (R12.16): sonst sprang die Anzeige nach
+    // «Abbrechen» wieder auf «Video wird gelesen» und blieb dort stehen.
+    if (ctrl.signal.aborted) return
     await guarded(ctrl, async () => {
       // Das Video ist während des Lesens sichtbar: manche Browser liefern
       // Bildrückrufe nur für ein gezeigtes Video.

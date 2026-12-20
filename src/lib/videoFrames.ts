@@ -86,6 +86,9 @@ export async function openVideoFile(file: Blob): Promise<VideoHandle> {
     }
     if (!video.videoWidth || !video.videoHeight) throw new Error('no video track')
   } catch (e) {
+    // Decoder gleich freigeben, nicht erst bei der Speicherbereinigung (R12.16)
+    video.removeAttribute('src')
+    video.load()
     URL.revokeObjectURL(url)
     throw e
   }
@@ -177,14 +180,36 @@ export async function eachFrame(
     let ended = false
     let finished = false
     let watchdog: ReturnType<typeof setTimeout> | null = null
-    const finish = (aborted = false) => {
-      if (finished) return
+    // Angemeldeten Bild-Rückruf beim Ende abmelden: sonst hält das Video ihn
+    // und mit ihm das Canvas fest, obwohl kein Bild mehr kommt (R12.16).
+    let pending: number | null = null
+    const next = () => {
+      pending = video.requestVideoFrameCallback(onVideoFrame)
+    }
+    const cleanup = () => {
       finished = true
+      if (pending != null) video.cancelVideoFrameCallback?.(pending)
+      pending = null
       if (watchdog) clearTimeout(watchdog)
       video.removeEventListener('ended', onEnded)
+      opts.signal?.removeEventListener('abort', onAbort)
+    }
+    const finish = (aborted = false) => {
+      if (finished) return
+      cleanup()
       video.pause()
       resolve({ frames, dropped, method: 'frameCallback', aborted })
     }
+    const fail = (e: unknown) => {
+      if (finished) return
+      cleanup()
+      reject(e)
+    }
+    // Abbruch sofort, nicht erst beim nächsten Bild (R12.16): wird der Bildschirm
+    // verlassen, schliesst er das Video, und es kommt kein Bild mehr. Ohne das
+    // lief das Lesen bis zum Wächter weiter (4 s), hielt Video, Canvas und Bilder
+    // fest und meldete danach ein «fertiges» Teilergebnis statt eines Abbruchs.
+    const onAbort = () => finish(true)
     const arm = () => {
       if (watchdog) clearTimeout(watchdog)
       // Kommt mehrere Sekunden kein Bild mehr (Ende ohne «ended», Decoder hängt), ist Schluss.
@@ -195,6 +220,7 @@ export async function eachFrame(
       if (!busy) finish()
     }
     const onVideoFrame = async (_now: number, meta: FrameMeta) => {
+      pending = null
       if (finished) return
       video.pause()
       if (watchdog) clearTimeout(watchdog)
@@ -214,26 +240,22 @@ export async function eachFrame(
           opts.onProgress?.(duration ? meta.mediaTime / duration : 0)
         }
       } catch (e) {
-        finished = true
-        if (watchdog) clearTimeout(watchdog)
-        video.removeEventListener('ended', onEnded)
-        reject(e)
+        fail(e)
         return
       } finally {
         busy = false
       }
       if (opts.signal?.aborted) return finish(true)
       if (ended || video.ended || (duration && meta.mediaTime >= duration - 1e-3)) return finish()
-      video.requestVideoFrameCallback(onVideoFrame)
+      next()
       arm()
       video.play().catch(() => finish())
     }
+    if (opts.signal?.aborted) return finish(true)
+    opts.signal?.addEventListener('abort', onAbort, { once: true })
     video.addEventListener('ended', onEnded)
-    video.requestVideoFrameCallback(onVideoFrame)
+    next()
     arm()
-    video.play().catch((e) => {
-      finished = true
-      reject(e)
-    })
+    video.play().catch(fail)
   })
 }

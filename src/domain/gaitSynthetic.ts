@@ -453,8 +453,9 @@ export function truthKinematics(p: RunnerParams): Kinematics {
 
 /**
  * Fehler der ganzen Kette am künstlichen Läufer (pruefung.py `pruefe_lauf`).
- * `onRun` meldet den Fortschritt; je Durchlauf wird einmal zurückgegeben, damit
- * die Oberfläche dazwischen zeichnen kann.
+ * `onRun` meldet den Fortschritt; je Durchlauf wird einmal zurückgegeben (mit
+ * Kinematik dreimal, mit derselben Zahl), damit die Oberfläche dazwischen
+ * zeichnen und auf Eingaben reagieren kann.
  */
 export async function checkChain(
   frameRate: number,
@@ -488,10 +489,11 @@ export async function checkChain(
   }
   const noise: number[] = []
   for (let k = 0; k < runs; k++) {
+    const done = k + 1
     const p = randomRunner(r, frameRate, noisePx, conditions)
     const d = syntheticRunner(p)
     const e = analyzeGait(d.t, d.frames)
-    await onRun?.(k + 1)
+    await onRun?.(done)
     if (!e.ok) continue
     const T = d.truth.stepTime
     out.expected += d.truth.contacts.length
@@ -513,8 +515,14 @@ export async function checkChain(
     const cm = near.map(({ s }) => 1000 * (s.contactTime - d.truth.contactTime)).filter(Number.isFinite)
     if (cm.length) out.contactMeanMs.push(mean(cm))
     if (withKinematics) {
-      // Kinematik (R12.10): Messung an den erkannten Ereignissen gegen die Wahrheit
+      // Kinematik (R12.10): Messung an den erkannten Ereignissen gegen die Wahrheit.
+      // Vor jedem der beiden Teile einmal zurückgeben (R12.16): zusammen kosten sie
+      // so viel wie die Messkette selbst, und in einem Stück hielt ein Durchlauf bei
+      // 240 B/s den Hauptfaden bei 4× gedrosselter CPU rund 2,7 s fest. Das Ergebnis
+      // ändert sich nicht (gleiche Rechnung, gleiche Zufallsfolge).
+      await onRun?.(done)
       const k = gaitKinematics(d.t, d.frames, kinematicsInput(e))
+      await onRun?.(done)
       const truth = truthKinematics(p)
       const tSide = e.nearSide === 'L' ? truth.near : truth.far
       for (const m of CYCLE_METRICS) {

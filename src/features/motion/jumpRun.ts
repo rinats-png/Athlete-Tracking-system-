@@ -2,6 +2,7 @@ import type { GaitPoint } from '@/domain/gait'
 import { JUMP_MAX_FRAMES } from '@/domain/jump'
 import type { VideoPoseDetector } from '@/lib/pose'
 import { eachFrame, frameAt, type VideoHandle } from '@/lib/videoFrames'
+import { detectOrDiscard, detectorClock } from '@/lib/videoPose'
 
 /**
  * Ablauf der Sprungauswertung (R12.12): jedes Bild des Videos lesen
@@ -40,6 +41,8 @@ export async function readJump(
   const stop = new AbortController()
   opts.signal?.addEventListener('abort', () => stop.abort(), { once: true })
   let lastMs = -Infinity
+  // Fortlaufende Zeitachse des Detektors über alle Videos der Sitzung (R12.16, lib/videoPose.ts)
+  const clock = detector ? detectorClock(detector) : null
   // Das Bild selbst braucht die Rechnung nicht (die Erkennung liest das Video);
   // die Analysegröße ist deshalb winzig.
   const read = await eachFrame(
@@ -50,7 +53,7 @@ export async function readJump(
       const ms = t * 1000
       if (!(ms > lastMs)) return
       lastMs = ms
-      const pts = detector ? detector.detect(h.video, ms) : null
+      const pts = detector && clock ? detectOrDiscard(detector, h.video, clock(ms)) : null
       out.t.push(t)
       out.frames.push(pts ? pts.map((p) => ({ x: p.x * h.width, y: p.y * h.height, v: p.visibility })) : null)
       if (out.t.length >= JUMP_MAX_FRAMES) {

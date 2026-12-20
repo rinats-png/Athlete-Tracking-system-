@@ -41,7 +41,7 @@ type Phase =
   | { kind: 'loading' }
   | { kind: 'error'; reason: 'unreadable' | 'empty' }
   | { kind: 'ready'; handle: VideoHandle; still: ImageData; sw: number; sh: number }
-  | { kind: 'running'; handle: VideoHandle; step: 'model' | 'reading'; progress: number }
+  | { kind: 'running'; handle: VideoHandle; still: ImageData; sw: number; sh: number; step: 'model' | 'reading'; progress: number }
   | { kind: 'done'; handle: VideoHandle; read: JumpRead; still: ImageData; sw: number; sh: number; modelFailed: boolean }
 
 /** Standbild in Anzeigegröße (längere Seite 480 px). */
@@ -64,14 +64,20 @@ export function JumpAnalysisScreen() {
   const [sides, setSides] = useState<Partial<Record<Side, Banded>>>({})
   const abort = useRef<AbortController | null>(null)
   const handleRef = useRef<VideoHandle | null>(null)
+  // Zählt jedes Zurücksetzen und das Verlassen (R12.16): ein Video, das erst
+  // danach fertig geöffnet ist, gehört zu keinem Bildschirm mehr und wird gleich
+  // wieder geschlossen — sonst blieb seine blob:-Adresse offen.
+  const generation = useRef(0)
 
   // Video schließen, wenn der Bildschirm verlassen wird (blob:-Adresse freigeben).
   useEffect(() => () => {
+    generation.current++
     abort.current?.abort()
     handleRef.current?.close()
   }, [])
 
   const reset = () => {
+    generation.current++
     abort.current?.abort()
     handleRef.current?.close()
     handleRef.current = null
@@ -82,14 +88,18 @@ export function JumpAnalysisScreen() {
   const onFile = async (file: File | undefined) => {
     if (!file) return
     reset()
+    const mine = generation.current
     setPhase({ kind: 'loading' })
     try {
       const handle = await openVideoFile(file)
+      if (mine !== generation.current) return handle.close()
       handleRef.current = handle
       const { sw, sh } = stillSize(handle.width, handle.height)
       const still = await frameAt(handle, 0, sw, sh)
+      if (mine !== generation.current) return
       setPhase({ kind: 'ready', handle, still, sw, sh })
     } catch {
+      if (mine !== generation.current) return
       handleRef.current?.close()
       handleRef.current = null
       setPhase({ kind: 'error', reason: 'unreadable' })
@@ -101,7 +111,7 @@ export function JumpAnalysisScreen() {
     const { handle, still, sw, sh } = phase
     const ctrl = new AbortController()
     abort.current = ctrl
-    setPhase({ kind: 'running', handle, step: 'model', progress: 0 })
+    setPhase({ kind: 'running', handle, still, sw, sh, step: 'model', progress: 0 })
     let detector = null
     let modelFailed = false
     try {
@@ -111,7 +121,7 @@ export function JumpAnalysisScreen() {
       modelFailed = true
     }
     if (ctrl.signal.aborted) return
-    setPhase({ kind: 'running', handle, step: 'reading', progress: 0 })
+    setPhase({ kind: 'running', handle, still, sw, sh, step: 'reading', progress: 0 })
     let last = 0
     try {
       const read = await readJump(handle, detector, {
@@ -132,7 +142,12 @@ export function JumpAnalysisScreen() {
     }
   }
 
-  const cancel = () => abort.current?.abort()
+  const cancel = () => {
+    abort.current?.abort()
+    // Während das Modell lädt, kommt von readJump keine Antwort zurück (R12.16):
+    // gleich zum Standbild, statt dauerhaft «Modell wird geladen» zu zeigen.
+    setPhase((s) => (s.kind === 'running' && s.step === 'model' ? { kind: 'ready', handle: s.handle, still: s.still, sw: s.sw, sh: s.sh } : s))
+  }
 
   if (mode === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
   if (!visible) return <EmptyState title={t('jump.previewOnly.title')} body={t('jump.previewOnly.body')} />
