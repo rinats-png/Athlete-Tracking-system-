@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 import { POSE_INDEX } from '../src/data/cameraExercises'
 import { MP } from '../src/domain/gait'
 import { jointAngle } from '../src/domain/repCounter'
+import { cameraNearSide, RATING_SUITABLE } from '../src/domain/skeleton'
 import {
   addProfileSamples,
   bestSideJointAngle,
@@ -430,5 +431,40 @@ test.describe('Skelett: Winkel mit Herkunft', () => {
     const hm = { x: (frame.world![LM.leftHip]!.x + frame.world![LM.rightHip]!.x) / 2, y: (frame.world![LM.leftHip]!.y + frame.world![LM.rightHip]!.y) / 2 }
     expect(Math.hypot(hm.x, hm.y)).toBeLessThan(1e-9)
     expect(hipMidOf(P).y).toBeGreaterThan(0.8) // steht auf dem Boden
+  })
+})
+
+test.describe('Skelett: kameranahe Seite (Aufnahmeregel nach Wade 2023)', () => {
+  test('Seitenansicht von rechts → rechts, von links → links, Front → unentschieden (Weltkoordinaten)', () => {
+    expect(cameraNearSide(frameAt(90))).toMatchObject({ side: 'right', by: 'world' })
+    expect(cameraNearSide(frameAt(-90))).toMatchObject({ side: 'left', by: 'world' })
+    expect(cameraNearSide(frameAt(45))).toMatchObject({ side: 'right', by: 'world' })
+    const front = cameraNearSide(frameAt(0))
+    expect(front.side).toBeNull()
+    expect(Math.abs(front.depthTrunk!)).toBeLessThan(0.01)
+  })
+
+  test('ohne Welt: Bild-z; ohne jede Tiefe: Sichtbarkeit, gekennzeichnet', () => {
+    const f = frameAt(90)
+    expect(cameraNearSide({ ...f, world: null })).toMatchObject({ side: 'right', by: 'imageDepth' })
+    const flat: SkeletonFrame = { ...f, world: null, image: f.image.map((p) => (p ? { ...p, z: null } : p)) }
+    expect(cameraNearSide(flat)).toEqual({ side: null, by: 'visibility', depthTrunk: null })
+    const dim: SkeletonFrame = { ...flat, image: flat.image.map((p, i) => (p && (i === LM.leftShoulder || i === LM.leftHip) ? { ...p, visibility: 0.6 } : p)) }
+    expect(cameraNearSide(dim)).toEqual({ side: 'right', by: 'visibility', depthTrunk: null })
+  })
+
+  test('beste Seite: kameranah vor Konfidenz; ist sie nicht messbar, die andere nach Konfidenz', () => {
+    const f = frameAt(90, squatPose(0.5))
+    // linke Seite etwas «sicherer» gemeldet — trotzdem gilt die kameranahe rechte
+    const leftSure: SkeletonFrame = { ...f, image: f.image.map((p, i) => (p && i === LM.rightKnee ? { ...p, visibility: 0.8 } : p)) }
+    expect(bestSideJointAngle(leftSure, 'knee', 'image2d')).toMatchObject({ side: 'right', sideBy: 'nearSide' })
+    const hidden: SkeletonFrame = { ...f, image: f.image.map((p, i) => (p && i === LM.rightKnee ? { ...p, visibility: 0.2 } : p)) }
+    expect(bestSideJointAngle(hidden, 'knee', 'image2d')).toMatchObject({ side: 'left', sideBy: 'confidence' })
+  })
+
+  test('Knöchelwinkel: gemessen, aber als nicht bewertungstauglich gekennzeichnet', () => {
+    expect(RATING_SUITABLE.ankle).toBe(false)
+    expect(RATING_SUITABLE.knee).toBe(true)
+    expect(measureJointAngle(frameAt(90), 'ankle', 'right', 'image2d')).not.toBeNull()
   })
 })

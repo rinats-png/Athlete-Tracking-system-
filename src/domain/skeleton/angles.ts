@@ -25,6 +25,7 @@ import { inclinationFromVertical2, inclinationFromVertical3, jointAngle2, jointA
 import { LM, type BodySide, type SkeletonFrame } from './landmarks'
 import { DEFAULT_QUALITY, pointConfidence, type QualityParams } from './quality'
 import { endpoint2, endpoint3, endIndices, SEGMENTS, type SegmentId } from './segments'
+import { cameraNearSide, DEFAULT_NEAR_SIDE, type NearSide, type NearSideParams } from './sides'
 
 export type JointId = 'knee' | 'hip' | 'elbow' | 'shoulder' | 'ankle'
 export type AngleMethod = 'image2d' | 'image3d' | 'world3d'
@@ -41,6 +42,18 @@ export const JOINTS: Record<JointId, Record<BodySide, readonly [number, number, 
   shoulder: { left: [LM.leftHip, LM.leftShoulder, LM.leftElbow], right: [LM.rightHip, LM.rightShoulder, LM.rightElbow] },
   ankle: { left: [LM.leftKnee, LM.leftAnkle, LM.leftFootIndex], right: [LM.rightKnee, LM.rightAnkle, LM.rightFootIndex] },
 }
+
+/**
+ * Ob ein Gelenkwinkel aus EINER Kamera für eine Bewertung taugt (Hinweis
+ * für die Technikbewertung R12.8; dieses Modul bewertet nicht).
+ * Knöchel: nein — bei Wade 2023 (PLoS One 18:e0293917,
+ * doi:10.1371/journal.pone.0293917; Zusammenfassung in
+ * docs/r12/technologievergleich.md, R12.13) lagen die
+ * Übereinstimmungsgrenzen am Knöchel bei etwa ± 12°, von den Autoren als
+ * zu hoch für die Praxis bezeichnet. Gemessen wird er trotzdem (Verlauf,
+ * Zählung), nur nicht als Urteil.
+ */
+export const RATING_SUITABLE: Record<JointId, boolean> = { knee: true, hip: true, elbow: true, shoulder: true, ankle: false }
 
 export interface AngleMeasurement {
   deg: number
@@ -98,12 +111,27 @@ export function measureJointAngle(frame: SkeletonFrame, joint: JointId, side: Bo
   return deg == null ? null : { deg, ...meta(frame, idx, method) }
 }
 
-/** Winkel der Seite mit der höheren schwächsten Konfidenz; null, wenn keine Seite messbar ist. */
-export function bestSideJointAngle(frame: SkeletonFrame, joint: JointId, method: AngleMethod, quality: QualityParams = DEFAULT_QUALITY): (AngleMeasurement & { side: BodySide }) | null {
+export interface SideChoice {
+  side: BodySide
+  /** Warum diese Seite: kameranah (s. `cameraNearSide`) oder — wenn die nicht entscheidbar oder nicht messbar ist — höhere Konfidenz. */
+  sideBy: 'nearSide' | 'confidence'
+  nearSide: NearSide
+}
+
+/**
+ * Winkel einer Seite: bevorzugt die KAMERANAHE Seite (Aufnahmeregel nach
+ * Wade 2023, s. `cameraNearSide`); ist sie nicht entscheidbar oder ihr
+ * Winkel nicht messbar, die Seite mit der höheren schwächsten Konfidenz.
+ * `sideBy` sagt, welche Regel gegriffen hat. null, wenn keine Seite messbar ist.
+ */
+export function bestSideJointAngle(frame: SkeletonFrame, joint: JointId, method: AngleMethod, quality: QualityParams = DEFAULT_QUALITY, nearParams: NearSideParams = DEFAULT_NEAR_SIDE): (AngleMeasurement & SideChoice) | null {
+  const nearSide = cameraNearSide(frame, quality, nearParams)
   const l = measureJointAngle(frame, joint, 'left', method, quality)
   const r = measureJointAngle(frame, joint, 'right', method, quality)
-  if (l && (!r || l.confidence >= r.confidence)) return { ...l, side: 'left' }
-  return r ? { ...r, side: 'right' } : null
+  const near = nearSide.side === 'left' ? l : nearSide.side === 'right' ? r : null
+  if (near && nearSide.side) return { ...near, side: nearSide.side, sideBy: 'nearSide', nearSide }
+  if (l && (!r || l.confidence >= r.confidence)) return { ...l, side: 'left', sideBy: 'confidence', nearSide }
+  return r ? { ...r, side: 'right', sideBy: 'confidence', nearSide } : null
 }
 
 /**

@@ -40,7 +40,7 @@
  * Rein: kein React, kein DOM.
  */
 import { add2, dist2, scale2, sub2, toIso2, type Vec2 } from './geometry'
-import { LM, SIDE_GROUPS, type SideGroup, type SkeletonFrame } from './landmarks'
+import { LM, SIDE_GROUPS, type BodySide, type SideGroup, type SkeletonFrame } from './landmarks'
 import { DEFAULT_QUALITY, isUsable, type QualityParams } from './quality'
 import type { SegmentId } from './segments'
 
@@ -251,4 +251,70 @@ export function sideConsistency(frame: SkeletonFrame, quality: QualityParams = D
   if (facing === 'unknown') return 'unknown'
   const leftOnImageRight = sl.x > sr.x
   return leftOnImageRight === (facing === 'towardCamera') ? 'consistent' : 'mirrored'
+}
+
+// --- Kameranahe Seite ----------------------------------------------------------------------
+
+export interface NearSide {
+  /** Die der Kamera zugewandte Körperseite; null = nicht entscheidbar (Front-/Rückansicht, keine Tiefe). */
+  side: BodySide | null
+  /** Woraus: Weltkoordinaten, Bild-z (beides geschätzte Tiefe) oder — ohne Tiefe — Sichtbarkeit. */
+  by: 'world' | 'imageDepth' | 'visibility' | null
+  /** Tiefenunterschied rechts − links in Rumpflängen (positiv = links näher); null ohne Tiefe. */
+  depthTrunk: number | null
+}
+
+export interface NearSideParams {
+  /** Mindestunterschied der mittleren Tiefe von linker und rechter Schulter/Hüfte, in Rumpflängen. */
+  minDepthTrunk: number
+  /** Ohne Tiefe: Mindestunterschied der mittleren Sichtbarkeit beider Seiten. */
+  minVisibilityGap: number
+}
+
+export const DEFAULT_NEAR_SIDE: NearSideParams = { minDepthTrunk: 0.15, minVisibilityGap: 0.2 }
+
+/**
+ * Welche Körperseite ist der Kamera zugewandt? Aufnahmeregel aus der
+ * Evidenz (docs/r12/technologievergleich.md, R12.13): Winkel nur der
+ * kameranahen Seite auswerten — bei Wade 2023 (PLoS One 18:e0293917,
+ * doi:10.1371/journal.pone.0293917) waren Streuung und
+ * Übereinstimmungsgrenzen der verdeckten Seite etwa doppelt so groß.
+ *
+ * Verfahren: mittlere Tiefe von Schulter und Hüfte je Seite (kleineres z =
+ * näher an der Kamera, Konvention von MediaPipe). Vorrang haben
+ * Weltkoordinaten, dann Bild-z — beides GESCHÄTZTE Tiefe. Liefert die
+ * Pipeline keine Tiefe, entscheidet ersatzweise die Sichtbarkeit
+ * (`by: 'visibility'`, schwächer: die Sichtbarkeit sagt «im Bild und nicht
+ * verdeckt», nicht «näher»). Schwellen sind Erkennungsparameter.
+ */
+export function cameraNearSide(frame: SkeletonFrame, quality: QualityParams = DEFAULT_QUALITY, params: NearSideParams = DEFAULT_NEAR_SIDE): NearSide {
+  const L = [LM.leftShoulder, LM.leftHip]
+  const R = [LM.rightShoulder, LM.rightHip]
+  const usable = [...L, ...R].every((i) => isUsable(frame.image[i], quality))
+  if (!usable) return { side: null, by: null, depthTrunk: null }
+  const iso = (i: number) => toIso2(frame.image[i]!, frame.aspect)
+  const trunkImg = dist2(scale2(add2(iso(LM.leftShoulder), iso(LM.rightShoulder)), 0.5), scale2(add2(iso(LM.leftHip), iso(LM.rightHip)), 0.5))
+  const decide = (zs: (number | null | undefined)[], trunk: number, by: 'world' | 'imageDepth'): NearSide | null => {
+    if (zs.some((z) => z == null || !Number.isFinite(z)) || !(trunk > 0)) return null
+    const [sl, hl, sr, hr] = zs as number[]
+    const d = ((sr + hr) - (sl + hl)) / 2 / trunk
+    if (Math.abs(d) < params.minDepthTrunk) return { side: null, by, depthTrunk: d }
+    return { side: d > 0 ? 'left' : 'right', by, depthTrunk: d }
+  }
+  const w = frame.world
+  if (w) {
+    const pts = [...L, ...R].map((i) => w[i])
+    if (pts.every((p) => p != null)) {
+      const [sl, hl, sr, hr] = pts as NonNullable<(typeof pts)[number]>[]
+      const trunk = Math.hypot((sl.x + sr.x - hl.x - hr.x) / 2, (sl.y + sr.y - hl.y - hr.y) / 2, (sl.z + sr.z - hl.z - hr.z) / 2)
+      const r = decide([sl.z, hl.z, sr.z, hr.z], trunk, 'world')
+      if (r) return r
+    }
+  }
+  const r = decide([...L, ...R].map((i) => (frame.image[i]!.z == null ? null : frame.image[i]!.z! * frame.aspect)), trunkImg, 'imageDepth')
+  if (r) return r
+  const vis = (idx: number[]) => idx.reduce((a, i) => a + (frame.image[i]!.visibility ?? 1), 0) / idx.length
+  const gap = vis(L) - vis(R)
+  if (Math.abs(gap) < params.minVisibilityGap) return { side: null, by: 'visibility', depthTrunk: null }
+  return { side: gap > 0 ? 'left' : 'right', by: 'visibility', depthTrunk: null }
 }
