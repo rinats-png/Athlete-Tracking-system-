@@ -399,14 +399,18 @@ SyncPanel „Jetzt abgleichen“ (von Hand, derselbe Weg)
 
 ### Kauf
 ```
-PricingScreen  →  create-checkout (JWT)  →  Stripe Checkout
-  →  Stripe  →  stripe-webhook (Signatur)  →  entitlements
+PricingScreen  →  create-checkout (JWT)
+  →  läuft dieselbe Stufe / ein Abo derselben Familie?  409 already_owned / use_change_plan
+  →  Stripe Checkout  →  Stripe  →  stripe-webhook (Signatur)
+       Abo-Ereignis: Abo frisch bei Stripe lesen, dessen Stand schreiben
+  →  entitlements
   →  App: BillingProvider.refresh()  →  accessFor()  →  Gate öffnet
 ```
 
-### Stufenwechsel (Trainer)
+### Stufenwechsel (Trainer; Athlet Plus/Pro/Elite)
 ```
-CoachPlanPanel  →  change-plan {preview}  →  Betrag anzeigen
+CoachPlanPanel / PlanSwitchOffer (nach use_change_plan)
+  →  change-plan {preview}  →  Betrag anzeigen
   →  change-plan {apply}
        hoch:   Stripe anteilig, nur bei erfolgreicher Zahlung → entitlements
        runter: Abo-Plan ab Periodenende → scheduled_product

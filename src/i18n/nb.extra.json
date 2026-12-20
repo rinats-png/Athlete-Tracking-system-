@@ -1513,6 +1513,7 @@
       "no_subscription": "Det finnes ennå ikke noe abonnement å bytte — velg et nivå på prissiden.",
       "too_many_members": "Teamet har flere trenere enn det mindre nivået har plasser. Fjern trenere først.",
       "payment_failed": "Betalingen ble avvist. Ingenting ble byttet, og ingenting ble belastet.",
+      "already_owned": "Dette nivået er allerede aktivt på kontoen din. Ingenting ble byttet, og ingenting ble belastet.",
       "unavailable": "Dette nivået kan ikke bestilles ennå.",
       "failed": "Byttet mislyktes. Prøv igjen."
     }

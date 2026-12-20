@@ -1513,6 +1513,7 @@
       "no_subscription": "Il n’y a pas encore d’abonnement à changer — choisis un palier sur la page des tarifs.",
       "too_many_members": "L’équipe compte plus d’entraîneurs que le palier inférieur n’a de places. Retire d’abord des entraîneurs.",
       "payment_failed": "Le paiement a été refusé. Rien n’a été changé ni facturé.",
+      "already_owned": "Cette formule est déjà active sur ton compte. Rien n’a été changé ni facturé.",
       "unavailable": "Ce palier n’est pas encore disponible.",
       "failed": "Le changement n’a pas fonctionné. Réessaie."
     }

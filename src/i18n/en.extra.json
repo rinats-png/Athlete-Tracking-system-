@@ -1513,6 +1513,7 @@
       "no_subscription": "There is no subscription to switch yet — choose a tier on the pricing page.",
       "too_many_members": "The team has more coaches than the smaller tier has seats. Remove coaches first.",
       "payment_failed": "The payment was declined. Nothing was switched and nothing was charged.",
+      "already_owned": "This plan is already active on your account. Nothing was switched and nothing was charged.",
       "unavailable": "This tier cannot be booked yet.",
       "failed": "The switch did not work. Please try again."
     }

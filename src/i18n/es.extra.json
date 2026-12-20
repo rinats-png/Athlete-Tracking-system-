@@ -1513,6 +1513,7 @@
       "no_subscription": "Todavía no hay ninguna suscripción que cambiar; elige un nivel en la página de precios.",
       "too_many_members": "El equipo tiene más entrenadores que plazas tiene el nivel inferior. Quita primero algunos entrenadores.",
       "payment_failed": "El pago ha sido rechazado. No se ha cambiado ni cobrado nada.",
+      "already_owned": "Este plan ya está activo en tu cuenta. No se ha cambiado ni cobrado nada.",
       "unavailable": "Este nivel todavía no se puede contratar.",
       "failed": "El cambio no ha funcionado. Inténtalo de nuevo."
     }

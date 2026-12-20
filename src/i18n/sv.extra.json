@@ -1513,6 +1513,7 @@
       "no_subscription": "Det finns inget abonnemang att byta än — välj en nivå på prissidan.",
       "too_many_members": "Teamet har fler tränare än den mindre nivån har platser. Ta bort tränare först.",
       "payment_failed": "Betalningen nekades. Inget byttes och inget debiterades.",
+      "already_owned": "Den här nivån är redan aktiv på ditt konto. Inget byttes och inget debiterades.",
       "unavailable": "Den här nivån går inte att boka än.",
       "failed": "Bytet fungerade inte. Försök igen."
     }
