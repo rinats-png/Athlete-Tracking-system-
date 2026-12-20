@@ -1,0 +1,46 @@
+{
+  "schema": "kydon.datensatz-manifest.v1",
+  "kennung": "A-multiview-fitness",
+  "doi": "10.17632/kgbb3yn47p.3",
+  "version": 3,
+  "lizenz": "CC-BY-4.0",
+  "abgerufen": "2026-12-20T12:08:19.672Z",
+  "dateien": [
+    {
+      "pfad": "Dataset Exercise Quality-wise.zip",
+      "groesse": 3113469788,
+      "sha256": "49ab2791bdbd2a830cad2f4956f6dadaa10b305c5ceece8918cc8adb6dd9b102",
+      "quellPruefsumme": "sha256:49ab2791bdbd2a830cad2f4956f6dadaa10b305c5ceece8918cc8adb6dd9b102",
+      "entfernt": {
+        "am": "2026-12-20T11:39:29.503Z",
+        "grund": "Inhalt identisch mit Dataset Subject-wise.zip: gleiche Dateinamen und SHA-256 aller 1042 Einträge"
+      }
+    },
+    {
+      "pfad": "Dataset Exercise-wise.zip",
+      "groesse": 3113452092,
+      "sha256": "6d927246dbd2ed8a314b41201c94ebdcbd1b4abec0851d1ca39f82afda8a5eed",
+      "quellPruefsumme": "sha256:6d927246dbd2ed8a314b41201c94ebdcbd1b4abec0851d1ca39f82afda8a5eed",
+      "entfernt": {
+        "am": "2026-12-20T11:39:30.158Z",
+        "grund": "Inhalt identisch mit Dataset Subject-wise.zip: gleiche Dateinamen und SHA-256 aller 1042 Einträge"
+      }
+    },
+    {
+      "pfad": "Dataset Subject-wise.zip",
+      "groesse": 3113825556,
+      "sha256": "6f6bfda33f094ba13e8509b1cd9a5c1e479062fd0e7749f6b6713db7d588ef84",
+      "quellPruefsumme": "sha256:6f6bfda33f094ba13e8509b1cd9a5c1e479062fd0e7749f6b6713db7d588ef84",
+      "entfernt": {
+        "am": "2026-12-20T12:07:42.309Z",
+        "grund": "vollständig entpackt nach A-multiview-fitness/extracted/Dataset Subject-wise; Original-Prüfsumme bleibt dokumentiert, erneuter Download möglich"
+      }
+    },
+    {
+      "pfad": "README.md",
+      "groesse": 3157,
+      "sha256": "c40a179eaad8d18f4e440cf049a2a391f0f2dd027c5211b666c253998a1c9a40",
+      "quellPruefsumme": "sha256:c40a179eaad8d18f4e440cf049a2a391f0f2dd027c5211b666c253998a1c9a40"
+    }
+  ]
+}

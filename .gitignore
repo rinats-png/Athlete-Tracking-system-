@@ -53,3 +53,8 @@ tools/motion-validation/**/*.npy
 tools/motion-validation/**/*.npz
 tools/motion-validation/**/*.zip
 tools/motion-validation/**/__pycache__/
+tools/motion-validation/**/*.MOV
+tools/motion-validation/**/*.rar
+tools/motion-validation/**/*.tar
+tools/motion-validation/**/*.mat
+tools/motion-validation/**/*.part

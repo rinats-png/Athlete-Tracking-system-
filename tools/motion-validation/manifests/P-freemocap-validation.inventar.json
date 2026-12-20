@@ -1,0 +1,32 @@
+{
+  "schema": "kydon.datensatz-inventar.v1",
+  "kennung": "P-freemocap-validation",
+  "erstellt": "2026-12-20T12:31:55.122Z",
+  "dateien": 98,
+  "bytes": 1614659147,
+  "formate": {
+    ".parquet": 96,
+    ".md": 1,
+    ".txt": 1
+  },
+  "videos": {
+    "anzahl": 0,
+    "gesperrt": 0,
+    "fehler": 0,
+    "aufloesung": {},
+    "aufloesungGespeichert": {},
+    "bildrate": {},
+    "vfrVerdacht": 0,
+    "codec": {},
+    "dauerSumme": 0,
+    "dauerMin": null,
+    "dauerMax": null,
+    "bilderSumme": 0
+  },
+  "duplikate": {
+    "verfahren": "exakt: SHA-256 der Datei; visuell: Stufe 1 – 10 Bilder je Video auf 16×16 Graustufen, Dauer ±0,2 s, mittlere Differenz < 2,5; Stufe 2 – alle Bilder 64×64, Bildzahl ±2, Median < 0,6 und P90 < 1,0 Grauwerte",
+    "kandidatenStufe1": 0,
+    "exakteGruppen": 0,
+    "visuelleGruppen": 0
+  }
+}

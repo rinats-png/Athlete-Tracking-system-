@@ -1,0 +1,75 @@
+{
+  "schema": "kydon.datensatz-inventar.v1",
+  "kennung": "C-squat-3d-keypoints",
+  "erstellt": "2026-12-20T11:41:37.432Z",
+  "dateien": 1193,
+  "bytes": 408999481,
+  "formate": {
+    ".xlsx": 3,
+    ".txt": 136,
+    ".csv": 526,
+    ".json": 264,
+    ".toml": 132,
+    ".trc": 131,
+    ".rar": 1
+  },
+  "videos": {
+    "anzahl": 0,
+    "fehler": 0,
+    "aufloesung": {},
+    "aufloesungGespeichert": {},
+    "bildrate": {},
+    "vfrVerdacht": 0,
+    "codec": {},
+    "dauerSumme": 0,
+    "dauerMin": null,
+    "dauerMax": null,
+    "bilderSumme": 0
+  },
+  "spezial": {
+    "aufnahmen": 132,
+    "personenLautReadme": 19,
+    "bedingungen": {
+      "correct": 19,
+      "knee_valgus": 19,
+      "forward_lean": 19,
+      "knee_varus": 19,
+      "heel_lift": 19,
+      "abnormal_tempo": 18,
+      "insufficient_depth": 19
+    },
+    "wiederholungenAutomatischErkannt": 1340,
+    "wiederholungenJeAufnahme": {
+      "0": 2,
+      "1": 3,
+      "2": 1,
+      "9": 7,
+      "10": 82,
+      "11": 11,
+      "12": 17,
+      "13": 5,
+      "14": 2,
+      "17": 2
+    },
+    "herkunftWiederholungen": "automatisch (rep_fusion.py der Autoren auf Knieflexion) – keine unabhängige Referenz",
+    "herkunft3d": "markerlos: RTMPose (HALPE_26) in 2 Kameras, Pose2Sim-Triangulation, Butterworth 6 Hz – keine Markerreferenz",
+    "bildrate": 29.97,
+    "aufloesungRohvideoLautReadme": "1920x1080 (Rohvideos NICHT enthalten)",
+    "aufnahmenOhne3d": [
+      "p4"
+    ],
+    "trcKopf": [
+      "PathFileType\t4\t(X/Y/Z)\ttrial_0-994_filt_butterworth.trc",
+      "DataRate\tCameraRate\tNumFrames\tNumMarkers\tUnits\tOrigDataRate\tOrigDataStartFrame\tOrigNumFrames",
+      "29.97\t29.97\t995\t22\tm\t29.97\t0\t995",
+      "Frame#\tTime\tHip\t\t\tRHip\t\t\tRKnee\t\t\tRAnkle\t\t\tRBigToe\t\t\tRSmallToe\t\t\tRHeel\t\t\tLHip\t\t\tLKnee\t\t\tLAnkle\t\t\tLBigToe\t\t\tLSmallToe\t\t\tLHeel\t\t\tNeck\t\t\tHead\t\t\tNose\t\t\tRShoulder\t\t\tRElbow\t\t\tRWrist\t\t\tLShoulder\t\t\tLElbow\t\t\tLWrist\t\t\t",
+      "\t\tX1\tY1\tZ1\tX2\tY2\tZ2\tX3\tY3\tZ3\tX4\tY4\tZ4\tX5\tY5\tZ5\tX6\tY6\tZ6\tX7\tY7\tZ7\tX8\tY8\tZ8\tX9\tY9\tZ9\tX10\tY10\tZ10\tX11\tY11\tZ11\tX12\tY12\tZ12\tX13\tY13\tZ13\tX14\tY14\tZ14\tX15\tY15\tZ15\tX16\tY16\tZ16\tX17\tY17\tZ17\tX18\tY18\tZ18\tX19\tY19\tZ19\tX20\tY20\tZ20\tX21\tY21\tZ21\tX22\tY22\tZ22\t"
+    ]
+  },
+  "duplikate": {
+    "verfahren": "exakt: SHA-256 der Datei; visuell: Stufe 1 – 10 Bilder je Video auf 16×16 Graustufen, Dauer ±0,2 s, mittlere Differenz < 2,5; Stufe 2 – alle Bilder 64×64, Bildzahl ±2, Median < 0,6 und P90 < 1,0 Grauwerte",
+    "kandidatenStufe1": 0,
+    "exakteGruppen": 0,
+    "visuelleGruppen": 0
+  }
+}

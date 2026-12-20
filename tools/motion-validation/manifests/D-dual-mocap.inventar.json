@@ -1,0 +1,72 @@
+{
+  "schema": "kydon.datensatz-inventar.v1",
+  "kennung": "D-dual-mocap",
+  "erstellt": "2026-12-20T11:41:37.829Z",
+  "dateien": 402,
+  "bytes": 4102377884,
+  "formate": {
+    ".xlsx": 1,
+    ".trc": 99,
+    ".csv": 294,
+    ".osim": 1,
+    ".py": 3,
+    ".zip": 4
+  },
+  "videos": {
+    "anzahl": 0,
+    "fehler": 0,
+    "aufloesung": {},
+    "aufloesungGespeichert": {},
+    "bildrate": {},
+    "vfrVerdacht": 0,
+    "codec": {},
+    "dauerSumme": 0,
+    "dauerMin": null,
+    "dauerMax": null,
+    "bilderSumme": 0
+  },
+  "spezial": {
+    "personen": 21,
+    "markerTrc": 99,
+    "markerlosCsv": 294,
+    "aktionenMarker": {
+      "HighKnees": 15,
+      "JumpingJacks": 19,
+      "Lunges": 15,
+      "Squat": 19,
+      "Walk_2km": 12,
+      "Walk_8km": 13,
+      "Walk_5km": 6
+    },
+    "aktionenMarkerlos": {
+      "HighKnees": 42,
+      "JumpingJacks": 42,
+      "Lunges": 42,
+      "Squat": 42,
+      "Walk_2km": 42,
+      "Walk_5km": 42,
+      "Walk_8km": 42
+    },
+    "ansichtenMarkerlos": {
+      "front": 147,
+      "side": 147
+    },
+    "videos": 0,
+    "c3d": 0,
+    "trcKopf": [
+      "PathFileType | 4 | (X/Y/Z) | MCL_GAOTAITUI_01.trc",
+      "DataRate | CameraRate | NumFrames | NumMarkers | Units | OrigDataRate | OrigDataStartFrame | OrigNumFrames",
+      "120 | 120 | 7209 | 39 | m | 200 | 1 | 7209"
+    ],
+    "csvKopf": "frame,person,keypoint,x,y,confidence,subject_id,view_type,action_type,original_filename",
+    "herkunftReferenz": "OptiTrack-Marker (7 Kameras, 120 Hz laut Eintrag; TRC) – unabhängige Markerreferenz",
+    "herkunftMarkerlos": "YOLOv8-Pose 2D-Schlüsselpunkte aus 2 Smartphones (30 Hz) – fremdes Posenmodell, nicht MediaPipe",
+    "hinweis": "Eintrag nennt C3D und synchronisierte Videos; tatsächlich enthalten: TRC (Marker) und CSV (2D-Punkte), keine Videos, keine C3D."
+  },
+  "duplikate": {
+    "verfahren": "exakt: SHA-256 der Datei; visuell: Stufe 1 – 10 Bilder je Video auf 16×16 Graustufen, Dauer ±0,2 s, mittlere Differenz < 2,5; Stufe 2 – alle Bilder 64×64, Bildzahl ±2, Median < 0,6 und P90 < 1,0 Grauwerte",
+    "kandidatenStufe1": 0,
+    "exakteGruppen": 0,
+    "visuelleGruppen": 0
+  }
+}

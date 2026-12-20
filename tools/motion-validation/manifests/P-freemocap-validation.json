@@ -1,0 +1,82 @@
+{
+  "schema": "kydon.datensatz-manifest.v1",
+  "kennung": "P-freemocap-validation",
+  "doi": "10.5281/zenodo.23041223",
+  "version": 3,
+  "lizenz": "CC-BY-4.0",
+  "abgerufen": "2026-12-20T12:26:15.087Z",
+  "dateien": [
+    {
+      "pfad": "freemocap_validation_dataset_v1.0_sub-001.zip",
+      "groesse": 252005355,
+      "sha256": "cd1c13799af9272a29b977f47d6ec7c9dd754644fb370774a78c10bcd78a9766",
+      "quellPruefsumme": "md5:2a12d99385f2a2a0afb8b3996399f846",
+      "entfernt": {
+        "am": "2026-12-20T12:26:15.384Z",
+        "grund": "vollständig entpackt nach P-freemocap-validation/extracted/freemocap_validation_dataset_v1.0_sub-001; Original-Prüfsumme bleibt dokumentiert, erneuter Download möglich"
+      }
+    },
+    {
+      "pfad": "freemocap_validation_dataset_v1.0_sub-002.zip",
+      "groesse": 230532140,
+      "sha256": "af3d8b35a0b2e3b9c1b612e04899d9fa4f22e9ad4e727a31578a3393fb2ce1b4",
+      "quellPruefsumme": "md5:8e0bb8cd73a73c9f51eab38857166945",
+      "entfernt": {
+        "am": "2026-12-20T12:26:15.436Z",
+        "grund": "vollständig entpackt nach P-freemocap-validation/extracted/freemocap_validation_dataset_v1.0_sub-002; Original-Prüfsumme bleibt dokumentiert, erneuter Download möglich"
+      }
+    },
+    {
+      "pfad": "freemocap_validation_dataset_v1.0_sub-003.zip",
+      "groesse": 246615659,
+      "sha256": "f0e878e78845df074b344ad7d4ee792bf980a5ac65461f3911fb86e4bdd4a68c",
+      "quellPruefsumme": "md5:50ecff53093b3aba89133331f5b531d6",
+      "entfernt": {
+        "am": "2026-12-20T12:26:15.488Z",
+        "grund": "vollständig entpackt nach P-freemocap-validation/extracted/freemocap_validation_dataset_v1.0_sub-003; Original-Prüfsumme bleibt dokumentiert, erneuter Download möglich"
+      }
+    },
+    {
+      "pfad": "freemocap_validation_dataset_v1.0_sub-004.zip",
+      "groesse": 249622113,
+      "sha256": "c315a70439827aba1da362085700f8cf1c85a9b59396927e095ec274d987642c",
+      "quellPruefsumme": "md5:f2567bf3cb8f98c347d74de85798c9ba",
+      "entfernt": {
+        "am": "2026-12-20T12:26:15.544Z",
+        "grund": "vollständig entpackt nach P-freemocap-validation/extracted/freemocap_validation_dataset_v1.0_sub-004; Original-Prüfsumme bleibt dokumentiert, erneuter Download möglich"
+      }
+    },
+    {
+      "pfad": "freemocap_validation_dataset_v1.0_sub-005.zip",
+      "groesse": 243495324,
+      "sha256": "a75c5177f5bdc93e7370c61e1930438009a8dc173af5cfade1bd597297da1c83",
+      "quellPruefsumme": "md5:0a150190bb6a4967d62ea593ca80194b",
+      "entfernt": {
+        "am": "2026-12-20T12:26:15.680Z",
+        "grund": "vollständig entpackt nach P-freemocap-validation/extracted/freemocap_validation_dataset_v1.0_sub-005; Original-Prüfsumme bleibt dokumentiert, erneuter Download möglich"
+      }
+    },
+    {
+      "pfad": "freemocap_validation_dataset_v1.0_sub-006.zip",
+      "groesse": 218444320,
+      "sha256": "9ce2bc39a4ffd67717631291af984faaf7b62ebef60e460d1b212a9fab6d369d",
+      "quellPruefsumme": "md5:ad10352e9ae1885f35d09b809648e4f3",
+      "entfernt": {
+        "am": "2026-12-20T12:26:15.874Z",
+        "grund": "vollständig entpackt nach P-freemocap-validation/extracted/freemocap_validation_dataset_v1.0_sub-006; Original-Prüfsumme bleibt dokumentiert, erneuter Download möglich"
+      }
+    },
+    {
+      "pfad": "README.md",
+      "groesse": 4433,
+      "sha256": "bd7dd28df36fcf3c62e861194264de6adfd14a7e6c5d39f5888827951816d185",
+      "quellPruefsumme": "md5:f58099f81fbcb00e133e57b29742b9cd"
+    },
+    {
+      "pfad": "SHA256SUMS.txt",
+      "groesse": 678,
+      "sha256": "ec8711c55dfe99e72eebcbaeae029ed3dfe14e91fc03e6e3260a0b07a5300758",
+      "quellPruefsumme": "md5:43f5c346e6a6997b3f72c1c229b89da2"
+    }
+  ]
+}

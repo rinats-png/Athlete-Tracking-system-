@@ -1,0 +1,45 @@
+{
+  "schema": "kydon.datensatz-inventar.v1",
+  "kennung": "F-ui-prmd",
+  "erstellt": "2026-12-20T11:41:52.592Z",
+  "dateien": 8760,
+  "bytes": 5898009041,
+  "formate": {
+    ".txt": 8756,
+    ".zip": 4
+  },
+  "videos": {
+    "anzahl": 0,
+    "fehler": 0,
+    "aufloesung": {},
+    "aufloesungGespeichert": {},
+    "bildrate": {},
+    "vfrVerdacht": 0,
+    "codec": {},
+    "dauerSumme": 0,
+    "dauerMin": null,
+    "dauerMax": null,
+    "bilderSumme": 0
+  },
+  "spezial": {
+    "dateien": 8760,
+    "textdateien": 8756,
+    "bereiche": {
+      "Incorrect Movements/Incorrect Movements": 398,
+      "Incorrect Segmented Movements/Incorrect Segmented Movements": 3980,
+      "Movements/Movements": 398,
+      "Segmented Movements/Segmented Movements": 3980
+    },
+    "bewegungen": 10,
+    "personen": 10,
+    "segmentierteEpisoden": 7960,
+    "herkunftReferenz": "Vicon (8 Kameras, 100 Hz) Positionen/Winkel; Kinect v2 Skelett 30 Hz; Segmentierung in Episoden durch die Autoren",
+    "videos": 0
+  },
+  "duplikate": {
+    "verfahren": "exakt: SHA-256 der Datei; visuell: Stufe 1 – 10 Bilder je Video auf 16×16 Graustufen, Dauer ±0,2 s, mittlere Differenz < 2,5; Stufe 2 – alle Bilder 64×64, Bildzahl ±2, Median < 0,6 und P90 < 1,0 Grauwerte",
+    "kandidatenStufe1": 0,
+    "exakteGruppen": 0,
+    "visuelleGruppen": 0
+  }
+}
