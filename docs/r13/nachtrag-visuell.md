@@ -69,3 +69,14 @@ Ziel: reale Videos weitgehend automatisch auswerten, ohne dass ein Mensch jedes 
 | R13-X1 | Alternative Posen (3) und optischer Fluss (5) als lokale Vergleichswege |
 | R13-X2 | Neuronaler Zähler und DTW (4), Vergleich A–E, Konfidenz (8), MyDeadlift-Gesamtbericht (11) |
 | Koordinator | blinde visuelle Prüfungen in getrennten Agentenkontexten (7) |
+
+## Methodischer Nachtrag (Betreiber, 20.12.2026)
+- MyDeadlift-Entwicklung: 5 Personen, je genau 1 Wiederholung → kein Verfahren darf durch konstante Ausgabe «1» scheinbar
+  perfekt sein. Jedes lernende Verfahren wird gegen triviale Baselines verglichen (mindestens konstant 1).
+- Negativkontrollen/Vergleichsfälle: 0 Wiederholungen, verschiedene Anzahlen, mehrere hintereinander, Teilwiederholungen,
+  Abbrüche, Geschwindigkeiten, Pausen, fremde Bewegungen, Perspektiven. Zusammengesetzte oder künstlich veränderte
+  Videos getrennt von unveränderten realen Aufnahmen ausweisen.
+- 60 MyDeadlift-Testvideos bleiben gesperrt.
+- Mehrere Agenten desselben Modells sind keine unabhängigen Messsysteme (blinde Prüfung zählt als eine Quelle).
+- Vor Übermittlung von Datensatzbildern an ein KI-Modell neben der Lizenz auch Datenschutz- und Nutzungsbedingungen
+  prüfen (`kiBildpruefung: zulaessig | nicht_zulaessig | ungeklaert`, mit Quelle).
