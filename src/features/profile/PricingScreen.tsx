@@ -29,7 +29,9 @@ import {
 import { formatNumber } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 import { useBilling } from '@/features/billing/BillingProvider'
+import { PlanSwitchOffer } from '@/features/billing/PlanSwitchOffer'
 import { startCheckout, type CheckoutInterval } from '@/lib/billing'
+import type { SwitchablePlan } from '@/lib/coachStatus'
 import { currentUser } from '@/lib/supabase/auth'
 
 /**
@@ -332,6 +334,9 @@ function BuyButtons({ id, name, yearly, monthly, once, money }: { id: string; na
   const billing = useBilling()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // Der Server hat die Kasse abgelehnt, weil schon ein Abo derselben Art
+  // läuft (M-06): statt eines zweiten Abos der Wechsel.
+  const [switching, setSwitching] = useState(false)
   if (!billing.enabled) return null
   const isCurrent = billing.access.athletePlan === id || billing.access.coachTier === id
 
@@ -354,13 +359,23 @@ function BuyButtons({ id, name, yearly, monthly, once, money }: { id: string; na
   const go = async (interval: CheckoutInterval) => {
     setBusy(true)
     setError(null)
+    setSwitching(false)
     const r = await startCheckout(id as never, interval)
     setBusy(false)
     if (r.ok) {
       window.location.assign(r.url)
       return
     }
-    setError(t(`billing.${r.reason === 'not_signed_in' ? 'signInFirst' : r.reason === 'offline' ? 'offline' : r.reason === 'unavailable' ? 'unavailable' : 'failed'}`))
+    if (r.reason === 'use_change_plan' && id !== 'termin') {
+      setSwitching(true)
+      return
+    }
+    if (r.reason === 'already_owned') void billing.refresh()
+    setError(
+      t(
+        `billing.${r.reason === 'not_signed_in' ? 'signInFirst' : r.reason === 'offline' ? 'offline' : r.reason === 'unavailable' ? 'unavailable' : r.reason === 'already_owned' ? 'alreadyOwned' : 'failed'}`,
+      ),
+    )
   }
 
   return (
@@ -386,6 +401,9 @@ function BuyButtons({ id, name, yearly, monthly, once, money }: { id: string; na
         <p role="alert" className="text-[12px] text-warning">
           {error}
         </p>
+      )}
+      {switching && (
+        <PlanSwitchOffer plan={id as SwitchablePlan} name={name} yearly={yearly} monthly={monthly} money={money} onClose={() => setSwitching(false)} />
       )}
     </div>
   )

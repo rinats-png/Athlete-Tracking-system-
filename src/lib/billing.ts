@@ -127,8 +127,29 @@ export type CheckoutInterval = 'yearly' | 'monthly' | 'once'
 
 export type CheckoutOutcome = { ok: true; url: string } | { ok: false; reason: 'not_configured' | 'offline' | 'not_signed_in' | 'unavailable' | 'failed' }
 
+/**
+ * Warum der Server keine Kasse anlegt, obwohl alles stimmt (M-06):
+ * `already_owned` — dieselbe Stufe läuft schon (Doppelklick, zweites Gerät);
+ * `use_change_plan` — ein Abo derselben Art läuft schon, der Weg ist der
+ * Wechsel (change-plan), nicht ein zweites Abo.
+ */
+export type CheckoutRefusal = 'already_owned' | 'use_change_plan'
+
+/** Den Fehlercode aus dem Körper einer abgelehnten Edge-Function-Antwort lesen. */
+async function errorCode(error: unknown): Promise<string> {
+  const ctx = (error as { context?: Response }).context
+  try {
+    return ((await ctx?.json()) as { error?: string } | undefined)?.error ?? ''
+  } catch {
+    return ''
+  }
+}
+
 /** Eine Kasse anlegen und ihre Adresse holen. Das Weiterleiten macht der Bildschirm. */
-export async function startCheckout(plan: AthletePlanId | CoachTierId, interval: CheckoutInterval): Promise<CheckoutOutcome> {
+export async function startCheckout(
+  plan: AthletePlanId | CoachTierId,
+  interval: CheckoutInterval,
+): Promise<CheckoutOutcome | { ok: false; reason: CheckoutRefusal }> {
   if (!isSupabaseConfigured()) return { ok: false, reason: 'not_configured' }
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, reason: 'offline' }
@@ -139,6 +160,10 @@ export async function startCheckout(plan: AthletePlanId | CoachTierId, interval:
     const { data, error } = await supabase.functions.invoke('create-checkout', { method: 'POST', body: { plan, interval } })
     if (error) {
       const status = (error as { context?: { status?: number } }).context?.status
+      if (status === 409) {
+        const code = await errorCode(error)
+        if (code === 'already_owned' || code === 'use_change_plan') return { ok: false, reason: code }
+      }
       return { ok: false, reason: status === 401 ? 'not_signed_in' : status === 404 || status === 400 ? 'unavailable' : 'failed' }
     }
     const url = (data as { url?: unknown } | null)?.url

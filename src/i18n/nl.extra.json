@@ -1513,6 +1513,7 @@
       "no_subscription": "Er is nog geen abonnement om te wijzigen — kies een niveau op de prijspagina.",
       "too_many_members": "Het team heeft meer trainers dan het kleinere niveau plaatsen heeft. Verwijder eerst trainers.",
       "payment_failed": "De betaling is geweigerd. Er is niets gewijzigd en niets in rekening gebracht.",
+      "already_owned": "Dit niveau loopt al op je account. Er is niets gewijzigd en niets in rekening gebracht.",
       "unavailable": "Dit niveau is nog niet te boeken.",
       "failed": "De overstap is niet gelukt. Probeer het opnieuw."
     }

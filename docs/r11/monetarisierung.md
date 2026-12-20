@@ -47,8 +47,13 @@ Zählstand, Reports/Branding (`has_entitlement`) und die Umformulierung
 Einschalten: Stripe-Konto, Produkte/Preise und Secrets
 (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_*`), Webhook-
 Endpunkt mit den Ereignissen `checkout.session.completed`,
-`customer.subscription.updated|deleted`, Kundenportal konfiguriert, dazu
-M-02 bis M-07 und die Rechtsprüfung (unten).
+`checkout.session.async_payment_succeeded|failed` (seit M-07),
+`customer.subscription.updated|deleted`, Kundenportal konfiguriert (ohne
+Stufenwechsel im Portal — der Wechsel läuft über `change-plan`, damit die
+Stufe in den Abo-Metadaten mitzieht), dazu M-02 bis M-05, M-08 und die
+Rechtsprüfung (unten). Der Webhook braucht seit M-07 auch
+`STRIPE_SECRET_KEY` (liest Abos frisch); Secrets gelten im Supabase-Projekt
+für alle Functions.
 
 ### Hoch
 
@@ -79,9 +84,9 @@ je Merkmal entscheiden — sperren (mit Prüffall) oder aus der Paketliste
 nehmen. Nicht eigenmächtig gesperrt: das ändert, was Bestandsnutzer heute
 frei nutzen.
 
-**M-06 — Athlet kann doppelt abonnieren; kein Wechsel Plus → Pro** · *offen, Patch-Vorschlag*
-`supabase/functions/create-checkout/index.ts:56` prüft nicht, ob schon ein
-laufendes Abo besteht; `change-plan` gilt nur für Trainerstufen. Wer von Plus
+**M-06 — Athlet kann doppelt abonnieren; kein Wechsel Plus → Pro** · *behoben (Edge Function, nicht ausgerollt)*
+`supabase/functions/create-checkout/index.ts:56` prüfte nicht, ob schon ein
+laufendes Abo besteht; `change-plan` galt nur für Trainerstufen. Wer von Plus
 auf Pro geht, hat danach **zwei** Abos (49 + 99 €), bis er Plus im Portal
 selbst kündigt. Auch ein Doppelklick/zweites Gerät erzeugt ein zweites Abo
 derselben Stufe. Vorschlag (Server, ohne Preisänderung):
@@ -97,6 +102,25 @@ if (choice.interval !== 'once' && (owned ?? []).some((r) => r.product.startsWith
 ```
 plus `change-plan` für Athletenstufen öffnen (gleicher Mechanismus).
 
+*Umgesetzt:* `create-checkout` liest vor der Kasse den eigenen Bestand
+(Token des Aufrufers, RLS) und fragt `checkoutConflict()` in
+`_shared/stripe.ts`: dieselbe Stufe läuft (active/trialing/past_due) →
+409 `already_owned`; ein Abo derselben Familie läuft (Athlet: Plus/Pro/Elite;
+Trainer: Start…Club) → 409 `use_change_plan`. Termin (Einmalkauf, ohne
+Abo) sperrt nichts und wird nicht gesperrt; Gekündigtes/Abgelaufenes auch
+nicht. Den Trainerfall prüft jetzt auch der Server (bisher nur die
+Oberfläche). `change-plan` wechselt innerhalb der Familie (`planFamily`,
+`planRank`), die Plan-Kennung im Körper wählt das Abo; Plätze und Zählstand
+nur bei Trainern; Preise weiter aus `STRIPE_PRICE_*`. Läuft die Zielstufe
+schon, 409 `already_owned` vor jedem Stripe-Aufruf (entschärft M-11).
+Preisseite: `already_owned` → Hinweis «läuft schon … Stand prüfen»;
+`use_change_plan` → Wechselangebot (`PlanSwitchOffer`) mit Vorschau von
+Stripe und Bestätigung wie beim Trainerwechsel; ohne Betrag von Stripe kein
+Knopf. Texte in 8 Sprachen. Prüffälle `tests/r11-bezahlweg.spec.ts`
+(«M-06: …»). Wirksam erst nach dem Ausrollen (A7). Restfall: zwei Kassen
+gleichzeitig offen (zwei Tabs, beide vor dem ersten Webhook bezahlt) — das
+fängt nur eine Sperre bei Stripe ab, nicht diese Prüfung.
+
 ### Mittel
 
 **M-05 — Funkloch am Verlängerungstag sperrte Merkmale** · *behoben*
@@ -110,7 +134,7 @@ allein der Serverstand. Prüffälle in `r11-sicherheit.spec.ts` und
 `r11-bezahlweg.spec.ts`. **Betreiberentscheidung:** Länge der Frist.
 Messen selbst war nie betroffen (Kern, FREE_CORE).
 
-**M-07 — Webhook: Zahlungsstatus und Reihenfolge** · *offen, Patch-Vorschlag*
+**M-07 — Webhook: Zahlungsstatus und Reihenfolge** · *behoben (Edge Function, nicht ausgerollt)*
 1. `stripe-webhook/index.ts:61`: Im Abo-Modus wird auch bei
    `payment_status = 'unpaid'` (verzögerte Zahlarten wie SEPA) sofort
    `active` geschrieben. Für Einmalkäufe mit verzögerter Zahlung wird
@@ -124,6 +148,23 @@ Messen selbst war nie betroffen (Kern, FREE_CORE).
    spätes `checkout.session.completed` ein bereits gekündigtes Abo wieder auf
    `active` setzen. Vorschlag: bei jedem Abo-Ereignis das Abo per
    `stripeGet('subscriptions/<id>')` frisch lesen und diesen Stand schreiben.
+
+*Umgesetzt:* `planWebhook()` in `_shared/stripe.ts` entscheidet je Ereignis;
+`stripe-webhook` führt aus. Abo-Kasse (`completed`/`async_payment_succeeded`
+im Abo-Modus) und `customer.subscription.updated|deleted` lesen das Abo
+frisch (`stripeGet`) und schreiben dessen Stand (`subscriptionState()`:
+Status, Laufzeit, Preis, Intervall; Stufe und Konto aus den Abo-Metadaten
+vor denen der Kasse). Kein festes `active` mehr für Abos; `incomplete` wird
+`expired`. Einmalkauf: `completed` nur mit `paid`,
+`async_payment_succeeded` schaltet frei, `async_payment_failed` nie. Stripe
+nicht erreichbar → 500 (Stripe wiederholt), unbekanntes Abo (404) →
+bestätigt. Ein spätes Ereignis eines alten Abos überschreibt nicht die
+Zeile eines neuen, laufenden Abos derselben Stufe (`mayTakeOverRow`).
+Signaturprüfung unverändert und zuerst. Prüffälle
+`tests/r11-bezahlweg.spec.ts` («M-07: …»). Restfall: zwei gleichzeitig
+verarbeitete Ereignisse desselben Abos können sich noch in Millisekunden
+überholen; jedes schreibt aber einen Stand, den Stripe zu dem Zeitpunkt
+hatte, und das nächste Ereignis korrigiert.
 
 **M-08 — Zahlungsverzug sperrt sofort** · *Entscheidung*
 `src/domain/entitlement.ts:75`: `past_due` trägt nicht. Stripe versucht die
@@ -152,10 +193,13 @@ gerätezentriertes Produkt vertretbar, solange die teuren Leistungen (KI,
 Reports, Teamplätze) serverseitig geprüft sind — das sind sie. Behoben ist
 nur der triviale Weg über `kydon.billing.mode=off` (S-03 in `sicherheit.md`).
 
-**M-11 — `change-plan` löscht Zeilen derselben Stufe** · *offen*
+**M-11 — `change-plan` löscht Zeilen derselben Stufe** · *entschärft mit M-06*
 `supabase/functions/change-plan/index.ts:202` löscht jede andere Zeile des
 Ziel-Produkts — auch eine noch laufende (siehe M-06). Mit dem Doppelabo-Schutz
-aus M-06 entfällt der Fall.
+aus M-06 entfällt der Fall; zusätzlich lehnt `change-plan` jetzt mit 409
+`already_owned` ab, wenn die Zielstufe noch läuft, bevor es etwas ändert.
+Gelöscht werden nur noch beendete Zeilen. Der Stufenwechsel im Webhook
+(`delete … neq(id)`) hat diese Prüfung nicht; dort greift der Schutz aus M-06.
 
 **M-13 — Jede Kasse legt einen neuen Stripe-Kunden an**
 `create-checkout` übergibt `customer_email`, nicht `customer`. Mehrere Käufe
@@ -178,6 +222,9 @@ Vorschau, fachlich ungeprüft (die Seite sagt das an anderer Stelle). Zahlen
 | Offline am Verlängerungstag | keine Sperre (Frist), nach bestätigtem Ende Sperre | dito, M-05 |
 | Rückkehr aus der Kasse | Stand wird geholt, neue Stufe genannt | dito |
 | Trainerwechsel hoch | Vorschau mit Stripe-Betrag, Wechsel, Körper nur `{action, plan}` | dito |
+| Athlet mit Plus wählt Pro | Kasse abgelehnt (`use_change_plan`), Wechselangebot mit Stripe-Betrag, kein zweites Abo | dito, M-06 |
+| Dieselbe Stufe noch einmal (zweites Gerät) | Kasse abgelehnt (`already_owned`), Hinweis statt Kasse | dito, M-06 |
+| Webhook: spätes/älteres Ereignis, SEPA unbezahlt | Abo frisch gelesen, kein festes «aktiv» (reine Funktionen, kein echter Stripe-Aufruf) | dito, M-07 |
 | Käufe wiederherstellen | an das Konto gebunden: Anmelden + «Stand prüfen» holt sie; App-Store-Käufe gibt es noch nicht | Code `lib/billing.ts` |
 | Konto löschen mit Abo | Abo wird vorher beendet, sonst keine Löschung | `sicherheit.md` S-01 |
 | Abmelden / Kontowechsel | Freischaltungen gehen mit dem Konto | S-04 |
@@ -196,7 +243,11 @@ Nicht simuliert: echte Stripe-Ereignisse, Rechnungen, Steuern, Portal.
 ## Was bis zum Verkauf fehlt (Reihenfolge)
 
 1. Entscheidungen M-02, M-03, M-04, M-08, Frist M-05.
-2. Server-Patches M-06, M-07 umsetzen (M-10 erledigt) und an einer Stripe-Testumgebung
-   prüfen (Testmodus, keine echten Zahlungen).
+2. Server-Patches M-06, M-07, M-10 sind im Code (nicht ausgerollt): ausrollen
+   (A7) und an einer Stripe-Testumgebung prüfen (Testmodus, keine echten
+   Zahlungen) — besonders Athletenwechsel Plus → Pro hoch/runter, SEPA im
+   Abo- und Einmalkauf, verspätete Ereignisse. Webhook-Endpunkt um
+   `checkout.session.async_payment_succeeded|failed` ergänzen; im
+   Kundenportal den Stufenwechsel ausgeschaltet lassen.
 3. Rechtsprüfung (oben), Stripe-Konto und Secrets, `VITE_BILLING=on`.
 4. Ein vollständiger Testkauf je Stufe im Stripe-Testmodus.

@@ -1513,6 +1513,7 @@
       "no_subscription": "Der er endnu intet abonnement at skifte — vælg et niveau på prissiden.",
       "too_many_members": "Der er flere trænere i teamet, end det mindre niveau har pladser. Fjern trænere først.",
       "payment_failed": "Betalingen blev afvist. Intet blev skiftet, og intet blev opkrævet.",
+      "already_owned": "Dette niveau er allerede aktivt på din konto. Intet blev skiftet, og intet blev opkrævet.",
       "unavailable": "Dette niveau kan endnu ikke bookes.",
       "failed": "Skiftet lykkedes ikke. Prøv igen."
     }

@@ -1,8 +1,14 @@
 /**
- * Die Trainerstufe wechseln — hoch mit anteiliger Zahlung, runter zur
- * Verlängerung.
+ * Die Stufe wechseln — hoch mit anteiliger Zahlung, runter zur
+ * Verlängerung. Für Trainerstufen (Start → Team …) und, nach demselben
+ * Mechanismus, für Athletenstufen mit Abo (Plus → Pro → Elite; M-06).
+ * Termin ist ein Einmalkauf und wechselt nicht.
  *
- * DREI HANDLUNGEN, alle nur für den Inhaber eines bestehenden Trainer-Abos:
+ * Gewechselt wird innerhalb einer FAMILIE (`planFamily`): die Plan-Kennung im
+ * Körper sagt, ob das Athleten- oder das Trainer-Abo gemeint ist. Fehlt sie
+ * (Vormerkung zurücknehmen aus dem Trainerbereich), gilt das Trainer-Abo.
+ *
+ * DREI HANDLUNGEN, alle nur für den Inhaber eines bestehenden Abos der Familie:
  *
  *   preview   Was kostet der Wechsel jetzt? Hoch: Stripe rechnet die
  *             Differenz für den Rest des Zeitraums vor (Rechnungsvorschau),
@@ -19,21 +25,26 @@
  * Freischaltungen des Aufrufers: ein Browser, der eine Abo-Kennung schicken
  * dürfte, dürfte auch eine fremde schicken.
  *
- * Wer noch kein Abo hat (Coach Free), bekommt 409 no_subscription — der Weg
- * ist dann die Kasse, nicht ein Wechsel.
+ * Wer noch kein Abo hat (Coach Free, Athlet ohne Abo), bekommt 409
+ * no_subscription — der Weg ist dann die Kasse, nicht ein Wechsel. Läuft die
+ * Zielstufe schon (eigenes Abo aus der Zeit vor dem Schutz in
+ * create-checkout, Gutschrift), 409 already_owned: nichts wird gewechselt,
+ * keine Zeile einer laufenden Freischaltung gelöscht (M-11).
  */
 
 // @ts-expect-error — Deno-Modulauflösung; diese Datei läuft nicht im Browser-Bau.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import {
   allowedOrigins,
-  coachRank,
   coachSeats,
   corsFor,
   downgradePhaseFields,
   intervalOf,
-  isCoachProduct,
+  isRunning,
   periodOf,
+  planFamily,
+  planFamilyOfPlan,
+  planRank,
   previewFields,
   priceEnvName,
   productOf,
@@ -92,16 +103,20 @@ Deno.serve(async (req: Request) => {
 
   const admin = createClient(url, serviceKey, { auth: { persistSession: false } })
 
-  // Das laufende Trainer-Abo des Aufrufers — das höchste, falls mehrere.
+  // Welche Familie? Aus der Plan-Kennung; ohne sie das Trainer-Abo.
+  const family = planFamilyOfPlan(body.plan) ?? 'coach'
+
+  // Das laufende Abo des Aufrufers in dieser Familie — das höchste, falls mehrere.
   const { data: rows, error: readError } = await admin
     .from('entitlements')
     .select('id, product, status, stripe_customer_id, stripe_subscription_id, billing_interval, current_period_end')
     .eq('user_id', userId)
-    .in('status', ['active', 'trialing'])
+    .in('status', ['active', 'trialing', 'past_due'])
   if (readError) return json(req, { error: 'read_failed' }, 500)
-  const current = ((rows ?? []) as EntitlementRow[])
-    .filter((r) => isCoachProduct(r.product) && r.stripe_subscription_id)
-    .sort((a, b) => coachRank(b.product) - coachRank(a.product))[0]
+  const all = (rows ?? []) as EntitlementRow[]
+  const current = all
+    .filter((r) => (r.status === 'active' || r.status === 'trialing') && planFamily(r.product) === family && r.stripe_subscription_id)
+    .sort((a, b) => planRank(b.product) - planRank(a.product))[0]
   if (!current || !current.stripe_subscription_id) return json(req, { error: 'no_subscription' }, 409)
   const subscriptionId = current.stripe_subscription_id
 
@@ -126,10 +141,16 @@ Deno.serve(async (req: Request) => {
   }
 
   const choice = productOf(body.plan, interval)
-  if (!choice || !isCoachProduct(choice.product)) return json(req, { error: 'bad_request' }, 400)
+  if (!choice || planFamily(choice.product) !== family) return json(req, { error: 'bad_request' }, 400)
   const target: Product = choice.product
-  const direction = coachRank(target) > coachRank(current.product) ? 'up' : coachRank(target) < coachRank(current.product) ? 'down' : 'same'
+  const direction = planRank(target) > planRank(current.product) ? 'up' : planRank(target) < planRank(current.product) ? 'down' : 'same'
   if (direction === 'same') return json(req, { error: 'same_plan' }, 400)
+  // Die Zielstufe läuft schon (eigenes Abo, Doppelabo von früher, Gutschrift):
+  // nicht wechseln — sonst zwei Abos derselben Stufe, und unten würde die
+  // Zeile einer laufenden Freischaltung gelöscht (M-11).
+  if (all.some((r) => r.id !== current.id && r.product === target && isRunning(r.status))) {
+    return json(req, { error: 'already_owned' }, 409)
+  }
 
   const newPrice = env(priceEnvName(target, interval))
   if (!newPrice) return json(req, { error: 'unavailable' }, 404)
@@ -138,7 +159,8 @@ Deno.serve(async (req: Request) => {
   if (direction === 'down') {
     // Mehr Trainer im Team, als die kleinere Stufe Plätze hat: erst
     // entfernen, dann herabstufen. Sonst verlöre jemand still den Zugriff.
-    const { data: team } = await admin.from('teams').select('id').eq('owner_id', userId).maybeSingle()
+    // Nur Trainerstufen haben Plätze.
+    const { data: team } = family === 'coach' ? await admin.from('teams').select('id').eq('owner_id', userId).maybeSingle() : { data: null }
     if (team) {
       const { count } = await admin.from('team_members').select('user_id', { count: 'exact', head: true }).eq('team_id', team.id)
       if ((count ?? 0) > coachSeats(target)) return json(req, { error: 'too_many_members', seats: coachSeats(target) }, 409)
@@ -194,17 +216,18 @@ Deno.serve(async (req: Request) => {
     return json(req, { error: code?.code === 'card_declined' || result.status === 402 ? 'payment_failed' : 'stripe_failed' }, 502)
   }
 
-  // Sofort eintragen, nicht erst auf den Webhook warten: der Trainer steht
-  // womöglich gerade in der Halle. Der Webhook schreibt denselben Stand noch
-  // einmal — das ist harmlos. Eine alte, beendete Zeile mit derselben Stufe
-  // (frühere Kündigung) räumt vorher den Platz, weil (user_id, product)
-  // eindeutig ist.
+  // Sofort eintragen, nicht erst auf den Webhook warten: Trainer oder Athlet
+  // stehen womöglich gerade in der Halle. Der Webhook schreibt denselben
+  // Stand noch einmal — das ist harmlos. Eine alte, beendete Zeile mit
+  // derselben Stufe (frühere Kündigung) räumt vorher den Platz, weil
+  // (user_id, product) eindeutig ist; eine laufende gibt es hier nicht mehr
+  // (already_owned oben).
   await admin.from('entitlements').delete().eq('user_id', userId).eq('product', target).neq('id', current.id)
   const { error: writeError } = await admin
     .from('entitlements')
     .update({ product: target, stripe_price_id: newPrice, scheduled_product: null, scheduled_at: null })
     .eq('id', current.id)
   if (writeError) console.error('change-plan: Eintrag', writeError.message)
-  await admin.from('coach_usage').update({ over_limit_since: null }).eq('owner_id', userId)
+  if (family === 'coach') await admin.from('coach_usage').update({ over_limit_since: null }).eq('owner_id', userId)
   return json(req, { ok: true, direction, product: target }, 200)
 })

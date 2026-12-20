@@ -146,8 +146,15 @@ export type PlanChangeError =
   | 'no_subscription'
   | 'too_many_members'
   | 'payment_failed'
+  | 'already_owned'
   | 'unavailable'
   | 'failed'
+
+/**
+ * Was gewechselt werden kann: Trainerstufen und die Athletenstufen mit Abo.
+ * Die Plan-Kennung sagt dem Server, welches Abo gemeint ist (change-plan).
+ */
+export type SwitchablePlan = CoachTierId | 'plus' | 'pro' | 'elite'
 
 export interface PlanChangePreview {
   direction: 'up' | 'down'
@@ -177,7 +184,7 @@ async function invokeChange(body: Record<string, unknown>): Promise<{ ok: true; 
         /* kein Körper */
       }
       if (status === 401) return { ok: false, reason: 'not_signed_in' }
-      if (code === 'no_subscription' || code === 'too_many_members' || code === 'payment_failed' || code === 'unavailable') return { ok: false, reason: code }
+      if (code === 'no_subscription' || code === 'too_many_members' || code === 'payment_failed' || code === 'already_owned' || code === 'unavailable') return { ok: false, reason: code }
       return { ok: false, reason: 'failed' }
     }
     return { ok: true, data: (data ?? {}) as Record<string, unknown> }
@@ -186,7 +193,7 @@ async function invokeChange(body: Record<string, unknown>): Promise<{ ok: true; 
   }
 }
 
-export async function previewPlanChange(plan: CoachTierId): Promise<{ ok: true; preview: PlanChangePreview } | { ok: false; reason: PlanChangeError }> {
+export async function previewPlanChange(plan: SwitchablePlan): Promise<{ ok: true; preview: PlanChangePreview } | { ok: false; reason: PlanChangeError }> {
   const r = await invokeChange({ action: 'preview', plan })
   if (!r.ok) return r
   const d = r.data
@@ -203,7 +210,7 @@ export async function previewPlanChange(plan: CoachTierId): Promise<{ ok: true; 
   }
 }
 
-export async function applyPlanChange(plan: CoachTierId): Promise<{ ok: true } | { ok: false; reason: PlanChangeError }> {
+export async function applyPlanChange(plan: SwitchablePlan): Promise<{ ok: true } | { ok: false; reason: PlanChangeError }> {
   const r = await invokeChange({ action: 'apply', plan })
   return r.ok ? { ok: true } : r
 }

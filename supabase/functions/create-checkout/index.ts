@@ -17,7 +17,7 @@
 
 // @ts-expect-error — Deno-Modulauflösung; diese Datei läuft nicht im Browser-Bau.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { allowedOrigins, corsFor, priceEnvName, productOf, stripePost } from '../_shared/stripe.ts'
+import { allowedOrigins, checkoutConflict, corsFor, priceEnvName, productOf, RUNNING_STATUSES, stripePost } from '../_shared/stripe.ts'
 
 // @ts-expect-error — Deno steht nur zur Laufzeit der Edge Function bereit.
 const env = (key: string): string => Deno.env.get(key) ?? ''
@@ -55,6 +55,24 @@ Deno.serve(async (req: Request) => {
   }
   const choice = productOf(body.plan, body.interval)
   if (!choice) return json(req, { error: 'bad_request' }, 400)
+
+  // Kein zweites Abo (M-06). Gelesen mit dem Token des Aufrufers — RLS
+  // zeigt nur die eigenen Zeilen. Dieselbe Stufe läuft schon: 409
+  // already_owned (Doppelklick, zweites Gerät). Ein Abo derselben Familie
+  // läuft schon: 409 use_change_plan — der Weg ist change-plan, anteilig
+  // statt doppelt. Kann der Bestand nicht gelesen werden, keine Kasse: ein
+  // Doppelabo ist teurer als ein zweiter Versuch.
+  const { data: owned, error: ownedError } = await asCaller
+    .from('entitlements')
+    .select('product, status, stripe_subscription_id')
+    .eq('user_id', userId)
+    .in('status', [...RUNNING_STATUSES])
+  if (ownedError) {
+    console.error('create-checkout: Bestand', ownedError.message)
+    return json(req, { error: 'read_failed' }, 500)
+  }
+  const conflict = checkoutConflict(owned ?? [], choice)
+  if (conflict) return json(req, { error: conflict }, 409)
 
   const price = env(priceEnvName(choice.product, choice.interval))
   // Ein Produkt ohne hinterlegten Preis ist nicht kaufbar — 404, nicht 500:

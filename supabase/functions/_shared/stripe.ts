@@ -219,6 +219,184 @@ export function downgradePhaseFields(
   }
 }
 
+// =============================================================================
+// Stufenwechsel für Athleten und Trainer (change-plan, create-checkout)
+// =============================================================================
+
+/** Die Athletenstufen mit Abo in ihrer Rangfolge. Termin ist ein Einmalkauf und wechselt nicht. */
+export const ATHLETE_SUBSCRIPTION_PRODUCTS: Product[] = ['athlete_plus', 'athlete_pro', 'athlete_elite']
+
+/**
+ * Zu welcher Familie eine Stufe gehört. Innerhalb einer Familie wird
+ * gewechselt, nie ein zweites Abo gekauft; Athlet und Trainer sind zwei
+ * Familien (ein Konto darf beides haben). Termin gehört zu keiner: ein
+ * Einmalkauf ohne Abo.
+ */
+export function planFamily(product: unknown): 'athlete' | 'coach' | null {
+  if (isCoachProduct(product)) return 'coach'
+  return typeof product === 'string' && (ATHLETE_SUBSCRIPTION_PRODUCTS as string[]).includes(product) ? 'athlete' : null
+}
+
+/** Rang innerhalb der Familie; −1 für alles andere. */
+export function planRank(product: unknown): number {
+  const family = planFamily(product)
+  if (family === 'coach') return coachRank(product)
+  if (family === 'athlete') return ATHLETE_SUBSCRIPTION_PRODUCTS.indexOf(product as Product)
+  return -1
+}
+
+/** Familie einer Plan-Kennung der App (ohne Intervall) — für change-plan, das das Intervall erst am Abo liest. */
+export function planFamilyOfPlan(plan: unknown): 'athlete' | 'coach' | null {
+  const choice = productOf(plan, 'yearly')
+  return choice ? planFamily(choice.product) : null
+}
+
+/** Ein Status, in dem ein Abo noch läuft (auch in Probe und in Zahlungsverzug). */
+export const RUNNING_STATUSES = ['active', 'trialing', 'past_due'] as const
+
+export function isRunning(status: unknown): boolean {
+  return typeof status === 'string' && (RUNNING_STATUSES as readonly string[]).includes(status)
+}
+
+/**
+ * Darf diese Kasse angelegt werden? (M-06)
+ *
+ *   already_owned    Dieselbe Stufe läuft schon — Doppelklick, zweites Gerät,
+ *                    zweiter Tab. Ein zweites Abo derselben Stufe gäbe es
+ *                    sonst bis zur Kündigung im Portal doppelt bezahlt.
+ *   use_change_plan  Ein Abo derselben Familie läuft schon (Plus → Pro,
+ *                    Coach Start → Team). Der Weg ist der Wechsel: anteilig
+ *                    hoch, zur Verlängerung runter — nie zwei Abos
+ *                    nebeneinander.
+ *
+ * Ein Einmalkauf (Termin) trägt kein Abo und sperrt keinen Abo-Kauf; nur
+ * Zeilen mit Abo-Kennung gelten als «laufendes Abo».
+ */
+export function checkoutConflict(
+  owned: readonly { product?: unknown; status?: unknown; stripe_subscription_id?: unknown }[],
+  choice: { product: Product; interval: Interval },
+): 'already_owned' | 'use_change_plan' | null {
+  const running = owned.filter((r) => isRunning(r.status))
+  if (running.some((r) => r.product === choice.product)) return 'already_owned'
+  if (choice.interval === 'once') return null
+  const family = planFamily(choice.product)
+  if (!family) return null
+  const hasSubscription = running.some((r) => planFamily(r.product) === family && typeof r.stripe_subscription_id === 'string' && r.stripe_subscription_id !== '')
+  return hasSubscription ? 'use_change_plan' : null
+}
+
+// =============================================================================
+// Webhook (stripe-webhook)
+// =============================================================================
+
+export interface WebhookEvent {
+  type?: unknown
+  data?: { object?: Record<string, unknown> }
+}
+
+/**
+ * Was ein Webhook-Ereignis bedeutet — ohne es auszuführen.
+ *
+ *   once          Einmalkauf, bezahlt: Zeile schreiben (unbefristet).
+ *   subscription  Irgendetwas an einem Abo: das Abo FRISCH bei Stripe lesen
+ *                 und diesen Stand schreiben (M-07). Nie den Stand aus dem
+ *                 Ereignis selbst — Stripe garantiert keine Reihenfolge, und
+ *                 ein verspätetes älteres Ereignis darf einen neueren Stand
+ *                 nicht überschreiben (ein spätes `completed` würde ein
+ *                 gekündigtes Abo sonst wieder auf «aktiv» setzen).
+ *   ignore        Bestätigen, nichts schreiben.
+ *
+ * Verzögerte Zahlarten (SEPA …): Beim Einmalkauf kommt `completed` mit
+ * `payment_status = unpaid` — noch nichts freischalten; die Freischaltung
+ * kommt mit `async_payment_succeeded`. `async_payment_failed` schaltet nie
+ * frei. Im Abo-Modus entscheidet der Status des Abos, nicht die Kasse.
+ */
+export type WebhookPlan =
+  | { kind: 'ignore'; reason: string }
+  | { kind: 'once'; userId: string; product: Product; customer: string | null; interval: Interval | null }
+  | { kind: 'subscription'; subscriptionId: string; userId: string | null; product: Product | null; customer: string | null; deleted: boolean }
+
+const strOrNull = (v: unknown): string | null => (typeof v === 'string' && v !== '' ? v : null)
+const idOf = (v: unknown): string | null => strOrNull(v) ?? strOrNull((v as { id?: unknown } | null)?.id)
+
+export function planWebhook(event: WebhookEvent): WebhookPlan {
+  const type = typeof event.type === 'string' ? event.type : ''
+  const obj = event.data?.object ?? {}
+  const meta = (obj.metadata ?? {}) as Record<string, unknown>
+  const userId = strOrNull(meta.user_id)
+  const product = isProduct(meta.product) ? meta.product : null
+
+  if (type === 'checkout.session.async_payment_failed') return { kind: 'ignore', reason: 'payment_failed' }
+
+  if (type === 'checkout.session.completed' || type === 'checkout.session.async_payment_succeeded') {
+    if (obj.mode === 'subscription') {
+      const subscriptionId = idOf(obj.subscription)
+      if (!subscriptionId) return { kind: 'ignore', reason: 'no_subscription' }
+      return { kind: 'subscription', subscriptionId, userId, product, customer: idOf(obj.customer), deleted: false }
+    }
+    if (obj.payment_status !== 'paid') return { kind: 'ignore', reason: 'unpaid' }
+    if (!userId || !product) return { kind: 'ignore', reason: 'no_metadata' }
+    const interval = meta.interval === 'monthly' || meta.interval === 'yearly' || meta.interval === 'once' ? meta.interval : null
+    return { kind: 'once', userId, product, customer: idOf(obj.customer), interval }
+  }
+
+  if (type === 'customer.subscription.updated' || type === 'customer.subscription.deleted') {
+    const subscriptionId = strOrNull(obj.id)
+    if (!subscriptionId) return { kind: 'ignore', reason: 'no_id' }
+    return { kind: 'subscription', subscriptionId, userId, product, customer: idOf(obj.customer), deleted: type === 'customer.subscription.deleted' }
+  }
+
+  return { kind: 'ignore', reason: type || 'unknown' }
+}
+
+const isoOf = (seconds: unknown): string | null => (typeof seconds === 'number' ? new Date(seconds * 1000).toISOString() : null)
+
+/**
+ * Der Stand eines frisch gelesenen Abos als Zeile für `entitlements`.
+ * Stufe und Konto stehen in den Metadaten des ABOS (gesetzt von
+ * create-checkout, nach einem Wechsel von change-plan bzw. der zweiten Phase
+ * eines Abo-Plans) — sie gehen vor denen der Kasse, die nach einem Wechsel
+ * veraltet sind. Ein gelöschtes Abo ist beendet, was immer es sonst sagt.
+ */
+export function subscriptionState(
+  sub: Record<string, unknown>,
+  deleted = false,
+): { status: ReturnType<typeof statusOf>; userId: string | null; product: Product | null; customer: string | null; patch: Record<string, unknown> } {
+  const meta = (sub.metadata ?? {}) as Record<string, unknown>
+  const status = deleted ? 'canceled' : statusOf(sub.status)
+  const period = periodOf(sub)
+  const items = (sub.items as { data?: { price?: { id?: unknown; recurring?: { interval?: unknown } } }[] } | undefined)?.data
+  const price = items?.[0]?.price
+  const patch: Record<string, unknown> = {
+    status,
+    current_period_end: isoOf(period.end),
+    current_period_start: isoOf(period.start),
+    started_at: isoOf(sub.start_date),
+    stripe_price_id: strOrNull(price?.id),
+  }
+  const interval = intervalOf(price?.recurring?.interval)
+  if (interval) patch.billing_interval = interval
+  return {
+    status,
+    userId: strOrNull(meta.user_id),
+    product: isProduct(meta.product) ? meta.product : null,
+    customer: idOf(sub.customer),
+    patch,
+  }
+}
+
+/**
+ * Darf der Webhook die Zeile (user_id, product) mit diesem Abo überschreiben?
+ * Nein, wenn dort schon ein ANDERES, noch laufendes Abo steht — sonst würde
+ * ein spätes Ereignis eines alten, gekündigten Abos die Zeile eines neuen
+ * Abos derselben Stufe auf «gekündigt» setzen.
+ */
+export function mayTakeOverRow(existing: { status?: unknown; stripe_subscription_id?: unknown } | null | undefined, subscriptionId: string): boolean {
+  if (!existing) return true
+  const other = typeof existing.stripe_subscription_id === 'string' && existing.stripe_subscription_id !== '' && existing.stripe_subscription_id !== subscriptionId
+  return !(other && isRunning(existing.status))
+}
+
 /** Stripe-Intervall → unsere Kennung. */
 export function intervalOf(stripeInterval: unknown): 'yearly' | 'monthly' | null {
   return stripeInterval === 'year' ? 'yearly' : stripeInterval === 'month' ? 'monthly' : null

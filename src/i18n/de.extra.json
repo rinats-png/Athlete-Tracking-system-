@@ -1513,6 +1513,7 @@
       "no_subscription": "Es gibt noch kein Abo zum Wechseln — wähle eine Stufe auf der Preisseite.",
       "too_many_members": "Im Team sind mehr Trainer, als die kleinere Stufe Plätze hat. Entferne zuerst Trainer.",
       "payment_failed": "Die Zahlung wurde abgelehnt. Es wurde nichts gewechselt und nichts berechnet.",
+      "already_owned": "Diese Stufe läuft schon in deinem Konto. Es wurde nichts gewechselt und nichts berechnet.",
       "unavailable": "Diese Stufe ist noch nicht buchbar.",
       "failed": "Der Wechsel hat nicht geklappt. Versuch es noch einmal."
     }
