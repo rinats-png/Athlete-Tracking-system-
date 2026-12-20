@@ -5903,5 +5903,50 @@
       "within_noise": "same as the previous comparable set – within measurement error (detectable from {{min}} %)",
       "unknown_error": "A change can be assessed from four comparable sets"
     }
+  },
+  "calib": {
+    "title": "Calibrate",
+    "intro": "Stand still for a few seconds: the camera records your starting position and your body proportions in the image. Some values are then read against your own reference – not against an ideal value.",
+    "optional": "Optional. Without calibration the camera counts and measures as before. You can repeat or delete it at any time.",
+    "viewLabel": "How are you filming?",
+    "view": {
+      "side": "From the side",
+      "front": "From the front"
+    },
+    "viewName": {
+      "side": "from the side",
+      "front": "from the front"
+    },
+    "start": "Start calibration",
+    "skip": "Skip",
+    "none": "No calibration yet.",
+    "saved": "Saved: {{view}} · quality {{quality}} %",
+    "clear": "Delete",
+    "storedNote": "Kept on this device and included in account sync (can be turned off in your profile). Only ratios, angles and durations are stored, no images.",
+    "close": "Cancel calibration",
+    "standTitle": "Stand still",
+    "standHint": {
+      "side": "Side-on to the camera, upright, arms hanging loosely, whole body in the picture.",
+      "front": "Facing the camera, upright, arms hanging loosely, whole body in the picture."
+    },
+    "holding": "Good – hold a moment longer …",
+    "issue": {
+      "noBody": "No body in the picture yet.",
+      "notStill": "Please stand still.",
+      "wrongView": {
+        "side": "Please stand side-on to the camera.",
+        "front": "Please face the camera."
+      },
+      "tooFar": "Too far away – move closer to the camera.",
+      "tooClose": "Too close or not fully in the picture – step back a little.",
+      "lowVisibility": "Body hard to make out – more light or closer-fitting clothes."
+    },
+    "doneTitle": "Calibration done",
+    "quality": "Quality {{quality}} %",
+    "doneText": "Applies to this setup ({{view}}). Different phone, distance or height: calibrate again.",
+    "save": "Save",
+    "discard": "Discard",
+    "link": "Calibrate the camera (optional)",
+    "linkDone": "Calibrated: {{views}}"
   }
 }

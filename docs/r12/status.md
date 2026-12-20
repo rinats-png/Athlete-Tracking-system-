@@ -16,7 +16,7 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 | R12.3 | Negativprüfung, Verwechslungsmatrix | 1 | erledigt (Stufe 3): fremde Zellen ≥ 50 % 239 → 14; 1 Negativfall rot (step_up×lunge) → Folgeauftrag R12.2b | `verwechslungsmatrix.json`, `validierung.md` |
 | R12.4 | Skelett- und Gelenkerkennung | 1 | Stufe 3 erledigt (`src/domain/skeleton`, 83 Fälle); Anbindung an pose.ts bei R12.5 | `kamera-architektur.md` |
 | R12.5 + R12.17 | Kameramodus, Echtgeräte-Prüfmodus | 1 | Stufe 3 erledigt (d61bb65): Prüfmodus `/profil/pruefmodus`, Kameramodus, adaptive Leistung, Skelett an pose.ts; Messung am Pixel offen (Zugang A/B/C) | `kamera-architektur.md`, `echtgeraete-pruefmodus.md` |
-| R12.6 + R12.7 | Biomechanik, Kalibrierung | 2 | gestartet (Basis ba17d74) | `biomechanik.md`, `kalibrierung.md` |
+| R12.6 + R12.7 | Biomechanik, Kalibrierung | 2 | Stufe 3 erledigt: 36 Merkmale mit Quelle, Frontzählung, Kalibrierung (Oberfläche Stufe 2, dauerhaft über R12.9); Sammler im Zähler offen | `biomechanik.md`, `kalibrierung.md` |
 | R12.8 | Technikfeedback | 2 | erledigt: Engine Stufe 3, Überlagerung und Satzzusammenfassung Stufe 2; Verlauf (R12.9) und Zusatzlast verdrahtet, Merkmale (R12.6) offen | `technikfeedback.md` |
 | R12.9 | Bewegungsdaten | 2 | Stufe 3 erledigt: Schema 49, `MotionSetSummaryV1` am Trainingssatz, Verlauf im Trainingslog, frühere Sätze ans Feedback verdrahtet | `bewegungsdaten.md` |
 | R12.10 | Laufanalyse | 1 | Stufe 3 erledigt: Zeitbasis, Perspektive, Winkel, Seiten, Ermüdung, Band aus 24 Läufen; A01 bleibt 4 | `laufanalyse.md` |
@@ -228,4 +228,23 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
   erste Erkennung später; alleine waren sie grün (2/2). Prüfläufe:
   - 208 + 1 nach dem Merge; der rote Fall war der Modellbefund.
   - Danach 52 Fachlogik- und 63 + 1 Oberflächenfälle grün; die Ausnahme war der Lastfall, alleine grün.
+- R12.6 + R12.7 zusammengeführt. `src/domain/biomech` (rein) liefert:
+  - 36 Merkmale, alle Stufe 3, mit Ansicht, Formel, Voraussetzungen, Fehlerquellen, Grenzen und Unsicherheit u
+    (Rauschen, Bildrate, Ansichtsfehler). 36 Quellen, in PubMed geprüft.
+  - Beobachtungen gegen Satzbeginn, frühere Einheit oder Kalibrierung, nur über der Unsicherheit beider Seiten.
+  - Eine Frontzählung für Kniebeuge und Ausfallschritt.
+  - Kalibrierung mit 7 Qualitätsproblemen; die Rohwerte bleiben, abgeleitet werden `.rel`/`.cal`.
+
+  Bildschirm `/plan/kamera/kalibrierung`: freiwillig, überspringbar, Verweis im Schnellstart. Konflikte gelöst:
+  `CameraStartScreen` (Kalibrierungslink neben der neuen `CameraExerciseList`), Sprachdateien ohne echte
+  Konflikte. Prüfläufe nach dem Merge: 189 grün.
+
+  Verdrahtet: Die Kalibrierung liegt jetzt dauerhaft in der R12.9-Ablage (`useCalibrations`, je Ansicht die jüngste,
+  höchstens drei), die Übergangsablage im Arbeitsspeicher ist entfernt. Ihr Prüffall prüft dieselbe Regel über die
+  Ablage; neu ist ein Oberflächenfall mit Neuladen und Löschen.
+
+  Offen:
+  - Sammler und Beobachtungen im Zähler (`CameraCounter` → R12.8-Familien).
+  - Lagen aus Punkten verschiedener Tiefe weichen bis 12 % ab, nicht in u.
+  - Strecksprung: 5 von 108 Winkeln knapp außerhalb u.
 

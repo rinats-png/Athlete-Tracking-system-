@@ -333,10 +333,26 @@
         "docs/r12/kalibrierung.md"
       ],
       "quelle": [],
-      "stand": "gestartet",
+      "stand": "erledigt (Stufe 3; Kalibrierungsoberfläche Stufe 2)",
       "basis": "ba17d74",
-      "zweig": null,
-      "commits": []
+      "zweig": "worktree-agent-aaff8dcaca111b878",
+      "commits": [
+        "89aeea0",
+        "f16663f",
+        "6cade45"
+      ],
+      "befunde": [
+        "Koordinator: Kalibrierung dauerhaft über R12.9 (useCalibrations), Übergangsablage entfernt",
+        "Testdaten: Generator vergab für beide Ansichten dieselbe Kennung (nur Prüffall)"
+      ],
+      "offen": [
+        "Sammler in CameraCounter (startBiomech/pushBiomechFrame/collectNewReps/setObservations → R12.8)",
+        "Lagefehler bei verschiedener Tiefe ≤ 12 % nicht in u (compute.ts)",
+        "Strecksprung 5/108 Winkel knapp außerhalb u",
+        "Kalibrierbildschirm über requestAnimationFrame statt Bild-Rückruf",
+        "Referenzwiederholungen am Satzende anbieten",
+        "eigene Regel bulgarische Kniebeuge"
+      ]
     },
     {
       "id": "R12.8",

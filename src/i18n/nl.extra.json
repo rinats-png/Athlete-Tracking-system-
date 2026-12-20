@@ -5903,5 +5903,50 @@
       "within_noise": "gelijk aan de vorige vergelijkbare set – binnen de meetfout (aantoonbaar vanaf {{min}} %)",
       "unknown_error": "Een verandering is pas vanaf vier vergelijkbare sets te beoordelen"
     }
+  },
+  "calib": {
+    "title": "Kalibreren",
+    "intro": "Sta een paar seconden stil: de camera legt je beginhouding en je lichaamsverhoudingen in beeld vast. Sommige waarden worden daarna gelezen tegen je eigen referentie – niet tegen een ideale waarde.",
+    "optional": "Vrijwillig. Zonder kalibratie telt en meet de camera zoals voorheen. Je kunt haar altijd herhalen of verwijderen.",
+    "viewLabel": "Hoe film je?",
+    "view": {
+      "side": "Van opzij",
+      "front": "Van voren"
+    },
+    "viewName": {
+      "side": "van opzij",
+      "front": "van voren"
+    },
+    "start": "Kalibratie starten",
+    "skip": "Overslaan",
+    "none": "Nog geen kalibratie.",
+    "saved": "Opgeslagen: {{view}} · kwaliteit {{quality}} %",
+    "clear": "Verwijderen",
+    "storedNote": "Blijft op dit apparaat en gaat mee met de accountsynchronisatie (uit te zetten in je profiel). Alleen verhoudingen, hoeken en duur worden opgeslagen, geen beelden.",
+    "close": "Kalibratie afbreken",
+    "standTitle": "Stil staan",
+    "standHint": {
+      "side": "Zijwaarts naar de camera, rechtop, armen los laten hangen, hele lichaam in beeld.",
+      "front": "Gezicht naar de camera, rechtop, armen los laten hangen, hele lichaam in beeld."
+    },
+    "holding": "Goed zo – nog even vasthouden …",
+    "issue": {
+      "noBody": "Nog geen lichaam in beeld.",
+      "notStill": "Sta alsjeblieft stil.",
+      "wrongView": {
+        "side": "Ga zijwaarts naar de camera staan.",
+        "front": "Ga met je gezicht naar de camera staan."
+      },
+      "tooFar": "Te ver weg – kom dichter bij de camera.",
+      "tooClose": "Te dichtbij of niet helemaal in beeld – ga iets naar achteren.",
+      "lowVisibility": "Lichaam slecht te herkennen – meer licht of nauwer aansluitende kleding."
+    },
+    "doneTitle": "Kalibratie klaar",
+    "quality": "Kwaliteit {{quality}} %",
+    "doneText": "Geldt voor deze opstelling ({{view}}). Andere telefoon, andere afstand of andere hoogte: opnieuw kalibreren.",
+    "save": "Opslaan",
+    "discard": "Weggooien",
+    "link": "Camera kalibreren (vrijwillig)",
+    "linkDone": "Gekalibreerd: {{views}}"
   }
 }

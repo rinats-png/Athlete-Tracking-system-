@@ -5903,5 +5903,50 @@
       "within_noise": "som föregående jämförbara set – inom mätfelet (påvisbar från {{min}} %)",
       "unknown_error": "En förändring kan bedömas först från fyra jämförbara set"
     }
+  },
+  "calib": {
+    "title": "Kalibrera",
+    "intro": "Stå stilla några sekunder: kameran registrerar din utgångsställning och dina kroppsproportioner i bilden. Vissa värden läses sedan mot din egen referens – inte mot ett idealvärde.",
+    "optional": "Frivilligt. Utan kalibrering räknar och mäter kameran som tidigare. Du kan upprepa eller radera den när som helst.",
+    "viewLabel": "Hur filmar du?",
+    "view": {
+      "side": "Från sidan",
+      "front": "Framifrån"
+    },
+    "viewName": {
+      "side": "från sidan",
+      "front": "framifrån"
+    },
+    "start": "Starta kalibrering",
+    "skip": "Hoppa över",
+    "none": "Ingen kalibrering ännu.",
+    "saved": "Sparad: {{view}} · kvalitet {{quality}} %",
+    "clear": "Radera",
+    "storedNote": "Sparas på den här enheten och följer med kontosynkroniseringen (kan stängas av i profilen). Bara förhållanden, vinklar och tider sparas, inga bilder.",
+    "close": "Avbryt kalibrering",
+    "standTitle": "Stå stilla",
+    "standHint": {
+      "side": "Med sidan mot kameran, upprätt, armarna hängande avslappnat, hela kroppen i bild.",
+      "front": "Med ansiktet mot kameran, upprätt, armarna hängande avslappnat, hela kroppen i bild."
+    },
+    "holding": "Bra – håll en liten stund till …",
+    "issue": {
+      "noBody": "Ingen kropp i bild ännu.",
+      "notStill": "Stå stilla, tack.",
+      "wrongView": {
+        "side": "Ställ dig med sidan mot kameran.",
+        "front": "Ställ dig med ansiktet mot kameran."
+      },
+      "tooFar": "För långt bort – gå närmare kameran.",
+      "tooClose": "För nära eller inte helt i bild – backa lite.",
+      "lowVisibility": "Kroppen syns dåligt – mer ljus eller tätare kläder."
+    },
+    "doneTitle": "Kalibrering klar",
+    "quality": "Kvalitet {{quality}} %",
+    "doneText": "Gäller för den här uppställningen ({{view}}). Annan telefon, annat avstånd eller annan höjd: kalibrera igen.",
+    "save": "Spara",
+    "discard": "Kasta",
+    "link": "Kalibrera kameran (frivilligt)",
+    "linkDone": "Kalibrerad: {{views}}"
   }
 }
