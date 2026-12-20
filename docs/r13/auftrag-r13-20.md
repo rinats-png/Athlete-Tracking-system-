@@ -124,3 +124,21 @@ bleiben über die Rechensperre koordiniert, weil nur 4 Kerne zur Verfügung steh
 | P1 | ViTPose+ Small und LiteHRNet: tatsächliche kommerzielle Nutzbarkeit, lokale Ausführung | R13.21-R (Recherche), Ausführung ggf. H |
 | P1 | Austauschbare Modellarchitektur im Prüfstand, Smartphone-Benchmarks vorbereiten | H |
 | P2 | Kommerzielle SDKs und weitere Alternativen recherchieren | R13.21-R |
+
+## Ergänzung R13.22 (20.12., Betreiber): Freigaben und verbindliche Punkte
+
+Freigegeben: Umsetzung des Teilwiederholungsschutzes im Produktcode samt Oberfläche, 8 Sprachen und Regressionstests. Behebung der Scheinwiederholungen durch Seitenwechsel. Bestehende Untersuchungen nicht unnötig wiederholen.
+
+| Punkt | Inhalt | Paket |
+|---|---|---|
+| 1 | Teilwiederholungsschutz in den App-Code (Bezug der 50-%-Grenze dokumentieren; vollständig / unvollständig / bewusst verkürzt / nicht zuverlässig auswertbar; bewusst verkürzte Bewegungen wie Rack Pull, Pin Squat, Board Press, Lengthened Partial nicht pauschal fehlerhaft; individuelle Bewegungsumfänge nur prüfen, Ausgangsvariante nicht ändern; verworfene Wiederholung im Prüfmodus nachvollziehbar, in der Trainingsansicht manuell korrigierbar; Versionskennung des Verfahrens erhöhen) | R13.22-T |
+| 2 | Höchste Priorität: Scheinwiederholungen durch Seitenwechsel/falsche Gelenkpunkte (Varianten im Prüfstand, beste ohne Regression übernehmen; keine pauschalen Wartezeiten/Mindestgeschwindigkeiten; gezielte Negativtests Stillstand 30/60 s, Seitenwechsel, Einrichten, Hantel aufnehmen/ablegen, Vorbeilaufende, Teilverdeckung, Positionswechsel, Verwackeln) | R13.22-S |
+| 3 | Höchste Priorität: 10,6 % Fehlzählungen einzeln untersuchen, Ursachenmatrix, zweistufige Erkennung (Stufe 1 Vereinbarkeit mit gewählter Übung, Stufe 2 vollständige Wiederholung) gegen direkte Zählung; Ziele < 5 % / < 2 % / < 1 %; Bezugsgröße ausweisen, Fehlzählungen je Minute | R13.22-N |
+| 4 | Modellvergleich: MoveNet Thunder/Lightning vollständig im Prüfstand, MediaPipe optimiert, RTMPose mit angepasster Konfidenz, MediaPipe/MoveNet + Fluss, Nachprüfung mit zweitem Modell; Schnittstelle für späteren Modellwechsel vorbereiten; Entscheidung über ein zweites Modell erst nach R13.20-H | R13.20-H |
+| 5 | Statistik getrennt je Video, Person, Übung, Perspektive, Ereignis; Streuung, Intervalle, schlechteste Person, Median je Person, Anteil auswertbarer Aufnahmen; «zufällig richtige Gesamtzahl» ≠ erkannte Wiederholung (Scheinbewegung gezählt + echte verworfen = falsch) | alle Pakete, Dashboard |
+| 6 | Testsperren bleiben; vor der Endauswertung Verfahren, Parameter, Metriken, Kriterien festschreiben und versionieren; gesperrte Gruppen nicht zum Optimieren; spätere Anpassungen als nachträgliche Entwicklung kennzeichnen | R13-Q, alle |
+| 7 | Pixel 10 Pro XL: Prüfweg A über USB vollständig vorbereiten (Anleitung, automatische Protokollierung, gemeinsamer Export); keine öffentliche Bereitstellung, kein Tunnel | R13.22-P |
+| 8 | Dashboard: korrekt erkannte Wiederholungen, zufällig richtige Summen, falsch positiv/negativ, Teilwiederholungen, Stillstands-Fehlzählungen, vor/nach Korrekturen, Person-/Modellunterschiede, Zielerreichung, Aussagekraft, kommerzieller Status | R13.22-D (nach T, S, N) |
+| 9 | Danach Integrationsprüfung, unabhängige Abschlussprüfung, volle Suite; Abschlussbericht trennt: Produktcode / Prüfstand / synthetisch / reale Entwicklungsdaten / unabhängige Testdaten / echte Smartphones / wissenschaftlich validiert | R12.19f/g, R13-Q |
+
+Grenzen unverändert: kein Merge in main, kein Deployment, keine kostenpflichtigen Dienste, keine Kontaktaufnahme mit Dritten, keine Betreiberentscheidungen vorziehen.
