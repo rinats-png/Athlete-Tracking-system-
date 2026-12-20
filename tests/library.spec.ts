@@ -82,12 +82,40 @@ test.describe('Programmbibliothek', () => {
       const a = auditPlan(p, weeksOf(p.plan_id), index, exercises)
       positions += a.positions
       expect(a.unknownExercises, p.plan_id).toEqual([])
+      expect(a.unresolvedTextRefs, p.plan_id).toEqual([])
       expect(a.intentMismatches, p.plan_id).toEqual([])
       expect(a.templateMismatches, p.plan_id).toEqual([])
       expect(a.autonomyTooLoose, p.plan_id).toBe(false)
       expect(a.violations, `${p.plan_id}: ${JSON.stringify(a.violations.slice(0, 3))}`).toEqual([])
     }
     expect(positions).toBe(2089)
+  })
+
+  test('R10.2 Übungskennungen in Beschreibungen: Kurz- und Vollform lösen auf, falscher Bereich nicht', async () => {
+    const { exerciseTextRefs } = await import('../src/domain/library')
+    const ref = (t: string) => exerciseTextRefs(t, exercises).map((r) => r.id)
+    expect(ref('EX_SPD_093 A-/B-Skip')).toEqual(['EX_SPD_093_A_SKIP_B_SKIP'])
+    expect(ref('EX_SPD_093_A_SKIP_B_SKIP')).toEqual(['EX_SPD_093_A_SKIP_B_SKIP'])
+    expect(ref('EX_PLYO_093 A-/B-Skip')).toEqual([null])
+    expect(ref('EX_SPD_999')).toEqual([null])
+    expect(ref('EX_MOB_106 Beinschwingen + EX_SPD_093')).toEqual(['EX_MOB_106_AKTIVE_BEINSCHWINGEN', 'EX_SPD_093_A_SKIP_B_SKIP'])
+    expect(ref('ohne Kennung')).toEqual([])
+  })
+
+  test('R10.2 alle Übungskennungen in Plänen und Übersetzungen existieren', async () => {
+    const { exerciseTextRefs } = await import('../src/domain/library')
+    const bad: string[] = []
+    for (const p of index.plans) {
+      for (const w of weeksOf(p.plan_id)) for (const s of w.sessions) for (const it of s.items) {
+        const id = (it as { exercise_id?: string }).exercise_id
+        if (id && !exercises.some((e) => e.id === id)) bad.push(`${p.plan_id}: ${id}`)
+      }
+    }
+    for (const lang of readdirSync(new URL('i18n/', dir))) {
+      const table = JSON.parse(readFileSync(new URL(`i18n/${lang}/plans.json`, dir), 'utf8')) as Record<string, string>
+      for (const v of Object.values(table)) for (const r of exerciseTextRefs(v, exercises)) if (!r.id) bad.push(`${lang}: ${r.token}`)
+    }
+    expect(bad).toEqual([])
   })
 
   test('weitere Grenzen: Pause und Prozent des 1RM jeder Position liegen in ihrer Regel', async () => {

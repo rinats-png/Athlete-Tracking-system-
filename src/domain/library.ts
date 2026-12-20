@@ -185,11 +185,46 @@ export function strictestAutonomy(plan: PlanHead, rules: MethodRule[]): Autonomy
   return worst
 }
 
+// ---------------------------------------------------------------------------
+// Übungskennungen in Freitexten
+// ---------------------------------------------------------------------------
+
+/** Kennung im Text: voll (`EX_SPD_093_A_SKIP_B_SKIP`) oder kurz (`EX_SPD_093`). */
+const TEXT_REF = /\bEX_[A-Z0-9]+(?:_[A-Z0-9]+)*\b/g
+
+/**
+ * Findet Übungskennungen in einem Freitext (Beschreibung, Hinweise eines
+ * Planpunkts) und löst sie gegen die Datenbank auf. Die Kurzform
+ * `EX_<Bereich>_<Nr.>` gilt nur, wenn genau eine Übung so beginnt; eine
+ * Kennung mit falschem Bereich (`EX_PLYO_093` statt `EX_SPD_093`) bleibt
+ * unaufgelöst (`id: null`).
+ */
+export function exerciseTextRefs(text: string, exercises: { id: string }[]): { token: string; id: string | null }[] {
+  const out: { token: string; id: string | null }[] = []
+  for (const token of text.match(TEXT_REF) ?? []) {
+    const exact = exercises.find((e) => e.id === token)
+    if (exact) { out.push({ token, id: exact.id }); continue }
+    const short = /^EX_[A-Z_]+?_\d{3}$/.test(token) ? exercises.filter((e) => e.id.startsWith(token + '_')) : []
+    out.push({ token, id: short.length === 1 ? short[0].id : null })
+  }
+  return out
+}
+
+/** Freitexte eines Planpunkts, in denen Kennungen stehen können. */
+function itemText(item: object): string {
+  return Object.entries(item)
+    .filter(([k, v]) => k !== 'exercise_id' && typeof v === 'string')
+    .map(([, v]) => v as string)
+    .join(' ')
+}
+
 export interface PlanAudit {
   positions: number
   /** Positionen in Arbeitswochen außerhalb der Grenzen ihrer Regel. */
   violations: { week: number; session: string; exerciseId: string; ruleId: string; violation: DoseViolation }[]
   unknownExercises: string[]
+  /** Übungskennungen in Beschreibung und Hinweisen, die keine Datenbankübung treffen (R10). */
+  unresolvedTextRefs: string[]
   intentMismatches: { exerciseId: string; intent: string }[]
   templateMismatches: { session: string; intent: string }[]
   /** Plan-Autonomie ist lockerer als die strengste seiner Methoden. */
@@ -216,6 +251,7 @@ export function auditPlan(plan: PlanHead, weeks: PlanWeek[], index: ProgramIndex
     positions: 0,
     violations: [],
     unknownExercises: [],
+    unresolvedTextRefs: [],
     intentMismatches: [],
     templateMismatches: [],
     autonomyTooLoose: AUTONOMY_RANK[plan.autonomy] < AUTONOMY_RANK[strictestAutonomy(plan, index.methodRules)],
@@ -228,6 +264,7 @@ export function auditPlan(plan: PlanHead, weeks: PlanWeek[], index: ProgramIndex
       const t = templates.get(s.session_template_id)
       for (const item of s.items) {
         audit.positions++
+        for (const ref of exerciseTextRefs(itemText(item), exercises)) if (!ref.id) audit.unresolvedTextRefs.push(ref.token)
         if (item.kind !== 'exercise') continue
         if (!byId.has(item.exercise_id)) audit.unknownExercises.push(item.exercise_id)
         if (!intents.get(item.exercise_intent)?.has(item.exercise_id)) audit.intentMismatches.push({ exerciseId: item.exercise_id, intent: item.exercise_intent })
