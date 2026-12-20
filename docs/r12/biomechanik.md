@@ -45,7 +45,13 @@ Satzende                           ──► setObservations(reps, 'setStart' | 
 höchstens 20 s, und wird nach jeder Wiederholung bis zu ihrem Ende geleert. Gespeichert werden darf nur
 `RepFeatures` (Prüfung `Sammler › nur Messwerte je Wiederholung, Bildpuffer wird geleert`).
 
-**Anbindung an die Kamera (Vorschlag, nicht umgesetzt — `CameraCounter.tsx` gehört nicht zu diesem Paket):** neben
+**Anbindung an die Kamera — umgesetzt vom Koordinator nach dem Merge (ohne Frontzählung):** `CameraCounter.tsx`
+startet den Sammler beim ersten Zählbild mit `useCalibrations().latest`, schiebt jedes Bild nach `stepCounter` in
+den Puffer und schließt neue Wiederholungen ab. Am Satzende gehen `setObservations(…, 'setStart')`, die Merkmale und
+`FEATURE_FAMILIES` an die Satzzusammenfassung (R12.8); die Merkmale gehen außerdem an `fromCounterSummary` (R12.9).
+Scheitert der Sammler, zählt der Zähler weiter. Prüffall: `tests/biomechWiring.spec.ts`, derselbe Ablauf wie im Zähler.
+Die Frontzählung ist nicht angeschlossen: Sie würde die angezeigte Zahl ändern und gehört zu R12.2 (Entscheidung offen).
+Ursprünglicher Vorschlag, neben
 dem Einhängepunkt von R12.8 (`feedback.current?.frame(lm, v, now / 1000)`), nicht darin:
 
 ```ts

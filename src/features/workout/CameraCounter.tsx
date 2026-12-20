@@ -7,6 +7,8 @@ import { newId } from '@/lib/store/localStore'
 import { isDegreeMeasure, type BodyPoint, type CameraExercise } from '@/data/cameraExercises'
 import { planMode } from '@/domain/planMode'
 import { setStrain } from '@/domain/feedback'
+import { collectNewReps, FEATURE_FAMILIES, pushBiomechFrame, setObservations, startBiomech, type BiomechState, type RepFeatures } from '@/domain/biomech'
+import { useCalibrations } from './useCalibrations'
 import { loadPoseDetector, type PoseDetector, type PoseModel, type WorldPoint } from '@/lib/pose'
 import { readTrackInfo } from '@/lib/camera/device'
 import type { CameraTelemetry, LiveStats, TelemetryStage } from '@/lib/camera/telemetry'
@@ -133,6 +135,13 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
   const counter = useRef<CounterState>(startCounter(rule))
   // Tatsächlich geladenes Posenmodell (Kameramodus wählt lite/full); steht an den Bewegungsdaten.
   const poseModel = useRef<PoseModel | null>(null)
+  // Biomechanik (R12.6): Merkmale je gezählter Wiederholung, mit der Kalibrierung (R12.7), falls vorhanden.
+  // Der Bildpuffer lebt nur im Speicher (≤ 20 s) und wird nach jeder Wiederholung geleert; behalten wird nur `RepFeatures`.
+  const { latest: calibrations } = useCalibrations()
+  const calibRef = useRef(calibrations)
+  calibRef.current = calibrations
+  const bio = useRef<BiomechState | null>(null)
+  const repFeatures = useRef<RepFeatures[]>([])
   // Technik-Rückmeldung (R12.8): Überlagerung im Bild, Zusammenfassung nach dem Satz.
   const feedback = useRef<FeedbackHandle>(null)
   const [summary, setSummary] = useState<{ s: NonNullable<ReturnType<typeof setSummaryFor>>; n: number; motion: MotionSetSummaryV1 | null } | null>(null)
@@ -356,6 +365,16 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
           const before = counter.current.reps.reps.length
           counter.current = stepCounter(counter.current, now / 1000, lm, aspect)
           const after = counter.current.reps.reps
+          // Merkmale: Bild in den Puffer, neu abgeschlossene Wiederholungen auswerten. Scheitert es, zählt der Zähler weiter.
+          try {
+            bio.current ??= startBiomech(rule, calibRef.current)
+            bio.current = pushBiomechFrame(bio.current, now / 1000, lm, null, aspect)
+            const got = collectNewReps(bio.current, after)
+            bio.current = got.state
+            if (got.features.length) repFeatures.current.push(...got.features)
+          } catch {
+            bio.current = null
+          }
           if (after.length !== before) {
             cueCount()
             const last = after[after.length - 1]
@@ -466,6 +485,15 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
     unlockCues(locale)
     // Was noch im Glättungsfenster steckt, zählt mit.
     const done = finishCounter(counter.current)
+    // Wiederholungen aus dem Glättungsfenster bekommen ihre Merkmale noch; am Satzende Beobachtungen gegen den Satzbeginn.
+    let feats: RepFeatures[] = repFeatures.current
+    let observations: ReturnType<typeof setObservations> = []
+    try {
+      if (bio.current) feats = [...feats, ...collectNewReps(bio.current, done.reps.reps).features]
+      observations = feats.length ? setObservations(feats, 'setStart') : []
+    } catch {
+      observations = []
+    }
     // Prüfmodus: die reine Kamerazahl (ohne −1/+1) für den Vergleich mit der Referenz.
     telemetryRef.current?.finish(done.reps.reps.length)
     const n = Math.max(0, done.reps.reps.length + adjust)
@@ -474,7 +502,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
     // nur die Zahl ins Log. Zeitpunkt ist das Satzende, nicht das Bestätigen.
     let motion: MotionSetSummaryV1 | null = null
     try {
-      if (done.reps.reps.length > 0) motion = fromCounterSummary(counterSummary(done), { id: newId(), at: new Date().toISOString(), model: poseModelId(poseModel.current), loss: cameraVelocityLoss(done), adjust, setup: setupPassed })
+      if (done.reps.reps.length > 0) motion = fromCounterSummary(counterSummary(done), { id: newId(), at: new Date().toISOString(), model: poseModelId(poseModel.current), loss: cameraVelocityLoss(done), adjust, setup: setupPassed, features: feats.length ? feats : null })
     } catch {
       motion = null
     }
@@ -482,7 +510,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
     const view = motion?.qual?.view === 'side' || motion?.qual?.view === 'front' ? motion.qual.view : undefined
     const past = pastMotion && motion?.model ? toPastSets(pastMotion, rule.id, { model: motion.model }) : null
     const history = past ? { past, date: motion?.at ?? new Date().toISOString(), unit: isDegreeMeasure(rule.count) ? ('deg' as const) : ('percent' as const), ...(view ? { view } : {}) } : undefined
-    const s = stage === 'counting' ? setSummaryFor(done, cameraVelocityLoss(done), mode, criteria, history) : null
+    const s = stage === 'counting' ? setSummaryFor(done, cameraVelocityLoss(done), mode, criteria, history, feats.length ? { repFeatures: feats, observations, families: FEATURE_FAMILIES } : undefined) : null
     if (s) {
       setSummary({ s, n, motion })
       setStage('summary')

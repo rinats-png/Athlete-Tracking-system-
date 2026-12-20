@@ -15,8 +15,10 @@ export { SetFeedbackSummary } from './SetFeedbackSummary'
  * Zusammenfassung des beendeten Satzes; null, wenn sie auf diesem Gerät abgeschaltet ist.
  * `history`: frühere Sätze derselben Regel (R12.9, `pastSetsFromWorkouts`) für den
  * Vergleich «gegen frühere Einheit»; ohne sie entfällt der Abschnitt.
+ * `biomech`: Merkmale je Wiederholung, Beobachtungen und Familien aus R12.6
+ * (`domain/biomech`); die Engine prüft sie gegen den Vertrag.
  */
-export function setSummaryFor(done: CounterState, loss: CameraVelocityLoss | null, mode: PlanMode, criteria: readonly TechniqueCriterion[], history?: DetectInput['history']): SetSummary | null {
+export function setSummaryFor(done: CounterState, loss: CameraVelocityLoss | null, mode: PlanMode, criteria: readonly TechniqueCriterion[], history?: DetectInput['history'], biomech?: Pick<DetectInput, 'repFeatures' | 'observations' | 'families'>): SetSummary | null {
   if (!readFeedbackPrefs().summary) return null
-  return finishFeedback({ ...inputFromCounter(done, loss), criteria, ...(history ? { history } : {}) }, { mode, settings: DEFAULT_SETTINGS })
+  return finishFeedback({ ...inputFromCounter(done, loss), criteria, ...(history ? { history } : {}), ...(biomech ?? {}) }, { mode, settings: DEFAULT_SETTINGS })
 }

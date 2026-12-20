@@ -252,7 +252,9 @@ der Zusammenfassung trägt es den Hinweis «Regel ungeprüft · Vorschau». Im L
 
 ## 11 Offen und abhängig
 
-- **R12.6 (Merkmale):** `RepFeatures`, `Observation` und den Merkmalskatalog mit Familien («rom», «sideDiff») an
+- **R12.6 (Merkmale):** in der Satzzusammenfassung verdrahtet (Koordinator): `CameraCounter` gibt `RepFeatures`,
+  `setObservations(…, 'setStart')` und `FEATURE_FAMILIES` an `setSummaryFor`. Im laufenden Satz (Überlagerung) noch
+  nicht. Ursprünglicher Punkt: `RepFeatures`, `Observation` und den Merkmalskatalog mit Familien («rom», «sideDiff») an
   `detectHints` übergeben. Die Engine ist darauf vorbereitet und prüft gegen den Vertrag. Beobachtungen gegen die
   Kalibrierung (R12.7) werden für den Umfang heute nicht genutzt, für Seiten schon.
 - ~~**R12.9 (Bewegungsdaten):** frühere Sätze als `PastSet` laden und als `history` übergeben.~~ Verdrahtet

@@ -16,8 +16,8 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 | R12.3 | Negativprüfung, Verwechslungsmatrix | 1 | erledigt (Stufe 3): fremde Zellen ≥ 50 % 239 → 14; 1 Negativfall rot (step_up×lunge) → Folgeauftrag R12.2b | `verwechslungsmatrix.json`, `validierung.md` |
 | R12.4 | Skelett- und Gelenkerkennung | 1 | Stufe 3 erledigt (`src/domain/skeleton`, 83 Fälle); Anbindung an pose.ts bei R12.5 | `kamera-architektur.md` |
 | R12.5 + R12.17 | Kameramodus, Echtgeräte-Prüfmodus | 1 | Stufe 3 erledigt (d61bb65): Prüfmodus `/profil/pruefmodus`, Kameramodus, adaptive Leistung, Skelett an pose.ts; Messung am Pixel offen (Zugang A/B/C) | `kamera-architektur.md`, `echtgeraete-pruefmodus.md` |
-| R12.6 + R12.7 | Biomechanik, Kalibrierung | 2 | Stufe 3 erledigt: 36 Merkmale mit Quelle, Frontzählung, Kalibrierung (Oberfläche Stufe 2, dauerhaft über R12.9); Sammler im Zähler offen | `biomechanik.md`, `kalibrierung.md` |
-| R12.8 | Technikfeedback | 2 | erledigt: Engine Stufe 3, Überlagerung und Satzzusammenfassung Stufe 2; Verlauf (R12.9) und Zusatzlast verdrahtet, Merkmale (R12.6) offen | `technikfeedback.md` |
+| R12.6 + R12.7 | Biomechanik, Kalibrierung | 2 | Stufe 3 erledigt: 36 Merkmale mit Quelle, Frontzählung, Kalibrierung (Oberfläche Stufe 2, dauerhaft über R12.9); Sammler im Zähler verdrahtet (Frontzählung nicht) | `biomechanik.md`, `kalibrierung.md` |
+| R12.8 | Technikfeedback | 2 | erledigt: Engine Stufe 3, Überlagerung und Satzzusammenfassung Stufe 2; Verlauf (R12.9), Zusatzlast und Merkmale (R12.6) in der Zusammenfassung verdrahtet | `technikfeedback.md` |
 | R12.9 | Bewegungsdaten | 2 | Stufe 3 erledigt: Schema 49, `MotionSetSummaryV1` am Trainingssatz, Verlauf im Trainingslog, frühere Sätze ans Feedback verdrahtet | `bewegungsdaten.md` |
 | R12.10 | Laufanalyse | 1 | Stufe 3 erledigt: Zeitbasis, Perspektive, Winkel, Seiten, Ermüdung, Band aus 24 Läufen; A01 bleibt 4 | `laufanalyse.md` |
 | R12.11 | Hantelanalyse, VBT | 1 | Stufe 3 erledigt: keine interpolierten m/s, Scheibenwahl, Verwechslungsschutz, Prüfstand; A02 bleibt 4 | `hantelanalyse.md` |
@@ -247,4 +247,19 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
   - Sammler und Beobachtungen im Zähler (`CameraCounter` → R12.8-Familien).
   - Lagen aus Punkten verschiedener Tiefe weichen bis 12 % ab, nicht in u.
   - Strecksprung: 5 von 108 Winkeln knapp außerhalb u.
+- Sammler im Kamerazähler verdrahtet (Koordinator). Ablauf in `CameraCounter`:
+  - Je Zählbild läuft der Sammler mit der gespeicherten Kalibrierung.
+  - Am Satzende gehen Beobachtungen gegen den Satzbeginn, Merkmale und `FEATURE_FAMILIES` an die Zusammenfassung
+    (R12.8); die Merkmale stehen außerdem in den Bewegungsdaten (R12.9).
+  - Fehler im Sammler halten den Zähler nie an.
+
+  Neuer Prüffall `biomechWiring.spec.ts`, derselbe Ablauf wie im Zähler:
+  - Die echten R12.6-Ausgaben erfüllen den R12.8-Vertrag (0 Vertragsfehler).
+  - Ermüdung ergibt «Umfang kleiner» aus einem Merkmal der Familie «rom».
+  - Gleiche Wiederholungen ergeben keinen Hinweis.
+
+  Lauf: 213 grün (Biomechanik, Feedback, Bewegungsdaten, Kamera, Prüfmodus, Kalibrierung). Offen:
+  - Frontzählung, weil sie die angezeigte Zahl ändern würde (R12.2).
+  - Merkmale im laufenden Satz (Überlagerung).
+  - Leistungsmessung des Sammlers auf dem Telefon (R12.16 Teil 2).
 

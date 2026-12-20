@@ -346,12 +346,13 @@
         "Testdaten: Generator vergab für beide Ansichten dieselbe Kennung (nur Prüffall)"
       ],
       "offen": [
-        "Sammler in CameraCounter (startBiomech/pushBiomechFrame/collectNewReps/setObservations → R12.8)",
         "Lagefehler bei verschiedener Tiefe ≤ 12 % nicht in u (compute.ts)",
         "Strecksprung 5/108 Winkel knapp außerhalb u",
         "Kalibrierbildschirm über requestAnimationFrame statt Bild-Rückruf",
         "Referenzwiederholungen am Satzende anbieten",
-        "eigene Regel bulgarische Kniebeuge"
+        "eigene Regel bulgarische Kniebeuge",
+        "Frontzählung im Zähler (ändert angezeigte Zahl, R12.2)",
+        "Merkmale im laufenden Satz (Überlagerung)"
       ]
     },
     {
