@@ -28,3 +28,16 @@ Noch keine realen Daten verarbeitet; Zahlen folgen erst aus Messungen.
   3 Entwicklungsvideos, Regel `deadlift` 3/3 genau 1 Wiederholung; `hip_hinge` 0/3 (Regel erwartet Beginn im Stand).
   Hüftwinkel gegen Datensatz-CSV (selbst MediaPipe, keine Referenz): Bias +2…+3°, MAE 4–7°. ≈ 36–50 ms je Erkennung.
   Stufe 4 (real, Entwicklungsdaten, n = 3) – keine Verallgemeinerung. Restliche 128 Entwicklungsvideos laufen.
+
+## R13.20 (gestartet 20.12.)
+
+Auftrag: [auftrag-r13-20.md](auftrag-r13-20.md).
+
+| Paket | Inhalt | Stand |
+|---|---|---|
+| R13.20-K | Gepaarte Fehleranalyse MediaPipe/RTMPose, Seitenauswahl, adaptive Grenzwerte, Fehlzählschutz, LOSO | läuft (Basis e0e4927) |
+| R13.20-V | Gemeinsamer Prüfsatz Mehrfachsätze und Negativbeispiele, Kennzahlen je Ereignis, Basislauf aktuell und vor R12.19 | läuft (Basis e0e4927) |
+| R13.20-H | Modellvergleich mit Rechteprüfung, hybride Architekturen A–F, Lenovo-Skripte | läuft (Basis e0e4927) |
+| R13.20-D | Dashboard: Vergleich aller Verfahren | wartet auf K, V, H |
+
+Rechenlast: Posenläufe nur über `flock /home/user/kydon-daten/_rechenlauf.lock`.
