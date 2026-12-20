@@ -51,26 +51,28 @@ dauerte die erste Erkennung gemessen gut 2,5 min.
 
 ## 3 Geprüfte Bedingungen
 
+Stand 20.12.2026, `--workers=1`, 4 Kerne unter Last anderer Agenten: **Prüfbau 17/17, Betriebsbau 17/17** (20,5 bzw. 12,2 min); `ohne-plan` siehe unten. Gegenprobe: derselbe Bau mit der alten CSP ohne `media-src` → «Hantelweg» scheitert (das Video geht nicht auf) — die Prüfung hätte T2-3 gefunden.
+
 | Bedingung | Prüffall | Ergebnis Prüfbau | Ergebnis Betriebsbau |
 |---|---|---|---|
-| Kopfzeilen kommen an (CSP, Permissions-Policy, COOP, XFO, Cache je Pfad, `application/wasm`, Modelle 200) | `auslieferung.spec.ts` «Kopfzeilen …» | bestanden | ERG_BETRIEB |
-| Messkette wirkt: eingeschleustes Inline-Skript läuft nicht und wird als Verstoß gemeldet | «die Inhaltsrichtlinie greift wirklich» | bestanden | ERG_BETRIEB |
-| Start und Navigation: **alle** Routen ohne Platzhalter aus `src/App.tsx` (automatisch, > 60) plus drei mit Platzhalter, Demo-Bestand, ohne CSP-/PP-Verstoß, ohne Seitenfehler, kein leerer Bildschirm | «Start und Navigation …» | bestanden **nach Korrektur B1** | ERG_BETRIEB |
-| Permissions-Policy im Dokument: Kamera, Mikrofon, Standort, Wake Lock, Zwischenablage, Vollbild erlaubt; Bewegungssensoren, Zahlung, USB gesperrt; Bluetooth (s. B4) | «Permissions-Policy …» | bestanden | ERG_BETRIEB |
-| Service Worker registriert, Vorab-Zwischenspeicher gefüllt; offline neu laden; offline ein nie geöffneter Bildschirm; **Messen ohne Netz** (Standweitsprung speichern); offline kommt das Dokument **mit** CSP und Permissions-Policy aus dem Zwischenspeicher | «Service Worker, Offline-Start …» | bestanden | ERG_BETRIEB |
-| Fehlendes Asset → `index.html` (s. B3) | «Fehlende Assets …» | bestanden (dokumentiert das Verhalten) | ERG_BETRIEB |
-| Kamerazähler: Kamera (künstlich), Modell `lite` und WebAssembly geladen, Erkennung läuft, Spur `live` | `auslieferungGeraete.spec.ts` «Kamerazähler startet» | bestanden | ERG_BETRIEB |
-| Modellnachladung: vorher nichts im Zwischenspeicher `pose`; nach dem ersten Öffnen Modell + Laufzeit darin; offline neu geladen: Zähler und Erkennung aus dem Zwischenspeicher | «Modellnachladung …» | ERG_MODELL | ERG_BETRIEB |
-| Mikrofon: Schlagzähler bekommt das Mikrofon (nur Vorschaubau) | «Mikrofon …» | bestanden | ERG_BETRIEB |
-| Standort: Lauf bekommt GPS | «Standort …» | bestanden | ERG_BETRIEB |
-| Laufanalyse: WebM (ffmpeg-Testbild) als `blob:` geöffnet, Modell `full` geladen, Bilder gelesen → «keine Person» (nicht «ließ sich nicht lesen») | «Laufanalyse …» | bestanden | ERG_BETRIEB |
-| Hantelweg: Video geöffnet, erstes Bild gezeigt | «Hantelweg …» | bestanden | ERG_BETRIEB |
-| Sprung: Video geöffnet, «Auswerten» erscheint (nur Vorschaubau) | «Sprung …» | ERG_SPRUNG | ERG_BETRIEB |
-| MP4/H.264 (wie Telefone aufnehmen) | «MP4 …» | ERG_MP4 | ERG_BETRIEB |
-| Sicherung: JSON-Export (blob-Download) und Import | «Sicherung …» | bestanden | ERG_BETRIEB |
-| Prüfmodus: Durchgang mit Kamera, Export JSON und CSV | «Prüfmodus …» | ERG_PM | ERG_BETRIEB |
-| Trainingsplan: Export und Import (nur Vorschaubau, nur mit aktivem Plan) | «Trainingsplan …» | ERG_PLAN | ERG_BETRIEB |
-| Kein Kontakt zu fremden Herkünften außer dem eigenen Supabase-Projekt (das am Namensauflöser scheitert) | jeder Fall (`erwarteSauber`) | bestanden | ERG_BETRIEB |
+| Kopfzeilen kommen an (CSP, Permissions-Policy, COOP, XFO, Cache je Pfad, `application/wasm`, Modelle 200) | `auslieferung.spec.ts` «Kopfzeilen …» | bestanden | bestanden |
+| Messkette wirkt: eingeschleustes Inline-Skript läuft nicht und wird als Verstoß gemeldet | «die Inhaltsrichtlinie greift wirklich» | bestanden | bestanden |
+| Start und Navigation: **alle** Routen ohne Platzhalter aus `src/App.tsx` (automatisch, > 60) plus drei mit Platzhalter, Demo-Bestand, ohne CSP-/PP-Verstoß, ohne Seitenfehler, kein leerer Bildschirm | «Start und Navigation …» | bestanden **nach Korrektur B1** | bestanden |
+| Permissions-Policy im Dokument: Kamera, Mikrofon, Standort, Wake Lock, Zwischenablage, Vollbild erlaubt; Bewegungssensoren, Zahlung, USB gesperrt; Bluetooth (s. B4) | «Permissions-Policy …» | bestanden | bestanden |
+| Service Worker registriert, Vorab-Zwischenspeicher gefüllt; offline neu laden; offline ein nie geöffneter Bildschirm; **Messen ohne Netz** (Standweitsprung speichern); offline kommt das Dokument **mit** CSP und Permissions-Policy aus dem Zwischenspeicher | «Service Worker, Offline-Start …» | bestanden | bestanden |
+| Fehlendes Asset → `index.html` (s. B3) | «Fehlende Assets …» | bestanden (dokumentiert das Verhalten) | bestanden |
+| Kamerazähler: Kamera (künstlich), Modell `lite` und WebAssembly geladen, Erkennung läuft, Spur `live` | `auslieferungGeraete.spec.ts` «Kamerazähler startet» | bestanden | bestanden |
+| Modellnachladung: vorher nichts im Zwischenspeicher `pose`; nach dem ersten Öffnen Modell + Laufzeit darin; offline neu geladen: Zähler und Erkennung aus dem Zwischenspeicher | «Modellnachladung …» | bestanden | bestanden |
+| Mikrofon: Schlagzähler bekommt das Mikrofon (nur Vorschaubau) | «Mikrofon …» | bestanden | bestanden |
+| Standort: Lauf bekommt GPS | «Standort …» | bestanden | bestanden |
+| Laufanalyse: WebM (ffmpeg-Testbild) als `blob:` geöffnet, Modell `full` geladen, Bilder gelesen → «keine Person» (nicht «ließ sich nicht lesen») | «Laufanalyse …» | bestanden | bestanden |
+| Hantelweg: Video geöffnet, erstes Bild gezeigt | «Hantelweg …» | bestanden | bestanden |
+| Sprung: Video geöffnet, «Auswerten» erscheint (nur Vorschaubau) | «Sprung …» | bestanden | bestanden |
+| MP4/H.264 (wie Telefone aufnehmen) | «MP4 …» | bestanden (Chrome for Testing hat H.264) | bestanden |
+| Sicherung: JSON-Export (blob-Download) und Import | «Sicherung …» | bestanden | bestanden |
+| Prüfmodus: Durchgang mit Kamera, Export JSON und CSV | «Prüfmodus …» | bestanden | bestanden |
+| Trainingsplan: Import aus Datei, Export als Datei (nur Vorschaubau) | «Trainingsplan …» | bestanden | bestanden |
+| Kein Kontakt zu fremden Herkünften außer dem eigenen Supabase-Projekt (das am Namensauflöser scheitert) | jeder Fall (`erwarteSauber`) | bestanden | bestanden |
 
 **Web Worker:** die App startet keinen eigenen Worker (`new Worker` kommt im Code nicht
 vor); MediaPipe rechnet im Hauptfaden. Einziger Worker ist der Service Worker

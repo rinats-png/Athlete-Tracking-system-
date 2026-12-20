@@ -27,6 +27,8 @@ const KAMERA_MS = Number(process.env.KYDON_KAMERA_MS ?? 300_000)
 test.use({ permissions: ['camera', 'microphone', 'geolocation'] })
 
 test('Kamerazähler startet: Kamera, WebAssembly und Modell unter der Inhaltsrichtlinie, Erkennung läuft', async ({ page, context }) => {
+  // Ohne Vorschau ist der Trainingsbereich (/plan/…) gesperrt; Kamera und Modell prüft dann der Prüfmodus-Fall.
+  test.skip(!vorschau, 'Kamerazähler im Training nur im Vorschaubau (VITE_TRAINING_PLAN=preview)')
   test.setTimeout(KAMERA_MS + 60_000)
   const p = await beobachte(context, page)
   const modelle: string[] = []
@@ -52,6 +54,8 @@ test('Kamerazähler startet: Kamera, WebAssembly und Modell unter der Inhaltsric
 })
 
 test('Modellnachladung: erst beim ersten Öffnen, danach aus dem Zwischenspeicher — auch ohne Netz', async ({ page, context }) => {
+  // Ohne Vorschau ist der Trainingsbereich (/plan/…) gesperrt; Kamera und Modell prüft dann der Prüfmodus-Fall.
+  test.skip(!vorschau, 'Kamerazähler im Training nur im Vorschaubau (VITE_TRAINING_PLAN=preview)')
   test.setTimeout(2 * KAMERA_MS + 120_000)
   const p = await beobachte(context, page)
   await oeffne(page, { demo: true })
@@ -119,6 +123,7 @@ test.describe('Lokale Videodatei öffnen (blob:, media-src)', () => {
   })
 
   test('Hantelweg: Video geht auf, erstes Bild wird gezeigt', async ({ page, context }) => {
+    test.skip(!vorschau, 'Hantelweg liegt im Trainingsbereich, nur im Vorschaubau (VITE_TRAINING_PLAN=preview)')
     test.setTimeout(120_000)
     const p = await beobachte(context, page)
     await oeffne(page, { demo: true })
@@ -151,10 +156,18 @@ test.describe('Lokale Videodatei öffnen (blob:, media-src)', () => {
     await oeffne(page, { demo: true })
     const kann = await page.evaluate(() => document.createElement('video').canPlayType('video/mp4; codecs="avc1.42E01E"'))
     test.skip(kann === '', 'Dieser Prüfbrowser hat kein H.264 (Chromium ohne lizenzpflichtige Codecs)')
-    await page.goto('/plan/hantelweg', { waitUntil: 'domcontentloaded' })
-    await waehleVideo(page, 'bar-path-choose-input', 'mp4')
-    await expect(page.getByTestId('bar-path-frame')).toBeVisible({ timeout: 60_000 })
-    await expect(page.getByTestId('bar-path-error')).toHaveCount(0)
+    if (vorschau) {
+      await page.goto('/plan/hantelweg', { waitUntil: 'domcontentloaded' })
+      await waehleVideo(page, 'bar-path-choose-input', 'mp4')
+      await expect(page.getByTestId('bar-path-frame')).toBeVisible({ timeout: 60_000 })
+      await expect(page.getByTestId('bar-path-error')).toHaveCount(0)
+    } else {
+      // Ohne Vorschau ist der Trainingsbereich gesperrt; die Laufanalyse bleibt offen.
+      test.setTimeout(KAMERA_MS)
+      await page.goto('/training/laufanalyse', { waitUntil: 'domcontentloaded' })
+      await waehleVideo(page, 'gait-file', 'mp4')
+      await expect(page.getByTestId('gait-error')).toContainText('Im Video wurde keine Person erkannt.', { timeout: KAMERA_MS - 30_000 })
+    }
     await erwarteSauber(page, p, erlaubtFremd)
   })
 })
