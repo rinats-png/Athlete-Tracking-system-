@@ -525,11 +525,12 @@
       "welle": 3,
       "port": 4318,
       "besitzt": [
-        "docs/r12/abschlussbericht.md"
+        "docs/r12/abschlussbericht.md",
+        "docs/r12/abschlusspruefung.md"
       ],
       "quelle": [],
-      "stand": "offen",
-      "basis": null,
+      "stand": "läuft (parallel zu R12.16 Teil 2; dessen Dateien nur melden)",
+      "basis": "bcf23c0",
       "zweig": null,
       "commits": []
     }

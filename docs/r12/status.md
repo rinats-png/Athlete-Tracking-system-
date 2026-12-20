@@ -25,7 +25,7 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 | R12.13 + R12.14 | Technologien, Referenzdatensätze | 1 | Stufe 0 erledigt (002c842 → c94b054); Freigaben F1–F4, K2, D1–D5 offen | `technologievergleich.md`, `referenzdatensaetze.md` |
 | R12.15 | Sportwissenschaft, Abnahmemappe | 1 | erledigt: 139 Prüfbögen (31 P1), Entscheidungen offen | `sportwissenschaft.md` |
 | R12.16 | Leistung, Speicherlecks | 2/3 | Teil 1 erledigt (b4ccc1f): 7 Fehler behoben, 1 kritisch; Teil 2 (Kamera, Akku/Wärme) läuft | `performance.md` |
-| R12.18 | Unabhängige Abschlussprüfung | 3 | wartet | `abschlussbericht.md` |
+| R12.18 | Unabhängige Abschlussprüfung | 3 | läuft (ab bcf23c0, Port 4318) | `abschlusspruefung.md`, `abschlussbericht.md` |
 
 ## Verlauf
 - R12.0: Prüfkonfiguration vereinheitlicht (`KYDON_DIST`, `KYDON_PORT`, `KYDON_NO_SERVER`, `scripts/pruefbau.sh`);
