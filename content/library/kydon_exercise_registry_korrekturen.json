@@ -1,0 +1,714 @@
+{
+  "_hinweis": "Fachliche Korrekturen der Übungsdatenbank v1.1 (R11.2). Die Rohquelle kydon_exercise_registry_128_v1_1.json bleibt unverändert; scripts/buildLibrary.mjs wendet diese Liste beim Erzeugen an und bricht ab, wenn «from» bzw. «replace» nicht mehr genau passt. Begründungen und Gesamtbefund: docs/r11/uebungskatalog-pruefung.md.",
+  "corrections": [
+    {
+      "exercise_id": "EX_STR_ACC_033_HIP_THRUST_MASCHINE_SISSY_SQ",
+      "field": "name",
+      "from": "Hip-Thrust-Maschine / Sissy-Squat-Alternative: nordic-artige Beinbeugung stehend am Kabel (Cable Leg Curl)",
+      "to": "Beinbeuger stehend am Kabel (Standing Cable Leg Curl)",
+      "reason": "Sonderfall R11.2: Name und Inhalt widersprachen sich. Alle Inhaltsfelder (Ausführung, Muskeln, Fähigkeiten, Transfer, Muster ACCESSORY_ISOLATION, Belastungshinweis hamstring_high_tension, Bild) beschreiben einen stehenden Kabel-Beinbeuger; «Hip-Thrust-Maschine» und «Sissy Squat» kommen sonst nirgends vor. Kennung bleibt (Trainingshistorien)."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_033_HIP_THRUST_MASCHINE_SISSY_SQ",
+      "field": "execution",
+      "replace": "1) Stehend seitlich zur niedrigen Seilrolle, Schlaufe um einen Fuß.",
+      "with": "1) Stehend mit Blick zur niedrigen Seilrolle, Hände am Gerät abgestützt, Fußschlaufe um ein Fußgelenk.",
+      "reason": "Kniebeugung gegen den Kabelzug braucht den Zug von vorn; seitlich zur Rolle zieht das Kabel quer zur Bewegung. Bild (R10) zeigt die Ausführung mit Blick zur Rolle."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_033_HIP_THRUST_MASCHINE_SISSY_SQ",
+      "field": "muscles",
+      "replace": "Hamstrings (Kniebeuge-Funktion)",
+      "with": "Hamstrings (Kniebeuger-Funktion)",
+      "reason": "«Kniebeuge» ist die Übung; gemeint ist die Funktion als Kniebeuger (Knieflexion), so auch in allen Übersetzungen."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_033_HIP_THRUST_MASCHINE_SISSY_SQ",
+      "field": "equipment_ids",
+      "from": [
+        "eq_machine",
+        "eq_cable"
+      ],
+      "to": [
+        "eq_cable"
+      ],
+      "reason": "Ausführung nur am Kabelzug; eq_machine stammte aus dem Namensrest «Hip-Thrust-Maschine». Transfer nennt die Übung ausdrücklich als Lösung, «wenn Maschinen fehlen»."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_033_HIP_THRUST_MASCHINE_SISSY_SQ",
+      "field": "allowed_parameters",
+      "from": [
+        "sets",
+        "reps",
+        "load_kg",
+        "pct_1rm_optional",
+        "rpe",
+        "rir",
+        "rest_s",
+        "tempo_optional"
+      ],
+      "to": [
+        "sets",
+        "reps",
+        "load_kg",
+        "pct_1rm_optional",
+        "rpe",
+        "rir",
+        "rest_s",
+        "tempo_optional",
+        "side"
+      ],
+      "reason": "Einseitig (Fußschlaufe an einem Bein): Seitenangabe im Parametervertrag."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_033_HIP_THRUST_MASCHINE_SISSY_SQ",
+      "field": "progression_options",
+      "from": [],
+      "to": [
+        "Nordic Hamstring Curl (nordische Beinbeugung)"
+      ],
+      "reason": "Variantengraph der Kniebeuger: exzentrische Steigerung zum Nordic Curl (Kap. Ersatzkette braucht ausdrückliche Varianten bei Isolationsübungen)."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_023_BEINBEUGER_LIEGEND",
+      "field": "abilities",
+      "replace": "(Kniebeuge-Funktion)",
+      "with": "(Kniebeuger-Funktion)",
+      "reason": "Wie bei 033: Funktion als Kniebeuger, nicht die Übung Kniebeuge."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_023_BEINBEUGER_LIEGEND",
+      "field": "progression_options",
+      "from": [],
+      "to": [
+        "Nordic Hamstring Curl (nordische Beinbeugung)"
+      ],
+      "reason": "Variantengraph der Kniebeuger (siehe 033)."
+    },
+    {
+      "exercise_id": "EX_BW_042_NORDIC_HAMSTRING_CURL",
+      "field": "regression_options",
+      "from": [],
+      "to": [
+        "Beinbeuger liegend (Lying Leg Curl)",
+        "Beinbeuger stehend am Kabel (Standing Cable Leg Curl)"
+      ],
+      "reason": "Variantengraph der Kniebeuger: Gerät-Beinbeuger als leichtere Kniebeuger-Arbeit vor dem Nordic Curl."
+    },
+    {
+      "exercise_id": "EX_BW_034_LIEGESTUTZ",
+      "field": "regression_options",
+      "from": [
+        "Inverted Row / Australian Pull-up (waagerechtes Ziehen)"
+      ],
+      "to": [],
+      "reason": "Inverted Row ist eine Zugübung, keine Regression des Liegestützes; die eigene Ausführung nennt «Hände erhöht/Knie» (nicht im Katalog)."
+    },
+    {
+      "exercise_id": "EX_BW_035_KLIMMZUG",
+      "field": "progression_options",
+      "from": [
+        "Hanging Knee Raise → Toes-to-Bar (Progression)"
+      ],
+      "to": [],
+      "reason": "Hanging Knee Raise → Toes-to-Bar ist eine Rumpfübung, keine Progression des Klimmzugs; die eigene Ausführung nennt «Zusatzgewicht» (Parameter added_load_optional)."
+    },
+    {
+      "exercise_id": "EX_BW_040_PIKE_PUSH_UP_HANDSTAND_LIEGE",
+      "field": "movement_patterns",
+      "from": [
+        "HORIZONTAL_PUSH",
+        "VERTICAL_PUSH"
+      ],
+      "to": [
+        "VERTICAL_PUSH"
+      ],
+      "reason": "Pike Push-up/Handstand-Liegestütz ist vertikales Drücken; die eigene Ausführung nennt einen zu horizontalen Druckwinkel als Fehler. Mit HORIZONTAL_PUSH stand er als Ersatz für das Bankdrücken."
+    },
+    {
+      "exercise_id": "EX_PLYO_057_HURDEN_HOPS",
+      "field": "movement_patterns",
+      "from": [
+        "HINGE_HIP_EXTENSION",
+        "JUMP_PLYOMETRIC"
+      ],
+      "to": [
+        "JUMP_PLYOMETRIC"
+      ],
+      "reason": "Reaktive Sprunggelenks-Hops, kein Hüftscharnier («Sprunggelenk als Feder, Knie wenig gebeugt»). Mit HINGE stand die Übung als Ersatz für Kreuzheben und Good Morning."
+    },
+    {
+      "exercise_id": "EX_PLYO_057_HURDEN_HOPS",
+      "field": "caution_tags",
+      "from": [
+        "lumbar_trunk_load",
+        "achilles_foot_impact"
+      ],
+      "to": [
+        "knee_load",
+        "achilles_foot_impact"
+      ],
+      "reason": "Nichts in der Ausführung belastet die Lendenwirbelsäule; Belastungshinweise wie bei den übrigen Sprüngen (Knie, Achillessehne/Fuß)."
+    },
+    {
+      "exercise_id": "EX_PLYO_059_BOUNDING",
+      "field": "name",
+      "from": "Bounding (Sprengläufe/Sprungläufe)",
+      "to": "Bounding (Sprungläufe)",
+      "reason": "«Sprengläufe» ist kein deutscher Fachbegriff; Übersetzungen unverändert."
+    },
+    {
+      "exercise_id": "EX_PLYO_067_ZWEIBEINIGER_SPRUNG_AUF_TIEF",
+      "field": "name",
+      "from": "Zweibeiniger Sprung auf tiefe Hocke (Squat Jump)",
+      "to": "Squat Jump (Strecksprung ohne Gegenbewegung)",
+      "reason": "Der Name «Sprung auf tiefe Hocke» widersprach der Ausführung (Absprung aus Viertel- bis halber Kniebeuge, ohne Gegenbewegung); jetzt gleich gebaut wie der CMJ."
+    },
+    {
+      "exercise_id": "EX_STR_BAR_014_PAUSEN_KNIEBEUGE",
+      "field": "technical_complexity",
+      "from": "LOW",
+      "to": "MODERATE",
+      "reason": "Pausen-Kniebeuge ist die Kniebeuge (MODERATE) mit Pause; eine Variante kann technisch nicht einfacher sein als ihre Grundübung."
+    },
+    {
+      "exercise_id": "EX_OLY_077_MUSCLE_SNATCH",
+      "field": "execution",
+      "replace": "(nur Viertelabfuß – kein tiefes Untertauchen)",
+      "with": "(ohne erneutes Beugen der Knie – kein Untertauchen)",
+      "reason": "Beim Muscle Snatch wird die Stange ohne erneute Kniebeugung über Kopf gedreht; «Viertelabfuß» ist kein Begriff und beschrieb einen Power Snatch."
+    },
+    {
+      "exercise_id": "EX_KB_080_KETTLEBELL_CLEAN_AND_PRESS",
+      "field": "movement_patterns",
+      "from": [
+        "WEIGHTLIFTING_TECHNIQUE"
+      ],
+      "to": [
+        "WEIGHTLIFTING_TECHNIQUE",
+        "VERTICAL_PUSH"
+      ],
+      "reason": "Der Press-Teil ist vertikales Drücken (wie beim Umsetzen und Stoßen und beim Thruster)."
+    },
+    {
+      "exercise_id": "EX_KB_085_FARMERS_WALK",
+      "field": "allowed_parameters",
+      "from": [
+        "sets",
+        "reps",
+        "load_kg",
+        "pct_1rm_optional",
+        "rpe",
+        "rir",
+        "rest_s",
+        "tempo_optional"
+      ],
+      "to": [
+        "sets",
+        "distance_m",
+        "load_kg",
+        "rpe",
+        "rest_s"
+      ],
+      "reason": "Tragen wird über Strecke dosiert (Ausführung «Distanz/Zeit», Pläne «45 m», «20 m pro Seite»); mit «reps» stand die Strecke als Wiederholungszahl im Satz-Log und zählte ins Volumen (kg × Wdh.)."
+    },
+    {
+      "exercise_id": "EX_CORE_115_SUITCASE_CARRY",
+      "field": "allowed_parameters",
+      "from": [
+        "sets",
+        "reps",
+        "load_kg",
+        "pct_1rm_optional",
+        "rpe",
+        "rir",
+        "rest_s",
+        "tempo_optional",
+        "reps_or_time",
+        "rir_optional",
+        "added_load_optional"
+      ],
+      "to": [
+        "sets",
+        "distance_m",
+        "load_kg",
+        "rpe",
+        "rest_s",
+        "side"
+      ],
+      "reason": "Tragen wird über Strecke dosiert (Ausführung «Distanz/Zeit», Pläne «45 m», «20 m pro Seite»); mit «reps» stand die Strecke als Wiederholungszahl im Satz-Log und zählte ins Volumen (kg × Wdh.). Einseitig: Seitenangabe."
+    },
+    {
+      "exercise_id": "EX_COND_123_WALL_BALLS",
+      "field": "name",
+      "from": "Wall Balls (Kurzhantel-Ball-Würfe an die Wand)",
+      "to": "Wall Balls (Medizinball-Würfe an die Wand)",
+      "reason": "Ausführung, Bild und alle Übersetzungen beschreiben den Medizinball; «Kurzhantel-Ball-Würfe» war falsch."
+    },
+    {
+      "exercise_id": "EX_COND_123_WALL_BALLS",
+      "field": "equipment_ids",
+      "from": [
+        "eq_dumbbell",
+        "eq_medicine_ball"
+      ],
+      "to": [
+        "eq_medicine_ball"
+      ],
+      "reason": "Wall Balls werden mit dem Medizinball ausgeführt; mit eq_dumbbell erschien die Übung im Gerätefilter «Kurzhantel»."
+    },
+    {
+      "exercise_id": "EX_COND_126_BOX_STEP_OVERS",
+      "field": "execution",
+      "replace": "ganzes Fuß auf dem Kasten",
+      "with": "ganzer Fuß auf dem Kasten",
+      "reason": "Grammatik."
+    },
+    {
+      "exercise_id": "EX_COND_126_BOX_STEP_OVERS",
+      "field": "execution",
+      "replace": ", Tempo nachhaltig wählen (HYROX: 50 Wdh. am Stück).",
+      "with": ", Tempo nachhaltig wählen.",
+      "reason": "Box Step-Overs sind keine HYROX-Station (Stationen: SkiErg, Sled Push, Sled Pull, Burpee Broad Jumps, Rudern, Farmers Carry, Sandbag Lunges, Wall Balls)."
+    },
+    {
+      "exercise_id": "EX_COND_126_BOX_STEP_OVERS",
+      "field": "abilities",
+      "replace": ", HYROX-spezifische Wettkampfform.",
+      "with": ".",
+      "reason": "Keine HYROX-Station (siehe Ausführung)."
+    },
+    {
+      "exercise_id": "EX_COND_126_BOX_STEP_OVERS",
+      "field": "sports",
+      "replace": "HYROX (Wettkampfstation!)",
+      "with": "HYROX (Kraftausdauer, keine eigene Station)",
+      "reason": "Keine HYROX-Station (siehe Ausführung)."
+    },
+    {
+      "exercise_id": "EX_COND_126_BOX_STEP_OVERS",
+      "field": "transfer",
+      "replace": "– die spezifische Anforderung der HYROX-Station und des bergigen Geländes mit Rucksack.",
+      "with": "– die Anforderung von bergigem Gelände mit Rucksack und von Hindernisabschnitten.",
+      "reason": "Keine HYROX-Station (siehe Ausführung)."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_018_KURZHANTEL_BANKDRUCKEN",
+      "field": "execution",
+      "replace": "leicht pronier.",
+      "with": "leicht proniert.",
+      "reason": "Tippfehler."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_024_BEINSTRECKER",
+      "field": "execution",
+      "replace": "Polster über den Vorderfußknöcheln",
+      "with": "Polster vorn über den Sprunggelenken",
+      "reason": "«Vorderfußknöchel» gibt es nicht; Übersetzungen sagen bereits «vorn über den Knöcheln»."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_027_LATZUG_ZUR_BRUST",
+      "field": "execution",
+      "replace": "Kontrolliert in volle Armkontrolle zurücklassen",
+      "with": "Kontrolliert bis zur vollen Armstreckung zurückführen",
+      "reason": "Verschriebener Satz; Übersetzungen sagen bereits «volle Armstreckung»."
+    },
+    {
+      "exercise_id": "EX_SPD_089_SLED_PUSH_PROWLER_PUSH",
+      "field": "muscles",
+      "replace": "Schultergürtel (Stütz), Waden.",
+      "with": "Schultergürtel (Stütz).",
+      "reason": "Waden standen primär und sekundär."
+    },
+    {
+      "exercise_id": "EX_SPD_092_LEITERDRILLS",
+      "field": "execution",
+      "replace": "( peripheres",
+      "with": "(peripheres",
+      "reason": "Leerzeichen."
+    },
+    {
+      "exercise_id": "EX_MOB_098_TIEFE_HOCKEN_HALTEPOSITION",
+      "field": "execution",
+      "replace": "unwillkürliches Runde des",
+      "with": "unwillkürliches Runden des",
+      "reason": "Tippfehler."
+    },
+    {
+      "exercise_id": "EX_STR_BAR_017_STEP_UP",
+      "field": "allowed_parameters",
+      "from": [
+        "sets",
+        "reps",
+        "load_kg",
+        "pct_1rm_optional",
+        "rpe",
+        "rir",
+        "rest_s",
+        "tempo_optional"
+      ],
+      "to": [
+        "sets",
+        "reps",
+        "load_kg",
+        "pct_1rm_optional",
+        "rpe",
+        "rir",
+        "rest_s",
+        "tempo_optional",
+        "side"
+      ],
+      "reason": "Einseitig ausgeführt (je Arm/Bein/Seite dosiert): Seitenangabe im Parametervertrag, wie bei den Mobilitätsübungen."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_019_EINARMIGES_KURZHANTEL_RUDERN",
+      "field": "allowed_parameters",
+      "from": [
+        "sets",
+        "reps",
+        "load_kg",
+        "pct_1rm_optional",
+        "rpe",
+        "rir",
+        "rest_s",
+        "tempo_optional"
+      ],
+      "to": [
+        "sets",
+        "reps",
+        "load_kg",
+        "pct_1rm_optional",
+        "rpe",
+        "rir",
+        "rest_s",
+        "tempo_optional",
+        "side"
+      ],
+      "reason": "Einseitig ausgeführt (je Arm/Bein/Seite dosiert): Seitenangabe im Parametervertrag, wie bei den Mobilitätsübungen."
+    },
+    {
+      "exercise_id": "EX_BW_041_PISTOL_SQUAT",
+      "field": "allowed_parameters",
+      "from": [
+        "sets",
+        "reps_or_time",
+        "rpe",
+        "rir_optional",
+        "rest_s",
+        "added_load_optional"
+      ],
+      "to": [
+        "sets",
+        "reps_or_time",
+        "rpe",
+        "rir_optional",
+        "rest_s",
+        "added_load_optional",
+        "side"
+      ],
+      "reason": "Einseitig ausgeführt (je Arm/Bein/Seite dosiert): Seitenangabe im Parametervertrag, wie bei den Mobilitätsübungen."
+    },
+    {
+      "exercise_id": "EX_BW_043_BULGARISCHE_SPLIT_KNIEBEUGE",
+      "field": "allowed_parameters",
+      "from": [
+        "sets",
+        "reps_or_time",
+        "rpe",
+        "rir_optional",
+        "rest_s",
+        "added_load_optional"
+      ],
+      "to": [
+        "sets",
+        "reps_or_time",
+        "rpe",
+        "rir_optional",
+        "rest_s",
+        "added_load_optional",
+        "side"
+      ],
+      "reason": "Einseitig ausgeführt (je Arm/Bein/Seite dosiert): Seitenangabe im Parametervertrag, wie bei den Mobilitätsübungen."
+    },
+    {
+      "exercise_id": "EX_BW_046_EINBEINIGE_BECKENHEBUNG",
+      "field": "allowed_parameters",
+      "from": [
+        "sets",
+        "reps_or_time",
+        "rpe",
+        "rir_optional",
+        "rest_s",
+        "added_load_optional"
+      ],
+      "to": [
+        "sets",
+        "reps_or_time",
+        "rpe",
+        "rir_optional",
+        "rest_s",
+        "added_load_optional",
+        "side"
+      ],
+      "reason": "Einseitig ausgeführt (je Arm/Bein/Seite dosiert): Seitenangabe im Parametervertrag, wie bei den Mobilitätsübungen."
+    },
+    {
+      "exercise_id": "EX_BW_049_SEITSTUTZ",
+      "field": "allowed_parameters",
+      "from": [
+        "sets",
+        "reps_or_time",
+        "rpe",
+        "rir_optional",
+        "rest_s",
+        "added_load_optional"
+      ],
+      "to": [
+        "sets",
+        "reps_or_time",
+        "rpe",
+        "rir_optional",
+        "rest_s",
+        "added_load_optional",
+        "side"
+      ],
+      "reason": "Einseitig ausgeführt (je Arm/Bein/Seite dosiert): Seitenangabe im Parametervertrag, wie bei den Mobilitätsübungen."
+    },
+    {
+      "exercise_id": "EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE",
+      "field": "allowed_parameters",
+      "from": [
+        "sets",
+        "reps_or_contacts",
+        "height_or_distance_optional",
+        "rest_s",
+        "quality_cutoff"
+      ],
+      "to": [
+        "sets",
+        "reps_or_contacts",
+        "height_or_distance_optional",
+        "rest_s",
+        "quality_cutoff",
+        "side"
+      ],
+      "reason": "Einseitig ausgeführt (je Arm/Bein/Seite dosiert): Seitenangabe im Parametervertrag, wie bei den Mobilitätsübungen."
+    },
+    {
+      "exercise_id": "EX_PLYO_063_MEDIZINBALL_ROTATIONSWURF_SE",
+      "field": "allowed_parameters",
+      "from": [
+        "sets",
+        "reps_or_contacts",
+        "height_or_distance_optional",
+        "rest_s",
+        "quality_cutoff"
+      ],
+      "to": [
+        "sets",
+        "reps_or_contacts",
+        "height_or_distance_optional",
+        "rest_s",
+        "quality_cutoff",
+        "side"
+      ],
+      "reason": "Einseitig ausgeführt (je Arm/Bein/Seite dosiert): Seitenangabe im Parametervertrag, wie bei den Mobilitätsübungen."
+    },
+    {
+      "exercise_id": "EX_KB_080_KETTLEBELL_CLEAN_AND_PRESS",
+      "field": "allowed_parameters",
+      "from": [
+        "sets",
+        "reps",
+        "load_kg",
+        "pct_1rm_optional",
+        "rpe",
+        "rir",
+        "rest_s",
+        "tempo_optional"
+      ],
+      "to": [
+        "sets",
+        "reps",
+        "load_kg",
+        "pct_1rm_optional",
+        "rpe",
+        "rir",
+        "rest_s",
+        "tempo_optional",
+        "side"
+      ],
+      "reason": "Einseitig ausgeführt (je Arm/Bein/Seite dosiert): Seitenangabe im Parametervertrag, wie bei den Mobilitätsübungen."
+    },
+    {
+      "exercise_id": "EX_KB_081_TURKISH_GET_UP",
+      "field": "allowed_parameters",
+      "from": [
+        "sets",
+        "reps",
+        "load_kg",
+        "pct_1rm_optional",
+        "rpe",
+        "rir",
+        "rest_s",
+        "tempo_optional"
+      ],
+      "to": [
+        "sets",
+        "reps",
+        "load_kg",
+        "pct_1rm_optional",
+        "rpe",
+        "rir",
+        "rest_s",
+        "tempo_optional",
+        "side"
+      ],
+      "reason": "Einseitig ausgeführt (je Arm/Bein/Seite dosiert): Seitenangabe im Parametervertrag, wie bei den Mobilitätsübungen."
+    },
+    {
+      "exercise_id": "EX_KB_083_KETTLEBELL_FRONT_RACK_SQUAT",
+      "field": "allowed_parameters",
+      "from": [
+        "sets",
+        "reps",
+        "load_kg",
+        "pct_1rm_optional",
+        "rpe",
+        "rir",
+        "rest_s",
+        "tempo_optional"
+      ],
+      "to": [
+        "sets",
+        "reps",
+        "load_kg",
+        "pct_1rm_optional",
+        "rpe",
+        "rir",
+        "rest_s",
+        "tempo_optional",
+        "side"
+      ],
+      "reason": "Einseitig ausgeführt (je Arm/Bein/Seite dosiert): Seitenangabe im Parametervertrag, wie bei den Mobilitätsübungen."
+    },
+    {
+      "exercise_id": "EX_KB_084_KETTLEBELL_WINDMILL",
+      "field": "allowed_parameters",
+      "from": [
+        "sets",
+        "reps",
+        "load_kg",
+        "pct_1rm_optional",
+        "rpe",
+        "rir",
+        "rest_s",
+        "tempo_optional"
+      ],
+      "to": [
+        "sets",
+        "reps",
+        "load_kg",
+        "pct_1rm_optional",
+        "rpe",
+        "rir",
+        "rest_s",
+        "tempo_optional",
+        "side"
+      ],
+      "reason": "Einseitig ausgeführt (je Arm/Bein/Seite dosiert): Seitenangabe im Parametervertrag, wie bei den Mobilitätsübungen."
+    },
+    {
+      "exercise_id": "EX_KB_086_EINBEINIGE_RUMANISCHE_KETTLE",
+      "field": "allowed_parameters",
+      "from": [
+        "sets",
+        "reps",
+        "load_kg",
+        "pct_1rm_optional",
+        "rpe",
+        "rir",
+        "rest_s",
+        "tempo_optional"
+      ],
+      "to": [
+        "sets",
+        "reps",
+        "load_kg",
+        "pct_1rm_optional",
+        "rpe",
+        "rir",
+        "rest_s",
+        "tempo_optional",
+        "side"
+      ],
+      "reason": "Einseitig ausgeführt (je Arm/Bein/Seite dosiert): Seitenangabe im Parametervertrag, wie bei den Mobilitätsübungen."
+    },
+    {
+      "exercise_id": "EX_CORE_109_PALLOF_PRESS",
+      "field": "allowed_parameters",
+      "from": [
+        "sets",
+        "reps_or_time",
+        "rpe",
+        "rir_optional",
+        "rest_s",
+        "added_load_optional"
+      ],
+      "to": [
+        "sets",
+        "reps_or_time",
+        "rpe",
+        "rir_optional",
+        "rest_s",
+        "added_load_optional",
+        "side"
+      ],
+      "reason": "Einseitig ausgeführt (je Arm/Bein/Seite dosiert): Seitenangabe im Parametervertrag, wie bei den Mobilitätsübungen."
+    },
+    {
+      "exercise_id": "EX_CORE_112_COPENHAGEN_ADDUKTION",
+      "field": "allowed_parameters",
+      "from": [
+        "sets",
+        "reps_or_time",
+        "rpe",
+        "rir_optional",
+        "rest_s",
+        "added_load_optional"
+      ],
+      "to": [
+        "sets",
+        "reps_or_time",
+        "rpe",
+        "rir_optional",
+        "rest_s",
+        "added_load_optional",
+        "side"
+      ],
+      "reason": "Einseitig ausgeführt (je Arm/Bein/Seite dosiert): Seitenangabe im Parametervertrag, wie bei den Mobilitätsübungen."
+    },
+    {
+      "exercise_id": "EX_CORE_114_KABEL_WOODCHOP",
+      "field": "allowed_parameters",
+      "from": [
+        "sets",
+        "reps_or_time",
+        "rpe",
+        "rir_optional",
+        "rest_s",
+        "added_load_optional"
+      ],
+      "to": [
+        "sets",
+        "reps_or_time",
+        "rpe",
+        "rir_optional",
+        "rest_s",
+        "added_load_optional",
+        "side"
+      ],
+      "reason": "Einseitig ausgeführt (je Arm/Bein/Seite dosiert): Seitenangabe im Parametervertrag, wie bei den Mobilitätsübungen."
+    }
+  ]
+}

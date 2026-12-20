@@ -26,6 +26,30 @@ const out = join(root, 'src/data/library')
 const registry = JSON.parse(readFileSync(join(src, 'kydon_exercise_registry_128_v1_1.json'), 'utf8'))
 const seed = JSON.parse(readFileSync(join(src, 'kydon_program_seed_v4_1.json'), 'utf8'))
 
+/**
+ * Fachliche Korrekturen (R11.2, docs/r11/uebungskatalog-pruefung.md). Die
+ * Rohquelle bleibt, wie sie geliefert wurde; jede Korrektur steht mit Grund
+ * in `kydon_exercise_registry_korrekturen.json`. Ganze Felder tragen den
+ * erwarteten alten Wert (`from`), Textstellen den genauen Ausschnitt
+ * (`replace`, genau einmal im Feld). Passt etwas nicht mehr — etwa weil eine
+ * neue Lieferung die Stelle schon geändert hat —, bricht der Bau ab, statt
+ * still etwas anderes zu überschreiben. Kennungen ändert die Liste nie.
+ */
+const corrections = JSON.parse(readFileSync(join(src, 'kydon_exercise_registry_korrekturen.json'), 'utf8')).corrections
+for (const c of corrections) {
+  const e = registry.find((x) => x.exercise_id === c.exercise_id)
+  if (!e) throw new Error(`Korrektur: Übung ${c.exercise_id} fehlt`)
+  if (c.field === 'exercise_id' || !(c.field in e)) throw new Error(`Korrektur ${c.exercise_id}: Feld ${c.field} unzulässig`)
+  if ('replace' in c) {
+    const v = e[c.field]
+    if (typeof v !== 'string' || v.split(c.replace).length !== 2) throw new Error(`Korrektur ${c.exercise_id}.${c.field}: «${c.replace}» nicht genau einmal gefunden`)
+    e[c.field] = v.replace(c.replace, () => c.with)
+  } else {
+    if (JSON.stringify(e[c.field]) !== JSON.stringify(c.from)) throw new Error(`Korrektur ${c.exercise_id}.${c.field}: alter Wert passt nicht`)
+    e[c.field] = c.to
+  }
+}
+
 const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g
 
 /** Fließtext ohne Markdown-Links plus die Links als Quellenliste. */
@@ -137,4 +161,4 @@ writeFileSync(join(out, 'exerciseRegistry.json'), JSON.stringify(exercises))
 writeFileSync(join(out, 'programIndex.json'), JSON.stringify(index))
 for (const p of seed.plans) writeFileSync(join(out, 'plans', `${p.plan_id}.json`), JSON.stringify(p.weekly))
 
-console.log(`${exercises.length} Übungen, ${index.plans.length} Pläne, ${index.methodRules.length} Regeln, ${index.tests.length} Tests`)
+console.log(`${corrections.length} Korrekturen, ${exercises.length} Übungen, ${index.plans.length} Pläne, ${index.methodRules.length} Regeln, ${index.tests.length} Tests`)
