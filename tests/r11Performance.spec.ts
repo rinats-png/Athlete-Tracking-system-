@@ -146,12 +146,26 @@ test.describe('R11.7 Trainingslog mit 1 000 Einheiten', () => {
     await expect(more).toHaveText('Ältere Einheiten anzeigen (940)')
   })
 
+  test('lange e1RM-Verläufe zeichnen als Pfad, nicht als Knoten je Einheit', async ({ page }) => {
+    const { data } = buildPerfData({ workouts: 1000 })
+    await openWith(page, data)
+    await page.goto('/training')
+    await expect(page.getByTestId('training-list').locator('> li')).toHaveCount(30)
+    await expect(page.locator('svg[data-dense="true"]').first()).toBeVisible()
+    // Vor R11.7 rund 5 900 Knoten bei 1 000 Einheiten (12 Verläufe à vier
+    // Knoten je Einheit); mit Pfaden bleibt die Seite unabhängig vom Bestand.
+    const nodes = await page.evaluate(() => document.querySelectorAll('*').length)
+    expect(nodes).toBeLessThan(2500)
+  })
+
   test('bis 30 Einheiten gibt es keinen Knopf für ältere', async ({ page }) => {
     const { data } = buildPerfData({ workouts: 30 })
     await openWith(page, data)
     await page.goto('/training')
     await expect(page.getByTestId('training-list').locator('> li')).toHaveCount(30)
     await expect(page.getByTestId('training-list-more')).toHaveCount(0)
+    // Kurze Verläufe behalten den Tooltip je Punkt.
+    await expect(page.locator('svg[data-dense="true"]')).toHaveCount(0)
   })
 })
 
