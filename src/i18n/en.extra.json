@@ -5296,6 +5296,7 @@
       "loss": "Velocity loss in the set: −{{percent}} % (fastest vs last rep).",
       "lossBand": "Measurement error ±{{band}} percentage points.",
       "lossNoise": "The difference is within the measurement error (±{{band}} percentage points) – no velocity loss can be seen.",
+      "lossFastest": "The last rep was the fastest – no velocity loss.",
       "lossNone": "Velocity loss appears from two reps on.",
       "noCompare": "A comparison with other days comes only once the method has been checked against a measuring device.",
       "notDeterminable": "not determinable",
@@ -5427,6 +5428,7 @@
       "reps": "Reps: {{n}}",
       "loss": "Velocity loss −{{percent}} % (±{{band}})",
       "lossNoise": "Velocity loss within measurement error (±{{band}})",
+      "lossFastest": "Last rep fastest – no velocity loss",
       "velocity": "m/s, unverified: {{values}}"
     },
     "jump": {

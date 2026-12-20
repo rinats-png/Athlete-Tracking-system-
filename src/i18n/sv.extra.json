@@ -5296,6 +5296,7 @@
       "loss": "Hastighetsförlust i setet: −{{percent}} % (snabbaste mot sista repetitionen).",
       "lossBand": "Mätfel ±{{band}} procentenheter.",
       "lossNoise": "Skillnaden ligger inom mätfelet (±{{band}} procentenheter) – ingen hastighetsförlust syns.",
+      "lossFastest": "Den sista repetitionen var den snabbaste – ingen hastighetsförlust.",
       "lossNone": "Hastighetsförlusten visas från två repetitioner.",
       "noCompare": "En jämförelse med andra dagar kommer först när metoden har kontrollerats mot ett mätinstrument.",
       "notDeterminable": "kan inte bestämmas",
@@ -5427,6 +5428,7 @@
       "reps": "Repetitioner: {{n}}",
       "loss": "Hastighetsförlust −{{percent}} % (±{{band}})",
       "lossNoise": "Hastighetsförlust inom mätfelet (±{{band}})",
+      "lossFastest": "Sista repetitionen snabbast – ingen hastighetsförlust",
       "velocity": "m/s, ej kontrollerat: {{values}}"
     },
     "jump": {

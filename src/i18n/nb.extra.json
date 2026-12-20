@@ -5296,6 +5296,7 @@
       "loss": "Hastighetstap i settet: −{{percent}} % (raskeste mot siste repetisjon).",
       "lossBand": "Målefeil ±{{band}} prosentpoeng.",
       "lossNoise": "Forskjellen ligger innenfor målefeilen (±{{band}} prosentpoeng) – det sees ikke noe hastighetstap.",
+      "lossFastest": "Den siste repetisjonen var den raskeste – ikke noe hastighetstap.",
       "lossNone": "Hastighetstapet vises fra to repetisjoner.",
       "noCompare": "En sammenligning med andre dager kommer først når metoden er kontrollert mot et måleinstrument.",
       "notDeterminable": "kan ikke bestemmes",
@@ -5427,6 +5428,7 @@
       "reps": "Repetisjoner: {{n}}",
       "loss": "Hastighetstap −{{percent}} % (±{{band}})",
       "lossNoise": "Hastighetstap innenfor målefeilen (±{{band}})",
+      "lossFastest": "Siste repetisjon raskest – ikke noe hastighetstap",
       "velocity": "m/s, ikke kontrollert: {{values}}"
     },
     "jump": {

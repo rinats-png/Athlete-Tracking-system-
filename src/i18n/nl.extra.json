@@ -5296,6 +5296,7 @@
       "loss": "Snelheidsverlies in de set: −{{percent}} % (snelste tegenover laatste herhaling).",
       "lossBand": "Meetfout ±{{band}} procentpunten.",
       "lossNoise": "Het verschil valt binnen de meetfout (±{{band}} procentpunten) – er is geen snelheidsverlies te zien.",
+      "lossFastest": "De laatste herhaling was de snelste – geen snelheidsverlies.",
       "lossNone": "Het snelheidsverlies verschijnt vanaf twee herhalingen.",
       "noCompare": "Een vergelijking met andere dagen komt pas als de methode met een meetapparaat is gecontroleerd.",
       "notDeterminable": "niet te bepalen",
@@ -5427,6 +5428,7 @@
       "reps": "Herhalingen: {{n}}",
       "loss": "Snelheidsverlies −{{percent}} % (±{{band}})",
       "lossNoise": "Snelheidsverlies binnen de meetfout (±{{band}})",
+      "lossFastest": "Laatste herhaling het snelst – geen snelheidsverlies",
       "velocity": "m/s, niet gecontroleerd: {{values}}"
     },
     "jump": {

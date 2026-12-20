@@ -5296,6 +5296,7 @@
       "loss": "Perte de vitesse dans la série : −{{percent}} % (plus rapide contre dernière répétition).",
       "lossBand": "Erreur de mesure ±{{band}} points de pourcentage.",
       "lossNoise": "La différence reste dans l'erreur de mesure (±{{band}} points de pourcentage) – aucune perte de vitesse visible.",
+      "lossFastest": "La dernière répétition était la plus rapide – aucune perte de vitesse.",
       "lossNone": "La perte de vitesse apparaît à partir de deux répétitions.",
       "noCompare": "Une comparaison avec d'autres jours ne viendra qu'une fois la méthode vérifiée avec un appareil de mesure.",
       "notDeterminable": "non déterminable",
@@ -5427,6 +5428,7 @@
       "reps": "Répétitions : {{n}}",
       "loss": "Perte de vitesse −{{percent}} % (±{{band}})",
       "lossNoise": "Perte de vitesse dans l'erreur de mesure (±{{band}})",
+      "lossFastest": "Dernière répétition la plus rapide – aucune perte de vitesse",
       "velocity": "m/s, non vérifié : {{values}}"
     },
     "jump": {

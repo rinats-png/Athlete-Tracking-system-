@@ -15,7 +15,7 @@ import { contextNotes, feelByBand, gutProfile, planFuel, sweatProfile, tournamen
 import { pick } from '@/i18n/pick'
 import { bandPosition, dailyFuelNeed, recentFueling, weeklyWeightRate, type IntraBand } from '@/domain/fueling'
 import type { Macros } from '@/domain/nutrition'
-import { formatDate, formatNumber } from '@/lib/format'
+import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 function shift(day: string, delta: number): string {
@@ -150,7 +150,7 @@ function WeightBandPanel({ day }: { day: string }) {
   const band = nutrition.weightRateBand ?? null
   const thisWeek = weeklyWeightRate(diary, day)
   const lastWeek = weeklyWeightRate(diary, shift(day, -7))
-  const pct = (v: number | null) => (v == null ? '—' : `${v > 0 ? '+' : ''}${formatNumber(v, locale, 1)} %`)
+  const pct = (v: number | null) => (v == null ? '—' : `${formatSigned(v, locale, 1)} %`)
 
   return (
     <Panel className="mb-4" data-testid="weight-band">

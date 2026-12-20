@@ -19,6 +19,8 @@
  * keine Personendaten (§50). Wer sie verschickt, weiss selbst, um wen es
  * geht.
  */
+import type { AppLocale } from '@/i18n/locales'
+import { formatSigned } from '@/lib/format'
 
 export interface CardAxis {
   label: string
@@ -47,6 +49,8 @@ export interface CardContent {
   caveat: string
   /** Beschriftungen der beiden Spalten unter den Veränderungen. */
   labels: { proven: string; withinNoise: string; profile: string; changes: string }
+  /** Sprache der Zahlen (Vorzeichen, Dezimalzeichen); ohne Angabe Deutsch. */
+  locale?: AppLocale
 }
 
 export const CARD_WIDTH = 1080
@@ -167,7 +171,7 @@ export function drawPerformanceCard(canvas: HTMLCanvasElement, content: CardCont
     ctx.fillStyle = row.proven ? INK : MUTED
     ctx.font = `600 24px ${MONO}`
     ctx.textAlign = 'right'
-    ctx.fillText(`${row.percent > 0 ? '+' : ''}${row.percent.toFixed(1)} %`, w - m, y)
+    ctx.fillText(`${formatSigned(row.percent, content.locale ?? 'de', 1)} %`, w - m, y)
     ctx.textAlign = 'left'
     y += 52
   }

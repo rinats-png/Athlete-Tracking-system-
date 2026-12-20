@@ -5296,6 +5296,7 @@
       "loss": "Tempoverlust im Satz: −{{percent}} % (schnellste gegen letzte Wiederholung).",
       "lossBand": "Messfehler ±{{band}} Prozentpunkte.",
       "lossNoise": "Der Unterschied liegt im Messfehler (±{{band}} Prozentpunkte) – ein Tempoverlust ist nicht erkennbar.",
+      "lossFastest": "Die letzte Wiederholung war die schnellste – kein Tempoverlust.",
       "lossNone": "Der Tempoverlust erscheint ab zwei Wiederholungen.",
       "noCompare": "Ein Vergleich mit anderen Tagen kommt erst, wenn das Verfahren gegen ein Messgerät geprüft ist.",
       "notDeterminable": "nicht bestimmbar",
@@ -5427,6 +5428,7 @@
       "reps": "Wiederholungen: {{n}}",
       "loss": "Tempoverlust −{{percent}} % (±{{band}})",
       "lossNoise": "Tempoverlust im Messfehler (±{{band}})",
+      "lossFastest": "Letzte Wiederholung am schnellsten – kein Tempoverlust",
       "velocity": "m/s, ungeprüft: {{values}}"
     },
     "jump": {

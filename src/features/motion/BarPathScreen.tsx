@@ -12,6 +12,7 @@ import { useLibrary } from '@/features/library/useLibrary'
 import { planMode } from '@/domain/planMode'
 import {
   BAR_PATH_ANALYSIS_VERSION,
+  barLossLine,
   barPathEntry,
   barPathRelease,
   compareLoads,
@@ -376,15 +377,19 @@ function Result({
       })
     : []
   const loss = result.velocityLoss
-  const lossText = loss
-    ? loss.withinNoise
-      ? t('barPath.result.lossNoise', { band: num(loss.bandPct, 0) })
-      : `${t('barPath.result.loss', { percent: num(loss.percent, 0) })} ${t('barPath.result.lossBand', { band: num(loss.bandPct, 0) })}`
-    : result.velocityLossOmit === 'lastUnmeasured'
-      ? t('barPath.result.lossLastUnmeasured')
-      : result.velocityLossOmit === 'fewReps'
-        ? t('barPath.result.lossFewReps')
-        : t('barPath.result.lossNone')
+  const ll = barLossLine(loss, result.velocityLossOmit)
+  const lossText =
+    ll.key === 'fastest'
+      ? t('barPath.result.lossFastest')
+      : ll.key === 'noise'
+        ? t('barPath.result.lossNoise', { band: num(ll.band, 0) })
+        : ll.key === 'loss'
+          ? `${t('barPath.result.loss', { percent: num(ll.percent, 0) })} ${t('barPath.result.lossBand', { band: num(ll.band, 0) })}`
+          : ll.key === 'lastUnmeasured'
+            ? t('barPath.result.lossLastUnmeasured')
+            : ll.key === 'fewReps'
+              ? t('barPath.result.lossFewReps')
+              : t('barPath.result.lossNone')
   const anyApprox = result.reps.some((r) => r.vsFastest?.withinNoise)
   const kg = Number(loadKg.replace(',', '.'))
   const loadSet = loadSetFrom(result, kg)
