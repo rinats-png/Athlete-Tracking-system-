@@ -1933,6 +1933,7 @@
       "title": "Kampfsport-Runden",
       "empty": "Noch keine Runden erfasst. Drei bis fünf Runden in Wettkampflänge, jede einzeln gezählt — daraus entsteht der Rundenabfall.",
       "decay": "Letzte gegen erste Runde: −{{pct}} % · {{date}}",
+      "decayUp": "Letzte gegen erste Runde: +{{pct}} % · {{date}}",
       "aria": "Aktionen je Runde als Balken"
     }
   },
@@ -4702,6 +4703,7 @@
       "tempo": "Tempo je Wiederholung · relativ",
       "estimate": "Schätzung",
       "loss": "Tempoverlust im Satz bisher −{{percent}} % (Messfehler ±{{band}} Prozentpunkte). Ein Vergleich mit anderen Tagen kommt erst, wenn dein Messfehler bekannt ist.",
+      "gain": "Tempo im Satz bisher +{{percent}} % gegenüber dem Satzbeginn (Messfehler ±{{band}} Prozentpunkte) – kein Tempoverlust erkennbar.",
       "lossNone": "Das Tempo erscheint ab der zweiten Wiederholung.",
       "lossNoise": "Der Unterschied liegt bisher im Messfehler (±{{band}} Prozentpunkte) – ein Tempoverlust ist nicht erkennbar.",
       "lossUnknown": "Tempoverlust nicht bestimmbar: zu wenige sicher erkannte Bilder.",
@@ -5884,7 +5886,8 @@
       "lowVisibility": "Erkennung unsicher",
       "fewFrames": "zu wenige Bilder",
       "sequence": "Ablauf unvollständig",
-      "landing": "Landung nach dem Sprung"
+      "landing": "Landung nach dem Sprung",
+      "oblique": "Kamera steht schräg – genau seitlich bzw. von vorn aufstellen"
     },
     "req": {
       "trunkUpright": "Oberkörper aufrecht",
@@ -5912,7 +5915,11 @@
       "legsStraight": "Beine gestreckt",
       "kneesBent": "Knie gebeugt",
       "seated": "Sitzposition",
-      "shouldersElevated": "Schultern erhöht"
+      "shouldersElevated": "Schultern erhöht",
+      "hipFollowsKnee": "Hüfte sinkt mit dem Knie",
+      "otherHandLow": "andere Hand bleibt unten",
+      "handsBelowHead": "Hände unter Kopfhöhe",
+      "upperArmInPlane": "Oberarm nicht zur Kamera"
     }
   },
   "motionTrend": {

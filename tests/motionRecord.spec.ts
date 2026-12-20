@@ -24,6 +24,7 @@ import {
   POSE_MODEL_IDS,
   poseModelId,
   toPastSets,
+  comparableView,
   MOTION_DETAILED_SETS,
   MOTION_FEATURE_MAX,
   MOTION_REP_DETAIL_MAX,
@@ -442,6 +443,30 @@ test.describe('Bewegungsdaten: langfristig, nur gegen den Messfehler', () => {
     expect(none).toMatchObject({ direction: 'unknown_error', changePct: null })
   })
 
+  test('Verlauf und Überblick vergleichen nur gleiche Ansicht (R12.18, wie der Feedback-Verlauf)', () => {
+    // Sechs Sätze seitlich, dann einer schräg mit kleinerem Bildwinkel: der Unterschied kommt aus der Ansicht,
+    // nicht aus der Bewegung. Vorher lagen beide in einer Reihe und der schräge Satz hieß «niedriger».
+    const side = series([120, 121, 119, 120.5, 119.5, 120.8])
+    const oblMotion = summaryWith('obl', `${day(30)}T10:00:00.000Z`, repsWith(100).map((r) => ({ ...r, assessment: { ...r.assessment!, quality: { ...r.assessment!.quality, view: 'oblique' as const } } })))
+    expect(oblMotion.qual?.view).toBe('oblique')
+    const w = [...side, mkWorkout('obl-w', day(30), [{ weightKg: 100, motion: oblMotion }])]
+    const points = motionHistory(w)
+    const sideKey = comparableKey(side[0].exercises[0].sets[0].motion!)
+    const oblKey = comparableKey(oblMotion)
+    expect(oblKey).not.toBe(sideKey)
+    expect(motionTrend(points, sideKey, 'rom')).toMatchObject({ n: 6, direction: 'within_noise' })
+    expect(motionTrend(points, oblKey, 'rom')).toMatchObject({ n: 1, direction: 'unknown_error', changePct: null })
+    // Überblick: jüngster Satz ist schräg — seine Reihe hat einen Satz, kein Urteil.
+    const rows = motionOverview(w)
+    expect(rows).toHaveLength(1)
+    expect(rows[0].n).toBe(1)
+    expect(rows[0].rom.direction).toBe('unknown_error')
+    // Unbekannte Ansicht («unklar») ist eine eigene Reihe, nicht «seitlich».
+    const unclear = summaryWith('u', `${day(33)}T10:00:00.000Z`, repsWith(120).map((r) => ({ ...r, assessment: { ...r.assessment!, quality: { ...r.assessment!.quality, view: 'unclear' as const } } })))
+    expect(comparableKey(unclear)).not.toBe(sideKey)
+    expect(comparableKey(unclear).endsWith('|-')).toBe(true)
+  })
+
   test('Überblick je Regel: Umfang, Dauer, Schwankung, jüngste Fassung', () => {
     const w = series([120, 121, 119, 120.5])
     const rows = motionOverview(w)
@@ -513,6 +538,28 @@ test.describe('Bewegungsdaten: frühere Sätze für das Feedback (R12.8)', () =>
     expect(cmp.sets).toBe(4)
     for (const line of cmp.lines) expect(['higher', 'lower', 'within_noise']).toContain(line.verdict)
     expect(cmp.lines.find((l) => l.metric === 'rom')!.verdict).toBe('within_noise')
+  })
+  test('schräge Aufstellung (R12.2b): Ansicht wird gespeichert, verglichen wird nur mit gleicher Ansicht', () => {
+    const at = (k: number) => `2026-11-${String(10 + k).padStart(2, '0')}T10:00:00.000Z`
+    const schraeg = repsWith(120, 4).map((r) => ({ ...r, assessment: { ...r.assessment!, quality: { ...r.assessment!.quality, view: 'oblique' as const } } }))
+    const obl = summaryWith('obl', at(1), schraeg)
+    expect(obl.qual?.view).toBe('oblique')
+    expect(obl.reps.every((r) => r.q?.view === 'oblique')).toBe(true)
+    // Schema 49 nimmt «schräg» an: nichts abgewiesen, Ansicht bleibt erhalten.
+    const parsed = parseWorkouts([mkWorkout('w-obl', '2026-11-11', [{ motion: obl }])])
+    expect(parsed.report.rejected).toEqual([])
+    expect(parsed.data!.athletes[0].workouts[0].exercises[0].sets[0].motion?.qual?.view).toBe('oblique')
+    // Für den Vergleich: schräg bleibt schräg, «unklar» ergibt keine Ansicht.
+    expect(toPastSets([obl], 'back_squat')[0].view).toBe('oblique')
+    expect(comparableView('oblique')).toBe('oblique')
+    expect(comparableView('unclear')).toBeUndefined()
+    expect(comparableView(null)).toBeUndefined()
+    // Ein seitlicher Satz wird nicht mit einem schrägen verglichen (andere Winkel im Bild).
+    const seitlich = summaryWith('side', at(2), repsWith(120, 4))
+    const past = toPastSets([obl, seitlich], 'back_squat')
+    const cur = repsWith(120, 4)
+    expect(compareWithHistory({ ruleId: 'back_squat', unit: 'deg', view: 'side', date: at(5), reps: cur }, past).sets).toBe(1)
+    expect(compareWithHistory({ ruleId: 'back_squat', unit: 'deg', view: 'oblique', date: at(5), reps: cur }, past).sets).toBe(1)
   })
 })
 

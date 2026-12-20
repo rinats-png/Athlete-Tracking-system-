@@ -5,7 +5,7 @@
  */
 import type { TFunction } from 'i18next'
 import type { AppLocale } from '@/i18n/locales'
-import type { PlannedHint } from '@/domain/feedback'
+import type { LossLine, PlannedHint } from '@/domain/feedback'
 import { formatDate, formatNumber } from '@/lib/format'
 
 type HintLike = Pick<PlannedHint, 'id' | 'textKey' | 'uncertain' | 'kind' | 'params'>
@@ -15,6 +15,14 @@ export const unitSymbol = (unit: 'deg' | 'percent'): string => (unit === 'deg' ?
 /** Zahl mit Vorzeichen (−/+) im Format der Sprache. */
 export function signed(v: number, locale: AppLocale, digits = 0): string {
   return new Intl.NumberFormat(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits, signDisplay: 'exceptZero' }).format(v)
+}
+
+/** Text der Tempoverlust-Zeile (`lossLine`): im Zähler und in der Zusammenfassung. */
+export function lossLineText(line: LossLine, t: TFunction, locale: AppLocale): string {
+  const n = (v: number) => formatNumber(v, locale, 0)
+  if (line.key === 'lossNone' || line.key === 'lossUnknown') return t(`workout.camera.${line.key}`)
+  if (line.key === 'lossNoise') return t('workout.camera.lossNoise', { band: n(line.band) })
+  return t(`workout.camera.${line.key}`, { percent: n(line.percent), band: n(line.band) })
 }
 
 export function hintText(t: TFunction, h: HintLike, locale: AppLocale): string {

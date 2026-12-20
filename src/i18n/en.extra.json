@@ -1933,6 +1933,7 @@
       "title": "Combat sports rounds",
       "empty": "No rounds recorded yet. Three to five rounds at competition length, each counted individually — round decay is derived from them.",
       "decay": "Last against first round: −{{pct}} % · {{date}}",
+      "decayUp": "Last against first round: +{{pct}} % · {{date}}",
       "aria": "Actions per round as bars"
     }
   },
@@ -4702,6 +4703,7 @@
       "tempo": "Tempo per rep · relative",
       "estimate": "Estimate",
       "loss": "Tempo loss in this set so far −{{percent}} % (measurement error ±{{band}} percentage points). A comparison with other days only comes once your measurement error is known.",
+      "gain": "Tempo in this set so far +{{percent}} % compared with the start of the set (measurement error ±{{band}} percentage points) – no tempo loss can be seen.",
       "lossNone": "Tempo appears from the second rep.",
       "lossNoise": "So far the difference is within the measurement error (±{{band}} percentage points) – no tempo loss can be seen.",
       "lossUnknown": "Tempo loss cannot be determined: too few reliably detected frames.",
@@ -5884,7 +5886,8 @@
       "lowVisibility": "detection uncertain",
       "fewFrames": "too few frames",
       "sequence": "sequence incomplete",
-      "landing": "landing after the jump"
+      "landing": "landing after the jump",
+      "oblique": "camera at an angle – place it exactly side-on or facing you"
     },
     "req": {
       "trunkUpright": "upper body upright",
@@ -5912,7 +5915,11 @@
       "legsStraight": "legs straight",
       "kneesBent": "knees bent",
       "seated": "seated position",
-      "shouldersElevated": "shoulders raised"
+      "shouldersElevated": "shoulders raised",
+      "hipFollowsKnee": "hips lower with the knees",
+      "otherHandLow": "other hand stays down",
+      "handsBelowHead": "hands below head height",
+      "upperArmInPlane": "upper arm not towards the camera"
     }
   },
   "motionTrend": {

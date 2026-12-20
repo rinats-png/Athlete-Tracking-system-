@@ -26,18 +26,18 @@ Im Nutzerablauf geprüft (≥ 5): **141 von 190** (R11: 116). Echtgeräte-Abnahm
 | P06 | Körperzusammensetzung (Fettmasse, fettfreie Masse, BMI) ohne Schätzung | `r12-ablauf-profil.spec.ts › Gewicht und Körperfett im Profil eintragen → Fettmasse, fettfreie Masse, BMI; ohne Körperfett keine Schätzung; nach Neuladen unverändert` |
 | P10 | Rollenwechsel Einzelmodus/Trainer im Profil | `r12-ablauf-profil.spec.ts › Wechsel im Profil: Athletenverwaltung erscheint, Messwerte bleiben, Rolle überlebt Neuladen, Rückwechsel behält den Bestand` |
 | M24 | Ausrüstungsfilter im Katalog | `r12-ablauf-messen-auswerten.spec.ts › Ausrüstung wählen verengt den Katalog, die Auswahl überlebt das Neuladen, Zurücksetzen füllt ihn wieder` |
-| E03 | Veränderung gegen den eigenen Messfehler (besser/schlechter/im Rauschen) | `r12-ablauf-messen-auswerten.spec.ts › ungültige Eingabe: ein Wert ausserhalb des Bereichs wird nicht gespeichert` |
+| E03 | Veränderung gegen den eigenen Messfehler (besser/schlechter/im Rauschen) | `r12-ablauf-messen-auswerten.spec.ts › eine Messreihe aufbauen: zuerst «Messfehler unbekannt», dann Veränderung im Rauschen, dann eine belegte Veränderung — im Ergebnis, im Verlauf und in der Analyse` |
 | E11 | Datenlage und Abdeckung (Data Confidence, Kerntest-Abdeckung) | `r12-ablauf-messen-auswerten.spec.ts › Leistung: ohne Messung «unzureichend», mit gemessenen Tests wächst die Abdeckung, aber ohne drei belegte Achsen gibt es keine Zahl` |
 | E13 | Ermüdungsresistenz aus Tests (frisch gegen ermüdet) | `r12-ablauf-belastung.spec.ts › Belastung ohne Test erklärt, welche Tests die Zahl liefern; mit einer Messreihe steht der Erhalt in Prozent und das Urteil gegen die eigene Streuung da` |
 | E16 | Rang im Kader und Gruppenvergleich am Ergebnis (Trainer) | `r12-ablauf-trainer.spec.ts › drei Athleten anlegen und messen → Rang im Kader am Ergebnis, Trainer-Heute mit Teamstatus und Entwürfen, Athletenvergleich, Neuzugänge` |
 | V02 | Verlauf je Test mit Zeiträumen und Entwicklung | `r12-ablauf-messen-auswerten.spec.ts › eine Messreihe aufbauen: zuerst «Messfehler unbekannt», dann Veränderung im Rauschen, dann eine belegte Veränderung — im Ergebnis, im Verlauf und in der Analyse` |
 | V06 | Analyse: Stärken, Potenzial, Markierungen, Terminvergleich | `r12-ablauf-messen-auswerten.spec.ts › eine Messreihe aufbauen: zuerst «Messfehler unbekannt», dann Veränderung im Rauschen, dann eine belegte Veränderung — im Ergebnis, im Verlauf und in der Analyse` |
-| V11 | Vollständiger Export (JSON) und Import des Bestands | `r12-ablauf-profil.spec.ts › «Alle Daten löschen» fragt nach, Abbruch lässt alles stehen, Bestätigen räumt den Bestand` |
-| V12 | Sicherungserinnerung | `r12-ablauf-profil.spec.ts › ohne Messungen gibt es nichts zu sichern: keine Erinnerung` |
+| V11 | Vollständiger Export (JSON) und Import des Bestands | `r12-ablauf-profil.spec.ts › exportieren → später weitergemessen → Export einlesen stellt den früheren Stand her; ungültige Dateien werden abgewiesen und lassen den Bestand unberührt` |
+| V12 | Sicherungserinnerung | `r12-ablauf-profil.spec.ts › ab zehn ungesicherten Messungen erinnert das Profil; der Export nimmt die Erinnerung weg; neue Messungen davor lassen sie nicht sofort zurückkehren` |
 | V13 | Übergabedatei eines Athleten (ausgeben, aufnehmen) | `r12-ablauf-profil.spec.ts › Athlet ausgeben, auf einem zweiten Gerät aufnehmen: Name und Messwerte kommen an, vorhandene Athleten bleiben; Fremddatei wird abgewiesen` |
 | T17 | Übungsdetail (Varianten, Ersatz im gleichen Bewegungsmuster, Belastungshinweise) | `r12-ablauf-training.spec.ts › T17: Übung suchen, Detail öffnen, Ersatzübung wählen, zurück` |
 | W07 | Workout-Zusammenfassung mit Vergleich zum letzten Mal | `r12-ablauf-training.spec.ts › W07: zweite freie Einheit vergleicht mit der ersten, Speicherung bleibt nach Neuladen` |
-| D06 | Belastung 7/28/90 Tage, zwölf Wochen, Monotonie | `r12-ablauf-belastung.spec.ts › ungültige Eingabe im Tagebuch (Regression): Schlaf über 24 h und Gewicht über 400 kg werden markiert und nicht gespeichert; ein gültiger Wert danach schon` |
+| D06 | Belastung 7/28/90 Tage, zwölf Wochen, Monotonie | `r12-ablauf-belastung.spec.ts › zehn Tage eintragen: Tageskontext bekommt eine Bandbreite und meldet einen abweichenden Tag; die Belastung rechnet Summen, Monotonie und Strain aus den Einheiten; alles überlebt das Neuladen` |
 | D08 | Tageskontext gegen die eigene 28-Tage-Bandbreite | `r12-ablauf-belastung.spec.ts › zehn Tage eintragen: Tageskontext bekommt eine Bandbreite und meldet einen abweichenden Tag; die Belastung rechnet Summen, Monotonie und Strain aus den Einheiten; alles überlebt das Neuladen` |
 | C01 | Trainer-Heute: Teamstatus, Priorität, Copilot-Entwürfe | `r12-ablauf-trainer.spec.ts › drei Athleten anlegen und messen → Rang im Kader am Ergebnis, Trainer-Heute mit Teamstatus und Entwürfen, Athletenvergleich, Neuzugänge` |
 | C05 | Athletenvergleich | `r12-ablauf-trainer.spec.ts › drei Athleten anlegen und messen → Rang im Kader am Ergebnis, Trainer-Heute mit Teamstatus und Entwürfen, Athletenvergleich, Neuzugänge` |
@@ -57,7 +57,7 @@ Im Nutzerablauf geprüft (≥ 5): **141 von 190** (R11: 116). Echtgeräte-Abnahm
 
 ## Von R12.12 übernommen
 
-- **M25** Sprunghöhe per Kamera 0 → 4: gebaut (`src/domain/jump.ts`, `/plan/sprung`), Einstieg im Plan über die Oberfläche geprüft (`jumpScreen.spec.ts`), Rechenweg in `jump.spec.ts`. Bewusst nicht 5: nur synthetisch geprüft (Stufe 3), nur in der Vorschau sichtbar, kein Vergleich gegen Kraftplatte oder Sprungmatte. Siehe [`sprungdiagnostik.md`](sprungdiagnostik.md).
+- **M25** Sprunghöhe per Kamera 0 → 4 (R12.12b: Speichern auf Tipp, Liste mit Löschen, Zustand unverändert 4): gebaut (`src/domain/jump.ts`, `/plan/sprung`), Einstieg im Plan über die Oberfläche geprüft (`jumpScreen.spec.ts`), Rechenweg in `jump.spec.ts`. Bewusst nicht 5: nur synthetisch geprüft (Stufe 3), nur in der Vorschau sichtbar, kein Vergleich gegen Kraftplatte oder Sprungmatte. Siehe [`sprungdiagnostik.md`](sprungdiagnostik.md).
 
 ## Von R12.5/R12.17 nachgeführt
 
@@ -69,6 +69,15 @@ Im Nutzerablauf geprüft (≥ 5): **141 von 190** (R11: 116). Echtgeräte-Abnahm
 
   Bewusst nicht 5: Die künstliche Kamera zeigt keine Person, und auf dem Telefon ist noch nicht gemessen. Siehe
   [`echtgeraete-pruefmodus.md`](echtgeraete-pruefmodus.md).
+
+## Von R12.18 nachgeführt (unabhängige Prüfung)
+
+- **W12** bleibt 4. Beschreibung berichtigt: 24 Übungsregeln (vorher «20»). Neue Lücken: schräge Aufstellung ohne
+  Tiefe ([`validierung.md`](validierung.md) §8.8), Skelettmodul R12.4 nicht in der Kamerakette. Der Prüfmodus
+  zählte bis R12.18 mit der geschätzten Tiefe, die App ohne; seither zählen beide gleich.
+- Spalte «Prüffall» oben: Bei E03, V11, V12 und D06 stand ein Nebenfall (z. B. «Alle Daten löschen» bei V11). Jetzt
+  steht der Ablauf, der die Funktion trägt; die vollständige Liste steht unverändert in `funktionsmatrix.json`.
+  Zustände unverändert.
 
 ## Mit Prüffall, aber bei 4 geblieben
 

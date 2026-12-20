@@ -1933,6 +1933,7 @@
       "title": "Asaltos de deportes de combate",
       "empty": "Aún no hay asaltos registrados. De tres a cinco asaltos con la duración de competición, cada uno contado por separado — de ahí sale la caída por asaltos.",
       "decay": "Último frente al primer asalto: −{{pct}} % · {{date}}",
+      "decayUp": "Último frente al primer asalto: +{{pct}} % · {{date}}",
       "aria": "Acciones por asalto en barras"
     }
   },
@@ -4702,6 +4703,7 @@
       "tempo": "Velocidad por repetición · relativa",
       "estimate": "Estimación",
       "loss": "Pérdida de velocidad en la serie hasta ahora −{{percent}} % (error de medición ±{{band}} puntos porcentuales). La comparación con otros días llega cuando se conozca tu error de medición.",
+      "gain": "Velocidad en la serie hasta ahora +{{percent}} % respecto al inicio de la serie (error de medición ±{{band}} puntos porcentuales): no se aprecia pérdida de velocidad.",
       "lossNone": "La velocidad aparece a partir de la segunda repetición.",
       "lossNoise": "Hasta ahora la diferencia está dentro del error de medición (±{{band}} puntos porcentuales): no se aprecia pérdida de velocidad.",
       "lossUnknown": "No se puede determinar la pérdida de velocidad: muy pocos fotogramas reconocidos con seguridad.",
@@ -5884,7 +5886,8 @@
       "lowVisibility": "detección insegura",
       "fewFrames": "demasiado pocas imágenes",
       "sequence": "secuencia incompleta",
-      "landing": "aterrizaje tras el salto"
+      "landing": "aterrizaje tras el salto",
+      "oblique": "cámara en diagonal – colócala exactamente de lado o de frente"
     },
     "req": {
       "trunkUpright": "tronco erguido",
@@ -5912,7 +5915,11 @@
       "legsStraight": "piernas estiradas",
       "kneesBent": "rodillas flexionadas",
       "seated": "posición sentada",
-      "shouldersElevated": "hombros elevados"
+      "shouldersElevated": "hombros elevados",
+      "hipFollowsKnee": "la cadera baja con las rodillas",
+      "otherHandLow": "la otra mano se queda abajo",
+      "handsBelowHead": "manos por debajo de la cabeza",
+      "upperArmInPlane": "brazo no orientado hacia la cámara"
     }
   },
   "motionTrend": {

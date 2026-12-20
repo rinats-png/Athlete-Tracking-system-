@@ -2,8 +2,11 @@ import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { CAMERA_EXERCISES, type CameraExercise } from '../src/data/cameraExercises'
 import { cameraRuleFor, counterSummary, finishCounter, startCounter, stepCounter, type CounterState, type Landmark } from '../src/domain/repCounter'
-import { assessCycle, cameraSuitability, MOTION_MODELS, motionModelFor, NOT_COUNTED, openCycle, addSample, type FrameSample } from '../src/domain/motionModels'
+import { assessCycle, cameraSuitability, frameView, MOTION_MODELS, motionModelFor, NOT_COUNTED, openCycle, addSample, resolveAfter, type FrameSample } from '../src/domain/motionModels'
+import { boundAngle, SIDE_SWITCH_S, stepReps } from '../src/domain/repCounter'
 import { BODIES, filmed, MOVES, rng, takeFrames, type Camera, type Take } from './motionModelsSynth'
+import { aufnahme, type Perspektive } from './motion/aufnahme'
+import { KOERPERBAUTEN } from './motion/koerper'
 
 /**
  * Übungsspezifische Bewegungsmodelle (R12.2, docs/r12/bewegungsmodelle.md):
@@ -435,12 +438,314 @@ test.describe('Bewegungsmodelle: Eignung aller Übungen der Bibliothek', () => {
   })
 
   test('jedes Merkmal und jeder Grund hat einen Text in allen acht Sprachen', () => {
-    const ids = new Set<string>(['sequence', 'landing', 'view', 'occluded', 'lowVisibility', 'fewFrames'])
+    const ids = new Set<string>(['sequence', 'landing', 'view', 'oblique', 'occluded', 'lowVisibility', 'fewFrames'])
     for (const m of Object.values(MOTION_MODELS)) for (const r of m.requires) ids.add(r.id)
     for (const lang of ['de', 'en', 'fr', 'es', 'nl', 'da', 'nb', 'sv']) {
       const t = JSON.parse(readFileSync(`src/i18n/${lang}.extra.json`, 'utf-8')).motionModel
       expect(t, lang).toBeDefined()
       for (const id of ids) expect(typeof (t.reason[id] ?? t.req[id]), `${lang} ${id}`).toBe('string')
     }
+  })
+})
+
+// --- 8. R12.2b: Befunde der Negativprüfung R12.3 (docs/r12/validierung.md §8.2) -------------------
+
+/**
+ * Eine Aufnahme des UNABHÄNGIGEN Generators R12.3 (`tests/motion`) unter einer
+ * Regel zählen: fünf Körperbauten, Keime wie in den Negativfällen.
+ */
+function independent(uebung: string, r: CameraExercise, perspektive: Perspektive) {
+  return KOERPERBAUTEN.map((k, i) => {
+    const a = aufnahme({ uebung, perspektive, koerper: k.id, seed: 300 + i })
+    let st = startCounter(r)
+    for (const b of a.bilder) st = stepCounter(st, b.t, b.punkte as Landmark[] | null, a.seitenverhaeltnis)
+    st = finishCounter(st)
+    return { koerper: k.id, wahr: a.wahrheit.wiederholungen.length, gezaehlt: st.reps.reps.length, gruende: reasons(st) }
+  })
+}
+
+test.describe('R12.2b: Ausfallschritt — die Hüfte sinkt mit dem Knie', () => {
+  /** Ein Zyklus unter der Ausfallschritt-Regel: Knie 175° → 80°, Hüfte sinkt um `drop` Rumpflängen. */
+  function lungeCycle(drop: number) {
+    const model = motionModelFor('lunge')!
+    const f = (t: number, u: number): FrameSample => ({ t, signals: { values: { knee: 175 - 95 * u, hip: 175 - 90 * u, kneeHipRatio: 1, hipLevel: -0.5 - 0.2 * drop * u, lowFootLevel: -0.9 }, torso: 0.2, view: 'side' }, visibility: 0.9 })
+    let a = openCycle(model, f(0, 0))
+    for (let i = 1; i <= 10; i++) {
+      const u = Math.sin((Math.PI * i) / 10)
+      a = addSample(a, model, f(i / 10, u), 175 - 95 * u)
+    }
+    return assessCycle(model, a, 'side')
+  }
+
+  test('Fuß auf den Kasten heben (Knie beugt, Hüfte bleibt) zählt nicht, Ausfallschritt zählt', () => {
+    // Befund R12.3 §8.2 Nr. 9: Hüfte sinkt beim Fußheben 0,06–0,08 Rumpflängen und erfüllte «Hüfte senkt sich» (0,05).
+    expect(lungeCycle(0.07)).toMatchObject({ verdict: 'rejected', reason: 'hipFollowsKnee' })
+    expect(lungeCycle(0.5).verdict).toBe('counted')
+  })
+
+  test('Step-up unter Ausfallschritt (Generator R12.3, seitlich): keine Zählung', () => {
+    const r = independent('step_up', rule('lunge'), 'seitlich')
+    expect(r.reduce((n, x) => n + x.gezaehlt, 0), JSON.stringify(r)).toBe(0)
+  })
+})
+
+test.describe('R12.2b: Kettlebell Swing — Merkmal nach der Zählung', () => {
+  test('aus dem Hang (Dead-Stop, erste Wiederholung): jede Wiederholung zählt (Generator R12.3)', () => {
+    // Befund R12.3 §8.2 Nr. 1: bis R12.2 0 von 48 — das Modell verlangte die Glocke vorn schon in der Ausgangsstellung.
+    for (const x of independent('kettlebell_swing', rule('kettlebell_swing'), 'seitlich')) expect(x.gezaehlt, JSON.stringify(x)).toBe(x.wahr)
+  })
+
+  test('fortlaufend (Glocke beginnt vorn): zählt weiter', () => {
+    for (const body of Object.keys(BODIES) as (keyof typeof BODIES)[]) expect(perform('kettlebell_swing', rule('kettlebell_swing'), { body }).reps.reps, body).toHaveLength(3)
+  })
+
+  test('Rumänisches Kreuzheben unter Kettlebell Swing zählt nicht (Hände kommen nicht nach vorn)', () => {
+    const st = perform('rdl', rule('kettlebell_swing'))
+    expect(st.reps.reps).toHaveLength(0)
+    expect(reasons(st)).toEqual(['handsForward', 'handsForward', 'handsForward'])
+    for (const x of independent('rumaenisches_kreuzheben', rule('kettlebell_swing'), 'seitlich')) expect(x.gezaehlt, JSON.stringify(x)).toBe(0)
+  })
+
+  test('Entscheidung nach der Zählung: erfüllt zählt sofort, sonst erst am Ende des Fensters', () => {
+    const model = motionModelFor('kettlebell_swing')!
+    const a = { verdict: 'counted' as const, reason: null, requirements: model.requires.map((r) => ({ id: r.id, signal: r.signal, take: r.take, op: r.op, bound: r.value, value: r.take === 'afterMax' ? null : 0.3, met: r.take === 'afterMax' ? null : true })), sequence: null, quality: { frames: 20, visibility: 0.9, view: 'side' as const, viewShare: 1 }, fulfilment: 1 }
+    expect(resolveAfter(model, a, { wristHeight: -1.1 }, false)).toBeNull()
+    expect(resolveAfter(model, a, { wristHeight: -0.4 }, false)).toMatchObject({ verdict: 'counted', reason: null })
+    expect(resolveAfter(model, a, { wristHeight: -1.1 }, true)).toMatchObject({ verdict: 'rejected', reason: 'handsForward' })
+    expect(resolveAfter(model, a, {}, true)).toMatchObject({ verdict: 'unassessable', reason: 'occluded' })
+    // Kein Modell verlangt zugleich eine Landung und ein Merkmal nach der Zählung (beides hält die Wiederholung zurück).
+    for (const m of Object.values(MOTION_MODELS)) expect(!(m.landing && m.requires.some((r) => r.take === 'afterMax')), m.id).toBe(true)
+  })
+})
+
+test.describe('R12.2b: Strecksprung — Ausreißer des Knöchels', () => {
+  const ankles = (lm: Landmark[], dy: number) => lm.map((p, i) => (i === 27 || i === 28 ? { ...p, y: p.y + dy } : p))
+
+  test('ein einzelnes Bild mit zu tiefem Knöchel macht den Stand nicht zur Flugphase', () => {
+    // Befund R12.3 §8.2 Nr. 3: ein Ausreißer setzte die Ausgangslage zu tief, danach zählte jede Landung mit.
+    const st = perform('squat_jump', rule('squat_jump'), { n: 3, take: { edit: (t, lm) => (t >= 0.3 && t < 0.33 ? ankles(lm, 0.06) : lm) } })
+    expect(st.reps.reps).toHaveLength(3)
+    expect(reasons(st)).toEqual(['landing', 'landing', 'landing'])
+  })
+
+  test('ein einzelnes Bild mit zu hohem Knöchel im Stand ist keine Flugphase', () => {
+    // Nach jeder Landung (Stand, Wiederholung 0 und 1) ein Bild mit angehobenen Knöcheln.
+    let seen = -1
+    const st = perform('squat_jump', rule('squat_jump'), {
+      n: 3,
+      take: {
+        edit: (_t, lm, rep, u) => {
+          if (rep >= 0 && rep < 2 && u === 0 && seen !== rep) {
+            seen = rep
+            return ankles(lm, -0.06)
+          }
+          return lm
+        },
+      },
+    })
+    expect(st.reps.reps).toHaveLength(3)
+    expect(reasons(st)).toEqual(['landing', 'landing', 'landing'])
+  })
+
+  test('Generator R12.3: je Sprung eine Wiederholung', () => {
+    for (const x of independent('strecksprung', rule('squat_jump'), 'seitlich')) expect(x.gezaehlt, JSON.stringify(x)).toBe(x.wahr)
+  })
+
+  test('Kamera nah (Generator R12.3): Knie am Start nicht messbar — der Sprung zählt trotzdem', () => {
+    // Befund Matrix R12.2b: «Hüfte sinkt mit dem Knie» brauchte den Kniewinkel der Ausgangsstellung; lag der
+    // Knöchel dort am Bildrand, war der ganze Zyklus verdeckt (6 von 8).
+    const a = aufnahme({ uebung: 'strecksprung', seed: 1026, kamera: { abstand: 1.8 } })
+    let st = startCounter(rule('squat_jump'))
+    for (const b of a.bilder) st = stepCounter(st, b.t, b.punkte as Landmark[] | null, a.seitenverhaeltnis)
+    st = finishCounter(st)
+    expect(st.reps.reps).toHaveLength(a.wahrheit.wiederholungen.length)
+  })
+})
+
+test.describe('R12.2b: schräge Aufstellung', () => {
+  const stand = (body: keyof typeof BODIES, cam: Camera) => takeFrames(filmed(MOVES.back_squat, BODIES[body], cam), 1, { fps: 30, t1: 1, t2: 1, noise: 0.003, seed: 3 })
+  const views = (body: keyof typeof BODIES, cam: Camera) => {
+    const n: Record<string, number> = {}
+    for (const f of stand(body, cam)) {
+      const v = frameView(f.lm, cam.aspect)
+      n[v] = (n[v] ?? 0) + 1
+    }
+    return n
+  }
+  const only = (n: Record<string, number>) => Object.keys(n)
+
+  test('mit Tiefe: seitlich, schräg, von vorn unabhängig vom Körperbau, bis ±45° und von hinten', () => {
+    for (const body of Object.keys(BODIES) as (keyof typeof BODIES)[]) {
+      for (const yaw of [0, -15, 15, 180, 165]) expect(only(views(body, { ...SIDE, yaw })), `${body} ${yaw}`).toEqual(['side'])
+      for (const yaw of [35, 45, 55, -45, 135, -135]) expect(only(views(body, { ...SIDE, yaw })), `${body} ${yaw}`).toEqual(['oblique'])
+      for (const yaw of [75, 90, 105, -90, 270]) expect(only(views(body, { ...SIDE, yaw })), `${body} ${yaw}`).toEqual(['front'])
+    }
+  })
+
+  test('Generator R12.3: 45° und 135° gelten als schräg, frontal als von vorn (fünf Körperbauten)', () => {
+    for (const k of KOERPERBAUTEN) {
+      for (const [p, want] of [['schraeg', 'oblique'], ['schraeg_hinten', 'oblique'], ['frontal', 'front']] as const) {
+        const a = aufnahme({ uebung: 'kniebeuge', perspektive: p, koerper: k.id, seed: 5, wdh: 2 })
+        const n: Record<string, number> = {}
+        for (const b of a.bilder) {
+          const v = frameView(b.punkte as Landmark[] | null, a.seitenverhaeltnis)
+          n[v] = (n[v] ?? 0) + 1
+        }
+        expect((n[want] ?? 0) / a.bilder.length, `${k.id} ${p} ${JSON.stringify(n)}`).toBeGreaterThan(0.9)
+      }
+    }
+  })
+
+  test('ohne Tiefe wie bisher (Schulterbreite 0,3/0,5): 45° ist dann nicht von vorn zu trennen', () => {
+    for (const body of Object.keys(BODIES) as (keyof typeof BODIES)[]) {
+      expect(only(views(body, { ...SIDE, yaw: 0, depth: false })), body).toEqual(['side'])
+      expect(only(views(body, { ...SIDE, yaw: 30, depth: false })), body).toEqual(['oblique'])
+      expect(only(views(body, { ...SIDE, yaw: 90, depth: false })), body).toEqual(['front'])
+      // Die Schwelle 0,5 der Aufstellhilfe: schräg 45° gilt ohne Tiefe als «von vorn» (Befund R12.3 §8.2 Nr. 2).
+      expect(only(views(body, { ...SIDE, yaw: 45, depth: false })), body).toEqual(['front'])
+    }
+  })
+
+  test('jede Regel trägt schräge Aufstellung oder nicht, mit Begründung', () => {
+    for (const m of Object.values(MOTION_MODELS)) {
+      expect(typeof m.oblique.assessable, m.id).toBe('boolean')
+      expect(m.oblique.why.length, m.id).toBeGreaterThan(30)
+    }
+  })
+
+  for (const ex of CAMERA_EXERCISES) {
+    const m = MOTION_MODELS[ex.id]
+    test(`${ex.id}: schräg (±45°, 135°) ${m.oblique.assessable ? 'zählt' : '«nicht bewertbar», Grund «schräg»'}`, () => {
+      const own = OWN[ex.id]
+      for (const off of [-45, 45, 135]) {
+        for (const body of Object.keys(BODIES) as (keyof typeof BODIES)[]) {
+          const st = perform(own.move, ex, { body, cam: { ...camFor(ex), yaw: camFor(ex).yaw + off }, take: own.t ? { t1: own.t, t2: own.t } : undefined })
+          if (m.oblique.assessable) expect(st.reps.reps.length, `${off} ${body} ${JSON.stringify(reasons(st))}`).toBe(3)
+          else {
+            expect(st.reps.reps, `${off} ${body}`).toHaveLength(0)
+            expect(new Set(reasons(st)), `${off} ${body}`).toEqual(new Set(['oblique']))
+          }
+        }
+      }
+    })
+  }
+})
+
+test.describe('R12.2b: Latzug, Kettlebell Clean & Press, Dips, Kabelrudern', () => {
+  test('Latzug: Bankdrücken zählt nicht (Rumpf liegt), am Satzende kein Zusatzzyklus (Generator R12.3)', () => {
+    for (const body of Object.keys(BODIES) as (keyof typeof BODIES)[]) {
+      const st = perform('bench_press', rule('lat_pulldown'), { body, cam: FRONT })
+      expect(st.reps.reps, body).toHaveLength(0)
+      expect(new Set(reasons(st)), body).toEqual(new Set(['trunkUpright']))
+    }
+    for (const x of independent('bankdruecken', rule('lat_pulldown'), 'frontal')) expect(x.gezaehlt, JSON.stringify(x)).toBe(0)
+    // Befund R12.3: 9 von 8 — das Senken der Arme nach dem Loslassen zählte.
+    for (const x of independent('latzug', rule('lat_pulldown'), 'frontal')) expect(x.gezaehlt, JSON.stringify(x)).toBe(x.wahr)
+  })
+
+  test('Kettlebell Clean & Press: Umsetzen und Stoßen zählt nicht (andere Hand oben)', () => {
+    for (const body of Object.keys(BODIES) as (keyof typeof BODIES)[]) {
+      const st = perform('clean_and_jerk', rule('kettlebell_clean_press'), { body, take: { t1: 3, t2: 3 } })
+      expect(st.reps.reps, body).toHaveLength(0)
+      expect(new Set(reasons(st)), body).toEqual(new Set(['otherHandLow']))
+    }
+    for (const x of independent('clean_and_jerk', rule('kettlebell_clean_press'), 'frontal')) expect(x.gezaehlt, JSON.stringify(x)).toBe(0)
+  })
+
+  test('Kettlebell Clean & Press: andere Hand nicht erkannt → nicht bewertbar statt geraten', () => {
+    // Rechte Hand (Index 16) hängt und ist verdeckt; gezählt wird die linke.
+    const st = perform('kettlebell_clean_press', rule('kettlebell_clean_press'), { take: { t1: 2, t2: 2, edit: (_t, lm) => lm.map((p, i) => (i === 16 ? { ...p, visibility: 0.1 } : p)) } })
+    expect(st.reps.reps).toHaveLength(0)
+    expect(new Set(reasons(st))).toEqual(new Set(['occluded']))
+  })
+
+  test('Dips: Umsetzen und Stoßen, Butterfly und Kabelrudern seitlich zählen nicht', () => {
+    for (const body of Object.keys(BODIES) as (keyof typeof BODIES)[]) {
+      expect(perform('clean_and_jerk', rule('dip'), { body, cam: SIDE, take: { t1: 3, t2: 3 } }).reps.reps, body).toHaveLength(0)
+      expect(perform('butterfly', rule('dip'), { body, cam: SIDE }).reps.reps, body).toHaveLength(0)
+      expect(perform('seated_cable_row', rule('dip'), { body, cam: SIDE }).reps.reps, body).toHaveLength(0)
+    }
+    for (const u of ['clean_and_jerk', 'butterfly', 'kabelrudern', 'schulterdruecken', 'klimmzug']) {
+      const r = independent(u, rule('dip'), 'seitlich')
+      expect(r.reduce((n, x) => n + x.gezaehlt, 0), `${u} ${JSON.stringify(r)}`).toBe(0)
+    }
+    for (const x of independent('dips', rule('dip'), 'seitlich')) expect(x.gezaehlt, JSON.stringify(x)).toBe(x.wahr)
+  })
+
+  test('Kabelrudern: Butterfly seitlich zählt nicht (Oberarm zeigt zur Kamera)', () => {
+    const r = independent('butterfly', rule('seated_cable_row'), 'seitlich')
+    expect(r.reduce((n, x) => n + x.gezaehlt, 0), JSON.stringify(r)).toBe(0)
+  })
+})
+
+test.describe('R12.2b: Zähler — Zyklus ohne Mindestumfang', () => {
+  test('Schulterdrücken, Kamera hoch (Generator R12.3): ein Ausreißer auf dem Weg in die Ablage sperrt den Satz nicht', () => {
+    // Befund Matrix R12.2b: ein Ausreißer startete auf dem Weg in die Ablage einen Zyklus; er erreichte den
+    // Umfang nie, blieb offen und hielt die Ausgangsstellung zu tief — danach zählte keine Wiederholung (0 von 8).
+    const a = aufnahme({ uebung: 'schulterdruecken', seed: 1025, kamera: { hoehe: 1.7, neigung: 15 } })
+    let st = startCounter(rule('shoulder_press'))
+    for (const b of a.bilder) st = stepCounter(st, b.t, b.punkte as Landmark[] | null, a.seitenverhaeltnis)
+    st = finishCounter(st)
+    expect(st.reps.reps).toHaveLength(a.wahrheit.wiederholungen.length)
+  })
+
+  test('Rückkehr über die Ausgangsstellung ohne Umfang: neue Ausgangsstellung, die nächste Wiederholung zählt', () => {
+    // Beugen (Umfang mindestens 35°): Beginn bei 150°, ein Ausreißer auf 130° startet einen Zyklus, dann Stand
+    // bei 175° und zwei Wiederholungen 175° → 135° → 175°. Gegen die alte Ausgangsstellung 150° hätten sie
+    // nur 20° Umfang (bis R12.2: 0 gezählt), gegen 175° sind es 40°.
+    const r = rule('back_squat')
+    let s = startCounter(r).reps
+    const seq = [150, 150, 150, 130, 130, 140, 175, 175, 175, 160, 140, 135, 140, 160, 170, 175, 175, 160, 140, 135, 140, 160, 170, 175, 175]
+    seq.forEach((deg, i) => (s = stepReps(s, i * 0.1, deg, r)))
+    expect(s.reps).toHaveLength(2)
+  })
+})
+
+test.describe('R12.2b: Seite für den Satz gebunden', () => {
+  const lm = (vis0: number, vis1: number, knee0 = 120, knee1 = 150): Landmark[] => {
+    const pts: Landmark[] = Array.from({ length: 33 }, () => ({ x: 0.5, y: 0.5, visibility: 0.99 }))
+    const leg = (hip: number, knee: number, ankle: number, deg: number, vis: number, dx: number) => {
+      const a = (deg * Math.PI) / 180
+      pts[hip] = { x: 0.5 + dx, y: 0.5, visibility: vis }
+      pts[knee] = { x: 0.5 + dx, y: 0.7, visibility: vis }
+      pts[ankle] = { x: 0.5 + dx + 0.2 * Math.sin(Math.PI - a), y: 0.7 - 0.2 * Math.cos(Math.PI - a), visibility: vis }
+    }
+    leg(23, 25, 27, knee0, vis0, 0)
+    leg(24, 26, 28, knee1, vis1, 0.01)
+    return pts
+  }
+
+  test('gleich gut sichtbare Seiten: die Seite springt nicht mit dem Rauschen', () => {
+    const r = rng(9)
+    let bind = null as ReturnType<typeof boundAngle>['bind']
+    const sides = new Set<number>()
+    for (let i = 0; i < 60; i++) {
+      const out = boundAngle('knee', lm(0.95 + 0.04 * r(), 0.95 + 0.04 * r()), 1, bind, i / 30)
+      bind = out.bind
+      sides.add(out.best!.side)
+    }
+    expect([...sides]).toHaveLength(1)
+  })
+
+  test('deutlich besser sichtbare andere Seite: Wechsel erst nach einer halben Sekunde', () => {
+    let bind = boundAngle('knee', lm(0.9, 0.6), 1, null, 0).bind
+    expect(bind?.side).toBe(0)
+    let switched: number | null = null
+    for (let i = 1; i <= 60; i++) {
+      const t = i / 30
+      const out = boundAngle('knee', lm(0.55, 0.95), 1, bind, t)
+      bind = out.bind
+      if (switched == null && out.best?.side === 1) switched = t
+    }
+    expect(switched).not.toBeNull()
+    expect(switched! - 1 / 30).toBeGreaterThanOrEqual(SIDE_SWITCH_S - 1e-9)
+    // Kurz verdeckt (unter 0,5 s): die Bindung bleibt, für das verdeckte Bild gilt die andere Seite
+    // (keine Lücke — Befund Prüfstand R12.3, Schulterdrücken bei hoher Kamera), danach wieder die gebundene.
+    let b2 = boundAngle('knee', lm(0.9, 0.9), 1, null, 0).bind
+    const gap = boundAngle('knee', lm(0.2, 0.9), 1, b2, 0.1)
+    b2 = gap.bind
+    expect(gap.best?.side).toBe(1)
+    expect(b2?.side).toBe(0)
+    expect(boundAngle('knee', lm(0.9, 0.9), 1, b2, 0.2).best?.side).toBe(0)
   })
 })

@@ -1933,6 +1933,7 @@
       "title": "Kampsportsrunder",
       "empty": "Endnu ingen runder registreret. Tre til fem runder af konkurrencelængde, hver talt for sig — heraf fremkommer rundefaldet.",
       "decay": "Sidste mod første runde: −{{pct}} % · {{date}}",
+      "decayUp": "Sidste mod første runde: +{{pct}} % · {{date}}",
       "aria": "Aktioner pr. runde som søjler"
     }
   },
@@ -4702,6 +4703,7 @@
       "tempo": "Tempo pr. gentagelse · relativt",
       "estimate": "Skøn",
       "loss": "Tempotab i sættet indtil nu −{{percent}} % (målefejl ±{{band}} procentpoint). En sammenligning med andre dage kommer først, når din målefejl er kendt.",
+      "gain": "Tempo i sættet indtil nu +{{percent}} % i forhold til starten af sættet (målefejl ±{{band}} procentpoint) – der ses intet tempotab.",
       "lossNone": "Tempoet vises fra anden gentagelse.",
       "lossNoise": "Forskellen ligger indtil nu inden for målefejlen (±{{band}} procentpoint) – der ses intet tempotab.",
       "lossUnknown": "Tempotab kan ikke bestemmes: for få sikkert genkendte billeder.",
@@ -5884,7 +5886,8 @@
       "lowVisibility": "genkendelse usikker",
       "fewFrames": "for få billeder",
       "sequence": "forløb ufuldstændigt",
-      "landing": "landing efter springet"
+      "landing": "landing efter springet",
+      "oblique": "kameraet står skråt – stil det præcis fra siden eller forfra"
     },
     "req": {
       "trunkUpright": "overkrop oprejst",
@@ -5912,7 +5915,11 @@
       "legsStraight": "ben strakte",
       "kneesBent": "knæ bøjede",
       "seated": "siddende stilling",
-      "shouldersElevated": "skuldre hævet"
+      "shouldersElevated": "skuldre hævet",
+      "hipFollowsKnee": "hoften sænkes med knæet",
+      "otherHandLow": "den anden hånd bliver nede",
+      "handsBelowHead": "hænder under hovedhøjde",
+      "upperArmInPlane": "overarm ikke mod kameraet"
     }
   },
   "motionTrend": {

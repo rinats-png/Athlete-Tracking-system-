@@ -20,6 +20,7 @@
  *
  * Rein: Daten werden übergeben, keine Uhr.
  */
+import type { BiomechView } from '@/domain/biomech/types'
 import type { Rep } from '@/domain/repCounter'
 import { judgeChange, MIN_POINTS_FOR_ERROR, typicalErrorOfSeries } from '@/domain/change'
 import { HISTORY_MIN_REPS, MIN_OBSERVATION_QUALITY } from './catalog'
@@ -32,8 +33,8 @@ export interface PastSet {
   ruleId: string
   /** Einheit des Umfangs: Grad oder Prozent (wie `CounterSummary.unit`). */
   unit: 'deg' | 'percent'
-  /** Kameraansicht, falls bekannt. */
-  view?: 'side' | 'front'
+  /** Kameraansicht, falls bekannt (schräg seit R12.2b: verglichen wird nur gleiche Ansicht). */
+  view?: BiomechView
   reps: { durationS: number | null; rom: number | null; speed: number | null }[]
 }
 
@@ -95,7 +96,7 @@ const pastMean = (s: PastSet, m: HistoryMetric): number | null => {
  * `current.date` liegt nach allen früheren; frühere mit späterem Datum
  * werden ignoriert (kein Vergleich mit der Zukunft).
  */
-export function compareWithHistory(current: { ruleId: string; unit: 'deg' | 'percent'; view?: 'side' | 'front'; date: string; reps: readonly Rep[] }, past: readonly PastSet[]): HistoryComparison {
+export function compareWithHistory(current: { ruleId: string; unit: 'deg' | 'percent'; view?: BiomechView; date: string; reps: readonly Rep[] }, past: readonly PastSet[]): HistoryComparison {
   const same = past
     .filter((s) => s.ruleId === current.ruleId && s.unit === current.unit && (current.view == null || s.view == null || s.view === current.view) && s.date < current.date)
     .sort((a, b) => a.date.localeCompare(b.date))

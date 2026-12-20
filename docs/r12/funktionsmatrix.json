@@ -1041,10 +1041,10 @@
         "Entwicklungsstufe 3 (synthetisch geprüft); keine echten Aufnahmen, kein Vergleich gegen Kraftplatte oder Sprungmatte",
         "Sichtbar nur in der Vorschau; Werte werden als «nicht validiert» gekennzeichnet",
         "Systematische Abweichung der Flugzeit ab ≥ 3 px Rauschen (src/domain/jump.ts, kinkFit) offen",
-        "Speicherung wartet auf R12.9 (eigene Art «jump» in den Bewegungsdaten)"
+        "Gespeicherte Sprünge (Art «jump», R12.12b) bleiben außerhalb von Ergebnissen, Verlauf und Einordnung, bis Stufe 5 erreicht ist"
       ],
       "behebbarImUmfang": false,
-      "r12": "R12.12: 0 → 4. Einstieg im Plan über die Oberfläche geprüft (jumpScreen.spec.ts); bewusst nicht 5, solange nur synthetisch geprüft"
+      "r12": "R12.12: 0 → 4. Einstieg im Plan über die Oberfläche geprüft (jumpScreen.spec.ts); bewusst nicht 5, solange nur synthetisch geprüft. R12.12b: Speichern auf Tipp (jumpEntry, zurückgehaltene Werte null mit Grund), Liste mit Löschen; im Ablauf geprüft (jumpScreen.spec.ts: speichern, neu laden, löschen); Zustand bleibt 4 (nur Vorschau, Stufe 3)"
     },
     {
       "id": "E01",
@@ -2801,7 +2801,7 @@
     {
       "id": "W12",
       "bereich": "Workout-Player und Zähler",
-      "funktion": "Kamera-Wiederholungszähler (20 Übungsregeln, Kniebeugentiefe nur Vorschau)",
+      "funktion": "Kamera-Wiederholungszähler (24 Übungsregeln, Kniebeugentiefe nur Vorschau)",
       "zustand": 4,
       "belege": {
         "code": [
@@ -2837,10 +2837,12 @@
       "luecken": [
         "Zählung nur an synthetischen Körperpunkten geprüft; echte Aufnahmen je Übung fehlen",
         "IPF-Tiefenregel am Volltext ungeprüft (nur Vorschau)",
-        "Echtgeräte-Prüfmodus (/profil/pruefmodus) steht bereit, auf dem Telefon aber noch nicht gemessen (Zugang braucht HTTPS)"
+        "Echtgeräte-Prüfmodus (/profil/pruefmodus) steht bereit, auf dem Telefon aber noch nicht gemessen (Zugang braucht HTTPS)",
+        "Schräge Aufstellung (45°): Die App gibt die Tiefe der Erkennung nicht weiter; Hüftbeugen, Bankdrücken, Kettlebell Swing und Crunch zählen schräg dann nicht, Schulterdrücken zählt schräg Latzug und Klimmzug (synthetisch, docs/r12/validierung.md §8.8). Tiefe weitergeben ist offen (bewegungsmodelle.md §9 Nr. 6)",
+        "Skelettmodul R12.4 (Tracker, Seitentausch, Personenwechsel, Plausibilität) ist nicht in die Kamerakette eingebunden; genutzt werden nur Hilfsfunktionen (Median, Quantil, Winkel)"
       ],
       "behebbarImUmfang": false,
-      "r12": "R12.5/R12.17/R12.8: Kameramodus, Prüfmodus und Satzzusammenfassung ergänzt; bewusst 4, bis am Echtgerät gemessen ist"
+      "r12": "R12.5/R12.17/R12.8: Kameramodus, Prüfmodus und Satzzusammenfassung ergänzt; bewusst 4, bis am Echtgerät gemessen ist | R12.18: Zahl der Regeln berichtigt (24), Lücken ergänzt; Prüfmodus zählt seit R12.18 mit denselben Punkten wie die App (vorher mit Tiefe); Zustand unverändert 4"
     },
     {
       "id": "W13",
@@ -4683,5 +4685,5 @@
       "behebbarImUmfang": true
     }
   ],
-  "nachgefuehrt": "R12.1b: 20 Einträge 4 → 5 durch Nutzerablauf-Prüffälle; K03 2 → 4 und N06 0 → 2 von R12.1a übernommen | Nachtrag: E14, N03, N05, C18, X01 4 → 5 | R12.12: M25 0 → 4 (nur Vorschau, Stufe 3) | R12.10/R12.11: A01, A02 Belege ergänzt, Zustand unverändert 4 | R12.5/R12.17: W12 Belege ergänzt (Kameramodus, Prüfmodus), Zustand unverändert 4"
+  "nachgefuehrt": "R12.1b: 20 Einträge 4 → 5 durch Nutzerablauf-Prüffälle; K03 2 → 4 und N06 0 → 2 von R12.1a übernommen | Nachtrag: E14, N03, N05, C18, X01 4 → 5 | R12.12: M25 0 → 4 (nur Vorschau, Stufe 3) | R12.10/R12.11: A01, A02 Belege ergänzt, Zustand unverändert 4 | R12.5/R12.17: W12 Belege ergänzt (Kameramodus, Prüfmodus), Zustand unverändert 4 | R12.12b: M25 Speichern ergänzt, Zustand unverändert 4 | R12.18: W12 Beschreibung (24 Regeln) und Lücken nachgeführt, Zustand unverändert 4"
 }

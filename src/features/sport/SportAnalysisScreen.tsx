@@ -161,7 +161,8 @@ function CombatPanel({ b }: { b: CombatBreakdown }) {
         subtitle={
           b.decayPct == null
             ? formatDate(b.day, locale)
-            : t('sportAnalysis.combat.decay', { pct: formatNumber(b.decayPct, locale, 1), date: formatDate(b.day, locale) })
+            : // Letzte Runde besser als die erste: Zuwachs mit Plus, nicht «−-5 %» (R12.18).
+              t(b.decayPct < 0 ? 'sportAnalysis.combat.decayUp' : 'sportAnalysis.combat.decay', { pct: formatNumber(Math.abs(b.decayPct), locale, 1), date: formatDate(b.day, locale) })
         }
       />
       <div className="px-4 pb-3 pt-4">

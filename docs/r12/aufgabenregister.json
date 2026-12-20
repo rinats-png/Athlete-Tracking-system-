@@ -44,7 +44,7 @@
       "quelle": [
         "docs/r11/bewegungsanalyse.md"
       ],
-      "stand": "erledigt (Stufe 3)",
+      "stand": "erledigt (Stufe 3); R12.2b erledigt",
       "basis": "4ec35fa",
       "zweig": "worktree-agent-a49338b147e5cdd06",
       "commits": [
@@ -52,7 +52,22 @@
         "4153dba"
       ],
       "zusammengefuehrt": "ad24dea",
-      "folgeauftrag": "R12.2b: Befunde R12.3 (step_up×lunge rot, KB Swing 0/48, schräg 45° gilt als frontal, Strecksprung-Landung, Latzug/Drücken, KB Clean & Press, Dips, Seitenbindung); führt R12.3 mit zusammen"
+      "folgeauftrag": "R12.2b: Befunde R12.3 (step_up×lunge rot, KB Swing 0/48, schräg 45° gilt als frontal, Strecksprung-Landung, Latzug/Drücken, KB Clean & Press, Dips, Seitenbindung); führt R12.3 mit zusammen",
+      "befunde": [
+        "R12.2b (Zweig worktree-agent-a49338b147e5cdd06, Commits 397befb, a630515, 4065d8d, zusammengeführt d4bca57): step_up×lunge 0/40, KB Swing beide Formen, Ansicht je Bild mit Tiefe (schräg), Strecksprung 16/16, Latzug trennt Drücken, KB Clean&Press andere Hand, Dips, Seitenbindung im Zähler",
+        "Matrix R12.2 → R12.2b: eigene Regel 97 → 100 %, fremde Zellen mit Zählung 58 → 45, davon ≥ 90 % 4 → 0",
+        "Zyklus ohne Mindestumfang blieb offen (schon in R12.2, repCounter.ts:613): Schulterdrücken mit Rauschen 0/8 → 7–8/8",
+        "Koordinator: Ansicht «schräg» in Schema 49 aufgenommen (vorher Quarantäne), Verlauf vergleicht nur gleiche Ansicht"
+      ],
+      "offen": [
+        "Tiefe z live aus pose.ts an den Zähler geben (erst nach Rauschmessung am Telefon; ändert die Ansichtserkennung)",
+        "Frontregeln auch seitlich zulassen (Umsetzen und Stoßen seitlich 7/8 → 0/8)",
+        "Dips «Schultern sinken» und Latzug «Sitz» als Pflicht (ändert R11-Bestandsprüffälle)",
+        "KB Clean & Press 6b: Hinweis «Arbeitshand nicht erkannt» auf Satzebene",
+        "frameView und Grund «Kamera steht schräg» in der Kameraoberfläche nutzen",
+        "nicht trennbar: Schulterdrücken unter Latzug 58 %, Hüftbeugen zählt KB Clean & Press 65 %, Umsetzen und Stoßen unter Kniebeugen 52–56 %, Crunch zählt Hip Thrust/Glute Bridge 58 %",
+        "Spürbar für Nutzer: Swing-Wiederholung bis 1 s später; KB Clean & Press mit zwei Glocken zählt nicht"
+      ]
     },
     {
       "id": "R12.3",
@@ -69,14 +84,15 @@
       "quelle": [
         "docs/r11/bewegungsanalyse.md"
       ],
-      "stand": "erledigt (Matrix gegen R12.2); Zusammenführung über R12.2b",
+      "stand": "erledigt (Stufe 3); über R12.2b zusammengeführt (d4bca57), Matrix gegen R12.2b neu",
       "basis": "4ec35fa",
       "zweig": "worktree-agent-a7bae89374ab46ab5",
       "commits": [
         "38eb529",
         "451c103",
         "b3b0d74"
-      ]
+      ],
+      "zusammengefuehrt": "d4bca57"
     },
     {
       "id": "R12.4",
@@ -241,11 +257,22 @@
       "quelle": [
         "docs/r12/sprungdiagnostik.md"
       ],
-      "stand": "läuft",
+      "stand": "erledigt (Stufe 3, nur Vorschau)",
       "basis": "65917e7",
-      "zweig": null,
-      "commits": [],
-      "zusammengefuehrt": null
+      "zweig": "worktree-agent-a4294c610a24849be",
+      "commits": [
+        "4568e6c"
+      ],
+      "zusammengefuehrt": "1bd4b38",
+      "befunde": [
+        "Datenschutzhinweis jump.privacy sagte, auch Werte würden nie gespeichert; neu in 8 Sprachen",
+        "Liste zeigte beim Standweitsprung keinen Wert; zeigt jetzt die Weite"
+      ],
+      "offen": [
+        "Katalogtests erst ab Stufe 5 mit Messmethode vorbelegen",
+        "Gespeicherte Sprünge gehen mit dem Kontoabgleich (A13)",
+        "barPath-Bildschirmfall wackelt unter Last"
+      ]
     },
     {
       "id": "R12.13+R12.14",
@@ -441,10 +468,55 @@
       "quelle": [
         "docs/r11/performance.md"
       ],
-      "stand": "Teil 1 gestartet (ohne Kamera/Welle 2)",
+      "stand": "Teil 1 erledigt (Stufe 3, Headless-Chromium); Teil 2 läuft",
       "basis": "9aa7b79",
+      "zweig": "worktree-agent-ad319dc2f8d653f62",
+      "commits": [
+        "3180174",
+        "e0f073e",
+        "255ed3f"
+      ],
+      "zusammengefuehrt": "b4ccc1f",
+      "befunde": [
+        "Kritisch: zweite Lauf-/Sprunganalyse einer Sitzung endete immer mit «Video nicht lesbar» (Zeitstempel des Video-Detektors); behoben (detectorClock, detectOrDiscard)",
+        "Hoch: blob:-Adresse blieb beim Verlassen während des Öffnens offen (BarPath, Sprung); behoben",
+        "Mittel: eachFrame hielt nach Abbruch 4 s Video/Canvas/Bilder; behoben",
+        "Mittel: Abbrechen während Modell lädt ließ Lauf- und Sprunganzeige stehen; behoben",
+        "Niedrig: Abbruch-Hörer nicht abgemeldet, Decoder unlesbarer Videos gehalten; behoben",
+        "Mittel, offen in Teil 2: gescheiterter Modellabruf hinterlässt Erkennungs-Instanz (lib/pose.ts)",
+        "Koordinator: Prüffall-Detektor um info/detectPose ergänzt (Vertrag aus R12.5)"
+      ],
+      "offen": [
+        "Teil 2: Kamera öffnen/schließen, Kamera-/Modellwechsel, Hintergrund, mehrere Sätze, Sammler-Kosten, Akku/Wärme im Prüfmodus (Port 4320)",
+        "V1 Worker für das Lauf-Fehlerband (neue Bauart, Freigabe)",
+        "V3 Erkennungs-Einzelstücke beim Verlassen schließen oder behalten",
+        "V5 Bewegungs-Teilpakete im Vorabspeicher (Betreiber)"
+      ]
+    },
+    {
+      "id": "R12.16b",
+      "titel": "Leistungsfähigkeit Teil 2: Kamera, Lecks, Akku/Wärme im Prüfmodus",
+      "agent": "Leistung Teil 2",
+      "welle": 3,
+      "port": 4320,
+      "besitzt": [
+        "src/lib/pose.ts",
+        "src/features/workout/CameraCounter.tsx (nur Lecks/Speicher)",
+        "src/features/pruefmodus/*",
+        "src/features/motion/JumpFrameEditor.tsx",
+        "src/features/motion/jumpRun.ts",
+        "tests/loading.spec.ts",
+        "tests/r12Performance*.spec.ts",
+        "docs/r12/performance.md"
+      ],
+      "quelle": [
+        "docs/r12/performance.md §10"
+      ],
+      "stand": "läuft",
+      "basis": "1bd4b38",
       "zweig": null,
-      "commits": []
+      "commits": [],
+      "zusammengefuehrt": null
     },
     {
       "id": "R12.18",
@@ -453,13 +525,62 @@
       "welle": 3,
       "port": 4318,
       "besitzt": [
-        "docs/r12/abschlussbericht.md"
+        "docs/r12/abschlussbericht.md",
+        "docs/r12/abschlusspruefung.md"
       ],
       "quelle": [],
-      "stand": "offen",
-      "basis": null,
+      "stand": "erledigt",
+      "basis": "bcf23c0",
+      "zweig": "worktree-agent-acd8870c99b98e293",
+      "commits": [
+        "3e52bad",
+        "30b886e",
+        "539107f",
+        "d0c4088",
+        "60d1dc6"
+      ],
+      "zusammengefuehrt": "ce2298d",
+      "befunde": [
+        "A hoch: Prüfstand und Prüfmodus zählten mit Tiefe, die App ohne (appLandmarks, Matrix neu)",
+        "B mittel: «Tempoverlust −-25 %» bei schneller werdendem Satz (lossLine, Text gain)",
+        "C mittel: Trainingsverlauf verglich verschiedene Ansichten (comparableKey)",
+        "D mittel, latent: Umfangs-Kalibrierung aus anderer Ansicht",
+        "Koordinator: «−-» auch bei Kampfsport-Runden (decayUp)"
+      ],
+      "offen": [
+        "Tiefe an den Zähler geben (erst Messung am Telefon)",
+        "«Tempoverlust» der Kamera umbenennen oder auf die Konzentrik beziehen",
+        "Referenzwiederholungen in der Kalibrierungsoberfläche",
+        "Skelettmodul einbinden oder als vorbereitet führen",
+        "Wortlaut workout.camera.gain bestätigen",
+        "pose.ts detect: Sichtbarkeit undefined gilt als sicher (R12.16 Teil 2)"
+      ]
+    },
+    {
+      "id": "R12.R",
+      "titel": "Technische Reste: Sprung-Flugzeit bei Rauschen, Unsicherheit u der Biomechanik, Kalibrierbildschirm über Bild-Rückruf",
+      "agent": "Reste",
+      "welle": 3,
+      "port": 4321,
+      "besitzt": [
+        "src/domain/jump.ts",
+        "src/domain/biomech/*",
+        "src/features/workout/CalibrationScreen.tsx",
+        "tests/jump.spec.ts",
+        "tests/biomech*.spec.ts",
+        "docs/r12/sprungdiagnostik.md",
+        "docs/r12/biomechanik.md",
+        "docs/r12/kalibrierung.md"
+      ],
+      "quelle": [
+        "docs/offen.md",
+        "docs/r12/aufgabenregister.json R12.6+R12.7 offen"
+      ],
+      "stand": "läuft",
+      "basis": "14729ce",
       "zweig": null,
-      "commits": []
+      "commits": [],
+      "zusammengefuehrt": null
     }
   ]
 }

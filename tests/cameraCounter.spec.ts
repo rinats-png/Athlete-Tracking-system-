@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test'
 import { CAMERA_EXERCISES, CAMERA_SOURCES, type CameraExercise } from '../src/data/cameraExercises'
 import { cameraOnlyId, cameraRuleFor, cameraVelocityLoss, counterQuality, criteriaForSession, criterionVisible, estimateView, featureTally, finishCounter, jointAngle, inclineAngle, MAX_TIMED_GAP_S, missingPoints, patternRule, startCounter, stepCounter, velocityLossPercent, viewMatches, type CounterState, type Landmark, type Rep } from '../src/domain/repCounter'
 import { DEFAULT_STREAM, fillGaps, flushStream, hampel, localPolynomial, smoothSeries, startStream, stepStream } from '../src/domain/smoothing'
+import { lossLine } from '../src/domain/feedback'
 
 /**
  * Kamera-Zähler (E1, docs/kamera-zaehler.md): rein, ohne Browser.
@@ -609,6 +610,30 @@ test.describe('Kamera-Zähler: Bildrate, Lücken, Tempoverlust gegen den Messfeh
       expect(loss!.percent).toBeGreaterThan(25)
       expect(loss!.percent).toBeLessThan(50)
     }
+  })
+
+  test('schneller werdender Satz: kein «Tempoverlust −-…», sondern Zuwachs mit Band (R12.18)', () => {
+    // Konzentrisch 1,3 → 0,8 s: die letzte Wiederholung ist deutlich schneller als der Satzbeginn.
+    // Der Rohwert ist dann negativ; die Vorlage «Tempoverlust … −{{percent}} %» zeigte «−-38 %».
+    const de = JSON.parse(readFileSync('src/i18n/de.extra.json', 'utf-8')).workout.camera as Record<string, string>
+    const fill = (k: string, o: Record<string, number>) => de[k].replace(/\{\{(\w+)\}\}/g, (_, n: string) => String(o[n]))
+    for (let seed = 1; seed <= 5; seed++) {
+      const st = counted(rule('back_squat'), jittered(GENERATORS.back_squat, setOf('back_squat', [1.3, 1.15, 1, 0.85, 0.8]), { fps: 30, noise: 0.002, jitter: 0.3, seed }))
+      const loss = cameraVelocityLoss(st)!
+      expect(loss.withinNoise).toBe(false)
+      expect(loss.percent).toBeLessThan(-(loss.bandPct as number))
+      const line = lossLine(st.reps.reps.length, loss)
+      expect(line).toEqual({ key: 'gain', percent: -loss.percent, band: loss.bandPct })
+      const text = fill(line.key, line as unknown as Record<string, number>)
+      expect(text).toMatch(/^Tempo im Satz bisher \+\d+ % gegenüber dem Satzbeginn/)
+      expect(text).not.toMatch(/[−-]\s*-|Tempoverlust im Satz bisher/)
+    }
+    // Ein echter Verlust bleibt «Tempoverlust −… %», im Messfehler keine Zahl, unter zwei Wiederholungen kein Tempo.
+    expect(lossLine(5, { percent: 30, bandPct: 8, withinNoise: false })).toEqual({ key: 'loss', percent: 30, band: 8 })
+    expect(lossLine(5, { percent: -5, bandPct: 8, withinNoise: true })).toEqual({ key: 'lossNoise', band: 8 })
+    expect(lossLine(5, { percent: -20, bandPct: null, withinNoise: true })).toEqual({ key: 'lossUnknown' })
+    expect(lossLine(1, null)).toEqual({ key: 'lossNone' })
+    expect(lossLine(3, null)).toEqual({ key: 'lossUnknown' })
   })
 
   test('lange Lücke in der Erkennung: Wiederholung zählt, Dauer und Tempo nicht', () => {

@@ -18,17 +18,11 @@
  * Rein: keine Logik außer Nachschlagen.
  */
 import type { TechniqueCriterion } from '@/data/cameraExercises'
-import { MIN_MEAN_VISIBILITY } from '@/domain/motionModels/evaluate'
+import { MIN_OBSERVATION_QUALITY } from './quality'
 import type { HintId, HintSpec } from './types'
 
-/**
- * Mindestqualität einer Wiederholung für Beobachtungen: dieselbe Grenze, unter
- * der das Bewegungsmodell einen Zyklus «nicht bewertbar» nennt (mittlere
- * Sichtbarkeit der benötigten Punkte, `MIN_MEAN_VISIBILITY` = 0,6,
- * R12.2, Erkennungsparameter, nicht vermessen). Für `FeatureValue.quality`
- * (R12.6) gilt dieselbe Grenze, bis R12.6 eine eigene begründet.
- */
-export const MIN_OBSERVATION_QUALITY = MIN_MEAN_VISIBILITY
+/** Mindestqualität einer Wiederholung für Beobachtungen; Herleitung in `./quality.ts`. */
+export { MIN_OBSERVATION_QUALITY }
 
 /**
  * Bestätigung über zwei aufeinanderfolgende Wiederholungen bzw. Zyklen.

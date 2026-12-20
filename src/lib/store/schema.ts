@@ -703,7 +703,8 @@ const motionRepSchema = z.object({
     .object({
       f: z.number().int().min(0).max(100000),
       vis: finite.min(0).max(1).nullable(),
-      view: z.enum(['side', 'front', 'unclear']),
+      /** «oblique» seit R12.2b, noch innerhalb von Version 49 (unveröffentlicht, main steht auf 42): nur erweitert, bestehende v49-Daten bleiben gültig. */
+      view: z.enum(['side', 'front', 'oblique', 'unclear']),
       vs: finite.min(0).max(1),
     })
     .nullable()
@@ -763,7 +764,7 @@ const motionSetSchema = z.object({
   qual: z
     .object({
       vis: finite.min(0).max(1).nullable(),
-      view: z.enum(['side', 'front', 'unclear']).nullable(),
+      view: z.enum(['side', 'front', 'oblique', 'unclear']).nullable(),
       vs: finite.min(0).max(1).nullable(),
       frames: z.number().int().min(0).max(100000).nullable(),
     })

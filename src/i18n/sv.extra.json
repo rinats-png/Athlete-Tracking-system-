@@ -1933,6 +1933,7 @@
       "title": "Kampsportsronder",
       "empty": "Inga ronder registrerade ännu. Tre till fem ronder i tävlingslängd, var och en räknad för sig — av dem räknas tappet över ronderna fram.",
       "decay": "Sista mot första ronden: −{{pct}} % · {{date}}",
+      "decayUp": "Sista mot första ronden: +{{pct}} % · {{date}}",
       "aria": "Aktioner per rond som staplar"
     }
   },
@@ -4702,6 +4703,7 @@
       "tempo": "Tempo per repetition · relativt",
       "estimate": "Uppskattning",
       "loss": "Tempoförlust i setet hittills −{{percent}} % (mätfel ±{{band}} procentenheter). En jämförelse med andra dagar kommer först när ditt mätfel är känt.",
+      "gain": "Tempo i setet hittills +{{percent}} % jämfört med början av setet (mätfel ±{{band}} procentenheter) – ingen tempoförlust syns.",
       "lossNone": "Tempot visas från andra repetitionen.",
       "lossNoise": "Skillnaden ligger hittills inom mätfelet (±{{band}} procentenheter) – ingen tempoförlust syns.",
       "lossUnknown": "Tempoförlusten kan inte bestämmas: för få säkert igenkända bilder.",
@@ -5884,7 +5886,8 @@
       "lowVisibility": "igenkänning osäker",
       "fewFrames": "för få bilder",
       "sequence": "förlopp ofullständigt",
-      "landing": "landning efter hoppet"
+      "landing": "landning efter hoppet",
+      "oblique": "kameran står snett – ställ den exakt från sidan eller framifrån"
     },
     "req": {
       "trunkUpright": "överkropp upprätt",
@@ -5912,7 +5915,11 @@
       "legsStraight": "ben raka",
       "kneesBent": "knän böjda",
       "seated": "sittande",
-      "shouldersElevated": "axlar upphöjda"
+      "shouldersElevated": "axlar upphöjda",
+      "hipFollowsKnee": "höften sänks med knät",
+      "otherHandLow": "den andra handen stannar nere",
+      "handsBelowHead": "händer under huvudhöjd",
+      "upperArmInPlane": "överarm inte mot kameran"
     }
   },
   "motionTrend": {

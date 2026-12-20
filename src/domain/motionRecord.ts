@@ -21,9 +21,10 @@
  * Abhängigkeit zu React, Netz oder Speicher; Zeitpunkte werden übergeben.
  */
 import { judgeChange, typicalErrorOfSeries } from '@/domain/change'
-import { MIN_OBSERVATION_QUALITY } from '@/domain/feedback/catalog'
+import { MIN_OBSERVATION_QUALITY } from '@/domain/feedback/quality'
 import type { PastSet } from '@/domain/feedback/history'
 import type { CameraVelocityLoss, CounterSummary, Rep } from '@/domain/repCounter'
+import type { FrameView } from '@/domain/motionModels/signals'
 import type { BiomechView, CalibrationRecordV1, RepFeatures } from '@/domain/biomech/types'
 import type { BarPathResult } from '@/domain/barPath'
 import type { GaitProfile } from '@/domain/gaitProfile'
@@ -259,7 +260,7 @@ export function fromCounterSummary(summary: CounterSummary, extras: MotionExtras
   let qual: MotionSetSummaryV1['qual'] = null
   if (assessed.length > 0) {
     const vis = assessed.map((a) => a.quality.visibility).filter(fin)
-    const views = new Map<'side' | 'front' | 'unclear', number>()
+    const views = new Map<FrameView, number>()
     for (const a of assessed) views.set(a.quality.view, (views.get(a.quality.view) ?? 0) + 1)
     const view = [...views.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null
     qual = {
@@ -429,9 +430,13 @@ export function motionHistory(workouts: StoredWorkout[]): MotionPoint[] {
 
 /**
  * Vergleichbar ist nur Gleiches: gleiche Regel, gleiche Einheit, gleiche
- * Fassung der Zählung, gleiches Posenmodell.
+ * Fassung der Zählung, gleiches Posenmodell — und gleiche Ansicht
+ * (`comparableView`; «unklar» oder fehlend: «-»). Winkel und Wege im Bild
+ * hängen von der Ansicht ab; ohne sie hieß ein schräg gefilmter Satz in der
+ * Reihe seitlicher Sätze «niedriger» (R12.18). Der Feedback-Verlauf
+ * (`toPastSets`) vergleicht ebenso nur gleiche Ansicht.
  */
-export const comparableKey = (m: MotionSetSummaryV1): string => `${m.rule}|${m.unit}|${m.algo}|${m.model ?? '-'}`
+export const comparableKey = (m: MotionSetSummaryV1): string => `${m.rule}|${m.unit}|${m.algo}|${m.model ?? '-'}|${comparableView(m.qual?.view) ?? '-'}`
 
 export type MotionMetric = 'rom' | 'duration' | 'velocity' | 'cvDuration' | 'cvRom'
 
@@ -593,7 +598,8 @@ export interface MotionRuleOverview {
  * Überblick je Regel für die Ansicht: Umfang, Tempo (Dauer je Wiederholung)
  * und Gleichmäßigkeit (Variationskoeffizient der Dauer), jeweils jüngster Satz
  * mit Band und n, Veränderung nur gegen den Messfehler. Verglichen wird nur
- * innerhalb derselben Fassung und desselben Modells (der jüngsten).
+ * innerhalb derselben Fassung, desselben Modells und derselben Ansicht (der
+ * jüngsten).
  */
 export function motionOverview(workouts: StoredWorkout[]): MotionRuleOverview[] {
   const points = motionHistory(workouts)
@@ -640,6 +646,12 @@ export interface PastSetOptions {
 }
 
 /**
+ * Ansicht eines Satzes für den Vergleich mit früheren Sätzen: seitlich, von
+ * vorn oder schräg (R12.2b); «unklar» oder fehlend ergibt keine Ansicht.
+ */
+export const comparableView = (v: FrameView | null | undefined): BiomechView | undefined => (v === 'side' || v === 'front' || v === 'oblique' ? v : undefined)
+
+/**
  * Gespeicherte Kamerasätze → `PastSet[]` für `compareWithHistory`
  * (`domain/feedback/history.ts`): gleiche Regel, neueste zuerst, begrenzt.
  *
@@ -665,7 +677,7 @@ export function toPastSets(sets: readonly MotionSetSummaryV1[], ruleId: string, 
       .filter((r) => r.q != null && r.q.vis != null && r.q.vis >= MIN_OBSERVATION_QUALITY)
       .map((r) => ({ durationS: r.p1 != null && r.p2 != null ? r2(r.p1 + r.p2) : null, rom: fin(r.rom) ? r.rom : null, speed: r.v }))
     if (reps.length === 0) continue
-    const view = m.qual?.view === 'side' || m.qual?.view === 'front' ? m.qual.view : undefined
+    const view = comparableView(m.qual?.view)
     out.push({ date: m.at, ruleId: m.rule, unit: m.unit, ...(view ? { view } : {}), reps })
   }
   return out.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)).slice(0, limit)

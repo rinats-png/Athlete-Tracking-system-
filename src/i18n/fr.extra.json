@@ -1933,6 +1933,7 @@
       "title": "Reprises de sports de combat",
       "empty": "Pas encore de reprises saisies. Trois à cinq reprises à la durée de compétition, chacune comptée séparément — il en résulte la baisse sur les reprises.",
       "decay": "Dernière reprise par rapport à la première : −{{pct}} % · {{date}}",
+      "decayUp": "Dernière reprise par rapport à la première : +{{pct}} % · {{date}}",
       "aria": "Actions par reprise en barres"
     }
   },
@@ -4702,6 +4703,7 @@
       "tempo": "Vitesse par répétition · relative",
       "estimate": "Estimation",
       "loss": "Perte de vitesse dans la série jusqu’ici −{{percent}} % (erreur de mesure ±{{band}} points de pourcentage). Une comparaison avec d’autres jours ne viendra qu’une fois ton erreur de mesure connue.",
+      "gain": "Vitesse dans la série jusqu’ici +{{percent}} % par rapport au début de la série (erreur de mesure ±{{band}} points de pourcentage) – aucune perte de vitesse n’est visible.",
       "lossNone": "La vitesse apparaît à partir de la deuxième répétition.",
       "lossNoise": "Jusqu’ici, la différence reste dans l’erreur de mesure (±{{band}} points de pourcentage) – aucune perte de vitesse n’est visible.",
       "lossUnknown": "Perte de vitesse impossible à déterminer : trop peu d’images reconnues avec certitude.",
@@ -5884,7 +5886,8 @@
       "lowVisibility": "détection incertaine",
       "fewFrames": "trop peu d’images",
       "sequence": "enchaînement incomplet",
-      "landing": "réception après le saut"
+      "landing": "réception après le saut",
+      "oblique": "caméra en biais – la placer exactement de côté ou de face"
     },
     "req": {
       "trunkUpright": "buste droit",
@@ -5912,7 +5915,11 @@
       "legsStraight": "jambes tendues",
       "kneesBent": "genoux fléchis",
       "seated": "position assise",
-      "shouldersElevated": "épaules surélevées"
+      "shouldersElevated": "épaules surélevées",
+      "hipFollowsKnee": "les hanches descendent avec les genoux",
+      "otherHandLow": "l’autre main reste en bas",
+      "handsBelowHead": "mains sous la tête",
+      "upperArmInPlane": "bras non dirigé vers la caméra"
     }
   },
   "motionTrend": {

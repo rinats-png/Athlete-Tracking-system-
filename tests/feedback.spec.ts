@@ -29,6 +29,8 @@ import {
   type PlanContext,
   type PlannedHint,
 } from '../src/domain/feedback'
+import { MIN_OBSERVATION_QUALITY as QUALITY_LEAF } from '../src/domain/feedback/quality'
+import { MIN_MEAN_VISIBILITY } from '../src/domain/motionModels/evaluate'
 import { BODIES, filmed, MOVES, takeFrames, type Camera } from './motionModelsSynth'
 
 /**
@@ -82,6 +84,11 @@ const ids = (hs: readonly { id: string }[]) => hs.map((h) => h.id)
 const reasonOf = (held: readonly { id: string; reason: string }[], id: string) => held.find((h) => h.id === id)?.reason ?? null
 
 test.describe('Katalog', () => {
+  test('Mindestqualität der Beobachtungen = Sichtbarkeitsgrenze der Bewegungsmodelle (Blattdatei für den Start, R12.16)', () => {
+    expect(QUALITY_LEAF).toBe(MIN_MEAN_VISIBILITY)
+    expect(MIN_OBSERVATION_QUALITY).toBe(QUALITY_LEAF)
+  })
+
   test('jeder Hinweis hat alle Angaben; Beobachtungen nur über dem Messfehler und mit Mindestqualität', () => {
     const seen = new Set<string>()
     for (const h of HINT_CATALOG) {
