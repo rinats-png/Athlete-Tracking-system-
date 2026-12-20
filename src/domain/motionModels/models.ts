@@ -26,6 +26,16 @@
  * Übung und zählt fremde nicht häufiger als in der verlangten Ansicht.
  * Sonst ist ein überwiegend schräger Zyklus «nicht bewertbar» (Grund
  * `oblique`, Kamerahinweis). Synthetisch, Stufe 3.
+ *
+ * R12.19b (Verwechslungen): zusätzliche Merkmale über Gelenke und Körperteile
+ * hinweg — Arme ruhig bis zum Umkehrpunkt (Kniebeugemuster gegen Umsetzen und
+ * Stoßen), Hantel in der Ablage (Thruster gegen Strecksprung), Schultern auf
+ * Höhe (Schulterdrücken gegen Klimmzug), Hände fest (Klimmzug), Hände am
+ * Körper (Hüftscharnier), Schultern sinken (Dips). Merkmale, die ein
+ * Bestandsprüffall als Pflicht ausschließt, laufen als Hinweis (`advisory`)
+ * mit; Merkmale, die nur eine Ansicht trägt, als `views`. Alle Schwellen
+ * wurden ausschließlich an den Abstimmungsdaten gewählt
+ * (tests/motion/pruefdaten.ts), nie an den Prüfdaten.
  */
 import type { MotionModel, MotionRequirement } from './types'
 
@@ -137,12 +147,165 @@ const LYING_START: MotionRequirement = {
   why: 'Ausgangslage Rückenlage: Rumpf etwa waagerecht (synthetisch −40° bis 3°). Aus dem Stand oder Sitz (Rumpf 55–90°) beginnt kein Sit-up und kein Crunch. 20° lässt eine Unterlage oder einen leicht erhöhten Kopf zu.',
 }
 
+// --- R12.19b: gelenkübergreifende Merkmale und relative Bewegung ------------------------
+//
+// Werte in den Begründungen: Prüfstand R12.3 (Generator tests/motion, Abstimmungsmenge =
+// Teil A der Verwechslungsmatrix, fünf Körperbauten), gemessen im Diagnoselauf zu R12.19b
+// (docs/r12/kennzahlen.md). Synthetisch, keine Messung an Menschen; Erkennungsparameter,
+// keine fachlichen Normen.
+
+/**
+ * Kniebeugemuster: die Arme bleiben bis zum Umkehrpunkt ruhig (gegen das
+ * Umsetzen beim Umsetzen und Stoßen). Frontkniebeuge: Ellbogenwinkel (die
+ * Hände dürfen dort über dem Kopf sein, Overhead Squat), sonst Handhöhe.
+ */
+const ARMS_STEADY: MotionRequirement = {
+  id: 'armsSteady',
+  signal: 'elbow',
+  take: 'preTurnSpan',
+  op: 'atMost',
+  value: 50,
+  basis: 'parameter',
+  optional: true,
+  why: 'Ellbogenwinkel vom Start bis zum Umkehrpunkt: Frontkniebeugen synthetisch 4–9° Spanne; die beim Umsetzen und Stoßen gezählten Kniebeugungen 65–148°. 50° liegt dazwischen. Nicht messbar (Arme verdeckt) entscheidet nicht: die Zählung braucht nur die Beine. Nur bei der Frontkniebeuge: bei starkem Rauschen (Abstimmungsdaten, Rauschen 0,025) schwankt der Winkel gestreckter bzw. locker gehaltener Arme bis 96° (Kniebeuge), dort entscheidet die Handhöhe (`ARMS_STEADY_HANDS`). Nicht beim Thruster: fortlaufend kommt die Hantel beim Absenken aus dem Überkopf in die Ablage.',
+}
+
+/** Kniebeuge, Ausfallschritt, Strecksprung: die Hände steigen bis zum Umkehrpunkt nicht (kein Umsetzen). */
+const ARMS_STEADY_HANDS: MotionRequirement = {
+  id: 'armsSteady',
+  signal: 'wristHeight',
+  take: 'preTurnRise',
+  op: 'atMost',
+  value: 0.75,
+  basis: 'parameter',
+  optional: true,
+  why: 'Anstieg der Hände gegenüber der Schulter vom Start bis zum Umkehrpunkt: Kniebeugen synthetisch höchstens 0,15–0,27 Rumpflängen (Spanne; bei starkem Rauschen 0,025 bis 0,61), Ausfallschritt 0,08–0,14, Strecksprung beim Ausholen bis 0,45 (die Arme schwingen nach hinten; beim Abfangen sinken die Hände aus dem Überkopf — kein Anstieg); beim Umsetzen (Hantel vom Hang an die Schulter) 0,85–1,40. 0,75 liegt dazwischen und ist robuster gegen Rauschen als der Ellbogenwinkel. Grenze: holt die Person die Hantel im ersten Zyklus erst auf den Rücken (Satzvorbereitung), zählt dieser Zyklus nicht. Nicht messbar entscheidet nicht.',
+}
+
+/** Kniebeuge, Ausfallschritt, Strecksprung: die Hände sind am Start nicht über dem Kopf (gegen das Eintauchen beim Stoßen). */
+const HANDS_NOT_OVERHEAD: MotionRequirement = {
+  id: 'handsNotOverhead',
+  signal: 'wristHeight',
+  take: 'min',
+  op: 'atMost',
+  value: 0.65,
+  basis: 'parameter',
+  optional: true,
+  why: 'Beim Stoßen (Umsetzen und Stoßen) bleiben die Hände während des Eintauchens bzw. des Ausfallschritts unter der Hantel über dem Kopf (synthetisch ab +0,81 Rumpflängen über der Schulter). Kniebeuge mit Hantel im Nacken, Ausfallschritt und Strecksprung: höchstens +0,49. 0,65 dazwischen. Gemessen als (robuster) tiefster Wert im Zyklus, nicht am Start: ein einzelnes verrauschtes Startbild lag bei Rauschen 0,025 bis +1,0. Nicht bei der Frontkniebeuge (die Overhead Squat einschließt). Nicht messbar entscheidet nicht.',
+}
+
+/** Thruster: im tiefsten Punkt liegt die Hantel in der Frontablage (Hände mindestens auf Schulterhöhe). */
+const RACK_START: MotionRequirement = {
+  id: 'handsAtShoulder',
+  signal: 'wristHeight',
+  take: 'turn',
+  op: 'atLeast',
+  value: -0.4,
+  basis: 'parameter',
+  optional: true,
+  why: 'Thruster aus der Frontablage: im tiefsten Punkt Hände auf Schulterhöhe, synthetisch +0,07 bis +0,19 Rumpflängen. Strecksprung: Hände an der Hüfte bzw. nach hinten geschwungen (−0,89 bis −0,66). −0,4 wie beim Schulterdrücken. Im tiefsten Punkt statt am Start gemessen: in den Abstimmungsdaten begann eine Wiederholung nach einer Störung mit hängenden Händen (−1,15), die Hantel kam erst auf dem Weg nach unten in die Ablage. Nicht messbar entscheidet nicht.',
+}
+/** Thruster: im tiefsten Punkt liegt die Hantel in der Ablage. */
+const RACK_TURN: MotionRequirement = {
+  id: 'handsAtShoulder',
+  signal: 'wristHeight',
+  take: 'turn',
+  op: 'atMost',
+  value: 0.5,
+  basis: 'definition',
+  optional: true,
+  why: 'Definition «Frontkniebeuge mit Drücken»: im tiefsten Punkt liegt die Hantel in der Ablage (synthetisch +0,25). Beim Stoßen (Umsetzen und Stoßen) sind die Arme im tiefsten Punkt schon gestreckt über dem Kopf (synthetisch +1,0 bis +1,1). 0,5 Rumpflängen ≈ Kopfhöhe (wie `RACK_HIGH`). Fortlaufende Thruster erfüllen beides.',
+}
+
+/** Ausfallschritt: Schrittstellung. */
+const STEP_STANCE: MotionRequirement = {
+  id: 'stepStance',
+  signal: 'ankleStride',
+  take: 'max',
+  op: 'atLeast',
+  value: 0.6,
+  basis: 'parameter',
+  optional: true,
+  advisory: true,
+  views: ['side'],
+  why: 'Nur Hinweis, entscheidet nicht: der Bestandsprüffall R11 (`tests/cameraCounter.spec.ts`, Ausfallschritt als seitliche Figur mit deckungsgleichen Beinen) schließt die Pflicht aus. Seitlich gesehen stehen die Füße im Ausfallschritt deutlich hintereinander (synthetisch 1,55–1,72 Rumpflängen Knöchelabstand); bei Kniebeuge und Strecksprung nebeneinander (0–0,09). Der Abstand bleibt gleich, wenn die Erkennung linkes und rechtes Bein vertauscht (der Grund, warum die Schrittstellung bis R12.2 nicht verlangt war). 0,6 lässt kurze Schritte zu. Nur seitlich bewertet (perspektivabhängig): von vorn verkürzt die Tiefe den Abstand. Ein Knöchel nicht erkannt: entscheidet nicht.',
+}
+
+/** Ausfallschritt: Knie dominiert — auch, wenn die Hüfte des gemessenen (hinteren) Beins gestreckt bleibt. */
+const KNEE_DOMINANT_LUNGE: MotionRequirement = {
+  ...KNEE_AND_HIP,
+  signal: 'kneeDominance',
+  orSignal: 'kneeHipRatio',
+  why: 'Wie `kneeAndHip` (Kniebeugung mindestens 0,8 der Hüftbeugung), aber mit `kneeDominance`: misst der Zähler das hintere Bein, beugt dort das Knie tief (synthetisch bis 66°) bei fast gestreckter Hüfte (165–170°). `kneeHipRatio` fehlt dann (Hüftbeugung unter 15°), und der Zyklus war bis R12.19b «verdeckt» — jede zweite Wiederholung im wechselseitigen Ausfallschritt. Die Hüftbeugung zählt hier mindestens 15°.',
+}
+
+/** Schulterdrücken: die Schultern bleiben im Raum — die Hände bewegen sich, nicht der Körper an festen Händen. */
+const SHOULDERS_STILL: MotionRequirement = {
+  id: 'shouldersStill',
+  signal: 'shoulderLevel',
+  take: 'span',
+  op: 'atMost',
+  value: 0.5,
+  basis: 'parameter',
+  why: 'Beim Drücken bleiben die Schultern auf ihrer Höhe (synthetisch 0,04–0,27 Rumpflängen Schwankung, Prüfstand R12.3); beim Klimmzug steigt der ganze Körper an den festen Händen (0,75–1,07). 0,5 liegt dazwischen und lässt das kurze Eintauchen beim Push Press zu. Ein Vergleich der Handwege allein trennt nicht sicher: je nach Kamerahöhe steigen die Hände beim Drücken im Bild nur 0,36 Rumpflängen.',
+}
+
+/** Klimmzug: die Hände halten die Stange — sie bleiben im Raum, der Körper steigt. */
+const HANDS_FIXED: MotionRequirement = {
+  id: 'handsFixed',
+  signal: 'wristLevel',
+  take: 'span',
+  op: 'atMost',
+  value: 0.4,
+  basis: 'parameter',
+  why: 'Am Klimmzug bewegen sich die Hände im Bild kaum (synthetisch 0,04–0,17 Rumpflängen, Rauschen); beim Latzug kommt die Stange herunter (0,89–1,16). 0,4 wie beim Schulterdrücken.',
+}
+
+/** Dips: die Schultern sinken zu den Händen. */
+const SHOULDERS_SINK: MotionRequirement = {
+  id: 'shouldersSink',
+  signal: 'wristHeight',
+  take: 'rise',
+  op: 'atLeast',
+  value: 0.1,
+  basis: 'parameter',
+  optional: true,
+  why: 'Nicht messbar (Handgelenke verdeckt) entscheidet nicht. Definition Dip: der Körper senkt sich zwischen den Holmen, die Schultern kommen den Händen näher — die Hand steigt gegenüber der Schulter (synthetisch 0,48–0,63 Rumpflängen). Bei einem flachen Dip mit 35° Ellbogenbeugung (Mindestumfang) dreht der Oberarm etwa 35°: rund 0,65 · (1 − cos 35°) ≈ 0,12. 0,1 liegt darunter und über dem Rauschen (etwa 0,03).',
+}
+
+/**
+ * Latzug: Sitz und ruhige Hüfte — nur Hinweis (`advisory`). Der Bestandsprüffall
+ * R11 (`tests/cameraCounter.spec.ts`, Latzug) verwendet die Klimmzugfigur (Körper
+ * steigt, Hände fest); als Pflicht zählte er nicht mehr. Offene Entscheidung
+ * (docs/r12/kennzahlen.md).
+ */
+const SEATED_HINT: MotionRequirement = {
+  id: 'seated',
+  signal: 'hipOverKnee',
+  take: 'start',
+  op: 'atMost',
+  value: 0.5,
+  basis: 'parameter',
+  advisory: true,
+  why: 'Im Sitz liegt die Hüfte etwa auf Kniehöhe, von vorn verkürzt der Oberschenkel zur Kamera (synthetisch 0,05–0,35 Rumpflängen); stehend oder hängend deutlich darüber (Schulterdrücken 0,73–1,07, Klimmzug 0,5–1,1). 0,5 dazwischen. Nur Hinweis.',
+}
+const HIP_STILL_HINT: MotionRequirement = {
+  id: 'hipStill',
+  signal: 'hipLevel',
+  take: 'span',
+  op: 'atMost',
+  value: 0.35,
+  basis: 'parameter',
+  advisory: true,
+  why: 'Im Sitz bleibt die Hüfte im Bild fast stehen (synthetisch 0,04–0,31 Rumpflängen Spanne); beim Klimmzug steigt der Körper (0,76–1,15). 0,35 über dem Latzug. Nur Hinweis.',
+}
+
 // --- Modelle ---------------------------------------------------------------------------
 
 const SQUAT_LIMITS = [
-  'Ausfallschritt, Kniebeuge, Strecksprung und Thruster ohne Drücken sind im Kniebeugemuster nicht unterscheidbar (gleicher Winkelverlauf der sichtbaren Seite).',
+  'Kniebeuge, Frontkniebeuge, Strecksprung ohne Absprung und Thruster ohne Drücken sind im Kniebeugemuster nicht unterscheidbar (gleicher Winkelverlauf der sichtbaren Seite). Der Thruster verlangt seit R12.19b die Hantel in der Ablage; Umsetzen und Stoßen scheidet über die ruhigen Arme aus.',
   'Kniebeugen mit stark vorgeneigtem Rumpf und Sumo-Kreuzheben überlappen beim Verhältnis Knie-/Hüftbeugung (0,7–0,85).',
-  'Lage der Hände wird nicht verlangt (die synthetischen Bestandsabläufe zeigen hängende Arme).',
+  'Die Lage der Hände wird nicht verlangt (die synthetischen Bestandsabläufe zeigen hängende Arme); verlangt wird seit R12.19b nur, dass die Arme bis zum Umkehrpunkt ruhig bleiben und (außer bei der Frontkniebeuge, die Overhead Squat einschließt) die Hände am Start nicht über dem Kopf sind.',
 ]
 
 /**
@@ -166,12 +329,12 @@ const CLEAN_RACK_HOLD_S = 0.5
 const KB_RACK_HOLD_S = 0.3
 
 export const MOTION_MODELS: Record<string, MotionModel> = {
-  back_squat: { id: 'back_squat', laterality: 'bilateral', requires: [KNEE_AND_HIP, HIP_DESCENDS, HIP_FOLLOWS_KNEE], sequence: [], suitability: 'suitable', stage: 3, oblique: { assessable: false, why: 'Schräg zählt die eigene Übung, unterscheidet aber schlechter: im Prüfstand R12.3 (45° und 135°, fünf Körperbauten) zählte die Regel Kreuzheben 43 von 40 (seitlich 0), Hip Thrust 36 von 80 (seitlich 0) und Glute Bridge 35 von 80 (seitlich 7). Der Bildwinkel von Knie und Hüfte ist schräg verzerrt.' }, limits: SQUAT_LIMITS },
-  front_squat: { id: 'front_squat', laterality: 'bilateral', requires: [KNEE_AND_HIP, HIP_DESCENDS, HIP_FOLLOWS_KNEE], sequence: [], suitability: 'suitable', stage: 3, oblique: { assessable: false, why: 'Wie Kniebeuge: schräg Kreuzheben, Hip Thrust und Glute Bridge mitgezählt (Prüfstand R12.3).' }, limits: SQUAT_LIMITS },
+  back_squat: { id: 'back_squat', laterality: 'bilateral', requires: [KNEE_AND_HIP, HIP_DESCENDS, HIP_FOLLOWS_KNEE, ARMS_STEADY_HANDS, HANDS_NOT_OVERHEAD], sequence: [], suitability: 'suitable', stage: 3, oblique: { assessable: false, why: 'Schräg zählt die eigene Übung, unterscheidet aber schlechter: im Prüfstand R12.3 (45° und 135°, fünf Körperbauten) zählte die Regel Kreuzheben 43 von 40 (seitlich 0), Hip Thrust 36 von 80 (seitlich 0) und Glute Bridge 35 von 80 (seitlich 7). Der Bildwinkel von Knie und Hüfte ist schräg verzerrt.' }, limits: SQUAT_LIMITS },
+  front_squat: { id: 'front_squat', laterality: 'bilateral', requires: [KNEE_AND_HIP, HIP_DESCENDS, HIP_FOLLOWS_KNEE, ARMS_STEADY], sequence: [], suitability: 'suitable', stage: 3, oblique: { assessable: false, why: 'Wie Kniebeuge: schräg Kreuzheben, Hip Thrust und Glute Bridge mitgezählt (Prüfstand R12.3).' }, limits: SQUAT_LIMITS },
   thruster: {
     id: 'thruster',
     laterality: 'bilateral',
-    requires: [KNEE_AND_HIP, HIP_DESCENDS, HIP_FOLLOWS_KNEE],
+    requires: [KNEE_AND_HIP, HIP_DESCENDS, HIP_FOLLOWS_KNEE, RACK_START, RACK_TURN],
     sequence: [],
     suitability: 'limited',
     stage: 3,
@@ -181,7 +344,7 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
   squat_jump: {
     id: 'squat_jump',
     laterality: 'bilateral',
-    requires: [KNEE_AND_HIP, HIP_DESCENDS, HIP_FOLLOWS_KNEE],
+    requires: [KNEE_AND_HIP, HIP_DESCENDS, HIP_FOLLOWS_KNEE, ARMS_STEADY_HANDS, HANDS_NOT_OVERHEAD],
     sequence: [],
     suitability: 'limited',
     stage: 3,
@@ -200,9 +363,12 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
     id: 'lunge',
     laterality: 'bilateral',
     requires: [
-      KNEE_AND_HIP,
+      KNEE_DOMINANT_LUNGE,
       HIP_DESCENDS,
       HIP_FOLLOWS_KNEE,
+      ARMS_STEADY_HANDS,
+      HANDS_NOT_OVERHEAD,
+      STEP_STANCE,
       {
         id: 'feetStayDown',
         signal: 'lowFootLevel',
@@ -217,7 +383,7 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
     suitability: 'limited',
     stage: 3,
     oblique: { assessable: false, why: 'Schräg zählte die Regel im Prüfstand R12.3 nur 4 von 40 Ausfallschritten (45°), dazu wie die Kniebeuge fremde Übungen.' },
-    limits: ['Ausfallschritt und Kniebeuge sind nicht unterscheidbar (Schrittstellung wird nicht verlangt: in der Seitenansicht vertauscht die Erkennung linkes und rechtes Bein häufig).', 'Gezählt wird die sichtbare Seite; beim Seitenwechsel im Satz ändert sich die gemessene Seite.'],
+    limits: ['Ausfallschritt, Kniebeuge und Strecksprung sind nicht unterscheidbar: die Schrittstellung wird seit R12.19b seitlich gemessen und gemeldet, aber nicht verlangt, weil der Bestandsprüffall den Ausfallschritt mit deckungsgleichen Beinen zeigt (Vorschlag in docs/r12/bewegungsmodelle.md §6.2).', 'Gezählt wird die sichtbare Seite; beim Seitenwechsel im Satz ändert sich die gemessene Seite.'],
   },
   deadlift: {
     id: 'deadlift',
@@ -266,7 +432,11 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
     suitability: 'limited',
     stage: 3,
     oblique: { assessable: true, why: 'Im Prüfstand R12.3 schräg (45° und 135°) 80 von 80 gezählt; fremde Übungen wie seitlich (Kettlebell Swing und Clean & Press sind bekannte Grenzen).' },
-    limits: ['Kettlebell-Schwung erfüllt das Merkmal und zählt hier mit (die Armhaltung wird nicht verlangt, weil Good Morning die Hände an den Schultern hat).'],
+    limits: [
+      'Kettlebell-Schwung erfüllt das Merkmal und zählt hier mit (die Armhaltung wird nicht verlangt, weil Good Morning die Hände an den Schultern hat).',
+      'Kettlebell Clean & Press seitlich mit verdeckter Arbeitshand zählt mit: sichtbar ist nur die freie Hand, die am Körper bleibt (Abstimmungsdaten R12.19b: 31 von 16 Wiederholungen seitlich, von vorn und schräg 0). Die Arbeitshand zur Kamera trennt die Übungen («Hände am Körper»).',
+      'Start in der Beugung (Hantel vom Boden) ist kein Hüftscharnier dieser Regel: Rumänisches Kreuzheben und Good Morning beginnen im Stand (erste Phase exzentrisch); vom Boden zählt die Regel Kreuzheben.',
+    ],
   },
   kettlebell_swing: {
     id: 'kettlebell_swing',
@@ -356,6 +526,7 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
       },
       HANDS_BELOW_HEAD,
       UPPER_ARM_IN_PLANE_DIP,
+      SHOULDERS_SINK,
       {
         id: 'armAtSide',
         signal: 'shoulder',
@@ -394,6 +565,7 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
         basis: 'parameter',
         why: 'Beim Klimmzug hebt sich der Körper zur Stange (synthetisch 0,44 Rumpflängen beim halben, 0,77 beim ganzen Weg); beim Latzug sitzt der Körper fest und die Stange kommt herunter. 0,25 trennt beide und lässt Teilwiederholungen zu.',
       },
+      HANDS_FIXED,
     ],
     sequence: [],
     suitability: 'suitable',
@@ -424,12 +596,14 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
         why: 'Wie oben, bei der Zählung (Rückweg der Stange nach oben, synthetisch 0,71). R12.2b (Befund R12.3): am Satzende zählte das Absenken der Arme nach dem Loslassen der Stange als weitere Wiederholung — dabei kommen die Hände nicht wieder über den Kopf.',
       },
       TRUNK_UPRIGHT(55, 'Latzug im Sitz: Rumpf aufrecht bis leicht zurückgelehnt (synthetisch 80–90°). Bankdrücken im Liegen (Rumpf waagerecht) nicht — R12.2b, Befund R12.3 §8.2 Nr. 4: es zählte bis dahin zu 100 %.'),
+      SEATED_HINT,
+      HIP_STILL_HINT,
     ],
     sequence: [],
     suitability: 'limited',
     stage: 3,
     oblique: { assessable: true, why: 'Wie Klimmzug: senkrechter Weg, im Prüfstand R12.3 schräg 78 von 80 gezählt, fremde Übungen wie frontal.' },
-    limits: ['Ein Klimmzug zählt hier mit: dass der Körper sitzen bleibt, wird nicht verlangt (der synthetische Bestandsablauf hebt den Körper).'],
+    limits: ['Ein Klimmzug, Schulterdrücken und der Thruster zählen hier mit: Sitz und ruhige Hüfte werden seit R12.19b gemessen und als Hinweis gemeldet («Sitzposition nicht erkannt», «Hüfte bewegt sich mit»), aber nicht verlangt, weil der synthetische Bestandsablauf den Körper hebt (Vorschlag in docs/r12/bewegungsmodelle.md §6.2).'],
   },
   bent_over_row: {
     id: 'bent_over_row',
@@ -488,12 +662,13 @@ export const MOTION_MODELS: Record<string, MotionModel> = {
         why: 'Ausgangsstellung: Hantel auf Schulterhöhe (synthetisch 0,43 Rumpflängen darüber). Hängende Arme (um −1) nicht. −0,4 lässt eine tiefere Ablage auf der Brust zu.',
       },
       HANDS_OVERHEAD_TURN(0.2),
+      SHOULDERS_STILL,
     ],
     sequence: [],
     suitability: 'suitable',
     stage: 3,
     oblique: { assessable: false, why: 'Schräg (45°) zählte die Regel im Prüfstand R12.3 5 von 40 Wiederholungen (frontal 32).' },
-    limits: ['Schulterdrücken, Push Press und Split Jerk sind nicht unterscheidbar (Beinarbeit wird nicht ausgewertet).'],
+    limits: ['Schulterdrücken, Push Press und Split Jerk sind nicht unterscheidbar (Beinarbeit wird nicht ausgewertet).', 'Latzug hat im Bild denselben Armweg (Hände zwischen Schulter und über dem Kopf, Schultern auf Höhe) und zählt mit; der Sitz trennt nicht, weil Schulterdrücken auch sitzend ausgeführt wird.'],
   },
   bench_press: {
     id: 'bench_press',

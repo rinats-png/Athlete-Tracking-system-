@@ -5887,7 +5887,8 @@
       "fewFrames": "zu wenige Bilder",
       "sequence": "Ablauf unvollständig",
       "landing": "Landung nach dem Sprung",
-      "oblique": "Kamera steht schräg – genau seitlich bzw. von vorn aufstellen"
+      "oblique": "Kamera steht schräg – genau seitlich bzw. von vorn aufstellen",
+      "workingHandMissing": "Arbeitshand nicht erkannt"
     },
     "req": {
       "trunkUpright": "Oberkörper aufrecht",
@@ -5919,7 +5920,20 @@
       "hipFollowsKnee": "Hüfte sinkt mit dem Knie",
       "otherHandLow": "andere Hand bleibt unten",
       "handsBelowHead": "Hände unter Kopfhöhe",
-      "upperArmInPlane": "Oberarm nicht zur Kamera"
+      "upperArmInPlane": "Oberarm nicht zur Kamera",
+      "armsSteady": "Arme ruhig",
+      "stepStance": "Füße hintereinander",
+      "shouldersStill": "Schultern bleiben auf Höhe",
+      "handsFixed": "Hände bleiben an der Stange",
+      "shouldersSink": "Schultern sinken",
+      "hipStill": "Hüfte bleibt ruhig",
+      "handsNotOverhead": "Hände nicht über dem Kopf"
+    },
+    "hint": {
+      "notSeated": "Sitzposition nicht erkannt",
+      "hipMoves": "Hüfte bewegt sich mit",
+      "workingHandMissing": "Arbeitshand nicht erkannt – Arbeitsseite zur Kamera drehen",
+      "uncertainPoints": "Einzelne Körperpunkte unsicher – Wiederholung nicht bewertet"
     }
   },
   "motionTrend": {

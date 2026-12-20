@@ -5887,7 +5887,8 @@
       "fewFrames": "te weinig beelden",
       "sequence": "verloop onvolledig",
       "landing": "landing na de sprong",
-      "oblique": "camera staat schuin – precies van opzij of van voren opstellen"
+      "oblique": "camera staat schuin – precies van opzij of van voren opstellen",
+      "workingHandMissing": "werkhand niet herkend"
     },
     "req": {
       "trunkUpright": "bovenlichaam rechtop",
@@ -5919,7 +5920,20 @@
       "hipFollowsKnee": "heup zakt mee met de knie",
       "otherHandLow": "andere hand blijft laag",
       "handsBelowHead": "handen onder hoofdhoogte",
-      "upperArmInPlane": "bovenarm niet naar de camera"
+      "upperArmInPlane": "bovenarm niet naar de camera",
+      "armsSteady": "armen rustig",
+      "stepStance": "voeten achter elkaar",
+      "shouldersStill": "schouders blijven op hoogte",
+      "handsFixed": "handen blijven aan de stang",
+      "shouldersSink": "schouders zakken",
+      "hipStill": "heup blijft stil",
+      "handsNotOverhead": "handen niet boven het hoofd"
+    },
+    "hint": {
+      "notSeated": "zithouding niet herkend",
+      "hipMoves": "heup beweegt mee",
+      "workingHandMissing": "werkhand niet herkend – draai de werkzijde naar de camera",
+      "uncertainPoints": "enkele lichaamspunten onzeker – herhaling niet beoordeeld"
     }
   },
   "motionTrend": {

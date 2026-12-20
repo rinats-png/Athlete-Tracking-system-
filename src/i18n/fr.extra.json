@@ -5887,7 +5887,8 @@
       "fewFrames": "trop peu d’images",
       "sequence": "enchaînement incomplet",
       "landing": "réception après le saut",
-      "oblique": "caméra en biais – la placer exactement de côté ou de face"
+      "oblique": "caméra en biais – la placer exactement de côté ou de face",
+      "workingHandMissing": "main de travail non détectée"
     },
     "req": {
       "trunkUpright": "buste droit",
@@ -5919,7 +5920,20 @@
       "hipFollowsKnee": "les hanches descendent avec les genoux",
       "otherHandLow": "l’autre main reste en bas",
       "handsBelowHead": "mains sous la tête",
-      "upperArmInPlane": "bras non dirigé vers la caméra"
+      "upperArmInPlane": "bras non dirigé vers la caméra",
+      "armsSteady": "bras stables",
+      "stepStance": "pieds l’un derrière l’autre",
+      "shouldersStill": "épaules à hauteur constante",
+      "handsFixed": "mains restent sur la barre",
+      "shouldersSink": "épaules descendent",
+      "hipStill": "hanches immobiles",
+      "handsNotOverhead": "mains pas au-dessus de la tête"
+    },
+    "hint": {
+      "notSeated": "position assise non détectée",
+      "hipMoves": "les hanches bougent aussi",
+      "workingHandMissing": "main de travail non détectée – tournez le côté de travail vers la caméra",
+      "uncertainPoints": "certains points du corps incertains – répétition non évaluée"
     }
   },
   "motionTrend": {

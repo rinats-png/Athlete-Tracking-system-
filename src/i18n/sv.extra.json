@@ -5887,7 +5887,8 @@
       "fewFrames": "för få bilder",
       "sequence": "förlopp ofullständigt",
       "landing": "landning efter hoppet",
-      "oblique": "kameran står snett – ställ den exakt från sidan eller framifrån"
+      "oblique": "kameran står snett – ställ den exakt från sidan eller framifrån",
+      "workingHandMissing": "arbetshand inte igenkänd"
     },
     "req": {
       "trunkUpright": "överkropp upprätt",
@@ -5919,7 +5920,20 @@
       "hipFollowsKnee": "höften sänks med knät",
       "otherHandLow": "den andra handen stannar nere",
       "handsBelowHead": "händer under huvudhöjd",
-      "upperArmInPlane": "överarm inte mot kameran"
+      "upperArmInPlane": "överarm inte mot kameran",
+      "armsSteady": "armarna stilla",
+      "stepStance": "fötterna bakom varandra",
+      "shouldersStill": "axlarna stannar i höjd",
+      "handsFixed": "händerna stannar på stången",
+      "shouldersSink": "axlarna sänks",
+      "hipStill": "höften stilla",
+      "handsNotOverhead": "händerna inte över huvudet"
+    },
+    "hint": {
+      "notSeated": "sittställning inte igenkänd",
+      "hipMoves": "höften rör sig med",
+      "workingHandMissing": "arbetshand inte igenkänd – vänd arbetssidan mot kameran",
+      "uncertainPoints": "enstaka kroppspunkter osäkra – repetitionen inte bedömd"
     }
   },
   "motionTrend": {

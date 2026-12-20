@@ -76,9 +76,24 @@ export type SignalId =
   | 'shoulderLevel'
   /** Höhe des tieferen Fußes im Bild (−y), nur als Weg relativ zur Ausgangsstellung. */
   | 'lowFootLevel'
+  /** Höhe der Handmitte im Bild (−y), nur als Weg relativ zur Ausgangsstellung: bewegen sich die Hände im Raum (R12.19b)? */
+  | 'wristLevel'
+  /**
+   * Abstand der Knöchel waagerecht im Bild / Rumpflänge, nur wenn BEIDE erkannt
+   * sind (R12.19b): Schrittstellung in der Seitenansicht. Vertauscht die
+   * Erkennung linkes und rechtes Bein, bleibt der Abstand gleich.
+   */
+  | 'ankleStride'
+  /**
+   * Kniebeugung / Hüftbeugung wie `kneeHipRatio`, aber die Hüftbeugung mit
+   * mindestens 15° gerechnet (R12.19b): bleibt die Hüfte gestreckt, während das
+   * Knie tief beugt (hinteres Bein im Ausfallschritt), ist der Wert groß statt
+   * fehlend.
+   */
+  | 'kneeDominance'
 
 /** Signale, die eine absolute Bildhöhe sind: nur als Weg relativ zur Ausgangsstellung auswertbar (geteilt durch deren Rumpflänge). */
-export const LEVEL_SIGNALS: ReadonlySet<SignalId> = new Set<SignalId>(['hipLevel', 'shoulderLevel', 'lowFootLevel'])
+export const LEVEL_SIGNALS: ReadonlySet<SignalId> = new Set<SignalId>(['hipLevel', 'shoulderLevel', 'lowFootLevel', 'wristLevel'])
 
 /** Welche Körperpunkte ein Signal braucht (für Aufstellhilfe und Sichtbarkeit). */
 export const SIGNAL_POINTS: Record<SignalId, readonly BodyPoint[]> = {
@@ -101,6 +116,9 @@ export const SIGNAL_POINTS: Record<SignalId, readonly BodyPoint[]> = {
   hipLevel: ['hip', 'shoulder'],
   shoulderLevel: ['shoulder', 'hip'],
   lowFootLevel: ['ankle', 'shoulder', 'hip'],
+  wristLevel: ['wrist', 'shoulder', 'hip'],
+  ankleStride: ['ankle', 'shoulder', 'hip'],
+  kneeDominance: ['shoulder', 'hip', 'knee', 'ankle'],
 }
 
 export type Signals = Partial<Record<SignalId, number>>
@@ -274,6 +292,17 @@ export function frameSignals(lm: readonly PosePoint[] | null, side: 0 | 1, aspec
       return hipFlex < RATIO_MIN_HIP_FLEX ? null : (180 - angleAt(h, k, a, aspect)) / hipFlex
     }),
   )
+  set(
+    'kneeDominance',
+    firstSide((s) => {
+      const sh = at('shoulder', s)
+      const h = at('hip', s)
+      const k = at('knee', s)
+      const a = at('ankle', s)
+      if (!sh || !h || !k || !a) return null
+      return (180 - angleAt(h, k, a, aspect)) / Math.max(RATIO_MIN_HIP_FLEX, 180 - angleAt(sh, h, k, aspect))
+    }),
+  )
   if (T) {
     const above = (p: BodyPoint, ref: BodyPoint) =>
       firstSide((s) => {
@@ -326,6 +355,9 @@ export function frameSignals(lm: readonly PosePoint[] | null, side: 0 | 1, aspec
     if (sMid) set('shoulderLevel', -sMid.y)
     const feet = [at('ankle', 0), at('ankle', 1)].filter((p): p is PosePoint => p != null)
     if (feet.length) set('lowFootLevel', -Math.max(...feet.map((p) => p.y)))
+    if (wMid) set('wristLevel', -wMid.y)
+    const [la, ra] = [at('ankle', 0), at('ankle', 1)]
+    if (la && ra) set('ankleStride', Math.abs((la.x - ra.x) * aspect) / T)
   }
 
   return { values, torso: T, view }
