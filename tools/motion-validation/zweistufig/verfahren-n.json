@@ -1,0 +1,167 @@
+{
+ "zweck": "R13.22-N: festgelegte Verfahren für die spätere Endauswertung der zweistufigen Erkennung (Stufe 1 «mit der Übung vereinbar?» vor dem Zähler). Nicht von N ausgeführt: die Testgruppen gehören der unabhängigen Endauswertung.",
+ "stufe1Version": "stufe1-v3",
+ "verfahren": [
+  {
+   "name": "direkt",
+   "beschreibung": "Zähler der App unverändert (Stufe 2 allein)"
+  },
+  {
+   "name": "fuss",
+   "beschreibung": "Stufe 1 fest: anhaltendes Abheben eines Fußes über der Grenze",
+   "merkmal": "abhebenP80",
+   "einheit": "Rumpflängen",
+   "grenze": 0.5,
+   "familien": [
+    "beugen",
+    "huefte",
+    "ausfall"
+   ],
+   "sichtBeidseitig": 0.7
+  },
+  {
+   "name": "fuss2",
+   "beschreibung": "Stufe 1 fest, nachträglich nach Sichtung der 4 MediaPipe-Ausreißer festgelegt: anhaltendes Abheben UND wechselnde Fußhöhen-Differenz",
+   "merkmal": "abhebenP80",
+   "grenze": 0.5,
+   "und": {
+    "merkmal": "knoechelWechsel",
+    "grenze": 0.6
+   },
+   "familien": [
+    "beugen",
+    "huefte",
+    "ausfall"
+   ],
+   "sichtBeidseitig": 0.7,
+   "kennzeichnung": "nachträgliche Entwicklung"
+  },
+  {
+   "name": "regel",
+   "beschreibung": "Stufe 1 aus Quantilschranken der Trainings-Positiven je Familie, strengste Stufe mit innerer Retention ≥ 99 %",
+   "merkmale": {
+    "beugen": [
+     [
+      "abhebenP80",
+      "max"
+     ],
+     [
+      "knoechelWechsel",
+      "max"
+     ],
+     [
+      "kniedifferenz",
+      "max"
+     ],
+     [
+      "kniePaar",
+      "min"
+     ],
+     [
+      "huefteSenkt",
+      "min"
+     ]
+    ],
+    "huefte": [
+     [
+      "abhebenP80",
+      "max"
+     ],
+     [
+      "knoechelWechsel",
+      "max"
+     ],
+     [
+      "kniedifferenz",
+      "max"
+     ],
+     [
+      "rumpfUmfang",
+      "min"
+     ],
+     [
+      "huefteSenkt",
+      "max"
+     ]
+    ],
+    "ausfall": [
+     [
+      "abhebenP80",
+      "max"
+     ],
+     [
+      "huefteSenkt",
+      "min"
+     ]
+    ]
+   },
+   "stufen": [
+    {
+     "q": 0.95,
+     "d": 0
+    },
+    {
+     "q": 0.97,
+     "d": 0
+    },
+    {
+     "q": 0.99,
+     "d": 0
+    },
+    {
+     "q": 1,
+     "d": 0
+    },
+    {
+     "q": 1,
+     "d": 0.1
+    },
+    {
+     "q": 1,
+     "d": 0.25
+    },
+    {
+     "q": 1,
+     "d": 0.5
+    },
+    {
+     "q": 1,
+     "d": 1
+    },
+    {
+     "q": 1,
+     "d": 2
+    }
+   ],
+   "sichtBeidseitig": 0.7
+  },
+  {
+   "name": "regel-sauber",
+   "beschreibung": "wie regel, beidseitige Merkmale schon ab Sichtbarkeit 0,5 (nur für saubere Punkte)",
+   "sichtBeidseitig": 0.5
+  },
+  {
+   "name": "logistisch",
+   "beschreibung": "L2-logistische Regression auf Atypie-Merkmalen der Familie (Top-4 nach AUC auf der Trainingsfalte), Schwelle behält 99 % der Trainings-Positiven"
+  }
+ ],
+ "metriken": [
+  "Anteil Negativfälle mit ≥ 1 Zählung (Wilson 95 %, Bootstrap über Personen)",
+  "Zählungen je Fall",
+  "Fehlzählungen je Minute Aufnahmezeit",
+  "Positiv: Trefferquote, Präzision, F1 je Ereignis, exakter Satzanteil",
+  "MyDeadlift: Anteil Videos mit genau einer Zählung je Punktquelle",
+  "getrennt je Video, Person, Übung, Perspektive, Ereignis; schlechteste Person; Median je Person; Anteil zuverlässig auswertbar"
+ ],
+ "entscheidungskriterien": {
+  "uebernahme": "Stufe 1 gilt als empfohlen, wenn (a) die Negativ-Fehlzählrate der realen Herkunft gegenüber direkt sinkt und die Wilson-Intervalle sich nicht vollständig überdecken, (b) kein Positiv-Verlust > 1 Prozentpunkt Trefferquote je Herkunft, (c) kein Verlust exakter MyDeadlift-Videos > 2 Prozentpunkte je Punktquelle ohne Begründung, (d) keine Verschlechterung der schlechtesten Person.",
+  "ziele": {
+   "kurzfristig": 0.05,
+   "mittelfristig": 0.02,
+   "langfristig": 0.01,
+   "nachweis": "obere Wilson-Grenze unter dem Ziel"
+  },
+  "sperre": "Testgruppen (MyDeadlift S04/S07, M S01/S06/S08, F05/F06/F10, N/P-Testgruppen, S: jedes fünfte Rezept) dürfen nicht zur Anpassung benutzt werden; Anpassung nur auf Entwicklung/Kalibrierung."
+ },
+ "hash": "2582cdc5ed3cbeea"
+}
