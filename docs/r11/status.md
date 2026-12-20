@@ -12,11 +12,11 @@ berechnet, nicht geschätzt.
 | R11.3 | Unabhängige Bildprüfung A–D, Abnahmeansicht | fertig; nach Nachbesserung A 92 · B 36 · C 0 · D 0 (16 von 30 Credits) | `bildabnahme.md` |
 | R11.4 | Sportwissenschaftliche Validierung | fertig: 68 Formeln (A 30 · B 18 · C 20), Shuttle-Run kritisch behoben | `sportwissenschaft.md` |
 | R11.5 | Langzeitsimulation 20 Profile, 6/12 Monate | fertig: 24 Profile; UTC-Tag offen (hoch) | `langzeitsimulation.md` |
-| R11.6 | Offline und Datenintegrität | läuft | `datenintegritaet.md` |
+| R11.6 | Offline und Datenintegrität | fertig: 2 hoch, 5 mittel, 4 gering behoben; Sperre Abgleich ↔ zwei Tabs offen | `datenintegritaet.md` |
 | R11.7 | Performance und Skalierung | läuft | `performance.md` |
 | R11.8 | UX/UI alle Breiten, 8 Sprachen | läuft (Abtastung) | `ux-ui.md` |
 | R11.9 | Kamera, Sensoren, Bewegungsanalyse | fertig: B1–B6 behoben, Echtgeräteplan | `bewegungsanalyse.md`, `echtgeraete-pruefplan.md` |
-| R11.10 | Sicherheit und Datenschutz | fertig: 2 hoch behoben; npm audit offen (Freigabe) | `sicherheit.md` |
+| R11.10 | Sicherheit und Datenschutz | fertig: 2 hoch behoben, S-08 und S-10 nachgezogen; npm audit offen (Freigabe) | `sicherheit.md` |
 | R11.11 | Freemium und Monetarisierung | fertig: Schranken- und Abo-Lücken als Betreiberentscheidung | `monetarisierung.md` |
 | R11.12 | Wettbewerbsvergleich | fertig | `wettbewerbsvergleich.md` |
 | R11.13 | Unabhängige Abschlussprüfung, volle Suite | wartet | `abschlussbericht.md` |
@@ -39,3 +39,7 @@ berechnet, nicht geschätzt.
 - R11.8: Überlauf im Tagebuch bei 320 px und zu kleine Link-Trefferflächen behoben. Abtastung: 792 Ansichten.
 - R11.9 zusammengeführt: 97 Prüffälle grün.
 - R11.5 und R11.2 zusammengeführt.
+- R11.10 S-08 (Cron-Geheimnis in konstanter Zeit) und S-10 (Importgrenze 25 MB) behoben.
+- R11.6 zusammengeführt: zwei Tabs verlieren keine Einträge mehr, verlorene Abgleichsantwort erzeugt keinen
+  Scheinkonflikt, neue App-Fassung lädt nicht mitten in der Eingabe, doppeltes Speichern im Testlauf abgefangen.
+  Offen (mittel): Abgleich und zweiter Tab sind nicht gegeneinander gesperrt (`navigator.locks`).
