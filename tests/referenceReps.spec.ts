@@ -6,6 +6,7 @@ import { counterQuality, finishCounter, startCounter, stepCounter, type CounterS
 import { romUncertainty } from '../src/domain/feedback/observe'
 import { tempoBandsFor } from '../src/domain/repTempo'
 import { compareToReference, evaluateReference, finishReferenceRecording, keepReferences, referenceFor, REFERENCE_LIMITS, REFERENCE_MAX, type ReferenceRepsV1 } from '../src/domain/referenceReps'
+import { currentReferences, REFERENCE_ALGO } from '../src/domain/referenceRecord'
 import { DEFAULT_SETTINGS, finishFeedback, inputFromCounter } from '../src/domain/feedback'
 import { calibrate, collectNewReps, pushBiomechFrame, pushCalibrationFrame, startBiomech, startCalibration, summarizeCalibration, type RepFeatures } from '../src/domain/biomech'
 import { attemptText, referenceLineText, referenceSummaryLines } from '../src/features/workout/feedback/hintText'
@@ -125,7 +126,7 @@ test.describe('Referenzwiederholungen: Aufnahme und Auswahl', () => {
 })
 
 test.describe('Referenzwiederholungen: Ablage getrennt nach Übung, Ansicht und Modell', () => {
-  const ref = (id: string, o: Partial<ReferenceRepsV1>, at: string): ReferenceRepsV1 => ({ v: 1, id, createdAt: at, algo: 'kydon-refreps-1', rule: 'back_squat', view: 'side', model: MODEL, unit: 'deg', n: 3, rejected: 0, roms: [90, 91, 92], rom: { mean: 91, u: 1 }, top: { mean: 170, u: 0.5 }, bottom: { mean: 79, u: 0.5 }, firstShare: { mean: 0.6, u: 0.03 }, concentricS: { mean: 0.9, u: 0.05 }, eccentricS: { mean: 1.4, u: 0.05 }, totalS: { mean: 2.3, u: 0.07 }, fps: 30, noise: 0.4, ...o })
+  const ref = (id: string, o: Partial<ReferenceRepsV1>, at: string): ReferenceRepsV1 => ({ v: 1, id, createdAt: at, algo: REFERENCE_ALGO, rule: 'back_squat', view: 'side', model: MODEL, unit: 'deg', n: 3, rejected: 0, roms: [90, 91, 92], rom: { mean: 91, u: 1 }, top: { mean: 170, u: 0.5 }, bottom: { mean: 79, u: 0.5 }, firstShare: { mean: 0.6, u: 0.03 }, concentricS: { mean: 0.9, u: 0.05 }, eccentricS: { mean: 1.4, u: 0.05 }, totalS: { mean: 2.3, u: 0.07 }, fps: 30, noise: 0.4, ...o })
 
   test('je Schlüssel nur die jüngste, Auswahl genau passend, ohne Modell keine', () => {
     let list: ReferenceRepsV1[] = []
@@ -141,6 +142,14 @@ test.describe('Referenzwiederholungen: Ablage getrennt nach Übung, Ansicht und 
     expect(referenceFor(list, 'back_squat', 'oblique', MODEL)).toBeNull()
     expect(referenceFor(list, 'back_squat', 'side', null)).toBeNull()
     expect(referenceFor(list, 'deadlift', 'side', MODEL)).toBeNull()
+    // Veraltete Fassung (R12.19f): bleibt im Bestand, wird aber weder gezeigt noch angewandt; eine neue ersetzt sie.
+    const old = keepReferences(list, ref('alt', { rule: 'deadlift', algo: 'kydon-refreps-1' }, '2026-12-06T10:00:00.000Z'))
+    expect(old.map((r) => r.id)).toContain('alt')
+    expect(referenceFor(old, 'deadlift', 'side', MODEL)).toBeNull()
+    expect(currentReferences(old).map((r) => r.id)).toEqual(['e', 'd', 'c', 'b'])
+    const renewed = keepReferences(old, ref('neu', { rule: 'deadlift' }, '2026-12-07T10:00:00.000Z'))
+    expect(renewed.map((r) => r.id)).not.toContain('alt')
+    expect(referenceFor(renewed, 'deadlift', 'side', MODEL)!.id).toBe('neu')
     let many: ReferenceRepsV1[] = []
     for (let i = 0; i < REFERENCE_MAX + 5; i++) many = keepReferences(many, ref(`r${i}`, { rule: `rule_${i}` }, `2026-11-${String((i % 28) + 1).padStart(2, '0')}T10:00:00.000Z`))
     expect(many).toHaveLength(REFERENCE_MAX)

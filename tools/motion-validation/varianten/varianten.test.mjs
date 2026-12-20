@@ -74,15 +74,22 @@ test('Modellpatches sind nach dem Lauf zurückgesetzt', () => {
   assert.equal(JSON.stringify(k.MOTION_MODELS.deadlift), vorher)
 })
 
-test('Seitenwechsel in Ruhe erzeugen mit «fest» und «stabil» keine Scheinwiederholung', { todo: 'Befund: App und «stabil» zählen bei flackernder Seite mit falsch geschätzter ferner Seite Scheinwiederholungen (docs/r13/r13-20-erkennung.md §3)' }, () => {
+test('Seitenwechsel in Ruhe: der Produktzähler («fest», Zyklus-Ruhe R13.22-S) erzeugt kaum Scheinwiederholungen', () => {
+  // Vor R13.22-S: 8 Scheinzählungen in 6 Fällen mit je 2 wahren Wiederholungen (docs/r13/r13-20-erkennung.md §3).
+  // Seitdem verwirft der Zähler knappe, unruhige Zyklen («nicht bewertbar: Messung unruhig», `src/domain/cycleStability.ts`).
+  // Gezählt wird nach Zeit (`vergleicheZaehlung`), nicht nach Anzahl: eine Scheinzählung neben einer verworfenen
+  // echten Wiederholung zählt als falsch positiv UND übersehen. «stabil» ist eine Prüfstand-Variante der Seitenwahl, nicht der Produktzähler.
+  let fp = 0
   for (const f of faelle.filter((x) => x.gruppe === 'seitenwechsel_ruhe')) {
     const b = k.bilderVon(f.x.a)
-    const wahr = f.x.a.wahrheit.wiederholungen.filter((w) => w.vollstaendig).length
-    for (const seite of ['fest', 'stabil']) {
-      const l = k.zaehle(b, f.regel, f.x.a.seitenverhaeltnis, { seite })
-      assert.ok(l.ereignisse.length <= wahr, `${f.id} ${seite}: ${l.ereignisse.length} > ${wahr}`)
-    }
+    const marken = f.x.a.wahrheit.wiederholungen.map((w) => ({ start: w.start, ende: w.ende, vollstaendig: w.vollstaendig }))
+    const l = k.zaehle(b, f.regel, f.x.a.seitenverhaeltnis, { seite: 'fest' })
+    const c = k.vergleicheZaehlung(marken, l.ereignisse, {})
+    assert.ok(c.falschPositiv <= 1, `${f.id}: ${c.falschPositiv} Scheinwiederholungen`)
+    fp += c.falschPositiv
   }
+  // Bekannter Rest: ein Zyklus knapp über dem doppelten Mindestumfang (Ausfallschritt) bleibt Schein; kein Schwellwert wird dafür verschoben.
+  assert.ok(fp <= 1, `${fp} Scheinwiederholungen in der Gruppe (vorher 8)`)
 })
 
 test('Schnelle Wiederholungen (Tempo 0,45): Umfangsschutz verliert keine, pauschale Mindestdauer 0,5 s schon', () => {

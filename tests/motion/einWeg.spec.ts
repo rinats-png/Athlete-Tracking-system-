@@ -110,4 +110,30 @@ test.describe('Ein Vorverarbeitungsweg für Prüfstand, Prüfmodus und App (R12.
     expect(bank).toMatch(/countPrepared\(s, f\)/)
     expect(bank).not.toMatch(/\bstepCounter\(|appLandmarks/)
   })
+
+  test('Quelltext (R12.19f): Biomechanik-Prüfstand und Benchmark-Laufzeit gehen denselben Weg wie die App', () => {
+    const ohneKommentare = (f: string) => readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
+    // Biomechanik-Prüfstand (`analyse`): Sammler und Zähler bekommen die vorverarbeiteten Punkte, wie in CameraCounter.
+    const bio = ohneKommentare('tests/biomechSynth.ts')
+    expect(bio).toMatch(/stepSession\(s, \{ t: f\.t, aspect, image: f\.lm, world: null \}, \{ count: true \}\)/)
+    expect(bio).toMatch(/pushBiomechFrame\(bio, f\.t, lm, null, aspect\)/)
+    expect(bio).not.toMatch(/\bstepCounter\(|\bstartCounter\(|pushBiomechFrame\(bio, f\.t, f\.lm/)
+    // Benchmark-Laufzeit für reale Datensätze (R13.5): eine Vorverarbeitung je Bild, jede Regel zählt deren Punkte.
+    const lauf = ohneKommentare('tools/motion-validation/inference/seite/appAdapter.ts')
+    expect(lauf).toMatch(/stepPipeline\(pipe, /)
+    expect(lauf).toMatch(/countPrepared\(L\.session, step\.frame\)/)
+    expect(lauf).not.toMatch(/\bstepCounter\(|appLandmarks\(/)
+  })
+
+  test('Quelltext (R12.19f): Kalibrierung lädt dieselbe Erkennung wie der Zähler (Kamera, Modell, Rechenweg, Auflösung)', () => {
+    // Referenzen gelten nur für dasselbe Modell (`referenceFor`): lädt die Kalibrierung ein anderes als der
+    // Satz, wird keine Referenz je verwendet.
+    for (const f of ['src/features/workout/CameraCounter.tsx', 'src/features/workout/CalibrationScreen.tsx']) {
+      const code = readFileSync(f, 'utf8')
+      expect(code, f).toMatch(/useState\(\(\) => effectiveConfig\(loadCameraSettings\(\)\)\)/)
+      expect(code, f).toMatch(/loadPoseDetector\(\{ model: config\.model, delegate: config\.delegate \}\)/)
+      expect(code, f).toMatch(/width: \{ ideal: config\.width \}, height: \{ ideal: config\.height \}/)
+      expect(code, f).not.toMatch(/loadPoseDetector\(\)/)
+    }
+  })
 })

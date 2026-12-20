@@ -29,9 +29,10 @@ import { median, quantile } from '@/domain/skeleton'
 import { BIOMECH_FEATURES, featuresForRule } from './catalog'
 import { jointValue, nearSide } from './compute'
 import { angleAt, inclination, kneeFppa, lineTilt, mid, pt, sampleFrame, trunkIncl, type BioPoint, type BiomechSample } from './frame'
-import type { BiomechView, BodySide, CalibrationRecordV1, RepFeatures } from './types'
+import { CALIBRATION_ALGO, type BiomechView, type BodySide, type CalibrationRecordV1, type RepFeatures } from './types'
 
-export const CALIBRATION_ALGO = 'kydon-biomech-cal-1'
+/** Fassung und Verlauf: `types.ts`. */
+export { CALIBRATION_ALGO }
 
 /** Länge des Puffers für die Kalibrierung (s) und Auswertefenster (s). */
 export const CALIBRATION_BUFFER_S = 8

@@ -340,5 +340,5 @@ Sekunden) — ein weiterer Grund, adaptiv nicht zum Standard zu machen.
 - Schrägfreigabe einzelner Modelle (`oblique.assessable`) und die neuen
   Verwechslungen schräg mit Tiefe: Regelinhalte (R12.19b).
 - Frontal-Verluste Latzug und Umsetzen und Stoßen in 2D (§6) untersuchen.
-- `CALIBRATION_ALGO` nicht erhöht, obwohl die Kalibrierung jetzt über die
-  Vorverarbeitung läuft (Seitenkorrektur, Glättung des Skelettmoduls).
+- ~~`CALIBRATION_ALGO` nicht erhöht~~ — erledigt in R12.19f: `kydon-biomech-cal-2`,
+  ältere Kalibrierungen gelten als veraltet (`integration.md` §3.4).

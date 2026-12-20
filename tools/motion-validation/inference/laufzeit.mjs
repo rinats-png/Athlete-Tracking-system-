@@ -18,7 +18,7 @@
  *   --limit <n>             höchstens n Videos
  *   --endtest               auch die gesperrte Testgruppe (NUR zur Endbewertung)
  *   --neu                   Zwischenspeicher ignorieren
- *   --modell lite|full      --delegate CPU|GPU|auto   --aufloesung 480|720|original
+ *   --modell lite|full|heavy --delegate CPU|GPU|auto   --aufloesung 480|720|original
  *   --dekodierung suchen|abspielen
  *   --fps <n>  --auslassen <0..1>  --seed <n>  --geraet-ms <ms>   Leistungsstufen
  *   --drosselung <faktor>   CPU-Drosselung über CDP (Emulation.setCPUThrottlingRate)
@@ -37,7 +37,7 @@ import { performance } from 'node:perf_hooks'
 import { argumente, DATEN, dateienUnter, ERGEBNISSE, fortschritt, leseJson, MANIFESTE, ordner, protokolliereFehler, quellHash, schreibeJson, sha256Datei, sha256Text, WURZEL } from '../lib/gemeinsam.mjs'
 import { seitenAuftrag, waehle } from '../lib/auswahl.mjs'
 import { videoMeta } from '../importers/formate.mjs'
-import { benchmarkKonfig, kopiereMediapipe } from './vite.config.mjs'
+import { benchmarkKonfig, kopiereMediapipe, zusatzModell } from './vite.config.mjs'
 
 export const FORMAT = 'kydon.benchmark.video.v1'
 const hier = path.dirname(new URL(import.meta.url).pathname)
@@ -89,7 +89,9 @@ function codeHash(art) {
 }
 
 export async function schluessel(videohash, k) {
-  const modelDatei = path.join(WURZEL, `public/models/pose_landmarker_${k.erkennung.model}.task`)
+  const name = `pose_landmarker_${k.erkennung.model}.task`
+  // heavy liegt nie in public/ (nicht ausgeliefert), nur unter <KYDON_DATEN>/_modelle/mediapipe (R13.20-H)
+  const modelDatei = existsSync(path.join(WURZEL, 'public/models', name)) ? path.join(WURZEL, 'public/models', name) : (zusatzModell(name) ?? path.join(WURZEL, 'public/models', name))
   const modell = { variante: k.erkennung.model, sha256: await sha256Datei(modelDatei) }
   const erkennung = sha256Text(JSON.stringify({ videohash, code: codeHash('erkennung'), tasksVision: tasksVisionVersion(), modell, erkennung: k.erkennung, leistung: k.leistung, dekodierung: k.dekodierung, drosselung: k.drosselung }))
   const auswertung = sha256Text(JSON.stringify({ code: codeHash('auswertung'), regeln: k.regeln }))

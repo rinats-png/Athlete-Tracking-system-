@@ -1,0 +1,2254 @@
+{
+ "art": "verfahrensvergleich",
+ "titel": "R13.20-H Modellvergleich und Hybride (MyDeadlift-Stichprobe, Prüfstand)",
+ "quelle": "real",
+ "stand": "2026-12-20",
+ "stichprobe": "30 Entwicklungsvideos, je Person 6 (S02 nur GB), geschichtet",
+ "hinweis": "Rechenzeiten: geteilter Container (4 Kerne, wechselnde Fremdlast), MediaPipe im Browser (WASM, CPU), andere nativ (LiteRT/ONNX Runtime) – Laufzeiten nicht direkt vergleichbar und nicht auf Telefone übertragbar. Je Video genau 1 Wiederholung (Datensatzaufbau). Wärme/Akku nur über Rechenzeit geschätzt.",
+ "metriken": [
+  "exakt_anteil",
+  "ci_unten",
+  "ci_oben",
+  "erkannt_anteil",
+  "zufaellig_richtig",
+  "auswertbar_anteil",
+  "person_median",
+  "person_schlechteste",
+  "ms_bild",
+  "ms_bild_p95",
+  "lade_ms",
+  "groesse_mb",
+  "knie_abstand_rumpf",
+  "kosten_relativ_lite",
+  "mcnemar_p_gegen_lite"
+ ],
+ "eintraege": [
+  {
+   "verfahren": "mediapipe-lite",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift)",
+   "perspektive": "seitlich",
+   "person": "alle",
+   "variante": "mp",
+   "exakt_anteil": 0.767,
+   "ci_unten": 0.591,
+   "ci_oben": 0.882,
+   "erkannt_anteil": 0.767,
+   "zufaellig_richtig": 0,
+   "auswertbar_anteil": 0.9,
+   "person_median": 0.833,
+   "person_schlechteste": 0.333,
+   "ms_bild": 34.5,
+   "ms_bild_p95": 120.9,
+   "lade_ms": 434.0,
+   "groesse_mb": 5.8,
+   "knie_abstand_rumpf": null,
+   "kommerziell": "ja",
+   "mcnemar_p_gegen_lite": 1.0,
+   "n": 30
+  },
+  {
+   "verfahren": "mediapipe-lite",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S01",
+   "perspektive": "seitlich",
+   "person": "S01",
+   "exakt_anteil": 1.0,
+   "ci_unten": 0.61,
+   "ci_oben": 1.0,
+   "ms_bild": 34.5,
+   "kommerziell": "ja",
+   "n": 6
+  },
+  {
+   "verfahren": "mediapipe-lite",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S02",
+   "perspektive": "seitlich",
+   "person": "S02",
+   "exakt_anteil": 0.833,
+   "ci_unten": 0.436,
+   "ci_oben": 0.97,
+   "ms_bild": 34.5,
+   "kommerziell": "ja",
+   "n": 6
+  },
+  {
+   "verfahren": "mediapipe-lite",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S03",
+   "perspektive": "seitlich",
+   "person": "S03",
+   "exakt_anteil": 0.333,
+   "ci_unten": 0.097,
+   "ci_oben": 0.7,
+   "ms_bild": 34.5,
+   "kommerziell": "ja",
+   "n": 6
+  },
+  {
+   "verfahren": "mediapipe-lite",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S05",
+   "perspektive": "seitlich",
+   "person": "S05",
+   "exakt_anteil": 1.0,
+   "ci_unten": 0.61,
+   "ci_oben": 1.0,
+   "ms_bild": 34.5,
+   "kommerziell": "ja",
+   "n": 6
+  },
+  {
+   "verfahren": "mediapipe-lite",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S06",
+   "perspektive": "seitlich",
+   "person": "S06",
+   "exakt_anteil": 0.667,
+   "ci_unten": 0.3,
+   "ci_oben": 0.903,
+   "ms_bild": 34.5,
+   "kommerziell": "ja",
+   "n": 6
+  },
+  {
+   "verfahren": "mediapipe-full",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift)",
+   "perspektive": "seitlich",
+   "person": "alle",
+   "variante": "mp",
+   "exakt_anteil": 0.667,
+   "ci_unten": 0.488,
+   "ci_oben": 0.808,
+   "erkannt_anteil": 0.667,
+   "zufaellig_richtig": 0,
+   "auswertbar_anteil": 0.8,
+   "person_median": 0.833,
+   "person_schlechteste": 0.167,
+   "ms_bild": 40.9,
+   "ms_bild_p95": 127.5,
+   "lade_ms": 307.0,
+   "groesse_mb": 9.4,
+   "knie_abstand_rumpf": 0.107,
+   "kommerziell": "ja",
+   "mcnemar_p_gegen_lite": 0.25,
+   "n": 30
+  },
+  {
+   "verfahren": "mediapipe-full",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S01",
+   "perspektive": "seitlich",
+   "person": "S01",
+   "exakt_anteil": 0.833,
+   "ci_unten": 0.436,
+   "ci_oben": 0.97,
+   "ms_bild": 40.9,
+   "kommerziell": "ja",
+   "n": 6
+  },
+  {
+   "verfahren": "mediapipe-full",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S02",
+   "perspektive": "seitlich",
+   "person": "S02",
+   "exakt_anteil": 0.833,
+   "ci_unten": 0.436,
+   "ci_oben": 0.97,
+   "ms_bild": 40.9,
+   "kommerziell": "ja",
+   "n": 6
+  },
+  {
+   "verfahren": "mediapipe-full",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S03",
+   "perspektive": "seitlich",
+   "person": "S03",
+   "exakt_anteil": 0.167,
+   "ci_unten": 0.03,
+   "ci_oben": 0.564,
+   "ms_bild": 40.9,
+   "kommerziell": "ja",
+   "n": 6
+  },
+  {
+   "verfahren": "mediapipe-full",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S05",
+   "perspektive": "seitlich",
+   "person": "S05",
+   "exakt_anteil": 0.833,
+   "ci_unten": 0.436,
+   "ci_oben": 0.97,
+   "ms_bild": 40.9,
+   "kommerziell": "ja",
+   "n": 6
+  },
+  {
+   "verfahren": "mediapipe-full",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S06",
+   "perspektive": "seitlich",
+   "person": "S06",
+   "exakt_anteil": 0.667,
+   "ci_unten": 0.3,
+   "ci_oben": 0.903,
+   "ms_bild": 40.9,
+   "kommerziell": "ja",
+   "n": 6
+  },
+  {
+   "verfahren": "movenet-lightning",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift)",
+   "perspektive": "seitlich",
+   "person": "alle",
+   "variante": "schwelle",
+   "exakt_anteil": 0.7,
+   "ci_unten": 0.521,
+   "ci_oben": 0.833,
+   "erkannt_anteil": 0.7,
+   "zufaellig_richtig": 0,
+   "auswertbar_anteil": 0.9,
+   "person_median": 1.0,
+   "person_schlechteste": 0.0,
+   "ms_bild": 4.6,
+   "ms_bild_p95": 7.8,
+   "lade_ms": 18.0,
+   "groesse_mb": 4.8,
+   "knie_abstand_rumpf": 0.141,
+   "kommerziell": "ja",
+   "mcnemar_p_gegen_lite": 0.6875,
+   "n": 30
+  },
+  {
+   "verfahren": "movenet-lightning",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S01",
+   "perspektive": "seitlich",
+   "person": "S01",
+   "exakt_anteil": 1.0,
+   "ci_unten": 0.61,
+   "ci_oben": 1.0,
+   "ms_bild": 4.6,
+   "kommerziell": "ja",
+   "n": 6
+  },
+  {
+   "verfahren": "movenet-lightning",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S02",
+   "perspektive": "seitlich",
+   "person": "S02",
+   "exakt_anteil": 1.0,
+   "ci_unten": 0.61,
+   "ci_oben": 1.0,
+   "ms_bild": 4.6,
+   "kommerziell": "ja",
+   "n": 6
+  },
+  {
+   "verfahren": "movenet-lightning",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S03",
+   "perspektive": "seitlich",
+   "person": "S03",
+   "exakt_anteil": 0.0,
+   "ci_unten": 0.0,
+   "ci_oben": 0.39,
+   "ms_bild": 4.6,
+   "kommerziell": "ja",
+   "n": 6
+  },
+  {
+   "verfahren": "movenet-lightning",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S05",
+   "perspektive": "seitlich",
+   "person": "S05",
+   "exakt_anteil": 1.0,
+   "ci_unten": 0.61,
+   "ci_oben": 1.0,
+   "ms_bild": 4.6,
+   "kommerziell": "ja",
+   "n": 6
+  },
+  {
+   "verfahren": "movenet-lightning",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S06",
+   "perspektive": "seitlich",
+   "person": "S06",
+   "exakt_anteil": 0.5,
+   "ci_unten": 0.188,
+   "ci_oben": 0.812,
+   "ms_bild": 4.6,
+   "kommerziell": "ja",
+   "n": 6
+  },
+  {
+   "verfahren": "movenet-thunder",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift)",
+   "perspektive": "seitlich",
+   "person": "alle",
+   "variante": "schwelle",
+   "exakt_anteil": 0.733,
+   "ci_unten": 0.556,
+   "ci_oben": 0.858,
+   "erkannt_anteil": 0.733,
+   "zufaellig_richtig": 0,
+   "auswertbar_anteil": 0.933,
+   "person_median": 0.833,
+   "person_schlechteste": 0.333,
+   "ms_bild": 19.1,
+   "ms_bild_p95": 25.4,
+   "lade_ms": 53.0,
+   "groesse_mb": 12.6,
+   "knie_abstand_rumpf": 0.132,
+   "kommerziell": "ja",
+   "mcnemar_p_gegen_lite": 1.0,
+   "n": 30
+  },
+  {
+   "verfahren": "movenet-thunder",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S01",
+   "perspektive": "seitlich",
+   "person": "S01",
+   "exakt_anteil": 0.667,
+   "ci_unten": 0.3,
+   "ci_oben": 0.903,
+   "ms_bild": 19.1,
+   "kommerziell": "ja",
+   "n": 6
+  },
+  {
+   "verfahren": "movenet-thunder",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S02",
+   "perspektive": "seitlich",
+   "person": "S02",
+   "exakt_anteil": 1.0,
+   "ci_unten": 0.61,
+   "ci_oben": 1.0,
+   "ms_bild": 19.1,
+   "kommerziell": "ja",
+   "n": 6
+  },
+  {
+   "verfahren": "movenet-thunder",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S03",
+   "perspektive": "seitlich",
+   "person": "S03",
+   "exakt_anteil": 0.333,
+   "ci_unten": 0.097,
+   "ci_oben": 0.7,
+   "ms_bild": 19.1,
+   "kommerziell": "ja",
+   "n": 6
+  },
+  {
+   "verfahren": "movenet-thunder",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S05",
+   "perspektive": "seitlich",
+   "person": "S05",
+   "exakt_anteil": 0.833,
+   "ci_unten": 0.436,
+   "ci_oben": 0.97,
+   "ms_bild": 19.1,
+   "kommerziell": "ja",
+   "n": 6
+  },
+  {
+   "verfahren": "movenet-thunder",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S06",
+   "perspektive": "seitlich",
+   "person": "S06",
+   "exakt_anteil": 0.833,
+   "ci_unten": 0.436,
+   "ci_oben": 0.97,
+   "ms_bild": 19.1,
+   "kommerziell": "ja",
+   "n": 6
+  },
+  {
+   "verfahren": "litehrnet-18-coco",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift)",
+   "perspektive": "seitlich",
+   "person": "alle",
+   "variante": "schwelle",
+   "exakt_anteil": 0.433,
+   "ci_unten": 0.274,
+   "ci_oben": 0.608,
+   "erkannt_anteil": 0.433,
+   "zufaellig_richtig": 0,
+   "auswertbar_anteil": 0.767,
+   "person_median": 0.5,
+   "person_schlechteste": 0.0,
+   "ms_bild": 12.7,
+   "ms_bild_p95": 15.4,
+   "lade_ms": 43.0,
+   "groesse_mb": 4.7,
+   "knie_abstand_rumpf": 0.126,
+   "kommerziell": "ungeklärt",
+   "mcnemar_p_gegen_lite": 0.0129,
+   "n": 30
+  },
+  {
+   "verfahren": "litehrnet-18-coco",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S01",
+   "perspektive": "seitlich",
+   "person": "S01",
+   "exakt_anteil": 0.5,
+   "ci_unten": 0.188,
+   "ci_oben": 0.812,
+   "ms_bild": 12.7,
+   "kommerziell": "ungeklärt",
+   "n": 6
+  },
+  {
+   "verfahren": "litehrnet-18-coco",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S02",
+   "perspektive": "seitlich",
+   "person": "S02",
+   "exakt_anteil": 0.833,
+   "ci_unten": 0.436,
+   "ci_oben": 0.97,
+   "ms_bild": 12.7,
+   "kommerziell": "ungeklärt",
+   "n": 6
+  },
+  {
+   "verfahren": "litehrnet-18-coco",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S03",
+   "perspektive": "seitlich",
+   "person": "S03",
+   "exakt_anteil": 0.0,
+   "ci_unten": 0.0,
+   "ci_oben": 0.39,
+   "ms_bild": 12.7,
+   "kommerziell": "ungeklärt",
+   "n": 6
+  },
+  {
+   "verfahren": "litehrnet-18-coco",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S05",
+   "perspektive": "seitlich",
+   "person": "S05",
+   "exakt_anteil": 0.5,
+   "ci_unten": 0.188,
+   "ci_oben": 0.812,
+   "ms_bild": 12.7,
+   "kommerziell": "ungeklärt",
+   "n": 6
+  },
+  {
+   "verfahren": "litehrnet-18-coco",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S06",
+   "perspektive": "seitlich",
+   "person": "S06",
+   "exakt_anteil": 0.333,
+   "ci_unten": 0.097,
+   "ci_oben": 0.7,
+   "ms_bild": 12.7,
+   "kommerziell": "ungeklärt",
+   "n": 6
+  },
+  {
+   "verfahren": "rtmpose-t-halpe26",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift)",
+   "perspektive": "seitlich",
+   "person": "alle",
+   "variante": "schwelle",
+   "exakt_anteil": 0.867,
+   "ci_unten": 0.703,
+   "ci_oben": 0.947,
+   "erkannt_anteil": 0.867,
+   "zufaellig_richtig": 0,
+   "auswertbar_anteil": 0.967,
+   "person_median": 0.833,
+   "person_schlechteste": 0.833,
+   "ms_bild": 20.6,
+   "ms_bild_p95": 145.9,
+   "lade_ms": 743.0,
+   "groesse_mb": 34.3,
+   "knie_abstand_rumpf": 0.114,
+   "kommerziell": "ungeklärt",
+   "mcnemar_p_gegen_lite": 0.5078,
+   "n": 30
+  },
+  {
+   "verfahren": "rtmpose-t-halpe26",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S01",
+   "perspektive": "seitlich",
+   "person": "S01",
+   "exakt_anteil": 0.833,
+   "ci_unten": 0.436,
+   "ci_oben": 0.97,
+   "ms_bild": 20.6,
+   "kommerziell": "ungeklärt",
+   "n": 6
+  },
+  {
+   "verfahren": "rtmpose-t-halpe26",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S02",
+   "perspektive": "seitlich",
+   "person": "S02",
+   "exakt_anteil": 0.833,
+   "ci_unten": 0.436,
+   "ci_oben": 0.97,
+   "ms_bild": 20.6,
+   "kommerziell": "ungeklärt",
+   "n": 6
+  },
+  {
+   "verfahren": "rtmpose-t-halpe26",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S03",
+   "perspektive": "seitlich",
+   "person": "S03",
+   "exakt_anteil": 0.833,
+   "ci_unten": 0.436,
+   "ci_oben": 0.97,
+   "ms_bild": 20.6,
+   "kommerziell": "ungeklärt",
+   "n": 6
+  },
+  {
+   "verfahren": "rtmpose-t-halpe26",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S05",
+   "perspektive": "seitlich",
+   "person": "S05",
+   "exakt_anteil": 1.0,
+   "ci_unten": 0.61,
+   "ci_oben": 1.0,
+   "ms_bild": 20.6,
+   "kommerziell": "ungeklärt",
+   "n": 6
+  },
+  {
+   "verfahren": "rtmpose-t-halpe26",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S06",
+   "perspektive": "seitlich",
+   "person": "S06",
+   "exakt_anteil": 0.833,
+   "ci_unten": 0.436,
+   "ci_oben": 0.97,
+   "ms_bild": 20.6,
+   "kommerziell": "ungeklärt",
+   "n": 6
+  },
+  {
+   "verfahren": "rtmpose-m-halpe26",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift)",
+   "perspektive": "seitlich",
+   "person": "alle",
+   "variante": "schwelle",
+   "exakt_anteil": 0.967,
+   "ci_unten": 0.833,
+   "ci_oben": 0.994,
+   "erkannt_anteil": 0.967,
+   "zufaellig_richtig": 0,
+   "auswertbar_anteil": 1.0,
+   "person_median": 1.0,
+   "person_schlechteste": 0.833,
+   "ms_bild": 226.8,
+   "ms_bild_p95": 690.5,
+   "lade_ms": null,
+   "groesse_mb": 55.7,
+   "knie_abstand_rumpf": 0.114,
+   "kommerziell": "ungeklärt",
+   "mcnemar_p_gegen_lite": 0.0703,
+   "n": 30
+  },
+  {
+   "verfahren": "rtmpose-m-halpe26",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S01",
+   "perspektive": "seitlich",
+   "person": "S01",
+   "exakt_anteil": 0.833,
+   "ci_unten": 0.436,
+   "ci_oben": 0.97,
+   "ms_bild": 226.8,
+   "kommerziell": "ungeklärt",
+   "n": 6
+  },
+  {
+   "verfahren": "rtmpose-m-halpe26",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S02",
+   "perspektive": "seitlich",
+   "person": "S02",
+   "exakt_anteil": 1.0,
+   "ci_unten": 0.61,
+   "ci_oben": 1.0,
+   "ms_bild": 226.8,
+   "kommerziell": "ungeklärt",
+   "n": 6
+  },
+  {
+   "verfahren": "rtmpose-m-halpe26",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S03",
+   "perspektive": "seitlich",
+   "person": "S03",
+   "exakt_anteil": 1.0,
+   "ci_unten": 0.61,
+   "ci_oben": 1.0,
+   "ms_bild": 226.8,
+   "kommerziell": "ungeklärt",
+   "n": 6
+  },
+  {
+   "verfahren": "rtmpose-m-halpe26",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S05",
+   "perspektive": "seitlich",
+   "person": "S05",
+   "exakt_anteil": 1.0,
+   "ci_unten": 0.61,
+   "ci_oben": 1.0,
+   "ms_bild": 226.8,
+   "kommerziell": "ungeklärt",
+   "n": 6
+  },
+  {
+   "verfahren": "rtmpose-m-halpe26",
+   "architektur": "A",
+   "uebung": "Kreuzheben seitlich (MyDeadlift) · S06",
+   "perspektive": "seitlich",
+   "person": "S06",
+   "exakt_anteil": 1.0,
+   "ci_unten": 0.61,
+   "ci_oben": 1.0,
+   "ms_bild": 226.8,
+   "kommerziell": "ungeklärt",
+   "n": 6
+  },
+  {
+   "verfahren": "B-lite+movenet-thunder",
+   "architektur": "B",
+   "uebung": "Kreuzheben seitlich (MyDeadlift)",
+   "perspektive": "seitlich",
+   "person": "alle",
+   "exakt_anteil": 0.767,
+   "ci_unten": 0.591,
+   "ci_oben": 0.882,
+   "ms_bild": 54.4,
+   "kosten_relativ_lite": 1.07,
+   "mcnemar_p_gegen_lite": 1.0,
+   "n": 30
+  },
+  {
+   "verfahren": "B-lite+rtmpose-m",
+   "architektur": "B",
+   "uebung": "Kreuzheben seitlich (MyDeadlift)",
+   "perspektive": "seitlich",
+   "person": "alle",
+   "exakt_anteil": 0.767,
+   "ci_unten": 0.591,
+   "ci_oben": 0.882,
+   "ms_bild": 68.1,
+   "kosten_relativ_lite": 1.34,
+   "mcnemar_p_gegen_lite": 1.0,
+   "n": 30
+  },
+  {
+   "verfahren": "C-ergaenzen-lite+movenet-thunder",
+   "architektur": "C",
+   "uebung": "Kreuzheben seitlich (MyDeadlift)",
+   "perspektive": "seitlich",
+   "person": "alle",
+   "exakt_anteil": 0.767,
+   "ci_unten": 0.591,
+   "ci_oben": 0.882,
+   "ms_bild": 73.2,
+   "kosten_relativ_lite": 1.43,
+   "mcnemar_p_gegen_lite": 1.0,
+   "n": 30
+  },
+  {
+   "verfahren": "C-ergaenzen-lite+rtmpose-m",
+   "architektur": "C",
+   "uebung": "Kreuzheben seitlich (MyDeadlift)",
+   "perspektive": "seitlich",
+   "person": "alle",
+   "exakt_anteil": 0.833,
+   "ci_unten": 0.664,
+   "ci_oben": 0.927,
+   "ms_bild": 326.6,
+   "kosten_relativ_lite": 6.4,
+   "mcnemar_p_gegen_lite": 0.6875,
+   "n": 30
+  },
+  {
+   "verfahren": "C-mittel-lite+movenet-thunder",
+   "architektur": "C",
+   "uebung": "Kreuzheben seitlich (MyDeadlift)",
+   "perspektive": "seitlich",
+   "person": "alle",
+   "exakt_anteil": 0.933,
+   "ci_unten": 0.787,
+   "ci_oben": 0.982,
+   "ms_bild": 73.2,
+   "kosten_relativ_lite": 1.43,
+   "mcnemar_p_gegen_lite": 0.0625,
+   "n": 30
+  },
+  {
+   "verfahren": "C-mittel-lite+rtmpose-m",
+   "architektur": "C",
+   "uebung": "Kreuzheben seitlich (MyDeadlift)",
+   "perspektive": "seitlich",
+   "person": "alle",
+   "exakt_anteil": 0.933,
+   "ci_unten": 0.787,
+   "ci_oben": 0.982,
+   "ms_bild": 326.6,
+   "kosten_relativ_lite": 6.4,
+   "mcnemar_p_gegen_lite": 0.125,
+   "n": 30
+  },
+  {
+   "verfahren": "D-glatt-lite+movenet-thunder",
+   "architektur": "D",
+   "uebung": "Kreuzheben seitlich (MyDeadlift)",
+   "perspektive": "seitlich",
+   "person": "alle",
+   "exakt_anteil": 0.767,
+   "ci_unten": 0.591,
+   "ci_oben": 0.882,
+   "ms_bild": 53.4,
+   "kosten_relativ_lite": 1.05,
+   "mcnemar_p_gegen_lite": 1.0,
+   "n": 30
+  },
+  {
+   "verfahren": "D-glatt-lite+rtmpose-m",
+   "architektur": "D",
+   "uebung": "Kreuzheben seitlich (MyDeadlift)",
+   "perspektive": "seitlich",
+   "person": "alle",
+   "exakt_anteil": 0.767,
+   "ci_unten": 0.591,
+   "ci_oben": 0.882,
+   "ms_bild": 53.4,
+   "kosten_relativ_lite": 1.05,
+   "mcnemar_p_gegen_lite": 1.0,
+   "n": 30
+  },
+  {
+   "verfahren": "D-lite+movenet-thunder",
+   "architektur": "D",
+   "uebung": "Kreuzheben seitlich (MyDeadlift)",
+   "perspektive": "seitlich",
+   "person": "alle",
+   "exakt_anteil": 0.767,
+   "ci_unten": 0.591,
+   "ci_oben": 0.882,
+   "ms_bild": 53.4,
+   "kosten_relativ_lite": 1.05,
+   "mcnemar_p_gegen_lite": 1.0,
+   "n": 30
+  },
+  {
+   "verfahren": "D-lite+rtmpose-m",
+   "architektur": "D",
+   "uebung": "Kreuzheben seitlich (MyDeadlift)",
+   "perspektive": "seitlich",
+   "person": "alle",
+   "exakt_anteil": 0.767,
+   "ci_unten": 0.591,
+   "ci_oben": 0.882,
+   "ms_bild": 53.4,
+   "kosten_relativ_lite": 1.05,
+   "mcnemar_p_gegen_lite": 1.0,
+   "n": 30
+  }
+ ],
+ "geraeteklassen": {
+  "schnell (Faktor 0,5)": {
+   "zulaessig": {
+    "modell": "mediapipe-lite",
+    "fps": 30,
+    "exakt_anteil": 0.767,
+    "ms_geraet": 25.5,
+    "kommerziell": "ja"
+   },
+   "alle": {
+    "modell": "rtmpose-t-halpe26",
+    "fps": 30,
+    "exakt_anteil": 0.867,
+    "ms_geraet": 17.1,
+    "kommerziell": "ungeklärt"
+   }
+  },
+  "wie Prüfrechner (1)": {
+   "zulaessig": {
+    "modell": "mediapipe-lite",
+    "fps": 15,
+    "exakt_anteil": 0.767,
+    "ms_geraet": 51.0,
+    "kommerziell": "ja"
+   },
+   "alle": {
+    "modell": "rtmpose-t-halpe26",
+    "fps": 15,
+    "exakt_anteil": 0.767,
+    "ms_geraet": 34.1,
+    "kommerziell": "ungeklärt"
+   }
+  },
+  "langsam (2)": {
+   "zulaessig": {
+    "modell": "movenet-lightning",
+    "fps": 30,
+    "exakt_anteil": 0.7,
+    "ms_geraet": 9.8,
+    "kommerziell": "ja"
+   },
+   "alle": {
+    "modell": "rtmpose-t-halpe26",
+    "fps": 10,
+    "exakt_anteil": 0.8,
+    "ms_geraet": 68.2,
+    "kommerziell": "ungeklärt"
+   }
+  },
+  "sehr langsam (4)": {
+   "zulaessig": {
+    "modell": "movenet-lightning",
+    "fps": 30,
+    "exakt_anteil": 0.7,
+    "ms_geraet": 19.6,
+    "kommerziell": "ja"
+   },
+   "alle": {
+    "modell": "movenet-lightning",
+    "fps": 30,
+    "exakt_anteil": 0.7,
+    "ms_geraet": 19.6,
+    "kommerziell": "ja"
+   }
+  }
+ },
+ "nachtraeglich": {
+  "lite live → mediapipe-full danach": {
+   "n": 30,
+   "live_richtig": 23,
+   "nachher_richtig": 20,
+   "paare": {
+    "richtig/richtig": 20,
+    "richtig/falsch": 3,
+    "falsch/falsch": 7
+   },
+   "anzeige_geaendert": 4,
+   "rechenzeit_s_je_satz_median": 5.1,
+   "rechenzeit_s_je_minute_satz": 96.0,
+   "puffer_mb_je_minute": {
+    "30 fps, 480×848 I420": 1099,
+    "10 fps, Ausschnitt 256×256 RGB": 118
+   }
+  },
+  "lite live → rtmpose-m-halpe26 danach": {
+   "n": 30,
+   "live_richtig": 23,
+   "nachher_richtig": 29,
+   "paare": {
+    "richtig/richtig": 22,
+    "richtig/falsch": 1,
+    "falsch/richtig": 7
+   },
+   "anzeige_geaendert": 8,
+   "rechenzeit_s_je_satz_median": 26.0,
+   "rechenzeit_s_je_minute_satz": 489.0,
+   "puffer_mb_je_minute": {
+    "30 fps, 480×848 I420": 1099,
+    "10 fps, Ausschnitt 256×256 RGB": 118
+   }
+  },
+  "lite live → movenet-thunder danach": {
+   "n": 30,
+   "live_richtig": 23,
+   "nachher_richtig": 22,
+   "paare": {
+    "richtig/richtig": 19,
+    "richtig/falsch": 4,
+    "falsch/richtig": 3,
+    "falsch/falsch": 4
+   },
+   "anzeige_geaendert": 7,
+   "rechenzeit_s_je_satz_median": 1.9,
+   "rechenzeit_s_je_minute_satz": 36.0,
+   "puffer_mb_je_minute": {
+    "30 fps, 480×848 I420": 1099,
+    "10 fps, Ausschnitt 256×256 RGB": 118
+   }
+  }
+ },
+ "fluss": {
+  "hinweis": "künstlich veränderte Kontrollen getrennt von realen Aufnahmen lesen; Fluss = Median der drei Flusssignale (R13-X1)",
+  "real": {
+   "mediapipe-lite": {
+    "n": 30,
+    "posen": {
+     "exakt": 23,
+     "ci": [
+      0.591,
+      0.882
+     ]
+    },
+    "fluss": {
+     "exakt": 30,
+     "ci": [
+      0.886,
+      1.0
+     ]
+    },
+    "K1_min": {
+     "exakt": 24,
+     "ci": [
+      0.627,
+      0.905
+     ]
+    },
+    "K2_ersatz": {
+     "exakt": 26,
+     "ci": [
+      0.703,
+      0.947
+     ]
+    }
+   },
+   "rtmpose-m": {
+    "n": 30,
+    "posen": {
+     "exakt": 29,
+     "ci": [
+      0.833,
+      0.994
+     ]
+    },
+    "fluss": {
+     "exakt": 30,
+     "ci": [
+      0.886,
+      1.0
+     ]
+    },
+    "K1_min": {
+     "exakt": 29,
+     "ci": [
+      0.833,
+      0.994
+     ]
+    },
+    "K2_ersatz": {
+     "exakt": 29,
+     "ci": [
+      0.833,
+      0.994
+     ]
+    }
+   },
+   "movenet-lightning": {
+    "n": 30,
+    "posen": {
+     "exakt": 21,
+     "ci": [
+      0.521,
+      0.833
+     ]
+    },
+    "fluss": {
+     "exakt": 30,
+     "ci": [
+      0.886,
+      1.0
+     ]
+    },
+    "K1_min": {
+     "exakt": 21,
+     "ci": [
+      0.521,
+      0.833
+     ]
+    },
+    "K2_ersatz": {
+     "exakt": 29,
+     "ci": [
+      0.833,
+      0.994
+     ]
+    }
+   },
+   "movenet-thunder": {
+    "n": 30,
+    "posen": {
+     "exakt": 22,
+     "ci": [
+      0.556,
+      0.858
+     ]
+    },
+    "fluss": {
+     "exakt": 30,
+     "ci": [
+      0.886,
+      1.0
+     ]
+    },
+    "K1_min": {
+     "exakt": 22,
+     "ci": [
+      0.556,
+      0.858
+     ]
+    },
+    "K2_ersatz": {
+     "exakt": 26,
+     "ci": [
+      0.703,
+      0.947
+     ]
+    }
+   }
+  },
+  "veraendert": {
+   "mediapipe-lite": {
+    "unveraendert": {
+     "erwartet": 1,
+     "n": 44,
+     "posen": {
+      "richtig": 34,
+      "verteilung": {
+       "1": 34,
+       "0": 9,
+       "2": 1
+      }
+     },
+     "fluss": {
+      "richtig": 44,
+      "verteilung": {
+       "1": 44
+      }
+     },
+     "K1_min": {
+      "richtig": 35,
+      "verteilung": {
+       "1": 35,
+       "0": 9
+      }
+     },
+     "K2_ersatz": {
+      "richtig": 37,
+      "verteilung": {
+       "1": 37,
+       "0": 6,
+       "2": 1
+      }
+     }
+    },
+    "eingefroren": {
+     "erwartet": 0,
+     "n": 44,
+     "posen": {
+      "richtig": 44,
+      "verteilung": {
+       "0": 44
+      }
+     },
+     "fluss": {
+      "richtig": 44,
+      "verteilung": {
+       "0": 44
+      }
+     },
+     "K1_min": {
+      "richtig": 44,
+      "verteilung": {
+       "0": 44
+      }
+     },
+     "K2_ersatz": {
+      "richtig": 44,
+      "verteilung": {
+       "0": 44
+      }
+     }
+    },
+    "doppelt": {
+     "erwartet": 2,
+     "n": 44,
+     "posen": {
+      "richtig": 34,
+      "verteilung": {
+       "2": 34,
+       "0": 7,
+       "1": 2,
+       "4": 1
+      }
+     },
+     "fluss": {
+      "richtig": 44,
+      "verteilung": {
+       "2": 44
+      }
+     },
+     "K1_min": {
+      "richtig": 35,
+      "verteilung": {
+       "2": 35,
+       "0": 7,
+       "1": 2
+      }
+     },
+     "K2_ersatz": {
+      "richtig": 36,
+      "verteilung": {
+       "2": 36,
+       "0": 5,
+       "1": 2,
+       "4": 1
+      }
+     }
+    },
+    "zeitlupe": {
+     "erwartet": 1,
+     "n": 44,
+     "posen": {
+      "richtig": 37,
+      "verteilung": {
+       "1": 37,
+       "0": 7
+      }
+     },
+     "fluss": {
+      "richtig": 44,
+      "verteilung": {
+       "1": 44
+      }
+     },
+     "K1_min": {
+      "richtig": 37,
+      "verteilung": {
+       "1": 37,
+       "0": 7
+      }
+     },
+     "K2_ersatz": {
+      "richtig": 40,
+      "verteilung": {
+       "1": 40,
+       "0": 4
+      }
+     }
+    },
+    "rueckwaerts": {
+     "erwartet": 1,
+     "n": 44,
+     "posen": {
+      "richtig": 34,
+      "verteilung": {
+       "1": 34,
+       "0": 10
+      }
+     },
+     "fluss": {
+      "richtig": 44,
+      "verteilung": {
+       "1": 44
+      }
+     },
+     "K1_min": {
+      "richtig": 34,
+      "verteilung": {
+       "1": 34,
+       "0": 10
+      }
+     },
+     "K2_ersatz": {
+      "richtig": 35,
+      "verteilung": {
+       "1": 35,
+       "0": 9
+      }
+     }
+    }
+   },
+   "rtmpose-m": {
+    "unveraendert": {
+     "erwartet": 1,
+     "n": 44,
+     "posen": {
+      "richtig": 41,
+      "verteilung": {
+       "1": 41,
+       "0": 3
+      }
+     },
+     "fluss": {
+      "richtig": 44,
+      "verteilung": {
+       "1": 44
+      }
+     },
+     "K1_min": {
+      "richtig": 41,
+      "verteilung": {
+       "1": 41,
+       "0": 3
+      }
+     },
+     "K2_ersatz": {
+      "richtig": 41,
+      "verteilung": {
+       "1": 41,
+       "0": 3
+      }
+     }
+    },
+    "eingefroren": {
+     "erwartet": 0,
+     "n": 44,
+     "posen": {
+      "richtig": 44,
+      "verteilung": {
+       "0": 44
+      }
+     },
+     "fluss": {
+      "richtig": 44,
+      "verteilung": {
+       "0": 44
+      }
+     },
+     "K1_min": {
+      "richtig": 44,
+      "verteilung": {
+       "0": 44
+      }
+     },
+     "K2_ersatz": {
+      "richtig": 44,
+      "verteilung": {
+       "0": 44
+      }
+     }
+    },
+    "doppelt": {
+     "erwartet": 2,
+     "n": 44,
+     "posen": {
+      "richtig": 39,
+      "verteilung": {
+       "2": 39,
+       "0": 3,
+       "1": 2
+      }
+     },
+     "fluss": {
+      "richtig": 44,
+      "verteilung": {
+       "2": 44
+      }
+     },
+     "K1_min": {
+      "richtig": 39,
+      "verteilung": {
+       "2": 39,
+       "0": 3,
+       "1": 2
+      }
+     },
+     "K2_ersatz": {
+      "richtig": 39,
+      "verteilung": {
+       "2": 39,
+       "0": 3,
+       "1": 2
+      }
+     }
+    },
+    "zeitlupe": {
+     "erwartet": 1,
+     "n": 44,
+     "posen": {
+      "richtig": 40,
+      "verteilung": {
+       "1": 40,
+       "0": 4
+      }
+     },
+     "fluss": {
+      "richtig": 44,
+      "verteilung": {
+       "1": 44
+      }
+     },
+     "K1_min": {
+      "richtig": 40,
+      "verteilung": {
+       "1": 40,
+       "0": 4
+      }
+     },
+     "K2_ersatz": {
+      "richtig": 40,
+      "verteilung": {
+       "1": 40,
+       "0": 4
+      }
+     }
+    },
+    "rueckwaerts": {
+     "erwartet": 1,
+     "n": 44,
+     "posen": {
+      "richtig": 37,
+      "verteilung": {
+       "1": 37,
+       "0": 7
+      }
+     },
+     "fluss": {
+      "richtig": 44,
+      "verteilung": {
+       "1": 44
+      }
+     },
+     "K1_min": {
+      "richtig": 37,
+      "verteilung": {
+       "1": 37,
+       "0": 7
+      }
+     },
+     "K2_ersatz": {
+      "richtig": 37,
+      "verteilung": {
+       "1": 37,
+       "0": 7
+      }
+     }
+    }
+   },
+   "movenet-lightning": {
+    "unveraendert": {
+     "erwartet": 1,
+     "n": 44,
+     "posen": {
+      "richtig": 29,
+      "verteilung": {
+       "1": 29,
+       "0": 15
+      }
+     },
+     "fluss": {
+      "richtig": 44,
+      "verteilung": {
+       "1": 44
+      }
+     },
+     "K1_min": {
+      "richtig": 29,
+      "verteilung": {
+       "1": 29,
+       "0": 15
+      }
+     },
+     "K2_ersatz": {
+      "richtig": 42,
+      "verteilung": {
+       "1": 42,
+       "0": 2
+      }
+     }
+    },
+    "eingefroren": {
+     "erwartet": 0,
+     "n": 44,
+     "posen": {
+      "richtig": 44,
+      "verteilung": {
+       "0": 44
+      }
+     },
+     "fluss": {
+      "richtig": 44,
+      "verteilung": {
+       "0": 44
+      }
+     },
+     "K1_min": {
+      "richtig": 44,
+      "verteilung": {
+       "0": 44
+      }
+     },
+     "K2_ersatz": {
+      "richtig": 44,
+      "verteilung": {
+       "0": 44
+      }
+     }
+    },
+    "doppelt": {
+     "erwartet": 2,
+     "n": 44,
+     "posen": {
+      "richtig": 27,
+      "verteilung": {
+       "2": 27,
+       "1": 4,
+       "0": 13
+      }
+     },
+     "fluss": {
+      "richtig": 44,
+      "verteilung": {
+       "2": 44
+      }
+     },
+     "K1_min": {
+      "richtig": 27,
+      "verteilung": {
+       "2": 27,
+       "1": 4,
+       "0": 13
+      }
+     },
+     "K2_ersatz": {
+      "richtig": 36,
+      "verteilung": {
+       "2": 36,
+       "1": 4,
+       "0": 4
+      }
+     }
+    },
+    "zeitlupe": {
+     "erwartet": 1,
+     "n": 44,
+     "posen": {
+      "richtig": 30,
+      "verteilung": {
+       "1": 30,
+       "0": 14
+      }
+     },
+     "fluss": {
+      "richtig": 44,
+      "verteilung": {
+       "1": 44
+      }
+     },
+     "K1_min": {
+      "richtig": 30,
+      "verteilung": {
+       "1": 30,
+       "0": 14
+      }
+     },
+     "K2_ersatz": {
+      "richtig": 40,
+      "verteilung": {
+       "1": 40,
+       "0": 4
+      }
+     }
+    },
+    "rueckwaerts": {
+     "erwartet": 1,
+     "n": 44,
+     "posen": {
+      "richtig": 32,
+      "verteilung": {
+       "1": 32,
+       "0": 12
+      }
+     },
+     "fluss": {
+      "richtig": 44,
+      "verteilung": {
+       "1": 44
+      }
+     },
+     "K1_min": {
+      "richtig": 32,
+      "verteilung": {
+       "1": 32,
+       "0": 12
+      }
+     },
+     "K2_ersatz": {
+      "richtig": 39,
+      "verteilung": {
+       "1": 39,
+       "0": 5
+      }
+     }
+    }
+   },
+   "movenet-thunder": {
+    "unveraendert": {
+     "erwartet": 1,
+     "n": 44,
+     "posen": {
+      "richtig": 31,
+      "verteilung": {
+       "1": 31,
+       "0": 13
+      }
+     },
+     "fluss": {
+      "richtig": 44,
+      "verteilung": {
+       "1": 44
+      }
+     },
+     "K1_min": {
+      "richtig": 31,
+      "verteilung": {
+       "1": 31,
+       "0": 13
+      }
+     },
+     "K2_ersatz": {
+      "richtig": 38,
+      "verteilung": {
+       "1": 38,
+       "0": 6
+      }
+     }
+    },
+    "eingefroren": {
+     "erwartet": 0,
+     "n": 44,
+     "posen": {
+      "richtig": 44,
+      "verteilung": {
+       "0": 44
+      }
+     },
+     "fluss": {
+      "richtig": 44,
+      "verteilung": {
+       "0": 44
+      }
+     },
+     "K1_min": {
+      "richtig": 44,
+      "verteilung": {
+       "0": 44
+      }
+     },
+     "K2_ersatz": {
+      "richtig": 44,
+      "verteilung": {
+       "0": 44
+      }
+     }
+    },
+    "doppelt": {
+     "erwartet": 2,
+     "n": 44,
+     "posen": {
+      "richtig": 30,
+      "verteilung": {
+       "2": 30,
+       "1": 6,
+       "0": 8
+      }
+     },
+     "fluss": {
+      "richtig": 44,
+      "verteilung": {
+       "2": 44
+      }
+     },
+     "K1_min": {
+      "richtig": 30,
+      "verteilung": {
+       "2": 30,
+       "1": 6,
+       "0": 8
+      }
+     },
+     "K2_ersatz": {
+      "richtig": 34,
+      "verteilung": {
+       "2": 34,
+       "1": 6,
+       "0": 4
+      }
+     }
+    },
+    "zeitlupe": {
+     "erwartet": 1,
+     "n": 44,
+     "posen": {
+      "richtig": 31,
+      "verteilung": {
+       "1": 31,
+       "0": 13
+      }
+     },
+     "fluss": {
+      "richtig": 44,
+      "verteilung": {
+       "1": 44
+      }
+     },
+     "K1_min": {
+      "richtig": 31,
+      "verteilung": {
+       "1": 31,
+       "0": 13
+      }
+     },
+     "K2_ersatz": {
+      "richtig": 39,
+      "verteilung": {
+       "1": 39,
+       "0": 5
+      }
+     }
+    },
+    "rueckwaerts": {
+     "erwartet": 1,
+     "n": 44,
+     "posen": {
+      "richtig": 32,
+      "verteilung": {
+       "1": 32,
+       "0": 12
+      }
+     },
+     "fluss": {
+      "richtig": 44,
+      "verteilung": {
+       "1": 44
+      }
+     },
+     "K1_min": {
+      "richtig": 32,
+      "verteilung": {
+       "1": 32,
+       "0": 12
+      }
+     },
+     "K2_ersatz": {
+      "richtig": 38,
+      "verteilung": {
+       "1": 38,
+       "0": 6
+      }
+     }
+    }
+   }
+  }
+ },
+ "wiederholbarkeit": {
+  "mediapipe-lite (r13-20h gegen R13-P)": {
+   "videos": 30,
+   "max_abweichung_normiert": 0.0
+  },
+  "rtmpose-m (r13-20h gegen R13-X1)": "nicht geprüft: hier nicht neu gerechnet, Punkte sind der R13-X1-Zwischenspeicher selbst"
+ },
+ "codestand": {
+  "head": "e5ced66",
+  "bezug": "ae669ea",
+  "zaehler_geaendert_gegen_bezug": [],
+  "hinweis": "leer = Zähler (src/domain, Kamera-Regeln, pose.ts) identisch mit ae669ea, also vor R13.22-S/T"
+ },
+ "ereignisregel": "gezählte Wiederholung gilt als erkannt, wenn ≥ 50% ihrer Dauer im einzigen Flusszyklus (R13-X1, posenunabhängig) liegt; sonst «zufällig richtig» (= falsch)",
+ "vollauf131": {
+  "mediapipe-lite-r13p": {
+   "mp": {
+    "n": 131,
+    "exakt": 103,
+    "exakt_anteil": 0.786,
+    "ci_unten": 0.708,
+    "ci_oben": 0.848,
+    "null": 27,
+    "mehr": 1,
+    "ereignis": {
+     "erkannt": 102,
+     "zufaellig_richtig": 0,
+     "ungeprueft": 1,
+     "erkannt_anteil": 0.786,
+     "ci": [
+      0.708,
+      0.848
+     ]
+    },
+    "auswertbar_anteil": 0.931,
+    "personen": {
+     "median": 0.909,
+     "schlechteste": "S03",
+     "schlechteste_anteil": 0.125,
+     "spanne": 0.875,
+     "sd": 0.321
+    },
+    "je_ausfuehrung": {
+     "GB": {
+      "exakt": 51,
+      "n": 63,
+      "ci": [
+       0.696,
+       0.888
+      ]
+     },
+     "LLK": {
+      "exakt": 23,
+      "n": 34,
+      "ci": [
+       0.508,
+       0.809
+      ]
+     },
+     "PB": {
+      "exakt": 29,
+      "n": 34,
+      "ci": [
+       0.699,
+       0.936
+      ]
+     }
+    },
+    "je_ansicht_geschaetzt": {
+     "side": {
+      "exakt": 103,
+      "n": 130
+     },
+     "unbekannt": {
+      "exakt": 0,
+      "n": 1
+     }
+    },
+    "gruende": {
+     "Pose: occluded": 9,
+     "Regel: hipDominant": 16,
+     "Regel: handsBelowKnee": 1,
+     "kein Bewegungskandidat": 1
+    },
+    "je_person": {
+     "S01": {
+      "exakt": 41,
+      "n": 44,
+      "anteil": 0.932,
+      "ci": [
+       0.818,
+       0.977
+      ]
+     },
+     "S02": {
+      "exakt": 10,
+      "n": 11,
+      "anteil": 0.909,
+      "ci": [
+       0.623,
+       0.984
+      ]
+     },
+     "S03": {
+      "exakt": 2,
+      "n": 16,
+      "anteil": 0.125,
+      "ci": [
+       0.035,
+       0.36
+      ]
+     },
+     "S05": {
+      "exakt": 30,
+      "n": 30,
+      "anteil": 1.0,
+      "ci": [
+       0.886,
+       1.0
+      ]
+     },
+     "S06": {
+      "exakt": 20,
+      "n": 30,
+      "anteil": 0.667,
+      "ci": [
+       0.488,
+       0.808
+      ]
+     }
+    }
+   },
+   "schwelle": {
+    "n": 131,
+    "exakt": 107,
+    "exakt_anteil": 0.817,
+    "ci_unten": 0.742,
+    "ci_oben": 0.874,
+    "null": 23,
+    "mehr": 1,
+    "ereignis": {
+     "erkannt": 106,
+     "zufaellig_richtig": 0,
+     "ungeprueft": 1,
+     "erkannt_anteil": 0.817,
+     "ci": [
+      0.742,
+      0.874
+     ]
+    },
+    "auswertbar_anteil": 0.977,
+    "personen": {
+     "median": 0.909,
+     "schlechteste": "S03",
+     "schlechteste_anteil": 0.375,
+     "spanne": 0.625,
+     "sd": 0.23
+    },
+    "je_ausfuehrung": {
+     "GB": {
+      "exakt": 53,
+      "n": 63,
+      "ci": [
+       0.732,
+       0.911
+      ]
+     },
+     "LLK": {
+      "exakt": 23,
+      "n": 34,
+      "ci": [
+       0.508,
+       0.809
+      ]
+     },
+     "PB": {
+      "exakt": 31,
+      "n": 34,
+      "ci": [
+       0.77,
+       0.97
+      ]
+     }
+    },
+    "je_ansicht_geschaetzt": {
+     "side": {
+      "exakt": 107,
+      "n": 130
+     },
+     "unbekannt": {
+      "exakt": 0,
+      "n": 1
+     }
+    },
+    "gruende": {
+     "Pose: occluded": 3,
+     "Regel: hipDominant": 18,
+     "Regel: handsBelowKnee": 1,
+     "kein Bewegungskandidat": 1
+    },
+    "je_person": {
+     "S01": {
+      "exakt": 41,
+      "n": 44,
+      "anteil": 0.932,
+      "ci": [
+       0.818,
+       0.977
+      ]
+     },
+     "S02": {
+      "exakt": 10,
+      "n": 11,
+      "anteil": 0.909,
+      "ci": [
+       0.623,
+       0.984
+      ]
+     },
+     "S03": {
+      "exakt": 6,
+      "n": 16,
+      "anteil": 0.375,
+      "ci": [
+       0.185,
+       0.614
+      ]
+     },
+     "S05": {
+      "exakt": 30,
+      "n": 30,
+      "anteil": 1.0,
+      "ci": [
+       0.886,
+       1.0
+      ]
+     },
+     "S06": {
+      "exakt": 20,
+      "n": 30,
+      "anteil": 0.667,
+      "ci": [
+       0.488,
+       0.808
+      ]
+     }
+    }
+   }
+  },
+  "rtmpose-m-r13x1": {
+   "schwelle": {
+    "n": 131,
+    "exakt": 120,
+    "exakt_anteil": 0.916,
+    "ci_unten": 0.856,
+    "ci_oben": 0.952,
+    "null": 11,
+    "mehr": 0,
+    "ereignis": {
+     "erkannt": 119,
+     "zufaellig_richtig": 0,
+     "ungeprueft": 1,
+     "erkannt_anteil": 0.916,
+     "ci": [
+      0.856,
+      0.952
+     ]
+    },
+    "auswertbar_anteil": 1.0,
+    "personen": {
+     "median": 0.967,
+     "schlechteste": "S06",
+     "schlechteste_anteil": 0.8,
+     "spanne": 0.2,
+     "sd": 0.075
+    },
+    "je_ausfuehrung": {
+     "GB": {
+      "exakt": 62,
+      "n": 63,
+      "ci": [
+       0.915,
+       0.997
+      ]
+     },
+     "LLK": {
+      "exakt": 24,
+      "n": 34,
+      "ci": [
+       0.538,
+       0.832
+      ]
+     },
+     "PB": {
+      "exakt": 34,
+      "n": 34,
+      "ci": [
+       0.898,
+       1.0
+      ]
+     }
+    },
+    "je_ansicht_geschaetzt": {
+     "side": {
+      "exakt": 120,
+      "n": 131
+     }
+    },
+    "gruende": {
+     "Regel: hipDominant": 11
+    },
+    "je_person": {
+     "S01": {
+      "exakt": 40,
+      "n": 44,
+      "anteil": 0.909,
+      "ci": [
+       0.788,
+       0.964
+      ]
+     },
+     "S02": {
+      "exakt": 11,
+      "n": 11,
+      "anteil": 1.0,
+      "ci": [
+       0.741,
+       1.0
+      ]
+     },
+     "S03": {
+      "exakt": 16,
+      "n": 16,
+      "anteil": 1.0,
+      "ci": [
+       0.806,
+       1.0
+      ]
+     },
+     "S05": {
+      "exakt": 29,
+      "n": 30,
+      "anteil": 0.967,
+      "ci": [
+       0.833,
+       0.994
+      ]
+     },
+     "S06": {
+      "exakt": 24,
+      "n": 30,
+      "anteil": 0.8,
+      "ci": [
+       0.627,
+       0.905
+      ]
+     }
+    }
+   },
+   "roh": {
+    "n": 131,
+    "exakt": 106,
+    "exakt_anteil": 0.809,
+    "ci_unten": 0.733,
+    "ci_oben": 0.867,
+    "null": 25,
+    "mehr": 0,
+    "ereignis": {
+     "erkannt": 105,
+     "zufaellig_richtig": 0,
+     "ungeprueft": 1,
+     "erkannt_anteil": 0.809,
+     "ci": [
+      0.733,
+      0.867
+     ]
+    },
+    "auswertbar_anteil": 0.908,
+    "personen": {
+     "median": 0.886,
+     "schlechteste": "S03",
+     "schlechteste_anteil": 0.125,
+     "spanne": 0.875,
+     "sd": 0.324
+    },
+    "je_ausfuehrung": {
+     "GB": {
+      "exakt": 57,
+      "n": 63,
+      "ci": [
+       0.807,
+       0.956
+      ]
+     },
+     "LLK": {
+      "exakt": 19,
+      "n": 34,
+      "ci": [
+       0.395,
+       0.711
+      ]
+     },
+     "PB": {
+      "exakt": 30,
+      "n": 34,
+      "ci": [
+       0.734,
+       0.953
+      ]
+     }
+    },
+    "je_ansicht_geschaetzt": {
+     "side": {
+      "exakt": 106,
+      "n": 131
+     }
+    },
+    "gruende": {
+     "Pose: occluded": 12,
+     "Regel: hipDominant": 11,
+     "Regel: handsBelowKnee": 2
+    },
+    "je_person": {
+     "S01": {
+      "exakt": 39,
+      "n": 44,
+      "anteil": 0.886,
+      "ci": [
+       0.76,
+       0.95
+      ]
+     },
+     "S02": {
+      "exakt": 11,
+      "n": 11,
+      "anteil": 1.0,
+      "ci": [
+       0.741,
+       1.0
+      ]
+     },
+     "S03": {
+      "exakt": 2,
+      "n": 16,
+      "anteil": 0.125,
+      "ci": [
+       0.035,
+       0.36
+      ]
+     },
+     "S05": {
+      "exakt": 29,
+      "n": 30,
+      "anteil": 0.967,
+      "ci": [
+       0.833,
+       0.994
+      ]
+     },
+     "S06": {
+      "exakt": 25,
+      "n": 30,
+      "anteil": 0.833,
+      "ci": [
+       0.664,
+       0.927
+      ]
+     }
+    }
+   },
+   "skaliert": {
+    "n": 131,
+    "exakt": 120,
+    "exakt_anteil": 0.916,
+    "ci_unten": 0.856,
+    "ci_oben": 0.952,
+    "null": 11,
+    "mehr": 0,
+    "ereignis": {
+     "erkannt": 119,
+     "zufaellig_richtig": 0,
+     "ungeprueft": 1,
+     "erkannt_anteil": 0.916,
+     "ci": [
+      0.856,
+      0.952
+     ]
+    },
+    "auswertbar_anteil": 1.0,
+    "personen": {
+     "median": 0.967,
+     "schlechteste": "S06",
+     "schlechteste_anteil": 0.833,
+     "spanne": 0.167,
+     "sd": 0.067
+    },
+    "je_ausfuehrung": {
+     "GB": {
+      "exakt": 63,
+      "n": 63,
+      "ci": [
+       0.943,
+       1.0
+      ]
+     },
+     "LLK": {
+      "exakt": 23,
+      "n": 34,
+      "ci": [
+       0.508,
+       0.809
+      ]
+     },
+     "PB": {
+      "exakt": 34,
+      "n": 34,
+      "ci": [
+       0.898,
+       1.0
+      ]
+     }
+    },
+    "je_ansicht_geschaetzt": {
+     "side": {
+      "exakt": 120,
+      "n": 131
+     }
+    },
+    "gruende": {
+     "Regel: hipDominant": 11
+    },
+    "je_person": {
+     "S01": {
+      "exakt": 39,
+      "n": 44,
+      "anteil": 0.886,
+      "ci": [
+       0.76,
+       0.95
+      ]
+     },
+     "S02": {
+      "exakt": 11,
+      "n": 11,
+      "anteil": 1.0,
+      "ci": [
+       0.741,
+       1.0
+      ]
+     },
+     "S03": {
+      "exakt": 16,
+      "n": 16,
+      "anteil": 1.0,
+      "ci": [
+       0.806,
+       1.0
+      ]
+     },
+     "S05": {
+      "exakt": 29,
+      "n": 30,
+      "anteil": 0.967,
+      "ci": [
+       0.833,
+       0.994
+      ]
+     },
+     "S06": {
+      "exakt": 25,
+      "n": 30,
+      "anteil": 0.833,
+      "ci": [
+       0.664,
+       0.927
+      ]
+     }
+    }
+   }
+  }
+ }
+}

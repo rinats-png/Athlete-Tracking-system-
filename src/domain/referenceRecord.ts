@@ -5,7 +5,18 @@
  * beim Start weder den Zähler noch die Bewegungsmodelle mitladen (wie
  * `feedback/quality.ts`). Rechnen: `referenceReps.ts`.
  */
-export const REFERENCE_ALGO = 'kydon-refreps-1'
+/**
+ * Fassung der Referenzwiederholungen.
+ * - `kydon-refreps-1` (R12.19c): Zähler 1.0.0 ohne Vorverarbeitung; nach dem
+ *   Zusammenführen mit R12.19a unter derselben Kennung schon über den
+ *   Sitzungsweg — die Kennung trennt beides nicht.
+ * - `kydon-refreps-2` (R12.19f): eindeutig über `motionSession` (Zähler
+ *   1.1.0, Skelettmodul). Ältere Referenzen bleiben gespeichert, gelten aber
+ *   als veraltet: nicht angewandt ({@link referenceFor}), nicht angezeigt
+ *   ({@link currentReferences}); eine neue Aufnahme ersetzt sie
+ *   ({@link keepReferences}, gleicher Schlüssel).
+ */
+export const REFERENCE_ALGO = 'kydon-refreps-2'
 
 /** Höchstens so viele Referenzen insgesamt (je Übung, Ansicht und Modell eine). */
 export const REFERENCE_MAX = 24
@@ -68,8 +79,11 @@ export function keepReferences(list: readonly ReferenceRepsV1[], next: Reference
   return [next, ...list.filter((r) => r.id !== next.id && keyOf(r) !== k)].sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0)).slice(0, REFERENCE_MAX)
 }
 
-/** Referenz für genau diese Übung, Ansicht und dieses Modell; ohne bekanntes Modell keine. */
+/** Referenzen der aktuellen Fassung ({@link REFERENCE_ALGO}); veraltete bleiben im Bestand, werden aber weder gezeigt noch angewandt. */
+export const currentReferences = (list: readonly ReferenceRepsV1[]): ReferenceRepsV1[] => list.filter((r) => r.algo === REFERENCE_ALGO)
+
+/** Referenz für genau diese Übung, Ansicht und dieses Modell in der aktuellen Fassung; ohne bekanntes Modell keine. */
 export function referenceFor(list: readonly ReferenceRepsV1[], rule: string, view: string | null | undefined, model: string | null | undefined): ReferenceRepsV1 | null {
   if (!model || (view !== 'side' && view !== 'front')) return null
-  return list.find((r) => r.rule === rule && r.view === view && r.model === model) ?? null
+  return list.find((r) => r.algo === REFERENCE_ALGO && r.rule === rule && r.view === view && r.model === model) ?? null
 }

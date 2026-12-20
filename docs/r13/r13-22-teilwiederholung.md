@@ -48,9 +48,9 @@ Grenze zu Klasse 3: Sehr kurze Sätze scheitern teils schon an der absoluten Unt
 
 ## 4. Versionskennung
 
-`MOTION_ALGO_VERSION` 1.1.0 → **1.2.0** (`src/domain/motionRecord.ts`). Ältere Sätze bleiben lesbar
+`MOTION_ALGO_VERSION` 1.2.0 (R13.22-S) → **1.3.0** (`src/domain/motionRecord.ts`). Ältere Sätze bleiben lesbar
 (`skip.rej` ist ein offener Schlüssel-Zähler, kein Schemawechsel) und gelten als älteres Verfahren:
-`comparableKey` trennt 1.1.0 von 1.2.0, `hasPartialRepGuard(algo)` sagt, ob ein Satz mit dem Schutz gezählt wurde.
+`comparableKey` trennt 1.2.0 von 1.3.0, `hasPartialRepGuard(algo)` sagt, ob ein Satz mit dem Schutz gezählt wurde.
 `docs/r13/benchmark-baseline.json` bleibt als eingefrorene Ausgangsmessung unverändert.
 
 Ein Prüfstand-Schalter `partialShare` (`null` = aus) erlaubt Vorher-Nachher-Messungen und Variantenvergleiche. Die App und der Prüfmodus setzen ihn nie

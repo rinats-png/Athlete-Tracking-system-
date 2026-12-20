@@ -5460,10 +5460,12 @@
       "cadence": "{{value}} ± {{band}} Schritte/min",
       "contact": "Kontakt {{value}} ± {{band}} ms",
       "strike": "Fußaufsatz {{value}} ± {{band}}°",
-      "step": "Schritt {{value}} ± {{band}} m"
+      "step": "Schritt {{value}} ± {{band}} m",
+      "view": "Perspektive: {{view}}"
     },
     "bar": {
       "reps": "Wiederholungen: {{n}}",
+      "load": "Last {{kg}} kg",
       "loss": "Tempoverlust −{{percent}} % (±{{band}})",
       "lossNoise": "Tempoverlust im Messfehler (±{{band}})",
       "lossFastest": "Letzte Wiederholung am schnellsten – kein Tempoverlust",
@@ -6099,7 +6101,8 @@
       "sequence": "Ablauf unvollständig",
       "landing": "Landung nach dem Sprung",
       "oblique": "Kamera steht schräg – genau seitlich bzw. von vorn aufstellen",
-      "workingHandMissing": "Arbeitshand nicht erkannt"
+      "workingHandMissing": "Arbeitshand nicht erkannt",
+      "unstable": "Messung unruhig (Körperseite oder Gelenkpunkte wechseln)"
     },
     "req": {
       "trunkUpright": "Oberkörper aufrecht",

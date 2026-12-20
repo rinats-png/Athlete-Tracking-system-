@@ -5460,10 +5460,12 @@
       "cadence": "{{value}} ± {{band}} skritt/min",
       "contact": "Kontakt {{value}} ± {{band}} ms",
       "strike": "Fotisetting {{value}} ± {{band}}°",
-      "step": "Skritt {{value}} ± {{band}} m"
+      "step": "Skritt {{value}} ± {{band}} m",
+      "view": "Perspektiv: {{view}}"
     },
     "bar": {
       "reps": "Repetisjoner: {{n}}",
+      "load": "Belastning {{kg}} kg",
       "loss": "Hastighetstap −{{percent}} % (±{{band}})",
       "lossNoise": "Hastighetstap innenfor målefeilen (±{{band}})",
       "lossFastest": "Siste repetisjon raskest – ikke noe hastighetstap",
@@ -6099,7 +6101,8 @@
       "sequence": "forløp ufullstendig",
       "landing": "landing etter hoppet",
       "oblique": "kameraet står på skrå – still det nøyaktig fra siden eller forfra",
-      "workingHandMissing": "arbeidshånd ikke gjenkjent"
+      "workingHandMissing": "arbeidshånd ikke gjenkjent",
+      "unstable": "måling urolig (kroppssiden eller leddpunktene skifter)"
     },
     "req": {
       "trunkUpright": "overkropp oppreist",

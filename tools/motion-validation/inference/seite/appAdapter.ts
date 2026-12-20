@@ -5,25 +5,28 @@
  * Vorverarbeitungsweg mit Skelettmodul im Livepfad), wird NUR diese Datei
  * umgestellt.
  *
- * Abgebildet ist heute (Stand kydon-redesign 0f73b1a) genau der Weg des
- * Kamerazählers `src/features/workout/CameraCounter.tsx`, Bühne «zählen»,
- * im Prüfmodus (dort steht dieselbe Kette mit Rohdaten):
+ * Abgebildet ist (Stand R12.19f, nach R12.19a) genau der Weg des
+ * Kamerazählers `src/features/workout/CameraCounter.tsx`, Bühne «zählen»:
  *
  *   loadPoseDetector({ model, delegate })            src/lib/pose.ts
  *   je Kamerabild (Zeitstempel ms, streng steigend):
  *     res = detector.detectPose(quelle, ms)          (EINE Erkennung je Bild)
  *     raw = res?.image ?? null                       (mit z, für Rohdaten)
- *     lm  = appLandmarks(raw)                        src/domain/repCounter.ts — x, y, Sichtbarkeit wie `detect`
- *     counter = stepCounter(counter, ms/1000, lm, aspect)
+ *     stepSession(session, { t: ms/1000, aspect, image: raw, world }, { count })
+ *                                                    src/domain/motionSession.ts — Vorverarbeitung
+ *                                                    (Skelettmodul, `motionPipeline`), dann der Zähler
+ *     lm  = Punkte des Standardverfahrens (2D)       für Ansicht, Biomechanik, Aufnahmequalität
+ *     stepPerspective(persp, regel, ms/1000, lm, aspect)   src/domain/perspective.ts — Haken «Ansicht»
  *     bio = pushBiomechFrame(bio, ms/1000, lm, null, aspect); collectNewReps(bio, counter.reps.reps)
  *     alle SAMPLE_MS: assessCapture({ luma, lm, world, aspect })   src/lib/camera/quality.ts
- *   Satzende: finishCounter → counterSummary
+ *   Satzende: finishSession → mainCounter → counterSummary
  *
- * Ohne Prüfmodus ruft die App `detector.detect` (flatPoints) statt
- * `detectPose` → `appLandmarks`; beides ergibt dieselben x, y, Sichtbarkeit
- * (Prüffall tests/motionValidation/gleichheit.spec.ts). So läuft die
- * Erkennung genau einmal je Bild, und Rohdaten mit Tiefe und Welt bleiben
- * für spätere Vergleiche erhalten.
+ * Bis R12.19f zählte der Adapter mit `appLandmarks` ohne Skelettmodul,
+ * die App seit R12.19a mit Vorverarbeitung — die Benchmark-Laufzeit rechnete
+ * also nicht mehr wie die App (Prüffall tests/motionValidation/gleichheit.spec.ts
+ * war rot). Die Vorverarbeitung hängt nicht an der Regel: sie läuft je Bild
+ * einmal, jede Regel zählt dieselben vorverarbeiteten Punkte
+ * (`countPrepared`, wie der Prüfstand `tests/motion/zaehler.ts`).
  *
  * Nicht abgebildet (bewusst, Benchmark-Konfiguration statt Bedienung):
  * - Die Aufstellhilfe sperrt das Zählen nicht: gezählt wird ab dem ersten
@@ -37,7 +40,10 @@
  * Konstanten der Aufstellhilfe stehen in CameraCounter.tsx nicht exportiert;
  * hier gespiegelt, ein Quellprüffall hält sie gleich.
  */
-import { appLandmarks, bestAngle, cameraRuleFor, cameraVelocityLoss, counterSummary, estimateView, finishCounter, missingPoints, startCounter, stepCounter, viewMatches, type CounterState, type CounterSummary, type Landmark } from '@/domain/repCounter'
+import { bestAngle, cameraRuleFor, cameraVelocityLoss, counterSummary, missingPoints, type CounterSummary, type Landmark } from '@/domain/repCounter'
+import { countPrepared, finishSession, mainCounter, startSession, type MotionSession } from '@/domain/motionSession'
+import { startPipeline, stepPipeline, STANDARD_METHOD, type PipelineState } from '@/domain/motionPipeline'
+import { startPerspective, stepPerspective, type PerspectiveState } from '@/domain/perspective'
 import { collectNewReps, pushBiomechFrame, startBiomech, type BiomechState, type RepFeatures } from '@/domain/biomech'
 import { assessCapture, lumaStats, personBox, QUALITY_LIMITS, type LumaStats } from '@/lib/camera/quality'
 import { createRateGate, type RateGate } from '@/lib/camera/adaptive'
@@ -124,7 +130,8 @@ export interface RegelErgebnis {
 
 interface RegelLauf {
   regel: ReturnType<typeof regelFuer> & object
-  counter: CounterState
+  session: MotionSession
+  persp: PerspectiveState
   bio: BiomechState | null
   merkmale: RepFeatures[]
   ereignisse: number[]
@@ -143,16 +150,20 @@ export function neueAuswertung(regelIds: readonly string[]) {
   const laeufe: RegelLauf[] = regelIds.map((id) => {
     const regel = regelFuer(id)
     if (!regel) throw new Error(`Keine Regel für «${id}»`)
-    return { regel, counter: startCounter(regel), bio: null, merkmale: [], ereignisse: [], bilder: [], readySince: null, frei: null, lastHip: null, merkmalFehler: null }
+    return { regel, session: startSession(regel), persp: startPerspective(), bio: null, merkmale: [], ereignisse: [], bilder: [], readySince: null, frei: null, lastHip: null, merkmalFehler: null }
   })
+  // Eine Vorverarbeitung für alle Regeln (sie hängt nicht an der Regel); Standardverfahren wie die App.
+  let pipe: PipelineState = startPipeline()
   let lastSample = -Infinity
   const qualitaet: { t: number; warnungen: string[]; helligkeit: number | null }[] = []
 
   return {
     /** Ein Bild; liefert die App-Punkte (x, y, Sichtbarkeit), mit denen gezählt wurde. */
     bild(b: AppBild): Landmark[] | null {
-      const lm = appLandmarks(b.raw)
       const t = b.ms / 1000
+      const step = stepPipeline(pipe, { t, aspect: b.aspect, image: b.raw, world: b.world })
+      pipe = step.state
+      const lm = step.frame.points[STANDARD_METHOD]
       if (b.ms - lastSample >= AUFSTELLHILFE.SAMPLE_MS) {
         lastSample = b.ms
         const q = assessCapture({ luma: b.luma, lm, world: b.world, aspect: b.aspect })
@@ -164,8 +175,11 @@ export function neueAuswertung(regelIds: readonly string[]) {
         const still = hip != null && L.lastHip != null && Math.hypot(hip.x - L.lastHip.x, hip.y - L.lastHip.y) < AUFSTELLHILFE.MAX_JITTER
         L.lastHip = hip
         const fehlend = missingPoints(L.regel, lm)
-        const seen = estimateView(lm, b.aspect)
-        const passt = viewMatches(L.regel.view, seen)
+        // Ansicht wie die Aufstellhilfe der App: Perspektivstufe zuverlässig oder schräg mit entfallenen Zusatzwerten.
+        const view = stepPerspective(L.persp, L.regel, t, lm, b.aspect)
+        L.persp = view.state
+        const seen = view.view
+        const passt = view.stage === 'zuverlaessig' || view.stage === 'eingeschraenkteZusatzwerte'
         const licht = (b.luma?.mean ?? 255) >= AUFSTELLHILFE.MIN_BRIGHTNESS
         if (L.frei == null) {
           if (fehlend.length === 0 && passt && licht && still) {
@@ -174,9 +188,9 @@ export function neueAuswertung(regelIds: readonly string[]) {
           } else L.readySince = null
         }
         // Zählen und Merkmale wie in der Bühne «zählen».
-        const vor = L.counter.reps.reps.length
-        L.counter = stepCounter(L.counter, t, lm, b.aspect)
-        const nach = L.counter.reps.reps
+        const vor = mainCounter(L.session).reps.reps.length
+        L.session = countPrepared(L.session, step.frame)
+        const nach = mainCounter(L.session).reps.reps
         for (let j = vor; j < nach.length; j++) L.ereignisse.push(t)
         try {
           L.bio ??= startBiomech(L.regel, null)
@@ -201,8 +215,8 @@ export function neueAuswertung(regelIds: readonly string[]) {
       const regeln = laeufe.map((L) => {
         // Wie `finish()` im Kamerazähler: Glättungsfenster zählen, Merkmale der
         // Wiederholungen aus dem Fenster nachziehen, Bewegungsdaten bilden.
-        const vor = L.counter.reps.reps.length
-        const done = finishCounter(L.counter)
+        const vor = mainCounter(L.session).reps.reps.length
+        const done = mainCounter(finishSession(L.session))
         const reps = done.reps.reps
         for (let j = vor; j < reps.length; j++) L.ereignisse.push(letzteT)
         let feats = L.merkmale

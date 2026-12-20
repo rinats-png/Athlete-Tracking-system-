@@ -219,10 +219,10 @@ test.describe('Teilwiederholungsschutz: eigene Fälle der Varianten-Auswertung (
 })
 
 test.describe('Teilwiederholungsschutz: Versionskennung', () => {
-  test('Zählfassung 1.2.0; ältere Sätze bleiben lesbar und gelten als anderes Verfahren', () => {
-    expect(MOTION_ALGO_VERSION).toBe('1.2.0')
+  test('Zählfassung 1.3.0; ältere Sätze bleiben lesbar und gelten als anderes Verfahren', () => {
+    expect(MOTION_ALGO_VERSION).toBe('1.3.0')
     expect(hasPartialRepGuard(MOTION_ALGO_VERSION)).toBe(true)
-    expect(hasPartialRepGuard('1.1.0')).toBe(false)
+    expect(hasPartialRepGuard('1.2.0')).toBe(false)
     expect(hasPartialRepGuard('1.0.0')).toBe(false)
     expect(hasPartialRepGuard('1.10.0')).toBe(true)
     expect(hasPartialRepGuard('2.0.0')).toBe(true)
@@ -230,7 +230,7 @@ test.describe('Teilwiederholungsschutz: Versionskennung', () => {
     expect(hasPartialRepGuard('unbekannt')).toBe(false)
     const satz = (algo: string) => ({ rule: 'back_squat', unit: 'deg', algo, model: 'm', qual: null }) as unknown as MotionSetSummaryV1
     // Sätze verschiedener Fassung werden nicht miteinander verglichen (kein Trend über den Wechsel hinweg).
-    expect(comparableKey(satz('1.1.0'))).not.toBe(comparableKey(satz(MOTION_ALGO_VERSION)))
+    expect(comparableKey(satz('1.2.0'))).not.toBe(comparableKey(satz(MOTION_ALGO_VERSION)))
     expect(comparableKey(satz(MOTION_ALGO_VERSION))).toBe(comparableKey(satz(MOTION_ALGO_VERSION)))
   })
 })

@@ -5460,10 +5460,12 @@
       "cadence": "{{value}} ± {{band}} skridt/min",
       "contact": "Kontakt {{value}} ± {{band}} ms",
       "strike": "Fodisætning {{value}} ± {{band}}°",
-      "step": "Skridt {{value}} ± {{band}} m"
+      "step": "Skridt {{value}} ± {{band}} m",
+      "view": "Perspektiv: {{view}}"
     },
     "bar": {
       "reps": "Gentagelser: {{n}}",
+      "load": "Belastning {{kg}} kg",
       "loss": "Hastighedstab −{{percent}} % (±{{band}})",
       "lossNoise": "Hastighedstab inden for målefejlen (±{{band}})",
       "lossFastest": "Sidste gentagelse hurtigst – intet hastighedstab",
@@ -6099,7 +6101,8 @@
       "sequence": "forløb ufuldstændigt",
       "landing": "landing efter springet",
       "oblique": "kameraet står skråt – stil det præcis fra siden eller forfra",
-      "workingHandMissing": "arbejdshånd ikke genkendt"
+      "workingHandMissing": "arbejdshånd ikke genkendt",
+      "unstable": "måling urolig (kropssiden eller ledpunkterne skifter)"
     },
     "req": {
       "trunkUpright": "overkrop oprejst",

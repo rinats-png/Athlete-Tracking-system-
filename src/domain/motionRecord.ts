@@ -25,7 +25,7 @@ import { MIN_OBSERVATION_QUALITY } from '@/domain/feedback/quality'
 import type { PastSet } from '@/domain/feedback/history'
 import type { CameraVelocityLoss, CounterSummary, Rep } from '@/domain/repCounter'
 import type { FrameView } from '@/domain/motionModels/signals'
-import type { BiomechView, CalibrationRecordV1, RepFeatures } from '@/domain/biomech/types'
+import { CALIBRATION_ALGO, type BiomechView, type CalibrationRecordV1, type RepFeatures } from '@/domain/biomech/types'
 import type { BarPathResult } from '@/domain/barPath'
 import type { GaitProfile } from '@/domain/gaitProfile'
 import type { StoredCalibration, StoredMotionEntry, StoredMotionRep, StoredMotionSet, StoredWorkout } from '@/lib/store/localStore'
@@ -40,23 +40,25 @@ import type { StoredCalibration, StoredMotionEntry, StoredMotionRep, StoredMotio
  * Verdichtung hier etwas ändert, das Werte verschiebt. Sätze verschiedener
  * Fassung werden nicht miteinander verglichen.
  */
-export const MOTION_ALGO_VERSION = '1.2.0'
+export const MOTION_ALGO_VERSION = '1.3.0'
 // 1.1.0 (R12.19a): Punkte durch das Skelettmodul (`motionPipeline`) vor dem Zähler, Ansicht aus
 // mehreren Segmenten, schräg gezählt mit entfallenen Zusatzwerten — andere Zahlen als 1.0.0.
-// 1.2.0 (R13.22-T): Teilwiederholungsschutz (`partialRepCheck`): ein Zyklus unter der Hälfte des Medians
-// der bisher gezählten Wiederholungen des Satzes zählt nicht (Grund `partialRep`). Sätze mit 1.1.0 und
+// 1.2.0 (R13.22-S): Zyklus-Ruhe (`cycleStability.ts`): knappe, unruhige Zyklen (Seitenwechsel, Gelenkflackern) zählen
+// nicht («nicht bewertbar: Messung unruhig») — weniger Scheinwiederholungen als 1.1.0.
+// 1.3.0 (R13.22-T): Teilwiederholungsschutz (`partialRepCheck`): ein Zyklus unter der Hälfte des Medians
+// der bisher gezählten Wiederholungen des Satzes zählt nicht (Grund `partialRep`). Sätze mit 1.2.0 und
 // früher bleiben les- und anzeigbar, gelten aber als anderes Verfahren: `comparableKey` vergleicht sie
-// nicht mit 1.2.0-Sätzen (Zahl und Umfang können sich unterscheiden).
+// nicht mit 1.3.0-Sätzen (Zahl und Umfang können sich unterscheiden).
 
 /**
- * Hat die Fassung `algo` den Teilwiederholungsschutz (ab 1.2.0)? Für Anzeigen und Auswertungen, die
+ * Hat die Fassung `algo` den Teilwiederholungsschutz (ab 1.3.0)? Für Anzeigen und Auswertungen, die
  * ältere Sätze als «ohne Schutz gezählt» kennzeichnen. Unbekannte oder unlesbare Fassungen: nein.
  */
 export function hasPartialRepGuard(algo: string | null | undefined): boolean {
   const m = /^(\d+)\.(\d+)\.(\d+)$/.exec(algo ?? '')
   if (!m) return false
   const [maj, min] = [Number(m[1]), Number(m[2])]
-  return maj > 1 || (maj === 1 && min >= 2)
+  return maj > 1 || (maj === 1 && min >= 3)
 }
 
 /**
@@ -732,10 +734,15 @@ export function keepCalibrations(list: StoredCalibration[], next: CalibrationRec
   return out.slice(0, CALIBRATION_MAX)
 }
 
-/** Jüngste Kalibrierung für eine Ansicht; null ohne. */
-export function latestCalibration(list: readonly StoredCalibration[], view: BiomechView): StoredCalibration | null {
+/**
+ * Jüngste Kalibrierung für eine Ansicht; null ohne. Nur Datensätze der
+ * aktuellen Fassung ({@link CALIBRATION_ALGO}, R12.19f): ältere sind mit einem
+ * anderen Rechenweg entstanden und gelten als veraltet — sie bleiben im
+ * Bestand (nichts wird gelöscht), werden aber nicht mehr angewandt.
+ */
+export function latestCalibration(list: readonly StoredCalibration[], view: BiomechView, algo: string = CALIBRATION_ALGO): StoredCalibration | null {
   let best: StoredCalibration | null = null
-  for (const c of list) if (c.view === view && (!best || c.createdAt > best.createdAt)) best = c
+  for (const c of list) if (c.view === view && c.algo === algo && (!best || c.createdAt > best.createdAt)) best = c
   return best
 }
 
