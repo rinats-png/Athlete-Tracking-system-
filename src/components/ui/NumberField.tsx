@@ -18,6 +18,7 @@ export function NumberField({
   onChange,
   min,
   max,
+  step,
   required = false,
   issues = [],
   className,
@@ -28,7 +29,7 @@ export function NumberField({
   onChange: (value: number | null) => void
   min?: number
   max?: number
-  /** Ohne Wirkung seit dem Textfeld (Komma statt Pfeiltasten); bleibt für bestehende Aufrufe. */
+  /** Schritt für Pfeil hoch/runter (Standard 1). */
   step?: number
   required?: boolean
   /** Meldungen zu genau diesem Feld. */
@@ -55,6 +56,9 @@ export function NumberField({
         <DecimalInput
           id={id}
           value={value}
+          min={min}
+          max={max}
+          step={step}
           required={required}
           aria-invalid={errors.length > 0 || undefined}
           aria-describedby={errors.length > 0 ? errorId : undefined}

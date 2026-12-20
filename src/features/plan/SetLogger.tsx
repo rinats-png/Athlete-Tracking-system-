@@ -519,7 +519,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                   <p className="label-tag mb-1.5">{t(`setlog.f.${f}`)}</p>
                   <div className="flex items-center justify-between rounded-xl bg-plane p-1.5">
                     <button type="button" aria-label={t('workout.focus.less', { field: t(`setlog.f.${f}`) })} onClick={() => setValue(focus.i, focus.n, f, String(Math.max(LIMITS[f].min, (v ?? 0) - step)))} data-testid={`setlog-focus-minus-${f}`} className="grid size-11 shrink-0 place-items-center rounded-lg bg-line"><Minus size={18} aria-hidden /></button>
-                    <DecimalInput value={v} onValue={(x) => setValue(focus.i, focus.n, f, x == null ? '' : String(x))} aria-label={`${focus.name} ${t('setlog.set')} ${focus.n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-focus-${f}`} className="readout w-full min-w-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent text-center font-display text-[40px] leading-none font-semibold outline-none" />
+                    <DecimalInput value={v} step={STEP[f]} min={LIMITS[f].min} max={LIMITS[f].max} onValue={(x) => setValue(focus.i, focus.n, f, x == null ? '' : String(x))} aria-label={`${focus.name} ${t('setlog.set')} ${focus.n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-focus-${f}`} className="readout w-full min-w-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent text-center font-display text-[40px] leading-none font-semibold outline-none" />
                     <button type="button" aria-label={t('workout.focus.more', { field: t(`setlog.f.${f}`) })} onClick={() => setValue(focus.i, focus.n, f, String(Math.min(LIMITS[f].max, (v ?? 0) + step)))} data-testid={`setlog-focus-plus-${f}`} className="grid size-11 shrink-0 place-items-center rounded-lg bg-line"><Plus size={18} aria-hidden /></button>
                   </div>
                 </div>
@@ -714,7 +714,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                       </td>
                       {fields.map((f) => (
                         <td key={f} className="py-1 pr-1.5">
-                          <DecimalInput value={r.values[f]} onValue={(x) => setValue(i, n, f, x == null ? '' : String(x))} aria-label={`${t('setlog.set')} ${n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-${i}-${n}-${f}`} className="min-h-11 w-full min-w-0 rounded-md border border-line bg-surface px-2 text-[16px]" />
+                          <DecimalInput value={r.values[f]} step={STEP[f]} min={LIMITS[f].min} max={LIMITS[f].max} onValue={(x) => setValue(i, n, f, x == null ? '' : String(x))} aria-label={`${t('setlog.set')} ${n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-${i}-${n}-${f}`} className="min-h-11 w-full min-w-0 rounded-md border border-line bg-surface px-2 text-[16px]" />
                         </td>
                       ))}
                       <td className="py-1 text-right">

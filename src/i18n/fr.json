@@ -564,7 +564,8 @@
     "future": "La date est dans le futur",
     "noBodyWeight": "La force relative ne peut pas être calculée sans poids de corps.",
     "repsUnreliable": "Au-delà de {{limit}} répétitions, l'estimation du 1RM varie considérablement.",
-    "deviceRequired": "Pour ce test, le résultat dépend de l'appareil. Note lequel a été utilisé — sinon la valeur ne sera pas comparable plus tard."
+    "deviceRequired": "Pour ce test, le résultat dépend de l'appareil. Note lequel a été utilisé — sinon la valeur ne sera pas comparable plus tard.",
+    "notANumber": "Nombre non valide ou ambigu – p. ex. {{example}}"
   },
   "attempts": {
     "title": "Tentatives",

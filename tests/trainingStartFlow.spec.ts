@@ -184,10 +184,11 @@ test.describe('Training starten: Fachlogik', () => {
   })
 
   test('Bild der Bühne: nur die aktuelle Übung, sonst neutral — nie eine andere Übung', () => {
-    // R9: der Thruster hat jetzt seinen eigenen Freisteller; ohne Freisteller
-    // (Beinschwingen, aussortiert) bleibt die Bühne neutral.
+    // R9: der Thruster hat jetzt seinen eigenen Freisteller; R10: das
+    // Beinschwingen ebenso. Ohne Freisteller bleibt die Bühne neutral.
     expect(exerciseStageImage(THRUSTER)).toContain('EX_OLY_076_FRONT_SQUAT_THRUSTER')
-    expect(exerciseStageImage('EX_MOB_106_AKTIVE_BEINSCHWINGEN')).toBe(NEUTRAL_SPORT_IMAGE)
+    expect(exerciseStageImage('EX_MOB_106_AKTIVE_BEINSCHWINGEN')).toContain('EX_MOB_106_AKTIVE_BEINSCHWINGEN')
+    expect(exerciseStageImage('EX_XXX_999_OHNE_BILD')).toBe(NEUTRAL_SPORT_IMAGE)
     expect(exerciseStageImage(null)).toBe(NEUTRAL_SPORT_IMAGE)
     expect(exerciseStageImage(BENCH_DB)).toContain('db_bench_press')
     expect(NEUTRAL_SPORT_IMAGE).toBe('/bilder/kydon-neutral.svg')

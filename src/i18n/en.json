@@ -564,7 +564,8 @@
     "future": "Date is in the future",
     "noBodyWeight": "Relative strength cannot be computed without body weight.",
     "repsUnreliable": "Above {{limit}} repetitions the 1RM estimate varies considerably.",
-    "deviceRequired": "For this test the result depends on the device. Record what was used — otherwise the value is not comparable later."
+    "deviceRequired": "For this test the result depends on the device. Record what was used — otherwise the value is not comparable later.",
+    "notANumber": "Not a clear number – e.g. {{example}}"
   },
   "attempts": {
     "title": "Attempts",

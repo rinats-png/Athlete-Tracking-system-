@@ -1347,3 +1347,11 @@ h1.font-display, h2.font-display { letter-spacing: -0.02em; }
 @media (orientation: landscape) and (max-height: 540px) {
   .k-stage-ring { inline-size: min(70vh, 46vw); }
 }
+
+/* R10: Zahlenfeld mit uneindeutigem Inhalt («92 5», «1.234,5») oder Wert
+   außerhalb der Grenzen — sichtbar markiert statt still umgedeutet. */
+input[data-number-state='invalid'],
+input[data-number-state='range'] {
+  color: var(--critical);
+  box-shadow: inset 0 0 0 2px var(--critical);
+}

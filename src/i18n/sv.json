@@ -564,7 +564,8 @@
     "future": "Datumet ligger i framtiden",
     "noBodyWeight": "Relativ styrka kan inte beräknas utan kroppsvikt.",
     "repsUnreliable": "Över {{limit}} repetitioner varierar 1RM-skattningen avsevärt.",
-    "deviceRequired": "I det här testet beror resultatet på utrustningen. Ange vad som användes — annars är värdet inte jämförbart senare."
+    "deviceRequired": "I det här testet beror resultatet på utrustningen. Ange vad som användes — annars är värdet inte jämförbart senare.",
+    "notANumber": "Inget entydigt tal – t.ex. {{example}}"
   },
   "attempts": {
     "title": "Försök",
