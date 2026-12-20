@@ -54,7 +54,7 @@ Datenschicht (`src/lib/store/`).
 
 ## Warum die Daten doppelt liegen
 
-Testkatalog (`src/data/testCatalog.ts`), Referenzwerte (`src/data/norms.ts`)
+Testkatalog (`src/data/testCatalog.ts`), Referenzwerte (`src/data/references.ts`, `referencesExtended.ts`, `referencesHandbook.ts`)
 und die Scoring-Logik (`src/lib/scoring.ts`) existieren sowohl im Client als
 auch in der Datenbank. Das ist Absicht: der Gastmodus muss ohne Netz und ohne
 Konto vollständig funktionieren, inklusive Perzentilvergleich.

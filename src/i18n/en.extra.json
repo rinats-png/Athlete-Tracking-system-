@@ -2284,7 +2284,7 @@
   "gait": {
     "eyebrow": "Training",
     "title": "Running analysis",
-    "intro": "Cadence, ground contact and foot strike from a side-view video – analysed on this device.",
+    "intro": "Cadence, ground contact, foot strike and movement over the gait cycle from a video – analysed on this device.",
     "privacy": "The video stays on the device and is never uploaded. You can save only the figures (button below), never the video or images.",
     "again": "New video",
     "cancel": "Cancel",
@@ -2303,11 +2303,13 @@
       "distance": "Run no more than about 4 m from the camera",
       "length": "Run steadily for at least {{seconds}} s; at most {{max}} s are analysed",
       "fps": "If possible, slow motion at 120 or 240 frames/s",
-      "fpsWhy": "Contact time and foot strike need at least {{fps}} frames/s; below that, only cadence."
+      "fpsWhy": "Contact time and foot strike need at least {{fps}} frames/s; below that, only cadence.",
+      "front": "From the front or behind (treadmill is best): cadence, step times of both sides and pelvis only"
     },
     "speed": {
       "label": "Speed (optional)",
-      "why": "From the treadmill or your watch (GPS). Only with it can step length be calculated; without it, it is left out."
+      "why": "From the treadmill or your watch (GPS). Only with it can step length be calculated; without it, it is left out.",
+      "labelTreadmill": "Belt speed (optional)"
     },
     "progress": {
       "model": "Loading detection …",
@@ -2322,7 +2324,9 @@
       "too_few_frames": "Too few frames with a detected person.",
       "no_motion": "No running movement detected.",
       "too_few_contacts": "Too few ground contacts detected.",
-      "hint": "Side view, hip height, whole body in frame and at least 5 s of running help most."
+      "hint": "Side view, hip height, whole body in frame and at least 5 s of running help most.",
+      "slow_motion": "The movement is too slow for running – probably a slow-motion video.",
+      "slowHint": "Enter the slow-motion capture rate (often 120 or 240 frames/s) and it will be analysed again."
     },
     "result": {
       "title": "Result"
@@ -2355,7 +2359,12 @@
       "seek_timing": "Not shown: this browser does not provide frame timestamps.",
       "oblique": "Not shown: the camera was at an angle to the running direction, so the angle would come out too small.",
       "too_few_contacts": "Not shown: too few reliably detected contacts.",
-      "no_speed": "Only with speed (treadmill or GPS) – enter it above."
+      "no_speed": "Only with speed (treadmill or GPS) – enter it above.",
+      "missing_frames": "Not shown: too many missing frames – effective {{fps}} frames/s, {{min}} needed.",
+      "view": "Cannot be determined from this perspective.",
+      "too_few_cycles": "Not shown: too few complete strides.",
+      "no_band": "Not shown: no value without an error band.",
+      "needs_contact": "Not shown: requires the contact time."
     },
     "how": {
       "open": "How it is measured",
@@ -2363,7 +2372,10 @@
       "chain": "The detection finds 33 body points per frame. Foot contacts come from the heel relative to the pelvis (Zeni 2008), cadence from both legs. Ground contact and toe-off come from the height of heel and toe above the ground, resolved between frames; the foot strike angle is the foot line at contact against the same line in flat stance (Altman & Davis 2012).",
       "band": "The error band comes from a synthetic check: the same calculation runs on a synthetic runner with this video's frame rate and noise, whose true values are known. Shown is the deviation that 95 % stay within.",
       "limits": "This is a lower bound: the detection's error against a marker system adds to it, and the chain has not yet been checked on real videos against a reference. Only the sagittal plane is measurable, only the leg nearer the camera is scored. No value here is a rating; the class describes the strike, it does not say what would be better.",
-      "sources": "Sources: Zeni JA et al. (2008) Gait Posture 27:710–714. Altman AR, Davis IS (2012) Gait Posture 35:298–300 (class limits −1.6° and 8.0°)."
+      "sources": "Sources: Zeni JA et al. (2008) Gait Posture 27:710–714. Altman AR, Davis IS (2012) Gait Posture 35:298–300 (class limits −1.6° and 8.0°).",
+      "kin": "Angles: from hip, knee, ankle, shoulder, elbow and wrist in each frame, against the perpendicular to the ground (foot line in flat stance). They are image angles; they apply only in side view and only to the leg nearer the camera. For each stride (contact to contact of the same foot) peaks and means are determined; the curves show mean and spread over all strides.",
+      "time": "Times depend on the frame timestamps: missing frames lower the effective frame rate (the minimum frame rates apply to it), slow motion is converted to real time with the capture rate. Contact and flight time are never stated more precisely than one frame interval. From the front or behind there is no contact time and no sagittal-plane angles.",
+      "compare": "Comparisons – start versus end of the video, this video versus the previous one – only count if the difference is larger than the measurement uncertainty. There are no norms, no ideal angles and no rating."
     },
     "warn": {
       "title": "About the recording",
@@ -2372,7 +2384,8 @@
       "uncertain_legs": "The leg is detected uncertainly in many frames (light, occlusion, distance).",
       "feet_swapped": "Left and right were often detected swapped and corrected.",
       "seek_timing": "Frame timestamps only estimated (seek steps, 30 per second).",
-      "dropped_frames": "Frames were skipped while reading."
+      "dropped_frames": "Frames were skipped while reading.",
+      "interrupted": "The video was not read completely (playback stalled); only the part before was analysed."
     },
     "video": {
       "title": "Video",
@@ -2388,8 +2401,143 @@
         "R": "right"
       },
       "band": "Synthetic check",
-      "bandText": "{{runs}} synthetic runs at {{fps}} frames/s and {{noise}} px noise; {{found}} of {{expected}} contacts found."
-    }
+      "bandText": "{{runs}} synthetic runs at {{fps}} frames/s and {{noise}} px noise; {{found}} of {{expected}} contacts found.",
+      "bandConditions": "Reproduced as in this video: {{missing}} % missing frames, {{uncertain}} % uncertainly detected legs.",
+      "bandFrontal": "{{runs}} synthetic runs from the front/behind at {{fps}} frames/s with {{noise}} px noise; {{found}} analysed."
+    },
+    "demo": {
+      "button": "Example with a synthetic runner",
+      "badge": "Synthetic runner – not a measurement"
+    },
+    "time": {
+      "captureLabel": "Slow-motion capture rate (optional)",
+      "fpsUnit": "frames/s",
+      "apply": "Analyse again",
+      "captureWhy": "Only needed if the video plays in slow motion and the file does not state the capture rate. All times are then converted to real time.",
+      "effective": "Effective frame rate",
+      "effectiveSub": "frames read per second of real time, gaps included; median spacing: {{nominal}} frames/s",
+      "missing": "Missing frames",
+      "missingSub": "{{missing}} frames in {{gaps}} gaps; without a detected person: {{noPerson}}",
+      "intervals": "Variation of frame spacing",
+      "variable": "variable frame rate – reproduced in the error band",
+      "regular": "even frame spacing",
+      "file": "According to the file",
+      "fileValue": "{{fps}} frames/s, {{frames}} frames",
+      "fileVariable": "variable frame rate in the file",
+      "fileRegular": "constant frame rate in the file",
+      "fileNone": "File header not readable (not MP4/MOV or too large) – times only from the frames read",
+      "slow": "Slow motion",
+      "slowNone": "none",
+      "slowNoneSub": "no capture rate in the file and none entered",
+      "slowFrom": {
+        "metadata": "Captured at {{capture}} frames/s according to the file – converted to real time",
+        "user": "Captured at {{capture}} frames/s as you entered – converted to real time"
+      }
+    },
+    "view": {
+      "title": "Perspective",
+      "detected": "Detected",
+      "side": "side",
+      "front": "front",
+      "back": "behind",
+      "oblique": "oblique",
+      "unknown": "unclear",
+      "change": "Change perspective",
+      "hint": "Detected wrongly? Change it here – the analysis runs again with the same frames.",
+      "obliqueHint": "Oblique: angles and foot strike are not shown because image angles would be wrong. For angles, film across the running direction."
+    },
+    "motion": {
+      "crosses": "The runner crosses the frame (fixed camera)",
+      "approaches": "The runner moves towards or away from the camera",
+      "stays": "The runner stays in the frame (treadmill or moving camera)",
+      "unknown": "Movement in the frame unclear"
+    },
+    "setting": {
+      "label": "Setting",
+      "treadmill": "Treadmill",
+      "outdoor": "Outdoors",
+      "hint": "Treadmill or outdoors? This decides where the speed for step length comes from.",
+      "treadmillHint": "Treadmill: enter the belt speed you set; its error (the treadmill display) adds to step length.",
+      "outdoorHint": "Outdoors: enter the speed from your watch (GPS); its error adds to step length. With a fixed camera usually only a few strides are in the frame."
+    },
+    "flight": {
+      "title": "Flight time",
+      "sub": "step time minus contact time, never more precise than one frame interval"
+    },
+    "kin": {
+      "title": "Movement over the gait cycle",
+      "frontalNote": "Sagittal-plane angles cannot be determined from the front or behind – film from the side for them.",
+      "sub": "Leg nearer the camera, mean of up to {{n}} strides. Image angles in side view, ± 95 % error; no norms.",
+      "none": "Too few complete strides for angles.",
+      "kneeContact": "Knee flexion at contact",
+      "kneeStanceMax": "Knee flexion in stance, peak",
+      "kneeSwingMax": "Knee flexion in swing, peak",
+      "thighForwardMax": "Knee lift",
+      "thighBackMax": "Hip extension",
+      "trunkMean": "Trunk lean",
+      "pelvisRangeRel": "Vertical movement of the pelvis",
+      "armRange": "Arm swing",
+      "elbowMean": "Elbow angle",
+      "pelvisSub": "range per stride in % of leg length in the image; in cm only with a scale (not yet possible)",
+      "what": {
+        "kneeContact": "thigh against shank at contact, 0° = straight",
+        "kneeStanceMax": "largest flexion between contact and toe-off",
+        "kneeSwingMax": "largest flexion between toe-off and next contact",
+        "thighForwardMax": "largest thigh angle in front of the vertical",
+        "thighBackMax": "largest thigh angle behind the vertical",
+        "trunkMean": "pelvis → shoulders against the vertical, forward positive, mean",
+        "pelvisRangeRel": "range of pelvis height per stride",
+        "armRange": "range of the upper arm against the vertical per stride",
+        "elbowMean": "inner elbow angle, mean; 180° = straight"
+      }
+    },
+    "curve": {
+      "label": "Choose curve",
+      "knee": "Knee",
+      "thigh": "Thigh",
+      "trunk": "Trunk",
+      "arm": "Upper arm",
+      "what": {
+        "knee": "Knee flexion over the stride.",
+        "thigh": "Thigh against the vertical, forward positive.",
+        "trunk": "Trunk lean, forward positive.",
+        "arm": "Upper arm against the vertical, forward positive."
+      },
+      "legend": "Line: mean. Stripes: spread from stride to stride. Hatching: too few strides. Bar below: stance until toe-off.",
+      "stance": "Stance",
+      "axis": "% of stride from contact",
+      "aria": "Course of {{name}} over the stride, {{min}}° to {{max}}°"
+    },
+    "sides": {
+      "title": "Sides and regularity",
+      "asym": "Step time from left / from right",
+      "value": "{{l}} / {{r}} ms",
+      "diff": "Difference {{asym}} ± {{band}}"
+    },
+    "verdict": {
+      "beyond": "larger than the measurement uncertainty",
+      "within": "within the measurement uncertainty"
+    },
+    "sd": {
+      "title": "Step time variability",
+      "below": "below {{floor}} ms",
+      "sub": "from {{n}} step times; measurement limit {{floor}} ms (what the chain already measures for perfectly even running)"
+    },
+    "pelvic": {
+      "title": "Pelvic obliquity, range",
+      "sub": "image angle of the hip line, mean movement over {{n}} strides; an oblique camera enlarges it by up to 19 % – included in the error"
+    },
+    "sections": {
+      "title": "Start and end of the video",
+      "sub": "First versus second half. A difference only counts above the measurement uncertainty (spread of the steps and error of the chain).",
+      "diff": "Difference {{d}}, threshold {{thr}}"
+    },
+    "compare": {
+      "title": "Compared with the previous video",
+      "sub": "Only in this session, not saved. A difference only counts above the errors of both videos combined.",
+      "none": "No metric was shown in both videos."
+    },
+    "saveScope": "Saved are cadence, contact time, foot strike and step length with error – not yet angles and sides."
   },
   "runs": {
     "eyebrow": "Analysis",
@@ -4986,6 +5134,214 @@
     "discarded": "Discarded: {{early}} false starts, {{fast}} under 100 ms, {{slow}} skipped, {{wrong}} wrong, {{out}} outliers.",
     "noNorms": "Milliseconds on a screen depend on the device (refresh rate, touch). So there is no rating against norms and no comparison with other devices; faster or slower is only stated beyond your own measurement error."
   },
+  "jump": {
+    "eyebrow": "Movement analysis",
+    "title": "Jump by camera",
+    "intro": "Flight time, jump height, contact time and RSI from a slow-motion video – analysed on your device.",
+    "entry": "Jump by camera",
+    "entrySub": "Experimental · slow motion, filmed from the side",
+    "unvalidated": "Experimental · not validated",
+    "unvalidatedNote": "The values come from estimated body points and have not yet been checked against a contact mat or force plate. Every value comes with its band. None of it is saved as a test result.",
+    "previewOnly": {
+      "title": "Still in trial",
+      "body": "Jump analysis by camera has not yet been checked against a measuring device and is therefore only visible in the preview."
+    },
+    "test": {
+      "label": "Test",
+      "cmj": "CMJ",
+      "sj": "SJ",
+      "dj": "Drop jump",
+      "rj": "Series",
+      "single": "Single leg",
+      "slj": "Broad jump"
+    },
+    "testName": {
+      "cmj": "Countermovement jump",
+      "sj": "Squat jump",
+      "dj": "Drop jump",
+      "rj": "Repeated jumps",
+      "single": "Single-leg jump",
+      "slj": "Standing broad jump"
+    },
+    "testHint": {
+      "cmj": "Hands on hips, stand still, dip quickly and jump maximally without pausing. Land on both feet, then stand still.",
+      "sj": "Get into the squat and hold still, then jump without dipping. The app reports any sinking before take-off.",
+      "dj": "Step forward off the box, land on both feet and jump as high as possible straight away. Enter the box height below.",
+      "rj": "Several jumps in a row with short ground contact. All jumps in the video are counted.",
+      "single": "Stand on one leg, the other foot stays in the air. For a side comparison, one video per leg.",
+      "slj": "Film from the side, phone in landscape. For the distance, tap two floor points a known distance apart, for example on a tape measure in the jumping plane."
+    },
+    "setup": {
+      "title": "How to film",
+      "side": "From the side, phone steady at hip height (tripod or propped up), whole body including feet in the frame.",
+      "slow": "Slow motion at 120 or 240 frames per second. Below 100 frames per second the app gives no values.",
+      "still": "Stand still for about a second before and after the jump – the app uses this to find the floor.",
+      "light": "Bright light, shoes clearly distinguishable from the floor, nothing in front of the feet."
+    },
+    "slow": {
+      "label": "Slow-motion factor",
+      "note": "Some phones save slow motion stretched: 240 frames per second played back at 30 gives factor 8. If the file plays at normal speed, keep factor 1. The app checks the factor against the flight path of the hip.",
+      "x": "×{{n}}"
+    },
+    "drop": {
+      "label": "Box height",
+      "note": "Only for the test protocol. RSI values from different box heights are not comparable."
+    },
+    "record": "Record",
+    "choose": "Choose video",
+    "loading": "Opening video …",
+    "unreadable": "This video can't be read here. Try another file or another browser.",
+    "empty": "Too few frames were read from the video.",
+    "privacy": "The video stays on your device. Neither the video, the body points nor the values are saved.",
+    "analyze": "Analyse",
+    "again": "New video",
+    "cancel": "Cancel",
+    "progress": {
+      "model": "Loading pose model …",
+      "reading": "Frame by frame: {{percent}} %"
+    },
+    "modelError": "The pose model could not be loaded. You can set take-off and landing by hand below.",
+    "settingsTitle": "Test and slow-motion factor",
+    "settingsNote": "A change recalculates from the same frames; your corrections then start over.",
+    "calib": {
+      "title": "Calibration for distance",
+      "note": "Two points on the floor in the jumping plane whose distance you know. The further apart, the more precise.",
+      "hint": "Tap point {{n}} of 2.",
+      "set": "Both points set.",
+      "meters": "Distance between the points",
+      "clear": "Set points again",
+      "missing": "Without calibration the app shows no distance."
+    },
+    "timing": {
+      "title": "Time base",
+      "note": "Time is counted from the timestamps of the frames themselves, not from the file's frame rate. Every moment is uncertain by at least one frame interval.",
+      "fps": "{{fps}} frames per real second",
+      "frames": "{{count}} frames, frame interval {{ms}} ms",
+      "file": "File: {{fps}} frames per second ({{ms}} ms), slow-motion factor {{n}}",
+      "dropped": "Frames skipped while reading: {{count}}",
+      "truncated": "Stopped after {{count}} frames – choose a shorter video.",
+      "issue": {
+        "seek": "This browser provides no frame timestamps. Without them the app gives no times.",
+        "too_few_frames": "Too few frames for an analysis.",
+        "fps": "Only {{fps}} frames per real second – too coarse, at least 100 are needed. For slow motion, check the factor."
+      }
+    },
+    "timebase": {
+      "consistent": "The flight path of the hip matches gravity – time base plausible.",
+      "inconsistent": "The flight path does not match gravity – the slow-motion factor is probably wrong. Values withheld.",
+      "suggest": "Recalculate with factor {{n}}"
+    },
+    "signals": {
+      "no_person": "No person detected. You can set take-off and landing by hand.",
+      "no_legs": "Legs and feet were not detected throughout. You can set take-off and landing by hand.",
+      "no_stand": "No quiet stance found – the floor is taken from it. Stand still before and after the jump. Setting by hand still works."
+    },
+    "fail": {
+      "no_signals": "Without body points there are no suggestions.",
+      "no_flight": "No flight detected.",
+      "dj_no_drop": "No drop from the box detected. Is the right test selected?",
+      "too_few_jumps": "Fewer than two jumps detected. For a single jump choose CMJ."
+    },
+    "result": {
+      "title": "Measurements",
+      "flightMs": "Flight time",
+      "heightCm": "Jump height",
+      "contactMs": "Contact time",
+      "rsi": "RSI",
+      "distance": "Distance",
+      "count": "Jumps",
+      "band": "Band {{lo}}–{{hi}}",
+      "best": "Highest: jump {{n}}",
+      "meanNote": "Means over all jumps with a shown value; ± is half the band.",
+      "manual": "With manual correction · not validated",
+      "incomplete": "Take-off and landing are not yet fully set.",
+      "formula": "Height = g · t² / 8 from flight time (Bosco et al. 1983). RSI = height in m / contact time in s.",
+      "sljHeight": "For the standing broad jump, height from flight time does not apply.",
+      "omit": {
+        "timing": "not shown – time base too coarse",
+        "timebase": "withheld – check the slow-motion factor",
+        "implausible": "not shown – outside the plausible range",
+        "band": "not shown – band too wide, more frames per second needed"
+      }
+    },
+    "warn": {
+      "several_jumps": "Several flights in the video – the longest one counts.",
+      "landing_flexed": "At landing the hip was lower than at take-off. That lengthens the flight time and overestimates the height (Linthorne 2001).",
+      "sj_countermovement": "The hip sank before take-off – a countermovement, not a pure squat jump.",
+      "sj_no_hold": "No quiet hold in the squat detected.",
+      "irregular_frames": "The frame intervals vary strongly (variable frame rate).",
+      "pose_gaps": "No person was detected in many frames.",
+      "event_gap": "Frames are missing at take-off or landing – the band is wider accordingly.",
+      "single_both_feet": "Both feet were on the floor at take-off.",
+      "floor_from_contact": "No quiet stance: the floor was estimated from the ground contacts.",
+      "timebase_unchecked": "The time base could not be checked against the flight path. Check the slow-motion factor yourself."
+    },
+    "sides": {
+      "title": "Side comparison",
+      "note": "Analyse one video per leg and keep the value. The values stay only until you leave this page. A difference only counts if the bands do not overlap.",
+      "leg": "Jumping leg: {{side}}",
+      "unknown": "Jumping leg not clearly detected.",
+      "keep": "Keep as {{side}}",
+      "kept": "{{side}}: {{value}} cm (band {{lo}}–{{hi}})",
+      "within": "The difference is within the measurement error.",
+      "outside": "{{side}} {{diff}} cm higher – larger than the measurement error."
+    },
+    "side": {
+      "L": "left",
+      "R": "right"
+    },
+    "feet": {
+      "title": "Left and right foot",
+      "note": "The moment of each foot separately from the foot points. A difference only counts if it is larger than the measurement error of both feet.",
+      "takeoff": "Take-off: {{side}} foot {{ms}} ms later (measurement error ± {{u}} ms)",
+      "landing": "Landing: {{side}} foot {{ms}} ms later (measurement error ± {{u}} ms)",
+      "takeoffWithin": "Take-off: no difference beyond the measurement error (± {{u}} ms)",
+      "landingWithin": "Landing: no difference beyond the measurement error (± {{u}} ms)"
+    },
+    "kin": {
+      "title": "Movement in the image",
+      "side": "Side facing the camera: {{side}}",
+      "note": "Angles in the image (2D), not anatomical joint angles and no judgement of technique. They are only right if filmed perpendicular to the jumping direction.",
+      "depth": "Movement depth",
+      "depthValue": "{{pct}} % of leg length",
+      "knee": "Smallest knee angle before take-off",
+      "hip": "Smallest hip angle before take-off",
+      "landingKnee": "Smallest knee angle after landing"
+    },
+    "editor": {
+      "title": "Frame by frame",
+      "note": "The suggestions can be overridden: choose an event, find the frame, set it. Take-off = first frame without ground contact, landing = first frame with ground contact.",
+      "events": "Events",
+      "takeoff": "Take-off {{n}}",
+      "landing": "Landing {{n}}",
+      "auto": "suggestion",
+      "manual": "by hand",
+      "frame": "Frame {{n}} of {{total}} · {{ms}} ms",
+      "prev": "1 frame back",
+      "next": "1 frame forward",
+      "prev10": "10 frames back",
+      "next10": "10 frames forward",
+      "set": "Set {{event}} here",
+      "reset": "Restore suggestion",
+      "state": "{{event}}: frame {{n}}, {{ms}} ms ± {{u}} ms",
+      "order": "The order doesn't fit – every take-off must come before its landing.",
+      "timeline": "Height of the lowest foot point above the floor; dashed: the detection threshold.",
+      "manualMode": "Set by hand",
+      "addJump": "Add another jump"
+    },
+    "ref": {
+      "title": "Comparison with a measuring device",
+      "note": "To check the camera: measure the same jump at the same time with a contact mat or force plate and enter it here. Nothing is transmitted; only you download the protocol.",
+      "device": "Device",
+      "devicePlaceholder": "e.g. contact mat",
+      "flight": "Flight time from the device",
+      "contact": "Contact time from the device",
+      "inBand": "The device value lies within the camera's band (difference {{diff}} ms).",
+      "outBand": "The device value lies outside the camera's band (difference {{diff}} ms).",
+      "download": "Download test protocol",
+      "downloadNote": "JSON with time base, events, values with band, notes and device value – no video, no body points."
+    }
+  },
   "barPath": {
     "eyebrow": "Training",
     "title": "Bar path",
@@ -5026,7 +5382,16 @@
       "lossBand": "Measurement error ±{{band}} percentage points.",
       "lossNoise": "The difference is within the measurement error (±{{band}} percentage points) – no velocity loss can be seen.",
       "lossNone": "Velocity loss appears from two reps on.",
-      "noCompare": "A comparison with other days comes only once the method has been checked against a measuring device."
+      "noCompare": "A comparison with other days comes only once the method has been checked against a measuring device.",
+      "notDeterminable": "not determinable",
+      "omit": {
+        "gap": "plate hidden for too long",
+        "coverage": "too few frames with the plate",
+        "truncated": "video ends before the movement does"
+      },
+      "approx": "≈ The difference to the fastest rep is within the measurement error.",
+      "lossLastUnmeasured": "No velocity loss: the last rep is not determinable.",
+      "lossFewReps": "No velocity loss: fewer than two reps are determinable."
     },
     "abs": {
       "title": "Absolute values",
@@ -5037,7 +5402,10 @@
       "peak": "Peak m/s",
       "travel": "Travel cm",
       "lateral": "Sideways cm",
-      "meta": "{{fps}} frames/s · plate {{px}} px · scale ±{{scale}} %"
+      "meta": "{{fps}} frames/s · plate {{px}} px · scale ±{{scale}} %",
+      "stage": "not validated · development stage {{stage}} of 6",
+      "perspective": "oblique camera ({{deg}}°) corrected",
+      "noAdvice": "No load recommendation: that requires a check against a measuring device and a reviewed training rule."
     },
     "hint": {
       "notFound": "No plate found. Tap the plate in the first frame or film from closer.",
@@ -5048,7 +5416,37 @@
       "edge": "The plate touches the edge of the frame. Keep the whole plate in view.",
       "noReps": "No rep detected (travel below 15 cm or no vertical movement).",
       "tapMissed": "There was no plate at the tap; KYDON searched on its own.",
-      "dropped": "{{count}} frames were skipped while reading."
+      "dropped": "{{count}} frames were skipped while reading.",
+      "longGap": "At times the plate was missing for longer than {{gap}} s. Those parts of the path are not drawn; reps within them are not determinable.",
+      "confusion": "In some frames there were several similar circles near the plate, or only circles of another size – those frames were not counted. If the path looks wrong, tap the plate.",
+      "interrupted": "The analysis ended before the end of the video (for example because the app was in the background). Later reps are missing – please analyse again."
+    },
+    "tapCandidates": "Dashed: circles found. Tap the centre of the barbell plate – without a tap, KYDON looks for the plate that moves.",
+    "plateSource": "45 cm is the diameter of the large competition plates in weightlifting (rules of the world federation IWF). Measure other plates first.",
+    "phase": {
+      "title": "Phases and observations",
+      "note": "Down = lowering, Pause = hold at the bottom, Up = lifting, in seconds. A “velocity minimum” is an observation, not a rating: the bar slowed down after a first peak and then sped up again. Whether that is down to technique, the measurement does not say.",
+      "ecc": "Down s",
+      "pause": "Pause s",
+      "conc": "Up s",
+      "obs": "Observation",
+      "dip": "Velocity minimum at {{pos}} % of the path (−{{drop}} %)"
+    },
+    "load": {
+      "title": "Compare loads",
+      "subtitle": "this session only",
+      "note": "Each set counts with its fastest determinable rep. Compared only against the measurement error – no estimated maximum, no recommendation.",
+      "label": "Load of this set",
+      "add": "Keep set",
+      "row": "{{from}} → {{to}} kg: {{delta}} m/s (measurement error ±{{band}})",
+      "within": "within the measurement error",
+      "beyond": "larger than the measurement error",
+      "empty": "Enter the load and keep the set. The comparison appears from two sets.",
+      "clear": "Clear list"
+    },
+    "bench": {
+      "export": "Save measurement data for the test bench",
+      "note": "Preview only: a file with the bar’s time series and key figures (no image, no video) for comparison with a measuring device. It is only created when you tap, is not stored in KYDON and is not uploaded."
     }
   },
   "startSheet": {

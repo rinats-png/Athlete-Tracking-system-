@@ -198,6 +198,24 @@ test.describe('Tageskontext', () => {
     expect(c.metric.algorithmVersion).toBe('1.0.0')
   })
 
+  test('ohne eigene Streuung: Einordnung bleibt, aber z ist als Untergrenzen-Wert gekennzeichnet (R12.1b)', () => {
+    // Siebenmal genau 7,0 h: die gemessene Streuung ist 0, gerechnet wird mit
+    // der Untergrenze 0,25 h. 3,5 h ergäben sonst «−14 σ» — keine echte Streuung.
+    const diary: StoredDiaryEntry[] = []
+    for (let i = 7; i >= 1; i--) diary.push(diaryDay(-i, { sleepHours: 7 }))
+    diary.push(diaryDay(0, { sleepHours: 3.5 }))
+    const sleep = readinessContext(diary, [], TODAY).components.find((x) => x.key === 'sleepHours')!
+    expect(sleep.status).toBe('below')
+    expect(sleep.marker).toBe(true)
+    expect(sleep.z).toBe(-14)
+    expect(sleep.scaleFloored).toBe(true)
+    // Mit echter Streuung bleibt z eine Angabe in Streuungen.
+    const streut: StoredDiaryEntry[] = []
+    for (let i = 20; i >= 1; i--) streut.push(diaryDay(-i, { sleepHours: 7 + (i % 2) * 0.5 }))
+    streut.push(diaryDay(0, { sleepHours: 5 }))
+    expect(readinessContext(streut, [], TODAY).components.find((x) => x.key === 'sleepHours')!.scaleFloored).toBe(false)
+  })
+
   test('zu wenig Vorlauf: keine Bandbreite, keine Aussage', () => {
     const diary = [diaryDay(-2, { sleepHours: 7 }), diaryDay(-1, { sleepHours: 7 }), diaryDay(0, { sleepHours: 4 })]
     const c = readinessContext(diary, [], TODAY)

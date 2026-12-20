@@ -144,4 +144,38 @@ Aufwand als grobe Schätzung in Personentagen (PT) Entwicklung. Wartezeit auf Dr
 
 ## 9. Abschlussprüfung (R11.13)
 
-*Wird nach der unabhängigen Prüfung und dem Volllauf auf drei Geräteklassen ergänzt.*
+**Unabhängige Prüfung.** Ein eigener Prüfagent hat den integrierten Stand geprüft, ohne die Paketberichte zu kennen.
+Es gab keine kritischen Befunde. Fünf mittlere Befunde wurden behoben (3f3c6e2), jeweils mit Regressionstest:
+
+| Befund | Behebung |
+|---|---|
+| Die Trainingszusammenfassung rechnete die e1RM-Grenze anders als das Trainingslog | Überall gilt dieselbe Grenze: Wdh + RIR ≤ 10 (`e1rmReliable`) |
+| Abgeleitete Werte hatten sich geändert, die Version aber nicht | `DERIVE_VERSION` 2026.12.1 |
+| Freies Training und Suche boten Bibliothekspläne mit ungeprüften Regeln an (Regel 11) | Dieselbe Sperre `libraryPlanUsable` an allen Stellen; ein Wächtertest prüft das |
+| Nach «alles löschen» in einem Tab schrieb die zurückgehaltene Zweitschrift eines anderen Tabs die Daten zurück | `dropPendingBackup` beim Löschereignis |
+| Stripe-Webhook nach einer Kontolöschung: Fremdschlüsselfehler, Stripe wiederholt endlos | Antwort 200 mit `ignored` |
+
+Zusätzlich:
+- toter Code (`changeBeyondError`) entfernt;
+- Typprüfungshinweis in `push` an die richtige Stelle gesetzt;
+- fehlende Formelnamen in 8 Sprachen ergänzt;
+- «heute» und alle Tageszuordnungen auf den Ortstag umgestellt (8ec4392, 100 Stellen in 81 Dateien).
+
+**Volllauf** gegen den endgültigen Bau (`VITE_TRAINING_PLAN=preview`) auf Telefon, Tablet und Desktop.
+Das sind 6 912 Prüffälle, gelaufen mit 2 Workern in 45,5 min:
+
+- **6 869 bestanden.**
+- **3 fehlgeschlagen:** jeweils derselbe Fall «Service Worker wartet» je Gerät.
+  - Ursache: Der Prüffall las ein liegengebliebenes `dist/sw.js` statt des geprüften Baus.
+  - Das war kein Fehler der App. Der geprüfte Bau enthält `SKIP_WAITING`.
+  - Die Ursache ist in R12.0 behoben (4ec35fa): Der Prüffall liest jetzt `KYDON_DIST`.
+- **40 übersprungen,** alle bedingt und schon vor R11 vorhanden:
+  - 18 brauchen Live-Zugang zu Supabase (`authz-live`).
+  - Die übrigen gelten nur für eine Layoutbreite, z. B. die schwebende Leiste unter lg.
+
+**Querformat-Telefon** (eigenes Projekt, nicht Teil der drei Geräteklassen): 5 Abläufe im Training scheiterten.
+Sie klickten Knöpfe, die die Vollbild-Bühne im flachen Querformat bewusst ausblendet («nur Phase und Zahl»).
+Das ist kein Fehler der App. In R12.0 prüfen die Abläufe dort den Blickmodus und bedienen dann hochkant.
+Die fehlenden Bedienmöglichkeiten im Querformat sind Entscheidung A18.
+
+Endstand R11: Commit f928850 (Bericht), danach R12.

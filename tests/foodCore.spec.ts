@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 // @ts-expect-error — Bauskripte sind bewusst reines JavaScript: sie laufen
 // auch dann, wenn der TypeScript-Bau gerade nicht durchläuft.
-import { NUTRIENTS, buildNutrientIndex, emitTs, mapFood, parseCsv, proposeFor, scoreMatch } from '../scripts/buildFoodCore.mjs'
+import { FOOD_TYPES, NUTRIENTS, buildNutrientIndex, emitTs, mapFood, parseCsv, previewOf, proposeFor, sameIndex, scoreMatch, usableFoods } from '../scripts/buildFoodCore.mjs'
 import { CORE_FOODS, V4_FOODS, usedFoodSources } from '../src/data/foods'
 import { USDA_FOODS } from '../src/data/foodsUsda'
 import { FOOD_SOURCES } from '../src/data/foodSources'
@@ -145,6 +145,66 @@ test.describe('Vorschläge', () => {
     expect(proposeFor('quinoa', foods)).toEqual([])
     expect(scoreMatch('', 'Oats')).toBe(0)
   })
+
+  // R12.1a (N06): Der Foundation-Download enthält neben ~470 Lebensmitteln
+  // gut 87.000 Proben- und Einkaufszeilen. Eine Probe ist eine Teilanalyse
+  // EINES Einkaufs, kein Mittelwert — sie darf weder vorgeschlagen noch gebaut werden.
+  test('Proben und Einkaufszeilen werden nie vorgeschlagen, nur Foundation Foods und SR Legacy', () => {
+    const mixed = [
+      ...foods,
+      { fdc_id: '2346396', description: 'Oats, whole grain, rolled, old fashioned', data_type: 'foundation_food' },
+      { fdc_id: '2346400', description: 'Oats', data_type: 'sub_sample_food' },
+      { fdc_id: '2346401', description: 'Oats', data_type: 'sample_food' },
+      { fdc_id: '2346402', description: 'Oats', data_type: 'market_acquisition' },
+      { fdc_id: '2346403', description: 'Oats', data_type: 'agricultural_acquisition' },
+    ]
+    expect(usableFoods(mixed).map((f: { fdc_id: string }) => f.fdc_id)).toEqual(['169705', '999999', '123456', '2346396'])
+    const ids = proposeFor('oats', mixed, 10).map((c: { fdcId: number }) => c.fdcId)
+    expect(ids[0]).toBe(169705)
+    expect([...ids].sort()).toEqual([169705, 2346396, 999999].sort())
+    expect([...FOOD_TYPES].sort()).toEqual(['foundation_food', 'sr_legacy_food'])
+  })
+
+  test('die Vorschau zeigt die Zahlen je 100 g — oder sagt, dass die Makros unvollständig sind', () => {
+    const full = previewOf(amounts([...MACROS, ...MICROS]), index)
+    expect(full.per100).toEqual({ kcal: 372, protein: 13.5, fat: 7, carbs: 58.7, fiber: 10, potassiumMg: 355, sodiumMg: 7 })
+    expect(full.microComplete).toBe(true)
+    const macrosOnly = previewOf(amounts(MACROS), index)
+    expect(macrosOnly.microComplete).toBe(false)
+    // Fleisch in Foundation Foods hat oft keine Ballaststoffanalyse: nicht baubar, und so steht es da.
+    expect(previewOf(amounts(MACROS.filter(([id]) => id !== 1079)), index)).toEqual({ per100: null, microComplete: false })
+    expect(previewOf(undefined, index)).toEqual({ per100: null, microComplete: false })
+  })
+
+  test('zwei Bestände dürfen nur zusammen, wenn ihre Nährstoffkennungen gleich zugeordnet sind', () => {
+    expect(sameIndex(index, buildNutrientIndex(parseCsv(NUTRIENT_CSV)))).toBe(true)
+    // Kennt ein Bestand zusätzlich die alte Zuckerkennung 1063, rechnete derselbe Eintrag je nach Herkunft anders.
+    const mitAlterKennung = `${NUTRIENT_CSV}1063,"Sugars, Total","G","269.3",1500\n`
+    expect(() => buildNutrientIndex(parseCsv(mitAlterKennung))).not.toThrow()
+    expect(sameIndex(index, buildNutrientIndex(parseCsv(mitAlterKennung)))).toBe(false)
+  })
+})
+
+test.describe('Vorschlagsliste (scripts/foodCore.proposals.json)', () => {
+  const file = JSON.parse(readFileSync('scripts/foodCore.proposals.json', 'utf-8'))
+  const queries = JSON.parse(readFileSync('scripts/foodCore.queries.json', 'utf-8'))
+
+  test('sie ist als Vorschlag gekennzeichnet, nennt Daten und Lizenz und deckt jeden Suchbegriff ab', () => {
+    expect(file._hinweis).toContain('KEINE ZUORDNUNG')
+    expect(file._lizenz).toContain('CC0')
+    expect(file._daten.length).toBeGreaterThan(0)
+    expect(Object.keys(file.entries).sort()).toEqual(Object.keys(queries.entries).sort())
+  })
+
+  test('kein Kandidat ist eine Probe; jede Vorschau ist vollständig oder ausdrücklich leer', () => {
+    for (const [key, entry] of Object.entries(file.entries) as [string, { candidates: { dataType: string; per100: Record<string, number> | null; microComplete: boolean }[] }][]) {
+      for (const c of entry.candidates) {
+        expect(FOOD_TYPES.has(c.dataType), `${key}: ${c.dataType}`).toBe(true)
+        if (c.per100) for (const field of ['kcal', 'protein', 'fat', 'carbs', 'fiber', 'potassiumMg', 'sodiumMg']) expect(Number.isFinite(c.per100[field]), `${key}: ${field}`).toBe(true)
+        else expect(c.microComplete, key).toBe(false)
+      }
+    }
+  })
 })
 
 test.describe('Ausgabe', () => {
@@ -179,8 +239,12 @@ test.describe('Der Bestand', () => {
     expect(CORE_FOODS.length).toBe(new Set([...V4_FOODS.map((f) => f.key), ...usdaKeys]).size)
   })
 
-  test('der BLS ist im Register, aber nicht im Bestand — er ist nicht lizenziert', () => {
-    expect(FOOD_SOURCES.bls.licence).toContain('NICHT lizenziert')
+  // Bis R12 stand hier «nicht lizenziert». Seit BLS 4.0 (CC BY 4.0, Dezember 2025)
+  // ist das falsch; die Zusage bleibt: kein BLS-Wert im Bestand, solange keiner
+  // eingebunden ist, und die Lizenz steht mit ihrer Namensnennungspflicht da.
+  test('der BLS ist im Register, aber nicht im Bestand — er ist nicht eingebunden', () => {
+    expect(FOOD_SOURCES.bls.licence).toContain('nicht eingebunden')
+    expect(FOOD_SOURCES.bls.licence).toContain('CC BY 4.0')
     expect(usedFoodSources()).not.toContain('bls')
   })
 })

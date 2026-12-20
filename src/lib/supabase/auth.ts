@@ -196,14 +196,40 @@ export async function currentUser(): Promise<AuthUser | null> {
   }
 }
 
-/** Passwort zurücksetzen — der Dienst schickt die Mail, die App nicht. */
-export async function requestPasswordReset(email: string): Promise<boolean> {
+/**
+ * Passwort zurücksetzen — der Dienst schickt die Mail, die App nicht.
+ *
+ * Was die Oberfläche dazu sagen darf (R12.1a): Bis hierher meldete der Knopf
+ * «Nachricht unterwegs» auch bei leerem Adressfeld und ohne Netz — beides war
+ * nicht wahr. Jetzt unterscheidet die Antwort genau drei Fälle, die nichts
+ * über ein Konto verraten: keine Adresse, kein Netz, zu viele Anfragen. Alles
+ * andere, was der Dienst zurückgibt, bekommt dieselbe Antwort wie ein Erfolg —
+ * sonst liesse sich über dieses Formular herausfinden, wer registriert ist.
+ */
+export type PasswordResetOutcome = { ok: true } | { ok: false; reason: 'invalid_email' | 'offline' | 'not_configured' | 'too_many_requests' }
+
+/** Grob, mit Absicht: ob überhaupt eine Adresse dasteht, nicht ob sie zustellbar ist. */
+export function looksLikeEmail(value: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
+}
+
+export async function requestPasswordReset(email: string): Promise<PasswordResetOutcome> {
+  const address = email.trim()
+  if (!looksLikeEmail(address)) return { ok: false, reason: 'invalid_email' }
+  if (!isSupabaseConfigured()) return { ok: false, reason: 'not_configured' }
   const supabase = await getSupabase()
-  if (!supabase) return false
-  const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: typeof window === 'undefined' ? undefined : `${window.location.origin}/profil`,
-  })
-  return !error
+  if (!supabase) return { ok: false, reason: 'offline' }
+  try {
+    const { error } = await supabase.auth.resetPasswordForEmail(address, {
+      redirectTo: typeof window === 'undefined' ? undefined : `${window.location.origin}/profil`,
+    })
+    if (!error) return { ok: true }
+    if (error.status === 429) return { ok: false, reason: 'too_many_requests' }
+    if (!error.status || classify(error.message, error.status) === 'offline') return { ok: false, reason: 'offline' }
+    return { ok: true }
+  } catch {
+    return { ok: false, reason: 'offline' }
+  }
 }
 
 /**
@@ -232,6 +258,10 @@ export async function deleteAccount(): Promise<DeleteAccountOutcome> {
   try {
     const { data, error } = await supabase.functions.invoke('delete-account', { method: 'POST' })
     if (error) {
+      // Ohne Netz WIRFT `functions.invoke` nicht, sondern gibt einen
+      // `FunctionsFetchError` zurück (wie bei der Kasse, lib/billing.ts) —
+      // das ist «keine Verbindung», nicht «fehlgeschlagen» (R12.1a, K05).
+      if ((error as { name?: string }).name === 'FunctionsFetchError') return { ok: false, reason: 'offline' }
       // Ein 401 heisst: die Sitzung trägt nicht mehr. Das ist etwas anderes
       // als ein Fehler auf dem Server, und der Bildschirm sagt etwas anderes
       // dazu — anmelden statt es später versuchen.

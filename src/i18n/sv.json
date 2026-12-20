@@ -2,7 +2,15 @@
   "app": {
     "name": "Kydon",
     "tagline": "Prestationsdiagnostik",
-    "fullName": "KYDON – Performance Diagnostics"
+    "fullName": "KYDON – Performance Diagnostics",
+    "routeError": {
+      "title": "Den här delen kan inte öppnas just nu",
+      "chunk": "En del av appen kunde inte laddas, oftast efter en ny version. Ladda om löser det. Dina sparade data finns kvar.",
+      "offline": "Den här delen finns inte på enheten än och behöver anslutning en gång. Mätning och alla delar du redan har öppnat fungerar fortfarande.",
+      "generic": "Ett fel uppstod här. Dina sparade data finns kvar.",
+      "reload": "Ladda om",
+      "home": "Till startsidan"
+    }
   },
   "nav": {
     "primary": "Huvudnavigering",
@@ -1458,6 +1466,8 @@
     "backToSignIn": "Tillbaka till inloggning",
     "forgotPassword": "Glömt lösenordet?",
     "resetSent": "Om ett konto finns för adressen är ett meddelande på väg.",
+    "resetNeedsEmail": "Skriv först in din e-postadress ovan — dit skickas länken till ett nytt lösenord.",
+    "resetTooMany": "Just nu har för många länkar begärts. Vänta en stund och försök sedan igen.",
     "working": "Ett ögonblick …",
     "error": {
       "invalid_credentials": "E-post eller lösenord stämmer inte.",

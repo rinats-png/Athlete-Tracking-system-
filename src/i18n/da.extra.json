@@ -2284,7 +2284,7 @@
   "gait": {
     "eyebrow": "Træning",
     "title": "Løbeanalyse",
-    "intro": "Skridtfrekvens, jordkontakt og fodisæt fra en video fra siden – analyseret på denne enhed.",
+    "intro": "Skridtfrekvens, jordkontakt, fodisætning og bevægelse gennem løbecyklussen fra en video – analyseret på denne enhed.",
     "privacy": "Videoen bliver på enheden og uploades aldrig. Du kan kun gemme nøgletallene (knappen nedenfor), aldrig videoen eller billeder.",
     "again": "Ny video",
     "cancel": "Annuller",
@@ -2303,11 +2303,13 @@
       "distance": "Løb højst ca. 4 m fra kameraet",
       "length": "Løb jævnt i mindst {{seconds}} s; højst {{max}} s analyseres",
       "fps": "Helst slowmotion med 120 eller 240 billeder/s",
-      "fpsWhy": "Kontakttid og fodisæt først fra {{fps}} billeder/s; derunder kun skridtfrekvensen."
+      "fpsWhy": "Kontakttid og fodisæt først fra {{fps}} billeder/s; derunder kun skridtfrekvensen.",
+      "front": "Forfra eller bagfra (helst løbebånd): kun skridtfrekvens, skridttider for begge sider og bækken"
     },
     "speed": {
       "label": "Hastighed (valgfri)",
-      "why": "Fra løbebåndet eller uret (GPS). Kun med den kan skridtlængden beregnes; uden den udelades den."
+      "why": "Fra løbebåndet eller uret (GPS). Kun med den kan skridtlængden beregnes; uden den udelades den.",
+      "labelTreadmill": "Båndhastighed (valgfri)"
     },
     "progress": {
       "model": "Genkendelsen indlæses …",
@@ -2322,7 +2324,9 @@
       "too_few_frames": "For få billeder med en genkendt person.",
       "no_motion": "Ingen løbebevægelse genkendt.",
       "too_few_contacts": "For få jordkontakter genkendt.",
-      "hint": "Fra siden, i hoftehøjde, hele kroppen i billedet og mindst 5 s løb hjælper mest."
+      "hint": "Fra siden, i hoftehøjde, hele kroppen i billedet og mindst 5 s løb hjælper mest.",
+      "slow_motion": "Bevægelsen er for langsom til løb – sandsynligvis slowmotion.",
+      "slowHint": "Angiv optagehastigheden for slowmotion (ofte 120 eller 240 billeder/s), så analyseres der igen."
     },
     "result": {
       "title": "Resultat"
@@ -2355,7 +2359,12 @@
       "seek_timing": "Ikke vist: denne browser giver ingen tidsstempler for billederne.",
       "oblique": "Ikke vist: Kameraet stod skråt i forhold til løberetningen, vinklen ville blive for lille.",
       "too_few_contacts": "Ikke vist: for få sikkert genkendte kontakter.",
-      "no_speed": "Kun med hastighed (løbebånd eller GPS) – indtast ovenfor."
+      "no_speed": "Kun med hastighed (løbebånd eller GPS) – indtast ovenfor.",
+      "missing_frames": "Vises ikke: for mange manglende billeder – effektivt {{fps}} billeder/s, kræver {{min}}.",
+      "view": "Kan ikke bestemmes fra dette perspektiv.",
+      "too_few_cycles": "Vises ikke: for få hele dobbeltskridt.",
+      "no_band": "Vises ikke: ingen værdi uden fejlmargin.",
+      "needs_contact": "Vises ikke: kræver kontakttiden."
     },
     "how": {
       "open": "Sådan måles",
@@ -2363,7 +2372,10 @@
       "chain": "Genkendelsen finder 33 kropspunkter pr. billede. Isættene kommer fra hælen i forhold til bækkenet (Zeni 2008), skridtfrekvensen fra begge ben. Jordkontakt og afsæt kommer fra højden af hæl og fodspids over jorden, præcist mellem to billeder; fodisætsvinklen er fodlinjen ved isæt mod samme linje i flad stand (Altman & Davis 2012).",
       "band": "Fejlmarginen kommer fra en kunstig prøve: samme beregning kører på en kunstig løber med denne videos billedfrekvens og støj, hvis sande værdier kendes. Vist er den afvigelse, som 95 % ligger under.",
       "limits": "Det er en nedre grænse: genkendelsens fejl i forhold til et markørsystem kommer oveni, og kæden er endnu ikke afprøvet på rigtige videoer med referencemåling. Kun sideplanet kan måles, kun benet nærmest kameraet tæller. Ingen værdi her er en vurdering; klassen beskriver isættet, den siger ikke, hvad der ville være bedre.",
-      "sources": "Kilder: Zeni JA et al. (2008) Gait Posture 27:710–714. Altman AR, Davis IS (2012) Gait Posture 35:298–300 (klassegrænser −1,6° og 8,0°)."
+      "sources": "Kilder: Zeni JA et al. (2008) Gait Posture 27:710–714. Altman AR, Davis IS (2012) Gait Posture 35:298–300 (klassegrænser −1,6° og 8,0°).",
+      "kin": "Vinkler: fra hofte, knæ, ankel, skulder, albue og håndled i hvert billede, i forhold til lodret på jorden (fodlinjen ved flad stand). Det er billedvinkler; de gælder kun set fra siden og kun for benet nærmest kameraet. For hvert dobbeltskridt (isætning til isætning af samme fod) bestemmes toppe og gennemsnit; kurverne viser gennemsnit og spredning over alle dobbeltskridt.",
+      "time": "Tider afhænger af billedernes tidspunkter: manglende billeder sænker den effektive billedhastighed (minimumshastighederne gælder for den), slowmotion omregnes til realtid med optagehastigheden. Kontakt- og flyvetid angives aldrig mere præcist end ét billedinterval. Forfra eller bagfra er der ingen kontakttid og ingen vinkler i sagittalplanet.",
+      "compare": "Sammenligninger – start mod slut i videoen, denne video mod den forrige – tæller kun, hvis forskellen er større end måleusikkerheden. Der er ingen normværdier, ingen idealvinkler og ingen vurdering."
     },
     "warn": {
       "title": "Om optagelsen",
@@ -2372,7 +2384,8 @@
       "uncertain_legs": "Benet er usikkert genkendt i mange billeder (lys, tildækning, afstand).",
       "feet_swapped": "Venstre og højre blev ofte genkendt byttet om og rettet.",
       "seek_timing": "Tidsstempler kun anslået (søgetrin, 30 pr. sekund).",
-      "dropped_frames": "Der blev sprunget billeder over under læsningen."
+      "dropped_frames": "Der blev sprunget billeder over under læsningen.",
+      "interrupted": "Videoen blev ikke læst helt (afspilningen gik i stå); kun delen før er analyseret."
     },
     "video": {
       "title": "Video",
@@ -2388,8 +2401,143 @@
         "R": "højre"
       },
       "band": "Kunstig prøve",
-      "bandText": "{{runs}} kunstige løb med {{fps}} billeder/s og {{noise}} px støj; {{found}} af {{expected}} isæt fundet."
-    }
+      "bandText": "{{runs}} kunstige løb med {{fps}} billeder/s og {{noise}} px støj; {{found}} af {{expected}} isæt fundet.",
+      "bandConditions": "Efterlignet som i denne video: {{missing}} % manglende billeder, {{uncertain}} % usikkert genkendte ben.",
+      "bandFrontal": "{{runs}} kunstige løb forfra/bagfra med {{fps}} billeder/s og {{noise}} px støj; {{found}} analyseret."
+    },
+    "demo": {
+      "button": "Eksempel med en kunstig løber",
+      "badge": "Kunstig løber – ingen måling"
+    },
+    "time": {
+      "captureLabel": "Optagehastighed for slowmotion (valgfri)",
+      "fpsUnit": "billeder/s",
+      "apply": "Analyser igen",
+      "captureWhy": "Kun nødvendigt, hvis videoen afspilles i slowmotion, og filen ikke angiver optagehastigheden. Alle tider omregnes så til realtid.",
+      "effective": "Effektiv billedhastighed",
+      "effectiveSub": "læste billeder pr. sekund realtid, huller medregnet; median afstand: {{nominal}} billeder/s",
+      "missing": "Manglende billeder",
+      "missingSub": "{{missing}} billeder i {{gaps}} huller; uden genkendt person: {{noPerson}}",
+      "intervals": "Udsving i billedafstande",
+      "variable": "variabel billedhastighed – efterlignet i fejlmarginen",
+      "regular": "jævne billedafstande",
+      "file": "Ifølge filen",
+      "fileValue": "{{fps}} billeder/s, {{frames}} billeder",
+      "fileVariable": "variabel billedhastighed i filen",
+      "fileRegular": "fast billedhastighed i filen",
+      "fileNone": "Filhovedet kan ikke læses (ikke MP4/MOV eller for stort) – tider kun fra de læste billeder",
+      "slow": "Slowmotion",
+      "slowNone": "ingen",
+      "slowNoneSub": "ingen optagehastighed i filen og intet angivet",
+      "slowFrom": {
+        "metadata": "Optaget med {{capture}} billeder/s ifølge filen – omregnet til realtid",
+        "user": "Optaget med {{capture}} billeder/s ifølge din angivelse – omregnet til realtid"
+      }
+    },
+    "view": {
+      "title": "Perspektiv",
+      "detected": "Genkendt",
+      "side": "fra siden",
+      "front": "forfra",
+      "back": "bagfra",
+      "oblique": "skråt",
+      "unknown": "uklart",
+      "change": "Skift perspektiv",
+      "hint": "Forkert genkendt? Skift det her – analysen kører igen med de samme billeder.",
+      "obliqueHint": "Skråt: vinkler og fodisætning vises ikke, fordi billedvinkler så bliver forkerte. Film på tværs af løberetningen for vinkler."
+    },
+    "motion": {
+      "crosses": "Løberen krydser billedet (fast kamera)",
+      "approaches": "Løberen bevæger sig mod eller væk fra kameraet",
+      "stays": "Løberen bliver i billedet (løbebånd eller medfølgende kamera)",
+      "unknown": "Bevægelse i billedet uklar"
+    },
+    "setting": {
+      "label": "Omgivelser",
+      "treadmill": "Løbebånd",
+      "outdoor": "Udendørs",
+      "hint": "Løbebånd eller udendørs? Det afgør, hvor hastigheden til skridtlængden kommer fra.",
+      "treadmillHint": "Løbebånd: indtast den indstillede båndhastighed; dens fejl (båndets visning) lægges til skridtlængden.",
+      "outdoorHint": "Udendørs: indtast hastigheden fra uret (GPS); dens fejl lægges til skridtlængden. Med fast kamera er der som regel kun få dobbeltskridt i billedet."
+    },
+    "flight": {
+      "title": "Flyvetid",
+      "sub": "skridttid minus kontakttid, aldrig mere præcis end ét billedinterval"
+    },
+    "kin": {
+      "title": "Bevægelse gennem løbecyklussen",
+      "frontalNote": "Vinkler i sagittalplanet kan ikke bestemmes forfra eller bagfra – film fra siden for dem.",
+      "sub": "Benet nærmest kameraet, gennemsnit af op til {{n}} dobbeltskridt. Billedvinkler set fra siden, ± 95 %-fejl; ingen normværdier.",
+      "none": "For få hele dobbeltskridt til vinkler.",
+      "kneeContact": "Knæbøjning ved isætning",
+      "kneeStanceMax": "Knæbøjning i standfasen, største",
+      "kneeSwingMax": "Knæbøjning i svingfasen, største",
+      "thighForwardMax": "Knæløft",
+      "thighBackMax": "Hoftestrækning",
+      "trunkMean": "Overkropshældning",
+      "pelvisRangeRel": "Lodret bevægelse af bækkenet",
+      "armRange": "Armsving",
+      "elbowMean": "Albuevinkel",
+      "pelvisSub": "udsving pr. dobbeltskridt i % af benlængden i billedet; i cm kun med målestok (endnu ikke muligt)",
+      "what": {
+        "kneeContact": "lår mod underben ved isætning, 0° = strakt",
+        "kneeStanceMax": "største bøjning mellem isætning og afsæt",
+        "kneeSwingMax": "største bøjning mellem afsæt og næste isætning",
+        "thighForwardMax": "største vinkel af låret foran lodret",
+        "thighBackMax": "største vinkel af låret bag lodret",
+        "trunkMean": "bækken → skuldre mod lodret, fremad positiv, gennemsnit",
+        "pelvisRangeRel": "udsving i bækkenhøjde pr. dobbeltskridt",
+        "armRange": "udsving af overarmen mod lodret pr. dobbeltskridt",
+        "elbowMean": "indvendig albuevinkel, gennemsnit; 180° = strakt"
+      }
+    },
+    "curve": {
+      "label": "Vælg kurve",
+      "knee": "Knæ",
+      "thigh": "Lår",
+      "trunk": "Overkrop",
+      "arm": "Overarm",
+      "what": {
+        "knee": "Knæbøjning gennem dobbeltskridtet.",
+        "thigh": "Lår mod lodret, fremad positiv.",
+        "trunk": "Overkropshældning, fremad positiv.",
+        "arm": "Overarm mod lodret, fremad positiv."
+      },
+      "legend": "Linje: gennemsnit. Striber: spredning fra dobbeltskridt til dobbeltskridt. Skravering: for få dobbeltskridt. Streg forneden: standfase til afsæt.",
+      "stance": "Stand",
+      "axis": "% af dobbeltskridtet fra isætning",
+      "aria": "Forløb af {{name}} gennem dobbeltskridtet, {{min}}° til {{max}}°"
+    },
+    "sides": {
+      "title": "Sider og jævnhed",
+      "asym": "Skridttid fra venstre / fra højre",
+      "value": "{{l}} / {{r}} ms",
+      "diff": "Forskel {{asym}} ± {{band}}"
+    },
+    "verdict": {
+      "beyond": "større end måleusikkerheden",
+      "within": "inden for måleusikkerheden"
+    },
+    "sd": {
+      "title": "Spredning i skridttid",
+      "below": "under {{floor}} ms",
+      "sub": "fra {{n}} skridttider; målegrænse {{floor}} ms (så meget måler kæden allerede ved helt jævnt løb)"
+    },
+    "pelvic": {
+      "title": "Bækkenskævhed, udsving",
+      "sub": "billedvinkel af hoftelinjen, gennemsnitlig bevægelse over {{n}} dobbeltskridt; et skråt kamera forstørrer den op til 19 % – med i fejlen"
+    },
+    "sections": {
+      "title": "Start og slut i videoen",
+      "sub": "Første mod anden halvdel. En forskel tæller kun over måleusikkerheden (skridtenes spredning og kædens fejl).",
+      "diff": "Forskel {{d}}, tærskel {{thr}}"
+    },
+    "compare": {
+      "title": "I forhold til den forrige video",
+      "sub": "Kun i denne session, ikke gemt. En forskel tæller først over begge videoers fejl tilsammen.",
+      "none": "Intet nøgletal blev vist i begge videoer."
+    },
+    "saveScope": "Gemt bliver skridtfrekvens, kontakttid, fodisætning og skridtlængde med fejl – endnu ikke vinkler og sider."
   },
   "runs": {
     "eyebrow": "Analyse",
@@ -4986,6 +5134,214 @@
     "discarded": "Kasseret: {{early}} tyvstarter, {{fast}} under 100 ms, {{slow}} sprunget over, {{wrong}} forkerte, {{out}} afvigere.",
     "noNorms": "Millisekunder på en skærm afhænger af enheden (opdateringshastighed, touch). Derfor ingen vurdering mod normer og ingen sammenligning med andre enheder; hurtigere eller langsommere kun ud over din egen målefejl."
   },
+  "jump": {
+    "eyebrow": "Bevægelsesanalyse",
+    "title": "Spring med kamera",
+    "intro": "Flyvetid, springhøjde, kontakttid og RSI fra en slowmotion-video – analyseret på din enhed.",
+    "entry": "Spring med kamera",
+    "entrySub": "Eksperimentel · slowmotion, filmet fra siden",
+    "unvalidated": "Eksperimentel · ikke valideret",
+    "unvalidatedNote": "Værdierne stammer fra estimerede kropspunkter og er endnu ikke kontrolleret mod en kontaktmåtte eller kraftplatform. Hver værdi står med sit bånd. Intet gemmes som testresultat.",
+    "previewOnly": {
+      "title": "Stadig på forsøgsstadiet",
+      "body": "Springanalysen med kamera er endnu ikke kontrolleret mod et måleinstrument og er derfor kun synlig i forhåndsvisningen."
+    },
+    "test": {
+      "label": "Test",
+      "cmj": "CMJ",
+      "sj": "SJ",
+      "dj": "Drop jump",
+      "rj": "Serie",
+      "single": "Ét ben",
+      "slj": "Længdespring"
+    },
+    "testName": {
+      "cmj": "Countermovement jump",
+      "sj": "Squat jump",
+      "dj": "Drop jump",
+      "rj": "Springserie",
+      "single": "Spring på ét ben",
+      "slj": "Stående længdespring"
+    },
+    "testHint": {
+      "cmj": "Hænderne i siden, stå stille, gå hurtigt ned i knæ og spring maksimalt uden pause. Land på begge fødder, og stå derefter stille.",
+      "sj": "Gå ned i squat og hold stillingen, spring derefter uden at fjedre. Appen melder, hvis du synker før afsættet.",
+      "dj": "Lad dig falde fremad fra kassen, land på begge fødder, og spring straks så højt som muligt. Indtast kassens højde nedenfor.",
+      "rj": "Flere spring i træk med kort jordkontakt. Alle spring i videoen tælles.",
+      "single": "Stå på ét ben, den anden fod bliver i luften. Til sidesammenligning én video pr. ben.",
+      "slj": "Film fra siden med telefonen på tværs. Til længden trykker du på to punkter på gulvet med kendt afstand, fx på et målebånd i springets plan."
+    },
+    "setup": {
+      "title": "Sådan filmer du",
+      "side": "Fra siden, telefonen roligt i hoftehøjde (stativ eller lagt fra), hele kroppen med fødder i billedet.",
+      "slow": "Slowmotion med 120 eller 240 billeder i sekundet. Under 100 billeder i sekundet giver appen ingen værdier.",
+      "still": "Stå stille cirka et sekund før og efter springet – ud fra det finder appen gulvet.",
+      "light": "Godt lys, sko tydeligt adskilt fra gulvet, intet foran fødderne."
+    },
+    "slow": {
+      "label": "Slowmotion-faktor",
+      "note": "Nogle telefoner gemmer slowmotion strakt: 240 billeder i sekundet afspillet med 30 giver faktor 8. Afspilles filen i normal hastighed, bliver faktoren 1. Appen kontrollerer faktoren ud fra hoftens flyvebane.",
+      "x": "×{{n}}"
+    },
+    "drop": {
+      "label": "Kassehøjde",
+      "note": "Kun til testprotokollen. RSI-værdier fra forskellige kassehøjder kan ikke sammenlignes."
+    },
+    "record": "Optag",
+    "choose": "Vælg video",
+    "loading": "Åbner video …",
+    "unreadable": "Denne video kan ikke læses her. Prøv en anden fil eller en anden browser.",
+    "empty": "Der blev læst for få billeder fra videoen.",
+    "privacy": "Videoen bliver på din enhed. Hverken video, kropspunkter eller værdier gemmes.",
+    "analyze": "Analysér",
+    "again": "Ny video",
+    "cancel": "Annullér",
+    "progress": {
+      "model": "Indlæser posemodel …",
+      "reading": "Billede for billede: {{percent}} %"
+    },
+    "modelError": "Posemodellen kunne ikke indlæses. Du kan sætte afsæt og landing manuelt nedenfor.",
+    "settingsTitle": "Test og slowmotion-faktor",
+    "settingsNote": "En ændring regner igen ud fra de samme billeder; dine rettelser starter så forfra.",
+    "calib": {
+      "title": "Kalibrering til længden",
+      "note": "To punkter på gulvet i springets plan, hvis afstand du kender. Jo længere fra hinanden, jo mere præcist.",
+      "hint": "Tryk på punkt {{n}} af 2.",
+      "set": "Begge punkter er sat.",
+      "meters": "Afstand mellem punkterne",
+      "clear": "Sæt punkterne igen",
+      "missing": "Uden kalibrering viser appen ingen længde."
+    },
+    "timing": {
+      "title": "Tidsbasis",
+      "note": "Der tælles med billedernes egne tidsstempler, ikke med filens angivelse. Hvert tidspunkt er usikkert med mindst ét billedinterval.",
+      "fps": "{{fps}} billeder pr. ægte sekund",
+      "frames": "{{count}} billeder, billedinterval {{ms}} ms",
+      "file": "Fil: {{fps}} billeder i sekundet ({{ms}} ms), slowmotion-faktor {{n}}",
+      "dropped": "Billeder sprunget over under læsning: {{count}}",
+      "truncated": "Stoppet efter {{count}} billeder – vælg en kortere video.",
+      "issue": {
+        "seek": "Denne browser giver ingen tidsstempler for billederne. Uden dem giver appen ingen tider.",
+        "too_few_frames": "For få billeder til en analyse.",
+        "fps": "Kun {{fps}} billeder pr. ægte sekund – for groft, der skal mindst 100 til. Ved slowmotion skal faktoren kontrolleres."
+      }
+    },
+    "timebase": {
+      "consistent": "Hoftens flyvebane passer til tyngdekraften – tidsbasis plausibel.",
+      "inconsistent": "Flyvebanen passer ikke til tyngdekraften – slowmotion-faktoren er sandsynligvis forkert. Værdier tilbageholdt.",
+      "suggest": "Regn igen med faktor {{n}}"
+    },
+    "signals": {
+      "no_person": "Ingen person genkendt. Du kan sætte afsæt og landing manuelt.",
+      "no_legs": "Ben og fødder blev ikke genkendt hele vejen. Du kan sætte afsæt og landing manuelt.",
+      "no_stand": "Ingen rolig stilling fundet – ud fra den findes gulvet. Stå stille før og efter springet. Manuel markering virker stadig."
+    },
+    "fail": {
+      "no_signals": "Uden kropspunkter er der ingen forslag.",
+      "no_flight": "Ingen flyvning genkendt.",
+      "dj_no_drop": "Intet fald fra kassen genkendt. Er den rigtige test valgt?",
+      "too_few_jumps": "Færre end to spring genkendt. Vælg CMJ til et enkelt spring."
+    },
+    "result": {
+      "title": "Måleværdier",
+      "flightMs": "Flyvetid",
+      "heightCm": "Springhøjde",
+      "contactMs": "Kontakttid",
+      "rsi": "RSI",
+      "distance": "Længde",
+      "count": "Spring",
+      "band": "Bånd {{lo}}–{{hi}}",
+      "best": "Højeste: spring {{n}}",
+      "meanNote": "Gennemsnit over alle spring med vist værdi; ± er det halve bånd.",
+      "manual": "Med manuel rettelse · ikke valideret",
+      "incomplete": "Afsæt og landing er endnu ikke sat helt.",
+      "formula": "Højde = g · t² / 8 ud fra flyvetiden (Bosco m.fl. 1983). RSI = højde i m / kontakttid i s.",
+      "sljHeight": "Ved stående længdespring gælder højden ud fra flyvetiden ikke.",
+      "omit": {
+        "timing": "ikke vist – tidsbasis for grov",
+        "timebase": "tilbageholdt – kontrollér slowmotion-faktoren",
+        "implausible": "ikke vist – uden for det plausible område",
+        "band": "ikke vist – båndet er for bredt, flere billeder i sekundet er nødvendige"
+      }
+    },
+    "warn": {
+      "several_jumps": "Flere flyvninger i videoen – den længste tæller.",
+      "landing_flexed": "Ved landingen var hoften lavere end ved afsættet. Så bliver flyvetiden længere, og højden overvurderes (Linthorne 2001).",
+      "sj_countermovement": "Hoften sank før afsættet – en modbevægelse, ikke et rent squat jump.",
+      "sj_no_hold": "Intet roligt hold i squat genkendt.",
+      "irregular_frames": "Billedintervallerne svinger meget (variabel billedhastighed).",
+      "pose_gaps": "I mange billeder blev ingen person genkendt.",
+      "event_gap": "Der mangler billeder ved afsæt eller landing – båndet er tilsvarende bredere.",
+      "single_both_feet": "Ved afsættet var begge fødder på gulvet.",
+      "floor_from_contact": "Ingen rolig stilling: gulvet blev estimeret ud fra jordkontakterne.",
+      "timebase_unchecked": "Tidsbasen kunne ikke kontrolleres ud fra flyvebanen. Kontrollér selv slowmotion-faktoren."
+    },
+    "sides": {
+      "title": "Sidesammenligning",
+      "note": "Analysér én video pr. ben, og gem værdien. Værdierne bliver kun, til du forlader siden. En forskel tæller først, når båndene ikke overlapper.",
+      "leg": "Springben: {{side}}",
+      "unknown": "Springbenet blev ikke tydeligt genkendt.",
+      "keep": "Gem som {{side}}",
+      "kept": "{{side}}: {{value}} cm (bånd {{lo}}–{{hi}})",
+      "within": "Forskellen ligger inden for målefejlen.",
+      "outside": "{{side}} {{diff}} cm højere – større end målefejlen."
+    },
+    "side": {
+      "L": "venstre",
+      "R": "højre"
+    },
+    "feet": {
+      "title": "Venstre og højre fod",
+      "note": "Tidspunktet for hver fod for sig ud fra fodpunkterne. En forskel tæller kun, hvis den er større end målefejlen for begge fødder.",
+      "takeoff": "Afsæt: {{side}} fod {{ms}} ms senere (målefejl ± {{u}} ms)",
+      "landing": "Landing: {{side}} fod {{ms}} ms senere (målefejl ± {{u}} ms)",
+      "takeoffWithin": "Afsæt: ingen forskel ud over målefejlen (± {{u}} ms)",
+      "landingWithin": "Landing: ingen forskel ud over målefejlen (± {{u}} ms)"
+    },
+    "kin": {
+      "title": "Bevægelse i billedet",
+      "side": "Side mod kameraet: {{side}}",
+      "note": "Vinkler i billedet (2D), ikke anatomiske ledvinkler og ingen teknikvurdering. De passer kun, hvis der er filmet vinkelret på springretningen.",
+      "depth": "Bevægelsesdybde",
+      "depthValue": "{{pct}} % af benlængden",
+      "knee": "Mindste knævinkel før afsættet",
+      "hip": "Mindste hoftevinkel før afsættet",
+      "landingKnee": "Mindste knævinkel efter landingen"
+    },
+    "editor": {
+      "title": "Billede for billede",
+      "note": "Forslagene kan overskrives: vælg en hændelse, find billedet, sæt det. Afsæt = første billede uden jordkontakt, landing = første billede med jordkontakt.",
+      "events": "Hændelser",
+      "takeoff": "Afsæt {{n}}",
+      "landing": "Landing {{n}}",
+      "auto": "forslag",
+      "manual": "manuelt",
+      "frame": "Billede {{n}} af {{total}} · {{ms}} ms",
+      "prev": "1 billede tilbage",
+      "next": "1 billede frem",
+      "prev10": "10 billeder tilbage",
+      "next10": "10 billeder frem",
+      "set": "Sæt {{event}} her",
+      "reset": "Gendan forslag",
+      "state": "{{event}}: billede {{n}}, {{ms}} ms ± {{u}} ms",
+      "order": "Rækkefølgen passer ikke – hvert afsæt skal ligge før sin landing.",
+      "timeline": "Højden af det laveste fodpunkt over gulvet; stiplet er genkendelsestærsklen.",
+      "manualMode": "Sæt manuelt",
+      "addJump": "Tilføj endnu et spring"
+    },
+    "ref": {
+      "title": "Sammenligning med et måleinstrument",
+      "note": "Til kontrol af kameraet: mål det samme spring samtidig med en kontaktmåtte eller kraftplatform, og indtast det her. Intet overføres; kun du downloader protokollen.",
+      "device": "Instrument",
+      "devicePlaceholder": "fx kontaktmåtte",
+      "flight": "Flyvetid fra instrumentet",
+      "contact": "Kontakttid fra instrumentet",
+      "inBand": "Instrumentets værdi ligger inden for kameraets bånd (afvigelse {{diff}} ms).",
+      "outBand": "Instrumentets værdi ligger uden for kameraets bånd (afvigelse {{diff}} ms).",
+      "download": "Download testprotokol",
+      "downloadNote": "JSON med tidsbasis, hændelser, værdier med bånd, bemærkninger og instrumentværdi – ingen video, ingen kropspunkter."
+    }
+  },
   "barPath": {
     "eyebrow": "Træning",
     "title": "Stangbane",
@@ -5026,7 +5382,16 @@
       "lossBand": "Målefejl ±{{band}} procentpoint.",
       "lossNoise": "Forskellen ligger inden for målefejlen (±{{band}} procentpoint) – der ses intet hastighedstab.",
       "lossNone": "Hastighedstabet vises fra to gentagelser.",
-      "noCompare": "En sammenligning med andre dage kommer først, når metoden er kontrolleret mod et måleinstrument."
+      "noCompare": "En sammenligning med andre dage kommer først, når metoden er kontrolleret mod et måleinstrument.",
+      "notDeterminable": "kan ikke bestemmes",
+      "omit": {
+        "gap": "skiven var skjult for længe",
+        "coverage": "for få billeder med skiven",
+        "truncated": "videoen slutter før bevægelsen"
+      },
+      "approx": "≈ Forskellen til den hurtigste gentagelse ligger inden for målefejlen.",
+      "lossLastUnmeasured": "Intet hastighedstab: den sidste gentagelse kan ikke bestemmes.",
+      "lossFewReps": "Intet hastighedstab: færre end to gentagelser kan bestemmes."
     },
     "abs": {
       "title": "Absolutte værdier",
@@ -5037,7 +5402,10 @@
       "peak": "Top m/s",
       "travel": "Vej cm",
       "lateral": "Sideværts cm",
-      "meta": "{{fps}} billeder/s · skive {{px}} px · målestok ±{{scale}} %"
+      "meta": "{{fps}} billeder/s · skive {{px}} px · målestok ±{{scale}} %",
+      "stage": "ikke valideret · udviklingstrin {{stage}} af 6",
+      "perspective": "skrå kamera ({{deg}}°) tilbageregnet",
+      "noAdvice": "Ingen belastningsanbefaling: det kræver en kontrol mod et måleinstrument og en kontrolleret træningsregel."
     },
     "hint": {
       "notFound": "Ingen skive fundet. Tryk på skiven i det første billede, eller film tættere på.",
@@ -5048,7 +5416,37 @@
       "edge": "Skiven rører billedkanten. Hele skiven bør blive i billedet.",
       "noReps": "Ingen gentagelse fundet (vej under 15 cm eller ingen lodret bevægelse).",
       "tapMissed": "Der var ingen skive, hvor du trykkede; KYDON har selv søgt.",
-      "dropped": "{{count}} billeder blev sprunget over under læsningen."
+      "dropped": "{{count}} billeder blev sprunget over under læsningen.",
+      "longGap": "Til tider manglede skiven i mere end {{gap}} s. De dele af banen er ikke tegnet; gentagelser i dem kan ikke bestemmes.",
+      "confusion": "I nogle billeder lå der flere ens cirkler nær skiven eller kun cirkler af en anden størrelse – de billeder blev ikke talt med. Ser banen forkert ud, så tryk på skiven.",
+      "interrupted": "Analysen sluttede før videoens slutning (fx fordi appen var i baggrunden). Senere gentagelser mangler – analysér igen."
+    },
+    "tapCandidates": "Stiplet: fundne cirkler. Tryk på midten af vægtskiven – uden tryk leder KYDON efter den skive, der bevæger sig.",
+    "plateSource": "45 cm er diameteren på de store konkurrenceskiver i vægtløftning (regler fra verdensforbundet IWF). Mål andre skiver først.",
+    "phase": {
+      "title": "Faser og observationer",
+      "note": "Ned = nedadgående bevægelse, Pause = stop i bunden, Op = opadgående bevægelse, i sekunder. Et „hastighedsminimum“ er en observation, ikke en vurdering: stangen blev langsommere efter et første maksimum og derefter hurtigere igen. Om det skyldes teknikken, siger målingen ikke.",
+      "ecc": "Ned s",
+      "pause": "Pause s",
+      "conc": "Op s",
+      "obs": "Observation",
+      "dip": "Hastighedsminimum ved {{pos}} % af banen (−{{drop}} %)"
+    },
+    "load": {
+      "title": "Sammenlign belastninger",
+      "subtitle": "kun i denne session",
+      "note": "Hvert sæt tæller med sin hurtigste gentagelse, der kan bestemmes. Der sammenlignes kun med målefejlen – intet estimeret maksimum, ingen anbefaling.",
+      "label": "Belastning i dette sæt",
+      "add": "Husk sæt",
+      "row": "{{from}} → {{to}} kg: {{delta}} m/s (målefejl ±{{band}})",
+      "within": "inden for målefejlen",
+      "beyond": "større end målefejlen",
+      "empty": "Indtast belastningen og husk sættet. Sammenligningen vises fra to sæt.",
+      "clear": "Ryd listen"
+    },
+    "bench": {
+      "export": "Gem måledata til testbænken",
+      "note": "Kun i forhåndsvisningen: en fil med stangens tidsserie og nøgletal (intet billede, ingen video) til sammenligning med et måleinstrument. Den oprettes kun, når du trykker, gemmes ikke i KYDON og uploades ikke."
     }
   },
   "startSheet": {

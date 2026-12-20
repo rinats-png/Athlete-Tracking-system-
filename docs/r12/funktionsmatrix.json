@@ -1,0 +1,4674 @@
+{
+  "stand": "R12.1b",
+  "erstellt": "20.12.2026",
+  "zaehlung": {
+    "0": 4,
+    "1": 1,
+    "2": 3,
+    "3": 2,
+    "4": 39,
+    "5": 141,
+    "6": 0
+  },
+  "eintraege": [
+    {
+      "id": "K01",
+      "bereich": "Konto und Zugang",
+      "funktion": "Registrierung mit E-Mail und Passwort, Rolle und Wunschstufe",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/features/auth/AuthScreen.tsx",
+          "src/features/auth/account.ts",
+          "src/lib/supabase/auth.ts"
+        ],
+        "route": "(Tor vor dem Router)",
+        "tests": [
+          "auth.spec.ts › Rolle, Stufe, Zugang — in dieser Reihenfolge",
+          "auth.spec.ts › eine bereits vergebene E-Mail wird NICHT benannt (Account Enumeration)"
+        ],
+        "doku": [
+          "docs/prd.md K-1/K-2"
+        ]
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Nur gegen nachgebildeten Auth-Dienst geprüft; Durchlauf gegen das echte Supabase-Projekt steht als Betriebsprüfung aus (docs/ausbau.md)",
+        "Preisangaben der Stufenwahl sind fest deutsch in allen 8 Sprachen (src/features/auth/account.ts:58–79, gerendert in AuthScreen.tsx:327–340) – verletzt Regel 10"
+      ],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "K02",
+      "bereich": "Konto und Zugang",
+      "funktion": "Zugangstor: ohne gespeicherte Anmeldung kein Zugang, Start ohne Netz mit gespeicherter Sitzung",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/App.tsx",
+          "src/lib/supabase/session.ts"
+        ],
+        "route": "/ (alle Routen)",
+        "tests": [
+          "auth.spec.ts › der Kaltstart zeigt das Tor, nicht die App",
+          "auth.spec.ts › ein direkter Aufruf einer Route führt trotzdem zum Tor",
+          "autoSync.spec.ts › es gibt keinen Weg mehr an der Anmeldung vorbei"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "K03",
+      "bereich": "Konto und Zugang",
+      "funktion": "Passwort vergessen / neues Passwort setzen",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/lib/supabase/auth.ts:186",
+          "src/features/auth/AuthScreen.tsx:262"
+        ],
+        "route": "(Tor)",
+        "tests": [],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Nur die Rücksetz-Mail wird angefordert; es gibt keine Oberfläche zum Setzen eines neuen Passworts (kein auth.updateUser, keine Behandlung von PASSWORD_RECOVERY)",
+        "Rücksprungadresse /profil liegt hinter dem Tor (hasStoredSession) – der Link aus der Mail führt ohne gespeicherte Sitzung wieder auf die Anmeldung",
+        "Kein Prüffall"
+      ],
+      "behebbarImUmfang": true,
+      "r12": "R12.1a (Koordinator): 2 → 4, Prüffälle nur gegen nachgebildeten Server; Belege docs/r12/funktionen-0-3.md"
+    },
+    {
+      "id": "K04",
+      "bereich": "Konto und Zugang",
+      "funktion": "Abmelden, Bestand bleibt auf dem Gerät",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/auth/AccountPanel.tsx",
+          "src/lib/supabase/auth.ts"
+        ],
+        "route": "/profil",
+        "tests": [
+          "auth.spec.ts › räumt das Konto, nicht die Messwerte",
+          "security.spec.ts › das gewöhnliche Abmelden behält den Bestand"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "K05",
+      "bereich": "Konto und Zugang",
+      "funktion": "Konto endgültig löschen (Edge Function)",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/features/auth/AccountPanel.tsx:132",
+          "src/lib/supabase/auth.ts:213",
+          "supabase/functions/delete-account/index.ts"
+        ],
+        "route": "/profil",
+        "tests": [
+          "security.spec.ts › es bleibt kein einziger Schlüssel der App zurück",
+          "r12-ablauf-profil.spec.ts › Rückfrage, Abbruch, Fehler beim Server lässt alles stehen, Erfolg räumt das Gerät und meldet ab"
+        ],
+        "doku": [
+          "docs/sicherheit.md"
+        ]
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Kein Oberflächen-Prüffall für den Löschweg (Bestätigung, Rückmeldung, Abmeldung); nur statische Prüfung der Funktion (tests/security.spec.ts:283)",
+        "Live-Durchlauf gegen den Server nicht belegt"
+      ],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b: Ablauf gegen nachgebildeten Server (Funktion delete-account) geprüft; bleibt 4"
+    },
+    {
+      "id": "K06",
+      "bereich": "Konto und Zugang",
+      "funktion": "Beispielbestand (Demo), nur auf dem Gerät, nie abgeglichen",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/data/demoSeed.ts",
+          "src/features/auth/WelcomeScreen.tsx",
+          "src/lib/store/AppDataProvider.tsx"
+        ],
+        "route": "(Willkommen)",
+        "tests": [
+          "sync.spec.ts › die Demo gleicht nie ab und zeigt keinen Abgleich",
+          "recovery.spec.ts › der Demobestand ist als Ganzes gültig (Ausgangslage der übrigen Fälle)"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Bau-Schalter VITE_DEMO_MODE ist deklariert (.env.example, src/vite-env.d.ts), wird aber nirgends gelesen – toter Schalter"
+      ],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "K07",
+      "bereich": "Konto und Zugang",
+      "funktion": "Intro-Sequenz nach der Anmeldung, im Profil abschaltbar",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/intro/IntroSequence.tsx",
+          "src/features/intro/introPreference.ts"
+        ],
+        "route": "(nach Anmeldung)",
+        "tests": [
+          "intro.spec.ts › sie läuft beim Öffnen und lässt sich abbrechen",
+          "intro.spec.ts › im Profil lässt sie sich abschalten"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "K08",
+      "bereich": "Konto und Zugang",
+      "funktion": "«Was ist neu»-Hinweis nach Aktualisierung",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/whatsNew/WhatsNewDialog.tsx",
+          "src/data/whatsNew.ts"
+        ],
+        "route": "(Dialog)",
+        "tests": [
+          "whatsNew.spec.ts › Update mit vorhandenem Bestand: einmal sichtbar, Schliessen setzt die Marke, kein zweites Mal"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "P01",
+      "bereich": "Einstieg und Profil",
+      "funktion": "Geführter Einstieg (9 Schritte) mit Pflichtangaben, Altersklasse und erstem Termin",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/onboarding/OnboardingFlow.tsx",
+          "src/domain/ageClass.ts"
+        ],
+        "route": "(vor dem Router)",
+        "tests": [
+          "onboarding.spec.ts › der ganze Weg endet mit einem angelegten Termin",
+          "onboarding.spec.ts › der Einstieg lässt sich mitten drin unterbrechen und läuft weiter"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "P02",
+      "bereich": "Einstieg und Profil",
+      "funktion": "Einstieg für Trainer: Athleten anlegen statt sich selbst",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/onboarding/OnboardingFlow.tsx"
+        ],
+        "route": "(vor dem Router)",
+        "tests": [
+          "onboarding.spec.ts › der Trainer richtet Athleten ein statt sich selbst"
+        ],
+        "doku": []
+      },
+      "plan": "coach",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "P03",
+      "bereich": "Einstieg und Profil",
+      "funktion": "Profil: Stammdaten und Körpergewicht als Zeitreihe",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/profile/ProfileScreen.tsx"
+        ],
+        "route": "/profil",
+        "tests": [
+          "guest-flow.spec.ts › kompletter Durchlauf: Profil, Test, Verlauf, Löschen"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "P04",
+      "bereich": "Einstieg und Profil",
+      "funktion": "Haupt- und weitere Sportarten im Profil",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/profile/SportsPanel.tsx",
+          "src/data/sportProfiles.ts"
+        ],
+        "route": "/profil",
+        "tests": [
+          "analysis-history-profile.spec.ts › Sportarten: Hauptsportart und weitere lassen sich ändern"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "P05",
+      "bereich": "Einstieg und Profil",
+      "funktion": "Ziele setzen (Profilziel, Zielwert am Ergebnis)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/profile/GoalPanel.tsx",
+          "src/features/shared/GoalBlock.tsx",
+          "src/domain/testGoal.ts"
+        ],
+        "route": "/profil, /ergebnis/:id",
+        "tests": [
+          "goal.spec.ts › ein Ziel lässt sich am Ergebnis setzen und wieder entfernen",
+          "analysis-history-profile.spec.ts › das Ziel lässt sich wählen und abwählen"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "P06",
+      "bereich": "Einstieg und Profil",
+      "funktion": "Körperzusammensetzung (Fettmasse, fettfreie Masse, BMI) ohne Schätzung",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/profile/BodyCompositionPanel.tsx",
+          "src/domain/bodyComposition.ts"
+        ],
+        "route": "/profil",
+        "tests": [
+          "profile-context.spec.ts › ohne Körperfettmessung gibt es keine Fettmasse statt einer geschätzten",
+          "r12-ablauf-profil.spec.ts › Gewicht und Körperfett im Profil eintragen → Fettmasse, fettfreie Masse, BMI; ohne Körperfett keine Schätzung; nach Neuladen unverändert"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b: Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "P07",
+      "bereich": "Einstieg und Profil",
+      "funktion": "Wettkampftermin mit Countdown",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/profile/AthleteContext.tsx",
+          "src/features/overview/CompetitionPanel.tsx"
+        ],
+        "route": "/profil, /uebersicht",
+        "tests": [
+          "advantage.spec.ts › ohne Wettkampf führt die Fläche ins Profil, und ein Datum dort macht den Rahmen",
+          "mondayBrief.spec.ts › Tage bis zum Wettkampf"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "P08",
+      "bereich": "Einstieg und Profil",
+      "funktion": "Geräte-Einstellungen: Navigationston, Farbschema hell/dunkel",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/more/MoreScreen.tsx",
+          "src/lib/navSound.ts",
+          "src/lib/theme.tsx"
+        ],
+        "route": "/mehr",
+        "tests": [
+          "design-system.spec.ts › Ton: standardmäßig an, unter Mehr abschaltbar, bleibt nach dem Neuladen aus",
+          "design-system.spec.ts › angewandte Rollen im Modus ${mode}"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "P09",
+      "bereich": "Einstieg und Profil",
+      "funktion": "CSV-Import bestehender Tabellen (Datei, Zuordnung, Vorschau)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/profile/CsvImportScreen.tsx",
+          "src/lib/csvImport.ts"
+        ],
+        "route": "/profil/import",
+        "tests": [
+          "csv-import.spec.ts › Datei, Zuordnung, Vorschau — und erst dann geschrieben"
+        ],
+        "doku": []
+      },
+      "plan": "coach",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Merkmal csvImport gehört laut pricing.ts nur zu den Trainerstufen, die Route ist aber für alle frei (keine Schranke) – Preisbeschreibung und Umsetzung weichen ab"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "P10",
+      "bereich": "Einstieg und Profil",
+      "funktion": "Rollenwechsel Einzelmodus/Trainer im Profil",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/coach/CoachSettings.tsx",
+          "src/App.tsx (RoleFromAccount)"
+        ],
+        "route": "/profil",
+        "tests": [
+          "coach.spec.ts › im Einzelmodus gibt es keinen Athletenumschalter",
+          "auth.spec.ts › wer sich als Trainer anmeldet, findet den Trainerbereich vor",
+          "r12-ablauf-profil.spec.ts › Wechsel im Profil: Athletenverwaltung erscheint, Messwerte bleiben, Rolle überlebt Neuladen, Rückwechsel behält den Bestand"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b: Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "M01",
+      "bereich": "Messen",
+      "funktion": "Testkatalog (160 Tests) mit Protokoll, Ausrüstung und Wertung",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/data/testCatalog*.ts",
+          "src/features/tests/TestCatalogScreen.tsx"
+        ],
+        "route": "/tests",
+        "tests": [
+          "catalog.spec.ts › jeder Test ist vollständig beschrieben",
+          "sport-first.spec.ts › der vollständige Katalog bleibt erreichbar"
+        ],
+        "doku": [
+          "docs/prd.md M-1",
+          "docs/testbibliothek.md"
+        ]
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "M02",
+      "bereich": "Messen",
+      "funktion": "Testauswahl nach Sportart (Sportart zuerst, Suche über Zweitnamen)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/tests/SportSelector.tsx",
+          "src/features/onboarding/SportList.tsx"
+        ],
+        "route": "/tests, /diagnostik",
+        "tests": [
+          "sport-first.spec.ts › nach der Wahl stehen die Tests dieser Sportart oben",
+          "sport-first.spec.ts › die Suche findet eine Sportart über ihren Zweitnamen"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "M03",
+      "bereich": "Messen",
+      "funktion": "Test durchführen: Eingabe, abgeleitete Kennzahlen, Speichern, Auswertung",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/tests/TestRunScreen.tsx",
+          "src/data/testDerive.ts",
+          "src/features/diagnostics/ResultScreen.tsx"
+        ],
+        "route": "/tests/:slug → /ergebnis/:id",
+        "tests": [
+          "guest-flow.spec.ts › kompletter Durchlauf: Profil, Test, Verlauf, Löschen",
+          "diagnostics.spec.ts › nach dem Speichern steht die Auswertung: Wert, Referenz, Einordnung, Benchmark"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "M04",
+      "bereich": "Messen",
+      "funktion": "Mehrere Versuche mit Auswahl (bester, Mittel, Median, ungültig)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/tests/AttemptTable.tsx",
+          "src/domain/assessment.ts"
+        ],
+        "route": "/tests/:slug",
+        "tests": [
+          "assessment-flow.spec.ts › Median ist robust gegen einen einzelnen Ausrutscher",
+          "assessment-flow.spec.ts › unbrauchbare Versuche werden übergangen statt gerechnet",
+          "messenAblauf.spec.ts › ungültiger Versuch bleibt stehen, zählt nicht und bleibt als ungültig gespeichert; Mittelwert der gültigen",
+          "messenAblauf.spec.ts › die Wertung lässt sich umstellen: Median und Schlechtester"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "M05",
+      "bereich": "Messen",
+      "funktion": "Stoppuhr/Countdown im Test, Bildschirm bleibt wach",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/tests/Timer.tsx",
+          "src/lib/useWakeLock.ts"
+        ],
+        "route": "/tests/:slug",
+        "tests": [
+          "timer.spec.ts › die Uhr lässt sich anhalten und zurücksetzen",
+          "timer.spec.ts › hält den Bildschirm wach, solange sie läuft"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": "echtgeraet",
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "M06",
+      "bereich": "Messen",
+      "funktion": "Stufenzähler für Stufentests (Yo-Yo, Beep)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/tests/StageCounter.tsx"
+        ],
+        "route": "/tests/:slug",
+        "tests": [
+          "stages.spec.ts › der Zähler zählt hoch und trägt den Wert ins Formular"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "M07",
+      "bereich": "Messen",
+      "funktion": "Reaktionszeittest am Bildschirm (Einfach-/Wahlreaktion, Geräteangabe)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/tests/ReactionRunner.tsx",
+          "src/domain/reactionTime.ts"
+        ],
+        "route": "/tests/:slug",
+        "tests": [
+          "reactionTime.spec.ts › Einfachreaktion: Fehlstart wird erkannt, Ablauf füllt Werte und Gerät, Speichern legt ein Ergebnis an",
+          "reaktionMessfehler.spec.ts › Verlauf: nur Messungen dieses Geräts, ohne bekannten Messfehler «Keine Aussage»; mit vier Messungen ein Urteil mit Messfehler"
+        ],
+        "doku": [
+          "docs/reaktionszeit.md"
+        ]
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": "echtgeraet",
+      "luecken": [
+        "Kein belegter Messfehler (TEM/SWC) für Touch-Reaktionszeit hinterlegt; unter vier Messungen «keine Aussage»",
+        "Trainernachweis, Hinweise und Fragen an KYDON vergleichen erste/letzte Messung noch nicht gerätegetrennt (docs/offen.md)",
+        "Gerätelatenz nur am echten Gerät prüfbar"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "M08",
+      "bereich": "Messen",
+      "funktion": "Durchführungsvorschrift während des Tests erreichbar",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/tests/ProcedurePanel.tsx",
+          "src/data/testProcedure*.ts"
+        ],
+        "route": "/tests/:slug",
+        "tests": [
+          "procedure.spec.ts › während der Durchführung ist sie erreichbar, ohne die Eingabe zu verlieren"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "M09",
+      "bereich": "Messen",
+      "funktion": "Testdetailseite mit Protokoll, Modus und wissenschaftlicher Grundlage",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/tests/TestDetailScreen.tsx"
+        ],
+        "route": "/tests/:slug/details",
+        "tests": [
+          "diagnostics.spec.ts › die Testdetailseite zeigt Protokoll, Modus und die wissenschaftliche Grundlage",
+          "diagnostics.spec.ts › ohne Referenz sagt die Detailseite das — und erfindet keine"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "M10",
+      "bereich": "Messen",
+      "funktion": "Ergebnis nachträglich korrigieren mit Änderungsnachweis",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/diagnostics/EditResultPanel.tsx"
+        ],
+        "route": "/ergebnis/:id",
+        "tests": [
+          "editResult.spec.ts › der Wert lässt sich ändern und die Ableitung wandert mit",
+          "editResult.spec.ts › der Änderungsnachweis hält fest, dass geändert wurde"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "M11",
+      "bereich": "Messen",
+      "funktion": "Diagnostiktermin anlegen, messen, abschliessen, auswerten",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/assessments/*"
+        ],
+        "route": "/diagnostik/neu, /diagnostik/:id, /diagnostik/:id/abschluss",
+        "tests": [
+          "assessment-flow.spec.ts › Termin anlegen, messen, abschliessen, auswerten",
+          "diagnostics.spec.ts › ein Einzeltest wird dem laufenden Termin zugeschlagen, sichtbar und abwählbar"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "M12",
+      "bereich": "Messen",
+      "funktion": "Testbatterien je Sportart mit Fortschritt",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/diagnostics/BatteryScreen.tsx",
+          "src/data/testBatteries.ts"
+        ],
+        "route": "/batterie/:slug",
+        "tests": [
+          "diagnostics.spec.ts › eine Batterie zählt Fortschritt und legt beim Start einen Termin an"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "M13",
+      "bereich": "Messen",
+      "funktion": "Diagnostik-Hub, Bereichs- und Sportartseiten",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/diagnostics/DiagnosticsHub.tsx",
+          "src/features/diagnostics/AreaScreen.tsx",
+          "src/features/diagnostics/SportScreen.tsx"
+        ],
+        "route": "/diagnostik, /diagnostik/bereich/:area, /sport/:id",
+        "tests": [
+          "diagnostics.spec.ts › ein Bereich zeigt Testkarten mit Status, Einordnung und Evidenz",
+          "diagnostics.spec.ts › die Sportseite führt Stand, empfohlene Tests, Filter und Batterien"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "M14",
+      "bereich": "Messen",
+      "funktion": "Bereitschaftsfragebogen vor dem Test",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/assessments/ReadinessForm.tsx",
+          "src/domain/readiness.ts"
+        ],
+        "route": "/diagnostik/:id",
+        "tests": [
+          "readiness.spec.ts › sie lässt sich erfassen, überspringen und trägt ihre Grundlage mit"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "M15",
+      "bereich": "Messen",
+      "funktion": "Messbedingungen und Protokollangaben (Protokoll v1)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/tests/ContextFields.tsx",
+          "src/features/tests/ProtocolFields.tsx",
+          "src/data/protocolV1.ts"
+        ],
+        "route": "/tests/:slug",
+        "tests": [
+          "protocol-v1.spec.ts › die Entscheidungen landen in der Durchführungsvorschrift",
+          "testDayConditions.spec.ts › einmal eingetragen, stehen sie an jeder Messung dieses Tages",
+          "messenAblauf.spec.ts › Bedingungen im Einzeltest stehen im Bestand und am Ergebnis",
+          "messenAblauf.spec.ts › ohne Bedingungen keine leere Zeile",
+          "messenAblauf.spec.ts › Protokollangaben: Methode, Testleiter, Abweichung und Abbruchgrund am Ergebnis"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Ergebnisse von Tests ausserhalb der Protokoll-Dokumentation zeigen «Protokoll unbekannt — gemessen vor Einführung von Protokoll v1.0», auch wenn sie heute gemessen wurden (src/features/diagnostics/ResultScreen.tsx ProtocolLine; Text in 8 Sprachen)"
+      ],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "M16",
+      "bereich": "Messen",
+      "funktion": "Plausibilitätsprüfung der Eingaben (Feldgrenzen)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/domain/validation.ts"
+        ],
+        "route": "/tests/:slug",
+        "tests": [
+          "validation.spec.ts › ein Tippfehler jenseits der Feldgrenze blockiert das Speichern",
+          "messenAblauf.spec.ts › ein Tippfehler jenseits der Feldgrenze sperrt das Speichern, die Korrektur gibt es frei",
+          "messenAblauf.spec.ts › ein Pflichtfeld fehlt: Speichern bleibt gesperrt und das Feld ist benannt",
+          "messenAblauf.spec.ts › Wiederholungen mit Komma werden abgewiesen"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "M17",
+      "bereich": "Messen",
+      "funktion": "Beobachtungswerte als zweite Messart (ohne Bewertung)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/observations/ObservationScreen.tsx",
+          "src/data/observations.ts"
+        ],
+        "route": "/beobachtung",
+        "tests": [
+          "observations.spec.ts › ein Wert lässt sich erfassen und steht im Verlauf"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "M18",
+      "bereich": "Messen",
+      "funktion": "HRV- und Ruhepulsmessung mit Brustgurt (Web Bluetooth)",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/features/hrv/HrvMeasureScreen.tsx",
+          "src/domain/hrv.ts",
+          "src/lib/bluetoothHr.ts"
+        ],
+        "route": "/hrv-messung",
+        "tests": [
+          "hrv.spec.ts › mit Gurt: Einwilligung, zwei Minuten messen, speichern, im Verlauf",
+          "hrv.spec.ts › ohne Web Bluetooth: Hinweis statt Knopf, Handeintrag bleibt"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": "echtgeraet",
+      "luecken": [
+        "Nur mit nachgebildetem Gurt geprüft; echte Gurte (Polar, Garmin u. a.) nicht verifiziert",
+        "Safari/iPhone ohne Web Bluetooth – Landingpage verspricht das erst mit nativer App",
+        "Datenschutzerklärung zur Brustgurt-Messung offen (docs/prd.md §13 Punkt 6)"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "M19",
+      "bereich": "Messen",
+      "funktion": "Foto-Beleg zum Ergebnis",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/lib/photo.ts"
+        ],
+        "route": "/tests/:slug",
+        "tests": [
+          "photo.spec.ts › der Beleg lässt sich wieder entfernen"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": "echtgeraet",
+      "luecken": [
+        "Kamera-Aufnahme nur mit Datei-Attrappe geprüft"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "M20",
+      "bereich": "Messen",
+      "funktion": "Testtag für Gruppen (Stationen, Laufplan, gemeinsame Bedingungen)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/coach/TestDayScreen.tsx",
+          "src/features/coach/TestDayDetailScreen.tsx",
+          "src/domain/testDay.ts"
+        ],
+        "route": "/trainer/testtag",
+        "tests": [
+          "testDay.spec.ts › anlegen, Laufplan sehen, an einer Station erfassen",
+          "testDayConditions.spec.ts › ohne Eintrag sagt der Testtag, was dadurch verloren geht"
+        ],
+        "doku": []
+      },
+      "plan": "coach",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "M21",
+      "bereich": "Messen",
+      "funktion": "Gruppentest (eine Station für alle Athleten)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/coach/GroupTestScreen.tsx",
+          "src/domain/groupStats.ts"
+        ],
+        "route": "/trainer/gruppentest",
+        "tests": [
+          "group-test.spec.ts › eine Station schreibt in einem Zug bei allen Athleten"
+        ],
+        "doku": []
+      },
+      "plan": "coach",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Merkmal groupTest nicht an eine Stufe gebunden (keine Schranke) – laut pricing.ts Trainerkern; für Athletenkonten offen"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "M22",
+      "bereich": "Messen",
+      "funktion": "Kiosk-Modus am Tablet",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/coach/KioskScreen.tsx",
+          "src/domain/kiosk.ts"
+        ],
+        "route": "/trainer/kiosk",
+        "tests": [
+          "kiosk.spec.ts › Bildschirm: Kiosk ohne Kopfzeile und Leiste; drei Versuche, ungültig markieren, speichern, weiter",
+          "kiosk.spec.ts › Bildschirm: der Testtag zeigt Uhrzeiten und führt in den Kiosk"
+        ],
+        "doku": []
+      },
+      "plan": "coach",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "M23",
+      "bereich": "Messen",
+      "funktion": "Empfehlung «nächster Test» und «zum Start empfohlen»",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/domain/nextTest.ts",
+          "src/domain/diagnosticProfile.ts"
+        ],
+        "route": "/diagnostik, /",
+        "tests": [
+          "diagnostics.spec.ts › ohne Messung stehen die drei Tests zum Start",
+          "diagnostics.spec.ts › die Empfehlung trägt ihre Begründung mit"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "M24",
+      "bereich": "Messen",
+      "funktion": "Ausrüstungsfilter im Katalog",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/tests/EquipmentFilter.tsx",
+          "src/data/equipment.ts"
+        ],
+        "route": "/tests",
+        "tests": [
+          "equipment.spec.ts › jede Kennung ist eine bekannte Kennung",
+          "r12-ablauf-messen-auswerten.spec.ts › Ausrüstung wählen verengt den Katalog, die Auswahl überlebt das Neuladen, Zurücksetzen füllt ihn wieder"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b: Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "M25",
+      "bereich": "Messen",
+      "funktion": "Sprunghöhe per Kamera (Analyse einer Zeitlupenaufnahme)",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/domain/jump.ts",
+          "src/features/motion/JumpAnalysisScreen.tsx"
+        ],
+        "route": "/plan/sprung",
+        "tests": [
+          "tests/jump.spec.ts",
+          "tests/jumpScreen.spec.ts"
+        ],
+        "doku": [
+          "docs/r12/sprungdiagnostik.md"
+        ]
+      },
+      "plan": "Vorschau",
+      "flag": "VITE_TRAINING_PLAN=preview (Freigabe «ungeprüft»)",
+      "externeFreigabe": "messgeraet",
+      "luecken": [
+        "Entwicklungsstufe 3 (synthetisch geprüft); keine echten Aufnahmen, kein Vergleich gegen Kraftplatte oder Sprungmatte",
+        "Sichtbar nur in der Vorschau; Werte werden als «nicht validiert» gekennzeichnet",
+        "Systematische Abweichung der Flugzeit ab ≥ 3 px Rauschen (src/domain/jump.ts, kinkFit) offen",
+        "Speicherung wartet auf R12.9 (eigene Art «jump» in den Bewegungsdaten)"
+      ],
+      "behebbarImUmfang": false,
+      "r12": "R12.12: 0 → 4. Einstieg im Plan über die Oberfläche geprüft (jumpScreen.spec.ts); bewusst nicht 5, solange nur synthetisch geprüft"
+    },
+    {
+      "id": "E01",
+      "bereich": "Einordnen und Auswerten",
+      "funktion": "Referenzwerte mit Quelle, Stichprobe und Qualitätsstufe; Perzentil",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/data/references*.ts",
+          "src/lib/scoring.ts",
+          "src/features/shared/BenchmarkRow.tsx"
+        ],
+        "route": "/ergebnis/:id",
+        "tests": [
+          "diagnostics.spec.ts › nach dem Speichern steht die Auswertung: Wert, Referenz, Einordnung, Benchmark",
+          "references.spec.ts › die Athletenkohorte greift nur bei der passenden Disziplin"
+        ],
+        "doku": []
+      },
+      "plan": "plus",
+      "flag": null,
+      "externeFreigabe": "rechtlich",
+      "luecken": [
+        "Perzentil ist laut pricing.ts ein Plus-Merkmal, wird aber nirgends gesperrt (kein can('percentile'))",
+        "14 offene Rechtelagen der Referenzquellen (docs/referenzlizenzen.md)"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "E02",
+      "bereich": "Einordnen und Auswerten",
+      "funktion": "Ohne Referenz «keine zuverlässige Bewertung» statt erfundener Norm",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/lib/scoring.ts",
+          "src/features/diagnostics/ResultScreen.tsx"
+        ],
+        "route": "/ergebnis/:id",
+        "tests": [
+          "diagnostics.spec.ts › ohne passende Referenz steht «Keine zuverlässige Bewertung möglich»"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "E03",
+      "bereich": "Einordnen und Auswerten",
+      "funktion": "Veränderung gegen den eigenen Messfehler (besser/schlechter/im Rauschen)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/domain/change.ts",
+          "src/features/diagnostics/MeaningPanel.tsx"
+        ],
+        "route": "/ergebnis/:id, /verlauf",
+        "tests": [
+          "change.spec.ts › eine Veränderung innerhalb der eigenen Streuung gilt nicht als Fortschritt",
+          "year-review.spec.ts › eine Veränderung innerhalb der Schwankung gilt nicht als Fortschritt",
+          "r12-ablauf-messen-auswerten.spec.ts › eine Messreihe aufbauen: zuerst «Messfehler unbekannt», dann Veränderung im Rauschen, dann eine belegte Veränderung — im Ergebnis, im Verlauf und in der Analyse",
+          "r12-ablauf-messen-auswerten.spec.ts › ungültige Eingabe: ein Wert ausserhalb des Bereichs wird nicht gespeichert"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b: Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "E04",
+      "bereich": "Einordnen und Auswerten",
+      "funktion": "Leistungsprofil als Form (sechs Achsen, eigene Bestleistung, Fenster 18 Monate)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/overview/OverviewScreen.tsx",
+          "src/data/profileAxes.ts"
+        ],
+        "route": "/uebersicht",
+        "tests": [
+          "guest-flow.spec.ts › kompletter Durchlauf: Profil, Test, Verlauf, Löschen",
+          "scoring.spec.ts › eine Achse ohne Referenz bleibt im Profil leer statt geraten"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "E05",
+      "bereich": "Einordnen und Auswerten",
+      "funktion": "Performance Score nur ab drei Achsen mit Referenz",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/domain/performanceScore.ts",
+          "src/features/shared/ScoreSummary.tsx"
+        ],
+        "route": "/performance",
+        "tests": [
+          "score.spec.ts › unter drei belegten Achsen gibt es keine Zahl",
+          "athleteToday.spec.ts › Bildschirm: Leistung zeigt Datenbasis, Dimensionen und die vier Karten, ohne Gesamtwert"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Nur Anzeige geprüft, kein Ablauf"
+      ],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b: nur der Zweig «unter drei Achsen keine Zahl» ist über die Oberfläche belegt; der positive Zweig ist ohne Referenzen mit Kohorte «Bevölkerung» nicht erreichbar → bleibt 4"
+    },
+    {
+      "id": "E06",
+      "bereich": "Einordnen und Auswerten",
+      "funktion": "Einordnung nach dem Ergebnis (Bedeutung, Vergleichbarkeitsbedingung, nächster Schritt)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/diagnostics/MeaningPanel.tsx",
+          "src/domain/meaning.ts"
+        ],
+        "route": "/ergebnis/:id",
+        "tests": [
+          "meaning.spec.ts › er nennt die Bedingung, unter der die nächste Messung vergleichbar ist",
+          "meaning.spec.ts › der nächste Schritt ist eine Messung, kein Training"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "E07",
+      "bereich": "Einordnen und Auswerten",
+      "funktion": "Zielwert der nächsten Stufe und Zeile zum Weitergeben",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/diagnostics/TargetAndShare.tsx",
+          "src/domain/targetValue.ts"
+        ],
+        "route": "/ergebnis/:id",
+        "tests": [
+          "targetValue.spec.ts › die Zeile zum Weitergeben lässt sich kopieren"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "E08",
+      "bereich": "Einordnen und Auswerten",
+      "funktion": "Anforderungslücke zur Sportart (Hebel)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/overview/LeverPanel.tsx",
+          "src/domain/requirementGap.ts"
+        ],
+        "route": "/uebersicht",
+        "tests": [
+          "advantage.spec.ts › die Analyse zeigt die ganze Rangfolge samt Rechenweg",
+          "requirementGap.spec.ts › die Rangfolge folgt Anforderung mal Luft nach oben, nicht dem niedrigsten Wert"
+        ],
+        "doku": []
+      },
+      "plan": "plus",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "E09",
+      "bereich": "Einordnen und Auswerten",
+      "funktion": "Formprognose auf den Wettkampf und Saisonplan (Kontrollpunkte)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/overview/CompetitionPanel.tsx",
+          "src/domain/formProjection.ts",
+          "src/domain/seasonPlan.ts"
+        ],
+        "route": "/uebersicht",
+        "tests": [
+          "advantage.spec.ts › der Demobestand zeigt die Rangfolge, den Wettkampf und die Fläche zwischen den Tests",
+          "formProjection.spec.ts › ein Stichtag jenseits des doppelten Messzeitraums wird nicht hochgerechnet"
+        ],
+        "doku": []
+      },
+      "plan": "plus",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Merkmal seasonPlan hat keine eigene Schranke (hängt an forecast) – unkritisch, aber in pricing.ts als eigenes Merkmal geführt"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "E10",
+      "bereich": "Einordnen und Auswerten",
+      "funktion": "Hinweise aus festen Regeln mit Belegen, Erledigt/Ausblenden",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/insights/InsightsScreen.tsx",
+          "src/domain/insightEngine.ts",
+          "src/features/insights/registerRules.ts"
+        ],
+        "route": "/hinweise",
+        "tests": [
+          "insightEngine.spec.ts › bestätigt: steht unter «Erledigt», nicht mehr offen",
+          "insights.spec.ts › jede Aussage trägt ihre Belegstärke sichtbar mit",
+          "hinweiseAblauf.spec.ts › erledigt wandert nach «Erledigt», ausgeblendet ruht — beides übersteht das Neuladen",
+          "hinweiseAblauf.spec.ts › nach Ablauf der Sperrfrist sind beide wieder offen",
+          "hinweiseAblauf.spec.ts › eine neue Messung beantwortet den Hinweis — er verschwindet ohne Knopfdruck"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "E11",
+      "bereich": "Einordnen und Auswerten",
+      "funktion": "Datenlage und Abdeckung (Data Confidence, Kerntest-Abdeckung)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/domain/dataQuality.ts",
+          "src/features/analysis/CoveragePanel.tsx",
+          "src/features/analysis/ConfidencePanel.tsx"
+        ],
+        "route": "/, /analyse",
+        "tests": [
+          "athleteToday.spec.ts › Data Confidence: ohne bewertete Messung unzureichend, sonst drei Stufen",
+          "athleteToday.spec.ts › Assessment Coverage ist eine Anzahl der Kerntests, keine Prozentzahl",
+          "r12-ablauf-messen-auswerten.spec.ts › Leistung: ohne Messung «unzureichend», mit gemessenen Tests wächst die Abdeckung, aber ohne drei belegte Achsen gibt es keine Zahl"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b: Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "E12",
+      "bereich": "Einordnen und Auswerten",
+      "funktion": "Community-Kohortenvergleich",
+      "zustand": 1,
+      "belege": {
+        "code": [
+          "src/features/analysis/CommunityScreen.tsx"
+        ],
+        "route": "/community",
+        "tests": [
+          "analysis-history-profile.spec.ts › die Community sagt ehrlich, dass es noch keine Daten gibt"
+        ],
+        "doku": [
+          "docs/prd.md E-7"
+        ]
+      },
+      "plan": "unbekannt",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Nur Platzhalterseite; kein Server, keine Daten, keine Einwilligungslogik für einen Kohortenvergleich"
+      ],
+      "behebbarImUmfang": false,
+      "r12": "R12.1a (Koordinator): Zustand unverändert, Abhängigkeiten A1–A8 dokumentiert"
+    },
+    {
+      "id": "E13",
+      "bereich": "Einordnen und Auswerten",
+      "funktion": "Ermüdungsresistenz aus Tests (frisch gegen ermüdet)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/load/DurabilityPanel.tsx",
+          "src/domain/durability.ts"
+        ],
+        "route": "/belastung",
+        "tests": [
+          "durability.spec.ts › ohne passende Tests erklärt die Ermüdungsresistenz, woher die Zahl kommt",
+          "durability.spec.ts › zwei Werte jenseits der Schwelle: Rückgang, und die Regel greift",
+          "r12-ablauf-belastung.spec.ts › Belastung ohne Test erklärt, welche Tests die Zahl liefern; mit einer Messreihe steht der Erhalt in Prozent und das Urteil gegen die eigene Streuung da"
+        ],
+        "doku": []
+      },
+      "plan": "plus",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b: Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "E14",
+      "bereich": "Einordnen und Auswerten",
+      "funktion": "Sportmodul: Kennzahlen der eigenen Sportart, Feldphysiologie",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/sport/SportModuleScreen.tsx",
+          "src/data/sportModules.ts",
+          "src/domain/fieldPhysiology.ts"
+        ],
+        "route": "/sportmodul",
+        "tests": [
+          "sport-module.spec.ts › mit Sportart stehen die Kennzahlen da — auch die ungemessenen",
+          "sport-module.spec.ts › der Bildschirm bewertet nichts",
+          "r12-ablauf-rest.spec.ts › ohne Sportart führt der Weg ins Profil; mit Sportart stehen die Kennzahlen da, eine Messung zählt, Neuladen bleibt"
+        ],
+        "doku": []
+      },
+      "plan": "elite",
+      "flag": null,
+      "externeFreigabe": "fachlich",
+      "luecken": [],
+      "behebbarImUmfang": false,
+      "r12": "R12.1b (Nachtrag): Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "E15",
+      "bereich": "Einordnen und Auswerten",
+      "funktion": "Sportanalyse: HYROX-Simulation und Kampfsport-Runden",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/sport/SportAnalysisScreen.tsx",
+          "src/domain/raceSim.ts"
+        ],
+        "route": "/sportanalyse",
+        "tests": [
+          "raceSim.spec.ts › im Bildschirm: Runden erfassen, dann zerlegt sehen"
+        ],
+        "doku": []
+      },
+      "plan": "plus",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "E16",
+      "bereich": "Einordnen und Auswerten",
+      "funktion": "Rang im Kader und Gruppenvergleich am Ergebnis (Trainer)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/domain/groupCompare.ts",
+          "src/features/diagnostics/MeaningPanel.tsx"
+        ],
+        "route": "/ergebnis/:id",
+        "tests": [
+          "meaning.spec.ts › im Trainermodus steht der Rang im Kader — auch ohne publizierte Norm",
+          "r12-ablauf-trainer.spec.ts › drei Athleten anlegen und messen → Rang im Kader am Ergebnis, Trainer-Heute mit Teamstatus und Entwürfen, Athletenvergleich, Neuzugänge"
+        ],
+        "doku": []
+      },
+      "plan": "coach",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b: Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "V01",
+      "bereich": "Verlauf und Berichte",
+      "funktion": "Verlauf mit Filter, Suche, Bestleistungen",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/history/HistoryScreen.tsx",
+          "src/domain/historyQuery.ts",
+          "src/features/history/PersonalBests.tsx"
+        ],
+        "route": "/verlauf/werte",
+        "tests": [
+          "history-query.spec.ts › Filter, Suche und Bestleistungen stehen im Verlauf"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "V02",
+      "bereich": "Verlauf und Berichte",
+      "funktion": "Verlauf je Test mit Zeiträumen und Entwicklung",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/history/HistoryHome.tsx",
+          "src/domain/journey.ts"
+        ],
+        "route": "/verlauf, /verlauf/test/:slug",
+        "tests": [
+          "analysis-history-profile.spec.ts › zeigt Zeiträume, erste und letzte Messung und die Entwicklung",
+          "r12-ablauf-messen-auswerten.spec.ts › eine Messreihe aufbauen: zuerst «Messfehler unbekannt», dann Veränderung im Rauschen, dann eine belegte Veränderung — im Ergebnis, im Verlauf und in der Analyse"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b: Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "V03",
+      "bereich": "Verlauf und Berichte",
+      "funktion": "Messkalender im Verlauf",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/history/CalendarScreen.tsx"
+        ],
+        "route": "/verlauf/kalender",
+        "tests": [
+          "analysis-history-profile.spec.ts › der Kalender zeigt den Monat mit Wochentagen und lässt blättern"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "V04",
+      "bereich": "Verlauf und Berichte",
+      "funktion": "Wiederholungserinnerungen und Kalenderdatei (ICS)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/history/RemindersScreen.tsx",
+          "src/domain/reminders.ts",
+          "src/lib/calendarExport.ts"
+        ],
+        "route": "/verlauf/erinnerungen",
+        "tests": [
+          "analysis-history-profile.spec.ts › Erinnerungen sind aus, bis man sie einschaltet — dann stehen die fälligen Tests",
+          "reminderDelivery.spec.ts › die Kalenderdatei lässt sich laden"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "V05",
+      "bereich": "Verlauf und Berichte",
+      "funktion": "Nächsten Termin je Test festlegen",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/history/HistoryScreen.tsx"
+        ],
+        "route": "/verlauf/werte",
+        "tests": [
+          "history-query.spec.ts › der nächste Termin lässt sich festlegen und überlebt einen Reload"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "V06",
+      "bereich": "Verlauf und Berichte",
+      "funktion": "Analyse: Stärken, Potenzial, Markierungen, Terminvergleich",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/analysis/AnalysisHome.tsx",
+          "src/features/analysis/AnalysisScreen.tsx",
+          "src/features/analysis/FlagList.tsx"
+        ],
+        "route": "/analyse",
+        "tests": [
+          "analysis-history-profile.spec.ts › beantwortet: wo stark, wo Potenzial, was als Nächstes",
+          "analytics.spec.ts › zeigt Belastbarkeit, Ausgewogenheit und Terminvergleich",
+          "r12-ablauf-messen-auswerten.spec.ts › eine Messreihe aufbauen: zuerst «Messfehler unbekannt», dann Veränderung im Rauschen, dann eine belegte Veränderung — im Ergebnis, im Verlauf und in der Analyse"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b: Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "V07",
+      "bereich": "Verlauf und Berichte",
+      "funktion": "Bericht je Athlet und Termin (Druck/PDF über Browser, CSV)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/report/ReportScreen.tsx"
+        ],
+        "route": "/bericht, /bericht/:id",
+        "tests": [
+          "report.spec.ts › Deckblatt, Profil, Abdeckung und Methodik stehen drin",
+          "report.spec.ts › ein Folgetermin wird gegen seinen Vorgänger gestellt"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Merkmale reportPdf/unlimitedReports in pricing.ts (Termin- und Trainerstufen) werden nicht durchgesetzt – der Bericht ist für alle frei"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "V08",
+      "bereich": "Verlauf und Berichte",
+      "funktion": "Einseiter je Athlet",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/report/OnePagerScreen.tsx"
+        ],
+        "route": "/einseiter",
+        "tests": [
+          "onePager.spec.ts › er steht auf einer Seite und nennt Profil und Messwerte",
+          "onePager.spec.ts › die Bedienelemente verschwinden im Druck"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "V09",
+      "bereich": "Verlauf und Berichte",
+      "funktion": "Jahresrückblick mit Performance Card zum Teilen (1080×1350)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/analysis/YearReviewScreen.tsx",
+          "src/lib/performanceCard.ts"
+        ],
+        "route": "/analyse/jahr",
+        "tests": [
+          "year-review.spec.ts › der Rückblick steht und die Karte lässt sich erzeugen"
+        ],
+        "doku": []
+      },
+      "plan": "plus",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Die Performance Card ist nur im Jahresrückblick erreichbar; PRD B-3 und Landingpage («eine Karte zum Teilen») beschreiben sie als eigenständige Funktion"
+      ],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "V10",
+      "bereich": "Verlauf und Berichte",
+      "funktion": "Performance-Bereich (Datenbasis, Dimensionen, vier Karten)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/performance/PerformanceScreen.tsx"
+        ],
+        "route": "/performance",
+        "tests": [
+          "athleteToday.spec.ts › Bildschirm: Leistung zeigt Datenbasis, Dimensionen und die vier Karten, ohne Gesamtwert",
+          "inhalteDemo.spec.ts › Abdeckung, fehlender Kerntest und Dimensionen",
+          "inhalteDemo.spec.ts › Messungen verändern das Profil: belegte Veränderung und vollständige Abdeckung"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "V11",
+      "bereich": "Verlauf und Berichte",
+      "funktion": "Vollständiger Export (JSON) und Import des Bestands",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/profile/ProfileScreen.tsx:56-80",
+          "src/lib/store/AppDataProvider.tsx"
+        ],
+        "route": "/profil",
+        "tests": [
+          "persistence.spec.ts › Rundlauf: exportiert und wieder eingelesen ergibt denselben Bestand",
+          "persistence.spec.ts › ein fehlgeschlagener Import lässt den vorhandenen Bestand stehen",
+          "r12-ablauf-profil.spec.ts › exportieren → später weitergemessen → Export einlesen stellt den früheren Stand her; ungültige Dateien werden abgewiesen und lassen den Bestand unberührt",
+          "r12-ablauf-profil.spec.ts › der Export zieht auf ein anderes Gerät um: frischer Bestand, Import im Profil, Messung im Verlauf",
+          "r12-ablauf-profil.spec.ts › «Alle Daten löschen» fragt nach, Abbruch lässt alles stehen, Bestätigen räumt den Bestand"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b: Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "V12",
+      "bereich": "Verlauf und Berichte",
+      "funktion": "Sicherungserinnerung",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/domain/backupReminder.ts",
+          "src/features/profile/ProfileScreen.tsx"
+        ],
+        "route": "/profil",
+        "tests": [
+          "backup.spec.ts › genug ungesicherte Messungen lösen sie aus, mit Grund",
+          "r12-ablauf-profil.spec.ts › ab zehn ungesicherten Messungen erinnert das Profil; der Export nimmt die Erinnerung weg; neue Messungen davor lassen sie nicht sofort zurückkehren",
+          "r12-ablauf-profil.spec.ts › ohne Messungen gibt es nichts zu sichern: keine Erinnerung"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b: Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "V13",
+      "bereich": "Verlauf und Berichte",
+      "funktion": "Übergabedatei eines Athleten (ausgeben, aufnehmen)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/lib/store/handover.ts"
+        ],
+        "route": "/trainer",
+        "tests": [
+          "handover.spec.ts › der Trainerbereich bietet Ausgeben und Aufnehmen an",
+          "r12-ablauf-profil.spec.ts › Athlet ausgeben, auf einem zweiten Gerät aufnehmen: Name und Messwerte kommen an, vorhandene Athleten bleiben; Fremddatei wird abgewiesen"
+        ],
+        "doku": []
+      },
+      "plan": "coach",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b: Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "H01",
+      "bereich": "Heute und Begleitung",
+      "funktion": "Heute (Athlet): Veränderung, Lücke, nächster Test, Startkarte, Schnellstarts",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/today/AthleteToday.tsx",
+          "src/features/today/QuickStarts.tsx"
+        ],
+        "route": "/",
+        "tests": [
+          "workout.spec.ts › Heute: Startkarte und vier Schnellstarts; Training-Bereich startet mit einem Tipp",
+          "athleteToday.spec.ts › Bildschirm: Heute zeigt Veränderung, Lücke und nächsten Test; ohne Rohschlüssel"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "H02",
+      "bereich": "Heute und Begleitung",
+      "funktion": "Check-in (Schlaf, Befinden, Belastung) ins Tagebuch, optional mit Trainer teilen",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/today/CheckInScreen.tsx",
+          "src/lib/checkinShare.ts",
+          "src/lib/supabase/checkinShare.ts"
+        ],
+        "route": "/checkin",
+        "tests": [
+          "checkin.spec.ts › Bildschirm: Check-in speichert ins Tagebuch; ohne Schalter kein Teilen",
+          "checkin.spec.ts › Teilen ohne Konto: Schalter merkt sich die Wahl, nichts geht ins Netz, der Check-in bleibt"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_CHECKIN_SHARE",
+      "externeFreigabe": null,
+      "luecken": [
+        "Teilen mit dem Trainer nur gegen nachgebildeten Server geprüft"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "H03",
+      "bereich": "Heute und Begleitung",
+      "funktion": "Wochenrückblick",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/week/WeekReviewScreen.tsx",
+          "src/domain/weekReview.ts"
+        ],
+        "route": "/woche",
+        "tests": [
+          "checkin.spec.ts › Bildschirm: Heute trägt den Check-in und den Weg zum Wochenrückblick",
+          "inhalteDemo.spec.ts › Zeitraum, Last, Check-ins und überfällige Tests stimmen mit dem Tagebuch",
+          "inhalteDemo.spec.ts › eine neue Messung über der Schwankung erscheint als Fortschritt und zählt mit",
+          "inhalteDemo.spec.ts › eine Messung innerhalb der Schwankung gilt nicht als Fortschritt"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "H04",
+      "bereich": "Heute und Begleitung",
+      "funktion": "Montagsbrief mit Wochenziel gegen Ist",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/brief/BriefScreen.tsx",
+          "src/domain/mondayBrief.ts"
+        ],
+        "route": "/brief",
+        "tests": [
+          "mondayBrief.spec.ts › Bildschirm: Brief zeigt vier Karten ohne rohe Schlüssel",
+          "inhalteDemo.spec.ts › Datenlage, Last, Check-ins, Wettkampf und nächste Messung",
+          "inhalteDemo.spec.ts › Befund nach neuer Messung und Wochenziel aus dem Profil"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "H05",
+      "bereich": "Heute und Begleitung",
+      "funktion": "Fragen an KYDON (feste Fragen, Zahlenwächter)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/ask/AskScreen.tsx",
+          "src/domain/askKydon.ts",
+          "src/domain/answerGuard.ts"
+        ],
+        "route": "/fragen",
+        "tests": [
+          "ask.spec.ts › Fragen wählen, Antwort erscheint, kein rohes Schlüsselwort",
+          "ask.spec.ts › Entwicklung nimmt den gewählten Test"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "H06",
+      "bereich": "Heute und Begleitung",
+      "funktion": "Sprachmodell-Umformulierung von Antworten mit KI-Einwilligung",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/components/PhraseButton.tsx",
+          "src/features/shared/AiConsent.tsx",
+          "src/lib/supabase/phrase.ts",
+          "supabase/functions/phrase/index.ts"
+        ],
+        "route": "/fragen, /brief, /analyse/jahr, /",
+        "tests": [
+          "phrase.spec.ts › ein Name oder Freitext wird abgewiesen, auch ohne Leerzeichen",
+          "phrase.spec.ts › im Profil steht der Stand der Einwilligung"
+        ],
+        "doku": [
+          "docs/ask-kydon.md",
+          "docs/ki-einwilligung.md"
+        ]
+      },
+      "plan": "frei",
+      "flag": "VITE_AI_PHRASE",
+      "externeFreigabe": "rechtlich",
+      "luecken": [
+        "Server-Funktion, Schlüssel und Region beim Inhaber; Durchlauf gegen den echten Dienst nicht belegt",
+        "AVV mit dem Anbieter und Datenschutztext liegen beim Inhaber (netlify.toml-Kommentar)"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "H07",
+      "bereich": "Heute und Begleitung",
+      "funktion": "Globale Suche (Übungen, Tests, Sportarten, Pläne, Ziele)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/search/SearchScreen.tsx",
+          "src/domain/search.ts"
+        ],
+        "route": "/suche",
+        "tests": [
+          "search.spec.ts › Lupe in der Kopfzeile → «norwegian 4x4» → Training starten",
+          "search.spec.ts › Ziel als Chip: VO2max zeigt Trainings und Tests, Adresse merkt das Ziel"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "H08",
+      "bereich": "Heute und Begleitung",
+      "funktion": "Schnell-Timer über alle Bildschirme",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/workout/QuickTimerPanel.tsx",
+          "src/domain/quickTimer.ts"
+        ],
+        "route": "(Plus-Knopf)",
+        "tests": [
+          "quickTimer.spec.ts › aus dem Plus-Knopf starten, schliessen, auf einem anderen Bildschirm weiterlaufen sehen, beenden"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "T01",
+      "bereich": "Training und Plan",
+      "funktion": "Plan-Hub mit Woche, Karten, Begründung und Start",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/plan/PlanHubScreen.tsx",
+          "src/features/plan/PlanWayScreen.tsx"
+        ],
+        "route": "/plan, /plan/waehlen",
+        "tests": [
+          "planHub.spec.ts › mit Block: Woche, vier Karten, Begründung mit Evidenz und Prüfstatus, Wettkampf-Zähler, Start führt in den Player"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "T02",
+      "bereich": "Training und Plan",
+      "funktion": "Planvorlagen mit Regelplätzen anpassen und übernehmen",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/plan/PlanTemplatesScreen.tsx",
+          "src/data/planTemplates.ts",
+          "src/domain/planFit.ts"
+        ],
+        "route": "/plan/vorlagen",
+        "tests": [
+          "planTemplates.spec.ts › Anpassen: fehlende Ausstattung streicht Plätze mit Grund, Übernehmen legt den Block an",
+          "planTemplates.spec.ts › Bibliothek zeigt alle Vorlagen, die der Sportart zuerst mit «passt», alle ungeprüft, Filter nach Ziel"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": "fachlich",
+      "luecken": [
+        "Alle 37 Methodenregeln «ungeprüft»; fachliche Prüfung durch Experten aus (docs/regelpruefung.md)"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "T03",
+      "bereich": "Training und Plan",
+      "funktion": "Programmbibliothek (16 Pläne) mit Passung zur Sportart",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/library/ProgramLibraryScreen.tsx",
+          "src/features/library/ProgramDetailScreen.tsx",
+          "src/data/library/plans/"
+        ],
+        "route": "/plan/programme",
+        "tests": [
+          "library.spec.ts › Bildschirm: alle Pläne und Vorlagen, Passendes oben, Ziel filtern, jeder Plan startbar, Hintergrund aufklappbar"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": "fachlich",
+      "luecken": [
+        "Entlastungswochen von HYROX Performance 12 W und Powerlifting Peak 8 W ausserhalb ihres Regelbandes (Befund an den Seed-Autor, docs/offen.md)",
+        "Pläne fachlich ungeprüft"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "T04",
+      "bereich": "Training und Plan",
+      "funktion": "Berechneter Plan hinter dem Prüftor (Pflichtbereiche, Zuverlässigkeit, KYDON-Coach)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/plan/PlanGateScreen.tsx",
+          "src/features/plan/PlanPreviewScreen.tsx",
+          "src/domain/planGate.ts",
+          "src/domain/trainingPlan.ts",
+          "src/domain/coachRecommend.ts"
+        ],
+        "route": "/plan/pruefung, /plan/neu",
+        "tests": [
+          "planGate.spec.ts › mit einer einzigen Messung gesperrt mit Liste und Weg zu den Tests; Abdeckung als Anzahl",
+          "coachRecommend.spec.ts › keine Empfehlung vor dem Tor und ohne aktuelle Pflichttests",
+          "trainingPlan.spec.ts › Bildschirm Plan: HYROX zeigt Hinweise zur Studienlage mit Quellen",
+          "planTorAblauf.spec.ts › alte Messungen: das Tor bleibt zu, es gibt keinen Weg zum Berechnen",
+          "planTorAblauf.spec.ts › aktuelle Messungen öffnen das Tor; der Plan zielt auf die offene Lücke und wird als Block übernommen"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": "fachlich",
+      "luecken": [
+        "Regeln ungeprüft",
+        "Kampfsport (combat_grappling): beide Maximalkraft-Einheiten landen auf aufeinanderfolgenden Tagen (Mo, Di); die Abstandsregel greift nur für hybrid (src/domain/trainingPlan.ts planBlock) – fachlich prüfen"
+      ],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "T05",
+      "bereich": "Training und Plan",
+      "funktion": "Eigener Plan (Einheiten, Übungen, Woche kopieren)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/plan/OwnPlanScreen.tsx",
+          "src/domain/trainingBlock.ts"
+        ],
+        "route": "/plan/eigen",
+        "tests": [
+          "planOwn.spec.ts › anlegen, Einheit hinzufügen, kopieren, Woche kopieren; Kalender zeigt den Titel",
+          "planOwn.spec.ts › Bildschirm: Katalogübung und freie Übung werden angelegt und im Block gezeigt"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "T06",
+      "bereich": "Training und Plan",
+      "funktion": "Trainingsblock mit Retest am Ende und Vorschlag der nächsten Phase",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/plan/BlockScreen.tsx",
+          "src/domain/trainingBlock.ts"
+        ],
+        "route": "/plan/block",
+        "tests": [
+          "trainingBlock.spec.ts › Block zu Ende: nächste Phase vorgeschlagen, Plan öffnet damit; abgeschlossen bleibt zur Ansicht",
+          "trainingBlock.spec.ts › Player: Einheit abschließen legt Last ins Tagebuch und zählt in der Woche"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "T07",
+      "bereich": "Training und Plan",
+      "funktion": "Änderung einer Einheit mit Grund (Coach Override)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/plan/BlockScreen.tsx"
+        ],
+        "route": "/plan/block",
+        "tests": [
+          "trainingBlock.spec.ts › Einheit mit Grund ändern; ohne Grund und auf einen belegten Tag wird abgewiesen"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "T08",
+      "bereich": "Training und Plan",
+      "funktion": "Plankalender (Woche, Phase, Monat) mit Verschieben",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/plan/PlanCalendarScreen.tsx",
+          "src/domain/calendar.ts"
+        ],
+        "route": "/plan/kalender",
+        "tests": [
+          "planCalendar.spec.ts › Serie verschieben braucht einen Grund und gilt für alle Wochen",
+          "planCalendar.spec.ts › Ziehen auf einen Tag wählt ihn als Ziel; Bestätigen verschiebt"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "T09",
+      "bereich": "Training und Plan",
+      "funktion": "Uhrzeit und Erinnerung je Einheit",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/plan/TimeReminderPanel.tsx",
+          "src/domain/trainingReminder.ts"
+        ],
+        "route": "/plan/block, /plan/kalender",
+        "tests": [
+          "kalenderErinnerung.spec.ts › Block: Standard-Uhrzeit, Uhrzeit einer Einheit, Erinnerung mit Vorlauf und ehrlichem Hinweis; Heute und Kalender zeigen die Uhrzeit",
+          "kalenderErinnerung.spec.ts › Kalender: nur die Uhrzeit eines Termins ändern, verschieben mit Uhrzeit, zurücksetzen; Export mit Uhrzeit und Alarm"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "T10",
+      "bereich": "Training und Plan",
+      "funktion": "Kalenderexport mit Aktualisierung und Absagen (ICS, TZID)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/lib/calendarExport.ts",
+          "src/features/plan/PlanCalendarScreen.tsx"
+        ],
+        "route": "/plan/kalender",
+        "tests": [
+          "kalenderAktualisieren.spec.ts › Export merkt sich den Stand; Einheit gestrichen → Hinweis, «Kalender aktualisieren» liefert die Absage, danach kein Hinweis"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "T11",
+      "bereich": "Training und Plan",
+      "funktion": "Kalender-Abo (webcal) über Server",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/features/plan/CalendarFeedPanel.tsx",
+          "src/lib/supabase/calendarFeed.ts",
+          "supabase/functions/calendar-feed/index.ts"
+        ],
+        "route": "/plan/kalender",
+        "tests": [
+          "calendarFeed.spec.ts › mit Konto: einschalten schickt nur den Hash und einen neutralen Text; Adresse, erneuern, beenden",
+          "calendarFeed.spec.ts › ohne Konto (Demo): Abschnitt sichtbar, Knopf aus mit Erklärung; die Titelwahl bleibt auf dem Gerät"
+        ],
+        "doku": [
+          "docs/kalender-erinnerung.md"
+        ]
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": "echtgeraet",
+      "luecken": [
+        "Nur gegen nachgebildeten Server geprüft; Abruf aus Apple/Google/Outlook steht aus",
+        "Datenschutzabschnitt «Kalender-Abo» wartet auf Freigabe"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "T12",
+      "bereich": "Training und Plan",
+      "funktion": "Eigene Planvorlagen mit Versionen",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/plan/MyTemplates.tsx",
+          "src/domain/planLibrary.ts"
+        ],
+        "route": "/plan/vorlagen",
+        "tests": [
+          "planLibrary.spec.ts › Plan als Vorlage speichern, erneut als Version 2, in der Bibliothek verwenden"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "T13",
+      "bereich": "Training und Plan",
+      "funktion": "Plan als Datei exportieren und importieren",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/plan/PlanFileTools.tsx",
+          "src/domain/planFile.ts"
+        ],
+        "route": "/plan/block",
+        "tests": [
+          "planFile.spec.ts › Import legt den Block an und meldet die Zählung; Export lädt eine JSON-Datei"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "T14",
+      "bereich": "Training und Plan",
+      "funktion": "Anpassung eigener und berechneter Pläne aus Rückmeldung (Versionen, Grenzen)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/library/AdjustPanel.tsx",
+          "src/features/plan/OwnAdjustPanel.tsx",
+          "src/domain/adaptation.ts",
+          "src/domain/ownAdaptation.ts"
+        ],
+        "route": "/plan/block",
+        "tests": [
+          "library.spec.ts › Bildschirm: Rückmeldung im Player, Anpassung im Block mit Vorschau, Übernehmen erzeugt Version 2, Zurücknehmen Version 3",
+          "ownAdaptation.spec.ts › Bildschirm: Kennzeichnung, Grenzen am Block, Vorschau, Übernehmen und Zurücknehmen"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": "fachlich",
+      "luecken": [
+        "Anpassungsregeln fachlich ungeprüft"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "T15",
+      "bereich": "Training und Plan",
+      "funktion": "Entwicklung über Blöcke (Wochenbalken, Retest-Zählung)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/plan/DevelopmentScreen.tsx",
+          "src/domain/development.ts"
+        ],
+        "route": "/plan/entwicklung",
+        "tests": [
+          "development.spec.ts › zeigt Blöcke und Wochenbalken ohne Prognose; ohne Block ein Hinweis",
+          "planTorAblauf.spec.ts › der übernommene Block erscheint als laufend mit offener Messung; zwölf Wochen ohne Prognose"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "T16",
+      "bereich": "Training und Plan",
+      "funktion": "Übungsdatenbank (128 Übungen mit Bild, Filter, eigene Übung)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/library/ExerciseDatabase.tsx",
+          "src/features/plan/ExerciseLibraryScreen.tsx",
+          "src/data/library/exerciseRegistry.json",
+          "src/data/exerciseImages.ts"
+        ],
+        "route": "/plan/uebungen",
+        "tests": [
+          "exerciseLibrary.spec.ts › Katalog mit Bildern, Filter, eigene Übung anlegen; im eigenen Plan in der Übungssuche auffindbar",
+          "library.spec.ts › 128 Übungen, eindeutige Kennungen, kontrollierte Vokabulare (Golden Cases Kap. 20)"
+        ],
+        "doku": [
+          "docs/redesign.md R10",
+          "docs/uebungsbilder.md"
+        ]
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": "fachlich",
+      "luecken": [
+        "Fachliche Abnahme aller 125 Freisteller durch einen Trainer offen",
+        "Drei Motive (Pendlay-Rudern, Copenhagen-Adduktion, Einbeiniger Hop) mit neutralem Ersatzbild (R11.1 in Arbeit)",
+        "EX_STR_ACC_033: Name «Hip Thrust Maschine/Sissy Squat» passt nicht zum Inhalt (Kabel-Beinbeuger)",
+        "Bibliothekstexte: Gegenlesen durch Muttersprachler offen"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "T17",
+      "bereich": "Training und Plan",
+      "funktion": "Übungsdetail (Varianten, Ersatz im gleichen Bewegungsmuster, Belastungshinweise)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/library/ExerciseDetailScreen.tsx",
+          "src/domain/exerciseLibrary.ts"
+        ],
+        "route": "/plan/uebungen/:id",
+        "tests": [
+          "library.spec.ts › Ersatzübung bleibt im Bewegungsmuster, Beinpresse ist kein Ersatz für die Kniebeuge",
+          "r12-ablauf-training.spec.ts › T17: Übung suchen, Detail öffnen, Ersatzübung wählen, zurück"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b: Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "T18",
+      "bereich": "Training und Plan",
+      "funktion": "Plan vom Trainer an Athleten mit Konto zuweisen, Angebot annehmen/ablehnen",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/features/plan/AssignScreen.tsx",
+          "src/features/plan/PlanOffersPanel.tsx",
+          "src/lib/supabase/planAssign.ts",
+          "supabase/migrations/20261005100000_plan_assignments.sql"
+        ],
+        "route": "/plan/zuweisen, /plan",
+        "tests": [
+          "planAssign.spec.ts › Plan an verbundenen Athleten mit Konto senden; die Nutzlast ist die Struktur, ohne Evidenz",
+          "planAssign.spec.ts › Angebot: alle Freigaben aus, Puls und Dauer nur mit «erledigt»; Annehmen legt den Block mit Zuweisung an und meldet die Wahl"
+        ],
+        "doku": []
+      },
+      "plan": "coach",
+      "flag": "VITE_PLAN_ASSIGN",
+      "externeFreigabe": "rechtlich",
+      "luecken": [
+        "Nur gegen nachgebildeten Server geprüft; kein Durchlauf zweier echter Konten"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "T19",
+      "bereich": "Training und Plan",
+      "funktion": "Fortschritt, Sätze und Verschiebungen an den Trainer melden (Freigaben)",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/features/plan/AssignmentShares.tsx",
+          "src/lib/assignSync.ts"
+        ],
+        "route": "/plan/block",
+        "tests": [
+          "kalenderErinnerung.spec.ts › Athlet: mit Freigabe meldet der Block Sätze und geplanten Tag",
+          "kalenderErinnerung.spec.ts › Trainer: Fortschritt mit geplantem Tag und Sätzen, verschobene Termine mit Uhrzeit; ohne Freigabe keine Abfrage"
+        ],
+        "doku": []
+      },
+      "plan": "coach",
+      "flag": "VITE_PLAN_ASSIGN",
+      "externeFreigabe": null,
+      "luecken": [
+        "Nur gegen nachgebildeten Server geprüft"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "T20",
+      "bereich": "Training und Plan",
+      "funktion": "Supersatz und Rotation statt Wochentagen",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/domain/superset.ts"
+        ],
+        "route": "/plan/eigen, /plan/heute",
+        "tests": [
+          "supersetRotation.spec.ts › eigener Plan: Rotation an, Supersatz verbinden; im Player wechseln die Übungen ab"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "T21",
+      "bereich": "Training und Plan",
+      "funktion": "Progressionshinweis im Satz-Logger (nur Vorschau)",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/features/plan/SetLogger.tsx:449",
+          "src/data/progressionRules.ts",
+          "src/domain/progression.ts"
+        ],
+        "route": "/plan/heute",
+        "tests": [
+          "playerTools.spec.ts › Bildschirm (Vorschau): nach zwei Einheiten über dem Ziel steht der Hinweis, ohne Betrag"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": "fachlich",
+      "luecken": [
+        "Progressionsregel ungeprüft, daher nur im Vorschaubau"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "T22",
+      "bereich": "Training und Plan",
+      "funktion": "Zielpace aus Testergebnis (Riegel, nur Vorschau)",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/features/plan/startFlow.ts:106",
+          "src/domain/targetPace.ts",
+          "src/domain/riegel.ts",
+          "src/data/paceRules.ts"
+        ],
+        "route": "/plan/start",
+        "tests": [
+          "trainingStartFlow.spec.ts › Zielpace aus Test nur nach Riegel, nur in der Vorschau, nur 1,5–42,2 km, nur mit jungem Test",
+          "riegel.spec.ts › Rechnung mit dem Exponenten der Gruppe"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": "fachlich",
+      "luecken": [
+        "Riegel-Volltext 1981 nicht gelesen; Trainingstempo-Regel (Schwelle, CS-Anteil) fehlt"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "T23",
+      "bereich": "Training und Plan",
+      "funktion": "«Warum diese Einheit»: Regel, Evidenz, Prüfstatus, Quellen",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/plan/SessionWhy.tsx",
+          "src/data/methodEvidence.ts"
+        ],
+        "route": "/plan/block, /plan/heute",
+        "tests": [
+          "sessionWhy.spec.ts › Block: Regeleinheit zeigt Regel, Evidenz, Prüfstatus, Grenzen, Quellen, Messgröße; offene und eigene sagen, dass es keine belegte Dosis gibt",
+          "evidenceDrawer.spec.ts › öffnet mit Stärke, Art, Übertragung und Quellen, schließt mit Escape"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "T24",
+      "bereich": "Training und Plan",
+      "funktion": "Kennzeichnung ungeprüfter Blöcke an allen Stellen",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/domain/planReview.ts",
+          "src/features/plan/ReviewMark.tsx"
+        ],
+        "route": "/, /plan, /plan/kalender, /plan/heute",
+        "tests": [
+          "planReview.spec.ts › ungeprüfter Block: Heute, Hub, Kalender, Startauswahl und Player zeigen es"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "W01",
+      "bereich": "Workout-Player und Zähler",
+      "funktion": "«Training starten»: Startblatt je Art (Kraft, Lauf, Rad, Mobilität)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/plan/TrainingStartScreen.tsx",
+          "src/features/workout/StartSheet.tsx",
+          "src/features/plan/startFlow.ts"
+        ],
+        "route": "/plan/start",
+        "tests": [
+          "trainingStartFlow.spec.ts › Kraft: Blatt mit Plan und letztem Mal → Start → Vollbild mit Gesamtzeit, eigenem bzw. neutralem Bild, Gewicht vom letzten Mal, Folgesatz vom letzten Satz",
+          "trainingStartFlow.spec.ts › Rad: Blatt mit einem Zielwert (Watt) → Zeit-Vollbild mit Gesamtzeit und Ziel"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "W02",
+      "bereich": "Workout-Player und Zähler",
+      "funktion": "Session-Player mit Satz-Logger, Pausenring, Fortsetzen nach Neuladen",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/plan/SessionPlayerScreen.tsx",
+          "src/features/plan/SetLogger.tsx",
+          "src/features/workout/RestRing.tsx"
+        ],
+        "route": "/plan/heute",
+        "tests": [
+          "workout.spec.ts › Kraft frei: Fokus, ±, «Satz fertig», Pausenring, Fortsetzen nach Neuladen, Leiste, Zusammenfassung",
+          "vollbild.spec.ts › Kraft: Start → Vollbild, Satz fertig → Pause mit Laufzeit → nächster Satz im Vollbild, übersteht Neuladen, ✕ zurück zur Karte"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "W03",
+      "bereich": "Workout-Player und Zähler",
+      "funktion": "Freies Training (Katalogeinheit oder eigene Einheit)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/plan/FreeTraining.tsx"
+        ],
+        "route": "/plan/frei, /plan/frei/katalog, /plan/frei/neu",
+        "tests": [
+          "trainingStart.spec.ts › eigene Einheit zusammenstellen → Player → Trainingslog; kein Termin wird abgehakt",
+          "trainingStart.spec.ts › Einheit aus dem Katalog starten; ohne Einheit erklärt der Player den Weg zurück"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "W04",
+      "bereich": "Workout-Player und Zähler",
+      "funktion": "Rundenuhr (Intervall, EMOM, AMRAP) mit Signalen und RPE",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/workout/ClockScreen.tsx",
+          "src/domain/workoutClock.ts"
+        ],
+        "route": "/plan/uhr",
+        "tests": [
+          "workout.spec.ts › Rundenuhr: Vorlage, Vorlauf, Pause, Beenden mit RPE → Zusammenfassung mit Runden",
+          "vollbild.spec.ts › Rundenuhr: Kennzahlen, Sperre, +10 s, kurzer Tipp beendet nicht, Gedrückthalten schon → Ergebnis mit Runden und Wdh"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "W05",
+      "bereich": "Workout-Player und Zähler",
+      "funktion": "Lauf mit GPS (Strecke, Intervalle, Ins Tagebuch)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/workout/RunScreen.tsx",
+          "src/domain/runTrack.ts"
+        ],
+        "route": "/plan/lauf",
+        "tests": [
+          "workout.spec.ts › Lauf: Standort, Strecke, Beenden → Tagebuch und «Läufe»",
+          "vollbild.spec.ts › Lauf: Vollbild, Gedrückthalten beendet, Strecke im Ergebnis"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": "echtgeraet",
+      "luecken": [
+        "GPS nur mit nachgebildeten Positionen geprüft"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "W06",
+      "bereich": "Workout-Player und Zähler",
+      "funktion": "Vollbild, Querformat und Sperre",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/workout/Stage.tsx",
+          "src/features/workout/SetStage.tsx",
+          "src/features/workout/TimeStage.tsx"
+        ],
+        "route": "/plan/heute, /plan/uhr, /plan/lauf",
+        "tests": [
+          "vollbild.spec.ts › Querformat: nur Phase und Zahl"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": "echtgeraet",
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "W07",
+      "bereich": "Workout-Player und Zähler",
+      "funktion": "Workout-Zusammenfassung mit Vergleich zum letzten Mal",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/workout/WorkoutSummaryScreen.tsx",
+          "src/domain/workoutSummary.ts"
+        ],
+        "route": "/plan/fertig",
+        "tests": [
+          "workout.spec.ts › Zusammenfassung: Vergleich mit dem letzten Mal, Urteil erst ab vier Einheiten",
+          "r12-ablauf-training.spec.ts › W07: zweite freie Einheit vergleicht mit der ersten, Speicherung bleibt nach Neuladen"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b: Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "W08",
+      "bereich": "Workout-Player und Zähler",
+      "funktion": "Vergessene Einheit nach 3 h sichern (Trainingslog und Tagebuch)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/workout/useForgottenWorkout.ts",
+          "src/features/workout/ForgottenNotice.tsx",
+          "src/domain/forgottenWorkout.ts"
+        ],
+        "route": "(Hinweis global)",
+        "tests": [
+          "trainingStartFlow.spec.ts › vergessene Einheit: nach 3 h ohne Aktivität gesichert (Zeit bis zur letzten Eingabe), beendet, Hinweis ohne Stundenzahlen",
+          "langeEinheit.spec.ts › Player trägt die geplante Dauer der Einheit in den Zwischenstand ein"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "W09",
+      "bereich": "Workout-Player und Zähler",
+      "funktion": "Scheibenrechner, Satzarten, Aufwärmsätze",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/domain/plates.ts",
+          "src/features/plan/SetLogger.tsx"
+        ],
+        "route": "/plan/heute",
+        "tests": [
+          "playerTools.spec.ts › Scheiben je Seite, Satzart, kopieren, löschen und zurückholen"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "W10",
+      "bereich": "Workout-Player und Zähler",
+      "funktion": "Live-Puls im Player (Bluetooth-Gurt, Zielbereich)",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/features/plan/LiveHr.tsx",
+          "src/domain/liveHr.ts"
+        ],
+        "route": "/plan/heute, /plan/lauf",
+        "tests": [
+          "liveHr.spec.ts › ohne HFmax oder ohne Ziel keine Einordnung; Zusammenfassung erst ab drei Werten"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": "echtgeraet",
+      "luecken": [
+        "Nur mit nachgebildetem Gurt; echte Geräte und iPhone nicht verifiziert"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "W11",
+      "bereich": "Workout-Player und Zähler",
+      "funktion": "Sprachansagen mit eingebauter Frauen-/Männerstimme in 8 Sprachen",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/lib/voiceClips.ts",
+          "src/lib/workoutCues.ts",
+          "public/stimmen/"
+        ],
+        "route": "(Player)",
+        "tests": [
+          "voiceClips.spec.ts › Sätze, Zahlen und Wort + Zahl werden zu Dateien"
+        ],
+        "doku": [
+          "docs/stimmen.md"
+        ]
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": "echtgeraet",
+      "luecken": [
+        "Nur Zuordnung geprüft; Wiedergabe, Lautstärke und Muttersprachler-Abnahme am Gerät offen"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "W12",
+      "bereich": "Workout-Player und Zähler",
+      "funktion": "Kamera-Wiederholungszähler (20 Übungsregeln, Kniebeugentiefe nur Vorschau)",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/features/workout/CameraCounter.tsx",
+          "src/features/workout/CameraStartScreen.tsx",
+          "src/domain/repCounter.ts",
+          "src/data/cameraExercises.ts",
+          "src/lib/pose.ts"
+        ],
+        "route": "/plan/kamera",
+        "tests": [
+          "workout.spec.ts › Kamera: Übungsauswahl nur mit zählbarem Muster; ohne Kamera ein klarer Ausweg",
+          "cameraCounter.spec.ts › Kniebeuge: Tiefe erreicht nur, wenn die Hüfte unter das Knie kommt"
+        ],
+        "doku": [
+          "docs/kamera-zaehler.md"
+        ]
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": "echtgeraet",
+      "luecken": [
+        "Zählung nur an synthetischen Körperpunkten geprüft; echte Aufnahmen je Übung fehlen",
+        "IPF-Tiefenregel am Volltext ungeprüft (nur Vorschau)"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "W13",
+      "bereich": "Workout-Player und Zähler",
+      "funktion": "Schlagzähler über Bewegungssensor in der Rundenuhr (nur Vorschau)",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/features/workout/PunchCounter.tsx",
+          "src/domain/punchCounter.ts"
+        ],
+        "route": "/plan/uhr",
+        "tests": [
+          "workout.spec.ts › Schläge: Schwelle aus der Probe, Ruhezeit verhindert Doppelzählung"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": "echtgeraet",
+      "luecken": [
+        "Nur Fachlogik geprüft; Sensorwerte am echten Gerät nicht verifiziert"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "A01",
+      "bereich": "Bewegungsanalyse",
+      "funktion": "Laufanalyse aus Video (Schrittfrequenz, Kontaktzeit ab 100 B/s, Fußaufsatz)",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/features/motion/RunAnalysisScreen.tsx",
+          "src/domain/gait.ts",
+          "src/lib/videoPose.ts"
+        ],
+        "route": "/training/laufanalyse",
+        "tests": [
+          "gait.spec.ts › Schrittfrequenz bei ${fps} Bildern/s auf ±1,5/min, Aufsätze zu 90 % gefunden (zufällige Läufer)",
+          "storeSchema48.spec.ts › Laufanalyse: gespeicherte Einträge mit Datum, «nicht validiert», Fassung; löschbar; kein Vergleich",
+          "gaitPro.spec.ts",
+          "gaitProScreen.spec.ts"
+        ],
+        "doku": [
+          "docs/laufanalyse-app.md",
+          "docs/r12/laufanalyse.md"
+        ]
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": "echtgeraet",
+      "luecken": [
+        "Nur künstlich geprüft; Abgleich an echtem Laufvideo fehlt (Video vom Auftraggeber ausstehend)",
+        "Rechenzeit auf älteren Telefonen, Model Card «lite/full» am Original offen"
+      ],
+      "behebbarImUmfang": false,
+      "r12": "R12.10: Zeitbasis, Perspektive, Winkel über den Schrittzyklus, Seiten, Ermüdung, Fehlerband aus 24 Durchläufen (Stufe 3). Bleibt 4: nur synthetisch geprüft, echte Videos und Referenzdaten fehlen"
+    },
+    {
+      "id": "A02",
+      "bereich": "Bewegungsanalyse",
+      "funktion": "Hantelweg aus Video (Bahn, Wiederholungen, relatives Tempo; m/s nur Vorschau)",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/features/motion/BarPathScreen.tsx",
+          "src/domain/barPath.ts",
+          "src/data/barPathValidation.ts"
+        ],
+        "route": "/plan/hantelweg",
+        "tests": [
+          "barPath.spec.ts › Einstieg im Training, Aufnahmehinweis und Datenschutz; unlesbares Video → Hinweis, nichts gespeichert",
+          "barPath.spec.ts › Freigabe: m/s ungeprüft → nur in der Vorschau; geprüft → überall; Quelle hinterlegt",
+          "barPathBench.spec.ts",
+          "barPathBody.spec.ts"
+        ],
+        "doku": [
+          "docs/hantelweg-app.md",
+          "docs/r12/hantelanalyse.md"
+        ]
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": "messgeraet",
+      "luecken": [
+        "m/s nicht gegen Linearwegaufnehmer geprüft; Detektor nur an gerenderten Scheiben"
+      ],
+      "behebbarImUmfang": false,
+      "r12": "R12.11: keine interpolierten Geschwindigkeiten bei geringer Abdeckung, Scheibenerkennung, Verwechslungsschutz, Perspektivkorrektur, Phasen, Prüfstand gegen Linearwegaufnehmer (Stufe 3). Bleibt 4: echte Aufnahmen und Referenzgerät fehlen"
+    },
+    {
+      "id": "D01",
+      "bereich": "Tagebuch, Trainingslog und Belastung",
+      "funktion": "Tagebuch light (Gewicht, Schlaf, Energie, Einheiten)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/diary/DiaryScreen.tsx",
+          "src/domain/diary.ts"
+        ],
+        "route": "/tagebuch",
+        "tests": [
+          "diary.spec.ts › ein Tag lässt sich in wenigen Tipps erfassen und überlebt das Neuladen"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "D02",
+      "bereich": "Tagebuch, Trainingslog und Belastung",
+      "funktion": "Volles Tagebuch (zuschaltbare Felder)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/diary/DiaryScreen.tsx:385"
+        ],
+        "route": "/tagebuch",
+        "tests": [
+          "diary.spec.ts › freiwillige Felder erscheinen erst, wenn man sie einschaltet"
+        ],
+        "doku": []
+      },
+      "plan": "plus",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "D03",
+      "bereich": "Tagebuch, Trainingslog und Belastung",
+      "funktion": "Trainingslog mit Sätzen, e1RM, Volumen",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/training/TrainingScreen.tsx",
+          "src/features/training/WorkoutEditor.tsx",
+          "src/domain/training.ts"
+        ],
+        "route": "/training",
+        "tests": [
+          "training.spec.ts › eine Einheit ohne Tabelle: Übung suchen, Sätze antippen, e1RM sehen, speichern"
+        ],
+        "doku": []
+      },
+      "plan": "plus",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "D04",
+      "bereich": "Tagebuch, Trainingslog und Belastung",
+      "funktion": "Muskelkarte und Sätze je Muskel",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/training/MuscleMap.tsx",
+          "src/domain/muscleMap.ts"
+        ],
+        "route": "/training",
+        "tests": [
+          "muscleMap.spec.ts › Brust und Rücken diese Woche: Flächen gefärbt, Antippen nennt die Zahl"
+        ],
+        "doku": []
+      },
+      "plan": "plus",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "D05",
+      "bereich": "Tagebuch, Trainingslog und Belastung",
+      "funktion": "Import aus Strong und Hevy",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/training/WorkoutImportPanel.tsx",
+          "src/domain/workoutImport.ts"
+        ],
+        "route": "/training",
+        "tests": [
+          "workoutImport.spec.ts › Export wählen → Vorschau mit Zuordnung → Übernehmen; zweimal legt nichts doppelt an"
+        ],
+        "doku": []
+      },
+      "plan": "plus",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "D06",
+      "bereich": "Tagebuch, Trainingslog und Belastung",
+      "funktion": "Belastung 7/28/90 Tage, zwölf Wochen, Monotonie",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/load/LoadScreen.tsx",
+          "src/domain/load.ts"
+        ],
+        "route": "/belastung",
+        "tests": [
+          "durability.spec.ts › Belastung: Summen, zwölf Wochen und Kennzahlen mit Datenlage",
+          "r12-ablauf-belastung.spec.ts › zehn Tage eintragen: Tageskontext bekommt eine Bandbreite und meldet einen abweichenden Tag; die Belastung rechnet Summen, Monotonie und Strain aus den Einheiten; alles überlebt das Neuladen",
+          "r12-ablauf-belastung.spec.ts › ungültige Eingabe im Tagebuch (Regression): Schlaf über 24 h und Gewicht über 400 kg werden markiert und nicht gespeichert; ein gültiger Wert danach schon"
+        ],
+        "doku": []
+      },
+      "plan": "plus",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b: Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "D07",
+      "bereich": "Tagebuch, Trainingslog und Belastung",
+      "funktion": "Cockpit-Signale mit Schwellen und Entscheidungslog mit Wirkungsprüfung",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/cockpit/CockpitScreen.tsx",
+          "src/features/cockpit/DecisionForm.tsx",
+          "src/domain/cockpit.ts"
+        ],
+        "route": "/cockpit",
+        "tests": [
+          "cockpit.spec.ts › aus einem Signal wird eine Entscheidung, mit vorbelegtem Anlass und Messgrösse",
+          "cockpit.spec.ts › die Schwellen sind Regler und bleiben gespeichert"
+        ],
+        "doku": []
+      },
+      "plan": "pro",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "D08",
+      "bereich": "Tagebuch, Trainingslog und Belastung",
+      "funktion": "Tageskontext gegen die eigene 28-Tage-Bandbreite",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/readiness/ReadinessContextPanel.tsx",
+          "src/domain/readinessContext.ts"
+        ],
+        "route": "/tagebuch",
+        "tests": [
+          "readiness.spec.ts › im Tagebuch steht der Tageskontext gegen die eigene Bandbreite",
+          "r12-ablauf-belastung.spec.ts › zehn Tage eintragen: Tageskontext bekommt eine Bandbreite und meldet einen abweichenden Tag; die Belastung rechnet Summen, Monotonie und Strain aus den Einheiten; alles überlebt das Neuladen"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b: Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "D09",
+      "bereich": "Tagebuch, Trainingslog und Belastung",
+      "funktion": "Läufe: Import aus Strava-/Garmin-Export und FIT, Auswertung (Form, Prognose)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/runs/RunsScreen.tsx",
+          "src/features/runs/RunsDashboard.tsx",
+          "src/domain/activityImport.ts",
+          "src/domain/activityFiles.ts",
+          "src/domain/runMetrics.ts"
+        ],
+        "route": "/analyse/laeufe",
+        "tests": [
+          "activityImport.spec.ts › Bildschirm: Datei wählen, Vorschau, Übernehmen, nichts doppelt, Löschen",
+          "runsDashboard.spec.ts › Anzeige: Befund, Form, Jahr, Woche, Prognose, Daten und Annahmen erscheinen nach dem Import"
+        ],
+        "doku": []
+      },
+      "plan": "pro",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Keine Konto-Anbindung an Strava/Garmin (nur Dateiexport); Entscheidung F4 offen (docs/entscheidungen.md)",
+        "«Wochenplan gegen Ist» für Läufe nicht gebaut (docs/laeufe.md)"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "D10",
+      "bereich": "Tagebuch, Trainingslog und Belastung",
+      "funktion": "Rennwetter für Wettkampfort und -tag (Open-Meteo)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/lib/openMeteo.ts",
+          "src/domain/raceWeather.ts"
+        ],
+        "route": "/analyse/laeufe",
+        "tests": [
+          "raceWeather.spec.ts › Bildschirm: ohne Tipp geht nichts ins Netz; mit Tipp nur Ort, Koordinaten, Tag",
+          "raceWeather.spec.ts › Bildschirm: Netzfehler lässt die Auswertung stehen"
+        ],
+        "doku": []
+      },
+      "plan": "pro",
+      "flag": "VITE_RACE_WEATHER",
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "N01",
+      "bereich": "Ernährung und Fuel",
+      "funktion": "Ernährung: Mahlzeiten, Makros, kuratierter Kern (245 Einträge)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/nutrition/NutritionScreen.tsx",
+          "src/data/foods.ts",
+          "src/domain/nutrition.ts"
+        ],
+        "route": "/ernaehrung",
+        "tests": [
+          "nutrition.spec.ts › eine Mahlzeit aus dem Kern: suchen, Gramm antippen, sehen, speichern"
+        ],
+        "doku": []
+      },
+      "plan": "pro",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "N02",
+      "bereich": "Ernährung und Fuel",
+      "funktion": "Lebensmittelsuche über Open Food Facts (ODbL)",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/lib/openFoodFacts.ts",
+          "src/features/nutrition/FoodSearch.tsx"
+        ],
+        "route": "/ernaehrung",
+        "tests": [
+          "nutrition.spec.ts › Open Food Facts kommt erst auf Tipp, trägt seine Herkunft und scheitert ehrlich",
+          "odbl.spec.ts › der Export trägt die Notiz genau dann, wenn eine Position von Open Food Facts stammt"
+        ],
+        "doku": []
+      },
+      "plan": "pro",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Nur gegen nachgebildete Antworten geprüft"
+      ],
+      "behebbarImUmfang": false,
+      "r12": "R12.1b (Nachtrag): Ablauf nur gegen nachgebildete Open-Food-Facts-Antworten (tests/nutrition.spec.ts); ohne Netz nicht belegbar → bleibt 4"
+    },
+    {
+      "id": "N03",
+      "bereich": "Ernährung und Fuel",
+      "funktion": "Energiebedarf (Grundumsatz, PAL, beobachteter Umsatz)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/domain/nutrition.ts",
+          "src/features/health/EnergyPanel.tsx"
+        ],
+        "route": "/ernaehrung",
+        "tests": [
+          "nutrition.spec.ts › beobachteter Umsatz: Zielsteuerung!C11 = 2909",
+          "nutrition.spec.ts › die Referenz ist kein Ziel",
+          "r12-ablauf-rest.spec.ts › Profil und Gewicht ergeben den berechneten Umsatz; PAL bleibt nach Neuladen; Mahlzeit anlegen, abbrechen, ungültig, löschen"
+        ],
+        "doku": []
+      },
+      "plan": "pro",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b (Nachtrag): Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "N04",
+      "bereich": "Ernährung und Fuel",
+      "funktion": "Fuel: Tagesspanne KH/Protein, Verpflegung je Einheit, heute geplante Einheit",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/fuel/FuelScreen.tsx",
+          "src/features/fuel/FuelPlanned.tsx",
+          "src/domain/fueling.ts",
+          "src/domain/fuelPlan.ts"
+        ],
+        "route": "/fuel",
+        "tests": [
+          "fueling.spec.ts › Einheit mit Verpflegung im Tagebuch, Auswertung in der Ernährung",
+          "fuelPlan.spec.ts › Fuel zeigt die heute geplante Einheit mit Dauer und führt zum Player; der Player führt zu Fuel"
+        ],
+        "doku": []
+      },
+      "plan": "pro",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Fuel ist vierter Hauptreiter der Athletenleiste, aber Pro-Merkmal: mit Bezahlweg sieht jeder freie Nutzer dort nur die Schranke (Entscheidung zur Leiste nötig)"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "N05",
+      "bereich": "Ernährung und Fuel",
+      "funktion": "Fuel-Kontext (Hitze, Kälte, Reise) und Kampfsport-Hinweise zur Gewichtsklasse",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/data/fuelContext.ts",
+          "src/data/fuelRules.ts"
+        ],
+        "route": "/fuel",
+        "tests": [
+          "fuelContext.spec.ts › Hitze, Kälte, Reise, Zeitzonen wählen die passenden Hinweise",
+          "fuelCombat.spec.ts › Kampfsport mit Gewichtsklasse trägt den Hinweis, Fechten und Teamsport nicht",
+          "r12-ablauf-rest.spec.ts › Marathon: Hitze ergänzt Hinweise, ohne die Spanne zu ändern; Judo: Gewichtsklasse und Turniertag; Sportwechsel bleibt nach Neuladen"
+        ],
+        "doku": []
+      },
+      "plan": "pro",
+      "flag": null,
+      "externeFreigabe": "fachlich",
+      "luecken": [
+        "Regeln mit Evidenz «low/expert»; fachliche Prüfung offen (Inhalt, nicht Ablauf)"
+      ],
+      "behebbarImUmfang": false,
+      "r12": "R12.1b (Nachtrag): Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "N06",
+      "bereich": "Ernährung und Fuel",
+      "funktion": "USDA-/BLS-Lebensmitteldaten",
+      "zustand": 2,
+      "belege": {
+        "code": [
+          "src/data/foodsUsda.ts"
+        ],
+        "route": null,
+        "tests": [],
+        "doku": [
+          "docs/lebensmitteldaten.md"
+        ]
+      },
+      "plan": "pro",
+      "flag": null,
+      "externeFreigabe": "rechtlich",
+      "luecken": [
+        "Wartet auf Netzfreigabe fdc.nal.usda.gov und Lizenzfrage BLS (docs/offen.md «Nicht in meiner Hand»)"
+      ],
+      "behebbarImUmfang": false,
+      "r12": "R12.1a (Koordinator): 0 → 2; menschliche Bestätigung offen; Belege docs/r12/funktionen-0-3.md"
+    },
+    {
+      "id": "G01",
+      "bereich": "Gesundheitsschicht (Art. 9)",
+      "funktion": "Einwilligung je Kategorie, Altersgrenze 18, Widerruf löscht",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/health/HealthScreen.tsx",
+          "src/features/health/ConsentPanel.tsx",
+          "src/domain/health.ts"
+        ],
+        "route": "/gesundheit",
+        "tests": [
+          "health.spec.ts › erst die Einwilligung, dann der Abschnitt — und der Widerruf nimmt den Eintrag mit",
+          "health.spec.ts › ohne Geburtsdatum bleibt der Bereich zu, mit Geburtsdatum steht die Einwilligung"
+        ],
+        "doku": []
+      },
+      "plan": "elite",
+      "flag": null,
+      "externeFreigabe": "rechtlich",
+      "luecken": [
+        "Rechtliche Entscheidung Art. 9 DSGVO / MDR-Abgrenzung offen (docs/prd.md Z-5, docs/rechtspruefung-art9-mdr.md)"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "G02",
+      "bereich": "Gesundheitsschicht (Art. 9)",
+      "funktion": "Laborwerte, Symptome, Zyklus, Medikation im Verlauf",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/health/LabPanel.tsx",
+          "src/features/health/MedsPanel.tsx",
+          "src/features/health/DailyPanels.tsx",
+          "src/data/labMarkers.ts"
+        ],
+        "route": "/gesundheit",
+        "tests": [
+          "health.spec.ts › der Verlauf steht chronologisch, die Übersicht mit der neuesten Messung",
+          "health.spec.ts › die App bewertet nichts — kein Wort auf dem Bildschirm stuft ein",
+          "gesundheitAblauf.spec.ts › Laborwerte: zwei Befunde ergeben einen Verlauf mit dem neuesten Wert vorn und dem Referenzbereich des Labors",
+          "gesundheitAblauf.spec.ts › Symptome, Zyklus und Medikation: je ein Eintrag, nach dem Neuladen unverändert"
+        ],
+        "doku": []
+      },
+      "plan": "elite",
+      "flag": null,
+      "externeFreigabe": "rechtlich",
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "G03",
+      "bereich": "Gesundheitsschicht (Art. 9)",
+      "funktion": "Fortschrittsfotos mit eigener Einwilligung",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/features/health/PhotoPanel.tsx"
+        ],
+        "route": "/gesundheit",
+        "tests": [
+          "health.spec.ts › Fotos erscheinen erst mit eigener Einwilligung",
+          "health-photos.spec.ts › der Widerruf löscht die Bilder, nicht nur die Einwilligung"
+        ],
+        "doku": []
+      },
+      "plan": "elite",
+      "flag": null,
+      "externeFreigabe": "echtgeraet",
+      "luecken": [
+        "Aufnahme am echten Gerät nicht geprüft"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "G04",
+      "bereich": "Gesundheitsschicht (Art. 9)",
+      "funktion": "Ende-zu-Ende-Verschlüsselung und Abgleich der Gesundheitsschicht (Phrase)",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/features/health/KeyPanel.tsx",
+          "src/lib/supabase/healthSync.ts"
+        ],
+        "route": "/gesundheit",
+        "tests": [
+          "health-crypto.spec.ts › hin und zurück mit derselben Phrase",
+          "health-crypto.spec.ts › im Chiffrat steht weder Wert noch Kategorie noch Tag"
+        ],
+        "doku": []
+      },
+      "plan": "elite",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Abgleich nur gegen nachgebildeten Server; zweites Gerät mit Phrase nicht E2E durchlaufen"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "G05",
+      "bereich": "Gesundheitsschicht (Art. 9)",
+      "funktion": "Freigabe einzelner Kategorien an den Trainer, Trainerseite «Freigaben»",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/features/health/SharePanel.tsx",
+          "src/features/health/SharedWithMeScreen.tsx",
+          "src/lib/supabase/healthShare.ts"
+        ],
+        "route": "/gesundheit, /freigaben",
+        "tests": [
+          "health-share.spec.ts › ohne Konto gibt es keine Freigabe — und der Bildschirm behauptet nichts anderes",
+          "health-share.spec.ts › die Trainerseite sagt ohne Schlüssel, woran es liegt"
+        ],
+        "doku": []
+      },
+      "plan": "elite",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Freigabe Athlet → Trainer nicht mit zwei Konten durchlaufen"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "G06",
+      "bereich": "Gesundheitsschicht (Art. 9)",
+      "funktion": "Peak Week als Protokoll (ohne Vorgaben)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/health/PeakWeekScreen.tsx"
+        ],
+        "route": "/peakweek",
+        "tests": [
+          "health.spec.ts › Peak Week protokolliert, ohne etwas vorzugeben",
+          "peakWeekDoc.spec.ts › die Peak-Week-Texte schreiben nichts vor",
+          "gesundheitAblauf.spec.ts › drei Tage: erstes und letztes Gewicht, Differenz, gewogene Tage; ein Tag ohne Gewicht zählt nicht als gewogen"
+        ],
+        "doku": []
+      },
+      "plan": "elite",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "G07",
+      "bereich": "Gesundheitsschicht (Art. 9)",
+      "funktion": "Energieverfügbarkeit aus Gewicht, Aufnahme und Trainingsumsatz",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/health/EnergyPanel.tsx"
+        ],
+        "route": "/gesundheit",
+        "tests": [
+          "health.spec.ts › die Formel rechnet, sobald alle drei Zahlen da sind",
+          "health.spec.ts › fehlt eine Zahl, gibt es keine — besonders der Trainingsumsatz wird nicht geschätzt",
+          "gesundheitAblauf.spec.ts › Körperfett im Profil, Mahlzeit in der Ernährung, Trainingsumsatz als Selbstauskunft: die Zahl stimmt",
+          "gesundheitAblauf.spec.ts › ein Körperfettwert ausserhalb 0–70 % lässt sich nicht speichern"
+        ],
+        "doku": []
+      },
+      "plan": "elite",
+      "flag": null,
+      "externeFreigabe": "fachlich",
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "C01",
+      "bereich": "Trainer und Team",
+      "funktion": "Trainer-Heute: Teamstatus, Priorität, Copilot-Entwürfe",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/coach/CoachToday.tsx",
+          "src/domain/coachToday.ts",
+          "src/domain/coachCopilot.ts"
+        ],
+        "route": "/",
+        "tests": [
+          "coachToday.spec.ts › Bildschirm: Trainer sieht Heute mit Teamstatus, Priorität und sechs Bereichen (mit Trainingsbereich)",
+          "ask.spec.ts › Zusammenfassung zählt, Entwürfe gibt es je markiertem Athleten",
+          "r12-ablauf-trainer.spec.ts › drei Athleten anlegen und messen → Rang im Kader am Ergebnis, Trainer-Heute mit Teamstatus und Entwürfen, Athletenvergleich, Neuzugänge"
+        ],
+        "doku": []
+      },
+      "plan": "coach",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b: Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "C02",
+      "bereich": "Trainer und Team",
+      "funktion": "Athletenliste mit benannten Gründen, Filter, Wechsel",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/coach/CoachScreen.tsx",
+          "src/features/coach/CoachDashboard.tsx",
+          "src/domain/coach.ts"
+        ],
+        "route": "/trainer",
+        "tests": [
+          "coach-dashboard.spec.ts › ein Klick auf den Namen wechselt zu diesem Athleten",
+          "coach-dashboard.spec.ts › der Filter zeigt nur markierte Athleten"
+        ],
+        "doku": []
+      },
+      "plan": "coach",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "C03",
+      "bereich": "Trainer und Team",
+      "funktion": "Athleten anlegen, umschalten, archivieren, löschen",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/coach/AthleteSwitcher.tsx",
+          "src/lib/store/AppDataProvider.tsx"
+        ],
+        "route": "(Kopfzeile), /trainer",
+        "tests": [
+          "coach.spec.ts › Archivieren blendet aus, ohne Messwerte zu verlieren",
+          "coach.spec.ts › Löschen verlangt eine Bestätigung, die den Umfang nennt"
+        ],
+        "doku": []
+      },
+      "plan": "coach",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "C04",
+      "bereich": "Trainer und Team",
+      "funktion": "Einwilligung betreuter Athleten (Minderjährige, Widerruf, Volljährigkeit)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/coach/ConsentPanel.tsx",
+          "src/domain/consent.ts",
+          "src/domain/minor.ts"
+        ],
+        "route": "/trainer",
+        "tests": [
+          "consent.spec.ts › nach dem Erfassen der Einwilligung geht es",
+          "consent.spec.ts › ohne Einwilligung lässt sich für einen betreuten Athleten nichts speichern"
+        ],
+        "doku": []
+      },
+      "plan": "coach",
+      "flag": null,
+      "externeFreigabe": "rechtlich",
+      "luecken": [
+        "App gibt ausdrücklich keine Rechtsberatung; Formular-Inhalt rechtlich nicht geprüft"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "C05",
+      "bereich": "Trainer und Team",
+      "funktion": "Athletenvergleich",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/coach/AthleteCompare.tsx",
+          "src/domain/groupCompare.ts"
+        ],
+        "route": "/trainer/vergleich",
+        "tests": [
+          "compare.spec.ts › die Gruppe steht als Verteilung da, mit dem Nenner über jeder Zahl",
+          "r12-ablauf-trainer.spec.ts › drei Athleten anlegen und messen → Rang im Kader am Ergebnis, Trainer-Heute mit Teamstatus und Entwürfen, Athletenvergleich, Neuzugänge"
+        ],
+        "doku": []
+      },
+      "plan": "coach",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b: Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "C06",
+      "bereich": "Trainer und Team",
+      "funktion": "Gruppenbericht (druckbar)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/coach/GroupReportScreen.tsx"
+        ],
+        "route": "/trainer/gruppenbericht",
+        "tests": [
+          "compare.spec.ts › ${path}: Achsen heissen wie überall in der App, nie nach ihrer Kennung",
+          "trainerGruppe.spec.ts › Verteilung je Achse mit Nenner, Median und Spanne im Zahlenformat der Sprache — ohne Namen",
+          "trainerGruppe.spec.ts › der Knopf druckt, und der Ausdruck zeigt den Bericht ohne Rückweg"
+        ],
+        "doku": []
+      },
+      "plan": "coach",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "C07",
+      "bereich": "Trainer und Team",
+      "funktion": "Gruppen-Heatmap",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/coach/GroupHeatmapScreen.tsx",
+          "src/domain/groupHeatmap.ts"
+        ],
+        "route": "/trainer/heatmap",
+        "tests": [
+          "advantage.spec.ts › die Heatmap und der Nachweis sagen, was ihnen fehlt, statt leer zu bleiben",
+          "trainerGruppe.spec.ts › vier von fünf unter der Anforderung werden als Muster der Gruppe benannt, mit Nenner",
+          "trainerGruppe.spec.ts › ein archivierter Athlet fällt aus Zeilen und Nenner heraus"
+        ],
+        "doku": []
+      },
+      "plan": "coach_start",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "C08",
+      "bereich": "Trainer und Team",
+      "funktion": "Wirksamkeitsnachweis je Athlet",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/coach/CoachProofScreen.tsx",
+          "src/domain/coachProof.ts"
+        ],
+        "route": "/trainer/nachweis",
+        "tests": [
+          "advantage.spec.ts › die Heatmap und der Nachweis sagen, was ihnen fehlt, statt leer zu bleiben",
+          "trainerGruppe.spec.ts › Verbesserung, Rückgang und Schwankung stehen nebeneinander, je Athlet und je Test",
+          "trainerGruppe.spec.ts › der Knopf druckt, und im Ausdruck bleibt der Nachweis ohne Bedienelemente"
+        ],
+        "doku": []
+      },
+      "plan": "coach",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Reaktionszeit: erste/letzte Messung nicht gerätegetrennt (docs/offen.md)"
+      ],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "C09",
+      "bereich": "Trainer und Team",
+      "funktion": "Wochenbericht für Athlet, Eltern, Verband mit Bestätigung",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/coach/WeeklyReportScreen.tsx",
+          "src/domain/weeklyReport.ts"
+        ],
+        "route": "/trainer/wochenbericht",
+        "tests": [
+          "weeklyReport.spec.ts › Bildschirm: Weitergabe erst nach Bestätigung, Verband sieht keine Belastung"
+        ],
+        "doku": [
+          "docs/ask-kydon.md"
+        ]
+      },
+      "plan": "coach",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "C10",
+      "bereich": "Trainer und Team",
+      "funktion": "Trainingsschwerpunkte je Athlet",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/coach/TrainingFocuses.tsx",
+          "src/domain/trainingFocus.ts"
+        ],
+        "route": "/trainer",
+        "tests": [
+          "trainingFocus.spec.ts › das Modell kennt keine Übungen, Sätze oder Videos",
+          "r12-ablauf-trainer.spec.ts › Schwerpunkt setzen, in der Athletenliste wiederfinden, abschliessen, wieder öffnen, löschen"
+        ],
+        "doku": []
+      },
+      "plan": "coach",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b: Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "C11",
+      "bereich": "Trainer und Team",
+      "funktion": "Teamsignale, Muster, Verfügbarkeit und Neuzugang",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/features/coach/CoachSignals.tsx",
+          "src/domain/availability.ts"
+        ],
+        "route": "/trainer",
+        "tests": [
+          "advantage.spec.ts › Verfügbarkeit und Neuzugang stehen mit ihren Gründen im Trainerbereich",
+          "coachSignals.spec.ts › ein Muster braucht Mindestzahl UND Anteil"
+        ],
+        "doku": []
+      },
+      "plan": "coach",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Nur Anzeige geprüft"
+      ],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b: Neuzugänge im Ablauf belegt, «Muster im Team» (ab 4 Athleten) nicht → bleibt 4"
+    },
+    {
+      "id": "C12",
+      "bereich": "Trainer und Team",
+      "funktion": "Teams: Einladung per Link, Beitreten, Rollen, mehrere Trainer",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/features/coach/TeamPanel.tsx",
+          "src/features/coach/TeamHub.tsx",
+          "src/features/coach/JoinTeamScreen.tsx",
+          "src/lib/coachStatus.ts"
+        ],
+        "route": "/trainer/team, /team/beitreten",
+        "tests": [
+          "teams.spec.ts › der Inhaber sieht Plätze, Einladung und Auflösen",
+          "teams.spec.ts › ohne Teamstufe: Hinweis auf Coach Team, Beitreten geht trotzdem"
+        ],
+        "doku": []
+      },
+      "plan": "coach_team",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Nur gegen nachgebildeten Server; Einladung → Beitritt mit zwei echten Konten nicht durchlaufen"
+      ],
+      "behebbarImUmfang": false,
+      "r12": "R12.1b (Nachtrag): Einladung → Beitritt braucht zwei echte Konten am Server; nur nachgebildet → bleibt 4"
+    },
+    {
+      "id": "C13",
+      "bereich": "Trainer und Team",
+      "funktion": "Notizen je Athlet",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/coach/AthleteNotes.tsx"
+        ],
+        "route": "/profil",
+        "tests": [
+          "trainerGruppe.spec.ts › jede Notiz gehört genau einem Athleten und übersteht das Neuladen",
+          "trainerGruppe.spec.ts › die Notiz ist auf 4000 Zeichen begrenzt"
+        ],
+        "doku": []
+      },
+      "plan": "coach",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "C14",
+      "bereich": "Trainer und Team",
+      "funktion": "Push-Nachricht des Trainers an verbundene Athleten",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/features/push/CoachPushPanel.tsx",
+          "supabase/functions/push/index.ts"
+        ],
+        "route": "/profil",
+        "tests": [
+          "push.spec.ts › ein Trainer schreibt seinen verbundenen Athleten"
+        ],
+        "doku": []
+      },
+      "plan": "coach",
+      "flag": null,
+      "externeFreigabe": "echtgeraet",
+      "luecken": [
+        "Zustellung am echten Gerät nicht belegt"
+      ],
+      "behebbarImUmfang": false,
+      "r12": "R12.1b (Nachtrag): Zustellung am Endgerät (Push) nicht lokal belegbar → bleibt 4"
+    },
+    {
+      "id": "C15",
+      "bereich": "Trainer und Team",
+      "funktion": "Eigenes Branding (Organisation, Logo im Bericht)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/profile/BrandingSettings.tsx",
+          "src/features/report/ReportScreen.tsx:185"
+        ],
+        "route": "/profil",
+        "tests": [
+          "trainerGruppe.spec.ts › Organisation, Logo und Fusszeile aus dem Profil stehen im Bericht",
+          "trainerGruppe.spec.ts › ein falscher Dateityp wird abgelehnt, und ein entferntes Logo verschwindet aus dem Bericht"
+        ],
+        "doku": []
+      },
+      "plan": "coach_team",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Merkmal whiteLabel (ab Coach Team) wird nicht gesperrt"
+      ],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "C16",
+      "bereich": "Trainer und Team",
+      "funktion": "Check-ins der Athleten beim Trainer (Abweichung von der eigenen Baseline)",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/domain/checkin.ts",
+          "src/features/coach/CoachToday.tsx"
+        ],
+        "route": "/",
+        "tests": [
+          "checkin.spec.ts › Bildschirm: Trainer sieht Check-ins der Woche und Abweichungen von der eigenen Baseline"
+        ],
+        "doku": []
+      },
+      "plan": "coach",
+      "flag": "VITE_CHECKIN_SHARE",
+      "externeFreigabe": null,
+      "luecken": [
+        "Nur gegen nachgebildeten Server"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "C17",
+      "bereich": "Trainer und Team",
+      "funktion": "Athletengrenze je Trainerstufe mit 14-Tage-Frist, nie mitten am Testtag sperren",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/domain/upgrade.ts",
+          "src/features/billing/BillingProvider.tsx",
+          "src/features/billing/CoachPlanPanel.tsx"
+        ],
+        "route": "/trainer/gruppentest, /trainer/kiosk, /profil",
+        "tests": [
+          "teams.spec.ts › nach der Frist: ein neuer Athlet wird nicht gespeichert",
+          "upgrade.spec.ts › überschritten: vierzehn Tage messen, danach nur noch Gezählte"
+        ],
+        "doku": []
+      },
+      "plan": "coach",
+      "flag": "VITE_BILLING",
+      "externeFreigabe": null,
+      "luecken": [
+        "Wirkt nur mit VITE_BILLING=on; im Auslieferungsbau aus"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "C18",
+      "bereich": "Trainer und Team",
+      "funktion": "Höchstalter je Test für die Coach-Empfehlung",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/plan/CoachMaxAgeSheet.tsx",
+          "src/domain/testMaxAge.ts"
+        ],
+        "route": "/plan/pruefung",
+        "tests": [
+          "coachRecommend.spec.ts › Höchstalter einstellbar: Grenzen 14–730 Tage, Auflösung Test vor Produktwert je Test vor eigenem Standard vor Produktstandard",
+          "r12-ablauf-rest.spec.ts › über Training → Plan wählen → berechnen: Standard und Wert je Test einstellen, Grenze, zurücksetzen, nach Neuladen erhalten"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_TRAINING_PLAN=preview",
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b (Nachtrag): Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "C19",
+      "bereich": "Trainer und Team",
+      "funktion": "Annahme des Auftragsverarbeitungsvertrags (AVV) durch Trainer",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/legal/dpaVersion.ts",
+          "src/lib/supabase/dpa.ts"
+        ],
+        "route": "/auftragsverarbeitung",
+        "tests": [
+          "dpa.spec.ts › ein Trainer sieht den Hinweis, bis er angenommen hat; die Seite zeigt Fassung und Knopf",
+          "dpa.spec.ts › mit hinterlegter Annahme steht kein Hinweis mehr; eine alte Fassung fordert eine neue"
+        ],
+        "doku": []
+      },
+      "plan": "coach",
+      "flag": null,
+      "externeFreigabe": "rechtlich",
+      "luecken": [
+        "AVV-Text ohne anwaltliche Prüfung"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "S01",
+      "bereich": "Abgleich und Datenhaltung",
+      "funktion": "Automatischer Abgleich mit dem Konto, abschaltbar mit Folgen-Fenster",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/features/shared/useAutoSync.ts",
+          "src/lib/supabase/sync.ts",
+          "src/features/profile/SyncPanel.tsx"
+        ],
+        "route": "/profil",
+        "tests": [
+          "autoSync.spec.ts › ein Ergebnis geht ohne einen Tipp auf «Abgleichen» in das Konto",
+          "autoSync.spec.ts › «trotzdem ausschalten» hält an und sagt, seit wann"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Nur gegen nachgebildeten Server; Durchlauf gegen Supabase steht als Betriebsprüfung aus (docs/ausbau.md)",
+        "Ältere App-Fassungen (Schema 47) verwerfen neue Felder beim Zurückschreiben (docs/offen.md)"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "S02",
+      "bereich": "Abgleich und Datenhaltung",
+      "funktion": "Konfliktbehandlung und Löschungen über Geräte (Grabsteine, Zeitreihen getrennt)",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/lib/supabase/sync.ts",
+          "src/lib/supabase/series.ts",
+          "src/lib/supabase/deletions.ts"
+        ],
+        "route": "(Hintergrund)",
+        "tests": [
+          "athleteDeletion.spec.ts › ein anderes Gerät hat gelöscht: lokal entfernen",
+          "sync.spec.ts › geholte Athleten werden ergänzt, nicht ersetzt"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Kein Zwei-Geräte-Durchlauf"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "S03",
+      "bereich": "Abgleich und Datenhaltung",
+      "funktion": "Gesundheitsnahe Felder nur mit Einwilligung im Abgleich",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/lib/sensitiveConsent.ts",
+          "src/features/shared/SensitiveConsent.tsx",
+          "src/lib/supabase/sensitiveConsent.ts"
+        ],
+        "route": "/profil, (Registrierung)",
+        "tests": [
+          "sensitiveConsent.spec.ts › einwilligen und widerrufen, beides geht zum Server",
+          "sensitiveConsent.spec.ts › ohne Einwilligung bleiben die gesundheitsnahen Felder auf dem Gerät"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": "rechtlich",
+      "luecken": [
+        "Nur gegen nachgebildeten Server"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "S04",
+      "bereich": "Abgleich und Datenhaltung",
+      "funktion": "Lokaler Bestand mit Schema 48, Migrationen, Quarantäne kaputter Einträge",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/lib/store/schema.ts",
+          "src/lib/store/localStore.ts",
+          "src/lib/store/quarantine.ts"
+        ],
+        "route": "(Hintergrund), /profil",
+        "tests": [
+          "recovery.spec.ts › abgewiesene Einträge landen beim Laden in der Quarantäne, einmal — und die Meldung sagt es",
+          "persistence.spec.ts › die Kette ist lückenlos und endet auf der aktuellen Version"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "S05",
+      "bereich": "Abgleich und Datenhaltung",
+      "funktion": "Zweitschrift in IndexedDB, Wiederherstellung nach Speicherräumung",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/lib/store/backup.ts"
+        ],
+        "route": "(Hintergrund)",
+        "tests": [
+          "backup.spec.ts › nach einer Räumung des Gerätespeichers kommt der Bestand zurück",
+          "r12-ablauf-profil.spec.ts › nach einer Räumung des Gerätespeichers kommt der Bestand aus der Zweitschrift zurück und das Profil sagt es"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": "echtgeraet",
+      "luecken": [],
+      "behebbarImUmfang": false,
+      "r12": "R12.1b: Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "S06",
+      "bereich": "Abgleich und Datenhaltung",
+      "funktion": "Offline-Betrieb als PWA (Vorab-Cache, Übungsbilder CacheFirst)",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "vite.config.ts",
+          "src/lib/pwaUpdate.ts",
+          "public/_headers"
+        ],
+        "route": "(alle)",
+        "tests": [
+          "guest-flow.spec.ts › es werden keine Netzwerkanfragen an Fremdziele gestellt"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": "echtgeraet",
+      "luecken": [
+        "Offline-Durchlauf nur als Mockup-Lauf (mockups/r10-offline.spec.ts), kein Prüffall in tests/",
+        "Installation und Offline-Start am echten Telefon nicht belegt"
+      ],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "S07",
+      "bereich": "Abgleich und Datenhaltung",
+      "funktion": "Hinweis auf neue App-Fassung (Service-Worker-Update)",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/lib/pwaUpdate.ts",
+          "src/main.tsx:21"
+        ],
+        "route": "(global)",
+        "tests": [],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Kein Prüffall"
+      ],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b (Nachtrag): Service-Worker-Update braucht zwei aufeinanderfolgende Baufassungen und einen echten Browser-Update-Zyklus; kein stabiler lokaler Prüffall → bleibt 4"
+    },
+    {
+      "id": "U01",
+      "bereich": "Benachrichtigungen",
+      "funktion": "Web-Push: Fälligkeit, Testtermin, Wettkampf, Training, Montagsbrief (Themen wählbar)",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/features/push/PushPanel.tsx",
+          "src/lib/push.ts",
+          "src/features/push/usePushDueSync.ts",
+          "supabase/functions/push/index.ts"
+        ],
+        "route": "/verlauf/erinnerungen",
+        "tests": [
+          "push.spec.ts › ohne Anmeldung beim Dienst sagt die Einstellung, was fehlt",
+          "pushExtended.spec.ts › ohne Angabe gelten die Vorgabethemen (der Montagsbrief nicht); ein abgeschaltetes Thema bekommt nichts"
+        ],
+        "doku": [
+          "docs/push.md"
+        ]
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": "echtgeraet",
+      "luecken": [
+        "Zustellung (VAPID, Cron) am echten Gerät nicht belegt; iOS nur als installierte Web-App"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "U02",
+      "bereich": "Benachrichtigungen",
+      "funktion": "Admin-Rundnachricht an alle Geräte",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/features/admin/AdminBroadcast.tsx"
+        ],
+        "route": "/admin/analytics",
+        "tests": [
+          "push.spec.ts › der Admin schickt eine Rundnachricht erst nach Bestätigung"
+        ],
+        "doku": []
+      },
+      "plan": "unbekannt",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Admin-Oberfläche nur deutsch (bewusst intern; als Ausnahme von Regel 10 nicht dokumentiert)"
+      ],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "Z01",
+      "bereich": "Stufen und Bezahlung",
+      "funktion": "Preisseite mit Stufen, Vergleich, Trainer-Anfrage",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/profile/PricingScreen.tsx",
+          "src/data/pricing.ts"
+        ],
+        "route": "/preise",
+        "tests": [
+          "pricing.spec.ts › vom Profil führt ein Weg dorthin",
+          "pricing.spec.ts › die Anfrage entsteht im Gerät und wird nicht verschickt"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "Z02",
+      "bereich": "Stufen und Bezahlung",
+      "funktion": "Bezahlschranke je Merkmal",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/features/billing/Gate.tsx",
+          "src/features/billing/BillingProvider.tsx",
+          "src/domain/entitlement.ts"
+        ],
+        "route": "(Routen mit <Gate>)",
+        "tests": [
+          "billing.spec.ts › mit Bezahlweg und ohne Stufe: die Schranke nennt die Stufe und führt zu den Preisen",
+          "fuelGate.spec.ts › ${plan ?? 'ohne Stufe'}: Schranke statt Fuel-Karten"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": "VITE_BILLING",
+      "externeFreigabe": null,
+      "luecken": [
+        "Im Auslieferungsbau aus (VITE_BILLING nicht gesetzt) – heute ist alles frei",
+        "Nicht durchgesetzt, obwohl in pricing.ts einer Stufe zugeordnet: seasonPlan, percentile, card, multiAthlete, cockpit (als Merkmal), targetStandards, reportPdf, groupTest, csvImport, coachProof, unlimitedReports, whiteLabel, multiCoach"
+      ],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "Z03",
+      "bereich": "Stufen und Bezahlung",
+      "funktion": "Stripe-Kasse, Kundenportal, Stufenwechsel, Webhook",
+      "zustand": 3,
+      "belege": {
+        "code": [
+          "supabase/functions/create-checkout",
+          "supabase/functions/billing-portal",
+          "supabase/functions/change-plan",
+          "supabase/functions/stripe-webhook",
+          "src/lib/billing.ts"
+        ],
+        "route": "/preise",
+        "tests": [
+          "billing.spec.ts › die Signatur wird geprüft: richtig, falsch, alt",
+          "upgrade.spec.ts › hoch: sofort anteilig, und nur mit erfolgreicher Zahlung"
+        ],
+        "doku": [
+          "docs/prd.md K-4",
+          "docs/preise.md"
+        ]
+      },
+      "plan": "frei",
+      "flag": "VITE_BILLING",
+      "externeFreigabe": "rechtlich",
+      "luecken": [
+        "Stripe nicht eingerichtet (Preise, Webhook-Ereignisse); nur mit VITE_BILLING=on erreichbar",
+        "Keine Echtzahlung geprüft"
+      ],
+      "behebbarImUmfang": false,
+      "r12": "R12.1a (Koordinator): Zustand unverändert, Abhängigkeiten A1–A8 dokumentiert"
+    },
+    {
+      "id": "Z04",
+      "bereich": "Stufen und Bezahlung",
+      "funktion": "Gründerpreis −30 % für die ersten 100 Trainer",
+      "zustand": 3,
+      "belege": {
+        "code": [
+          "src/data/pricing.ts (FOUNDER_OFFER)",
+          "src/features/profile/PricingScreen.tsx"
+        ],
+        "route": "/preise",
+        "tests": [],
+        "doku": []
+      },
+      "plan": "coach",
+      "flag": "VITE_FOUNDER_OFFER",
+      "externeFreigabe": null,
+      "luecken": [
+        "Stripe-Gutschein fehlt; VITE_FOUNDER_OFFER nicht gesetzt"
+      ],
+      "behebbarImUmfang": false,
+      "r12": "R12.1a (Koordinator): Zustand unverändert, Abhängigkeiten A1–A8 dokumentiert"
+    },
+    {
+      "id": "Z05",
+      "bereich": "Stufen und Bezahlung",
+      "funktion": "Termin-Pass: Zielwerte des konkreten Einstellungstests",
+      "zustand": 0,
+      "belege": {
+        "code": [
+          "src/data/pricing.ts (targetStandards)"
+        ],
+        "route": null,
+        "tests": [],
+        "doku": []
+      },
+      "plan": "termin",
+      "flag": null,
+      "externeFreigabe": "rechtlich",
+      "luecken": [
+        "Merkmal wird verkauft (69 €, Landingpage «Zielwerte deines Einstellungstests»), ist aber nirgends gebaut",
+        "Widerspricht dem Beschluss «Keine Dienst- oder Behördenstandards (Polizei, Militär)» (docs/offen.md, 27.10.)"
+      ],
+      "behebbarImUmfang": false,
+      "r12": "R12.1a (Koordinator): Zustand unverändert, Abhängigkeiten A1–A8 dokumentiert"
+    },
+    {
+      "id": "Z06",
+      "bereich": "Stufen und Bezahlung",
+      "funktion": "Mehrere Athleten in einem Athletenkonto (Plus/Pro/Elite: 3)",
+      "zustand": 2,
+      "belege": {
+        "code": [
+          "src/features/coach/AthleteSwitcher.tsx:23"
+        ],
+        "route": "(Kopfzeile)",
+        "tests": [],
+        "doku": []
+      },
+      "plan": "plus",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Athletenumschalter nur in der Trainerrolle; im Einzelmodus kein Weg zu weiteren Athleten",
+        "Grenze «athletes: 3» der Athletenstufen wird nirgends ausgewertet"
+      ],
+      "behebbarImUmfang": true,
+      "r12": "R12.1a (Koordinator): Zustand unverändert, Abhängigkeiten A1–A8 dokumentiert"
+    },
+    {
+      "id": "Z07",
+      "bereich": "Stufen und Bezahlung",
+      "funktion": "Konversionshinweis «Für diesen Test liegt eine belegte Referenz vor – Plus zeigt dir, wo du stehst»",
+      "zustand": 0,
+      "belege": {
+        "code": [],
+        "route": "/ergebnis/:id",
+        "tests": [],
+        "doku": [
+          "docs/preise.md"
+        ]
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "In docs/preise.md beschrieben, nicht gebaut; setzt durchgesetzte Perzentil-Schranke voraus"
+      ],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "R01",
+      "bereich": "Recht und Datenschutz",
+      "funktion": "Rechtstexte vor dem Tor erreichbar (Impressum, Datenschutz, Nutzungsbedingungen, AVV)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/legal/LegalScreen.tsx",
+          "src/features/legal/texts.ts",
+          "src/App.tsx (LEGAL_ROUTES)"
+        ],
+        "route": "/impressum, /datenschutz, /nutzungsbedingungen, /auftragsverarbeitung",
+        "tests": [
+          "legal.spec.ts › ${titel} steht unter ${pfad}",
+          "legal.spec.ts › die Zustimmung führt dorthin, wo steht, wozu man zustimmt"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": "rechtlich",
+      "luecken": [
+        "Rechtstexte nur DE/EN; ohne anwaltliche Prüfung",
+        "Ausstehende Freigaben: Abschnitte Kamera/Video, Kalender-Abo, Lauf-/Hantel-Kennzahlen, Brustgurt"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "R02",
+      "bereich": "Recht und Datenschutz",
+      "funktion": "Impressum mit Betreiberangaben (§ 5 DDG)",
+      "zustand": 2,
+      "belege": {
+        "code": [
+          "src/data/operator.ts"
+        ],
+        "route": "/impressum",
+        "tests": [
+          "legal.spec.ts › fehlende Pflichtangaben werden benannt, nicht überspielt"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": "rechtlich",
+      "luecken": [
+        "Alle Betreiberfelder leer (OPERATOR in src/data/operator.ts); Impressum meldet fehlende Pflichtangaben"
+      ],
+      "behebbarImUmfang": false,
+      "r12": "R12.1a (Koordinator): Zustand unverändert, Abhängigkeiten A1–A8 dokumentiert"
+    },
+    {
+      "id": "R03",
+      "bereich": "Recht und Datenschutz",
+      "funktion": "Nutzungsstatistik nur mit Einwilligung (eigene Erfassung, ohne IP)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/lib/analytics.ts",
+          "src/features/shared/AnalyticsConsent.tsx",
+          "supabase/functions/track/index.ts"
+        ],
+        "route": "(global), /profil",
+        "tests": [
+          "analytics-client.spec.ts › «Ja» speichert die Einwilligung, die Frage verschwindet, die Zählung beginnt",
+          "analytics-client.spec.ts › auf der Gesundheitsschicht wird nicht gezählt — auch nicht der Aufruf"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "R04",
+      "bereich": "Recht und Datenschutz",
+      "funktion": "Analytics-Dashboard für den Betreiber",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/features/admin/AnalyticsDashboard.tsx",
+          "src/lib/supabase/analyticsAdmin.ts"
+        ],
+        "route": "/admin/analytics",
+        "tests": [
+          "admin-access.spec.ts › der Admin sieht auf jeder Seite den Weg ins Dashboard",
+          "analytics-client.spec.ts › ohne Anmeldung als Admin geht es zurück zur Startseite"
+        ],
+        "doku": []
+      },
+      "plan": "unbekannt",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Daten nur gegen nachgebildeten Server",
+        "Oberfläche nur deutsch"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "R05",
+      "bereich": "Recht und Datenschutz",
+      "funktion": "Fehlererfassung im Client",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "src/lib/errorCapture.ts",
+          "src/main.tsx:22"
+        ],
+        "route": "(global)",
+        "tests": [
+          "analytics-registry.spec.ts › jedes im Code ausgelöste Ereignis steht in der Liste"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Kein Prüffall für die Erfassung selbst"
+      ],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b (Nachtrag): Fehlererfassung sendet an die Funktion «track» (Server) hinter Einwilligung; nur nachgebildet prüfbar → bleibt 4"
+    },
+    {
+      "id": "X01",
+      "bereich": "Plattform und Qualität",
+      "funktion": "Acht Sprachen (de, en, fr, es, nl, da, nb, sv)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/i18n/*.json",
+          "scripts/checkLocale.mjs"
+        ],
+        "route": "(global)",
+        "tests": [
+          "i18n.spec.ts › ${lang}: dieselben Schlüssel, dieselben Platzhalter, keine Leerstelle",
+          "libraryI18n.spec.ts › ${lang}: jeder sichtbare Text übersetzt, Zahlen und Kennungen gleich, keine verwaisten Einträge",
+          "r12-ablauf-rest.spec.ts › Sprache im Profil wechseln: Oberfläche und Dokumentsprache folgen, nach Neuladen erhalten, Messdaten bleiben, zurück auf Deutsch"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": "fachlich",
+      "luecken": [
+        "Stufenpreise bei der Registrierung nur deutsch (src/features/auth/account.ts:58–79)",
+        "Admin-Bereich nur deutsch",
+        "Muttersprachliche Prüfung der Übersetzungen offen"
+      ],
+      "behebbarImUmfang": true,
+      "r12": "R12.1b (Nachtrag): Nutzerablauf über die Oberfläche belegt"
+    },
+    {
+      "id": "X02",
+      "bereich": "Plattform und Qualität",
+      "funktion": "Farbschema hell/dunkel mit Design-Tokens",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/styles/theme.css",
+          "src/lib/theme.tsx"
+        ],
+        "route": "(global)",
+        "tests": [
+          "design-system.spec.ts › angewandte Rollen im Modus ${mode}",
+          "contrast.spec.ts › jede Schriftrolle ist auf jeder Fläche lesbar"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "X03",
+      "bereich": "Plattform und Qualität",
+      "funktion": "Barrierefreiheit (Tastatur, Namen, Kontrast, reduzierte Bewegung)",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/components/ui/*"
+        ],
+        "route": "(global)",
+        "tests": [
+          "a11y.spec.ts › eine Messung lässt sich ohne Maus eintragen und speichern",
+          "a11yStruktur.spec.ts › Aktionsfächer: Fokus wandert hinein und mit Escape zurück"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": "echtgeraet",
+      "luecken": [
+        "Bildschirmleser (TalkBack/VoiceOver) und Systemschriftgrösse nur strukturell, nicht am Gerät geprüft"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "X04",
+      "bereich": "Plattform und Qualität",
+      "funktion": "Telefon, Tablet, Desktop ohne seitliches Überlaufen",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/routes/AppShell.tsx"
+        ],
+        "route": "(global)",
+        "tests": [
+          "horizontal-overflow.spec.ts › ${route} passt in die Bildschirmbreite",
+          "mobile-tablet.spec.ts › Kopfzeile und Inhalt rechnen mit Aussparungen"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": "echtgeraet",
+      "luecken": [
+        "Glas-Effekte auf schwächeren Android-Geräten nicht gemessen"
+      ],
+      "behebbarImUmfang": false
+    },
+    {
+      "id": "X05",
+      "bereich": "Plattform und Qualität",
+      "funktion": "Navigation: Dock mit fünf/sechs Bereichen, «Mehr», Kopfzeile ab 1024 px",
+      "zustand": 5,
+      "belege": {
+        "code": [
+          "src/features/dashboard/BottomNav.tsx",
+          "src/features/dashboard/AppHeader.tsx",
+          "src/features/more/MoreScreen.tsx"
+        ],
+        "route": "(global)",
+        "tests": [
+          "navigation.spec.ts › Leiste überlebt Routenwechsel ohne Neumontage",
+          "design-system.spec.ts › was nicht mehr im Dock steht, bleibt erreichbar: Plus führt zur Diagnose, Mehr zu Plan, Tagebuch, Belastung, Gesundheit, Freigaben"
+        ],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [],
+      "behebbarImUmfang": true
+    },
+    {
+      "id": "X06",
+      "bereich": "Plattform und Qualität",
+      "funktion": "App-Store-Version (Capacitor) mit Brustgurt auf dem iPhone",
+      "zustand": 0,
+      "belege": {
+        "code": [],
+        "route": null,
+        "tests": [],
+        "doku": [
+          "docs/prd.md K-8"
+        ]
+      },
+      "plan": "unbekannt",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Geplant (docs/native-app.md, docs/store-weg.md); Landingpage kündigt sie als «bald verfügbar» an"
+      ],
+      "behebbarImUmfang": false,
+      "r12": "R12.1a (Koordinator): Zustand unverändert, Abhängigkeiten A1–A8 dokumentiert"
+    },
+    {
+      "id": "X07",
+      "bereich": "Plattform und Qualität",
+      "funktion": "Wearable- und Gesundheitsanbindungen (Tabelle health_connections)",
+      "zustand": 0,
+      "belege": {
+        "code": [
+          "supabase/migrations/20260829120600_rls.sql:311"
+        ],
+        "route": null,
+        "tests": [],
+        "doku": [
+          "docs/prd.md §14"
+        ]
+      },
+      "plan": "unbekannt",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Tabelle mit RLS vorbereitet, kein Client-Code"
+      ],
+      "behebbarImUmfang": false,
+      "r12": "R12.1a (Koordinator): Zustand unverändert, Abhängigkeiten A1–A8 dokumentiert"
+    },
+    {
+      "id": "X08",
+      "bereich": "Plattform und Qualität",
+      "funktion": "Landingpage (8 Sprachen, eigener Bau)",
+      "zustand": 4,
+      "belege": {
+        "code": [
+          "landing/index.html",
+          "landing/src/main.ts",
+          "landing/src/i18n/"
+        ],
+        "route": "(eigene Seite)",
+        "tests": [],
+        "doku": []
+      },
+      "plan": "frei",
+      "flag": null,
+      "externeFreigabe": null,
+      "luecken": [
+        "Kein Prüffall in tests/",
+        "Mehrere Aussagen decken sich nicht mit der App (siehe Liste «beworben, aber nicht vollständig verfügbar»)"
+      ],
+      "behebbarImUmfang": true
+    }
+  ],
+  "nachgefuehrt": "R12.1b: 20 Einträge 4 → 5 durch Nutzerablauf-Prüffälle; K03 2 → 4 und N06 0 → 2 von R12.1a übernommen | Nachtrag: E14, N03, N05, C18, X01 4 → 5 | R12.12: M25 0 → 4 (nur Vorschau, Stufe 3) | R12.10/R12.11: A01, A02 Belege ergänzt, Zustand unverändert 4"
+}

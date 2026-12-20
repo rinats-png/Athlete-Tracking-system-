@@ -145,6 +145,16 @@ async function errorCode(error: unknown): Promise<string> {
   }
 }
 
+/**
+ * Kam die Anfrage gar nicht beim Server an? `functions.invoke` WIRFT bei einem
+ * Netzfehler nicht, sondern gibt einen `FunctionsFetchError` zurück — ohne
+ * Status. Bis R12 landete das bei «Die Kasse konnte nicht geöffnet werden»,
+ * und die vorhandene Auskunft «Keine Verbindung» erschien nie (R12.1a, Z03).
+ */
+function isFetchFailure(error: unknown): boolean {
+  return (error as { name?: string } | null)?.name === 'FunctionsFetchError'
+}
+
 /** Eine Kasse anlegen und ihre Adresse holen. Das Weiterleiten macht der Bildschirm. */
 export async function startCheckout(
   plan: AthletePlanId | CoachTierId,
@@ -159,6 +169,7 @@ export async function startCheckout(
   try {
     const { data, error } = await supabase.functions.invoke('create-checkout', { method: 'POST', body: { plan, interval } })
     if (error) {
+      if (isFetchFailure(error)) return { ok: false, reason: 'offline' }
       const status = (error as { context?: { status?: number } }).context?.status
       if (status === 409) {
         const code = await errorCode(error)
@@ -183,6 +194,7 @@ export async function openBillingPortal(): Promise<CheckoutOutcome> {
   try {
     const { data, error } = await supabase.functions.invoke('billing-portal', { method: 'POST' })
     if (error) {
+      if (isFetchFailure(error)) return { ok: false, reason: 'offline' }
       const status = (error as { context?: { status?: number } }).context?.status
       return { ok: false, reason: status === 401 ? 'not_signed_in' : status === 404 ? 'unavailable' : 'failed' }
     }

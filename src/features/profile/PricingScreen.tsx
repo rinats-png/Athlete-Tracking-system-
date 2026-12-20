@@ -21,6 +21,7 @@ import {
   yearlyCostOfMonthlyCoach,
   ENQUIRY_EMAIL,
   FOUNDER_OFFER,
+  founderOfferVisible,
   type AthletePlan,
   type CoachTier,
   type InstitutionTrack,
@@ -54,6 +55,7 @@ export function PricingScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { athletes, role } = useAppData()
+  const billing = useBilling()
   const eur = (value: number, digits = 2) => formatNumber(value, locale, digits)
   /** Ganze Beträge ohne Nachkommastellen: 29 € liest sich besser als 29,00 €. */
   const money = (value: number) => eur(value, Number.isInteger(value) ? 0 : 2)
@@ -124,7 +126,7 @@ export function PricingScreen() {
       <p className="mb-3 max-w-[62ch] text-[13px] leading-relaxed text-ink-secondary">
         {t('pricing.coachIntro')} {t('pricing.coachCounting')} {t('pricing.coachUpgrade')}
       </p>
-      {import.meta.env?.VITE_FOUNDER_OFFER === 'on' && (
+      {founderOfferVisible(import.meta.env?.VITE_FOUNDER_OFFER, billing.enabled) && (
         <p className="mb-3 rounded-[var(--radius-sm)] border border-accent/40 px-3 py-2 text-[13px] leading-relaxed" data-testid="founder-offer">
           {t('pricing.founder', { percent: FOUNDER_OFFER.percentOff, count: FOUNDER_OFFER.firstCoaches })}
         </p>

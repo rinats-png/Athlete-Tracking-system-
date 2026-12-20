@@ -93,6 +93,20 @@ test.describe('Konto löschen über die Oberfläche (K05)', () => {
     expect(await storedName(page)).toBe('Bleibtprobe')
     expect(await page.evaluate(() => localStorage.getItem('kydon.account.v1'))).not.toBeNull()
   })
+
+  test('ohne Verbindung sagt die Meldung «Keine Verbindung», und nichts wird entfernt (R12.1a, K05)', async ({ page }) => {
+    await openGuest(page)
+    await nameAthlete(page, 'Netzprobe')
+    // Ein abgebrochener Abruf: `functions.invoke` wirft dann nicht, sondern
+    // liefert einen FunctionsFetchError zurück.
+    await page.route('**/functions/v1/delete-account', (route) => route.abort('internetdisconnected'))
+    await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('delete-account').click()
+    await page.getByTestId('delete-account-confirm').click()
+    await expect(page.getByRole('alertdialog').getByRole('alert')).toContainText('Keine Verbindung')
+    expect(await storedName(page)).toBe('Netzprobe')
+    expect(await page.evaluate(() => localStorage.getItem('kydon.account.v1'))).not.toBeNull()
+  })
 })
 
 test.describe('Export und Import im Profil (V11)', () => {

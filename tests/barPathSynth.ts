@@ -33,6 +33,27 @@ export interface SynthParams {
   blur?: boolean
   distractor?: boolean
   seed?: number
+  /**
+   * Bewegung perspektivisch verkürzen wie die Scheibe (R12.11): Steht die
+   * Hantelachse um `tiltDeg` schräg, erscheint die Bewegung in der
+   * Scheibenebene in Richtung der kleinen Halbachse um cos(tiltDeg) kürzer.
+   * Aus (Standard) wie `synthetik.py`: dort ist nur die Scheibe gedreht.
+   */
+  foreshorten?: boolean
+  /** Um welche Achse die Hantel gedreht ist: senkrecht (Kamera seitlich versetzt) oder waagrecht (Kamera zu hoch/tief). */
+  tiltAxis?: 'vertical' | 'horizontal'
+  /** Pause am unteren Umkehrpunkt in s (Standard 0: sofortige Umkehr). */
+  bottomPause?: number
+  /**
+   * Geschwindigkeitsminimum in der Konzentrik: Einbruch des Tempos um
+   * `depth` (Anteil) bei `at` (Anteil der Phasendauer), Breite `width`
+   * (Anteil der Phasendauer). Weg und Dauer bleiben gleich.
+   */
+  stickingDip?: { at: number; depth: number; width: number } | null
+  /** Zeitabschnitte (s), in denen eine Fläche die Scheibe ganz verdeckt (Arm, Person, Gegenstand). */
+  occlusions?: { from: number; to: number }[]
+  /** Ein Kopf als dunkler Kreis über der Scheibe, der sich mit der Hantel bewegt (Kniebeuge). */
+  head?: boolean
 }
 
 export interface SynthRep {
@@ -42,6 +63,12 @@ export interface SynthRep {
   peakVelocity: number
   travel: number
   lateralSpan: number
+  /** Beginn und Ende der Exzentrik (s), Dauer der Pause unten (s). */
+  startEcc: number
+  endEcc: number
+  bottomPause: number
+  /** Geschwindigkeitsminimum (nur mit `stickingDip`): Zeit, Anteil des Weges, Einbruch gegen den ersten Höchstwert. */
+  dip: { t: number; relPos: number; dropPct: number } | null
 }
 
 export interface SynthVideo {
@@ -79,6 +106,28 @@ function rng(seed: number) {
   return { next, normal }
 }
 
+/**
+ * Konzentrisches Profil 0..1 (Anteil des Weges) über s ∈ [0, 1]. Ohne
+ * Einbruch der Kosinus wie `hantel_bahn`; mit Einbruch das Integral von
+ * sin(πs)·(1 − depth·exp(−((s − at)/width)²)), auf den Weg normiert.
+ */
+function concentricProfile(dip: SynthParams['stickingDip']) {
+  if (!dip) return { pos: (s: number) => (1 - Math.cos(Math.PI * s)) / 2, vel: (s: number) => (Math.PI / 2) * Math.sin(Math.PI * s) }
+  const N = 4000
+  const raw = (s: number) => Math.sin(Math.PI * s) * (1 - dip.depth * Math.exp(-(((s - dip.at) / dip.width) ** 2)))
+  const cum = new Float64Array(N + 1)
+  for (let i = 1; i <= N; i++) cum[i] = cum[i - 1] + (raw((i - 0.5) / N) * 1) / N
+  const total = cum[N]
+  return {
+    pos: (s: number) => {
+      const x = Math.min(N, Math.max(0, s * N))
+      const i = Math.floor(x)
+      return i >= N ? 1 : (cum[i] + (cum[i + 1] - cum[i]) * (x - i)) / total
+    },
+    vel: (s: number) => raw(s) / total,
+  }
+}
+
 /** Bahn der Scheibenmitte (m, oben positiv) und Wahrheit je Wiederholung (wie `hantel_bahn`). */
 export function barTrajectory(p: Required<SynthParams>, t: number[]) {
   const x = t.map(() => 0)
@@ -88,28 +137,50 @@ export function barTrajectory(p: Required<SynthParams>, t: number[]) {
   const top = 1.4
   const kd = [...p.concentric]
   while (kd.length < p.reps) kd.push(kd[kd.length - 1])
+  const prof = concentricProfile(p.stickingDip)
   for (let k = 0; k < p.reps; k++) {
     const ta = t0
     const tb = ta + p.eccentric
-    const tc = tb + kd[k]
+    const tp = tb + p.bottomPause
+    const tc = tp + kd[k]
     t.forEach((tt, i) => {
       if (tt >= ta && tt < tb) {
         const s = (tt - ta) / p.eccentric
         y[i] = (-p.travel * (1 - Math.cos(Math.PI * s))) / 2
         x[i] = p.lateralAmp * Math.sin(Math.PI * s)
-      } else if (tt >= tb && tt < tc) {
-        const s = (tt - tb) / kd[k]
-        y[i] = (-p.travel * (1 + Math.cos(Math.PI * s))) / 2
+      } else if (tt >= tb && tt < tp) {
+        y[i] = -p.travel
+        x[i] = 0
+      } else if (tt >= tp && tt < tc) {
+        const s = (tt - tp) / kd[k]
+        y[i] = -p.travel * (1 - prof.pos(s))
         x[i] = -p.lateralAmp * 0.6 * Math.sin(Math.PI * s)
       }
     })
+    let dip: SynthRep['dip'] = null
+    if (p.stickingDip) {
+      // Wahres Minimum: erster Höchstwert, danach das erste Minimum der Geschwindigkeit.
+      const M = 2000
+      const v = Array.from({ length: M + 1 }, (_, i) => prof.vel(i / M))
+      let i1 = 1
+      while (i1 < M && !(v[i1] >= v[i1 - 1] && v[i1] > v[i1 + 1])) i1++
+      let i2 = i1 + 1
+      while (i2 < M && !(v[i2] <= v[i2 - 1] && v[i2] < v[i2 + 1])) i2++
+      if (i2 < M) dip = { t: tp + (i2 / M) * kd[k], relPos: prof.pos(i2 / M), dropPct: 100 * (1 - v[i2] / v[i1]) }
+    }
+    let peakVel = 0
+    for (let i = 0; i <= 400; i++) peakVel = Math.max(peakVel, prof.vel(i / 400))
     reps.push({
-      startConc: tb,
+      startConc: tp,
       endConc: tc,
       meanVelocity: p.travel / kd[k],
-      peakVelocity: (p.travel * Math.PI) / (2 * kd[k]),
+      peakVelocity: (p.travel * peakVel) / kd[k],
       travel: p.travel,
       lateralSpan: p.lateralAmp ? p.lateralAmp * 1.6 : 0,
+      startEcc: ta,
+      endEcc: tb,
+      bottomPause: p.bottomPause,
+      dip,
     })
     t0 = tc + p.pause
   }
@@ -136,6 +207,12 @@ export function synthBarVideo(params: SynthParams = {}): SynthVideo {
     blur: true,
     distractor: true,
     seed: 0,
+    foreshorten: false,
+    tiltAxis: 'vertical',
+    bottomPause: 0,
+    stickingDip: null,
+    occlusions: [],
+    head: false,
     ...params,
   }
   const R = rng(p.seed)
@@ -147,10 +224,17 @@ export function synthBarVideo(params: SynthParams = {}): SynthVideo {
   const H = p.height
   const s = p.pxPerM
   const k = s / 300 // Größen wie in synthetik.py (dort 300 px/m)
-  const cx = traj.x.map((v) => W * 0.5 + s * v)
-  const cy = traj.y.map((v) => H * 0.95 - s * v)
-  const r = 0.5 * p.plate * s
   const ab = Math.cos((p.tiltDeg * Math.PI) / 180)
+  // Perspektivische Verkürzung der Bewegung (nur mit `foreshorten`), bezogen auf die Lage oben.
+  const fx = p.foreshorten && p.tiltAxis === 'vertical' ? ab : 1
+  const fy = p.foreshorten && p.tiltAxis === 'horizontal' ? ab : 1
+  const yTop = Math.max(...traj.y)
+  const cx = traj.x.map((v) => W * 0.5 + s * v * fx)
+  const cy = traj.y.map((v) => H * 0.95 - s * (yTop - (yTop - v) * fy))
+  const r = 0.5 * p.plate * s
+  // Halbachsen der Scheibe: waagrecht und senkrecht.
+  const ra = p.tiltAxis === 'horizontal' ? 1 : ab
+  const rb = p.tiltAxis === 'horizontal' ? ab : 1
 
   // Hintergrund: senkrechter Verlauf, Boden, Störkreis.
   const bg = new Float32Array(W * H)
@@ -171,9 +255,13 @@ export function synthBarVideo(params: SynthParams = {}): SynthVideo {
     // Person als grobe Fläche hinter der Scheibe, Stange nach links.
     fillRect(img, W, H, px - 60 * k, py - 40 * k, px + 60 * k, H * 0.97, 87)
     fillRect(img, W, H, px - 400 * k, py - 3 * k, px + 10 * k, py + 3 * k, 180)
-    fillEllipse(img, W, H, px, py, r * ab, r, 30)
-    strokeEllipse(img, W, H, px, py, r * 0.92 * ab, r * 0.92, Math.max(1, 3 * k), 55)
-    fillEllipse(img, W, H, px, py, r * 0.12 * ab, r * 0.12, 190)
+    // Kopf: 0,2 m Durchmesser, 0,4 m über der Hantel, dunkel (Haare) — ein sauberer Kreis, der sich mitbewegt.
+    if (p.head) fillEllipse(img, W, H, px, py - 0.4 * s, 0.1 * s, 0.1 * s, 45)
+    fillEllipse(img, W, H, px, py, r * ra, r * rb, 30)
+    strokeEllipse(img, W, H, px, py, r * 0.92 * ra, r * 0.92 * rb, Math.max(1, 3 * k), 55)
+    fillEllipse(img, W, H, px, py, r * 0.12 * ra, r * 0.12 * rb, 190)
+    // Verdeckung: eine Fläche in Grautönen der Person über der ganzen Scheibe.
+    if (p.occlusions.some((o) => t[i] >= o.from && t[i] < o.to)) fillRect(img, W, H, px - 1.6 * r, py - 1.6 * r, px + 1.6 * r, py + 1.6 * r, 95)
     let out: Float32Array = img
     if (p.blur && i > 0 && i < n - 1) {
       const v = (Math.abs(cy[i + 1] - cy[i - 1]) / 2) * 0.5 // halbe Belichtung
@@ -230,17 +318,27 @@ function strokeEllipse(img: Float32Array, W: number, H: number, cx: number, cy: 
     }
 }
 
+/**
+ * Senkrechte Bewegungsunschärfe über `k` Pixel, MITTIG um die Lage zum
+ * Bildzeitpunkt (die Belichtung liegt um ihn herum). Gerade `k` als
+ * Trapez (halbes Gewicht an beiden Enden, Länge k + 1): ein gerader Kasten
+ * verschöbe das Bild um ½ px, und jeder Wechsel der Kastenlänge erschiene
+ * als Ruck der Geschwindigkeit (gefunden in der Messreihe R12.11: falsche
+ * Geschwindigkeitsminima bei 30 B/s genau dort, wo k von 1 auf 2 sprang).
+ */
 function verticalBox(img: Float32Array, W: number, H: number, k: number): Float32Array {
   const out = new Float32Array(W * H)
-  const lo = -Math.floor(k / 2)
+  const half = Math.floor(k / 2)
+  const w = Array.from({ length: 2 * half + 1 }, (_, j) => (k % 2 === 0 && (j === 0 || j === 2 * half) ? 0.5 : 1))
+  const sum = w.reduce((a, b) => a + b, 0)
   for (let y = 0; y < H; y++)
     for (let x = 0; x < W; x++) {
       let s = 0
-      for (let j = 0; j < k; j++) {
-        const yy = Math.min(H - 1, Math.max(0, y + lo + j))
-        s += img[yy * W + x]
+      for (let j = 0; j < w.length; j++) {
+        const yy = Math.min(H - 1, Math.max(0, y - half + j))
+        s += w[j] * img[yy * W + x]
       }
-      out[y * W + x] = s / k
+      out[y * W + x] = s / sum
     }
   return out
 }

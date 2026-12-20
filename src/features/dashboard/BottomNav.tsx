@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { useLocation } from 'react-router-dom'
 import { BarChart3, CalendarRange, ClipboardList, Ellipsis, Flame, House, User, Users, UsersRound, Utensils } from 'lucide-react'
 import { navPick, primeNavSound } from '@/lib/navSound'
 import { ActionOrb } from '@/components/signature/ActionOrb'
@@ -184,8 +185,15 @@ export function BottomNav({
 }) {
   const { t } = useTranslation()
   const visualInset = useVisualViewportInset()
+  const { pathname } = useLocation()
   const choose = (key: NavKey) => {
-    if (key === active) return
+    // Aktiver Reiter: zurück zur Startseite des Bereichs (wie die Kopfzeile),
+    // dort angekommen nach oben. Kein Ton, kein Vibrieren: der Bereich wechselt nicht.
+    if (key === active) {
+      if (pathname !== pathForNavKey(key)) onNavigate?.(key)
+      else window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+      return
+    }
     primeNavSound()
     navPick()
     if (typeof navigator.vibrate === 'function') navigator.vibrate(8)

@@ -200,3 +200,62 @@ Nicht alphabetisch, sondern nach Nutzen:
 Ein Eintrag, dessen deutscher Name nicht eindeutig zu bilden ist («Beef,
 chuck, arm pot roast, separable lean only»), gehört **nicht** in den Kern:
 Ein Name, den niemand sucht, ist kein Eintrag, sondern Ballast.
+
+---
+
+## 8. Nachtrag R12 (20.12.2026): Netz da, Lizenzen neu geprüft
+
+**USDA FoodData Central.** `fdc.nal.usda.gov` ist aus der Entwicklungsumgebung
+erreichbar. Lizenz an der Quelle geprüft: «USDA FoodData Central data are in
+the public domain … published under CC0 1.0 Universal», Namensnennung
+erbeten (https://fdc.nal.usda.gov/api-guide, Abschnitt «Licensing»). Die
+Einschätzung in §3 gilt.
+
+- Der Foundation-Download vom **29.10.2026** enthält weder `food.csv` noch
+  `food_nutrient.csv`. Benutzt wurde die vollständige Ausgabe vom
+  **30.04.2026**, dazu SR Legacy (04/2018).
+- `food.csv` von Foundation Foods enthält 469 Lebensmittel und rund 87.500
+  **Proben- und Einkaufszeilen** (`sample_food`, `sub_sample_food`,
+  `market_acquisition`, `agricultural_acquisition`). Das Werkzeug schlug sie
+  bisher mit vor; eine bestätigte Probe hätte einem Eintrag die Teilanalyse
+  eines einzelnen Einkaufs gegeben. Jetzt: nur `foundation_food` und
+  `sr_legacy_food` werden vorgeschlagen, `--build` lehnt alles andere ab
+  (`FOOD_TYPES`, Prüffall in `tests/foodCore.spec.ts`).
+- `--data` nimmt mehrere Verzeichnisse (Komma); die Nährstoffkennungen müssen
+  in allen gleich zugeordnet sein, sonst Abbruch.
+- **Vorschläge erzeugt:** `scripts/foodCore.proposals.json` — für alle 56
+  Suchbegriffe je bis zu fünf Kandidaten mit Nährwertvorschau je 100 g
+  (`per100`, `microComplete`). `per100: null` heißt: Makros unvollständig
+  (häufig bei Fleisch in Foundation Foods, ohne Ballaststoffanalyse), nicht
+  baubar.
+- **Nicht getan:** `scripts/foodCore.curation.json` ist weiter leer. Die
+  Zuordnung bestätigt ein Mensch (§4 Regel 3); eine vom Werkzeug oder von
+  einem Agenten gefüllte Liste wäre eine fingierte Bestätigung.
+
+Aufruf mit beiden Beständen:
+
+```bash
+node scripts/buildFoodCore.mjs --propose \
+  --data /tmp/fdc/FoodData_Central_foundation_food_csv_2026-04-30,/tmp/fdc/FoodData_Central_sr_legacy_food_csv_2018-04
+```
+
+**BLS — die Lage in §2 ist überholt.** Seit Dezember 2025 gibt das MRI den
+**BLS 4.0** (7.140 Lebensmittel, 138 Nährstoffe, Herkunft je Datenpunkt)
+«kostenfrei und ohne Lizenzbarrieren» heraus, ausdrücklich auch für «App- und
+Softwareentwicklung» (https://www.blsdb.de/faq, Frage 17). Der DOI-Eintrag
+`10.25826/Data20251217-134202-0` (DataCite, Feld `rightsList`) nennt
+**CC BY 4.0**: Weitergabe im Installationspaket und im offenen Quelltext ist
+erlaubt, Namensnennung und Kennzeichnung von Änderungen sind Pflicht.
+Damit entfallen die Gründe aus §2 («kostenpflichtig, nicht weitergabefähig»).
+
+Was das NICHT entscheidet:
+
+- Ob der Kern aus dem BLS statt aus USDA wachsen soll (fachlich die bessere
+  Quelle für deutsche Marktprodukte, §2). Das ist eine Produktentscheidung
+  und eine neue Kuratierung.
+- Der Download liegt auf OpenAgrar hinter einer Rechenprüfung gegen
+  Automaten; aus dieser Umgebung nicht abrufbar. Das Dateiformat (eine Zeile
+  je Lebensmittel, je Nährstoff drei Spalten: Wert, Herkunft, Referenz) braucht
+  einen eigenen Umrechnungsweg; `buildFoodCore.mjs` liest nur FDC-CSV.
+- Das Register `src/data/foodSources.ts` nennt die neue Lizenz; im Bestand
+  steht weiter kein BLS-Wert.

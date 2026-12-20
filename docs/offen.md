@@ -42,16 +42,25 @@ Stand und Belege: `docs/redesign.md` (Aufgaben R0–R10, Abschnitte «Abnahme»,
 | Fachliche Abnahme aller 128 Freisteller durch einen Trainer: Abnahmeseite `design/redesign/r11/abnahme/index.html` (Urteil je Motiv, JSON-Export), Befunde `docs/r11/bildabnahme.md` | bisher nur KI-Sichtprüfung (A 92 · B 36), keine Expertenfreigabe |
 | Übungskatalog (R11.2): Goblet-Squat-Dublette `EX_STR_ACC_021` / `EX_KB_082` zusammenführen (Alias) oder eine ausblenden? Fachliche Abnahme der offenen Punkte in `docs/r11/uebungskatalog-pruefung.md` §6 | `EX_STR_ACC_033` ist entschieden (Inhalt = Beinbeuger stehend am Kabel, Kennung bleibt); 54 Korrekturen sind Entwurf ohne Trainerfreigabe |
 | Merge in den Hauptzweig und Deployment | nur mit gesonderter Freigabe |
-| R11-Betreiberentscheidungen A1–A18 (Impressum, Stripe, bezahlte Merkmale ohne Schranke, IndexedDB als Hauptspeicher, Speicher-Vorwarnung, Satz-Fokus beim Start, Ausrollen der Server-Patches, Querformat im Training) | Liste mit Folgen: `docs/r11/offene-entscheidungen.md` |
+| R11-Betreiberentscheidungen A1–A18 (Impressum, Stripe, bezahlte Merkmale ohne Schranke, IndexedDB als Hauptspeicher, Speicher-Vorwarnung, Satz-Fokus beim Start, Ausrollen der Server-Patches, Querformat im Training) | für R12 zurückgestellt; Liste mit Folgen: `docs/r11/offene-entscheidungen.md` |
 
 | Wartet auf mich | Stand |
 |---|---|
 | Bildschirmleser-Durchgang (TalkBack/VoiceOver) und Systemschriftgröße am Telefon | braucht ein echtes Gerät; strukturell geprüft (`docs/redesign.md`, R7) |
 | Glas auf schwächeren Android-Geräten messen | braucht ein echtes Gerät; Simulation (CPU × 4) ohne Befund |
 | Kamera und Sensoren visuell | blockiert ohne echtes Gerät; funktional über `cameraCounter` geprüft |
-| R11.13: volle Suite auf Telefon/Tablet/Desktop, `docs/r11/abschlussbericht.md` §9 | Prüfung und Korrekturen fertig, Volllauf läuft |
-| Querformat-Telefon: 5 Trainingsprüffälle klicken Knöpfe, die das Vollbild unter 540 px Höhe bewusst ausblendet (u. a. «+15 s» Pause) | Entscheidung A18; ohne Freigabe nicht geändert (seit 9b8747c so) |
-| UX-Abtastung: 82 Restmeldungen kleiner Eingabefelder, vermutlich zu frühe Messung | Werkzeug prüfen, `docs/r11/ux-ui.md` §3 |
+| R12: technische Fertigstellung, Bewegungsanalyse, Leistungsdiagnostik (Stand je Paket: `docs/r12/status.md`) | in Arbeit, Welle 1 mit 11 Agenten |
+| Querformat-Telefon: Abläufe prüfen dort den Blickmodus und bedienen hochkant (R12.0); fehlende Bedienmöglichkeiten quer | Entscheidung A18 (zurückgestellt) |
+| R12.13 Freigaben neuer Pakete/Modelle (F1 tasks-vision 1.5.0, F2 `heavy` nur Dateianalyse, F3 mp4box + WebCodecs, F4 onnxruntime-web + RTMPose) | Rückfrage beim Betreiber (keine neuen Bibliotheken ohne Rückfrage); Begründung und Messplan `docs/r12/technologievergleich.md` §9–§10 |
+| R12.13 K2: Nutzungsrechte RTMPose-/YOLOX-Gewichte, betrifft auch den Python-Prüfstand aus R11 | Betreiber, ggf. Rechtsberatung |
+| R12.15 Abnahmemappe: 139 Prüfbögen, zuerst die 31 P1 (u. a. MR_TS25 widerspricht Harrison 2019; Messfehler der Seed-Tests M1, derzeit ausgeblendet; zwei A:C-Definitionen im Tagebuch und bei Läufen) | fachliche Abnahme durch einen Menschen; `docs/r12/abnahmemappe/README.md` |
+| R12.15 Volltextprüfung: 23 Regelquellen mit Markierung «Volltext geprüft» und 68 Referenzwerte (R11 V9) | Volltextzugang nötig |
+| R12.14 Datensätze D1–D5 (Übernahme UI-PRMD/AddBiomechanics/Fukuchi bestätigen, Lizenz- und Zugangsfragen an Autoren, OpenCap/BioCV) | Betreiber; Liste `docs/r12/referenzdatensaetze.md` |
+| R12.2 Bewegungsmodelle: Pflichtmerkmale Hampelmann-Beine, Flugphase beim Strecksprung, Abfangen nach Flug bei der Kniebeuge nicht zählen; eingeschränkte Regeln im Kamerastart kennzeichnen | Produktentscheidung; ändert Bestandsprüffälle (`docs/r12/bewegungsmodelle.md`) |
+| R12.2/R12.12 echte Aufnahmen: alle Kamera- und Sprungmodelle nur synthetisch geprüft (Stufe 3) | Aufnahmen auf dem Pixel 10 Pro XL über den Prüfmodus (R12.17); für Sprünge zusätzlich Kraftplatte oder Sprungmatte |
+| R12.12 Sprung: Flugzeit ab 3 px Rauschen systematisch verschoben (`kinkFit`) | technisch offen, in R12 weiter |
+| R12.10 Lauf: echte Videos (Stufe 4), Referenzdaten BioCV/Fukuchi (Stufe 5), Mindestzahl Doppelschritte für Winkel (3 statt der empfohlenen 7, Dingenen 2018), Rechenzeit des Bandes auf dem Telefon | Aufnahmen über den Prüfmodus; Datensätze nach D1–D5; fachliche Entscheidung |
+| R12.11 Hantel: echte Aufnahmen (Stufe 4), Vergleich mit Linearwegaufnehmer (Stufe 5), danach fachliche Prüfung mit Name und Datum; IWF-Scheibendurchmesser nur aus Auszug belegt | Gerät, Personen, fachliche Prüfung |
 
 ## Wartet auf dich
 
@@ -91,7 +100,7 @@ Stand und Belege: `docs/redesign.md` (Aufgaben R0–R10, Abschnitte «Abnahme»,
 | Was | Wer |
 |---|---|
 | Fachliche Prüfung der 2-für-2-Regel und der 37 Methodenregeln | Fachexperte |
-| USDA-/BLS-Daten | Netzfreigabe für `fdc.nal.usda.gov` und Lizenzfrage BLS |
+| USDA-/BLS-Daten | Netz und Lizenzen geklärt (R12.1a, `docs/lebensmitteldaten.md` §8): Vorschläge liegen in `scripts/foodCore.proposals.json`; ein Mensch bestätigt die Zuordnungen in `scripts/foodCore.curation.json`. BLS 4.0 ist seit 12/2025 CC BY 4.0 — ob der Kern aus dem BLS wachsen soll, ist eine Produktentscheidung |
 | Offene Bereiche 1, 3, 5, 6, 15, 16 (Fachprüfung, Messfehler, Redaktion, Seed-Inhalt) | Fachexperte bzw. Autor des Seeds; Einordnung siehe Antwort vom 27.10. |
 
 ## Agent C, 28.10.: Kerntests 800/1500 m und Quellenprüfung online

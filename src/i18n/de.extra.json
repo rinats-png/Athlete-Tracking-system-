@@ -2284,7 +2284,7 @@
   "gait": {
     "eyebrow": "Training",
     "title": "Laufanalyse",
-    "intro": "Schrittfrequenz, Bodenkontakt und Fußaufsatz aus einem Video von der Seite – ausgewertet auf diesem Gerät.",
+    "intro": "Schrittfrequenz, Bodenkontakt, Fußaufsatz und Bewegung über den Schrittzyklus aus einem Video – ausgewertet auf diesem Gerät.",
     "privacy": "Das Video bleibt auf dem Gerät und wird nirgends hochgeladen. Speichern kannst du nur die Kennzahlen (Knopf unten), nie das Video oder Bilder.",
     "again": "Neues Video",
     "cancel": "Abbrechen",
@@ -2303,11 +2303,13 @@
       "distance": "Höchstens etwa 4 m von der Kamera entfernt laufen",
       "length": "Mindestens {{seconds}} s gleichmäßig laufen; ausgewertet werden höchstens {{max}} s",
       "fps": "Wenn möglich Zeitlupe mit 120 oder 240 Bildern/s",
-      "fpsWhy": "Kontaktzeit und Fußaufsatz gibt es erst ab {{fps}} Bildern/s; darunter nur die Schrittfrequenz."
+      "fpsWhy": "Kontaktzeit und Fußaufsatz gibt es erst ab {{fps}} Bildern/s; darunter nur die Schrittfrequenz.",
+      "front": "Von vorn oder hinten (am besten Laufband): nur Schrittfrequenz, Schrittzeiten beider Seiten und Becken"
     },
     "speed": {
       "label": "Geschwindigkeit (optional)",
-      "why": "Vom Laufband oder der Uhr (GPS). Nur damit lässt sich die Schrittlänge rechnen; ohne Angabe bleibt sie weg."
+      "why": "Vom Laufband oder der Uhr (GPS). Nur damit lässt sich die Schrittlänge rechnen; ohne Angabe bleibt sie weg.",
+      "labelTreadmill": "Bandgeschwindigkeit (optional)"
     },
     "progress": {
       "model": "Erkennung wird geladen …",
@@ -2322,7 +2324,9 @@
       "too_few_frames": "Zu wenige Bilder mit erkannter Person.",
       "no_motion": "Keine Laufbewegung erkannt.",
       "too_few_contacts": "Zu wenige Bodenkontakte erkannt.",
-      "hint": "Seitlich, auf Hüfthöhe, ganzer Körper im Bild und mindestens 5 s Lauf helfen am meisten."
+      "hint": "Seitlich, auf Hüfthöhe, ganzer Körper im Bild und mindestens 5 s Lauf helfen am meisten.",
+      "slow_motion": "Die Bewegung ist für Laufen zu langsam – vermutlich eine Zeitlupe.",
+      "slowHint": "Gib die Aufnahmerate der Zeitlupe an (oft 120 oder 240 Bilder/s), dann wird neu ausgewertet."
     },
     "result": {
       "title": "Ergebnis"
@@ -2355,7 +2359,12 @@
       "seek_timing": "Nicht gezeigt: Dieser Browser liefert keine Bildzeitpunkte.",
       "oblique": "Nicht gezeigt: Die Kamera stand schräg zur Laufrichtung, der Winkel fiele zu klein aus.",
       "too_few_contacts": "Nicht gezeigt: zu wenige sicher erkannte Kontakte.",
-      "no_speed": "Nur mit Geschwindigkeit (Laufband oder GPS) – oben eintragen."
+      "no_speed": "Nur mit Geschwindigkeit (Laufband oder GPS) – oben eintragen.",
+      "missing_frames": "Nicht gezeigt: zu viele fehlende Bilder – wirksam {{fps}} Bilder/s, gebraucht {{min}}.",
+      "view": "Aus dieser Perspektive nicht bestimmbar.",
+      "too_few_cycles": "Nicht gezeigt: zu wenige vollständige Doppelschritte.",
+      "no_band": "Nicht gezeigt: ohne Fehlerband kein Wert.",
+      "needs_contact": "Nicht gezeigt: braucht die Kontaktzeit."
     },
     "how": {
       "open": "Wie gemessen",
@@ -2363,7 +2372,10 @@
       "chain": "Die Erkennung findet je Bild 33 Körperpunkte. Aus der Ferse relativ zum Becken kommen die Aufsätze (Zeni 2008), aus beiden Beinen die Schrittfrequenz. Bodenkontakt und Abdruck kommen aus der Höhe von Ferse und Fußspitze über dem Boden, zwischen zwei Bildern genau; der Fußaufsatzwinkel ist die Fußlinie beim Aufsatz gegen dieselbe Linie im flachen Stand (Altman & Davis 2012).",
       "band": "Das Fehlerband kommt aus einer künstlichen Prüfung: Dieselbe Rechnung läuft an einem künstlichen Läufer mit der Bildrate und dem Rauschen dieses Videos, dessen wahre Werte bekannt sind. Gezeigt wird die Abweichung, unter der 95 % liegen.",
       "limits": "Das ist eine Untergrenze: Der Fehler der Erkennung gegenüber einem Markersystem kommt hinzu, und die Kette ist noch nicht an echten Videos mit Referenzmessung geprüft. Nur die Seitenebene ist messbar, nur das kameranahe Bein wird gewertet. Kein Wert hier ist eine Bewertung; die Klasse beschreibt den Aufsatz, sie sagt nicht, was besser wäre.",
-      "sources": "Quellen: Zeni JA et al. (2008) Gait Posture 27:710–714. Altman AR, Davis IS (2012) Gait Posture 35:298–300 (Klassengrenzen −1,6° und 8,0°)."
+      "sources": "Quellen: Zeni JA et al. (2008) Gait Posture 27:710–714. Altman AR, Davis IS (2012) Gait Posture 35:298–300 (Klassengrenzen −1,6° und 8,0°).",
+      "kin": "Winkel: aus Hüfte, Knie, Knöchel, Schulter, Ellbogen und Handgelenk je Bild, gegen die Senkrechte zum Boden (Fußlinie im flachen Stand). Es sind Bildwinkel; sie gelten nur in der Seitenansicht und nur für das kameranahe Bein. Je Doppelschritt (Aufsatz bis Aufsatz desselben Fußes) werden Gipfel und Mittel bestimmt; die Kurven zeigen Mittel und Streuung über alle Doppelschritte.",
+      "time": "Zeiten hängen an den Bildzeitpunkten: Fehlende Bilder senken die wirksame Bildrate (daran hängen die Mindestbildraten), eine Zeitlupe wird mit der Aufnahmerate in Echtzeit umgerechnet. Kontakt- und Flugzeit werden nie genauer als ein Bildintervall angegeben. Von vorn oder hinten gibt es keine Kontaktzeit und keine Winkel der Seitenebene.",
+      "compare": "Vergleiche – Anfang gegen Ende des Videos, dieses gegen das vorige Video – zählen nur, wenn der Unterschied größer ist als die Messunsicherheit. Es gibt keine Normwerte, keine Idealwinkel und keine Bewertung."
     },
     "warn": {
       "title": "Zur Aufnahme",
@@ -2372,7 +2384,8 @@
       "uncertain_legs": "Das Bein ist in vielen Bildern unsicher erkannt (Licht, Verdeckung, Abstand).",
       "feet_swapped": "Links und rechts wurden oft vertauscht erkannt und korrigiert.",
       "seek_timing": "Bildzeitpunkte nur geschätzt (Suchschritte, 30 je Sekunde).",
-      "dropped_frames": "Beim Lesen wurden Bilder übersprungen."
+      "dropped_frames": "Beim Lesen wurden Bilder übersprungen.",
+      "interrupted": "Das Video wurde nicht ganz gelesen (Stillstand beim Abspielen); ausgewertet ist nur der Teil davor."
     },
     "video": {
       "title": "Video",
@@ -2388,8 +2401,143 @@
         "R": "rechts"
       },
       "band": "Künstliche Prüfung",
-      "bandText": "{{runs}} künstliche Läufe mit {{fps}} Bildern/s und {{noise}} px Rauschen; {{found}} von {{expected}} Aufsätzen gefunden."
-    }
+      "bandText": "{{runs}} künstliche Läufe mit {{fps}} Bildern/s und {{noise}} px Rauschen; {{found}} von {{expected}} Aufsätzen gefunden.",
+      "bandConditions": "Nachgebildet wie in diesem Video: {{missing}} % fehlende Bilder, {{uncertain}} % unsicher erkannte Beine.",
+      "bandFrontal": "{{runs}} künstliche Läufe von vorn/hinten mit {{fps}} Bildern/s und {{noise}} px Rauschen; {{found}} ausgewertet."
+    },
+    "demo": {
+      "button": "Beispiel mit künstlichem Läufer",
+      "badge": "Künstlicher Läufer – keine Messung"
+    },
+    "time": {
+      "captureLabel": "Aufnahmerate der Zeitlupe (optional)",
+      "fpsUnit": "Bilder/s",
+      "apply": "Neu auswerten",
+      "captureWhy": "Nur nötig, wenn das Video in Zeitlupe abgespielt wird und die Datei die Aufnahmerate nicht nennt. Alle Zeiten werden dann in Echtzeit umgerechnet.",
+      "effective": "Wirksame Bildrate",
+      "effectiveSub": "gelesene Bilder je Sekunde Echtzeit, Lücken eingerechnet; Abstand im Median: {{nominal}} Bilder/s",
+      "missing": "Fehlende Bilder",
+      "missingSub": "{{missing}} Bilder in {{gaps}} Lücken; ohne erkannte Person: {{noPerson}}",
+      "intervals": "Schwankung der Bildabstände",
+      "variable": "variable Bildrate – im Fehlerband nachgebildet",
+      "regular": "gleichmäßige Bildabstände",
+      "file": "Laut Datei",
+      "fileValue": "{{fps}} Bilder/s, {{frames}} Bilder",
+      "fileVariable": "variable Bildrate in der Datei",
+      "fileRegular": "feste Bildrate in der Datei",
+      "fileNone": "Dateikopf nicht lesbar (kein MP4/MOV oder zu groß) – Zeiten nur aus den gelesenen Bildern",
+      "slow": "Zeitlupe",
+      "slowNone": "keine",
+      "slowNoneSub": "keine Aufnahmerate in der Datei und keine Angabe",
+      "slowFrom": {
+        "metadata": "Aufnahme mit {{capture}} Bildern/s laut Datei – in Echtzeit umgerechnet",
+        "user": "Aufnahme mit {{capture}} Bildern/s laut deiner Angabe – in Echtzeit umgerechnet"
+      }
+    },
+    "view": {
+      "title": "Perspektive",
+      "detected": "Erkannt",
+      "side": "seitlich",
+      "front": "von vorn",
+      "back": "von hinten",
+      "oblique": "schräg",
+      "unknown": "unklar",
+      "change": "Perspektive ändern",
+      "hint": "Falsch erkannt? Hier ändern – die Auswertung läuft mit denselben Bildern neu.",
+      "obliqueHint": "Schräg: Winkel und Fußaufsatz werden nicht gezeigt, weil Bildwinkel dann falsch ausfallen. Für Winkel quer zur Laufrichtung filmen."
+    },
+    "motion": {
+      "crosses": "Der Läufer quert das Bild (feste Kamera)",
+      "approaches": "Der Läufer kommt auf die Kamera zu oder entfernt sich",
+      "stays": "Der Läufer bleibt im Bild (Laufband oder mitgeführte Kamera)",
+      "unknown": "Bewegung im Bild unklar"
+    },
+    "setting": {
+      "label": "Umgebung",
+      "treadmill": "Laufband",
+      "outdoor": "Im Freien",
+      "hint": "Laufband oder im Freien? Das bestimmt, woher die Geschwindigkeit für die Schrittlänge kommt.",
+      "treadmillHint": "Laufband: die eingestellte Bandgeschwindigkeit eintragen; ihr Fehler (Anzeige des Bandes) kommt zur Schrittlänge hinzu.",
+      "outdoorHint": "Im Freien: Geschwindigkeit von der Uhr (GPS) eintragen; deren Fehler kommt zur Schrittlänge hinzu. Bei fester Kamera sind meist nur wenige Doppelschritte im Bild."
+    },
+    "flight": {
+      "title": "Flugzeit",
+      "sub": "Schrittzeit minus Kontaktzeit, nie genauer als ein Bildintervall"
+    },
+    "kin": {
+      "title": "Bewegung über den Schrittzyklus",
+      "frontalNote": "Winkel der Seitenebene sind von vorn oder hinten nicht bestimmbar – dafür von der Seite filmen.",
+      "sub": "Kameranahes Bein, Mittel aus bis zu {{n}} Doppelschritten. Bildwinkel in der Seitenansicht, ± 95-%-Fehler; keine Normwerte.",
+      "none": "Zu wenige vollständige Doppelschritte für Winkel.",
+      "kneeContact": "Kniebeugung beim Aufsatz",
+      "kneeStanceMax": "Kniebeugung im Stand, größte",
+      "kneeSwingMax": "Kniebeugung im Schwung, größte",
+      "thighForwardMax": "Kniehub",
+      "thighBackMax": "Hüftstreckung",
+      "trunkMean": "Rumpfneigung",
+      "pelvisRangeRel": "Vertikale Bewegung des Beckens",
+      "armRange": "Armschwung",
+      "elbowMean": "Ellbogenwinkel",
+      "pelvisSub": "Spanne je Doppelschritt in % der Beinlänge im Bild; in cm nur mit Maßstab (noch nicht möglich)",
+      "what": {
+        "kneeContact": "Oberschenkel gegen Unterschenkel beim Aufsatz, 0° = gestreckt",
+        "kneeStanceMax": "größte Beugung zwischen Aufsatz und Abdruck",
+        "kneeSwingMax": "größte Beugung zwischen Abdruck und nächstem Aufsatz",
+        "thighForwardMax": "größter Winkel des Oberschenkels vor der Senkrechten",
+        "thighBackMax": "größter Winkel des Oberschenkels hinter der Senkrechten",
+        "trunkMean": "Becken → Schultern gegen die Senkrechte, nach vorn positiv, Mittel",
+        "pelvisRangeRel": "Spanne der Beckenhöhe je Doppelschritt",
+        "armRange": "Spanne des Oberarms gegen die Senkrechte je Doppelschritt",
+        "elbowMean": "Innenwinkel im Ellbogen, Mittel; 180° = gestreckt"
+      }
+    },
+    "curve": {
+      "label": "Kurve wählen",
+      "knee": "Knie",
+      "thigh": "Oberschenkel",
+      "trunk": "Rumpf",
+      "arm": "Oberarm",
+      "what": {
+        "knee": "Kniebeugung über den Doppelschritt.",
+        "thigh": "Oberschenkel gegen die Senkrechte, vorn positiv.",
+        "trunk": "Rumpfneigung, vorn positiv.",
+        "arm": "Oberarm gegen die Senkrechte, vorn positiv."
+      },
+      "legend": "Linie: Mittel. Streifen: Streuung von Doppelschritt zu Doppelschritt. Schraffur: zu wenige Doppelschritte. Strich unten: Stand bis zum Abdruck.",
+      "stance": "Stand",
+      "axis": "% des Doppelschritts ab Aufsatz",
+      "aria": "Verlauf {{name}} über den Doppelschritt, {{min}}° bis {{max}}°"
+    },
+    "sides": {
+      "title": "Seiten und Gleichmäßigkeit",
+      "asym": "Schrittzeit ab links / ab rechts",
+      "value": "{{l}} / {{r}} ms",
+      "diff": "Unterschied {{asym}} ± {{band}}"
+    },
+    "verdict": {
+      "beyond": "größer als die Messunsicherheit",
+      "within": "im Bereich der Messunsicherheit"
+    },
+    "sd": {
+      "title": "Streuung der Schrittzeit",
+      "below": "unter {{floor}} ms",
+      "sub": "aus {{n}} Schrittzeiten; Messgrenze {{floor}} ms (so viel misst die Kette schon bei streng gleichmäßigem Laufen)"
+    },
+    "pelvic": {
+      "title": "Beckenschiefstand, Spanne",
+      "sub": "Bildwinkel der Hüftlinie, mittlere Bewegung über {{n}} Doppelschritte; eine schräge Kamera vergrößert ihn bis 19 % – im Fehler enthalten"
+    },
+    "sections": {
+      "title": "Anfang und Ende des Videos",
+      "sub": "Erste gegen zweite Hälfte. Ein Unterschied zählt nur über der Messunsicherheit (Streuung der Schritte und Fehler der Kette).",
+      "diff": "Unterschied {{d}}, Schwelle {{thr}}"
+    },
+    "compare": {
+      "title": "Gegenüber dem vorigen Video",
+      "sub": "Nur in dieser Sitzung, nicht gespeichert. Ein Unterschied zählt erst über den Fehlern beider Videos zusammen.",
+      "none": "Keine Kennzahl wurde in beiden Videos gezeigt."
+    },
+    "saveScope": "Gespeichert werden Schrittfrequenz, Kontaktzeit, Fußaufsatz und Schrittlänge mit Fehler – Winkel und Seiten noch nicht."
   },
   "runs": {
     "eyebrow": "Analyse",
@@ -4986,6 +5134,214 @@
     "discarded": "Verworfen: {{early}} Fehlstarts, {{fast}} unter 100 ms, {{slow}} ausgelassen, {{wrong}} falsch, {{out}} Ausreißer.",
     "noNorms": "Millisekunden am Bildschirm hängen am Gerät (Bildwiederholrate, Touch). Darum keine Bewertung gegen Normen und kein Vergleich mit anderen Geräten; schneller oder langsamer heißt es nur über deinem eigenen Messfehler."
   },
+  "jump": {
+    "eyebrow": "Bewegungsanalyse",
+    "title": "Sprung per Kamera",
+    "intro": "Flugzeit, Sprunghöhe, Kontaktzeit und RSI aus einem Zeitlupenvideo – ausgewertet auf deinem Gerät.",
+    "entry": "Sprung per Kamera",
+    "entrySub": "Experimentell · Zeitlupe, seitlich gefilmt",
+    "unvalidated": "Experimentell · nicht validiert",
+    "unvalidatedNote": "Die Werte stammen aus geschätzten Körperpunkten und sind noch nicht gegen Kontaktmatte oder Kraftmessplatte geprüft. Jeder Wert steht mit seinem Band. Nichts davon wird als Testergebnis gespeichert.",
+    "previewOnly": {
+      "title": "Noch im Versuch",
+      "body": "Die Sprungauswertung per Kamera ist noch nicht gegen ein Messgerät geprüft und deshalb nur in der Vorschau sichtbar."
+    },
+    "test": {
+      "label": "Test",
+      "cmj": "CMJ",
+      "sj": "SJ",
+      "dj": "Drop Jump",
+      "rj": "Serie",
+      "single": "Einbeinig",
+      "slj": "Weitsprung"
+    },
+    "testName": {
+      "cmj": "Countermovement Jump",
+      "sj": "Squat Jump",
+      "dj": "Drop Jump",
+      "rj": "Sprungserie",
+      "single": "Einbeiniger Sprung",
+      "slj": "Standweitsprung"
+    },
+    "testHint": {
+      "cmj": "Hände in die Hüften, ruhig stehen, zügig in die Hocke und ohne Pause maximal springen. Auf beiden Füßen landen, danach ruhig stehen.",
+      "sj": "Hocke einnehmen und ruhig halten, dann ohne Nachfedern springen. Ein Absinken vor dem Absprung meldet die App.",
+      "dj": "Von der Box nach vorn fallen lassen, beidbeinig landen und sofort so hoch wie möglich abspringen. Boxhöhe unten eintragen.",
+      "rj": "Mehrere Sprünge nacheinander mit kurzem Bodenkontakt. Gewertet werden alle Sprünge im Video.",
+      "single": "Auf einem Bein stehen, der andere Fuß bleibt in der Luft. Für den Seitenvergleich je Bein ein Video.",
+      "slj": "Seitlich filmen, Telefon quer. Für die Weite zwei Bodenpunkte mit bekanntem Abstand antippen, zum Beispiel an einem Maßband in der Sprungebene."
+    },
+    "setup": {
+      "title": "So filmen",
+      "side": "Seitlich, Telefon ruhig auf Hüfthöhe (Stativ oder abgelegt), ganzer Körper mit Füßen im Bild.",
+      "slow": "Zeitlupe mit 120 oder 240 Bildern je Sekunde. Unter 100 Bildern je Sekunde gibt die App keine Werte aus.",
+      "still": "Vor und nach dem Sprung etwa eine Sekunde ruhig stehen – daraus bestimmt die App den Boden.",
+      "light": "Helles Licht, Schuhe gut vom Boden unterscheidbar, nichts vor den Füßen."
+    },
+    "slow": {
+      "label": "Zeitlupenfaktor",
+      "note": "Manche Telefone speichern Zeitlupen gedehnt: 240 Bilder je Sekunde, abgespielt mit 30, ergibt Faktor 8. Läuft die Datei normal schnell, bleibt der Faktor 1. Die App prüft den Faktor an der Flugbahn der Hüfte.",
+      "x": "×{{n}}"
+    },
+    "drop": {
+      "label": "Boxhöhe",
+      "note": "Nur für das Prüfprotokoll. RSI-Werte verschiedener Boxhöhen sind nicht vergleichbar."
+    },
+    "record": "Aufnehmen",
+    "choose": "Video wählen",
+    "loading": "Video wird geöffnet …",
+    "unreadable": "Dieses Video lässt sich hier nicht lesen. Versuche eine andere Datei oder einen anderen Browser.",
+    "empty": "Im Video wurden zu wenige Bilder gelesen.",
+    "privacy": "Das Video bleibt auf deinem Gerät. Gespeichert werden weder Video noch Körperpunkte noch Werte.",
+    "analyze": "Auswerten",
+    "again": "Neues Video",
+    "cancel": "Abbrechen",
+    "progress": {
+      "model": "Posenmodell wird geladen …",
+      "reading": "Bild für Bild: {{percent}} %"
+    },
+    "modelError": "Das Posenmodell ließ sich nicht laden. Absprung und Landung kannst du unten von Hand setzen.",
+    "settingsTitle": "Test und Zeitlupenfaktor",
+    "settingsNote": "Eine Änderung rechnet aus denselben Bildern neu; deine Korrekturen beginnen dann von vorn.",
+    "calib": {
+      "title": "Kalibrierung für die Weite",
+      "note": "Zwei Punkte am Boden in der Sprungebene, deren Abstand du kennst. Je weiter auseinander, desto genauer.",
+      "hint": "Tippe Punkt {{n}} von 2 an.",
+      "set": "Beide Punkte gesetzt.",
+      "meters": "Abstand der Punkte",
+      "clear": "Punkte neu setzen",
+      "missing": "Ohne Kalibrierung zeigt die App keine Weite."
+    },
+    "timing": {
+      "title": "Zeitbasis",
+      "note": "Gezählt wird mit den Zeitstempeln der Bilder selbst, nicht mit der Angabe der Datei. Jeder Zeitpunkt ist mindestens auf einen Bildabstand unsicher.",
+      "fps": "{{fps}} Bilder je echte Sekunde",
+      "frames": "{{count}} Bilder, Bildabstand {{ms}} ms",
+      "file": "Datei: {{fps}} Bilder je Sekunde ({{ms}} ms), Zeitlupenfaktor {{n}}",
+      "dropped": "Beim Lesen übersprungene Bilder: {{count}}",
+      "truncated": "Nach {{count}} Bildern abgebrochen – kürzeres Video wählen.",
+      "issue": {
+        "seek": "Dieser Browser liefert keine Bildzeitstempel. Ohne sie gibt die App keine Zeiten aus.",
+        "too_few_frames": "Zu wenige Bilder für eine Auswertung.",
+        "fps": "Nur {{fps}} Bilder je echte Sekunde – zu grob, mindestens 100 sind nötig. Bei einer Zeitlupe den Faktor prüfen."
+      }
+    },
+    "timebase": {
+      "consistent": "Die Flugbahn der Hüfte passt zur Schwerkraft – Zeitbasis plausibel.",
+      "inconsistent": "Die Flugbahn passt nicht zur Schwerkraft – vermutlich stimmt der Zeitlupenfaktor nicht. Werte zurückgehalten.",
+      "suggest": "Mit Faktor {{n}} neu rechnen"
+    },
+    "signals": {
+      "no_person": "Keine Person erkannt. Absprung und Landung kannst du von Hand setzen.",
+      "no_legs": "Beine und Füße wurden nicht durchgehend erkannt. Absprung und Landung kannst du von Hand setzen.",
+      "no_stand": "Kein ruhiger Stand gefunden – daraus kommt der Boden. Vor und nach dem Sprung ruhig stehen. Von Hand setzen geht trotzdem."
+    },
+    "fail": {
+      "no_signals": "Ohne Körperpunkte gibt es keine Vorschläge.",
+      "no_flight": "Kein Flug erkannt.",
+      "dj_no_drop": "Kein Fallen von der Box erkannt. Ist der richtige Test gewählt?",
+      "too_few_jumps": "Weniger als zwei Sprünge erkannt. Für einen Einzelsprung CMJ wählen."
+    },
+    "result": {
+      "title": "Messwerte",
+      "flightMs": "Flugzeit",
+      "heightCm": "Sprunghöhe",
+      "contactMs": "Kontaktzeit",
+      "rsi": "RSI",
+      "distance": "Weite",
+      "count": "Sprünge",
+      "band": "Band {{lo}}–{{hi}}",
+      "best": "Höchster: Sprung {{n}}",
+      "meanNote": "Mittelwerte über alle Sprünge mit gezeigtem Wert; ± ist das halbe Band.",
+      "manual": "Mit Handkorrektur · nicht validiert",
+      "incomplete": "Absprung und Landung sind noch nicht vollständig gesetzt.",
+      "formula": "Höhe = g · t² / 8 aus der Flugzeit (Bosco u. a. 1983). RSI = Höhe in m / Kontaktzeit in s.",
+      "sljHeight": "Beim Standweitsprung gilt die Höhe aus der Flugzeit nicht.",
+      "omit": {
+        "timing": "nicht ausgegeben – Zeitbasis zu grob",
+        "timebase": "zurückgehalten – Zeitlupenfaktor prüfen",
+        "implausible": "nicht ausgegeben – außerhalb des plausiblen Bereichs",
+        "band": "nicht ausgegeben – Band zu breit, mehr Bilder je Sekunde nötig"
+      }
+    },
+    "warn": {
+      "several_jumps": "Mehrere Flüge im Video – gewertet ist der längste.",
+      "landing_flexed": "Bei der Landung war die Hüfte tiefer als beim Absprung. Dann verlängert sich die Flugzeit und die Höhe wird überschätzt (Linthorne 2001).",
+      "sj_countermovement": "Vor dem Absprung ist die Hüfte abgesunken – eine Gegenbewegung, kein reiner Squat Jump.",
+      "sj_no_hold": "Kein ruhiges Halten in der Hocke erkannt.",
+      "irregular_frames": "Die Bildabstände schwanken stark (variable Bildrate).",
+      "pose_gaps": "In vielen Bildern wurde keine Person erkannt.",
+      "event_gap": "Am Absprung oder an der Landung fehlen Bilder – das Band ist entsprechend breiter.",
+      "single_both_feet": "Beim Absprung waren beide Füße am Boden.",
+      "floor_from_contact": "Kein ruhiger Stand: der Boden wurde aus den Bodenkontakten geschätzt.",
+      "timebase_unchecked": "Die Zeitbasis ließ sich nicht an der Flugbahn prüfen. Zeitlupenfaktor selbst prüfen."
+    },
+    "sides": {
+      "title": "Seitenvergleich",
+      "note": "Je Bein ein Video auswerten und den Wert merken. Die Werte bleiben nur, bis du diese Seite verlässt. Ein Unterschied zählt erst, wenn sich die Bänder nicht überlappen.",
+      "leg": "Sprungbein: {{side}}",
+      "unknown": "Sprungbein nicht eindeutig erkannt.",
+      "keep": "Als {{side}} merken",
+      "kept": "{{side}}: {{value}} cm (Band {{lo}}–{{hi}})",
+      "within": "Der Unterschied liegt im Messfehler.",
+      "outside": "{{side}} {{diff}} cm höher – größer als der Messfehler."
+    },
+    "side": {
+      "L": "links",
+      "R": "rechts"
+    },
+    "feet": {
+      "title": "Linker und rechter Fuß",
+      "note": "Zeitpunkt jedes Fußes einzeln aus den Fußpunkten. Ein Unterschied zählt nur, wenn er größer ist als der Messfehler beider Füße.",
+      "takeoff": "Absprung: Fuß {{side}} {{ms}} ms später (Messfehler ± {{u}} ms)",
+      "landing": "Landung: Fuß {{side}} {{ms}} ms später (Messfehler ± {{u}} ms)",
+      "takeoffWithin": "Absprung: kein Unterschied über dem Messfehler (± {{u}} ms)",
+      "landingWithin": "Landung: kein Unterschied über dem Messfehler (± {{u}} ms)"
+    },
+    "kin": {
+      "title": "Bewegung im Bild",
+      "side": "Seite zur Kamera: {{side}}",
+      "note": "Winkel im Bild (2D), keine anatomischen Gelenkwinkel und kein Technikurteil. Sie stimmen nur, wenn senkrecht zur Sprungrichtung gefilmt wurde.",
+      "depth": "Bewegungstiefe",
+      "depthValue": "{{pct}} % der Beinlänge",
+      "knee": "Kleinster Kniewinkel vor dem Absprung",
+      "hip": "Kleinster Hüftwinkel vor dem Absprung",
+      "landingKnee": "Kleinster Kniewinkel nach der Landung"
+    },
+    "editor": {
+      "title": "Bild für Bild",
+      "note": "Die Vorschläge lassen sich überschreiben: Ereignis wählen, Bild suchen, setzen. Absprung = erstes Bild ohne Bodenkontakt, Landung = erstes Bild mit Bodenkontakt.",
+      "events": "Ereignisse",
+      "takeoff": "Absprung {{n}}",
+      "landing": "Landung {{n}}",
+      "auto": "Vorschlag",
+      "manual": "von Hand",
+      "frame": "Bild {{n}} von {{total}} · {{ms}} ms",
+      "prev": "1 Bild zurück",
+      "next": "1 Bild vor",
+      "prev10": "10 Bilder zurück",
+      "next10": "10 Bilder vor",
+      "set": "{{event}} hier setzen",
+      "reset": "Vorschlag wiederherstellen",
+      "state": "{{event}}: Bild {{n}}, {{ms}} ms ± {{u}} ms",
+      "order": "So passt die Reihenfolge nicht – jeder Absprung muss vor seiner Landung liegen.",
+      "timeline": "Höhe des tiefsten Fußpunkts über dem Boden; gestrichelt die Erkennungsschwelle.",
+      "manualMode": "Von Hand setzen",
+      "addJump": "Weiteren Sprung anfügen"
+    },
+    "ref": {
+      "title": "Abgleich mit einem Messgerät",
+      "note": "Zum Prüfen der Kamera: denselben Sprung zugleich mit Kontaktmatte oder Kraftmessplatte messen und hier eintragen. Nichts wird übertragen; das Protokoll lädst nur du herunter.",
+      "device": "Gerät",
+      "devicePlaceholder": "z. B. Kontaktmatte",
+      "flight": "Flugzeit vom Gerät",
+      "contact": "Kontaktzeit vom Gerät",
+      "inBand": "Der Gerätewert liegt im Band der Kamera (Abweichung {{diff}} ms).",
+      "outBand": "Der Gerätewert liegt außerhalb des Bandes der Kamera (Abweichung {{diff}} ms).",
+      "download": "Prüfprotokoll herunterladen",
+      "downloadNote": "JSON mit Zeitbasis, Ereignissen, Werten mit Band, Hinweisen und Gerätewert – kein Video, keine Körperpunkte."
+    }
+  },
   "barPath": {
     "eyebrow": "Training",
     "title": "Hantelweg",
@@ -5026,7 +5382,16 @@
       "lossBand": "Messfehler ±{{band}} Prozentpunkte.",
       "lossNoise": "Der Unterschied liegt im Messfehler (±{{band}} Prozentpunkte) – ein Tempoverlust ist nicht erkennbar.",
       "lossNone": "Der Tempoverlust erscheint ab zwei Wiederholungen.",
-      "noCompare": "Ein Vergleich mit anderen Tagen kommt erst, wenn das Verfahren gegen ein Messgerät geprüft ist."
+      "noCompare": "Ein Vergleich mit anderen Tagen kommt erst, wenn das Verfahren gegen ein Messgerät geprüft ist.",
+      "notDeterminable": "nicht bestimmbar",
+      "omit": {
+        "gap": "Scheibe zu lange verdeckt",
+        "coverage": "zu wenige Bilder mit Scheibe",
+        "truncated": "Video endet vor dem Ende der Bewegung"
+      },
+      "approx": "≈ Der Unterschied zur schnellsten Wiederholung liegt im Messfehler.",
+      "lossLastUnmeasured": "Kein Tempoverlust: Die letzte Wiederholung ist nicht bestimmbar.",
+      "lossFewReps": "Kein Tempoverlust: Weniger als zwei Wiederholungen sind bestimmbar."
     },
     "abs": {
       "title": "Absolute Werte",
@@ -5037,7 +5402,10 @@
       "peak": "Spitze m/s",
       "travel": "Weg cm",
       "lateral": "Seitlich cm",
-      "meta": "{{fps}} Bilder/s · Scheibe {{px}} px · Maßstab ±{{scale}} %"
+      "meta": "{{fps}} Bilder/s · Scheibe {{px}} px · Maßstab ±{{scale}} %",
+      "stage": "nicht validiert · Entwicklungsstufe {{stage}} von 6",
+      "perspective": "schräge Kamera ({{deg}}°) zurückgerechnet",
+      "noAdvice": "Keine Lastempfehlung: Dafür fehlen die Prüfung gegen ein Messgerät und eine geprüfte Trainingsregel."
     },
     "hint": {
       "notFound": "Keine Scheibe gefunden. Tippe die Scheibe im ersten Bild an oder filme näher.",
@@ -5048,7 +5416,37 @@
       "edge": "Die Scheibe berührt den Bildrand. Die ganze Scheibe sollte im Bild bleiben.",
       "noReps": "Keine Wiederholung erkannt (Hub unter 15 cm oder keine senkrechte Bewegung).",
       "tapMissed": "Am Tipp lag keine Scheibe; KYDON hat selbst gesucht.",
-      "dropped": "{{count}} Bilder wurden beim Lesen übersprungen."
+      "dropped": "{{count}} Bilder wurden beim Lesen übersprungen.",
+      "longGap": "Die Scheibe fehlte zeitweise länger als {{gap}} s. Diese Stücke der Bahn sind nicht gezeichnet; Wiederholungen darin sind nicht bestimmbar.",
+      "confusion": "In einigen Bildern lagen mehrere ähnliche Kreise nahe der Scheibe oder nur Kreise anderer Größe – diese Bilder wurden nicht gewertet. Sieht die Bahn falsch aus, tippe die Scheibe an.",
+      "interrupted": "Die Auswertung endete vor dem Ende des Videos (zum Beispiel, weil die App im Hintergrund war). Spätere Wiederholungen fehlen – bitte neu auswerten."
+    },
+    "tapCandidates": "Gestrichelt: gefundene Kreise. Tippe auf die Mitte der Hantelscheibe – ohne Tipp sucht KYDON die Scheibe, die sich bewegt.",
+    "plateSource": "45 cm haben die großen Wettkampfscheiben im Gewichtheben (Regeln des Weltverbands IWF). Andere Scheiben vorher nachmessen.",
+    "phase": {
+      "title": "Phasen und Beobachtungen",
+      "note": "Ab = Abwärtsbewegung, Pause = Halt unten, Auf = Aufwärtsbewegung, in Sekunden. «Geschwindigkeitsminimum in der konzentrischen Phase» ist eine Beobachtung, keine Bewertung: Die Hantel wurde in der Aufwärtsbewegung nach einem ersten Höchstwert langsamer und dann wieder schneller. Ob das an der Technik liegt, sagt die Messung nicht.",
+      "ecc": "Ab s",
+      "pause": "Pause s",
+      "conc": "Auf s",
+      "obs": "Beobachtung",
+      "dip": "Geschwindigkeitsminimum bei {{pos}} % des Weges (−{{drop}} %)"
+    },
+    "load": {
+      "title": "Lasten vergleichen",
+      "subtitle": "nur in dieser Sitzung",
+      "note": "Je Satz zählt die schnellste bestimmbare Wiederholung. Verglichen wird nur gegen den Messfehler – kein geschätztes Maximum, keine Empfehlung.",
+      "label": "Last dieses Satzes",
+      "add": "Satz merken",
+      "row": "{{from}} → {{to}} kg: {{delta}} m/s (Messfehler ±{{band}})",
+      "within": "im Messfehler",
+      "beyond": "größer als der Messfehler",
+      "empty": "Last eintragen und Satz merken. Ab zwei Sätzen erscheint der Vergleich.",
+      "clear": "Liste leeren"
+    },
+    "bench": {
+      "export": "Messdaten für den Prüfstand sichern",
+      "note": "Nur in der Vorschau: eine Datei mit der Zeitreihe der Hantel und den Kennzahlen (kein Bild, kein Video) für den Vergleich mit einem Messgerät. Sie entsteht nur auf deinen Tipp, wird nicht in KYDON gespeichert und nicht hochgeladen."
     }
   },
   "startSheet": {
