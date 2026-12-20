@@ -2352,6 +2352,7 @@
     "omit": {
       "frame_rate": "Not shown: needs at least {{min}} frames/s, this video has {{fps}}.",
       "seek_timing": "Not shown: this browser does not provide frame timestamps.",
+      "oblique": "Not shown: the camera was at an angle to the running direction, so the angle would come out too small.",
       "too_few_contacts": "Not shown: too few reliably detected contacts.",
       "no_speed": "Only with speed (treadmill or GPS) – enter it above."
     },
@@ -4528,6 +4529,7 @@
       "loading": "Loading camera and detection …",
       "denied": "No access to the camera.",
       "unsupported": "Detection does not run on this device.",
+      "lost": "The camera was interrupted.",
       "fallback": "Count yourself as usual and enter the reps.",
       "back": "Back to the set",
       "setupTitle": "Set up camera",
@@ -4549,8 +4551,10 @@
       "ofTarget": "of {{target}} reps",
       "tempo": "Tempo per rep · relative",
       "estimate": "Estimate",
-      "loss": "Tempo loss in this set so far −{{percent}} %. A comparison with other days only comes once your measurement error is known.",
+      "loss": "Tempo loss in this set so far −{{percent}} % (measurement error ±{{band}} percentage points). A comparison with other days only comes once your measurement error is known.",
       "lossNone": "Tempo appears from the second rep.",
+      "lossNoise": "So far the difference is within the measurement error (±{{band}} percentage points) – no tempo loss can be seen.",
+      "lossUnknown": "Tempo loss cannot be determined: too few reliably detected frames.",
       "startTitle": "Camera counts",
       "startIntro": "Pick an exercise. Phone on the floor, do your set — the camera counts the reps.",
       "pattern": {

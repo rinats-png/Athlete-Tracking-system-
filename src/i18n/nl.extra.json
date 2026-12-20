@@ -2352,6 +2352,7 @@
     "omit": {
       "frame_rate": "Niet getoond: vraagt minstens {{min}} beelden/s, deze video heeft {{fps}}.",
       "seek_timing": "Niet getoond: deze browser levert geen tijdstempels van de beelden.",
+      "oblique": "Niet getoond: de camera stond schuin op de looprichting, de hoek zou te klein uitvallen.",
       "too_few_contacts": "Niet getoond: te weinig betrouwbaar herkende contacten.",
       "no_speed": "Alleen met snelheid (loopband of gps) – hierboven invullen."
     },
@@ -4528,6 +4529,7 @@
       "loading": "Camera en herkenning worden geladen …",
       "denied": "Geen toegang tot de camera.",
       "unsupported": "De herkenning werkt niet op dit apparaat.",
+      "lost": "De camera is onderbroken.",
       "fallback": "Tel zelf zoals altijd en vul de herhalingen in.",
       "back": "Terug naar de set",
       "setupTitle": "Camera instellen",
@@ -4549,8 +4551,10 @@
       "ofTarget": "van {{target}} herh.",
       "tempo": "Tempo per herhaling · relatief",
       "estimate": "Schatting",
-      "loss": "Tempoverlies in de set tot nu toe −{{percent}} %. Een vergelijking met andere dagen komt pas als je meetfout bekend is.",
+      "loss": "Tempoverlies in de set tot nu toe −{{percent}} % (meetfout ±{{band}} procentpunt). Een vergelijking met andere dagen komt pas als je meetfout bekend is.",
       "lossNone": "Het tempo verschijnt vanaf de tweede herhaling.",
+      "lossNoise": "Het verschil valt tot nu toe binnen de meetfout (±{{band}} procentpunt) – er is geen tempoverlies te zien.",
+      "lossUnknown": "Tempoverlies niet te bepalen: te weinig betrouwbaar herkende beelden.",
       "startTitle": "Camera telt",
       "startIntro": "Kies een oefening. Telefoon op de grond, doe je set — de camera telt de herhalingen.",
       "pattern": {

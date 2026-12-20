@@ -263,6 +263,10 @@ function Result({ phase, speedKmh, onSpeed, onAgain, onHow, onSave }: {
         <Stat value={n0(report.frameRate)} label={t('gait.fpsLabel')} testId="gait-fps" />
       </div>
 
+      {/* Wie in der gespeicherten Liste: das Verfahren ist nicht gegen eine Referenz geprüft. */}
+      <p className="-mb-2">
+        <span className="rounded-pill bg-warning/10 px-2 py-0.5 text-[11px] font-semibold text-warning" data-testid="gait-unvalidated">{t('motionLog.unvalidated')}</span>
+      </p>
       <RowGroup title={t('gait.result.title')} testId="gait-result" action={<button type="button" onClick={onHow} className="min-h-11 text-[13px] text-accent-text" data-testid="gait-how-open">{t('gait.how.open')}</button>}>
         <Row
           testId="gait-row-cadence"

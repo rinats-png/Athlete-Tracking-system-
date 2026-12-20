@@ -984,6 +984,10 @@ export function gaitReport(
 
   let footStrike: GaitReport['footStrike']
   if (opts.seekTiming || a.frameRate < GAIT_MIN_FPS.strike) footStrike = { shown: false, reason: opts.seekTiming ? 'seek_timing' : 'frame_rate' }
+  // Schräge Kamera: der Winkel fällt um einen unbekannten Betrag zu klein aus;
+  // das Fehlerband aus der künstlichen Prüfung (Seitenansicht) deckt das nicht.
+  // Ein Winkel ± Band und gar eine Klasse wären dann erfundene Genauigkeit (R11.9).
+  else if (a.obliqueRatio > GAIT_MAX_OBLIQUE) footStrike = { shown: false, reason: 'oblique' }
   else {
     const ang = scored.map((s) => s.strikeAngle).filter(Number.isFinite)
     if (ang.length < 3) footStrike = { shown: false, reason: 'too_few_contacts' }

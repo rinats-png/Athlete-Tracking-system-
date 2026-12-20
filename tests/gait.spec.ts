@@ -140,6 +140,17 @@ test.describe('Laufanalyse: was gezeigt wird', () => {
     expect(r.warnings).toContain('seek_timing')
   })
 
+  test('schräge Kamera: kein Fußaufsatzwinkel und keine Klasse, Hinweis bleibt (R11.9)', () => {
+    const { e } = analyze(240, { strikeAngle: 12, noisePx: 0.5 })
+    expect(gaitReport(e, tightBand(240)).footStrike.shown).toBe(true)
+    const r = gaitReport({ ...e, obliqueRatio: 0.3 }, tightBand(240))
+    expect(r.footStrike).toEqual({ shown: false, reason: 'oblique' })
+    expect(r.warnings).toContain('oblique')
+    // Schrittfrequenz und Kontaktzeit hängen nicht am Winkel und bleiben.
+    expect(r.cadence.shown).toBe(true)
+    expect(r.contactTime.shown).toBe(true)
+  })
+
   test('Schrittlänge nur mit Geschwindigkeit; Fehler aus der Schrittfrequenz', () => {
     const { d, e } = analyze(60, { speed: 3.4 })
     expect(gaitReport(e, tightBand(60)).stepLength).toEqual({ shown: false, reason: 'no_speed' })

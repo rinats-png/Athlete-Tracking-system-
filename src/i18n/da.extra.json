@@ -2352,6 +2352,7 @@
     "omit": {
       "frame_rate": "Ikke vist: kræver mindst {{min}} billeder/s, denne video har {{fps}}.",
       "seek_timing": "Ikke vist: denne browser giver ingen tidsstempler for billederne.",
+      "oblique": "Ikke vist: Kameraet stod skråt i forhold til løberetningen, vinklen ville blive for lille.",
       "too_few_contacts": "Ikke vist: for få sikkert genkendte kontakter.",
       "no_speed": "Kun med hastighed (løbebånd eller GPS) – indtast ovenfor."
     },
@@ -4528,6 +4529,7 @@
       "loading": "Kamera og genkendelse indlæses …",
       "denied": "Ingen adgang til kameraet.",
       "unsupported": "Genkendelsen virker ikke på denne enhed.",
+      "lost": "Kameraet blev afbrudt.",
       "fallback": "Tæl selv som vanligt, og skriv gentagelserne ind.",
       "back": "Tilbage til sættet",
       "setupTitle": "Opsæt kameraet",
@@ -4549,8 +4551,10 @@
       "ofTarget": "af {{target}} gent.",
       "tempo": "Tempo pr. gentagelse · relativt",
       "estimate": "Skøn",
-      "loss": "Tempotab i sættet indtil nu −{{percent}} %. En sammenligning med andre dage kommer først, når din målefejl er kendt.",
+      "loss": "Tempotab i sættet indtil nu −{{percent}} % (målefejl ±{{band}} procentpoint). En sammenligning med andre dage kommer først, når din målefejl er kendt.",
       "lossNone": "Tempoet vises fra anden gentagelse.",
+      "lossNoise": "Forskellen ligger indtil nu inden for målefejlen (±{{band}} procentpoint) – der ses intet tempotab.",
+      "lossUnknown": "Tempotab kan ikke bestemmes: for få sikkert genkendte billeder.",
       "startTitle": "Kameraet tæller",
       "startIntro": "Vælg en øvelse. Telefonen på gulvet, lav sættet — kameraet tæller gentagelserne.",
       "pattern": {

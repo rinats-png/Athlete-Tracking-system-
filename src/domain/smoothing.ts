@@ -117,6 +117,8 @@ export interface StreamOptions {
   /** Hampel-Faktor. */
   k: number
   order: number
+  /** Ausreißerprüfung (Hampel) vor der Glättung; aus nur für künstliche Reihen ohne Ausreißer. */
+  hampel?: boolean
 }
 
 export const DEFAULT_STREAM: StreamOptions = { halfWidthS: 0.12, k: 3.5, order: 2 }
@@ -161,13 +163,31 @@ export function flushStream<P>(state: StreamState<P>, opt: StreamOptions = DEFAU
   return out
 }
 
-function evalAt<P>(ts: number[], ys: Series, ps: P[], i: number, opt: StreamOptions): StreamOut<P> {
+/**
+ * Dieselbe Rechnung wie `stepStream` + `flushStream`, aber für eine ganze
+ * Reihe auf einmal (künstliche Prüfung, ohne die Puffer Bild für Bild neu
+ * anzulegen). Für jeden Punkt dasselbe Fenster [t − 2·h, t + h] wie live.
+ */
+export function smoothSeries(t: number[], y: Series, opt: StreamOptions = DEFAULT_STREAM): Series {
+  const out: Series = new Array(t.length)
+  let lo = 0
+  let hi = 0
+  for (let i = 0; i < t.length; i++) {
+    while (t[lo] < t[i] - 2 * opt.halfWidthS) lo++
+    if (hi < i + 1) hi = i + 1
+    while (hi < t.length && t[hi] <= t[i] + opt.halfWidthS) hi++
+    out[i] = evalAt(t, y, t, i, opt, lo, hi).value
+  }
+  return out
+}
+
+function evalAt<P>(ts: number[], ys: Series, ps: P[], i: number, opt: StreamOptions, loIn?: number, hiIn?: number): StreamOut<P> {
   // Hampel braucht ein etwas breiteres Fenster als die Glättung; beides lokal um i.
-  const lo = ts.findIndex((x) => x >= ts[i] - 2 * opt.halfWidthS)
-  let hi = ts.length
-  while (hi > i + 1 && ts[hi - 1] > ts[i] + opt.halfWidthS) hi--
+  const lo = loIn ?? ts.findIndex((x) => x >= ts[i] - 2 * opt.halfWidthS)
+  let hi = hiIn ?? ts.length
+  if (hiIn == null) while (hi > i + 1 && ts[hi - 1] > ts[i] + opt.halfWidthS) hi--
   const wt = ts.slice(lo, hi)
-  const wy = hampel(wt, ys.slice(lo, hi), opt.halfWidthS, opt.k)
+  const wy = opt.hampel === false ? ys.slice(lo, hi) : hampel(wt, ys.slice(lo, hi), opt.halfWidthS, opt.k)
   const local = i - lo
   const dt: number[] = []
   const yy: number[] = []
@@ -179,8 +199,12 @@ function evalAt<P>(ts: number[], ys: Series, ps: P[], i: number, opt: StreamOpti
     }
   }
   const twoSided = dt.some((d) => d < 0) && dt.some((d) => d > 0)
-  const order = twoSided ? opt.order : Math.min(opt.order, 1)
-  const value = dt.length >= order + 2 ? polyAtZero(dt, yy, order) : null
+  // Wenige Punkte im Fenster (Erkennung unter ~17 Bildern/s, z. B. wenig
+  // Licht oder ein langsames Gerät): eine Ordnung tiefer statt gar keinem
+  // Wert. Sonst gab es bei 15 Bildern/s nur drei Punkte je Fenster, kein
+  // einziger Wert kam heraus, und der Zähler blieb still bei 0 (R11.9).
+  const order = Math.min(twoSided ? opt.order : Math.min(opt.order, 1), Math.max(0, dt.length - 2))
+  const value = dt.length >= 3 ? polyAtZero(dt, yy, order) : null
   return { t: ts[i], value, payload: ps[i] }
 }
 
