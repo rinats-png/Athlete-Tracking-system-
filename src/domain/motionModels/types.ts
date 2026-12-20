@@ -17,7 +17,7 @@
  * Schwelle 0). Keine davon ist eine fachliche Norm, ein Idealwinkel oder ein
  * Referenzwert über Menschen; jede trägt eine Begründung (`why`).
  */
-import type { SignalId } from './signals'
+import type { FrameView, SignalId } from './signals'
 
 /** Kennung eines Merkmals; Text unter `motionModel.req.<id>` (8 Sprachen). */
 export type RequirementId =
@@ -48,6 +48,11 @@ export type RequirementId =
   | 'seated'
   | 'shouldersElevated'
   | 'sequence'
+  // R12.2b
+  | 'hipFollowsKnee'
+  | 'otherHandLow'
+  | 'handsBelowHead'
+  | 'upperArmInPlane'
 
 /**
  * Welcher Wert einer Wiederholung geprüft wird.
@@ -57,8 +62,20 @@ export type RequirementId =
  * - span: max − min in diesem Fenster
  * - rise: max − Start (Lagesignale: geteilt durch die Rumpflänge am Start)
  * - drop: Start − min (ebenso)
+ * - end: im Bild der Zählung (Rückweg zu `returnFraction`) (R12.2b)
+ * - dropPerKnee: Weg eines Lagesignals nach unten (wie `drop`, in Rumpflängen)
+ *   geteilt durch (1 − cos(Kniebeugung/2)); Kniebeugung = Kniewinkel am Start
+ *   − am Umkehrpunkt, mindestens 20°. Bedeutung: die Beinlänge, die dieser
+ *   Weg bei dieser Kniebeugung mindestens voraussetzt (R12.2b)
+ * - afterMax: größter Wert NACH der Zählung, im Fenster `AFTER_WINDOW_S`
+ *   (Merkmale, die erst nach dem Rückweg sichtbar werden, z. B. die Glocke
+ *   vorn auf Brusthöhe beim Swing). Die Wiederholung zählt dann erst, wenn
+ *   das Merkmal erfüllt ist (R12.2b)
+ * - preTurnMax: größter Wert vom Start bis zum Umkehrpunkt (erster Weg). Für
+ *   die Ausgangsstellung, wenn der Zyklus schon vor ihr beginnt (Arme hängen
+ *   gestreckt, dann greifen sie die Stange über dem Kopf; R12.2b)
  */
-export type Take = 'start' | 'turn' | 'min' | 'max' | 'span' | 'rise' | 'drop'
+export type Take = 'start' | 'turn' | 'min' | 'max' | 'span' | 'rise' | 'drop' | 'end' | 'dropPerKnee' | 'afterMax' | 'preTurnMax'
 
 export interface MotionRequirement {
   id: RequirementId
@@ -114,9 +131,17 @@ export interface MotionModel {
    * das Positionsmerkmal der Regel (Fenster «danach»), das die Flugphase misst.
    */
   landing?: { feature: string; why: string }
+  /**
+   * Schräge Aufstellung (etwa 20–55° aus der verlangten Ansicht gedreht,
+   * `FrameView` «oblique»): bewertbar oder nicht (R12.2b). Nicht bewertbar
+   * heißt: überwiegend schräge Bilder → «nicht bewertbar» mit Grund
+   * `oblique` (Kamerahinweis), statt mit verzerrten Merkmalen zu raten.
+   */
+  oblique: { assessable: boolean; why: string }
 }
 
-export type UnassessableReason = 'view' | 'occluded' | 'lowVisibility' | 'fewFrames'
+/** `oblique` (R12.2b): überwiegend schräg aufgenommen, das Modell trägt das nicht. */
+export type UnassessableReason = 'view' | 'oblique' | 'occluded' | 'lowVisibility' | 'fewFrames'
 export type CycleVerdict = 'counted' | 'rejected' | 'unassessable'
 
 export interface RequirementResult {
@@ -137,8 +162,8 @@ export interface CycleQuality {
   frames: number
   /** Mittlere Sichtbarkeit der benötigten Punkte (0..1); null ohne Punkte. */
   visibility: number | null
-  /** Überwiegend erkannte Ansicht und ihr Anteil an den eingeordneten Bildern. */
-  view: 'side' | 'front' | 'unclear'
+  /** Überwiegend erkannte Ansicht und ihr Anteil an den eingeordneten Bildern (seit R12.2b auch «oblique»). */
+  view: FrameView
   viewShare: number
 }
 

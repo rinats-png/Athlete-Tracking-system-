@@ -22,6 +22,11 @@ import { POSE_INDEX, type BodyPoint } from '@/data/cameraExercises'
 export interface PosePoint {
   x: number
   y: number
+  /**
+   * Geschätzte Tiefe (kleiner = näher an der Kamera), im Maßstab von x;
+   * optional (R12.2b). Nur für die Ansicht (`frameView`) genutzt.
+   */
+  z?: number
   visibility?: number
 }
 
@@ -47,6 +52,10 @@ export type SignalId =
   | 'wristHeight'
   /** Höhere der beiden Hände über der Schulter ihrer Seite (einarmige Übungen), Rumpflängen. */
   | 'wristHeightMax'
+  /** Tiefere der beiden Hände über der Schulter ihrer Seite; nur, wenn BEIDE Hände erkannt sind (R12.2b). */
+  | 'wristHeightMin'
+  /** Länge des Oberarms im Bild (Schulter–Ellbogen der Zählseite) / Rumpflänge; zeigt der Oberarm zur Kamera, wird sie kurz (R12.2b). */
+  | 'upperArmLength'
   /** Hand (Mitte beider) über (+) der Nase, Rumpflängen. */
   | 'wristOverNose'
   /** Hand über (+) dem Knie derselben Seite, Rumpflängen. */
@@ -80,6 +89,8 @@ export const SIGNAL_POINTS: Record<SignalId, readonly BodyPoint[]> = {
   trunk: ['hip', 'shoulder'],
   wristHeight: ['wrist', 'shoulder', 'hip'],
   wristHeightMax: ['wrist', 'shoulder', 'hip'],
+  wristHeightMin: ['wrist', 'shoulder', 'hip'],
+  upperArmLength: ['shoulder', 'elbow', 'hip'],
   wristOverNose: ['wrist', 'nose', 'shoulder', 'hip'],
   wristOverKnee: ['wrist', 'knee', 'shoulder', 'hip'],
   hipOverKnee: ['hip', 'knee', 'shoulder'],
@@ -93,7 +104,13 @@ export const SIGNAL_POINTS: Record<SignalId, readonly BodyPoint[]> = {
 }
 
 export type Signals = Partial<Record<SignalId, number>>
-export type FrameView = 'side' | 'front' | 'unclear'
+/**
+ * Ansicht eines Bildes: seitlich, von vorn (bzw. hinten), schräg dazwischen
+ * oder unklar (Schultern oder Hüften nicht alle erkannt). «oblique» seit
+ * R12.2b; vorher hieß der Bereich zwischen den Schwellen «unclear»
+ * (`frameView`).
+ */
+export type FrameView = 'side' | 'front' | 'oblique' | 'unclear'
 
 /** Was je Bild gemessen wurde: Signale, Rumpflänge (Maßstab), Ansicht. */
 export interface FrameSignals {
@@ -117,9 +134,68 @@ function angleAt(a: PosePoint, b: PosePoint, c: PosePoint, aspect: number): numb
   return (Math.acos(cos) * 180) / Math.PI
 }
 
-/** Schwellen der Ansicht wie im Zähler (`repCounter.estimateView`): Schulterbreite gegen Rumpflänge. */
+/**
+ * Ansicht ohne Tiefe: Schulterbreite gegen Rumpflänge im Bild, Schwellen wie
+ * in der Aufstellhilfe (`repCounter.estimateView`): bis 0,3 seitlich, ab 0,5
+ * von vorn, dazwischen schräg (bis R12.2: «unklar», sperrte nicht).
+ *
+ * Mehr leistet das Verhältnis nicht (R12.2b): es ist frontal je nach
+ * Körperbau 0,73–1,06 (zwei Generatoren, acht Körperbauten), bei 45°
+ * Drehung 0,52–0,75 — die Bereiche überlappen, eine feste Schwelle trennt
+ * «schräg» nicht körperbauunabhängig von «von vorn». Deshalb bei 0,5
+ * geblieben; die Trennung leistet die Tiefe (unten), wo es sie gibt.
+ */
 const FRONT_MIN = 0.5
 const SIDE_MAX = 0.3
+/**
+ * Ansicht mit Tiefe (R12.2b): Drehung der Schulter- und Hüftlinie aus der
+ * Bildebene, atan(Tiefenunterschied / Breite im Bild) — unabhängig vom
+ * Körperbau. Bis 25° von vorn, ab 65° seitlich, dazwischen schräg.
+ * Erkennungsparameter: R12.2 prüft ±15° um die verlangte Ansicht
+ * (bewegungsmodelle.md §7), 10° Abstand für das Rauschen der geschätzten
+ * Tiefe; 45° (Befund R12.3, validierung.md §8.2 Nr. 2) liegt 20° von beiden
+ * Grenzen. Die Tiefe der Pose-Erkennung ist eine Schätzung; wie stark sie
+ * rauscht, zeigen erst reale Aufnahmen (R12.17).
+ */
+export const VIEW_DEPTH_FRONT_MAX_DEG = 25
+export const VIEW_DEPTH_SIDE_MIN_DEG = 65
+
+/**
+ * Ansicht eines Bildes aus Schultern und Hüften (alle vier erkannt): mit
+ * Tiefe über den Drehwinkel, sonst über die Schulterbreite. Rein.
+ */
+export function frameView(lm: readonly PosePoint[] | null, aspect = 1): FrameView {
+  if (!lm) return 'unclear'
+  const pts = [...POSE_INDEX.shoulder, ...POSE_INDEX.hip].map((i) => lm[i])
+  const mid = (a: PosePoint, b: PosePoint) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 })
+  const dist = (a: PosePoint, b: PosePoint) => Math.hypot((a.x - b.x) * aspect, a.y - b.y)
+  if (!pts.every((p) => ok(p))) {
+    // Gegenseite verdeckt (R12.2b): Schulter und Hüfte EINER Seite erkannt, beide der anderen
+    // nicht, aber geschätzt und mit der erkannten Seite fast deckungsgleich — so verdeckt nur der
+    // eigene Rumpf, von der Seite gesehen. Bis R12.2 hieß das «unklar» (Befund R12.3 §8.2 Nr. 2).
+    const [ls, rs, lh, rh] = pts
+    const placed = pts.every((p) => p != null && Number.isFinite(p.x) && Number.isFinite(p.y))
+    const left = ok(ls) && ok(lh) && !ok(rs) && !ok(rh)
+    const right = ok(rs) && ok(rh) && !ok(ls) && !ok(lh)
+    if (!placed || !(left || right)) return 'unclear'
+    const T = dist(mid(ls as PosePoint, rs as PosePoint), mid(lh as PosePoint, rh as PosePoint))
+    return T > 1e-6 && dist(ls as PosePoint, rs as PosePoint) / T <= SIDE_MAX ? 'side' : 'unclear'
+  }
+  const [ls, rs, lh, rh] = pts as PosePoint[]
+  if (pts.every((p) => p != null && p.z != null && Number.isFinite(p.z))) {
+    // Breite im Bild in Einheiten der Bildbreite (wie z), Tiefe ebenso.
+    const dx = Math.abs(ls.x - rs.x) + Math.abs(lh.x - rh.x)
+    const dz = Math.abs((ls.z as number) - (rs.z as number)) + Math.abs((lh.z as number) - (rh.z as number))
+    if (dx + dz > 1e-6) {
+      const deg = (Math.atan2(dz, dx) * 180) / Math.PI
+      return deg <= VIEW_DEPTH_FRONT_MAX_DEG ? 'front' : deg >= VIEW_DEPTH_SIDE_MIN_DEG ? 'side' : 'oblique'
+    }
+  }
+  const T = dist(mid(ls, rs), mid(lh, rh))
+  if (T <= 1e-6) return 'unclear'
+  const r = dist(ls, rs) / T
+  return r >= FRONT_MIN ? 'front' : r <= SIDE_MAX ? 'side' : 'oblique'
+}
 
 /**
  * Unter dieser Hüftbeugung (Grad) wird `kneeHipRatio` nicht gerechnet: die
@@ -155,16 +231,7 @@ export function frameSignals(lm: readonly PosePoint[] | null, side: 0 | 1, aspec
   const torsoLen = sMid && hMid ? dist(sMid, hMid) : 0
   const T = torsoLen > 1e-6 ? torsoLen : null
 
-  // Ansicht wie im Zähler: breite Schultern = von vorn, übereinander = seitlich.
-  const ls = at('shoulder', 0)
-  const rs = at('shoulder', 1)
-  const lh = at('hip', 0)
-  const rh = at('hip', 1)
-  let view: FrameView = 'unclear'
-  if (ls && rs && lh && rh && T) {
-    const r = dist(ls, rs) / T
-    view = r >= FRONT_MIN ? 'front' : r <= SIDE_MAX ? 'side' : 'unclear'
-  }
+  const view = T ? frameView(lm, aspect) : 'unclear'
 
   // Seitengebundene Signale: zuerst die Zählseite, sonst die andere.
   const order: (0 | 1)[] = side === 0 ? [0, 1] : [1, 0]
@@ -222,6 +289,15 @@ export function frameSignals(lm: readonly PosePoint[] | null, side: 0 | 1, aspec
       if (w && sh) hs.push((sh.y - w.y) / T)
     }
     if (hs.length) set('wristHeightMax', Math.max(...hs))
+    if (hs.length === 2) set('wristHeightMin', Math.min(...hs))
+    set(
+      'upperArmLength',
+      firstSide((s) => {
+        const sh = at('shoulder', s)
+        const el = at('elbow', s)
+        return sh && el ? dist(sh, el) / T : null
+      }),
+    )
     const nose = at('nose', 0)
     const wMid = midOf('wrist')
     if (nose && wMid) set('wristOverNose', (nose.y - wMid.y) / T)
@@ -229,8 +305,10 @@ export function frameSignals(lm: readonly PosePoint[] | null, side: 0 | 1, aspec
     set('hipOverKnee', above('hip', 'knee'))
     const aMid = midOf('ankle')
     if (sMid && aMid) set('shoulderOverAnkle', (aMid.y - sMid.y) / T)
-    // Abstände quer zur Kamera: nur von vorn, seitlich liegen die Seiten übereinander.
-    if (view === 'front') {
+    // Abstände quer zur Kamera: nur von vorn oder schräg, seitlich liegen die Seiten übereinander.
+    if (view === 'front' || view === 'oblique') {
+      const [ls, rs] = [at('shoulder', 0), at('shoulder', 1)]
+      const [lh, rh] = [at('hip', 0), at('hip', 1)]
       const lw = at('wrist', 0)
       const rw = at('wrist', 1)
       if (lw && rw && ls && rs) {

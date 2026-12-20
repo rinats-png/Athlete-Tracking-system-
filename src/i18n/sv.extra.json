@@ -5525,7 +5525,8 @@
       "lowVisibility": "igenkänning osäker",
       "fewFrames": "för få bilder",
       "sequence": "förlopp ofullständigt",
-      "landing": "landning efter hoppet"
+      "landing": "landning efter hoppet",
+      "oblique": "kameran står snett – ställ den exakt från sidan eller framifrån"
     },
     "req": {
       "trunkUpright": "överkropp upprätt",
@@ -5553,7 +5554,11 @@
       "legsStraight": "ben raka",
       "kneesBent": "knän böjda",
       "seated": "sittande",
-      "shouldersElevated": "axlar upphöjda"
+      "shouldersElevated": "axlar upphöjda",
+      "hipFollowsKnee": "höften sänks med knät",
+      "otherHandLow": "den andra handen stannar nere",
+      "handsBelowHead": "händer under huvudhöjd",
+      "upperArmInPlane": "överarm inte mot kameran"
     }
   }
 }

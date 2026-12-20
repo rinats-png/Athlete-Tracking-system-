@@ -33,11 +33,29 @@ export const MIN_CYCLE_FRAMES = 4
  */
 export const MIN_MEAN_VISIBILITY = 0.6
 /**
- * Anteil der eingeordneten Bilder (seitlich/vorn, ohne «unklar»), ab dem die
- * GEGENTEILIGE Ansicht einen Zyklus nicht bewertbar macht. Verarbeitungs-
- * grenze: 0,6 = deutliche Mehrheit; «unklar» (schräg) blockiert nicht.
+ * Anteil der eingeordneten Bilder, ab dem die GEGENTEILIGE Ansicht einen
+ * Zyklus nicht bewertbar macht (Anteil an «seitlich» + «von vorn», wie bis
+ * R12.2), bzw. — bei Modellen, die schräge Aufstellung nicht tragen — schräg
+ * und gegenteilig zusammen (Anteil an allen eingeordneten Bildern, R12.2b).
+ * Verarbeitungsgrenze: 0,6 = deutliche Mehrheit; «unklar» blockiert nicht.
  */
 export const VIEW_CONFLICT_SHARE = 0.6
+/**
+ * Fenster nach der Zählung (s), in dem ein Merkmal mit `take: 'afterMax'`
+ * erfüllt sein muss (R12.2b). Erkennungsparameter: beim Kettlebell Swing
+ * schwebt die Glocke nach dem Strecken der Hüfte nach vorn bis etwa
+ * Brusthöhe; das dauert bei üblichem Tempo (1–2 s je Schwung) weniger als
+ * eine halbe Sekunde. 1 s lässt langsame Schwünge und eine verspätete
+ * Zählung (Glättung) zu; der nächste Zyklus beendet das Fenster ohnehin.
+ * Nicht an Aufnahmen vermessen.
+ */
+export const AFTER_WINDOW_S = 1
+/**
+ * Kleinste Kniebeugung (Grad), mit der `dropPerKnee` rechnet. Verarbeitungs-
+ * grenze: darunter ist 1 − cos(Δ/2) fast null und der Quotient Rauschen; die
+ * Kniebeuge-Regeln verlangen ohnehin mindestens 35° Umfang.
+ */
+export const DROP_PER_KNEE_MIN_DEG = 20
 /** Ab so vielen Bildern ignorieren Minimum und Maximum das extremste Einzelbild. */
 const ROBUST_FROM = 8
 
@@ -56,9 +74,13 @@ export interface ModelAccumulator {
   startT: number | null
   turn: Signals
   turnT: number | null
+  /** Signale des zuletzt aufgenommenen Bilds; bei der Bewertung das Bild der Zählung (R12.2b). */
+  last: Signals
   /** Zählwert (mit Vorzeichen der Regel, kleiner = tiefer) des Bilds, das den Umkehrpunkt stellt. */
   turnKey: number | null
   ext: Partial<Record<SignalId, Extremes>>
+  /** `ext` im Bild des Umkehrpunkts: Extreme des ersten Wegs (`take: 'preTurnMax'`, R12.2b). */
+  preTurn: Partial<Record<SignalId, Extremes>>
   frames: number
   visSum: number
   visN: number
@@ -107,12 +129,14 @@ export function openCycle(model: MotionModel, start: FrameSample | null): ModelA
     startT: start?.t ?? null,
     turn: {},
     turnT: null,
+    last: {},
     turnKey: null,
     ext: {},
+    preTurn: {},
     frames: 0,
     visSum: 0,
     visN: 0,
-    views: { side: 0, front: 0, unclear: 0 },
+    views: { side: 0, front: 0, oblique: 0, unclear: 0 },
     phase: 0,
     phaseSince: null,
     phases: [],
@@ -160,7 +184,8 @@ export function addSample(acc: ModelAccumulator, model: MotionModel, f: FrameSam
     phase,
     phaseSince,
     phases,
-    ...(isTurn ? { turn: vals, turnT: f.t, turnKey } : {}),
+    last: vals,
+    ...(isTurn ? { turn: vals, turnT: f.t, turnKey, preTurn: ext } : {}),
   }
 }
 
@@ -178,13 +203,31 @@ export function modelPoints(model: MotionModel) {
   return [...pts]
 }
 
-/** Wert eines Merkmals in diesem Zyklus; null, wenn nicht messbar. */
+/** Merkmale, die erst nach der Zählung entschieden werden (`take: 'afterMax'`). */
+export const afterRequirements = (model: MotionModel): MotionRequirement[] => model.requires.filter((r) => r.take === 'afterMax')
+
+/** Wert eines Merkmals in diesem Zyklus; null, wenn nicht messbar (bei `afterMax`: erst nach der Zählung, `resolveAfter`). */
 export function takeValue(acc: ModelAccumulator, r: Pick<MotionRequirement, 'signal' | 'take'>): number | null {
   const e = acc.ext[r.signal]
   const start = acc.start[r.signal]
   const level = LEVEL_SIGNALS.has(r.signal)
   const scale = level ? acc.startTorso : 1
   switch (r.take) {
+    case 'end':
+      return level ? null : (acc.last[r.signal] ?? null)
+    case 'afterMax':
+      return null
+    case 'preTurnMax': {
+      const p = acc.preTurn[r.signal]
+      return p && !level ? robustMax(p) : null
+    }
+    case 'dropPerKnee': {
+      const k0 = acc.start.knee
+      const k1 = acc.turn.knee
+      if (!e || start == null || !scale || k0 == null || k1 == null) return null
+      const bend = Math.max(DROP_PER_KNEE_MIN_DEG, k0 - k1)
+      return (start - robustMin(e)) / scale / (1 - Math.cos((bend * Math.PI) / 360))
+    }
     case 'start':
       return level ? null : (start ?? null)
     case 'turn':
@@ -204,10 +247,32 @@ export function takeValue(acc: ModelAccumulator, r: Pick<MotionRequirement, 'sig
 
 const round2 = (v: number) => Math.round(v * 100) / 100
 
+function result(r: MotionRequirement, v: number | null): RequirementResult {
+  return { id: r.id, signal: r.signal, take: r.take, op: r.op, bound: r.value, value: v == null ? null : round2(v), met: v == null ? null : r.op === 'atLeast' ? v >= r.value : v <= r.value }
+}
+
+/** Überwiegende Ansicht unter den eingeordneten Bildern (seitlich, von vorn, schräg) und ihr Anteil. */
 function majorityView(views: Record<FrameView, number>): { view: FrameView; share: number } {
-  const known = views.side + views.front
+  const known = views.side + views.front + views.oblique
   if (known === 0) return { view: 'unclear', share: 0 }
-  return views.side >= views.front ? { view: 'side', share: views.side / known } : { view: 'front', share: views.front / known }
+  const view: FrameView = views.side >= views.front && views.side >= views.oblique ? 'side' : views.front >= views.oblique ? 'front' : 'oblique'
+  return { view, share: views[view] / known }
+}
+
+/**
+ * Passt die Ansicht des Zyklus zur Regel? «view»: überwiegend die
+ * gegenteilige Ansicht (Anteil an seitlich + vorn, wie bis R12.2);
+ * «oblique»: das Modell trägt schräge Aufstellung nicht und schräg plus
+ * gegenteilig überwiegen (R12.2b). null = bewertbar.
+ */
+function viewConflict(model: MotionModel, views: Record<FrameView, number>, want: CameraView): 'view' | 'oblique' | null {
+  if (want === 'any') return null
+  const opposite = want === 'side' ? views.front : views.side
+  const sideFront = views.side + views.front
+  if (sideFront > 0 && opposite / sideFront >= VIEW_CONFLICT_SHARE) return 'view'
+  const known = sideFront + views.oblique
+  if (!model.oblique.assessable && known > 0 && (opposite + views.oblique) / known >= VIEW_CONFLICT_SHARE) return 'oblique'
+  return null
 }
 
 /**
@@ -224,10 +289,7 @@ export function assessCycle(model: MotionModel, acc: ModelAccumulator, view: Cam
     view: seen,
     viewShare: round2(share),
   }
-  const requirements: RequirementResult[] = model.requires.map((r) => {
-    const v = takeValue(acc, r)
-    return { id: r.id, signal: r.signal, take: r.take, op: r.op, bound: r.value, value: v == null ? null : round2(v), met: v == null ? null : r.op === 'atLeast' ? v >= r.value : v <= r.value }
-  })
+  const requirements: RequirementResult[] = model.requires.map((r) => result(r, takeValue(acc, r)))
   const known = requirements.filter((r) => r.met != null)
   const fulfilment = known.length ? round2(known.filter((r) => r.met).length / known.length) : null
   const sequence = model.sequence.length ? acc.phases : null
@@ -235,15 +297,42 @@ export function assessCycle(model: MotionModel, acc: ModelAccumulator, view: Cam
   const unassessable = (reason: UnassessableReason) => out('unassessable', reason)
 
   if (acc.frames < MIN_CYCLE_FRAMES) return unassessable('fewFrames')
-  if (view !== 'any' && seen !== 'unclear' && seen !== view && share >= VIEW_CONFLICT_SHARE) return unassessable('view')
+  const conflict = viewConflict(model, acc.views, view)
+  if (conflict) return unassessable(conflict)
   if (quality.visibility != null && quality.visibility < MIN_MEAN_VISIBILITY) return unassessable('lowVisibility')
   const failed = requirements.find((r) => r.met === false)
   if (failed) return out('rejected', failed.id)
-  if (requirements.some((r) => r.met == null)) return unassessable('occluded')
+  // Merkmale nach der Zählung sind hier offen (nicht «verdeckt»): `resolveAfter`.
+  if (requirements.some((r) => r.met == null && r.take !== 'afterMax')) return unassessable('occluded')
   if (model.sequence.length && acc.phase < model.sequence.length) {
     // Phasen, deren Signale nie messbar waren, sind verdeckt — nicht «falsch».
     const missing = model.sequence.slice(acc.phase).some((p) => p.when.some((c) => acc.ext[c.signal] == null))
     return missing ? unassessable('occluded') : out('rejected', 'sequence')
   }
   return out('counted', null)
+}
+
+/**
+ * Merkmale nach der Zählung (`take: 'afterMax'`) entscheiden (R12.2b).
+ * `best`: größter Wert je Signal seit der Zählung (das Bild der Zählung
+ * eingeschlossen). Solange `final` falsch ist, entscheidet nur ein
+ * erfülltes Merkmal (dann zählt der Zyklus); mit `final` (Fenster vorbei,
+ * nächster Zyklus, Satzende) entscheidet auch ein nicht erfülltes («passt
+ * nicht») oder nie messbares («verdeckt»). null = weiter warten.
+ */
+export function resolveAfter(model: MotionModel, a: CycleAssessment, best: Signals, final: boolean): CycleAssessment | null {
+  const after = afterRequirements(model)
+  const byId = new Map(after.map((r) => [r, result(r, best[r.signal] ?? null)]))
+  const requirements = a.requirements.map((q) => {
+    const r = after.find((x) => x.id === q.id && x.signal === q.signal && x.take === q.take)
+    return r ? (byId.get(r) as RequirementResult) : q
+  })
+  const results = [...byId.values()]
+  const known = requirements.filter((r) => r.met != null)
+  const fulfilment = known.length ? round2(known.filter((r) => r.met).length / known.length) : null
+  if (results.every((r) => r.met === true)) return { ...a, requirements, fulfilment, verdict: 'counted', reason: null }
+  if (!final) return null
+  const failed = results.find((r) => r.met === false)
+  if (failed) return { ...a, requirements, fulfilment, verdict: 'rejected', reason: failed.id }
+  return { ...a, requirements, fulfilment, verdict: 'unassessable', reason: 'occluded' }
 }

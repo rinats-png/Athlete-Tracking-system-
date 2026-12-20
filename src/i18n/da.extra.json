@@ -5525,7 +5525,8 @@
       "lowVisibility": "genkendelse usikker",
       "fewFrames": "for få billeder",
       "sequence": "forløb ufuldstændigt",
-      "landing": "landing efter springet"
+      "landing": "landing efter springet",
+      "oblique": "kameraet står skråt – stil det præcis fra siden eller forfra"
     },
     "req": {
       "trunkUpright": "overkrop oprejst",
@@ -5553,7 +5554,11 @@
       "legsStraight": "ben strakte",
       "kneesBent": "knæ bøjede",
       "seated": "siddende stilling",
-      "shouldersElevated": "skuldre hævet"
+      "shouldersElevated": "skuldre hævet",
+      "hipFollowsKnee": "hoften sænkes med knæet",
+      "otherHandLow": "den anden hånd bliver nede",
+      "handsBelowHead": "hænder under hovedhøjde",
+      "upperArmInPlane": "overarm ikke mod kameraet"
     }
   }
 }

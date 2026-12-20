@@ -45,8 +45,8 @@
 import { ANGLES, anglePoints, CAMERA_EXERCISE_BY_ID, CAMERA_EXERCISES, CAMERA_ONLY_PREFIX, isDegreeMeasure, POSE_INDEX, type AngleId, type BodyPoint, type CameraExercise, type CameraView, type FeatureId, type PointRef, type PositionCondition, type TechniqueCriterion } from '@/data/cameraExercises'
 import type { PlanMode } from '@/domain/planMode'
 import { DEFAULT_STREAM, startStream, stepStream, flushStream, smoothSeries, type StreamState } from '@/domain/smoothing'
-import { addSample, assessCycle, modelPoints, openCycle, type FrameSample, type ModelAccumulator } from '@/domain/motionModels/evaluate'
-import { frameSignals, pointsVisibility } from '@/domain/motionModels/signals'
+import { addSample, afterRequirements, AFTER_WINDOW_S, assessCycle, modelPoints, openCycle, resolveAfter, type FrameSample, type ModelAccumulator } from '@/domain/motionModels/evaluate'
+import { frameSignals, pointsVisibility, type Signals } from '@/domain/motionModels/signals'
 import { motionModelFor } from '@/domain/motionModels/models'
 import type { CycleAssessment, DevelopmentStage, MotionModel, UnassessableReason } from '@/domain/motionModels/types'
 
@@ -55,6 +55,12 @@ export type RepPattern = 'squat' | 'hinge' | 'push' | 'pull'
 export interface Landmark {
   x: number
   y: number
+  /**
+   * Geschätzte Tiefe laut Erkennung (kleiner = näher an der Kamera, im
+   * Maßstab von x); optional, nur für die Ansicht der Bewegungsmodelle
+   * (`motionModels/signals.frameView`, R12.2b).
+   */
+  z?: number
   /** Sichtbarkeit 0..1 laut Erkennung. */
   visibility?: number
 }
@@ -401,9 +407,17 @@ export interface RepState {
   afterFlight: boolean
   /** Gezählter Zyklus nach einer Flugphase, der erst mit der nächsten Flugphase zählt. */
   pending: Rep | null
+  /**
+   * Zyklus, dessen Modell ein Merkmal NACH der Zählung verlangt
+   * (`take: 'afterMax'`, R12.2b): er zählt, sobald es erfüllt ist; `best` =
+   * größte Werte seit der Zählung, `until` = Ende des Fensters (s).
+   */
+  awaiting?: { rep: Rep; until: number; best: Signals } | null
+  /** Höhe des «rise»-Punkts in den letzten Bildern (Median gegen Ausreißer, R12.2b). */
+  riseRecent?: number[]
 }
 
-export const startReps = (): RepState => ({ phase: 'top', top: null, topT: null, bottom: null, bottomT: null, reps: [], lastT: null, ranges: {}, margins: {}, before: {}, baseline: null, seenT: null, gapS: 0, skipped: [], lastSkipped: false, startSample: null, acc: null, airborne: false, afterFlight: false, pending: null })
+export const startReps = (): RepState => ({ phase: 'top', top: null, topT: null, bottom: null, bottomT: null, reps: [], lastT: null, ranges: {}, margins: {}, before: {}, baseline: null, seenT: null, gapS: 0, skipped: [], lastSkipped: false, startSample: null, acc: null, airborne: false, afterFlight: false, pending: null, awaiting: null, riseRecent: [] })
 
 /** Ein wartender Landungszyklus ohne folgende Flugphase: Abfangen des letzten Sprungs, zählt nicht. */
 function landingSkipped(s: RepState): RepState {
@@ -413,8 +427,50 @@ function landingSkipped(s: RepState): RepState {
   return { ...s, pending: null, skipped: [...s.skipped, { startT: p.startT, turnT: p.turnT, endT: p.endT, romDeg: p.romDeg, assessment }] }
 }
 
-/** Satzende für den Zähler: Wartendes auflösen (eine Landung ohne folgenden Sprung zählt nicht). */
-export const settleReps = (s: RepState): RepState => (s.pending ? landingSkipped(s) : s)
+/**
+ * Einen Zyklus, der auf ein Merkmal nach der Zählung wartet, mit dem
+ * nächsten Bild fortschreiben bzw. (`final`) abschließen: erfüllt → zählt,
+ * sonst nicht gezählt mit Grund (R12.2b).
+ */
+function settleAwaiting(s: RepState, model: MotionModel | null, sample: FrameSample | null, t: number, final: boolean): RepState {
+  const w = s.awaiting
+  if (!w) return s
+  if (!model || !w.rep.assessment) return { ...s, awaiting: null, reps: [...s.reps, { ...w.rep, index: s.reps.length + 1 }], lastSkipped: false }
+  const best: Signals = { ...w.best }
+  if (sample) {
+    for (const r of afterRequirements(model)) {
+      const v = sample.signals.values[r.signal]
+      if (v != null && (best[r.signal] == null || v > (best[r.signal] as number))) best[r.signal] = v
+    }
+  }
+  const done = resolveAfter(model, w.rep.assessment, best, final || t > w.until)
+  if (!done) return { ...s, awaiting: { ...w, best } }
+  const rep: Rep = { ...w.rep, assessment: done }
+  if (done.verdict === 'counted') return { ...s, awaiting: null, reps: [...s.reps, { ...rep, index: s.reps.length + 1 }], lastSkipped: false }
+  return { ...s, awaiting: null, skipped: [...s.skipped, { startT: rep.startT, turnT: rep.turnT, endT: rep.endT, romDeg: rep.romDeg, assessment: done }], lastSkipped: true }
+}
+
+/**
+ * Satzende für den Zähler: Wartendes auflösen (eine Landung ohne folgenden
+ * Sprung zählt nicht; ein Merkmal nach der Zählung, das bis hier nicht
+ * erfüllt ist, entscheidet jetzt). `rule` seit R12.2b, für das Modell.
+ */
+export function settleReps(s: RepState, rule: CameraExercise = DEFAULT_RULE): RepState {
+  let out = s.awaiting ? settleAwaiting(s, motionModelFor(rule.id), null, s.lastT ?? 0, true) : s
+  if (out.pending) out = landingSkipped(out)
+  return out
+}
+
+/**
+ * Bilder, aus deren Median die Höhe des «rise»-Punkts (Flugphase) gerechnet
+ * wird (R12.2b). Verarbeitungsgrenze: ein einzelnes Ausreißerbild des
+ * Knöchels setzte bis dahin die Ausgangslage zu tief (ein Bild genügte), und
+ * jeder folgende Stand galt als Flugphase — im Prüfstand R12.3 zählten so 11
+ * von 16 Landungen mit (validierung.md §8.2 Nr. 3). Der Median aus drei
+ * Bildern übergeht ein einzelnes Ausreißerbild in beide Richtungen; eine
+ * Flugphase dauert selbst bei 10 Bildern/s mehrere Bilder.
+ */
+const RISE_MEDIAN_N = 3
 
 /** Benötigte Punkte je Regel, einmal gerechnet (für die Sichtbarkeit je Bild). */
 const pointsCache = new WeakMap<CameraExercise, BodyPoint[]>()
@@ -439,10 +495,12 @@ const DEFAULT_RULE = patternRule('squat')
 
 const better = (old: number | null | undefined, v: number | null): number | null => (v == null ? (old ?? null) : old == null ? v : Math.max(old, v))
 
-function accumulate(into: Partial<Record<FeatureId, number | null>>, conds: PositionCondition[], ctx: FrameContext | undefined, baseline: Baseline | null) {
+/** `riseY`: geglättete Höhe des «rise»-Punkts (Median, `RISE_MEDIAN_N`); null = nicht messbar. */
+function accumulate(into: Partial<Record<FeatureId, number | null>>, conds: PositionCondition[], ctx: FrameContext | undefined, baseline: Baseline | null, riseY: number | null) {
   const out = { ...into }
   for (const c of conds) {
-    const m = ctx?.landmarks ? conditionMargin(c, ctx.landmarks, ctx.side, baseline) : null
+    const t = c.test
+    const m = !ctx?.landmarks ? null : t.kind === 'rise' ? (riseY == null || !baseline ? null : (baseline.y - riseY) / baseline.scale - t.fraction) : conditionMargin(c, ctx.landmarks, ctx.side, baseline)
     out[c.feature] = better(out[c.feature], m)
   }
   return out
@@ -487,12 +545,22 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
   const beforeConds = rule.conditions.filter((c) => c.window === 'before')
   const afterConds = rule.conditions.filter((c) => c.window === 'after')
 
-  // Ausgangslage für «rise»: der tiefste Stand des Punkts (Füße am Boden).
+  // Ausgangslage für «rise»: der tiefste Stand des Punkts (Füße am Boden), aus dem Median der letzten Bilder.
   const riseCond = rule.conditions.find((c) => c.test.kind === 'rise')
+  let riseY: number | null = null
   if (riseCond && lm && ctx) {
     const b = baselineFor(riseCond, lm, ctx.side, ctx.aspect)
-    if (b && (!s.baseline || b.y > s.baseline.y)) s = { ...s, baseline: b }
+    if (b) {
+      const recent = [...(s.riseRecent ?? []).slice(-(RISE_MEDIAN_N - 1)), b.y]
+      s = { ...s, riseRecent: recent }
+      if (recent.length === RISE_MEDIAN_N) {
+        riseY = [...recent].sort((a, c) => a - c)[RISE_MEDIAN_N >> 1]
+        if (!s.baseline || riseY > s.baseline.y) s = { ...s, baseline: { y: riseY, scale: b.scale } }
+      }
+    }
   }
+  // Ein Zyklus, der auf ein Merkmal nach der Zählung wartet, sieht jedes Bild (R12.2b).
+  if (s.awaiting) s = settleAwaiting(s, model, sample, t, false)
 
   if (s.phase === 'top') {
     const top = s.top == null ? x : Math.max(s.top, x)
@@ -500,12 +568,13 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
     const baseline = s.baseline
     // «after» gehört zur letzten gezählten Wiederholung (nicht, wenn der letzte Zyklus nicht gezählt wurde)
     // bzw. zum wartenden Landungszyklus.
-    const target = s.pending ?? (s.reps.length && !s.lastSkipped ? s.reps[s.reps.length - 1] : null)
+    const target = s.pending ?? s.awaiting?.rep ?? (s.reps.length && !s.lastSkipped ? s.reps[s.reps.length - 1] : null)
     if (afterConds.length && target && lm) {
-      const margins = accumulate(Object.fromEntries(afterConds.map((c) => [c.feature, target.features[c.feature] === true ? 1 : target.features[c.feature] === false ? -1 : null])), afterConds, ctx, s.baseline)
+      const margins = accumulate(Object.fromEntries(afterConds.map((c) => [c.feature, target.features[c.feature] === true ? 1 : target.features[c.feature] === false ? -1 : null])), afterConds, ctx, s.baseline, riseY)
       const features = { ...target.features }
       for (const c of afterConds) features[c.feature] = toFeature(margins[c.feature])
       if (s.pending) s = { ...s, pending: { ...target, features } }
+      else if (s.awaiting) s = { ...s, awaiting: { ...s.awaiting, rep: { ...target, features } } }
       else s = { ...s, reps: [...s.reps.slice(0, -1), { ...target, features }] }
       // Sprünge: Flugphase nach dem Zyklus. Ein wartender Landungszyklus war zugleich Ausholen — er zählt jetzt.
       const landing = model?.landing
@@ -514,7 +583,7 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
         if (s.pending) s = { ...s, reps: [...s.reps, { ...s.pending, index: s.reps.length + 1 }], pending: null, lastSkipped: false }
       }
     }
-    const before = beforeConds.length ? accumulate(s.before, beforeConds, ctx, baseline) : s.before
+    const before = beforeConds.length ? accumulate(s.before, beforeConds, ctx, baseline, riseY) : s.before
     // Ausgangsstellung fürs Modell: das letzte Bild nahe dem Start (mit Körperpunkten).
     const startSample = nearTop && hasSignals ? sample : s.startSample
     if (x < top - amp / 2) {
@@ -525,16 +594,18 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
         acc = openCycle(model, startSample)
         if (sample) acc = addSample(acc, model, sample, x)
       }
-      // Ein wartender Landungszyklus ohne folgende Flugphase war nur das Abfangen.
-      const settled = s.pending ? landingSkipped(s) : s
-      const fresh: RepState = { ...settled, top, topT: s.topT ?? t, phase: 'down', bottom: x, bottomT: t, baseline, before, ranges: {}, margins: accumulate({}, repConds, ctx, baseline), gapS: gap, startSample, acc, afterFlight: s.airborne, airborne: false }
+      // Ein wartender Landungszyklus ohne folgende Flugphase war nur das Abfangen;
+      // ein Merkmal nach der Zählung, das bis zum nächsten Zyklus nicht erfüllt ist, entscheidet jetzt.
+      let settled = s.awaiting ? settleAwaiting(s, model, null, t, true) : s
+      if (settled.pending) settled = landingSkipped(settled)
+      const fresh: RepState = { ...settled, top, topT: s.topT ?? t, phase: 'down', bottom: x, bottomT: t, baseline, before, ranges: {}, margins: accumulate({}, repConds, ctx, baseline, riseY), gapS: gap, startSample, acc, afterFlight: s.airborne, airborne: false }
       return recordAngles(fresh)
     }
     return recordAngles({ ...s, top, topT: nearTop ? t : (s.topT ?? t), baseline, before, ranges: nearTop ? {} : s.ranges, startSample })
   }
 
   const top = s.top ?? x
-  s = recordAngles({ ...s, margins: accumulate(s.margins, repConds, ctx, s.baseline) })
+  s = recordAngles({ ...s, margins: accumulate(s.margins, repConds, ctx, s.baseline, riseY) })
   if (s.bottom == null || x < s.bottom) {
     const acc = model && s.acc && sample ? addSample(s.acc, model, sample, x) : s.acc
     return { ...s, phase: 'down', bottom: x, bottomT: t, acc }
@@ -592,6 +663,8 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
     }
     // Nach einer Flugphase: erst zählen, wenn wieder eine folgt (sonst Abfangen der Landung).
     if (model?.landing && s.afterFlight) return { ...s, ...after, pending: rep, lastSkipped: false }
+    // Merkmal nach der Zählung (R12.2b): warten, ab dem Bild der Zählung.
+    if (model && assessment && afterRequirements(model).length) return settleAwaiting({ ...s, ...after, awaiting: { rep, until: t + AFTER_WINDOW_S, best: {} }, lastSkipped: false }, model, sample, t, false)
     return { ...s, ...after, reps: [...s.reps, rep], lastSkipped: false }
   }
   return { ...s, phase: 'up' }
@@ -617,6 +690,55 @@ export interface CounterState {
   stream: StreamState<FrameContext>
   reps: RepState
   quality: CounterQualityState
+  /** Für den Satz gebundene Seite des Zählwinkels (R12.2b); null bis zum ersten erkannten Winkel. */
+  side?: SideBinding | null
+}
+
+/**
+ * Seite, auf der der Zählwinkel gemessen wird, für den Satz gebunden
+ * (R12.2b; Befund R11/R12.3: die Seite sprang mit der Sichtbarkeit von Bild
+ * zu Bild). `since`: seit wann die andere Seite klar besser sichtbar bzw.
+ * die gebundene nicht messbar ist (s); null = nicht.
+ */
+export interface SideBinding {
+  side: 0 | 1
+  since: number | null
+}
+
+/**
+ * Wechsel der gebundenen Seite: die andere Seite ist um mindestens 0,2
+ * sichtbarer (oder die gebundene nicht messbar), und zwar mindestens 0,5 s
+ * ohne Unterbrechung. Erkennungsparameter: von vorn sind beide Seiten etwa
+ * gleich sichtbar (im Prüfstand R12.3 0,97 ± 0,02 — die Wahl je Bild folgte
+ * dort dem Rauschen); seitlich liegt die abgewandte Seite deutlich darunter
+ * (0,4–0,5). 0,5 s ist etwa ein Weg einer Wiederholung: kürzer ist eine
+ * Verdeckung (Arm vor dem Körper, Gerät), die die Glättung überbrückt.
+ * Nicht an Aufnahmen vermessen.
+ */
+export const SIDE_SWITCH_VIS = 0.2
+export const SIDE_SWITCH_S = 0.5
+
+/**
+ * Zählgröße auf der gebundenen Seite (R12.2b). «higher» (die höhere Hand)
+ * und «spread» (beide Seiten zugleich) wählen wie bisher je Bild.
+ */
+export function boundAngle(id: AngleId, lm: Landmark[] | null, aspect: number, bind: SideBinding | null, t: number): { best: { angle: number; side: 0 | 1 } | null; bind: SideBinding | null } {
+  const spec = ANGLES[id]
+  if (!lm || spec.kind === 'spread' || (spec.kind === 'height' && spec.pick === 'higher')) return { best: bestAngle(id, lm, aspect), bind }
+  const r = [angleOnSide(id, lm, 0, aspect), angleOnSide(id, lm, 1, aspect)] as const
+  if (!bind) {
+    const side: 0 | 1 | null = r[0] && (!r[1] || r[0].vis >= r[1].vis) ? 0 : r[1] ? 1 : null
+    return side == null ? { best: null, bind: null } : { best: { angle: (r[side] as { angle: number }).angle, side }, bind: { side, since: null } }
+  }
+  const mine = r[bind.side]
+  const otherSide: 0 | 1 = bind.side === 0 ? 1 : 0
+  const other = r[otherSide]
+  const clearlyBetter = other != null && (mine == null || other.vis >= mine.vis + SIDE_SWITCH_VIS)
+  const keep = (since: number | null) => ({ best: mine ? { angle: mine.angle, side: bind.side } : null, bind: { side: bind.side, since } })
+  if (!clearlyBetter) return keep(null)
+  const since = bind.since ?? t
+  if (t - since >= SIDE_SWITCH_S) return { best: { angle: other.angle, side: otherSide }, bind: { side: otherSide, since: null } }
+  return keep(since)
 }
 
 /**
@@ -634,17 +756,18 @@ export interface CounterQualityState {
 
 const QUALITY_KEEP = 150
 
-export const startCounter = (rule: CameraExercise): CounterState => ({ rule, stream: startStream<FrameContext>(), reps: startReps(), quality: { dts: [], resid: [], lastT: null } })
+export const startCounter = (rule: CameraExercise): CounterState => ({ rule, stream: startStream<FrameContext>(), reps: startReps(), quality: { dts: [], resid: [], lastT: null }, side: null })
 
 const keep = (xs: number[], v: number) => (xs.length >= QUALITY_KEEP ? [...xs.slice(xs.length - QUALITY_KEEP + 1), v] : [...xs, v])
 
 /**
- * Ein Bild verarbeiten: Winkel der besser sichtbaren Seite, Ausreisser
- * raus, zweiseitig geglättet, dann gezählt. Verdeckte Bilder (null) werden
- * kurz überbrückt; länger verdeckt zählt nichts.
+ * Ein Bild verarbeiten: Winkel der für den Satz gebundenen Seite (zuerst
+ * die besser sichtbare, `boundAngle`), Ausreisser raus, zweiseitig
+ * geglättet, dann gezählt. Verdeckte Bilder (null) werden kurz überbrückt;
+ * länger verdeckt zählt nichts.
  */
 export function stepCounter(state: CounterState, t: number, landmarks: Landmark[] | null, aspect = 1): CounterState {
-  const best = bestAngle(state.rule.count, landmarks, aspect)
+  const { best, bind } = boundAngle(state.rule.count, landmarks, aspect, state.side ?? null, t)
   const ctx: FrameContext = { landmarks, side: best?.side ?? 0, aspect, raw: best?.angle ?? null }
   const { state: stream, out } = stepStream(state.stream, t, best?.angle ?? null, ctx, DEFAULT_STREAM)
   let reps = state.reps
@@ -657,14 +780,14 @@ export function stepCounter(state: CounterState, t: number, landmarks: Landmark[
     reps = stepReps(reps, o.t, o.value, state.rule, o.payload)
     if (o.value != null && o.payload.raw != null) quality = { ...quality, resid: keep(quality.resid, o.payload.raw - o.value) }
   }
-  return { ...state, stream, reps, quality }
+  return { ...state, stream, reps, quality, side: bind }
 }
 
 /** Satzende: die noch gepufferten Bilder zählen. */
 export function finishCounter(state: CounterState): CounterState {
   let reps = state.reps
   for (const o of flushStream(state.stream, DEFAULT_STREAM)) reps = stepReps(reps, o.t, o.value, state.rule, o.payload)
-  return { ...state, stream: startStream<FrameContext>(), reps: settleReps(reps) }
+  return { ...state, stream: startStream<FrameContext>(), reps: settleReps(reps, state.rule) }
 }
 
 const medianOf = (xs: number[]): number => {
