@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { emptyData } from '../src/lib/store/schema'
-import type { Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
 
 /**
  * Google Fonts blockieren.
@@ -327,3 +327,22 @@ export async function openProfileViaNav(page: Page) {
   await nav.getByRole('button', { name: 'Mehr' }).click()
   await page.locator('main a[href="/profil"]').first().click()
 }
+
+/**
+ * Querformat ist der Blickmodus der Vollbild-Bühnen (`src/features/workout/Stage.tsx`,
+ * `LAND_HIDE`): «Handy quer an der Wand — dann nur Phase und Zahl». Bedient wird hochkant.
+ *
+ * Im flachen Querformat (Höhe ≤ 540 px, Projekt `phone-landscape`) prüft das, dass die
+ * genannten Bedienelemente quer wirklich ausgeblendet sind, und dreht dann das Telefon
+ * wie der Nutzer auf hochkant. In allen anderen Lagen tut es nichts. So prüfen dieselben
+ * Abläufe im Querformat das beabsichtigte Verhalten, statt an ausgeblendeten Knöpfen zu
+ * scheitern (R12.0; offene Bedienmöglichkeiten im Querformat: Entscheidung A18).
+ */
+export async function querBlickDannHochkant(page: Page, querAusgeblendet: string[]) {
+  const vp = page.viewportSize()
+  if (!vp || vp.width <= vp.height || vp.height > 540) return
+  for (const id of querAusgeblendet) await expect(page.getByTestId(id)).toBeHidden()
+  await page.setViewportSize({ width: vp.height, height: vp.width })
+  for (const id of querAusgeblendet) await expect(page.getByTestId(id)).toBeVisible()
+}
+
