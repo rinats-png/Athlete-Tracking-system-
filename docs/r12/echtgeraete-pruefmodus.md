@@ -429,7 +429,18 @@ platform, os_version, device_model, browser, browser_version, standalone,
 app_version, training_plan, raw_frames, note, skipped_frames,
 brightness_median, quality_warnings, battery_status, battery_start_pct,
 battery_end_pct, charging_start, charging_end, pressure_status,
-pressure_states, energy_bin_s, fps_timeline, proc_ms_timeline`
+pressure_states, energy_bin_s, fps_timeline, proc_ms_timeline,
+eval_method, reps_2d, reps_raeumlich, reps_adaptiv, view_changes,
+perspective_stage`
+
+- R12.19a hat die sechs Spalten ab `eval_method` **angehängt**: das im
+  Durchgang gewählte Hauptverfahren (`2d` Standard; `raeumlich`/`adaptiv`
+  experimentell), die Zahl, die jedes der drei Verfahren auf denselben
+  Bildern parallel gezählt hat, die Ansichtswechsel im Satz und die
+  häufigste Perspektivstufe (`zuverlaessig`, `eingeschraenkteZusatzwerte`,
+  `eingeschraenktBeobachtbar`, `nichtBewertbar`). In der JSON stehen sie
+  unter `telemetry.evaluation` (fehlt in älteren Durchgängen). Methoden und
+  Messungen: `docs/r12/raeumlich.md`.
 
 - R12.5 hat die letzten drei Spalten **angehängt**; alle früheren behalten
   ihren Platz. `quality_warnings`: Hinweis und Anteil der Stichproben, mit

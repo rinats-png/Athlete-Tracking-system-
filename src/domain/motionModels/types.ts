@@ -176,6 +176,17 @@ export interface MotionModel {
   oblique: { assessable: boolean; why: string }
 }
 
+/**
+ * Perspektivstufe eines Zyklus (R12.19a, docs/r12/raeumlich.md §5):
+ * - `zuverlaessig`: Ansicht wie verlangt, Wiederholung und Zusatzwerte auswertbar.
+ * - `eingeschraenkteZusatzwerte`: schräg aufgenommen; die Wiederholung ist über die
+ *   Pflichtmerkmale erkennbar und zählt, perspektivisch nicht messbare Zusatzwerte
+ *   (Technikmerkmale, Biomechanik) entfallen und sind als entfallen gekennzeichnet.
+ * - `eingeschraenktBeobachtbar`: überwiegend die gegenteilige Ansicht; nicht gezählt.
+ * - `nichtBewertbar`: zu wenige Bilder, verdeckt oder unsichere Erkennung.
+ */
+export type PerspectiveStage = 'zuverlaessig' | 'eingeschraenkteZusatzwerte' | 'eingeschraenktBeobachtbar' | 'nichtBewertbar'
+
 /** `oblique` (R12.2b): überwiegend schräg aufgenommen, das Modell trägt das nicht. */
 /**
  * `workingHandMissing` (R12.19b): einarmige Übung, in den meisten Bildern nur
@@ -225,6 +236,8 @@ export interface CycleAssessment {
   quality: CycleQuality
   /** Anteil erfüllter, messbarer Pflichtmerkmale (0..1); null ohne messbare Merkmale. */
   fulfilment: number | null
+  /** Perspektivstufe (R12.19a); fehlt bei Bewertungen von vor R12.19a. */
+  perspective?: PerspectiveStage
   /**
    * Hinweise als Textschlüssel unter `motionModel.hint.<id>` (8 Sprachen), z. B.
    * nicht erfüllte Hinweis-Merkmale (`advisory`) oder die fehlende Arbeitshand

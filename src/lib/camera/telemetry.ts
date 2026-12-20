@@ -140,6 +140,13 @@ export interface TelemetrySummary {
   adjustTaps: number
   /** Zahl beim «Satz fertig» ohne Korrektur (null: nicht fertig gemeldet). */
   autoReps: number | null
+  /**
+   * R12.19a: Auswertung des Satzes — Hauptverfahren, Zahl je parallel
+   * gezähltem Verfahren (2D, räumlich, adaptiv; gleiche Bilder, gleiche
+   * Vorverarbeitung), Ansichtswechsel und häufigste Perspektivstufe.
+   * Null, solange nicht fertig gemeldet (und in älteren Mitschnitten).
+   */
+  evaluation?: SetEvaluation | null
   errors: TelemetryError[]
   detectErrors: number
   /** Kamerabilder, die die adaptive Leistung bewusst ausließ (Teil von `droppedFrames`). */
@@ -184,6 +191,13 @@ export interface PipelineMeta {
   throttled: boolean
 }
 
+export interface SetEvaluation {
+  method: string
+  methods: Partial<Record<string, number>>
+  viewChanges: number
+  stage: string | null
+}
+
 export interface CameraTelemetry {
   setPipeline(p: Partial<PipelineMeta>): void
   pipeline(): PipelineMeta
@@ -191,7 +205,7 @@ export interface CameraTelemetry {
   stage(s: TelemetryStage, t: number | null): void
   rep(r: TelemetryRep): void
   adjust(delta: number): void
-  finish(autoReps: number): void
+  finish(autoReps: number, evaluation?: SetEvaluation): void
   setupPassed(): void
   startAnyway(): void
   error(code: string, message: string, t?: number | null): void
@@ -315,6 +329,7 @@ export function createTelemetry(opts: TelemetryOptions = {}): CameraTelemetry {
   let adjust = 0
   let adjustTaps = 0
   let autoReps: number | null = null
+  let evaluation: SetEvaluation | null = null
   const errors: TelemetryError[] = []
   let detectErrors = 0
   let skipped = 0
@@ -421,8 +436,9 @@ export function createTelemetry(opts: TelemetryOptions = {}): CameraTelemetry {
       adjust += delta
       adjustTaps++
     },
-    finish(n) {
+    finish(n, ev) {
       autoReps = n
+      evaluation = ev ? { ...ev, methods: { ...ev.methods } } : null
       if (lastT != null) {
         closeLoss(lastT)
         closeStageClock(lastT)
@@ -504,6 +520,7 @@ export function createTelemetry(opts: TelemetryOptions = {}): CameraTelemetry {
         adjust,
         adjustTaps,
         autoReps,
+        evaluation,
         errors: errors.map((e) => ({ ...e, t: e.t != null && firstT != null ? Math.round(e.t - firstT) : null })),
         detectErrors,
         skippedFrames: skipped,

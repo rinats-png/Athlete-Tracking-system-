@@ -4794,6 +4794,23 @@
         "low": "Le téléphone est très bas",
         "high": "Le téléphone est très haut"
       },
+      "fix": {
+        "left": "Coupé à gauche de l'image : décale un peu le téléphone vers la gauche ou rapproche-toi du centre de l'image.",
+        "right": "Coupé à droite de l'image : décale un peu le téléphone vers la droite ou rapproche-toi du centre de l'image.",
+        "up": "Coupé en haut : place le téléphone plus haut ou recule d’un pas.",
+        "down": "Coupé en bas : place le téléphone plus bas ou recule d’un pas.",
+        "back": "Trop près : éloigne le téléphone ou recule d’un pas."
+      },
+      "viewOblique": {
+        "side": "En biais par rapport à la caméra : les répétitions sont comptées, les valeurs supplémentaires sont omises. Pour toutes les valeurs, mets-toi de profil face à la caméra.",
+        "front": "En biais par rapport à la caméra : les répétitions sont comptées, les valeurs supplémentaires sont omises. Pour toutes les valeurs, mets-toi face à la caméra."
+      },
+      "stage": {
+        "zuverlaessig": "Fiable",
+        "eingeschraenkteZusatzwerte": "Valeurs supplémentaires limitées",
+        "eingeschraenktBeobachtbar": "Partiellement observable",
+        "nichtBewertbar": "Non évaluable"
+    },
       "ref": {
         "within": "Amplitude dans ta référence (± {{u}}).",
         "change": "Amplitude par rapport à ta référence : {{delta}} (± {{u}})."
@@ -5553,7 +5570,9 @@
       "adjusted": "Repris avec −1/+1 : {{count}}",
       "actual": "Réellement faites",
       "save": "Enregistrer le passage",
-      "discard": "Rejeter"
+      "discard": "Rejeter",
+      "methods": "Par méthode : 2D {{d2}} · spatiale {{raeumlich}} · adaptative {{adaptiv}}",
+      "perspective": "Vue : {{stage}} · changements de vue : {{changes}}"
     },
     "runs": {
       "title": "Passages",
@@ -5708,6 +5727,13 @@
       "proc": "Détection (ms) par {{s}} s",
       "unavailable": "non disponible"
     },
+    "method": {
+      "title": "Analyse",
+      "hint": "La 2D est la méthode standard. Spatiale et adaptative utilisent la profondeur estimée et sont expérimentales. En mode contrôle, les trois comptent toujours en parallèle.",
+      "2d": "2D (standard)",
+      "raeumlich": "Spatiale (expérimentale)",
+      "adaptiv": "Adaptative (expérimentale)"
+  },
     "guided": {
       "title": "Procédure de test guidée",
       "intro": "Quatorze étapes pour la recette sur le {{device}}. Pour chaque étape : lire les instructions, les exécuter, noter le résultat. L'app saisit elle-même les mesures, dans la mesure où le navigateur les fournit.",

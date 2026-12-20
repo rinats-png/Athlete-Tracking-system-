@@ -15,7 +15,7 @@
  */
 import type { CameraView } from '@/data/cameraExercises'
 import { LEVEL_SIGNALS, SIGNAL_POINTS, type FrameSignals, type FrameView, type SignalId, type Signals } from './signals'
-import type { CycleAssessment, HintId, MotionModel, MotionRequirement, PhaseCondition, PhaseId, RequirementResult, UnassessableReason } from './types'
+import type { CycleAssessment, HintId, PerspectiveStage, MotionModel, MotionRequirement, PhaseCondition, PhaseId, RequirementResult, UnassessableReason } from './types'
 
 /**
  * Unter so vielen Bildern mit Körperpunkten ist ein Zyklus nicht bewertbar.
@@ -328,6 +328,20 @@ function viewConflict(model: MotionModel, views: Record<FrameView, number>, want
 }
 
 /**
+ * Perspektivstufen (R12.19a). Schräg aufgenommene Zyklen eines Modells, das
+ * schräg nicht voll auswertet (`oblique.assessable` falsch), sperren nicht
+ * mehr pauschal: Sie werden über die Pflichtmerkmale bewertet und zählen,
+ * wenn die Wiederholung selbst erkennbar ist; die Zusatzwerte entfallen
+ * (`eingeschraenkteZusatzwerte`). Überwiegt die gegenteilige Ansicht, bleibt
+ * der Zyklus nicht bewertbar (`eingeschraenktBeobachtbar`, Grund `view`).
+ */
+function perspectiveOf(conflict: 'view' | 'oblique' | null, reason: CycleAssessment['reason']): PerspectiveStage {
+  if (conflict === 'view') return 'eingeschraenktBeobachtbar'
+  if (reason === 'occluded' || reason === 'lowVisibility' || reason === 'fewFrames') return 'nichtBewertbar'
+  return conflict === 'oblique' ? 'eingeschraenkteZusatzwerte' : 'zuverlaessig'
+}
+
+/**
  * Den Zyklus bewerten. `view` ist die Ansicht, die die Zählregel verlangt.
  * Reihenfolge: zu wenige Bilder → falsche Ansicht → unsichere Erkennung →
  * Merkmale (ein gemessenes, nicht erfülltes Merkmal entscheidet; ein nicht
@@ -352,6 +366,7 @@ export function assessCycle(model: MotionModel, acc: ModelAccumulator, view: Cam
   const known = deciding.filter(({ q }) => q.met != null)
   const fulfilment = known.length ? round2(known.filter(({ q }) => q.met).length / known.length) : null
   const sequence = model.sequence.length ? acc.phases : null
+  const conflict = acc.frames < MIN_CYCLE_FRAMES ? null : viewConflict(model, acc.views, view)
   const hints: HintId[] = []
   for (const { r, q } of model.requires.map((r, i) => ({ r, q: requirements[i] }))) {
     if (r.advisory && q.met === false && r.id === 'seated' && !hints.includes('notSeated')) hints.push('notSeated')
@@ -359,13 +374,12 @@ export function assessCycle(model: MotionModel, acc: ModelAccumulator, view: Cam
   }
   const out = (verdict: CycleAssessment['verdict'], reason: CycleAssessment['reason'], extra: HintId[] = []): CycleAssessment => {
     const h = [...hints, ...extra.filter((x) => !hints.includes(x))]
-    return { verdict, reason, requirements, sequence, quality, fulfilment, ...(h.length ? { hints: h } : {}) }
+    return { verdict, reason, requirements, sequence, quality, fulfilment, perspective: perspectiveOf(conflict, reason), ...(h.length ? { hints: h } : {}) }
   }
   const unassessable = (reason: UnassessableReason, extra: HintId[] = []) => out('unassessable', reason, extra)
 
   if (acc.frames < MIN_CYCLE_FRAMES) return unassessable('fewFrames')
-  const conflict = viewConflict(model, acc.views, view)
-  if (conflict) return unassessable(conflict)
+  if (conflict === 'view') return unassessable(conflict)
   if (quality.visibility != null && quality.visibility < MIN_MEAN_VISIBILITY) return unassessable('lowVisibility')
   const failed = deciding.find(({ q }) => q.met === false)
   if (failed) {

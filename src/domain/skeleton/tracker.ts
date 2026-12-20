@@ -77,6 +77,13 @@ export interface TrackedFrame extends SkeletonFrame {
    */
   measured: readonly (ImagePoint | null)[]
   measuredWorld: readonly (WorldPoint | null)[] | null
+  /**
+   * Die Rohpunkte dieses Bilds nach der Seitenzuordnung, ungeglättet, ungeprüft und auch dort
+   * vorhanden, wo der Punkt nicht messbar war (geschätzt, verdeckt, außerhalb des Bilds). Für
+   * Nutzer, die selbst über die Sichtbarkeit entscheiden (Zähler, R12.19a `motionPipeline`);
+   * verworfene Punkte kennzeichnet `status`.
+   */
+  sided: readonly (ImagePoint | null)[]
   /** Je Punkt: was in diesem Bild geschah. */
   status: readonly PointStatus[]
   tracking: TrackingState
@@ -246,7 +253,7 @@ export function stepTracker(state: TrackerState, t: number, frame: SkeletonFrame
     const last = state.lastOutput
     const out: TrackedFrame = last
       ? { ...last, events: [{ kind: 'staleFrame' }] }
-      : { t, aspect: frame?.aspect ?? 1, image: new Array(LANDMARK_COUNT).fill(null), world: null, measured: new Array(LANDMARK_COUNT).fill(null), measuredWorld: null, depthEstimated: true, status: new Array(LANDMARK_COUNT).fill('missing'), tracking: state.tracking, identity: state.identity, sides: 'unknown', scale: null, events: [{ kind: 'staleFrame' }] }
+      : { t, aspect: frame?.aspect ?? 1, image: new Array(LANDMARK_COUNT).fill(null), world: null, measured: new Array(LANDMARK_COUNT).fill(null), measuredWorld: null, sided: new Array(LANDMARK_COUNT).fill(null), depthEstimated: true, status: new Array(LANDMARK_COUNT).fill('missing'), tracking: state.tracking, identity: state.identity, sides: 'unknown', scale: null, events: [{ kind: 'staleFrame' }] }
     return { state, frame: out }
   }
 
@@ -448,6 +455,7 @@ export function stepTracker(state: TrackerState, t: number, frame: SkeletonFrame
     world: world.some((w) => w != null) ? world : null,
     measured,
     measuredWorld: measuredWorld.some((w) => w != null) ? measuredWorld : null,
+    sided: f ? f.image : new Array(LANDMARK_COUNT).fill(null),
     depthEstimated: true,
     status,
     tracking: s.tracking,

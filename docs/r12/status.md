@@ -316,4 +316,5 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 - **R12.19c** Tempo/Umfang getrennt, Vorzeichen an 18 Stellen, eigene Referenzwiederholungen.
 - **R12.19h** Prüfung unter Auslieferungsbedingungen, 17/17 je Bau, zod ohne eval.
 - R12.19e zusammengeführt (20.12.): GPU-Rückfall bei Kontextverlust (0/10 → 20/20 erholt), offener Bild-Rückruf in `videoPose.ts` behoben, 8 Belastungsfälle, Band im Worker, Akku-Vorgabewert nicht mehr als Messung; Reste in `docs/r12/performance.md` §12. Am integrierten Bau 78 Prüffälle bestanden.
-- Offen: R12.19a (Skelett, räumlich), danach f/g.
+- R12.19a zusammengeführt (20.12.): ein Weg für Livepfad, Prüfmodus und Prüfstand (`motionPipeline`, `motionSession`, Prüffall `tests/motion/einWeg.spec.ts`); Perspektive in vier Stufen; räumlich/adaptiv nur im Prüfmodus («experimentell»), Standard bleibt 2D (adaptiv: mehr Verwechslungen, `docs/r12/raeumlich.md`). Beim Zusammenführen behoben: `schema.ts` importierte `referenceReps.ts` und zog so den Zähler ins Startpaket; jetzt aus `referenceRecord.ts` (r12Performance grün). Geprüft: 352 Fachlogik- und 41 Oberflächen-Prüffälle bestanden.
+- Offen: R12.19f (Integrationsprüfung), danach g; Entscheidung `CALIBRATION_ALGO` erhöhen (Kalibrierung läuft jetzt über die Vorverarbeitung).
