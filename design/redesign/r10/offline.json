@@ -1,0 +1,17 @@
+{
+  "online": {
+    "kontrolliert": true,
+    "cacheNamen": [
+      "workbox-precache-v2-http://127.0.0.1:4173/",
+      "testbilder"
+    ],
+    "bilderImCache": 19
+  },
+  "offline": {
+    "liste": 128,
+    "sichtbareBilder": 5,
+    "geladen": 5
+  },
+  "detailOffline": true,
+  "trainingOffline": "Kniebeuge (Back Squat)\n\nSatz 2 von 3 · 92,5 kg × 5"
+}

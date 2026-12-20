@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
-import { CUTOUT_SMALL_KEYS, CUTOUT_VERSION, CUTOUT_WIDTHS, EXERCISE_CUTOUT_KEYS, SMALL_WIDTHS, EXERCISE_IMAGE_KEYS, cutoutUrlIn, exerciseCutoutUrl, exerciseImageKey, exerciseImageUrl, exerciseThumbUrl, pictureProps } from '../src/data/exerciseImages'
+import { CUTOUT_SMALL_KEYS, CUTOUT_VERSION, CUTOUT_WIDTHS, EXERCISE_CUTOUT_KEYS, SMALL_WIDTHS, EXERCISE_IMAGE_KEYS, cutoutUrlIn, exerciseCutoutUrl, exerciseImageKey, exerciseImageUrl, exerciseThumbUrl, pictureProps, NEUTRAL_IMAGE } from '../src/data/exerciseImages'
 import { EXERCISES } from '../src/data/exercises'
 import { LEGACY_TO_REGISTRY, REGISTRY_TO_LEGACY } from '../src/data/library/legacyExerciseMap'
 
@@ -167,4 +167,27 @@ test('R9 Übersichten: nur Freisteller oder neutrales Ersatzbild, Klimmzug nie m
   expect(pictureProps(NEUTRAL_IMAGE, 48)).toEqual({ src: '/bilder/kydon-neutral-klein.svg', 'data-neutral': '' })
   expect(pictureProps(NEUTRAL_IMAGE, 220)).toEqual({ src: NEUTRAL_IMAGE })
   expect(existsSync(new URL('../public/bilder/kydon-neutral-klein.svg', import.meta.url))).toBe(true)
+})
+
+/** R10.5: alle 128 Datenbankübungen einzeln geprüft. Drei Motive sind
+ *  fachlich zurückgestellt (design/redesign/r10/kostenprotokoll.md) und
+ *  zeigen bewusst das neutrale Ersatzbild statt eines irreführenden Fotos. */
+const R10_ZURUECKGESTELLT = ['EX_STR_BAR_013_PENDLAY_RUDERN', 'EX_CORE_112_COPENHAGEN_ADDUKTION', 'EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE']
+
+test('R10.5 Bildzuordnung: 125 Freisteller mit allen Dateien, 3 zurückgestellt neutral', () => {
+  expect(REGISTRY.length).toBe(128)
+  const ohne: string[] = []
+  for (const id of REGISTRY) {
+    const url = exerciseCutoutUrl(id)
+    if (!url) { ohne.push(id); continue }
+    const key = /\/uebungen\/(.+?)-\d+\.webp/.exec(url)?.[1]
+    expect(key, id).toBeTruthy()
+    for (const w of CUTOUT_WIDTHS) expect(existsSync(new URL(`../public/uebungen/${key}-${w}.webp`, import.meta.url)), `${id} ${w}`).toBe(true)
+    expect(exerciseThumbUrl(id), id).toBe(url)
+  }
+  expect(ohne.sort()).toEqual([...R10_ZURUECKGESTELLT].sort())
+  for (const id of R10_ZURUECKGESTELLT) {
+    expect(EXERCISE_CUTOUT_KEYS.has(id)).toBe(false)
+    expect(exerciseThumbUrl(id)).toBe(NEUTRAL_IMAGE)
+  }
 })

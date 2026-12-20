@@ -450,3 +450,93 @@ Bildzuordnung, fehlende Dateien, Alphakanal und Breiten: `tests/exerciseImages.s
 
 Noch am echten Gerät: Bildschirmleser (TalkBack/VoiceOver) mit der neuen Dezimaleingabe, Systemschriftgröße,
 Update einer bestehenden Installation (neuer Service Worker, `?v=r9`) — strukturell geprüft, nicht am Gerät.
+
+## R10 – Restserie, Planfehler, Dezimaleingabe, Übungsdatenbank, Abschluss (20.12.)
+
+Grundlage R9 (`9106f9c`), Zweig `kydon-redesign`. Kostenfreigabe Variante A: höchstens 80 Credits
+einschließlich aller Wiederholungen — verbraucht **76,0** (Kontostand 1152,3 → 1076,3). Kein Merge, kein
+Deployment, keine Servermigration. Die fachliche Freigabe der Übungsbilder bleibt ausdrücklich separat.
+
+### 1. Restserie (R10.1)
+
+| | Anzahl |
+|---|---:|
+| geplant (alle noch neutralen Datenbankübungen) | 64 |
+| Bilder erzeugt (Seedream 5.5, 2K, 1:1, transparent) | 76 |
+| aufgenommen | **61** |
+| verworfen (Gründe je Fassung im Protokoll) | 15 |
+| zurückgestellt — bleiben neutral: Pendlay-Rudern, Copenhagen-Adduktion, Einbeiniger Hop | 3 |
+| Freisteller gesamt | **125 von 128** |
+
+Vorrang wie beauftragt: Aktives Beinschwingen im ersten, A-/B-Skip im zweiten Anlauf. Protokoll,
+Ausschuss und Anmerkungen: `design/redesign/r10/kostenprotokoll.md`; Prompts `r10/prompts.json`
+(`serie.py`); Originale `r10/originale/` (nicht ausgeliefert); Kontaktbögen aller 61 Motive bei
+40/64/92 px hell und dunkel: `r10/kontakt/kontaktbogen-{1..4}.webp`. Prüffall «R10.5 Bildzuordnung»
+(`tests/exerciseImages.spec.ts`) prüft alle 128 Übungen einzeln: 125 mit allen vier Breiten, genau die drei
+zurückgestellten neutral.
+
+### 2. Plan-Übungskennungen (R10.2)
+
+15 Verweise `EX_PLYO_093` im 5-km- und 10-km-Plan → `EX_SPD_093_A_SKIP_B_SKIP` (Quelle
+`content/library/…v4_1.json`, Pläne, Übersetzungen in 7 Sprachen neu verschlüsselt). Neu:
+`exerciseTextRefs` und `PlanAudit.unresolvedTextRefs` (`src/domain/library.ts`); Prüffälle verlangen für
+alle 16 Pläne und alle Übersetzungen, dass jede Kennung auflösbar ist (`tests/library.spec.ts`).
+
+### 3. Dezimaleingabe (R10.3)
+
+«92 5» wurde zu 925. Jetzt `readInputNumber` (`src/lib/format.ts`): leer, unvollständig («92,»), gültig,
+ungültig — nie still umgedeutet. Komma und Punkt; Tausendertrenner-Form («1.250» in de) ungültig statt
+1250; Einfügen bleibt sichtbar und wird markiert; Pfeiltasten in Schrittweite innerhalb min/max;
+`aria-invalid`, `aria-valuetext` und ein Hinweis für Bildschirmleser (`validation.notANumber`, 8 Sprachen).
+Prüffälle `tests/decimal.spec.ts`.
+
+### 4. Übungsdatenbank mobil und «Als Nächstes» (R10.4)
+
+`mockups/r10-exdb.spec.ts`, 390 × 844; Aufnahmen und Messwerte `design/redesign/r10/datenbank/{vorher,nachher}/`.
+
+| | vorher | nachher |
+|---|---:|---:|
+| Oberkante der Liste | 962 px (unter dem Bildschirm) | 338 px |
+| ganz sichtbare Übungen beim Öffnen | **0** | **4** |
+| Höhe eines Eintrags / Vorschaubild | 143 px / 127 × 127 | 60 px / 40 × 40 |
+
+Suche immer oben; Schnellmuster in einer seitlich scrollbaren Zeile; erweiterte Filter (Muster, Gerät,
+Kategorie, Komplexität, «allein ausführbar») im zuklappbaren Glasfeld (`k-glass`, Blattform, grünes Licht,
+`aria-expanded`); aktive Filter als entfernbare Marken mit Zähler und «Alle zurücksetzen» (die Suche bleibt).
+
+Ursache der übergroßen Vorschaubilder: in R9 (`d4e9413`) war die Regel
+`.image-card__img[data-cutout]` durch einen eingeschobenen Kommentar zu `img[data-cutout]` zerfallen und
+machte jedes Freistellerbild 40 % seines Behälters breit — auch Satzkarte, Bühne und «Als Nächstes».
+Behoben in `training.css`; Satzkarte und Bühne danach nachgesehen (`nachher/satz-karte-360`, `buehne-360`).
+
+«Als Nächstes»: Name oben (höchstens zwei Zeilen), Satz und Last darunter, jede Angabe unteilbar
+(«92,5 kg × 5», «Satz 2 von 3»); Prüffall bei 360 px (`tests/workout.spec.ts`).
+
+### 5. Ladevolumen, Cache, Offline, Breiten (R10.5)
+
+Ladevolumen (`mockups/r9-messung.spec.ts`, gleiche Methode wie R9, Rohdaten `design/redesign/r10/messung.json`):
+alle Übersichten bis auf die Übungsbibliothek unverändert zu R9. Übungsbibliothek ganz durchgescrollt
+109 → **271 KB** (102 statt 41 Freisteller, je Bild die 80-px-Breite, 2–3 KB); Summe der 12 Übersichten
+342 → **508 KB** (R8: 12 842 KB). Kaltstart 1465 KB, 8 Antworten, keine Originale. Vorab-Cache des Service
+Workers unverändert 440 Dateien, 11,59 MB — `/uebungen/` (502 Dateien, 4,0 MB) wird nicht vorab geladen,
+sondern beim ersten Ansehen («CacheFirst», höchstens 600 Einträge, also Platz für alle Breiten).
+`CUTOUT_VERSION` bleibt `r9`: R10 fügt nur neue Dateinamen hinzu und überschreibt keine.
+
+Offline (`mockups/r10-offline.spec.ts`, Ergebnis `r10/offline.json`): Übungsdatenbank einmal mit Netz
+geöffnet (19 Bilder im Cache), dann Netz getrennt und neu geladen — 128 Einträge, alle 5 sichtbaren Bilder
+aus dem Cache, Übungsdetail (A-/B-Skip) erreichbar, freies Training mit «92,5» × 5 erfasst und Pause mit
+«Als Nächstes» angezeigt.
+
+Breiten und Sprachen (`mockups/r9-breiten.spec.ts`): 12 Übersichten × 8 Sprachen × 360/390 px = 192
+Ansichten, **kein Befund** (`r10/breiten.json`, Aufnahmen `r10/breiten/`). `checkLocale` für alle 7
+Übersetzungen stimmig (neu: `lib.filter.{toggle,active,reset,remove,selfShort}`, `validation.notANumber`).
+
+### 6. Prüfung
+
+`npm run lint` grün. Volle Suite gegen den Endbau, Telefon, Tablet und Desktop in einem Lauf (30,8 min):
+**6260 grün, 0 rot, 40 übersprungen** (nur andere Breiten). Danach neu hinzugekommen und auf drei Geräten
+grün: «R10.5 Bildzuordnung» (`tests/exerciseImages.spec.ts`, 36 Fälle).
+
+Offen: fachliche Freigabe aller 125 Motive (separat); drei zurückgestellte Motive (Foto oder
+Schemazeichnung); `EX_STR_ACC_033` Name «Hip Thrust Maschine/Sissy Squat» passt nicht zum Inhalt
+(Kabel-Beinbeuger) — in der Registry zu klären; Bildschirmleser und Systemschrift am echten Gerät.

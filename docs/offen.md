@@ -35,12 +35,13 @@ Stand: 19. Dezember 2026
 
 ## Redesign (Zweig `kydon-redesign`, nur Sicherung — kein Merge, kein Deployment)
 
-Stand und Belege: `docs/redesign.md` (Aufgaben R0–R9, Abschnitte «Abnahme», «R7», «R8», «R9»).
+Stand und Belege: `docs/redesign.md` (Aufgaben R0–R10, Abschnitte «Abnahme», «R7» bis «R10»).
 
 | Wartet auf dich | Warum |
 |---|---|
-| Fachliche Abnahme der 62 R9-Motive durch einen Trainer (`design/redesign/r9/kontakt/los{1,2,3}.png`), besonders Frontkniebeuge und Hang Power Clean | bisher nur KI-Sichtprüfung, keine Expertenfreigabe |
-| Kostenplan restliche 64 Datenbankübungen (`design/redesign/r9/kostenplan-rest.md`: 80 / 77 / 41 Credits je Variante) | nicht freigegeben; bis dahin neutrales Ersatzbild |
+| Fachliche Abnahme aller 125 Freisteller durch einen Trainer (R9: `design/redesign/r9/kontakt/`, R10: `r10/kontakt/kontaktbogen-{1..4}.webp`), besonders Frontkniebeuge, Hang Power Clean, Clean Pull, A-Skip | bisher nur KI-Sichtprüfung, keine Expertenfreigabe |
+| Drei zurückgestellte Motive (Pendlay-Rudern, Copenhagen-Adduktion, Einbeiniger Hop): Foto oder Schemazeichnung? | Modell zeigte sie wiederholt fachlich falsch; bis dahin neutrales Ersatzbild |
+| `EX_STR_ACC_033`: Name «Hip Thrust Maschine/Sissy Squat», Inhalt Kabel-Beinbeuger — was ist gemeint? | Bild zeigt den Inhalt; Registry fachlich klären |
 | Merge in den Hauptzweig und Deployment | nur mit gesonderter Freigabe |
 
 | Wartet auf mich | Stand |
@@ -48,7 +49,6 @@ Stand und Belege: `docs/redesign.md` (Aufgaben R0–R9, Abschnitte «Abnahme», 
 | Bildschirmleser-Durchgang (TalkBack/VoiceOver) und Systemschriftgröße am Telefon | braucht ein echtes Gerät; strukturell geprüft (`docs/redesign.md`, R7) |
 | Glas auf schwächeren Android-Geräten messen | braucht ein echtes Gerät; Simulation (CPU × 4) ohne Befund |
 | Kamera und Sensoren visuell | blockiert ohne echtes Gerät; funktional über `cameraCounter` geprüft |
-| Serie einspielen nach Freigabe: je Motiv `freisteller.py`, Schlüssel in `EXERCISE_CUTOUT_KEYS`, Prüffall `exerciseImages` | Pfad, Werkzeug, Prüffall und Serienplan stehen (`docs/uebungsbilder.md`) |
 
 ## Wartet auf dich
 

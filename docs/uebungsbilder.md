@@ -24,10 +24,12 @@ Licht und gleiche Kleidung für alle Motive, Gerät vollständig, keine Partikel
   (`src/data/testImages.ts`), Karten über `CoverImage`; ausführliche Anleitungen weiter `exerciseImageUrl`
   (Sequenz). `pictureProps` liefert das srcset je Anzeigegröße (40/44/48/64/92 px). Auf Fotos keine Filter,
   keine Invertierung, keine Mischmodi.
-- Stand (R9, 19.12.): **64 Freisteller** von 128 Datenbankübungen — alle Übungen der Plan-Vorlagen sind
-  abgedeckt. Originale `design/redesign/r9/originale/` (R8-Piloten `r8/piloten/`), Prompts
-  `r9/prompts.json`, Kosten und Sichtprüfung `r9/kostenprotokoll.md`. Die übrigen 64: Kostenplan
-  `r9/kostenplan-rest.md` (nicht freigegeben).
+- Stand (R10, 20.12.): **125 Freisteller** von 128 Datenbankübungen (R8/R9: 64, R10: 61). Zurückgestellt,
+  weil das Modell sie wiederholt fachlich falsch zeigte, und darum beim neutralen Ersatzbild:
+  Pendlay-Rudern, Copenhagen-Adduktion, Einbeiniger Hop (Empfehlung: Foto oder Schemazeichnung). Originale
+  `design/redesign/r{9,10}/originale/` (R8-Piloten `r8/piloten/`), Prompts `r{9,10}/prompts.json`, Kosten,
+  Ausschuss und Sichtprüfung `r{9,10}/kostenprotokoll.md`, Kontaktbögen `r10/kontakt/`. Prüffall
+  «R10.5 Bildzuordnung» prüft alle 128 einzeln. **Die fachliche Freigabe aller Motive steht aus.**
 
 ## Beine (13)
 
