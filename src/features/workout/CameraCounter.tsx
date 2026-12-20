@@ -6,7 +6,7 @@ import { comparableView, fromCounterSummary, poseModelId, toPastSets, type Motio
 import { newId } from '@/lib/store/localStore'
 import { isDegreeMeasure, type BodyPoint, type CameraExercise } from '@/data/cameraExercises'
 import { planMode } from '@/domain/planMode'
-import { setStrain } from '@/domain/feedback'
+import { lossLine, setStrain } from '@/domain/feedback'
 import { collectNewReps, FEATURE_FAMILIES, pushBiomechFrame, setObservations, startBiomech, type BiomechState, type RepFeatures } from '@/domain/biomech'
 import { useCalibrations } from './useCalibrations'
 import { loadPoseDetector, type PoseDetector, type PoseModel, type WorldPoint } from '@/lib/pose'
@@ -21,7 +21,7 @@ import { cn } from '@/lib/utils'
 import { formatNumber } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
 import { Row } from '@/components/ui/Row'
-import { CameraFeedback, SetFeedbackSummary, setSummaryFor, type FeedbackHandle } from './feedback'
+import { CameraFeedback, lossLineText, SetFeedbackSummary, setSummaryFor, type FeedbackHandle } from './feedback'
 
 /**
  * Kamera zählt mit (Mockups «Vorher: aufstellen und prüfen», «Die Kamera
@@ -563,14 +563,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
   // Rechnet eine kleine künstliche Prüfung: nur, wenn sich die Wiederholungen ändern.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const loss = useMemo(() => cameraVelocityLoss(counter.current), [reps.reps.length, reps.reps.at(-1)?.timed])
-  const lossText =
-    reps.reps.length < 2
-      ? t('workout.camera.lossNone')
-      : !loss || loss.bandPct == null
-        ? t('workout.camera.lossUnknown')
-        : loss.withinNoise
-          ? t('workout.camera.lossNoise', { band: formatNumber(loss.bandPct, locale, 0) })
-          : t('workout.camera.loss', { percent: formatNumber(loss.percent, locale, 0), band: formatNumber(loss.bandPct, locale, 0) })
+  const lossText = lossLineText(lossLine(reps.reps.length, loss), t, locale)
   const maxSpeed = Math.max(1, ...reps.reps.filter((r) => r.timed).map((r) => r.speed))
   const bars = Math.max(target ?? 0, reps.reps.length, 1)
 

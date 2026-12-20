@@ -4702,6 +4702,7 @@
       "tempo": "Tempo per repetisjon · relativt",
       "estimate": "Anslag",
       "loss": "Tempotap i settet så langt −{{percent}} % (målefeil ±{{band}} prosentpoeng). En sammenligning med andre dager kommer først når målefeilen din er kjent.",
+      "gain": "Tempo i settet så langt +{{percent}} % sammenlignet med starten av settet (målefeil ±{{band}} prosentpoeng) – det er ikke noe synlig tempotap.",
       "lossNone": "Tempoet vises fra andre repetisjon.",
       "lossNoise": "Forskjellen ligger så langt innenfor målefeilen (±{{band}} prosentpoeng) – det er ikke noe synlig tempotap.",
       "lossUnknown": "Tempotap kan ikke bestemmes: for få sikkert gjenkjente bilder.",

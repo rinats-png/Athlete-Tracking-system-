@@ -4702,6 +4702,7 @@
       "tempo": "Velocidad por repetición · relativa",
       "estimate": "Estimación",
       "loss": "Pérdida de velocidad en la serie hasta ahora −{{percent}} % (error de medición ±{{band}} puntos porcentuales). La comparación con otros días llega cuando se conozca tu error de medición.",
+      "gain": "Velocidad en la serie hasta ahora +{{percent}} % respecto al inicio de la serie (error de medición ±{{band}} puntos porcentuales): no se aprecia pérdida de velocidad.",
       "lossNone": "La velocidad aparece a partir de la segunda repetición.",
       "lossNoise": "Hasta ahora la diferencia está dentro del error de medición (±{{band}} puntos porcentuales): no se aprecia pérdida de velocidad.",
       "lossUnknown": "No se puede determinar la pérdida de velocidad: muy pocos fotogramas reconocidos con seguridad.",

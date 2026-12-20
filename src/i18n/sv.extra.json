@@ -4702,6 +4702,7 @@
       "tempo": "Tempo per repetition · relativt",
       "estimate": "Uppskattning",
       "loss": "Tempoförlust i setet hittills −{{percent}} % (mätfel ±{{band}} procentenheter). En jämförelse med andra dagar kommer först när ditt mätfel är känt.",
+      "gain": "Tempo i setet hittills +{{percent}} % jämfört med början av setet (mätfel ±{{band}} procentenheter) – ingen tempoförlust syns.",
       "lossNone": "Tempot visas från andra repetitionen.",
       "lossNoise": "Skillnaden ligger hittills inom mätfelet (±{{band}} procentenheter) – ingen tempoförlust syns.",
       "lossUnknown": "Tempoförlusten kan inte bestämmas: för få säkert igenkända bilder.",

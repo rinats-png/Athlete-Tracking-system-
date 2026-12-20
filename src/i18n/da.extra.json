@@ -4702,6 +4702,7 @@
       "tempo": "Tempo pr. gentagelse · relativt",
       "estimate": "Skøn",
       "loss": "Tempotab i sættet indtil nu −{{percent}} % (målefejl ±{{band}} procentpoint). En sammenligning med andre dage kommer først, når din målefejl er kendt.",
+      "gain": "Tempo i sættet indtil nu +{{percent}} % i forhold til starten af sættet (målefejl ±{{band}} procentpoint) – der ses intet tempotab.",
       "lossNone": "Tempoet vises fra anden gentagelse.",
       "lossNoise": "Forskellen ligger indtil nu inden for målefejlen (±{{band}} procentpoint) – der ses intet tempotab.",
       "lossUnknown": "Tempotab kan ikke bestemmes: for få sikkert genkendte billeder.",
