@@ -163,4 +163,103 @@ ohne die Ausgangsvariante zu ändern. Das ist nicht umgesetzt und braucht eine E
 
 - `tests/motion/teilwiederholung.spec.ts`: Einheit, vier Klassen, Vorher-Nachher je Übung, Version.
 - `tests/motion/einWeg.spec.ts`: App-Ablauf und Prüfstand verwerfen dieselben Zyklen aus demselben Grund; die App setzt keine eigene Schwelle.
+- `tests/motion/teilwiederholung-faelle.spec.ts`: Prüffälle 1.3.0 (Regel, Generator, Gleichheit), Abschnitt «Prüfung 1.3.0».
 - `tools/motion-validation/varianten/varianten.test.mjs`: Nachentscheid `romRel` 0,5 = Schutz der App.
+
+## Prüfung 1.3.0 (Teilwiederholungsschutz, Prüffälle und Vergleich)
+
+Stand: 2026-12-20. Auftrag Punkt 7 der Betreiberanweisung. Ausschließlich synthetische Aufnahmen des
+Generators (Seed 11) und Regel-Folgen in Grad; keine Testgruppen, keine Posenläufe, keine Schwellen oder Parameter geändert.
+Erwartungen stammen aus §1/§2 (Schwelle 0,5 × Median, strikt kleiner), nicht aus dem Code.
+
+Prüffall-Datei: `tests/motion/teilwiederholung-faelle.spec.ts` (33 Testfälle in 22 Fallzeilen, alle bestanden; Befunde als `test.fail`
+mit Begründung, daneben jeweils ein Fall, der das tatsächliche Verhalten festhält).
+
+### Referenzmedian
+
+- **Bildung:** `partialRepCheck(s.reps, romDeg)` in `src/domain/repCounter.ts`. Bezug = Median der `romDeg` der **gezählten**
+  Wiederholungen des laufenden Satzes (`s.reps`). Bei gerader Anzahl das Mittel der beiden mittleren Werte.
+  Verworfene Zyklen (`skipped`) sind nicht im Bezug. Die erste Wiederholung wird mit leerem Bezug nie beurteilt.
+  Mit einer gezählten Wiederholung ist der Bezug diese selbst.
+- **Satzgrenze:** `startReps` bzw. `restartCounters` setzen den Bezug zurück; es gibt keinen Übertrag zwischen Sätzen.
+- **Schutz gegen eine fehlerhafte Referenz (vorhanden):** Median statt Mittelwert (bei drei und mehr gezählten Wiederholungen
+  verschiebt ein Ausreißer den Median nur um eine Position); verworfene Zyklen gehen nicht ein; absolute Untergrenze
+  `minAmplitudeDeg` (35°) wirkt vor dem Schutz; der Schutz greift nur mit Bewertung (Bewegungsmodell); strikt `<`.
+- **Grenzen (ausdrücklich, durch Prüffälle belegt):**
+  - Ohne gezählte Wiederholung kein Bezug: eine unvollständige erste Wiederholung zählt (Liegestütz 48° bei vollen 95°, Befund).
+    Die zweite Teilwiederholung hat dann die erste als Bezug (Mittel 71,5°) und zählt ebenfalls (Befund).
+  - Bei genau zwei gezählten Wiederholungen ist der Median das Mittel: ein tiefer erster Zyklus (40° statt 100°) senkt die
+    Schwelle auf 35°, eine echte Teilwiederholung von 45° zählt (Befund).
+  - Ein zu großer erster Zyklus (90° statt 40°, Messfehler oder mitgezählte Gegenbewegung) setzt den Bezug so hoch, dass alle
+    vollen Wiederholungen danach verworfen werden (Befund, ausgewiesen als Grenze).
+  - Schleichende Ermüdung (100 → 45° in Fünfer-Schritten) wird nicht erkannt, weil der Bezug mit dem Satz wandert (Befund).
+  - Ein Teil bei Weganteil 0,35 ergibt beim Liegestütz ca. 50 % des Gelenkwinkels (48° von 95°): er liegt an der Schwelle und
+    zählt teils (Befund). Weganteil und Winkelanteil sind nicht gleich.
+
+### Ergebnis je Fall
+
+| # | Fall | Ebene | Ergebnis |
+|---|---|---|---|
+| 1 | Satz mit einer Wiederholung | Regel | bestanden |
+| 2 | Satz mit zwei Wiederholungen, zweite Teil | Regel | bestanden |
+| 3 | Grenze genau 50 % (strikt) | Regel | bestanden |
+| 4 | Erste Wiederholung unvollständig | Regel | **Befund** (zählt; Grenze, kein Bezug) |
+| 5 | Erste zwei Wiederholungen unvollständig | Regel | **Befund** (beide zählen) |
+| 6 | Wechsel voll / verkürzt | Regel | bestanden (45 und 40 verworfen, 60 zählt) |
+| 7 | Ermüdung schrittweise 100 → 45 | Regel | **Befund** (alle zwölf zählen) |
+| 8 | Bewusst verkürzt, ganzer Satz kurz (60°) | Regel | bestanden |
+| 9 | Individuell eingeschränkt (um 70°) | Regel | bestanden |
+| 10 | Ausreißer hoch in den Referenzen (170°) | Regel | bestanden |
+| 11 | Ausreißer tief am Satzanfang (40°, dann 100°, dann 45°) | Regel | **Befund** (45° zählt) |
+| 12 | Ausreißer hoch am Satzanfang (90°, dann 40°) | Regel | **Befund** (volle verworfen, Grenze) |
+| 13 | Schwelle 0,5, Median unverändert | Regel | bestanden |
+| 14 | Satz mit einer Wiederholung (Liegestütz) | Generator | bestanden |
+| 15 | Satz mit zwei Wiederholungen, zweite Teil | Generator | bestanden (46° verworfen, Schwelle 47,5°) |
+| 16 | Voller Satz, mit und ohne Schutz gleich | Generator | bestanden |
+| 17 | Erste Wiederholung unvollständig | Generator | **Befund** (9 statt 8 Zählungen) |
+| 18 | Erste zwei unvollständig | Generator | **Befund** (10 statt 8) |
+| 19 | Wechsel, drei Teile à 0,35 | Generator | **Befund** (2 von 3 verworfen, 9 Zählungen) |
+| 20 | Bewusst verkürzt, Weganteil 0,7 | Generator | bestanden (8/8, nichts verworfen) |
+| 21 | Vergleich App / Prüfmodus / Prüfstand (4 Sätze) | Gleichheit | bestanden, siehe unten |
+| 22 | Prüfstand ohne Schutz (null) | Gleichheit | bestanden: zählt 3, App zählt 2 (erwartet) |
+
+Ergänzende Beobachtungen (nicht Teil des Schutzes, nicht geändert): Bankdrücken erkennt Teilwiederholungen gar nicht als Zyklus,
+Kniebeuge verwirft sie vorher mit `kneeAndHip` (Bewegungsmodell); Kniebeuge verliert bei Weganteil 0,7 vier von acht
+Wiederholungen ebenfalls über `kneeAndHip`, nicht über den Teilwiederholungsschutz (Befund außerhalb dieser Prüfung).
+
+### Warum der Prüfstand nur über partialShare betroffen ist
+
+`admitRep` ist die einzige Aufnahmestelle für alle Wege. Der Schutz hängt an `RepState.partialShare`:
+- Fehlt das Feld (`undefined`), gilt `PARTIAL_REP_MIN_SHARE` (0,5).
+- App (`CameraCounter`) und Prüfmodus rufen `startSession` ohne `partialShare` auf: das Feld fehlt, der Schutz ist aktiv.
+  Quelltextbelege in `tests/motion/einWeg.spec.ts`.
+- Der Prüfstand `tests/motion/zaehler.ts` setzt ebenfalls nichts: der Schutz ist aktiv (gleicher Weg wie die App).
+  Nur wenn ein Aufrufer ausdrücklich `partialShare: null` übergibt, ist er aus. Das tun der Vorher-Nachher-Test
+  (`teilwiederholung.spec.ts`) und der Kern der Varianten.
+- Der Kern `tools/motion-validation/varianten/kern.ts` zählt standardmäßig OHNE Schutz (`null`). Der Nachentscheid `romRel` 0,5
+  wendet ihn danach an. `varianten.test.mjs` belegt die Gleichheit mit dem App-Schutz an den synthetischen Fällen (bestanden).
+  Der Lauf erfolgte mit leerem `KYDON_DATEN`; die Datensatz-Tests wurden dabei übersprungen. Die Sammlung unter `/home/user/kydon-daten` wurde nicht geöffnet.
+
+Der Unterschied ist also ein Schalter, kein zweiter Zählweg: App und Prüfmodus setzen ihn nie, der Prüfstand nur im Vorher-Nachher-Vergleich.
+Befund: Zwei Prüfstand-Pfade haben verschiedene Standards (Test-Zähler mit Schutz, Varianten-Kern ohne). Das ist dokumentiert, aber fehleranfällig.
+
+### Vergleich: gleiche Eingabe, gleiche Entscheidung
+
+Eingabe: vorverarbeitete Punkte (`vorverarbeitet`, Liegestütz, Seed 11), dieselben Punkte für alle Wege.
+- **App-Ablauf:** `startSession` → `countPrepared` je Bild → `finishSession`.
+- **Prüfmodus:** derselbe Ablauf mit `parallel: true`; das Hauptverfahren muss gleich zählen.
+- **Prüfstand:** `kern.zaehle` mit `partialShare: 0.5`, Eingabe dieselben Punkte.
+
+Ergebnis (vier Sätze: voll, zweite Teil, Wechsel, verkürzt 0,7): Umfänge, Zählung und Gründe identisch. Die Prüffälle 21 sind grün.
+
+Zusätzlich geprüft (Probe, nicht als Datei): zwölf Fälle aus vier Übungen (Liegestütz, Kabelrudern, Schulterdrücken, Kniebeuge) mit Rohpunkten als Eingabe:
+Zählungen und Ereignisse stimmen überein. Abweichung: Der Kern auf den ROHEN Generatorpunkten (ohne `motionPipeline`) weicht bei
+einzelnen Umfängen um 1° ab (Schulterdrücken 99/98). Die Entscheidungen bleiben gleich, der Unterschied kommt aus der
+Vorverarbeitung, nicht aus dem Schutz. Nicht geändert (kein echter Fehler im Schutz).
+
+### Offene Punkte
+
+- Befunde 4, 5, 7, 11, 12, 17–19 brauchen eine Entscheidung des Betreibers: Bezug aus Kalibrierung (§8) oder Mindestanzahl gezählter Wiederholungen vor dem Schutz.
+  Kein Umbau ohne Entscheidung; die Schwelle 0,5 bleibt unverändert.
+- Zwei Prüfstand-Standards angleichen (Varianten-Kern und Test-Zähler).
+- Die Datensatz-Prüfungen (MyDeadlift, Mehrfach-Prüfsatz) wurden für diesen Auftrag nicht ausgeführt.
