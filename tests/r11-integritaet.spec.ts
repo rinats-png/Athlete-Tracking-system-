@@ -760,7 +760,8 @@ test.describe('Abgleich in zwei Tabs (gestubbter Server)', () => {
 
 test.describe('Neue App-Fassung', () => {
   test('der Service Worker wartet und übernimmt erst auf Anfrage — kein Neuladen mitten in der Eingabe', () => {
-    const sw = readFileSync('dist/sw.js', 'utf8')
+    // Der geprüfte Bau, nicht ein zufällig liegengebliebenes `dist` (R12.0).
+    const sw = readFileSync(`${process.env.KYDON_DIST ?? 'dist'}/sw.js`, 'utf8')
     // Übernahme nur auf Nachricht (beim nächsten Bildschirmwechsel) ...
     expect(sw).toMatch(/SKIP_WAITING/)
     // ... nicht sofort bei der Installation.

@@ -1,0 +1,327 @@
+{
+  "stand": "R12 Start",
+  "regeln": "docs/r12/agenten-briefing.md",
+  "pakete": [
+    {
+      "id": "R12.0",
+      "titel": "Abschluss und Bereinigung R11",
+      "agent": "Koordinator",
+      "welle": 0,
+      "port": null,
+      "besitzt": [
+        "playwright*.config.ts",
+        "scripts/pruefbau.sh",
+        "mockups/r11-ux.spec.ts",
+        "docs/r12/status.md"
+      ],
+      "quelle": [
+        "docs/r11/abschlussbericht.md",
+        "docs/r11/ux-ui.md"
+      ],
+      "stand": "offen",
+      "basis": null,
+      "zweig": null,
+      "commits": []
+    },
+    {
+      "id": "R12.2",
+      "titel": "Übungsspezifische Bewegungsmodelle, Kamera-Fehlzählungen",
+      "agent": "Bewegungsmodelle",
+      "welle": 1,
+      "port": 4302,
+      "besitzt": [
+        "src/domain/repCounter.ts",
+        "src/data/cameraExercises.ts",
+        "src/domain/motionModels/**",
+        "tests/cameraCounter.spec.ts",
+        "docs/r12/bewegungsmodelle.md"
+      ],
+      "quelle": [
+        "docs/r11/bewegungsanalyse.md"
+      ],
+      "stand": "offen",
+      "basis": null,
+      "zweig": null,
+      "commits": []
+    },
+    {
+      "id": "R12.3",
+      "titel": "Synthetische Bewegungsbibliothek, Verwechslungsmatrix, Validierungsrahmen",
+      "agent": "Negativprüfung",
+      "welle": 1,
+      "port": 4303,
+      "besitzt": [
+        "tests/motion/**",
+        "src/domain/motionValidation.ts",
+        "docs/r12/verwechslungsmatrix.json",
+        "docs/r12/validierung.md"
+      ],
+      "quelle": [
+        "docs/r11/bewegungsanalyse.md"
+      ],
+      "stand": "offen",
+      "basis": null,
+      "zweig": null,
+      "commits": []
+    },
+    {
+      "id": "R12.4",
+      "titel": "Skelettmodul: 33 Punkte, Weltkoordinaten, Filter, Seitentausch, Personenwechsel",
+      "agent": "Skelett",
+      "welle": 1,
+      "port": 4304,
+      "besitzt": [
+        "src/domain/skeleton/**",
+        "tests/skeleton*.spec.ts",
+        "docs/r12/kamera-architektur.md (Abschnitt Skelett)"
+      ],
+      "quelle": [
+        "docs/r11/bewegungsanalyse.md"
+      ],
+      "stand": "offen",
+      "basis": null,
+      "zweig": null,
+      "commits": []
+    },
+    {
+      "id": "R12.17+R12.5",
+      "titel": "Echtgeräte-Prüfmodus (zuerst) und professioneller Kameramodus",
+      "agent": "Kamera",
+      "welle": 1,
+      "port": 4305,
+      "besitzt": [
+        "src/lib/pose.ts",
+        "src/lib/camera/**",
+        "src/features/pruefmodus/**",
+        "src/features/workout/Camera*.tsx",
+        "docs/r12/echtgeraete-pruefmodus.md",
+        "docs/r12/kamera-architektur.md"
+      ],
+      "quelle": [
+        "docs/r11/echtgeraete-pruefplan.md",
+        "docs/r11/bewegungsanalyse.md"
+      ],
+      "stand": "offen",
+      "basis": null,
+      "zweig": null,
+      "commits": []
+    },
+    {
+      "id": "R12.10",
+      "titel": "Professionelle Laufanalyse",
+      "agent": "Lauf",
+      "welle": 1,
+      "port": 4307,
+      "besitzt": [
+        "src/domain/runMetrics.ts",
+        "src/domain/runFinding.ts",
+        "src/features/motion/RunAnalysisScreen.tsx",
+        "tests/runMetrics.spec.ts",
+        "docs/r12/laufanalyse.md"
+      ],
+      "quelle": [
+        "docs/r11/bewegungsanalyse.md"
+      ],
+      "stand": "offen",
+      "basis": null,
+      "zweig": null,
+      "commits": []
+    },
+    {
+      "id": "R12.11",
+      "titel": "Hantelbewegungsanalyse und VBT",
+      "agent": "Hantel",
+      "welle": 1,
+      "port": 4308,
+      "besitzt": [
+        "src/domain/barPath.ts",
+        "src/features/motion/BarPathScreen.tsx",
+        "src/features/motion/barPathRun.ts",
+        "tests/barPath*.ts",
+        "docs/r12/hantelanalyse.md"
+      ],
+      "quelle": [
+        "docs/r11/bewegungsanalyse.md"
+      ],
+      "stand": "offen",
+      "basis": null,
+      "zweig": null,
+      "commits": []
+    },
+    {
+      "id": "R12.12",
+      "titel": "Kamerabasierte Sprungdiagnostik (experimentell), M25",
+      "agent": "Sprung",
+      "welle": 1,
+      "port": 4309,
+      "besitzt": [
+        "src/domain/jump*.ts",
+        "src/features/motion/Jump*.tsx",
+        "tests/jump*.spec.ts",
+        "docs/r12/sprungdiagnostik.md"
+      ],
+      "quelle": [
+        "docs/r11/bewegungsanalyse.md"
+      ],
+      "stand": "offen",
+      "basis": null,
+      "zweig": null,
+      "commits": []
+    },
+    {
+      "id": "R12.13+R12.14",
+      "titel": "Technologie- und Datensatzrecherche",
+      "agent": "Recherche",
+      "welle": 1,
+      "port": null,
+      "besitzt": [
+        "docs/r12/technologievergleich.md",
+        "docs/r12/referenzdatensaetze.md"
+      ],
+      "quelle": [],
+      "stand": "offen",
+      "basis": null,
+      "zweig": null,
+      "commits": []
+    },
+    {
+      "id": "R12.15",
+      "titel": "Sportwissenschaftliche Vertiefung, Abnahmemappe",
+      "agent": "Sportwissenschaft",
+      "welle": 1,
+      "port": 4311,
+      "besitzt": [
+        "docs/r12/sportwissenschaft.md",
+        "docs/r12/abnahmemappe/**",
+        "Quellenfelder in src/data (Regeln, Katalog)"
+      ],
+      "quelle": [
+        "docs/r11/sportwissenschaft.md",
+        "docs/r11/uebungskatalog-pruefung.md",
+        "docs/training-engine.md"
+      ],
+      "stand": "offen",
+      "basis": null,
+      "zweig": null,
+      "commits": []
+    },
+    {
+      "id": "R12.1a",
+      "titel": "Funktionen in Zustand 0–3",
+      "agent": "Funktionen",
+      "welle": 1,
+      "port": 4312,
+      "besitzt": [
+        "nach Funktion; keine Kamera-, Lauf-, Hantel-, Sprungdateien"
+      ],
+      "quelle": [
+        "docs/r11/funktionsmatrix.json"
+      ],
+      "stand": "offen",
+      "basis": null,
+      "zweig": null,
+      "commits": []
+    },
+    {
+      "id": "R12.1b",
+      "titel": "Nutzerabläufe für die 62 Funktionen in Zustand 4",
+      "agent": "Nutzerabläufe",
+      "welle": 1,
+      "port": 4313,
+      "besitzt": [
+        "tests/r12-ablauf-*.spec.ts",
+        "docs/r12/funktionsmatrix.json",
+        "docs/r12/funktionsmatrix.md"
+      ],
+      "quelle": [
+        "docs/r11/funktionsmatrix.json"
+      ],
+      "stand": "offen",
+      "basis": null,
+      "zweig": null,
+      "commits": []
+    },
+    {
+      "id": "R12.6+R12.7",
+      "titel": "Biomechanische Merkmale und individuelle Kalibrierung",
+      "agent": "Biomechanik",
+      "welle": 2,
+      "port": 4314,
+      "besitzt": [
+        "src/domain/biomech/**",
+        "docs/r12/biomechanik.md",
+        "docs/r12/kalibrierung.md"
+      ],
+      "quelle": [],
+      "stand": "offen",
+      "basis": null,
+      "zweig": null,
+      "commits": []
+    },
+    {
+      "id": "R12.8",
+      "titel": "Technikfeedback-Engine",
+      "agent": "Feedback",
+      "welle": 2,
+      "port": 4315,
+      "besitzt": [
+        "src/domain/feedback/**",
+        "docs/r12/technikfeedback.md"
+      ],
+      "quelle": [],
+      "stand": "offen",
+      "basis": null,
+      "zweig": null,
+      "commits": []
+    },
+    {
+      "id": "R12.9",
+      "titel": "Bewegungsdaten speichern und langfristig auswerten",
+      "agent": "Bewegungsdaten",
+      "welle": 2,
+      "port": 4316,
+      "besitzt": [
+        "src/lib/store/schema.ts",
+        "src/domain/motionRecord.ts",
+        "docs/r12/bewegungsdaten.md"
+      ],
+      "quelle": [],
+      "stand": "offen",
+      "basis": null,
+      "zweig": null,
+      "commits": []
+    },
+    {
+      "id": "R12.16",
+      "titel": "Produktqualität, Leistung, Speicherlecks",
+      "agent": "Leistung",
+      "welle": 3,
+      "port": 4317,
+      "besitzt": [
+        "docs/r12/performance.md"
+      ],
+      "quelle": [
+        "docs/r11/performance.md"
+      ],
+      "stand": "offen",
+      "basis": null,
+      "zweig": null,
+      "commits": []
+    },
+    {
+      "id": "R12.18",
+      "titel": "Unabhängige Abschlussprüfung",
+      "agent": "Prüfung",
+      "welle": 3,
+      "port": 4318,
+      "besitzt": [
+        "docs/r12/abschlussbericht.md"
+      ],
+      "quelle": [],
+      "stand": "offen",
+      "basis": null,
+      "zweig": null,
+      "commits": []
+    }
+  ]
+}

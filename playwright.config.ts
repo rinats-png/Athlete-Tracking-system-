@@ -12,6 +12,26 @@ const launchOptions = existsSync(preinstalledChromium)
   : {}
 
 /**
+ * Prüfbau in einem eigenen Verzeichnis und auf eigenem Port (R12.0).
+ *
+ * Mehrere Prüfläufe (Teilagenten, Worktrees) dürfen sich nicht denselben
+ * Port oder dasselbe `dist` teilen: sonst prüft ein Lauf den Bau eines
+ * anderen. Mit `KYDON_DIST` (fertig gebaut über `scripts/pruefbau.sh`) und
+ * `KYDON_PORT` wird genau dieses Verzeichnis ausgeliefert — ohne neuen Bau,
+ * mit festem Port (`--strictPort`) und ohne einen fremden Server
+ * wiederzuverwenden. Ohne die Variablen gilt der bisherige Ablauf.
+ */
+export const PRUEF_PORT = Number(process.env.KYDON_PORT ?? 4173)
+export const PRUEF_DIST = process.env.KYDON_DIST ?? 'dist'
+const eigenerBau = !!process.env.KYDON_DIST
+/**
+ * `KYDON_NO_SERVER=1`: kein Webserver, kein Bau. Nur für Prüffälle, die keine
+ * Seite öffnen (reine Fachlogik) — so bremsen sie parallele Arbeit nicht aus.
+ * Ein Prüffall mit Seite scheitert dann sichtbar an der Verbindung.
+ */
+const ohneServer = process.env.KYDON_NO_SERVER === '1'
+
+/**
  * End-to-End-Konfiguration.
  *
  * Getestet wird gegen den Produktionsbuild, nicht gegen den Dev-Server: nur
@@ -26,7 +46,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['list']] : 'list',
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL: `http://127.0.0.1:${PRUEF_PORT}`,
     locale: 'de-DE',
     trace: 'on-first-retry',
     launchOptions,
@@ -81,10 +101,19 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
     },
   ],
-  webServer: {
-    command: 'npm run build && npm run preview -- --port 4173 --host 127.0.0.1',
-    url: 'http://127.0.0.1:4173',
-    reuseExistingServer: !process.env.CI,
-    timeout: 180_000,
-  },
+  webServer: ohneServer
+    ? undefined
+    : eigenerBau
+    ? {
+        command: `npx vite preview --outDir ${PRUEF_DIST} --port ${PRUEF_PORT} --host 127.0.0.1 --strictPort`,
+        url: `http://127.0.0.1:${PRUEF_PORT}`,
+        reuseExistingServer: false,
+        timeout: 180_000,
+      }
+    : {
+        command: `npm run build && npm run preview -- --port ${PRUEF_PORT} --host 127.0.0.1`,
+        url: `http://127.0.0.1:${PRUEF_PORT}`,
+        reuseExistingServer: !process.env.CI,
+        timeout: 180_000,
+      },
 })
