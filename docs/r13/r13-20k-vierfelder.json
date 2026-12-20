@@ -1,0 +1,19 @@
+{
+ "art": "verwechslungsmatrix",
+ "titel": "MyDeadlift, Regel deadlift: MediaPipe (Zeilen) gegen RTMPose-Schwelle (Spalten), richtig/falsch gezählt",
+ "quelle": "real",
+ "klassen": [
+  "richtig",
+  "falsch"
+ ],
+ "zeilen": [
+  [
+   99,
+   4
+  ],
+  [
+   21,
+   7
+  ]
+ ]
+}

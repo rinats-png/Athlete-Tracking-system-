@@ -1,0 +1,530 @@
+{
+ "art": "verfahrensvergleich",
+ "titel": "R13.20-K Verfahren (Seite, Grenzwerte, Schutz)",
+ "quelle": "real+synthetisch",
+ "metriken": [
+  "exakt_mp",
+  "exakt_rtmpose",
+  "exakt_loso",
+  "exakt_app",
+  "ki_lo",
+  "ki_hi",
+  "mcnemar_p",
+  "saetze_exakt",
+  "wdh_treffer",
+  "fehlzaehlungen",
+  "faelle_mit_zaehlung",
+  "fremde_synth_dl",
+  "ms_bild"
+ ],
+ "eintraege": [
+  {
+   "verfahren": "Seite: fest",
+   "uebung": "Kreuzheben (MyDeadlift)",
+   "exakt_mp": 0.786,
+   "exakt_rtmpose": 0.916,
+   "ms_bild": 0.0433,
+   "n": 131
+  },
+  {
+   "verfahren": "Seite: fest",
+   "uebung": "Goblet-Kniebeuge (Ermüdung, Kal.)",
+   "saetze_exakt": 0.944,
+   "wdh_treffer": 0.996,
+   "fehlzaehlungen": 0,
+   "n": 18
+  },
+  {
+   "verfahren": "Seite: fest",
+   "uebung": "Synthetik Prüfung (eigene Regel)",
+   "saetze_exakt": 0.417,
+   "wdh_treffer": 0.484,
+   "fehlzaehlungen": 24,
+   "n": 288
+  },
+  {
+   "verfahren": "Seite: sichtbarer",
+   "uebung": "Kreuzheben (MyDeadlift)",
+   "exakt_mp": 0.786,
+   "exakt_rtmpose": 0.916,
+   "ms_bild": 0.0339,
+   "n": 131
+  },
+  {
+   "verfahren": "Seite: sichtbarer",
+   "uebung": "Goblet-Kniebeuge (Ermüdung, Kal.)",
+   "saetze_exakt": 0.944,
+   "wdh_treffer": 0.996,
+   "fehlzaehlungen": 0,
+   "n": 18
+  },
+  {
+   "verfahren": "Seite: sichtbarer",
+   "uebung": "Synthetik Prüfung (eigene Regel)",
+   "saetze_exakt": 0.417,
+   "wdh_treffer": 0.484,
+   "fehlzaehlungen": 24,
+   "n": 288
+  },
+  {
+   "verfahren": "Seite: mittel",
+   "uebung": "Kreuzheben (MyDeadlift)",
+   "exakt_mp": 0.786,
+   "exakt_rtmpose": 0.931,
+   "ms_bild": 0.046,
+   "n": 131
+  },
+  {
+   "verfahren": "Seite: mittel",
+   "uebung": "Goblet-Kniebeuge (Ermüdung, Kal.)",
+   "saetze_exakt": 0.944,
+   "wdh_treffer": 0.996,
+   "fehlzaehlungen": 0,
+   "n": 18
+  },
+  {
+   "verfahren": "Seite: mittel",
+   "uebung": "Synthetik Prüfung (eigene Regel)",
+   "saetze_exakt": 0.417,
+   "wdh_treffer": 0.484,
+   "fehlzaehlungen": 24,
+   "n": 288
+  },
+  {
+   "verfahren": "Seite: stabil",
+   "uebung": "Kreuzheben (MyDeadlift)",
+   "exakt_mp": 0.794,
+   "exakt_rtmpose": 0.916,
+   "ms_bild": 0.037,
+   "n": 131
+  },
+  {
+   "verfahren": "Seite: stabil",
+   "uebung": "Goblet-Kniebeuge (Ermüdung, Kal.)",
+   "saetze_exakt": 0.944,
+   "wdh_treffer": 0.996,
+   "fehlzaehlungen": 0,
+   "n": 18
+  },
+  {
+   "verfahren": "Seite: stabil",
+   "uebung": "Synthetik Prüfung (eigene Regel)",
+   "saetze_exakt": 0.417,
+   "wdh_treffer": 0.484,
+   "fehlzaehlungen": 24,
+   "n": 288
+  },
+  {
+   "verfahren": "Seite: gewichtet",
+   "uebung": "Kreuzheben (MyDeadlift)",
+   "exakt_mp": 0.786,
+   "exakt_rtmpose": 0.878,
+   "ms_bild": 0.0472,
+   "n": 131
+  },
+  {
+   "verfahren": "Seite: gewichtet",
+   "uebung": "Goblet-Kniebeuge (Ermüdung, Kal.)",
+   "saetze_exakt": 0.944,
+   "wdh_treffer": 0.993,
+   "fehlzaehlungen": 1,
+   "n": 18
+  },
+  {
+   "verfahren": "Seite: gewichtet",
+   "uebung": "Synthetik Prüfung (eigene Regel)",
+   "saetze_exakt": 0.41,
+   "wdh_treffer": 0.484,
+   "fehlzaehlungen": 24,
+   "n": 288
+  },
+  {
+   "verfahren": "Seite: plausibel",
+   "uebung": "Kreuzheben (MyDeadlift)",
+   "exakt_mp": 0.794,
+   "exakt_rtmpose": 0.916,
+   "ms_bild": 0.0509,
+   "n": 131
+  },
+  {
+   "verfahren": "Seite: plausibel",
+   "uebung": "Goblet-Kniebeuge (Ermüdung, Kal.)",
+   "saetze_exakt": 0.944,
+   "wdh_treffer": 0.996,
+   "fehlzaehlungen": 0,
+   "n": 18
+  },
+  {
+   "verfahren": "Seite: plausibel",
+   "uebung": "Synthetik Prüfung (eigene Regel)",
+   "saetze_exakt": 0.396,
+   "wdh_treffer": 0.468,
+   "fehlzaehlungen": 21,
+   "n": 288
+  },
+  {
+   "verfahren": "Seite: stabil_plausibel",
+   "uebung": "Kreuzheben (MyDeadlift)",
+   "exakt_mp": 0.794,
+   "exakt_rtmpose": 0.916,
+   "ms_bild": 0.0491,
+   "n": 131
+  },
+  {
+   "verfahren": "Seite: stabil_plausibel",
+   "uebung": "Goblet-Kniebeuge (Ermüdung, Kal.)",
+   "saetze_exakt": 0.944,
+   "wdh_treffer": 0.996,
+   "fehlzaehlungen": 0,
+   "n": 18
+  },
+  {
+   "verfahren": "Seite: stabil_plausibel",
+   "uebung": "Synthetik Prüfung (eigene Regel)",
+   "saetze_exakt": 0.392,
+   "wdh_treffer": 0.467,
+   "fehlzaehlungen": 22,
+   "n": 288
+  },
+  {
+   "verfahren": "wert (MediaPipe)",
+   "uebung": "Kreuzheben (MyDeadlift, LOSO)",
+   "exakt_loso": 0.786,
+   "exakt_app": 0.786,
+   "ki_lo": 0.708,
+   "ki_hi": 0.848,
+   "mcnemar_p": 1,
+   "n": 131
+  },
+  {
+   "verfahren": "wert (MediaPipe)",
+   "uebung": "Negative: Kniebeuge als Kreuzheben",
+   "faelle_mit_zaehlung": 0,
+   "fremde_synth_dl": 6,
+   "n": 18
+  },
+  {
+   "verfahren": "wert (RTMPose)",
+   "uebung": "Kreuzheben (MyDeadlift, LOSO)",
+   "exakt_loso": 0.916,
+   "exakt_app": 0.916,
+   "ki_lo": 0.856,
+   "ki_hi": 0.952,
+   "mcnemar_p": 1,
+   "n": 131
+  },
+  {
+   "verfahren": "wert (RTMPose)",
+   "uebung": "Negative: Kniebeuge als Kreuzheben",
+   "faelle_mit_zaehlung": 0,
+   "fremde_synth_dl": 6,
+   "n": 18
+  },
+  {
+   "verfahren": "proportion (MediaPipe)",
+   "uebung": "Kreuzheben (MyDeadlift, LOSO)",
+   "exakt_loso": 0.779,
+   "exakt_app": 0.786,
+   "ki_lo": 0.7,
+   "ki_hi": 0.841,
+   "mcnemar_p": 1,
+   "n": 131
+  },
+  {
+   "verfahren": "proportion (MediaPipe)",
+   "uebung": "Negative: Kniebeuge als Kreuzheben",
+   "faelle_mit_zaehlung": 0,
+   "fremde_synth_dl": 5,
+   "n": 18
+  },
+  {
+   "verfahren": "proportion (RTMPose)",
+   "uebung": "Kreuzheben (MyDeadlift, LOSO)",
+   "exakt_loso": 0.901,
+   "exakt_app": 0.916,
+   "ki_lo": 0.838,
+   "ki_hi": 0.941,
+   "mcnemar_p": 0.625,
+   "n": 131
+  },
+  {
+   "verfahren": "proportion (RTMPose)",
+   "uebung": "Negative: Kniebeuge als Kreuzheben",
+   "faelle_mit_zaehlung": 0,
+   "fremde_synth_dl": 6,
+   "n": 18
+  },
+  {
+   "verfahren": "kalibrierung (MediaPipe)",
+   "uebung": "Kreuzheben (MyDeadlift, LOSO)",
+   "exakt_loso": 0.777,
+   "exakt_app": 0.777,
+   "ki_lo": 0.695,
+   "ki_hi": 0.842,
+   "mcnemar_p": 1,
+   "n": 121
+  },
+  {
+   "verfahren": "kalibrierung (MediaPipe)",
+   "uebung": "Negative: Kniebeuge als Kreuzheben",
+   "faelle_mit_zaehlung": 0,
+   "fremde_synth_dl": 6,
+   "n": 18
+  },
+  {
+   "verfahren": "kalibrierung (RTMPose)",
+   "uebung": "Kreuzheben (MyDeadlift, LOSO)",
+   "exakt_loso": 0.909,
+   "exakt_app": 0.909,
+   "ki_lo": 0.845,
+   "ki_hi": 0.948,
+   "mcnemar_p": 1,
+   "n": 121
+  },
+  {
+   "verfahren": "kalibrierung (RTMPose)",
+   "uebung": "Negative: Kniebeuge als Kreuzheben",
+   "faelle_mit_zaehlung": 0,
+   "fremde_synth_dl": 6,
+   "n": 18
+  },
+  {
+   "verfahren": "phase (MediaPipe)",
+   "uebung": "Kreuzheben (MyDeadlift, LOSO)",
+   "exakt_loso": 0.786,
+   "exakt_app": 0.786,
+   "ki_lo": 0.708,
+   "ki_hi": 0.848,
+   "mcnemar_p": 1,
+   "n": 131
+  },
+  {
+   "verfahren": "phase (MediaPipe)",
+   "uebung": "Negative: Kniebeuge als Kreuzheben",
+   "faelle_mit_zaehlung": 0,
+   "fremde_synth_dl": 6,
+   "n": 18
+  },
+  {
+   "verfahren": "phase (RTMPose)",
+   "uebung": "Kreuzheben (MyDeadlift, LOSO)",
+   "exakt_loso": 0.916,
+   "exakt_app": 0.916,
+   "ki_lo": 0.856,
+   "ki_hi": 0.952,
+   "mcnemar_p": 1,
+   "n": 131
+  },
+  {
+   "verfahren": "phase (RTMPose)",
+   "uebung": "Negative: Kniebeuge als Kreuzheben",
+   "faelle_mit_zaehlung": 0,
+   "fremde_synth_dl": 6,
+   "n": 18
+  },
+  {
+   "verfahren": "kombination (MediaPipe)",
+   "uebung": "Kreuzheben (MyDeadlift, LOSO)",
+   "exakt_loso": 0.817,
+   "exakt_app": 0.786,
+   "ki_lo": 0.742,
+   "ki_hi": 0.874,
+   "mcnemar_p": 0.125,
+   "n": 131
+  },
+  {
+   "verfahren": "kombination (MediaPipe)",
+   "uebung": "Negative: Kniebeuge als Kreuzheben",
+   "faelle_mit_zaehlung": 0,
+   "fremde_synth_dl": 6,
+   "n": 18
+  },
+  {
+   "verfahren": "kombination (RTMPose)",
+   "uebung": "Kreuzheben (MyDeadlift, LOSO)",
+   "exakt_loso": 0.954,
+   "exakt_app": 0.916,
+   "ki_lo": 0.904,
+   "ki_hi": 0.979,
+   "mcnemar_p": 0.0625,
+   "n": 131
+  },
+  {
+   "verfahren": "kombination (RTMPose)",
+   "uebung": "Negative: Kniebeuge als Kreuzheben",
+   "faelle_mit_zaehlung": 0,
+   "fremde_synth_dl": 6,
+   "n": 18
+  },
+  {
+   "verfahren": "logistisch (MediaPipe)",
+   "uebung": "Kreuzheben (MyDeadlift, LOSO)",
+   "exakt_loso": 0.802,
+   "exakt_app": 0.786,
+   "ki_lo": 0.725,
+   "ki_hi": 0.861,
+   "mcnemar_p": 0.7539,
+   "n": 131
+  },
+  {
+   "verfahren": "logistisch (MediaPipe)",
+   "uebung": "Negative: Kniebeuge als Kreuzheben",
+   "faelle_mit_zaehlung": 0,
+   "fremde_synth_dl": 6,
+   "n": 18
+  },
+  {
+   "verfahren": "logistisch (RTMPose)",
+   "uebung": "Kreuzheben (MyDeadlift, LOSO)",
+   "exakt_loso": 0.863,
+   "exakt_app": 0.916,
+   "ki_lo": 0.793,
+   "ki_hi": 0.911,
+   "mcnemar_p": 0.0156,
+   "n": 131
+  },
+  {
+   "verfahren": "logistisch (RTMPose)",
+   "uebung": "Negative: Kniebeuge als Kreuzheben",
+   "faelle_mit_zaehlung": 0,
+   "fremde_synth_dl": 5,
+   "n": 18
+  },
+  {
+   "verfahren": "fest (MediaPipe)",
+   "uebung": "Kreuzheben (MyDeadlift, LOSO)",
+   "exakt_loso": 0.786,
+   "exakt_app": 0.786,
+   "ki_lo": 0.708,
+   "ki_hi": 0.848,
+   "mcnemar_p": 1,
+   "n": 131
+  },
+  {
+   "verfahren": "fest (MediaPipe)",
+   "uebung": "Negative: Kniebeuge als Kreuzheben",
+   "faelle_mit_zaehlung": 0,
+   "fremde_synth_dl": 6,
+   "n": 18
+  },
+  {
+   "verfahren": "fest (RTMPose)",
+   "uebung": "Kreuzheben (MyDeadlift, LOSO)",
+   "exakt_loso": 0.916,
+   "exakt_app": 0.916,
+   "ki_lo": 0.856,
+   "ki_hi": 0.952,
+   "mcnemar_p": 1,
+   "n": 131
+  },
+  {
+   "verfahren": "fest (RTMPose)",
+   "uebung": "Negative: Kniebeuge als Kreuzheben",
+   "faelle_mit_zaehlung": 0,
+   "fremde_synth_dl": 6,
+   "n": 18
+  },
+  {
+   "verfahren": "schutz_zeitlich (MediaPipe)",
+   "uebung": "Kreuzheben (MyDeadlift, LOSO)",
+   "exakt_loso": 0.786,
+   "exakt_app": 0.786,
+   "ki_lo": 0.708,
+   "ki_hi": 0.848,
+   "mcnemar_p": 1,
+   "n": 131
+  },
+  {
+   "verfahren": "schutz_zeitlich (MediaPipe)",
+   "uebung": "Negative: Kniebeuge als Kreuzheben",
+   "faelle_mit_zaehlung": 0,
+   "fremde_synth_dl": 6,
+   "n": 18
+  },
+  {
+   "verfahren": "schutz_zeitlich (RTMPose)",
+   "uebung": "Kreuzheben (MyDeadlift, LOSO)",
+   "exakt_loso": 0.916,
+   "exakt_app": 0.916,
+   "ki_lo": 0.856,
+   "ki_hi": 0.952,
+   "mcnemar_p": 1,
+   "n": 131
+  },
+  {
+   "verfahren": "schutz_zeitlich (RTMPose)",
+   "uebung": "Negative: Kniebeuge als Kreuzheben",
+   "faelle_mit_zaehlung": 0,
+   "fremde_synth_dl": 6,
+   "n": 18
+  },
+  {
+   "verfahren": "schutz_bewegung (MediaPipe)",
+   "uebung": "Kreuzheben (MyDeadlift, LOSO)",
+   "exakt_loso": 0.786,
+   "exakt_app": 0.786,
+   "ki_lo": 0.708,
+   "ki_hi": 0.848,
+   "mcnemar_p": 1,
+   "n": 131
+  },
+  {
+   "verfahren": "schutz_bewegung (MediaPipe)",
+   "uebung": "Negative: Kniebeuge als Kreuzheben",
+   "faelle_mit_zaehlung": 0,
+   "fremde_synth_dl": 6,
+   "n": 18
+  },
+  {
+   "verfahren": "schutz_bewegung (RTMPose)",
+   "uebung": "Kreuzheben (MyDeadlift, LOSO)",
+   "exakt_loso": 0.916,
+   "exakt_app": 0.916,
+   "ki_lo": 0.856,
+   "ki_hi": 0.952,
+   "mcnemar_p": 1,
+   "n": 131
+  },
+  {
+   "verfahren": "schutz_bewegung (RTMPose)",
+   "uebung": "Negative: Kniebeuge als Kreuzheben",
+   "faelle_mit_zaehlung": 0,
+   "fremde_synth_dl": 6,
+   "n": 18
+  },
+  {
+   "verfahren": "schutz_kombiniert (MediaPipe)",
+   "uebung": "Kreuzheben (MyDeadlift, LOSO)",
+   "exakt_loso": 0.786,
+   "exakt_app": 0.786,
+   "ki_lo": 0.708,
+   "ki_hi": 0.848,
+   "mcnemar_p": 1,
+   "n": 131
+  },
+  {
+   "verfahren": "schutz_kombiniert (MediaPipe)",
+   "uebung": "Negative: Kniebeuge als Kreuzheben",
+   "faelle_mit_zaehlung": 0,
+   "fremde_synth_dl": 6,
+   "n": 18
+  },
+  {
+   "verfahren": "schutz_kombiniert (RTMPose)",
+   "uebung": "Kreuzheben (MyDeadlift, LOSO)",
+   "exakt_loso": 0.916,
+   "exakt_app": 0.916,
+   "ki_lo": 0.856,
+   "ki_hi": 0.952,
+   "mcnemar_p": 1,
+   "n": 131
+  },
+  {
+   "verfahren": "schutz_kombiniert (RTMPose)",
+   "uebung": "Negative: Kniebeuge als Kreuzheben",
+   "faelle_mit_zaehlung": 0,
+   "fremde_synth_dl": 6,
+   "n": 18
+  }
+ ]
+}

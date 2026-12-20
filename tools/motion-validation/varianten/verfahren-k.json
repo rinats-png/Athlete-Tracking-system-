@@ -1,0 +1,11 @@
+{
+ "zweck": "R13.20-K: festgelegte Verfahren für die einmalige Endprüfung der Ermüdungs-Kniebeugen (Testgruppe S01, S06, S08, Regel front_squat). Nicht von K ausgeführt: die Testgruppen gehören der unabhängigen Endauswertung (R13-Q).",
+ "festgelegt": "2026-12-20, nach Entwicklung (MyDeadlift-LOSO, Ermüdung Entwicklung/Kalibrierung, Synthetik, Mehrfach-Prüfsatz Entwicklung+Kalibrierung)",
+ "verfahren": [
+  { "name": "app", "seite": "fest" },
+  { "name": "seite-mittel", "seite": "mittel" },
+  { "name": "schutz-romrel05", "seite": "fest", "schutz": { "romRel": 0.5 } },
+  { "name": "vorschlag", "seite": "fest", "grenze": { "art": "kombination", "hk": 0.2, "tr": 50 }, "schutz": { "romRel": 0.5 } }
+ ],
+ "hash": "7229efdc74ef5c16"
+}
