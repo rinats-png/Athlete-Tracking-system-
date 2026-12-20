@@ -41,6 +41,13 @@ Verweis «Kamera kalibrieren (freiwillig)» im Kamera-Schnellstart (`CameraStart
    gehört an das Ende eines Kamerasatzes («diesen Satz als Referenz übernehmen»), also in `CameraCounter.tsx`
    (nicht Teil dieses Pakets, Vorschlag).
 
+**Zeitbasis (R12.R):** Der Bildschirm liest neue Kamerabilder über den Bild-Rückruf des Videos
+(`requestVideoFrameCallback`, Zeitpunkt der Aufnahme, wo der Browser ihn nennt, sonst des Rückrufs; je Lauf eine
+Quelle), wie der Kamerazähler. Wo der Rückruf fehlt, läuft er wie bisher über `requestAnimationFrame`. So wird jedes
+Kamerabild genau einmal erkannt (vorher lief die Erkennung bei 60/120-Hz-Bildschirmen mehrfach auf demselben Bild;
+die Ruhezeit von 3 s war davon nicht betroffen, sie läuft in Zeit). Beim Verlassen (Abbrechen, Ansicht wechseln,
+fertig) werden Rückruf und Bildwiederholung abgemeldet und die Kamera freigegeben.
+
 Rein-Funktionen: `startCalibration()` → `pushCalibrationFrame(state, t, landmarks, aspect)` je Bild →
 `summarizeCalibration(state)` → `calibrationIssues(summary, requireView)` (live) →
 `calibrate(summary, reference | null, { id, createdAt, requireView }) → { record, issues }`. `id` und `createdAt` gibt
@@ -204,7 +211,7 @@ Der Datensatz enthält **keine Bilder, keine Punktfolgen, keinen Namen**, nur Ve
 
 ## 7 Prüfungen (synthetisch, Stufe 3)
 
-`tests/biomechCalibration.spec.ts`, 13 Prüffälle (rein), und `tests/biomechCalibrationUi.spec.ts`, 2 Prüffälle
+`tests/biomechCalibration.spec.ts`, 13 Prüffälle (rein), und `tests/biomechCalibrationUi.spec.ts`, 4 Prüffälle
 (Oberfläche, Chromiums künstliche Kamera ohne Person, gegen den eigenen Bau):
 
 | Prüfung | Ergebnis |
@@ -221,6 +228,7 @@ Der Datensatz enthält **keine Bilder, keine Punktfolgen, keinen Namen**, nur Ve
 | andere Ansicht | Seitenkalibrierung bei Frontaufnahme → `.rel` mit Grund `calibration` |
 | `calibrationBenefits` | liefert genau die Merkmale mit `benefits`/`required` |
 | Dauerhafte Ablage | je Ansicht gilt die jüngste, höchstens drei je Ansicht, Löschen je Ansicht; Oberfläche: nach dem Neuladen noch da, Löschen wirkt im Gerätespeicher (`biomechCalibrationUi.spec.ts`) |
+| Bild-Rückruf (R12.R) | Kamerabilder kommen über `requestVideoFrameCallback` (> 5 Rückrufe in 10 s); nach «Abbrechen» ist jeder angemeldete Rückruf eingetroffen oder abgemeldet, danach wird keiner mehr angemeldet |
 | Oberfläche | Verweis im Schnellstart, Überspringen führt zurück; Kamera ohne Person: Hinweis «Noch kein Körper im Bild.», nach 3,5 s kein Datensatz, Abbrechen gibt die Kamera frei |
 
 ## 8 Grenzen
