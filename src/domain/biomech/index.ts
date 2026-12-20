@@ -31,3 +31,4 @@ export {
 export { toBiomechView, viewFromRatio } from './frame'
 export { finishFrontReps, FRONT_MIN_DROP_PERCENT, FRONT_REP_RULES, startFrontReps, stepFrontReps, type FrontRepState } from './frontReps'
 export { FRONT_RATIO_HIGH, FRONT_RATIO_LOW, MIN_COVERAGE, MIN_FRAMES, SAGITTAL_TRAVEL, yawFromFront, yawFromSide } from './measure'
+export { baseFeatureId, FEATURE_RELEASES, featureRelease, featureStatus, featureVisible, repFeaturesFor, type DeviationCause, type DeviationConditions, type FeatureAudience, type FeatureRelease, type FeatureStatus } from './release'

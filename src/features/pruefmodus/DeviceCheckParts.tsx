@@ -7,6 +7,7 @@ import type { DeviceInfo } from '@/lib/camera/device'
 import type { DeviceCheckRun } from '@/lib/camera/deviceCheck'
 import type { BodyPoint } from '@/data/cameraExercises'
 import { EnergyLines } from './EnergyParts'
+import { baseFeatureId, featureRelease, featureStatus } from '@/domain/biomech'
 
 /**
  * Bausteine des Echtgeräte-Prüfmodus: Gerätedaten und die technischen
@@ -130,6 +131,7 @@ export function RunDetails({ run, locale, onDelete }: { run: DeviceCheckRun; loc
             <MetricLine key={p} label={`· ${t(`workout.camera.part.${p}`)}`} value={f.pct(tm.joints[p]!.visibleShare)} />
           ))}
         </div>
+        {run.features && run.features.length > 0 && <FeatureLines run={run} locale={locale} />}
         {run.energy && (
           <div className="py-2">
             <p className="label-tag pb-1">{t('deviceCheck.energy.title')}</p>
@@ -149,5 +151,37 @@ export function RunDetails({ run, locale, onDelete }: { run: DeviceCheckRun; loc
         </div>
       </div>
     </Disclosure>
+  )
+}
+
+/**
+ * R12.19i: Bewegungsmerkmale eines Durchgangs mit Freigabestatus. Merkmale,
+ * die die Nutzeransicht nicht oder nur eingeschränkt zeigt, stehen hier mit
+ * gemessener Abweichung, Bedingungen und Ursachen (`domain/biomech/release.ts`).
+ */
+function FeatureLines({ run, locale }: { run: DeviceCheckRun; locale: AppLocale }) {
+  const { t } = useTranslation()
+  const ruleId = run.exercise.ruleId
+  const pct = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : '±'}${formatNumber(Math.abs(v), locale, 0)}`
+  return (
+    <div className="py-2" data-testid="devicecheck-features">
+      <p className="label-tag pb-1">{t('deviceCheck.features.title')}</p>
+      <p className="pb-1 text-[12px] text-ink-secondary">{t('deviceCheck.features.intro')}</p>
+      {(run.features ?? []).map((f) => {
+        const status = featureStatus(f.id, ruleId)
+        const rel = status === 'verlaesslich' ? null : featureRelease(baseFeatureId(f.id), ruleId)
+        const key = `${f.id}${f.side ? `.${f.side}` : ''}`
+        return (
+          <div key={key} data-testid={`devicecheck-feature-${key}`} data-status={status}>
+            <MetricLine label={`${f.id}${f.side ? ` (${f.side})` : ''}`} value={`${formatNumber(f.m, locale, 2)} ± ${formatNumber(f.u, locale, 2)} ${f.unit}`} />
+            {rel && (
+              <p className="pb-1 text-[12px] break-words text-[var(--warning)]" data-testid="devicecheck-feature-flag">
+                {t(`deviceCheck.features.status.${status}`)} · {t('deviceCheck.features.deviation', { max: pct(rel.maxDeviationPct), at4: pct(rel.deviationAt4mPct), from: formatNumber(rel.conditions.distanceM[0], locale, 1), to: formatNumber(rel.conditions.distanceM[1], locale, 1) })} · {t('deviceCheck.features.causes', { list: rel.causes.map((c) => t(`deviceCheck.features.cause.${c}`)).join(', ') })}
+              </p>
+            )}
+          </div>
+        )
+      })}
+    </div>
   )
 }

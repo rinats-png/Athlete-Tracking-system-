@@ -1,0 +1,5 @@
+# R13-L: abstrahierter Renderer, Restrisiko, VLM-Lauf (venv $KYDON_DATEN/_venv-l). Gepinnt wie in der Entwicklungsumgebung geprüft.
+numpy==2.5.5
+pillow==13.0.0
+matplotlib==3.11.2
+scikit-learn==1.10.0

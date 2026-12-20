@@ -1,0 +1,20 @@
+{
+  "schema": "kydon.datensatz-manifest.v1",
+  "kennung": "O-dvj-vr",
+  "doi": "10.5281/zenodo.25172972",
+  "version": 4,
+  "lizenz": "CC-BY-4.0",
+  "abgerufen": "2026-12-20T12:13:27.906Z",
+  "dateien": [
+    {
+      "pfad": "Data.zip",
+      "groesse": 1440132882,
+      "sha256": "2d59913eb01570e9d977dc6951e5af0c62805ba3c01d70c0ec2743f587aa8be0",
+      "quellPruefsumme": "md5:6d24c8b1f2b5fdaa383021cfb0c4835a",
+      "entfernt": {
+        "am": "2026-12-20T12:13:28.924Z",
+        "grund": "vollständig entpackt nach O-dvj-vr/extracted/Data; Original-Prüfsumme bleibt dokumentiert, erneuter Download möglich"
+      }
+    }
+  ]
+}

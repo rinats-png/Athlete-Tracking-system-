@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { RatingWord } from './RatingScale'
 import { useLocale } from './useLocale'
 import { ratingFromBand, ratingFromPercentile } from '@/domain/rating'
-import { formatNumber } from '@/lib/format'
+import { formatNumber, formatSigned } from '@/lib/format'
 import type { ReferenceComparison } from '@/data/references'
 import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
@@ -27,7 +27,7 @@ export function BenchmarkRow({ comparison }: { comparison: ReferenceComparison }
         ? pick(comparison.band.label, locale)
         : comparison.percentFromMedian != null
           ? t('result.percentFromMedian', {
-              percent: `${comparison.percentFromMedian > 0 ? '+' : ''}${formatNumber(comparison.percentFromMedian, locale, 0)}`,
+              percent: `${formatSigned(comparison.percentFromMedian, locale, 0)}`,
             })
           : comparison.percentOfAnchor != null
             ? t('result.percentOfAnchor', { percent: formatNumber(comparison.percentOfAnchor, locale, 0) })

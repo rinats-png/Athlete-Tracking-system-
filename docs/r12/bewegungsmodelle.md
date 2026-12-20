@@ -369,7 +369,7 @@ Geprüft mit der räumlichen Strichfigur (seitlich bzw. von vorn, 3 Wiederholung
 | Bankdrücken | Latzug | nein | Rumpf liegend (R12.2b) |
 | Klimmzug | Latzug | **alle** | Unvermeidbar: Der feste Sitz ist von vorn nicht sicher erkennbar, und der Bestandsablauf hebt den Körper. |
 | Step-up | Ausfallschritt | nein | Der tiefere Fuß sinkt um die Kastenhöhe. Der Prüfstand R12.3 zählte trotzdem gelegentlich, wenn der Fuß auf den Kasten gehoben wird: Seit R12.2b gilt dafür «Hüfte sinkt mit dem Knie». |
-| Kniebeuge | Ausfallschritt | **alle** | Unvermeidbar: Die Schrittstellung ist seitlich nicht verlässlich von der parallelen Stellung zu trennen. |
+| Kniebeuge | Ausfallschritt | **alle** | Bestandsgebunden: Die Schrittstellung wird seit R12.19b seitlich gemessen, ist aber nur Hinweis, weil der Bestandsprüffall R11 den Ausfallschritt mit deckungsgleichen Beinen zeigt (§6.2). |
 | Glute Bridge | Hip Thrust | nein | Schultern am Boden statt auf der Bank |
 | Seitheben bis Schulterhöhe | Hampelmann | nein | Hände nicht über dem Kopf |
 | Seitheben über Kopf ohne Sprung | Hampelmann | **alle** | Gespreizte Beine sind keine Pflicht (Bestandsablauf). Siehe Vorschlag §8. |
@@ -424,6 +424,67 @@ Dazu kamen drei Korrekturen, die erst die neu berechnete Matrix zeigte:
   messbar, war der ganze Zyklus verdeckt. Jetzt gilt der größte Kniewinkel des Zyklus. Strecksprung: 6 → 8 von 8.
 - **Seitenbindung** (neu in R12.2b): Ist die gebundene Seite in einem Bild nicht messbar, gilt für dieses Bild die
   andere.
+
+### 6.2 Verwechslungen nach R12.19b
+
+Kennzahlen und Paare je Datensatz: `docs/r12/kennzahlen.md` (Modul `tests/motion/kennzahlen.ts`, Datensätze
+`tests/motion/pruefdaten.ts`). Alle Zahlen synthetisch (Stufe 3). **Abstimmung** = die unveränderten Fälle der
+Matrix bis R12.18 (Generator `f0905b7b650ed1de`, Keime 100 + Lauf bzw. 1000 + Variante); nur an ihnen wurden die
+Schwellen gewählt. **Prüfung** = neue Aufnahmen (Keime ab 5000, zwei weitere Körperbauten, Tempo 0,8–1,3,
+12/20/30/50 Bilder/s, drei angenommene Rauschprofile, seitlich von rechts, Störungen im Satz), nie zum Einstellen
+benutzt. Quote = Zählungen / wahre Wiederholungen der Bewegung, alle Ansichten.
+
+| Bewegung | Regel | Abstimmung vorher | nachher | Prüfung vorher | nachher | Merkmal bzw. Grund |
+|---|---|---:|---:|---:|---:|---|
+| Umsetzen und Stoßen | Kniebeuge | 56 % | 0 % | 72 % | 7 % | «Arme ruhig» (Hände steigen bis zum Umkehrpunkt höchstens 0,75 Rumpflängen) und «Hände nicht über dem Kopf» |
+| Umsetzen und Stoßen | Frontkniebeuge | 56 % | 0 % | 72 % | 1 % | «Arme ruhig» (Ellbogenwinkel; Hände dürfen über dem Kopf sein: Overhead Squat) |
+| Umsetzen und Stoßen | Ausfallschritt | 56 % | 0 % | 72 % | 7 % | wie Kniebeuge |
+| Umsetzen und Stoßen | Strecksprung | 52 % | 0 % | 67 % | 7 % | wie Kniebeuge (Anstieg statt Spanne: die Arme schwingen beim Sprung) |
+| Umsetzen und Stoßen | Thruster | 56 % | 33 % | 72 % | 51 % | teilweise: im tiefsten Punkt liegt die Hantel in der Ablage wie beim Thruster; das Aufstehen aus dem Umsetzen mit folgendem Stoßen hat den Weg eines Thrusters |
+| Strecksprung | Thruster | 67 % | 0 % | 100 % | 0 % | «Hantel in der Ablage» im tiefsten Punkt (Hände mindestens 0,4 Rumpflängen unter der Schulter nicht) |
+| Klimmzug | Schulterdrücken | 58 % | 0 % | 46 % | 2 % | «Schultern bleiben auf Höhe» (Spanne ≤ 0,5 Rumpflängen; Klimmzug 0,75–1,07) |
+| Latzug | Schulterdrücken | 67 % | 67 % | 49 % | 49 % | **nicht unterscheidbar**: gleicher Armweg im Bild, Schultern auf Höhe; Schulterdrücken wird auch sitzend ausgeführt, der Sitz trennt also nicht |
+| Kettlebell Clean & Press | Hüftscharnier | 65 % | 65 % | 92 % | 92 % | **seitlich nicht unterscheidbar**: die Arbeitshand ist abgewandt und verdeckt, sichtbar ist nur die freie Hand am Körper; von vorn und schräg 0 |
+| Strecksprung | Ausfallschritt | 60 % | 60 % | 94 % | 94 % | **bestandsgebunden**: «Füße hintereinander» (Knöchelabstand seitlich ≥ 0,6 Rumpflängen; Ausfallschritt 1,55–1,72, Strecksprung 0–0,09) ist nur Hinweis, weil der Bestandsprüffall R11 den Ausfallschritt mit deckungsgleichen Beinen zeigt |
+| Schulterdrücken | Latzug | 58 % | 58 % | 43 % | 43 % | **bestandsgebunden**: «Sitzposition» (Hüfte über dem Knie am Start ≤ 0,5; Latzug 0,05–0,35, Schulterdrücken 0,6–1,0) und «Hüfte ruhig» sind nur Hinweis, weil der Bestandsprüffall Latzug die Klimmzugfigur zeigt |
+| Klimmzug, Thruster | Latzug | 67 %, 48 % | unverändert | 51 %, 31 % | unverändert | wie Schulterdrücken unter Latzug |
+
+Der Ausfallschritt selbst zählt jetzt auch die Zyklen des hinteren Beins: «Knie dominiert» misst die Hüftbeugung
+mindestens mit 15° (`kneeDominance`), vorher fehlte das Verhältnis und der Zyklus war «verdeckt» (Abstimmung
+147 → 276 von 344 richtig, Prüfung 25 → 48 von 96).
+
+**Eigene Regel, schlechter als vorher** (Abstimmung, je 1 Wiederholung; Prüfung: keine Übung schlechter):
+Kniebeuge mit Satzvorbereitung bzw. zufälliger Bewegung vor dem Satz (2 Sätze) und Frontkniebeuge mit
+Satzvorbereitung: Die Person holt die Hantel im ersten Zyklus auf den Rücken bzw. in die Ablage, die Hände steigen
+wie beim Umsetzen («Arme ruhig»). Schulterdrücken mit zweiter Person im Bild: Die Erkennung springt auf die andere
+Person, die Schultern «springen» (0,86 Rumpflängen). Beides ist im Bild nicht vom Umsetzen bzw. vom Klimmzug zu
+trennen; die Zahl ist bewusst nicht durch eine weichere Schwelle zurückgeholt.
+
+**Hinweise statt Pflicht** (`advisory`, Text in `motionModel.hint.*`): «Sitzposition nicht erkannt» und «Hüfte
+bewegt sich mit» (Latzug), «Füße hintereinander» (Ausfallschritt, ohne Text: nur im Ergebnis je Merkmal).
+«Arbeitshand nicht erkannt» (`workingHandMissing`): Ist bei einer einarmigen Übung die Hand, auf die es ankommt,
+in mindestens der Hälfte der Bilder nicht erkannt, ist der Zyklus *nicht bewertbar* mit diesem Grund statt
+*passt nicht*. **Unsichere Punkte** (`uncertainPoints`): Verfehlt ein Zyklus ein Merkmal nur knapp (5° bzw. 5 %)
+und war die Erkennung unsicher (Sichtbarkeit < 0,75), ist er *nicht bewertbar* statt *passt nicht*.
+**Ansichtsabhängige Merkmale** (`views`): ein Merkmal, das nur eine Ansicht trägt, wird in den anderen
+übersprungen (Ergebnis `skipped: 'view'`).
+
+**Dips:** «Schultern sinken» ist seit R12.19b Pflicht, gemessen relativ: Die Hand steigt gegenüber der Schulter
+um mindestens 0,1 Rumpflängen (synthetisch 0,48–0,63). Der Bestandsablauf R11 (am Knöchel verankert) bleibt grün,
+weil das Maß nicht die Höhe im Raum braucht (§6.1 Nr. 7).
+
+**Hüftscharnier aus der Beugung (Befund R13, MyDeadlift):** Videos, die in der Beugung beginnen (Hantel vom
+Boden), zählt die Regel Hüftscharnier nicht. Das bleibt so: Rumänisches Kreuzheben und Good Morning beginnen im
+Stand (erste Phase exzentrisch); ein Zug vom Boden ist Kreuzheben, und die Regel Kreuzheben zählt diese Videos.
+Nichts wurde an realen Daten eingestellt.
+
+**Vorschläge (Entscheidung nötig):** (1) Bestandsprüffall Latzug durch eine sitzende Figur ersetzen; dann können
+«Sitzposition» und «Hüfte ruhig» Pflicht werden (Schulterdrücken, Klimmzug, Thruster unter Latzug → erwartet nahe
+0). (2) Bestandsprüffall Ausfallschritt durch eine Figur in Schrittstellung ersetzen; dann kann «Füße hintereinander»
+seitlich Pflicht werden. Gemessen nur als Pflicht (Abstimmung, Standardläufe seitlich): Ausfallschritt
+unverändert 16 von 16, Kniebeuge 2, Frontkniebeuge 2, Thruster 3 von 16 — Strecksprung aber weiter 15 von 16, weil
+seitlich der ferne Knöchel verdeckt ist und das Merkmal dann nicht entscheidet. Ob «ein Knöchel verdeckt» als
+«Füße zusammen» gelten darf, ist ungeprüft (an realen Aufnahmen zu klären).
 
 ## 7 Perspektive und Grenzen
 

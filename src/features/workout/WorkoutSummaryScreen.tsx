@@ -8,7 +8,7 @@ import type { Split } from '@/domain/runTrack'
 import { formatPace, paceSPerKm } from '@/domain/runTrack'
 import { formatClock } from '@/domain/workoutClock'
 import { useLocale } from '@/features/shared/useLocale'
-import { formatNumber } from '@/lib/format'
+import { formatNumber, formatSigned } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { cn } from '@/lib/utils'
 import { KydonCurve } from '@/components/kydon/KydonFormen'
@@ -135,7 +135,7 @@ function CompareRow({ e }: { e: ExerciseSummary }) {
         <span className="min-w-0">{label}</span>
         {e.changePercent != null && (
           <span className={cn('readout shrink-0 font-normal', verdict === 'better' ? 'text-accent-text' : verdict === 'worse' ? 'text-warning' : 'text-ink-secondary')}>
-            {e.changePercent > 0 ? '+' : ''}{formatNumber(e.changePercent, locale, 1)} %
+            {formatSigned(e.changePercent, locale, 1)} %
           </span>
         )}
       </div>

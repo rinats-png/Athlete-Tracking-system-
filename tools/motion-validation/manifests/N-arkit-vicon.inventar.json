@@ -1,0 +1,64 @@
+{
+  "schema": "kydon.datensatz-inventar.v1",
+  "kennung": "N-arkit-vicon",
+  "erstellt": "2026-12-20T12:07:12.223Z",
+  "dateien": 180,
+  "bytes": 3406916121,
+  "formate": {
+    ".csv": 100,
+    ".xcp": 80
+  },
+  "videos": {
+    "anzahl": 0,
+    "fehler": 0,
+    "aufloesung": {},
+    "aufloesungGespeichert": {},
+    "bildrate": {},
+    "vfrVerdacht": 0,
+    "codec": {},
+    "dauerSumme": 0,
+    "dauerMin": null,
+    "dauerMax": null,
+    "bilderSumme": 0
+  },
+  "spezial": {
+    "personen": 10,
+    "arkitDateien": 20,
+    "arkitZeilen": 437908,
+    "arkitZeilenJeUebung": {
+      "Squat": 78190,
+      "Front Lunge": 59778,
+      "Single Leg Deadlift": 71123,
+      "Lateral Arm Raise": 49303,
+      "Reverse Fly": 47243,
+      "Jumping Jacks": 31107,
+      "Side Squat": 50785,
+      "Leg Extension Crunch": 50379
+    },
+    "arkitAbtastrateHz": 60,
+    "arkitCheckpointZeilen": 3778,
+    "viconDateien": 80,
+    "viconDateienJeUebung": {
+      "front lunge": 10,
+      "jumping jack": 9,
+      "lateral arm raise": 10,
+      "leg extension crunch": 9,
+      "reverse fly": 8,
+      "side squat": 10,
+      "single leg deadlift": 10,
+      "squat": 10,
+      "jumping jacks": 1,
+      "revesere fly": 1,
+      "leg extension clunch": 1,
+      "revere fly": 1
+    },
+    "viconXcp": 80,
+    "viconFormat": "Vicon Nexus «Model Outputs» (Plug-in Gait: Gelenkzentren, Winkel, Kräfte, Momente), 250 Zeilen/s laut Kopf"
+  },
+  "duplikate": {
+    "verfahren": "exakt: SHA-256 der Datei; visuell: Stufe 1 – 10 Bilder je Video auf 16×16 Graustufen, Dauer ±0,2 s, mittlere Differenz < 2,5; Stufe 2 – alle Bilder 64×64, Bildzahl ±2, Median < 0,6 und P90 < 1,0 Grauwerte",
+    "kandidatenStufe1": 0,
+    "exakteGruppen": 0,
+    "visuelleGruppen": 0
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "kydon.datensatz-inventar.v1",
+  "kennung": "O-dvj-vr",
+  "erstellt": "2026-12-20T12:15:17.203Z",
+  "dateien": 6330,
+  "bytes": 3974960440,
+  "formate": {
+    "(ohne)": 843,
+    ".m": 2,
+    ".osim": 2,
+    ".xlsx": 2,
+    ".csv": 1786,
+    ".c3d": 1168,
+    ".mot": 1162,
+    ".trc": 1160,
+    ".ds_store": 204,
+    ".log": 1
+  },
+  "videos": {
+    "anzahl": 0,
+    "fehler": 0,
+    "aufloesung": {},
+    "aufloesungGespeichert": {},
+    "bildrate": {},
+    "vfrVerdacht": 0,
+    "codec": {},
+    "dauerSumme": 0,
+    "dauerMin": null,
+    "dauerMax": null,
+    "bilderSumme": 0
+  },
+  "spezial": {
+    "personen": 28,
+    "versucheAscii": 556,
+    "versucheJeBedingung": {
+      "30cm": 109,
+      "VR0cm": 111,
+      "VR10cm": 112,
+      "VR30cm": 112,
+      "VR50cm": 112
+    },
+    "c3d": 584,
+    "trc": 580,
+    "mot": 581,
+    "emgCsv": 337,
+    "kalibrierversuche": 84,
+    "asciiKopf": {
+      "abschnitt": "Devices",
+      "rateHz": 1000,
+      "geraete": [
+        "FP1 - Force",
+        "FP1 - Moment",
+        "FP1 - CoP",
+        "FP2 - Force",
+        "FP2 - Moment",
+        "FP2 - CoP",
+        "Combined Force",
+        "Combined Moment",
+        "Combined CoP"
+      ]
+    },
+    "macosxBallast": 3688,
+    "teilnehmerliste": "participant log.xlsx: numerische IDs, Geschlecht, Alter, Körpermaße, Körperzusammensetzung, Instabilitätsseite (Gesundheitsdatum, pseudonym)",
+    "fremdcode": "calculate angles.m (nicht ausgeführt)"
+  },
+  "duplikate": {
+    "verfahren": "exakt: SHA-256 der Datei; visuell: Stufe 1 – 10 Bilder je Video auf 16×16 Graustufen, Dauer ±0,2 s, mittlere Differenz < 2,5; Stufe 2 – alle Bilder 64×64, Bildzahl ±2, Median < 0,6 und P90 < 1,0 Grauwerte",
+    "kandidatenStufe1": 0,
+    "exakteGruppen": 0,
+    "visuelleGruppen": 0
+  }
+}

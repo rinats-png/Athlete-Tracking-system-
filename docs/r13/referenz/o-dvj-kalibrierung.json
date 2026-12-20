@@ -1,0 +1,843 @@
+{
+ "schema": "kydon.r13b.referenz.v1",
+ "art": "referenzvergleich",
+ "datensatz": {
+  "kennung": "O-dvj-vr",
+  "doi": "10.5281/zenodo.25172972",
+  "lizenz": "CC-BY-4.0"
+ },
+ "gruppe": "kalibrierung",
+ "personen": [
+  "Subject1",
+  "Subject10",
+  "Subject18",
+  "Subject5"
+ ],
+ "split": {
+  "seed": 20261220,
+  "entwicklung": [
+   "Subject12",
+   "Subject13",
+   "Subject14",
+   "Subject15",
+   "Subject16",
+   "Subject17",
+   "Subject19",
+   "Subject2",
+   "Subject21",
+   "Subject22",
+   "Subject24",
+   "Subject25",
+   "Subject26",
+   "Subject28",
+   "Subject3",
+   "Subject4",
+   "Subject6",
+   "Subject9"
+  ],
+  "kalibrierung": [
+   "Subject1",
+   "Subject10",
+   "Subject18",
+   "Subject5"
+  ],
+  "test": [
+   "Subject11",
+   "Subject20",
+   "Subject23",
+   "Subject27",
+   "Subject7",
+   "Subject8"
+  ]
+ },
+ "verfahren": {
+  "hash": "056c39501b2a9df4",
+  "quellHashKydon": "9411c9a01b7f9ea1",
+  "sprungVersion": "0.2.0",
+  "kamera": {
+   "breitePx": 1920,
+   "hoehePx": 1080,
+   "vfovGrad": 40,
+   "abstandM": 4,
+   "hoeheM": 1
+  },
+  "rauschenSigmaBildhoehe": 0.004,
+  "kontaktSchwelleN": 20
+ },
+ "erstellt": "2026-12-20T12:52:31.938Z",
+ "herkunft": "referenz (Kraftmessplatte 1000 Hz); Eingabe der KYDON-Logik aus Markern projiziert, KEINE Posenerkennung, KEINE Videos",
+ "ausgeschlosseneVersuche": {
+  "anzahl": 42,
+  "gruende": {
+   "Kraftmessplatte ohne Körpergewicht": 38,
+   "keine Vorwärtsbewegung vom Kasten": 1,
+   "zu viele Bilder ohne Marker": 1,
+   "Marker fehlen": 2
+  }
+ },
+ "varianten": {
+  "seite_100_unverrauscht": {
+   "versuche": 38,
+   "personen": 2,
+   "erkannt": 18,
+   "nichtErkannt": {
+    "no_signals": 19,
+    "no_flight": 1
+   },
+   "vollstaendig": 18,
+   "zusatzFluegeVersuche": 0,
+   "verweigert": {
+    "band": 7
+   },
+   "bildratenProblem": 0,
+   "warnungen": {
+    "landing_flexed": 3
+   },
+   "flugMs": {
+    "n": 11,
+    "fehlend": 7,
+    "bias": 0.348,
+    "sd": 5.92,
+    "mae": 3.167,
+    "rmse": 5.655,
+    "p95": 17.333,
+    "max": 17.333,
+    "grenzen": {
+     "unten": -11.255,
+     "oben": 11.952
+    }
+   },
+   "kontaktMs": {
+    "n": 18,
+    "fehlend": 0,
+    "bias": -27.426,
+    "sd": 35.77,
+    "mae": 28.352,
+    "rmse": 44.278,
+    "p95": 124.5,
+    "max": 124.5,
+    "grenzen": {
+     "unten": -97.535,
+     "oben": 42.683
+    }
+   },
+   "hoeheCm": {
+    "n": 11,
+    "fehlend": 7,
+    "bias": 0.047,
+    "sd": 0.729,
+    "mae": 0.385,
+    "rmse": 0.697,
+    "p95": 2.143,
+    "max": 2.143,
+    "grenzen": {
+     "unten": -1.382,
+     "oben": 1.476
+    }
+   },
+   "ereignisMs": {
+    "landung1": {
+     "n": 18,
+     "fehlend": 0,
+     "bias": 16.111,
+     "sd": 27.829,
+     "mae": 18.656,
+     "rmse": 31.48,
+     "p95": 118,
+     "max": 118,
+     "grenzen": {
+      "unten": -38.433,
+      "oben": 70.655
+     }
+    },
+    "absprung": {
+     "n": 18,
+     "fehlend": 0,
+     "bias": -11.322,
+     "sd": 19.958,
+     "mae": 11.322,
+     "rmse": 22.459,
+     "p95": 90,
+     "max": 90,
+     "grenzen": {
+      "unten": -50.44,
+      "oben": 27.796
+     }
+    },
+    "landung2": {
+     "n": 18,
+     "fehlend": 0,
+     "bias": -7,
+     "sd": 2.11,
+     "mae": 7.078,
+     "rmse": 7.294,
+     "p95": 9.3,
+     "max": 9.3,
+     "grenzen": {
+      "unten": -11.135,
+      "oben": -2.865
+     }
+    }
+   },
+   "band": {
+    "flug": {
+     "n": 11,
+     "referenzImBand": 11,
+     "mittlereHalbeBandbreite": 21.92
+    },
+    "kontakt": {
+     "n": 18,
+     "referenzImBand": 12,
+     "mittlereHalbeBandbreite": 24.65
+    },
+    "hoehe": {
+     "n": 11,
+     "referenzImBand": 11,
+     "mittlereHalbeBandbreite": 2.63
+    }
+   },
+   "nachBedingung": [
+    {
+     "bedingung": "30cm",
+     "versuche": 7,
+     "flugMaeMs": 2.3,
+     "kontaktMaeMs": 12.2
+    },
+    {
+     "bedingung": "VR0cm",
+     "versuche": 8,
+     "flugMaeMs": null,
+     "kontaktMaeMs": 40.6
+    },
+    {
+     "bedingung": "VR10cm",
+     "versuche": 7,
+     "flugMaeMs": 9.8,
+     "kontaktMaeMs": 60.8
+    },
+    {
+     "bedingung": "VR30cm",
+     "versuche": 8,
+     "flugMaeMs": 1.5,
+     "kontaktMaeMs": 19.9
+    },
+    {
+     "bedingung": "VR50cm",
+     "versuche": 8,
+     "flugMaeMs": 1,
+     "kontaktMaeMs": 14.3
+    }
+   ],
+   "referenzVerteilung": {
+    "flugMsMedian": 409.5,
+    "kontaktMsMedian": 616.5
+   }
+  },
+  "seite_100_verrauscht": {
+   "versuche": 38,
+   "personen": 2,
+   "erkannt": 19,
+   "nichtErkannt": {
+    "no_signals": 19
+   },
+   "vollstaendig": 19,
+   "zusatzFluegeVersuche": 0,
+   "verweigert": {
+    "band": 19,
+    "timing": 2
+   },
+   "bildratenProblem": 1,
+   "warnungen": {
+    "landing_flexed": 4
+   },
+   "flugMs": {
+    "n": 0,
+    "fehlend": 19,
+    "bias": null,
+    "sd": null,
+    "mae": null,
+    "rmse": null,
+    "p95": null,
+    "max": null,
+    "grenzen": null
+   },
+   "kontaktMs": {
+    "n": 17,
+    "fehlend": 2,
+    "bias": -16.49,
+    "sd": 14.46,
+    "mae": 18.039,
+    "rmse": 21.65,
+    "p95": 41.667,
+    "max": 41.667,
+    "grenzen": {
+     "unten": -44.832,
+     "oben": 11.852
+    }
+   },
+   "hoeheCm": {
+    "n": 0,
+    "fehlend": 19,
+    "bias": null,
+    "sd": null,
+    "mae": null,
+    "rmse": null,
+    "p95": null,
+    "max": null,
+    "grenzen": null
+   },
+   "ereignisMs": {
+    "landung1": {
+     "n": 19,
+     "fehlend": 0,
+     "bias": 11.579,
+     "sd": 12.905,
+     "mae": 14.347,
+     "rmse": 17.083,
+     "p95": 32.7,
+     "max": 32.7,
+     "grenzen": {
+      "unten": -13.715,
+      "oben": 36.873
+     }
+    },
+    "absprung": {
+     "n": 19,
+     "fehlend": 0,
+     "bias": -7.421,
+     "sd": 6.801,
+     "mae": 7.632,
+     "rmse": 9.944,
+     "p95": 26.7,
+     "max": 26.7,
+     "grenzen": {
+      "unten": -20.751,
+      "oben": 5.909
+     }
+    },
+    "landung2": {
+     "n": 19,
+     "fehlend": 0,
+     "bias": -6.047,
+     "sd": 7.303,
+     "mae": 8.321,
+     "rmse": 9.332,
+     "p95": 17,
+     "max": 17,
+     "grenzen": {
+      "unten": -20.361,
+      "oben": 8.266
+     }
+    }
+   },
+   "band": {
+    "flug": {
+     "n": 0,
+     "referenzImBand": 0,
+     "mittlereHalbeBandbreite": null
+    },
+    "kontakt": {
+     "n": 17,
+     "referenzImBand": 17,
+     "mittlereHalbeBandbreite": 40.53
+    },
+    "hoehe": {
+     "n": 0,
+     "referenzImBand": 0,
+     "mittlereHalbeBandbreite": null
+    }
+   },
+   "nachBedingung": [
+    {
+     "bedingung": "30cm",
+     "versuche": 7,
+     "flugMaeMs": null,
+     "kontaktMaeMs": 10.1
+    },
+    {
+     "bedingung": "VR0cm",
+     "versuche": 8,
+     "flugMaeMs": null,
+     "kontaktMaeMs": 17.4
+    },
+    {
+     "bedingung": "VR10cm",
+     "versuche": 7,
+     "flugMaeMs": null,
+     "kontaktMaeMs": 29.7
+    },
+    {
+     "bedingung": "VR30cm",
+     "versuche": 8,
+     "flugMaeMs": null,
+     "kontaktMaeMs": 25
+    },
+    {
+     "bedingung": "VR50cm",
+     "versuche": 8,
+     "flugMaeMs": null,
+     "kontaktMaeMs": 12.5
+    }
+   ],
+   "referenzVerteilung": {
+    "flugMsMedian": 409.5,
+    "kontaktMsMedian": 616.5
+   }
+  },
+  "seite_50_unverrauscht": {
+   "versuche": 38,
+   "personen": 2,
+   "erkannt": 18,
+   "nichtErkannt": {
+    "no_signals": 19,
+    "no_flight": 1
+   },
+   "vollstaendig": 18,
+   "zusatzFluegeVersuche": 0,
+   "verweigert": {
+    "timing": 36
+   },
+   "bildratenProblem": 18,
+   "warnungen": {
+    "landing_flexed": 1
+   },
+   "flugMs": {
+    "n": 0,
+    "fehlend": 18,
+    "bias": null,
+    "sd": null,
+    "mae": null,
+    "rmse": null,
+    "p95": null,
+    "max": null,
+    "grenzen": null
+   },
+   "kontaktMs": {
+    "n": 0,
+    "fehlend": 18,
+    "bias": null,
+    "sd": null,
+    "mae": null,
+    "rmse": null,
+    "p95": null,
+    "max": null,
+    "grenzen": null
+   },
+   "hoeheCm": {
+    "n": 0,
+    "fehlend": 18,
+    "bias": null,
+    "sd": null,
+    "mae": null,
+    "rmse": null,
+    "p95": null,
+    "max": null,
+    "grenzen": null
+   },
+   "ereignisMs": {
+    "landung1": {
+     "n": 18,
+     "fehlend": 0,
+     "bias": 9.728,
+     "sd": 11.28,
+     "mae": 12.583,
+     "rmse": 14.656,
+     "p95": 26.3,
+     "max": 26.3,
+     "grenzen": {
+      "unten": -12.382,
+      "oben": 31.837
+     }
+    },
+    "absprung": {
+     "n": 18,
+     "fehlend": 0,
+     "bias": -9.5,
+     "sd": 3.397,
+     "mae": 9.5,
+     "rmse": 10.057,
+     "p95": 17.3,
+     "max": 17.3,
+     "grenzen": {
+      "unten": -16.159,
+      "oben": -2.841
+     }
+    },
+    "landung2": {
+     "n": 18,
+     "fehlend": 0,
+     "bias": -5.644,
+     "sd": 1.891,
+     "mae": 5.789,
+     "rmse": 5.936,
+     "p95": 7.3,
+     "max": 7.3,
+     "grenzen": {
+      "unten": -9.351,
+      "oben": -1.938
+     }
+    }
+   },
+   "band": {
+    "flug": {
+     "n": 0,
+     "referenzImBand": 0,
+     "mittlereHalbeBandbreite": null
+    },
+    "kontakt": {
+     "n": 0,
+     "referenzImBand": 0,
+     "mittlereHalbeBandbreite": null
+    },
+    "hoehe": {
+     "n": 0,
+     "referenzImBand": 0,
+     "mittlereHalbeBandbreite": null
+    }
+   },
+   "nachBedingung": [
+    {
+     "bedingung": "30cm",
+     "versuche": 7,
+     "flugMaeMs": null,
+     "kontaktMaeMs": null
+    },
+    {
+     "bedingung": "VR0cm",
+     "versuche": 8,
+     "flugMaeMs": null,
+     "kontaktMaeMs": null
+    },
+    {
+     "bedingung": "VR10cm",
+     "versuche": 7,
+     "flugMaeMs": null,
+     "kontaktMaeMs": null
+    },
+    {
+     "bedingung": "VR30cm",
+     "versuche": 8,
+     "flugMaeMs": null,
+     "kontaktMaeMs": null
+    },
+    {
+     "bedingung": "VR50cm",
+     "versuche": 8,
+     "flugMaeMs": null,
+     "kontaktMaeMs": null
+    }
+   ],
+   "referenzVerteilung": {
+    "flugMsMedian": 409.5,
+    "kontaktMsMedian": 616.5
+   }
+  },
+  "seite_120i_unverrauscht": {
+   "versuche": 38,
+   "personen": 2,
+   "erkannt": 18,
+   "nichtErkannt": {
+    "no_signals": 19,
+    "no_flight": 1
+   },
+   "vollstaendig": 18,
+   "zusatzFluegeVersuche": 0,
+   "verweigert": {
+    "band": 3
+   },
+   "bildratenProblem": 0,
+   "warnungen": {
+    "landing_flexed": 2
+   },
+   "flugMs": {
+    "n": 15,
+    "fehlend": 3,
+    "bias": 10.13,
+    "sd": 24.155,
+    "mae": 12.411,
+    "rmse": 25.439,
+    "p95": 68.611,
+    "max": 68.611,
+    "grenzen": {
+     "unten": -37.214,
+     "oben": 57.473
+    }
+   },
+   "kontaktMs": {
+    "n": 18,
+    "fehlend": 0,
+    "bias": -31.664,
+    "sd": 45.472,
+    "mae": 32.713,
+    "rmse": 54.364,
+    "p95": 183,
+    "max": 183,
+    "grenzen": {
+     "unten": -120.79,
+     "oben": 57.462
+    }
+   },
+   "hoeheCm": {
+    "n": 15,
+    "fehlend": 3,
+    "bias": 1.27,
+    "sd": 3.014,
+    "mae": 1.542,
+    "rmse": 3.177,
+    "p95": 8.484,
+    "max": 8.484,
+    "grenzen": {
+     "unten": -4.638,
+     "oben": 7.177
+    }
+   },
+   "ereignisMs": {
+    "landung1": {
+     "n": 18,
+     "fehlend": 0,
+     "bias": 16.606,
+     "sd": 26.164,
+     "mae": 18.728,
+     "rmse": 30.369,
+     "p95": 109.7,
+     "max": 109.7,
+     "grenzen": {
+      "unten": -34.676,
+      "oben": 67.887
+     }
+    },
+    "absprung": {
+     "n": 18,
+     "fehlend": 0,
+     "bias": -15.056,
+     "sd": 22.464,
+     "mae": 15.056,
+     "rmse": 26.519,
+     "p95": 76.7,
+     "max": 76.7,
+     "grenzen": {
+      "unten": -59.086,
+      "oben": 28.974
+     }
+    },
+    "landung2": {
+     "n": 18,
+     "fehlend": 0,
+     "bias": -6.456,
+     "sd": 2.474,
+     "mae": 6.711,
+     "rmse": 6.889,
+     "p95": 9.6,
+     "max": 9.6,
+     "grenzen": {
+      "unten": -11.304,
+      "oben": -1.607
+     }
+    }
+   },
+   "band": {
+    "flug": {
+     "n": 15,
+     "referenzImBand": 12,
+     "mittlereHalbeBandbreite": 20.22
+    },
+    "kontakt": {
+     "n": 18,
+     "referenzImBand": 11,
+     "mittlereHalbeBandbreite": 21.68
+    },
+    "hoehe": {
+     "n": 15,
+     "referenzImBand": 12,
+     "mittlereHalbeBandbreite": 2.47
+    }
+   },
+   "nachBedingung": [
+    {
+     "bedingung": "30cm",
+     "versuche": 7,
+     "flugMaeMs": 2.3,
+     "kontaktMaeMs": 12.8
+    },
+    {
+     "bedingung": "VR0cm",
+     "versuche": 8,
+     "flugMaeMs": 24.8,
+     "kontaktMaeMs": 39.6
+    },
+    {
+     "bedingung": "VR10cm",
+     "versuche": 7,
+     "flugMaeMs": 46.1,
+     "kontaktMaeMs": 84.3
+    },
+    {
+     "bedingung": "VR30cm",
+     "versuche": 8,
+     "flugMaeMs": 1.9,
+     "kontaktMaeMs": 22.7
+    },
+    {
+     "bedingung": "VR50cm",
+     "versuche": 8,
+     "flugMaeMs": 1.6,
+     "kontaktMaeMs": 14.6
+    }
+   ],
+   "referenzVerteilung": {
+    "flugMsMedian": 409.5,
+    "kontaktMsMedian": 616.5
+   }
+  },
+  "seite_120i_verrauscht": {
+   "versuche": 38,
+   "personen": 2,
+   "erkannt": 19,
+   "nichtErkannt": {
+    "no_signals": 19
+   },
+   "vollstaendig": 19,
+   "zusatzFluegeVersuche": 0,
+   "verweigert": {
+    "band": 20
+   },
+   "bildratenProblem": 0,
+   "warnungen": {
+    "landing_flexed": 6
+   },
+   "flugMs": {
+    "n": 0,
+    "fehlend": 19,
+    "bias": null,
+    "sd": null,
+    "mae": null,
+    "rmse": null,
+    "p95": null,
+    "max": null,
+    "grenzen": null
+   },
+   "kontaktMs": {
+    "n": 18,
+    "fehlend": 1,
+    "bias": -14.789,
+    "sd": 15.993,
+    "mae": 17.582,
+    "rmse": 21.454,
+    "p95": 44.167,
+    "max": 44.167,
+    "grenzen": {
+     "unten": -46.135,
+     "oben": 16.557
+    }
+   },
+   "hoeheCm": {
+    "n": 0,
+    "fehlend": 19,
+    "bias": null,
+    "sd": null,
+    "mae": null,
+    "rmse": null,
+    "p95": null,
+    "max": null,
+    "grenzen": null
+   },
+   "ereignisMs": {
+    "landung1": {
+     "n": 19,
+     "fehlend": 0,
+     "bias": 10.589,
+     "sd": 18.912,
+     "mae": 15.432,
+     "rmse": 21.236,
+     "p95": 67.1,
+     "max": 67.1,
+     "grenzen": {
+      "unten": -26.478,
+      "oben": 47.657
+     }
+    },
+    "absprung": {
+     "n": 19,
+     "fehlend": 0,
+     "bias": -9.153,
+     "sd": 10.114,
+     "mae": 9.847,
+     "rmse": 13.441,
+     "p95": 41.8,
+     "max": 41.8,
+     "grenzen": {
+      "unten": -28.975,
+      "oben": 10.67
+     }
+    },
+    "landung2": {
+     "n": 19,
+     "fehlend": 0,
+     "bias": -5.3,
+     "sd": 5.227,
+     "mae": 6.447,
+     "rmse": 7.346,
+     "p95": 15.7,
+     "max": 15.7,
+     "grenzen": {
+      "unten": -15.544,
+      "oben": 4.944
+     }
+    }
+   },
+   "band": {
+    "flug": {
+     "n": 0,
+     "referenzImBand": 0,
+     "mittlereHalbeBandbreite": null
+    },
+    "kontakt": {
+     "n": 18,
+     "referenzImBand": 17,
+     "mittlereHalbeBandbreite": 37.26
+    },
+    "hoehe": {
+     "n": 0,
+     "referenzImBand": 0,
+     "mittlereHalbeBandbreite": null
+    }
+   },
+   "nachBedingung": [
+    {
+     "bedingung": "30cm",
+     "versuche": 7,
+     "flugMaeMs": null,
+     "kontaktMaeMs": 8.9
+    },
+    {
+     "bedingung": "VR0cm",
+     "versuche": 8,
+     "flugMaeMs": null,
+     "kontaktMaeMs": 21.7
+    },
+    {
+     "bedingung": "VR10cm",
+     "versuche": 7,
+     "flugMaeMs": null,
+     "kontaktMaeMs": 28
+    },
+    {
+     "bedingung": "VR30cm",
+     "versuche": 8,
+     "flugMaeMs": null,
+     "kontaktMaeMs": 18.9
+    },
+    {
+     "bedingung": "VR50cm",
+     "versuche": 8,
+     "flugMaeMs": null,
+     "kontaktMaeMs": 13.3
+    }
+   ],
+   "referenzVerteilung": {
+    "flugMsMedian": 409.5,
+    "kontaktMsMedian": 616.5
+   }
+  }
+ }
+}

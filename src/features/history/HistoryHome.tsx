@@ -16,7 +16,7 @@ import { getTest } from '@/data/testCatalog'
 import { journey } from '@/domain/journey'
 import { comparableDevice, comparableResults, judgeChange, typicalErrorPercent } from '@/domain/change'
 import { PerformanceJourney } from '@/components/signature/PerformanceJourney'
-import { formatDate, formatMeasurement, formatNumber } from '@/lib/format'
+import { formatDate, formatMeasurement, formatNumber, formatSigned } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
 
@@ -152,7 +152,7 @@ export function HistoryHome() {
             <div className="px-4 pt-4">
               <p className="text-[14px] text-ink-secondary">{deltaPercent != null ? t('historyHome.change') : t('historyHome.latest')}</p>
               <p className={cn('readout mt-0.5 text-[34px] leading-none font-semibold tracking-[-0.02em] text-ink', improved === 'improved' && 'text-delta-up', improved === 'declined' && 'text-delta-down')}>
-                {deltaPercent != null ? `${deltaPercent > 0 ? '+' : ''}${formatNumber(deltaPercent, locale, 1)} %` : last ? fmt(last.value) : '—'}
+                {deltaPercent != null ? `${formatSigned(deltaPercent, locale, 1)} %` : last ? fmt(last.value) : '—'}
               </p>
               <p className="mt-1 text-[13px] text-ink-muted">{t(`historyHome.range.${range}`)}</p>
             </div>
@@ -177,7 +177,7 @@ export function HistoryHome() {
                 <dt className="label-tag">{t('historyHome.change')}</dt>
                 <dd className="readout mt-0.5">
                   {delta == null ? '—' : `${delta > 0 ? '+' : ''}${fmt(delta)}`}
-                  {deltaPercent != null && <span className="ml-1 text-ink-muted">({deltaPercent > 0 ? '+' : ''}{formatNumber(deltaPercent, locale, 1)} %)</span>}
+                  {deltaPercent != null && <span className="ml-1 text-ink-muted">({formatSigned(deltaPercent, locale, 1)} %)</span>}
                 </dd>
               </div>
               <div>

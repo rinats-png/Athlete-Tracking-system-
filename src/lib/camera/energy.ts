@@ -1,4 +1,5 @@
 import { observePoseTiming } from '@/lib/pose'
+import type { EnergyProbe } from '@/domain/deviceProtocol'
 
 /**
  * Akku und Wärme im Prüfmodus (R12.16 Teil 2 für R12.17): was der Browser
@@ -227,3 +228,76 @@ export function stopEnergySession(appVersion: string): EnergySession | null {
 
 /** Kurzform für CSV und Anzeige: Ladestand in Prozent (ganzzahlig) oder null. */
 export const batteryPct = (s: BatterySnapshot | null | undefined): number | null => (s?.level != null && Number.isFinite(s.level) ? Math.round(s.level * 100) : null)
+
+// ---------------------------------------------------------------------------
+// Geführter Ablauf (R12.19d, Schritt 14): was der Browser auf DIESEM Gerät
+// tatsächlich anbietet — ausprobiert, nicht aus der Kennung geraten.
+
+export interface EnergyCapabilities {
+  /** `navigator.getBattery()` liefert einen Akku. */
+  battery: boolean
+  /** `PressureObserver` lässt sich für `cpu` anmelden. */
+  pressure: boolean
+  /** `performance.memory` (nur Chromium, grob gerundet) nennt den JS-Speicher. */
+  memory: boolean
+}
+
+const within = <T>(p: Promise<T>, ms: number): Promise<T | null> => Promise.race([p, new Promise<null>((res) => setTimeout(() => res(null), ms))])
+
+export async function energyCapabilities(): Promise<EnergyCapabilities> {
+  let battery = false
+  const nav = typeof navigator === 'undefined' ? null : (navigator as Navigator & { getBattery?: () => Promise<BatteryManagerLike> })
+  if (nav && typeof nav.getBattery === 'function') {
+    try {
+      const m = await within(nav.getBattery(), 2000)
+      battery = !!m && Number.isFinite(m.level)
+    } catch {
+      battery = false
+    }
+  }
+  let pressure = false
+  const Ctor = (globalThis as { PressureObserver?: PressureObserverCtor }).PressureObserver
+  if (typeof Ctor === 'function') {
+    let obs: PressureObserverLike | null = null
+    try {
+      obs = new Ctor(() => {})
+      pressure = (await within(obs.observe('cpu', { sampleInterval: 1000 }).then(() => true), 2000)) === true
+    } catch {
+      pressure = false
+    }
+    try {
+      obs?.disconnect()
+    } catch {
+      // schon getrennt
+    }
+  }
+  return { battery, pressure, memory: heapMb() != null }
+}
+
+/** JS-Speicher der Seite in MB (`performance.memory.usedJSHeapSize`, nur Chromium); sonst null. */
+export function heapMb(): number | null {
+  const mem = typeof performance === 'undefined' ? undefined : (performance as Performance & { memory?: { usedJSHeapSize?: number } }).memory
+  const v = mem?.usedJSHeapSize
+  return typeof v === 'number' && Number.isFinite(v) && v > 0 ? round(v / 1_048_576, 1) : null
+}
+
+const PRESSURE_RANK: Record<PressureStateName, number> = { nominal: 0, fair: 1, serious: 2, critical: 3 }
+
+/** Abschrift für Schritt 14: Angebot des Browsers plus die zuletzt verknüpfte Messung. Nicht Gemessenes bleibt null. */
+export function energyProbe(caps: EnergyCapabilities, source: { kind: 'session' | 'run'; id: string; record: EnergyRecord } | null, checkedAt: string): EnergyProbe {
+  const rec = source?.record ?? null
+  const pressureOk = rec?.pressure.status === 'ok'
+  const max = pressureOk && rec.pressure.states.length ? rec.pressure.states.reduce((a, b) => (PRESSURE_RANK[b.state] > PRESSURE_RANK[a.state] ? b : a)).state : null
+  return {
+    checkedAt,
+    battery: caps.battery ? 'available' : 'unavailable',
+    pressure: caps.pressure ? 'available' : 'unavailable',
+    memory: caps.memory ? 'available' : 'unavailable',
+    source: source ? { kind: source.kind, id: source.id } : null,
+    durationS: rec?.durationS ?? null,
+    batteryStartPct: rec?.battery.status === 'ok' ? batteryPct(rec.battery.start) : null,
+    batteryEndPct: rec?.battery.status === 'ok' ? batteryPct(rec.battery.end) : null,
+    pressureStates: pressureOk ? rec.pressure.states.length : null,
+    pressureMax: max,
+  }
+}

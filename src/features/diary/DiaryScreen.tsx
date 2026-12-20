@@ -31,7 +31,7 @@ import {
   toDay,
   weightTrend,
 } from '@/domain/diary'
-import { formatDate, formatNumber } from '@/lib/format'
+import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { DiaryStrip } from './DiaryStrip'
 import { ReadinessContextPanel } from '@/features/readiness/ReadinessContextPanel'
@@ -466,7 +466,7 @@ export function DiaryScreen() {
           />
           <StatTile
             label={t('diary.stats.trend')}
-            value={trend == null ? '—' : `${trend > 0 ? '+' : ''}${formatNumber(trend, locale, 1)}`}
+            value={trend == null ? '—' : `${formatSigned(trend, locale, 1)}`}
             unit={trend == null ? undefined : 'kg'}
             meta={trend == null ? t('diary.stats.trendNeeds') : t('diary.stats.trendMeta')}
           />
