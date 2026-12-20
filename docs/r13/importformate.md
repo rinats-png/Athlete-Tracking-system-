@@ -140,7 +140,7 @@ Dateinamen uneinheitlich (`Sub1 Squat.csv` vs. `squat.csv`, Tippfehler) → Lese
 
 Bedingungen: `30cm` (real), `VR0cm`, `VR10cm`, `VR30cm`, `VR50cm`; `__MACOSX/` und `.DS_Store` ignorieren.
 
-## P FreeMoCap-Validierung (`P-freemocap-validation/`)
+## P FreeMoCap-Validierung (`P-freemocap-validation/extracted/freemocap_validation_dataset_v1.0_sub-00N/`)
 
 | Datei | Format | Inhalt |
 |---|---|---|

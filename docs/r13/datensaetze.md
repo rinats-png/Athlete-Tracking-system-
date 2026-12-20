@@ -26,7 +26,7 @@ ohne Dateinamen).
 | M | Fatigue Squat 2026 | CC BY 4.0 | vollständig, 290 Dateien | 11 | 0 | **1 492 mit Start/Tiefpunkt/Ende** | OptiTrack 100 Hz + 2 Kraftplatten | zulässig¹ |
 | N | ARKit vs. Vicon | CC BY 4.0 | vollständig, 180 Dateien | 10 | 0 | keine (Checkpoint-Spalte) | Vicon Plug-in Gait 250 Hz | zulässig¹ |
 | O | Drop Vertical Jump (VR) | CC BY 4.0 | vollständig, 6 329 Dateien (3,8 GB entpackt) | 28 | 0 | 556 Sprungversuche | Marker (C3D) + Kraftplatten 1 kHz + EMG | zulässig¹ |
-| P | FreeMoCap-Validierung | CC BY 4.0 | siehe §3 P | 6 | 0 (nur 3D-Trajektorien) | Gangzyklen | Qualisys | zulässig¹ |
+| P | FreeMoCap-Validierung | CC BY 4.0 | vollständig, 96 Parquet (1,6 GB), SHA256SUMS bestätigt | 6 | 0 (nur 3D-Trajektorien) | 24 Versuche, Gangzyklen nicht markiert | Qualisys (Gelenkzentren) | zulässig¹ |
 | Q | Sana Pose Landmarks | CC BY 4.0 | vollständig, 330 CSV | unbekannt | 0 | keine | **keine (MediaPipe)** | zulässig¹ |
 | H | Fukuchi Running | Lizenzfeld leer | **nein – Freigabe nötig** | 39 laut figshare | 0 | – | Marker + Kraft | ungeklärt |
 | I | Weightlifting Clean | Lizenzfeld leer | **nein – Freigabe nötig** | 9 | 0 | – | – | ungeklärt |
@@ -35,7 +35,7 @@ ohne Dateinamen).
 
 ¹ Nur für aus Punkt- oder Winkeldaten **neu gerenderte** Darstellungen; Begründung je Datensatz in `lizenzen.md` §4.
 
-Lokal belegt (ohne `_`-Ordner anderer Pakete): ≈ 21 GB nach dem Entfernen vollständig entpackter Archive
+Lokal belegt (ohne `_`-Ordner anderer Pakete): ≈ 25,5 GB nach dem Entfernen vollständig entpackter Archive
 (Budget 35 GB). Entfernte Archive bleiben mit Original-Prüfsumme und Grund (`entfernt`) im Manifest; ein
 erneuter Download ist jederzeit möglich (`npm run motion:download -- --quelle X`).
 
@@ -130,7 +130,7 @@ nur bei P (de-identifiziert, vor Nutzung im Inventar prüfen).
 | M | 23979972 | Kniebeugen bis Ermüdung, OptiTrack + Kraftplatten, Wiederholungszeiten | 0,13 GB | geladen, Inventar fertig |
 | N | 6527283 | ARKit gegen Vicon, 8 Übungen | 1,15 GB | geladen, Inventar fertig |
 | O | 25172972 | Drop Vertical Jump unter VR, C3D, Kraftplatte, EMG | 1,44 GB (entpackt 3,8 GB) | geladen, Inventar fertig: 28 Personen, 556 Sprünge (30 cm 109, VR 0/10/30/50 cm 111/112/112/112), 584 C3D, Kraftplatten 1 000 Hz, 337 EMG-CSV |
-| P | 23041223 (Konzept 23041222) | FreeMoCap: MediaPipe/RTMPose/ViTPose gegen Qualisys | 1,44 GB | Dateibaum vorab per HTTP-Range geprüft: **nur Parquet** (je Person 16 Dateien: 2 Laufband- + 2 Balanceversuche × 4 Systeme), keine Videos; Download läuft |
+| P | 23041223 (Konzept 23041222) | FreeMoCap: MediaPipe/RTMPose/ViTPose gegen Qualisys | 1,44 GB (entpackt 1,6 GB) | geladen; Dateibaum vorab per HTTP-Range geprüft: **nur Parquet**, keine Videos; 6 Personen × 4 Versuche × 4 Systeme = 96 Dateien; alle 6 Archive gegen `SHA256SUMS.txt` der Autoren bestätigt |
 | Q | 18903598 | Sana: MediaPipe-Winkel, 16 Übungen | 0,03 GB | geladen, Inventar fertig |
 
 Bewusst **nicht** geladen (Koordinatorvorgabe und Lizenzlage): MM-Fit-Wiederholungsmarken (Lizenz fehlt), CFRep,

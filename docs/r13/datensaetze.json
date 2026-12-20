@@ -1,6 +1,6 @@
 {
   "schema": "kydon.r13.datensaetze.v1",
-  "erzeugt": "2026-12-20T12:21:29.339Z",
+  "erzeugt": "2026-12-20T12:32:20.166Z",
   "erzeugtVon": "tools/motion-validation/register-doku.mjs",
   "datensaetze": [
     {
@@ -1619,8 +1619,8 @@
         "Gleichgewicht (CTSIB-M)"
       ],
       "klassen": [],
-      "videos": "laut Eintrag de-identifiziert; siehe Inventar",
-      "wiederholungen": "Gangzyklen",
+      "videos": 0,
+      "wiederholungen": "24 Versuche (6 Personen × 2 Laufband + 2 Balance); Gangzyklen nicht markiert",
       "perspektiven": [
         "mehrere Kameras, 3D trianguliert"
       ],
@@ -1629,22 +1629,32 @@
         "lautEintrag": "–"
       },
       "bildrate": {
-        "gemessen": null,
+        "gemessen": "",
         "lautEintrag": "siehe Inventar"
       },
       "referenzverfahren": "markerbasiert Qualisys; Testsysteme MediaPipe/RTMPose/ViTPose",
       "volumen": {
         "eintragGB": 1.441,
         "oeffentlichGB": 1.441,
-        "lokalGB": null
+        "lokalGB": 1.61
       },
       "tatsaechlicheDateien": {
-        "anzahlImEintrag": 8
+        "anzahl": 98,
+        "formate": {
+          ".parquet": 96,
+          ".md": 1,
+          ".txt": 1
+        }
       },
-      "duplikate": null,
+      "duplikate": {
+        "verfahren": "exakt: SHA-256 der Datei; visuell: Stufe 1 – 10 Bilder je Video auf 16×16 Graustufen, Dauer ±0,2 s, mittlere Differenz < 2,5; Stufe 2 – alle Bilder 64×64, Bildzahl ±2, Median < 0,6 und P90 < 1,0 Grauwerte",
+        "kandidatenStufe1": 0,
+        "exakteGruppen": 0,
+        "visuelleGruppen": 0
+      },
       "spezial": null,
       "kiBildpruefung": "zulaessig",
-      "kiBildpruefungBegruendung": "Laut Eintrag de-identifizierte 3D-Trajektorien; CC BY 4.0. Gilt nur für aus Punktdaten gerenderte Darstellungen; falls Videos enthalten, gesondert prüfen.",
+      "kiBildpruefungBegruendung": "Keine Bilder/Videos (README); de-identifizierte 3D-Trajektorien; CC BY 4.0. Gilt nur für aus Punktdaten gerenderte Darstellungen.",
       "verarbeitungsorte": {
         "lenovoLokal": "zulässig",
         "gehosteteUmgebung": "zulässig",
@@ -1656,11 +1666,12 @@
         "Gangzyklen"
       ],
       "einschraenkungen": [
-        "nur Gehen, kein Laufen",
-        "6 Personen"
+        "nur Gehen (Laufband) und Stand-Balance, kein Laufen",
+        "6 Personen",
+        "Parquet braucht pyarrow"
       ],
-      "ladestatus": "nicht geladen",
-      "hinweise": "R13-R-Kandidat (Konzept-DOI 10.5281/zenodo.23041222): MediaPipe, RTMPose, ViTPose gegen Qualisys. Nicht geladen: Speicherreserve (15 GB) wäre unterschritten; nachholen, sobald Platz frei ist."
+      "ladestatus": "vollständig geladen",
+      "hinweise": "R13-R-Kandidat (Konzept-DOI 10.5281/zenodo.23041222): MediaPipe, RTMPose, ViTPose gegen Qualisys. Dateibaum vor dem Download per HTTP-Range geprüft (nur Parquet, keine Videos); geladen mit Reserve 10 GB."
     },
     {
       "kurz": "Q",

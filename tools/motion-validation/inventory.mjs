@@ -171,7 +171,7 @@ async function main() {
   if (!kennung) throw new Error(`Kein Datensatz für ${A.quelle}`)
   const dir = join(DATEN_DIR, kennung)
   const manifest = leseJson(join(dir, 'manifest.json'), {})
-  const dateien = alleDateien(dir).filter((p) => /\/(raw|extracted)\//.test(p))
+  const dateien = alleDateien(dir).filter((p) => /\/(raw|extracted)\//.test(p) && !/\/_aria2\.log$/.test(p))
   const rel = (p) => relative(dir, p)
 
   const formate = verteilung(dateien.map((p) => extname(p).toLowerCase() || '(ohne)'))

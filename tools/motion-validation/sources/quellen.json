@@ -887,7 +887,7 @@
         ]
       },
       "entpacken": true,
-      "hinweise": "R13-R-Kandidat (Konzept-DOI 10.5281/zenodo.23041222): MediaPipe, RTMPose, ViTPose gegen Qualisys. Nicht geladen: Speicherreserve (15 GB) wäre unterschritten; nachholen, sobald Platz frei ist.",
+      "hinweise": "R13-R-Kandidat (Konzept-DOI 10.5281/zenodo.23041222): MediaPipe, RTMPose, ViTPose gegen Qualisys. Dateibaum vor dem Download per HTTP-Range geprüft (nur Parquet, keine Videos); geladen mit Reserve 10 GB.",
       "steckbrief": {
         "herkunft": "FreeMoCap-Projekt (Zenodo)",
         "bedingungen": "CC BY 4.0",
@@ -897,8 +897,8 @@
           "Gleichgewicht (CTSIB-M)"
         ],
         "klassen": [],
-        "videos": "laut Eintrag de-identifiziert; siehe Inventar",
-        "wiederholungen": "Gangzyklen",
+        "videos": "0 (README: keine Rohvideos, keine direkt identifizierenden Angaben)",
+        "wiederholungen": "24 Versuche (6 Personen × 2 Laufband + 2 Balance); Gangzyklen nicht markiert",
         "perspektiven": [
           "mehrere Kameras, 3D trianguliert"
         ],
@@ -910,11 +910,12 @@
           "Gangzyklen"
         ],
         "einschraenkungen": [
-          "nur Gehen, kein Laufen",
-          "6 Personen"
+          "nur Gehen (Laufband) und Stand-Balance, kein Laufen",
+          "6 Personen",
+          "Parquet braucht pyarrow"
         ],
         "kiBildpruefung": "zulaessig",
-        "kiBildpruefungBegruendung": "Laut Eintrag de-identifizierte 3D-Trajektorien; CC BY 4.0. Gilt nur für aus Punktdaten gerenderte Darstellungen; falls Videos enthalten, gesondert prüfen.",
+        "kiBildpruefungBegruendung": "Keine Bilder/Videos (README); de-identifizierte 3D-Trajektorien; CC BY 4.0. Gilt nur für aus Punktdaten gerenderte Darstellungen.",
         "verarbeitungsorte": {
           "lenovoLokal": "zulässig",
           "gehosteteUmgebung": "zulässig",

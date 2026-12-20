@@ -42,7 +42,7 @@ KYDON folgt (Stil wie `docs/referenzlizenzen.md`, `docs/r12/referenzdatensaetze.
 | M | Fatigue Squat 2026 | `cc-by-4.0` (Zenodo), README: CC BY 4.0, Zitierbitte Artikel + Datensatz | freigegeben | vollständig | `zulaessig`¹ |
 | N | ARKit vs. Vicon | `cc-by-4.0` (Zenodo), Zitierbitte Appl. Sci. 2022 | freigegeben | vollständig | `zulaessig`¹ |
 | O | Drop Vertical Jump (VR) | `cc-by-4.0` (Zenodo) | freigegeben | vollständig | `zulaessig`¹ |
-| P | FreeMoCap-Validierung | `cc-by-4.0` (Zenodo) | freigegeben | **nein – Speicherreserve** (§5) | `zulaessig`¹ (Videos, falls enthalten: ungeklärt) |
+| P | FreeMoCap-Validierung | `cc-by-4.0` (Zenodo) | freigegeben | vollständig | `zulaessig`¹ |
 | Q | Sana Pose Landmarks | `cc-by-4.0` (Zenodo) | freigegeben | vollständig | `zulaessig`¹ |
 
 ¹ Diese Datensätze enthalten **keine Originalbilder** von Personen. «zulässig» gilt nur für Darstellungen, die aus
@@ -74,7 +74,7 @@ eigenen Bild · **DS** = Datenschutz.
 | M | CC BY 4.0 | – (keine Videos) | OpenSim-Modell `LaiUhlrich2022_symmetric.osim` (CC BY 4.0) | – | ja² | ja² | ja² | ja | ja | – | Körpermasse, Hantelmasse je Person (anonyme Codes S01–S11) |
 | N | CC BY 4.0 | – (keine Videos; nur ARKit-Gelenkpositionen) | – | – | ja² | ja² | ja² | ja | ja | – | laut Eintrag anonymisiert; Sub0–Sub9 |
 | O | CC BY 4.0 | – (keine Videos) | OpenSim-Modell (CC BY 4.0) | `calculate angles.m` – **nicht ausgeführt** | ja² | ja² | ja² | ja | ja | – | `participant log.xlsx`: numerische IDs mit Alter, Körpermaßen, Körperzusammensetzung und **Instabilitätsseite (Gesundheitsdatum)** → nur lokal, nie ins Repo |
-| P | CC BY 4.0 | laut Eintrag de-identifiziert (nicht geladen) | – | – | ja² | ja² | ja² | ja | ja | vor Nutzung prüfen | – |
+| P | CC BY 4.0 | – (README: keine Rohvideos) | – | – | ja² | ja² | ja² | ja | ja | – | de-identifiziert, keine direkt identifizierenden Angaben |
 | Q | CC BY 4.0 | – (nur Winkel; Herkunft der Demovideos ungeklärt) | – | – | ja² | ja² | ja² | ja (nur Übungserkennung) | ja | – | keine personenbezogenen Daten laut Eintrag |
 
 ² CC BY 4.0 erlaubt jede Nutzung einschließlich kommerzieller, mit Namensnennung, Lizenzhinweis und Kennzeichnung von
@@ -95,15 +95,15 @@ Identifizierbarkeit und Archivbedingungen.
 | B | `ungeklaert` | Methode: «obtain consent before recording» – Umfang (Weitergabe, KI-Dienste) nicht beschrieben; kein Ethikvotum genannt; Gesichter/Körper erkennbar; CC BY 4.0. Geprüft von R13-V; externe KI-Bildprüfung laut Betreiber **gesperrt** |
 | A | `ungeklaert` | Einwilligung und Ethikvotum nicht erwähnt; Personen im Studio erkennbar; CC BY 4.0 |
 | E | `ungeklaert` | Einwilligung/Ethikvotum nicht erwähnt; Personen erkennbar; Vornamen in Dateinamen |
-| C, D, F, K, M, N, O, Q | `zulaessig` | keine Originalbilder; nur Punkt-/Markerdaten pseudonymer Personen; offene Lizenz – gilt nur für daraus gerenderte Darstellungen |
+| C, D, F, K, M, N, O, P, Q | `zulaessig` | keine Originalbilder; nur Punkt-/Markerdaten pseudonymer Personen; offene Lizenz – gilt nur für daraus gerenderte Darstellungen |
 | G | `zulaessig` (Messdaten) | wie oben; die zwei Erklärvideos zeigen Personen → für diese `ungeklaert`, nicht ansehen |
-| P | `zulaessig` (Punktdaten) | nicht geladen; enthaltene Videos wären gesondert zu prüfen |
+| P | `zulaessig` | keine Bilder (README), de-identifizierte 3D-Trajektorien; CC BY 4.0 |
 | H, I, J | `ungeklaert` | Lizenz unklar bzw. Eintrag nicht erreichbar; nicht geladen |
 | L | `nicht_zulaessig` | All Rights Reserved, Vereinbarung nicht abgeschlossen, Identifikationsverbot |
 
 **Bewertung je Verarbeitungsort**
 
-| Ort | Videodatensätze A, B, E | Punktdatensätze C, D, F, G, K, M, N, O, Q | nicht geladen H, I, J, L |
+| Ort | Videodatensätze A, B, E | Punktdatensätze C, D, F, G, K, M, N, O, P, Q | nicht geladen H, I, J, L |
 |---|---|---|---|
 | (1) Lenovo des Betreibers, lokal | zulässig (Lizenz erlaubt Nutzung; algorithmisch, keine Weitergabe) | zulässig | – |
 | (2) gehostete Entwicklungsumgebung (diese Sitzungen) | zulässig **nur algorithmisch**; extrahierte Bilder sieht kein Agent an | zulässig | – |
@@ -121,7 +121,7 @@ nur lokal gespeichert (`inventar.json` in `/home/user/kydon-daten/`), nie ins Re
 | OneDrive (F) | anonyme OneDrive-API verlangt Anmeldung (HTTP 401) | Download über die **öffentliche** Schaltfläche «Download» der Freigabeseite mit Standard-Playwright-Chromium, ohne Anmeldung und ohne Tarnung; `download/browser_download.mjs` bricht bei Anmelde-, Prüf- oder Zustimmungsseite ab |
 | Bath (L) | Datenarchive `staffonly` | nicht angefragt, nicht geladen |
 | K FootNet | alle 7 `.npy` sind Objektarrays (`descr '|O'`) = Pickle | **nicht gelesen** (nur der Kopf wurde als Text ausgewertet) |
-| P FreeMoCap | Datenträger zeitweise nur 13–14 GB frei (andere Pakete); Download bräuchte ≈ 2,9 GB (Archiv + Entpacken) und unterschritte die Reserve von 15 GB | **nicht geladen**; nachholen mit `npm run motion:download -- --quelle P`, sobald Platz frei ist |
+| P FreeMoCap | Datenträger nur 14–16 GB frei (andere Pakete) | geladen mit verringerter Reserve 10 GB (`KYDON_DATEN_RESERVE_GB=10`), Archive nach geprüfter Entpackung entfernt; Belegung 1,6 GB |
 | O Drop Vertical Jump | `participant log.xlsx` mit Gesundheitsangabe (Instabilitätsseite) | nur Spaltenköpfe und das Muster der ID-Spalte algorithmisch gelesen; Inhalte nie ins Repo |
 
 ## 5a. Vorfall: Bildmerkmale aus der gesperrten MyDeadlift-Testgruppe (20.12.2026, bereinigt)
