@@ -1,0 +1,50 @@
+{
+ "hinweis": "SYNTHETISCHES BEISPIEL zur Gerüstprüfung des Dashboards – keine Messergebnisse.",
+ "art": "verwechslungsmatrix",
+ "titel": "Verwechslungsmatrix (Beispiel)",
+ "quelle": "synthetisch",
+ "klassen": [
+  "Kniebeuge",
+  "Kreuzheben",
+  "Ausfallschritt",
+  "Strecksprung",
+  "keine Übung"
+ ],
+ "zeilen": [
+  [
+   18,
+   1,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   15,
+   0,
+   0,
+   2
+  ],
+  [
+   2,
+   0,
+   12,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   0,
+   9,
+   0
+  ],
+  [
+   0,
+   1,
+   0,
+   0,
+   7
+  ]
+ ]
+}

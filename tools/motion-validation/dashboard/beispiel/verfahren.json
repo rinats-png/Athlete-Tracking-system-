@@ -1,0 +1,83 @@
+{
+ "hinweis": "SYNTHETISCHES BEISPIEL zur Gerüstprüfung des Dashboards – keine Messergebnisse.",
+ "art": "verfahrensvergleich",
+ "metriken": [
+  "precision",
+  "recall",
+  "f1"
+ ],
+ "eintraege": [
+  {
+   "uebung": "Kniebeuge",
+   "verfahren": "2D",
+   "precision": 0.9,
+   "recall": 0.85,
+   "f1": 0.875,
+   "n": 20
+  },
+  {
+   "uebung": "Kniebeuge",
+   "verfahren": "räumlich",
+   "precision": 0.94,
+   "recall": 0.89,
+   "f1": 0.915,
+   "n": 20
+  },
+  {
+   "uebung": "Kniebeuge",
+   "verfahren": "adaptiv",
+   "precision": 0.96,
+   "recall": 0.91,
+   "f1": 0.935,
+   "n": 20
+  },
+  {
+   "uebung": "Kreuzheben",
+   "verfahren": "2D",
+   "precision": 0.85,
+   "recall": 0.8,
+   "f1": 0.825,
+   "n": 20
+  },
+  {
+   "uebung": "Kreuzheben",
+   "verfahren": "räumlich",
+   "precision": 0.89,
+   "recall": 0.84,
+   "f1": 0.865,
+   "n": 20
+  },
+  {
+   "uebung": "Kreuzheben",
+   "verfahren": "adaptiv",
+   "precision": 0.91,
+   "recall": 0.86,
+   "f1": 0.885,
+   "n": 20
+  },
+  {
+   "uebung": "Ausfallschritt",
+   "verfahren": "2D",
+   "precision": 0.8,
+   "recall": 0.75,
+   "f1": 0.775,
+   "n": 20
+  },
+  {
+   "uebung": "Ausfallschritt",
+   "verfahren": "räumlich",
+   "precision": 0.84,
+   "recall": 0.79,
+   "f1": 0.815,
+   "n": 20
+  },
+  {
+   "uebung": "Ausfallschritt",
+   "verfahren": "adaptiv",
+   "precision": 0.86,
+   "recall": 0.81,
+   "f1": 0.835,
+   "n": 20
+  }
+ ]
+}

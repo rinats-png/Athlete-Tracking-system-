@@ -1,0 +1,84 @@
+# R13-Pipeline als DVC-Stufen (nur lokaler Cache, kein Remote).
+#
+# Aufruf aus dem Repo:  /home/user/kydon-daten/_venv/bin/dvc repro tools/motion-validation/infra/dvc.yaml
+# Jede Stufe ruft den npm-Befehl motion:<schritt> über all.mjs auf. Fehlt der Befehl noch,
+# meldet die Stufe «übersprungen» im Stempel – das ist ein PLATZHALTER, kein Ergebnis.
+#
+# Rohdaten liegen außerhalb des Repos ($KYDON_DATEN, Std. /home/user/kydon-daten). DVC 3 kennt keine
+# externen Ausgaben mehr; die Rohdaten werden deshalb über die Manifeste mit Prüfsummen (R13-D, aria2-Hülle)
+# versioniert. DVC versioniert hier die Stufenfolge und die kleinen Stempel unter _stand/.
+#
+# PLATZHALTER deps: Sobald die Code-Ordner der anderen Pakete existieren, als deps ergänzen
+# (eine fehlende dep-Datei bricht `dvc repro` ab, darum stehen sie hier nur als Kommentar).
+stages:
+  download:
+    # Code: tools/motion-validation/download (R13-D)
+    cmd: node all.mjs --schritt download --stempel _stand/download.json
+    deps:
+      - all.mjs
+      - ../../../package.json
+    outs:
+      - _stand/download.json
+  verify:
+    # Code: tools/motion-validation/download (R13-D)
+    cmd: node all.mjs --schritt verify --stempel _stand/verify.json
+    deps:
+      - all.mjs
+      - ../../../package.json
+      - _stand/download.json
+    outs:
+      - _stand/verify.json
+  import:
+    # Code: tools/motion-validation/importers (R13-P)
+    cmd: node all.mjs --schritt import --stempel _stand/import.json
+    deps:
+      - all.mjs
+      - ../importers
+      - ../lib
+      - ../../../package.json
+      - _stand/verify.json
+    outs:
+      - _stand/import.json
+  extract:
+    # Code: tools/motion-validation/inference (R13-P: Erkennung + Auswertung), preprocessing (R13-S)
+    cmd: node all.mjs --schritt extract --stempel _stand/extract.json
+    deps:
+      - all.mjs
+      - ../inference
+      - ../lib
+      - ../importers/formate.mjs
+      - ../../../package.json
+      - _stand/import.json
+    outs:
+      - _stand/extract.json
+  benchmark:
+    # Code: tools/motion-validation/inference (R13-P)
+    cmd: node all.mjs --schritt benchmark --stempel _stand/benchmark.json
+    deps:
+      - all.mjs
+      - ../inference
+      - ../lib
+      - ../../../package.json
+      - _stand/extract.json
+    outs:
+      - _stand/benchmark.json
+  compare:
+    # Code: tools/motion-validation/comparison (R13-B/M)
+    cmd: node all.mjs --schritt compare --stempel _stand/compare.json
+    deps:
+      - all.mjs
+      - ../../../package.json
+      - _stand/benchmark.json
+    outs:
+      - _stand/compare.json
+  report:
+    # Code: tools/motion-validation/reports, statistics (R13-P)
+    cmd: node all.mjs --schritt report --stempel _stand/report.json
+    deps:
+      - all.mjs
+      - ../reports
+      - ../statistics
+      - ../../../package.json
+      - _stand/compare.json
+    outs:
+      - _stand/report.json

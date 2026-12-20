@@ -13,7 +13,7 @@
  *            (ohne neue Erkennung), wo sich der Auswertungscode geändert hat.
  *
  * Optionen:
- *   --datensatz <id>        Manifest <KYDON_DATEN>/_manifeste/<id>.json, Konfig inference/konfig/<id>.json
+ *   --datensatz <id>        (Standard KYDON_DATENSATZ, sonst mydeadlift) Manifest <KYDON_DATEN>/_manifeste/<id>.json, Konfig inference/konfig/<id>.json
  *   --nur <id,id>           Teilmenge (Videohash oder Anfang davon)
  *   --limit <n>             höchstens n Videos
  *   --endtest               auch die gesperrte Testgruppe (NUR zur Endbewertung)
@@ -120,7 +120,9 @@ async function starteBrowser(port, videos) {
   return { server, browser, page, laden, fehlerSeite }
 }
 
-export async function lauf(arg) {
+export async function lauf(eingabe) {
+  // Ohne Angabe (z. B. aus motion:all): KYDON_DATENSATZ, sonst mydeadlift.
+  const arg = { ...eingabe, datensatz: eingabe.datensatz ?? process.env.KYDON_DATENSATZ ?? 'mydeadlift' }
   const schritt = arg.schritt ?? 'extract'
   const ds = arg.video ? '_einzeln' : arg.datensatz
   if (!ds) throw new Error('--datensatz fehlt')

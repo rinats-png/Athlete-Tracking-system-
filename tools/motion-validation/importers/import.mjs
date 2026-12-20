@@ -23,6 +23,7 @@ if (arg.pruefe) {
   console.log(JSON.stringify({ ...f, ...(f.art === 'video' ? { meta: videoMeta(arg.pruefe) } : {}) }, null, 2))
   process.exit(0)
 }
+arg.datensatz ??= process.env.KYDON_DATENSATZ ?? 'mydeadlift'
 const a = ADAPTER[arg.datensatz]
 if (!a) {
   console.error(`Unbekannter Datensatz «${arg.datensatz}». Bekannt: ${Object.keys(ADAPTER).join(', ')}`)

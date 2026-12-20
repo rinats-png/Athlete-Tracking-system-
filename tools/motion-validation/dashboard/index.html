@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- KYDON-R13-DASHBOARD-INTERN: internes Prüfwerkzeug, nie Teil des App-Produktionsbaus. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R13 Validierung</title>
+<style>
+:root {
+  --surface-0: #f6f6f4; --surface-1: #ffffff; --text-primary: #191919; --text-secondary: #666666;
+  --linie: #e2e2de; --series-1: #257de0; --series-2: #f47230; --seq-hoch: #1b64be; --warn: #b54708;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --surface-0: #111111; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --linie: #333333; --series-1: #338ced; --series-2: #e76624; --seq-hoch: #84b9f3; --warn: #f5a524; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary); font: 14px/1.45 system-ui, sans-serif; }
+header { padding: 16px; border-bottom: 1px solid var(--linie); background: var(--surface-1); }
+header h1 { margin: 0; font-size: 18px; }
+header p { margin: 4px 0 0; color: var(--text-secondary); }
+main { padding: 16px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
+section { background: var(--surface-1); border: 1px solid var(--linie); border-radius: 8px; padding: 16px; min-width: 0; }
+section h2 { margin: 0 0 4px; font-size: 15px; }
+.unter { color: var(--text-secondary); font-size: 12px; margin: 0 0 12px; }
+.hinweis { border-left: 3px solid var(--warn); padding: 6px 10px; margin: 0 16px; background: var(--surface-1); }
+.kacheln { display: flex; flex-wrap: wrap; gap: 16px; }
+.kachel b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+.kachel span { color: var(--text-secondary); font-size: 12px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--linie); }
+th { color: var(--text-secondary); font-weight: 500; }
+.scroll { overflow-x: auto; }
+.filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+select, button { font: inherit; padding: 4px 8px; border: 1px solid var(--linie); border-radius: 6px; background: var(--surface-1); color: var(--text-primary); }
+svg text { fill: var(--text-secondary); font-size: 11px; }
+.zelle text { fill: var(--text-primary); }
+#tooltip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--linie);
+  border-radius: 6px; padding: 6px 8px; font-size: 12px; display: none; box-shadow: 0 2px 8px rgba(0,0,0,.15); z-index: 10; }
+.legende { display: flex; gap: 12px; font-size: 12px; color: var(--text-secondary); }
+.legende i { display: inline-block; width: 12px; height: 2px; vertical-align: middle; margin-right: 4px; }
+details summary { cursor: pointer; color: var(--text-secondary); font-size: 12px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>R13 Validierung – intern</h1>
+  <p id="quelle">lädt …</p>
+</header>
+<p id="beispielhinweis" class="hinweis" hidden>Keine Berichte gefunden – angezeigt werden <b>synthetische Beispieldaten</b> zur Gerüstprüfung, keine Messergebnisse.</p>
+<main id="inhalt"></main>
+<div id="tooltip" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

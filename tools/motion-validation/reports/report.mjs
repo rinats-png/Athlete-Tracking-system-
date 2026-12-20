@@ -10,11 +10,11 @@
  * Kennzahlen für docs/r13/bewegungserkennung.md aus.
  */
 import path from 'node:path'
-import { argumente, schreibeJson, WURZEL } from '../lib/gemeinsam.mjs'
+import { argumente, ERGEBNISSE, schreibeJson, WURZEL } from '../lib/gemeinsam.mjs'
 import { auswerten } from '../statistics/mydeadlift.mjs'
 
 const arg = argumente()
-const ds = arg.datensatz ?? 'mydeadlift'
+const ds = arg.datensatz ?? process.env.KYDON_DATENSATZ ?? 'mydeadlift'
 if (ds !== 'mydeadlift') throw new Error(`Bericht für ${ds} noch nicht vorhanden`)
 
 const a = auswerten()
@@ -97,6 +97,7 @@ const alle = a.videos
 const bilderGesamt = alle.reduce((s, v) => s + v.bilder, 0)
 const ergebnis = {
   format: 'kydon.r13.mydeadlift.v1',
+  art: 'mydeadlift-zusammenfassung',
   stufe: '4 – real, Entwicklungsdaten (nicht Endtest, keine unabhängige Referenz)',
   quelle: { datensatz: 'MyDeadlift', doi: '10.17632/w5prmmxyt9.1', lizenz: 'CC BY 4.0' },
   referenz: 'Wiederholungszahl 1 je Video aus dem Datensatzaufbau (nicht annotiert)',
@@ -128,4 +129,22 @@ const ergebnis = {
 }
 const ziel = path.join(WURZEL, `docs/r13/${ds}-ergebnisse.json`)
 schreibeJson(ziel, ergebnis, true)
+
+// Berichte für das interne Dashboard (Formate im Kopf von dashboard/app.js), außerhalb des Repos:
+// Personen nur pseudonym (P1…), keine Dateinamen.
+const berichte = path.join(ERGEBNISSE, 'berichte')
+const regelHaupt = 'deadlift'
+schreibeJson(path.join(berichte, `${ds}-uebersicht.json`), { art: 'uebersicht', titel: 'MyDeadlift (Entwicklungsgruppe)', datensaetze: 1, personen: anon.size, videos: a.auswahl + a.gesperrt, verarbeitet: alle.length, wiederholungen_real: alle.length }, true)
+schreibeJson(path.join(berichte, `${ds}-videos.json`), {
+  art: 'videos',
+  eintraege: alle.map((v) => ({ video: v.id, datensatz: ds, person: anon.get(v.person), uebung: 'Kreuzheben', perspektive: 'seitlich', gruppe: 'entwicklung', wdh_referenz: 1, wdh_kydon: v.regeln[regelHaupt]?.gezaehlt ?? null, status: v.regeln[regelHaupt]?.ursache?.art ?? (v.regeln[regelHaupt]?.gezaehlt === 1 ? 'richtig' : '–') })),
+}, true)
+for (const r of regelIds)
+  schreibeJson(path.join(berichte, `${ds}-zaehlung-${r}.json`), {
+    art: 'verwechslungsmatrix',
+    titel: `MyDeadlift: Zählung mit Regel ${r} (Referenz: 1 Wiederholung je Video, Datensatzaufbau)`,
+    quelle: 'real',
+    klassen: ['0', '1', 'mehr'],
+    zeilen: [[0, 0, 0], [regeln[r].gesamt.null, regeln[r].gesamt.eins, regeln[r].gesamt.mehr], [0, 0, 0]],
+  }, true)
 console.log(JSON.stringify(ergebnis, null, 1))

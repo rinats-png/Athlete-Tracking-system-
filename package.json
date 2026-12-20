@@ -24,7 +24,10 @@
     "motion:extract": "node tools/motion-validation/inference/laufzeit.mjs --schritt extract",
     "motion:benchmark": "node tools/motion-validation/inference/laufzeit.mjs --schritt benchmark",
     "motion:report": "node tools/motion-validation/reports/report.mjs",
-    "motion:all": "node tools/motion-validation/alles.mjs"
+    "motion:all": "node tools/motion-validation/infra/all.mjs",
+    "motion:dashboard": "node tools/motion-validation/dashboard/serve.mjs",
+    "motion:fiftyone": "bash scripts/r13/fiftyone.sh",
+    "motion:werkzeuge": "bash scripts/r13/werkzeuge-pruefen.sh"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.8",
