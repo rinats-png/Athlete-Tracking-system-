@@ -44,7 +44,7 @@
       "quelle": [
         "docs/r11/bewegungsanalyse.md"
       ],
-      "stand": "erledigt (Stufe 3)",
+      "stand": "erledigt (Stufe 3); R12.2b erledigt",
       "basis": "4ec35fa",
       "zweig": "worktree-agent-a49338b147e5cdd06",
       "commits": [
@@ -52,7 +52,22 @@
         "4153dba"
       ],
       "zusammengefuehrt": "ad24dea",
-      "folgeauftrag": "R12.2b: Befunde R12.3 (step_up×lunge rot, KB Swing 0/48, schräg 45° gilt als frontal, Strecksprung-Landung, Latzug/Drücken, KB Clean & Press, Dips, Seitenbindung); führt R12.3 mit zusammen"
+      "folgeauftrag": "R12.2b: Befunde R12.3 (step_up×lunge rot, KB Swing 0/48, schräg 45° gilt als frontal, Strecksprung-Landung, Latzug/Drücken, KB Clean & Press, Dips, Seitenbindung); führt R12.3 mit zusammen",
+      "befunde": [
+        "R12.2b (Zweig worktree-agent-a49338b147e5cdd06, Commits 397befb, a630515, 4065d8d, zusammengeführt d4bca57): step_up×lunge 0/40, KB Swing beide Formen, Ansicht je Bild mit Tiefe (schräg), Strecksprung 16/16, Latzug trennt Drücken, KB Clean&Press andere Hand, Dips, Seitenbindung im Zähler",
+        "Matrix R12.2 → R12.2b: eigene Regel 97 → 100 %, fremde Zellen mit Zählung 58 → 45, davon ≥ 90 % 4 → 0",
+        "Zyklus ohne Mindestumfang blieb offen (schon in R12.2, repCounter.ts:613): Schulterdrücken mit Rauschen 0/8 → 7–8/8",
+        "Koordinator: Ansicht «schräg» in Schema 49 aufgenommen (vorher Quarantäne), Verlauf vergleicht nur gleiche Ansicht"
+      ],
+      "offen": [
+        "Tiefe z live aus pose.ts an den Zähler geben (erst nach Rauschmessung am Telefon; ändert die Ansichtserkennung)",
+        "Frontregeln auch seitlich zulassen (Umsetzen und Stoßen seitlich 7/8 → 0/8)",
+        "Dips «Schultern sinken» und Latzug «Sitz» als Pflicht (ändert R11-Bestandsprüffälle)",
+        "KB Clean & Press 6b: Hinweis «Arbeitshand nicht erkannt» auf Satzebene",
+        "frameView und Grund «Kamera steht schräg» in der Kameraoberfläche nutzen",
+        "nicht trennbar: Schulterdrücken unter Latzug 58 %, Hüftbeugen zählt KB Clean & Press 65 %, Umsetzen und Stoßen unter Kniebeugen 52–56 %, Crunch zählt Hip Thrust/Glute Bridge 58 %",
+        "Spürbar für Nutzer: Swing-Wiederholung bis 1 s später; KB Clean & Press mit zwei Glocken zählt nicht"
+      ]
     },
     {
       "id": "R12.3",
@@ -69,14 +84,15 @@
       "quelle": [
         "docs/r11/bewegungsanalyse.md"
       ],
-      "stand": "erledigt (Matrix gegen R12.2); Zusammenführung über R12.2b",
+      "stand": "erledigt (Stufe 3); über R12.2b zusammengeführt (d4bca57), Matrix gegen R12.2b neu",
       "basis": "4ec35fa",
       "zweig": "worktree-agent-a7bae89374ab46ab5",
       "commits": [
         "38eb529",
         "451c103",
         "b3b0d74"
-      ]
+      ],
+      "zusammengefuehrt": "d4bca57"
     },
     {
       "id": "R12.4",

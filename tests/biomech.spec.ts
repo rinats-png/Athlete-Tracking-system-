@@ -14,6 +14,7 @@ import {
   collectNewReps,
   type RepFeatures,
 } from '../src/domain/biomech'
+import { counterSummary } from '../src/domain/repCounter'
 import { between, standing, type Movement, type Pose } from './motionModelsSynth'
 import { FRONT, MOVES, perform, reasonOf, SIDE, truthAt, valueOf, yawCam, type Cam, type Run, type Truth } from './biomechSynth'
 
@@ -273,7 +274,14 @@ test.describe('Ansichtssperre', () => {
 
   test('schräg (30°): Wert bleibt in u um die Wahrheit, u größer als seitlich (Projektionsfehler)', () => {
     const side = perform('back_squat', 'back_squat', { cam: ORTHO_SIDE })
-    const skew = perform('back_squat', 'back_squat', { cam: { ...yawCam(30), distance: Infinity } })
+    // Seit R12.2b zählt der Zähler die Kniebeuge 30° neben seitlich nicht mehr («schräg», Fall
+    // unten). Geprüft wird hier der Sammler: wie beim Klimmzug kommen die Wiederholungen aus
+    // derselben Aufnahme von der Seite (gleiche Zeitachse), die Bilder aus der schrägen Kamera.
+    const skewCam = { ...yawCam(30), distance: Infinity }
+    const filmed = perform('back_squat', 'back_squat', { cam: skewCam })
+    let bio = startBiomech('back_squat')
+    for (const f of filmed.frames) bio = pushBiomechFrame(bio, f.t, f.lm, null, skewCam.aspect)
+    const skew: Run = { ...filmed, reps: side.reps, features: collectNewReps(bio, side.reps).features }
     expect(skew.reps.length).toBeGreaterThanOrEqual(3)
     for (const id of ['knee_flex_max', 'hip_flex_max', 'trunk_incl_max']) {
       const a = valueOf(side.features[1], id)
@@ -282,6 +290,14 @@ test.describe('Ansichtssperre', () => {
       expect((b?.u ?? 0) > (a?.u ?? Infinity), `${id}: u schräg ${b?.u} > seitlich ${a?.u}`).toBeTruthy()
     }
     expectWithin(skew, LEG_SAGITTAL, 'schräg 30°')
+  })
+
+  test('Zähler (R12.2b): 20° neben seitlich zählt, 30° gilt als «schräg» und die Kniebeuge zählt dort nicht', () => {
+    const near = perform('back_squat', 'back_squat', { cam: { ...yawCam(20), distance: Infinity } })
+    expect(near.reps.length).toBeGreaterThanOrEqual(3)
+    const skew = perform('back_squat', 'back_squat', { cam: { ...yawCam(30), distance: Infinity } })
+    expect(skew.reps).toHaveLength(0)
+    expect(counterSummary(skew.counter).unassessable.oblique ?? 0).toBeGreaterThanOrEqual(3)
   })
 
   test('fast frontal (65°): Seitenmerkmale gesperrt', () => {

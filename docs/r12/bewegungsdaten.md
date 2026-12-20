@@ -88,7 +88,7 @@ Wiederholungen mit belastbarer Zeit (`Rep.timed`).
 | `rom` | Umfang: Mittel, SD, min, max | `Rep.romDeg` |
 | `romCh` | Umfang zweite gegen erste Hälfte: Differenz, 95-%-Band, `beyond`, `k` (ab drei je Hälfte) | wie `compareSections` der Laufanalyse |
 | `cv` | Variationskoeffizient (%) von Dauer und Umfang, ab drei Werten | — |
-| `qual` | Messzuverlässigkeit: mittlere Sichtbarkeit, häufigste Ansicht, Ansichtsanteil, Median der Bilder je Wiederholung | `assessment.quality` |
+| `qual` | Messzuverlässigkeit: mittlere Sichtbarkeit, häufigste Ansicht (`side`, `front`, `oblique` seit R12.2b, `unclear`), Ansichtsanteil, Median der Bilder je Wiederholung; der Verlauf fürs Feedback vergleicht nur gleiche Ansicht (`comparableView`) | `assessment.quality` |
 | `skip` | nicht gezählte Zyklen je Grund (abgewiesen, nicht beurteilbar) | `summary.rejected/unassessable` |
 | `feat` | Merkmale (R12.6) je Merkmal und Seite: n, Mittel, SD, Median der Unsicherheit, mittlere Qualität (≤ 40) | `condenseFeatures` |
 | `lr` | links gegen rechts je Merkmal: l, r, d, u, `beyond` nur über der Summe beider Unsicherheiten (≤ 40) | `sideDifferences` |

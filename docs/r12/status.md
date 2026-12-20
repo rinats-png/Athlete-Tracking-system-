@@ -12,8 +12,8 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 | R12.0 | Abschluss R11, Prüfkonfiguration, Breitenprüfung | 0 | erledigt (a8fea3e, 19bab26, 6a718b0) | `status.md` |
 | R12.1a | Funktionen Zustand 0–3 | 1 | erledigt: K03 2→4, N06 0→2, E12/Z03/Z04 begründet unverändert (s. `funktionen-0-3.md`) | `funktionsmatrix.md` |
 | R12.1b | Nutzerabläufe für 62 Funktionen in Zustand 4 | 1 | erledigt: 25 Funktionen 4→5 (Matrix 5: 141); N02, C12, C14, S07, R05 begründet bei 4 | `funktionsmatrix.md` |
-| R12.2 | Übungsspezifische Bewegungsmodelle | 1 | Stufe 3 erledigt: 24 Regeln mit eigenem Modell, die 5 Fehlzählungen behoben (5 Curls → 0), 120 Fälle | `bewegungsmodelle.md` |
-| R12.3 | Negativprüfung, Verwechslungsmatrix | 1 | erledigt (Stufe 3): fremde Zellen ≥ 50 % 239 → 14; 1 Negativfall rot (step_up×lunge) → Folgeauftrag R12.2b | `verwechslungsmatrix.json`, `validierung.md` |
+| R12.2 | Übungsspezifische Bewegungsmodelle | 1 | Stufe 3 erledigt; R12.2b (d4bca57): Befunde R12.3 behoben, Ansicht je Bild mit Tiefe, schräge Aufstellung je Modell, Seitenbindung; eigene Regel 100 % (514/514) | `bewegungsmodelle.md` |
+| R12.3 | Negativprüfung, Verwechslungsmatrix | 1 | erledigt (Stufe 3), über R12.2b zusammengeführt: fremde Zellen mit Zählung 58 → 45 (von 672), ≥ 90 % 4 → 0; step_up×lunge grün | `verwechslungsmatrix.json`, `validierung.md` |
 | R12.4 | Skelett- und Gelenkerkennung | 1 | Stufe 3 erledigt (`src/domain/skeleton`, 83 Fälle); Anbindung an pose.ts bei R12.5 | `kamera-architektur.md` |
 | R12.5 + R12.17 | Kameramodus, Echtgeräte-Prüfmodus | 1 | Stufe 3 erledigt (d61bb65): Prüfmodus `/profil/pruefmodus`, Kameramodus, adaptive Leistung, Skelett an pose.ts; Messung am Pixel offen (Zugang A/B/C) | `kamera-architektur.md`, `echtgeraete-pruefmodus.md` |
 | R12.6 + R12.7 | Biomechanik, Kalibrierung | 2 | Stufe 3 erledigt: 36 Merkmale mit Quelle, Frontzählung, Kalibrierung (Oberfläche Stufe 2, dauerhaft über R12.9); Sammler im Zähler verdrahtet (Frontzählung nicht) | `biomechanik.md`, `kalibrierung.md` |
@@ -263,3 +263,28 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
   - Merkmale im laufenden Satz (Überlagerung).
   - Leistungsmessung des Sammlers auf dem Telefon (R12.16 Teil 2).
 
+- R12.16 Teil 1 zusammengeführt (b4ccc1f), Prüffall-Detektor um den R12.5-Vertrag ergänzt. Behoben sind 7 Fehler:
+  - kritisch: Die zweite Lauf- oder Sprunganalyse einer Sitzung endete immer mit «Video nicht lesbar», weil der
+    Video-Detektor über Videos hinweg steigende Zeitstempel verlangt;
+  - Lecks beim Verlassen und Abbrechen.
+  Das Startpaket ist gegenüber R11 unverändert. Bericht: `performance.md`.
+- R12.12b zusammengeführt (1bd4b38): Die Sprungauswertung wird auf Tipp gespeichert (Art `jump`):
+  - zurückgehaltene Werte als `null` mit Grund;
+  - Liste mit Löschen;
+  - Datenschutzhinweis berichtigt.
+  M25 bleibt 4.
+- Start ohne Bewegungsmodelle (0c82900): Der Gerätespeicher holte sich eine einzige Zahl aus dem Hinweiskatalog und
+  zog damit `motionModels/evaluate` und `signals` statisch in den Start. Gefunden hat das der R12.16-Prüffall «lädt
+  nicht mit dem Start». Die Zahl steht jetzt in `src/domain/feedback/quality.ts`.
+- R12.2b mit R12.3 zusammengeführt (d4bca57):
+  - Die Befunde der Negativprüfung sind behoben, step_up×lunge ist grün.
+  - Neue Matrix: eigene Regel 100 %, fremde Zellen mit Zählung 58 → 45, davon ≥ 90 % 4 → 0.
+  Koordinator:
+  - Ansicht «schräg» in Schema 49 aufgenommen (vorher Quarantäne); Erweiterung innerhalb der unveröffentlichten
+    Version, main steht auf 42.
+  - Der Feedback-Verlauf vergleicht nur gleiche Ansicht.
+  - Biomechanik-Fall «schräg 30°» vom Zähler entkoppelt (wie der Klimmzug-Fall). Dazu ein eigener Fall für das neue
+    Zählverhalten: Ohne Tiefe sperrt der Zwischenbereich 0,3–0,5 jetzt («schräg» statt «unklar»), die Kniebeuge
+    zählt 30° neben seitlich nicht mehr. Das ist eine Produktentscheidung in `docs/offen.md`.
+  Läufe: Fachlogik 325 + 65 grün; Oberfläche (Kamera, Prüfmodus, Training, Feedback, Schema 49, Lecks, Sprung)
+  93 grün.
