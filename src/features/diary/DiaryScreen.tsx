@@ -414,7 +414,9 @@ export function DiaryScreen() {
         <PanelHeader title={t('diary.strip.title')} subtitle={t('diary.strip.why')} />
         <div className="grid gap-4 px-4 py-4 sm:grid-cols-2">
           {(['weightKg', 'sleepHours', 'energy', 'load'] as const).map((metric) => (
-            <div key={metric}>
+            // min-w-0: sonst weitet die vorläufige Diagrammbreite (320 px) die Rasterspalte
+            // auf und das Messen bleibt dort hängen — bei 320 px ragte der Streifen 36 px hinaus
+            <div key={metric} className="min-w-0">
               <span className="label-tag">{t(`diary.metrics.${metric}`)}</span>
               <div className="mt-1">
                 <DiaryStrip entries={diary} endDay={today} metric={metric} locale={locale} />

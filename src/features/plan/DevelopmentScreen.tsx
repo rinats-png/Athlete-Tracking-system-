@@ -25,7 +25,7 @@ export function DevelopmentScreen() {
   const dev = useMemo(() => developmentOf(trainingBlocks, data.results, today), [trainingBlocks, data.results, today])
 
   if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
-  if (trainingBlocks.length === 0) return <EmptyState title={t('dev.title')} body={t('dev.none')} action={<Link to="/plan/waehlen" className="text-accent-text underline">{t('planHub.empty.cta')}</Link>} />
+  if (trainingBlocks.length === 0) return <EmptyState title={t('dev.title')} body={t('dev.none')} action={<Link to="/plan/waehlen" className="inline-flex min-h-11 items-center text-accent-text underline">{t('planHub.empty.cta')}</Link>} />
   const max = Math.max(1, ...dev.weeks.map((w) => w.done))
   const testName = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
 

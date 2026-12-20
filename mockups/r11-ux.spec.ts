@@ -31,7 +31,10 @@ test(`UX-Abtastung ${STUFE}`, async ({ page }) => {
   await page.evaluate((t) => localStorage.setItem('kydon.theme', t), PLAN.theme)
   const befunde: Record<string, unknown>[] = []
   let fehler: string[] = []
-  page.on('console', (m) => { if (m.type() === 'error') fehler.push(m.text().slice(0, 160)) })
+  // Abgewiesene Anfragen an Supabase sind in der Prüfumgebung erwartet (kein Netz nach außen)
+  // und zählen nicht; jede andere Konsolenmeldung schon.
+  page.on('console', (m) => { if (m.type() === 'error' && m.text() !== 'Failed to load resource: net::ERR_FAILED') fehler.push(m.text().slice(0, 160)) })
+  page.on('requestfailed', (r) => { if (!/supabase\.co/.test(r.url())) fehler.push(`netz ${r.url().slice(0, 100)} ${r.failure()?.errorText}`) })
   page.on('pageerror', (e) => fehler.push(`pageerror ${String(e).slice(0, 160)}`))
   let n = 0
   for (const breite of PLAN.breiten) {
@@ -45,7 +48,8 @@ test(`UX-Abtastung ${STUFE}`, async ({ page }) => {
         n++
         const r = await page.evaluate(() => {
           const vw = document.documentElement.clientWidth
-          const sichtbar = (e: Element) => { const s = getComputedStyle(e); const b = e.getBoundingClientRect(); return s.visibility !== 'hidden' && s.display !== 'none' && b.width > 0 && b.height > 0 }
+          // sichtbar = nicht versteckt und größer als 1 px (sr-only-Texte und versteckte Dateifelder zählen nicht)
+          const sichtbar = (e: Element) => { const s = getComputedStyle(e); const b = e.getBoundingClientRect(); return s.visibility !== 'hidden' && s.display !== 'none' && b.width > 1 && b.height > 1 && !e.closest('.sr-only') }
           const name = (e: Element) => (e.getAttribute('data-testid') ?? e.getAttribute('aria-label') ?? (e.textContent ?? '').trim().slice(0, 40)) || e.tagName
           const ueber = document.documentElement.scrollWidth - vw
           const raus = [...document.querySelectorAll('button, a, input, select, textarea, h1, h2, h3, p, img')]

@@ -43,7 +43,7 @@ function StartPanel({ slug, title, body }: { slug: string; title: string; body: 
       <PanelHeader title={title} />
       <div className="px-4 py-4 text-[13px] leading-relaxed text-ink-secondary">
         <p>{body}</p>
-        <Link to={`/tests/${slug}`} className="mt-2 inline-block underline underline-offset-2">
+        <Link to={`/tests/${slug}`} className="mt-1 inline-flex min-h-11 items-center underline underline-offset-2">
           {t('sportAnalysis.start')}
         </Link>
       </div>

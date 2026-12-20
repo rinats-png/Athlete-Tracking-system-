@@ -105,7 +105,7 @@ export function PlanCalendarScreen() {
   const [exported, setExported] = useState<{ changed: number; cancelled: number } | null>(null)
 
   if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
-  if (!block) return <EmptyState title={t('cal.title')} body={t('cal.noBlock')} action={<Link to="/plan/waehlen" className="text-accent-text underline">{t('planHub.empty.cta')}</Link>} />
+  if (!block) return <EmptyState title={t('cal.title')} body={t('cal.noBlock')} action={<Link to="/plan/waehlen" className="inline-flex min-h-11 items-center text-accent-text underline">{t('planHub.empty.cta')}</Link>} />
 
   const end = blockEndDay(block)
   const shown = anchor ?? (today < block.startDay ? block.startDay : today > end ? end : today)

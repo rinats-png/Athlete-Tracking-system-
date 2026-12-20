@@ -67,3 +67,31 @@ test.describe("Seitliches Überlaufen", () => {
     expect(scrollWidth).toBeLessThanOrEqual(clientWidth + 1);
   });
 });
+
+/**
+ * R11.8: Bei der Abtastung aller Routen in 12 Breiten fiel nur das Tagebuch auf. Bei 320 px
+ * ragten die Vierzehn-Tage-Streifen 36 px über den Rand. Ursache war die vorläufige
+ * Diagrammbreite von 320 px, die eine Rasterspalte ohne `min-w-0` aufgeweitet hat; das
+ * anschließende Messen las dann die zu breite Spalte zurück.
+ */
+test("R11.8 Tagebuch passt bei 320 px in die Breite", async ({ page }) => {
+  await openDemo(page);
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/tagebuch", { waitUntil: "domcontentloaded" });
+  await page.getByRole("img", { name: /Gewicht/ }).first().waitFor();
+  await page.waitForTimeout(300);
+  const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }));
+  expect(scrollWidth, `${scrollWidth} statt ${clientWidth}`).toBeLessThanOrEqual(clientWidth + 1);
+});
+
+/** R11.8: Einzeln stehende Links sind mindestens 44 px hoch, nicht nur so hoch wie ihre Textzeile. */
+test("R11.8 einzelne Links haben eine ausreichende Trefferfläche", async ({ page }) => {
+  await openDemo(page);
+  await page.goto("/sportanalyse", { waitUntil: "domcontentloaded" });
+  const link = page.getByRole("link", { name: "Simulation erfassen" }).first();
+  await link.waitFor();
+  expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+});
