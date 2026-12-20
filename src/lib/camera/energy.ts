@@ -17,6 +17,14 @@ import { observePoseTiming } from '@/lib/pose'
  * NIE GESCHÄTZT: Fehlt eine Schnittstelle oder verweigert sie, steht dort
  * «nicht verfügbar» (`status: 'unavailable'`), im Export ebenso.
  *
+ * AKKU-VORGABE (R12.19e): Kennt der Browser keinen Akku (Rechner am Netz,
+ * Headless-Chromium), meldet `getBattery` laut Spezifikation die Vorgabe
+ * «voll, lädt, Ladezeit 0, Entladezeit unendlich» (in Chromium 158 headless
+ * gemessen: 1 · true · 0 · Infinity). Das ist kein Messwert. Sieht der Akku
+ * zu Beginn UND am Ende genau so aus, gilt er als «nicht verfügbar» — ein
+ * echtes volles Telefon am Ladegerät sähe gleich aus, taugt für eine
+ * Entlademessung aber ohnehin nicht (`isBatteryDefault`).
+ *
  * DATENSCHUTZ: nur auf diesem Gerät, nur im Prüfmodus (eigener Schlüssel,
  * kein Abgleich). Kein Bild, keine Körperpunkte — nur Zahlen der Technik.
  */
@@ -66,7 +74,15 @@ export const MAX_PRESSURE_STATES = 500
 
 const PRESSURE_STATES: readonly PressureStateName[] = ['nominal', 'fair', 'serious', 'critical']
 
-type BatteryManagerLike = { level: number; charging: boolean }
+type BatteryManagerLike = { level: number; charging: boolean; chargingTime?: number; dischargingTime?: number }
+
+/**
+ * Die Vorgabe der Spezifikation für «kein Akku bekannt» (Battery Status API,
+ * Standardwerte): voll, lädt, Ladezeit 0, Entladezeit unendlich. Rein.
+ */
+export function isBatteryDefault(m: BatteryManagerLike | null | undefined): boolean {
+  return !!m && m.level === 1 && m.charging === true && m.chargingTime === 0 && m.dischargingTime === Infinity
+}
 type PressureRecordLike = { state: string; time?: number }
 type PressureObserverLike = { observe(source: 'cpu', options?: { sampleInterval?: number }): Promise<void>; disconnect(): void }
 type PressureObserverCtor = new (cb: (records: PressureRecordLike[]) => void) => PressureObserverLike
@@ -109,6 +125,7 @@ export function startEnergyRecorder(opts: { binS?: number } = {}): EnergyRecorde
   let manager: BatteryManagerLike | null = null
   let batteryStatus: 'ok' | 'unavailable' = 'unavailable'
   let start: BatterySnapshot | null = null
+  let startDefault = false
   const nav = typeof navigator === 'undefined' ? null : (navigator as Navigator & { getBattery?: () => Promise<BatteryManagerLike> })
   if (nav && typeof nav.getBattery === 'function') {
     try {
@@ -118,6 +135,7 @@ export function startEnergyRecorder(opts: { binS?: number } = {}): EnergyRecorde
           manager = m
           batteryStatus = 'ok'
           start = { level: Number.isFinite(m.level) ? m.level : null, charging: typeof m.charging === 'boolean' ? m.charging : null }
+          startDefault = isBatteryDefault(m)
         })
         .catch(() => {})
     } catch {
@@ -187,10 +205,12 @@ export function startEnergyRecorder(opts: { binS?: number } = {}): EnergyRecorde
       const m = manager as BatteryManagerLike | null
       const end: BatterySnapshot | null = m ? { level: Number.isFinite(m.level) ? m.level : null, charging: typeof m.charging === 'boolean' ? m.charging : null } : null
       const pressureOk = pressureStatus === 'ok' || states.length > 0
+      // Vorgabe ohne Akku zu Beginn und am Ende: kein Messwert (siehe Kopf).
+      const batteryOk = batteryStatus === 'ok' && !(startDefault && isBatteryDefault(m))
       detach()
       result = {
         durationS,
-        battery: { status: batteryStatus, start, end: batteryStatus === 'ok' ? end : null },
+        battery: batteryOk ? { status: 'ok', start, end } : { status: 'unavailable', start: null, end: null },
         pressure: { status: pressureOk ? 'ok' : 'unavailable', states: pressureOk ? states.map((s) => ({ ...s })) : [], truncated: pressureTruncated },
         timeline: { binS, bins: binsFrom(counts, sums, binS, durationS), truncated: binsTruncated },
       }

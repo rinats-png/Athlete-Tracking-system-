@@ -58,6 +58,19 @@ import { toSkeletonFrame, type SkeletonFrame } from '@/domain/skeleton'
  * Das Ladeskript der Bibliothek hängt sie je Anlegen neu in die Seite; es wird
  * danach wieder entfernt.
  *
+ * GPU FÄLLT IM LAUF AUS (R12.19e, T2-4 in docs/r12/performance.md §12):
+ * Verliert der Browser den WebGL-Kontext einer Erkennung (Treiber, GPU-Prozess
+ * neu gestartet, Speicherdruck), wirft die Bibliothek nicht, sondern liefert
+ * still keine Punkte mehr — gezählt würde «keine Person». Jede Erkennung prüft
+ * darum vor jedem Bild ihren Kontext und wirft `GL_LOST`. Der Kamerazähler
+ * fällt dann über `fallBackToCpu` auf die CPU zurück: die GPU-Erkennung wird
+ * geschlossen, ihr WebGL-Kontext freigegeben, und für den Rest der Sitzung
+ * legt «auto» nur noch CPU-Erkennungen an (vorher blieb die kaputte
+ * GPU-Erkennung im Einzelstück-Speicher, rund 120 MB, und das nächste Öffnen
+ * nahm wieder sie). `close()` gibt den WebGL-Kontext jeder Erkennung sofort
+ * frei (`releaseGl`), statt auf die Speicherbereinigung zu warten — der Browser
+ * hält nur eine begrenzte Zahl Kontexte.
+ *
  * Lizenz: @mediapipe/tasks-vision Apache-2.0; Modell siehe docs/kamera-zaehler.md.
  */
 
@@ -164,6 +177,57 @@ export function silenceUsageLog(task: object): 'off' | 'notFound' {
 
 const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e)).slice(0, 300)
 
+/** Meldung, wenn der WebGL-Kontext einer Erkennung verloren ist (R12.19e). */
+export const GL_LOST = 'WebGL-Kontext der Erkennung verloren'
+
+type WasmGl = { canvas?: unknown; ctx?: WebGLRenderingContext | WebGL2RenderingContext | null }
+
+/**
+ * WebGL der Erkennung: Die Aufgabe hält einen Graph-Läufer (`closeGraph`), der
+ * hält das WebAssembly-Modul (`_closeGraph`, `canvas`, `ctx`). Gesucht wird nach
+ * diesen Merkmalen, nicht nach inneren Namen der Bibliothek; findet sich nichts
+ * (andere Fassung), bleibt es bei `close()` ohne Freigabe und ohne Prüfung.
+ */
+export function glOf(task: object): WasmGl | null {
+  for (const runner of Object.values(task)) {
+    if (!runner || typeof runner !== 'object' || typeof (runner as { closeGraph?: unknown }).closeGraph !== 'function') continue
+    for (const mod of Object.values(runner)) {
+      if (mod && typeof mod === 'object' && 'canvas' in mod && typeof (mod as { _closeGraph?: unknown })._closeGraph === 'function') return mod as WasmGl
+    }
+  }
+  return null
+}
+
+/** Kontext der Erkennung verloren? (nur mit gefundenem Kontext) */
+const glLost = (gl: WasmGl | null): boolean => !!gl?.ctx && gl.ctx.isContextLost()
+
+/** WebGL-Kontext sofort freigeben, nach `close()` (sonst erst mit der Speicherbereinigung). */
+function releaseGl(gl: WasmGl | null) {
+  try {
+    const ctx = gl?.ctx
+    if (ctx && !ctx.isContextLost()) ctx.getExtension('WEBGL_lose_context')?.loseContext()
+  } catch {
+    // Schon freigegeben oder ohne Erweiterung: dann bleibt es bei der Speicherbereinigung.
+  }
+}
+
+/** Erst schließen, dann den Kontext freigeben; beides darf an einer kaputten Erkennung scheitern. */
+function closeWithGl(landmarker: Landmarker, gl: WasmGl | null) {
+  try {
+    landmarker.close()
+  } finally {
+    releaseGl(gl)
+  }
+}
+
+/**
+ * GPU im Lauf ausgefallen (R12.19e): gilt für den Rest der Sitzung. «auto»
+ * legt dann nur noch CPU-Erkennungen an — eine neue GPU-Erkennung auf
+ * demselben Gerät fiele sehr wahrscheinlich wieder aus.
+ */
+let gpuDown: string | null = null
+export const gpuFailedInSession = (): string | null => gpuDown
+
 /** Weltpunkte gibt es nur, wenn sie zur ersten Person gehören (gleiche Länge). */
 /**
  * Punkte für Zähler und Laufanalyse (x, y, Sichtbarkeit) aus der ersten
@@ -217,11 +281,13 @@ function oneAtATime<T>(task: () => Promise<T>): Promise<T> {
 /** Halb angelegte Instanz abbauen: erst das Protokoll stilllegen (close() schickt sonst), dann schließen. */
 function closeHalfMade(task: object) {
   silenceUsageLog(task)
+  const gl = glOf(task)
   try {
     ;(task as { close?: () => void }).close?.()
   } catch {
     // Schon kaputt angelegt — der Zeitgeber ist oben bereits gelöscht.
   }
+  releaseGl(gl)
 }
 
 /** Ladeskripte der Bibliothek (je Anlegen eins) wieder aus der Seite nehmen. */
@@ -325,19 +391,26 @@ export interface PoseLoadOptions {
 }
 
 const loadingLive = new Map<string, Promise<PoseDetector>>()
+/** Wie die Erkennung angelegt wurde (für den CPU-Rückfall, ohne `PoseInfo` zu ändern). */
+const liveOptions = new WeakMap<PoseDetector, { model: PoseModel; mode: 'VIDEO' | 'IMAGE' }>()
 
 /** Erkennung für die Live-Kamera (Zähler). Ohne Angabe: «lite», GPU mit CPU-Rückfall — wie bisher. */
 export function loadPoseDetector(opts: PoseLoadOptions = {}): Promise<PoseDetector> {
   const model = opts.model ?? 'lite'
-  const delegate = opts.delegate ?? 'auto'
+  // Nach einem GPU-Ausfall im Lauf heißt «auto» CPU (dieselbe Instanz wie ausdrücklich CPU).
+  const delegate = (opts.delegate ?? 'auto') === 'auto' && gpuDown ? 'CPU' : (opts.delegate ?? 'auto')
   const mode = opts.mode ?? 'VIDEO'
   const key = mode === 'VIDEO' ? `${model}:${delegate}` : `${model}:${delegate}:${mode}`
   const existing = loadingLive.get(key)
   if (existing) return existing
-  const p = (async () => {
+  const p: Promise<PoseDetector> = (async () => {
     const { landmarker, info } = await createLandmarker(model, delegate, mode)
-    const run = (source: Source, timeMs: number) => timed(() => (mode === 'IMAGE' ? landmarker.detect(source) : landmarker.detectForVideo(source, timeMs)))
-    return {
+    const gl = glOf(landmarker)
+    const run = (source: Source, timeMs: number) => {
+      if (glLost(gl)) throw new Error(GL_LOST)
+      return timed(() => (mode === 'IMAGE' ? landmarker.detect(source) : landmarker.detectForVideo(source, timeMs)))
+    }
+    const detector: PoseDetector = {
       info,
       detect(video, timeMs) {
         return flatPoints(run(video, timeMs).landmarks?.[0])
@@ -346,16 +419,36 @@ export function loadPoseDetector(opts: PoseLoadOptions = {}): Promise<PoseDetect
         return toResult(run(source, timeMs), timeMs, source)
       },
       close() {
-        landmarker.close()
-        loadingLive.delete(key)
+        if (loadingLive.get(key) === p) loadingLive.delete(key)
+        closeWithGl(landmarker, gl)
       },
-    } satisfies PoseDetector
+    }
+    liveOptions.set(detector, { model, mode })
+    return detector
   })()
   loadingLive.set(key, p)
   p.catch(() => {
-    loadingLive.delete(key)
+    if (loadingLive.get(key) === p) loadingLive.delete(key)
   })
   return p
+}
+
+/**
+ * Laufzeit-Rückfall GPU → CPU (R12.19e, T2-4): schließt die ausgefallene
+ * GPU-Erkennung und gibt ihren WebGL-Kontext frei, merkt sich den Ausfall für
+ * die Sitzung und liefert die CPU-Erkennung desselben Modells (wiederverwendet,
+ * falls schon angelegt). Wer die alte Erkennung noch hält, darf sie danach
+ * nicht mehr benutzen.
+ */
+export function fallBackToCpu(broken: PoseDetector, reason: string): Promise<PoseDetector> {
+  gpuDown = reason.slice(0, 300) || 'GPU'
+  const o = liveOptions.get(broken) ?? { model: broken.info.model, mode: 'VIDEO' as const }
+  try {
+    broken.close()
+  } catch {
+    // Schon kaputt: geschlossen ist sie trotzdem (Kontext oben freigegeben oder verloren).
+  }
+  return loadPoseDetector({ model: o.model, delegate: 'CPU', mode: o.mode })
 }
 
 /**
@@ -373,26 +466,32 @@ const loadingModel: Partial<Record<PoseModel, Promise<VideoPoseDetector>>> = {}
 export function loadVideoPoseDetector(model: PoseModel): Promise<VideoPoseDetector> {
   const existing = loadingModel[model]
   if (existing) return existing
-  const p = (async () => {
-    const { landmarker, info } = await createLandmarker(model, 'auto')
+  const p: Promise<VideoPoseDetector> = (async () => {
+    const { landmarker, info } = await createLandmarker(model, gpuDown ? 'CPU' : 'auto')
+    const gl = glOf(landmarker)
+    const run = (source: Source, timeMs: number) => {
+      // Verlorener Kontext liefert sonst still «keine Person»; so verwirft videoPose die Erkennung (detectOrDiscard).
+      if (glLost(gl)) throw new Error(GL_LOST)
+      return timed(() => landmarker.detectForVideo(source, timeMs))
+    }
     return {
       model,
       info,
       detect(source, timeMs) {
-        return flatPoints(timed(() => landmarker.detectForVideo(source, timeMs)).landmarks?.[0])
+        return flatPoints(run(source, timeMs).landmarks?.[0])
       },
       detectPose(source, timeMs) {
-        return toResult(timed(() => landmarker.detectForVideo(source, timeMs)), timeMs, source)
+        return toResult(run(source, timeMs), timeMs, source)
       },
       close() {
-        landmarker.close()
-        delete loadingModel[model]
+        if (loadingModel[model] === p) delete loadingModel[model]
+        closeWithGl(landmarker, gl)
       },
     } satisfies VideoPoseDetector
   })()
   loadingModel[model] = p
   p.catch(() => {
-    delete loadingModel[model]
+    if (loadingModel[model] === p) delete loadingModel[model]
   })
   return p
 }

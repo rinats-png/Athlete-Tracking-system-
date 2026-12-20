@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { analyzeGait, gaitReport, GAIT_ANALYSIS_VERSION, type GaitErrorBand } from '../src/domain/gait'
 import { analyzeFrontal } from '../src/domain/gaitFrontal'
 import { gaitKinematics, interiorAngle, jointFlexion, kinematicsInput, periodicRange, pooledPeriodicRange, segmentAngle, stepTiming, uprightAngle } from '../src/domain/gaitKinematics'
-import { compareProfiles, compareSections, FRONTAL_PERSPECTIVE_SHARE, gaitProfile, gateMetric, METRIC_REQUIREMENTS, PRO_ORDER, shownCurves, type GaitProfile } from '../src/domain/gaitProfile'
+import { compareProfiles, compareSections, FRONTAL_PERSPECTIVE_SHARE, gaitProfile, gateMetric, meanBand, METRIC_REQUIREMENTS, MIN_CYCLES, PRO_ORDER, shownCurves, studentT975, type GaitProfile } from '../src/domain/gaitProfile'
 import { BAND_RUNS, bound95, boundCoverage, errorBandForVideo, errorBandFrontal, rng, syntheticRunner, truthKinematics, RUNNER_DEFAULTS } from '../src/domain/gaitSynthetic'
 import { gaitTimebase, slowMotionSuspect, intervalsOf } from '../src/domain/gaitTimebase'
 import { gaitView } from '../src/domain/gaitView'
@@ -499,5 +499,49 @@ test.describe('Laufanalyse: was je Kennzahl gezeigt wird', () => {
     expect(c[0].beyondError).toBe(true)
     b.metrics.cadence = { shown: true, value: 171, band: 1.5, n: 20, unit: 'spm' }
     expect(compareProfiles(a, b)[0].beyondError).toBe(false)
+  })
+})
+
+test.describe('Laufanalyse: Band der Winkel bei wenigen Doppelschritten (R12.19e)', () => {
+  test('t-Quantil statt 1,96: Tabellenwerte, Übergang über 30, Band bei 3 und bei 7 Doppelschritten', () => {
+    expect(studentT975(1)).toBeCloseTo(12.706, 3)
+    expect(studentT975(2)).toBeCloseTo(4.303, 3)
+    expect(studentT975(6)).toBeCloseTo(2.447, 3)
+    expect(studentT975(30)).toBeCloseTo(2.042, 3)
+    // Näherung über 30: stetig an die Tabelle, gegen 1,96
+    expect(studentT975(31)).toBeGreaterThan(2.03)
+    expect(studentT975(31)).toBeLessThan(2.042)
+    expect(studentT975(120)).toBeCloseTo(1.98, 2)
+    expect(studentT975(0)).toBeNaN()
+    // Band = hypot(Kettenfehler, t(n−1)·sd/√n); bei 3 Doppelschritten 4,30 statt 1,96
+    expect(meanBand(2, 3, 3)).toBeCloseTo(Math.hypot(2, (4.303 * 3) / Math.sqrt(3)), 3)
+    expect(meanBand(2, 3, 7)).toBeCloseTo(Math.hypot(2, (2.447 * 3) / Math.sqrt(7)), 3)
+    // Ein Wert: keine Streuung, nur der Kettenfehler; ohne Kettenfehler kein Band (NaN → nicht gezeigt)
+    expect(meanBand(2, NaN, 1)).toBe(2)
+    expect(meanBand(undefined, 3, 7)).toBeNaN()
+    expect(MIN_CYCLES).toBe(3)
+  })
+
+  test('gezeigtes Winkelband am künstlichen Läufer mit 3 Doppelschritten ist breiter als mit 1,96', () => {
+    // 3,0 s: das kameranahe Bein zeigt genau 3 Doppelschritte (2,6 s: 2 — dann wird nichts gezeigt).
+    for (const [duration, n] of [[2.6, 2], [3.0, 3]] as const) {
+      const d2 = syntheticRunner({ ...RUNNER_DEFAULTS, frameRate: 120, duration, seed: 5 })
+      const e2 = analyzeGait(d2.t, d2.frames)
+      if (e2.ok) expect(gaitKinematics(d2.t, d2.frames, kinematicsInput(e2)).near.summary.kneeSwingMax.n).toBe(n)
+    }
+    const d = syntheticRunner({ ...RUNNER_DEFAULTS, frameRate: 120, duration: 3.0, seed: 5 })
+    const e = analyzeGait(d.t, d.frames)
+    expect(e.ok).toBe(true)
+    if (!e.ok) return
+    const k = gaitKinematics(d.t, d.frames, kinematicsInput(e))
+    const band = tightBand(120, { kin: { kneeContact: 3, kneeStanceMax: 3, kneeSwingMax: 1, thighForwardMax: 3, thighBackMax: 3, trunkMean: 3, pelvisRangeRel: 0.01, armRange: 1, elbowMean: 0.4 } })
+    const p = gaitProfile({ view: 'side', fps: e.effectiveFrameRate, seekTiming: false, side: { analysis: e, report: gaitReport(e, band), band, kin: k } })
+    const s = k.near.summary.kneeSwingMax
+    const v = p.metrics.kneeSwingMax
+    expect(s.n).toBe(MIN_CYCLES)
+    expect(v.shown).toBe(true)
+    if (!v.shown) return
+    expect(v.band).toBeCloseTo(Math.hypot(1, (studentT975(s.n - 1) * s.sd) / Math.sqrt(s.n)), 6)
+    if (s.sd > 0) expect(v.band).toBeGreaterThan(Math.hypot(1, (1.96 * s.sd) / Math.sqrt(s.n)))
   })
 })

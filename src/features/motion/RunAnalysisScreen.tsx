@@ -15,7 +15,8 @@ import { withGaitProfile } from '@/domain/motionRecord'
 import { analyzeFrontal } from '@/domain/gaitFrontal'
 import { gaitKinematics, kinematicsInput } from '@/domain/gaitKinematics'
 import { frontalReport, gaitProfile, type GaitProfile } from '@/domain/gaitProfile'
-import { BAND_RUNS, errorBandForVideo, errorBandFrontal, syntheticRunner } from '@/domain/gaitSynthetic'
+import { BAND_RUNS, syntheticRunner } from '@/domain/gaitSynthetic'
+import { computeBand } from '@/lib/gaitBandJob'
 import { gaitTimebase, slowMotionSuspect } from '@/domain/gaitTimebase'
 import { gaitView, legFrequencyHz, type CameraView } from '@/domain/gaitView'
 import { framesUpTo, type Mp4Timing } from '@/domain/mp4Timing'
@@ -123,10 +124,9 @@ export function RunAnalysisScreen() {
     const frames = tb.kept.map((i) => poses.frames[i])
     const detected = gaitView(frames)
     const view: CameraView = opts.view ?? (detected.view === 'unknown' ? 'side' : detected.view)
-    const onProgress = async (share: number) => {
-      if (ctrl.signal.aborted) throw new DOMException('aborted', 'AbortError')
-      setPhase({ step: 'band', share })
-      await breathe()
+    // Das Band rechnet ein Worker (R12.19e, V1): der Hauptfaden bleibt frei, «Abbrechen» beendet ihn.
+    const onProgress = (share: number) => {
+      if (!ctrl.signal.aborted) setPhase({ step: 'band', share })
     }
     const failed = (reason: ErrorReason) => {
       // Bewegung zu langsam für Laufen und keine Aufnahmerate bekannt: Zeitlupe?
@@ -138,18 +138,17 @@ export function RunAnalysisScreen() {
     if (view === 'front' || view === 'back') {
       const fa = analyzeFrontal(tb.t, frames)
       if (!fa.ok) return failed(fa.reason)
-      const fband = await errorBandFrontal(fa.frameRate, fa.noiseRel, { onProgress, conditions, runs: BAND_RUNS })
+      const fband = await computeBand({ kind: 'front', frameRate: fa.frameRate, noiseRel: fa.noiseRel, opts: { conditions, runs: BAND_RUNS } }, onProgress, ctrl.signal)
       if (!ctrl.signal.aborted) setPhase({ step: 'done', ev: { ...base, side: null, frontal: { analysis: fa, band: fband } } })
       return
     }
     const analysis = analyzeGait(tb.t, frames)
     if (!analysis.ok) return failed(analysis.reason)
-    const band = await errorBandForVideo(analysis.frameRate, analysis.noiseFootPx / analysis.legLengthPx, {
+    const band = await computeBand(
+      { kind: 'side', frameRate: analysis.frameRate, noiseRel: analysis.noiseFootPx / analysis.legLengthPx, opts: { conditions: { ...conditions, lowVisShare: analysis.uncertainLegShare }, kinematics: true, runs: BAND_RUNS } },
       onProgress,
-      conditions: { ...conditions, lowVisShare: analysis.uncertainLegShare },
-      kinematics: true,
-      runs: BAND_RUNS,
-    })
+      ctrl.signal,
+    )
     const kin = gaitKinematics(tb.t, frames, kinematicsInput(analysis))
     if (!ctrl.signal.aborted) setPhase({ step: 'done', ev: { ...base, side: { analysis, band, kin }, frontal: null } })
   }

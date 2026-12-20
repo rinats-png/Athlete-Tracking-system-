@@ -9,7 +9,7 @@ import { planMode } from '@/domain/planMode'
 import { lossLine, setStrain } from '@/domain/feedback'
 import { collectNewReps, FEATURE_FAMILIES, pushBiomechFrame, setObservations, startBiomech, type BiomechState, type RepFeatures } from '@/domain/biomech'
 import { useCalibrations } from './useCalibrations'
-import { loadPoseDetector, type PoseDetector, type PoseModel, type WorldPoint } from '@/lib/pose'
+import { fallBackToCpu, GL_LOST, loadPoseDetector, type PoseDetector, type PoseModel, type WorldPoint } from '@/lib/pose'
 import { readTrackInfo } from '@/lib/camera/device'
 import type { CameraTelemetry, LiveStats, TelemetryStage } from '@/lib/camera/telemetry'
 import { assessCapture, lumaStats, personBox, QUALITY_LIMITS, type LumaStats, type QualityWarning } from '@/lib/camera/quality'
@@ -320,10 +320,14 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
           lm = null
           errorsInRow++
           tel?.detectError(e instanceof Error ? e.message : String(e), now)
-          // GPU versagt wiederholt (Kontext verloren, Treiber): mit der CPU weiterrechnen.
-          if (!switchingToCpu && shouldFallBackToCpu(errorsInRow, active.info.delegate)) {
+          // GPU versagt wiederholt (Kontext verloren, Treiber): mit der CPU weiterrechnen. Die GPU-Erkennung
+          // wird dabei geschlossen und ihr WebGL-Kontext freigegeben (R12.19e, T2-4) — bis die CPU bereit
+          // ist, rechnet niemand mehr auf ihr. Verliert auch eine CPU-Erkennung ihren Kontext (sie reicht
+          // Bilder über WebGL hinein), wird sie einmal je Öffnen durch eine neue ersetzt.
+          if (!switchingToCpu && (shouldFallBackToCpu(errorsInRow, active.info.delegate) || (errorsInRow >= 3 && e instanceof Error && e.message === GL_LOST))) {
             switchingToCpu = true
-            loadPoseDetector({ model: active.info.model, delegate: 'CPU' })
+            detector = null
+            fallBackToCpu(active, e instanceof Error ? e.message : String(e))
               .then((cpu) => {
                 if (stopped) return
                 detector = cpu
@@ -331,7 +335,10 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
                 tel?.setPipeline({ pose: cpu.info })
                 tel?.error('fallback', 'GPU → CPU', performance.now())
               })
-              .catch(() => {})
+              .catch((err) => {
+                telemetryRef.current?.error('load', err instanceof Error ? err.message : String(err), performance.now())
+                if (!stopped) setStage('unsupported')
+              })
           }
         }
         const done = performance.now()

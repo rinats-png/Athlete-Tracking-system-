@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { Check, Loader2, X } from 'lucide-react'
 import { BLOCKING_ISSUES, calibrate, CALIBRATION_WINDOW_S, calibrationIssues, pushCalibrationFrame, startCalibration, summarizeCalibration, type CalibrationIssue, type CalibrationRecordV1 } from '@/domain/biomech'
 import type { Landmark } from '@/domain/repCounter'
-import { loadPoseDetector, type PoseDetector } from '@/lib/pose'
+import { fallBackToCpu, GL_LOST, loadPoseDetector, type PoseDetector } from '@/lib/pose'
+import { shouldFallBackToCpu } from '@/lib/camera/adaptive'
 import { useWakeLock } from '@/lib/useWakeLock'
 import { formatNumber } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
@@ -66,6 +67,8 @@ export function CalibrationScreen() {
     let frameTime: 'capture' | 'callback' | null = null
     let lastTime = -Infinity
     let goodSince: number | null = null
+    let errorsInRow = 0
+    let switchingToCpu = false
     let state = startCalibration()
 
     type FrameVideo = HTMLVideoElement & {
@@ -93,10 +96,25 @@ export function CalibrationScreen() {
         const now = stamp > lastTime ? stamp : lastTime + 0.001
         lastTime = now
         let lm: Landmark[] | null = null
+        const active = detector
         try {
-          lm = detector.detect(v, now)
-        } catch {
+          lm = active.detect(v, now)
+          errorsInRow = 0
+        } catch (e) {
           lm = null
+          errorsInRow++
+          // Wie im Zähler (R12.19e): GPU ausgefallen → GPU-Erkennung schließen, mit der CPU weiter.
+          if (!switchingToCpu && (shouldFallBackToCpu(errorsInRow, active.info.delegate) || (errorsInRow >= 3 && e instanceof Error && e.message === GL_LOST))) {
+            switchingToCpu = true
+            detector = null
+            fallBackToCpu(active, e instanceof Error ? e.message : String(e))
+              .then((cpu) => {
+                if (!stopped) detector = cpu
+              })
+              .catch(() => {
+                if (!stopped) setStage('unsupported')
+              })
+          }
         }
         const aspect = (v.videoWidth || 4) / (v.videoHeight || 3)
         const before = state
