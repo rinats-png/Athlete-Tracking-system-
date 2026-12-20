@@ -20,7 +20,8 @@
  *   - mindestens 3 Doppelschritte für Winkel; für die Streuung der
  *     Schrittzeit mindestens 8 Schrittzeiten.
  *   - Seitenunterschied der WINKEL nicht aus der Seitenansicht: das
- *     kamerafernere Bein ist großteils verdeckt (`far_leg_hidden`).
+ *     kamerafernere Bein ist großteils verdeckt; Winkel nur vom kameranahen
+ *     Bein, ein Seitenvergleich der Winkel wird gar nicht angeboten.
  *   - Becken von vorn: Bildwinkel; die Ansichtserkennung lässt bis etwa 33°
  *     Drehung aus der Frontalebene zu, das vergrößert den Winkel bis
  *     1/cos 33° ≈ 1,19-fach — als Anteil 0,19 des Werts ins Band.

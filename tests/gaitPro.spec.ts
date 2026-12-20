@@ -215,6 +215,32 @@ test.describe('Laufanalyse: Gelenkwinkel (Handrechnung)', () => {
     expect(jointFlexion(hip, { x: 0, y: -1 }, { x: 0, y: -2 })).toBeCloseTo(0, 9)
     expect(interiorAngle({ x: 1, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 1 })).toBeCloseTo(90, 9)
     expect(Number.isNaN(segmentAngle({ x: 0, y: 0 }, { x: 0, y: 0 }))).toBe(true)
+    expect(Number.isNaN(jointFlexion(hip, hip, ankle))).toBe(true)
+    expect(Number.isNaN(interiorAngle(hip, knee, { x: NaN, y: 0 }))).toBe(true)
+  })
+
+  test('Umstellung auf das Skelettmodul: dieselben Winkel wie die geschlossene Formel (Achsen x vorn, y oben)', () => {
+    // Vor R12.4 rechnete gaitKinematics selbst mit atan2; die Hüllen um
+    // src/domain/skeleton müssen dieselben Zahlen und Vorzeichen liefern.
+    const r = rng(21)
+    const P = () => ({ x: 100 * r.normal(), y: 100 * r.normal() })
+    const deg = (v: number) => (v * 180) / Math.PI
+    for (let k = 0; k < 300; k++) {
+      const a = P()
+      const b = P()
+      const c = P()
+      expect(segmentAngle(a, b)).toBeCloseTo(deg(Math.atan2(b.x - a.x, -(b.y - a.y))), 9)
+      expect(uprightAngle(a, b)).toBeCloseTo(deg(Math.atan2(b.x - a.x, b.y - a.y)), 9)
+      let f = deg(Math.atan2(b.x - a.x, -(b.y - a.y))) - deg(Math.atan2(c.x - b.x, -(c.y - b.y)))
+      while (f > 180) f -= 360
+      while (f <= -180) f += 360
+      expect(jointFlexion(a, b, c)).toBeCloseTo(f, 9)
+      const ux = a.x - b.x
+      const uy = a.y - b.y
+      const vx = c.x - b.x
+      const vy = c.y - b.y
+      expect(interiorAngle(a, b, c)).toBeCloseTo(deg(Math.acos((ux * vx + uy * vy) / (Math.hypot(ux, uy) * Math.hypot(vx, vy)))), 9)
+    }
   })
 
   test('Spanne einer verrauschten Schwingung: je Zyklus und gemeinsam über alle Zyklen', () => {

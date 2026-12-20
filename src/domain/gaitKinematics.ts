@@ -26,17 +26,17 @@
  * (`gaitProfile.ts`). Keine Wertung, keine Normbereiche (Regel 6).
  *
  * SKELETTMODUL: Die Winkelhilfen unten ({@link segmentAngle},
- * {@link jointFlexion}) sind bewusst klein und auf Punkte {x, y} geschrieben,
- * damit sie sich auf die gemeinsamen Hilfen in `src/domain/skeleton/`
- * (R12.4) umstellen lassen, sobald es die gibt.
+ * {@link jointFlexion}) rechnen mit den gemeinsamen Hilfen aus
+ * `src/domain/skeleton/` (R12.4) und legen nur die Achsen dieser Messung fest.
  *
  * Rein: kein React, kein Netz, kein Speicher.
  */
 import { MP, type GaitAnalysis, type GaitPoint, type GaitStep, type Side } from './gait'
 import { fillGaps, hampel, localPolynomial, lstsqNoIntercept, mean, median, polyfit, std, valueAt } from './gaitSignals'
+import { jointAngle2, signedAngle2, sub2 } from './skeleton'
 
 // ---------------------------------------------------------------------------
-// Winkelhilfen (später: src/domain/skeleton)
+// Winkelhilfen: dünne Hüllen um das Skelettmodul (R12.4)
 // ---------------------------------------------------------------------------
 
 export interface P2 {
@@ -44,7 +44,17 @@ export interface P2 {
   y: number
 }
 
-const DEG = 180 / Math.PI
+/*
+ * Die Rechnung selbst liegt in `src/domain/skeleton` (eine Stelle für
+ * Gelenkwinkel, §16). Hier nur die Achsen dieser Messung: Punkte im
+ * Bodenrahmen, x nach vorn, y nach OBEN (das Skelettmodul rechnet im Bild
+ * mit y nach unten; `signedAngle2` ist nur die Formel atan2(u×v, u·v) und
+ * gilt in beiden). Nicht messbar (Strecke der Länge 0) = NaN statt null,
+ * damit die Reihen unten Lücken bleiben.
+ */
+const DOWN: P2 = { x: 0, y: -1 }
+const UP: P2 = { x: 0, y: 1 }
+const orNaN = (v: number | null): number => (v == null ? NaN : v)
 
 /**
  * Richtung der Strecke a→b gegen die Abwärts-Senkrechte, Grad, in einem
@@ -52,42 +62,27 @@ const DEG = 180 / Math.PI
  * nach vorn geneigt. Für Oberschenkel (Hüfte→Knie), Unterschenkel, Oberarm.
  */
 export function segmentAngle(a: P2, b: P2): number {
-  const dx = b.x - a.x
-  const dy = b.y - a.y
-  return Number.isFinite(dx) && Number.isFinite(dy) && (dx !== 0 || dy !== 0) ? Math.atan2(dx, -dy) * DEG : NaN
+  return orNaN(signedAngle2(DOWN, sub2(b, a)))
 }
 
 /** Neigung der Strecke a→b gegen die Aufwärts-Senkrechte (x vorn, y oben), Grad; positiv = nach vorn. Für den Rumpf. */
 export function uprightAngle(a: P2, b: P2): number {
-  const dx = b.x - a.x
-  const dy = b.y - a.y
-  return Number.isFinite(dx) && Number.isFinite(dy) && (dx !== 0 || dy !== 0) ? Math.atan2(dx, dy) * DEG : NaN
+  return orNaN(signedAngle2(sub2(b, a), UP))
 }
 
 /**
  * Beugung im Gelenk b zwischen proximalem Segment a→b und distalem b→c, Grad:
  * 0 = gestreckt (in einer Linie), positiv = gebeugt in der üblichen Richtung
- * des Knies (Unterschenkel nach hinten). = 180° − Innenwinkel, mit Vorzeichen.
+ * des Knies (Unterschenkel nach hinten). = 180° − Innenwinkel, mit Vorzeichen
+ * (gerichteter Winkel vom distalen zum proximalen Segment).
  */
 export function jointFlexion(a: P2, b: P2, c: P2): number {
-  const p = segmentAngle(a, b)
-  const d = segmentAngle(b, c)
-  if (!Number.isFinite(p) || !Number.isFinite(d)) return NaN
-  let f = p - d
-  while (f > 180) f -= 360
-  while (f <= -180) f += 360
-  return f
+  return orNaN(signedAngle2(sub2(c, b), sub2(b, a)))
 }
 
 /** Innenwinkel bei b (0..180°), ohne Vorzeichen — z. B. Ellbogen. */
 export function interiorAngle(a: P2, b: P2, c: P2): number {
-  const ux = a.x - b.x
-  const uy = a.y - b.y
-  const vx = c.x - b.x
-  const vy = c.y - b.y
-  const n = Math.hypot(ux, uy) * Math.hypot(vx, vy)
-  if (!(n > 0)) return NaN
-  return Math.acos(Math.min(1, Math.max(-1, (ux * vx + uy * vy) / n))) * DEG
+  return orNaN(jointAngle2(a, b, c))
 }
 
 // ---------------------------------------------------------------------------
