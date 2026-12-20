@@ -112,7 +112,18 @@ const ergebnis = {
     zeitabweichungMaxS: Math.max(0, ...alle.map((v) => v.zeitabweichungMax ?? 0)),
     seitenfehler: alle.filter((v) => v.fehler).length,
   },
-  leistung: { msJeErkennungMedian: r1(median(alle.map((v) => v.msJeBild))), msJeErkennungP95: r1(quantil(alle.map((v) => v.msJeBild), 0.95)), sJeVideoMedian: r1(median(alle.map((v) => v.gesamtS))) },
+  leistung: {
+    hinweis: 'Prüfrechner: 4 Kerne, von mehreren Agenten geteilt (Last zeitweise > 40); Werte sind obere Schranken, keine Gerätemessung.',
+    msJeErkennungMedian: r1(median(alle.map((v) => v.msJeBild))),
+    msJeErkennungP95MedianJeVideo: r1(median(alle.map((v) => v.procP95))),
+    msJeErkennungMinJeVideo: r1(Math.min(...alle.map((v) => v.msJeBild))),
+    msJeBildGesamtMedian: r1(median(alle.map((v) => v.msJeBildGesamt))),
+    sJeVideoMedian: r1(median(alle.map((v) => v.gesamtS))),
+    sGesamt: r1(alle.reduce((s, v) => s + v.gesamtS, 0)),
+    ladeMsMedian: r1(median(alle.map((v) => v.ladeMs))),
+    seitenSpeicherMbMax: Math.max(0, ...alle.map((v) => v.speicherMb ?? 0)),
+    seitenSpeicherMbMedian: median(alle.map((v) => v.speicherMb)),
+  },
   regeln,
 }
 const ziel = path.join(WURZEL, `docs/r13/${ds}-ergebnisse.json`)

@@ -65,7 +65,7 @@ export function benchmarkKonfig(videos, port) {
     root: path.join(hier, 'seite'),
     publicDir: path.join(wurzel, 'public'),
     cacheDir: path.join(wurzel, 'node_modules/.vite-benchmark'),
-    logLevel: 'warn',
+    logLevel: 'error',
     define: { __APP_VERSION__: JSON.stringify('benchmark') },
     resolve: { alias: { '@': path.join(wurzel, 'src') } },
     server: { host: '127.0.0.1', port, strictPort: true, hmr: false, fs: { allow: [wurzel] } },
