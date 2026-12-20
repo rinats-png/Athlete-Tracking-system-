@@ -1,0 +1,1121 @@
+{
+ "verfahren": "scripts/r12/gaitCyclesBench.ts",
+ "node": "v22.23.5",
+ "fps": 60,
+ "rauschenPx": 3,
+ "saat": 1219,
+ "durchlaeufe": 2400,
+ "auswertbar": 2400,
+ "rauschenRelMedian": 11.84,
+ "kettenbandDurchlaeufe": 24,
+ "sekunden": 767,
+ "kennzahlen": {
+  "kneeContact": {
+   "2": {
+    "anzahl": 238,
+    "err95": 21.67,
+    "sdErr": 9.44,
+    "sdVideo": 2.48,
+    "abdeckungHeute": 0.96,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 13.61,
+    "bandTMedian": 25.86
+   },
+   "3": {
+    "anzahl": 184,
+    "err95": 13.93,
+    "sdErr": 6.09,
+    "sdVideo": 3.36,
+    "abdeckungHeute": 0.98,
+    "abdeckungT": 0.99,
+    "bandHeuteMedian": 13.71,
+    "bandTMedian": 15.59
+   },
+   "4": {
+    "anzahl": 239,
+    "err95": 13.83,
+    "sdErr": 5.19,
+    "sdVideo": 3.75,
+    "abdeckungHeute": 0.98,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 13.67,
+    "bandTMedian": 14.45
+   },
+   "5": {
+    "anzahl": 208,
+    "err95": 9.82,
+    "sdErr": 4.59,
+    "sdVideo": 4.31,
+    "abdeckungHeute": 1,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 13.7,
+    "bandTMedian": 14.21
+   },
+   "6": {
+    "anzahl": 243,
+    "err95": 12.11,
+    "sdErr": 4.36,
+    "sdVideo": 4.26,
+    "abdeckungHeute": 1,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 13.6,
+    "bandTMedian": 13.91
+   },
+   "7": {
+    "anzahl": 218,
+    "err95": 14.35,
+    "sdErr": 5.3,
+    "sdVideo": 4.77,
+    "abdeckungHeute": 0.98,
+    "abdeckungT": 0.99,
+    "bandHeuteMedian": 13.63,
+    "bandTMedian": 13.89
+   },
+   "8": {
+    "anzahl": 235,
+    "err95": 11.59,
+    "sdErr": 4.73,
+    "sdVideo": 4.89,
+    "abdeckungHeute": 0.98,
+    "abdeckungT": 0.99,
+    "bandHeuteMedian": 13.6,
+    "bandTMedian": 13.79
+   },
+   "kettenband": 13.17,
+   "9-10": {
+    "anzahl": 439,
+    "err95": 9.46,
+    "sdErr": 4.38,
+    "sdVideo": 4.9,
+    "abdeckungHeute": 0.98,
+    "abdeckungT": 0.99,
+    "bandHeuteMedian": 13.54,
+    "bandTMedian": 13.67
+   },
+   "11+": {
+    "anzahl": 233,
+    "err95": 8.75,
+    "sdErr": 3.54,
+    "sdVideo": 4.93,
+    "abdeckungHeute": 1,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 13.47,
+    "bandTMedian": 13.56
+   },
+   "3-6": {
+    "anzahl": 874,
+    "err95": 12.63,
+    "sdErr": 5.04,
+    "sdVideo": 4.04,
+    "abdeckungHeute": 0.99,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 13.66,
+    "bandTMedian": 14.31
+   },
+   "ab 3": {
+    "anzahl": 1999,
+    "err95": 10.99,
+    "sdErr": 4.74,
+    "sdVideo": 4.45,
+    "abdeckungHeute": 0.99,
+    "abdeckungT": 0.99,
+    "bandHeuteMedian": 13.59,
+    "bandTMedian": 13.88
+   },
+   "ab 7": {
+    "anzahl": 1125,
+    "err95": 10.34,
+    "sdErr": 4.5,
+    "sdVideo": 4.89,
+    "abdeckungHeute": 0.99,
+    "abdeckungT": 0.99,
+    "bandHeuteMedian": 13.54,
+    "bandTMedian": 13.68
+   }
+  },
+  "kneeStanceMax": {
+   "2": {
+    "anzahl": 241,
+    "err95": 2.67,
+    "sdErr": 2.04,
+    "sdVideo": 1.13,
+    "abdeckungHeute": 0.99,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 3.45,
+    "bandTMedian": 10.6
+   },
+   "3": {
+    "anzahl": 190,
+    "err95": 2.04,
+    "sdErr": 1.09,
+    "sdVideo": 1.22,
+    "abdeckungHeute": 1,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 3.37,
+    "bandTMedian": 4.31
+   },
+   "4": {
+    "anzahl": 236,
+    "err95": 1.94,
+    "sdErr": 1.1,
+    "sdVideo": 1.39,
+    "abdeckungHeute": 1,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 3.36,
+    "bandTMedian": 3.78
+   },
+   "5": {
+    "anzahl": 217,
+    "err95": 1.93,
+    "sdErr": 0.95,
+    "sdVideo": 1.45,
+    "abdeckungHeute": 1,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 3.33,
+    "bandTMedian": 3.56
+   },
+   "6": {
+    "anzahl": 254,
+    "err95": 1.94,
+    "sdErr": 1.08,
+    "sdVideo": 1.47,
+    "abdeckungHeute": 1,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 3.29,
+    "bandTMedian": 3.44
+   },
+   "7": {
+    "anzahl": 220,
+    "err95": 1.65,
+    "sdErr": 0.79,
+    "sdVideo": 1.44,
+    "abdeckungHeute": 1,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 3.25,
+    "bandTMedian": 3.35
+   },
+   "8": {
+    "anzahl": 235,
+    "err95": 1.55,
+    "sdErr": 0.55,
+    "sdVideo": 1.48,
+    "abdeckungHeute": 1,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 3.24,
+    "bandTMedian": 3.32
+   },
+   "kettenband": 3.07,
+   "9-10": {
+    "anzahl": 427,
+    "err95": 1.61,
+    "sdErr": 0.74,
+    "sdVideo": 1.46,
+    "abdeckungHeute": 1,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 3.21,
+    "bandTMedian": 3.26
+   },
+   "11+": {
+    "anzahl": 199,
+    "err95": 1.42,
+    "sdErr": 0.55,
+    "sdVideo": 1.52,
+    "abdeckungHeute": 1,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 3.2,
+    "bandTMedian": 3.24
+   },
+   "3-6": {
+    "anzahl": 897,
+    "err95": 1.94,
+    "sdErr": 1.06,
+    "sdVideo": 1.39,
+    "abdeckungHeute": 1,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 3.33,
+    "bandTMedian": 3.63
+   },
+   "ab 3": {
+    "anzahl": 1978,
+    "err95": 1.73,
+    "sdErr": 0.87,
+    "sdVideo": 1.44,
+    "abdeckungHeute": 1,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 3.25,
+    "bandTMedian": 3.35
+   },
+   "ab 7": {
+    "anzahl": 1081,
+    "err95": 1.55,
+    "sdErr": 0.68,
+    "sdVideo": 1.47,
+    "abdeckungHeute": 1,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 3.22,
+    "bandTMedian": 3.28
+   }
+  },
+  "kneeSwingMax": {
+   "2": {
+    "anzahl": 238,
+    "err95": 1.66,
+    "sdErr": 0.81,
+    "sdVideo": 0.9,
+    "abdeckungHeute": 0.89,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 1.59,
+    "bandTMedian": 8.18
+   },
+   "3": {
+    "anzahl": 184,
+    "err95": 1.7,
+    "sdErr": 0.72,
+    "sdVideo": 1.01,
+    "abdeckungHeute": 0.92,
+    "abdeckungT": 0.98,
+    "bandHeuteMedian": 1.51,
+    "bandTMedian": 2.69
+   },
+   "4": {
+    "anzahl": 239,
+    "err95": 1.35,
+    "sdErr": 0.58,
+    "sdVideo": 1.06,
+    "abdeckungHeute": 0.95,
+    "abdeckungT": 0.97,
+    "bandHeuteMedian": 1.43,
+    "bandTMedian": 1.95
+   },
+   "5": {
+    "anzahl": 208,
+    "err95": 1.57,
+    "sdErr": 0.58,
+    "sdVideo": 1.17,
+    "abdeckungHeute": 0.93,
+    "abdeckungT": 0.99,
+    "bandHeuteMedian": 1.42,
+    "bandTMedian": 1.75
+   },
+   "6": {
+    "anzahl": 243,
+    "err95": 1.24,
+    "sdErr": 0.5,
+    "sdVideo": 1.05,
+    "abdeckungHeute": 0.97,
+    "abdeckungT": 0.97,
+    "bandHeuteMedian": 1.29,
+    "bandTMedian": 1.48
+   },
+   "7": {
+    "anzahl": 218,
+    "err95": 1.24,
+    "sdErr": 0.46,
+    "sdVideo": 1.16,
+    "abdeckungHeute": 0.98,
+    "abdeckungT": 0.99,
+    "bandHeuteMedian": 1.31,
+    "bandTMedian": 1.46
+   },
+   "8": {
+    "anzahl": 235,
+    "err95": 1.11,
+    "sdErr": 0.43,
+    "sdVideo": 1.16,
+    "abdeckungHeute": 0.98,
+    "abdeckungT": 0.98,
+    "bandHeuteMedian": 1.27,
+    "bandTMedian": 1.38
+   },
+   "kettenband": 0.99,
+   "9-10": {
+    "anzahl": 439,
+    "err95": 1.04,
+    "sdErr": 0.4,
+    "sdVideo": 1.16,
+    "abdeckungHeute": 0.98,
+    "abdeckungT": 0.98,
+    "bandHeuteMedian": 1.23,
+    "bandTMedian": 1.31
+   },
+   "11+": {
+    "anzahl": 233,
+    "err95": 1.08,
+    "sdErr": 0.4,
+    "sdVideo": 1.18,
+    "abdeckungHeute": 0.98,
+    "abdeckungT": 0.98,
+    "bandHeuteMedian": 1.21,
+    "bandTMedian": 1.26
+   },
+   "3-6": {
+    "anzahl": 874,
+    "err95": 1.38,
+    "sdErr": 0.59,
+    "sdVideo": 1.07,
+    "abdeckungHeute": 0.94,
+    "abdeckungT": 0.98,
+    "bandHeuteMedian": 1.39,
+    "bandTMedian": 1.79
+   },
+   "ab 3": {
+    "anzahl": 1999,
+    "err95": 1.25,
+    "sdErr": 0.5,
+    "sdVideo": 1.14,
+    "abdeckungHeute": 0.96,
+    "abdeckungT": 0.98,
+    "bandHeuteMedian": 1.28,
+    "bandTMedian": 1.43
+   },
+   "ab 7": {
+    "anzahl": 1125,
+    "err95": 1.12,
+    "sdErr": 0.42,
+    "sdVideo": 1.16,
+    "abdeckungHeute": 0.98,
+    "abdeckungT": 0.98,
+    "bandHeuteMedian": 1.24,
+    "bandTMedian": 1.32
+   }
+  },
+  "thighForwardMax": {
+   "2": {
+    "anzahl": 238,
+    "err95": 5.24,
+    "sdErr": 2.22,
+    "sdVideo": 0.65,
+    "abdeckungHeute": 0.82,
+    "abdeckungT": 0.95,
+    "bandHeuteMedian": 3.76,
+    "bandTMedian": 6.87
+   },
+   "3": {
+    "anzahl": 184,
+    "err95": 4.14,
+    "sdErr": 1.39,
+    "sdVideo": 0.82,
+    "abdeckungHeute": 0.92,
+    "abdeckungT": 0.96,
+    "bandHeuteMedian": 3.77,
+    "bandTMedian": 4.18
+   },
+   "4": {
+    "anzahl": 239,
+    "err95": 4.07,
+    "sdErr": 1.32,
+    "sdVideo": 0.86,
+    "abdeckungHeute": 0.9,
+    "abdeckungT": 0.93,
+    "bandHeuteMedian": 3.75,
+    "bandTMedian": 3.9
+   },
+   "5": {
+    "anzahl": 208,
+    "err95": 4.2,
+    "sdErr": 1.47,
+    "sdVideo": 0.85,
+    "abdeckungHeute": 0.88,
+    "abdeckungT": 0.89,
+    "bandHeuteMedian": 3.72,
+    "bandTMedian": 3.8
+   },
+   "6": {
+    "anzahl": 243,
+    "err95": 3.97,
+    "sdErr": 1.2,
+    "sdVideo": 0.91,
+    "abdeckungHeute": 0.92,
+    "abdeckungT": 0.94,
+    "bandHeuteMedian": 3.72,
+    "bandTMedian": 3.77
+   },
+   "7": {
+    "anzahl": 218,
+    "err95": 3.77,
+    "sdErr": 1.32,
+    "sdVideo": 0.9,
+    "abdeckungHeute": 0.94,
+    "abdeckungT": 0.94,
+    "bandHeuteMedian": 3.71,
+    "bandTMedian": 3.74
+   },
+   "8": {
+    "anzahl": 235,
+    "err95": 4.02,
+    "sdErr": 1.27,
+    "sdVideo": 0.89,
+    "abdeckungHeute": 0.9,
+    "abdeckungT": 0.9,
+    "bandHeuteMedian": 3.7,
+    "bandTMedian": 3.72
+   },
+   "kettenband": 3.65,
+   "9-10": {
+    "anzahl": 439,
+    "err95": 3.78,
+    "sdErr": 1.08,
+    "sdVideo": 0.92,
+    "abdeckungHeute": 0.94,
+    "abdeckungT": 0.94,
+    "bandHeuteMedian": 3.69,
+    "bandTMedian": 3.71
+   },
+   "11+": {
+    "anzahl": 233,
+    "err95": 3.82,
+    "sdErr": 1.07,
+    "sdVideo": 0.92,
+    "abdeckungHeute": 0.93,
+    "abdeckungT": 0.94,
+    "bandHeuteMedian": 3.69,
+    "bandTMedian": 3.7
+   },
+   "3-6": {
+    "anzahl": 874,
+    "err95": 4.06,
+    "sdErr": 1.34,
+    "sdVideo": 0.87,
+    "abdeckungHeute": 0.9,
+    "abdeckungT": 0.93,
+    "bandHeuteMedian": 3.73,
+    "bandTMedian": 3.84
+   },
+   "ab 3": {
+    "anzahl": 1999,
+    "err95": 3.94,
+    "sdErr": 1.25,
+    "sdVideo": 0.9,
+    "abdeckungHeute": 0.92,
+    "abdeckungT": 0.93,
+    "bandHeuteMedian": 3.71,
+    "bandTMedian": 3.74
+   },
+   "ab 7": {
+    "anzahl": 1125,
+    "err95": 3.82,
+    "sdErr": 1.17,
+    "sdVideo": 0.91,
+    "abdeckungHeute": 0.93,
+    "abdeckungT": 0.93,
+    "bandHeuteMedian": 3.7,
+    "bandTMedian": 3.71
+   }
+  },
+  "thighBackMax": {
+   "2": {
+    "anzahl": 238,
+    "err95": 4.71,
+    "sdErr": 2.34,
+    "sdVideo": 0.75,
+    "abdeckungHeute": 0.91,
+    "abdeckungT": 0.97,
+    "bandHeuteMedian": 3.7,
+    "bandTMedian": 7.59
+   },
+   "3": {
+    "anzahl": 184,
+    "err95": 4.19,
+    "sdErr": 1.52,
+    "sdVideo": 0.95,
+    "abdeckungHeute": 0.92,
+    "abdeckungT": 0.96,
+    "bandHeuteMedian": 3.72,
+    "bandTMedian": 4.27
+   },
+   "4": {
+    "anzahl": 239,
+    "err95": 3.52,
+    "sdErr": 1.28,
+    "sdVideo": 1.08,
+    "abdeckungHeute": 0.97,
+    "abdeckungT": 0.98,
+    "bandHeuteMedian": 3.71,
+    "bandTMedian": 3.95
+   },
+   "5": {
+    "anzahl": 208,
+    "err95": 3.68,
+    "sdErr": 1.39,
+    "sdVideo": 1.13,
+    "abdeckungHeute": 0.96,
+    "abdeckungT": 0.97,
+    "bandHeuteMedian": 3.69,
+    "bandTMedian": 3.82
+   },
+   "6": {
+    "anzahl": 243,
+    "err95": 3.68,
+    "sdErr": 1.28,
+    "sdVideo": 1.17,
+    "abdeckungHeute": 0.96,
+    "abdeckungT": 0.98,
+    "bandHeuteMedian": 3.68,
+    "bandTMedian": 3.76
+   },
+   "7": {
+    "anzahl": 218,
+    "err95": 3.58,
+    "sdErr": 1.28,
+    "sdVideo": 1.09,
+    "abdeckungHeute": 0.96,
+    "abdeckungT": 0.96,
+    "bandHeuteMedian": 3.65,
+    "bandTMedian": 3.7
+   },
+   "8": {
+    "anzahl": 235,
+    "err95": 3.7,
+    "sdErr": 1.26,
+    "sdVideo": 1.08,
+    "abdeckungHeute": 0.94,
+    "abdeckungT": 0.95,
+    "bandHeuteMedian": 3.63,
+    "bandTMedian": 3.67
+   },
+   "kettenband": 3.56,
+   "9-10": {
+    "anzahl": 439,
+    "err95": 3.33,
+    "sdErr": 1.05,
+    "sdVideo": 1.07,
+    "abdeckungHeute": 0.98,
+    "abdeckungT": 0.98,
+    "bandHeuteMedian": 3.62,
+    "bandTMedian": 3.64
+   },
+   "11+": {
+    "anzahl": 233,
+    "err95": 3.33,
+    "sdErr": 1.09,
+    "sdVideo": 1.11,
+    "abdeckungHeute": 0.98,
+    "abdeckungT": 0.98,
+    "bandHeuteMedian": 3.61,
+    "bandTMedian": 3.63
+   },
+   "3-6": {
+    "anzahl": 874,
+    "err95": 3.73,
+    "sdErr": 1.36,
+    "sdVideo": 1.1,
+    "abdeckungHeute": 0.96,
+    "abdeckungT": 0.97,
+    "bandHeuteMedian": 3.69,
+    "bandTMedian": 3.86
+   },
+   "ab 3": {
+    "anzahl": 1999,
+    "err95": 3.58,
+    "sdErr": 1.25,
+    "sdVideo": 1.09,
+    "abdeckungHeute": 0.96,
+    "abdeckungT": 0.97,
+    "bandHeuteMedian": 3.64,
+    "bandTMedian": 3.7
+   },
+   "ab 7": {
+    "anzahl": 1125,
+    "err95": 3.41,
+    "sdErr": 1.16,
+    "sdVideo": 1.09,
+    "abdeckungHeute": 0.97,
+    "abdeckungT": 0.97,
+    "bandHeuteMedian": 3.63,
+    "bandTMedian": 3.65
+   }
+  },
+  "trunkMean": {
+   "2": {
+    "anzahl": 238,
+    "err95": 4.76,
+    "sdErr": 2.22,
+    "sdVideo": 0.38,
+    "abdeckungHeute": 0.84,
+    "abdeckungT": 0.94,
+    "bandHeuteMedian": 3.36,
+    "bandTMedian": 4.73
+   },
+   "3": {
+    "anzahl": 184,
+    "err95": 3.94,
+    "sdErr": 1.34,
+    "sdVideo": 0.36,
+    "abdeckungHeute": 0.89,
+    "abdeckungT": 0.92,
+    "bandHeuteMedian": 3.35,
+    "bandTMedian": 3.44
+   },
+   "4": {
+    "anzahl": 239,
+    "err95": 3.89,
+    "sdErr": 1.21,
+    "sdVideo": 0.42,
+    "abdeckungHeute": 0.89,
+    "abdeckungT": 0.9,
+    "bandHeuteMedian": 3.35,
+    "bandTMedian": 3.39
+   },
+   "5": {
+    "anzahl": 208,
+    "err95": 3.76,
+    "sdErr": 1.39,
+    "sdVideo": 0.4,
+    "abdeckungHeute": 0.89,
+    "abdeckungT": 0.9,
+    "bandHeuteMedian": 3.34,
+    "bandTMedian": 3.36
+   },
+   "6": {
+    "anzahl": 243,
+    "err95": 3.67,
+    "sdErr": 1.19,
+    "sdVideo": 0.38,
+    "abdeckungHeute": 0.9,
+    "abdeckungT": 0.91,
+    "bandHeuteMedian": 3.33,
+    "bandTMedian": 3.34
+   },
+   "7": {
+    "anzahl": 218,
+    "err95": 3.59,
+    "sdErr": 1.26,
+    "sdVideo": 0.39,
+    "abdeckungHeute": 0.93,
+    "abdeckungT": 0.93,
+    "bandHeuteMedian": 3.33,
+    "bandTMedian": 3.34
+   },
+   "8": {
+    "anzahl": 235,
+    "err95": 3.85,
+    "sdErr": 1.23,
+    "sdVideo": 0.34,
+    "abdeckungHeute": 0.91,
+    "abdeckungT": 0.91,
+    "bandHeuteMedian": 3.33,
+    "bandTMedian": 3.33
+   },
+   "kettenband": 3.32,
+   "9-10": {
+    "anzahl": 439,
+    "err95": 3.45,
+    "sdErr": 1.05,
+    "sdVideo": 0.33,
+    "abdeckungHeute": 0.92,
+    "abdeckungT": 0.92,
+    "bandHeuteMedian": 3.33,
+    "bandTMedian": 3.33
+   },
+   "11+": {
+    "anzahl": 233,
+    "err95": 3.54,
+    "sdErr": 1.05,
+    "sdVideo": 0.36,
+    "abdeckungHeute": 0.92,
+    "abdeckungT": 0.92,
+    "bandHeuteMedian": 3.33,
+    "bandTMedian": 3.33
+   },
+   "3-6": {
+    "anzahl": 874,
+    "err95": 3.81,
+    "sdErr": 1.28,
+    "sdVideo": 0.39,
+    "abdeckungHeute": 0.89,
+    "abdeckungT": 0.91,
+    "bandHeuteMedian": 3.34,
+    "bandTMedian": 3.37
+   },
+   "ab 3": {
+    "anzahl": 1999,
+    "err95": 3.67,
+    "sdErr": 1.2,
+    "sdVideo": 0.37,
+    "abdeckungHeute": 0.91,
+    "abdeckungT": 0.91,
+    "bandHeuteMedian": 3.33,
+    "bandTMedian": 3.34
+   },
+   "ab 7": {
+    "anzahl": 1125,
+    "err95": 3.53,
+    "sdErr": 1.14,
+    "sdVideo": 0.35,
+    "abdeckungHeute": 0.92,
+    "abdeckungT": 0.92,
+    "bandHeuteMedian": 3.33,
+    "bandTMedian": 3.33
+   }
+  },
+  "pelvisRangeRel": {
+   "2": {
+    "anzahl": 238,
+    "err95": 0.01,
+    "sdErr": 0,
+    "sdVideo": 0,
+    "abdeckungHeute": 0.95,
+    "abdeckungT": 0.99,
+    "bandHeuteMedian": 0.01,
+    "bandTMedian": 0.03
+   },
+   "3": {
+    "anzahl": 184,
+    "err95": 0.01,
+    "sdErr": 0,
+    "sdVideo": 0,
+    "abdeckungHeute": 0.96,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 0.01,
+    "bandTMedian": 0.01
+   },
+   "4": {
+    "anzahl": 239,
+    "err95": 0.01,
+    "sdErr": 0,
+    "sdVideo": 0,
+    "abdeckungHeute": 0.97,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 0.01,
+    "bandTMedian": 0.01
+   },
+   "5": {
+    "anzahl": 208,
+    "err95": 0.01,
+    "sdErr": 0,
+    "sdVideo": 0,
+    "abdeckungHeute": 0.99,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 0.01,
+    "bandTMedian": 0.01
+   },
+   "6": {
+    "anzahl": 243,
+    "err95": 0.01,
+    "sdErr": 0,
+    "sdVideo": 0,
+    "abdeckungHeute": 0.99,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 0.01,
+    "bandTMedian": 0.01
+   },
+   "7": {
+    "anzahl": 218,
+    "err95": 0.01,
+    "sdErr": 0,
+    "sdVideo": 0,
+    "abdeckungHeute": 0.99,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 0.01,
+    "bandTMedian": 0.01
+   },
+   "8": {
+    "anzahl": 235,
+    "err95": 0.01,
+    "sdErr": 0,
+    "sdVideo": 0,
+    "abdeckungHeute": 1,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 0.01,
+    "bandTMedian": 0.01
+   },
+   "kettenband": 0.01,
+   "9-10": {
+    "anzahl": 439,
+    "err95": 0.01,
+    "sdErr": 0,
+    "sdVideo": 0,
+    "abdeckungHeute": 0.98,
+    "abdeckungT": 0.99,
+    "bandHeuteMedian": 0.01,
+    "bandTMedian": 0.01
+   },
+   "11+": {
+    "anzahl": 233,
+    "err95": 0.01,
+    "sdErr": 0,
+    "sdVideo": 0,
+    "abdeckungHeute": 0.99,
+    "abdeckungT": 0.99,
+    "bandHeuteMedian": 0.01,
+    "bandTMedian": 0.01
+   },
+   "3-6": {
+    "anzahl": 874,
+    "err95": 0.01,
+    "sdErr": 0,
+    "sdVideo": 0,
+    "abdeckungHeute": 0.98,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 0.01,
+    "bandTMedian": 0.01
+   },
+   "ab 3": {
+    "anzahl": 1999,
+    "err95": 0.01,
+    "sdErr": 0,
+    "sdVideo": 0,
+    "abdeckungHeute": 0.98,
+    "abdeckungT": 0.99,
+    "bandHeuteMedian": 0.01,
+    "bandTMedian": 0.01
+   },
+   "ab 7": {
+    "anzahl": 1125,
+    "err95": 0.01,
+    "sdErr": 0,
+    "sdVideo": 0,
+    "abdeckungHeute": 0.99,
+    "abdeckungT": 0.99,
+    "bandHeuteMedian": 0.01,
+    "bandTMedian": 0.01
+   }
+  },
+  "armRange": {
+   "2": {
+    "anzahl": 238,
+    "err95": 4.43,
+    "sdErr": 2.17,
+    "sdVideo": 2.12,
+    "abdeckungHeute": 0.81,
+    "abdeckungT": 0.97,
+    "bandHeuteMedian": 3.22,
+    "bandTMedian": 19.13
+   },
+   "3": {
+    "anzahl": 184,
+    "err95": 3.66,
+    "sdErr": 1.76,
+    "sdVideo": 3.38,
+    "abdeckungHeute": 0.95,
+    "abdeckungT": 0.99,
+    "bandHeuteMedian": 4.04,
+    "bandTMedian": 8.5
+   },
+   "4": {
+    "anzahl": 239,
+    "err95": 2.68,
+    "sdErr": 1.36,
+    "sdVideo": 3.11,
+    "abdeckungHeute": 0.99,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 3.32,
+    "bandTMedian": 5.13
+   },
+   "5": {
+    "anzahl": 208,
+    "err95": 2.1,
+    "sdErr": 1.03,
+    "sdVideo": 3.21,
+    "abdeckungHeute": 0.99,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 3.1,
+    "bandTMedian": 4.19
+   },
+   "6": {
+    "anzahl": 243,
+    "err95": 2.53,
+    "sdErr": 1.09,
+    "sdVideo": 3.25,
+    "abdeckungHeute": 0.98,
+    "abdeckungT": 0.99,
+    "bandHeuteMedian": 2.91,
+    "bandTMedian": 3.66
+   },
+   "7": {
+    "anzahl": 218,
+    "err95": 2.04,
+    "sdErr": 1.07,
+    "sdVideo": 3.35,
+    "abdeckungHeute": 0.98,
+    "abdeckungT": 0.99,
+    "bandHeuteMedian": 2.81,
+    "bandTMedian": 3.37
+   },
+   "8": {
+    "anzahl": 235,
+    "err95": 1.64,
+    "sdErr": 0.8,
+    "sdVideo": 3.38,
+    "abdeckungHeute": 1,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 2.68,
+    "bandTMedian": 3.11
+   },
+   "kettenband": 1.31,
+   "9-10": {
+    "anzahl": 439,
+    "err95": 1.43,
+    "sdErr": 0.76,
+    "sdVideo": 3.36,
+    "abdeckungHeute": 1,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 2.5,
+    "bandTMedian": 2.82
+   },
+   "11+": {
+    "anzahl": 233,
+    "err95": 1.46,
+    "sdErr": 0.69,
+    "sdVideo": 3.31,
+    "abdeckungHeute": 1,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 2.33,
+    "bandTMedian": 2.55
+   },
+   "3-6": {
+    "anzahl": 874,
+    "err95": 2.68,
+    "sdErr": 1.32,
+    "sdVideo": 3.21,
+    "abdeckungHeute": 0.98,
+    "abdeckungT": 0.99,
+    "bandHeuteMedian": 3.2,
+    "bandTMedian": 4.55
+   },
+   "ab 3": {
+    "anzahl": 1999,
+    "err95": 2.14,
+    "sdErr": 1.07,
+    "sdVideo": 3.29,
+    "abdeckungHeute": 0.99,
+    "abdeckungT": 0.99,
+    "bandHeuteMedian": 2.73,
+    "bandTMedian": 3.33
+   },
+   "ab 7": {
+    "anzahl": 1125,
+    "err95": 1.61,
+    "sdErr": 0.82,
+    "sdVideo": 3.35,
+    "abdeckungHeute": 0.99,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 2.53,
+    "bandTMedian": 2.89
+   }
+  },
+  "elbowMean": {
+   "2": {
+    "anzahl": 238,
+    "err95": 0.72,
+    "sdErr": 0.34,
+    "sdVideo": 0.3,
+    "abdeckungHeute": 0.87,
+    "abdeckungT": 0.97,
+    "bandHeuteMedian": 0.57,
+    "bandTMedian": 2.75
+   },
+   "3": {
+    "anzahl": 184,
+    "err95": 0.53,
+    "sdErr": 0.27,
+    "sdVideo": 0.43,
+    "abdeckungHeute": 0.96,
+    "abdeckungT": 0.99,
+    "bandHeuteMedian": 0.62,
+    "bandTMedian": 1.14
+   },
+   "4": {
+    "anzahl": 239,
+    "err95": 0.44,
+    "sdErr": 0.23,
+    "sdVideo": 0.41,
+    "abdeckungHeute": 0.98,
+    "abdeckungT": 0.99,
+    "bandHeuteMedian": 0.55,
+    "bandTMedian": 0.75
+   },
+   "5": {
+    "anzahl": 208,
+    "err95": 0.44,
+    "sdErr": 0.22,
+    "sdVideo": 0.46,
+    "abdeckungHeute": 1,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 0.55,
+    "bandTMedian": 0.68
+   },
+   "6": {
+    "anzahl": 243,
+    "err95": 0.34,
+    "sdErr": 0.19,
+    "sdVideo": 0.44,
+    "abdeckungHeute": 0.99,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 0.52,
+    "bandTMedian": 0.6
+   },
+   "7": {
+    "anzahl": 218,
+    "err95": 0.37,
+    "sdErr": 0.19,
+    "sdVideo": 0.45,
+    "abdeckungHeute": 1,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 0.51,
+    "bandTMedian": 0.57
+   },
+   "8": {
+    "anzahl": 235,
+    "err95": 0.36,
+    "sdErr": 0.17,
+    "sdVideo": 0.45,
+    "abdeckungHeute": 0.99,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 0.49,
+    "bandTMedian": 0.54
+   },
+   "kettenband": 0.38,
+   "9-10": {
+    "anzahl": 439,
+    "err95": 0.3,
+    "sdErr": 0.15,
+    "sdVideo": 0.46,
+    "abdeckungHeute": 1,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 0.48,
+    "bandTMedian": 0.51
+   },
+   "11+": {
+    "anzahl": 233,
+    "err95": 0.32,
+    "sdErr": 0.15,
+    "sdVideo": 0.47,
+    "abdeckungHeute": 0.99,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 0.47,
+    "bandTMedian": 0.49
+   },
+   "3-6": {
+    "anzahl": 874,
+    "err95": 0.44,
+    "sdErr": 0.23,
+    "sdVideo": 0.43,
+    "abdeckungHeute": 0.98,
+    "abdeckungT": 0.99,
+    "bandHeuteMedian": 0.55,
+    "bandTMedian": 0.71
+   },
+   "ab 3": {
+    "anzahl": 1999,
+    "err95": 0.37,
+    "sdErr": 0.19,
+    "sdVideo": 0.45,
+    "abdeckungHeute": 0.99,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 0.5,
+    "bandTMedian": 0.56
+   },
+   "ab 7": {
+    "anzahl": 1125,
+    "err95": 0.33,
+    "sdErr": 0.16,
+    "sdVideo": 0.46,
+    "abdeckungHeute": 1,
+    "abdeckungT": 1,
+    "bandHeuteMedian": 0.48,
+    "bandTMedian": 0.52
+   }
+  }
+ }
+}

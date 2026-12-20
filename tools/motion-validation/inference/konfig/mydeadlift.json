@@ -1,0 +1,11 @@
+{
+  "datensatz": "mydeadlift",
+  "beschreibung": "Kreuzheben seitlich, eine Wiederholung je Video. Die Regel kommt aus der Übung der Bibliothek, wie die App sie wählt (cameraRuleFor), nie aus Dateinamen oder Labels.",
+  "uebung": "EX_STR_BAR_003_KREUZHEBEN",
+  "regeln": ["EX_STR_BAR_003_KREUZHEBEN", "EX_STR_BAR_004_RUMANISCHES_KREUZHEBEN"],
+  "regelHinweis": "EX_STR_BAR_003_KREUZHEBEN (auch Sumo und Snatch-Grip) → Regel deadlift: die Regel, die die App für Kreuzheben wählt. EX_STR_BAR_004_RUMANISCHES_KREUZHEBEN (auch Good Morning) → hip_hinge: zum Vergleich gezeigt, die App wählt sie für Kreuzheben nicht.",
+  "erwarteteWiederholungen": 1,
+  "dekodierung": "suchen",
+  "erkennung": { "model": "lite", "delegate": "CPU", "aufloesung": 480 },
+  "leistung": { "fps": null, "auslassen": null, "seed": 1, "geraetMs": null }
+}

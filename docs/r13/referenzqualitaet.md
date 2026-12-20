@@ -18,7 +18,9 @@ immer getrennt:
 - „verrauscht“: Gauß-Rauschen mit σ = 0,4 % der Bildhöhe, eine Annahme und
   kein gemessener Posenfehler.
 
-**Fehler der Posenerkennung sind damit nicht gemessen.**
+**Fehler der Posenerkennung sind damit nicht gemessen.** Ausnahme seit
+R13-B2: N und P vergleichen eine Körpererkennung mit einem Markersystem
+(§4a). Ein Einzelhandy-Video mit MediaPipe gegen Marker fehlt weiter.
 
 ## 2. Datenlage je Datensatz
 
@@ -26,8 +28,8 @@ immer getrennt:
 |---|---|---|---|---|---|
 | M-fatigue-squat (Zenodo 23979972) | 37, 100 Hz | nein | 2 Platten, 100 Hz | Beginn/Tief/Ende je Wdh. | **ja**, 11 Personen, 99 Sätze, 1492 Wdh. |
 | O-dvj-vr (Zenodo 25172972) | Plug-in-Gait-ähnlich, 100 Hz (ASCII) | nein | Kombikanal 1000 Hz | keine, Kontakt aus der Platte | **ja**, siehe §4 |
-| N-arkit-vicon | Vicon 250 Hz + ARKit 60 Hz | nein | nein | nein | nein, nur gesichtet: 10 Personen, 8 Übungen |
-| P-freemocap-validation | Qualisys + MediaPipe/RTMPose/ViTPose (Parquet) | nein | nein | nein | nein: vorhanden (96 Dateien, 1,6 GB), aus Zeitgründen offen |
+| N-arkit-vicon (Zenodo 6527283) | Vicon 250 Hz + ARKit 60 Hz (2 iPads) | nein | nein | nein, selbst abgeleitet (auto_einzelmodell) | **ja** (R13-B2), 10 Personen, 160 Proben (80 Aufnahmen × 2 Geräte), siehe [arkit-vicon.md](arkit-vicon.md) |
+| P-freemocap-validation (Zenodo 23041223) | Qualisys + MediaPipe/RTMPose/ViTPose, trianguliert (Parquet) | nein | nein | nein, Gangereignisse selbst abgeleitet | **ja** (R13-B2), 6 Personen, 24 Versuche, siehe [freemocap-qualisys.md](freemocap-qualisys.md) |
 | Q-sana-landmarks | nur MediaPipe-Ausgaben | nein | nein | nein | nein: **keine Referenz**, für Validierung ungeeignet |
 
 ## 3. Referenzqualität (Kniebeugen, M)
@@ -180,6 +182,27 @@ gilt das unkalibrierte Ergebnis.
 | Zeitliche Auswertung | Kontaktzeit MAE 9–14 ms; Flugzeit MAE 15 ms (unverrauscht); Grenzfall 100 Bilder/s |
 | Perspektiverkennung | nicht geprüft (nur Seitenansicht) |
 
+## 4a. Posenerkennung gegen Markersystem (R13-B2)
+
+Je Datensatz eine eigene Seite: [arkit-vicon.md](arkit-vicon.md) und
+[freemocap-qualisys.md](freemocap-qualisys.md). Beide Datensätze wurden
+nach Personen getrennt, das Verfahren eingefroren (Hash) und der Test einmal
+ausgewertet.
+
+| | N: ARKit gegen Vicon (Test 3 Personen) | P: FreeMoCap gegen Qualisys (Test 2 Personen) |
+|---|---|---|
+| Erkennung | Einzelgerät (iPad), 3D aus ARKit | mehrere Kameras, trianguliert (Untergrenze) |
+| Gelenkwinkel Raum, MAE | 8–37° je Übung, Kniebeuge Knie 31°, Hüfte 37° | 1–8° |
+| Bildpunkte, MAE in % der Rumpflänge | 33–44 % | 5–6 % |
+| Annahme R13-B (σ = 0,4 % Bildhöhe) | 3,5–5 %, also **8- bis 10-fach zu klein** | 3 %, also etwa die Hälfte |
+| KYDON-Zählung F1 (Hauptregel) | Vicon 0,56–0,93, ARKit 0–0,91 | Negativkontrolle: Stehen 0 Zählungen; Laufen bei 2,0 teils als Kniebeuge gezählt |
+| KYDON-ROM aus der Handy-Erkennung | Kniebeuge −50 bis −64° gegen KYDON aus Vicon | – |
+| Laufkette | – | Schrittfrequenz MAE 0,26/min für alle Systeme; Kontaktzeit bei 30 Bildern/s korrekt nicht gezeigt |
+
+**Folge für R13-B:** Die Ergebnisse „verrauscht“ aus §3 und §4 sowie aus
+`ermuedung-kniebeuge.md` sind keine Obergrenze für ein echtes Handy. Eine
+reale Handy-Erkennung kann um ein Vielfaches stärker abweichen.
+
 ## 5. Lizenz und Namensnennung
 
 | Datensatz | Urheber | DOI | Lizenz |
@@ -199,8 +222,11 @@ Die beiden Zeilen oben sind zur Übernahme ins Register von R13-D gedacht.
 
 ## 6. Offen
 
-- N-arkit-vicon (ARKit gegen Vicon), P-freemocap (Qualisys gegen MediaPipe):
-  nicht ausgewertet.
+- N und P sind ausgewertet (R13-B2, §4a). Offen bleibt ein Vergleich
+  Einzelhandy-Video (MediaPipe) gegen Marker; keiner der Datensätze liefert ihn.
+- Vorschläge aus R13-B2 (Ansichtsschwelle, `armsStraight`, Kadenzband,
+  Laufen gegen Kniebeuge): siehe `arkit-vicon.md` §10 und
+  `freemocap-qualisys.md` §9.
 - Q-sana: hat keine Referenz und ist für eine Validierung ungeeignet.
 - Vorschlag `KNEE_AND_HIP` für Goblet- und Frontkniebeugen: siehe
   `ermuedung-kniebeuge.md`, §3.
