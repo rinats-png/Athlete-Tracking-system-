@@ -45,7 +45,7 @@
 import { ANGLES, anglePoints, CAMERA_EXERCISE_BY_ID, CAMERA_EXERCISES, CAMERA_ONLY_PREFIX, isDegreeMeasure, POSE_INDEX, type AngleId, type BodyPoint, type CameraExercise, type CameraView, type FeatureId, type PointRef, type PositionCondition, type TechniqueCriterion } from '@/data/cameraExercises'
 import type { PlanMode } from '@/domain/planMode'
 import { DEFAULT_STREAM, startStream, stepStream, flushStream, smoothSeries, type StreamState } from '@/domain/smoothing'
-import { addSample, afterRequirements, AFTER_WINDOW_S, assessCycle, modelPoints, openCycle, resolveAfter, type FrameSample, type ModelAccumulator } from '@/domain/motionModels/evaluate'
+import { addSample, afterRequirements, AFTER_WINDOW_S, assessCycle, modelPoints, openCycle, resolveAfter, VIEW_CONFLICT_SHARE, type FrameSample, type ModelAccumulator } from '@/domain/motionModels/evaluate'
 import { frameSignals, pointsVisibility, type Signals } from '@/domain/motionModels/signals'
 import { motionModelFor } from '@/domain/motionModels/models'
 import type { CycleAssessment, DevelopmentStage, MotionModel, UnassessableReason } from '@/domain/motionModels/types'
@@ -407,6 +407,8 @@ export interface FrameContext {
   aspect: number
   /** Ungeglätteter Zählwinkel dieses Bildes (für das Rauschen, `counterQuality`). */
   raw?: number | null
+  /** Zählwinkel dieses Bildes räumlich gemessen (alle Punkte mit Tiefe; nur Verfahren räumlich/adaptiv, R12.19a). */
+  depth?: boolean
 }
 
 export interface RepState {
@@ -452,6 +454,9 @@ export interface RepState {
   awaiting?: { rep: Rep; until: number; best: Signals } | null
   /** Höhe des «rise»-Punkts in den letzten Bildern (Median gegen Ausreißer, R12.2b). */
   riseRecent?: number[]
+  /** Bilder des laufenden Zyklus mit Zählwinkel und davon räumlich gemessene (R12.19a, Schrägfreigabe). */
+  cycleN?: number
+  depthN?: number
 }
 
 export const startReps = (): RepState => ({ phase: 'top', top: null, topT: null, bottom: null, bottomT: null, reps: [], lastT: null, ranges: {}, margins: {}, before: {}, baseline: null, seenT: null, gapS: 0, skipped: [], lastSkipped: false, startSample: null, acc: null, airborne: false, afterFlight: false, pending: null, awaiting: null, riseRecent: [] })
@@ -553,6 +558,36 @@ const round2 = (v: number) => Math.round(v * 100) / 100
  * der Ausgangsstellung weg ist; gezählt wird beim Rückweg auf `returnFraction`
  * des Wegs. Ohne Regel gilt das Kniebeuge-Muster (beugen zuerst, 35°).
  */
+/**
+ * Schrägfreigabe nur mit Tiefe (R12.19a). Modelle ohne Schrägfreigabe
+ * (`MotionModel.oblique.assessable` falsch) sperrten schräg, weil der
+ * BILDwinkel von Knie, Hüfte und Ellbogen dort verzerrt ist und fremde
+ * Übungen mitzählte (Prüfstand R12.3, Begründungen in `models.ts`). Am
+ * Prüfstand R12.19a zählte die Freigabe ohne Tiefe schräg 362 statt 80
+ * fremde Wiederholungen (docs/r12/raeumlich.md §6). Deshalb zählt ein schräger
+ * Zyklus eines solchen Modells nur, wenn sein Zählwinkel überwiegend
+ * räumlich gemessen war (Anteil wie bei der Ansicht, `VIEW_CONFLICT_SHARE`);
+ * sonst bleibt er nicht bewertbar (`oblique`, Stufe «eingeschränkt
+ * beobachtbar») wie bis R12.19.
+ */
+function obliqueGuard(a: CycleAssessment | null, s: RepState): CycleAssessment | null {
+  if (!a || a.perspective !== 'eingeschraenkteZusatzwerte') return a
+  const n = s.cycleN ?? 0
+  if (n > 0 && (s.depthN ?? 0) / n >= VIEW_CONFLICT_SHARE) return a
+  return { ...a, verdict: 'unassessable', reason: 'oblique', perspective: 'eingeschraenktBeobachtbar' }
+}
+
+/** Zählwinkel auf dieser Seite räumlich messbar: alle Punkte mit Tiefe (nur Gelenk- und Neigungswinkel). */
+function angleHasDepth(id: AngleId, lm: Landmark[], side: 0 | 1): boolean {
+  const spec = ANGLES[id]
+  if (spec.kind !== 'joint' && spec.kind !== 'incline') return false
+  const names = spec.kind === 'joint' ? spec.points : [spec.from, spec.to]
+  return names.every((n) => {
+    const z = pointOf(lm, n, side)?.z
+    return z != null && Number.isFinite(z)
+  })
+}
+
 export function stepReps(state: RepState, t: number, angle: number | null, rule: CameraExercise = DEFAULT_RULE, ctx?: FrameContext): RepState {
   if (angle == null || !Number.isFinite(angle)) return { ...state, lastT: t }
   const sign = rule.direction === 'flex' ? 1 : -1
@@ -635,7 +670,7 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
       // ein Merkmal nach der Zählung, das bis zum nächsten Zyklus nicht erfüllt ist, entscheidet jetzt.
       let settled = s.awaiting ? settleAwaiting(s, model, null, t, true) : s
       if (settled.pending) settled = landingSkipped(settled)
-      const fresh: RepState = { ...settled, top, topT: s.topT ?? t, phase: 'down', bottom: x, bottomT: t, baseline, before, ranges: {}, margins: accumulate({}, repConds, ctx, baseline, riseY), gapS: gap, startSample, acc, afterFlight: s.airborne, airborne: false }
+      const fresh: RepState = { ...settled, top, topT: s.topT ?? t, phase: 'down', bottom: x, bottomT: t, baseline, before, ranges: {}, margins: accumulate({}, repConds, ctx, baseline, riseY), gapS: gap, startSample, acc, afterFlight: s.airborne, airborne: false, cycleN: 1, depthN: ctx?.depth ? 1 : 0 }
       return recordAngles(fresh)
     }
     return recordAngles({ ...s, top, topT: nearTop ? t : (s.topT ?? t), baseline, before, ranges: nearTop ? {} : s.ranges, startSample })
@@ -650,7 +685,7 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
   if (x > top && s.bottom != null && top - s.bottom < amp) {
     return recordAngles({ ...s, phase: 'top', top: x, topT: t, bottom: null, bottomT: null, ranges: {}, margins: {}, gapS: 0, acc: null, startSample: hasSignals ? sample : null })
   }
-  s = recordAngles({ ...s, margins: accumulate(s.margins, repConds, ctx, s.baseline, riseY) })
+  s = recordAngles({ ...s, margins: accumulate(s.margins, repConds, ctx, s.baseline, riseY), cycleN: (s.cycleN ?? 0) + 1, depthN: (s.depthN ?? 0) + (ctx?.depth ? 1 : 0) })
   if (s.bottom == null || x < s.bottom) {
     const acc = model && s.acc && sample ? addSample(s.acc, model, sample, x) : s.acc
     return { ...s, phase: 'down', bottom: x, bottomT: t, acc }
@@ -666,7 +701,7 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
     const con = rule.firstPhase === 'eccentric' ? upS : rule.firstPhase === 'concentric' ? phase1S : null
     // Konzentrisch: im Rückweg sind es returnFraction des Umfangs, im ersten Weg der ganze.
     const speed = rule.firstPhase === 'concentric' ? range / phase1S : (range * rule.returnFraction) / upS
-    const assessment = model && s.acc ? assessCycle(model, s.acc, rule.view) : null
+    const assessment = obliqueGuard(model && s.acc ? assessCycle(model, s.acc, rule.view) : null, s)
     // Schräg aufgenommen (R12.19a): Die Wiederholung zählt über die Pflichtmerkmale, die
     // Technikmerkmale («rep», «before») entfallen als nicht messbar (null). «after» bleibt: es
     // entscheidet bei Sprüngen über das Zählen selbst (Flugphase).
@@ -826,7 +861,7 @@ const keep = (xs: number[], v: number) => (xs.length >= QUALITY_KEEP ? [...xs.sl
  */
 export function stepCounter(state: CounterState, t: number, landmarks: Landmark[] | null, aspect = 1): CounterState {
   const { best, bind } = boundAngle(state.rule.count, landmarks, aspect, state.side ?? null, t, state.spatial ?? false)
-  const ctx: FrameContext = { landmarks, side: best?.side ?? 0, aspect, raw: best?.angle ?? null }
+  const ctx: FrameContext = { landmarks, side: best?.side ?? 0, aspect, raw: best?.angle ?? null, ...(state.spatial && best && landmarks ? { depth: angleHasDepth(state.rule.count, landmarks, best.side) } : {}) }
   const { state: stream, out } = stepStream(state.stream, t, best?.angle ?? null, ctx, DEFAULT_STREAM)
   let reps = state.reps
   let quality = state.quality

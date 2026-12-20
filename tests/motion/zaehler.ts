@@ -97,7 +97,9 @@ const vorrat = new WeakMap<Aufnahme, Map<string, PreparedFrame[]>>()
 export function vorverarbeitet(a: Aufnahme, verfahren: Verfahren = '2d', pipeline?: Partial<PipelineParams>): PreparedFrame[] {
   let m = vorrat.get(a)
   if (!m) vorrat.set(a, (m = new Map()))
-  const key = pipeline ? `${verfahren}|${JSON.stringify(pipeline)}` : verfahren
+  // 2D, räumlich und adaptiv sehen dieselbe Eingabe (geschätzte Tiefe) — ein Lauf liefert die Punkte aller drei.
+  const eingang = verfahren === 'obergrenze' ? 'obergrenze' : 'geschaetzt'
+  const key = pipeline ? `${eingang}|${JSON.stringify(pipeline)}` : eingang
   let out = m.get(key)
   if (!out) {
     let s = startPipeline(pipeline ?? {})

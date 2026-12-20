@@ -21,6 +21,7 @@
  */
 import { POSE_INDEX, type BodyPoint, type CameraExercise } from '@/data/cameraExercises'
 import { frameView, type FrameView } from '@/domain/motionModels/signals'
+import { motionModelFor } from '@/domain/motionModels/models'
 import type { PerspectiveStage } from '@/domain/motionModels/types'
 import { MIN_VISIBILITY, requiredPoints, SIDE_SWITCH_S, type Landmark } from '@/domain/repCounter'
 
@@ -29,11 +30,22 @@ export type { PerspectiveStage }
 /** Haltezeit einer neuen Ansicht (s) — dieselbe wie beim Seitenwechsel des Zählers. */
 export const VIEW_HOLD_S = SIDE_SWITCH_S
 
-/** Stufe einer gesehenen Ansicht für eine Regel (Regel ohne feste Ansicht: immer zuverlässig, sobald erkannt). */
-export function stageFor(rule: CameraExercise, view: FrameView): PerspectiveStage {
+/**
+ * Stufe einer gesehenen Ansicht für eine Regel, wie die Zyklusbewertung sie
+ * vergibt (Regel ohne feste Ansicht: immer zuverlässig, sobald erkannt).
+ * Schräg: zuverlässig, wenn das Bewegungsmodell schräg trägt
+ * (`oblique.assessable`); sonst gezählt mit entfallenen Zusatzwerten nur mit
+ * räumlichem Zählwinkel (`spatial`, Verfahren räumlich/adaptiv,
+ * `repCounter.obliqueGuard`) — in 2D und ohne Bewegungsmodell nicht.
+ */
+export function stageFor(rule: CameraExercise, view: FrameView, opt: { spatial?: boolean } = {}): PerspectiveStage {
   if (view === 'unclear') return 'nichtBewertbar'
   if (rule.view === 'any' || view === rule.view) return 'zuverlaessig'
-  if (view === 'oblique') return 'eingeschraenkteZusatzwerte'
+  if (view === 'oblique') {
+    const model = motionModelFor(rule.id)
+    if (model?.oblique.assessable) return 'zuverlaessig'
+    if (model && opt.spatial) return 'eingeschraenkteZusatzwerte'
+  }
   return 'eingeschraenktBeobachtbar'
 }
 
@@ -54,7 +66,7 @@ export const startPerspective = (): PerspectiveState => ({ held: null, cand: nul
  * Ein Bild: Ansicht bestimmen, Wechsel mit Haltezeit, Stufe der gehaltenen
  * Ansicht. «Unklar» unterbricht keinen Kandidaten und wechselt nichts.
  */
-export function stepPerspective(s: PerspectiveState, rule: CameraExercise, t: number, lm: Landmark[] | null, aspect: number): { state: PerspectiveState; view: FrameView; stage: PerspectiveStage } {
+export function stepPerspective(s: PerspectiveState, rule: CameraExercise, t: number, lm: Landmark[] | null, aspect: number, opt: { spatial?: boolean } = {}): { state: PerspectiveState; view: FrameView; stage: PerspectiveStage } {
   const view = frameView(lm, aspect)
   let { held, cand, candT, changes } = s
   if (view !== 'unclear') {
@@ -72,7 +84,7 @@ export function stepPerspective(s: PerspectiveState, rule: CameraExercise, t: nu
       changes++
     }
   }
-  const stage = held == null ? 'nichtBewertbar' : stageFor(rule, held)
+  const stage = held == null ? 'nichtBewertbar' : stageFor(rule, held, opt)
   return { state: { held, cand, candT, changes, frames: { ...s.frames, [stage]: s.frames[stage] + 1 } }, view, stage }
 }
 

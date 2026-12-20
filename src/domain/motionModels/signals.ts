@@ -177,7 +177,12 @@ export const VIEW_DEPTH_SIDE_MIN_DEG = 65
  * «schräg», 70° zu 99,7 % «seitlich» — die Schulterbreite allein nannte 45°
  * gebeugt zu 100 % «von vorn» (Kniebeuge, Kreuzheben schräg: Ansichtskonflikt
  * statt Zählung). Fehlen die Füße, gilt die Schulterbreite allein (wie bis
- * R12.19). Das ist eine Bildgeometrie am Generator mit Proportionen nach
+ * R12.19). Ein Fuß zählt nur, wenn Ferse und Fußspitze näher am Knöchel als
+ * an der Hüfte derselben Seite liegen (Plausibilität gegen Punkte, die die
+ * Erkennung irgendwo ablegt): am Prüfstand (Keime 700–703, alle Übungen,
+ * 0°/45°/90°) erfüllen das bei 45° und 90° 100 % der Bilder, von vorn
+ * 99,8 % (Ferse) bzw. 99,2 % (Spitze) — die übrigen fallen auf die
+ * Schulterbreite zurück, die von vorn ohnehin «von vorn» liest. Das ist eine Bildgeometrie am Generator mit Proportionen nach
  * Drillis & Contini — an realen Aufnahmen nicht geprüft (Stufe 3).
  */
 export const VIEW_SHOULDER_FRONT = 0.94
@@ -187,6 +192,7 @@ export const VIEW_SEGMENTS_FRONT_MAX_DEG = 38
 export const VIEW_SEGMENTS_SIDE_MIN_DEG = 62
 const HEEL: readonly [number, number] = [29, 30]
 const TOE: readonly [number, number] = [31, 32]
+const ANKLE: readonly [number, number] = [27, 28]
 
 /** Drehung aus der Frontalebene aus Schultern, Hüfte und Füßen (Grad, 0 = von vorn); null ohne Füße. */
 export function segmentTurnDeg(lm: readonly PosePoint[], aspect: number): number | null {
@@ -197,7 +203,14 @@ export function segmentTurnDeg(lm: readonly PosePoint[], aspect: number): number
   const hm = { x: (lh.x + rh.x) / 2, y: (lh.y + rh.y) / 2 }
   const T = dist(sm, hm)
   if (T <= 1e-6) return null
-  const feet = [0, 1].map((k) => (ok(lm[HEEL[k]]) && ok(lm[TOE[k]]) ? dist(lm[HEEL[k]], lm[TOE[k]]) / T : null)).filter((v): v is number => v != null)
+  const hips = [lh, rh]
+  const foot = (k: 0 | 1): number | null => {
+    const [an, he, to] = [lm[ANKLE[k]], lm[HEEL[k]], lm[TOE[k]]]
+    if (!ok(an) || !ok(he) || !ok(to)) return null
+    if (dist(he, an) >= dist(he, hips[k]) || dist(to, an) >= dist(to, hips[k])) return null
+    return dist(he, to) / T
+  }
+  const feet = [foot(0), foot(1)].filter((v): v is number => v != null)
   if (!feet.length) return null
   const across = (dist(ls, rs) / T / VIEW_SHOULDER_FRONT + dist(lh, rh) / T / VIEW_HIP_FRONT) / 2
   return (Math.atan2(Math.max(...feet) / VIEW_FOOT_SIDE, across) * 180) / Math.PI

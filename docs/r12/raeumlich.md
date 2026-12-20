@@ -120,17 +120,41 @@ dass die Füße auch gebeugt und liegend trennen — der Stand ist keine
 Bedingung mehr. Bildgeometrie am Generator, an realen Aufnahmen nicht
 geprüft.
 
+Ein Fuß zählt nur, wenn Ferse und Fußspitze näher am Knöchel als an der
+Hüfte derselben Seite liegen. Anlass: einfache Prüfgeneratoren (und eine
+Erkennung, die unsichere Punkte irgendwo ablegt) setzen Ferse und Spitze auf
+denselben Ort; ein Fuß der Länge 0 hieße «von vorn» und sperrte jede
+seitliche Übung. Messung (Keime 700–703, alle Übungen und Körperbauten):
+erfüllt bei 45° und 90° in 100 % der Bilder, von vorn 99,8 % (Ferse) bzw.
+99,2 % (Spitze); die übrigen fallen auf die Schulterbreite zurück, die von
+vorn ohnehin «von vorn» liest. Ein Abstandsmaß in Rumpflängen taugt dafür
+nicht: von vorn liegen gebeugt/liegend 1 % der Fersen über 5 Rumpflängen vom
+Knöchel (die Rumpflänge im Bild schrumpft).
+
 ### 5.2 Vier Stufen
 
 | Stufe | Wann | Folge |
 |---|---|---|
 | `zuverlaessig` | Ansicht wie verlangt (oder Regel ohne feste Ansicht) | Zählung und alle Merkmale |
-| `eingeschraenkteZusatzwerte` | schräg statt seitlich/von vorn | **gezählt**, wenn die Pflichtmerkmale des Bewegungsmodells erfüllt sind; Positionsmerkmale (Fenster Wiederholung und davor) und Biomechanik-Merkmale entfallen (null bzw. «nicht verfügbar», Grund `view`); in den Bewegungsdaten je Wiederholung `q.ps` |
-| `eingeschraenktBeobachtbar` | überwiegend die gegenteilige Ansicht | nicht bewertbar (Grund `view`), nicht gezählt |
+| `eingeschraenkteZusatzwerte` | schräg statt seitlich/von vorn, **und** der Zählwinkel kommt räumlich (Tiefe) | **gezählt**, wenn die Pflichtmerkmale des Bewegungsmodells erfüllt sind; Positionsmerkmale (Fenster Wiederholung und davor) und Biomechanik-Merkmale entfallen (null bzw. «nicht verfügbar», Grund `view`); in den Bewegungsdaten je Wiederholung `q.ps` |
+| `eingeschraenktBeobachtbar` | überwiegend die gegenteilige Ansicht; oder schräg ohne räumlichen Zählwinkel bei einem Modell ohne Schrägfreigabe | nicht bewertbar (Grund `view` bzw. `oblique`), nicht gezählt |
 | `nichtBewertbar` | verdeckt, unsichere Erkennung, zu wenige Bilder, Ansicht unklar | nicht bewertbar |
 
 Bis R12.19 sperrte «schräg» bei Modellen ohne Schrägfreigabe jede
 Wiederholung (15 Regeln zählten schräg 0, darunter die Kniebeuge).
+
+**Warum schräg nur mit Tiefe zählt** (`repCounter.obliqueGuard`): Ein erster
+Lauf gab schräg jede Wiederholung frei, deren Pflichtmerkmale erfüllt waren
+(2D, ohne Tiefe). Eigene Zählungen schräg stiegen von 93 auf 189, fremde
+Zählungen schräg aber von 80 auf 362 (7 → 38 Regel-Bewegungs-Zellen) —
+der projizierte 2D-Winkel schräg unterscheidet ähnliche Bewegungen nicht
+genug. Deshalb zählt ein schräger Zyklus eines Modells ohne Schrägfreigabe
+nur, wenn in mindestens 60 % seiner Bilder (`VIEW_CONFLICT_SHARE`, dieselbe
+Mehrheitsschwelle wie beim Ansichtskonflikt) der Zählwinkel räumlich
+gerechnet wurde. Im 2D-Standard bleibt die Sperre aus R12.3 damit bestehen;
+die Freigabe wirkt in `raeumlich`/`adaptiv`. Ob das genügt, zeigt §4. Die
+Freigabe einzelner Modelle für schräg (`oblique.assessable`) gehört zu den
+Regelinhalten (R12.19b).
 
 ### 5.3 Livebetrieb
 

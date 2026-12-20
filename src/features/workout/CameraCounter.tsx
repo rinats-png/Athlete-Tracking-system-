@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Check, Loader2, SwitchCamera, X } from 'lucide-react'
 import { cameraVelocityLoss, counterSummary, criteriaForSession, featureTally, missingPoints, startReps, type CounterState, type Landmark, type RepState } from '@/domain/repCounter'
 import { finishSession, mainCounter, methodCounts, startSession, stepSession, type MotionSession } from '@/domain/motionSession'
-import type { EvalMethod } from '@/domain/motionPipeline'
+import { isExperimentalMethod, type EvalMethod } from '@/domain/motionPipeline'
 import { dominantStage, setupFix, startPerspective, stepPerspective, type PerspectiveStage, type PerspectiveState, type SetupFix } from '@/domain/perspective'
 import type { FrameView } from '@/domain/motionModels/signals'
 import { comparableView, fromCounterSummary, poseModelId, toPastSets, type MotionSetSummaryV1 } from '@/domain/motionRecord'
@@ -363,7 +363,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
         session.current = stepped.state
         lm = stepped.landmarks
         counter.current = mainCounter(session.current)
-        const view = stepPerspective(persp.current, rule, now / 1000, lm, aspect)
+        const view = stepPerspective(persp.current, rule, now / 1000, lm, aspect, { spatial: session.current.method !== '2d' })
         persp.current = view.state
         const done = performance.now()
         gate.report(done - t0)
@@ -627,6 +627,10 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
             <span data-testid="camera-stats" className="truncate rounded-pill bg-[var(--k-cover)] px-3 py-1.5 text-[12.5px] text-ink-secondary tabular-nums">
               {t('workout.camera.stats', { fps: stats.inferenceFps != null ? formatNumber(stats.inferenceFps, locale, 0) : '–', ms: stats.procMsMedian != null ? formatNumber(stats.procMsMedian, locale, 0) : '–' })}
             </span>
+          )}
+          {/* Prüfmodus mit experimentellem Hauptverfahren (räumlich/adaptiv): sichtbar gekennzeichnet. */}
+          {telemetry && method && isExperimentalMethod(method) && (
+            <span data-testid="camera-method" className="truncate rounded-pill bg-[var(--k-cover)] px-3 py-1.5 text-[12.5px] text-[var(--warning)]">{t(`deviceCheck.method.${method}`)}</span>
           )}
           <span className="rounded-pill bg-[var(--k-cover)] px-3 py-1.5 text-[12.5px] text-ink-secondary">{t('workout.camera.onDevice')}</span>
           {stage === 'setup' && cameras > 1 && (
