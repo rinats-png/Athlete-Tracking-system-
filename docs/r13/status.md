@@ -7,7 +7,7 @@ Stand: 20.12.2026. Auftrag `auftrag.md`, Nachtrag `nachtrag-werkzeuge.md`. Stufe
 | R13-D | Datenbeschaffung, Lizenzen, Download-Werkzeuge, Register | läuft (Basis 4d9883f) |
 | R13-P | Ausgangsbasis, Pipeline-Gerüst, Benchmark-Laufzeit mit echtem KYDON-Code, MyDeadlift | läuft (Basis 4d9883f, Port 4330) |
 | R13-R | Erweiterte Recherche, Such-Abstraktion über offizielle APIs, Open-Source-Prüfung | fertig, zusammengeführt: 10 Schnittstellen, 62 Abfragen in 8 Sprachen, ≈ 1 400 Kandidaten, 45 am Original geprüft, 30 bewertet (`recherche.md`, `werkzeuge.md`) |
-| R13-W | aria2, Python-Werkzeuge, FiftyOne-Prüfung, DVC, `motion:all`, WSL2-Startskripte | läuft (Basis 0f73b1a) |
+| R13-W | aria2, Python-Werkzeuge, FiftyOne-Prüfung, DVC, `motion:all`, WSL2-Startskripte | **fertig** — FiftyOne als Explorer für Einzelaufnahmen (≈0,9 GB RAM), eigenes Dashboard `npm run motion:dashboard`, DVC-Stufen (bis zu den Befehlen von R13-P/D als Platzhalter), `motion:all`, `scripts/r13/setup-wsl2.sh` + `run-all.sh` (WSL2-Lauf selbst ungeprüft). Firecrawl weggelassen (Konto nötig), Ersatz Crawl4AI. Doku: `werkzeuge-installiert.md`, `fiftyone.md`, `lokaler-gesamtlauf.md` |
 | R13-V | Videowerkzeuge, adaptive Extraktion, Annotationsformat mit Herkunft, blinde Bildpakete, Fehleranalyse, Prüfliste | läuft (Basis d2af241) |
 | R13-X1 | Alternative Posen (rtmlib, lokal) und optischer Fluss als Vergleichswege | läuft (Basis d2af241) |
 | R13-X2 | Neuronaler Zähler, DTW, Vergleich A–E, Konfidenz, MyDeadlift-Gesamtbericht | läuft (Basis d2af241) |
