@@ -243,6 +243,11 @@ export const EXERCISE_CUTOUT_KEYS: ReadonlySet<string> = new Set<string>([
   'EX_OLY_077_MUSCLE_SNATCH',
   'rowing_erg',
   'EX_COND_128_ISOMETRISCHER_MID_THIGH_PULL',
+  // R10 letzter Nachschuss (KI-Sichtprüfung, keine Expertenfreigabe)
+  'EX_PLYO_059_BOUNDING',
+  'EX_PLYO_065_DROP_LANDING_LANDUNGSTRAININ',
+  'EX_PLYO_067_ZWEIBEINIGER_SPRUNG_AUF_TIEF',
+  'EX_OLY_072_CLEAN_PULL_SNATCH_PULL',
 ])
 
 export const CUTOUT_WIDTHS = [80, 128, 184, 276] as const
