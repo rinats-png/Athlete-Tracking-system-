@@ -1,0 +1,169 @@
+{
+ "art": "kennzahlen",
+ "schema": "kydon.r13-20d.kennzahlen.v1",
+ "stand": "2026-12-20",
+ "hinweis": "R13.20-D: Kennzahlen aus Paketberichten, die nur als Text vorliegen, wörtlich übernommen (Quelle je Block). Nichts neu gemessen, nichts geschätzt. Ist k angegeben, rechnet das Dashboard Anteil und Wilson-Intervall; sonst steht der Wert wie im Bericht, KI «nicht angegeben». Maschinenlesbare Berichte (V, K, C, B, H) liest das Dashboard direkt und stehen hier nicht.",
+ "bloecke": [
+  {
+   "gemeinsam": { "paket": "X2", "datensatz": "B MyDeadlift", "uebung": "Kreuzheben", "regel": "deadlift", "herkunft": "real", "evidenz": "video", "abstimmung": "entwicklung", "abstimmungText": "Entwicklung, 5 Falten nach Person", "fehlerkategorie": "zaehlung", "kennzahl": "genau1", "n": 131, "nEinheit": "Videos", "quelle": "mydeadlift-vergleich.md §2.1" },
+   "zeilen": [
+    { "verfahren": "X2 A Regelzähler (vor R12.19)", "modell": "mediapipe", "k": 103 },
+    { "verfahren": "X2 A:R12.19 Regelzähler", "modell": "mediapipe", "k": 103 },
+    { "verfahren": "X2 C:real (TCN)", "modell": "mediapipe+tcn", "k": 129 },
+    { "verfahren": "X2 C:real+syn (TCN)", "modell": "mediapipe+tcn", "k": 130 },
+    { "verfahren": "X2 C:syn (TCN, nur synthetisch trainiert)", "modell": "mediapipe+tcn", "k": 36 },
+    { "verfahren": "X2 D:bibliothek (DTW)", "modell": "mediapipe", "k": 124 },
+    { "verfahren": "X2 D:individuell (DTW)", "modell": "mediapipe", "k": 116, "n": 116, "hinweis": "ohne die drei Vorlagen-Clips der Testperson; eingeschränkt vergleichbar" },
+    { "verfahren": "X2 E Kombination A + C + D", "modell": "mediapipe+tcn", "k": 127 },
+    { "verfahren": "Grundlinie konstant 1", "grundlinie": "konstant 1", "k": 131, "hinweis": "per Konstruktion perfekt: jedes Video enthält genau eine Wiederholung" },
+    { "verfahren": "Grundlinie Median", "grundlinie": "Median", "k": 131 }
+   ]
+  },
+  {
+   "gemeinsam": { "paket": "X1", "datensatz": "B MyDeadlift", "uebung": "Kreuzheben", "herkunft": "real", "evidenz": "video", "abstimmung": "entwicklung", "abstimmungText": "Entwicklung, Schwellen a priori", "fehlerkategorie": "zaehlung", "kennzahl": "genau1", "n": 131, "nEinheit": "Videos", "modell": "fluss", "quelle": "vergleichsverfahren.md §7" },
+   "zeilen": [
+    { "verfahren": "X1 optischer Fluss, Median der drei Signale", "k": 131, "hinweis": "gleicht der Grundlinie konstant 1; zählt Bewegung, nicht Übung" },
+    { "verfahren": "X1 Lucas-Kanade vertikal", "k": 130 }
+   ]
+  },
+  {
+   "gemeinsam": { "paket": "X2", "datensatz": "B MyDeadlift", "uebung": "Kreuzheben, zusammengesetzte Folgen 0–6 Wdh.", "regel": "deadlift", "herkunft": "real_veraendert", "evidenz": "video-punkte", "abstimmung": "entwicklung", "abstimmungText": "Entwicklung, 5 Falten nach Person", "fehlerkategorie": "zaehlung", "kennzahl": "exakt", "n": 140, "nEinheit": "Folgen", "quelle": "mydeadlift-vergleich.md §2.2" },
+   "zeilen": [
+    { "verfahren": "X2 A Regelzähler (vor R12.19)", "modell": "mediapipe", "wert": 0.56 },
+    { "verfahren": "X2 A:R12.19 Regelzähler", "modell": "mediapipe", "wert": 0.57 },
+    { "verfahren": "X2 C:real (TCN)", "modell": "mediapipe+tcn", "wert": 0.92 },
+    { "verfahren": "X2 C:real+syn (TCN)", "modell": "mediapipe+tcn", "wert": 0.67 },
+    { "verfahren": "X2 C:syn (TCN, nur synthetisch trainiert)", "modell": "mediapipe+tcn", "wert": 0.23 },
+    { "verfahren": "X2 D:bibliothek (DTW)", "modell": "mediapipe", "wert": 0.51 },
+    { "verfahren": "X2 D:individuell (DTW)", "modell": "mediapipe", "wert": 0.62, "n": 90 },
+    { "verfahren": "X2 E Kombination A + C + D", "modell": "mediapipe+tcn", "wert": 0.66 },
+    { "verfahren": "Grundlinie konstant 1", "grundlinie": "konstant 1", "wert": 0.18 },
+    { "verfahren": "Grundlinie Median", "grundlinie": "Median", "wert": 0.14 },
+    { "verfahren": "Grundlinie Zufall (Trainingsverteilung)", "grundlinie": "Zufall", "wert": 0.17 }
+   ]
+  },
+  {
+   "gemeinsam": { "paket": "X2", "datensatz": "S Generator", "uebung": "Kreuzheben, synthetische Folgen", "regel": "deadlift", "herkunft": "synthetisch", "evidenz": "generator", "abstimmung": "entwicklung", "abstimmungText": "Entwicklung, 5 Falten nach Körperbau", "fehlerkategorie": "zaehlung", "kennzahl": "exakt", "n": 140, "nEinheit": "Folgen", "quelle": "mydeadlift-vergleich.md §2.3" },
+   "zeilen": [
+    { "verfahren": "X2 A Regelzähler (vor R12.19)", "modell": "generator", "wert": 0.78 },
+    { "verfahren": "X2 A:R12.19 Regelzähler", "modell": "generator", "wert": 0.78 },
+    { "verfahren": "X2 C:real (TCN)", "modell": "generator+tcn", "wert": 0.44 },
+    { "verfahren": "X2 C:real+syn (TCN)", "modell": "generator+tcn", "wert": 0.83 },
+    { "verfahren": "X2 C:syn (TCN, nur synthetisch trainiert)", "modell": "generator+tcn", "wert": 0.94 },
+    { "verfahren": "X2 D:bibliothek (DTW)", "modell": "generator", "wert": 0.51 },
+    { "verfahren": "X2 D:individuell (DTW)", "modell": "generator", "wert": 0.56 },
+    { "verfahren": "X2 E Kombination A + C + D", "modell": "generator+tcn", "wert": 0.78 },
+    { "verfahren": "Grundlinie konstant 1", "grundlinie": "konstant 1", "wert": 0.04 },
+    { "verfahren": "Grundlinie Median", "grundlinie": "Median", "wert": 0.61 },
+    { "verfahren": "Grundlinie Zufall (Trainingsverteilung)", "grundlinie": "Zufall", "wert": 0.44 }
+   ]
+  },
+  {
+   "gemeinsam": { "paket": "X2", "datensatz": "C + M Kniebeugen", "uebung": "Kniebeugen unter Regel deadlift (Referenz 0)", "regel": "deadlift", "herkunft": "real", "evidenz": "punkte3d", "abstimmung": "entwicklung", "abstimmungText": "Entwicklung, 5 Falten nach Person", "fehlerkategorie": "zaehlung", "kennzahl": "fehlzaehlrate", "n": 230, "nEinheit": "Folgen", "quelle": "mydeadlift-vergleich.md §2.4" },
+   "zeilen": [
+    { "verfahren": "X2 A Regelzähler (vor R12.19)", "modell": "fremde-punkte", "k": 0 },
+    { "verfahren": "X2 A:R12.19 Regelzähler", "modell": "fremde-punkte", "k": 0 },
+    { "verfahren": "X2 C:real (TCN)", "modell": "fremde-punkte+tcn", "k": 0 },
+    { "verfahren": "X2 C:real+syn (TCN)", "modell": "fremde-punkte+tcn", "k": 2 },
+    { "verfahren": "X2 C:syn (TCN, nur synthetisch trainiert)", "modell": "fremde-punkte+tcn", "k": 7 },
+    { "verfahren": "X2 D:bibliothek (DTW)", "modell": "fremde-punkte", "k": 3 },
+    { "verfahren": "X2 D:individuell (DTW)", "modell": "fremde-punkte", "k": 20 },
+    { "verfahren": "X2 E Kombination A + C + D", "modell": "fremde-punkte+tcn", "k": 0 },
+    { "verfahren": "Grundlinie konstant 1", "grundlinie": "konstant 1", "k": 230 }
+   ]
+  },
+  {
+   "gemeinsam": { "paket": "X2", "datensatz": "B MyDeadlift", "uebung": "Kreuzheben", "regel": "deadlift", "herkunft": "real", "evidenz": "video", "abstimmung": "entwicklung", "kennzahl": "fehleranteil", "n": 131, "nEinheit": "Videos", "verfahren": "X2 A Regelzähler (vor R12.19)", "modell": "mediapipe", "quelle": "mydeadlift-vergleich.md §4" },
+   "zeilen": [
+    { "fehlerkategorie": "pose", "k": 9, "hinweis": "Punkte verdeckt (occluded), 8 davon bei S03" },
+    { "fehlerkategorie": "regel", "k": 17, "hinweis": "16 × hipDominant, 1 × handsBelowKnee" },
+    { "fehlerkategorie": "zaehlung", "k": 2, "hinweis": "1 Video ohne Zyklus, 1 Video doppelt gezählt" }
+   ]
+  },
+  {
+   "gemeinsam": { "paket": "X2", "datensatz": "S Generator", "uebung": "Kreuzheben frontal, schräg, schräg hinten", "regel": "deadlift", "herkunft": "synthetisch", "evidenz": "generator", "abstimmung": "entwicklung", "fehlerkategorie": "perspektive", "kennzahl": "abgelehnt", "n": 15, "nEinheit": "Folgen", "verfahren": "X2 A Regelzähler (vor R12.19)", "modell": "generator", "quelle": "mydeadlift-vergleich.md §4" },
+   "zeilen": [
+    { "k": 15, "hinweis": "ohne Seitansicht immer abgelehnt (gewollt)" }
+   ]
+  },
+  {
+   "gemeinsam": { "paket": "X1", "datensatz": "B MyDeadlift", "uebung": "Kreuzheben", "herkunft": "real", "evidenz": "video", "abstimmung": "entwicklung", "fehlerkategorie": "winkel", "kennzahl": "winkel_mae", "einheit": "°", "n": 10401, "nEinheit": "Bilder", "verfahren": "X1 RTMPose-m gegen MediaPipe (gleiche Seite)", "modell": "rtmpose+mediapipe", "quelle": "vergleichsverfahren.md §7.3", "hinweis": "Abweichung zwischen zwei Modellen, keine biomechanische Referenz" },
+   "zeilen": [
+    { "gelenk": "Hüfte", "wert": 8.8 },
+    { "gelenk": "Knie", "wert": 13.5 },
+    { "gelenk": "Rumpf", "wert": 4.2 }
+   ]
+  },
+  {
+   "gemeinsam": { "paket": "X1", "datensatz": "B MyDeadlift", "uebung": "Kreuzheben", "herkunft": "real", "evidenz": "video", "abstimmung": "entwicklung", "kennzahl": "ms_bild", "einheit": "ms", "quelle": "vergleichsverfahren.md §8", "hinweis": "geteilter Container (4 Kerne, Last 30–60), Obergrenze, nicht auf Geräte übertragbar" },
+   "zeilen": [
+    { "verfahren": "X1 RTMPose-m + YOLOX-tiny (ONNX Runtime, Detektor alle 10 Bilder)", "modell": "rtmpose", "wert": 286 },
+    { "verfahren": "X1 MediaPipe lite (Browser, gleiche Fremdlast)", "modell": "mediapipe", "wert": 161 },
+    { "verfahren": "X1 optischer Fluss (180 px, Farnebäck + LK)", "modell": "fluss", "wert": 27 }
+   ]
+  },
+  {
+   "gemeinsam": { "paket": "B2", "datensatz": "N ARKit/Vicon", "herkunft": "real", "evidenz": "geraet-sdk", "abstimmung": "test-einmalig", "fehlerkategorie": "winkel", "kennzahl": "winkel_mae", "einheit": "°", "n": 3, "nEinheit": "Personen", "verfahren": "ARKit gegen Vicon", "modell": "arkit", "quelle": "arkit-vicon.md §6.1" },
+   "zeilen": [
+    { "uebung": "Kniebeuge", "perspektive": "frontal", "gelenk": "Knie", "wert": 31 },
+    { "uebung": "Kniebeuge", "perspektive": "frontal", "gelenk": "Hüfte", "wert": 37 },
+    { "uebung": "Kniebeuge", "perspektive": "30°", "gelenk": "Knie", "wert": 26 },
+    { "uebung": "Kniebeuge", "perspektive": "30°", "gelenk": "Hüfte", "wert": 30 },
+    { "uebung": "Ausfallschritt", "perspektive": "frontal", "gelenk": "Knie", "wert": 15 },
+    { "uebung": "Ausfallschritt", "perspektive": "frontal", "gelenk": "Hüfte", "wert": 18 },
+    { "uebung": "Einbeiniges Kreuzheben", "perspektive": "frontal", "gelenk": "Knie", "wert": 10 },
+    { "uebung": "Einbeiniges Kreuzheben", "perspektive": "frontal", "gelenk": "Hüfte", "wert": 13 }
+   ]
+  },
+  {
+   "gemeinsam": { "paket": "B2", "datensatz": "N ARKit/Vicon", "herkunft": "real", "abstimmung": "test-einmalig", "fehlerkategorie": "zaehlung", "kennzahl": "f1", "n": 3, "nEinheit": "Personen", "quelle": "arkit-vicon.md §7" },
+   "zeilen": [
+    { "verfahren": "KYDON-Zähler auf Vicon-Punkten", "evidenz": "marker", "modell": "vicon", "uebung": "Kniebeuge", "regel": "back_squat", "perspektive": "frontal", "wert": 0.93 },
+    { "verfahren": "KYDON-Zähler auf ARKit-Punkten", "evidenz": "geraet-sdk", "modell": "arkit", "uebung": "Kniebeuge", "regel": "back_squat", "perspektive": "frontal", "wert": 0.82 },
+    { "verfahren": "KYDON-Zähler auf Vicon-Punkten", "evidenz": "marker", "modell": "vicon", "uebung": "Kniebeuge", "regel": "back_squat", "perspektive": "30°", "wert": 0.93 },
+    { "verfahren": "KYDON-Zähler auf ARKit-Punkten", "evidenz": "geraet-sdk", "modell": "arkit", "uebung": "Kniebeuge", "regel": "back_squat", "perspektive": "30°", "wert": 0.87 },
+    { "verfahren": "KYDON-Zähler auf Vicon-Punkten", "evidenz": "marker", "modell": "vicon", "uebung": "Ausfallschritt", "regel": "lunge", "perspektive": "frontal", "wert": 0.91 },
+    { "verfahren": "KYDON-Zähler auf ARKit-Punkten", "evidenz": "geraet-sdk", "modell": "arkit", "uebung": "Ausfallschritt", "regel": "lunge", "perspektive": "frontal", "wert": 0.67 },
+    { "verfahren": "KYDON-Zähler auf Vicon-Punkten", "evidenz": "marker", "modell": "vicon", "uebung": "Ausfallschritt", "regel": "lunge", "perspektive": "30°", "wert": 0.91 },
+    { "verfahren": "KYDON-Zähler auf ARKit-Punkten", "evidenz": "geraet-sdk", "modell": "arkit", "uebung": "Ausfallschritt", "regel": "lunge", "perspektive": "30°", "wert": 0, "hinweis": "feetStayDown × 29" },
+    { "verfahren": "KYDON-Zähler auf Vicon-Punkten", "evidenz": "marker", "modell": "vicon", "uebung": "Einbeiniges Kreuzheben", "regel": "hip_hinge", "perspektive": "frontal", "wert": 0.87 },
+    { "verfahren": "KYDON-Zähler auf ARKit-Punkten", "evidenz": "geraet-sdk", "modell": "arkit", "uebung": "Einbeiniges Kreuzheben", "regel": "hip_hinge", "perspektive": "frontal", "wert": 0.87 }
+   ]
+  },
+  {
+   "gemeinsam": { "paket": "B2", "datensatz": "N ARKit/Vicon", "uebung": "Kniebeuge", "perspektive": "seitlich", "herkunft": "real", "abstimmung": "test-einmalig", "fehlerkategorie": "zeit", "kennzahl": "zeit_mae", "einheit": "ms", "n": 3, "nEinheit": "Personen", "gelenk": "Umkehrpunkt", "quelle": "arkit-vicon.md §7" },
+   "zeilen": [
+    { "verfahren": "KYDON-Zähler auf Vicon-Punkten", "evidenz": "marker", "modell": "vicon", "wert": 14 },
+    { "verfahren": "KYDON-Zähler auf ARKit-Punkten (frontales Gerät)", "evidenz": "geraet-sdk", "modell": "arkit", "wert": 260 },
+    { "verfahren": "KYDON-Zähler auf ARKit-Punkten (30°-Gerät)", "evidenz": "geraet-sdk", "modell": "arkit", "wert": 25 }
+   ]
+  },
+  {
+   "gemeinsam": { "paket": "B2", "datensatz": "P FreeMoCap/Qualisys", "uebung": "Laufband", "herkunft": "real", "evidenz": "mehrkamera", "abstimmung": "test-einmalig", "fehlerkategorie": "winkel", "kennzahl": "winkel_mae", "einheit": "°", "n": 2, "nEinheit": "Personen", "quelle": "freemocap-qualisys.md §4.1", "hinweis": "mehrere Kameras, trianguliert: Untergrenze für ein Einzelhandy" },
+   "zeilen": [
+    { "verfahren": "MediaPipe (FreeMoCap)", "modell": "mediapipe", "gelenk": "Knie", "wert": 4.3 },
+    { "verfahren": "RTMPose (FreeMoCap)", "modell": "rtmpose", "gelenk": "Knie", "wert": 3.8 },
+    { "verfahren": "ViTPose (FreeMoCap)", "modell": "vitpose", "gelenk": "Knie", "wert": 3.8 },
+    { "verfahren": "MediaPipe (FreeMoCap)", "modell": "mediapipe", "gelenk": "Hüfte", "wert": 3.3 },
+    { "verfahren": "RTMPose (FreeMoCap)", "modell": "rtmpose", "gelenk": "Hüfte", "wert": 3.6 },
+    { "verfahren": "ViTPose (FreeMoCap)", "modell": "vitpose", "gelenk": "Hüfte", "wert": 3.8 }
+   ]
+  },
+  {
+   "gemeinsam": { "paket": "B2", "datensatz": "P FreeMoCap/Qualisys", "uebung": "Laufen (Schrittfrequenz)", "herkunft": "real", "evidenz": "mehrkamera", "abstimmung": "test-einmalig", "fehlerkategorie": "zeit", "kennzahl": "kadenz_mae", "einheit": "Schritte/min", "n": 19, "nEinheit": "Gangfenster", "quelle": "freemocap-qualisys.md §5" },
+   "zeilen": [
+    { "verfahren": "KYDON-Laufkette auf Qualisys-Punkten", "modell": "qualisys", "evidenz": "marker", "wert": 0.26 },
+    { "verfahren": "KYDON-Laufkette auf MediaPipe (FreeMoCap)", "modell": "mediapipe", "wert": 0.26 },
+    { "verfahren": "KYDON-Laufkette auf RTMPose (FreeMoCap)", "modell": "rtmpose", "wert": 0.27 },
+    { "verfahren": "KYDON-Laufkette auf ViTPose (FreeMoCap)", "modell": "vitpose", "wert": 0.27 },
+    { "verfahren": "Grundlinie konstante Schrittfrequenz", "grundlinie": "konstant", "wert": 27.6, "hinweis": "optimistisch, aus derselben Gruppe" },
+    { "verfahren": "Grundlinie Median je Geschwindigkeit", "grundlinie": "Median", "wert": 5.9, "hinweis": "optimistisch, aus derselben Gruppe" }
+   ]
+  }
+ ],
+ "altNeu": [
+  { "paket": "X2", "datensatz": "B MyDeadlift", "herkunft": "real", "evidenz": "video", "kennzahl": "genau1", "alt": 0.786, "neu": 0.786, "n": 131, "alt_stand": "A (vor R12.19)", "neu_stand": "A:R12.19 (nach R12.19b/c/h)", "quelle": "mydeadlift-vergleich.md §2.1" },
+  { "paket": "X2", "datensatz": "B MyDeadlift", "herkunft": "real_veraendert", "evidenz": "video-punkte", "kennzahl": "exakt", "alt": 0.56, "neu": 0.57, "n": 140, "alt_stand": "A (vor R12.19)", "neu_stand": "A:R12.19 (nach R12.19b/c/h)", "quelle": "mydeadlift-vergleich.md §2.2" },
+  { "paket": "X2", "datensatz": "S Generator", "herkunft": "synthetisch", "evidenz": "generator", "kennzahl": "exakt", "alt": 0.78, "neu": 0.78, "n": 140, "alt_stand": "A (vor R12.19)", "neu_stand": "A:R12.19 (nach R12.19b/c/h)", "quelle": "mydeadlift-vergleich.md §2.3" }
+ ]
+}

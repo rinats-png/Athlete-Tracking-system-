@@ -36,7 +36,7 @@ test.describe('R13: internes Dashboard nicht im Produktionsbau', () => {
   })
 
   test('Dashboard trägt die Marke, damit die Prüfung greift', () => {
-    for (const f of ['index.html', 'app.js', 'serve.mjs'])
+    for (const f of ['index.html', 'app.js', 'serve.mjs', 'vergleich.js'])
       expect(readFileSync(join('tools/motion-validation/dashboard', f), 'utf8')).toContain(MARKE)
   })
 

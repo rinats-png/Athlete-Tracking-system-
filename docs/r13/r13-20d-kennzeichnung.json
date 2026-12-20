@@ -1,0 +1,232 @@
+{
+ "art": "kennzeichnung",
+ "schema": "kydon.r13-20d.kennzeichnung.v1",
+ "stand": "2026-12-20",
+ "hinweis": "R13.20-D: Kennzeichnung für den Vergleich aller Verfahren im internen Dashboard. Keine Messwerte. Paketstand, Rechtslage der Modelle (R13.21-R), Entwicklungsziele (Auftrag R13.20 Punkt 9) und erwartete Ausgaben, die bis zum Eintreffen als «ausstehend» erscheinen. Pflege: Koordinator; ändert sich ein Paketstand (z. B. H fertig), hier nachführen.",
+ "pakete": {
+  "V": {
+   "name": "R13.20-V Mehrfach-Prüfsatz",
+   "stand": "fertig",
+   "doku": "docs/r13/r13-20-mehrfach.md"
+  },
+  "K": {
+   "name": "R13.20-K Seite, Grenzwerte, Fehlzählschutz, LOSO",
+   "stand": "fertig",
+   "doku": "docs/r13/r13-20-erkennung.md"
+  },
+  "H": {
+   "name": "R13.20-H Modellvergleich, Hybride A–F, Geräte",
+   "stand": "laeuft",
+   "doku": "docs/r13/r13-20-modelle.md"
+  },
+  "C": {
+   "name": "R13.21-C Konfidenz-Ablation RTMPose",
+   "stand": "fertig",
+   "doku": "docs/r13/r13-21-konfidenz.md"
+  },
+  "R": {
+   "name": "R13.21-R Modellrechte",
+   "stand": "fertig",
+   "doku": "docs/r13/r13-21-modellrechte.md"
+  },
+  "X1": {
+   "name": "R13-X1 RTMPose und optischer Fluss",
+   "stand": "fertig",
+   "doku": "docs/r13/vergleichsverfahren.md"
+  },
+  "X2": {
+   "name": "R13-X2 Verfahren A–E auf MyDeadlift",
+   "stand": "fertig",
+   "doku": "docs/r13/mydeadlift-vergleich.md"
+  },
+  "B": {
+   "name": "R13-B Referenzvergleich Ermüdung, Drop Jump",
+   "stand": "fertig",
+   "doku": "docs/r13/referenzqualitaet.md"
+  },
+  "B2": {
+   "name": "R13-B2 ARKit/Vicon, FreeMoCap/Qualisys",
+   "stand": "fertig",
+   "doku": "docs/r13/arkit-vicon.md, docs/r13/freemocap-qualisys.md"
+  }
+ },
+ "unabhaengig": "Unabhängige Prüfung (gesperrte Testgruppen, Endauswertung R13-Q): derzeit keine Zahl. Entwicklung und Kalibrierung sind für alle R13.20-Verfahren Abstimmungsdaten (r13-20-mehrfach.md §5). Testgruppen aus R13-B/B2 wurden je einmal nach Einfrieren ausgewertet; sie prüfen deren eigene Kette, nicht die später verglichenen Varianten.",
+ "modellrechte": [
+  {
+   "muster": "vitpose",
+   "modell": "ViTPose / ViTPose+",
+   "stufe": "nein",
+   "text": "kommerziell nein: Trainingsdaten COCO-WholeBody und MPII nicht kommerziell",
+   "quelle": "r13-21-modellrechte.md §1, §5"
+  },
+  {
+   "muster": "rtmpose|^rt-|^rt\\b",
+   "modell": "RTMPose",
+   "stufe": "k2",
+   "text": "K2-Vorbehalt: keine Gewichtslizenz, Body7 mit MPII; nur intern im Prüfstand",
+   "quelle": "r13-21-modellrechte.md §1, §4"
+  },
+  {
+   "muster": "litehrnet|lite-hrnet",
+   "modell": "LiteHRNet-18 (COCO)",
+   "stufe": "k2",
+   "text": "K2-Vorbehalt wie RTMPose: Gewichte ohne Lizenz, Training nur COCO; nur intern",
+   "quelle": "r13-21-modellrechte.md §1, §5"
+  },
+  {
+   "muster": "movenet",
+   "modell": "MoveNet Lightning/Thunder",
+   "stufe": "ja",
+   "text": "kommerziell ja: Gewichte ausdrücklich Apache-2.0 (Modellkarte)",
+   "quelle": "r13-21-modellrechte.md §1"
+  },
+  {
+   "muster": "mediapipe|blazepose|^mp\\b|^mp-",
+   "modell": "MediaPipe Pose (BlazePose GHUM)",
+   "stufe": "ja",
+   "text": "kommerziell ja: Gewichte ausdrücklich Apache-2.0 (Modellkarte)",
+   "quelle": "r13-21-modellrechte.md §1"
+  },
+  {
+   "muster": "arkit",
+   "modell": "Apple ARKit (Geräte-SDK)",
+   "stufe": "ungeprueft",
+   "text": "in R13.21-R nicht bewertet (nur Referenzvergleich R13-B2)",
+   "quelle": "arkit-vicon.md"
+  },
+  {
+   "muster": "tcn",
+   "modell": "eigenes TCN (R13-X2)",
+   "stufe": "ungeprueft",
+   "text": "eigenes Netz, Eingabe MediaPipe-Punkte; Rechte der Trainingsfolgen in R13.21-R nicht bewertet; nicht fürs Produkt vorgesehen",
+   "quelle": "mydeadlift-vergleich.md §5"
+  },
+  {
+   "muster": "fluss",
+   "modell": "optischer Fluss",
+   "stufe": "kein-modell",
+   "text": "kein Posenmodell (OpenCV, Apache-2.0)",
+   "quelle": "vergleichsverfahren.md §1.1, §5"
+  },
+  {
+   "muster": "fremde-punkte",
+   "modell": "fremde 3D-Punkte bzw. Marker",
+   "stufe": "kein-modell",
+   "text": "keine eigene Posenerkennung: fremde 3D-Punkte (Datensatz C) bzw. Marker (M), projiziert",
+   "quelle": "mydeadlift-vergleich.md §1"
+  },
+  {
+   "muster": "marker|generator|qualisys|vicon",
+   "modell": "Marker bzw. Generator",
+   "stufe": "kein-modell",
+   "text": "kein Posenmodell: Punkte aus Markern oder dem Generator, Posenerkennung nicht gemessen",
+   "quelle": "r13-20-mehrfach.md §1"
+  }
+ ],
+ "ziele": [
+  {
+   "id": "einzel",
+   "text": "≥ 97 % richtig gezählte Einzelwiederholungen",
+   "kennzahlen": [
+    "trefferquote",
+    "genau1"
+   ],
+   "schwelle": 0.97,
+   "richtung": "hoch",
+   "erlaeutert": "Trefferquote je Wiederholung (Mehrfach-Prüfsatz) bzw. Anteil «genau 1» je Einzelvideo (MyDeadlift). Präzision allein zählt nicht: wer nichts zählt, hat 100 % Präzision; sie steht in der Vergleichstabelle."
+  },
+  {
+   "id": "saetze",
+   "text": "≥ 95 % exakte Mehrfachsätze",
+   "kennzahlen": [
+    "exakt"
+   ],
+   "schwelle": 0.95,
+   "richtung": "hoch",
+   "erlaeutert": "Anteil exakt gezählter Sätze (gezählt = wahr, jede Zählung zugeordnet)"
+  },
+  {
+   "id": "person",
+   "text": "≥ 90 % je ausreichend untersuchter Person",
+   "kennzahlen": [
+    "trefferquote",
+    "genau1"
+   ],
+   "schwelle": 0.9,
+   "richtung": "hoch",
+   "jePerson": true,
+   "erlaeutert": "schlechteste Person je Verfahren und Herkunft"
+  },
+  {
+   "id": "negativ",
+   "text": "< 1 % Fehlzählungen auf Negativbeispielen",
+   "kennzahlen": [
+    "fehlzaehlrate"
+   ],
+   "schwelle": 0.01,
+   "richtung": "niedrig",
+   "erlaeutert": "Anteil der Negativfälle mit mindestens einer Zählung; gesichert erst, wenn die obere Wilson-Grenze unter 1 % liegt (≈ 380 Fälle ohne Fehler)"
+  },
+  {
+   "id": "fps",
+   "text": "≥ 20 ausgewertete Bilder/s auf dem Pixel 10 Pro XL",
+   "kennzahlen": [
+    "fps"
+   ],
+   "schwelle": 20,
+   "richtung": "hoch",
+   "geraet": "pixel 10 pro xl",
+   "erlaeutert": "nur Messungen am Gerät zählen; Prüfrechner-Werte sind nicht übertragbar"
+  },
+  {
+   "id": "speicher",
+   "text": "keine dauerhafte Speicherzunahme",
+   "kennzahlen": [
+    "heap_mb_je_min"
+   ],
+   "schwelle": 0,
+   "richtung": "niedrig",
+   "geraet": "pixel 10 pro xl",
+   "erlaeutert": "Speicherzuwachs je Minute im Dauerlauf am Gerät"
+  }
+ ],
+ "erwartet": [
+  {
+   "paket": "H",
+   "text": "MoveNet Thunder auf MyDeadlift",
+   "muster": "movenet-thunder"
+  },
+  {
+   "paket": "H",
+   "text": "MoveNet Lightning auf MyDeadlift",
+   "muster": "movenet-lightning"
+  },
+  {
+   "paket": "H",
+   "text": "LiteHRNet-18 (COCO, K2-Vorbehalt)",
+   "muster": "litehrnet"
+  },
+  {
+   "paket": "H",
+   "text": "Hybrid MediaPipe + optischer Fluss",
+   "muster": "(mediapipe|mp).*fluss|fluss.*(mediapipe|mp)"
+  },
+  {
+   "paket": "H",
+   "text": "Hybrid MoveNet + optischer Fluss",
+   "muster": "movenet.*fluss|fluss.*movenet"
+  },
+  {
+   "paket": "H",
+   "text": "Hybride Architekturen B–F",
+   "feld": "architektur",
+   "muster": "^[B-F]"
+  },
+  {
+   "paket": "H",
+   "text": "Gerätemessung Pixel 10 Pro XL (Bilder/s, Speicher)",
+   "feld": "geraet",
+   "muster": "pixel 10"
+  }
+ ]
+}
