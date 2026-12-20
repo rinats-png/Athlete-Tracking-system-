@@ -245,8 +245,12 @@ und Richtung, keine Wertung.
 - `motionHistory(workouts)`: alle Kamerasätze, ältester zuerst. Doppelte
   Kennungen zählen einmal. Last 0 heißt «nicht erfasst» (`null`).
 - `comparableKey`: Vergleichbar ist nur **gleiche Regel, gleiche Einheit,
-  gleiche Zählfassung, gleiches Posenmodell**. Ändert sich eines davon,
-  beginnt eine neue Reihe.
+  gleiche Zählfassung, gleiches Posenmodell, gleiche Ansicht** (seitlich, von
+  vorn, schräg; «unklar» ist eine eigene Reihe). Ändert sich eines davon,
+  beginnt eine neue Reihe. Die Ansicht kam mit R12.18 dazu: Winkel im Bild
+  hängen von ihr ab, ein schräger Satz hieß in der Reihe seitlicher Sätze
+  sonst «niedriger». Der Feedback-Verlauf (`toPastSets`) vergleicht ebenso nur
+  gleiche Ansicht.
 - `metricOf`: Umfang, Dauer, relatives Tempo (Mittel mit 95-%-Band
   1,96·SD/√n), Variationskoeffizient von Dauer und Umfang.
 - `motionTrend`: jüngster gegen den vorigen vergleichbaren Satz. Eingeordnet

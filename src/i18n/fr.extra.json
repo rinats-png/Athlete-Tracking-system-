@@ -4702,6 +4702,7 @@
       "tempo": "Vitesse par répétition · relative",
       "estimate": "Estimation",
       "loss": "Perte de vitesse dans la série jusqu’ici −{{percent}} % (erreur de mesure ±{{band}} points de pourcentage). Une comparaison avec d’autres jours ne viendra qu’une fois ton erreur de mesure connue.",
+      "gain": "Vitesse dans la série jusqu’ici +{{percent}} % par rapport au début de la série (erreur de mesure ±{{band}} points de pourcentage) – aucune perte de vitesse n’est visible.",
       "lossNone": "La vitesse apparaît à partir de la deuxième répétition.",
       "lossNoise": "Jusqu’ici, la différence reste dans l’erreur de mesure (±{{band}} points de pourcentage) – aucune perte de vitesse n’est visible.",
       "lossUnknown": "Perte de vitesse impossible à déterminer : trop peu d’images reconnues avec certitude.",

@@ -4702,6 +4702,7 @@
       "tempo": "Tempo per herhaling · relatief",
       "estimate": "Schatting",
       "loss": "Tempoverlies in de set tot nu toe −{{percent}} % (meetfout ±{{band}} procentpunt). Een vergelijking met andere dagen komt pas als je meetfout bekend is.",
+      "gain": "Tempo in de set tot nu toe +{{percent}} % ten opzichte van het begin van de set (meetfout ±{{band}} procentpunt) – er is geen tempoverlies te zien.",
       "lossNone": "Het tempo verschijnt vanaf de tweede herhaling.",
       "lossNoise": "Het verschil valt tot nu toe binnen de meetfout (±{{band}} procentpunt) – er is geen tempoverlies te zien.",
       "lossUnknown": "Tempoverlies niet te bepalen: te weinig betrouwbaar herkende beelden.",

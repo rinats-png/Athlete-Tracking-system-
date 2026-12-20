@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next'
 import { Check } from 'lucide-react'
-import type { SetSummary } from '@/domain/feedback'
+import { lossLine, type SetSummary } from '@/domain/feedback'
 import { formatNumber } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useLocale } from '@/features/shared/useLocale'
-import { hintDetail, hintText, signed, unitSymbol } from './hintText'
+import { hintDetail, hintText, lossLineText, signed, unitSymbol } from './hintText'
 
 /**
  * Zusammenfassung nach dem Satz (R12.8, docs/r12/technikfeedback.md):
@@ -23,15 +23,7 @@ export function SetFeedbackSummary({ summary, name, count, onDone }: { summary: 
   const unit = unitSymbol(summary.unit)
   const fmt1 = (v: number) => formatNumber(v, locale, 1)
   const mark = (m: string | null) => (m ? <span className={cn('ml-1 text-[11.5px]', m === 'within' ? 'text-ink-secondary' : 'text-[var(--k-signal-note)]')}>{t(`feedback.sum.${m}`)}</span> : null)
-  const loss = summary.velocityLoss
-  const lossText =
-    summary.count < 2
-      ? t('workout.camera.lossNone')
-      : !loss || loss.bandPct == null
-        ? t('workout.camera.lossUnknown')
-        : loss.withinNoise
-          ? t('workout.camera.lossNoise', { band: formatNumber(loss.bandPct, locale, 0) })
-          : t('workout.camera.loss', { percent: formatNumber(loss.percent, locale, 0), band: formatNumber(loss.bandPct, locale, 0) })
+  const lossText = lossLineText(lossLine(summary.count, summary.velocityLoss), t, locale)
   // Gründe wie im Zähler (`CameraCounter`): nicht bewertbar bzw. passt nicht zur Übung, je mit Anzahl.
   const reasons = [
     ...Object.entries(summary.notCounted.unassessable).map(([r, n]) => `${t('motionModel.unassessable', { why: t(`motionModel.reason.${r}`) })} × ${n}`),

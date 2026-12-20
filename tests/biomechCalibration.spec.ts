@@ -228,6 +228,21 @@ test.describe('Anwendung', () => {
     expect(valueOf(run.features[1], 'knee_flex_max')).toBeDefined()
     expect(reasonOf(run.features[1], 'knee_flex_max.rel')).toBe('calibration')
   })
+
+  test('Umfang aus einer anderen Ansicht wird nicht genommen, auch wenn er da ist (R12.18)', () => {
+    // Der Fall oben prüft eine Standkalibrierung ohne Umfang — er bestand auch, als der Sammler den Umfang
+    // aus jeder Ansicht nahm. Hier trägt die Kalibrierung der anderen Ansicht den Umfang dieser Regel.
+    const { rec } = calibratedSet('mittel', 0.7)
+    expect(rec.view).toBe('side')
+    expect(rec.rom['back_squat:knee_flex_max']).toBeDefined()
+    const move = squat(FULL.mittel, 0.7)
+    const same = perform('back_squat', move, { body: 'mittel', cam: ORTHO_SIDE, calibration: rec })
+    expect(valueOf(same.features[1], 'knee_flex_max.rel')).toBeDefined()
+    const other = perform('back_squat', move, { body: 'mittel', cam: ORTHO_SIDE, calibration: { ...rec, view: 'front' } })
+    expect(valueOf(other.features[1], 'knee_flex_max')).toBeDefined()
+    expect(valueOf(other.features[1], 'knee_flex_max.rel')).toBeUndefined()
+    expect(reasonOf(other.features[1], 'knee_flex_max.rel')).toBe('calibration')
+  })
 })
 
 test('Übersicht: jedes Merkmal mit Kalibrierungsnutzen hat eine Art der Anwendung', () => {

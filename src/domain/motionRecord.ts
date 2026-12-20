@@ -430,9 +430,13 @@ export function motionHistory(workouts: StoredWorkout[]): MotionPoint[] {
 
 /**
  * Vergleichbar ist nur Gleiches: gleiche Regel, gleiche Einheit, gleiche
- * Fassung der Zählung, gleiches Posenmodell.
+ * Fassung der Zählung, gleiches Posenmodell — und gleiche Ansicht
+ * (`comparableView`; «unklar» oder fehlend: «-»). Winkel und Wege im Bild
+ * hängen von der Ansicht ab; ohne sie hieß ein schräg gefilmter Satz in der
+ * Reihe seitlicher Sätze «niedriger» (R12.18). Der Feedback-Verlauf
+ * (`toPastSets`) vergleicht ebenso nur gleiche Ansicht.
  */
-export const comparableKey = (m: MotionSetSummaryV1): string => `${m.rule}|${m.unit}|${m.algo}|${m.model ?? '-'}`
+export const comparableKey = (m: MotionSetSummaryV1): string => `${m.rule}|${m.unit}|${m.algo}|${m.model ?? '-'}|${comparableView(m.qual?.view) ?? '-'}`
 
 export type MotionMetric = 'rom' | 'duration' | 'velocity' | 'cvDuration' | 'cvRom'
 
@@ -594,7 +598,8 @@ export interface MotionRuleOverview {
  * Überblick je Regel für die Ansicht: Umfang, Tempo (Dauer je Wiederholung)
  * und Gleichmäßigkeit (Variationskoeffizient der Dauer), jeweils jüngster Satz
  * mit Band und n, Veränderung nur gegen den Messfehler. Verglichen wird nur
- * innerhalb derselben Fassung und desselben Modells (der jüngsten).
+ * innerhalb derselben Fassung, desselben Modells und derselben Ansicht (der
+ * jüngsten).
  */
 export function motionOverview(workouts: StoredWorkout[]): MotionRuleOverview[] {
   const points = motionHistory(workouts)

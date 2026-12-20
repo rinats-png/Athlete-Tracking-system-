@@ -10,6 +10,7 @@ import { readFeedbackPrefs } from './prefs'
 
 export { CameraFeedback, type FeedbackHandle } from './CameraFeedback'
 export { SetFeedbackSummary } from './SetFeedbackSummary'
+export { lossLineText } from './hintText'
 
 /**
  * Zusammenfassung des beendeten Satzes; null, wenn sie auf diesem Gerät abgeschaltet ist.

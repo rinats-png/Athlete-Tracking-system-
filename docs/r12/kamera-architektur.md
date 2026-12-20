@@ -345,10 +345,12 @@ getUserMedia (vorn/hinten, 640×480 oder gemessene 1280×720)
   → <video> (Anzeige gespiegelt nur vorn; die Erkennung bekommt nie ein gespiegeltes Bild)
   → requestVideoFrameCallback (Aufnahmezeit, sonst Rückrufzeit; ohne rVFC Bildwiederholung)
   → Takt-Drossel (adaptive.ts: höchstens 30/s, bei Überlast jedes zweite Bild, nie unter 15/s)
-  → pose.ts detectPose (VIDEO, lite/full, GPU mit CPU-Rückfall)
+  → pose.ts (VIDEO, lite/full, GPU mit CPU-Rückfall): im Training `detect` (x, y, Sichtbarkeit),
+    im Prüfmodus `detectPose`
       PoseResult { image[33]: x, y, z, visibility, presence?; world[33] | null; t (s); aspect }
-  ├→ Zähler / Bewegungsmodelle (x, y, Sichtbarkeit wie bisher)
-  ├→ skeletonFrame(r) → toSkeletonFrame (Skelettmodul R12.4)
+  ├→ Zähler / Bewegungsmodelle / Merkmale (x, y, Sichtbarkeit; im Prüfmodus über `appLandmarks`
+  │   aus `detectPose`, damit er denselben Zähler misst — R12.18)
+  ├→ skeletonFrame(r) → toSkeletonFrame (Skelettmodul R12.4) — vorbereitet, in der App nicht aufgerufen
   ├→ Aufnahmegüte alle 250 ms (quality.ts, Einrichtung; im Prüfmodus immer)
   └→ Telemetrie (nur Prüfmodus; Rohdaten nur auf Wunsch bzw. in der Ruhemessung)
 ```

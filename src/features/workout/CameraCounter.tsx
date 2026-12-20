@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, Loader2, SwitchCamera, X } from 'lucide-react'
-import { cameraVelocityLoss, counterSummary, criteriaForSession, estimateView, featureTally, finishCounter, missingPoints, startCounter, startReps, stepCounter, viewMatches, type CounterState, type Landmark, type RepState } from '@/domain/repCounter'
+import { appLandmarks, cameraVelocityLoss, counterSummary, criteriaForSession, estimateView, featureTally, finishCounter, missingPoints, startCounter, startReps, stepCounter, viewMatches, type CounterState, type Landmark, type RepState } from '@/domain/repCounter'
 import { comparableView, fromCounterSummary, poseModelId, toPastSets, type MotionSetSummaryV1 } from '@/domain/motionRecord'
 import { newId } from '@/lib/store/localStore'
 import { isDegreeMeasure, type BodyPoint, type CameraExercise } from '@/data/cameraExercises'
 import { planMode } from '@/domain/planMode'
-import { setStrain } from '@/domain/feedback'
+import { lossLine, setStrain } from '@/domain/feedback'
 import { collectNewReps, FEATURE_FAMILIES, pushBiomechFrame, setObservations, startBiomech, type BiomechState, type RepFeatures } from '@/domain/biomech'
 import { useCalibrations } from './useCalibrations'
 import { loadPoseDetector, type PoseDetector, type PoseModel, type WorldPoint } from '@/lib/pose'
@@ -21,7 +21,7 @@ import { cn } from '@/lib/utils'
 import { formatNumber } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
 import { Row } from '@/components/ui/Row'
-import { CameraFeedback, SetFeedbackSummary, setSummaryFor, type FeedbackHandle } from './feedback'
+import { CameraFeedback, lossLineText, SetFeedbackSummary, setSummaryFor, type FeedbackHandle } from './feedback'
 
 /**
  * Kamera zählt mit (Mockups «Vorher: aufstellen und prüfen», «Die Kamera
@@ -296,11 +296,14 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
         let lm: Landmark[] | null = null
         const t0 = performance.now()
         let world: WorldPoint[] | null = null
+        let raw: Landmark[] | null = null
         const active = detector
         try {
           if (tel) {
+            // Rohdaten mit Tiefe nur für die Telemetrie; gezählt wird mit denselben Punkten wie ohne Prüfmodus (R12.18).
             const res = active.detectPose(v, now)
-            lm = res?.image ?? null
+            raw = res?.image ?? null
+            lm = appLandmarks(raw)
             world = res?.world ?? null
           } else lm = active.detect(v, now)
           errorsInRow = 0
@@ -325,7 +328,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
         const done = performance.now()
         gate.report(done - t0)
         if (tel) {
-          tel.frame({ t: now, procMs: done - t0, latencyMs: isCapture ? done - stamp : null, presented, landmarks: lm, world, counting: stageRef.current === 'counting', aspect: v.videoWidth && v.videoHeight ? v.videoWidth / v.videoHeight : null })
+          tel.frame({ t: now, procMs: done - t0, latencyMs: isCapture ? done - stamp : null, presented, landmarks: raw ?? lm, world, counting: stageRef.current === 'counting', aspect: v.videoWidth && v.videoHeight ? v.videoWidth / v.videoHeight : null })
           if (now - lastStats >= 500) {
             lastStats = now
             setStats(tel.live())
@@ -560,14 +563,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
   // Rechnet eine kleine künstliche Prüfung: nur, wenn sich die Wiederholungen ändern.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const loss = useMemo(() => cameraVelocityLoss(counter.current), [reps.reps.length, reps.reps.at(-1)?.timed])
-  const lossText =
-    reps.reps.length < 2
-      ? t('workout.camera.lossNone')
-      : !loss || loss.bandPct == null
-        ? t('workout.camera.lossUnknown')
-        : loss.withinNoise
-          ? t('workout.camera.lossNoise', { band: formatNumber(loss.bandPct, locale, 0) })
-          : t('workout.camera.loss', { percent: formatNumber(loss.percent, locale, 0), band: formatNumber(loss.bandPct, locale, 0) })
+  const lossText = lossLineText(lossLine(reps.reps.length, loss), t, locale)
   const maxSpeed = Math.max(1, ...reps.reps.filter((r) => r.timed).map((r) => r.speed))
   const bars = Math.max(target ?? 0, reps.reps.length, 1)
 

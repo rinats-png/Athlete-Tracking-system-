@@ -443,6 +443,30 @@ test.describe('Bewegungsdaten: langfristig, nur gegen den Messfehler', () => {
     expect(none).toMatchObject({ direction: 'unknown_error', changePct: null })
   })
 
+  test('Verlauf und Überblick vergleichen nur gleiche Ansicht (R12.18, wie der Feedback-Verlauf)', () => {
+    // Sechs Sätze seitlich, dann einer schräg mit kleinerem Bildwinkel: der Unterschied kommt aus der Ansicht,
+    // nicht aus der Bewegung. Vorher lagen beide in einer Reihe und der schräge Satz hieß «niedriger».
+    const side = series([120, 121, 119, 120.5, 119.5, 120.8])
+    const oblMotion = summaryWith('obl', `${day(30)}T10:00:00.000Z`, repsWith(100).map((r) => ({ ...r, assessment: { ...r.assessment!, quality: { ...r.assessment!.quality, view: 'oblique' as const } } })))
+    expect(oblMotion.qual?.view).toBe('oblique')
+    const w = [...side, mkWorkout('obl-w', day(30), [{ weightKg: 100, motion: oblMotion }])]
+    const points = motionHistory(w)
+    const sideKey = comparableKey(side[0].exercises[0].sets[0].motion!)
+    const oblKey = comparableKey(oblMotion)
+    expect(oblKey).not.toBe(sideKey)
+    expect(motionTrend(points, sideKey, 'rom')).toMatchObject({ n: 6, direction: 'within_noise' })
+    expect(motionTrend(points, oblKey, 'rom')).toMatchObject({ n: 1, direction: 'unknown_error', changePct: null })
+    // Überblick: jüngster Satz ist schräg — seine Reihe hat einen Satz, kein Urteil.
+    const rows = motionOverview(w)
+    expect(rows).toHaveLength(1)
+    expect(rows[0].n).toBe(1)
+    expect(rows[0].rom.direction).toBe('unknown_error')
+    // Unbekannte Ansicht («unklar») ist eine eigene Reihe, nicht «seitlich».
+    const unclear = summaryWith('u', `${day(33)}T10:00:00.000Z`, repsWith(120).map((r) => ({ ...r, assessment: { ...r.assessment!, quality: { ...r.assessment!.quality, view: 'unclear' as const } } })))
+    expect(comparableKey(unclear)).not.toBe(sideKey)
+    expect(comparableKey(unclear).endsWith('|-')).toBe(true)
+  })
+
   test('Überblick je Regel: Umfang, Dauer, Schwankung, jüngste Fassung', () => {
     const w = series([120, 121, 119, 120.5])
     const rows = motionOverview(w)

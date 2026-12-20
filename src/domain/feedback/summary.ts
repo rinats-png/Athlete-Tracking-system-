@@ -61,6 +61,26 @@ export interface SetSummary {
 
 const round1 = (v: number) => Math.round(v * 10) / 10
 
+/**
+ * Die Zeile zum Tempoverlust im Satz (Zähler live und Zusammenfassung).
+ * `velocityLossPercent` ist negativ, wenn die letzte Wiederholung schneller
+ * war als die schnellere der ersten zwei — das ist kein Verlust. Dann steht
+ * die Zahl als Zuwachs ohne Minus in der Zeile `gain` (R12.18; vorher
+ * «Tempoverlust … −-25 %»). Im Messfehler wie bisher keine Zahl.
+ */
+export type LossLine =
+  | { key: 'lossNone' }
+  | { key: 'lossUnknown' }
+  | { key: 'lossNoise'; band: number }
+  | { key: 'loss' | 'gain'; percent: number; band: number }
+
+export function lossLine(count: number, loss: CameraVelocityLoss | null): LossLine {
+  if (count < 2) return { key: 'lossNone' }
+  if (!loss || loss.bandPct == null) return { key: 'lossUnknown' }
+  if (loss.withinNoise) return { key: 'lossNoise', band: loss.bandPct }
+  return loss.percent < 0 ? { key: 'gain', percent: -loss.percent, band: loss.bandPct } : { key: 'loss', percent: loss.percent, band: loss.bandPct }
+}
+
 export function summarizeSet(o: {
   ruleId: string
   unit: 'deg' | 'percent'

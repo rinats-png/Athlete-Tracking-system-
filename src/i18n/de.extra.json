@@ -4702,6 +4702,7 @@
       "tempo": "Tempo je Wiederholung · relativ",
       "estimate": "Schätzung",
       "loss": "Tempoverlust im Satz bisher −{{percent}} % (Messfehler ±{{band}} Prozentpunkte). Ein Vergleich mit anderen Tagen kommt erst, wenn dein Messfehler bekannt ist.",
+      "gain": "Tempo im Satz bisher +{{percent}} % gegenüber dem Satzbeginn (Messfehler ±{{band}} Prozentpunkte) – kein Tempoverlust erkennbar.",
       "lossNone": "Das Tempo erscheint ab der zweiten Wiederholung.",
       "lossNoise": "Der Unterschied liegt bisher im Messfehler (±{{band}} Prozentpunkte) – ein Tempoverlust ist nicht erkennbar.",
       "lossUnknown": "Tempoverlust nicht bestimmbar: zu wenige sicher erkannte Bilder.",
