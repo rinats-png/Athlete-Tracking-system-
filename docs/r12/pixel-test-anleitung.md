@@ -11,6 +11,11 @@ bleiben zurückgestellt).
 und Offline-Cache verhalten sich wie unter HTTPS. Eine Heimnetzadresse wie
 `http://192.168.…` ginge **nicht** (keine Kamera).
 
+**Neu (R13.22-P):** den größten Teil dieser Schritte (Leistungstest, Dauerlauf mit Speicher, Öffnen/Schließen,
+GPU-Ausfall, Akku/CPU-Druck, Zähler mit Aufgaben, Export) fährt `scripts/pixel/pixel-messung.sh` selbst ab —
+siehe [../r13/pixel-pruefung.md](../r13/pixel-pruefung.md). Diese Handanleitung bleibt für die Urteile nach Augenschein
+(Schritte 3, 9–11) und als Rückfall.
+
 Kurzfassung, wenn alles eingerichtet ist:
 
 ```bash

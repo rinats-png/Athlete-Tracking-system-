@@ -35,11 +35,16 @@
     "motion:referenz:pruefen": "node --test tools/motion-validation/referenz/referenz.test.mjs",
     "motion:mehrfach": "node tools/motion-validation/mehrfach/index.mjs",
     "motion:mehrfach:pruefen": "node --test tools/motion-validation/mehrfach/mehrfach.test.mjs",
+    "motion:zweistufig": "node tools/motion-validation/zweistufig/auswerten.mjs",
+    "motion:zweistufig:pruefen": "node --test tools/motion-validation/zweistufig/zweistufig.test.mjs",
     "motion:varianten": "node tools/motion-validation/varianten/index.mjs",
     "motion:varianten:pruefen": "node --test tools/motion-validation/varianten/varianten.test.mjs",
     "motion:dashboard": "node tools/motion-validation/dashboard/serve.mjs",
     "motion:fiftyone": "bash scripts/r13/fiftyone.sh",
-    "motion:werkzeuge": "bash scripts/r13/werkzeuge-pruefen.sh"
+    "motion:werkzeuge": "bash scripts/r13/werkzeuge-pruefen.sh",
+    "motion:modelle": "node tools/motion-validation/modelle/modelle.mjs",
+    "motion:modelle:pruefen": "node --test tools/motion-validation/modelle/modelle.test.mjs",
+    "motion:modelle:geraet": "node tools/motion-validation/modelle/geraet.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.8",

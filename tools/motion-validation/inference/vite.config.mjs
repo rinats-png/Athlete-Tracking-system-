@@ -58,6 +58,37 @@ function videoQuelle(videos) {
   }
 }
 
+/**
+ * Modelldateien, die NICHT in public/ liegen und nie ausgeliefert werden (R13.20-H, Modellvergleich):
+ * `pose_landmarker_heavy.task` aus `<KYDON_DATEN>/_modelle/mediapipe/`. Die App kennt nur lite und
+ * full; heavy gibt es ausschließlich auf dieser Prüfseite.
+ */
+export function zusatzModell(name) {
+  if (!/^pose_landmarker_heavy\.task$/.test(name)) return null
+  return path.join(process.env.KYDON_DATEN ?? '/home/user/kydon-daten', '_modelle', 'mediapipe', name)
+}
+
+export function zusatzModelle() {
+  return {
+    name: 'kydon-benchmark-zusatzmodelle',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const m = /^\/models\/([A-Za-z0-9_.-]+)$/.exec(req.url ?? '')
+        const datei = m ? zusatzModell(m[1]) : null
+        if (!datei || existsSync(path.join(wurzel, 'public/models', m[1]))) return next()
+        if (!existsSync(datei)) {
+          res.statusCode = 404
+          return res.end()
+        }
+        res.setHeader('Content-Type', 'application/octet-stream')
+        res.setHeader('Content-Length', String(statSync(datei).size))
+        res.setHeader('Cache-Control', 'no-store')
+        createReadStream(datei).pipe(res)
+      })
+    },
+  }
+}
+
 /** Konfiguration; `videos` = Map Token → absoluter Pfad. */
 export function benchmarkKonfig(videos, port) {
   return {
@@ -70,6 +101,6 @@ export function benchmarkKonfig(videos, port) {
     resolve: { alias: { '@': path.join(wurzel, 'src') } },
     server: { host: '127.0.0.1', port, strictPort: true, hmr: false, fs: { allow: [wurzel] } },
     optimizeDeps: { include: ['@mediapipe/tasks-vision'] },
-    plugins: [videoQuelle(videos)],
+    plugins: [videoQuelle(videos), zusatzModelle()],
   }
 }

@@ -37,7 +37,7 @@ Auftrag: [auftrag-r13-20.md](auftrag-r13-20.md).
 |---|---|---|
 | R13.20-K | Gepaarte Fehleranalyse MediaPipe/RTMPose, Seitenauswahl, adaptive Grenzwerte, Fehlzählschutz, LOSO | fertig: Vier-Felder MediaPipe×RTMPose 99/4/21/7 (Fehler bei S03, S06); 27. Nullzählung geklärt (26 Videos + 1 ohne geschlossenen Zyklus); belegt übernehmbar nur Teilwiederholungsschutz `romRel` 0,5; Seitenvarianten und Grenzwertlockerungen nicht belegt; «2 aus 3» für Kreuzheben Kandidat nach R13-Q (`docs/r13/r13-20-erkennung.md`) |
 | R13.20-V | Gemeinsamer Prüfsatz Mehrfachsätze und Negativbeispiele, Kennzahlen je Ereignis, Basislauf aktuell und vor R12.19 | fertig: 2 297 Fälle (real 98 Sätze/311 Negative); real exakt 0,663, F1 0,940, Fehlzählung Negative 10,6 %; vor R12.19 gleich (0,673 / 0,941 / 11,3 %) — R12.19 auf realen Daten ohne messbare Änderung (`docs/r13/r13-20-mehrfach.md`) |
-| R13.20-H | Modellvergleich mit Rechteprüfung, hybride Architekturen A–F, Lenovo-Skripte | läuft (Basis e0e4927) |
+| R13.20-H | Modellvergleich mit Rechteprüfung, hybride Architekturen A–F, Lenovo-Skripte | fertig ([r13-20-modelle.md](r13-20-modelle.md)) |
 | R13.20-D | Dashboard: Vergleich aller Verfahren | fertig: Reiter «Vergleich aller Verfahren», 4 915 gekennzeichnete Zahlen, Zielerreichung: kein Ziel erreicht (`docs/r13/r13-20-dashboard.md`); H erscheint automatisch |
 | R13.21-C | Unabhängige Ablation: Anteil der Konfidenzverarbeitung an RTMPose 106 → 120 (Kreuztausch Positionen × Sichtbarkeit, Schwellenkurve, LOSO, Gegenprobe Negative) | fertig: 106 → 120 vollständig Konfidenzverarbeitung (Positionen identisch); wirksam nur die 0,5-Punktgrenze bei S03 (2 → 16/16, übrige Personen unverändert); jede Schwelle 0,05–0,35 und «Konfidenz ignorieren» gleich; videoweise p = 0,001, über Personen nicht gesichert, LOSO-Wahl 106/131; Fehlzählung fremde Regeln 2/1 179 (MediaPipe 23). Abweichung: Zählläufe ohne Rechensperre, mit nice (`docs/r13/r13-21-konfidenz.md`) |
 | R13.21-R | Rechte ViTPose+ Small, LiteHRNet, MoveNet u. a. (Code, Gewichte, Trainingsdaten, kommerziell, lokal/Browser); kommerzielle SDKs und Alternativen | fertig: MoveNet, MediaPipe kommerziell ja (Apache 2.0); LiteHRNet-COCO ungeklärt, sauberster neuer Kandidat (nur Qualcomm-ONNX); ViTPose+ nein (COCO-WholeBody, MPII nicht kommerziell); RTMPose Body7 durch MPII belastet (`docs/r13/r13-21-modellrechte.md`, `r13-21-sdks.md`) |
@@ -47,3 +47,14 @@ Rechenlast: Posenläufe nur über `flock /home/user/kydon-daten/_rechenlauf.lock
 - R13-B2 zusammengeführt (20.12.): ARKit/Vicon (N) und FreeMoCap/Qualisys (P), Testgruppen je einmal ausgewertet (`docs/r13/arkit-vicon.md`, `docs/r13/freemocap-qualisys.md`). Kein Einzelhandy-Video gegen Marker vorhanden; Vorschläge an die Fachlogik (estimateView, armsStraight, cadence95, Laufen unter back_squat/lunge) in `docs/offen.md`.
 
 - R13-X2 zusammengeführt (20.12.): Vergleich A–E auf 131 MyDeadlift-Entwicklungsvideos (`docs/r13/mydeadlift-vergleich.md`, `docs/r13/klassifikationsverfahren.md`). Real exakt: A 0,79, C (TCN, eigen trainiert) 0,98–0,99, DTW-Bibliothek 0,95, E 0,97; konstante «1» 1,00 — kein Verfahren schlägt die Grundlinie auf Einzelvideos. Synthetisch trainiert überträgt sich nicht (0,27 real). pose-rep-counter-Gewichte nicht verwendet (ohne Lizenz, RepCount-A nur Forschung). Kein neuronales Modell ins Produkt ohne reale Kreuzheben-Mehrfachsätze.
+
+## R13.22 (gestartet 20.12., Basis ae669ea)
+
+| Paket | Inhalt | Stand |
+|---|---|---|
+| R13.22-S | Scheinwiederholungen durch Seitenwechsel/falsche Gelenkpunkte, Negativsatz, Lösungsvarianten, beste in den Produktcode (höchste Priorität) | läuft |
+| R13.22-T | Teilwiederholungsschutz `romRel` 0,5 in den Produktcode, vier Klassen, Oberfläche, 8 Sprachen, Tests | läuft |
+| R13.22-N | Ursachenmatrix der 10,6 % Fehlzählungen, zweistufige Erkennung gegen direkte Zählung, Ziele < 5/2/1 % (höchste Priorität) | fertig (zusammengeführt): zwei Bewegungen erzeugen alle realen Fehlzählungen (Beinheben 21, Seitausfallschritt 12); Stufe 1 `fuss2` 10,6 % → 3,9 % (nicht nachweisbar < 5 %), 0 Verlust auf M/F/S und MyDeadlift; Produktübernahme erst nach R13-Q und Entscheidung (`docs/r13/r13-22-fehlzaehlungen.md`) |
+| R13.22-P | Pixel 10 Pro XL: Prüfweg A über USB, Skripte, Protokollierung, Export, Anleitung | fertig (zusammengeführt): `scripts/pixel/pixel-messung.sh`, Anleitung `docs/r13/pixel-pruefung.md`; nie an einem echten Pixel gelaufen |
+| R13.20-H | + Punkt 4 und 5 aus R13.22 (MoveNet, Flusshybride, Modelladapter) | fertig; heavy und Vollauf auf dem Lenovo offen |
+| R13.22-D | Dashboard-Erweiterungen (Punkt 8) | wartet auf S, T, N |

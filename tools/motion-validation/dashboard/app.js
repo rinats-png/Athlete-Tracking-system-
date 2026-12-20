@@ -6,6 +6,8 @@
 //   verfahrensvergleich{ metriken: [..], eintraege: [{ verfahren: '2D'|'3D'|'adaptiv'|…, uebung, <metrik>: wert, n }] }
 //   alt-neu            { eintraege: [{ uebung, metrik, alt, neu, n }] }
 //   winkelverlauf      { video, gelenk, t_ms: [], kydon: [], referenz: [], referenz_herkunft }
+//   pixel-messung      R13.22-P: { titel, kennzeichnung, ziele: [{ text, wert, einheit, status, grund }], abschnitte: { name: { status } } }
+//                      (scripts/pixel/pixel-messung.sh; Ziele «erreicht / nicht erreicht / nicht gemessen»)
 //   videos             { eintraege: [{ video, datensatz, person, uebung, perspektive, gruppe, wdh_referenz, wdh_kydon, status }] }
 //   mehrfach, kennzahlen, kennzeichnung und Verfahrensvergleiche mit Kennzeichnung: Reiter «Vergleich aller Verfahren»,
 //   siehe vergleich.js (R13.20-D).
@@ -214,7 +216,14 @@ function videos(d, quelle) {
   zeichne()
 }
 
-const ANSICHTEN = { uebersicht, verwechslungsmatrix: matrix, verfahrensvergleich: verfahren, 'alt-neu': altNeu, winkelverlauf: winkel, videos }
+// R13.22-P: Pixel-Messung. Ziele wörtlich wie im Bericht (nichts wird hier neu bewertet).
+function pixelMessung(d, quelle) {
+  karte(d.titel || 'Pixel-Messung', `${quelle} · ${d.kennzeichnung || ''}${d.hinweis ? ' · ' + d.hinweis : ''}`,
+    tabelle(['Ziel', 'Wert', 'Status', 'Begründung'], (d.ziele || []).map((z) => [z.text, typeof z.wert === 'number' ? `${zahl(z.wert)} ${z.einheit || ''}` : '–', z.status, z.grund])),
+    alsTabelle(['Abschnitt', 'Stand', 'Anmerkung'], Object.entries(d.abschnitte || {}).map(([n, a]) => [n, a.status, a.anmerkung])))
+}
+
+const ANSICHTEN = { uebersicht, verwechslungsmatrix: matrix, verfahrensvergleich: verfahren, 'alt-neu': altNeu, winkelverlauf: winkel, videos, 'pixel-messung': pixelMessung }
 const REIHENFOLGE = Object.keys(ANSICHTEN)
 
 // Reiter (R13.20-D): «Vergleich aller Verfahren» (vergleich.js) und «Einzelberichte» (Ansichten oben)

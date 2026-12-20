@@ -7,7 +7,7 @@ import { seriesRows, stripSeries } from '../src/lib/supabase/series'
 import { reportedSets } from '../src/domain/assignmentReport'
 import { gaitEntry, type GaitReport } from '../src/domain/gait'
 import { barPathEntry, type BarPathResult } from '../src/domain/barPath'
-import { fromCounterSummary, POSE_MODEL_LIVE, type MotionSetSummaryV1 } from '../src/domain/motionRecord'
+import { fromCounterSummary, POSE_MODEL_LIVE, withBarPathDetail, type MotionSetSummaryV1 } from '../src/domain/motionRecord'
 import type { CounterSummary, Rep } from '../src/domain/repCounter'
 
 /**
@@ -142,6 +142,27 @@ test.describe('Schema 49: Fachlogik', () => {
 })
 
 test.describe('Schema 49: Gerät und Bildschirm', () => {
+  test('Gespeicherte Zusätze erscheinen in der Liste (R12.19f): Lauf mit Perspektive und Umgebung, Hantel mit Last', async ({ page }) => {
+    await openDemo(page)
+    const g = gaitEntry(gaitReport, { id: 'g49', now: '2026-12-01T09:00:00.000Z', speedKmh: 12 })
+    const gait = { ...g, gait: { ...g.gait, pro: { view: 'side', setting: 'treadmill', fps: 120, metrics: [], sides: null, sections: [] } } }
+    const bar = withBarPathDetail(barPathEntry(barResult, { id: 'b49', now: '2026-12-01T10:00:00.000Z', exerciseId: 'EX_STR_BAR_001_KNIEBEUGE', plateCm: 45, withAbsolute: true }), barResult, { loadKg: 82.5, stage: 3, withAbsolute: true })
+    await page.evaluate((list) => {
+      const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      data.athletes.find((a: { id: string }) => a.id === data.activeAthleteId).motionEntries = list
+      localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+    }, [gait, bar])
+    await page.goto('/training/laufanalyse', { waitUntil: 'domcontentloaded' })
+    const runs = page.getByTestId('motion-list-gait')
+    await expect(runs.getByTestId('motion-entry')).toHaveCount(1)
+    await expect(runs).toContainText('Perspektive: seitlich')
+    await expect(runs).toContainText('Laufband')
+    await page.goto('/plan/hantelweg', { waitUntil: 'domcontentloaded' })
+    const bars = page.getByTestId('motion-list-bar_path')
+    await expect(bars.getByTestId('motion-entry')).toHaveCount(1)
+    await expect(bars).toContainText('Last 82,5 kg')
+  })
+
   test('Stand 48 im Gerät: geladen, gemeldet, beim nächsten Schreiben als 49 gespeichert, Trainings unverändert', async ({ page }) => {
     await openDemo(page)
     const entries = storeOf48().athletes[0].motionEntries

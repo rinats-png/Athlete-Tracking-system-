@@ -7,6 +7,8 @@
 //     $KYDON_DATEN/_ergebnisse/berichte          (Standard KYDON_DATEN=/home/user/kydon-daten)
 //     $KYDON_DATEN/_ergebnisse/r13-20v/*/bericht.json  (R13.20-V/K/C: Kennzahlen je Variante, nie faelle.json)
 //     $KYDON_DATEN/_ergebnisse/r13-20h/geraet    (R13.20-H: Gerätemessungen)
+//     $KYDON_DATEN/_ergebnisse/pixel/*/pixel-messung.json und …/r13-20-modelle-pixel.json
+//                                                (R13.22-P: Pixel-Messung, scripts/pixel/pixel-messung.sh)
 //     <repo>/docs/r13, <repo>/docs/r13/mehrfach  (nur *.json, nur aggregierte Ergebnisse)
 //   Ein Eintrag ist ein Ordner (alle *.json darin, nicht rekursiv) oder ein Muster mit genau einem «*»
 //   als Ordnername und festem Dateinamen. Nur Dateien mit Feld «art» werden geliefert.
@@ -30,6 +32,8 @@ const STANDARD = [
   join(DATEN, '_ergebnisse', 'berichte'),
   join(DATEN, '_ergebnisse', 'r13-20v', '*', 'bericht.json'),
   join(DATEN, '_ergebnisse', 'r13-20h', 'geraet'),
+  join(DATEN, '_ergebnisse', 'pixel', '*', 'pixel-messung.json'),
+  join(DATEN, '_ergebnisse', 'pixel', '*', 'r13-20-modelle-pixel.json'),
   join(REPO, 'docs', 'r13'),
   join(REPO, 'docs', 'r13', 'mehrfach'),
 ]

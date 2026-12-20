@@ -36,7 +36,7 @@ import {
   withoutMotion,
   type MotionSetSummaryV1,
 } from '../src/domain/motionRecord'
-import type { CalibrationRecordV1, RepFeatures } from '../src/domain/biomech/types'
+import { CALIBRATION_ALGO, type CalibrationRecordV1, type RepFeatures } from '../src/domain/biomech/types'
 import { workoutFromSets, type SetLogEntry } from '../src/domain/setLog'
 import { barPathEntry, type BarPathResult } from '../src/domain/barPath'
 import { gaitEntry, type GaitReport } from '../src/domain/gait'
@@ -564,7 +564,7 @@ test.describe('Bewegungsdaten: frühere Sätze für das Feedback (R12.8)', () =>
 })
 
 test.describe('Bewegungsdaten: Kalibrierung, Lauf, Hantel, Sprung, Modell', () => {
-  const cal = (id: string, view: CalibrationRecordV1['view'], createdAt: string): CalibrationRecordV1 => ({ v: 1, id, createdAt, algo: '1.0.0', view, distance: 0.31, segments: { thigh: 1.02, shank: 0.98 }, neutral: { knee: 176.2 }, rom: { 'back_squat:knee': { min: 52, max: 177 } }, sideDiff: { 'back_squat:knee': 1.4 }, tempo: { back_squat: 2.1 }, quality: 0.86 })
+  const cal = (id: string, view: CalibrationRecordV1['view'], createdAt: string): CalibrationRecordV1 => ({ v: 1, id, createdAt, algo: CALIBRATION_ALGO, view, distance: 0.31, segments: { thigh: 1.02, shank: 0.98 }, neutral: { knee: 176.2 }, rom: { 'back_squat:knee': { min: 52, max: 177 } }, sideDiff: { 'back_squat:knee': 1.4 }, tempo: { back_squat: 2.1 }, quality: 0.86 })
 
   test('Kalibrierung: je Ansicht die jüngsten drei, höchstens zwölf, jüngste je Ansicht; gültig im Bestand', () => {
     let list: ReturnType<typeof keepCalibrations> = []

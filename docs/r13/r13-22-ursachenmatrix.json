@@ -1,0 +1,2624 @@
+[
+ {
+  "fall": "m_S03_P001_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "entwicklung",
+  "person": "S03",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 36°); Knie 31.3°; Hüfte 43.9°; Rumpfneigung 19.6°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 36° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=0.84, hipDescends=0.13, hipFollowsKnee=2.64, armsSteady=6.15",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 0.97 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 7.1,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S03_P002_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "entwicklung",
+  "person": "S03",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 36°); Knie 35.9°; Hüfte 30.3°; Rumpfneigung 15.6°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 36° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.19, hipDescends=0.09, hipFollowsKnee=1.54, armsSteady=6.43",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 0.9 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 7,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S04_P007_fremde_regel_kettlebell_swing",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "entwicklung",
+  "person": "S04",
+  "kategorie": "fremde_regel",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "kettlebell_swing (Kettlebell-Schwung)",
+  "faelschlichErkannteUebung": "Kettlebell-Schwung — Zählregel «kettlebell_swing» (Zählwinkel Hüfte) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Hüfte (Seite rechts, Umfang 109°); Knie 63.2°; Hüfte 112°; Rumpfneigung 62.1°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 109° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: hipDominant=0.58, handsForward=-0.26",
+  "bewegungsphase": "Zählung bei 20.27 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 30.9,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Mit den vorhandenen Merkmalen nicht trennbar; Kandidaten: zusätzliche Merkmale oder Bestätigung durch die Person."
+ },
+ {
+  "fall": "m_S07_P001_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "kalibrierung",
+  "person": "S07",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 44°); Knie 45.2°; Hüfte 24.8°; Rumpfneigung 8.6°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 44° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.64, hipDescends=0.14, hipFollowsKnee=1.61, armsSteady=6.02",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 0.5 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 7.03,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S07_P002_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "kalibrierung",
+  "person": "S07",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 54°); Knie 49.2°; Hüfte 32.6°; Rumpfneigung 8.8°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 54° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.75, hipDescends=0.15, hipFollowsKnee=1.16, armsSteady=3.34",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 0.8 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 6.97,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S07_P003_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "kalibrierung",
+  "person": "S07",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 42°); Knie 36.5°; Hüfte 22.1°; Rumpfneigung 8.3°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 42° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.72, hipDescends=0.12, hipFollowsKnee=2.65, armsSteady=12.56",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 0.53 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 7.1,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S07_P006_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "kalibrierung",
+  "person": "S07",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 38°); Knie 32.9°; Hüfte 19.7°; Rumpfneigung 5°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 38° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=2.14, hipDescends=0.09, hipFollowsKnee=1.82, armsSteady=11.15",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 0.5 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 7.1,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S07_P009_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "kalibrierung",
+  "person": "S07",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 38°); Knie 38.9°; Hüfte 21.5°; Rumpfneigung 5.8°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 38° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=2.16, hipDescends=0.06, hipFollowsKnee=1.44, armsSteady=11.25",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 0.53 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 7.1,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S07_P010_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "kalibrierung",
+  "person": "S07",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 35°); Knie 35.5°; Hüfte 24.6°; Rumpfneigung 8.4°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 35° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.43, hipDescends=0.09, hipFollowsKnee=1.52, armsSteady=9.82",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 0.56 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 7.17,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S09_P001_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "entwicklung",
+  "person": "S09",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 45°); Knie 43.4°; Hüfte 43.9°; Rumpfneigung 18.6°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 45° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.04, hipDescends=0.28, hipFollowsKnee=3.52, armsSteady=9.87",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 2.2 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 6.83,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S09_P002_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "entwicklung",
+  "person": "S09",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 46°); Knie 51.4°; Hüfte 56.7°; Rumpfneigung 23.2°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 46° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=0.9, hipDescends=0.29, hipFollowsKnee=4.41, armsSteady=4.54",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 1.67 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 6.77,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S09_P003_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "entwicklung",
+  "person": "S09",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 39°); Knie 45.7°; Hüfte 44.1°; Rumpfneigung 16.9°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 39° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.04, hipDescends=0.28, hipFollowsKnee=5.68, armsSteady=6.74",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 1.1 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 6.93,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S09_P005_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "entwicklung",
+  "person": "S09",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 45°); Knie 48.2°; Hüfte 57.8°; Rumpfneigung 21.4°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 45° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.08, hipDescends=0.24, hipFollowsKnee=2.54, armsSteady=6.68",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 1.76 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 7.03,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S09_P006_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "entwicklung",
+  "person": "S09",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 47°); Knie 46.4°; Hüfte 48.9°; Rumpfneigung 19°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 47° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=0.96, hipDescends=0.26, hipFollowsKnee=2.91, armsSteady=8.27",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 1.2 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 6.6,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S09_P007_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "entwicklung",
+  "person": "S09",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 58°); Knie 54.4°; Hüfte 54.3°; Rumpfneigung 18.1° | Zählwinkel Knie (Seite rechts, Umfang 35°); Knie 33.6°; Hüfte 32.3°; Rumpfneigung 12.8°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 58° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1, hipDescends=0.37, hipFollowsKnee=3.28, armsSteady=5.95",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 0.9 s | abgebrochene Wiederholung 2 von 2 (Abstieg bis 30 % der Abstiegszeit, dann zurück), Dauer 1.13 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 2,
+  "dauerS": 6.83,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S09_P009_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "entwicklung",
+  "person": "S09",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 50°); Knie 50°; Hüfte 54.7°; Rumpfneigung 20.6°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 50° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=0.9, hipDescends=0.31, hipFollowsKnee=3.6, armsSteady=8.06",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 1.37 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 7.3,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S09_P010_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "entwicklung",
+  "person": "S09",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 52°); Knie 56.2°; Hüfte 61°; Rumpfneigung 19.3°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 52° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.07, hipDescends=0.32, hipFollowsKnee=4.17, armsSteady=7.72",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 1.27 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 7.23,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S09_P011_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "entwicklung",
+  "person": "S09",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 45°); Knie 45.4°; Hüfte 56.4°; Rumpfneigung 24.7°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 45° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=0.87, hipDescends=0.29, hipFollowsKnee=3.88, armsSteady=5.95",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 0.8 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 6.8,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S10_P001_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "kalibrierung",
+  "person": "S10",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 38°); Knie 38.9°; Hüfte 40.8°; Rumpfneigung 12.1°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 38° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.08, hipDescends=0.15, hipFollowsKnee=2.2, armsSteady=9.43",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 0.64 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 7.17,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S10_P005_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "kalibrierung",
+  "person": "S10",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 38°); Knie 42°; Hüfte 46.3°; Rumpfneigung 16°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 38° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.18, hipDescends=0.14, hipFollowsKnee=3.33, armsSteady=11.07",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 0.67 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 7.37,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S10_P009_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "kalibrierung",
+  "person": "S10",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 42°); Knie 48.3°; Hüfte 48.2°; Rumpfneigung 17.5°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 42° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.05, hipDescends=0.14, hipFollowsKnee=2.09, armsSteady=6.47",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 0.74 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 7.03,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S10_P010_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "kalibrierung",
+  "person": "S10",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 47°); Knie 51.3°; Hüfte 52.1°; Rumpfneigung 15.1°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 47° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.17, hipDescends=0.14, hipFollowsKnee=1.67, armsSteady=6.87",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 0.84 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 7.17,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S11_P001_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "entwicklung",
+  "person": "S11",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 47°); Knie 53.3°; Hüfte 52.7°; Rumpfneigung 16.4°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 47° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.02, hipDescends=0.28, hipFollowsKnee=3.66, armsSteady=11.14",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 1.04 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 7,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S11_P002_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "entwicklung",
+  "person": "S11",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 41°); Knie 43.7°; Hüfte 45.7°; Rumpfneigung 17.9°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 41° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.04, hipDescends=0.18, hipFollowsKnee=2.97, armsSteady=3.14",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 1.1 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 7.33,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S11_P003_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "entwicklung",
+  "person": "S11",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 50°); Knie 54.7°; Hüfte 51°; Rumpfneigung 16.4°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 50° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.08, hipDescends=0.29, hipFollowsKnee=4.73, armsSteady=16.51",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 1.03 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 7,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S11_P005_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "entwicklung",
+  "person": "S11",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 36°); Knie 42.6°; Hüfte 47.4°; Rumpfneigung 19.3°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 36° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=0.95, hipDescends=0.16, hipFollowsKnee=4.78, armsSteady=6.31",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 2.13 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 7.4,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S11_P006_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "entwicklung",
+  "person": "S11",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 37°); Knie 38.9°; Hüfte 34.8°; Rumpfneigung 11.4°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 37° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.24, hipDescends=0.1, hipFollowsKnee=2.33, armsSteady=7.56",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 1.14 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 7.23,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "m_S11_P007_nur_abbruch",
+  "herkunft": "real_veraendert",
+  "quelle": "M",
+  "gruppe": "entwicklung",
+  "person": "S11",
+  "kategorie": "nur_abbruch",
+  "ausgefuehrteBewegung": "Goblet-Kniebeuge (Ermüdungssatz, veränderte Aufnahme)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Marker eines Bewegungsmesssystems (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 44°); Knie 51.6°; Hüfte 59°; Rumpfneigung 23.7°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 44° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.04, hipDescends=0.23, hipFollowsKnee=2.85, armsSteady=13.63",
+  "bewegungsphase": "abgebrochene Wiederholung 1 von 2 (Abstieg bis 50 % der Abstiegszeit, dann zurück), Dauer 1.07 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 6.87,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "f_F01_m04k_fremde_bewegung_back_squat",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "entwicklung",
+  "person": "F01",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Seitausfallschritt (UI-PRMD m04, Schritt zur Seite, ein Knie beugt)",
+  "gewaehlteRegel": "back_squat (Kniebeuge (Langhantel hinten))",
+  "faelschlichErkannteUebung": "Kniebeuge (Langhantel hinten) — Zählregel «back_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 69°); Knie 35.6°; Hüfte 67.7°; Rumpfneigung 36.8°; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.53) | Zählwinkel Knie (Seite rechts, Umfang 68°); Knie 54.4°; Hüfte 83.4°; Rumpfneigung 45.8°; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.69)",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 69° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=0.82, hipDescends=0.38, hipFollowsKnee=2.63, armsSteady=0.08, handsNotOverhead=0.11",
+  "bewegungsphase": "Episode 6 von 10 (Weg 8–90 %), Dauer 2.03 s | Episode 10 von 10 (Weg 11–92 %), Dauer 2 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 2,
+  "dauerS": 25.43,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Mit den Merkmalen aus Seitenansicht nicht trennbar (Kniewinkel beider Beine ähnlich, Füße am Boden, Hüfte sinkt wie bei der Kniebeuge). Nötig: Frontalansicht (Beinasymmetrie, Fußabstand quer) oder Tiefenschätzung; bis dahin als «Vorschlag – bitte bestätigen» ausweisen."
+ },
+ {
+  "fall": "f_F01_m04k_fremde_bewegung_front_squat",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "entwicklung",
+  "person": "F01",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Seitausfallschritt (UI-PRMD m04, Schritt zur Seite, ein Knie beugt)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 68°); Knie 54.4°; Hüfte 83.4°; Rumpfneigung 45.8°; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.69)",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 68° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=0.81, hipDescends=0.43, hipFollowsKnee=2.74, armsSteady=44.55",
+  "bewegungsphase": "Episode 10 von 10 (Weg 11–92 %), Dauer 2 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 25.43,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Mit den Merkmalen aus Seitenansicht nicht trennbar (Kniewinkel beider Beine ähnlich, Füße am Boden, Hüfte sinkt wie bei der Kniebeuge). Nötig: Frontalansicht (Beinasymmetrie, Fußabstand quer) oder Tiefenschätzung; bis dahin als «Vorschlag – bitte bestätigen» ausweisen."
+ },
+ {
+  "fall": "f_F01_m06k_fremde_bewegung_back_squat",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "entwicklung",
+  "person": "F01",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Stehendes Beinheben (UI-PRMD m06, ein Bein gestreckt seitlich/vorn angehoben, anderes Bein trägt)",
+  "gewaehlteRegel": "back_squat (Kniebeuge (Langhantel hinten))",
+  "faelschlichErkannteUebung": "Kniebeuge (Langhantel hinten) — Zählregel «back_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 38°); Knie 22.3°; Hüfte 54.6°; Rumpfneigung 9.1°; ein Fuß hebt 1.94 Rumpflängen ab; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.55)",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 38° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=2.38, hipDescends=0.06, hipFollowsKnee=1.08, armsSteady=0.06, handsNotOverhead=0.27",
+  "bewegungsphase": "Episode 4 von 10 (Weg 5–100 %), Dauer 3.13 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 17.73,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 1,
+   "gruende": [
+    "abhebenP80>0.5"
+   ]
+  },
+  "gegenmassnahme": "Stufe 1 (regelbasiert, in der Falte ohne diese Person angepasst) verwirft alle 1 Zählungen: abhebenP80>0.5"
+ },
+ {
+  "fall": "f_F01_m06k_fremde_bewegung_front_squat",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "entwicklung",
+  "person": "F01",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Stehendes Beinheben (UI-PRMD m06, ein Bein gestreckt seitlich/vorn angehoben, anderes Bein trägt)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 38°); Knie 22.3°; Hüfte 54.6°; Rumpfneigung 9.1°; ein Fuß hebt 1.94 Rumpflängen ab; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.55)",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 38° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=2.38, hipDescends=0.06, hipFollowsKnee=1.08, armsSteady=36.51",
+  "bewegungsphase": "Episode 4 von 10 (Weg 5–100 %), Dauer 3.13 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 17.73,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 1,
+   "gruende": [
+    "abhebenP80>0.5"
+   ]
+  },
+  "gegenmassnahme": "Stufe 1 (regelbasiert, in der Falte ohne diese Person angepasst) verwirft alle 1 Zählungen: abhebenP80>0.5"
+ },
+ {
+  "fall": "f_F01_m06k_fremde_bewegung_hip_hinge",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "entwicklung",
+  "person": "F01",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Stehendes Beinheben (UI-PRMD m06, ein Bein gestreckt seitlich/vorn angehoben, anderes Bein trägt)",
+  "gewaehlteRegel": "hip_hinge (Hip Hinge / Rumänisches Kreuzheben)",
+  "faelschlichErkannteUebung": "Hip Hinge / Rumänisches Kreuzheben — Zählregel «hip_hinge» (Zählwinkel Hüfte) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Hüfte (Seite rechts, Umfang 98°); Knie 15.3°; Hüfte 49.4°; Rumpfneigung 8.4°; ein Fuß hebt 1.84 Rumpflängen ab | Zählwinkel Hüfte (Seite rechts, Umfang 96°); Knie 15.1°; Hüfte 48.4°; Rumpfneigung 5.9°; ein Fuß hebt 1.66 Rumpflängen ab",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 98° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: hipDominant=0.21",
+  "bewegungsphase": "Episode 1 von 10 (Weg 0–83 %), Dauer 1.23 s | Episode 2 von 10 (Weg 8–84 %), Dauer 1.24 s | Episode 3 von 10 (Weg 9–77 %), Dauer 1.13 s | Episode 4 von 10 (Weg 11–78 %), Dauer 1.13 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 10,
+  "dauerS": 17.73,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 10,
+   "gruende": [
+    "abhebenP80>0.5"
+   ]
+  },
+  "gegenmassnahme": "Stufe 1 (regelbasiert, in der Falte ohne diese Person angepasst) verwirft alle 10 Zählungen: abhebenP80>0.5"
+ },
+ {
+  "fall": "f_F01_m06k_fremde_bewegung_lunge",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "entwicklung",
+  "person": "F01",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Stehendes Beinheben (UI-PRMD m06, ein Bein gestreckt seitlich/vorn angehoben, anderes Bein trägt)",
+  "gewaehlteRegel": "lunge (Ausfallschritt)",
+  "faelschlichErkannteUebung": "Ausfallschritt — Zählregel «lunge» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 38°); Knie 22.3°; Hüfte 54.6°; Rumpfneigung 9.1°; ein Fuß hebt 1.94 Rumpflängen ab; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.55)",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 38° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=2.38, hipDescends=0.06, hipFollowsKnee=1.08, armsSteady=0.06, handsNotOverhead=0.27, stepStance=1.93, feetStayDown=0.06",
+  "bewegungsphase": "Episode 4 von 10 (Weg 5–100 %), Dauer 3.13 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 17.73,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 1,
+   "gruende": [
+    "abhebenP80>0.5"
+   ]
+  },
+  "gegenmassnahme": "Stufe 1 (regelbasiert, in der Falte ohne diese Person angepasst) verwirft alle 1 Zählungen: abhebenP80>0.5"
+ },
+ {
+  "fall": "f_F01_m06k_fremde_bewegung_kettlebell_swing",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "entwicklung",
+  "person": "F01",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Stehendes Beinheben (UI-PRMD m06, ein Bein gestreckt seitlich/vorn angehoben, anderes Bein trägt)",
+  "gewaehlteRegel": "kettlebell_swing (Kettlebell-Schwung)",
+  "faelschlichErkannteUebung": "Kettlebell-Schwung — Zählregel «kettlebell_swing» (Zählwinkel Hüfte) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Hüfte (Seite rechts, Umfang 98°); Knie 15.3°; Hüfte 49.4°; Rumpfneigung 8.4°; ein Fuß hebt 1.84 Rumpflängen ab | Zählwinkel Hüfte (Seite rechts, Umfang 96°); Knie 15.1°; Hüfte 48.4°; Rumpfneigung 5.9°; ein Fuß hebt 1.66 Rumpflängen ab",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 98° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: hipDominant=0.21, handsForward=0.34",
+  "bewegungsphase": "Episode 1 von 10 (Weg 0–83 %), Dauer 1.23 s | Episode 2 von 10 (Weg 8–84 %), Dauer 1.24 s | Episode 3 von 10 (Weg 9–77 %), Dauer 1.13 s | Episode 4 von 10 (Weg 11–78 %), Dauer 1.13 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 10,
+  "dauerS": 17.73,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 10,
+   "gruende": [
+    "abhebenP80>0.5"
+   ]
+  },
+  "gegenmassnahme": "Stufe 1 (regelbasiert, in der Falte ohne diese Person angepasst) verwirft alle 10 Zählungen: abhebenP80>0.5"
+ },
+ {
+  "fall": "f_F02_m04k_fremde_bewegung_back_squat",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "kalibrierung",
+  "person": "F02",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Seitausfallschritt (UI-PRMD m04, Schritt zur Seite, ein Knie beugt)",
+  "gewaehlteRegel": "back_squat (Kniebeuge (Langhantel hinten))",
+  "faelschlichErkannteUebung": "Kniebeuge (Langhantel hinten) — Zählregel «back_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 68°); Knie 79.7°; Hüfte 93.1°; Rumpfneigung 31.4°; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.69) | Zählwinkel Knie (Seite rechts, Umfang 105°); Knie 116.2°; Hüfte 133.5°; Rumpfneigung 40.5°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 68° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.11, hipDescends=0.66, hipFollowsKnee=3.73, armsSteady=0.07, handsNotOverhead=0.32",
+  "bewegungsphase": "Episode 1 von 10 (Weg 0–71 %), Dauer 1.67 s | Episode 2 von 10 (Weg 11–82 %), Dauer 2.17 s | Episode 3 von 10 (Weg 6–82 %), Dauer 2.3 s | Episode 4 von 10 (Weg 2–82 %), Dauer 2.46 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 10,
+  "dauerS": 32.6,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Mit den Merkmalen aus Seitenansicht nicht trennbar (Kniewinkel beider Beine ähnlich, Füße am Boden, Hüfte sinkt wie bei der Kniebeuge). Nötig: Frontalansicht (Beinasymmetrie, Fußabstand quer) oder Tiefenschätzung; bis dahin als «Vorschlag – bitte bestätigen» ausweisen."
+ },
+ {
+  "fall": "f_F02_m04k_fremde_bewegung_front_squat",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "kalibrierung",
+  "person": "F02",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Seitausfallschritt (UI-PRMD m04, Schritt zur Seite, ein Knie beugt)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 104°); Knie 113.2°; Hüfte 129.6°; Rumpfneigung 40.5° | Zählwinkel Knie (Seite rechts, Umfang 98°); Knie 103.4°; Hüfte 127.2°; Rumpfneigung 43.9°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 104° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1, hipDescends=0.99, hipFollowsKnee=2.75, armsSteady=33.45",
+  "bewegungsphase": "Episode 3 von 10 (Weg 6–82 %), Dauer 2.3 s | Episode 4 von 10 (Weg 2–82 %), Dauer 2.46 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 2,
+  "dauerS": 32.6,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Mit den Merkmalen aus Seitenansicht nicht trennbar (Kniewinkel beider Beine ähnlich, Füße am Boden, Hüfte sinkt wie bei der Kniebeuge). Nötig: Frontalansicht (Beinasymmetrie, Fußabstand quer) oder Tiefenschätzung; bis dahin als «Vorschlag – bitte bestätigen» ausweisen."
+ },
+ {
+  "fall": "f_F02_m06k_fremde_bewegung_back_squat",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "kalibrierung",
+  "person": "F02",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Stehendes Beinheben (UI-PRMD m06, ein Bein gestreckt seitlich/vorn angehoben, anderes Bein trägt)",
+  "gewaehlteRegel": "back_squat (Kniebeuge (Langhantel hinten))",
+  "faelschlichErkannteUebung": "Kniebeuge (Langhantel hinten) — Zählregel «back_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 42°); Knie 27°; Hüfte 55.7°; Rumpfneigung 9.6°; ein Fuß hebt 2.28 Rumpflängen ab; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.57) | Zählwinkel Knie (Seite rechts, Umfang 37°); Knie 23.2°; Hüfte 51.2°; Rumpfneigung 8.8°; ein Fuß hebt 2.39 Rumpflängen ab",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 42° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.95, hipDescends=0.06, hipFollowsKnee=0.86, armsSteady=0.01, handsNotOverhead=0.34",
+  "bewegungsphase": "Episode 5 von 10 (Weg 9–81 %), Dauer 1.33 s | Episode 9 von 10 (Weg 9–87 %), Dauer 1.46 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 2,
+  "dauerS": 19.8,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 2,
+   "gruende": [
+    "abhebenP80>0.5"
+   ]
+  },
+  "gegenmassnahme": "Stufe 1 (regelbasiert, in der Falte ohne diese Person angepasst) verwirft alle 2 Zählungen: abhebenP80>0.5"
+ },
+ {
+  "fall": "f_F02_m06k_fremde_bewegung_front_squat",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "kalibrierung",
+  "person": "F02",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Stehendes Beinheben (UI-PRMD m06, ein Bein gestreckt seitlich/vorn angehoben, anderes Bein trägt)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 42°); Knie 27°; Hüfte 55.7°; Rumpfneigung 9.6°; ein Fuß hebt 2.28 Rumpflängen ab; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.57)",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 42° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.95, hipDescends=0.06, hipFollowsKnee=0.86, armsSteady=19.36",
+  "bewegungsphase": "Episode 5 von 10 (Weg 9–81 %), Dauer 1.33 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 19.8,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 1,
+   "gruende": [
+    "abhebenP80>0.5"
+   ]
+  },
+  "gegenmassnahme": "Stufe 1 (regelbasiert, in der Falte ohne diese Person angepasst) verwirft alle 1 Zählungen: abhebenP80>0.5"
+ },
+ {
+  "fall": "f_F02_m06k_fremde_bewegung_hip_hinge",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "kalibrierung",
+  "person": "F02",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Stehendes Beinheben (UI-PRMD m06, ein Bein gestreckt seitlich/vorn angehoben, anderes Bein trägt)",
+  "gewaehlteRegel": "hip_hinge (Hip Hinge / Rumänisches Kreuzheben)",
+  "faelschlichErkannteUebung": "Hip Hinge / Rumänisches Kreuzheben — Zählregel «hip_hinge» (Zählwinkel Hüfte) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Hüfte (Seite rechts, Umfang 104°); Knie 14.1°; Hüfte 53.1°; Rumpfneigung 5.5°; ein Fuß hebt 2.27 Rumpflängen ab | Zählwinkel Hüfte (Seite rechts, Umfang 106°); Knie 11.9°; Hüfte 54.6°; Rumpfneigung 7.6°; ein Fuß hebt 2.3 Rumpflängen ab",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 104° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: hipDominant=0.22",
+  "bewegungsphase": "Episode 1 von 10 (Weg 15–70 %), Dauer 1.04 s | Episode 2 von 10 (Weg 12–71 %), Dauer 1.1 s | Episode 3 von 10 (Weg 14–71 %), Dauer 1.07 s | Episode 4 von 10 (Weg 15–72 %), Dauer 1.07 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 10,
+  "dauerS": 19.8,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 10,
+   "gruende": [
+    "abhebenP80>0.5"
+   ]
+  },
+  "gegenmassnahme": "Stufe 1 (regelbasiert, in der Falte ohne diese Person angepasst) verwirft alle 10 Zählungen: abhebenP80>0.5"
+ },
+ {
+  "fall": "f_F02_m06k_fremde_bewegung_lunge",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "kalibrierung",
+  "person": "F02",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Stehendes Beinheben (UI-PRMD m06, ein Bein gestreckt seitlich/vorn angehoben, anderes Bein trägt)",
+  "gewaehlteRegel": "lunge (Ausfallschritt)",
+  "faelschlichErkannteUebung": "Ausfallschritt — Zählregel «lunge» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 42°); Knie 27°; Hüfte 55.7°; Rumpfneigung 9.6°; ein Fuß hebt 2.28 Rumpflängen ab; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.57) | Zählwinkel Knie (Seite rechts, Umfang 37°); Knie 23.2°; Hüfte 51.2°; Rumpfneigung 8.8°; ein Fuß hebt 2.39 Rumpflängen ab",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 42° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.95, hipDescends=0.06, hipFollowsKnee=0.86, armsSteady=0.01, handsNotOverhead=0.34, stepStance=1.93, feetStayDown=0.04",
+  "bewegungsphase": "Episode 5 von 10 (Weg 9–81 %), Dauer 1.33 s | Episode 9 von 10 (Weg 9–87 %), Dauer 1.46 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 2,
+  "dauerS": 19.8,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 2,
+   "gruende": [
+    "abhebenP80>0.5"
+   ]
+  },
+  "gegenmassnahme": "Stufe 1 (regelbasiert, in der Falte ohne diese Person angepasst) verwirft alle 2 Zählungen: abhebenP80>0.5"
+ },
+ {
+  "fall": "f_F02_m06k_fremde_bewegung_kettlebell_swing",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "kalibrierung",
+  "person": "F02",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Stehendes Beinheben (UI-PRMD m06, ein Bein gestreckt seitlich/vorn angehoben, anderes Bein trägt)",
+  "gewaehlteRegel": "kettlebell_swing (Kettlebell-Schwung)",
+  "faelschlichErkannteUebung": "Kettlebell-Schwung — Zählregel «kettlebell_swing» (Zählwinkel Hüfte) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Hüfte (Seite rechts, Umfang 104°); Knie 14.1°; Hüfte 53.1°; Rumpfneigung 5.5°; ein Fuß hebt 2.27 Rumpflängen ab | Zählwinkel Hüfte (Seite rechts, Umfang 106°); Knie 11.9°; Hüfte 54.6°; Rumpfneigung 7.6°; ein Fuß hebt 2.3 Rumpflängen ab",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 104° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: hipDominant=0.22, handsForward=0.4",
+  "bewegungsphase": "Episode 1 von 10 (Weg 15–70 %), Dauer 1.04 s | Episode 2 von 10 (Weg 12–71 %), Dauer 1.1 s | Episode 3 von 10 (Weg 14–71 %), Dauer 1.07 s | Episode 4 von 10 (Weg 15–72 %), Dauer 1.07 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 10,
+  "dauerS": 19.8,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 10,
+   "gruende": [
+    "abhebenP80>0.5"
+   ]
+  },
+  "gegenmassnahme": "Stufe 1 (regelbasiert, in der Falte ohne diese Person angepasst) verwirft alle 10 Zählungen: abhebenP80>0.5"
+ },
+ {
+  "fall": "f_F03_m04k_fremde_bewegung_back_squat",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "entwicklung",
+  "person": "F03",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Seitausfallschritt (UI-PRMD m04, Schritt zur Seite, ein Knie beugt)",
+  "gewaehlteRegel": "back_squat (Kniebeuge (Langhantel hinten))",
+  "faelschlichErkannteUebung": "Kniebeuge (Langhantel hinten) — Zählregel «back_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 80°); Knie 46.4°; Hüfte 65.1°; Rumpfneigung 32.5°; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.34) | Zählwinkel Knie (Seite rechts, Umfang 86°); Knie 54.2°; Hüfte 65.1°; Rumpfneigung 33.9°; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.32)",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 80° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.05, hipDescends=0.59, hipFollowsKnee=2.41, armsSteady=-0.01, handsNotOverhead=0.39",
+  "bewegungsphase": "Episode 1 von 10 (Weg 0–84 %), Dauer 2.53 s | Episode 2 von 10 (Weg 17–84 %), Dauer 2.73 s | Episode 3 von 10 (Weg 9–75 %), Dauer 2.66 s | Episode 4 von 10 (Weg 13–80 %), Dauer 2.54 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 10,
+  "dauerS": 36.9,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Mit den Merkmalen aus Seitenansicht nicht trennbar (Kniewinkel beider Beine ähnlich, Füße am Boden, Hüfte sinkt wie bei der Kniebeuge). Nötig: Frontalansicht (Beinasymmetrie, Fußabstand quer) oder Tiefenschätzung; bis dahin als «Vorschlag – bitte bestätigen» ausweisen."
+ },
+ {
+  "fall": "f_F03_m04k_fremde_bewegung_front_squat",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "entwicklung",
+  "person": "F03",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Seitausfallschritt (UI-PRMD m04, Schritt zur Seite, ein Knie beugt)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 86°); Knie 54.2°; Hüfte 65.1°; Rumpfneigung 33.9°; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.32) | Zählwinkel Knie (Seite rechts, Umfang 86°); Knie 58.1°; Hüfte 70.8°; Rumpfneigung 36.7°; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.4)",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 86° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.07, hipDescends=0.51, hipFollowsKnee=1.75, armsSteady=48.72",
+  "bewegungsphase": "Episode 2 von 10 (Weg 17–84 %), Dauer 2.73 s | Episode 3 von 10 (Weg 9–75 %), Dauer 2.66 s | Episode 4 von 10 (Weg 13–80 %), Dauer 2.54 s | Episode 5 von 10 (Weg 16–82 %), Dauer 2.43 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 9,
+  "dauerS": 36.9,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Mit den Merkmalen aus Seitenansicht nicht trennbar (Kniewinkel beider Beine ähnlich, Füße am Boden, Hüfte sinkt wie bei der Kniebeuge). Nötig: Frontalansicht (Beinasymmetrie, Fußabstand quer) oder Tiefenschätzung; bis dahin als «Vorschlag – bitte bestätigen» ausweisen."
+ },
+ {
+  "fall": "f_F03_m06k_fremde_bewegung_hip_hinge",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "entwicklung",
+  "person": "F03",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Stehendes Beinheben (UI-PRMD m06, ein Bein gestreckt seitlich/vorn angehoben, anderes Bein trägt)",
+  "gewaehlteRegel": "hip_hinge (Hip Hinge / Rumänisches Kreuzheben)",
+  "faelschlichErkannteUebung": "Hip Hinge / Rumänisches Kreuzheben — Zählregel «hip_hinge» (Zählwinkel Hüfte) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Hüfte (Seite rechts, Umfang 93°); Knie 20.6°; Hüfte 47.4°; Rumpfneigung 10.7°; ein Fuß hebt 1.71 Rumpflängen ab | Zählwinkel Hüfte (Seite rechts, Umfang 91°); Knie 15.6°; Hüfte 48.3°; Rumpfneigung 6.5°; ein Fuß hebt 1.7 Rumpflängen ab; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.55)",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 93° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: hipDominant=0.2",
+  "bewegungsphase": "Episode 1 von 10 (Weg 11–73 %), Dauer 1.4 s | Episode 2 von 10 (Weg 20–77 %), Dauer 1.47 s | Episode 3 von 10 (Weg 13–71 %), Dauer 1.47 s | Episode 4 von 10 (Weg 14–71 %), Dauer 1.43 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 10,
+  "dauerS": 26.77,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 10,
+   "gruende": [
+    "abhebenP80>0.5"
+   ]
+  },
+  "gegenmassnahme": "Stufe 1 (regelbasiert, in der Falte ohne diese Person angepasst) verwirft alle 10 Zählungen: abhebenP80>0.5"
+ },
+ {
+  "fall": "f_F03_m06k_fremde_bewegung_kettlebell_swing",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "entwicklung",
+  "person": "F03",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Stehendes Beinheben (UI-PRMD m06, ein Bein gestreckt seitlich/vorn angehoben, anderes Bein trägt)",
+  "gewaehlteRegel": "kettlebell_swing (Kettlebell-Schwung)",
+  "faelschlichErkannteUebung": "Kettlebell-Schwung — Zählregel «kettlebell_swing» (Zählwinkel Hüfte) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Hüfte (Seite rechts, Umfang 93°); Knie 20.6°; Hüfte 47.4°; Rumpfneigung 10.7°; ein Fuß hebt 1.71 Rumpflängen ab | Zählwinkel Hüfte (Seite rechts, Umfang 91°); Knie 15.6°; Hüfte 48.3°; Rumpfneigung 6.5°; ein Fuß hebt 1.7 Rumpflängen ab; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.55)",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 93° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: hipDominant=0.2, handsForward=0.61",
+  "bewegungsphase": "Episode 1 von 10 (Weg 11–73 %), Dauer 1.4 s | Episode 2 von 10 (Weg 20–77 %), Dauer 1.47 s | Episode 3 von 10 (Weg 13–71 %), Dauer 1.47 s | Episode 4 von 10 (Weg 14–71 %), Dauer 1.43 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 10,
+  "dauerS": 26.77,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 10,
+   "gruende": [
+    "abhebenP80>0.5"
+   ]
+  },
+  "gegenmassnahme": "Stufe 1 (regelbasiert, in der Falte ohne diese Person angepasst) verwirft alle 10 Zählungen: abhebenP80>0.5"
+ },
+ {
+  "fall": "f_F04_m04k_fremde_bewegung_back_squat",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "entwicklung",
+  "person": "F04",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Seitausfallschritt (UI-PRMD m04, Schritt zur Seite, ein Knie beugt)",
+  "gewaehlteRegel": "back_squat (Kniebeuge (Langhantel hinten))",
+  "faelschlichErkannteUebung": "Kniebeuge (Langhantel hinten) — Zählregel «back_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 79°); Knie 57.4°; Hüfte 56.4°; Rumpfneigung 30.8°; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.55) | Zählwinkel Knie (Seite rechts, Umfang 86°); Knie 59.4°; Hüfte 65.3°; Rumpfneigung 31.8°; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.54)",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 79° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1, hipDescends=0.61, hipFollowsKnee=2.55, armsSteady=0.01, handsNotOverhead=0.35",
+  "bewegungsphase": "Episode 1 von 10 (Weg 0–81 %), Dauer 1.57 s | Episode 2 von 10 (Weg 11–83 %), Dauer 1.63 s | Episode 3 von 10 (Weg 14–84 %), Dauer 1.63 s | Episode 4 von 10 (Weg 12–81 %), Dauer 1.57 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 10,
+  "dauerS": 23.67,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Mit den Merkmalen aus Seitenansicht nicht trennbar (Kniewinkel beider Beine ähnlich, Füße am Boden, Hüfte sinkt wie bei der Kniebeuge). Nötig: Frontalansicht (Beinasymmetrie, Fußabstand quer) oder Tiefenschätzung; bis dahin als «Vorschlag – bitte bestätigen» ausweisen."
+ },
+ {
+  "fall": "f_F04_m06k_fremde_bewegung_hip_hinge",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "entwicklung",
+  "person": "F04",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Stehendes Beinheben (UI-PRMD m06, ein Bein gestreckt seitlich/vorn angehoben, anderes Bein trägt)",
+  "gewaehlteRegel": "hip_hinge (Hip Hinge / Rumänisches Kreuzheben)",
+  "faelschlichErkannteUebung": "Hip Hinge / Rumänisches Kreuzheben — Zählregel «hip_hinge» (Zählwinkel Hüfte) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Hüfte (Seite rechts, Umfang 80°); Knie 10.4°; Hüfte 40.6°; Rumpfneigung 5.9°; ein Fuß hebt 1.54 Rumpflängen ab | Zählwinkel Hüfte (Seite rechts, Umfang 89°); Knie 11.9°; Hüfte 49.9°; Rumpfneigung 9.7°; ein Fuß hebt 1.66 Rumpflängen ab; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.51)",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 80° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: hipDominant=0.04",
+  "bewegungsphase": "Episode 1 von 10 (Weg 9–70 %), Dauer 1.17 s | Episode 2 von 10 (Weg 0–77 %), Dauer 2.07 s | Episode 3 von 10 (Weg 29–79 %), Dauer 1.07 s | Episode 4 von 10 (Weg 0–74 %), Dauer 2.04 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 10,
+  "dauerS": 22.87,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 10,
+   "gruende": [
+    "abhebenP80>0.5"
+   ]
+  },
+  "gegenmassnahme": "Stufe 1 (regelbasiert, in der Falte ohne diese Person angepasst) verwirft alle 10 Zählungen: abhebenP80>0.5"
+ },
+ {
+  "fall": "f_F04_m06k_fremde_bewegung_kettlebell_swing",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "entwicklung",
+  "person": "F04",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Stehendes Beinheben (UI-PRMD m06, ein Bein gestreckt seitlich/vorn angehoben, anderes Bein trägt)",
+  "gewaehlteRegel": "kettlebell_swing (Kettlebell-Schwung)",
+  "faelschlichErkannteUebung": "Kettlebell-Schwung — Zählregel «kettlebell_swing» (Zählwinkel Hüfte) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Hüfte (Seite rechts, Umfang 80°); Knie 10.4°; Hüfte 40.6°; Rumpfneigung 5.9°; ein Fuß hebt 1.54 Rumpflängen ab | Zählwinkel Hüfte (Seite rechts, Umfang 89°); Knie 11.9°; Hüfte 49.9°; Rumpfneigung 9.7°; ein Fuß hebt 1.66 Rumpflängen ab; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.51)",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 80° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: hipDominant=0.04, handsForward=0.46",
+  "bewegungsphase": "Episode 1 von 10 (Weg 9–70 %), Dauer 1.17 s | Episode 2 von 10 (Weg 0–77 %), Dauer 2.07 s | Episode 3 von 10 (Weg 29–79 %), Dauer 1.07 s | Episode 4 von 10 (Weg 0–74 %), Dauer 2.04 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 10,
+  "dauerS": 22.87,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 10,
+   "gruende": [
+    "abhebenP80>0.5"
+   ]
+  },
+  "gegenmassnahme": "Stufe 1 (regelbasiert, in der Falte ohne diese Person angepasst) verwirft alle 10 Zählungen: abhebenP80>0.5"
+ },
+ {
+  "fall": "f_F07_m04k_fremde_bewegung_hip_hinge",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "kalibrierung",
+  "person": "F07",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Seitausfallschritt (UI-PRMD m04, Schritt zur Seite, ein Knie beugt)",
+  "gewaehlteRegel": "hip_hinge (Hip Hinge / Rumänisches Kreuzheben)",
+  "faelschlichErkannteUebung": "Hip Hinge / Rumänisches Kreuzheben — Zählregel «hip_hinge» (Zählwinkel Hüfte) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Hüfte (Seite rechts, Umfang 37°); Knie 38.9°; Hüfte 60.1°; Rumpfneigung 32.8°; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.24)",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 37° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: hipDominant=0.06",
+  "bewegungsphase": "Episode 5 von 10 (Weg 0–89 %), Dauer 10.3 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 36.13,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Mit den Merkmalen aus Seitenansicht nicht trennbar (Kniewinkel beider Beine ähnlich, Füße am Boden, Hüfte sinkt wie bei der Kniebeuge). Nötig: Frontalansicht (Beinasymmetrie, Fußabstand quer) oder Tiefenschätzung; bis dahin als «Vorschlag – bitte bestätigen» ausweisen."
+ },
+ {
+  "fall": "f_F07_m04k_fremde_bewegung_kettlebell_swing",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "kalibrierung",
+  "person": "F07",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Seitausfallschritt (UI-PRMD m04, Schritt zur Seite, ein Knie beugt)",
+  "gewaehlteRegel": "kettlebell_swing (Kettlebell-Schwung)",
+  "faelschlichErkannteUebung": "Kettlebell-Schwung — Zählregel «kettlebell_swing» (Zählwinkel Hüfte) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Hüfte (Seite rechts, Umfang 37°); Knie 38.9°; Hüfte 60.1°; Rumpfneigung 32.8°; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.24)",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 37° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: hipDominant=0.06, handsForward=0.35",
+  "bewegungsphase": "Episode 5 von 10 (Weg 0–89 %), Dauer 10.3 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 36.13,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Mit den Merkmalen aus Seitenansicht nicht trennbar (Kniewinkel beider Beine ähnlich, Füße am Boden, Hüfte sinkt wie bei der Kniebeuge). Nötig: Frontalansicht (Beinasymmetrie, Fußabstand quer) oder Tiefenschätzung; bis dahin als «Vorschlag – bitte bestätigen» ausweisen."
+ },
+ {
+  "fall": "f_F08_m04k_fremde_bewegung_back_squat",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "entwicklung",
+  "person": "F08",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Seitausfallschritt (UI-PRMD m04, Schritt zur Seite, ein Knie beugt)",
+  "gewaehlteRegel": "back_squat (Kniebeuge (Langhantel hinten))",
+  "faelschlichErkannteUebung": "Kniebeuge (Langhantel hinten) — Zählregel «back_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 90°); Knie 99.7°; Hüfte 103°; Rumpfneigung 33.9° | Zählwinkel Knie (Seite rechts, Umfang 94°); Knie 90.4°; Hüfte 101.7°; Rumpfneigung 34.7°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 90° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=0.92, hipDescends=0.53, hipFollowsKnee=1.71, armsSteady=0, handsNotOverhead=0.19",
+  "bewegungsphase": "Episode 1 von 10 (Weg 0–86 %), Dauer 1.7 s | Episode 2 von 10 (Weg 8–86 %), Dauer 1.83 s | Episode 3 von 10 (Weg 10–88 %), Dauer 1.83 s | Episode 4 von 10 (Weg 0–87 %), Dauer 2.07 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 10,
+  "dauerS": 24.33,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Mit den Merkmalen aus Seitenansicht nicht trennbar (Kniewinkel beider Beine ähnlich, Füße am Boden, Hüfte sinkt wie bei der Kniebeuge). Nötig: Frontalansicht (Beinasymmetrie, Fußabstand quer) oder Tiefenschätzung; bis dahin als «Vorschlag – bitte bestätigen» ausweisen."
+ },
+ {
+  "fall": "f_F08_m04k_fremde_bewegung_front_squat",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "entwicklung",
+  "person": "F08",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Seitausfallschritt (UI-PRMD m04, Schritt zur Seite, ein Knie beugt)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 81°); Knie 52.4°; Hüfte 81.4°; Rumpfneigung 40.3°; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.4)",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 81° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=0.81, hipDescends=0.47, hipFollowsKnee=1.98, armsSteady=46.46",
+  "bewegungsphase": "Episode 7 von 10 (Weg 6–91 %), Dauer 1.96 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 24.33,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Mit den Merkmalen aus Seitenansicht nicht trennbar (Kniewinkel beider Beine ähnlich, Füße am Boden, Hüfte sinkt wie bei der Kniebeuge). Nötig: Frontalansicht (Beinasymmetrie, Fußabstand quer) oder Tiefenschätzung; bis dahin als «Vorschlag – bitte bestätigen» ausweisen."
+ },
+ {
+  "fall": "f_F08_m06k_fremde_bewegung_back_squat",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "entwicklung",
+  "person": "F08",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Stehendes Beinheben (UI-PRMD m06, ein Bein gestreckt seitlich/vorn angehoben, anderes Bein trägt)",
+  "gewaehlteRegel": "back_squat (Kniebeuge (Langhantel hinten))",
+  "faelschlichErkannteUebung": "Kniebeuge (Langhantel hinten) — Zählregel «back_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 36°); Knie 26°; Hüfte 46°; Rumpfneigung 11.5°; ein Fuß hebt 1.53 Rumpflängen ab",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 36° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.44, hipDescends=0.08, hipFollowsKnee=1.98, armsSteady=-0.05, handsNotOverhead=0.15",
+  "bewegungsphase": "Episode 10 von 10 (Weg 11–85 %), Dauer 1.33 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 17.73,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 1,
+   "gruende": [
+    "abhebenP80>0.5"
+   ]
+  },
+  "gegenmassnahme": "Stufe 1 (regelbasiert, in der Falte ohne diese Person angepasst) verwirft alle 1 Zählungen: abhebenP80>0.5"
+ },
+ {
+  "fall": "f_F08_m06k_fremde_bewegung_front_squat",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "entwicklung",
+  "person": "F08",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Stehendes Beinheben (UI-PRMD m06, ein Bein gestreckt seitlich/vorn angehoben, anderes Bein trägt)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 36°); Knie 26°; Hüfte 46°; Rumpfneigung 11.5°; ein Fuß hebt 1.53 Rumpflängen ab",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 36° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.44, hipDescends=0.08, hipFollowsKnee=1.98, armsSteady=34.14",
+  "bewegungsphase": "Episode 10 von 10 (Weg 11–85 %), Dauer 1.33 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 17.73,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 1,
+   "gruende": [
+    "abhebenP80>0.5"
+   ]
+  },
+  "gegenmassnahme": "Stufe 1 (regelbasiert, in der Falte ohne diese Person angepasst) verwirft alle 1 Zählungen: abhebenP80>0.5"
+ },
+ {
+  "fall": "f_F08_m06k_fremde_bewegung_hip_hinge",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "entwicklung",
+  "person": "F08",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Stehendes Beinheben (UI-PRMD m06, ein Bein gestreckt seitlich/vorn angehoben, anderes Bein trägt)",
+  "gewaehlteRegel": "hip_hinge (Hip Hinge / Rumänisches Kreuzheben)",
+  "faelschlichErkannteUebung": "Hip Hinge / Rumänisches Kreuzheben — Zählregel «hip_hinge» (Zählwinkel Hüfte) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Hüfte (Seite rechts, Umfang 64°); Knie 17.3°; Hüfte 34.3°; Rumpfneigung 6.7°; ein Fuß hebt 1.27 Rumpflängen ab | Zählwinkel Hüfte (Seite rechts, Umfang 89°); Knie 17.9°; Hüfte 41.6°; Rumpfneigung 9.1°; ein Fuß hebt 1.39 Rumpflängen ab",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 64° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: hipDominant=0.26",
+  "bewegungsphase": "Episode 1 von 10 (Weg 0–52 %), Dauer 0.7 s | Episode 2 von 10 (Weg 18–68 %), Dauer 0.9 s | Episode 3 von 10 (Weg 22–74 %), Dauer 0.9 s | Episode 4 von 10 (Weg 15–71 %), Dauer 0.94 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 10,
+  "dauerS": 17.73,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 10,
+   "gruende": [
+    "abhebenP80>0.5"
+   ]
+  },
+  "gegenmassnahme": "Stufe 1 (regelbasiert, in der Falte ohne diese Person angepasst) verwirft alle 10 Zählungen: abhebenP80>0.5"
+ },
+ {
+  "fall": "f_F08_m06k_fremde_bewegung_lunge",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "entwicklung",
+  "person": "F08",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Stehendes Beinheben (UI-PRMD m06, ein Bein gestreckt seitlich/vorn angehoben, anderes Bein trägt)",
+  "gewaehlteRegel": "lunge (Ausfallschritt)",
+  "faelschlichErkannteUebung": "Ausfallschritt — Zählregel «lunge» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 36°); Knie 26°; Hüfte 46°; Rumpfneigung 11.5°; ein Fuß hebt 1.53 Rumpflängen ab",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 36° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.44, hipDescends=0.08, hipFollowsKnee=1.98, armsSteady=-0.05, handsNotOverhead=0.15, stepStance=1.81, feetStayDown=0.03",
+  "bewegungsphase": "Episode 10 von 10 (Weg 11–85 %), Dauer 1.33 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 17.73,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 1,
+   "gruende": [
+    "abhebenP80>0.5"
+   ]
+  },
+  "gegenmassnahme": "Stufe 1 (regelbasiert, in der Falte ohne diese Person angepasst) verwirft alle 1 Zählungen: abhebenP80>0.5"
+ },
+ {
+  "fall": "f_F08_m06k_fremde_bewegung_kettlebell_swing",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "entwicklung",
+  "person": "F08",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Stehendes Beinheben (UI-PRMD m06, ein Bein gestreckt seitlich/vorn angehoben, anderes Bein trägt)",
+  "gewaehlteRegel": "kettlebell_swing (Kettlebell-Schwung)",
+  "faelschlichErkannteUebung": "Kettlebell-Schwung — Zählregel «kettlebell_swing» (Zählwinkel Hüfte) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Hüfte (Seite rechts, Umfang 64°); Knie 17.3°; Hüfte 34.3°; Rumpfneigung 6.7°; ein Fuß hebt 1.27 Rumpflängen ab | Zählwinkel Hüfte (Seite rechts, Umfang 89°); Knie 17.9°; Hüfte 41.6°; Rumpfneigung 9.1°; ein Fuß hebt 1.39 Rumpflängen ab",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 64° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: hipDominant=0.26, handsForward=0.29",
+  "bewegungsphase": "Episode 1 von 10 (Weg 0–52 %), Dauer 0.7 s | Episode 2 von 10 (Weg 18–68 %), Dauer 0.9 s | Episode 3 von 10 (Weg 22–74 %), Dauer 0.9 s | Episode 4 von 10 (Weg 15–71 %), Dauer 0.94 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 10,
+  "dauerS": 17.73,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 10,
+   "gruende": [
+    "abhebenP80>0.5"
+   ]
+  },
+  "gegenmassnahme": "Stufe 1 (regelbasiert, in der Falte ohne diese Person angepasst) verwirft alle 10 Zählungen: abhebenP80>0.5"
+ },
+ {
+  "fall": "f_F09_m04k_fremde_bewegung_back_squat",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "entwicklung",
+  "person": "F09",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Seitausfallschritt (UI-PRMD m04, Schritt zur Seite, ein Knie beugt)",
+  "gewaehlteRegel": "back_squat (Kniebeuge (Langhantel hinten))",
+  "faelschlichErkannteUebung": "Kniebeuge (Langhantel hinten) — Zählregel «back_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite rechts, Umfang 60°); Knie 44.8°; Hüfte 31.6°; Rumpfneigung 25.1°; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.67) | Zählwinkel Knie (Seite rechts, Umfang 65°); Knie 43.3°; Hüfte 37.7°; Rumpfneigung 26.8°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 60° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=0.94, hipDescends=0.38, hipFollowsKnee=3.8, armsSteady=0.03, handsNotOverhead=0.33",
+  "bewegungsphase": "Episode 1 von 10 (Weg 1–80 %), Dauer 2 s | Episode 2 von 10 (Weg 17–79 %), Dauer 1.94 s | Episode 3 von 10 (Weg 15–82 %), Dauer 2.1 s | Episode 5 von 10 (Weg 23–82 %), Dauer 1.84 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.6,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 7,
+  "dauerS": 31.33,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Mit den Merkmalen aus Seitenansicht nicht trennbar (Kniewinkel beider Beine ähnlich, Füße am Boden, Hüfte sinkt wie bei der Kniebeuge). Nötig: Frontalansicht (Beinasymmetrie, Fußabstand quer) oder Tiefenschätzung; bis dahin als «Vorschlag – bitte bestätigen» ausweisen."
+ },
+ {
+  "fall": "f_F09_m06k_fremde_bewegung_hip_hinge",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "entwicklung",
+  "person": "F09",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Stehendes Beinheben (UI-PRMD m06, ein Bein gestreckt seitlich/vorn angehoben, anderes Bein trägt)",
+  "gewaehlteRegel": "hip_hinge (Hip Hinge / Rumänisches Kreuzheben)",
+  "faelschlichErkannteUebung": "Hip Hinge / Rumänisches Kreuzheben — Zählregel «hip_hinge» (Zählwinkel Hüfte) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Hüfte (Seite rechts, Umfang 87°); Knie 13.1°; Hüfte 53.6°; Rumpfneigung 11.1°; ein Fuß hebt 2.09 Rumpflängen ab; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.67) | Zählwinkel Hüfte (Seite rechts, Umfang 92°); Knie 11.9°; Hüfte 44.8°; Rumpfneigung 6.1°; ein Fuß hebt 2 Rumpflängen ab",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 87° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: hipDominant=0.03",
+  "bewegungsphase": "Episode 1 von 10 (Weg 11–70 %), Dauer 0.97 s | Episode 2 von 10 (Weg 21–76 %), Dauer 1 s | Episode 3 von 10 (Weg 26–78 %), Dauer 0.97 s | Episode 4 von 10 (Weg 23–75 %), Dauer 0.97 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.61,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 10,
+  "dauerS": 19.1,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 10,
+   "gruende": [
+    "abhebenP80>0.5"
+   ]
+  },
+  "gegenmassnahme": "Stufe 1 (regelbasiert, in der Falte ohne diese Person angepasst) verwirft alle 10 Zählungen: abhebenP80>0.5"
+ },
+ {
+  "fall": "f_F09_m06k_fremde_bewegung_kettlebell_swing",
+  "herkunft": "real",
+  "quelle": "F",
+  "gruppe": "entwicklung",
+  "person": "F09",
+  "kategorie": "fremde_bewegung",
+  "ausgefuehrteBewegung": "Stehendes Beinheben (UI-PRMD m06, ein Bein gestreckt seitlich/vorn angehoben, anderes Bein trägt)",
+  "gewaehlteRegel": "kettlebell_swing (Kettlebell-Schwung)",
+  "faelschlichErkannteUebung": "Kettlebell-Schwung — Zählregel «kettlebell_swing» (Zählwinkel Hüfte) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Vicon-Marker (100 Hz) → 33 Punkte → Lochkamera + Rauschen σ 0,4 % (Annahme)",
+  "perspektive": "seite_rechts",
+  "beteiligteGelenke": "Zählwinkel Hüfte (Seite rechts, Umfang 87°); Knie 13.1°; Hüfte 53.6°; Rumpfneigung 11.1°; ein Fuß hebt 2.09 Rumpflängen ab; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.67) | Zählwinkel Hüfte (Seite rechts, Umfang 92°); Knie 11.9°; Hüfte 44.8°; Rumpfneigung 6.1°; ein Fuß hebt 2 Rumpflängen ab",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 87° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: hipDominant=0.03, handsForward=0.37",
+  "bewegungsphase": "Episode 1 von 10 (Weg 11–70 %), Dauer 0.97 s | Episode 2 von 10 (Weg 21–76 %), Dauer 1 s | Episode 3 von 10 (Weg 26–78 %), Dauer 0.97 s | Episode 4 von 10 (Weg 23–75 %), Dauer 0.97 s",
+  "sichtbarkeit": {
+   "zyklus": 0.95,
+   "schlechtereSeite": 0.61,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 10,
+  "dauerS": 19.1,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 10,
+   "gruende": [
+    "abhebenP80>0.5"
+   ]
+  },
+  "gegenmassnahme": "Stufe 1 (regelbasiert, in der Falte ohne diese Person angepasst) verwirft alle 10 Zählungen: abhebenP80>0.5"
+ },
+ {
+  "fall": "s_stoerung_aufheben_langbeinig_back_squat_71242",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "entwicklung",
+  "person": "langbeinig",
+  "kategorie": "stoerung",
+  "ausgefuehrteBewegung": "aufheben",
+  "gewaehlteRegel": "back_squat (Kniebeuge (Langhantel hinten))",
+  "faelschlichErkannteUebung": "Kniebeuge (Langhantel hinten) — Zählregel «back_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite links, Umfang 115°); Knie 112.1°; Hüfte 129.4°; Rumpfneigung 44.1°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 115° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=0.87, hipDescends=0.99, hipFollowsKnee=2.18, armsSteady=-0.03, handsNotOverhead=-1.41",
+  "bewegungsphase": "Generator-Abschnitt «stoerung» (1.5–4.8 s), Zählung bei 4.07 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.46,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 6.27,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Einzelner Zyklus ohne Satzkontext; Aufheben, Ablegen und Hinsetzen sind in der Kinematik von einer Kniebeuge/Hüftbeuge nicht zu trennen. Nötig: Satzkontext (Wiederholung ähnlicher Zyklen, Hantel sichtbar) oder Bestätigung durch die Person."
+ },
+ {
+  "fall": "s_stoerung_aufheben_langbeinig_front_squat_71242",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "entwicklung",
+  "person": "langbeinig",
+  "kategorie": "stoerung",
+  "ausgefuehrteBewegung": "aufheben",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite links, Umfang 115°); Knie 112.1°; Hüfte 129.4°; Rumpfneigung 44.1°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 115° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=0.87, hipDescends=0.99, hipFollowsKnee=2.18, armsSteady=8.63",
+  "bewegungsphase": "Generator-Abschnitt «stoerung» (1.5–4.8 s), Zählung bei 4.07 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.46,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 6.27,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Einzelner Zyklus ohne Satzkontext; Aufheben, Ablegen und Hinsetzen sind in der Kinematik von einer Kniebeuge/Hüftbeuge nicht zu trennen. Nötig: Satzkontext (Wiederholung ähnlicher Zyklen, Hantel sichtbar) oder Bestätigung durch die Person."
+ },
+ {
+  "fall": "s_stoerung_aufheben_langbeinig_lunge_71242",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "kalibrierung",
+  "person": "langbeinig",
+  "kategorie": "stoerung",
+  "ausgefuehrteBewegung": "aufheben",
+  "gewaehlteRegel": "lunge (Ausfallschritt)",
+  "faelschlichErkannteUebung": "Ausfallschritt — Zählregel «lunge» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite links, Umfang 115°); Knie 112.1°; Hüfte 129.4°; Rumpfneigung 44.1°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 115° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=0.87, hipDescends=0.99, hipFollowsKnee=2.18, armsSteady=-0.03, handsNotOverhead=-1.41, feetStayDown=0.25",
+  "bewegungsphase": "Generator-Abschnitt «stoerung» (1.5–4.8 s), Zählung bei 4.07 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.46,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 6.27,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Einzelner Zyklus ohne Satzkontext; Aufheben, Ablegen und Hinsetzen sind in der Kinematik von einer Kniebeuge/Hüftbeuge nicht zu trennen. Nötig: Satzkontext (Wiederholung ähnlicher Zyklen, Hantel sichtbar) oder Bestätigung durch die Person."
+ },
+ {
+  "fall": "s_stoerung_aufheben_gross_langarmig_back_squat_71243",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "entwicklung",
+  "person": "gross_langarmig",
+  "kategorie": "stoerung",
+  "ausgefuehrteBewegung": "aufheben",
+  "gewaehlteRegel": "back_squat (Kniebeuge (Langhantel hinten))",
+  "faelschlichErkannteUebung": "Kniebeuge (Langhantel hinten) — Zählregel «back_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite links, Umfang 113°); Knie 109.3°; Hüfte 127.9°; Rumpfneigung 44.2°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 113° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=0.86, hipDescends=0.85, hipFollowsKnee=2.04, armsSteady=0.03, handsNotOverhead=-1.33",
+  "bewegungsphase": "Generator-Abschnitt «stoerung» (1.5–4.8 s), Zählung bei 4.05 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.46,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 6.25,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Einzelner Zyklus ohne Satzkontext; Aufheben, Ablegen und Hinsetzen sind in der Kinematik von einer Kniebeuge/Hüftbeuge nicht zu trennen. Nötig: Satzkontext (Wiederholung ähnlicher Zyklen, Hantel sichtbar) oder Bestätigung durch die Person."
+ },
+ {
+  "fall": "s_stoerung_aufheben_gross_langarmig_front_squat_71243",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "entwicklung",
+  "person": "gross_langarmig",
+  "kategorie": "stoerung",
+  "ausgefuehrteBewegung": "aufheben",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite links, Umfang 113°); Knie 109.3°; Hüfte 127.9°; Rumpfneigung 44.2°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 113° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=0.86, hipDescends=0.85, hipFollowsKnee=2.04, armsSteady=8.1",
+  "bewegungsphase": "Generator-Abschnitt «stoerung» (1.5–4.8 s), Zählung bei 4.05 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.46,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 6.25,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Einzelner Zyklus ohne Satzkontext; Aufheben, Ablegen und Hinsetzen sind in der Kinematik von einer Kniebeuge/Hüftbeuge nicht zu trennen. Nötig: Satzkontext (Wiederholung ähnlicher Zyklen, Hantel sichtbar) oder Bestätigung durch die Person."
+ },
+ {
+  "fall": "s_stoerung_aufheben_gross_langarmig_lunge_71243",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "entwicklung",
+  "person": "gross_langarmig",
+  "kategorie": "stoerung",
+  "ausgefuehrteBewegung": "aufheben",
+  "gewaehlteRegel": "lunge (Ausfallschritt)",
+  "faelschlichErkannteUebung": "Ausfallschritt — Zählregel «lunge» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite links, Umfang 113°); Knie 109.3°; Hüfte 127.9°; Rumpfneigung 44.2°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 113° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=0.86, hipDescends=0.85, hipFollowsKnee=2.04, armsSteady=0.03, handsNotOverhead=-1.33, feetStayDown=0.2",
+  "bewegungsphase": "Generator-Abschnitt «stoerung» (1.5–4.8 s), Zählung bei 4.05 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.46,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 6.25,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Einzelner Zyklus ohne Satzkontext; Aufheben, Ablegen und Hinsetzen sind in der Kinematik von einer Kniebeuge/Hüftbeuge nicht zu trennen. Nötig: Satzkontext (Wiederholung ähnlicher Zyklen, Hantel sichtbar) oder Bestätigung durch die Person."
+ },
+ {
+  "fall": "s_stoerung_ablegen_langer_rumpf_back_squat_71244",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "entwicklung",
+  "person": "langer_rumpf",
+  "kategorie": "stoerung",
+  "ausgefuehrteBewegung": "ablegen",
+  "gewaehlteRegel": "back_squat (Kniebeuge (Langhantel hinten))",
+  "faelschlichErkannteUebung": "Kniebeuge (Langhantel hinten) — Zählregel «back_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite links, Umfang 115°); Knie 114.1°; Hüfte 130.6°; Rumpfneigung 43.8°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 115° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=0.86, hipDescends=0.73, hipFollowsKnee=1.62, armsSteady=-0.03, handsNotOverhead=-1.12",
+  "bewegungsphase": "Generator-Abschnitt «stoerung» (2.05–5.05 s), Zählung bei 4.56 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.46,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 6.5,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Einzelner Zyklus ohne Satzkontext; Aufheben, Ablegen und Hinsetzen sind in der Kinematik von einer Kniebeuge/Hüftbeuge nicht zu trennen. Nötig: Satzkontext (Wiederholung ähnlicher Zyklen, Hantel sichtbar) oder Bestätigung durch die Person."
+ },
+ {
+  "fall": "s_stoerung_ablegen_langer_rumpf_lunge_71244",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "entwicklung",
+  "person": "langer_rumpf",
+  "kategorie": "stoerung",
+  "ausgefuehrteBewegung": "ablegen",
+  "gewaehlteRegel": "lunge (Ausfallschritt)",
+  "faelschlichErkannteUebung": "Ausfallschritt — Zählregel «lunge» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite links, Umfang 115°); Knie 114.1°; Hüfte 130.6°; Rumpfneigung 43.8°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 115° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=0.86, hipDescends=0.73, hipFollowsKnee=1.62, armsSteady=-0.03, handsNotOverhead=-1.12, feetStayDown=0.17",
+  "bewegungsphase": "Generator-Abschnitt «stoerung» (2.05–5.05 s), Zählung bei 4.56 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.46,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 6.5,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Einzelner Zyklus ohne Satzkontext; Aufheben, Ablegen und Hinsetzen sind in der Kinematik von einer Kniebeuge/Hüftbeuge nicht zu trennen. Nötig: Satzkontext (Wiederholung ähnlicher Zyklen, Hantel sichtbar) oder Bestätigung durch die Person."
+ },
+ {
+  "fall": "s_stoerung_ablegen_klein_breit_front_squat_71245",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "kalibrierung",
+  "person": "klein_breit",
+  "kategorie": "stoerung",
+  "ausgefuehrteBewegung": "ablegen",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite links, Umfang 114°); Knie 114.5°; Hüfte 133°; Rumpfneigung 47.2°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 114° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=0.86, hipDescends=0.83, hipFollowsKnee=1.81, armsSteady=7.79",
+  "bewegungsphase": "Generator-Abschnitt «stoerung» (2.05–5.05 s), Zählung bei 4.53 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.46,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 6.5,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Einzelner Zyklus ohne Satzkontext; Aufheben, Ablegen und Hinsetzen sind in der Kinematik von einer Kniebeuge/Hüftbeuge nicht zu trennen. Nötig: Satzkontext (Wiederholung ähnlicher Zyklen, Hantel sichtbar) oder Bestätigung durch die Person."
+ },
+ {
+  "fall": "s_stoerung_ablegen_klein_breit_lunge_71245",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "entwicklung",
+  "person": "klein_breit",
+  "kategorie": "stoerung",
+  "ausgefuehrteBewegung": "ablegen",
+  "gewaehlteRegel": "lunge (Ausfallschritt)",
+  "faelschlichErkannteUebung": "Ausfallschritt — Zählregel «lunge» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite links, Umfang 114°); Knie 114.5°; Hüfte 133°; Rumpfneigung 47.2°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 114° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=0.86, hipDescends=0.83, hipFollowsKnee=1.81, armsSteady=-0.01, handsNotOverhead=-1.27, feetStayDown=0.18",
+  "bewegungsphase": "Generator-Abschnitt «stoerung» (2.05–5.05 s), Zählung bei 4.53 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.46,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 6.5,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Einzelner Zyklus ohne Satzkontext; Aufheben, Ablegen und Hinsetzen sind in der Kinematik von einer Kniebeuge/Hüftbeuge nicht zu trennen. Nötig: Satzkontext (Wiederholung ähnlicher Zyklen, Hantel sichtbar) oder Bestätigung durch die Person."
+ },
+ {
+  "fall": "s_stoerung_hinsetzen_aufstehen_gross_langarmig_back_squat_71246",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "kalibrierung",
+  "person": "gross_langarmig",
+  "kategorie": "stoerung",
+  "ausgefuehrteBewegung": "hinsetzen_aufstehen",
+  "gewaehlteRegel": "back_squat (Kniebeuge (Langhantel hinten))",
+  "faelschlichErkannteUebung": "Kniebeuge (Langhantel hinten) — Zählregel «back_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite links, Umfang 95°); Knie 93.8°; Hüfte 105°; Rumpfneigung 30.5°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 95° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.01, hipDescends=0.77, hipFollowsKnee=2.42, armsSteady=0.52, handsNotOverhead=-1.25",
+  "bewegungsphase": "Generator-Abschnitt «stoerung» (2.04–9.03 s), Zählung bei 8.9 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.47,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 10.5,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Einzelner Zyklus ohne Satzkontext; Aufheben, Ablegen und Hinsetzen sind in der Kinematik von einer Kniebeuge/Hüftbeuge nicht zu trennen. Nötig: Satzkontext (Wiederholung ähnlicher Zyklen, Hantel sichtbar) oder Bestätigung durch die Person."
+ },
+ {
+  "fall": "s_stoerung_hinsetzen_aufstehen_gross_langarmig_front_squat_71246",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "entwicklung",
+  "person": "gross_langarmig",
+  "kategorie": "stoerung",
+  "ausgefuehrteBewegung": "hinsetzen_aufstehen",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite links, Umfang 95°); Knie 93.8°; Hüfte 105°; Rumpfneigung 30.5°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 95° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.01, hipDescends=0.77, hipFollowsKnee=2.42, armsSteady=47.89",
+  "bewegungsphase": "Generator-Abschnitt «stoerung» (2.04–9.03 s), Zählung bei 8.9 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.47,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 10.5,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Einzelner Zyklus ohne Satzkontext; Aufheben, Ablegen und Hinsetzen sind in der Kinematik von einer Kniebeuge/Hüftbeuge nicht zu trennen. Nötig: Satzkontext (Wiederholung ähnlicher Zyklen, Hantel sichtbar) oder Bestätigung durch die Person."
+ },
+ {
+  "fall": "s_stoerung_hinsetzen_aufstehen_mittel_back_squat_71247",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "entwicklung",
+  "person": "mittel",
+  "kategorie": "stoerung",
+  "ausgefuehrteBewegung": "hinsetzen_aufstehen",
+  "gewaehlteRegel": "back_squat (Kniebeuge (Langhantel hinten))",
+  "faelschlichErkannteUebung": "Kniebeuge (Langhantel hinten) — Zählregel «back_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite links, Umfang 94°); Knie 92.3°; Hüfte 103°; Rumpfneigung 30.1°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 94° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.01, hipDescends=0.71, hipFollowsKnee=2.34, armsSteady=0.5, handsNotOverhead=-1.16",
+  "bewegungsphase": "Generator-Abschnitt «stoerung» (1.5–7.31 s), Zählung bei 7.17 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.47,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 8.77,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Einzelner Zyklus ohne Satzkontext; Aufheben, Ablegen und Hinsetzen sind in der Kinematik von einer Kniebeuge/Hüftbeuge nicht zu trennen. Nötig: Satzkontext (Wiederholung ähnlicher Zyklen, Hantel sichtbar) oder Bestätigung durch die Person."
+ },
+ {
+  "fall": "s_stoerung_hinsetzen_aufstehen_mittel_lunge_71247",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "kalibrierung",
+  "person": "mittel",
+  "kategorie": "stoerung",
+  "ausgefuehrteBewegung": "hinsetzen_aufstehen",
+  "gewaehlteRegel": "lunge (Ausfallschritt)",
+  "faelschlichErkannteUebung": "Ausfallschritt — Zählregel «lunge» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite links, Umfang 94°); Knie 92.3°; Hüfte 103°; Rumpfneigung 30.1°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 94° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.01, hipDescends=0.71, hipFollowsKnee=2.34, armsSteady=0.5, handsNotOverhead=-1.16, feetStayDown=0.15",
+  "bewegungsphase": "Generator-Abschnitt «stoerung» (1.5–7.31 s), Zählung bei 7.17 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.47,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 8.77,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Einzelner Zyklus ohne Satzkontext; Aufheben, Ablegen und Hinsetzen sind in der Kinematik von einer Kniebeuge/Hüftbeuge nicht zu trennen. Nötig: Satzkontext (Wiederholung ähnlicher Zyklen, Hantel sichtbar) oder Bestätigung durch die Person."
+ },
+ {
+  "fall": "s_stoerung_zufall_langer_rumpf_hip_hinge_71261",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "entwicklung",
+  "person": "langer_rumpf",
+  "kategorie": "stoerung",
+  "ausgefuehrteBewegung": "zufall",
+  "gewaehlteRegel": "hip_hinge (Hip Hinge / Rumänisches Kreuzheben)",
+  "faelschlichErkannteUebung": "Hip Hinge / Rumänisches Kreuzheben — Zählregel «hip_hinge» (Zählwinkel Hüfte) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Hüfte (Seite links, Umfang 60°); Knie 17.5°; Hüfte 58.3°; Rumpfneigung 52.7°; Beine ungleich (Kniewinkelumfang kleiner/größer = 0.61)",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 60° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: hipDominant=0.22",
+  "bewegungsphase": "Generator-Abschnitt «stoerung» (2.27–22.27 s), Zählung bei 12.15 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.48,
+   "ansicht": "side",
+   "ansichtAnteil": 0.85
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 23.75,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Einzelner Zyklus ohne Satzkontext; Aufheben, Ablegen und Hinsetzen sind in der Kinematik von einer Kniebeuge/Hüftbeuge nicht zu trennen. Nötig: Satzkontext (Wiederholung ähnlicher Zyklen, Hantel sichtbar) oder Bestätigung durch die Person."
+ },
+ {
+  "fall": "s_nurteil_frontkniebeuge_mittel_71269",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "entwicklung",
+  "person": "mittel",
+  "kategorie": "nur_teilwdh",
+  "ausgefuehrteBewegung": "Vorbereitung und drei abgebrochene Wiederholungen (25/45/15 %)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite links, Umfang 36°); Knie 35.1°; Hüfte 37.3°; Rumpfneigung 12.2° | Zählwinkel Knie (Seite links, Umfang 63°); Knie 60.5°; Hüfte 68.5°; Rumpfneigung 23.2°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 36° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=0.96, hipDescends=0.07, hipFollowsKnee=1.49, armsSteady=2.04",
+  "bewegungsphase": "Generator-Abschnitt «teilwdh» (13–15.43 s), Zählung bei 14.41 s | Generator-Abschnitt «teilwdh» (15.43–17.8 s), Zählung bei 16.82 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.45,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 2,
+  "dauerS": 22.46,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "s_nurteil_frontkniebeuge_langer_rumpf_71271",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "kalibrierung",
+  "person": "langer_rumpf",
+  "kategorie": "nur_teilwdh",
+  "ausgefuehrteBewegung": "Vorbereitung und drei abgebrochene Wiederholungen (25/45/15 %)",
+  "gewaehlteRegel": "front_squat (Frontkniebeuge / Goblet-Kniebeuge)",
+  "faelschlichErkannteUebung": "Frontkniebeuge / Goblet-Kniebeuge — Zählregel «front_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite links, Umfang 60°); Knie 58.8°; Hüfte 64.7°; Rumpfneigung 19.8°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 60° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=0.97, hipDescends=0.22, hipFollowsKnee=1.72, armsSteady=3.89",
+  "bewegungsphase": "Generator-Abschnitt «teilwdh» (14.93–17.12 s), Zählung bei 16.24 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.46,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 21.59,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "s_nurteil_kreuzheben_mittel_71272",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "entwicklung",
+  "person": "mittel",
+  "kategorie": "nur_teilwdh",
+  "ausgefuehrteBewegung": "Vorbereitung und drei abgebrochene Wiederholungen (25/45/15 %)",
+  "gewaehlteRegel": "deadlift (Kreuzheben)",
+  "faelschlichErkannteUebung": "Kreuzheben — Zählregel «deadlift» (Zählwinkel Hüfte) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Hüfte (Seite links, Umfang 42°); Knie 46.5°; Hüfte 41°; Rumpfneigung 7.9°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 42° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: hipDominant=0.68, handsBelowKnee=-0.3",
+  "bewegungsphase": "Generator-Abschnitt «teilwdh» (8.96–11.09 s), Zählung bei 10.17 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.46,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 16.41,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "s_nurteil_kreuzheben_langbeinig_71273",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "entwicklung",
+  "person": "langbeinig",
+  "kategorie": "nur_teilwdh",
+  "ausgefuehrteBewegung": "Vorbereitung und drei abgebrochene Wiederholungen (25/45/15 %)",
+  "gewaehlteRegel": "deadlift (Kreuzheben)",
+  "faelschlichErkannteUebung": "Kreuzheben — Zählregel «deadlift» (Zählwinkel Hüfte) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Hüfte (Seite links, Umfang 45°); Knie 49.1°; Hüfte 41.7°; Rumpfneigung 9.4°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 45° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: hipDominant=0.69, handsBelowKnee=-0.38",
+  "bewegungsphase": "Generator-Abschnitt «teilwdh» (14.67–17.71 s), Zählung bei 16.34 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.45,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 23.08,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "s_nurteil_kreuzheben_langer_rumpf_71274",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "entwicklung",
+  "person": "langer_rumpf",
+  "kategorie": "nur_teilwdh",
+  "ausgefuehrteBewegung": "Vorbereitung und drei abgebrochene Wiederholungen (25/45/15 %)",
+  "gewaehlteRegel": "deadlift (Kreuzheben)",
+  "faelschlichErkannteUebung": "Kreuzheben — Zählregel «deadlift» (Zählwinkel Hüfte) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Hüfte (Seite links, Umfang 44°); Knie 45.8°; Hüfte 41°; Rumpfneigung 8.2°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 44° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: hipDominant=0.69, handsBelowKnee=-0.21",
+  "bewegungsphase": "Generator-Abschnitt «teilwdh» (15.32–18.13 s), Zählung bei 16.88 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.46,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 23.23,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "s_nurteil_rumaenisches_kreuzheben_langbeinig_71276",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "kalibrierung",
+  "person": "langbeinig",
+  "kategorie": "nur_teilwdh",
+  "ausgefuehrteBewegung": "Vorbereitung und drei abgebrochene Wiederholungen (25/45/15 %)",
+  "gewaehlteRegel": "hip_hinge (Hip Hinge / Rumänisches Kreuzheben)",
+  "faelschlichErkannteUebung": "Hip Hinge / Rumänisches Kreuzheben — Zählregel «hip_hinge» (Zählwinkel Hüfte) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Hüfte (Seite links, Umfang 45°); Knie 15.8°; Hüfte 45.4°; Rumpfneigung 34.8°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 45° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: hipDominant=0.27",
+  "bewegungsphase": "Generator-Abschnitt «teilwdh» (14.48–16.74 s), Zählung bei 16.14 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.45,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 1,
+  "dauerS": 21,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "s_nurteil_rumaenisches_kreuzheben_langer_rumpf_71277",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "entwicklung",
+  "person": "langer_rumpf",
+  "kategorie": "nur_teilwdh",
+  "ausgefuehrteBewegung": "Vorbereitung und drei abgebrochene Wiederholungen (25/45/15 %)",
+  "gewaehlteRegel": "hip_hinge (Hip Hinge / Rumänisches Kreuzheben)",
+  "faelschlichErkannteUebung": "Hip Hinge / Rumänisches Kreuzheben — Zählregel «hip_hinge» (Zählwinkel Hüfte) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Hüfte (Seite links, Umfang 101°); Knie 37.8°; Hüfte 97.9°; Rumpfneigung 72.6° | Zählwinkel Hüfte (Seite links, Umfang 48°); Knie 19.8°; Hüfte 48.7°; Rumpfneigung 37°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 101° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: hipDominant=0.36",
+  "bewegungsphase": "Generator-Abschnitt «vorbereitung» (1.5–4.8 s), Zählung bei 4.05 s | Generator-Abschnitt «teilwdh» (7.39–9.64 s), Zählung bei 9.06 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.45,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 2,
+  "dauerS": 13.94,
+  "rolle": "neg_teil",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Stufe 2 (Teilwiederholungsschutz): relativer Umfang gegen bisherige Wiederholungen bzw. Mindesttiefe je Regel; die Bewegung ist mit der Übung vereinbar, nur nicht vollständig (R13.22-T). Stufe 1 ist nicht zuständig."
+ },
+ {
+  "fall": "s_fremd_kniebeuge_mittel_lunge_71284",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "entwicklung",
+  "person": "mittel",
+  "kategorie": "fremde_uebung",
+  "ausgefuehrteBewegung": "kniebeuge unter lunge",
+  "gewaehlteRegel": "lunge (Ausfallschritt)",
+  "faelschlichErkannteUebung": "Ausfallschritt — Zählregel «lunge» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite links, Umfang 132°); Knie 129.1°; Hüfte 124.2°; Rumpfneigung 32.2° | Zählwinkel Knie (Seite links, Umfang 133°); Knie 130.1°; Hüfte 124.8°; Rumpfneigung 33.7°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 132° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=0.95, hipDescends=1.05, hipFollowsKnee=1.85, armsSteady=0.17, handsNotOverhead=0.5, feetStayDown=-0.03",
+  "bewegungsphase": "Generator-Abschnitt «satz» (2.19–5.96 s), Zählung bei 4.85 s | Generator-Abschnitt «satz» (5.96–10.12 s), Zählung bei 8.89 s | Generator-Abschnitt «satz» (10.12–13.69 s), Zählung bei 12.67 s | Generator-Abschnitt «satz» (13.69–17.92 s), Zählung bei 16.63 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.46,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 6,
+  "dauerS": 28.48,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Mit den vorhandenen Merkmalen nicht trennbar; Kandidaten: zusätzliche Merkmale oder Bestätigung durch die Person."
+ },
+ {
+  "fall": "s_fremd_frontkniebeuge_langbeinig_lunge_71285",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "entwicklung",
+  "person": "langbeinig",
+  "kategorie": "fremde_uebung",
+  "ausgefuehrteBewegung": "frontkniebeuge unter lunge",
+  "gewaehlteRegel": "lunge (Ausfallschritt)",
+  "faelschlichErkannteUebung": "Ausfallschritt — Zählregel «lunge» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite links, Umfang 133°); Knie 131.7°; Hüfte 125.3°; Rumpfneigung 35.1° | Zählwinkel Knie (Seite links, Umfang 134°); Knie 132.2°; Hüfte 126.2°; Rumpfneigung 35.3°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 133° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.07, hipDescends=1.25, hipFollowsKnee=2.18, armsSteady=0, handsNotOverhead=0.03, feetStayDown=-0.01; nicht messbar (entscheidet nicht): stepStance",
+  "bewegungsphase": "Generator-Abschnitt «satz» (2.21–6.06 s), Zählung bei 4.91 s | Generator-Abschnitt «satz» (6.06–10.06 s), Zählung bei 8.88 s | Generator-Abschnitt «satz» (10.06–14.56 s), Zählung bei 13.19 s | Generator-Abschnitt «satz» (14.56–18.14 s), Zählung bei 17.09 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.46,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 6,
+  "dauerS": 28.49,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Mit den vorhandenen Merkmalen nicht trennbar; Kandidaten: zusätzliche Merkmale oder Bestätigung durch die Person."
+ },
+ {
+  "fall": "s_fremd_ausfallschritt_klein_breit_back_squat_71288",
+  "herkunft": "synthetisch",
+  "quelle": "S",
+  "gruppe": "entwicklung",
+  "person": "klein_breit",
+  "kategorie": "fremde_uebung",
+  "ausgefuehrteBewegung": "ausfallschritt unter back_squat",
+  "gewaehlteRegel": "back_squat (Kniebeuge (Langhantel hinten))",
+  "faelschlichErkannteUebung": "Kniebeuge (Langhantel hinten) — Zählregel «back_squat» (Zählwinkel Knie) hat die Bewegung als Wiederholung gewertet",
+  "posenmodell": "keines: Generator (tests/motion), Punkte direkt",
+  "perspektive": "seite_links",
+  "beteiligteGelenke": "Zählwinkel Knie (Seite links, Umfang 43°); Knie 44.7°; Hüfte 42.3°; Rumpfneigung 3.7° | Zählwinkel Knie (Seite links, Umfang 76°); Knie 76.8°; Hüfte 52.2°; Rumpfneigung 3.7°",
+  "ausloesendeRegel": "Zählwinkel-Zyklus mit Umfang 43° (Mindestumfang der Regel erfüllt); Bewegungsmodell erfüllt: kneeAndHip=1.23, hipDescends=0.07, hipFollowsKnee=1, armsSteady=0.06, handsNotOverhead=0.35",
+  "bewegungsphase": "Generator-Abschnitt «satz» (5.81–9.69 s), Zählung bei 6.57 s | Generator-Abschnitt «satz» (5.81–9.69 s), Zählung bei 8.49 s | Generator-Abschnitt «satz» (13.62–17.03 s), Zählung bei 14.28 s | Generator-Abschnitt «satz» (13.62–17.03 s), Zählung bei 15.98 s",
+  "sichtbarkeit": {
+   "zyklus": 0.97,
+   "schlechtereSeite": 0.46,
+   "ansicht": "side",
+   "ansichtAnteil": 1
+  },
+  "anzahlFehlzaehlungen": 5,
+  "dauerS": 27.16,
+  "rolle": "neg_fremd",
+  "stufe1": {
+   "entfernt": 0,
+   "gruende": []
+  },
+  "gegenmassnahme": "Mit den vorhandenen Merkmalen nicht trennbar; Kandidaten: zusätzliche Merkmale oder Bestätigung durch die Person."
+ }
+]

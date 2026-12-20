@@ -5459,10 +5459,12 @@
       "cadence": "{{value}} ± {{band}} pasos/min",
       "contact": "Contacto {{value}} ± {{band}} ms",
       "strike": "Apoyo del pie {{value}} ± {{band}}°",
-      "step": "Paso {{value}} ± {{band}} m"
+      "step": "Paso {{value}} ± {{band}} m",
+      "view": "Perspectiva: {{view}}"
     },
     "bar": {
       "reps": "Repeticiones: {{n}}",
+      "load": "Carga {{kg}} kg",
       "loss": "Pérdida de velocidad −{{percent}} % (±{{band}})",
       "lossNoise": "Pérdida de velocidad dentro del error de medida (±{{band}})",
       "lossFastest": "Última repetición la más rápida: sin pérdida de velocidad",
