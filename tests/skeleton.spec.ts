@@ -302,9 +302,10 @@ test.describe('Skelett: Plausibilität', () => {
 
 test.describe('Skelett: Seitenzuordnung', () => {
   test('Vorhersage gleichförmig aus zwei Lagen', () => {
-    expect(predictPoint({ p: { x: 1, y: 1 }, t: 1 }, { p: { x: 0, y: 1 }, t: 0 }, 1.5)).toEqual({ x: 1.5, y: 1 })
-    expect(predictPoint({ p: { x: 1, y: 1 }, t: 1 }, null, 2)).toEqual({ x: 1, y: 1 })
-    expect(predictPoint({ p: { x: 1, y: 1 }, t: 1 }, null, 2, 0.5)).toBeNull()
+    expect(predictPoint({ p: { x: 1, y: 1 }, z: 0.2, t: 1 }, { p: { x: 0, y: 1 }, z: 0, t: 0 }, 1.5)).toEqual({ x: 1.5, y: 1, z: 0.30000000000000004 })
+    expect(predictPoint({ p: { x: 1, y: 1 }, z: null, t: 1 }, { p: { x: 0, y: 1 }, z: 0, t: 0 }, 1.5)!.z).toBeNull()
+    expect(predictPoint({ p: { x: 1, y: 1 }, z: null, t: 1 }, null, 2)).toEqual({ x: 1, y: 1, z: null })
+    expect(predictPoint({ p: { x: 1, y: 1 }, z: null, t: 1 }, null, 2, 0.5)).toBeNull()
   })
 
   test('Tausch einer Gruppe betrifft Bild- und Weltpunkte und ist umkehrbar', () => {
@@ -319,7 +320,7 @@ test.describe('Skelett: Seitenzuordnung', () => {
   const predictionFrom = (a: SkeletonFrame, b: SkeletonFrame, t: number) =>
     a.image.map((p, i) => {
       const q = b.image[i]
-      return p && q ? predictPoint({ p: toIso2(q, b.aspect), t: b.t }, { p: toIso2(p, a.aspect), t: a.t }, t) : null
+      return p && q ? predictPoint({ p: toIso2(q, b.aspect), z: q.z == null ? null : q.z * b.aspect, t: b.t }, { p: toIso2(p, a.aspect), z: p.z == null ? null : p.z * a.aspect, t: a.t }, t) : null
     })
 
   test('ganzer Körper vertauscht → erkannt und zurückgenommen', () => {

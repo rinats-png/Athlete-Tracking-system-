@@ -32,7 +32,7 @@
  * Rein: kein React, kein DOM, keine Uhr (die Zeit kommt mit dem Bild).
  */
 import { DEFAULT_FILTER, emptyPointFilter, FILTER_CLASS_OF, filterPoint, type FilterClass, type OneEuroParams, type PointFilter } from './filter'
-import { dist2, mid2, toIso2, type Vec2 } from './geometry'
+import { dist2, dist3, mid2, toIso2, type Vec2, type Vec3 } from './geometry'
 import { compareIdentity, DEFAULT_IDENTITY, type IdentityCheck, type IdentityParams, type IdentitySnapshot } from './identity'
 import { LANDMARK_COUNT, LANDMARK_NAMES, LM, type ImagePoint, type LandmarkName, type SideGroup, type SkeletonFrame, type WorldPoint } from './landmarks'
 import { blameSegments, checkSegments, DEFAULT_PLAUSIBILITY, isImplausibleJump, type PlausibilityParams } from './plausibility'
@@ -147,9 +147,11 @@ interface PointTrack {
   worldFilter: PointFilter
   worldOut: TrackedWorldPoint | null
   worldT: number | null
+  /** Letzte angenommene (ungeglättete) Weltlage. */
+  worldLast: Vec3 | null
 }
 
-const emptyTrack = (): PointTrack => ({ last: null, before: null, filter: emptyPointFilter(), out: null, worldFilter: emptyPointFilter(), worldOut: null, worldT: null })
+const emptyTrack = (): PointTrack => ({ last: null, before: null, filter: emptyPointFilter(), out: null, worldFilter: emptyPointFilter(), worldOut: null, worldT: null, worldLast: null })
 const emptyTracks = (): PointTrack[] => Array.from({ length: LANDMARK_COUNT }, emptyTrack)
 
 export interface TrackerState {
@@ -320,7 +322,14 @@ export function stepTracker(state: TrackerState, t: number, frame: SkeletonFrame
       if (seg.length) events.push({ kind: 'rejected', reason: 'segment', points: names(seg) })
     }
     if (s.profileWorld?.reference != null && fr.world) {
-      const segW = blameSegments(checkSegments(masked(fr, rejected, rejectedWorld), s.profileWorld, P.plausibility, q), displacement).filter((i) => !rejected.has(i))
+      // Schuldfrage in der Welt nach der WELT-Bewegung (ein Tiefenfehler bewegt den Bildpunkt kaum)
+      const ref = s.profileWorld.reference
+      const displacementWorld: (number | null)[] = s.points.map((pt, i) => {
+        const w = fr.world?.[i]
+        if (!w || !pt.worldLast || pt.worldT == null || t - pt.worldT > P.holdS) return displacement[i]
+        return dist3({ x: w.x, y: w.y, z: w.z }, pt.worldLast) / ref
+      })
+      const segW = blameSegments(checkSegments(masked(fr, rejected, rejectedWorld), s.profileWorld, P.plausibility, q), displacementWorld).filter((i) => !rejected.has(i))
       segW.forEach((i) => rejectedWorld.add(i))
       if (segW.length) events.push({ kind: 'rejected', reason: 'worldSegment', points: names(segW) })
     }
@@ -344,7 +353,7 @@ export function stepTracker(state: TrackerState, t: number, frame: SkeletonFrame
       const z = p.z == null ? null : p.z * aspect
       const filtered = P.smooth ? filterPoint(fresh ? emptyPointFilter() : pt.filter, t, { x: iso.x, y: iso.y, z }, cls, scale) : { filter: pt.filter, value: { x: iso.x, y: iso.y, z } }
       const out: TrackedPoint = { x: filtered.value.x / aspect, y: filtered.value.y, z: filtered.value.z == null ? null : filtered.value.z / aspect, visibility: p.visibility, presence: p.presence, status: 'measured' }
-      next = { ...next, last: { p: iso, t }, before: fresh ? null : pt.last, filter: filtered.filter, out }
+      next = { ...next, last: { p: iso, z, t }, before: fresh ? null : pt.last, filter: filtered.filter, out }
       status.push('measured')
       image.push(out)
       measured.push(p)
@@ -361,7 +370,7 @@ export function stepTracker(state: TrackerState, t: number, frame: SkeletonFrame
       const fresh = next.worldT == null || t - next.worldT > P.holdS
       const filtered = P.smooth ? filterPoint(fresh ? emptyPointFilter() : next.worldFilter, t, { x: w.x, y: w.y, z: w.z }, cls, worldScale) : { filter: next.worldFilter, value: { x: w.x, y: w.y, z: w.z } }
       const wo: TrackedWorldPoint = { x: filtered.value.x, y: filtered.value.y, z: filtered.value.z ?? w.z, visibility: w.visibility, presence: w.presence, status: 'measured' }
-      next = { ...next, worldFilter: filtered.filter, worldOut: wo, worldT: t }
+      next = { ...next, worldFilter: filtered.filter, worldOut: wo, worldT: t, worldLast: { x: w.x, y: w.y, z: w.z } }
       world.push(wo)
       measuredWorld.push(w)
     } else {

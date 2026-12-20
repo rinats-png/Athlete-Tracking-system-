@@ -10,7 +10,15 @@
  *      der letzten Sekunden, `segments.ts`). Erlaubt ist ein Zuschlag für
  *      Perspektive und Rauschen (`maxLonger2d`).
  *    - Welt (3D, geschätzt): Abweichung nach beiden Seiten begrenzt
- *      (`maxDeviationWorld`).
+ *      (`maxDeviationWorld`), mindestens aber `worldSpreadFactor` × die
+ *      beobachtete Streuung desselben Segments (MAD ÷ Median im Profil).
+ *      Grund: die geschätzte Tiefe rauscht stärker als die Bildlage; ein
+ *      Segment, das überwiegend in Blickrichtung liegt (Hüftbreite in der
+ *      Seitenansicht), schwankt dann allein durch die Schätzung. Was die
+ *      Messung selbst nicht auflösen kann, wird nicht verworfen.
+ *      (Im Bild gilt das nicht: dort enthält die Streuung die Verkürzung
+ *      durch Bewegung und würde die Prüfung aushebeln.)
+ *    Unter `minExcessTrunk` Rumpflängen Abweichung wird nie verworfen.
  * 2. Geschwindigkeitsgrenze. Ein Punkt, der sich zwischen zwei Bildern
  *    schneller bewegt als `maxSpeedTrunkPerS` Rumpflängen je Sekunde, ist
  *    eine Fehlerkennung (typisch: ein Handgelenk springt auf das andere
@@ -39,9 +47,18 @@ export interface PlausibilityParams {
   maxLonger2d: number
   /** Welt: zulässige relative Abweichung von der Bezugslänge nach beiden Seiten. */
   maxDeviationWorld: number
+  /**
+   * Abweichungen unter diesem Betrag (Rumpflängen) gelten immer als
+   * plausibel. Ohne diese Untergrenze würden kurze oder verkürzt gesehene
+   * Segmente (Hüftbreite in der Seitenansicht: wenige Pixel) allein durch
+   * Rauschen ständig «zu lang» (gefunden im synthetischen Trackerlauf).
+   */
+  minExcessTrunk: number
+  /** Welt: Vielfaches der beobachteten relativen Streuung (MAD ÷ Median) eines Segments, das immer als plausibel gilt. */
+  worldSpreadFactor: number
 }
 
-export const DEFAULT_PLAUSIBILITY: PlausibilityParams = { maxSpeedTrunkPerS: 40, minJumpTrunk: 0.25, maxLonger2d: 0.3, maxDeviationWorld: 0.3 }
+export const DEFAULT_PLAUSIBILITY: PlausibilityParams = { maxSpeedTrunkPerS: 40, minJumpTrunk: 0.25, maxLonger2d: 0.3, maxDeviationWorld: 0.3, minExcessTrunk: 0.15, worldSpreadFactor: 8 }
 
 export interface SegmentCheck {
   id: SegmentId
@@ -61,7 +78,10 @@ export function checkSegments(frame: SkeletonFrame, profile: ProportionProfile, 
     const length = segmentLength(frame, id, profile.space, quality)
     if (length == null) continue
     const ratio = length / reference
-    const ok = profile.space === 'image2d' ? ratio <= 1 + params.maxLonger2d : Math.abs(ratio - 1) <= params.maxDeviationWorld
+    const floor = params.minExcessTrunk * (profile.reference ?? 0)
+    const spread = profile.spread[id]
+    const tolWorld = Math.max(params.maxDeviationWorld, spread != null && Number.isFinite(spread) ? params.worldSpreadFactor * spread : 0)
+    const ok = profile.space === 'image2d' ? ratio <= 1 + params.maxLonger2d || length - reference <= floor : Math.abs(ratio - 1) <= tolWorld || Math.abs(length - reference) <= floor
     out.push({ id, length, reference, ratio, ok })
   }
   return out

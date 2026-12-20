@@ -14,13 +14,20 @@
  *    angenommenen Lagen über die echten Zeitabstände fortgeschrieben.
  *    Kosten «behalten» = Abstand der gemeldeten Punkte zu ihrer eigenen
  *    Vorhersage, Kosten «tauschen» = Abstand zur Vorhersage der Gegenseite.
+ *    Liefert die Erkennung Tiefe (z), geht sie mit geringerem Gewicht ein
+ *    (`depthWeight`): In der Seitenansicht liegen linke und rechte Schulter
+ *    im Bild fast übereinander und unterscheiden sich nur in der Tiefe.
  * 2. Anatomie (nur Teilgruppen): Bei getauschten Ellbogen/Knien passt die
  *    Länge zum festen Nachbarn (Schulter/Hüfte) schlechter.
  * 3. Getauscht wird nur bei deutlichem Vorteil (`maxCostRatio`) UND einem
  *    Mindestgewinn je Paar in Rumpflängen (`minGainTrunk`); im Zweifel
  *    (Beine kreuzen sich gerade, beide Lösungen gleich gut) bleibt es, wie
- *    die Erkennung es meldet. Zuerst wird der ganze Körper geprüft, danach
- *    jede Gruppe einzeln.
+ *    die Erkennung es meldet. Zuerst wird der ganze Körper geprüft — aber
+ *    nur getauscht, wenn auch der Rumpf (Schultern, Hüften) für sich den
+ *    Tausch stützt; sonst würde ein reiner Beintausch in der Seitenansicht
+ *    den Rumpf mitkippen (gefunden im synthetischen Trackerlauf). Danach
+ *    jede Gruppe einzeln. Ohne Tiefe ist ein Rumpftausch in der
+ *    Seitenansicht darum nicht entscheidbar und bleibt stehen.
  *
  * GRENZE: Die Korrektur sichert STETIGKEIT, nicht die anatomische Wahrheit.
  * War schon das erste Bild vertauscht, bleibt es vertauscht. Dafür gibt es
@@ -44,25 +51,41 @@ export interface SwapParams {
   minGainTrunk: number
   /** Gewicht der Anatomie (Länge zum festen Nachbarn) gegenüber der Bahn, nur für Teilgruppen. */
   anatomyWeight: number
+  /** Gewicht der geschätzten Tiefe im Abstand (0 = nur Bild-x/y). */
+  depthWeight: number
 }
 
-export const DEFAULT_SWAP: SwapParams = { maxCostRatio: 0.5, minGainTrunk: 0.1, anatomyWeight: 0.5 }
+export const DEFAULT_SWAP: SwapParams = { maxCostRatio: 0.5, minGainTrunk: 0.1, anatomyWeight: 0.5, depthWeight: 0.5 }
 
-/** Letzte angenommene Lage eines Punkts (isotrope Bildeinheiten). */
+/** Letzte angenommene Lage eines Punkts (isotrope Bildeinheiten; z geschätzt oder null). */
 export interface TrackPoint {
   p: Vec2
+  z: number | null
   t: number
 }
+
+/** Vorhergesagte Lage (isotrop), z nur, wenn beide Lagen Tiefe hatten. */
+export type PredictedPoint = Vec2 & { z: number | null }
 
 /**
  * Lage zur Zeit t aus den letzten zwei Lagen fortgeschrieben (gleichförmig);
  * mit nur einer Lage: diese. Älter als `maxAgeS`: unbekannt.
  */
-export function predictPoint(last: TrackPoint | null, before: TrackPoint | null, t: number, maxAgeS = Infinity): Vec2 | null {
+export function predictPoint(last: TrackPoint | null, before: TrackPoint | null, t: number, maxAgeS = Infinity): PredictedPoint | null {
   if (!last || t - last.t > maxAgeS) return null
-  if (!before || !(last.t > before.t)) return last.p
-  const v = scale2(sub2(last.p, before.p), 1 / (last.t - before.t))
-  return add2(last.p, scale2(v, t - last.t))
+  if (!before || !(last.t > before.t)) return { ...last.p, z: last.z }
+  const k = (t - last.t) / (last.t - before.t)
+  const p = add2(last.p, scale2(sub2(last.p, before.p), k))
+  const z = last.z != null && before.z != null ? last.z + (last.z - before.z) * k : last.z
+  return { ...p, z }
+}
+
+/** Abstand Beobachtung ↔ Vorhersage; Tiefe nur, wenn beide sie haben, gewichtet. */
+function gap(o: PredictedPoint, p: PredictedPoint, depthWeight: number): number {
+  const d = dist2(o, p)
+  if (o.z == null || p.z == null || depthWeight <= 0) return d
+  const dz = depthWeight * (o.z - p.z)
+  return Math.sqrt(d * d + dz * dz)
 }
 
 /** Einen Rahmen mit getauschten Seiten der genannten Gruppen (Bild- und Weltpunkte). */
@@ -100,17 +123,18 @@ const ANATOMY: Partial<Record<SideGroup, { anchor: readonly [number, number]; jo
  */
 export function swapCost(
   frame: SkeletonFrame,
-  prediction: readonly (Vec2 | null)[],
+  prediction: readonly (PredictedPoint | null)[],
   groups: readonly SideGroup[],
   scale: number,
   opts: { params?: SwapParams; quality?: QualityParams; lengths?: Partial<Record<SegmentId, number>> } = {},
 ): SwapCost {
   const params = opts.params ?? DEFAULT_SWAP
   const quality = opts.quality ?? DEFAULT_QUALITY
-  const at = (i: number): Vec2 | null => {
+  const at = (i: number): PredictedPoint | null => {
     const p = frame.image[i]
-    return isUsable(p, quality) ? toIso2(p, frame.aspect) : null
+    return isUsable(p, quality) ? { ...toIso2(p, frame.aspect), z: p.z == null ? null : p.z * frame.aspect } : null
   }
+  const w = params.depthWeight
   let pairs = 0
   let keep = 0
   let swap = 0
@@ -122,8 +146,8 @@ export function swapCost(
       const pr = prediction[r]
       if (!ol || !or || !pl || !pr) continue
       pairs++
-      keep += dist2(ol, pl) + dist2(or, pr)
-      swap += dist2(or, pl) + dist2(ol, pr)
+      keep += gap(ol, pl, w) + gap(or, pr, w)
+      swap += gap(or, pl, w) + gap(ol, pr, w)
     }
     const an = ANATOMY[g]
     const lens = opts.lengths
@@ -164,13 +188,14 @@ const PARTIAL: readonly SideGroup[] = ['arms', 'legs', 'face']
  */
 export function correctSides(
   frame: SkeletonFrame,
-  prediction: readonly (Vec2 | null)[],
+  prediction: readonly (PredictedPoint | null)[],
   scale: number,
   opts: { params?: SwapParams; quality?: QualityParams; lengths?: Partial<Record<SegmentId, number>> } = {},
 ): SideCorrection {
   const params = opts.params ?? DEFAULT_SWAP
   let f = frame
-  const whole = shouldSwap(swapCost(f, prediction, ALL, scale, { ...opts, lengths: undefined }), params)
+  const torso = swapCost(f, prediction, ['torso'], scale, { ...opts, lengths: undefined })
+  const whole = shouldSwap(swapCost(f, prediction, ALL, scale, { ...opts, lengths: undefined }), params) && (torso.pairs === 0 || shouldSwap(torso, params))
   if (whole) f = swapGroups(f, ALL)
   const groups: SideGroup[] = []
   for (const g of PARTIAL) {

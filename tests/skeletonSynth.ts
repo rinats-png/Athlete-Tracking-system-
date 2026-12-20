@@ -242,14 +242,18 @@ export interface Rendered {
   truthWorld: V3[]
 }
 
+/** Hüftmitte der Testfigur A im Stand: Ziel einer festen, waagerechten Kamera auf Hüfthöhe. */
+export const STAND_TARGET: V3 = { x: 0, y: BODY_A.ankleHeight + BODY_A.shank + BODY_A.thigh, z: 0 }
+
 /**
  * Puppe abbilden. Sichtbarkeit je Punkt (Vorgabe 0,95) und presence 0,98;
- * `visibility` überschreibt einzelne Punkte.
+ * `visibility` überschreibt einzelne Punkte. `target`: Punkt, auf den die
+ * Kamera zielt (fest = Telefon steht still); ohne Angabe die Hüftmitte
+ * dieses Bildes (die Kamera folgt der Person).
  */
-export function render(points: V3[], cam: Camera, t: number, noise: Noise = NO_NOISE, rnd: () => number = gauss(1), visibility: Record<number, number> = {}): Rendered {
+export function render(points: V3[], cam: Camera, t: number, noise: Noise = NO_NOISE, rnd: () => number = gauss(1), visibility: Record<number, number> = {}, target?: V3): Rendered {
   const hm = hipMidOf(points)
-  const target = v(hm.x, hm.y, hm.z)
-  const C = cameraFrame(cam, target)
+  const C = cameraFrame(cam, target ?? hm)
   const toCam = (p: V3) => {
     const q = sub(p, C.c)
     return v(dot(q, C.r), dot(q, C.d), dot(q, C.k))

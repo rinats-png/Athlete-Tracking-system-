@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { inclinationFromVertical3, jointAngle3, measureJointAngle, quantile, recommendedMethod, trunkInclination, type AngleMethod, type JointId } from '../src/domain/skeleton'
-import { BODY_A, buildBody, curlPose, cycle, gauss, NO_NOISE, PHONE_PORTRAIT, render, squatPose, type Noise, type Pose, type V3 } from './skeletonSynth'
+import { BODY_A, buildBody, curlPose, cycle, gauss, NO_NOISE, PHONE_PORTRAIT, render, squatPose, STAND_TARGET, type Noise, type Pose, type V3 } from './skeletonSynth'
 
 /**
  * R12.4 — Systematischer Vergleich 2D gegen 3D (Bild-z, Weltkoordinaten)
@@ -11,6 +11,10 @@ import { BODY_A, buildBody, curlPose, cycle, gauss, NO_NOISE, PHONE_PORTRAIT, re
  * `world3d` (Weltkoordinaten). Die Fehlerannahmen (Rauschen, Tiefenstauchung)
  * sind frei gewählt — sie zeigen, WOVON das Ergebnis abhängt, nicht wie gut
  * MediaPipe tatsächlich ist (Entwicklungsstufe 3).
+ *
+ * Prüfkamera: Hochformat 1080×1920, 65° senkrechter Bildwinkel, 2,8 m
+ * Abstand, waagerecht auf Hüfthöhe der stehenden Figur, fest (folgt der
+ * Person nicht). 120 Bilder (4 s, 30 B/s, zwei Wiederholungen) je Fall.
  *
  * Ausgabe: eine Tabelle im Prüfprotokoll (für docs/r12/kamera-architektur.md).
  */
@@ -81,7 +85,7 @@ function run(c: Case, viewDeg: number, noise: Noise, method: AngleMethod): Stat 
   for (let i = 0; i < 120; i++) {
     const t = i / 30
     const P = buildBody(BODY_A, c.pose(cycle(t, 2)))
-    const { frame } = render(P, cam, t, noise, rnd)
+    const { frame } = render(P, cam, t, noise, rnd, {}, STAND_TARGET)
     const m = c.measure === 'trunk' ? trunkInclination(frame, method) : measureJointAngle(frame, c.measure as JointId, 'right', method)
     if (!m) {
       missing++
@@ -124,18 +128,16 @@ test.describe('Skelettmodul: Vergleich 2D/3D (synthetisch)', () => {
     for (const r of results.values()) expect(r.missing).toBe(0)
   })
 
-  test('ohne Fehler ist der 3D-Gelenkwinkel exakt (Prüfung der Rechnung, nicht des Modells)', () => {
-    for (const c of CASES) {
-      if (c.measure === 'trunk') continue
-      for (const v of VIEWS) expect(results.get(key(c.name, v.deg, 'ideal', 'world3d'))!.max).toBeLessThan(0.01)
-    }
+  test('ohne Fehler ist der 3D-Winkel exakt (Prüfung der Rechnung, nicht des Modells)', () => {
+    // Auch die Rumpfneigung: die Prüfkamera steht waagerecht, ihre Achsen sind die Lotrechte.
+    for (const c of CASES) for (const v of VIEWS) expect(results.get(key(c.name, v.deg, 'ideal', 'world3d'))!.max).toBeLessThan(0.01)
   })
 
   test('Neigung gegen die Senkrechte erbt die Lage der Kamera, Gelenkwinkel nicht', () => {
     // Telefon um 10° um die Blickachse gedreht, Seitenansicht, ohne Rauschen.
     const P = buildBody(BODY_A, squatPose(0.6))
-    const upright = render(P, PHONE_PORTRAIT, 0).frame
-    const rolled = render(P, { ...PHONE_PORTRAIT, rollDeg: 10 }, 0).frame
+    const upright = render(P, PHONE_PORTRAIT, 0, NO_NOISE, gauss(1), {}, STAND_TARGET).frame
+    const rolled = render(P, { ...PHONE_PORTRAIT, rollDeg: 10 }, 0, NO_NOISE, gauss(1), {}, STAND_TARGET).frame
     const truth = truthTrunk(P)
     const tiltErr = Math.abs(trunkInclination(rolled, 'image2d')!.deg - truth)
     expect(Math.abs(trunkInclination(upright, 'image2d')!.deg - truth)).toBeLessThan(1)
