@@ -1,10 +1,10 @@
 {
   "format": "kydon.benchmark.baseline.v1",
   "hinweis": "Ausgangsbasis R13.0: reproduzierbarer Stand vor realen Daten. Erzeugt von tools/motion-validation/baseline/baseline.mjs. Keine Messergebnisse realer Aufnahmen.",
-  "erstellt": "2026-12-20T11:29:49.905Z",
+  "erstellt": "2026-12-20T13:45:06.249Z",
   "commit": {
-    "sha": "0f73b1abc3b5389f59c7316675851cb3e5bd4309",
-    "kurz": "0f73b1a",
+    "sha": "ff03cc8b9460273128fd63a0f3bc92e0bc5f01ab",
+    "kurz": "ff03cc8",
     "zweig": "worktree-agent-a774260f8a419a73a",
     "sauber": true
   },
@@ -46,19 +46,19 @@
     "quellHashes": {
       "repCounter": {
         "dateien": 1,
-        "sha256": "91238cc612a090317d17790755cbcbb45754a5558c0b659771e768b590f1f862"
+        "sha256": "157df90eb5b4f60668f29ccf5e34d08dede7bd2f0803843bceea930ccc5eba73"
       },
       "motionModels": {
         "dateien": 6,
-        "sha256": "fd66437cd23dec1bcda9a96109e145e90f029162cdac70d5608df03e856eb28c"
+        "sha256": "f2c4b1a51e05658b9180a48234dc5e95d00cff62565423dbc239398d3f55938a"
       },
       "skeleton": {
         "dateien": 13,
         "sha256": "e7b3671364b42917b2694f735a039d6a85e008d6f0e5e2ffa2bc1b5a29157f16"
       },
       "biomech": {
-        "dateien": 11,
-        "sha256": "a6a392351f2dde6302f0053154e4433a6a5f31fb7901321659a7f1451669422a"
+        "dateien": 12,
+        "sha256": "cffd0dd563d6ed5d6b01e10a3cb87bd185d07781d1e1f47daff8abfe35454928"
       },
       "regelkatalog": {
         "dateien": 1,
@@ -66,7 +66,7 @@
       },
       "pose": {
         "dateien": 1,
-        "sha256": "a6740894d3559ee1440ead3bf082c0003603edb63ec8d45dfc07a7cf63d0f151"
+        "sha256": "b84e6082ac175f91177a74484f183dc003f4360e2be7b7713a0c487e571d79e2"
       },
       "videoLeser": {
         "dateien": 2,
@@ -74,11 +74,11 @@
       },
       "kamera": {
         "dateien": 11,
-        "sha256": "d2833a82056bfa4adc046c248600d609f5b3bcd788f99dd8d21f85683a200906"
+        "sha256": "eb49dd7cbff9dc742affd7a80fdfc625b099aab4bdb0845c78fe68b5b97ffce1"
       },
       "kamerazaehler": {
         "dateien": 1,
-        "sha256": "93f217f1239236bfaf9f76b670c2d080cc880060dd5bff7fa2fb119b6cbf6888"
+        "sha256": "caaea348d5a1d9305fa236101a5028bc96346eba4adfa8b3ef6b0c074dd85f02"
       },
       "jump": {
         "dateien": 1,
@@ -90,7 +90,7 @@
       },
       "barPath": {
         "dateien": 1,
-        "sha256": "4930c7f362982c95beb114f54db5414eb2acf4986c92020685b9e35145b96358"
+        "sha256": "c5226d18c41ff62b12fbf04533893e525c6d8c49220a8cdd307096ab6ad4e2a9"
       }
     }
   },
@@ -140,14 +140,14 @@
       }
     ],
     "codeHashBenchmark": {
-      "erkennung": "095258bc2875003aae4eb76d26d36f366bee9d12899907afdb375b74f5cc816a",
-      "auswertung": "f0721d768fddeeaf5a75a36099bbf6484073cdde7967184615ba1ef3fb8caa82"
+      "erkennung": "245cdaf56c3e81192e2533e50f0fee46f5b6398ddb60ac83451a9056c21cc1c5",
+      "auswertung": "8ecb5886be11986b7b84afe5095ad74633871764d6a4d01768a33609dcd9e8f6"
     }
   },
   "testdaten": {
     "synthetischerPruefstand": {
-      "dateien": 14,
-      "sha256": "ad3c7704625296841ddae135b84dab366d6f9633bbce0d3d24e2d841f1ae6fc4"
+      "dateien": 17,
+      "sha256": "b341af5bb1f18dfa21f0f77e48a0d5fe75a82c5052837e28ae9cd14dcb8ca31c"
     },
     "hinweis": "Die synthetischen Daten bleiben unabhängige Regressionstests (tests/motion/)."
   },

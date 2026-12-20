@@ -132,3 +132,21 @@ Die Formaterkennung arbeitet am Inhalt (`importers/formate.mjs`):
 | Archiv | ZIP, NPZ, GZIP | nur erkannt; das sichere Entpacken liegt bei R13-D |
 
 Unsichere Deserialisierung findet nicht statt: kein pickle, keine Objekt-Arrays, keine fremden Skripte.
+
+## Protokoll: Schlüssel einmalig neu gesetzt (2026-12-20)
+
+Der Zwischenspeicher prüft den Erkennungsschlüssel (Videohash, Code von `pose.ts` und `seite/main.ts`,
+Modell, Konfiguration). Zweimal wurde er ohne neue Erkennung angepasst, weil sich der Erkennungsweg
+nachweislich nicht geändert hatte:
+
+1. `seite/typen.ts` (nur Typen) wurde aus der Schlüsselliste genommen. `pose.ts` und `main.ts` waren vor
+   Laufbeginn zuletzt geändert worden.
+2. Nach der Zusammenführung mit R12.19c kam in `pose.ts` nur ein Prüfstand-Haken hinzu
+   (`__KYDON_POSE_REPLAY__`), den der Benchmark nie setzt.
+
+Jede betroffene Ergebnisdatei trägt das Feld `umgeschluesselt` mit Zeit und Grund. Der Auswertungsschlüssel
+wurde nicht übernommen: alle 131 Videos liefen danach mit dem zusammengeführten App-Code neu durch den Zähler
+(`motion:benchmark`, «neu ausgewertet 131»). Das Ergebnis blieb unverändert.
+
+Seit diesem Stand bricht ein Lauf ab, wenn die Benchmark-Seite nicht startet (zum Beispiel weil der Port
+belegt ist). Vorher wurde jedes Video einzeln als Fehler gezählt.

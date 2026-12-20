@@ -1,6 +1,6 @@
 # R13 – Prüfliste für die menschliche Sichtprüfung
 
-Stand: 2026-12-20 13:32 UTC. Erzeugt von `tools/motion-validation/fehleranalyse/pruefliste.mjs` aus fehleranalyse/2026-12-20.
+Stand: 2026-12-20 13:44 UTC. Erzeugt von `tools/motion-validation/fehleranalyse/pruefliste.mjs` aus fehleranalyse/2026-12-20.
 Nur Fälle, die die automatischen Verfahren nicht auflösen. Kennung = erste 16 Zeichen der SHA-256 der Videodatei;
 Bildpfade stehen nur in der lokalen Liste `/home/user/kydon-daten/_video/pruefliste.json`.
 

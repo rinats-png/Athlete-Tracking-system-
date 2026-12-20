@@ -100,8 +100,27 @@ und die Winkeldefinition. Welche Seite näher an der Wahrheit liegt, lässt sich
 
 Die Aufstellhilfe der App (Helligkeit, Ruhe, Sichtbarkeit; nur beobachtet) hätte in 104 von 131 Videos
 freigegeben. Die Videos beginnen oft schon in Bewegung, die Freigabe nach 1,5 s Ruhe fehlt deshalb häufig.
-Im Benchmark zählt die Regel trotzdem ab dem ersten Bild. Die App zählt erst nach der Freigabe.
-Abweichung siehe `datenpipeline.md`.
+Im Benchmark wird ab dem ersten Bild gezählt, wie in der App nach «Ohne Haken zählen» (siehe `datenpipeline.md`).
+
+### Vergleichswege (R13-X1, alle 131 Videos, derselbe Zähler)
+
+`altpose/zaehlen.mjs` schickt die Punkte eines zweiten Posenmodells durch denselben App-Zähler (Benchmark-Laufzeit
+im Repo). Damit lassen sich Punkterkennung und Zählregel trennen. Optischer Fluss ist ein punktfreier Gegenweg.
+Keine dieser Messungen ist eine unabhängige Referenz für Winkel.
+
+| Weg (Regel deadlift) | 0 | 1 | mehr | genau 1 |
+|---|---|---|---|---|
+| MediaPipe (App) | 27 | 103 | 1 | 78,6 % |
+| zweites Posenmodell, Konfidenz als Sichtbarkeit | 25 | 106 | 0 | 80,9 % |
+| zweites Posenmodell, Schwelle 0,3 → sichtbar | 11 | 120 | 0 | 91,6 % |
+| optischer Fluss (alle Varianten) | 0 | 131 | 0 | 100 % – entspricht der Baseline «immer 1», hier nicht trennscharf |
+
+Folgerung: Mit gleichen Regeln, aber anderen Punkten fallen 16 Fehlzählungen weg. Ein Teil der
+Regelablehnungen (`occluded`, Grenzwerte) hängt also an der **Sichtbarkeit und Lage der MediaPipe-Punkte**,
+nicht nur an der Regel. MediaPipe meldet rechte Ellbogen, Handgelenke und Knie deutlich seltener mit
+Sichtbarkeit ≥ 0,5 (rechtes Knie 41 % gegenüber 95 % beim zweiten Modell). Die strenge Zuordnung von R13-P
+(«Zählfehler allein durch Posenerkennung: 0») unterschätzt diesen Anteil. Phasen gegen das zweite Modell
+(96 Wiederholungen): Beginn MAE 68 ms, Ende 119 ms, Umkehrpunkt 264 ms, Umfang 5,7°.
 
 ### Was damit real belegt ist – und was nicht
 

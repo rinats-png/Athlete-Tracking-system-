@@ -1,6 +1,6 @@
 # R13 – Fehleranalyse (automatisch)
 
-Stand: 2026-12-20 13:32 UTC. Erzeugt von `tools/motion-validation/fehleranalyse/analyse.mjs`.
+Stand: 2026-12-20 13:44 UTC. Erzeugt von `tools/motion-validation/fehleranalyse/analyse.mjs`.
 Nur aggregierte Angaben; Bilder und Bildbögen liegen lokal unter `/home/user/kydon-daten/_video/fehleranalyse/`.
 Videokennung = erste 16 Zeichen der SHA-256 der Datei (keine Dateinamen, keine Personen).
 

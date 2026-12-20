@@ -9,7 +9,7 @@
  * (appLandmarks → stepCounter → finishCounter → counterSummary, Merkmale, Qualität).
  *
  *   node tools/motion-validation/altpose/zaehlen.mjs --datensatz mydeadlift \
- *        [--modell rtmpose-m-halpe26] [--r13p <pfad zu tools/motion-validation von R13-P>] [--port 4337]
+ *        [--modell rtmpose-m-halpe26] [--r13p <anderer Stand von tools/motion-validation>] [--port 4337]
  *
  * Zwei Varianten je Video, weil die Konfidenz des Alternativmodells keine
  * MediaPipe-Sichtbarkeit ist (der Zähler verwirft Punkte unter 0,5):
@@ -30,7 +30,8 @@ const arg = Object.fromEntries(process.argv.slice(2).reduce((acc, a, i, all) => 
 const DATEN = process.env.KYDON_DATEN ?? '/home/user/kydon-daten'
 const ds = arg.datensatz ?? 'mydeadlift'
 const modell = arg.modell ?? 'rtmpose-m-halpe26'
-const r13p = path.resolve(arg.r13p ?? process.env.KYDON_R13P_MV ?? '')
+// Standard: die R13-P-Laufzeit in diesem Repo (seit der Zusammenführung); --r13p/KYDON_R13P_MV nur noch zum Vergleich mit anderem Stand.
+const r13p = path.resolve(arg.r13p ?? process.env.KYDON_R13P_MV ?? path.join(path.dirname(new URL(import.meta.url).pathname), '..'))
 if (!existsSync(path.join(r13p, 'inference/vite.config.mjs'))) throw new Error(`R13-P-Laufzeit nicht gefunden (--r13p): ${r13p}`)
 const wurzelR13p = path.resolve(r13p, '../..')
 const konfig = JSON.parse(readFileSync(path.join(r13p, 'inference/konfig', `${ds}.json`), 'utf8'))
