@@ -284,7 +284,17 @@ export function monotony(s: DailySeries): number | null {
   return sd > 0 ? m / sd : null
 }
 
-/** Taper-Projektion: ab 14 Tage vor dem Rennen mit 55 % der mittleren Tageslast der letzten 28 Tage. */
+/**
+ * Taper-Projektion: ab 14 Tage vor dem Rennen mit 55 % der mittleren
+ * Tageslast der letzten 28 Tage.
+ *
+ * Quelle der Grössenordnung: Bosquet et al. (2007), Meta-Analyse, Med Sci
+ * Sports Exerc 39(8):1358–1365, PMID 17762369 — zwei Wochen, Umfang um
+ * 41–60 % gesenkt, Intensität und Häufigkeit gehalten. 55 % Restlast liegt
+ * in dieser Spanne. Die Quelle beschreibt eine exponentielle Absenkung des
+ * UMFANGS; hier wird vereinfacht die LAST in einem Schritt gesenkt
+ * (Heuristik). Es ist eine Projektion des Modells, keine Vorgabe.
+ */
 export function taperProjection(s: DailySeries, raceDay: string): { taperStart: string; formOnRaceDay: number } | null {
   const last = s.days[s.days.length - 1]
   if (diffDays(raceDay, last) < 0) return null
@@ -328,7 +338,18 @@ export function weeklyVolume(acts: StoredActivity[], today: string): WeekRow[] {
   return rows
 }
 
-/** Sprung: jüngste abgeschlossene Woche ab 30 km, mehr als 30 % über dem Schnitt der vier Wochen davor. */
+/**
+ * Sprung: jüngste abgeschlossene Woche ab 30 km, mehr als 30 % über dem
+ * Schnitt der vier Wochen davor.
+ *
+ * Die 30 % stammen aus Nielsen et al. (2014), J Orthop Sports Phys Ther
+ * 44(10):739–747, PMID 25155475: Laufanfänger mit mehr als 30 % Steigerung
+ * hatten mehr umfangsbedingte Verletzungen (HR 1,59; 95-%-KI 0,96–2,66;
+ * explorativ, nicht signifikant). Die Studie verglich mit der Vorwoche über
+ * zwei Wochen; der Vergleich mit dem Vier-Wochen-Schnitt und die
+ * Mindestmenge von 30 km sind Festlegungen dieser App. Ein Hinweis zum
+ * Hinschauen, kein Grenzwert für Verletzungsrisiko.
+ */
 export function volumeJump(weeks: WeekRow[]): { start: string; km: number; pct: number } | null {
   const closed = weeks.filter((w) => w.closed)
   if (closed.length < 5) return null

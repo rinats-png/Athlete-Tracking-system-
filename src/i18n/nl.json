@@ -765,7 +765,7 @@
     "missing_context": "Details onvolledig",
     "outlier": "Ongewone waarde — controleer de meting",
     "efficiency_gain": "{{changePercent}} % meer output bij {{rpeDelta}} punten lagere ervaren inspanning",
-    "threshold": "Een verandering geldt als duidelijk vanaf 5 % ten opzichte van de vorige meting van dezelfde test. De grens is vastgesteld, niet uit de data afgeleid.",
+    "threshold": "Een verandering geldt pas als duidelijk wanneer ze groter is dan je eigen meetspreiding in deze test (1,96 · √2 × typische afwijking). Daarvoor zijn minstens vier metingen nodig; daarvóór wordt niets als verbetering of achteruitgang gemeld.",
     "regressionTitle": "Grootste achteruitgang",
     "regressionNeutral": "Een achteruitgang wordt hier net zo benoemd als een verbetering. Ze kan veel oorzaken hebben — dagvorm, ziekte, een trainingsblok met een ander accent."
   },
@@ -1669,7 +1669,7 @@
       "removeSet": "Set verwijderen",
       "repeatSet": "Set herhalen",
       "newSet": "Lege set",
-      "e1rmUnsure": "(minder nauwkeurig boven 12 herh.)",
+      "e1rmUnsure": "(onzeker boven 10 herh. + RIR, geen record)",
       "duration": "Duur",
       "rpe": "Inspanning (RPE 1–10)",
       "toDiary": "Gaat in het dagboek van die dag als sessie met {{load}} AU.",

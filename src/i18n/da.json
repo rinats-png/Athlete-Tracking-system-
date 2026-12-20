@@ -765,7 +765,7 @@
     "missing_context": "Detaljer ufuldstændige",
     "outlier": "Usædvanlig værdi — kontrollér venligst målingen",
     "efficiency_gain": "{{changePercent}} % mere ydelse ved {{rpeDelta}} point lavere oplevet anstrengelse",
-    "threshold": "En ændring regnes som markant fra 5 % i forhold til den forrige måling i samme test. Grænsen er fastsat, ikke udledt af data.",
+    "threshold": "En ændring regnes først som markant, når den er større end din egen målespredning i denne test (1,96 · √2 × typisk afvigelse). Det kræver mindst fire målinger; før da meldes intet som forbedring eller forværring.",
     "regressionTitle": "Største tilbagegang",
     "regressionNeutral": "En tilbagegang nævnes her på samme måde som en fremgang. Den kan have mange årsager — dagsform, sygdom, en træningsblok med et andet fokus."
   },
@@ -1669,7 +1669,7 @@
       "removeSet": "Fjern sæt",
       "repeatSet": "Gentag sæt",
       "newSet": "Tomt sæt",
-      "e1rmUnsure": "(mindre præcis over 12 gent.)",
+      "e1rmUnsure": "(usikker over 10 gent. + RIR, ikke en rekord)",
       "duration": "Varighed",
       "rpe": "Anstrengelse (RPE 1–10)",
       "toDiary": "Indgår i dagens dagbog som pas med {{load}} AU.",

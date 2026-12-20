@@ -8,28 +8,66 @@
 
 /**
  * VO2max aus dem Cooper-Test (12 min).
- * Cooper (1968): VO2max = (d − 504.9) / 44.73, d in Metern.
+ * Cooper (1968), JAMA 203(3):201–204, PMID 5694044:
+ *   VO2max = (d − 504,9) / 44,73, d in Metern.
+ *
+ * Die Gerade schneidet die Null bei 504,9 m. Darunter (und genau dort)
+ * liefert sie null oder negative Werte — physiologisch unmöglich und
+ * ausserhalb dessen, woran die Gleichung aufgestellt wurde (Männer der
+ * US-Luftwaffe, die in 12 Minuten weit über einen Kilometer liefen). Dann
+ * gibt es keinen Wert statt einer sinnlosen Zahl.
  */
 export function vo2maxFromCooper(distanceMeters: number): number | null {
-  if (distanceMeters <= 0) return null
-  return (distanceMeters - 504.9) / 44.73
-}
-
-/** Laufgeschwindigkeit der erreichten Stufe im 20-m-Shuttle-Run, in km/h. */
-export function beepTestSpeedKmh(level: number): number {
-  return 8 + 0.5 * (level - 1)
+  if (!Number.isFinite(distanceMeters) || distanceMeters <= 0) return null
+  const vo2 = (distanceMeters - 504.9) / 44.73
+  return vo2 > 0 ? vo2 : null
 }
 
 /**
- * VO2max aus dem 20-m-Shuttle-Run.
- * Léger et al. (1988), altersabhängige Variante:
- *   VO2max = 31.025 + 3.238·v − 3.248·a + 0.1536·v·a
- * mit v = Endgeschwindigkeit in km/h und a = Alter in Jahren.
+ * Laufgeschwindigkeit der erreichten Stufe im 20-m-Shuttle-Run, in km/h.
+ *
+ * Léger et al. (1988), J Sports Sci 6(2):93–101, PMID 3184250,
+ * DOI 10.1080/02640418808729800: Start bei 8,5 km/h, +0,5 km/h je
+ * Minutenstufe, «speed = 8 + 0,5 · stage no.». Stufe 1 = 8,5 km/h.
+ *
+ * Bis R11 stand hier 8 + 0,5 · (Stufe − 1) — jede Stufe um 0,5 km/h zu
+ * langsam, die VO2max dadurch systematisch zu niedrig.
+ *
+ * Halbe Stufen (Eingabeschritt 0,5) werden linear dazwischen gelesen; das
+ * ist eine Festlegung dieser App, die Quelle rechnet mit ganzen Stufen.
  */
-export function vo2maxFromBeepTest(level: number, ageYears: number): number | null {
-  if (level < 1 || ageYears <= 0) return null
+export function beepTestSpeedKmh(level: number): number {
+  return 8 + 0.5 * level
+}
+
+/** Altersbereich der Kinder- und Jugendstichprobe bei Léger et al. (1988). */
+export const LEGER_MIN_AGE = 8
+/** Ab diesem Alter gilt die Gleichung mit konstant 18 Jahren (Erwachsene). */
+export const LEGER_ADULT_AGE = 18
+
+/**
+ * VO2max aus dem 20-m-Shuttle-Run.
+ * Léger et al. (1988):
+ *   VO2max = 31,025 + 3,238·v − 3,248·A + 0,1536·v·A
+ * mit v = Geschwindigkeit der letzten angesagten Stufe in km/h und A = Alter
+ * in Jahren. Aufgestellt an 188 Kindern und Jugendlichen (8–19 Jahre,
+ * r = 0,71); für Erwachsene (18–50 Jahre, r = 0,90) gilt dieselbe Gleichung
+ * MIT DEM ALTER KONSTANT BEI 18.
+ *
+ * Bis R11 wurde das echte Alter eines Erwachsenen eingesetzt (und ohne Alter
+ * 30 angenommen). Der Altersterm −3,248·A + 0,1536·v·A ist aber nur für die
+ * Jugendstichprobe bestimmt: bei 30 Jahren und Stufe 10 kamen rund
+ * 32 statt 51 ml/kg/min heraus.
+ *
+ * Ohne Alter oder unter 8 Jahren gibt es keinen Wert: die Gleichung braucht
+ * das Alter bei Kindern, und eine Annahme wäre eine erfundene Zahl.
+ */
+export function vo2maxFromBeepTest(level: number, ageYears: number | null | undefined): number | null {
+  if (!Number.isFinite(level) || level < 1) return null
+  if (ageYears == null || !Number.isFinite(ageYears) || ageYears < LEGER_MIN_AGE) return null
   const v = beepTestSpeedKmh(level)
-  return 31.025 + 3.238 * v - 3.248 * ageYears + 0.1536 * v * ageYears
+  const a = Math.min(ageYears, LEGER_ADULT_AGE)
+  return 31.025 + 3.238 * v - 3.248 * a + 0.1536 * v * a
 }
 
 /** Pace in Sekunden je 500 m — die übliche Anzeige auf dem Ruderergometer. */

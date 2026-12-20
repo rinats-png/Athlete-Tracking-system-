@@ -765,7 +765,7 @@
     "missing_context": "Détails incomplets",
     "outlier": "Valeur inhabituelle — vérifie la mesure",
     "efficiency_gain": "{{changePercent}} % de plus pour un effort perçu inférieur de {{rpeDelta}} points",
-    "threshold": "Un changement compte comme marqué à partir de 5 % par rapport à la mesure précédente du même test. Le seuil est fixé, pas dérivé des données.",
+    "threshold": "Un changement ne compte comme marqué que s’il dépasse ta propre variation de mesure dans ce test (1,96 · √2 × erreur typique). Il faut pour cela au moins quatre mesures ; avant, rien n’est signalé comme progrès ou recul.",
     "regressionTitle": "Plus grand recul",
     "regressionNeutral": "Un recul est nommé ici au même titre qu'une amélioration. Il peut avoir bien des causes — forme du jour, maladie, bloc d'entraînement avec un autre objectif."
   },
@@ -1669,7 +1669,7 @@
       "removeSet": "Retirer la série",
       "repeatSet": "Répéter la série",
       "newSet": "Série vide",
-      "e1rmUnsure": "(moins précis au-delà de 12 rép.)",
+      "e1rmUnsure": "(incertain au-delà de 10 rép. + RIR, pas un record)",
       "duration": "Durée",
       "rpe": "Effort (RPE 1–10)",
       "toDiary": "Entre dans le journal de ce jour comme séance de {{load}} AU.",

@@ -6,7 +6,7 @@ import { ChevronRight } from 'lucide-react'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { planMode } from '@/domain/planMode'
-import { FIT_ORDER, GOAL_OF_FAMILY, planFit, type PlanFit } from '@/domain/library'
+import { FIT_ORDER, GOAL_OF_FAMILY, libraryPlanUsable, planFit, type PlanFit } from '@/domain/library'
 import { PLAN_TEMPLATES } from '@/data/planTemplates'
 import { goalImage } from '@/data/visuals'
 import { cn } from '@/lib/utils'
@@ -38,7 +38,9 @@ export function ProgramLibraryScreen() {
 
   const items = useMemo<Item[]>(() => {
     if (!index) return []
-    const lib: Item[] = index.plans.map((p) => ({
+    // Ohne Vorschauschalter nur geprüfte Pläne (Regel 11).
+    const mode = planMode(import.meta.env?.VITE_TRAINING_PLAN)
+    const lib: Item[] = index.plans.filter((p) => libraryPlanUsable(p, index.methodRules, mode)).map((p) => ({
       key: p.plan_id,
       to: `/plan/programme/${p.plan_id}`,
       title: p.title,
