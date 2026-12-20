@@ -54,7 +54,7 @@ Rechenlast: Posenläufe nur über `flock /home/user/kydon-daten/_rechenlauf.lock
 |---|---|---|
 | R13.22-S | Scheinwiederholungen durch Seitenwechsel/falsche Gelenkpunkte, Negativsatz, Lösungsvarianten, beste in den Produktcode (höchste Priorität) | läuft |
 | R13.22-T | Teilwiederholungsschutz `romRel` 0,5 in den Produktcode, vier Klassen, Oberfläche, 8 Sprachen, Tests | läuft |
-| R13.22-N | Ursachenmatrix der 10,6 % Fehlzählungen, zweistufige Erkennung gegen direkte Zählung, Ziele < 5/2/1 % (höchste Priorität) | läuft |
+| R13.22-N | Ursachenmatrix der 10,6 % Fehlzählungen, zweistufige Erkennung gegen direkte Zählung, Ziele < 5/2/1 % (höchste Priorität) | fertig (zusammengeführt): zwei Bewegungen erzeugen alle realen Fehlzählungen (Beinheben 21, Seitausfallschritt 12); Stufe 1 `fuss2` 10,6 % → 3,9 % (nicht nachweisbar < 5 %), 0 Verlust auf M/F/S und MyDeadlift; Produktübernahme erst nach R13-Q und Entscheidung (`docs/r13/r13-22-fehlzaehlungen.md`) |
 | R13.22-P | Pixel 10 Pro XL: Prüfweg A über USB, Skripte, Protokollierung, Export, Anleitung | fertig (zusammengeführt): `scripts/pixel/pixel-messung.sh`, Anleitung `docs/r13/pixel-pruefung.md`; nie an einem echten Pixel gelaufen |
 | R13.20-H | + Punkt 4 und 5 aus R13.22 (MoveNet, Flusshybride, Modelladapter) | fertig; heavy und Vollauf auf dem Lenovo offen |
 | R13.22-D | Dashboard-Erweiterungen (Punkt 8) | wartet auf S, T, N |

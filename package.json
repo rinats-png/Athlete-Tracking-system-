@@ -35,6 +35,8 @@
     "motion:referenz:pruefen": "node --test tools/motion-validation/referenz/referenz.test.mjs",
     "motion:mehrfach": "node tools/motion-validation/mehrfach/index.mjs",
     "motion:mehrfach:pruefen": "node --test tools/motion-validation/mehrfach/mehrfach.test.mjs",
+    "motion:zweistufig": "node tools/motion-validation/zweistufig/auswerten.mjs",
+    "motion:zweistufig:pruefen": "node --test tools/motion-validation/zweistufig/zweistufig.test.mjs",
     "motion:varianten": "node tools/motion-validation/varianten/index.mjs",
     "motion:varianten:pruefen": "node --test tools/motion-validation/varianten/varianten.test.mjs",
     "motion:dashboard": "node tools/motion-validation/dashboard/serve.mjs",
