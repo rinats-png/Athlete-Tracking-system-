@@ -77,14 +77,12 @@ komplett offline (Service Worker, Neuladen ohne Netz, Eintragen) · Schema 1
 
 ## 3. Offen
 
-- **Gleichzeitige Abgleiche (mittel).** Abgleich von Hand und automatischer
-  Abgleich im selben Tab sind nicht gegeneinander gesperrt; zwei Tabs gleichen
-  je für sich ab. Ein Lauf, der mit einem älteren Schnappschuss des Bestands
-  startet, kann ein Dokument mit dem älteren Inhalt überschreiben, wenn der
-  andere Lauf `seen` schon nachgezogen hat. Vorschlag: `navigator.locks`
-  (`kydon-sync`) um `syncOnce` und den Bestand erst **im** Lock lesen (Getter
-  statt Schnappschuss). Nicht umgesetzt: berührt `useAutoSync`, `SyncPanel`
-  und die Signatur von `syncOnce`; braucht eigene Prüffälle.
+- ~~**Gleichzeitige Abgleiche (mittel).**~~ *Behoben (nach R11.6):* `syncOnce` und
+  `resolveWithLocal` laufen unter `navigator.locks` (`kydon-sync`), über alle Tabs
+  gesperrt. Der Bestand wird erst in der Sperre gelesen: `syncOnce` nimmt eine
+  Funktion (`currentStore` aus dem `AppDataProvider`, liefert `storeRef`).
+  Browser ohne `navigator.locks` gleichen ungesperrt ab wie bisher.
+  Prüffall: `Abgleich in zwei Tabs › nur ein Abgleich zugleich …`.
 - **Weitere Speichern-Knöpfe** (Tagebuch, Mahlzeiten, Workout-Editor) sind
   nicht auf doppelte Auslösung in einer Aufgabe geprüft.
 - **jsonb-Umordnung** ist nur gegen den Stub belegt (#9).

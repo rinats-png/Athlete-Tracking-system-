@@ -645,6 +645,58 @@ test.describe('Abgleich mit Störungen (gestubbter Server)', () => {
   })
 })
 
+test.describe('Abgleich in zwei Tabs (gestubbter Server)', () => {
+  test('nur ein Abgleich zugleich, und er liest den Bestand erst in der Sperre', async ({ page, context }) => {
+    const userId = '00000000-0000-4000-8000-000000000001'
+    const server = fakeServer(userId)
+    await stubAuth(page)
+    await page.route('**/*.supabase.co/**', (route) => server.handle(route))
+    await openGuest(page)
+    await page.evaluate(([key, uid]) => {
+      const d = JSON.parse(localStorage.getItem(key) as string)
+      const now = new Date().toISOString()
+      d.athletes[0].name = 'Ada'
+      localStorage.setItem(key, JSON.stringify(d))
+      localStorage.setItem('kydon.sync.enabled', 'on')
+      const user = { id: uid, email: 'pruef@baseline.test', aud: 'authenticated', role: 'authenticated', app_metadata: {}, user_metadata: {}, created_at: now }
+      localStorage.setItem('kydon.auth', JSON.stringify({ access_token: 'stub', token_type: 'bearer', expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, refresh_token: 'stub', user }))
+    }, [DATA, userId] as const)
+    await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    const other = await context.newPage()
+    await other.route('**/*.supabase.co/**', (route) => server.handle(route))
+    await other.goto('/profil', { waitUntil: 'domcontentloaded' })
+    await expect(other.getByRole('button', { name: 'Jetzt abgleichen' })).toBeVisible()
+    // Die Abgleiche beim Öffnen sind durch: das Dokument liegt auf dem Server.
+    await expect.poll(() => server.docs.size).toBe(1)
+    await page.waitForTimeout(500)
+
+    // Tab 1 hält die Sperre (wie ein laufender Abgleich).
+    await page.evaluate(() => {
+      void navigator.locks.request('kydon-sync', () => new Promise<void>((release) => ((window as unknown as { __release: () => void }).__release = release)))
+    })
+    await expect.poll(() => other.evaluate(async () => (await navigator.locks.query()).held?.length ?? 0)).toBe(1)
+    const before = server.calls.length
+    await other.getByRole('button', { name: 'Jetzt abgleichen' }).click()
+    await other.waitForTimeout(800)
+    expect(server.calls.length, 'kein Zugriff auf den Server, solange ein anderer Abgleich läuft').toBe(before)
+
+    // Während Tab 2 wartet, ändert Tab 1 den Bestand.
+    await page.evaluate((key) => {
+      const d = JSON.parse(localStorage.getItem(key) as string)
+      d.athletes[0].name = 'Grace'
+      localStorage.setItem(key, JSON.stringify(d))
+    }, DATA)
+    await page.evaluate(() => (window as unknown as { __release: () => void }).__release())
+
+    // Tab 2 gleicht mit dem Stand ab, der beim Eintritt in die Sperre galt —
+    // nicht mit dem Schnappschuss vom Klick.
+    await expect(other.getByText(/hochgeladen/)).toBeVisible()
+    const doc = [...server.docs.values()][0].document as { name: string }
+    expect(doc.name).toBe('Grace')
+    await expect(other.getByText('Abweichender Stand')).toHaveCount(0)
+  })
+})
+
 // =============================================================================
 
 test.describe('Neue App-Fassung', () => {

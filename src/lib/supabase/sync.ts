@@ -122,14 +122,41 @@ const fail = (reason: SyncReport['reason']): SyncReport => ({ ok: false, pushed:
  * Gerät etwas eingetragen hat, soll es sehen, bevor sein eigener Stand
  * hochgeht — sonst entstünde bei jedem zweiten Abgleich ein Konflikt, den
  * niemand verursacht hat.
+ *
+ * Immer nur EIN Abgleich zugleich, über alle Tabs dieses Geräts
+ * (`navigator.locks`, R11.6): Zwei gleichzeitige Läufe teilen sich `seen`
+ * im Gerätespeicher; ein Lauf mit älterem Bestand konnte sonst ein Dokument
+ * mit älterem Inhalt überschreiben, nachdem der andere `seen` schon
+ * nachgezogen hatte. Deshalb wird der Bestand auch erst IN der Sperre
+ * gelesen — `store` darf eine Funktion sein, die den aktuellen Stand liefert.
  */
 export async function syncOnce(
-  initialStore: StoredData,
+  store: StoredData | (() => StoredData),
   onPull: (athletes: StoredAthlete[]) => void,
   onSeries: (rows: SeriesRow[]) => number = () => 0,
-  onPoolSwitch: () => StoredData = () => initialStore,
+  onPoolSwitch?: () => StoredData,
   /** Athleten, die ein anderes Gerät gelöscht hat: lokal entfernen. */
   onRemoteDelete: (athleteIds: string[]) => void = () => {},
+): Promise<SyncReport> {
+  return withSyncLock(() => {
+    const current = typeof store === 'function' ? store() : store
+    return syncUnlocked(current, onPull, onSeries, onPoolSwitch ?? (() => current), onRemoteDelete)
+  })
+}
+
+/** Sperre für Abgleich und Konfliktauflösung; ohne `navigator.locks` (alte Browser) ungesperrt wie bisher. */
+function withSyncLock<T>(run: () => Promise<T>): Promise<T> {
+  const locks = typeof navigator !== 'undefined' ? (navigator as Navigator & { locks?: LockManager }).locks : undefined
+  if (!locks?.request) return run()
+  return locks.request('kydon-sync', () => run()) as Promise<T>
+}
+
+async function syncUnlocked(
+  initialStore: StoredData,
+  onPull: (athletes: StoredAthlete[]) => void,
+  onSeries: (rows: SeriesRow[]) => number,
+  onPoolSwitch: () => StoredData,
+  onRemoteDelete: (athleteIds: string[]) => void,
 ): Promise<SyncReport> {
   // Liegt auf dem Gerät ein Bestand aus einer neueren Fassung, ist der
   // Bestand dieser Sitzung ein leerer Platzhalter: ihn hochzuladen hiesse,
@@ -405,6 +432,10 @@ export async function syncOnce(
  * Abgleich; er steht im Profil und ist bewusst länger.
  */
 export async function resolveWithLocal(athleteId: string): Promise<boolean> {
+  return withSyncLock(() => resolveUnlocked(athleteId))
+}
+
+async function resolveUnlocked(athleteId: string): Promise<boolean> {
   const supabase = await getSupabase()
   if (!supabase) return false
   const { data: auth } = await supabase.auth.getUser()

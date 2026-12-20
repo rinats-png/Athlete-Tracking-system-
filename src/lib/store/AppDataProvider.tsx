@@ -268,6 +268,12 @@ export interface AppDataValue {
   /** Der gesamte Bestand — für Export, Sicherung und Abgleich. */
   store: StoredData
   /**
+   * Der Bestand JETZT, auch wenn React noch nicht neu gezeichnet hat (Stand
+   * eines anderen Tabs ist schon übernommen). Für den Abgleich, der erst in
+   * seiner Sperre liest (`syncOnce`).
+   */
+  currentStore: () => StoredData
+  /**
    * Athleten aus einer Zweitschrift übernehmen.
    *
    * NUR HINZUFÜGEN, nie ersetzen: ein Abgleich, der einen lokalen Athleten
@@ -1388,6 +1394,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       loadDemo: () => commitStore(buildDemoData()),
       store,
+      currentStore: () => storeRef.current,
       mergeAthletes: (incoming) => {
         const current = storeRef.current
         const known = new Set(current.athletes.map((a) => a.id))

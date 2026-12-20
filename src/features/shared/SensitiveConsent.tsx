@@ -91,7 +91,7 @@ export function SensitiveConsentField({
 /** Stand, Einwilligen und Widerruf im Profil unter «Daten». */
 export function SensitiveConsentSetting() {
   const { t } = useTranslation()
-  const { mode, role, store, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes } = useAppData()
+  const { mode, role, currentStore, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes } = useAppData()
   const [record, setRecord] = useState(readSensitiveConsent)
   const [asking, setAsking] = useState(false)
   const [age, setAge] = useState(false)
@@ -112,7 +112,7 @@ export function SensitiveConsentSetting() {
     // Gleich abgleichen: nach einem Widerruf sollen die Angaben nicht erst
     // beim nächsten Anlass vom Server verschwinden.
     // Ist der Abgleich ausgeschaltet, bleibt er es: dann gilt die Wahl beim Wiedereinschalten.
-    if (syncEnabled()) await syncOnce(store, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes).catch(() => null)
+    if (syncEnabled()) await syncOnce(currentStore, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes).catch(() => null)
     setBusy(false)
     setAsking(false)
     setAge(false)

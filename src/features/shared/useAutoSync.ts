@@ -30,15 +30,15 @@ const AFTER_CHANGE_MS = 12_000
 const REVISIT_MS = 5 * 60_000
 
 export function useAutoSync(): SyncAttention {
-  const { mode, store, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes } = useAppData()
+  const { mode, store, currentStore, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes } = useAppData()
   const [enabled, setEnabled] = useState(syncEnabled)
   const [attention, setAttention] = useState<SyncAttention>(() =>
     readSyncState().conflicts.length > 0 ? 'conflict' : null,
   )
 
   // Immer der jüngste Stand, ohne den Zeitplan bei jedem Bestand neu zu bauen.
-  const latest = useRef({ store, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes })
-  latest.current = { store, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes }
+  const latest = useRef({ currentStore, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes })
+  latest.current = { currentStore, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes }
 
   const running = useRef(false)
   const again = useRef(false)
@@ -59,7 +59,8 @@ export function useAutoSync(): SyncAttention {
     try {
       const { syncOnce } = await import('@/lib/supabase/sync')
       const l = latest.current
-      const report = await syncOnce(l.store, l.mergeAthletes, l.mergeSeriesRows, l.replacePool, l.dropAthletes)
+      // Der Bestand wird erst in der Sperre gelesen (syncOnce), nicht hier.
+      const report = await syncOnce(l.currentStore, l.mergeAthletes, l.mergeSeriesRows, l.replacePool, l.dropAthletes)
       lastRun.current = Date.now()
       if (report.reason === 'not_signed_in') setAttention('signedOut')
       else if (report.reason === 'other_account') setAttention('otherAccount')

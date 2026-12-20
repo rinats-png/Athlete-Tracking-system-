@@ -32,7 +32,7 @@ import { onSyncPreferenceChange, setSyncEnabled, syncEnabled, syncPausedAt } fro
 export function SyncPanel() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { mode, store, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes, athletes } = useAppData()
+  const { mode, store, currentStore, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes, athletes } = useAppData()
   const [enabled, setEnabled] = useState(syncEnabled)
   const [pausedAt, setPausedAt] = useState(syncPausedAt)
   const [signedIn, setSignedIn] = useState<boolean | null>(null)
@@ -81,7 +81,7 @@ export function SyncPanel() {
     // immer auf «läuft» stehen lassen (R11.6).
     let outcome: SyncReport
     try {
-      outcome = await syncOnce(store, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes)
+      outcome = await syncOnce(currentStore, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes)
     } catch {
       outcome = { ok: false, pushed: 0, pulled: 0, seriesPushed: 0, seriesPulled: 0, conflicts: [], reason: 'unknown' }
     } finally {

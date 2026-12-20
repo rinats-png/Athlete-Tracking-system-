@@ -12,7 +12,7 @@ berechnet, nicht geschätzt.
 | R11.3 | Unabhängige Bildprüfung A–D, Abnahmeansicht | fertig; nach Nachbesserung A 92 · B 36 · C 0 · D 0 (16 von 30 Credits) | `bildabnahme.md` |
 | R11.4 | Sportwissenschaftliche Validierung | fertig: 68 Formeln (A 30 · B 18 · C 20), Shuttle-Run kritisch behoben | `sportwissenschaft.md` |
 | R11.5 | Langzeitsimulation 20 Profile, 6/12 Monate | fertig: 24 Profile; Umstellung «heute» = Ortstag läuft | `langzeitsimulation.md` |
-| R11.6 | Offline und Datenintegrität | fertig: 2 hoch, 5 mittel, 4 gering behoben; Sperre Abgleich ↔ zwei Tabs offen | `datenintegritaet.md` |
+| R11.6 | Offline und Datenintegrität | fertig: 2 hoch, 6 mittel, 4 gering behoben (Abgleich über Tabs gesperrt) | `datenintegritaet.md` |
 | R11.7 | Performance und Skalierung | fertig: /training an der Speichergrenze 5,0 s → 0,55 s, 59 755 → 1 234 Knoten; IndexedDB als Hauptspeicher zur Entscheidung | `performance.md` |
 | R11.8 | UX/UI alle Breiten, 8 Sprachen | fertig: 2 442 Ansichten, 5 Befunde behoben (Satz-Fokus 320–390 px hoch); 1 Gestaltungsfrage | `ux-ui.md` |
 | R11.9 | Kamera, Sensoren, Bewegungsanalyse | fertig: B1–B6 behoben, Echtgeräteplan | `bewegungsanalyse.md`, `echtgeraete-pruefplan.md` |
@@ -52,3 +52,4 @@ berechnet, nicht geschätzt.
   Webhook liest Abos frisch und kennt SEPA-Nachzahlungen. 20 Prüffälle.
 - R11.7 zusammengeführt (a9a8d7c): Liste seitenweise, Verläufe als Pfad, Notsicherung in IndexedDB bei vollem
   Speicher. Beim Zusammenführen Pfad-Schwelle 90 → 40 Punkte (mit vollem Katalog sonst 2 598 Knoten).
+- Abgleich über alle Tabs gesperrt (`navigator.locks`), Bestand erst in der Sperre gelesen; M-13 Stripe-Kunde wiederverwendet.

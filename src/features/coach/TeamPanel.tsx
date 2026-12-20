@@ -60,7 +60,7 @@ export function TeamPanel() {
 
 function useAfterTeamChange() {
   const billing = useBilling()
-  const { store, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes } = useAppData()
+  const { currentStore, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes } = useAppData()
   return async () => {
     // Ein Team gibt es nur auf dem Server — war der Abgleich ausgeschaltet,
     // ist er damit wieder an. Der Beitrittstext sagt das vorher (team.joinPrivacy).
@@ -68,7 +68,7 @@ function useAfterTeamChange() {
     await billing.refresh()
     // Gleich abgleichen, damit dieses Gerät im richtigen Bestand steht — und
     // nicht erst beim nächsten Tipp auf «Abgleichen».
-    await syncOnce(store, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes)
+    await syncOnce(currentStore, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes)
   }
 }
 
