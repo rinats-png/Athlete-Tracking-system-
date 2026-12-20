@@ -15,7 +15,7 @@ wiederholt deren Inhalt nicht.
 |---|---|---|
 | Anmeldung, Sitzung, Passwort | `src/lib/supabase/auth.ts`, `client.ts`, `session.ts`, `features/auth/*` gelesen; Prüffälle | **S-02** (Passwort vergessen endete im Nichts) — behoben |
 | Nutzerdatentrennung (RLS) | `npm run security` → `auditPolicies.mjs`: **keine Befunde**; `entitlements` nur `user_id = auth.uid()` (`20260829120600_rls.sql:284`); alle Tabellen nach 24.09. mit RLS in derselben Migration und `on delete cascade` auf `auth.users` | in Ordnung (statisch) |
-| Edge Functions | alle zehn gelesen: Wer kommt aus dem JWT, nie aus dem Körper; CORS mit fester Liste; Webhook mit HMAC, konstanter Zeit, 5 min Toleranz | **S-01**, **S-05** behoben; S-08, S-09 offen (Vorschlag) |
+| Edge Functions | alle zehn gelesen: Wer kommt aus dem JWT, nie aus dem Körper; CORS mit fester Liste; Webhook mit HMAC, konstanter Zeit, 5 min Toleranz | **S-01**, **S-05** behoben; S-08 behoben (Integration); S-09 offen (Vorschlag) |
 | Eingabevalidierung Client | Import (zod, Formatkennung), CSV, Planimport (Grösse begrenzt), Fotos (verkleinert, Grenze) | S-10 (ohne Grössengrenze) offen, niedrig |
 | Personen-/Gesundheitsdaten im Gerät | Schlüsselliste `kydon.*`; Gesundheitsschicht verschlüsselt (`lib/health/crypto`); Abmelden behält Bestand (§32), «Abmelden und leeren» räumt Präfix + IndexedDB + Gesundheitsschlüssel | **S-04** behoben |
 | Kameradaten | `getUserMedia` nur in `CameraCounter.tsx:195` (Video) und `PunchCounter.tsx:45` (Audio); Modell lokal (`/models`, `/mediapipe`); gespeichert werden nur Kennzahlen (`barPathSummarySchema`, Laufanalyse); kein `MediaRecorder`, kein Upload von Bild/Video/Landmarken | in Ordnung |
@@ -98,7 +98,7 @@ Zugriff auf den Versand. Fix: Pfad muss mit genau einem `/` beginnen.
 Dokument mit (und so steht es in der Datenschutzerklärung). Kommentar
 korrigiert; kein Verhaltenswechsel.
 
-**S-08 — Cron-Geheimnis ohne Vergleich in konstanter Zeit** · *offen*
+**S-08 — Cron-Geheimnis ohne Vergleich in konstanter Zeit** · *behoben (Koordinator, `a498b5e`: `sameSecret` in `push/index.ts`, Prüffall `pushExtended.spec.ts` verschärft)*
 `supabase/functions/push/index.ts` (6 Stellen, `secret !== config.cron_secret`).
 Praktisch kaum ausnutzbar (Netzlaufzeit überdeckt den Unterschied). Ein Fix
 wurde gebaut und wieder zurückgenommen, weil `tests/pushExtended.spec.ts:186`
