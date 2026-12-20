@@ -46,6 +46,7 @@ irgendetwas gezählt wird (darum ist «exakt» dort die aussagekräftige Zahl).
 | A:R12.19 | 0,99 | 0,79 | 0,88 | 0,79 | 0,21 | 1 | 27 |
 | C:real | 1,00 | 0,98 | 0,99 | 0,98 | 0,02 | 0 | 2 |
 | C:real+syn | 1,00 | 0,99 | 1,00 | 0,99 | 0,01 | 0 | 1 |
+| C:syn (nur synthetisch trainiert) | 1,00 | 0,27 | 0,43 | 0,27 | 0,73 | 0 | 95 |
 | D:bibliothek | 1,00 | 0,95 | 0,97 | 0,95 | 0,05 | 0 | 7 |
 | D:individuell (n = 116) | 1,00 | 1,00 | 1,00 | 1,00 | 0,00 | 0 | 0 |
 | E | 1,00 | 0,97 | 0,98 | 0,97 | 0,03 | 0 | 4 |
@@ -68,6 +69,7 @@ Ob ein Verfahren zählt, zeigen erst die Negativkontrollen und Mehrfachfolgen (2
 | A:R12.19 | 0,92 | 0,76 | 0,83 | 0,57 | 0,69 | 21 | 39 | 6 | 78 |
 | C:real | 0,97 | 0,99 | 0,98 | **0,92** | 0,08 | 9 | 2 | 13 | 14 |
 | C:real+syn | 0,95 | 0,90 | 0,92 | 0,67 | 0,34 | 15 | 31 | 4 | 34 |
+| C:syn | 0,94 | 0,16 | 0,27 | 0,23 | 1,94 | 3 | 105 | 1 | 272 |
 | D:bibliothek | 0,95 | 0,73 | 0,83 | 0,51 | 0,70 | 13 | 56 | 1 | 90 |
 | D:individuell (n = 90) | 0,91 | 0,85 | 0,88 | 0,62 | 0,40 | 13 | 21 | 1 | 25 |
 | E | 0,96 | 0,84 | 0,90 | 0,66 | 0,44 | 10 | 37 | 2 | 57 |
@@ -91,7 +93,7 @@ exakt je Gruppe:
 | voll–teil–voll | 10 | 20 | 0,10 | 0,10 | 0,80 | 0,70 | 0,60 | 0,83 | 0,50 |
 
 **Nahtstellen-Kontrolle** (`fusion/nahtstellen.py`, 25 Folgen aus ruhigen Haltephasen verschiedener Clips, 75
-Nähte, Referenz 0): A 0, C:real 0, C:real+syn 0 Zählungen. C zählt also nicht die Schnittstellen allein. Ein
+Nähte, Referenz 0): A 0, C:real 0, C:real+syn 0, C:syn 0 Zählungen. C zählt also nicht die Schnittstellen allein. Ein
 Restrisiko bleibt: Nähte zusammen mit Bewegung kommen in echten Sätzen nicht vor (C:real zählt 13× doppelt).
 
 ### 2.3 Synthetische Folgen (140, Generator)
@@ -100,7 +102,8 @@ Restrisiko bleibt: Nähte zusammen mit Bewegung kommen in echten Sätzen nicht v
 |---|---|---|---|---|---|
 | A / A:R12.19 | 0,85 | 0,71 | 0,77 | 0,78 | 0,61 |
 | C:real | 0,65 | 0,73 | 0,69 | 0,44 | 0,97 |
-| C:real+syn | 0,94 | 0,93 | 0,93 | **0,83** | 0,19 |
+| C:real+syn | 0,94 | 0,93 | 0,93 | 0,83 | 0,19 |
+| C:syn | 0,99 | 0,96 | 0,98 | **0,94** | 0,06 |
 | D:bibliothek | 0,55 | 0,73 | 0,63 | 0,51 | 1,26 |
 | D:individuell | 0,65 | 0,68 | 0,66 | 0,56 | 1,01 |
 | E | 0,87 | 0,88 | 0,88 | 0,78 | 0,36 |
@@ -115,7 +118,7 @@ Störungen – A 1,00, C:real+syn 1,00.
 ### 2.4 Fremde reale Bewegungen (230 Kniebeugen-Folgen, Referenz 0 Kreuzheben)
 
 exakt: A 1,00 · A:R12.19 1,00 · C:real 1,00 · C:real+syn 0,99 (2 falsche) · D:bibliothek 0,99 (3) ·
-D:individuell 0,91 (20) · E 1,00. Baseline konstant 1: 0,00.
+D:individuell 0,91 (20) · C:syn 0,97 (7) · E 1,00. Baseline konstant 1: 0,00.
 
 ### 2.5 Laufzeit
 
@@ -216,8 +219,12 @@ Kniebeugen-Regel (Verwechslungsrisiko).
   die Zahlen messen Domänennähe, nicht allgemeine Zählfähigkeit.
 - Auf echten, durchgehenden Mehrfachsätzen im Kreuzheben ist C nicht geprüft (es gibt im zulässigen Bestand
   keine). Die reale Kniebeugen-Referenz M prüft nur «zählt keine Kniebeuge als Kreuzheben».
-- Variante `syn` (nur synthetisch) und `real+syn-gross` sind gestartet bzw. vorbereitet, aber nicht in diesem
-  Bericht enthalten (siehe §8).
+- **Synthetisch trainiert überträgt sich nicht:** C:syn erreicht auf synthetischen Folgen 0,94 exakt (bestes
+  Verfahren dort), auf realen Einzelvideos aber nur 0,27 (95 von 131 Wiederholungen verloren) und auf
+  zusammengesetzten 0,23. Die Lücke zwischen Generator und echten MediaPipe-Verläufen ist groß; Ergebnisse, die
+  nur synthetisch geprüft sind, sagen über reale Aufnahmen wenig. Die Nahtstellen-Kontrolle besteht C:syn (0).
+- Variante `real+syn-gross` (Originalgröße, 102 083 Parameter) wurde nicht trainiert (Rechenzeit); ihre Kosten
+  stehen in 2.5.
 
 ## 6. Reale Punktdaten mit Zeitreferenz (Datensatz M, nur Zähllogik)
 
@@ -258,7 +265,7 @@ nachgelagerte Zähllogik auf sauberen Punktverläufen.
   (Hilfsetikett, «automatisch Einzelmodell»); bewertet wird nur die Zahl.
 - C und D sind auf Entwicklungsdaten ausgewählt (innere Falte); der Testlauf auf S04/S07 steht aus und braucht die
   Freigabe des Koordinators.
-- B (räumliche Zählung, R12.19a) fehlt. C-Varianten `syn` und `real+syn-gross` fehlen in den Tabellen.
+- B (räumliche Zählung, R12.19a) fehlt. C-Variante `real+syn-gross` nicht trainiert.
 - Kniebeugen-Daten C und M sind aus 3D-Punkten projiziert; Tiefe, Verdeckung und Bildrauschen einer Kamera fehlen.
 - Laufzeiten unter Last auf dem Entwicklungsrechner; kein Mobilgerät gemessen.
 - Konfidenz auf zusammengesetzten Folgen überschätzt; die Stufe «hoch» auf realen Videos ist durch die triviale
