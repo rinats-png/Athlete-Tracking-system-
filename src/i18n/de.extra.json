@@ -5324,5 +5324,46 @@
       "lossNoise": "Tempoverlust im Messfehler (±{{band}})",
       "velocity": "m/s, ungeprüft: {{values}}"
     }
+  },
+  "motionModel": {
+    "skipped": "Nicht gezählt: {{n}} · zuletzt {{reason}}",
+    "rejected": "passt nicht zur Übung ({{feature}})",
+    "unassessable": "nicht bewertbar ({{why}})",
+    "reason": {
+      "view": "falsche Ansicht",
+      "occluded": "Körperpunkte verdeckt",
+      "lowVisibility": "Erkennung unsicher",
+      "fewFrames": "zu wenige Bilder",
+      "sequence": "Ablauf unvollständig",
+      "landing": "Landung nach dem Sprung"
+    },
+    "req": {
+      "trunkUpright": "Oberkörper aufrecht",
+      "trunkInclined": "Oberkörper vorgeneigt",
+      "lying": "Rückenlage",
+      "armAway": "Arm vom Rumpf weg",
+      "armAtSide": "Oberarm am Körper",
+      "upperArmBack": "Oberarm nach hinten",
+      "armsStraight": "Arme gestreckt",
+      "armsLocked": "Arme oben gestreckt",
+      "handRises": "Hand steigt",
+      "handPathLevel": "Hand zieht waagerecht",
+      "handsOverhead": "Hände über dem Kopf",
+      "handsAtShoulder": "Hände auf Schulterhöhe",
+      "handsAboveShoulders": "Hände über den Schultern",
+      "handsLow": "Hände unten",
+      "handsAtChest": "Hände auf Brusthöhe",
+      "handsForward": "Hände vorn",
+      "handsBelowKnee": "Hände unter Kniehöhe",
+      "bodyRises": "Körper steigt",
+      "hipDescends": "Hüfte senkt sich",
+      "kneeAndHip": "Knie und Hüfte beugen gemeinsam",
+      "hipDominant": "Beugung aus der Hüfte",
+      "feetStayDown": "Füße bleiben unten",
+      "legsStraight": "Beine gestreckt",
+      "kneesBent": "Knie gebeugt",
+      "seated": "Sitzposition",
+      "shouldersElevated": "Schultern erhöht"
+    }
   }
 }

@@ -5324,5 +5324,46 @@
       "lossNoise": "Pérdida de velocidad dentro del error de medida (±{{band}})",
       "velocity": "m/s, sin verificar: {{values}}"
     }
+  },
+  "motionModel": {
+    "skipped": "No contadas: {{n}} · última {{reason}}",
+    "rejected": "no corresponde al ejercicio ({{feature}})",
+    "unassessable": "no evaluable ({{why}})",
+    "reason": {
+      "view": "vista incorrecta",
+      "occluded": "puntos del cuerpo ocultos",
+      "lowVisibility": "detección insegura",
+      "fewFrames": "demasiado pocas imágenes",
+      "sequence": "secuencia incompleta",
+      "landing": "aterrizaje tras el salto"
+    },
+    "req": {
+      "trunkUpright": "tronco erguido",
+      "trunkInclined": "tronco inclinado hacia delante",
+      "lying": "tumbado boca arriba",
+      "armAway": "brazo separado del tronco",
+      "armAtSide": "brazo pegado al cuerpo",
+      "upperArmBack": "brazo hacia atrás",
+      "armsStraight": "brazos estirados",
+      "armsLocked": "brazos estirados arriba",
+      "handRises": "la mano sube",
+      "handPathLevel": "la mano tira en horizontal",
+      "handsOverhead": "manos por encima de la cabeza",
+      "handsAtShoulder": "manos a la altura de los hombros",
+      "handsAboveShoulders": "manos por encima de los hombros",
+      "handsLow": "manos abajo",
+      "handsAtChest": "manos a la altura del pecho",
+      "handsForward": "manos delante",
+      "handsBelowKnee": "manos por debajo de la rodilla",
+      "bodyRises": "el cuerpo sube",
+      "hipDescends": "la cadera baja",
+      "kneeAndHip": "rodillas y cadera se flexionan juntas",
+      "hipDominant": "flexión desde la cadera",
+      "feetStayDown": "los pies se quedan abajo",
+      "legsStraight": "piernas estiradas",
+      "kneesBent": "rodillas flexionadas",
+      "seated": "posición sentada",
+      "shouldersElevated": "hombros elevados"
+    }
   }
 }

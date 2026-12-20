@@ -5324,5 +5324,46 @@
       "lossNoise": "Hastighetstap innenfor målefeilen (±{{band}})",
       "velocity": "m/s, ikke kontrollert: {{values}}"
     }
+  },
+  "motionModel": {
+    "skipped": "Ikke telt: {{n}} · sist {{reason}}",
+    "rejected": "passer ikke til øvelsen ({{feature}})",
+    "unassessable": "kan ikke vurderes ({{why}})",
+    "reason": {
+      "view": "feil vinkel",
+      "occluded": "kroppspunkter skjult",
+      "lowVisibility": "gjenkjenning usikker",
+      "fewFrames": "for få bilder",
+      "sequence": "forløp ufullstendig",
+      "landing": "landing etter hoppet"
+    },
+    "req": {
+      "trunkUpright": "overkropp oppreist",
+      "trunkInclined": "overkropp foroverbøyd",
+      "lying": "ryggliggende",
+      "armAway": "arm ut fra kroppen",
+      "armAtSide": "overarm inntil kroppen",
+      "upperArmBack": "overarm bakover",
+      "armsStraight": "armer strake",
+      "armsLocked": "armer strake øverst",
+      "handRises": "hånden stiger",
+      "handPathLevel": "hånden trekker vannrett",
+      "handsOverhead": "hender over hodet",
+      "handsAtShoulder": "hender i skulderhøyde",
+      "handsAboveShoulders": "hender over skuldrene",
+      "handsLow": "hender nede",
+      "handsAtChest": "hender i brysthøyde",
+      "handsForward": "hender foran",
+      "handsBelowKnee": "hender under knehøyde",
+      "bodyRises": "kroppen stiger",
+      "hipDescends": "hoften senkes",
+      "kneeAndHip": "kne og hofte bøyer sammen",
+      "hipDominant": "bøy fra hoften",
+      "feetStayDown": "føttene blir nede",
+      "legsStraight": "bein strake",
+      "kneesBent": "knær bøyd",
+      "seated": "sittende stilling",
+      "shouldersElevated": "skuldre hevet"
+    }
   }
 }

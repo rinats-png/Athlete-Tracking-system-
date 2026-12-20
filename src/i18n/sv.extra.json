@@ -5324,5 +5324,46 @@
       "lossNoise": "Hastighetsförlust inom mätfelet (±{{band}})",
       "velocity": "m/s, ej kontrollerat: {{values}}"
     }
+  },
+  "motionModel": {
+    "skipped": "Inte räknade: {{n}} · senast {{reason}}",
+    "rejected": "passar inte övningen ({{feature}})",
+    "unassessable": "kan inte bedömas ({{why}})",
+    "reason": {
+      "view": "fel vinkel",
+      "occluded": "kroppspunkter dolda",
+      "lowVisibility": "igenkänning osäker",
+      "fewFrames": "för få bilder",
+      "sequence": "förlopp ofullständigt",
+      "landing": "landning efter hoppet"
+    },
+    "req": {
+      "trunkUpright": "överkropp upprätt",
+      "trunkInclined": "överkropp framåtlutad",
+      "lying": "ryggliggande",
+      "armAway": "arm ut från bålen",
+      "armAtSide": "överarm intill kroppen",
+      "upperArmBack": "överarm bakåt",
+      "armsStraight": "armar raka",
+      "armsLocked": "armar raka upptill",
+      "handRises": "handen stiger",
+      "handPathLevel": "handen drar vågrätt",
+      "handsOverhead": "händer över huvudet",
+      "handsAtShoulder": "händer i axelhöjd",
+      "handsAboveShoulders": "händer över axlarna",
+      "handsLow": "händer nere",
+      "handsAtChest": "händer i brösthöjd",
+      "handsForward": "händer framför",
+      "handsBelowKnee": "händer under knähöjd",
+      "bodyRises": "kroppen stiger",
+      "hipDescends": "höften sänks",
+      "kneeAndHip": "knä och höft böjs tillsammans",
+      "hipDominant": "böjning från höften",
+      "feetStayDown": "fötterna stannar nere",
+      "legsStraight": "ben raka",
+      "kneesBent": "knän böjda",
+      "seated": "sittande",
+      "shouldersElevated": "axlar upphöjda"
+    }
   }
 }

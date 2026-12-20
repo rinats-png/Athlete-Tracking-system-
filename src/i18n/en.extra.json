@@ -5324,5 +5324,46 @@
       "lossNoise": "Velocity loss within measurement error (±{{band}})",
       "velocity": "m/s, unverified: {{values}}"
     }
+  },
+  "motionModel": {
+    "skipped": "Not counted: {{n}} · last {{reason}}",
+    "rejected": "does not match the exercise ({{feature}})",
+    "unassessable": "not assessable ({{why}})",
+    "reason": {
+      "view": "wrong view",
+      "occluded": "body points hidden",
+      "lowVisibility": "detection uncertain",
+      "fewFrames": "too few frames",
+      "sequence": "sequence incomplete",
+      "landing": "landing after the jump"
+    },
+    "req": {
+      "trunkUpright": "upper body upright",
+      "trunkInclined": "upper body leaning forward",
+      "lying": "lying on the back",
+      "armAway": "arm away from the trunk",
+      "armAtSide": "upper arm at the side",
+      "upperArmBack": "upper arm back",
+      "armsStraight": "arms straight",
+      "armsLocked": "arms straight at the top",
+      "handRises": "hand rises",
+      "handPathLevel": "hand pulls horizontally",
+      "handsOverhead": "hands overhead",
+      "handsAtShoulder": "hands at shoulder height",
+      "handsAboveShoulders": "hands above the shoulders",
+      "handsLow": "hands low",
+      "handsAtChest": "hands at chest height",
+      "handsForward": "hands in front",
+      "handsBelowKnee": "hands below knee height",
+      "bodyRises": "body rises",
+      "hipDescends": "hips lower",
+      "kneeAndHip": "knees and hips bend together",
+      "hipDominant": "bend from the hips",
+      "feetStayDown": "feet stay down",
+      "legsStraight": "legs straight",
+      "kneesBent": "knees bent",
+      "seated": "seated position",
+      "shouldersElevated": "shoulders raised"
+    }
   }
 }
