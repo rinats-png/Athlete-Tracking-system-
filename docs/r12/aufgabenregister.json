@@ -83,10 +83,16 @@
       "quelle": [
         "docs/r11/bewegungsanalyse.md"
       ],
-      "stand": "offen",
-      "basis": null,
-      "zweig": null,
-      "commits": []
+      "stand": "erledigt (Stufe 3)",
+      "basis": "4ec35fa",
+      "zweig": "worktree-agent-a5214e199babea38c",
+      "commits": [
+        "8f58356",
+        "74d3e29",
+        "f7ecd95",
+        "d53e44e",
+        "b0641cb"
+      ]
     },
     {
       "id": "R12.17+R12.5",
@@ -250,10 +256,16 @@
       "quelle": [
         "docs/r11/funktionsmatrix.json"
       ],
-      "stand": "offen",
-      "basis": null,
-      "zweig": null,
-      "commits": []
+      "stand": "teilweise (20 von 62 auf 5)",
+      "basis": "4ec35fa",
+      "zweig": "worktree-agent-aa92f685b8aa1625f",
+      "commits": [
+        "6dbb748",
+        "b1ef706",
+        "d825fc2",
+        "20fbc2b",
+        "cd19bef"
+      ]
     },
     {
       "id": "R12.6+R12.7",

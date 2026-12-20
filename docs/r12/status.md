@@ -11,10 +11,10 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 |---|---|---|---|---|
 | R12.0 | Abschluss R11, Prüfkonfiguration, Breitenprüfung | 0 | erledigt (a8fea3e, 19bab26, 6a718b0) | `status.md` |
 | R12.1a | Funktionen Zustand 0–3 | 1 | erledigt: K03 2→4, N06 0→2, E12/Z03/Z04 begründet unverändert (s. `funktionen-0-3.md`) | `funktionsmatrix.md` |
-| R12.1b | Nutzerabläufe für 62 Funktionen in Zustand 4 | 1 | gestartet | `funktionsmatrix.md` |
+| R12.1b | Nutzerabläufe für 62 Funktionen in Zustand 4 | 1 | Teil: 20 Funktionen 4→5 (Matrix 5: 136, 4: 43); 10 machbare offen | `funktionsmatrix.md` |
 | R12.2 | Übungsspezifische Bewegungsmodelle | 1 | gestartet | `bewegungsmodelle.md` |
 | R12.3 | Negativprüfung, Verwechslungsmatrix | 1 | gestartet | `verwechslungsmatrix.json`, `validierung.md` |
-| R12.4 | Skelett- und Gelenkerkennung | 1 | gestartet | `kamera-architektur.md` |
+| R12.4 | Skelett- und Gelenkerkennung | 1 | Stufe 3 erledigt (`src/domain/skeleton`, 83 Fälle); Anbindung an pose.ts bei R12.5 | `kamera-architektur.md` |
 | R12.5 + R12.17 | Kameramodus, Echtgeräte-Prüfmodus | 1 | gestartet | `kamera-architektur.md`, `echtgeraete-pruefmodus.md` |
 | R12.6 + R12.7 | Biomechanik, Kalibrierung | 2 | wartet auf R12.2/R12.4 | `biomechanik.md`, `kalibrierung.md` |
 | R12.8 | Technikfeedback | 2 | wartet auf R12.2/R12.4 | `technikfeedback.md` |
@@ -67,3 +67,18 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
     Verbindung» statt «fehlgeschlagen» (gleiches Muster wie die Kasse), mit Prüffall.
   - Hinweise zu A1 (nicht geändert): Leere optionale Impressumzeilen stehen in Warnfarbe da, `OPERATOR.dataContact`
     wird nirgends angezeigt.
+- R12.1b zusammengeführt: 21 neue Ablauf-Prüffälle (Navigation, Eingabe, Neuladen, Ändern, ungültige Eingabe, Abbruch,
+  Löschen). Behoben: Das Tagebuch speicherte Schlaf über 24 h und Gewicht über 400 kg, obwohl die Felder die Grenzen
+  nannten; das Schema hätte die Werte beim Abgleich abgelehnt. Matrix `funktionsmatrix.json`: 0: 5, 1: 1, 2: 3, 3: 2,
+  4: 43, 5: 136. Offen, aber machbar: E14, N02, N03, N05, C12, C14, C18, S07, R05, X01.
+- Vom Koordinator nachgezogen:
+  - Tageskontext zeigte «−14,0 σ», wenn die eigene Streuung null war; gerechnet wurde mit der Untergrenze. Die Einordnung
+    bleibt, die σ-Zahl erscheint nur noch bei echter Streuung (`scaleFloored`, mit Prüffall).
+  - Der Ablauf-Helfer wartete nach «Heute» nicht auf den Reiterwechsel. Die Leiste verwarf dann den Tipp auf «Profil»
+    (Tablet-Aussetzer).
+- R12.4 zusammengeführt: Skelettmodul in `src/domain/skeleton`:
+  - 33 Punkte, 2D/3D-Winkel mit Herkunft, Güte aus visibility und presence;
+  - One-Euro live, nullphasiger Butterworth für Dateien;
+  - Plausibilität, Seitentausch, Personenwechsel, Tracker mit getrennten Mess- und Anzeigewerten;
+  - kameranahe Seite; Knöchelwinkel nicht zur Bewertung.
+  - 83 Fälle, nur synthetisch geprüft (Stufe 3). Die Anbindung an `pose.ts` ist an R12.5/R12.17 übergeben.
