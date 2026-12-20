@@ -5409,7 +5409,9 @@
     },
     "jump": {
       "jumps": "Saltos: {{n}}",
-      "height": "Altura {{value}} cm ({{lo}}–{{hi}})"
+      "height": "Altura {{value}} cm ({{lo}}–{{hi}})",
+      "distance": "Distancia {{value}} cm ({{lo}}–{{hi}})",
+      "noCalibration": "sin calibración no hay distancia"
     }
   },
   "deviceCheck": {
@@ -5695,7 +5697,8 @@
     "loading": "Abriendo el vídeo …",
     "unreadable": "Este vídeo no se puede leer aquí. Prueba otro archivo u otro navegador.",
     "empty": "Se leyeron muy pocos fotogramas del vídeo.",
-    "privacy": "El vídeo se queda en tu dispositivo. No se guardan ni el vídeo, ni los puntos corporales, ni los valores.",
+    "privacy": "El vídeo se queda en tu dispositivo. El vídeo y los puntos corporales nunca se guardan; los valores, solo cuando tocas «guardar».",
+    "saveScope": "Se guardan el test, la frecuencia de imagen, el factor de cámara lenta, la base de tiempo y, por salto, el tiempo de vuelo, la altura, el tiempo de contacto y el RSI con su banda (además de la altura del cajón, la distancia o la pierna de salto, cuando corresponda). Los valores retenidos quedan vacíos, con el motivo: nunca como número.",
     "analyze": "Analizar",
     "again": "Nuevo vídeo",
     "cancel": "Cancelar",

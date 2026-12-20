@@ -5409,7 +5409,9 @@
     },
     "jump": {
       "jumps": "Hopp: {{n}}",
-      "height": "Høyde {{value}} cm ({{lo}}–{{hi}})"
+      "height": "Høyde {{value}} cm ({{lo}}–{{hi}})",
+      "distance": "Lengde {{value}} cm ({{lo}}–{{hi}})",
+      "noCalibration": "ingen lengde uten kalibrering"
     }
   },
   "deviceCheck": {
@@ -5695,7 +5697,8 @@
     "loading": "Åpner video …",
     "unreadable": "Denne videoen kan ikke leses her. Prøv en annen fil eller en annen nettleser.",
     "empty": "For få bilder ble lest fra videoen.",
-    "privacy": "Videoen blir på enheten din. Verken video, kroppspunkter eller verdier lagres.",
+    "privacy": "Videoen blir på enheten din. Video og kroppspunkter lagres aldri, nøkkeltall bare når du trykker lagre.",
+    "saveScope": "Lagret blir test, bildefrekvens, sakte film-faktor, tidsbasis og for hvert hopp svevetid, høyde, kontakttid og RSI med bånd (pluss kassehøyde, lengde eller hoppbein der de finnes). Tilbakeholdte verdier forblir tomme, med årsak – aldri som tall.",
     "analyze": "Analyser",
     "again": "Ny video",
     "cancel": "Avbryt",

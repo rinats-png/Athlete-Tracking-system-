@@ -1,19 +1,21 @@
 # R12.12 Sprungdiagnostik per Kamera (M25) — experimentell
 
-Stand: R12.12, Auswertungsfassung `JUMP_ANALYSIS_VERSION = 0.1.0`.
+Stand: R12.12, Speichern R12.12b; Auswertungsfassung `JUMP_ANALYSIS_VERSION = 0.1.0`.
 **Entwicklungsstufe 3 (synthetisch geprüft).** Das Verfahren wurde nicht mit realen Aufnahmen
 geprüft (Stufe 4) und nicht gegen Kontaktmatte oder Kraftmessplatte validiert (Stufe 5). Der Bereich ist
 nur im Vorschaubau sichtbar (`VITE_TRAINING_PLAN=preview`, Freigabe `JUMP_VALIDATION.review = unreviewed`).
-Jeder Wert erscheint mit Band und dem Hinweis «nicht validiert». Als Testergebnis wird nichts gespeichert.
+Jeder Wert erscheint mit Band und dem Hinweis «nicht validiert». Als Testergebnis wird nichts gespeichert;
+auf Tipp speichert der Bildschirm eine Zusammenfassung in den Bewegungsdaten (Art `jump`, R12.12b, §8).
 
 | Ort | Inhalt |
 |---|---|
-| `src/domain/jump.ts` | Fachlogik (rein): Zeitbasis, Bodenlinie, Ereignisse, Unsicherheit, Werte, Hinweise, Prüfprotokoll |
+| `src/domain/jump.ts` | Fachlogik (rein): Zeitbasis, Bodenlinie, Ereignisse, Unsicherheit, Werte, Hinweise, Prüfprotokoll, gespeicherte Zusammenfassung (`jumpEntry`) |
 | `src/data/jumpValidation.ts` | Quellen (DOI) und Prüf-Gate `JUMP_VALIDATION` |
 | `src/features/motion/jumpRun.ts` | Video Bild für Bild lesen, Körperpunkte je Bild (MediaPipe Pose «full», auf dem Gerät) |
 | `src/features/motion/JumpAnalysisScreen.tsx`, `JumpResult.tsx`, `JumpFrameEditor.tsx` | Bildschirm `/plan/sprung`, Ergebnis, Bild-für-Bild-Korrektur |
 | `tests/jumpSynthetic.ts` | künstlicher Springer mit bekannter Wahrheit |
-| `tests/jump.spec.ts` | 30 Fachlogik-Prüffälle |
+| `src/features/motion/MotionEntryList.tsx` | Liste der gespeicherten Sprünge (mit Lauf und Hantel gemeinsam) |
+| `tests/jump.spec.ts` | 39 Fachlogik-Prüffälle (9 davon zur gespeicherten Zusammenfassung) |
 | `tests/jumpScreen.spec.ts` | 2 Oberflächen-Prüffälle (Vorschaubau) |
 
 Erreichbar über den Plan-Hub («Sprung per Kamera», nur Vorschau) neben dem Hantelweg.
@@ -366,7 +368,8 @@ Gemeinsam mit `planHub` und `barPath`: 22 bestanden, 0 übersprungen. Geprüft w
 - Verweigerte Werte mit Grund.
 - Kein Überlauf bei Telefonbreite.
 - Protokoll-Download (JSON ohne Koordinaten, mit `unvalidated: true`, Referenzwert, Handmarkierung).
-- Nach allem ist nichts gespeichert.
+- Nach allem ist ohne Tipp nichts gespeichert.
+- R12.12b: Speichern auf Tipp (zurückgehaltene Werte als `null` mit Grund, nie 0), Liste, Neuladen, Löschen (§8).
 
 ---
 
@@ -405,13 +408,11 @@ Gemeinsam mit `planHub` und `barPath`: 22 bestanden, 0 übersprungen. Geprüft w
 
 ---
 
-## 8. Speicherung — Vorschlag für R12.9
+## 8. Speicherung — umgesetzt (R12.12b)
 
-*Nachtrag R12.9:* Das Schema ist mit Schema 49 umgesetzt (Art `jump` in den Bewegungsdaten, Anzeige in der Liste).
-Der Sprungbildschirm speichert weiterhin **nichts**; das Speichern an den Bildschirm anzuschließen ist offen.
-
-`schema.ts` gehört zu R12.9. Dieses Paket ändert es nicht. Der Bildschirm speichert **nichts**. Einziger Ausgang
-ist der Protokoll-Download auf Wunsch. Vorschlag für eine spätere Migration, im Stil von `gait` und `bar_path`:
+*Verlauf:* R12.12 hat das Format vorgeschlagen, R12.9 hat es mit Schema 49 unverändert übernommen (Art `jump` in
+`motionEntries`, Anzeige in der Liste). R12.12b schließt den Bildschirm an. **Keine Schemaänderung, keine
+Migration**: das Format von Schema 49 reicht.
 
 ```ts
 const bandedSchema = z.object({ value: finite, lo: finite, hi: finite })
@@ -419,11 +420,9 @@ const jumpSummarySchema = z.object({
   test: z.enum(['cmj', 'sj', 'dj', 'rj', 'single', 'slj']),
   realFps: finite.min(0).max(2000),
   slowFactor: z.number().int().min(1).max(16),
-  /** Mindestens ein Ereignis von Hand gesetzt. */
   manual: z.boolean(),
   timebase: z.enum(['consistent', 'inconsistent', 'unchecked']),
   dropHeightCm: finite.min(0).max(150).nullable().default(null),
-  /** Nur gezeigte Werte (mit Band); verweigerte als null. */
   reps: z.array(z.object({
     flightMs: bandedSchema.nullable(),
     heightCm: bandedSchema.nullable(),
@@ -434,18 +433,98 @@ const jumpSummarySchema = z.object({
   jumpSide: z.enum(['L', 'R']).nullable().default(null),
   warnings: z.array(z.string().max(40)).max(20).default([]),
 })
-// motionEntrySchema: z.object({ ...motionEntryBase, kind: z.literal('jump'), jump: jumpSummarySchema })
 ```
 
-- `unvalidated: true` und `analysisVersion` kommen aus `motionEntryBase`.
-- **Keine** Körperpunkte, **kein** Video, keine Zeitreihen (Briefing: keine vollständigen Bild-für-Bild-Skelettdaten).
-- Nach der Migration: Schema-Version +1, RLS-Fragen entfallen, weil keine neue Tabelle entsteht. Die
-  Synchronisierung läuft wie bei `motionEntries`.
+### 8.1 Ablauf im Bildschirm
+
+- Unter der Bild-für-Bild-Korrektur steht der Knopf «Zusammenfassung speichern» (`MotionSaveButton`, wie bei Lauf
+  und Hantel) mit dem Hinweis, was gespeichert wird. Er erscheint **nur**, wenn eine Auswertung mit vollständigen,
+  richtig geordneten Ereignissen vorliegt (`report.complete`); ohne Ereignisse gibt `jumpEntry` `null`.
+- Gespeichert wird nur auf Tipp. Ein Eintrag gilt für genau einen Stand: Nach einer Korrektur, einer neuen
+  Kalibrierung oder einer anderen Boxhöhe ist der Knopf wieder frei und ergibt einen **neuen** Eintrag; Test oder
+  Zeitlupenfaktor wechseln rechnet ohnehin neu.
+- «Experimentell · nicht validiert» bleibt oben sichtbar, die Werte tragen «nicht validiert» bzw. «mit
+  Handkorrektur · nicht validiert», jeder Listeneintrag das Kennzeichen «nicht validiert» und die Fassung.
+- Darunter (im Startzustand, nach der Auswertung und nach einem Fehler) die Liste der gespeicherten Sprünge mit
+  Löschen: `MotionEntryList` mit `kind="jump"`, dieselbe Liste wie bei Lauf und Hantel. **Kein Vergleich** zwischen
+  Tagen (keine Pfeile, kein «besser»): dafür fehlt der Messfehler aus echten Aufnahmen (Regel 7).
+- Der Datenschutzhinweis sagt jetzt: Video und Körperpunkte werden nie gespeichert, Kennzahlen nur auf Tipp.
+
+### 8.2 Was gespeichert wird (`jumpEntry` in `src/domain/jump.ts`)
+
+| Feld | Inhalt |
+|---|---|
+| `test` | CMJ, SJ, DJ, RJ, einbeinig, Standweitsprung |
+| `realFps` | echte Bildrate aus den Zeitstempeln × Zeitlupenfaktor, auf 0,1 gerundet (Formatgrenze 2000) |
+| `slowFactor` | Zeitlupenfaktor (die Oberfläche bietet 1, 2, 4, 8) |
+| `manual` | mindestens ein Ereignis von Hand gesetzt |
+| `timebase` | Schwerkraftprobe der Flugbahn: `consistent`, `inconsistent`, `unchecked` |
+| `dropHeightCm` | Boxhöhe, nur beim Niedersprung und nur im Bereich (0, 150] cm, sonst `null` |
+| `reps[]` | je Sprung Flugzeit (ms), Höhe (cm), Kontaktzeit (ms), RSI (m/s) als `{ value, lo, hi }` oder `null` |
+| `distanceCm` | Weite, nur Standweitsprung mit Kalibrierung |
+| `jumpSide` | springendes Bein beim einbeinigen Sprung |
+| `warnings` | Hinweise der Auswertung (`JumpWarning`) und die Gründe fehlender Werte (`JumpEntryNote`, unten) |
+| Kopf | `unvalidated: true`, `analysisVersion` (`JUMP_ANALYSIS_VERSION`), `measuredAt`/`createdAt` |
+
+- **Rundung:** Flug- und Kontaktzeit auf 0,1 ms, Höhe auf 0,01 cm, RSI auf 0,001, Weite auf 0,1 cm. Der Wert wird
+  gerundet, das Band **nach außen** (untere Grenze ab-, obere aufgerundet): gespeichert nie schmaler als gerechnet.
+- **Kappungen wie im Schema:** höchstens 60 Sprünge (die ersten; dann Kennung `reps_truncated`), höchstens 20
+  Hinweise zu je 40 Zeichen (doppelte entfallen).
+- Die Liste zeigt Test, Zahl der Sprünge, die erste gespeicherte Höhe (Standweitsprung: die Weite) mit Band und
+  die echte Bildrate. Fehlt dieser Wert, steht dort der Grund (`jumpEntryWithheld`), nie eine Zahl.
+
+### 8.3 Zurückgehaltene Werte — Entscheidung
+
+**Entscheidung:** Gespeichert werden darf jede vollständige Auswertung, auch wenn Werte zurückgehalten sind. Was
+nicht gezeigt wurde, wird `null` — **nie 0** — und der Grund steht einmal je Eintrag in `warnings`:
+
+| Kennung | Bedeutung |
+|---|---|
+| `timing_fps`, `timing_seek`, `timing_too_few_frames` | Zeitbasis reicht nicht (zu wenige echte Bilder je Sekunde, keine Bildzeitstempel, zu wenige Bilder) — alle Zeiten zurückgehalten |
+| `timebase` = `inconsistent` (Feld) | Flugbahn passt nicht zur Schwerkraft, vermutlich falscher Zeitlupenfaktor — alle Zeiten zurückgehalten |
+| `omitted_band` | mindestens ein Wert mit zu breitem Band (> ± 10 %) |
+| `omitted_implausible` | mindestens ein Wert außerhalb des plausiblen Bereichs (oder nicht endlich) |
+| `no_calibration` | Standweitsprung ohne Kalibrierung: keine Weite |
+| `reps_truncated` | mehr als 60 Sprünge, die ersten 60 gespeichert |
+
+Die Höhe beim Standweitsprung ist nach der Methode nicht anwendbar (Haltung bei Absprung und Landung verschieden):
+sie bleibt `null` **ohne** Kennung `omitted_implausible`, damit kein Fehler vorgetäuscht wird.
+
+**Begründung:**
+
+1. Teilweise bestimmbare Auswertungen müssen speicherbar sein (eine Sprungserie, bei der einzelne Sprünge
+   wegen eines zu breiten Bandes fehlen). Eine einheitliche Regel — gespeichert wird, was gezeigt wurde — ist
+   klarer als eine Schwelle «mindestens ein Wert».
+2. Die Doktrin erlaubt, fehlende Daten zu benennen (§2.1). Ein Eintrag «Zeitbasis zu grob» hält fest, dass ein
+   Versuch gemacht wurde und warum er keinen Wert ergab — mit dem Zustand der Zeitbasis, statt eine Zahl zu
+   erfinden oder den Versuch zu verschweigen.
+3. Nichts erscheint als gesicherte Messung: `null` bleibt leer, die Liste zeigt den Grund, jeder Eintrag trägt
+   «nicht validiert» und die Fassung.
+4. Das Format (Schema 49) kennt je Wert nur «Band oder `null`». Ein Grund je Wert würde eine Schemaänderung
+   verlangen; der Grund je Eintrag reicht für die Anzeige und braucht keine Migration (Kennungen sind
+   Zeichenketten, `bewegungsdaten.md` §9).
+
+### 8.4 Was **nicht** gespeichert wird
+
+- Video, Bilder, Körperpunkte, Bodenlinie, Zeitreihen (Briefing: keine Bild-für-Bild-Skelettdaten).
+- Ereignisse und Bildnummern (Absprung, Landung, Vorschlag der Erkennung) — die gehören ins Prüfprotokoll.
+- Bildwinkel (Knie, Hüfte), Bewegungstiefe und Seitenversatz der Füße: Beschreibung auf Stufe 2 bzw. ohne Bezug
+  zum Ziel der Messung; vom Format nicht vorgesehen.
+- Mittel und bester Sprung der Serie: aus `reps` jederzeit ableitbar.
+- Referenzwerte eines Messgeräts und der Gerätename: nur im Prüfprotokoll zum Herunterladen.
+- Seitenwerte des einbeinigen Sprungs, die der Bildschirm für den Seitenvergleich merkt: nur im Speicher des
+  Bildschirms; gespeichert wird je Auswertung ein eigener Eintrag mit `jumpSide`.
+
+### 8.5 Weiter offen
+
+- **Abgleich:** Gespeicherte Sprünge liegen wie Lauf und Hantel in `motionEntries` im Athletendokument und gehen
+  mit dem abschaltbaren Kontoabgleich an den eigenen Server (Datenschutztext A13, `bewegungsdaten.md` §6).
 - **Katalogtests vorbelegen** (`countermovement_jump`, `squat_jump`, `drop_jump_rsi`, `single_leg_hop`,
   `standing_broad_jump`, `repeated_jump_15s`): erst ab Stufe 5 und mit Kennzeichnung der Messmethode. Werte aus
   Video, Matte und Kraftmessplatte sind nicht untereinander vergleichbar; sonst würde «besser/schlechter» gegen
   den Messfehler (`change.ts`) Methodenwechsel als Veränderung zeigen. Ob der Katalog dafür ein Methodenfeld
-  braucht, entscheidet R12.9 bzw. der Koordinator.
+  braucht, entscheidet R12.9 bzw. der Koordinator. Bis dahin bleiben gespeicherte Sprünge **außerhalb** der
+  Testergebnisse, des Verlaufs und jeder Einordnung.
 
 ---
 

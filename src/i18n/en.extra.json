@@ -5409,7 +5409,9 @@
     },
     "jump": {
       "jumps": "Jumps: {{n}}",
-      "height": "Height {{value}} cm ({{lo}}–{{hi}})"
+      "height": "Height {{value}} cm ({{lo}}–{{hi}})",
+      "distance": "Distance {{value}} cm ({{lo}}–{{hi}})",
+      "noCalibration": "no distance without calibration"
     }
   },
   "deviceCheck": {
@@ -5695,7 +5697,8 @@
     "loading": "Opening video …",
     "unreadable": "This video can't be read here. Try another file or another browser.",
     "empty": "Too few frames were read from the video.",
-    "privacy": "The video stays on your device. Neither the video, the body points nor the values are saved.",
+    "privacy": "The video stays on your device. The video and body points are never saved; the figures only when you tap save.",
+    "saveScope": "Saved are the test, frame rate, slow-motion factor, time base and, per jump, flight time, height, contact time and RSI with band (plus box height, distance or jumping leg where they apply). Withheld values stay empty, with the reason – never as a number.",
     "analyze": "Analyse",
     "again": "New video",
     "cancel": "Cancel",

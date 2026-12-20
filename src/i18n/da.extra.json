@@ -5409,7 +5409,9 @@
     },
     "jump": {
       "jumps": "Hop: {{n}}",
-      "height": "Højde {{value}} cm ({{lo}}–{{hi}})"
+      "height": "Højde {{value}} cm ({{lo}}–{{hi}})",
+      "distance": "Længde {{value}} cm ({{lo}}–{{hi}})",
+      "noCalibration": "ingen længde uden kalibrering"
     }
   },
   "deviceCheck": {
@@ -5695,7 +5697,8 @@
     "loading": "Åbner video …",
     "unreadable": "Denne video kan ikke læses her. Prøv en anden fil eller en anden browser.",
     "empty": "Der blev læst for få billeder fra videoen.",
-    "privacy": "Videoen bliver på din enhed. Hverken video, kropspunkter eller værdier gemmes.",
+    "privacy": "Videoen bliver på din enhed. Video og kropspunkter gemmes aldrig, nøgletal kun når du trykker gem.",
+    "saveScope": "Gemt bliver test, billedfrekvens, slowmotion-faktor, tidsbasis og for hvert hop flyvetid, højde, kontakttid og RSI med bånd (plus kassehøjde, længde eller springben, hvor de findes). Tilbageholdte værdier forbliver tomme, med årsag – aldrig som tal.",
     "analyze": "Analysér",
     "again": "Ny video",
     "cancel": "Annullér",

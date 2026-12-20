@@ -37,7 +37,7 @@ verifiziert).
 | Kalibrierung speichern | `calibrations`, `saveCalibration`, `deleteCalibration`, `keepCalibrations` | 2 (es gibt noch keinen Erzeuger, R12.7) |
 | Lauf: Perspektive, Winkel, Seiten, Hälften | `withGaitProfile`, `gait.pro` | 3 |
 | Hantel: je Wiederholung, Last, Stufe | `withBarPathDetail`, `barPath.repDetail/loadKg/stage` | 3 |
-| Sprung als Bewegungsanalyse | `motionEntries` Art `jump` | 1 (Schema und Liste; der Sprungbildschirm speichert noch nichts, R12.12) |
+| Sprung als Bewegungsanalyse | `jumpEntry` in `src/domain/jump.ts`, `motionEntries` Art `jump` | 3 (Speichern auf Tipp im Sprungbildschirm, zurückgehaltene Werte als `null` mit Grund, R12.12b; `sprungdiagnostik.md` §8) |
 
 ## 2 Wo die Bewegungsdaten liegen und warum
 

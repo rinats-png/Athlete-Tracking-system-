@@ -5409,7 +5409,9 @@
     },
     "jump": {
       "jumps": "Sprünge: {{n}}",
-      "height": "Höhe {{value}} cm ({{lo}}–{{hi}})"
+      "height": "Höhe {{value}} cm ({{lo}}–{{hi}})",
+      "distance": "Weite {{value}} cm ({{lo}}–{{hi}})",
+      "noCalibration": "ohne Kalibrierung keine Weite"
     }
   },
   "deviceCheck": {
@@ -5695,7 +5697,8 @@
     "loading": "Video wird geöffnet …",
     "unreadable": "Dieses Video lässt sich hier nicht lesen. Versuche eine andere Datei oder einen anderen Browser.",
     "empty": "Im Video wurden zu wenige Bilder gelesen.",
-    "privacy": "Das Video bleibt auf deinem Gerät. Gespeichert werden weder Video noch Körperpunkte noch Werte.",
+    "privacy": "Das Video bleibt auf deinem Gerät. Video und Körperpunkte werden nie gespeichert, Kennzahlen nur auf deinen Tipp.",
+    "saveScope": "Gespeichert werden Test, Bildrate, Zeitlupenfaktor, Zeitbasis und je Sprung Flugzeit, Höhe, Kontaktzeit und RSI mit Band (dazu Boxhöhe, Weite oder Sprungbein, wo es sie gibt). Zurückgehaltene Werte bleiben leer, mit Grund – nie als Zahl.",
     "analyze": "Auswerten",
     "again": "Neues Video",
     "cancel": "Abbrechen",

@@ -41,6 +41,7 @@
  * Kraftmessplatte geprüft — Entwicklungsstufe 3 (synthetisch geprüft,
  * `tests/jump.spec.ts`).
  */
+import type { StoredMotionEntry } from '@/lib/store/localStore'
 import { GRAVITY, jumpHeightFromFlightTime, reactiveStrengthIndex } from './fieldPhysiology'
 import { MP, type GaitPoint, type Side } from './gait'
 import { median, polyfit, std } from './gaitSignals'
@@ -1125,4 +1126,119 @@ export function jumpProtocol(
         }
       : null,
   }
+}
+
+// --- Gespeicherte Zusammenfassung (R12.12b) ----------------------------------
+
+export type JumpEntry = Extract<StoredMotionEntry, { kind: 'jump' }>
+type StoredBanded = NonNullable<JumpEntry['jump']['distanceCm']>
+
+/** Grenzen des gespeicherten Formats (Schema 49, `jumpSummarySchema` in `lib/store/schema.ts`). */
+export const JUMP_ENTRY_LIMITS = { reps: 60, warnings: 20, warningChars: 40, fps: 2000, slowFactor: 16, dropHeightCm: 150 } as const
+
+/**
+ * Kennungen, die `jumpEntry` zusätzlich zu den Hinweisen der Auswertung
+ * (`JumpWarning`) in `warnings` schreibt: warum Werte fehlen. Das Format kennt
+ * je Wert nur «Band oder null»; der Grund steht hier, je Eintrag einmal.
+ *  - `timing_<Grund>`: die Zeitbasis reicht nicht (Bildrate, Suchmodus, zu
+ *    wenige Bilder) — dann sind ALLE Zeiten zurückgehalten;
+ *  - `omitted_band` / `omitted_implausible`: mindestens ein Wert mit zu
+ *    breitem Band bzw. außerhalb des plausiblen Bereichs;
+ *  - `no_calibration`: Standweitsprung ohne Kalibrierung (keine Weite);
+ *  - `reps_truncated`: mehr Sprünge, als das Format fasst (die ersten sind gespeichert).
+ * Ob die Flugbahn zur Schwerkraft passt, steht im Feld `timebase`.
+ */
+export type JumpEntryNote = `timing_${JumpTimingIssue}` | 'omitted_band' | 'omitted_implausible' | 'no_calibration' | 'reps_truncated'
+
+/**
+ * Was von einer Sprungauswertung gespeichert wird (Art `jump`, Schema 49,
+ * docs/r12/sprungdiagnostik.md §8): Test, echte Bildrate, Zeitlupenfaktor,
+ * Handkorrektur ja/nein, Zustand der Zeitbasis, Boxhöhe (nur Niedersprung),
+ * je Sprung Flugzeit, Höhe, Kontaktzeit und RSI mit Band, Weite (nur
+ * Standweitsprung mit Kalibrierung), springendes Bein und Hinweise. Fest
+ * «nicht validiert», mit der Fassung der Auswertung.
+ *
+ * Was nicht gezeigt wurde (zurückgehalten oder nicht bestimmbar), wird null —
+ * nie 0 — und der Grund steht einmal in `warnings` (`JumpEntryNote`). Bänder
+ * werden nach außen gerundet: gespeichert nie schmaler als gerechnet.
+ *
+ * NICHT gespeichert: Video, Bilder, Körperpunkte, Ereignisse und Bildnummern,
+ * Zeitreihen, Bildwinkel und Seitenversatz der Füße (Beschreibung, Stufe 2),
+ * Referenzwerte eines Messgeräts (die gehören ins Prüfprotokoll).
+ *
+ * Ohne vollständige Ereignisse (`complete: false`) gibt es nichts zu speichern: null.
+ */
+export function jumpEntry(report: JumpReport, ctx: { id: string; now: string; dropHeightCm?: number | null }): JumpEntry | null {
+  if (!report.complete) return null
+  const lim = JUMP_ENTRY_LIMITS
+  const omitted = new Set<JumpOmit>()
+  const banded = (v: JumpValue | null, digits: number, countReason = true): StoredBanded | null => {
+    if (!v) return null
+    if (!v.shown) {
+      if (countReason) omitted.add(v.reason)
+      return null
+    }
+    if (![v.value, v.lo, v.hi].every(finite)) {
+      omitted.add('implausible')
+      return null
+    }
+    const f = 10 ** digits
+    return { value: Math.round(v.value * f) / f, lo: Math.floor(Math.min(v.lo, v.value) * f) / f, hi: Math.ceil(Math.max(v.hi, v.value) * f) / f }
+  }
+  const reps = report.reps.slice(0, lim.reps).map((r) => ({
+    flightMs: banded(r.flightMs, 1),
+    // Standweitsprung: die Höhe aus der Flugzeit gilt nach der Methode nicht — kein Grund «außerhalb des Bereichs».
+    heightCm: banded(r.heightCm, 2, report.test !== 'slj'),
+    contactMs: banded(r.contactMs, 1),
+    rsi: banded(r.rsi, 3),
+  }))
+  const distanceCm = report.test === 'slj' ? banded(report.distanceCm, 1) : null
+  const notes: JumpEntryNote[] = []
+  if (report.timing.issue) notes.push(`timing_${report.timing.issue}`)
+  if (omitted.has('band')) notes.push('omitted_band')
+  if (omitted.has('implausible')) notes.push('omitted_implausible')
+  if (report.test === 'slj' && !report.distanceCm) notes.push('no_calibration')
+  if (report.reps.length > lim.reps) notes.push('reps_truncated')
+  const warnings = [...new Set<string>([...report.warnings, ...notes].map((w) => w.slice(0, lim.warningChars)))].slice(0, lim.warnings)
+  const fps = report.timing.realFps
+  const drop = ctx.dropHeightCm
+  return {
+    id: ctx.id,
+    kind: 'jump',
+    measuredAt: ctx.now,
+    unvalidated: true,
+    analysisVersion: JUMP_ANALYSIS_VERSION,
+    createdAt: ctx.now,
+    jump: {
+      test: report.test,
+      // Bis 2000 B/s (Formatgrenze); darüber nur mit einem unpassenden Faktor auf einer schnellen Datei.
+      realFps: finite(fps) ? Math.round(Math.min(lim.fps, Math.max(0, fps)) * 10) / 10 : 0,
+      // Die Oberfläche bietet nur 1, 2, 4, 8 an (`JUMP_SLOW_FACTORS`).
+      slowFactor: Math.min(lim.slowFactor, Math.max(1, Math.round(report.timing.slowFactor))),
+      manual: report.manual,
+      timebase: report.timebase.state,
+      dropHeightCm: report.test === 'dj' && drop != null && finite(drop) && drop > 0 && drop <= lim.dropHeightCm ? Math.round(drop * 10) / 10 : null,
+      reps,
+      distanceCm,
+      jumpSide: report.jumpSide,
+      warnings,
+    },
+  }
+}
+
+/**
+ * Warum der Leitwert eines gespeicherten Eintrags fehlt (Höhe; beim
+ * Standweitsprung die Weite) — für die Liste, damit dort der Grund statt
+ * einer Zahl steht. null, wenn der Leitwert da ist oder kein Grund vermerkt ist.
+ */
+export function jumpEntryWithheld(jump: JumpEntry['jump']): JumpOmit | 'no_calibration' | null {
+  const present = jump.test === 'slj' ? jump.distanceCm != null : jump.reps.some((r) => r.heightCm != null)
+  if (present) return null
+  const w = new Set(jump.warnings)
+  if (jump.warnings.some((x) => x.startsWith('timing_'))) return 'timing'
+  if (jump.timebase === 'inconsistent') return 'timebase'
+  if (jump.test === 'slj' && w.has('no_calibration')) return 'no_calibration'
+  if (w.has('omitted_band')) return 'band'
+  if (w.has('omitted_implausible')) return 'implausible'
+  return null
 }
