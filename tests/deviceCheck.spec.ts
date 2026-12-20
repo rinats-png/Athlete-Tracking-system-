@@ -3,7 +3,7 @@ import { createTelemetry, quantile, spread, type PointLike } from '../src/lib/ca
 import { parseUserAgent } from '../src/lib/camera/device'
 import { buildExport, countError, CSV_COLUMNS, DEVICE_CHECK_FORMAT, runsToCsv, totals, type DeviceCheckRun } from '../src/lib/camera/deviceCheck'
 import { addEnergy, addRun, clearEnergy, clearRuns, DEVICE_CHECK_KEY, ENERGY_KEY, loadEnergy, loadRuns, MAX_ENERGY, MAX_RUNS } from '../src/lib/camera/deviceCheckStore'
-import { binsFrom, isBatteryDefault, pushPressure, startEnergyRecorder, type EnergyRecord, type EnergySession } from '../src/lib/camera/energy'
+import { binsFrom, energyCapabilities, isBatteryDefault, pushPressure, startEnergyRecorder, type EnergyRecord, type EnergySession } from '../src/lib/camera/energy'
 
 /**
  * R12.17 Echtgeräte-Prüfmodus: Telemetrie, Gerätelesen, Export und Ablage —
@@ -415,6 +415,8 @@ test.describe('Akku und Wärme (R12.16 Teil 2, rein)', () => {
       await flush()
       const r = rec.stop()
       expect(r.battery).toEqual({ status: 'unavailable', start: null, end: null })
+      // Auch die Abfrage für Schritt 14 (R12.19d) weist keinen Akku aus.
+      expect((await energyCapabilities()).battery).toBe(false)
       // Wird das Gerät unterwegs vom Netz getrennt, ist es ein echter Akku: gemessen.
       const rec2 = startEnergyRecorder()
       await flush()

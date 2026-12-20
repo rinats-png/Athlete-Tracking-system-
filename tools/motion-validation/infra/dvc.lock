@@ -1,0 +1,138 @@
+schema: '2.0'
+stages:
+  download:
+    cmd: node all.mjs --schritt download --stempel _stand/download.json
+    deps:
+    - path: ../../../package.json
+      hash: md5
+      md5: a8edcde804f89f620b591630389e6d5a
+      size: 2320
+    - path: all.mjs
+      hash: md5
+      md5: 7b43b2b24ad2886a7a857d77b1dfe2b4
+      size: 5097
+    outs:
+    - path: _stand/download.json
+      hash: md5
+      md5: 09ccead026ea51b61eb13948a7165664
+      size: 184
+  verify:
+    cmd: node all.mjs --schritt verify --stempel _stand/verify.json
+    deps:
+    - path: ../../../package.json
+      hash: md5
+      md5: a8edcde804f89f620b591630389e6d5a
+      size: 2320
+    - path: _stand/download.json
+      hash: md5
+      md5: 09ccead026ea51b61eb13948a7165664
+      size: 184
+    - path: all.mjs
+      hash: md5
+      md5: 7b43b2b24ad2886a7a857d77b1dfe2b4
+      size: 5097
+    outs:
+    - path: _stand/verify.json
+      hash: md5
+      md5: af6dd997e61f5b437543812ebfbb3705
+      size: 178
+  import:
+    cmd: node all.mjs --schritt import --stempel _stand/import.json
+    deps:
+    - path: ../../../package.json
+      hash: md5
+      md5: a8edcde804f89f620b591630389e6d5a
+      size: 2320
+    - path: _stand/verify.json
+      hash: md5
+      md5: af6dd997e61f5b437543812ebfbb3705
+      size: 178
+    - path: all.mjs
+      hash: md5
+      md5: 7b43b2b24ad2886a7a857d77b1dfe2b4
+      size: 5097
+    outs:
+    - path: _stand/import.json
+      hash: md5
+      md5: 17cb167286b5895203a2537f49fb0617
+      size: 178
+  extract:
+    cmd: node all.mjs --schritt extract --stempel _stand/extract.json
+    deps:
+    - path: ../../../package.json
+      hash: md5
+      md5: a8edcde804f89f620b591630389e6d5a
+      size: 2320
+    - path: _stand/import.json
+      hash: md5
+      md5: 17cb167286b5895203a2537f49fb0617
+      size: 178
+    - path: all.mjs
+      hash: md5
+      md5: 7b43b2b24ad2886a7a857d77b1dfe2b4
+      size: 5097
+    outs:
+    - path: _stand/extract.json
+      hash: md5
+      md5: 7c15c6153e039a9ba1b63e4d7436757a
+      size: 181
+  benchmark:
+    cmd: node all.mjs --schritt benchmark --stempel _stand/benchmark.json
+    deps:
+    - path: ../../../package.json
+      hash: md5
+      md5: a8edcde804f89f620b591630389e6d5a
+      size: 2320
+    - path: _stand/extract.json
+      hash: md5
+      md5: 7c15c6153e039a9ba1b63e4d7436757a
+      size: 181
+    - path: all.mjs
+      hash: md5
+      md5: 7b43b2b24ad2886a7a857d77b1dfe2b4
+      size: 5097
+    outs:
+    - path: _stand/benchmark.json
+      hash: md5
+      md5: e760ad7886a08b1621ca56f6253dc10a
+      size: 187
+  compare:
+    cmd: node all.mjs --schritt compare --stempel _stand/compare.json
+    deps:
+    - path: ../../../package.json
+      hash: md5
+      md5: a8edcde804f89f620b591630389e6d5a
+      size: 2320
+    - path: _stand/benchmark.json
+      hash: md5
+      md5: e760ad7886a08b1621ca56f6253dc10a
+      size: 187
+    - path: all.mjs
+      hash: md5
+      md5: 7b43b2b24ad2886a7a857d77b1dfe2b4
+      size: 5097
+    outs:
+    - path: _stand/compare.json
+      hash: md5
+      md5: 874f35598a121718773fe987947a90f7
+      size: 181
+  report:
+    cmd: node all.mjs --schritt report --stempel _stand/report.json
+    deps:
+    - path: ../../../package.json
+      hash: md5
+      md5: a8edcde804f89f620b591630389e6d5a
+      size: 2320
+    - path: _stand/compare.json
+      hash: md5
+      md5: 874f35598a121718773fe987947a90f7
+      size: 181
+    - path: all.mjs
+      hash: md5
+      md5: 7b43b2b24ad2886a7a857d77b1dfe2b4
+      size: 5097
+    outs:
+    - path: _stand/report.json
+      hash: md5
+      md5: 2839d801fa0ef7c94bbacd239fc23d5f
+      size: 178

@@ -1,0 +1,138 @@
+{
+ "hinweis": "SYNTHETISCHES BEISPIEL zur Gerüstprüfung des Dashboards – keine Messergebnisse.",
+ "art": "videos",
+ "eintraege": [
+  {
+   "video": "beispiel_01",
+   "datensatz": "probe-a",
+   "person": "P01",
+   "uebung": "Kniebeuge",
+   "perspektive": "seitlich",
+   "gruppe": "entwicklung",
+   "wdh_referenz": 5,
+   "wdh_kydon": 5,
+   "status": "verarbeitet"
+  },
+  {
+   "video": "beispiel_02",
+   "datensatz": "probe-b",
+   "person": "P02",
+   "uebung": "Kreuzheben",
+   "perspektive": "frontal",
+   "gruppe": "validierung",
+   "wdh_referenz": 5,
+   "wdh_kydon": 5,
+   "status": "verarbeitet"
+  },
+  {
+   "video": "beispiel_03",
+   "datensatz": "probe-a",
+   "person": "P03",
+   "uebung": "Ausfallschritt",
+   "perspektive": "diagonal",
+   "gruppe": "test",
+   "wdh_referenz": 3,
+   "wdh_kydon": 2,
+   "status": "verarbeitet"
+  },
+  {
+   "video": "beispiel_04",
+   "datensatz": "probe-b",
+   "person": "P04",
+   "uebung": "Kniebeuge",
+   "perspektive": "seitlich",
+   "gruppe": "entwicklung",
+   "wdh_referenz": 3,
+   "wdh_kydon": 3,
+   "status": "verarbeitet"
+  },
+  {
+   "video": "beispiel_05",
+   "datensatz": "probe-a",
+   "person": "P05",
+   "uebung": "Kreuzheben",
+   "perspektive": "frontal",
+   "gruppe": "validierung",
+   "wdh_referenz": 4,
+   "wdh_kydon": 4,
+   "status": "verarbeitet"
+  },
+  {
+   "video": "beispiel_06",
+   "datensatz": "probe-b",
+   "person": "P01",
+   "uebung": "Ausfallschritt",
+   "perspektive": "diagonal",
+   "gruppe": "test",
+   "wdh_referenz": 4,
+   "wdh_kydon": 5,
+   "status": "verarbeitet"
+  },
+  {
+   "video": "beispiel_07",
+   "datensatz": "probe-a",
+   "person": "P02",
+   "uebung": "Kniebeuge",
+   "perspektive": "seitlich",
+   "gruppe": "entwicklung",
+   "wdh_referenz": 5,
+   "wdh_kydon": 5,
+   "status": "verarbeitet"
+  },
+  {
+   "video": "beispiel_08",
+   "datensatz": "probe-b",
+   "person": "P03",
+   "uebung": "Kreuzheben",
+   "perspektive": "frontal",
+   "gruppe": "validierung",
+   "wdh_referenz": 3,
+   "wdh_kydon": 3,
+   "status": "verarbeitet"
+  },
+  {
+   "video": "beispiel_09",
+   "datensatz": "probe-a",
+   "person": "P04",
+   "uebung": "Ausfallschritt",
+   "perspektive": "diagonal",
+   "gruppe": "test",
+   "wdh_referenz": 4,
+   "wdh_kydon": 4,
+   "status": "verarbeitet"
+  },
+  {
+   "video": "beispiel_10",
+   "datensatz": "probe-b",
+   "person": "P05",
+   "uebung": "Kniebeuge",
+   "perspektive": "seitlich",
+   "gruppe": "entwicklung",
+   "wdh_referenz": 5,
+   "wdh_kydon": 4,
+   "status": "verarbeitet"
+  },
+  {
+   "video": "beispiel_11",
+   "datensatz": "probe-a",
+   "person": "P01",
+   "uebung": "Kreuzheben",
+   "perspektive": "frontal",
+   "gruppe": "validierung",
+   "wdh_referenz": 3,
+   "wdh_kydon": null,
+   "status": "offen"
+  },
+  {
+   "video": "beispiel_12",
+   "datensatz": "probe-b",
+   "person": "P02",
+   "uebung": "Ausfallschritt",
+   "perspektive": "diagonal",
+   "gruppe": "test",
+   "wdh_referenz": 4,
+   "wdh_kydon": null,
+   "status": "offen"
+  }
+ ]
+}

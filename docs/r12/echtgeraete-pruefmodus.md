@@ -57,6 +57,13 @@ Portweiterleitung auf `localhost`.
 
 ### Weg A Schritt für Schritt (Android)
 
+**Seit R12.19d mit einem Startbefehl** (Windows 11 + WSL2):
+`scripts/pixel/start-pixel-test.sh` — baut, startet den Server, richtet über
+`scripts/pixel/start-pixel-test.ps1` adb und `adb reverse` ein und öffnet
+`chrome://inspect`. Ausführliche Anleitung mit Fehlerbehebung:
+**[pixel-test-anleitung.md](pixel-test-anleitung.md)**. Der Handweg unten
+gilt weiter.
+
 Auf dem Rechner, im Projekt (Zweig `kydon-redesign` bzw. dem Prüfzweig):
 
 ```bash
@@ -528,6 +535,14 @@ Messung über die Kamera hinweg, Anzeige, JSON, Löschen).
 Was die gefälschte Kamera **nicht** prüfen kann: ob echte Bewegungen richtig
 gezählt werden, echte Bildraten, GPU-Verhalten auf dem Telefon, echtes
 Sensorrauschen, echter Akku und echte Wärme. Genau dafür ist der Prüfmodus da.
+
+R12.19d dazu (geführter Testablauf, 14 Schritte, `domain/deviceProtocol.ts`,
+`features/pruefmodus/GuidedProtocol.tsx`): `tests/pixelProtocol.spec.ts` (rein:
+Schritte, Urteile, Verknüpfung, Zyklen, Modellvergleich mit «heavy nicht im
+Bau», Akku ohne Schnittstellen, CSV, Ablage `kydon.pruefmodus.ablauf.v1`) und
+`tests/pixelProtocolCamera.spec.ts` (künstliche Kamera: Schritt mit
+Durchgang und Referenzzahl, Urteil, Export JSON/CSV, Neuladen; 20 Zyklen
+Öffnen/Schließen).
 
 ## 10. Offen
 

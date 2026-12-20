@@ -1,0 +1,51 @@
+{
+  "format": "kydon.r13v.ki-bildpruefung.v1",
+  "hinweis": "Darf ein Datensatzbild an ein KI-Modell übermittelt werden? Geprüft werden Lizenz, Einwilligung der Teilnehmenden in die Veröffentlichung, Ethikvotum bzw. Einschränkungen der Datensatzbeschreibung, Gesichter/Identifizierbarkeit und Nutzungsbedingungen des Archivs. Blinde Pakete nur bei «zulaessig». Unbekannte Datensätze gelten als «ungeklaert». Die Zulässigkeit gilt je Verarbeitungsort getrennt (Betreiberentscheidung docs/r13/entscheidungen-verarbeitungsort.md); ein Paket wird nur für den Ort erzeugt, für den «zulaessig» gilt.",
+  "datensaetze": {
+    "mydeadlift": {
+      "kiBildpruefung": "ungeklaert",
+      "geprueft": "2026-12-20",
+      "lizenz": "CC BY 4.0 (Mendeley Data, DataCite rightsList: cc-by-4.0, openAccess)",
+      "einwilligung": "Methode: «Explain the research use of the recordings and obtain consent before recording.» Einwilligung in die Forschungsnutzung; eine Einwilligung in die öffentliche Weitergabe der Aufnahmen bzw. an Dritte ist nicht ausdrücklich genannt.",
+      "ethikvotum": "nicht genannt",
+      "identifizierbarkeit": "Ganzkörper-Seitenaufnahmen (iPhone 13, 2,5 m); nur die Metadaten werden als «anonymized» beschrieben; keine Klausel zu Gesichtern, keine Unkenntlichmachung beschrieben.",
+      "archivbedingungen": "Nutzungsbedingungen von Mendeley Data nicht maschinell abrufbar (Seite per JavaScript); nicht geprüft.",
+      "begleitveroeffentlichung": "keine gefunden (Crossref, OpenAlex, DataCite relatedIdentifiers nur Versionsbezug)",
+      "begruendung": "Lizenz erlaubt Weitergabe, aber Einwilligung in Veröffentlichung, Ethikvotum und Umgang mit Identifizierbarkeit sind im Originaleintrag nicht belegt. Betreiber: keine Kontaktaufnahme mit den Autoren; externe visuelle KI-Prüfung bleibt gesperrt.",
+      "quellen": [
+        "https://doi.org/10.17632/w5prmmxyt9.1 (Beschreibung und Methode, abgerufen 2026-12-20)",
+        "https://api.datacite.org/dois/10.17632/w5prmmxyt9.1",
+        "Crossref/OpenAlex-Suche «MyDeadlift», 2026-12-20",
+        "docs/r13/entscheidungen-verarbeitungsort.md",
+        "docs/r13/lizenzen.md §4 (R13-D)"
+      ],
+      "orte": {
+        "lenovo_lokal": "ungeklaert",
+        "gehostete_umgebung": "zulaessig_algorithmisch",
+        "externes_ki_modell": "nicht_zulaessig",
+        "veroeffentlichung": "nicht_zulaessig"
+      },
+      "orteBegruendung": "Betreiberentscheidung 20.12.2026: externe visuelle KI-Prüfung gesperrt, kein Kontakt zu den Autoren. Im Container nur algorithmische Verarbeitung (CC BY 4.0), keine Bildbetrachtung durch das Sitzungsmodell. Lenovo-lokal: algorithmische Verarbeitung zulässig (docs/r13/lizenzen.md §4, R13-D); ob ein lokales Bildmodell blinde Pakete beurteilen darf, hat der Betreiber noch nicht entschieden – bis dahin «ungeklaert» für Pakete. Veröffentlichung abgeleiteter Bilder: nicht vorgesehen (nur aggregierte Zahlen ins Repo)."
+    },
+    "synthetisch-test": {
+      "kiBildpruefung": "zulaessig",
+      "geprueft": "2026-12-20",
+      "begruendung": "Mit ffmpeg erzeugtes Testbild ohne Personen; nur für Prüffälle der Werkzeuge.",
+      "quellen": [
+        "tools/motion-validation/video/blind.test.mjs"
+      ],
+      "orte": {
+        "lenovo_lokal": "zulaessig",
+        "gehostete_umgebung": "zulaessig",
+        "externes_ki_modell": "zulaessig",
+        "veroeffentlichung": "zulaessig"
+      }
+    }
+  },
+  "verarbeitungsorte": {
+    "lenovo_lokal": "physischer Rechner des Betreibers (Lenovo), lokales Modell, keine Übertragung",
+    "gehostete_umgebung": "diese gehostete Entwicklungsumgebung (Container); algorithmische Verarbeitung, Bilder nicht durch das Sitzungsmodell angesehen",
+    "externes_ki_modell": "Bilder werden von einem KI-Modell außerhalb des Betreiberrechners gelesen – auch das Bildverständnis der Agenten dieser Sitzung",
+    "veroeffentlichung": "Weitergabe an Dritte oder Veröffentlichung"
+  }
+}

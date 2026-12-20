@@ -1,0 +1,327 @@
+{
+  "beschreibung": "Abfragen für die R13.2-Datensatzsuche. thema = Schwerpunkt aus R13.2; apis = optional Einschränkung; prefix = DataCite-Präfix (10.17632 = Mendeley Data).",
+  "abfragen": [
+    {
+      "thema": "uebungsvideo",
+      "sprache": "en",
+      "text": "exercise video dataset repetition counting"
+    },
+    {
+      "thema": "uebungsvideo",
+      "sprache": "en",
+      "text": "fitness exercise video pose dataset"
+    },
+    {
+      "thema": "uebungsvideo",
+      "sprache": "en",
+      "text": "resistance training video dataset squat deadlift bench press"
+    },
+    {
+      "thema": "uebungsvideo",
+      "sprache": "en",
+      "text": "exercise form assessment video dataset"
+    },
+    {
+      "thema": "uebungsvideo",
+      "sprache": "en",
+      "text": "multi-view exercise video dataset"
+    },
+    {
+      "thema": "uebungsvideo",
+      "sprache": "en",
+      "text": "exercise dataset",
+      "prefix": "10.17632",
+      "apis": [
+        "datacite"
+      ]
+    },
+    {
+      "thema": "uebungsvideo",
+      "sprache": "en",
+      "text": "squat video",
+      "prefix": "10.17632",
+      "apis": [
+        "datacite"
+      ]
+    },
+    {
+      "thema": "uebungsvideo",
+      "sprache": "en",
+      "text": "push-up pull-up video",
+      "prefix": "10.17632",
+      "apis": [
+        "datacite"
+      ]
+    },
+    {
+      "thema": "gewichtheben",
+      "sprache": "en",
+      "text": "weightlifting motion capture barbell"
+    },
+    {
+      "thema": "gewichtheben",
+      "sprache": "en",
+      "text": "barbell velocity linear position transducer"
+    },
+    {
+      "thema": "gewichtheben",
+      "sprache": "en",
+      "text": "velocity based training dataset"
+    },
+    {
+      "thema": "gewichtheben",
+      "sprache": "en",
+      "text": "bar path video smartphone validation"
+    },
+    {
+      "thema": "kniebeuge",
+      "sprache": "en",
+      "text": "squat biomechanics motion capture dataset"
+    },
+    {
+      "thema": "kniebeuge",
+      "sprache": "en",
+      "text": "deadlift kinematics dataset"
+    },
+    {
+      "thema": "kniebeuge",
+      "sprache": "en",
+      "text": "kettlebell swing kinematics"
+    },
+    {
+      "thema": "kniebeuge",
+      "sprache": "en",
+      "text": "pull-up push-up kinematics dataset"
+    },
+    {
+      "thema": "sprung",
+      "sprache": "en",
+      "text": "countermovement jump force plate dataset"
+    },
+    {
+      "thema": "sprung",
+      "sprache": "en",
+      "text": "drop jump ground reaction force data"
+    },
+    {
+      "thema": "sprung",
+      "sprache": "en",
+      "text": "vertical jump video force plate"
+    },
+    {
+      "thema": "lauf",
+      "sprache": "en",
+      "text": "running foot strike contact time dataset"
+    },
+    {
+      "thema": "lauf",
+      "sprache": "en",
+      "text": "running biomechanics video motion capture"
+    },
+    {
+      "thema": "lauf",
+      "sprache": "en",
+      "text": "gait events video annotation dataset"
+    },
+    {
+      "thema": "markerlos",
+      "sprache": "en",
+      "text": "markerless motion capture validation dataset"
+    },
+    {
+      "thema": "markerlos",
+      "sprache": "en",
+      "text": "synchronized video and marker-based motion capture"
+    },
+    {
+      "thema": "markerlos",
+      "sprache": "en",
+      "text": "smartphone pose estimation validation motion capture"
+    },
+    {
+      "thema": "markerlos",
+      "sprache": "en",
+      "text": "mediapipe validation dataset"
+    },
+    {
+      "thema": "kniebeuge",
+      "sprache": "de",
+      "text": "Kniebeuge Bewegungsanalyse Datensatz"
+    },
+    {
+      "thema": "sprung",
+      "sprache": "de",
+      "text": "Sprungdiagnostik Kraftmessplatte Daten"
+    },
+    {
+      "thema": "markerlos",
+      "sprache": "de",
+      "text": "markerlose Bewegungserfassung Validierung"
+    },
+    {
+      "thema": "kniebeuge",
+      "sprache": "fr",
+      "text": "squat analyse du mouvement capture"
+    },
+    {
+      "thema": "sprung",
+      "sprache": "fr",
+      "text": "saut plateforme de force données"
+    },
+    {
+      "thema": "markerlos",
+      "sprache": "fr",
+      "text": "capture de mouvement sans marqueurs"
+    },
+    {
+      "thema": "kniebeuge",
+      "sprache": "es",
+      "text": "sentadilla captura de movimiento datos"
+    },
+    {
+      "thema": "sprung",
+      "sprache": "es",
+      "text": "salto contramovimiento plataforma de fuerza"
+    },
+    {
+      "thema": "uebungsvideo",
+      "sprache": "es",
+      "text": "ejercicio video conjunto de datos repeticiones"
+    },
+    {
+      "thema": "kniebeuge",
+      "sprache": "pt",
+      "text": "agachamento cinemática dados"
+    },
+    {
+      "thema": "sprung",
+      "sprache": "pt",
+      "text": "salto vertical plataforma de força dados"
+    },
+    {
+      "thema": "kniebeuge",
+      "sprache": "zh",
+      "text": "深蹲 运动捕捉 数据集"
+    },
+    {
+      "thema": "uebungsvideo",
+      "sprache": "zh",
+      "text": "健身动作 视频 数据集"
+    },
+    {
+      "thema": "kniebeuge",
+      "sprache": "ja",
+      "text": "スクワット モーションキャプチャ データセット"
+    },
+    {
+      "thema": "sprung",
+      "sprache": "ja",
+      "text": "跳躍 床反力 データ"
+    },
+    {
+      "thema": "kniebeuge",
+      "sprache": "ko",
+      "text": "스쿼트 모션 캡처 데이터셋"
+    },
+    {
+      "thema": "uebungsvideo",
+      "sprache": "ko",
+      "text": "운동 자세 영상 데이터셋"
+    },
+    {
+      "thema": "kniebeuge",
+      "sprache": "en",
+      "text": "pull-up chin-up motion capture data"
+    },
+    {
+      "thema": "kniebeuge",
+      "sprache": "en",
+      "text": "push-up kinematics force plate data"
+    },
+    {
+      "thema": "kniebeuge",
+      "sprache": "en",
+      "text": "kettlebell swing motion capture data"
+    },
+    {
+      "thema": "gewichtheben",
+      "sprache": "en",
+      "text": "barbell trajectory snatch clean video"
+    },
+    {
+      "thema": "gewichtheben",
+      "sprache": "en",
+      "text": "bench press barbell velocity raw data"
+    },
+    {
+      "thema": "lauf",
+      "sprache": "en",
+      "text": "treadmill running video marker-based foot strike"
+    },
+    {
+      "thema": "lauf",
+      "sprache": "en",
+      "text": "running ground contact time force plate raw data"
+    },
+    {
+      "thema": "sprung",
+      "sprache": "en",
+      "text": "countermovement jump video smartphone validation data"
+    },
+    {
+      "thema": "sprung",
+      "sprache": "en",
+      "text": "jump height My Jump app force plate data"
+    },
+    {
+      "thema": "markerlos",
+      "sprache": "en",
+      "text": "OpenCap validation data squat"
+    },
+    {
+      "thema": "uebungsvideo",
+      "sprache": "en",
+      "text": "repetition segmentation annotated exercise video"
+    },
+    {
+      "thema": "uebungsvideo",
+      "sprache": "en",
+      "text": "exercise recognition skeleton dataset gym"
+    },
+    {
+      "thema": "lauf",
+      "sprache": "de",
+      "text": "Laufanalyse Video Datensatz"
+    },
+    {
+      "thema": "gewichtheben",
+      "sprache": "zh",
+      "text": "杠铃 速度 数据"
+    },
+    {
+      "thema": "lauf",
+      "sprache": "ja",
+      "text": "ランニング 接地時間 データ"
+    },
+    {
+      "thema": "sprung",
+      "sprache": "ko",
+      "text": "점프 지면반력 데이터"
+    },
+    {
+      "thema": "gewichtheben",
+      "sprache": "es",
+      "text": "velocidad de la barra press de banca datos"
+    },
+    {
+      "thema": "lauf",
+      "sprache": "fr",
+      "text": "course à pied cinématique données vidéo"
+    },
+    {
+      "thema": "lauf",
+      "sprache": "pt",
+      "text": "corrida cinemática dados vídeo"
+    }
+  ]
+}

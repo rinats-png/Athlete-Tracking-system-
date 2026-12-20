@@ -1,6 +1,7 @@
 import type { DeviceCheckRun, StillRun } from './deviceCheck'
 import type { EnergySession } from './energy'
 import type { RawCapture } from './telemetry'
+import { normalizeProtocol, type DeviceProtocol } from '@/domain/deviceProtocol'
 
 /**
  * Ablage der Prüfmodus-Durchgänge (R12.17) — NUR auf diesem Gerät.
@@ -167,6 +168,40 @@ export function removeEnergy(id: string): EnergySession[] {
 export function clearEnergy(): void {
   try {
     localStorage.removeItem(ENERGY_KEY)
+  } catch {
+    // nichts zu tun
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Geführter Testablauf (R12.19d): EIN laufendes Protokoll, eigener Schlüssel
+// wie die übrigen Prüfmodus-Daten (nicht im Datenbestand, kein Abgleich,
+// keine Schemaänderung). Klein: je Schritt nur Abschriften, höchstens
+// MAX_LINKS Durchgänge und MAX_CYCLES Zyklen (`domain/deviceProtocol`).
+
+export const PROTOCOL_KEY = 'kydon.pruefmodus.ablauf.v1'
+
+export function loadProtocol(): DeviceProtocol | null {
+  try {
+    const text = localStorage.getItem(PROTOCOL_KEY)
+    return text ? normalizeProtocol(JSON.parse(text)) : null
+  } catch {
+    return null
+  }
+}
+
+export function saveProtocol(p: DeviceProtocol): boolean {
+  try {
+    localStorage.setItem(PROTOCOL_KEY, JSON.stringify(p))
+    return true
+  } catch {
+    return false
+  }
+}
+
+export function clearProtocol(): void {
+  try {
+    localStorage.removeItem(PROTOCOL_KEY)
   } catch {
     // nichts zu tun
   }
