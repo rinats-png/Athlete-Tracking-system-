@@ -1,0 +1,23 @@
+{
+ "seed": 20261220,
+ "verfahren": "sortiert, mulberry32-Fisher-Yates, dann Test | Kalibrierung | Entwicklung",
+ "entwicklung": [
+  "S02",
+  "S03",
+  "S04",
+  "S05",
+  "S09",
+  "S11"
+ ],
+ "kalibrierung": [
+  "S07",
+  "S10"
+ ],
+ "test": [
+  "S01",
+  "S06",
+  "S08"
+ ],
+ "datensatz": "M-fatigue-squat (doi:10.5281/zenodo.23979972)",
+ "festgelegt": "2026-12-20, vor jeder Auswertung"
+}

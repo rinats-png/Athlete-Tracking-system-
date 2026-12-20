@@ -15,7 +15,7 @@ Stand: 20.12.2026. Auftrag `auftrag.md`, Nachtrag `nachtrag-werkzeuge.md`. Stufe
 | Blindprüfung | visuelle Gegenprüfung in getrennten Agentenkontexten (Koordinator), sobald R13-V Pakete liefert | MyDeadlift gesperrt (Betreiber); nur für Datensätze mit `kiBildpruefung: zulaessig`, sonst lokal auf dem Lenovo |
 | R13-A | Annotation, Datentrennung | wartet auf erste Importe |
 | R13-M | Reale Matrix, Multi-View, hybride Erkennung, Verbesserungsschleife | wartet auf R12.19a/b und R13-P |
-| R13-B | Referenzvergleich, Statistik, Lauf/Sprung/Hantel | läuft (Basis 085814a): zuerst Zenodo 23979972 Ermüdungs-Kniebeugen als Referenz für Zählung, Phasen, Tempo, ROM; danach ARKit/Vicon, Drop Jump, Sana |
+| R13-B | Referenzvergleich, Statistik, Lauf/Sprung/Hantel | **Stufe 5 (nur nachgelagerte Logik, keine Videos)** — Kniebeugen bis Ermüdung (Zenodo 23979972, 11 Personen, Test S01/S06/S08 einmal nach Einfrieren): Zählung innen F1 1,00 (Test), Tiefpunkt MAE 51 ms, ROM +6°; Schwäche `kneeAndHip` bei aufrechten Goblet-Kniebeugen (Entwicklung R 0,84). Drop Jump (Zenodo 25172972) gegen Kraftmessplatte: Kontaktzeit MAE 9 ms, Flugzeit bei Rauschen stets zurückgehalten, Grenzfall genau 100 Bilder/s. Doku `ermuedung-kniebeuge.md`, `referenzqualitaet.md`; ARKit/Vicon, FreeMoCap offen |
 | R13-S | Störungen, Dashboard, Performance | wartet auf R13-P und R13-W |
 | R13-Q | Unabhängige Prüfung, Endbenchmarks, volle Suite, Abschlussbericht | zuletzt |
 

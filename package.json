@@ -26,6 +26,8 @@
     "motion:prune": "node tools/motion-validation/prune.mjs",
     "motion:register": "node tools/motion-validation/register-doku.mjs",
     "motion:all": "node tools/motion-validation/infra/all.mjs",
+    "motion:referenz": "node tools/motion-validation/referenz/index.mjs",
+    "motion:referenz:pruefen": "node --test tools/motion-validation/referenz/referenz.test.mjs",
     "motion:dashboard": "node tools/motion-validation/dashboard/serve.mjs",
     "motion:fiftyone": "bash scripts/r13/fiftyone.sh",
     "motion:werkzeuge": "bash scripts/r13/werkzeuge-pruefen.sh"
