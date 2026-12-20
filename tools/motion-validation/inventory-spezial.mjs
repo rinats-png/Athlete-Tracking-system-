@@ -326,7 +326,65 @@ async function footnet({ dateien }) {
   }
 }
 
+async function fatigueSquat({ dateien }) {
+  // Unabhängige Wiederholungsreferenz: Start-, Tiefpunkt- und Endzeit je Wiederholung (OptiTrack/Kraftplatte).
+  const wdh = dateien.filter((p) => /squat_repetitions\.csv$/.test(p))
+  let n = 0
+  const proSatz = {}
+  const personen = new Set()
+  const saetze = new Set()
+  const dauern = []
+  let unplausibel = 0
+  for (const p of wdh) {
+    const person = p.match(/participants\/(S\d+)\//)?.[1]
+    personen.add(person)
+    const zeilen = readFileSync(p, 'utf8').trim().split(/\r?\n/).slice(1)
+    const jeSatz = {}
+    for (const z of zeilen) {
+      const [satz, , a, b, e] = z.split(',')
+      const [ta, tb, te] = [a, b, e].map(Number)
+      if (!(ta < tb && tb < te)) unplausibel++
+      dauern.push(te - ta)
+      jeSatz[satz] = (jeSatz[satz] ?? 0) + 1
+      saetze.add(`${person}/${satz}`)
+      n++
+    }
+    for (const k of Object.values(jeSatz)) proSatz[k] = (proSatz[k] ?? 0) + 1
+  }
+  dauern.sort((x, y) => x - y)
+  const q = (f) => Number(dauern[Math.floor(f * (dauern.length - 1))]?.toFixed(2))
+  return {
+    aggregat: {
+      personen: personen.size,
+      saetze: saetze.size,
+      wiederholungen: n,
+      wiederholungenJeSatz: proSatz,
+      dauerWdhSekunden: { p10: q(0.1), median: q(0.5), p90: q(0.9) },
+      zeitmarkenUnplausibel: unplausibel,
+      markerDateien: dateien.filter((p) => /P\d+_markers\.csv\.gz$/.test(p)).length,
+      kraftplattenDateien: dateien.filter((p) => /P\d+_force_plates\.csv\.gz$/.test(p)).length,
+      abtastrate: '100 Hz (README)',
+      marker: 37,
+    },
+  }
+}
+
+async function sana({ dateien }) {
+  const csv = dateien.filter((p) => /\.csv$/i.test(p))
+  const klassen = {}
+  let zeilen = 0
+  for (const p of csv) {
+    const teile = p.split('/')
+    const k = teile[teile.indexOf('sana-csv') + 1] ?? teile[teile.length - 2]
+    klassen[k] = (klassen[k] ?? 0) + 1
+    zeilen += Math.max(0, readFileSync(p, 'utf8').trim().split(/\r?\n/).length - 1)
+  }
+  return { aggregat: { csv: csv.length, zeilen, dateienJeOrdner: klassen, referenz: 'keine (MediaPipe-Ausgabe)' } }
+}
+
 export const SPEZIAL = {
+  'M-fatigue-squat': fatigueSquat,
+  'Q-sana-landmarks': sana,
   'E-running-posture': running,
   'D-dual-mocap': dualMocap,
   'F-ui-prmd': uiprmd,

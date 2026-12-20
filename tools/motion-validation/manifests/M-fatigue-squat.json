@@ -1,0 +1,16 @@
+{
+  "schema": "kydon.datensatz-manifest.v1",
+  "kennung": "M-fatigue-squat",
+  "doi": "10.5281/zenodo.23979972",
+  "version": 4,
+  "lizenz": "CC-BY-4.0",
+  "abgerufen": "2026-12-20T11:53:01.751Z",
+  "dateien": [
+    {
+      "pfad": "Fatigue_Squat_2026_dataset.zip",
+      "groesse": 128958808,
+      "sha256": "901112330ed234ad97ce24cb866bd5e7e33bef766861d21264953b3ac1875782",
+      "quellPruefsumme": "md5:ae51793940720bcd0877bdad8c155e82"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "kydon.datensatz-manifest.v1",
+  "kennung": "Q-sana-landmarks",
+  "doi": "10.5281/zenodo.18903598",
+  "version": "1.0",
+  "lizenz": "CC-BY-4.0",
+  "abgerufen": "2026-12-20T11:53:40.197Z",
+  "dateien": [
+    {
+      "pfad": "sana-exercise-dataset-v1.0.zip",
+      "groesse": 29232738,
+      "sha256": "13fb643d8e2858628a6851ade939acd75795f14dd8b79a60ccb3ab9483c5a98a",
+      "quellPruefsumme": "md5:717f319fb935632589c464cd27200a24"
+    }
+  ]
+}

@@ -61,7 +61,8 @@
           "externesKiModell": "gesperrt, solange kiBildpruefung nicht «zulaessig»",
           "veroeffentlichung": "nur aggregierte Kennzahlen; keine Bilder, Videos, Einzelbilder oder Renderings"
         }
-      }
+      },
+      "rechercheId": null
     },
     {
       "kennung": "A-multiview-fitness",
@@ -129,7 +130,8 @@
           "externesKiModell": "gesperrt, solange kiBildpruefung nicht «zulaessig»",
           "veroeffentlichung": "nur aggregierte Kennzahlen; keine Bilder, Videos, Einzelbilder oder Renderings"
         }
-      }
+      },
+      "rechercheId": null
     },
     {
       "kennung": "C-squat-3d-keypoints",
@@ -195,7 +197,8 @@
           "externesKiModell": "Diagramme/Skelette aus Punktdaten zulässig; Restrisiko Identifizierbarkeit über Proportionen/Bewegungsmuster beachten",
           "veroeffentlichung": "abgeleitete Kennzahlen und kleine Prüfkurven mit Namensnennung zulässig"
         }
-      }
+      },
+      "rechercheId": null
     },
     {
       "kennung": "D-dual-mocap",
@@ -258,7 +261,8 @@
           "externesKiModell": "Diagramme/Skelette aus Punktdaten zulässig; Restrisiko Identifizierbarkeit über Proportionen/Bewegungsmuster beachten",
           "veroeffentlichung": "abgeleitete Kennzahlen und kleine Prüfkurven mit Namensnennung zulässig"
         }
-      }
+      },
+      "rechercheId": null
     },
     {
       "kennung": "E-running-posture",
@@ -310,7 +314,8 @@
           "externesKiModell": "gesperrt, solange kiBildpruefung nicht «zulaessig»",
           "veroeffentlichung": "nur aggregierte Kennzahlen; keine Bilder, Videos, Einzelbilder oder Renderings"
         }
-      }
+      },
+      "rechercheId": null
     },
     {
       "kennung": "F-ui-prmd",
@@ -384,7 +389,8 @@
           "externesKiModell": "Diagramme/Skelette aus Punktdaten zulässig; Restrisiko Identifizierbarkeit über Proportionen/Bewegungsmuster beachten",
           "veroeffentlichung": "abgeleitete Kennzahlen und kleine Prüfkurven mit Namensnennung zulässig"
         }
-      }
+      },
+      "rechercheId": null
     },
     {
       "kennung": "G-gatech-lowerlimb",
@@ -458,7 +464,8 @@
           "externesKiModell": "Diagramme/Skelette aus Punktdaten zulässig; Restrisiko Identifizierbarkeit über Proportionen/Bewegungsmuster beachten",
           "veroeffentlichung": "abgeleitete Kennzahlen und kleine Prüfkurven mit Namensnennung zulässig"
         }
-      }
+      },
+      "rechercheId": null
     },
     {
       "kennung": "H-fukuchi-running",
@@ -499,7 +506,8 @@
           "externesKiModell": "nicht zulässig",
           "veroeffentlichung": "nicht zulässig"
         }
-      }
+      },
+      "rechercheId": null
     },
     {
       "kennung": "I-weightlifting-clean",
@@ -541,7 +549,8 @@
           "externesKiModell": "nicht zulässig",
           "veroeffentlichung": "nicht zulässig"
         }
-      }
+      },
+      "rechercheId": null
     },
     {
       "kennung": "J-benchmarking-markerless",
@@ -585,7 +594,8 @@
           "externesKiModell": "nicht zulässig",
           "veroeffentlichung": "nicht zulässig"
         }
-      }
+      },
+      "rechercheId": null
     },
     {
       "kennung": "K-footnet",
@@ -631,7 +641,8 @@
           "externesKiModell": "Diagramme/Skelette aus Punktdaten zulässig; Restrisiko Identifizierbarkeit über Proportionen/Bewegungsmuster beachten",
           "veroeffentlichung": "abgeleitete Kennzahlen und kleine Prüfkurven mit Namensnennung zulässig"
         }
-      }
+      },
+      "rechercheId": null
     },
     {
       "kennung": "L-biocv",
@@ -681,7 +692,289 @@
           "externesKiModell": "nicht zulässig",
           "veroeffentlichung": "nicht zulässig"
         }
-      }
+      },
+      "rechercheId": null
+    },
+    {
+      "kennung": "M-fatigue-squat",
+      "kurz": "M",
+      "prioritaet": 12,
+      "name": "Motion capture, ground reaction forces and knee extension strength during repeated dumbbell squats (Fatigue_Squat_2026)",
+      "repository": "zenodo",
+      "id": "23979972",
+      "doi": "10.5281/zenodo.23979972",
+      "url": "https://zenodo.org/records/23979972",
+      "lizenzErwartet": "CC-BY-4.0",
+      "status": "freigegeben",
+      "ladeplan": {
+        "modus": "vollstaendig"
+      },
+      "entpacken": true,
+      "hinweise": "R13-R-Kandidat, hohe Priorität: unabhängige Wiederholungsreferenz (Start-, Tiefpunkt-, Endzeit je Wiederholung).",
+      "steckbrief": {
+        "herkunft": "Michaud, Katwal, Porzio, Cuadrado (Zenodo)",
+        "bedingungen": "CC BY 4.0",
+        "personen": "11 (S01–S11, anonyme Codes)",
+        "uebungen": [
+          "Kniebeuge mit Kurzhantel bis Ermüdung (3 Zyklen × 3 Sätze × 15)"
+        ],
+        "klassen": [],
+        "videos": "0",
+        "wiederholungen": "1492 mit Start-, Tiefpunkt- und Endzeit (99 Sätze: 92×15, 7×16; Median-Dauer 2,31 s); Zeitmarken alle plausibel",
+        "perspektiven": [
+          "3D Labor (37 Marker)"
+        ],
+        "aufloesungLautEintrag": "–",
+        "bildrateLautEintrag": "100 Hz (Marker und Kraftplatten)",
+        "referenzverfahren": "markerbasiert OptiTrack (37 Marker, 100 Hz) + 2 Kraftplatten (100 Hz); Wiederholungszeiten je Wdh. in squat_repetitions.csv",
+        "eignung": [
+          "unabhängige Wiederholungsreferenz für Zähllogik",
+          "Tiefpunkt-/Phasenzeiten gegen Kraftplatte",
+          "Ermüdungsverlauf (Geschwindigkeit/Tiefe über Sätze)"
+        ],
+        "einschraenkungen": [
+          "keine Videos → Kamerakette nicht prüfbar",
+          "nur 11 Personen"
+        ],
+        "kiBildpruefung": "zulaessig",
+        "kiBildpruefungBegruendung": "Keine Bilder/Videos; anonyme Codes; CC BY 4.0. Gilt nur für aus Punktdaten gerenderte Diagramme/Skelette.",
+        "verarbeitungsorte": {
+          "lenovoLokal": "zulässig",
+          "gehosteteUmgebung": "zulässig",
+          "externesKiModell": "Diagramme/Skelette aus Punktdaten zulässig; Restrisiko Identifizierbarkeit über Proportionen/Bewegungsmuster beachten",
+          "veroeffentlichung": "abgeleitete Kennzahlen und kleine Prüfkurven mit Namensnennung zulässig"
+        }
+      },
+      "rechercheId": "doi:10.5281/zenodo.23979972"
+    },
+    {
+      "kennung": "N-arkit-vicon",
+      "kurz": "N",
+      "prioritaet": 13,
+      "name": "Evaluating 3D Human Motion Capture using Apple ARKit against the Vicon System: A Dataset",
+      "repository": "zenodo",
+      "id": "6527283",
+      "doi": "10.5281/zenodo.6527283",
+      "url": "https://zenodo.org/records/6527283",
+      "lizenzErwartet": "CC-BY-4.0",
+      "status": "freigegeben",
+      "ladeplan": {
+        "modus": "vollstaendig"
+      },
+      "entpacken": true,
+      "hinweise": "R13-R-Kandidat: Mobilgeräte-Pose (ARKit) gegen Vicon, zwei Perspektiven (frontal, 30°).",
+      "steckbrief": {
+        "herkunft": "Reimer, Kapsecker, Fukushima, Jonas (Zenodo; Appl. Sci. 2022)",
+        "bedingungen": "CC BY 4.0; Zitierung des Artikels erbeten",
+        "personen": "10",
+        "uebungen": [
+          "8 Übungen (siehe Inventar)"
+        ],
+        "klassen": [],
+        "videos": "siehe Inventar",
+        "wiederholungen": "siehe Inventar",
+        "perspektiven": [
+          "frontal",
+          "30°"
+        ],
+        "aufloesungLautEintrag": "–",
+        "bildrateLautEintrag": "siehe Inventar",
+        "referenzverfahren": "markerbasiert Vicon; Testsystem ARKit auf iPad",
+        "eignung": [
+          "Abweichung mobiler 3D-Pose gegen Markersystem",
+          "Perspektiveneinfluss frontal/30°"
+        ],
+        "einschraenkungen": [
+          "ARKit ≠ MediaPipe",
+          "laut Eintrag anonymisiert"
+        ],
+        "kiBildpruefung": "zulaessig",
+        "kiBildpruefungBegruendung": "Laut Eintrag anonymisierte Bewegungsdaten ohne Bilder (im Inventar zu bestätigen); CC BY 4.0. Gilt nur für aus Punktdaten gerenderte Darstellungen.",
+        "verarbeitungsorte": {
+          "lenovoLokal": "zulässig",
+          "gehosteteUmgebung": "zulässig",
+          "externesKiModell": "Diagramme/Skelette aus Punktdaten zulässig; Restrisiko Identifizierbarkeit über Proportionen/Bewegungsmuster beachten",
+          "veroeffentlichung": "abgeleitete Kennzahlen und kleine Prüfkurven mit Namensnennung zulässig"
+        }
+      },
+      "rechercheId": "doi:10.5281/zenodo.6527283"
+    },
+    {
+      "kennung": "O-dvj-vr",
+      "kurz": "O",
+      "prioritaet": 14,
+      "name": "A multimodal biomechanics and electromyography dataset of drop vertical jump under virtual reality visual height perturbations",
+      "repository": "zenodo",
+      "id": "25172972",
+      "doi": "10.5281/zenodo.25172972",
+      "url": "https://zenodo.org/records/25172972",
+      "lizenzErwartet": "CC-BY-4.0",
+      "status": "freigegeben",
+      "ladeplan": {
+        "modus": "vollstaendig"
+      },
+      "entpacken": true,
+      "hinweise": "R13-R-Kandidat: Drop Vertical Jump mit C3D und Kraftplatte (Sprungdiagnostik).",
+      "steckbrief": {
+        "herkunft": "Zenodo (Autoren siehe attribution.md)",
+        "bedingungen": "CC BY 4.0",
+        "personen": "28 (CAI und gesund)",
+        "uebungen": [
+          "Drop Vertical Jump (30 cm real; VR 0/10/30/50 cm)"
+        ],
+        "klassen": [
+          "CAI",
+          "Kontrolle"
+        ],
+        "videos": "0",
+        "wiederholungen": "siehe Inventar",
+        "perspektiven": [
+          "3D Marker"
+        ],
+        "aufloesungLautEintrag": "–",
+        "bildrateLautEintrag": "siehe Inventar",
+        "referenzverfahren": "markerbasiert + Kraftplatten + EMG",
+        "eignung": [
+          "Kontaktzeit, Flugzeit, Sprunghöhe gegen Kraftplatte",
+          "Landephase Knie"
+        ],
+        "einschraenkungen": [
+          "keine Videos",
+          "VR-Bedingungen verändern Bewegung"
+        ],
+        "kiBildpruefung": "zulaessig",
+        "kiBildpruefungBegruendung": "Keine Bilder/Videos laut Eintrag (im Inventar zu bestätigen); CC BY 4.0.",
+        "verarbeitungsorte": {
+          "lenovoLokal": "zulässig",
+          "gehosteteUmgebung": "zulässig",
+          "externesKiModell": "Diagramme/Skelette aus Punktdaten zulässig; Restrisiko Identifizierbarkeit über Proportionen/Bewegungsmuster beachten",
+          "veroeffentlichung": "abgeleitete Kennzahlen und kleine Prüfkurven mit Namensnennung zulässig"
+        }
+      },
+      "rechercheId": "doi:10.5281/zenodo.25172972"
+    },
+    {
+      "kennung": "P-freemocap-validation",
+      "kurz": "P",
+      "prioritaet": 15,
+      "name": "FreeMoCap Validation Dataset: Multi-Camera Markerless Motion Capture of Treadmill Gait and Balance",
+      "repository": "zenodo",
+      "id": "23041223",
+      "doi": "10.5281/zenodo.23041223",
+      "url": "https://zenodo.org/records/23041223",
+      "lizenzErwartet": "CC-BY-4.0",
+      "status": "freigegeben",
+      "ladeplan": {
+        "modus": "vollstaendig",
+        "stichprobe": [
+          "README.md",
+          "SHA256SUMS.txt"
+        ]
+      },
+      "entpacken": true,
+      "hinweise": "R13-R-Kandidat (Konzept-DOI 10.5281/zenodo.23041222): MediaPipe, RTMPose, ViTPose gegen Qualisys.",
+      "steckbrief": {
+        "herkunft": "FreeMoCap-Projekt (Zenodo)",
+        "bedingungen": "CC BY 4.0",
+        "personen": "6",
+        "uebungen": [
+          "Laufband-Gehen mehrere Geschwindigkeiten",
+          "Gleichgewicht (CTSIB-M)"
+        ],
+        "klassen": [],
+        "videos": "laut Eintrag de-identifiziert; siehe Inventar",
+        "wiederholungen": "Gangzyklen",
+        "perspektiven": [
+          "mehrere Kameras, 3D trianguliert"
+        ],
+        "aufloesungLautEintrag": "–",
+        "bildrateLautEintrag": "siehe Inventar",
+        "referenzverfahren": "markerbasiert Qualisys; Testsysteme MediaPipe/RTMPose/ViTPose",
+        "eignung": [
+          "direkter Vergleich MediaPipe vs. RTMPose gegen Markerreferenz",
+          "Gangzyklen"
+        ],
+        "einschraenkungen": [
+          "nur Gehen, kein Laufen",
+          "6 Personen"
+        ],
+        "kiBildpruefung": "zulaessig",
+        "kiBildpruefungBegruendung": "Laut Eintrag de-identifizierte 3D-Trajektorien; CC BY 4.0. Gilt nur für aus Punktdaten gerenderte Darstellungen; falls Videos enthalten, gesondert prüfen.",
+        "verarbeitungsorte": {
+          "lenovoLokal": "zulässig",
+          "gehosteteUmgebung": "zulässig",
+          "externesKiModell": "Diagramme/Skelette aus Punktdaten zulässig; Restrisiko Identifizierbarkeit über Proportionen/Bewegungsmuster beachten",
+          "veroeffentlichung": "abgeleitete Kennzahlen und kleine Prüfkurven mit Namensnennung zulässig"
+        }
+      },
+      "rechercheId": "doi:10.5281/zenodo.23041222"
+    },
+    {
+      "kennung": "Q-sana-landmarks",
+      "kurz": "Q",
+      "prioritaet": 16,
+      "name": "Sana Exercise Pose Landmark Dataset",
+      "repository": "zenodo",
+      "id": "18903598",
+      "doi": "10.5281/zenodo.18903598",
+      "url": "https://zenodo.org/records/18903598",
+      "lizenzErwartet": "CC-BY-4.0",
+      "status": "freigegeben",
+      "ladeplan": {
+        "modus": "vollstaendig"
+      },
+      "entpacken": true,
+      "hinweise": "R13-R-Kandidat: Gelenkwinkelreihen aus MediaPipe (keine unabhängige Referenz).",
+      "steckbrief": {
+        "herkunft": "Masterarbeit Universität Bologna 2026 (Zenodo)",
+        "bedingungen": "CC BY 4.0",
+        "personen": "unbekannt (aus Demovideos)",
+        "uebungen": [
+          "16 Übungsklassen"
+        ],
+        "klassen": [
+          "bicep_curl",
+          "crisscross",
+          "deadlift",
+          "donkey_kick",
+          "lateral_lunge",
+          "lateral_raise",
+          "leg_raise",
+          "lunge",
+          "other",
+          "plank",
+          "pushup",
+          "row",
+          "shoulder_press",
+          "situp",
+          "squat",
+          "step_up"
+        ],
+        "videos": "0 (330 CSV-Clips, 117 658 Zeilen, 10 fps)",
+        "wiederholungen": "keine Wiederholungsmarken im Datensatz",
+        "perspektiven": [
+          "monokular"
+        ],
+        "aufloesungLautEintrag": "–",
+        "bildrateLautEintrag": "10 fps (abgetastet)",
+        "referenzverfahren": "keine; MediaPipe BlazePose heavy (selbes Verfahren wie KYDON)",
+        "eignung": [
+          "Übungserkennung (16 Klassen) auf realen Winkelverläufen"
+        ],
+        "einschraenkungen": [
+          "MediaPipe-Ausgabe → keine unabhängige Referenz (Selbstbestätigung)",
+          "Herkunft der Demovideos/Rechte unklar"
+        ],
+        "kiBildpruefung": "zulaessig",
+        "kiBildpruefungBegruendung": "Keine Bilder, nur normierte Winkel; CC BY 4.0.",
+        "verarbeitungsorte": {
+          "lenovoLokal": "zulässig",
+          "gehosteteUmgebung": "zulässig",
+          "externesKiModell": "Diagramme/Skelette aus Punktdaten zulässig; Restrisiko Identifizierbarkeit über Proportionen/Bewegungsmuster beachten",
+          "veroeffentlichung": "abgeleitete Kennzahlen und kleine Prüfkurven mit Namensnennung zulässig"
+        }
+      },
+      "rechercheId": "doi:10.5281/zenodo.18903598"
     }
   ]
 }
