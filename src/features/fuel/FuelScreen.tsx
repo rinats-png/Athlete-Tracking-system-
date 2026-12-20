@@ -6,7 +6,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { AREA_IMAGES } from '@/data/visuals'
 import { FuelPlanned } from '@/features/fuel/FuelPlanned'
 import { FuelHub } from '@/features/nutrition/FuelingPanels'
-import { entryOn, rollingMean, toDay } from '@/domain/diary'
+import { entryOn, localDay, rollingMean } from '@/domain/diary'
 import { useAppData } from '@/lib/store/AppDataProvider'
 
 /**
@@ -19,7 +19,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 export function FuelScreen() {
   const { t } = useTranslation()
   const { diary } = useAppData()
-  const today = toDay(new Date())
+  const today = localDay()
   const weight = entryOn(diary, today)?.weightKg ?? rollingMean(diary, 'weightKg', today, 7).mean
 
   return (

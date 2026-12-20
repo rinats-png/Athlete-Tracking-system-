@@ -22,6 +22,7 @@ import {
 } from '@/domain/trainingFocus'
 import type { AppLocale } from '@/types/domain'
 import type { StoredFocus } from '@/lib/store/localStore'
+import { localDay } from '@/domain/diary'
 
 /**
  * Trainingsschwerpunkte (§74).
@@ -70,7 +71,7 @@ export function TrainingFocuses({ locale }: { locale: AppLocale }) {
 
   const open = activeFocuses(focuses)
   const closed = closedFocuses(focuses)
-  const today = new Date().toISOString().slice(0, 10)
+  const today = localDay()
 
   return (
     <Panel>

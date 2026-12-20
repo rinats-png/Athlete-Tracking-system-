@@ -76,7 +76,9 @@ export function toDay(at: Date): string {
   return at.toISOString().slice(0, 10)
 }
 
-function shiftDay(day: string, deltaDays: number): string {
+/** Tagesarithmetik auf «JJJJ-MM-TT» (UTC, ohne Zeitumstellung): `shiftDay(localDay(), -7)` = vor einer Woche. */
+export function shiftDay(day: string, deltaDays: number): string {
+
   return toDay(new Date(Date.parse(`${day}T00:00:00Z`) + deltaDays * 86_400_000))
 }
 

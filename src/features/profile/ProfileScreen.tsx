@@ -40,6 +40,7 @@ import { ageFromBirthDate, formatDate, formatNumber } from '@/lib/format'
 import type { Sex } from '@/types/domain'
 import { useLocale } from '@/features/shared/useLocale'
 import { importFileTooBig } from '@/domain/fileLimits'
+import { localDay } from '@/domain/diary'
 
 export function ProfileScreen() {
   const { t } = useTranslation()
@@ -61,7 +62,7 @@ export function ProfileScreen() {
 
   const download = () => {
     downloadFile(
-      `kydon-export-${new Date().toISOString().slice(0, 10)}.json`,
+      `kydon-export-${localDay()}.json`,
       exportJson(),
       'application/json',
     )
@@ -146,7 +147,7 @@ export function ProfileScreen() {
               <input
                 type="date"
                 value={data.profile.birthDate ?? ''}
-                max={new Date().toISOString().slice(0, 10)}
+                max={localDay()}
                 onChange={(e) => saveProfile({ birthDate: e.target.value || null })}
                 className="mt-1.5 h-11 w-full min-w-0 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
               />
@@ -220,7 +221,7 @@ export function ProfileScreen() {
                 onClick={() =>
                   weight != null &&
                   saveBiometric({
-                    measuredOn: new Date().toISOString().slice(0, 10),
+                    measuredOn: localDay(),
                     bodyWeightKg: weight,
                     bodyFatPercent: bodyFat,
                     restingHr: data.profile.restingHr,

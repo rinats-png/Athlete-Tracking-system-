@@ -1,6 +1,7 @@
 import { getTest } from '@/data/testCatalog'
 import { judgeChange, typicalErrorPercent } from '@/domain/change'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
+import { localDay } from '@/domain/diary'
 
 /**
  * Der Wirksamkeitsnachweis — was sich über ein Jahr Betreuung belegen lässt.
@@ -183,8 +184,10 @@ export function coachProof(
   const allGains = perAthlete.flatMap((a) => a.changes.filter((c) => c.verdict === 'gain').map((c) => c.changePercent))
 
   return {
-    from: new Date(from).toISOString().slice(0, 10),
-    to: new Date(to).toISOString().slice(0, 10),
+    // Ortstage des Geräts (R11.5): «bis heute» ist der Tag vor dem Gerät.
+    from: localDay(new Date(from)),
+    to: localDay(new Date(to)),
+
     athletes: perAthlete,
     athletesMeasured: perAthlete.filter((a) => a.results > 0).length,
     athletesWithGain: perAthlete.filter((a) => a.gains > 0).length,

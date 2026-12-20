@@ -8,6 +8,7 @@ import type { RequirementGap } from '@/domain/requirementGap'
 import type { PlanMode } from '@/domain/planMode'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { PerformanceDimension } from '@/types/domain'
+import { localDay } from '@/domain/diary'
 
 /**
  * KYDON-Coach: welcher Bibliotheksplan passt — erst NACH bestandenem
@@ -185,7 +186,8 @@ export function coachRecommendation(input: CoachInput): CoachResult {
   if (!input.gate.open) return { ...base, status: 'gate_closed' }
   if (tests.length === 0 || tests.some((t) => t.status !== 'ok')) return { ...base, status: 'tests_missing' }
 
-  const today = input.asOf.toISOString().slice(0, 10)
+  const today = localDay(input.asOf)
+
   const weeksToEvent = input.competitionDay && input.competitionDay >= today ? Math.ceil((Date.parse(`${input.competitionDay}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / (7 * DAY)) : null
   const wanted: 'event' | 'base' = weeksToEvent != null && weeksToEvent <= EVENT_PHASE_WEEKS ? 'event' : 'base'
   const gear = input.gear ?? []

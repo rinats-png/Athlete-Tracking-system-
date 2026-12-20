@@ -8,6 +8,7 @@ import type { StoredTrainingBlock } from '@/lib/store/localStore'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { isMinor } from '@/domain/minor'
 import { cn } from '@/lib/utils'
+import { localDay } from '@/domain/diary'
 
 /** Freigaben des Athleten für einen zugewiesenen Block: jederzeit änderbar, Widerruf wirkt sofort. */
 export function AssignmentShares({ block }: { block: StoredTrainingBlock }) {
@@ -18,7 +19,7 @@ export function AssignmentShares({ block }: { block: StoredTrainingBlock }) {
   const [message, setMessage] = useState<string | null>(null)
   const id = block.assignmentId
   const { data } = useAppData()
-  const minor = isMinor(data.profile.birthDate, new Date().toISOString().slice(0, 10))
+  const minor = isMinor(data.profile.birthDate, localDay())
 
   useEffect(() => {
     if (!planAssignEnabled() || !id) return

@@ -6,6 +6,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId, type StoredTrainingBlock } from '@/lib/store/localStore'
 import { cn } from '@/lib/utils'
 import { useLibrary } from './useLibrary'
+import { localDay } from '@/domain/diary'
 
 /**
  * «Training anpassen» für Bibliothekspläne: ein Vorschlag aus den
@@ -17,7 +18,7 @@ export function AdjustPanel({ block }: { block: StoredTrainingBlock }) {
   const { t } = useTranslation()
   const { saveTrainingBlock } = useAppData()
   const { index } = useLibrary()
-  const today = new Date().toISOString().slice(0, 10)
+  const today = localDay()
   const review = useMemo(() => reviewFeedback(block, today), [block, today])
   const [pct, setPct] = useState<IntentPct | null>(null)
   const [source, setSource] = useState<'feedback' | 'manual'>('manual')

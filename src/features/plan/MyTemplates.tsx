@@ -8,6 +8,7 @@ import { planMode } from '@/domain/planMode'
 import { familyOfDiscipline } from '@/domain/trainingPlan'
 import { importPlan } from '@/domain/planFile'
 import { deleteTemplate, deleteVersion, latestVersion } from '@/domain/planLibrary'
+import { localDay } from '@/domain/diary'
 
 /** «Meine Vorlagen»: eigene Pläne mit Versionen. Verwenden legt einen Block an, nur ohne aktiven Block. */
 export function MyTemplates() {
@@ -25,7 +26,8 @@ export function MyTemplates() {
     const version = tpl.versions.find((v) => v.version === (picked[id] ?? latestVersion(tpl).version)) ?? latestVersion(tpl)
     const now = new Date().toISOString()
     const p = data.profile
-    const r = importPlan(version.content, { newId, now, startDay: now.slice(0, 10), disciplineId: p.disciplineId, family: familyOfDiscipline(p.disciplineId), trainingAgeYears: p.trainingAgeYears, mode: planMode(import.meta.env?.VITE_TRAINING_PLAN) })
+    const r = importPlan(version.content, { newId, now, startDay: localDay()
+, disciplineId: p.disciplineId, family: familyOfDiscipline(p.disciplineId), trainingAgeYears: p.trainingAgeYears, mode: planMode(import.meta.env?.VITE_TRAINING_PLAN) })
     if (!r.ok) return setMessage(t('lib.unreadable'))
     saveTrainingBlock({ ...r.block, name: tpl.name })
     navigate('/plan/block')

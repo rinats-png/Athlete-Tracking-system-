@@ -9,7 +9,7 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { entryOn, rollingMean, toDay } from '@/domain/diary'
+import { entryOn, localDay, rollingMean, toDay } from '@/domain/diary'
 import { bmrMifflin, dayMacros, itemMacros, mealMacros, microCoverage, observedTdee, observedTdeeMetric, PAL_LEVELS, tdeeFromBmr, MIFFLIN_ERROR_PCT, type Pal } from '@/domain/nutrition'
 import { newId } from '@/lib/store/localStore'
 import type { StoredMeal, StoredMealItem } from '@/lib/store/localStore'
@@ -46,7 +46,7 @@ export function NutritionScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { meals, saveMeal, deleteMeal, diary, nutrition, saveNutrition, data, role } = useAppData()
-  const today = toDay(new Date())
+  const today = localDay()
   const [day, setDay] = useState(today)
   const [adding, setAdding] = useState<StoredMeal['slot'] | null>(null)
 

@@ -27,6 +27,7 @@ import { getTest as lookupTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
+import { localDay } from '@/domain/diary'
 
 /**
  * Diagnostikbericht.
@@ -132,7 +133,7 @@ export function ReportScreen() {
           size="md"
           onClick={() =>
             downloadFile(
-              `kydon-${assessment?.performedOn ?? new Date().toISOString().slice(0, 10)}.csv`,
+              `kydon-${assessment?.performedOn ?? localDay()}.csv`,
               resultsToCsv(data, locale),
               'text/csv',
             )

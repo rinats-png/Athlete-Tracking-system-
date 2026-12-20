@@ -1,5 +1,5 @@
 import { DETECTION_FACTOR } from '@/domain/change'
-import { acuteChronic, completeness, dayLoad, rollingMean, toDay, weightTrend, window as diaryWindow } from '@/domain/diary'
+import { acuteChronic, completeness, dayLoad, localDay, rollingMean, toDay, weightTrend, window as diaryWindow } from '@/domain/diary'
 import { bestE1rmInWorkout, blockCompare, exerciseSummary } from '@/domain/training'
 import type { StoredDecision, StoredDiaryEntry, StoredResult, StoredWorkout } from '@/lib/store/localStore'
 
@@ -91,7 +91,7 @@ export function cockpitSignals(
   diary: StoredDiaryEntry[],
   workouts: StoredWorkout[],
   thresholds: CockpitThresholds,
-  today = toDay(new Date()),
+  today = localDay(),
 ): Signal[] {
   const out: Signal[] = []
   const compare = (field: 'sleepHours' | 'energy' | 'stress') => {
@@ -149,7 +149,7 @@ export function cockpitSignals(
 }
 
 /** Beschreibende Kennzahlen für den Kopf des Cockpits — Ø7 gegen Ø28. */
-export function cockpitOverview(diary: StoredDiaryEntry[], today = toDay(new Date())) {
+export function cockpitOverview(diary: StoredDiaryEntry[], today = localDay()) {
   const pair = (field: 'sleepHours' | 'energy' | 'weightKg') => ({
     recent: rollingMean(diary, field, today, RECENT_DAYS),
     base: rollingMean(diary, field, today, BASELINE_DAYS),
@@ -252,7 +252,7 @@ export function decisionEffect(
   diary: StoredDiaryEntry[],
   workouts: StoredWorkout[],
   results: StoredResult[],
-  today = toDay(new Date()),
+  today = localDay(),
 ): EffectReport | null {
   if (!decision.metric) return null
   const series = metricSeries(decision.metric, diary, workouts, results)
@@ -272,6 +272,6 @@ function shiftDay(day: string, delta: number): string {
 }
 
 /** Offene Entscheidungen, deren Überprüfungsdatum verstrichen ist. */
-export function overdueDecisions(decisions: StoredDecision[], today = toDay(new Date())): StoredDecision[] {
+export function overdueDecisions(decisions: StoredDecision[], today = localDay()): StoredDecision[] {
   return decisions.filter((d) => d.status === 'open' && d.reviewOn != null && d.reviewOn < today)
 }

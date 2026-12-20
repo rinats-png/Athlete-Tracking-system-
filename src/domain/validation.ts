@@ -1,4 +1,5 @@
 import type { TestDefinition, TestField } from '@/data/testCatalog'
+import { localDay } from '@/domain/diary'
 
 /**
  * Validierung der Testeingaben — eine Stelle, nicht je Formular.
@@ -74,7 +75,7 @@ export function validateTestInput(
 
   if (context.performedOn) {
     const day = context.performedOn.slice(0, 10)
-    const today = new Date().toISOString().slice(0, 10)
+    const today = localDay()
     if (day > today) {
       issues.push({ field: 'performedOn', severity: 'error', messageKey: 'validation.future' })
     }

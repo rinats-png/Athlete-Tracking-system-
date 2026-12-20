@@ -5,7 +5,7 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { TapScale } from '@/components/ui/TapScale'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { entryOn, hasCore, toDay } from '@/domain/diary'
+import { entryOn, hasCore, localDay } from '@/domain/diary'
 
 /**
  * Der heutige Tag, direkt in der Übersicht.
@@ -22,7 +22,7 @@ import { entryOn, hasCore, toDay } from '@/domain/diary'
 export function DiaryTodayCard({ className, style }: { className?: string; style?: React.CSSProperties }) {
   const { t } = useTranslation()
   const { diary, saveDiaryEntry } = useAppData()
-  const today = toDay(new Date())
+  const today = localDay()
   const entry = entryOn(diary, today)
   const done = entry != null && hasCore(entry)
 

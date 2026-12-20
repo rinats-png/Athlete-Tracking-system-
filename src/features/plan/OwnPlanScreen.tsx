@@ -17,6 +17,7 @@ import { exerciseThumbUrl, pictureProps } from '@/data/exerciseImages'
 import type { ImportReport } from '@/domain/planFile'
 import { PlanExportButton, PlanImportButton, SaveTemplateButton } from '@/features/plan/PlanFileTools'
 import { cn } from '@/lib/utils'
+import { localDay } from '@/domain/diary'
 
 /**
  * Eigener Plan (Trainingsbereich Etappe 4): Name, Länge, Phase, dann Einheiten
@@ -97,7 +98,7 @@ function Exercises({ block, session, onResult }: { block: import('@/lib/store/lo
   )
 }
 
-const today = () => new Date().toISOString().slice(0, 10)
+const today = () => localDay()
 
 export function OwnPlanScreen() {
   const { t } = useTranslation()

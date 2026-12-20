@@ -19,6 +19,7 @@ import type { PerformanceDimension, TestCategory } from '@/types/domain'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { localDay } from '@/domain/diary'
 
 type Filter = TestCategory | 'all'
 
@@ -107,7 +108,7 @@ export function AssessmentCreateScreen() {
   const [showOther, setShowOther] = useState(false)
   const [filter, setFilter] = useState<Filter>('all')
 
-  const [performedOn, setPerformedOn] = useState(() => new Date().toISOString().slice(0, 10))
+  const [performedOn, setPerformedOn] = useState(() => localDay())
   const [title, setTitle] = useState('')
 
   const chooseBattery = (slug: string) => {

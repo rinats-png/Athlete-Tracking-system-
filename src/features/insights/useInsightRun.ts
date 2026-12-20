@@ -3,7 +3,7 @@ import { trackEvent } from '@/lib/analytics'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { applyInsightAction, ruleById, runInsights, type Insight, type InsightAction } from '@/domain/insightEngine'
-import { toDay } from '@/domain/diary'
+import { localDay } from '@/domain/diary'
 import { radarProfile } from '@/lib/scoring'
 import type { PlanFeature } from '@/data/pricing'
 import '@/features/insights/registerRules'
@@ -18,7 +18,7 @@ import '@/features/insights/registerRules'
 export function useInsightRun() {
   const { data, diary, workouts, decisions, observations, meals, nutrition, insightState, updateInsightState } = useAppData()
   const billing = useBilling()
-  const today = toDay(new Date())
+  const today = localDay()
 
   const axes = useMemo(
     () => radarProfile(data.results, 'population', new Date(), data.profile.disciplineId),

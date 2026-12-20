@@ -1,6 +1,7 @@
 import type { StoredWorkout } from '@/lib/store/localStore'
 import { forgottenAssumedPlanned, forgottenElapsedS, type ActiveWorkout } from './activeWorkout'
 import { workoutFromSets, type SetLogEntry } from './setLog'
+import { localDay } from '@/domain/diary'
 
 /**
  * Vergessene Einheit sichern (docs/training-starten.md, A8/F3).
@@ -29,7 +30,9 @@ export function forgottenWorkout(w: ActiveWorkout, ctx: { id: string; now: strin
   const note = forgottenAssumedPlanned(w, at) && ctx.notePlanned ? ctx.notePlanned : ctx.note
   const sets = setsOf(w.data)
   if (sets.length === 0 && seconds < 60) return null
-  const day = new Date(w.lastActiveAt ?? w.startedAt).toISOString().slice(0, 10)
+  // Ortstag des letzten Satzes, nicht der UTC-Tag (R11.5).
+  const day = localDay(new Date(w.lastActiveAt ?? w.startedAt))
+
   const durationMin = Math.min(600, Math.max(1, Math.round(seconds / 60)))
   const fromSets = workoutFromSets(sets, { id: ctx.id, day, title: w.title, diarySessionId: '', now: ctx.now, newId: ctx.newId, legacyOf: ctx.legacyOf })
   return {

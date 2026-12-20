@@ -6,6 +6,7 @@ import { requirementGap, type RequirementRow } from '@/domain/requirementGap'
 import { radarProfile } from '@/lib/scoring'
 import type { StoredAthlete, StoredResult, StoredWorkout } from '@/lib/store/localStore'
 import type { RadarAxis } from '@/types/domain'
+import { localDay } from '@/domain/diary'
 
 /**
  * Heute und Performance des Athleten (Produktdoktrin §4, §8, §10, §14).
@@ -143,7 +144,9 @@ export interface AthleteToday {
   dimensions: DimensionRow[]
 }
 
-const dayOf = (d: Date) => d.toISOString().slice(0, 10)
+/** Ortstag des Geräts, nicht der UTC-Tag (R11.5). */
+const dayOf = (d: Date) => localDay(d)
+
 const dayNumber = (day: string) => Date.parse(`${day}T00:00:00Z`) / 86_400_000
 
 export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' | 'workouts'>, asOf: Date = new Date()): AthleteToday {

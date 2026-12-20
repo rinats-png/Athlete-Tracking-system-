@@ -40,6 +40,7 @@ import { startWithCard, writeTargets } from '@/lib/workoutPrefs'
 import { useLocale } from '@/features/shared/useLocale'
 import { CoverImage } from '@/components/ui/CoverImage'
 import { cyclicDefaults, paceOffers, runDefaults, sessionHasLoad, sheetParts, sheetProgression, startHref, targetKey } from '@/features/plan/startFlow'
+import { localDay } from '@/domain/diary'
 
 /**
  * Session Player: führt durch die Einheit des Tages. Läuft ohne Netz. Für
@@ -96,7 +97,7 @@ export function SessionPlayerScreen() {
   const { data, trainingBlocks, completePlannedSession, workouts } = useAppData()
   const locale = useLocale()
   const block = trainingBlocks.find((b) => b.status === 'active') ?? null
-  const today = new Date().toISOString().slice(0, 10)
+  const today = localDay()
   // Gewählt über die Startauswahl oder den Kalender: auch eine Einheit eines anderen Tages.
   const [params] = useSearchParams()
   const wanted = block && params.get('s') && params.get('d') ? findOpenOccurrence(block, params.get('s') as string, params.get('d') as string) : null

@@ -2,7 +2,7 @@ import { getTest } from '@/data/testCatalog'
 import { changeReport, DETECTION_FACTOR, typicalErrorPercent } from '@/domain/change'
 import { overdueDecisions } from '@/domain/cockpit'
 import { assessQuality } from '@/domain/dataQuality'
-import { completeness, toDay } from '@/domain/diary'
+import { completeness, localDay, toDay } from '@/domain/diary'
 import { recommendations, type Recommendation } from '@/domain/insights'
 import { loadSpike, loadSummary } from '@/domain/load'
 import { DURABILITY_RULES } from '@/domain/durability'
@@ -619,7 +619,8 @@ export function applyInsightAction(
   now: Date = new Date(),
 ): StoredInsightState[] {
   const iso = now.toISOString()
-  const today = toDay(now)
+  const today = localDay(now)
+
   const existing = state.find((s) => s.key === insight.key)
   const base: StoredInsightState = existing ?? {
     key: insight.key,

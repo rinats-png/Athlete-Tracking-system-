@@ -7,7 +7,7 @@ import { MetricMeta } from '@/features/shared/MetricMeta'
 import { useLocale } from '@/features/shared/useLocale'
 import { useExtraReady } from '@/features/shared/useExtraReady'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { toDay } from '@/domain/diary'
+import { localDay } from '@/domain/diary'
 import { readinessContext, type ReadinessComponent } from '@/domain/readinessContext'
 import { formatNumber } from '@/lib/format'
 import { cn } from '@/lib/utils'
@@ -28,7 +28,7 @@ export function ReadinessContextPanel({ className, compact = false }: { classNam
   const { t } = useTranslation()
   const locale = useLocale()
   const { diary, observations } = useAppData()
-  const today = toDay(new Date())
+  const today = localDay()
   const context = useMemo(() => readinessContext(diary, observations, today), [diary, observations, today])
   const ready = useExtraReady()
 

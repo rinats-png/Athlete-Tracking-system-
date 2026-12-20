@@ -13,6 +13,7 @@ import { familyOfDiscipline } from '@/domain/trainingPlan'
 import { planMode } from '@/domain/planMode'
 import { isMinor } from '@/domain/minor'
 import { cn } from '@/lib/utils'
+import { localDay } from '@/domain/diary'
 
 /**
  * Angebote des Trainers (Trainingsbereich Etappe 10). Der Athlet entscheidet:
@@ -30,7 +31,7 @@ export function PlanOffersPanel() {
   /** «Verschiebungen und Sätze» — Vorgabe an (Entscheidung 27.10.2026), wirkt nur mit «erledigt». */
   const [details, setDetails] = useState(true)
   const hasActive = trainingBlocks.some((b) => b.status === 'active')
-  const minor = isMinor(data.profile.birthDate, new Date().toISOString().slice(0, 10))
+  const minor = isMinor(data.profile.birthDate, localDay())
 
   useEffect(() => {
     if (!planAssignEnabled()) return
@@ -45,7 +46,7 @@ export function PlanOffersPanel() {
 
   /** Prüfstand des angebotenen Plans — vor der Annahme sichtbar (Regel 11). */
   const reviewOf = (a: Assignment): ReviewState | null => {
-    const r = importPlan(JSON.stringify(a.payload ?? null), { newId, now: new Date().toISOString(), startDay: new Date().toISOString().slice(0, 10), disciplineId: data.profile.disciplineId, family: familyOfDiscipline(data.profile.disciplineId), trainingAgeYears: data.profile.trainingAgeYears, mode: planMode(import.meta.env?.VITE_TRAINING_PLAN), assignmentId: a.id })
+    const r = importPlan(JSON.stringify(a.payload ?? null), { newId, now: new Date().toISOString(), startDay: localDay(), disciplineId: data.profile.disciplineId, family: familyOfDiscipline(data.profile.disciplineId), trainingAgeYears: data.profile.trainingAgeYears, mode: planMode(import.meta.env?.VITE_TRAINING_PLAN), assignmentId: a.id })
     return r.ok ? blockReviewState(r.block, TRAINING_RULES) : null
   }
 
@@ -60,7 +61,8 @@ export function PlanOffersPanel() {
     // Erst prüfen, ob der Plan lesbar ist: angenommen wird nichts, was die App nicht öffnen kann.
     const now = new Date().toISOString()
     const profile = data.profile
-    const imported = importPlan(JSON.stringify(a.payload ?? null), { newId, now, startDay: now.slice(0, 10), disciplineId: profile.disciplineId, family: familyOfDiscipline(profile.disciplineId), trainingAgeYears: profile.trainingAgeYears, mode: planMode(import.meta.env?.VITE_TRAINING_PLAN), assignmentId: a.id })
+    const imported = importPlan(JSON.stringify(a.payload ?? null), { newId, now, startDay: localDay()
+, disciplineId: profile.disciplineId, family: familyOfDiscipline(profile.disciplineId), trainingAgeYears: profile.trainingAgeYears, mode: planMode(import.meta.env?.VITE_TRAINING_PLAN), assignmentId: a.id })
     if (!imported.ok) return setMessage(t('offers.unreadable'))
     const r = await respondAssignment(a.id, true, shares)
     if (!r.ok || !r.value) return setMessage(t('offers.failed'))

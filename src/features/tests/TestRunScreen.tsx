@@ -31,6 +31,7 @@ import { testImageUrl } from '@/data/testImages'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { PhotoCard } from '@/components/ui/PhotoCard'
 import { ReactionRunner } from './ReactionRunner'
+import { localDay } from '@/domain/diary'
 
 /**
  * Geführte Testdurchführung.
@@ -77,7 +78,7 @@ export function TestRunScreen() {
   const test = getTest(slug)
   const [values, setValues] = useState<Record<string, number | null>>({})
   const [performedOn, setPerformedOn] = useState(() =>
-    assessment ? assessment.performedOn : new Date().toISOString().slice(0, 10),
+    assessment ? assessment.performedOn : localDay(),
   )
   const [attempts, setAttempts] = useState<Record<string, number>[]>([])
   const [selection, setSelection] = useState<AttemptSelection>(() => defaultSelectionFor(slug))
@@ -306,7 +307,7 @@ export function TestRunScreen() {
               <input
                 type="date"
                 value={performedOn}
-                max={new Date().toISOString().slice(0, 10)}
+                max={localDay()}
                 onChange={(e) => setPerformedOn(e.target.value)}
                 className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
               />

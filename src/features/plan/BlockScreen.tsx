@@ -23,6 +23,7 @@ import { formatDate } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
+import { localDay } from '@/domain/diary'
 
 /**
  * Aktiver Trainingsblock: Wochenprüfung, Einheiten mit Coach Override (Grund
@@ -35,7 +36,7 @@ export function BlockScreen() {
   const { data, trainingBlocks, saveTrainingBlock } = useAppData()
   const block = shownBlock(trainingBlocks)
   const readOnly = block?.status === 'closed'
-  const today = new Date().toISOString().slice(0, 10)
+  const today = localDay()
   const [editing, setEditing] = useState<string | null>(null)
   const [day, setDay] = useState(1)
   const [reason, setReason] = useState('')

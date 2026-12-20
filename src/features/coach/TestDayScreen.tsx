@@ -15,6 +15,7 @@ import { getTest } from '@/data/testCatalog'
 import { runPlan } from '@/domain/testDay'
 import { formatDate } from '@/lib/format'
 import { pick } from '@/i18n/pick'
+import { localDay } from '@/domain/diary'
 
 /**
  * Testtage anlegen und wiederfinden.
@@ -32,7 +33,7 @@ export function TestDayScreen() {
   const roster = useMemo(() => athletes.filter((a) => !a.archived), [athletes])
   const [open, setOpen] = useState(false)
   const [title, setTitle] = useState('')
-  const [plannedOn, setPlannedOn] = useState(() => new Date().toISOString().slice(0, 10))
+  const [plannedOn, setPlannedOn] = useState(() => localDay())
   const [batterySlug, setBatterySlug] = useState('')
   const [picked, setPicked] = useState<string[]>(() => roster.map((a) => a.id))
   const [stationMinutes, setStationMinutes] = useState(20)

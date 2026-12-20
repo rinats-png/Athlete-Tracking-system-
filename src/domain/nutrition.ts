@@ -1,6 +1,6 @@
 import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
 import { coreFoodByKey, type Per100 } from '@/data/foods'
-import { rollingMean, toDay, window as diaryWindow } from '@/domain/diary'
+import { localDay, rollingMean, toDay, window as diaryWindow } from '@/domain/diary'
 import type { StoredDiaryEntry, StoredMeal, StoredMealItem } from '@/lib/store/localStore'
 
 /**
@@ -100,7 +100,7 @@ export function tdeeFromBmr(bmr: number | null, pal: number): number | null {
  * Null unter 14 Tagen mit Zufuhr ODER ohne Gewicht an beiden Enden. Ein
  * Umsatz aus einer Woche wäre eine Wasserbilanz, kein Umsatz.
  */
-export function observedTdee(meals: StoredMeal[], diary: StoredDiaryEntry[], endDay = toDay(new Date())): { tdee: number; intakeMean: number; weightDelta: number; days: number } | null {
+export function observedTdee(meals: StoredMeal[], diary: StoredDiaryEntry[], endDay = localDay()): { tdee: number; intakeMean: number; weightDelta: number; days: number } | null {
   const days = diaryWindow([], endDay, OBSERVED_WINDOW_DAYS).map((w) => w.day)
   const intakes = days.map((d) => dayMacros(meals, d).kcal).filter((k) => k > 0)
   if (intakes.length < OBSERVED_MIN_DAYS) return null

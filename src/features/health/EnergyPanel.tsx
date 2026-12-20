@@ -8,6 +8,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { bodyComposition } from '@/domain/bodyComposition'
 import { dayMacros } from '@/domain/nutrition'
 import { EA_FORMULA, EA_SOURCE, energyAvailability } from '@/domain/health'
+import { localDay, shiftDay } from '@/domain/diary'
 
 const WINDOW_DAYS = 7
 
@@ -32,8 +33,9 @@ export function EnergyPanel() {
 
   const days = useMemo(() => {
     const out: string[] = []
-    const today = new Date()
-    for (let i = WINDOW_DAYS - 1; i >= 0; i--) out.push(new Date(today.getTime() - i * 86_400_000).toISOString().slice(0, 10))
+    const today = localDay()
+    for (let i = WINDOW_DAYS - 1; i >= 0; i--) out.push(shiftDay(today, -i))
+
     return out
   }, [])
 

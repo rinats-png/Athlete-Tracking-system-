@@ -21,6 +21,7 @@ import type { StoredTrainingBlock } from '@/lib/store/localStore'
 import { downloadFile } from '@/lib/export/csv'
 import { CalendarFeedPanel } from '@/features/plan/CalendarFeedPanel'
 import { cn } from '@/lib/utils'
+import { localDay } from '@/domain/diary'
 
 /**
  * Plankalender: die Einheiten des Blocks mit echtem Datum — Woche, Monat, Phase.
@@ -35,7 +36,7 @@ import { cn } from '@/lib/utils'
  */
 const VIEWS = ['week', 'month', 'phase'] as const
 type View = (typeof VIEWS)[number]
-const todayStr = () => new Date().toISOString().slice(0, 10)
+const todayStr = () => localDay()
 const dm = (d: string) => `${d.slice(8, 10)}.${d.slice(5, 7)}.`
 const keyOf = (o: Pick<Occurrence, 'session' | 'planned'>) => `${o.session.id}|${o.planned}`
 

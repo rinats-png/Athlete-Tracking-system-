@@ -15,13 +15,14 @@ import { verdictLine } from '@/features/plan/planText'
 import { getTest } from '@/data/testCatalog'
 import { pick } from '@/i18n/pick'
 import { formatDate } from '@/lib/format'
+import { localDay } from '@/domain/diary'
 
 /** Langzeitentwicklung (Trainingsbereich Etappe 14): Blöcke nebeneinander, Beständigkeit je Woche. Keine Prognose. */
 export function DevelopmentScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data, trainingBlocks } = useAppData()
-  const today = new Date().toISOString().slice(0, 10)
+  const today = localDay()
   const dev = useMemo(() => developmentOf(trainingBlocks, data.results, today), [trainingBlocks, data.results, today])
 
   if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />

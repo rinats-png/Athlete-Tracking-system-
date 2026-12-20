@@ -221,3 +221,62 @@ test.describe('Im Bildschirm', () => {
     await expect(page.getByLabel('Gewicht', { exact: true })).toHaveValue('')
   })
 })
+
+/**
+ * R11.5: «heute» ist der ORTSTAG des Geräts, nicht der UTC-Tag.
+ *
+ * Abends um 21:30 in New York ist es in UTC schon 01:30 am nächsten Tag.
+ * Vorher landete eine Eingabe dort am 11. März, die Anzeige «Heute» stand
+ * aber ebenso auf dem 11. — beides falsch aus Sicht des Menschen vor dem
+ * Gerät. Jetzt tragen die gespeicherte Eingabe und die Anzeige denselben
+ * Ortstag, den 10. März.
+ */
+test.describe('Ortstag statt UTC-Tag (R11.5)', () => {
+  test.use({ timezoneId: 'America/New_York' })
+
+  test('abends in New York: neue Eingabe und «Heute» tragen den Ortstag', async ({ page }) => {
+    // 21:30 Ortszeit (Sommerzeit seit dem 8. März, UTC−4) = 2026-03-11T01:30Z.
+    await page.clock.setFixedTime(new Date('2026-03-10T21:30:00-04:00'))
+    await openGuest(page)
+    // Gegenprobe: die Seite läuft wirklich in New York, und UTC ist schon der 11.
+    expect(await page.evaluate(() => [Intl.DateTimeFormat().resolvedOptions().timeZone, new Date().toISOString().slice(0, 10)])).toEqual(['America/New_York', '2026-03-11'])
+
+    await page.goto('/tagebuch', { waitUntil: 'domcontentloaded' })
+    const heading = page.getByTestId('diary-day')
+    await expect(heading).toContainText('Heute')
+    await expect(heading).toContainText('10. März 2026')
+
+    await page.getByLabel('Gewicht', { exact: true }).fill('80')
+    await page.getByRole('button', { name: 'Einheit hinzufügen' }).click()
+    await page.getByRole('radio', { name: 'Anstrengung (RPE 1–10): 6' }).click()
+    await page.getByRole('button', { name: 'Einheit eintragen' }).click()
+    await expect(page.getByText('Tageslast 360 AU')).toBeVisible()
+
+    const days = await page.evaluate(() => {
+      const store = JSON.parse(localStorage.getItem('kydon.data.v1') ?? 'null')
+      return (store?.athletes?.[0]?.diary ?? []).map((e: { day: string }) => e.day)
+    })
+    expect(days).toEqual(['2026-03-10'])
+
+    // Nach dem Neuladen steht die Eingabe weiter unter «Heute».
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('diary-day')).toContainText('Heute')
+    await expect(page.getByLabel('Gewicht', { exact: true })).toHaveValue('80')
+  })
+
+  test('abends in New York: Wochenstreifen und Demobestand stehen auf dem Ortstag', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-03-10T21:30:00-04:00'))
+    await openDemo(page)
+    // Der Wochenstreifen markiert den Ortstag (Dienstag) als heute, nicht
+    // den UTC-Tag (Mittwoch).
+    const todayCell = page.getByTestId('athlete-today').locator('[data-today]')
+    await expect(todayCell).toHaveCount(1)
+    await expect(todayCell).toContainText('Di')
+    // Der jüngste Tagebuchtag des Demobestands ist «heute» in Ortszeit.
+    const newest = await page.evaluate(() => {
+      const store = JSON.parse(localStorage.getItem('kydon.data.v1') ?? 'null')
+      return (store?.athletes?.[0]?.diary ?? []).map((e: { day: string }) => e.day).sort().at(-1)
+    })
+    expect(newest).toBe('2026-03-10')
+  })
+})

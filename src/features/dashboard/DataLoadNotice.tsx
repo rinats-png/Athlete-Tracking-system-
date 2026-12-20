@@ -7,6 +7,7 @@ import { formatDate } from '@/lib/format'
 import { readBackup } from '@/lib/store/backup'
 import { exportQuarantine } from '@/lib/store/quarantine'
 import { useAppData } from '@/lib/store/AppDataProvider'
+import { localDay } from '@/domain/diary'
 
 /** So viele abgewiesene Einträge werden einzeln genannt, der Rest gezählt. */
 const LISTED = 5
@@ -95,7 +96,7 @@ export function DataLoadNotice() {
             variant="ghost"
             size="sm"
             onClick={() =>
-              downloadFile(`kydon-quarantaene-${new Date().toISOString().slice(0, 10)}.json`, exportQuarantine(), 'application/json')
+              downloadFile(`kydon-quarantaene-${localDay()}.json`, exportQuarantine(), 'application/json')
             }
           >
             {t('storage.saveQuarantine')}

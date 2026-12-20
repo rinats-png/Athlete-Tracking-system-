@@ -15,6 +15,7 @@ import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 import { testImageUrl } from '@/data/testImages'
 import { AREA_IMAGES } from '@/data/visuals'
+import { localDay } from '@/domain/diary'
 
 /**
  * Kiosk-Modus (Produktdoktrin §16): ein Gerät an der Station.
@@ -42,7 +43,7 @@ export function KioskScreen() {
     const wanted = params.get('test')
     return wanted && getTest(wanted) ? wanted : ''
   })
-  const [day, setDay] = useState(() => params.get('tag') ?? new Date().toISOString().slice(0, 10))
+  const [day, setDay] = useState(() => params.get('tag') ?? localDay())
   const [selected, setSelected] = useState<string | null>(null)
   const [fields, setFields] = useState(blank)
   const [flash, setFlash] = useState<string | null>(null)

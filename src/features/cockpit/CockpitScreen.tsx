@@ -8,7 +8,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { cockpitOverview, cockpitSignals, decisionEffect, overdueDecisions, type Signal } from '@/domain/cockpit'
-import { toDay } from '@/domain/diary'
+import { localDay } from '@/domain/diary'
 import { exerciseByKey } from '@/data/exercises'
 import { getTest } from '@/data/testCatalog'
 import type { StoredDecision } from '@/lib/store/localStore'
@@ -36,7 +36,7 @@ export function CockpitScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { diary, workouts, decisions, saveDecision, cockpit, saveCockpit, data, role } = useAppData()
-  const today = toDay(new Date())
+  const today = localDay()
   const [editing, setEditing] = useState<Partial<StoredDecision> | null>(null)
   const [reviewing, setReviewing] = useState<{ id: string; actual: string } | null>(null)
 

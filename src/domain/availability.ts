@@ -3,6 +3,7 @@ import { radarProfile } from '@/lib/scoring'
 import { limiters } from '@/domain/insights'
 import { requirementGap } from '@/domain/requirementGap'
 import type { StoredAthlete } from '@/lib/store/localStore'
+import { localDay } from '@/domain/diary'
 
 /**
  * Zwei Signale für den Trainer, die er ohne Daten nicht hat.
@@ -112,10 +113,14 @@ export function availabilitySignals(athletes: StoredAthlete[]): AvailabilitySign
     .sort((a, b) => (b.drop ?? -1) - (a.drop ?? -1))
 }
 
-/** Der Kalendertag eines Zeitpunkts, in UTC — dieselbe Zeitzone wie die Messwerte. */
+/**
+ * «Heute» als Ortstag des Geräts (R11.5). Der Tag der ersten Messung kommt
+ * aus `performedAt` — dort Mittag Ortszeit, sein UTC-Datum ist der Ortstag.
+ */
 function toDayString(at: Date): string {
-  return at.toISOString().slice(0, 10)
+  return localDay(at)
 }
+
 
 /** Ganze Kalendertage zwischen zwei Tagesangaben (YYYY-MM-DD). */
 function daysBetween(from: string, to: string): number {

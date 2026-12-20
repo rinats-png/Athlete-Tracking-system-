@@ -1,6 +1,7 @@
 import { athleteRows, type AthleteRow, type AttentionReason } from '@/domain/coach'
 import { groupHeatmap, type HeatmapCell, type HeatmapColumn } from '@/domain/groupHeatmap'
 import type { StoredAthlete, StoredTestDay } from '@/lib/store/localStore'
+import { localDay } from '@/domain/diary'
 
 /**
  * Die Heute-Seite des Trainers (Produktdoktrin §3, §36).
@@ -69,7 +70,8 @@ export interface CoachToday {
 const REASON_RANK: AttentionReason[] = ['declining', 'overdue', 'thin_data', 'no_assessment']
 
 const DAY = 86_400_000
-const dayOf = (d: Date): string => d.toISOString().slice(0, 10)
+/** Ortstag des Geräts, nicht der UTC-Tag (R11.5). */
+const dayOf = (d: Date): string => localDay(d)
 const dayNumber = (day: string): number => Date.parse(`${day}T00:00:00Z`) / DAY
 
 export function bucketOf(row: Pick<AthleteRow, 'attention'>): StatusBucket {
@@ -80,7 +82,8 @@ export function bucketOf(row: Pick<AthleteRow, 'attention'>): StatusBucket {
 
 export function weekOf(asOf: Date): { from: string; to: string } {
   const day = dayOf(asOf)
-  const weekday = (asOf.getUTCDay() + 6) % 7 // Montag = 0
+  const weekday = (new Date(`${day}T00:00:00Z`).getUTCDay() + 6) % 7 // Montag = 0, aus dem Ortstag
+
   const from = dayNumber(day) - weekday
   const iso = (n: number) => new Date(n * DAY).toISOString().slice(0, 10)
   return { from: iso(from), to: iso(from + 6) }

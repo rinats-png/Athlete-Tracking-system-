@@ -6,6 +6,7 @@ import { confidenceScore, testTrend } from '@/domain/analytics'
 import type { PerformanceDimension, RadarAxis } from '@/types/domain'
 import { emphasisConfidence, emphasisFor, type Emphasis } from '@/domain/emphasis'
 import type { StoredAssessment, StoredResult } from '@/lib/store/localStore'
+import { localDay } from '@/domain/diary'
 
 /**
  * Ableitungen aus dem Profil.
@@ -353,7 +354,8 @@ export function nextAssessment(
   asOf: Date = new Date(),
   intervalDays: number = DEFAULT_RETEST_INTERVAL_DAYS,
 ): NextAssessmentSuggestion {
-  const today = asOf.toISOString().slice(0, 10)
+  const today = localDay(asOf)
+
 
   // Eine Festlegung des Nutzers schlägt jeden gerechneten Vorschlag. Wer
   // seinen Termin verschoben hat, will ihn wiederfinden und nicht die

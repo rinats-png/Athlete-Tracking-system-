@@ -5,7 +5,7 @@ import { Sheet } from '@/components/ui/Sheet'
 import { cn } from '@/lib/utils'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { checkinsOf, CHECKIN_FIELDS, type CheckinField } from '@/domain/checkin'
-import { entryOn, toDay } from '@/domain/diary'
+import { entryOn, localDay } from '@/domain/diary'
 import { checkinShareEnabled } from '@/lib/checkinShare'
 import { publishCheckins, withdrawCheckins, type ShareResult } from '@/lib/supabase/checkinShare'
 
@@ -25,7 +25,7 @@ import { publishCheckins, withdrawCheckins, type ShareResult } from '@/lib/supab
 export function CheckInPanel({ className, autoOpen = false }: { className?: string; autoOpen?: boolean }) {
   const { t } = useTranslation()
   const { diary, saveDiaryEntry, shareCheckins, setShareCheckins } = useAppData()
-  const day = toDay(new Date())
+  const day = localDay()
   const saved = entryOn(diary, day)
   const [values, setValues] = useState<Record<CheckinField, number | null>>({
     energy: saved?.energy ?? null,

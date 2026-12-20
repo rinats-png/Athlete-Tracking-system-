@@ -14,6 +14,7 @@ import type {
   StoredResult,
   StoredWorkout,
 } from '@/lib/store/localStore'
+import { localDay, shiftDay } from '@/domain/diary'
 
 /**
  * Demodatensatz.
@@ -57,7 +58,7 @@ import type {
  */
 function demoDiary(): StoredDiaryEntry[] {
   const out: StoredDiaryEntry[] = []
-  const today = new Date()
+  const today = localDay()
   const pattern = [
     { w: 83.4, s: 7.5, e: 4, st: 2, so: 2, sess: [{ k: 'strength', d: 75, r: 7 }] },
     { w: 83.1, s: 6.5, e: 3, st: 3, so: 3, sess: [{ k: 'endurance', d: 40, r: 5 }] },
@@ -76,8 +77,7 @@ function demoDiary(): StoredDiaryEntry[] {
   ] as const
   pattern.forEach((p, i) => {
     if (!p) return
-    const at = new Date(today.getTime() - (13 - i) * 86_400_000)
-    const day = at.toISOString().slice(0, 10)
+    const day = shiftDay(today, -(13 - i))
     const iso = `${day}T20:00:00.000Z`
     out.push({
       id: `demo-diary-${day}`,
@@ -422,7 +422,8 @@ export function buildDemoData(): StoredData {
     constraints: '',
     // Zehn Wochen voraus, vom Tag des Ladens an gerechnet: der Demobestand
     // soll den Rahmen zeigen, nicht einen Wettkampf, der längst vorbei ist.
-    competition: { name: 'Landesmeisterschaft', on: new Date(Date.now() + 70 * 86_400_000).toISOString().slice(0, 10) },
+    competition: { name: 'Landesmeisterschaft', on: shiftDay(localDay(), 70) },
+
     weeklyTarget: { sessions: null, loadAU: null },
     // Der Demobestand zeigt, wie zwei Sportarten nebeneinander aussehen.
     additionalDisciplineIds: ['bjj'],

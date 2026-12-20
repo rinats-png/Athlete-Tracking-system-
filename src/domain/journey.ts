@@ -1,5 +1,6 @@
 import { getTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
+import { localDay } from '@/domain/diary'
 
 /**
  * Die Performance Journey: der Verlauf als Folge von EREIGNISSEN.
@@ -93,6 +94,7 @@ export function journey(
       ? [nodes[0], ...nodes.slice(-(MAX_NODES - 2))]
       : nodes
 
-  trimmed.push({ kind: 'now', on: now.toISOString().slice(0, 10), testSlug: null, value: null })
+  trimmed.push({ kind: 'now', on: localDay(now), testSlug
+: null, value: null })
   return trimmed
 }

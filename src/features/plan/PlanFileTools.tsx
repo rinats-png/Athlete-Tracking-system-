@@ -7,6 +7,7 @@ import { planMode } from '@/domain/planMode'
 import { familyOfDiscipline } from '@/domain/trainingPlan'
 import { exportPlan, importPlan, PLAN_FILE_MAX_BYTES, type ImportReport } from '@/domain/planFile'
 import { saveAsTemplate } from '@/domain/planLibrary'
+import { localDay } from '@/domain/diary'
 
 /** Export eines Blocks als Datei. Die Datei trägt Struktur und Eigenes, keine Gesundheitsdaten. */
 export function PlanExportButton({ block }: { block: StoredTrainingBlock }) {
@@ -46,7 +47,8 @@ export function PlanImportButton({ onImported }: { onImported: (report: ImportRe
     const r = importPlan(await file.text(), {
       newId,
       now,
-      startDay: now.slice(0, 10),
+      startDay: localDay()
+,
       disciplineId: profile.disciplineId,
       family: familyOfDiscipline(profile.disciplineId),
       trainingAgeYears: profile.trainingAgeYears,

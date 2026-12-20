@@ -1,6 +1,6 @@
 import { checkinsOf } from '@/domain/checkin'
 import { changeReport, type ChangeReport } from '@/domain/change'
-import { loadSum } from '@/domain/diary'
+import { loadSum, localDay } from '@/domain/diary'
 import { overdueTests, type DueTest, type ReminderSettings } from '@/domain/reminders'
 import type { StoredDiaryEntry, StoredResult } from '@/lib/store/localStore'
 
@@ -24,7 +24,9 @@ export interface WeekReview {
 }
 
 const DAY = 86_400_000
-const dayOf = (d: Date) => d.toISOString().slice(0, 10)
+/** Ortstag des Geräts, nicht der UTC-Tag (R11.5). */
+const dayOf = (d: Date) => localDay(d)
+
 const shift = (day: string, n: number) => new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY).toISOString().slice(0, 10)
 
 export function weekReview(

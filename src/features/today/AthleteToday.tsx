@@ -21,6 +21,7 @@ import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 import { weekMinutes, weekStrip } from '@/domain/weekStrip'
 import { TodayFocus, TodayLandscape, TodayRingStack, TodayWeek } from './TodayHero'
+import { localDay } from '@/domain/diary'
 
 // Das Kennzeichen «fachlich noch nicht geprüft» samt Regelregister wird
 // nachgeladen — «Heute» liegt im Startpaket (Grenze 1100 KB).
@@ -77,7 +78,7 @@ function TodayWithData() {
   const testName = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
 
   // Der Plan des Tages (aktiver Block): heute offen, zuletzt verpasst, als Nächstes.
-  const day = new Date().toISOString().slice(0, 10)
+  const day = localDay()
   const block = planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off' ? null : trainingBlocks.find((b) => b.status === 'active') ?? null
   const plan = useMemo(() => {
     if (!block) return null
