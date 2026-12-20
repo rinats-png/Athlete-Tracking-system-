@@ -2,7 +2,7 @@
 
 Stand: R12.6. **Kein Merkmal ist über Entwicklungsstufe 3 (synthetisch geprüft).** Geprüft ist an einer
 räumlichen Strichfigur mit bekannter Wahrheit (`tests/biomechSynth.ts`), nicht an echten Menschen und nicht gegen
-eine Referenzmessung. Stufe 4 braucht reale Aufnahmen, Stufe 5 eine unabhängige Referenz (s. § 8).
+eine Referenzmessung. Stufe 4 braucht reale Aufnahmen, Stufe 5 eine unabhängige Referenz (s. § 9).
 
 Code: `src/domain/biomech/` (rein: kein React, kein DOM, kein Speicher, kein Netz). Vertrag mit R12.7–R12.9:
 `src/domain/biomech/types.ts` (unverändert). Prüffälle: `tests/biomech.spec.ts`, `tests/biomechCalibration.spec.ts`.
@@ -73,7 +73,7 @@ repFeatures.current.push(...done.features)                       // → R12.8 (r
 
 | Teil | Rechnung | Datei |
 |---|---|---|
-| Rauschen | σ je Bild robust aus zweiten Differenzen (1,4826 · MAD / √6); nach Savitzky-Golay (5 Bilder, quadratisch) · 0,70; u = 2,5 · σ (1,96 plus Zuschlag für die Auswahl des Extremwerts) | `measure.ts` |
+| Rauschen | σ je Bild robust aus zweiten Differenzen (1,4826 · MAD / √6); nach Savitzky-Golay (5 Bilder, quadratisch) · 0,70, am Rand der Wiederholung · 1/√(Fenstergröße); u = 2,5 · σ (1,96 plus Zuschlag für die Auswahl des Extremwerts). Flaches Extrem (viele konkurrierende Bilder, § 8.4): Wert = Mittel der konkurrierenden Bilder statt ihres Maximums | `measure.ts` |
 | Bildrate | Extrem zwischen zwei Bildern: \|d2\|/8 (geglättet), an scharfer Umkehr \|d2 roh\|/4; Extrem am Rand der Wiederholung: Glättungsversatz + halber Bildschritt; Zeiten: 2 · Bildabstand | `measure.ts` |
 | Ansicht (seitlich/schräg) | Gierwinkel ψ aus Schulterbreite/Rumpf (nur Bilder mit unverkürztem Rumpf); Wert zusätzlich mit um 1/cos ψ gestreckten waagerechten Anteilen gerechnet, Unterschied = Ansichtsfehler | `compute.ts` |
 | Ansicht (frontal) | Abweichung von vorn ψ; Vorlage der Knie erscheint seitlich (sin ψ · Vorlage) — Projektionsfehler für Kniewinkel, Hüftverschiebung, Kniebreite | `compute.ts` |
@@ -90,7 +90,7 @@ repFeatures.current.push(...done.features)                       // → R12.8 (r
   gleicher Aufstellung in allen Wiederholungen ähnlich und heben sich im Vergleich im Satz weitgehend auf.
   Absolutwerte sind darum nicht mit Laborwerten vergleichbar. Synthetisch bei 4 m Abstand: Winkel in der Bildebene
   unter 3°, Lagen aus Punkten gleicher Tiefe unter 0,03 Rumpflängen, Lagen aus Punkten verschiedener Tiefe (Hand vor
-  dem Körper ↔ Fuß) bis 12 %; frontal bei tiefer Kniebeuge (Knie zur Kamera) Kniebreite rund 12 % größer.
+  dem Körper ↔ Fuß) bis 12 % (Zerlegung, Bezugsebene der kameranahen Seite und Freigabe je Merkmal: § 8); frontal bei tiefer Kniebeuge (Knie zur Kamera) Kniebreite rund 12 % größer.
 - **Über dem Messfehler** (Regel 7, wie `src/domain/change.ts`): \|delta\| > √(u_Referenz² + u_Vergleich²); bei
   gleichen `u` ist das 1,96 · √2 · σ = `DETECTION_FACTOR`. Grundlage Hopkins 2000.
 
@@ -151,7 +151,7 @@ Alle Kamera-Regeln (Abdeckung über die 15 hinaus):
 ## 5 Merkmale
 
 Spalten: Ansicht (`side`, `oblique`, `front`), Einheit (`deg` Grad, `rel` Rumpflängen, `ratio` Verhältnis, `s`
-Sekunden), Stufe 0–6 (§ 8), Kalibrierung `no` / `benefits` / `required` ([kalibrierung.md](kalibrierung.md)), Familie
+Sekunden), Stufe 0–6 (§ 9), Kalibrierung `no` / `benefits` / `required` ([kalibrierung.md](kalibrierung.md)), Familie
 für die Hinweise von R12.8 (`FEATURE_FAMILIES`: `rom` = größerer Wert ist größerer Umfang, `sideDiff` =
 Seitenunterschied).
 
@@ -249,16 +249,17 @@ wird; «messung»: Messfehler bzw. Grenzen der Videomessung. Keine Quelle liefer
 `KYDON_NO_SERVER=1 npx playwright test tests/biomech*.spec.ts --project=phone --workers=1`
 
 62 reine Prüffälle (49 in `tests/biomech.spec.ts`, 13 in `tests/biomechCalibration.spec.ts`), alle grün, rund 6 s;
-dazu 2 Oberflächenprüffälle der Kalibrierung (`tests/biomechCalibrationUi.spec.ts`, eigener Bau).
+dazu 14 in `tests/biomechRelease.spec.ts` (R12.19i, § 8, rund 40 s), 2 Oberflächenprüffälle der Kalibrierung
+(`tests/biomechCalibrationUi.spec.ts`) und 1 des Prüfmodus (`tests/biomechReleaseUi.spec.ts`), beide gegen einen eigenen Bau.
 Wahrheit = Winkel bzw. Lage der 3D-Strichfigur (`tests/biomechSynth.ts`), Bildpunkte mit Rauschen (Standard
 σ = 0,003 Bildanteile, 30 Bilder/s, 3 Körperbauten). Synthetische Prüfung, keine Messdaten.
 
 | Prüfung | Ergebnis |
 |---|---|
 | Formeln, 15 Regeln, parallele Kamera | 134 Werte gegen Wahrheit: Winkel 103 von 108 in u, alle in u + 0,4° (größte Abweichung 5,2° bei u 9,3° — Strecksprung, scharfe Umkehr); Lagen 26 von 26 in u (größte Abweichung 0,017 Rumpflängen) |
-| Nachprüfung R12.R (Stand `kydon-redesign` cf52830, ohne Zuschlag 0,4°) | 5 Winkel knapp außerhalb u, **nicht mehr beim Strecksprung** (dort alle 6 in u, größte Abweichung 5,2° bei u 7,7°): Liegestütz `elbow_flex_min` 2× (+0,11°, +0,21° über u), `body_line` (+0,2°), Rudern vorgebeugt `trunk_incl_max` (+0,1°), `trunk_swing` (+0,3°). Gemeinsam: Extrem bzw. Spannweite über einem **flachen Abschnitt** (Arm gestreckt, Rumpf ruhig; Wahrheit dort 0 bzw. nahezu konstant). Dann konkurrieren viele Bilder um das Extrem, und das Maximum des Rauschens über diese Bilder ist größer als der feste Zuschlag in u (2,5 σ geglättet). Ursache benannt, **nicht behoben** (Bericht R12.R): eine ehrliche Erweiterung bräuchte die Zahl der unabhängigen Bilder im flachen Abschnitt; die Glättung koppelt Nachbarbilder, die Zahl ist nicht ohne neue Entwurfsgröße bestimmbar |
+| Nachprüfung R12.R (Stand `kydon-redesign` cf52830, ohne Zuschlag 0,4°) | 5 Winkel knapp außerhalb u, **nicht mehr beim Strecksprung** (dort alle 6 in u, größte Abweichung 5,2° bei u 7,7°): Liegestütz `elbow_flex_min` 2× (+0,11°, +0,21° über u), `body_line` (+0,2°), Rudern vorgebeugt `trunk_incl_max` (+0,1°), `trunk_swing` (+0,3°). Gemeinsam: Extrem bzw. Spannweite über einem **flachen Abschnitt** (Arm gestreckt, Rumpf ruhig; Wahrheit dort 0 bzw. nahezu konstant). Dann konkurrieren viele Bilder um das Extrem, und das Maximum des Rauschens über diese Bilder ist größer als der feste Zuschlag in u (2,5 σ geglättet). Ursache benannt in R12.R; in R12.19i (§ 8.4) korrigiert: Rand der Wiederholung mit dem richtigen Rauschfaktor, flache Extreme mit der Zahl unabhängiger Bilder aus der Autokorrelation der Glättung; 3 von 5 behoben, 2 als Rand des 95-%-Bandes |
 | Perspektive, Kamera 4 m | Winkel 62 von 62 in u; Lagen aus Punkten gleicher Tiefe < u + 0,03; Lagen aus Punkten verschiedener Tiefe (`hand_foot_x_max`, `bar_path_x`) bis 0,11 Rumpflängen bzw. ≤ 12 % — systematisch, **nicht in u** (Grenzen) |
-| Nachprüfung R12.R, Lagen verschiedener Tiefe | Kreuzheben `hand_foot_x_max` +4,3 % (u 0,007, Fehler 0,009), `bar_path_x` +4,4 %; Hüftscharnier `hand_foot_x_max` +5 % (Fehler 0,036 bei u 0,008); Kettlebell-Schwung `hand_foot_x_max` +10 % (Fehler 0,11 bei u 0,014). Immer zu groß: Hand und Fuß liegen verschieden weit von der Kamera; der Fehler hängt von Abstand und Tiefenunterschied ab, die aus Bildkoordinaten allein nicht bestimmbar sind (die Erkennung liefert hier kein `z`, § 8). Eine Erweiterung von u bräuchte angenommene Abstände (erfunden); «nicht verfügbar» würde drei Übungen ein gezeigtes Merkmal nehmen — **Produktentscheidung, offen** (Bericht R12.R) |
+| Nachprüfung R12.R, Lagen verschiedener Tiefe | Kreuzheben `hand_foot_x_max` +4,3 % (u 0,007, Fehler 0,009), `bar_path_x` +4,4 %; Hüftscharnier `hand_foot_x_max` +5 % (Fehler 0,036 bei u 0,008); Kettlebell-Schwung `hand_foot_x_max` +10 % (Fehler 0,11 bei u 0,014). Immer zu groß: Hand und Fuß liegen verschieden weit von der Kamera; der Fehler hängt von Abstand und Tiefenunterschied ab, die aus Bildkoordinaten allein nicht bestimmbar sind (die Erkennung liefert hier kein `z`, § 9). Eine Erweiterung von u bräuchte angenommene Abstände (erfunden); «nicht verfügbar» würde drei Übungen ein gezeigtes Merkmal nehmen — entschieden in R12.19i (§ 8): Ursachen zerlegt, Bezugsebene der kameranahen Seite, Freigabe je Merkmal und Übung |
 | Abdeckung von u | 20 Aufnahmen Kniebeuge, σ = 0,008: Wahrheit in 315 von 320 Werten innerhalb u (98,4 %, verlangt ≥ 90 %); Median u Knie 1,9° |
 | u folgt Rauschen und Bildrate | u bei σ 0,01 > 2 · u bei σ 0,002; u der Zeiten = 2 / Bildrate (15 Bilder/s: 0,13 s; 60: 0,03 s) |
 | Ansicht | seitlich u Knie 0,8°, schräg 30° u 4,3° (Wahrheit in u); von vorn Seitenmerkmale gesperrt (Grund `view`), bei 65° ebenso; Klimmzug seitlich: Frontmerkmale gesperrt |
@@ -273,7 +274,124 @@ Was die Prüfungen **nicht** zeigen: Genauigkeit an echten Menschen, Kleidung, L
 Bewegungen mit Knie nach außen bei schräger Kamera, Pose-Fehler der Erkennung. Die Strichfigur hat ideale
 Gelenkmitten und keine Weichteile.
 
-## 8 Stufen und was fehlt
+## 8 Messabweichungen und Freigabe je Merkmal (R12.19i)
+
+Alle Zahlen dieses Abschnitts sind **synthetisch (Stufe 3)**: Strichfigur aus `tests/biomechSynth.ts`, Kamera mit
+Zentralprojektion. Prüffälle: `tests/biomechRelease.spec.ts` (Zerlegung, Verfahren, Tabelle, flache Extreme) und
+`tests/biomechReleaseUi.spec.ts` (Prüfmodus). Ob die Ursachen an realen Aufnahmen dieselbe Größe haben, ist offen
+(R13, Stufe 4).
+
+### 8.1 Zerlegung (a): Handabstand und Hantelweg
+
+Der Befund von R12.R (Handabstand und Hantelweg zu groß) zerlegt sich in drei Anteile. Gemessen ohne Rauschen,
+seitliche Kamera auf Hüfthöhe, 4 m, mit dem bis R12.19 gültigen Maßstab (Rumpflänge der Körpermitte), Mittel über
+3 Körperbauten:
+
+| Merkmal, Übung | Schätzer | Ebene | Tiefenunterschied | gesamt |
+|---|---|---|---|---|
+| `hand_foot_x_max` Kreuzheben | −1,3 % | +2,4 % | +2,9 % | +4,0 % (2,5 m: +7,8 %; 6 m: +2,0 %) |
+| `hand_foot_x_max` Hüftscharnier | 0,0 % | +2,4 % | +2,6 % | +5,1 % |
+| `hand_foot_x_max` Kettlebell-Schwung | 0,0 % | +2,4 % | +8,3 % | +10,7 % |
+| `bar_path_x` Kreuzheben | −1,2 % | +2,5 % | +2,3 % | +3,6 % |
+| `bar_path_x` Hüftscharnier | −1,8 % | +2,4 % | +2,3 % | +2,9 % |
+
+- **Ebene** (Maßstab und Kalibrierung): die Rumpflänge wird in der Körpermitte gemessen (z = 0), Hand und Fuß
+  der kameranahen Seite liegen 0,1–0,19 m näher an der Kamera und erscheinen um k = d/(d − Δz) größer
+  (0,1/3,9 ≈ 2,6 % bei 4 m). Der Maßstab und die gemessene Strecke liegen in **verschiedenen Bildebenen**.
+- **Tiefenunterschied**: Hand (Schulterebene, z ≈ 0,19) und Mittelfuß (Hüftebene, z ≈ 0,1) liegen auch
+  untereinander verschieden tief; k_Hand/k_Fuß − 1 ≈ 2,4 %. Beim Kettlebell-Schwung schwingt die Hand der
+  Strichfigur seitlich aus der Körperebene (bis z ≈ 0,68 m) — **ein Artefakt des Generators** (der Arm wird über
+  die Seite interpoliert); eine reale beidhändige Kettlebell liegt in der Mitte. Der Anteil ist deshalb dort
+  überschätzt, aber das Merkmal bleibt empfindlich für seitlich geführte Hände.
+- **Schätzer**: Extremwert über verrauschte Bilder, Rand der Wiederholung (§ 8.4); klein, mit Vorzeichen.
+- **Gelenkpunktdefinition, Seitenverwechslung**: in der Strichfigur sind Wahrheit und Messung dieselben Punkte
+  (Handgelenk, Mitte Ferse–Zehe); Anteil 0 nach Bauart. Die kameranahe Seite wird richtig gewählt (Sichtbarkeit).
+- **Hand statt Hantel**: nicht modelliert. Hantelscheiben liegen 0,5–0,6 m seitlich der Körpermitte und würden um
+  14–18 % vergrößert; gemessen wird die Hand (`handNotBar` in der Freigabe). Hantelerkennung gehört zu R12.11.
+- **2D statt 3D, Tiefe**: die Eingabe des Sammlers hat keine Tiefe und keine Weltkoordinaten. Die relative Tiefe der
+  Pose-Erkennung allein liefert ohne Kameraabstand keinen Vergrößerungsfaktor.
+- **Kamerahöhe**: über oder unter der Hüfte (0,5 / 1,6 m) kippt die Bildebene; Hantelweg dort bis −4 %.
+
+### 8.2 Verfahren an identischen Bewegungen
+
+Je Verfahren dieselben Bewegungen (2 Zufallsfolgen × 3 Körperbauten × 2 Wiederholungen), gezählt: Werte in u.
+
+| Aufstellung | Merkmal | V0 Körpermitte (bisher) | V1 Bezugsebene kameranahe Seite | V2 Vergrößerung je Punkt |
+|---|---|---|---|---|
+| seitlich, 4 m | `bar_path_x` Kreuzheben | 6/12 | 12/12 | 12/12 |
+| seitlich, 4 m | `hand_foot_x_max` Kreuzheben | 7/12 | 12/12 | – |
+| seitlich, 4 m | `hand_foot_x_max` Hüftscharnier | 0/12 | 12/12 | 5/12 |
+| seitlich, 4 m | `hand_foot_x_max` Kettlebell | 0/12 (+10,3 %) | 0/12 (+5,7 %) | 0/12 (+2,6 %) |
+| längs versetzt ± 0,6 m | `bar_path_x` | – | 24/24 | – |
+| längs versetzt ± 0,6 m | `hand_foot_x_max` Kreuzheben | 0–1/24 | 0–1/24 (bis +26–31 %) | 0–1/24 |
+| schräg ± 20° | `hand_foot_x_max` Kreuzheben | alle außerhalb (bis +57–63 %) | ebenso | ebenso |
+| schräg ± 20° | `bar_path_x` | 24/24 | 24/24 (Mittel −7,7 %, u enthält den Blickwinkel) | – |
+| Kamera 0,5 / 1,6 m hoch | `bar_path_x` Kreuzheben | 16/24 | 21/24 (−4,1 %) | 24/24 |
+
+- **V1** (übernommen): Maßstab = 0,9-Quantil der Bildlänge Schulter–Hüfte **der kameranahen Seite**
+  (`nearSideScale` in `compute.ts`; zu wenige Bilder → Maßstab der Körpermitte). Hand, Fuß und Maßstab liegen
+  dann ungefähr in derselben Bildebene; der Anteil «Ebene» fällt weg. Gilt für `bar_path_x` (auch Bankdrücken)
+  und `hand_foot_x_max`.
+- **V2** (nicht übernommen): Vergrößerung je Punkt aus dem Verhältnis naher und ferner Segmentlängen, k = (1 + r)/2,
+  dazu Bildmitte als Hauptpunkt. Besser bei der Kettlebell und bei Kamerahöhe, schlechter beim Hüftscharnier; braucht
+  die ferne Seite (oft verdeckt), Körpersymmetrie und den Hauptpunkt, den eine Handykamera nicht verlässlich liefert.
+- Skelettintegration R12.19a: zum Zeitpunkt dieser Messung nicht im Zweig; die Eingabe des Sammlers ist
+  unverändert 2D. **Nachmessung offen**, sobald R12.19a zusammengeführt ist (dieselben Prüffälle).
+
+### 8.3 Entscheidung und Freigabe (Domänenregel)
+
+`src/domain/biomech/release.ts`: Status je Merkmal und Übung, `verlaesslich` (Standard), `eingeschraenkt`,
+`nurPruefmodus`. `repFeaturesFor(list, ruleId, 'nutzer')` entfernt `nurPruefmodus`-Merkmale (auch aus den Gründen
+für fehlende Werte); der Zähler wendet das ohne Prüfmodus auf Hinweise und Beobachtungen an. Gespeichert wird
+weiter jedes Merkmal (Bewegungsdaten `feat`). Im Prüfmodus stehen alle Merkmale mit Status, gemessener Abweichung,
+Bedingungen und Ursachen (`RunDetails`, Durchgang `features`).
+
+| Merkmal | Übung | Status | größte Abweichung (alle Aufstellungen) | bei 4 m | Ursachen |
+|---|---|---|---|---|---|
+| `hand_foot_x_max` | Kreuzheben | nur Prüfmodus | +56 % (20° schräg) | −1 % | Tiefenunterschied, seitlicher Versatz, Hand statt Hantel |
+| `hand_foot_x_max` | Hüftscharnier | nur Prüfmodus | −11 % | +1 % | ebenso |
+| `hand_foot_x_max` | Kettlebell-Schwung | nur Prüfmodus | +15 % | +6 % | ebenso |
+| `bar_path_x` | Kreuzheben | eingeschränkt | −10 % (20° schräg, in u) | −1 % | Kamerahöhe, Hand statt Hantel |
+| `bar_path_x` | Hüftscharnier | eingeschränkt | −12 % (20° schräg, in u) | −2 % | ebenso |
+
+Aufstellungen: seitlich 2,5 / 4 / 6 m, längs versetzt ± 0,6 m, schräg ± 20°, Kamera 0,5 / 1,6 m hoch; 3 Körperbauten.
+Der Prüffall vergleicht die Tabelle mit der Messung (bei 4 m ± 1,5 Prozentpunkte, größte Abweichung ± 3).
+
+- `bar_path_x` bleibt **eingeschränkt**, nicht verlässlich: in u bei seitlicher Kamera auf Hüfthöhe (2,5–6 m, auch
+  versetzt und schräg), bei Kamerahöhe 0,5 / 1,6 m 1 von 24 außerhalb u; gemessen wird die Hand.
+- `hand_foot_x_max` bleibt **nur Prüfmodus**: bei seitlicher Kamera (2,5–6 m) jetzt in u, aber jede kleine Abweichung der
+  Aufstellung (Versatz, Schräge) treibt den Wert weit aus u, und die Ursache (Hand und Fuß verschieden tief) ist
+  ohne Tiefe nicht korrigierbar.
+- u wurde **nicht** erweitert.
+
+### 8.4 Ursache (b): fünf Winkel knapp außerhalb u
+
+Zwei getrennte Ursachen:
+
+1. **Rand der Wiederholung** (Liegestütz `elbow_flex_min` 2×): liegt das Extrem im ersten oder letzten Bild, mittelt
+   die Glättung dort nur zwei Werte; u rechnete mit dem Rauschfaktor der Mitte (σ/√3 statt σ/√2). Korrigiert:
+   `smoothNoiseFactor` nimmt am Rand 1/√(Fenstergröße). Keine Erweiterung, sondern der richtige Faktor.
+2. **Flache Extreme** (`body_line`, Rudern `trunk_incl_max`, `trunk_swing`): viele Bilder konkurrieren um das
+   Extrem, das Maximum des Rauschens über sie ist systematisch zu groß. Korrektur am **Schätzer**, nicht an u:
+   - konkurrierende Bilder m = alle, deren geglätteter Wert höchstens 1,96·√2·σ_s vom Extrem liegt;
+   - unabhängige Bilder m_eff = m/τ, τ = 1 + 2·Σρ(L) = 2,06 aus der Autokorrelation der SG5-Glättung
+     (ρ = 0,565; 0,071; −0,121; 0,015 — aus den Filterkoeffizienten, keine Entwurfsgröße);
+   - 95-%-Quantil des Maximums von m_eff unabhängigen Normalwerten z₉₅ = Φ⁻¹(0,95^(1/m_eff)) (`maxQuantile95`);
+   - liegt z₉₅ über dem Faktor von u (2,5), ist das Extrem flach: Wert = Mittel der konkurrierenden Bilder statt
+     ihres Maximums. Sonst unverändert das geglättete Extrem.
+
+Ergebnis über 9 Aufnahmen (Zufallsfolgen 7, 11, 13 × 3 Körperbauten × 15 Regeln, 1206 Werte, Toleranz nur Rundung):
+vorher 25 außerhalb u (2,1 %), nachher 10 (0,8 %). Von den 5 Befunden aus R12.R sind `elbow_flex_min` 2× und
+`body_line` behoben. Rudern `trunk_incl_max` (+0,1°) und `trunk_swing` (+0,3°) bleiben in **einer** Aufnahme
+(Zufallsfolge 7, Wiederholung 3, alle 3 Körperbauten) außerhalb: dort unterschätzt die Rauschschätzung aus den
+zweiten Differenzen σ um 27 % (0,13 statt 0,177) und drei hohe Werte liegen beieinander. Das ist der erwartete
+Rand eines 95-%-Bandes (6 von 216 Werten der flachen Merkmale, 2,8 %, verlangt ≤ 5 %), keine systematische
+Abweichung. Eine bessere Rauschschätzung über mehrere Wiederholungen hinweg würde helfen; der Puffer wird je
+Wiederholung geleert, die Eingabe gehört zu R12.19a.
+
+Beobachtet, nicht im Auftrag: Kreuzheben `hip_path_x` einmal 0,002 Rumpflängen über u (Zufallsfolge 13).
+
+## 9 Stufen und was fehlt
 
 | Stufe | Stand |
 |---|---|
@@ -286,6 +404,6 @@ Gelenkmitten und keine Weichteile.
 Offen und bekannt:
 - Die Erkennung liefert nur x, y und Sichtbarkeit (`src/lib/pose.ts`), keine Tiefe und keine Weltkoordinaten. Mit
   Weltkoordinaten der Pose-Erkennung ließen sich Ansichtsfehler und Perspektive direkt schätzen.
-- Hantel: Lage der Hand, nicht der Hantel. Hantelweg aus der Hantelerkennung gehört zu R12.11.
+- Hantel: Lage der Hand, nicht der Hantel (§ 8.1). Hantelweg aus der Hantelerkennung gehört zu R12.11.
 - Mehrphasige Regeln (Umsetzen und Stoßen, Kettlebell Clean & Press, Butterfly) haben nur Zeitmerkmale (§ 4).
 - Bulgarische Kniebeuge nutzt die Regel des Ausfallschritts; eine eigene Regel fehlt im Zählerkatalog.

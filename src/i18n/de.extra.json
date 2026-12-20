@@ -5783,6 +5783,24 @@
           "how": "Nur echte Browserwerte. «Angebot des Browsers prüfen» zeigt, was dieses Gerät liefert. Danach eine Messung nach der Anleitung (10 min Kamerazählung oder fünf Videoanalysen) und erneut prüfen; die jüngste Messung wird übernommen."
         }
       }
+    },
+    "features": {
+      "title": "Bewegungsmerkmale",
+      "intro": "Mittel ± Messunsicherheit über die Wiederholungen dieses Durchgangs. Gekennzeichnete Merkmale sieht man in der normalen Ansicht nicht oder nur mit Einschränkung.",
+      "status": {
+        "verlaesslich": "verlässlich",
+        "eingeschraenkt": "eingeschränkt verlässlich",
+        "nurPruefmodus": "nur Prüfmodus – kein verlässlicher Messwert"
+      },
+      "deviation": "Abweichung an der künstlichen Figur: höchstens {{max}} %, bei 4 m {{at4}} % (seitliche Kamera, {{from}}–{{to}} m; nicht an realen Aufnahmen geprüft)",
+      "causes": "Ursachen: {{list}}",
+      "cause": {
+        "depthPlane": "Füße nicht in der Bildebene der Messung",
+        "depthDiff": "Hand und Fuß unterschiedlich weit von der Kamera",
+        "lateralOffset": "Kamera schräg oder Hand seitlich neben dem Körper",
+        "cameraHeight": "Kamera deutlich über oder unter Hüfthöhe",
+        "handNotBar": "gemessen wird die Hand, nicht die Hantel"
+      }
     }
   },
   "jump": {

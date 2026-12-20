@@ -5783,6 +5783,24 @@
           "how": "Alleen echte browserwaarden. ‘Aanbod van de browser controleren’ toont wat dit toestel levert. Daarna een meting volgens de handleiding (10 min cameratelling of vijf videoanalyses) en opnieuw controleren; de recentste meting wordt overgenomen."
         }
       }
+    },
+    "features": {
+      "title": "Bewegingskenmerken",
+      "intro": "Gemiddelde ± meetonzekerheid over de herhalingen van deze doorloop. Gemarkeerde kenmerken zie je in de normale weergave niet of alleen met voorbehoud.",
+      "status": {
+        "verlaesslich": "betrouwbaar",
+        "eingeschraenkt": "beperkt betrouwbaar",
+        "nurPruefmodus": "alleen testmodus – geen betrouwbare meetwaarde"
+      },
+      "deviation": "Afwijking bij de kunstmatige figuur: hoogstens {{max}} %, op 4 m {{at4}} % (camera van opzij, {{from}}–{{to}} m; niet getoetst aan echte opnamen)",
+      "causes": "Oorzaken: {{list}}",
+      "cause": {
+        "depthPlane": "voeten niet in het beeldvlak van de meting",
+        "depthDiff": "hand en voet op verschillende afstand van de camera",
+        "lateralOffset": "camera schuin of hand naast het lichaam",
+        "cameraHeight": "camera duidelijk boven of onder heuphoogte",
+        "handNotBar": "de hand wordt gemeten, niet de stang"
+      }
     }
   },
   "jump": {

@@ -5783,6 +5783,24 @@
           "how": "Endast riktiga webbläsarvärden. ”Kontrollera webbläsarens utbud” visar vad den här enheten levererar. Därefter en mätning enligt instruktionen (10 min kameraräkning eller fem videoanalyser) och kontrollera igen; den senaste mätningen tas över."
         }
       }
+    },
+    "features": {
+      "title": "Rörelsedrag",
+      "intro": "Medel ± mätosäkerhet över repetitionerna i den här genomkörningen. Markerade drag visas inte i den vanliga vyn eller bara med förbehåll.",
+      "status": {
+        "verlaesslich": "tillförlitlig",
+        "eingeschraenkt": "begränsat tillförlitlig",
+        "nurPruefmodus": "endast testläge – inget tillförlitligt mätvärde"
+      },
+      "deviation": "Avvikelse på den konstgjorda figuren: högst {{max}} %, vid 4 m {{at4}} % (kamera från sidan, {{from}}–{{to}} m; inte prövat på riktiga inspelningar)",
+      "causes": "Orsaker: {{list}}",
+      "cause": {
+        "depthPlane": "fötterna inte i mätningens bildplan",
+        "depthDiff": "hand och fot på olika avstånd från kameran",
+        "lateralOffset": "kameran snett eller handen bredvid kroppen",
+        "cameraHeight": "kameran klart över eller under höfthöjd",
+        "handNotBar": "handen mäts, inte stången"
+      }
     }
   },
   "jump": {

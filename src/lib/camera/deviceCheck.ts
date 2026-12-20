@@ -8,6 +8,7 @@ import type { CameraSettings } from './settings'
 import type { BatterySnapshot, EnergyRecord, EnergySession } from './energy'
 import type { BenchResult } from './adaptive'
 import { PROTOCOL_STEPS, cycleSummary, facingsSeen, repsSummary, type BenchEntry, type DeviceProtocol, type RunLink } from '@/domain/deviceProtocol'
+import type { MotionSetSummaryV1 } from '@/domain/motionRecord'
 
 /**
  * Echtgeräte-Prüfmodus (R12.17): ein Durchgang = eine Übung mit vorgegebener
@@ -104,6 +105,12 @@ export interface DeviceCheckRun {
   raw?: RawCapture | null
   /** R12.16 Teil 2: Akku, CPU-Druck und Bildrate über die Zeit (nur wenn mitgeschrieben; `energy.ts`). */
   energy?: EnergyRecord | null
+  /**
+   * R12.19i: Bewegungsmerkmale des Durchgangs (verdichtet wie in den
+   * Bewegungsdaten), auch die, die die Nutzeransicht nicht zeigt
+   * (`featureStatus` in `domain/biomech/release.ts`).
+   */
+  features?: MotionSetSummaryV1['feat'] | null
 }
 
 export const runDevice = (d: DeviceInfo | null): RunDevice | null =>

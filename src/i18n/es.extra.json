@@ -5783,6 +5783,24 @@
           "how": "Solo valores reales del navegador. «Comprobar qué ofrece el navegador» muestra lo que proporciona este dispositivo. Después una medición según la guía (10 min de conteo con cámara o cinco análisis de vídeo) y comprobar de nuevo; se toma la medición más reciente."
         }
       }
+    },
+    "features": {
+      "title": "Rasgos del movimiento",
+      "intro": "Media ± incertidumbre de medida sobre las repeticiones de esta pasada. Los rasgos marcados no se muestran en la vista normal o solo con reservas.",
+      "status": {
+        "verlaesslich": "fiable",
+        "eingeschraenkt": "fiable con limitaciones",
+        "nurPruefmodus": "solo modo de prueba – no es un valor de medida fiable"
+      },
+      "deviation": "Desviación en la figura sintética: hasta {{max}} %, a 4 m {{at4}} % (cámara lateral, {{from}}–{{to}} m; no comprobado con grabaciones reales)",
+      "causes": "Causas: {{list}}",
+      "cause": {
+        "depthPlane": "los pies no están en el plano de imagen de la medida",
+        "depthDiff": "mano y pie a distinta distancia de la cámara",
+        "lateralOffset": "cámara en ángulo o mano al lado del cuerpo",
+        "cameraHeight": "cámara muy por encima o por debajo de la cadera",
+        "handNotBar": "se mide la mano, no la barra"
+      }
     }
   },
   "jump": {

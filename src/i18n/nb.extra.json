@@ -5783,6 +5783,24 @@
           "how": "Bare ekte nettleserverdier. «Sjekk nettleserens tilbud» viser hva denne enheten leverer. Deretter en måling etter veiledningen (10 min kameratelling eller fem videoanalyser) og sjekk på nytt; den nyeste målingen overtas."
         }
       }
+    },
+    "features": {
+      "title": "Bevegelsestrekk",
+      "intro": "Snitt ± måleusikkerhet over repetisjonene i denne gjennomkjøringen. Merkede trekk vises ikke i vanlig visning eller bare med forbehold.",
+      "status": {
+        "verlaesslich": "pålitelig",
+        "eingeschraenkt": "begrenset pålitelig",
+        "nurPruefmodus": "bare testmodus – ingen pålitelig måleverdi"
+      },
+      "deviation": "Avvik på den kunstige figuren: høyst {{max}} %, ved 4 m {{at4}} % (kamera fra siden, {{from}}–{{to}} m; ikke prøvd på ekte opptak)",
+      "causes": "Årsaker: {{list}}",
+      "cause": {
+        "depthPlane": "føttene ikke i målingens bildeplan",
+        "depthDiff": "hånd og fot i ulik avstand fra kameraet",
+        "lateralOffset": "kameraet på skrå eller hånden ved siden av kroppen",
+        "cameraHeight": "kameraet godt over eller under hoftehøyde",
+        "handNotBar": "hånden måles, ikke stangen"
+      }
     }
   },
   "jump": {
