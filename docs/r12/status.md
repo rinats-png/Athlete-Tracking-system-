@@ -307,3 +307,12 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
   Rückfall bleibt im Speicher). 65 Prüffälle grün (security, r12KameraLecks, deviceCheck*, r12Performance, jumpScreen, loading).
 - R12.19 gestartet (`auftrag-r12-19.md`): a Skelett/räumlich/Perspektive, b Verwechslungen/Kennzahlen, c Tempo/Referenzen.
 - R12.R zusammengeführt: Sprung-Flugzeit ohne Rauschverschiebung (0.2.0), Kalibrierbildschirm über Bild-Rückruf; Biomechanik u nachgeprüft (Strecksprung-Befund veraltet, jetzt Liegestütz/Rudern +0,1–0,3°).
+
+### R12.19 zusammengeführt (20.12.)
+
+- **R12.19d** geführte Pixel-Prüfung (14 Schritte), Startbefehle Weg A (WSL2/Windows).
+- **R12.19i** Biomechanik: Handabstand nur Prüfmodus, Hantelweg eingeschränkt, Maßstab kameranahe Seite, 25 → 10 von 1206 Werten außerhalb u.
+- **R12.19b** fünf Verwechslungspaare getrennt, Kennzahlenmodul; exakte Sätze 78,4 % (Ziel 95 % noch nicht erreicht).
+- **R12.19c** Tempo/Umfang getrennt, Vorzeichen an 18 Stellen, eigene Referenzwiederholungen.
+- **R12.19h** Prüfung unter Auslieferungsbedingungen, 17/17 je Bau, zod ohne eval.
+- Offen: R12.19a (Skelett, räumlich), R12.19e (GPU-Leck, Belastung, Absicherung der Energie-Prüffälle unter Last), danach f/g.

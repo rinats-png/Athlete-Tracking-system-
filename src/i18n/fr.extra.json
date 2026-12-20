@@ -4700,13 +4700,26 @@
       "waiting": "pas encore",
       "privacy": "La détection fonctionne uniquement sur ton appareil. Aucune image ni vidéo ne quitte le téléphone ni n’est enregistrée — seuls les chiffres sont enregistrés.",
       "ofTarget": "sur {{target}} rép.",
-      "tempo": "Vitesse par répétition · relative",
+      "tempo": "Vitesse angulaire par répétition · relative",
       "estimate": "Estimation",
       "loss": "Perte de vitesse dans la série jusqu’ici −{{percent}} % (erreur de mesure ±{{band}} points de pourcentage). Une comparaison avec d’autres jours ne viendra qu’une fois ton erreur de mesure connue.",
       "gain": "Vitesse dans la série jusqu’ici +{{percent}} % par rapport au début de la série (erreur de mesure ±{{band}} points de pourcentage) – aucune perte de vitesse n’est visible.",
       "lossNone": "La vitesse apparaît à partir de la deuxième répétition.",
       "lossNoise": "Jusqu’ici, la différence reste dans l’erreur de mesure (±{{band}} points de pourcentage) – aucune perte de vitesse n’est visible.",
       "lossUnknown": "Perte de vitesse impossible à déterminer : trop peu d’images reconnues avec certitude.",
+      "pace": {
+        "none": "Comparaison du tempo à partir de la troisième répétition (début de série = les deux premières).",
+        "unknown": "Tempo non comparable : trop peu d’images détectées avec certitude ou pas de durée fiable.",
+        "romReduced": "Amplitude de mouvement réduite.",
+        "romIncreased": "Amplitude de mouvement augmentée – tempo non comparable.",
+        "concentricLonger": "Phase de levée plus longue qu’en début de série.",
+        "faster": "Mouvement plus rapide qu’en début de série.",
+        "slower": "Mouvement plus lent qu’en début de série.",
+        "within": "Aucun changement net dans la limite de l’incertitude de mesure.",
+        "detailRom": "Amplitude {{delta}} {{unit}} par rapport au début de série (incertitude de mesure ±{{u}} {{unit}}) – le tempo n’est donc pas comparé.",
+        "detailCon": "Phase de levée {{value}} s, début de série {{ref}} s : {{delta}} % (incertitude de mesure ±{{u}} %).",
+        "detailTotal": "Répétition {{value}} s, début de série {{ref}} s : {{delta}} % (incertitude de mesure ±{{u}} %)."
+      },
       "startTitle": "La caméra compte",
       "startIntro": "Choisis un exercice. Téléphone au sol, fais ta série — la caméra compte les répétitions.",
       "pattern": {
@@ -4780,6 +4793,10 @@
         "tilted": "Le téléphone est penché",
         "low": "Le téléphone est très bas",
         "high": "Le téléphone est très haut"
+      },
+      "ref": {
+        "within": "Amplitude dans ta référence (± {{u}}).",
+        "change": "Amplitude par rapport à ta référence : {{delta}} (± {{u}})."
       }
     },
     "clock": {
@@ -5085,7 +5102,14 @@
       "notTimed": "sans durée",
       "romError": "Amplitude : référence rép. {{reps}}, erreur de mesure par répétition au moins ± {{u}} {{unit}}.",
       "romUnknown": "Amplitude : erreur de mesure impossible à déterminer – pas de comparaison avec le début de la série.",
-      "tempoNote": "Tempo en pourcentage du début de la série (la plus rapide des deux premières répétitions).",
+      "tempoNote": "Vitesse angulaire en pourcentage du début de série (la plus rapide des deux premières répétitions) ; elle dépend aussi de l’amplitude.",
+      "pace": {
+        "con": "Levée s",
+        "ecc": "Descente s",
+        "mean": "Moy. {{unit}}/s",
+        "peak": "Max. {{unit}}/s",
+        "note": "Vitesse angulaire de la grandeur comptée, relative uniquement – pas la vitesse de la barre. L’incertitude de mesure est une borne inférieure."
+      },
       "hints": "Indications",
       "noHints": "Aucune indication pour cette série.",
       "notCounted": "Non comptées : {{count}}",
@@ -5105,7 +5129,23 @@
         "first": "première série",
         "notEnough": "trop peu de répétitions"
       },
-      "done": "Valider · {{count}}"
+      "done": "Valider · {{count}}",
+      "ref": {
+        "title": "Par rapport à ta référence",
+        "rom": {
+          "within": "Amplitude dans ta référence : {{value}} contre {{ref}} (± {{u}}).",
+          "change": "Amplitude par rapport à ta référence : {{delta}} ({{value}} contre {{ref}}, ± {{u}})."
+        },
+        "tempo": {
+          "within": "{{metric}} dans ta référence : {{value}} s contre {{ref}} s (± {{u}} %).",
+          "change": "{{metric}} par rapport à ta référence : {{delta}} % ({{value}} s contre {{ref}} s, ± {{u}} %)."
+        },
+        "metric": {
+          "concentricS": "Phase de levée",
+          "totalS": "Durée par répétition"
+        },
+        "basis": "Référence issue de ta calibration : ta propre exécution comme base de comparaison, pas une consigne. Seuls les changements au-delà de l’erreur de mesure."
+      }
     }
   },
   "stage": {
@@ -5276,6 +5316,7 @@
       "loss": "Perte de vitesse dans la série : −{{percent}} % (plus rapide contre dernière répétition).",
       "lossBand": "Erreur de mesure ±{{band}} points de pourcentage.",
       "lossNoise": "La différence reste dans l'erreur de mesure (±{{band}} points de pourcentage) – aucune perte de vitesse visible.",
+      "lossFastest": "La dernière répétition était la plus rapide – aucune perte de vitesse.",
       "lossNone": "La perte de vitesse apparaît à partir de deux répétitions.",
       "noCompare": "Une comparaison avec d'autres jours ne viendra qu'une fois la méthode vérifiée avec un appareil de mesure.",
       "notDeterminable": "non déterminable",
@@ -5407,6 +5448,7 @@
       "reps": "Répétitions : {{n}}",
       "loss": "Perte de vitesse −{{percent}} % (±{{band}})",
       "lossNoise": "Perte de vitesse dans l'erreur de mesure (±{{band}})",
+      "lossFastest": "Dernière répétition la plus rapide – aucune perte de vitesse",
       "velocity": "m/s, non vérifié : {{values}}"
     },
     "jump": {
@@ -5665,6 +5707,142 @@
       "fps": "Détections/s par {{s}} s",
       "proc": "Détection (ms) par {{s}} s",
       "unavailable": "non disponible"
+    },
+    "guided": {
+      "title": "Procédure de test guidée",
+      "intro": "Quatorze étapes pour la recette sur le {{device}}. Pour chaque étape : lire les instructions, les exécuter, noter le résultat. L'app saisit elle-même les mesures, dans la mesure où le navigateur les fournit.",
+      "progress": "{{touched}} sur {{total}} traitées · {{passed}} réussies · {{defect}} défaut",
+      "open": "ouvert",
+      "stepOf": "Étape {{no}} sur {{total}}",
+      "forStep": "Pour l'étape {{no}} de la procédure guidée : {{title}}",
+      "loading": "Chargement des exercices …",
+      "openCamera": "Ouvrir la caméra",
+      "startReps": "Préparer le passage ({{n}} répétitions)",
+      "auto": "Saisi automatiquement",
+      "autoNone": "Rien de saisi pour l'instant.",
+      "runs": "Passages",
+      "facings": "Caméras",
+      "reps": "Répétitions",
+      "repsValue": "détectées {{detected}} · réelles {{reference}}",
+      "exact": "Comptées exactement",
+      "exactValue": "{{exact}} sur {{runs}}",
+      "losses": "Pertes de suivi (nombre · durée)",
+      "lastAborted": "Dernier passage interrompu.",
+      "note": "Note",
+      "prev": "Retour",
+      "next": "Suivant",
+      "exportHint": "Le JSON contient toutes les données du mode test, procédure comprise ; le CSV une ligne par étape.",
+      "exportJson": "Procédure en JSON",
+      "exportCsv": "Procédure en CSV",
+      "reset": "Recommencer la procédure",
+      "resetConfirm": "Supprimer tous les résultats de la procédure ? Les passages sont conservés.",
+      "verdict": {
+        "label": "Résultat",
+        "passed": "Réussi",
+        "defect": "Défaut",
+        "not_tested": "Non testé"
+      },
+      "cycles": {
+        "open": "Ouvrir la caméra (cycle {{n}})",
+        "count": "Cycles",
+        "countValue": "{{count}} sur au moins {{min}}",
+        "live": "Caméra active",
+        "liveValue": "{{live}} sur {{count}}",
+        "heap": "Mémoire JS à la fermeture (premier / dernier / maximum)",
+        "mb": "{{v}} Mo",
+        "reached": "Minimum atteint."
+      },
+      "bench": {
+        "hint": "Lancer le test dans l'encadré « Performance caméra » avec « Mesurer » ; les mesures apparaissent ici.",
+        "notInBuild": "non inclus dans la version"
+      },
+      "energy": {
+        "check": "Vérifier ce que propose le navigateur",
+        "battery": "Interface batterie",
+        "pressure": "Pression CPU (chaleur)",
+        "memory": "Mémoire JS",
+        "temperature": "Température",
+        "available": "disponible",
+        "pressureValue": "{{n}} états, le plus élevé : {{max}}",
+        "none": "Aucune mesure reprise pour l'instant. Faire d'abord une mesure libre dans l'encadré « Batterie et chaleur » ou un passage avec « Enregistrer batterie et chaleur », puis vérifier à nouveau.",
+        "noTemp": "Le navigateur ne fournit pas de température. Merci de noter les valeurs adb (dumpsys battery, dumpsys thermalservice) dans la note."
+      },
+      "step": {
+        "camera_basic": {
+          "title": "Fonction de base de la caméra",
+          "how": "Ouvrir la caméra et autoriser l'accès. Vérifier : l'image apparaît et reste fluide, l'aide au placement réagit, « Fermer la caméra » arrête la caméra (l'icône caméra disparaît de la barre d'état)."
+        },
+        "camera_switch": {
+          "title": "Caméra avant et arrière",
+          "how": "Ouvrir la caméra et basculer entre avant et arrière avec le bouton. Terminer un passage avec la caméra avant et un avec la caméra arrière ; l'app note quelle caméra a tourné. Vérifier : image en miroir à l'avant, pas à l'arrière."
+        },
+        "skeleton": {
+          "title": "Affichage du squelette",
+          "how": "Se placer entièrement dans l'image et bouger lentement. Vérifier : le squelette est sur le corps, suit sans retard visible, est correctement en miroir et ne saute pas entre gauche et droite."
+        },
+        "squat": {
+          "title": "Squats",
+          "how": "De profil par rapport à la caméra, tout le corps dans l'image. Faire le nombre prévu, toucher « Série terminée » et saisir le nombre réellement fait. Ne pas utiliser −1/+1 : l'écart est le résultat."
+        },
+        "push_up": {
+          "title": "Pompes",
+          "how": "De profil, téléphone au niveau du sol. Faire le nombre prévu, toucher « Série terminée » et saisir le nombre réellement fait. Ne pas utiliser −1/+1."
+        },
+        "biceps_curl": {
+          "title": "Curls biceps",
+          "how": "De profil, bras bien visible. Faire le nombre prévu, toucher « Série terminée » et saisir le nombre réellement fait. Ne pas utiliser −1/+1."
+        },
+        "lunge": {
+          "title": "Fentes",
+          "how": "De profil par rapport à la caméra. Faire le nombre prévu, toucher « Série terminée » et saisir le nombre réellement fait. Noter comment on a compté (par jambe ou par paire)."
+        },
+        "shoulder_press": {
+          "title": "Développé épaules",
+          "how": "Face à la caméra, bras entièrement dans l'image. Faire le nombre prévu, toucher « Série terminée » et saisir le nombre réellement fait. Ne pas utiliser −1/+1."
+        },
+        "bad_angle": {
+          "title": "Mauvaises perspectives",
+          "how": "Placer volontairement mal la caméra : trop près (tête ou pieds coupés), très en plongée, très en contre-plongée, paysage au lieu de portrait. Un passage par perspective, perspective dans la note. Vérifier : l'aide au placement le signale, rien n'est mal compté."
+        },
+        "occlusion": {
+          "title": "Occultations",
+          "how": "Pendant le comptage, masquer des parties du corps : chaise devant les jambes, bras derrière le corps, une deuxième personne traverse l'image. Vérifier : pas de répétitions sans mouvement, un message apparaît."
+        },
+        "tracking_loss": {
+          "title": "Perte de suivi",
+          "how": "Pendant le comptage, sortir de l'image quelques secondes puis revenir. Vérifier : la perte est signalée et le comptage reprend correctement. L'app saisit le nombre et la durée des pertes."
+        },
+        "open_close": {
+          "title": "Ouvertures et fermetures répétées",
+          "how": "Ouvrir la caméra, attendre que l'image soit stable, fermer avec « Fermer la caméra » — au moins 20 fois. L'app compte les cycles et note si la caméra a fonctionné à chaque fois. Vérifier : pas de blocage, pas d'image noire, le téléphone ne ralentit pas."
+        },
+        "model_compare": {
+          "title": "Comparaison des modèles lite / full / heavy",
+          "how": "Dans l'encadré « Performance caméra », toucher « Mesurer » et rester immobile dans l'image environ 20 s. lite et full sont mesurés avec GPU et CPU. Le modèle heavy n'est pas inclus dans la version et apparaît comme non disponible."
+        },
+        "energy": {
+          "title": "Consommation et chaleur",
+          "how": "Uniquement des valeurs réelles du navigateur. « Vérifier ce que propose le navigateur » montre ce que fournit cet appareil. Ensuite une mesure selon le guide (10 min de comptage caméra ou cinq analyses vidéo), puis vérifier à nouveau ; la mesure la plus récente est reprise."
+        }
+      }
+    },
+    "features": {
+      "title": "Caractéristiques du mouvement",
+      "intro": "Moyenne ± incertitude de mesure sur les répétitions de ce passage. Les caractéristiques marquées ne sont pas affichées dans la vue normale ou seulement avec réserve.",
+      "status": {
+        "verlaesslich": "fiable",
+        "eingeschraenkt": "fiable avec réserves",
+        "nurPruefmodus": "mode test uniquement – pas une valeur de mesure fiable"
+      },
+      "deviation": "Écart sur la figure synthétique : au plus {{max}} %, à 4 m {{at4}} % (caméra de côté, {{from}}–{{to}} m ; non vérifié sur des enregistrements réels)",
+      "causes": "Causes : {{list}}",
+      "cause": {
+        "depthPlane": "pieds hors du plan image de la mesure",
+        "depthDiff": "main et pied à des distances différentes de la caméra",
+        "lateralOffset": "caméra en biais ou main à côté du corps",
+        "cameraHeight": "caméra nettement au-dessus ou au-dessous de la hanche",
+        "handNotBar": "on mesure la main, pas la barre"
+      }
     }
   },
   "jump": {
@@ -5887,7 +6065,8 @@
       "fewFrames": "trop peu d’images",
       "sequence": "enchaînement incomplet",
       "landing": "réception après le saut",
-      "oblique": "caméra en biais – la placer exactement de côté ou de face"
+      "oblique": "caméra en biais – la placer exactement de côté ou de face",
+      "workingHandMissing": "main de travail non détectée"
     },
     "req": {
       "trunkUpright": "buste droit",
@@ -5919,7 +6098,20 @@
       "hipFollowsKnee": "les hanches descendent avec les genoux",
       "otherHandLow": "l’autre main reste en bas",
       "handsBelowHead": "mains sous la tête",
-      "upperArmInPlane": "bras non dirigé vers la caméra"
+      "upperArmInPlane": "bras non dirigé vers la caméra",
+      "armsSteady": "bras stables",
+      "stepStance": "pieds l’un derrière l’autre",
+      "shouldersStill": "épaules à hauteur constante",
+      "handsFixed": "mains restent sur la barre",
+      "shouldersSink": "épaules descendent",
+      "hipStill": "hanches immobiles",
+      "handsNotOverhead": "mains pas au-dessus de la tête"
+    },
+    "hint": {
+      "notSeated": "position assise non détectée",
+      "hipMoves": "les hanches bougent aussi",
+      "workingHandMissing": "main de travail non détectée – tournez le côté de travail vers la caméra",
+      "uncertainPoints": "certains points du corps incertains – répétition non évaluée"
     }
   },
   "motionTrend": {
@@ -5983,6 +6175,43 @@
     "save": "Enregistrer",
     "discard": "Abandonner",
     "link": "Calibrer la caméra (facultatif)",
-    "linkDone": "Calibré : {{views}}"
+    "linkDone": "Calibré : {{views}}",
+    "ref": {
+      "title": "Répétitions de référence (facultatif)",
+      "intro": "Après être resté immobile, fais {{min}} à {{max}} répétitions d’un exercice. KYDON retient ton amplitude et ton déroulé comme base de comparaison pour tes séries – pas comme exécution idéale correcte.",
+      "pick": "Choisir l’exercice",
+      "none": "Sans répétitions de référence",
+      "chosen": "Exercice : {{name}} · vue {{view}}",
+      "repsTitle": "Maintenant {{min}} à {{max}} répétitions : {{name}}",
+      "repsHint": "Bouge comme dans ta série habituelle. Les essais inutilisables sont écartés avec un motif.",
+      "count": "Utilisables : {{ok}} (requis {{min}} à {{max}})",
+      "finish": "Évaluer",
+      "retry": "Recommencer",
+      "attemptOk": "Essai {{n}} : utilisé",
+      "attemptBad": "Essai {{n}} : écarté – {{reason}}",
+      "reason": {
+        "notCounted": "non compté ({{why}})",
+        "untimed": "interruption de la détection, durée non mesurable",
+        "lowQuality": "points du corps peu visibles",
+        "wrongView": "mauvaise vue",
+        "romOutlier": "amplitude très différente des autres",
+        "tempoOutlier": "durée très différente des autres",
+        "extra": "plus de {{max}} répétitions, inutile"
+      },
+      "doneTitle": "Référence enregistrée : {{name}}",
+      "failed": "Trop peu de répétitions utilisables ({{ok}}, au moins {{min}} requises). Recommence l’enregistrement ou enregistre seulement la position de départ.",
+      "rom": "Ton amplitude : {{value}} ± {{u}}",
+      "path": "Déroulé : position de départ {{top}}, point de retournement {{bottom}}",
+      "share": "Première phase : {{share}} % de la durée (± {{u}})",
+      "duration": "Durée par répétition : {{value}} s ± {{u}} s",
+      "used": "{{n}} répétitions utilisées, {{rejected}} écartées",
+      "basis": "Base de comparaison pour tes prochaines séries de cet exercice dans cette vue – pas une exécution idéale correcte.",
+      "savedItem": "Référence {{name}} ({{view}}) : {{value}} ± {{u}}",
+      "reset": "Réinitialiser",
+      "unit": {
+        "deg": "{{v}}°",
+        "percent": "{{v}} %"
+      }
+    }
   }
 }

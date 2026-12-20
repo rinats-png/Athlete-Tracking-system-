@@ -1,0 +1,46 @@
+{
+  "schema": "kydon.datensatz-inventar.v1",
+  "kennung": "K-footnet",
+  "erstellt": "2026-12-20T11:41:38.358Z",
+  "dateien": 59,
+  "bytes": 2171509812,
+  "formate": {
+    ".pb": 7,
+    ".data-00000-of-00001": 7,
+    ".index": 7,
+    ".jpg": 18,
+    "(ohne)": 6,
+    ".npy": 7,
+    ".mat": 1,
+    ".ipynb": 3,
+    ".md": 2,
+    ".zip": 1
+  },
+  "videos": {
+    "anzahl": 0,
+    "fehler": 0,
+    "aufloesung": {},
+    "aufloesungGespeichert": {},
+    "bildrate": {},
+    "vfrVerdacht": 0,
+    "codec": {},
+    "dauerSumme": 0,
+    "dauerMin": null,
+    "dauerMax": null,
+    "bilderSumme": 0
+  },
+  "spezial": {
+    "npy": 7,
+    "npyObjektPickle": 7,
+    "tensorflowModelle": 7,
+    "notebooks": 3,
+    "matlab": 1,
+    "nutzbarkeit": "Alle Datendateien sind NumPy-Objektarrays (Pickle) – nach R13-Regel nicht geladen (keine unsichere Deserialisierung). Nur y_and_yhat.mat (MATLAB v5) wäre sicher lesbar."
+  },
+  "duplikate": {
+    "verfahren": "exakt: SHA-256 der Datei; visuell: Stufe 1 – 10 Bilder je Video auf 16×16 Graustufen, Dauer ±0,2 s, mittlere Differenz < 2,5; Stufe 2 – alle Bilder 64×64, Bildzahl ±2, Median < 0,6 und P90 < 1,0 Grauwerte",
+    "kandidatenStufe1": 0,
+    "exakteGruppen": 0,
+    "visuelleGruppen": 0
+  }
+}

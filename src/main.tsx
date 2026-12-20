@@ -2,6 +2,8 @@
 // keine Importe und läuft damit fertig, bevor `./i18n` seinen Sprachschlüssel
 // liest. Die Position ist Teil der Korrektheit — siehe die Datei selbst.
 import './lib/store/migrateStorage'
+// Danach, vor dem ersten Schema: zod ohne Codeerzeugung (CSP ohne 'unsafe-eval').
+import './lib/zodOhneEval'
 import { initWhatsNew } from './features/whatsNew/whatsNewState'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'

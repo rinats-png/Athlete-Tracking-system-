@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatNumber } from '@/lib/format'
 import { jumpEntryWithheld } from '@/domain/jump'
+import { barLossLine, type BarLossLine } from '@/domain/barPath'
 import type { StoredMotionEntry } from '@/lib/store/localStore'
 
 /**
@@ -64,11 +65,14 @@ export function MotionEntryList({ entries, kind, onDelete, exerciseName }: {
     }
     const b = e.barPath
     const loss = b.velocityLoss
+    // Tempoverlust der Hantel (R12.19c): «letzte am schnellsten» statt «im Messfehler (±0)».
+    const lossText = (l: BarLossLine): string | null =>
+      l.key === 'fastest' ? t('motionLog.bar.lossFastest') : l.key === 'noise' ? t('motionLog.bar.lossNoise', { band: n(l.band, 0) }) : l.key === 'loss' ? t('motionLog.bar.loss', { percent: n(l.percent, 0), band: n(l.band, 0) }) : null
     const name = b.exerciseId && exerciseName ? exerciseName(b.exerciseId) : null
     return [
       name,
       t('motionLog.bar.reps', { n: b.reps }),
-      loss ? (loss.withinNoise ? t('motionLog.bar.lossNoise', { band: n(loss.bandPct, 0) }) : t('motionLog.bar.loss', { percent: n(loss.percent, 0), band: n(loss.bandPct, 0) })) : null,
+      lossText(barLossLine(loss)),
       b.meanVelocity.length > 0 ? t('motionLog.bar.velocity', { values: b.meanVelocity.map((v) => n(v, 2)).join(' · ') }) : null,
       t('motionLog.fps', { fps: n(b.fps, 0) }),
     ].filter((x): x is string => !!x)

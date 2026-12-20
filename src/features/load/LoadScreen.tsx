@@ -14,7 +14,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { localDay } from '@/domain/diary'
 import { LOAD_SPIKE_PCT, loadSpike, loadSummary, type LoadSummary } from '@/domain/load'
 import type { DerivedMetric } from '@/domain/metricContract'
-import { formatDate, formatNumber } from '@/lib/format'
+import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { DurabilityPanel } from './DurabilityPanel'
 
@@ -140,7 +140,7 @@ function LoadPanels({ summary }: { summary: LoadSummary }) {
         <div className="grid grid-cols-1 divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           <StatTile
             label={t('load.detail.change')}
-            value={summary.weeklyChangePct.value == null ? '—' : `${summary.weeklyChangePct.value > 0 ? '+' : ''}${formatNumber(summary.weeklyChangePct.value, locale, 0)}`}
+            value={summary.weeklyChangePct.value == null ? '—' : `${formatSigned(summary.weeklyChangePct.value, locale, 0)}`}
             unit="%"
             meta={<MetricMeta metric={summary.weeklyChangePct} />}
           />

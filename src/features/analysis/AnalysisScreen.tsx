@@ -22,7 +22,7 @@ import { buildInsights } from '@/domain/insights'
 import { radarProfile } from '@/lib/scoring'
 import { axisLabel } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
-import { formatDate, formatNumber } from '@/lib/format'
+import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { cn } from '@/lib/utils'
 import { DETECTION_FACTOR, typicalErrorPercent } from '@/domain/change'
@@ -356,6 +356,7 @@ export function AnalysisDeepDive() {
  */
 function ChangeBadge({ value, proven }: { value: number | null; proven: boolean }) {
   const { t } = useTranslation()
+  const locale = useLocale()
   if (value == null) return <span className="text-[12px] text-ink-muted">—</span>
 
   const Icon = value > 0.05 ? ArrowUp : value < -0.05 ? ArrowDown : Minus
@@ -368,8 +369,7 @@ function ChangeBadge({ value, proven }: { value: number | null; proven: boolean 
       title={t('analysis.changeHint')}
     >
       <Icon size={13} strokeWidth={2.4} aria-hidden />
-      {value > 0 ? '+' : ''}
-      {value.toFixed(1)} %
+      {formatSigned(value, locale, 1)} %
     </span>
   )
 }

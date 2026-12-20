@@ -9,7 +9,7 @@ import { useExtraReady } from '@/features/shared/useExtraReady'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { localDay } from '@/domain/diary'
 import { readinessContext, type ReadinessComponent } from '@/domain/readinessContext'
-import { formatNumber } from '@/lib/format'
+import { formatNumber, formatSigned } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 /**
@@ -117,7 +117,7 @@ function ComponentRow({ c, locale }: { c: ReadinessComponent; locale: ReturnType
         >
           {t(`readinessCtx.status.${c.status}`)}
           {/* σ nur, wenn eine echte Streuung dahintersteht (siehe `scaleFloored`). */}
-          {c.z != null && !c.scaleFloored && ` · ${c.z > 0 ? '+' : ''}${formatNumber(c.z, locale, 1)} σ`}
+          {c.z != null && !c.scaleFloored && ` · ${formatSigned(c.z, locale, 1)} σ`}
         </span>
       </span>
     </li>

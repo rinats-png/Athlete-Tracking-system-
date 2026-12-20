@@ -62,6 +62,9 @@ const pruefAdresse = ohneServer ? 'http://127.0.0.1:9' : `http://127.0.0.1:${PRU
  */
 export default defineConfig({
   testDir: './tests',
+  // Prüfung unter Auslieferungsbedingungen (R12.19h): braucht den Server mit _headers,
+  // eigene Konfiguration playwright.auslieferung.config.ts.
+  testIgnore: /auslieferung.*\.spec\.ts$/,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,

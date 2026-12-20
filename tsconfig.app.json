@@ -20,5 +20,5 @@
     "baseUrl": ".",
     "paths": { "@/*": ["./src/*"] }
   },
-  "include": ["src", "tests", "playwright.config.ts", "tools/motion-validation/inference/seite"]
+  "include": ["src", "tests", "playwright.config.ts", "playwright.auslieferung.config.ts", "tools/motion-validation/inference/seite"]
 }

@@ -1,0 +1,14 @@
+# R13-X1: venv /home/user/kydon-daten/_venv-altpose (Python 3.12.3, uv), nur CPU. Nicht im App-Bau.
+# Installiert am 20.12.2026; openvino nur für die Geschwindigkeitsprüfung (Telemetrie per opt_in_out --opt_out abgeschaltet).
+flatbuffers==26.12.11
+numpy==2.5.5
+onnxruntime==1.32.0
+opencv-contrib-python==5.1.0.95
+opencv-python==5.1.0.95
+opencv-python-headless==5.1.0.95
+openvino==2026.5.1
+openvino-telemetry==2026.5.1
+packaging==26.4
+protobuf==7.37.1
+rtmlib==0.0.16
+tqdm==4.70.2

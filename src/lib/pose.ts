@@ -263,8 +263,32 @@ async function createTracked(Task: TaskClass, fileset: unknown, options: unknown
   }
 }
 
+/**
+ * Prüfstand im Browser (R12.19c, `tests/referenceRepsUi.spec.ts`): Steht vor
+ * dem Laden `globalThis.__KYDON_POSE_REPLAY__` (Funktion Zeit in ms →
+ * Bildpunkte oder null), ersetzt sie NUR das Modell. Alles danach — Umrechnung
+ * hier, Zähler, Kalibrierung, Rückmeldung, Ablage — ist der Weg der App. So
+ * lässt sich der ganze Ablauf mit einer bekannten künstlichen Bewegung prüfen,
+ * ohne Person vor der Kamera. Ohne die Variable (immer in der App) ändert sich
+ * nichts; die Variable setzt nur ein Prüffall vor dem Start der Seite.
+ */
+type PoseReplay = (timeMs: number) => RawPoint[] | null
+const replaySource = (): PoseReplay | null => {
+  const f = (globalThis as { __KYDON_POSE_REPLAY__?: unknown }).__KYDON_POSE_REPLAY__
+  return typeof f === 'function' ? (f as PoseReplay) : null
+}
+
 async function createLandmarker(model: PoseModel, want: PoseDelegate | 'auto', mode: 'VIDEO' | 'IMAGE' = 'VIDEO'): Promise<{ landmarker: Landmarker; info: PoseInfo }> {
   const started = performance.now()
+  const replay = replaySource()
+  if (replay) {
+    const run = (timeMs: number): RawResult => {
+      const lm = replay(timeMs)
+      return lm ? { landmarks: [lm], worldLandmarks: [] } : { landmarks: [] }
+    }
+    const landmarker: Landmarker = { detectForVideo: (_s, timeMs) => run(timeMs), detect: () => run(performance.now()), close: () => {} }
+    return { landmarker, info: { model, delegate: 'CPU', loadMs: Math.round(performance.now() - started), gpuError: null } }
+  }
   // Zuerst das Modell: scheitert es, ist noch nichts angelegt (Leck Nr. 8).
   const modelAssetBuffer = await fetchModel(model)
   return oneAtATime(async () => {

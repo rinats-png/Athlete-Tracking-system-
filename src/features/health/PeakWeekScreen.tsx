@@ -8,7 +8,7 @@ import { TapScale } from '@/components/ui/TapScale'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { AREA_IMAGES } from '@/data/visuals'
 import { useLocale } from '@/features/shared/useLocale'
-import { formatDate, formatNumber } from '@/lib/format'
+import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { newId } from '@/lib/store/localStore'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { hasConsent, peakSummary, photosOfDay } from '@/domain/health'
@@ -163,7 +163,7 @@ export function PeakWeekScreen() {
             </div>
             <div className="px-4 py-3">
               <p className="label-tag">{t('peak.delta')}</p>
-              <p className="readout mt-1 text-[22px] tabular-nums">{s.weightDelta != null ? `${s.weightDelta > 0 ? '+' : ''}${formatNumber(s.weightDelta, locale, 1)} kg` : '—'}</p>
+              <p className="readout mt-1 text-[22px] tabular-nums">{s.weightDelta != null ? `${formatSigned(s.weightDelta, locale, 1)} kg` : '—'}</p>
               <p className="mt-1 text-[12px] text-ink-muted">{t('peak.deltaHint')}</p>
             </div>
             <div className="px-4 py-3">

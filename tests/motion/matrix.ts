@@ -59,6 +59,10 @@ export const BEKANNTE_GRENZEN: BekannteGrenze[] = [
   // (so führt der Generator es aus, 88° Abduktion) soll die Regel nicht zählen — keine Grenze, sondern Befund.
   { bewegungen: ['clean_and_jerk'], regeln: ['shoulder_press'], quelle: 'bewegungsmodelle.md §4 (Schulterdrücken)', grund: 'Schulterdrücken, Push Press und Split Jerk sind ohne Beinarbeit nicht unterscheidbar; das Stoßen hat den Armweg des Schulterdrückens.' },
   { bewegungen: ['rumaenisches_kreuzheben'], regeln: ['deadlift'], quelle: 'bewegungsmodelle.md §4 (Kreuzheben)', grund: 'Rumänisches Kreuzheben bis unter das Knie zählt als Kreuzheben.' },
+  // R12.19b: verbleibende Verwechslungen, die in 2D bzw. wegen eines Bestandsprüffalls nicht zu trennen sind.
+  { bewegungen: ['latzug'], regeln: ['shoulder_press'], quelle: 'bewegungsmodelle.md §6.2', grund: 'Gleicher Armweg im Bild, Schultern auf Höhe; Schulterdrücken wird auch sitzend ausgeführt.' },
+  { bewegungen: ['schulterdruecken', 'thruster'], regeln: ['lat_pulldown'], quelle: 'bewegungsmodelle.md §6.2', grund: 'Sitz und ruhige Hüfte sind nur Hinweis, solange der Bestandsprüffall Latzug den Körper hebt.' },
+  { bewegungen: ['kb_clean_press'], regeln: ['hip_hinge'], quelle: 'bewegungsmodelle.md §6.2', grund: 'Seitlich ist die Arbeitshand verdeckt; die sichtbare freie Hand bleibt am Körper wie beim Rumänischen Kreuzheben.' },
 ]
 
 /** Die bekannte Grenze für eine Zelle (Bewegung × Regel), sonst null. */
@@ -94,9 +98,9 @@ export function bewegungen(): Bewegung[] {
 }
 
 /** Standardbedingungen der Teile A: Ansicht und Körperbau wechseln je Lauf. */
-const STANDARD_ANSICHTEN: Perspektive[] = ['seitlich', 'frontal', 'schraeg']
+export const STANDARD_ANSICHTEN: Perspektive[] = ['seitlich', 'frontal', 'schraeg']
 
-function standardSzenario(b: Bewegung, lauf: number): Szenario {
+export function standardSzenario(b: Bewegung, lauf: number): Szenario {
   const basis: Szenario = { perspektive: STANDARD_ANSICHTEN[lauf % STANDARD_ANSICHTEN.length], koerper: KOERPERBAUTEN[lauf % KOERPERBAUTEN.length].id, seed: 100 + lauf }
   return b.art === 'uebung' ? { ...basis, uebung: b.id } : { ...basis, stoerung: b.id as StoerungId }
 }
@@ -304,7 +308,7 @@ export function zaehlerStand(): string {
 }
 
 /** Dateien, die den Prüfstand an den Zähler anschließen und auswerten (nicht Teil der Bewegungserzeugung). */
-const ANSCHLUSS = ['zaehler.ts', 'matrix.ts']
+const ANSCHLUSS = ['zaehler.ts', 'matrix.ts', 'kennzahlen.ts', 'pruefdaten.ts']
 
 /** Stand der Bewegungserzeugung: alle Dateien in tests/motion außer Prüffällen und Anschluss. */
 export function generatorStand(): string {
