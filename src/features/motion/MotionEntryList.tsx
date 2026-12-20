@@ -45,6 +45,17 @@ export function MotionEntryList({ entries, kind, onDelete, exerciseName }: {
         t('motionLog.fps', { fps: n(g.frameRate, 0) }),
       ].filter((x): x is string => !!x)
     }
+    if (e.kind === 'jump') {
+      // Sprungauswertung (ab Schema 49): Test, Zahl der Sprünge, Höhe des ersten gezeigten Sprungs mit Band.
+      const j = e.jump
+      const height = j.reps.find((r) => r.heightCm)?.heightCm ?? null
+      return [
+        t(`jump.testName.${j.test}`),
+        t('motionLog.jump.jumps', { n: j.reps.length }),
+        height ? t('motionLog.jump.height', { value: n(height.value, 1), lo: n(height.lo, 1), hi: n(height.hi, 1) }) : null,
+        t('motionLog.fps', { fps: n(j.realFps, 0) }),
+      ].filter((x): x is string => !!x)
+    }
     const b = e.barPath
     const loss = b.velocityLoss
     const name = b.exerciseId && exerciseName ? exerciseName(b.exerciseId) : null

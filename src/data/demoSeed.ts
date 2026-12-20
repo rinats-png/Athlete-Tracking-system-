@@ -547,6 +547,7 @@ export function buildDemoData(): StoredData {
         insightState: [],
         motionEntries: [],
         coachMaxAge: { defaultDays: null, perTest: {} },
+        calibrations: [],
         createdAt: new Date().toISOString(),
       },
     ],

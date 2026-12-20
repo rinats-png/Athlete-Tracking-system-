@@ -17,8 +17,8 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 | R12.4 | Skelett- und Gelenkerkennung | 1 | Stufe 3 erledigt (`src/domain/skeleton`, 83 Fälle); Anbindung an pose.ts bei R12.5 | `kamera-architektur.md` |
 | R12.5 + R12.17 | Kameramodus, Echtgeräte-Prüfmodus | 1 | Stufe 3 erledigt (d61bb65): Prüfmodus `/profil/pruefmodus`, Kameramodus, adaptive Leistung, Skelett an pose.ts; Messung am Pixel offen (Zugang A/B/C) | `kamera-architektur.md`, `echtgeraete-pruefmodus.md` |
 | R12.6 + R12.7 | Biomechanik, Kalibrierung | 2 | gestartet (Basis ba17d74) | `biomechanik.md`, `kalibrierung.md` |
-| R12.8 | Technikfeedback | 2 | erledigt: Engine Stufe 3, Überlagerung und Satzzusammenfassung Stufe 2; Verdrahtung mit R12.6/R12.9 offen | `technikfeedback.md` |
-| R12.9 | Bewegungsdaten | 2 | gestartet (Basis ba17d74); Schema v49, nimmt Sprung und Kalibrierung mit | `bewegungsdaten.md` |
+| R12.8 | Technikfeedback | 2 | erledigt: Engine Stufe 3, Überlagerung und Satzzusammenfassung Stufe 2; Verlauf (R12.9) und Zusatzlast verdrahtet, Merkmale (R12.6) offen | `technikfeedback.md` |
+| R12.9 | Bewegungsdaten | 2 | Stufe 3 erledigt: Schema 49, `MotionSetSummaryV1` am Trainingssatz, Verlauf im Trainingslog, frühere Sätze ans Feedback verdrahtet | `bewegungsdaten.md` |
 | R12.10 | Laufanalyse | 1 | Stufe 3 erledigt: Zeitbasis, Perspektive, Winkel, Seiten, Ermüdung, Band aus 24 Läufen; A01 bleibt 4 | `laufanalyse.md` |
 | R12.11 | Hantelanalyse, VBT | 1 | Stufe 3 erledigt: keine interpolierten m/s, Scheibenwahl, Verwechslungsschutz, Prüfstand; A02 bleibt 4 | `hantelanalyse.md` |
 | R12.12 | Sprungdiagnostik | 1 | Stufe 3 erledigt, nur Vorschau (`/plan/sprung`); M25 0→4 | `sprungdiagnostik.md` |
@@ -203,4 +203,29 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 
   Alles Stufe 3; auf einem echten Telefon ist nichts gemessen. Prüfläufe nach dem Merge: 251 Fachlogikfälle und
   69 Oberflächenfälle grün.
+- R12.9 zusammengeführt (Schema 49). Je Kamerasatz eine `MotionSetSummaryV1` am Trainingssatz:
+  - je Wiederholung Zeiten, Phasen, Umfang, Qualität;
+  - je Satz Mittel, Streuung, Tempoverlust mit Band, Hälftenvergleich, nicht gezählte Zyklen;
+  - nicht gemessen ist `null`, nie 0.
+
+  Dazu Kalibrierungen, Art `jump`, `gait.pro` und Hantel-Einzelwerte, alles additiv. Die Migration 48→49 setzt nur
+  `calibrations: []`. Die Grenzen im Gerätespeicher schützen die Abgleichszeile. Eine Verlaufsansicht im
+  Trainingslog vergleicht nur Gleiches und ordnet nur gegen den Messfehler ein.
+
+  Konflikte gelöst:
+  - `CameraCounter`-Importe.
+  - Sprachdateien per Schlüssel-Dreiwegevergleich, 0 echte Konflikte.
+
+  Befund beim Merge: R12.5 lädt «lite» oder «full», R12.9 schrieb fest «lite» an jeden Satz. Behoben:
+  `POSE_MODEL_IDS`/`poseModelId` mit beiden Prüfsummen, am Satz steht das geladene Modell; der Prüffall vergleicht
+  beide Dateien.
+
+  Verdrahtet:
+  - frühere Sätze (Trainingslog und laufende Einheit) als Verlauf in die Satzzusammenfassung, nur gleiches Modell;
+  - Zusatzlast an Zähler und Überlagerung (`setStrain`).
+
+  Prüffälle zum Erkennen des Körpers warten jetzt bis 30 s statt 5 s. Unter Last (Last ~7 auf 4 Kernen) kam die
+  erste Erkennung später; alleine waren sie grün (2/2). Prüfläufe:
+  - 208 + 1 nach dem Merge; der rote Fall war der Modellbefund.
+  - Danach 52 Fachlogik- und 63 + 1 Oberflächenfälle grün; die Ausnahme war der Lastfall, alleine grün.
 

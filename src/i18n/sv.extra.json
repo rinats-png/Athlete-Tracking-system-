@@ -2537,7 +2537,7 @@
       "sub": "Bara i den här sessionen, sparas inte. En skillnad räknas först över båda videornas fel tillsammans.",
       "none": "Inget nyckeltal visades i båda videorna."
     },
-    "saveScope": "Sparas gör stegfrekvens, kontakttid, fotisättning och steglängd med fel – ännu inte vinklar och sidor."
+    "saveScope": "Sparas gör de visade nyckeltalen med fel eller orsak, perspektiv, miljö, sidor och halvor – inga vinkelkurvor, ingen video."
   },
   "runs": {
     "eyebrow": "Analys",
@@ -5406,6 +5406,10 @@
       "loss": "Hastighetsförlust −{{percent}} % (±{{band}})",
       "lossNoise": "Hastighetsförlust inom mätfelet (±{{band}})",
       "velocity": "m/s, ej kontrollerat: {{values}}"
+    },
+    "jump": {
+      "jumps": "Hopp: {{n}}",
+      "height": "Höjd {{value}} cm ({{lo}}–{{hi}})"
     }
   },
   "deviceCheck": {
@@ -5880,6 +5884,24 @@
       "kneesBent": "knän böjda",
       "seated": "sittande",
       "shouldersElevated": "axlar upphöjda"
+    }
+  },
+  "motionTrend": {
+    "title": "Rörelse från kameran",
+    "why": "För varje övning det senaste set som kameran räknade: rörelseomfång, tid per repetition och dess variation, med band. KYDON visar en förändring bara över mätfelet och jämför bara det jämförbara. Inte kontrollerat mot ett mätinstrument; ingen bedömning.",
+    "sets": "Kameraset: {{count}} · senast {{date}}",
+    "rom": "Rörelseomfång",
+    "duration": "Tid per repetition",
+    "cv": "Variation i tiden",
+    "value": "{{value}}{{unit}}",
+    "valueBand": "{{value}} ± {{band}}{{unit}}",
+    "notMeasured": "inte mätt",
+    "unnamed": "Övning utan namn",
+    "change": {
+      "higher": "högre än föregående jämförbara set: +{{pct}} % (påvisbar från {{min}} %)",
+      "lower": "lägre än föregående jämförbara set: −{{pct}} % (påvisbar från {{min}} %)",
+      "within_noise": "som föregående jämförbara set – inom mätfelet (påvisbar från {{min}} %)",
+      "unknown_error": "En förändring kan bedömas först från fyra jämförbara set"
     }
   }
 }

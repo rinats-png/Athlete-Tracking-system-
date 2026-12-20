@@ -564,7 +564,8 @@ Tabellen für Empfehlungen.
 - **Stufe 5**: Vergleich mit einem Linearwegaufnehmer über den Prüfstand
   (§7), mit Gruppen nach Person; danach fachliche Prüfung mit Name und Datum.
 - Grenzen 0,1 s / 0,6 und Schwellen des Minimums an echten Reihen prüfen.
-- **Schema (Wunsch an R12.9, Besitzer von `schema.ts`)**: Der Eintrag
+- **Schema (Wunsch an R12.9, Besitzer von `schema.ts`) — mit Schema 49 umgesetzt** (`repDetail`, `loadKg`,
+  `stage`; `docs/r12/bewegungsdaten.md`). Ursprünglicher Wunsch: Der Eintrag
   `bar_path` speichert heute nur vollständige Listen (`relativePct`,
   `meanVelocity`) — fehlt eine Messung, bleiben beide leer. Gewünscht:
   je Wiederholung nullable Werte mit Grund (`omit`), Phasendauern,

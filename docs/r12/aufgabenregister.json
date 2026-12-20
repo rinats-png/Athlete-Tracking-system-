@@ -349,7 +349,7 @@
         "docs/r12/technikfeedback.md"
       ],
       "quelle": [],
-      "stand": "erledigt (Engine Stufe 3, Oberfläche Stufe 2)",
+      "stand": "erledigt (Engine Stufe 3, Oberfläche Stufe 2); Verlauf und Zusatzlast verdrahtet",
       "basis": "ba17d74",
       "zweig": "worktree-agent-af8ce83196f43ffb8",
       "commits": [
@@ -371,10 +371,25 @@
         "docs/r12/bewegungsdaten.md"
       ],
       "quelle": [],
-      "stand": "gestartet",
+      "stand": "erledigt (Stufe 3; Übergabe im Zähler Stufe 2)",
       "basis": "ba17d74",
-      "zweig": null,
-      "commits": []
+      "zweig": "worktree-agent-ac0c3df915146a63d",
+      "commits": [
+        "2fae78d",
+        "34bc6a6",
+        "9a8a35e"
+      ],
+      "befunde": [
+        "Koordinator: Posenmodell fest «lite», obwohl R12.5 «full» laden kann → poseModelId",
+        "toPastSets ans Feedback verdrahtet (pastMotion), Zusatzlast an setStrain"
+      ],
+      "offen": [
+        "Budget je Training (100 000 Zeichen) bestätigen",
+        "Servergröße pg_column_size auf Testdatenbank messen",
+        "A13 Datenschutztext",
+        "Sprungbildschirm speichert noch nicht",
+        "Kalibrierung dauerhaft: Erzeuger R12.7 anschließen"
+      ]
     },
     {
       "id": "R12.16",

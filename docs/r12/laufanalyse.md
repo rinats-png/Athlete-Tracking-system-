@@ -209,7 +209,9 @@ künstlich gekennzeichnet, nicht speicherbar.
 
 **Datenschutz:** Video und Punkte bleiben auf dem Gerät und im Speicher; gespeichert wird auf Wunsch nur die
 Zusammenfassung aus R11 (Schema 48: Frequenz, Kontaktzeit, Fußaufsatz, Schrittlänge, Hinweise, Fassung).
-Perspektive, Winkel, Seiten und Abschnitte werden **nicht** gespeichert — dafür bräuchte es Schemafelder (R12.9).
+Perspektive, Winkel, Seiten und Abschnitte wurden bei Abschluss von R12.10 **nicht** gespeichert.
+*Nachtrag R12.9:* Seit Schema 49 speichert `gait.pro` Perspektive, Umgebung, je Kennzahl Wert mit Band oder Grund,
+Seitenunterschied der Schrittzeit und erste/zweite Hälfte; keine Winkelkurven, kein Video (`docs/r12/bewegungsdaten.md`).
 
 ---
 
@@ -258,7 +260,7 @@ mit statistischem Anteil im Band (Vorschlag in §10).
   `docs/r12/referenzdatensaetze.md` bewertet (BioCV: 200-B/s-Video, Zugang auf Anfrage; Fukuchi Laufen: Lizenz zu
   bestätigen) — beides Betreiberentscheidung.
 - **Rechenzeit** des Bands auf dem Telefon messen (Node: bis 10,5 s bei 240 B/s seitlich).
-- **Speichern** von Perspektive, Winkeln, Seiten, Abschnitten: Schemafelder durch R12.9.
+- ~~**Speichern** von Perspektive, Winkeln, Seiten, Abschnitten~~: mit R12.9 (Schema 49, `gait.pro`) umgesetzt.
 - **Maßstab** im Bild (bekannte Strecke oder Körpergröße) für Schrittlänge ohne Geschwindigkeit und vertikale
   Bewegung in cm: Konzept (Stufe 0).
 - **Winkel beider Seiten**: Hin- und Rücklauf als zwei Videos, je Seite das kameranahe Bein (Stufe 0).

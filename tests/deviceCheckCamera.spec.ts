@@ -72,7 +72,8 @@ test('Prüfmodus: Durchgang mit Telemetrie, Bestätigung, Abbruch, Export JSON u
 
   // 1. Durchgang: ohne Haken zählen, +1, Satz fertig, echte Zahl 5 eintragen.
   await startRun(page, { target: '5' })
-  await expect(page.getByTestId('camera-check-body')).toContainText('Nicht im Bild')
+  // Bis zur ersten Erkennung steht «Körper sichtbar …»; unter Last kann das länger als 5 s dauern.
+  await expect(page.getByTestId('camera-check-body')).toContainText('Nicht im Bild', { timeout: 30_000 })
   await page.getByTestId('camera-start-anyway').click()
   await expect(page.getByTestId('camera-count')).toHaveText('0')
   await page.getByRole('button', { name: '+1' }).click()

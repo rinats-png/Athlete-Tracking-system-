@@ -255,11 +255,13 @@ der Zusammenfassung trägt es den Hinweis «Regel ungeprüft · Vorschau». Im L
 - **R12.6 (Merkmale):** `RepFeatures`, `Observation` und den Merkmalskatalog mit Familien («rom», «sideDiff») an
   `detectHints` übergeben. Die Engine ist darauf vorbereitet und prüft gegen den Vertrag. Beobachtungen gegen die
   Kalibrierung (R12.7) werden für den Umfang heute nicht genutzt, für Seiten schon.
-- **R12.9 (Bewegungsdaten):** frühere Sätze als `PastSet` laden und als `history` übergeben. Dazu den aktuellen Satz
-  speichern: Dauer, Umfang und Tempo je Wiederholung, keine Bilder. Die Zusammenfassung zeigt den Vergleich, sobald
-  `history` gesetzt ist.
-- **Zusatzlast:** `CameraCounter` kennt das Gewicht des Satzes nicht. Für «Körpergewicht mit Zusatzlast = schwer»
-  müsste SetLogger es an den Zähler geben (`setStrain({ weightKg })`).
+- ~~**R12.9 (Bewegungsdaten):** frühere Sätze als `PastSet` laden und als `history` übergeben.~~ Verdrahtet
+  (Koordinator, nach dem Merge von R12.9): SetLogger gibt `pastMotion` (Trainingslog und laufende Einheit, ohne
+  Aufwärmsätze) an `CameraCounter`; am Satzende wählt `toPastSets` Sätze derselben Regel, Zählfassung und desselben
+  geladenen Posenmodells, `setSummaryFor` übergibt sie als `history`. In der Oberfläche nicht durchgängig geprüft:
+  Die künstliche Kamera zeigt keine Person, also entsteht kein gezählter Satz.
+- ~~**Zusatzlast:**~~ Verdrahtet: SetLogger gibt das Gewicht des Satzes als `weightKg` an `CameraCounter` und
+  `CameraFeedback`; `setStrain({ ruleId, weightKg })` macht Körpergewicht mit Zusatzlast zu «schwer».
 - **Tiefenansage im Satz:** Vorschlag an R12.5: die bestehende Kriterienansage im Zähler über die Engine leiten,
   damit sie bei schweren Übungen im Satz schweigt und in die Zusammenfassung geht.
 - **Satzpause und Kamera:** Vorschlag: die Zusammenfassung in die Satzpause verlegen (SetLogger/RestRing), damit die

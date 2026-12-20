@@ -2537,7 +2537,7 @@
       "sub": "Solo en esta sesión, sin guardar. Una diferencia solo cuenta por encima de los errores de ambos vídeos juntos.",
       "none": "Ningún valor se mostró en ambos vídeos."
     },
-    "saveScope": "Se guardan cadencia, tiempo de contacto, apoyo del pie y longitud de paso con error – aún no ángulos ni lados."
+    "saveScope": "Se guardan las métricas mostradas con error o motivo, la perspectiva, el entorno, los lados y las mitades – sin curvas de ángulos, sin vídeo."
   },
   "runs": {
     "eyebrow": "Análisis",
@@ -5406,6 +5406,10 @@
       "loss": "Pérdida de velocidad −{{percent}} % (±{{band}})",
       "lossNoise": "Pérdida de velocidad dentro del error de medida (±{{band}})",
       "velocity": "m/s, sin verificar: {{values}}"
+    },
+    "jump": {
+      "jumps": "Saltos: {{n}}",
+      "height": "Altura {{value}} cm ({{lo}}–{{hi}})"
     }
   },
   "deviceCheck": {
@@ -5880,6 +5884,24 @@
       "kneesBent": "rodillas flexionadas",
       "seated": "posición sentada",
       "shouldersElevated": "hombros elevados"
+    }
+  },
+  "motionTrend": {
+    "title": "Movimiento desde la cámara",
+    "why": "Por ejercicio, la última serie contada por la cámara: rango de movimiento, duración por repetición y su variación, con banda. KYDON solo muestra un cambio por encima del error de medición y solo compara lo comparable. No verificado con un aparato de medición; sin valoración.",
+    "sets": "Series con cámara: {{count}} · última {{date}}",
+    "rom": "Rango de movimiento",
+    "duration": "Duración por repetición",
+    "cv": "Variación de la duración",
+    "value": "{{value}}{{unit}}",
+    "valueBand": "{{value}} ± {{band}}{{unit}}",
+    "notMeasured": "no medido",
+    "unnamed": "Ejercicio sin nombre",
+    "change": {
+      "higher": "más alto que la serie comparable anterior: +{{pct}} % (detectable desde {{min}} %)",
+      "lower": "más bajo que la serie comparable anterior: −{{pct}} % (detectable desde {{min}} %)",
+      "within_noise": "igual que la serie comparable anterior – dentro del error de medición (detectable desde {{min}} %)",
+      "unknown_error": "Un cambio se puede valorar a partir de cuatro series comparables"
     }
   }
 }

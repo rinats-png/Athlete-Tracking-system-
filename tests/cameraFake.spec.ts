@@ -26,7 +26,8 @@ test('Kamera bricht ab: Hinweis statt Standbild, zurück zum Satz', async ({ pag
   await expect(page.getByTestId('camera-counter')).toBeVisible()
   // Testbild ohne Person: die Aufstellhilfe wartet auf den Körper.
   await expect(page.getByTestId('camera-setup')).toBeVisible({ timeout: 60_000 })
-  await expect(page.getByTestId('camera-check-body')).toContainText('Nicht im Bild')
+  // Bis zur ersten Erkennung steht «Körper sichtbar …»; unter Last kann das länger als 5 s dauern.
+  await expect(page.getByTestId('camera-check-body')).toContainText('Nicht im Bild', { timeout: 30_000 })
   // Ende der Kameraspur, wie es der Browser beim Entzug meldet.
   await page.evaluate(() => {
     const v = document.querySelector('[data-testid="camera-counter"] video') as HTMLVideoElement

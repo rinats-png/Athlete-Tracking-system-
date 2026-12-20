@@ -2537,7 +2537,7 @@
       "sub": "Nur in dieser Sitzung, nicht gespeichert. Ein Unterschied zählt erst über den Fehlern beider Videos zusammen.",
       "none": "Keine Kennzahl wurde in beiden Videos gezeigt."
     },
-    "saveScope": "Gespeichert werden Schrittfrequenz, Kontaktzeit, Fußaufsatz und Schrittlänge mit Fehler – Winkel und Seiten noch nicht."
+    "saveScope": "Gespeichert werden die gezeigten Kennzahlen mit Fehler oder Grund, Perspektive, Umgebung, Seiten und Hälften – keine Winkelkurven, kein Video."
   },
   "runs": {
     "eyebrow": "Analyse",
@@ -5406,6 +5406,10 @@
       "loss": "Tempoverlust −{{percent}} % (±{{band}})",
       "lossNoise": "Tempoverlust im Messfehler (±{{band}})",
       "velocity": "m/s, ungeprüft: {{values}}"
+    },
+    "jump": {
+      "jumps": "Sprünge: {{n}}",
+      "height": "Höhe {{value}} cm ({{lo}}–{{hi}})"
     }
   },
   "deviceCheck": {
@@ -5880,6 +5884,24 @@
       "kneesBent": "Knie gebeugt",
       "seated": "Sitzposition",
       "shouldersElevated": "Schultern erhöht"
+    }
+  },
+  "motionTrend": {
+    "title": "Bewegung aus der Kamera",
+    "why": "Je Übung der jüngste Satz, den die Kamera gezählt hat: Umfang, Dauer je Wiederholung und ihre Schwankung, mit Band. Eine Veränderung zeigt KYDON nur über dem Messfehler, verglichen wird nur Gleiches. Nicht gegen ein Messgerät geprüft, keine Bewertung.",
+    "sets": "Kamerasätze: {{count}} · zuletzt {{date}}",
+    "rom": "Umfang",
+    "duration": "Dauer je Wiederholung",
+    "cv": "Schwankung der Dauer",
+    "value": "{{value}}{{unit}}",
+    "valueBand": "{{value}} ± {{band}}{{unit}}",
+    "notMeasured": "nicht gemessen",
+    "unnamed": "Übung ohne Namen",
+    "change": {
+      "higher": "höher als im vergleichbaren Satz davor: +{{pct}} % (erkennbar ab {{min}} %)",
+      "lower": "niedriger als im vergleichbaren Satz davor: −{{pct}} % (erkennbar ab {{min}} %)",
+      "within_noise": "wie im vergleichbaren Satz davor – im Messfehler (erkennbar ab {{min}} %)",
+      "unknown_error": "Veränderung erst ab vier vergleichbaren Sätzen einzuordnen"
     }
   }
 }

@@ -405,7 +405,10 @@ Gemeinsam mit `planHub` und `barPath`: 22 bestanden, 0 übersprungen. Geprüft w
 
 ---
 
-## 8. Speicherung — Vorschlag für R12.9 (nicht umgesetzt)
+## 8. Speicherung — Vorschlag für R12.9
+
+*Nachtrag R12.9:* Das Schema ist mit Schema 49 umgesetzt (Art `jump` in den Bewegungsdaten, Anzeige in der Liste).
+Der Sprungbildschirm speichert weiterhin **nichts**; das Speichern an den Bildschirm anzuschließen ist offen.
 
 `schema.ts` gehört zu R12.9. Dieses Paket ändert es nicht. Der Bildschirm speichert **nichts**. Einziger Ausgang
 ist der Protokoll-Download auf Wunsch. Vorschlag für eine spätere Migration, im Stil von `gait` und `bar_path`:

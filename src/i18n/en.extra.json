@@ -2537,7 +2537,7 @@
       "sub": "Only in this session, not saved. A difference only counts above the errors of both videos combined.",
       "none": "No metric was shown in both videos."
     },
-    "saveScope": "Saved are cadence, contact time, foot strike and step length with error – not yet angles and sides."
+    "saveScope": "Saved are the metrics shown, with error or reason, view, setting, sides and halves – no angle curves, no video."
   },
   "runs": {
     "eyebrow": "Analysis",
@@ -5406,6 +5406,10 @@
       "loss": "Velocity loss −{{percent}} % (±{{band}})",
       "lossNoise": "Velocity loss within measurement error (±{{band}})",
       "velocity": "m/s, unverified: {{values}}"
+    },
+    "jump": {
+      "jumps": "Jumps: {{n}}",
+      "height": "Height {{value}} cm ({{lo}}–{{hi}})"
     }
   },
   "deviceCheck": {
@@ -5880,6 +5884,24 @@
       "kneesBent": "knees bent",
       "seated": "seated position",
       "shouldersElevated": "shoulders raised"
+    }
+  },
+  "motionTrend": {
+    "title": "Movement from the camera",
+    "why": "Per exercise, the latest set counted by the camera: range of motion, duration per rep and its variation, with band. KYDON only shows a change beyond the measurement error and only compares like with like. Not checked against a measuring device; no rating.",
+    "sets": "Camera sets: {{count}} · last {{date}}",
+    "rom": "Range of motion",
+    "duration": "Duration per rep",
+    "cv": "Variation of duration",
+    "value": "{{value}}{{unit}}",
+    "valueBand": "{{value}} ± {{band}}{{unit}}",
+    "notMeasured": "not measured",
+    "unnamed": "Unnamed exercise",
+    "change": {
+      "higher": "higher than the previous comparable set: +{{pct}} % (detectable from {{min}} %)",
+      "lower": "lower than the previous comparable set: −{{pct}} % (detectable from {{min}} %)",
+      "within_noise": "same as the previous comparable set – within measurement error (detectable from {{min}} %)",
+      "unknown_error": "A change can be assessed from four comparable sets"
     }
   }
 }

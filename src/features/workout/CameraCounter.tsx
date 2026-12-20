@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, Loader2, SwitchCamera, X } from 'lucide-react'
-import { cameraVelocityLoss, criteriaForSession, estimateView, featureTally, finishCounter, missingPoints, startCounter, startReps, stepCounter, viewMatches, type CounterState, type Landmark, type RepState } from '@/domain/repCounter'
+import { cameraVelocityLoss, counterSummary, criteriaForSession, estimateView, featureTally, finishCounter, missingPoints, startCounter, startReps, stepCounter, viewMatches, type CounterState, type Landmark, type RepState } from '@/domain/repCounter'
+import { fromCounterSummary, poseModelId, toPastSets, type MotionSetSummaryV1 } from '@/domain/motionRecord'
+import { newId } from '@/lib/store/localStore'
 import { isDegreeMeasure, type BodyPoint, type CameraExercise } from '@/data/cameraExercises'
 import { planMode } from '@/domain/planMode'
 import { setStrain } from '@/domain/feedback'
-import { loadPoseDetector, type PoseDetector, type WorldPoint } from '@/lib/pose'
+import { loadPoseDetector, type PoseDetector, type PoseModel, type WorldPoint } from '@/lib/pose'
 import { readTrackInfo } from '@/lib/camera/device'
 import type { CameraTelemetry, LiveStats, TelemetryStage } from '@/lib/camera/telemetry'
 import { assessCapture, lumaStats, personBox, QUALITY_LIMITS, type LumaStats, type QualityWarning } from '@/lib/camera/quality'
@@ -32,8 +34,11 @@ import { CameraFeedback, SetFeedbackSummary, setSummaryFor, type FeedbackHandle 
  * Was gezählt und mitgemessen wird, steht im Regelkatalog
  * (`data/cameraExercises.ts`); gezählt wird in `domain/repCounter.ts`.
  * Merkmale je Wiederholung sind Messwerte; ein Urteil nur, wo ein
- * Kriterium mit Quelle sichtbar ist (Vorschau oder geprüft). Gespeichert
- * wird davon nichts — nur die Wiederholungszahl geht ins Satz-Log.
+ * Kriterium mit Quelle sichtbar ist (Vorschau oder geprüft). Mit der
+ * Wiederholungszahl geht beim Übernehmen — direkt oder nach der
+ * Zusammenfassung des Satzes (R12.8) — die verdichtete Zusammenfassung der
+ * Bewegungsdaten ins Satz-Log (`domain/motionRecord.ts`, R12.9): Zeiten, Umfang,
+ * relatives Tempo, Qualität je Wiederholung — keine Bilder, keine Punkte.
  *
  * Ansage: die Wiederholungszahl über die Sprachausgabe (`speak`), abschaltbar
  * wie alle Ansagen im Training.
@@ -97,11 +102,20 @@ const NO_QUALITY: Quality = { known: false, warnings: [] }
 const NO_CHECKS: Checks = { body: false, view: false, light: false, still: false, missing: [], seen: 'unclear' }
 const sameChecks = (a: Checks, b: Checks) => a.body === b.body && a.view === b.view && a.light === b.light && a.still === b.still && a.seen === b.seen && a.missing.join() === b.missing.join()
 
-export default function CameraCounter({ rule, name, target, onSet, onClose, telemetry }: {
+export default function CameraCounter({ rule, name, target, onSet, onClose, telemetry, weightKg = null, pastMotion }: {
   rule: CameraExercise
   name: string
   target: number | null
-  onSet: (reps: number) => void
+  /** Zusatzlast des Satzes: macht eine Körpergewichtsübung zur schweren (Stille im Satz, R12.8 `setStrain`). */
+  weightKg?: number | null
+  /**
+   * Bewegungsdaten früherer Sätze (Trainingslog und laufende Einheit, ohne Aufwärmsätze) für den
+   * Verlauf in der Zusammenfassung. Ausgewählt wird erst am Satzende: gleiche Regel, Zählfassung
+   * und das tatsächlich geladene Posenmodell (R12.9 `toPastSets`).
+   */
+  pastMotion?: readonly MotionSetSummaryV1[]
+  /** Wiederholungszahl und Bewegungsdaten des Satzes (null: nichts gezählt oder nicht berechenbar). */
+  onSet: (reps: number, motion: MotionSetSummaryV1 | null) => void
   onClose: () => void
   /** Nur im Prüfmodus: misst die Schleife mit (kein Speichern, keine Übertragung). */
   telemetry?: CameraTelemetry
@@ -117,16 +131,18 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
   const stageRef = useRef<Stage>('loading')
   stageRef.current = stage
   const counter = useRef<CounterState>(startCounter(rule))
+  // Tatsächlich geladenes Posenmodell (Kameramodus wählt lite/full); steht an den Bewegungsdaten.
+  const poseModel = useRef<PoseModel | null>(null)
   // Technik-Rückmeldung (R12.8): Überlagerung im Bild, Zusammenfassung nach dem Satz.
   const feedback = useRef<FeedbackHandle>(null)
-  const [summary, setSummary] = useState<{ s: NonNullable<ReturnType<typeof setSummaryFor>>; n: number } | null>(null)
+  const [summary, setSummary] = useState<{ s: NonNullable<ReturnType<typeof setSummaryFor>>; n: number; motion: MotionSetSummaryV1 | null } | null>(null)
   // Texte für die Ansage aus der Schleife heraus (ohne die Schleife neu zu starten).
   const sayRef = useRef<(n: number, missed: string | null) => void>(() => {})
   // Die Zahl kommt aus der eingebauten Stimme; «Ziel erreicht» und Tiefenhinweis spricht die Systemstimme (docs/stimmen.md).
   // Belastung der Übung aus der Feedback-Engine (R12.8, `strain.ts`): Bei schweren Übungen (freie Last,
   // Sprünge) schweigt die Kriterienansage im Satz — es bleibt die Zahl; das Urteil steht in der
   // Zusammenfassung nach dem Satz.
-  const quietCriteria = setStrain({ ruleId: rule.id }) === 'heavy'
+  const quietCriteria = setStrain({ ruleId: rule.id, weightKg }) === 'heavy'
   sayRef.current = (n, missed) => {
     if (missed && !quietCriteria) speak(t(`workout.camera.say.criterion.${missed}`, { count: n }), locale)
     else if (target != null && n === target) speak(t('workout.camera.say.target', { count: n }), locale)
@@ -418,6 +434,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
       }
       try {
         detector = await loadPoseDetector({ model: config.model, delegate: config.delegate })
+        poseModel.current = detector.info.model
       } catch (e) {
         telemetryRef.current?.error('load', e instanceof Error ? e.message : String(e), performance.now())
         if (!stopped) setStage('unsupported')
@@ -452,11 +469,24 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
     // Prüfmodus: die reine Kamerazahl (ohne −1/+1) für den Vergleich mit der Referenz.
     telemetryRef.current?.finish(done.reps.reps.length)
     const n = Math.max(0, done.reps.reps.length + adjust)
-    const s = stage === 'counting' ? setSummaryFor(done, cameraVelocityLoss(done), mode, criteria) : null
+    // Bewegungsdaten des Satzes (R12.9) — auf beiden Wegen, mit und ohne
+    // Zusammenfassung. Sie dürfen den Satz nie aufhalten: scheitern sie, geht
+    // nur die Zahl ins Log. Zeitpunkt ist das Satzende, nicht das Bestätigen.
+    let motion: MotionSetSummaryV1 | null = null
+    try {
+      if (done.reps.reps.length > 0) motion = fromCounterSummary(counterSummary(done), { id: newId(), at: new Date().toISOString(), model: poseModelId(poseModel.current), loss: cameraVelocityLoss(done), adjust, setup: setupPassed })
+    } catch {
+      motion = null
+    }
+    // Verlauf nur, wenn frühere Sätze übergeben wurden; Ansicht und Zeitpunkt aus den Bewegungsdaten dieses Satzes.
+    const view = motion?.qual?.view === 'side' || motion?.qual?.view === 'front' ? motion.qual.view : undefined
+    const past = pastMotion && motion?.model ? toPastSets(pastMotion, rule.id, { model: motion.model }) : null
+    const history = past ? { past, date: motion?.at ?? new Date().toISOString(), unit: isDegreeMeasure(rule.count) ? ('deg' as const) : ('percent' as const), ...(view ? { view } : {}) } : undefined
+    const s = stage === 'counting' ? setSummaryFor(done, cameraVelocityLoss(done), mode, criteria, history) : null
     if (s) {
-      setSummary({ s, n })
+      setSummary({ s, n, motion })
       setStage('summary')
-    } else onSet(n)
+    } else onSet(n, motion)
   }
   const startAnyway = () => {
     unlockCues(locale)
@@ -584,10 +614,10 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
         </div>
       )}
 
-      {stage === 'summary' && summary && <SetFeedbackSummary summary={summary.s} name={name} count={summary.n} onDone={() => onSet(summary.n)} />}
+      {stage === 'summary' && summary && <SetFeedbackSummary summary={summary.s} name={name} count={summary.n} onDone={() => onSet(summary.n, summary.motion)} />}
       {stage === 'counting' && (
         <>
-          <CameraFeedback ref={feedback} rule={rule} reps={reps} counter={counter} loss={loss} mode={mode} criteria={criteria} />
+          <CameraFeedback ref={feedback} rule={rule} reps={reps} counter={counter} loss={loss} mode={mode} criteria={criteria} weightKg={weightKg} />
           <div className="pointer-events-none absolute top-24 right-5 text-right [@media(orientation:landscape)_and_(max-height:540px)]:top-20 [@media(orientation:landscape)_and_(max-height:540px)]:right-auto [@media(orientation:landscape)_and_(max-height:540px)]:left-5 [@media(orientation:landscape)_and_(max-height:540px)]:text-left">
             <p className="k-value text-[clamp(96px,32vw,150px)] text-[var(--k-image-ink)] [text-shadow:0_4px_24px_color-mix(in_oklab,var(--k-graphite)_70%,transparent)]" data-testid="camera-count" aria-live="polite">{count}</p>
             {target != null && <p className="text-[14px] font-medium text-[var(--k-image-ink)]">{t('workout.camera.ofTarget', { target })}</p>}

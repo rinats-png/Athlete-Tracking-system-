@@ -64,9 +64,11 @@ function trailIndices(count: CameraExercise['count'], side: 0 | 1): number[] {
 
 const POINTS = Object.keys(POSE_INDEX) as BodyPoint[]
 
-export function CameraFeedback({ ref, rule, reps, counter, loss, mode, criteria }: {
+export function CameraFeedback({ ref, rule, reps, counter, loss, mode, criteria, weightKg = null }: {
   ref?: Ref<FeedbackHandle>
   rule: CameraExercise
+  /** Zusatzlast: Körpergewichtsübung mit Last gilt als schwer (`setStrain`). */
+  weightKg?: number | null
   reps: RepState
   counter: { readonly current: CounterState }
   loss: CameraVelocityLoss | null
@@ -80,7 +82,7 @@ export function CameraFeedback({ ref, rule, reps, counter, loss, mode, criteria 
   const [shown, setShown] = useState<PlannedHint | null>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const engine = useRef<FeedbackState>(startFeedback())
-  const strain = setStrain({ ruleId: rule.id })
+  const strain = setStrain({ ruleId: rule.id, weightKg })
   // Aktuelle Werte für den Aufruf aus der Bildschleife (ohne sie neu zu starten).
   const live = useRef({ prefs, loss, criteria, mode, strain, shown, t, locale })
   live.current = { prefs, loss, criteria, mode, strain, shown, t, locale }
