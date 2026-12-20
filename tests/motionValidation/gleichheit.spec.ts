@@ -73,13 +73,20 @@ test.describe('Benchmark-Laufzeit rechnet wie die App (R13.5)', () => {
     expect(code).toMatch(new RegExp(`const MAX_JITTER = ${AUFSTELLHILFE.MAX_JITTER}\\b`))
     expect(code).toMatch(new RegExp(`const SAMPLE_MS = ${AUFSTELLHILFE.SAMPLE_MS}\\b`))
     expect(code).toMatch(/const MIN_BRIGHTNESS = QUALITY_LIMITS\.minBrightness/)
-    expect(code).toMatch(/stepCounter\(counter\.current, now \/ 1000, lm, aspect\)/)
+    // Seit R12.19a zählt die App über den einen Vorverarbeitungsweg (`motionSession`): Rohpunkte mit
+    // Tiefe und Welt in die Sitzung, Zähler, Ansicht und Merkmale mit den Punkten des Hauptverfahrens (R12.19f).
+    expect(code).toMatch(/stepSession\(session\.current, \{ t: now \/ 1000, aspect, image: raw, world \}, \{ count: counting \}\)/)
+    expect(code).toMatch(/lm = stepped\.landmarks/)
+    expect(code).toMatch(/stepPerspective\(persp\.current, rule, now \/ 1000, lm, aspect, \{ spatial: session\.current\.method !== '2d' \}\)/)
     expect(code).toMatch(/pushBiomechFrame\(bio\.current, now \/ 1000, lm, null, aspect\)/)
-    expect(code).toMatch(/lm = appLandmarks\(raw\)/)
     expect(code).toMatch(/loadPoseDetector\(\{ model: config\.model, delegate: config\.delegate \}\)/)
     const adapter = readFileSync('tools/motion-validation/inference/seite/appAdapter.ts', 'utf8')
-    expect(adapter).toMatch(/L\.counter = stepCounter\(L\.counter, t, lm, b\.aspect\)/)
+    expect(adapter).toMatch(/stepPipeline\(pipe, \{ t, aspect: b\.aspect, image: b\.raw, world: b\.world \}\)/)
+    expect(adapter).toMatch(/const lm = step\.frame\.points\[STANDARD_METHOD\]/)
+    expect(adapter).toMatch(/L\.session = countPrepared\(L\.session, step\.frame\)/)
+    expect(adapter).toMatch(/stepPerspective\(L\.persp, L\.regel, t, lm, b\.aspect\)/)
     expect(adapter).toMatch(/pushBiomechFrame\(L\.bio, t, lm, null, b\.aspect\)/)
+    expect(adapter).not.toMatch(/appLandmarks\(|stepCounter\(/)
     // Nur der Adapter importiert produktiven Code; die übrige Seite spricht nur mit ihm.
     for (const f of ['main.ts', 'typen.ts']) expect(readFileSync(`tools/motion-validation/inference/seite/${f}`, 'utf8')).not.toMatch(/from '@\//)
   })

@@ -10,6 +10,7 @@ import { poseModelId } from '@/domain/motionRecord'
 import { startPipeline, stepPipeline, STANDARD_METHOD } from '@/domain/motionPipeline'
 import { fallBackToCpu, GL_LOST, loadPoseDetector, type PoseDetector } from '@/lib/pose'
 import { shouldFallBackToCpu } from '@/lib/camera/adaptive'
+import { effectiveConfig, loadCameraSettings } from '@/lib/camera/settings'
 import { useWakeLock } from '@/lib/useWakeLock'
 import { formatNumber } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
@@ -38,6 +39,13 @@ import { attemptText, unitValue } from './feedback'
  * je Lauf eine Quelle), sonst jede Bildwiederholung (`requestAnimationFrame`),
  * wie beim Kamerazähler. So wird jedes Kamerabild genau einmal erkannt. Beim
  * Verlassen werden Rückruf und Bildwiederholung abgemeldet.
+ *
+ * Erkennung wie im Satz (R12.19f): Kamera, Modell, Rechenweg und Auflösung
+ * aus dem Kameramodus dieses Geräts (`lib/camera/settings`, wie
+ * `CameraCounter`). Vorher lud die Kalibrierung immer «lite» mit der
+ * Vorderkamera in 640 × 480: Hatte der Leistungstest «full» übernommen,
+ * passte keine Referenz zum Satz (Auswahl je Modell, `referenceFor`), und
+ * Stand- und Satzwerte kamen aus verschiedenen Modellen.
  *
  * Referenzwiederholungen (R12.19c, `domain/referenceReps.ts`), freiwillig:
  * Nach dem Stehen zählt derselbe Zähler wie im Satz (`stepCounter`) 3–5
@@ -79,6 +87,8 @@ export function CalibrationScreen() {
   const { latest: saved, save: saveRecord, clear, references, saveReference, resetReference } = useCalibrations()
   const countable = useCountableExercises()
   const [view, setView] = useState<View>('side')
+  // Kameramodus dieses Geräts, je Öffnen fest (wie im Kamerazähler).
+  const [config] = useState(() => effectiveConfig(loadCameraSettings()))
   const [stage, setStage] = useState<Stage>('intro')
   const stageRef = useRef<Stage>(stage)
   stageRef.current = stage
@@ -274,7 +284,7 @@ export function CalibrationScreen() {
         return
       }
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: false })
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: config.facing, width: { ideal: config.width }, height: { ideal: config.height } }, audio: false })
       } catch {
         if (!stopped) setStage('denied')
         return
@@ -288,7 +298,7 @@ export function CalibrationScreen() {
         await video.current.play().catch(() => {})
       }
       try {
-        detector = await loadPoseDetector()
+        detector = await loadPoseDetector({ model: config.model, delegate: config.delegate })
       } catch {
         if (!stopped) setStage('unsupported')
         return
@@ -411,7 +421,7 @@ export function CalibrationScreen() {
 
   return (
     <div role="dialog" aria-modal="true" aria-label={t('calib.title')} data-testid="calib-camera" className="scope-dark fixed inset-0 z-[60] flex flex-col text-ink">
-      <video ref={video} playsInline muted className="absolute inset-0 size-full -scale-x-100 object-cover brightness-[.65] saturate-50" />
+      <video ref={video} playsInline muted className={`absolute inset-0 size-full object-cover brightness-[.65] saturate-50 ${config.facing === 'user' ? '-scale-x-100' : ''}`} />
       <div className="relative flex items-center justify-between gap-2 px-4 pt-[max(1rem,env(safe-area-inset-top))]">
         <button type="button" onClick={toIntro} aria-label={t('calib.close')} data-testid="calib-close" className="grid size-11 place-items-center rounded-full border border-glass-border bg-[var(--k-cover)] text-ink"><X size={20} aria-hidden /></button>
         <span className="rounded-pill bg-[var(--k-cover)] px-3 py-1.5 text-[12.5px] text-ink-secondary">{t('workout.camera.onDevice')}</span>

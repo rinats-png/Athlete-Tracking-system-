@@ -5459,10 +5459,12 @@
       "cadence": "{{value}} ± {{band}} skritt/min",
       "contact": "Kontakt {{value}} ± {{band}} ms",
       "strike": "Fotisetting {{value}} ± {{band}}°",
-      "step": "Skritt {{value}} ± {{band}} m"
+      "step": "Skritt {{value}} ± {{band}} m",
+      "view": "Perspektiv: {{view}}"
     },
     "bar": {
       "reps": "Repetisjoner: {{n}}",
+      "load": "Belastning {{kg}} kg",
       "loss": "Hastighetstap −{{percent}} % (±{{band}})",
       "lossNoise": "Hastighetstap innenfor målefeilen (±{{band}})",
       "lossFastest": "Siste repetisjon raskest – ikke noe hastighetstap",

@@ -277,4 +277,9 @@ test('Dauerhafte Ablage (R12.9): je Ansicht gilt die jüngste, Neukalibrierung e
   expect(latestCalibration(cleared, 'side')).toBeNull()
   expect(latestCalibration(cleared, 'front')?.id).toBe(front.id)
   expect(latestCalibration([], 'front')).toBeNull()
+  // Veraltete Fassung (R12.19f, `CALIBRATION_ALGO`): bleibt im Bestand, wird aber nicht mehr angewandt.
+  const old = keepCalibrations(cleared, { ...side, id: 'alt', algo: 'kydon-biomech-cal-1', createdAt: '2026-12-09T09:00:00.000Z' })
+  expect(old.map((c) => c.id)).toContain('alt')
+  expect(latestCalibration(old, 'side')).toBeNull()
+  expect(latestCalibration(keepCalibrations(old, { ...side, id: 'neu', createdAt: '2026-12-10T09:00:00.000Z' }), 'side')?.id).toBe('neu')
 })

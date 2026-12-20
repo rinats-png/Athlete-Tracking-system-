@@ -5459,10 +5459,12 @@
       "cadence": "{{value}} ± {{band}} passen/min",
       "contact": "Contact {{value}} ± {{band}} ms",
       "strike": "Voetlanding {{value}} ± {{band}}°",
-      "step": "Pas {{value}} ± {{band}} m"
+      "step": "Pas {{value}} ± {{band}} m",
+      "view": "Perspectief: {{view}}"
     },
     "bar": {
       "reps": "Herhalingen: {{n}}",
+      "load": "Belasting {{kg}} kg",
       "loss": "Snelheidsverlies −{{percent}} % (±{{band}})",
       "lossNoise": "Snelheidsverlies binnen de meetfout (±{{band}})",
       "lossFastest": "Laatste herhaling het snelst – geen snelheidsverlies",

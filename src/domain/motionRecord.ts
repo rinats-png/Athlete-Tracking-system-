@@ -25,7 +25,7 @@ import { MIN_OBSERVATION_QUALITY } from '@/domain/feedback/quality'
 import type { PastSet } from '@/domain/feedback/history'
 import type { CameraVelocityLoss, CounterSummary, Rep } from '@/domain/repCounter'
 import type { FrameView } from '@/domain/motionModels/signals'
-import type { BiomechView, CalibrationRecordV1, RepFeatures } from '@/domain/biomech/types'
+import { CALIBRATION_ALGO, type BiomechView, type CalibrationRecordV1, type RepFeatures } from '@/domain/biomech/types'
 import type { BarPathResult } from '@/domain/barPath'
 import type { GaitProfile } from '@/domain/gaitProfile'
 import type { StoredCalibration, StoredMotionEntry, StoredMotionRep, StoredMotionSet, StoredWorkout } from '@/lib/store/localStore'
@@ -717,10 +717,15 @@ export function keepCalibrations(list: StoredCalibration[], next: CalibrationRec
   return out.slice(0, CALIBRATION_MAX)
 }
 
-/** Jüngste Kalibrierung für eine Ansicht; null ohne. */
-export function latestCalibration(list: readonly StoredCalibration[], view: BiomechView): StoredCalibration | null {
+/**
+ * Jüngste Kalibrierung für eine Ansicht; null ohne. Nur Datensätze der
+ * aktuellen Fassung ({@link CALIBRATION_ALGO}, R12.19f): ältere sind mit einem
+ * anderen Rechenweg entstanden und gelten als veraltet — sie bleiben im
+ * Bestand (nichts wird gelöscht), werden aber nicht mehr angewandt.
+ */
+export function latestCalibration(list: readonly StoredCalibration[], view: BiomechView, algo: string = CALIBRATION_ALGO): StoredCalibration | null {
   let best: StoredCalibration | null = null
-  for (const c of list) if (c.view === view && (!best || c.createdAt > best.createdAt)) best = c
+  for (const c of list) if (c.view === view && c.algo === algo && (!best || c.createdAt > best.createdAt)) best = c
   return best
 }
 

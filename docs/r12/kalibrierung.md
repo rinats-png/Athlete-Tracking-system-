@@ -117,7 +117,7 @@ interface CalibrationRecordV1 {
   v: 1
   id: string
   createdAt: string                       // ISO
-  algo: string                            // 'kydon-biomech-cal-1'
+  algo: string                            // 'kydon-biomech-cal-2' (seit R12.19f; ältere gelten als veraltet)
   view: BiomechView                       // 'side' | 'front'
   distance: number | null                 // Rumpflänge in Bildhöhen
   segments: Record<string, number>        // relativ zur Rumpflänge

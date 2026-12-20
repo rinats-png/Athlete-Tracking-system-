@@ -13,6 +13,10 @@ import type { StoredMotionEntry } from '@/lib/store/localStore'
  * einer Art, je mit Datum, Kennzahlen, Kennzeichen «nicht validiert» und der
  * Fassung der Auswertung. Löschbar.
  *
+ * Ab Schema 49 gespeicherte Zusätze (R12.9) erscheinen hier mit (R12.19f —
+ * vorher gespeichert, aber nirgends gezeigt): beim Lauf Perspektive und
+ * Umgebung (`gait.pro`), bei der Hantel die eingetragene Last (`loadKg`).
+ *
  * BEWUSST KEIN VERGLEICH: keine Pfeile, keine Differenz, kein «besser». Ein
  * Vergleich zwischen Tagen bräuchte einen Messfehler aus echten Videos
  * (Regel 7); bis dahin stehen die Werte nur mit Datum untereinander.
@@ -44,6 +48,8 @@ export function MotionEntryList({ entries, kind, onDelete, exerciseName }: {
         g.contactTimeMs ? t('motionLog.gait.contact', { value: n(g.contactTimeMs.value, 0), band: n(g.contactTimeMs.band, 0) }) : null,
         g.footStrike ? t('motionLog.gait.strike', { value: n(g.footStrike.value, 1), band: n(g.footStrike.band, 1) }) : null,
         g.stepLengthM ? t('motionLog.gait.step', { value: n(g.stepLengthM.value, 2), band: n(g.stepLengthM.band, 2) }) : null,
+        g.pro ? t('motionLog.gait.view', { view: t(`gait.view.${g.pro.view}`) }) : null,
+        g.pro?.setting ? t(`gait.setting.${g.pro.setting}`) : null,
         t('motionLog.fps', { fps: n(g.frameRate, 0) }),
       ].filter((x): x is string => !!x)
     }
@@ -72,6 +78,7 @@ export function MotionEntryList({ entries, kind, onDelete, exerciseName }: {
     return [
       name,
       t('motionLog.bar.reps', { n: b.reps }),
+      b.loadKg != null ? t('motionLog.bar.load', { kg: n(b.loadKg, b.loadKg % 1 === 0 ? 0 : 1) }) : null,
       lossText(barLossLine(loss)),
       b.meanVelocity.length > 0 ? t('motionLog.bar.velocity', { values: b.meanVelocity.map((v) => n(v, 2)).join(' · ') }) : null,
       t('motionLog.fps', { fps: n(b.fps, 0) }),

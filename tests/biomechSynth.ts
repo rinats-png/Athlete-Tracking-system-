@@ -17,7 +17,8 @@
  * Koordinaten der Figur: x vorwärts, y oben, z links (Meter).
  */
 import { CAMERA_EXERCISE_BY_ID, type CameraExercise } from '../src/data/cameraExercises'
-import { finishCounter, startCounter, stepCounter, type CounterState, type Landmark, type Rep } from '../src/domain/repCounter'
+import type { CounterState, Landmark, Rep } from '../src/domain/repCounter'
+import { finishSession, mainCounter, startSession, stepSession } from '../src/domain/motionSession'
 import { collectNewReps, finishFrontReps, pushBiomechFrame, startBiomech, startFrontReps, stepFrontReps, type CalibrationRecordV1, type RepFeatures } from '../src/domain/biomech'
 import { BODIES, MOVES, place, rng, type Camera, type Movement, type Proportions } from './motionModelsSynth'
 
@@ -320,22 +321,29 @@ export interface Run {
  * Zähler und Biomechanik-Sammler wie live: Bild für Bild, neue Wiederholungen
  * sofort abschließen. `front`: Wiederholungen aus der Frontzählung
  * (`stepFrontReps`) statt aus dem Zähler.
+ *
+ * Seit R12.19f über denselben Weg wie `CameraCounter` (`domain/motionSession`,
+ * R12.19a): jedes Bild erst durch die Vorverarbeitung (Skelettmodul), dann
+ * bekommen Zähler, Frontzählung und Sammler die Punkte des Standardverfahrens
+ * — vorher sahen sie hier die Rohpunkte, die App aber die vorverarbeiteten.
  */
 export function analyse(ruleId: string, frames: Frame[], aspect: number, calibration?: CalibrationRecordV1 | CalibrationRecordV1[] | null, front = false): Run {
   const r = rule(ruleId)
-  let c = startCounter(r)
+  let s = startSession(r)
   let fr = startFrontReps(r)
   let bio = startBiomech(r, calibration ?? null)
   const features: RepFeatures[] = []
   for (const f of frames) {
-    c = stepCounter(c, f.t, f.lm, aspect)
-    if (front) fr = stepFrontReps(fr, f.t, f.lm, aspect)
-    bio = pushBiomechFrame(bio, f.t, f.lm, null, aspect)
-    const x = collectNewReps(bio, front ? fr.reps.reps : c.reps.reps)
+    const step = stepSession(s, { t: f.t, aspect, image: f.lm, world: null }, { count: true })
+    s = step.state
+    const lm = step.landmarks
+    if (front) fr = stepFrontReps(fr, f.t, lm, aspect)
+    bio = pushBiomechFrame(bio, f.t, lm, null, aspect)
+    const x = collectNewReps(bio, front ? fr.reps.reps : mainCounter(s).reps.reps)
     bio = x.state
     features.push(...x.features)
   }
-  c = finishCounter(c)
+  const c = mainCounter(finishSession(s))
   fr = finishFrontReps(fr)
   const reps = front ? fr.reps.reps : c.reps.reps
   const x = collectNewReps(bio, reps)
