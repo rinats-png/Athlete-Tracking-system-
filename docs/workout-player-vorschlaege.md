@@ -48,8 +48,8 @@ Weitere Einstiege zum Player:
 | Abschluss: Minuten, RPE 1–10, Feedback 1–5, Schmerz-Haken | `SessionPlayerScreen.tsx:199–252` | Schreibt ins Tagebuch, hakt den Termin ab, meldet an den Trainer zurück |
 | Ersatzübung (nur heute oder dauerhaft) | `SetLogger.tsx` | — |
 | Übungsbilder, Kopfbild der Einheit, «Warum diese Einheit» | `SessionWhy.tsx`, `data/visuals` | — |
-| Countdown mit Wake Lock und Endsignal (Ton und Vibration) | `tests/Timer.tsx`, `src/lib/useWakeLock.ts`, `src/lib/endSignal.ts` | **Nur im Testlauf, nicht im Player** |
-| Stufenzähler für Beep-/Yo-Yo-Test | `tests/StageCounter.tsx` | Bewusst ohne eigenen Takt |
+| Countdown mit Wake Lock und Endsignal (Ton und Vibration) | `src/features/tests/Timer.tsx`, `src/lib/useWakeLock.ts`, `src/lib/endSignal.ts` | **Nur im Testlauf, nicht im Player** |
+| Stufenzähler für Beep-/Yo-Yo-Test | `src/features/tests/StageCounter.tsx` | Bewusst ohne eigenen Takt |
 | Testmodi | Katalog | 39 × Stoppuhr, 19 × Countdown, 3 × AMRAP, 4 × Stufen, 47 × Versuche |
 | Kiosk | `coach/KioskScreen.tsx` | Für Testtage, nicht fürs Training |
 

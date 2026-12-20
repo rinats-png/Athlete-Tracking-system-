@@ -2,7 +2,15 @@
   "app": {
     "name": "Kydon",
     "tagline": "Leistungsdiagnose",
-    "fullName": "KYDON – Performance Diagnostics"
+    "fullName": "KYDON – Performance Diagnostics",
+    "routeError": {
+      "title": "Dieser Bereich lässt sich gerade nicht öffnen",
+      "chunk": "Ein Teil der App konnte nicht geladen werden, meist nach einer neuen Fassung. Neu laden behebt das. Deine gespeicherten Daten bleiben erhalten.",
+      "offline": "Dieser Bereich liegt auf diesem Gerät noch nicht vor und braucht einmal eine Verbindung. Messen und alle schon geöffneten Bereiche funktionieren weiter.",
+      "generic": "Hier ist ein Fehler aufgetreten. Deine gespeicherten Daten bleiben erhalten.",
+      "reload": "Neu laden",
+      "home": "Zur Startseite"
+    }
   },
   "nav": {
     "primary": "Hauptnavigation",
@@ -1458,6 +1466,8 @@
     "backToSignIn": "Zurück zur Anmeldung",
     "forgotPassword": "Passwort vergessen?",
     "resetSent": "Wenn es ein Konto zu dieser Adresse gibt, ist eine Nachricht unterwegs.",
+    "resetNeedsEmail": "Gib zuerst oben deine E-Mail-Adresse ein — dorthin geht der Link zum neuen Passwort.",
+    "resetTooMany": "Gerade wurden zu viele Links angefordert. Bitte einen Moment warten und es dann erneut versuchen.",
     "working": "Einen Moment …",
     "error": {
       "invalid_credentials": "E-Mail oder Passwort stimmt nicht.",

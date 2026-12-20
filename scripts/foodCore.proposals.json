@@ -1,0 +1,4674 @@
+{
+  "_hinweis": "VORSCHLAEGE, KEINE ZUORDNUNG. Erzeugt von scripts/buildFoodCore.mjs --propose. Je Kern-Eintrag die aehnlichsten Lebensmittel aus USDA FoodData Central (nur foundation_food und sr_legacy_food), mit Naehrwertvorschau je 100 g. per100 = null heisst: Makros unvollstaendig, nicht baubar. Bestaetigt wird von Hand in scripts/foodCore.curation.json.",
+  "_daten": [
+    "FoodData_Central_foundation_food_csv_2026-04-30",
+    "FoodData_Central_sr_legacy_food_csv_2018-04"
+  ],
+  "_lizenz": "USDA FoodData Central: CC0 1.0 (public domain), Namensnennung erbeten — https://fdc.nal.usda.gov/api-guide",
+  "entries": {
+    "reis_jasmin_roh": {
+      "name": "Reis, Jasmin (roh)",
+      "query": "rice white long-grain raw",
+      "candidates": [
+        {
+          "fdcId": 2512381,
+          "description": "Rice, white, long grain, unenriched, raw",
+          "dataType": "foundation_food",
+          "score": 0.94,
+          "publicationDate": "2023-04-20",
+          "per100": {
+            "kcal": 370,
+            "protein": 7,
+            "fat": 1,
+            "carbs": 80.3,
+            "fiber": 0.1,
+            "potassiumMg": 82,
+            "sodiumMg": 0
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 168877,
+          "description": "Rice, white, long-grain, regular, raw, enriched",
+          "dataType": "sr_legacy_food",
+          "score": 0.9299999999999999,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 365,
+            "protein": 7.1,
+            "fat": 0.7,
+            "carbs": 80,
+            "fiber": 1.3,
+            "potassiumMg": 115,
+            "sodiumMg": 5
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 169756,
+          "description": "Rice, white, long-grain, regular, raw, unenriched",
+          "dataType": "sr_legacy_food",
+          "score": 0.9299999999999999,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 365,
+            "protein": 7.1,
+            "fat": 0.7,
+            "carbs": 80,
+            "fiber": 1.3,
+            "potassiumMg": 115,
+            "sodiumMg": 5
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 2512380,
+          "description": "Rice, brown, long grain, unenriched, raw",
+          "dataType": "foundation_food",
+          "score": 0.74,
+          "publicationDate": "2023-04-20",
+          "per100": {
+            "kcal": 368,
+            "protein": 7.3,
+            "fat": 3.3,
+            "carbs": 76.7,
+            "fiber": 3,
+            "potassiumMg": 250,
+            "sodiumMg": 0
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 168879,
+          "description": "Rice, white, medium-grain, raw, enriched",
+          "dataType": "sr_legacy_food",
+          "score": 0.74,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 360,
+            "protein": 6.6,
+            "fat": 0.6,
+            "carbs": 79.3,
+            "fiber": 1.4,
+            "potassiumMg": 86,
+            "sodiumMg": 1
+          },
+          "microComplete": false
+        }
+      ]
+    },
+    "reis_weiss_gekocht": {
+      "name": "Reis, weiß (gekocht)",
+      "query": "rice white long-grain cooked",
+      "candidates": [
+        {
+          "fdcId": 168878,
+          "description": "Rice, white, long-grain, regular, enriched, cooked",
+          "dataType": "sr_legacy_food",
+          "score": 0.9299999999999999,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 130,
+            "protein": 2.7,
+            "fat": 0.3,
+            "carbs": 28.2,
+            "fiber": 0.4,
+            "potassiumMg": 35,
+            "sodiumMg": 1
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 169708,
+          "description": "Rice, white, long-grain, parboiled, enriched, cooked",
+          "dataType": "sr_legacy_food",
+          "score": 0.9299999999999999,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 123,
+            "protein": 2.9,
+            "fat": 0.4,
+            "carbs": 26.1,
+            "fiber": 0.9,
+            "potassiumMg": 56,
+            "sodiumMg": 2
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 169759,
+          "description": "Rice, white, long-grain, parboiled, unenriched, cooked",
+          "dataType": "sr_legacy_food",
+          "score": 0.9299999999999999,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 123,
+            "protein": 2.9,
+            "fat": 0.4,
+            "carbs": 26.1,
+            "fiber": 0.9,
+            "potassiumMg": 56,
+            "sodiumMg": 2
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 168935,
+          "description": "Rice, white, long-grain, regular, cooked, unenriched, with salt",
+          "dataType": "sr_legacy_food",
+          "score": 0.91,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 130,
+            "protein": 2.7,
+            "fat": 0.3,
+            "carbs": 28.2,
+            "fiber": 0.4,
+            "potassiumMg": 35,
+            "sodiumMg": 382
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 169753,
+          "description": "Rice, white, long-grain, regular, cooked, enriched, with salt",
+          "dataType": "sr_legacy_food",
+          "score": 0.91,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 130,
+            "protein": 2.7,
+            "fat": 0.3,
+            "carbs": 28.2,
+            "fiber": 0.4,
+            "potassiumMg": 35,
+            "sodiumMg": 382
+          },
+          "microComplete": true
+        }
+      ]
+    },
+    "nudeln_gekocht": {
+      "name": "Nudeln, gekocht",
+      "query": "pasta cooked enriched",
+      "candidates": [
+        {
+          "fdcId": 169737,
+          "description": "Pasta, cooked, enriched, without added salt",
+          "dataType": "sr_legacy_food",
+          "score": 0.94,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 158,
+            "protein": 5.8,
+            "fat": 0.9,
+            "carbs": 30.9,
+            "fiber": 1.8,
+            "potassiumMg": 44,
+            "sodiumMg": 1
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 169751,
+          "description": "Pasta, cooked, enriched, with added salt",
+          "dataType": "sr_legacy_food",
+          "score": 0.94,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 157,
+            "protein": 5.8,
+            "fat": 0.9,
+            "carbs": 30.6,
+            "fiber": 1.8,
+            "potassiumMg": 44,
+            "sodiumMg": 131
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 172024,
+          "description": "Pasta, whole grain, 51% whole wheat, remaining enriched semolina, cooked (Includes foods for USDA's Food Distribution Program)",
+          "dataType": "sr_legacy_food",
+          "score": 0.8200000000000001,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 156,
+            "protein": 5.7,
+            "fat": 1.5,
+            "carbs": 30.9,
+            "fiber": 4.5,
+            "potassiumMg": 71,
+            "sodiumMg": 4
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 169736,
+          "description": "Pasta, dry, enriched",
+          "dataType": "sr_legacy_food",
+          "score": 0.6366666666666666,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 371,
+            "protein": 13,
+            "fat": 1.5,
+            "carbs": 74.7,
+            "fiber": 3.2,
+            "potassiumMg": 223,
+            "sodiumMg": 6
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 2758998,
+          "description": "Pasta, dry, enriched, spaghetti",
+          "dataType": "foundation_food",
+          "score": 0.6266666666666666,
+          "publicationDate": "2026-04-30",
+          "per100": null,
+          "microComplete": false
+        }
+      ]
+    },
+    "couscous_roh": {
+      "name": "Couscous (roh)",
+      "query": "couscous dry",
+      "candidates": [
+        {
+          "fdcId": 169699,
+          "description": "Couscous, dry",
+          "dataType": "sr_legacy_food",
+          "score": 0.98,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 376,
+            "protein": 12.8,
+            "fat": 0.6,
+            "carbs": 77.4,
+            "fiber": 5,
+            "potassiumMg": 166,
+            "sodiumMg": 10
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 2644283,
+          "description": "Lentils, dry",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2023-10-26",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 169700,
+          "description": "Couscous, cooked",
+          "dataType": "sr_legacy_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 112,
+            "protein": 3.8,
+            "fat": 0.2,
+            "carbs": 23.2,
+            "fiber": 1.4,
+            "potassiumMg": 58,
+            "sodiumMg": 5
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 170688,
+          "description": "Bulgur, dry",
+          "dataType": "sr_legacy_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 342,
+            "protein": 12.3,
+            "fat": 1.3,
+            "carbs": 75.9,
+            "fiber": 12.5,
+            "potassiumMg": 410,
+            "sodiumMg": 17
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 2644281,
+          "description": "Beans, cannellini, dry",
+          "dataType": "foundation_food",
+          "score": 0.47,
+          "publicationDate": "2023-10-26",
+          "per100": null,
+          "microComplete": false
+        }
+      ]
+    },
+    "suesskartoffel_gebacken": {
+      "name": "Süßkartoffel (gebacken)",
+      "query": "sweet potato baked in skin",
+      "candidates": [
+        {
+          "fdcId": 168483,
+          "description": "Sweet potato, cooked, baked in skin, flesh, without salt",
+          "dataType": "sr_legacy_food",
+          "score": 0.91,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 90,
+            "protein": 2,
+            "fat": 0.1,
+            "carbs": 20.7,
+            "fiber": 3.3,
+            "potassiumMg": 475,
+            "sodiumMg": 36
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 170134,
+          "description": "Sweet potato, cooked, baked in skin, flesh, with salt",
+          "dataType": "sr_legacy_food",
+          "score": 0.91,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 90,
+            "protein": 2,
+            "fat": 0.1,
+            "carbs": 20.7,
+            "fiber": 3.3,
+            "potassiumMg": 475,
+            "sodiumMg": 246
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 168484,
+          "description": "Sweet potato, cooked, boiled, without skin",
+          "dataType": "sr_legacy_food",
+          "score": 0.54,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 76,
+            "protein": 1.4,
+            "fat": 0.1,
+            "carbs": 17.7,
+            "fiber": 2.5,
+            "potassiumMg": 230,
+            "sodiumMg": 27
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 169307,
+          "description": "Sweet potato, frozen, cooked, baked, without salt",
+          "dataType": "sr_legacy_food",
+          "score": 0.53,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 100,
+            "protein": 1.7,
+            "fat": 0.1,
+            "carbs": 23.4,
+            "fiber": 1.8,
+            "potassiumMg": 377,
+            "sodiumMg": 8
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 170542,
+          "description": "Sweet potato, frozen, cooked, baked, with salt",
+          "dataType": "sr_legacy_food",
+          "score": 0.53,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 100,
+            "protein": 1.7,
+            "fat": 0.1,
+            "carbs": 23.4,
+            "fiber": 1.8,
+            "potassiumMg": 377,
+            "sodiumMg": 244
+          },
+          "microComplete": false
+        }
+      ]
+    },
+    "linsen_braun_roh": {
+      "name": "Linsen, braun (roh)",
+      "query": "lentils raw",
+      "candidates": [
+        {
+          "fdcId": 172420,
+          "description": "Lentils, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.98,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 352,
+            "protein": 24.6,
+            "fat": 1.1,
+            "carbs": 63.4,
+            "fiber": 10.7,
+            "potassiumMg": 677,
+            "sodiumMg": 6
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 168427,
+          "description": "Lentils, sprouted, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.97,
+          "publicationDate": "2019-04-01",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 174284,
+          "description": "Lentils, pink or red, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.95,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 358,
+            "protein": 23.9,
+            "fat": 2.2,
+            "carbs": 63.1,
+            "fiber": 10.8,
+            "potassiumMg": 668,
+            "sodiumMg": 7
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 321900,
+          "description": "Broccoli, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 32,
+            "protein": 2.6,
+            "fat": 0.3,
+            "carbs": 6.3,
+            "fiber": 2.4,
+            "potassiumMg": 303,
+            "sodiumMg": 36
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 323505,
+          "description": "Kale, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 35,
+            "protein": 2.9,
+            "fat": 1.5,
+            "carbs": 4.4,
+            "fiber": 4.1,
+            "potassiumMg": 348,
+            "sodiumMg": 53
+          },
+          "microComplete": false
+        }
+      ]
+    },
+    "weisse_bohnen_dose": {
+      "name": "Weiße Bohnen (Dose)",
+      "query": "beans white mature seeds canned",
+      "candidates": [
+        {
+          "fdcId": 175204,
+          "description": "Beans, white, mature seeds, canned",
+          "dataType": "sr_legacy_food",
+          "score": 0.95,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 114,
+            "protein": 7.3,
+            "fat": 0.3,
+            "carbs": 21.2,
+            "fiber": 4.8,
+            "potassiumMg": 454,
+            "sodiumMg": 340
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 173747,
+          "description": "Beans, navy, mature seeds, canned",
+          "dataType": "sr_legacy_food",
+          "score": 0.75,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 113,
+            "protein": 7.5,
+            "fat": 0.4,
+            "carbs": 20.4,
+            "fiber": 5.1,
+            "potassiumMg": 288,
+            "sodiumMg": 336
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 175202,
+          "description": "Beans, white, mature seeds, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.75,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 333,
+            "protein": 23.4,
+            "fat": 0.8,
+            "carbs": 60.3,
+            "fiber": 15.2,
+            "potassiumMg": 1795,
+            "sodiumMg": 16
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 173729,
+          "description": "Beans, adzuki, mature seeds, canned, sweetened",
+          "dataType": "sr_legacy_food",
+          "score": 0.74,
+          "publicationDate": "2019-04-01",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 173737,
+          "description": "Beans, cranberry (roman), mature seeds, canned",
+          "dataType": "sr_legacy_food",
+          "score": 0.74,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 83,
+            "protein": 5.5,
+            "fat": 0.3,
+            "carbs": 15.1,
+            "fiber": 6.3,
+            "potassiumMg": 260,
+            "sodiumMg": 332
+          },
+          "microComplete": false
+        }
+      ]
+    },
+    "haehnchenschenkel_ohne_haut_roh": {
+      "name": "Hähnchenschenkel ohne Haut (roh)",
+      "query": "chicken thigh meat only raw",
+      "candidates": [
+        {
+          "fdcId": 172859,
+          "description": "Chicken, dark meat, thigh, meat only, with added solution, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.9,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 110,
+            "protein": 19.1,
+            "fat": 3.7,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 234,
+            "sodiumMg": 156
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 173627,
+          "description": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.9,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 121,
+            "protein": 19.7,
+            "fat": 4.1,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 242,
+            "sodiumMg": 95
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 172402,
+          "description": "Chicken, stewing, meat only, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.75,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 148,
+            "protein": 21.3,
+            "fat": 6.3,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 251,
+            "sodiumMg": 79
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 173636,
+          "description": "Chicken, roasting, meat only, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.75,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 111,
+            "protein": 20.3,
+            "fat": 2.7,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 238,
+            "sodiumMg": 75
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 2727567,
+          "description": "Chicken, thigh, meat and skin, raw",
+          "dataType": "foundation_food",
+          "score": 0.74,
+          "publicationDate": "2025-04-24",
+          "per100": null,
+          "microComplete": false
+        }
+      ]
+    },
+    "haehnchenschenkel_mit_haut_roh": {
+      "name": "Hähnchenschenkel mit Haut (roh)",
+      "query": "chicken thigh meat and skin raw",
+      "candidates": [
+        {
+          "fdcId": 2727567,
+          "description": "Chicken, thigh, meat and skin, raw",
+          "dataType": "foundation_food",
+          "score": 0.94,
+          "publicationDate": "2025-04-24",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 172385,
+          "description": "Chicken, broilers or fryers, thigh, meat and skin, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.91,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 221,
+            "protein": 16.5,
+            "fat": 16.6,
+            "carbs": 0.3,
+            "fiber": 0,
+            "potassiumMg": 204,
+            "sodiumMg": 81
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 172863,
+          "description": "Chicken, dark meat, thigh, meat and skin, with added solution, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.89,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 197,
+            "protein": 16.6,
+            "fat": 14.6,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 191,
+            "sodiumMg": 151
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 2727566,
+          "description": "Chicken, drumstick, meat and skin, raw",
+          "dataType": "foundation_food",
+          "score": 0.7733333333333334,
+          "publicationDate": "2025-04-24",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 2727568,
+          "description": "Chicken, wing, meat and skin, raw",
+          "dataType": "foundation_food",
+          "score": 0.7733333333333334,
+          "publicationDate": "2025-04-24",
+          "per100": null,
+          "microComplete": false
+        }
+      ]
+    },
+    "rinderhackfleisch_20_fett_roh": {
+      "name": "Rinderhackfleisch 20 % Fett (roh)",
+      "query": "beef ground 80% lean 20% fat raw",
+      "candidates": [
+        {
+          "fdcId": 2514744,
+          "description": "Beef, ground, 80% lean meat / 20% fat, raw",
+          "dataType": "foundation_food",
+          "score": 0.92,
+          "publicationDate": "2023-04-20",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 174036,
+          "description": "Beef, ground, 80% lean meat / 20% fat, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.92,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 254,
+            "protein": 17.2,
+            "fat": 20,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 270,
+            "sodiumMg": 66
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 171797,
+          "description": "Beef, ground, 80% lean meat / 20% fat, patty, cooked, broiled",
+          "dataType": "sr_legacy_food",
+          "score": 0.7571428571428571,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 270,
+            "protein": 25.8,
+            "fat": 17.8,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 304,
+            "sodiumMg": 75
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 171800,
+          "description": "Beef, ground, 80% lean meat / 20% fat, loaf, cooked, baked",
+          "dataType": "sr_legacy_food",
+          "score": 0.7571428571428571,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 254,
+            "protein": 25.3,
+            "fat": 16.2,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 271,
+            "sodiumMg": 67
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 171798,
+          "description": "Beef, ground, 80% lean meat / 20% fat, patty, cooked, pan-broiled",
+          "dataType": "sr_legacy_food",
+          "score": 0.7471428571428571,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 246,
+            "protein": 24,
+            "fat": 15.9,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 335,
+            "sodiumMg": 83
+          },
+          "microComplete": true
+        }
+      ]
+    },
+    "rinderhuefte_roh": {
+      "name": "Rinderhüfte (roh)",
+      "query": "beef round top sirloin separable lean raw",
+      "candidates": [
+        {
+          "fdcId": 171804,
+          "description": "Beef, top sirloin, steak, separable lean only, trimmed to 1/8\" fat, select, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.7171428571428571,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 127,
+            "protein": 22.3,
+            "fat": 3.5,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 357,
+            "sodiumMg": 56
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 174763,
+          "description": "Beef, top sirloin, steak, separable lean only, trimmed to 1/8\" fat, choice, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.7171428571428571,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 135,
+            "protein": 21.9,
+            "fat": 4.6,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 342,
+            "sodiumMg": 57
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 334963,
+          "description": "Beef, round, top round roast, boneless, separable lean only, trimmed to 0\" fat, select, raw",
+          "dataType": "foundation_food",
+          "score": 0.7071428571428571,
+          "publicationDate": "2019-04-01",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 746761,
+          "description": "Beef, round, top round roast, boneless, separable lean only, trimmed to 0\" fat, select, raw",
+          "dataType": "foundation_food",
+          "score": 0.7071428571428571,
+          "publicationDate": "2019-12-16",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 168728,
+          "description": "Beef, top sirloin, steak, separable lean and fat, trimmed to 1/8\" fat, choice, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.7071428571428571,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 214,
+            "protein": 19.9,
+            "fat": 14.3,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 309,
+            "sodiumMg": 51
+          },
+          "microComplete": false
+        }
+      ]
+    },
+    "rindergulasch_roh": {
+      "name": "Rindergulasch (roh)",
+      "query": "beef chuck stew meat separable lean raw",
+      "candidates": [
+        {
+          "fdcId": 170809,
+          "description": "Beef, chuck for stew, separable lean and fat, select, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.7571428571428571,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 124,
+            "protein": 21.9,
+            "fat": 4,
+            "carbs": 0.2,
+            "fiber": 0,
+            "potassiumMg": 359,
+            "sodiumMg": 81
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 170810,
+          "description": "Beef, chuck for stew, separable lean and fat, choice, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.7571428571428571,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 130,
+            "protein": 21.6,
+            "fat": 4.8,
+            "carbs": 0.1,
+            "fiber": 0,
+            "potassiumMg": 373,
+            "sodiumMg": 79
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 171206,
+          "description": "Beef, chuck for stew, separable lean and fat, all grades, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.7471428571428571,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 128,
+            "protein": 21.8,
+            "fat": 4.5,
+            "carbs": 0.2,
+            "fiber": 0,
+            "potassiumMg": 367,
+            "sodiumMg": 80
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 172598,
+          "description": "Game meat, bison, chuck, shoulder clod, separable lean only, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.6142857142857143,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 119,
+            "protein": 21.1,
+            "fat": 3.1,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 353,
+            "sodiumMg": 62
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 171204,
+          "description": "Beef, chuck for stew, separable lean and fat, select, cooked, braised",
+          "dataType": "sr_legacy_food",
+          "score": 0.6042857142857143,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 186,
+            "protein": 32.3,
+            "fat": 6.3,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 320,
+            "sodiumMg": 68
+          },
+          "microComplete": true
+        }
+      ]
+    },
+    "schweinelachs_kotelett_mager_roh": {
+      "name": "Schweinelachs / Kotelett mager (roh)",
+      "query": "pork loin chops separable lean only raw",
+      "candidates": [
+        {
+          "fdcId": 168251,
+          "description": "Pork, fresh, loin, top loin (chops), boneless, separable lean only, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.89,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 127,
+            "protein": 22.4,
+            "fat": 3.4,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 387,
+            "sodiumMg": 49
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 168263,
+          "description": "Pork, fresh, loin, center loin (chops), boneless, separable lean only, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.89,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 123,
+            "protein": 23.8,
+            "fat": 3.1,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 386,
+            "sodiumMg": 87
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 167829,
+          "description": "Pork, fresh, loin, center loin (chops), bone-in, separable lean only, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.88,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 127,
+            "protein": 22,
+            "fat": 3.7,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 362,
+            "sodiumMg": 58
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 167901,
+          "description": "Pork, fresh, loin, sirloin (chops or roasts), boneless, separable lean only, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.88,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 121,
+            "protein": 22.8,
+            "fat": 2.6,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 354,
+            "sodiumMg": 63
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 169194,
+          "description": "Pork, fresh, loin, blade (chops or roasts), boneless, separable lean only, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.88,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 123,
+            "protein": 21.4,
+            "fat": 3.8,
+            "carbs": 0.8,
+            "fiber": 0,
+            "potassiumMg": 375,
+            "sodiumMg": 65
+          },
+          "microComplete": true
+        }
+      ]
+    },
+    "schweinehackfleisch_roh": {
+      "name": "Schweinehackfleisch (roh)",
+      "query": "pork ground raw",
+      "candidates": [
+        {
+          "fdcId": 2514745,
+          "description": "Pork, ground, raw",
+          "dataType": "foundation_food",
+          "score": 0.97,
+          "publicationDate": "2023-04-20",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 167902,
+          "description": "Pork, fresh, ground, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.96,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 263,
+            "protein": 16.9,
+            "fat": 21.2,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 287,
+            "sodiumMg": 56
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 168372,
+          "description": "Pork, ground, 84% lean / 16% fat, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.9299999999999999,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 218,
+            "protein": 18,
+            "fat": 16,
+            "carbs": 0.4,
+            "fiber": 0,
+            "potassiumMg": 244,
+            "sodiumMg": 68
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 169190,
+          "description": "Pork, ground, 96% lean / 4% fat, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.9299999999999999,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 121,
+            "protein": 21.1,
+            "fat": 4,
+            "carbs": 0.2,
+            "fiber": 0,
+            "potassiumMg": 310,
+            "sodiumMg": 67
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 173859,
+          "description": "Sausage, pork, chorizo, link or ground, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.9299999999999999,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 296,
+            "protein": 13.6,
+            "fat": 25.1,
+            "carbs": 3.8,
+            "fiber": 0,
+            "potassiumMg": 308,
+            "sodiumMg": 788
+          },
+          "microComplete": true
+        }
+      ]
+    },
+    "schweinebauch_roh": {
+      "name": "Schweinebauch (roh)",
+      "query": "pork belly raw",
+      "candidates": [
+        {
+          "fdcId": 167812,
+          "description": "Pork, fresh, belly, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.96,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 518,
+            "protein": 9.3,
+            "fat": 53,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 185,
+            "sodiumMg": 32
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 2727576,
+          "description": "Pork, belly, with skin, raw",
+          "dataType": "foundation_food",
+          "score": 0.95,
+          "publicationDate": "2025-04-24",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 2514745,
+          "description": "Pork, ground, raw",
+          "dataType": "foundation_food",
+          "score": 0.6366666666666666,
+          "publicationDate": "2023-04-20",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 2646168,
+          "description": "Pork, loin, boneless, raw",
+          "dataType": "foundation_food",
+          "score": 0.6266666666666666,
+          "publicationDate": "2023-10-26",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 167811,
+          "description": "Pork, fresh, backfat, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.6266666666666666,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 812,
+            "protein": 2.9,
+            "fat": 88.7,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 65,
+            "sodiumMg": 11
+          },
+          "microComplete": true
+        }
+      ]
+    },
+    "wild_hirsch_roh": {
+      "name": "Wild, Hirsch (roh)",
+      "query": "game meat deer raw",
+      "candidates": [
+        {
+          "fdcId": 173855,
+          "description": "Game meat, deer, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.96,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 120,
+            "protein": 23,
+            "fat": 2.4,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 318,
+            "sodiumMg": 51
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 172602,
+          "description": "Game meat, deer, ground, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.95,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 157,
+            "protein": 21.8,
+            "fat": 7.1,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 330,
+            "sodiumMg": 75
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 172518,
+          "description": "Game meat, muskrat, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.71,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 162,
+            "protein": 20.8,
+            "fat": 8.1,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 276,
+            "sodiumMg": 82
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 172523,
+          "description": "Game meat, squirrel, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.71,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 120,
+            "protein": 21.2,
+            "fat": 3.2,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 304,
+            "sodiumMg": 103
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 173845,
+          "description": "Game meat, bear, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.71,
+          "publicationDate": "2019-04-01",
+          "per100": null,
+          "microComplete": false
+        }
+      ]
+    },
+    "tintenfisch_roh": {
+      "name": "Tintenfisch (roh)",
+      "query": "squid mixed species raw",
+      "candidates": [
+        {
+          "fdcId": 174223,
+          "description": "Mollusks, squid, mixed species, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.95,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 92,
+            "protein": 15.6,
+            "fat": 1.4,
+            "carbs": 3.1,
+            "fiber": 0,
+            "potassiumMg": 246,
+            "sodiumMg": 44
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 171962,
+          "description": "Fish, grouper, mixed species, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.7,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 92,
+            "protein": 19.4,
+            "fat": 1,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 483,
+            "sodiumMg": 53
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 173678,
+          "description": "Fish, perch, mixed species, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.7,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 91,
+            "protein": 19.4,
+            "fat": 0.9,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 269,
+            "sodiumMg": 62
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 173695,
+          "description": "Fish, seatrout, mixed species, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.7,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 104,
+            "protein": 16.7,
+            "fat": 3.6,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 341,
+            "sodiumMg": 58
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 173697,
+          "description": "Fish, shark, mixed species, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.7,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 130,
+            "protein": 21,
+            "fat": 4.5,
+            "carbs": 0,
+            "fiber": 0,
+            "potassiumMg": 160,
+            "sodiumMg": 79
+          },
+          "microComplete": true
+        }
+      ]
+    },
+    "milch_0_1": {
+      "name": "Milch 0,1 %",
+      "query": "milk nonfat fluid skim",
+      "candidates": [
+        {
+          "fdcId": 169868,
+          "description": "Milk, fluid, nonfat, calcium fortified (fat free or skim)",
+          "dataType": "sr_legacy_food",
+          "score": 0.91,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 35,
+            "protein": 3.4,
+            "fat": 0.2,
+            "carbs": 4.8,
+            "fiber": 0,
+            "potassiumMg": 166,
+            "sodiumMg": 52
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 322559,
+          "description": "Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)",
+          "dataType": "foundation_food",
+          "score": 0.86,
+          "publicationDate": "2019-04-01",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 746776,
+          "description": "Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)",
+          "dataType": "foundation_food",
+          "score": 0.86,
+          "publicationDate": "2019-12-16",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 171269,
+          "description": "Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)",
+          "dataType": "sr_legacy_food",
+          "score": 0.86,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 34,
+            "protein": 3.4,
+            "fat": 0.1,
+            "carbs": 5,
+            "fiber": 0,
+            "potassiumMg": 156,
+            "sodiumMg": 42
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 173432,
+          "description": "Milk, nonfat, fluid, without added vitamin A and vitamin D (fat free or skim)",
+          "dataType": "sr_legacy_food",
+          "score": 0.86,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 35,
+            "protein": 3.4,
+            "fat": 0.2,
+            "carbs": 4.9,
+            "fiber": 0,
+            "potassiumMg": 156,
+            "sodiumMg": 42
+          },
+          "microComplete": true
+        }
+      ]
+    },
+    "edamer": {
+      "name": "Edamer",
+      "query": "cheese gouda",
+      "candidates": [
+        {
+          "fdcId": 171241,
+          "description": "Cheese, gouda",
+          "dataType": "sr_legacy_food",
+          "score": 0.98,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 356,
+            "protein": 24.9,
+            "fat": 27.4,
+            "carbs": 2.2,
+            "fiber": 0,
+            "potassiumMg": 121,
+            "sodiumMg": 819
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 326135,
+          "description": "Cheese, swiss",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 328637,
+          "description": "Cheese, cheddar",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 746767,
+          "description": "Cheese, swiss",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-12-16",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 167944,
+          "description": "Bread, cheese",
+          "dataType": "sr_legacy_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 408,
+            "protein": 10.4,
+            "fat": 20.8,
+            "carbs": 44.8,
+            "fiber": 2.1,
+            "potassiumMg": 84,
+            "sodiumMg": 750
+          },
+          "microComplete": true
+        }
+      ]
+    },
+    "mozzarella_light": {
+      "name": "Mozzarella, light",
+      "query": "cheese mozzarella part skim",
+      "candidates": [
+        {
+          "fdcId": 170847,
+          "description": "Cheese, mozzarella, part skim milk",
+          "dataType": "sr_legacy_food",
+          "score": 0.95,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 254,
+            "protein": 24.3,
+            "fat": 15.9,
+            "carbs": 2.8,
+            "fiber": 0,
+            "potassiumMg": 84,
+            "sodiumMg": 619
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 329370,
+          "description": "Cheese, mozzarella, low moisture, part-skim",
+          "dataType": "foundation_food",
+          "score": 0.94,
+          "publicationDate": "2019-04-01",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 171244,
+          "description": "Cheese, mozzarella, low moisture, part-skim",
+          "dataType": "sr_legacy_food",
+          "score": 0.94,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 295,
+            "protein": 23.8,
+            "fat": 19.8,
+            "carbs": 5.6,
+            "fiber": 0,
+            "potassiumMg": 188,
+            "sodiumMg": 666
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 170900,
+          "description": "Cheese, mozzarella, low moisture, part-skim, shredded",
+          "dataType": "sr_legacy_food",
+          "score": 0.9299999999999999,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 304,
+            "protein": 23.6,
+            "fat": 19.7,
+            "carbs": 8.1,
+            "fiber": 0,
+            "potassiumMg": 131,
+            "sodiumMg": 682
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 171248,
+          "description": "Cheese, ricotta, part skim milk",
+          "dataType": "sr_legacy_food",
+          "score": 0.7,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 138,
+            "protein": 11.4,
+            "fat": 7.9,
+            "carbs": 5.1,
+            "fiber": 0,
+            "potassiumMg": 125,
+            "sodiumMg": 99
+          },
+          "microComplete": true
+        }
+      ]
+    },
+    "cheddar": {
+      "name": "Cheddar",
+      "query": "cheese cheddar",
+      "candidates": [
+        {
+          "fdcId": 328637,
+          "description": "Cheese, cheddar",
+          "dataType": "foundation_food",
+          "score": 0.98,
+          "publicationDate": "2019-04-01",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 169901,
+          "description": "Cheese, american cheddar, imitation",
+          "dataType": "sr_legacy_food",
+          "score": 0.96,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 239,
+            "protein": 16.7,
+            "fat": 14,
+            "carbs": 11.6,
+            "fiber": 0,
+            "potassiumMg": 242,
+            "sodiumMg": 1345
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 170899,
+          "description": "Cheese, cheddar, sharp, sliced",
+          "dataType": "sr_legacy_food",
+          "score": 0.96,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 410,
+            "protein": 24.3,
+            "fat": 33.8,
+            "carbs": 2.1,
+            "fiber": 0,
+            "potassiumMg": 76,
+            "sodiumMg": 644
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 171295,
+          "description": "Cheese, cheddar, nonfat or fat free",
+          "dataType": "sr_legacy_food",
+          "score": 0.94,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 157,
+            "protein": 32.1,
+            "fat": 0,
+            "carbs": 7.1,
+            "fiber": 0,
+            "potassiumMg": 66,
+            "sodiumMg": 1000
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 173439,
+          "description": "Cheese, low fat, cheddar or colby",
+          "dataType": "sr_legacy_food",
+          "score": 0.94,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 173,
+            "protein": 24.4,
+            "fat": 7,
+            "carbs": 1.9,
+            "fiber": 0,
+            "potassiumMg": 66,
+            "sodiumMg": 873
+          },
+          "microComplete": true
+        }
+      ]
+    },
+    "sahne_30": {
+      "name": "Sahne 30 %",
+      "query": "cream fluid heavy whipping",
+      "candidates": [
+        {
+          "fdcId": 170859,
+          "description": "Cream, fluid, heavy whipping",
+          "dataType": "sr_legacy_food",
+          "score": 0.96,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 340,
+            "protein": 2.8,
+            "fat": 36.1,
+            "carbs": 2.8,
+            "fiber": 0,
+            "potassiumMg": 95,
+            "sodiumMg": 27
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 170858,
+          "description": "Cream, fluid, light whipping",
+          "dataType": "sr_legacy_food",
+          "score": 0.71,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 292,
+            "protein": 2.2,
+            "fat": 30.9,
+            "carbs": 3,
+            "fiber": 0,
+            "potassiumMg": 97,
+            "sodiumMg": 34
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 2346386,
+          "description": "Cream, heavy",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2022-10-28",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 171255,
+          "description": "Cream, fluid, half and half",
+          "dataType": "sr_legacy_food",
+          "score": 0.45,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 131,
+            "protein": 3.1,
+            "fat": 11.5,
+            "carbs": 4.3,
+            "fiber": 0,
+            "potassiumMg": 132,
+            "sodiumMg": 61
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 170857,
+          "description": "Cream, fluid, light (coffee cream or table cream)",
+          "dataType": "sr_legacy_food",
+          "score": 0.42,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 195,
+            "protein": 3,
+            "fat": 19.1,
+            "carbs": 3.7,
+            "fiber": 0,
+            "potassiumMg": 136,
+            "sodiumMg": 72
+          },
+          "microComplete": true
+        }
+      ]
+    },
+    "mandelmus": {
+      "name": "Mandelmus",
+      "query": "nuts almond butter plain",
+      "candidates": [
+        {
+          "fdcId": 168588,
+          "description": "Nuts, almond butter, plain, without salt added",
+          "dataType": "sr_legacy_food",
+          "score": 0.9299999999999999,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 614,
+            "protein": 21,
+            "fat": 55.5,
+            "carbs": 18.8,
+            "fiber": 10.3,
+            "potassiumMg": 748,
+            "sodiumMg": 7
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 168603,
+          "description": "Nuts, almond butter, plain, with salt added",
+          "dataType": "sr_legacy_food",
+          "score": 0.9299999999999999,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 614,
+            "protein": 21,
+            "fat": 55.5,
+            "carbs": 18.8,
+            "fiber": 10.3,
+            "potassiumMg": 748,
+            "sodiumMg": 227
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 168597,
+          "description": "Nuts, cashew butter, plain, with salt added",
+          "dataType": "sr_legacy_food",
+          "score": 0.6799999999999999,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 609,
+            "protein": 12.1,
+            "fat": 53,
+            "carbs": 30.3,
+            "fiber": 3,
+            "potassiumMg": 447,
+            "sodiumMg": 295
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 170163,
+          "description": "Nuts, cashew butter, plain, without salt added",
+          "dataType": "sr_legacy_food",
+          "score": 0.6799999999999999,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 587,
+            "protein": 17.6,
+            "fat": 49.4,
+            "carbs": 27.6,
+            "fiber": 2,
+            "potassiumMg": 546,
+            "sodiumMg": 15
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 2262074,
+          "description": "Almond butter, creamy",
+          "dataType": "foundation_food",
+          "score": 0.47,
+          "publicationDate": "2022-04-28",
+          "per100": {
+            "kcal": 603,
+            "protein": 20.8,
+            "fat": 53,
+            "carbs": 21.2,
+            "fiber": 9.7,
+            "potassiumMg": 745,
+            "sodiumMg": 1
+          },
+          "microComplete": false
+        }
+      ]
+    },
+    "pistazien": {
+      "name": "Pistazien",
+      "query": "nuts pistachio raw",
+      "candidates": [
+        {
+          "fdcId": 2515379,
+          "description": "Nuts, pistachio nuts, raw",
+          "dataType": "foundation_food",
+          "score": 0.96,
+          "publicationDate": "2023-04-20",
+          "per100": {
+            "kcal": 561,
+            "protein": 20.5,
+            "fat": 45,
+            "carbs": 27.7,
+            "fiber": 7,
+            "potassiumMg": 947,
+            "sodiumMg": 0
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 170184,
+          "description": "Nuts, pistachio nuts, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.96,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 560,
+            "protein": 20.2,
+            "fat": 45.3,
+            "carbs": 27.2,
+            "fiber": 10.6,
+            "potassiumMg": 1025,
+            "sodiumMg": 1
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 2515373,
+          "description": "Nuts, brazilnuts, raw",
+          "dataType": "foundation_food",
+          "score": 0.6366666666666666,
+          "publicationDate": "2023-04-20",
+          "per100": {
+            "kcal": 621,
+            "protein": 15,
+            "fat": 57.4,
+            "carbs": 21.6,
+            "fiber": 6,
+            "potassiumMg": 593,
+            "sodiumMg": 0
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 170157,
+          "description": "Nuts, acorns, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.6366666666666666,
+          "publicationDate": "2019-04-01",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 2346392,
+          "description": "Nuts, pine nuts, raw",
+          "dataType": "foundation_food",
+          "score": 0.6266666666666666,
+          "publicationDate": "2022-10-28",
+          "per100": {
+            "kcal": 643,
+            "protein": 15.7,
+            "fat": 61.3,
+            "carbs": 18.6,
+            "fiber": 3.9,
+            "potassiumMg": 655,
+            "sodiumMg": 0
+          },
+          "microComplete": false
+        }
+      ]
+    },
+    "paranuesse": {
+      "name": "Paranüsse",
+      "query": "nuts brazilnuts dried unblanched",
+      "candidates": [
+        {
+          "fdcId": 170569,
+          "description": "Nuts, brazilnuts, dried, unblanched",
+          "dataType": "sr_legacy_food",
+          "score": 0.96,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 659,
+            "protein": 14.3,
+            "fat": 67.1,
+            "carbs": 11.7,
+            "fiber": 7.5,
+            "potassiumMg": 659,
+            "sodiumMg": 3
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 2515373,
+          "description": "Nuts, brazilnuts, raw",
+          "dataType": "foundation_food",
+          "score": 0.47,
+          "publicationDate": "2023-04-20",
+          "per100": {
+            "kcal": 621,
+            "protein": 15,
+            "fat": 57.4,
+            "carbs": 21.6,
+            "fiber": 6,
+            "potassiumMg": 593,
+            "sodiumMg": 0
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 170161,
+          "description": "Nuts, beechnuts, dried",
+          "dataType": "sr_legacy_food",
+          "score": 0.47,
+          "publicationDate": "2019-04-01",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 170177,
+          "description": "Nuts, hickorynuts, dried",
+          "dataType": "sr_legacy_food",
+          "score": 0.47,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 657,
+            "protein": 12.7,
+            "fat": 64.4,
+            "carbs": 18.3,
+            "fiber": 6.4,
+            "potassiumMg": 436,
+            "sodiumMg": 1
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 170565,
+          "description": "Nuts, acorns, dried",
+          "dataType": "sr_legacy_food",
+          "score": 0.47,
+          "publicationDate": "2019-04-01",
+          "per100": null,
+          "microComplete": false
+        }
+      ]
+    },
+    "kokosraspeln": {
+      "name": "Kokosraspeln",
+      "query": "nuts coconut meat dried desiccated not sweetened",
+      "candidates": [
+        {
+          "fdcId": 170170,
+          "description": "Nuts, coconut meat, dried (desiccated), not sweetened",
+          "dataType": "sr_legacy_food",
+          "score": 0.9299999999999999,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 660,
+            "protein": 6.9,
+            "fat": 64.5,
+            "carbs": 23.6,
+            "fiber": 16.3,
+            "potassiumMg": 543,
+            "sodiumMg": 37
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 168586,
+          "description": "Nuts, coconut meat, dried (desiccated), sweetened, shredded",
+          "dataType": "sr_legacy_food",
+          "score": 0.7871428571428571,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 501,
+            "protein": 2.9,
+            "fat": 35.5,
+            "carbs": 47.7,
+            "fiber": 4.5,
+            "potassiumMg": 337,
+            "sodiumMg": 262
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 170577,
+          "description": "Nuts, coconut meat, dried (desiccated), sweetened, flaked, packaged",
+          "dataType": "sr_legacy_food",
+          "score": 0.7771428571428571,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 456,
+            "protein": 3.1,
+            "fat": 28,
+            "carbs": 51.9,
+            "fiber": 9.9,
+            "potassiumMg": 361,
+            "sodiumMg": 285
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 170578,
+          "description": "Nuts, coconut meat, dried (desiccated), sweetened, flaked, canned",
+          "dataType": "sr_legacy_food",
+          "score": 0.7771428571428571,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 443,
+            "protein": 3.4,
+            "fat": 31.7,
+            "carbs": 40.9,
+            "fiber": 4.5,
+            "potassiumMg": 324,
+            "sodiumMg": 20
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 168585,
+          "description": "Nuts, coconut meat, dried (desiccated), creamed",
+          "dataType": "sr_legacy_food",
+          "score": 0.6542857142857144,
+          "publicationDate": "2019-04-01",
+          "per100": null,
+          "microComplete": false
+        }
+      ]
+    },
+    "mais_dose": {
+      "name": "Mais (Dose)",
+      "query": "corn sweet yellow canned drained",
+      "candidates": [
+        {
+          "fdcId": 169214,
+          "description": "Corn, sweet, yellow, canned, whole kernel, drained solids",
+          "dataType": "sr_legacy_food",
+          "score": 0.92,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 67,
+            "protein": 2.3,
+            "fat": 1.2,
+            "carbs": 14.3,
+            "fiber": 2,
+            "potassiumMg": 132,
+            "sodiumMg": 205
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 168397,
+          "description": "Corn, sweet, yellow, canned, drained solids, rinsed with tap water",
+          "dataType": "sr_legacy_food",
+          "score": 0.9,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 64,
+            "protein": 2.2,
+            "fat": 1.4,
+            "carbs": 13,
+            "fiber": 1.7,
+            "potassiumMg": 116,
+            "sodiumMg": 163
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 168525,
+          "description": "Corn, sweet, yellow, cooked, boiled, drained, with salt",
+          "dataType": "sr_legacy_food",
+          "score": 0.7200000000000001,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 96,
+            "protein": 3.4,
+            "fat": 1.5,
+            "carbs": 21,
+            "fiber": 2.4,
+            "potassiumMg": 218,
+            "sodiumMg": 253
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 169215,
+          "description": "Corn, sweet, yellow, canned, cream style, regular pack",
+          "dataType": "sr_legacy_food",
+          "score": 0.7200000000000001,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 72,
+            "protein": 1.7,
+            "fat": 0.4,
+            "carbs": 18.1,
+            "fiber": 1.2,
+            "potassiumMg": 134,
+            "sodiumMg": 261
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 169216,
+          "description": "Corn, sweet, yellow, canned, vacuum pack, regular pack",
+          "dataType": "sr_legacy_food",
+          "score": 0.7200000000000001,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 79,
+            "protein": 2.4,
+            "fat": 0.5,
+            "carbs": 19.4,
+            "fiber": 2,
+            "potassiumMg": 186,
+            "sodiumMg": 272
+          },
+          "microComplete": true
+        }
+      ]
+    },
+    "oliven_gruen": {
+      "name": "Oliven, grün",
+      "query": "olives pickled canned green",
+      "candidates": [
+        {
+          "fdcId": 169096,
+          "description": "Olives, pickled, canned or bottled, green",
+          "dataType": "sr_legacy_food",
+          "score": 0.94,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 145,
+            "protein": 1,
+            "fat": 15.3,
+            "carbs": 3.8,
+            "fiber": 3.3,
+            "potassiumMg": 42,
+            "sodiumMg": 1556
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 168577,
+          "description": "Peppers, chili, green, canned",
+          "dataType": "sr_legacy_food",
+          "score": 0.46,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 21,
+            "protein": 0.7,
+            "fat": 0.3,
+            "carbs": 4.6,
+            "fiber": 1.7,
+            "potassiumMg": 113,
+            "sodiumMg": 397
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 169766,
+          "description": "Peppers, hot pickled, canned",
+          "dataType": "sr_legacy_food",
+          "score": 0.46,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 22,
+            "protein": 0.8,
+            "fat": 0.4,
+            "carbs": 4.6,
+            "fiber": 2.6,
+            "potassiumMg": 113,
+            "sodiumMg": 1430
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 171554,
+          "description": "Soup, pea, green, canned, condensed",
+          "dataType": "sr_legacy_food",
+          "score": 0.45,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 125,
+            "protein": 6.5,
+            "fat": 2.2,
+            "carbs": 20.2,
+            "fiber": 3.9,
+            "potassiumMg": 145,
+            "sodiumMg": 680
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 332791,
+          "description": "Olives, green, Manzanilla, stuffed with pimiento",
+          "dataType": "foundation_food",
+          "score": 0.44,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 130,
+            "protein": 1.1,
+            "fat": 12.9,
+            "carbs": 5,
+            "fiber": 4,
+            "potassiumMg": 43,
+            "sodiumMg": 1620
+          },
+          "microComplete": false
+        }
+      ]
+    },
+    "tomaten_passiert": {
+      "name": "Tomaten, passiert",
+      "query": "tomato puree canned",
+      "candidates": [
+        {
+          "fdcId": 2685582,
+          "description": "Tomato, puree, canned",
+          "dataType": "foundation_food",
+          "score": 0.97,
+          "publicationDate": "2024-04-18",
+          "per100": {
+            "kcal": 35,
+            "protein": 1.6,
+            "fat": 0.3,
+            "carbs": 8,
+            "fiber": 2,
+            "potassiumMg": 416,
+            "sodiumMg": 29
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 170460,
+          "description": "Tomato products, canned, puree, without salt added",
+          "dataType": "sr_legacy_food",
+          "score": 0.9299999999999999,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 38,
+            "protein": 1.6,
+            "fat": 0.2,
+            "carbs": 9,
+            "fiber": 1.9,
+            "potassiumMg": 439,
+            "sodiumMg": 28
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 170546,
+          "description": "Tomato products, canned, puree, with salt added",
+          "dataType": "sr_legacy_food",
+          "score": 0.9299999999999999,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 38,
+            "protein": 1.6,
+            "fat": 0.2,
+            "carbs": 9,
+            "fiber": 1.9,
+            "potassiumMg": 439,
+            "sodiumMg": 202
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 170054,
+          "description": "Tomato products, canned, sauce",
+          "dataType": "sr_legacy_food",
+          "score": 0.6266666666666666,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 24,
+            "protein": 1.2,
+            "fat": 0.3,
+            "carbs": 5.3,
+            "fiber": 1.5,
+            "potassiumMg": 297,
+            "sodiumMg": 474
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 172882,
+          "description": "Soup, tomato, canned, condensed",
+          "dataType": "sr_legacy_food",
+          "score": 0.6266666666666666,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 66,
+            "protein": 1.5,
+            "fat": 0.4,
+            "carbs": 15.2,
+            "fiber": 1.1,
+            "potassiumMg": 562,
+            "sodiumMg": 377
+          },
+          "microComplete": true
+        }
+      ]
+    },
+    "tomaten_gehackt_dose": {
+      "name": "Tomaten, gehackt (Dose)",
+      "query": "tomatoes crushed canned",
+      "candidates": [
+        {
+          "fdcId": 2685581,
+          "description": "Tomatoes, crushed, canned",
+          "dataType": "foundation_food",
+          "score": 0.97,
+          "publicationDate": "2024-04-18",
+          "per100": {
+            "kcal": 32,
+            "protein": 1.4,
+            "fat": 0.4,
+            "carbs": 7.1,
+            "fiber": 1.9,
+            "potassiumMg": 346,
+            "sodiumMg": 140
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 170501,
+          "description": "Tomatoes, crushed, canned",
+          "dataType": "sr_legacy_food",
+          "score": 0.97,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 32,
+            "protein": 1.6,
+            "fat": 0.3,
+            "carbs": 7.3,
+            "fiber": 1.9,
+            "potassiumMg": 293,
+            "sodiumMg": 186
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 333281,
+          "description": "Tomatoes, canned, red, ripe, diced",
+          "dataType": "foundation_food",
+          "score": 0.6166666666666666,
+          "publicationDate": "2019-04-01",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 170052,
+          "description": "Tomatoes, red, ripe, canned, stewed",
+          "dataType": "sr_legacy_food",
+          "score": 0.6166666666666666,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 26,
+            "protein": 0.9,
+            "fat": 0.2,
+            "carbs": 6.2,
+            "fiber": 1,
+            "potassiumMg": 207,
+            "sodiumMg": 221
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 170053,
+          "description": "Tomatoes, red, ripe, canned, with green chilies",
+          "dataType": "sr_legacy_food",
+          "score": 0.5966666666666667,
+          "publicationDate": "2019-04-01",
+          "per100": null,
+          "microComplete": false
+        }
+      ]
+    },
+    "paprika_gruen": {
+      "name": "Paprika, grün",
+      "query": "peppers sweet green raw",
+      "candidates": [
+        {
+          "fdcId": 170427,
+          "description": "Peppers, sweet, green, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.96,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 20,
+            "protein": 0.9,
+            "fat": 0.2,
+            "carbs": 4.6,
+            "fiber": 1.7,
+            "potassiumMg": 175,
+            "sodiumMg": 3
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 2258588,
+          "description": "Peppers, bell, green, raw",
+          "dataType": "foundation_food",
+          "score": 0.71,
+          "publicationDate": "2022-04-28",
+          "per100": {
+            "kcal": 20,
+            "protein": 0.7,
+            "fat": 0.1,
+            "carbs": 4.8,
+            "fiber": 0.9,
+            "potassiumMg": 163,
+            "sodiumMg": 0
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 169383,
+          "description": "Peppers, sweet, yellow, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.71,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 27,
+            "protein": 1,
+            "fat": 0.2,
+            "carbs": 6.3,
+            "fiber": 0.9,
+            "potassiumMg": 212,
+            "sodiumMg": 2
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 170024,
+          "description": "Peppers, sweet, green, sauteed",
+          "dataType": "sr_legacy_food",
+          "score": 0.71,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 116,
+            "protein": 0.8,
+            "fat": 11.8,
+            "carbs": 4.2,
+            "fiber": 1.8,
+            "potassiumMg": 134,
+            "sodiumMg": 17
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 170108,
+          "description": "Peppers, sweet, red, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.71,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 26,
+            "protein": 1,
+            "fat": 0.3,
+            "carbs": 6,
+            "fiber": 2.1,
+            "potassiumMg": 211,
+            "sodiumMg": 4
+          },
+          "microComplete": true
+        }
+      ]
+    },
+    "knoblauch": {
+      "name": "Knoblauch",
+      "query": "garlic raw",
+      "candidates": [
+        {
+          "fdcId": 1104647,
+          "description": "Garlic, raw",
+          "dataType": "foundation_food",
+          "score": 0.98,
+          "publicationDate": "2020-10-30",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 169230,
+          "description": "Garlic, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.98,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 149,
+            "protein": 6.4,
+            "fat": 0.5,
+            "carbs": 33.1,
+            "fiber": 2.1,
+            "potassiumMg": 401,
+            "sodiumMg": 17
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 321900,
+          "description": "Broccoli, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 32,
+            "protein": 2.6,
+            "fat": 0.3,
+            "carbs": 6.3,
+            "fiber": 2.4,
+            "potassiumMg": 303,
+            "sodiumMg": 36
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 323505,
+          "description": "Kale, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 35,
+            "protein": 2.9,
+            "fat": 1.5,
+            "carbs": 4.4,
+            "fiber": 4.1,
+            "potassiumMg": 348,
+            "sodiumMg": 53
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 327357,
+          "description": "Nectarines, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 39,
+            "protein": 1.1,
+            "fat": 0.3,
+            "carbs": 9.2,
+            "fiber": 1.5,
+            "potassiumMg": 131,
+            "sodiumMg": 13
+          },
+          "microComplete": false
+        }
+      ]
+    },
+    "lauch": {
+      "name": "Lauch",
+      "query": "leeks bulb raw",
+      "candidates": [
+        {
+          "fdcId": 2727584,
+          "description": "Leeks, bulb and greens, root removed, raw",
+          "dataType": "foundation_food",
+          "score": 0.9299999999999999,
+          "publicationDate": "2025-04-24",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 169246,
+          "description": "Leeks, (bulb and lower leaf-portion), raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.9299999999999999,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 61,
+            "protein": 1.5,
+            "fat": 0.3,
+            "carbs": 14.2,
+            "fiber": 1.8,
+            "potassiumMg": 180,
+            "sodiumMg": 20
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 2747655,
+          "description": "Fennel, bulb, raw",
+          "dataType": "foundation_food",
+          "score": 0.6366666666666666,
+          "publicationDate": "2025-12-18",
+          "per100": {
+            "kcal": 27,
+            "protein": 0.9,
+            "fat": 0.1,
+            "carbs": 5.5,
+            "fiber": 2,
+            "potassiumMg": 332,
+            "sodiumMg": 49
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 169385,
+          "description": "Fennel, bulb, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.6366666666666666,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 31,
+            "protein": 1.2,
+            "fat": 0.2,
+            "carbs": 7.3,
+            "fiber": 3.1,
+            "potassiumMg": 414,
+            "sodiumMg": 52
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 2727586,
+          "description": "Shallots, bulb, peeled, root removed, raw",
+          "dataType": "foundation_food",
+          "score": 0.6066666666666667,
+          "publicationDate": "2025-04-24",
+          "per100": null,
+          "microComplete": false
+        }
+      ]
+    },
+    "aubergine": {
+      "name": "Aubergine",
+      "query": "eggplant raw",
+      "candidates": [
+        {
+          "fdcId": 2685577,
+          "description": "Eggplant, raw",
+          "dataType": "foundation_food",
+          "score": 0.98,
+          "publicationDate": "2024-04-18",
+          "per100": {
+            "kcal": 22,
+            "protein": 0.9,
+            "fat": 0.1,
+            "carbs": 5.4,
+            "fiber": 2.4,
+            "potassiumMg": 222,
+            "sodiumMg": 0
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 169228,
+          "description": "Eggplant, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.98,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 25,
+            "protein": 1,
+            "fat": 0.2,
+            "carbs": 5.9,
+            "fiber": 3,
+            "potassiumMg": 229,
+            "sodiumMg": 2
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 321900,
+          "description": "Broccoli, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 32,
+            "protein": 2.6,
+            "fat": 0.3,
+            "carbs": 6.3,
+            "fiber": 2.4,
+            "potassiumMg": 303,
+            "sodiumMg": 36
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 323505,
+          "description": "Kale, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 35,
+            "protein": 2.9,
+            "fat": 1.5,
+            "carbs": 4.4,
+            "fiber": 4.1,
+            "potassiumMg": 348,
+            "sodiumMg": 53
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 327357,
+          "description": "Nectarines, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 39,
+            "protein": 1.1,
+            "fat": 0.3,
+            "carbs": 9.2,
+            "fiber": 1.5,
+            "potassiumMg": 131,
+            "sodiumMg": 13
+          },
+          "microComplete": false
+        }
+      ]
+    },
+    "spargel_gruen": {
+      "name": "Spargel, grün",
+      "query": "asparagus raw",
+      "candidates": [
+        {
+          "fdcId": 168389,
+          "description": "Asparagus, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.98,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 20,
+            "protein": 2.2,
+            "fat": 0.1,
+            "carbs": 3.9,
+            "fiber": 2.1,
+            "potassiumMg": 202,
+            "sodiumMg": 2
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 2710823,
+          "description": "Asparagus, green, raw",
+          "dataType": "foundation_food",
+          "score": 0.97,
+          "publicationDate": "2024-10-31",
+          "per100": {
+            "kcal": 24,
+            "protein": 1.4,
+            "fat": 0.2,
+            "carbs": 5.1,
+            "fiber": 1.9,
+            "potassiumMg": 278,
+            "sodiumMg": 2
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 321900,
+          "description": "Broccoli, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 32,
+            "protein": 2.6,
+            "fat": 0.3,
+            "carbs": 6.3,
+            "fiber": 2.4,
+            "potassiumMg": 303,
+            "sodiumMg": 36
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 323505,
+          "description": "Kale, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 35,
+            "protein": 2.9,
+            "fat": 1.5,
+            "carbs": 4.4,
+            "fiber": 4.1,
+            "potassiumMg": 348,
+            "sodiumMg": 53
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 327357,
+          "description": "Nectarines, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 39,
+            "protein": 1.1,
+            "fat": 0.3,
+            "carbs": 9.2,
+            "fiber": 1.5,
+            "potassiumMg": 131,
+            "sodiumMg": 13
+          },
+          "microComplete": false
+        }
+      ]
+    },
+    "kuerbis_hokkaido": {
+      "name": "Kürbis (Hokkaido)",
+      "query": "squash winter raw",
+      "candidates": [
+        {
+          "fdcId": 2685570,
+          "description": "Squash, winter, butternut, raw",
+          "dataType": "foundation_food",
+          "score": 0.96,
+          "publicationDate": "2024-04-18",
+          "per100": {
+            "kcal": 42,
+            "protein": 1.1,
+            "fat": 0.2,
+            "carbs": 10.5,
+            "fiber": 2,
+            "potassiumMg": 329,
+            "sodiumMg": 0
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 2685571,
+          "description": "Squash, winter, acorn, raw",
+          "dataType": "foundation_food",
+          "score": 0.96,
+          "publicationDate": "2024-04-18",
+          "per100": {
+            "kcal": 42,
+            "protein": 1.3,
+            "fat": 0.2,
+            "carbs": 10.5,
+            "fiber": 2.6,
+            "potassiumMg": 332,
+            "sodiumMg": 0
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 168472,
+          "description": "Squash, winter, acorn, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.96,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 40,
+            "protein": 0.8,
+            "fat": 0.1,
+            "carbs": 10.4,
+            "fiber": 1.5,
+            "potassiumMg": 347,
+            "sodiumMg": 3
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 168475,
+          "description": "Squash, winter, hubbard, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.96,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 40,
+            "protein": 2,
+            "fat": 0.5,
+            "carbs": 8.7,
+            "fiber": 3.9,
+            "potassiumMg": 320,
+            "sodiumMg": 7
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 169295,
+          "description": "Squash, winter, butternut, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.96,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 45,
+            "protein": 1,
+            "fat": 0.1,
+            "carbs": 11.7,
+            "fiber": 2,
+            "potassiumMg": 352,
+            "sodiumMg": 4
+          },
+          "microComplete": true
+        }
+      ]
+    },
+    "sellerie_stange": {
+      "name": "Sellerie (Stange)",
+      "query": "celery raw",
+      "candidates": [
+        {
+          "fdcId": 2346405,
+          "description": "Celery, raw",
+          "dataType": "foundation_food",
+          "score": 0.98,
+          "publicationDate": "2022-10-28",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 169988,
+          "description": "Celery, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.98,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 14,
+            "protein": 0.7,
+            "fat": 0.2,
+            "carbs": 3,
+            "fiber": 1.6,
+            "potassiumMg": 260,
+            "sodiumMg": 80
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 321900,
+          "description": "Broccoli, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 32,
+            "protein": 2.6,
+            "fat": 0.3,
+            "carbs": 6.3,
+            "fiber": 2.4,
+            "potassiumMg": 303,
+            "sodiumMg": 36
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 323505,
+          "description": "Kale, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 35,
+            "protein": 2.9,
+            "fat": 1.5,
+            "carbs": 4.4,
+            "fiber": 4.1,
+            "potassiumMg": 348,
+            "sodiumMg": 53
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 327357,
+          "description": "Nectarines, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 39,
+            "protein": 1.1,
+            "fat": 0.3,
+            "carbs": 9.2,
+            "fiber": 1.5,
+            "potassiumMg": 131,
+            "sodiumMg": 13
+          },
+          "microComplete": false
+        }
+      ]
+    },
+    "kohlrabi": {
+      "name": "Kohlrabi",
+      "query": "kohlrabi raw",
+      "candidates": [
+        {
+          "fdcId": 168424,
+          "description": "Kohlrabi, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.98,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 27,
+            "protein": 1.7,
+            "fat": 0.1,
+            "carbs": 6.2,
+            "fiber": 3.6,
+            "potassiumMg": 350,
+            "sodiumMg": 20
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 321900,
+          "description": "Broccoli, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 32,
+            "protein": 2.6,
+            "fat": 0.3,
+            "carbs": 6.3,
+            "fiber": 2.4,
+            "potassiumMg": 303,
+            "sodiumMg": 36
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 323505,
+          "description": "Kale, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 35,
+            "protein": 2.9,
+            "fat": 1.5,
+            "carbs": 4.4,
+            "fiber": 4.1,
+            "potassiumMg": 348,
+            "sodiumMg": 53
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 327357,
+          "description": "Nectarines, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 39,
+            "protein": 1.1,
+            "fat": 0.3,
+            "carbs": 9.2,
+            "fiber": 1.5,
+            "potassiumMg": 131,
+            "sodiumMg": 13
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 327699,
+          "description": "Strawberries, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 31,
+            "protein": 0.6,
+            "fat": 0.2,
+            "carbs": 7.6,
+            "fiber": 1.8,
+            "potassiumMg": 89,
+            "sodiumMg": 10
+          },
+          "microComplete": false
+        }
+      ]
+    },
+    "sauerkraut": {
+      "name": "Sauerkraut",
+      "query": "sauerkraut canned solids and liquids",
+      "candidates": [
+        {
+          "fdcId": 169279,
+          "description": "Sauerkraut, canned, solids and liquids",
+          "dataType": "sr_legacy_food",
+          "score": 0.95,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 19,
+            "protein": 0.9,
+            "fat": 0.1,
+            "carbs": 4.3,
+            "fiber": 2.9,
+            "potassiumMg": 170,
+            "sodiumMg": 661
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 170003,
+          "description": "Onions, canned, solids and liquids",
+          "dataType": "sr_legacy_food",
+          "score": 0.75,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 19,
+            "protein": 0.8,
+            "fat": 0.1,
+            "carbs": 4,
+            "fiber": 1.2,
+            "potassiumMg": 111,
+            "sodiumMg": 371
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 170443,
+          "description": "Potatoes, canned, solids and liquids",
+          "dataType": "sr_legacy_food",
+          "score": 0.75,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 44,
+            "protein": 1.2,
+            "fat": 0.1,
+            "carbs": 9.9,
+            "fiber": 1.4,
+            "potassiumMg": 205,
+            "sodiumMg": 217
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 169960,
+          "description": "Beans, shellie, canned, solids and liquids",
+          "dataType": "sr_legacy_food",
+          "score": 0.74,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 30,
+            "protein": 1.8,
+            "fat": 0.2,
+            "carbs": 6.2,
+            "fiber": 3.4,
+            "potassiumMg": 109,
+            "sodiumMg": 334
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 170064,
+          "description": "Vegetables, mixed, canned, solids and liquids",
+          "dataType": "sr_legacy_food",
+          "score": 0.74,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 36,
+            "protein": 1.4,
+            "fat": 0.3,
+            "carbs": 7.1,
+            "fiber": 3.8,
+            "potassiumMg": 138,
+            "sodiumMg": 224
+          },
+          "microComplete": false
+        }
+      ]
+    },
+    "salat_eisberg": {
+      "name": "Salat, Eisberg",
+      "query": "lettuce iceberg raw",
+      "candidates": [
+        {
+          "fdcId": 2346388,
+          "description": "Lettuce, iceberg, raw",
+          "dataType": "foundation_food",
+          "score": 0.97,
+          "publicationDate": "2022-10-28",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 169248,
+          "description": "Lettuce, iceberg (includes crisphead types), raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.94,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 14,
+            "protein": 0.9,
+            "fat": 0.1,
+            "carbs": 3,
+            "fiber": 1.2,
+            "potassiumMg": 141,
+            "sodiumMg": 10
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 2346389,
+          "description": "Lettuce, romaine, green, raw",
+          "dataType": "foundation_food",
+          "score": 0.6266666666666666,
+          "publicationDate": "2022-10-28",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 2346390,
+          "description": "Lettuce, leaf, red, raw",
+          "dataType": "foundation_food",
+          "score": 0.6266666666666666,
+          "publicationDate": "2022-10-28",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 2346391,
+          "description": "Lettuce, leaf, green, raw",
+          "dataType": "foundation_food",
+          "score": 0.6266666666666666,
+          "publicationDate": "2022-10-28",
+          "per100": null,
+          "microComplete": false
+        }
+      ]
+    },
+    "kopfsalat": {
+      "name": "Kopfsalat",
+      "query": "lettuce butterhead raw",
+      "candidates": [
+        {
+          "fdcId": 168429,
+          "description": "Lettuce, butterhead (includes boston and bibb types), raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.92,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 13,
+            "protein": 1.4,
+            "fat": 0.2,
+            "carbs": 2.2,
+            "fiber": 1.1,
+            "potassiumMg": 238,
+            "sodiumMg": 5
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 2346388,
+          "description": "Lettuce, iceberg, raw",
+          "dataType": "foundation_food",
+          "score": 0.6366666666666666,
+          "publicationDate": "2022-10-28",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 2346389,
+          "description": "Lettuce, romaine, green, raw",
+          "dataType": "foundation_food",
+          "score": 0.6266666666666666,
+          "publicationDate": "2022-10-28",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 2346390,
+          "description": "Lettuce, leaf, red, raw",
+          "dataType": "foundation_food",
+          "score": 0.6266666666666666,
+          "publicationDate": "2022-10-28",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 2346391,
+          "description": "Lettuce, leaf, green, raw",
+          "dataType": "foundation_food",
+          "score": 0.6266666666666666,
+          "publicationDate": "2022-10-28",
+          "per100": null,
+          "microComplete": false
+        }
+      ]
+    },
+    "rettich_radieschen": {
+      "name": "Rettich / Radieschen",
+      "query": "radishes raw",
+      "candidates": [
+        {
+          "fdcId": 169276,
+          "description": "Radishes, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.98,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 16,
+            "protein": 0.7,
+            "fat": 0.1,
+            "carbs": 3.4,
+            "fiber": 1.6,
+            "potassiumMg": 233,
+            "sodiumMg": 39
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 2747665,
+          "description": "Radishes, red, raw",
+          "dataType": "foundation_food",
+          "score": 0.97,
+          "publicationDate": "2025-12-18",
+          "per100": {
+            "kcal": 20,
+            "protein": 0.7,
+            "fat": 0.1,
+            "carbs": 4.1,
+            "fiber": 1.3,
+            "potassiumMg": 198,
+            "sodiumMg": 51
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 168451,
+          "description": "Radishes, oriental, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.97,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 18,
+            "protein": 0.6,
+            "fat": 0.1,
+            "carbs": 4.1,
+            "fiber": 1.6,
+            "potassiumMg": 227,
+            "sodiumMg": 21
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 170081,
+          "description": "Radishes, white icicle, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.96,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 14,
+            "protein": 1.1,
+            "fat": 0.1,
+            "carbs": 2.6,
+            "fiber": 1.4,
+            "potassiumMg": 280,
+            "sodiumMg": 16
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 321900,
+          "description": "Broccoli, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 32,
+            "protein": 2.6,
+            "fat": 0.3,
+            "carbs": 6.3,
+            "fiber": 2.4,
+            "potassiumMg": 303,
+            "sodiumMg": 36
+          },
+          "microComplete": false
+        }
+      ]
+    },
+    "fenchel": {
+      "name": "Fenchel",
+      "query": "fennel bulb raw",
+      "candidates": [
+        {
+          "fdcId": 2747655,
+          "description": "Fennel, bulb, raw",
+          "dataType": "foundation_food",
+          "score": 0.97,
+          "publicationDate": "2025-12-18",
+          "per100": {
+            "kcal": 27,
+            "protein": 0.9,
+            "fat": 0.1,
+            "carbs": 5.5,
+            "fiber": 2,
+            "potassiumMg": 332,
+            "sodiumMg": 49
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 169385,
+          "description": "Fennel, bulb, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.97,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 31,
+            "protein": 1.2,
+            "fat": 0.2,
+            "carbs": 7.3,
+            "fiber": 3.1,
+            "potassiumMg": 414,
+            "sodiumMg": 52
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 2727586,
+          "description": "Shallots, bulb, peeled, root removed, raw",
+          "dataType": "foundation_food",
+          "score": 0.6066666666666667,
+          "publicationDate": "2025-04-24",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 2727584,
+          "description": "Leeks, bulb and greens, root removed, raw",
+          "dataType": "foundation_food",
+          "score": 0.5966666666666667,
+          "publicationDate": "2025-04-24",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 169246,
+          "description": "Leeks, (bulb and lower leaf-portion), raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.5966666666666667,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 61,
+            "protein": 1.5,
+            "fat": 0.3,
+            "carbs": 14.2,
+            "fiber": 1.8,
+            "potassiumMg": 180,
+            "sodiumMg": 20
+          },
+          "microComplete": true
+        }
+      ]
+    },
+    "ingwer": {
+      "name": "Ingwer",
+      "query": "ginger root raw",
+      "candidates": [
+        {
+          "fdcId": 169231,
+          "description": "Ginger root, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.97,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 80,
+            "protein": 1.8,
+            "fat": 0.8,
+            "carbs": 17.8,
+            "fiber": 2,
+            "potassiumMg": 415,
+            "sodiumMg": 13
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 168583,
+          "description": "Wasabi, root, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.6366666666666666,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 109,
+            "protein": 4.8,
+            "fat": 0.6,
+            "carbs": 23.5,
+            "fiber": 7.8,
+            "potassiumMg": 568,
+            "sodiumMg": 17
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 169250,
+          "description": "Lotus root, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.6366666666666666,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 74,
+            "protein": 2.6,
+            "fat": 0.1,
+            "carbs": 17.2,
+            "fiber": 4.9,
+            "potassiumMg": 556,
+            "sodiumMg": 40
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 169974,
+          "description": "Burdock root, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.6366666666666666,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 72,
+            "protein": 1.5,
+            "fat": 0.1,
+            "carbs": 17.3,
+            "fiber": 3.3,
+            "potassiumMg": 308,
+            "sodiumMg": 5
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 2727586,
+          "description": "Shallots, bulb, peeled, root removed, raw",
+          "dataType": "foundation_food",
+          "score": 0.6066666666666667,
+          "publicationDate": "2025-04-24",
+          "per100": null,
+          "microComplete": false
+        }
+      ]
+    },
+    "mandarine": {
+      "name": "Mandarine",
+      "query": "tangerines mandarin oranges raw",
+      "candidates": [
+        {
+          "fdcId": 169105,
+          "description": "Tangerines, (mandarin oranges), raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.96,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 53,
+            "protein": 0.8,
+            "fat": 0.3,
+            "carbs": 13.3,
+            "fiber": 1.8,
+            "potassiumMg": 166,
+            "sodiumMg": 2
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 169106,
+          "description": "Tangerines, (mandarin oranges), canned, juice pack",
+          "dataType": "sr_legacy_food",
+          "score": 0.69,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 37,
+            "protein": 0.6,
+            "fat": 0,
+            "carbs": 9.6,
+            "fiber": 0.7,
+            "potassiumMg": 133,
+            "sodiumMg": 5
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 168184,
+          "description": "Tangerines, (mandarin oranges), canned, juice pack, drained",
+          "dataType": "sr_legacy_food",
+          "score": 0.6799999999999999,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 38,
+            "protein": 0.8,
+            "fat": 0,
+            "carbs": 9.4,
+            "fiber": 1.2,
+            "potassiumMg": 136,
+            "sodiumMg": 5
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 169924,
+          "description": "Tangerines, (mandarin oranges), canned, light syrup pack",
+          "dataType": "sr_legacy_food",
+          "score": 0.6799999999999999,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 61,
+            "protein": 0.5,
+            "fat": 0.1,
+            "carbs": 16.2,
+            "fiber": 0.7,
+            "potassiumMg": 78,
+            "sodiumMg": 6
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 746771,
+          "description": "Oranges, raw, navels",
+          "dataType": "foundation_food",
+          "score": 0.47,
+          "publicationDate": "2019-12-16",
+          "per100": {
+            "kcal": 47,
+            "protein": 0.9,
+            "fat": 0.1,
+            "carbs": 11.8,
+            "fiber": 2,
+            "potassiumMg": 166,
+            "sodiumMg": 9
+          },
+          "microComplete": false
+        }
+      ]
+    },
+    "weintrauben": {
+      "name": "Weintrauben",
+      "query": "grapes red green raw",
+      "candidates": [
+        {
+          "fdcId": 174683,
+          "description": "Grapes, red or green (European type, such as Thompson seedless), raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.89,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 69,
+            "protein": 0.7,
+            "fat": 0.2,
+            "carbs": 18.1,
+            "fiber": 0.9,
+            "potassiumMg": 191,
+            "sodiumMg": 2
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 2263890,
+          "description": "Grapes, red, seedless, raw",
+          "dataType": "foundation_food",
+          "score": 0.71,
+          "publicationDate": "2022-04-28",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 2263891,
+          "description": "Grapes, green, seedless, raw",
+          "dataType": "foundation_food",
+          "score": 0.71,
+          "publicationDate": "2022-04-28",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 2346412,
+          "description": "Grapes, red, seedless, raw",
+          "dataType": "foundation_food",
+          "score": 0.71,
+          "publicationDate": "2022-10-28",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 2346413,
+          "description": "Grapes, green, seedless, raw",
+          "dataType": "foundation_food",
+          "score": 0.71,
+          "publicationDate": "2022-10-28",
+          "per100": null,
+          "microComplete": false
+        }
+      ]
+    },
+    "honigmelone": {
+      "name": "Honigmelone",
+      "query": "melons honeydew raw",
+      "candidates": [
+        {
+          "fdcId": 2710816,
+          "description": "Melons, honeydew, raw",
+          "dataType": "foundation_food",
+          "score": 0.97,
+          "publicationDate": "2024-10-31",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 169911,
+          "description": "Melons, honeydew, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.97,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 36,
+            "protein": 0.5,
+            "fat": 0.1,
+            "carbs": 9.1,
+            "fiber": 0.8,
+            "potassiumMg": 228,
+            "sodiumMg": 18
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 327198,
+          "description": "Melons, cantaloupe, raw",
+          "dataType": "foundation_food",
+          "score": 0.6366666666666666,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 34,
+            "protein": 0.8,
+            "fat": 0.2,
+            "carbs": 8.2,
+            "fiber": 0.8,
+            "potassiumMg": 157,
+            "sodiumMg": 30
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 746770,
+          "description": "Melons, cantaloupe, raw",
+          "dataType": "foundation_food",
+          "score": 0.6366666666666666,
+          "publicationDate": "2019-12-16",
+          "per100": {
+            "kcal": 34,
+            "protein": 0.8,
+            "fat": 0.2,
+            "carbs": 8.2,
+            "fiber": 0.8,
+            "potassiumMg": 157,
+            "sodiumMg": 30
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 169092,
+          "description": "Melons, cantaloupe, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.6366666666666666,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 34,
+            "protein": 0.8,
+            "fat": 0.2,
+            "carbs": 8.2,
+            "fiber": 0.9,
+            "potassiumMg": 267,
+            "sodiumMg": 16
+          },
+          "microComplete": true
+        }
+      ]
+    },
+    "birne": {
+      "name": "Birne",
+      "query": "pears raw",
+      "candidates": [
+        {
+          "fdcId": 169118,
+          "description": "Pears, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.98,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 57,
+            "protein": 0.4,
+            "fat": 0.1,
+            "carbs": 15.2,
+            "fiber": 3.1,
+            "potassiumMg": 116,
+            "sodiumMg": 1
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 746773,
+          "description": "Pears, raw, bartlett",
+          "dataType": "foundation_food",
+          "score": 0.97,
+          "publicationDate": "2019-12-16",
+          "per100": {
+            "kcal": 57,
+            "protein": 0.4,
+            "fat": 0.2,
+            "carbs": 15.1,
+            "fiber": 3.1,
+            "potassiumMg": 87,
+            "sodiumMg": 7
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 167750,
+          "description": "Prickly pears, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.97,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 41,
+            "protein": 0.7,
+            "fat": 0.5,
+            "carbs": 9.6,
+            "fiber": 3.6,
+            "potassiumMg": 220,
+            "sodiumMg": 5
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 168177,
+          "description": "Pears, asian, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.97,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 42,
+            "protein": 0.5,
+            "fat": 0.2,
+            "carbs": 10.7,
+            "fiber": 3.6,
+            "potassiumMg": 121,
+            "sodiumMg": 0
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 167777,
+          "description": "Pears, raw, red anjou",
+          "dataType": "sr_legacy_food",
+          "score": 0.96,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 62,
+            "protein": 0.3,
+            "fat": 0.1,
+            "carbs": 14.9,
+            "fiber": 3,
+            "potassiumMg": 123,
+            "sodiumMg": 1
+          },
+          "microComplete": false
+        }
+      ]
+    },
+    "pfirsich": {
+      "name": "Pfirsich",
+      "query": "peaches raw",
+      "candidates": [
+        {
+          "fdcId": 325430,
+          "description": "Peaches, yellow, raw",
+          "dataType": "foundation_food",
+          "score": 0.97,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 42,
+            "protein": 0.9,
+            "fat": 0.3,
+            "carbs": 10.1,
+            "fiber": 1.5,
+            "potassiumMg": 122,
+            "sodiumMg": 13
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 169928,
+          "description": "Peaches, yellow, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.97,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 39,
+            "protein": 0.9,
+            "fat": 0.3,
+            "carbs": 9.5,
+            "fiber": 1.5,
+            "potassiumMg": 190,
+            "sodiumMg": 0
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 321900,
+          "description": "Broccoli, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 32,
+            "protein": 2.6,
+            "fat": 0.3,
+            "carbs": 6.3,
+            "fiber": 2.4,
+            "potassiumMg": 303,
+            "sodiumMg": 36
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 323505,
+          "description": "Kale, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 35,
+            "protein": 2.9,
+            "fat": 1.5,
+            "carbs": 4.4,
+            "fiber": 4.1,
+            "potassiumMg": 348,
+            "sodiumMg": 53
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 327357,
+          "description": "Nectarines, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 39,
+            "protein": 1.1,
+            "fat": 0.3,
+            "carbs": 9.2,
+            "fiber": 1.5,
+            "potassiumMg": 131,
+            "sodiumMg": 13
+          },
+          "microComplete": false
+        }
+      ]
+    },
+    "pflaume": {
+      "name": "Pflaume",
+      "query": "plums raw",
+      "candidates": [
+        {
+          "fdcId": 169949,
+          "description": "Plums, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.98,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 46,
+            "protein": 0.7,
+            "fat": 0.3,
+            "carbs": 11.4,
+            "fiber": 1.4,
+            "potassiumMg": 157,
+            "sodiumMg": 0
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 321900,
+          "description": "Broccoli, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 32,
+            "protein": 2.6,
+            "fat": 0.3,
+            "carbs": 6.3,
+            "fiber": 2.4,
+            "potassiumMg": 303,
+            "sodiumMg": 36
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 323505,
+          "description": "Kale, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 35,
+            "protein": 2.9,
+            "fat": 1.5,
+            "carbs": 4.4,
+            "fiber": 4.1,
+            "potassiumMg": 348,
+            "sodiumMg": 53
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 327357,
+          "description": "Nectarines, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 39,
+            "protein": 1.1,
+            "fat": 0.3,
+            "carbs": 9.2,
+            "fiber": 1.5,
+            "potassiumMg": 131,
+            "sodiumMg": 13
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 327699,
+          "description": "Strawberries, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 31,
+            "protein": 0.6,
+            "fat": 0.2,
+            "carbs": 7.6,
+            "fiber": 1.8,
+            "potassiumMg": 89,
+            "sodiumMg": 10
+          },
+          "microComplete": false
+        }
+      ]
+    },
+    "kirschen": {
+      "name": "Kirschen",
+      "query": "cherries sweet raw",
+      "candidates": [
+        {
+          "fdcId": 171719,
+          "description": "Cherries, sweet, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.97,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 63,
+            "protein": 1.1,
+            "fat": 0.2,
+            "carbs": 16,
+            "fiber": 2.1,
+            "potassiumMg": 222,
+            "sodiumMg": 0
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 2346399,
+          "description": "Cherries, sweet, dark red, raw",
+          "dataType": "foundation_food",
+          "score": 0.95,
+          "publicationDate": "2022-10-28",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 170008,
+          "description": "Onions, sweet, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.6366666666666666,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 32,
+            "protein": 0.8,
+            "fat": 0.1,
+            "carbs": 7.5,
+            "fiber": 0.9,
+            "potassiumMg": 119,
+            "sodiumMg": 8
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 168538,
+          "description": "Corn, sweet, white, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.6266666666666666,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 86,
+            "protein": 3.2,
+            "fat": 1.2,
+            "carbs": 19,
+            "fiber": 2.7,
+            "potassiumMg": 270,
+            "sodiumMg": 15
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 169303,
+          "description": "Sweet potato leaves, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.6266666666666666,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 42,
+            "protein": 2.5,
+            "fat": 0.5,
+            "carbs": 8.8,
+            "fiber": 5.3,
+            "potassiumMg": 508,
+            "sodiumMg": 6
+          },
+          "microComplete": false
+        }
+      ]
+    },
+    "feigen_getrocknet": {
+      "name": "Feigen, getrocknet",
+      "query": "figs dried uncooked",
+      "candidates": [
+        {
+          "fdcId": 326905,
+          "description": "Figs, dried, uncooked",
+          "dataType": "foundation_food",
+          "score": 0.97,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 249,
+            "protein": 3.3,
+            "fat": 0.9,
+            "carbs": 63.9,
+            "fiber": 9.8,
+            "potassiumMg": 680,
+            "sodiumMg": 10
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 746768,
+          "description": "Figs, dried, uncooked",
+          "dataType": "foundation_food",
+          "score": 0.97,
+          "publicationDate": "2019-12-16",
+          "per100": {
+            "kcal": 249,
+            "protein": 3.3,
+            "fat": 0.9,
+            "carbs": 63.9,
+            "fiber": 9.8,
+            "potassiumMg": 680,
+            "sodiumMg": 10
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 174665,
+          "description": "Figs, dried, uncooked",
+          "dataType": "sr_legacy_food",
+          "score": 0.97,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 249,
+            "protein": 3.3,
+            "fat": 0.9,
+            "carbs": 63.9,
+            "fiber": 9.8,
+            "potassiumMg": 680,
+            "sodiumMg": 10
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 174666,
+          "description": "Figs, dried, stewed",
+          "dataType": "sr_legacy_food",
+          "score": 0.6366666666666666,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 107,
+            "protein": 1.4,
+            "fat": 0.4,
+            "carbs": 27.6,
+            "fiber": 4.2,
+            "potassiumMg": 294,
+            "sodiumMg": 4
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 2758978,
+          "description": "Plums, dried (prunes), uncooked",
+          "dataType": "foundation_food",
+          "score": 0.6266666666666666,
+          "publicationDate": "2026-04-30",
+          "per100": null,
+          "microComplete": false
+        }
+      ]
+    },
+    "granatapfel": {
+      "name": "Granatapfel",
+      "query": "pomegranates raw",
+      "candidates": [
+        {
+          "fdcId": 169134,
+          "description": "Pomegranates, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.98,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 83,
+            "protein": 1.7,
+            "fat": 1.2,
+            "carbs": 18.7,
+            "fiber": 4,
+            "potassiumMg": 236,
+            "sodiumMg": 3
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 321900,
+          "description": "Broccoli, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 32,
+            "protein": 2.6,
+            "fat": 0.3,
+            "carbs": 6.3,
+            "fiber": 2.4,
+            "potassiumMg": 303,
+            "sodiumMg": 36
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 323505,
+          "description": "Kale, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 35,
+            "protein": 2.9,
+            "fat": 1.5,
+            "carbs": 4.4,
+            "fiber": 4.1,
+            "potassiumMg": 348,
+            "sodiumMg": 53
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 327357,
+          "description": "Nectarines, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 39,
+            "protein": 1.1,
+            "fat": 0.3,
+            "carbs": 9.2,
+            "fiber": 1.5,
+            "potassiumMg": 131,
+            "sodiumMg": 13
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 327699,
+          "description": "Strawberries, raw",
+          "dataType": "foundation_food",
+          "score": 0.48,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 31,
+            "protein": 0.6,
+            "fat": 0.2,
+            "carbs": 7.6,
+            "fiber": 1.8,
+            "potassiumMg": 89,
+            "sodiumMg": 10
+          },
+          "microComplete": false
+        }
+      ]
+    },
+    "zitrone": {
+      "name": "Zitrone",
+      "query": "lemons raw without peel",
+      "candidates": [
+        {
+          "fdcId": 167746,
+          "description": "Lemons, raw, without peel",
+          "dataType": "sr_legacy_food",
+          "score": 0.96,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 29,
+            "protein": 1.1,
+            "fat": 0.3,
+            "carbs": 9.3,
+            "fiber": 2.8,
+            "potassiumMg": 138,
+            "sodiumMg": 2
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 167749,
+          "description": "Lemon peel, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.47,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 47,
+            "protein": 1.5,
+            "fat": 0.3,
+            "carbs": 16,
+            "fiber": 10.6,
+            "potassiumMg": 160,
+            "sodiumMg": 6
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 169103,
+          "description": "Orange peel, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.47,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 97,
+            "protein": 1.5,
+            "fat": 0.2,
+            "carbs": 25,
+            "fiber": 10.6,
+            "potassiumMg": 212,
+            "sodiumMg": 3
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 2346406,
+          "description": "Cucumber, with peel, raw",
+          "dataType": "foundation_food",
+          "score": 0.46,
+          "publicationDate": "2022-10-28",
+          "per100": null,
+          "microComplete": false
+        },
+        {
+          "fdcId": 168409,
+          "description": "Cucumber, with peel, raw",
+          "dataType": "sr_legacy_food",
+          "score": 0.46,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 15,
+            "protein": 0.7,
+            "fat": 0.1,
+            "carbs": 3.6,
+            "fiber": 0.5,
+            "potassiumMg": 147,
+            "sodiumMg": 2
+          },
+          "microComplete": true
+        }
+      ]
+    },
+    "apfelmus_ungesuesst": {
+      "name": "Apfelmus, ungesüßt",
+      "query": "applesauce canned unsweetened",
+      "candidates": [
+        {
+          "fdcId": 167772,
+          "description": "Applesauce, canned, unsweetened, with added ascorbic acid",
+          "dataType": "sr_legacy_food",
+          "score": 0.9299999999999999,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 42,
+            "protein": 0.2,
+            "fat": 0.1,
+            "carbs": 11.3,
+            "fiber": 1.1,
+            "potassiumMg": 74,
+            "sodiumMg": 2
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 171695,
+          "description": "Applesauce, canned, unsweetened, without added ascorbic acid (Includes foods for USDA's Food Distribution Program)",
+          "dataType": "sr_legacy_food",
+          "score": 0.85,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 42,
+            "protein": 0.2,
+            "fat": 0.1,
+            "carbs": 11.3,
+            "fiber": 1.1,
+            "potassiumMg": 74,
+            "sodiumMg": 2
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 169099,
+          "description": "Orange juice, canned, unsweetened",
+          "dataType": "sr_legacy_food",
+          "score": 0.6266666666666666,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 47,
+            "protein": 0.7,
+            "fat": 0.1,
+            "carbs": 11,
+            "fiber": 0.3,
+            "potassiumMg": 184,
+            "sodiumMg": 4
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 167773,
+          "description": "Applesauce, canned, sweetened, with salt",
+          "dataType": "sr_legacy_food",
+          "score": 0.6166666666666666,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 76,
+            "protein": 0.2,
+            "fat": 0.2,
+            "carbs": 19.9,
+            "fiber": 1.2,
+            "potassiumMg": 61,
+            "sodiumMg": 28
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 171696,
+          "description": "Applesauce, canned, sweetened, without salt",
+          "dataType": "sr_legacy_food",
+          "score": 0.6166666666666666,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 68,
+            "protein": 0.2,
+            "fat": 0.2,
+            "carbs": 17.5,
+            "fiber": 1.2,
+            "potassiumMg": 75,
+            "sodiumMg": 2
+          },
+          "microComplete": true
+        }
+      ]
+    },
+    "popcorn_luft_ungesalzen": {
+      "name": "Popcorn (Luft, ungesalzen)",
+      "query": "snacks popcorn air-popped",
+      "candidates": [
+        {
+          "fdcId": 167959,
+          "description": "Snacks, popcorn, air-popped",
+          "dataType": "sr_legacy_food",
+          "score": 0.96,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 387,
+            "protein": 12.9,
+            "fat": 4.5,
+            "carbs": 77.8,
+            "fiber": 14.5,
+            "potassiumMg": 329,
+            "sodiumMg": 8
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 170246,
+          "description": "Snacks, popcorn, air-popped (Unsalted)",
+          "dataType": "sr_legacy_food",
+          "score": 0.95,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 382,
+            "protein": 12,
+            "fat": 4.2,
+            "carbs": 77.9,
+            "fiber": 15.1,
+            "potassiumMg": 301,
+            "sodiumMg": 4
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 169861,
+          "description": "Snacks, popcorn, home-prepared, oil-popped, unsalted",
+          "dataType": "sr_legacy_food",
+          "score": 0.6799999999999999,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 500,
+            "protein": 9,
+            "fat": 28.1,
+            "carbs": 58.1,
+            "fiber": 10,
+            "potassiumMg": 225,
+            "sodiumMg": 3
+          },
+          "microComplete": true
+        },
+        {
+          "fdcId": 170247,
+          "description": "Snacks, popcorn, oil-popped, white popcorn, salt added",
+          "dataType": "sr_legacy_food",
+          "score": 0.67,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 500,
+            "protein": 9,
+            "fat": 28.1,
+            "carbs": 57.2,
+            "fiber": 10,
+            "potassiumMg": 225,
+            "sodiumMg": 884
+          },
+          "microComplete": false
+        },
+        {
+          "fdcId": 167549,
+          "description": "Snacks, popcorn, oil-popped, microwave, regular flavor, no trans fat",
+          "dataType": "sr_legacy_food",
+          "score": 0.65,
+          "publicationDate": "2019-04-01",
+          "per100": {
+            "kcal": 583,
+            "protein": 7.3,
+            "fat": 43.5,
+            "carbs": 45.1,
+            "fiber": 8.1,
+            "potassiumMg": 182,
+            "sodiumMg": 909
+          },
+          "microComplete": true
+        }
+      ]
+    }
+  }
+}

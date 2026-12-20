@@ -19,7 +19,7 @@ berechnet, nicht geschätzt.
 | R11.10 | Sicherheit und Datenschutz | fertig: 2 hoch behoben, S-08 und S-10 nachgezogen; npm audit offen (Freigabe) | `sicherheit.md` |
 | R11.11 | Freemium und Monetarisierung | fertig: M-06/07/10 im Code behoben (nicht ausgerollt); Schranken als Betreiberentscheidung | `monetarisierung.md` |
 | R11.12 | Wettbewerbsvergleich | fertig | `wettbewerbsvergleich.md` |
-| R11.13 | Unabhängige Abschlussprüfung, volle Suite | Prüfung fertig: 0 kritisch, 5 mittel behoben (3f3c6e2); Volllauf läuft | `abschlussbericht.md` |
+| R11.13 | Unabhängige Abschlussprüfung, volle Suite | fertig: 0 kritisch, 5 mittel behoben; Volllauf 6 869 / 6 912 bestanden, 3 = Prüfaufbau (in R12.0 behoben), 40 bedingt übersprungen | `abschlussbericht.md` |
 
 ## Verlauf
 - 20.12.: Start R11, Stand geprüft (keine Zwischenänderungen seit `077b5a8`).

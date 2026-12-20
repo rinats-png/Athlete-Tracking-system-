@@ -1,0 +1,28 @@
+{
+  "stufe": "breiten",
+  "ansichten": 792,
+  "befunde": [
+    {
+      "route": "/ernaehrung",
+      "breite": 1280,
+      "lang": "de",
+      "art": "konsole",
+      "wert": [
+        "netz http://127.0.0.1:4206/assets/NutritionScreen-CUKjRHYf.js net::ERR_ABORTED",
+        "Error handled by React Router default ErrorBoundary: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:4206/assets/NutritionScreen-CUKjRH",
+        "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:4206/assets/NutritionScreen-CUKjRHYf.js"
+      ]
+    },
+    {
+      "route": "/plan/heute",
+      "breite": 1440,
+      "lang": "de",
+      "art": "konsole",
+      "wert": [
+        "netz http://127.0.0.1:4206/assets/gear-Bgu-GMgu.js net::ERR_ABORTED",
+        "netz http://127.0.0.1:4206/assets/bits-BwkQUJNX.js net::ERR_ABORTED",
+        "netz http://127.0.0.1:4206/assets/repCounter-BY4Alw70.js net::ERR_ABORTED"
+      ]
+    }
+  ]
+}

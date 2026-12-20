@@ -53,7 +53,10 @@ export const FOOD_SOURCES: Record<FoodSourceId, FoodSource> = {
     id: 'bls',
     short: 'BLS',
     name: 'Bundeslebensmittelschlüssel (Max Rubner-Institut)',
-    licence: 'Kostenpflichtige Nutzungslizenz des MRI. Derzeit NICHT lizenziert — kein Eintrag stammt von dort.',
+    // Bis Version 3.02 kostenpflichtig. Version 4.0 (Dezember 2025) steht laut
+    // Herausgeber «kostenfrei und ohne Lizenzbarrieren» bereit (blsdb.de, FAQ 17);
+    // der DOI-Eintrag 10.25826/Data20251217-134202-0 nennt CC BY 4.0 (geprüft 20.12.2026).
+    licence: 'Version 4.0 unter CC BY 4.0: frei nutzbar mit Namensnennung. Derzeit nicht eingebunden — kein Eintrag stammt von dort.',
     url: 'https://www.blsdb.de',
     quality: 'Deutsche Referenztabelle, auf den deutschen Markt bezogen.',
   },
