@@ -129,4 +129,21 @@ test.describe('Export und Import im Profil (V11)', () => {
     await expect(page.getByRole('alert')).toContainText('kein KYDON-Export')
     expect(await storedName(page)).toBe('Unberuehrt')
   })
+
+  // R11.10 S-10: Importe lesen keine Datei über 25 MB ein — weder die
+  // Sicherung im Profil noch die CSV-Tabelle. Die Datei wird gar nicht erst
+  // in den Arbeitsspeicher gelesen; der Bestand bleibt unberührt.
+  test('eine zu grosse Importdatei wird vor dem Einlesen abgewiesen', async ({ page }) => {
+    await openGuest(page)
+    await nameAthlete(page, 'Grenzfall')
+    const big = Buffer.alloc(25 * 1024 * 1024 + 1, 0x20)
+    await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    await page.getByLabel('Importieren').setInputFiles({ name: 'riesig.json', mimeType: 'application/json', buffer: big })
+    await expect(page.getByRole('alert')).toContainText('Die Datei ist zu groß.')
+    expect(await storedName(page)).toBe('Grenzfall')
+
+    await page.goto('/profil/import', { waitUntil: 'domcontentloaded' })
+    await page.setInputFiles('input[type="file"]', { name: 'riesig.csv', mimeType: 'text/csv', buffer: big })
+    await expect(page.getByText('Die Datei ist zu groß.')).toBeVisible()
+  })
 })

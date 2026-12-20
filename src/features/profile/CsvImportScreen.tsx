@@ -16,6 +16,7 @@ import {
   type CsvTable,
 } from '@/lib/csvImport'
 import { pick } from '@/i18n/pick'
+import { importFileTooBig } from '@/domain/fileLimits'
 
 /**
  * Werte aus einer Tabelle übernehmen (Excel-Export als CSV).
@@ -37,6 +38,11 @@ export function CsvImportScreen() {
   const [written, setWritten] = useState<number | null>(null)
 
   const read = (file: File) => {
+    if (importFileTooBig(file.size)) {
+      setTable(null)
+      setError('file.err.too_big')
+      return
+    }
     void file.text().then((text) => {
       const parsed = parseCsv(text)
       if (!parsed) {

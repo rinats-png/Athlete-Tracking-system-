@@ -22,6 +22,7 @@ import { buildDiagnosticProfile, type RankedTest } from '@/domain/diagnosticProf
 import { parseCsv, previewImport, suggestRoles } from '@/lib/csvImport'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
+import { importFileTooBig } from '@/domain/fileLimits'
 
 /**
  * Der Einstieg (Konzept §3).
@@ -115,6 +116,7 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
     athleteNames: [],
   }))
   const [csvCount, setCsvCount] = useState<number | null>(null)
+  const [csvTooBig, setCsvTooBig] = useState(false)
   const [csvRows, setCsvRows] = useState<{ day: string; testSlug: string; value: number }[]>([])
   const patch = (next: Partial<Draft>) => setDraft((d) => ({ ...d, ...next }))
 
@@ -271,6 +273,12 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
   }
 
   const readCsv = (file: File) => {
+    setCsvTooBig(importFileTooBig(file.size))
+    if (importFileTooBig(file.size)) {
+      setCsvCount(null)
+      setCsvRows([])
+      return
+    }
     void file.text().then((text) => {
       const table = parseCsv(text)
       if (!table) {
@@ -515,6 +523,11 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
                   }}
                 />
               </label>
+              {csvTooBig && (
+                <p role="alert" className="mt-1 text-[13px] text-critical">
+                  {t('file.err.too_big')}
+                </p>
+              )}
               {csvCount != null && (
                 <p role="status" className="mt-1 text-[13px] text-ink-secondary">
                   {csvCount === 0

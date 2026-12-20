@@ -16,7 +16,7 @@ wiederholt deren Inhalt nicht.
 | Anmeldung, Sitzung, Passwort | `src/lib/supabase/auth.ts`, `client.ts`, `session.ts`, `features/auth/*` gelesen; Prüffälle | **S-02** (Passwort vergessen endete im Nichts) — behoben |
 | Nutzerdatentrennung (RLS) | `npm run security` → `auditPolicies.mjs`: **keine Befunde**; `entitlements` nur `user_id = auth.uid()` (`20260829120600_rls.sql:284`); alle Tabellen nach 24.09. mit RLS in derselben Migration und `on delete cascade` auf `auth.users` | in Ordnung (statisch) |
 | Edge Functions | alle zehn gelesen: Wer kommt aus dem JWT, nie aus dem Körper; CORS mit fester Liste; Webhook mit HMAC, konstanter Zeit, 5 min Toleranz | **S-01**, **S-05** behoben; S-08 behoben (Integration); S-09 offen (Vorschlag) |
-| Eingabevalidierung Client | Import (zod, Formatkennung), CSV, Planimport (Grösse begrenzt), Fotos (verkleinert, Grenze) | S-10 (ohne Grössengrenze) offen, niedrig |
+| Eingabevalidierung Client | Import (zod, Formatkennung), CSV, Planimport (Grösse begrenzt), Fotos (verkleinert, Grenze) | S-10 behoben (25 MB, `domain/fileLimits.ts`) |
 | Personen-/Gesundheitsdaten im Gerät | Schlüsselliste `kydon.*`; Gesundheitsschicht verschlüsselt (`lib/health/crypto`); Abmelden behält Bestand (§32), «Abmelden und leeren» räumt Präfix + IndexedDB + Gesundheitsschlüssel | **S-04** behoben |
 | Kameradaten | `getUserMedia` nur in `CameraCounter.tsx:195` (Video) und `PunchCounter.tsx:45` (Audio); Modell lokal (`/models`, `/mediapipe`); gespeichert werden nur Kennzahlen (`barPathSummarySchema`, Laufanalyse); kein `MediaRecorder`, kein Upload von Bild/Video/Landmarken | in Ordnung |
 | Belegbilder | gehen mit dem Ergebnis in den Abgleich (`athlete_documents`) — so steht es in der Datenschutzerklärung (`legal/texts.ts:83`); der Quelltextkommentar in `lib/photo.ts` sagte das Gegenteil | **S-07** (Kommentar) behoben |
@@ -112,11 +112,16 @@ Freigabe durch den Koordinator.
 und jüngste Zeile zuerst — kommt je eine weitere Leseregel auf `entitlements`
 dazu, öffnet sonst womöglich ein fremdes Kundenkonto.
 
-**S-10 — Importe ohne Grössengrenze** · *offen*
+**S-10 — Importe ohne Grössengrenze** · *behoben*
 `ProfileScreen.tsx:70`, `CoachSettings.tsx:196`, `CsvImportScreen.tsx:40`
 lesen Dateien ohne Grenze ein (Plan- und Trainingsimport haben eine). Folge
 nur für das eigene Gerät (Tab hängt). Vorschlag: Grenze wie
 `PLAN_FILE_MAX_BYTES` plus Fehlertext in 8 Sprachen.
+*Umgesetzt:* gemeinsame Grenze `IMPORT_FILE_MAX_BYTES` (25 MB,
+`src/domain/fileLimits.ts`) für Sicherung, Übergabe, CSV-Import, CSV im
+Einstieg und Trainingslog; die Datei wird bei Überschreitung gar nicht erst
+gelesen. Fehlertext ist der vorhandene `file.err.too_big` (8 Sprachen).
+Prüffall: `tests/r11-konto-daten.spec.ts` „eine zu grosse Importdatei …“.
 
 **S-11 — Sitzungstoken im localStorage** · *bewusst, kein Fix*
 `kydon.auth` (supabase-js-Vorgabe für SPAs). Schutz davor ist die CSP ohne

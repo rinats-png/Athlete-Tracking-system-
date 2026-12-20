@@ -39,6 +39,7 @@ import { introEnabled, setIntroEnabled } from '@/features/intro/introPreference'
 import { ageFromBirthDate, formatDate } from '@/lib/format'
 import type { Sex } from '@/types/domain'
 import { useLocale } from '@/features/shared/useLocale'
+import { importFileTooBig } from '@/domain/fileLimits'
 
 export function ProfileScreen() {
   const { t } = useTranslation()
@@ -67,6 +68,7 @@ export function ProfileScreen() {
   }
 
   const upload = (file: File) => {
+    if (importFileTooBig(file.size)) return setImportError('file.err.too_big')
     void file.text().then((text) => {
       // `importJson` liefert einen Befund, kein Wahrheitswert. Die frühere
       // Prüfung `!importJson(text)` war auf ein Objekt immer falsch — ein

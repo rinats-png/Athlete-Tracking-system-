@@ -9,9 +9,7 @@ import { exerciseByKey } from '@/data/exercises'
 import { parseWorkoutExport, type WorkoutImportReport } from '@/domain/workoutImport'
 import { formatDate, formatNumber } from '@/lib/format'
 import { pick } from '@/i18n/pick'
-
-/** Grösste CSV, die gelesen wird. Ein Strong-Export über zehn Jahre liegt unter 10 MB. */
-const MAX_BYTES = 25 * 1024 * 1024
+import { importFileTooBig } from '@/domain/fileLimits'
 
 /**
  * Trainingslog aus Strong oder Hevy übernehmen (`domain/workoutImport.ts`).
@@ -29,7 +27,7 @@ export function WorkoutImportPanel() {
 
   const read = (file: File) => {
     setAdded(null)
-    if (file.size > MAX_BYTES) {
+    if (importFileTooBig(file.size)) {
       setReport(null)
       setError(true)
       return

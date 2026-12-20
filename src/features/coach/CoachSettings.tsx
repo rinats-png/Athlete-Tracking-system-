@@ -10,6 +10,7 @@ import { downloadFile } from '@/lib/export/csv'
 import { ConsentForm, ConsentPanel } from './ConsentPanel'
 import type { HandoverOutcome } from '@/lib/store/handover'
 import type { AppLocale } from '@/types/domain'
+import { importFileTooBig } from '@/domain/fileLimits'
 
 /**
  * Rolle des Geräts und Verwaltung der betreuten Athleten.
@@ -36,6 +37,7 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
   } = useAppData()
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null)
   const [handover, setHandover] = useState<HandoverOutcome | null>(null)
+  const [handoverTooBig, setHandoverTooBig] = useState(false)
 
   return (
     <Panel>
@@ -193,11 +195,18 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
                     const file = event.target.files?.[0]
                     event.target.value = ''
                     if (!file) return
+                    setHandoverTooBig(importFileTooBig(file.size))
+                    if (importFileTooBig(file.size)) return setHandover(null)
                     const outcome = importAthleteJson(await file.text())
                     setHandover(outcome)
                   }}
                 />
               </label>
+              {handoverTooBig && (
+                <p role="alert" className="mt-2 text-[12px] text-critical">
+                  {t('file.err.too_big')}
+                </p>
+              )}
               {handover && (
                 <p className="mt-2 text-[12px] text-ink-secondary">
                   {handover.ok
