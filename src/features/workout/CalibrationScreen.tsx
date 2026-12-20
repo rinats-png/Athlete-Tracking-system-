@@ -8,7 +8,8 @@ import { finishSession, mainCounter, startSession, stepSession, type MotionSessi
 import { evaluateReference, finishReferenceRecording, REFERENCE_LIMITS, type ReferenceAttempt, type ReferenceRepsV1, type ViewSample } from '@/domain/referenceReps'
 import { poseModelId } from '@/domain/motionRecord'
 import { startPipeline, stepPipeline, STANDARD_METHOD } from '@/domain/motionPipeline'
-import { loadPoseDetector, type PoseDetector } from '@/lib/pose'
+import { fallBackToCpu, GL_LOST, loadPoseDetector, type PoseDetector } from '@/lib/pose'
+import { shouldFallBackToCpu } from '@/lib/camera/adaptive'
 import { useWakeLock } from '@/lib/useWakeLock'
 import { formatNumber } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
@@ -132,6 +133,8 @@ export function CalibrationScreen() {
     let frameTime: 'capture' | 'callback' | null = null
     let lastTime = -Infinity
     let goodSince: number | null = null
+    let errorsInRow = 0
+    let switchingToCpu = false
     let state = startCalibration()
     // R12.19a: dieselbe Vorverarbeitung wie Zähler und Prüfstand (Skelettmodul, `domain/motionPipeline`).
     let pipe = startPipeline()
@@ -204,13 +207,28 @@ export function CalibrationScreen() {
         lastTime = now
         let lm: Landmark[] | null = null
         const aspect = (v.videoWidth || 4) / (v.videoHeight || 3)
+        const active = detector
         try {
-          const res = detector.detectPose(v, now)
+          const res = active.detectPose(v, now)
           const step = stepPipeline(pipe, { t: now / 1000, aspect, image: res?.image ?? null, world: res?.world ?? null })
           pipe = step.state
           lm = step.frame.points[STANDARD_METHOD]
-        } catch {
+          errorsInRow = 0
+        } catch (e) {
           lm = null
+          errorsInRow++
+          // Wie im Zähler (R12.19e): GPU ausgefallen → GPU-Erkennung schließen, mit der CPU weiter.
+          if (!switchingToCpu && (shouldFallBackToCpu(errorsInRow, active.info.delegate) || (errorsInRow >= 3 && e instanceof Error && e.message === GL_LOST))) {
+            switchingToCpu = true
+            detector = null
+            fallBackToCpu(active, e instanceof Error ? e.message : String(e))
+              .then((cpu) => {
+                if (!stopped) detector = cpu
+              })
+              .catch(() => {
+                if (!stopped) setStage('unsupported')
+              })
+          }
         }
         const before = state
         state = pushCalibrationFrame(state, now / 1000, lm, aspect)

@@ -384,11 +384,11 @@ Behebungen: **8/8 bestanden**. Letzte Läufe am Endstand (`--workers=2`):
 
 | Nr. | Punkt | Warum offen |
 |---|---|---|
-| V1 | **Worker für das Lauf-Fehlerband** (`errorBandForVideo`, `errorBandFrontal`). Reine Fachlogik in `src/domain`, ohne DOM — passt in einen Modul-Worker (`new Worker(new URL(…), { type: 'module' })`, Vite kann das ohne Zusatz). Nimmt die restlichen 200–650 ms-Stücke aus dem Hauptfaden. | Kein Worker-Muster im Bestand; neue Bauart → Freigabe des Koordinators. |
+| V1 | **Worker für das Lauf-Fehlerband** (`errorBandForVideo`, `errorBandFrontal`). Reine Fachlogik in `src/domain`, ohne DOM — passt in einen Modul-Worker (`new Worker(new URL(…), { type: 'module' })`, Vite kann das ohne Zusatz). Nimmt die restlichen 200–650 ms-Stücke aus dem Hauptfaden. | **Erledigt in R12.19e** (§12.5), gemessen besser, mit Prüffall unter der CSP. |
 | V2 | `JumpFrameEditor.tsx:53–80`: tippt man «weiter», während ein Bild noch gesucht wird, bricht die alte Ladeschleife ab (`alive = false`) und die neue startet nicht (`busy` noch gesetzt). **Das gezeigte Bild bleibt beim vorigen Index stehen**, die Bildnummer zeigt den neuen — eine Marke kann so auf ein anderes Bild gesetzt werden als das gezeigte. Kein Leck, ein Messfehler-Risiko. | **Erledigt in Teil 2** (§11.2), mit Prüffall. |
 | V3 | Erkennungs-Einzelstücke beim Verlassen schliessen oder behalten (Abschnitt 4.4). Die Zeitachse über mehrere Videos (Nr. 1) gehört eigentlich in `lib/pose.ts` selbst. | Kamera-Paket (`lib/pose.ts`). |
 | V4 | `tests/loading.spec.ts` liest das Budget aus dem festen `dist/assets/`, nicht aus `KYDON_DIST`. Am eigenen Prüfbau prüft der Fall damit womöglich einen fremden oder alten Bau. | **Erledigt in Teil 2** (§11.2). |
-| V5 | Vorabspeicher lädt alle Bewegungs-Teilpakete (130 KB gz) bei jeder Installation (Abschnitt 2.1). | Abwägung «ohne Netz» gegen Datenvolumen; Betreiberentscheidung. |
+| V5 | Vorabspeicher lädt alle Bewegungs-Teilpakete (130 KB gz) bei jeder Installation (Abschnitt 2.1). | **Entschieden in R12.19e** (§12.7): bleiben (3,3 % des Vorabspeichers). |
 | V6 | **Gescheiterter Modellabruf** (Nr. 8): in `lib/pose.ts` das Modell zuerst selbst holen (`fetch` über den Laufzeit-Cache) und als `modelAssetBuffer` übergeben. Scheitert der Abruf, entsteht gar keine Erkennungs-Instanz. Scheitert danach die Erzeugung (GPU), die halbe Instanz mit `close()` abbauen, bevor der CPU-Rückfall startet. Prüffall: Sprung mit gesperrter Modelladresse × 3, Intervalle und Listener bleiben gleich. | **Erledigt in Teil 2** (§11.2, Nr. 8). |
 | V7 | `jumpRun.ts:42` meldet seinen Abbruch-Hörer am Signal nicht ab. Ohne Wirkung, weil jede Analyse ein eigenes Signal hat, das mit ihr verfällt; der Ordnung halber beim nächsten Eingriff mitnehmen. | **Erledigt in Teil 2** (§11.2). |
 
@@ -559,7 +559,7 @@ abgeschaltet).
 | Nr. | Schwere | Ort | Befund | Vorschlag |
 |---|---|---|---|---|
 | T2-3 | **hoch** | `public/_headers:41` (CSP), betroffen `src/lib/videoPose.ts:128`, `src/lib/videoFrames.ts:69` | **Videoanalyse im Betrieb gesperrt.** Die Content-Security-Policy setzt `default-src 'self'` und kein `media-src`. Laufanalyse, Hantelweg und Sprung öffnen das gewählte Video als `blob:`-Adresse; das fällt unter `media-src` → `default-src 'self'` und wird gesperrt. Nachgestellt mit **genau dieser Kopfzeile** (Headless-Chromium, Video aus `MediaRecorder`, `<video src="blob:…">`): `MediaError` 4, Verstoß «media-src blob:» («Loading media from 'blob:…' violates … default-src 'self'. Note that 'media-src' was not explicitly set»). Mit zusätzlich `media-src 'self' blob:` lädt dasselbe Video. **Im App-Ablauf bestätigt** (Prüfbau, Dokument mit dieser CSP, Sprung-Bildschirm, WebM-Video): das gewählte Video öffnet nicht, «Auswerten» erscheint nicht; ohne CSP und mit `media-src 'self' blob:` erscheint es (`teil2-csp-video.json`). Kein Prüffall sah das, weil der Prüfserver `_headers` nicht ausliefert. | `media-src 'self' blob:` in die CSP; dazu ein Satz in `tests/security.spec.ts` (`media-src` enthält `blob:`, sonst nichts Fremdes). Sicherheitskopfzeile → Freigabe des Koordinators. Vor der nächsten Auslieferung mit Videoanalyse nötig. |
-| T2-4 | niedrig | `src/features/workout/CameraCounter.tsx:323–335`, `src/lib/pose.ts:327–359` | Versagt die GPU erst **während** des Zählens (dreimal hintereinander), rechnet der Zähler mit einer neuen CPU-Erkennung weiter; die kaputte GPU-Erkennung bleibt aber im Einzelstück-Speicher. Das nächste Öffnen nimmt wieder sie, scheitert dreimal und fällt erneut zurück; beide Instanzen bleiben bis zum Neuladen (≈ +120 MB). Im Prüfaufbau nicht auslösbar (GPU versagt dort beim Anlegen, nicht im Lauf). | Nach dem Rückfall die GPU-Erkennung schließen (`close()` nimmt sie aus dem Speicher) oder die Einstellung für die Sitzung auf CPU setzen. Klein, braucht aber einen Prüffall mit eingespieltem Laufzeitfehler. |
+| T2-4 | niedrig | `src/features/workout/CameraCounter.tsx:323–335`, `src/lib/pose.ts:327–359` | Versagt die GPU erst **während** des Zählens (dreimal hintereinander), rechnet der Zähler mit einer neuen CPU-Erkennung weiter; die kaputte GPU-Erkennung bleibt aber im Einzelstück-Speicher. Das nächste Öffnen nimmt wieder sie, scheitert dreimal und fällt erneut zurück; beide Instanzen bleiben bis zum Neuladen (≈ +120 MB). Im Prüfaufbau nicht auslösbar (GPU versagt dort beim Anlegen, nicht im Lauf). | Nach dem Rückfall die GPU-Erkennung schließen (`close()` nimmt sie aus dem Speicher) oder die Einstellung für die Sitzung auf CPU setzen. Klein, braucht aber einen Prüffall mit eingespieltem Laufzeitfehler. **Erledigt in R12.19e** (§12.1). |
 | V1 | — | Teil 1 | Worker für das Lauf-Fehlerband | bleibt Vorschlag (Teil 2 baut keinen Worker). |
 
 ### 11.5 Akku und Wärme: Werkzeug im Prüfmodus (Stufe 2–3, Telefonmessung offen)
@@ -633,4 +633,253 @@ Telefon.
   Tasks, Bildrate), Bewegungsdaten-Speicher v49 (Größe je Eintrag,
   ungünstigster Bestand, Migration großer Bestände), Band nach V1.
 - V1 (Worker), V3 (Einzelstücke beim Verlassen), V5 (Vorabspeicher):
-  unverändert.
+  unverändert. Nachtrag R12.19e: T2-4, V1 und V5 erledigt (§12), V3 offen.
+
+## 12. R12.19e: GPU-Ausfall, Belastungstests, technische Restpunkte
+
+Messreihen: `design/redesign/r12/performance/r1219e/`. Messrechner geteilt,
+Last 30–65 (absolute Zeiten dadurch etwa 6× zu hoch; Zähler und Trends
+davon unberührt). Browser: Chromium 158 headless, künstliche Kamera.
+
+### 12.1 T2-4 behoben: GPU fällt während der Erkennung aus
+
+**Ursache, genauer als in §11.4:** Verliert die Erkennung ihren
+WebGL-Kontext (GPU-Prozess neu gestartet, Treiber, Speicherdruck), wirft
+MediaPipe **keinen** Fehler — `detectForVideo` liefert still keine
+Körperpunkte. Der Zähler meldete «keine Person», der CPU-Rückfall (drei
+Fehler in Folge) sprang nie an, und die kaputte Erkennung blieb als
+Einzelstück im Speicher; jedes neue Öffnen nahm wieder sie.
+
+**Behebung (`src/lib/pose.ts`, klein und abgegrenzt):**
+
+- `glOf(task)` findet den WebGL-Kontext der Instanz (Graph-Runner →
+  WASM-Modul → `ctx`). Jede Erkennung prüft je Bild `isContextLost()` und
+  wirft dann `GL_LOST`.
+- `fallBackToCpu(defekt, grund)`: merkt «GPU in dieser Sitzung ausgefallen»
+  (danach legt `auto` gleich CPU an, auch für die Videoanalyse), schließt die
+  defekte Erkennung und lädt dieselbe Einstellung auf CPU.
+- `closeWithGl`: nach `close()` den Kontext über `WEBGL_lose_context`
+  freigeben (der Browser gibt ihn sonst erst mit dem Speicherbereinigen
+  frei); gilt auch für halb angelegte Instanzen (`closeHalfMade`).
+- `close()` löscht den Einzelstück-Eintrag nur, wenn er noch derselbe ist
+  (sonst hätte ein später geschlossenes altes Versprechen die neue
+  CPU-Erkennung ausgetragen).
+- `CameraCounter.tsx` und `CalibrationScreen.tsx` fallen bei
+  `GL_LOST` (dreimal in Folge) oder dem bisherigen Kriterium zurück; scheitert
+  auch CPU: «nicht unterstützt».
+
+**Geprüfte Freigabewege:** Modellinstanzen (Einzelstück, `close`),
+WebGL-Kontexte (erzeugt/lebend gezählt), Videoelemente im DOM, MediaStreams
+und Spuren («live»), Listener (CDP), rAF und Bild-Rückrufe in Ruhe,
+Intervalle, Ladeskripte, blob:-Adressen, abgebrochene Initialisierung,
+GPU↔CPU-Wechsel. Dabei **neu gefunden und behoben**:
+`src/lib/videoPose.ts` ließ nach Ende/Stillstand/Abbruch einen
+`requestVideoFrameCallback` offen — je Videoanalyse +1 (Gegenprobe alter
+Bau: 1 → 10 in 10 Analysen; neu: 0). `cleanup()` meldet ihn jetzt ab.
+
+| GPU fällt im Lauf aus, 20 bzw. 10 Zyklen | alter Bau 090cfa7 | neu |
+|---|---|---|
+| erholt (neue Erkennung rechnet weiter) | **0 / 10** | **20 / 20** |
+| lebende WebGL-Kontexte nach dem Zyklus | 0 (Erkennung bleibt ohne Kontext) | 1 |
+| angelegte Erkennungen | 1 (die kaputte, immer wieder genommen) | 21 = 1 + je Ausfall genau 1 |
+| Intervalle, Knoten, Listener | flach | flach (4 / 565 / 231) |
+
+### 12.2 Belastungstests (`tests/r12Belastung.spec.ts`)
+
+Je Ablauf 20 Zyklen ohne Neuladen; nach jedem Zyklus 1 s Ruhe, GC ×2,
+1,5 s warten, GC, messen; danach «Speicherdruck kritisch»
+(`Memory.simulatePressureNotification`) und RSS erneut. Leck-Regel
+(`tests/belastungTrend.ts`): nach 2 Einschwing-Zyklen Steigung der
+kleinsten Quadrate > Mindeststeigung und > 3 Standardfehler, ≥ 2/3 der
+Schritte steigend, Viertel-Unterschied > 2× Reststreuung. Abläufe:
+Kamerazähler, Videoanalyse (Laufanalyse mit Modell), GPU-Ausfall im Lauf,
+GPU beim Anlegen gesperrt, Modell nicht ladbar, Kamera verweigert, Schließen
+während der Initialisierung; dazu ein reiner Test der Leck-Regel.
+
+**Leck oder verzögerte Freigabe — Befund:**
+
+| Größe | Verlauf (Kamera, 20 Zyklen) | Einordnung |
+|---|---|---|
+| JS-Heap (`usedSize`) | 16,0 → 16,9 MB, +0,05 MB/Zyklus, abflachend (letzte 10 Zyklen +0,02) | **kein Seitenleck**: wächst in *jedem* Ablauf gleich, auch bei «Kamera verweigert» (nur Navigation). Schnappschuss Zyklus 6 → 16: +755 KB = 521 KB übersetzter Code (Nachoptimierung), 192 KB Browser-Puffer (Netzwerkprotokoll der Prüfverbindung, Leistungs- und Verlaufseinträge), **38 KB JS-Objekte** (≈ 4 KB/Zyklus, Ursache nicht zugeordnet) |
+| Renderer-RSS ohne Druck | 521 → 830 MB, flacht ab Zyklus 16 ab | verzögerte Freigabe: mit Speicherdruck je Zyklus über 30 Zyklen **430–437 MB flach** (+0,15 MB/Zyklus, unter der Auflösung) |
+| GPU-Prozess-RSS | 160–167 MB | flach |
+| DOM-Knoten / Listener | 565–566 / 231–232 | flach |
+| localStorage | 42 663 Zeichen, gleich | flach |
+
+Gewertet werden daher: JS-Objekte aus dem Heap-Schnappschuss
+(Schwelle 10 KB/Zyklus), RSS nach Speicherdruck, Knoten, Listener, dazu je
+Zyklus exakt: 0 Spuren «live», 0 offene Bild-Rückrufe, 0 rAF in Ruhe,
+0 blob:, 0 Ladeskripte, Intervalle und lebende Kontexte nicht über dem
+Stand nach dem Einschwingen. `heapMb` und RSS ohne Druck werden nur
+berichtet (Begründung im Prüffall bei `NUR_BERICHT`). Keine Schwelle wurde
+gelockert, um einen Befund zu verdecken: die erste Fassung wertete `heapMb`
+und schlug in allen 7 Abläufen an; der Schnappschuss zeigt, dass es nicht die
+Seite ist.
+
+**Spitze und bleibender Rest** (endgültiger Bau, 20 Zyklen, Last 15–25;
+`final-*.json`). JS-Objekte = Schnappschuss nach GC, Zyklus 3 → 20;
+RSS ohne Druck Anfang → Ende (Spitze), danach mit Druck:
+
+| Ablauf | JS-Objekte KB (Steigung/Zyklus) | Heap MB | Renderer-RSS MB | nach Druck | Erkennungen, Kontexte, Spuren |
+|---|---|---|---|---|---|
+| Kamera | 6 696 → 6 732 (+2,4) | 15,3 → 16,9 | 522 → 458 (522) | 465 | 1 angelegt, 1 lebend, 0 von 20 Spuren live |
+| Videoanalyse | 5 979 → 6 199 (**+13,5**, stufig) | 13,6 → 15,1 | 471 → 475 (480) | 481 | 1, 1, – ; 0 offene Bild-Rückrufe |
+| GPU-Ausfall im Lauf | 6 514 → 6 472 (−1,7) | 15,0 → 17,1 | 484 → 611 (611) | 619 (**+2,6/Zyklus**) | 21 angelegt, 1 lebend; 20/20 erholt |
+| GPU beim Anlegen gesperrt | 5 693 → 5 692 (+0,2) | 12,8 → 14,8 | 535 → 635 (637) | 638 | 40 angelegt und abgebaut, 0 Kontexte |
+| Modell nicht ladbar | 4 934 → 4 945 (+0,5) | 10,7 → 11,8 | 299 → 304 | 307 | 0; 20 Abrufe |
+| Kamera verweigert | 5 657 → 5 663 (+0,3) | 12,2 → 13,5 | 310 → 308 | 314 | 0, 0 Spuren |
+| Schließen in der Initialisierung | 6 439 → 6 684 (+4,5) | 12,2 → 16,2 | 310 → 441 | 447 | 1, 0 Spuren live |
+
+Alle 7 Abläufe und der Regeltest bestehen. **Zwei Reste, nicht behoben:**
+
+- **Videoanalyse +13,5 KB JS-Objekte je Analyse**, stufig (Verdopplungen
+  eines Feldes). Halter laut Schnappschuss (`BELASTUNG_DIFF=1`,
+  `final-video-objekte-diff.json`): die Handle-Tabellen der WebGL-Schicht in
+  der WASM-Laufzeit der Erkennungsbibliothek (`GL.textures`,
+  `GL.framebuffers`, `GL.syncs`). Sie vergibt je Bild neue Nummern und gibt
+  sie nie wieder (freie Plätze bleiben `null`) — rund 24 Byte je
+  verarbeitetem Bild, frei erst mit der Erkennung. Hochgerechnet 1 h Kamera
+  bei 30 B/s ≈ 2,6 MB. Bibliotheksverhalten, nicht KYDON-Code; die Regel
+  schlägt nicht an (64,7 % steigende Schritte < 2/3), die Steigung liegt aber
+  über der Schwelle — offen gemeldet.
+- **GPU-Ausfall: +2,6 MB Renderer-RSS je Ausfall** auch nach Speicherdruck
+  (JS-Objekte flach). Vermutlich WASM-Speicher der geschlossenen Instanz,
+  den der Browser nicht sofort zurückgibt. Ein Ausfall je Sitzung ist der
+  realistische Fall; vorher blieben ≈ 120 MB.
+
+### 12.3 Akku und Wärme: was der Browser wirklich liefert
+
+Gemessen in Chromium 158 headless (Linux, Rechner ohne Akku). Chrome
+Android laut Dokumentation der Schnittstellen; **auf dem Pixel zu prüfen**
+(Prüfmodus «Akku und Wärme», `echtgeraete-pruefmodus.md` §5c).
+
+| Schnittstelle | Chromium 158 (gemessen) | Chrome Android (Dokumentation) | KYDON |
+|---|---|---|---|
+| `navigator.getBattery()` | vorhanden; liefert **Vorgabe** 1 · lädt · 0 · ∞ (kein Akku) | vorhanden, echte Werte (Stand in 1-%-Stufen, Laden) | Stand/Laden zu Beginn und Ende; Vorgabe = «nicht verfügbar» (neu, s. u.) |
+| `PressureObserver` (Compute Pressure) | vorhanden, `knownSources` = `['cpu']`, in 4 s **kein Wert** | ab Chrome 125 (Desktop); auf Android nicht zugesagt | Verlauf nominal/fair/serious/critical, sonst «nicht verfügbar» |
+| Temperatur | keine Web-Schnittstelle | keine | nicht angezeigt |
+| Thermischer Zustand des Geräts | keine (`navigator.thermal` u. ä. fehlen) | keine | – |
+| `navigator.deviceMemory` | 16 (gerundet, gedeckelt) | vorhanden (gerundet) | nicht als Messwert |
+| `navigator.hardwareConcurrency` | 4 | vorhanden | nicht als Messwert |
+| `performance.memory` | vorhanden (nicht standardisiert, grob) | vorhanden | – |
+| `performance.measureUserAgentSpecificMemory` | fehlt (braucht Cross-Origin-Isolation, KYDON ist nicht isoliert) | dito | – |
+| `navigator.connection` | `4g`, `saveData` false | vorhanden | – |
+
+Permissions-Policy (`public/_headers`) nennt `compute-pressure` nicht → es
+gilt die Vorgabe (`self`); gemessen `allowsFeature('compute-pressure')` =
+true. Keine Änderung der Richtlinie nötig.
+
+**Befund und Behebung:** Ein Rechner ohne Akku (und Headless-Chromium)
+meldet laut Spezifikation die Vorgabe «voll, lädt, 0, ∞». Der Prüfmodus
+hätte das als «100 % → 100 % · lädt» angezeigt — ein simulierter Wert als
+Messwert. `src/lib/camera/energy.ts` (`isBatteryDefault`) wertet die Vorgabe
+zu Beginn **und** am Ende als «nicht verfügbar»; wird unterwegs vom Netz
+getrennt, gilt es als echter Akku. Prüffall in `tests/deviceCheck.spec.ts`.
+Sonst schätzt `energy.ts` nichts (bestätigt).
+
+### 12.4 Laufwinkel aus ≥ 3 gegen ≥ 7 Doppelschritten
+
+`scripts/r12/gaitCyclesBench.ts`: 2400 künstliche Läufer, 60 B/s,
+3 px Rauschen, Länge 2,2–13 Doppelschritte, nach gemessener Anzahl
+gruppiert; Fehler gegen die bekannte Wahrheit, Abdeckung des angezeigten
+Bandes (Ziel 0,95). Reihe: `laufwinkel-doppelschritte.json`.
+
+| Kennzahl | Fehler95 n=2 | n=3 | ≥ 7 | Abdeckung n=2 (1,96 / t) | n=3 (1,96 / t) | ≥ 7 |
+|---|---|---|---|---|---|---|
+| Knie Aufsatz | 21,7° | 13,9° | 10,3° | 0,96 / 1,00 | 0,98 / 0,99 | 0,99 |
+| Knie Stand max | 2,7 | 2,0 | 1,6 | 0,99 / 1,00 | 1,00 / 1,00 | 1,00 |
+| Knie Schwung max | 1,7 | 1,7 | 1,1 | **0,89** / 1,00 | 0,92 / 0,98 | 0,98 |
+| Oberschenkel vor | 5,2 | 4,1 | 3,8 | **0,82** / 0,95 | 0,92 / 0,96 | 0,93 |
+| Oberschenkel zurück | 4,7 | 4,2 | 3,4 | 0,91 / 0,97 | 0,92 / 0,96 | 0,97 |
+| Rumpf | 4,8 | 3,9 | 3,5 | **0,84** / 0,94 | 0,89 / 0,92 | 0,92 |
+| Armbereich | 4,4 | 3,7 | 1,6 | **0,81** / 0,97 | 0,95 / 0,99 | 0,99 |
+| Ellbogen | 0,7 | 0,5 | 0,3 | 0,87 / 0,97 | 0,96 / 0,99 | 1,00 |
+
+**Entscheidung:** Mindestens 3 Doppelschritte bleiben (`MIN_CYCLES`);
+mit 2 ist der Fehler 1,4–2,7× so groß wie ab 7 und das t-Band (t = 12,7)
+unbrauchbar breit. Das Band nimmt jetzt das t-Quantil (`studentT975`)
+statt 1,96 (`meanBand`), weil die Streuung aus n Doppelschritten geschätzt
+wird: bei n = 3 steigt die Abdeckung von 0,89–0,98 auf 0,92–1,00, ab 7
+ändert sich fast nichts (Band-Median Knie Aufsatz 13,5 → 13,7°).
+**Offen:** Oberschenkel vor und Rumpf decken bei allen n nur 0,92–0,96 —
+das Kettenband (24 Läufe, feste Saat) unterschätzt dort leicht (Fehler95
+ab 11 Doppelschritten 3,82 gegen Kettenband 3,65; 3,54 gegen 3,32). Nicht
+verändert; braucht mehr Kettenläufe oder eine andere Saat-Strategie.
+
+### 12.5 V1 erledigt: Fehlerband im Worker
+
+`src/lib/gaitBand.worker.ts` + `src/lib/gaitBandJob.ts` (`computeBand`):
+ein Modul-Worker je Rechnung, nach Ergebnis/Fehler/Abbruch beendet;
+Rückfall in den Hauptfaden, wenn `Worker` fehlt, der Bau scheitert oder der
+Worker vor der ersten Nachricht ausfällt. Fachlogik bleibt in `src/domain`.
+Gemessen (`mockups/r12-performance.spec.ts`, `NUR=band`, 4× gedrosselt,
+Last 44–65; zwei Paare, je zwei Läufe):
+
+| | Hauptfaden | Worker |
+|---|---|---|
+| gesamt | 111–133 s | 67–112 s |
+| Long Tasks | 63–75 | 25–71 |
+| Summe Long Tasks | 105–126 s | **7,4–25 s** |
+| Median Long Task | 914–1087 ms | **64–97 ms** |
+| über 200 ms | 53–55 | **4–15** |
+| längste | 5,3–8,6 s | 3,2–4,7 s (Demo-Video, Analyse, Anzeige) |
+
+Ergebnisgleich: `tests/r12BandWorker.spec.ts` legt die CSP aus
+`public/_headers` an (`worker-src 'self'`): Worker angelegt und beendet,
+kein Verstoß, Band = `errorBandForVideo` in Node (relative Toleranz 1e-9:
+Node und Chromium rechnen `Math.sin`/`atan2` in der letzten Stelle
+verschieden, gemessen ≤ 1e-13), Anzeige mit und ohne Worker gleich;
+«Abbrechen» beendet den Worker. Der einzige CSP-Bericht auf der Seite ist
+zods `new Function`-Probe (Dokument, nicht Worker; ohne Folgen).
+
+### 12.6 Bewegungsdaten: Größe je Satz und Training (v49)
+
+`scripts/r12/motionSizeBench.ts`, Rundreise über `parseStoredData`:
+
+| Fall | Zeichen |
+|---|---|
+| typischer Kamerasatz (10 Wdh.) | 2 708 (Zeilen je Wdh. 202, 75 % des Satzes) |
+| derselbe verdichtet (ältere Sätze) | 698 |
+| ungünstigster Satz | 17 185 (verdichtet 6 598) |
+| Training 24 Sätze ohne Kamera | 2 497 |
+| Training mit 10 Kamerasätzen voll / verdichtet | 29 698 / 9 598 |
+
+Kandidaten: A — Vorgabewerte weglassen: 2 652 statt 2 708 (−2 %,
+verlustfrei); B — Qualität je Wdh. weglassen: 2 172 (−20 %, **nicht**
+verlustfrei, bräuchte v50 mit Migration). Höchster Gesamtgewinn von B über
+die 20 ausführlich gehaltenen Sätze: 9,6 KB typisch, 28,8 KB ungünstig
+(≤ 0,55 % des Speichers von 5,24 Mio. Zeichen). **Entscheidung: keine
+Schemaänderung**; die bestehende Verdichtung (`compactWorkoutsMotion`,
+Budget 100 000 Zeichen) begrenzt bereits.
+
+### 12.7 V5 entschieden: Bewegungs-Teilpakete bleiben im Vorabspeicher
+
+Aus dem Bau gemessen (gzip -9): Vorabspeicher 454 Einträge, 12,9 MB roh,
+5,47 MB gz. Bewegungs-Teilpakete (Lauf, Sprung, Hantelweg, Liste,
+Zählmodelle, Kamera, Kalibrierung, `pose`, `videoPose`, `videoFrames`)
+119 KB gz, Worker neu +16,8 KB gz, Erkennungsbibliothek 43,7 KB gz:
+zusammen 180 KB gz = **3,3 %** des Vorabspeichers. Erstes Laden: unberührt
+(der Vorabspeicher füllt sich nach dem Start im Hintergrund). Ohne Netz:
+ohne die Teilpakete öffnet keiner der Messbildschirme (Regel 3 «Messen
+funktioniert ohne Netz»); Modelle und WASM kommen ohnehin erst beim ersten
+Gebrauch in den Laufzeit-Cache. 3,3 % gegen Offline-Messen: bleiben drin.
+
+### 12.8 Prüfergebnisse
+
+Gemerged: `kydon-redesign` (mit R12.19d). Endgültige Bauten
+`scripts/pruefbau.sh` (vor und nach dem Einmergen; Erkennungscode vom
+Einmergen unberührt). `npm run lint` grün.
+
+- `tests/r12Belastung.spec.ts`: 8/8 (7 Abläufe × 20 Zyklen + Regeltest).
+- `deviceCheckCamera`, `deviceCheck`, `pixelProtocol`, `pixelProtocolCamera`:
+  33/33 (Last ≈ 17). Darin die zwei unter Last schwankenden Fälle
+  «Akku und Wärme», jetzt an Ereignisse gekoppelt: Akkuattrappe sinkt
+  gesteuert nach dem Messbeginn (vorher 1,5 s nach Seitenaufbau — unter Last
+  vor dem Messbeginn; kein App-Fehler, `startEnergyRecorder` fragt den Akku
+  sofort ab), Warten auf gemessene Erkennungen statt fester Zeit, Bildrate in
+  irgendeinem 10-s-Fenster statt Fenster 0 (unter Last liegt die erste
+  Erkennung nach 10 s), Ladewartezeit 180 s.
+- `r12BandWorker`, `r12KameraLecks`, `cameraModeFake`, `gaitPro`, `gait`,
+  `motionRecord`: 96/96.
+- Gegenprobe alter Bau 090cfa7 (`bel-vorher-*`): GPU-Ausfall 0/10 erholt,
+  offene Bild-Rückrufe 1 → 10.

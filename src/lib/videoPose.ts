@@ -92,6 +92,7 @@ export function detectOrDiscard(detector: VideoPoseDetector, source: HTMLVideoEl
 type FrameMeta = { mediaTime: number; presentedFrames: number }
 type VideoWithFrames = HTMLVideoElement & {
   requestVideoFrameCallback?: (cb: (now: number, meta: FrameMeta) => void) => number
+  cancelVideoFrameCallback?: (id: number) => void
 }
 
 function waitFor(video: HTMLVideoElement, event: string, signal?: AbortSignal): Promise<void> {
@@ -172,6 +173,12 @@ export async function readVideoPoses(
       let lastMs = -Infinity
       let stall = 0
       let hidden = typeof document !== 'undefined' && document.visibilityState === 'hidden'
+      // Angemeldeter Bild-Rückruf: endet das Lesen über «ended», Stillstand oder Abbruch, bleibt er
+      // sonst am Video hängen und hält Ergebnis, Erkennung und Video fest (R12.19e, Belastungstest).
+      let frameId: number | null = null
+      const requestFrame = () => {
+        frameId = v.requestVideoFrameCallback?.(onFrame) ?? null
+      }
       const onVisibility = () => {
         hidden = document.visibilityState === 'hidden'
         if (hidden) {
@@ -185,6 +192,8 @@ export async function readVideoPoses(
       }
       const cleanup = () => {
         window.clearTimeout(stall)
+        if (frameId != null) v.cancelVideoFrameCallback?.(frameId)
+        frameId = null
         video.removeEventListener('ended', ended)
         document.removeEventListener('visibilitychange', onVisibility)
         opts.signal?.removeEventListener('abort', onAbort)
@@ -214,6 +223,7 @@ export async function readVideoPoses(
       document.addEventListener('visibilitychange', onVisibility)
       opts.signal?.addEventListener('abort', onAbort, { once: true })
       const onFrame = (_now: number, meta: FrameMeta) => {
+        frameId = null
         video.pause()
         if (opts.signal?.aborted) {
           cleanup()
@@ -240,13 +250,13 @@ export async function readVideoPoses(
           return
         }
         watch()
-        v.requestVideoFrameCallback?.(onFrame)
+        requestFrame()
         // Im Hintergrund verweigert der Browser das Abspielen: dann warten
         void video.play().catch(() => (hidden ? undefined : stalled()))
       }
       video.addEventListener('ended', ended)
       watch()
-      v.requestVideoFrameCallback?.(onFrame)
+      requestFrame()
       video.play().catch((e) => {
         cleanup()
         reject(e)

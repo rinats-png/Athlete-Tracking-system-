@@ -1,0 +1,402 @@
+[
+ {
+  "k": "code:system / InstructionStream",
+  "dn": 278,
+  "db": 366528
+ },
+ {
+  "k": "native:blink::NetworkResourcesData::ResourceData",
+  "dn": 178,
+  "db": 52688
+ },
+ {
+  "k": "code:system / TrustedByteArray",
+  "dn": -342,
+  "db": 45176
+ },
+ {
+  "k": "code:system / ProtectedFixedArray",
+  "dn": 149,
+  "db": 40108
+ },
+ {
+  "k": "array:(object elements)",
+  "dn": 118,
+  "db": 33008
+ },
+ {
+  "k": "code:system / Code",
+  "dn": 278,
+  "db": 20016
+ },
+ {
+  "k": "native:system / WeakArrayList",
+  "dn": 193,
+  "db": 18884
+ },
+ {
+  "k": "code:system / FeedbackVector",
+  "dn": 128,
+  "db": 18076
+ },
+ {
+  "k": "native:system / CppGCManaged (WasmNativeModule)",
+  "dn": 0,
+  "db": 17855
+ },
+ {
+  "k": "code:system / UncompiledDataWithoutPreparseData",
+  "dn": 641,
+  "db": 12820
+ },
+ {
+  "k": "native:blink::HeapHashTableBacking<blink::HashTable<blink::String, blink::KeyValuePair<",
+  "dn": 0,
+  "db": 10496
+ },
+ {
+  "k": "native:LayoutShift",
+  "dn": 55,
+  "db": 8360
+ },
+ {
+  "k": "native:DOMRectReadOnly",
+  "dn": 130,
+  "db": 7280
+ },
+ {
+  "k": "native:blink::ComputedStyleBase::StyleSurroundData",
+  "dn": 22,
+  "db": 6864
+ },
+ {
+  "k": "code:system / TrustedWeakFixedArray",
+  "dn": 149,
+  "db": 6188
+ },
+ {
+  "k": "native:NavigationHistoryEntry",
+  "dn": 30,
+  "db": 5760
+ },
+ {
+  "k": "code:system / AllocationSite",
+  "dn": 195,
+  "db": 5456
+ },
+ {
+  "k": "native:blink::HeapHashTableBacking<blink::HashTable<cppgc::internal::BasicMember<const ",
+  "dn": 3,
+  "db": 4888
+ },
+ {
+  "k": "native:blink::HeapHashTableBacking<blink::HashTable<cppgc::internal::BasicMember<blink:",
+  "dn": 0,
+  "db": 4512
+ },
+ {
+  "k": "native:TaskAttributionTiming",
+  "dn": 32,
+  "db": 3840
+ },
+ {
+  "k": "object:Object",
+  "dn": 150,
+  "db": 3700
+ },
+ {
+  "k": "native:LargestContentfulPaint",
+  "dn": 27,
+  "db": 3672
+ },
+ {
+  "k": "native:PerformanceLongTaskTiming",
+  "dn": 32,
+  "db": 3328
+ },
+ {
+  "k": "native:InteractionContentfulPaint",
+  "dn": 27,
+  "db": 2808
+ },
+ {
+  "k": "native:LayoutShiftAttribution",
+  "dn": 65,
+  "db": 2600
+ },
+ {
+  "k": "native:PerformanceEventTiming",
+  "dn": 10,
+  "db": 2560
+ },
+ {
+  "k": "native:PerformanceLongAnimationFrameTiming",
+  "dn": 14,
+  "db": 2464
+ },
+ {
+  "k": "native:blink::ScriptTimingInfo",
+  "dn": 18,
+  "db": 2448
+ },
+ {
+  "k": "native:system / ProtectedFixedArray",
+  "dn": 149,
+  "db": 2436
+ },
+ {
+  "k": "native:blink::SoftNavigationContext",
+  "dn": 10,
+  "db": 2320
+ },
+ {
+  "k": "object shape:system / Map",
+  "dn": 56,
+  "db": 2240
+ },
+ {
+  "k": "code:system / CodeWrapper",
+  "dn": 278,
+  "db": 2224
+ },
+ {
+  "k": "code:system / LoadHandler",
+  "dn": 133,
+  "db": 2164
+ },
+ {
+  "k": "native:PerformanceScriptTiming",
+  "dn": 18,
+  "db": 2160
+ },
+ {
+  "k": "code:system / WeakArrayList",
+  "dn": 71,
+  "db": 2096
+ },
+ {
+  "k": "native:blink::ImageRecord",
+  "dn": 10,
+  "db": 1760
+ },
+ {
+  "k": "native:blink::TextRecord",
+  "dn": 12,
+  "db": 1728
+ },
+ {
+  "k": "native:blink::ComputedStyleBase::StyleSVGData",
+  "dn": 20,
+  "db": 1600
+ },
+ {
+  "k": "native:blink::ComputedStyleBase::StyleGeometryData",
+  "dn": 20,
+  "db": 1600
+ },
+ {
+  "k": "native:blink::LargestContentfulPaintCalculator",
+  "dn": 10,
+  "db": 1360
+ },
+ {
+  "k": "native:blink::ComputedStyleBase::StyleStrokeData",
+  "dn": 10,
+  "db": 1200
+ },
+ {
+  "k": "native:blink::MediaPlayer",
+  "dn": 10,
+  "db": 1200
+ },
+ {
+  "k": "native:system / SharedFunctionInfoWrapper",
+  "dn": 149,
+  "db": 1192
+ },
+ {
+  "k": "native:PerformanceSoftNavigation",
+  "dn": 10,
+  "db": 1120
+ },
+ {
+  "k": "object shape:system / DescriptorArray",
+  "dn": 17,
+  "db": 1112
+ },
+ {
+  "k": "native:blink::ComputedStyleBase::StyleInheritedData",
+  "dn": 8,
+  "db": 1088
+ },
+ {
+  "k": "native:blink::ComputedStyleBase::StyleFillData",
+  "dn": 10,
+  "db": 960
+ },
+ {
+  "k": "object shape:system / TransitionArray",
+  "dn": 0,
+  "db": 944
+ },
+ {
+  "k": "native:blink::HeapVectorBacking<std::pair<cppgc::internal::BasicMember<const blink::Act",
+  "dn": 0,
+  "db": 832
+ },
+ {
+  "k": "native:blink::MediaQueryFeatureExpNode",
+  "dn": 10,
+  "db": 800
+ },
+ {
+  "k": "native:blink::HeapVectorBacking<cppgc::internal::BasicMember<blink::PerformanceEntry, c",
+  "dn": 0,
+  "db": 776
+ },
+ {
+  "k": "native:blink::HeapVectorBacking<cppgc::internal::BasicMember<blink::TaskAttributionTimi",
+  "dn": 32,
+  "db": 768
+ },
+ {
+  "k": "object:Array",
+  "dn": 43,
+  "db": 688
+ },
+ {
+  "k": "native:blink::HeapHashTableBacking<blink::HashTable<unsigned long, blink::KeyValuePair<",
+  "dn": 0,
+  "db": 512
+ },
+ {
+  "k": "native:blink::cssvalue::CSSRadialGradientValue",
+  "dn": 3,
+  "db": 480
+ },
+ {
+  "k": "native:blink::HeapVectorBacking<blink::VectorBackedLinkedListNode<cppgc::internal::Basi",
+  "dn": 0,
+  "db": 432
+ },
+ {
+  "k": "native:PerformanceResourceTiming",
+  "dn": 3,
+  "db": 432
+ },
+ {
+  "k": "code:system / WeakFixedArray",
+  "dn": 19,
+  "db": 336
+ },
+ {
+  "k": "native:blink::StyleGeneratedImage",
+  "dn": 3,
+  "db": 336
+ },
+ {
+  "k": "native:blink::MediaQuery",
+  "dn": 10,
+  "db": 320
+ },
+ {
+  "k": "native:blink::HeapVectorBacking<cppgc::internal::BasicMember<blink::PerformanceScriptTi",
+  "dn": 13,
+  "db": 312
+ },
+ {
+  "k": "native:blink::MediaQuerySet",
+  "dn": 10,
+  "db": 240
+ },
+ {
+  "k": "native:blink::HeapVectorBacking<cppgc::internal::BasicMember<const blink::MediaQuery, c",
+  "dn": 10,
+  "db": 240
+ },
+ {
+  "k": "native:blink::ComputedStyleBase::StyleSvginheritedData",
+  "dn": 10,
+  "db": 240
+ },
+ {
+  "k": "native:blink::CSSTransitionData",
+  "dn": 1,
+  "db": 208
+ },
+ {
+  "k": "object shape:system / PrototypeInfo",
+  "dn": 5,
+  "db": 200
+ },
+ {
+  "k": "native:blink::FillLayerWrapper",
+  "dn": 3,
+  "db": 192
+ },
+ {
+  "k": "native:<button type=\"button\" aria-expanded=\"false\" aria-controls=\"_r_96_\" class=\"flex m",
+  "dn": 1,
+  "db": 176
+ },
+ {
+  "k": "native:<button type=\"button\" aria-expanded=\"false\" aria-controls=\"_r_95_\" class=\"flex m",
+  "dn": 1,
+  "db": 176
+ },
+ {
+  "k": "native:<button type=\"button\" aria-expanded=\"false\" aria-controls=\"_r_97_\" class=\"flex m",
+  "dn": 1,
+  "db": 176
+ },
+ {
+  "k": "native:<button type=\"button\" aria-expanded=\"false\" aria-controls=\"_r_99_\" class=\"flex m",
+  "dn": 1,
+  "db": 176
+ },
+ {
+  "k": "native:blink::HeapVectorBacking<cppgc::internal::BasicMember<blink::ContextLifecycleObs",
+  "dn": 0,
+  "db": 168
+ },
+ {
+  "k": "native:blink::ComputedStyleBase::StyleMisc7Data",
+  "dn": 1,
+  "db": 152
+ },
+ {
+  "k": "native:blink::HeapVectorBacking<cppgc::internal::BasicMember<blink::NavigationHistoryEn",
+  "dn": 0,
+  "db": 144
+ },
+ {
+  "k": "native:system / WeakFixedArray",
+  "dn": 1,
+  "db": 140
+ },
+ {
+  "k": "native:blink::HeapVectorBacking<blink::cssvalue::CSSGradientColorStop>",
+  "dn": 3,
+  "db": 120
+ },
+ {
+  "k": "object shape:system / WeakArrayList",
+  "dn": 2,
+  "db": 84
+ },
+ {
+  "k": "string:useNavigate can only be used on routes that contain a unique \"id\"",
+  "dn": 1,
+  "db": 80
+ },
+ {
+  "k": "code:system / StoreHandler",
+  "dn": 3,
+  "db": 76
+ },
+ {
+  "k": "native:system / UninitializedHeapNumber",
+  "dn": 6,
+  "db": 72
+ }
+]

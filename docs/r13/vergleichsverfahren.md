@@ -124,8 +124,8 @@ Vergleich). In derselben Sitzung laufen auch die **MediaPipe-Punkte von R13-P** 
 (Variante `mediapipe`), damit sich die Zählungen nur in den Punkten unterscheiden. Fingerabdruck des App-Codes
 (`src/domain`, Katalog, Adapter) je Ergebnis (`codeHash`).
 
-Abhängigkeit: Pfad zur R13-P-Laufzeit über `--r13p` bzw. `KYDON_R13P_MV` (Stand R13-P-Worktree, Basis 0f73b1a, bis
-zur Zusammenführung von R13-P). So trennt der Vergleich den Anteil von **Punkterkennung** und **Zählregel**:
+Abhängigkeit: die R13-P-Laufzeit im Repo (`tools/motion-validation/inference`, Standard seit der Zusammenführung);
+`--r13p` bzw. `KYDON_R13P_MV` nur noch für einen anderen Stand. So trennt der Vergleich den Anteil von **Punkterkennung** und **Zählregel**:
 gleiche Regel, verschiedene Punkte.
 
 ## 4. Vergleichsgrößen
@@ -331,7 +331,7 @@ Wiederholungszahl ist der Fluss das unabhängigste Verfahren; für Winkel gibt e
 V=/home/user/kydon-daten/_venv-altpose/bin/python
 nice -n 15 $V -I tools/motion-validation/altpose/altpose.py --datensatz mydeadlift --pilot 10   # oder --alle
 nice -n 15 $V -I tools/motion-validation/optflow/optflow.py --datensatz mydeadlift --pilot 10   # oder --alle
-nice -n 10 node tools/motion-validation/altpose/zaehlen.mjs --datensatz mydeadlift --r13p <R13-P>/tools/motion-validation
+nice -n 10 node tools/motion-validation/altpose/zaehlen.mjs --datensatz mydeadlift
 $V -I tools/motion-validation/optflow/kontrollen.py --datensatz mydeadlift --jedes 3
 $V -I tools/motion-validation/altpose/vergleich.py --datensatz mydeadlift --name alle   # --pilot 10 --name pilot
 ```

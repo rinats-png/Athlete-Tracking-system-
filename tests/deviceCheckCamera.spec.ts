@@ -43,7 +43,8 @@ async function startRun(page: Page, opts: { raw?: boolean; target?: string } = {
   if (opts.raw) await page.getByTestId('devicecheck-raw').check()
   await page.getByTestId('devicecheck-go').click()
   await expect(page.getByTestId('camera-counter')).toBeVisible()
-  await expect(page.getByTestId('camera-setup')).toBeVisible({ timeout: 60_000 })
+  // Kamera und Erkennung laden: unter Rechnerlast deutlich über 60 s möglich.
+  await expect(page.getByTestId('camera-setup')).toBeVisible({ timeout: 180_000 })
 }
 
 test('Prüfmodus: Durchgang mit Telemetrie, Bestätigung, Abbruch, Export JSON und CSV', async ({ page }) => {
@@ -73,7 +74,7 @@ test('Prüfmodus: Durchgang mit Telemetrie, Bestätigung, Abbruch, Export JSON u
   // 1. Durchgang: ohne Haken zählen, +1, Satz fertig, echte Zahl 5 eintragen.
   await startRun(page, { target: '5' })
   // Bis zur ersten Erkennung steht «Körper sichtbar …»; unter Last kann das länger als 5 s dauern.
-  await expect(page.getByTestId('camera-check-body')).toContainText('Nicht im Bild', { timeout: 30_000 })
+  await expect(page.getByTestId('camera-check-body')).toContainText('Nicht im Bild', { timeout: 120_000 })
   await page.getByTestId('camera-start-anyway').click()
   await expect(page.getByTestId('camera-count')).toHaveText('0')
   await page.getByRole('button', { name: '+1' }).click()
@@ -164,7 +165,7 @@ async function nav(page: Page, path: string) {
 }
 
 test('Akku und Wärme: ohne Schnittstellen steht «nicht verfügbar» — in der Anzeige, im JSON und in der CSV; die Bildrate je 10 s ist gemessen', async ({ page }) => {
-  test.setTimeout(150_000)
+  test.setTimeout(400_000)
   // Wie Safari oder Firefox: weder Akku- noch Druckschnittstelle.
   await page.addInitScript(() => {
     delete (Navigator.prototype as unknown as Record<string, unknown>).getBattery
@@ -172,9 +173,12 @@ test('Akku und Wärme: ohne Schnittstellen steht «nicht verfügbar» — in der
   })
   await openCheck(page)
   await startRun(page, { target: '3' })
-  await expect(page.getByTestId('camera-check-body')).toContainText('Nicht im Bild', { timeout: 30_000 })
+  await expect(page.getByTestId('camera-check-body')).toContainText('Nicht im Bild', { timeout: 120_000 })
   await page.getByTestId('camera-start-anyway').click()
-  await page.waitForTimeout(1500)
+  // An das Ereignis gekoppelt statt an eine Zeit: die Telemetrie des Prüfmodus
+  // zeigt eine gemessene Rechenzeit, also liefen Erkennungen — dieselben, die
+  // der Mitschnitt zählt (`observePoseTiming`).
+  await expect(page.getByTestId('camera-stats')).toContainText(/\d+ ms/, { timeout: 120_000 })
   // «Satz fertig» braucht mindestens eine Wiederholung (wie im ersten Prüffall).
   await page.getByRole('button', { name: '+1' }).click()
   await page.getByTestId('camera-done').click()
@@ -192,7 +196,11 @@ test('Akku und Wärme: ohne Schnittstellen steht «nicht verfügbar» — in der
   expect(energy.battery).toEqual({ status: 'unavailable', start: null, end: null })
   expect(energy.pressure.status).toBe('unavailable')
   expect(energy.timeline.binS).toBe(10)
-  expect(energy.timeline.bins[0].frames).toBeGreaterThan(0)
+  // Gemessen ist die Bildrate je Fenster. In welchem 10-s-Fenster die erste
+  // Erkennung liegt, hängt an der Ladezeit (unter Last > 10 s) — nicht Fenster 0
+  // verlangen, sondern ein Fenster mit Erkennungen und Rate.
+  const bins = energy.timeline.bins as { frames: number; fps: number | null }[]
+  expect(bins.some((b) => b.frames > 0 && (b.fps ?? 0) > 0)).toBe(true)
   expect(json.energy).toEqual([])
 
   const [csvDl] = await Promise.all([page.waitForEvent('download'), page.getByTestId('devicecheck-export-csv').click()])
@@ -202,12 +210,23 @@ test('Akku und Wärme: ohne Schnittstellen steht «nicht verfügbar» — in der
 })
 
 test('Akku und Wärme: freie Messung über Bildschirme hinweg (Kamera dazwischen), Akku Beginn → Ende, CPU-Druck als Verlauf, im Export', async ({ page }) => {
-  test.setTimeout(150_000)
+  test.setTimeout(400_000)
   // Eingespielte Schnittstellen: Akku sinkt von 80 auf 79 %, der CPU-Druck steigt auf «fair».
+  // Der Akku sinkt GESTEUERT (`__akkuSinkt`), erst nachdem die Messung ihn
+  // gelesen hat — nicht nach einer Zeit ab Seitenaufbau (unter Last war er
+  // sonst schon vor Messbeginn gefallen).
   await page.addInitScript(() => {
     const battery = { level: 0.8, charging: false }
-    setTimeout(() => (battery.level = 0.79), 1500)
-    Object.defineProperty(Navigator.prototype, 'getBattery', { value: async () => battery, configurable: true })
+    const w = window as unknown as Record<string, unknown>
+    w.__akkuAbrufe = 0
+    w.__akkuSinkt = () => (battery.level = 0.79)
+    Object.defineProperty(Navigator.prototype, 'getBattery', {
+      value: async () => {
+        w.__akkuAbrufe = (w.__akkuAbrufe as number) + 1
+        return battery
+      },
+      configurable: true,
+    })
     ;(window as unknown as Record<string, unknown>).PressureObserver = class {
       cb: (r: { state: string; time: number }[]) => void
       constructor(cb: (r: { state: string; time: number }[]) => void) {
@@ -221,14 +240,20 @@ test('Akku und Wärme: freie Messung über Bildschirme hinweg (Kamera dazwischen
     }
   })
   await openCheck(page)
+  const abrufe = () => page.evaluate(() => (window as unknown as { __akkuAbrufe: number }).__akkuAbrufe)
+  const vorStart = await abrufe()
   await page.getByTestId('devicecheck-energy-start').click()
   await expect(page.getByTestId('devicecheck-energy-running')).toBeVisible()
+  // Messbeginn: die Messung hat den Akku abgefragt (der Wert liegt danach nach einer Mikroaufgabe vor).
+  await expect.poll(abrufe, { timeout: 30_000 }).toBeGreaterThan(vorStart)
   // Kamera im Training öffnen und wieder schließen — die Messung läuft weiter.
   await nav(page, '/plan/kamera')
   await page.getByTestId('camera-search').fill('Hampel')
   await page.getByTestId('camera-ex-CAM_jumping_jack').click()
-  await expect(page.getByTestId('camera-setup')).toBeVisible({ timeout: 60_000 })
-  await page.waitForTimeout(2000)
+  await expect(page.getByTestId('camera-setup')).toBeVisible({ timeout: 180_000 })
+  // Erkennungen liefen: die Prüfliste nennt fehlende Körperteile erst aus einem Erkennungsergebnis.
+  await expect(page.getByTestId('camera-check-body')).toContainText('Nicht im Bild', { timeout: 120_000 })
+  await page.evaluate(() => (window as unknown as { __akkuSinkt: () => void }).__akkuSinkt())
   await page.getByRole('button', { name: 'Kamera schließen' }).click()
   await nav(page, '/profil/pruefmodus')
   await expect(page.getByTestId('devicecheck-energy-running')).toBeVisible()

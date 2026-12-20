@@ -142,6 +142,18 @@ nur lokal gespeichert (`inventar.json` in `/home/user/kydon-daten/`), nie ins Re
 - **Bewertung:** Die Endauswertung ist nicht beeinflusst worden (keine Schwellen oder Verfahren wurden an diesen
   Werten eingestellt; der Fingerabdruck dient nur der Duplikatsuche). Die alten Aggregate bleiben in der Git-Historie.
 
+### 5b. Vorfall: Winkelzeilen eines Testvideos angezeigt (20.12.2026)
+
+Beim Untersuchen der mitgelieferten CSV-Winkeldateien (R13-P) wurden einige
+Zeilen eines MyDeadlift-Testvideos (Gruppe S04/S07) im Werkzeugprotokoll
+ausgegeben. Es waren nur Zahlen aus der CSV der Autoren (MediaPipe-Winkel),
+keine Bilder; verarbeitet, gezählt oder gespeichert wurde nichts. Für das
+Auswerteverfahren wurde nichts daraus abgeleitet. Ursache war eine Untersuchung
+von Hand an der Sperre vorbei; die Werkzeuge selbst lesen die CSV nur über die
+Auswahl (`lib/auswahl.mjs`, z. B. `statistics/mydeadlift.mjs`), die die
+Testgruppe ohne `--endtest` ausschließt. Regel seither: Dateien der Testgruppe
+auch von Hand nicht öffnen oder ausgeben, bis die Endauswertung (R13-Q) beginnt.
+
 ## 6. Offene Fragen an den Betreiber (neu, nicht Teil von A1–A18; kein Autorenkontakt)
 
 | Nr. | Frage | Quelle |

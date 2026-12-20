@@ -315,4 +315,5 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 - **R12.19b** fünf Verwechslungspaare getrennt, Kennzahlenmodul; exakte Sätze 78,4 % (Ziel 95 % noch nicht erreicht).
 - **R12.19c** Tempo/Umfang getrennt, Vorzeichen an 18 Stellen, eigene Referenzwiederholungen.
 - **R12.19h** Prüfung unter Auslieferungsbedingungen, 17/17 je Bau, zod ohne eval.
-- Offen: R12.19a (Skelett, räumlich), R12.19e (GPU-Leck, Belastung, Absicherung der Energie-Prüffälle unter Last), danach f/g.
+- R12.19e zusammengeführt (20.12.): GPU-Rückfall bei Kontextverlust (0/10 → 20/20 erholt), offener Bild-Rückruf in `videoPose.ts` behoben, 8 Belastungsfälle, Band im Worker, Akku-Vorgabewert nicht mehr als Messung; Reste in `docs/r12/performance.md` §12. Am integrierten Bau 78 Prüffälle bestanden.
+- Offen: R12.19a (Skelett, räumlich), danach f/g.
