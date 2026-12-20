@@ -45,7 +45,7 @@
 import { ANGLES, anglePoints, CAMERA_EXERCISE_BY_ID, CAMERA_EXERCISES, CAMERA_ONLY_PREFIX, isDegreeMeasure, POSE_INDEX, type AngleId, type BodyPoint, type CameraExercise, type CameraView, type FeatureId, type PointRef, type PositionCondition, type TechniqueCriterion } from '@/data/cameraExercises'
 import type { PlanMode } from '@/domain/planMode'
 import { DEFAULT_STREAM, startStream, stepStream, flushStream, smoothSeries, type StreamState } from '@/domain/smoothing'
-import { addSample, afterRequirements, AFTER_WINDOW_S, assessCycle, modelPoints, openCycle, resolveAfter, type FrameSample, type ModelAccumulator } from '@/domain/motionModels/evaluate'
+import { addSample, afterRequirements, AFTER_WINDOW_S, assessCycle, modelPoints, openCycle, resolveAfter, VIEW_CONFLICT_SHARE, type FrameSample, type ModelAccumulator } from '@/domain/motionModels/evaluate'
 import { frameSignals, pointsVisibility, type Signals } from '@/domain/motionModels/signals'
 import { motionModelFor } from '@/domain/motionModels/models'
 import type { CycleAssessment, DevelopmentStage, MotionModel, UnassessableReason } from '@/domain/motionModels/types'
@@ -127,6 +127,31 @@ export function jointAngle(a: Landmark, b: Landmark, c: Landmark, aspect = 1): n
   return (Math.acos(cos) * 180) / Math.PI
 }
 
+/**
+ * Räumlicher Winkel am Punkt b (R12.19a, Verfahren «räumlich» und «adaptiv»):
+ * wie `jointAngle`, aber mit der geschätzten Tiefe z (im Maßstab von x, also
+ * wie x mit `aspect` auf Bildhöhen umgerechnet). Fehlt z an einem der drei
+ * Punkte, gilt der Bildwinkel. Die Tiefe ist eine Modellschätzung
+ * (skeleton/landmarks.ts); ob sie hier eingeht, entscheidet allein, welche
+ * Punkte `motionPipeline` mit z weitergibt.
+ */
+export function jointAngle3d(a: Landmark, b: Landmark, c: Landmark, aspect = 1): number {
+  if (a.z == null || b.z == null || c.z == null || !Number.isFinite(a.z + b.z + c.z)) return jointAngle(a, b, c, aspect)
+  const v1 = { x: (a.x - b.x) * aspect, y: a.y - b.y, z: (a.z - b.z) * aspect }
+  const v2 = { x: (c.x - b.x) * aspect, y: c.y - b.y, z: (c.z - b.z) * aspect }
+  const n = Math.hypot(v1.x, v1.y, v1.z) * Math.hypot(v2.x, v2.y, v2.z)
+  if (n === 0) return 180
+  const cos = Math.min(1, Math.max(-1, (v1.x * v2.x + v1.y * v2.y + v1.z * v2.z) / n))
+  return (Math.acos(cos) * 180) / Math.PI
+}
+
+/** Räumliche Neigung a → b gegen die Waagerechte: waagerechter Anteil aus x und z (R12.19a); ohne z wie `inclineAngle`. */
+export function inclineAngle3d(a: Landmark, b: Landmark, aspect = 1): number {
+  if (a.z == null || b.z == null || !Number.isFinite(a.z + b.z)) return inclineAngle(a, b, aspect)
+  const dx = Math.hypot((b.x - a.x) * aspect, (b.z - a.z) * aspect)
+  return (Math.atan2(a.y - b.y, dx) * 180) / Math.PI
+}
+
 /** Neigung des Segments a → b gegen die Waagerechte (0 = waagerecht, 90 = senkrecht nach oben, bis 180). */
 export function inclineAngle(a: Landmark, b: Landmark, aspect = 1): number {
   const dx = Math.abs((b.x - a.x) * aspect)
@@ -153,7 +178,7 @@ function torsoLength(lm: Landmark[], aspect: number): number | null {
 }
 
 /** Zählgröße auf einer Seite; null, wenn ein Punkt fehlt. Liefert auch die schlechteste Sichtbarkeit. */
-function angleOnSide(id: AngleId, lm: Landmark[], side: 0 | 1, aspect: number): { angle: number; vis: number } | null {
+function angleOnSide(id: AngleId, lm: Landmark[], side: 0 | 1, aspect: number, spatial = false): { angle: number; vis: number } | null {
   const spec = ANGLES[id]
   const visOf = (ps: Landmark[]) => Math.min(...ps.map((p) => p.visibility ?? 1))
   if (spec.kind === 'spread') {
@@ -181,7 +206,7 @@ function angleOnSide(id: AngleId, lm: Landmark[], side: 0 | 1, aspect: number): 
   if (!pts.every(visible)) return null
   const vis = visOf(pts as Landmark[])
   const [a, b, c] = pts as Landmark[]
-  const angle = spec.kind === 'joint' ? jointAngle(a, b, c, aspect) : inclineAngle(a, b, aspect)
+  const angle = spec.kind === 'joint' ? (spatial ? jointAngle3d : jointAngle)(a, b, c, aspect) : (spatial ? inclineAngle3d : inclineAngle)(a, b, aspect)
   return { angle, vis }
 }
 
@@ -190,13 +215,13 @@ function angleOnSide(id: AngleId, lm: Landmark[], side: 0 | 1, aspect: number): 
  * wenn keine erkannt ist. Bei «height» mit «higher» (einarmig) zählt die
  * höhere Seite — die arbeitende Hand.
  */
-export function bestAngle(id: AngleId, lm: Landmark[] | null, aspect = 1): { angle: number; side: 0 | 1 } | null {
+export function bestAngle(id: AngleId, lm: Landmark[] | null, aspect = 1, spatial = false): { angle: number; side: 0 | 1 } | null {
   if (!lm) return null
   const spec = ANGLES[id]
   const higher = spec.kind === 'height' && spec.pick === 'higher'
   let best: { angle: number; side: 0 | 1; vis: number } | null = null
   for (const side of [0, 1] as const) {
-    const r = angleOnSide(id, lm, side, aspect)
+    const r = angleOnSide(id, lm, side, aspect, spatial)
     if (r && (!best || (higher ? r.angle > best.angle : r.vis > best.vis))) best = { ...r, side }
   }
   return best ? { angle: best.angle, side: best.side } : null
@@ -389,6 +414,8 @@ export interface FrameContext {
   aspect: number
   /** Ungeglätteter Zählwinkel dieses Bildes (für das Rauschen, `counterQuality`). */
   raw?: number | null
+  /** Zählwinkel dieses Bildes räumlich gemessen (alle Punkte mit Tiefe; nur Verfahren räumlich/adaptiv, R12.19a). */
+  depth?: boolean
 }
 
 export interface RepState {
@@ -434,6 +461,9 @@ export interface RepState {
   awaiting?: { rep: Rep; until: number; best: Signals } | null
   /** Höhe des «rise»-Punkts in den letzten Bildern (Median gegen Ausreißer, R12.2b). */
   riseRecent?: number[]
+  /** Bilder des laufenden Zyklus mit Zählwinkel und davon räumlich gemessene (R12.19a, Schrägfreigabe). */
+  cycleN?: number
+  depthN?: number
   /**
    * Letztes Bild des Zählwerts und die größten Geschwindigkeiten im laufenden
    * Zyklus (R12.19c): `down` im ersten Weg (seit der Ausgangsstellung),
@@ -542,6 +572,36 @@ const round2 = (v: number) => Math.round(v * 100) / 100
  * der Ausgangsstellung weg ist; gezählt wird beim Rückweg auf `returnFraction`
  * des Wegs. Ohne Regel gilt das Kniebeuge-Muster (beugen zuerst, 35°).
  */
+/**
+ * Schrägfreigabe nur mit Tiefe (R12.19a). Modelle ohne Schrägfreigabe
+ * (`MotionModel.oblique.assessable` falsch) sperrten schräg, weil der
+ * BILDwinkel von Knie, Hüfte und Ellbogen dort verzerrt ist und fremde
+ * Übungen mitzählte (Prüfstand R12.3, Begründungen in `models.ts`). Am
+ * Prüfstand R12.19a zählte die Freigabe ohne Tiefe schräg 362 statt 80
+ * fremde Wiederholungen (docs/r12/raeumlich.md §6). Deshalb zählt ein schräger
+ * Zyklus eines solchen Modells nur, wenn sein Zählwinkel überwiegend
+ * räumlich gemessen war (Anteil wie bei der Ansicht, `VIEW_CONFLICT_SHARE`);
+ * sonst bleibt er nicht bewertbar (`oblique`, Stufe «eingeschränkt
+ * beobachtbar») wie bis R12.19.
+ */
+function obliqueGuard(a: CycleAssessment | null, s: RepState): CycleAssessment | null {
+  if (!a || a.perspective !== 'eingeschraenkteZusatzwerte') return a
+  const n = s.cycleN ?? 0
+  if (n > 0 && (s.depthN ?? 0) / n >= VIEW_CONFLICT_SHARE) return a
+  return { ...a, verdict: 'unassessable', reason: 'oblique', perspective: 'eingeschraenktBeobachtbar' }
+}
+
+/** Zählwinkel auf dieser Seite räumlich messbar: alle Punkte mit Tiefe (nur Gelenk- und Neigungswinkel). */
+function angleHasDepth(id: AngleId, lm: Landmark[], side: 0 | 1): boolean {
+  const spec = ANGLES[id]
+  if (spec.kind !== 'joint' && spec.kind !== 'incline') return false
+  const names = spec.kind === 'joint' ? spec.points : [spec.from, spec.to]
+  return names.every((n) => {
+    const z = pointOf(lm, n, side)?.z
+    return z != null && Number.isFinite(z)
+  })
+}
+
 export function stepReps(state: RepState, t: number, angle: number | null, rule: CameraExercise = DEFAULT_RULE, ctx?: FrameContext): RepState {
   if (angle == null || !Number.isFinite(angle)) return { ...state, lastT: t }
   const sign = rule.direction === 'flex' ? 1 : -1
@@ -639,7 +699,7 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
       // ein Merkmal nach der Zählung, das bis zum nächsten Zyklus nicht erfüllt ist, entscheidet jetzt.
       let settled = s.awaiting ? settleAwaiting(s, model, null, t, true) : s
       if (settled.pending) settled = landingSkipped(settled)
-      const fresh: RepState = { ...settled, top, topT: s.topT ?? t, phase: 'down', bottom: x, bottomT: t, baseline, before, ranges: {}, margins: accumulate({}, repConds, ctx, baseline, riseY), gapS: gap, startSample, acc, afterFlight: s.airborne, airborne: false }
+      const fresh: RepState = { ...settled, top, topT: s.topT ?? t, phase: 'down', bottom: x, bottomT: t, baseline, before, ranges: {}, margins: accumulate({}, repConds, ctx, baseline, riseY), gapS: gap, startSample, acc, afterFlight: s.airborne, airborne: false, cycleN: 1, depthN: ctx?.depth ? 1 : 0 }
       return recordAngles(fresh)
     }
     return recordAngles({ ...s, top, topT: nearTop ? t : (s.topT ?? t), baseline, before, ranges: nearTop ? {} : s.ranges, startSample })
@@ -654,7 +714,7 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
   if (x > top && s.bottom != null && top - s.bottom < amp) {
     return recordAngles({ ...s, phase: 'top', top: x, topT: t, bottom: null, bottomT: null, ranges: {}, margins: {}, gapS: 0, acc: null, startSample: hasSignals ? sample : null })
   }
-  s = recordAngles({ ...s, margins: accumulate(s.margins, repConds, ctx, s.baseline, riseY) })
+  s = recordAngles({ ...s, margins: accumulate(s.margins, repConds, ctx, s.baseline, riseY), cycleN: (s.cycleN ?? 0) + 1, depthN: (s.depthN ?? 0) + (ctx?.depth ? 1 : 0) })
   if (s.bottom == null || x < s.bottom) {
     const acc = model && s.acc && sample ? addSample(s.acc, model, sample, x) : s.acc
     return { ...s, phase: 'down', bottom: x, bottomT: t, acc }
@@ -670,16 +730,20 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
     const con = rule.firstPhase === 'eccentric' ? upS : rule.firstPhase === 'concentric' ? phase1S : null
     // Konzentrisch: im Rückweg sind es returnFraction des Umfangs, im ersten Weg der ganze.
     const speed = rule.firstPhase === 'concentric' ? range / phase1S : (range * rule.returnFraction) / upS
+    const assessment = obliqueGuard(model && s.acc ? assessCycle(model, s.acc, rule.view) : null, s)
+    // Schräg aufgenommen (R12.19a): Die Wiederholung zählt über die Pflichtmerkmale, die
+    // Technikmerkmale («rep», «before») entfallen als nicht messbar (null). «after» bleibt: es
+    // entscheidet bei Sprüngen über das Zählen selbst (Flugphase).
+    const dropped = assessment?.perspective === 'eingeschraenkteZusatzwerte'
     const features: Rep['features'] = {}
     for (const c of rule.conditions) {
-      features[c.feature] = c.window === 'rep' ? toFeature(s.margins[c.feature]) : c.window === 'before' ? toFeature(s.before[c.feature]) : null
+      features[c.feature] = dropped ? null : c.window === 'rep' ? toFeature(s.margins[c.feature]) : c.window === 'before' ? toFeature(s.before[c.feature]) : null
     }
     const angles: Rep['angles'] = {}
     for (const [id, r] of Object.entries(s.ranges) as [AngleId, { min: number; max: number }][]) angles[id] = { min: Math.round(r.min), max: Math.round(r.max) }
     const startT = round2(s.topT ?? s.bottomT ?? t)
     const turnT = round2(s.bottomT ?? t)
     const endT = round2(t)
-    const assessment = model && s.acc ? assessCycle(model, s.acc, rule.view) : null
     // Nach dem Zyklus beginnt die Ausgangsstellung neu (die Zählung liegt auf dem Rückweg).
     const peak = rule.firstPhase === 'concentric' ? (s.vel?.down ?? 0) : (s.vel?.up ?? 0)
     const after: Partial<RepState> = { phase: 'top', top: x, topT: t, bottom: null, bottomT: null, ranges: {}, margins: {}, before: {}, baseline: s.baseline, gapS: 0, acc: null, startSample: hasSignals ? sample : null, vel: { t, x, down: 0, up: 0 } }
@@ -743,6 +807,12 @@ export interface CounterState {
   quality: CounterQualityState
   /** Für den Satz gebundene Seite des Zählwinkels (R12.2b); null bis zum ersten erkannten Winkel. */
   side?: SideBinding | null
+  /**
+   * Zählwinkel räumlich (R12.19a): Gelenk- und Neigungswinkel nehmen die Tiefe z der Punkte
+   * mit, wo sie geliefert wird (`jointAngle3d`). Nur die Verfahren «räumlich» und «adaptiv» der
+   * `motionPipeline` setzen das; ohne (Standard) zählt der Bildwinkel wie bisher.
+   */
+  spatial?: boolean
 }
 
 /**
@@ -773,10 +843,10 @@ export const SIDE_SWITCH_S = 0.5
  * Zählgröße auf der gebundenen Seite (R12.2b). «higher» (die höhere Hand)
  * und «spread» (beide Seiten zugleich) wählen wie bisher je Bild.
  */
-export function boundAngle(id: AngleId, lm: Landmark[] | null, aspect: number, bind: SideBinding | null, t: number): { best: { angle: number; side: 0 | 1 } | null; bind: SideBinding | null } {
+export function boundAngle(id: AngleId, lm: Landmark[] | null, aspect: number, bind: SideBinding | null, t: number, spatial = false): { best: { angle: number; side: 0 | 1 } | null; bind: SideBinding | null } {
   const spec = ANGLES[id]
-  if (!lm || spec.kind === 'spread' || (spec.kind === 'height' && spec.pick === 'higher')) return { best: bestAngle(id, lm, aspect), bind }
-  const r = [angleOnSide(id, lm, 0, aspect), angleOnSide(id, lm, 1, aspect)] as const
+  if (!lm || spec.kind === 'spread' || (spec.kind === 'height' && spec.pick === 'higher')) return { best: bestAngle(id, lm, aspect, spatial), bind }
+  const r = [angleOnSide(id, lm, 0, aspect, spatial), angleOnSide(id, lm, 1, aspect, spatial)] as const
   if (!bind) {
     const side: 0 | 1 | null = r[0] && (!r[1] || r[0].vis >= r[1].vis) ? 0 : r[1] ? 1 : null
     return side == null ? { best: null, bind: null } : { best: { angle: (r[side] as { angle: number }).angle, side }, bind: { side, since: null } }
@@ -810,7 +880,7 @@ export interface CounterQualityState {
 
 const QUALITY_KEEP = 150
 
-export const startCounter = (rule: CameraExercise): CounterState => ({ rule, stream: startStream<FrameContext>(), reps: startReps(), quality: { dts: [], resid: [], lastT: null }, side: null })
+export const startCounter = (rule: CameraExercise, opt: { spatial?: boolean } = {}): CounterState => ({ rule, stream: startStream<FrameContext>(), reps: startReps(), quality: { dts: [], resid: [], lastT: null }, side: null, ...(opt.spatial ? { spatial: true } : {}) })
 
 const keep = (xs: number[], v: number) => (xs.length >= QUALITY_KEEP ? [...xs.slice(xs.length - QUALITY_KEEP + 1), v] : [...xs, v])
 
@@ -821,8 +891,8 @@ const keep = (xs: number[], v: number) => (xs.length >= QUALITY_KEEP ? [...xs.sl
  * länger verdeckt zählt nichts.
  */
 export function stepCounter(state: CounterState, t: number, landmarks: Landmark[] | null, aspect = 1): CounterState {
-  const { best, bind } = boundAngle(state.rule.count, landmarks, aspect, state.side ?? null, t)
-  const ctx: FrameContext = { landmarks, side: best?.side ?? 0, aspect, raw: best?.angle ?? null }
+  const { best, bind } = boundAngle(state.rule.count, landmarks, aspect, state.side ?? null, t, state.spatial ?? false)
+  const ctx: FrameContext = { landmarks, side: best?.side ?? 0, aspect, raw: best?.angle ?? null, ...(state.spatial && best && landmarks ? { depth: angleHasDepth(state.rule.count, landmarks, best.side) } : {}) }
   const { state: stream, out } = stepStream(state.stream, t, best?.angle ?? null, ctx, DEFAULT_STREAM)
   let reps = state.reps
   let quality = state.quality

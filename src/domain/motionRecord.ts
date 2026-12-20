@@ -40,7 +40,9 @@ import type { StoredCalibration, StoredMotionEntry, StoredMotionRep, StoredMotio
  * Verdichtung hier etwas ändert, das Werte verschiebt. Sätze verschiedener
  * Fassung werden nicht miteinander verglichen.
  */
-export const MOTION_ALGO_VERSION = '1.0.0'
+export const MOTION_ALGO_VERSION = '1.1.0'
+// 1.1.0 (R12.19a): Punkte durch das Skelettmodul (`motionPipeline`) vor dem Zähler, Ansicht aus
+// mehreren Segmenten, schräg gezählt mit entfallenen Zusatzwerten — andere Zahlen als 1.0.0.
 
 /**
  * Posenmodelle, die `lib/pose.ts` laden kann (`PoseModel`), je mit dem Anfang
@@ -169,7 +171,7 @@ function repRow(rep: Rep, t0: number): MotionRepV1 {
     bot: r1(clamp(rep.bottomDeg, -1000, 1000)),
     ...(Object.keys(ang).length > 0 ? { ang } : {}),
     v: timed && fin(rep.speed) ? r1(clamp(rep.speed, -100000, 100000)) : null,
-    q: a ? { f: clamp(Math.round(a.quality.frames), 0, 100000), vis: fin(a.quality.visibility) ? r2(clamp(a.quality.visibility, 0, 1)) : null, view: a.quality.view, vs: r2(clamp(a.quality.viewShare, 0, 1)) } : null,
+    q: a ? { f: clamp(Math.round(a.quality.frames), 0, 100000), vis: fin(a.quality.visibility) ? r2(clamp(a.quality.visibility, 0, 1)) : null, view: a.quality.view, vs: r2(clamp(a.quality.viewShare, 0, 1)), ...(a.perspective ? { ps: a.perspective } : {}) } : null,
     ful: a && fin(a.fulfilment) ? r2(clamp(a.fulfilment, 0, 1)) : null,
     ...(Object.keys(ft).length > 0 ? { ft } : {}),
     ...(timed ? {} : { gap: true as const }),

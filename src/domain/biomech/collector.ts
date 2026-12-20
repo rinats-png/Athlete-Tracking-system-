@@ -144,7 +144,8 @@ export function closeBiomechRep(state: BiomechState, rep: Rep): RepFeatures {
         unavailable.push({ id: f.id, reason: 'lowVisibility' })
         continue
       }
-      if (!f.views.includes(ctx.view)) {
+      // Schräg gezählt (R12.19a, Perspektivstufe «eingeschränkte Zusatzwerte»): perspektivisch nicht messbar.
+      if (!f.views.includes(ctx.view) || rep.assessment?.perspective === 'eingeschraenkteZusatzwerte') {
         unavailable.push({ id: f.id, reason: 'view' })
         continue
       }

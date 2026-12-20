@@ -4794,6 +4794,23 @@
         "low": "Telefonen står meget lavt",
         "high": "Telefonen står meget højt"
       },
+      "fix": {
+        "left": "Skåret af til venstre i billedet: flyt telefonen lidt til venstre, eller gå selv ind mod midten af billedet.",
+        "right": "Skåret af til højre i billedet: flyt telefonen lidt til højre, eller gå selv ind mod midten af billedet.",
+        "up": "Skåret af foroven: stil telefonen højere, eller tag et skridt tilbage.",
+        "down": "Skåret af forneden: stil telefonen lavere, eller tag et skridt tilbage.",
+        "back": "For tæt på: stil telefonen længere væk, eller tag et skridt tilbage."
+      },
+      "viewOblique": {
+        "side": "Skråt i forhold til kameraet: gentagelser tælles, ekstra værdier udelades. For alle værdier: stil dig med siden til kameraet.",
+        "front": "Skråt i forhold til kameraet: gentagelser tælles, ekstra værdier udelades. For alle værdier: stil dig med ansigtet mod kameraet."
+      },
+      "stage": {
+        "zuverlaessig": "Pålidelig",
+        "eingeschraenkteZusatzwerte": "Ekstra værdier begrænset",
+        "eingeschraenktBeobachtbar": "Delvist observerbar",
+        "nichtBewertbar": "Kan ikke vurderes"
+    },
       "ref": {
         "within": "Udslag inden for din reference (± {{u}}).",
         "change": "Udslag i forhold til din reference: {{delta}} (± {{u}})."
@@ -5553,7 +5570,9 @@
       "adjusted": "Overtaget med −1/+1: {{count}}",
       "actual": "Faktisk lavet",
       "save": "Gem gennemgang",
-      "discard": "Kassér"
+      "discard": "Kassér",
+      "methods": "Pr. metode: 2D {{d2}} · rumlig {{raeumlich}} · adaptiv {{adaptiv}}",
+      "perspective": "Visning: {{stage}} · skift af visning: {{changes}}"
     },
     "runs": {
       "title": "Gennemgange",
@@ -5708,6 +5727,13 @@
       "proc": "Genkendelse (ms) pr. {{s}} s",
       "unavailable": "ikke tilgængelig"
     },
+    "method": {
+      "title": "Analyse",
+      "hint": "2D er standarden. Rumlig og adaptiv bruger den anslåede dybde og er eksperimentelle. I testtilstand tæller alle tre altid med.",
+      "2d": "2D (standard)",
+      "raeumlich": "Rumlig (eksperimentel)",
+      "adaptiv": "Adaptiv (eksperimentel)"
+  },
     "guided": {
       "title": "Guidet testforløb",
       "intro": "Fjorten trin til godkendelse på {{device}}. For hvert trin: læs vejledningen, udfør den, notér resultatet. Appen registrerer selv målinger, så vidt browseren leverer dem.",

@@ -1,31 +1,33 @@
 /**
  * Anschluss an den Kamerazähler der App (R12.3) — die EINZIGE Datei des
- * Prüfstands, die `src/domain/repCounter.ts` und den Regelkatalog benutzt,
- * und zwar nur über die öffentliche Schnittstelle, die auch
- * `CameraCounter.tsx` nutzt: Regel wählen (`cameraRuleFor`), Bild für Bild
- * `stepCounter`, am Satzende `finishCounter`. Ändert sich die Schnittstelle
- * (Paket R12.2), wird nur diese Datei angepasst.
+ * Prüfstands, die `src/domain/repCounter.ts` und den Regelkatalog benutzt.
  *
- * Gemessen wird wie in der App: Zeitpunkt, zu dem die Zahl springt (dann
- * spricht und zeigt die App die neue Zahl), plus die Wiederholungen mit
- * ihren Messwerten am Satzende und — seit R12.2 — die NICHT gezählten
- * Zyklen mit Urteil und Grund (`counterSummary`).
+ * Seit R12.19a geht jedes Bild durch denselben produktiven Weg wie in der App
+ * (`src/domain/motionSession.ts`): Vorverarbeitung mit dem Skelettmodul und
+ * der Tiefenverlässlichkeit (`motionPipeline`), dann der Zähler des
+ * gewählten Verfahrens. `CameraCounter.tsx` und der Prüfmodus rufen dieselben
+ * Funktionen auf (`tests/motion/einWeg.spec.ts` belegt das).
  *
- * Wie in der App bekommt der Zähler nur x, y und Sichtbarkeit
- * (`appLandmarks`): Die App gibt die Tiefe nicht weiter
- * (bewegungsmodelle.md §9 Nr. 6). Bis R12.18 bekam der Prüfstand die
- * rauschfreie Tiefe des Generators und ordnete schräge Aufnahmen darum
- * anders ein als die App. `mitTiefe` zählt wie mit weitergegebener Tiefe —
- * nur zur Bewertung jenes Vorschlags, und mit der Tiefe des Generators
- * (ohne Rauschen) eine obere Schranke.
+ * Verfahren (`verfahren`):
+ * - `2d` (Standard, wie die App heute zählt): x, y, Sichtbarkeit.
+ * - `raeumlich`, `adaptiv`: mit der GESCHÄTZTEN Tiefe des Tiefenrauschmodells
+ *   (`zGeschaetzt`, `tiefe.ts`).
+ * - `obergrenze`: räumlich mit der rauschfreien Tiefe des Generators — nur
+ *   als theoretische Obergrenze auszuweisen, nie als Ergebnis.
+ * `mitTiefe` (bis R12.18) ist `obergrenze`.
  *
- * Seit R12.2 wählt `cameraRuleFor` keine Muster-Regel mehr (kein Rückfall
- * auf `patternRule`): geprüft werden nur die Regeln, die die App wählen kann
- * — der Katalog. Der Stand vor R12.2 (mit den vier Muster-Regeln) liegt
+ * Gemessen wird wie in der App: Zeitpunkt, zu dem die Zahl springt, die
+ * Wiederholungen am Satzende und die NICHT gezählten Zyklen mit Urteil und
+ * Grund (`counterSummary`).
+ *
+ * Seit R12.2 wählt `cameraRuleFor` keine Muster-Regel mehr: geprüft werden nur
+ * die Regeln, die die App wählen kann — der Katalog. Der Stand vor R12.2 liegt
  * eingefroren in `docs/r12/verwechslungsmatrix-r11.json`.
  */
 import { CAMERA_EXERCISES, type AngleId, type CameraExercise } from '../../src/data/cameraExercises'
-import { appLandmarks, bestAngle, cameraOnlyId, cameraRuleFor, counterSummary, countUnit, finishCounter, missingPoints, startCounter, stepCounter, type Landmark, type Rep } from '../../src/domain/repCounter'
+import { bestAngle, cameraOnlyId, cameraRuleFor, counterSummary, countUnit, missingPoints, type Rep } from '../../src/domain/repCounter'
+import { stepPipeline, startPipeline, type EvalMethod, type PipelineParams, type PoseInput, type PreparedFrame } from '../../src/domain/motionPipeline'
+import { countPrepared, finishSession, mainCounter, startSession } from '../../src/domain/motionSession'
 import type { Aufnahme } from './aufnahme'
 import type { Bibliotheksbezug } from './uebungen'
 
@@ -78,28 +80,65 @@ export interface Zaehllauf {
   verworfen: Verworfen[]
 }
 
-/** Eine Aufnahme mit einer Regel durch den Zähler schicken (ohne Tiefe wie in der App; `mitTiefe` s. oben). */
-export function zaehle(a: Aufnahme, r: Regel, mitWinkel = false, opt: { mitTiefe?: boolean } = {}): Zaehllauf {
-  let st = startCounter(r.regel)
+export type Verfahren = EvalMethod | 'obergrenze'
+
+/** Ein Bild des Generators, wie die Erkennung es liefert (`detectPose`): mit geschätzter bzw. (Obergrenze) wahrer Tiefe. */
+export function eingabe(a: Aufnahme, i: number, verfahren: Verfahren = '2d'): PoseInput {
+  const b = a.bilder[i]
+  const rein = verfahren === 'obergrenze'
+  return { t: b.t, aspect: a.seitenverhaeltnis, image: b.punkte ? b.punkte.map((p) => ({ x: p.x, y: p.y, z: rein ? p.z : (p.zGeschaetzt ?? null), visibility: p.visibility })) : null, world: null }
+}
+
+/**
+ * Die Vorverarbeitung hängt nicht an der Regel: je Aufnahme, Verfahren (und
+ * abweichenden Parametern, nur Kalibrierläufe) einmal — gleiches Ergebnis, nur schneller.
+ */
+const vorrat = new WeakMap<Aufnahme, Map<string, PreparedFrame[]>>()
+export function vorverarbeitet(a: Aufnahme, verfahren: Verfahren = '2d', pipeline?: Partial<PipelineParams>): PreparedFrame[] {
+  let m = vorrat.get(a)
+  if (!m) vorrat.set(a, (m = new Map()))
+  // 2D, räumlich und adaptiv sehen dieselbe Eingabe (geschätzte Tiefe) — ein Lauf liefert die Punkte aller drei.
+  const eingang = verfahren === 'obergrenze' ? 'obergrenze' : 'geschaetzt'
+  const key = pipeline ? `${eingang}|${JSON.stringify(pipeline)}` : eingang
+  let out = m.get(key)
+  if (!out) {
+    let s = startPipeline(pipeline ?? {})
+    out = a.bilder.map((_, i) => {
+      const r = stepPipeline(s, eingabe(a, i, verfahren))
+      s = r.state
+      return r.frame
+    })
+    m.set(key, out)
+  }
+  return out
+}
+
+/** Eine Aufnahme mit einer Regel durch den produktiven Weg schicken (Standard 2D wie in der App). */
+export function zaehle(a: Aufnahme, r: Regel, mitWinkel = false, opt: { mitTiefe?: boolean; verfahren?: Verfahren; pipeline?: Partial<PipelineParams> } = {}): Zaehllauf {
+  const verfahren: Verfahren = opt.verfahren ?? (opt.mitTiefe ? 'obergrenze' : '2d')
+  const methode: EvalMethod = verfahren === 'obergrenze' ? 'raeumlich' : verfahren
+  const frames = vorverarbeitet(a, verfahren, opt.pipeline)
+  // Dieselben Schritte wie `stepSession` in der App: vorverarbeitetes Bild → `countPrepared`, am Ende `finishSession`.
+  let s = startSession(r.regel, { method: methode })
   const ereignisse: number[] = []
   const fehlend: boolean[] = []
   const winkel: (number | null)[] = []
   const seite: (0 | 1 | null)[] = []
-  for (const b of a.bilder) {
-    const lm = opt.mitTiefe ? (b.punkte as Landmark[] | null) : appLandmarks(b.punkte as Landmark[] | null)
-    const vor = st.reps.reps.length
-    st = stepCounter(st, b.t, lm, a.seitenverhaeltnis)
-    const nach = st.reps.reps.length
-    for (let j = vor; j < nach; j++) ereignisse.push(b.t)
+  for (const f of frames) {
+    const lm = f.points[methode]
+    const vor = mainCounter(s).reps.reps.length
+    s = countPrepared(s, f)
+    const nach = mainCounter(s).reps.reps.length
+    for (let j = vor; j < nach; j++) ereignisse.push(f.t)
     fehlend.push(lm == null || missingPoints(r.regel, lm).length > 0)
     if (mitWinkel) {
-      const w = bestAngle(r.winkel, lm, a.seitenverhaeltnis)
+      const w = bestAngle(r.winkel, lm, f.aspect, methode !== '2d')
       winkel.push(w?.angle ?? null)
       seite.push(w?.side ?? null)
     }
   }
-  const vorEnde = st.reps.reps.length
-  st = finishCounter(st)
+  const vorEnde = mainCounter(s).reps.reps.length
+  const st = mainCounter(finishSession(s))
   const ende = a.bilder.length ? a.bilder[a.bilder.length - 1].t : 0
   for (let j = vorEnde; j < st.reps.reps.length; j++) ereignisse.push(ende)
   const verworfen: Verworfen[] = counterSummary(st).skipped.map((c) => ({

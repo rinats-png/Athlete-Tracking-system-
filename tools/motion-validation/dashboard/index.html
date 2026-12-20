@@ -5,18 +5,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>R13 Validierung</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
 <style>
 :root {
-  --surface-0: #f6f6f4; --surface-1: #ffffff; --text-primary: #191919; --text-secondary: #666666;
-  --linie: #e2e2de; --series-1: #257de0; --series-2: #f47230; --seq-hoch: #1b64be; --warn: #b54708;
+  --surface-0: #f6f6f4; --surface-1: #ffffff; --surface-2: #eeeeea; --text-primary: #191919; --text-secondary: #595959;
+  --linie: #d6d6d0; --series-1: #257de0; --series-2: #f47230; --seq-hoch: #1b64be; --warn: #b54708;
+  --gut: #176b2f; --schlecht: #b42318; --offen: #8a5a00; --ki: #1b64be; --ki2: #6b8fbf; --ziel: #b42318;
 }
+/* dunkel: System, sofern nicht hell gewählt; oder ausdrücklich dunkel (Auswahl im Kopf) */
 @media (prefers-color-scheme: dark) {
-  :root { --surface-0: #111111; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
-    --linie: #333333; --series-1: #338ced; --series-2: #e76624; --seq-hoch: #84b9f3; --warn: #f5a524; }
+  :root:not([data-theme="light"]) { --surface-0: #111111; --surface-1: #191919; --surface-2: #232323; --text-primary: #efefef; --text-secondary: #a8a8a8;
+    --linie: #3a3a3a; --series-1: #338ced; --series-2: #e76624; --seq-hoch: #84b9f3; --warn: #f5a524;
+    --gut: #57c26f; --schlecht: #ff7b72; --offen: #f5a524; --ki: #84b9f3; --ki2: #5f7fa8; --ziel: #ff7b72; }
 }
+:root[data-theme="dark"] { --surface-0: #111111; --surface-1: #191919; --surface-2: #232323; --text-primary: #efefef; --text-secondary: #a8a8a8;
+  --linie: #3a3a3a; --series-1: #338ced; --series-2: #e76624; --seq-hoch: #84b9f3; --warn: #f5a524;
+  --gut: #57c26f; --schlecht: #ff7b72; --offen: #f5a524; --ki: #84b9f3; --ki2: #5f7fa8; --ziel: #ff7b72; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--surface-0); color: var(--text-primary); font: 14px/1.45 system-ui, sans-serif; }
-header { padding: 16px; border-bottom: 1px solid var(--linie); background: var(--surface-1); }
+header { padding: 16px; border-bottom: 1px solid var(--linie); background: var(--surface-1); display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: flex-end; justify-content: space-between; }
 header h1 { margin: 0; font-size: 18px; }
 header p { margin: 4px 0 0; color: var(--text-secondary); }
 main { padding: 16px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
@@ -40,16 +48,63 @@ svg text { fill: var(--text-secondary); font-size: 11px; }
 .legende { display: flex; gap: 12px; font-size: 12px; color: var(--text-secondary); }
 .legende i { display: inline-block; width: 12px; height: 2px; vertical-align: middle; margin-right: 4px; }
 details summary { cursor: pointer; color: var(--text-secondary); font-size: 12px; margin-top: 8px; }
+/* R13.20-D: Reiter und Vergleich aller Verfahren */
+[role="tablist"] { display: flex; gap: 4px; padding: 0 16px; margin-top: 12px; border-bottom: 1px solid var(--linie); }
+[role="tab"] { border: 1px solid var(--linie); border-bottom: none; border-radius: 6px 6px 0 0; padding: 6px 12px; background: var(--surface-0); }
+[role="tab"][aria-selected="true"] { background: var(--surface-1); font-weight: 600; box-shadow: inset 0 3px 0 var(--series-1); }
+[role="tabpanel"][hidden] { display: none; }
+:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+#vergleich:not([hidden]) { padding: 16px; display: grid; gap: 16px; }
+section.breit { overflow: hidden; }
+caption { text-align: left; font-weight: 600; padding: 4px 0; color: var(--text-primary); }
+table.vergleich td, table.vergleich th { vertical-align: top; }
+table.vergleich tbody th { font-weight: 500; min-width: 200px; }
+tr.zwischen th { background: var(--surface-2); color: var(--text-primary); font-weight: 600; }
+tr.grundlinie th, tr.grundlinie td { background: var(--surface-2); border-top: 2px dashed var(--text-secondary); border-bottom: 2px dashed var(--text-secondary); font-style: italic; }
+td.zahl { white-space: nowrap; }
+td.ki { font-size: 12px; white-space: normal; min-width: 140px; }
+.leise { color: var(--text-secondary); font-size: 12px; }
+.block { display: block; }
+.kennz span { display: block; }
+.abz { display: inline-block; border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; font-size: 11px; font-style: normal; font-weight: 600; white-space: nowrap; }
+.abz.grund { color: var(--text-primary); border-style: dashed; }
+.abz.app { color: var(--seq-hoch); }
+.abz.vorl { color: var(--offen); }
+.abz.stufe-ja { color: var(--gut); }
+.abz.stufe-k2 { color: var(--offen); }
+.abz.stufe-nein { color: var(--schlecht); }
+.abz.stufe-ungeprueft, .abz.stufe-kein-modell { color: var(--text-secondary); }
+.status { font-weight: 600; white-space: nowrap; }
+.st-erreicht { color: var(--gut); }
+.st-nicht-erreicht { color: var(--schlecht); }
+.st-nicht-nachweisbar { color: var(--offen); }
+.st-nicht-gemessen { color: var(--text-secondary); }
+svg.kibalken .achse { stroke: var(--linie); stroke-width: 1; }
+svg.kibalken .ki { stroke: var(--ki); stroke-width: 4; stroke-linecap: round; }
+svg.kibalken .ki2 { stroke: var(--ki2); stroke-width: 1.5; }
+svg.kibalken .ziellinie { stroke: var(--ziel); stroke-width: 1.5; stroke-dasharray: 2 2; }
+svg.kibalken .punkt { fill: var(--text-primary); stroke: var(--surface-1); stroke-width: 1; }
+label { color: var(--text-secondary); font-size: 12px; }
+input[type="search"] { font: inherit; padding: 4px 8px; border: 1px solid var(--linie); border-radius: 6px; background: var(--surface-1); color: var(--text-primary); }
 </style>
 </head>
 <body>
 <header>
-  <h1>R13 Validierung – intern</h1>
-  <p id="quelle">lädt …</p>
+  <div>
+    <h1>R13 Validierung – intern</h1>
+    <p id="quelle">lädt …</p>
+  </div>
+  <label>Darstellung <select id="thema" aria-label="Darstellung"><option value="">System</option><option value="light">hell</option><option value="dark">dunkel</option></select></label>
 </header>
 <p id="beispielhinweis" class="hinweis" hidden>Keine Berichte gefunden – angezeigt werden <b>synthetische Beispieldaten</b> zur Gerüstprüfung, keine Messergebnisse.</p>
-<main id="inhalt"></main>
+<div role="tablist" aria-label="Bereiche">
+  <button type="button" role="tab" id="reiter-vergleich" aria-controls="vergleich" aria-selected="true">Vergleich aller Verfahren</button>
+  <button type="button" role="tab" id="reiter-einzeln" aria-controls="einzeln" aria-selected="false" tabindex="-1">Einzelberichte</button>
+</div>
+<div role="tabpanel" id="vergleich" aria-labelledby="reiter-vergleich"></div>
+<div role="tabpanel" id="einzeln" aria-labelledby="reiter-einzeln" hidden><main id="inhalt"></main></div>
 <div id="tooltip" role="status"></div>
+<script src="vergleich.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

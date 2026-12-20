@@ -48,8 +48,11 @@ export function kamera(teil: Partial<KameraEinstellung> & { quer?: boolean } = {
 export interface ProjLandmark {
   x: number
   y: number
+  /** Wahre relative Tiefe (rauschfrei) — nur theoretische Obergrenze (R12.19a). */
   z: number
   visibility: number
+  /** Geschätzte Tiefe nach dem Tiefenrauschmodell (`tiefe.ts`, R12.19a); so liefert sie eine Erkennung. */
+  zGeschaetzt?: number
 }
 
 interface Rahmen {

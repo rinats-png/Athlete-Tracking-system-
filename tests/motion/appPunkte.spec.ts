@@ -47,14 +47,21 @@ test.describe('Zählen wie in der App: ohne Tiefe (R12.18)', () => {
     expect(verschieden).toBeGreaterThan(0)
   })
 
-  test('Prüfmodus (CameraCounter): gezählt wird mit appLandmarks, die Tiefe geht nur in die Telemetrie', () => {
+  test('Prüfmodus (CameraCounter): gezählt wird im Standard ohne Tiefe, mit und ohne Prüfmodus gleich', () => {
+    // Seit R12.19a geht jedes Bild durch die Vorverarbeitung (`motionSession.stepSession`); die Tiefe
+    // (`raw`, `world`) geht hinein, das Standardverfahren 2D zählt aber ohne sie (`tests/motion/einWeg.spec.ts`).
+    // Mit und ohne Prüfmodus ist es derselbe Aufruf — der Prüfmodus zählt nur zusätzlich parallel mit.
     const code = readFileSync('src/features/workout/CameraCounter.tsx', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
-    // Die volle Erkennung landet in `raw`, der Zähler bekommt dieselben Punkte wie ohne Prüfmodus.
-    expect(code).toMatch(/raw = res\?\.image \?\? null\s*\n\s*lm = appLandmarks\(raw\)/)
+    expect(code).toMatch(/const res = active\.detectPose\(v, now\)\s*\n\s*raw = res\?\.image \?\? null/)
     expect(code).not.toMatch(/lm = res\?\.image/)
+    expect(code).not.toMatch(/if \(tel\) \{\s*\n[^}]*detectPose/)
     expect(code).toMatch(/landmarks: raw \?\? lm/)
-    // Zähler und Merkmale lesen `lm`.
-    expect(code).toMatch(/stepCounter\(counter\.current, now \/ 1000, lm, aspect\)/)
+    // Zähler und Merkmale lesen die Punkte des Hauptverfahrens aus derselben Sitzung.
+    expect(code).toMatch(/stepSession\(session\.current, \{ t: now \/ 1000, aspect, image: raw, world \}, \{ count: counting \}\)/)
+    expect(code).toMatch(/lm = stepped\.landmarks/)
     expect(code).toMatch(/pushBiomechFrame\(bio\.current, now \/ 1000, lm, null, aspect\)/)
+    // Hauptverfahren ohne Prüfmodus: der Standard (2D, ohne Tiefe).
+    expect(code).toMatch(/startSession\(rule, \{ method, parallel: telemetryRef\.current != null \}\)/)
+    expect(readFileSync('src/features/plan/SetLogger.tsx', 'utf8')).not.toMatch(/<CameraCounter[^>]*\bmethod=/)
   })
 })

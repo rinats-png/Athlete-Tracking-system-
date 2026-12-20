@@ -1,7 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, Loader2, SwitchCamera, X } from 'lucide-react'
-import { appLandmarks, cameraVelocityLoss, counterQuality, counterSummary, countUnit, criteriaForSession, estimateView, featureTally, finishCounter, missingPoints, startCounter, startReps, stepCounter, viewMatches, type CounterState, type Landmark, type RepState } from '@/domain/repCounter'
+import { cameraVelocityLoss, counterQuality, counterSummary, countUnit, criteriaForSession, featureTally, missingPoints, startReps, type CounterState, type Landmark, type RepState } from '@/domain/repCounter'
+import { finishSession, mainCounter, methodCounts, startSession, stepSession, type MotionSession } from '@/domain/motionSession'
+import { isExperimentalMethod, type EvalMethod } from '@/domain/motionPipeline'
+import { dominantStage, setupFix, startPerspective, stepPerspective, type PerspectiveStage, type PerspectiveState, type SetupFix } from '@/domain/perspective'
+import type { FrameView } from '@/domain/motionModels/signals'
 import { comparableView, fromCounterSummary, poseModelId, toPastSets, type MotionSetSummaryV1 } from '@/domain/motionRecord'
 import { newId } from '@/lib/store/localStore'
 import { isDegreeMeasure, type BodyPoint, type CameraExercise } from '@/data/cameraExercises'
@@ -76,6 +80,19 @@ import { CameraFeedback, referenceLineText, SetFeedbackSummary, setSummaryFor, t
  * Wiederholungen, Korrekturen und Fehler. Ohne `telemetry` ändert sich am
  * Ablauf nichts; gemerkt wird dann nichts.
  *
+ * Ein Weg (R12.19a): jedes Bild geht durch `domain/motionSession` —
+ * Skelettmodul (Filter, Plausibilität, Seitenzuordnung, Identität),
+ * Tiefenverlässlichkeit, dann der Zähler. Zahl, Biomechanik, Technik-
+ * Rückmeldung, Zeichnung und Bewegungsdaten nehmen die Punkte des
+ * Hauptverfahrens (`method`, Standard `STANDARD_METHOD`); der Prüfstand
+ * (`tests/motion/zaehler.ts`) ruft dieselben Funktionen auf. Im Prüfmodus
+ * zählen alle drei Verfahren (2D, räumlich, adaptiv) parallel mit; die
+ * Zahlen gehen in die Telemetrie.
+ *
+ * Perspektive (`domain/perspective`): Stufe der gesehenen Ansicht, Wechsel
+ * im Satz, und in der Aufstellhilfe eine Richtung, wenn nötige Punkte
+ * ausserhalb des Bildes liegen.
+ *
  * Kameramodus (R12.5, docs/r12/kamera-architektur.md):
  * - Vorder- oder Rückkamera, wechselbar in der Aufstellhilfe (nur wenn das
  *   Gerät mehr als eine Kamera hat); die Wahl gilt für dieses Gerät
@@ -104,14 +121,16 @@ const MAX_JITTER = 0.02
 /** So oft wird die Helligkeit gemessen (ms) — ein Lesen aus der Grafik je Bild wäre unnötig teuer. */
 const SAMPLE_MS = 250
 
-type Checks = { body: boolean; view: boolean; light: boolean; still: boolean; missing: BodyPoint[]; seen: 'side' | 'front' | 'unclear' }
+type Checks = { body: boolean; view: boolean; light: boolean; still: boolean; missing: BodyPoint[]; seen: FrameView; stage: PerspectiveStage; fix: SetupFix | null }
 type Quality = { known: boolean; warnings: QualityWarning[] }
 const NO_QUALITY: Quality = { known: false, warnings: [] }
-const NO_CHECKS: Checks = { body: false, view: false, light: false, still: false, missing: [], seen: 'unclear' }
-const sameChecks = (a: Checks, b: Checks) => a.body === b.body && a.view === b.view && a.light === b.light && a.still === b.still && a.seen === b.seen && a.missing.join() === b.missing.join()
+const NO_CHECKS: Checks = { body: false, view: false, light: false, still: false, missing: [], seen: 'unclear', stage: 'nichtBewertbar', fix: null }
+const sameChecks = (a: Checks, b: Checks) => a.body === b.body && a.view === b.view && a.light === b.light && a.still === b.still && a.seen === b.seen && a.stage === b.stage && a.fix === b.fix && a.missing.join() === b.missing.join()
 
-export default function CameraCounter({ rule, name, target, onSet, onClose, telemetry, weightKg = null, pastMotion }: {
+export default function CameraCounter({ rule, name, target, onSet, onClose, telemetry, weightKg = null, pastMotion, method }: {
   rule: CameraExercise
+  /** Hauptverfahren (nur Prüfmodus wählbar; sonst `STANDARD_METHOD`). */
+  method?: EvalMethod
   name: string
   target: number | null
   /** Zusatzlast des Satzes: macht eine Körpergewichtsübung zur schweren (Stille im Satz, R12.8 `setStrain`). */
@@ -138,7 +157,10 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
   const [adjust, setAdjust] = useState(0)
   const stageRef = useRef<Stage>('loading')
   stageRef.current = stage
-  const counter = useRef<CounterState>(startCounter(rule))
+  // Vorverarbeitung + Zähler (ein Weg, `domain/motionSession`); `counter` ist der Zähler des Hauptverfahrens.
+  const session = useRef<MotionSession>(startSession(rule, { method, parallel: telemetry != null }))
+  const counter = useRef<CounterState>(mainCounter(session.current))
+  const persp = useRef<PerspectiveState>(startPerspective())
   // Tatsächlich geladenes Posenmodell (Kameramodus wählt lite/full); steht an den Bewegungsdaten.
   const poseModel = useRef<PoseModel | null>(null)
   // Biomechanik (R12.6): Merkmale je gezählter Wiederholung, mit der Kalibrierung (R12.7), falls vorhanden.
@@ -216,7 +238,9 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
     let luma: LumaStats | null = null
     let lastStats = -Infinity
     const gate = createRateGate()
-    counter.current = startCounter(rule)
+    session.current = startSession(rule, { method, parallel: telemetryRef.current != null })
+    counter.current = mainCounter(session.current)
+    persp.current = startPerspective()
     // Merkmale gehören zum Zähler: neu geöffnet (Kamerawechsel, andere Übung) beginnt beides von vorn —
     // sonst passten alte Merkmale zu neuen Wiederholungsnummern (R12.16 Teil 2).
     bio.current = null
@@ -313,14 +337,12 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
         let world: WorldPoint[] | null = null
         let raw: Landmark[] | null = null
         const active = detector
+        const aspect = (v.videoWidth || 4) / (v.videoHeight || 3)
         try {
-          if (tel) {
-            // Rohdaten mit Tiefe nur für die Telemetrie; gezählt wird mit denselben Punkten wie ohne Prüfmodus (R12.18).
-            const res = active.detectPose(v, now)
-            raw = res?.image ?? null
-            lm = appLandmarks(raw)
-            world = res?.world ?? null
-          } else lm = active.detect(v, now)
+          // Rohdaten mit Tiefe und Weltpunkten; vorverarbeitet und gezählt über den einen Weg (R12.19a).
+          const res = active.detectPose(v, now)
+          raw = res?.image ?? null
+          world = res?.world ?? null
           errorsInRow = 0
         } catch (e) {
           lm = null
@@ -347,6 +369,15 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
               })
           }
         }
+        const counting = stageRef.current === 'counting'
+        const before = counter.current.reps.reps.length
+        // Vorverarbeitung immer (eingeschwungen beim Start), gezählt erst nach der Aufstellhilfe.
+        const stepped = stepSession(session.current, { t: now / 1000, aspect, image: raw, world }, { count: counting })
+        session.current = stepped.state
+        lm = stepped.landmarks
+        counter.current = mainCounter(session.current)
+        const view = stepPerspective(persp.current, rule, now / 1000, lm, aspect, { spatial: session.current.method !== '2d' })
+        persp.current = view.state
         const done = performance.now()
         gate.report(done - t0)
         if (tel) {
@@ -358,7 +389,6 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
         }
         draw(lm)
         if (stageRef.current === 'counting') feedback.current?.frame(lm, v, now / 1000)
-        const aspect = (v.videoWidth || 4) / (v.videoHeight || 3)
         // Aufnahmequalität: Helligkeit und Hinweise in festen Abständen (in der Aufstellhilfe; im Prüfmodus auch beim Zählen).
         if (now - lastSample >= SAMPLE_MS && (stageRef.current === 'setup' || tel)) {
           lastSample = now
@@ -373,8 +403,8 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
           const still = hip != null && lastHip != null && Math.hypot(hip.x - lastHip.x, hip.y - lastHip.y) < MAX_JITTER
           lastHip = hip
           const missing = missingPoints(rule, lm)
-          const seen = estimateView(lm, aspect)
-          const next: Checks = { body: missing.length === 0, view: viewMatches(rule.view, seen), light: (luma?.mean ?? 255) >= MIN_BRIGHTNESS, still, missing, seen }
+          // Ansicht: zuverlässig oder schräg (gezählt wird, Zusatzwerte entfallen) besteht; Richtung bei abgeschnittenem Körper.
+          const next: Checks = { body: missing.length === 0, view: view.stage === 'zuverlaessig' || view.stage === 'eingeschraenkteZusatzwerte', light: (luma?.mean ?? 255) >= MIN_BRIGHTNESS, still, missing, seen: view.view, stage: view.stage, fix: missing.length > 0 ? setupFix(rule, lm, mirrorRef.current) : null }
           setChecks((c) => (sameChecks(c, next) ? c : next))
           if (next.body && next.view && next.light && next.still) {
             readySince ??= now
@@ -382,13 +412,13 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
               cueCount()
               readyRef.current()
               telemetryRef.current?.setupPassed()
+              // Ansichtswechsel und Stufen gelten für den Satz.
+              persp.current = startPerspective()
               setSetupPassed(true)
               setStage('counting')
             }
           } else readySince = null
-        } else if (stageRef.current === 'counting') {
-          const before = counter.current.reps.reps.length
-          counter.current = stepCounter(counter.current, now / 1000, lm, aspect)
+        } else if (counting) {
           const after = counter.current.reps.reps
           // Merkmale: Bild in den Puffer, neu abgeschlossene Wiederholungen auswerten. Scheitert es, zählt der Zähler weiter.
           try {
@@ -514,7 +544,8 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
   const finish = () => {
     unlockCues(locale)
     // Was noch im Glättungsfenster steckt, zählt mit.
-    const done = finishCounter(counter.current)
+    const finished = finishSession(session.current)
+    const done = mainCounter(finished)
     // Wiederholungen aus dem Glättungsfenster bekommen ihre Merkmale noch; am Satzende Beobachtungen gegen den Satzbeginn.
     // Gespeichert wird jedes Merkmal; gezeigt (Hinweise, Beobachtungen) in der
     // Nutzeransicht nur, was die Domänenregel freigibt (R12.19i, `featureStatus`).
@@ -530,7 +561,8 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
       observations = []
     }
     // Prüfmodus: die reine Kamerazahl (ohne −1/+1) für den Vergleich mit der Referenz.
-    telemetryRef.current?.finish(done.reps.reps.length)
+    // Dazu je Verfahren die Zahl (parallel gezählt), Ansichtswechsel und häufigste Perspektivstufe.
+    telemetryRef.current?.finish(done.reps.reps.length, { method: finished.method, methods: methodCounts(finished), viewChanges: persp.current.changes, stage: dominantStage(persp.current) })
     const n = Math.max(0, done.reps.reps.length + adjust)
     // Bewegungsdaten des Satzes (R12.9) — auf beiden Wegen, mit und ohne
     // Zusammenfassung. Sie dürfen den Satz nie aufhalten: scheitern sie, geht
@@ -558,6 +590,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
     cueCount()
     readyRef.current()
     telemetryRef.current?.startAnyway()
+    persp.current = startPerspective()
     setSetupPassed(false)
     setStage('counting')
   }
@@ -592,7 +625,9 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
     .map((c) => ({ id: c.feature, tally: featureTally(reps.reps, c.feature) }))
     .filter((f) => f.tally.of > 0)
   const criterionLines = criteria.map((c) => ({ id: c.id, unreviewed: c.review.state !== 'reviewed', tally: featureTally(reps.reps, c.feature) })).filter((c) => c.tally.of > 0)
-  const viewHint = rule.view === 'any' ? null : checks.seen === 'unclear' ? t('workout.camera.viewUnclear') : t(`workout.camera.viewWrong.${rule.view}`)
+  // Schräg besteht die Ansicht (gezählt wird), der Hinweis sagt, was entfällt und wie alles messbar wird.
+  const viewHint = rule.view === 'any' ? null : checks.seen === 'unclear' ? t('workout.camera.viewUnclear') : checks.stage === 'eingeschraenkteZusatzwerte' ? t(`workout.camera.viewOblique.${rule.view}`) : t(`workout.camera.viewWrong.${rule.view}`)
+  const missingHint = checks.missing.length > 0 ? [t('workout.camera.missing', { parts: checks.missing.map((p) => t(`workout.camera.part.${p}`)).join(', ') }), checks.fix ? t(`workout.camera.fix.${checks.fix}`) : null].filter(Boolean).join(' — ') : undefined
   const setupHint = rule.id.startsWith('pattern_') ? t(`workout.camera.hint.${rule.id.slice('pattern_'.length)}`, { name }) : t(`workout.camera.setupHint.${rule.view}`, { name })
   // Rechnet eine kleine künstliche Prüfung: nur, wenn sich die Wiederholungen ändern.
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -620,6 +655,10 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
             <span data-testid="camera-stats" className="truncate rounded-pill bg-[var(--k-cover)] px-3 py-1.5 text-[12.5px] text-ink-secondary tabular-nums">
               {t('workout.camera.stats', { fps: stats.inferenceFps != null ? formatNumber(stats.inferenceFps, locale, 0) : '–', ms: stats.procMsMedian != null ? formatNumber(stats.procMsMedian, locale, 0) : '–' })}
             </span>
+          )}
+          {/* Prüfmodus mit experimentellem Hauptverfahren (räumlich/adaptiv): sichtbar gekennzeichnet. */}
+          {telemetry && method && isExperimentalMethod(method) && (
+            <span data-testid="camera-method" className="truncate rounded-pill bg-[var(--k-cover)] px-3 py-1.5 text-[12.5px] text-[var(--warning)]">{t(`deviceCheck.method.${method}`)}</span>
           )}
           <span className="rounded-pill bg-[var(--k-cover)] px-3 py-1.5 text-[12.5px] text-ink-secondary">{t('workout.camera.onDevice')}</span>
           {stage === 'setup' && cameras > 1 && (
@@ -658,7 +697,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
                     key={k}
                     testId={`camera-check-${k}`}
                     title={t(`workout.camera.check.${k}`)}
-                    sub={checks[k] ? undefined : k === 'body' && checks.missing.length > 0 ? t('workout.camera.missing', { parts: checks.missing.map((p) => t(`workout.camera.part.${p}`)).join(', ') }) : k === 'view' ? viewHint : undefined}
+                    sub={k === 'view' && checks.view && checks.stage === 'eingeschraenkteZusatzwerte' ? viewHint ?? undefined : checks[k] ? undefined : k === 'body' ? missingHint : k === 'view' ? viewHint : undefined}
                     value={checks[k] ? <Check size={18} className="text-accent-text" aria-label={t('workout.camera.ok')} /> : <span className="text-ink-muted" aria-label={t('workout.camera.waiting')}>…</span>}
                   />
                 ))}

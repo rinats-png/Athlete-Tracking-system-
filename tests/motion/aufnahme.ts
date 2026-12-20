@@ -19,6 +19,7 @@ import { mische } from './haltung'
 import { bild, kamera as kameraVon, neuesRauschen, rahmen, seitenverhaeltnis, type Bildfehler, type KameraEinstellung, type ProjLandmark, type Verdeckung } from './kamera'
 import { UEBUNG_BY_ID, type Kontext, type Uebung } from './uebungen'
 import { gehen, stehen, stoerung, type StoerungId, type Verlauf } from './stoerungen'
+import { neueTiefe, schaetzeTiefe, STANDARD_TIEFENMODELL, type Tiefenmodell } from './tiefe'
 
 export type Perspektive = 'seitlich' | 'seitlich_rechts' | 'frontal' | 'schraeg' | 'schraeg_hinten'
 export const AZIMUT: Record<Perspektive, number> = { seitlich: 90, seitlich_rechts: -90, frontal: 0, schraeg: 45, schraeg_hinten: 135 }
@@ -130,6 +131,8 @@ export interface Szenario {
   kameraVersetzt?: { bei: number; azimut: number; abstand: number; hoehe: number }
   /** Arbeitsseite der ersten Wiederholung. */
   seite?: 0 | 1
+  /** Tiefenrauschmodell für `zGeschaetzt` (R12.19a); Standard `STANDARD_TIEFENMODELL`. */
+  tiefe?: Tiefenmodell
   /** Ruhe vor und nach dem Satz (s). */
   ruhe?: number
   seed?: number
@@ -443,6 +446,10 @@ export function aufnahme(sz: Szenario): Aufnahme {
       rollen: 20 * sh * w(2),
     }
   }
+  // Geschätzte Tiefe: eigener Zufallsstrom, x/y bleiben unverändert (R12.19a).
+  const tiefenModell = sz.tiefe ?? STANDARD_TIEFENMODELL
+  const tiefenZufall = neuerZufall(keim('tiefe', seed, sz.uebung ?? sz.stoerung ?? '-', sz.koerper ?? 'mittel', sz.perspektive ?? '-', tiefenModell.id))
+  const tiefenZustand = neueTiefe()
   const rauschA = neuesRauschen()
   const rauschB = neuesRauschen()
   const bilder: Bild[] = []
@@ -478,6 +485,16 @@ export function aufnahme(sz: Szenario): Aufnahme {
     if (!wechsel && wechselSeit != null) {
       personWechsel.push({ von: wechselSeit, bis: t })
       wechselSeit = null
+    }
+    if (punkte) {
+      let lo = Infinity
+      let hi = -Infinity
+      for (const q of punkte) {
+        lo = Math.min(lo, q.y)
+        hi = Math.max(hi, q.y)
+      }
+      const zg = schaetzeTiefe(punkte, t, Math.max(0.05, ((hi - lo) * kam.hoeheBild) / kam.breite), fehler.rauschen, tiefenModell, tiefenZustand, tiefenZufall)
+      punkte = punkte.map((q, i) => ({ ...q, zGeschaetzt: zg[i] }))
     }
     if (bz.keinePerson && z.chance(bz.keinePerson)) punkte = null
     bilder.push({ t, punkte })

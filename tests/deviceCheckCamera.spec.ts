@@ -205,7 +205,8 @@ test('Akku und Wärme: ohne Schnittstellen steht «nicht verfügbar» — in der
 
   const [csvDl] = await Promise.all([page.waitForEvent('download'), page.getByTestId('devicecheck-export-csv').click()])
   const [head, row] = readFileSync((await csvDl.path())!, 'utf-8').split('\r\n')
-  expect(head.endsWith(',battery_status,battery_start_pct,battery_end_pct,charging_start,charging_end,pressure_status,pressure_states,energy_bin_s,fps_timeline,proc_ms_timeline')).toBe(true)
+  // Danach die Spalten der Auswertungsverfahren (R12.19a, angehängt; echtgeraete-pruefmodus.md).
+  expect(head.endsWith(',battery_status,battery_start_pct,battery_end_pct,charging_start,charging_end,pressure_status,pressure_states,energy_bin_s,fps_timeline,proc_ms_timeline,eval_method,reps_2d,reps_raeumlich,reps_adaptiv,view_changes,perspective_stage')).toBe(true)
   expect(row).toContain(',unavailable,,,,,unavailable,,10,')
 })
 

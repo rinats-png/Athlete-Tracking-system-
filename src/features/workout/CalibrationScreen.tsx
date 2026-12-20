@@ -3,9 +3,11 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Check, Loader2, X } from 'lucide-react'
 import { BLOCKING_ISSUES, calibrate, CALIBRATION_WINDOW_S, calibrationIssues, collectNewReps, pushBiomechFrame, pushCalibrationFrame, startBiomech, startCalibration, summarizeCalibration, type BiomechState, type CalibrationIssue, type CalibrationRecordV1, type CalibrationSummary, type RepFeatures } from '@/domain/biomech'
-import { estimateView, finishCounter, startCounter, stepCounter, type CounterState, type Landmark } from '@/domain/repCounter'
+import { estimateView, type CounterState, type Landmark } from '@/domain/repCounter'
+import { finishSession, mainCounter, startSession, stepSession, type MotionSession } from '@/domain/motionSession'
 import { evaluateReference, finishReferenceRecording, REFERENCE_LIMITS, type ReferenceAttempt, type ReferenceRepsV1, type ViewSample } from '@/domain/referenceReps'
 import { poseModelId } from '@/domain/motionRecord'
+import { startPipeline, stepPipeline, STANDARD_METHOD } from '@/domain/motionPipeline'
 import { fallBackToCpu, GL_LOST, loadPoseDetector, type PoseDetector } from '@/lib/pose'
 import { shouldFallBackToCpu } from '@/lib/camera/adaptive'
 import { useWakeLock } from '@/lib/useWakeLock'
@@ -52,12 +54,17 @@ type Stage = 'intro' | 'loading' | 'denied' | 'unsupported' | 'stand' | 'reps' |
 
 /** Laufende Aufnahme der Referenzwiederholungen (lebt nur im Speicher dieses Bildschirms). */
 interface Recording {
+  /** Derselbe Sitzungsweg wie im Satz (R12.19a): Vorverarbeitung und Zähler aus `domain/motionSession`. */
+  session: MotionSession
   counter: CounterState
   bio: BiomechState | null
   features: RepFeatures[]
   views: ViewSample[]
 }
-const startRecording = (ex: CountableExercise): Recording => ({ counter: startCounter(ex.rule), bio: null, features: [], views: [] })
+const startRecording = (ex: CountableExercise): Recording => {
+  const session = startSession(ex.rule)
+  return { session, counter: mainCounter(session), bio: null, features: [], views: [] }
+}
 /** Höchstens so viele Ansichten je Aufnahme (rund eine Minute bei 30 Bildern/s). */
 const VIEW_KEEP = 2000
 type View = 'side' | 'front'
@@ -98,7 +105,7 @@ export function CalibrationScreen() {
     const sum = standSum.current
     if (!r || !ex || !sum || !standRecord) return
     rec.current = null
-    const done = finishCounter(r.counter)
+    const done = mainCounter(finishSession(r.session))
     let features = r.features
     try {
       if (r.bio) features = [...features, ...collectNewReps(r.bio, done.reps.reps).features]
@@ -129,6 +136,8 @@ export function CalibrationScreen() {
     let errorsInRow = 0
     let switchingToCpu = false
     let state = startCalibration()
+    // R12.19a: dieselbe Vorverarbeitung wie Zähler und Prüfstand (Skelettmodul, `domain/motionPipeline`).
+    let pipe = startPipeline()
 
     type FrameVideo = HTMLVideoElement & {
       requestVideoFrameCallback?: (cb: (now: number, meta: { captureTime?: number }) => void) => number
@@ -154,19 +163,22 @@ export function CalibrationScreen() {
         // Referenzwiederholungen: derselbe Zähler wie im Satz, dazu Merkmale und Ansicht je Bild.
         const now = stamp > lastTime ? stamp : lastTime + 0.001
         lastTime = now
-        let lm: Landmark[] | null = null
-        try {
-          lm = detector.detect(v, now)
-        } catch {
-          lm = null
-        }
         const aspect = (v.videoWidth || 4) / (v.videoHeight || 3)
         const ex = refExRef.current
         if (ex) rec.current ??= startRecording(ex)
         const r = rec.current
         if (r) {
+          let lm: Landmark[] | null = null
           const before = r.counter.reps
-          r.counter = stepCounter(r.counter, now / 1000, lm, aspect)
+          try {
+            const res = detector.detectPose(v, now)
+            const step = stepSession(r.session, { t: now / 1000, aspect, image: res?.image ?? null, world: res?.world ?? null }, { count: true })
+            r.session = step.state
+            lm = step.landmarks
+          } catch {
+            lm = null
+          }
+          r.counter = mainCounter(r.session)
           r.views.push({ t: now / 1000, view: lm ? estimateView(lm, aspect) : null })
           if (r.views.length > VIEW_KEEP) r.views.splice(0, r.views.length - VIEW_KEEP)
           try {
@@ -194,9 +206,13 @@ export function CalibrationScreen() {
         const now = stamp > lastTime ? stamp : lastTime + 0.001
         lastTime = now
         let lm: Landmark[] | null = null
+        const aspect = (v.videoWidth || 4) / (v.videoHeight || 3)
         const active = detector
         try {
-          lm = active.detect(v, now)
+          const res = active.detectPose(v, now)
+          const step = stepPipeline(pipe, { t: now / 1000, aspect, image: res?.image ?? null, world: res?.world ?? null })
+          pipe = step.state
+          lm = step.frame.points[STANDARD_METHOD]
           errorsInRow = 0
         } catch (e) {
           lm = null
@@ -214,7 +230,6 @@ export function CalibrationScreen() {
               })
           }
         }
-        const aspect = (v.videoWidth || 4) / (v.videoHeight || 3)
         const before = state
         state = pushCalibrationFrame(state, now / 1000, lm, aspect)
         // Kein Körper in diesem Bild: der Puffer bleibt gleich — nicht mit alten Bildern weiterzählen.

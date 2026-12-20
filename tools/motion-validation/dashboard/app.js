@@ -7,6 +7,8 @@
 //   alt-neu            { eintraege: [{ uebung, metrik, alt, neu, n }] }
 //   winkelverlauf      { video, gelenk, t_ms: [], kydon: [], referenz: [], referenz_herkunft }
 //   videos             { eintraege: [{ video, datensatz, person, uebung, perspektive, gruppe, wdh_referenz, wdh_kydon, status }] }
+//   mehrfach, kennzahlen, kennzeichnung und Verfahrensvergleiche mit Kennzeichnung: Reiter «Vergleich aller Verfahren»,
+//   siehe vergleich.js (R13.20-D).
 // Personen erscheinen nur pseudonymisiert (wie im Bericht geliefert); das Dashboard lädt keine Videos hoch.
 
 'use strict'
@@ -111,6 +113,8 @@ function balken(eintraege, gruppe, serie, wert, titel, quelle, serienNamen) {
   }
   const gb = (breite - links) / Math.max(1, gruppen.length)
   const bb = Math.min(22, (gb - 12) / serien.length - 2)
+  // zu viele Gruppen × Verfahren für lesbare Balken: nur die Tabelle (darunter) zeigt die Zahlen
+  if (!(bb >= 2)) return [el('p', { class: 'unter' }, `${gruppen.length} Gruppen × ${serien.length} Verfahren – zu viele für ein Balkendiagramm; Zahlen in der Tabelle.`)]
   gruppen.forEach((g, gi) => {
     serien.forEach((s, si) => {
       const e = eintraege.find((x) => x[gruppe] === g && x[serie] === s)
@@ -213,13 +217,44 @@ function videos(d, quelle) {
 const ANSICHTEN = { uebersicht, verwechslungsmatrix: matrix, verfahrensvergleich: verfahren, 'alt-neu': altNeu, winkelverlauf: winkel, videos }
 const REIHENFOLGE = Object.keys(ANSICHTEN)
 
+// Reiter (R13.20-D): «Vergleich aller Verfahren» (vergleich.js) und «Einzelberichte» (Ansichten oben)
+function reiter() {
+  const tabs = [...document.querySelectorAll('[role="tab"]')]
+  const waehle = (t) => {
+    for (const x of tabs) {
+      const an = x === t
+      x.setAttribute('aria-selected', String(an))
+      x.tabIndex = an ? 0 : -1
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !an
+    }
+    t.focus()
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => waehle(t))
+    t.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') waehle(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length])
+    })
+  })
+  const thema = $('#thema')
+  try { thema.value = localStorage.getItem('r13-thema') || '' } catch { /* ohne Speicher */ }
+  const setze = () => {
+    if (thema.value) document.documentElement.dataset.theme = thema.value
+    else delete document.documentElement.dataset.theme
+    try { localStorage.setItem('r13-thema', thema.value) } catch { /* ohne Speicher */ }
+  }
+  thema.addEventListener('change', setze)
+  setze()
+}
+reiter()
+
 fetch('/api/berichte').then((r) => r.json()).then(({ ordner, berichte }) => {
   const beispiel = berichte.some((b) => b.beispiel)
   $('#beispielhinweis').hidden = !beispiel
   $('#quelle').textContent = beispiel ? 'Beispieldaten (synthetisch)' : `${berichte.length} Berichte aus ${ordner.join(', ')}`
+  if (window.R13Vergleich) window.R13Vergleich.zeichne(berichte, $('#vergleich'))
   berichte.sort((a, b) => REIHENFOLGE.indexOf(a.daten.art) - REIHENFOLGE.indexOf(b.daten.art))
   for (const b of berichte) {
     const f = ANSICHTEN[b.daten.art]
     if (f) f(b.daten, `${b.beispiel ? 'BEISPIEL · ' : ''}${b.datei}`)
   }
-}).catch((e) => { $('#quelle').textContent = `Berichte nicht lesbar: ${e.message}` })
+}).catch((e) => { $('#quelle').textContent = `Berichte nicht lesbar: ${e.message}`; console.error(e) })

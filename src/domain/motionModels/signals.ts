@@ -179,8 +179,65 @@ export const VIEW_DEPTH_FRONT_MAX_DEG = 25
 export const VIEW_DEPTH_SIDE_MIN_DEG = 65
 
 /**
+ * Ansicht ohne Tiefe aus mehreren Segmenten (R12.19a, Perspektive): Die
+ * Querachse (Schultern, Hüfte) verkürzt sich mit dem Kosinus der Drehung aus
+ * der Frontalebene, die Füße (Ferse → Fußspitze, zeigen nach vorn) wachsen
+ * mit dem Sinus. Das Verhältnis beider ist vom Abstand und weitgehend vom
+ * Körperbau unabhängig:
+ *   Drehung ≈ atan( (Fuß/R₀ᶠ) / ((Schulter/R₀ˢ + Hüfte/R₀ʰ) / 2) ),
+ * jede Länge in Rumpflängen. R₀ = Median am Prüfstand (Kalibrierkeime 700+,
+ * 34 Übungen × 4 Körperbauten, docs/r12/raeumlich.md §5.1): Schulterbreite
+ * von vorn 0,94, Hüftbreite von vorn 0,42, Fußlänge seitlich 0,50. Die
+ * Grenzen 38° und 62° liegen zwischen den gemessenen Verteilungen: von vorn
+ * (0°) 95 % ≤ 38,5°, Drehung 45° 42–57°, 70° 61–73° (5.–95. Perzentil).
+ * Auch gebeugt und liegend (Rumpf unter 60° aufgerichtet, gleiche Keime,
+ * Bilder mit allen vier Rumpfpunkten): 0° zu 100 % «von vorn», 45° zu 99 %
+ * «schräg», 70° zu 99,7 % «seitlich» — die Schulterbreite allein nannte 45°
+ * gebeugt zu 100 % «von vorn» (Kniebeuge, Kreuzheben schräg: Ansichtskonflikt
+ * statt Zählung). Fehlen die Füße, gilt die Schulterbreite allein (wie bis
+ * R12.19). Ein Fuß zählt nur, wenn Ferse und Fußspitze näher am Knöchel als
+ * an der Hüfte derselben Seite liegen (Plausibilität gegen Punkte, die die
+ * Erkennung irgendwo ablegt): am Prüfstand (Keime 700–703, alle Übungen,
+ * 0°/45°/90°) erfüllen das bei 45° und 90° 100 % der Bilder, von vorn
+ * 99,8 % (Ferse) bzw. 99,2 % (Spitze) — die übrigen fallen auf die
+ * Schulterbreite zurück, die von vorn ohnehin «von vorn» liest. Das ist eine Bildgeometrie am Generator mit Proportionen nach
+ * Drillis & Contini — an realen Aufnahmen nicht geprüft (Stufe 3).
+ */
+export const VIEW_SHOULDER_FRONT = 0.94
+export const VIEW_HIP_FRONT = 0.42
+export const VIEW_FOOT_SIDE = 0.5
+export const VIEW_SEGMENTS_FRONT_MAX_DEG = 38
+export const VIEW_SEGMENTS_SIDE_MIN_DEG = 62
+const HEEL: readonly [number, number] = [29, 30]
+const TOE: readonly [number, number] = [31, 32]
+const ANKLE: readonly [number, number] = [27, 28]
+
+/** Drehung aus der Frontalebene aus Schultern, Hüfte und Füßen (Grad, 0 = von vorn); null ohne Füße. */
+export function segmentTurnDeg(lm: readonly PosePoint[], aspect: number): number | null {
+  const [ls, rs, lh, rh] = [...POSE_INDEX.shoulder, ...POSE_INDEX.hip].map((i) => lm[i])
+  if (![ls, rs, lh, rh].every((p) => ok(p))) return null
+  const dist = (a: PosePoint, b: PosePoint) => Math.hypot((a.x - b.x) * aspect, a.y - b.y)
+  const sm = { x: (ls.x + rs.x) / 2, y: (ls.y + rs.y) / 2 }
+  const hm = { x: (lh.x + rh.x) / 2, y: (lh.y + rh.y) / 2 }
+  const T = dist(sm, hm)
+  if (T <= 1e-6) return null
+  const hips = [lh, rh]
+  const foot = (k: 0 | 1): number | null => {
+    const [an, he, to] = [lm[ANKLE[k]], lm[HEEL[k]], lm[TOE[k]]]
+    if (!ok(an) || !ok(he) || !ok(to)) return null
+    if (dist(he, an) >= dist(he, hips[k]) || dist(to, an) >= dist(to, hips[k])) return null
+    return dist(he, to) / T
+  }
+  const feet = [foot(0), foot(1)].filter((v): v is number => v != null)
+  if (!feet.length) return null
+  const across = (dist(ls, rs) / T / VIEW_SHOULDER_FRONT + dist(lh, rh) / T / VIEW_HIP_FRONT) / 2
+  return (Math.atan2(Math.max(...feet) / VIEW_FOOT_SIDE, across) * 180) / Math.PI
+}
+
+/**
  * Ansicht eines Bildes aus Schultern und Hüften (alle vier erkannt): mit
- * Tiefe über den Drehwinkel, sonst über die Schulterbreite. Rein.
+ * Tiefe über den Drehwinkel, sonst aus mehreren Segmenten
+ * (`segmentTurnDeg`), ohne Füße über die Schulterbreite. Rein.
  */
 export function frameView(lm: readonly PosePoint[] | null, aspect = 1): FrameView {
   if (!lm) return 'unclear'
@@ -209,6 +266,8 @@ export function frameView(lm: readonly PosePoint[] | null, aspect = 1): FrameVie
       return deg <= VIEW_DEPTH_FRONT_MAX_DEG ? 'front' : deg >= VIEW_DEPTH_SIDE_MIN_DEG ? 'side' : 'oblique'
     }
   }
+  const turn = segmentTurnDeg(lm, aspect)
+  if (turn != null) return turn <= VIEW_SEGMENTS_FRONT_MAX_DEG ? 'front' : turn >= VIEW_SEGMENTS_SIDE_MIN_DEG ? 'side' : 'oblique'
   const T = dist(mid(ls, rs), mid(lh, rh))
   if (T <= 1e-6) return 'unclear'
   const r = dist(ls, rs) / T

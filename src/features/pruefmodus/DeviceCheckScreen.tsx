@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button'
 import { NumberField } from '@/components/ui/NumberField'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { requiredPoints } from '@/domain/repCounter'
+import { EVAL_METHODS, STANDARD_METHOD, type EvalMethod } from '@/domain/motionPipeline'
 import type { MotionSetSummaryV1 } from '@/domain/motionRecord'
 import { downloadFile } from '@/lib/export/csv'
 import { readDeviceInfo, type DeviceInfo } from '@/lib/camera/device'
@@ -69,6 +70,8 @@ export function DeviceCheckScreen() {
   const [stills, setStills] = useState<StillRun[]>(() => loadStills())
   const [sessions, setSessions] = useState<EnergySession[]>(() => loadEnergy())
   const [step, setStep] = useState<Step>({ kind: 'idle' })
+  // R12.19a: Hauptverfahren des Durchgangs (angezeigte Zahl); gezählt wird im Prüfmodus immer mit allen dreien.
+  const [method, setMethod] = useState<EvalMethod>(STANDARD_METHOD)
   const [guide, setGuide] = useState<'android' | 'ios'>('android')
   const [target, setTarget] = useState<number | null>(10)
   const [light, setLight] = useState<LightCondition>('normal')
@@ -232,6 +235,7 @@ export function DeviceCheckScreen() {
           name={ex.name}
           target={target}
           telemetry={tel}
+          method={method}
           onSet={(shown, motion) => {
             finished.current = true
             const run = makeRun(ex, tel, energy, startedAt, 'completed', shown, motion)
@@ -264,6 +268,12 @@ export function DeviceCheckScreen() {
               <p className="text-[15px]" data-testid="devicecheck-detected">{t('deviceCheck.confirm.detected', { count: step.run.result.autoReps ?? 0 })}</p>
               {step.run.result.shownReps != null && step.run.result.shownReps !== step.run.result.autoReps && (
                 <p className="mt-1 text-[13px] text-ink-secondary">{t('deviceCheck.confirm.adjusted', { count: step.run.result.shownReps })}</p>
+              )}
+              {step.run.telemetry.evaluation && (
+                <>
+                  <p className="mt-1 text-[13px] text-ink-secondary tabular-nums" data-testid="devicecheck-methods">{t('deviceCheck.confirm.methods', { d2: step.run.telemetry.evaluation.methods['2d'] ?? '–', raeumlich: step.run.telemetry.evaluation.methods.raeumlich ?? '–', adaptiv: step.run.telemetry.evaluation.methods.adaptiv ?? '–' })}</p>
+                  <p className="mt-1 text-[13px] text-ink-secondary" data-testid="devicecheck-perspective">{t('deviceCheck.confirm.perspective', { stage: step.run.telemetry.evaluation.stage ? t(`workout.camera.stage.${step.run.telemetry.evaluation.stage}`) : '–', changes: step.run.telemetry.evaluation.viewChanges })}</p>
+                </>
               )}
               <NumberField className="mt-3" label={t('deviceCheck.confirm.actual')} value={actual} onChange={setActual} min={0} max={500} step={1} />
               {actual != null && step.run.result.autoReps != null && (
@@ -322,6 +332,15 @@ export function DeviceCheckScreen() {
                     onChange={setLight}
                     options={(['normal', 'dim', 'backlight'] as const).map((v) => ({ value: v, label: t(`deviceCheck.light.${v}`) }))}
                   />
+                  <p className="label-tag mt-3">{t('deviceCheck.method.title')}</p>
+                  <SegmentedControl
+                    className="mt-1.5"
+                    label={t('deviceCheck.method.title')}
+                    value={method}
+                    onChange={setMethod}
+                    options={EVAL_METHODS.map((m) => ({ value: m, label: t(`deviceCheck.method.${m}`) }))}
+                  />
+                  <p className="mt-1 text-[12.5px] text-ink-secondary" data-testid="devicecheck-method-hint">{t('deviceCheck.method.hint')}</p>
                   <NumberField className="mt-3" label={t('deviceCheck.run.distance')} unit="m" value={distance} onChange={setDistance} min={0.5} max={15} step={0.5} />
                   <label className="mt-3 block text-[13px]">
                     <span className="label-tag">{t('deviceCheck.run.note')}</span>
