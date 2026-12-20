@@ -34,7 +34,7 @@
  */
 import { ANGLES, CAMERA_EXERCISE_BY_ID, CAMERA_EXERCISES, CAMERA_ONLY_PREFIX, POSE_INDEX, type AngleId, type BodyPoint, type CameraExercise, type CameraView, type FeatureId, type PointRef, type PositionCondition, type TechniqueCriterion } from '@/data/cameraExercises'
 import type { PlanMode } from '@/domain/planMode'
-import { DEFAULT_STREAM, startStream, stepStream, flushStream, type StreamState } from '@/domain/smoothing'
+import { DEFAULT_STREAM, startStream, stepStream, flushStream, smoothSeries, type StreamState } from '@/domain/smoothing'
 
 export type RepPattern = 'squat' | 'hinge' | 'push' | 'pull'
 
@@ -263,6 +263,13 @@ export interface Rep {
   concentricS: number | null
   /** Winkelgeschwindigkeit im konzentrischen Weg (ohne Richtung: im Rückweg), Grad/s — nur relativ vergleichbar. */
   speed: number
+  /**
+   * Zeitmessung belastbar: keine Lücke ohne erkannten Winkel, die länger ist,
+   * als die Glättung überbrückt (`MAX_TIMED_GAP_S`). Fehlt der Winkel länger
+   * (verdeckt, aus dem Bild, Gerät hängt), zählt die Wiederholung als
+   * Vorschlag, ihre Dauer und ihr Tempo aber nicht (kein Tempoverlust daraus).
+   */
+  timed: boolean
   /** Umfang weiterer Winkel (kleinster/größter Wert in der Wiederholung). */
   angles: Partial<Record<AngleId, { min: number; max: number }>>
   /** Positionsmerkmale: true/false, null = nicht messbar (verdeckt). */
@@ -274,6 +281,8 @@ export interface FrameContext {
   landmarks: Landmark[] | null
   side: 0 | 1
   aspect: number
+  /** Ungeglätteter Zählwinkel dieses Bildes (für das Rauschen, `counterQuality`). */
+  raw?: number | null
 }
 
 export interface RepState {
@@ -293,9 +302,21 @@ export interface RepState {
   before: Partial<Record<FeatureId, number | null>>
   /** Ausgangslage für «rise» (in der Ausgangsstellung gemessen). */
   baseline: Baseline | null
+  /** Letzter Zeitpunkt mit erkanntem Winkel. */
+  seenT: number | null
+  /** Längste Lücke ohne Winkel seit Beginn der laufenden Wiederholung (s). */
+  gapS: number
 }
 
-export const startReps = (): RepState => ({ phase: 'top', top: null, topT: null, bottom: null, bottomT: null, reps: [], lastT: null, ranges: {}, margins: {}, before: {}, baseline: null })
+export const startReps = (): RepState => ({ phase: 'top', top: null, topT: null, bottom: null, bottomT: null, reps: [], lastT: null, ranges: {}, margins: {}, before: {}, baseline: null, seenT: null, gapS: 0 })
+
+/**
+ * Längste Lücke ohne erkannten Winkel, über die hinweg Dauer und Tempo einer
+ * Wiederholung noch gemessen gelten: zwei halbe Fensterbreiten der Glättung
+ * (`DEFAULT_STREAM.halfWidthS`), also das, was die Glättung selbst überbrückt.
+ * Eine Verarbeitungsgrenze, kein Körpermaß.
+ */
+export const MAX_TIMED_GAP_S = 2 * DEFAULT_STREAM.halfWidthS
 
 /** Toleranz in Grad, innerhalb der die Ausgangsstellung als «noch da» gilt (Beginn des ersten Wegs). */
 const TOP_TOLERANCE_DEG = 3
@@ -329,7 +350,8 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
   const x = sign * angle
   const amp = rule.minAmplitudeDeg
   const lm = ctx?.landmarks ?? null
-  let s: RepState = { ...state, lastT: t }
+  const gap = state.seenT == null ? 0 : Math.max(0, t - state.seenT)
+  let s: RepState = { ...state, lastT: t, seenT: t, gapS: state.phase === 'top' ? 0 : Math.max(state.gapS, gap) }
 
   // Weitere Winkel und Bedingungen der laufenden Wiederholung bzw. danach.
   const recordAngles = (r: RepState): RepState => {
@@ -369,7 +391,8 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
     const before = beforeConds.length ? accumulate(s.before, beforeConds, ctx, baseline) : s.before
     if (x < top - amp / 2) {
       // Erster Weg beginnt: Messung der Wiederholung neu aufsetzen.
-      const fresh: RepState = { ...s, top, topT: s.topT ?? t, phase: 'down', bottom: x, bottomT: t, baseline, before, ranges: {}, margins: accumulate({}, repConds, ctx, baseline) }
+      // Eine Lücke direkt davor gehört zum ersten Weg (er beginnt beim letzten Bild nahe der Ausgangsstellung).
+      const fresh: RepState = { ...s, top, topT: s.topT ?? t, phase: 'down', bottom: x, bottomT: t, baseline, before, ranges: {}, margins: accumulate({}, repConds, ctx, baseline), gapS: gap }
       return recordAngles(fresh)
     }
     return recordAngles({ ...s, top, topT: nearTop ? t : (s.topT ?? t), baseline, before, ranges: nearTop ? {} : s.ranges })
@@ -403,17 +426,19 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
       eccentricS: ecc == null ? null : round2(ecc),
       concentricS: con == null ? null : round2(con),
       speed: round1(speed),
+      timed: s.gapS <= MAX_TIMED_GAP_S,
       angles,
       features,
     }
-    return { ...s, phase: 'top', top: x, topT: t, bottom: null, bottomT: null, reps: [...s.reps, rep], ranges: {}, margins: {}, before: {}, baseline: s.baseline }
+    return { ...s, phase: 'top', top: x, topT: t, bottom: null, bottomT: null, reps: [...s.reps, rep], ranges: {}, margins: {}, before: {}, baseline: s.baseline, gapS: 0 }
   }
   return { ...s, phase: 'up' }
 }
 
 /**
  * Tempoverlust im Satz in Prozent: schnellste der ersten beiden
- * Wiederholungen gegen die letzte. Null unter zwei Wiederholungen.
+ * Wiederholungen gegen die letzte. Null unter zwei Wiederholungen. Rohwert
+ * ohne Messfehler — gezeigt wird er nur über `cameraVelocityLoss`.
  */
 export function velocityLossPercent(reps: Rep[]): number | null {
   if (reps.length < 2) return null
@@ -429,9 +454,27 @@ export interface CounterState {
   rule: CameraExercise
   stream: StreamState<FrameContext>
   reps: RepState
+  quality: CounterQualityState
 }
 
-export const startCounter = (rule: CameraExercise): CounterState => ({ rule, stream: startStream<FrameContext>(), reps: startReps() })
+/**
+ * Was die Kamera über ihre eigene Messung weiß: Abstände der Bilder mit
+ * erkanntem Winkel und Abweichung des Rohwinkels von der Glättung. Daraus
+ * kommt das Fehlerband des Tempoverlusts (`cameraVelocityLoss`).
+ */
+export interface CounterQualityState {
+  /** Letzte Bildabstände mit erkanntem Winkel (s), ohne Lücken. */
+  dts: number[]
+  /** Letzte Abweichungen Rohwinkel − geglätteter Winkel (Grad). */
+  resid: number[]
+  lastT: number | null
+}
+
+const QUALITY_KEEP = 150
+
+export const startCounter = (rule: CameraExercise): CounterState => ({ rule, stream: startStream<FrameContext>(), reps: startReps(), quality: { dts: [], resid: [], lastT: null } })
+
+const keep = (xs: number[], v: number) => (xs.length >= QUALITY_KEEP ? [...xs.slice(xs.length - QUALITY_KEEP + 1), v] : [...xs, v])
 
 /**
  * Ein Bild verarbeiten: Winkel der besser sichtbaren Seite, Ausreisser
@@ -440,11 +483,19 @@ export const startCounter = (rule: CameraExercise): CounterState => ({ rule, str
  */
 export function stepCounter(state: CounterState, t: number, landmarks: Landmark[] | null, aspect = 1): CounterState {
   const best = bestAngle(state.rule.count, landmarks, aspect)
-  const ctx: FrameContext = { landmarks, side: best?.side ?? 0, aspect }
+  const ctx: FrameContext = { landmarks, side: best?.side ?? 0, aspect, raw: best?.angle ?? null }
   const { state: stream, out } = stepStream(state.stream, t, best?.angle ?? null, ctx, DEFAULT_STREAM)
   let reps = state.reps
-  for (const o of out) reps = stepReps(reps, o.t, o.value, state.rule, o.payload)
-  return { ...state, stream, reps }
+  let quality = state.quality
+  if (best) {
+    const dt = quality.lastT == null ? null : t - quality.lastT
+    quality = { ...quality, lastT: t, dts: dt != null && dt > 0 && dt <= MAX_TIMED_GAP_S ? keep(quality.dts, dt) : quality.dts }
+  }
+  for (const o of out) {
+    reps = stepReps(reps, o.t, o.value, state.rule, o.payload)
+    if (o.value != null && o.payload.raw != null) quality = { ...quality, resid: keep(quality.resid, o.payload.raw - o.value) }
+  }
+  return { ...state, stream, reps, quality }
 }
 
 /** Satzende: die noch gepufferten Bilder zählen. */
@@ -453,6 +504,156 @@ export function finishCounter(state: CounterState): CounterState {
   for (const o of flushStream(state.stream, DEFAULT_STREAM)) reps = stepReps(reps, o.t, o.value, state.rule, o.payload)
   return { ...state, stream: startStream<FrameContext>(), reps }
 }
+
+const medianOf = (xs: number[]): number => {
+  const s = [...xs].sort((a, b) => a - b)
+  const m = s.length >> 1
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2
+}
+
+/** Bildrate der Erkennung (Bilder mit Winkel je Sekunde) und Rauschen des Rohwinkels (Grad, robust). */
+export function counterQuality(state: CounterState): { fps: number | null; noiseDeg: number | null } {
+  const { dts, resid } = state.quality
+  const fps = dts.length >= 10 ? 1 / medianOf(dts) : null
+  const noiseDeg = resid.length >= 10 ? 1.4826 * medianOf(resid.map((r) => Math.abs(r - medianOf(resid)))) : null
+  return { fps, noiseDeg }
+}
+
+/**
+ * Tempoverlust gegen den Messfehler (Regel 7). Ohne Band hätte die Kamera
+ * bei gleichbleibendem Tempo aus dem Rauschen allein «Tempoverluste» von
+ * 10–35 % gezeigt (künstliche Prüfung R11.9, 24–30 Bilder/s).
+ *
+ * Fehlerband wie bei der Laufanalyse aus einer künstlichen Prüfung, hier
+ * klein genug für das Gerät: `runs` künstliche Sätze mit drei
+ * Wiederholungen GLEICHEN Tempos — Umfang, Dauer der Wege und Ausgangswinkel
+ * wie im echten Satz, Bildabstände aus den gemessenen Abständen gezogen,
+ * Rauschen so geeicht, dass die Abweichung von der Glättung der gemessenen
+ * entspricht — durch dieselbe Glättung und dasselbe Zählwerk. Das Band ist
+ * die Abweichung, unter der 99 % dieser Tempoverluste liegen, mindestens
+ * ein Bildabstand gegen die konzentrische Dauer. Es ist eine UNTERGRENZE: Fehler der Posenerkennung selbst (Gelenkmitten, Perspektive,
+ * zeitlich zusammenhängendes Zittern) kommen hinzu.
+ *
+ * `withinNoise`: der Verlust liegt im Band — dann wird keine Zahl gezeigt.
+ * `bandPct` null: nicht bestimmbar (zu wenige Bilder oder Wiederholungen
+ * mit belastbarer Zeit) — dann auch nicht.
+ */
+export interface CameraVelocityLoss {
+  percent: number
+  bandPct: number | null
+  withinNoise: boolean
+}
+
+export function cameraVelocityLoss(state: CounterState, opt: { runs?: number; seed?: number; stream?: typeof DEFAULT_STREAM } = {}): CameraVelocityLoss | null {
+  const all = state.reps.reps
+  if (all.length < 2) return null
+  // Tempo nur aus Wiederholungen mit belastbarer Zeit; die letzte muss es haben.
+  const timed = all.filter((r) => r.timed)
+  if (timed.length < 2 || !all[all.length - 1].timed) return null
+  const percent = velocityLossPercent(timed)
+  if (percent == null) return null
+  const { fps, noiseDeg } = counterQuality(state)
+  if (fps == null || noiseDeg == null) return { percent, bandPct: null, withinNoise: true }
+  const band = simulatedLossBand(state.rule, timed, state.quality.dts, noiseDeg, opt.runs ?? 40, opt.seed ?? 1, opt.stream ?? SIM_STREAM)
+  if (band == null) return { percent, bandPct: null, withinNoise: true }
+  return { percent, bandPct: band, withinNoise: Math.abs(percent) <= band }
+}
+
+/** Zufall mit festem Keim (gleiche Eingabe → gleiches Band, die Anzeige springt nicht). */
+function seeded(seed: number) {
+  let s = Math.max(1, Math.floor(seed)) % 2147483647
+  return () => {
+    s = (s * 16807) % 2147483647
+    return (s - 1) / 2147483646
+  }
+}
+
+const meanOf = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length
+
+/**
+ * Glättung der künstlichen Prüfung: wie live, aber ohne Hampel — die
+ * künstliche Reihe hat Gaußrauschen ohne Ausreißer, Hampel ändert daran
+ * nichts Messbares und kostet am Gerät das Zehnfache der Rechenzeit
+ * (verglichen in tests/cameraCounter.spec.ts).
+ */
+export const SIM_STREAM = { ...DEFAULT_STREAM, hampel: false }
+
+function simulatedLossBand(rule: CameraExercise, reps: Rep[], dts: number[], noiseDeg: number, runs: number, seed: number, stream: typeof DEFAULT_STREAM): number | null {
+  if (dts.length < 10) return null
+  const sign = rule.direction === 'flex' ? 1 : -1
+  const range = meanOf(reps.map((r) => r.romDeg))
+  const top = meanOf(reps.map((r) => r.topDeg))
+  const t1 = meanOf(reps.map((r) => r.phase1S))
+  // Der Rückweg wird bis zur Zählung gemessen; beim Kosinusweg erreicht er
+  // `returnFraction` nach acos(1 − 2f)/π seiner Dauer.
+  const share = Math.acos(1 - 2 * rule.returnFraction) / Math.PI
+  const t2 = meanOf(reps.map((r) => r.upS)) / share
+  if (!(range > 0 && t1 > 0 && t2 > 0)) return null
+  const rand = seeded(seed * 7919 + reps.length)
+  const gauss = () => Math.sqrt(-2 * Math.log(Math.max(1e-12, rand()))) * Math.cos(2 * Math.PI * rand())
+  const once = (sigma: number): { loss: number | null; resid: number[] } => {
+    const ts: number[] = []
+    const raw: number[] = []
+    let t = 0
+    const emit = (u: number) => {
+      ts.push(t)
+      raw.push(top - sign * range * u + sigma * gauss())
+      t += dts[Math.floor(rand() * dts.length)]
+    }
+    const hold = (d: number) => {
+      const end = t + d
+      while (t < end) emit(0)
+    }
+    hold(0.6)
+    for (let k = 0; k < 3; k++) {
+      let s0 = t
+      while (t < s0 + t1) emit((1 - Math.cos((Math.PI * (t - s0)) / t1)) / 2)
+      s0 = t
+      while (t < s0 + t2) emit((1 + Math.cos((Math.PI * (t - s0)) / t2)) / 2)
+      hold(0.5)
+    }
+    hold(0.6)
+    const smooth = smoothSeries(ts, raw, stream)
+    let r = startReps()
+    const resid: number[] = []
+    for (let i = 0; i < ts.length; i++) {
+      r = stepReps(r, ts[i], smooth[i], rule)
+      const v = smooth[i]
+      if (v != null) resid.push(raw[i] - v)
+    }
+    return { loss: r.reps.length === 3 ? velocityLossPercent(r.reps) : null, resid }
+  }
+  // Rauschen eichen: die Abweichung von der Glättung ist kleiner als das Rauschen selbst.
+  const probe = once(noiseDeg)
+  const probeNoise = probe.resid.length >= 10 ? 1.4826 * medianOf(probe.resid.map((r) => Math.abs(r - medianOf(probe.resid)))) : 0
+  const sigma = probeNoise > 0 ? (noiseDeg * noiseDeg) / probeNoise : noiseDeg
+  const losses: number[] = []
+  for (let k = 0; k < runs; k++) {
+    const l = once(sigma).loss
+    if (l != null) losses.push(Math.abs(l))
+  }
+  // Findet die Prüfung die Wiederholungen selbst nicht sicher, ist das Band nicht bestimmbar.
+  if (losses.length < runs * 0.8) return null
+  // 99-%-Punkt der künstlichen Läufe: aus 40 Läufen geschätzt und mit
+  // geeichtem statt echtem Rauschen deckt erst er in der Prüfung
+  // (tests/cameraCounter.spec.ts) mindestens 95 % der Sätze gleichen Tempos ab.
+  losses.sort((a, b) => a - b)
+  const sim = losses[Math.min(losses.length - 1, Math.ceil(0.99 * losses.length) - 1)]
+  // Untergrenze: ein Bildabstand gegen die kürzeste gemessene konzentrische Dauer
+  // (Auflösung der Zeit; bei streng gleichen Bildabständen liefe die Prüfung sonst auf 0).
+  const conS = Math.min(...reps.map((r) => (rule.firstPhase === 'concentric' ? r.phase1S : r.upS)))
+  const step = 100 * medianOf(dts) / Math.max(0.05, conS)
+  return Math.max(sim, step)
+}
+
+/**
+ * Technikurteile nur, wenn die Aufstellhilfe erfüllt war (Ansicht, ganzer
+ * Körper, Licht, Telefon still). «Ohne Haken zählen» zählt, urteilt aber
+ * nicht: das Kriterium nennt die Ansicht als Voraussetzung (`limitations`),
+ * und ohne geprüfte Ansicht wäre ein «nicht erreicht» unbelegt.
+ */
+export const criteriaForSession = (rule: CameraExercise, mode: PlanMode, setupPassed: boolean): TechniqueCriterion[] =>
+  setupPassed ? rule.criteria.filter((c) => criterionVisible(c, mode)) : []
 
 // --- Zuordnung und Urteile -----------------------------------------------------------------
 
