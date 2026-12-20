@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 import { CAMERA_EXERCISES, type CameraExercise } from '../src/data/cameraExercises'
 import { cameraRuleFor, counterSummary, finishCounter, startCounter, stepCounter, type CounterState, type Landmark } from '../src/domain/repCounter'
 import { assessCycle, cameraSuitability, frameView, MOTION_MODELS, motionModelFor, NOT_COUNTED, openCycle, addSample, resolveAfter, type FrameSample } from '../src/domain/motionModels'
-import { boundAngle, SIDE_SWITCH_S } from '../src/domain/repCounter'
+import { boundAngle, SIDE_SWITCH_S, stepReps } from '../src/domain/repCounter'
 import { BODIES, filmed, MOVES, rng, takeFrames, type Camera, type Take } from './motionModelsSynth'
 import { aufnahme, type Perspektive } from './motion/aufnahme'
 import { KOERPERBAUTEN } from './motion/koerper'
@@ -550,6 +550,16 @@ test.describe('R12.2b: Strecksprung — Ausreißer des Knöchels', () => {
   test('Generator R12.3: je Sprung eine Wiederholung', () => {
     for (const x of independent('strecksprung', rule('squat_jump'), 'seitlich')) expect(x.gezaehlt, JSON.stringify(x)).toBe(x.wahr)
   })
+
+  test('Kamera nah (Generator R12.3): Knie am Start nicht messbar — der Sprung zählt trotzdem', () => {
+    // Befund Matrix R12.2b: «Hüfte sinkt mit dem Knie» brauchte den Kniewinkel der Ausgangsstellung; lag der
+    // Knöchel dort am Bildrand, war der ganze Zyklus verdeckt (6 von 8).
+    const a = aufnahme({ uebung: 'strecksprung', seed: 1026, kamera: { abstand: 1.8 } })
+    let st = startCounter(rule('squat_jump'))
+    for (const b of a.bilder) st = stepCounter(st, b.t, b.punkte as Landmark[] | null, a.seitenverhaeltnis)
+    st = finishCounter(st)
+    expect(st.reps.reps).toHaveLength(a.wahrheit.wiederholungen.length)
+  })
 })
 
 test.describe('R12.2b: schräge Aufstellung', () => {
@@ -668,6 +678,29 @@ test.describe('R12.2b: Latzug, Kettlebell Clean & Press, Dips, Kabelrudern', () 
   })
 })
 
+test.describe('R12.2b: Zähler — Zyklus ohne Mindestumfang', () => {
+  test('Schulterdrücken, Kamera hoch (Generator R12.3): ein Ausreißer auf dem Weg in die Ablage sperrt den Satz nicht', () => {
+    // Befund Matrix R12.2b: ein Ausreißer startete auf dem Weg in die Ablage einen Zyklus; er erreichte den
+    // Umfang nie, blieb offen und hielt die Ausgangsstellung zu tief — danach zählte keine Wiederholung (0 von 8).
+    const a = aufnahme({ uebung: 'schulterdruecken', seed: 1025, kamera: { hoehe: 1.7, neigung: 15 } })
+    let st = startCounter(rule('shoulder_press'))
+    for (const b of a.bilder) st = stepCounter(st, b.t, b.punkte as Landmark[] | null, a.seitenverhaeltnis)
+    st = finishCounter(st)
+    expect(st.reps.reps).toHaveLength(a.wahrheit.wiederholungen.length)
+  })
+
+  test('Rückkehr über die Ausgangsstellung ohne Umfang: neue Ausgangsstellung, die nächste Wiederholung zählt', () => {
+    // Beugen (Umfang mindestens 35°): Beginn bei 150°, ein Ausreißer auf 130° startet einen Zyklus, dann Stand
+    // bei 175° und zwei Wiederholungen 175° → 135° → 175°. Gegen die alte Ausgangsstellung 150° hätten sie
+    // nur 20° Umfang (bis R12.2: 0 gezählt), gegen 175° sind es 40°.
+    const r = rule('back_squat')
+    let s = startCounter(r).reps
+    const seq = [150, 150, 150, 130, 130, 140, 175, 175, 175, 160, 140, 135, 140, 160, 170, 175, 175, 160, 140, 135, 140, 160, 170, 175, 175]
+    seq.forEach((deg, i) => (s = stepReps(s, i * 0.1, deg, r)))
+    expect(s.reps).toHaveLength(2)
+  })
+})
+
 test.describe('R12.2b: Seite für den Satz gebunden', () => {
   const lm = (vis0: number, vis1: number, knee0 = 120, knee1 = 150): Landmark[] => {
     const pts: Landmark[] = Array.from({ length: 33 }, () => ({ x: 0.5, y: 0.5, visibility: 0.99 }))
@@ -706,11 +739,13 @@ test.describe('R12.2b: Seite für den Satz gebunden', () => {
     }
     expect(switched).not.toBeNull()
     expect(switched! - 1 / 30).toBeGreaterThanOrEqual(SIDE_SWITCH_S - 1e-9)
-    // Kurz verdeckt (unter 0,5 s): bleibt auf der gebundenen Seite, das Bild fehlt (Glättung überbrückt).
+    // Kurz verdeckt (unter 0,5 s): die Bindung bleibt, für das verdeckte Bild gilt die andere Seite
+    // (keine Lücke — Befund Prüfstand R12.3, Schulterdrücken bei hoher Kamera), danach wieder die gebundene.
     let b2 = boundAngle('knee', lm(0.9, 0.9), 1, null, 0).bind
     const gap = boundAngle('knee', lm(0.2, 0.9), 1, b2, 0.1)
     b2 = gap.bind
-    expect(gap.best).toBeNull()
+    expect(gap.best?.side).toBe(1)
+    expect(b2?.side).toBe(0)
     expect(boundAngle('knee', lm(0.9, 0.9), 1, b2, 0.2).best?.side).toBe(0)
   })
 })

@@ -605,6 +605,14 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
   }
 
   const top = s.top ?? x
+  // Rückkehr über die Ausgangsstellung hinaus, ohne dass der Weg den Mindestumfang erreicht hat: das war kein
+  // Zyklus (Ausreißer oder Zittern nahe der Ausgangsstellung), die Ausgangsstellung liegt höher (R12.2b). Bis dahin
+  // blieb der Zyklus offen und behielt die alte Ausgangsstellung — im Prüfstand R12.3 (Schulterdrücken, Kamera
+  // hoch) begann er mit einem Ausreißer auf dem Weg in die Ablage, und danach erreichte keine Wiederholung mehr
+  // den Umfang gegen die zu tiefe Ausgangsstellung (0 von 8).
+  if (x > top && s.bottom != null && top - s.bottom < amp) {
+    return recordAngles({ ...s, phase: 'top', top: x, topT: t, bottom: null, bottomT: null, ranges: {}, margins: {}, gapS: 0, acc: null, startSample: hasSignals ? sample : null })
+  }
   s = recordAngles({ ...s, margins: accumulate(s.margins, repConds, ctx, s.baseline, riseY) })
   if (s.bottom == null || x < s.bottom) {
     const acc = model && s.acc && sample ? addSample(s.acc, model, sample, x) : s.acc
@@ -734,7 +742,10 @@ export function boundAngle(id: AngleId, lm: Landmark[] | null, aspect: number, b
   const otherSide: 0 | 1 = bind.side === 0 ? 1 : 0
   const other = r[otherSide]
   const clearlyBetter = other != null && (mine == null || other.vis >= mine.vis + SIDE_SWITCH_VIS)
-  const keep = (since: number | null) => ({ best: mine ? { angle: mine.angle, side: bind.side } : null, bind: { side: bind.side, since } })
+  // Ist die gebundene Seite in diesem Bild nicht messbar, gilt für dieses Bild die andere (wie bis R12.2),
+  // ohne die Bindung zu wechseln. Sonst entstünden Lücken: im Prüfstand R12.3 verließ bei hoher Kamera
+  // die gebundene Hand über dem Kopf immer wieder kurz das Bild, und Schulterdrücken zählte 0 von 8.
+  const keep = (since: number | null) => ({ best: mine ? { angle: mine.angle, side: bind.side } : other ? { angle: other.angle, side: otherSide } : null, bind: { side: bind.side, since } })
   if (!clearlyBetter) return keep(null)
   const since = bind.since ?? t
   if (t - since >= SIDE_SWITCH_S) return { best: { angle: other.angle, side: otherSide }, bind: { side: otherSide, since: null } }

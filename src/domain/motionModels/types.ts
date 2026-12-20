@@ -65,7 +65,7 @@ export type RequirementId =
  * - end: im Bild der Zählung (Rückweg zu `returnFraction`) (R12.2b)
  * - dropPerKnee: Weg eines Lagesignals nach unten (wie `drop`, in Rumpflängen)
  *   geteilt durch (1 − cos(Kniebeugung/2)); Kniebeugung = Kniewinkel am Start
- *   − am Umkehrpunkt, mindestens 20°. Bedeutung: die Beinlänge, die dieser
+ *   (dort nicht messbar: größter im Zyklus) − am Umkehrpunkt, mindestens 20°. Bedeutung: die Beinlänge, die dieser
  *   Weg bei dieser Kniebeugung mindestens voraussetzt (R12.2b)
  * - afterMax: größter Wert NACH der Zählung, im Fenster `AFTER_WINDOW_S`
  *   (Merkmale, die erst nach dem Rückweg sichtbar werden, z. B. die Glocke

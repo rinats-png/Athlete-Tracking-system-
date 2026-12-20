@@ -222,7 +222,10 @@ export function takeValue(acc: ModelAccumulator, r: Pick<MotionRequirement, 'sig
       return p && !level ? robustMax(p) : null
     }
     case 'dropPerKnee': {
-      const k0 = acc.start.knee
+      // Knie in der Ausgangsstellung nicht messbar (Kamera nah, Knöchel am Bildrand): größter Kniewinkel
+      // des Zyklus (Prüfstand R12.3, Strecksprung «Kamera nah»: sonst war der ganze Zyklus verdeckt).
+      const kn = acc.ext.knee
+      const k0 = acc.start.knee ?? (kn ? robustMax(kn) : null)
       const k1 = acc.turn.knee
       if (!e || start == null || !scale || k0 == null || k1 == null) return null
       const bend = Math.max(DROP_PER_KNEE_MIN_DEG, k0 - k1)
