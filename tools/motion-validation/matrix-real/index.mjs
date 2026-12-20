@@ -32,6 +32,7 @@ import { stichprobe } from './stichprobe.mjs'
 import { abgleichSynthetisch, dashboardMatrix, FORMAT, kennzahlen, probeAus } from './auswertung.mjs'
 import { uebersichtJeUebung, trizepsAnalyse, ZIELE } from './uebungen.mjs'
 import { auswertungsDateien } from '../inference/laufzeit.mjs'
+import { GesperrtFehler, Testsperre } from '../lib/testsperre.mjs'
 
 /** Kennzeichnung jeder Ausgabe der Testgruppe A (R13-M, Verfahrenshinweis der Betreiber). */
 export const KENNZEICHNUNG_A = 'vorzeitig ausgewertet – keine unabhängige Endbewertung'
@@ -62,6 +63,20 @@ export function verfahrensDateien() {
 }
 export const verfahrensHash = () => quellHash(verfahrensDateien())
 
+/** Zentrale Testsperre für diesen Lauf (lib/testsperre.mjs). Dateien und Ergebnisse gehen durch sie. */
+const sperre = (werkzeug, endtest) => new Testsperre({ werkzeug: `matrix-${werkzeug}`, endtest })
+
+/** Liest eine Ergebnisdatei nur, wenn das Gate sie freigibt; sonst null (Ablehnung ist protokolliert). */
+function ergebnisLesen(name, endtest) {
+  try {
+    sperre('ergebnis', endtest).freigebenErgebnis(`r13m/${name}`)
+  } catch (e) {
+    if (e instanceof GesperrtFehler) return null
+    throw e
+  }
+  return leseJson(path.join(R13M, name))
+}
+
 function manifest() {
   const m = leseJson(path.join(MANIFESTE, 'multiview.json'))
   if (!m) throw new Error('Manifest fehlt — zuerst npm run motion:import -- --datensatz multiview')
@@ -87,6 +102,8 @@ function erkennen(arg) {
   }
   const s = stichprobe(manifest(), gruppe, { endtest })
   const offen = s.auswahl.filter((x) => !existsSync(ergebnisDatei(x.sha256)))
+  // Gate vorab: jede offene Datei muss freigegeben sein, bevor irgendein Video erkannt wird.
+  for (const x of offen) sperre('erkennen', endtest).freigeben('multiview', x.rel ?? x.id, { manifestGruppe: x.gruppe ?? null, sha256Manifest: x.sha256 ?? null, grund: `erkennen ${gruppe}` })
   console.log(`erkennen ${gruppe}: Stichprobe ${s.auswahl.length} Videos, ${s.personen.length} Personen, offen ${offen.length}; Zwischenspeicher ${POSEN}`)
   const batch = Number(arg.batch ?? 16)
   for (let i = 0; i < offen.length; i += batch) {
@@ -108,6 +125,7 @@ function proben(gruppen, endtest) {
   for (const g of gruppen) {
     if (g === 'test' && !endtest) throw new Error('Testgruppe nur mit --endtest')
     for (const x of stichprobe(m, g, { endtest }).auswahl) {
+      sperre('proben', endtest).freigeben('multiview', x.rel ?? x.id, { manifestGruppe: x.gruppe ?? null, sha256Manifest: x.sha256 ?? null, grund: `proben ${g}` })
       const d = leseJson(ergebnisDatei(x.sha256))
       if (!d?.ergebnis?.auswertung) {
         fehlend.push(x.id)
@@ -146,7 +164,7 @@ function auswerten(arg) {
 function doku() {
   const teile = {}
   for (const name of ['entwicklung', 'kalibrierung', 'entwicklung+kalibrierung', 'test']) {
-    const b = leseJson(path.join(R13M, `bericht-${name}.json`))
+    const b = ergebnisLesen(`bericht-${name}.json`, false)
     if (b) {
       // Jede Testgruppen-Ausgabe trägt die Kennzeichnung; Entwicklungsteile nicht.
       teile[name] = { verfahrensHash: b.verfahrensHash, eingefroren: b.eingefroren, fehlend: b.fehlend, kennzahlen: b.kennzahlen, abgleichSynthetisch: b.abgleichSynthetisch, ...(name === 'test' ? { kennzeichnung: KENNZEICHNUNG_A } : {}) }
@@ -173,7 +191,7 @@ function doku() {
 
   // Übersicht je Übung und Reifegrad (Auftrag B/C): nur aus gespeicherten Proben, keine Erkennung.
   const ek = leseJson(path.join(R13M, 'proben-entwicklung+kalibrierung.json')) ?? []
-  const te = leseJson(path.join(R13M, 'proben-test.json')) ?? []
+  const te = ergebnisLesen('proben-test.json', false) ?? []
   const uebungen = uebersichtJeUebung([...ek, ...te])
   const uebersicht = {
     art: 'verwechslungsuebungen',

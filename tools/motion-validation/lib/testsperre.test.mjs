@@ -225,3 +225,10 @@ test('Ungültige Aufteilung wird beim Laden abgewiesen', () => {
     assert.throws(() => ladeAufteilung(pfad), /gruppe «komisch»/)
   } finally { u.aufbewahren() }
 })
+
+test('Werkzeugnamen werden über Aliase auf die Aufteilung abgebildet', () => {
+  // mydeadlift (Manifestname) muss dieselben Regeln treffen wie B-mydeadlift.
+  assert.equal(gruppeVon(real, 'mydeadlift', 'raw/Gerakan Benar/GB_S04_R01.mp4').gruppe, 'test')
+  assert.equal(gruppeVon(real, 'mydeadlift', 'raw/Gerakan Benar/GB_S01_R01.mp4').gruppe, 'entwicklung')
+  assert.equal(gruppeVon(real, 'multiview', 'x.mp4').gruppe, 'unbekannt')
+})

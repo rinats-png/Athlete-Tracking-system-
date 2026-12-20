@@ -90,6 +90,11 @@ export function ladeAufteilung(pfad = AUFTEILUNG_PFAD) {
   return a
 }
 
+/** Löst einen Werkzeugnamen (z. B. «mydeadlift») auf den Ordnernamen der Aufteilung auf. */
+export function kennungAufloesen(aufteilung, kennung) {
+  return aufteilung.aliase?.[kennung] ?? kennung
+}
+
 /** Passt eine Regel auf einen Pfad relativ zum Datensatzordner (Dateiname oder Teilpfad). */
 export function regelTrifft(r, rel) {
   if (r.alle === true) return true
@@ -105,7 +110,8 @@ export function regelTrifft(r, rel) {
  * Gruppe einer Datei. Der restriktivste Treffer gewinnt. Ein Manifestvermerk
  * kann nur einschränken, nie öffnen. Ohne Treffer gilt der Standard des Datensatzes.
  */
-export function gruppeVon(aufteilung, kennung, rel, { manifestGruppe = null } = {}) {
+export function gruppeVon(aufteilung, kennung0, rel, { manifestGruppe = null } = {}) {
+  const kennung = kennungAufloesen(aufteilung, kennung0)
   const ds = aufteilung.datensaetze?.[kennung]
   if (!ds) return { gruppe: 'unbekannt', grund: `Datensatz «${kennung}» fehlt in aufteilung.json` }
   const treffer = (ds.regeln ?? []).filter((r) => regelTrifft(r, rel))
@@ -198,7 +204,7 @@ export class Testsperre {
    */
   freigeben(kennung, rel, { manifestGruppe = null, sha256Manifest = null, grund = null } = {}) {
     const e = this.entscheide(kennung, rel, { manifestGruppe })
-    const abs = join(this.datenDir, kennung, rel)
+    const abs = join(this.datenDir, kennungAufloesen(this.aufteilung, kennung), rel)
     if (e.erlaubt) {
       this.protokolliere({ ereignis: 'freigabe', kennung, datei: rel, gruppe: e.gruppe, sha256: sha256Manifest, grund: grund ?? e.grund })
       return abs
