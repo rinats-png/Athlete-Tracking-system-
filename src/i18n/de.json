@@ -765,7 +765,7 @@
     "missing_context": "Angaben unvollständig",
     "outlier": "Ungewöhnlicher Wert — bitte die Messung prüfen",
     "efficiency_gain": "{{changePercent}} % mehr Leistung bei {{rpeDelta}} Punkten weniger empfundener Anstrengung",
-    "threshold": "Als deutlich gilt eine Veränderung ab 5 % gegenüber der vorherigen Messung desselben Tests. Die Schwelle ist gesetzt und nicht aus den Daten abgeleitet.",
+    "threshold": "Als deutlich gilt eine Veränderung erst, wenn sie grösser ist als deine eigene Messstreuung in diesem Test (1,96 · √2 × typische Abweichung). Dafür braucht es mindestens vier Messungen; vorher wird nichts als Verbesserung oder Verschlechterung gemeldet.",
     "regressionTitle": "Grösste Verschlechterung",
     "regressionNeutral": "Eine Verschlechterung wird hier genauso benannt wie eine Verbesserung. Sie kann viele Gründe haben — Tagesform, Krankheit, ein Trainingsblock mit anderem Schwerpunkt."
   },
@@ -1669,7 +1669,7 @@
       "removeSet": "Satz entfernen",
       "repeatSet": "Satz wiederholen",
       "newSet": "Leerer Satz",
-      "e1rmUnsure": "(über 12 Wdh ungenauer)",
+      "e1rmUnsure": "(über 10 Wdh + RIR unsicher, kein Bestwert)",
       "duration": "Dauer",
       "rpe": "Anstrengung (RPE 1–10)",
       "toDiary": "Fliesst als Einheit mit {{load}} AU ins Tagebuch dieses Tages.",

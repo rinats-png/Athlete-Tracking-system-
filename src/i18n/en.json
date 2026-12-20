@@ -765,7 +765,7 @@
     "missing_context": "Details incomplete",
     "outlier": "Unusual value — please verify the measurement",
     "efficiency_gain": "{{changePercent}} % more output at {{rpeDelta}} points lower perceived effort",
-    "threshold": "A change counts as marked from 5 % against the previous measurement of the same test. The threshold is set, not derived from the data.",
+    "threshold": "A change only counts as marked when it is larger than your own measurement variation in this test (1.96 · √2 × typical error). That needs at least four measurements; until then nothing is reported as an improvement or a decline.",
     "regressionTitle": "Largest decline",
     "regressionNeutral": "A decline is named here just as a improvement is. It can have many causes — daily form, illness, a training block with a different focus."
   },
@@ -1669,7 +1669,7 @@
       "removeSet": "Remove set",
       "repeatSet": "Repeat set",
       "newSet": "Empty set",
-      "e1rmUnsure": "(less precise above 12 reps)",
+      "e1rmUnsure": "(uncertain above 10 reps + RIR, not a best)",
       "duration": "Duration",
       "rpe": "Effort (RPE 1–10)",
       "toDiary": "Goes into that day's diary as a session with {{load}} AU.",

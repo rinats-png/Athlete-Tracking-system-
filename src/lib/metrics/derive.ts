@@ -80,7 +80,13 @@ export function deriveMetrics(
     const oneRm = estimateOneRepMax(values.loadKg, values.reps, 'epley')
     put('one_rm_kg', oneRm)
     if (ctx.bodyWeightKg) put('relative_strength_bw', relativeStrength(oneRm, ctx.bodyWeightKg))
-    if (ctx.bodyWeightKg && (ctx.sex === 'male' || ctx.sex === 'female')) {
+    // Sinclair gilt für das olympische Gewichtheben (IWF) — nicht für
+    // Kniebeuge, Bankdrücken oder Kreuzheben. Nur wo der Katalog ihn ausweist.
+    if (
+      test.derivedMetrics.includes('sinclair_points') &&
+      ctx.bodyWeightKg &&
+      (ctx.sex === 'male' || ctx.sex === 'female')
+    ) {
       put('sinclair_points', sinclairPoints(oneRm, ctx.bodyWeightKg, ctx.sex))
     }
   } else if (

@@ -765,7 +765,7 @@
     "missing_context": "Datos incompletos",
     "outlier": "Valor inusual — verifica la medición",
     "efficiency_gain": "{{changePercent}} % más de rendimiento con {{rpeDelta}} puntos menos de esfuerzo percibido",
-    "threshold": "Un cambio cuenta como marcado a partir del 5 % frente a la medición anterior del mismo test. El umbral está fijado, no derivado de los datos.",
+    "threshold": "Un cambio solo cuenta como marcado si supera tu propia variación de medición en este test (1,96 · √2 × error típico). Para ello hacen falta al menos cuatro mediciones; antes no se indica ninguna mejora ni empeoramiento.",
     "regressionTitle": "Mayor descenso",
     "regressionNeutral": "Un descenso se nombra aquí igual que una mejora. Puede tener muchas causas — forma del día, enfermedad, un bloque de entrenamiento con otro enfoque."
   },
@@ -1669,7 +1669,7 @@
       "removeSet": "Quitar serie",
       "repeatSet": "Repetir serie",
       "newSet": "Serie vacía",
-      "e1rmUnsure": "(menos preciso por encima de 12 rep.)",
+      "e1rmUnsure": "(poco fiable por encima de 10 rep. + RIR, no cuenta como mejor marca)",
       "duration": "Duración",
       "rpe": "Esfuerzo (RPE 1–10)",
       "toDiary": "Entra en el diario de ese día como sesión de {{load}} AU.",

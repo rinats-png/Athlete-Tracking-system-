@@ -196,7 +196,8 @@ const TEST_BLUEPRINTS: TestBlueprint[] = [
     requiresBodyWeight: false,
     derivedMetrics: ['vo2max_ml_kg_min'],
     derive: (values, ctx, put) => {
-      put('vo2max_ml_kg_min', vo2maxFromBeepTest(values.level, ctx.ageYears ?? 30))
+      // Léger et al. (1988): ohne Alter keine Schätzung, ab 18 Jahren mit 18 gerechnet.
+      put('vo2max_ml_kg_min', vo2maxFromBeepTest(values.level, ctx.ageYears))
     },
     sortOrder: 20,
     name: { de: '20 m Shuttle Run (Beep-Test)', en: '20 m Shuttle Run (Beep Test)' },

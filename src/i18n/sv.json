@@ -765,7 +765,7 @@
     "missing_context": "Uppgifter ofullständiga",
     "outlier": "Ovanligt värde — kontrollera mätningen",
     "efficiency_gain": "{{changePercent}} % mer output vid {{rpeDelta}} poäng lägre upplevd ansträngning",
-    "threshold": "En förändring räknas som tydlig från 5 % mot föregående mätning i samma test. Gränsen är satt, inte härledd ur data.",
+    "threshold": "En förändring räknas som tydlig först när den är större än din egen mätspridning i detta test (1,96 · √2 × typisk avvikelse). Det kräver minst fyra mätningar; innan dess rapporteras inget som förbättring eller försämring.",
     "regressionTitle": "Största nedgång",
     "regressionNeutral": "En nedgång namnges här precis som en förbättring. Den kan ha många orsaker — dagsform, sjukdom, ett träningsblock med annat fokus."
   },
@@ -1669,7 +1669,7 @@
       "removeSet": "Ta bort set",
       "repeatSet": "Upprepa set",
       "newSet": "Tomt set",
-      "e1rmUnsure": "(mindre exakt över 12 rep)",
+      "e1rmUnsure": "(osäker över 10 rep + RIR, inget rekord)",
       "duration": "Längd",
       "rpe": "Ansträngning (RPE 1–10)",
       "toDiary": "Går in i dagens dagbok som pass med {{load}} AU.",

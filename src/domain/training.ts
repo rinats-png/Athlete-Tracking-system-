@@ -10,8 +10,15 @@ import type { TrendPoint } from '@/types/domain'
  * geprüft (tests/training.spec.ts):
  *
  *   e1RM        Epley mit RIR: kg · (1 + (Wdh + RIR) / 30)
- *               «bei > 12 Wdh ungenauer» — v4 sagt es, und es stimmt: die
- *               Formel ist für schwere Sätze gedacht, nicht für Ausdauersätze.
+ *               Die Formel ist für schwere Sätze gedacht, nicht für
+ *               Ausdauersätze. Reynolds et al. (2006, JSCR 20(3):584–592,
+ *               PMID 16937972): «no more than 10 repetitions should be used
+ *               in linear equations to estimate 1RM». Bis R11 galt hier die
+ *               Grenze 12 aus v4 — ohne Quelle und im Widerspruch zur
+ *               Grenze 10 der Testeingabe (validation.ts).
+ *               Wdh + RIR als «Wiederholungen bis zum Versagen» ist eine
+ *               Heuristik (RIR-Skala: Zourdos et al. 2016, PMID 26049792);
+ *               die Selbsteinschätzung der RIR ist selbst fehlerbehaftet.
  *   Volumen     Σ Gewicht × Wdh über die Arbeitssätze
  *   Muskel-     Arbeitssätze je Woche, zugeordnet über den PRIMÄRmuskel des
  *   volumen     Katalogs; Sekundärmuskeln zählen nicht (v4, Muskelvolumen)
@@ -30,13 +37,25 @@ import type { TrendPoint } from '@/types/domain'
  * stiller Rechenfehler (§89).
  */
 
-/** Ab so vielen Wiederholungen ist der e1RM erkennbar unsicherer. */
-export const E1RM_RELIABLE_MAX_REPS = 12
+/**
+ * Über so vielen Wiederholungen (Wdh + RIR) liegt der e1RM ausserhalb des
+ * belegten Bereichs linearer Schätzformeln (Reynolds et al. 2006, s. o.).
+ * Solche Sätze zeigen ihren e1RM als «unsicher» und zählen nicht als
+ * Bestwert, nicht im Verlauf und nicht im Blockvergleich.
+ */
+export const E1RM_RELIABLE_MAX_REPS = 10
+
+/** Wdh + RIR eines Satzes — die geschätzten Wiederholungen bis zum Versagen. */
+// Sätze auf Zeit oder Strecke haben keine Wiederholungen (reps null); `hasLoad` lässt sie nicht zum e1RM.
+export const setEffort = (set: Pick<StoredWorkoutSet, 'reps' | 'rir'>): number => (set.reps ?? 0) + (set.rir ?? 0)
+
+/** Liegt der Satz im belegten Bereich der e1RM-Schätzung (1 bis 10 Wdh + RIR)? */
+export const e1rmReliable = (set: Pick<StoredWorkoutSet, 'reps' | 'rir'>): boolean =>
+  (set.reps ?? 0) >= 1 && setEffort(set) <= E1RM_RELIABLE_MAX_REPS
 
 /** Epley mit RIR. Ein Satz mit 1 Wdh bei RIR 0 IST der 1RM — dann keine Formel. */
 export function e1rm(set: Pick<StoredWorkoutSet, 'weightKg' | 'reps' | 'rir'>): number {
-  // Sätze auf Zeit oder Strecke haben keine Wiederholungen; `hasLoad` lässt sie nicht hierher.
-  const effort = (set.reps ?? 0) + (set.rir ?? 0)
+  const effort = setEffort(set)
   if (effort <= 1) return set.weightKg
   return set.weightKg * (1 + effort / 30)
 }
@@ -76,9 +95,12 @@ export function isTimedSet(set: Pick<StoredWorkoutSet, 'reps' | 'durationS' | 'd
   return set.reps == null && ((set.durationS ?? 0) > 0 || (set.distanceM ?? 0) > 0)
 }
 
-/** Bester e1RM einer Übung innerhalb einer Einheit, oder null ohne belastete Sätze. */
+/** Zählt der Satz für Bestwert, Verlauf und Blockvergleich? Last UND belegter Wiederholungsbereich. */
+const countsForBest = (set: Pick<StoredWorkoutSet, 'weightKg' | 'reps' | 'rir' | 'kind'>): boolean => hasLoad(set) && e1rmReliable(set)
+
+/** Bester e1RM einer Übung innerhalb einer Einheit, oder null ohne belastete Sätze im belegten Bereich. */
 export function bestE1rmInWorkout(workout: StoredWorkout, exerciseKey: string): number | null {
-  const sets = workout.exercises.filter((e) => e.exerciseKey === exerciseKey).flatMap((e) => e.sets).filter(hasLoad)
+  const sets = workout.exercises.filter((e) => e.exerciseKey === exerciseKey).flatMap((e) => e.sets).filter(countsForBest)
   if (sets.length === 0) return null
   return Math.max(...sets.map(e1rm))
 }
@@ -94,14 +116,15 @@ export function e1rmHistory(workouts: StoredWorkout[], exerciseKey: string): Tre
 /**
  * Alle Übungen mit belasteten Sätzen, mit bestem e1RM und Anzahl Einheiten.
  * Körpergewichtsübungen ohne Zusatzlast stehen nicht hier — sie haben
- * keinen Bestwert, nur Sätze.
+ * keinen Bestwert, nur Sätze. Ebenso Sätze über 10 Wdh + RIR: ihr e1RM
+ * wäre eine Extrapolation (siehe E1RM_RELIABLE_MAX_REPS).
  */
 export function exerciseSummary(workouts: StoredWorkout[]): { exerciseKey: string; customName: string; best: number; sessions: number }[] {
   const map = new Map<string, { customName: string; best: number; sessions: number }>()
   for (const w of workouts) {
     const seen = new Set<string>()
     for (const ex of w.exercises) {
-      const loaded = ex.sets.filter(hasLoad)
+      const loaded = ex.sets.filter(countsForBest)
       if (loaded.length === 0) continue
       const key = ex.exerciseKey === 'custom' ? `custom:${ex.customName}` : ex.exerciseKey
       const best = Math.max(...loaded.map(e1rm))
