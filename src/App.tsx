@@ -178,6 +178,7 @@ const router = createBrowserRouter([
       { path: 'plan/lauf', element: screen(() => import('@/features/workout/RunScreen'), 'RunScreen') },
       { path: 'plan/kamera', element: screen(() => import('@/features/workout/CameraStartScreen'), 'CameraStartScreen') },
       { path: 'plan/hantelweg', element: screen(() => import('@/features/motion/BarPathScreen'), 'BarPathScreen') },
+      { path: 'plan/sprung', element: screen(() => import('@/features/motion/JumpAnalysisScreen'), 'JumpAnalysisScreen') },
       { path: 'plan/fertig', element: screen(() => import('@/features/workout/WorkoutSummaryScreen'), 'WorkoutSummaryScreen') },
       { path: 'woche', element: screen(() => import('@/features/week/WeekReviewScreen'), 'WeekReviewScreen') },
       { path: 'checkin', element: screen(() => import('@/features/today/CheckInScreen'), 'CheckInScreen') },

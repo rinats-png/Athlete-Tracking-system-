@@ -16,9 +16,10 @@
  *
  * MESSUNSICHERHEIT: Jeder Zeitpunkt liegt zwischen zwei Bildern; er trägt
  * mindestens ± ein Bildintervall (das tatsächliche Intervall an dieser
- * Stelle, bei fehlenden Bildern entsprechend größer). Flug- und Kontaktzeit
- * addieren die Unsicherheiten beider Zeitpunkte (ungünstigster Fall), Höhe
- * und RSI übernehmen die Grenzen. Werte werden VERWEIGERT, wenn die echte
+ * Stelle, bei fehlenden Bildern entsprechend größer) plus den Zeitfehler aus
+ * dem Rauschen der Fußpunkte (2σ geteilt durch die Fußgeschwindigkeit).
+ * Flug- und Kontaktzeit addieren die Unsicherheiten beider Zeitpunkte
+ * (ungünstigster Fall), Höhe und RSI übernehmen die Grenzen. Werte werden VERWEIGERT, wenn die echte
  * Bildrate unter `JUMP_MIN_FPS` liegt, die Zeitstempel nicht aus den Bildern
  * stammen (Suchmodus), das Band breiter als `JUMP_MAX_REL_BAND` ist oder die
  * Zeitbasis (Zeitlupenfaktor) nicht zur Schwerkraft passt.
@@ -84,9 +85,10 @@ const STILL_S = 0.3
 /** Ruhig = Streuung von Fuß und Hüfte höchstens 2,5 % der Beinlänge. */
 const STILL_REL = 0.025
 /**
- * Oberschenkel + Unterschenkel ≈ 0,491 · Körperhöhe (Winter 2009,
- * Biomechanics and Motor Control of Human Movement, Abb. 4.1, nach Drillis &
- * Contini) bei 1,25–2,05 m Körperhöhe. Nur für die Zeitbasisprüfung.
+ * Oberschenkel + Unterschenkel ≈ 0,491 · Körperhöhe (Segmentanteile 0,245 und
+ * 0,246 nach Drillis & Contini, wiedergegeben in Winter 2009, Biomechanics and
+ * Motor Control of Human Movement, doi:10.1002/9780470549148; Volltext nicht
+ * geprüft) bei 1,25–2,05 m Körperhöhe. Nur für die Zeitbasisprüfung.
  */
 const LEG_PRIOR_M = { min: 0.6, max: 1.02 } as const
 /** Spielraum der Zeitbasisprüfung (Hüfte ≠ Körperschwerpunkt, Fit). Gesetzt. */

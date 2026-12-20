@@ -1,0 +1,145 @@
+import { readFileSync } from 'node:fs'
+import { expect, test } from '@playwright/test'
+import { openDemo } from './helpers'
+
+/**
+ * Sprung per Kamera (R12.12): der Bildschirm im Vorschaubau. Ohne
+ * Posenmodell (Abruf gesperrt) bleibt die Handmarkierung — so prüft der Fall
+ * den ganzen Weg im Browser ohne Modell: Video lesen mit echten
+ * Bildzeitstempeln, Zeitbasis, Bild-für-Bild-Korrektur, zurückgehaltene Werte,
+ * Prüfprotokoll ohne Körperpunkte, nichts gespeichert.
+ *
+ * Bau: `scripts/pruefbau.sh <dist>` (VITE_TRAINING_PLAN=preview); ohne
+ * Vorschau ist der Bereich gesperrt (Leerzustand) und der Einstieg fehlt.
+ */
+
+test.describe('Sprung per Kamera: Bildschirm', () => {
+  test.skip(process.env.VITE_TRAINING_PLAN !== 'preview', 'Bereich nur im Vorschaubau sichtbar (VITE_TRAINING_PLAN=preview)')
+
+  test('Einstieg im Plan, «nicht validiert», Aufnahmehinweise, Test- und Faktorwahl; kein Modell beim Öffnen; unlesbares Video → Hinweis', async ({ page }) => {
+    const models: string[] = []
+    page.on('request', (r) => {
+      if (/\/models\/|\/mediapipe\//.test(r.url())) models.push(r.url())
+    })
+    await openDemo(page)
+    await page.goto('/plan')
+    await page.getByTestId('hub-to-jump').click()
+    await expect(page).toHaveURL(/\/plan\/sprung$/)
+    await expect(page.getByTestId('jump-unvalidated')).toContainText('nicht validiert')
+    await expect(page.getByTestId('jump-setup')).toContainText('Zeitlupe')
+    await expect(page.getByTestId('jump-privacy')).toContainText('bleibt auf deinem Gerät')
+    // Testwahl: Drop Jump fragt die Boxhöhe ab
+    await expect(page.getByLabel('Boxhöhe')).toHaveCount(0)
+    await page.getByRole('radio', { name: 'Drop Jump' }).click()
+    await expect(page.getByTestId('jump-test-hint')).toContainText('Box')
+    await expect(page.getByLabel('Boxhöhe')).toBeVisible()
+    await page.getByRole('radio', { name: '×8' }).click()
+    await expect(page.getByRole('radio', { name: '×8' })).toHaveAttribute('aria-checked', 'true')
+    expect(models).toEqual([])
+    // Telefonbreite: kein waagrechtes Scrollen
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+    const before = await page.evaluate(() => localStorage.getItem('kydon.data.v1'))
+    await page.getByTestId('jump-choose-input').setInputFiles({ name: 'kein-video.mp4', mimeType: 'video/mp4', buffer: Buffer.from('kein Video') })
+    await expect(page.getByTestId('jump-error')).toBeVisible({ timeout: 20_000 })
+    expect(await page.evaluate(() => localStorage.getItem('kydon.data.v1'))).toBe(before)
+  })
+
+  test('ganzer Weg ohne Modell: Video → Zeitbasis zu grob → Handmarkierung Bild für Bild → Werte zurückgehalten → Protokoll ohne Körperpunkte', async ({ page }) => {
+    test.setTimeout(150_000)
+    // Posenmodell nicht erreichbar: die App muss auf Handmarkierung ausweichen.
+    await page.route(/\/models\/pose_landmarker_.*\.task$/, (r) => r.abort())
+    await openDemo(page)
+    await page.goto('/plan/sprung')
+    await expect(page.getByTestId('jump-setup')).toBeVisible()
+    const before = await page.evaluate(() => localStorage.getItem('kydon.data.v1'))
+    // Ein Klotz «springt»: Echtzeitaufnahme vom Canvas (MediaRecorder), also deutlich unter 100 Bildern je Sekunde.
+    await page.evaluate(async () => {
+      const W = 360, H = 640
+      const c = document.createElement('canvas')
+      c.width = W
+      c.height = H
+      const ctx = c.getContext('2d')!
+      const total = 2.4
+      const draw = (t: number) => {
+        ctx.fillStyle = 'rgb(200,200,200)'
+        ctx.fillRect(0, 0, W, H)
+        const air = t > 1 && t < 1.5 ? (t - 1) * (1.5 - t) * 4 * 120 : 0
+        ctx.fillStyle = 'rgb(40,40,40)'
+        ctx.fillRect(150, 400 - air, 60, 200)
+      }
+      draw(0)
+      const stream = c.captureStream(60)
+      const rec = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp8', videoBitsPerSecond: 4_000_000 })
+      const parts: Blob[] = []
+      rec.ondataavailable = (e) => parts.push(e.data)
+      const stopped = new Promise((res) => (rec.onstop = res))
+      rec.start()
+      const start = performance.now()
+      await new Promise<void>((done) => {
+        const tick = () => {
+          const t = (performance.now() - start) / 1000
+          draw(t)
+          if (t < total) requestAnimationFrame(tick)
+          else done()
+        }
+        requestAnimationFrame(tick)
+      })
+      rec.stop()
+      await stopped
+      const file = new File(parts, 'sprung.webm', { type: 'video/webm' })
+      const input = document.querySelector('[data-testid="jump-choose-input"]') as HTMLInputElement
+      const dt = new DataTransfer()
+      dt.items.add(file)
+      input.files = dt.files
+      input.dispatchEvent(new Event('change', { bubbles: true }))
+    })
+    await expect(page.getByTestId('jump-analyze')).toBeVisible({ timeout: 30_000 })
+    await page.getByTestId('jump-analyze').click()
+    await expect(page.getByTestId('jump-done')).toBeVisible({ timeout: 120_000 })
+    await expect(page.getByTestId('jump-model-failed')).toBeVisible()
+    await expect(page.getByTestId('jump-signals-issue')).toHaveAttribute('data-issue', 'no_person')
+
+    // Handmarkierung
+    await page.getByTestId('jump-manual').click()
+    await expect(page.getByTestId('jump-editor')).toBeVisible()
+    await expect(page.getByTestId('jump-timing-issue')).toHaveAttribute('data-issue', 'fps')
+    const info = page.getByTestId('jump-frame-info')
+    const frameOf = async () => Number((await info.innerText()).match(/(\d+)/)![1])
+    const start = await frameOf()
+    await page.getByTestId('jump-next').click()
+    await expect.poll(frameOf).toBe(start + 1)
+    await page.getByTestId('jump-prev10').click()
+    await expect.poll(frameOf).toBe(start - 9)
+    await page.getByTestId('jump-set').click()
+    await expect(page.getByTestId('jump-event-0')).toHaveAttribute('data-source', 'manual')
+    await expect(page.getByTestId('jump-event-state')).toContainText(`${start - 9}`)
+    // Absprung hinter die Landung: abgelehnt
+    await page.getByTestId('jump-event-1').click()
+    await page.getByTestId('jump-event-0').click()
+    for (let k = 0; k < 8; k++) await page.getByTestId('jump-next10').click()
+    await page.getByTestId('jump-set').click()
+    await expect(page.getByTestId('jump-order-error')).toBeVisible()
+
+    // Zu grobe Zeitbasis: keine Flugzeit, keine Höhe — mit Grund
+    await expect(page.getByTestId('jump-flight')).toHaveAttribute('data-omitted', 'timing')
+    await expect(page.getByTestId('jump-height')).toHaveAttribute('data-omitted', 'timing')
+    await expect(page.getByTestId('jump-warnings')).toContainText('Zeitbasis')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+
+    // Prüfprotokoll: nur auf Wunsch, ohne Körperpunkte und ohne Video
+    await page.getByLabel('Flugzeit vom Gerät').fill('480')
+    const [download] = await Promise.all([page.waitForEvent('download'), page.getByTestId('jump-protocol').click()])
+    expect(download.suggestedFilename()).toMatch(/^kydon-sprung-cmj-.*\.json$/)
+    const json = readFileSync((await download.path())!, 'utf-8')
+    const protocol = JSON.parse(json)
+    expect(protocol.kind).toBe('kydon-jump-protocol')
+    expect(protocol.unvalidated).toBe(true)
+    expect(protocol.timing.issue).toBe('fps')
+    expect(protocol.events.map((e: { source: string }) => e.source)).toEqual(['manual', 'manual'])
+    expect(protocol.reference.flightMs).toBe(480)
+    expect(json).not.toMatch(/"x":|"y":|"v":/)
+
+    // Nichts gespeichert
+    expect(await page.evaluate(() => localStorage.getItem('kydon.data.v1'))).toBe(before)
+  })
+})

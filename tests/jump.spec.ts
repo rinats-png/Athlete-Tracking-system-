@@ -14,6 +14,8 @@ import {
   type JumpTest,
 } from '../src/domain/jump'
 import { syntheticJump, type SynthJump, type SynthJumpParams } from './jumpSynthetic'
+import { JUMP_SOURCES, JUMP_VALIDATION } from '../src/data/jumpValidation'
+import { absoluteVisible } from '../src/domain/barPath'
 
 /**
  * Sprungdiagnostik per Kamera (R12.12, docs/r12/sprungdiagnostik.md): die
@@ -319,6 +321,19 @@ test.describe('Sprung: Prüfprotokoll', () => {
     expect(json).not.toMatch(/"x":|"y":|"v":|"frames":\[/)
     expect(json.length).toBeLessThan(6000)
   })
+})
+
+test('Freigabe: ungeprüft → nur in der Vorschau sichtbar; jede Quelle hinterlegt, mit DOI', () => {
+  expect(JUMP_VALIDATION.review.state).toBe('unreviewed')
+  expect(JUMP_VALIDATION.evidence.strength).toBe('INSUFFICIENT')
+  expect(JUMP_VALIDATION.evidence.limitations.length).toBeGreaterThan(0)
+  for (const id of JUMP_VALIDATION.evidence.sourceIds) {
+    expect(JUMP_SOURCES[id]).toBeTruthy()
+    expect(JUMP_SOURCES[id].url).toMatch(/^https:\/\/doi\.org\/10\./)
+  }
+  expect(absoluteVisible(JUMP_VALIDATION.review, 'live')).toBe(false)
+  expect(absoluteVisible(JUMP_VALIDATION.review, 'off')).toBe(false)
+  expect(absoluteVisible(JUMP_VALIDATION.review, 'preview')).toBe(true)
 })
 
 // Für die Gesamtheit: der Generator selbst liefert, was er verspricht.
