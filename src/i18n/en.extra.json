@@ -5026,7 +5026,16 @@
       "lossBand": "Measurement error ±{{band}} percentage points.",
       "lossNoise": "The difference is within the measurement error (±{{band}} percentage points) – no velocity loss can be seen.",
       "lossNone": "Velocity loss appears from two reps on.",
-      "noCompare": "A comparison with other days comes only once the method has been checked against a measuring device."
+      "noCompare": "A comparison with other days comes only once the method has been checked against a measuring device.",
+      "notDeterminable": "not determinable",
+      "omit": {
+        "gap": "plate hidden for too long",
+        "coverage": "too few frames with the plate",
+        "truncated": "video ends before the movement does"
+      },
+      "approx": "≈ The difference to the fastest rep is within the measurement error.",
+      "lossLastUnmeasured": "No velocity loss: the last rep is not determinable.",
+      "lossFewReps": "No velocity loss: fewer than two reps are determinable."
     },
     "abs": {
       "title": "Absolute values",
@@ -5037,7 +5046,10 @@
       "peak": "Peak m/s",
       "travel": "Travel cm",
       "lateral": "Sideways cm",
-      "meta": "{{fps}} frames/s · plate {{px}} px · scale ±{{scale}} %"
+      "meta": "{{fps}} frames/s · plate {{px}} px · scale ±{{scale}} %",
+      "stage": "not validated · development stage {{stage}} of 6",
+      "perspective": "oblique camera ({{deg}}°) corrected",
+      "noAdvice": "No load recommendation: that requires a check against a measuring device and a reviewed training rule."
     },
     "hint": {
       "notFound": "No plate found. Tap the plate in the first frame or film from closer.",
@@ -5048,7 +5060,37 @@
       "edge": "The plate touches the edge of the frame. Keep the whole plate in view.",
       "noReps": "No rep detected (travel below 15 cm or no vertical movement).",
       "tapMissed": "There was no plate at the tap; KYDON searched on its own.",
-      "dropped": "{{count}} frames were skipped while reading."
+      "dropped": "{{count}} frames were skipped while reading.",
+      "longGap": "At times the plate was missing for longer than {{gap}} s. Those parts of the path are not drawn; reps within them are not determinable.",
+      "confusion": "In some frames there were several similar circles near the plate, or only circles of another size – those frames were not counted. If the path looks wrong, tap the plate.",
+      "interrupted": "The analysis ended before the end of the video (for example because the app was in the background). Later reps are missing – please analyse again."
+    },
+    "tapCandidates": "Dashed: circles found. Tap the centre of the barbell plate – without a tap, KYDON looks for the plate that moves.",
+    "plateSource": "45 cm is the diameter of the large competition plates in weightlifting (rules of the world federation IWF). Measure other plates first.",
+    "phase": {
+      "title": "Phases and observations",
+      "note": "Down = lowering, Pause = hold at the bottom, Up = lifting, in seconds. A “velocity minimum” is an observation, not a rating: the bar slowed down after a first peak and then sped up again. Whether that is down to technique, the measurement does not say.",
+      "ecc": "Down s",
+      "pause": "Pause s",
+      "conc": "Up s",
+      "obs": "Observation",
+      "dip": "Velocity minimum at {{pos}} % of the path (−{{drop}} %)"
+    },
+    "load": {
+      "title": "Compare loads",
+      "subtitle": "this session only",
+      "note": "Each set counts with its fastest determinable rep. Compared only against the measurement error – no estimated maximum, no recommendation.",
+      "label": "Load of this set",
+      "add": "Keep set",
+      "row": "{{from}} → {{to}} kg: {{delta}} m/s (measurement error ±{{band}})",
+      "within": "within the measurement error",
+      "beyond": "larger than the measurement error",
+      "empty": "Enter the load and keep the set. The comparison appears from two sets.",
+      "clear": "Clear list"
+    },
+    "bench": {
+      "export": "Save measurement data for the test bench",
+      "note": "Preview only: a file with the bar’s time series and key figures (no image, no video) for comparison with a measuring device. It is only created when you tap, is not stored in KYDON and is not uploaded."
     }
   },
   "startSheet": {

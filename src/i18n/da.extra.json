@@ -5026,7 +5026,16 @@
       "lossBand": "Målefejl ±{{band}} procentpoint.",
       "lossNoise": "Forskellen ligger inden for målefejlen (±{{band}} procentpoint) – der ses intet hastighedstab.",
       "lossNone": "Hastighedstabet vises fra to gentagelser.",
-      "noCompare": "En sammenligning med andre dage kommer først, når metoden er kontrolleret mod et måleinstrument."
+      "noCompare": "En sammenligning med andre dage kommer først, når metoden er kontrolleret mod et måleinstrument.",
+      "notDeterminable": "kan ikke bestemmes",
+      "omit": {
+        "gap": "skiven var skjult for længe",
+        "coverage": "for få billeder med skiven",
+        "truncated": "videoen slutter før bevægelsen"
+      },
+      "approx": "≈ Forskellen til den hurtigste gentagelse ligger inden for målefejlen.",
+      "lossLastUnmeasured": "Intet hastighedstab: den sidste gentagelse kan ikke bestemmes.",
+      "lossFewReps": "Intet hastighedstab: færre end to gentagelser kan bestemmes."
     },
     "abs": {
       "title": "Absolutte værdier",
@@ -5037,7 +5046,10 @@
       "peak": "Top m/s",
       "travel": "Vej cm",
       "lateral": "Sideværts cm",
-      "meta": "{{fps}} billeder/s · skive {{px}} px · målestok ±{{scale}} %"
+      "meta": "{{fps}} billeder/s · skive {{px}} px · målestok ±{{scale}} %",
+      "stage": "ikke valideret · udviklingstrin {{stage}} af 6",
+      "perspective": "skrå kamera ({{deg}}°) tilbageregnet",
+      "noAdvice": "Ingen belastningsanbefaling: det kræver en kontrol mod et måleinstrument og en kontrolleret træningsregel."
     },
     "hint": {
       "notFound": "Ingen skive fundet. Tryk på skiven i det første billede, eller film tættere på.",
@@ -5048,7 +5060,37 @@
       "edge": "Skiven rører billedkanten. Hele skiven bør blive i billedet.",
       "noReps": "Ingen gentagelse fundet (vej under 15 cm eller ingen lodret bevægelse).",
       "tapMissed": "Der var ingen skive, hvor du trykkede; KYDON har selv søgt.",
-      "dropped": "{{count}} billeder blev sprunget over under læsningen."
+      "dropped": "{{count}} billeder blev sprunget over under læsningen.",
+      "longGap": "Til tider manglede skiven i mere end {{gap}} s. De dele af banen er ikke tegnet; gentagelser i dem kan ikke bestemmes.",
+      "confusion": "I nogle billeder lå der flere ens cirkler nær skiven eller kun cirkler af en anden størrelse – de billeder blev ikke talt med. Ser banen forkert ud, så tryk på skiven.",
+      "interrupted": "Analysen sluttede før videoens slutning (fx fordi appen var i baggrunden). Senere gentagelser mangler – analysér igen."
+    },
+    "tapCandidates": "Stiplet: fundne cirkler. Tryk på midten af vægtskiven – uden tryk leder KYDON efter den skive, der bevæger sig.",
+    "plateSource": "45 cm er diameteren på de store konkurrenceskiver i vægtløftning (regler fra verdensforbundet IWF). Mål andre skiver først.",
+    "phase": {
+      "title": "Faser og observationer",
+      "note": "Ned = nedadgående bevægelse, Pause = stop i bunden, Op = opadgående bevægelse, i sekunder. Et „hastighedsminimum“ er en observation, ikke en vurdering: stangen blev langsommere efter et første maksimum og derefter hurtigere igen. Om det skyldes teknikken, siger målingen ikke.",
+      "ecc": "Ned s",
+      "pause": "Pause s",
+      "conc": "Op s",
+      "obs": "Observation",
+      "dip": "Hastighedsminimum ved {{pos}} % af banen (−{{drop}} %)"
+    },
+    "load": {
+      "title": "Sammenlign belastninger",
+      "subtitle": "kun i denne session",
+      "note": "Hvert sæt tæller med sin hurtigste gentagelse, der kan bestemmes. Der sammenlignes kun med målefejlen – intet estimeret maksimum, ingen anbefaling.",
+      "label": "Belastning i dette sæt",
+      "add": "Husk sæt",
+      "row": "{{from}} → {{to}} kg: {{delta}} m/s (målefejl ±{{band}})",
+      "within": "inden for målefejlen",
+      "beyond": "større end målefejlen",
+      "empty": "Indtast belastningen og husk sættet. Sammenligningen vises fra to sæt.",
+      "clear": "Ryd listen"
+    },
+    "bench": {
+      "export": "Gem måledata til testbænken",
+      "note": "Kun i forhåndsvisningen: en fil med stangens tidsserie og nøgletal (intet billede, ingen video) til sammenligning med et måleinstrument. Den oprettes kun, når du trykker, gemmes ikke i KYDON og uploades ikke."
     }
   },
   "startSheet": {

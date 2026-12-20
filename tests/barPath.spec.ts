@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 import { openDemo } from './helpers'
 import { synthBarVideo, type SynthParams, type SynthVideo } from './barPathSynth'
@@ -609,6 +610,9 @@ test.describe('Hantelweg: Bildschirm', () => {
     // Scheibe im ersten Bild antippen (Mitte bei 320/120 von 640×360).
     const frame = page.getByTestId('bar-path-frame')
     await expect(frame).toBeVisible({ timeout: 30_000 })
+    // Manuelle Zielwahl: gefundene Kreise gestrichelt im ersten Bild, mit Hinweis.
+    await expect(page.getByTestId('bar-path-candidate').first()).toBeAttached()
+    await expect(page.getByText('Gestrichelt: gefundene Kreise.', { exact: false })).toBeVisible()
     const box = (await frame.boundingBox())!
     await frame.click({ position: { x: box.width * 0.5, y: box.height * (120 / 360) } })
     await expect(page.getByText('Scheibe markiert.')).toBeVisible()
@@ -629,6 +633,26 @@ test.describe('Hantelweg: Bildschirm', () => {
     const cells = await page.getByTestId('bar-path-abs-1').locator('td').allInnerTexts()
     expect(Math.abs(Number(cells[3]) - 60)).toBeLessThanOrEqual(3)
     expect(Math.abs(Number(cells[1].split(' ')[0].replace(',', '.')) - 0.85)).toBeLessThan(0.08)
+    // Freigabe nach Stufe (R12.11): Stufe 3 → «nicht validiert», nie eine Lastempfehlung.
+    await expect(page.getByTestId('bar-path-absolute')).toContainText('nicht validiert · Entwicklungsstufe 3 von 6')
+    await expect(page.getByTestId('bar-path-no-advice')).toContainText('Keine Lastempfehlung')
+    // Phasen: beide Wiederholungen gemessen, Aufwärtsphase in Sekunden (gezeichnet 0,7 s und 1,0 s).
+    await expect(page.getByTestId('bar-path-phases')).toBeVisible()
+    const conc1 = (await page.getByTestId('bar-path-phase-1').locator('td').allInnerTexts())[3]
+    expect(Math.abs(Number(conc1.replace(',', '.')) - 0.7)).toBeLessThan(0.1)
+    // Lastvergleich nur im Speicher: ein Satz gemerkt → noch kein Vergleich.
+    await page.getByTestId('bar-path-load-kg').fill('100')
+    await page.getByTestId('bar-path-load-add').click()
+    await expect(page.getByTestId('bar-path-load-add')).toBeDisabled()
+    await expect(page.getByTestId('bar-path-load-steps')).toHaveCount(0)
+    // Prüfstand: Datei nur auf Tipp, Herkunft «real», keine Bilder.
+    const [download] = await Promise.all([page.waitForEvent('download'), page.getByTestId('bar-path-export').click()])
+    expect(download.suggestedFilename()).toMatch(/^kydon-hantel-kamera-.*\.json$/)
+    const record = JSON.parse(await readFile((await download.path())!, 'utf8'))
+    expect(record).toMatchObject({ format: 'kydon-hantel-kamera', version: 1, herkunft: 'real', plateCm: 45, analysisVersion: BAR_PATH_ANALYSIS_VERSION })
+    expect(record.reps).toHaveLength(2)
+    expect(Object.keys(record).sort()).toEqual(['analysisVersion', 'cluster', 'format', 'fps', 'herkunft', 'plateCm', 'reps', 'series', 'version'])
+    expect(Object.keys(record.series).sort()).toEqual(['t', 'v', 'y'])
     // Ohne Tipp auf «speichern» nichts gespeichert.
     expect(await page.evaluate(() => localStorage.getItem('kydon.data.v1'))).toBe(before)
     // Speichern (ab Schema 48): nur Kennzahlen, fest «nicht validiert», mit Fassung; m/s nur, weil der Vorschaubau sie zeigt.

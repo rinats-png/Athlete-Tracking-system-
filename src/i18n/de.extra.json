@@ -5026,7 +5026,16 @@
       "lossBand": "Messfehler ±{{band}} Prozentpunkte.",
       "lossNoise": "Der Unterschied liegt im Messfehler (±{{band}} Prozentpunkte) – ein Tempoverlust ist nicht erkennbar.",
       "lossNone": "Der Tempoverlust erscheint ab zwei Wiederholungen.",
-      "noCompare": "Ein Vergleich mit anderen Tagen kommt erst, wenn das Verfahren gegen ein Messgerät geprüft ist."
+      "noCompare": "Ein Vergleich mit anderen Tagen kommt erst, wenn das Verfahren gegen ein Messgerät geprüft ist.",
+      "notDeterminable": "nicht bestimmbar",
+      "omit": {
+        "gap": "Scheibe zu lange verdeckt",
+        "coverage": "zu wenige Bilder mit Scheibe",
+        "truncated": "Video endet vor dem Ende der Bewegung"
+      },
+      "approx": "≈ Der Unterschied zur schnellsten Wiederholung liegt im Messfehler.",
+      "lossLastUnmeasured": "Kein Tempoverlust: Die letzte Wiederholung ist nicht bestimmbar.",
+      "lossFewReps": "Kein Tempoverlust: Weniger als zwei Wiederholungen sind bestimmbar."
     },
     "abs": {
       "title": "Absolute Werte",
@@ -5037,7 +5046,10 @@
       "peak": "Spitze m/s",
       "travel": "Weg cm",
       "lateral": "Seitlich cm",
-      "meta": "{{fps}} Bilder/s · Scheibe {{px}} px · Maßstab ±{{scale}} %"
+      "meta": "{{fps}} Bilder/s · Scheibe {{px}} px · Maßstab ±{{scale}} %",
+      "stage": "nicht validiert · Entwicklungsstufe {{stage}} von 6",
+      "perspective": "schräge Kamera ({{deg}}°) zurückgerechnet",
+      "noAdvice": "Keine Lastempfehlung: Dafür fehlen die Prüfung gegen ein Messgerät und eine geprüfte Trainingsregel."
     },
     "hint": {
       "notFound": "Keine Scheibe gefunden. Tippe die Scheibe im ersten Bild an oder filme näher.",
@@ -5048,7 +5060,37 @@
       "edge": "Die Scheibe berührt den Bildrand. Die ganze Scheibe sollte im Bild bleiben.",
       "noReps": "Keine Wiederholung erkannt (Hub unter 15 cm oder keine senkrechte Bewegung).",
       "tapMissed": "Am Tipp lag keine Scheibe; KYDON hat selbst gesucht.",
-      "dropped": "{{count}} Bilder wurden beim Lesen übersprungen."
+      "dropped": "{{count}} Bilder wurden beim Lesen übersprungen.",
+      "longGap": "Die Scheibe fehlte zeitweise länger als {{gap}} s. Diese Stücke der Bahn sind nicht gezeichnet; Wiederholungen darin sind nicht bestimmbar.",
+      "confusion": "In einigen Bildern lagen mehrere ähnliche Kreise nahe der Scheibe oder nur Kreise anderer Größe – diese Bilder wurden nicht gewertet. Sieht die Bahn falsch aus, tippe die Scheibe an.",
+      "interrupted": "Die Auswertung endete vor dem Ende des Videos (zum Beispiel, weil die App im Hintergrund war). Spätere Wiederholungen fehlen – bitte neu auswerten."
+    },
+    "tapCandidates": "Gestrichelt: gefundene Kreise. Tippe auf die Mitte der Hantelscheibe – ohne Tipp sucht KYDON die Scheibe, die sich bewegt.",
+    "plateSource": "45 cm haben die großen Wettkampfscheiben im Gewichtheben (Regeln des Weltverbands IWF). Andere Scheiben vorher nachmessen.",
+    "phase": {
+      "title": "Phasen und Beobachtungen",
+      "note": "Ab = Abwärtsbewegung, Pause = Halt unten, Auf = Aufwärtsbewegung, in Sekunden. «Tempominimum» ist eine Beobachtung, keine Bewertung: Die Hantel wurde nach einem ersten Höchstwert langsamer und dann wieder schneller. Ob das an der Technik liegt, sagt die Messung nicht.",
+      "ecc": "Ab s",
+      "pause": "Pause s",
+      "conc": "Auf s",
+      "obs": "Beobachtung",
+      "dip": "Tempominimum bei {{pos}} % des Weges (−{{drop}} %)"
+    },
+    "load": {
+      "title": "Lasten vergleichen",
+      "subtitle": "nur in dieser Sitzung",
+      "note": "Je Satz zählt die schnellste bestimmbare Wiederholung. Verglichen wird nur gegen den Messfehler – kein geschätztes Maximum, keine Empfehlung.",
+      "label": "Last dieses Satzes",
+      "add": "Satz merken",
+      "row": "{{from}} → {{to}} kg: {{delta}} m/s (Messfehler ±{{band}})",
+      "within": "im Messfehler",
+      "beyond": "größer als der Messfehler",
+      "empty": "Last eintragen und Satz merken. Ab zwei Sätzen erscheint der Vergleich.",
+      "clear": "Liste leeren"
+    },
+    "bench": {
+      "export": "Messdaten für den Prüfstand sichern",
+      "note": "Nur in der Vorschau: eine Datei mit der Zeitreihe der Hantel und den Kennzahlen (kein Bild, kein Video) für den Vergleich mit einem Messgerät. Sie entsteht nur auf deinen Tipp, wird nicht in KYDON gespeichert und nicht hochgeladen."
     }
   },
   "startSheet": {

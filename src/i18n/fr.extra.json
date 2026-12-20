@@ -5026,7 +5026,16 @@
       "lossBand": "Erreur de mesure ±{{band}} points de pourcentage.",
       "lossNoise": "La différence reste dans l'erreur de mesure (±{{band}} points de pourcentage) – aucune perte de vitesse visible.",
       "lossNone": "La perte de vitesse apparaît à partir de deux répétitions.",
-      "noCompare": "Une comparaison avec d'autres jours ne viendra qu'une fois la méthode vérifiée avec un appareil de mesure."
+      "noCompare": "Une comparaison avec d'autres jours ne viendra qu'une fois la méthode vérifiée avec un appareil de mesure.",
+      "notDeterminable": "non déterminable",
+      "omit": {
+        "gap": "disque masqué trop longtemps",
+        "coverage": "trop peu d’images avec le disque",
+        "truncated": "la vidéo s’arrête avant la fin du mouvement"
+      },
+      "approx": "≈ L’écart avec la répétition la plus rapide est dans l’erreur de mesure.",
+      "lossLastUnmeasured": "Pas de perte de vitesse : la dernière répétition n’est pas déterminable.",
+      "lossFewReps": "Pas de perte de vitesse : moins de deux répétitions sont déterminables."
     },
     "abs": {
       "title": "Valeurs absolues",
@@ -5037,7 +5046,10 @@
       "peak": "Pic m/s",
       "travel": "Course cm",
       "lateral": "Latéral cm",
-      "meta": "{{fps}} images/s · disque {{px}} px · échelle ±{{scale}} %"
+      "meta": "{{fps}} images/s · disque {{px}} px · échelle ±{{scale}} %",
+      "stage": "non validé · stade de développement {{stage}} sur 6",
+      "perspective": "caméra oblique ({{deg}}°) corrigée",
+      "noAdvice": "Pas de recommandation de charge : il faudrait une vérification avec un appareil de mesure et une règle d’entraînement vérifiée."
     },
     "hint": {
       "notFound": "Aucun disque trouvé. Touche le disque sur la première image ou filme de plus près.",
@@ -5048,7 +5060,37 @@
       "edge": "Le disque touche le bord de l'image. Le disque entier doit rester visible.",
       "noReps": "Aucune répétition détectée (course inférieure à 15 cm ou pas de mouvement vertical).",
       "tapMissed": "Aucun disque à l'endroit touché ; KYDON a cherché lui-même.",
-      "dropped": "{{count}} images ont été sautées à la lecture."
+      "dropped": "{{count}} images ont été sautées à la lecture.",
+      "longGap": "Par moments, le disque a manqué plus de {{gap}} s. Ces parties du trajet ne sont pas tracées ; les répétitions concernées ne sont pas déterminables.",
+      "confusion": "Sur certaines images, plusieurs cercles semblables se trouvaient près du disque, ou seulement des cercles d’une autre taille – ces images n’ont pas été comptées. Si le trajet paraît faux, touche le disque.",
+      "interrupted": "L’analyse s’est arrêtée avant la fin de la vidéo (par exemple parce que l’app était en arrière-plan). Les répétitions suivantes manquent – relance l’analyse."
+    },
+    "tapCandidates": "En pointillés : cercles trouvés. Touche le centre du disque – sans toucher, KYDON cherche le disque qui bouge.",
+    "plateSource": "45 cm est le diamètre des grands disques de compétition en haltérophilie (règles de la fédération mondiale IWF). Mesure d’abord les autres disques.",
+    "phase": {
+      "title": "Phases et observations",
+      "note": "Desc. = descente, Pause = arrêt en bas, Mont. = montée, en secondes. Un « minimum de vitesse » est une observation, pas une évaluation : la barre a ralenti après un premier maximum puis a de nouveau accéléré. La mesure ne dit pas si cela tient à la technique.",
+      "ecc": "Desc. s",
+      "pause": "Pause s",
+      "conc": "Mont. s",
+      "obs": "Observation",
+      "dip": "Minimum de vitesse à {{pos}} % du trajet (−{{drop}} %)"
+    },
+    "load": {
+      "title": "Comparer les charges",
+      "subtitle": "uniquement pendant cette session",
+      "note": "Chaque série compte avec sa répétition déterminable la plus rapide. Comparaison uniquement face à l’erreur de mesure – pas de maximum estimé, pas de recommandation.",
+      "label": "Charge de cette série",
+      "add": "Retenir la série",
+      "row": "{{from}} → {{to}} kg : {{delta}} m/s (erreur de mesure ±{{band}})",
+      "within": "dans l’erreur de mesure",
+      "beyond": "supérieur à l’erreur de mesure",
+      "empty": "Saisis la charge et retiens la série. La comparaison apparaît à partir de deux séries.",
+      "clear": "Vider la liste"
+    },
+    "bench": {
+      "export": "Enregistrer les données pour le banc d’essai",
+      "note": "Uniquement en aperçu : un fichier avec la série temporelle de la barre et les indicateurs (ni image, ni vidéo) pour la comparaison avec un appareil de mesure. Il n’est créé que si tu touches le bouton, n’est pas enregistré dans KYDON et n’est pas envoyé."
     }
   },
   "startSheet": {

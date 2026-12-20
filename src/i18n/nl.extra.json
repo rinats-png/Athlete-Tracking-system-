@@ -5026,7 +5026,16 @@
       "lossBand": "Meetfout ±{{band}} procentpunten.",
       "lossNoise": "Het verschil valt binnen de meetfout (±{{band}} procentpunten) – er is geen snelheidsverlies te zien.",
       "lossNone": "Het snelheidsverlies verschijnt vanaf twee herhalingen.",
-      "noCompare": "Een vergelijking met andere dagen komt pas als de methode met een meetapparaat is gecontroleerd."
+      "noCompare": "Een vergelijking met andere dagen komt pas als de methode met een meetapparaat is gecontroleerd.",
+      "notDeterminable": "niet te bepalen",
+      "omit": {
+        "gap": "schijf te lang bedekt",
+        "coverage": "te weinig beelden met de schijf",
+        "truncated": "video eindigt vóór het einde van de beweging"
+      },
+      "approx": "≈ Het verschil met de snelste herhaling valt binnen de meetfout.",
+      "lossLastUnmeasured": "Geen snelheidsverlies: de laatste herhaling is niet te bepalen.",
+      "lossFewReps": "Geen snelheidsverlies: minder dan twee herhalingen zijn te bepalen."
     },
     "abs": {
       "title": "Absolute waarden",
@@ -5037,7 +5046,10 @@
       "peak": "Piek m/s",
       "travel": "Weg cm",
       "lateral": "Zijwaarts cm",
-      "meta": "{{fps}} beelden/s · schijf {{px}} px · schaal ±{{scale}} %"
+      "meta": "{{fps}} beelden/s · schijf {{px}} px · schaal ±{{scale}} %",
+      "stage": "niet gevalideerd · ontwikkelingsfase {{stage}} van 6",
+      "perspective": "schuine camera ({{deg}}°) teruggerekend",
+      "noAdvice": "Geen belastingsadvies: daarvoor ontbreken de controle met een meetapparaat en een gecontroleerde trainingsregel."
     },
     "hint": {
       "notFound": "Geen schijf gevonden. Tik de schijf aan in het eerste beeld of film van dichterbij.",
@@ -5048,7 +5060,37 @@
       "edge": "De schijf raakt de beeldrand. De hele schijf moet in beeld blijven.",
       "noReps": "Geen herhaling herkend (weg onder 15 cm of geen verticale beweging).",
       "tapMissed": "Op de getikte plek lag geen schijf; KYDON heeft zelf gezocht.",
-      "dropped": "Bij het lezen zijn {{count}} beelden overgeslagen."
+      "dropped": "Bij het lezen zijn {{count}} beelden overgeslagen.",
+      "longGap": "Soms ontbrak de schijf langer dan {{gap}} s. Die stukken van de baan zijn niet getekend; herhalingen daarin zijn niet te bepalen.",
+      "confusion": "In sommige beelden lagen meerdere gelijke cirkels bij de schijf, of alleen cirkels van een andere grootte – die beelden zijn niet meegeteld. Ziet de baan er verkeerd uit, tik dan op de schijf.",
+      "interrupted": "De analyse stopte vóór het einde van de video (bijvoorbeeld omdat de app op de achtergrond stond). Latere herhalingen ontbreken – analyseer opnieuw."
+    },
+    "tapCandidates": "Gestreept: gevonden cirkels. Tik op het midden van de halterschijf – zonder tik zoekt KYDON de schijf die beweegt.",
+    "plateSource": "45 cm is de diameter van de grote wedstrijdschijven bij gewichtheffen (regels van de wereldbond IWF). Meet andere schijven eerst na.",
+    "phase": {
+      "title": "Fasen en waarnemingen",
+      "note": "Neer = neerwaartse beweging, Pauze = stilstand onderin, Op = opwaartse beweging, in seconden. Een „snelheidsminimum” is een waarneming, geen beoordeling: de halter werd na een eerste maximum langzamer en daarna weer sneller. Of dat aan de techniek ligt, zegt de meting niet.",
+      "ecc": "Neer s",
+      "pause": "Pauze s",
+      "conc": "Op s",
+      "obs": "Waarneming",
+      "dip": "Snelheidsminimum bij {{pos}} % van de baan (−{{drop}} %)"
+    },
+    "load": {
+      "title": "Belastingen vergelijken",
+      "subtitle": "alleen in deze sessie",
+      "note": "Per set telt de snelste herhaling die te bepalen is. Er wordt alleen vergeleken met de meetfout – geen geschat maximum, geen advies.",
+      "label": "Belasting van deze set",
+      "add": "Set onthouden",
+      "row": "{{from}} → {{to}} kg: {{delta}} m/s (meetfout ±{{band}})",
+      "within": "binnen de meetfout",
+      "beyond": "groter dan de meetfout",
+      "empty": "Vul de belasting in en onthoud de set. Vanaf twee sets verschijnt de vergelijking.",
+      "clear": "Lijst leegmaken"
+    },
+    "bench": {
+      "export": "Meetgegevens voor de testbank opslaan",
+      "note": "Alleen in de preview: een bestand met de tijdreeks van de halter en de kerncijfers (geen beeld, geen video) voor vergelijking met een meetapparaat. Het ontstaat alleen als je tikt, wordt niet in KYDON opgeslagen en niet geüpload."
     }
   },
   "startSheet": {

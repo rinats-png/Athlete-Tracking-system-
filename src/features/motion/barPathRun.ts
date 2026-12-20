@@ -9,6 +9,7 @@ import {
   toGray,
   type Anchor,
   type BarPathResult,
+  type PlateFit,
 } from '@/domain/barPath'
 import { eachFrame, frameAt, type VideoHandle } from '@/lib/videoFrames'
 
@@ -39,6 +40,15 @@ export const runSize = (h: VideoHandle) => analysisSize(h.width, h.height, 640)
 export async function firstFrame(h: VideoHandle): Promise<ImageData> {
   const { width, height } = runSize(h)
   return frameAt(h, 0, width, height)
+}
+
+/**
+ * Kreise im ersten Bild, die als Scheibe in Frage kommen — zum Antippen
+ * eingezeichnet (manuelle Zielwahl). Dieselbe Schwelle wie `anchorFromTap`.
+ */
+export function plateCandidates(still: ImageData, width: number, height: number): PlateFit[] {
+  const [rMin, rMax] = defaultRadiusRange(width, height)
+  return findPlates(toGray(still.data, width, height), rMin, rMax, null, 8).filter((f) => f.coverage >= 0.4)
 }
 
 const yieldToUi = () => new Promise<void>((r) => setTimeout(r, 0))
@@ -81,6 +91,7 @@ export async function runBarPath(
     { signal: opts.signal, onProgress: (f) => opts.onProgress?.(0.1 + 0.9 * f) },
   )
   if (read.aborted) return null
-  const result = analyzeBarPath(tracker.finish())
+  // Mit der Dauer des Videos: endet das Lesen vorher (Hintergrund, Decoder), gibt es einen Hinweis (R11 O3).
+  const result = analyzeBarPath(tracker.finish(), { videoDurationS: h.duration })
   return { result, still, width, height, fromTap: !!opts.tap && !tapMissed, tapMissed, dropped: read.dropped }
 }
