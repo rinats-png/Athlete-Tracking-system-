@@ -20,3 +20,26 @@ export function hasStoredSession(): boolean {
     return false
   }
 }
+
+/**
+ * PASSWORT ZURÜCKSETZEN, ZWEITER TEIL: der Rücksprung aus der Mail.
+ *
+ * `requestPasswordReset` schickt die Mail; ihr Link führt über den Dienst
+ * zurück auf `/profil`, mit einer Wiederherstellungssitzung im Anker
+ * (`#access_token=…&type=recovery`) — oder mit einer Fehlermeldung, wenn der
+ * Link abgelaufen oder schon benutzt ist (`#error=…&error_code=otp_expired`).
+ * Bis R11 gab es für diesen Rücksprung keinen Bildschirm: wer sein Passwort
+ * vergessen hatte, landete wieder vor der Anmeldung und kam nicht weiter.
+ *
+ * Erkannt wird am ANKER, nicht am Pfad: `/profil` ist auch sonst ein Ziel.
+ */
+export type RecoveryLink = 'session' | 'error' | null
+
+export function recoveryLinkOf(hash: string): RecoveryLink {
+  const params = new URLSearchParams(hash.replace(/^#/, ''))
+  if (params.get('type') === 'recovery' && params.get('access_token')) return 'session'
+  // Nur Fehler des Wiederherstellungswegs; ein fremder Anker (Teambeitritt,
+  // Sprungmarke) bleibt unberührt.
+  if (params.get('error_code') === 'otp_expired' || (params.get('error') && params.get('error_description'))) return 'error'
+  return null
+}

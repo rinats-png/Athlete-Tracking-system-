@@ -1,4 +1,4 @@
-import { ATHLETE_PLANS, COACH_TIERS } from '@/data/pricing'
+import { ATHLETE_PLANS, COACH_TIERS, type Localized } from '@/data/pricing'
 
 /**
  * Das Konto auf diesem Gerät.
@@ -55,26 +55,39 @@ const KEY = 'kydon.account.v1'
  * zahlen muss, statt es erst nach dem Scrollen zu finden. Abgerechnet wird
  * erst über den Bezahlweg; die Wahl hier prägt nur, was die App anbietet.
  */
-export function plansForRole(role: AccountRole): { id: string; label: string; price: string }[] {
+/**
+ * Eine wählbare Stufe. Name und Preiszeile sind KEINE fertigen Sätze: der
+ * Name ist zweisprachig (data/pricing.ts), die Preiszeile ein Schlüssel der
+ * Sprachdatei (`auth.planPrice.*`) mit Zahlen — formuliert wird am
+ * Bildschirm, in der Sprache des Nutzers (Regel 10). Die Zahlen kommen
+ * unverändert aus data/pricing.ts.
+ */
+export interface PlanChoice {
+  id: string
+  name: Localized
+  price: { key: 'free' | 'once' | 'yearly' | 'coachFree' | 'coachPaid'; amount: number | null; count: number | null }
+}
+
+export function plansForRole(role: AccountRole): PlanChoice[] {
   if (role === 'coach') {
     return COACH_TIERS.map((tier) => ({
       id: tier.id,
-      label: tier.name.de,
+      name: tier.name,
       price:
         tier.yearlyEur == null
-          ? `kostenlos · bis ${tier.athletesPerYear} gemessene Athleten im Jahr`
-          : `${tier.yearlyEur} € / Jahr · bis ${tier.athletesPerYear} gemessene Athleten`,
+          ? { key: 'coachFree', amount: null, count: tier.athletesPerYear }
+          : { key: 'coachPaid', amount: tier.yearlyEur, count: tier.athletesPerYear },
     }))
   }
   return ATHLETE_PLANS.map((plan) => ({
     id: plan.id,
-    label: plan.name.de,
+    name: plan.name,
     price:
       plan.billing === 'free'
-        ? 'kostenlos, dauerhaft'
+        ? { key: 'free', amount: null, count: null }
         : plan.billing === 'once'
-          ? `${plan.onceEur} € einmalig · bis zum Termin`
-          : `${plan.yearlyEur} € / Jahr`,
+          ? { key: 'once', amount: plan.onceEur, count: null }
+          : { key: 'yearly', amount: plan.yearlyEur, count: null },
   }))
 }
 

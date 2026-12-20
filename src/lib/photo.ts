@@ -13,8 +13,11 @@ import { MAX_HEALTH_PHOTO_CHARS, MAX_PHOTO_CHARS } from '@/lib/store/schema'
  * zu gross ist, in Stufen stärker verdichtet. Bleibt es zu gross, wird es
  * abgelehnt statt beschnitten — ein unlesbarer Beleg ist kein Beleg.
  *
- * Das Bild bleibt auf dem Gerät wie alle anderen Daten (§50). Es wird nicht
- * hochgeladen und nicht ausgewertet.
+ * Das Bild liegt im Ergebnis und geht mit ihm den Weg aller Messwerte: auf
+ * dem Gerät, und mit dem Konto im Abgleich (`athlete_documents`, so steht es
+ * auch in der Datenschutzerklärung unter «Abgleich mit deinem Konto»).
+ * Ausgewertet wird es nicht. Bilder der Gesundheitsschicht gehen nur
+ * verschlüsselt und mit Einwilligung (lib/supabase/healthSync.ts).
  */
 
 /** Längste Kante nach dem Verkleinern. Reicht, um ein Display abzulesen. */

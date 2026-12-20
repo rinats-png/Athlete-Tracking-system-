@@ -1459,6 +1459,21 @@
       "offline": "Pas de connexion. KYDON a besoin du réseau une fois pour la connexion — ensuite tu mesures aussi hors ligne.",
       "not_configured": "Aucun projet n'est configuré pour cet appareil.",
       "unknown": "Cela n'a pas fonctionné. Réessaie plus tard."
+    },
+    "recovery": {
+      "title": "Nouveau mot de passe",
+      "intro": "Pour {{email}}. Tu seras ensuite connecté·e.",
+      "newPassword": "Nouveau mot de passe",
+      "save": "Enregistrer le mot de passe",
+      "expired": "Ce lien a expiré ou a déjà été utilisé. Demandes-en un nouveau via « Mot de passe oublié ? » sur l’écran de connexion.",
+      "samePassword": "Le nouveau mot de passe doit être différent de l’ancien."
+    },
+    "planPrice": {
+      "free": "gratuit, durablement",
+      "once": "{{amount}} € une fois · jusqu’à ta date",
+      "yearly": "{{amount}} € / an",
+      "coachFree": "gratuit · jusqu’à {{count}} athlètes mesurés par an",
+      "coachPaid": "{{amount}} € / an · jusqu’à {{count}} athlètes mesurés"
     }
   },
   "editResult": {

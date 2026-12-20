@@ -13,7 +13,8 @@
  * Codepfad dafür. Andernfalls wäre diese Funktion genau das Gegenteil ihres
  * Zwecks: ein Endpunkt, mit dem jeder Angemeldete jedes fremde Konto löscht.
  *
- * Der Ablauf ist bewusst zweistufig und in dieser Reihenfolge:
+ * Der Ablauf ist bewusst mehrstufig und in dieser Reihenfolge:
+ *   0. Laufende Stripe-Abos enden (sonst buchte Stripe weiter ab).
  *   1. `delete_account_data()` räumt die Fachdaten in einer Transaktion.
  *   2. Erst danach fällt der Auth-Eintrag.
  * Andersherum wäre bei einem Abbruch zwischen den Schritten der Mensch
@@ -24,6 +25,7 @@
 
 // @ts-expect-error — Deno-Modulauflösung; diese Datei läuft nicht im Browser-Bau.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { stripeDelete, subscriptionsToCancel } from '../_shared/stripe.ts'
 
 // @ts-expect-error — Deno steht nur zur Laufzeit der Edge Function bereit.
 const env = (key: string): string => Deno.env.get(key) ?? ''
@@ -100,6 +102,38 @@ Deno.serve(async (req: Request) => {
   if (userError || !userId) return json(req, { error: 'unauthorized' }, 401)
 
   const admin = createClient(url, serviceKey, { auth: { persistSession: false } })
+
+  // Laufende Abos ZUERST beenden (R11.10). Die Freischaltungszeile fällt mit
+  // dem Konto, das Abo bei Stripe nicht: es buchte weiter ab, ohne dass der
+  // Mensch noch an das Kundenportal käme. Gelingt das Beenden nicht, wird
+  // NICHT gelöscht — ein gelöschtes Konto mit laufender Abbuchung ist der
+  // schlechteste Ausgang. Beendet wird sofort und ohne anteilige Erstattung
+  // (Stripe-Vorgabe); ob anteilig erstattet wird, ist eine Entscheidung des
+  // Betreibers (docs/r11/monetarisierung.md).
+  const { data: entitlementRows, error: entitlementError } = await admin
+    .from('entitlements')
+    .select('status, stripe_subscription_id')
+    .eq('user_id', userId)
+  if (entitlementError) {
+    console.error('delete-account: Freischaltungen', entitlementError.message)
+    return json(req, { error: 'delete_failed' }, 500)
+  }
+  const subscriptions = subscriptionsToCancel(entitlementRows ?? [])
+  if (subscriptions.length > 0) {
+    const stripeKey = env('STRIPE_SECRET_KEY')
+    if (!stripeKey) {
+      console.error('delete-account: laufendes Abo, aber kein Stripe-Schlüssel')
+      return json(req, { error: 'billing_cancel_failed' }, 500)
+    }
+    for (const id of subscriptions) {
+      const res = await stripeDelete(`subscriptions/${encodeURIComponent(id)}`, stripeKey)
+      // 404: bei Stripe schon weg — das ist das gewünschte Ergebnis.
+      if (!res.ok && res.status !== 404) {
+        console.error('delete-account: Abo beenden', res.status)
+        return json(req, { error: 'billing_cancel_failed' }, 502)
+      }
+    }
+  }
 
   const { data: removed, error: dataError } = await admin.rpc('delete_account_data', {
     p_user_id: userId,

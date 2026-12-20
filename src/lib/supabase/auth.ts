@@ -1,6 +1,8 @@
 import { getSupabase, isSupabaseConfigured } from './client'
 import { noteFailure, noteSuccess, remainingDelayMs } from './throttle'
 import { trackEvent } from '@/lib/analytics'
+import { clearBillingState } from '@/lib/billing'
+import { clearCoachStatus } from '@/lib/coachStatus'
 
 /**
  * Anmeldung gegen das Projekt.
@@ -164,8 +166,20 @@ export async function signIn(email: string, password: string): Promise<AuthOutco
   return { ok: true, user: asUser(data.user), reason: null }
 }
 
+/**
+ * Abmelden.
+ *
+ * Die Freischaltungen und der Zählstand der Trainerstufe gehören zum KONTO,
+ * nicht zum Gerät: sie gehen mit. Blieben sie liegen, erbte das nächste Konto
+ * auf diesem Gerät die Stufe des vorigen, bis sein eigener Stand vom Server
+ * kommt — und schlüge dieser erste Abruf fehl, bliebe es dabei. Der Bestand
+ * (Messwerte) bleibt dagegen liegen; das regelt die Besitzermarke des
+ * Abgleichs (`kydon.sync.user`), nicht diese Funktion.
+ */
 export async function signOut(): Promise<void> {
   trackEvent('logout')
+  clearBillingState()
+  clearCoachStatus()
   const supabase = await getSupabase()
   await supabase?.auth.signOut()
 }
@@ -227,6 +241,54 @@ export async function deleteAccount(): Promise<DeleteAccountOutcome> {
     return (data as { ok?: boolean } | null)?.ok === true
       ? { ok: true }
       : { ok: false, reason: 'failed' }
+  } catch {
+    return { ok: false, reason: 'offline' }
+  }
+}
+
+/**
+ * PASSWORT ZURÜCKSETZEN, ZWEITER TEIL: der Rücksprung aus der Mail. Erkannt
+ * wird er in `session.ts` (`recoveryLinkOf`, ohne den Client zu laden); hier
+ * wird die Sitzung übernommen und das neue Passwort gesetzt.
+ */
+export type RecoveryStart = { ok: true; email: string } | { ok: false; reason: 'expired' | 'offline' | 'not_configured' }
+
+/**
+ * Die Wiederherstellungssitzung aus dem Anker übernehmen. Das tut supabase-js
+ * beim Anlegen des Clients selbst (`detectSessionInUrl`); hier wird nur
+ * abgewartet und gefragt, ob eine Sitzung entstanden ist.
+ */
+export async function startRecovery(): Promise<RecoveryStart> {
+  if (!isSupabaseConfigured()) return { ok: false, reason: 'not_configured' }
+  const supabase = await getSupabase()
+  if (!supabase) return { ok: false, reason: 'offline' }
+  try {
+    const { data } = await supabase.auth.getSession()
+    const user = data.session?.user
+    return user ? { ok: true, email: user.email ?? '' } : { ok: false, reason: 'expired' }
+  } catch {
+    return { ok: false, reason: 'offline' }
+  }
+}
+
+export type NewPasswordOutcome = { ok: true } | { ok: false; reason: 'weak_password' | 'same_password' | 'expired' | 'offline' | 'unknown' }
+
+/** Das neue Passwort setzen — nur mit der Wiederherstellungssitzung von oben. */
+export async function setNewPassword(password: string): Promise<NewPasswordOutcome> {
+  if (password.length < MIN_PASSWORD_LENGTH) return { ok: false, reason: 'weak_password' }
+  const supabase = await getSupabase()
+  if (!supabase) return { ok: false, reason: 'offline' }
+  try {
+    const { error } = await supabase.auth.updateUser({ password })
+    if (!error) {
+      noteSuccess()
+      return { ok: true }
+    }
+    const m = error.message.toLowerCase()
+    if (m.includes('different from the old')) return { ok: false, reason: 'same_password' }
+    if (m.includes('session') || error.status === 401 || error.status === 403) return { ok: false, reason: 'expired' }
+    const reason = classify(error.message, error.status)
+    return { ok: false, reason: reason === 'weak_password' || reason === 'offline' ? reason : 'unknown' }
   } catch {
     return { ok: false, reason: 'offline' }
   }

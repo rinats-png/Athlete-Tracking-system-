@@ -14,6 +14,9 @@ import {
 import { plansForRole, writeAccount, type Account, type AccountRole } from './account'
 import { Atmosphere } from './Atmosphere'
 import { BrandMark } from '@/components/kydon/BrandMark'
+import { useLocale } from '@/features/shared/useLocale'
+import { pick } from '@/i18n/pick'
+import { formatNumber } from '@/lib/format'
 import { loadExtra } from '@/i18n'
 
 /*
@@ -290,6 +293,7 @@ function SignInPane({ onDone }: { onDone: (account: Account) => void }) {
  */
 function RegisterPane({ onDone }: { onDone: (account: Account) => void }) {
   const { t } = useTranslation()
+  const locale = useLocale()
   const [step, setStep] = useState<Step>('role')
   const [role, setRole] = useState<AccountRole>('athlete')
   const [planId, setPlanId] = useState<string | null>(null)
@@ -335,9 +339,12 @@ function RegisterPane({ onDone }: { onDone: (account: Account) => void }) {
             onClick={() => setPlanId(plan.id)}
           >
             <span>
-              <span className="text-[15px] font-medium">{plan.label}</span>
+              <span className="text-[15px] font-medium">{pick(plan.name, locale)}</span>
               <span className="readout mt-0.5 block text-[12px] tabular-nums text-ink-secondary">
-                {plan.price}
+                {t(`auth.planPrice.${plan.price.key}`, {
+                  amount: plan.price.amount == null ? '' : formatNumber(plan.price.amount, locale, 0),
+                  count: plan.price.count ?? 0,
+                })}
               </span>
             </span>
             {planId === plan.id && <Check size={16} className="shrink-0 text-accent-text" aria-hidden />}

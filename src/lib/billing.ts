@@ -1,5 +1,5 @@
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase/client'
-import type { Entitlement } from '@/domain/entitlement'
+import { billingModeFrom, type Entitlement } from '@/domain/entitlement'
 import type { AthletePlanId, CoachTierId, EntitlementProduct } from '@/data/pricing'
 import { trackEvent } from '@/lib/analytics'
 
@@ -44,14 +44,14 @@ export interface BillingState {
 const EMPTY: BillingState = { entitlements: [], coachGrant: false, checkedAt: null }
 
 export function billingEnabled(): boolean {
+  let stored: string | null = null
   try {
-    const stored = localStorage.getItem(MODE_KEY)
-    if (stored === 'on') return true
-    if (stored === 'off') return false
+    stored = localStorage.getItem(MODE_KEY)
   } catch {
     /* ohne Speicher gilt der Bau */
   }
-  return import.meta.env?.VITE_BILLING === 'on'
+  // Der Speicher darf nur einschalten, nie ausschalten (billingModeFrom).
+  return billingModeFrom(stored, import.meta.env?.VITE_BILLING === 'on')
 }
 
 const PRODUCTS: EntitlementProduct[] = ['athlete_plus', 'athlete_pro', 'athlete_elite', 'athlete_termin', 'coach_start', 'coach_team', 'coach_pro', 'coach_club']

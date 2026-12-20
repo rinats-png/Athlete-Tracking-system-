@@ -43,15 +43,61 @@ export interface Entitlement {
   currentPeriodEnd: string | null
 }
 
-/** Welche Produkte gerade tragen: aktiv oder in Probe, und nicht abgelaufen. */
-export function activeProducts(entitlements: readonly Entitlement[], now: Date = new Date()): Set<EntitlementProduct> {
+/**
+ * Wie lange ein Abo nach seinem Laufzeitende auf diesem Gerät weiter trägt,
+ * wenn das Gerät den Server SEIT DIESEM ENDE NICHT MEHR GEFRAGT HAT.
+ *
+ * Der Normalfall am Laufzeitende ist die Verlängerung — nur weiss das Gerät
+ * davon erst beim nächsten Abgleich. Ohne diese Frist sperrte die App am
+ * Verlängerungstag jedes Gerät, das gerade in einer Halle ohne Empfang liegt:
+ * genau das, was «ein Funkloch ist keine Kündigung» (lib/billing.ts) und
+ * Regel 8 (nie mitten am Testtag sperren) ausschliessen. Hat das Gerät NACH
+ * dem Laufzeitende mit dem Server gesprochen, gilt dessen Stand ohne Frist.
+ *
+ * Die Länge ist eine Betreiberentscheidung (docs/r11/monetarisierung.md); die
+ * serverseitigen Schranken (Reports, Umformulierung) prüfen ohnehin die
+ * Tabelle, nicht das Gerät.
+ */
+export const OFFLINE_GRACE_DAYS = 7
+
+/**
+ * Welche Produkte gerade tragen: aktiv oder in Probe, und nicht abgelaufen.
+ *
+ * `checkedAt` ist der Zeitpunkt, zu dem das Gerät die Freischaltungen zuletzt
+ * vom Server gelesen hat. Liegt er VOR dem Laufzeitende, ist das Ende nicht
+ * bestätigt, und die Frist {@link OFFLINE_GRACE_DAYS} gilt. Ohne `checkedAt`
+ * (Prüffälle, Altstand) gibt es keine Frist.
+ */
+export function activeProducts(entitlements: readonly Entitlement[], now: Date = new Date(), checkedAt: string | null = null): Set<EntitlementProduct> {
   const out = new Set<EntitlementProduct>()
+  const checked = checkedAt ? Date.parse(checkedAt) : Number.NaN
   for (const e of entitlements) {
     if (e.status !== 'active' && e.status !== 'trialing') continue
-    if (e.currentPeriodEnd && Date.parse(e.currentPeriodEnd) <= now.getTime()) continue
+    if (e.currentPeriodEnd) {
+      const end = Date.parse(e.currentPeriodEnd)
+      if (end <= now.getTime()) {
+        const unconfirmed = Number.isFinite(checked) && checked < end
+        if (!unconfirmed || now.getTime() >= end + OFFLINE_GRACE_DAYS * 86_400_000) continue
+      }
+    }
     out.add(e.product)
   }
   return out
+}
+
+/**
+ * Ob der Bezahlweg auf diesem Gerät scharf ist.
+ *
+ * Der Bau entscheidet (`VITE_BILLING=on`). Der Schalter im Gerätespeicher
+ * (`kydon.billing.mode`) darf die Schranken nur EINschalten — für Prüffälle
+ * und um sie vor dem Start anzusehen. Ausschalten darf er sie nicht: sonst
+ * nähme ein einziger Eintrag in den Entwicklerwerkzeugen jede Schranke einer
+ * Auslieferung mit Bezahlweg dauerhaft weg, und kein Abgleich setzte ihn je
+ * zurück.
+ */
+export function billingModeFrom(stored: string | null, buildOn: boolean): boolean {
+  if (buildOn) return true
+  return stored === 'on'
 }
 
 /** Rangfolge der Athletenstufen — die höchste vorhandene zählt. */
@@ -92,8 +138,9 @@ export function accessFor(
   coachGrant = false,
   now: Date = new Date(),
   teamTier: CoachTierId | null = null,
+  checkedAt: string | null = null,
 ): Access {
-  const products = activeProducts(entitlements, now)
+  const products = activeProducts(entitlements, now, checkedAt)
   return { role, athletePlan: athletePlanOf(products, coachGrant), coachTier: coachTierOf(products, teamTier) }
 }
 

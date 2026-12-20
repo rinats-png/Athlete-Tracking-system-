@@ -55,9 +55,8 @@ export function AccountPanel() {
           ? t('billing.viaCoach')
           : pick(athletePlan(billing.access.athletePlan).name, locale)
 
-  const plan = account.planId
-    ? (plansForRole(account.role).find((p) => p.id === account.planId)?.label ?? null)
-    : null
+  const chosen = account.planId ? plansForRole(account.role).find((p) => p.id === account.planId) : undefined
+  const plan = chosen ? pick(chosen.name, locale) : null
 
   return (
     <Panel>
