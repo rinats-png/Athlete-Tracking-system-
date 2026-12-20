@@ -137,6 +137,20 @@ async function countSince(db: Db, sender: string, kind: PushKind, hours: number,
 }
 
 // @ts-expect-error — Deno-Laufzeit.
+/**
+ * Cron-Geheimnis prüfen, ohne früh abzubrechen (R11.10, S-08): `!==` endet beim ersten
+ * abweichenden Zeichen, die Laufzeit verriete so Stück für Stück das Geheimnis. Ein leeres
+ * oder fehlendes Geheimnis gilt nie als gleich.
+ */
+function sameSecret(given: string, expected: string | null | undefined): boolean {
+  if (!expected || !given) return false
+  const a = new TextEncoder().encode(given)
+  const b = new TextEncoder().encode(expected)
+  let diff = a.length ^ b.length
+  for (let i = 0; i < b.length; i++) diff |= (a[i % (a.length || 1)] ?? 0) ^ b[i]
+  return diff === 0
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsFor(req) })
   if (req.method !== 'POST') return reply(req, 405)
@@ -162,7 +176,7 @@ Deno.serve(async (req: Request) => {
   // --- Zeitgesteuert --------------------------------------------------------
   if (body.action === 'due') {
     const secret = req.headers.get('x-cron-secret') ?? ''
-    if (!config.cron_secret || secret !== config.cron_secret) return reply(req, 401)
+    if (!sameSecret(secret, config.cron_secret)) return reply(req, 401)
     const now = new Date().toISOString()
     const { data: due } = await db.from('push_due').select('user_id, due_at, sent_for').lte('due_at', now).limit(500)
     const pending = (due ?? []).filter((d: { due_at: string; sent_for: string | null }) => d.sent_for !== d.due_at)
@@ -201,7 +215,7 @@ Deno.serve(async (req: Request) => {
   // eine Nachricht; danach werden alle erreichten Zeitpunkte gelöscht.
   if (body.action === 'training') {
     const secret = req.headers.get('x-cron-secret') ?? ''
-    if (!config.cron_secret || secret !== config.cron_secret) return reply(req, 401)
+    if (!sameSecret(secret, config.cron_secret)) return reply(req, 401)
     const now = new Date()
     const { data: rows } = await db.from('push_training').select('user_id, due_at').lte('due_at', now.toISOString()).limit(2000)
     const ids = dueTraining(rows ?? [], now)
@@ -218,7 +232,7 @@ Deno.serve(async (req: Request) => {
   // --- Montagsbrief: zeitgesteuert, einmal je Woche und Konto -------------------------
   if (body.action === 'weekly') {
     const secret = req.headers.get('x-cron-secret') ?? ''
-    if (!config.cron_secret || secret !== config.cron_secret) return reply(req, 401)
+    if (!sameSecret(secret, config.cron_secret)) return reply(req, 401)
     const since = weekStartUtc(new Date()).toISOString()
     const { data: subs } = await db.from('push_subscriptions').select('*').contains('topics', ['weekly'])
     const wanted: Subscription[] = forTopic(subs, 'weekly')
@@ -236,7 +250,7 @@ Deno.serve(async (req: Request) => {
     if (!isReleaseId(body.releaseId)) return reply(req, 400, { ok: false, reason: 'release' })
     let sender: string | null = null
     const secret = req.headers.get('x-cron-secret') ?? ''
-    if (!(config.cron_secret && secret === config.cron_secret)) {
+    if (!sameSecret(secret, config.cron_secret)) {
       const token = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '')
       if (!token) return reply(req, 401)
       const { data: auth } = await db.auth.getUser(token)
@@ -262,7 +276,7 @@ Deno.serve(async (req: Request) => {
   // --- Aktivität: Trainer erfahren, dass Athleten etwas eingetragen haben ---------------
   if (body.action === 'activity') {
     const secret = req.headers.get('x-cron-secret') ?? ''
-    if (!config.cron_secret || secret !== config.cron_secret) return reply(req, 401)
+    if (!sameSecret(secret, config.cron_secret)) return reply(req, 401)
     const { data: events } = await db
       .from('push_events')
       .select('id, coach_id, athlete_user, created_at')
@@ -299,7 +313,7 @@ Deno.serve(async (req: Request) => {
   // --- Angebot vom Trainer: der Athlet erfährt, dass ein Plan wartet ---------------------
   if (body.action === 'plan_offer') {
     const secret = req.headers.get('x-cron-secret') ?? ''
-    if (!config.cron_secret || secret !== config.cron_secret) return reply(req, 401)
+    if (!sameSecret(secret, config.cron_secret)) return reply(req, 401)
     const { data: events } = await db.from('push_events').select('id, athlete_user').is('sent_at', null).eq('kind', 'plan_offer').order('created_at', { ascending: true }).limit(2000)
     const list: { id: number; athlete_user: string }[] = events ?? []
     if (list.length === 0) return reply(req, 200, { ok: true, athletes: 0 })

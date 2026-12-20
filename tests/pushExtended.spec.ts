@@ -183,7 +183,10 @@ test.describe('Hinweis auf ein Angebot vom Trainer (Thema plan)', () => {
   test('die Funktion schickt nur mit Cron-Geheimnis, ohne Absender in der Nachricht, und die Aktivitätsmeldung ignoriert Plan-Ereignisse', () => {
     const code = readFileSync('supabase/functions/push/index.ts', 'utf-8')
     const block = code.slice(code.indexOf("body.action === 'plan_offer'"), code.indexOf('// --- Alles Übrige braucht eine Anmeldung'))
-    expect(block).toMatch(/secret !== config\.cron_secret/)
+    // R11.10 S-08: Vergleich in konstanter Zeit, kein `!==` gegen das Geheimnis.
+    expect(block).toMatch(/!sameSecret\(secret, config\.cron_secret\)/)
+    expect(code).not.toMatch(/secret\s*[!=]==\s*config\.cron_secret/)
+    expect(code).toMatch(/function sameSecret\(given: string, expected: string \| null \| undefined\): boolean \{\n\s+if \(!expected \|\| !given\) return false/)
     expect(block).toMatch(/planOfferPayload\(s\.locale\)/)
     expect(block).toMatch(/LIMITS\.planPerAthletePerHour/)
     expect(code).toMatch(/\.in\('kind', \['result', 'entry'\]\)/)
