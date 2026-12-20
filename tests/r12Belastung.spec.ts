@@ -33,6 +33,7 @@ import { rund, trend, type Trend } from './belastungTrend'
  *   BELASTUNG_ZYKLEN=20        Zyklen je Ablauf (mindestens 20 für den Bericht)
  *   BELASTUNG_OUT=<Ordner>     Messreihen als JSON schreiben
  *   BELASTUNG_NUR_MESSEN=1     nur messen, nichts erwarten (Gegenprobe am alten Bau)
+ *   BELASTUNG_DIFF=1           JS-Objekte je Name zwischen Zyklus 3 und dem letzten vergleichen (Diagnose)
  *
  * Eigene Datei: die Startoptionen des Browsers (künstliche Kamera) gelten für
  * die ganze Datei. Der Service Worker ist gesperrt (sonst sähe `page.route`
@@ -50,6 +51,8 @@ test.use({
 
 const ZYKLEN = Math.max(1, Number(process.env.BELASTUNG_ZYKLEN ?? 20))
 const OUT = process.env.BELASTUNG_OUT
+/** Diagnose: JS-Objekte je Name zwischen Zyklus WARMUP+1 und dem letzten vergleichen (`<OUT>/<ablauf>.diff.json`). */
+const DIFF = process.env.BELASTUNG_DIFF === '1'
 const NUR_MESSEN = process.env.BELASTUNG_NUR_MESSEN === '1'
 /** Einschwingen: erstes Laden von Modell, WASM und Decoder gehört nicht in den Trend. */
 const WARMUP = 2
@@ -234,19 +237,43 @@ async function rssMb(browser: Browser): Promise<Rss | null> {
 const JS_TYPEN = new Set(['object', 'closure', 'array', 'string', 'concatenated string', 'sliced string', 'regexp', 'number', 'bigint', 'symbol'])
 
 /** Heap-Schnappschuss nehmen und die Selbstgröße der JS-Objekte summieren (KB). */
-async function jsObjekteKb(cdp: CDPSession): Promise<number | null> {
+type Agg = Map<string, { n: number; b: number }>
+let diffBasis: Agg | null = null
+let diffLetzt: Agg | null = null
+
+async function jsObjekteKb(cdp: CDPSession, zyklus = 0): Promise<number | null> {
   const teile: string[] = []
   const an = (e: { chunk: string }) => teile.push(e.chunk)
   cdp.on('HeapProfiler.addHeapSnapshotChunk', an)
   try {
     await cdp.send('HeapProfiler.takeHeapSnapshot', { reportProgress: false })
-    const s = JSON.parse(teile.join('')) as { snapshot: { meta: { node_fields: string[]; node_types: [string[]] } }; nodes: number[] }
+    // Diagnose: den letzten Schnappschuss roh ablegen (Halter großer Felder offline suchen).
+    if (DIFF && OUT && zyklus === ZYKLEN) writeFileSync(path.join(OUT, `letzter-${Date.now()}.heapsnapshot`), teile.join(''))
+    const s = JSON.parse(teile.join('')) as { snapshot: { meta: { node_fields: string[]; node_types: [string[]] } }; nodes: number[]; strings: string[] }
     const f = s.snapshot.meta.node_fields
     const typen = s.snapshot.meta.node_types[0]
     const iT = f.indexOf('type')
     const iS = f.indexOf('self_size')
     let b = 0
-    for (let i = 0; i < s.nodes.length; i += f.length) if (JS_TYPEN.has(typen[s.nodes[i + iT]])) b += s.nodes[i + iS]
+    const iN = f.indexOf('name')
+    const agg: Agg | null = DIFF ? new Map() : null
+    for (let i = 0; i < s.nodes.length; i += f.length) {
+      const typ = typen[s.nodes[i + iT]]
+      if (!JS_TYPEN.has(typ)) continue
+      b += s.nodes[i + iS]
+      if (agg) {
+        const k = `${typ}:${String(s.strings[s.nodes[i + iN]]).slice(0, 60)}`
+        const e = agg.get(k) ?? { n: 0, b: 0 }
+        e.n++
+        e.b += s.nodes[i + iS]
+        agg.set(k, e)
+      }
+    }
+    if (agg) {
+      if (zyklus === 1) diffBasis = null
+      if (zyklus === WARMUP + 1) diffBasis = agg
+      diffLetzt = agg
+    }
     return Math.round(b / 102.4) / 10
   } catch {
     return null
@@ -267,7 +294,7 @@ async function messen(page: Page, cdp: CDPSession, zyklus: number, ergebnis?: st
   await page.waitForTimeout(1500)
   await gc(cdp)
   const heap = (await cdp.send('Runtime.getHeapUsage')) as { usedSize: number }
-  const jsKb = await jsObjekteKb(cdp)
+  const jsKb = await jsObjekteKb(cdp, zyklus)
   const dom = (await cdp.send('Memory.getDOMCounters')) as { nodes: number; jsEventListeners: number }
   const z = await page.evaluate(() => (window as unknown as { __zaehler: () => Seite }).__zaehler())
   const speicherZeichen = await page.evaluate(() => {
@@ -342,6 +369,16 @@ function zwischenstand(name: string, zeilen: Zeile[]) {
 }
 
 function sichern(name: string, zeilen: Zeile[], a: Auswertung, extra: Record<string, unknown> = {}) {
+  if (DIFF && OUT && diffBasis && diffLetzt) {
+    const basis = diffBasis
+    const letzt = diffLetzt
+    const zeilenDiff = [...new Set([...basis.keys(), ...letzt.keys()])]
+      .map((k) => ({ k, dn: (letzt.get(k)?.n ?? 0) - (basis.get(k)?.n ?? 0), db: (letzt.get(k)?.b ?? 0) - (basis.get(k)?.b ?? 0) }))
+      .filter((r) => r.db !== 0 || r.dn !== 0)
+      .sort((x, y) => y.db - x.db)
+    mkdirSync(OUT, { recursive: true })
+    writeFileSync(path.join(OUT, `${name}.diff.json`), JSON.stringify({ von: WARMUP + 1, bis: zeilen.length, zeilen: zeilenDiff.slice(0, 120) }, null, 1))
+  }
   const rows = zeilen.map((z) => `${z.zyklus}\theap ${z.heapMb}\tjs ${z.jsObjekteKb} KB\tknoten ${z.knoten}\thorcher ${z.horcher}\tgl ${z.glLebend}/${z.glErzeugt}\tangelegt ${z.angelegt}\tspuren ${z.spurenLive}/${z.spurenGesamt}\tint ${z.intervalle}\trss ${z.rendererMb} (anon ${z.rendererAnonMb}, shm ${z.rendererShmemMb}) → Druck ${z.rendererDruckMb}\tgpu ${z.gpuMb} → ${z.gpuDruckMb}\tls ${z.speicherZeichen}${z.ergebnis ? `\t${z.ergebnis}` : ''}`)
   console.log(`\n[${name}]\n${rows.join('\n')}\n${Object.entries(a).map(([k, t]) => `${k}: Steigung ${t.slope} ± ${t.slopeSe}, Streuung ${t.residualSd}, steigend ${t.risingShare}, Viertel ${t.quarterDiff}, ${t.min}–${t.max}, Leck ${t.leak}`).join('\n')}`)
   if (!OUT) return

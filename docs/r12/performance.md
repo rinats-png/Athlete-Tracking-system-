@@ -716,18 +716,36 @@ gelockert, um einen Befund zu verdecken: die erste Fassung wertete `heapMb`
 und schlug in allen 7 Abläufen an; der Schnappschuss zeigt, dass es nicht die
 Seite ist.
 
-**Spitze und bleibender Rest (20 Zyklen, neu):**
+**Spitze und bleibender Rest** (endgültiger Bau, 20 Zyklen, Last 15–25;
+`final-*.json`). JS-Objekte = Schnappschuss nach GC, Zyklus 3 → 20;
+RSS ohne Druck Anfang → Ende (Spitze), danach mit Druck:
 
-| Ablauf | Heap Anfang → Ende | Renderer-RSS (ohne Druck) | Erkennungen | Sonstiges |
-|---|---|---|---|---|
-| Kamera | 15,5 → 16,9 MB | 506 → 829, Spitze 830 | 1 (wiederverwendet) | 20 Spuren gesamt, 0 live |
-| Videoanalyse | 13,5 → 15,0 MB | 543 → 876, flacht ab | 1 | 0 offene Bild-Rückrufe (alt: +1 je Analyse) |
-| GPU-Ausfall im Lauf | → 16,7 MB | → 583 | 21 | 20/20 erholt, ≤ 1 lebender Kontext |
-| GPU beim Anlegen gesperrt | → 14,8 MB | → 610 | 40 (GPU-Versuch + CPU je Zyklus, alle abgebaut) | 0 Kontexte |
-| Modell nicht ladbar | → 11,8 MB | → 288 | 0 | 20 Abrufe |
-| Kamera verweigert | → 13,5 MB | → 297 | 0 | 0 Spuren |
+| Ablauf | JS-Objekte KB (Steigung/Zyklus) | Heap MB | Renderer-RSS MB | nach Druck | Erkennungen, Kontexte, Spuren |
+|---|---|---|---|---|---|
+| Kamera | 6 696 → 6 732 (+2,4) | 15,3 → 16,9 | 522 → 458 (522) | 465 | 1 angelegt, 1 lebend, 0 von 20 Spuren live |
+| Videoanalyse | 5 979 → 6 199 (**+13,5**, stufig) | 13,6 → 15,1 | 471 → 475 (480) | 481 | 1, 1, – ; 0 offene Bild-Rückrufe |
+| GPU-Ausfall im Lauf | 6 514 → 6 472 (−1,7) | 15,0 → 17,1 | 484 → 611 (611) | 619 (**+2,6/Zyklus**) | 21 angelegt, 1 lebend; 20/20 erholt |
+| GPU beim Anlegen gesperrt | 5 693 → 5 692 (+0,2) | 12,8 → 14,8 | 535 → 635 (637) | 638 | 40 angelegt und abgebaut, 0 Kontexte |
+| Modell nicht ladbar | 4 934 → 4 945 (+0,5) | 10,7 → 11,8 | 299 → 304 | 307 | 0; 20 Abrufe |
+| Kamera verweigert | 5 657 → 5 663 (+0,3) | 12,2 → 13,5 | 310 → 308 | 314 | 0, 0 Spuren |
+| Schließen in der Initialisierung | 6 439 → 6 684 (+4,5) | 12,2 → 16,2 | 310 → 441 | 447 | 1, 0 Spuren live |
 
-Endergebnis des letzten Laufs am endgültigen Bau: Abschnitt 12.8.
+Alle 7 Abläufe und der Regeltest bestehen. **Zwei Reste, nicht behoben:**
+
+- **Videoanalyse +13,5 KB JS-Objekte je Analyse**, stufig (Verdopplungen
+  eines Feldes). Halter laut Schnappschuss (`BELASTUNG_DIFF=1`,
+  `final-video-objekte-diff.json`): die Handle-Tabellen der WebGL-Schicht in
+  der WASM-Laufzeit der Erkennungsbibliothek (`GL.textures`,
+  `GL.framebuffers`, `GL.syncs`). Sie vergibt je Bild neue Nummern und gibt
+  sie nie wieder (freie Plätze bleiben `null`) — rund 24 Byte je
+  verarbeitetem Bild, frei erst mit der Erkennung. Hochgerechnet 1 h Kamera
+  bei 30 B/s ≈ 2,6 MB. Bibliotheksverhalten, nicht KYDON-Code; die Regel
+  schlägt nicht an (64,7 % steigende Schritte < 2/3), die Steigung liegt aber
+  über der Schwelle — offen gemeldet.
+- **GPU-Ausfall: +2,6 MB Renderer-RSS je Ausfall** auch nach Speicherdruck
+  (JS-Objekte flach). Vermutlich WASM-Speicher der geschlossenen Instanz,
+  den der Browser nicht sofort zurückgibt. Ein Ausfall je Sitzung ist der
+  realistische Fall; vorher blieben ≈ 120 MB.
 
 ### 12.3 Akku und Wärme: was der Browser wirklich liefert
 
@@ -848,4 +866,20 @@ Gebrauch in den Laufzeit-Cache. 3,3 % gegen Offline-Messen: bleiben drin.
 
 ### 12.8 Prüfergebnisse
 
-Siehe Bericht des Pakets (Stand bei Abgabe) und unten.
+Gemerged: `kydon-redesign` (mit R12.19d). Endgültige Bauten
+`scripts/pruefbau.sh` (vor und nach dem Einmergen; Erkennungscode vom
+Einmergen unberührt). `npm run lint` grün.
+
+- `tests/r12Belastung.spec.ts`: 8/8 (7 Abläufe × 20 Zyklen + Regeltest).
+- `deviceCheckCamera`, `deviceCheck`, `pixelProtocol`, `pixelProtocolCamera`:
+  33/33 (Last ≈ 17). Darin die zwei unter Last schwankenden Fälle
+  «Akku und Wärme», jetzt an Ereignisse gekoppelt: Akkuattrappe sinkt
+  gesteuert nach dem Messbeginn (vorher 1,5 s nach Seitenaufbau — unter Last
+  vor dem Messbeginn; kein App-Fehler, `startEnergyRecorder` fragt den Akku
+  sofort ab), Warten auf gemessene Erkennungen statt fester Zeit, Bildrate in
+  irgendeinem 10-s-Fenster statt Fenster 0 (unter Last liegt die erste
+  Erkennung nach 10 s), Ladewartezeit 180 s.
+- `r12BandWorker`, `r12KameraLecks`, `cameraModeFake`, `gaitPro`, `gait`,
+  `motionRecord`: 96/96.
+- Gegenprobe alter Bau 090cfa7 (`bel-vorher-*`): GPU-Ausfall 0/10 erholt,
+  offene Bild-Rückrufe 1 → 10.
