@@ -3,6 +3,13 @@ import { expect, test, type Page, type Route } from '@playwright/test'
 import { blockFonts, openGuest } from './helpers'
 import { FOUNDER_OFFER, founderOfferVisible } from '../src/data/pricing'
 import { founderCouponFields } from '../supabase/functions/_shared/stripe'
+import {
+  cohortContribution,
+  cohortKeyOf,
+  cohortStanding,
+  type CohortDistribution,
+  type CohortSource,
+} from '../src/domain/communityCohort'
 
 /**
  * R12.1a — Funktionen, die in der R11-Matrix in Zustand 0–3 standen.
@@ -256,5 +263,155 @@ test.describe('Z04 Gründerpreis', () => {
     const s = readFileSync('supabase/functions/create-checkout/index.ts', 'utf-8')
     expect(s).toContain("founderCouponFields(fields, choice.product, env('STRIPE_COUPON_FOUNDER'))")
     expect(s).toMatch(/if \(withFounder && !res\.ok\) res = await stripePost\('checkout\/sessions', secretKey, fields\)/)
+  })
+})
+
+// --- E12 Community-Kohortenvergleich: nur die Regeln, ohne Server -------------
+//
+// Alle Zahlen hier sind PRÜFDATEN, keine Normen: die Verteilung ist erfunden,
+// damit sich die Rechnung nachprüfen lässt.
+
+test.describe('E12 Kohortenregeln (ohne Server)', () => {
+  const base: CohortSource = {
+    testSlug: 'cooper_12min',
+    performedAt: '2026-11-03T09:00:00.000Z',
+    values: { distanceM: 2650 },
+    metrics: {},
+    ageYears: 34,
+    sex: 'female',
+    protocol: { version: '1.0', method: 'hand_stopwatch', tester: 'Name', deviation: '', abortReason: '', invalidAttempts: [] },
+  }
+  const withProtocol = (patch: Partial<CohortSource['protocol']>): CohortSource => ({
+    ...base,
+    protocol: { ...base.protocol, ...patch },
+  })
+
+  test('ein vollständiges Ergebnis trägt de-identifiziert bei', () => {
+    const out = cohortContribution(base, 'distanceM', true)
+    expect(out).toEqual({
+      ok: true,
+      record: {
+        testSlug: 'cooper_12min',
+        metricKey: 'distanceM',
+        protocolVersion: '1.0',
+        method: 'hand_stopwatch',
+        sex: 'female',
+        ageBand: '30s',
+        year: 2026,
+        value: 2650,
+      },
+    })
+    // Kein Tester, kein Datum, kein Alter, keine Notiz im Beitrag.
+    const json = JSON.stringify(out)
+    expect(json).not.toContain('Name')
+    expect(json).not.toContain('2026-11-03')
+    expect(json).not.toContain('34')
+  })
+
+  test('jede Voraussetzung aus §40 schliesst einzeln aus', () => {
+    const reason = (source: CohortSource, consent = true, key = 'distanceM') => {
+      const out = cohortContribution(source, key, consent)
+      return out.ok ? 'ok' : out.reason
+    }
+    expect(reason(base, false)).toBe('no_consent')
+    expect(reason({ ...base, testSlug: 'eigener_test' })).toBe('not_standardized')
+    expect(reason(withProtocol({ version: null }))).toBe('protocol_unknown')
+    expect(reason(withProtocol({ method: null }))).toBe('method_unknown')
+    // Lichtschranke ist für den Cooper-Test in v1.0 nicht zugelassen.
+    expect(reason(withProtocol({ method: 'light_gate' }))).toBe('method_unknown')
+    expect(reason(withProtocol({ method: 'erfunden' }))).toBe('method_unknown')
+    expect(reason(withProtocol({ deviation: 'Strecke 380 m' }))).toBe('protocol_deviation')
+    expect(reason(withProtocol({ abortReason: 'Wadenkrampf' }))).toBe('protocol_deviation')
+    expect(reason(base, true, 'vo2max_ml_kg_min')).toBe('no_value')
+    expect(reason({ ...base, sex: null })).toBe('sex_unknown')
+    expect(reason({ ...base, ageYears: null })).toBe('age_unknown')
+    expect(reason({ ...base, ageYears: 17 })).toBe('minor')
+    expect(reason({ ...base, ageYears: 18 })).toBe('ok')
+  })
+
+  test('abgeleitete Kennzahl geht vor dem Rohwert', () => {
+    const out = cohortContribution({ ...base, metrics: { distanceM: 2700 } }, 'distanceM', true)
+    expect(out.ok && out.record.value).toBe(2700)
+  })
+
+  const record = (value: number) => {
+    const out = cohortContribution({ ...base, values: { distanceM: value } }, 'distanceM', true)
+    if (!out.ok) throw new Error(out.reason)
+    return out.record
+  }
+  const dist = (n: number): CohortDistribution => ({
+    testSlug: 'cooper_12min',
+    metricKey: 'distanceM',
+    protocolVersion: '1.0',
+    method: 'hand_stopwatch',
+    sex: 'female',
+    ageBand: '30s',
+    n,
+    quantiles: [
+      { p: 10, value: 2000 },
+      { p: 50, value: 2400 },
+      { p: 90, value: 2800 },
+    ],
+  })
+
+  test('ohne ausdrückliche Mindestgrösse wird nicht gelesen', () => {
+    for (const bad of [0, -1, 2.5, Number.NaN]) {
+      expect(() => cohortStanding(record(2600), dist(500), 'higher_is_better', bad)).toThrow(/minSample/)
+    }
+  })
+
+  test('zu kleine Stichprobe: keine Norm, aber n wird genannt', () => {
+    expect(cohortStanding(record(2600), dist(29), 'higher_is_better', 30)).toEqual({
+      kind: 'insufficient',
+      n: 29,
+      minSample: 30,
+    })
+    expect(cohortStanding(record(2600), dist(30), 'higher_is_better', 30).kind).toBe('standing')
+  })
+
+  test('nur gleiche Messung wird verglichen', () => {
+    const other = { ...dist(500), method: 'light_gate' as const }
+    expect(cohortStanding(record(2600), other, 'higher_is_better', 30)).toEqual({ kind: 'mismatch' })
+    expect(cohortStanding(record(2600), { ...dist(500), ageBand: '40s' }, 'higher_is_better', 30)).toEqual({
+      kind: 'mismatch',
+    })
+    expect(cohortKeyOf(record(2600))).toBe(cohortKeyOf(dist(500)))
+  })
+
+  test('Lage wird zwischen den Punkten gelesen, ausserhalb nicht hochgerechnet', () => {
+    expect(cohortStanding(record(2600), dist(500), 'higher_is_better', 30)).toEqual({
+      kind: 'standing',
+      n: 500,
+      percentile: 70,
+    })
+    expect(cohortStanding(record(2400), dist(500), 'higher_is_better', 30)).toMatchObject({ percentile: 50 })
+    expect(cohortStanding(record(1900), dist(500), 'higher_is_better', 30)).toEqual({
+      kind: 'outside',
+      n: 500,
+      side: 'below',
+      boundary: 10,
+    })
+    expect(cohortStanding(record(3000), dist(500), 'higher_is_better', 30)).toEqual({
+      kind: 'outside',
+      n: 500,
+      side: 'above',
+      boundary: 90,
+    })
+  })
+
+  test('bei «kleiner ist besser» dreht die Lage', () => {
+    // Gleiche Verteilung, als Zeit gelesen: der kleinere Wert ist der bessere.
+    expect(cohortStanding(record(2600), dist(500), 'lower_is_better', 30)).toMatchObject({ percentile: 30 })
+    expect(cohortStanding(record(1900), dist(500), 'lower_is_better', 30)).toEqual({
+      kind: 'outside',
+      n: 500,
+      side: 'above',
+      boundary: 90,
+    })
+  })
+
+  test('die Platzhalterseite bleibt, solange kein Server liefert', () => {
+    const screen = readFileSync('src/features/analysis/CommunityScreen.tsx', 'utf8')
+    expect(screen).not.toContain('communityCohort')
   })
 })
