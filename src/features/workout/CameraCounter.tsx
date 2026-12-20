@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, Loader2, SwitchCamera, X } from 'lucide-react'
-import { appLandmarks, cameraVelocityLoss, counterSummary, criteriaForSession, estimateView, featureTally, finishCounter, missingPoints, startCounter, startReps, stepCounter, viewMatches, type CounterState, type Landmark, type RepState } from '@/domain/repCounter'
+import { appLandmarks, cameraVelocityLoss, counterSummary, countUnit, criteriaForSession, estimateView, featureTally, finishCounter, missingPoints, startCounter, startReps, stepCounter, viewMatches, type CounterState, type Landmark, type RepState } from '@/domain/repCounter'
 import { comparableView, fromCounterSummary, poseModelId, toPastSets, type MotionSetSummaryV1 } from '@/domain/motionRecord'
 import { newId } from '@/lib/store/localStore'
 import { isDegreeMeasure, type BodyPoint, type CameraExercise } from '@/data/cameraExercises'
 import { planMode } from '@/domain/planMode'
-import { lossLine, setStrain } from '@/domain/feedback'
+import { setStrain } from '@/domain/feedback'
+import { assessTempo, tempoBandsFor } from '@/domain/repTempo'
 import { collectNewReps, FEATURE_FAMILIES, pushBiomechFrame, setObservations, startBiomech, type BiomechState, type RepFeatures } from '@/domain/biomech'
 import { useCalibrations } from './useCalibrations'
 import { loadPoseDetector, type PoseDetector, type PoseModel, type WorldPoint } from '@/lib/pose'
@@ -21,7 +22,7 @@ import { cn } from '@/lib/utils'
 import { formatNumber } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
 import { Row } from '@/components/ui/Row'
-import { CameraFeedback, lossLineText, SetFeedbackSummary, setSummaryFor, type FeedbackHandle } from './feedback'
+import { CameraFeedback, SetFeedbackSummary, setSummaryFor, tempoLineText, type FeedbackHandle } from './feedback'
 
 /**
  * Kamera zählt mit (Mockups «Vorher: aufstellen und prüfen», «Die Kamera
@@ -48,9 +49,13 @@ import { CameraFeedback, lossLineText, SetFeedbackSummary, setSummaryFor, type F
  * Kein Bild wird gespeichert oder verschickt (`lib/pose.ts`). Das Video wird
  * gespiegelt angezeigt; gerechnet wird auf dem Original.
  *
- * Tempo: je Wiederholung relativ (Grad/s im Hochweg), als Balken und als
- * Tempoverlust im Satz — nur gegen den Messfehler (`cameraVelocityLoss`,
- * Regel 7). Kein Vergleich zwischen Tagen, keine Last-Empfehlung.
+ * Tempo: je Wiederholung die Winkelgeschwindigkeit relativ (Grad/s im
+ * Hochweg) als Balken; darunter die Aussage zur letzten Wiederholung gegen
+ * den Satzbeginn mit getrenntem Umfang und getrennter Dauer (R12.19c,
+ * `domain/repTempo.ts`) — nur gegen die Messunsicherheit (Regel 7). Der
+ * Tempoverlust (`cameraVelocityLoss`) wird weiter gespeichert und speist das
+ * Technikfeedback, angezeigt wird er nicht mehr. Kein Vergleich zwischen
+ * Tagen, keine Last-Empfehlung.
  *
  * Zeitbasis: neue Kamerabilder über `requestVideoFrameCallback` (Aufnahme-
  * zeitpunkt, wo der Browser ihn nennt), sonst jedes Bild der Bildwieder-
@@ -563,7 +568,10 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
   // Rechnet eine kleine künstliche Prüfung: nur, wenn sich die Wiederholungen ändern.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const loss = useMemo(() => cameraVelocityLoss(counter.current), [reps.reps.length, reps.reps.at(-1)?.timed])
-  const lossText = lossLineText(lossLine(reps.reps.length, loss), t, locale)
+  // Tempo und Umfang getrennt (R12.19c): eigene künstliche Prüfung für die Messunsicherheit, ebenfalls nur bei neuer Wiederholung.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const tempoBands = useMemo(() => tempoBandsFor(counter.current), [reps.reps.length, reps.reps.at(-1)?.timed])
+  const pace = tempoLineText(assessTempo({ rule, reps: reps.reps, bands: tempoBands }), t, locale, countUnit(rule))
   const maxSpeed = Math.max(1, ...reps.reps.filter((r) => r.timed).map((r) => r.speed))
   const bars = Math.max(target ?? 0, reps.reps.length, 1)
 
@@ -659,7 +667,10 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
                   r && r.timed ? <span key={i} className="flex-1 rounded-t-md rounded-b-sm bg-[var(--k-green)]" style={{ height: `${Math.max(12, (r.speed / maxSpeed) * 100)}%` }} /> : r ? <span key={i} className="h-3 flex-1 self-end rounded-sm bg-line" /> : <span key={i} className="h-full flex-1 rounded-t-md rounded-b-sm border-2 border-dashed border-line" />,
                 )}
               </div>
-              <p className="mt-2 text-[13px] text-ink-secondary" data-testid="camera-loss">{lossText}</p>
+              <p className="mt-2 text-[13px] text-ink-secondary" data-testid="camera-loss">
+                {pace.text}
+                {pace.detail && <span className="block text-[12px]" data-testid="camera-pace-detail">{pace.detail}</span>}
+              </p>
               {lastLine && <p className="mt-1 text-[13px] text-ink-secondary" data-testid="camera-last">{t('workout.camera.lastRep', { text: lastLine })}</p>}
               {skipReason && <p className="mt-1 text-[13px] text-[var(--warning)]" data-testid="camera-skipped">{t('motionModel.skipped', { n: skipped.length, reason: skipReason })}</p>}
               {featureLines.map((f) => (

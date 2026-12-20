@@ -1,16 +1,16 @@
 import { useTranslation } from 'react-i18next'
 import { Check } from 'lucide-react'
-import { lossLine, type SetSummary } from '@/domain/feedback'
+import type { SetSummary } from '@/domain/feedback'
 import { formatNumber } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useLocale } from '@/features/shared/useLocale'
-import { hintDetail, hintText, lossLineText, signed, unitSymbol } from './hintText'
+import { hintDetail, hintText, signed, tempoLineText, unitSymbol } from './hintText'
 
 /**
  * Zusammenfassung nach dem Satz (R12.8, docs/r12/technikfeedback.md):
  * die Wiederholungen im Vergleich (Dauer, Umfang, Tempo gegen den
- * Satzbeginn, jeweils nur über dem Messfehler markiert), der Tempoverlust
- * mit Fehlerband, die Hinweise des Satzes und — wenn frühere Sätze übergeben
+ * Satzbeginn, jeweils nur über dem Messfehler markiert), Tempo und Umfang
+ * getrennt gegen den Satzbeginn (R12.19c), die Hinweise des Satzes und — wenn frühere Sätze übergeben
  * werden — der Vergleich mit früheren Einheiten.
  *
  * Messwerte aus dem Kamerabild, Schätzung; kein Urteil «gut/schlecht».
@@ -23,7 +23,10 @@ export function SetFeedbackSummary({ summary, name, count, onDone }: { summary: 
   const unit = unitSymbol(summary.unit)
   const fmt1 = (v: number) => formatNumber(v, locale, 1)
   const mark = (m: string | null) => (m ? <span className={cn('ml-1 text-[11.5px]', m === 'within' ? 'text-ink-secondary' : 'text-[var(--k-signal-note)]')}>{t(`feedback.sum.${m}`)}</span> : null)
-  const lossText = lossLineText(lossLine(summary.count, summary.velocityLoss), t, locale)
+  // Tempo und Umfang getrennt (R12.19c) statt «Tempoverlust» aus Grad/s.
+  const pace = tempoLineText(summary.tempo, t, locale, summary.unit)
+  const fmt2 = (v: number | null) => (v == null ? '—' : formatNumber(v, locale, 2))
+  const fmt0 = (v: number | null) => (v == null ? '—' : formatNumber(v, locale, 0))
   // Gründe wie im Zähler (`CameraCounter`): nicht bewertbar bzw. passt nicht zur Übung, je mit Anzahl.
   const reasons = [
     ...Object.entries(summary.notCounted.unassessable).map(([r, n]) => `${t('motionModel.unassessable', { why: t(`motionModel.reason.${r}`) })} × ${n}`),
@@ -82,7 +85,36 @@ export function SetFeedbackSummary({ summary, name, count, onDone }: { summary: 
                 : t('feedback.sum.romUnknown')}
             </p>
             <p className="mt-1 text-[12px] text-ink-secondary">{t('feedback.sum.tempoNote')}</p>
-            <p className="mt-1 text-[12px] text-ink-secondary" data-testid="feedback-summary-loss">{lossText}</p>
+          </div>
+        )}
+
+        {summary.rows.length > 0 && (
+          <div className="mt-3 rounded-[var(--radius-card)] border border-glass-border bg-[var(--k-cover)] px-3 py-2" data-testid="feedback-summary-pace">
+            <p className="text-[14px] font-medium" data-testid="feedback-summary-loss">{pace.text}</p>
+            {pace.detail && <p className="text-[12px] text-ink-secondary" data-testid="feedback-summary-pace-detail">{pace.detail}</p>}
+            <table className="mt-2 w-full text-[13px] tabular-nums" data-testid="feedback-summary-tempo">
+              <thead>
+                <tr className="text-left text-[12px] text-ink-secondary">
+                  <th className="py-1 font-medium">{t('feedback.sum.rep')}</th>
+                  <th className="py-1 font-medium">{t('feedback.sum.pace.con')}</th>
+                  <th className="py-1 font-medium">{t('feedback.sum.pace.ecc')}</th>
+                  <th className="py-1 font-medium">{t('feedback.sum.pace.mean', { unit })}</th>
+                  <th className="py-1 font-medium">{t('feedback.sum.pace.peak', { unit })}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {summary.tempo.rows.map((r) => (
+                  <tr key={r.index} data-testid={`feedback-tempo-row-${r.index}`}>
+                    <td className="py-1.5">{r.index}</td>
+                    <td className="py-1.5">{fmt2(r.concentricS)}</td>
+                    <td className="py-1.5">{fmt2(r.eccentricS)}</td>
+                    <td className="py-1.5">{fmt0(r.meanVel)}</td>
+                    <td className="py-1.5">{fmt0(r.peakVel)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-2 text-[12px] text-ink-secondary">{t('feedback.sum.pace.note')}</p>
           </div>
         )}
 

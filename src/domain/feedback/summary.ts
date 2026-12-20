@@ -15,6 +15,7 @@ import type { Detection } from './detect'
 import type { HistoryComparison } from './history'
 import { repQuality, type SetStartReference } from './observe'
 import type { PlannedHint } from './types'
+import { assessTempo, type TempoAssessment, type TempoBands } from '@/domain/repTempo'
 
 export interface RepRow {
   index: number
@@ -51,6 +52,12 @@ export interface SetSummary {
   romReference: SetStartReference | null
   romU: number | null
   velocityLoss: CameraVelocityLoss | null
+  /**
+   * Tempo und Umfang getrennt (R12.19c, `domain/repTempo.ts`): Kenngrößen je
+   * Wiederholung und die Aussage zur letzten gegen den Satzbeginn. Ersetzt in
+   * der Anzeige die Zeile «Tempoverlust» (Grad/s vermengt Umfang und Tempo).
+   */
+  tempo: TempoAssessment
   /** Nicht gezählte Zyklen (ohne das Abfangen nach Sprüngen). */
   notCounted: { total: number; unassessable: Partial<Record<UnassessableReason, number>>; rejected: number; rejectedBy: Partial<Record<string, number>> }
   hints: PlannedHint[]
@@ -83,6 +90,9 @@ export function lossLine(count: number, loss: CameraVelocityLoss | null): LossLi
 
 export function summarizeSet(o: {
   ruleId: string
+  /** Richtung der Wege (für die Hebephase); ohne sie gilt die Gesamtdauer. */
+  firstPhase?: 'eccentric' | 'concentric' | null
+  tempoBands?: TempoBands | null
   unit: 'deg' | 'percent'
   reps: readonly Rep[]
   skipped: readonly SkippedCycle[]
@@ -138,6 +148,7 @@ export function summarizeSet(o: {
     romReference: rom.reference,
     romU: rom.uRep,
     velocityLoss: o.velocityLoss,
+    tempo: assessTempo({ rule: { firstPhase: o.firstPhase ?? null }, reps: o.reps, bands: o.tempoBands ?? null }),
     notCounted: { total: skipped.length, unassessable, rejected, rejectedBy },
     hints: [...o.hints],
     history: o.detection.history,
