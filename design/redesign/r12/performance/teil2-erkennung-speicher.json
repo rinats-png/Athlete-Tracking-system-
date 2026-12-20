@@ -1,0 +1,230 @@
+{
+ "zweck": "R12.16 Teil 2: Kostet der neue Ladeweg (Modell selbst holen, als modelAssetBuffer übergeben) Speicher gegenüber modelAssetPath?",
+ "stand": "2026-12-20, Headless-Chromium 158, geteilter Rechner (4 Kerne), CPU, Modell lite",
+ "verfahren": "Eigene Seite mit nur der Erkennungsbibliothek der App (node_modules/@mediapipe/tasks-vision) und den Modellen aus public/models. Je Lauf neuer Browser, 3 Instanzen nacheinander angelegt, je 10 Erkennungen auf grauem Bild, dann 2× GC, Renderer- und GPU-RSS aus /proc. mode: path = modelAssetPath, buffer = modelAssetBuffer, detach = Puffer nach dem Anlegen abgegeben (ArrayBuffer.transfer). rendererMb/gpuMb/heapMb = [vor dem ersten Anlegen, nach dem dritten].",
+ "laeufe": [
+  {
+   "mode": "path",
+   "delegate": "CPU",
+   "model": "lite",
+   "n": 3,
+   "times": [
+    {
+     "ms": 664,
+     "detached": null,
+     "found": 0
+    },
+    {
+     "ms": 498,
+     "detached": null,
+     "found": 0
+    },
+    {
+     "ms": 460,
+     "detached": null,
+     "found": 0
+    }
+   ],
+   "rendererMb": [
+    194,
+    554
+   ],
+   "gpuMb": [
+    85,
+    118
+   ],
+   "heapMb": [
+    1.7,
+    6.2
+   ]
+  },
+  {
+   "mode": "buffer",
+   "delegate": "CPU",
+   "model": "lite",
+   "n": 3,
+   "times": [
+    {
+     "ms": 614,
+     "detached": null,
+     "found": 0,
+     "len": 5777746
+    },
+    {
+     "ms": 417,
+     "detached": null,
+     "found": 0,
+     "len": 5777746
+    },
+    {
+     "ms": 374,
+     "detached": null,
+     "found": 0,
+     "len": 5777746
+    }
+   ],
+   "rendererMb": [
+    194,
+    558
+   ],
+   "gpuMb": [
+    86,
+    120
+   ],
+   "heapMb": [
+    1.7,
+    6.2
+   ]
+  },
+  {
+   "mode": "detach",
+   "delegate": "CPU",
+   "model": "lite",
+   "n": 3,
+   "times": [
+    {
+     "ms": 537,
+     "detached": true,
+     "found": 0,
+     "len": 0
+    },
+    {
+     "ms": 385,
+     "detached": true,
+     "found": 0,
+     "len": 0
+    },
+    {
+     "ms": 385,
+     "detached": true,
+     "found": 0,
+     "len": 0
+    }
+   ],
+   "rendererMb": [
+    195,
+    556
+   ],
+   "gpuMb": [
+    85,
+    118
+   ],
+   "heapMb": [
+    1.7,
+    6.2
+   ]
+  },
+  {
+   "mode": "path",
+   "delegate": "CPU",
+   "model": "lite",
+   "n": 3,
+   "times": [
+    {
+     "ms": 567,
+     "detached": null,
+     "found": 0
+    },
+    {
+     "ms": 398,
+     "detached": null,
+     "found": 0
+    },
+    {
+     "ms": 382,
+     "detached": null,
+     "found": 0
+    }
+   ],
+   "rendererMb": [
+    194,
+    552
+   ],
+   "gpuMb": [
+    86,
+    119
+   ],
+   "heapMb": [
+    1.7,
+    6.2
+   ]
+  },
+  {
+   "mode": "buffer",
+   "delegate": "CPU",
+   "model": "lite",
+   "n": 3,
+   "times": [
+    {
+     "ms": 636,
+     "detached": null,
+     "found": 0,
+     "len": 5777746
+    },
+    {
+     "ms": 459,
+     "detached": null,
+     "found": 0,
+     "len": 5777746
+    },
+    {
+     "ms": 435,
+     "detached": null,
+     "found": 0,
+     "len": 5777746
+    }
+   ],
+   "rendererMb": [
+    194,
+    555
+   ],
+   "gpuMb": [
+    87,
+    120
+   ],
+   "heapMb": [
+    1.7,
+    6.2
+   ]
+  },
+  {
+   "mode": "detach",
+   "delegate": "CPU",
+   "model": "lite",
+   "n": 3,
+   "times": [
+    {
+     "ms": 620,
+     "detached": true,
+     "found": 0,
+     "len": 0
+    },
+    {
+     "ms": 443,
+     "detached": true,
+     "found": 0,
+     "len": 0
+    },
+    {
+     "ms": 473,
+     "detached": true,
+     "found": 0,
+     "len": 0
+    }
+   ],
+   "rendererMb": [
+    194,
+    555
+   ],
+   "gpuMb": [
+    86,
+    119
+   ],
+   "heapMb": [
+    1.7,
+    6.2
+   ]
+  }
+ ],
+ "ergebnis": "Unterschied path/buffer/detach höchstens 6 MB über 3 Instanzen (Modell 5,8 MB), im Rauschen zweier Wiederholungen. Je Instanz rund 120 MB Renderer-RSS."
+}

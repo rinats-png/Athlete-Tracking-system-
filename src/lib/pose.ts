@@ -165,6 +165,16 @@ export function silenceUsageLog(task: object): 'off' | 'notFound' {
 const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e)).slice(0, 300)
 
 /** Weltpunkte gibt es nur, wenn sie zur ersten Person gehören (gleiche Länge). */
+/**
+ * Punkte für Zähler und Laufanalyse (x, y, Sichtbarkeit) aus der ersten
+ * Person. Fehlt die Sichtbarkeit, gilt 0 wie in `toResult` — der Zähler
+ * nähme `undefined` sonst als sicheren Punkt (R12.18). Die Tiefe `z` geht
+ * bewusst nicht mit (Produktentscheidung offen).
+ */
+export function flatPoints(first: readonly RawPoint[] | undefined): PosePoint[] | null {
+  return first ? first.map((q) => ({ x: q.x, y: q.y, visibility: q.visibility ?? 0 })) : null
+}
+
 function toResult(r: RawResult, timeMs: number, source: Source): PoseResult | null {
   const first = r.landmarks?.[0]
   if (!first) return null
@@ -330,9 +340,7 @@ export function loadPoseDetector(opts: PoseLoadOptions = {}): Promise<PoseDetect
     return {
       info,
       detect(video, timeMs) {
-        const r = run(video, timeMs)
-        const first = r.landmarks?.[0]
-        return first ? first.map((q) => ({ x: q.x, y: q.y, visibility: q.visibility })) : null
+        return flatPoints(run(video, timeMs).landmarks?.[0])
       },
       detectPose(source, timeMs) {
         return toResult(run(source, timeMs), timeMs, source)
@@ -371,9 +379,7 @@ export function loadVideoPoseDetector(model: PoseModel): Promise<VideoPoseDetect
       model,
       info,
       detect(source, timeMs) {
-        const r = timed(() => landmarker.detectForVideo(source, timeMs))
-        const first = r.landmarks?.[0]
-        return first ? first.map((q) => ({ x: q.x, y: q.y, visibility: q.visibility ?? 0 })) : null
+        return flatPoints(timed(() => landmarker.detectForVideo(source, timeMs)).landmarks?.[0])
       },
       detectPose(source, timeMs) {
         return toResult(timed(() => landmarker.detectForVideo(source, timeMs)), timeMs, source)
