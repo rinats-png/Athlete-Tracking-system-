@@ -4,6 +4,11 @@ Stand 28.10.2026. Freigegeben vom Auftraggeber am 28.10.2026 als Teil des
 Wegs der Bewegungsanalyse (E1 Übungsregeln, **E2 Lauf in der App**, E3 Hantel;
 das Python-Werkzeug wird Prüfstand).
 
+> **Weiterentwicklung R12.10** (Zeitbasis, Perspektive, Winkel über den
+> Schrittzyklus, Kette von vorn/hinten, Seiten, Abschnitte, Rangschranke für
+> das Fehlerband): [docs/r12/laufanalyse.md](r12/laufanalyse.md). Die Zahlen
+> unten sind der Stand R11.
+
 ## Was es tut
 
 Ein Video von der Seite aufnehmen oder wählen (`/training/laufanalyse`,

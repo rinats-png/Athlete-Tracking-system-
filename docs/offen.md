@@ -59,6 +59,8 @@ Stand und Belege: `docs/redesign.md` (Aufgaben R0–R10, Abschnitte «Abnahme»,
 | R12.2 Bewegungsmodelle: Pflichtmerkmale Hampelmann-Beine, Flugphase beim Strecksprung, Abfangen nach Flug bei der Kniebeuge nicht zählen; eingeschränkte Regeln im Kamerastart kennzeichnen | Produktentscheidung; ändert Bestandsprüffälle (`docs/r12/bewegungsmodelle.md`) |
 | R12.2/R12.12 echte Aufnahmen: alle Kamera- und Sprungmodelle nur synthetisch geprüft (Stufe 3) | Aufnahmen auf dem Pixel 10 Pro XL über den Prüfmodus (R12.17); für Sprünge zusätzlich Kraftplatte oder Sprungmatte |
 | R12.12 Sprung: Flugzeit ab 3 px Rauschen systematisch verschoben (`kinkFit`) | technisch offen, in R12 weiter |
+| R12.10 Lauf: echte Videos (Stufe 4), Referenzdaten BioCV/Fukuchi (Stufe 5), Mindestzahl Doppelschritte für Winkel (3 statt der empfohlenen 7, Dingenen 2018), Rechenzeit des Bandes auf dem Telefon | Aufnahmen über den Prüfmodus; Datensätze nach D1–D5; fachliche Entscheidung |
+| R12.11 Hantel: echte Aufnahmen (Stufe 4), Vergleich mit Linearwegaufnehmer (Stufe 5), danach fachliche Prüfung mit Name und Datum; IWF-Scheibendurchmesser nur aus Auszug belegt | Gerät, Personen, fachliche Prüfung |
 
 ## Wartet auf dich
 

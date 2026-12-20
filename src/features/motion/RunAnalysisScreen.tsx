@@ -1,53 +1,82 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Camera, Film, RotateCcw } from 'lucide-react'
+import { Camera, Film, FlaskConical, RotateCcw } from 'lucide-react'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { useLocale } from '@/features/shared/useLocale'
 import { Button } from '@/components/ui/Button'
-import { Disclosure, Row, RowGroup, Stat } from '@/components/ui/Row'
+import { Row, RowGroup } from '@/components/ui/Row'
 import { NumberField } from '@/components/ui/NumberField'
 import { Sheet, SheetText } from '@/components/ui/Sheet'
 import { AREA_IMAGES } from '@/data/visuals'
-import { formatNumber } from '@/lib/format'
 import { loadVideoPoseDetector } from '@/lib/pose'
 import { openVideo, readVideoPoses, VIDEO_MAX_SECONDS, type VideoPoses } from '@/lib/videoPose'
-import { analyzeGait, GAIT_MIN_FPS, gaitEntry, gaitReport, type GaitAnalysis, type GaitErrorBand, type GaitReport } from '@/domain/gait'
-import { errorBandForVideo } from '@/domain/gaitSynthetic'
+import { readVideoTiming } from '@/lib/videoMeta'
+import { analyzeGait, GAIT_MIN_FPS, gaitEntry, gaitReport, type GaitReport } from '@/domain/gait'
+import { analyzeFrontal } from '@/domain/gaitFrontal'
+import { gaitKinematics, kinematicsInput } from '@/domain/gaitKinematics'
+import { frontalReport, gaitProfile, type GaitProfile } from '@/domain/gaitProfile'
+import { BAND_RUNS, errorBandForVideo, errorBandFrontal, syntheticRunner } from '@/domain/gaitSynthetic'
+import { gaitTimebase, slowMotionSuspect } from '@/domain/gaitTimebase'
+import { gaitView, legFrequencyHz, type CameraView } from '@/domain/gaitView'
+import { framesUpTo, type Mp4Timing } from '@/domain/mp4Timing'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId } from '@/lib/store/localStore'
-import { MotionEntryList, MotionSaveButton } from './MotionEntryList'
+import { MotionEntryList } from './MotionEntryList'
+import { GaitResult, type Evaluated, type RunSetting } from './GaitResult'
 
 /**
- * Laufanalyse aus einem Video (docs/laufanalyse-app.md).
+ * Laufanalyse aus einem Video (docs/laufanalyse-app.md, docs/r12/laufanalyse.md).
  *
- * Ablauf: Video aufnehmen oder wählen → Posenerkennung Bild für Bild auf dem
- * Gerät (Modell «full», erst hier geladen) → Messkette `domain/gait.ts` →
- * Fehlerband aus der künstlichen Prüfung bei Bildrate und Rauschen dieses
- * Videos (`domain/gaitSynthetic.ts`) → Ergebnis.
+ * Ablauf: Video aufnehmen oder wählen → Zeitangaben aus dem Dateikopf
+ * (Bildrate, Bildzahl, Aufnahmerate einer Zeitlupe; `lib/videoMeta`) →
+ * Posenerkennung Bild für Bild auf dem Gerät (Modell «full», erst hier
+ * geladen) → Zeitbasis in Echtzeit (`domain/gaitTimebase`) → Perspektive
+ * (`domain/gaitView`, vom Nutzer korrigierbar) → Messkette von der Seite
+ * (`domain/gait`, `domain/gaitKinematics`) oder von vorn/hinten
+ * (`domain/gaitFrontal`) → Fehlerband aus der künstlichen Prüfung mit
+ * Bildrate, Rauschen und Bildausfällen dieses Videos → was je Kennzahl
+ * gezeigt wird (`domain/gaitProfile`).
  *
  * GESPEICHERT WIRD NUR AUF WUNSCH UND NUR DIE ZUSAMMENFASSUNG (ab Schema 48):
  * die gezeigten Kennzahlen mit Fehlerband, fest «nicht validiert», mit der
  * Fassung der Auswertung (`gaitEntry`). Video, Bilder und Körperpunkte nie.
- * Die Liste darunter zeigt Werte mit Datum, ohne Vergleich (Regel 7) — der
- * Messfehler aus echten Videos fehlt noch.
+ * Winkel, Seiten und Kurven werden (noch) nicht gespeichert — dafür fehlt ein
+ * Schemafeld (R12.9). Der Vergleich mit dem vorigen Video lebt nur im
+ * Speicher dieser Sitzung.
+ *
+ * DEMO: Im Demo-Modus gibt es einen künstlichen Läufer statt eines Videos —
+ * dieselbe Kette, sichtbar als «künstlich» markiert, ohne Speichern.
  */
+type ErrorReason = 'unreadable' | 'model' | 'no_person' | 'too_few_frames' | 'no_motion' | 'too_few_contacts' | 'slow_motion'
+
+interface Source {
+  kind: 'video' | 'synthetic'
+  poses: VideoPoses
+  meta: Mp4Timing | null
+}
+
 type Phase =
   | { step: 'idle' }
   | { step: 'model' }
   | { step: 'reading'; share: number }
   | { step: 'band'; share: number }
-  | { step: 'done'; poses: VideoPoses; analysis: GaitAnalysis; band: GaitErrorBand }
-  | { step: 'error'; reason: 'unreadable' | 'model' | 'no_person' | 'too_few_frames' | 'no_motion' | 'too_few_contacts' }
+  | { step: 'done'; ev: Evaluated }
+  | { step: 'error'; reason: ErrorReason; source?: Source }
 
 /** Gibt dem Browser zwischen zwei Rechenschritten Zeit zum Zeichnen. */
 const breathe = () => new Promise<void>((r) => window.setTimeout(r, 0))
+
+/** Variationskoeffizient der Bildabstände → Schwankung der Prüffigur (gleichverteilt ±j Bildintervalle: VK = j·√(2/3)). */
+const jitterParam = (cv: number) => cv / Math.sqrt(2 / 3)
 
 export function RunAnalysisScreen() {
   const { t } = useTranslation()
   const [phase, setPhase] = useState<Phase>({ step: 'idle' })
   const [speedKmh, setSpeedKmh] = useState<number | null>(null)
+  const [setting, setSetting] = useState<RunSetting | null>(null)
+  const [captureFps, setCaptureFps] = useState<number | null>(null)
+  const [previous, setPrevious] = useState<GaitProfile | null>(null)
   const [howOpen, setHowOpen] = useState(false)
-  const { motionEntries, saveMotionEntry, deleteMotionEntry } = useAppData()
+  const { motionEntries, saveMotionEntry, deleteMotionEntry, mode } = useAppData()
   const videoRef = useRef<HTMLVideoElement>(null)
   const abortRef = useRef<AbortController | null>(null)
   const releaseRef = useRef<(() => void) | null>(null)
@@ -60,15 +89,84 @@ export function RunAnalysisScreen() {
     [],
   )
 
-  const run = async (file: File) => {
+  const newController = () => {
     abortRef.current?.abort()
     releaseRef.current?.()
     releaseRef.current = null
     const ctrl = new AbortController()
     abortRef.current = ctrl
+    return ctrl
+  }
+
+  /** Zeitbasis, Perspektive, Messkette und Fehlerband — auch erneut, ohne das Video neu zu lesen. */
+  const evaluate = async (source: Source, opts: { view: CameraView | null; captureFps: number | null }, ctrl: AbortController) => {
+    const { poses, meta } = source
+    setPhase({ step: 'band', share: 0 })
+    await breathe()
+    const tb = gaitTimebase({
+      t: poses.t,
+      timing: poses.timing,
+      droppedWhileReading: poses.dropped,
+      withoutPerson: poses.withoutPerson,
+      containerFps: meta?.video?.fps ?? null,
+      containerFrames: meta?.video ? framesUpTo(meta.video, poses.readUntil) : null,
+      captureFpsMeta: meta?.captureFps ?? null,
+      captureFpsUser: opts.captureFps,
+    })
+    if (!tb) {
+      setPhase({ step: 'error', reason: 'no_person' })
+      return
+    }
+    const frames = tb.kept.map((i) => poses.frames[i])
+    const detected = gaitView(frames)
+    const view: CameraView = opts.view ?? (detected.view === 'unknown' ? 'side' : detected.view)
+    const onProgress = async (share: number) => {
+      if (ctrl.signal.aborted) throw new DOMException('aborted', 'AbortError')
+      setPhase({ step: 'band', share })
+      await breathe()
+    }
+    const failed = (reason: ErrorReason) => {
+      // Bewegung zu langsam für Laufen und keine Aufnahmerate bekannt: Zeitlupe?
+      const slow = tb.slowSource === 'none' && slowMotionSuspect(legFrequencyHz(tb.t, frames), tb.fileFps).suspect
+      setPhase({ step: 'error', reason: slow ? 'slow_motion' : reason, source })
+    }
+    const conditions = { dropShare: tb.missingShare, jitter: jitterParam(tb.jitter) }
+    const base = { source: source.kind, poses, meta, timebase: tb, detected, view }
+    if (view === 'front' || view === 'back') {
+      const fa = analyzeFrontal(tb.t, frames)
+      if (!fa.ok) return failed(fa.reason)
+      const fband = await errorBandFrontal(fa.frameRate, fa.noiseRel, { onProgress, conditions, runs: BAND_RUNS })
+      if (!ctrl.signal.aborted) setPhase({ step: 'done', ev: { ...base, side: null, frontal: { analysis: fa, band: fband } } })
+      return
+    }
+    const analysis = analyzeGait(tb.t, frames)
+    if (!analysis.ok) return failed(analysis.reason)
+    const band = await errorBandForVideo(analysis.frameRate, analysis.noiseFootPx / analysis.legLengthPx, {
+      onProgress,
+      conditions: { ...conditions, lowVisShare: analysis.uncertainLegShare },
+      kinematics: true,
+      runs: BAND_RUNS,
+    })
+    const kin = gaitKinematics(tb.t, frames, kinematicsInput(analysis))
+    if (!ctrl.signal.aborted) setPhase({ step: 'done', ev: { ...base, side: { analysis, band, kin }, frontal: null } })
+  }
+
+  const guarded = async (ctrl: AbortController, work: () => Promise<void>) => {
+    try {
+      await work()
+    } catch (e) {
+      if (ctrl.signal.aborted || (e instanceof DOMException && e.name === 'AbortError')) return
+      setPhase({ step: 'error', reason: 'unreadable' })
+    }
+  }
+
+  const run = async (file: File) => {
+    const ctrl = newController()
     const video = videoRef.current
     if (!video) return
     setPhase({ step: 'model' })
+    // Zeitangaben aus dem Dateikopf; scheitert das, geht es ohne weiter
+    const metaPromise = readVideoTiming(file).catch(() => null)
     let detector
     try {
       detector = await loadVideoPoseDetector('full')
@@ -76,7 +174,7 @@ export function RunAnalysisScreen() {
       if (!ctrl.signal.aborted) setPhase({ step: 'error', reason: 'model' })
       return
     }
-    try {
+    await guarded(ctrl, async () => {
       // Das Video ist während des Lesens sichtbar: manche Browser liefern
       // Bildrückrufe nur für ein gezeigtes Video.
       setPhase({ step: 'reading', share: 0 })
@@ -98,35 +196,67 @@ export function RunAnalysisScreen() {
         setPhase({ step: 'error', reason: 'no_person' })
         return
       }
-      setPhase({ step: 'band', share: 0 })
-      await breathe()
-      const analysis = analyzeGait(poses.t, poses.frames)
-      if (!analysis.ok) {
-        setPhase({ step: 'error', reason: analysis.reason })
-        return
-      }
-      const band = await errorBandForVideo(analysis.frameRate, analysis.noiseFootPx / analysis.legLengthPx, {
-        onProgress: async (share) => {
-          if (ctrl.signal.aborted) throw new DOMException('aborted', 'AbortError')
-          setPhase({ step: 'band', share })
-          await breathe()
-        },
-      })
-      if (!ctrl.signal.aborted) setPhase({ step: 'done', poses, analysis, band })
-    } catch (e) {
-      if (ctrl.signal.aborted || (e instanceof DOMException && e.name === 'AbortError')) return
-      setPhase({ step: 'error', reason: 'unreadable' })
-    }
+      const meta = await metaPromise
+      await evaluate({ kind: 'video', poses, meta }, { view: null, captureFps }, ctrl)
+    })
   }
 
+  /** Demo: künstlicher Läufer statt Video, 120 Bilder/s, von der Seite. */
+  const runSynthetic = async () => {
+    const ctrl = newController()
+    const d = syntheticRunner({ frameRate: 120, noisePx: 3, seed: 7, trunkLeanDrift: 0.6 })
+    const poses: VideoPoses = {
+      t: Array.from(d.t),
+      frames: d.frames,
+      timing: 'frame',
+      dropped: 0,
+      withoutPerson: 0,
+      interrupted: false,
+      readUntil: d.t[d.t.length - 1],
+      targetSeconds: d.t[d.t.length - 1],
+      hiddenPauses: 0,
+      width: 1920,
+      height: 1080,
+    }
+    await guarded(ctrl, () => evaluate({ kind: 'synthetic', poses, meta: null }, { view: null, captureFps: null }, ctrl))
+  }
+
+  const again = (source: Source, opts: { view: CameraView | null; captureFps: number | null }) => {
+    const ctrl = newController()
+    void guarded(ctrl, () => evaluate(source, opts, ctrl))
+  }
+
+  const ev = phase.step === 'done' ? phase.ev : null
+  const speedMs = speedKmh != null ? speedKmh / 3.6 : null
+  const computed = useMemo(() => {
+    if (!ev) return null
+    const seekTiming = ev.timebase.timing === 'seek'
+    const warnings: GaitReport['warnings'] = []
+    if (ev.side) {
+      const report = gaitReport(ev.side.analysis, ev.side.band, { speedMs, seekTiming, droppedShare: ev.timebase.missingShare, interrupted: ev.poses.interrupted })
+      const profile = gaitProfile({ view: ev.view, fps: ev.timebase.effectiveFps, seekTiming, speedMs, hipRatio: ev.detected.hipRatio, side: { ...ev.side, report } })
+      return { report, profile }
+    }
+    if (ev.frontal) {
+      if (ev.poses.interrupted) warnings.push('interrupted')
+      if (seekTiming) warnings.push('seek_timing')
+      if (ev.timebase.missingShare > 0.05) warnings.push('dropped_frames')
+      const profile = gaitProfile({ view: ev.view, fps: ev.timebase.effectiveFps, seekTiming, speedMs, hipRatio: ev.detected.hipRatio, frontal: ev.frontal })
+      return { report: frontalReport(ev.frontal.analysis, profile, warnings), profile }
+    }
+    return null
+  }, [ev, speedMs])
+
   const reset = () => {
-    abortRef.current?.abort()
-    releaseRef.current?.()
-    releaseRef.current = null
+    // Für den Vergleich mit dem nächsten Video im Speicher behalten (nicht gespeichert)
+    if (computed && ev?.source === 'video') setPrevious(computed.profile)
+    newController()
+    setCaptureFps(null)
     setPhase({ step: 'idle' })
   }
 
   const busy = phase.step === 'model' || phase.step === 'reading' || phase.step === 'band'
+  const runSetting: RunSetting | null = setting ?? (ev ? (ev.detected.motion === 'stays' ? 'treadmill' : ev.detected.motion === 'unknown' ? null : 'outdoor') : null)
 
   return (
     <div data-testid="run-analysis" className="space-y-5">
@@ -135,13 +265,21 @@ export function RunAnalysisScreen() {
       {/* Vorschau des Videos während der Auswertung; das Bild bleibt auf dem Gerät. */}
       <video ref={videoRef} muted playsInline aria-hidden className={phase.step === 'reading' ? 'mx-auto max-h-56 rounded-2xl bg-black' : 'hidden'} />
 
-      {phase.step === 'idle' && <Start onFile={run} speedKmh={speedKmh} onSpeed={setSpeedKmh} />}
+      {phase.step === 'idle' && <Start onFile={run} speedKmh={speedKmh} onSpeed={setSpeedKmh} demo={mode === 'demo'} onDemo={runSynthetic} />}
 
       {busy && <Progress phase={phase} onCancel={reset} />}
 
       {phase.step === 'error' && (
         <RowGroup testId="gait-error">
-          <Row title={t(`gait.error.${phase.reason}`)} sub={t('gait.error.hint')} />
+          <Row title={t(`gait.error.${phase.reason}`)} sub={t(phase.reason === 'slow_motion' ? 'gait.error.slowHint' : 'gait.error.hint')} />
+          {phase.reason === 'slow_motion' && phase.source && (
+            <div className="space-y-3 py-3" data-testid="gait-slow">
+              <NumberField label={t('gait.time.captureLabel')} unit={t('gait.time.fpsUnit')} value={captureFps} onChange={setCaptureFps} min={30} max={1000} step={30} />
+              <Button size="md" disabled={!(captureFps && captureFps > 0)} onClick={() => phase.source && again(phase.source, { view: null, captureFps })}>
+                {t('gait.time.apply')}
+              </Button>
+            </div>
+          )}
           <div className="py-3">
             <Button variant="outline" size="md" onClick={reset} data-testid="gait-retry">
               <RotateCcw size={14} aria-hidden />
@@ -151,14 +289,23 @@ export function RunAnalysisScreen() {
         </RowGroup>
       )}
 
-      {phase.step === 'done' && (
-        <Result
-          phase={phase}
+      {ev && computed && (
+        <GaitResult
+          ev={ev}
+          report={computed.report}
+          profile={computed.profile}
+          previous={previous}
           speedKmh={speedKmh}
           onSpeed={setSpeedKmh}
+          setting={runSetting}
+          onSetting={setSetting}
+          captureFps={captureFps}
+          onCaptureFps={setCaptureFps}
+          onView={(view) => again({ kind: ev.source, poses: ev.poses, meta: ev.meta }, { view, captureFps })}
+          onApplyCapture={() => again({ kind: ev.source, poses: ev.poses, meta: ev.meta }, { view: ev.view, captureFps })}
           onAgain={reset}
           onHow={() => setHowOpen(true)}
-          onSave={(report) => saveMotionEntry(gaitEntry(report, { id: newId(), now: new Date().toISOString(), speedKmh }))}
+          onSave={ev.source === 'video' ? (report) => saveMotionEntry(gaitEntry(report, { id: newId(), now: new Date().toISOString(), speedKmh })) : null}
         />
       )}
 
@@ -169,7 +316,10 @@ export function RunAnalysisScreen() {
       <Sheet open={howOpen} onClose={() => setHowOpen(false)} title={t('gait.how.title')} testId="gait-how">
         <SheetText>
           <p>{t('gait.how.chain')}</p>
+          <p>{t('gait.how.kin')}</p>
+          <p>{t('gait.how.time')}</p>
           <p>{t('gait.how.band')}</p>
+          <p>{t('gait.how.compare')}</p>
           <p>{t('gait.how.limits')}</p>
           <p>{t('gait.how.sources')}</p>
         </SheetText>
@@ -178,7 +328,7 @@ export function RunAnalysisScreen() {
   )
 }
 
-function Start({ onFile, speedKmh, onSpeed }: { onFile: (f: File) => void; speedKmh: number | null; onSpeed: (v: number | null) => void }) {
+function Start({ onFile, speedKmh, onSpeed, demo, onDemo }: { onFile: (f: File) => void; speedKmh: number | null; onSpeed: (v: number | null) => void; demo: boolean; onDemo: () => void }) {
   const { t } = useTranslation()
   const pick = (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0]
@@ -189,6 +339,7 @@ function Start({ onFile, speedKmh, onSpeed }: { onFile: (f: File) => void; speed
     <>
       <RowGroup title={t('gait.record.title')} testId="gait-hints">
         <Row title={t('gait.record.side')} />
+        <Row title={t('gait.record.front')} />
         <Row title={t('gait.record.hip')} />
         <Row title={t('gait.record.tripod')} />
         {/* Einsatzgrenze laut Model Card BlazePose GHUM 3D (docs/laufanalyse-app.md). */}
@@ -208,6 +359,12 @@ function Start({ onFile, speedKmh, onSpeed }: { onFile: (f: File) => void; speed
           <input type="file" accept="video/*" className="sr-only" onChange={pick} data-testid="gait-file" />
         </label>
       </div>
+      {demo && (
+        <Button variant="outline" size="md" onClick={onDemo} data-testid="gait-demo">
+          <FlaskConical size={14} aria-hidden />
+          {t('gait.demo.button')}
+        </Button>
+      )}
       <NumberField label={t('gait.speed.label')} unit="km/h" value={speedKmh} onChange={onSpeed} min={3} max={40} step={0.1} />
       <p className="-mt-3 text-[12px] text-ink-muted">{t('gait.speed.why')}</p>
     </>
@@ -229,111 +386,6 @@ function Progress({ phase, onCancel }: { phase: Phase; onCancel: () => void }) {
         <Button variant="ghost" size="sm" onClick={onCancel}>{t('gait.cancel')}</Button>
       </div>
     </section>
-  )
-}
-
-function Result({ phase, speedKmh, onSpeed, onAgain, onHow, onSave }: {
-  phase: Extract<Phase, { step: 'done' }>
-  speedKmh: number | null
-  onSpeed: (v: number | null) => void
-  onAgain: () => void
-  onHow: () => void
-  onSave: (report: GaitReport) => void
-}) {
-  const { t } = useTranslation()
-  const locale = useLocale()
-  const { poses, analysis, band } = phase
-  const dropped = poses.dropped / Math.max(1, poses.dropped + poses.t.length)
-  const report: GaitReport = useMemo(
-    () => gaitReport(analysis, band, { speedMs: speedKmh != null ? speedKmh / 3.6 : null, seekTiming: poses.timing === 'seek', droppedShare: dropped }),
-    [analysis, band, speedKmh, poses.timing, dropped],
-  )
-  const n0 = (v: number) => formatNumber(v, locale, 0)
-  const n1 = (v: number) => formatNumber(v, locale, 1)
-  const pm = (v: number, b: number, f: (x: number) => string) => `${f(v)} ± ${f(b)}`
-  const omitted = (reason: string) => t(`gait.omit.${reason}`, { fps: n0(report.frameRate), min: GAIT_MIN_FPS.contact })
-  const scored = analysis.steps.filter((s) => s.scored).length
-  // Gespeichert gilt für genau diesen Stand; eine neue Geschwindigkeit ergibt einen neuen.
-  const [savedFor, setSavedFor] = useState<GaitReport | null>(null)
-
-  return (
-    <>
-      <div className="grid grid-cols-2 gap-2" data-testid="gait-stats">
-        <Stat value={report.cadence.shown ? n0(report.cadence.value) : '—'} label={t('gait.cadence.unit')} testId="gait-cadence" />
-        <Stat value={n0(report.frameRate)} label={t('gait.fpsLabel')} testId="gait-fps" />
-      </div>
-
-      {/* Wie in der gespeicherten Liste: das Verfahren ist nicht gegen eine Referenz geprüft. */}
-      <p className="-mb-2">
-        <span className="rounded-pill bg-warning/10 px-2 py-0.5 text-[11px] font-semibold text-warning" data-testid="gait-unvalidated">{t('motionLog.unvalidated')}</span>
-      </p>
-      <RowGroup title={t('gait.result.title')} testId="gait-result" action={<button type="button" onClick={onHow} className="min-h-11 text-[13px] text-accent-text" data-testid="gait-how-open">{t('gait.how.open')}</button>}>
-        <Row
-          testId="gait-row-cadence"
-          title={t('gait.cadence.title')}
-          sub={report.cadence.shown ? t('gait.cadence.sub', { band: n1(report.cadence.band), n: report.cadence.contacts }) : omitted(report.cadence.reason)}
-          value={report.cadence.shown ? pm(report.cadence.value, report.cadence.band, n0) : '—'}
-        />
-        <Row
-          testId="gait-row-contact"
-          title={t('gait.contact.title')}
-          sub={report.contactTime.shown ? t('gait.contact.sub', { n: report.contactTime.n }) : omitted(report.contactTime.reason)}
-          value={report.contactTime.shown ? `${pm(report.contactTime.valueMs, report.contactTime.bandMs, n0)} ms` : '—'}
-        />
-        <Row
-          testId="gait-row-strike"
-          title={t('gait.strike.title')}
-          sub={
-            report.footStrike.shown
-              ? `${report.footStrike.cls ? t(`gait.strike.class.${report.footStrike.cls}`) : t('gait.strike.between', { a: t(`gait.strike.class.${report.footStrike.between?.[0]}`), b: t(`gait.strike.class.${report.footStrike.between?.[1]}`) })} · ${t('gait.strike.sub', { step: n0(report.footStrike.stepBand), n: report.footStrike.n })}`
-              : omitted(report.footStrike.reason)
-          }
-          value={report.footStrike.shown ? `${pm(report.footStrike.angle, report.footStrike.band, n1)}°` : '—'}
-        />
-        <Row
-          testId="gait-row-step"
-          title={t('gait.step.title')}
-          sub={report.stepLength.shown ? t('gait.step.sub') : omitted(report.stepLength.reason)}
-          value={report.stepLength.shown ? `${pm(report.stepLength.value, report.stepLength.band, (x) => formatNumber(x, locale, 2))} m` : '—'}
-        />
-      </RowGroup>
-
-      <NumberField label={t('gait.speed.label')} unit="km/h" value={speedKmh} onChange={onSpeed} min={3} max={40} step={0.1} />
-
-      {report.warnings.length > 0 && (
-        <RowGroup title={t('gait.warn.title')} testId="gait-warnings">
-          {report.warnings.map((w) => (
-            <Row key={w} title={t(`gait.warn.${w}`)} />
-          ))}
-        </RowGroup>
-      )}
-
-      <RowGroup title={t('gait.video.title')} testId="gait-video">
-        <Row title={t('gait.video.fps')} value={n1(report.frameRate)} sub={t(poses.timing === 'frame' ? 'gait.video.timingFrame' : 'gait.video.timingSeek')} />
-        <Row title={t('gait.video.duration')} value={`${n1(report.duration)} s`} />
-        <Row title={t('gait.video.contacts')} value={`${analysis.steps.length} / ${scored}`} sub={t('gait.video.contactsSub')} />
-        <Row title={t('gait.video.near')} value={t(`gait.video.side.${analysis.nearSide}`)} />
-        <Disclosure title={t('gait.video.band')} testId="gait-band">
-          <p className="text-[13px] leading-relaxed text-ink-secondary">
-            {t('gait.video.bandText', { runs: band.runs, found: band.found, expected: band.expected, noise: n1(band.noisePx), fps: n0(band.frameRate) })}
-          </p>
-        </Disclosure>
-      </RowGroup>
-
-      <MotionSaveButton
-        saved={savedFor === report}
-        testId="gait-save"
-        onSave={() => {
-          onSave(report)
-          setSavedFor(report)
-        }}
-      />
-
-      <Button variant="outline" size="md" onClick={onAgain} data-testid="gait-again">
-        <RotateCcw size={14} aria-hidden />
-        {t('gait.again')}
-      </Button>
-    </>
   )
 }
 

@@ -2284,7 +2284,7 @@
   "gait": {
     "eyebrow": "Entrenamiento",
     "title": "Análisis de carrera",
-    "intro": "Cadencia, contacto con el suelo y apoyo del pie a partir de un vídeo lateral, analizado en este dispositivo.",
+    "intro": "Cadencia, contacto con el suelo, apoyo del pie y movimiento a lo largo del ciclo de zancada a partir de un vídeo – analizado en este dispositivo.",
     "privacy": "El vídeo se queda en el dispositivo y nunca se sube. Solo puedes guardar los valores (botón de abajo), nunca el vídeo ni imágenes.",
     "again": "Nuevo vídeo",
     "cancel": "Cancelar",
@@ -2303,11 +2303,13 @@
       "distance": "Corre a no más de unos 4 m de la cámara",
       "length": "Correr de forma constante al menos {{seconds}} s; se analizan como máximo {{max}} s",
       "fps": "Si es posible, cámara lenta a 120 o 240 fotogramas/s",
-      "fpsWhy": "Tiempo de contacto y apoyo del pie a partir de {{fps}} fotogramas/s; por debajo, solo la cadencia."
+      "fpsWhy": "Tiempo de contacto y apoyo del pie a partir de {{fps}} fotogramas/s; por debajo, solo la cadencia.",
+      "front": "De frente o de espaldas (mejor en cinta): solo cadencia, tiempos de paso de ambos lados y pelvis"
     },
     "speed": {
       "label": "Velocidad (opcional)",
-      "why": "De la cinta o del reloj (GPS). Solo con ella se calcula la longitud de paso; sin ella, no se muestra."
+      "why": "De la cinta o del reloj (GPS). Solo con ella se calcula la longitud de paso; sin ella, no se muestra.",
+      "labelTreadmill": "Velocidad de la cinta (opcional)"
     },
     "progress": {
       "model": "Cargando la detección …",
@@ -2322,7 +2324,9 @@
       "too_few_frames": "Muy pocos fotogramas con una persona detectada.",
       "no_motion": "No se detectó movimiento de carrera.",
       "too_few_contacts": "Se detectaron muy pocos contactos con el suelo.",
-      "hint": "Lo que más ayuda: de lado, a la altura de la cadera, cuerpo entero en la imagen y al menos 5 s de carrera."
+      "hint": "Lo que más ayuda: de lado, a la altura de la cadera, cuerpo entero en la imagen y al menos 5 s de carrera.",
+      "slow_motion": "El movimiento es demasiado lento para correr – probablemente es cámara lenta.",
+      "slowHint": "Indica la frecuencia de grabación de la cámara lenta (a menudo 120 o 240 imágenes/s) y se analizará de nuevo."
     },
     "result": {
       "title": "Resultado"
@@ -2355,7 +2359,12 @@
       "seek_timing": "No se muestra: este navegador no da las marcas de tiempo de los fotogramas.",
       "oblique": "No se muestra: la cámara estaba en diagonal respecto a la dirección de carrera y el ángulo saldría demasiado pequeño.",
       "too_few_contacts": "No se muestra: muy pocos contactos detectados con fiabilidad.",
-      "no_speed": "Solo con velocidad (cinta o GPS): introdúcela arriba."
+      "no_speed": "Solo con velocidad (cinta o GPS): introdúcela arriba.",
+      "missing_frames": "No se muestra: faltan demasiadas imágenes – efectivas {{fps}} imágenes/s, se necesitan {{min}}.",
+      "view": "No determinable desde esta perspectiva.",
+      "too_few_cycles": "No se muestra: demasiado pocas zancadas completas.",
+      "no_band": "No se muestra: sin margen de error no hay valor.",
+      "needs_contact": "No se muestra: requiere el tiempo de contacto."
     },
     "how": {
       "open": "Cómo se mide",
@@ -2363,7 +2372,10 @@
       "chain": "La detección encuentra 33 puntos del cuerpo por fotograma. Los apoyos salen del talón respecto a la pelvis (Zeni 2008), la cadencia de ambas piernas. El contacto y el despegue salen de la altura del talón y la punta del pie sobre el suelo, con precisión entre fotogramas; el ángulo de apoyo es la línea del pie al contacto frente a la misma línea con el pie plano (Altman & Davis 2012).",
       "band": "El margen de error procede de una prueba sintética: el mismo cálculo se aplica a un corredor sintético con la frecuencia de imagen y el ruido de este vídeo, cuyos valores reales se conocen. Se muestra la desviación por debajo de la cual queda el 95 %.",
       "limits": "Es un límite inferior: se suma el error de la detección frente a un sistema de marcadores, y la cadena aún no se ha comprobado con vídeos reales y medición de referencia. Solo se mide el plano sagital y solo cuenta la pierna cercana a la cámara. Ningún valor es una valoración; la clase describe el apoyo, no dice qué sería mejor.",
-      "sources": "Fuentes: Zeni JA et al. (2008) Gait Posture 27:710–714. Altman AR, Davis IS (2012) Gait Posture 35:298–300 (límites de clase −1,6° y 8,0°)."
+      "sources": "Fuentes: Zeni JA et al. (2008) Gait Posture 27:710–714. Altman AR, Davis IS (2012) Gait Posture 35:298–300 (límites de clase −1,6° y 8,0°).",
+      "kin": "Ángulos: a partir de cadera, rodilla, tobillo, hombro, codo y muñeca en cada imagen, respecto a la perpendicular al suelo (línea del pie en apoyo plano). Son ángulos en la imagen; solo valen en vista lateral y solo para la pierna más cercana a la cámara. Para cada zancada (contacto a contacto del mismo pie) se determinan picos y medias; las curvas muestran media y dispersión de todas las zancadas.",
+      "time": "Los tiempos dependen de los instantes de las imágenes: las imágenes que faltan bajan la frecuencia efectiva (a ella se aplican las frecuencias mínimas), la cámara lenta se convierte a tiempo real con la frecuencia de grabación. El tiempo de contacto y de vuelo nunca se indica con más precisión que un intervalo de imagen. De frente o de espaldas no hay tiempo de contacto ni ángulos del plano sagital.",
+      "compare": "Las comparaciones – inicio frente a final del vídeo, este vídeo frente al anterior – solo cuentan si la diferencia supera la incertidumbre de medición. No hay valores normativos, ni ángulos ideales, ni valoración."
     },
     "warn": {
       "title": "Sobre la grabación",
@@ -2372,7 +2384,8 @@
       "uncertain_legs": "La pierna se detecta con inseguridad en muchos fotogramas (luz, ocultación, distancia).",
       "feet_swapped": "Izquierda y derecha se detectaron a menudo intercambiadas y se corrigieron.",
       "seek_timing": "Marcas de tiempo solo estimadas (pasos de búsqueda, 30 por segundo).",
-      "dropped_frames": "Se saltaron fotogramas durante la lectura."
+      "dropped_frames": "Se saltaron fotogramas durante la lectura.",
+      "interrupted": "El vídeo no se leyó por completo (la reproducción se detuvo); solo se analizó la parte anterior."
     },
     "video": {
       "title": "Vídeo",
@@ -2388,8 +2401,143 @@
         "R": "derecha"
       },
       "band": "Prueba sintética",
-      "bandText": "{{runs}} carreras sintéticas a {{fps}} fotogramas/s y {{noise}} px de ruido; {{found}} de {{expected}} apoyos encontrados."
-    }
+      "bandText": "{{runs}} carreras sintéticas a {{fps}} fotogramas/s y {{noise}} px de ruido; {{found}} de {{expected}} apoyos encontrados.",
+      "bandConditions": "Reproducido como en este vídeo: {{missing}} % de imágenes que faltan, {{uncertain}} % de piernas detectadas con inseguridad.",
+      "bandFrontal": "{{runs}} carreras sintéticas de frente/de espaldas a {{fps}} imágenes/s con {{noise}} px de ruido; {{found}} analizadas."
+    },
+    "demo": {
+      "button": "Ejemplo con un corredor sintético",
+      "badge": "Corredor sintético – no es una medición"
+    },
+    "time": {
+      "captureLabel": "Frecuencia de grabación de la cámara lenta (opcional)",
+      "fpsUnit": "imágenes/s",
+      "apply": "Analizar de nuevo",
+      "captureWhy": "Solo hace falta si el vídeo se reproduce a cámara lenta y el archivo no indica la frecuencia de grabación. Entonces todos los tiempos se convierten a tiempo real.",
+      "effective": "Frecuencia de imagen efectiva",
+      "effectiveSub": "imágenes leídas por segundo de tiempo real, huecos incluidos; separación mediana: {{nominal}} imágenes/s",
+      "missing": "Imágenes que faltan",
+      "missingSub": "{{missing}} imágenes en {{gaps}} huecos; sin persona detectada: {{noPerson}}",
+      "intervals": "Variación de la separación entre imágenes",
+      "variable": "frecuencia variable – reproducida en el margen de error",
+      "regular": "separación uniforme",
+      "file": "Según el archivo",
+      "fileValue": "{{fps}} imágenes/s, {{frames}} imágenes",
+      "fileVariable": "frecuencia variable en el archivo",
+      "fileRegular": "frecuencia fija en el archivo",
+      "fileNone": "Cabecera ilegible (no es MP4/MOV o demasiado grande) – tiempos solo a partir de las imágenes leídas",
+      "slow": "Cámara lenta",
+      "slowNone": "ninguna",
+      "slowNoneSub": "sin frecuencia de grabación en el archivo ni indicada",
+      "slowFrom": {
+        "metadata": "Grabado a {{capture}} imágenes/s según el archivo – convertido a tiempo real",
+        "user": "Grabado a {{capture}} imágenes/s según tu indicación – convertido a tiempo real"
+      }
+    },
+    "view": {
+      "title": "Perspectiva",
+      "detected": "Detectada",
+      "side": "lateral",
+      "front": "de frente",
+      "back": "de espaldas",
+      "oblique": "oblicua",
+      "unknown": "incierta",
+      "change": "Cambiar perspectiva",
+      "hint": "¿Mal detectada? Cámbiala aquí – el análisis se repite con las mismas imágenes.",
+      "obliqueHint": "Oblicua: no se muestran ángulos ni apoyo del pie, porque los ángulos en la imagen serían erróneos. Para ángulos, grabar perpendicular a la dirección de carrera."
+    },
+    "motion": {
+      "crosses": "El corredor cruza la imagen (cámara fija)",
+      "approaches": "El corredor se acerca o se aleja de la cámara",
+      "stays": "El corredor permanece en la imagen (cinta o cámara que acompaña)",
+      "unknown": "Movimiento en la imagen incierto"
+    },
+    "setting": {
+      "label": "Entorno",
+      "treadmill": "Cinta",
+      "outdoor": "Al aire libre",
+      "hint": "¿Cinta o al aire libre? Esto decide de dónde sale la velocidad para la longitud de paso.",
+      "treadmillHint": "Cinta: introduce la velocidad ajustada; su error (indicador de la cinta) se suma a la longitud de paso.",
+      "outdoorHint": "Al aire libre: introduce la velocidad del reloj (GPS); su error se suma a la longitud de paso. Con cámara fija suele haber pocas zancadas en la imagen."
+    },
+    "flight": {
+      "title": "Tiempo de vuelo",
+      "sub": "tiempo de paso menos tiempo de contacto, nunca más preciso que un intervalo de imagen"
+    },
+    "kin": {
+      "title": "Movimiento a lo largo del ciclo de zancada",
+      "frontalNote": "Los ángulos del plano sagital no se pueden determinar de frente ni de espaldas – para ello, grabar de lado.",
+      "sub": "Pierna más cercana a la cámara, media de hasta {{n}} zancadas. Ángulos en la imagen en vista lateral, ± error del 95 %; sin valores normativos.",
+      "none": "Demasiado pocas zancadas completas para ángulos.",
+      "kneeContact": "Flexión de rodilla en el contacto",
+      "kneeStanceMax": "Flexión de rodilla en apoyo, máxima",
+      "kneeSwingMax": "Flexión de rodilla en balanceo, máxima",
+      "thighForwardMax": "Elevación de rodilla",
+      "thighBackMax": "Extensión de cadera",
+      "trunkMean": "Inclinación del tronco",
+      "pelvisRangeRel": "Movimiento vertical de la pelvis",
+      "armRange": "Braceo",
+      "elbowMean": "Ángulo del codo",
+      "pelvisSub": "rango por zancada en % de la longitud de pierna en la imagen; en cm solo con escala (aún no es posible)",
+      "what": {
+        "kneeContact": "muslo frente a pierna en el contacto, 0° = extendida",
+        "kneeStanceMax": "mayor flexión entre contacto y despegue",
+        "kneeSwingMax": "mayor flexión entre despegue y siguiente contacto",
+        "thighForwardMax": "mayor ángulo del muslo por delante de la vertical",
+        "thighBackMax": "mayor ángulo del muslo por detrás de la vertical",
+        "trunkMean": "pelvis → hombros respecto a la vertical, positivo hacia delante, media",
+        "pelvisRangeRel": "rango de la altura de la pelvis por zancada",
+        "armRange": "rango del brazo respecto a la vertical por zancada",
+        "elbowMean": "ángulo interior del codo, media; 180° = extendido"
+      }
+    },
+    "curve": {
+      "label": "Elegir curva",
+      "knee": "Rodilla",
+      "thigh": "Muslo",
+      "trunk": "Tronco",
+      "arm": "Brazo",
+      "what": {
+        "knee": "Flexión de rodilla a lo largo de la zancada.",
+        "thigh": "Muslo respecto a la vertical, positivo hacia delante.",
+        "trunk": "Inclinación del tronco, positivo hacia delante.",
+        "arm": "Brazo respecto a la vertical, positivo hacia delante."
+      },
+      "legend": "Línea: media. Trazos: dispersión de zancada a zancada. Rayado: demasiado pocas zancadas. Barra inferior: apoyo hasta el despegue.",
+      "stance": "Apoyo",
+      "axis": "% de la zancada desde el contacto",
+      "aria": "Evolución de {{name}} a lo largo de la zancada, de {{min}}° a {{max}}°"
+    },
+    "sides": {
+      "title": "Lados y regularidad",
+      "asym": "Tiempo de paso desde izquierda / desde derecha",
+      "value": "{{l}} / {{r}} ms",
+      "diff": "Diferencia {{asym}} ± {{band}}"
+    },
+    "verdict": {
+      "beyond": "mayor que la incertidumbre de medición",
+      "within": "dentro de la incertidumbre de medición"
+    },
+    "sd": {
+      "title": "Variabilidad del tiempo de paso",
+      "below": "por debajo de {{floor}} ms",
+      "sub": "de {{n}} tiempos de paso; límite de medición {{floor}} ms (lo que la cadena ya mide con una carrera perfectamente regular)"
+    },
+    "pelvic": {
+      "title": "Oblicuidad pélvica, rango",
+      "sub": "ángulo en la imagen de la línea de caderas, movimiento medio en {{n}} zancadas; una cámara oblicua lo aumenta hasta un 19 % – incluido en el error"
+    },
+    "sections": {
+      "title": "Inicio y final del vídeo",
+      "sub": "Primera frente a segunda mitad. Una diferencia solo cuenta por encima de la incertidumbre de medición (dispersión de los pasos y error de la cadena).",
+      "diff": "Diferencia {{d}}, umbral {{thr}}"
+    },
+    "compare": {
+      "title": "Frente al vídeo anterior",
+      "sub": "Solo en esta sesión, sin guardar. Una diferencia solo cuenta por encima de los errores de ambos vídeos juntos.",
+      "none": "Ningún valor se mostró en ambos vídeos."
+    },
+    "saveScope": "Se guardan cadencia, tiempo de contacto, apoyo del pie y longitud de paso con error – aún no ángulos ni lados."
   },
   "runs": {
     "eyebrow": "Análisis",
@@ -5039,7 +5187,16 @@
       "lossBand": "Error de medición ±{{band}} puntos porcentuales.",
       "lossNoise": "La diferencia está dentro del error de medición (±{{band}} puntos porcentuales): no se aprecia pérdida de velocidad.",
       "lossNone": "La pérdida de velocidad aparece a partir de dos repeticiones.",
-      "noCompare": "La comparación con otros días llegará cuando el método se haya comprobado con un dispositivo de medición."
+      "noCompare": "La comparación con otros días llegará cuando el método se haya comprobado con un dispositivo de medición.",
+      "notDeterminable": "no determinable",
+      "omit": {
+        "gap": "disco tapado demasiado tiempo",
+        "coverage": "muy pocas imágenes con el disco",
+        "truncated": "el vídeo termina antes que el movimiento"
+      },
+      "approx": "≈ La diferencia con la repetición más rápida está dentro del error de medición.",
+      "lossLastUnmeasured": "Sin pérdida de velocidad: la última repetición no es determinable.",
+      "lossFewReps": "Sin pérdida de velocidad: menos de dos repeticiones son determinables."
     },
     "abs": {
       "title": "Valores absolutos",
@@ -5050,7 +5207,10 @@
       "peak": "Pico m/s",
       "travel": "Recorrido cm",
       "lateral": "Lateral cm",
-      "meta": "{{fps}} fotogramas/s · disco {{px}} px · escala ±{{scale}} %"
+      "meta": "{{fps}} fotogramas/s · disco {{px}} px · escala ±{{scale}} %",
+      "stage": "no validado · fase de desarrollo {{stage}} de 6",
+      "perspective": "cámara oblicua ({{deg}}°) corregida",
+      "noAdvice": "Sin recomendación de carga: para ello faltan la comprobación con un dispositivo de medición y una regla de entrenamiento revisada."
     },
     "hint": {
       "notFound": "No se ha encontrado ningún disco. Toca el disco en la primera imagen o graba más cerca.",
@@ -5061,7 +5221,37 @@
       "edge": "El disco toca el borde de la imagen. El disco entero debe quedar a la vista.",
       "noReps": "No se ha detectado ninguna repetición (recorrido inferior a 15 cm o sin movimiento vertical).",
       "tapMissed": "No había ningún disco donde tocaste; KYDON lo buscó por su cuenta.",
-      "dropped": "Se saltaron {{count}} fotogramas al leer."
+      "dropped": "Se saltaron {{count}} fotogramas al leer.",
+      "longGap": "A ratos faltó el disco más de {{gap}} s. Esas partes del recorrido no se dibujan; las repeticiones afectadas no son determinables.",
+      "confusion": "En algunas imágenes había varios círculos parecidos cerca del disco, o solo círculos de otro tamaño; esas imágenes no se contaron. Si el recorrido parece incorrecto, toca el disco.",
+      "interrupted": "El análisis terminó antes del final del vídeo (por ejemplo, porque la app estaba en segundo plano). Faltan las repeticiones posteriores: vuelve a analizar."
+    },
+    "tapCandidates": "Discontinuos: círculos encontrados. Toca el centro del disco – sin toque, KYDON busca el disco que se mueve.",
+    "plateSource": "45 cm es el diámetro de los discos grandes de competición en halterofilia (reglas de la federación mundial IWF). Mide antes otros discos.",
+    "phase": {
+      "title": "Fases y observaciones",
+      "note": "Baj. = bajada, Pausa = parada abajo, Sub. = subida, en segundos. Un «mínimo de velocidad» es una observación, no una valoración: la barra se frenó tras un primer máximo y luego volvió a acelerar. La medición no dice si se debe a la técnica.",
+      "ecc": "Baj. s",
+      "pause": "Pausa s",
+      "conc": "Sub. s",
+      "obs": "Observación",
+      "dip": "Mínimo de velocidad al {{pos}} % del recorrido (−{{drop}} %)"
+    },
+    "load": {
+      "title": "Comparar cargas",
+      "subtitle": "solo en esta sesión",
+      "note": "Cada serie cuenta con su repetición determinable más rápida. Solo se compara con el error de medición: sin máximo estimado, sin recomendación.",
+      "label": "Carga de esta serie",
+      "add": "Guardar serie",
+      "row": "{{from}} → {{to}} kg: {{delta}} m/s (error de medición ±{{band}})",
+      "within": "dentro del error de medición",
+      "beyond": "mayor que el error de medición",
+      "empty": "Introduce la carga y guarda la serie. La comparación aparece a partir de dos series.",
+      "clear": "Vaciar lista"
+    },
+    "bench": {
+      "export": "Guardar datos para el banco de pruebas",
+      "note": "Solo en la vista previa: un archivo con la serie temporal de la barra y los indicadores (sin imagen ni vídeo) para compararlo con un dispositivo de medición. Solo se crea cuando lo tocas, no se guarda en KYDON y no se sube."
     }
   },
   "startSheet": {

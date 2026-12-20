@@ -106,6 +106,34 @@ test.describe('Navigation dauerhaft erreichbar', () => {
     )
     expect(current.join(' ')).toMatch(/Leistung/i)
   })
+
+  test('aktiver Reiter führt zur Startseite des Bereichs, dort nach oben (R12.1b)', async ({ page }) => {
+    await openDemo(page)
+    test.skip(!(await bottomBarBox(page)), 'Auf dieser Breite übernimmt die Kopfzeile')
+
+    // Unterseite eines Bereichs: Profil ist markiert, der Tipp führt zum Profil.
+    await page.goto('/tagebuch')
+    const profile = page.getByTestId('dock-dockProfile')
+    await expect(profile).toHaveAttribute('aria-current', 'page')
+    await profile.click()
+    await expect(page).toHaveURL(/\/profil$/)
+
+    // Verlauf gehört zu Leistung: der Tipp führt zu /performance.
+    await page.goto('/verlauf')
+    const perf = page.getByTestId('dock-athletePerformance')
+    await expect(perf).toHaveAttribute('aria-current', 'page')
+    await perf.click()
+    await expect(page).toHaveURL(/\/performance$/)
+
+    // Schon auf der Startseite des Bereichs: nach oben, die Adresse bleibt.
+    // Der Bereich lädt nach; erst scrollen, wenn die Seite länger als der Bildschirm ist.
+    await expect
+      .poll(() => page.evaluate(() => (window.scrollTo(0, document.documentElement.scrollHeight), window.scrollY)))
+      .toBeGreaterThan(0)
+    await perf.click()
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+    await expect(page).toHaveURL(/\/performance$/)
+  })
 })
 
 test.describe("Aufgeräumte Kopfzeile", () => {

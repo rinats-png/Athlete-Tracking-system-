@@ -13,6 +13,12 @@ import type { VideoPoseDetector } from '@/lib/pose'
  * Schritten gesucht (1/30 s); die Zeitpunkte sind dann die gesuchten, nicht die
  * der Bilder – die Auswertung sagt das und lässt Kontaktzeit und Fußaufsatz weg.
  *
+ * UNTERBRECHUNG (R11.9 O3): Geht die App in den Hintergrund, liefert der
+ * Browser keine Bilder mehr. Das Lesen wartet dann, statt nach 4 s Stillstand
+ * still mit einem Teilvideo zu enden, und läuft beim Zurückkehren weiter.
+ * Endet es trotzdem vor dem Ende (Stillstand im Vordergrund), steht das in
+ * `interrupted` mit der gelesenen Medienzeit — die Auswertung sagt es.
+ *
  * DATENSCHUTZ: Das Video ist eine lokale Datei (Objekt-URL). Nichts davon wird
  * hochgeladen oder gespeichert; heraus kommen nur Punktfolgen im Speicher.
  */
@@ -22,6 +28,16 @@ export interface VideoPoses {
   timing: 'frame' | 'seek'
   /** Bilder, die beim Abspielen übersprungen wurden */
   dropped: number
+  /** Gelesene Bilder ohne erkannte Person (R12.10, Zeitbasis) */
+  withoutPerson: number
+  /** Vorzeitig beendet (Stillstand), statt bis zum Ende bzw. bis `maxSeconds` gelesen (R11.9 O3) */
+  interrupted: boolean
+  /** Bis zu dieser Medienzeit wurde gelesen, s */
+  readUntil: number
+  /** Auszuwertende Länge: Videodauer, höchstens `maxSeconds`, s */
+  targetSeconds: number
+  /** Wie oft die App beim Lesen im Hintergrund war (das Lesen hat gewartet) */
+  hiddenPauses: number
   width: number
   height: number
 }
@@ -83,9 +99,13 @@ export async function readVideoPoses(
   const end = Math.min(Number.isFinite(video.duration) ? video.duration : Infinity, opts.maxSeconds ?? VIDEO_MAX_SECONDS)
   const width = video.videoWidth
   const height = video.videoHeight
-  const out: VideoPoses = { t: [], frames: [], timing: 'frame', dropped: 0, width, height }
+  const out: VideoPoses = { t: [], frames: [], timing: 'frame', dropped: 0, withoutPerson: 0, interrupted: false, readUntil: 0, targetSeconds: end, hiddenPauses: 0, width, height }
   const push = (tSec: number, pts: ReturnType<VideoPoseDetector['detect']>) => {
-    if (!pts) return
+    out.readUntil = Math.max(out.readUntil, tSec)
+    if (!pts) {
+      out.withoutPerson++
+      return
+    }
     out.t.push(tSec)
     out.frames.push(pts.map((p) => ({ x: p.x * width, y: p.y * height, v: p.visibility })))
   }
@@ -96,20 +116,53 @@ export async function readVideoPoses(
       let lastPresented: number | null = null
       let lastMs = -Infinity
       let stall = 0
-      const finish = () => {
+      let hidden = typeof document !== 'undefined' && document.visibilityState === 'hidden'
+      const onVisibility = () => {
+        hidden = document.visibilityState === 'hidden'
+        if (hidden) {
+          // Im Hintergrund kommen keine Bilder: nicht als Stillstand werten
+          window.clearTimeout(stall)
+          out.hiddenPauses++
+        } else {
+          watch()
+          void video.play().catch(() => undefined)
+        }
+      }
+      const cleanup = () => {
         window.clearTimeout(stall)
-        video.removeEventListener('ended', finish)
+        video.removeEventListener('ended', ended)
+        document.removeEventListener('visibilitychange', onVisibility)
+      }
+      const finish = () => {
+        cleanup()
         video.pause()
         resolve()
       }
+      const ended = () => finish()
+      const stalled = () => {
+        // Stillstand vor dem Ende: das Ergebnis beruht auf einem Teilvideo
+        if (out.readUntil < end - 0.25) out.interrupted = true
+        finish()
+      }
       const watch = () => {
         window.clearTimeout(stall)
-        stall = window.setTimeout(finish, STALL_MS)
+        if (!hidden) stall = window.setTimeout(stalled, STALL_MS)
       }
+      document.addEventListener('visibilitychange', onVisibility)
+      // Abbruch auch, während im Hintergrund kein Bild kommt
+      opts.signal?.addEventListener(
+        'abort',
+        () => {
+          cleanup()
+          video.pause()
+          reject(new DOMException('aborted', 'AbortError'))
+        },
+        { once: true },
+      )
       const onFrame = (_now: number, meta: FrameMeta) => {
         video.pause()
         if (opts.signal?.aborted) {
-          window.clearTimeout(stall)
+          cleanup()
           reject(new DOMException('aborted', 'AbortError'))
           return
         }
@@ -121,7 +174,7 @@ export async function readVideoPoses(
           try {
             push(meta.mediaTime, detector.detect(video, ms))
           } catch (e) {
-            window.clearTimeout(stall)
+            cleanup()
             reject(e)
             return
           }
@@ -134,12 +187,16 @@ export async function readVideoPoses(
         }
         watch()
         v.requestVideoFrameCallback?.(onFrame)
-        void video.play().catch(finish)
+        // Im Hintergrund verweigert der Browser das Abspielen: dann warten
+        void video.play().catch(() => (hidden ? undefined : stalled()))
       }
-      video.addEventListener('ended', finish)
+      video.addEventListener('ended', ended)
       watch()
       v.requestVideoFrameCallback?.(onFrame)
-      video.play().catch(reject)
+      video.play().catch((e) => {
+        cleanup()
+        reject(e)
+      })
     })
     return out
   }

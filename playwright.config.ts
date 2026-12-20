@@ -44,6 +44,13 @@ if (eigenerBau) {
  * Ein Prüffall mit Seite scheitert dann sichtbar an der Verbindung.
  */
 const ohneServer = process.env.KYDON_NO_SERVER === '1'
+/**
+ * Ohne Server zeigt die Adresse auf Port 9 («discard»). Chromium lehnt ihn als
+ * gesperrten Port ab (`net::ERR_UNSAFE_PORT`), ein Seiten-Prüffall scheitert also
+ * sofort und sichtbar. Sonst prüfte er still gegen einen fremden Server, der zufällig
+ * auf 4173 läuft (R12.10).
+ */
+const pruefAdresse = ohneServer ? 'http://127.0.0.1:9' : `http://127.0.0.1:${PRUEF_PORT}`
 
 /**
  * End-to-End-Konfiguration.
@@ -60,7 +67,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['list']] : 'list',
   use: {
-    baseURL: `http://127.0.0.1:${PRUEF_PORT}`,
+    baseURL: pruefAdresse,
     locale: 'de-DE',
     trace: 'on-first-retry',
     launchOptions,
