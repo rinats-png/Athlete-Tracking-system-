@@ -158,6 +158,24 @@ test.describe('Bildschirme', () => {
     await expect(page.getByTestId('hub-go')).toBeVisible()
   })
 
+  test('R10.4 «Als Nächstes»: Satz und Last brechen nie in der Mitte (360 px)', async ({ page }) => {
+    await openDemo(page)
+    await page.setViewportSize({ width: 360, height: 780 })
+    await page.goto('/plan/frei/neu', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('free-search').fill('Kniebeuge')
+    await page.getByTestId('free-add-EX_STR_BAR_001_KNIEBEUGE').click()
+    await page.getByTestId('free-build-start').click()
+    await page.getByTestId('setlog-stage-close').click()
+    await page.getByTestId('setlog-focus-weightKg').fill('92,5')
+    await page.getByTestId('setlog-focus-reps').fill('5')
+    await page.getByTestId('setlog-done-set').click()
+    const next = page.getByTestId('rest-next')
+    await expect(next).toContainText('92,5 kg × 5')
+    const units = await next.locator('span.whitespace-nowrap').evaluateAll((els) => els.map((e) => ({ text: e.textContent, lines: e.getClientRects().length })))
+    expect(units.map((u) => u.text)).toContain('92,5 kg × 5')
+    for (const u of units) expect(u.lines, u.text ?? '').toBe(1)
+  })
+
   test('Kraft frei: Fokus, ±, «Satz fertig», Pausenring, Fortsetzen nach Neuladen, Leiste, Zusammenfassung', async ({ page }) => {
     await openDemo(page)
     await page.goto('/plan/frei/neu', { waitUntil: 'domcontentloaded' })

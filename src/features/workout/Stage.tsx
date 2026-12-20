@@ -235,17 +235,26 @@ export function StageRing({ fraction, children, controls, className }: { fractio
 
 /**
  * Vorschau «Als Nächstes»: kleine geschwungene Karte mit Bild. Nur Anzeige,
- * keine Taste (die Bühnen haben höchstens sechs Bedienelemente). Name mit
- * Satz und Last höchstens drei Zeilen (R8: bei zwei Zeilen wurde in der
- * Pause «… · 92,5 kg × 5» abgeschnitten); der volle Text steht im `title`.
+ * keine Taste (die Bühnen haben höchstens sechs Bedienelemente). Der Name
+ * (höchstens zwei Zeilen) steht oben; Satz und Last folgen in einer eigenen
+ * Zeile, jede Angabe unteilbar (R10.4: «92,5 kg × 5» und «Satz 2 von 3»
+ * brechen nie in der Mitte). Der volle Text steht im `title`.
  */
 export function StageNext({ label, name, image, testId, nameTestId, className }: { label: string; name: string; image?: string | null; testId?: string; nameTestId?: string; className?: string }) {
+  const [head, ...meta] = name.split(' · ')
   return (
     <div className={cn('kt-next flex items-center gap-3', className)} data-testid={testId}>
       {image && <img {...pictureProps(image, 64)} alt="" decoding="async" className="kt-photo kt-next-img" />}
       <div className="min-w-0 flex-1">
         <p className="text-[12.5px] leading-tight text-ink-secondary">{label}</p>
-        <p className="mt-0.5 line-clamp-3 text-[16px] leading-snug font-semibold text-ink hyphens-auto [overflow-wrap:break-word]" title={name} data-testid={nameTestId}>{name}</p>
+        <div title={name} data-testid={nameTestId}>
+          <p className="mt-0.5 line-clamp-2 text-[16px] leading-snug font-semibold text-ink hyphens-auto [overflow-wrap:break-word]">{head}</p>
+          {meta.length > 0 && (
+            <p className="mt-0.5 text-[14px] leading-snug font-medium text-ink-secondary">
+              {meta.map((m, i) => <span key={i}>{i > 0 && <span aria-hidden> · </span>}<span className="whitespace-nowrap">{m}</span></span>)}
+            </p>
+          )}
+        </div>
       </div>
     </div>
   )

@@ -3864,7 +3864,12 @@
       "equipment": "Materiaal",
       "category": "Categorie",
       "complexity": "Technische complexiteit",
-      "selfGuided": "Alleen oefeningen die ik alleen kan doen"
+      "selfGuided": "Alleen oefeningen die ik alleen kan doen",
+      "toggle": "Filters",
+      "active": "Actieve filters",
+      "reset": "Alles wissen",
+      "remove": "Filter ‘{{name}}’ verwijderen",
+      "selfShort": "Zelfstandig uit te voeren"
     },
     "complexity": {
       "LOW": "Techniek eenvoudig",

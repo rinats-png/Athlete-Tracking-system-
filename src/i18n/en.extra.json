@@ -3864,7 +3864,12 @@
       "equipment": "Equipment",
       "category": "Category",
       "complexity": "Technical complexity",
-      "selfGuided": "Only exercises I can do on my own"
+      "selfGuided": "Only exercises I can do on my own",
+      "toggle": "Filters",
+      "active": "Active filters",
+      "reset": "Reset all",
+      "remove": "Remove filter “{{name}}”",
+      "selfShort": "Can do alone"
     },
     "complexity": {
       "LOW": "Low technique demand",

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ChevronRight } from 'lucide-react'
+import { ChevronDown, ChevronRight, Search, SlidersHorizontal, X } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EMPTY_FILTER, filterExercises, type ExerciseFilter } from '@/domain/library'
 import type { Complexity, LibraryExercise } from '@/domain/libraryTypes'
@@ -16,7 +16,9 @@ const QUICK_PATTERNS = ['SQUAT_KNEE_DOMINANT', 'HINGE_HIP_EXTENSION', 'HORIZONTA
 
 /**
  * Übungsdatenbank (128 kuratierte Übungen, v1.1): Suche und kontrollierte
- * Filter. Die Filter entsprechen den Feldern der Datenbank — keine freie
+ * Filter. Mobil (R10.4): Suche oben, Schnellmuster in einer scrollbaren
+ * Zeile, erweiterte Filter in einem zuklappbaren Glasfeld; aktive Filter als
+ * entfernbare Marken mit «Alle zurücksetzen». Die Filter entsprechen den Feldern der Datenbank — keine freie
  * Taxonomie. Belastungshinweise stehen als «prüfen», nie als «verboten».
  */
 export function ExerciseDatabase({ exercises }: { exercises: LibraryExercise[] }) {
@@ -28,47 +30,85 @@ export function ExerciseDatabase({ exercises }: { exercises: LibraryExercise[] }
   const equipment = useMemo(() => [...new Set(exercises.flatMap((e) => e.equipment))].sort(), [exercises])
   const categories = useMemo(() => [...new Set(exercises.map((e) => e.category))], [exercises])
 
-  const chip = (active: boolean) => cn('min-h-11 rounded-pill border px-4 text-[13px]', active ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')
+  const chip = (active: boolean) => cn('min-h-11 shrink-0 whitespace-nowrap rounded-pill border px-4 text-[13px]', active ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')
+  const [open, setOpen] = useState(false)
+  /** Aktive Filter als entfernbare Marken; die Suche zählt nicht, sie steht sichtbar oben. */
+  const active: { key: string; label: string; clear: Partial<ExerciseFilter> }[] = [
+    ...(f.pattern ? [{ key: 'pattern', label: t(`lib.pattern.${f.pattern}`), clear: { pattern: null } }] : []),
+    ...(f.equipment ? [{ key: 'equipment', label: t(`lib.eq.${f.equipment}`), clear: { equipment: null } }] : []),
+    ...(f.category ? [{ key: 'category', label: t(`lib.cat.${f.category}`), clear: { category: null } }] : []),
+    ...(f.complexity ? [{ key: 'complexity', label: t(`lib.complexity.${f.complexity}`), clear: { complexity: null } }] : []),
+    ...(f.selfGuidedOnly ? [{ key: 'self', label: t('lib.filter.selfShort'), clear: { selfGuidedOnly: false } }] : []),
+  ]
 
   return (
     <div data-testid="exdb">
-      <label className="mb-3 block text-[13px]"><span className="label-tag">{t('exlib.search')}</span><input value={f.query} onChange={(e) => set({ query: e.target.value })} data-testid="exdb-search" className={field} /></label>
-      <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label={t('lib.filter.pattern')}>
-        <button type="button" aria-pressed={f.pattern == null} onClick={() => set({ pattern: null })} className={chip(f.pattern == null)} data-testid="exdb-pattern-all">{t('tpl.goal.all')}</button>
-        {QUICK_PATTERNS.filter((p) => patterns.includes(p)).map((p) => (
-          <button key={p} type="button" aria-pressed={f.pattern === p} onClick={() => set({ pattern: f.pattern === p ? null : p })} className={chip(f.pattern === p)} data-testid={`exdb-pattern-${p}`}>{t(`lib.pattern.${p}`)}</button>
-        ))}
-      </div>
-      <div className="mb-3 grid gap-3 sm:grid-cols-2">
-        <label className="block text-[13px]"><span className="label-tag">{t('lib.filter.pattern')}</span>
-          <select value={f.pattern ?? ''} onChange={(e) => set({ pattern: e.target.value || null })} className={field} data-testid="exdb-pattern">
-            <option value="">{t('tpl.goal.all')}</option>
-            {patterns.map((p) => <option key={p} value={p}>{t(`lib.pattern.${p}`)}</option>)}
-          </select>
-        </label>
-        <label className="block text-[13px]"><span className="label-tag">{t('lib.filter.equipment')}</span>
-          <select value={f.equipment ?? ''} onChange={(e) => set({ equipment: e.target.value || null })} className={field} data-testid="exdb-equipment">
-            <option value="">{t('tpl.goal.all')}</option>
-            {equipment.map((q) => <option key={q} value={q}>{t(`lib.eq.${q}`)}</option>)}
-          </select>
-        </label>
-        <label className="block text-[13px]"><span className="label-tag">{t('lib.filter.category')}</span>
-          <select value={f.category ?? ''} onChange={(e) => set({ category: e.target.value || null })} className={field} data-testid="exdb-category">
-            <option value="">{t('tpl.goal.all')}</option>
-            {categories.map((c) => <option key={c} value={c}>{t(`lib.cat.${c}`)}</option>)}
-          </select>
-        </label>
-        <label className="block text-[13px]"><span className="label-tag">{t('lib.filter.complexity')}</span>
-          <select value={f.complexity ?? ''} onChange={(e) => set({ complexity: (e.target.value || null) as Complexity | null })} className={field} data-testid="exdb-complexity">
-            <option value="">{t('tpl.goal.all')}</option>
-            {(['LOW', 'MODERATE', 'HIGH'] as const).map((c) => <option key={c} value={c}>{t(`lib.complexity.${c}`)}</option>)}
-          </select>
-        </label>
-      </div>
-      <label className="mb-4 flex min-h-11 items-center gap-3 text-[14px]">
-        <input type="checkbox" checked={f.selfGuidedOnly} onChange={(e) => set({ selfGuidedOnly: e.target.checked })} data-testid="exdb-self" className="size-5" />
-        {t('lib.filter.selfGuided')}
+      {/* Suche bleibt immer direkt erreichbar (R10.4). */}
+      <label className="relative mb-2 block">
+        <span className="sr-only">{t('exlib.search')}</span>
+        <Search size={18} aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-ink-muted" />
+        <input type="search" value={f.query} onChange={(e) => set({ query: e.target.value })} placeholder={t('exlib.search')} data-testid="exdb-search" className={cn(field, 'mt-0 rounded-pill pl-10')} />
       </label>
+      {/* Eine Zeile: Filtertaste und Schnellmuster, waagrecht scrollbar statt fünf Zeilen Umbruch. */}
+      <div className="mb-2 flex items-center gap-2">
+        <button type="button" aria-expanded={open} aria-controls="exdb-filters" onClick={() => setOpen((o) => !o)} data-testid="exdb-filter-toggle"
+          className={cn('inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-pill border px-3.5 text-[13px] font-medium', open || active.length ? 'border-accent text-accent-text' : 'border-line')}>
+          <SlidersHorizontal size={16} aria-hidden />
+          {t('lib.filter.toggle')}
+          {active.length > 0 && <span className="grid min-w-5 place-items-center rounded-pill bg-accent px-1.5 text-[11px] leading-5 font-semibold text-accent-ink" data-testid="exdb-filter-count">{active.length}</span>}
+          <ChevronDown size={14} aria-hidden className={cn('transition-transform motion-reduce:transition-none', open && 'rotate-180')} />
+        </button>
+        <div className="exdb-rail flex min-w-0 flex-1 gap-2 overflow-x-auto" role="group" aria-label={t('lib.filter.pattern')}>
+          <button type="button" aria-pressed={f.pattern == null} onClick={() => set({ pattern: null })} className={chip(f.pattern == null)} data-testid="exdb-pattern-all">{t('tpl.goal.all')}</button>
+          {QUICK_PATTERNS.filter((p) => patterns.includes(p)).map((p) => (
+            <button key={p} type="button" aria-pressed={f.pattern === p} onClick={() => set({ pattern: f.pattern === p ? null : p })} className={chip(f.pattern === p)} data-testid={`exdb-pattern-${p}`}>{t(`lib.pattern.${p}`)}</button>
+          ))}
+        </div>
+      </div>
+      {active.length > 0 && (
+        <div className="mb-2 flex flex-wrap items-center gap-1.5" data-testid="exdb-active" aria-label={t('lib.filter.active')} role="group">
+          {active.map((a) => (
+            <button key={a.key} type="button" onClick={() => set(a.clear)} aria-label={t('lib.filter.remove', { name: a.label })} data-testid={`exdb-active-${a.key}`}
+              className="inline-flex min-h-9 items-center gap-1 rounded-pill bg-accent-quiet py-1 pr-2 pl-3 text-[12.5px] text-accent-text">
+              {a.label}<X size={14} aria-hidden />
+            </button>
+          ))}
+          <button type="button" onClick={() => setF({ ...EMPTY_FILTER, query: f.query })} data-testid="exdb-reset" className="min-h-9 px-2 text-[12.5px] font-medium text-ink-secondary underline underline-offset-2">{t('lib.filter.reset')}</button>
+        </div>
+      )}
+      {/* Erweiterte Filter im Glas, beim Öffnen zu — die Liste steht oben. */}
+      <div id="exdb-filters" hidden={!open} data-testid="exdb-filters" className="k-glass k-shape-leaf-r mb-3 px-4 pt-3 pb-1" data-depth="raised" data-light="green">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="block text-[13px]"><span className="label-tag">{t('lib.filter.pattern')}</span>
+            <select value={f.pattern ?? ''} onChange={(e) => set({ pattern: e.target.value || null })} className={field} data-testid="exdb-pattern">
+              <option value="">{t('tpl.goal.all')}</option>
+              {patterns.map((p) => <option key={p} value={p}>{t(`lib.pattern.${p}`)}</option>)}
+            </select>
+          </label>
+          <label className="block text-[13px]"><span className="label-tag">{t('lib.filter.equipment')}</span>
+            <select value={f.equipment ?? ''} onChange={(e) => set({ equipment: e.target.value || null })} className={field} data-testid="exdb-equipment">
+              <option value="">{t('tpl.goal.all')}</option>
+              {equipment.map((q) => <option key={q} value={q}>{t(`lib.eq.${q}`)}</option>)}
+            </select>
+          </label>
+          <label className="block text-[13px]"><span className="label-tag">{t('lib.filter.category')}</span>
+            <select value={f.category ?? ''} onChange={(e) => set({ category: e.target.value || null })} className={field} data-testid="exdb-category">
+              <option value="">{t('tpl.goal.all')}</option>
+              {categories.map((c) => <option key={c} value={c}>{t(`lib.cat.${c}`)}</option>)}
+            </select>
+          </label>
+          <label className="block text-[13px]"><span className="label-tag">{t('lib.filter.complexity')}</span>
+            <select value={f.complexity ?? ''} onChange={(e) => set({ complexity: (e.target.value || null) as Complexity | null })} className={field} data-testid="exdb-complexity">
+              <option value="">{t('tpl.goal.all')}</option>
+              {(['LOW', 'MODERATE', 'HIGH'] as const).map((c) => <option key={c} value={c}>{t(`lib.complexity.${c}`)}</option>)}
+            </select>
+          </label>
+        </div>
+        <label className="mt-1 flex min-h-11 items-center gap-3 text-[14px]">
+          <input type="checkbox" checked={f.selfGuidedOnly} onChange={(e) => set({ selfGuidedOnly: e.target.checked })} data-testid="exdb-self" className="size-5" />
+          {t('lib.filter.selfGuided')}
+        </label>
+      </div>
 
       <Panel data-testid="exdb-list">
         <PanelHeader title={t('exlib.count', { n: list.length })} />

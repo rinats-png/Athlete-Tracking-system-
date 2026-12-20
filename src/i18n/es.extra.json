@@ -3864,7 +3864,12 @@
       "equipment": "Material",
       "category": "Categoría",
       "complexity": "Complejidad técnica",
-      "selfGuided": "Solo ejercicios que puedo hacer solo"
+      "selfGuided": "Solo ejercicios que puedo hacer solo",
+      "toggle": "Filtros",
+      "active": "Filtros activos",
+      "reset": "Restablecer todo",
+      "remove": "Quitar el filtro «{{name}}»",
+      "selfShort": "Se puede hacer solo"
     },
     "complexity": {
       "LOW": "Técnica sencilla",

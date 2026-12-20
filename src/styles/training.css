@@ -219,10 +219,12 @@ img.cover-cutout[data-cutout] {
   background: radial-gradient(closest-side, rgb(255 255 255 / 0.15), rgb(255 255 255 / 0.05) 62%, transparent) !important;
 }
 .photo-card img.cover-cutout[data-cutout] { z-index: -2; }
-/* Freisteller auf heller Karte (ImageCard): voll deckend, rechts, schmaler. */
-.image-card__/* Neutrales Ersatzbild auf kleinem Platz: ruhige Kachelfläche des Systems. */
+/* Neutrales Ersatzbild auf kleinem Platz: ruhige Kachelfläche des Systems. */
 img[data-neutral] { background: var(--surface-sunken) !important; object-fit: cover; }
-img[data-cutout] { opacity: 1; width: 40%; inset-block: 6% 0; height: 94%; object-position: right bottom; }
+/* Freisteller auf heller Karte (ImageCard): voll deckend, rechts, schmaler.
+   R10.4: der Selektor war in R9 durch einen eingeschobenen Kommentar zu
+   `img[data-cutout]` zerfallen und machte jedes kleine Listenbild 40 % breit. */
+.image-card__img[data-cutout] { opacity: 1; width: 40%; inset-block: 6% 0; height: 94%; object-position: right bottom; }
 img[data-cutout] {
   object-fit: contain !important; background: var(--cutout-glow, transparent) !important;
   filter: none !important; mix-blend-mode: normal !important;

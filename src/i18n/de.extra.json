@@ -3864,7 +3864,12 @@
       "equipment": "Gerät",
       "category": "Kategorie",
       "complexity": "Technische Komplexität",
-      "selfGuided": "Nur Übungen, die ich allein ausführen kann"
+      "selfGuided": "Nur Übungen, die ich allein ausführen kann",
+      "toggle": "Filter",
+      "active": "Aktive Filter",
+      "reset": "Alle zurücksetzen",
+      "remove": "Filter «{{name}}» entfernen",
+      "selfShort": "Allein ausführbar"
     },
     "complexity": {
       "LOW": "Technik einfach",

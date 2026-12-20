@@ -204,6 +204,10 @@ test.describe('Übungsdatenbank: Bildschirm', () => {
     await page.getByTestId('exdb-pattern-JUMP_PLYOMETRIC').click()
     await expect(page.getByTestId('exdb-item-EX_PLYO_053_DEPTH_JUMP')).toBeVisible()
     await expect(page.getByTestId('exdb-item-EX_STR_BAR_001_KNIEBEUGE')).toHaveCount(0)
+    // R10.4: erweiterte Filter liegen im zugeklappten Glasfeld.
+    await expect(page.getByTestId('exdb-self')).toBeHidden()
+    await page.getByTestId('exdb-filter-toggle').click()
+    await expect(page.getByTestId('exdb-filter-toggle')).toHaveAttribute('aria-expanded', 'true')
     await page.getByTestId('exdb-self').check()
     await expect(page.getByTestId('exdb-item-EX_PLYO_053_DEPTH_JUMP')).toHaveCount(0)
     await page.getByTestId('exdb-pattern-all').click()
@@ -222,6 +226,46 @@ test.describe('Übungsdatenbank: Bildschirm', () => {
     await expect(page).toHaveURL(/\/plan\/uebungen\/EX_/)
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(over).toBeLessThanOrEqual(0)
+  })
+  test('R10.4 Datenbank mobil: Liste beim Öffnen sichtbar, Filter im Glas, aktive Filter entfernbar, Zurücksetzen', async ({ page }) => {
+    const { openDemo } = await import('./helpers')
+    await openDemo(page)
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/plan/uebungen', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('exdb-list')).toContainText('128')
+    // Mehrere Übungen ganz sichtbar oberhalb der Navigation, ohne zu scrollen.
+    const visible = await page.evaluate(() => {
+      const bottom = Math.min(document.querySelector('[data-testid="nav-dock"]')?.getBoundingClientRect().top ?? innerHeight, innerHeight)
+      return [...document.querySelectorAll('[data-testid^="exdb-item-"]')].filter((a) => { const b = a.getBoundingClientRect(); return b.top >= 0 && b.bottom <= bottom }).length
+    })
+    expect(visible).toBeGreaterThanOrEqual(3)
+    // Schnellmuster: eine Zeile, Seite ohne waagrechten Überlauf.
+    const tops = await page.locator('[data-testid^="exdb-pattern-"]').evaluateAll((els) => new Set(els.filter((e) => e.tagName === 'BUTTON').map((e) => Math.round(e.getBoundingClientRect().top))).size)
+    expect(tops).toBe(1)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
+    // Glasfeld zu, Suche direkt erreichbar.
+    await expect(page.getByTestId('exdb-filters')).toBeHidden()
+    await expect(page.getByTestId('exdb-search')).toBeInViewport()
+    await expect(page.getByTestId('exdb-active')).toHaveCount(0)
+    await page.getByTestId('exdb-filter-toggle').click()
+    await expect(page.getByTestId('exdb-filters')).toBeVisible()
+    await expect(page.getByTestId('exdb-filters')).toHaveClass(/k-glass/)
+    await page.getByTestId('exdb-complexity').selectOption('LOW')
+    await page.getByTestId('exdb-self').check()
+    await page.getByTestId('exdb-pattern-JUMP_PLYOMETRIC').click()
+    await expect(page.getByTestId('exdb-filter-count')).toHaveText('3')
+    await expect(page.getByTestId('exdb-active')).toContainText('Allein ausführbar')
+    // Einzelnen Filter entfernen …
+    await page.getByTestId('exdb-active-self').click()
+    await expect(page.getByTestId('exdb-self')).not.toBeChecked()
+    await expect(page.getByTestId('exdb-filter-count')).toHaveText('2')
+    // … oder alle zurücksetzen; die Suche bleibt stehen.
+    await page.getByTestId('exdb-search').fill('sprung')
+    await page.getByTestId('exdb-reset').click()
+    await expect(page.getByTestId('exdb-active')).toHaveCount(0)
+    await expect(page.getByTestId('exdb-complexity')).toHaveValue('')
+    await expect(page.getByTestId('exdb-pattern-all')).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByTestId('exdb-search')).toHaveValue('sprung')
   })
 })
 

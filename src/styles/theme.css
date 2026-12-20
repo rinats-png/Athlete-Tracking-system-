@@ -1158,6 +1158,15 @@ h1.font-display, h2.font-display { letter-spacing: -0.02em; }
 /* Kleines Vorschaubild in Listen (Pläne, Tests, Einheiten). */
 .thumb { width: 48px; height: 48px; border-radius: var(--radius-sm); object-fit: cover; flex-shrink: 0; background: var(--surface-sunken); }
 
+/* Übungsdatenbank (R10.4): Schnellmuster in einer Zeile, seitlich scrollbar
+   ohne Balken; rechts blendet die Zeile weich aus, damit erkennbar ist, dass
+   weitere Muster folgen. */
+.exdb-rail { scrollbar-width:none; scroll-snap-type:x proximity; padding-block:2px;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);
+  mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent); }
+.exdb-rail::-webkit-scrollbar { display:none; }
+.exdb-rail > * { scroll-snap-align:start; }
+
 /* Lupen-Dock (BottomNav): seitlich scrollbar, ohne sichtbaren Balken. */
 .nav-glass {
   /* Schwebendes Dock (63461/63462): helles bzw. rauchiges Glas, Lichtkante

@@ -3864,7 +3864,12 @@
       "equipment": "Utstyr",
       "category": "Kategori",
       "complexity": "Teknisk kompleksitet",
-      "selfGuided": "Bare øvelser jeg kan gjøre alene"
+      "selfGuided": "Bare øvelser jeg kan gjøre alene",
+      "toggle": "Filtre",
+      "active": "Aktive filtre",
+      "reset": "Tilbakestill alle",
+      "remove": "Fjern filteret «{{name}}»",
+      "selfShort": "Kan gjøres alene"
     },
     "complexity": {
       "LOW": "Enkel teknikk",

@@ -3864,7 +3864,12 @@
       "equipment": "Matériel",
       "category": "Catégorie",
       "complexity": "Complexité technique",
-      "selfGuided": "Seulement les exercices réalisables seul"
+      "selfGuided": "Seulement les exercices réalisables seul",
+      "toggle": "Filtres",
+      "active": "Filtres actifs",
+      "reset": "Tout réinitialiser",
+      "remove": "Retirer le filtre « {{name}} »",
+      "selfShort": "Faisable seul"
     },
     "complexity": {
       "LOW": "Technique simple",

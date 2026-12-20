@@ -3864,7 +3864,12 @@
       "equipment": "Udstyr",
       "category": "Kategori",
       "complexity": "Teknisk kompleksitet",
-      "selfGuided": "Kun øvelser, jeg kan lave alene"
+      "selfGuided": "Kun øvelser, jeg kan lave alene",
+      "toggle": "Filtre",
+      "active": "Aktive filtre",
+      "reset": "Nulstil alle",
+      "remove": "Fjern filteret “{{name}}”",
+      "selfShort": "Kan udføres alene"
     },
     "complexity": {
       "LOW": "Enkel teknik",
