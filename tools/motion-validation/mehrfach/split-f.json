@@ -1,0 +1,9 @@
+{
+ "seed": 20261220,
+ "verfahren": "sortiert, mulberry32-Fisher-Yates, dann Test | Kalibrierung | Entwicklung (referenz/split.mjs, kalibrierung 2, test 3)",
+ "entwicklung": ["F01", "F03", "F04", "F08", "F09"],
+ "kalibrierung": ["F02", "F07"],
+ "test": ["F05", "F06", "F10"],
+ "datensatz": "F-ui-prmd (UI-PRMD, Vakanski et al. 2018, PDDL 1.0); Pseudonym Fnn = Person snn der Dateinamen",
+ "festgelegt": "2026-12-20, vor jeder Auswertung, nur aus den Personenkennungen der Dateinamen"
+}
