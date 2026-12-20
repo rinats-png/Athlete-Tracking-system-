@@ -11,17 +11,17 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 |---|---|---|---|---|
 | R12.0 | Abschluss R11, Prüfkonfiguration, Breitenprüfung | 0 | erledigt (a8fea3e, 19bab26, 6a718b0) | `status.md` |
 | R12.1a | Funktionen Zustand 0–3 | 1 | erledigt: K03 2→4, N06 0→2, E12/Z03/Z04 begründet unverändert (s. `funktionen-0-3.md`) | `funktionsmatrix.md` |
-| R12.1b | Nutzerabläufe für 62 Funktionen in Zustand 4 | 1 | Teil: 20 Funktionen 4→5 (Matrix 5: 136, 4: 43); 10 machbare offen | `funktionsmatrix.md` |
-| R12.2 | Übungsspezifische Bewegungsmodelle | 1 | gestartet | `bewegungsmodelle.md` |
+| R12.1b | Nutzerabläufe für 62 Funktionen in Zustand 4 | 1 | erledigt: 25 Funktionen 4→5 (Matrix 5: 141); N02, C12, C14, S07, R05 begründet bei 4 | `funktionsmatrix.md` |
+| R12.2 | Übungsspezifische Bewegungsmodelle | 1 | Stufe 3 erledigt: 24 Regeln mit eigenem Modell, die 5 Fehlzählungen behoben (5 Curls → 0), 120 Fälle | `bewegungsmodelle.md` |
 | R12.3 | Negativprüfung, Verwechslungsmatrix | 1 | gestartet | `verwechslungsmatrix.json`, `validierung.md` |
 | R12.4 | Skelett- und Gelenkerkennung | 1 | Stufe 3 erledigt (`src/domain/skeleton`, 83 Fälle); Anbindung an pose.ts bei R12.5 | `kamera-architektur.md` |
 | R12.5 + R12.17 | Kameramodus, Echtgeräte-Prüfmodus | 1 | gestartet | `kamera-architektur.md`, `echtgeraete-pruefmodus.md` |
-| R12.6 + R12.7 | Biomechanik, Kalibrierung | 2 | wartet auf R12.2/R12.4 | `biomechanik.md`, `kalibrierung.md` |
-| R12.8 | Technikfeedback | 2 | wartet auf R12.2/R12.4 | `technikfeedback.md` |
-| R12.9 | Bewegungsdaten | 2 | wartet auf R12.2 | `bewegungsdaten.md` |
+| R12.6 + R12.7 | Biomechanik, Kalibrierung | 2 | bereit (R12.2 und R12.4 da) | `biomechanik.md`, `kalibrierung.md` |
+| R12.8 | Technikfeedback | 2 | bereit (R12.2 und R12.4 da) | `technikfeedback.md` |
+| R12.9 | Bewegungsdaten | 2 | bereit (R12.2 da); nimmt die Sprungspeicherung aus R12.12 mit | `bewegungsdaten.md` |
 | R12.10 | Laufanalyse | 1 | gestartet | `laufanalyse.md` |
 | R12.11 | Hantelanalyse, VBT | 1 | gestartet | `hantelanalyse.md` |
-| R12.12 | Sprungdiagnostik | 1 | gestartet | `sprungdiagnostik.md` |
+| R12.12 | Sprungdiagnostik | 1 | Stufe 3 erledigt, nur Vorschau (`/plan/sprung`); M25 0→4 | `sprungdiagnostik.md` |
 | R12.13 + R12.14 | Technologien, Referenzdatensätze | 1 | Stufe 0 erledigt (002c842 → c94b054); Freigaben F1–F4, K2, D1–D5 offen | `technologievergleich.md`, `referenzdatensaetze.md` |
 | R12.15 | Sportwissenschaft, Abnahmemappe | 1 | erledigt: 139 Prüfbögen (31 P1), Entscheidungen offen | `sportwissenschaft.md` |
 | R12.16 | Leistung, Speicherlecks | 3 | wartet | `performance.md` |
@@ -94,3 +94,24 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 - Vom Koordinator nachgezogen (Regel 6, Bogen M1): Das Plandetail zeigte bei 10 Seed-Tests einen «typischen Messfehler
   (Literatur)» mit Hopkins 2000 als Quelle, die diese Werte nicht enthält. Bis zur Entscheidung ausgeblendet
   (Seed-Korrekturen 28–37, jetzt auch für Tests); mit Prüffall.
+- R12.12 zusammengeführt (550c0a6): Sprungdiagnostik per Kamera für CMJ, SJ, DJ, RJ und Einzelsprünge, nur in der
+  Vorschau und als «nicht validiert» gekennzeichnet. Absprung und Landung tragen ein Unsicherheitsband; ist die Zeitbasis
+  zu grob, hält die Seite die Werte zurück und bietet die Handmarkierung Bild für Bild an. Kein Modell wird beim Öffnen
+  geladen. 30 Rechenfälle und 2 Oberflächenfälle grün. Das Monte-Carlo-Skript liegt jetzt unter
+  `scripts/r12/jumpMonteCarlo.ts`. Offen: Ab 3 px Rauschen ist die Flugzeit systematisch verschoben (`kinkFit` in
+  `src/domain/jump.ts`). Die Glättung im Videomodus von `src/lib/pose.ts` ist ungeprüft. Die Speicherung gehört zu
+  R12.9. Funktionsmatrix: M25 0 → 4, bewusst nicht 5, solange nur synthetisch geprüft.
+- R12.1b Nachtrag zusammengeführt (a6231c1): E14 Sportmodul, N03 Energiebedarf, N05 Fuel, C18 Höchstalter und
+  X01 Sprachen laufen jetzt als Nutzerablauf (`tests/r12-ablauf-rest.spec.ts`), 10/10 auf Telefon und Tablet.
+  N02, C12, C14, S07 und R05 bleiben bei 4: Sie brauchen Netz, zwei echte Konten, ein Push-Gerät, zwei Baufassungen
+  oder den Server «track».
+- R12.2 zusammengeführt: Ursache der Fehlzählungen war der generische Rückfall auf ein Ein-Winkel-Muster
+  (`patternForExercise` → `patternRule`). Jetzt hat jede der 24 Regeln ein eigenes Bewegungsmodell
+  (`src/domain/motionModels`) aus Ausgangsstellung, Umkehrpunkt, Merkmalen, Ansicht und Sichtbarkeit. Urteile:
+  zählt, passt nicht (mit Merkmal) oder nicht bewertbar. Fünf Bizepscurls ergeben unter allen fünf betroffenen
+  Übungen 0 statt 5. Der Strecksprung zählt das Abfangen nicht mehr mit. 9 Übungen sind mit Grund ungeeignet.
+  Die 420 Bestandsläufe aus R11 bleiben grün. Neu: 69 Fälle in `tests/motionModels.spec.ts`. Bekannte Verwechslungen
+  (Klimmzug/Latzug, Kniebeuge/Ausfallschritt, Schulterdrücken/Push Press/Split Jerk, Seitheben/Hampelmann) sind in
+  `bewegungsmodelle.md` benannt. Drei Pflichtmerkmale würden Bestandsprüffälle ändern und brauchen eine Entscheidung.
+  Eine Erwartung wurde angepasst: Der Step-up zählt nicht mehr generisch als Kniebeuge (`toBeNull`), weil die generische
+  Regel abgeschafft ist.

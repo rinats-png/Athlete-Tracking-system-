@@ -2,11 +2,11 @@
   "stand": "R12.1b",
   "erstellt": "20.12.2026",
   "zaehlung": {
-    "0": 5,
+    "0": 4,
     "1": 1,
     "2": 3,
     "3": 2,
-    "4": 38,
+    "4": 39,
     "5": 141,
     "6": 0
   },
@@ -1019,22 +1019,32 @@
       "id": "M25",
       "bereich": "Messen",
       "funktion": "Sprunghöhe per Kamera (Analyse einer Zeitlupenaufnahme)",
-      "zustand": 0,
+      "zustand": 4,
       "belege": {
-        "code": [],
-        "route": null,
-        "tests": [],
+        "code": [
+          "src/domain/jump.ts",
+          "src/features/motion/JumpAnalysisScreen.tsx"
+        ],
+        "route": "/plan/sprung",
+        "tests": [
+          "tests/jump.spec.ts",
+          "tests/jumpScreen.spec.ts"
+        ],
         "doku": [
-          "docs/offen.md"
+          "docs/r12/sprungdiagnostik.md"
         ]
       },
-      "plan": "unbekannt",
-      "flag": null,
+      "plan": "Vorschau",
+      "flag": "VITE_TRAINING_PLAN=preview (Freigabe «ungeprüft»)",
       "externeFreigabe": "messgeraet",
       "luecken": [
-        "Beschlossen, nicht gebaut; erst nach Prüfung gegen Kraftplatte/Sprungmatte (docs/offen.md «Wartet auf mich»)"
+        "Entwicklungsstufe 3 (synthetisch geprüft); keine echten Aufnahmen, kein Vergleich gegen Kraftplatte oder Sprungmatte",
+        "Sichtbar nur in der Vorschau; Werte werden als «nicht validiert» gekennzeichnet",
+        "Systematische Abweichung der Flugzeit ab ≥ 3 px Rauschen (src/domain/jump.ts, kinkFit) offen",
+        "Speicherung wartet auf R12.9 (eigene Art «jump» in den Bewegungsdaten)"
       ],
-      "behebbarImUmfang": false
+      "behebbarImUmfang": false,
+      "r12": "R12.12: 0 → 4. Einstieg im Plan über die Oberfläche geprüft (jumpScreen.spec.ts); bewusst nicht 5, solange nur synthetisch geprüft"
     },
     {
       "id": "E01",
@@ -4652,5 +4662,5 @@
       "behebbarImUmfang": true
     }
   ],
-  "nachgefuehrt": "R12.1b: 20 Einträge 4 → 5 durch Nutzerablauf-Prüffälle; K03 2 → 4 und N06 0 → 2 von R12.1a übernommen | Nachtrag: E14, N03, N05, C18, X01 4 → 5"
+  "nachgefuehrt": "R12.1b: 20 Einträge 4 → 5 durch Nutzerablauf-Prüffälle; K03 2 → 4 und N06 0 → 2 von R12.1a übernommen | Nachtrag: E14, N03, N05, C18, X01 4 → 5 | R12.12: M25 0 → 4 (nur Vorschau, Stufe 3)"
 }

@@ -44,10 +44,14 @@
       "quelle": [
         "docs/r11/bewegungsanalyse.md"
       ],
-      "stand": "offen",
-      "basis": null,
-      "zweig": null,
-      "commits": []
+      "stand": "erledigt (Stufe 3)",
+      "basis": "4ec35fa",
+      "zweig": "worktree-agent-a49338b147e5cdd06",
+      "commits": [
+        "df6e6f6",
+        "4153dba"
+      ],
+      "zusammengefuehrt": "ad24dea"
     },
     {
       "id": "R12.3",
@@ -174,10 +178,15 @@
       "quelle": [
         "docs/r11/bewegungsanalyse.md"
       ],
-      "stand": "offen",
-      "basis": null,
-      "zweig": null,
-      "commits": []
+      "stand": "erledigt (Stufe 3, nur Vorschau)",
+      "basis": "4ec35fa",
+      "zweig": "worktree-agent-a75cf6b27819a3a1b",
+      "commits": [
+        "19b91cc",
+        "cdbbd05",
+        "eee5896"
+      ],
+      "zusammengefuehrt": "550c0a6"
     },
     {
       "id": "R12.13+R12.14",
@@ -260,7 +269,7 @@
       "quelle": [
         "docs/r11/funktionsmatrix.json"
       ],
-      "stand": "teilweise (20 von 62 auf 5)",
+      "stand": "erledigt (25 von 62 auf 5; 5 begründet bei 4)",
       "basis": "4ec35fa",
       "zweig": "worktree-agent-aa92f685b8aa1625f",
       "commits": [
@@ -268,8 +277,11 @@
         "b1ef706",
         "d825fc2",
         "20fbc2b",
-        "cd19bef"
-      ]
+        "cd19bef",
+        "7746695",
+        "be9c40c"
+      ],
+      "zusammengefuehrt": "a6231c1"
     },
     {
       "id": "R12.6+R12.7",

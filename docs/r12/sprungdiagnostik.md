@@ -321,7 +321,7 @@ Das Prüfprotokoll steht bereits zur Verfügung:
 - Freigabe-Gate mit DOI.
 - Prüfung des Generators.
 
-**Monte-Carlo** (20 Clips je Rauschstufe, `slowFactor` 1, Skript nicht im Repo; Fehler in Bildintervallen,
+**Monte-Carlo** (20 Clips je Rauschstufe, `slowFactor` 1, Skript `scripts/r12/jumpMonteCarlo.ts`, Aufruf im Kopf der Datei; Fehler in Bildintervallen,
 + = später als die Wahrheit; Spalten «Fehler»: Spanne der Mittelwerte über die Rauschstufen, in Klammern der
 kleinste und größte Einzelfehler, wo angegeben):
 

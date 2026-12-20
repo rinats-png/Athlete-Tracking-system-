@@ -8,11 +8,11 @@ Ein Eintrag steht auf **5**, wenn ein Prüffall in `tests/r12-ablauf-*.spec.ts` 
 
 | Zustand | R11 | R12.1b |
 |---|---|---|
-| 0 | 6 | 5 |
+| 0 | 6 | 4 |
 | 1 | 1 | 1 |
 | 2 | 3 | 3 |
 | 3 | 2 | 2 |
-| 4 | 62 | 38 |
+| 4 | 62 | 39 |
 | 5 | 116 | 141 |
 | 6 | 0 | 0 |
 | **Summe** | 190 | 190 |
@@ -54,6 +54,10 @@ Im Nutzerablauf geprüft (≥ 5): **141 von 190** (R11: 116). Echtgeräte-Abnahm
 - K03 2 → 4 (nur gegen nachgebildeten Server)
 - N06 0 → 2 (menschliche Bestätigung offen)
 - E12 1, Z03 3, Z04 3, Z05 0, Z06 2, R02 2, X06 0, X07 0 unverändert
+
+## Von R12.12 übernommen
+
+- **M25** Sprunghöhe per Kamera 0 → 4: gebaut (`src/domain/jump.ts`, `/plan/sprung`), Einstieg im Plan über die Oberfläche geprüft (`jumpScreen.spec.ts`), Rechenweg in `jump.spec.ts`. Bewusst nicht 5: nur synthetisch geprüft (Stufe 3), nur in der Vorschau sichtbar, kein Vergleich gegen Kraftplatte oder Sprungmatte. Siehe [`sprungdiagnostik.md`](sprungdiagnostik.md).
 
 ## Mit Prüffall, aber bei 4 geblieben
 
