@@ -64,8 +64,13 @@ test(`UX-Abtastung ${STUFE}`, async ({ page }) => {
             .filter((e) => !e.closest('[data-testid="muscle-map"]'))
             .map((e) => {
               // Wirksame Fläche: ein Kästchen im <label> ist über das ganze Label bedienbar.
+              // Das Label ERWEITERT die Fläche, es ersetzt sie nicht: ein 44 px hohes Feld mit
+              // einer 15 px hohen Beschriftung (`<label for>`) ist bedienbar (R12.0 — vorher
+              // 82 Fehlalarme, weil nur das Label gemessen wurde).
               const label = e.tagName === 'INPUT' ? (e.closest('label') ?? (e.id ? document.querySelector(`label[for="${e.id}"]`) : null)) : null
-              const b = (label ?? e).getBoundingClientRect()
+              const eigen = e.getBoundingClientRect()
+              const lb = label?.getBoundingClientRect()
+              const b = lb && lb.width >= 24 && lb.height >= 24 && !(eigen.width >= 24 && eigen.height >= 24) ? lb : eigen
               return { n: name(e), w: Math.round(b.width), h: Math.round(b.height) }
             })
             .filter((x) => x.w < 24 || x.h < 24)

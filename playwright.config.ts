@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { defineConfig, devices } from '@playwright/test'
 
 /**
@@ -24,6 +24,20 @@ const launchOptions = existsSync(preinstalledChromium)
 export const PRUEF_PORT = Number(process.env.KYDON_PORT ?? 4173)
 export const PRUEF_DIST = process.env.KYDON_DIST ?? 'dist'
 const eigenerBau = !!process.env.KYDON_DIST
+/**
+ * Schalter des geprüften Baus übernehmen (`scripts/pruefbau.sh` legt `<KYDON_DIST>.env` ab).
+ * Prüffälle, die nach `VITE_TRAINING_PLAN` u. a. fragen, sehen so denselben Stand wie der
+ * Bau. Fehlt die Datei, bricht der Lauf ab — ein Bau ohne bekannte Schalter wird nicht geprüft.
+ * Ausdrücklich gesetzte Umgebungsvariablen haben Vorrang.
+ */
+if (eigenerBau) {
+  const datei = `${PRUEF_DIST.replace(/\/+$/, '')}.env`
+  if (!existsSync(datei)) throw new Error(`${datei} fehlt — bitte mit scripts/pruefbau.sh bauen`)
+  for (const zeile of readFileSync(datei, 'utf8').split('\n')) {
+    const m = /^(VITE_[A-Z_]+)=(.*)$/.exec(zeile.trim())
+    if (m && process.env[m[1]] === undefined) process.env[m[1]] = m[2]
+  }
+}
 /**
  * `KYDON_NO_SERVER=1`: kein Webserver, kein Bau. Nur für Prüffälle, die keine
  * Seite öffnen (reine Fachlogik) — so bremsen sie parallele Arbeit nicht aus.
