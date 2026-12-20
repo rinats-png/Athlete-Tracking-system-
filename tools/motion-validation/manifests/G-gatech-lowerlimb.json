@@ -1,0 +1,70 @@
+{
+  "schema": "kydon.datensatz-manifest.v1",
+  "kennung": "G-gatech-lowerlimb",
+  "doi": "10.35090/gatech/70296",
+  "version": "2023",
+  "lizenz": "CC-BY-4.0",
+  "abgerufen": "2026-12-20T12:08:22.220Z",
+  "dateien": [
+    {
+      "pfad": "Angle_Torque_Power_Plots.zip",
+      "groesse": 4567992,
+      "sha256": "2ec9019fa89cd9034288cdcaafa615758c02a43a941f595c3410b7cb93e84f3c",
+      "quellPruefsumme": "md5:613f41284ec5663dfabc758aee16890a"
+    },
+    {
+      "pfad": "Code.zip",
+      "groesse": 9338,
+      "sha256": "7e23cb25f81c7c92bb0679646644fc6dae25ad6505c9d5ea4df630dbe9814839",
+      "quellPruefsumme": "md5:005f3249b9874724b2545d51ea63119c"
+    },
+    {
+      "pfad": "LabSetting.zip",
+      "groesse": 1148152,
+      "sha256": "3a4aa96b0ffe6be89317faa726e6729145b0bd166093b6ca1f7f86b4c5c64476",
+      "quellPruefsumme": "md5:4c7d2131dd5a90013e8653a6c921fd00",
+      "entfernt": {
+        "am": "2026-12-20T12:07:42.480Z",
+        "grund": "vollständig entpackt nach G-gatech-lowerlimb/extracted/LabSetting; Original-Prüfsumme bleibt dokumentiert, erneuter Download möglich"
+      }
+    },
+    {
+      "pfad": "marker_abbreviations.txt",
+      "groesse": 1430,
+      "sha256": "3cced35fa4d1b5f22c7cdcf9f518036d32c33b20ca5151f81e033f32afb81275",
+      "quellPruefsumme": "md5:e3b2a220ab6f0559ad1cfcb3b4dafad9"
+    },
+    {
+      "pfad": "readme.txt",
+      "groesse": 14317,
+      "sha256": "4a5c8ef0a8d96ed3b81253e7fed2d8516b884fa2aa63e4340c0ab54cf2ac4752",
+      "quellPruefsumme": "md5:2ceec04a92a50668fb4b18536e294e44"
+    },
+    {
+      "pfad": "Segmentation.zip",
+      "groesse": 1150878319,
+      "sha256": "22d9944e4ef6acab47b9eec0b438642f694d2d0248e5ed7f101f529688c88f76",
+      "quellPruefsumme": "md5:c616813730a6c65902a20a99e5108cf9",
+      "entfernt": {
+        "am": "2026-12-20T12:07:42.781Z",
+        "grund": "vollständig entpackt nach G-gatech-lowerlimb/extracted/Segmentation; Original-Prüfsumme bleibt dokumentiert, erneuter Download möglich"
+      }
+    },
+    {
+      "pfad": "Torque_Angle_Plots.zip",
+      "groesse": 591198,
+      "sha256": "5a44eb0b50007dcde9d1acbd8e43e00abf79a1d1501aa52b674f61f34346c37c",
+      "quellPruefsumme": "md5:8c1e16669a36cf969a4a13014900b402"
+    },
+    {
+      "pfad": "Videos.zip",
+      "groesse": 108001850,
+      "sha256": "00b15a8c3e768df9c704050b0550c917ccfd8cd954a9835391b69b1d92337707",
+      "quellPruefsumme": "md5:a3943c98f4587c11b3941ff21668cba4",
+      "entfernt": {
+        "am": "2026-12-20T12:07:42.812Z",
+        "grund": "vollständig entpackt nach G-gatech-lowerlimb/extracted/Videos; Original-Prüfsumme bleibt dokumentiert, erneuter Download möglich"
+      }
+    }
+  ]
+}

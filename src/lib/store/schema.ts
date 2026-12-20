@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { FOCUS_HARD_LIMIT, FOCUS_NOTE_MAX } from '@/domain/trainingFocus'
 import { CALIBRATION_KEYS_MAX, CALIBRATION_MAX, MOTION_FEATURE_MAX, MOTION_REP_DETAIL_MAX } from '@/domain/motionRecord'
+import { REFERENCE_LIMITS, REFERENCE_MAX } from '@/domain/referenceReps'
 
 /**
  * Schema, Validierung und Migration des lokalen Bestands.
@@ -1692,6 +1693,38 @@ const calibrationSchema = z.object({
 })
 
 /**
+ * Eigene Referenzwiederholungen der Kalibrierung (R12.19c,
+ * `ReferenceRepsV1` in `domain/referenceReps.ts`). Optionales Feld INNERHALB
+ * von Version 49 (unveröffentlicht, main steht auf 42): bestehende
+ * v49-Daten ohne das Feld bekommen die leere Liste, keine Umformung, darum
+ * keine neue Version. Je Übung, Ansicht und Modell nur die jüngste
+ * (`keepReferences`). Nur verdichtete Zahlen, keine Bilder, keine Punktfolgen.
+ */
+const referenceStatSchema = z.object({ mean: finite, u: finite.min(0) })
+const referenceRepsSchema = z.object({
+  v: z.literal(1),
+  id: z.string().min(1).max(60),
+  createdAt: isoDate,
+  algo: z.string().min(1).max(30),
+  rule: z.string().min(1).max(60),
+  view: z.enum(['side', 'front']),
+  model: z.string().max(80).nullable(),
+  unit: z.enum(['deg', 'percent']),
+  n: z.number().int().min(1).max(REFERENCE_LIMITS.maxReps),
+  rejected: z.number().int().min(0).max(100),
+  roms: z.array(finite).max(REFERENCE_LIMITS.maxReps),
+  rom: referenceStatSchema,
+  top: referenceStatSchema,
+  bottom: referenceStatSchema,
+  firstShare: referenceStatSchema.nullable(),
+  concentricS: referenceStatSchema.nullable(),
+  eccentricS: referenceStatSchema.nullable(),
+  totalS: referenceStatSchema.nullable(),
+  fps: finite.min(0).max(1000).nullable(),
+  noise: finite.min(0).max(1000).nullable(),
+})
+
+/**
  * Höchstalter je Test für den KYDON-Coach (ab Version 48,
  * `domain/testMaxAge.ts`, bereinigt mit `cleanMaxAgeSettings`). Bis Version 47
  * auf dem Gerät (`kydon.coachMaxAge.v1`), beim ersten Laden übernommen.
@@ -1788,6 +1821,8 @@ const athleteSchema = z.object({
   coachMaxAge: coachMaxAgeSchema.default(() => ({ defaultDays: null, perTest: {} })),
   /** Individuelle Kalibrierungen der Kamera (ab Version 49), höchstens {@link CALIBRATION_MAX}. */
   calibrations: z.array(calibrationSchema).max(CALIBRATION_MAX).default([]),
+  /** Referenzwiederholungen je Übung, Ansicht und Modell (innerhalb Version 49, optional), höchstens {@link REFERENCE_MAX}. */
+  referenceReps: z.array(referenceRepsSchema).max(REFERENCE_MAX).default([]),
   createdAt: isoDate,
 })
 
@@ -1841,6 +1876,7 @@ export type ValidatedMotionEntry = z.infer<typeof motionEntrySchema>
 export type ValidatedMotionSet = z.infer<typeof motionSetSchema>
 export type ValidatedMotionRep = z.infer<typeof motionRepSchema>
 export type ValidatedCalibration = z.infer<typeof calibrationSchema>
+export type ValidatedReferenceReps = z.infer<typeof referenceRepsSchema>
 export type ValidatedCoachMaxAge = z.infer<typeof coachMaxAgeSchema>
 export type ValidatedCockpit = z.infer<typeof cockpitThresholdsSchema>
 export type ValidatedMeal = z.infer<typeof mealSchema>
@@ -2631,6 +2667,7 @@ export function emptyAthlete(id = 'athlete-1'): ValidatedAthlete {
     motionEntries: [],
     coachMaxAge: { defaultDays: null, perTest: {} },
     calibrations: [],
+    referenceReps: [],
     createdAt: new Date().toISOString(),
   }
 }

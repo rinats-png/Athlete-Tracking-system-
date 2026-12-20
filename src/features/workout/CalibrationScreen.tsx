@@ -2,8 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Check, Loader2, X } from 'lucide-react'
-import { BLOCKING_ISSUES, calibrate, CALIBRATION_WINDOW_S, calibrationIssues, pushCalibrationFrame, startCalibration, summarizeCalibration, type CalibrationIssue, type CalibrationRecordV1 } from '@/domain/biomech'
-import type { Landmark } from '@/domain/repCounter'
+import { BLOCKING_ISSUES, calibrate, CALIBRATION_WINDOW_S, calibrationIssues, collectNewReps, pushBiomechFrame, pushCalibrationFrame, startBiomech, startCalibration, summarizeCalibration, type BiomechState, type CalibrationIssue, type CalibrationRecordV1, type CalibrationSummary, type RepFeatures } from '@/domain/biomech'
+import { estimateView, type CounterState, type Landmark } from '@/domain/repCounter'
+import { finishSession, mainCounter, startSession, stepSession, type MotionSession } from '@/domain/motionSession'
+import { evaluateReference, finishReferenceRecording, REFERENCE_LIMITS, type ReferenceAttempt, type ReferenceRepsV1, type ViewSample } from '@/domain/referenceReps'
+import { poseModelId } from '@/domain/motionRecord'
 import { startPipeline, stepPipeline, STANDARD_METHOD } from '@/domain/motionPipeline'
 import { loadPoseDetector, type PoseDetector } from '@/lib/pose'
 import { useWakeLock } from '@/lib/useWakeLock'
@@ -12,6 +15,8 @@ import { useLocale } from '@/features/shared/useLocale'
 import { Button } from '@/components/ui/Button'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { useCalibrations } from './useCalibrations'
+import { CameraExerciseList, useCountableExercises, type CountableExercise } from './CameraExerciseList'
+import { attemptText, unitValue } from './feedback'
 
 /**
  * Kalibrierung der Kamera (R12.7) — freiwillig, überspringbar, wiederholbar.
@@ -33,12 +38,34 @@ import { useCalibrations } from './useCalibrations'
  * wie beim Kamerazähler. So wird jedes Kamerabild genau einmal erkannt. Beim
  * Verlassen werden Rückruf und Bildwiederholung abgemeldet.
  *
- * Referenzwiederholungen (eigener Umfang, Tempo) kann die Domäne schon
- * (`calibrate(summary, { rule, reps })`); angeboten werden sie hier noch
- * nicht — sie gehören an das Ende eines Kamerasatzes (Vorschlag im Bericht).
+ * Referenzwiederholungen (R12.19c, `domain/referenceReps.ts`), freiwillig:
+ * Nach dem Stehen zählt derselbe Zähler wie im Satz (`stepCounter`) 3–5
+ * Wiederholungen der gewählten Übung. Unbrauchbare Versuche werden mit Grund
+ * verworfen; das Ergebnis (eigener Umfang, Verlauf, Dauer) lässt sich
+ * wiederholen, verwerfen oder speichern und in der Übersicht zurücksetzen.
+ * Gespeichert getrennt nach Übung, Ansicht und Modell; dieselben
+ * Wiederholungen füllen den Umfang der Kalibrierung (`calibrate(summary,
+ * { rule, reps })`), damit die Merkmale `*.rel` im Satz belegt sind. Die
+ * Referenz ist Vergleichsbasis, keine Idealausführung.
  */
 
-type Stage = 'intro' | 'loading' | 'denied' | 'unsupported' | 'stand' | 'done'
+type Stage = 'intro' | 'loading' | 'denied' | 'unsupported' | 'stand' | 'reps' | 'done'
+
+/** Laufende Aufnahme der Referenzwiederholungen (lebt nur im Speicher dieses Bildschirms). */
+interface Recording {
+  /** Derselbe Sitzungsweg wie im Satz (R12.19a): Vorverarbeitung und Zähler aus `domain/motionSession`. */
+  session: MotionSession
+  counter: CounterState
+  bio: BiomechState | null
+  features: RepFeatures[]
+  views: ViewSample[]
+}
+const startRecording = (ex: CountableExercise): Recording => {
+  const session = startSession(ex.rule)
+  return { session, counter: mainCounter(session), bio: null, features: [], views: [] }
+}
+/** Höchstens so viele Ansichten je Aufnahme (rund eine Minute bei 30 Bildern/s). */
+const VIEW_KEEP = 2000
 type View = 'side' | 'front'
 
 /** Reihenfolge der Hinweise: das Wichtigste zuerst, immer nur einer. */
@@ -48,14 +75,52 @@ export function CalibrationScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { latest: saved, save: saveRecord, clear } = useCalibrations()
+  const { latest: saved, save: saveRecord, clear, references, saveReference, resetReference } = useCalibrations()
+  const countable = useCountableExercises()
   const [view, setView] = useState<View>('side')
   const [stage, setStage] = useState<Stage>('intro')
+  const stageRef = useRef<Stage>(stage)
+  stageRef.current = stage
+  const [refEx, setRefEx] = useState<CountableExercise | null>(null)
+  const refExRef = useRef(refEx)
+  refExRef.current = refEx
+  const [picking, setPicking] = useState(false)
+  const standSum = useRef<CalibrationSummary | null>(null)
+  const [standRecord, setStandRecord] = useState<CalibrationRecordV1 | null>(null)
+  const rec = useRef<Recording | null>(null)
+  const model = useRef<string | null>(null)
+  const [attempts, setAttempts] = useState<ReferenceAttempt[]>([])
+  const [refResult, setRefResult] = useState<{ attempts: ReferenceAttempt[]; usable: number; reference: ReferenceRepsV1 | null } | null>(null)
   const [issue, setIssue] = useState<CalibrationIssue | 'noBody' | null>('noBody')
   const [progress, setProgress] = useState(0)
   const [record, setRecord] = useState<CalibrationRecordV1 | null>(null)
   const video = useRef<HTMLVideoElement>(null)
-  useWakeLock(stage === 'stand')
+  useWakeLock(stage === 'stand' || stage === 'reps')
+
+  /** Aufnahme abschließen: bewerten, Referenz bauen, Umfang der Kalibrierung aus denselben Wiederholungen. */
+  const finishReps = () => {
+    const r = rec.current
+    const ex = refExRef.current
+    const sum = standSum.current
+    if (!r || !ex || !sum || !standRecord) return
+    rec.current = null
+    const done = mainCounter(finishSession(r.session))
+    let features = r.features
+    try {
+      if (r.bio) features = [...features, ...collectNewReps(r.bio, done.reps.reps).features]
+    } catch {
+      /* Merkmale sind Zugabe; die Referenz hängt nicht daran. */
+    }
+    const at = new Date().toISOString()
+    const res = finishReferenceRecording({ done, views: r.views, view, model: model.current, id: `ref-${ex.rule.id}-${view}-${Date.now().toString(36)}`, createdAt: at })
+    const used = new Set(res.evaluation.usable.map((x) => x.index))
+    const cal = res.reference ? calibrate(sum, { rule: ex.rule.id, reps: features.filter((f) => used.has(f.rep)) }, { id: standRecord.id, createdAt: standRecord.createdAt, requireView: view }) : null
+    setRecord(cal?.record ?? standRecord)
+    setRefResult({ attempts: res.evaluation.attempts, usable: res.evaluation.usable.length, reference: res.reference })
+    setStage('done')
+  }
+  const finishRepsRef = useRef(finishReps)
+  finishRepsRef.current = finishReps
 
   useEffect(() => {
     if (stage !== 'loading' && stage !== 'stand') return
@@ -91,7 +156,49 @@ export function CalibrationScreen() {
     const loop = (stamp: number) => {
       if (stopped) return
       const v = video.current
-      if (v && detector && v.readyState >= 2) {
+      if (v && detector && v.readyState >= 2 && stageRef.current === 'reps') {
+        // Referenzwiederholungen: derselbe Zähler wie im Satz, dazu Merkmale und Ansicht je Bild.
+        const now = stamp > lastTime ? stamp : lastTime + 0.001
+        lastTime = now
+        const aspect = (v.videoWidth || 4) / (v.videoHeight || 3)
+        const ex = refExRef.current
+        if (ex) rec.current ??= startRecording(ex)
+        const r = rec.current
+        if (r) {
+          let lm: Landmark[] | null = null
+          const before = r.counter.reps
+          try {
+            const res = detector.detectPose(v, now)
+            const step = stepSession(r.session, { t: now / 1000, aspect, image: res?.image ?? null, world: res?.world ?? null }, { count: true })
+            r.session = step.state
+            lm = step.landmarks
+          } catch {
+            lm = null
+          }
+          r.counter = mainCounter(r.session)
+          r.views.push({ t: now / 1000, view: lm ? estimateView(lm, aspect) : null })
+          if (r.views.length > VIEW_KEEP) r.views.splice(0, r.views.length - VIEW_KEEP)
+          try {
+            r.bio ??= startBiomech(r.counter.rule, null)
+            r.bio = pushBiomechFrame(r.bio, now / 1000, lm, null, aspect)
+            const got = collectNewReps(r.bio, r.counter.reps.reps)
+            r.bio = got.state
+            r.features.push(...got.features)
+          } catch {
+            r.bio = null
+          }
+          const st = r.counter.reps
+          if (st.reps !== before.reps || st.skipped !== before.skipped) {
+            const ev = evaluateReference({ reps: st.reps, skipped: st.skipped, views: r.views, view })
+            setAttempts(ev.attempts)
+            // Genug brauchbare: von selbst abschließen.
+            if (ev.usable.length >= REFERENCE_LIMITS.maxReps) {
+              finishRepsRef.current()
+              return
+            }
+          }
+        }
+      } else if (v && detector && v.readyState >= 2) {
         // Die Erkennung braucht streng steigende Zeitpunkte.
         const now = stamp > lastTime ? stamp : lastTime + 0.001
         lastTime = now
@@ -121,6 +228,18 @@ export function CalibrationScreen() {
         if (held >= 1 && !first) {
           const result = calibrate(sum, null, { id: `cal-${view}-${Date.now().toString(36)}`, createdAt: new Date().toISOString(), requireView: view })
           if (result.record) {
+            if (refExRef.current) {
+              // Weiter mit den Referenzwiederholungen, Kamera bleibt offen.
+              standSum.current = sum
+              setStandRecord(result.record)
+              rec.current = null
+              setAttempts([])
+              // Sofort umschalten, nicht erst beim nächsten Zeichnen: das nächste Bild gehört schon zur Aufnahme.
+              stageRef.current = 'reps'
+              setStage('reps')
+              schedule()
+              return
+            }
             setRecord(result.record)
             setStage('done')
             return
@@ -157,7 +276,9 @@ export function CalibrationScreen() {
         return
       }
       if (stopped) return
-      setStage('stand')
+      model.current = poseModelId(detector.info.model)
+      // «Wiederholen» der Referenz öffnet die Kamera neu, ohne das Stehen zu wiederholen.
+      if (stageRef.current !== 'reps') setStage('stand')
       schedule()
     })()
 
@@ -170,17 +291,23 @@ export function CalibrationScreen() {
     }
     // Nur beim Öffnen der Kamera neu aufsetzen (loading → stand ist derselbe Lauf).
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stage === 'loading' || stage === 'stand', view])
+  }, [stage === 'loading' || stage === 'stand' || stage === 'reps', view])
 
   const pct = (q: number) => formatNumber(Math.round(q * 100), locale, 0)
   const viewName = (v: View) => t(`calib.viewName.${v}`)
   const toIntro = () => {
+    rec.current = null
+    setRefResult(null)
+    setStandRecord(null)
     setRecord(null)
     setIssue('noBody')
     setProgress(0)
     setStage('intro')
   }
   const start = () => {
+    rec.current = null
+    setRefResult(null)
+    setStandRecord(null)
     setRecord(null)
     setIssue('noBody')
     setProgress(0)
@@ -188,8 +315,26 @@ export function CalibrationScreen() {
   }
   const save = () => {
     if (record) saveRecord(record)
+    if (refResult?.reference) saveReference(refResult.reference)
     navigate('/plan/kamera')
   }
+  /** Referenz neu aufnehmen: Stehen bleibt gültig, die Kamera öffnet wieder. */
+  const retryReps = () => {
+    rec.current = null
+    setRefResult(null)
+    setAttempts([])
+    setRecord(null)
+    setStage('reps')
+  }
+  const pickRef = (e: CountableExercise) => {
+    setRefEx(e)
+    setPicking(false)
+    // Ansicht der Übung: Seitenregeln seitlich, Frontregeln von vorn.
+    if (e.rule.view === 'side' || e.rule.view === 'front') setView(e.rule.view)
+  }
+  const exName = (rule: string) => countable?.find((e) => e.rule.id === rule)?.name ?? rule
+  const L = REFERENCE_LIMITS
+  const okCount = attempts.filter((a) => a.ok).length
 
   if (stage === 'intro')
     return (
@@ -220,7 +365,23 @@ export function CalibrationScreen() {
               </div>
             ))
           )}
+          {references.map((r) => (
+            <div key={r.id} className="flex min-h-11 items-center justify-between gap-3" data-testid={`calib-ref-saved-${r.rule}-${r.view}`}>
+              <span className="text-[14px]">{t('calib.ref.savedItem', { name: exName(r.rule), view: viewName(r.view), value: unitValue(r.rom.mean, r.unit, t, locale), u: unitValue(r.rom.u, r.unit, t, locale) })}</span>
+              <Button variant="ghost" size="sm" onClick={() => resetReference(r.id)} data-testid={`calib-ref-reset-${r.rule}-${r.view}`}>{t('calib.ref.reset')}</Button>
+            </div>
+          ))}
           <p className="mt-1 text-[12px] text-ink-muted">{t('calib.storedNote')}</p>
+        </div>
+        <div className="mt-5 rounded-2xl bg-surface px-4 py-3" data-testid="calib-ref">
+          <p className="text-[15px] font-semibold">{t('calib.ref.title')}</p>
+          <p className="mt-1 text-[14px] text-ink-secondary">{t('calib.ref.intro', { min: L.minReps, max: L.maxReps })}</p>
+          {refEx && <p className="mt-2 text-[14px]" data-testid="calib-ref-chosen">{t('calib.ref.chosen', { name: refEx.name, view: viewName(view) })}</p>}
+          <div className="mt-2 flex flex-wrap gap-2">
+            <Button variant="ghost" size="sm" onClick={() => setPicking((p) => !p)} data-testid="calib-ref-pick">{t('calib.ref.pick')}</Button>
+            {refEx && <Button variant="ghost" size="sm" onClick={() => setRefEx(null)} data-testid="calib-ref-none">{t('calib.ref.none')}</Button>}
+          </div>
+          {picking && <CameraExerciseList onPick={pickRef} />}
         </div>
         <div className="mt-5 flex flex-wrap gap-2.5">
           <Button variant="primary" size="lg" onClick={start} data-testid="calib-start">{t('calib.start')}</Button>
@@ -267,13 +428,54 @@ export function CalibrationScreen() {
           </div>
         </div>
       )}
+      {stage === 'reps' && refEx && (
+        <div className="relative mt-auto px-3 pb-[max(1rem,env(safe-area-inset-bottom))]" data-testid="calib-reps">
+          <div className="rounded-[var(--radius-card)] border border-glass-border bg-[var(--k-cover)] px-4 pt-4 pb-3 shadow-[inset_0_1px_0_var(--glass-edge)]">
+            <p className="text-[20px] font-semibold">{t('calib.ref.repsTitle', { name: refEx.name, min: L.minReps, max: L.maxReps })}</p>
+            <p className="mt-1 text-[14px] text-ink-secondary">{t('calib.ref.repsHint')}</p>
+            <p className="mt-2 text-[15px]" data-testid="calib-reps-count" aria-live="polite">{t('calib.ref.count', { ok: okCount, min: L.minReps, max: L.maxReps })}</p>
+            <ul className="mt-1 text-[13px] text-ink-secondary">
+              {attempts.map((a) => (
+                <li key={a.n} data-testid={`calib-attempt-${a.n}`} className={a.ok ? '' : 'text-[var(--warning)]'}>{attemptText(a, t, L.maxReps)}</li>
+              ))}
+            </ul>
+            <div className="mt-3 flex flex-wrap justify-end gap-2">
+              <button type="button" onClick={retryReps} data-testid="calib-reps-retry" className="min-h-11 rounded-pill border border-line px-4 text-[13px]">{t('calib.ref.retry')}</button>
+              <button type="button" onClick={() => finishRepsRef.current()} disabled={okCount < L.minReps} data-testid="calib-reps-finish" className="k-action min-h-11 px-5 text-[14px] font-semibold disabled:opacity-50">{t('calib.ref.finish')}</button>
+            </div>
+          </div>
+        </div>
+      )}
       {stage === 'done' && record && (
         <div className="relative mt-auto px-3 pb-[max(1rem,env(safe-area-inset-bottom))]" data-testid="calib-done">
           <div className="rounded-[var(--radius-card)] border border-glass-border bg-[var(--k-cover)] px-4 pt-4 pb-3 shadow-[inset_0_1px_0_var(--glass-edge)]">
             <p className="flex items-center gap-2 text-[20px] font-semibold"><Check size={20} className="text-accent-text" aria-hidden />{t('calib.doneTitle')}</p>
             <p className="mt-1 text-[15px]">{t('calib.quality', { quality: pct(record.quality) })}</p>
             <p className="mt-1 text-[14px] text-ink-secondary">{t('calib.doneText', { view: viewName(record.view as View) })}</p>
+            {refResult && refEx && (
+              <div className="mt-3 border-t border-line pt-2" data-testid="calib-ref-result">
+                {refResult.reference ? (
+                  <>
+                    <p className="text-[15px] font-semibold">{t('calib.ref.doneTitle', { name: refEx.name })}</p>
+                    <p className="text-[14px]" data-testid="calib-ref-rom">{t('calib.ref.rom', { value: unitValue(refResult.reference.rom.mean, refResult.reference.unit, t, locale), u: unitValue(refResult.reference.rom.u, refResult.reference.unit, t, locale) })}</p>
+                    <p className="text-[14px]" data-testid="calib-ref-path">{t('calib.ref.path', { top: unitValue(refResult.reference.top.mean, refResult.reference.unit, t, locale), bottom: unitValue(refResult.reference.bottom.mean, refResult.reference.unit, t, locale) })}</p>
+                    {refResult.reference.firstShare && <p className="text-[14px]">{t('calib.ref.share', { share: formatNumber(refResult.reference.firstShare.mean * 100, locale, 0), u: formatNumber(refResult.reference.firstShare.u * 100, locale, 0) })}</p>}
+                    {refResult.reference.totalS && <p className="text-[14px]" data-testid="calib-ref-duration">{t('calib.ref.duration', { value: formatNumber(refResult.reference.totalS.mean, locale, 2), u: formatNumber(refResult.reference.totalS.u, locale, 2) })}</p>}
+                    <p className="text-[13px] text-ink-secondary">{t('calib.ref.used', { n: refResult.reference.n, rejected: refResult.reference.rejected })}</p>
+                    <p className="mt-1 text-[13px] text-ink-secondary" data-testid="calib-ref-basis">{t('calib.ref.basis')}</p>
+                  </>
+                ) : (
+                  <p className="text-[14px] text-[var(--warning)]" data-testid="calib-ref-failed">{t('calib.ref.failed', { ok: refResult.usable, min: L.minReps })}</p>
+                )}
+                <ul className="mt-1 text-[13px] text-ink-secondary">
+                  {refResult.attempts.map((a) => (
+                    <li key={a.n} data-testid={`calib-attempt-${a.n}`}>{attemptText(a, t, L.maxReps)}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <div className="mt-3 flex flex-wrap justify-end gap-2">
+              {refResult && <button type="button" onClick={retryReps} data-testid="calib-ref-retry" className="min-h-12 rounded-pill border border-line px-5 text-[15px]">{t('calib.ref.retry')}</button>}
               <button type="button" onClick={toIntro} data-testid="calib-discard" className="min-h-12 rounded-pill border border-line px-5 text-[15px]">{t('calib.discard')}</button>
               <button type="button" onClick={save} data-testid="calib-save" className="k-action min-h-12 px-6 text-[15px] font-semibold">{t('calib.save')}</button>
             </div>

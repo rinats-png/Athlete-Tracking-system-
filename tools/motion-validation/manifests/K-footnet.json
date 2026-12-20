@@ -1,0 +1,32 @@
+{
+  "schema": "kydon.datensatz-manifest.v1",
+  "kennung": "K-footnet",
+  "doi": "10.15125/BATH-00965",
+  "version": "2021-07-26",
+  "lizenz": "LGPL",
+  "abgerufen": "2026-12-20T11:28:06.568Z",
+  "dateien": [
+    {
+      "pfad": "README.md",
+      "groesse": 4641,
+      "sha256": "9dd19b51b772939174e2c5e5f98a88f90d08f1eec4f600a64490f363145be171",
+      "quellPruefsumme": "md5:078f7f862769118f7f18adc97b3b2346"
+    },
+    {
+      "pfad": "StepDetectionStudy-20210121T123804Z-001.zip",
+      "groesse": 716182198,
+      "sha256": "677e16f79476fc31df08cbc666fcc5f3edee2c63fbd7773cdb2e9bbf985bc06f",
+      "quellPruefsumme": "md5:2c04fe652c2edd61d75862aa87f09163",
+      "entfernt": {
+        "am": "2026-12-20T11:42:04.951Z",
+        "grund": "vollständig entpackt nach K-footnet/extracted/StepDetectionStudy-20210121T123804Z-001; Original-Prüfsumme bleibt dokumentiert, erneuter Download möglich"
+      }
+    },
+    {
+      "pfad": "Technical-Details.md",
+      "groesse": 1266,
+      "sha256": "0188f73172eff75a923c9567f665f872bd8262448e5ac05fcd5ad05d7258d978",
+      "quellPruefsumme": "md5:69c6cea1cb2d9da94e9941aef7e77cbd"
+    }
+  ]
+}

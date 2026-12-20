@@ -1,0 +1,50 @@
+{
+  "schema": "kydon.datensatz-manifest.v1",
+  "kennung": "F-ui-prmd",
+  "doi": "10.3390/data3010002",
+  "version": null,
+  "lizenz": "PDDL-1.0",
+  "abgerufen": "2026-12-20T11:41:46.429Z",
+  "dateien": [
+    {
+      "pfad": "Incorrect Movements.zip",
+      "groesse": 277872825,
+      "sha256": "039ffd9bf3d037e7b0971e28cf7c0410f6fed2f90e7d31f7122b2c7a9b036d95",
+      "quellPruefsumme": null,
+      "entfernt": {
+        "am": "2026-12-20T11:42:04.197Z",
+        "grund": "vollständig entpackt nach F-ui-prmd/extracted/Incorrect Movements; Original-Prüfsumme bleibt dokumentiert, erneuter Download möglich"
+      }
+    },
+    {
+      "pfad": "Incorrect Segmented Movements.zip",
+      "groesse": 213516724,
+      "sha256": "d886f76e5096e934f7200a9307a2ad29327ab396a3728439f8e9bcd4717ac154",
+      "quellPruefsumme": null,
+      "entfernt": {
+        "am": "2026-12-20T11:42:04.232Z",
+        "grund": "vollständig entpackt nach F-ui-prmd/extracted/Incorrect Segmented Movements; Original-Prüfsumme bleibt dokumentiert, erneuter Download möglich"
+      }
+    },
+    {
+      "pfad": "Movements.zip",
+      "groesse": 271174975,
+      "sha256": "b0d42b786f5e9bb7f7ab21a7e7fdf3aa06d192e25eaaaa4cdcf40932b90c19ed",
+      "quellPruefsumme": null,
+      "entfernt": {
+        "am": "2026-12-20T11:42:04.304Z",
+        "grund": "vollständig entpackt nach F-ui-prmd/extracted/Movements; Original-Prüfsumme bleibt dokumentiert, erneuter Download möglich"
+      }
+    },
+    {
+      "pfad": "Segmented Movements.zip",
+      "groesse": 206962745,
+      "sha256": "37478419e5bd6cdb814a94d1ec0fa0b2dfa6497cae03d25e1c2fbc51c676d721",
+      "quellPruefsumme": null,
+      "entfernt": {
+        "am": "2026-12-20T11:42:04.351Z",
+        "grund": "vollständig entpackt nach F-ui-prmd/extracted/Segmented Movements; Original-Prüfsumme bleibt dokumentiert, erneuter Download möglich"
+      }
+    }
+  ]
+}

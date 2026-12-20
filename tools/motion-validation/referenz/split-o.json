@@ -1,0 +1,40 @@
+{
+ "seed": 20261220,
+ "verfahren": "sortiert, mulberry32-Fisher-Yates, dann Test | Kalibrierung | Entwicklung",
+ "entwicklung": [
+  "Subject12",
+  "Subject13",
+  "Subject14",
+  "Subject15",
+  "Subject16",
+  "Subject17",
+  "Subject19",
+  "Subject2",
+  "Subject21",
+  "Subject22",
+  "Subject24",
+  "Subject25",
+  "Subject26",
+  "Subject28",
+  "Subject3",
+  "Subject4",
+  "Subject6",
+  "Subject9"
+ ],
+ "kalibrierung": [
+  "Subject1",
+  "Subject10",
+  "Subject18",
+  "Subject5"
+ ],
+ "test": [
+  "Subject11",
+  "Subject20",
+  "Subject23",
+  "Subject27",
+  "Subject7",
+  "Subject8"
+ ],
+ "datensatz": "O-dvj-vr (doi:10.5281/zenodo.25172972)",
+ "festgelegt": "2026-12-20, vor jeder Auswertung"
+}

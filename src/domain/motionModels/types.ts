@@ -53,6 +53,14 @@ export type RequirementId =
   | 'otherHandLow'
   | 'handsBelowHead'
   | 'upperArmInPlane'
+  // R12.19b
+  | 'armsSteady'
+  | 'stepStance'
+  | 'shouldersStill'
+  | 'handsFixed'
+  | 'handsNotOverhead'
+  | 'shouldersSink'
+  | 'hipStill'
 
 /**
  * Welcher Wert einer Wiederholung geprüft wird.
@@ -74,8 +82,10 @@ export type RequirementId =
  * - preTurnMax: größter Wert vom Start bis zum Umkehrpunkt (erster Weg). Für
  *   die Ausgangsstellung, wenn der Zyklus schon vor ihr beginnt (Arme hängen
  *   gestreckt, dann greifen sie die Stange über dem Kopf; R12.2b)
+ * - preTurnSpan: max − min vom Start bis zum Umkehrpunkt (erster Weg), z. B.
+ *   ob der Ellbogen beim Absenken in die Kniebeuge ruhig bleibt (R12.19b)
  */
-export type Take = 'start' | 'turn' | 'min' | 'max' | 'span' | 'rise' | 'drop' | 'end' | 'dropPerKnee' | 'afterMax' | 'preTurnMax'
+export type Take = 'start' | 'turn' | 'min' | 'max' | 'span' | 'rise' | 'drop' | 'end' | 'dropPerKnee' | 'afterMax' | 'preTurnMax' | 'preTurnSpan' | 'preTurnRise'
 
 export interface MotionRequirement {
   id: RequirementId
@@ -87,6 +97,32 @@ export interface MotionRequirement {
   basis: 'definition' | 'parameter'
   /** Begründung der Schwelle (Doku, Prüffall); kein Oberflächentext. */
   why: string
+  /**
+   * Perspektivabhängig (R12.19b): nur in diesen Ansichten auswerten (überwiegende
+   * Ansicht des Zyklus). In anderen Ansichten wird das Merkmal nicht bewertet
+   * (`met: null`, `skipped: 'view'`) und entscheidet nicht — die Wiederholung
+   * zählt, wenn sie sonst sicher erkannt ist. Ohne Angabe: jede Ansicht.
+   */
+  views?: readonly FrameView[]
+  /**
+   * Nicht messbar entscheidet nicht (R12.19b): fehlen die Punkte des Merkmals
+   * (z. B. verdeckte Hände bei einer Kniebeuge), zählt die Wiederholung, wenn
+   * alle anderen Merkmale erfüllt sind. Gemessen und nicht erfüllt lehnt ab.
+   * Für Merkmale, deren Punkte die Zählung selbst nicht braucht.
+   */
+  optional?: boolean
+  /**
+   * Nur Hinweis (R12.19b): wird gemessen und berichtet (`advisory: true`),
+   * entscheidet aber nie über die Zählung. Für Merkmale, die ein Bestandsprüffall
+   * als Pflicht ausschließt (Begründung in `why`).
+   */
+  advisory?: boolean
+  /**
+   * R12.19b: gleichbedeutendes Ersatzsignal, falls `signal` im ganzen Zyklus
+   * fehlt (z. B. `kneeHipRatio` für `kneeDominance`, wenn nur das Verhältnis
+   * geliefert wird).
+   */
+  orSignal?: SignalId
 }
 
 /** Eine Phase im Ablauf: alle Bedingungen gelten im selben Bild. */
@@ -152,7 +188,13 @@ export interface MotionModel {
 export type PerspectiveStage = 'zuverlaessig' | 'eingeschraenkteZusatzwerte' | 'eingeschraenktBeobachtbar' | 'nichtBewertbar'
 
 /** `oblique` (R12.2b): überwiegend schräg aufgenommen, das Modell trägt das nicht. */
-export type UnassessableReason = 'view' | 'oblique' | 'occluded' | 'lowVisibility' | 'fewFrames'
+/**
+ * `workingHandMissing` (R12.19b): einarmige Übung, in den meisten Bildern nur
+ * eine Hand erkannt, und diese erfüllt das Merkmal der Arbeitshand nicht —
+ * wahrscheinlich ist die Arbeitshand verdeckt (Hinweis «Arbeitshand nicht
+ * erkannt» statt «passt nicht»).
+ */
+export type UnassessableReason = 'view' | 'oblique' | 'occluded' | 'lowVisibility' | 'fewFrames' | 'workingHandMissing'
 export type CycleVerdict = 'counted' | 'rejected' | 'unassessable'
 
 export interface RequirementResult {
@@ -163,8 +205,14 @@ export interface RequirementResult {
   bound: number
   /** Gemessener Wert (gerundet); null = nicht messbar. */
   value: number | null
-  /** true erfüllt, false nicht erfüllt, null nicht messbar. */
+  /** true erfüllt, false nicht erfüllt, null nicht messbar bzw. nicht bewertet. */
   met: boolean | null
+  /** R12.19b: nicht bewertet, weil die Ansicht des Zyklus nicht passt (`MotionRequirement.views`). */
+  skipped?: 'view'
+  /** R12.19b: nur Hinweis, entscheidet nicht (`MotionRequirement.advisory`). */
+  advisory?: true
+  /** R12.19b: knapp verfehlt bei unsicheren Punkten (`UNCERTAIN_*` in evaluate.ts). */
+  uncertain?: true
 }
 
 /** Messqualität eines Zyklus. */
@@ -190,4 +238,13 @@ export interface CycleAssessment {
   fulfilment: number | null
   /** Perspektivstufe (R12.19a); fehlt bei Bewertungen von vor R12.19a. */
   perspective?: PerspectiveStage
+  /**
+   * Hinweise als Textschlüssel unter `motionModel.hint.<id>` (8 Sprachen), z. B.
+   * nicht erfüllte Hinweis-Merkmale (`advisory`) oder die fehlende Arbeitshand
+   * (R12.19b). Leer = keine. Entscheidet nicht über die Zählung.
+   */
+  hints?: HintId[]
 }
+
+/** Hinweisschlüssel (R12.19b), Text unter `motionModel.hint.<id>`. */
+export type HintId = 'notSeated' | 'hipMoves' | 'workingHandMissing' | 'uncertainPoints'

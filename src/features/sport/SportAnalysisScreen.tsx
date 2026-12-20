@@ -9,7 +9,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { combatBreakdown, hyroxBreakdown, type HyroxBreakdown, type CombatBreakdown } from '@/domain/raceSim'
 import { durabilityPoints, durabilitySeries } from '@/domain/durability'
-import { formatDate, formatDuration, formatNumber } from '@/lib/format'
+import { formatDate, formatDuration, formatNumber, formatSigned } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 /**
@@ -95,7 +95,7 @@ function HyroxPanels({ b }: { b: HyroxBreakdown }) {
       <Panel className="mb-4" data-testid="hyrox-runs">
         <PanelHeader
           title={t('sportAnalysis.hyrox.runDecayTitle')}
-          subtitle={t('sportAnalysis.hyrox.runDecay', { pct: `${b.runDecayPct > 0 ? '+' : ''}${formatNumber(b.runDecayPct, locale, 1)}` })}
+          subtitle={t('sportAnalysis.hyrox.runDecay', { pct: `${formatSigned(b.runDecayPct, locale, 1)}` })}
         />
         <div className="px-4 pb-3 pt-4">
           <Bars values={b.runs} label={t('sportAnalysis.hyrox.runsAria')} format={mmss} highlight={(i) => i >= 6} />
@@ -135,7 +135,7 @@ function HyroxPanels({ b }: { b: HyroxBreakdown }) {
                 {row.ownMedian != null &&
                   ` · ${t('sportAnalysis.hyrox.vsMedian', {
                     median: mmss(row.ownMedian),
-                    delta: `${(row.deltaPct ?? 0) > 0 ? '+' : ''}${formatNumber(row.deltaPct, locale, 1)}`,
+                    delta: `${formatSigned(row.deltaPct, locale, 1)}`,
                   })}`}
                 {' · '}
                 {t(`sportAnalysis.verdict.${row.verdict}`, { detectable: formatNumber(row.detectablePct, locale, 1) })}

@@ -34,3 +34,27 @@ public/mediapipe/
 
 # Arbeitskopien paralleler Stränge (lokal)
 .claude/worktrees/
+
+# R13: Rohdaten, Videos und Caches gehören nie ins Repo (Arbeitsbereich: $KYDON_DATEN,
+# Standard /home/user/kydon-daten). Schutz, falls ein Pfad versehentlich ins Repo zeigt.
+/kydon-daten/
+/_dvc-cache/
+/.dvc/cache/
+tools/motion-validation/**/*.mp4
+tools/motion-validation/**/*.mov
+tools/motion-validation/**/*.avi
+tools/motion-validation/**/*.webm
+tools/motion-validation/**/*.mkv
+tools/motion-validation/**/*.c3d
+tools/motion-validation/**/*.trc
+tools/motion-validation/**/*.h5
+tools/motion-validation/**/*.hdf5
+tools/motion-validation/**/*.npy
+tools/motion-validation/**/*.npz
+tools/motion-validation/**/*.zip
+tools/motion-validation/**/__pycache__/
+tools/motion-validation/**/*.MOV
+tools/motion-validation/**/*.rar
+tools/motion-validation/**/*.tar
+tools/motion-validation/**/*.mat
+tools/motion-validation/**/*.part

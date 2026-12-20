@@ -4700,13 +4700,26 @@
       "waiting": "not yet",
       "privacy": "Detection runs only on your device. No image and no video leaves the phone or is stored — only the numbers are saved.",
       "ofTarget": "of {{target}} reps",
-      "tempo": "Tempo per rep · relative",
+      "tempo": "Angular velocity per rep · relative",
       "estimate": "Estimate",
       "loss": "Tempo loss in this set so far −{{percent}} % (measurement error ±{{band}} percentage points). A comparison with other days only comes once your measurement error is known.",
       "gain": "Tempo in this set so far +{{percent}} % compared with the start of the set (measurement error ±{{band}} percentage points) – no tempo loss can be seen.",
       "lossNone": "Tempo appears from the second rep.",
       "lossNoise": "So far the difference is within the measurement error (±{{band}} percentage points) – no tempo loss can be seen.",
       "lossUnknown": "Tempo loss cannot be determined: too few reliably detected frames.",
+      "pace": {
+        "none": "Tempo comparison from the third rep on (start of set = the first two).",
+        "unknown": "Tempo not comparable: too few reliably detected frames or no reliable timing.",
+        "romReduced": "Range of motion reduced.",
+        "romIncreased": "Range of motion increased – tempo not comparable.",
+        "concentricLonger": "Lifting phase longer than at the start of the set.",
+        "faster": "Movement faster than at the start of the set.",
+        "slower": "Movement slower than at the start of the set.",
+        "within": "No clear change within the measurement uncertainty.",
+        "detailRom": "Range {{delta}} {{unit}} vs. the start of the set (measurement uncertainty ±{{u}} {{unit}}) – tempo is therefore not compared.",
+        "detailCon": "Lifting phase {{value}} s, start of set {{ref}} s: {{delta}} % (measurement uncertainty ±{{u}} %).",
+        "detailTotal": "Rep {{value}} s, start of set {{ref}} s: {{delta}} % (measurement uncertainty ±{{u}} %)."
+      },
       "startTitle": "Camera counts",
       "startIntro": "Pick an exercise. Phone on the floor, do your set — the camera counts the reps.",
       "pattern": {
@@ -4797,6 +4810,10 @@
         "eingeschraenkteZusatzwerte": "Extra values limited",
         "eingeschraenktBeobachtbar": "Partly observable",
         "nichtBewertbar": "Cannot be assessed"
+    },
+      "ref": {
+        "within": "Range within your reference (± {{u}}).",
+        "change": "Range compared with your reference: {{delta}} (± {{u}})."
       }
     },
     "clock": {
@@ -5102,7 +5119,14 @@
       "notTimed": "no time",
       "romError": "Range: reference reps {{reps}}, measurement error per rep at least ± {{u}} {{unit}}.",
       "romUnknown": "Range: measurement error cannot be determined – no comparison with the start of the set.",
-      "tempoNote": "Tempo as a percentage of the start of the set (faster of the first two reps).",
+      "tempoNote": "Angular velocity as a percentage of the start of the set (faster of the first two reps); it also depends on range of motion.",
+      "pace": {
+        "con": "Lifting s",
+        "ecc": "Lowering s",
+        "mean": "Avg {{unit}}/s",
+        "peak": "Max {{unit}}/s",
+        "note": "Angular velocity of the counted measure, relative only – not bar velocity. The measurement uncertainty is a lower bound."
+      },
       "hints": "Hints",
       "noHints": "No hints in this set.",
       "notCounted": "Not counted: {{count}}",
@@ -5122,7 +5146,23 @@
         "first": "first set",
         "notEnough": "too few reps"
       },
-      "done": "Use · {{count}}"
+      "done": "Use · {{count}}",
+      "ref": {
+        "title": "Against your reference",
+        "rom": {
+          "within": "Range within your reference: {{value}} vs {{ref}} (± {{u}}).",
+          "change": "Range compared with your reference: {{delta}} ({{value}} vs {{ref}}, ± {{u}})."
+        },
+        "tempo": {
+          "within": "{{metric}} within your reference: {{value}} s vs {{ref}} s (± {{u}}%).",
+          "change": "{{metric}} compared with your reference: {{delta}}% ({{value}} s vs {{ref}} s, ± {{u}}%)."
+        },
+        "metric": {
+          "concentricS": "Lifting phase",
+          "totalS": "Duration per rep"
+        },
+        "basis": "Reference from your calibration: your own execution as a basis for comparison, not a target. Only changes beyond the measurement error."
+      }
     }
   },
   "stage": {
@@ -5293,6 +5333,7 @@
       "loss": "Velocity loss in the set: −{{percent}} % (fastest vs last rep).",
       "lossBand": "Measurement error ±{{band}} percentage points.",
       "lossNoise": "The difference is within the measurement error (±{{band}} percentage points) – no velocity loss can be seen.",
+      "lossFastest": "The last rep was the fastest – no velocity loss.",
       "lossNone": "Velocity loss appears from two reps on.",
       "noCompare": "A comparison with other days comes only once the method has been checked against a measuring device.",
       "notDeterminable": "not determinable",
@@ -5424,6 +5465,7 @@
       "reps": "Reps: {{n}}",
       "loss": "Velocity loss −{{percent}} % (±{{band}})",
       "lossNoise": "Velocity loss within measurement error (±{{band}})",
+      "lossFastest": "Last rep fastest – no velocity loss",
       "velocity": "m/s, unverified: {{values}}"
     },
     "jump": {
@@ -5691,6 +5733,142 @@
       "2d": "2D (standard)",
       "raeumlich": "Spatial (experimental)",
       "adaptiv": "Adaptive (experimental)"
+  },
+    "guided": {
+      "title": "Guided test procedure",
+      "intro": "Fourteen steps for acceptance testing on the {{device}}. For each step: read the instructions, carry them out, record the result. The app captures measurements itself wherever the browser provides them.",
+      "progress": "{{touched}} of {{total}} worked on · {{passed}} passed · {{defect}} defect",
+      "open": "open",
+      "stepOf": "Step {{no}} of {{total}}",
+      "forStep": "For step {{no}} of the guided procedure: {{title}}",
+      "loading": "Loading exercises …",
+      "openCamera": "Open camera",
+      "startReps": "Prepare run ({{n}} reps)",
+      "auto": "Captured automatically",
+      "autoNone": "Nothing captured yet.",
+      "runs": "Runs",
+      "facings": "Cameras",
+      "reps": "Repetitions",
+      "repsValue": "detected {{detected}} · actual {{reference}}",
+      "exact": "Counted exactly",
+      "exactValue": "{{exact}} of {{runs}}",
+      "losses": "Tracking losses (count · duration)",
+      "lastAborted": "Last run was aborted.",
+      "note": "Note",
+      "prev": "Back",
+      "next": "Next",
+      "exportHint": "JSON contains all test mode data including the procedure; CSV has one row per step.",
+      "exportJson": "Procedure as JSON",
+      "exportCsv": "Procedure as CSV",
+      "reset": "Restart procedure",
+      "resetConfirm": "Delete all results of the procedure? Runs are kept.",
+      "verdict": {
+        "label": "Result",
+        "passed": "Passed",
+        "defect": "Defect",
+        "not_tested": "Not tested"
+      },
+      "cycles": {
+        "open": "Open camera (cycle {{n}})",
+        "count": "Cycles",
+        "countValue": "{{count}} of at least {{min}}",
+        "live": "Camera ran",
+        "liveValue": "{{live}} of {{count}}",
+        "heap": "JS memory on close (first / last / highest)",
+        "mb": "{{v}} MB",
+        "reached": "Minimum reached."
+      },
+      "bench": {
+        "hint": "Start the test in the “Camera performance” box with “Measure”; the results appear here.",
+        "notInBuild": "not included in the build"
+      },
+      "energy": {
+        "check": "Check what the browser offers",
+        "battery": "Battery interface",
+        "pressure": "CPU pressure (heat)",
+        "memory": "JS memory",
+        "temperature": "Temperature",
+        "available": "available",
+        "pressureValue": "{{n}} states, highest: {{max}}",
+        "none": "No measurement linked yet. First do a free measurement in the “Battery and heat” box or a run with “Record battery and heat”, then check again.",
+        "noTemp": "The browser does not expose a temperature. Please put adb values (dumpsys battery, dumpsys thermalservice) in the note."
+      },
+      "step": {
+        "camera_basic": {
+          "title": "Camera basics",
+          "how": "Open the camera and allow access. Check: the image appears and runs smoothly, the setup guide reacts, “Close camera” stops the camera (camera icon in the status bar disappears)."
+        },
+        "camera_switch": {
+          "title": "Front and rear camera",
+          "how": "Open the camera and switch between front and rear with the switch button. Finish one run with the front camera and one with the rear camera; the app records which camera ran. Check: mirrored in front, not mirrored at the rear."
+        },
+        "skeleton": {
+          "title": "Skeleton overlay",
+          "how": "Stand fully in frame and move slowly. Check: the skeleton sits on the body, follows without visible delay, is mirrored correctly and does not jump between left and right."
+        },
+        "squat": {
+          "title": "Squats",
+          "how": "Side-on to the camera, whole body in frame. Do the target reps, tap “Set done” and enter the number actually done. Do not use −1/+1: the difference is the result."
+        },
+        "push_up": {
+          "title": "Push-ups",
+          "how": "Side-on to the camera, phone at floor level. Do the target reps, tap “Set done” and enter the number actually done. Do not use −1/+1."
+        },
+        "biceps_curl": {
+          "title": "Biceps curls",
+          "how": "Side-on to the camera, arm clearly visible. Do the target reps, tap “Set done” and enter the number actually done. Do not use −1/+1."
+        },
+        "lunge": {
+          "title": "Lunges",
+          "how": "Side-on to the camera. Do the target reps, tap “Set done” and enter the number actually done. Note how you counted (per leg or per pair)."
+        },
+        "shoulder_press": {
+          "title": "Shoulder press",
+          "how": "Facing the camera, arms fully in frame. Do the target reps, tap “Set done” and enter the number actually done. Do not use −1/+1."
+        },
+        "bad_angle": {
+          "title": "Wrong camera angles",
+          "how": "Set up the camera wrongly on purpose: too close (head or feet cut off), steeply from above, steeply from below, landscape instead of portrait. One run per angle, angle in the note. Check: the setup guide reports it, nothing is miscounted."
+        },
+        "occlusion": {
+          "title": "Occlusions",
+          "how": "While counting, cover body parts: chair in front of the legs, arm behind the body, a second person walks through the frame. Check: no reps without movement, a hint appears."
+        },
+        "tracking_loss": {
+          "title": "Tracking loss",
+          "how": "While counting, step out of frame for a few seconds and come back. Check: the loss is shown and counting resumes correctly. The app records the number and duration of losses."
+        },
+        "open_close": {
+          "title": "Repeated opening and closing",
+          "how": "Open the camera, wait until the image is stable, close with “Close camera” — at least 20 times. The app counts the cycles and records whether the camera ran each time. Check: no hang, no black image, the phone does not get slower."
+        },
+        "model_compare": {
+          "title": "Model comparison lite / full / heavy",
+          "how": "In the “Camera performance” box tap “Measure” and stand still in frame for about 20 s. lite and full are measured with GPU and CPU. The heavy model is not included in the build and is shown as not available."
+        },
+        "energy": {
+          "title": "Power draw and heat",
+          "how": "Real browser values only. “Check what the browser offers” shows what this device provides. Then do a measurement as described in the guide (10 min camera counting or five video analyses) and check again; the latest measurement is taken over."
+        }
+      }
+    },
+    "features": {
+      "title": "Movement features",
+      "intro": "Mean ± measurement uncertainty across the reps of this run. Marked features are hidden in the normal view or shown only with a caveat.",
+      "status": {
+        "verlaesslich": "reliable",
+        "eingeschraenkt": "reliable with limits",
+        "nurPruefmodus": "test mode only – not a reliable measurement"
+      },
+      "deviation": "Deviation on the synthetic figure: up to {{max}} %, at 4 m {{at4}} % (side camera, {{from}}–{{to}} m; not checked on real recordings)",
+      "causes": "Causes: {{list}}",
+      "cause": {
+        "depthPlane": "feet not in the measuring image plane",
+        "depthDiff": "hand and foot at different distances from the camera",
+        "lateralOffset": "camera at an angle or hand beside the body",
+        "cameraHeight": "camera well above or below hip height",
+        "handNotBar": "the hand is measured, not the bar"
+      }
     }
   },
   "jump": {
@@ -5913,7 +6091,8 @@
       "fewFrames": "too few frames",
       "sequence": "sequence incomplete",
       "landing": "landing after the jump",
-      "oblique": "camera at an angle – place it exactly side-on or facing you"
+      "oblique": "camera at an angle – place it exactly side-on or facing you",
+      "workingHandMissing": "working hand not detected"
     },
     "req": {
       "trunkUpright": "upper body upright",
@@ -5945,7 +6124,20 @@
       "hipFollowsKnee": "hips lower with the knees",
       "otherHandLow": "other hand stays down",
       "handsBelowHead": "hands below head height",
-      "upperArmInPlane": "upper arm not towards the camera"
+      "upperArmInPlane": "upper arm not towards the camera",
+      "armsSteady": "arms steady",
+      "stepStance": "feet one behind the other",
+      "shouldersStill": "shoulders stay level",
+      "handsFixed": "hands stay on the bar",
+      "shouldersSink": "shoulders lower",
+      "hipStill": "hips stay still",
+      "handsNotOverhead": "hands not overhead"
+    },
+    "hint": {
+      "notSeated": "seated position not detected",
+      "hipMoves": "hips are moving too",
+      "workingHandMissing": "working hand not detected – turn your working side towards the camera",
+      "uncertainPoints": "some body points uncertain – rep not assessed"
     }
   },
   "motionTrend": {
@@ -6009,6 +6201,43 @@
     "save": "Save",
     "discard": "Discard",
     "link": "Calibrate the camera (optional)",
-    "linkDone": "Calibrated: {{views}}"
+    "linkDone": "Calibrated: {{views}}",
+    "ref": {
+      "title": "Reference reps (optional)",
+      "intro": "After standing still, do {{min}}–{{max}} reps of one exercise. KYDON keeps your own range of motion and movement course as a basis for comparing your sets – not as a correct ideal technique.",
+      "pick": "Choose exercise",
+      "none": "Without reference reps",
+      "chosen": "Exercise: {{name}} · view {{view}}",
+      "repsTitle": "Now {{min}}–{{max}} reps: {{name}}",
+      "repsHint": "Move as in your normal set. Unusable attempts are discarded with a reason.",
+      "count": "Usable: {{ok}} (needed {{min}}–{{max}})",
+      "finish": "Evaluate",
+      "retry": "Repeat",
+      "attemptOk": "Attempt {{n}}: used",
+      "attemptBad": "Attempt {{n}}: discarded – {{reason}}",
+      "reason": {
+        "notCounted": "not counted ({{why}})",
+        "untimed": "gap in detection, duration not measurable",
+        "lowQuality": "body points poorly visible",
+        "wrongView": "wrong view",
+        "romOutlier": "range of motion differs strongly from the others",
+        "tempoOutlier": "duration differs strongly from the others",
+        "extra": "more than {{max}} reps, not needed"
+      },
+      "doneTitle": "Reference recorded: {{name}}",
+      "failed": "Too few usable reps ({{ok}}, at least {{min}} needed). Repeat the recording or save only the starting position.",
+      "rom": "Your range of motion: {{value}} ± {{u}}",
+      "path": "Course: starting position {{top}}, turning point {{bottom}}",
+      "share": "First phase: {{share}} % of the duration (± {{u}})",
+      "duration": "Duration per rep: {{value}} s ± {{u}} s",
+      "used": "{{n}} reps used, {{rejected}} discarded",
+      "basis": "Basis for comparing your next sets of this exercise in this view – not a correct ideal technique.",
+      "savedItem": "Reference {{name}} ({{view}}): {{value}} ± {{u}}",
+      "reset": "Reset",
+      "unit": {
+        "deg": "{{v}}°",
+        "percent": "{{v}}%"
+      }
+    }
   }
 }

@@ -70,6 +70,7 @@ export function YearReviewScreen() {
         })
       : t('year.cardSentenceNone')
     drawPerformanceCard(canvas, {
+      locale,
       title: pick(sport?.name, locale) ?? t('year.generalProfile'),
       subtitle: String(review.year),
       score: score.value,

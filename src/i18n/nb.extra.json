@@ -4700,13 +4700,26 @@
       "waiting": "ikke ennå",
       "privacy": "Gjenkjenningen kjører bare på enheten din. Ingen bilder og ingen video forlater telefonen eller lagres — bare tallene lagres.",
       "ofTarget": "av {{target}} rep.",
-      "tempo": "Tempo per repetisjon · relativt",
+      "tempo": "Vinkelhastighet per repetisjon · relativ",
       "estimate": "Anslag",
       "loss": "Tempotap i settet så langt −{{percent}} % (målefeil ±{{band}} prosentpoeng). En sammenligning med andre dager kommer først når målefeilen din er kjent.",
       "gain": "Tempo i settet så langt +{{percent}} % sammenlignet med starten av settet (målefeil ±{{band}} prosentpoeng) – det er ikke noe synlig tempotap.",
       "lossNone": "Tempoet vises fra andre repetisjon.",
       "lossNoise": "Forskjellen ligger så langt innenfor målefeilen (±{{band}} prosentpoeng) – det er ikke noe synlig tempotap.",
       "lossUnknown": "Tempotap kan ikke bestemmes: for få sikkert gjenkjente bilder.",
+      "pace": {
+        "none": "Tempoet sammenlignes fra tredje repetisjon (starten av settet = de to første).",
+        "unknown": "Tempo kan ikke sammenlignes: for få sikkert gjenkjente bilder eller ingen pålitelig tid.",
+        "romReduced": "Bevegelsesutslag redusert.",
+        "romIncreased": "Bevegelsesutslag økt – tempo kan ikke sammenlignes.",
+        "concentricLonger": "Løftefasen er lengre enn ved starten av settet.",
+        "faster": "Bevegelsen er raskere enn ved starten av settet.",
+        "slower": "Bevegelsen er langsommere enn ved starten av settet.",
+        "within": "Ingen tydelig endring innenfor måleusikkerheten.",
+        "detailRom": "Utslag {{delta}} {{unit}} sammenlignet med starten av settet (måleusikkerhet ±{{u}} {{unit}}) – tempoet sammenlignes derfor ikke.",
+        "detailCon": "Løftefase {{value}} s, starten av settet {{ref}} s: {{delta}} % (måleusikkerhet ±{{u}} %).",
+        "detailTotal": "Repetisjon {{value}} s, starten av settet {{ref}} s: {{delta}} % (måleusikkerhet ±{{u}} %)."
+      },
       "startTitle": "Kameraet teller",
       "startIntro": "Velg en øvelse. Telefonen på gulvet, gjør settet — kameraet teller repetisjonene.",
       "pattern": {
@@ -4797,6 +4810,10 @@
         "eingeschraenkteZusatzwerte": "Ekstra verdier begrenset",
         "eingeschraenktBeobachtbar": "Delvis observerbar",
         "nichtBewertbar": "Kan ikke vurderes"
+    },
+      "ref": {
+        "within": "Utslag innenfor referansen din (± {{u}}).",
+        "change": "Utslag sammenlignet med referansen din: {{delta}} (± {{u}})."
       }
     },
     "clock": {
@@ -5102,7 +5119,14 @@
       "notTimed": "uten tid",
       "romError": "Utslag: referanse rep. {{reps}}, målefeil per repetisjon minst ± {{u}} {{unit}}.",
       "romUnknown": "Utslag: målefeilen kan ikke bestemmes – ingen sammenligning med starten av settet.",
-      "tempoNote": "Tempo i prosent av starten av settet (den raskeste av de to første repetisjonene).",
+      "tempoNote": "Vinkelhastighet i prosent av starten av settet (den raskeste av de to første repetisjonene); den avhenger også av bevegelsesutslaget.",
+      "pace": {
+        "con": "Løft s",
+        "ecc": "Senk s",
+        "mean": "Snitt {{unit}}/s",
+        "peak": "Maks {{unit}}/s",
+        "note": "Vinkelhastighet for den talte størrelsen, kun relativ – ikke stanghastighet. Måleusikkerheten er en nedre grense."
+      },
       "hints": "Hint",
       "noHints": "Ingen hint i dette settet.",
       "notCounted": "Ikke telt: {{count}}",
@@ -5122,7 +5146,23 @@
         "first": "første sett",
         "notEnough": "for få repetisjoner"
       },
-      "done": "Overfør · {{count}}"
+      "done": "Overfør · {{count}}",
+      "ref": {
+        "title": "Mot referansen din",
+        "rom": {
+          "within": "Utslag innenfor referansen din: {{value}} mot {{ref}} (± {{u}}).",
+          "change": "Utslag sammenlignet med referansen din: {{delta}} ({{value}} mot {{ref}}, ± {{u}})."
+        },
+        "tempo": {
+          "within": "{{metric}} innenfor referansen din: {{value}} s mot {{ref}} s (± {{u}} %).",
+          "change": "{{metric}} sammenlignet med referansen din: {{delta}} % ({{value}} s mot {{ref}} s, ± {{u}} %)."
+        },
+        "metric": {
+          "concentricS": "Løftefase",
+          "totalS": "Varighet per repetisjon"
+        },
+        "basis": "Referanse fra kalibreringen din: din egen utførelse som sammenligningsgrunnlag, ikke et krav. Bare endringer utover målefeilen."
+      }
     }
   },
   "stage": {
@@ -5293,6 +5333,7 @@
       "loss": "Hastighetstap i settet: −{{percent}} % (raskeste mot siste repetisjon).",
       "lossBand": "Målefeil ±{{band}} prosentpoeng.",
       "lossNoise": "Forskjellen ligger innenfor målefeilen (±{{band}} prosentpoeng) – det sees ikke noe hastighetstap.",
+      "lossFastest": "Den siste repetisjonen var den raskeste – ikke noe hastighetstap.",
       "lossNone": "Hastighetstapet vises fra to repetisjoner.",
       "noCompare": "En sammenligning med andre dager kommer først når metoden er kontrollert mot et måleinstrument.",
       "notDeterminable": "kan ikke bestemmes",
@@ -5424,6 +5465,7 @@
       "reps": "Repetisjoner: {{n}}",
       "loss": "Hastighetstap −{{percent}} % (±{{band}})",
       "lossNoise": "Hastighetstap innenfor målefeilen (±{{band}})",
+      "lossFastest": "Siste repetisjon raskest – ikke noe hastighetstap",
       "velocity": "m/s, ikke kontrollert: {{values}}"
     },
     "jump": {
@@ -5691,6 +5733,142 @@
       "2d": "2D (standard)",
       "raeumlich": "Romlig (eksperimentell)",
       "adaptiv": "Adaptiv (eksperimentell)"
+  },
+    "guided": {
+      "title": "Veiledet testforløp",
+      "intro": "Fjorten trinn for godkjenning på {{device}}. For hvert trinn: les veiledningen, utfør den, noter resultatet. Appen registrerer selv målinger så langt nettleseren leverer dem.",
+      "progress": "{{touched}} av {{total}} behandlet · {{passed}} bestått · {{defect}} mangel",
+      "open": "åpen",
+      "stepOf": "Trinn {{no}} av {{total}}",
+      "forStep": "For trinn {{no}} i det veiledede forløpet: {{title}}",
+      "loading": "Øvelser lastes inn …",
+      "openCamera": "Åpne kamera",
+      "startReps": "Forbered gjennomløp ({{n}} repetisjoner)",
+      "auto": "Registrert automatisk",
+      "autoNone": "Ingenting registrert ennå.",
+      "runs": "Gjennomløp",
+      "facings": "Kameraer",
+      "reps": "Repetisjoner",
+      "repsValue": "gjenkjent {{detected}} · faktisk {{reference}}",
+      "exact": "Telt nøyaktig",
+      "exactValue": "{{exact}} av {{runs}}",
+      "losses": "Sporingstap (antall · varighet)",
+      "lastAborted": "Siste gjennomløp ble avbrutt.",
+      "note": "Notat",
+      "prev": "Tilbake",
+      "next": "Videre",
+      "exportHint": "JSON inneholder alle data fra testmodus inkludert forløpet; CSV én rad per trinn.",
+      "exportJson": "Forløp som JSON",
+      "exportCsv": "Forløp som CSV",
+      "reset": "Start forløpet på nytt",
+      "resetConfirm": "Slette alle resultater i forløpet? Gjennomløp beholdes.",
+      "verdict": {
+        "label": "Resultat",
+        "passed": "Bestått",
+        "defect": "Mangel",
+        "not_tested": "Ikke testet"
+      },
+      "cycles": {
+        "open": "Åpne kamera (syklus {{n}})",
+        "count": "Sykluser",
+        "countValue": "{{count}} av minst {{min}}",
+        "live": "Kameraet kjørte",
+        "liveValue": "{{live}} av {{count}}",
+        "heap": "JS-minne ved lukking (første / siste / høyeste)",
+        "mb": "{{v}} MB",
+        "reached": "Minimum nådd."
+      },
+      "bench": {
+        "hint": "Start testen i boksen «Kameraytelse» med «Mål»; måleverdiene vises her.",
+        "notInBuild": "ikke med i bygget"
+      },
+      "energy": {
+        "check": "Sjekk nettleserens tilbud",
+        "battery": "Batterigrensesnitt",
+        "pressure": "CPU-trykk (varme)",
+        "memory": "JS-minne",
+        "temperature": "Temperatur",
+        "available": "tilgjengelig",
+        "pressureValue": "{{n}} tilstander, høyeste: {{max}}",
+        "none": "Ingen måling overtatt ennå. Først en fri måling i boksen «Batteri og varme» eller et gjennomløp med «Registrer batteri og varme», sjekk deretter på nytt.",
+        "noTemp": "Nettleseren oppgir ingen temperatur. Skriv verdier fra adb (dumpsys battery, dumpsys thermalservice) i notatet."
+      },
+      "step": {
+        "camera_basic": {
+          "title": "Kameraets grunnfunksjon",
+          "how": "Åpne kameraet og tillat tilgang. Sjekk: bildet vises og går jevnt, oppstillingshjelpen reagerer, «Lukk kamera» stopper kameraet (kameraikonet i statuslinjen forsvinner)."
+        },
+        "camera_switch": {
+          "title": "Front- og bakkamera",
+          "how": "Åpne kameraet og bytt mellom front og bak med bytteknappen. Fullfør ett gjennomløp med frontkameraet og ett med bakkameraet; appen registrerer hvilket kamera som kjørte. Sjekk: speilvendt foran, ikke speilvendt bak."
+        },
+        "skeleton": {
+          "title": "Skjelettvisning",
+          "how": "Still deg helt i bildet og beveg deg langsomt. Sjekk: skjelettet ligger på kroppen, følger uten synlig forsinkelse, er riktig speilvendt og hopper ikke mellom venstre og høyre."
+        },
+        "squat": {
+          "title": "Knebøy",
+          "how": "Fra siden mot kameraet, hele kroppen i bildet. Utfør angitt antall, trykk «Sett ferdig» og skriv inn antallet som faktisk ble gjort. Ikke bruk −1/+1: avviket er resultatet."
+        },
+        "push_up": {
+          "title": "Armhevinger",
+          "how": "Fra siden, telefonen i gulvhøyde. Utfør angitt antall, trykk «Sett ferdig» og skriv inn antallet som faktisk ble gjort. Ikke bruk −1/+1."
+        },
+        "biceps_curl": {
+          "title": "Bicepscurl",
+          "how": "Fra siden, armen godt synlig. Utfør angitt antall, trykk «Sett ferdig» og skriv inn antallet som faktisk ble gjort. Ikke bruk −1/+1."
+        },
+        "lunge": {
+          "title": "Utfall",
+          "how": "Fra siden mot kameraet. Utfør angitt antall, trykk «Sett ferdig» og skriv inn antallet som faktisk ble gjort. Skriv i notatet hvordan det ble telt (per bein eller per par)."
+        },
+        "shoulder_press": {
+          "title": "Skulderpress",
+          "how": "Rett mot kameraet, armene helt i bildet. Utfør angitt antall, trykk «Sett ferdig» og skriv inn antallet som faktisk ble gjort. Ikke bruk −1/+1."
+        },
+        "bad_angle": {
+          "title": "Feil kameravinkler",
+          "how": "Still kameraet bevisst feil: for nær (hode eller føtter kuttet), sterkt ovenfra, sterkt nedenfra, liggende i stedet for stående. Ett gjennomløp per vinkel, vinkelen i notatet. Sjekk: oppstillingshjelpen melder det, det telles ikke feil."
+        },
+        "occlusion": {
+          "title": "Tildekking",
+          "how": "Dekk til kroppsdeler under tellingen: stol foran beina, arm bak kroppen, en annen person går gjennom bildet. Sjekk: ingen repetisjoner uten bevegelse, en melding vises."
+        },
+        "tracking_loss": {
+          "title": "Sporingstap",
+          "how": "Gå ut av bildet noen sekunder under tellingen og kom tilbake. Sjekk: tapet vises, og tellingen fortsetter riktig etterpå. Appen registrerer antall og varighet av tapene."
+        },
+        "open_close": {
+          "title": "Gjentatt åpning og lukking",
+          "how": "Åpne kameraet, vent til bildet står, lukk med «Lukk kamera» — minst 20 ganger. Appen teller syklusene og registrerer om kameraet kjørte hver gang. Sjekk: ingen heng, ikke svart bilde, telefonen blir ikke tregere."
+        },
+        "model_compare": {
+          "title": "Modellsammenligning lite / full / heavy",
+          "how": "Trykk «Mål» i boksen «Kameraytelse» og stå stille i bildet i ca. 20 s. lite og full måles med GPU og CPU. Modellen heavy er ikke med i bygget og vises som ikke tilgjengelig."
+        },
+        "energy": {
+          "title": "Strømforbruk og varme",
+          "how": "Bare ekte nettleserverdier. «Sjekk nettleserens tilbud» viser hva denne enheten leverer. Deretter en måling etter veiledningen (10 min kameratelling eller fem videoanalyser) og sjekk på nytt; den nyeste målingen overtas."
+        }
+      }
+    },
+    "features": {
+      "title": "Bevegelsestrekk",
+      "intro": "Snitt ± måleusikkerhet over repetisjonene i denne gjennomkjøringen. Merkede trekk vises ikke i vanlig visning eller bare med forbehold.",
+      "status": {
+        "verlaesslich": "pålitelig",
+        "eingeschraenkt": "begrenset pålitelig",
+        "nurPruefmodus": "bare testmodus – ingen pålitelig måleverdi"
+      },
+      "deviation": "Avvik på den kunstige figuren: høyst {{max}} %, ved 4 m {{at4}} % (kamera fra siden, {{from}}–{{to}} m; ikke prøvd på ekte opptak)",
+      "causes": "Årsaker: {{list}}",
+      "cause": {
+        "depthPlane": "føttene ikke i målingens bildeplan",
+        "depthDiff": "hånd og fot i ulik avstand fra kameraet",
+        "lateralOffset": "kameraet på skrå eller hånden ved siden av kroppen",
+        "cameraHeight": "kameraet godt over eller under hoftehøyde",
+        "handNotBar": "hånden måles, ikke stangen"
+      }
     }
   },
   "jump": {
@@ -5913,7 +6091,8 @@
       "fewFrames": "for få bilder",
       "sequence": "forløp ufullstendig",
       "landing": "landing etter hoppet",
-      "oblique": "kameraet står på skrå – still det nøyaktig fra siden eller forfra"
+      "oblique": "kameraet står på skrå – still det nøyaktig fra siden eller forfra",
+      "workingHandMissing": "arbeidshånd ikke gjenkjent"
     },
     "req": {
       "trunkUpright": "overkropp oppreist",
@@ -5945,7 +6124,20 @@
       "hipFollowsKnee": "hoften senkes med kneet",
       "otherHandLow": "den andre hånden blir nede",
       "handsBelowHead": "hender under hodehøyde",
-      "upperArmInPlane": "overarm ikke mot kameraet"
+      "upperArmInPlane": "overarm ikke mot kameraet",
+      "armsSteady": "armene i ro",
+      "stepStance": "føttene bak hverandre",
+      "shouldersStill": "skuldrene blir i høyde",
+      "handsFixed": "hendene blir på stanga",
+      "shouldersSink": "skuldrene senkes",
+      "hipStill": "hoften i ro",
+      "handsNotOverhead": "hendene ikke over hodet"
+    },
+    "hint": {
+      "notSeated": "sittestilling ikke gjenkjent",
+      "hipMoves": "hoften beveger seg med",
+      "workingHandMissing": "arbeidshånd ikke gjenkjent – vend arbeidssiden mot kameraet",
+      "uncertainPoints": "enkelte kroppspunkter usikre – repetisjonen ikke vurdert"
     }
   },
   "motionTrend": {
@@ -6009,6 +6201,43 @@
     "save": "Lagre",
     "discard": "Forkast",
     "link": "Kalibrer kameraet (frivillig)",
-    "linkDone": "Kalibrert: {{views}}"
+    "linkDone": "Kalibrert: {{views}}",
+    "ref": {
+      "title": "Referanserepetisjoner (valgfritt)",
+      "intro": "Gjør etter den rolige stillingen {{min}}–{{max}} repetisjoner av én øvelse. KYDON lagrer ditt eget bevegelsesutslag og forløp som sammenligningsgrunnlag for settene dine – ikke som korrekt idealutførelse.",
+      "pick": "Velg øvelse",
+      "none": "Uten referanserepetisjoner",
+      "chosen": "Øvelse: {{name}} · visning {{view}}",
+      "repsTitle": "Nå {{min}}–{{max}} repetisjoner: {{name}}",
+      "repsHint": "Beveg deg som i ditt vanlige sett. Ubrukelige forsøk forkastes med begrunnelse.",
+      "count": "Brukbare: {{ok}} (trengs {{min}}–{{max}})",
+      "finish": "Evaluer",
+      "retry": "Gjenta",
+      "attemptOk": "Forsøk {{n}}: brukt",
+      "attemptBad": "Forsøk {{n}}: forkastet – {{reason}}",
+      "reason": {
+        "notCounted": "ikke telt ({{why}})",
+        "untimed": "hull i gjenkjenningen, varighet kan ikke måles",
+        "lowQuality": "kroppspunkter dårlig synlige",
+        "wrongView": "feil visning",
+        "romOutlier": "bevegelsesutslaget avviker mye fra de andre",
+        "tempoOutlier": "varigheten avviker mye fra de andre",
+        "extra": "mer enn {{max}} repetisjoner, ikke nødvendig"
+      },
+      "doneTitle": "Referanse tatt opp: {{name}}",
+      "failed": "For få brukbare repetisjoner ({{ok}}, minst {{min}} trengs). Gjenta opptaket eller lagre bare utgangsstillingen.",
+      "rom": "Ditt eget bevegelsesutslag: {{value}} ± {{u}}",
+      "path": "Forløp: utgangsstilling {{top}}, vendepunkt {{bottom}}",
+      "share": "Første fase: {{share}} % av varigheten (± {{u}})",
+      "duration": "Varighet per repetisjon: {{value}} s ± {{u}} s",
+      "used": "{{n}} repetisjoner brukt, {{rejected}} forkastet",
+      "basis": "Sammenligningsgrunnlag for dine neste sett av denne øvelsen i denne visningen – ikke en korrekt idealutførelse.",
+      "savedItem": "Referanse {{name}} ({{view}}): {{value}} ± {{u}}",
+      "reset": "Tilbakestill",
+      "unit": {
+        "deg": "{{v}}°",
+        "percent": "{{v}} %"
+      }
+    }
   }
 }

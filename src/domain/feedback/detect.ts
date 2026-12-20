@@ -16,6 +16,8 @@
  */
 import { ANGLES, anglePoints, type BodyPoint, type CameraExercise, type TechniqueCriterion } from '@/data/cameraExercises'
 import type { CameraVelocityLoss, Rep, SkippedCycle } from '@/domain/repCounter'
+import type { TempoBands } from '@/domain/repTempo'
+import type { ReferenceRepsV1 } from '@/domain/referenceReps'
 import type { CycleAssessment } from '@/domain/motionModels/types'
 import { SIGNAL_POINTS } from '@/domain/motionModels/signals'
 import type { BiomechView, Observation } from '@/domain/biomech/types'
@@ -26,12 +28,24 @@ import { MIN_OBSERVATION_QUALITY, UNCERTAIN_FACTOR } from './catalog'
 import type { CatalogHintId, HintCandidate, HintId } from './types'
 
 export interface DetectInput {
-  rule: Pick<CameraExercise, 'id' | 'view' | 'count' | 'conditions'>
+  rule: Pick<CameraExercise, 'id' | 'view' | 'count' | 'conditions'> & Partial<Pick<CameraExercise, 'firstPhase'>>
   reps: readonly Rep[]
   skipped: readonly SkippedCycle[]
   /** Rauschen des Rohwerts der Zählgröße (`counterQuality().noiseDeg`), Einheit der Zählgröße; null = unbekannt. */
   noise: number | null
   velocityLoss: CameraVelocityLoss | null
+  /**
+   * Messunsicherheit der Tempokenngrößen (R12.19c, `tempoBandsFor`); teuer,
+   * der Aufrufer rechnet sie einmal je Satz. Ohne sie: Tempo «nicht bestimmbar».
+   */
+  tempoBands?: TempoBands | null
+  /**
+   * Eigene Referenzwiederholungen aus der Kalibrierung (R12.19c,
+   * `domain/referenceReps.ts`) für genau diese Übung, Ansicht und dieses
+   * Modell; Vergleichsbasis, keine Idealausführung. Ohne sie entfällt der
+   * Vergleich.
+   */
+  reference?: ReferenceRepsV1 | null
   /** Jetzt (s, Zeitbasis des Zählers); für Hinweise ohne Wiederholung (Licht). */
   t?: number
   /** Sekunden ohne Unterbrechung zu dunkel (die Oberfläche misst die Helligkeit); 0 = ausreichend. */

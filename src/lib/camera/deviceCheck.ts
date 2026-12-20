@@ -6,6 +6,9 @@ import type { RawCapture, TelemetryStage, TelemetrySummary } from './telemetry'
 import type { NoiseSummary } from './noise'
 import type { CameraSettings } from './settings'
 import type { BatterySnapshot, EnergyRecord, EnergySession } from './energy'
+import type { BenchResult } from './adaptive'
+import { PROTOCOL_STEPS, cycleSummary, facingsSeen, repsSummary, type BenchEntry, type DeviceProtocol, type RunLink } from '@/domain/deviceProtocol'
+import type { MotionSetSummaryV1 } from '@/domain/motionRecord'
 
 /**
  * Echtgeräte-Prüfmodus (R12.17): ein Durchgang = eine Übung mit vorgegebener
@@ -102,6 +105,12 @@ export interface DeviceCheckRun {
   raw?: RawCapture | null
   /** R12.16 Teil 2: Akku, CPU-Druck und Bildrate über die Zeit (nur wenn mitgeschrieben; `energy.ts`). */
   energy?: EnergyRecord | null
+  /**
+   * R12.19i: Bewegungsmerkmale des Durchgangs (verdichtet wie in den
+   * Bewegungsdaten), auch die, die die Nutzeransicht nicht zeigt
+   * (`featureStatus` in `domain/biomech/release.ts`).
+   */
+  features?: MotionSetSummaryV1['feat'] | null
 }
 
 export const runDevice = (d: DeviceInfo | null): RunDevice | null =>
@@ -170,9 +179,11 @@ export interface DeviceCheckExport {
   stills?: StillRun[]
   /** R12.16 Teil 2: freie Messungen «Akku und Wärme» (z. B. mehrere Videoanalysen hintereinander). */
   energy?: EnergySession[]
+  /** R12.19d: geführter Testablauf (Urteile, Notizen, erfasste Messwerte je Schritt). */
+  protocol?: DeviceProtocol | null
 }
 
-export function buildExport(runs: readonly DeviceCheckRun[], device: DeviceInfo | null, exportedAt: string, appVersion: string, extra: { camera?: CameraSettings | null; stills?: readonly StillRun[]; energy?: readonly EnergySession[] } = {}): DeviceCheckExport {
+export function buildExport(runs: readonly DeviceCheckRun[], device: DeviceInfo | null, exportedAt: string, appVersion: string, extra: { camera?: CameraSettings | null; stills?: readonly StillRun[]; energy?: readonly EnergySession[]; protocol?: DeviceProtocol | null } = {}): DeviceCheckExport {
   return {
     format: DEVICE_CHECK_FORMAT,
     version: DEVICE_CHECK_VERSION,
@@ -184,6 +195,7 @@ export function buildExport(runs: readonly DeviceCheckRun[], device: DeviceInfo 
     camera: extra.camera ?? null,
     stills: (extra.stills ?? []).map((r) => ({ ...r })),
     energy: (extra.energy ?? []).map((r) => ({ ...r })),
+    protocol: extra.protocol ?? null,
   }
 }
 
@@ -391,5 +403,144 @@ export function runsToCsv(runs: readonly DeviceCheckRun[]): string {
   return [CSV_COLUMNS.join(','), ...rows].join('\r\n')
 }
 
+// ---------------------------------------------------------------------------
+// Geführter Testablauf (R12.19d): Abschriften und CSV. Fachlogik in
+// `domain/deviceProtocol.ts`; hier nur die Brücke zu den Messdaten der Kamera.
+
+/** Kurze Abschrift eines Durchgangs für den Schritt des Ablaufs. */
+export function runLink(r: DeviceCheckRun): RunLink {
+  return {
+    runId: r.id,
+    at: r.startedAt,
+    ruleId: r.exercise.ruleId,
+    status: r.result.status,
+    facing: r.camera?.facingMode ?? null,
+    autoReps: r.result.autoReps,
+    referenceReps: r.reference.reps,
+    countError: r.result.countError,
+    inferenceFps: r.telemetry.inferenceFps,
+    poseShare: r.telemetry.poseShare,
+    trackingLosses: r.telemetry.trackingLosses,
+    lostS: r.telemetry.lostS,
+    model: r.pipeline.pose?.model ?? null,
+    delegate: r.pipeline.pose?.delegate ?? null,
+  }
+}
+
+/**
+ * Modelle, die der Vergleich nennt. Der Bau enthält nur lite und full
+ * (`public/models`); «heavy» steht deshalb als nicht verfügbar da — nicht
+ * gemessen, nicht geschätzt.
+ */
+export const PROTOCOL_MODELS = ['lite', 'full', 'heavy'] as const
+
+export function benchEntries(results: readonly BenchResult[]): BenchEntry[] {
+  const out: BenchEntry[] = results.map((r) => ({
+    model: r.model,
+    delegate: r.delegate,
+    resolution: r.resolution,
+    available: r.error == null,
+    inferenceFps: r.inferenceFps,
+    procMsMedian: r.procMs?.median ?? null,
+    procMsP95: r.procMs?.p95 ?? null,
+    poseShare: r.poseShare,
+    loadMs: r.loadMs,
+    error: r.error,
+  }))
+  for (const m of PROTOCOL_MODELS) {
+    if (!out.some((e) => e.model === m))
+      out.push({ model: m, delegate: null, resolution: null, available: false, inferenceFps: null, procMsMedian: null, procMsP95: null, poseShare: null, loadMs: null, error: 'not_in_build' })
+  }
+  return out
+}
+
+/** Spalten der Ablauf-CSV (eine Zeile je Schritt), Reihenfolge fest. */
+export const PROTOCOL_CSV_COLUMNS = [
+  'protocol_id',
+  'device',
+  'step_no',
+  'step_id',
+  'verdict',
+  'note',
+  'updated_at',
+  'runs',
+  'run_ids',
+  'facings',
+  'auto_reps',
+  'reference_reps',
+  'exact_runs',
+  'over_counted',
+  'under_counted',
+  'inference_fps_last',
+  'pose_share_last',
+  'tracking_losses_last',
+  'model_last',
+  'cycles',
+  'cycles_live',
+  'cycles_failed',
+  'heap_first_mb',
+  'heap_last_mb',
+  'heap_max_mb',
+  'bench',
+  'battery_api',
+  'pressure_api',
+  'memory_api',
+  'energy_source',
+  'battery_start_pct',
+  'battery_end_pct',
+  'pressure_states',
+  'pressure_max',
+] as const
+
+export function protocolToCsv(p: DeviceProtocol): string {
+  const rows = PROTOCOL_STEPS.map((def) => {
+    const s = p.steps[def.id]
+    const reps = repsSummary(s.runs)
+    const last = s.runs.at(-1) ?? null
+    const cyc = s.cycles.length ? cycleSummary(s.cycles, def.minCycles ?? 0) : null
+    const en = s.energy
+    const cells: Record<(typeof PROTOCOL_CSV_COLUMNS)[number], unknown> = {
+      protocol_id: p.id,
+      device: p.device,
+      step_no: def.no,
+      step_id: def.id,
+      verdict: s.verdict,
+      note: s.note,
+      updated_at: s.updatedAt ?? '',
+      runs: s.runs.length,
+      run_ids: s.runs.map((r) => r.runId).join(' '),
+      facings: facingsSeen(s.runs).join(' '),
+      auto_reps: def.kind === 'reps' && reps.runs ? reps.detectedReps : '',
+      reference_reps: def.kind === 'reps' && reps.runs ? reps.referenceReps : '',
+      exact_runs: def.kind === 'reps' && reps.runs ? reps.exact : '',
+      over_counted: def.kind === 'reps' && reps.runs ? reps.overCounted : '',
+      under_counted: def.kind === 'reps' && reps.runs ? reps.underCounted : '',
+      inference_fps_last: r1(last?.inferenceFps),
+      pose_share_last: r3(last?.poseShare),
+      tracking_losses_last: last?.trackingLosses ?? '',
+      model_last: last?.model ? `${last.model}:${last.delegate ?? ''}` : '',
+      cycles: cyc?.count ?? '',
+      cycles_live: cyc?.live ?? '',
+      cycles_failed: cyc?.failed ?? '',
+      heap_first_mb: cyc ? (cyc.heapFirstMb == null ? 'unavailable' : r1(cyc.heapFirstMb)) : '',
+      heap_last_mb: cyc ? (cyc.heapLastMb == null ? 'unavailable' : r1(cyc.heapLastMb)) : '',
+      heap_max_mb: cyc ? (cyc.heapMaxMb == null ? 'unavailable' : r1(cyc.heapMaxMb)) : '',
+      bench: s.bench
+        ? s.bench.map((b) => (b.available ? `${b.model}:${b.delegate}:${b.resolution}:fps=${r1(b.inferenceFps)}:p50=${r1(b.procMsMedian)}:p95=${r1(b.procMsP95)}` : `${b.model}:${b.delegate ?? '-'}:unavailable`)).join(' | ')
+        : '',
+      battery_api: en?.battery ?? '',
+      pressure_api: en?.pressure ?? '',
+      memory_api: en?.memory ?? '',
+      energy_source: en?.source ? `${en.source.kind}:${en.source.id}` : '',
+      battery_start_pct: en ? (en.batteryStartPct ?? (en.battery === 'unavailable' ? 'unavailable' : '')) : '',
+      battery_end_pct: en ? (en.batteryEndPct ?? (en.battery === 'unavailable' ? 'unavailable' : '')) : '',
+      pressure_states: en ? (en.pressureStates ?? (en.pressure === 'unavailable' ? 'unavailable' : '')) : '',
+      pressure_max: en?.pressureMax ?? '',
+    }
+    return PROTOCOL_CSV_COLUMNS.map((c) => cell(cells[c])).join(',')
+  })
+  return [PROTOCOL_CSV_COLUMNS.join(','), ...rows].join('\r\n')
+}
+
 /** Dateiname mit Datum und Uhrzeit (Ortszeit wird übergeben, kein Doppelpunkt). */
-export const exportFileName = (stamp: string, ext: 'json' | 'csv') => `kydon-pruefmodus-${stamp.replace(/[:.]/g, '-')}.${ext}`
+export const exportFileName = (stamp: string, ext: 'json' | 'csv', kind: 'pruefmodus' | 'pruefablauf' = 'pruefmodus') => `kydon-${kind}-${stamp.replace(/[:.]/g, '-')}.${ext}`

@@ -1695,6 +1695,26 @@ export function analyzeBarPath(track: PlateTrack, opts: AnalyzeOptions = {}): Ba
 }
 
 /**
+ * Zeile zum Tempoverlust der Hantel (Auswertung und gespeicherter Eintrag,
+ * R12.19c). Bezug ist die schnellste Wiederholung, der Verlust also ≥ 0.
+ * War die letzte selbst die schnellste (Verlust 0, Band 0), stand vorher
+ * «Tempoverlust im Messfehler (±0)» — jetzt `fastest`. Ein negativer Wert
+ * (nur aus fremden Daten möglich) gilt ebenso: die letzte war nicht langsamer.
+ */
+export type BarLossLine =
+  | { key: 'fastest' }
+  | { key: 'noise'; band: number }
+  | { key: 'loss'; percent: number; band: number }
+  | { key: 'lastUnmeasured' | 'fewReps' | 'none' }
+
+export function barLossLine(loss: RepCompare | null, omit: BarPathResult['velocityLossOmit'] = null): BarLossLine {
+  if (!loss) return { key: omit ?? 'none' }
+  if (loss.percent <= 0) return { key: 'fastest' }
+  if (loss.withinNoise) return { key: 'noise', band: loss.bandPct }
+  return { key: 'loss', percent: loss.percent, band: loss.bandPct }
+}
+
+/**
  * Vergleich von Wiederholungen eines Satzes: je gemessener Wiederholung der
  * Verlust gegen die schnellste mit Band (Regel 7). Ohne Messung `null`.
  */

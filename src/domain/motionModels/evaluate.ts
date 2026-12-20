@@ -15,7 +15,7 @@
  */
 import type { CameraView } from '@/data/cameraExercises'
 import { LEVEL_SIGNALS, SIGNAL_POINTS, type FrameSignals, type FrameView, type SignalId, type Signals } from './signals'
-import type { CycleAssessment, PerspectiveStage, MotionModel, MotionRequirement, PhaseCondition, PhaseId, RequirementResult, UnassessableReason } from './types'
+import type { CycleAssessment, HintId, PerspectiveStage, MotionModel, MotionRequirement, PhaseCondition, PhaseId, RequirementResult, UnassessableReason } from './types'
 
 /**
  * Unter so vielen Bildern mit Körperpunkten ist ein Zyklus nicht bewertbar.
@@ -58,6 +58,33 @@ export const AFTER_WINDOW_S = 1
 export const DROP_PER_KNEE_MIN_DEG = 20
 /** Ab so vielen Bildern ignorieren Minimum und Maximum das extremste Einzelbild. */
 const ROBUST_FROM = 8
+/**
+ * Adaptive Qualitätsbewertung (R12.19b): Ein Pflichtmerkmal, das nur knapp
+ * verfehlt ist, während die benötigten Punkte im Mittel unsicher erkannt sind,
+ * heißt «Erkennung unsicher» (nicht bewertbar), nicht «passt nicht». Die
+ * Wiederholung zählt in beiden Fällen nicht; der Unterschied ist die Aussage.
+ * Verarbeitungsgrenzen, nicht an Aufnahmen vermessen:
+ * - `UNCERTAIN_VISIBILITY`: mittlere Sichtbarkeit unter 0,75 — zwischen der
+ *   Grenze «nicht bewertbar» (0,6) und sicher erkannten Punkten (Prüfstand:
+ *   0,9–1,0 ohne Störung).
+ * - knapp = höchstens 5° (Winkel) bzw. 0,05 (Lagen in Rumpflängen,
+ *   Verhältnisse) oder 5 % der Schwelle, je nachdem, was größer ist — etwa
+ *   das Rauschen eines Merkmals bei Standardbedingungen im Prüfstand.
+ */
+export const UNCERTAIN_VISIBILITY = 0.75
+const UNCERTAIN_DEG = 5
+const UNCERTAIN_REL = 0.05
+const DEGREE_SIGNALS: ReadonlySet<SignalId> = new Set<SignalId>(['knee', 'hip', 'elbow', 'shoulder', 'trunk'])
+/** Toleranz «knapp verfehlt» eines Merkmals (s. `UNCERTAIN_VISIBILITY`). */
+export const uncertainBand = (r: Pick<MotionRequirement, 'signal' | 'value'>): number =>
+  Math.max(DEGREE_SIGNALS.has(r.signal) ? UNCERTAIN_DEG : UNCERTAIN_REL, UNCERTAIN_REL * Math.abs(r.value))
+/**
+ * Einarmige Übungen (R12.19b): Anteil der Bilder mit nur EINER erkannten Hand,
+ * ab dem eine nicht erfüllte Bedingung der Arbeitshand «Arbeitshand nicht
+ * erkannt» heißt. Verarbeitungsgrenze: die Hälfte — dann ist die zweite Hand
+ * überwiegend nicht erkannt und die gemessene Hand kann die freie sein.
+ */
+export const ONE_HAND_SHARE = 0.5
 
 interface Extremes {
   lo1: number
@@ -89,6 +116,9 @@ export interface ModelAccumulator {
   /** Seit wann die Bedingungen der nächsten Phase ununterbrochen gelten (s); null = gelten nicht. */
   phaseSince: number | null
   phases: { id: PhaseId; t: number }[]
+  /** Bilder mit genau einer bzw. beiden erkannten Händen (R12.19b, einarmige Übungen). */
+  oneHand?: number
+  bothHands?: number
 }
 
 /** Ein Bild, wie der Zähler es weitergibt. */
@@ -140,6 +170,8 @@ export function openCycle(model: MotionModel, start: FrameSample | null): ModelA
     phase: 0,
     phaseSince: null,
     phases: [],
+    oneHand: 0,
+    bothHands: 0,
   }
   return start ? addSample(acc, model, start, null) : acc
 }
@@ -174,8 +206,11 @@ export function addSample(acc: ModelAccumulator, model: MotionModel, f: FrameSam
     } else phaseSince = null
   }
   const views = { ...acc.views, [f.signals.view]: acc.views[f.signals.view] + 1 }
+  const hands = vals.wristHeightMin != null ? 2 : vals.wristHeightMax != null ? 1 : 0
   return {
     ...acc,
+    oneHand: (acc.oneHand ?? 0) + (hands === 1 ? 1 : 0),
+    bothHands: (acc.bothHands ?? 0) + (hands === 2 ? 1 : 0),
     ext,
     frames: acc.frames + 1,
     visSum: acc.visSum + (f.visibility ?? 0),
@@ -192,7 +227,10 @@ export function addSample(acc: ModelAccumulator, model: MotionModel, f: FrameSam
 /** Körperpunkte, die ein Modell braucht (für Sichtbarkeit und Aufstellhilfe). */
 export function modelSignals(model: MotionModel): SignalId[] {
   const out = new Set<SignalId>()
-  for (const r of model.requires) out.add(r.signal)
+  for (const r of model.requires) {
+    out.add(r.signal)
+    if (r.orSignal) out.add(r.orSignal)
+  }
   for (const p of model.sequence) for (const c of p.when) out.add(c.signal)
   return [...out]
 }
@@ -207,7 +245,9 @@ export function modelPoints(model: MotionModel) {
 export const afterRequirements = (model: MotionModel): MotionRequirement[] => model.requires.filter((r) => r.take === 'afterMax')
 
 /** Wert eines Merkmals in diesem Zyklus; null, wenn nicht messbar (bei `afterMax`: erst nach der Zählung, `resolveAfter`). */
-export function takeValue(acc: ModelAccumulator, r: Pick<MotionRequirement, 'signal' | 'take'>): number | null {
+export function takeValue(acc: ModelAccumulator, req: Pick<MotionRequirement, 'signal' | 'take' | 'orSignal'>): number | null {
+  // Ersatzsignal nur, wenn das eigentliche Signal im ganzen Zyklus fehlt.
+  const r = req.orSignal && acc.ext[req.signal] == null && acc.ext[req.orSignal] != null ? { ...req, signal: req.orSignal } : req
   const e = acc.ext[r.signal]
   const start = acc.start[r.signal]
   const level = LEVEL_SIGNALS.has(r.signal)
@@ -220,6 +260,15 @@ export function takeValue(acc: ModelAccumulator, r: Pick<MotionRequirement, 'sig
     case 'preTurnMax': {
       const p = acc.preTurn[r.signal]
       return p && !level ? robustMax(p) : null
+    }
+    case 'preTurnRise': {
+      // Anstieg bis zum Umkehrpunkt gegenüber dem Start (Richtung zählt: Senken ist kein Anstieg).
+      const p = acc.preTurn[r.signal]
+      return p && start != null && scale ? (robustMax(p) - start) / scale : null
+    }
+    case 'preTurnSpan': {
+      const p = acc.preTurn[r.signal]
+      return p && scale ? (robustMax(p) - robustMin(p)) / scale : null
     }
     case 'dropPerKnee': {
       // Knie in der Ausgangsstellung nicht messbar (Kamera nah, Knöchel am Bildrand): größter Kniewinkel
@@ -306,25 +355,58 @@ export function assessCycle(model: MotionModel, acc: ModelAccumulator, view: Cam
     view: seen,
     viewShare: round2(share),
   }
-  const requirements: RequirementResult[] = model.requires.map((r) => result(r, takeValue(acc, r)))
-  const known = requirements.filter((r) => r.met != null)
-  const fulfilment = known.length ? round2(known.filter((r) => r.met).length / known.length) : null
+  // Perspektivabhängige Merkmale (R12.19b): außerhalb ihrer Ansichten nicht bewertet.
+  const requirements: RequirementResult[] = model.requires.map((r) => {
+    if (r.views && !r.views.includes(seen)) return { ...result(r, null), skipped: 'view' as const, ...(r.advisory ? { advisory: true as const } : {}) }
+    const q = result(r, takeValue(acc, r))
+    return r.advisory ? { ...q, advisory: true as const } : q
+  })
+  // Was entscheidet: Pflichtmerkmale, nicht Hinweise und nicht übersprungene.
+  const deciding = model.requires.map((r, i) => ({ r, q: requirements[i] })).filter(({ r, q }) => !r.advisory && !q.skipped)
+  const known = deciding.filter(({ q }) => q.met != null)
+  const fulfilment = known.length ? round2(known.filter(({ q }) => q.met).length / known.length) : null
   const sequence = model.sequence.length ? acc.phases : null
   const conflict = acc.frames < MIN_CYCLE_FRAMES ? null : viewConflict(model, acc.views, view)
-  const out = (verdict: CycleAssessment['verdict'], reason: CycleAssessment['reason']): CycleAssessment => ({ verdict, reason, requirements, sequence, quality, fulfilment, perspective: perspectiveOf(conflict, reason) })
-  const unassessable = (reason: UnassessableReason) => out('unassessable', reason)
+  const hints: HintId[] = []
+  for (const { r, q } of model.requires.map((r, i) => ({ r, q: requirements[i] }))) {
+    if (r.advisory && q.met === false && r.id === 'seated' && !hints.includes('notSeated')) hints.push('notSeated')
+    if (r.advisory && q.met === false && r.id === 'hipStill' && !hints.includes('hipMoves')) hints.push('hipMoves')
+  }
+  const out = (verdict: CycleAssessment['verdict'], reason: CycleAssessment['reason'], extra: HintId[] = []): CycleAssessment => {
+    const h = [...hints, ...extra.filter((x) => !hints.includes(x))]
+    return { verdict, reason, requirements, sequence, quality, fulfilment, perspective: perspectiveOf(conflict, reason), ...(h.length ? { hints: h } : {}) }
+  }
+  const unassessable = (reason: UnassessableReason, extra: HintId[] = []) => out('unassessable', reason, extra)
 
   if (acc.frames < MIN_CYCLE_FRAMES) return unassessable('fewFrames')
   if (conflict === 'view') return unassessable(conflict)
   if (quality.visibility != null && quality.visibility < MIN_MEAN_VISIBILITY) return unassessable('lowVisibility')
-  const failed = requirements.find((r) => r.met === false)
-  if (failed) return out('rejected', failed.id)
-  // Merkmale nach der Zählung sind hier offen (nicht «verdeckt»): `resolveAfter`.
-  if (requirements.some((r) => r.met == null && r.take !== 'afterMax')) return unassessable('occluded')
+  const failed = deciding.find(({ q }) => q.met === false)
+  if (failed) {
+    // Einarmig (R12.19b): überwiegend nur eine Hand erkannt, und die erfüllt das Merkmal der
+    // Arbeitshand nicht — wahrscheinlich ist die Arbeitshand verdeckt, nicht die Bewegung falsch.
+    const handFrames = (acc.oneHand ?? 0) + (acc.bothHands ?? 0)
+    if (model.laterality === 'unilateral' && failed.r.signal === 'wristHeightMax' && handFrames > 0 && (acc.oneHand ?? 0) / handFrames >= ONE_HAND_SHARE) return unassessable('workingHandMissing', ['workingHandMissing'])
+    // Adaptive Qualitätsbewertung (R12.19b): knapp verfehlt bei unsicheren Punkten.
+    const v = failed.q.value
+    if (v != null && quality.visibility != null && quality.visibility < UNCERTAIN_VISIBILITY && Math.abs(v - failed.r.value) <= uncertainBand(failed.r)) {
+      const i = model.requires.indexOf(failed.r)
+      requirements[i] = { ...requirements[i], uncertain: true }
+      return unassessable('lowVisibility', ['uncertainPoints'])
+    }
+    return out('rejected', failed.r.id)
+  }
+  // Merkmale nach der Zählung sind hier offen (nicht «verdeckt»): `resolveAfter`. Optionale entscheiden nicht.
+  if (deciding.some(({ r, q }) => q.met == null && r.take !== 'afterMax' && !r.optional)) return unassessable('occluded')
   if (model.sequence.length && acc.phase < model.sequence.length) {
     // Phasen, deren Signale nie messbar waren, sind verdeckt — nicht «falsch».
     const missing = model.sequence.slice(acc.phase).some((p) => p.when.some((c) => acc.ext[c.signal] == null))
-    return missing ? unassessable('occluded') : out('rejected', 'sequence')
+    if (missing) {
+      const handFrames = (acc.oneHand ?? 0) + (acc.bothHands ?? 0)
+      const oneHand = model.laterality === 'unilateral' && handFrames > 0 && (acc.oneHand ?? 0) / handFrames >= ONE_HAND_SHARE
+      return oneHand ? unassessable('workingHandMissing', ['workingHandMissing']) : unassessable('occluded')
+    }
+    return out('rejected', 'sequence')
   }
   return out('counted', null)
 }
@@ -345,7 +427,7 @@ export function resolveAfter(model: MotionModel, a: CycleAssessment, best: Signa
     return r ? (byId.get(r) as RequirementResult) : q
   })
   const results = [...byId.values()]
-  const known = requirements.filter((r) => r.met != null)
+  const known = requirements.filter((r) => r.met != null && !r.advisory && !r.skipped)
   const fulfilment = known.length ? round2(known.filter((r) => r.met).length / known.length) : null
   if (results.every((r) => r.met === true)) return { ...a, requirements, fulfilment, verdict: 'counted', reason: null }
   if (!final) return null

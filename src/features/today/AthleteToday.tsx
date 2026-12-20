@@ -16,7 +16,7 @@ import { axisLabel } from '@/data/profileAxes'
 import { disciplineById } from '@/data/sportProfiles'
 import { getTest } from '@/data/testCatalog'
 import { testThumbImage } from '@/data/testImages'
-import { formatNumber } from '@/lib/format'
+import { formatSigned } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 import { weekMinutes, weekStrip } from '@/domain/weekStrip'
@@ -196,7 +196,7 @@ function TodayWithData() {
                       {unsure && <span className="rounded-md bg-surface-raised px-1.5 py-0.5 text-[11px] font-semibold text-ink-secondary" title={t(`athleteToday.changes.verdict.${v}`)}>± ?</span>}
                       <span className={cn('inline-flex items-center gap-1 font-display text-[22px] leading-none font-semibold', tone)}>
                         {Icon && <Icon size={16} aria-hidden />}
-                        {c.report.changePercent != null ? `${c.report.changePercent > 0 ? '+' : ''}${formatNumber(c.report.changePercent, locale, 1)} %` : '–'}
+                        {c.report.changePercent != null ? `${formatSigned(c.report.changePercent, locale, 1)} %` : '–'}
                       </span>
                     </span>
                   }

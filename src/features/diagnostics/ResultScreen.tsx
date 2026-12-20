@@ -22,7 +22,7 @@ import { assessQuality } from '@/domain/dataQuality'
 import { nextTests } from '@/domain/nextTest'
 import { changeReport, missingForError, type ChangeReport } from '@/domain/change'
 import { formulaFor } from '@/domain/formulaRegistry'
-import { formatDate, formatNumber } from '@/lib/format'
+import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { preparePhoto, type PhotoError } from '@/lib/photo'
 import { EditResultPanel } from './EditResultPanel'
@@ -292,7 +292,7 @@ function ComparisonBlock({
     const percent = comparison.percentFromMedian
     rows.push({
       label: t('result.groupMedian'),
-      value: `${formatNumber(entry.median, locale, 1)}${percent == null ? '' : ` · ${t('result.percentFromMedian', { percent: `${percent > 0 ? '+' : ''}${formatNumber(percent, locale, 0)}` })}`}`,
+      value: `${formatNumber(entry.median, locale, 1)}${percent == null ? '' : ` · ${t('result.percentFromMedian', { percent: `${formatSigned(percent, locale, 0)}` })}`}`,
     })
   }
   return (
@@ -413,7 +413,7 @@ function ChangeBlock({ change, missing }: { change: ChangeReport; missing: numbe
   }
 
   const percent = change.changePercent ?? 0
-  const signed = `${percent > 0 ? '+' : ''}${formatNumber(percent, locale, 1)} %`
+  const signed = `${formatSigned(percent, locale, 1)} %`
   const tone =
     change.verdict === 'better'
       ? 'text-good'

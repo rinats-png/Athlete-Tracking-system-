@@ -4700,13 +4700,26 @@
       "waiting": "nog niet",
       "privacy": "De herkenning draait alleen op je apparaat. Geen beeld en geen video verlaat de telefoon of wordt opgeslagen — alleen de getallen worden opgeslagen.",
       "ofTarget": "van {{target}} herh.",
-      "tempo": "Tempo per herhaling · relatief",
+      "tempo": "Hoeksnelheid per herhaling · relatief",
       "estimate": "Schatting",
       "loss": "Tempoverlies in de set tot nu toe −{{percent}} % (meetfout ±{{band}} procentpunt). Een vergelijking met andere dagen komt pas als je meetfout bekend is.",
       "gain": "Tempo in de set tot nu toe +{{percent}} % ten opzichte van het begin van de set (meetfout ±{{band}} procentpunt) – er is geen tempoverlies te zien.",
       "lossNone": "Het tempo verschijnt vanaf de tweede herhaling.",
       "lossNoise": "Het verschil valt tot nu toe binnen de meetfout (±{{band}} procentpunt) – er is geen tempoverlies te zien.",
       "lossUnknown": "Tempoverlies niet te bepalen: te weinig betrouwbaar herkende beelden.",
+      "pace": {
+        "none": "Tempovergelijking vanaf de derde herhaling (begin van de set = de eerste twee).",
+        "unknown": "Tempo niet vergelijkbaar: te weinig betrouwbaar herkende beelden of geen betrouwbare tijd.",
+        "romReduced": "Bewegingsuitslag verkleind.",
+        "romIncreased": "Bewegingsuitslag vergroot – tempo niet vergelijkbaar.",
+        "concentricLonger": "Hefase langer dan aan het begin van de set.",
+        "faster": "Beweging sneller dan aan het begin van de set.",
+        "slower": "Beweging langzamer dan aan het begin van de set.",
+        "within": "Geen duidelijke verandering binnen de meetonzekerheid.",
+        "detailRom": "Uitslag {{delta}} {{unit}} ten opzichte van het begin van de set (meetonzekerheid ±{{u}} {{unit}}) – het tempo wordt daarom niet vergeleken.",
+        "detailCon": "Hefase {{value}} s, begin van de set {{ref}} s: {{delta}} % (meetonzekerheid ±{{u}} %).",
+        "detailTotal": "Herhaling {{value}} s, begin van de set {{ref}} s: {{delta}} % (meetonzekerheid ±{{u}} %)."
+      },
       "startTitle": "Camera telt",
       "startIntro": "Kies een oefening. Telefoon op de grond, doe je set — de camera telt de herhalingen.",
       "pattern": {
@@ -4797,6 +4810,10 @@
         "eingeschraenkteZusatzwerte": "Extra waarden beperkt",
         "eingeschraenktBeobachtbar": "Beperkt waarneembaar",
         "nichtBewertbar": "Niet te beoordelen"
+    },
+      "ref": {
+        "within": "Uitslag binnen je referentie (± {{u}}).",
+        "change": "Uitslag ten opzichte van je referentie: {{delta}} (± {{u}})."
       }
     },
     "clock": {
@@ -5102,7 +5119,14 @@
       "notTimed": "zonder tijd",
       "romError": "Uitslag: referentie herh. {{reps}}, meetfout per herhaling minstens ± {{u}} {{unit}}.",
       "romUnknown": "Uitslag: meetfout niet te bepalen – geen vergelijking met het begin van de set.",
-      "tempoNote": "Tempo in procent van het begin van de set (snelste van de eerste twee herhalingen).",
+      "tempoNote": "Hoeksnelheid in procent van het begin van de set (snelste van de eerste twee herhalingen); ze hangt ook af van de bewegingsuitslag.",
+      "pace": {
+        "con": "Heffen s",
+        "ecc": "Zakken s",
+        "mean": "Gem. {{unit}}/s",
+        "peak": "Max. {{unit}}/s",
+        "note": "Hoeksnelheid van de getelde grootheid, alleen relatief – geen stangsnelheid. De meetonzekerheid is een ondergrens."
+      },
       "hints": "Aanwijzingen",
       "noHints": "Geen aanwijzingen in deze set.",
       "notCounted": "Niet geteld: {{count}}",
@@ -5122,7 +5146,23 @@
         "first": "eerste set",
         "notEnough": "te weinig herhalingen"
       },
-      "done": "Overnemen · {{count}}"
+      "done": "Overnemen · {{count}}",
+      "ref": {
+        "title": "Ten opzichte van je referentie",
+        "rom": {
+          "within": "Uitslag binnen je referentie: {{value}} tegenover {{ref}} (± {{u}}).",
+          "change": "Uitslag ten opzichte van je referentie: {{delta}} ({{value}} tegenover {{ref}}, ± {{u}})."
+        },
+        "tempo": {
+          "within": "{{metric}} binnen je referentie: {{value}} s tegenover {{ref}} s (± {{u}}%).",
+          "change": "{{metric}} ten opzichte van je referentie: {{delta}}% ({{value}} s tegenover {{ref}} s, ± {{u}}%)."
+        },
+        "metric": {
+          "concentricS": "Hijsfase",
+          "totalS": "Duur per herhaling"
+        },
+        "basis": "Referentie uit je kalibratie: je eigen uitvoering als vergelijkingsbasis, geen voorschrift. Alleen veranderingen boven de meetfout."
+      }
     }
   },
   "stage": {
@@ -5293,6 +5333,7 @@
       "loss": "Snelheidsverlies in de set: −{{percent}} % (snelste tegenover laatste herhaling).",
       "lossBand": "Meetfout ±{{band}} procentpunten.",
       "lossNoise": "Het verschil valt binnen de meetfout (±{{band}} procentpunten) – er is geen snelheidsverlies te zien.",
+      "lossFastest": "De laatste herhaling was de snelste – geen snelheidsverlies.",
       "lossNone": "Het snelheidsverlies verschijnt vanaf twee herhalingen.",
       "noCompare": "Een vergelijking met andere dagen komt pas als de methode met een meetapparaat is gecontroleerd.",
       "notDeterminable": "niet te bepalen",
@@ -5424,6 +5465,7 @@
       "reps": "Herhalingen: {{n}}",
       "loss": "Snelheidsverlies −{{percent}} % (±{{band}})",
       "lossNoise": "Snelheidsverlies binnen de meetfout (±{{band}})",
+      "lossFastest": "Laatste herhaling het snelst – geen snelheidsverlies",
       "velocity": "m/s, niet gecontroleerd: {{values}}"
     },
     "jump": {
@@ -5691,6 +5733,142 @@
       "2d": "2D (standaard)",
       "raeumlich": "Ruimtelijk (experimenteel)",
       "adaptiv": "Adaptief (experimenteel)"
+  },
+    "guided": {
+      "title": "Begeleide testprocedure",
+      "intro": "Veertien stappen voor de acceptatietest op de {{device}}. Per stap: instructie lezen, uitvoeren, resultaat vastleggen. De app legt metingen zelf vast voor zover de browser ze levert.",
+      "progress": "{{touched}} van {{total}} bewerkt · {{passed}} geslaagd · {{defect}} gebrek",
+      "open": "open",
+      "stepOf": "Stap {{no}} van {{total}}",
+      "forStep": "Voor stap {{no}} van de begeleide procedure: {{title}}",
+      "loading": "Oefeningen worden geladen …",
+      "openCamera": "Camera openen",
+      "startReps": "Doorloop voorbereiden ({{n}} herhalingen)",
+      "auto": "Automatisch vastgelegd",
+      "autoNone": "Nog niets vastgelegd.",
+      "runs": "Doorlopen",
+      "facings": "Camera's",
+      "reps": "Herhalingen",
+      "repsValue": "herkend {{detected}} · werkelijk {{reference}}",
+      "exact": "Exact geteld",
+      "exactValue": "{{exact}} van {{runs}}",
+      "losses": "Trackingverlies (aantal · duur)",
+      "lastAborted": "Laatste doorloop afgebroken.",
+      "note": "Notitie",
+      "prev": "Terug",
+      "next": "Verder",
+      "exportHint": "JSON bevat alle testmodusgegevens inclusief procedure; CSV één regel per stap.",
+      "exportJson": "Procedure als JSON",
+      "exportCsv": "Procedure als CSV",
+      "reset": "Procedure opnieuw beginnen",
+      "resetConfirm": "Alle resultaten van de procedure verwijderen? Doorlopen blijven bewaard.",
+      "verdict": {
+        "label": "Resultaat",
+        "passed": "Geslaagd",
+        "defect": "Gebrek",
+        "not_tested": "Niet getest"
+      },
+      "cycles": {
+        "open": "Camera openen (cyclus {{n}})",
+        "count": "Cycli",
+        "countValue": "{{count}} van minstens {{min}}",
+        "live": "Camera liep",
+        "liveValue": "{{live}} van {{count}}",
+        "heap": "JS-geheugen bij sluiten (eerste / laatste / hoogste)",
+        "mb": "{{v}} MB",
+        "reached": "Minimum bereikt."
+      },
+      "bench": {
+        "hint": "Start de test in het vak ‘Cameraprestaties’ met ‘Meten’; de meetwaarden verschijnen hier.",
+        "notInBuild": "niet in de build opgenomen"
+      },
+      "energy": {
+        "check": "Aanbod van de browser controleren",
+        "battery": "Batterij-interface",
+        "pressure": "CPU-druk (warmte)",
+        "memory": "JS-geheugen",
+        "temperature": "Temperatuur",
+        "available": "beschikbaar",
+        "pressureValue": "{{n}} toestanden, hoogste: {{max}}",
+        "none": "Nog geen meting overgenomen. Eerst een vrije meting in het vak ‘Batterij en warmte’ of een doorloop met ‘Batterij en warmte vastleggen’, daarna opnieuw controleren.",
+        "noTemp": "De browser geeft geen temperatuur door. Waarden van adb (dumpsys battery, dumpsys thermalservice) graag in de notitie."
+      },
+      "step": {
+        "camera_basic": {
+          "title": "Basisfunctie camera",
+          "how": "Camera openen en toegang toestaan. Controleren: het beeld verschijnt en loopt vloeiend, de opstelhulp reageert, ‘Camera sluiten’ stopt de camera (camera-icoon in de statusbalk verdwijnt)."
+        },
+        "camera_switch": {
+          "title": "Voor- en achtercamera",
+          "how": "Camera openen en met de wisselknop tussen voor en achter wisselen. Eén doorloop met de voorcamera en één met de achtercamera afronden; de app legt vast welke camera liep. Controleren: gespiegeld voor, niet gespiegeld achter."
+        },
+        "skeleton": {
+          "title": "Skeletweergave",
+          "how": "Volledig in beeld gaan staan en langzaam bewegen. Controleren: het skelet ligt op het lichaam, volgt zonder zichtbare vertraging, is juist gespiegeld en springt niet tussen links en rechts."
+        },
+        "squat": {
+          "title": "Squats",
+          "how": "Zijdelings naar de camera, hele lichaam in beeld. Het voorgeschreven aantal uitvoeren, op ‘Set klaar’ tikken en het werkelijk gedane aantal invullen. −1/+1 niet gebruiken: de afwijking is het resultaat."
+        },
+        "push_up": {
+          "title": "Opdrukken",
+          "how": "Zijdelings naar de camera, telefoon op vloerhoogte. Het voorgeschreven aantal uitvoeren, op ‘Set klaar’ tikken en het werkelijk gedane aantal invullen. −1/+1 niet gebruiken."
+        },
+        "biceps_curl": {
+          "title": "Bicepscurls",
+          "how": "Zijdelings naar de camera, arm goed zichtbaar. Het voorgeschreven aantal uitvoeren, op ‘Set klaar’ tikken en het werkelijk gedane aantal invullen. −1/+1 niet gebruiken."
+        },
+        "lunge": {
+          "title": "Uitvalspassen",
+          "how": "Zijdelings naar de camera. Het voorgeschreven aantal uitvoeren, op ‘Set klaar’ tikken en het werkelijk gedane aantal invullen. In de notitie hoe geteld is (per been of per paar)."
+        },
+        "shoulder_press": {
+          "title": "Schouderdrukken",
+          "how": "Frontaal naar de camera, armen volledig in beeld. Het voorgeschreven aantal uitvoeren, op ‘Set klaar’ tikken en het werkelijk gedane aantal invullen. −1/+1 niet gebruiken."
+        },
+        "bad_angle": {
+          "title": "Verkeerde cameraperspectieven",
+          "how": "De camera bewust verkeerd opstellen: te dichtbij (hoofd of voeten afgesneden), sterk van boven, sterk van onder, liggend in plaats van staand. Per perspectief één doorloop, perspectief in de notitie. Controleren: de opstelhulp meldt het, er wordt niet verkeerd geteld."
+        },
+        "occlusion": {
+          "title": "Bedekkingen",
+          "how": "Tijdens het tellen lichaamsdelen bedekken: stoel voor de benen, arm achter het lichaam, een tweede persoon loopt door het beeld. Controleren: geen herhalingen zonder beweging, er verschijnt een melding."
+        },
+        "tracking_loss": {
+          "title": "Trackingverlies",
+          "how": "Tijdens het tellen enkele seconden uit beeld gaan en terugkomen. Controleren: het verlies wordt getoond en het tellen gaat daarna juist verder. De app legt aantal en duur van de verliezen vast."
+        },
+        "open_close": {
+          "title": "Herhaald openen en sluiten",
+          "how": "Camera openen, wachten tot het beeld staat, sluiten met ‘Camera sluiten’ — minstens 20 keer. De app telt de cycli en legt vast of de camera elke keer liep. Controleren: niet vastlopen, geen zwart beeld, de telefoon wordt niet trager."
+        },
+        "model_compare": {
+          "title": "Modelvergelijking lite / full / heavy",
+          "how": "In het vak ‘Cameraprestaties’ op ‘Meten’ tikken en ongeveer 20 s stil in beeld staan. Gemeten worden lite en full met GPU en CPU. Het model heavy zit niet in de build en staat als niet beschikbaar."
+        },
+        "energy": {
+          "title": "Stroomverbruik en warmte",
+          "how": "Alleen echte browserwaarden. ‘Aanbod van de browser controleren’ toont wat dit toestel levert. Daarna een meting volgens de handleiding (10 min cameratelling of vijf videoanalyses) en opnieuw controleren; de recentste meting wordt overgenomen."
+        }
+      }
+    },
+    "features": {
+      "title": "Bewegingskenmerken",
+      "intro": "Gemiddelde ± meetonzekerheid over de herhalingen van deze doorloop. Gemarkeerde kenmerken zie je in de normale weergave niet of alleen met voorbehoud.",
+      "status": {
+        "verlaesslich": "betrouwbaar",
+        "eingeschraenkt": "beperkt betrouwbaar",
+        "nurPruefmodus": "alleen testmodus – geen betrouwbare meetwaarde"
+      },
+      "deviation": "Afwijking bij de kunstmatige figuur: hoogstens {{max}} %, op 4 m {{at4}} % (camera van opzij, {{from}}–{{to}} m; niet getoetst aan echte opnamen)",
+      "causes": "Oorzaken: {{list}}",
+      "cause": {
+        "depthPlane": "voeten niet in het beeldvlak van de meting",
+        "depthDiff": "hand en voet op verschillende afstand van de camera",
+        "lateralOffset": "camera schuin of hand naast het lichaam",
+        "cameraHeight": "camera duidelijk boven of onder heuphoogte",
+        "handNotBar": "de hand wordt gemeten, niet de stang"
+      }
     }
   },
   "jump": {
@@ -5913,7 +6091,8 @@
       "fewFrames": "te weinig beelden",
       "sequence": "verloop onvolledig",
       "landing": "landing na de sprong",
-      "oblique": "camera staat schuin – precies van opzij of van voren opstellen"
+      "oblique": "camera staat schuin – precies van opzij of van voren opstellen",
+      "workingHandMissing": "werkhand niet herkend"
     },
     "req": {
       "trunkUpright": "bovenlichaam rechtop",
@@ -5945,7 +6124,20 @@
       "hipFollowsKnee": "heup zakt mee met de knie",
       "otherHandLow": "andere hand blijft laag",
       "handsBelowHead": "handen onder hoofdhoogte",
-      "upperArmInPlane": "bovenarm niet naar de camera"
+      "upperArmInPlane": "bovenarm niet naar de camera",
+      "armsSteady": "armen rustig",
+      "stepStance": "voeten achter elkaar",
+      "shouldersStill": "schouders blijven op hoogte",
+      "handsFixed": "handen blijven aan de stang",
+      "shouldersSink": "schouders zakken",
+      "hipStill": "heup blijft stil",
+      "handsNotOverhead": "handen niet boven het hoofd"
+    },
+    "hint": {
+      "notSeated": "zithouding niet herkend",
+      "hipMoves": "heup beweegt mee",
+      "workingHandMissing": "werkhand niet herkend – draai de werkzijde naar de camera",
+      "uncertainPoints": "enkele lichaamspunten onzeker – herhaling niet beoordeeld"
     }
   },
   "motionTrend": {
@@ -6009,6 +6201,43 @@
     "save": "Opslaan",
     "discard": "Weggooien",
     "link": "Camera kalibreren (vrijwillig)",
-    "linkDone": "Gekalibreerd: {{views}}"
+    "linkDone": "Gekalibreerd: {{views}}",
+    "ref": {
+      "title": "Referentieherhalingen (optioneel)",
+      "intro": "Doe na het stilstaan {{min}}–{{max}} herhalingen van één oefening. KYDON onthoudt je eigen bewegingsuitslag en verloop als vergelijkingsbasis voor je sets – niet als correcte ideale uitvoering.",
+      "pick": "Oefening kiezen",
+      "none": "Zonder referentieherhalingen",
+      "chosen": "Oefening: {{name}} · aanzicht {{view}}",
+      "repsTitle": "Nu {{min}}–{{max}} herhalingen: {{name}}",
+      "repsHint": "Beweeg zoals in je normale set. Onbruikbare pogingen worden met reden verworpen.",
+      "count": "Bruikbaar: {{ok}} (nodig {{min}}–{{max}})",
+      "finish": "Evalueren",
+      "retry": "Herhalen",
+      "attemptOk": "Poging {{n}}: gebruikt",
+      "attemptBad": "Poging {{n}}: verworpen – {{reason}}",
+      "reason": {
+        "notCounted": "niet geteld ({{why}})",
+        "untimed": "onderbreking in de herkenning, duur niet meetbaar",
+        "lowQuality": "lichaamspunten slecht zichtbaar",
+        "wrongView": "verkeerd aanzicht",
+        "romOutlier": "bewegingsuitslag wijkt sterk af van de andere",
+        "tempoOutlier": "duur wijkt sterk af van de andere",
+        "extra": "meer dan {{max}} herhalingen, niet nodig"
+      },
+      "doneTitle": "Referentie opgenomen: {{name}}",
+      "failed": "Te weinig bruikbare herhalingen ({{ok}}, minstens {{min}} nodig). Herhaal de opname of sla alleen de beginhouding op.",
+      "rom": "Je eigen bewegingsuitslag: {{value}} ± {{u}}",
+      "path": "Verloop: beginhouding {{top}}, keerpunt {{bottom}}",
+      "share": "Eerste fase: {{share}} % van de duur (± {{u}})",
+      "duration": "Duur per herhaling: {{value}} s ± {{u}} s",
+      "used": "{{n}} herhalingen gebruikt, {{rejected}} verworpen",
+      "basis": "Vergelijkingsbasis voor je volgende sets van deze oefening in dit aanzicht – geen correcte ideale uitvoering.",
+      "savedItem": "Referentie {{name}} ({{view}}): {{value}} ± {{u}}",
+      "reset": "Terugzetten",
+      "unit": {
+        "deg": "{{v}}°",
+        "percent": "{{v}}%"
+      }
+    }
   }
 }

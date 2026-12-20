@@ -188,6 +188,13 @@ export interface Cam extends Camera {
   fill?: number
   /** Bildmitte verschieben (Anteil), z. B. um Punkte aus dem Bild zu schieben. */
   offsetX?: number
+  /** Kamera längs zur Figur versetzt (m, in Blickrichtung der Figur); die Figur bleibt im Bild mittig (R12.19i). */
+  axisX?: number
+  /**
+   * Tiefe eines Gelenks für die Abbildung ersetzen (Zerlegung der Perspektive, R12.19i):
+   * z. B. die Hand in die Tiefe des Knöchels legen. Die Wahrheit bleibt die der Figur.
+   */
+  depthOf?: (name: JointName, j: Record<JointName, P3>) => number
 }
 
 export const SIDE: Cam = { yaw: 0, aspect: 9 / 16, distance: 4, height: 1 }
@@ -197,7 +204,9 @@ export const yawCam = (yaw: number): Cam => ({ ...SIDE, yaw })
 /** Abbildung je Fortschritt u: Bildpunkte (33) und Wahrheit. */
 export function film(m: Movement, b: Proportions, cam: Cam, mods: Mods = {}, extent?: Movement): (u: number) => { lm: Landmark[]; truth: Truth } {
   const y = rad(cam.yaw)
-  const proj = (q: P3) => {
+  const ax = cam.axisX ?? 0
+  const proj = (q0: P3) => {
+    const q = ax ? { ...q0, x: q0.x - ax } : q0
     const X = q.x * Math.cos(y) - q.z * Math.sin(y)
     const D = q.x * Math.sin(y) + q.z * Math.cos(y)
     const k = Number.isFinite(cam.distance) ? cam.distance / (cam.distance - D) : 1
@@ -208,10 +217,11 @@ export function film(m: Movement, b: Proportions, cam: Cam, mods: Mods = {}, ext
   let y0 = Infinity
   let y1 = -Infinity
   const ref = extent ?? m
+  const at = (k: JointName, j: Record<JointName, P3>): P3 => (cam.depthOf ? { ...j[k], z: cam.depthOf(k, j) } : j[k])
   for (let i = 0; i <= 20; i++) {
     const j = joints(ref, b, i / 20, mods)
-    for (const [k, q] of Object.entries(j)) {
-      const p = proj(q)
+    for (const k of Object.keys(j) as JointName[]) {
+      const p = proj(at(k, j))
       x0 = Math.min(x0, p.X)
       x1 = Math.max(x1, p.X)
       y0 = Math.min(y0, p.Y - (k === 'nose' ? 0.12 : 0))
@@ -225,12 +235,12 @@ export function film(m: Movement, b: Proportions, cam: Cam, mods: Mods = {}, ext
   const far = (D: number, mid: number) => (Math.abs(Math.cos(y)) > 0.7 && D < mid ? 0.8 : 0.97)
   return (u) => {
     const j = joints(m, b, u, mods)
-    const mid = proj({ x: 0, y: 0, z: 0 }).D
+    const mid = proj({ x: ax, y: 0, z: 0 }).D
     const nose = proj(j.nose)
     const lm: Landmark[] = []
     for (let i = 0; i < 33; i++) lm.push({ x: 0.5 + ((nose.X - cx) * scale) / cam.aspect + (cam.offsetX ?? 0), y: 0.5 + (nose.Y - cy) * scale, visibility: 0.97 })
     for (const k of Object.keys(INDEX) as JointName[]) {
-      const p = proj(j[k])
+      const p = proj(at(k, j))
       lm[INDEX[k]] = { x: 0.5 + ((p.X - cx) * scale) / cam.aspect + (cam.offsetX ?? 0), y: 0.5 + (p.Y - cy) * scale, visibility: k === 'nose' ? 0.97 : far(p.D, mid) }
     }
     return { lm, truth: truthOf(j, b) }

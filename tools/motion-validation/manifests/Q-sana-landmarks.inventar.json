@@ -1,0 +1,56 @@
+{
+  "schema": "kydon.datensatz-inventar.v1",
+  "kennung": "Q-sana-landmarks",
+  "erstellt": "2026-12-20T11:54:16.641Z",
+  "dateien": 334,
+  "bytes": 92666413,
+  "formate": {
+    ".cff": 1,
+    ".md": 1,
+    ".json": 1,
+    ".csv": 330,
+    ".zip": 1
+  },
+  "videos": {
+    "anzahl": 0,
+    "fehler": 0,
+    "aufloesung": {},
+    "aufloesungGespeichert": {},
+    "bildrate": {},
+    "vfrVerdacht": 0,
+    "codec": {},
+    "dauerSumme": 0,
+    "dauerMin": null,
+    "dauerMax": null,
+    "bilderSumme": 0
+  },
+  "spezial": {
+    "csv": 330,
+    "zeilen": 117658,
+    "dateienJeOrdner": {
+      "bicep_curl": 15,
+      "crisscross": 11,
+      "deadlift": 15,
+      "donkey_kick": 11,
+      "lateral_lunge": 4,
+      "lateral_raise": 6,
+      "leg_raise": 7,
+      "lunge": 20,
+      "other": 109,
+      "plank": 5,
+      "pushup": 14,
+      "row": 32,
+      "shoulder_press": 28,
+      "situp": 16,
+      "squat": 31,
+      "step_up": 6
+    },
+    "referenz": "keine (MediaPipe-Ausgabe)"
+  },
+  "duplikate": {
+    "verfahren": "exakt: SHA-256 der Datei; visuell: Stufe 1 – 10 Bilder je Video auf 16×16 Graustufen, Dauer ±0,2 s, mittlere Differenz < 2,5; Stufe 2 – alle Bilder 64×64, Bildzahl ±2, Median < 0,6 und P90 < 1,0 Grauwerte",
+    "kandidatenStufe1": 0,
+    "exakteGruppen": 0,
+    "visuelleGruppen": 0
+  }
+}

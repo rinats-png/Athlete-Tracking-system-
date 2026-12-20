@@ -4700,13 +4700,26 @@
       "waiting": "noch nicht",
       "privacy": "Die Erkennung läuft nur auf deinem Gerät. Kein Bild und kein Video verlässt das Telefon oder wird gespeichert — gespeichert werden nur die Zahlen.",
       "ofTarget": "von {{target}} Wdh",
-      "tempo": "Tempo je Wiederholung · relativ",
+      "tempo": "Winkelgeschwindigkeit je Wiederholung · relativ",
       "estimate": "Schätzung",
       "loss": "Tempoverlust im Satz bisher −{{percent}} % (Messfehler ±{{band}} Prozentpunkte). Ein Vergleich mit anderen Tagen kommt erst, wenn dein Messfehler bekannt ist.",
       "gain": "Tempo im Satz bisher +{{percent}} % gegenüber dem Satzbeginn (Messfehler ±{{band}} Prozentpunkte) – kein Tempoverlust erkennbar.",
       "lossNone": "Das Tempo erscheint ab der zweiten Wiederholung.",
       "lossNoise": "Der Unterschied liegt bisher im Messfehler (±{{band}} Prozentpunkte) – ein Tempoverlust ist nicht erkennbar.",
       "lossUnknown": "Tempoverlust nicht bestimmbar: zu wenige sicher erkannte Bilder.",
+      "pace": {
+        "none": "Tempovergleich ab der dritten Wiederholung (Satzbeginn = die ersten zwei).",
+        "unknown": "Tempo nicht vergleichbar: zu wenige sicher erkannte Bilder oder keine belastbare Zeit.",
+        "romReduced": "Bewegungsumfang reduziert.",
+        "romIncreased": "Bewegungsumfang vergrößert – Tempo nicht vergleichbar.",
+        "concentricLonger": "Hebephase gegenüber Satzbeginn verlängert.",
+        "faster": "Bewegung gegenüber Satzbeginn schneller.",
+        "slower": "Bewegung gegenüber Satzbeginn langsamer.",
+        "within": "Keine eindeutige Veränderung innerhalb der Messunsicherheit.",
+        "detailRom": "Umfang {{delta}} {{unit}} gegenüber dem Satzbeginn (Messunsicherheit ±{{u}} {{unit}}) – das Tempo wird deshalb nicht verglichen.",
+        "detailCon": "Hebephase {{value}} s, Satzbeginn {{ref}} s: {{delta}} % (Messunsicherheit ±{{u}} %).",
+        "detailTotal": "Wiederholung {{value}} s, Satzbeginn {{ref}} s: {{delta}} % (Messunsicherheit ±{{u}} %)."
+      },
       "startTitle": "Kamera zählt",
       "startIntro": "Wähle eine Übung. Telefon auf den Boden, Satz machen — die Kamera zählt die Wiederholungen.",
       "pattern": {
@@ -4797,6 +4810,10 @@
         "eingeschraenkteZusatzwerte": "Zusatzwerte eingeschränkt",
         "eingeschraenktBeobachtbar": "Eingeschränkt beobachtbar",
         "nichtBewertbar": "Nicht bewertbar"
+    },
+      "ref": {
+        "within": "Umfang im Bereich deiner Referenz (± {{u}}).",
+        "change": "Umfang gegenüber deiner Referenz: {{delta}} (± {{u}})."
       }
     },
     "clock": {
@@ -5102,7 +5119,14 @@
       "notTimed": "ohne Zeit",
       "romError": "Umfang: Bezug Wdh. {{reps}}, Messfehler je Wiederholung mindestens ± {{u}} {{unit}}.",
       "romUnknown": "Umfang: Messfehler nicht bestimmbar – kein Vergleich mit dem Satzbeginn.",
-      "tempoNote": "Tempo in Prozent des Satzbeginns (schnellere der ersten zwei Wiederholungen).",
+      "tempoNote": "Winkelgeschwindigkeit in Prozent des Satzbeginns (schnellere der ersten zwei Wiederholungen); sie hängt auch am Bewegungsumfang.",
+      "pace": {
+        "con": "Hebephase s",
+        "ecc": "Senkphase s",
+        "mean": "Ø {{unit}}/s",
+        "peak": "max. {{unit}}/s",
+        "note": "Winkelgeschwindigkeit der Zählgröße, nur relativ – keine Hantelgeschwindigkeit. Die Messunsicherheit ist eine Untergrenze."
+      },
       "hints": "Hinweise",
       "noHints": "Keine Hinweise in diesem Satz.",
       "notCounted": "Nicht gezählt: {{count}}",
@@ -5122,7 +5146,23 @@
         "first": "erster Satz",
         "notEnough": "zu wenige Wiederholungen"
       },
-      "done": "Übernehmen · {{count}}"
+      "done": "Übernehmen · {{count}}",
+      "ref": {
+        "title": "Gegen deine Referenz",
+        "rom": {
+          "within": "Umfang im Bereich deiner Referenz: {{value}} gegenüber {{ref}} (± {{u}}).",
+          "change": "Umfang gegenüber deiner Referenz: {{delta}} ({{value}} gegenüber {{ref}}, ± {{u}})."
+        },
+        "tempo": {
+          "within": "{{metric}} im Bereich deiner Referenz: {{value}} s gegenüber {{ref}} s (± {{u}} %).",
+          "change": "{{metric}} gegenüber deiner Referenz: {{delta}} % ({{value}} s gegenüber {{ref}} s, ± {{u}} %)."
+        },
+        "metric": {
+          "concentricS": "Hebephase",
+          "totalS": "Dauer je Wiederholung"
+        },
+        "basis": "Referenz aus deiner Kalibrierung: deine eigene Ausführung als Vergleichsbasis, keine Vorgabe. Nur Veränderungen über dem Messfehler."
+      }
     }
   },
   "stage": {
@@ -5293,6 +5333,7 @@
       "loss": "Tempoverlust im Satz: −{{percent}} % (schnellste gegen letzte Wiederholung).",
       "lossBand": "Messfehler ±{{band}} Prozentpunkte.",
       "lossNoise": "Der Unterschied liegt im Messfehler (±{{band}} Prozentpunkte) – ein Tempoverlust ist nicht erkennbar.",
+      "lossFastest": "Die letzte Wiederholung war die schnellste – kein Tempoverlust.",
       "lossNone": "Der Tempoverlust erscheint ab zwei Wiederholungen.",
       "noCompare": "Ein Vergleich mit anderen Tagen kommt erst, wenn das Verfahren gegen ein Messgerät geprüft ist.",
       "notDeterminable": "nicht bestimmbar",
@@ -5424,6 +5465,7 @@
       "reps": "Wiederholungen: {{n}}",
       "loss": "Tempoverlust −{{percent}} % (±{{band}})",
       "lossNoise": "Tempoverlust im Messfehler (±{{band}})",
+      "lossFastest": "Letzte Wiederholung am schnellsten – kein Tempoverlust",
       "velocity": "m/s, ungeprüft: {{values}}"
     },
     "jump": {
@@ -5691,6 +5733,142 @@
       "2d": "2D (Standard)",
       "raeumlich": "Räumlich (experimentell)",
       "adaptiv": "Adaptiv (experimentell)"
+  },
+    "guided": {
+      "title": "Geführter Testablauf",
+      "intro": "Vierzehn Schritte für die Abnahme auf dem {{device}}. Je Schritt: Anleitung lesen, ausführen, Ergebnis festhalten. Messwerte erfasst die App selbst, soweit der Browser sie liefert.",
+      "progress": "{{touched}} von {{total}} bearbeitet · {{passed}} bestanden · {{defect}} Mangel",
+      "open": "offen",
+      "stepOf": "Schritt {{no}} von {{total}}",
+      "forStep": "Für Schritt {{no}} des geführten Ablaufs: {{title}}",
+      "loading": "Übungen werden geladen …",
+      "openCamera": "Kamera öffnen",
+      "startReps": "Durchgang vorbereiten ({{n}} Wiederholungen)",
+      "auto": "Automatisch erfasst",
+      "autoNone": "Noch nichts erfasst.",
+      "runs": "Durchgänge",
+      "facings": "Kameras",
+      "reps": "Wiederholungen",
+      "repsValue": "erkannt {{detected}} · tatsächlich {{reference}}",
+      "exact": "Exakt gezählt",
+      "exactValue": "{{exact}} von {{runs}}",
+      "losses": "Trackingverluste (Anzahl · Dauer)",
+      "lastAborted": "Letzter Durchgang abgebrochen.",
+      "note": "Notiz",
+      "prev": "Zurück",
+      "next": "Weiter",
+      "exportHint": "JSON enthält alle Prüfmodus-Daten samt Ablauf; CSV eine Zeile je Schritt.",
+      "exportJson": "Ablauf als JSON",
+      "exportCsv": "Ablauf als CSV",
+      "reset": "Ablauf neu beginnen",
+      "resetConfirm": "Alle Ergebnisse des Ablaufs löschen? Durchgänge bleiben.",
+      "verdict": {
+        "label": "Ergebnis",
+        "passed": "Bestanden",
+        "defect": "Mangel",
+        "not_tested": "Nicht geprüft"
+      },
+      "cycles": {
+        "open": "Kamera öffnen (Zyklus {{n}})",
+        "count": "Zyklen",
+        "countValue": "{{count}} von mindestens {{min}}",
+        "live": "Kamera lief",
+        "liveValue": "{{live}} von {{count}}",
+        "heap": "JS-Speicher beim Schließen (erster / letzter / höchster)",
+        "mb": "{{v}} MB",
+        "reached": "Mindestzahl erreicht."
+      },
+      "bench": {
+        "hint": "Den Test im Kasten «Kameraleistung» mit «Messen» starten; die Messwerte landen hier.",
+        "notInBuild": "nicht im Bau enthalten"
+      },
+      "energy": {
+        "check": "Angebot des Browsers prüfen",
+        "battery": "Akku-Schnittstelle",
+        "pressure": "CPU-Druck (Wärme)",
+        "memory": "JS-Speicher",
+        "temperature": "Temperatur",
+        "available": "verfügbar",
+        "pressureValue": "{{n}} Zustände, höchster: {{max}}",
+        "none": "Noch keine Messung übernommen. Erst eine freie Messung im Kasten «Akku und Wärme» oder einen Durchgang mit «Akku und Wärme mitschreiben», dann erneut prüfen.",
+        "noTemp": "Eine Temperatur gibt der Browser nicht heraus. Werte von adb (dumpsys battery, dumpsys thermalservice) bitte in die Notiz."
+      },
+      "step": {
+        "camera_basic": {
+          "title": "Kamera-Grundfunktion",
+          "how": "Kamera öffnen und den Zugriff erlauben. Prüfen: Das Bild erscheint und läuft flüssig, die Aufstellhilfe reagiert, «Kamera schließen» beendet die Kamera (Kamerasymbol in der Statusleiste verschwindet)."
+        },
+        "camera_switch": {
+          "title": "Front- und Rückkamera",
+          "how": "Kamera öffnen und mit dem Umschaltknopf zwischen vorn und hinten wechseln. Einen Durchgang mit der Frontkamera und einen mit der Rückkamera beenden; die App hält fest, welche Kamera lief. Prüfen: Spiegelung vorn, keine Spiegelung hinten."
+        },
+        "skeleton": {
+          "title": "Skelettdarstellung",
+          "how": "Ganz ins Bild stellen und langsam bewegen. Prüfen: Das Skelett liegt auf dem Körper, folgt ohne sichtbare Verzögerung, ist richtig gespiegelt und springt nicht zwischen linker und rechter Seite."
+        },
+        "squat": {
+          "title": "Kniebeugen",
+          "how": "Seitlich zur Kamera, ganzer Körper im Bild. Die Vorgabe ausführen, «Satz fertig» tippen und die tatsächlich gemachte Zahl eintragen. −1/+1 nicht benutzen: die Abweichung ist das Ergebnis."
+        },
+        "push_up": {
+          "title": "Liegestütze",
+          "how": "Seitlich zur Kamera, Telefon auf Bodenhöhe. Die Vorgabe ausführen, «Satz fertig» tippen und die tatsächlich gemachte Zahl eintragen. −1/+1 nicht benutzen."
+        },
+        "biceps_curl": {
+          "title": "Bizepscurls",
+          "how": "Seitlich zur Kamera, Arm gut sichtbar. Die Vorgabe ausführen, «Satz fertig» tippen und die tatsächlich gemachte Zahl eintragen. −1/+1 nicht benutzen."
+        },
+        "lunge": {
+          "title": "Ausfallschritte",
+          "how": "Seitlich zur Kamera. Die Vorgabe ausführen, «Satz fertig» tippen und die tatsächlich gemachte Zahl eintragen. In die Notiz, wie gezählt wurde (je Bein oder je Paar)."
+        },
+        "shoulder_press": {
+          "title": "Schulterdrücken",
+          "how": "Frontal zur Kamera, Arme ganz im Bild. Die Vorgabe ausführen, «Satz fertig» tippen und die tatsächlich gemachte Zahl eintragen. −1/+1 nicht benutzen."
+        },
+        "bad_angle": {
+          "title": "Fehlerhafte Kameraperspektiven",
+          "how": "Kamera bewusst falsch aufstellen: zu nah (Kopf oder Füße abgeschnitten), stark von oben, stark von unten, quer statt hochkant. Je Perspektive ein Durchgang, Perspektive in die Notiz. Prüfen: Die Aufstellhilfe meldet es, es wird nicht falsch gezählt."
+        },
+        "occlusion": {
+          "title": "Verdeckungen",
+          "how": "Während des Zählens Körperteile verdecken: Stuhl vor den Beinen, Arm hinter dem Körper, eine zweite Person geht durchs Bild. Prüfen: keine Wiederholungen ohne Bewegung, ein Hinweis erscheint."
+        },
+        "tracking_loss": {
+          "title": "Trackingverlust",
+          "how": "Während des Zählens einige Sekunden aus dem Bild gehen und zurückkommen. Prüfen: Der Verlust wird angezeigt, die Zählung setzt danach richtig fort. Die App erfasst Zahl und Dauer der Verluste."
+        },
+        "open_close": {
+          "title": "Wiederholtes Öffnen und Schließen",
+          "how": "Kamera öffnen, warten bis das Bild steht, mit «Kamera schließen» schließen — mindestens 20-mal. Die App zählt die Zyklen und hält fest, ob die Kamera jedes Mal lief. Prüfen: kein Hänger, kein schwarzes Bild, das Telefon wird nicht langsamer."
+        },
+        "model_compare": {
+          "title": "Modellvergleich lite / full / heavy",
+          "how": "Im Kasten «Kameraleistung» «Messen» tippen und etwa 20 s ruhig im Bild stehen. Gemessen werden lite und full mit GPU und CPU. Das Modell heavy ist im Bau nicht enthalten und steht als nicht verfügbar da."
+        },
+        "energy": {
+          "title": "Leistungsaufnahme und Wärme",
+          "how": "Nur echte Browserwerte. «Angebot des Browsers prüfen» zeigt, was dieses Gerät liefert. Danach eine Messung nach der Anleitung (10 min Kamerazählung oder fünf Videoanalysen) und erneut prüfen; die jüngste Messung wird übernommen."
+        }
+      }
+    },
+    "features": {
+      "title": "Bewegungsmerkmale",
+      "intro": "Mittel ± Messunsicherheit über die Wiederholungen dieses Durchgangs. Gekennzeichnete Merkmale sieht man in der normalen Ansicht nicht oder nur mit Einschränkung.",
+      "status": {
+        "verlaesslich": "verlässlich",
+        "eingeschraenkt": "eingeschränkt verlässlich",
+        "nurPruefmodus": "nur Prüfmodus – kein verlässlicher Messwert"
+      },
+      "deviation": "Abweichung an der künstlichen Figur: höchstens {{max}} %, bei 4 m {{at4}} % (seitliche Kamera, {{from}}–{{to}} m; nicht an realen Aufnahmen geprüft)",
+      "causes": "Ursachen: {{list}}",
+      "cause": {
+        "depthPlane": "Füße nicht in der Bildebene der Messung",
+        "depthDiff": "Hand und Fuß unterschiedlich weit von der Kamera",
+        "lateralOffset": "Kamera schräg oder Hand seitlich neben dem Körper",
+        "cameraHeight": "Kamera deutlich über oder unter Hüfthöhe",
+        "handNotBar": "gemessen wird die Hand, nicht die Hantel"
+      }
     }
   },
   "jump": {
@@ -5913,7 +6091,8 @@
       "fewFrames": "zu wenige Bilder",
       "sequence": "Ablauf unvollständig",
       "landing": "Landung nach dem Sprung",
-      "oblique": "Kamera steht schräg – genau seitlich bzw. von vorn aufstellen"
+      "oblique": "Kamera steht schräg – genau seitlich bzw. von vorn aufstellen",
+      "workingHandMissing": "Arbeitshand nicht erkannt"
     },
     "req": {
       "trunkUpright": "Oberkörper aufrecht",
@@ -5945,7 +6124,20 @@
       "hipFollowsKnee": "Hüfte sinkt mit dem Knie",
       "otherHandLow": "andere Hand bleibt unten",
       "handsBelowHead": "Hände unter Kopfhöhe",
-      "upperArmInPlane": "Oberarm nicht zur Kamera"
+      "upperArmInPlane": "Oberarm nicht zur Kamera",
+      "armsSteady": "Arme ruhig",
+      "stepStance": "Füße hintereinander",
+      "shouldersStill": "Schultern bleiben auf Höhe",
+      "handsFixed": "Hände bleiben an der Stange",
+      "shouldersSink": "Schultern sinken",
+      "hipStill": "Hüfte bleibt ruhig",
+      "handsNotOverhead": "Hände nicht über dem Kopf"
+    },
+    "hint": {
+      "notSeated": "Sitzposition nicht erkannt",
+      "hipMoves": "Hüfte bewegt sich mit",
+      "workingHandMissing": "Arbeitshand nicht erkannt – Arbeitsseite zur Kamera drehen",
+      "uncertainPoints": "Einzelne Körperpunkte unsicher – Wiederholung nicht bewertet"
     }
   },
   "motionTrend": {
@@ -6009,6 +6201,43 @@
     "save": "Speichern",
     "discard": "Verwerfen",
     "link": "Kamera kalibrieren (freiwillig)",
-    "linkDone": "Kalibriert: {{views}}"
+    "linkDone": "Kalibriert: {{views}}",
+    "ref": {
+      "title": "Referenzwiederholungen (freiwillig)",
+      "intro": "Mach nach dem ruhigen Stehen {{min}}–{{max}} Wiederholungen einer Übung. KYDON merkt sich deinen eigenen Bewegungsumfang und Verlauf als Vergleichsbasis für deine Sätze – nicht als korrekte Idealausführung.",
+      "pick": "Übung wählen",
+      "none": "Ohne Referenzwiederholungen",
+      "chosen": "Übung: {{name}} · Ansicht {{view}}",
+      "repsTitle": "Jetzt {{min}}–{{max}} Wiederholungen: {{name}}",
+      "repsHint": "Bewege dich wie in deinem normalen Satz. Unbrauchbare Versuche werden mit Grund verworfen.",
+      "count": "Brauchbar: {{ok}} (nötig {{min}}–{{max}})",
+      "finish": "Auswerten",
+      "retry": "Wiederholen",
+      "attemptOk": "Versuch {{n}}: verwendet",
+      "attemptBad": "Versuch {{n}}: verworfen – {{reason}}",
+      "reason": {
+        "notCounted": "nicht gezählt ({{why}})",
+        "untimed": "Lücke in der Erkennung, Dauer nicht messbar",
+        "lowQuality": "Körperpunkte schlecht sichtbar",
+        "wrongView": "falsche Ansicht",
+        "romOutlier": "Bewegungsumfang weicht stark von den übrigen ab",
+        "tempoOutlier": "Dauer weicht stark von den übrigen ab",
+        "extra": "mehr als {{max}} Wiederholungen, nicht nötig"
+      },
+      "doneTitle": "Referenz aufgenommen: {{name}}",
+      "failed": "Zu wenige brauchbare Wiederholungen ({{ok}}, nötig mindestens {{min}}). Wiederhole die Aufnahme oder speichere nur die Ausgangsstellung.",
+      "rom": "Eigener Bewegungsumfang: {{value}} ± {{u}}",
+      "path": "Verlauf: Ausgangsstellung {{top}}, Umkehrpunkt {{bottom}}",
+      "share": "Erster Weg: {{share}} % der Dauer (± {{u}})",
+      "duration": "Dauer je Wiederholung: {{value}} s ± {{u}} s",
+      "used": "{{n}} Wiederholungen verwendet, {{rejected}} verworfen",
+      "basis": "Vergleichsbasis für deine nächsten Sätze dieser Übung in dieser Ansicht – keine korrekte Idealausführung.",
+      "savedItem": "Referenz {{name}} ({{view}}): {{value}} ± {{u}}",
+      "reset": "Zurücksetzen",
+      "unit": {
+        "deg": "{{v}}°",
+        "percent": "{{v}} %"
+      }
+    }
   }
 }

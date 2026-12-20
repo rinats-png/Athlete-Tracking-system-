@@ -14,7 +14,7 @@ import { changeReport } from '@/domain/change'
 import { rateResult } from '@/domain/rating'
 import { getTest } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
-import { formatDate, formatNumber } from '@/lib/format'
+import { formatDate, formatSigned } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
@@ -176,7 +176,7 @@ export function OnePagerScreen() {
                       {change.verdict === 'first'
                         ? t('onePager.noChange')
                         : change.changePercent != null
-                          ? `${change.changePercent > 0 ? '+' : ''}${formatNumber(change.changePercent, locale, 1)} %`
+                          ? `${formatSigned(change.changePercent, locale, 1)} %`
                           : '—'}
                     </td>
                   </tr>

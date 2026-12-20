@@ -1,0 +1,32 @@
+{
+ "gruppe": [
+  "Subject1",
+  "Subject10",
+  "Subject18",
+  "Subject5"
+ ],
+ "bestimmt": "2026-12-20T12:52:31.933Z",
+ "verfahren": "Median KYDON − Platte (ms) je Variante",
+ "versatzMs": {
+  "seite_100_unverrauscht": {
+   "flug": -0.7,
+   "kontakt": -17.7
+  },
+  "seite_100_verrauscht": {
+   "flug": null,
+   "kontakt": -16.5
+  },
+  "seite_50_unverrauscht": {
+   "flug": null,
+   "kontakt": null
+  },
+  "seite_120i_unverrauscht": {
+   "flug": 0.9,
+   "kontakt": -18.4
+  },
+  "seite_120i_verrauscht": {
+   "flug": null,
+   "kontakt": -15.3
+  }
+ }
+}

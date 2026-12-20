@@ -548,6 +548,7 @@ export function buildDemoData(): StoredData {
         motionEntries: [],
         coachMaxAge: { defaultDays: null, perTest: {} },
         calibrations: [],
+        referenceReps: [],
         createdAt: new Date().toISOString(),
       },
     ],

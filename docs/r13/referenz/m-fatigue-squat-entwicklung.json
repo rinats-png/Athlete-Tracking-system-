@@ -1,0 +1,4361 @@
+{
+ "schema": "kydon.r13b.referenz.v1",
+ "art": "referenzvergleich",
+ "datensatz": {
+  "kennung": "M-fatigue-squat",
+  "doi": "10.5281/zenodo.23979972",
+  "version": 4,
+  "lizenz": "CC-BY-4.0"
+ },
+ "gruppe": "entwicklung",
+ "personen": [
+  "S02",
+  "S03",
+  "S04",
+  "S05",
+  "S09",
+  "S11"
+ ],
+ "split": {
+  "seed": 20261220,
+  "entwicklung": [
+   "S02",
+   "S03",
+   "S04",
+   "S05",
+   "S09",
+   "S11"
+  ],
+  "kalibrierung": [
+   "S07",
+   "S10"
+  ],
+  "test": [
+   "S01",
+   "S06",
+   "S08"
+  ]
+ },
+ "verfahren": {
+  "hash": "5dc981f84ed90a57",
+  "quellHashKydon": "74b00ff26e5f0407",
+  "regel": "front_squat",
+  "kamera": {
+   "breitePx": 1080,
+   "hoehePx": 1920,
+   "vfovGrad": 65,
+   "abstandM": 2.5,
+   "hoeheM": 1
+  },
+  "seitenverhaeltnis": 0.5625,
+  "rauschenSigmaBildhoehe": 0.004,
+  "sichtbarkeit": {
+   "nah": 0.95,
+   "fern": 0.6
+  },
+  "standphaseS": 1.5
+ },
+ "erstellt": "2026-12-20T12:44:04.788Z",
+ "herkunft": "referenz (Markersystem, Kraftmessplatte); Eingabe der KYDON-Logik aus Markern projiziert, KEINE Posenerkennung, KEINE Videos",
+ "referenzqualitaet": {
+  "tiefBeckenGegenMarkeMs": {
+   "n": 705,
+   "fehlend": 0,
+   "bias": 0.965,
+   "sd": 4.084,
+   "mae": 1.759,
+   "rmse": 4.194,
+   "p95": 10,
+   "max": 10,
+   "grenzen": {
+    "unten": -7.041,
+    "oben": 8.97
+   }
+  },
+  "tiefPlatteGegenMarkeMs": {
+   "n": 705,
+   "fehlend": 0,
+   "bias": 15.674,
+   "sd": 15.174,
+   "mae": 17.546,
+   "rmse": 21.808,
+   "p95": 40,
+   "max": 60,
+   "grenzen": {
+    "unten": -14.068,
+    "oben": 45.416
+   }
+  },
+  "exzDauerPlatteGegenMarkeMs": {
+   "n": 705,
+   "fehlend": 0,
+   "bias": 15.674,
+   "sd": 15.174,
+   "mae": 17.546,
+   "rmse": 21.808,
+   "p95": 40,
+   "max": 60,
+   "grenzen": {
+    "unten": -14.068,
+    "oben": 45.416
+   }
+  },
+  "masseKg": {
+   "n": 54,
+   "fehlend": 0,
+   "bias": -1.617,
+   "sd": 0.607,
+   "mae": 1.617,
+   "rmse": 1.725,
+   "p95": 2.662,
+   "max": 3.203,
+   "grenzen": {
+    "unten": -2.807,
+    "oben": -0.427
+   }
+  }
+ },
+ "varianten": {
+  "seite_rechts_30_unverrauscht": {
+   "personen": 6,
+   "saetze": 54,
+   "zaehlungInnen": {
+    "saetze": 54,
+    "wahr": 705,
+    "erkannt": 582,
+    "korrekt": 582,
+    "fp": 0,
+    "fn": 123,
+    "doppelt": 0,
+    "precision": 1,
+    "recall": 0.826,
+    "f1": 0.904,
+    "exakteSaetze": 33,
+    "anteilExakt": 0.611,
+    "maeZaehlung": 2.278,
+    "biasZaehlung": -2.278
+   },
+   "zaehlungAlle": {
+    "saetze": 54,
+    "wahr": 813,
+    "erkannt": 652,
+    "korrekt": 652,
+    "fp": 0,
+    "fn": 161,
+    "doppelt": 0,
+    "precision": 1,
+    "recall": 0.802,
+    "f1": 0.89,
+    "exakteSaetze": 16,
+    "anteilExakt": 0.296,
+    "maeZaehlung": 2.981,
+    "biasZaehlung": -2.981
+   },
+   "randwiederholungen": {
+    "ersteGezaehlt": 50,
+    "letzteGezaehlt": 20,
+    "von": 54
+   },
+   "baselines": {
+    "konstant1": {
+     "vorhersage": 1,
+     "exakteSaetze": 0,
+     "anteilExakt": 0,
+     "maeZaehlung": 14.056
+    },
+    "medianSatzlaenge": {
+     "vorhersage": 15,
+     "exakteSaetze": 51,
+     "anteilExakt": 0.944,
+     "maeZaehlung": 0.056
+    }
+   },
+   "zeitMs": {
+    "zaehlzeitpunktGegenEnde": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": -24.663,
+     "sd": 114.907,
+     "mae": 83.832,
+     "rmse": 117.427,
+     "p95": 203,
+     "max": 797,
+     "grenzen": {
+      "unten": -249.88,
+      "oben": 200.554
+     }
+    },
+    "beginn": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": 399.485,
+     "sd": 222.209,
+     "mae": 400.378,
+     "rmse": 457.034,
+     "p95": 750,
+     "max": 980,
+     "grenzen": {
+      "unten": -36.046,
+      "oben": 835.015
+     }
+    },
+    "tiefsterPunkt": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": 1.22,
+     "sd": 19.184,
+     "mae": 14.278,
+     "rmse": 19.207,
+     "p95": 30,
+     "max": 130,
+     "grenzen": {
+      "unten": -36.382,
+      "oben": 38.822
+     }
+    },
+    "tiefsterPunktGegenBecken": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": 0.103,
+     "sd": 19.775,
+     "mae": 14.57,
+     "rmse": 19.758,
+     "p95": 30,
+     "max": 140,
+     "grenzen": {
+      "unten": -38.655,
+      "oben": 38.862
+     }
+    },
+    "tiefsterPunktGegenPlatte": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": -15.069,
+     "sd": 26.66,
+     "mae": 23.351,
+     "rmse": 30.604,
+     "p95": 60,
+     "max": 170,
+     "grenzen": {
+      "unten": -67.322,
+      "oben": 37.185
+     }
+    },
+    "ende": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": -158.333,
+     "sd": 114.692,
+     "mae": 158.746,
+     "rmse": 195.451,
+     "p95": 340,
+     "max": 930,
+     "grenzen": {
+      "unten": -383.131,
+      "oben": 66.464
+     }
+    },
+    "exzentrischDauer": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": -398.299,
+     "sd": 218.558,
+     "mae": 399.158,
+     "rmse": 454.233,
+     "p95": 740,
+     "max": 980,
+     "grenzen": {
+      "unten": -826.673,
+      "oben": 30.075
+     }
+    },
+    "konzentrischDauer": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": -159.296,
+     "sd": 112.187,
+     "mae": 159.845,
+     "rmse": 194.78,
+     "p95": 330,
+     "max": 930,
+     "grenzen": {
+      "unten": -379.182,
+      "oben": 60.591
+     }
+    },
+    "kiTiefMaeMsPersonenBootstrap": {
+     "unten": 12.5,
+     "oben": 16.5
+    }
+   },
+   "winkelGrad": {
+    "jeBild2DGegen3D": {
+     "n": 55229,
+     "fehlend": 0,
+     "bias": 1.181,
+     "sd": 1.008,
+     "mae": 1.182,
+     "rmse": 1.553,
+     "p95": 3.22,
+     "max": 8.52,
+     "grenzen": {
+      "unten": -0.794,
+      "oben": 3.156
+     }
+    },
+    "umfang": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": 3.407,
+     "sd": 4.063,
+     "mae": 3.976,
+     "rmse": 5.3,
+     "p95": 10.08,
+     "max": 13.71,
+     "grenzen": {
+      "unten": -4.556,
+      "oben": 11.37
+     }
+    },
+    "tiefsterWinkel": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": 1.416,
+     "sd": 0.911,
+     "mae": 1.42,
+     "rmse": 1.684,
+     "p95": 3.13,
+     "max": 5.69,
+     "grenzen": {
+      "unten": -0.369,
+      "oben": 3.202
+     }
+    },
+    "ausgangswinkel": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": 4.834,
+     "sd": 4.133,
+     "mae": 4.838,
+     "rmse": 6.357,
+     "p95": 11.69,
+     "max": 15.13,
+     "grenzen": {
+      "unten": -3.266,
+      "oben": 12.934
+     }
+    }
+   },
+   "tempo": {
+    "spearmanImSatzMedian": 0.62,
+    "spearmanImSatzAnteilPositiv": 0.979,
+    "saetzeMitTempo": 47,
+    "pearsonBeckenImSatzMedian": 0.793,
+    "pearsonUeberSaetzeJePersonMedian": 0.781,
+    "pearsonUeberSaetzeJePerson": [
+     0.781,
+     0.734,
+     0.905,
+     0.916,
+     0.347
+    ],
+    "tempoverlustInnenProzentpunkte": {
+     "n": 51,
+     "fehlend": 0,
+     "bias": 0.588,
+     "sd": 11.605,
+     "mae": 8.196,
+     "rmse": 11.506,
+     "p95": 24,
+     "max": 37,
+     "grenzen": {
+      "unten": -22.158,
+      "oben": 23.335
+     }
+    },
+    "tempoverlustMitBand": {
+     "saetze": 51,
+     "referenzImBand": 3
+    }
+   },
+   "nachPosition": [
+    {
+     "positionen": "1–1",
+     "gezaehlt": 50,
+     "tiefMaeMs": 15.6,
+     "endeMaeMs": 282.6,
+     "romFehlerMittelGrad": -1,
+     "exzFehlerMittelMs": -10.6,
+     "konzFehlerMittelMs": -286.2
+    },
+    {
+     "positionen": "2–5",
+     "gezaehlt": 190,
+     "tiefMaeMs": 14.1,
+     "endeMaeMs": 158.5,
+     "romFehlerMittelGrad": 3.1,
+     "exzFehlerMittelMs": -409.6,
+     "konzFehlerMittelMs": -158.4
+    },
+    {
+     "positionen": "6–10",
+     "gezaehlt": 218,
+     "tiefMaeMs": 14.4,
+     "endeMaeMs": 163.5,
+     "romFehlerMittelGrad": 3.37,
+     "exzFehlerMittelMs": -379.5,
+     "konzFehlerMittelMs": -165.2
+    },
+    {
+     "positionen": "11–14",
+     "gezaehlt": 171,
+     "tiefMaeMs": 14.5,
+     "endeMaeMs": 149.2,
+     "romFehlerMittelGrad": 3.8,
+     "exzFehlerMittelMs": -409.9,
+     "konzFehlerMittelMs": -148.9
+    },
+    {
+     "positionen": "15–16",
+     "gezaehlt": 23,
+     "tiefMaeMs": 10.9,
+     "endeMaeMs": 75.2,
+     "romFehlerMittelGrad": 0.99,
+     "exzFehlerMittelMs": -343.9,
+     "konzFehlerMittelMs": -65.7
+    }
+   ],
+   "verworfen": {
+    "passtNicht:kneeAndHip": 132
+   },
+   "merkmaleInnen": {
+    "kneeAndHip": {
+     "n": 705,
+     "p05": 0.72,
+     "p25": 0.83,
+     "median": 0.97,
+     "p75": 1.09,
+     "p95": 1.18,
+     "schwelle": 0.8,
+     "unterSchwelle": 110
+    },
+    "verhaeltnis3d": {
+     "n": 705,
+     "p05": 0.758,
+     "p25": 0.851,
+     "median": 0.983,
+     "p75": 1.083,
+     "p95": 1.17,
+     "schwelle": 0.8,
+     "unterSchwelle": 83
+    },
+    "hipDescends": {
+     "n": 705,
+     "p05": 0.46,
+     "p25": 0.6,
+     "median": 0.64,
+     "p75": 0.67,
+     "p95": 0.75,
+     "schwelle": 0.05,
+     "unterSchwelle": 0
+    },
+    "hipFollowsKnee": {
+     "n": 705,
+     "p05": 1.77,
+     "p25": 2.17,
+     "median": 3.07,
+     "p75": 3.37,
+     "p95": 4.28,
+     "schwelle": 0.8,
+     "unterSchwelle": 0
+    },
+    "ohneZyklus": 0
+   },
+   "ermuedung": {
+    "jePerson": [
+     {
+      "person": "S02",
+      "kydonRelativ": [
+       1,
+       0.983,
+       0.988
+      ],
+      "platteRelativ": [
+       1,
+       0.962,
+       0.949
+      ]
+     },
+     {
+      "person": "S03",
+      "kydonRelativ": [
+       1,
+       1.112,
+       1.068
+      ],
+      "platteRelativ": [
+       1,
+       1.075,
+       0.993
+      ]
+     },
+     {
+      "person": "S04",
+      "kydonRelativ": [
+       1,
+       null,
+       1.034
+      ],
+      "platteRelativ": [
+       1,
+       null,
+       0.978
+      ]
+     },
+     {
+      "person": "S05",
+      "kydonRelativ": [
+       1,
+       1.043,
+       1.093
+      ],
+      "platteRelativ": [
+       1,
+       1.048,
+       1.139
+      ]
+     },
+     {
+      "person": "S09",
+      "kydonRelativ": [
+       1,
+       1.069,
+       1.119
+      ],
+      "platteRelativ": [
+       1,
+       1.054,
+       1.111
+      ]
+     },
+     {
+      "person": "S11",
+      "kydonRelativ": [
+       1,
+       0.996,
+       0.997
+      ],
+      "platteRelativ": [
+       1,
+       0.971,
+       0.912
+      ]
+     }
+    ],
+    "zyklus3GegenZyklus1": {
+     "kydonMittel": 0.05,
+     "platteMittel": 0.014,
+     "gleicheRichtung": 4,
+     "personen": 6
+    }
+   },
+   "referenzTempoverlustInnen": {
+    "mittel": 9.3,
+    "median": 9,
+    "min": -17,
+    "max": 38
+   },
+   "ansichtBilder": {
+    "side": 55229
+   }
+  },
+  "seite_rechts_30_verrauscht": {
+   "personen": 6,
+   "saetze": 54,
+   "zaehlungInnen": {
+    "saetze": 54,
+    "wahr": 705,
+    "erkannt": 595,
+    "korrekt": 594,
+    "fp": 1,
+    "fn": 111,
+    "doppelt": 1,
+    "precision": 0.998,
+    "recall": 0.843,
+    "f1": 0.914,
+    "exakteSaetze": 33,
+    "anteilExakt": 0.611,
+    "maeZaehlung": 2.074,
+    "biasZaehlung": -2.037
+   },
+   "zaehlungAlle": {
+    "saetze": 54,
+    "wahr": 813,
+    "erkannt": 675,
+    "korrekt": 674,
+    "fp": 1,
+    "fn": 139,
+    "doppelt": 0,
+    "precision": 0.999,
+    "recall": 0.829,
+    "f1": 0.906,
+    "exakteSaetze": 24,
+    "anteilExakt": 0.444,
+    "maeZaehlung": 2.556,
+    "biasZaehlung": -2.556
+   },
+   "randwiederholungen": {
+    "ersteGezaehlt": 51,
+    "letzteGezaehlt": 29,
+    "von": 54
+   },
+   "baselines": {
+    "konstant1": {
+     "vorhersage": 1,
+     "exakteSaetze": 0,
+     "anteilExakt": 0,
+     "maeZaehlung": 14.056
+    },
+    "medianSatzlaenge": {
+     "vorhersage": 15,
+     "exakteSaetze": 51,
+     "anteilExakt": 0.944,
+     "maeZaehlung": 0.056
+    }
+   },
+   "zeitMs": {
+    "zaehlzeitpunktGegenEnde": {
+     "n": 594,
+     "fehlend": 0,
+     "bias": -16.234,
+     "sd": 114.034,
+     "mae": 82.298,
+     "rmse": 115.088,
+     "p95": 210,
+     "max": 797,
+     "grenzen": {
+      "unten": -239.74,
+      "oben": 207.272
+     }
+    },
+    "beginn": {
+     "n": 594,
+     "fehlend": 0,
+     "bias": 376.751,
+     "sd": 257.681,
+     "mae": 380.96,
+     "rmse": 456.321,
+     "p95": 820,
+     "max": 1620,
+     "grenzen": {
+      "unten": -128.303,
+      "oben": 881.805
+     }
+    },
+    "tiefsterPunkt": {
+     "n": 594,
+     "fehlend": 0,
+     "bias": -4.343,
+     "sd": 61.07,
+     "mae": 47.239,
+     "rmse": 61.173,
+     "p95": 120,
+     "max": 270,
+     "grenzen": {
+      "unten": -124.04,
+      "oben": 115.353
+     }
+    },
+    "tiefsterPunktGegenBecken": {
+     "n": 594,
+     "fehlend": 0,
+     "bias": -5.438,
+     "sd": 61.837,
+     "mae": 47.929,
+     "rmse": 62.024,
+     "p95": 120,
+     "max": 270,
+     "grenzen": {
+      "unten": -126.639,
+      "oben": 115.763
+     }
+    },
+    "tiefsterPunktGegenPlatte": {
+     "n": 594,
+     "fehlend": 0,
+     "bias": -20.623,
+     "sd": 65.574,
+     "mae": 52.912,
+     "rmse": 68.688,
+     "p95": 140,
+     "max": 280,
+     "grenzen": {
+      "unten": -149.148,
+      "oben": 107.902
+     }
+    },
+    "ende": {
+     "n": 594,
+     "fehlend": 0,
+     "bias": -149.478,
+     "sd": 114.007,
+     "mae": 149.747,
+     "rmse": 187.934,
+     "p95": 340,
+     "max": 930,
+     "grenzen": {
+      "unten": -372.931,
+      "oben": 73.975
+     }
+    },
+    "exzentrischDauer": {
+     "n": 594,
+     "fehlend": 0,
+     "bias": -381.397,
+     "sd": 252.981,
+     "mae": 387.795,
+     "rmse": 457.554,
+     "p95": 810,
+     "max": 1590,
+     "grenzen": {
+      "unten": -877.239,
+      "oben": 114.445
+     }
+    },
+    "konzentrischDauer": {
+     "n": 594,
+     "fehlend": 0,
+     "bias": -145.152,
+     "sd": 116.118,
+     "mae": 146.431,
+     "rmse": 185.821,
+     "p95": 340,
+     "max": 850,
+     "grenzen": {
+      "unten": -372.743,
+      "oben": 82.44
+     }
+    },
+    "kiTiefMaeMsPersonenBootstrap": {
+     "unten": 36.5,
+     "oben": 58.4
+    }
+   },
+   "winkelGrad": {
+    "jeBild2DGegen3D": {
+     "n": 55229,
+     "fehlend": 0,
+     "bias": 1.067,
+     "sd": 3.913,
+     "mae": 3.225,
+     "rmse": 4.056,
+     "p95": 7.96,
+     "max": 18.59,
+     "grenzen": {
+      "unten": -6.602,
+      "oben": 8.737
+     }
+    },
+    "umfang": {
+     "n": 594,
+     "fehlend": 0,
+     "bias": 6.187,
+     "sd": 4.106,
+     "mae": 6.318,
+     "rmse": 7.424,
+     "p95": 12.77,
+     "max": 16.37,
+     "grenzen": {
+      "unten": -1.861,
+      "oben": 14.235
+     }
+    },
+    "tiefsterWinkel": {
+     "n": 594,
+     "fehlend": 0,
+     "bias": -0.056,
+     "sd": 1.96,
+     "mae": 1.578,
+     "rmse": 1.959,
+     "p95": 3.75,
+     "max": 6.86,
+     "grenzen": {
+      "unten": -3.897,
+      "oben": 3.785
+     }
+    },
+    "ausgangswinkel": {
+     "n": 594,
+     "fehlend": 0,
+     "bias": 6.138,
+     "sd": 4.095,
+     "mae": 6.197,
+     "rmse": 7.377,
+     "p95": 12.93,
+     "max": 17.13,
+     "grenzen": {
+      "unten": -1.889,
+      "oben": 14.165
+     }
+    }
+   },
+   "tempo": {
+    "spearmanImSatzMedian": 0.455,
+    "spearmanImSatzAnteilPositiv": 0.88,
+    "saetzeMitTempo": 50,
+    "pearsonBeckenImSatzMedian": 0.562,
+    "pearsonUeberSaetzeJePersonMedian": 0.749,
+    "pearsonUeberSaetzeJePerson": [
+     0.529,
+     0.749,
+     0.852,
+     0.91,
+     0.106
+    ],
+    "tempoverlustInnenProzentpunkte": {
+     "n": 51,
+     "fehlend": 0,
+     "bias": 3.373,
+     "sd": 12.07,
+     "mae": 10.824,
+     "rmse": 12.418,
+     "p95": 21,
+     "max": 25,
+     "grenzen": {
+      "unten": -20.284,
+      "oben": 27.029
+     }
+    },
+    "tempoverlustMitBand": {
+     "saetze": 52,
+     "referenzImBand": 30
+    }
+   },
+   "nachPosition": [
+    {
+     "positionen": "1–1",
+     "gezaehlt": 51,
+     "tiefMaeMs": 52.9,
+     "endeMaeMs": 255.3,
+     "romFehlerMittelGrad": 5.07,
+     "exzFehlerMittelMs": 270.2,
+     "konzFehlerMittelMs": -252
+    },
+    {
+     "positionen": "2–5",
+     "gezaehlt": 190,
+     "tiefMaeMs": 45.2,
+     "endeMaeMs": 147.3,
+     "romFehlerMittelGrad": 6.16,
+     "exzFehlerMittelMs": -379.1,
+     "konzFehlerMittelMs": -136.5
+    },
+    {
+     "positionen": "6–10",
+     "gezaehlt": 223,
+     "tiefMaeMs": 48,
+     "endeMaeMs": 156.8,
+     "romFehlerMittelGrad": 6.1,
+     "exzFehlerMittelMs": -364.7,
+     "konzFehlerMittelMs": -159
+    },
+    {
+     "positionen": "11–14",
+     "gezaehlt": 178,
+     "tiefMaeMs": 48.1,
+     "endeMaeMs": 140.2,
+     "romFehlerMittelGrad": 6.33,
+     "exzFehlerMittelMs": -403.5,
+     "konzFehlerMittelMs": -134.8
+    },
+    {
+     "positionen": "15–16",
+     "gezaehlt": 32,
+     "tiefMaeMs": 49.4,
+     "endeMaeMs": 154.7,
+     "romFehlerMittelGrad": 5.12,
+     "exzFehlerMittelMs": -346.9,
+     "konzFehlerMittelMs": 59.1
+    }
+   ],
+   "verworfen": {
+    "passtNicht:kneeAndHip": 122
+   },
+   "merkmaleInnen": {
+    "kneeAndHip": {
+     "n": 705,
+     "p05": 0.73,
+     "p25": 0.84,
+     "median": 0.98,
+     "p75": 1.1,
+     "p95": 1.18,
+     "schwelle": 0.8,
+     "unterSchwelle": 101
+    },
+    "verhaeltnis3d": {
+     "n": 705,
+     "p05": 0.758,
+     "p25": 0.851,
+     "median": 0.983,
+     "p75": 1.083,
+     "p95": 1.17,
+     "schwelle": 0.8,
+     "unterSchwelle": 83
+    },
+    "hipDescends": {
+     "n": 705,
+     "p05": 0.46,
+     "p25": 0.59,
+     "median": 0.64,
+     "p75": 0.69,
+     "p95": 0.77,
+     "schwelle": 0.05,
+     "unterSchwelle": 0
+    },
+    "hipFollowsKnee": {
+     "n": 705,
+     "p05": 1.64,
+     "p25": 2.06,
+     "median": 2.81,
+     "p75": 3.37,
+     "p95": 4.25,
+     "schwelle": 0.8,
+     "unterSchwelle": 0
+    },
+    "ohneZyklus": 0
+   },
+   "ermuedung": {
+    "jePerson": [
+     {
+      "person": "S02",
+      "kydonRelativ": [
+       1,
+       0.996,
+       0.996
+      ],
+      "platteRelativ": [
+       1,
+       0.962,
+       0.949
+      ]
+     },
+     {
+      "person": "S03",
+      "kydonRelativ": [
+       1,
+       1.136,
+       1.12
+      ],
+      "platteRelativ": [
+       1,
+       1.094,
+       1.018
+      ]
+     },
+     {
+      "person": "S04",
+      "kydonRelativ": [
+       1,
+       1.134,
+       1.05
+      ],
+      "platteRelativ": [
+       1,
+       1.274,
+       0.969
+      ]
+     },
+     {
+      "person": "S05",
+      "kydonRelativ": [
+       1,
+       1.08,
+       1.109
+      ],
+      "platteRelativ": [
+       1,
+       1.048,
+       1.139
+      ]
+     },
+     {
+      "person": "S09",
+      "kydonRelativ": [
+       1,
+       1.031,
+       1.095
+      ],
+      "platteRelativ": [
+       1,
+       1.053,
+       1.095
+      ]
+     },
+     {
+      "person": "S11",
+      "kydonRelativ": [
+       1,
+       1.02,
+       1.023
+      ],
+      "platteRelativ": [
+       1,
+       0.971,
+       0.912
+      ]
+     }
+    ],
+    "zyklus3GegenZyklus1": {
+     "kydonMittel": 0.066,
+     "platteMittel": 0.014,
+     "gleicheRichtung": 4,
+     "personen": 6
+    }
+   },
+   "referenzTempoverlustInnen": {
+    "mittel": 9.3,
+    "median": 9,
+    "min": -17,
+    "max": 38
+   },
+   "ansichtBilder": {
+    "side": 55207,
+    "unclear": 22
+   }
+  },
+  "seite_rechts_30_unverrauscht_hjc": {
+   "personen": 6,
+   "saetze": 54,
+   "zaehlungInnen": {
+    "saetze": 54,
+    "wahr": 705,
+    "erkannt": 671,
+    "korrekt": 671,
+    "fp": 0,
+    "fn": 34,
+    "doppelt": 0,
+    "precision": 1,
+    "recall": 0.952,
+    "f1": 0.975,
+    "exakteSaetze": 47,
+    "anteilExakt": 0.87,
+    "maeZaehlung": 0.63,
+    "biasZaehlung": -0.63
+   },
+   "zaehlungAlle": {
+    "saetze": 54,
+    "wahr": 813,
+    "erkannt": 750,
+    "korrekt": 750,
+    "fp": 0,
+    "fn": 63,
+    "doppelt": 0,
+    "precision": 1,
+    "recall": 0.923,
+    "f1": 0.96,
+    "exakteSaetze": 24,
+    "anteilExakt": 0.444,
+    "maeZaehlung": 1.167,
+    "biasZaehlung": -1.167
+   },
+   "randwiederholungen": {
+    "ersteGezaehlt": 53,
+    "letzteGezaehlt": 26,
+    "von": 54
+   },
+   "baselines": {
+    "konstant1": {
+     "vorhersage": 1,
+     "exakteSaetze": 0,
+     "anteilExakt": 0,
+     "maeZaehlung": 14.056
+    },
+    "medianSatzlaenge": {
+     "vorhersage": 15,
+     "exakteSaetze": 51,
+     "anteilExakt": 0.944,
+     "maeZaehlung": 0.056
+    }
+   },
+   "zeitMs": {
+    "zaehlzeitpunktGegenEnde": {
+     "n": 671,
+     "fehlend": 0,
+     "bias": -29.298,
+     "sd": 112.07,
+     "mae": 80.908,
+     "rmse": 115.756,
+     "p95": 213,
+     "max": 797,
+     "grenzen": {
+      "unten": -248.956,
+      "oben": 190.359
+     }
+    },
+    "beginn": {
+     "n": 671,
+     "fehlend": 0,
+     "bias": 416.632,
+     "sd": 231.525,
+     "mae": 417.347,
+     "rmse": 476.557,
+     "p95": 760,
+     "max": 980,
+     "grenzen": {
+      "unten": -37.157,
+      "oben": 870.421
+     }
+    },
+    "tiefsterPunkt": {
+     "n": 671,
+     "fehlend": 0,
+     "bias": 3.949,
+     "sd": 15.987,
+     "mae": 12.742,
+     "rmse": 16.456,
+     "p95": 30,
+     "max": 60,
+     "grenzen": {
+      "unten": -27.385,
+      "oben": 35.283
+     }
+    },
+    "tiefsterPunktGegenBecken": {
+     "n": 671,
+     "fehlend": 0,
+     "bias": 2.921,
+     "sd": 16.683,
+     "mae": 13.085,
+     "rmse": 16.924,
+     "p95": 30,
+     "max": 60,
+     "grenzen": {
+      "unten": -29.778,
+      "oben": 35.62
+     }
+    },
+    "tiefsterPunktGegenPlatte": {
+     "n": 671,
+     "fehlend": 0,
+     "bias": -11.878,
+     "sd": 24.52,
+     "mae": 21.267,
+     "rmse": 27.229,
+     "p95": 50,
+     "max": 90,
+     "grenzen": {
+      "unten": -59.938,
+      "oben": 36.182
+     }
+    },
+    "ende": {
+     "n": 671,
+     "fehlend": 0,
+     "bias": -162.891,
+     "sd": 111.909,
+     "mae": 162.951,
+     "rmse": 197.582,
+     "p95": 350,
+     "max": 930,
+     "grenzen": {
+      "unten": -382.232,
+      "oben": 56.45
+     }
+    },
+    "exzentrischDauer": {
+     "n": 671,
+     "fehlend": 0,
+     "bias": -412.668,
+     "sd": 228.056,
+     "mae": 413.294,
+     "rmse": 471.409,
+     "p95": 750,
+     "max": 990,
+     "grenzen": {
+      "unten": -859.658,
+      "oben": 34.323
+     }
+    },
+    "konzentrischDauer": {
+     "n": 671,
+     "fehlend": 0,
+     "bias": -166.557,
+     "sd": 109.218,
+     "mae": 166.736,
+     "rmse": 199.129,
+     "p95": 340,
+     "max": 930,
+     "grenzen": {
+      "unten": -380.625,
+      "oben": 47.51
+     }
+    },
+    "kiTiefMaeMsPersonenBootstrap": {
+     "unten": 11.3,
+     "oben": 14.4
+    }
+   },
+   "winkelGrad": {
+    "jeBild2DGegen3D": {
+     "n": 55229,
+     "fehlend": 0,
+     "bias": 4.473,
+     "sd": 2.035,
+     "mae": 4.473,
+     "rmse": 4.914,
+     "p95": 8.5,
+     "max": 15.69,
+     "grenzen": {
+      "unten": 0.485,
+      "oben": 8.461
+     }
+    },
+    "umfang": {
+     "n": 671,
+     "fehlend": 0,
+     "bias": 4.573,
+     "sd": 3.843,
+     "mae": 4.69,
+     "rmse": 5.972,
+     "p95": 11.38,
+     "max": 14.52,
+     "grenzen": {
+      "unten": -2.958,
+      "oben": 12.105
+     }
+    },
+    "tiefsterWinkel": {
+     "n": 671,
+     "fehlend": 0,
+     "bias": 4.422,
+     "sd": 2.057,
+     "mae": 4.422,
+     "rmse": 4.876,
+     "p95": 8.5,
+     "max": 11.74,
+     "grenzen": {
+      "unten": 0.389,
+      "oben": 8.454
+     }
+    },
+    "ausgangswinkel": {
+     "n": 671,
+     "fehlend": 0,
+     "bias": 9.01,
+     "sd": 3.911,
+     "mae": 9.01,
+     "rmse": 9.821,
+     "p95": 16.62,
+     "max": 21.21,
+     "grenzen": {
+      "unten": 1.344,
+      "oben": 16.676
+     }
+    }
+   },
+   "tempo": {
+    "spearmanImSatzMedian": 0.67,
+    "spearmanImSatzAnteilPositiv": 0.942,
+    "saetzeMitTempo": 52,
+    "pearsonBeckenImSatzMedian": 0.825,
+    "pearsonUeberSaetzeJePersonMedian": 0.845,
+    "pearsonUeberSaetzeJePerson": [
+     0.788,
+     0.831,
+     0.86,
+     0.943,
+     0.954,
+     0.326
+    ],
+    "tempoverlustInnenProzentpunkte": {
+     "n": 53,
+     "fehlend": 0,
+     "bias": 1.774,
+     "sd": 9.502,
+     "mae": 7.283,
+     "rmse": 9.578,
+     "p95": 17,
+     "max": 38,
+     "grenzen": {
+      "unten": -16.851,
+      "oben": 20.398
+     }
+    },
+    "tempoverlustMitBand": {
+     "saetze": 53,
+     "referenzImBand": 2
+    }
+   },
+   "nachPosition": [
+    {
+     "positionen": "1–1",
+     "gezaehlt": 53,
+     "tiefMaeMs": 15.1,
+     "endeMaeMs": 284.5,
+     "romFehlerMittelGrad": -1.22,
+     "exzFehlerMittelMs": -8.7,
+     "konzFehlerMittelMs": -288.9
+    },
+    {
+     "positionen": "2–5",
+     "gezaehlt": 211,
+     "tiefMaeMs": 12,
+     "endeMaeMs": 158.9,
+     "romFehlerMittelGrad": 4.63,
+     "exzFehlerMittelMs": -415.6,
+     "konzFehlerMittelMs": -163.2
+    },
+    {
+     "positionen": "6–10",
+     "gezaehlt": 257,
+     "tiefMaeMs": 13,
+     "endeMaeMs": 167.7,
+     "romFehlerMittelGrad": 4.6,
+     "exzFehlerMittelMs": -406.6,
+     "konzFehlerMittelMs": -172.4
+    },
+    {
+     "positionen": "11–14",
+     "gezaehlt": 200,
+     "tiefMaeMs": 13.4,
+     "endeMaeMs": 158,
+     "romFehlerMittelGrad": 4.48,
+     "exzFehlerMittelMs": -418,
+     "konzFehlerMittelMs": -159.5
+    },
+    {
+     "positionen": "15–16",
+     "gezaehlt": 29,
+     "tiefMaeMs": 8.6,
+     "endeMaeMs": 79,
+     "romFehlerMittelGrad": 1.91,
+     "exzFehlerMittelMs": -297.9,
+     "konzFehlerMittelMs": -74.1
+    }
+   ],
+   "verworfen": {
+    "passtNicht:kneeAndHip": 36
+   },
+   "merkmaleInnen": {
+    "kneeAndHip": {
+     "n": 705,
+     "p05": 0.8,
+     "p25": 0.89,
+     "median": 1.01,
+     "p75": 1.11,
+     "p95": 1.18,
+     "schwelle": 0.8,
+     "unterSchwelle": 31
+    },
+    "verhaeltnis3d": {
+     "n": 705,
+     "p05": 0.826,
+     "p25": 0.892,
+     "median": 0.987,
+     "p75": 1.075,
+     "p95": 1.148,
+     "schwelle": 0.8,
+     "unterSchwelle": 20
+    },
+    "hipDescends": {
+     "n": 705,
+     "p05": 0.51,
+     "p25": 0.67,
+     "median": 0.71,
+     "p75": 0.75,
+     "p95": 0.82,
+     "schwelle": 0.05,
+     "unterSchwelle": 0
+    },
+    "hipFollowsKnee": {
+     "n": 705,
+     "p05": 1.8,
+     "p25": 2.2,
+     "median": 2.62,
+     "p75": 2.86,
+     "p95": 3.35,
+     "schwelle": 0.8,
+     "unterSchwelle": 0
+    },
+    "ohneZyklus": 0
+   },
+   "ermuedung": {
+    "jePerson": [
+     {
+      "person": "S02",
+      "kydonRelativ": [
+       1,
+       0.972,
+       0.975
+      ],
+      "platteRelativ": [
+       1,
+       0.962,
+       0.949
+      ]
+     },
+     {
+      "person": "S03",
+      "kydonRelativ": [
+       1,
+       1.058,
+       1.018
+      ],
+      "platteRelativ": [
+       1,
+       1.014,
+       0.945
+      ]
+     },
+     {
+      "person": "S04",
+      "kydonRelativ": [
+       1,
+       1.1,
+       1.026
+      ],
+      "platteRelativ": [
+       1,
+       1.166,
+       0.969
+      ]
+     },
+     {
+      "person": "S05",
+      "kydonRelativ": [
+       1,
+       1.049,
+       1.104
+      ],
+      "platteRelativ": [
+       1,
+       1.048,
+       1.139
+      ]
+     },
+     {
+      "person": "S09",
+      "kydonRelativ": [
+       1,
+       1.044,
+       1.048
+      ],
+      "platteRelativ": [
+       1,
+       1.05,
+       1.067
+      ]
+     },
+     {
+      "person": "S11",
+      "kydonRelativ": [
+       1,
+       0.996,
+       0.997
+      ],
+      "platteRelativ": [
+       1,
+       0.971,
+       0.912
+      ]
+     }
+    ],
+    "zyklus3GegenZyklus1": {
+     "kydonMittel": 0.028,
+     "platteMittel": -0.003,
+     "gleicheRichtung": 4,
+     "personen": 6
+    }
+   },
+   "referenzTempoverlustInnen": {
+    "mittel": 9.3,
+    "median": 9,
+    "min": -17,
+    "max": 38
+   },
+   "ansichtBilder": {
+    "side": 55229
+   }
+  },
+  "seite_rechts_30_verrauscht_hjc": {
+   "personen": 6,
+   "saetze": 54,
+   "zaehlungInnen": {
+    "saetze": 54,
+    "wahr": 705,
+    "erkannt": 666,
+    "korrekt": 665,
+    "fp": 1,
+    "fn": 40,
+    "doppelt": 1,
+    "precision": 0.998,
+    "recall": 0.943,
+    "f1": 0.97,
+    "exakteSaetze": 41,
+    "anteilExakt": 0.759,
+    "maeZaehlung": 0.759,
+    "biasZaehlung": -0.722
+   },
+   "zaehlungAlle": {
+    "saetze": 54,
+    "wahr": 813,
+    "erkannt": 758,
+    "korrekt": 758,
+    "fp": 0,
+    "fn": 55,
+    "doppelt": 0,
+    "precision": 1,
+    "recall": 0.932,
+    "f1": 0.965,
+    "exakteSaetze": 34,
+    "anteilExakt": 0.63,
+    "maeZaehlung": 1.019,
+    "biasZaehlung": -1.019
+   },
+   "randwiederholungen": {
+    "ersteGezaehlt": 51,
+    "letzteGezaehlt": 42,
+    "von": 54
+   },
+   "baselines": {
+    "konstant1": {
+     "vorhersage": 1,
+     "exakteSaetze": 0,
+     "anteilExakt": 0,
+     "maeZaehlung": 14.056
+    },
+    "medianSatzlaenge": {
+     "vorhersage": 15,
+     "exakteSaetze": 51,
+     "anteilExakt": 0.944,
+     "maeZaehlung": 0.056
+    }
+   },
+   "zeitMs": {
+    "zaehlzeitpunktGegenEnde": {
+     "n": 665,
+     "fehlend": 0,
+     "bias": -22.344,
+     "sd": 107.616,
+     "mae": 77.836,
+     "rmse": 109.832,
+     "p95": 207,
+     "max": 763,
+     "grenzen": {
+      "unten": -233.272,
+      "oben": 188.583
+     }
+    },
+    "beginn": {
+     "n": 665,
+     "fehlend": 0,
+     "bias": 380.556,
+     "sd": 259.282,
+     "mae": 385.82,
+     "rmse": 460.38,
+     "p95": 770,
+     "max": 1250,
+     "grenzen": {
+      "unten": -127.637,
+      "oben": 888.749
+     }
+    },
+    "tiefsterPunkt": {
+     "n": 665,
+     "fehlend": 0,
+     "bias": -0.286,
+     "sd": 56.399,
+     "mae": 44.075,
+     "rmse": 56.357,
+     "p95": 110,
+     "max": 220,
+     "grenzen": {
+      "unten": -110.827,
+      "oben": 110.255
+     }
+    },
+    "tiefsterPunktGegenBecken": {
+     "n": 665,
+     "fehlend": 0,
+     "bias": -1.308,
+     "sd": 56.889,
+     "mae": 44.226,
+     "rmse": 56.862,
+     "p95": 110,
+     "max": 220,
+     "grenzen": {
+      "unten": -112.811,
+      "oben": 110.195
+     }
+    },
+    "tiefsterPunktGegenPlatte": {
+     "n": 665,
+     "fehlend": 0,
+     "bias": -16.18,
+     "sd": 60.051,
+     "mae": 48.211,
+     "rmse": 62.149,
+     "p95": 130,
+     "max": 250,
+     "grenzen": {
+      "unten": -133.881,
+      "oben": 101.52
+     }
+    },
+    "ende": {
+     "n": 665,
+     "fehlend": 0,
+     "bias": -155.835,
+     "sd": 107.788,
+     "mae": 155.985,
+     "rmse": 189.434,
+     "p95": 340,
+     "max": 900,
+     "grenzen": {
+      "unten": -367.1,
+      "oben": 55.43
+     }
+    },
+    "exzentrischDauer": {
+     "n": 665,
+     "fehlend": 0,
+     "bias": -380.782,
+     "sd": 256.825,
+     "mae": 387.88,
+     "rmse": 459.189,
+     "p95": 770,
+     "max": 1230,
+     "grenzen": {
+      "unten": -884.159,
+      "oben": 122.595
+     }
+    },
+    "konzentrischDauer": {
+     "n": 665,
+     "fehlend": 0,
+     "bias": -155.459,
+     "sd": 115.24,
+     "mae": 156.602,
+     "rmse": 193.462,
+     "p95": 360,
+     "max": 880,
+     "grenzen": {
+      "unten": -381.329,
+      "oben": 70.412
+     }
+    },
+    "kiTiefMaeMsPersonenBootstrap": {
+     "unten": 36,
+     "oben": 51.3
+    }
+   },
+   "winkelGrad": {
+    "jeBild2DGegen3D": {
+     "n": 55229,
+     "fehlend": 0,
+     "bias": 4.362,
+     "sd": 4.301,
+     "mae": 5.035,
+     "rmse": 6.126,
+     "p95": 11.43,
+     "max": 23.85,
+     "grenzen": {
+      "unten": -4.068,
+      "oben": 12.792
+     }
+    },
+    "umfang": {
+     "n": 665,
+     "fehlend": 0,
+     "bias": 7.195,
+     "sd": 3.905,
+     "mae": 7.242,
+     "rmse": 8.185,
+     "p95": 13.17,
+     "max": 17.38,
+     "grenzen": {
+      "unten": -0.46,
+      "oben": 14.849
+     }
+    },
+    "tiefsterWinkel": {
+     "n": 665,
+     "fehlend": 0,
+     "bias": 3.046,
+     "sd": 2.539,
+     "mae": 3.229,
+     "rmse": 3.964,
+     "p95": 7.75,
+     "max": 13.39,
+     "grenzen": {
+      "unten": -1.93,
+      "oben": 8.021
+     }
+    },
+    "ausgangswinkel": {
+     "n": 665,
+     "fehlend": 0,
+     "bias": 10.239,
+     "sd": 3.278,
+     "mae": 10.239,
+     "rmse": 10.75,
+     "p95": 16.13,
+     "max": 18.83,
+     "grenzen": {
+      "unten": 3.814,
+      "oben": 16.664
+     }
+    }
+   },
+   "tempo": {
+    "spearmanImSatzMedian": 0.473,
+    "spearmanImSatzAnteilPositiv": 0.885,
+    "saetzeMitTempo": 52,
+    "pearsonBeckenImSatzMedian": 0.614,
+    "pearsonUeberSaetzeJePersonMedian": 0.766,
+    "pearsonUeberSaetzeJePerson": [
+     0.297,
+     0.843,
+     0.731,
+     0.875,
+     0.801,
+     0.381
+    ],
+    "tempoverlustInnenProzentpunkte": {
+     "n": 54,
+     "fehlend": 0,
+     "bias": 3.222,
+     "sd": 11.852,
+     "mae": 9.63,
+     "rmse": 12.176,
+     "p95": 26,
+     "max": 31,
+     "grenzen": {
+      "unten": -20.008,
+      "oben": 26.453
+     }
+    },
+    "tempoverlustMitBand": {
+     "saetze": 54,
+     "referenzImBand": 35
+    }
+   },
+   "nachPosition": [
+    {
+     "positionen": "1–1",
+     "gezaehlt": 51,
+     "tiefMaeMs": 40.2,
+     "endeMaeMs": 258.2,
+     "romFehlerMittelGrad": 4.57,
+     "exzFehlerMittelMs": 248,
+     "konzFehlerMittelMs": -267.3
+    },
+    {
+     "positionen": "2–5",
+     "gezaehlt": 211,
+     "tiefMaeMs": 43.9,
+     "endeMaeMs": 154.1,
+     "romFehlerMittelGrad": 7.28,
+     "exzFehlerMittelMs": -386.5,
+     "konzFehlerMittelMs": -150.8
+    },
+    {
+     "positionen": "6–10",
+     "gezaehlt": 253,
+     "tiefMaeMs": 43.6,
+     "endeMaeMs": 158.2,
+     "romFehlerMittelGrad": 7.33,
+     "exzFehlerMittelMs": -362.4,
+     "konzFehlerMittelMs": -161
+    },
+    {
+     "positionen": "11–14",
+     "gezaehlt": 198,
+     "tiefMaeMs": 44.9,
+     "endeMaeMs": 152,
+     "romFehlerMittelGrad": 6.9,
+     "exzFehlerMittelMs": -398.7,
+     "konzFehlerMittelMs": -150.2
+    },
+    {
+     "positionen": "15–16",
+     "gezaehlt": 45,
+     "tiefMaeMs": 44,
+     "endeMaeMs": 193.6,
+     "romFehlerMittelGrad": 6.67,
+     "exzFehlerMittelMs": -390,
+     "konzFehlerMittelMs": 98.4
+    }
+   ],
+   "verworfen": {
+    "passtNicht:kneeAndHip": 48
+   },
+   "merkmaleInnen": {
+    "kneeAndHip": {
+     "n": 705,
+     "p05": 0.8,
+     "p25": 0.9,
+     "median": 1.01,
+     "p75": 1.12,
+     "p95": 1.19,
+     "schwelle": 0.8,
+     "unterSchwelle": 35
+    },
+    "verhaeltnis3d": {
+     "n": 705,
+     "p05": 0.826,
+     "p25": 0.892,
+     "median": 0.987,
+     "p75": 1.075,
+     "p95": 1.148,
+     "schwelle": 0.8,
+     "unterSchwelle": 20
+    },
+    "hipDescends": {
+     "n": 705,
+     "p05": 0.51,
+     "p25": 0.66,
+     "median": 0.72,
+     "p75": 0.76,
+     "p95": 0.83,
+     "schwelle": 0.05,
+     "unterSchwelle": 0
+    },
+    "hipFollowsKnee": {
+     "n": 705,
+     "p05": 1.68,
+     "p25": 2.04,
+     "median": 2.47,
+     "p75": 2.8,
+     "p95": 3.45,
+     "schwelle": 0.8,
+     "unterSchwelle": 0
+    },
+    "ohneZyklus": 0
+   },
+   "ermuedung": {
+    "jePerson": [
+     {
+      "person": "S02",
+      "kydonRelativ": [
+       1,
+       0.944,
+       0.987
+      ],
+      "platteRelativ": [
+       1,
+       0.962,
+       0.949
+      ]
+     },
+     {
+      "person": "S03",
+      "kydonRelativ": [
+       1,
+       1.046,
+       1.012
+      ],
+      "platteRelativ": [
+       1,
+       1.024,
+       0.951
+      ]
+     },
+     {
+      "person": "S04",
+      "kydonRelativ": [
+       1,
+       1.106,
+       1.022
+      ],
+      "platteRelativ": [
+       1,
+       1.156,
+       0.967
+      ]
+     },
+     {
+      "person": "S05",
+      "kydonRelativ": [
+       1,
+       1.081,
+       1.119
+      ],
+      "platteRelativ": [
+       1,
+       1.048,
+       1.139
+      ]
+     },
+     {
+      "person": "S09",
+      "kydonRelativ": [
+       1,
+       1.001,
+       1
+      ],
+      "platteRelativ": [
+       1,
+       1.05,
+       1.068
+      ]
+     },
+     {
+      "person": "S11",
+      "kydonRelativ": [
+       1,
+       0.985,
+       0.999
+      ],
+      "platteRelativ": [
+       1,
+       0.971,
+       0.912
+      ]
+     }
+    ],
+    "zyklus3GegenZyklus1": {
+     "kydonMittel": 0.023,
+     "platteMittel": -0.002,
+     "gleicheRichtung": 3,
+     "personen": 6
+    }
+   },
+   "referenzTempoverlustInnen": {
+    "mittel": 9.3,
+    "median": 9,
+    "min": -17,
+    "max": 38
+   },
+   "ansichtBilder": {
+    "side": 55227,
+    "unclear": 2
+   }
+  },
+  "seite_links_30_verrauscht": {
+   "personen": 6,
+   "saetze": 54,
+   "zaehlungInnen": {
+    "saetze": 54,
+    "wahr": 705,
+    "erkannt": 570,
+    "korrekt": 570,
+    "fp": 0,
+    "fn": 135,
+    "doppelt": 0,
+    "precision": 1,
+    "recall": 0.809,
+    "f1": 0.894,
+    "exakteSaetze": 33,
+    "anteilExakt": 0.611,
+    "maeZaehlung": 2.5,
+    "biasZaehlung": -2.5
+   },
+   "zaehlungAlle": {
+    "saetze": 54,
+    "wahr": 813,
+    "erkannt": 654,
+    "korrekt": 654,
+    "fp": 0,
+    "fn": 159,
+    "doppelt": 0,
+    "precision": 1,
+    "recall": 0.804,
+    "f1": 0.892,
+    "exakteSaetze": 31,
+    "anteilExakt": 0.574,
+    "maeZaehlung": 2.944,
+    "biasZaehlung": -2.944
+   },
+   "randwiederholungen": {
+    "ersteGezaehlt": 45,
+    "letzteGezaehlt": 40,
+    "von": 54
+   },
+   "baselines": {
+    "konstant1": {
+     "vorhersage": 1,
+     "exakteSaetze": 0,
+     "anteilExakt": 0,
+     "maeZaehlung": 14.056
+    },
+    "medianSatzlaenge": {
+     "vorhersage": 15,
+     "exakteSaetze": 51,
+     "anteilExakt": 0.944,
+     "maeZaehlung": 0.056
+    }
+   },
+   "zeitMs": {
+    "zaehlzeitpunktGegenEnde": {
+     "n": 569,
+     "fehlend": 0,
+     "bias": -27.327,
+     "sd": 114.915,
+     "mae": 82.652,
+     "rmse": 118.022,
+     "p95": 217,
+     "max": 797,
+     "grenzen": {
+      "unten": -252.561,
+      "oben": 197.907
+     }
+    },
+    "beginn": {
+     "n": 569,
+     "fehlend": 0,
+     "bias": 372.812,
+     "sd": 269.455,
+     "mae": 377.944,
+     "rmse": 459.855,
+     "p95": 820,
+     "max": 1120,
+     "grenzen": {
+      "unten": -155.319,
+      "oben": 900.943
+     }
+    },
+    "tiefsterPunkt": {
+     "n": 569,
+     "fehlend": 0,
+     "bias": -3.497,
+     "sd": 64.66,
+     "mae": 50.527,
+     "rmse": 64.697,
+     "p95": 130,
+     "max": 240,
+     "grenzen": {
+      "unten": -130.23,
+      "oben": 123.236
+     }
+    },
+    "tiefsterPunktGegenBecken": {
+     "n": 569,
+     "fehlend": 0,
+     "bias": -4.71,
+     "sd": 65.011,
+     "mae": 50.685,
+     "rmse": 65.124,
+     "p95": 130,
+     "max": 240,
+     "grenzen": {
+      "unten": -132.131,
+      "oben": 122.711
+     }
+    },
+    "tiefsterPunktGegenPlatte": {
+     "n": 569,
+     "fehlend": 0,
+     "bias": -20.844,
+     "sd": 68.012,
+     "mae": 54.271,
+     "rmse": 71.078,
+     "p95": 150,
+     "max": 270,
+     "grenzen": {
+      "unten": -154.148,
+      "oben": 112.461
+     }
+    },
+    "ende": {
+     "n": 569,
+     "fehlend": 0,
+     "bias": -160.914,
+     "sd": 114.774,
+     "mae": 161.265,
+     "rmse": 197.594,
+     "p95": 350,
+     "max": 930,
+     "grenzen": {
+      "unten": -385.871,
+      "oben": 64.043
+     }
+    },
+    "exzentrischDauer": {
+     "n": 569,
+     "fehlend": 0,
+     "bias": -376.274,
+     "sd": 269.16,
+     "mae": 384.675,
+     "rmse": 462.496,
+     "p95": 820,
+     "max": 1060,
+     "grenzen": {
+      "unten": -903.829,
+      "oben": 151.28
+     }
+    },
+    "konzentrischDauer": {
+     "n": 569,
+     "fehlend": 0,
+     "bias": -157.083,
+     "sd": 127.016,
+     "mae": 160.598,
+     "rmse": 201.94,
+     "p95": 360,
+     "max": 930,
+     "grenzen": {
+      "unten": -406.034,
+      "oben": 91.868
+     }
+    },
+    "kiTiefMaeMsPersonenBootstrap": {
+     "unten": 40.5,
+     "oben": 60.3
+    }
+   },
+   "winkelGrad": {
+    "jeBild2DGegen3D": {
+     "n": 55229,
+     "fehlend": 0,
+     "bias": 1.576,
+     "sd": 4.063,
+     "mae": 3.442,
+     "rmse": 4.358,
+     "p95": 8.66,
+     "max": 21.88,
+     "grenzen": {
+      "unten": -6.388,
+      "oben": 9.54
+     }
+    },
+    "umfang": {
+     "n": 569,
+     "fehlend": 0,
+     "bias": 4.091,
+     "sd": 3.449,
+     "mae": 4.425,
+     "rmse": 5.349,
+     "p95": 10.22,
+     "max": 15.66,
+     "grenzen": {
+      "unten": -2.669,
+      "oben": 10.851
+     }
+    },
+    "tiefsterWinkel": {
+     "n": 569,
+     "fehlend": 0,
+     "bias": 1.25,
+     "sd": 2.274,
+     "mae": 2.075,
+     "rmse": 2.594,
+     "p95": 5.23,
+     "max": 9.75,
+     "grenzen": {
+      "unten": -3.207,
+      "oben": 5.708
+     }
+    },
+    "ausgangswinkel": {
+     "n": 569,
+     "fehlend": 0,
+     "bias": 5.318,
+     "sd": 3.172,
+     "mae": 5.337,
+     "rmse": 6.191,
+     "p95": 10.96,
+     "max": 16.8,
+     "grenzen": {
+      "unten": -0.899,
+      "oben": 11.536
+     }
+    }
+   },
+   "tempo": {
+    "spearmanImSatzMedian": 0.39,
+    "spearmanImSatzAnteilPositiv": 0.761,
+    "saetzeMitTempo": 46,
+    "pearsonBeckenImSatzMedian": 0.555,
+    "pearsonUeberSaetzeJePersonMedian": 0.832,
+    "pearsonUeberSaetzeJePerson": [
+     0.331,
+     0.832,
+     0.905,
+     0.88,
+     0.457
+    ],
+    "tempoverlustInnenProzentpunkte": {
+     "n": 50,
+     "fehlend": 0,
+     "bias": 2.54,
+     "sd": 15.908,
+     "mae": 13.18,
+     "rmse": 15.952,
+     "p95": 31,
+     "max": 42,
+     "grenzen": {
+      "unten": -28.64,
+      "oben": 33.72
+     }
+    },
+    "tempoverlustMitBand": {
+     "saetze": 51,
+     "referenzImBand": 23
+    }
+   },
+   "nachPosition": [
+    {
+     "positionen": "1–1",
+     "gezaehlt": 45,
+     "tiefMaeMs": 56.2,
+     "endeMaeMs": 264.9,
+     "romFehlerMittelGrad": 3.88,
+     "exzFehlerMittelMs": 154.9,
+     "konzFehlerMittelMs": -250
+    },
+    {
+     "positionen": "2–5",
+     "gezaehlt": 176,
+     "tiefMaeMs": 51,
+     "endeMaeMs": 161.3,
+     "romFehlerMittelGrad": 3.78,
+     "exzFehlerMittelMs": -376.5,
+     "konzFehlerMittelMs": -158.9
+    },
+    {
+     "positionen": "6–10",
+     "gezaehlt": 218,
+     "tiefMaeMs": 49.8,
+     "endeMaeMs": 166.7,
+     "romFehlerMittelGrad": 3.97,
+     "exzFehlerMittelMs": -380.2,
+     "konzFehlerMittelMs": -162.6
+    },
+    {
+     "positionen": "11–14",
+     "gezaehlt": 172,
+     "tiefMaeMs": 51.5,
+     "endeMaeMs": 150.5,
+     "romFehlerMittelGrad": 4.57,
+     "exzFehlerMittelMs": -372.7,
+     "konzFehlerMittelMs": -143.8
+    },
+    {
+     "positionen": "15–16",
+     "gezaehlt": 43,
+     "tiefMaeMs": 49.8,
+     "endeMaeMs": 182.8,
+     "romFehlerMittelGrad": 3.72,
+     "exzFehlerMittelMs": -315.3,
+     "konzFehlerMittelMs": 71.2
+    }
+   ],
+   "verworfen": {
+    "passtNicht:kneeAndHip": 150
+   },
+   "merkmaleInnen": {
+    "kneeAndHip": {
+     "n": 705,
+     "p05": 0.7,
+     "p25": 0.83,
+     "median": 0.96,
+     "p75": 1.1,
+     "p95": 1.24,
+     "schwelle": 0.8,
+     "unterSchwelle": 130
+    },
+    "verhaeltnis3d": {
+     "n": 705,
+     "p05": 0.718,
+     "p25": 0.834,
+     "median": 0.97,
+     "p75": 1.084,
+     "p95": 1.197,
+     "schwelle": 0.8,
+     "unterSchwelle": 109
+    },
+    "hipDescends": {
+     "n": 705,
+     "p05": 0.46,
+     "p25": 0.58,
+     "median": 0.63,
+     "p75": 0.68,
+     "p95": 0.75,
+     "schwelle": 0.05,
+     "unterSchwelle": 0
+    },
+    "hipFollowsKnee": {
+     "n": 705,
+     "p05": 1.61,
+     "p25": 2.04,
+     "median": 2.88,
+     "p75": 3.35,
+     "p95": 4.24,
+     "schwelle": 0.8,
+     "unterSchwelle": 0
+    },
+    "ohneZyklus": 0
+   },
+   "ermuedung": {
+    "jePerson": [
+     {
+      "person": "S02",
+      "kydonRelativ": [
+       1,
+       0.989,
+       0.992
+      ],
+      "platteRelativ": [
+       1,
+       0.962,
+       0.949
+      ]
+     },
+     {
+      "person": "S03",
+      "kydonRelativ": [
+       1,
+       1.152,
+       1.108
+      ],
+      "platteRelativ": [
+       1,
+       1.116,
+       1.05
+      ]
+     },
+     {
+      "person": "S04",
+      "kydonRelativ": [
+       1,
+       null,
+       1.028
+      ],
+      "platteRelativ": [
+       1,
+       null,
+       0.97
+      ]
+     },
+     {
+      "person": "S05",
+      "kydonRelativ": [
+       1,
+       1.049,
+       1.117
+      ],
+      "platteRelativ": [
+       1,
+       1.048,
+       1.139
+      ]
+     },
+     {
+      "person": "S09",
+      "kydonRelativ": [
+       1,
+       1.041,
+       1.03
+      ],
+      "platteRelativ": [
+       1,
+       1.046,
+       1.071
+      ]
+     },
+     {
+      "person": "S11",
+      "kydonRelativ": [
+       1,
+       0.965,
+       0.972
+      ],
+      "platteRelativ": [
+       1,
+       0.971,
+       0.912
+      ]
+     }
+    ],
+    "zyklus3GegenZyklus1": {
+     "kydonMittel": 0.041,
+     "platteMittel": 0.015,
+     "gleicheRichtung": 5,
+     "personen": 6
+    }
+   },
+   "referenzTempoverlustInnen": {
+    "mittel": 9.3,
+    "median": 9,
+    "min": -17,
+    "max": 38
+   },
+   "ansichtBilder": {
+    "side": 55227,
+    "unclear": 2
+   }
+  },
+  "seite_rechts_30_unverrauscht_ohneStand": {
+   "personen": 6,
+   "saetze": 54,
+   "zaehlungInnen": {
+    "saetze": 54,
+    "wahr": 705,
+    "erkannt": 582,
+    "korrekt": 582,
+    "fp": 0,
+    "fn": 123,
+    "doppelt": 0,
+    "precision": 1,
+    "recall": 0.826,
+    "f1": 0.904,
+    "exakteSaetze": 33,
+    "anteilExakt": 0.611,
+    "maeZaehlung": 2.278,
+    "biasZaehlung": -2.278
+   },
+   "zaehlungAlle": {
+    "saetze": 54,
+    "wahr": 813,
+    "erkannt": 645,
+    "korrekt": 645,
+    "fp": 0,
+    "fn": 168,
+    "doppelt": 0,
+    "precision": 1,
+    "recall": 0.793,
+    "f1": 0.885,
+    "exakteSaetze": 12,
+    "anteilExakt": 0.222,
+    "maeZaehlung": 3.111,
+    "biasZaehlung": -3.111
+   },
+   "randwiederholungen": {
+    "ersteGezaehlt": 50,
+    "letzteGezaehlt": 13,
+    "von": 54
+   },
+   "baselines": {
+    "konstant1": {
+     "vorhersage": 1,
+     "exakteSaetze": 0,
+     "anteilExakt": 0,
+     "maeZaehlung": 14.056
+    },
+    "medianSatzlaenge": {
+     "vorhersage": 15,
+     "exakteSaetze": 51,
+     "anteilExakt": 0.944,
+     "maeZaehlung": 0.056
+    }
+   },
+   "zeitMs": {
+    "zaehlzeitpunktGegenEnde": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": -24.663,
+     "sd": 114.907,
+     "mae": 83.832,
+     "rmse": 117.427,
+     "p95": 203,
+     "max": 797,
+     "grenzen": {
+      "unten": -249.88,
+      "oben": 200.554
+     }
+    },
+    "beginn": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": 399.485,
+     "sd": 222.209,
+     "mae": 400.378,
+     "rmse": 457.034,
+     "p95": 750,
+     "max": 980,
+     "grenzen": {
+      "unten": -36.046,
+      "oben": 835.015
+     }
+    },
+    "tiefsterPunkt": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": 1.22,
+     "sd": 19.184,
+     "mae": 14.278,
+     "rmse": 19.207,
+     "p95": 30,
+     "max": 130,
+     "grenzen": {
+      "unten": -36.382,
+      "oben": 38.822
+     }
+    },
+    "tiefsterPunktGegenBecken": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": 0.103,
+     "sd": 19.775,
+     "mae": 14.57,
+     "rmse": 19.758,
+     "p95": 30,
+     "max": 140,
+     "grenzen": {
+      "unten": -38.655,
+      "oben": 38.862
+     }
+    },
+    "tiefsterPunktGegenPlatte": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": -15.069,
+     "sd": 26.66,
+     "mae": 23.351,
+     "rmse": 30.604,
+     "p95": 60,
+     "max": 170,
+     "grenzen": {
+      "unten": -67.322,
+      "oben": 37.185
+     }
+    },
+    "ende": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": -158.333,
+     "sd": 114.692,
+     "mae": 158.746,
+     "rmse": 195.451,
+     "p95": 340,
+     "max": 930,
+     "grenzen": {
+      "unten": -383.131,
+      "oben": 66.464
+     }
+    },
+    "exzentrischDauer": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": -398.299,
+     "sd": 218.558,
+     "mae": 399.158,
+     "rmse": 454.233,
+     "p95": 740,
+     "max": 980,
+     "grenzen": {
+      "unten": -826.673,
+      "oben": 30.075
+     }
+    },
+    "konzentrischDauer": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": -159.296,
+     "sd": 112.187,
+     "mae": 159.845,
+     "rmse": 194.78,
+     "p95": 330,
+     "max": 930,
+     "grenzen": {
+      "unten": -379.182,
+      "oben": 60.591
+     }
+    },
+    "kiTiefMaeMsPersonenBootstrap": {
+     "unten": 12.5,
+     "oben": 16.5
+    }
+   },
+   "winkelGrad": {
+    "jeBild2DGegen3D": {
+     "n": 55229,
+     "fehlend": 0,
+     "bias": 1.181,
+     "sd": 1.008,
+     "mae": 1.182,
+     "rmse": 1.553,
+     "p95": 3.22,
+     "max": 8.52,
+     "grenzen": {
+      "unten": -0.794,
+      "oben": 3.156
+     }
+    },
+    "umfang": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": 3.407,
+     "sd": 4.063,
+     "mae": 3.976,
+     "rmse": 5.3,
+     "p95": 10.08,
+     "max": 13.71,
+     "grenzen": {
+      "unten": -4.556,
+      "oben": 11.37
+     }
+    },
+    "tiefsterWinkel": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": 1.416,
+     "sd": 0.911,
+     "mae": 1.42,
+     "rmse": 1.684,
+     "p95": 3.13,
+     "max": 5.69,
+     "grenzen": {
+      "unten": -0.369,
+      "oben": 3.202
+     }
+    },
+    "ausgangswinkel": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": 4.834,
+     "sd": 4.133,
+     "mae": 4.838,
+     "rmse": 6.357,
+     "p95": 11.69,
+     "max": 15.13,
+     "grenzen": {
+      "unten": -3.266,
+      "oben": 12.934
+     }
+    }
+   },
+   "tempo": {
+    "spearmanImSatzMedian": 0.62,
+    "spearmanImSatzAnteilPositiv": 0.979,
+    "saetzeMitTempo": 47,
+    "pearsonBeckenImSatzMedian": 0.793,
+    "pearsonUeberSaetzeJePersonMedian": 0.781,
+    "pearsonUeberSaetzeJePerson": [
+     0.781,
+     0.734,
+     0.905,
+     0.916,
+     0.347
+    ],
+    "tempoverlustInnenProzentpunkte": {
+     "n": 51,
+     "fehlend": 0,
+     "bias": 0.588,
+     "sd": 11.605,
+     "mae": 8.196,
+     "rmse": 11.506,
+     "p95": 24,
+     "max": 37,
+     "grenzen": {
+      "unten": -22.158,
+      "oben": 23.335
+     }
+    },
+    "tempoverlustMitBand": {
+     "saetze": 51,
+     "referenzImBand": 3
+    }
+   },
+   "nachPosition": [
+    {
+     "positionen": "1–1",
+     "gezaehlt": 50,
+     "tiefMaeMs": 15.6,
+     "endeMaeMs": 282.6,
+     "romFehlerMittelGrad": -1.16,
+     "exzFehlerMittelMs": -10.6,
+     "konzFehlerMittelMs": -286.4
+    },
+    {
+     "positionen": "2–5",
+     "gezaehlt": 190,
+     "tiefMaeMs": 14.1,
+     "endeMaeMs": 158.5,
+     "romFehlerMittelGrad": 3.1,
+     "exzFehlerMittelMs": -409.6,
+     "konzFehlerMittelMs": -158.4
+    },
+    {
+     "positionen": "6–10",
+     "gezaehlt": 218,
+     "tiefMaeMs": 14.4,
+     "endeMaeMs": 163.5,
+     "romFehlerMittelGrad": 3.37,
+     "exzFehlerMittelMs": -379.5,
+     "konzFehlerMittelMs": -165.2
+    },
+    {
+     "positionen": "11–14",
+     "gezaehlt": 171,
+     "tiefMaeMs": 14.5,
+     "endeMaeMs": 149.2,
+     "romFehlerMittelGrad": 3.8,
+     "exzFehlerMittelMs": -409.9,
+     "konzFehlerMittelMs": -148.9
+    },
+    {
+     "positionen": "15–16",
+     "gezaehlt": 16,
+     "tiefMaeMs": 8.8,
+     "endeMaeMs": 96.9,
+     "romFehlerMittelGrad": 0.29,
+     "exzFehlerMittelMs": -290,
+     "konzFehlerMittelMs": -101.3
+    }
+   ],
+   "verworfen": {
+    "passtNicht:kneeAndHip": 132
+   },
+   "merkmaleInnen": {
+    "kneeAndHip": {
+     "n": 705,
+     "p05": 0.72,
+     "p25": 0.83,
+     "median": 0.97,
+     "p75": 1.09,
+     "p95": 1.18,
+     "schwelle": 0.8,
+     "unterSchwelle": 110
+    },
+    "verhaeltnis3d": {
+     "n": 705,
+     "p05": 0.758,
+     "p25": 0.851,
+     "median": 0.983,
+     "p75": 1.083,
+     "p95": 1.17,
+     "schwelle": 0.8,
+     "unterSchwelle": 83
+    },
+    "hipDescends": {
+     "n": 705,
+     "p05": 0.46,
+     "p25": 0.6,
+     "median": 0.64,
+     "p75": 0.67,
+     "p95": 0.75,
+     "schwelle": 0.05,
+     "unterSchwelle": 0
+    },
+    "hipFollowsKnee": {
+     "n": 705,
+     "p05": 1.77,
+     "p25": 2.17,
+     "median": 3.07,
+     "p75": 3.37,
+     "p95": 4.28,
+     "schwelle": 0.8,
+     "unterSchwelle": 0
+    },
+    "ohneZyklus": 0
+   },
+   "ermuedung": {
+    "jePerson": [
+     {
+      "person": "S02",
+      "kydonRelativ": [
+       1,
+       0.983,
+       0.988
+      ],
+      "platteRelativ": [
+       1,
+       0.962,
+       0.949
+      ]
+     },
+     {
+      "person": "S03",
+      "kydonRelativ": [
+       1,
+       1.112,
+       1.068
+      ],
+      "platteRelativ": [
+       1,
+       1.075,
+       0.993
+      ]
+     },
+     {
+      "person": "S04",
+      "kydonRelativ": [
+       1,
+       null,
+       1.034
+      ],
+      "platteRelativ": [
+       1,
+       null,
+       0.978
+      ]
+     },
+     {
+      "person": "S05",
+      "kydonRelativ": [
+       1,
+       1.043,
+       1.093
+      ],
+      "platteRelativ": [
+       1,
+       1.048,
+       1.139
+      ]
+     },
+     {
+      "person": "S09",
+      "kydonRelativ": [
+       1,
+       1.069,
+       1.119
+      ],
+      "platteRelativ": [
+       1,
+       1.054,
+       1.111
+      ]
+     },
+     {
+      "person": "S11",
+      "kydonRelativ": [
+       1,
+       0.996,
+       0.997
+      ],
+      "platteRelativ": [
+       1,
+       0.971,
+       0.912
+      ]
+     }
+    ],
+    "zyklus3GegenZyklus1": {
+     "kydonMittel": 0.05,
+     "platteMittel": 0.014,
+     "gleicheRichtung": 4,
+     "personen": 6
+    }
+   },
+   "referenzTempoverlustInnen": {
+    "mittel": 9.3,
+    "median": 9,
+    "min": -17,
+    "max": 38
+   },
+   "ansichtBilder": {
+    "side": 55229
+   }
+  },
+  "seite_rechts_15_verrauscht": {
+   "personen": 6,
+   "saetze": 54,
+   "zaehlungInnen": {
+    "saetze": 54,
+    "wahr": 705,
+    "erkannt": 586,
+    "korrekt": 583,
+    "fp": 3,
+    "fn": 122,
+    "doppelt": 3,
+    "precision": 0.995,
+    "recall": 0.827,
+    "f1": 0.903,
+    "exakteSaetze": 25,
+    "anteilExakt": 0.463,
+    "maeZaehlung": 2.315,
+    "biasZaehlung": -2.204
+   },
+   "zaehlungAlle": {
+    "saetze": 54,
+    "wahr": 813,
+    "erkannt": 661,
+    "korrekt": 659,
+    "fp": 2,
+    "fn": 154,
+    "doppelt": 0,
+    "precision": 0.997,
+    "recall": 0.811,
+    "f1": 0.894,
+    "exakteSaetze": 16,
+    "anteilExakt": 0.296,
+    "maeZaehlung": 2.815,
+    "biasZaehlung": -2.815
+   },
+   "randwiederholungen": {
+    "ersteGezaehlt": 49,
+    "letzteGezaehlt": 28,
+    "von": 54
+   },
+   "baselines": {
+    "konstant1": {
+     "vorhersage": 1,
+     "exakteSaetze": 0,
+     "anteilExakt": 0,
+     "maeZaehlung": 14.056
+    },
+    "medianSatzlaenge": {
+     "vorhersage": 15,
+     "exakteSaetze": 51,
+     "anteilExakt": 0.944,
+     "maeZaehlung": 0.056
+    }
+   },
+   "zeitMs": {
+    "zaehlzeitpunktGegenEnde": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": -1.359,
+     "sd": 115.662,
+     "mae": 86.875,
+     "rmse": 115.571,
+     "p95": 197,
+     "max": 763,
+     "grenzen": {
+      "unten": -228.057,
+      "oben": 225.339
+     }
+    },
+    "beginn": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": 371.632,
+     "sd": 241.707,
+     "mae": 375.412,
+     "rmse": 443.207,
+     "p95": 750,
+     "max": 1170,
+     "grenzen": {
+      "unten": -102.113,
+      "oben": 845.378
+     }
+    },
+    "tiefsterPunkt": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": -5.344,
+     "sd": 64.891,
+     "mae": 49.811,
+     "rmse": 65.055,
+     "p95": 130,
+     "max": 240,
+     "grenzen": {
+      "unten": -132.53,
+      "oben": 121.842
+     }
+    },
+    "tiefsterPunktGegenBecken": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": -6.46,
+     "sd": 65.253,
+     "mae": 50.034,
+     "rmse": 65.517,
+     "p95": 140,
+     "max": 250,
+     "grenzen": {
+      "unten": -134.357,
+      "oben": 121.436
+     }
+    },
+    "tiefsterPunktGegenPlatte": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": -21.804,
+     "sd": 67.854,
+     "mae": 53.419,
+     "rmse": 71.216,
+     "p95": 140,
+     "max": 270,
+     "grenzen": {
+      "unten": -154.798,
+      "oben": 111.189
+     }
+    },
+    "ende": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": -134.691,
+     "sd": 115.752,
+     "mae": 135.962,
+     "rmse": 177.53,
+     "p95": 320,
+     "max": 900,
+     "grenzen": {
+      "unten": -361.564,
+      "oben": 92.182
+     }
+    },
+    "exzentrischDauer": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": -377.474,
+     "sd": 241.904,
+     "mae": 384.519,
+     "rmse": 448.223,
+     "p95": 780,
+     "max": 1160,
+     "grenzen": {
+      "unten": -851.605,
+      "oben": 96.657
+     }
+    },
+    "konzentrischDauer": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": -129.347,
+     "sd": 121.953,
+     "mae": 136.598,
+     "rmse": 177.701,
+     "p95": 340,
+     "max": 850,
+     "grenzen": {
+      "unten": -368.375,
+      "oben": 109.681
+     }
+    },
+    "kiTiefMaeMsPersonenBootstrap": {
+     "unten": 40,
+     "oben": 59.7
+    }
+   },
+   "winkelGrad": {
+    "jeBild2DGegen3D": {
+     "n": 27627,
+     "fehlend": 0,
+     "bias": 1.124,
+     "sd": 3.905,
+     "mae": 3.237,
+     "rmse": 4.063,
+     "p95": 7.95,
+     "max": 20.32,
+     "grenzen": {
+      "unten": -6.529,
+      "oben": 8.777
+     }
+    },
+    "umfang": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": 3.71,
+     "sd": 4.269,
+     "mae": 4.497,
+     "rmse": 5.653,
+     "p95": 10.97,
+     "max": 14.98,
+     "grenzen": {
+      "unten": -4.656,
+      "oben": 12.077
+     }
+    },
+    "tiefsterWinkel": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": 1.514,
+     "sd": 2.088,
+     "mae": 2.079,
+     "rmse": 2.578,
+     "p95": 5.04,
+     "max": 10.05,
+     "grenzen": {
+      "unten": -2.577,
+      "oben": 5.606
+     }
+    },
+    "ausgangswinkel": {
+     "n": 582,
+     "fehlend": 0,
+     "bias": 5.219,
+     "sd": 4.258,
+     "mae": 5.44,
+     "rmse": 6.734,
+     "p95": 12.5,
+     "max": 16.64,
+     "grenzen": {
+      "unten": -3.127,
+      "oben": 13.566
+     }
+    }
+   },
+   "tempo": {
+    "spearmanImSatzMedian": 0.448,
+    "spearmanImSatzAnteilPositiv": 0.88,
+    "saetzeMitTempo": 50,
+    "pearsonBeckenImSatzMedian": 0.55,
+    "pearsonUeberSaetzeJePersonMedian": 0.727,
+    "pearsonUeberSaetzeJePerson": [
+     0.156,
+     0.727,
+     0.871,
+     0.736,
+     0.333
+    ],
+    "tempoverlustInnenProzentpunkte": {
+     "n": 51,
+     "fehlend": 0,
+     "bias": 3.569,
+     "sd": 14.686,
+     "mae": 11.529,
+     "rmse": 14.973,
+     "p95": 30,
+     "max": 41,
+     "grenzen": {
+      "unten": -25.217,
+      "oben": 32.354
+     }
+    },
+    "tempoverlustMitBand": {
+     "saetze": 51,
+     "referenzImBand": 28
+    }
+   },
+   "nachPosition": [
+    {
+     "positionen": "1–1",
+     "gezaehlt": 49,
+     "tiefMaeMs": 51.6,
+     "endeMaeMs": 240.6,
+     "romFehlerMittelGrad": 2.7,
+     "exzFehlerMittelMs": 291.4,
+     "konzFehlerMittelMs": -247.1
+    },
+    {
+     "positionen": "2–5",
+     "gezaehlt": 190,
+     "tiefMaeMs": 46.8,
+     "endeMaeMs": 135.1,
+     "romFehlerMittelGrad": 3.5,
+     "exzFehlerMittelMs": -358.7,
+     "konzFehlerMittelMs": -133.9
+    },
+    {
+     "positionen": "6–10",
+     "gezaehlt": 216,
+     "tiefMaeMs": 49.3,
+     "endeMaeMs": 144.5,
+     "romFehlerMittelGrad": 3.74,
+     "exzFehlerMittelMs": -372.7,
+     "konzFehlerMittelMs": -133.9
+    },
+    {
+     "positionen": "11–14",
+     "gezaehlt": 173,
+     "tiefMaeMs": 53.5,
+     "endeMaeMs": 122.8,
+     "romFehlerMittelGrad": 3.87,
+     "exzFehlerMittelMs": -405,
+     "konzFehlerMittelMs": -115.3
+    },
+    {
+     "positionen": "15–16",
+     "gezaehlt": 31,
+     "tiefMaeMs": 59.4,
+     "endeMaeMs": 177.7,
+     "romFehlerMittelGrad": 3.5,
+     "exzFehlerMittelMs": -363.9,
+     "konzFehlerMittelMs": 82.9
+    }
+   ],
+   "verworfen": {
+    "passtNicht:kneeAndHip": 133
+   },
+   "merkmaleInnen": {
+    "kneeAndHip": {
+     "n": 705,
+     "p05": 0.72,
+     "p25": 0.83,
+     "median": 0.97,
+     "p75": 1.09,
+     "p95": 1.19,
+     "schwelle": 0.8,
+     "unterSchwelle": 115
+    },
+    "verhaeltnis3d": {
+     "n": 705,
+     "p05": 0.758,
+     "p25": 0.851,
+     "median": 0.986,
+     "p75": 1.084,
+     "p95": 1.172,
+     "schwelle": 0.8,
+     "unterSchwelle": 82
+    },
+    "hipDescends": {
+     "n": 705,
+     "p05": 0.45,
+     "p25": 0.57,
+     "median": 0.63,
+     "p75": 0.67,
+     "p95": 0.75,
+     "schwelle": 0.05,
+     "unterSchwelle": 0
+    },
+    "hipFollowsKnee": {
+     "n": 705,
+     "p05": 1.67,
+     "p25": 2.04,
+     "median": 2.82,
+     "p75": 3.43,
+     "p95": 4.4,
+     "schwelle": 0.8,
+     "unterSchwelle": 0
+    },
+    "ohneZyklus": 0
+   },
+   "ermuedung": {
+    "jePerson": [
+     {
+      "person": "S02",
+      "kydonRelativ": [
+       1,
+       0.979,
+       0.996
+      ],
+      "platteRelativ": [
+       1,
+       0.962,
+       0.949
+      ]
+     },
+     {
+      "person": "S03",
+      "kydonRelativ": [
+       1,
+       1.088,
+       1.11
+      ],
+      "platteRelativ": [
+       1,
+       1.037,
+       0.996
+      ]
+     },
+     {
+      "person": "S04",
+      "kydonRelativ": [
+       1,
+       null,
+       1.019
+      ],
+      "platteRelativ": [
+       1,
+       null,
+       0.985
+      ]
+     },
+     {
+      "person": "S05",
+      "kydonRelativ": [
+       1,
+       1.035,
+       1.087
+      ],
+      "platteRelativ": [
+       1,
+       1.048,
+       1.139
+      ]
+     },
+     {
+      "person": "S09",
+      "kydonRelativ": [
+       1,
+       1.083,
+       1.015
+      ],
+      "platteRelativ": [
+       1,
+       1.049,
+       1.074
+      ]
+     },
+     {
+      "person": "S11",
+      "kydonRelativ": [
+       1,
+       1.002,
+       1
+      ],
+      "platteRelativ": [
+       1,
+       0.971,
+       0.912
+      ]
+     }
+    ],
+    "zyklus3GegenZyklus1": {
+     "kydonMittel": 0.038,
+     "platteMittel": 0.009,
+     "gleicheRichtung": 3,
+     "personen": 6
+    }
+   },
+   "referenzTempoverlustInnen": {
+    "mittel": 9.3,
+    "median": 9,
+    "min": -17,
+    "max": 38
+   },
+   "ansichtBilder": {
+    "side": 27620,
+    "unclear": 7
+   }
+  },
+  "schraeg45_30_verrauscht": {
+   "personen": 6,
+   "saetze": 54,
+   "zaehlungInnen": {
+    "saetze": 54,
+    "wahr": 705,
+    "erkannt": 1,
+    "korrekt": 1,
+    "fp": 0,
+    "fn": 704,
+    "doppelt": 0,
+    "precision": 1,
+    "recall": 0.001,
+    "f1": 0.003,
+    "exakteSaetze": 0,
+    "anteilExakt": 0,
+    "maeZaehlung": 13.037,
+    "biasZaehlung": -13.037
+   },
+   "zaehlungAlle": {
+    "saetze": 54,
+    "wahr": 813,
+    "erkannt": 1,
+    "korrekt": 1,
+    "fp": 0,
+    "fn": 812,
+    "doppelt": 0,
+    "precision": 1,
+    "recall": 0.001,
+    "f1": 0.002,
+    "exakteSaetze": 0,
+    "anteilExakt": 0,
+    "maeZaehlung": 15.037,
+    "biasZaehlung": -15.037
+   },
+   "randwiederholungen": {
+    "ersteGezaehlt": 0,
+    "letzteGezaehlt": 0,
+    "von": 54
+   },
+   "baselines": {
+    "konstant1": {
+     "vorhersage": 1,
+     "exakteSaetze": 0,
+     "anteilExakt": 0,
+     "maeZaehlung": 14.056
+    },
+    "medianSatzlaenge": {
+     "vorhersage": 15,
+     "exakteSaetze": 51,
+     "anteilExakt": 0.944,
+     "maeZaehlung": 0.056
+    }
+   },
+   "zeitMs": {
+    "zaehlzeitpunktGegenEnde": {
+     "n": 1,
+     "fehlend": 0,
+     "bias": -43,
+     "sd": null,
+     "mae": 43,
+     "rmse": 43,
+     "p95": 43,
+     "max": 43,
+     "grenzen": null
+    },
+    "beginn": {
+     "n": 1,
+     "fehlend": 0,
+     "bias": 780,
+     "sd": null,
+     "mae": 780,
+     "rmse": 780,
+     "p95": 780,
+     "max": 780,
+     "grenzen": null
+    },
+    "tiefsterPunkt": {
+     "n": 1,
+     "fehlend": 0,
+     "bias": -30,
+     "sd": null,
+     "mae": 30,
+     "rmse": 30,
+     "p95": 30,
+     "max": 30,
+     "grenzen": null
+    },
+    "tiefsterPunktGegenBecken": {
+     "n": 1,
+     "fehlend": 0,
+     "bias": -30,
+     "sd": null,
+     "mae": 30,
+     "rmse": 30,
+     "p95": 30,
+     "max": 30,
+     "grenzen": null
+    },
+    "tiefsterPunktGegenPlatte": {
+     "n": 1,
+     "fehlend": 0,
+     "bias": -60,
+     "sd": null,
+     "mae": 60,
+     "rmse": 60,
+     "p95": 60,
+     "max": 60,
+     "grenzen": null
+    },
+    "ende": {
+     "n": 1,
+     "fehlend": 0,
+     "bias": -180,
+     "sd": null,
+     "mae": 180,
+     "rmse": 180,
+     "p95": 180,
+     "max": 180,
+     "grenzen": null
+    },
+    "exzentrischDauer": {
+     "n": 1,
+     "fehlend": 0,
+     "bias": -810,
+     "sd": null,
+     "mae": 810,
+     "rmse": 810,
+     "p95": 810,
+     "max": 810,
+     "grenzen": null
+    },
+    "konzentrischDauer": {
+     "n": 1,
+     "fehlend": 0,
+     "bias": -140,
+     "sd": null,
+     "mae": 140,
+     "rmse": 140,
+     "p95": 140,
+     "max": 140,
+     "grenzen": null
+    },
+    "kiTiefMaeMsPersonenBootstrap": null
+   },
+   "winkelGrad": {
+    "jeBild2DGegen3D": {
+     "n": 55229,
+     "fehlend": 0,
+     "bias": 15.276,
+     "sd": 12.502,
+     "mae": 15.842,
+     "rmse": 19.74,
+     "p95": 36.53,
+     "max": 73.53,
+     "grenzen": {
+      "unten": -9.228,
+      "oben": 39.78
+     }
+    },
+    "umfang": {
+     "n": 1,
+     "fehlend": 0,
+     "bias": -5.95,
+     "sd": null,
+     "mae": 5.95,
+     "rmse": 5.95,
+     "p95": 5.95,
+     "max": 5.95,
+     "grenzen": null
+    },
+    "tiefsterWinkel": {
+     "n": 1,
+     "fehlend": 0,
+     "bias": 12.74,
+     "sd": null,
+     "mae": 12.74,
+     "rmse": 12.74,
+     "p95": 12.74,
+     "max": 12.74,
+     "grenzen": null
+    },
+    "ausgangswinkel": {
+     "n": 1,
+     "fehlend": 0,
+     "bias": 6.79,
+     "sd": null,
+     "mae": 6.79,
+     "rmse": 6.79,
+     "p95": 6.79,
+     "max": 6.79,
+     "grenzen": null
+    }
+   },
+   "tempo": {
+    "spearmanImSatzMedian": null,
+    "spearmanImSatzAnteilPositiv": null,
+    "saetzeMitTempo": 0,
+    "pearsonBeckenImSatzMedian": null,
+    "pearsonUeberSaetzeJePersonMedian": null,
+    "pearsonUeberSaetzeJePerson": [],
+    "tempoverlustInnenProzentpunkte": {
+     "n": 0,
+     "fehlend": 0,
+     "bias": null,
+     "sd": null,
+     "mae": null,
+     "rmse": null,
+     "p95": null,
+     "max": null,
+     "grenzen": null
+    },
+    "tempoverlustMitBand": {
+     "saetze": 0,
+     "referenzImBand": 0
+    }
+   },
+   "nachPosition": [
+    {
+     "positionen": "1–1",
+     "gezaehlt": 0,
+     "tiefMaeMs": null,
+     "endeMaeMs": null,
+     "romFehlerMittelGrad": null,
+     "exzFehlerMittelMs": null,
+     "konzFehlerMittelMs": null
+    },
+    {
+     "positionen": "2–5",
+     "gezaehlt": 1,
+     "tiefMaeMs": 30,
+     "endeMaeMs": 180,
+     "romFehlerMittelGrad": -5.95,
+     "exzFehlerMittelMs": -810,
+     "konzFehlerMittelMs": -140
+    },
+    {
+     "positionen": "6–10",
+     "gezaehlt": 0,
+     "tiefMaeMs": null,
+     "endeMaeMs": null,
+     "romFehlerMittelGrad": null,
+     "exzFehlerMittelMs": null,
+     "konzFehlerMittelMs": null
+    },
+    {
+     "positionen": "11–14",
+     "gezaehlt": 0,
+     "tiefMaeMs": null,
+     "endeMaeMs": null,
+     "romFehlerMittelGrad": null,
+     "exzFehlerMittelMs": null,
+     "konzFehlerMittelMs": null
+    },
+    {
+     "positionen": "15–16",
+     "gezaehlt": 0,
+     "tiefMaeMs": null,
+     "endeMaeMs": null,
+     "romFehlerMittelGrad": null,
+     "exzFehlerMittelMs": null,
+     "konzFehlerMittelMs": null
+    }
+   ],
+   "verworfen": {
+    "nichtBewertbar:view": 595,
+    "nichtBewertbar:oblique": 128
+   },
+   "merkmaleInnen": {
+    "kneeAndHip": {
+     "n": 637,
+     "p05": 0.57,
+     "p25": 0.77,
+     "median": 0.99,
+     "p75": 1.1,
+     "p95": 1.22,
+     "schwelle": 0.8,
+     "unterSchwelle": 170
+    },
+    "verhaeltnis3d": {
+     "n": 705,
+     "p05": 0.758,
+     "p25": 0.851,
+     "median": 0.983,
+     "p75": 1.083,
+     "p95": 1.17,
+     "schwelle": 0.8,
+     "unterSchwelle": 83
+    },
+    "hipDescends": {
+     "n": 637,
+     "p05": 0.48,
+     "p25": 0.58,
+     "median": 0.62,
+     "p75": 0.66,
+     "p95": 0.73,
+     "schwelle": 0.05,
+     "unterSchwelle": 0
+    },
+    "hipFollowsKnee": {
+     "n": 637,
+     "p05": 2.45,
+     "p25": 3.07,
+     "median": 5.26,
+     "p75": 8.11,
+     "p95": 13.54,
+     "schwelle": 0.8,
+     "unterSchwelle": 0
+    },
+    "ohneZyklus": 68
+   },
+   "ermuedung": {
+    "jePerson": [
+     {
+      "person": "S02",
+      "kydonRelativ": [
+       null,
+       null,
+       null
+      ],
+      "platteRelativ": [
+       null,
+       null,
+       null
+      ]
+     },
+     {
+      "person": "S03",
+      "kydonRelativ": [
+       null,
+       null,
+       null
+      ],
+      "platteRelativ": [
+       null,
+       null,
+       null
+      ]
+     },
+     {
+      "person": "S04",
+      "kydonRelativ": [
+       null,
+       null,
+       null
+      ],
+      "platteRelativ": [
+       null,
+       null,
+       null
+      ]
+     },
+     {
+      "person": "S05",
+      "kydonRelativ": [
+       null,
+       null,
+       null
+      ],
+      "platteRelativ": [
+       null,
+       null,
+       null
+      ]
+     },
+     {
+      "person": "S09",
+      "kydonRelativ": [
+       null,
+       null,
+       null
+      ],
+      "platteRelativ": [
+       null,
+       null,
+       null
+      ]
+     },
+     {
+      "person": "S11",
+      "kydonRelativ": [
+       null,
+       null,
+       null
+      ],
+      "platteRelativ": [
+       null,
+       null,
+       null
+      ]
+     }
+    ],
+    "zyklus3GegenZyklus1": {
+     "kydonMittel": null,
+     "platteMittel": null,
+     "gleicheRichtung": 0,
+     "personen": 6
+    }
+   },
+   "referenzTempoverlustInnen": {
+    "mittel": 9.3,
+    "median": 9,
+    "min": -17,
+    "max": 38
+   },
+   "ansichtBilder": {
+    "unclear": 37909,
+    "front": 16602,
+    "side": 718
+   }
+  },
+  "front_30_verrauscht": {
+   "personen": 6,
+   "saetze": 54,
+   "zaehlungInnen": {
+    "saetze": 54,
+    "wahr": 705,
+    "erkannt": 0,
+    "korrekt": 0,
+    "fp": 0,
+    "fn": 705,
+    "doppelt": 0,
+    "precision": null,
+    "recall": 0,
+    "f1": null,
+    "exakteSaetze": 0,
+    "anteilExakt": 0,
+    "maeZaehlung": 13.056,
+    "biasZaehlung": -13.056
+   },
+   "zaehlungAlle": {
+    "saetze": 54,
+    "wahr": 813,
+    "erkannt": 0,
+    "korrekt": 0,
+    "fp": 0,
+    "fn": 813,
+    "doppelt": 0,
+    "precision": null,
+    "recall": 0,
+    "f1": null,
+    "exakteSaetze": 0,
+    "anteilExakt": 0,
+    "maeZaehlung": 15.056,
+    "biasZaehlung": -15.056
+   },
+   "randwiederholungen": {
+    "ersteGezaehlt": 0,
+    "letzteGezaehlt": 0,
+    "von": 54
+   },
+   "baselines": {
+    "konstant1": {
+     "vorhersage": 1,
+     "exakteSaetze": 0,
+     "anteilExakt": 0,
+     "maeZaehlung": 14.056
+    },
+    "medianSatzlaenge": {
+     "vorhersage": 15,
+     "exakteSaetze": 51,
+     "anteilExakt": 0.944,
+     "maeZaehlung": 0.056
+    }
+   },
+   "zeitMs": {
+    "zaehlzeitpunktGegenEnde": {
+     "n": 0,
+     "fehlend": 0,
+     "bias": null,
+     "sd": null,
+     "mae": null,
+     "rmse": null,
+     "p95": null,
+     "max": null,
+     "grenzen": null
+    },
+    "beginn": {
+     "n": 0,
+     "fehlend": 0,
+     "bias": null,
+     "sd": null,
+     "mae": null,
+     "rmse": null,
+     "p95": null,
+     "max": null,
+     "grenzen": null
+    },
+    "tiefsterPunkt": {
+     "n": 0,
+     "fehlend": 0,
+     "bias": null,
+     "sd": null,
+     "mae": null,
+     "rmse": null,
+     "p95": null,
+     "max": null,
+     "grenzen": null
+    },
+    "tiefsterPunktGegenBecken": {
+     "n": 0,
+     "fehlend": 0,
+     "bias": null,
+     "sd": null,
+     "mae": null,
+     "rmse": null,
+     "p95": null,
+     "max": null,
+     "grenzen": null
+    },
+    "tiefsterPunktGegenPlatte": {
+     "n": 0,
+     "fehlend": 0,
+     "bias": null,
+     "sd": null,
+     "mae": null,
+     "rmse": null,
+     "p95": null,
+     "max": null,
+     "grenzen": null
+    },
+    "ende": {
+     "n": 0,
+     "fehlend": 0,
+     "bias": null,
+     "sd": null,
+     "mae": null,
+     "rmse": null,
+     "p95": null,
+     "max": null,
+     "grenzen": null
+    },
+    "exzentrischDauer": {
+     "n": 0,
+     "fehlend": 0,
+     "bias": null,
+     "sd": null,
+     "mae": null,
+     "rmse": null,
+     "p95": null,
+     "max": null,
+     "grenzen": null
+    },
+    "konzentrischDauer": {
+     "n": 0,
+     "fehlend": 0,
+     "bias": null,
+     "sd": null,
+     "mae": null,
+     "rmse": null,
+     "p95": null,
+     "max": null,
+     "grenzen": null
+    },
+    "kiTiefMaeMsPersonenBootstrap": null
+   },
+   "winkelGrad": {
+    "jeBild2DGegen3D": {
+     "n": 55229,
+     "fehlend": 0,
+     "bias": 29.601,
+     "sd": 21.296,
+     "mae": 29.946,
+     "rmse": 36.466,
+     "p95": 67.55,
+     "max": 98.76,
+     "grenzen": {
+      "unten": -12.14,
+      "oben": 71.342
+     }
+    },
+    "umfang": {
+     "n": 0,
+     "fehlend": 0,
+     "bias": null,
+     "sd": null,
+     "mae": null,
+     "rmse": null,
+     "p95": null,
+     "max": null,
+     "grenzen": null
+    },
+    "tiefsterWinkel": {
+     "n": 0,
+     "fehlend": 0,
+     "bias": null,
+     "sd": null,
+     "mae": null,
+     "rmse": null,
+     "p95": null,
+     "max": null,
+     "grenzen": null
+    },
+    "ausgangswinkel": {
+     "n": 0,
+     "fehlend": 0,
+     "bias": null,
+     "sd": null,
+     "mae": null,
+     "rmse": null,
+     "p95": null,
+     "max": null,
+     "grenzen": null
+    }
+   },
+   "tempo": {
+    "spearmanImSatzMedian": null,
+    "spearmanImSatzAnteilPositiv": null,
+    "saetzeMitTempo": 0,
+    "pearsonBeckenImSatzMedian": null,
+    "pearsonUeberSaetzeJePersonMedian": null,
+    "pearsonUeberSaetzeJePerson": [],
+    "tempoverlustInnenProzentpunkte": {
+     "n": 0,
+     "fehlend": 0,
+     "bias": null,
+     "sd": null,
+     "mae": null,
+     "rmse": null,
+     "p95": null,
+     "max": null,
+     "grenzen": null
+    },
+    "tempoverlustMitBand": {
+     "saetze": 0,
+     "referenzImBand": 0
+    }
+   },
+   "nachPosition": [
+    {
+     "positionen": "1–1",
+     "gezaehlt": 0,
+     "tiefMaeMs": null,
+     "endeMaeMs": null,
+     "romFehlerMittelGrad": null,
+     "exzFehlerMittelMs": null,
+     "konzFehlerMittelMs": null
+    },
+    {
+     "positionen": "2–5",
+     "gezaehlt": 0,
+     "tiefMaeMs": null,
+     "endeMaeMs": null,
+     "romFehlerMittelGrad": null,
+     "exzFehlerMittelMs": null,
+     "konzFehlerMittelMs": null
+    },
+    {
+     "positionen": "6–10",
+     "gezaehlt": 0,
+     "tiefMaeMs": null,
+     "endeMaeMs": null,
+     "romFehlerMittelGrad": null,
+     "exzFehlerMittelMs": null,
+     "konzFehlerMittelMs": null
+    },
+    {
+     "positionen": "11–14",
+     "gezaehlt": 0,
+     "tiefMaeMs": null,
+     "endeMaeMs": null,
+     "romFehlerMittelGrad": null,
+     "exzFehlerMittelMs": null,
+     "konzFehlerMittelMs": null
+    },
+    {
+     "positionen": "15–16",
+     "gezaehlt": 0,
+     "tiefMaeMs": null,
+     "endeMaeMs": null,
+     "romFehlerMittelGrad": null,
+     "exzFehlerMittelMs": null,
+     "konzFehlerMittelMs": null
+    }
+   ],
+   "verworfen": {
+    "nichtBewertbar:view": 292
+   },
+   "merkmaleInnen": {
+    "kneeAndHip": {
+     "n": 245,
+     "p05": 0.88,
+     "p25": 1.17,
+     "median": 1.49,
+     "p75": 1.86,
+     "p95": 2.31,
+     "schwelle": 0.8,
+     "unterSchwelle": 4
+    },
+    "verhaeltnis3d": {
+     "n": 705,
+     "p05": 0.718,
+     "p25": 0.834,
+     "median": 0.97,
+     "p75": 1.084,
+     "p95": 1.197,
+     "schwelle": 0.8,
+     "unterSchwelle": 109
+    },
+    "hipDescends": {
+     "n": 246,
+     "p05": 0.43,
+     "p25": 0.54,
+     "median": 0.58,
+     "p75": 0.63,
+     "p95": 0.73,
+     "schwelle": 0.05,
+     "unterSchwelle": 0
+    },
+    "hipFollowsKnee": {
+     "n": 246,
+     "p05": 5.02,
+     "p25": 7.4,
+     "median": 9.84,
+     "p75": 13.14,
+     "p95": 19.44,
+     "schwelle": 0.8,
+     "unterSchwelle": 0
+    },
+    "ohneZyklus": 459
+   },
+   "ermuedung": {
+    "jePerson": [
+     {
+      "person": "S02",
+      "kydonRelativ": [
+       null,
+       null,
+       null
+      ],
+      "platteRelativ": [
+       null,
+       null,
+       null
+      ]
+     },
+     {
+      "person": "S03",
+      "kydonRelativ": [
+       null,
+       null,
+       null
+      ],
+      "platteRelativ": [
+       null,
+       null,
+       null
+      ]
+     },
+     {
+      "person": "S04",
+      "kydonRelativ": [
+       null,
+       null,
+       null
+      ],
+      "platteRelativ": [
+       null,
+       null,
+       null
+      ]
+     },
+     {
+      "person": "S05",
+      "kydonRelativ": [
+       null,
+       null,
+       null
+      ],
+      "platteRelativ": [
+       null,
+       null,
+       null
+      ]
+     },
+     {
+      "person": "S09",
+      "kydonRelativ": [
+       null,
+       null,
+       null
+      ],
+      "platteRelativ": [
+       null,
+       null,
+       null
+      ]
+     },
+     {
+      "person": "S11",
+      "kydonRelativ": [
+       null,
+       null,
+       null
+      ],
+      "platteRelativ": [
+       null,
+       null,
+       null
+      ]
+     }
+    ],
+    "zyklus3GegenZyklus1": {
+     "kydonMittel": null,
+     "platteMittel": null,
+     "gleicheRichtung": 0,
+     "personen": 6
+    }
+   },
+   "referenzTempoverlustInnen": {
+    "mittel": 9.3,
+    "median": 9,
+    "min": -17,
+    "max": 38
+   },
+   "ansichtBilder": {
+    "front": 55217,
+    "unclear": 12
+   }
+  }
+ },
+ "jePerson": [
+  {
+   "person": "S02",
+   "saetze": 9,
+   "f1Innen": 0.996,
+   "exakteSaetzeInnen": 8,
+   "exakteSaetzeAlle": 6,
+   "tiefMaeMs": 39.7,
+   "romBiasGrad": 7.17,
+   "romMaeGrad": 7.19,
+   "absenkungMittelM": 0.416
+  },
+  {
+   "person": "S03",
+   "saetze": 9,
+   "f1Innen": 0.781,
+   "exakteSaetzeInnen": 2,
+   "exakteSaetzeAlle": 2,
+   "tiefMaeMs": 50.7,
+   "romBiasGrad": 3.96,
+   "romMaeGrad": 4.16,
+   "absenkungMittelM": 0.274
+  },
+  {
+   "person": "S04",
+   "saetze": 9,
+   "f1Innen": 0.685,
+   "exakteSaetzeInnen": 0,
+   "exakteSaetzeAlle": 0,
+   "tiefMaeMs": 50,
+   "romBiasGrad": 8.79,
+   "romMaeGrad": 8.86,
+   "absenkungMittelM": 0.337
+  },
+  {
+   "person": "S05",
+   "saetze": 9,
+   "f1Innen": 1,
+   "exakteSaetzeInnen": 9,
+   "exakteSaetzeAlle": 3,
+   "tiefMaeMs": 28.1,
+   "romBiasGrad": 10.91,
+   "romMaeGrad": 10.91,
+   "absenkungMittelM": 0.425
+  },
+  {
+   "person": "S09",
+   "saetze": 9,
+   "f1Innen": 0.942,
+   "exakteSaetzeInnen": 5,
+   "exakteSaetzeAlle": 4,
+   "tiefMaeMs": 70.2,
+   "romBiasGrad": 2.39,
+   "romMaeGrad": 2.81,
+   "absenkungMittelM": 0.368
+  },
+  {
+   "person": "S11",
+   "saetze": 9,
+   "f1Innen": 1,
+   "exakteSaetzeInnen": 9,
+   "exakteSaetzeAlle": 9,
+   "tiefMaeMs": 49.8,
+   "romBiasGrad": 3.91,
+   "romMaeGrad": 4.02,
+   "absenkungMittelM": 0.355
+  }
+ ],
+ "ansichtErwartet": {
+  "seite_rechts": "side",
+  "seite_links": "side",
+  "front": "front",
+  "schraeg45": null
+ },
+ "matrix": [
+  {
+   "regel": "back_squat",
+   "stufe": 3,
+   "gezaehlt": 675,
+   "wahr": 813,
+   "verworfen": 122
+  },
+  {
+   "regel": "front_squat",
+   "stufe": 3,
+   "gezaehlt": 675,
+   "wahr": 813,
+   "verworfen": 122
+  },
+  {
+   "regel": "deadlift",
+   "stufe": 3,
+   "gezaehlt": 0,
+   "wahr": 813,
+   "verworfen": 756
+  },
+  {
+   "regel": "hip_hinge",
+   "stufe": 3,
+   "gezaehlt": 0,
+   "wahr": 813,
+   "verworfen": 800
+  },
+  {
+   "regel": "lunge",
+   "stufe": 3,
+   "gezaehlt": 675,
+   "wahr": 813,
+   "verworfen": 122
+  },
+  {
+   "regel": "push_up",
+   "stufe": 3,
+   "gezaehlt": 0,
+   "wahr": 813,
+   "verworfen": 0
+  },
+  {
+   "regel": "dip",
+   "stufe": 3,
+   "gezaehlt": 0,
+   "wahr": 813,
+   "verworfen": 0
+  },
+  {
+   "regel": "pull_up",
+   "stufe": 3,
+   "gezaehlt": 0,
+   "wahr": 813,
+   "verworfen": 0
+  },
+  {
+   "regel": "lat_pulldown",
+   "stufe": 3,
+   "gezaehlt": 0,
+   "wahr": 813,
+   "verworfen": 0
+  },
+  {
+   "regel": "bent_over_row",
+   "stufe": 3,
+   "gezaehlt": 0,
+   "wahr": 813,
+   "verworfen": 0
+  },
+  {
+   "regel": "shoulder_press",
+   "stufe": 3,
+   "gezaehlt": 0,
+   "wahr": 813,
+   "verworfen": 0
+  },
+  {
+   "regel": "bench_press",
+   "stufe": 3,
+   "gezaehlt": 0,
+   "wahr": 813,
+   "verworfen": 0
+  },
+  {
+   "regel": "biceps_curl",
+   "stufe": 3,
+   "gezaehlt": 0,
+   "wahr": 813,
+   "verworfen": 0
+  },
+  {
+   "regel": "sit_up",
+   "stufe": 3,
+   "gezaehlt": 0,
+   "wahr": 813,
+   "verworfen": 800
+  },
+  {
+   "regel": "crunch",
+   "stufe": 3,
+   "gezaehlt": 0,
+   "wahr": 813,
+   "verworfen": 735
+  },
+  {
+   "regel": "jumping_jack",
+   "stufe": 3,
+   "gezaehlt": 0,
+   "wahr": 813,
+   "verworfen": 0
+  },
+  {
+   "regel": "thruster",
+   "stufe": 3,
+   "gezaehlt": 675,
+   "wahr": 813,
+   "verworfen": 122
+  },
+  {
+   "regel": "kettlebell_swing",
+   "stufe": 3,
+   "gezaehlt": 0,
+   "wahr": 813,
+   "verworfen": 800
+  },
+  {
+   "regel": "hip_thrust",
+   "stufe": 3,
+   "gezaehlt": 0,
+   "wahr": 813,
+   "verworfen": 756
+  },
+  {
+   "regel": "squat_jump",
+   "stufe": 3,
+   "gezaehlt": 675,
+   "wahr": 813,
+   "verworfen": 122
+  },
+  {
+   "regel": "seated_cable_row",
+   "stufe": 3,
+   "gezaehlt": 0,
+   "wahr": 813,
+   "verworfen": 0
+  },
+  {
+   "regel": "butterfly",
+   "stufe": 3,
+   "gezaehlt": 0,
+   "wahr": 813,
+   "verworfen": 0
+  },
+  {
+   "regel": "clean_and_jerk",
+   "stufe": 3,
+   "gezaehlt": 0,
+   "wahr": 813,
+   "verworfen": 0
+  },
+  {
+   "regel": "kettlebell_clean_press",
+   "stufe": 3,
+   "gezaehlt": 0,
+   "wahr": 813,
+   "verworfen": 0
+  }
+ ]
+}

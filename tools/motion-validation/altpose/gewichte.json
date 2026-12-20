@@ -1,0 +1,49 @@
+{
+  "hinweis": "Nur Metadaten. Die Gewichte liegen außerhalb des Repositorys unter /home/user/kydon-daten/_modelle/rtmlib/ und werden NICHT automatisch geladen. Abgerufen am 20.12.2026 von der offiziellen OpenMMLab-Ablage (dieselben URLs, die rtmlib 0.0.16 eingetragen hat). Den Spiegel huggingface.co/Tau-J/RTMPose (Privatkonto des rtmlib-Autors, in rtmlib als Rückfall eingetragen) nicht verwendet. Verwendung nur in der lokalen Validierungsumgebung; Produktverwendung an F4/K2 gebunden.",
+  "gewichte": [
+    {
+      "name": "rtmpose-m-halpe26",
+      "zweck": "Posenmodell (Hauptlauf), 26 Punkte mit Füßen, Eingang 192×256",
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/rtmpose-m_simcc-body7_pt-body7-halpe26_700e-256x192-4d3e73dd_20230605.zip",
+      "zipSha256": "55b81170e236040b59fc792ad0a8315301ac4c079a3bdb1095d838aad3088d18",
+      "zipBytes": 52089522,
+      "onnxSha256": "26f3a19e61304a600dfb82d1001d41d24343b89fc70a33ffc84657e0b0bf2ecf",
+      "serverLastModified": "Thu, 31 Aug 2023 05:58:56 GMT",
+      "lizenzCode": "Apache-2.0 (MMPose, rtmlib)",
+      "lizenzGewichte": "keine ausdrückliche Gewichtslizenz; trainiert auf Body8 = Body7 (AI Challenger, COCO, CrowdPose, Halpe, MPII, PoseTrack18, sub-JHMDB) + Halpe-Fußpunkte; Datensätze teils nur nicht kommerziell → ungeklärt (K2)"
+    },
+    {
+      "name": "rtmpose-s-halpe26",
+      "zweck": "kleineres Modell, nur geladen, nicht im Vollauf",
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/rtmpose-s_simcc-body7_pt-body7-halpe26_700e-256x192-7f134165_20230605.zip",
+      "zipSha256": "0b3d2545ab048c403c3824af8320f0842c52570f5bc1b6745087749f4fef3a28",
+      "zipBytes": 21371025,
+      "onnxSha256": "85c5d669aa0b0c7969799ea9e0620d3b8c1d3c2b6878243e98a1ef8351457986",
+      "serverLastModified": "Thu, 31 Aug 2023 05:57:26 GMT",
+      "lizenzCode": "Apache-2.0",
+      "lizenzGewichte": "wie rtmpose-m-halpe26 (ungeklärt, K2)"
+    },
+    {
+      "name": "rtmpose-m-coco17",
+      "zweck": "COCO-17 ohne Füße, nur geladen, nicht im Vollauf",
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.zip",
+      "zipSha256": "f7fbb6c5c11a1bb70f3d445e4ddec5d144ea89ad5649c081ef976f9b24a0b741",
+      "zipBytes": 50799818,
+      "onnxSha256": "5c0a4bf67953e6d2ac43ce15e77dc9d5d354ae18430a47d2c5963a7bc5683e3c",
+      "serverLastModified": "Thu, 31 Aug 2023 05:59:53 GMT",
+      "lizenzCode": "Apache-2.0",
+      "lizenzGewichte": "Body7 (s. o.) → ungeklärt (K2)"
+    },
+    {
+      "name": "yolox-tiny-humanart",
+      "zweck": "Personendetektor, Eingang 416×416, alle 10 Bilder (dazwischen Box aus den Punkten)",
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/yolox_tiny_8xb8-300e_humanart-6f3252f9.zip",
+      "zipSha256": "36e09ca555916253fa1b5d51bec01e48e98e1f0af966c51ce3e844d8c8fc4cfc",
+      "zipBytes": 18887737,
+      "onnxSha256": "ceb11c07298f95c50d7c5abeb906d03340c85f23aa79e3e66966e7fb6c307250",
+      "serverLastModified": "Thu, 28 Sep 2023 05:48:05 GMT",
+      "lizenzCode": "Apache-2.0 (YOLOX, MMDetection/MMPose)",
+      "lizenzGewichte": "keine ausdrückliche Gewichtslizenz; trainiert auf COCO + Human-Art; Human-Art laut README nur nach Formular und nur für nicht kommerzielle Zwecke → ungeklärt (K2)"
+    }
+  ]
+}

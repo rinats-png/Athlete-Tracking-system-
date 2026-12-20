@@ -1,0 +1,20 @@
+{
+  "schema": "kydon.datensatz-manifest.v1",
+  "kennung": "N-arkit-vicon",
+  "doi": "10.5281/zenodo.6527283",
+  "version": "1.0.0",
+  "lizenz": "CC-BY-4.0",
+  "abgerufen": "2026-12-20T12:04:24.931Z",
+  "dateien": [
+    {
+      "pfad": "ARKit-Vicon.zip",
+      "groesse": 1149002823,
+      "sha256": "a9d3155207533a5b300a2e88ee9b21f8356ad8414356e634b8c7fde714749f5f",
+      "quellPruefsumme": "md5:2df835256fad46fef9cc37b835ba6af1",
+      "entfernt": {
+        "am": "2026-12-20T12:04:25.784Z",
+        "grund": "vollständig entpackt nach N-arkit-vicon/extracted/ARKit-Vicon; Original-Prüfsumme bleibt dokumentiert, erneuter Download möglich"
+      }
+    }
+  ]
+}
