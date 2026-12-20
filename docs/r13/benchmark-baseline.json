@@ -1,0 +1,168 @@
+{
+  "format": "kydon.benchmark.baseline.v1",
+  "hinweis": "Ausgangsbasis R13.0: reproduzierbarer Stand vor realen Daten. Erzeugt von tools/motion-validation/baseline/baseline.mjs. Keine Messergebnisse realer Aufnahmen.",
+  "erstellt": "2026-12-20T11:29:49.905Z",
+  "commit": {
+    "sha": "0f73b1abc3b5389f59c7316675851cb3e5bd4309",
+    "kurz": "0f73b1a",
+    "zweig": "worktree-agent-a774260f8a419a73a",
+    "sauber": true
+  },
+  "modelle": [
+    {
+      "datei": "public/models/pose_landmarker_full.task",
+      "variante": "full",
+      "sha256": "4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad",
+      "bytes": 9398198
+    },
+    {
+      "datei": "public/models/pose_landmarker_lite.task",
+      "variante": "lite",
+      "sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+      "bytes": 5777746
+    }
+  ],
+  "tasksVision": {
+    "version": "1.1.0",
+    "wasm": [
+      {
+        "datei": "@mediapipe/tasks-vision/wasm/vision_wasm_internal.js",
+        "sha256": "7c652617b5bef832f42878ce8c5f752b0724bca6054e4bc1013a37d4b1949723"
+      },
+      {
+        "datei": "@mediapipe/tasks-vision/wasm/vision_wasm_internal.wasm",
+        "sha256": "782eda3ec1f414fdb4f1d66a8b59093eb4d5ab437e06117796abf05962d68eef"
+      }
+    ]
+  },
+  "algorithmen": {
+    "versionen": {
+      "MOTION_ALGO_VERSION": "1.0.0",
+      "JUMP_ANALYSIS_VERSION": "0.2.0",
+      "GAIT_ANALYSIS_VERSION": "1.1.0",
+      "BAR_PATH_ANALYSIS_VERSION": "1.1.0",
+      "CALIBRATION_ALGO": "kydon-biomech-cal-1"
+    },
+    "quellHashes": {
+      "repCounter": {
+        "dateien": 1,
+        "sha256": "91238cc612a090317d17790755cbcbb45754a5558c0b659771e768b590f1f862"
+      },
+      "motionModels": {
+        "dateien": 6,
+        "sha256": "fd66437cd23dec1bcda9a96109e145e90f029162cdac70d5608df03e856eb28c"
+      },
+      "skeleton": {
+        "dateien": 13,
+        "sha256": "e7b3671364b42917b2694f735a039d6a85e008d6f0e5e2ffa2bc1b5a29157f16"
+      },
+      "biomech": {
+        "dateien": 11,
+        "sha256": "a6a392351f2dde6302f0053154e4433a6a5f31fb7901321659a7f1451669422a"
+      },
+      "regelkatalog": {
+        "dateien": 1,
+        "sha256": "2aac8475432d5870db95f46a1f6b33a25b31af18a890a7ae97e4e0ced9ecf7bf"
+      },
+      "pose": {
+        "dateien": 1,
+        "sha256": "a6740894d3559ee1440ead3bf082c0003603edb63ec8d45dfc07a7cf63d0f151"
+      },
+      "videoLeser": {
+        "dateien": 2,
+        "sha256": "34469e4ea3b9b1cee602a91ea9cfac2a3f6499df1270776ab7ed3d11e7abb7d6"
+      },
+      "kamera": {
+        "dateien": 11,
+        "sha256": "d2833a82056bfa4adc046c248600d609f5b3bcd788f99dd8d21f85683a200906"
+      },
+      "kamerazaehler": {
+        "dateien": 1,
+        "sha256": "93f217f1239236bfaf9f76b670c2d080cc880060dd5bff7fa2fb119b6cbf6888"
+      },
+      "jump": {
+        "dateien": 1,
+        "sha256": "d684e25d2f008a81ffbe78ca517f8ebcac205835a9bc0d348a83252ec9c1d1bf"
+      },
+      "gait": {
+        "dateien": 1,
+        "sha256": "129007434bfb744ffb32295288421fe8212093dfcb1afa45604f6ad5737c09dd"
+      },
+      "barPath": {
+        "dateien": 1,
+        "sha256": "4930c7f362982c95beb114f54db5414eb2acf4986c92020685b9e35145b96358"
+      }
+    }
+  },
+  "konfiguration": {
+    "kamera": {
+      "quelle": "src/lib/camera/settings.ts effectiveConfig",
+      "standard": "Modell lite, Beschleunigung auto (GPU, bei Fehler CPU), 640 × 480, Videomodus, eine Person",
+      "aufloesungen": "RESOLUTION: Record<BenchResolution, { width: number; height: number }> = {",
+      "ratenbegrenzer": "RATE_DEFAULTS = { maxFps: 30, minFps: 15, maxLoad: 0.85 } as const",
+      "gpuZuCpu": "GPU_ERRORS_TO_CPU = 3"
+    },
+    "zaehler": {
+      "MIN_VISIBILITY": "MIN_VISIBILITY = 0.5",
+      "MIN_AMPLITUDE_DEG": "MIN_AMPLITUDE_DEG = 35",
+      "VIEW_FRONT_MIN": "VIEW_FRONT_MIN = 0.5",
+      "VIEW_SIDE_MAX": "VIEW_SIDE_MAX = 0.3",
+      "SIDE_SWITCH_VIS": "SIDE_SWITCH_VIS = 0.2",
+      "SIDE_SWITCH_S": "SIDE_SWITCH_S = 0.5",
+      "qualitaet": "QUALITY_LIMITS = {"
+    },
+    "videoanalyse": {
+      "VIDEO_MAX_SECONDS": "VIDEO_MAX_SECONDS = 15"
+    },
+    "benchmark": [
+      {
+        "datensatz": "mydeadlift",
+        "beschreibung": "Kreuzheben seitlich, eine Wiederholung je Video. Die Regel kommt aus der Übung der Bibliothek, wie die App sie wählt (cameraRuleFor), nie aus Dateinamen oder Labels.",
+        "uebung": "EX_STR_BAR_003_KREUZHEBEN",
+        "regeln": [
+          "EX_STR_BAR_003_KREUZHEBEN",
+          "EX_STR_BAR_004_RUMANISCHES_KREUZHEBEN"
+        ],
+        "regelHinweis": "EX_STR_BAR_003_KREUZHEBEN (auch Sumo und Snatch-Grip) → Regel deadlift: die Regel, die die App für Kreuzheben wählt. EX_STR_BAR_004_RUMANISCHES_KREUZHEBEN (auch Good Morning) → hip_hinge: zum Vergleich gezeigt, die App wählt sie für Kreuzheben nicht.",
+        "erwarteteWiederholungen": 1,
+        "dekodierung": "suchen",
+        "erkennung": {
+          "model": "lite",
+          "delegate": "CPU",
+          "aufloesung": 480
+        },
+        "leistung": {
+          "fps": null,
+          "auslassen": null,
+          "seed": 1,
+          "geraetMs": null
+        }
+      }
+    ],
+    "codeHashBenchmark": {
+      "erkennung": "095258bc2875003aae4eb76d26d36f366bee9d12899907afdb375b74f5cc816a",
+      "auswertung": "f0721d768fddeeaf5a75a36099bbf6484073cdde7967184615ba1ef3fb8caa82"
+    }
+  },
+  "testdaten": {
+    "synthetischerPruefstand": {
+      "dateien": 14,
+      "sha256": "ad3c7704625296841ddae135b84dab366d6f9633bbce0d3d24e2d841f1ae6fc4"
+    },
+    "hinweis": "Die synthetischen Daten bleiben unabhängige Regressionstests (tests/motion/)."
+  },
+  "umgebung": {
+    "node": "v22.23.5",
+    "chromium": "158.0.8127.88",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+    "plattform": "linux 6.18.44-fc-v3140",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "kerne": 4,
+    "speicherGb": 16,
+    "gpu": "keine (Chromium kopflos: WebGL über Software)"
+  },
+  "synthetischeMatrix": {
+    "datei": "docs/r12/verwechslungsmatrix.json",
+    "sha256": "97eec08032a3ca44a6d0eff1c38bad92f2ff6b19f0ec5d200505eb8de2bf995b"
+  }
+}
