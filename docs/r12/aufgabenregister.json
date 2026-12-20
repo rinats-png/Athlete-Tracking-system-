@@ -529,10 +529,32 @@
         "docs/r12/abschlusspruefung.md"
       ],
       "quelle": [],
-      "stand": "läuft (parallel zu R12.16 Teil 2; dessen Dateien nur melden)",
+      "stand": "erledigt",
       "basis": "bcf23c0",
-      "zweig": null,
-      "commits": []
+      "zweig": "worktree-agent-acd8870c99b98e293",
+      "commits": [
+        "3e52bad",
+        "30b886e",
+        "539107f",
+        "d0c4088",
+        "60d1dc6"
+      ],
+      "zusammengefuehrt": "ce2298d",
+      "befunde": [
+        "A hoch: Prüfstand und Prüfmodus zählten mit Tiefe, die App ohne (appLandmarks, Matrix neu)",
+        "B mittel: «Tempoverlust −-25 %» bei schneller werdendem Satz (lossLine, Text gain)",
+        "C mittel: Trainingsverlauf verglich verschiedene Ansichten (comparableKey)",
+        "D mittel, latent: Umfangs-Kalibrierung aus anderer Ansicht",
+        "Koordinator: «−-» auch bei Kampfsport-Runden (decayUp)"
+      ],
+      "offen": [
+        "Tiefe an den Zähler geben (erst Messung am Telefon)",
+        "«Tempoverlust» der Kamera umbenennen oder auf die Konzentrik beziehen",
+        "Referenzwiederholungen in der Kalibrierungsoberfläche",
+        "Skelettmodul einbinden oder als vorbereitet führen",
+        "Wortlaut workout.camera.gain bestätigen",
+        "pose.ts detect: Sichtbarkeit undefined gilt als sicher (R12.16 Teil 2)"
+      ]
     }
   ]
 }

@@ -1933,6 +1933,7 @@
       "title": "Asaltos de deportes de combate",
       "empty": "Aún no hay asaltos registrados. De tres a cinco asaltos con la duración de competición, cada uno contado por separado — de ahí sale la caída por asaltos.",
       "decay": "Último frente al primer asalto: −{{pct}} % · {{date}}",
+      "decayUp": "Último frente al primer asalto: +{{pct}} % · {{date}}",
       "aria": "Acciones por asalto en barras"
     }
   },

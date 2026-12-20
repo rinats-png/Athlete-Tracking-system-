@@ -1933,6 +1933,7 @@
       "title": "Reprises de sports de combat",
       "empty": "Pas encore de reprises saisies. Trois à cinq reprises à la durée de compétition, chacune comptée séparément — il en résulte la baisse sur les reprises.",
       "decay": "Dernière reprise par rapport à la première : −{{pct}} % · {{date}}",
+      "decayUp": "Dernière reprise par rapport à la première : +{{pct}} % · {{date}}",
       "aria": "Actions par reprise en barres"
     }
   },

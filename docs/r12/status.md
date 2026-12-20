@@ -12,10 +12,10 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 | R12.0 | Abschluss R11, Prüfkonfiguration, Breitenprüfung | 0 | erledigt (a8fea3e, 19bab26, 6a718b0) | `status.md` |
 | R12.1a | Funktionen Zustand 0–3 | 1 | erledigt: K03 2→4, N06 0→2, E12/Z03/Z04 begründet unverändert (s. `funktionen-0-3.md`) | `funktionsmatrix.md` |
 | R12.1b | Nutzerabläufe für 62 Funktionen in Zustand 4 | 1 | erledigt: 25 Funktionen 4→5 (Matrix 5: 141); N02, C12, C14, S07, R05 begründet bei 4 | `funktionsmatrix.md` |
-| R12.2 | Übungsspezifische Bewegungsmodelle | 1 | Stufe 3 erledigt; R12.2b (d4bca57): Befunde R12.3 behoben, Ansicht je Bild mit Tiefe, schräge Aufstellung je Modell, Seitenbindung; eigene Regel 100 % (514/514) | `bewegungsmodelle.md` |
-| R12.3 | Negativprüfung, Verwechslungsmatrix | 1 | erledigt (Stufe 3), über R12.2b zusammengeführt: fremde Zellen mit Zählung 58 → 45 (von 672), ≥ 90 % 4 → 0; step_up×lunge grün | `verwechslungsmatrix.json`, `validierung.md` |
-| R12.4 | Skelett- und Gelenkerkennung | 1 | Stufe 3 erledigt (`src/domain/skeleton`, 83 Fälle); Anbindung an pose.ts bei R12.5 | `kamera-architektur.md` |
-| R12.5 + R12.17 | Kameramodus, Echtgeräte-Prüfmodus | 1 | Stufe 3 erledigt (d61bb65): Prüfmodus `/profil/pruefmodus`, Kameramodus, adaptive Leistung, Skelett an pose.ts; Messung am Pixel offen (Zugang A/B/C) | `kamera-architektur.md`, `echtgeraete-pruefmodus.md` |
+| R12.2 | Übungsspezifische Bewegungsmodelle | 1 | Stufe 3 erledigt; R12.2b (d4bca57): Befunde R12.3 behoben, Ansicht je Bild (mit Tiefe nur im Prüfstand, die App zählt ohne), schräge Aufstellung je Modell, Seitenbindung; nach R12.18 wie die App gerechnet: eigene Regel 99,6 % (466/468), schräg 24 % | `bewegungsmodelle.md` |
+| R12.3 | Negativprüfung, Verwechslungsmatrix | 1 | erledigt (Stufe 3), über R12.2b zusammengeführt: step_up×lunge grün; Matrix nach R12.18 ohne Tiefe wie die App neu gerechnet (`validierung.md` §8.8) | `verwechslungsmatrix.json`, `validierung.md` |
+| R12.4 | Skelett- und Gelenkerkennung | 1 | Stufe 3 erledigt (`src/domain/skeleton`, 83 Fälle); in der App nicht eingebunden (nur der Adapter `skeletonFrame` in pose.ts, ungenutzt; R12.18) | `kamera-architektur.md` |
+| R12.5 + R12.17 | Kameramodus, Echtgeräte-Prüfmodus | 1 | Stufe 3 erledigt (d61bb65): Prüfmodus `/profil/pruefmodus`, Kameramodus, adaptive Leistung, Adapter zum Skelettmodul (nicht eingebunden); Messung am Pixel offen (Zugang A/B/C) | `kamera-architektur.md`, `echtgeraete-pruefmodus.md` |
 | R12.6 + R12.7 | Biomechanik, Kalibrierung | 2 | Stufe 3 erledigt: 36 Merkmale mit Quelle, Frontzählung, Kalibrierung (Oberfläche Stufe 2, dauerhaft über R12.9); Sammler im Zähler verdrahtet (Frontzählung nicht) | `biomechanik.md`, `kalibrierung.md` |
 | R12.8 | Technikfeedback | 2 | erledigt: Engine Stufe 3, Überlagerung und Satzzusammenfassung Stufe 2; Verlauf (R12.9), Zusatzlast und Merkmale (R12.6) in der Zusammenfassung verdrahtet | `technikfeedback.md` |
 | R12.9 | Bewegungsdaten | 2 | Stufe 3 erledigt: Schema 49, `MotionSetSummaryV1` am Trainingssatz, Verlauf im Trainingslog, frühere Sätze ans Feedback verdrahtet | `bewegungsdaten.md` |
@@ -25,7 +25,7 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 | R12.13 + R12.14 | Technologien, Referenzdatensätze | 1 | Stufe 0 erledigt (002c842 → c94b054); Freigaben F1–F4, K2, D1–D5 offen | `technologievergleich.md`, `referenzdatensaetze.md` |
 | R12.15 | Sportwissenschaft, Abnahmemappe | 1 | erledigt: 139 Prüfbögen (31 P1), Entscheidungen offen | `sportwissenschaft.md` |
 | R12.16 | Leistung, Speicherlecks | 2/3 | Teil 1 erledigt (b4ccc1f): 7 Fehler behoben, 1 kritisch; Teil 2 (Kamera, Akku/Wärme) läuft | `performance.md` |
-| R12.18 | Unabhängige Abschlussprüfung | 3 | läuft (ab bcf23c0, Port 4318) | `abschlusspruefung.md`, `abschlussbericht.md` |
+| R12.18 | Unabhängige Abschlussprüfung | 3 | erledigt (ce2298d): 4 Befunde behoben (Prüfstand/Prüfmodus ohne Tiefe wie die App, «−-» im Tempo, Verlauf und Kalibrierung je Ansicht); keine Herabstufung | `abschlusspruefung.md`, `abschlussbericht.md` |
 
 ## Verlauf
 - R12.0: Prüfkonfiguration vereinheitlicht (`KYDON_DIST`, `KYDON_PORT`, `KYDON_NO_SERVER`, `scripts/pruefbau.sh`);
@@ -192,7 +192,8 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
 
   Kameramodus: Qualitätsprüfung (Licht, Neigung, Abstand, Sichtbarkeit), adaptive Leistung (Auflösung und Bildrate
   nach gemessener Rechenzeit), Verzögerungsmessung. `pose.ts` liefert jetzt Zeitstempel, Seitenverhältnis, Tiefe,
-  Präsenz, Weltkoordinaten und das Skelettmodul aus R12.4.
+  Präsenz und Weltkoordinaten (`detectPose`) und einen Adapter zum Skelettmodul aus R12.4. Nachtrag R12.18: Der
+  Zähler bekommt weiter nur x, y und Sichtbarkeit (`detect`), der Adapter wird nirgends aufgerufen.
 
   Gefunden und behoben:
   - tasks-vision meldete Nutzungsdaten an `odml.pa.googleapis.com`. Jetzt abgeschaltet (`silenceUsageLog`,
@@ -288,3 +289,14 @@ Entwicklungsstufen Kamera/Analyse: 0 Konzept · 1 Algorithmus vorbereitet · 2 I
     zählt 30° neben seitlich nicht mehr. Das ist eine Produktentscheidung in `docs/offen.md`.
   Läufe: Fachlogik 325 + 65 grün; Oberfläche (Kamera, Prüfmodus, Training, Feedback, Schema 49, Lecks, Sprung)
   93 grün.
+- R12.18 zusammengeführt (ce2298d). Die unabhängige Prüfung hat 4 Fehler bestätigt und mit Gegenprobe behoben:
+  - A (hoch): Prüfstand und Prüfmodus zählten mit Tiefe, die App ohne. Die Matrix aus R12.2b/R12.3 galt damit für
+    einen Zähler, den die App nicht hat. Jetzt `appLandmarks`; Matrix wie die App neu gerechnet (eigene Regel
+    99,6 %, schräg 24 %, Kamera von oben 63 %).
+  - B (mittel): Ein schneller werdender Satz zeigte «Tempoverlust … −-25 %»; jetzt Zuwachs mit eigenem Text.
+  - C (mittel): Der Trainingsverlauf verglich verschiedene Ansichten (Schlüssel ohne Ansicht).
+  - D (mittel, latent): Die Umfangs-Kalibrierung nahm eine andere Ansicht.
+  Gemeldet und offen: Skelettmodul in der App nicht eingebunden; Sichtbarkeit `undefined` aus `detect` gilt im
+  Zähler als sicher (pose.ts, R12.16 Teil 2); Referenzwiederholungen der Kalibrierung ohne Oberfläche; «Tempoverlust»
+  aus Winkelgeschwindigkeit vermengt Umfang und Tempo. Koordinator: dieselbe «−-»-Art bei den Kampfsport-Runden
+  (`sportAnalysis.combat.decayUp`, 8 Sprachen, Prüffall in `raceSim.spec.ts`) behoben.

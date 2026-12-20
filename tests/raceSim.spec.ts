@@ -121,6 +121,9 @@ test.describe('Kampfsport-Runden', () => {
     const b = combatBreakdown([r])!
     expect(b.rounds).toEqual([60, 55, 48])
     expect(b.decayPct).toBe(20)
+    // Steigende Runden: negativer Abfall (die Anzeige macht daraus einen Zuwachs mit Plus).
+    const up = stored('combat_rounds', { round1Actions: 48, round2Actions: 55, round3Actions: 60, roundSeconds: 180, restSeconds: 60 }, -1)
+    expect(combatBreakdown([up])!.decayPct).toBe(-25)
   })
 
   test('im Bildschirm: Runden erfassen, dann zerlegt sehen', async ({ page }) => {
@@ -142,5 +145,18 @@ test.describe('Kampfsport-Runden', () => {
     const panel = page.getByTestId('combat-rounds')
     await expect(panel).toBeVisible()
     await expect(panel.getByText(/Letzte gegen erste Runde: −20/)).toBeVisible()
+
+    // Letzte Runde besser als die erste: Zuwachs mit Plus, kein «−-25 %» (R12.18).
+    await page.goto('/tests/combat_rounds', { waitUntil: 'domcontentloaded' })
+    await page.getByRole('spinbutton', { name: 'Runde 1', exact: true }).fill('48')
+    await page.getByRole('spinbutton', { name: 'Runde 2', exact: true }).fill('55')
+    await page.getByRole('spinbutton', { name: 'Runde 3', exact: true }).fill('60')
+    await page.getByRole('spinbutton', { name: 'Rundenlänge' }).fill('180')
+    await page.getByRole('spinbutton', { name: 'Pause zwischen den Runden' }).fill('60')
+    await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
+    await page.waitForURL('**/ergebnis/**')
+    await page.goto('/sportanalyse', { waitUntil: 'domcontentloaded' })
+    await expect(panel.getByText(/Letzte gegen erste Runde: \+25/)).toBeVisible()
+    await expect(panel.getByText(/−-/)).toHaveCount(0)
   })
 })

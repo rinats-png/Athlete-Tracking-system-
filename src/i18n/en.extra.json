@@ -1933,6 +1933,7 @@
       "title": "Combat sports rounds",
       "empty": "No rounds recorded yet. Three to five rounds at competition length, each counted individually — round decay is derived from them.",
       "decay": "Last against first round: −{{pct}} % · {{date}}",
+      "decayUp": "Last against first round: +{{pct}} % · {{date}}",
       "aria": "Actions per round as bars"
     }
   },

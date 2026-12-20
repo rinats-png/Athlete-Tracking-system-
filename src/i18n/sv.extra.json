@@ -1933,6 +1933,7 @@
       "title": "Kampsportsronder",
       "empty": "Inga ronder registrerade ännu. Tre till fem ronder i tävlingslängd, var och en räknad för sig — av dem räknas tappet över ronderna fram.",
       "decay": "Sista mot första ronden: −{{pct}} % · {{date}}",
+      "decayUp": "Sista mot första ronden: +{{pct}} % · {{date}}",
       "aria": "Aktioner per rond som staplar"
     }
   },

@@ -1933,6 +1933,7 @@
       "title": "Kampsportsrunder",
       "empty": "Endnu ingen runder registreret. Tre til fem runder af konkurrencelængde, hver talt for sig — heraf fremkommer rundefaldet.",
       "decay": "Sidste mod første runde: −{{pct}} % · {{date}}",
+      "decayUp": "Sidste mod første runde: +{{pct}} % · {{date}}",
       "aria": "Aktioner pr. runde som søjler"
     }
   },

@@ -1933,6 +1933,7 @@
       "title": "Vechtsportrondes",
       "empty": "Nog geen rondes vastgelegd. Drie tot vijf rondes van wedstrijdlengte, elk apart geteld — daaruit ontstaat het rondeverval.",
       "decay": "Laatste t.o.v. eerste ronde: −{{pct}} % · {{date}}",
+      "decayUp": "Laatste t.o.v. eerste ronde: +{{pct}} % · {{date}}",
       "aria": "Acties per ronde als balken"
     }
   },

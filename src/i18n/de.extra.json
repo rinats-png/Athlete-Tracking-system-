@@ -1933,6 +1933,7 @@
       "title": "Kampfsport-Runden",
       "empty": "Noch keine Runden erfasst. Drei bis fünf Runden in Wettkampflänge, jede einzeln gezählt — daraus entsteht der Rundenabfall.",
       "decay": "Letzte gegen erste Runde: −{{pct}} % · {{date}}",
+      "decayUp": "Letzte gegen erste Runde: +{{pct}} % · {{date}}",
       "aria": "Aktionen je Runde als Balken"
     }
   },
