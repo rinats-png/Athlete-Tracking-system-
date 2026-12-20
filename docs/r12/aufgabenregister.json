@@ -638,6 +638,66 @@
       "quelle": [
         "docs/r12/auftrag-r12-19.md"
       ]
+    },
+    {
+      "id": "R12.19d",
+      "titel": "Pixel-Prüfung Weg A: geführter Ablauf, USB/WSL2-Startskripte",
+      "agent": "R12.19d",
+      "welle": 4,
+      "port": 4341,
+      "besitzt": [
+        "docs/r12/pixel-test-anleitung.md"
+      ],
+      "stand": "läuft",
+      "basis": "090cfa7",
+      "quelle": [
+        "docs/r13/entscheidungen-2026-12-20.md"
+      ]
+    },
+    {
+      "id": "R12.19e",
+      "titel": "GPU-Leck, Belastungstests, Laufwinkel 3/7, Worker, kompakte Speicherung, Vorabspeicher",
+      "agent": "R12.19e",
+      "welle": 4,
+      "port": 4342,
+      "besitzt": [
+        "docs/r12/performance.md"
+      ],
+      "stand": "läuft",
+      "basis": "090cfa7",
+      "quelle": [
+        "docs/r13/entscheidungen-2026-12-20.md"
+      ]
+    },
+    {
+      "id": "R12.19h",
+      "titel": "Prüfung unter Auslieferungsbedingungen (Header, SW, Offline, Berechtigungen)",
+      "agent": "R12.19h",
+      "welle": 4,
+      "port": 4340,
+      "besitzt": [
+        "docs/r12/auslieferungspruefung.md"
+      ],
+      "stand": "läuft",
+      "basis": "090cfa7",
+      "quelle": [
+        "docs/r13/entscheidungen-2026-12-20.md"
+      ]
+    },
+    {
+      "id": "R12.19i",
+      "titel": "Biomechanische Abweichungen: Nutzeransicht absichern, Ursachen, Extremwerte",
+      "agent": "R12.19i",
+      "welle": 4,
+      "port": 4343,
+      "besitzt": [
+        "docs/r12/biomechanik.md"
+      ],
+      "stand": "läuft",
+      "basis": "090cfa7",
+      "quelle": [
+        "docs/r13/entscheidungen-2026-12-20.md"
+      ]
     }
   ]
 }
