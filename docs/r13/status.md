@@ -1,0 +1,29 @@
+# R13 – Status
+
+Stand: 20.12.2026. Auftrag `auftrag.md`, Nachtrag `nachtrag-werkzeuge.md`. Stufen 0–6 laut R13.17.
+
+| Paket | Inhalt | Stand |
+|---|---|---|
+| R13-D | Datenbeschaffung, Lizenzen, Download-Werkzeuge, Register | läuft (Basis 4d9883f) |
+| R13-P | Ausgangsbasis, Pipeline-Gerüst, Benchmark-Laufzeit mit echtem KYDON-Code, MyDeadlift | läuft (Basis 4d9883f, Port 4330) |
+| R13-R | Erweiterte Recherche, Such-Abstraktion über offizielle APIs, Open-Source-Prüfung | läuft (Basis 4d9883f) |
+| R13-W | aria2, Python-Werkzeuge, FiftyOne-Prüfung, DVC, `motion:all`, WSL2-Startskripte | läuft (Basis 0f73b1a) |
+| R13-V | Videowerkzeuge, adaptive Extraktion, Annotationsformat mit Herkunft, blinde Bildpakete, Fehleranalyse, Prüfliste | läuft (Basis d2af241) |
+| R13-X1 | Alternative Posen (rtmlib, lokal) und optischer Fluss als Vergleichswege | läuft (Basis d2af241) |
+| R13-X2 | Neuronaler Zähler, DTW, Vergleich A–E, Konfidenz, MyDeadlift-Gesamtbericht | läuft (Basis d2af241) |
+| Blindprüfung | visuelle Gegenprüfung in getrennten Agentenkontexten (Koordinator), sobald R13-V Pakete liefert | wartet |
+| R13-A | Annotation, Datentrennung | wartet auf erste Importe |
+| R13-M | Reale Matrix, Multi-View, hybride Erkennung, Verbesserungsschleife | wartet auf R12.19a/b und R13-P |
+| R13-B | Referenzvergleich, Statistik, Lauf/Sprung/Hantel | wartet auf Import C, D, G, H |
+| R13-S | Störungen, Dashboard, Performance | wartet auf R13-P und R13-W |
+| R13-Q | Unabhängige Prüfung, Endbenchmarks, volle Suite, Abschlussbericht | zuletzt |
+
+Noch keine realen Daten verarbeitet; Zahlen folgen erst aus Messungen.
+
+## Erste reale Ergebnisse (Zwischenstand, noch nicht zusammengeführt)
+- MyDeadlift: 191 Videos geladen, Prüfsummen bestätigt. Gruppen nach Personen: 131 Entwicklung (S01, S02, S03, S05, S06),
+  60 Test (S04, S07), gesperrt. Tatsächliches Format 480×848 hochkant, 30 fps, ≈ 4 s (Eintrag nennt 1920×1080).
+- Erster vollständiger Ablauf (echtes Modell lite/CPU, produktiver Weg `detectPose` → `appLandmarks` → `stepCounter`):
+  3 Entwicklungsvideos, Regel `deadlift` 3/3 genau 1 Wiederholung; `hip_hinge` 0/3 (Regel erwartet Beginn im Stand).
+  Hüftwinkel gegen Datensatz-CSV (selbst MediaPipe, keine Referenz): Bias +2…+3°, MAE 4–7°. ≈ 36–50 ms je Erkennung.
+  Stufe 4 (real, Entwicklungsdaten, n = 3) – keine Verallgemeinerung. Restliche 128 Entwicklungsvideos laufen.

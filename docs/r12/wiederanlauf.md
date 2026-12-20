@@ -35,3 +35,6 @@ Wenn die Sitzung neu startet oder der Kontext verdichtet wurde:
    dann den Agenten a–c `git merge kydon-redesign` melden (c wartet für Teil 2 auf die Reste). Danach R12.19d
    (Pixel-Prüfablauf, USB-Anleitung) und R12.19e (Laufwinkel 3/7, kompakte Speicherung, Worker-Vergleich,
    Vorabspeicher) starten. Zum Schluss f (Integrationsprüfung), g (unabhängige Abschlussprüfung, Gesamttest, Bericht).
+10. Betreiberentscheidungen 20.12. (`docs/r13/entscheidungen-2026-12-20.md`): zusätzlich gestartet auf 090cfa7 –
+    R12.19d Pixel Weg A (4341), R12.19e GPU-Leck/Belastung/Restpunkte (4342), R12.19h Auslieferungsprüfung (4340),
+    R12.19i Biomechanik-Abweichungen (4343). Nach dem Merge von R12.19a: d, e, i zum `git merge kydon-redesign` auffordern.
