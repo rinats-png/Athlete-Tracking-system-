@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import { openDemo } from './helpers'
+import { openDemo, querBlickDannHochkant } from './helpers'
 import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
 import { materializePlan } from '../src/domain/library'
 import { occurrences } from '../src/domain/trainingBlock'
@@ -247,6 +247,7 @@ test.describe('Training starten: Bildschirme', () => {
     // Höchstens sechs Bedienelemente auf der Bühne.
     expect(await page.getByTestId('setlog-stage').locator('button, a, input').count()).toBeLessThanOrEqual(6)
     // Nebenzahl antippen: −/+ verstellen das Gewicht.
+    await querBlickDannHochkant(page, ['setlog-stage-card'])
     await page.getByTestId('setlog-stage-weightKg').click()
     await page.getByTestId('setlog-stage-plus-weightKg').click()
     await expect(page.getByTestId('setlog-stage-weightKg')).toContainText('42,5')
@@ -293,6 +294,7 @@ test.describe('Training starten: Bildschirme', () => {
     await expect(page.getByTestId('time-stage').locator('[data-arc], [data-track]')).toHaveCount(0)
     expect(await page.getByTestId('time-stage').evaluate((el) => el.parentElement === document.body)).toBe(true)
     await expect.poll(async () => page.getByTestId('time-stage-total').innerText()).not.toBe('0:00')
+    await querBlickDannHochkant(page, ['time-stage-sub'])
     await page.getByTestId('time-stage-pause').click()
     await page.getByTestId('time-stage-finish').click()
     await expect(page.getByTestId('player-finish')).toBeVisible()

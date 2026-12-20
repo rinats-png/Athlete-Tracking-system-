@@ -272,7 +272,7 @@ function FuelRulePanel({ weightKg }: { weightKg: number | null }) {
             return (
               <li key={id}>
                 {src.url ? (
-                  <a href={src.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">
+                  <a href={src.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-ink">
                     {src.citation}
                   </a>
                 ) : (
@@ -297,7 +297,7 @@ function FuelRulePanel({ weightKg }: { weightKg: number | null }) {
           <ul className="mt-2 space-y-0.5 text-[11px] text-ink-muted">
             {['ricci2025', 'reale2017', 'mountjoy2023'].map((id) => (
               <li key={id}>
-                <a href={FUEL_SOURCES[id].url ?? undefined} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">
+                <a href={FUEL_SOURCES[id].url ?? undefined} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-ink">
                   {FUEL_SOURCES[id].citation}
                 </a>
               </li>
@@ -561,7 +561,7 @@ function SupplementPanel() {
         <p className="mt-1 text-ink-secondary">{t('fueling.supplements.doping')}</p>
         <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12px]">
           {ANTI_DOPING_LINKS.map((l) => (
-            <a key={l.id} href={l.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">
+            <a key={l.id} href={l.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-ink">
               {t(`fueling.supplements.links.${l.id}`)}
             </a>
           ))}
@@ -588,7 +588,7 @@ function SupplementPanel() {
                 return (
                   <li key={id}>
                     {src.url ? (
-                      <a href={src.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">
+                      <a href={src.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-ink">
                         {src.citation}
                       </a>
                     ) : (
