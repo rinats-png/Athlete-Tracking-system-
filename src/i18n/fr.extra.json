@@ -4700,13 +4700,26 @@
       "waiting": "pas encore",
       "privacy": "La détection fonctionne uniquement sur ton appareil. Aucune image ni vidéo ne quitte le téléphone ni n’est enregistrée — seuls les chiffres sont enregistrés.",
       "ofTarget": "sur {{target}} rép.",
-      "tempo": "Vitesse par répétition · relative",
+      "tempo": "Vitesse angulaire par répétition · relative",
       "estimate": "Estimation",
       "loss": "Perte de vitesse dans la série jusqu’ici −{{percent}} % (erreur de mesure ±{{band}} points de pourcentage). Une comparaison avec d’autres jours ne viendra qu’une fois ton erreur de mesure connue.",
       "gain": "Vitesse dans la série jusqu’ici +{{percent}} % par rapport au début de la série (erreur de mesure ±{{band}} points de pourcentage) – aucune perte de vitesse n’est visible.",
       "lossNone": "La vitesse apparaît à partir de la deuxième répétition.",
       "lossNoise": "Jusqu’ici, la différence reste dans l’erreur de mesure (±{{band}} points de pourcentage) – aucune perte de vitesse n’est visible.",
       "lossUnknown": "Perte de vitesse impossible à déterminer : trop peu d’images reconnues avec certitude.",
+      "pace": {
+        "none": "Comparaison du tempo à partir de la troisième répétition (début de série = les deux premières).",
+        "unknown": "Tempo non comparable : trop peu d’images détectées avec certitude ou pas de durée fiable.",
+        "romReduced": "Amplitude de mouvement réduite.",
+        "romIncreased": "Amplitude de mouvement augmentée – tempo non comparable.",
+        "concentricLonger": "Phase de levée plus longue qu’en début de série.",
+        "faster": "Mouvement plus rapide qu’en début de série.",
+        "slower": "Mouvement plus lent qu’en début de série.",
+        "within": "Aucun changement net dans la limite de l’incertitude de mesure.",
+        "detailRom": "Amplitude {{delta}} {{unit}} par rapport au début de série (incertitude de mesure ±{{u}} {{unit}}) – le tempo n’est donc pas comparé.",
+        "detailCon": "Phase de levée {{value}} s, début de série {{ref}} s : {{delta}} % (incertitude de mesure ±{{u}} %).",
+        "detailTotal": "Répétition {{value}} s, début de série {{ref}} s : {{delta}} % (incertitude de mesure ±{{u}} %)."
+      },
       "startTitle": "La caméra compte",
       "startIntro": "Choisis un exercice. Téléphone au sol, fais ta série — la caméra compte les répétitions.",
       "pattern": {
@@ -4780,6 +4793,10 @@
         "tilted": "Le téléphone est penché",
         "low": "Le téléphone est très bas",
         "high": "Le téléphone est très haut"
+      },
+      "ref": {
+        "within": "Amplitude dans ta référence (± {{u}}).",
+        "change": "Amplitude par rapport à ta référence : {{delta}} (± {{u}})."
       }
     },
     "clock": {
@@ -5085,7 +5102,14 @@
       "notTimed": "sans durée",
       "romError": "Amplitude : référence rép. {{reps}}, erreur de mesure par répétition au moins ± {{u}} {{unit}}.",
       "romUnknown": "Amplitude : erreur de mesure impossible à déterminer – pas de comparaison avec le début de la série.",
-      "tempoNote": "Tempo en pourcentage du début de la série (la plus rapide des deux premières répétitions).",
+      "tempoNote": "Vitesse angulaire en pourcentage du début de série (la plus rapide des deux premières répétitions) ; elle dépend aussi de l’amplitude.",
+      "pace": {
+        "con": "Levée s",
+        "ecc": "Descente s",
+        "mean": "Moy. {{unit}}/s",
+        "peak": "Max. {{unit}}/s",
+        "note": "Vitesse angulaire de la grandeur comptée, relative uniquement – pas la vitesse de la barre. L’incertitude de mesure est une borne inférieure."
+      },
       "hints": "Indications",
       "noHints": "Aucune indication pour cette série.",
       "notCounted": "Non comptées : {{count}}",
@@ -5105,7 +5129,23 @@
         "first": "première série",
         "notEnough": "trop peu de répétitions"
       },
-      "done": "Valider · {{count}}"
+      "done": "Valider · {{count}}",
+      "ref": {
+        "title": "Par rapport à ta référence",
+        "rom": {
+          "within": "Amplitude dans ta référence : {{value}} contre {{ref}} (± {{u}}).",
+          "change": "Amplitude par rapport à ta référence : {{delta}} ({{value}} contre {{ref}}, ± {{u}})."
+        },
+        "tempo": {
+          "within": "{{metric}} dans ta référence : {{value}} s contre {{ref}} s (± {{u}} %).",
+          "change": "{{metric}} par rapport à ta référence : {{delta}} % ({{value}} s contre {{ref}} s, ± {{u}} %)."
+        },
+        "metric": {
+          "concentricS": "Phase de levée",
+          "totalS": "Durée par répétition"
+        },
+        "basis": "Référence issue de ta calibration : ta propre exécution comme base de comparaison, pas une consigne. Seuls les changements au-delà de l’erreur de mesure."
+      }
     }
   },
   "stage": {
@@ -5276,6 +5316,7 @@
       "loss": "Perte de vitesse dans la série : −{{percent}} % (plus rapide contre dernière répétition).",
       "lossBand": "Erreur de mesure ±{{band}} points de pourcentage.",
       "lossNoise": "La différence reste dans l'erreur de mesure (±{{band}} points de pourcentage) – aucune perte de vitesse visible.",
+      "lossFastest": "La dernière répétition était la plus rapide – aucune perte de vitesse.",
       "lossNone": "La perte de vitesse apparaît à partir de deux répétitions.",
       "noCompare": "Une comparaison avec d'autres jours ne viendra qu'une fois la méthode vérifiée avec un appareil de mesure.",
       "notDeterminable": "non déterminable",
@@ -5407,6 +5448,7 @@
       "reps": "Répétitions : {{n}}",
       "loss": "Perte de vitesse −{{percent}} % (±{{band}})",
       "lossNoise": "Perte de vitesse dans l'erreur de mesure (±{{band}})",
+      "lossFastest": "Dernière répétition la plus rapide – aucune perte de vitesse",
       "velocity": "m/s, non vérifié : {{values}}"
     },
     "jump": {
@@ -6133,6 +6175,43 @@
     "save": "Enregistrer",
     "discard": "Abandonner",
     "link": "Calibrer la caméra (facultatif)",
-    "linkDone": "Calibré : {{views}}"
+    "linkDone": "Calibré : {{views}}",
+    "ref": {
+      "title": "Répétitions de référence (facultatif)",
+      "intro": "Après être resté immobile, fais {{min}} à {{max}} répétitions d’un exercice. KYDON retient ton amplitude et ton déroulé comme base de comparaison pour tes séries – pas comme exécution idéale correcte.",
+      "pick": "Choisir l’exercice",
+      "none": "Sans répétitions de référence",
+      "chosen": "Exercice : {{name}} · vue {{view}}",
+      "repsTitle": "Maintenant {{min}} à {{max}} répétitions : {{name}}",
+      "repsHint": "Bouge comme dans ta série habituelle. Les essais inutilisables sont écartés avec un motif.",
+      "count": "Utilisables : {{ok}} (requis {{min}} à {{max}})",
+      "finish": "Évaluer",
+      "retry": "Recommencer",
+      "attemptOk": "Essai {{n}} : utilisé",
+      "attemptBad": "Essai {{n}} : écarté – {{reason}}",
+      "reason": {
+        "notCounted": "non compté ({{why}})",
+        "untimed": "interruption de la détection, durée non mesurable",
+        "lowQuality": "points du corps peu visibles",
+        "wrongView": "mauvaise vue",
+        "romOutlier": "amplitude très différente des autres",
+        "tempoOutlier": "durée très différente des autres",
+        "extra": "plus de {{max}} répétitions, inutile"
+      },
+      "doneTitle": "Référence enregistrée : {{name}}",
+      "failed": "Trop peu de répétitions utilisables ({{ok}}, au moins {{min}} requises). Recommence l’enregistrement ou enregistre seulement la position de départ.",
+      "rom": "Ton amplitude : {{value}} ± {{u}}",
+      "path": "Déroulé : position de départ {{top}}, point de retournement {{bottom}}",
+      "share": "Première phase : {{share}} % de la durée (± {{u}})",
+      "duration": "Durée par répétition : {{value}} s ± {{u}} s",
+      "used": "{{n}} répétitions utilisées, {{rejected}} écartées",
+      "basis": "Base de comparaison pour tes prochaines séries de cet exercice dans cette vue – pas une exécution idéale correcte.",
+      "savedItem": "Référence {{name}} ({{view}}) : {{value}} ± {{u}}",
+      "reset": "Réinitialiser",
+      "unit": {
+        "deg": "{{v}}°",
+        "percent": "{{v}} %"
+      }
+    }
   }
 }

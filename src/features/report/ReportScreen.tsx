@@ -12,7 +12,7 @@ import { buildInsights } from '@/domain/insights'
 import { assessQuality } from '@/domain/dataQuality'
 import { radarProfile } from '@/lib/scoring'
 import { getTest } from '@/data/testCatalog'
-import { ageFromBirthDate, formatDate, formatNumber } from '@/lib/format'
+import { ageFromBirthDate, formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { axisLabel } from '@/data/profileAxes'
 import { activeFocuses, focusOutcome } from '@/domain/trainingFocus'
 import { formatResultValue } from '@/lib/resultView'
@@ -402,7 +402,7 @@ export function ReportScreen() {
                         '—'
                       ) : (
                         <>
-                          {`${row.changePercent > 0 ? '+' : ''}${row.changePercent.toFixed(1)} %`}
+                          {`${formatSigned(row.changePercent, locale, 1)} %`}
                           <span className="block text-[11px] text-ink-muted">({t('analysis.overDays', { count: row.daysBetween })})</span>
                         </>
                       )}
@@ -488,7 +488,7 @@ export function ReportScreen() {
                       ? t(`analysis.onlyIn.${row.onlyIn}`)
                       : row.changePercent == null
                         ? '—'
-                        : `${row.changePercent > 0 ? '+' : ''}${row.changePercent.toFixed(1)} %`}
+                        : `${formatSigned(row.changePercent, locale, 1)} %`}
                   </td>
                 </tr>
               ))}

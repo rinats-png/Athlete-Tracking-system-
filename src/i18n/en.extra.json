@@ -4700,13 +4700,26 @@
       "waiting": "not yet",
       "privacy": "Detection runs only on your device. No image and no video leaves the phone or is stored — only the numbers are saved.",
       "ofTarget": "of {{target}} reps",
-      "tempo": "Tempo per rep · relative",
+      "tempo": "Angular velocity per rep · relative",
       "estimate": "Estimate",
       "loss": "Tempo loss in this set so far −{{percent}} % (measurement error ±{{band}} percentage points). A comparison with other days only comes once your measurement error is known.",
       "gain": "Tempo in this set so far +{{percent}} % compared with the start of the set (measurement error ±{{band}} percentage points) – no tempo loss can be seen.",
       "lossNone": "Tempo appears from the second rep.",
       "lossNoise": "So far the difference is within the measurement error (±{{band}} percentage points) – no tempo loss can be seen.",
       "lossUnknown": "Tempo loss cannot be determined: too few reliably detected frames.",
+      "pace": {
+        "none": "Tempo comparison from the third rep on (start of set = the first two).",
+        "unknown": "Tempo not comparable: too few reliably detected frames or no reliable timing.",
+        "romReduced": "Range of motion reduced.",
+        "romIncreased": "Range of motion increased – tempo not comparable.",
+        "concentricLonger": "Lifting phase longer than at the start of the set.",
+        "faster": "Movement faster than at the start of the set.",
+        "slower": "Movement slower than at the start of the set.",
+        "within": "No clear change within the measurement uncertainty.",
+        "detailRom": "Range {{delta}} {{unit}} vs. the start of the set (measurement uncertainty ±{{u}} {{unit}}) – tempo is therefore not compared.",
+        "detailCon": "Lifting phase {{value}} s, start of set {{ref}} s: {{delta}} % (measurement uncertainty ±{{u}} %).",
+        "detailTotal": "Rep {{value}} s, start of set {{ref}} s: {{delta}} % (measurement uncertainty ±{{u}} %)."
+      },
       "startTitle": "Camera counts",
       "startIntro": "Pick an exercise. Phone on the floor, do your set — the camera counts the reps.",
       "pattern": {
@@ -4780,6 +4793,10 @@
         "tilted": "Phone is tilted",
         "low": "Phone is very low",
         "high": "Phone is very high"
+      },
+      "ref": {
+        "within": "Range within your reference (± {{u}}).",
+        "change": "Range compared with your reference: {{delta}} (± {{u}})."
       }
     },
     "clock": {
@@ -5085,7 +5102,14 @@
       "notTimed": "no time",
       "romError": "Range: reference reps {{reps}}, measurement error per rep at least ± {{u}} {{unit}}.",
       "romUnknown": "Range: measurement error cannot be determined – no comparison with the start of the set.",
-      "tempoNote": "Tempo as a percentage of the start of the set (faster of the first two reps).",
+      "tempoNote": "Angular velocity as a percentage of the start of the set (faster of the first two reps); it also depends on range of motion.",
+      "pace": {
+        "con": "Lifting s",
+        "ecc": "Lowering s",
+        "mean": "Avg {{unit}}/s",
+        "peak": "Max {{unit}}/s",
+        "note": "Angular velocity of the counted measure, relative only – not bar velocity. The measurement uncertainty is a lower bound."
+      },
       "hints": "Hints",
       "noHints": "No hints in this set.",
       "notCounted": "Not counted: {{count}}",
@@ -5105,7 +5129,23 @@
         "first": "first set",
         "notEnough": "too few reps"
       },
-      "done": "Use · {{count}}"
+      "done": "Use · {{count}}",
+      "ref": {
+        "title": "Against your reference",
+        "rom": {
+          "within": "Range within your reference: {{value}} vs {{ref}} (± {{u}}).",
+          "change": "Range compared with your reference: {{delta}} ({{value}} vs {{ref}}, ± {{u}})."
+        },
+        "tempo": {
+          "within": "{{metric}} within your reference: {{value}} s vs {{ref}} s (± {{u}}%).",
+          "change": "{{metric}} compared with your reference: {{delta}}% ({{value}} s vs {{ref}} s, ± {{u}}%)."
+        },
+        "metric": {
+          "concentricS": "Lifting phase",
+          "totalS": "Duration per rep"
+        },
+        "basis": "Reference from your calibration: your own execution as a basis for comparison, not a target. Only changes beyond the measurement error."
+      }
     }
   },
   "stage": {
@@ -5276,6 +5316,7 @@
       "loss": "Velocity loss in the set: −{{percent}} % (fastest vs last rep).",
       "lossBand": "Measurement error ±{{band}} percentage points.",
       "lossNoise": "The difference is within the measurement error (±{{band}} percentage points) – no velocity loss can be seen.",
+      "lossFastest": "The last rep was the fastest – no velocity loss.",
       "lossNone": "Velocity loss appears from two reps on.",
       "noCompare": "A comparison with other days comes only once the method has been checked against a measuring device.",
       "notDeterminable": "not determinable",
@@ -5407,6 +5448,7 @@
       "reps": "Reps: {{n}}",
       "loss": "Velocity loss −{{percent}} % (±{{band}})",
       "lossNoise": "Velocity loss within measurement error (±{{band}})",
+      "lossFastest": "Last rep fastest – no velocity loss",
       "velocity": "m/s, unverified: {{values}}"
     },
     "jump": {
@@ -6133,6 +6175,43 @@
     "save": "Save",
     "discard": "Discard",
     "link": "Calibrate the camera (optional)",
-    "linkDone": "Calibrated: {{views}}"
+    "linkDone": "Calibrated: {{views}}",
+    "ref": {
+      "title": "Reference reps (optional)",
+      "intro": "After standing still, do {{min}}–{{max}} reps of one exercise. KYDON keeps your own range of motion and movement course as a basis for comparing your sets – not as a correct ideal technique.",
+      "pick": "Choose exercise",
+      "none": "Without reference reps",
+      "chosen": "Exercise: {{name}} · view {{view}}",
+      "repsTitle": "Now {{min}}–{{max}} reps: {{name}}",
+      "repsHint": "Move as in your normal set. Unusable attempts are discarded with a reason.",
+      "count": "Usable: {{ok}} (needed {{min}}–{{max}})",
+      "finish": "Evaluate",
+      "retry": "Repeat",
+      "attemptOk": "Attempt {{n}}: used",
+      "attemptBad": "Attempt {{n}}: discarded – {{reason}}",
+      "reason": {
+        "notCounted": "not counted ({{why}})",
+        "untimed": "gap in detection, duration not measurable",
+        "lowQuality": "body points poorly visible",
+        "wrongView": "wrong view",
+        "romOutlier": "range of motion differs strongly from the others",
+        "tempoOutlier": "duration differs strongly from the others",
+        "extra": "more than {{max}} reps, not needed"
+      },
+      "doneTitle": "Reference recorded: {{name}}",
+      "failed": "Too few usable reps ({{ok}}, at least {{min}} needed). Repeat the recording or save only the starting position.",
+      "rom": "Your range of motion: {{value}} ± {{u}}",
+      "path": "Course: starting position {{top}}, turning point {{bottom}}",
+      "share": "First phase: {{share}} % of the duration (± {{u}})",
+      "duration": "Duration per rep: {{value}} s ± {{u}} s",
+      "used": "{{n}} reps used, {{rejected}} discarded",
+      "basis": "Basis for comparing your next sets of this exercise in this view – not a correct ideal technique.",
+      "savedItem": "Reference {{name}} ({{view}}): {{value}} ± {{u}}",
+      "reset": "Reset",
+      "unit": {
+        "deg": "{{v}}°",
+        "percent": "{{v}}%"
+      }
+    }
   }
 }

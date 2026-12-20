@@ -4700,13 +4700,26 @@
       "waiting": "noch nicht",
       "privacy": "Die Erkennung läuft nur auf deinem Gerät. Kein Bild und kein Video verlässt das Telefon oder wird gespeichert — gespeichert werden nur die Zahlen.",
       "ofTarget": "von {{target}} Wdh",
-      "tempo": "Tempo je Wiederholung · relativ",
+      "tempo": "Winkelgeschwindigkeit je Wiederholung · relativ",
       "estimate": "Schätzung",
       "loss": "Tempoverlust im Satz bisher −{{percent}} % (Messfehler ±{{band}} Prozentpunkte). Ein Vergleich mit anderen Tagen kommt erst, wenn dein Messfehler bekannt ist.",
       "gain": "Tempo im Satz bisher +{{percent}} % gegenüber dem Satzbeginn (Messfehler ±{{band}} Prozentpunkte) – kein Tempoverlust erkennbar.",
       "lossNone": "Das Tempo erscheint ab der zweiten Wiederholung.",
       "lossNoise": "Der Unterschied liegt bisher im Messfehler (±{{band}} Prozentpunkte) – ein Tempoverlust ist nicht erkennbar.",
       "lossUnknown": "Tempoverlust nicht bestimmbar: zu wenige sicher erkannte Bilder.",
+      "pace": {
+        "none": "Tempovergleich ab der dritten Wiederholung (Satzbeginn = die ersten zwei).",
+        "unknown": "Tempo nicht vergleichbar: zu wenige sicher erkannte Bilder oder keine belastbare Zeit.",
+        "romReduced": "Bewegungsumfang reduziert.",
+        "romIncreased": "Bewegungsumfang vergrößert – Tempo nicht vergleichbar.",
+        "concentricLonger": "Hebephase gegenüber Satzbeginn verlängert.",
+        "faster": "Bewegung gegenüber Satzbeginn schneller.",
+        "slower": "Bewegung gegenüber Satzbeginn langsamer.",
+        "within": "Keine eindeutige Veränderung innerhalb der Messunsicherheit.",
+        "detailRom": "Umfang {{delta}} {{unit}} gegenüber dem Satzbeginn (Messunsicherheit ±{{u}} {{unit}}) – das Tempo wird deshalb nicht verglichen.",
+        "detailCon": "Hebephase {{value}} s, Satzbeginn {{ref}} s: {{delta}} % (Messunsicherheit ±{{u}} %).",
+        "detailTotal": "Wiederholung {{value}} s, Satzbeginn {{ref}} s: {{delta}} % (Messunsicherheit ±{{u}} %)."
+      },
       "startTitle": "Kamera zählt",
       "startIntro": "Wähle eine Übung. Telefon auf den Boden, Satz machen — die Kamera zählt die Wiederholungen.",
       "pattern": {
@@ -4780,6 +4793,10 @@
         "tilted": "Telefon steht schief",
         "low": "Telefon steht sehr tief",
         "high": "Telefon steht sehr hoch"
+      },
+      "ref": {
+        "within": "Umfang im Bereich deiner Referenz (± {{u}}).",
+        "change": "Umfang gegenüber deiner Referenz: {{delta}} (± {{u}})."
       }
     },
     "clock": {
@@ -5085,7 +5102,14 @@
       "notTimed": "ohne Zeit",
       "romError": "Umfang: Bezug Wdh. {{reps}}, Messfehler je Wiederholung mindestens ± {{u}} {{unit}}.",
       "romUnknown": "Umfang: Messfehler nicht bestimmbar – kein Vergleich mit dem Satzbeginn.",
-      "tempoNote": "Tempo in Prozent des Satzbeginns (schnellere der ersten zwei Wiederholungen).",
+      "tempoNote": "Winkelgeschwindigkeit in Prozent des Satzbeginns (schnellere der ersten zwei Wiederholungen); sie hängt auch am Bewegungsumfang.",
+      "pace": {
+        "con": "Hebephase s",
+        "ecc": "Senkphase s",
+        "mean": "Ø {{unit}}/s",
+        "peak": "max. {{unit}}/s",
+        "note": "Winkelgeschwindigkeit der Zählgröße, nur relativ – keine Hantelgeschwindigkeit. Die Messunsicherheit ist eine Untergrenze."
+      },
       "hints": "Hinweise",
       "noHints": "Keine Hinweise in diesem Satz.",
       "notCounted": "Nicht gezählt: {{count}}",
@@ -5105,7 +5129,23 @@
         "first": "erster Satz",
         "notEnough": "zu wenige Wiederholungen"
       },
-      "done": "Übernehmen · {{count}}"
+      "done": "Übernehmen · {{count}}",
+      "ref": {
+        "title": "Gegen deine Referenz",
+        "rom": {
+          "within": "Umfang im Bereich deiner Referenz: {{value}} gegenüber {{ref}} (± {{u}}).",
+          "change": "Umfang gegenüber deiner Referenz: {{delta}} ({{value}} gegenüber {{ref}}, ± {{u}})."
+        },
+        "tempo": {
+          "within": "{{metric}} im Bereich deiner Referenz: {{value}} s gegenüber {{ref}} s (± {{u}} %).",
+          "change": "{{metric}} gegenüber deiner Referenz: {{delta}} % ({{value}} s gegenüber {{ref}} s, ± {{u}} %)."
+        },
+        "metric": {
+          "concentricS": "Hebephase",
+          "totalS": "Dauer je Wiederholung"
+        },
+        "basis": "Referenz aus deiner Kalibrierung: deine eigene Ausführung als Vergleichsbasis, keine Vorgabe. Nur Veränderungen über dem Messfehler."
+      }
     }
   },
   "stage": {
@@ -5276,6 +5316,7 @@
       "loss": "Tempoverlust im Satz: −{{percent}} % (schnellste gegen letzte Wiederholung).",
       "lossBand": "Messfehler ±{{band}} Prozentpunkte.",
       "lossNoise": "Der Unterschied liegt im Messfehler (±{{band}} Prozentpunkte) – ein Tempoverlust ist nicht erkennbar.",
+      "lossFastest": "Die letzte Wiederholung war die schnellste – kein Tempoverlust.",
       "lossNone": "Der Tempoverlust erscheint ab zwei Wiederholungen.",
       "noCompare": "Ein Vergleich mit anderen Tagen kommt erst, wenn das Verfahren gegen ein Messgerät geprüft ist.",
       "notDeterminable": "nicht bestimmbar",
@@ -5407,6 +5448,7 @@
       "reps": "Wiederholungen: {{n}}",
       "loss": "Tempoverlust −{{percent}} % (±{{band}})",
       "lossNoise": "Tempoverlust im Messfehler (±{{band}})",
+      "lossFastest": "Letzte Wiederholung am schnellsten – kein Tempoverlust",
       "velocity": "m/s, ungeprüft: {{values}}"
     },
     "jump": {
@@ -6133,6 +6175,43 @@
     "save": "Speichern",
     "discard": "Verwerfen",
     "link": "Kamera kalibrieren (freiwillig)",
-    "linkDone": "Kalibriert: {{views}}"
+    "linkDone": "Kalibriert: {{views}}",
+    "ref": {
+      "title": "Referenzwiederholungen (freiwillig)",
+      "intro": "Mach nach dem ruhigen Stehen {{min}}–{{max}} Wiederholungen einer Übung. KYDON merkt sich deinen eigenen Bewegungsumfang und Verlauf als Vergleichsbasis für deine Sätze – nicht als korrekte Idealausführung.",
+      "pick": "Übung wählen",
+      "none": "Ohne Referenzwiederholungen",
+      "chosen": "Übung: {{name}} · Ansicht {{view}}",
+      "repsTitle": "Jetzt {{min}}–{{max}} Wiederholungen: {{name}}",
+      "repsHint": "Bewege dich wie in deinem normalen Satz. Unbrauchbare Versuche werden mit Grund verworfen.",
+      "count": "Brauchbar: {{ok}} (nötig {{min}}–{{max}})",
+      "finish": "Auswerten",
+      "retry": "Wiederholen",
+      "attemptOk": "Versuch {{n}}: verwendet",
+      "attemptBad": "Versuch {{n}}: verworfen – {{reason}}",
+      "reason": {
+        "notCounted": "nicht gezählt ({{why}})",
+        "untimed": "Lücke in der Erkennung, Dauer nicht messbar",
+        "lowQuality": "Körperpunkte schlecht sichtbar",
+        "wrongView": "falsche Ansicht",
+        "romOutlier": "Bewegungsumfang weicht stark von den übrigen ab",
+        "tempoOutlier": "Dauer weicht stark von den übrigen ab",
+        "extra": "mehr als {{max}} Wiederholungen, nicht nötig"
+      },
+      "doneTitle": "Referenz aufgenommen: {{name}}",
+      "failed": "Zu wenige brauchbare Wiederholungen ({{ok}}, nötig mindestens {{min}}). Wiederhole die Aufnahme oder speichere nur die Ausgangsstellung.",
+      "rom": "Eigener Bewegungsumfang: {{value}} ± {{u}}",
+      "path": "Verlauf: Ausgangsstellung {{top}}, Umkehrpunkt {{bottom}}",
+      "share": "Erster Weg: {{share}} % der Dauer (± {{u}})",
+      "duration": "Dauer je Wiederholung: {{value}} s ± {{u}} s",
+      "used": "{{n}} Wiederholungen verwendet, {{rejected}} verworfen",
+      "basis": "Vergleichsbasis für deine nächsten Sätze dieser Übung in dieser Ansicht – keine korrekte Idealausführung.",
+      "savedItem": "Referenz {{name}} ({{view}}): {{value}} ± {{u}}",
+      "reset": "Zurücksetzen",
+      "unit": {
+        "deg": "{{v}}°",
+        "percent": "{{v}} %"
+      }
+    }
   }
 }

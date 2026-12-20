@@ -93,6 +93,20 @@ export function stepInputNumber(value: number | null, dir: 1 | -1, step = 1, min
   return next
 }
 
+/**
+ * Zahl mit Vorzeichen im Format der Sprache (R12.19c): «+» über 0, das
+ * Minus der Sprache unter 0, ohne Vorzeichen bei 0 — auch wenn erst die
+ * Rundung 0 ergibt (vorher «-0,0 %», wenn das «+» von Hand vor formatNumber stand).
+ */
+export function formatSigned(value: number | null | undefined, locale: AppLocale, fractionDigits = 1): string {
+  if (value == null || !Number.isFinite(value)) return '—'
+  return new Intl.NumberFormat(locale, {
+    minimumFractionDigits: fractionDigits,
+    maximumFractionDigits: fractionDigits,
+    signDisplay: 'exceptZero',
+  }).format(value)
+}
+
 /** Vorzeichenbehaftete Prozentangabe für Delta-Anzeigen. */
 export function formatDelta(value: number | null | undefined, locale: AppLocale): string {
   if (value == null || !Number.isFinite(value)) return '—'

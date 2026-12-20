@@ -4700,13 +4700,26 @@
       "waiting": "todavía no",
       "privacy": "La detección funciona solo en tu dispositivo. Ninguna imagen ni vídeo sale del teléfono ni se guarda — solo se guardan los números.",
       "ofTarget": "de {{target}} rep.",
-      "tempo": "Velocidad por repetición · relativa",
+      "tempo": "Velocidad angular por repetición · relativa",
       "estimate": "Estimación",
       "loss": "Pérdida de velocidad en la serie hasta ahora −{{percent}} % (error de medición ±{{band}} puntos porcentuales). La comparación con otros días llega cuando se conozca tu error de medición.",
       "gain": "Velocidad en la serie hasta ahora +{{percent}} % respecto al inicio de la serie (error de medición ±{{band}} puntos porcentuales): no se aprecia pérdida de velocidad.",
       "lossNone": "La velocidad aparece a partir de la segunda repetición.",
       "lossNoise": "Hasta ahora la diferencia está dentro del error de medición (±{{band}} puntos porcentuales): no se aprecia pérdida de velocidad.",
       "lossUnknown": "No se puede determinar la pérdida de velocidad: muy pocos fotogramas reconocidos con seguridad.",
+      "pace": {
+        "none": "Comparación del tempo a partir de la tercera repetición (inicio de la serie = las dos primeras).",
+        "unknown": "Tempo no comparable: muy pocos fotogramas detectados con seguridad o sin tiempo fiable.",
+        "romReduced": "Rango de movimiento reducido.",
+        "romIncreased": "Rango de movimiento aumentado – tempo no comparable.",
+        "concentricLonger": "Fase de subida más larga que al inicio de la serie.",
+        "faster": "Movimiento más rápido que al inicio de la serie.",
+        "slower": "Movimiento más lento que al inicio de la serie.",
+        "within": "Ningún cambio claro dentro de la incertidumbre de medición.",
+        "detailRom": "Rango {{delta}} {{unit}} respecto al inicio de la serie (incertidumbre de medición ±{{u}} {{unit}}); por eso no se compara el tempo.",
+        "detailCon": "Fase de subida {{value}} s, inicio de la serie {{ref}} s: {{delta}} % (incertidumbre de medición ±{{u}} %).",
+        "detailTotal": "Repetición {{value}} s, inicio de la serie {{ref}} s: {{delta}} % (incertidumbre de medición ±{{u}} %)."
+      },
       "startTitle": "La cámara cuenta",
       "startIntro": "Elige un ejercicio. Teléfono en el suelo, haz la serie — la cámara cuenta las repeticiones.",
       "pattern": {
@@ -4780,6 +4793,10 @@
         "tilted": "El móvil está inclinado",
         "low": "El móvil está muy bajo",
         "high": "El móvil está muy alto"
+      },
+      "ref": {
+        "within": "Rango dentro de tu referencia (± {{u}}).",
+        "change": "Rango frente a tu referencia: {{delta}} (± {{u}})."
       }
     },
     "clock": {
@@ -5085,7 +5102,14 @@
       "notTimed": "sin tiempo",
       "romError": "Recorrido: referencia rep. {{reps}}, error de medición por repetición al menos ± {{u}} {{unit}}.",
       "romUnknown": "Recorrido: no se puede determinar el error de medición – sin comparación con el inicio de la serie.",
-      "tempoNote": "Tempo en porcentaje del inicio de la serie (la más rápida de las dos primeras repeticiones).",
+      "tempoNote": "Velocidad angular en porcentaje del inicio de la serie (la más rápida de las dos primeras repeticiones); también depende del rango de movimiento.",
+      "pace": {
+        "con": "Subida s",
+        "ecc": "Bajada s",
+        "mean": "Media {{unit}}/s",
+        "peak": "Máx. {{unit}}/s",
+        "note": "Velocidad angular de la magnitud contada, solo relativa; no es la velocidad de la barra. La incertidumbre de medición es un límite inferior."
+      },
       "hints": "Indicaciones",
       "noHints": "Ninguna indicación en esta serie.",
       "notCounted": "No contadas: {{count}}",
@@ -5105,7 +5129,23 @@
         "first": "primera serie",
         "notEnough": "demasiado pocas repeticiones"
       },
-      "done": "Aceptar · {{count}}"
+      "done": "Aceptar · {{count}}",
+      "ref": {
+        "title": "Frente a tu referencia",
+        "rom": {
+          "within": "Rango dentro de tu referencia: {{value}} frente a {{ref}} (± {{u}}).",
+          "change": "Rango frente a tu referencia: {{delta}} ({{value}} frente a {{ref}}, ± {{u}})."
+        },
+        "tempo": {
+          "within": "{{metric}} dentro de tu referencia: {{value}} s frente a {{ref}} s (± {{u}} %).",
+          "change": "{{metric}} frente a tu referencia: {{delta}} % ({{value}} s frente a {{ref}} s, ± {{u}} %)."
+        },
+        "metric": {
+          "concentricS": "Fase de subida",
+          "totalS": "Duración por repetición"
+        },
+        "basis": "Referencia de tu calibración: tu propia ejecución como base de comparación, no una pauta. Solo cambios por encima del error de medición."
+      }
     }
   },
   "stage": {
@@ -5276,6 +5316,7 @@
       "loss": "Pérdida de velocidad en la serie: −{{percent}} % (más rápida frente a la última repetición).",
       "lossBand": "Error de medición ±{{band}} puntos porcentuales.",
       "lossNoise": "La diferencia está dentro del error de medición (±{{band}} puntos porcentuales): no se aprecia pérdida de velocidad.",
+      "lossFastest": "La última repetición fue la más rápida: no hay pérdida de velocidad.",
       "lossNone": "La pérdida de velocidad aparece a partir de dos repeticiones.",
       "noCompare": "La comparación con otros días llegará cuando el método se haya comprobado con un dispositivo de medición.",
       "notDeterminable": "no determinable",
@@ -5407,6 +5448,7 @@
       "reps": "Repeticiones: {{n}}",
       "loss": "Pérdida de velocidad −{{percent}} % (±{{band}})",
       "lossNoise": "Pérdida de velocidad dentro del error de medida (±{{band}})",
+      "lossFastest": "Última repetición la más rápida: sin pérdida de velocidad",
       "velocity": "m/s, sin verificar: {{values}}"
     },
     "jump": {
@@ -6133,6 +6175,43 @@
     "save": "Guardar",
     "discard": "Descartar",
     "link": "Calibrar la cámara (opcional)",
-    "linkDone": "Calibrada: {{views}}"
+    "linkDone": "Calibrada: {{views}}",
+    "ref": {
+      "title": "Repeticiones de referencia (opcional)",
+      "intro": "Después de estar quieto, haz {{min}}–{{max}} repeticiones de un ejercicio. KYDON guarda tu propio rango de movimiento y recorrido como base de comparación para tus series, no como ejecución ideal correcta.",
+      "pick": "Elegir ejercicio",
+      "none": "Sin repeticiones de referencia",
+      "chosen": "Ejercicio: {{name}} · vista {{view}}",
+      "repsTitle": "Ahora {{min}}–{{max}} repeticiones: {{name}}",
+      "repsHint": "Muévete como en tu serie normal. Los intentos no aprovechables se descartan con un motivo.",
+      "count": "Aprovechables: {{ok}} (necesarias {{min}}–{{max}})",
+      "finish": "Evaluar",
+      "retry": "Repetir",
+      "attemptOk": "Intento {{n}}: usado",
+      "attemptBad": "Intento {{n}}: descartado – {{reason}}",
+      "reason": {
+        "notCounted": "no contado ({{why}})",
+        "untimed": "hueco en la detección, duración no medible",
+        "lowQuality": "puntos del cuerpo poco visibles",
+        "wrongView": "vista incorrecta",
+        "romOutlier": "el rango de movimiento difiere mucho de los demás",
+        "tempoOutlier": "la duración difiere mucho de las demás",
+        "extra": "más de {{max}} repeticiones, no necesario"
+      },
+      "doneTitle": "Referencia registrada: {{name}}",
+      "failed": "Muy pocas repeticiones aprovechables ({{ok}}, se necesitan al menos {{min}}). Repite la grabación o guarda solo la posición inicial.",
+      "rom": "Tu rango de movimiento: {{value}} ± {{u}}",
+      "path": "Recorrido: posición inicial {{top}}, punto de giro {{bottom}}",
+      "share": "Primera fase: {{share}} % de la duración (± {{u}})",
+      "duration": "Duración por repetición: {{value}} s ± {{u}} s",
+      "used": "{{n}} repeticiones usadas, {{rejected}} descartadas",
+      "basis": "Base de comparación para tus próximas series de este ejercicio en esta vista, no una ejecución ideal correcta.",
+      "savedItem": "Referencia {{name}} ({{view}}): {{value}} ± {{u}}",
+      "reset": "Restablecer",
+      "unit": {
+        "deg": "{{v}}°",
+        "percent": "{{v}} %"
+      }
+    }
   }
 }

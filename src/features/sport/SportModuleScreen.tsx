@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
-import { formatDate, formatNumber } from '@/lib/format'
+import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { CRITICAL_SPEED_FORMULA, CRITICAL_SPEED_SOURCE, criticalSpeed, moduleReadout, type MetricReadout } from '@/domain/sportModule'
 import type { SportCategoryId } from '@/data/sportProfiles'
@@ -205,8 +205,7 @@ export function SportModuleScreen() {
           // Die Differenz mit Vorzeichen. Keine Farbe, kein Pfeil, kein
           // Urteil — ob sie über dem Messfehler liegt, sagt der Verlauf.
           <span className="text-[12px] tabular-nums text-ink-secondary" data-testid={`change-${metric.key}`}>
-            {metric.change > 0 ? '+' : ''}
-            {formatNumber(metric.change, locale, metric.digits)}{' '}
+            {formatSigned(metric.change, locale, metric.digits)}{' '}
             {t('sportModule.sincePrevious', { date: formatDate(metric.previousAt, locale) })}
           </span>
         )}

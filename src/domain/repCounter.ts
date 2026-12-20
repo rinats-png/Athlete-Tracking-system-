@@ -337,6 +337,13 @@ export interface Rep {
   /** Winkelgeschwindigkeit im konzentrischen Weg (ohne Richtung: im Rückweg), Grad/s — nur relativ vergleichbar. */
   speed: number
   /**
+   * Größte Winkelgeschwindigkeit im selben Weg wie `speed` (Einheit der
+   * Zählgröße je Sekunde), aus aufeinanderfolgenden Bildern des GEGLÄTTETEN
+   * Zählwinkels (R12.19c). Nur relativ vergleichbar; die Unsicherheit rechnet
+   * `domain/repTempo.ts`. Fehlt bei Wiederholungen, die von Hand gebaut sind.
+   */
+  peakSpeed?: number
+  /**
    * Zeitmessung belastbar: keine Lücke ohne erkannten Winkel, die länger ist,
    * als die Glättung überbrückt (`MAX_TIMED_GAP_S`). Fehlt der Winkel länger
    * (verdeckt, aus dem Bild, Gerät hängt), zählt die Wiederholung als
@@ -427,6 +434,13 @@ export interface RepState {
   awaiting?: { rep: Rep; until: number; best: Signals } | null
   /** Höhe des «rise»-Punkts in den letzten Bildern (Median gegen Ausreißer, R12.2b). */
   riseRecent?: number[]
+  /**
+   * Letztes Bild des Zählwerts und die größten Geschwindigkeiten im laufenden
+   * Zyklus (R12.19c): `down` im ersten Weg (seit der Ausgangsstellung),
+   * `up` im Rückweg (seit dem letzten Umkehrpunkt). Nur Messung, kein Einfluss
+   * auf das Zählen.
+   */
+  vel?: { t: number; x: number; down: number; up: number } | null
 }
 
 export const startReps = (): RepState => ({ phase: 'top', top: null, topT: null, bottom: null, bottomT: null, reps: [], lastT: null, ranges: {}, margins: {}, before: {}, baseline: null, seenT: null, gapS: 0, skipped: [], lastSkipped: false, startSample: null, acc: null, airborne: false, afterFlight: false, pending: null, awaiting: null, riseRecent: [] })
@@ -536,6 +550,21 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
   const lm = ctx?.landmarks ?? null
   const gap = state.seenT == null ? 0 : Math.max(0, t - state.seenT)
   let s: RepState = { ...state, lastT: t, seenT: t, gapS: state.phase === 'top' ? 0 : Math.max(state.gapS, gap) }
+  // Größte Geschwindigkeit je Weg (R12.19c), aus zwei aufeinanderfolgenden Werten; zählt nicht mit.
+  {
+    const pv = state.vel ?? null
+    const v = pv && t > pv.t ? (x - pv.x) / (t - pv.t) : 0
+    let down = pv?.down ?? 0
+    let up = pv?.up ?? 0
+    if (state.phase === 'top') {
+      if (x >= (state.top == null ? x : Math.max(state.top, x)) - TOP_TOLERANCE_DEG) down = up = 0
+      else if (v < 0) down = Math.max(down, -v)
+    } else if (state.bottom == null || x < state.bottom) {
+      if (v < 0) down = Math.max(down, -v)
+      up = 0
+    } else if (v > 0) up = Math.max(up, v)
+    s = { ...s, vel: { t, x, down, up } }
+  }
   // Bewegungsmodell nur mit Körperpunkten (ohne `ctx` zählt der Winkel allein, wie bisher).
   const model: MotionModel | null = ctx ? motionModelFor(rule.id) : null
   const sample: FrameSample | null = model && ctx ? { t, signals: frameSignals(lm, ctx.side, ctx.aspect), visibility: pointsVisibility(lm, neededPoints(rule)) } : null
@@ -652,7 +681,8 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
     const endT = round2(t)
     const assessment = model && s.acc ? assessCycle(model, s.acc, rule.view) : null
     // Nach dem Zyklus beginnt die Ausgangsstellung neu (die Zählung liegt auf dem Rückweg).
-    const after: Partial<RepState> = { phase: 'top', top: x, topT: t, bottom: null, bottomT: null, ranges: {}, margins: {}, before: {}, baseline: s.baseline, gapS: 0, acc: null, startSample: hasSignals ? sample : null }
+    const peak = rule.firstPhase === 'concentric' ? (s.vel?.down ?? 0) : (s.vel?.up ?? 0)
+    const after: Partial<RepState> = { phase: 'top', top: x, topT: t, bottom: null, bottomT: null, ranges: {}, margins: {}, before: {}, baseline: s.baseline, gapS: 0, acc: null, startSample: hasSignals ? sample : null, vel: { t, x, down: 0, up: 0 } }
     if (assessment && assessment.verdict !== 'counted') {
       const skipped: SkippedCycle = { startT, turnT, endT, romDeg: Math.round(range), assessment }
       return { ...s, ...after, skipped: [...s.skipped, skipped], lastSkipped: true }
@@ -669,6 +699,7 @@ export function stepReps(state: RepState, t: number, angle: number | null, rule:
       eccentricS: ecc == null ? null : round2(ecc),
       concentricS: con == null ? null : round2(con),
       speed: round1(speed),
+      peakSpeed: round1(peak),
       timed: s.gapS <= MAX_TIMED_GAP_S,
       angles,
       features,
@@ -886,8 +917,18 @@ const meanOf = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length
  */
 export const SIM_STREAM = { ...DEFAULT_STREAM, hampel: false }
 
-function simulatedLossBand(rule: CameraExercise, reps: Rep[], dts: number[], noiseDeg: number, runs: number, seed: number, stream: typeof DEFAULT_STREAM): number | null {
-  if (dts.length < 10) return null
+/**
+ * Künstliche Sätze GLEICHEN Tempos zum echten Satz (Umfang, Dauer der Wege
+ * und Ausgangswinkel gemittelt, Bildabstände aus den gemessenen gezogen),
+ * durch dieselbe Glättung und dasselbe Zählwerk. Das Rauschen ist so
+ * geeicht, dass die Abweichung von der Glättung der gemessenen entspricht
+ * (`noiseDeg`). Grundlage des Fehlerbands beim Tempoverlust und — seit
+ * R12.19c — der Messunsicherheit der Tempokenngrößen (`domain/repTempo.ts`).
+ * Null, wenn die Grundlage fehlt (zu wenige Bildabstände, kein Umfang).
+ * Fester Keim: gleiche Eingabe → gleiche Läufe.
+ */
+export function steadySimulator(rule: CameraExercise, reps: Rep[], dts: number[], noiseDeg: number, seed: number, stream: typeof DEFAULT_STREAM, cycles = 3): { sigma: number; once: () => { reps: Rep[]; resid: number[] } } | null {
+  if (dts.length < 10 || reps.length === 0) return null
   const sign = rule.direction === 'flex' ? 1 : -1
   const range = meanOf(reps.map((r) => r.romDeg))
   const top = meanOf(reps.map((r) => r.topDeg))
@@ -899,7 +940,7 @@ function simulatedLossBand(rule: CameraExercise, reps: Rep[], dts: number[], noi
   if (!(range > 0 && t1 > 0 && t2 > 0)) return null
   const rand = seeded(seed * 7919 + reps.length)
   const gauss = () => Math.sqrt(-2 * Math.log(Math.max(1e-12, rand()))) * Math.cos(2 * Math.PI * rand())
-  const once = (sigma: number): { loss: number | null; resid: number[] } => {
+  const run = (sigma: number): { reps: Rep[]; resid: number[] } => {
     const ts: number[] = []
     const raw: number[] = []
     let t = 0
@@ -913,7 +954,7 @@ function simulatedLossBand(rule: CameraExercise, reps: Rep[], dts: number[], noi
       while (t < end) emit(0)
     }
     hold(0.6)
-    for (let k = 0; k < 3; k++) {
+    for (let k = 0; k < cycles; k++) {
       let s0 = t
       while (t < s0 + t1) emit((1 - Math.cos((Math.PI * (t - s0)) / t1)) / 2)
       s0 = t
@@ -929,15 +970,22 @@ function simulatedLossBand(rule: CameraExercise, reps: Rep[], dts: number[], noi
       const v = smooth[i]
       if (v != null) resid.push(raw[i] - v)
     }
-    return { loss: r.reps.length === 3 ? velocityLossPercent(r.reps) : null, resid }
+    return { reps: r.reps, resid }
   }
   // Rauschen eichen: die Abweichung von der Glättung ist kleiner als das Rauschen selbst.
-  const probe = once(noiseDeg)
+  const probe = run(noiseDeg)
   const probeNoise = probe.resid.length >= 10 ? 1.4826 * medianOf(probe.resid.map((r) => Math.abs(r - medianOf(probe.resid)))) : 0
   const sigma = probeNoise > 0 ? (noiseDeg * noiseDeg) / probeNoise : noiseDeg
+  return { sigma, once: () => run(sigma) }
+}
+
+function simulatedLossBand(rule: CameraExercise, reps: Rep[], dts: number[], noiseDeg: number, runs: number, seed: number, stream: typeof DEFAULT_STREAM): number | null {
+  const simulator = steadySimulator(rule, reps, dts, noiseDeg, seed, stream)
+  if (!simulator) return null
   const losses: number[] = []
   for (let k = 0; k < runs; k++) {
-    const l = once(sigma).loss
+    const got = simulator.once().reps
+    const l = got.length === 3 ? velocityLossPercent(got) : null
     if (l != null) losses.push(Math.abs(l))
   }
   // Findet die Prüfung die Wiederholungen selbst nicht sicher, ist das Band nicht bestimmbar.

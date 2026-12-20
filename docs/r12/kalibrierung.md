@@ -35,11 +35,11 @@ Verweis «Kamera kalibrieren (freiwillig)» im Kamera-Schnellstart (`CameraStart
    Problem vergangen sind, entsteht der Datensatz. Ohne Körper im Bild läuft die Uhr nicht weiter.
 4. **Ergebnis** — Qualität in Prozent, Hinweis «gilt für diese Aufstellung», dann **Speichern** (ersetzt den
    Datensatz derselben Ansicht) oder **Verwerfen**. Abbrechen und Überspringen gehen in jedem Schritt.
-5. **Referenzwiederholungen (optional, nur Domäne)** — mindestens 3 Wiederholungen einer Kamera-Übung im eigenen
+5. **Referenzwiederholungen (optional)** — mindestens 3 Wiederholungen einer Kamera-Übung im eigenen
    vollen Umfang und Tempo (`CalibrationReference`) ergeben `rom`, `sideDiff`, `tempo`. Weniger als 3 → Problem
-   `fewReps`; die Standkalibrierung gilt trotzdem (Qualität · 0,8). Die Oberfläche bietet das noch nicht an: Es
-   gehört an das Ende eines Kamerasatzes («diesen Satz als Referenz übernehmen»), also in `CameraCounter.tsx`
-   (nicht Teil dieses Pakets, Vorschlag).
+   `fewReps`; die Standkalibrierung gilt trotzdem (Qualität · 0,8). Seit R12.19c in der Oberfläche: nach dem
+   Stehen 3–5 Wiederholungen, gezählt vom Zähler der App, Versuche mit Grund, eigene Referenz
+   (`ReferenceRepsV1`, je Übung, Ansicht, Modell) — Einzelheiten in `docs/r12/tempo.md` §5.
 
 **Zeitbasis (R12.R):** Der Bildschirm liest neue Kamerabilder über den Bild-Rückruf des Videos
 (`requestVideoFrameCallback`, Zeitpunkt der Aufnahme, wo der Browser ihn nennt, sonst des Rückrufs; je Lauf eine

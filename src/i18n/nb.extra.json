@@ -4700,13 +4700,26 @@
       "waiting": "ikke ennå",
       "privacy": "Gjenkjenningen kjører bare på enheten din. Ingen bilder og ingen video forlater telefonen eller lagres — bare tallene lagres.",
       "ofTarget": "av {{target}} rep.",
-      "tempo": "Tempo per repetisjon · relativt",
+      "tempo": "Vinkelhastighet per repetisjon · relativ",
       "estimate": "Anslag",
       "loss": "Tempotap i settet så langt −{{percent}} % (målefeil ±{{band}} prosentpoeng). En sammenligning med andre dager kommer først når målefeilen din er kjent.",
       "gain": "Tempo i settet så langt +{{percent}} % sammenlignet med starten av settet (målefeil ±{{band}} prosentpoeng) – det er ikke noe synlig tempotap.",
       "lossNone": "Tempoet vises fra andre repetisjon.",
       "lossNoise": "Forskjellen ligger så langt innenfor målefeilen (±{{band}} prosentpoeng) – det er ikke noe synlig tempotap.",
       "lossUnknown": "Tempotap kan ikke bestemmes: for få sikkert gjenkjente bilder.",
+      "pace": {
+        "none": "Tempoet sammenlignes fra tredje repetisjon (starten av settet = de to første).",
+        "unknown": "Tempo kan ikke sammenlignes: for få sikkert gjenkjente bilder eller ingen pålitelig tid.",
+        "romReduced": "Bevegelsesutslag redusert.",
+        "romIncreased": "Bevegelsesutslag økt – tempo kan ikke sammenlignes.",
+        "concentricLonger": "Løftefasen er lengre enn ved starten av settet.",
+        "faster": "Bevegelsen er raskere enn ved starten av settet.",
+        "slower": "Bevegelsen er langsommere enn ved starten av settet.",
+        "within": "Ingen tydelig endring innenfor måleusikkerheten.",
+        "detailRom": "Utslag {{delta}} {{unit}} sammenlignet med starten av settet (måleusikkerhet ±{{u}} {{unit}}) – tempoet sammenlignes derfor ikke.",
+        "detailCon": "Løftefase {{value}} s, starten av settet {{ref}} s: {{delta}} % (måleusikkerhet ±{{u}} %).",
+        "detailTotal": "Repetisjon {{value}} s, starten av settet {{ref}} s: {{delta}} % (måleusikkerhet ±{{u}} %)."
+      },
       "startTitle": "Kameraet teller",
       "startIntro": "Velg en øvelse. Telefonen på gulvet, gjør settet — kameraet teller repetisjonene.",
       "pattern": {
@@ -4780,6 +4793,10 @@
         "tilted": "Telefonen står skjevt",
         "low": "Telefonen står svært lavt",
         "high": "Telefonen står svært høyt"
+      },
+      "ref": {
+        "within": "Utslag innenfor referansen din (± {{u}}).",
+        "change": "Utslag sammenlignet med referansen din: {{delta}} (± {{u}})."
       }
     },
     "clock": {
@@ -5085,7 +5102,14 @@
       "notTimed": "uten tid",
       "romError": "Utslag: referanse rep. {{reps}}, målefeil per repetisjon minst ± {{u}} {{unit}}.",
       "romUnknown": "Utslag: målefeilen kan ikke bestemmes – ingen sammenligning med starten av settet.",
-      "tempoNote": "Tempo i prosent av starten av settet (den raskeste av de to første repetisjonene).",
+      "tempoNote": "Vinkelhastighet i prosent av starten av settet (den raskeste av de to første repetisjonene); den avhenger også av bevegelsesutslaget.",
+      "pace": {
+        "con": "Løft s",
+        "ecc": "Senk s",
+        "mean": "Snitt {{unit}}/s",
+        "peak": "Maks {{unit}}/s",
+        "note": "Vinkelhastighet for den talte størrelsen, kun relativ – ikke stanghastighet. Måleusikkerheten er en nedre grense."
+      },
       "hints": "Hint",
       "noHints": "Ingen hint i dette settet.",
       "notCounted": "Ikke telt: {{count}}",
@@ -5105,7 +5129,23 @@
         "first": "første sett",
         "notEnough": "for få repetisjoner"
       },
-      "done": "Overfør · {{count}}"
+      "done": "Overfør · {{count}}",
+      "ref": {
+        "title": "Mot referansen din",
+        "rom": {
+          "within": "Utslag innenfor referansen din: {{value}} mot {{ref}} (± {{u}}).",
+          "change": "Utslag sammenlignet med referansen din: {{delta}} ({{value}} mot {{ref}}, ± {{u}})."
+        },
+        "tempo": {
+          "within": "{{metric}} innenfor referansen din: {{value}} s mot {{ref}} s (± {{u}} %).",
+          "change": "{{metric}} sammenlignet med referansen din: {{delta}} % ({{value}} s mot {{ref}} s, ± {{u}} %)."
+        },
+        "metric": {
+          "concentricS": "Løftefase",
+          "totalS": "Varighet per repetisjon"
+        },
+        "basis": "Referanse fra kalibreringen din: din egen utførelse som sammenligningsgrunnlag, ikke et krav. Bare endringer utover målefeilen."
+      }
     }
   },
   "stage": {
@@ -5276,6 +5316,7 @@
       "loss": "Hastighetstap i settet: −{{percent}} % (raskeste mot siste repetisjon).",
       "lossBand": "Målefeil ±{{band}} prosentpoeng.",
       "lossNoise": "Forskjellen ligger innenfor målefeilen (±{{band}} prosentpoeng) – det sees ikke noe hastighetstap.",
+      "lossFastest": "Den siste repetisjonen var den raskeste – ikke noe hastighetstap.",
       "lossNone": "Hastighetstapet vises fra to repetisjoner.",
       "noCompare": "En sammenligning med andre dager kommer først når metoden er kontrollert mot et måleinstrument.",
       "notDeterminable": "kan ikke bestemmes",
@@ -5407,6 +5448,7 @@
       "reps": "Repetisjoner: {{n}}",
       "loss": "Hastighetstap −{{percent}} % (±{{band}})",
       "lossNoise": "Hastighetstap innenfor målefeilen (±{{band}})",
+      "lossFastest": "Siste repetisjon raskest – ikke noe hastighetstap",
       "velocity": "m/s, ikke kontrollert: {{values}}"
     },
     "jump": {
@@ -6133,6 +6175,43 @@
     "save": "Lagre",
     "discard": "Forkast",
     "link": "Kalibrer kameraet (frivillig)",
-    "linkDone": "Kalibrert: {{views}}"
+    "linkDone": "Kalibrert: {{views}}",
+    "ref": {
+      "title": "Referanserepetisjoner (valgfritt)",
+      "intro": "Gjør etter den rolige stillingen {{min}}–{{max}} repetisjoner av én øvelse. KYDON lagrer ditt eget bevegelsesutslag og forløp som sammenligningsgrunnlag for settene dine – ikke som korrekt idealutførelse.",
+      "pick": "Velg øvelse",
+      "none": "Uten referanserepetisjoner",
+      "chosen": "Øvelse: {{name}} · visning {{view}}",
+      "repsTitle": "Nå {{min}}–{{max}} repetisjoner: {{name}}",
+      "repsHint": "Beveg deg som i ditt vanlige sett. Ubrukelige forsøk forkastes med begrunnelse.",
+      "count": "Brukbare: {{ok}} (trengs {{min}}–{{max}})",
+      "finish": "Evaluer",
+      "retry": "Gjenta",
+      "attemptOk": "Forsøk {{n}}: brukt",
+      "attemptBad": "Forsøk {{n}}: forkastet – {{reason}}",
+      "reason": {
+        "notCounted": "ikke telt ({{why}})",
+        "untimed": "hull i gjenkjenningen, varighet kan ikke måles",
+        "lowQuality": "kroppspunkter dårlig synlige",
+        "wrongView": "feil visning",
+        "romOutlier": "bevegelsesutslaget avviker mye fra de andre",
+        "tempoOutlier": "varigheten avviker mye fra de andre",
+        "extra": "mer enn {{max}} repetisjoner, ikke nødvendig"
+      },
+      "doneTitle": "Referanse tatt opp: {{name}}",
+      "failed": "For få brukbare repetisjoner ({{ok}}, minst {{min}} trengs). Gjenta opptaket eller lagre bare utgangsstillingen.",
+      "rom": "Ditt eget bevegelsesutslag: {{value}} ± {{u}}",
+      "path": "Forløp: utgangsstilling {{top}}, vendepunkt {{bottom}}",
+      "share": "Første fase: {{share}} % av varigheten (± {{u}})",
+      "duration": "Varighet per repetisjon: {{value}} s ± {{u}} s",
+      "used": "{{n}} repetisjoner brukt, {{rejected}} forkastet",
+      "basis": "Sammenligningsgrunnlag for dine neste sett av denne øvelsen i denne visningen – ikke en korrekt idealutførelse.",
+      "savedItem": "Referanse {{name}} ({{view}}): {{value}} ± {{u}}",
+      "reset": "Tilbakestill",
+      "unit": {
+        "deg": "{{v}}°",
+        "percent": "{{v}} %"
+      }
+    }
   }
 }
