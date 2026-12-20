@@ -1,0 +1,20 @@
+{
+ "art": "alt-neu",
+ "titel": "R13.20-K: App gegen beste Variante (LOSO)",
+ "eintraege": [
+  {
+   "uebung": "Kreuzheben MediaPipe (beste: kombination)",
+   "metrik": "exakt (LOSO)",
+   "alt": 0.786,
+   "neu": 0.817,
+   "n": 131
+  },
+  {
+   "uebung": "Kreuzheben RTMPose (beste: kombination)",
+   "metrik": "exakt (LOSO)",
+   "alt": 0.916,
+   "neu": 0.954,
+   "n": 131
+  }
+ ]
+}

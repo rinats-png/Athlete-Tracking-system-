@@ -1,0 +1,131 @@
+{
+ "art": "verfahrensvergleich",
+ "titel": "MyDeadlift, genau 1 gezählt, je Person (Wilson 95 %)",
+ "metriken": [
+  "genau1",
+  "lo",
+  "hi"
+ ],
+ "eintraege": [
+  {
+   "uebung": "Kreuzheben S01",
+   "verfahren": "mediapipe",
+   "genau1": 0.932,
+   "lo": 0.818,
+   "hi": 0.977,
+   "n": 44
+  },
+  {
+   "uebung": "Kreuzheben S01",
+   "verfahren": "rtmpose-schwelle",
+   "genau1": 0.909,
+   "lo": 0.788,
+   "hi": 0.964,
+   "n": 44
+  },
+  {
+   "uebung": "Kreuzheben S01",
+   "verfahren": "rtmpose-roh",
+   "genau1": 0.886,
+   "lo": 0.76,
+   "hi": 0.95,
+   "n": 44
+  },
+  {
+   "uebung": "Kreuzheben S02",
+   "verfahren": "mediapipe",
+   "genau1": 0.909,
+   "lo": 0.623,
+   "hi": 0.984,
+   "n": 11
+  },
+  {
+   "uebung": "Kreuzheben S02",
+   "verfahren": "rtmpose-schwelle",
+   "genau1": 1,
+   "lo": 0.741,
+   "hi": 1,
+   "n": 11
+  },
+  {
+   "uebung": "Kreuzheben S02",
+   "verfahren": "rtmpose-roh",
+   "genau1": 1,
+   "lo": 0.741,
+   "hi": 1,
+   "n": 11
+  },
+  {
+   "uebung": "Kreuzheben S03",
+   "verfahren": "mediapipe",
+   "genau1": 0.125,
+   "lo": 0.035,
+   "hi": 0.36,
+   "n": 16
+  },
+  {
+   "uebung": "Kreuzheben S03",
+   "verfahren": "rtmpose-schwelle",
+   "genau1": 1,
+   "lo": 0.806,
+   "hi": 1,
+   "n": 16
+  },
+  {
+   "uebung": "Kreuzheben S03",
+   "verfahren": "rtmpose-roh",
+   "genau1": 0.125,
+   "lo": 0.035,
+   "hi": 0.36,
+   "n": 16
+  },
+  {
+   "uebung": "Kreuzheben S05",
+   "verfahren": "mediapipe",
+   "genau1": 1,
+   "lo": 0.886,
+   "hi": 1,
+   "n": 30
+  },
+  {
+   "uebung": "Kreuzheben S05",
+   "verfahren": "rtmpose-schwelle",
+   "genau1": 0.967,
+   "lo": 0.833,
+   "hi": 0.994,
+   "n": 30
+  },
+  {
+   "uebung": "Kreuzheben S05",
+   "verfahren": "rtmpose-roh",
+   "genau1": 0.967,
+   "lo": 0.833,
+   "hi": 0.994,
+   "n": 30
+  },
+  {
+   "uebung": "Kreuzheben S06",
+   "verfahren": "mediapipe",
+   "genau1": 0.667,
+   "lo": 0.488,
+   "hi": 0.808,
+   "n": 30
+  },
+  {
+   "uebung": "Kreuzheben S06",
+   "verfahren": "rtmpose-schwelle",
+   "genau1": 0.8,
+   "lo": 0.627,
+   "hi": 0.905,
+   "n": 30
+  },
+  {
+   "uebung": "Kreuzheben S06",
+   "verfahren": "rtmpose-roh",
+   "genau1": 0.833,
+   "lo": 0.664,
+   "hi": 0.927,
+   "n": 30
+  }
+ ]
+}
