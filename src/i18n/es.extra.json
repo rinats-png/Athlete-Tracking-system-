@@ -5116,5 +5116,180 @@
       "lossNoise": "Pérdida de velocidad dentro del error de medida (±{{band}})",
       "velocity": "m/s, sin verificar: {{values}}"
     }
+  },
+  "deviceCheck": {
+    "entry": "Modo de prueba en dispositivo real (desarrollo)",
+    "title": "Modo de prueba en dispositivo real",
+    "back": "Perfil",
+    "intro": "Para desarrollo y aceptación: realiza un ejercicio, compara el conteo de la cámara con el tuyo, consulta los datos técnicos y guárdalos en un archivo.",
+    "privacy": "Todo se queda en este dispositivo. No se guarda ningún vídeo y no se envía nada automáticamente; solo se crea un archivo cuando exportas.",
+    "version": "Versión {{version}} · interruptor del plan de entrenamiento {{plan}}",
+    "device": {
+      "title": "Este dispositivo",
+      "reading": "Leyendo los datos del dispositivo …",
+      "model": "Modelo",
+      "system": "Sistema operativo",
+      "browser": "Navegador",
+      "source": "Datos de",
+      "sourceUaData": "Client Hints (userAgentData)",
+      "sourceUa": "User-Agent (alternativa)",
+      "reduced": "El navegador abrevia sus datos; por eso faltan el modelo y la versión.",
+      "cores": "Núcleos del procesador",
+      "memory": "Memoria",
+      "memoryValue": "aprox. {{v}} GB",
+      "gpu": "Gráficos (WebGL)",
+      "installed": "Instalada como app",
+      "secure": "Conexión segura (HTTPS)",
+      "camera": "Acceso a la cámara posible",
+      "frameCallback": "Llamada por fotograma de la cámara",
+      "webgl2": "WebGL 2",
+      "offscreen": "OffscreenCanvas",
+      "yes": "sí",
+      "no": "no"
+    },
+    "platform": {
+      "android": "Android",
+      "ios": "iOS",
+      "ipados": "iPadOS",
+      "macos": "macOS",
+      "windows": "Windows",
+      "linux": "Linux",
+      "chromeos": "ChromeOS",
+      "other": "otro sistema"
+    },
+    "browser": {
+      "chrome": "Chrome",
+      "safari": "Safari",
+      "firefox": "Firefox",
+      "edge": "Edge",
+      "samsung": "Samsung Internet",
+      "other": "otro navegador"
+    },
+    "guide": {
+      "title": "Cómo funciona una prueba",
+      "android": "Android",
+      "ios": "iOS",
+      "open": {
+        "android": "Abre KYDON en Chrome mediante la dirección de prueba HTTPS; sin HTTPS, Chrome no libera la cámara.",
+        "ios": "Abre KYDON en Safari mediante la dirección de prueba HTTPS; sin HTTPS, Safari no libera la cámara."
+      },
+      "place": "Coloca el teléfono en vertical sobre un trípode, más o menos a la altura de la cadera y a 2–3 m; todo tu cuerpo debe verse en la imagen.",
+      "choose": "Toca «Iniciar prueba», elige el ejercicio, introduce el número de repeticiones previsto y las condiciones, y abre la cámara.",
+      "permission": {
+        "android": "Permite el acceso a la cámara cuando Chrome lo pida. ¿Rechazado? Icono del candado a la izquierda de la barra de direcciones → Permisos → Cámara → Permitir, y vuelve a abrir.",
+        "ios": "Permite el acceso a la cámara cuando Safari lo pida. ¿Rechazado? «Aa» en la barra de direcciones → Ajustes del sitio web → Cámara → Permitir (o Ajustes → Apps → Safari → Cámara)."
+      },
+      "run": "Espera a que todas las comprobaciones estén en verde, haz exactamente las repeticiones previstas y toca «Serie hecha». No uses −1/+1: la desviación es el resultado de la medición.",
+      "confirm": "Introduce cuántas repeticiones hiciste realmente y guarda la prueba. Los datos técnicos se despliegan en la prueba.",
+      "export": {
+        "android": "Tras varias pruebas, «Exportar JSON» y «Exportar CSV»: los archivos quedan en «Descargas» o se pueden pasar con «Compartir».",
+        "ios": "Tras varias pruebas, «Compartir» (o «Exportar JSON/CSV»): guardar con «Guardar en Archivos» o pasar a otros."
+      }
+    },
+    "run": {
+      "title": "Nueva prueba",
+      "start": "Iniciar prueba",
+      "pick": "¿Qué ejercicio pruebas?",
+      "target": "Repeticiones previstas",
+      "light": "Luz",
+      "distance": "Distancia a la cámara (estimada)",
+      "note": "Nota (opcional)",
+      "raw": "Grabar datos brutos (puntos del cuerpo, máx. 60 s)",
+      "rawHint": "Solo para depurar: los 33 puntos del cuerpo por fotograma, redondeados, en la memoria de esta página; ni imagen ni vídeo. Se pierden al cerrar la página y solo acaban en el archivo JSON si exportas.",
+      "noAdjust": "No toques −1/+1 durante la prueba: después introduces el número real.",
+      "go": "Abrir cámara",
+      "change": "Otro ejercicio",
+      "cancel": "Cancelar"
+    },
+    "light": {
+      "normal": "normal",
+      "dim": "oscura",
+      "backlight": "contraluz"
+    },
+    "confirm": {
+      "title": "¿Cuántas hiciste realmente?",
+      "detected": "La cámara contó {{count}}.",
+      "adjusted": "Adoptado con −1/+1: {{count}}",
+      "actual": "Hechas realmente",
+      "save": "Guardar prueba",
+      "discard": "Descartar"
+    },
+    "runs": {
+      "title": "Pruebas",
+      "empty": "Todavía no hay pruebas en este dispositivo.",
+      "summary": "{{runs}} pruebas · {{exact}} de {{withRef}} contadas con exactitud · {{aborted}} interrumpidas",
+      "line": "{{done}} hechas · {{auto}} detectadas",
+      "aborted": "interrumpida: {{stage}}",
+      "repsTotal": "Repeticiones hechas / detectadas",
+      "repsTotalValue": "{{reference}} / {{detected}}",
+      "overUnder": "Contadas de más / de menos",
+      "overUnderValue": "+{{over}} / −{{under}}",
+      "rawKept": "Con datos brutos ({{frames}} fotogramas, solo hasta cerrar la página).",
+      "delete": "Eliminar prueba",
+      "clear": "Eliminar todas las pruebas",
+      "clearConfirm": "¿Eliminar todas las pruebas de este dispositivo?",
+      "clearYes": "Sí, eliminar"
+    },
+    "stage": {
+      "loading": "al cargar",
+      "denied": "cámara denegada",
+      "unsupported": "no compatible",
+      "setup": "en la colocación",
+      "counting": "al contar",
+      "lost": "cámara interrumpida"
+    },
+    "facing": {
+      "user": "delantera (selfie)",
+      "environment": "trasera",
+      "other": "otra"
+    },
+    "timeBase": {
+      "capture": "hora de captura de la cámara",
+      "callback": "llamada por fotograma de la cámara",
+      "animation": "refresco de pantalla (alternativa)"
+    },
+    "export": {
+      "title": "Exportar",
+      "hint": "Un archivo con todas las pruebas y los datos del dispositivo. No se transmite nada automáticamente.",
+      "json": "Exportar JSON",
+      "csv": "Exportar CSV",
+      "share": "Compartir",
+      "rawWarn": "Los datos brutos solo están en memoria: exporta antes de cerrar la página.",
+      "failed": "No se pudo guardar en el dispositivo (¿memoria llena?). Exporta ahora."
+    },
+    "metric": {
+      "none": "–",
+      "fpsValue": "{{v}} fps",
+      "msValue": "{{v}} ms",
+      "sValue": "{{v}} s",
+      "pctValue": "{{v}} %",
+      "spread": "{{median}} (95 %: {{p95}})",
+      "target": "Previstas",
+      "reference": "Hechas realmente",
+      "auto": "Detectadas por la cámara",
+      "countError": "Desviación",
+      "adjust": "Correcciones −1/+1",
+      "setup": "Ayuda de colocación",
+      "setupPassed": "todas las comprobaciones en verde",
+      "setupSkipped": "contado sin comprobaciones",
+      "cameraSetting": "Cámara (entregada)",
+      "facing": "Cámara",
+      "cameraFps": "Fotogramas de cámara (medidos)",
+      "inference": "Detecciones",
+      "dropped": "Fotogramas omitidos",
+      "proc": "Procesamiento por fotograma",
+      "latency": "Retraso tras la captura",
+      "model": "Modelo · aceleración",
+      "gpuError": "GPU no utilizable: {{message}}",
+      "load": "Carga de la detección",
+      "timeBase": "Base de tiempo",
+      "frames": "Fotogramas · duración",
+      "pose": "Persona detectada",
+      "tracked": "Todas las articulaciones necesarias visibles",
+      "losses": "Pérdidas de seguimiento",
+      "lossesValue": "{{n}} ({{long}} de más de 0,24 s) · {{s}} s",
+      "visibility": "Visibilidad de las articulaciones",
+      "errors": "Mensajes de error técnicos"
+    }
   }
 }

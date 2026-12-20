@@ -556,6 +556,9 @@ export function ProfileScreen() {
               </Button>
             </div>
           </Panel>
+
+          {/* Echtgeräte-Prüfmodus (R12.17): bewusst unauffällig, nur für Entwicklung und Abnahme. */}
+          <Link to="/profil/pruefmodus" data-testid="profile-devicecheck" className="inline-flex min-h-11 items-center px-1 text-[12px] text-ink-muted">{t('deviceCheck.entry')}</Link>
         </div>
       </div>
     </>

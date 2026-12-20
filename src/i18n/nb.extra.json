@@ -5116,5 +5116,180 @@
       "lossNoise": "Hastighetstap innenfor målefeilen (±{{band}})",
       "velocity": "m/s, ikke kontrollert: {{values}}"
     }
+  },
+  "deviceCheck": {
+    "entry": "Testmodus på ekte enhet (utvikling)",
+    "title": "Testmodus på ekte enhet",
+    "back": "Profil",
+    "intro": "For utvikling og godkjenning: utfør en øvelse, sammenlign kameraets telling med din egen, se de tekniske måledataene og lagre dem som fil.",
+    "privacy": "Alt blir på denne enheten. Ingen video lagres, og ingenting sendes av seg selv – en fil opprettes bare når du eksporterer.",
+    "version": "Versjon {{version}} · treningsplan-bryter {{plan}}",
+    "device": {
+      "title": "Denne enheten",
+      "reading": "Enhetsdata leses …",
+      "model": "Modell",
+      "system": "Operativsystem",
+      "browser": "Nettleser",
+      "source": "Data fra",
+      "sourceUaData": "Client Hints (userAgentData)",
+      "sourceUa": "User-Agent (reserve)",
+      "reduced": "Nettleseren forkorter opplysningene sine; modell og versjon mangler derfor.",
+      "cores": "Prosessorkjerner",
+      "memory": "Arbeidsminne",
+      "memoryValue": "ca. {{v}} GB",
+      "gpu": "Grafikk (WebGL)",
+      "installed": "Installert som app",
+      "secure": "Sikker tilkobling (HTTPS)",
+      "camera": "Kameratilgang mulig",
+      "frameCallback": "Tilbakekall per kamerabilde",
+      "webgl2": "WebGL 2",
+      "offscreen": "OffscreenCanvas",
+      "yes": "ja",
+      "no": "nei"
+    },
+    "platform": {
+      "android": "Android",
+      "ios": "iOS",
+      "ipados": "iPadOS",
+      "macos": "macOS",
+      "windows": "Windows",
+      "linux": "Linux",
+      "chromeos": "ChromeOS",
+      "other": "annet system"
+    },
+    "browser": {
+      "chrome": "Chrome",
+      "safari": "Safari",
+      "firefox": "Firefox",
+      "edge": "Edge",
+      "samsung": "Samsung Internet",
+      "other": "annen nettleser"
+    },
+    "guide": {
+      "title": "Slik foregår en gjennomgang",
+      "android": "Android",
+      "ios": "iOS",
+      "open": {
+        "android": "Åpne KYDON i Chrome via HTTPS-testadressen – uten HTTPS frigir ikke Chrome kameraet.",
+        "ios": "Åpne KYDON i Safari via HTTPS-testadressen – uten HTTPS frigir ikke Safari kameraet."
+      },
+      "place": "Sett telefonen på høykant på et stativ, omtrent i hoftehøyde og 2–3 m unna; hele kroppen din må være i bildet.",
+      "choose": "Trykk «Start gjennomgang», velg øvelsen, skriv inn fastsatt antall repetisjoner og forholdene, og åpne kameraet.",
+      "permission": {
+        "android": "Tillat kameratilgang når Chrome spør. Avslått? Låsikonet til venstre i adressefeltet → Tillatelser → Kamera → Tillat, og åpne på nytt.",
+        "ios": "Tillat kameratilgang når Safari spør. Avslått? «Aa» i adressefeltet → Nettstedinnstillinger → Kamera → Tillat (eller Innstillinger → Apper → Safari → Kamera)."
+      },
+      "run": "Vent til alle hakene er grønne, gjør nøyaktig de fastsatte repetisjonene og trykk «Sett ferdig». Ikke bruk −1/+1: avviket er måleresultatet.",
+      "confirm": "Skriv inn hvor mange repetisjoner du faktisk gjorde, og lagre gjennomgangen. De tekniske måledataene kan foldes ut ved gjennomgangen.",
+      "export": {
+        "android": "Etter flere gjennomganger «Eksporter JSON» og «Eksporter CSV»: filene havner i «Nedlastinger» eller kan deles via «Del».",
+        "ios": "Etter flere gjennomganger «Del» (eller «Eksporter JSON/CSV»): lagre via «Arkiver i Filer» eller del videre."
+      }
+    },
+    "run": {
+      "title": "Ny gjennomgang",
+      "start": "Start gjennomgang",
+      "pick": "Hvilken øvelse tester du?",
+      "target": "Fastsatte repetisjoner",
+      "light": "Lys",
+      "distance": "Avstand til kameraet (anslått)",
+      "note": "Notat (valgfritt)",
+      "raw": "Ta opp rådata (kroppspunkter, maks. 60 s)",
+      "rawHint": "Bare for feilsøking: de 33 kroppspunktene per bilde, avrundet, i denne sidens arbeidsminne – ikke bilde, ikke video. De går tapt når siden lukkes, og kommer bare med i JSON-filen hvis du eksporterer.",
+      "noAdjust": "Ikke trykk −1/+1 under gjennomgangen – du skriver inn det riktige tallet etterpå.",
+      "go": "Åpne kamera",
+      "change": "Annen øvelse",
+      "cancel": "Avbryt"
+    },
+    "light": {
+      "normal": "normalt",
+      "dim": "mørkt",
+      "backlight": "motlys"
+    },
+    "confirm": {
+      "title": "Hvor mange gjorde du faktisk?",
+      "detected": "Kameraet telte {{count}}.",
+      "adjusted": "Overtatt med −1/+1: {{count}}",
+      "actual": "Faktisk gjort",
+      "save": "Lagre gjennomgang",
+      "discard": "Forkast"
+    },
+    "runs": {
+      "title": "Gjennomganger",
+      "empty": "Ingen gjennomganger på denne enheten ennå.",
+      "summary": "{{runs}} gjennomganger · {{exact}} av {{withRef}} telt nøyaktig · {{aborted}} avbrutt",
+      "line": "{{done}} gjort · {{auto}} gjenkjent",
+      "aborted": "avbrutt: {{stage}}",
+      "repsTotal": "Repetisjoner gjort / gjenkjent",
+      "repsTotalValue": "{{reference}} / {{detected}}",
+      "overUnder": "Telt for mange / for få",
+      "overUnderValue": "+{{over}} / −{{under}}",
+      "rawKept": "Med rådata ({{frames}} bilder, bare til siden lukkes).",
+      "delete": "Slett gjennomgang",
+      "clear": "Slett alle gjennomganger",
+      "clearConfirm": "Slette alle gjennomganger på denne enheten?",
+      "clearYes": "Ja, slett"
+    },
+    "stage": {
+      "loading": "under lasting",
+      "denied": "kamera avslått",
+      "unsupported": "ikke støttet",
+      "setup": "i oppstillingshjelpen",
+      "counting": "under telling",
+      "lost": "kamera avbrutt"
+    },
+    "facing": {
+      "user": "foran (selfie)",
+      "environment": "bak",
+      "other": "annet"
+    },
+    "timeBase": {
+      "capture": "kameraets opptakstidspunkt",
+      "callback": "tilbakekall per kamerabilde",
+      "animation": "skjermoppdatering (reserve)"
+    },
+    "export": {
+      "title": "Eksport",
+      "hint": "Én fil med alle gjennomganger og enhetsdataene. Ingenting overføres av seg selv.",
+      "json": "Eksporter JSON",
+      "csv": "Eksporter CSV",
+      "share": "Del",
+      "rawWarn": "Rådata ligger bare i arbeidsminnet – eksporter før siden lukkes.",
+      "failed": "Lagring på enheten mislyktes (minnet fullt?). Eksporter nå."
+    },
+    "metric": {
+      "none": "–",
+      "fpsValue": "{{v}} b/s",
+      "msValue": "{{v}} ms",
+      "sValue": "{{v}} s",
+      "pctValue": "{{v}} %",
+      "spread": "{{median}} (95 %: {{p95}})",
+      "target": "Fastsatt",
+      "reference": "Faktisk gjort",
+      "auto": "Gjenkjent av kameraet",
+      "countError": "Avvik",
+      "adjust": "Rettelser −1/+1",
+      "setup": "Oppstillingshjelp",
+      "setupPassed": "alle haker grønne",
+      "setupSkipped": "telt uten haker",
+      "cameraSetting": "Kamera (levert)",
+      "facing": "Kamera",
+      "cameraFps": "Kamerabilder (målt)",
+      "inference": "Gjenkjenninger",
+      "dropped": "Hoppet over bilder",
+      "proc": "Behandling per bilde",
+      "latency": "Forsinkelse etter opptak",
+      "model": "Modell · akselerasjon",
+      "gpuError": "GPU ikke brukbar: {{message}}",
+      "load": "Lasting av gjenkjenningen",
+      "timeBase": "Tidsbase",
+      "frames": "Bilder · varighet",
+      "pose": "Person gjenkjent",
+      "tracked": "Alle nødvendige ledd synlige",
+      "losses": "Sporingstap",
+      "lossesValue": "{{n}} ({{long}} lengre enn 0,24 s) · {{s}} s",
+      "visibility": "Leddenes synlighet",
+      "errors": "Tekniske feilmeldinger"
+    }
   }
 }

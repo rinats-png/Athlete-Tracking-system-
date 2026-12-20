@@ -5116,5 +5116,180 @@
       "lossNoise": "Perte de vitesse dans l'erreur de mesure (±{{band}})",
       "velocity": "m/s, non vérifié : {{values}}"
     }
+  },
+  "deviceCheck": {
+    "entry": "Mode test sur appareil réel (développement)",
+    "title": "Mode test sur appareil réel",
+    "back": "Profil",
+    "intro": "Pour le développement et la recette : réaliser un exercice, comparer le comptage de la caméra avec le tien, consulter les mesures techniques et les enregistrer dans un fichier.",
+    "privacy": "Tout reste sur cet appareil. Aucune vidéo n'est enregistrée et rien n'est envoyé automatiquement – un fichier n'est créé que lorsque tu exportes.",
+    "version": "Version {{version}} · commutateur plan d'entraînement {{plan}}",
+    "device": {
+      "title": "Cet appareil",
+      "reading": "Lecture des données de l'appareil …",
+      "model": "Modèle",
+      "system": "Système d'exploitation",
+      "browser": "Navigateur",
+      "source": "Données issues de",
+      "sourceUaData": "Client Hints (userAgentData)",
+      "sourceUa": "User-Agent (repli)",
+      "reduced": "Le navigateur abrège ses informations ; le modèle et la version manquent donc.",
+      "cores": "Cœurs du processeur",
+      "memory": "Mémoire vive",
+      "memoryValue": "env. {{v}} Go",
+      "gpu": "Graphisme (WebGL)",
+      "installed": "Installée comme app",
+      "secure": "Connexion sécurisée (HTTPS)",
+      "camera": "Accès à la caméra possible",
+      "frameCallback": "Rappel par image de la caméra",
+      "webgl2": "WebGL 2",
+      "offscreen": "OffscreenCanvas",
+      "yes": "oui",
+      "no": "non"
+    },
+    "platform": {
+      "android": "Android",
+      "ios": "iOS",
+      "ipados": "iPadOS",
+      "macos": "macOS",
+      "windows": "Windows",
+      "linux": "Linux",
+      "chromeos": "ChromeOS",
+      "other": "autre système"
+    },
+    "browser": {
+      "chrome": "Chrome",
+      "safari": "Safari",
+      "firefox": "Firefox",
+      "edge": "Edge",
+      "samsung": "Samsung Internet",
+      "other": "autre navigateur"
+    },
+    "guide": {
+      "title": "Déroulement d'un passage",
+      "android": "Android",
+      "ios": "iOS",
+      "open": {
+        "android": "Ouvre KYDON dans Chrome via l'adresse de test HTTPS – sans HTTPS, Chrome ne libère pas la caméra.",
+        "ios": "Ouvre KYDON dans Safari via l'adresse de test HTTPS – sans HTTPS, Safari ne libère pas la caméra."
+      },
+      "place": "Place le téléphone à la verticale sur un trépied, à hauteur de hanche environ et à 2–3 m ; tout ton corps doit être dans l'image.",
+      "choose": "Touche « Démarrer un passage », choisis l'exercice, saisis le nombre de répétitions prévu et les conditions, puis ouvre la caméra.",
+      "permission": {
+        "android": "Autorise l'accès à la caméra quand Chrome le demande. Refusé ? Cadenas à gauche de la barre d'adresse → Autorisations → Caméra → Autoriser, puis rouvre.",
+        "ios": "Autorise l'accès à la caméra quand Safari le demande. Refusé ? « Aa » dans la barre d'adresse → Réglages du site web → Caméra → Autoriser (ou Réglages → Apps → Safari → Caméra)."
+      },
+      "run": "Attends que toutes les coches soient vertes, fais exactement les répétitions prévues et touche « Série terminée ». N'utilise pas −1/+1 : l'écart est le résultat de la mesure.",
+      "confirm": "Saisis combien de répétitions tu as vraiment faites et enregistre le passage. Les mesures techniques se déplient sur le passage.",
+      "export": {
+        "android": "Après plusieurs passages, « Exporter JSON » et « Exporter CSV » : les fichiers arrivent dans « Téléchargements » ou se transmettent via « Partager ».",
+        "ios": "Après plusieurs passages, « Partager » (ou « Exporter JSON/CSV ») : enregistrer via « Enregistrer dans Fichiers » ou transmettre."
+      }
+    },
+    "run": {
+      "title": "Nouveau passage",
+      "start": "Démarrer un passage",
+      "pick": "Quel exercice testes-tu ?",
+      "target": "Répétitions prévues",
+      "light": "Lumière",
+      "distance": "Distance à la caméra (estimée)",
+      "note": "Note (facultative)",
+      "raw": "Enregistrer les données brutes (points du corps, 60 s max.)",
+      "rawHint": "Uniquement pour le dépannage : les 33 points du corps par image, arrondis, dans la mémoire de cette page – aucune image, aucune vidéo. Ils sont perdus à la fermeture de la page et ne figurent dans le fichier JSON que si tu exportes.",
+      "noAdjust": "Ne touche pas −1/+1 pendant le passage – tu saisis le vrai nombre ensuite.",
+      "go": "Ouvrir la caméra",
+      "change": "Autre exercice",
+      "cancel": "Annuler"
+    },
+    "light": {
+      "normal": "normale",
+      "dim": "sombre",
+      "backlight": "contre-jour"
+    },
+    "confirm": {
+      "title": "Combien en as-tu vraiment fait ?",
+      "detected": "La caméra en a compté {{count}}.",
+      "adjusted": "Repris avec −1/+1 : {{count}}",
+      "actual": "Réellement faites",
+      "save": "Enregistrer le passage",
+      "discard": "Rejeter"
+    },
+    "runs": {
+      "title": "Passages",
+      "empty": "Aucun passage sur cet appareil pour l'instant.",
+      "summary": "{{runs}} passages · {{exact}} sur {{withRef}} comptés exactement · {{aborted}} interrompus",
+      "line": "{{done}} faites · {{auto}} détectées",
+      "aborted": "interrompu : {{stage}}",
+      "repsTotal": "Répétitions faites / détectées",
+      "repsTotalValue": "{{reference}} / {{detected}}",
+      "overUnder": "Comptées en trop / en moins",
+      "overUnderValue": "+{{over}} / −{{under}}",
+      "rawKept": "Avec données brutes ({{frames}} images, seulement jusqu'à la fermeture de la page).",
+      "delete": "Supprimer le passage",
+      "clear": "Supprimer tous les passages",
+      "clearConfirm": "Supprimer tous les passages de cet appareil ?",
+      "clearYes": "Oui, supprimer"
+    },
+    "stage": {
+      "loading": "au chargement",
+      "denied": "caméra refusée",
+      "unsupported": "non pris en charge",
+      "setup": "pendant la mise en place",
+      "counting": "pendant le comptage",
+      "lost": "caméra interrompue"
+    },
+    "facing": {
+      "user": "avant (selfie)",
+      "environment": "arrière",
+      "other": "autre"
+    },
+    "timeBase": {
+      "capture": "heure de capture de la caméra",
+      "callback": "rappel par image de la caméra",
+      "animation": "rafraîchissement d'écran (repli)"
+    },
+    "export": {
+      "title": "Export",
+      "hint": "Un fichier avec tous les passages et les données de l'appareil. Rien n'est transmis automatiquement.",
+      "json": "Exporter JSON",
+      "csv": "Exporter CSV",
+      "share": "Partager",
+      "rawWarn": "Les données brutes ne sont qu'en mémoire – exporte avant de fermer la page.",
+      "failed": "L'enregistrement sur l'appareil a échoué (mémoire pleine ?). Exporte maintenant."
+    },
+    "metric": {
+      "none": "–",
+      "fpsValue": "{{v}} i/s",
+      "msValue": "{{v}} ms",
+      "sValue": "{{v}} s",
+      "pctValue": "{{v}} %",
+      "spread": "{{median}} (95 % : {{p95}})",
+      "target": "Prévu",
+      "reference": "Réellement faites",
+      "auto": "Détectées par la caméra",
+      "countError": "Écart",
+      "adjust": "Corrections −1/+1",
+      "setup": "Aide à la mise en place",
+      "setupPassed": "toutes les coches vertes",
+      "setupSkipped": "compté sans coches",
+      "cameraSetting": "Caméra (fournie)",
+      "facing": "Caméra",
+      "cameraFps": "Images caméra (mesurées)",
+      "inference": "Détections",
+      "dropped": "Images sautées",
+      "proc": "Traitement par image",
+      "latency": "Délai après capture",
+      "model": "Modèle · accélération",
+      "gpuError": "GPU inutilisable : {{message}}",
+      "load": "Chargement de la détection",
+      "timeBase": "Base de temps",
+      "frames": "Images · durée",
+      "pose": "Personne détectée",
+      "tracked": "Toutes les articulations nécessaires visibles",
+      "losses": "Pertes de suivi",
+      "lossesValue": "{{n}} ({{long}} de plus de 0,24 s) · {{s}} s",
+      "visibility": "Visibilité des articulations",
+      "errors": "Messages d'erreur techniques"
+    }
   }
 }

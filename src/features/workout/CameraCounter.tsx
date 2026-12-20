@@ -5,6 +5,8 @@ import { cameraVelocityLoss, criteriaForSession, estimateView, featureTally, fin
 import type { BodyPoint, CameraExercise } from '@/data/cameraExercises'
 import { planMode } from '@/domain/planMode'
 import { loadPoseDetector, type PoseDetector } from '@/lib/pose'
+import { readTrackInfo } from '@/lib/camera/device'
+import type { CameraTelemetry, TelemetryStage } from '@/lib/camera/telemetry'
 import { useWakeLock } from '@/lib/useWakeLock'
 import { announce, cueCount, speak, unlockCues } from '@/lib/workoutCues'
 import { cn } from '@/lib/utils'
@@ -49,6 +51,12 @@ import { Row } from '@/components/ui/Row'
  * Bricht die Kamera ab (Berechtigung entzogen, anderes Programm, Gerät
  * gesperrt), sagt der Zähler das; bisher gezählte Wiederholungen lassen sich
  * noch übernehmen.
+ *
+ * Telemetrie (R12.17, `lib/camera/telemetry.ts`): wer eine `telemetry`
+ * übergibt (Echtgeräte-Prüfmodus), bekommt je Kamerabild Verarbeitungszeit,
+ * Verzögerung, gezeigte Bilder und Körperpunkte gemeldet, dazu Bühnen,
+ * Wiederholungen, Korrekturen und Fehler. Ohne `telemetry` ändert sich am
+ * Ablauf nichts; gemerkt wird dann nichts.
  */
 
 type Stage = 'loading' | 'denied' | 'unsupported' | 'setup' | 'counting' | 'lost'
@@ -64,12 +72,14 @@ type Checks = { body: boolean; view: boolean; light: boolean; still: boolean; mi
 const NO_CHECKS: Checks = { body: false, view: false, light: false, still: false, missing: [], seen: 'unclear' }
 const sameChecks = (a: Checks, b: Checks) => a.body === b.body && a.view === b.view && a.light === b.light && a.still === b.still && a.seen === b.seen && a.missing.join() === b.missing.join()
 
-export default function CameraCounter({ rule, name, target, onSet, onClose }: {
+export default function CameraCounter({ rule, name, target, onSet, onClose, telemetry }: {
   rule: CameraExercise
   name: string
   target: number | null
   onSet: (reps: number) => void
   onClose: () => void
+  /** Nur im Prüfmodus: misst die Schleife mit (kein Speichern, keine Übertragung). */
+  telemetry?: CameraTelemetry
 }) {
   const { t } = useTranslation()
   const locale = useLocale()
@@ -99,6 +109,11 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
   const criteriaRef = useRef(criteria)
   criteriaRef.current = criteria
   useWakeLock(stage === 'setup' || stage === 'counting')
+  const telemetryRef = useRef(telemetry)
+  telemetryRef.current = telemetry
+  useEffect(() => {
+    telemetryRef.current?.stage(stage as TelemetryStage, performance.now())
+  }, [stage])
 
   useEffect(() => {
     let stream: MediaStream | null = null
@@ -109,6 +124,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
     let lastHip: { x: number; y: number } | null = null
     let lastTime = -Infinity
     let frameTime: 'capture' | 'callback' | null = null
+    let animationNoted = false
     counter.current = startCounter(rule)
     const sampler = document.createElement('canvas')
     sampler.width = 32
@@ -160,19 +176,27 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
 
     // Ein Kamerabild genau einmal: mit Bild-Rückruf (Zeitpunkt der Aufnahme,
     // sonst des Rückrufs — je Sitzung eine Quelle), sonst je Bildwiederholung.
-    const rvfc = (v: HTMLVideoElement | null) => (v as (HTMLVideoElement & { requestVideoFrameCallback?: (cb: (now: number, meta: { captureTime?: number }) => void) => number }) | null)?.requestVideoFrameCallback?.bind(v)
+    const rvfc = (v: HTMLVideoElement | null) => (v as (HTMLVideoElement & { requestVideoFrameCallback?: (cb: (now: number, meta: { captureTime?: number; presentedFrames?: number }) => void) => number }) | null)?.requestVideoFrameCallback?.bind(v)
     const schedule = () => {
       if (stopped) return
       const req = rvfc(video.current)
       if (req)
         req((now, meta) => {
-          frameTime ??= typeof meta?.captureTime === 'number' ? 'capture' : 'callback'
-          loop(frameTime === 'capture' && typeof meta?.captureTime === 'number' ? meta.captureTime : now)
+          if (frameTime == null) {
+            frameTime = typeof meta?.captureTime === 'number' ? 'capture' : 'callback'
+            telemetryRef.current?.setPipeline({ timeBase: frameTime })
+          }
+          const capture = frameTime === 'capture' && typeof meta?.captureTime === 'number'
+          loop(capture ? meta.captureTime! : now, capture, typeof meta?.presentedFrames === 'number' ? meta.presentedFrames : null)
         })
-      else raf = requestAnimationFrame(() => loop(performance.now()))
+      else {
+        if (!animationNoted) telemetryRef.current?.setPipeline({ timeBase: 'animation' })
+        animationNoted = true
+        raf = requestAnimationFrame(() => loop(performance.now(), false, null))
+      }
     }
 
-    const loop = (stamp: number) => {
+    const loop = (stamp: number, isCapture: boolean, presented: number | null) => {
       if (stopped) return
       const v = video.current
       if (v && detector && v.readyState >= 2) {
@@ -180,10 +204,22 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
         const now = stamp > lastTime ? stamp : lastTime + 0.001
         lastTime = now
         let lm: Landmark[] | null = null
+        const tel = telemetryRef.current
+        const t0 = performance.now()
+        let world = null
         try {
-          lm = detector.detect(v, now)
-        } catch {
+          if (tel) {
+            const res = detector.detectPose(v, now)
+            lm = res?.image ?? null
+            world = res?.world ?? null
+          } else lm = detector.detect(v, now)
+        } catch (e) {
           lm = null
+          tel?.detectError(e instanceof Error ? e.message : String(e), now)
+        }
+        if (tel) {
+          const done = performance.now()
+          tel.frame({ t: now, procMs: done - t0, latencyMs: isCapture ? done - stamp : null, presented, landmarks: lm, world, counting: stageRef.current === 'counting' })
         }
         draw(lm)
         const aspect = (v.videoWidth || 4) / (v.videoHeight || 3)
@@ -200,6 +236,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
             if (now - readySince >= READY_MS) {
               cueCount()
               readyRef.current()
+              telemetryRef.current?.setupPassed()
               setSetupPassed(true)
               setStage('counting')
             }
@@ -211,6 +248,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
           if (after.length !== before) {
             cueCount()
             const last = after[after.length - 1]
+            telemetryRef.current?.rep({ n: after.length, t: now, romDeg: last.romDeg, timed: last.timed, durationS: last.timed ? last.phase1S + last.upS : null })
             sayRef.current(after.length, criteriaRef.current.find((c) => last.features[c.feature] === false)?.id ?? null)
           }
           // Merkmale «danach» ändern die letzte Wiederholung noch: Anzeige nachziehen.
@@ -222,7 +260,10 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
 
     // Kamera bricht ab (Berechtigung entzogen, anderes Programm, Gerät gesperrt).
     const onEnded = () => {
-      if (!stopped) setStage((st) => (st === 'setup' || st === 'counting' ? 'lost' : st))
+      if (!stopped) {
+        telemetryRef.current?.error('ended', 'Kameraspur beendet', performance.now())
+        setStage((st) => (st === 'setup' || st === 'counting' ? 'lost' : st))
+      }
     }
     // Zurück aus dem Hintergrund: manche Browser halten das Video an.
     const onVisible = () => {
@@ -237,7 +278,8 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
       }
       try {
         stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: false })
-      } catch {
+      } catch (e) {
+        telemetryRef.current?.error('getUserMedia', e instanceof Error ? `${e.name}: ${e.message}` : String(e), performance.now())
         if (!stopped) setStage('denied')
         return
       }
@@ -252,11 +294,17 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
       }
       try {
         detector = await loadPoseDetector()
-      } catch {
+      } catch (e) {
+        telemetryRef.current?.error('load', e instanceof Error ? e.message : String(e), performance.now())
         if (!stopped) setStage('unsupported')
         return
       }
       if (stopped) return
+      telemetryRef.current?.setPipeline({
+        track: readTrackInfo(stream.getVideoTracks()[0]),
+        pose: detector.info,
+        loop: rvfc(video.current) ? 'videoFrameCallback' : 'animationFrame',
+      })
       setStage('setup')
       schedule()
     })()
@@ -275,12 +323,14 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
     unlockCues(locale)
     // Was noch im Glättungsfenster steckt, zählt mit.
     const n = finishCounter(counter.current).reps.reps.length
+    telemetryRef.current?.finish(n)
     onSet(Math.max(0, n + adjust))
   }
   const startAnyway = () => {
     unlockCues(locale)
     cueCount()
     readyRef.current()
+    telemetryRef.current?.startAnyway()
     setSetupPassed(false)
     setStage('counting')
   }
@@ -407,8 +457,14 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
             </div>
             <div className="mt-3 grid grid-cols-[1fr_1.4fr] gap-2.5">
               <div className="grid grid-cols-2 gap-1.5">
-                <button type="button" onClick={() => setAdjust((a) => a - 1)} disabled={count === 0} className="min-h-16 rounded-pill border border-glass-border bg-[var(--k-cover)] text-[16px] font-semibold disabled:opacity-40">−1</button>
-                <button type="button" onClick={() => setAdjust((a) => a + 1)} className="min-h-16 rounded-pill border border-glass-border bg-[var(--k-cover)] text-[16px] font-semibold">+1</button>
+                <button type="button" onClick={() => {
+                  telemetryRef.current?.adjust(-1)
+                  setAdjust((a) => a - 1)
+                }} disabled={count === 0} className="min-h-16 rounded-pill border border-glass-border bg-[var(--k-cover)] text-[16px] font-semibold disabled:opacity-40">−1</button>
+                <button type="button" onClick={() => {
+                  telemetryRef.current?.adjust(1)
+                  setAdjust((a) => a + 1)
+                }} className="min-h-16 rounded-pill border border-glass-border bg-[var(--k-cover)] text-[16px] font-semibold">+1</button>
               </div>
               <button type="button" onClick={finish} disabled={count === 0} data-testid="camera-done" className="k-action flex min-h-16 items-center justify-center gap-2 text-[17px] font-semibold disabled:opacity-50">
                 <Check size={20} aria-hidden />{t('workout.focus.done')}

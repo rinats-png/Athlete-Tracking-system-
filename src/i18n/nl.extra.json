@@ -5116,5 +5116,180 @@
       "lossNoise": "Snelheidsverlies binnen de meetfout (±{{band}})",
       "velocity": "m/s, niet gecontroleerd: {{values}}"
     }
+  },
+  "deviceCheck": {
+    "entry": "Testmodus op echt toestel (ontwikkeling)",
+    "title": "Testmodus op echt toestel",
+    "back": "Profiel",
+    "intro": "Voor ontwikkeling en acceptatie: voer een oefening uit, vergelijk de telling van de camera met je eigen telling, bekijk de technische meetgegevens en sla ze op als bestand.",
+    "privacy": "Alles blijft op dit toestel. Er wordt geen video opgeslagen en niets vanzelf verstuurd – er ontstaat alleen een bestand als je exporteert.",
+    "version": "Versie {{version}} · schakelaar trainingsplan {{plan}}",
+    "device": {
+      "title": "Dit toestel",
+      "reading": "Toestelgegevens worden gelezen …",
+      "model": "Model",
+      "system": "Besturingssysteem",
+      "browser": "Browser",
+      "source": "Gegevens uit",
+      "sourceUaData": "Client Hints (userAgentData)",
+      "sourceUa": "User-Agent (terugval)",
+      "reduced": "De browser kort zijn gegevens in; model en versie ontbreken daarom.",
+      "cores": "Processorkernen",
+      "memory": "Werkgeheugen",
+      "memoryValue": "ca. {{v}} GB",
+      "gpu": "Grafisch (WebGL)",
+      "installed": "Als app geïnstalleerd",
+      "secure": "Veilige verbinding (HTTPS)",
+      "camera": "Cameratoegang mogelijk",
+      "frameCallback": "Terugroep per camerabeeld",
+      "webgl2": "WebGL 2",
+      "offscreen": "OffscreenCanvas",
+      "yes": "ja",
+      "no": "nee"
+    },
+    "platform": {
+      "android": "Android",
+      "ios": "iOS",
+      "ipados": "iPadOS",
+      "macos": "macOS",
+      "windows": "Windows",
+      "linux": "Linux",
+      "chromeos": "ChromeOS",
+      "other": "ander systeem"
+    },
+    "browser": {
+      "chrome": "Chrome",
+      "safari": "Safari",
+      "firefox": "Firefox",
+      "edge": "Edge",
+      "samsung": "Samsung Internet",
+      "other": "andere browser"
+    },
+    "guide": {
+      "title": "Zo verloopt een doorgang",
+      "android": "Android",
+      "ios": "iOS",
+      "open": {
+        "android": "Open KYDON in Chrome via het HTTPS-testadres – zonder HTTPS geeft Chrome de camera niet vrij.",
+        "ios": "Open KYDON in Safari via het HTTPS-testadres – zonder HTTPS geeft Safari de camera niet vrij."
+      },
+      "place": "Zet de telefoon rechtop op een statief, ongeveer op heuphoogte en 2–3 m weg; je hele lichaam moet in beeld zijn.",
+      "choose": "Tik op ‘Doorgang starten’, kies de oefening, vul het voorgeschreven aantal herhalingen en de omstandigheden in en open de camera.",
+      "permission": {
+        "android": "Sta cameratoegang toe als Chrome erom vraagt. Geweigerd? Slotje links in de adresbalk → Rechten → Camera → Toestaan, daarna opnieuw openen.",
+        "ios": "Sta cameratoegang toe als Safari erom vraagt. Geweigerd? ‘Aa’ in de adresbalk → Website-instellingen → Camera → Sta toe (of Instellingen → Apps → Safari → Camera)."
+      },
+      "run": "Wacht tot alle vinkjes groen zijn, doe precies de voorgeschreven herhalingen en tik op ‘Set klaar’. Gebruik −1/+1 niet: de afwijking is het meetresultaat.",
+      "confirm": "Vul in hoeveel herhalingen je echt hebt gedaan en sla de doorgang op. De technische meetgegevens klap je open bij de doorgang.",
+      "export": {
+        "android": "Na meerdere doorgangen ‘JSON exporteren’ en ‘CSV exporteren’: de bestanden komen in ‘Downloads’ of zijn te delen via ‘Delen’.",
+        "ios": "Na meerdere doorgangen ‘Delen’ (of ‘JSON/CSV exporteren’): opslaan via ‘Bewaar in Bestanden’ of doorgeven."
+      }
+    },
+    "run": {
+      "title": "Nieuwe doorgang",
+      "start": "Doorgang starten",
+      "pick": "Welke oefening test je?",
+      "target": "Voorgeschreven herhalingen",
+      "light": "Licht",
+      "distance": "Afstand tot de camera (geschat)",
+      "note": "Notitie (optioneel)",
+      "raw": "Ruwe gegevens opnemen (lichaamspunten, max. 60 s)",
+      "rawHint": "Alleen voor foutopsporing: per beeld de 33 lichaamspunten afgerond in het werkgeheugen van deze pagina – geen beeld, geen video. Ze gaan verloren als de pagina sluit en komen alleen in het JSON-bestand als je exporteert.",
+      "noAdjust": "Tik tijdens de doorgang niet op −1/+1 – je vult het echte aantal daarna in.",
+      "go": "Camera openen",
+      "change": "Andere oefening",
+      "cancel": "Annuleren"
+    },
+    "light": {
+      "normal": "normaal",
+      "dim": "donker",
+      "backlight": "tegenlicht"
+    },
+    "confirm": {
+      "title": "Hoeveel heb je echt gedaan?",
+      "detected": "De camera telde {{count}}.",
+      "adjusted": "Met −1/+1 overgenomen: {{count}}",
+      "actual": "Echt gedaan",
+      "save": "Doorgang opslaan",
+      "discard": "Verwerpen"
+    },
+    "runs": {
+      "title": "Doorgangen",
+      "empty": "Nog geen doorgangen op dit toestel.",
+      "summary": "{{runs}} doorgangen · {{exact}} van {{withRef}} exact geteld · {{aborted}} afgebroken",
+      "line": "{{done}} gedaan · {{auto}} herkend",
+      "aborted": "afgebroken: {{stage}}",
+      "repsTotal": "Herhalingen gedaan / herkend",
+      "repsTotalValue": "{{reference}} / {{detected}}",
+      "overUnder": "Te veel / te weinig geteld",
+      "overUnderValue": "+{{over}} / −{{under}}",
+      "rawKept": "Met ruwe gegevens ({{frames}} beelden, alleen tot de pagina sluit).",
+      "delete": "Doorgang verwijderen",
+      "clear": "Alle doorgangen verwijderen",
+      "clearConfirm": "Alle doorgangen op dit toestel verwijderen?",
+      "clearYes": "Ja, verwijderen"
+    },
+    "stage": {
+      "loading": "bij het laden",
+      "denied": "camera geweigerd",
+      "unsupported": "niet ondersteund",
+      "setup": "in de opstelhulp",
+      "counting": "bij het tellen",
+      "lost": "camera onderbroken"
+    },
+    "facing": {
+      "user": "voor (selfie)",
+      "environment": "achter",
+      "other": "andere"
+    },
+    "timeBase": {
+      "capture": "opnametijd van de camera",
+      "callback": "terugroep per camerabeeld",
+      "animation": "beeldverversing (terugval)"
+    },
+    "export": {
+      "title": "Export",
+      "hint": "Eén bestand met alle doorgangen en de toestelgegevens. Er wordt niets vanzelf verstuurd.",
+      "json": "JSON exporteren",
+      "csv": "CSV exporteren",
+      "share": "Delen",
+      "rawWarn": "Ruwe gegevens staan alleen in het werkgeheugen – exporteer voordat je de pagina sluit.",
+      "failed": "Opslaan op het toestel lukte niet (geheugen vol?). Exporteer nu."
+    },
+    "metric": {
+      "none": "–",
+      "fpsValue": "{{v}} b/s",
+      "msValue": "{{v}} ms",
+      "sValue": "{{v}} s",
+      "pctValue": "{{v}} %",
+      "spread": "{{median}} (95 %: {{p95}})",
+      "target": "Voorgeschreven",
+      "reference": "Echt gedaan",
+      "auto": "Herkend door de camera",
+      "countError": "Afwijking",
+      "adjust": "Correcties −1/+1",
+      "setup": "Opstelhulp",
+      "setupPassed": "alle vinkjes groen",
+      "setupSkipped": "zonder vinkjes geteld",
+      "cameraSetting": "Camera (geleverd)",
+      "facing": "Camera",
+      "cameraFps": "Camerabeelden (gemeten)",
+      "inference": "Herkenningen",
+      "dropped": "Overgeslagen beelden",
+      "proc": "Verwerking per beeld",
+      "latency": "Vertraging na opname",
+      "model": "Model · versnelling",
+      "gpuError": "GPU niet bruikbaar: {{message}}",
+      "load": "Laden van de herkenning",
+      "timeBase": "Tijdbasis",
+      "frames": "Beelden · duur",
+      "pose": "Persoon herkend",
+      "tracked": "Alle benodigde gewrichten zichtbaar",
+      "losses": "Trackingverliezen",
+      "lossesValue": "{{n}} ({{long}} langer dan 0,24 s) · {{s}} s",
+      "visibility": "Zichtbaarheid van de gewrichten",
+      "errors": "Technische foutmeldingen"
+    }
   }
 }
