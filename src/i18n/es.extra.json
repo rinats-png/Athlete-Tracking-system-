@@ -5234,7 +5234,16 @@
       "lossBand": "Error de medición ±{{band}} puntos porcentuales.",
       "lossNoise": "La diferencia está dentro del error de medición (±{{band}} puntos porcentuales): no se aprecia pérdida de velocidad.",
       "lossNone": "La pérdida de velocidad aparece a partir de dos repeticiones.",
-      "noCompare": "La comparación con otros días llegará cuando el método se haya comprobado con un dispositivo de medición."
+      "noCompare": "La comparación con otros días llegará cuando el método se haya comprobado con un dispositivo de medición.",
+      "notDeterminable": "no determinable",
+      "omit": {
+        "gap": "disco tapado demasiado tiempo",
+        "coverage": "muy pocas imágenes con el disco",
+        "truncated": "el vídeo termina antes que el movimiento"
+      },
+      "approx": "≈ La diferencia con la repetición más rápida está dentro del error de medición.",
+      "lossLastUnmeasured": "Sin pérdida de velocidad: la última repetición no es determinable.",
+      "lossFewReps": "Sin pérdida de velocidad: menos de dos repeticiones son determinables."
     },
     "abs": {
       "title": "Valores absolutos",
@@ -5245,7 +5254,10 @@
       "peak": "Pico m/s",
       "travel": "Recorrido cm",
       "lateral": "Lateral cm",
-      "meta": "{{fps}} fotogramas/s · disco {{px}} px · escala ±{{scale}} %"
+      "meta": "{{fps}} fotogramas/s · disco {{px}} px · escala ±{{scale}} %",
+      "stage": "no validado · fase de desarrollo {{stage}} de 6",
+      "perspective": "cámara oblicua ({{deg}}°) corregida",
+      "noAdvice": "Sin recomendación de carga: para ello faltan la comprobación con un dispositivo de medición y una regla de entrenamiento revisada."
     },
     "hint": {
       "notFound": "No se ha encontrado ningún disco. Toca el disco en la primera imagen o graba más cerca.",
@@ -5256,7 +5268,37 @@
       "edge": "El disco toca el borde de la imagen. El disco entero debe quedar a la vista.",
       "noReps": "No se ha detectado ninguna repetición (recorrido inferior a 15 cm o sin movimiento vertical).",
       "tapMissed": "No había ningún disco donde tocaste; KYDON lo buscó por su cuenta.",
-      "dropped": "Se saltaron {{count}} fotogramas al leer."
+      "dropped": "Se saltaron {{count}} fotogramas al leer.",
+      "longGap": "A ratos faltó el disco más de {{gap}} s. Esas partes del recorrido no se dibujan; las repeticiones afectadas no son determinables.",
+      "confusion": "En algunas imágenes había varios círculos parecidos cerca del disco, o solo círculos de otro tamaño; esas imágenes no se contaron. Si el recorrido parece incorrecto, toca el disco.",
+      "interrupted": "El análisis terminó antes del final del vídeo (por ejemplo, porque la app estaba en segundo plano). Faltan las repeticiones posteriores: vuelve a analizar."
+    },
+    "tapCandidates": "Discontinuos: círculos encontrados. Toca el centro del disco – sin toque, KYDON busca el disco que se mueve.",
+    "plateSource": "45 cm es el diámetro de los discos grandes de competición en halterofilia (reglas de la federación mundial IWF). Mide antes otros discos.",
+    "phase": {
+      "title": "Fases y observaciones",
+      "note": "Baj. = bajada, Pausa = parada abajo, Sub. = subida, en segundos. Un «mínimo de velocidad» es una observación, no una valoración: la barra se frenó tras un primer máximo y luego volvió a acelerar. La medición no dice si se debe a la técnica.",
+      "ecc": "Baj. s",
+      "pause": "Pausa s",
+      "conc": "Sub. s",
+      "obs": "Observación",
+      "dip": "Mínimo de velocidad al {{pos}} % del recorrido (−{{drop}} %)"
+    },
+    "load": {
+      "title": "Comparar cargas",
+      "subtitle": "solo en esta sesión",
+      "note": "Cada serie cuenta con su repetición determinable más rápida. Solo se compara con el error de medición: sin máximo estimado, sin recomendación.",
+      "label": "Carga de esta serie",
+      "add": "Guardar serie",
+      "row": "{{from}} → {{to}} kg: {{delta}} m/s (error de medición ±{{band}})",
+      "within": "dentro del error de medición",
+      "beyond": "mayor que el error de medición",
+      "empty": "Introduce la carga y guarda la serie. La comparación aparece a partir de dos series.",
+      "clear": "Vaciar lista"
+    },
+    "bench": {
+      "export": "Guardar datos para el banco de pruebas",
+      "note": "Solo en la vista previa: un archivo con la serie temporal de la barra y los indicadores (sin imagen ni vídeo) para compararlo con un dispositivo de medición. Solo se crea cuando lo tocas, no se guarda en KYDON y no se sube."
     }
   },
   "startSheet": {

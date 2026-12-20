@@ -336,8 +336,22 @@ export interface PlateFit {
   /** Große Halbachse = Scheibenradius in Pixeln. */
   major: number
   minor: number
+  /**
+   * Richtung der großen Halbachse im Bild (Bogenmaß, −π/2 … π/2, y nach
+   * unten). Bei einem Kreis (minor ≈ major) ohne Bedeutung.
+   */
+  angle: number
   /** Anteil des Umfangs (36 Abschnitte) mit Kantenpunkten auf der Ellipse, 0..1. */
   coverage: number
+  /**
+   * Anteil der Kantenpunkte mit derselben Helligkeitsrichtung (innen dunkler
+   * als außen oder umgekehrt), 0,5..1. Eine Scheibe vor einem Hintergrund
+   * hat überall dieselbe; ein aus Bildrauschen oder Kanten verschiedener
+   * Dinge zusammengesetzter «Kreis» nicht.
+   */
+  polarity: number
+  /** Median des Abstands der Kantenpunkte zur Ellipse, Pixel. */
+  residPx: number
 }
 
 interface Ellipse {
@@ -345,6 +359,8 @@ interface Ellipse {
   cy: number
   major: number
   minor: number
+  /** Richtung der großen Halbachse (Bogenmaß, −π/2 … π/2). */
+  angle: number
   conic: number[]
   mx: number
   my: number
@@ -415,7 +431,11 @@ export function fitEllipse(xs: number[], ys: number[]): Ellipse | null {
   if (!(q1 > 0 && q2 > 0)) return null
   const ax1 = Math.sqrt(q1) * s
   const ax2 = Math.sqrt(q2) * s
-  return { cx: mx + u0 * s, cy: my + v0 * s, major: Math.max(ax1, ax2), minor: Math.min(ax1, ax2), conic: p, mx, my, s }
+  // Die quadratische Form ist in Richtung ½·atan2(b, a − c) am größten: dort
+  // liegt die KLEINE Halbachse; die große steht senkrecht dazu.
+  let angle = 0.5 * Math.atan2(b, a - c) + Math.PI / 2
+  if (angle > Math.PI / 2) angle -= Math.PI
+  return { cx: mx + u0 * s, cy: my + v0 * s, major: Math.max(ax1, ax2), minor: Math.min(ax1, ax2), angle, conic: p, mx, my, s }
 }
 
 /** Näherung des geometrischen Abstands eines Punktes zur Ellipse (Sampson, erste Ordnung). */
@@ -465,6 +485,7 @@ function refineOnEdges(em: EdgeMap, cand: CircleCandidate): PlateFit | null {
   let xs: number[] = []
   let ys: number[] = []
   let bin: number[] = []
+  let ids: number[] = []
   for (let k = 0; k < BINS; k++) {
     const i = bestI[k]
     if (i < 0) continue
@@ -483,6 +504,7 @@ function refineOnEdges(em: EdgeMap, cand: CircleCandidate): PlateFit | null {
     xs.push(x + off * ux + em.ox)
     ys.push(y + off * uy + em.oy)
     bin.push(k)
+    ids.push(i)
   }
   if (xs.length < 12) return null
   let el = fitEllipse(xs, ys)
@@ -498,6 +520,7 @@ function refineOnEdges(em: EdgeMap, cand: CircleCandidate): PlateFit | null {
     xs = xs.filter((_, i) => keep[i])
     ys = ys.filter((_, i) => keep[i])
     bin = bin.filter((_, i) => keep[i])
+    ids = ids.filter((_, i) => keep[i])
     if (xs.length < 12) return null
     const next = fitEllipse(xs, ys)
     if (!next) return null
@@ -505,7 +528,24 @@ function refineOnEdges(em: EdgeMap, cand: CircleCandidate): PlateFit | null {
   }
   if (!(el.major > 0.6 * r && el.major < 1.4 * r) || el.minor < 0.5 * el.major) return null
   const covered = new Set(bin.map((k) => Math.floor(k / 2)))
-  return { cx: el.cx, cy: el.cy, major: el.major, minor: el.minor, coverage: covered.size / 36 }
+  let outward = 0
+  for (const i of ids) {
+    const x = (i % w) + em.ox
+    const y = Math.floor(i / w) + em.oy
+    if (gx[i] * (x - el.cx) + gy[i] * (y - el.cy) > 0) outward++
+  }
+  const share = ids.length ? outward / ids.length : 0.5
+  const resid = xs.map((x, i) => Math.abs(ellipseResidual(el!, x, ys[i]))).sort((p, q) => p - q)
+  return {
+    cx: el.cx,
+    cy: el.cy,
+    major: el.major,
+    minor: el.minor,
+    angle: el.angle,
+    coverage: covered.size / 36,
+    polarity: Math.max(share, 1 - share),
+    residPx: resid[Math.floor(resid.length / 2)],
+  }
 }
 
 /**
@@ -527,8 +567,21 @@ export function findPlates(frame: GrayFrame, rMin: number, rMax: number, roi?: R
     if (out.some((o) => Math.hypot(o.cx - f.cx, o.cy - f.cy) < 0.5 * f.major)) continue
     out.push(f)
   }
-  out.sort((p, q) => q.coverage - p.coverage)
+  out.sort((p, q) => plateQuality(q) - plateQuality(p))
   return out
+}
+
+/**
+ * Güte eines gefundenen Kreises, 0..1: Abdeckung des Umfangs × gleiche
+ * Helligkeitsrichtung × Sitz der Kanten (Abstand zur Ellipse gegen 1 px,
+ * die Kantenlage wie `measNoisePx`). Nur zum Vergleichen von Kandidaten im
+ * selben Bild, keine Schwelle. Gemessen (künstlich, Bildrauschen σ 14, R12.11):
+ * Scheibe ≈ 1,0 · 1,0 · 0,9; «Kreise» aus Rauschen und Personenkanten
+ * ≤ 0,86 · 0,5–0,89 · 0,2–0,45 — ohne den Sitz der Kanten wären sie fast so
+ * gut wie die Scheibe und würden als zweite Scheibe gelten.
+ */
+export function plateQuality(f: PlateFit): number {
+  return (f.coverage * f.polarity) / (1 + f.residPx)
 }
 
 // ---------------------------------------------------------------------------
@@ -572,6 +625,14 @@ export function anchorFromTap(frame: GrayFrame, x: number, y: number, t = 0): An
  * ähnlicher waagrechter Lage (die Hantel läuft fast senkrecht); gewählt wird
  * die Gruppe mit der größten senkrechten Spanne. Eine ruhende Scheibe im
  * Hintergrund hat keine Spanne.
+ *
+ * Verwechslungsschutz (R12.11): Die Spanne wird in EINEM gemeinsamen Maß
+ * gemessen (Radius des größten Kreises), nicht im eigenen Radius jeder
+ * Gruppe — sonst gewänne ein kleiner Kreis, der sich mitbewegt (der Kopf bei
+ * der Kniebeuge), allein weil sein eigener Radius klein ist. Bei gleicher
+ * Bewegung entscheidet dann die Größe (Faktor √(r / größter r)): die
+ * Hantelscheibe ist bei seitlicher Aufnahme der größte bewegte Kreis. Wer
+ * kleine Scheiben benutzt, tippt die Scheibe an.
  */
 export function chooseAnchor(samples: { t: number; fits: PlateFit[] }[]): Anchor | null {
   const all: { t: number; f: PlateFit }[] = []
@@ -588,17 +649,21 @@ export function chooseAnchor(samples: { t: number; fits: PlateFit[] }[]): Anchor
     if (g) g.items.push(it)
     else groups.push({ items: [it] })
   }
+  const minFrames = Math.min(3, samples.length)
+  const eligible = groups.filter((g) => new Set(g.items.map((x) => x.t)).size >= minFrames)
+  if (!eligible.length) return null
+  const rRef = Math.max(...eligible.map((g) => median(g.items.map((x) => x.f.major))))
   let best: Group | null = null
   let bestScore = -1
-  for (const g of groups) {
+  for (const g of eligible) {
     const frames = new Set(g.items.map((x) => x.t)).size
     const ys = g.items.map((x) => x.f.cy)
     const r = median(g.items.map((x) => x.f.major))
-    const spanR = (Math.max(...ys) - Math.min(...ys)) / r
-    const cov = g.items.reduce((s, x) => s + x.f.coverage, 0) / g.items.length
-    // Bewegung zählt am meisten; ohne Bewegung entscheidet, wie oft und wie sauber.
-    const score = (frames / samples.length) * cov * (0.25 + Math.min(spanR, 4))
-    if (frames >= Math.min(3, samples.length) && score > bestScore) {
+    const span = (Math.max(...ys) - Math.min(...ys)) / rRef
+    const cov = g.items.reduce((s, x) => s + plateQuality(x.f), 0) / g.items.length
+    // Bewegung zählt am meisten; ohne Bewegung entscheidet, wie oft und wie sauber; bei gleicher Bewegung die Größe.
+    const score = (frames / samples.length) * cov * (0.25 + Math.min(span, 4)) * Math.sqrt(r / rRef)
+    if (score > bestScore) {
       best = g
       bestScore = score
     }
@@ -714,6 +779,25 @@ class AxisKalman {
   }
 }
 
+/**
+ * Wie stark weißes Messrauschen von 1 px die geglättete Reihe bewegt —
+ * Impulsantwort des Glätters in der Mitte einer langen, gleichmäßigen Reihe
+ * (dort ist er zeitinvariant, also gilt Σh² = Rauschverstärkung):
+ * `vel` Streuung der Geschwindigkeit (px/s je px), `resid` Streuung von
+ * Messung − Glättung (je px). Damit wird aus der gemessenen Reststreuung
+ * (`noisePx`) die Streuung der Geschwindigkeit, die allein vom Rauschen kommt.
+ */
+function smootherGains(q: number, r: number, dt: number): { vel: number; resid: number } {
+  const N = 241
+  const c = 120
+  const k = new AxisKalman(q, r)
+  for (let i = 0; i < N; i++) k.step(i === 0 ? 0 : dt, i === c ? 1 : 0)
+  const { p, v } = k.smooth()
+  const vel = Math.sqrt(v.reduce((s, x) => s + x * x, 0))
+  const pp = p.reduce((s, x) => s + x * x, 0)
+  return { vel, resid: Math.sqrt(Math.max(1e-9, 1 - 2 * p[c] + pp)) }
+}
+
 export interface TrackerOptions {
   /** Scheibendurchmesser in Metern (Standard 0,45 m, Wettkampfscheibe). */
   plateM?: number
@@ -729,14 +813,51 @@ export interface TrackerOptions {
   minCoverage?: number
 }
 
+/**
+ * Was in einem Bild mit der Scheibe geschah:
+ * `ok` gemessen · `none` keine Scheibe · `ambiguous` zwei ähnliche Kreise im
+ * Suchfenster, keiner gewertet · `size` nur Kreise anderer Größe (Kopf,
+ * andere Scheibe), keiner gewertet.
+ */
+export type FrameStatus = 'ok' | 'none' | 'ambiguous' | 'size'
+
+/**
+ * Verwechslungsschutz (R12.11), zwei Regeln nach dem Einrasten:
+ *
+ *  - Größe: Ein Kreis zählt nur, wenn sein Radius höchstens
+ *    {@link RADIUS_TOLERANCE} vom Median der bisher gewerteten Radien abweicht.
+ *    Abschätzung statt Norm: Bewegungsunschärfe streckt die Scheibe bei
+ *    2 m/s, 30 B/s und 150 px/m um etwa 5 px (halbe Belichtung), die große
+ *    Halbachse damit um höchstens ~7 %; ein Kopf (0,2 m) ist neben einer
+ *    45-cm-Scheibe um mehr als die Hälfte kleiner, eine 25-cm-Scheibe um
+ *    ~45 %. 15 % lässt Unschärfe durch und hält beides fern.
+ *  - Mehrdeutigkeit: Liegen zwei verschiedene, gleich große Kreise im
+ *    Suchfenster und erreicht der zweite mindestens {@link AMBIGUITY_RATIO} des Gewichts des
+ *    ersten, wird KEINER gewertet (lieber eine Lücke als ein Sprung auf die
+ *    falsche Scheibe). Die Lücke fällt später unter die Abdeckungsregel.
+ *    Gewicht = Güte ({@link plateQuality}) × Nähe zur Vorhersage; ohne die
+ *    Güte galten bei starkem Bildrauschen Zufallskreise als zweite Scheibe und
+ *    die Verfolgung rastete nie ein (Messreihe R12.11, Rauschen σ 14).
+ */
+export const RADIUS_TOLERANCE = 0.15
+export const AMBIGUITY_RATIO = 0.7
+
 /** Ergebnis der Verfolgung, alles in Pixeln des Analysebildes. */
 export interface PlateTrack {
   t: number[]
   raw: (PlateFit | null)[]
+  /** Je Bild, was mit der Scheibe geschah (siehe {@link FrameStatus}). */
+  status: FrameStatus[]
   x: number[]
   y: number[]
   vx: number[]
   vy: number[]
+  /**
+   * Streuung der geglätteten Geschwindigkeit je Achse, die allein aus dem
+   * gemessenen Lagerauschen folgt (px/s); NaN ohne Schätzung. Grundlage für
+   * die Erkennung eines Geschwindigkeitsminimums (nicht für das Fehlerband).
+   */
+  velNoisePx: number
   width: number
   height: number
   /** Pixel je Meter in der Ebene der Scheibe; NaN, wenn nichts gefunden. */
@@ -745,9 +866,13 @@ export interface PlateTrack {
   scaleRelErr: number
   /** Median des Scheibendurchmessers in Pixeln (ruhige Bilder). */
   platePx: number
-  /** Median kleine/große Halbachse: 1 = Kreis, kleiner = Hantelachse schräg zur Kamera. */
+  /** Median kleine/große Halbachse (ruhige Bilder): 1 = Kreis, kleiner = Hantelachse schräg zur Kamera. */
   axisRatio: number
+  /** Richtung der großen Halbachse (ruhige Bilder, nach Ovalität gewichtet), Bogenmaß. */
+  axisAngle: number
   detectedShare: number
+  /** Anteil der Bilder, die wegen Mehrdeutigkeit oder falscher Größe nicht gewertet wurden. */
+  confusionShare: number
   /** Streuung der gemessenen Mitte um die geglättete Bahn, Pixel. */
   noisePx: number
   /** Bildrate aus den Zeitstempeln (Median der Abstände). */
@@ -769,9 +894,14 @@ export class PlateTracker {
   private readonly minCov: number
   private kx: AxisKalman | null = null
   private ky: AxisKalman | null = null
+  /** Prozessrauschen des Filters, px/s². */
+  private q = NaN
   private lastT: number | null = null
   private readonly times: number[] = []
   private readonly raw: (PlateFit | null)[] = []
+  private readonly status: FrameStatus[] = []
+  /** Die letzten gewerteten Radien (für den Größenvergleich). */
+  private readonly majors: number[] = []
   private size: { w: number; h: number } = { w: 0, h: 0 }
 
   constructor(opts: TrackerOptions = {}) {
@@ -789,9 +919,9 @@ export class PlateTracker {
     const rb = this.rRange ?? defaultRadiusRange(frame.width, frame.height)
     if (!this.kx || !this.ky) {
       // Prozessrauschen in px/s²: Beschleunigung × Pixel je Meter (aus dem größten erwarteten Radius).
-      const q = this.accel * ((2 * rb[1]) / this.plateM)
-      this.kx = new AxisKalman(q, this.measNoise)
-      this.ky = new AxisKalman(q, this.measNoise)
+      this.q = this.accel * ((2 * rb[1]) / this.plateM)
+      this.kx = new AxisKalman(this.q, this.measNoise)
+      this.ky = new AxisKalman(this.q, this.measNoise)
     }
     const dt = this.lastT == null ? 0 : Math.max(1e-4, t - this.lastT)
     this.lastT = t
@@ -800,26 +930,42 @@ export class PlateTracker {
     const px = this.kx.predict(dt)
     const py = this.ky.predict(dt)
     let roi: Roi | null = null
+    let near: Roi | null = null
     let sig = Infinity
     if (px && py) {
       sig = Math.sqrt(Math.max(px.P[0], py.P[0]))
       const spiel = 3 * sig + 1.6 * rb[1]
       roi = { x0: px.x[0] - spiel, y0: py.x[0] - spiel, x1: px.x[0] + spiel, y1: py.x[0] + spiel }
+      // Ist die Vorhersage unsicher (zweites Bild, nach einer Lücke), zuerst nahe der
+      // Vorhersage suchen: ein großes Fenster voller Bildrauschen liefert mehr
+      // Zufallskreise, als die Kreissuche Kandidaten prüft (Messreihe R12.11, 30 B/s, σ 14).
+      const tight = 1.6 * rb[1] + Math.min(3 * sig, 2 * rb[1])
+      if (tight < spiel) near = { x0: px.x[0] - tight, y0: py.x[0] - tight, x1: px.x[0] + tight, y1: py.x[0] + tight }
     } else if (this.anchor) {
       // Noch keine Spur: nur das senkrechte Band um die gewählte Scheibe.
       const half = 2 * this.anchor.r
       roi = { x0: this.anchor.x - half, y0: 0, x1: this.anchor.x + half, y1: frame.height }
     }
-    let fits = findPlates(frame, rb[0], rb[1], roi)
+    const refR = this.majors.length >= 3 ? median(this.majors) : null
+    const usable = (f: PlateFit) => f.coverage >= this.minCov && (refR == null || Math.abs(f.major / refR - 1) <= RADIUS_TOLERANCE)
+    let fits = near ? findPlates(frame, rb[0], rb[1], near) : []
+    if (!fits.some(usable)) fits = findPlates(frame, rb[0], rb[1], roi)
     if (!fits.length && px && this.anchor) {
       const half = 2.5 * this.anchor.r
       fits = findPlates(frame, rb[0], rb[1], { x0: this.anchor.x - half, y0: 0, x1: this.anchor.x + half, y1: frame.height })
     }
     let best: PlateFit | null = null
     let bestW = 0
+    let second: PlateFit | null = null
+    let secondW = 0
+    let wrongSize = false
     for (const f of fits) {
       if (f.coverage < this.minCov) continue
-      let w = f.coverage
+      if (refR != null && Math.abs(f.major / refR - 1) > RADIUS_TOLERANCE) {
+        wrongSize = true
+        continue
+      }
+      let w = plateQuality(f)
       if (px && py) {
         const dm = Math.hypot(f.cx - px.x[0], f.cy - py.x[0])
         const s = sig + 0.3 * f.major
@@ -835,24 +981,47 @@ export class PlateTracker {
         w *= f.major // ohne Anker: die größte saubere Scheibe
       }
       if (w > bestW) {
+        second = best
+        secondW = bestW
         best = f
         bestW = w
+      } else if (w > secondW) {
+        second = f
+        secondW = w
       }
+    }
+    let status: FrameStatus = best ? 'ok' : wrongSize ? 'size' : 'none'
+    // Zwei ÄHNLICHE Kreise: an anderer Stelle, gleich groß (innerhalb RADIUS_TOLERANCE) und fast so gut.
+    if (
+      best &&
+      second &&
+      secondW >= AMBIGUITY_RATIO * bestW &&
+      Math.abs(second.major / best.major - 1) <= RADIUS_TOLERANCE &&
+      Math.hypot(second.cx - best.cx, second.cy - best.cy) > 0.5 * best.major
+    ) {
+      best = null
+      status = 'ambiguous'
     }
     this.kx.step(dt, best ? best.cx : null)
     this.ky.step(dt, best ? best.cy : null)
-    if (best && !this.rRange) this.rRange = [0.75 * best.major, 1.35 * best.major]
+    if (best) {
+      if (!this.rRange) this.rRange = [0.75 * best.major, 1.35 * best.major]
+      this.majors.push(best.major)
+      if (this.majors.length > 31) this.majors.shift()
+    }
     this.raw.push(best)
+    this.status.push(status)
     return best
   }
 
   finish(): PlateTrack {
     const n = this.times.length
-    const sx = this.kx ? this.kx.smooth() : { p: new Array(n).fill(NaN), v: new Array(n).fill(NaN) }
-    const sy = this.ky ? this.ky.smooth() : { p: new Array(n).fill(NaN), v: new Array(n).fill(NaN) }
+    const empty = () => ({ p: new Array<number>(n).fill(NaN), v: new Array<number>(n).fill(NaN) })
+    const sx = this.kx ? this.kx.smooth() : empty()
+    const sy = this.ky ? this.ky.smooth() : empty()
     const found = this.raw.map((f) => f != null)
     const detected = found.filter(Boolean).length
-    // Maßstab nur aus ruhigen Bildern (Bewegungsunschärfe streckt die Scheibe).
+    // Maßstab und Ovalität nur aus ruhigen Bildern (Bewegungsunschärfe streckt die Scheibe).
     const speed = sx.v.map((v, i) => Math.hypot(v, sy.v[i]))
     let use = this.raw.map((f, i) => (f && Number.isFinite(speed[i]) ? i : -1)).filter((i) => i >= 0)
     if (use.length >= 10) {
@@ -868,7 +1037,17 @@ export class PlateTracker {
       const sd = std(diam)
       scaleRelErr = Math.hypot(sd / platePx / Math.sqrt(diam.length), 1 / platePx)
     }
-    const ratios = this.raw.filter((f): f is PlateFit => f != null).map((f) => f.minor / f.major)
+    const calmFits = use.map((i) => this.raw[i]!)
+    const ratios = calmFits.map((f) => f.minor / f.major)
+    // Richtung als gewichtetes Mittel der doppelten Winkel (Achsen sind π-periodisch), Gewicht = Ovalität.
+    let sc = 0
+    let ss = 0
+    for (const f of calmFits) {
+      const w = 1 - f.minor / f.major
+      sc += w * Math.cos(2 * f.angle)
+      ss += w * Math.sin(2 * f.angle)
+    }
+    const axisAngle = calmFits.length && (sc !== 0 || ss !== 0) ? 0.5 * Math.atan2(ss, sc) : NaN
     const resid: number[] = []
     this.raw.forEach((f, i) => {
       if (f && Number.isFinite(sx.p[i])) resid.push((f.cx - sx.p[i]) ** 2 + (f.cy - sy.p[i]) ** 2)
@@ -877,22 +1056,35 @@ export class PlateTracker {
     for (let i = 1; i < n; i++) dts.push(this.times[i] - this.times[i - 1])
     const { w, h } = this.size
     const edge = this.raw.filter((f) => f && (f.cx - f.major < 1 || f.cy - f.major < 1 || f.cx + f.major > w - 1 || f.cy + f.major > h - 1)).length
+    const confused = this.status.filter((st) => st === 'ambiguous' || st === 'size').length
+    const noisePx = resid.length ? Math.sqrt(resid.reduce((s, v) => s + v, 0) / resid.length / 2) : NaN
+    const dtMed = dts.length ? median(dts.filter((d) => d > 0)) : NaN
+    let velNoisePx = NaN
+    if (Number.isFinite(noisePx) && dtMed > 0 && Number.isFinite(this.q)) {
+      // Reststreuung (Messung − Glättung) → Messrauschen → Streuung der geglätteten Geschwindigkeit.
+      const g = smootherGains(this.q, this.measNoise, dtMed)
+      velNoisePx = (g.vel * noisePx) / g.resid
+    }
     return {
       t: [...this.times],
       raw: [...this.raw],
+      status: [...this.status],
       x: sx.p,
       y: sy.p,
       vx: sx.v,
       vy: sy.v,
+      velNoisePx,
       width: w,
       height: h,
       pxPerM,
       scaleRelErr,
       platePx,
       axisRatio: ratios.length ? median(ratios) : NaN,
+      axisAngle,
       detectedShare: n ? detected / n : 0,
-      noisePx: resid.length ? Math.sqrt(resid.reduce((s, v) => s + v, 0) / resid.length / 2) : NaN,
-      fps: dts.length ? 1 / median(dts.filter((d) => d > 0)) : NaN,
+      confusionShare: n ? confused / n : 0,
+      noisePx,
+      fps: dtMed > 0 ? 1 / dtMed : NaN,
       edgeShare: detected ? edge / detected : 0,
     }
   }
@@ -902,25 +1094,124 @@ export class PlateTracker {
 // 5./6. Auswertung
 // ---------------------------------------------------------------------------
 
+/**
+ * Warum eine Wiederholung keine Geschwindigkeit bekommt (R11 O1, R12.11):
+ * `gap` — in der konzentrischen Phase fehlte die Scheibe länger als
+ * {@link MAX_REP_GAP_S}; `coverage` — zu wenige Bilder der Phase mit Scheibe
+ * ({@link MIN_REP_COVERAGE}); `truncated` — das Video (oder die Auswertung)
+ * endet, bevor die Phase zu Ende ist.
+ */
+export type RepOmitReason = 'gap' | 'coverage' | 'truncated'
+
+/**
+ * Längste Zeit ohne Messung, die in einer Phase noch überbrückt wird.
+ * Über diese Zeit ist die Geschwindigkeit eine Interpolation des Filters
+ * (konstante Geschwindigkeit), keine Messung.
+ *
+ * KONSTRUKTIONSGRENZE, NICHT AUS EINER FEHLERGRENZE ABGELEITET: In der
+ * künstlichen Messreihe (`tests/barPathMessung.spec.ts`,
+ * docs/r12/hantelanalyse.md §4) blieb die mittlere Geschwindigkeit bei
+ * Lücken bis 0,3 s an Anfang, Spitze und Ende der Phase im Fehlerband, und
+ * ein Geschwindigkeitsminimum wurde bis 0,2 s Lücke noch gefunden. Die künstliche
+ * Bewegung ist aber glatt (Kosinus); echte Bewegungen haben Rucke, die in
+ * einer Lücke verschwinden. 0,1 s (3 Bilder bei 30 B/s, 6 bei 60 B/s) liegt
+ * mit Abstand unter allem, was künstlich noch hielt — bis echte Messreihen
+ * (Stufe 4/5) eine begründete Grenze liefern.
+ */
+export const MAX_REP_GAP_S = 0.1
+
+/**
+ * Mindestanteil der Bilder einer Phase mit gewerteter Scheibe. Ebenfalls
+ * Konstruktionsgrenze: künstlich blieb das Mittel auch bei zufällig
+ * fehlenden Bildern bis zu einer Abdeckung von 0,33 im Band. Gefordert wird,
+ * dass deutlich mehr als die Hälfte der Phase gemessen und nicht vom Filter
+ * ergänzt ist.
+ */
+export const MIN_REP_COVERAGE = 0.6
+
+/**
+ * Geschwindigkeitsminimum in der konzentrischen Phase — eine BEOBACHTUNG,
+ * keine Bewertung. In der Literatur heißt der Abschnitt vom ersten
+ * Geschwindigkeitshöchstwert bis zum folgenden Minimum «sticking region»
+ * (Elliott, Wilson & Kerr 1989; Definition nach der Sekundärliteratur,
+ * Volltext nicht geprüft). KYDON sagt nur, dass und wo die Geschwindigkeit
+ * nach einem ersten Höchstwert wieder fiel und erneut stieg.
+ *
+ * Erkannt wird mit Hysterese: Abfall und Wiederanstieg müssen je größer sein
+ * als {@link DIP_MIN_REL} der Spitze UND als {@link DIP_Z} gemeinsame
+ * Streuungen der geglätteten Geschwindigkeit (aus dem gemessenen
+ * Lagerauschen, `velNoisePx`). DIP_Z = 3: Unterschied zweier Werte gegen
+ * drei Standardabweichungen ihrer Differenz — eine übliche
+ * Signifikanzschwelle, keine Norm. DIP_MIN_REL = 6 %: unter dem kleinsten
+ * geprüften echten Einbruch (10 %, in allen 24 Wiederholungen gefunden) und
+ * über allem, was ohne Einbruch auftrat (0 Funde in 24 Wiederholungen,
+ * 30/60 B/s, Bildrauschen σ 6 und 14). Künstliche Messreihe, Stand R12.11 —
+ * echte Videos rauschen stärker; die Schwellen sind dort ungeprüft.
+ */
+export const DIP_MIN_REL = 0.06
+export const DIP_Z = 3
+
+export interface VelocityDip {
+  /** Zeitpunkt des Minimums, s im Video. */
+  atS: number
+  /** Lage des Minimums im konzentrischen Weg, Anteil 0..1 von unten (skalenfrei). */
+  relPos: number
+  /** Erster Höchstwert und Minimum der Geschwindigkeit in m/s (absolut: nur nach Freigabe zeigen). */
+  firstPeak: number
+  min: number
+  /** Einbruch gegen den ersten Höchstwert in Prozent (skalenfrei). */
+  dropPct: number
+}
+
+/** Vergleich einer Wiederholung mit der schnellsten: Verlust in Prozent und 95-%-Band in Prozentpunkten. */
+export interface RepCompare {
+  percent: number
+  bandPct: number
+  withinNoise: boolean
+}
+
 export interface BarRep {
   index: number
   /** Beginn und Ende der konzentrischen Phase, Sekunden im Video. */
   startS: number
   endS: number
-  /** Senkrechter Weg der konzentrischen Phase in Metern. */
+  /** Geschwindigkeit gemessen (genug Bilder mit Scheibe, Phase vollständig); sonst Grund in `omit`. */
+  velocityOk: boolean
+  omit: RepOmitReason | null
+  /** Anteil der Bilder der konzentrischen Phase mit gewerteter Scheibe. */
+  coverage: number
+  /** Längste Zeit ohne Messung in der konzentrischen Phase, s. */
+  maxGapS: number
+  /** Senkrechter Weg der konzentrischen Phase in Metern (NaN ohne Messung). */
   travelM: number
-  /** Mittlere konzentrische Geschwindigkeit in m/s (Weg / Dauer). */
+  /** Mittlere konzentrische Geschwindigkeit in m/s (Weg / Dauer); NaN ohne Messung. */
   meanVelocity: number
-  /** Höchste Aufwärtsgeschwindigkeit in m/s. */
+  /** Höchste Aufwärtsgeschwindigkeit in m/s; NaN ohne Messung. */
   peakVelocity: number
   /** Waagrechte Spanne über die ganze Wiederholung (oben → unten → oben), cm. */
   lateralSpanCm: number
   /** Größte waagrechte Abweichung in der konzentrischen Phase vom unteren Umkehrpunkt, cm. */
   lateralMaxCm: number
-  /** Tempo relativ zur schnellsten Wiederholung, Prozent (skalenfrei). */
+  /** Waagrechte Spanne relativ zum senkrechten Weg, Prozent (skalenfrei). */
+  lateralRelPct: number
+  /** Tempo relativ zur schnellsten gemessenen Wiederholung, Prozent (skalenfrei); NaN ohne Messung. */
   relativePct: number
+  /** Vergleich mit der schnellsten (null für die schnellste selbst und ohne Messung). */
+  vsFastest: RepCompare | null
   /** 95-%-Fehlerband der mittleren Geschwindigkeit, relativ (0,05 = ±5 %). */
   errRel95: number
+  /** Dauer der konzentrischen Phase, s. */
+  concentricS: number
+  /** Dauer der Exzentrik (Abwärtsbewegung), s; null ohne vorherige Abwärtsbewegung oder ohne Messung. */
+  eccentricS: number | null
+  /** Zeit zwischen Ende der Exzentrik und Beginn der Konzentrik (Umkehr unten), s; null wie oben. */
+  bottomPauseS: number | null
+  /** Beginn der Abwärtsbewegung bis Ende der Konzentrik, s; null wie oben. */
+  repDurationS: number | null
+  /** Tiefster Punkt der Bahn (Umkehr), s im Video. */
+  bottomS: number
+  /** Geschwindigkeitsminimum in der Konzentrik (Beobachtung), sonst null. */
+  velocityDip: VelocityDip | null
 }
 
 export type BarPathHint =
@@ -931,23 +1222,78 @@ export type BarPathHint =
   | 'smallPlate'
   | 'edge'
   | 'noReps'
+  | 'longGap'
+  | 'confusion'
+  | 'interrupted'
+
+/**
+ * Perspektive aus der Ovalität der Scheibe (affine Kamera, Hartley &
+ * Zisserman 2004): Ein Kreis in einer zur Bildebene um φ gedrehten Ebene
+ * erscheint als Ellipse mit kleiner/großer Halbachse = cos φ; die große
+ * Halbachse liegt in der Schnittlinie beider Ebenen und ist unverkürzt.
+ * Jede Bewegung IN der Scheibenebene ist in Richtung der kleinen Halbachse
+ * um denselben Faktor verkürzt — sie lässt sich durch Strecken in dieser
+ * Richtung zurückrechnen. Annahmen: Bewegung in der Scheibenebene (die
+ * Hantel läuft in der Sagittalebene), Kamera weit genug weg (schwache
+ * Perspektive), keine Linsenverzeichnung.
+ */
+export interface Perspective {
+  /** kleine/große Halbachse (ruhige Bilder). */
+  ratio: number
+  /** Richtung der großen Halbachse, Bogenmaß. */
+  angle: number
+  /** Drehung der Scheibenebene gegen die Bildebene, Grad (acos ratio). */
+  tiltDeg: number
+  /** Bewegung wurde zurückgerechnet. */
+  corrected: boolean
+}
+
+/** Ab dieser Ovalität wird zurückgerechnet; darüber (fast rund) ist die Richtung unbestimmt und der Fehler < 3 %. */
+export const PERSPECTIVE_CORRECT_BELOW = 0.97
+
+export function perspectiveOf(track: Pick<PlateTrack, 'axisRatio' | 'axisAngle'>): Perspective {
+  const ratio = track.axisRatio
+  const tiltDeg = Number.isFinite(ratio) ? (Math.acos(Math.min(1, Math.max(0, ratio))) * 180) / Math.PI : NaN
+  const corrected = Number.isFinite(ratio) && ratio < PERSPECTIVE_CORRECT_BELOW && ratio > 0 && Number.isFinite(track.axisAngle)
+  return { ratio, angle: track.axisAngle, tiltDeg, corrected }
+}
+
+/** Matrix Bild → Scheibenebene (in Pixeln der großen Halbachse): R(θ)·diag(1, 1/ρ)·R(−θ). */
+export function unprojectMatrix(p: Perspective): [number, number, number, number] {
+  if (!p.corrected) return [1, 0, 0, 1]
+  const c = Math.cos(p.angle)
+  const s = Math.sin(p.angle)
+  const k = 1 / p.ratio
+  return [c * c + k * s * s, c * s - k * c * s, c * s - k * c * s, s * s + k * c * c]
+}
 
 export interface BarPathResult {
   reps: BarRep[]
-  /** Bahn in Pixeln des Analysebildes (geglättet), nur erkannte Abschnitte. */
+  /** Bahn in Pixeln des Analysebildes (geglättet), vom ersten bis zum letzten erkannten Bild. */
   path: { t: number; x: number; y: number }[]
+  /** Dieselbe Bahn, an Lücken über {@link MAX_REP_GAP_S} geteilt: nur Gemessenes wird gezeichnet. */
+  segments: { t: number; x: number; y: number }[][]
   /**
    * Tempoverlust im Satz: von der schnellsten zur letzten Wiederholung (mittlere
    * konzentrische Geschwindigkeit, Sánchez-Medina & González-Badillo 2011).
    * `bandPct` ist das 95-%-Band in Prozentpunkten; liegt der Verlust darin,
    * ist er nicht vom Messfehler zu unterscheiden (Regel 7).
    */
-  velocityLoss: { percent: number; bandPct: number; withinNoise: boolean } | null
+  velocityLoss: RepCompare | null
+  /** Warum kein Tempoverlust: weniger als zwei gemessene Wiederholungen oder die letzte ohne Messung. */
+  velocityLossOmit: 'fewReps' | 'lastUnmeasured' | null
+  perspective: Perspective
+  /**
+   * Zeitreihe in der Scheibenebene (m, oben positiv), vom ersten bis zum
+   * letzten erkannten Bild — nur im Speicher, für Prüfstand und Körperpunkte.
+   */
+  series: { t: number[]; x: number[]; y: number[]; vy: number[]; vyStd: number[]; measured: boolean[] }
   pxPerM: number
   platePx: number
   fps: number
   axisRatio: number
   detectedShare: number
+  confusionShare: number
   scaleRelErr: number
   noisePx: number
   hints: BarPathHint[]
@@ -956,6 +1302,15 @@ export interface BarPathResult {
 export interface AnalyzeOptions {
   /** Kleinster senkrechter Hub, der als Wiederholung zählt (m). */
   minTravelM?: number
+  /** Dauer des Videos (s): endet die Auswertung deutlich früher, gibt es den Hinweis `interrupted` (R11 O3). */
+  videoDurationS?: number
+  /**
+   * Nur für die Messreihe, aus der die Grenzen stammen
+   * (`tests/barPathMessung.spec.ts`): andere Lücken- und Abdeckungsgrenzen.
+   * Die App setzt sie nie.
+   */
+  maxGapS?: number
+  minCoverage?: number
 }
 
 /**
@@ -1043,28 +1398,133 @@ function interpAt(t: number[], y: number[], tq: number): number {
   return y[j - 1] + w * (y[j] - y[j - 1])
 }
 
-/** Wiederholungen, Geschwindigkeit, seitliche Abweichung, Tempoverlust, Hinweise. */
+/**
+ * Beginn und Ende einer Phase um die höchste Geschwindigkeit `ip` (`w` ist
+ * die Geschwindigkeit in Richtung der Phase, positiv). Nicht am
+ * Nulldurchgang selbst: dort ist die Kurve flach, und schon kleines Rauschen
+ * oder das Nachlaufen der Glättung beim abrupten Halt verschiebt ihn um
+ * mehrere Bilder (gemessen: Ende ~15 ms zu spät, Bias −3 %). Stattdessen die
+ * Flanke zwischen 5 % und 25 % der Spitze linear bis null verlängert — dort
+ * ist sie steil und gut bestimmt. `truncated`: die Phase reicht über das
+ * Ende der Reihe hinaus.
+ */
+function phaseBounds(t: number[], w: number[], from: number, to: number, ip: number): { ts: number; te: number; truncated: boolean } {
+  const peak = w[ip]
+  const lo = 0.05 * peak
+  const hi = 0.25 * peak
+  let a = ip
+  while (a - 1 >= from && w[a - 1] > lo) a--
+  let b = ip
+  while (b + 1 <= to && w[b + 1] > lo) b++
+  const truncated = (b === to && w[to] > lo && to === w.length - 1) || (a === 0 && w[0] > lo)
+  let aHi = ip
+  while (aHi - 1 >= a && w[aHi - 1] > hi) aHi--
+  let bHi = ip
+  while (bHi + 1 <= b && w[bHi + 1] > hi) bHi++
+  const tsLo = crossing(t, w, a, lo)
+  const tsHi = crossing(t, w, aHi, hi)
+  const teLo = crossing(t, w, b + 1, lo)
+  const teHi = crossing(t, w, bHi + 1, hi)
+  let ts = tsLo - ((tsHi - tsLo) * lo) / (hi - lo)
+  let te = teLo + ((teLo - teHi) * lo) / (hi - lo)
+  if (!(te > ts) || !Number.isFinite(ts) || !Number.isFinite(te)) {
+    ts = t[from]
+    te = t[Math.min(to, t.length - 1)]
+  }
+  return { ts, te, truncated }
+}
+
+/**
+ * Abdeckung und längste Zeit ohne Messung im Zeitabschnitt [ts, te]: Anteil
+ * der Bilder im Abschnitt mit gewerteter Scheibe und der größte Abstand
+ * zweier aufeinanderfolgender Messungen, der den Abschnitt berührt (ohne
+ * Lücke = ein Bildabstand).
+ */
+function coverageIn(t: number[], measured: boolean[], ts: number, te: number): { coverage: number; maxGapS: number } {
+  let n = 0
+  let m = 0
+  let maxGap = 0
+  let prev = NaN
+  for (let i = 0; i < t.length; i++) {
+    if (t[i] >= ts && t[i] <= te) {
+      n++
+      if (measured[i]) m++
+    }
+    if (!measured[i]) continue
+    if (Number.isNaN(prev)) {
+      if (t[i] > ts) maxGap = Math.max(maxGap, t[i] - ts)
+    } else if (t[i] >= ts && prev <= te) maxGap = Math.max(maxGap, t[i] - prev)
+    prev = t[i]
+    if (t[i] > te) break
+  }
+  if (Number.isNaN(prev)) maxGap = te - ts
+  else if (prev < te) maxGap = Math.max(maxGap, te - prev)
+  return { coverage: n ? m / n : 0, maxGapS: maxGap }
+}
+
+/** Geschwindigkeitsminimum mit Hysterese (siehe {@link DIP_MIN_REL}). */
+function findDip(t: number[], vy: number[], sd: number[], yM: number[], ts: number, te: number, ia: number, ib: number, peak: number): VelocityDip | null {
+  // Ohne Schätzung des Rauschens keine Beobachtung.
+  if (!sd.slice(ia, ib + 1).every(Number.isFinite)) return null
+  const thr = (i: number, j: number) => Math.max(DIP_MIN_REL * peak, DIP_Z * Math.hypot(sd[i], sd[j]))
+  let i1 = ia
+  let i2 = -1
+  let falling = false
+  for (let i = ia; i <= ib; i++) {
+    if (!falling) {
+      if (vy[i] > vy[i1]) i1 = i
+      else if (vy[i1] >= 0.25 * peak && vy[i1] - vy[i] > thr(i1, i)) {
+        falling = true
+        i2 = i
+      }
+    } else {
+      if (vy[i] < vy[i2]) i2 = i
+      else if (vy[i] - vy[i2] > thr(i2, i)) {
+        const y0 = interpAt(t, yM, ts)
+        const y1 = interpAt(t, yM, te)
+        const relPos = y1 > y0 ? Math.min(1, Math.max(0, (yM[i2] - y0) / (y1 - y0))) : NaN
+        return { atS: t[i2], relPos, firstPeak: vy[i1], min: vy[i2], dropPct: (100 * (vy[i1] - vy[i2])) / vy[i1] }
+      }
+    }
+  }
+  return null
+}
+
+/** Wiederholungen, Geschwindigkeit, Phasen, seitliche Abweichung, Tempoverlust, Hinweise. */
 export function analyzeBarPath(track: PlateTrack, opts: AnalyzeOptions = {}): BarPathResult {
   const minTravel = opts.minTravelM ?? 0.15
+  const maxGap = opts.maxGapS ?? MAX_REP_GAP_S
+  const minCoverage = opts.minCoverage ?? MIN_REP_COVERAGE
   const hints: BarPathHint[] = []
-  const base: Omit<BarPathResult, 'reps' | 'path' | 'velocityLoss' | 'hints'> = {
+  const perspective = perspectiveOf(track)
+  const base = {
     pxPerM: track.pxPerM,
     platePx: track.platePx,
     fps: track.fps,
     axisRatio: track.axisRatio,
     detectedShare: track.detectedShare,
+    confusionShare: track.confusionShare ?? 0,
     scaleRelErr: track.scaleRelErr,
     noisePx: track.noisePx,
+    perspective,
   }
+  const emptySeries = { t: [], x: [], y: [], vy: [], vyStd: [], measured: [] }
   if (Number.isFinite(track.fps) && track.fps < 50) hints.push('lowFps')
+  const lastT = track.t[track.t.length - 1]
+  if (opts.videoDurationS && opts.videoDurationS > 0 && Number.isFinite(lastT)) {
+    // Normal endet das Lesen ein Bild vor dem Ende; deutlich früher heißt: unterbrochen (Hintergrund, Decoder).
+    const tol = Math.max(0.25, 5 / (Number.isFinite(track.fps) ? track.fps : 30))
+    if (lastT < opts.videoDurationS - tol) hints.push('interrupted')
+  }
   const valid = track.x.map((x, i) => Number.isFinite(x) && Number.isFinite(track.y[i]))
   if (!Number.isFinite(track.pxPerM) || valid.filter(Boolean).length < 10) {
-    return { ...base, reps: [], path: [], velocityLoss: null, hints: ['notFound', ...hints] }
+    return { ...base, reps: [], path: [], segments: [], velocityLoss: null, velocityLossOmit: null, series: emptySeries, hints: ['notFound', ...hints] }
   }
   if (track.detectedShare < 0.7) hints.push('fewDetections')
   if (track.axisRatio < 0.92) hints.push('tilted')
   if (track.platePx < 50) hints.push('smallPlate')
   if (track.edgeShare > 0.05) hints.push('edge')
+  if ((track.confusionShare ?? 0) > 0.05) hints.push('confusion')
 
   // Nur der zusammenhängende Teil zwischen erster und letzter Spur.
   const idx = track.t.map((_, i) => i).filter((i) => valid[i])
@@ -1072,13 +1532,43 @@ export function analyzeBarPath(track: PlateTrack, opts: AnalyzeOptions = {}): Ba
   const i1 = idx[idx.length - 1]
   const t = track.t.slice(i0, i1 + 1)
   const s = track.pxPerM
-  const xM = track.x.slice(i0, i1 + 1).map((v) => v / s)
-  const yM = track.y.slice(i0, i1 + 1).map((v) => -v / s) // oben positiv
-  const vy = track.vy.slice(i0, i1 + 1).map((v) => -v / s)
+  const measured = track.raw.slice(i0, i1 + 1).map((f) => f != null)
+  const [m00, m01, m10, m11] = unprojectMatrix(perspective)
+  const xM: number[] = []
+  const yM: number[] = [] // oben positiv
+  const vy: number[] = []
+  const vyStd: number[] = []
+  // Streuung der senkrechten Geschwindigkeit aus dem Lagerauschen, in der Scheibenebene (m/s).
+  const vNoise = Number.isFinite(track.velNoisePx) ? (Math.hypot(m10, m11) * track.velNoisePx) / s : NaN
+  for (let i = i0; i <= i1; i++) {
+    const x = track.x[i], y = track.y[i], vx = track.vx[i], v = track.vy[i]
+    xM.push((m00 * x + m01 * y) / s)
+    yM.push(-(m10 * x + m11 * y) / s)
+    vy.push(-(m10 * vx + m11 * v) / s)
+    vyStd.push(vNoise)
+  }
   const path = t.map((tt, k) => ({ t: tt, x: track.x[i0 + k], y: track.y[i0 + k] }))
+  // Bahn zum Zeichnen: an Lücken über MAX_REP_GAP_S geteilt.
+  const segments: { t: number; x: number; y: number }[][] = []
+  let cur: { t: number; x: number; y: number }[] = []
+  let lastMeasured = -1
+  let longGap = false
+  for (let k = 0; k < t.length; k++) {
+    if (!measured[k]) continue
+    if (lastMeasured >= 0 && t[k] - t[lastMeasured] > maxGap + 1e-9) {
+      longGap = true
+      if (cur.length > 1) segments.push(cur)
+      cur = []
+    }
+    for (let j = lastMeasured >= 0 && cur.length ? lastMeasured + 1 : k; j <= k; j++) cur.push(path[j])
+    lastMeasured = k
+  }
+  if (cur.length > 1) segments.push(cur)
+  if (longGap) hints.push('longGap')
 
   const ext = zigzag(yM, minTravel)
-  const reps: Omit<BarRep, 'relativePct'>[] = []
+  type Draft = Omit<BarRep, 'relativePct' | 'vsFastest'>
+  const drafts: Draft[] = []
   for (let k = 0; k < ext.length; k++) {
     const e = ext[k]
     if (e.top) continue
@@ -1089,77 +1579,168 @@ export function analyzeBarPath(track: PlateTrack, opts: AnalyzeOptions = {}): Ba
     if (yM[o] - yM[u] < minTravel) continue
     // Konzentrische Phase: um die höchste Aufwärtsgeschwindigkeit herum
     // (wie hantel.py werte_hantel; vom oberen Umkehrpunkt rückwärts zu suchen
-    // fände in einer Pause oben einen Rausch-Nulldurchgang). Beginn und Ende
-    // NICHT am Nulldurchgang selbst: dort ist die Geschwindigkeit flach, und
-    // schon kleines Rauschen oder das Nachlaufen der Glättung beim abrupten
-    // Halt oben verschiebt ihn um mehrere Bilder (gemessen: Ende ~15 ms zu
-    // spät, Bias −3 %). Stattdessen die Flanke zwischen 5 % und 25 % der
-    // Spitze linear bis null verlängert — dort ist sie steil und gut bestimmt.
+    // fände in einer Pause oben einen Rausch-Nulldurchgang).
     let ip = u
     for (let i = u; i <= o; i++) if (vy[i] > vy[ip]) ip = i
     const peak = vy[ip]
     if (!(peak > 0)) continue
-    const lo = 0.05 * peak
-    const hi = 0.25 * peak
-    let a = ip
-    while (a - 1 >= u && vy[a - 1] > lo) a--
-    let b = ip
-    while (b + 1 < vy.length && vy[b + 1] > lo) b++
-    let aHi = ip
-    while (aHi - 1 >= a && vy[aHi - 1] > hi) aHi--
-    let bHi = ip
-    while (bHi + 1 <= b && vy[bHi + 1] > hi) bHi++
-    const tsLo = crossing(t, vy, a, lo)
-    const tsHi = crossing(t, vy, aHi, hi)
-    const teLo = crossing(t, vy, b + 1, lo)
-    const teHi = crossing(t, vy, bHi + 1, hi)
-    let ts = tsLo - ((tsHi - tsLo) * lo) / (hi - lo)
-    let te = teLo + ((teLo - teHi) * lo) / (hi - lo)
-    if (!(te > ts) || !Number.isFinite(ts) || !Number.isFinite(te)) {
-      ts = t[u]
-      te = t[o]
-    }
-    const travel = interpAt(t, yM, te) - interpAt(t, yM, ts)
+    const conc = phaseBounds(t, vy, u, vy.length - 1, ip)
+    const { ts, te } = conc
+    const cov = coverageIn(t, measured, ts, te)
+    const omit: RepOmitReason | null = conc.truncated ? 'truncated' : cov.maxGapS > maxGap + 1e-9 ? 'gap' : cov.coverage < minCoverage ? 'coverage' : null
+    const ok = omit == null
     const prevTop = ext.slice(0, k).reverse().find((x) => x.top)
     const from = prevTop ? prevTop.i : 0
-    let xmin = Infinity, xmax = -Infinity, dev = 0
-    for (let i = from; i <= o; i++) {
-      xmin = Math.min(xmin, xM[i])
-      xmax = Math.max(xmax, xM[i])
+    // Exzentrik: um die schnellste Abwärtsbewegung zwischen oberem und unterem Umkehrpunkt.
+    let eccentricS: number | null = null
+    let bottomPauseS: number | null = null
+    let repDurationS: number | null = null
+    if (prevTop && ok) {
+      const down = vy.map((v) => -v)
+      let ie = prevTop.i
+      for (let i = prevTop.i; i <= u; i++) if (down[i] > down[ie]) ie = i
+      if (down[ie] > 0) {
+        const ecc = phaseBounds(t, down, prevTop.i, ip, ie)
+        const ecov = coverageIn(t, measured, ecc.ts, ecc.te)
+        if (!ecc.truncated && ecov.maxGapS <= maxGap + 1e-9 && ecov.coverage >= minCoverage) {
+          eccentricS = ecc.te - ecc.ts
+          bottomPauseS = Math.max(0, ts - ecc.te)
+          repDurationS = te - ecc.ts
+        }
+      }
     }
-    for (let i = u; i <= o; i++) dev = Math.max(dev, Math.abs(xM[i] - xM[u]))
+    let lateralSpanCm = NaN
+    let lateralMaxCm = NaN
+    let travel = NaN
+    let velocityDip: VelocityDip | null = null
+    if (ok) {
+      travel = interpAt(t, yM, te) - interpAt(t, yM, ts)
+      let xmin = Infinity, xmax = -Infinity, dev = 0
+      for (let i = from; i <= o; i++) {
+        xmin = Math.min(xmin, xM[i])
+        xmax = Math.max(xmax, xM[i])
+      }
+      for (let i = u; i <= o; i++) dev = Math.max(dev, Math.abs(xM[i] - xM[u]))
+      lateralSpanCm = 100 * (xmax - xmin)
+      lateralMaxCm = 100 * dev
+      let ia = u
+      while (ia < vy.length - 1 && t[ia] < ts) ia++
+      let ib = ia
+      while (ib + 1 < vy.length && t[ib + 1] <= te) ib++
+      velocityDip = findDip(t, vy, vyStd, yM, ts, te, ia, ib, peak)
+    }
     const duration = te - ts
-    reps.push({
-      index: reps.length + 1,
+    drafts.push({
+      index: drafts.length + 1,
       startS: ts,
       endS: te,
+      velocityOk: ok,
+      omit,
+      coverage: cov.coverage,
+      maxGapS: cov.maxGapS,
       travelM: travel,
-      meanVelocity: travel / duration,
-      peakVelocity: peak,
-      lateralSpanCm: 100 * (xmax - xmin),
-      lateralMaxCm: 100 * dev,
-      errRel95: velocityErrRel95({ fps: track.fps, scaleRelErr: track.scaleRelErr, noisePx: track.noisePx, durationS: duration, travelPx: travel * s, platePx: track.platePx }),
+      meanVelocity: ok ? travel / duration : NaN,
+      peakVelocity: ok ? peak : NaN,
+      lateralSpanCm,
+      lateralMaxCm,
+      lateralRelPct: ok && travel > 0 ? lateralSpanCm / travel : NaN,
+      errRel95: ok ? velocityErrRel95({ fps: track.fps, scaleRelErr: track.scaleRelErr, noisePx: track.noisePx, durationS: duration, travelPx: travel * s, platePx: track.platePx }) : NaN,
+      concentricS: ok ? duration : NaN,
+      eccentricS,
+      bottomPauseS,
+      repDurationS,
+      bottomS: t[u],
+      velocityDip,
     })
   }
-  if (!reps.length) hints.push('noReps')
-  const fastest = reps.reduce((m, r) => Math.max(m, r.meanVelocity), 0)
-  const withRel: BarRep[] = reps.map((r) => ({ ...r, relativePct: fastest > 0 ? (100 * r.meanVelocity) / fastest : NaN }))
-
-  let velocityLoss: BarPathResult['velocityLoss'] = null
-  if (withRel.length >= 2) {
-    const best = withRel.reduce((m, r) => (r.meanVelocity > m.meanVelocity ? r : m), withRel[0])
-    const last = withRel[withRel.length - 1]
-    const percent = 100 * (1 - last.meanVelocity / best.meanVelocity)
-    // Der Maßstab kürzt sich im Verhältnis heraus; es bleiben Zeit und Lage beider Wiederholungen.
-    const relOnly = (r: BarRep) => {
-      const scale = Number.isFinite(track.scaleRelErr) ? track.scaleRelErr : 0
-      const full = (r.errRel95 - 0.02) / 1.96
-      return Math.sqrt(Math.max(0, full * full - scale * scale))
-    }
-    const bandPct = best === last ? 0 : 100 * 1.96 * Math.hypot(relOnly(best), relOnly(last)) * (last.meanVelocity / best.meanVelocity)
-    velocityLoss = { percent, bandPct, withinNoise: percent <= bandPct }
+  if (!drafts.length) hints.push('noReps')
+  const measuredReps = drafts.filter((r) => r.velocityOk)
+  const best = measuredReps.reduce<Draft | null>((m, r) => (!m || r.meanVelocity > m.meanVelocity ? r : m), null)
+  // Der Maßstab kürzt sich im Verhältnis heraus; es bleiben Zeit und Lage beider Wiederholungen.
+  const relOnly = (r: Draft) => {
+    const scale = Number.isFinite(track.scaleRelErr) ? track.scaleRelErr : 0
+    const full = (r.errRel95 - 0.02) / 1.96
+    return Math.sqrt(Math.max(0, full * full - scale * scale))
   }
-  return { ...base, reps: withRel, path, velocityLoss, hints }
+  const compare = (r: Draft): RepCompare | null => {
+    if (!best || !r.velocityOk) return null
+    const percent = 100 * (1 - r.meanVelocity / best.meanVelocity)
+    const bandPct = best === r ? 0 : 100 * 1.96 * Math.hypot(relOnly(best), relOnly(r)) * (r.meanVelocity / best.meanVelocity)
+    return { percent, bandPct, withinNoise: percent <= bandPct }
+  }
+  const reps: BarRep[] = drafts.map((r) => ({
+    ...r,
+    relativePct: best && r.velocityOk ? (100 * r.meanVelocity) / best.meanVelocity : NaN,
+    vsFastest: r === best ? null : compare(r),
+  }))
+
+  let velocityLoss: RepCompare | null = null
+  let velocityLossOmit: BarPathResult['velocityLossOmit'] = null
+  if (reps.length >= 2) {
+    const last = drafts[drafts.length - 1]
+    if (!last.velocityOk) velocityLossOmit = 'lastUnmeasured'
+    else if (measuredReps.length < 2) velocityLossOmit = 'fewReps'
+    else velocityLoss = compare(last)
+  }
+  return {
+    ...base,
+    reps,
+    path,
+    segments,
+    velocityLoss,
+    velocityLossOmit,
+    series: { t, x: xM, y: yM, vy, vyStd, measured },
+    hints,
+  }
+}
+
+/**
+ * Vergleich von Wiederholungen eines Satzes: je gemessener Wiederholung der
+ * Verlust gegen die schnellste mit Band (Regel 7). Ohne Messung `null`.
+ */
+export function compareReps(result: Pick<BarPathResult, 'reps'>): { index: number; compare: RepCompare | null; fastest: boolean }[] {
+  const measured = result.reps.filter((r) => r.velocityOk !== false && Number.isFinite(r.meanVelocity))
+  const fastest = measured.reduce<BarRep | null>((m, r) => (!m || r.meanVelocity > m.meanVelocity ? r : m), null)
+  return result.reps.map((r) => ({ index: r.index, compare: r.vsFastest ?? null, fastest: r === fastest }))
+}
+
+/** Ein ausgewerteter Satz für den Lastvergleich (nur im Speicher). */
+export interface LoadSet {
+  loadKg: number
+  /** Mittlere konzentrische Geschwindigkeit der schnellsten gemessenen Wiederholung, m/s. */
+  meanVelocity: number
+  /** Ihr 95-%-Band, relativ (wie `errRel95`). */
+  errRel95: number
+}
+
+/** Die schnellste gemessene Wiederholung eines Ergebnisses als Satz für den Lastvergleich, sonst null. */
+export function loadSetFrom(result: Pick<BarPathResult, 'reps'>, loadKg: number): LoadSet | null {
+  if (!(loadKg > 0 && loadKg < 1000)) return null
+  const measured = result.reps.filter((r) => r.velocityOk !== false && Number.isFinite(r.meanVelocity))
+  if (!measured.length) return null
+  const best = measured.reduce((m, r) => (r.meanVelocity > m.meanVelocity ? r : m), measured[0])
+  return { loadKg, meanVelocity: best.meanVelocity, errRel95: best.errRel95 }
+}
+
+/**
+ * Vergleich von Lasten: Sätze nach Last, je benachbartem Paar der
+ * Unterschied der Geschwindigkeit und ob er größer ist als das gemeinsame
+ * 95-%-Band beider Werte (Regel 7; je Video ein eigener Maßstab, deshalb das
+ * VOLLE Band jedes Wertes, nicht nur der Zeitanteil). Keine Ausgleichsgerade,
+ * kein geschätztes Maximum, keine Lastempfehlung: dafür fehlen geprüfte
+ * Werte (Freigabe nach Stufe, {@link barPathRelease}).
+ */
+export function compareLoads(sets: LoadSet[]): { sets: LoadSet[]; steps: { fromKg: number; toKg: number; deltaV: number; band: number; withinNoise: boolean }[] } {
+  const sorted = sets.filter((x) => x.loadKg > 0 && Number.isFinite(x.meanVelocity) && Number.isFinite(x.errRel95)).sort((a, b) => a.loadKg - b.loadKg)
+  const steps = []
+  for (let k = 1; k < sorted.length; k++) {
+    const a = sorted[k - 1]
+    const b = sorted[k]
+    const deltaV = b.meanVelocity - a.meanVelocity
+    const band = Math.hypot(a.meanVelocity * a.errRel95, b.meanVelocity * b.errRel95)
+    steps.push({ fromKg: a.loadKg, toKg: b.loadKg, deltaV, band, withinNoise: Math.abs(deltaV) <= band })
+  }
+  return { sets: sorted, steps }
 }
 
 // ---------------------------------------------------------------------------
@@ -1170,8 +1751,41 @@ export function analyzeBarPath(track: PlateTrack, opts: AnalyzeOptions = {}): Ba
  * Absolute Werte (m/s, cm, m) erst nach der Prüfung gegen ein Messgerät;
  * bis dahin nur im Vorschaubau und dort als ungeprüft gekennzeichnet
  * (CLAUDE.md Regel 7 und 11, Doktrin Nachtrag 1 Punkt 4).
+ *
+ * Seit R12.11 entscheidet die Oberfläche über {@link barPathRelease}, das
+ * zusätzlich die Entwicklungsstufe verlangt; diese Funktion bleibt für den
+ * Prüfstatus allein.
  */
 export const absoluteVisible = (review: ReviewState, mode: PlanMode): boolean => review.state === 'reviewed' || mode === 'preview'
+
+/** Entwicklungsstufe (docs/r12/agenten-briefing.md): 0 Konzept … 3 synthetisch geprüft … 6 Echtgerät unter Zielbedingungen. */
+export type BarPathStage = 0 | 1 | 2 | 3 | 4 | 5 | 6
+
+/** Ab dieser Stufe (gegen unabhängige Referenzmessungen validiert) dürfen absolute Werte nach Prüfung überall erscheinen. */
+export const RELEASE_MIN_STAGE: BarPathStage = 5
+
+export interface BarPathRelease {
+  /** Absolute Werte (m/s, cm): nicht zeigen · nur Vorschau, «nicht validiert» · freigegeben. */
+  absolute: 'hidden' | 'preview' | 'released'
+  stage: BarPathStage
+  /**
+   * Belastungsempfehlungen aus Geschwindigkeiten (Last, Satzende, Maximum):
+   * IMMER aus. Sie bräuchten Stufe ≥ 5 mit Prüfung UND eine geprüfte
+   * Trainingsregel mit Quelle (Regel 11) — keine von beiden liegt vor.
+   */
+  loadAdvice: { allowed: false; reason: 'notValidated' | 'noRule' }
+}
+
+/**
+ * Freigabe nach Validierungsstand (R12.11): Stufe ≥ {@link RELEASE_MIN_STAGE}
+ * und geprüft → absolute Werte überall; sonst nur im Vorschaubau und dort
+ * mit Stufe und «nicht validiert». Lastempfehlungen nie (siehe oben).
+ */
+export function barPathRelease(v: { stage: BarPathStage; review: ReviewState }, mode: PlanMode): BarPathRelease {
+  const validated = v.stage >= RELEASE_MIN_STAGE && v.review.state === 'reviewed'
+  const absolute: BarPathRelease['absolute'] = mode === 'off' ? 'hidden' : validated ? 'released' : mode === 'preview' ? 'preview' : 'hidden'
+  return { absolute, stage: v.stage, loadAdvice: { allowed: false, reason: validated ? 'noRule' : 'notValidated' } }
+}
 
 const BAR_PATH_PATTERNS = new Set([
   'SQUAT_KNEE_DOMINANT',
@@ -1220,7 +1834,7 @@ function std(v: number[]): number {
  * wenn sich an Erkennung, Glättung oder Fehlerband etwas ändert, das Werte
  * verschiebt.
  */
-export const BAR_PATH_ANALYSIS_VERSION = '1.0.0'
+export const BAR_PATH_ANALYSIS_VERSION = '1.1.0'
 
 export type BarPathEntry = Extract<StoredMotionEntry, { kind: 'bar_path' }>
 
@@ -1228,7 +1842,13 @@ export type BarPathEntry = Extract<StoredMotionEntry, { kind: 'bar_path' }>
  * Was von einer Hantelweg-Auswertung gespeichert wird: Wiederholungen,
  * relatives Tempo je Wiederholung und Tempoverlust im Satz mit Band — keine
  * Bahn, kein Bild. m/s nur, wenn absolute Werte gezeigt werden durften
- * (`absoluteVisible`), sonst leer. Fest «nicht validiert».
+ * (`barPathRelease`), sonst leer. Fest «nicht validiert».
+ *
+ * Hat eine Wiederholung keine Geschwindigkeit (`velocityOk: false`), bleiben
+ * relatives Tempo und m/s LEER: das gespeicherte Format (Schema 48) kennt
+ * kein «nicht bestimmbar» je Wiederholung, und eine Liste ohne die fehlende
+ * Wiederholung würde die Zuordnung verschieben. Der Tempoverlust steht nur,
+ * wenn er bestimmbar war.
  */
 export function barPathEntry(
   result: BarPathResult,
@@ -1236,6 +1856,9 @@ export function barPathEntry(
 ): BarPathEntry {
   const r1 = (v: number) => Math.round(v * 10) / 10
   const loss = result.velocityLoss
+  const reps = result.reps.slice(0, 100)
+  // Ältere Ergebnisse ohne Feld gelten als gemessen.
+  const complete = reps.every((r) => r.velocityOk !== false && Number.isFinite(r.relativePct) && Number.isFinite(r.meanVelocity))
   return {
     id: ctx.id,
     kind: 'bar_path',
@@ -1247,12 +1870,12 @@ export function barPathEntry(
       exerciseId: ctx.exerciseId ? ctx.exerciseId.slice(0, 60) : null,
       fps: Number.isFinite(result.fps) ? r1(result.fps) : 0,
       reps: Math.min(100, result.reps.length),
-      relativePct: result.reps.slice(0, 100).map((r) => r1(Math.max(0, r.relativePct))),
+      relativePct: complete ? reps.map((r) => r1(Math.max(0, r.relativePct))) : [],
       velocityLoss:
         loss && Number.isFinite(loss.percent) && Number.isFinite(loss.bandPct)
           ? { percent: r1(loss.percent), bandPct: r1(Math.max(0, loss.bandPct)), withinNoise: loss.withinNoise }
           : null,
-      meanVelocity: ctx.withAbsolute ? result.reps.slice(0, 100).map((r) => Math.round(Math.max(0, r.meanVelocity) * 100) / 100) : [],
+      meanVelocity: ctx.withAbsolute && complete ? reps.map((r) => Math.round(Math.max(0, r.meanVelocity) * 100) / 100) : [],
       plateCm: ctx.plateCm,
     },
   }

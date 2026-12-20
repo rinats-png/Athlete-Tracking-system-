@@ -5234,7 +5234,16 @@
       "lossBand": "Mätfel ±{{band}} procentenheter.",
       "lossNoise": "Skillnaden ligger inom mätfelet (±{{band}} procentenheter) – ingen hastighetsförlust syns.",
       "lossNone": "Hastighetsförlusten visas från två repetitioner.",
-      "noCompare": "En jämförelse med andra dagar kommer först när metoden har kontrollerats mot ett mätinstrument."
+      "noCompare": "En jämförelse med andra dagar kommer först när metoden har kontrollerats mot ett mätinstrument.",
+      "notDeterminable": "kan inte bestämmas",
+      "omit": {
+        "gap": "skivan dold för länge",
+        "coverage": "för få bilder med skivan",
+        "truncated": "videon slutar före rörelsen"
+      },
+      "approx": "≈ Skillnaden mot den snabbaste repetitionen ligger inom mätfelet.",
+      "lossLastUnmeasured": "Ingen hastighetsförlust: den sista repetitionen kan inte bestämmas.",
+      "lossFewReps": "Ingen hastighetsförlust: färre än två repetitioner kan bestämmas."
     },
     "abs": {
       "title": "Absoluta värden",
@@ -5245,7 +5254,10 @@
       "peak": "Topp m/s",
       "travel": "Väg cm",
       "lateral": "I sidled cm",
-      "meta": "{{fps}} bilder/s · skiva {{px}} px · skala ±{{scale}} %"
+      "meta": "{{fps}} bilder/s · skiva {{px}} px · skala ±{{scale}} %",
+      "stage": "ej validerat · utvecklingssteg {{stage}} av 6",
+      "perspective": "sned kamera ({{deg}}°) återräknad",
+      "noAdvice": "Ingen belastningsrekommendation: det kräver en kontroll mot ett mätinstrument och en granskad träningsregel."
     },
     "hint": {
       "notFound": "Ingen skiva hittades. Tryck på skivan i första bilden eller filma närmare.",
@@ -5256,7 +5268,37 @@
       "edge": "Skivan når bildkanten. Hela skivan bör stanna i bild.",
       "noReps": "Ingen repetition hittades (väg under 15 cm eller ingen lodrät rörelse).",
       "tapMissed": "Det fanns ingen skiva där du tryckte; KYDON sökte själv.",
-      "dropped": "{{count}} bilder hoppades över vid inläsningen."
+      "dropped": "{{count}} bilder hoppades över vid inläsningen.",
+      "longGap": "Ibland saknades skivan i mer än {{gap}} s. De delarna av banan ritas inte; repetitioner i dem kan inte bestämmas.",
+      "confusion": "I vissa bilder låg flera likadana cirklar nära skivan, eller bara cirklar av en annan storlek – de bilderna räknades inte. Om banan ser fel ut, tryck på skivan.",
+      "interrupted": "Analysen slutade före videons slut (till exempel för att appen låg i bakgrunden). Senare repetitioner saknas – analysera igen."
+    },
+    "tapCandidates": "Streckat: hittade cirklar. Tryck på mitten av viktskivan – utan tryck letar KYDON efter skivan som rör sig.",
+    "plateSource": "45 cm är diametern på de stora tävlingsskivorna i tyngdlyftning (regler från världsförbundet IWF). Mät andra skivor först.",
+    "phase": {
+      "title": "Faser och observationer",
+      "note": "Ner = nedåtgående rörelse, Paus = stopp i botten, Upp = uppåtgående rörelse, i sekunder. Ett ”hastighetsminimum” är en observation, inte en bedömning: stången blev långsammare efter ett första maximum och sedan snabbare igen. Om det beror på tekniken säger mätningen inte.",
+      "ecc": "Ner s",
+      "pause": "Paus s",
+      "conc": "Upp s",
+      "obs": "Observation",
+      "dip": "Hastighetsminimum vid {{pos}} % av banan (−{{drop}} %)"
+    },
+    "load": {
+      "title": "Jämför belastningar",
+      "subtitle": "bara under den här sessionen",
+      "note": "Varje set räknas med sin snabbaste repetition som kan bestämmas. Jämförelsen sker bara mot mätfelet – inget uppskattat maximum, ingen rekommendation.",
+      "label": "Belastning i det här setet",
+      "add": "Spara set",
+      "row": "{{from}} → {{to}} kg: {{delta}} m/s (mätfel ±{{band}})",
+      "within": "inom mätfelet",
+      "beyond": "större än mätfelet",
+      "empty": "Ange belastningen och spara setet. Jämförelsen visas från två set.",
+      "clear": "Töm listan"
+    },
+    "bench": {
+      "export": "Spara mätdata för testbänken",
+      "note": "Bara i förhandsvisningen: en fil med stångens tidsserie och nyckeltal (ingen bild, ingen video) för jämförelse med ett mätinstrument. Den skapas bara när du trycker, sparas inte i KYDON och laddas inte upp."
     }
   },
   "startSheet": {
