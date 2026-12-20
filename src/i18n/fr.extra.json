@@ -5665,6 +5665,24 @@
       "fps": "Détections/s par {{s}} s",
       "proc": "Détection (ms) par {{s}} s",
       "unavailable": "non disponible"
+    },
+    "features": {
+      "title": "Caractéristiques du mouvement",
+      "intro": "Moyenne ± incertitude de mesure sur les répétitions de ce passage. Les caractéristiques marquées ne sont pas affichées dans la vue normale ou seulement avec réserve.",
+      "status": {
+        "verlaesslich": "fiable",
+        "eingeschraenkt": "fiable avec réserves",
+        "nurPruefmodus": "mode test uniquement – pas une valeur de mesure fiable"
+      },
+      "deviation": "Écart sur la figure synthétique : au plus {{max}} %, à 4 m {{at4}} % (caméra de côté, {{from}}–{{to}} m ; non vérifié sur des enregistrements réels)",
+      "causes": "Causes : {{list}}",
+      "cause": {
+        "depthPlane": "pieds hors du plan image de la mesure",
+        "depthDiff": "main et pied à des distances différentes de la caméra",
+        "lateralOffset": "caméra en biais ou main à côté du corps",
+        "cameraHeight": "caméra nettement au-dessus ou au-dessous de la hanche",
+        "handNotBar": "on mesure la main, pas la barre"
+      }
     }
   },
   "jump": {

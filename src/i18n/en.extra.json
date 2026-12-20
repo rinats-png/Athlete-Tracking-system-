@@ -5665,6 +5665,24 @@
       "fps": "Detections/s per {{s}} s",
       "proc": "Detection (ms) per {{s}} s",
       "unavailable": "not available"
+    },
+    "features": {
+      "title": "Movement features",
+      "intro": "Mean ± measurement uncertainty across the reps of this run. Marked features are hidden in the normal view or shown only with a caveat.",
+      "status": {
+        "verlaesslich": "reliable",
+        "eingeschraenkt": "reliable with limits",
+        "nurPruefmodus": "test mode only – not a reliable measurement"
+      },
+      "deviation": "Deviation on the synthetic figure: up to {{max}} %, at 4 m {{at4}} % (side camera, {{from}}–{{to}} m; not checked on real recordings)",
+      "causes": "Causes: {{list}}",
+      "cause": {
+        "depthPlane": "feet not in the measuring image plane",
+        "depthDiff": "hand and foot at different distances from the camera",
+        "lateralOffset": "camera at an angle or hand beside the body",
+        "cameraHeight": "camera well above or below hip height",
+        "handNotBar": "the hand is measured, not the bar"
+      }
     }
   },
   "jump": {

@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button'
 import { NumberField } from '@/components/ui/NumberField'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { requiredPoints } from '@/domain/repCounter'
+import type { MotionSetSummaryV1 } from '@/domain/motionRecord'
 import { downloadFile } from '@/lib/export/csv'
 import { readDeviceInfo, type DeviceInfo } from '@/lib/camera/device'
 import { buildExport, countError, exportFileName, runDevice, runsToCsv, totals, type DeviceCheckRun, type LightCondition } from '@/lib/camera/deviceCheck'
@@ -102,7 +103,7 @@ export function DeviceCheckScreen() {
     setStoreFailed(!res.ok)
   }
 
-  const makeRun = (ex: CountableExercise, tel: CameraTelemetry, energy: EnergyRecorder | null, startedAt: string, status: 'completed' | 'aborted', shown: number | null): DeviceCheckRun => {
+  const makeRun = (ex: CountableExercise, tel: CameraTelemetry, energy: EnergyRecorder | null, startedAt: string, status: 'completed' | 'aborted', shown: number | null, motion: MotionSetSummaryV1 | null = null): DeviceCheckRun => {
     const summary = tel.summary()
     const pipe = tel.pipeline()
     return {
@@ -121,6 +122,7 @@ export function DeviceCheckScreen() {
       telemetry: summary,
       raw: tel.raw(),
       energy: energy ? energy.stop() : null,
+      features: motion?.feat?.length ? motion.feat : null,
     }
   }
 
@@ -157,9 +159,9 @@ export function DeviceCheckScreen() {
           name={ex.name}
           target={target}
           telemetry={tel}
-          onSet={(shown) => {
+          onSet={(shown, motion) => {
             finished.current = true
-            const run = makeRun(ex, tel, energy, startedAt, 'completed', shown)
+            const run = makeRun(ex, tel, energy, startedAt, 'completed', shown, motion)
             setActual(target ?? run.result.autoReps)
             setStep({ kind: 'confirm', run })
           }}
