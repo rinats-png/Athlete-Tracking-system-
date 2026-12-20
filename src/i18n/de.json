@@ -1459,6 +1459,21 @@
       "offline": "Keine Verbindung. Für die Anmeldung braucht KYDON einmal Netz — danach misst du auch offline.",
       "not_configured": "Für dieses Gerät ist kein Projekt hinterlegt.",
       "unknown": "Das hat nicht geklappt. Versuch es später noch einmal."
+    },
+    "recovery": {
+      "title": "Neues Passwort",
+      "intro": "Für {{email}}. Danach bist du angemeldet.",
+      "newPassword": "Neues Passwort",
+      "save": "Passwort speichern",
+      "expired": "Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere bei der Anmeldung über «Passwort vergessen?» einen neuen an.",
+      "samePassword": "Das neue Passwort muss sich vom bisherigen unterscheiden."
+    },
+    "planPrice": {
+      "free": "kostenlos, dauerhaft",
+      "once": "{{amount}} € einmalig · bis zum Termin",
+      "yearly": "{{amount}} € / Jahr",
+      "coachFree": "kostenlos · bis {{count}} gemessene Athleten im Jahr",
+      "coachPaid": "{{amount}} € / Jahr · bis {{count}} gemessene Athleten"
     }
   },
   "editResult": {

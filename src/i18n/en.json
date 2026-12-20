@@ -1459,6 +1459,21 @@
       "offline": "No connection. KYDON needs the network once to sign in — after that you can measure offline.",
       "not_configured": "No project is configured for this device.",
       "unknown": "That did not work. Please try again later."
+    },
+    "recovery": {
+      "title": "New password",
+      "intro": "For {{email}}. You will be signed in afterwards.",
+      "newPassword": "New password",
+      "save": "Save password",
+      "expired": "This link has expired or has already been used. Request a new one via “Forgot your password?” on the sign-in screen.",
+      "samePassword": "The new password must differ from the previous one."
+    },
+    "planPrice": {
+      "free": "free, permanently",
+      "once": "{{amount}} € once · until your date",
+      "yearly": "{{amount}} € / year",
+      "coachFree": "free · up to {{count}} measured athletes per year",
+      "coachPaid": "{{amount}} € / year · up to {{count}} measured athletes"
     }
   },
   "editResult": {

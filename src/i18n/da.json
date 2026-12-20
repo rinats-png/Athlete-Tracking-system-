@@ -1459,6 +1459,21 @@
       "offline": "Ingen forbindelse. KYDON skal bruge net én gang til login — derefter kan du også måle offline.",
       "not_configured": "Der er ikke konfigureret noget projekt for denne enhed.",
       "unknown": "Det virkede ikke. Prøv venligst igen senere."
+    },
+    "recovery": {
+      "title": "Ny adgangskode",
+      "intro": "For {{email}}. Bagefter er du logget ind.",
+      "newPassword": "Ny adgangskode",
+      "save": "Gem adgangskode",
+      "expired": "Linket er udløbet eller allerede brugt. Bed om et nyt via »Glemt adgangskode?« på login-skærmen.",
+      "samePassword": "Den nye adgangskode skal være forskellig fra den tidligere."
+    },
+    "planPrice": {
+      "free": "gratis, permanent",
+      "once": "{{amount}} € én gang · indtil din dato",
+      "yearly": "{{amount}} € / år",
+      "coachFree": "gratis · op til {{count}} målte atleter om året",
+      "coachPaid": "{{amount}} € / år · op til {{count}} målte atleter"
     }
   },
   "editResult": {

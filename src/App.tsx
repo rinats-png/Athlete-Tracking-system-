@@ -47,6 +47,8 @@ import { loadExtra } from '@/i18n'
 import { IntroSequence } from '@/features/intro/IntroSequence'
 import { introEnabled, markIntroSeen } from '@/features/intro/introPreference'
 import { AuthScreen } from '@/features/auth/AuthScreen'
+import { RecoveryScreen } from '@/features/auth/RecoveryScreen'
+import { recoveryLinkOf, type RecoveryLink } from '@/lib/supabase/session'
 import { readAccount, type Account } from '@/features/auth/account'
 import { hasStoredSession } from '@/lib/supabase/session'
 import { BillingProvider } from '@/features/billing/BillingProvider'
@@ -246,6 +248,8 @@ export default function App() {
    * Animation.
    */
   const [intro, setIntro] = useState(false)
+  // Rücksprung aus der Mail «Passwort vergessen» — einmal beim Start gelesen.
+  const [recovery, setRecovery] = useState<RecoveryLink>(() => (typeof window === 'undefined' ? null : recoveryLinkOf(window.location.hash)))
 
   const enter = useCallback((next: AppMode) => {
     writeMode(next)
@@ -264,6 +268,20 @@ export default function App() {
       <main className="mx-auto max-w-3xl px-4 py-8">
         {screen(() => import('@/features/legal/LegalScreen'), legal)}
       </main>
+    )
+  }
+
+  // 0b. Neues Passwort setzen. Steht vor dem Tor: wer hier ankommt, kann
+  // sich gerade nicht anmelden.
+  if (recovery) {
+    return (
+      <RecoveryScreen
+        link={recovery}
+        onDone={(next) => {
+          setRecovery(null)
+          if (next) signedIn(next)
+        }}
+      />
     )
   }
 

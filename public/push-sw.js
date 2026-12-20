@@ -19,7 +19,9 @@ self.addEventListener('push', (event) => {
       tag: typeof data.tag === 'string' ? data.tag : 'kydon',
       icon: '/icon-192.png',
       badge: '/icon-192.png',
-      data: { url: typeof data.url === 'string' && data.url.startsWith('/') ? data.url : '/' },
+      // Nur ein Pfad der eigenen Seite. «//fremd.example» beginnt auch mit
+      // «/», ist aber eine Adresse auf einem fremden Rechner.
+      data: { url: typeof data.url === 'string' && /^\/(?![\/\\])/.test(data.url) ? data.url : '/' },
     }),
   )
 })

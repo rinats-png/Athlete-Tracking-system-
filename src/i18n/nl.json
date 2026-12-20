@@ -1459,6 +1459,21 @@
       "offline": "Geen verbinding. KYDON heeft één keer netwerk nodig om in te loggen — daarna meet je ook offline.",
       "not_configured": "Voor dit apparaat is geen project geconfigureerd.",
       "unknown": "Dat is niet gelukt. Probeer het later opnieuw."
+    },
+    "recovery": {
+      "title": "Nieuw wachtwoord",
+      "intro": "Voor {{email}}. Daarna ben je ingelogd.",
+      "newPassword": "Nieuw wachtwoord",
+      "save": "Wachtwoord opslaan",
+      "expired": "Deze link is verlopen of al gebruikt. Vraag via ‘Wachtwoord vergeten?’ op het inlogscherm een nieuwe aan.",
+      "samePassword": "Het nieuwe wachtwoord moet verschillen van het vorige."
+    },
+    "planPrice": {
+      "free": "gratis, blijvend",
+      "once": "{{amount}} € eenmalig · tot je datum",
+      "yearly": "{{amount}} € / jaar",
+      "coachFree": "gratis · tot {{count}} gemeten atleten per jaar",
+      "coachPaid": "{{amount}} € / jaar · tot {{count}} gemeten atleten"
     }
   },
   "editResult": {
