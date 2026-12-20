@@ -24,6 +24,7 @@ import { createServer } from 'node:http'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { Testsperre } from '../lib/testsperre.mjs'
 
 const HIER = fileURLToPath(new URL('.', import.meta.url))
 const REPO = resolve(HIER, '../../..')
@@ -60,8 +61,13 @@ function dateienVon(eintrag) {
 
 function berichte() {
   const liste = []
+  // Testsperre: Ergebnisse der Testgruppe erscheinen nur mit Testfreigabe (lib/testsperre.mjs).
+  const sperre = new Testsperre({ werkzeug: 'dashboard' })
   for (const o of ORDNER) {
     for (const { pfad: p, datei, ordner } of dateienVon(o)) {
+      try {
+        sperre.freigebenErgebnis(datei)
+      } catch { continue }
       try {
         const d = JSON.parse(readFileSync(p, 'utf8'))
         if (d && typeof d === 'object' && d.art) liste.push({ datei, ordner, geaendert: statSync(p).mtime.toISOString(), daten: d })

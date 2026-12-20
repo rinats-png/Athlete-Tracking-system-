@@ -26,6 +26,7 @@ import path from 'node:path'
 import { existsSync, readFileSync } from 'node:fs'
 import { dateienUnter, sha256Datei, sha256Text } from '../lib/gemeinsam.mjs'
 import { erkenneFormat, leseCsv, videoMeta } from './formate.mjs'
+import { Testsperre } from '../lib/testsperre.mjs'
 
 export const id = 'mydeadlift'
 export const beschreibung = 'MyDeadlift – Kreuzheben seitlich, 191 Videos, 7 Personen, je 1 Wiederholung (CC BY 4.0)'
@@ -66,6 +67,9 @@ export const personAus = (name) => /_(S\d+)_/i.exec(name)?.[1]?.toUpperCase() ??
 
 export async function manifest(wurzel) {
   const csvDatei = dateienUnter(wurzel, (p) => /Extracted_keypoints\.csv$/i.test(p), wurzel)[0]
+  // Die Tabelle enthält Zeilen beider Gruppen. Ohne Freigabe (lib/aufteilung.json) bricht der Import
+  // ab, statt ein Manifest ohne Gruppen zu schreiben, das die Entwicklungsgruppe verlieren würde.
+  if (csvDatei) new Testsperre({ werkzeug: 'importer-mydeadlift' }).freigeben('B-mydeadlift', `raw/${csvDatei}`, { grund: 'Manifestbildung' })
   const { idx, spalten } = csvDatei ? csvIndex(readFileSync(path.join(wurzel, csvDatei), 'utf8')) : { idx: new Map(), spalten: null }
   const videos = dateienUnter(wurzel, (p) => /\.(mp4|mov|avi|webm|m4v)$/i.test(p), wurzel)
   const eintraege = []

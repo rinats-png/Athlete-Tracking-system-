@@ -1,0 +1,292 @@
+{
+ "schema": "kydon.testsperre.verdrahtung-basis.v1",
+ "stand": "2026-12-20",
+ "hinweis": "Bekannte Lücken: Werkzeuge mit Datenzugriff, die die Testsperre noch nicht nutzen. Die Liste darf nur kürzer werden; jede neue Datei mit Datenzugriff muss die Sperre nutzen (lib/verdrahtung.test.mjs).",
+ "offen": [
+  {
+   "datei": "abstrakt/abstrahiere.py",
+   "grund": "Python-Werkzeug: Gegenstück zur Testsperre (lib/testsperre.py) fehlt; Lesewege noch nicht umgestellt",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "abstrakt/test_abstrakt.py",
+   "grund": "Python-Werkzeug: Gegenstück zur Testsperre (lib/testsperre.py) fehlt; Lesewege noch nicht umgestellt",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "abstrakt/vlm_lauf.py",
+   "grund": "Python-Werkzeug: Gegenstück zur Testsperre (lib/testsperre.py) fehlt; Lesewege noch nicht umgestellt",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "abstrakt/vlm_quellen.py",
+   "grund": "Python-Werkzeug: Gegenstück zur Testsperre (lib/testsperre.py) fehlt; Lesewege noch nicht umgestellt",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "altpose/altpose.py",
+   "grund": "Python-Werkzeug: Gegenstück zur Testsperre (lib/testsperre.py) fehlt; Lesewege noch nicht umgestellt",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "altpose/vergleich.py",
+   "grund": "Python-Werkzeug: Gegenstück zur Testsperre (lib/testsperre.py) fehlt; Lesewege noch nicht umgestellt",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "altpose/zaehlen.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "download/index.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "download/repo_klon.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "fehleranalyse/analyse.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "fehleranalyse/pruefliste.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "fusion/daten.py",
+   "grund": "Python-Werkzeug: Gegenstück zur Testsperre (lib/testsperre.py) fehlt; Lesewege noch nicht umgestellt",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "fusion/grenzwerte.py",
+   "grund": "Python-Werkzeug: Gegenstück zur Testsperre (lib/testsperre.py) fehlt; Lesewege noch nicht umgestellt",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "fusion/kontrollen.py",
+   "grund": "Python-Werkzeug: Gegenstück zur Testsperre (lib/testsperre.py) fehlt; Lesewege noch nicht umgestellt",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "fusion/nahtstellen.py",
+   "grund": "Python-Werkzeug: Gegenstück zur Testsperre (lib/testsperre.py) fehlt; Lesewege noch nicht umgestellt",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "fusion/vergleich.py",
+   "grund": "Python-Werkzeug: Gegenstück zur Testsperre (lib/testsperre.py) fehlt; Lesewege noch nicht umgestellt",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "inference/vite.config.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "infra/all.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "infra/aria2.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "infra/crawl.py",
+   "grund": "Python-Werkzeug: Gegenstück zur Testsperre (lib/testsperre.py) fehlt; Lesewege noch nicht umgestellt",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "infra/fiftyone_mydeadlift.py",
+   "grund": "Python-Werkzeug: Gegenstück zur Testsperre (lib/testsperre.py) fehlt; Lesewege noch nicht umgestellt",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "infra/fiftyone_prototyp.py",
+   "grund": "Python-Werkzeug: Gegenstück zur Testsperre (lib/testsperre.py) fehlt; Lesewege noch nicht umgestellt",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "konfidenz/ablation.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "konfidenz/auswertung.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "lib/common.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "lib/gemeinsam.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "mehrfach/index.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "mehrfach/pruefsatz.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "modelle/bericht.py",
+   "grund": "Python-Werkzeug: Gegenstück zur Testsperre (lib/testsperre.py) fehlt; Lesewege noch nicht umgestellt",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "modelle/erkennen.py",
+   "grund": "Python-Werkzeug: Gegenstück zur Testsperre (lib/testsperre.py) fehlt; Lesewege noch nicht umgestellt",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "modelle/fluss.py",
+   "grund": "Python-Werkzeug: Gegenstück zur Testsperre (lib/testsperre.py) fehlt; Lesewege noch nicht umgestellt",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "modelle/gemeinsam.py",
+   "grund": "Python-Werkzeug: Gegenstück zur Testsperre (lib/testsperre.py) fehlt; Lesewege noch nicht umgestellt",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "modelle/hybride.py",
+   "grund": "Python-Werkzeug: Gegenstück zur Testsperre (lib/testsperre.py) fehlt; Lesewege noch nicht umgestellt",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "modelle/zaehlen.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "neural/training.py",
+   "grund": "Python-Werkzeug: Gegenstück zur Testsperre (lib/testsperre.py) fehlt; Lesewege noch nicht umgestellt",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "optflow/kontrollen.py",
+   "grund": "Python-Werkzeug: Gegenstück zur Testsperre (lib/testsperre.py) fehlt; Lesewege noch nicht umgestellt",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "optflow/optflow.py",
+   "grund": "Python-Werkzeug: Gegenstück zur Testsperre (lib/testsperre.py) fehlt; Lesewege noch nicht umgestellt",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "prune.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "referenz/m_auswerten.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "referenz/n_auswerten.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "referenz/o_auswerten.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "referenz/p_auswerten.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "scheinwdh/reale.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "sources/suche/pruefe.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "sources/suche/suche.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "varianten/daten.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "varianten/datensatz.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "varianten/endpruefung.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "varianten/mehrfach.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "verify.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "video/blind.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "video/lib.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "video/pilot.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "video/werkzeuge.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "video/zeichnen.py",
+   "grund": "Python-Werkzeug: Gegenstück zur Testsperre (lib/testsperre.py) fehlt; Lesewege noch nicht umgestellt",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "zweistufig/auswerten.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  },
+  {
+   "datei": "zweistufig/tabelle.mjs",
+   "grund": "Node-Werkzeug mit Datenzugriff: noch nicht über lib/testsperre.mjs geleitet",
+   "frist": "vor der Testfreigabe für R13-Q"
+  }
+ ]
+}
