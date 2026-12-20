@@ -33,15 +33,20 @@ stages:
     cmd: node all.mjs --schritt import --stempel _stand/import.json
     deps:
       - all.mjs
+      - ../importers
+      - ../lib
       - ../../../package.json
       - _stand/verify.json
     outs:
       - _stand/import.json
   extract:
-    # Code: tools/motion-validation/preprocessing (R13-P/S)
+    # Code: tools/motion-validation/inference (R13-P: Erkennung + Auswertung), preprocessing (R13-S)
     cmd: node all.mjs --schritt extract --stempel _stand/extract.json
     deps:
       - all.mjs
+      - ../inference
+      - ../lib
+      - ../importers/formate.mjs
       - ../../../package.json
       - _stand/import.json
     outs:
@@ -51,6 +56,8 @@ stages:
     cmd: node all.mjs --schritt benchmark --stempel _stand/benchmark.json
     deps:
       - all.mjs
+      - ../inference
+      - ../lib
       - ../../../package.json
       - _stand/extract.json
     outs:
@@ -69,6 +76,8 @@ stages:
     cmd: node all.mjs --schritt report --stempel _stand/report.json
     deps:
       - all.mjs
+      - ../reports
+      - ../statistics
       - ../../../package.json
       - _stand/compare.json
     outs:

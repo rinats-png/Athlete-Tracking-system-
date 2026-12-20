@@ -1,0 +1,395 @@
+{
+  "format": "kydon.r13.mydeadlift.v1",
+  "art": "mydeadlift-zusammenfassung",
+  "stufe": "4 – real, Entwicklungsdaten (nicht Endtest, keine unabhängige Referenz)",
+  "quelle": {
+    "datensatz": "MyDeadlift",
+    "doi": "10.17632/w5prmmxyt9.1",
+    "lizenz": "CC BY 4.0"
+  },
+  "referenz": "Wiederholungszahl 1 je Video aus dem Datensatzaufbau (nicht annotiert)",
+  "gruppe": {
+    "entwicklungImManifest": 131,
+    "ausgewertet": 131,
+    "gesperrtTest": 60,
+    "personen": 5
+  },
+  "erstellt": "2026-12-20T13:37:24.351Z",
+  "konfig": {
+    "modell": "lite",
+    "delegate": "CPU",
+    "aufloesung": "480 (in 640×480 eingepasst)",
+    "dekodierung": "bildgenaues Suchen, mediaTime je Bild"
+  },
+  "videos": {
+    "bilder": 14128,
+    "ohnePerson": 16,
+    "aufloesungen": [
+      "480×848",
+      "464×832",
+      "472×850",
+      "472×848"
+    ],
+    "dauerMedianS": 3.4,
+    "sichtbarkeitMedian": 0.767,
+    "zeitabweichungMaxS": 0,
+    "seitenfehler": 0
+  },
+  "leistung": {
+    "hinweis": "Prüfrechner: 4 Kerne, von mehreren Agenten geteilt (Last zeitweise > 40); Werte sind obere Schranken, keine Gerätemessung.",
+    "msJeErkennungMedian": 132.7,
+    "msJeErkennungP95MedianJeVideo": 255.2,
+    "msJeErkennungMinJeVideo": 51.2,
+    "msJeBildGesamtMedian": 405.1,
+    "sJeVideoMedian": 46.4,
+    "sGesamt": 5821.3,
+    "ladeMsMedian": 1079,
+    "seitenSpeicherMbMax": 62.2,
+    "seitenSpeicherMbMedian": 27.8
+  },
+  "regeln": {
+    "deadlift": {
+      "gesamt": {
+        "n": 131,
+        "null": 27,
+        "eins": 103,
+        "mehr": 1,
+        "exaktQuote": 78.6
+      },
+      "jeKategorie": {
+        "GB": {
+          "n": 63,
+          "null": 11,
+          "eins": 51,
+          "mehr": 1,
+          "exaktQuote": 81
+        },
+        "LLK": {
+          "n": 34,
+          "null": 11,
+          "eins": 23,
+          "mehr": 0,
+          "exaktQuote": 67.6
+        },
+        "PB": {
+          "n": 34,
+          "null": 5,
+          "eins": 29,
+          "mehr": 0,
+          "exaktQuote": 85.3
+        }
+      },
+      "jePerson": {
+        "P1": {
+          "n": 44,
+          "null": 3,
+          "eins": 41,
+          "mehr": 0,
+          "exaktQuote": 93.2
+        },
+        "P2": {
+          "n": 11,
+          "null": 0,
+          "eins": 10,
+          "mehr": 1,
+          "exaktQuote": 90.9
+        },
+        "P3": {
+          "n": 16,
+          "null": 14,
+          "eins": 2,
+          "mehr": 0,
+          "exaktQuote": 12.5
+        },
+        "P4": {
+          "n": 30,
+          "null": 0,
+          "eins": 30,
+          "mehr": 0,
+          "exaktQuote": 100
+        },
+        "P5": {
+          "n": 30,
+          "null": 10,
+          "eins": 20,
+          "mehr": 0,
+          "exaktQuote": 66.7
+        }
+      },
+      "wiederholungen": {
+        "n": 105,
+        "umfangMedian": 132,
+        "umfangP5P95": [
+          117,
+          145
+        ],
+        "dauerMedian": 2.6,
+        "konzentrischMedian": 1.4,
+        "exzentrischMedian": 1.3,
+        "zeitBelastbar": 105
+      },
+      "huefteMinMedian": 41.7,
+      "huefteMaxMedian": 179,
+      "knieMinMedian": 78.1,
+      "rumpfMinMedian": 11.8,
+      "verworfeneZyklen": 27,
+      "verworfenGruende": {
+        "unassessable:occluded": 10,
+        "rejected:hipDominant": 16,
+        "rejected:handsBelowKnee": 1
+      },
+      "aufstellhilfeFreiVideos": 104,
+      "ansichtBilder": {
+        "side": 13512,
+        "front": 89,
+        "unclear": 527
+      },
+      "fehlerarten": {
+        "hinweis": "Getrennt nach Fehlerart (Betreiberentscheidung API-Recherche). Winkelberechnung ohne unabhängige Referenz nicht als Fehler bewertbar (nur Vergleich mit den MediaPipe-Winkeln des Datensatzes).",
+        "Posenerkennung": {
+          "videosMitTrackingverlust": 23,
+          "bilderOhneRegelpunkte": 365,
+          "bilderOhnePerson": 16,
+          "zaehlfehlerDadurch": 0
+        },
+        "Bewegungsregel": {
+          "zaehlfehler": 27
+        },
+        "Wiederholungszaehlung": {
+          "zaehlfehler": 1
+        },
+        "Winkelberechnung": {
+          "bewertbar": false
+        },
+        "zeitlicheAuswertung": {
+          "wiederholungenOhneBelastbareZeit": 0,
+          "wiederholungen": 105,
+          "zeitstempelAbweichungMaxS": 0
+        },
+        "Perspektiverkennung": {
+          "videosMehrheitNichtSeitlich": 0
+        }
+      },
+      "abweichungZuMitgeliefertenWinkeln": {
+        "hinweis": "Mitgelieferte Winkel stammen aus MediaPipe: Vergleich zweier Kameraverfahren, KEINE unabhängige Referenz. KYDON-Rumpf als 90° − Neigung gegen die Waagerechte.",
+        "huefte": {
+          "videos": 131,
+          "bilder": 14087,
+          "biasMedian": -4.4,
+          "maeMedian": 9.6,
+          "maeP95": 20.3
+        },
+        "knie": {
+          "videos": 131,
+          "bilder": 13813,
+          "biasMedian": -1.8,
+          "maeMedian": 10.5,
+          "maeP95": 19.9
+        },
+        "rumpf": {
+          "videos": 131,
+          "bilder": 14087,
+          "biasMedian": 2.9,
+          "maeMedian": 4.7,
+          "maeP95": 13.4
+        }
+      },
+      "ursachen": {
+        "modellAbgelehnt": {
+          "anzahl": 26,
+          "fehlerart": "Bewegungsregel",
+          "stelle": "src/domain/motionModels (Bewertung des Zyklus)",
+          "beispiele": [
+            "Zyklus erkannt, nicht gezählt (unassessable:occluded)",
+            "Zyklus erkannt, nicht gezählt (unassessable:occluded)",
+            "Zyklus erkannt, nicht gezählt (unassessable:occluded)"
+          ]
+        },
+        "doppelt": {
+          "anzahl": 1,
+          "fehlerart": "Wiederholungszählung",
+          "stelle": "src/domain/repCounter.ts stepReps (Umkehr/Hysterese)",
+          "beispiele": [
+            "2 Wiederholungen gezählt"
+          ]
+        },
+        "zyklusNichtGeschlossen": {
+          "anzahl": 1,
+          "fehlerart": "Bewegungsregel",
+          "stelle": "src/domain/repCounter.ts stepReps (Richtung/firstPhase der Regel)",
+          "beispiele": [
+            "Umfang 131.9°, aber kein vollständiger Zyklus in der Richtung der Regel"
+          ]
+        }
+      }
+    },
+    "hip_hinge": {
+      "gesamt": {
+        "n": 131,
+        "null": 129,
+        "eins": 2,
+        "mehr": 0,
+        "exaktQuote": 1.5
+      },
+      "jeKategorie": {
+        "GB": {
+          "n": 63,
+          "null": 61,
+          "eins": 2,
+          "mehr": 0,
+          "exaktQuote": 3.2
+        },
+        "LLK": {
+          "n": 34,
+          "null": 34,
+          "eins": 0,
+          "mehr": 0,
+          "exaktQuote": 0
+        },
+        "PB": {
+          "n": 34,
+          "null": 34,
+          "eins": 0,
+          "mehr": 0,
+          "exaktQuote": 0
+        }
+      },
+      "jePerson": {
+        "P1": {
+          "n": 44,
+          "null": 43,
+          "eins": 1,
+          "mehr": 0,
+          "exaktQuote": 2.3
+        },
+        "P2": {
+          "n": 11,
+          "null": 10,
+          "eins": 1,
+          "mehr": 0,
+          "exaktQuote": 9.1
+        },
+        "P3": {
+          "n": 16,
+          "null": 16,
+          "eins": 0,
+          "mehr": 0,
+          "exaktQuote": 0
+        },
+        "P4": {
+          "n": 30,
+          "null": 30,
+          "eins": 0,
+          "mehr": 0,
+          "exaktQuote": 0
+        },
+        "P5": {
+          "n": 30,
+          "null": 30,
+          "eins": 0,
+          "mehr": 0,
+          "exaktQuote": 0
+        }
+      },
+      "wiederholungen": {
+        "n": 2,
+        "umfangMedian": 42.5,
+        "umfangP5P95": [
+          35.8,
+          49.3
+        ],
+        "dauerMedian": 0.5,
+        "konzentrischMedian": 0.4,
+        "exzentrischMedian": 0.2,
+        "zeitBelastbar": 2
+      },
+      "huefteMinMedian": 41.7,
+      "huefteMaxMedian": 179,
+      "knieMinMedian": 78.1,
+      "rumpfMinMedian": 11.8,
+      "verworfeneZyklen": 10,
+      "verworfenGruende": {
+        "unassessable:view": 2,
+        "rejected:hipDominant": 8
+      },
+      "aufstellhilfeFreiVideos": 104,
+      "ansichtBilder": {
+        "side": 13512,
+        "front": 89,
+        "unclear": 527
+      },
+      "fehlerarten": {
+        "hinweis": "Getrennt nach Fehlerart (Betreiberentscheidung API-Recherche). Winkelberechnung ohne unabhängige Referenz nicht als Fehler bewertbar (nur Vergleich mit den MediaPipe-Winkeln des Datensatzes).",
+        "Posenerkennung": {
+          "videosMitTrackingverlust": 17,
+          "bilderOhneRegelpunkte": 294,
+          "bilderOhnePerson": 16,
+          "zaehlfehlerDadurch": 0
+        },
+        "Bewegungsregel": {
+          "zaehlfehler": 129
+        },
+        "Wiederholungszaehlung": {
+          "zaehlfehler": 0
+        },
+        "Winkelberechnung": {
+          "bewertbar": false
+        },
+        "zeitlicheAuswertung": {
+          "wiederholungenOhneBelastbareZeit": 0,
+          "wiederholungen": 2,
+          "zeitstempelAbweichungMaxS": 0
+        },
+        "Perspektiverkennung": {
+          "videosMehrheitNichtSeitlich": 0
+        }
+      },
+      "abweichungZuMitgeliefertenWinkeln": {
+        "hinweis": "Mitgelieferte Winkel stammen aus MediaPipe: Vergleich zweier Kameraverfahren, KEINE unabhängige Referenz. KYDON-Rumpf als 90° − Neigung gegen die Waagerechte.",
+        "huefte": {
+          "videos": 131,
+          "bilder": 14087,
+          "biasMedian": -4.4,
+          "maeMedian": 9.6,
+          "maeP95": 20.3
+        },
+        "knie": {
+          "videos": 131,
+          "bilder": 13813,
+          "biasMedian": -1.8,
+          "maeMedian": 10.5,
+          "maeP95": 19.9
+        },
+        "rumpf": {
+          "videos": 131,
+          "bilder": 14087,
+          "biasMedian": 2.9,
+          "maeMedian": 4.7,
+          "maeP95": 13.4
+        }
+      },
+      "ursachen": {
+        "zyklusNichtGeschlossen": {
+          "anzahl": 121,
+          "fehlerart": "Bewegungsregel",
+          "stelle": "src/domain/repCounter.ts stepReps (Richtung/firstPhase der Regel)",
+          "beispiele": [
+            "Umfang 129.1°, aber kein vollständiger Zyklus in der Richtung der Regel",
+            "Umfang 126.4°, aber kein vollständiger Zyklus in der Richtung der Regel",
+            "Umfang 129.3°, aber kein vollständiger Zyklus in der Richtung der Regel"
+          ]
+        },
+        "modellAbgelehnt": {
+          "anzahl": 8,
+          "fehlerart": "Bewegungsregel",
+          "stelle": "src/domain/motionModels (Bewertung des Zyklus)",
+          "beispiele": [
+            "Zyklus erkannt, nicht gezählt (unassessable:view)",
+            "Zyklus erkannt, nicht gezählt (rejected:hipDominant,rejected:hipDominant)",
+            "Zyklus erkannt, nicht gezählt (rejected:hipDominant)"
+          ]
+        }
+      }
+    }
+  }
+}
