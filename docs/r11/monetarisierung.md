@@ -201,10 +201,15 @@ aus M-06 entfällt der Fall; zusätzlich lehnt `change-plan` jetzt mit 409
 Gelöscht werden nur noch beendete Zeilen. Der Stufenwechsel im Webhook
 (`delete … neq(id)`) hat diese Prüfung nicht; dort greift der Schutz aus M-06.
 
-**M-13 — Jede Kasse legt einen neuen Stripe-Kunden an**
-`create-checkout` übergibt `customer_email`, nicht `customer`. Mehrere Käufe
-= mehrere Kunden; das Portal zeigt nur den jüngsten (seit R11 sortiert).
-Vorschlag: vorhandene `stripe_customer_id` als `customer` mitgeben.
+**M-13 — Jede Kasse legt einen neuen Stripe-Kunden an** · *behoben (Edge Function, nicht ausgerollt)*
+`create-checkout` übergab `customer_email`, nicht `customer`. Mehrere Käufe
+= mehrere Kunden; das Portal zeigte nur den jüngsten. Jetzt liest die
+Funktion (mit dem Token des Aufrufers) die zuletzt bekannte
+`stripe_customer_id` des Nutzers und gibt sie als `customer` mit, dazu
+`customer_update[address|name]=auto`, damit die automatische Steuer mit
+der an der Kasse erfassten Adresse rechnet. Ohne bekannten Kunden bleibt
+es bei `customer_email` (`customerFields` in `_shared/stripe.ts`,
+Prüffall in `tests/r11-bezahlweg.spec.ts`).
 
 **M-14 — Landingpage: Formulierungen an der Grenze**
 `landing/src/i18n/de.ts:235, 253` «Läufe aus Strava oder Garmin»: Import von

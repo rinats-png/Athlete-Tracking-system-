@@ -17,7 +17,7 @@
 
 // @ts-expect-error — Deno-Modulauflösung; diese Datei läuft nicht im Browser-Bau.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { allowedOrigins, checkoutConflict, corsFor, priceEnvName, productOf, RUNNING_STATUSES, stripePost } from '../_shared/stripe.ts'
+import { allowedOrigins, checkoutConflict, corsFor, customerFields, priceEnvName, productOf, RUNNING_STATUSES, stripePost } from '../_shared/stripe.ts'
 
 // @ts-expect-error — Deno steht nur zur Laufzeit der Edge Function bereit.
 const env = (key: string): string => Deno.env.get(key) ?? ''
@@ -74,6 +74,17 @@ Deno.serve(async (req: Request) => {
   const conflict = checkoutConflict(owned ?? [], choice)
   if (conflict) return json(req, { error: conflict }, 409)
 
+  // Bekannter Stripe-Kunde aus einem früheren Kauf, auch einem beendeten
+  // (M-13). Schlägt das Lesen fehl, zahlt ein neuer Kunde — wie bisher, kein
+  // Grund, den Kauf abzulehnen.
+  const { data: customers } = await asCaller
+    .from('entitlements')
+    .select('stripe_customer_id')
+    .eq('user_id', userId)
+    .not('stripe_customer_id', 'is', null)
+    .order('granted_at', { ascending: false })
+    .limit(5)
+
   const price = env(priceEnvName(choice.product, choice.interval))
   // Ein Produkt ohne hinterlegten Preis ist nicht kaufbar — 404, nicht 500:
   // der Server ist nicht kaputt, das Angebot gibt es (noch) nicht.
@@ -99,7 +110,7 @@ Deno.serve(async (req: Request) => {
     'automatic_tax[enabled]': env('STRIPE_AUTOMATIC_TAX') === 'on' ? 'true' : 'false',
     locale: 'auto',
   }
-  if (email) fields.customer_email = email
+  Object.assign(fields, customerFields((customers ?? []).map((r: { stripe_customer_id?: unknown }) => r.stripe_customer_id), email))
   if (choice.interval !== 'once') {
     fields['subscription_data[metadata][user_id]'] = userId
     fields['subscription_data[metadata][product]'] = choice.product

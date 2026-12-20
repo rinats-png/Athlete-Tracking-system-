@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page, type Route } from '@playwright/test'
 import { openGuest } from './helpers'
-import { checkoutConflict, mayTakeOverRow, planFamily, planFamilyOfPlan, planRank, planWebhook, subscriptionState } from '../supabase/functions/_shared/stripe'
+import { checkoutConflict, customerFields, mayTakeOverRow, planFamily, planFamilyOfPlan, planRank, planWebhook, subscriptionState } from '../supabase/functions/_shared/stripe'
 
 /**
  * R11.11 — Abläufe des Bezahlwegs mit gestubbtem Server (keine echte Zahlung):
@@ -208,6 +208,21 @@ test.describe('M-06: Doppelabo (Server, ohne Netz)', () => {
     expect(read).toBeLessThan(conflict)
     // Gelesen mit dem Token des Aufrufers (RLS), nicht mit dem Dienstschlüssel.
     expect(s).not.toContain('SUPABASE_SERVICE_ROLE_KEY')
+  })
+
+  test('M-13: ein bekannter Stripe-Kunde zahlt wieder — kein neuer Kunde je Kasse', () => {
+    // Der neueste bekannte Kunde; customer und customer_email schliessen sich bei Stripe aus.
+    expect(customerFields(['cus_neu', 'cus_alt'], 'a@b.test')).toEqual({ customer: 'cus_neu', 'customer_update[address]': 'auto', 'customer_update[name]': 'auto' })
+    expect(customerFields([null, 'cus_alt'], 'a@b.test').customer).toBe('cus_alt')
+    // Nichts Brauchbares bekannt: neuer Kunde über die Adresse, wie bisher.
+    expect(customerFields([], 'a@b.test')).toEqual({ customer_email: 'a@b.test' })
+    expect(customerFields(['', 'kein_kunde', 42], 'a@b.test')).toEqual({ customer_email: 'a@b.test' })
+    expect(customerFields([], undefined)).toEqual({})
+    const s = src('create-checkout')
+    expect(s).toContain('customerFields(')
+    expect(s).not.toMatch(/fields\.customer_email\s*=/)
+    // Gelesen werden nur die eigenen Zeilen, auch hier mit dem Token des Aufrufers.
+    expect(s).toMatch(/select\('stripe_customer_id'\)\s*\.eq\('user_id', userId\)/)
   })
 
   test('change-plan wechselt Athleten- wie Trainerstufen und löscht keine laufende Zielzeile', () => {

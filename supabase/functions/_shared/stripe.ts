@@ -285,6 +285,23 @@ export function checkoutConflict(
   return hasSubscription ? 'use_change_plan' : null
 }
 
+/**
+ * Wer an der Kasse zahlt (M-13). Hat der Nutzer schon einen Stripe-Kunden
+ * (aus einem früheren Kauf), zahlt derselbe Kunde wieder — sonst legte jede
+ * Kasse einen neuen an, und Portal und Rechnungen zeigten nur den jüngsten.
+ * `customer` und `customer_email` schliessen sich bei Stripe aus. Mit
+ * bestehendem Kunden übernimmt Stripe die an der Kasse erfasste Adresse und
+ * den Namen in den Kunden (`customer_update`): ohne gespeicherte Adresse
+ * lehnte Stripe sonst die automatische Steuer ab.
+ *
+ * `known` sind die bekannten Kundenkennungen des Nutzers, neueste zuerst.
+ */
+export function customerFields(known: readonly unknown[], email: string | undefined): Record<string, string> {
+  const customer = known.find((c): c is string => typeof c === 'string' && c.startsWith('cus_'))
+  if (customer) return { customer, 'customer_update[address]': 'auto', 'customer_update[name]': 'auto' }
+  return email ? { customer_email: email } : {}
+}
+
 // =============================================================================
 // Webhook (stripe-webhook)
 // =============================================================================
