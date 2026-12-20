@@ -2352,6 +2352,7 @@
     "omit": {
       "frame_rate": "Ikke vist: krever minst {{min}} bilder/s, denne videoen har {{fps}}.",
       "seek_timing": "Ikke vist: denne nettleseren gir ingen tidsstempler for bildene.",
+      "oblique": "Ikke vist: Kameraet sto skrått i forhold til løperetningen, vinkelen ville blitt for liten.",
       "too_few_contacts": "Ikke vist: for få sikkert gjenkjente kontakter.",
       "no_speed": "Bare med fart (tredemølle eller GPS) – fyll inn over."
     },
@@ -4529,6 +4530,7 @@
       "loading": "Kamera og gjenkjenning lastes inn …",
       "denied": "Ingen tilgang til kameraet.",
       "unsupported": "Gjenkjenningen fungerer ikke på denne enheten.",
+      "lost": "Kameraet ble avbrutt.",
       "fallback": "Tell selv som vanlig og før inn repetisjonene.",
       "back": "Tilbake til settet",
       "setupTitle": "Sett opp kameraet",
@@ -4550,8 +4552,10 @@
       "ofTarget": "av {{target}} rep.",
       "tempo": "Tempo per repetisjon · relativt",
       "estimate": "Anslag",
-      "loss": "Tempotap i settet så langt −{{percent}} %. En sammenligning med andre dager kommer først når målefeilen din er kjent.",
+      "loss": "Tempotap i settet så langt −{{percent}} % (målefeil ±{{band}} prosentpoeng). En sammenligning med andre dager kommer først når målefeilen din er kjent.",
       "lossNone": "Tempoet vises fra andre repetisjon.",
+      "lossNoise": "Forskjellen ligger så langt innenfor målefeilen (±{{band}} prosentpoeng) – det er ikke noe synlig tempotap.",
+      "lossUnknown": "Tempotap kan ikke bestemmes: for få sikkert gjenkjente bilder.",
       "startTitle": "Kameraet teller",
       "startIntro": "Velg en øvelse. Telefonen på gulvet, gjør settet — kameraet teller repetisjonene.",
       "pattern": {

@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { CAMERA_EXERCISES, CAMERA_SOURCES, type CameraExercise } from '../src/data/cameraExercises'
-import { cameraOnlyId, cameraRuleFor, criterionVisible, estimateView, featureTally, finishCounter, jointAngle, inclineAngle, missingPoints, patternRule, startCounter, stepCounter, velocityLossPercent, viewMatches, type Landmark, type Rep } from '../src/domain/repCounter'
-import { fillGaps, hampel, localPolynomial, startStream, stepStream } from '../src/domain/smoothing'
+import { cameraOnlyId, cameraRuleFor, cameraVelocityLoss, counterQuality, criteriaForSession, criterionVisible, estimateView, featureTally, finishCounter, jointAngle, inclineAngle, MAX_TIMED_GAP_S, missingPoints, patternRule, startCounter, stepCounter, velocityLossPercent, viewMatches, type CounterState, type Landmark, type Rep } from '../src/domain/repCounter'
+import { DEFAULT_STREAM, fillGaps, flushStream, hampel, localPolynomial, smoothSeries, startStream, stepStream } from '../src/domain/smoothing'
 
 /**
  * Kamera-Zähler (E1, docs/kamera-zaehler.md): rein, ohne Browser.
@@ -452,5 +452,150 @@ test.describe('Kamera-Zähler: Zuordnung und Urteile', () => {
     }
     // Nur die Wettkampfkniebeuge trägt ein Urteil; alles andere misst nur.
     expect(CAMERA_EXERCISES.filter((e) => e.criteria.length > 0).map((e) => e.id)).toEqual(['back_squat'])
+  })
+})
+
+/**
+ * R11.9 (docs/r11/bewegungsanalyse.md): Zeitbasis, Bildrate, Lücken und
+ * Tempoverlust gegen den Messfehler. Künstliche Sätze mit bekanntem Tempo;
+ * Bildabstände mit Schwankung, Rauschen in Bildanteilen.
+ */
+function jittered(gen: Gen, cycles: Cycle[], opt: { fps: number; noise: number; jitter: number; seed: number; drop?: (t: number, rep: number, u: number) => boolean }) {
+  const r = rng(opt.seed)
+  const out: { t: number; lm: Landmark[] | null }[] = []
+  let t = 0
+  const push = (u: number, rep: number) => {
+    const lm = opt.drop?.(t, rep, u) ? null : gen(u).map((p) => ({ ...p, x: p.x + r() * opt.noise, y: p.y + r() * opt.noise }))
+    out.push({ t, lm })
+    t += (1 / opt.fps) * (1 + 2 * opt.jitter * r())
+  }
+  const hold = (d: number, rep: number) => {
+    const end = t + d
+    while (t < end) push(0, rep)
+  }
+  hold(0.6, -1)
+  cycles.forEach((c, i) => {
+    let s0 = t
+    while (t < s0 + c.t1) push((1 - Math.cos((Math.PI * (t - s0)) / c.t1)) / 2, i)
+    s0 = t
+    while (t < s0 + c.t2) push((1 + Math.cos((Math.PI * (t - s0)) / c.t2)) / 2, i)
+    hold(0.5, i)
+  })
+  hold(0.6, cycles.length)
+  return out
+}
+
+function counted(rule: CameraExercise, fs: { t: number; lm: Landmark[] | null }[]): CounterState {
+  let s = startCounter(rule)
+  for (const f of fs) s = stepCounter(s, f.t, f.lm, 1)
+  // Satzende wie in der Oberfläche; die Messung der Qualität bleibt erhalten.
+  return finishCounter(s)
+}
+
+/** Konzentrischer Weg je Wiederholung: Kniebeuge/Liegestütz der Rückweg, Klimmzug der erste Weg. */
+const setOf = (id: string, con: number[]): Cycle[] => con.map((c) => (id === 'pull_up' ? { t1: c, t2: 1.5 } : { t1: 1.5, t2: c }))
+
+test.describe('Kamera-Zähler: Bildrate, Lücken, Tempoverlust gegen den Messfehler (R11.9)', () => {
+  test('Glättung im Stück gleich wie fortlaufend', () => {
+    const r = rng(5)
+    const t: number[] = []
+    const y: (number | null)[] = []
+    let x = 0
+    for (let i = 0; i < 200; i++) {
+      t.push(x)
+      y.push(i % 37 === 11 ? null : 90 + 40 * Math.sin(x * 3) + 4 * r())
+      x += (1 / 30) * (1 + 0.6 * r())
+    }
+    let st = startStream<number>()
+    const live: (number | null)[] = []
+    for (let i = 0; i < t.length; i++) {
+      const res = stepStream(st, t[i], y[i], i, DEFAULT_STREAM)
+      st = res.state
+      for (const o of res.out) live.push(o.value)
+    }
+    for (const o of flushStream(st, DEFAULT_STREAM)) live.push(o.value)
+    const batch = smoothSeries(t, y, DEFAULT_STREAM)
+    expect(batch).toHaveLength(live.length)
+    for (let i = 0; i < live.length; i++) {
+      if (live[i] == null) expect(batch[i]).toBeNull()
+      else expect(batch[i] as number).toBeCloseTo(live[i] as number, 9)
+    }
+  })
+
+  test('15 und 12 Bilder/s (wenig Licht, langsames Gerät): es wird weiter gezählt', () => {
+    // Vorher: drei Punkte je Fenster, kein geglätteter Wert, Zähler blieb bei 0.
+    for (const fps of [15, 12]) {
+      for (const id of ['back_squat', 'biceps_curl', 'push_up']) {
+        const st = counted(rule(id), jittered(GENERATORS[id], setOf(id, [1, 1, 1, 1, 1]), { fps, noise: 0.003, jitter: 0, seed: 3 }))
+        expect(st.reps.reps, `${id} ${fps}`).toHaveLength(5)
+        expect(counterQuality(st).fps as number).toBeCloseTo(fps, 0)
+      }
+    }
+  })
+
+  test('gleiches Tempo: der Tempoverlust liegt im Messfehler (mindestens 95 % der Sätze)', () => {
+    // Ohne Band zeigte die Kamera hier aus dem Rauschen allein «Tempoverluste» von 10–35 %.
+    let within = 0
+    let n = 0
+    let rawOver10 = 0
+    for (const id of ['back_squat', 'push_up', 'pull_up']) {
+      for (const fps of [30, 15]) {
+        for (const noise of [0.002, 0.008]) {
+          for (let seed = 1; seed <= 6; seed++) {
+            const st = counted(rule(id), jittered(GENERATORS[id], setOf(id, [0.7, 0.7, 0.7, 0.7, 0.7]), { fps, noise, jitter: 0.3, seed: seed * 101 + fps }))
+            expect(st.reps.reps, `${id} ${fps} ${noise} ${seed}`).toHaveLength(5)
+            const loss = cameraVelocityLoss(st)
+            expect(loss).not.toBeNull()
+            n++
+            if (loss!.withinNoise) within++
+            if (Math.abs(velocityLossPercent(st.reps.reps) as number) >= 10) rawOver10++
+          }
+        }
+      }
+    }
+    expect(n).toBe(72)
+    expect(within / n).toBeGreaterThanOrEqual(0.95)
+    // Der Rohwert allein hätte oft einen Verlust gezeigt, den es nicht gibt.
+    expect(rawOver10).toBeGreaterThan(5)
+  })
+
+  test('deutlicher Tempoverlust wird erkannt und mit Band genannt', () => {
+    for (let seed = 1; seed <= 5; seed++) {
+      // Konzentrisch 0,8 → 1,3 s: rund 38 % langsamer.
+      const st = counted(rule('back_squat'), jittered(GENERATORS.back_squat, setOf('back_squat', [0.8, 0.85, 1, 1.15, 1.3]), { fps: 30, noise: 0.002, jitter: 0.3, seed }))
+      const loss = cameraVelocityLoss(st)
+      expect(loss?.withinNoise).toBe(false)
+      expect(loss!.bandPct as number).toBeGreaterThan(0)
+      expect(loss!.bandPct as number).toBeLessThan(loss!.percent)
+      expect(loss!.percent).toBeGreaterThan(25)
+      expect(loss!.percent).toBeLessThan(50)
+    }
+  })
+
+  test('lange Lücke in der Erkennung: Wiederholung zählt, Dauer und Tempo nicht', () => {
+    const gap = (t: number, rep: number, u: number) => rep === 2 && u > 0.6 && t > 0 && (gapStart ??= t) + 0.8 > t
+    let gapStart: number | undefined
+    const st = counted(rule('back_squat'), jittered(GENERATORS.back_squat, setOf('back_squat', [0.8, 0.8, 0.8]), { fps: 30, noise: 0.002, jitter: 0, seed: 4, drop: gap }))
+    expect(st.reps.reps).toHaveLength(3)
+    expect(st.reps.reps.map((r) => r.timed)).toEqual([true, true, false])
+    // Die letzte Wiederholung hat keine belastbare Zeit: kein Tempoverlust.
+    expect(cameraVelocityLoss(st)).toBeNull()
+    // Einzelne fehlende Bilder (unter der Glättungsgrenze) stören die Zeit nicht.
+    const single = counted(rule('back_squat'), jittered(GENERATORS.back_squat, setOf('back_squat', [0.8, 0.8, 0.8]), { fps: 30, noise: 0.002, jitter: 0, seed: 4, drop: (t) => Math.round(t * 30) % 9 === 4 }))
+    expect(single.reps.reps.map((r) => r.timed)).toEqual([true, true, true])
+    expect(MAX_TIMED_GAP_S).toBeCloseTo(2 * DEFAULT_STREAM.halfWidthS, 9)
+  })
+
+  test('zu wenige Bilder für den Messfehler: kein Tempoverlust behauptet', () => {
+    const st = counted(rule('back_squat'), jittered(GENERATORS.back_squat, setOf('back_squat', [0.8, 1.6]), { fps: 30, noise: 0.002, jitter: 0, seed: 2 }))
+    const blind: CounterState = { ...st, quality: { dts: [], resid: [], lastT: null } }
+    expect(cameraVelocityLoss(blind)).toEqual({ percent: expect.any(Number), bandPct: null, withinNoise: true })
+  })
+
+  test('Urteile nur nach erfüllter Aufstellhilfe («Ohne Haken zählen» urteilt nicht)', () => {
+    const squat = rule('back_squat')
+    expect(criteriaForSession(squat, 'preview', false)).toEqual([])
+    expect(criteriaForSession(squat, 'preview', true).map((c) => c.id)).toEqual(['ipf_squat_depth'])
+    expect(criteriaForSession(squat, 'off', true)).toEqual([])
   })
 })

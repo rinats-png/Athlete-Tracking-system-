@@ -2352,6 +2352,7 @@
     "omit": {
       "frame_rate": "Nicht gezeigt: braucht mindestens {{min}} Bilder/s, dieses Video hat {{fps}}.",
       "seek_timing": "Nicht gezeigt: Dieser Browser liefert keine Bildzeitpunkte.",
+      "oblique": "Nicht gezeigt: Die Kamera stand schräg zur Laufrichtung, der Winkel fiele zu klein aus.",
       "too_few_contacts": "Nicht gezeigt: zu wenige sicher erkannte Kontakte.",
       "no_speed": "Nur mit Geschwindigkeit (Laufband oder GPS) – oben eintragen."
     },
@@ -4529,6 +4530,7 @@
       "loading": "Kamera und Erkennung werden geladen …",
       "denied": "Kein Zugriff auf die Kamera.",
       "unsupported": "Die Erkennung läuft auf diesem Gerät nicht.",
+      "lost": "Die Kamera wurde unterbrochen.",
       "fallback": "Zähl wie gewohnt selbst und trag die Wiederholungen ein.",
       "back": "Zurück zum Satz",
       "setupTitle": "Kamera einrichten",
@@ -4550,8 +4552,10 @@
       "ofTarget": "von {{target}} Wdh",
       "tempo": "Tempo je Wiederholung · relativ",
       "estimate": "Schätzung",
-      "loss": "Tempoverlust im Satz bisher −{{percent}} %. Ein Vergleich mit anderen Tagen kommt erst, wenn dein Messfehler bekannt ist.",
+      "loss": "Tempoverlust im Satz bisher −{{percent}} % (Messfehler ±{{band}} Prozentpunkte). Ein Vergleich mit anderen Tagen kommt erst, wenn dein Messfehler bekannt ist.",
       "lossNone": "Das Tempo erscheint ab der zweiten Wiederholung.",
+      "lossNoise": "Der Unterschied liegt bisher im Messfehler (±{{band}} Prozentpunkte) – ein Tempoverlust ist nicht erkennbar.",
+      "lossUnknown": "Tempoverlust nicht bestimmbar: zu wenige sicher erkannte Bilder.",
       "startTitle": "Kamera zählt",
       "startIntro": "Wähle eine Übung. Telefon auf den Boden, Satz machen — die Kamera zählt die Wiederholungen.",
       "pattern": {

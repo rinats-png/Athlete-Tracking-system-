@@ -430,16 +430,39 @@ export function hasGear(e: Pick<LibraryExercise, 'equipment'>, available: string
  * Bewegungsmuster, dann vorhandenes Gerät, dann nicht komplexer, dann ohne
  * zusätzliche Belastungshinweise. Ein Muskel allein macht keinen Ersatz.
  * `available` = vorhandene Geräte; leer = ohne Gerätefilter.
+ *
+ * Zwei Muster sind Sammelbecken: ACCESSORY_ISOLATION (Beinbeuger, Bizepscurl,
+ * Bear Crawl, Turkish Get-up …) und MOBILITY_ROM (Sprunggelenk bis Schulter).
+ * Teilen zwei Übungen nur so ein Muster, ersetzen sie einander nur, wenn die
+ * Datenbank sie als Variante verknüpft (Regression/Progression, in eine der
+ * beiden Richtungen) — sonst stünde der Bizepscurl als Ersatz für den
+ * Beinbeuger da. Mobilisation und Kraft ersetzen einander nie: Beinschwingen
+ * sind kein Ersatz für Good Mornings, auch wenn beide die Hüfte strecken.
+ * Verknüpfte Varianten zählen wie ein weiteres gemeinsames Muster. Als
+ * verknüpft gelten auch zwei Vorstufen derselben Übung (Beinbeuger liegend
+ * und stehend sind beide Regression des Nordic Hamstring Curl).
  */
+const CATCH_ALL_PATTERNS = new Set(['ACCESSORY_ISOLATION', 'MOBILITY_ROM'])
+export function isVariantOf(a: LibraryExercise, b: LibraryExercise, list: LibraryExercise[]): boolean {
+  const ids = (names: string[]) => names.map((n) => resolveByName(n, list)?.id).filter((id): id is string => id != null)
+  const links = (x: LibraryExercise, y: LibraryExercise) => ids([...x.regressions, ...x.progressions]).includes(y.id)
+  const siblings = list.some((x) => x.id !== a.id && x.id !== b.id && ids(x.regressions).includes(a.id) && ids(x.regressions).includes(b.id))
+  return links(a, b) || links(b, a) || siblings
+}
 export function substitutes(target: LibraryExercise, list: LibraryExercise[], available: string[] = [], limit = 5): LibraryExercise[] {
-  const shared = (e: LibraryExercise) => e.patterns.filter((p) => target.patterns.includes(p)).length
+  const common = (e: LibraryExercise) => e.patterns.filter((p) => target.patterns.includes(p))
+  const shared = (e: LibraryExercise) => common(e).length
+  const mobility = (e: LibraryExercise) => e.category === 'MOB'
+  const variant = (e: LibraryExercise) => isVariantOf(target, e, list)
+  const qualifies = (e: LibraryExercise) =>
+    shared(e) > 0 && mobility(e) === mobility(target) && (common(e).some((p) => !CATCH_ALL_PATTERNS.has(p)) || variant(e))
   return list
-    .filter((e) => e.id !== target.id && shared(e) > 0)
+    .filter((e) => e.id !== target.id && qualifies(e))
     .filter((e) => hasGear(e, available))
     .map((e) => ({
       e,
       score:
-        shared(e) * 10 -
+        (shared(e) + (variant(e) ? 1 : 0)) * 10 -
         Math.max(0, COMPLEXITY_RANK[e.complexity] - COMPLEXITY_RANK[target.complexity]) * 4 -
         e.caution.filter((c) => !target.caution.includes(c)).length,
     }))
@@ -484,6 +507,22 @@ export function setFieldsFor(parameters: string[]): SetField[] {
 export function firstNumber(text: string | null | undefined): number | null {
   const m = text?.match(/\d+/)
   return m ? Number(m[0]) : null
+}
+
+/**
+ * Was die geplante Dosis eines Satzes vorgibt: «8–10» → Wiederholungen,
+ * «30 s»/«2 min» → Dauer, «45 m»/«20 m pro Seite» → Strecke. Eine Strecke
+ * ist keine Wiederholungszahl — sonst stünden beim Farmers Walk 45
+ * Wiederholungen im Protokoll und flössen ins Volumen (Gewicht × Wdh.) ein.
+ */
+export function plannedDose(text: string | null | undefined): { reps: number | null; durationS: number | null; distanceM: number | null } {
+  const n = firstNumber(text)
+  const none = { reps: null, durationS: null, distanceM: null }
+  if (n == null || !text) return none
+  if (/\d\s*min\b/i.test(text)) return { ...none, durationS: n * 60 }
+  if (/\d\s*(s|sek|sec)\b/i.test(text)) return { ...none, durationS: n }
+  if (/\d\s*m\b/i.test(text)) return { ...none, distanceM: n }
+  return { ...none, reps: n }
 }
 
 /** Varianten-Graph: Regression/Progression stehen als Namen; aufgelöst, wo der Name eindeutig zu einer Übung passt. */

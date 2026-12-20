@@ -506,7 +506,7 @@ export function SessionPlayerScreen() {
             title={sessionName(session, t)}
             kind={plan.kind}
             parts={parts}
-            progression={parts ? sheetProgression(session, parts, trainingBlocks) : undefined}
+            progression={parts ? sheetProgression(session, parts, trainingBlocks, today) : undefined}
             run={isRun ? runDefaults(sug) : undefined}
             paceOffers={isRun ? paceOffers(sug, data.results, locale, today, data.profile) : undefined}
             cyclic={plan.kind === 'cyclic' ? (cyclicDefaults(session, plan) ?? undefined) : undefined}

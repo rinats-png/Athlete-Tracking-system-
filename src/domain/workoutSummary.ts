@@ -16,10 +16,15 @@
  * tragen einen Altschlüssel (wenn es einen gibt) oder ihren Namen; der
  * Schlüssel hier folgt derselben Regel (`exerciseKeyOf`).
  *
+ * AUFWÄRMSÄTZE zählen hier wie im Trainingslog nirgends (`training.ts`):
+ * nicht als Satz, nicht im Volumen, nicht im Wert der Übung. Vorher standen
+ * sie in der Zusammenfassung mit drin, und dieselbe Einheit hatte nach dem
+ * Training ein anderes Volumen als danach im Log (R11.5).
+ *
  * Rein: kein React, kein Speicher, keine Uhr.
  */
 import { judgeChange, typicalErrorOfSeries, type ChangeJudgement } from '@/domain/change'
-import { E1RM_RELIABLE_MAX_REPS, e1rm } from '@/domain/training'
+import { E1RM_RELIABLE_MAX_REPS, e1rm, isWorkSet } from '@/domain/training'
 import type { SetLogEntry } from '@/domain/setLog'
 import type { StoredWorkout } from '@/lib/store/localStore'
 
@@ -70,7 +75,8 @@ function valueOf(sets: { weightKg: number | null; reps: number | null; rir: numb
 
 export function summarizeSession(sets: SetLogEntry[], history: StoredWorkout[], legacyOf: (id: string) => string | undefined): SessionSummary {
   const groups = new Map<string, { name: string; list: SetLogEntry[] }>()
-  for (const s of sets) {
+  const work = sets.filter(isWorkSet)
+  for (const s of work) {
     const key = exerciseKeyOf(s.exerciseId, s.name, legacyOf)
     const g = groups.get(key) ?? { name: s.name, list: [] }
     g.list.push(s)
@@ -85,7 +91,7 @@ export function summarizeSession(sets: SetLogEntry[], history: StoredWorkout[], 
     for (const w of ordered) {
       const ex = w.exercises.filter((e) => workoutKey(e) === key)
       if (ex.length === 0) continue
-      const v = valueOf(ex.flatMap((e) => e.sets.map((x) => ({ weightKg: x.weightKg, reps: x.reps, rir: x.rir }))))
+      const v = valueOf(ex.flatMap((e) => e.sets.filter(isWorkSet).map((x) => ({ weightKg: x.weightKg, reps: x.reps, rir: x.rir }))))
       if (v && v.metric === now.metric) series.push({ day: w.day, value: v.value })
     }
     const previous = series.at(-1) ?? null
@@ -106,5 +112,5 @@ export function summarizeSession(sets: SetLogEntry[], history: StoredWorkout[], 
       points: series.length + 1,
     })
   }
-  return { sets: sets.length, volumeKg: exercises.reduce((sum, e) => sum + e.volumeKg, 0), exercises }
+  return { sets: work.length, volumeKg: exercises.reduce((sum, e) => sum + e.volumeKg, 0), exercises }
 }

@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, Loader2, X } from 'lucide-react'
-import { criterionVisible, estimateView, featureTally, finishCounter, missingPoints, startCounter, startReps, stepCounter, velocityLossPercent, viewMatches, type CounterState, type Landmark, type RepState } from '@/domain/repCounter'
+import { cameraVelocityLoss, criteriaForSession, estimateView, featureTally, finishCounter, missingPoints, startCounter, startReps, stepCounter, viewMatches, type CounterState, type Landmark, type RepState } from '@/domain/repCounter'
 import type { BodyPoint, CameraExercise } from '@/data/cameraExercises'
 import { planMode } from '@/domain/planMode'
 import { loadPoseDetector, type PoseDetector } from '@/lib/pose'
@@ -35,10 +35,23 @@ import { Row } from '@/components/ui/Row'
  * gespiegelt angezeigt; gerechnet wird auf dem Original.
  *
  * Tempo: je Wiederholung relativ (Grad/s im Hochweg), als Balken und als
- * Tempoverlust im Satz. Kein Vergleich zwischen Tagen, keine Last-Empfehlung.
+ * Tempoverlust im Satz — nur gegen den Messfehler (`cameraVelocityLoss`,
+ * Regel 7). Kein Vergleich zwischen Tagen, keine Last-Empfehlung.
+ *
+ * Zeitbasis: neue Kamerabilder über `requestVideoFrameCallback` (Aufnahme-
+ * zeitpunkt, wo der Browser ihn nennt), sonst jedes Bild der Bildwieder-
+ * holung. So wird jedes Kamerabild genau einmal erkannt (vorher lief die
+ * Erkennung bei 60/120 Hz Bildschirm doppelt auf demselben Bild).
+ *
+ * Urteile (Kriterium mit Quelle, nur Vorschau) nur, wenn die Aufstellhilfe
+ * erfüllt war; «Ohne Haken zählen» zählt, urteilt aber nicht.
+ *
+ * Bricht die Kamera ab (Berechtigung entzogen, anderes Programm, Gerät
+ * gesperrt), sagt der Zähler das; bisher gezählte Wiederholungen lassen sich
+ * noch übernehmen.
  */
 
-type Stage = 'loading' | 'denied' | 'unsupported' | 'setup' | 'counting'
+type Stage = 'loading' | 'denied' | 'unsupported' | 'setup' | 'counting' | 'lost'
 
 /** So lange müssen alle Haken grün sein, bevor die Zählung startet (ms). */
 const READY_MS = 1500
@@ -80,7 +93,9 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
   const readyRef = useRef<() => void>(() => {})
   readyRef.current = () => speak(t('workout.camera.say.ready'), locale)
   const mode = planMode(import.meta.env?.VITE_TRAINING_PLAN)
-  const criteria = rule.criteria.filter((c) => criterionVisible(c, mode))
+  // Aufstellhilfe erfüllt (alle Haken grün) — Voraussetzung für Urteile.
+  const [setupPassed, setSetupPassed] = useState(false)
+  const criteria = criteriaForSession(rule, mode, setupPassed)
   const criteriaRef = useRef(criteria)
   criteriaRef.current = criteria
   useWakeLock(stage === 'setup' || stage === 'counting')
@@ -92,6 +107,8 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
     let stopped = false
     let readySince: number | null = null
     let lastHip: { x: number; y: number } | null = null
+    let lastTime = -Infinity
+    let frameTime: 'capture' | 'callback' | null = null
     counter.current = startCounter(rule)
     const sampler = document.createElement('canvas')
     sampler.width = 32
@@ -141,11 +158,27 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
       }
     }
 
-    const loop = () => {
+    // Ein Kamerabild genau einmal: mit Bild-Rückruf (Zeitpunkt der Aufnahme,
+    // sonst des Rückrufs — je Sitzung eine Quelle), sonst je Bildwiederholung.
+    const rvfc = (v: HTMLVideoElement | null) => (v as (HTMLVideoElement & { requestVideoFrameCallback?: (cb: (now: number, meta: { captureTime?: number }) => void) => number }) | null)?.requestVideoFrameCallback?.bind(v)
+    const schedule = () => {
+      if (stopped) return
+      const req = rvfc(video.current)
+      if (req)
+        req((now, meta) => {
+          frameTime ??= typeof meta?.captureTime === 'number' ? 'capture' : 'callback'
+          loop(frameTime === 'capture' && typeof meta?.captureTime === 'number' ? meta.captureTime : now)
+        })
+      else raf = requestAnimationFrame(() => loop(performance.now()))
+    }
+
+    const loop = (stamp: number) => {
       if (stopped) return
       const v = video.current
       if (v && detector && v.readyState >= 2) {
-        const now = performance.now()
+        // Die Erkennung braucht streng steigende Zeitpunkte.
+        const now = stamp > lastTime ? stamp : lastTime + 0.001
+        lastTime = now
         let lm: Landmark[] | null = null
         try {
           lm = detector.detect(v, now)
@@ -167,6 +200,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
             if (now - readySince >= READY_MS) {
               cueCount()
               readyRef.current()
+              setSetupPassed(true)
               setStage('counting')
             }
           } else readySince = null
@@ -183,8 +217,18 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
           setReps((r) => (r.reps === counter.current.reps.reps ? r : counter.current.reps))
         }
       }
-      raf = requestAnimationFrame(loop)
+      schedule()
     }
+
+    // Kamera bricht ab (Berechtigung entzogen, anderes Programm, Gerät gesperrt).
+    const onEnded = () => {
+      if (!stopped) setStage((st) => (st === 'setup' || st === 'counting' ? 'lost' : st))
+    }
+    // Zurück aus dem Hintergrund: manche Browser halten das Video an.
+    const onVisible = () => {
+      if (document.visibilityState === 'visible' && video.current?.paused && video.current.srcObject) video.current.play().catch(() => {})
+    }
+    document.addEventListener('visibilitychange', onVisible)
 
     ;(async () => {
       if (!navigator.mediaDevices?.getUserMedia) {
@@ -201,6 +245,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
         stream.getTracks().forEach((tr) => tr.stop())
         return
       }
+      stream.getVideoTracks().forEach((tr) => tr.addEventListener('ended', onEnded))
       if (video.current) {
         video.current.srcObject = stream
         await video.current.play().catch(() => {})
@@ -213,12 +258,14 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
       }
       if (stopped) return
       setStage('setup')
-      raf = requestAnimationFrame(loop)
+      schedule()
     })()
 
     return () => {
       stopped = true
       cancelAnimationFrame(raf)
+      document.removeEventListener('visibilitychange', onVisible)
+      stream?.getVideoTracks().forEach((tr) => tr.removeEventListener('ended', onEnded))
       stream?.getTracks().forEach((tr) => tr.stop())
     }
   }, [rule])
@@ -234,6 +281,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
     unlockCues(locale)
     cueCount()
     readyRef.current()
+    setSetupPassed(false)
     setStage('counting')
   }
   const last = reps.reps.at(-1)
@@ -241,10 +289,15 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
   const lastLine = last
     ? [
         t('workout.camera.rom', { deg: last.romDeg }),
-        last.eccentricS != null && last.concentricS != null
+        // Dauer nur mit belastbarer Zeit (keine Lücke in der Erkennung).
+        !last.timed
+          ? null
+          : last.eccentricS != null && last.concentricS != null
           ? t('workout.camera.phases', { ecc: fmt(last.eccentricS), con: fmt(last.concentricS) })
           : t('workout.camera.phasesPlain', { a: fmt(last.phase1S), b: fmt(last.upS) }),
-      ].join(' · ')
+      ]
+        .filter(Boolean)
+        .join(' · ')
     : null
   const judged = new Set(criteria.map((c) => c.feature))
   const featureLines = rule.conditions
@@ -254,8 +307,18 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
   const criterionLines = criteria.map((c) => ({ id: c.id, unreviewed: c.review.state !== 'reviewed', tally: featureTally(reps.reps, c.feature) })).filter((c) => c.tally.of > 0)
   const viewHint = rule.view === 'any' ? null : checks.seen === 'unclear' ? t('workout.camera.viewUnclear') : t(`workout.camera.viewWrong.${rule.view}`)
   const setupHint = rule.id.startsWith('pattern_') ? t(`workout.camera.hint.${rule.id.slice('pattern_'.length)}`, { name }) : t(`workout.camera.setupHint.${rule.view}`, { name })
-  const loss = velocityLossPercent(reps.reps)
-  const maxSpeed = Math.max(1, ...reps.reps.map((r) => r.speed))
+  // Rechnet eine kleine künstliche Prüfung: nur, wenn sich die Wiederholungen ändern.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const loss = useMemo(() => cameraVelocityLoss(counter.current), [reps.reps.length, reps.reps.at(-1)?.timed])
+  const lossText =
+    reps.reps.length < 2
+      ? t('workout.camera.lossNone')
+      : !loss || loss.bandPct == null
+        ? t('workout.camera.lossUnknown')
+        : loss.withinNoise
+          ? t('workout.camera.lossNoise', { band: formatNumber(loss.bandPct, locale, 0) })
+          : t('workout.camera.loss', { percent: formatNumber(loss.percent, locale, 0), band: formatNumber(loss.bandPct, locale, 0) })
+  const maxSpeed = Math.max(1, ...reps.reps.filter((r) => r.timed).map((r) => r.speed))
   const bars = Math.max(target ?? 0, reps.reps.length, 1)
 
   return (
@@ -274,11 +337,14 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
           <p className="text-[15px]">{t('workout.camera.loading')}</p>
         </div>
       )}
-      {(stage === 'denied' || stage === 'unsupported') && (
+      {(stage === 'denied' || stage === 'unsupported' || stage === 'lost') && (
         <div className="relative m-auto max-w-sm px-6 text-center" data-testid="camera-unavailable">
-          <p className="text-[16px] font-semibold">{t(stage === 'denied' ? 'workout.camera.denied' : 'workout.camera.unsupported')}</p>
+          <p className="text-[16px] font-semibold">{t(stage === 'denied' ? 'workout.camera.denied' : stage === 'lost' ? 'workout.camera.lost' : 'workout.camera.unsupported')}</p>
           <p className="mt-2 text-[14px] text-ink-secondary">{t('workout.camera.fallback')}</p>
-          <button type="button" onClick={onClose} className="k-action mt-4 min-h-12 px-6 font-semibold">{t('workout.camera.back')}</button>
+          {stage === 'lost' && count > 0 && (
+            <button type="button" onClick={finish} data-testid="camera-lost-done" className="k-action mt-4 min-h-12 px-6 font-semibold">{t('workout.focus.done')} · {count}</button>
+          )}
+          <button type="button" onClick={onClose} className={cn('mt-4 min-h-12 px-6 font-semibold', stage === 'lost' && count > 0 ? 'ml-2 rounded-pill border border-line' : 'k-action')}>{t('workout.camera.back')}</button>
         </div>
       )}
 
@@ -323,10 +389,11 @@ export default function CameraCounter({ rule, name, target, onSet, onClose }: {
               </div>
               <div className="mt-2 flex h-16 items-end gap-1.5" aria-hidden>
                 {Array.from({ length: bars }, (_, i) => reps.reps[i]).map((r, i) =>
-                  r ? <span key={i} className="flex-1 rounded-t-md rounded-b-sm bg-[var(--k-green)]" style={{ height: `${Math.max(12, (r.speed / maxSpeed) * 100)}%` }} /> : <span key={i} className="h-full flex-1 rounded-t-md rounded-b-sm border-2 border-dashed border-line" />,
+                  // Ohne belastbare Zeit (Lücke in der Erkennung): kein Tempobalken, nur ein Platzhalter.
+                  r && r.timed ? <span key={i} className="flex-1 rounded-t-md rounded-b-sm bg-[var(--k-green)]" style={{ height: `${Math.max(12, (r.speed / maxSpeed) * 100)}%` }} /> : r ? <span key={i} className="h-3 flex-1 self-end rounded-sm bg-line" /> : <span key={i} className="h-full flex-1 rounded-t-md rounded-b-sm border-2 border-dashed border-line" />,
                 )}
               </div>
-              <p className="mt-2 text-[13px] text-ink-secondary" data-testid="camera-loss">{loss != null ? t('workout.camera.loss', { percent: loss }) : t('workout.camera.lossNone')}</p>
+              <p className="mt-2 text-[13px] text-ink-secondary" data-testid="camera-loss">{lossText}</p>
               {lastLine && <p className="mt-1 text-[13px] text-ink-secondary" data-testid="camera-last">{t('workout.camera.lastRep', { text: lastLine })}</p>}
               {featureLines.map((f) => (
                 <p key={f.id} className="mt-1 text-[13px] text-ink-secondary" data-testid={`camera-feature-${f.id}`}>{t('workout.camera.tally', { feature: t(`workout.camera.feature.${f.id}`), yes: f.tally.yes, of: f.tally.of })}</p>

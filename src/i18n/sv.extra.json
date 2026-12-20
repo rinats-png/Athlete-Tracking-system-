@@ -2352,6 +2352,7 @@
     "omit": {
       "frame_rate": "Visas inte: kräver minst {{min}} bilder/s, den här videon har {{fps}}.",
       "seek_timing": "Visas inte: den här webbläsaren ger inga tidsstämplar för bilderna.",
+      "oblique": "Visas inte: kameran stod snett mot löpriktningen, vinkeln skulle bli för liten.",
       "too_few_contacts": "Visas inte: för få säkert upptäckta kontakter.",
       "no_speed": "Bara med hastighet (löpband eller GPS) – fyll i ovan."
     },
@@ -4529,6 +4530,7 @@
       "loading": "Kamera och igenkänning laddas …",
       "denied": "Ingen åtkomst till kameran.",
       "unsupported": "Igenkänningen fungerar inte på den här enheten.",
+      "lost": "Kameran avbröts.",
       "fallback": "Räkna själv som vanligt och fyll i repetitionerna.",
       "back": "Tillbaka till setet",
       "setupTitle": "Ställ in kameran",
@@ -4550,8 +4552,10 @@
       "ofTarget": "av {{target}} rep.",
       "tempo": "Tempo per repetition · relativt",
       "estimate": "Uppskattning",
-      "loss": "Tempoförlust i setet hittills −{{percent}} %. En jämförelse med andra dagar kommer först när ditt mätfel är känt.",
+      "loss": "Tempoförlust i setet hittills −{{percent}} % (mätfel ±{{band}} procentenheter). En jämförelse med andra dagar kommer först när ditt mätfel är känt.",
       "lossNone": "Tempot visas från andra repetitionen.",
+      "lossNoise": "Skillnaden ligger hittills inom mätfelet (±{{band}} procentenheter) – ingen tempoförlust syns.",
+      "lossUnknown": "Tempoförlusten kan inte bestämmas: för få säkert igenkända bilder.",
       "startTitle": "Kameran räknar",
       "startIntro": "Välj en övning. Telefonen på golvet, gör setet — kameran räknar repetitionerna.",
       "pattern": {

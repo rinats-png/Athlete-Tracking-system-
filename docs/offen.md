@@ -40,7 +40,7 @@ Stand und Belege: `docs/redesign.md` (Aufgaben R0–R10, Abschnitte «Abnahme»,
 | Wartet auf dich | Warum |
 |---|---|
 | Fachliche Abnahme aller 128 Freisteller durch einen Trainer: Abnahmeseite `design/redesign/r11/abnahme/index.html` (Urteil je Motiv, JSON-Export), Befunde `docs/r11/bildabnahme.md` | bisher nur KI-Sichtprüfung (A 92 · B 36), keine Expertenfreigabe |
-| `EX_STR_ACC_033`: Name «Hip Thrust Maschine/Sissy Squat», Inhalt Kabel-Beinbeuger — was ist gemeint? | Bild zeigt den Inhalt; Registry fachlich klären |
+| Übungskatalog (R11.2): Goblet-Squat-Dublette `EX_STR_ACC_021` / `EX_KB_082` zusammenführen (Alias) oder eine ausblenden? Fachliche Abnahme der offenen Punkte in `docs/r11/uebungskatalog-pruefung.md` §6 | `EX_STR_ACC_033` ist entschieden (Inhalt = Beinbeuger stehend am Kabel, Kennung bleibt); 54 Korrekturen sind Entwurf ohne Trainerfreigabe |
 | Merge in den Hauptzweig und Deployment | nur mit gesonderter Freigabe |
 
 | Wartet auf mich | Stand |

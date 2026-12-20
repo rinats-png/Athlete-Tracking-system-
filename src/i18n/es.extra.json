@@ -2352,6 +2352,7 @@
     "omit": {
       "frame_rate": "No se muestra: requiere al menos {{min}} fotogramas/s, este vídeo tiene {{fps}}.",
       "seek_timing": "No se muestra: este navegador no da las marcas de tiempo de los fotogramas.",
+      "oblique": "No se muestra: la cámara estaba en diagonal respecto a la dirección de carrera y el ángulo saldría demasiado pequeño.",
       "too_few_contacts": "No se muestra: muy pocos contactos detectados con fiabilidad.",
       "no_speed": "Solo con velocidad (cinta o GPS): introdúcela arriba."
     },
@@ -4529,6 +4530,7 @@
       "loading": "Cargando cámara y detección …",
       "denied": "Sin acceso a la cámara.",
       "unsupported": "La detección no funciona en este dispositivo.",
+      "lost": "La cámara se ha interrumpido.",
       "fallback": "Cuenta tú mismo como siempre y anota las repeticiones.",
       "back": "Volver a la serie",
       "setupTitle": "Colocar la cámara",
@@ -4550,8 +4552,10 @@
       "ofTarget": "de {{target}} rep.",
       "tempo": "Velocidad por repetición · relativa",
       "estimate": "Estimación",
-      "loss": "Pérdida de velocidad en la serie hasta ahora −{{percent}} %. La comparación con otros días llega cuando se conozca tu error de medición.",
+      "loss": "Pérdida de velocidad en la serie hasta ahora −{{percent}} % (error de medición ±{{band}} puntos porcentuales). La comparación con otros días llega cuando se conozca tu error de medición.",
       "lossNone": "La velocidad aparece a partir de la segunda repetición.",
+      "lossNoise": "Hasta ahora la diferencia está dentro del error de medición (±{{band}} puntos porcentuales): no se aprecia pérdida de velocidad.",
+      "lossUnknown": "No se puede determinar la pérdida de velocidad: muy pocos fotogramas reconocidos con seguridad.",
       "startTitle": "La cámara cuenta",
       "startIntro": "Elige un ejercicio. Teléfono en el suelo, haz la serie — la cámara cuenta las repeticiones.",
       "pattern": {

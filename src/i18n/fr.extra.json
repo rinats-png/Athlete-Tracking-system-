@@ -2352,6 +2352,7 @@
     "omit": {
       "frame_rate": "Non affiché : il faut au moins {{min}} images/s, cette vidéo en a {{fps}}.",
       "seek_timing": "Non affiché : ce navigateur ne fournit pas l'horodatage des images.",
+      "oblique": "Non affiché : la caméra était de biais par rapport à la direction de course, l’angle serait trop petit.",
       "too_few_contacts": "Non affiché : trop peu de contacts détectés de façon fiable.",
       "no_speed": "Seulement avec la vitesse (tapis ou GPS) – à saisir ci-dessus."
     },
@@ -4529,6 +4530,7 @@
       "loading": "Chargement de la caméra et de la détection …",
       "denied": "Pas d’accès à la caméra.",
       "unsupported": "La détection ne fonctionne pas sur cet appareil.",
+      "lost": "La caméra a été interrompue.",
       "fallback": "Compte toi-même comme d’habitude et saisis les répétitions.",
       "back": "Retour à la série",
       "setupTitle": "Installer la caméra",
@@ -4550,8 +4552,10 @@
       "ofTarget": "sur {{target}} rép.",
       "tempo": "Vitesse par répétition · relative",
       "estimate": "Estimation",
-      "loss": "Perte de vitesse dans la série jusqu’ici −{{percent}} %. Une comparaison avec d’autres jours ne viendra qu’une fois ton erreur de mesure connue.",
+      "loss": "Perte de vitesse dans la série jusqu’ici −{{percent}} % (erreur de mesure ±{{band}} points de pourcentage). Une comparaison avec d’autres jours ne viendra qu’une fois ton erreur de mesure connue.",
       "lossNone": "La vitesse apparaît à partir de la deuxième répétition.",
+      "lossNoise": "Jusqu’ici, la différence reste dans l’erreur de mesure (±{{band}} points de pourcentage) – aucune perte de vitesse n’est visible.",
+      "lossUnknown": "Perte de vitesse impossible à déterminer : trop peu d’images reconnues avec certitude.",
       "startTitle": "La caméra compte",
       "startIntro": "Choisis un exercice. Téléphone au sol, fais ta série — la caméra compte les répétitions.",
       "pattern": {

@@ -85,7 +85,8 @@ if (!cmd) {
       const t = table(l, a)
       const next = Object.fromEntries(Object.entries(t).filter(([k]) => keep.has(k)))
       mkdirSync(join(lib, 'i18n', l), { recursive: true })
-      writeFileSync(tablePath(l, a), JSON.stringify(next, null, 1) + '\n')
+      // Format der Tabellen im Repo: ein Eintrag je Zeile, ohne Einrückung (sonst ändert jedes «prune» alle Zeilen).
+      writeFileSync(tablePath(l, a), JSON.stringify(next, null, 1).replace(/^ /gm, '') + '\n')
     }
   }
 } else {

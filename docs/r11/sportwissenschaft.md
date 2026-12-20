@@ -511,3 +511,25 @@ Quelle tragen (`libraryPlanUsable`), auch über den Direktlink.
     `analytics`, `insights` (71 Fälle).
 - Logikanteile ebenfalls grün: `disciplines`, `derive`, `runMetrics`,
   `rating`, `classification`, `validation`, `fuelRules`, `trainingEngine`.
+
+## Nachtrag bei der Integration (Koordinator)
+
+Diese Prüfung lief versehentlich auf dem Ausgangsstand `fcb5f5c`, also vor dem Umbau R0–R10. Beim
+Zusammenführen in `kydon-redesign` (Merge `9f6d494`) habe ich jeden Befund am aktuellen Code nachgeprüft:
+
+- **Regel 7, Analysetabellen (`AnalysisScreen.tsx`):** Im aktuellen Stand erfüllt. Die Tabellen färben nur,
+  wenn die Veränderung über `typicalErrorPercent × DETECTION_FACTOR` liegt; ohne bekannten Messfehler steht
+  dort «keine Aussage». Den Konflikt habe ich zugunsten des aktuellen Codes gelöst; die
+  `changeBeyondError`-Variante wurde dort nicht übernommen.
+- **Regel 7, `flags.ts` (feste 5 %):** Im aktuellen Stand war die Regel noch verletzt. Die Korrektur aus
+  diesem Paket ist übernommen.
+- **Trendwort «verbessert/verschlechtert» (`analytics.ts`):** Im aktuellen Stand schon erfüllt. `trendFor`
+  urteilt über `judgeChange` gegen den eigenen Messfehler, `unclear` heißt: kein Urteil. Der Punkt ist
+  **erledigt** und nicht mehr offen.
+- **e1RM (`training.ts`):** Die Grenze von 10 Wiederholungen ist übernommen und mit den Sätzen auf Zeit oder
+  Strecke aus Schema 45 vereinbar gemacht. `setEffort` behandelt `reps = null` als 0, und `hasLoad` schließt
+  solche Sätze vom Bestwert aus.
+- **Regel 11, Bibliothekspläne (`ProgramDetailScreen.tsx`):** übernommen, zusammen mit den aktuellen
+  Bild-Importen.
+
+Zeilenangaben in den Abschnitten oben beziehen sich auf `fcb5f5c`.
