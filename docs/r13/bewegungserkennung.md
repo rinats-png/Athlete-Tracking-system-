@@ -129,3 +129,28 @@ Sichtbarkeit ≥ 0,5 (rechtes Knie 41 % gegenüber 95 % beim zweiten Modell). Di
   gezählt. Es gibt 1 Doppelzählung in 131 Videos.
 - Nicht belegt: Genauigkeit der Winkel, Sätze mit mehreren Wiederholungen, Ermüdung, andere Perspektiven,
   andere Geräte (Rechenzeit), Live-Kamera statt Datei. Die Testgruppe ist offen (gesperrt).
+
+## Multi-View Fitness – reale Verwechslungsmatrix (R13-M)
+
+**Stufe 4 – real, ohne unabhängige Referenz und ohne Wiederholungsmarken.** Ausführlich:
+`verwechslungsmatrix-real.md`, Daten `verwechslungsmatrix-real.json`, Befehl `npm run motion:compare`.
+
+| | |
+|---|---|
+| Stand | 2026-12-20, echter App-Code (Benchmark-Laufzeit), alle 24 Kamera-Regeln über jedes Video |
+| Stichprobe | 153 Videos, 8 Personen, 7 Übungen × 3 Ansichten; Entwicklung 73 (4 Personen), Kalibrierung 21 (1), **Test 59 (3), einmal nach Einfrieren** |
+| Ausgeschlossen | 67 Videos aus 33 Gruppen gleicher Datei mit widersprüchlichen Labels |
+| Erkennung | lite, CPU, 640 × 480 eingepasst, Dekodierung «abspielen» (bildgenaues Suchen 4,5-mal langsamer) |
+| Referenz | nur Original-Datensatzlabels (Übung, Ansicht); keine Zählreferenz |
+
+Kernzahlen (Test, 59 Videos): fremde Paare mit Zählung 35/162 (Entwicklung + Kalibrierung 45/162);
+Negativkontrollen (Seitbeuge, Trizepsstrecken ohne KYDON-Regel) zählen in 9 von 17 Videos; eigene Regel in der
+unterstützten Ansicht zählt in 16 von 18 Videos; Präzision je Video 29 % (`bent_over_row`) bis 100 % (`front_squat`).
+Stärkste Verwechslung: Schulterdrücken und Trizepsstrecken → `lat_pulldown` (5/7 bzw. 5/8 Videos).
+Perspektiverkennung (`estimateView`): seitlich und frontal 81–97 % richtig, nie vertauscht; diagonal schwankt stark
+(Entwicklung + Kalibrierung 20/33 als frontal, Test 16/20 als unklar).
+Abgleich mit der synthetischen Matrix: alle 6 synthetisch auffälligen Paare real bestätigt, keines nur synthetisch;
+real zusätzlich vor allem die Hüftregeln (`deadlift`, `hip_hinge`, `kettlebell_swing`) bei Rudern, Kniebeuge, Seitbeuge.
+
+Real belegt: Die Regeln trennen fremde Übungen mit ähnlichem Gelenkmuster **nicht** zuverlässig; Fehlzählungen sind
+real der Hauptfehler, nicht das Übersehen. Nicht belegt: Anzahl je Satz, Winkelgenauigkeit, Echtgerät.
