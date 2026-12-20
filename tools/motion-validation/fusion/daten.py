@@ -97,15 +97,29 @@ def lade_clip(e: dict) -> Clip | None:
     )
 
 
+STAND = AUSGABE / "clipliste.json"
+
+
 def lade_alle(endtest: bool = False) -> tuple[list[Clip], int]:
-    """Alle vorhandenen Entwicklungs-Clips; zweiter Wert = Zahl der Einträge ohne R13-P-Ergebnis."""
+    """Alle vorhandenen Entwicklungs-Clips; zweiter Wert = Zahl der Einträge ohne R13-P-Ergebnis.
+
+    Der Bestand wird beim ersten Lauf in `clipliste.json` eingefroren, damit alle Verfahren (A–E) auf
+    identischen Folgen rechnen, auch wenn R13-P währenddessen weitere Ergebnisse schreibt. Neuer Stand:
+    Datei löschen und alle Verfahren neu rechnen.
+    """
+    frei = set(json.loads(STAND.read_text())["ids"]) if STAND.exists() and not endtest else None
     clips, fehlend = [], 0
     for e in eintraege(endtest):
+        if frei is not None and e["id"] not in frei:
+            fehlend += 1
+            continue
         c = lade_clip(e)
         if c is None:
             fehlend += 1
         else:
             clips.append(c)
+    if frei is None and not endtest:
+        schreibe_json(STAND, {"ids": sorted(c.id for c in clips), "anzahl": len(clips)})
     return clips, fehlend
 
 

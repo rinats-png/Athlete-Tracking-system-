@@ -38,8 +38,9 @@ VARIANTEN = {
     "syn": dict(quellen=("synthetisch",), kanaele=32, dil=(1, 2, 4, 8, 16)),
     "real+syn-gross": dict(quellen=("real", "zusammengesetzt", "fremd_real", "synthetisch"), kanaele=64, dil=(1, 2, 4, 8, 16, 32)),
 }
-FENSTER = 128
+FENSTER = 96
 TEMPI = (0.8, 1.0, 1.25)
+STAPEL = 16
 
 
 def vorbereiten(f, tempo: float = 1.0) -> dict:
@@ -154,7 +155,7 @@ def trainiere_falte(tr, va, cfg, seed, epochen, schritte, threads, val_alle: int
         model.train()
         summe = 0.0
         for _ in range(schritte):
-            x, a, p = st.ziehe(32)
+            x, a, p = st.ziehe(STAPEL)
             loss = verlust(model(x), a, p)
             opt.zero_grad()
             loss.backward()
