@@ -1,0 +1,1113 @@
+{
+ "format": "kydon.netzprotokoll.supabase",
+ "version": 1,
+ "hinweis": "Simulation mit Chromium und Stub-Sitzung (kein echtes Konto, kein echter Dienst). Protokolliert werden nur Methode, Host, Pfad (ohne Abfrage), Zeitpunkt, Auslöser-Quelle. Keine Zugangsdaten, keine Körper, keine Abfrageparameter.",
+ "build": {
+  "vorher": "146a812-ähnlich, Stand 30ded73 vor der Änderung (Bau ac873a0befb9)",
+  "nachher": "Stand 30ded73 + Messbetrieb-Sperre (Prüfbau mit Quellkarte)"
+ },
+ "szenarien": [
+  {
+   "name": "konto-sync-aus",
+   "beschreibung": "angemeldet (Testkonto, Stub), Abgleich aus, Einwilligung verweigert",
+   "vorher": {
+    "seiten": [
+     "/",
+     "/profil",
+     "/profil/pruefmodus"
+    ],
+    "anfragen_ohne_preflight": 9,
+    "anfragen": [
+     {
+      "seite": "/",
+      "zeit_ms": 891,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/",
+      "zeit_ms": 891,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/",
+      "zeit_ms": 891,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/",
+      "zeit_ms": 892,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5366,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5370,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5370,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5372,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5504,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5504,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5504,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/rest/v1/rpc/push_my_athletes",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5505,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5505,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5505,
+      "methode": "POST",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/rest/v1/rpc/push_my_athletes",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil/pruefmodus",
+      "zeit_ms": 17572,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil/pruefmodus",
+      "zeit_ms": 17573,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil/pruefmodus",
+      "zeit_ms": 17573,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil/pruefmodus",
+      "zeit_ms": 17574,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     }
+    ]
+   },
+   "nachher": {
+    "seiten": [
+     "/",
+     "/profil",
+     "/profil/pruefmodus"
+    ],
+    "anfragen_ohne_preflight": 7,
+    "anfragen": [
+     {
+      "seite": "/",
+      "zeit_ms": 1152,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/",
+      "zeit_ms": 1163,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/",
+      "zeit_ms": 1167,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/",
+      "zeit_ms": 1167,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5755,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5758,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5758,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5758,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5866,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5869,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5870,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5870,
+      "methode": "POST",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/rest/v1/rpc/push_my_athletes",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5875,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5876,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/rest/v1/rpc/push_my_athletes",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     }
+    ]
+   }
+  },
+  {
+   "name": "konto-sync-an",
+   "beschreibung": "angemeldet, Abgleich an, Einwilligung verweigert",
+   "vorher": {
+    "seiten": [
+     "/",
+     "/profil",
+     "/profil/pruefmodus"
+    ],
+    "anfragen_ohne_preflight": 9,
+    "anfragen": [
+     {
+      "seite": "/",
+      "zeit_ms": 1171,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/",
+      "zeit_ms": 1171,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/",
+      "zeit_ms": 1174,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/",
+      "zeit_ms": 1174,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5956,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5959,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5959,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5959,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 6094,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 6094,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 6098,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 6098,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 6098,
+      "methode": "POST",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/rest/v1/rpc/push_my_athletes",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 6110,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/rest/v1/rpc/push_my_athletes",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil/pruefmodus",
+      "zeit_ms": 18255,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil/pruefmodus",
+      "zeit_ms": 18255,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil/pruefmodus",
+      "zeit_ms": 18260,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil/pruefmodus",
+      "zeit_ms": 18261,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     }
+    ]
+   },
+   "nachher": {
+    "seiten": [
+     "/",
+     "/profil",
+     "/profil/pruefmodus"
+    ],
+    "anfragen_ohne_preflight": 7,
+    "anfragen": [
+     {
+      "seite": "/",
+      "zeit_ms": 1272,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/",
+      "zeit_ms": 1272,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/",
+      "zeit_ms": 1274,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/",
+      "zeit_ms": 1274,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5943,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5943,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5943,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5943,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 6070,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 6070,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 6070,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 6070,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 6071,
+      "methode": "POST",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/rest/v1/rpc/push_my_athletes",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 6074,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/rest/v1/rpc/push_my_athletes",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     }
+    ]
+   }
+  },
+  {
+   "name": "konto-einwilligung-sync-an",
+   "beschreibung": "angemeldet, Abgleich an, Einwilligung erteilt",
+   "vorher": {
+    "seiten": [
+     "/",
+     "/profil",
+     "/profil/pruefmodus"
+    ],
+    "anfragen_ohne_preflight": 13,
+    "anfragen": [
+     {
+      "seite": "/",
+      "zeit_ms": 955,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/",
+      "zeit_ms": 957,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/",
+      "zeit_ms": 958,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/",
+      "zeit_ms": 958,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/",
+      "zeit_ms": 958,
+      "methode": "POST",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/functions/v1/track",
+      "typ": "Ping",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/",
+      "zeit_ms": 958,
+      "methode": "POST",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/functions/v1/track",
+      "typ": "Ping",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5393,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5393,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5393,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5398,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5398,
+      "methode": "POST",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/functions/v1/track",
+      "typ": "Ping",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5546,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5546,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5547,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5551,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5552,
+      "methode": "POST",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/rest/v1/rpc/push_my_athletes",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5553,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/rest/v1/rpc/push_my_athletes",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil/pruefmodus",
+      "zeit_ms": 17590,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil/pruefmodus",
+      "zeit_ms": 17590,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil/pruefmodus",
+      "zeit_ms": 17590,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil/pruefmodus",
+      "zeit_ms": 17590,
+      "methode": "POST",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/functions/v1/track",
+      "typ": "Ping",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil/pruefmodus",
+      "zeit_ms": 17591,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     }
+    ]
+   },
+   "nachher": {
+    "seiten": [
+     "/",
+     "/profil",
+     "/profil/pruefmodus"
+    ],
+    "anfragen_ohne_preflight": 10,
+    "anfragen": [
+     {
+      "seite": "/",
+      "zeit_ms": 718,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/",
+      "zeit_ms": 719,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/",
+      "zeit_ms": 726,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/",
+      "zeit_ms": 726,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/",
+      "zeit_ms": 726,
+      "methode": "POST",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/functions/v1/track",
+      "typ": "Ping",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/",
+      "zeit_ms": 726,
+      "methode": "POST",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/functions/v1/track",
+      "typ": "Ping",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 4966,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 4966,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 4967,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 4968,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 4968,
+      "methode": "POST",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/functions/v1/track",
+      "typ": "Ping",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5219,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5219,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/rest/v1/rpc/push_my_athletes",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5219,
+      "methode": "GET",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5219,
+      "methode": "POST",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/rest/v1/rpc/push_my_athletes",
+      "typ": "Fetch",
+      "initiator": "script",
+      "fehler": "net::ERR_FAILED"
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5220,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     },
+     {
+      "seite": "/profil",
+      "zeit_ms": 5220,
+      "methode": "OPTIONS",
+      "host": "bsbionvnsvqghaqijmpl.supabase.co",
+      "pfad": "/auth/v1/user",
+      "typ": "Other",
+      "initiator": "preflight",
+      "status": 204
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -23,8 +23,15 @@ const LOKAL = ['127.0.0.1', 'localhost', '[::1]']
  * Netzwächter (Netz-aus-Protokoll): jede Anfrage der Seite nach außen wird abgewiesen und nur mit Hostnamen gezählt.
  * `netz` wird verändert und zurückgegeben. `aktiv: false`, wenn der Browser das Abfangen nicht zulässt.
  */
+export const NETZ_LISTE_MAX = 300
+
+/**
+ * Je abgewiesener Anfrage: Methode, Host, Pfad (ohne Abfrage, ohne Körper) und Zeit seit dem Start des Wächters.
+ * Mehr braucht das Netzprotokoll (docs/r13/netz-audit-supabase.md) nicht, und keine Zugangsdaten.
+ */
 export async function installiereNetzwaechter(context, netz = {}) {
-  Object.assign(netz, { aktiv: false, versuche: 0, blockiert: 0, lokal: 0, hosts: netz.hosts ?? [] })
+  Object.assign(netz, { aktiv: false, versuche: 0, blockiert: 0, lokal: 0, hosts: netz.hosts ?? [], anfragen: netz.anfragen ?? [] })
+  const t0 = Date.now()
   try {
     await context.route('**/*', (route) => {
       const url = new URL(route.request().url())
@@ -35,6 +42,11 @@ export async function installiereNetzwaechter(context, netz = {}) {
       netz.versuche++
       netz.blockiert++
       if (!netz.hosts.includes(url.hostname) && netz.hosts.length < 20) netz.hosts.push(url.hostname)
+      if (netz.anfragen.length < NETZ_LISTE_MAX) {
+        const anfrage = route.request()
+        const methode = typeof anfrage.method === 'function' ? anfrage.method() : String(anfrage.method ?? '')
+        netz.anfragen.push({ zeit_ms: Date.now() - t0, methode, host: url.hostname, pfad: url.pathname })
+      }
       return route.abort()
     })
     netz.aktiv = true

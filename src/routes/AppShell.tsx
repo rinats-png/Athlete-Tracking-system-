@@ -19,6 +19,7 @@ import { useActiveWorkout } from '@/lib/activeWorkout'
 import { useQuickTimer, useQuickTimerOpen } from '@/lib/quickTimer'
 import { useForgottenWorkout } from '@/features/workout/useForgottenWorkout'
 import { onAutoSavedChange, readAutoSaved } from '@/lib/workoutPrefs'
+import { lokalerMessbetrieb, sitzungsaktualisierungAn } from '@/lib/supabase/client'
 
 // Nur nachgeladen, wenn beim Laden etwas zu melden war — das Startpaket
 // bleibt so unter seiner Grenze (tests/loading.spec.ts).
@@ -48,6 +49,10 @@ export function AppShell() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { pathname } = useLocation()
+  // Auf der Prüfseite ruht die Sitzungsaktualisierung (lokaler Messbetrieb, siehe client.ts).
+  useEffect(() => {
+    sitzungsaktualisierungAn(!lokalerMessbetrieb())
+  }, [pathname])
   useOverdueNotice()
   usePushDueSync()
   useTrainingReminders()

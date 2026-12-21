@@ -32,6 +32,8 @@ export interface SupabaseConfig {
  * wie im Browser.
  */
 export function supabaseConfig(): SupabaseConfig | null {
+  // Auf der Prüfseite gibt es kein Projekt (siehe lokalerMessbetrieb): kein Client, kein Zähler, kein Abgleich.
+  if (lokalerMessbetrieb()) return null
   let url: unknown
   let key: unknown
   try {
@@ -48,6 +50,44 @@ export function supabaseConfig(): SupabaseConfig | null {
   return { url: url.trim(), publishableKey: key.trim() }
 }
 
+/**
+ * Lokaler Messbetrieb: die Prüfseite (`/profil/pruefmodus`) misst auf dem Gerät.
+ *
+ * Solange sie offen ist, geht von der App KEINE Anfrage nach außen: kein
+ * Konto-Dienst, keine Sitzungsprüfung, kein Abgleich, keine Nutzungszählung.
+ * Die Sperre hängt am Pfad der Seite, nicht an einem Schalter, der vergessen
+ * werden kann. Alle Zugänge (`getSupabase`, `supabaseConfig` und damit auch
+ * die Zählung) laufen über diese Datei und prüfen sie zuerst.
+ *
+ * Gemessen wird ohnehin ohne Netz (Regel 3); das Netzprotokoll der Prüfung
+ * ist in docs/r13/netz-audit-supabase.md beschrieben.
+ */
+const MESSBETRIEB_PFAD = '/profil/pruefmodus'
+
+export function lokalerMessbetrieb(): boolean {
+  try {
+    if (typeof window === 'undefined' || !window.location) return false
+    const p = window.location.pathname.replace(/\/+$/, '').toLowerCase()
+    return p === MESSBETRIEB_PFAD || p.endsWith(MESSBETRIEB_PFAD)
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Die Sitzungsaktualisierung des Clients ruht auf der Prüfseite.
+ * Ohne Client (noch nie geladen) geschieht nichts.
+ */
+export function sitzungsaktualisierungAn(an: boolean): void {
+  if (!client) return
+  try {
+    if (an) void client.auth.startAutoRefresh()
+    else void client.auth.stopAutoRefresh()
+  } catch {
+    /* Ohne Aktualisierung läuft die Sitzung bis zum Ablauf; kein Fehler für den Menschen. */
+  }
+}
+
 export function isSupabaseConfigured(): boolean {
   return supabaseConfig() != null
 }
@@ -62,6 +102,7 @@ let pending: Promise<SupabaseClient | null> | null = null
  * fehlende Synchronisierung darf die laufende Sitzung nicht beenden.
  */
 export function getSupabase(): Promise<SupabaseClient | null> {
+  if (lokalerMessbetrieb()) return Promise.resolve(null)
   if (client) return Promise.resolve(client)
   const config = supabaseConfig()
   if (!config) return Promise.resolve(null)
