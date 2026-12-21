@@ -15,7 +15,6 @@ export const sv: Dict = {
   'nav.language': 'Språk',
   'nav.login': 'Logga in',
   'cta.start': 'Börja gratis',
-  'cta.startShort': 'Börja',
 
   'hero.eyebrow': 'Prestationsdiagnostik för idrottare och tränare',
   'hero.claim': 'Mät.<br />Jämför.<br /><span class="accent">Utvecklas.</span>',

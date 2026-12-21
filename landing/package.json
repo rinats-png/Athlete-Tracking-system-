@@ -10,7 +10,7 @@
     "qr": "node tools/qr-erzeugen.mjs",
     "test:unit": "node --test tests/unit/*.test.mjs",
     "test": "npm run build && playwright test",
-    "test:lighthouse": "lhci autorun --config=lighthouserc.cjs"
+    "test:lighthouse": "npm run build && lhci autorun --config=lighthouserc.cjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

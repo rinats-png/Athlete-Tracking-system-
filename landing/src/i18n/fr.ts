@@ -15,7 +15,6 @@ export const fr: Dict = {
   'nav.language': 'Langue',
   'nav.login': 'Se connecter',
   'cta.start': 'Commencer gratuitement',
-  'cta.startShort': 'Commencer',
 
   'hero.eyebrow': 'Diagnostic de performance pour athlètes et coachs',
   'hero.claim': 'Mesurer.<br />Comparer.<br /><span class="accent">Progresser.</span>',

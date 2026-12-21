@@ -58,3 +58,7 @@ tools/motion-validation/**/*.rar
 tools/motion-validation/**/*.tar
 tools/motion-validation/**/*.mat
 tools/motion-validation/**/*.part
+
+# Lighthouse-Läufe: Ausgabe eines Laufs, kein Quellstand.
+landing/.lighthouseci/
+landing/lighthouse-bericht/

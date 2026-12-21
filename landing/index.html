@@ -11,6 +11,8 @@
     />
     <meta name="theme-color" content="#F6F4F0" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <!-- Schrift früh laden: der Hero-Text ist das größte Element und wartet sonst auf die CSS-Entdeckung -->
+    <link rel="preload" href="/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="KYDON" />
     <meta property="og:title" content="KYDON — Performance Diagnostics" />
@@ -57,7 +59,7 @@
             </select>
           </label>
           <a class="site-header__login" data-app-link href="https://kydon.app" data-i18n="nav.login">Sign in</a>
-          <a class="btn btn--primary btn--small" data-app-link href="https://kydon.app"><span class="only-wide" data-i18n="cta.start">Start free</span><span class="only-narrow" data-i18n="cta.startShort">Start</span></a>
+          <a class="btn btn--primary btn--small" data-app-link href="https://kydon.app"><span data-i18n="cta.start">Start free</span></a>
         </div>
       </div>
     </header>

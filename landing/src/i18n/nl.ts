@@ -15,7 +15,6 @@ export const nl: Dict = {
   'nav.language': 'Taal',
   'nav.login': 'Inloggen',
   'cta.start': 'Gratis starten',
-  'cta.startShort': 'Starten',
 
   'hero.eyebrow': 'Prestatiediagnostiek voor sporters en coaches',
   'hero.claim': 'Meten.<br />Vergelijken.<br /><span class="accent">Ontwikkelen.</span>',

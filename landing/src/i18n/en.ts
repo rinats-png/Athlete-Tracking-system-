@@ -27,7 +27,6 @@ export const en = {
   'nav.language': 'Language',
   'nav.login': 'Sign in',
   'cta.start': 'Start free',
-  'cta.startShort': 'Start',
 
   'hero.eyebrow': 'Performance diagnostics for athletes and coaches',
   'hero.claim': 'Measure.<br />Benchmark.<br /><span class="accent">Develop.</span>',
