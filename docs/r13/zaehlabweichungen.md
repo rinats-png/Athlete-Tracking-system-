@@ -4,7 +4,7 @@ Stand: 21.12.2026 · Branch `worktree-agent-a5e8e05ec85d162d7` · Basis `854400e
 
 Dieser Bericht untersucht die Zählabweichungen aus `docs/r13/r13-20-modelle.md` und `docs/r13/gleichheit-abweichung.md`. Gegenstand sind nur Entwicklungsvideos (MyDeadlift, Manifest `entwicklung`, 131 Videos). Gesperrte Testvideos wurden nicht geöffnet. Die Fälle sind neutral nach Datei-Hash benannt (F1–F6).
 
-Belegdaten: `tools/motion-validation/zaehlabweichung/belege.json`. Prüffall: `tools/motion-validation/zaehlabweichung/ursachen.test.mjs`. Ohne lokale Daten (`KYDON_DATEN` nicht gesetzt) werden die datenabhängigen Prüfungen mit Begründung übersprungen; die übrigen laufen.
+Belegdaten: `tools/motion-validation/zaehlabweichung/belege.json`. Prüffall: `tools/motion-validation/zaehlabweichung/ursachen.test.mjs`. Fallvergleich je Video (Summen, Erwartung, Vorhersage je Lauf, Gründe, Zählcode-Hash): `docs/r13/zaehlabweichungen-fallvergleich.md` und `.json` (erzeugt durch `tools/motion-validation/zaehlabweichung/fallvergleich.mjs`). Ohne lokale Daten (`KYDON_DATEN` nicht gesetzt) werden die datenabhängigen Prüfungen mit Begründung übersprungen; die übrigen laufen.
 
 ## 1. Fälle
 
