@@ -259,7 +259,9 @@ test.describe('Der Bildschirm', () => {
     // Plus (49) steht auch im Monatsvergleich («… im Jahr») — deshalb die Karte, nicht der Text.
     await expect(page.getByTestId('plan-plus')).toContainText('49 € im Jahr')
     await expect(page.getByTestId('plan-pro')).toContainText('99 € im Jahr')
-    await expect(page.getByText('69 € einmalig')).toBeVisible()
+    // Der Termin-Pass ist nicht im aktiven Verkauf (D04): keine Karte, kein Preis auf der Seite.
+    await expect(page.getByText('69 € einmalig')).toHaveCount(0)
+    await expect(page.getByTestId('plan-termin')).toHaveCount(0)
     await expect(page.getByText('149 € im Jahr')).toBeVisible()
     await expect(page.getByText('349 € im Jahr')).toBeVisible()
     await expect(page.getByText('649 € im Jahr')).toBeVisible()

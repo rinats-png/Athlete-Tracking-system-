@@ -1,0 +1,116 @@
+{
+  "stand": "2026-12-21",
+  "basis": "30ded73 (kydon-redesign)",
+  "hinweis_kennungen": "Die Kennungen G01–G07 kommen im Repo nicht vor. Zugeordnet wurden die sieben Punkte, die docs/produktdoktrin.md §25 vorläufig zurückstellt, in deren Reihenfolge. Bitte bestätigen.",
+  "quellenstatus": "Keine Quelle wurde in dieser Sitzung am Primärtext geprüft. Alle Quellenangaben sind nur als im Repo zitiert gekennzeichnet.",
+  "module": [
+    {
+      "id": "G01",
+      "doktrin": "RED-S Risk Score",
+      "ort": ["src/features/health/EnergyPanel.tsx", "src/domain/health.ts (energyAvailability)"],
+      "aussage": "Energieverfügbarkeit in kcal/kg FFM als Zahl, ohne Schwelle und ohne Einstufung.",
+      "quelle": "Loucks, Kiens, Wright 2011 (EA_SOURCE, im Code zitiert)",
+      "quelle_status": "nicht verifiziert",
+      "risiko": "mittel: Zahl ohne Einordnung kann vom Nutzer als Befund gelesen werden; Trainingsumsatz ist Selbstauskunft.",
+      "entscheidung": "behalten",
+      "begruendung": "Keine Schwelle, kein Score, keine Warnung. Die Zahl ist die Formel aus der Quelle, die Einordnung bleibt beim Menschen.",
+      "betreiber": "Entscheiden, ob die EA-Zahl vor dem Abschluss des RED-S-Konzepts (§25) im Elite-Bereich bleibt. Quelle am Primärtext prüfen."
+    },
+    {
+      "id": "G02",
+      "doktrin": "Cycle Recommendation",
+      "ort": ["src/features/health/DailyPanels.tsx (CyclePanel)", "src/domain/health.ts"],
+      "aussage": "Zyklusdaten werden nur protokolliert. Keine Vorhersage, kein Fruchtbarkeitsfenster.",
+      "quelle": "entfällt (keine Aussage)",
+      "quelle_status": "nicht zutreffend",
+      "risiko": "gering im Ist-Zustand",
+      "entscheidung": "behalten",
+      "begruendung": "Der Code schliesst Vorhersage ausdrücklich aus. Keine Empfehlung im Bildschirm gefunden.",
+      "betreiber": "Keine. Jede spätere Vorhersage braucht §25-Voraussetzungen 1–6."
+    },
+    {
+      "id": "G03",
+      "doktrin": "Weight Cut Risk",
+      "ort": [
+        "src/features/nutrition/FuelingPanels.tsx (weightClass-Hinweis, data-testid fuel-weightclass)",
+        "src/data/fuelRules.ts (combat_weight, combat_extrapolated)",
+        "src/domain/cockpit.ts (Signal weight_change_fast)",
+        "src/features/health/PeakWeekScreen.tsx"
+      ],
+      "aussage": "a) Hinweis zu Wiegen und Abkochen ohne Anleitung, mit Literaturliste. b) Kampfsport-Regel mit 4–7 g KH/kg/Tag. c) Signal «Gewicht ändert sich schnell» bei mehr als 1 % je Woche. d) Peak Week als reines Protokoll.",
+      "quelle": "a) Ricci et al. 2025; Reale, Slater & Burke 2017; Mountjoy et al. 2023. b) Ricci et al. 2025; Thomas et al. 2016. c) keine. d) keine Aussage.",
+      "quelle_status": "a/b: nicht verifiziert, im Repo zitiert. c: keine Quelle, Startwert aus v4.",
+      "risiko": "a: gering, der Text verbietet Anleitung. b: mittel, Zahlen für Kampfsport aus Stellungnahmen, nicht am Primärtext geprüft. c: mittel, eine Gewichtswarnung ohne Beleg kann zu Gewichtsmanipulation anregen.",
+      "entscheidung": "a: behalten. b: behalten, Betreiberprüfung. c: DEAKTIVIERT über Schalter GEWICHTSTREND_SIGNAL_AKTIV = false (src/domain/cockpit.ts). Schieber im Cockpit ausgeblendet. d: behalten.",
+      "begruendung": "c hatte keine Quelle (Hartregel 6). Der Verlauf bleibt im Tagebuch sichtbar. Der Schalter ist umkehrbar; Daten und Schema sind unverändert.",
+      "betreiber": "b: Stellungnahmen am Primärtext prüfen. Entscheiden, ob Kampfsport-Gewichtsklassen überhaupt im Fuel-Bereich bleiben, da das Gewichtsmachen fachlich nicht zu KYDON passt."
+    },
+    {
+      "id": "G04",
+      "doktrin": "Injury Readiness",
+      "ort": ["src/domain/readiness.ts", "src/domain/insights.ts"],
+      "aussage": "Keine Verletzungs-Einstufung gefunden. Die Kommentare schliessen sie ausdrücklich aus.",
+      "quelle": "entfällt",
+      "quelle_status": "nicht zutreffend",
+      "risiko": "gering im Ist-Zustand",
+      "entscheidung": "behalten",
+      "begruendung": "Keine Ausgabe, die eine Freigabe oder ein Verletzungsrisiko nennt.",
+      "betreiber": "Keine, solange §25 gilt."
+    },
+    {
+      "id": "G05",
+      "doktrin": "Medical Readiness",
+      "ort": [],
+      "aussage": "Nicht umgesetzt. Keine Funktion und kein Text im Repo.",
+      "quelle": "entfällt",
+      "quelle_status": "nicht zutreffend",
+      "risiko": "keines",
+      "entscheidung": "behalten (nichts zu tun)",
+      "begruendung": "Nichts im Code, nichts zu deaktivieren.",
+      "betreiber": "Keine."
+    },
+    {
+      "id": "G06",
+      "doktrin": "Laborinterpretation",
+      "ort": ["src/features/health/LabPanel.tsx", "src/data/labMarkers.ts", "src/domain/health.ts (labSeries, labMarkers)"],
+      "aussage": "Laborwerte werden als Verlauf gespeichert. Referenzbereiche schreibt der Nutzer aus seinem Befund ab. Keine Wertung.",
+      "quelle": "Referenzbereiche stammen vom Labor des Nutzers.",
+      "quelle_status": "nicht zutreffend (kein Repo-Referenzwert)",
+      "risiko": "gering; Fehllesung der eigenen Bereiche möglich",
+      "entscheidung": "behalten",
+      "begruendung": "Keine Schwellen oder Ampeln im Code. labMarkers.ts enthält bewusst keine Referenzwerte.",
+      "betreiber": "Keine."
+    },
+    {
+      "id": "G07",
+      "doktrin": "Return-to-Sport-Freigaben",
+      "ort": ["src/data/planTemplates.ts (Kommentar zu Rückkehr nach Pause)"],
+      "aussage": "Nicht umgesetzt. Die Stelle betrifft nur die Trainingsstruktur nach einer Pause.",
+      "quelle": "entfällt",
+      "quelle_status": "nicht zutreffend",
+      "risiko": "keines",
+      "entscheidung": "behalten (nichts zu tun)",
+      "begruendung": "Keine Freigabe im Code.",
+      "betreiber": "Keine."
+    }
+  ],
+  "zielwerte": {
+    "ort": ["src/domain/targetValue.ts", "src/features/diagnostics/TargetAndShare.tsx", "src/domain/rating.ts (RATING_THRESHOLDS)"],
+    "befund": "Die Stufenschwellen 97,7 / 84,1 / 50 / 15,9 / 0 Perzentil sind Standardnormal-Perzentile (Mittelwert ± 0, 1, 2 σ). Das ist eine Konvention, keine Quelle. Der Zielwert wird nur aus mean_sd und percentiles berechnet, nicht aus Bändern. Das Zielwert-Panel erscheint bei jeder Auswertung, nicht nur mit Termin-Pass, obwohl der Code-Kommentar sie dem Termin-Pass zuordnet (targetStandards).",
+    "entscheidung": "behalten",
+    "begruendung": "Die Berechnung ist die Umkehrung der bestehenden Einordnung und macht keine neue Aussage. Die Umkehrung ist mit Tests abgedeckt.",
+    "betreiber": "Stufenbenennung als Konvention ausweisen oder belegen. Entscheiden, ob das Zielwert-Panel ohne Termin-Pass sichtbar bleibt."
+  },
+  "termin_pass": {
+    "entscheidung": "aus dem aktiven Verkauf genommen über Schalter TERMIN_PASS_IM_VERKAUF = false (src/data/pricing.ts)",
+    "geaendert": [
+      "src/data/pricing.ts: Schalter und Funktion verkaufsPlaene(); die Stufe bleibt im Katalog",
+      "src/features/profile/PricingScreen.tsx: Preisseite nutzt verkaufsPlaene()",
+      "src/features/auth/account.ts: Registrierung nutzt verkaufsPlaene()",
+      "src/lib/billing.ts: startCheckout('termin') kehrt ohne Kassenaufruf zurück, solange der Schalter aus ist",
+      "tests/pricing.spec.ts und tests/auth.spec.ts an den Schalter angepasst"
+    ],
+    "unveraendert": "Konzept (docs/preise.md, docs/ausbau.md), Katalogeintrag, Rang in entitlement.ts, Bestandszugänge (athlete_termin), Prüffälle in billing.spec.ts",
+    "offen": "supabase/functions/_shared/stripe.ts und die Edge Function create-checkout lassen athlete_termin weiterhin zu. Der Client-Schalter reicht nicht; der Server braucht dieselbe Sperre. Das braucht einen Deploy und fällt unter D05. Nicht geändert."
+  }
+}

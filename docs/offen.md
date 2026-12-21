@@ -232,3 +232,9 @@ Integriert in `research/kydon-marktanalyse-m1` (gepusht, Stand 710e765): M1 Pake
 | RTMPose-L: Prüfsumme nicht im Katalog; echter Lauf mit `--mit-gross` bricht ab | Betreiber |
 | Echtgerät (Pixel 10 Pro XL, ThinkPad P15): physische Messung, Checkliste `docs/r13/pixel-messpaket-checkliste.md` | extern, nicht simuliert |
 | Impressum-Betreiberfelder leer; Art.-9-Frage; Dritte im Bild; Modellrechte | Betreiber / Juristen |
+
+## Stand 21.12. — Gesundheitsbereich (D02) und Termin-Pass (D04)
+
+- **Erledigt:** Audit G01–G07 in `docs/gesundheit-audit.md` und `.json`. Gewichtstrend-Signal aus über `GEWICHTSTREND_SIGNAL_AKTIV`. Termin-Pass aus dem Verkauf über `TERMIN_PASS_IM_VERKAUF`, Katalog bleibt.
+- **Wartet auf dich:** Zuordnung G01–G07 zu §25 bestätigen (im Repo fehlen die Kennungen). Quellen G01, G03 b am Primärtext prüfen. Zielwert-Panel sichtbar ohne Termin-Pass?
+- **Offen, D05:** Server-Sperre für `athlete_termin` in `create-checkout` (Edge Function, Deploy nötig).

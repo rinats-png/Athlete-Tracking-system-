@@ -1,4 +1,4 @@
-import { ATHLETE_PLANS, COACH_TIERS, type Localized } from '@/data/pricing'
+import { COACH_TIERS, verkaufsPlaene, type Localized } from '@/data/pricing'
 
 /**
  * Das Konto auf diesem Gerät.
@@ -79,7 +79,7 @@ export function plansForRole(role: AccountRole): PlanChoice[] {
           : { key: 'coachPaid', amount: tier.yearlyEur, count: tier.athletesPerYear },
     }))
   }
-  return ATHLETE_PLANS.map((plan) => ({
+  return verkaufsPlaene().map((plan) => ({
     id: plan.id,
     name: plan.name,
     price:
