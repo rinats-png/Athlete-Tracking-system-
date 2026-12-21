@@ -1,0 +1,588 @@
+{
+ "format": "kydon.zaehlabweichung.belege.v1",
+ "stand": "2026-12-21",
+ "datensatz": "mydeadlift",
+ "gruppe": "entwicklung",
+ "staende": [
+  {
+   "id": "S0",
+   "commit": "a1698bb",
+   "version": "1.0.0",
+   "zaehler": "appLandmarks, Zähler ohne Vorverarbeitung",
+   "kalibrierung": "kydon-biomech-cal-1",
+   "referenz": "keine Kennung",
+   "hinweis": "Ausgangsstand der gesicherten Ergebnisse"
+  },
+  {
+   "id": "S1",
+   "commit": "0fb48a5",
+   "version": "1.1.0",
+   "zaehler": "Skelettmodul (stepPipeline), countPrepared",
+   "kalibrierung": "kydon-biomech-cal-2",
+   "referenz": "kydon-refreps-2",
+   "hinweis": "R12.19f: ändert Kalibrierung und Referenz"
+  },
+  {
+   "id": "S2",
+   "commit": "4b23ecd",
+   "version": "1.2.0",
+   "zaehler": "appLandmarks + Zyklus-Ruhe",
+   "kalibrierung": "kydon-biomech-cal-1",
+   "referenz": "kydon-refreps-1",
+   "hinweis": "Zweig ohne Skelettmodul"
+  },
+  {
+   "id": "S3",
+   "commit": "4343aa2",
+   "version": "1.2.0",
+   "zaehler": "appLandmarks + Teilwiederholungsschutz",
+   "kalibrierung": "kydon-biomech-cal-1",
+   "referenz": "kydon-refreps-1",
+   "hinweis": "Gleiche Versionsnummer wie S2, anderer Zählstand"
+  },
+  {
+   "id": "S4",
+   "commit": "c98fb55 (= Zähler von 854400e)",
+   "version": "1.3.0",
+   "zaehler": "Skelettmodul + Zyklus-Ruhe + Teilwiederholungsschutz",
+   "kalibrierung": "kydon-biomech-cal-2",
+   "referenz": "kydon-refreps-2",
+   "hinweis": "Zählercode in 854400e unverändert gegenüber c98fb55"
+  }
+ ],
+ "faelle": [
+  {
+   "id": "F1",
+   "modell": "MoveNet Thunder v4 f16",
+   "datei": "0b3c31c39a78",
+   "eingabe_sha256": "cda0d2e0584641afc25b0e0e5adc1adeee90cc893bc8fe840ba1a904a3b4931f",
+   "eingabe_datei": "_ergebnisse/r13-20h/punkte/movenet-thunder/<datei>.json",
+   "variante": "schwelle (Konfidenz ≥ 0,3)",
+   "vorher": {
+    "stand": "S0",
+    "version": "1.0.0",
+    "ergebnis": [
+     {
+      "anzahl_gezaehlt": 1,
+      "verdict": "counted",
+      "ablehnung": null,
+      "romDeg": 59,
+      "beginn_bild": 10,
+      "umkehr_bild": 83,
+      "ende_bild": 95,
+      "ereignis_s": 3.3
+     }
+    ]
+   },
+   "nachher": {
+    "stand": "S4",
+    "version": "1.3.0",
+    "ergebnis": [
+     {
+      "anzahl_gezaehlt": 0,
+      "verdict": "unassessable",
+      "ablehnung": "unstable",
+      "romDeg": 59,
+      "beginn_bild": 10,
+      "umkehr_bild": 83,
+      "ende_bild": 95,
+      "ereignis_s": null
+     }
+    ]
+   },
+   "vorverarbeitung_nachher": true,
+   "koerperseite": {
+    "vorher": {
+     "0": 20,
+     "1": 4
+    },
+    "wechsel_vorher": 4,
+    "nachher": {
+     "0": 20,
+     "1": 4
+    },
+    "wechsel_nachher": 4
+   },
+   "metriken": {
+    "gelenk_delta": {
+     "bilder": 117,
+     "max": 0.0,
+     "mittel": 0.0,
+     "bilder_ueber_0_02": 0,
+     "bilder_mit_seitentausch": 0
+    },
+    "verwerfung": {
+     "ereignisse": {},
+     "punkte": {}
+    },
+    "konfidenz_fenster": {
+     "roh_median": 0.11,
+     "roh_min": 0.02,
+     "anteil_unter_schwelle_0_3": 0.88
+    },
+    "zyklusruhe_eingabe": {
+     "umfang": 59.4,
+     "quellensprung": 13.0,
+     "mindestumfang": 35,
+     "weg": 92.8,
+     "umkehrungen": 1,
+     "effizienz": 1.28,
+     "quelle": "Instrumentierung der Zyklus-Ruhe-Prüfung (Schalter nur in der Prüfkopie); Werte je Aufruf ausgegeben"
+    }
+   },
+   "versuche": [
+    "V1"
+   ],
+   "ursache": {
+    "status": "belegt",
+    "text": "Zyklus-Ruhe (1.2.0): Quellensprung 13,0° an einem Seitenwechsel des Zählers, Schwelle min(12°; 0,25·59,4°) = 12°; Umfang 59,4° < 2 × 35° (knapp). Ablehnung als «nicht bewertbar: Messung unruhig». Entscheidung liegt 1° über der Schwelle. Die Vorverarbeitung ist hier ohne Wirkung (Koordinatendifferenz 0).",
+    "offen": "Grenzfall (1° Abstand zur Schwelle); die Konfidenz der Knie- und Knöchelpunkte liegt im Zyklusfenster überwiegend unter 0,3."
+   },
+   "dateiname": "0b3c31c39a78162d1d4d208b821b56b9fb5bb9fceeeaaeb69da93cec6be4a9c4.json",
+   "verzeichnis": "_ergebnisse/r13-20h/punkte/movenet-thunder"
+  },
+  {
+   "id": "F2",
+   "modell": "MoveNet Lightning v4 f16",
+   "datei": "6828b5542b93",
+   "eingabe_sha256": "a649ed89f58751ff06dbb927b5e45b682a751748a7ca83c68f53e57e27868be4",
+   "eingabe_datei": "_ergebnisse/r13-20h/punkte/movenet-lightning/<datei>.json",
+   "variante": "schwelle (Konfidenz ≥ 0,3)",
+   "vorher": {
+    "stand": "S0",
+    "version": "1.0.0",
+    "ergebnis": [
+     {
+      "anzahl_gezaehlt": 1,
+      "verdict": "counted",
+      "ablehnung": null,
+      "romDeg": 123,
+      "beginn_bild": 4,
+      "umkehr_bild": 62,
+      "ende_bild": 109,
+      "ereignis_s": 3.736667
+     }
+    ]
+   },
+   "nachher": {
+    "stand": "S4",
+    "version": "1.3.0",
+    "ergebnis": [
+     {
+      "anzahl_gezaehlt": 0,
+      "verdict": "unassessable",
+      "ablehnung": "occluded",
+      "romDeg": 131,
+      "beginn_bild": 1,
+      "umkehr_bild": 62,
+      "ende_bild": 112,
+      "ereignis_s": null
+     }
+    ]
+   },
+   "vorverarbeitung_nachher": true,
+   "bildzeitstempel": {
+    "bild0_ms": 0.0,
+    "bild1_ms": 5.0,
+    "uebrige_abstand_ms": 33.33
+   },
+   "koerperseite": {
+    "vorher": {
+     "0": 106
+    },
+    "nachher": {
+     "0": 106
+    }
+   },
+   "metriken": {
+    "gelenk_delta": {
+     "bilder": 127,
+     "max": 0.0,
+     "mittel": 0.0,
+     "bilder_ueber_0_02": 0,
+     "bilder_mit_seitentausch": 0
+    },
+    "verwerfung": {
+     "ereignisse": {
+      "speed": 1
+     },
+     "punkte": {
+      "rightWrist": 1
+     }
+    },
+    "konfidenz_fenster": {
+     "roh_median": 0.53,
+     "roh_min": 0.21,
+     "anteil_unter_schwelle_0_3": 0.04
+    }
+   },
+   "versuche": [
+    "V2",
+    "V4"
+   ],
+   "ursache": {
+    "status": "belegt",
+    "text": "Bildzeitstempel: Bild 1 liegt 5 ms nach Bild 0 (übrige Abstände 33,3 ms). Die Geschwindigkeitsprüfung des Skelettmoduls bewertet den Sprung und verwirft in Bild 1 den rechten Knöchel bzw. das rechte Knie (Status «rejected», Sichtbarkeit 0), obwohl die Rohkonfidenz 0,52 beträgt. Der Zyklusbeginn verschiebt sich von 0,11 s auf 0,01 s; der Zyklus wird als «verdeckt» abgelehnt. Mit gleichmäßigen Zeitstempeln (Bildindex/30) zählt die Pipeline wieder (130°).",
+    "offen": "Warum die Geschwindigkeitsprüfung nur bei diesem Video auslöst (Abstand 5 ms) und ob andere Aufnahmen mit ungleichmäßigen Zeitstempeln betroffen sind: an den 61 Lightning-Videos ist nur dieses betroffen."
+   },
+   "dateiname": "6828b5542b936345297ed84db8fe9178d0f3a048a04f0833d040ac4e0ac301c1.json",
+   "verzeichnis": "_ergebnisse/r13-20h/punkte/movenet-lightning"
+  },
+  {
+   "id": "F3",
+   "modell": "MediaPipe Pose lite",
+   "datei": "ec553c872134",
+   "eingabe_sha256": "4a65a4bc2220a1274386ea2d6354a8eaa54e02dfc44e5351f869d2a337b802e2",
+   "eingabe_datei": "_sicherung/2026-12-20/mydeadlift/<datei>.json (Rohpunkte der Erkennung)",
+   "variante": "mp (unverändert)",
+   "vorher": {
+    "stand": "S0",
+    "version": "1.0.0",
+    "ergebnis": [
+     {
+      "anzahl_gezaehlt": 1,
+      "verdict": "counted",
+      "ablehnung": null,
+      "romDeg": 148,
+      "beginn_bild": 7,
+      "umkehr_bild": 71,
+      "ende_bild": 149,
+      "ereignis_s": 5.1
+     }
+    ]
+   },
+   "nachher": {
+    "stand": "S4",
+    "version": "1.3.0",
+    "ergebnis": [
+     {
+      "anzahl_gezaehlt": 0,
+      "verdict": null,
+      "ablehnung": null,
+      "ereignis_s": null
+     }
+    ]
+   },
+   "vorverarbeitung_nachher": true,
+   "koerperseite": {
+    "vorher": {
+     "1": 142
+    },
+    "nachher": {
+     "1": 2
+    }
+   },
+   "fehlend_im_fenster": {
+    "vorher": 1,
+    "nachher": 97
+   },
+   "metriken": {
+    "gelenk_delta": {
+     "bilder": 163,
+     "max": 0.0,
+     "mittel": 0.0,
+     "bilder_ueber_0_02": 0,
+     "bilder_mit_seitentausch": 0,
+     "seitentausch_bilder": null,
+     "deckung_seitentausch": 0
+    },
+    "verwerfung": {
+     "ereignisse": {
+      "segment": 153
+     },
+     "punkte": {
+      "rightShoulder": 100,
+      "rightKnee": 100,
+      "rightHip": 78,
+      "rightElbow": 75,
+      "leftKnee": 23,
+      "leftHip": 5
+     }
+    },
+    "konfidenz_fenster": {
+     "bilder": 142,
+     "roh_median": 0.71,
+     "roh_min": 0.31,
+     "roh_ge_05_pipe_lt_05": 121,
+     "gesamt_zeilen": 568
+    }
+   },
+   "versuche": [
+    "V2"
+   ],
+   "ursache": {
+    "status": "belegt",
+    "text": "Verwerfung durch die Segmentprüfung des Skelettmoduls: rechtes Knie (100 Bilder), rechte Schulter (100), rechte Hüfte (78), rechter Ellbogen (75) werden als unplausibel verworfen. Die Verwerfung setzt die Sichtbarkeit auf 0; die Koordinaten bleiben gleich. Im Fenster fehlt das Knie in 97 Bildern (vorher 1); der Zyklus entsteht nicht, daher auch kein Skip-Eintrag.",
+    "offen": "Ob die Segmentprüfung bei dieser Aufnahme falsch verwirft (Schulter/Knie-Abstand) oder die Erkennung falsch liegt, ist nicht geprüft; dazu fehlen Bilder und Sichtprüfung."
+   },
+   "dateiname": "ec553c87213451d79f66ae04ebdfd4378ec847fafe8d9023238d902f8eee40e9.json",
+   "verzeichnis": "_sicherung/2026-12-20/mydeadlift",
+   "eingabe_sha256_aktuell": "8c0fc1c99efdfca1f072858e0d3297609dedd4da84783cd13c7f15f881b472f9",
+   "dateiname_aktuell": "ec553c87213451d79f66ae04ebdfd4378ec847fafe8d9023238d902f8eee40e9.json",
+   "verzeichnis_aktuell": "_ergebnisse/mydeadlift"
+  },
+  {
+   "id": "F4",
+   "modell": "MediaPipe Pose lite",
+   "datei": "0b3c31c39a78",
+   "eingabe_sha256": "9f6600e1fdfe723336766949ac54b60a155bf57ef1ce8f13eebf34d84d5095ed",
+   "eingabe_datei": "_sicherung/2026-12-20/mydeadlift/<datei>.json",
+   "variante": "mp (unverändert)",
+   "vorher": {
+    "stand": "S0",
+    "version": "1.0.0",
+    "ergebnis": [
+     {
+      "anzahl_gezaehlt": 1,
+      "verdict": "counted",
+      "ablehnung": null,
+      "romDeg": 117,
+      "beginn_bild": 18,
+      "umkehr_bild": 49,
+      "ende_bild": 84,
+      "ereignis_s": 2.933333
+     }
+    ]
+   },
+   "nachher": {
+    "stand": "S4",
+    "version": "1.3.0",
+    "ergebnis": [
+     {
+      "anzahl_gezaehlt": 1,
+      "verdict": "counted",
+      "ablehnung": null,
+      "romDeg": 123,
+      "beginn_bild": 18,
+      "umkehr_bild": 50,
+      "ende_bild": 84,
+      "ereignis_s": 2.933333
+     }
+    ]
+   },
+   "vorverarbeitung_nachher": true,
+   "koerperseite": {
+    "vorher": {
+     "0": 67
+    },
+    "wechsel_vorher": 0,
+    "nachher": {
+     "0": 53,
+     "1": 14
+    },
+    "wechsel_nachher": 2
+   },
+   "metriken": {
+    "gelenk_delta": {
+     "bilder": 117,
+     "max": 0.169,
+     "mittel": 0.0171,
+     "bilder_ueber_0_02": 14,
+     "bilder_mit_seitentausch": 14,
+     "seitentausch_bilder": [
+      49,
+      62
+     ],
+     "deckung_seitentausch": 14
+    },
+    "verwerfung": {
+     "ereignisse": {
+      "segment": 3
+     },
+     "punkte": {
+      "leftElbow": 2,
+      "rightAnkle": 1
+     }
+    },
+    "konfidenz_fenster": {
+     "bilder": 67,
+     "roh_median": 0.63,
+     "roh_min": 0.17,
+     "roh_ge_05_pipe_lt_05": 3,
+     "gesamt_zeilen": 268
+    }
+   },
+   "versuche": [
+    "V2"
+   ],
+   "ursache": {
+    "status": "belegt",
+    "text": "Seitentausch der Beine durch die Seitenkorrektur des Skelettmoduls (14 Bilder). Knie- und Fußpunkte werden über den Seitenwechsel vertauscht; dadurch ändert sich der Umfang von 117° auf 123°, der Umkehrpunkt von Bild 49 auf 50. Die Ereigniszeit (2,93 s) bleibt gleich. Die Zuordnung ist vollständig: die Koordinatenänderung tritt nur in den Seitentausch-Bildern auf (14 von 14).",
+    "offen": "Keine; der Seitentausch selbst ist eine Entscheidung der Vorverarbeitung und nicht als Fehler belegt."
+   },
+   "dateiname": "0b3c31c39a78162d1d4d208b821b56b9fb5bb9fceeeaaeb69da93cec6be4a9c4.json",
+   "verzeichnis": "_sicherung/2026-12-20/mydeadlift"
+  },
+  {
+   "id": "F5",
+   "modell": "MediaPipe Pose lite",
+   "datei": "af2d759ec7b7",
+   "eingabe_sha256": "1f2ad616d13e87ceddab86b7dcd2ad41498f009c6ed3187fd876fff7702d2add",
+   "eingabe_datei": "_sicherung/2026-12-20/mydeadlift/<datei>.json",
+   "variante": "mp (unverändert)",
+   "vorher": {
+    "stand": "S0",
+    "version": "1.0.0",
+    "ergebnis": [
+     {
+      "anzahl_gezaehlt": 1,
+      "verdict": "counted",
+      "ablehnung": null,
+      "romDeg": 118,
+      "beginn_bild": 4,
+      "umkehr_bild": 39,
+      "ende_bild": 59,
+      "ereignis_s": 2.1
+     }
+    ]
+   },
+   "nachher": {
+    "stand": "S4",
+    "version": "1.3.0",
+    "ergebnis": [
+     {
+      "anzahl_gezaehlt": 1,
+      "verdict": "counted",
+      "ablehnung": null,
+      "romDeg": 117,
+      "beginn_bild": 4,
+      "umkehr_bild": 43,
+      "ende_bild": 60,
+      "ereignis_s": 2.133333
+     }
+    ]
+   },
+   "vorverarbeitung_nachher": true,
+   "koerperseite": {
+    "vorher": {
+     "0": 56
+    },
+    "wechsel_vorher": 0,
+    "nachher": {
+     "0": 48,
+     "1": 8
+    },
+    "wechsel_nachher": 4
+   },
+   "metriken": {
+    "gelenk_delta": {
+     "bilder": 83,
+     "max": 0.079,
+     "mittel": 0.0064,
+     "bilder_ueber_0_02": 8,
+     "bilder_mit_seitentausch": 8,
+     "seitentausch_bilder": [
+      35,
+      45
+     ],
+     "deckung_seitentausch": 8
+    },
+    "verwerfung": {
+     "ereignisse": {},
+     "punkte": {}
+    },
+    "konfidenz_fenster": {
+     "bilder": 56,
+     "roh_median": 0.69,
+     "roh_min": 0.16,
+     "roh_ge_05_pipe_lt_05": 15,
+     "gesamt_zeilen": 224
+    }
+   },
+   "versuche": [
+    "V2"
+   ],
+   "ursache": {
+    "status": "belegt",
+    "text": "Seitentausch der Beine (8 Bilder, Bild 35–45): gleiche Ursache wie F4. Umfang 118° → 117°, Umkehrpunkt 39 → 43, Ereigniszeit 2,10 s → 2,13 s.",
+    "offen": "Keine."
+   },
+   "dateiname": "af2d759ec7b77cab9fa416bf2d8c38e28eb7cc677e166a1205acca64778f331f.json",
+   "verzeichnis": "_sicherung/2026-12-20/mydeadlift"
+  },
+  {
+   "id": "F6",
+   "modell": "MediaPipe Pose lite",
+   "datei": "4d30300dc64f",
+   "beschreibung": "Ablehnungsgrund wechselt von «occluded» (65°, 1.0.0) zu «fewFrames» (45°, 0–0,17 s, 1.3.0); Zählung bleibt 0.",
+   "ursache": {
+    "status": "belegt",
+    "text": "Pipeline-Verwerfung; ohne Zählwirkung."
+   }
+  }
+ ],
+ "versuche": [
+  {
+   "id": "V1",
+   "name": "Zyklus-Ruhe aus (1.3.0-Stand)",
+   "schalter": "X_NO_STAB",
+   "ergebnis": "F1 wird gezählt (59°, Ereignis 3,3 s); MoveNet Thunder 61 Videos: 42 → 43 (= S0); MediaPipe 131: keine Änderung."
+  },
+  {
+   "id": "V2",
+   "name": "Adapter appLandmarks statt Vorverarbeitung (1.3.0-Stand)",
+   "schalter": "X_LM",
+   "ergebnis": "F2 zählt 123°; F3 zählt 148° (Ereignis 5,1 s); F4 117°; F5 118° (Ereignis 2,10 s). MoveNet Lightning 30: 21 (= S0). Das Gesamtbild auf MediaPipe 131 zeigt V5."
+  },
+  {
+   "id": "V3",
+   "name": "Teilwiederholungsschutz aus (1.3.0-Stand)",
+   "schalter": "X_NO_PARTIAL",
+   "ergebnis": "Keine Änderung auf MediaPipe 131 (102) und den MoveNet-Stichproben (21/20)."
+  },
+  {
+   "id": "V4",
+   "name": "Gleichmäßige Bildzeiten (Bildindex / 30 fps) auf dem Vorverarbeitungs-Stand",
+   "schalter": "X_TSIDX",
+   "ergebnis": "F2 zählt 130° (Ende 3,7 s, Ereignis 3,83 s). MoveNet Lightning 61 Videos: 39 → 40 (= S0)."
+  },
+  {
+   "id": "V5",
+   "name": "Kombination V2 + V1 + V3 (Adapter appLandmarks, ohne Zyklus-Ruhe und ohne Teilwiederholungsschutz)",
+   "schalter": "X_LM + X_NO_STAB + X_NO_PARTIAL",
+   "ergebnis": "Reproduziert S0 auf allen Entwicklungsvideos: MediaPipe 131 = 103 gezählt, 0 Abweichungen je Video (Umfang, Ereignisse, Anzahl); MoveNet Thunder 61 = 43; Lightning 61 = 40."
+  }
+ ],
+ "kriterien_zyklusruhe": {
+  "umfang_faktor": 2,
+  "quellensprung_grad": 12,
+  "quellensprung_anteil": 0.25,
+  "min_effizienz": 0.8,
+  "min_umkehrungen": 2,
+  "quelle": "src/domain/cycleStability.ts (Stand c98fb55)"
+ },
+ "zaehlstaende_modellvergleich": {
+  "mediapipe_lite_131": {
+   "S0": 103,
+   "S1": 102,
+   "S4": 102,
+   "nur_S0_gezaehlt_F3": true
+  },
+  "movenet_thunder_61": {
+   "S0": 43,
+   "S2": 42,
+   "S3": 43,
+   "S1": 43,
+   "S4": 42
+  },
+  "movenet_lightning_61": {
+   "S0": 40,
+   "S1": 39,
+   "S4": 39
+  },
+  "movenet_thunder_30": {
+   "S0": 22,
+   "S2": 21,
+   "S3": 22,
+   "S1": 22,
+   "S4": 21
+  },
+  "movenet_lightning_30": {
+   "S0": 21,
+   "S1": 20,
+   "S4": 20,
+   "S2": 21,
+   "S3": 21
+  }
+ }
+}
