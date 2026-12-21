@@ -1,6 +1,6 @@
 {
   "schema": "kydon.testsperre.aufteilung.v1",
-  "stand": "2026-12-20",
+  "stand": "2026-12-21",
   "hinweis": "Einzige Quelle der Datensatzaufteilung (Entwicklung / Kalibrierung / Test) auf Personen- und Dateiebene. Gelesen ausschließlich von lib/testsperre.mjs. Regeln werden gegen den Pfad relativ zum Datensatzordner geprüft. Gesperrte Gruppen (test, gemischt, unbekannt) haben Vorrang vor Freigabegruppen. Datensätze ohne Eintrag sind gesperrt. Änderungen nur mit Commit und Protokollvermerk. Aliase (Manifestnamen der Werkzeuge) stehen in «aliase».",
   "freigabegruppen": [
     "entwicklung",
@@ -46,7 +46,7 @@
     "A-multiview-fitness": {
       "standard": "unbekannt",
       "regeln": [],
-      "hinweis": "Testgruppe A ist vorzeitig ausgewertet (keine unabhängige Endbewertung). Die Personenliste ist nicht dokumentiert; bis zur Dokumentation ist der gesamte Datensatz gesperrt."
+      "hinweis": "Vorzeitig ausgewertete Testgruppe (Vorfall, siehe vorfall-testgruppe-a.md): Erkennungslauf mit 59 Videos aus 3 Personen (PRJ-A-14, PRJ-A-19, PRJ-A-21). Manifest-Vermerk: Test 8 Personen/322 Videos, Entwicklung 13/483, Kalibrierung 5/170; die Herkunft dieser Trennung ist nicht reproduzierbar (Ableitung aus SHA-256 mit gängigen Varianten nicht bestätigt). 33 Duplikatgruppen (67 Videos) sind nicht als Gate-Regel ausgeschlossen. Daher bleibt der gesamte Datensatz gesperrt, bis Ausschluss und Trennung festgeschrieben sind."
     },
     "C-squat-3d-keypoints": {
       "standard": "entwicklung",
@@ -68,10 +68,11 @@
       "regeln": [
         {
           "gruppe": "test",
-          "muster": "(?<![0-9])0?(5|6|10)(?![0-9])",
-          "grund": "Testgruppe F05/F06/F10 (Muster vorläufig: gegen reale Dateinamen zu prüfen; bis dahin ist F insgesamt gesperrt)"
+          "muster": "_s(0?5|0?6|10)_",
+          "grund": "Testkandidaten F05/F06/F10 (nur Probandennummer): nicht dokumentiert, Herkunft unklar"
         }
-      ]
+      ],
+      "hinweis": "Keine dokumentierte Aufteilung (UI-PRMD gibt keine Trennung vor). Das frühere Muster traf auch Bewegungs- und Episodennummern (5 652 von 8 760 Dateien); korrigiert auf die Probandennummer. Gesamter Datensatz bleibt gesperrt (Zugriffsstatus unklar)."
     },
     "G-gatech-lowerlimb": {
       "standard": "entwicklung",
@@ -96,12 +97,12 @@
           "grund": "Ermüdungs-Testgruppe (S01, S06, S08) bis zur Endauswertung gesperrt"
         }
       ],
-      "hinweis": "Entwicklungs- und Kalibrierungspersonen sind hier nicht dokumentiert; bis dahin ist der Datensatz gesperrt."
+      "hinweis": "Dokumentierte Trennung (split-m.json, Seed 20261220, am 21.12.2026 reproduziert): Entwicklung S02 S03 S04 S05 S09 S11; Kalibrierung S07 S10; Test S01 S06 S08. Test einmal nach dem Einfrieren ausgewertet (historisch). Vor der Ziehung Formatprüfung an S01. Freigabe von Entwicklung und Kalibrierung im Gate: offene Entscheidung (Prüffall «M-Rest ist gesperrt»)."
     },
     "N-arkit-vicon": {
       "standard": "unbekannt",
       "regeln": [],
-      "hinweis": "Testgruppe N: Personenliste nicht dokumentiert; Datensatz gesperrt."
+      "hinweis": "Dokumentierte Trennung (split-n.json, reproduziert am 21.12.2026): Entwicklung Sub0 Sub2 Sub3 Sub7 Sub8; Kalibrierung Sub1 Sub6; Test Sub4 Sub5 Sub9 (einmal ausgewertet, bereits ausgewertete Testgruppe). Gate-Freigabe von Entwicklung und Kalibrierung: offene Entscheidung (Prüffall «N und P sind bis zur dokumentierten Personenliste gesperrt»)."
     },
     "O-dvj-vr": {
       "standard": "entwicklung",
@@ -111,7 +112,7 @@
     "P-freemocap-validation": {
       "standard": "unbekannt",
       "regeln": [],
-      "hinweis": "Testgruppe P: Personenliste nicht dokumentiert; Datensatz gesperrt."
+      "hinweis": "Dokumentierte Trennung (split-p.json, reproduziert am 21.12.2026): Entwicklung sub-002 sub-005 sub-006; Kalibrierung sub-004; Test sub-001 sub-003 (einmal ausgewertet, bereits ausgewertete Testgruppe). Vor der Ziehung geöffnet: sub-001 Schema und Metadaten, sub-002 Schlüsselnamen. Gate-Freigabe von Entwicklung und Kalibrierung: offene Entscheidung (Prüffall «N und P sind bis zur dokumentierten Personenliste gesperrt»)."
     },
     "Q-sana-landmarks": {
       "standard": "entwicklung",
