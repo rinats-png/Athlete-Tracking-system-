@@ -1,0 +1,27 @@
+id;titel;url;veroeffentlicht;abgerufen;geo;methodik;einschraenkung;stufe;verwendet_in
+id;titel;url;veroeffentlicht;abgerufen;geo;methodik;einschraenkung;stufe;verwendet_in
+A01;Funktionsmatrix R12.1b (190 Einträge);docs/r12/funktionsmatrix.json;2026-12-20;2026-12-21;Repo (kydon-redesign b005f1d);Ablaufprüfungen je Funktion, Zustände 0–5;Stand vor R13.22, Zustand ist kein Genauigkeitsnachweis;D;Paket A Abschnitt 5 und 8
+A02;R13-Status (Kamera, Datensätze, Pakete);docs/r13/status.md;2026-12-20;2026-12-21;Repo;Paketstatus und Kennzahlen;Teils Zwischenstände, R13-Q steht aus;D;Paket A Abschnitt 4
+A03;Bewegungserkennung an realen Aufnahmen (MyDeadlift);docs/r13/bewegungserkennung.md;2026-12-20;2026-12-21;Repo;131 Entwicklungsvideos, 5 Personen, Stufe 4;Nur Entwicklungsdaten, Referenz ist Datensatzaufbau (je Video eine Wiederholung);D;Paket A Abschnitt 4.2
+A04;R13.20-V Mehrfachsätze und Negativbeispiele;docs/r13/r13-20-mehrfach.md;2026-12-20;2026-12-21;Repo;Markerdaten auf Handykamera projiziert;Keine Videos, Posenfehler nicht gemessen;D;Paket A Abschnitt 4.4
+A05;R13-B Kniebeugen bis Ermüdung (Auswertung);docs/r13/ermuedung-kniebeuge.md;2026-12-20;2026-12-21;Repo;Marker, Kraftplatten, Wiederholungsmarken der Autoren;Keine Videos, nur nachgelagerte Logik;D;Paket A Abschnitt 4.5
+A06;R13-B Referenzqualität und Drop Jump;docs/r13/referenzqualitaet.md;2026-12-20;2026-12-21;Repo;Marker gegen Kraftplatte;Keine Videos, nicht übertragbar auf Kamera;D;Paket A Abschnitt 4.6
+A07;Zenodo 23979972 (Ermüdungs-Kniebeugen, Datensatz der Autoren, CC BY 4.0);DOI 10.5281/zenodo.23979972 (laut docs/r13/ermuedung-kniebeuge.md, nicht abgerufen);U;nicht abgerufen;U;Marker 100 Hz, Kraftplatten, Wiederholungsmarken;Nicht selbst heruntergeladen oder geprüft;A;Paket A Abschnitt 4.5
+A08;R12 Status (Entwicklungsstufen 0–6, Kennzahlen);docs/r12/status.md;2026-12-20;2026-12-21;Repo;Stufen je Paket;Synthetische Prüfungen überwiegen;D;Paket A Abschnitt 4.1, 5
+A09;R12 Validierung der Zählung;docs/r12/validierung.md;2026-12-20;2026-12-21;Repo;Synthetische Fälle, Verwechslungsmatrix;Erzeugte Körperpunkte;D;Paket A Abschnitt 4.1
+A10;R12 Laufanalyse (Stufe 3);docs/r12/laufanalyse.md;2026-12-20;2026-12-21;Repo;Synthetische Prüfung;Keine realen Aufnahmen, keine Referenz;D;Paket A Abschnitt 2, 5
+A11;R12 Sprungdiagnostik (Stufe 3, nur Vorschau);docs/r12/sprungdiagnostik.md;2026-12-20;2026-12-21;Repo;Synthetische Prüfung;Keine Kontaktmatte, keine Platte;D;Paket A Abschnitt 2, 5
+A12;R12 Hantelanalyse und VBT (Stufe 3);docs/r12/hantelanalyse.md;2026-12-20;2026-12-21;Repo;Synthetische Prüfung;m/s nicht gegen Linearwegaufnehmer;D;Paket A Abschnitt 5
+A13;R12.15 Sportwissenschaftliche Vertiefung und Abnahmemappe;docs/r12/sportwissenschaft.md;2026-12-20;2026-12-21;Repo;Prüfbögen, Quellenprüfung über Crossref und PubMed (laut Dokument);Keine fachliche Abnahme;D;Paket A Abschnitt 5, 6
+A14;Kamerazähler, Übungsregeln, Aufstellhilfe;docs/kamera-zaehler.md;2026-10-28;2026-12-21;Repo;Beschreibung der Regeln und Merkmale;Nennt 20 Regeln (veraltet, Code 24);D;Paket A Abschnitt 5, 7
+A15;Echtgeräte-Prüfmodus;docs/r12/echtgeraete-pruefmodus.md;2026-12-20;2026-12-21;Repo;Prüfweg am Telefon;Telefonmessung offen;D;Paket A Abschnitt 4.7
+A16;Produktanforderungen (PRD);docs/prd.md;2026-09-26;2026-12-21;Repo;Anforderungskatalog, Pakete, Preise;Stand 26.09.2026, teils veraltet;D;Paket A Abschnitt 2, 3, 6, 7
+A17;Produktdoktrin mit Nachtrag 1;docs/produktdoktrin.md;2026-10-04;2026-12-21;Repo;Leitlinie des Inhabers;Verbindlich nach eigener Angabe;A;Paket A Abschnitt 7
+A18;Ausbau und Betriebsprüfung;docs/ausbau.md;U;2026-12-21;Repo;Ausbauplan;Betriebsprüfung ausstehend;D;Paket A Abschnitt 2, 3
+A19;Build-Konfiguration Auslieferung;netlify.toml;U;2026-12-21;Repo;Konfiguration;Zeigt nur den Stand des Branches;A;Paket A Abschnitt 2, 7
+A20;Beispiel-Umgebung;.env.example;U;2026-12-21;Repo;Konfigurationskommentare;Kommentare können veraltet sein;A;Paket A Abschnitt 2, 7
+A21;Methodenregister (Trainingsregeln, Prüfstatus);src/data/library/programIndex.json;U;2026-12-21;Repo;Zählung der Methodenregeln nach review_status;Prüfstatus ohne Prüfer-Name;A;Paket A Abschnitt 2, 5
+A22;Übungsregister;src/data/library/exerciseRegistry.json;U;2026-12-21;Repo;Zählung der Einträge;Keine Videos im Register;A;Paket A Abschnitt 5
+A23;Sprachprüfung (checkLocale);scripts/checkLocale.mjs;2026-12-21;2026-12-21;Repo;Lauf für fr, es, sv, da, nb, nl;Prüft nur Vollständigkeit, nicht Qualität;A;Paket A Abschnitt 5
+A24;Referenzeinträge mit Qualitätsstufe;src/data/references.ts;U;2026-12-21;Repo;Grep-Zählung 65 Einträge (A 17, B 33, C 14, D 1);Grep-Zählung, nicht manuell geprüft;A;Paket A Abschnitt 5
+A25;Doku Rechtsprüfung Art. 9 und MDR;docs/rechtspruefung-art9-mdr.md;U;2026-12-21;Repo;Rechtsprüfung, Stand offen;Keine Entscheidung im Repo;D;Paket A Abschnitt 2, 6
