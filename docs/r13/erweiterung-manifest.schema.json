@@ -1,0 +1,315 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kydon.invalid/schemas/kydon.r13.erweiterung.manifest.v1.json",
+  "title": "KYDON R13 · Manifest-Eintrag für die Erweiterung der Entwicklungsdaten",
+  "description": "Ein Eintrag je Aufnahme oder Simulation. Nur neutrale Kennungen. Keine Namen, keine Kontaktdaten, keine Körpermaße außer grobem Band, keine Dateinamen aus Originalquellen. Rohdaten liegen nie im Repository. Protokoll: docs/r13/erweiterung-datenprotokoll.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "kennung",
+    "person",
+    "datenart",
+    "quelle",
+    "pruefsumme_sha256",
+    "perspektive",
+    "uebung",
+    "zaehlung",
+    "merkmale",
+    "kategorie",
+    "zugriffsstatus"
+  ],
+  "properties": {
+    "schema": { "const": "kydon.r13.erweiterung.manifest.v1" },
+    "kennung": {
+      "description": "Eintragskennung innerhalb der Erweiterung, z. B. EXT-0001.",
+      "type": "string",
+      "pattern": "^EXT-[0-9]{4}$"
+    },
+    "person": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pseudonym"],
+      "properties": {
+        "pseudonym": {
+          "description": "Neutrale Personenkennung. EXT-P-NNN für reale Aufnahmen, SIM-P-NNN für Synthetik und Simulation. Die Zuordnung zu Personen liegt lokal außerhalb des Repositorys.",
+          "type": "string",
+          "pattern": "^(EXT-P|SIM-P)-[0-9]{3}$"
+        },
+        "koerpergroessen_band": {
+          "description": "Freiwillig, nur grobe Stufe mit Einwilligung.",
+          "enum": ["klein", "mittel", "gross", "nicht_angegeben"]
+        }
+      }
+    },
+    "datenart": {
+      "description": "Herkunftsart. Synthetik und Simulation sind eine getrennte Kategorie und fließen nie in Test oder Kalibrierung.",
+      "enum": ["real_aufnahme", "oeffentlich_real", "synthetisch", "simulation"]
+    },
+    "quelle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["typ", "herkunftsnachweis"],
+      "properties": {
+        "typ": {
+          "enum": [
+            "eigene_aufnahme_einwilligung",
+            "oeffentlich_lizenziert",
+            "synthetisch_erzeugt",
+            "simulation_erzeugt",
+            "sonstige_rechtmaessige"
+          ]
+        },
+        "herkunftsnachweis": {
+          "description": "Kurze Angabe ohne Personenbezug, z. B. Verweis auf lokalen Einwilligungsvermerk oder Quellenangabe.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "lizenz": {
+          "description": "SPDX-Kennung oder null (eigene Aufnahme ohne Lizenzbedarf).",
+          "type": ["string", "null"],
+          "maxLength": 60
+        },
+        "erzeugung": {
+          "description": "Nur bei Synthetik oder Simulation: Werkzeug, Version und Seed.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["werkzeug", "version", "seed"],
+          "properties": {
+            "werkzeug": { "type": "string", "maxLength": 120 },
+            "version": { "type": "string", "maxLength": 60 },
+            "seed": { "type": "string", "maxLength": 60 }
+          }
+        }
+      }
+    },
+    "pruefsumme_sha256": {
+      "description": "SHA-256 der Rohdatei (lokal). Grundlage für exakte Duplikatprüfung.",
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "perspektive": {
+      "enum": ["frontal", "seitlich", "diagonal", "erhoeht", "gesenkt", "sonstige"]
+    },
+    "perspektive_stufe": {
+      "description": "Grobe Winkelstufe, optional.",
+      "enum": ["gering", "mittel", "stark"]
+    },
+    "uebung": {
+      "enum": [
+        "kniebeuge",
+        "kreuzheben",
+        "ausfallschritt",
+        "liegestuetz",
+        "bizepscurl",
+        "keine_uebung",
+        "sonstige"
+      ]
+    },
+    "beleuchtung": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stufe", "art"],
+      "properties": {
+        "stufe": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "art": {
+          "enum": ["tageslicht", "kunstlicht", "gegenlicht", "daemmerung", "unterlicht", "schatten"]
+        }
+      }
+    },
+    "personen_im_bild": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "hauptperson_markiert": { "type": "boolean" },
+    "tempo_klasse": {
+      "enum": ["langsam", "normal", "schnell", "nicht_vorgegeben"]
+    },
+    "pausen_s": {
+      "description": "Dauern der Pausen innerhalb des Satzes in Sekunden.",
+      "type": "array",
+      "items": { "type": "number", "minimum": 0, "maximum": 120 },
+      "maxItems": 30
+    },
+    "verdeckte_gelenke": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": ["knie", "hueft", "knoechel", "schulter", "handgelenk", "ellbogen"]
+      }
+    },
+    "phase": {
+      "enum": ["aufwaermen", "arbeitssatz", "ausklang"]
+    },
+    "serie_reihenfolge": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+    },
+    "ermuedung_stufe": {
+      "enum": ["keine", "leicht", "mittel", "stark"]
+    },
+    "ausserhalb_art": {
+      "description": "Kurzbeschreibung der Bewegung außerhalb der Übung, ohne Personenbezug.",
+      "type": "string",
+      "maxLength": 80
+    },
+    "zaehlung": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["einzelzaehlungen", "konsens", "abweichung_markiert"],
+      "properties": {
+        "einzelzaehlungen": {
+          "description": "Unabhängige Zählungen (mindestens zwei) als ganze Zahlen.",
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": { "type": "integer", "minimum": 0, "maximum": 30 }
+        },
+        "konsens": {
+          "description": "Ergebnis nach Übereinstimmung oder Schiedsentscheid.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "abweichung_markiert": { "type": "boolean" },
+        "begruendung": {
+          "description": "Pflicht, wenn abweichung_markiert = true.",
+          "type": "string",
+          "maxLength": 300
+        }
+      },
+      "if": {
+        "properties": { "abweichung_markiert": { "const": true } }
+      },
+      "then": {
+        "required": ["begruendung"]
+      }
+    },
+    "wiederholungen": {
+      "description": "Optionale Einzelangaben je Wiederholung (Reihenfolge im Satz).",
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["nr", "status"],
+        "properties": {
+          "nr": { "type": "integer", "minimum": 1, "maximum": 30 },
+          "status": { "enum": ["vollstaendig", "verkuerzt", "abgebrochen"] },
+          "umfang": { "enum": ["unter_50", "50_bis_80", "ueber_80", "nicht_bewertet"] }
+        }
+      }
+    },
+    "verdeckung_sichtbarkeit_unter_50": {
+      "description": "Ausschlusskandidat, wenn ein Gelenk zu wenig sichtbar ist.",
+      "type": "boolean"
+    },
+    "merkmale": {
+      "description": "Abdeckungsmerkmale nach Protokoll §3. Mehrfachnennung erlaubt.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "mehrfach",
+          "nullwiederholung",
+          "negativbeispiel",
+          "teilwiederholung",
+          "bewegungsabbruch",
+          "pause_im_satz",
+          "tempo_langsam",
+          "tempo_normal",
+          "tempo_schnell",
+          "schlechte_beleuchtung",
+          "perspektive_wechsel",
+          "gelenkverdeckung",
+          "mehrere_personen",
+          "proportionen_band",
+          "aufwaermen",
+          "positionswechsel",
+          "ausserhalb_uebung",
+          "ermuedung"
+        ]
+      }
+    },
+    "ausschluss": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["aktiv"],
+      "properties": {
+        "aktiv": { "type": "boolean" },
+        "grund": { "type": "string", "maxLength": 200 }
+      },
+      "if": {
+        "properties": { "aktiv": { "const": true } }
+      },
+      "then": {
+        "required": ["grund"]
+      }
+    },
+    "kategorie": {
+      "description": "Kategorien nach entscheidungen-2026-12-21.md §1, auf die Auftragskategorien abgebildet.",
+      "enum": ["entwicklung", "kalibrierung", "unabhaengiger_test", "unklar"]
+    },
+    "zugriffsstatus": {
+      "description": "Zugriffsstatus. Neue Einträge starten mit gesperrt. Nur unangetastet_test für unabhaengiger_test.",
+      "enum": [
+        "gesperrt",
+        "entwicklung_freigegeben",
+        "kalibrierung_freigegeben",
+        "unangetastet_test",
+        "bereits_ausgewertet",
+        "vorzeitig_ausgewertet",
+        "unklar",
+        "nicht_anwendbar"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "description": "Reale Personen: EXT-P-Kennung, kein Status nicht_anwendbar.",
+      "if": { "properties": { "datenart": { "enum": ["real_aufnahme", "oeffentlich_real"] } }, "required": ["datenart"] },
+      "then": {
+        "properties": {
+          "person": { "properties": { "pseudonym": { "pattern": "^EXT-P-[0-9]{3}$" } } },
+          "zugriffsstatus": { "not": { "const": "nicht_anwendbar" } },
+          "quelle": { "properties": { "typ": { "not": { "enum": ["synthetisch_erzeugt", "simulation_erzeugt"] } } } }
+        }
+      }
+    },
+    {
+      "description": "Synthetik und Simulation: SIM-P-Kennung, nie Test oder Kalibrierung, Status nicht_anwendbar, Erzeugung dokumentiert.",
+      "if": { "properties": { "datenart": { "enum": ["synthetisch", "simulation"] } }, "required": ["datenart"] },
+      "then": {
+        "properties": {
+          "person": { "properties": { "pseudonym": { "pattern": "^SIM-P-[0-9]{3}$" } } },
+          "kategorie": { "enum": ["entwicklung", "unklar"] },
+          "zugriffsstatus": { "const": "nicht_anwendbar" },
+          "quelle": { "required": ["erzeugung"] }
+        }
+      }
+    },
+    {
+      "description": "Kategorie unabhaengiger_test: nur unangetastet_test.",
+      "if": { "properties": { "kategorie": { "const": "unabhaengiger_test" } }, "required": ["kategorie"] },
+      "then": { "properties": { "zugriffsstatus": { "const": "unangetastet_test" } } }
+    },
+    {
+      "description": "Kategorie entwicklung: nur mit Entwicklungsfreigabe oder gesperrt.",
+      "if": { "properties": { "kategorie": { "const": "entwicklung" } }, "required": ["kategorie"] },
+      "then": { "properties": { "zugriffsstatus": { "enum": ["entwicklung_freigegeben", "gesperrt", "nicht_anwendbar"] } } }
+    },
+    {
+      "description": "Kategorie kalibrierung: nur mit Kalibrierfreigabe oder gesperrt.",
+      "if": { "properties": { "kategorie": { "const": "kalibrierung" } }, "required": ["kategorie"] },
+      "then": { "properties": { "zugriffsstatus": { "enum": ["kalibrierung_freigegeben", "gesperrt", "nicht_anwendbar"] } } }
+    },
+    {
+      "description": "Kategorie unklar: nur unklar oder gesperrt.",
+      "if": { "properties": { "kategorie": { "const": "unklar" } }, "required": ["kategorie"] },
+      "then": { "properties": { "zugriffsstatus": { "enum": ["unklar", "gesperrt", "nicht_anwendbar"] } } }
+    }
+  ]
+}
