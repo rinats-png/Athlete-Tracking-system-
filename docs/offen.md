@@ -5,7 +5,23 @@ Wird am Ende jeder Antwort in einer Zeile pro Punkt wiederholt und hier
 nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 `docs/entscheidungen.md`.
 
-Stand: 19. Dezember 2026
+Stand: 21. Dezember 2026
+
+## Stand 21.12. — Auftrag R13 (Entscheidungen des Betreibers) und Marktanalyse M1
+
+Belege: `docs/r13/entscheidungen-2026-12-21.md`, Marktanalyse auf Zweig `research/kydon-marktanalyse-m1` (`docs/marktanalyse/m1/`).
+
+- Testsperre: Zuordnungsdatei läuft über das Gate (`lib/zuordnung-gate.mjs`), Gate-Tests 34/34 grün. Offen: Dokumente mit M-, F-, N-, P-Kennungen, Inventare und Manifeste noch nicht umgestellt (Betreiber).
+- Testgruppe A ist «vorzeitig ausgewertet – keine unabhängige Endbewertung»; Protokollverletzung dokumentiert (`docs/r13/vorfall-testgruppe-a.md`). Eine neue unabhängige Testgruppe wartet auf Betreiber-Freigabe der Personenlisten.
+- Teilwiederholung: 1.3.0 bleibt Basis; die hybriden Varianten A–E qualifizieren sich in den synthetischen Fällen nicht (`docs/r13/teilwiederholung-hybrid.md`). Entwicklungsdaten dafür noch nicht ausgewertet.
+- Modelle: ViTPose+ ausgeschlossen; Setup-Skripte laden nichts mehr ohne `--laden`. Offen: Lizenz LiteHRNet (Katalog «Apache», R13.21-R «unklar»), Prüfsummen VLM 4B/8B/Gemma 4 fehlen.
+- Zählabweichungen (MoveNet 21/22, 20/21, Verlust bei `ec553c872134`): offen, Agent läuft.
+- H-Vollauf (131 Entwicklungsvideos, fünf Modelle): offen, Agent läuft.
+- Pixel 10 Pro XL / ThinkPad P15 unter WSL2 (Startskript): offen, Agent läuft; ohne Gerät nicht gemessen.
+- Marktanalyse M1: Pakete A, B, C, D1, D2, E, F, G, H liegen auf dem Research-Zweig. Fehlt: Pakete I–Q, Auswertung 01–22, PDF/HTML/ZIP, Empfehlung. Lücken: keine Zahlungsbereitschaft gemessen, D1 nur 76 statt 100 Anbieter, F nicht repräsentativ (90 Beiträge), Reddit und Google Play nicht erreichbar.
+- Ungeklärt in H: Stripe-Gebühr-Schwelle, Google-Play-Abosatz über 1 Mio. USD, EU-Schwelle 10.000 € nur über Ausschnitt geprüft.
+- Auslieferungsbau setzt `VITE_TRAINING_PLAN = "preview"` (netlify.toml), alle 37 Methodenregeln sind DRAFT_UNREVIEWED: Widerspruch zu `.env.example`, Betreiber zu klären.
+- Historie nicht umgeschrieben: frühere Commits enthalten Pseudonym-Schlüssel, eine Admin-Adresse und Pfade `/home/user/`.
 
 ## Beschlossen (eine Zeile: was und warum)
 
