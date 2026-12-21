@@ -52,7 +52,7 @@ test('alle lokalen Ressourcen der Startseite antworten mit HTTP 200', async ({ p
 test('Marke: Signet und Wortmarke aus den 17B-Originalen in Kopf und Fußzeile', async ({ page }) => {
   await page.goto('/', { waitUntil: 'load' })
   const kopf = await page.$$eval('.site-header .brand img', (i) => i.map((x) => x.getAttribute('src')))
-  const fuss = await page.$$eval('.site-footer__brand img', (i) => i.map((x) => x.getAttribute('src')))
+  const fuss = await page.$$eval('.site-footer .brand img', (i) => i.map((x) => x.getAttribute('src')))
   expect(kopf).toEqual(['brand/17b/signet.svg', 'brand/17b/wortmarke.svg'])
   expect(fuss).toEqual(['brand/17b/signet.svg', 'brand/17b/wortmarke.svg'])
 })

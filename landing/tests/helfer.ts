@@ -8,7 +8,12 @@ export function beobachte(page: Page) {
     if (m.type() === 'error') fehler.push(m.text())
   })
   page.on('pageerror', (e) => fehler.push(String(e)))
-  page.on('requestfailed', (r) => anfragenFehl.push(`${r.url()} ${r.failure()?.errorText ?? ''}`))
+  page.on('requestfailed', (r) => {
+    const text = r.failure()?.errorText ?? ''
+    // Ein vorgeladener Clip, der beim Seitenwechsel nicht mehr gebraucht wird, wird vom Browser abgebrochen.
+    if (r.resourceType() === 'media' && /ERR_ABORTED/.test(text)) return
+    anfragenFehl.push(`${r.url()} ${text}`)
+  })
   return { fehler, anfragenFehl }
 }
 

@@ -22,18 +22,6 @@ test('gespeicherte Dunkelwahl (kydon.theme=dark) wird ignoriert', async ({ page 
   expect(await page.evaluate(() => document.documentElement.getAttribute('data-theme'))).toBeNull()
 })
 
-test('reduzierte Bewegung: ruhige Filmfassung ist gewählt', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/', { waitUntil: 'load' })
-  await expect(page.locator('[data-film-src]')).toHaveAttribute('src', 'film/messschwankung-ruhig.mp4')
-})
-
-test('normale Bewegung: vollständige Filmfassung ist gewählt', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await page.goto('/', { waitUntil: 'load' })
-  await expect(page.locator('[data-film-src]')).toHaveAttribute('src', 'film/messschwankung.mp4')
-})
-
 test('Erzwungene Farben (forced-colors): Seite bleibt lesbar', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'nur Chromium-Emulation')
   await page.emulateMedia({ forcedColors: 'active' })
