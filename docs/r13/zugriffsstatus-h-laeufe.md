@@ -43,3 +43,45 @@ den gesamten Zugriff. Deshalb ist der Status nicht vollständig nachweisbar. Ein
 1. Die H-Läufe im Status als «Entwicklung, Zugriffsstatus nicht vollständig nachweisbar» führen.
 2. Die Testgruppe B nicht als unangetastet im Sinne des Parameterabschlusses bezeichnen. Für einen Endtest eine neue, protokollierte Testgruppe bilden, sofern verfügbar.
 3. Die Protokollierung vor 18:39 nicht nachträglich schreiben. Das würde die Lücke verdecken.
+
+## 5. Nachtrag 21.12.: 30-Video-Läufe MediaPipe heavy und full, Ergebnis je Lauf
+
+Geprüft wurden nur Laufprotokolle (`punkte/<modell>/mydeadlift/_lauf-*.json`, Felder Start, Videos, IDs), Dateinamen,
+das Freigabeprotokoll `_protokoll/freigaben.jsonl` und die Logs in `_ergebnisse/r13-20h/logs/`. Ergebnisdateien mit
+Eingabe-Hash im Namen wurden nicht geöffnet. Abgleich gegen `_manifeste/mydeadlift.json` (191 Einträge: 131 Entwicklung,
+60 Test). Kettenprüfung des Protokolls: intakt (1 722 Einträge, 0 Fehler). Die Prüfung ist mit `node -e` aus
+`lib/testsperre.mjs` und mit einer unabhängigen Nachrechnung übereinstimmend.
+
+**Befund für beide 30-Video-Sätze vom 20.12.:** Es sind dieselben 30 Videos (Überschneidung 30/30). Laut Manifest sind alle 30
+Entwicklung, keine Testkennung taucht in den Läufen auf. Zur Laufzeit gibt es aber **keinen Gate-Nachweis**: das
+Protokoll beginnt um 18:39:25, die Freigaben für diese 30 Videos stehen erst ab 18:44:10 (also nach den Läufen).
+Für die Läufe vom 20.12. fehlt damit der Nachweis, dass das Gate zur Laufzeit geprüft hat.
+
+| Lauf | Videos | Manifest | Gate-Freigabe im Lauffenster | Ergebnis |
+|---|---|---|---|---|
+| **heavy 20.12.**, R1 18:31:50–18:34:32 | 6 | 6 Entwicklung | 0/6 (Freigabe erst ab 18:44:10) | **Zugriffsstatus nicht vollständig nachweisbar** |
+| heavy 20.12., R2 18:34:32–18:36:41 | 6 | 6 Entwicklung | 0/6 | **Zugriffsstatus nicht vollständig nachweisbar** |
+| heavy 20.12., R3 18:36:41–18:39:12 | 6 | 6 Entwicklung | 0/6 | **Zugriffsstatus nicht vollständig nachweisbar** |
+| heavy 20.12., R4 18:39:12–18:41:27 | 6 | 6 Entwicklung | 0/6 (Protokoll ab 18:39:25, Freigaben ab 18:44:10) | **Zugriffsstatus nicht vollständig nachweisbar** |
+| heavy 20.12., R5 18:41:27–18:43:49 | 6 | 6 Entwicklung | 0/6 | **Zugriffsstatus nicht vollständig nachweisbar** |
+| **full 20.12.**, 8 Läufe 15:31:20–16:47:39 (davon 3 Auswertungen 16:14–16:27) | 6 je Lauf, 30 verschiedene | 30/30 Entwicklung | 0/30 (Läufe vor Beginn des Protokolls) | **Zugriffsstatus nicht vollständig nachweisbar** |
+| **heavy 21.12.**, 10 Läufe 05:39–07:02 | 11–44 je Lauf, 131 verschiedene | 131/131 Entwicklung | vollständig, jedes Video im Lauffenster freigegeben | **Entwicklung belegt** (Gate-Protokoll) |
+| **full 21.12.**, 10 Läufe 05:15–07:01 | 11–44 je Lauf, 131 verschiedene | 131/131 Entwicklung | vollständig, jedes Video im Lauffenster freigegeben | **Entwicklung belegt** (Gate-Protokoll) |
+
+Hinweise zu den Logs:
+
+- Im Nachlauf `nachlauf-20261220-183051.log` (heavy, 18:30) steht fünfmal «60 gesperrt: Testgruppe/unbekannt». Das
+  stimmt mit der Zahl der Testeinträge im Manifest überein. Es ist aber nur eine Logmeldung. Das Protokoll enthält für diese
+  Zeit keinen Eintrag.
+- Für full 20.12. gibt es im Logverzeichnis keine Sperrmeldung.
+- Im Protokoll stehen zwei Versuche des Werkzeugs `matrix-ergebnis`, auf Ergebnisse der Testgruppe zuzugreifen (18:42:12,
+  beide verweigert, es wurde nichts freigegeben). Ein Vorfall-Eintrag (18:39:25) verweist auf `vorfall-testgruppe-a.md`.
+  Welche Ergebnisdateien diese Versuche betrafen, ist aus dem Protokoll nicht ersichtlich.
+
+**Entscheidung dieses Nachtrags:** Die 30-Video-Läufe vom 20.12. (heavy und full) gelten als **Entwicklungsvideos laut
+Manifest, Zugriffsstatus nicht vollständig nachweisbar**. Sie zählen nur als Entwicklungsergebnisse. Die Läufe vom 21.12.
+sind durch das Gate-Protokoll belegt. Nachträglich geschriebene Protokolleinträge dürfen die Lücke nicht schließen
+(siehe §4, Punkt 3).
+
+**Nicht geschrieben:** Der Status wurde nicht in `_protokoll` oder `_ergebnisse` eingetragen, weil der Datenordner
+nur zum Lesen freigegeben ist.

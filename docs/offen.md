@@ -13,6 +13,9 @@ Belege: `docs/r13/entscheidungen-2026-12-21.md`, Marktanalyse auf Zweig `researc
 
 - Testsperre: Zuordnungsdatei läuft über das Gate (`lib/zuordnung-gate.mjs`), Gate-Tests 34/34 grün. Offen: Dokumente mit M-, F-, N-, P-Kennungen, Inventare und Manifeste noch nicht umgestellt (Betreiber).
 - Testgruppe A ist «vorzeitig ausgewertet – keine unabhängige Endbewertung»; Protokollverletzung dokumentiert (`docs/r13/vorfall-testgruppe-a.md`). Eine neue unabhängige Testgruppe wartet auf Betreiber-Freigabe der Personenlisten.
+- Duplikatprüfung gegen Testdaten: Verfahren und Werkzeuge stehen (`docs/r13/duplikatpruefung.md`, 19 Prüffälle grün). Offen: unabhängige Instanz mit Sperrliste (Betreiber, Auftrag `docs/r13/vorbereitung-unabhaengige-instanz.md`). Ohne sie gilt der Abgleich der Testgruppen als nicht ausgeführt.
+- Zugriffsstatus MediaPipe heavy und full (je 30 Videos, 20.12.): Entwicklungsvideos laut Manifest, aber «Zugriffsstatus nicht vollständig nachweisbar» (Protokoll beginnt 18:39, Freigaben erst ab 18:44). Die Läufe vom 21.12. sind belegt (`docs/r13/zugriffsstatus-h-laeufe.md` §5).
+- Gate-Befund: `sucheDateien` sperrt bei Kennungsalias alle Dateien (zu streng, kein Datenleck). Nicht geändert, Befund in `docs/r13/duplikatpruefung.md` §6.
 - Teilwiederholung: 1.3.0 bleibt Basis; die hybriden Varianten A–E qualifizieren sich in den synthetischen Fällen nicht (`docs/r13/teilwiederholung-hybrid.md`). Entwicklungsdaten dafür noch nicht ausgewertet.
 - Modelle: ViTPose+ ausgeschlossen; Setup-Skripte laden nichts mehr ohne `--laden`. Offen: Lizenz LiteHRNet (Katalog «Apache», R13.21-R «unklar»), Prüfsummen VLM 4B/8B/Gemma 4 fehlen.
 - Zählabweichungen (MoveNet 21/22, 20/21, Verlust bei `ec553c872134`): offen, Agent läuft.

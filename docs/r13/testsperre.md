@@ -65,6 +65,14 @@ Für Python fehlt noch ein Gegenstück zum Gate.
 3. `npm run motion:sperre` zeigt, ob der Parameterabschluss gilt.
 4. Erst danach `--endtest`. Jede Freigabe wird mit Modellversion und Commit protokolliert.
 
+## 5a. Verwandtes Verfahren
+
+Die Duplikatprüfung (Hash-Abgleich gegen gesperrte Testdateien, nur Ja/Nein als Antwort) läuft über dieses Gate
+und eine unabhängige Instanz: [`duplikatpruefung.md`](duplikatpruefung.md). Die Entwicklungsseite hasht nur freigegebene Dateien.
+
+Befund zum Gate (nicht geändert): `sucheDateien` berechnet relative Pfade über den unaufgelösten Kennungsnamen. Mit einem
+Alias sperrt es alle Dateien (fail closed, zu streng). Synthetisch geprüft; Korrektur steht aus.
+
 ## 6. Was diese Sperre nicht leistet
 
 - Sie ersetzt keine Prüfung der Aufteilung durch den Datenverantwortlichen. Die Aufteilung ist so gut wie die Regeln.
