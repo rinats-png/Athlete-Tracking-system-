@@ -1,0 +1,24 @@
+{
+  "schema": "kydon.r13.f1-sensitivitaet.v1",
+  "stand": "2026-12-21",
+  "status": "nicht_durchgefuehrt",
+  "datensatz": "B-mydeadlift, Entwicklungsgruppe (131 Dateien, Gate-Zählung: entwicklung 131, test 60, gemischt 1)",
+  "schwellen_ist": {
+    "STABILITY_ROM_FACTOR": 2,
+    "STABILITY_SOURCE_JUMP_DEG": 12,
+    "STABILITY_SOURCE_JUMP_SHARE": 0.25,
+    "STABILITY_MIN_EFFICIENCY": 0.8,
+    "STABILITY_MIN_REVERSALS": 2,
+    "STABILITY_TURN_DEG": 6
+  },
+  "zaehlung_je_schwelle": null,
+  "abweichung_zum_erwartungswert": null,
+  "ausschluesse": null,
+  "blocker": [
+    "Zyklusmerkmale je Zyklus werden im Ergebnis nicht gespeichert",
+    "Instrumentierter Zähllauf über 131 Videos nicht abgeschlossen",
+    "Lesezugriff über das Gate in dieser Sitzung nicht abgeschlossen"
+  ],
+  "empfehlung": null,
+  "entscheidung": "keine (Schwelle unverändert)"
+}

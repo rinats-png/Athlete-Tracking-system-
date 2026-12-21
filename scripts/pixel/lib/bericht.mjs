@@ -8,6 +8,8 @@
 // Grundsatz: Nichts wird geschätzt. Fehlt eine Messung oder war das Gerät kein Pixel 10 Pro XL, steht
 // «nicht gemessen». Eine Simulation (Chromium ohne Gerät) erreicht nie ein Ziel.
 
+import { ladeArbeitswerte, arbeitswerteText } from './arbeitswerte.mjs'
+
 export const FORMAT = 'kydon.pixel-messung'
 export const ART = 'pixel-messung'
 export const PROTOKOLL_VERSION = 1
@@ -31,10 +33,8 @@ export const AUSWERTUNG = {
   speicherToleranzMbMin: 0.25,
   /** Netz-aus-Lauf: mindestens so viele Bildraten-Ablesungen bei Flugmodus, sonst «fehlgeschlagen». */
   offlineMinProben: 6,
-  /** Drosselung (Indiz): Bildrate im letzten Drittel unter diesem Anteil des ersten Drittels. */
-  drosselungSchwelle: 0.8,
-  /** Android-Thermalstatus (0 keiner … 6 Abschaltung): ab dieser Stufe gilt der Abfall als auffällig. */
-  thermalAuffaellig: 2,
+  // Drosselung: Mindestablesungen, Faktor und Thermalstufe sind vorläufige Arbeitswerte und stehen in
+  // arbeitswerte.mjs (konfigurierbar über KYDON_PIXEL_*). Sie sind hier absichtlich nicht mehr festgelegt.
 }
 
 const zahl = (v) => typeof v === 'number' && Number.isFinite(v)
@@ -178,28 +178,31 @@ export function bewerteZiele(lauf) {
 // Alle Funktionen sind rein. Fehlt eine Eingabe, steht «nicht bewertbar» bzw. «nicht gemessen», nie ein Schätzwert.
 
 /** Drosselung als Indiz: Bildrate im letzten Drittel gegen das erste Drittel (nach dem Einlauf). */
-export function drosselungAus(proben, einlaufS = AUSWERTUNG.speicherEinlaufS) {
+export function drosselungAus(proben, einlaufS = AUSWERTUNG.speicherEinlaufS, aw = ladeArbeitswerte()) {
+  const { werte, quelle } = aw
   const nach = proben.filter((p) => p.t >= einlaufS && zahl(p.fps))
   const thermal = proben.map((p) => p.thermal).filter(zahl)
   const thermalMax = thermal.length ? Math.max(...thermal) : null
   const thermalText = thermalMax == null ? 'Temperaturstatus nicht gelesen' : `höchster Temperaturstatus ${thermalMax}`
-  if (nach.length < 6) return { verhaeltnis: null, thermalMax, anzeichen: 'nicht bewertbar', grund: `zu wenig Bildraten-Ablesungen nach dem Einlauf (${nach.length} von mindestens 6)` }
+  if (nach.length < werte.mindestAblesungen) return { verhaeltnis: null, thermalMax, anzeichen: 'nicht bewertbar', grund: `zu wenig Bildraten-Ablesungen nach dem Einlauf (${nach.length} von mindestens ${werte.mindestAblesungen})`, arbeitswerte: { werte, quelle } }
   const t0 = nach[0].t
   const t1 = nach[nach.length - 1].t
   const drittel = (t1 - t0) / 3
   const m1 = median(nach.filter((p) => p.t < t0 + drittel).map((p) => p.fps))
   const m2 = median(nach.filter((p) => p.t >= t1 - drittel).map((p) => p.fps))
-  if (!m1 || m2 == null) return { verhaeltnis: null, thermalMax, anzeichen: 'nicht bewertbar', grund: 'erstes Drittel ohne Bildrate' }
+  if (!m1 || m2 == null) return { verhaeltnis: null, thermalMax, anzeichen: 'nicht bewertbar', grund: 'erstes Drittel ohne Bildrate', arbeitswerte: { werte, quelle } }
   const verhaeltnis = runde(m2 / m1, 2)
-  if (verhaeltnis >= AUSWERTUNG.drosselungSchwelle) {
-    return { verhaeltnis, thermalMax, anzeichen: 'kein Abfall erkennbar', grund: `Verhältnis letztes zu erstem Drittel ${verhaeltnis}; ${thermalText}` }
+  const aufAw = { werte, quelle }
+  if (verhaeltnis >= werte.drosselungFaktor) {
+    return { verhaeltnis, thermalMax, anzeichen: 'kein Abfall erkennbar', grund: `Verhältnis letztes zu erstem Drittel ${verhaeltnis} (Faktor ${werte.drosselungFaktor}); ${thermalText}`, arbeitswerte: aufAw }
   }
-  const warm = thermalMax != null && thermalMax >= AUSWERTUNG.thermalAuffaellig
+  const warm = thermalMax != null && thermalMax >= werte.thermalStufe
   return {
     verhaeltnis,
     thermalMax,
     anzeichen: warm ? 'Abfall bei erhöhtem Temperaturstatus (Drosselung wahrscheinlich)' : 'Abfall ohne erhöhten Temperaturstatus (Ursache offen)',
-    grund: `Verhältnis ${verhaeltnis}; ${thermalText}. Indiz, kein Nachweis einer Drosselung`,
+    grund: `Verhältnis ${verhaeltnis} (Faktor ${werte.drosselungFaktor}, Thermalstufe ab ${werte.thermalStufe}); ${thermalText}. Indiz, kein Nachweis einer Drosselung`,
+    arbeitswerte: aufAw,
   }
 }
 
@@ -343,6 +346,12 @@ export function messwerteAus(b) {
     add('dauerlauf', 'latenz_p95', runde(z.latenz?.p95, 1), 'ms')
     add('dauerlauf', 'verarbeitung_max', runde(z.verarbeitungMax, 1), 'ms', null, 'App-Telemetrie: Zeit je Bild im Durchgang')
     add('dauerlauf', 'drosselung_verhaeltnis', z.drosselung?.verhaeltnis, 'Verhältnis', null, z.drosselung?.anzeichen)
+    if (z.drosselung?.arbeitswerte) {
+      const aw = z.drosselung.arbeitswerte
+      add('arbeitswerte', 'mindestablesungen', aw.werte.mindestAblesungen, 'Ablesungen', null, `vorläufig; Herkunft: ${aw.quelle.mindestAblesungen}`)
+      add('arbeitswerte', 'drosselungsfaktor', aw.werte.drosselungFaktor, 'Verhältnis', null, `vorläufig; Herkunft: ${aw.quelle.drosselungFaktor}`)
+      add('arbeitswerte', 'thermalstufe', aw.werte.thermalStufe, 'Stufe 0–6', null, `vorläufig; Herkunft: ${aw.quelle.thermalStufe}`)
+    }
     add('dauerlauf', 'temperatur_min', z.temperatur?.min, '°C', null, 'von außen (adb), nur mit Kabel')
     add('dauerlauf', 'temperatur_max', z.temperatur?.max, '°C', null, 'von außen (adb), nur mit Kabel')
     add('dauerlauf', 'thermal_max', z.drosselung?.thermalMax, 'Stufe 0–6', null, 'Android-Thermalstatus (dumpsys thermalservice)')
@@ -386,7 +395,7 @@ export function baueBericht(lauf) {
         : 'Trockenlauf des Ablaufs mit Chromium und künstlicher Kamera. Die Werte sagen nichts über das Pixel 10 Pro XL.',
     ...lauf,
     ziele,
-    auswertung: AUSWERTUNG,
+    auswertung: { ...AUSWERTUNG, arbeitswerte: arbeitswerteText(ladeArbeitswerte()) },
   }
   b.messwerte = messwerteAus(b)
   return b
