@@ -1,0 +1,91 @@
+id;quelle_id;quelle_typ;produkt;datum;sprache;stimmung;hinweis;kategorien
+F-001;F-S01;Bewertungsportal;Freeletics;2026-12-15;en;negativ;beobachtet;Abo-Preis zu hoch|Kündigungsgrund|Abrechnung/Erstattung|Kundenservice
+F-002;F-S01;Bewertungsportal;Freeletics;2026-12-10;en;negativ;beobachtet;Kündigungsgrund|Abrechnung/Erstattung|Kundenservice
+F-003;F-S01;Bewertungsportal;Freeletics;2026-12-09;en;negativ;beobachtet;Kündigungsgrund|Abrechnung/Erstattung|Kundenservice
+F-004;F-S01;Bewertungsportal;Freeletics;2026-12-07;en;negativ;beobachtet;Kündigungsgrund|Abrechnung/Erstattung
+F-005;F-S01;Bewertungsportal;Freeletics;2026-11-30;en;negativ;beobachtet;Kündigungsgrund|Abrechnung/Erstattung
+F-006;F-S01;Bewertungsportal;Freeletics;2026-11-28;en;negativ;beobachtet;Kündigungsgrund|Abrechnung/Erstattung
+F-007;F-S01;Bewertungsportal;Freeletics;2026-11-26;en;negativ;beobachtet;Kündigungsgrund|Kundenservice
+F-008;F-S01;Bewertungsportal;Freeletics;2026-11-24;en;negativ;beobachtet;Kündigungsgrund|Abrechnung/Erstattung
+F-009;F-S01;Bewertungsportal;Freeletics;2026-11-23;en;negativ;beobachtet;Kündigungsgrund|Abrechnung/Erstattung
+F-010;F-S01;Bewertungsportal;Freeletics;2026-11-21;en;negativ;beobachtet;Abo-Preis zu hoch|Kündigungsgrund|Abrechnung/Erstattung
+F-011;F-S01;Bewertungsportal;Freeletics;2026-11-20;en;negativ;beobachtet;Kündigungsgrund|Abrechnung/Erstattung|Kundenservice
+F-012;F-S01;Bewertungsportal;Freeletics;2026-11-20;en;negativ;beobachtet;Kündigungsgrund|Abrechnung/Erstattung
+F-013;F-S01;Bewertungsportal;Freeletics;2026-11-17;en;negativ;beobachtet;Kündigungsgrund|Abrechnung/Erstattung|Kundenservice
+F-014;F-S01;Bewertungsportal;Freeletics;2026-11-06;en;negativ;beobachtet;Abrechnung/Erstattung|Kundenservice|Sonstiges
+F-015;F-S01;Bewertungsportal;Freeletics;2026-10-28;en;negativ;beobachtet;Kündigungsgrund|Abrechnung/Erstattung|Kundenservice
+F-016;F-S02;Bewertungsportal;Freeletics;2026-11-10;de-Filter (unsicher);negativ;beobachtet;Trainingsplan-Qualität|Kundenservice
+F-017;F-S02;Bewertungsportal;Freeletics;2026-10-03;de-Filter (unsicher);negativ;beobachtet;Kündigungsgrund
+F-018;F-S02;Bewertungsportal;Freeletics;2026-09-12;de-Filter (unsicher);negativ;beobachtet;Abo-Preis zu hoch|Kündigungsgrund|Abrechnung/Erstattung|Kundenservice
+F-019;F-S02;Bewertungsportal;Freeletics;2026-09-04;de-Filter (unsicher);negativ;beobachtet;Abrechnung/Erstattung|Kundenservice
+F-020;F-S02;Bewertungsportal;Freeletics;2026-08-05;de-Filter (unsicher);neutral;beobachtet;Kundenservice
+F-021;F-S02;Bewertungsportal;Freeletics;2026-06-01;de-Filter (unsicher);negativ;beobachtet;Kündigungsgrund
+F-022;F-S02;Bewertungsportal;Freeletics;2026-05-06;de-Filter (unsicher);negativ;beobachtet;Kundenservice|Sonstiges
+F-023;F-S02;Bewertungsportal;Freeletics;2026-03-13;de-Filter (unsicher);negativ;beobachtet;Kündigungsgrund|Abrechnung/Erstattung
+F-024;F-S02;Bewertungsportal;Freeletics;2026-03-01;de-Filter (unsicher);negativ;beobachtet;Kündigungsgrund|Abrechnung/Erstattung
+F-025;F-S02;Bewertungsportal;Freeletics;2026-02-25;de-Filter (unsicher);positiv;beobachtet;
+F-026;F-S02;Bewertungsportal;Freeletics;2026-01-28;de-Filter (unsicher);positiv;beobachtet;
+F-027;F-S02;Bewertungsportal;Freeletics;2026-01-27;de-Filter (unsicher);positiv;beobachtet;Zahlungsbereitschaft (Hinweis)
+F-028;F-S02;Bewertungsportal;Freeletics;2026-01-14;de-Filter (unsicher);negativ;beobachtet;Abo-Preis zu hoch|Trainingsplan-Qualität|Kundenservice|Kündigungsgrund
+F-029;F-S02;Bewertungsportal;Freeletics;2026-01-11;de-Filter (unsicher);negativ;beobachtet;Bedienung/Bugs|Kundenservice|Abrechnung/Erstattung
+F-030;F-S02;Bewertungsportal;Freeletics;2026-01-04;de-Filter (unsicher);positiv;beobachtet;Trainingsplan-Qualität
+F-031;F-S02;Bewertungsportal;Freeletics;2026-01-04;de-Filter (unsicher);positiv;Wunsch;Bedienung/Bugs
+F-032;F-S02;Bewertungsportal;Freeletics;2025-12-28;de-Filter (unsicher);positiv;beobachtet;Bedienung/Bugs
+F-033;F-S02;Bewertungsportal;Freeletics;2025-12-27;de-Filter (unsicher);neutral;beobachtet;Kundenservice|Trainingsplan-Qualität
+F-034;F-S02;Bewertungsportal;Freeletics;2025-12-21;de-Filter (unsicher);positiv;beobachtet;
+F-035;F-S02;Bewertungsportal;Freeletics;2025-11-24;de-Filter (unsicher);positiv;beobachtet;
+F-036;F-S02;Bewertungsportal;Freeletics;2023-04-23;de-Filter (unsicher);positiv;beobachtet;Trainingsplan-Qualität
+F-037;F-S03;Bewertungsportal;Gymondo;2026-11-24;en;negativ;beobachtet;Kündigungsgrund|Abrechnung/Erstattung|Kundenservice
+F-038;F-S03;Bewertungsportal;Gymondo;2024-07-29;en;positiv;beobachtet;Trainingsplan-Qualität
+F-039;F-S03;Bewertungsportal;Gymondo;2022-07-25;en;positiv;beobachtet;
+F-040;F-S03;Bewertungsportal;Gymondo;2022-07-05;en;positiv;beobachtet;Trainingsplan-Qualität|Bezahlschranke
+F-041;F-S03;Bewertungsportal;Gymondo;2026-06-04;en;negativ;beobachtet;Bezahlschranke|Kundenservice
+F-042;F-S03;Bewertungsportal;Gymondo;2026-05-22;en;negativ;beobachtet;Bezahlschranke|Kündigungsgrund|Kundenservice
+F-043;F-S03;Bewertungsportal;Gymondo;2026-04-26;en;negativ;beobachtet;Bezahlschranke|Bedienung/Bugs|Kundenservice
+F-044;F-S03;Bewertungsportal;Gymondo;2026-04-19;en;negativ;beobachtet;Kundenservice
+F-045;F-S03;Bewertungsportal;Gymondo;2025-12-30;en;positiv;beobachtet;Trainingsplan-Qualität
+F-046;F-S03;Bewertungsportal;Gymondo;2025-09-11;en;negativ;beobachtet;Abo-Preis zu hoch|Kundenservice
+F-047;F-S03;Bewertungsportal;Gymondo;2025-07-10;en;positiv;beobachtet;Trainingsplan-Qualität|Sonstiges
+F-048;F-S03;Bewertungsportal;Gymondo;2025-06-29;en;positiv;beobachtet;Sonstiges
+F-049;F-S03;Bewertungsportal;Gymondo;2025-06-12;en;negativ;beobachtet;Bezahlschranke|Kundenservice
+F-050;F-S03;Bewertungsportal;Gymondo;2025-06-26;en;negativ;beobachtet;Abo-Preis zu hoch|Kündigungsgrund|Kundenservice
+F-051;F-S03;Bewertungsportal;Gymondo;2025-04-27;en;negativ;beobachtet;Kündigungsgrund|Abrechnung/Erstattung|Kundenservice
+F-052;F-S04;Bewertungsportal;Fitbod;2026-12-01;en;negativ;beobachtet;Kündigungsgrund|Abrechnung/Erstattung|Kundenservice
+F-053;F-S04;Bewertungsportal;Fitbod;2026-11-05;en;positiv;beobachtet;Kundenservice
+F-054;F-S04;Bewertungsportal;Fitbod;2026-10-15;en;negativ;beobachtet;Abo-Preis zu hoch|Kündigungsgrund|Abrechnung/Erstattung
+F-055;F-S04;Bewertungsportal;Fitbod;2026-10-08;en;positiv;beobachtet;Trainingsplan-Qualität
+F-056;F-S04;Bewertungsportal;Fitbod;2026-08-04;en;negativ;beobachtet;Kündigungsgrund|Abrechnung/Erstattung|Abo-Preis zu hoch
+F-057;F-S04;Bewertungsportal;Fitbod;2026-07-06;en;negativ;beobachtet;Trainingsplan-Qualität
+F-058;F-S04;Bewertungsportal;Fitbod;2026-06-23;en;negativ;beobachtet;Kündigungsgrund
+F-059;F-S04;Bewertungsportal;Fitbod;2026-05-09;en;negativ;beobachtet;Kundenservice|Sonstiges
+F-060;F-S04;Bewertungsportal;Fitbod;2025-12-30;en;negativ;beobachtet;Abrechnung/Erstattung|Kündigungsgrund|Abo-Preis zu hoch
+F-061;F-S04;Bewertungsportal;Fitbod;2025-10-04;en;positiv;beobachtet;Kundenservice
+F-062;F-S04;Bewertungsportal;Fitbod;2025-09-04;en;negativ;beobachtet;Bezahlschranke|Kundenservice
+F-063;F-S04;Bewertungsportal;Fitbod;2025-08-09;en;positiv;beobachtet;Trainingsplan-Qualität
+F-064;F-S04;Bewertungsportal;Fitbod;2025-05-21;en;positiv;beobachtet;Trainingsplan-Qualität
+F-065;F-S04;Bewertungsportal;Fitbod;2025-05-20;en;positiv;beobachtet;
+F-066;F-S04;Bewertungsportal;Fitbod;2025-05-09;en;negativ;beobachtet;Bedienung/Bugs
+F-067;F-S05;Bewertungsportal;Trainerize;2026-11-02;en;negativ;beobachtet;Abo-Preis zu hoch|Bezahlschranke|Kündigungsgrund|Bedienung/Bugs|Kundenservice
+F-068;F-S05;Bewertungsportal;Trainerize;2026-10-16;en;neutral;beobachtet;Datenverlust/Sync|Bedienung/Bugs
+F-069;F-S05;Bewertungsportal;Trainerize;2026-10-01;en;negativ;beobachtet;Bedienung/Bugs|Kundenservice
+F-070;F-S05;Bewertungsportal;Trainerize;2026-09-16;en;positiv;beobachtet;Kundenservice
+F-071;F-S05;Bewertungsportal;Trainerize;2026-09-08;en;negativ;beobachtet;Bedienung/Bugs|Datenverlust/Sync|Kundenservice
+F-072;F-S05;Bewertungsportal;Trainerize;2026-08-26;en;positiv;beobachtet;Sonstiges
+F-073;F-S05;Bewertungsportal;Trainerize;2026-08-02;en;neutral;beobachtet;Bedienung/Bugs|Trainingsplan-Qualität
+F-074;F-S05;Bewertungsportal;Trainerize;2026-07-30;en;negativ;beobachtet;Abrechnung/Erstattung|Kündigungsgrund|Kundenservice|Sonstiges
+F-075;F-S05;Bewertungsportal;Trainerize;2026-07-21;en;negativ;beobachtet;Bedienung/Bugs|Datenverlust/Sync
+F-076;F-S05;Bewertungsportal;Trainerize;2026-06-15;en;neutral;beobachtet;Bedienung/Bugs
+F-077;F-S05;Bewertungsportal;Trainerize;2026-05-07;en;negativ;beobachtet;Trainingsplan-Qualität|Sonstiges
+F-078;F-S05;Bewertungsportal;Trainerize;2026-04-28;en;negativ;beobachtet;Abo-Preis zu hoch|Bedienung/Bugs|Kundenservice|Trainingsplan-Qualität
+F-079;F-S05;Bewertungsportal;Trainerize;2026-03-27;en;positiv;beobachtet;Bedienung/Bugs
+F-080;F-S05;Bewertungsportal;Trainerize;2026-03-06;en;negativ;beobachtet;Bedienung/Bugs|Kundenservice|Kündigungsgrund
+F-081;F-S05;Bewertungsportal;Trainerize;2026-03-04;en;negativ;beobachtet;Kündigungsgrund|Kundenservice|Bedienung/Bugs
+F-082;F-S06;Bewertungsportal;Trainerize;2025-10-06;en;neutral;beobachtet;Abo-Preis zu hoch|Kündigungsgrund
+F-083;F-S07;App-Store;Freeletics;2020-07-23;en;positiv;Wunsch;Trainingsplan-Qualität|fehlende Funktion
+F-084;F-S07;App-Store;Freeletics;2020-08-17;en;neutral;beobachtet;Trainingsplan-Qualität
+F-085;F-S07;App-Store;Freeletics;2019-11-07;en;neutral;beobachtet;Datenverlust/Sync|Trainingsplan-Qualität
+F-086;F-S08;App-Store;Count My Reps;U;en;negativ;beobachtet;Kamerazählung fehlerhaft|Übungserkennung fehlerhaft
+F-087;F-S09;Produkt-Feedback;CoachAI;U (relativ: vor 4-5 Monaten);en;neutral;Sorge;KI-Funktion unzuverlässig|Kamerazählung fehlerhaft
+F-088;F-S09;Produkt-Feedback;CoachAI;U (relativ: vor 4-5 Monaten);en;positiv;beobachtet;KI-Funktion nützlich
+F-089;F-S09;Produkt-Feedback;CoachAI;U (relativ: vor 4-5 Monaten);en;neutral;Wunsch;fehlende Funktion
+F-090;F-S09;Produkt-Feedback;CoachAI;U (relativ: vor 4-5 Monaten);en;neutral;Wunsch;fehlende Funktion
