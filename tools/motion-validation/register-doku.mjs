@@ -8,6 +8,7 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { DATEN_DIR, ladeQuellen, leseJson, MANIFEST_REPO_DIR, REPO_DIR, schreibeJson, WERKZEUG_DIR, zeit } from './lib/common.mjs'
+import { anonymisiere, KENNUNG_MUSTER, ladeOderAnlegen } from './lib/kennungen.mjs'
 
 const reg = ladeQuellen()
 const live = leseJson(join(WERKZEUG_DIR, 'sources', 'live-pruefung.json'), { quellen: [] })
@@ -59,6 +60,17 @@ for (const q of reg.quellen.sort((a, b) => a.prioritaet - b.prioritaet)) {
     ladestatus,
     hinweise: q.hinweise ?? null,
   })
+}
+// Personenkennungen der Originaldatensätze ersetzen (neutrale PRJ-Kennungen). Die Zuordnung
+// bleibt lokal unter $KYDON_DATEN/_zuordnung/. Die Ersetzung läuft nur für Datensätze mit Muster.
+for (const e of aus) {
+  const muster = KENNUNG_MUSTER[e.kurz]
+  if (!muster) continue
+  const inv = leseJson(join(MANIFEST_REPO_DIR, `${e.kennung}.inventar.json`))
+  const gefunden = new Set(Object.keys(inv?.spezial?.jePerson ?? inv?.spezial?.videosJePerson ?? {}))
+  for (const t of JSON.stringify(e).match(muster) ?? []) gefunden.add(t)
+  const zuordnung = ladeOderAnlegen(e.kennung, e.kurz, [...gefunden])
+  Object.assign(e, anonymisiere(e, e.kurz, zuordnung))
 }
 const ziel = join(REPO_DIR, 'docs', 'r13', 'datensaetze.json')
 schreibeJson(ziel, { schema: 'kydon.r13.datensaetze.v1', erzeugt: zeit(), erzeugtVon: 'tools/motion-validation/register-doku.mjs', datensaetze: aus })

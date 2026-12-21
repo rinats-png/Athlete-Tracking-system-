@@ -18,7 +18,7 @@ Allgemein:
 | Auflösung tatsächlich (131 Entwicklungsvideos) | 464×832 (97), 480×848 (23), 472×850 (10), 472×848 (1); einzelne Dateien gespeichert 848×480 mit Rotation −90° | **Eintrag nennt 1920×1080** – Dateien sind hochkant und verkleinert |
 | `Extracted_keypoints.csv` | CSV, Trenner `;`, **Dezimalkomma**, UTF-8 | `Split;Label;Video;Frame;Sudut_Lutut;Sudut_Pinggul;Sudut_Punggung_Vertikal` – 21 813 Zeilen, `Split ∈ {training, testing}`, `Label ∈ {gerakan_benar, punggung_bungkuk, lutut_lebih_jari_kaki}`, Frame ab 1; Winkel in Grad aus MediaPipe Pose |
 
-Prüfbefunde: Split-Spalte stimmt für alle 191 Videos mit der Personenregel (S04, S07 = Test) überein. Bei 20 Entwicklungsvideos
+Prüfbefunde: Split-Spalte stimmt für alle 191 Videos mit der Personenregel (PRJ-B-06, PRJ-B-03 = Test) überein. Bei 20 Entwicklungsvideos
 weicht die Zeilenzahl der Tabelle um 1–3 von der Bildzahl des Videos ab (Tabelle kürzer).
 
 ## A Multi-View Fitness (`A-multiview-fitness/`)
