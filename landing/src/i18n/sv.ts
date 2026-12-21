@@ -12,7 +12,6 @@ export const sv: Dict = {
   'nav.sports': 'Sporter',
   'nav.data': 'Dina data',
   'nav.cost': 'Kostnad',
-  'nav.theme': 'Byt tema',
   'nav.language': 'Språk',
   'nav.login': 'Logga in',
   'cta.start': 'Börja gratis',
@@ -290,7 +289,7 @@ export const sv: Dict = {
 
   'footer.claim': 'Prestationsdiagnostik',
   'shots.eyebrow': 'Ur appen',
-  'shots.title': 'Så ser KYDON ut.<br /><span class="muted">Ljust eller mörkt, i din telefon.</span>',
+  'shots.title': 'Så ser KYDON ut.<br /><span class="muted">I din telefon.</span>',
   'shots.aside': 'Riktiga skärmar med exempelvärden: översikten för i dag, ett set på träningen, veckans återblick.',
   'shots.today': 'I dag',
   'shots.todayText': 'Dagens fokus, din vecka och vad som är på tur.',

@@ -24,7 +24,6 @@ export const en = {
   'nav.sports': 'Sports',
   'nav.data': 'Your data',
   'nav.cost': 'Cost',
-  'nav.theme': 'Switch colour scheme',
   'nav.language': 'Language',
   'nav.login': 'Sign in',
   'cta.start': 'Start free',
@@ -302,7 +301,7 @@ export const en = {
 
   'footer.claim': 'Performance diagnostics',
   'shots.eyebrow': 'From the app',
-  'shots.title': 'This is KYDON.<br /><span class="muted">Light or dark, on your phone.</span>',
+  'shots.title': 'This is KYDON.<br /><span class="muted">On your phone.</span>',
   'shots.aside': 'Real screens with sample values: the overview for today, a set in training, the weekly review.',
   'shots.today': 'Today',
   'shots.todayText': 'Focus of the day, your week and what is due.',

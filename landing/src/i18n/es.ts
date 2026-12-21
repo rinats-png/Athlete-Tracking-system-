@@ -12,7 +12,6 @@ export const es: Dict = {
   'nav.sports': 'Deportes',
   'nav.data': 'Tus datos',
   'nav.cost': 'Coste',
-  'nav.theme': 'Cambiar tema',
   'nav.language': 'Idioma',
   'nav.login': 'Iniciar sesión',
   'cta.start': 'Empieza gratis',
@@ -290,7 +289,7 @@ export const es: Dict = {
 
   'footer.claim': 'Diagnóstico de rendimiento',
   'shots.eyebrow': 'En la app',
-  'shots.title': 'Así es KYDON.<br /><span class="muted">Claro u oscuro, en tu móvil.</span>',
+  'shots.title': 'Así es KYDON.<br /><span class="muted">En tu móvil.</span>',
   'shots.aside': 'Pantallas reales con valores de ejemplo: el resumen de hoy, una serie en el entrenamiento, el repaso semanal.',
   'shots.today': 'Hoy',
   'shots.todayText': 'El foco del día, tu semana y lo pendiente.',

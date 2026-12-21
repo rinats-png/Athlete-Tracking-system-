@@ -63,95 +63,6 @@
   --gutter: 40px;
 }
 
-/* Dunkel: per Systemeinstellung, per Umschalter und für .scope-dark —
-   Graphit, Rauchglas, Gelb für Aktion, Grün für Fortschritt (63462). */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    color-scheme: dark;
-    --plane: #1F2126;            /* Graphit (63462) */
-    --surface: rgba(43, 48, 52, 0.72);
-    --surface-solid: #272C30;
-    --surface-sunken: #1B1F22;
-    --ink: #F6F4F0;
-    --ink-secondary: #E7E5E1;
-    --ink-muted: #C7C7C4;
-    --line: #3A4042;
-    --line-strong: #5A6163;
-    --accent: #FFCF62;           /* Gelb für Schrift (abgeleitet aus #FFC43D) */
-    --accent-ink: #1F2126;
-    --accent-quiet: rgba(255, 196, 61, 0.11);
-    --signal: #22C55E;           /* Grün */
-    --good: #5FD281;
-    --logo: #C9CDD2;          /* Silber */
-    --logo-accent: #E6D8BE;   /* Champagner */
-  --good: #5FD281;
-  --logo: #C9CDD2;
-  --logo-accent: #E6D8BE;
-    --worse: #FF9896;
-    --warn: #F7D99A;
-    --warn-line: #E7AA32;
-    --band: rgba(199, 199, 196, 0.30);
-    --band-edge: #8E9893;
-    --btn: linear-gradient(142deg, #FFDC65, #FFC43D 60%, #EFA91F);
-    --btn-ink: #1F2126;
-    --focus: #FFD564;
-    --glass-border: rgba(238, 244, 239, 0.12);
-    --glass-edge: rgba(255, 252, 241, 0.27);
-    --arc-1: #22C55E;
-    --arc-2: #A6D17B;
-    --arc-3: #D08A57;
-    --stage: radial-gradient(60% 55% at 78% 0%, rgba(185, 120, 77, 0.22) 0%, transparent 70%), radial-gradient(70% 60% at 100% 45%, rgba(26, 92, 64, 0.30) 0%, transparent 72%), radial-gradient(40% 40% at 0% 30%, rgba(122, 62, 78, 0.16) 0%, transparent 70%);
-    --shadow: 0 18px 48px rgba(7, 10, 12, 0.45);
-    --shadow-soft: 0 12px 35px rgba(7, 10, 12, 0.32);
-    --device: #15181B;
-    --device-ink: #F6F4F0;
-    --device-muted: #C7C7C4;
-    --device-accent: #FFC43D;
-    --device-accent-ink: #1F2126;
-  }
-}
-:root[data-theme='dark'],
-.scope-dark {
-  color-scheme: dark;
-  --plane: #1F2126;            /* Graphit (63462) */
-  --surface: rgba(43, 48, 52, 0.72);
-  --surface-solid: #272C30;
-  --surface-sunken: #1B1F22;
-  --ink: #F6F4F0;
-  --ink-secondary: #E7E5E1;
-  --ink-muted: #C7C7C4;
-  --line: #3A4042;
-  --line-strong: #5A6163;
-  --accent: #FFCF62;           /* Gelb für Schrift (abgeleitet aus #FFC43D) */
-  --accent-ink: #1F2126;
-  --accent-quiet: rgba(255, 196, 61, 0.11);
-  --signal: #22C55E;           /* Grün */
-  --good: #5FD281;
-  --logo: #C9CDD2;
-  --logo-accent: #E6D8BE;
-  --worse: #FF9896;
-  --warn: #F7D99A;
-  --warn-line: #E7AA32;
-  --band: rgba(199, 199, 196, 0.30);
-  --band-edge: #8E9893;
-  --btn: linear-gradient(142deg, #FFDC65, #FFC43D 60%, #EFA91F);
-  --btn-ink: #1F2126;
-  --focus: #FFD564;
-  --glass-border: rgba(238, 244, 239, 0.12);
-  --glass-edge: rgba(255, 252, 241, 0.27);
-  --arc-1: #22C55E;
-  --arc-2: #A6D17B;
-  --arc-3: #D08A57;
-  --stage: radial-gradient(60% 55% at 78% 0%, rgba(185, 120, 77, 0.22) 0%, transparent 70%), radial-gradient(70% 60% at 100% 45%, rgba(26, 92, 64, 0.30) 0%, transparent 72%), radial-gradient(40% 40% at 0% 30%, rgba(122, 62, 78, 0.16) 0%, transparent 70%);
-  --shadow: 0 18px 48px rgba(7, 10, 12, 0.45);
-  --shadow-soft: 0 12px 35px rgba(7, 10, 12, 0.32);
-  --device: #15181B;
-  --device-ink: #F6F4F0;
-  --device-muted: #C7C7C4;
-  --device-accent: #FFC43D;
-  --device-accent-ink: #1F2126;
-}
-
 /* Rollen der Seite, die ein .scope-dark-Bereich NICHT umstellt (deshalb eigene
    Blöcke): Landschaftsfoto des Hero und die «Tafeln» (.slab) — die dunklen
    Bereiche Training, Leitstand, Kosten und Schluss. Auf Sand stehen sie als
@@ -162,34 +73,13 @@
 :root {
   --land: url('./assets/landschaft-hell.webp');
   --land-veil: linear-gradient(180deg, rgba(246, 244, 240, 0) 52%, rgba(246, 244, 240, 0.55) 80%, #F6F4F0 100%);
-  --slab-base: linear-gradient(150deg, #2B3036 0%, #1F2126 48%, #1A2321 100%);
-  --slab-light-1: rgba(34, 197, 94, 0.17);
-  --slab-light-2: rgba(122, 62, 78, 0.24);
-  --slab-light-3: rgba(255, 218, 118, 0.07);
+  --slab-base: linear-gradient(150deg, #FBFAF7 0%, #E7E5E1 100%);
+  --slab-light-1: rgba(22, 163, 74, 0.10);
+  --slab-light-2: rgba(154, 207, 97, 0.14);
+  --slab-light-3: rgba(255, 249, 242, 0.6);
   --slab-edge: linear-gradient(135deg, rgba(255, 252, 241, 0.34) 0%, rgba(255, 252, 241, 0.08) 26%, rgba(255, 252, 241, 0) 52%, rgba(95, 210, 129, 0.10) 78%, rgba(95, 210, 129, 0.30) 100%);
   --slab-shadow: 0 34px 70px -28px rgba(42, 37, 29, 0.48), 0 10px 24px -12px rgba(42, 37, 29, 0.22);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --land: url('./assets/landschaft-dunkel.webp');
-    --land-veil: linear-gradient(180deg, rgba(31, 33, 38, 0) 48%, rgba(31, 33, 38, 0.6) 80%, #1F2126 100%);
-    --slab-base: linear-gradient(150deg, #191B1F 0%, #141619 50%, #111815 100%);
-    --slab-light-1: rgba(34, 197, 94, 0.15);
-    --slab-light-2: rgba(122, 62, 78, 0.30);
-    --slab-light-3: rgba(255, 218, 118, 0.06);
-    --slab-shadow: 0 40px 90px -32px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(0, 0, 0, 0.35);
-  }
-}
-:root[data-theme='dark'] {
-  --land: url('./assets/landschaft-dunkel.webp');
-  --land-veil: linear-gradient(180deg, rgba(31, 33, 38, 0) 48%, rgba(31, 33, 38, 0.6) 80%, #1F2126 100%);
-  --slab-base: linear-gradient(150deg, #191B1F 0%, #141619 50%, #111815 100%);
-  --slab-light-1: rgba(34, 197, 94, 0.15);
-  --slab-light-2: rgba(122, 62, 78, 0.30);
-  --slab-light-3: rgba(255, 218, 118, 0.06);
-  --slab-shadow: 0 40px 90px -32px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(0, 0, 0, 0.35);
-}
-
 /* --- Grundlage ------------------------------------------------------------ */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
@@ -269,9 +159,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 /* Etiketten (Chips). */
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .tags li { font-size: 13px; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--surface-sunken); }
-.tags--dark li { background: transparent; border: 1px solid var(--line); color: var(--ink-secondary); font-size: 12px; padding: 3px 10px; }
-.tags--dark li.is-accent { background: var(--btn); border-color: transparent; color: var(--btn-ink); font-weight: 600; }
-.tags--dark li.is-warn, .badge-unchecked { border: 1px solid var(--warn-line); color: var(--warn); }
+.badge-unchecked { border: 1px solid var(--warn-line); color: var(--warn); }
 .tags--more { margin-top: 16px; }
 .tags--more li { font-size: 15px; padding: 8px 14px; background: var(--surface); }
 .pill { display: inline-flex; align-items: center; white-space: nowrap; font-size: 12px; padding: 2px 8px; border-radius: var(--radius-pill); border: 1px solid var(--band-edge); }
@@ -354,13 +242,6 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .lang-select:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
 .lang-select option { color: #0F172A; background: #FFFFFF; }
 
-.icon-sun { display: none; }
-:root[data-theme='dark'] .icon-sun { display: block; }
-:root[data-theme='dark'] .icon-moon { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .icon-sun { display: block; }
-  :root:not([data-theme='light']) .icon-moon { display: none; }
-}
 
 /* --- Hero ------------------------------------------------------------------ */
 /* Breite Bühne nach 63462: Lichtfeld und ruhige Glasbögen, keine Bewegung. */
@@ -719,10 +600,3 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 }
 
 /* Bilder je Erscheinungsbild (Sportmotive hell/dunkel): beide im Markup, eines sichtbar. */
-.shot--dark { display: none; }
-:root[data-theme='dark'] .shot--light { display: none; }
-:root[data-theme='dark'] .shot--dark { display: block; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .shot--light { display: none; }
-  :root:not([data-theme='light']) .shot--dark { display: block; }
-}

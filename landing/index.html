@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
+    <meta name="color-scheme" content="light" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>KYDON — Performance Diagnostics</title>
@@ -8,11 +9,9 @@
       name="description"
       content="KYDON turns training into measurement: field tests with protocol, references with a source, change checked against measurement error and plans from sourced rules that end with a re-test. For athletes and coaches in 50+ disciplines."
     />
-    <meta name="theme-color" content="#F6F4F0" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1F2126" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F6F4F0" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <script src="theme-init.js"></script>
   </head>
   <body>
     <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -48,10 +47,6 @@
               <option value="nl">NL</option>
             </select>
           </label>
-          <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch colour scheme" data-i18n-aria="nav.theme">
-            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
-            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" /></svg>
-          </button>
           <a class="site-header__login" data-app-link href="https://kydon.app" data-i18n="nav.login">Sign in</a>
           <a class="btn btn--primary btn--small" data-app-link href="https://kydon.app"><span class="only-wide" data-i18n="cta.start">Start free</span><span class="only-narrow" data-i18n="cta.startShort">Start</span></a>
         </div>
@@ -190,7 +185,6 @@
             <figure>
               <span class="shot__frame">
                 <img class="shot--light" src="produkt/heute-hell.webp" alt="" data-i18n-alt="shots.todayAlt" width="390" height="844" loading="lazy" decoding="async" />
-                <img class="shot--dark" src="produkt/heute-dunkel.webp" alt="" data-i18n-alt="shots.todayAlt" width="390" height="844" loading="lazy" decoding="async" />
               </span>
               <figcaption><strong data-i18n="shots.today"></strong><span data-i18n="shots.todayText"></span></figcaption>
             </figure>
@@ -199,7 +193,6 @@
             <figure>
               <span class="shot__frame">
                 <img class="shot--light" src="produkt/satz-hell.webp" alt="" data-i18n-alt="shots.setAlt" width="390" height="844" loading="lazy" decoding="async" />
-                <img class="shot--dark" src="produkt/satz-dunkel.webp" alt="" data-i18n-alt="shots.setAlt" width="390" height="844" loading="lazy" decoding="async" />
               </span>
               <figcaption><strong data-i18n="shots.set"></strong><span data-i18n="shots.setText"></span></figcaption>
             </figure>
@@ -208,7 +201,6 @@
             <figure>
               <span class="shot__frame">
                 <img class="shot--light" src="produkt/woche-hell.webp" alt="" data-i18n-alt="shots.weekAlt" width="390" height="844" loading="lazy" decoding="async" />
-                <img class="shot--dark" src="produkt/woche-dunkel.webp" alt="" data-i18n-alt="shots.weekAlt" width="390" height="844" loading="lazy" decoding="async" />
               </span>
               <figcaption><strong data-i18n="shots.week"></strong><span data-i18n="shots.weekText"></span></figcaption>
             </figure>
@@ -309,7 +301,7 @@
       </section>
 
       <!-- TRAINING: immer dunkel wie der Session Player der App. -------------------- -->
-      <section class="training slab slab--wave scope-dark" id="training" aria-labelledby="training-title">
+      <section class="training slab slab--wave" id="training" aria-labelledby="training-title">
         <div class="wrap">
           <div class="section-head section-head--split reveal">
             <div>
@@ -321,14 +313,14 @@
           <div class="training__grid">
             <div class="card block-card reveal">
               <div class="block-card__head">
-                <img src="sport/ringen-dunkel.webp" alt="" width="400" height="400" loading="lazy" decoding="async" />
+                <img src="sport/ringen-hell.webp" alt="" width="400" height="400" loading="lazy" decoding="async" />
                 <div class="block-card__title">
                   <p class="mono" data-i18n="training.card.eyebrow">Week 2 of 8 · General preparation</p>
                   <p class="block-card__name" data-i18n="training.card.title">Strength base</p>
                 </div>
               </div>
               <div class="block-card__body">
-                <ul class="tags tags--dark">
+                <ul class="tags">
                   <li class="is-accent" data-i18n="training.card.chip">Re-test in 44 days</li>
                   <li class="is-warn" data-i18n="ui.unchecked">Not yet professionally reviewed</li>
                   <li data-i18n="training.card.evidence">Evidence: moderate</li>
@@ -376,7 +368,7 @@
           <div class="cta-row"><a class="btn btn--primary" data-app-link href="https://kydon.app"><span data-i18n="coaches.cta">Start as a coach</span><svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></div>
           <p class="small-note" data-i18n="coaches.dpa">Coach accounts come with a data processing agreement — accept it in the app.</p>
         </div>
-        <div class="dash slab scope-dark reveal" aria-hidden="true">
+        <div class="dash slab reveal" aria-hidden="true">
           <div class="dash__bar"><i></i><i></i><i></i><span class="mono" data-i18n="dash.bar">KYDON · Coach · control room</span></div>
           <div class="dash__body">
             <div class="dash__head"><p class="dash__team" data-i18n="dash.team">Judo squad U18</p><span class="mono" data-i18n="dash.meta">Mon 12 Oct · 18 athletes</span></div>
@@ -443,7 +435,7 @@
 
       <!-- KOSTEN: nur Inhalte, Preise stehen in der App. ------------------------------- -->
       <section class="wrap section cost" id="kosten" aria-labelledby="cost-title">
-        <div class="cost__free slab slab--wave scope-dark reveal">
+        <div class="cost__free slab slab--wave reveal">
           <p class="eyebrow eyebrow--accent" data-i18n="cost.free.eyebrow">Free · permanently</p>
           <h2 id="cost-title" class="cost__title" data-i18n="cost.free.title">The core costs nothing.</h2>
           <p class="cost__lead" data-i18n="cost.free.lead">A tier holds back features, never your data.</p>
@@ -525,7 +517,7 @@
 
       <!-- ABSCHLUSS -------------------------------------------------------------------- -->
       <section class="wrap section" aria-labelledby="closing-title">
-        <div class="closing slab slab--wave scope-dark reveal">
+        <div class="closing slab slab--wave reveal">
           <img class="closing__img" src="foto/coaches-1024.webp" srcset="foto/coaches-640.webp 640w, foto/coaches-1024.webp 1024w" sizes="(max-width: 860px) 100vw, 55vw" alt="" width="1024" height="620" loading="lazy" decoding="async" />
           <div class="closing__copy">
             <p class="eyebrow eyebrow--accent" data-i18n="closing.eyebrow">Measure · Benchmark · Develop</p>

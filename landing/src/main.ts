@@ -5,8 +5,6 @@ import { SPORTS } from './sports'
 import { applyLocale, initialLocale, storeLocale, type Locale } from './i18n'
 import type { Dict } from './i18n/en'
 
-type Theme = 'light' | 'dark'
-
 /** Wohin App- und Merch-Links führen. Über Umgebungsvariablen beim Bauen änderbar. */
 const APP_URL = import.meta.env.VITE_APP_URL || 'https://kydon.app'
 const MERCH_URL = import.meta.env.VITE_MERCH_URL || ''
@@ -14,13 +12,6 @@ const MERCH_URL = import.meta.env.VITE_MERCH_URL || ''
 const root = document.documentElement
 root.classList.remove('no-js')
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-const systemDark = window.matchMedia('(prefers-color-scheme: dark)')
-
-function currentTheme(): Theme {
-  const set = root.getAttribute('data-theme')
-  if (set === 'light' || set === 'dark') return set
-  return systemDark.matches ? 'dark' : 'light'
-}
 
 // --- Links ------------------------------------------------------------------
 for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-app-link]')) a.href = APP_URL
@@ -43,7 +34,6 @@ function renderSports(t: Dict) {
   grid.innerHTML = SPORTS.map(
     (s) => `<li class="sport reveal${shown ? ' is-in' : ''}">
       <img class="shot--light" src="sport/${s.motif}-hell.webp" alt="" loading="lazy" decoding="async" width="400" height="400" />
-      <img class="shot--dark" src="sport/${s.motif}-dunkel.webp" alt="" loading="lazy" decoding="async" width="400" height="400" />
       <span class="sport__text"><span class="sport__cat">${t[s.covers]}</span><span class="sport__name">${t[s.name]}</span></span>
     </li>`,
   ).join('')
@@ -115,26 +105,3 @@ const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 
 window.addEventListener('scroll', onScroll, { passive: true })
 onScroll()
 
-// --- Erscheinungsbild ------------------------------------------------------------------
-function applyTheme(theme: Theme, store: boolean) {
-  root.setAttribute('data-theme', theme)
-  if (store) {
-    try {
-      localStorage.setItem('kydon.theme', theme)
-    } catch {
-      /* privat: gilt nur für diese Sitzung */
-    }
-  }
-}
-document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
-  applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true)
-})
-systemDark.addEventListener('change', () => {
-  let stored: string | null = null
-  try {
-    stored = localStorage.getItem('kydon.theme')
-  } catch {
-    /* */
-  }
-  if (!stored) root.removeAttribute('data-theme')
-})
