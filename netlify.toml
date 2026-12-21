@@ -15,12 +15,14 @@
   # der Datenbank, nicht über Geheimhaltung des Clients.
   VITE_SUPABASE_URL = "https://bsbionvnsvqghaqijmpl.supabase.co"
   VITE_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_5HjIDmeWLD0lr1Gy9r4E8A_q-YHpSvE"
-  # Testphase (Entscheidung des Inhabers, 5. Oktober 2026): Trainingsbereich in der
-  # Vorschau (Regeln und Vorlagen sind ungeprüft und als solche gekennzeichnet) und
-  # Pläne vom Trainer. Zurücknehmen: beide Zeilen entfernen oder auf "off" setzen.
-  # Die Zuweisung braucht die Migration 20261005100000_plan_assignments.sql in Supabase.
-  VITE_TRAINING_PLAN = "preview"
-  VITE_PLAN_ASSIGN = "on"
+  # Trainingsplan in der Auslieferung AUS (Stand 21. Dezember 2026). Alle 37 Methodenregeln
+  # sind DRAFT_UNREVIEWED (docs/training-engine-pruefung.md); nach .env.example und
+  # docs/training-engine.md läuft die Produktion nie auf "preview", solange Regeln ungeprüft
+  # sind. Die Vorschau bleibt für Entwicklung und Prüfbau (.env.example, scripts/pruefbau.sh).
+  # Die Zuweisung vom Trainer hängt am Trainingsplan und am Datenschutztext (Art. 9), beides
+  # ist aus. Wiedereinschalten erst nach fachlicher Freigabe der Regeln.
+  VITE_TRAINING_PLAN = "off"
+  VITE_PLAN_ASSIGN = "off"
   # Sprachmodell-Umformulierung (Entscheidung des Inhabers, 5. Oktober 2026): in der
   # Auslieferung eingeschaltet. Die Edge Function `phrase` und ihr Schlüssel müssen im
   # Supabase-Projekt eingerichtet sein; ohne sie fällt jede Antwort auf die Vorlage

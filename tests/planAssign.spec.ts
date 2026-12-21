@@ -260,10 +260,11 @@ test.describe('Zuweisung: Datenschutzerklärung und Auslieferung', () => {
       expect(doc.updated).toMatch(/2026/)
     }
   })
-  test('die Auslieferung schaltet Zuweisung und Vorschau ein, und die Migration liegt im Repo', () => {
+  test('die Auslieferung schaltet Zuweisung und Trainingsplan aus (ungeprüfte Regeln), und die Migration liegt im Repo', () => {
     const toml = readFileSync('netlify.toml', 'utf8')
-    expect(toml).toMatch(/VITE_PLAN_ASSIGN\s*=\s*"on"/)
-    expect(toml).toMatch(/VITE_TRAINING_PLAN\s*=\s*"preview"/)
+    expect(toml).toMatch(/VITE_PLAN_ASSIGN\s*=\s*"off"/)
+    expect(toml).toMatch(/VITE_TRAINING_PLAN\s*=\s*"off"/)
+    expect(toml).not.toMatch(/VITE_TRAINING_PLAN\s*=\s*"preview"/)
     expect(SQL.length).toBeGreaterThan(1000)
   })
 })
