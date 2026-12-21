@@ -5,6 +5,11 @@ Stand: 20.12.2026 · Paket R13-D · maschinenlesbar: [`datensaetze.json`](datens
 Lizenzen und Verarbeitungsorte: [`lizenzen.md`](lizenzen.md) · Namensnennung: [`attribution.md`](attribution.md) ·
 Formate und Leser: [`importformate.md`](importformate.md).
 
+**Personenkennungen:** Die Datensätze B und A nutzen in dieser Übersicht neutrale Projektkennungen
+`PRJ-<Datensatz>-<Nr.>`. Die Zuordnung zu den Originalkennungen liegt nur lokal unter
+`$KYDON_DATEN/_zuordnung/kennungen-<kennung>.json` (Rechte 600) und wird nicht ins Repository übernommen.
+Die Testsperre (`tools/motion-validation/lib/aufteilung.json`) arbeitet weiterhin mit den Originalkennungen.
+
 Alle Zahlen dieser Seite sind **an den geladenen Dateien gemessen** (ffprobe, Dateizählung, Tabellenkopf), soweit
 nicht ausdrücklich «laut Eintrag» dasteht. Rohdaten liegen nur unter `/home/user/kydon-daten/<kennung>/`
 (außerhalb des Repositorys); im Repository liegen nur Manifeste mit Prüfsummen
@@ -47,9 +52,9 @@ erneuter Download ist jederzeit möglich (`npm run motion:download -- --quelle X
   Sudut_Punggung_Vertikal`, Dezimalkomma). Alle 192 Dateien gegen den SHA-256 der Mendeley-API bestätigt
   (`manifest.json`: `vollstaendig: true`, 192 Einträge). Ein älterer Zwischenstand mit 188 Einträgen stammte aus einem
   abgebrochenen ersten Lauf (Einzeldatei-Endpunkt 403) und ist seit 11:42 Uhr ersetzt.
-- Personen S01:44, S02:11, S03:16, S04:30, S05:30, S06:30, S07:30. Klassen: korrekt 83, Knie über Zehen 54,
+- Personen PRJ-B-04:44, PRJ-B-05:11, PRJ-B-02:16, PRJ-B-06:30, PRJ-B-01:30, PRJ-B-07:30, PRJ-B-03:30. Klassen: korrekt 83, Knie über Zehen 54,
   runder Rücken 54.
-- **Offizielle Trennung nach Personen**: Entwicklung S01, S02, S03, S05, S06 = **131 Videos**; Test S04, S07 =
+- **Offizielle Trennung nach Personen**: Entwicklung PRJ-B-04, PRJ-B-05, PRJ-B-02, PRJ-B-01, PRJ-B-07 = **131 Videos**; Test PRJ-B-06, PRJ-B-03 =
   **60 Videos** (je 20 pro Klasse). Die `Split`-Spalte der CSV widerspricht dieser Regel in keinem Fall. Die
   Testgruppe bleibt bis zur Endbewertung gesperrt.
 - **Auflösung weicht vom Eintrag ab** (gemessen nur an den 131 Entwicklungsvideos, Testgruppe nicht geöffnet):
@@ -83,7 +88,7 @@ erneuter Download ist jederzeit möglich (`npm run motion:download -- --quelle X
 - Gemessen (ffprobe): H.264, **15 fps** (alle), 11 verschiedene Auflösungen – 810×1440 (717), 540×960 (156),
   358×636 (69), 1440×810 (46), 1620×2880 (14), 960×540 (14), 348×624 (10), 360×648 (8) u. a.; Dauer 1,4–46,4 s,
   zusammen 8,25 h, 445 673 Bilder.
-- Personen: subject_001–024 je 42 Videos, subject_025 nur 4, subject_026 30. Ansichten front 348, diagonal 348,
+- Personen: 26 (PRJ-A-01 bis PRJ-A-26; 24 Personen je 42 Videos, eine Person 4, eine Person 30). Ansichten front 348, diagonal 348,
   side 346; 345 von 349 Aufnahmeereignissen mit allen drei Ansichten. Ein Video liegt unter `bicep` statt
   `bicep_curl` (Ordner/Dateiname-Widerspruch).
 

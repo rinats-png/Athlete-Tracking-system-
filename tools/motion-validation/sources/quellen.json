@@ -19,11 +19,11 @@
         "modus": "vollstaendig"
       },
       "entpacken": false,
-      "hinweise": "Offizielle Trennung nach Personen: S01,S02,S03,S05,S06 Entwicklung (131 Videos), S04,S07 Test (60 Videos).",
+      "hinweise": "Offizielle Trennung nach Personen: PRJ-B-04,PRJ-B-05,PRJ-B-02,PRJ-B-01,PRJ-B-07 Entwicklung (131 Videos), PRJ-B-06,PRJ-B-03 Test (60 Videos).",
       "steckbrief": {
         "herkunft": "Duta Wacana Christian University (Indonesien); Conanta, Virginia",
         "bedingungen": "CC BY 4.0: Namensnennung, Lizenzhinweis, Änderungen kennzeichnen; keine Andeutung einer Billigung",
-        "personen": "7 (männlich), S01–S07",
+        "personen": "7 (männlich), PRJ-B-04–PRJ-B-03",
         "uebungen": [
           "Kreuzheben (konventionell)"
         ],
@@ -65,7 +65,7 @@
       "rechercheId": null,
       "sperre": {
         "muster": "_S0[47]_",
-        "grund": "Offizielle Testgruppe (Personen S04, S07; 60 Videos) bis zur Endauswertung R13-Q gesperrt: nur Größe und SHA-256, keine Bild- oder Inhaltsmerkmale"
+        "grund": "Offizielle Testgruppe (Personen PRJ-B-06, PRJ-B-03; 60 Videos) bis zur Endauswertung R13-Q gesperrt: nur Größe und SHA-256, keine Bild- oder Inhaltsmerkmale"
       }
     },
     {
@@ -93,7 +93,7 @@
       "steckbrief": {
         "herkunft": "Studio-Aufnahmen mit Smartphones; Autoren Duddela Sai Prashanth et al. (Mendeley)",
         "bedingungen": "CC BY 4.0",
-        "personen": "26 (subject_001–026)",
+        "personen": "26 (PRJ-A-01–PRJ-A-26)",
         "uebungen": [
           "Seitbeuge Kurzhantel (abs)",
           "vorgebeugtes Kurzhantelrudern (back)",
