@@ -1,0 +1,24 @@
+Schlüssel;Annahme;niedrig;mittel;hoch;Einheit;Stufe;Quelle;Begründung
+ITEMS;Veröffentlichungen je Monat (30 Reels + 13 Carousels);43;43;43;Stk.;A;Betreibervorgabe;Täglich 1 Reel, 3 Carousels je Woche, Stories nicht gezählt
+V;Views je Veröffentlichung, Median-Annahme (alle Plattformen zusammen);300;1200;4000;Views;E;ORG-01 (Modus ca. 100, Mittelwert 2.533 TikTok) + ORG-12 (ca. 300 Kleinkonto-Reel);Median nicht belegt (U). Mittelwerte liegen klar über dem Median
+g;Wachstum Views je Monat, Monate 1-12, danach konstant;0,00 %;1,00 %;2,00 %;% je Monat;E;Annahme;Kein belegter Wert (U)
+UNIQUE;Anteil eindeutiger Nutzer an Views (Mehrfachkontakte);60 %;60 %;60 %;%;E;Annahme;Keine Quelle (U) und Sensitivität 100 % im Blatt Sensitivitaet
+p;Profilbesuche je View;1,0 %;2,0 %;2,5 %;%;E;Annahme;Keine Quelle (U)
+c;Linkklicks je Profilbesuch;1,5 %;2,5 %;3,0 %;%;D;ORG-08 (Spanne 1-4 %);Herstellerangaben, nicht gelesen
+inst;Installationen je Websitebesucher (Linkklick = Besucher);25 %;25 %;25 %;%;E;Annahme;Keine Quelle (U)
+reg;Registrierungen je Installation (Konto Pflicht);70 %;70 %;70 %;%;E;Annahme;Konto Pflicht laut CLAUDE.md, Quote unbelegt (U)
+trial;Testabos je Registrierung;15 %;15 %;15 %;%;E;Annahme;Keine Quelle (U)
+CONV;Trial zu zahlend (Health & Fitness, Median);39,9 %;39,9 %;39,9 %;%;B;ORG-04;Top 10 % bei 68,3 %, Median für Fitness-Kategorie
+ANN;Anteil Jahresabos an Neuzahlern;40 %;40 %;40 %;%;E;Vergleichsrunde (ChatGPT-Annahme, nicht belegt);Nicht als Fakt übernommen
+CHURNM;Monatliche Kündigung Monatsabos;10 %;10 %;10 %;% je Monat;E;Konflikt: 5 % (H), 15 % (Vergleichsrunde);Mittelwert der Konflikte, Sensitivität 5 % und 15 %
+REN;1-Jahres-Retention Jahresabos;44,1 %;44,1 %;44,1 %;%;B;ORG-04 (Fließtext);Widerspruch 36,0 % (Kernaussage), Sensitivität
+ANNCH;Äquivalente monatliche Kündigung Jahresabos;6,6 %;6,6 %;6,6 %;% je Monat;berechnet;1-REN^(1/12);Zeitstruktur vereinfacht
+PM;Preis Monatsabo brutto inkl. USt;7,99;7,99;7,99;EUR;E;Vergleichsrunde + Repo H.md (Hypothese);Preis nicht freigegeben
+PY;Preis Jahresabo brutto inkl. USt;59,99;59,99;59,99;EUR;E;Vergleichsrunde + Repo H.md nennt Jahresabo Pro 99 EUR (Hypothese);Konflikt, nicht aufgelöst
+MWST;Umsatzsteuerfaktor (DE 19 %);1,19;1,19;1,19;Faktor;A;ORG-13 (Repo H.md);Nettoumrechnung
+STORE;Store-Gebühr auf Nettoumsatz;15 %;15 %;15 %;%;A;ORG-13 (Apple Small Business 15 %);Apple Jahr 1: 30 % (nicht im Basisfall)
+REGVERL;Verlust Registrierter je Monat;5 %;5 %;5 %;% je Monat;E;Annahme;Keine Quelle (U)
+AKTIV;Aktive Nutzer je Registrierten im Bestand;35 %;35 %;35 %;%;E;Annahme;Keine Quelle (U)
+zus;Zusätzliche zahlungswirksame Kosten (KI-API, Automation, Videotools);40;70;120;EUR je Monat;E;Annahme;Preise nicht belegt (U), bestehende Abos nicht eingerechnet, separat ausgewiesen
+STUNDEN;Eigenarbeit (nicht zahlungswirksam);40;40;40;h je Monat;E;Annahme;Getrennt von Zahlungen
+MKT;Bezahlte Werbung;0;0;0;EUR je Monat;A;Basismodell;Vorgabe Betreiber
