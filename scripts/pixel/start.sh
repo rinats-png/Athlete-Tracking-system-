@@ -33,6 +33,8 @@ PORT=4173
 SERIEN=""
 DAUER=""
 ORDNER=""
+ANZEIGE=""
+MIT_OFFLINE=0
 VOLL=0
 AUFHEBEN=0
 NUR_BAU=0
@@ -345,9 +347,12 @@ leistung() {
   abhaengigkeiten_pruefen
   say "Leistungsbenchmark (Weg A, USB): Leistungstest und Dauerlauf"
   hinweis "Telefon fest hinstellen, niemand im Bild. Der Ablauf sagt, wann etwas zu tun ist."
-  local args=(--abschnitte leistungstest,dauerlauf --port "$PORT")
+  local abschnitte=leistungstest,dauerlauf
+  if (( MIT_OFFLINE )); then abschnitte+=,offline; fi
+  local args=(--abschnitte "$abschnitte" --port "$PORT")
   if [[ -n "$DAUER" ]]; then args+=(--dauer "$DAUER"); fi
   if [[ -n "$SERIEN" ]]; then args+=(--seriennummer "$SERIEN"); fi
+  if [[ -n "$ANZEIGE" ]]; then args+=(--anzeige "$ANZEIGE"); fi
   lauf "$ROOT/scripts/pixel/pixel-messung.sh" "${args[@]}"
 }
 
@@ -413,7 +418,8 @@ Befehle, in dieser Reihenfolge für die erste Einrichtung:
   modelle          Modellvergleich: Offline-Prüfung und Plan des nächsten Laufs. Mit --voll den echten Lauf
                    (lange Rechenzeit, über die Rechensperre des Projekts).
   leistung         Leistungsbenchmark am Gerät: Leistungstest und Dauerlauf (scripts/pixel/pixel-messung.sh).
-                   Optionen: --dauer MIN (Vorgabe 6, für das Speicherziel mindestens 5), --seriennummer KENNUNG.
+                   Optionen: --dauer MIN (Vorgabe 6, für das Speicherziel mindestens 5), --seriennummer KENNUNG,
+                   --mit-offline (Netz aus), --anzeige browser|pwa.
   export           Neuesten Lauf (oder --ordner) nach $KYDON_EXPORT bzw. <Daten>/_export/pixel kopieren, mit SHA256SUMS.
   zusammenfassung  zusammenfassung.md im Ergebnisordner schreiben (Ziele, Abschnitte, offene Punkte).
   alles            einrichten → Vorschau-Bau → modelle (Offline) → usb → leistung → export → zusammenfassung.
@@ -430,6 +436,8 @@ Optionen:
   --voll           bei modelle: echter Modellvergleich
   --aufheben       bei kamera: adb reverse lösen
   --nur-bau        bei vorschau: nur bauen
+  --mit-offline    bei leistung: zusätzlich Netz aus (Flugmodus; der Betreiber schaltet ihn ein und wieder aus)
+  --anzeige A      bei leistung: browser (Vorgabe) oder pwa (installierte App; Betreiber installiert und öffnet sie)
 
 Umgebung:
   KYDON_DATEN      Datenordner (Vorgabe /home/user/kydon-daten, sonst ~/kydon-daten)
@@ -453,15 +461,19 @@ while (( $# > 0 )); do
     --trocken) TROCKEN=1 ;;
     --ja) JA=1 ;;
     --voll) VOLL=1 ;;
+    --mit-offline) MIT_OFFLINE=1 ;;
     --aufheben) AUFHEBEN=1 ;;
     --nur-bau) NUR_BAU=1 ;;
-    --seriennummer|--port|--dauer|--ordner)
+    --seriennummer|--port|--dauer|--ordner|--anzeige)
       if (( $# < 2 )); then fehler 2 "$1 braucht einen Wert" "scripts/pixel/start.sh hilfe"; fi
       case "$1" in
         --seriennummer) SERIEN="$2" ;;
         --port) PORT="$2" ;;
         --dauer) DAUER="$2" ;;
         --ordner) ORDNER="$2" ;;
+        --anzeige)
+          [[ "$2" == browser || "$2" == pwa ]] || fehler 2 "--anzeige muss browser oder pwa sein" "scripts/pixel/start.sh hilfe"
+          ANZEIGE="$2" ;;
       esac
       shift
       ;;

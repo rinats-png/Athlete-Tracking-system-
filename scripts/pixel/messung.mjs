@@ -31,7 +31,7 @@ const REPO = path.resolve(HIER, '../..')
 const DATEN = process.env.KYDON_DATEN || (existsSync('/home/user') ? '/home/user/kydon-daten' : path.join(os.homedir(), 'kydon-daten'))
 const warte = (ms) => new Promise((r) => setTimeout(r, ms))
 
-const ABSCHNITTE = ['leistungstest', 'gpu_ausfall', 'dauerlauf', 'zyklen', 'kamera_wechsel', 'bewegung', 'energie', 'export']
+const ABSCHNITTE = ['leistungstest', 'gpu_ausfall', 'dauerlauf', 'zyklen', 'kamera_wechsel', 'bewegung', 'offline', 'energie', 'export']
 
 const HILFE = `Pixel-Messung (R13.22-P) — automatisierter Prüfablauf, Weg A (USB), lokal.
 
@@ -41,6 +41,8 @@ Betriebsart
   (ohne)            Gerät: Pixel 10 Pro XL per USB, voller Ablauf
   --pruefen         nur Vorprüfung (adb, Gerät, Chrome, Bildschirm); misst nichts
   --simulation      Trockenlauf ohne Gerät: Chromium + künstliche Kamera, Bericht «Simulation, kein Gerät»
+  --anzeige A       browser (Vorgabe: Chrome-Tab) oder pwa (installierte App, Standalone-Fenster; der Betreiber
+                    installiert und öffnet die App, das Skript sucht das Fenster). Beide Ergebnisse getrennt ausgewiesen.
 
 Umfang
   --abschnitte a,b  nur diese Abschnitte (Vorgabe alle): ${ABSCHNITTE.join(', ')}
@@ -49,6 +51,7 @@ Umfang
   --zyklen N        Öffnen/Schließen (Vorgabe 20)
   --bewegung a,b|nein  Übungen vor der Kamera (Vorgabe alle: squat,push_up,biceps_curl,lunge,shoulder_press; «nein» = keine)
   --fenster S       Zeitfenster je Übung in s (Vorgabe 60)
+  --offline-sekunden S  Fenster des Netz-aus-Abschnitts (Flugmodus) in s (Vorgabe 120; kurz 10)
   --kurz            alles stark verkürzt (nur zum Prüfen des Ablaufs; Ziele bleiben «nicht gemessen»)
   --ohne-fragen     keine Rückfragen im Terminal (Vorgabe: Zahl der Aufgabe, im Bericht als «nicht bestätigt»)
 
@@ -69,7 +72,7 @@ Ausgabe je Lauf: pixel-messung.json (art «pixel-messung»), pixel-messung.csv, 
 r13-20-modelle-pixel.json (Dashboard), app-export.json/.csv (Export der App), lauf.log.`
 
 function lies(argv) {
-  const o = { port: 4173, cdpPort: 9222, cdpHost: '127.0.0.1', dauer: null, zyklen: null, fenster: 60, abschnitte: null, ohne: [], bewegung: null }
+  const o = { port: 4173, cdpPort: 9222, cdpHost: '127.0.0.1', dauer: null, zyklen: null, fenster: 60, abschnitte: null, ohne: [], bewegung: null, anzeige: 'browser', offlineSekunden: null }
   const nimm = (i, name) => {
     if (i + 1 >= argv.length) { console.error(`✘ ${name} braucht einen Wert`); process.exit(2) }
     return argv[i + 1]
@@ -90,6 +93,8 @@ function lies(argv) {
       case '--dauer': o.dauer = Number(nimm(i++, a)); break
       case '--zyklen': o.zyklen = Number(nimm(i++, a)); break
       case '--fenster': o.fenster = Number(nimm(i++, a)); break
+      case '--anzeige': o.anzeige = nimm(i++, a); break
+      case '--offline-sekunden': o.offlineSekunden = Number(nimm(i++, a)); break
       case '--bewegung': o.bewegung = nimm(i++, a); break
       case '--ausgabe': o.ausgabe = nimm(i++, a); break
       case '--port': o.port = Number(nimm(i++, a)); break
@@ -103,11 +108,14 @@ function lies(argv) {
   }
   for (const [n, v] of [['--port', o.port], ['--cdp-port', o.cdpPort]]) if (!Number.isInteger(v) || v < 1024 || v > 65535) { console.error(`✘ ${n} muss zwischen 1024 und 65535 liegen`); process.exit(2) }
   for (const a of [...(o.abschnitte ?? []), ...o.ohne]) if (!ABSCHNITTE.includes(a)) { console.error(`✘ Unbekannter Abschnitt «${a}». Möglich: ${ABSCHNITTE.join(', ')}`); process.exit(2) }
+  if (!['browser', 'pwa'].includes(o.anzeige)) { console.error(`✘ --anzeige muss browser oder pwa sein (nicht «${o.anzeige}»)`); process.exit(2) }
+  if (o.offlineSekunden != null && !(o.offlineSekunden > 0)) { console.error('✘ --offline-sekunden muss größer 0 sein'); process.exit(2) }
   for (const [n, v] of [['--dauer', o.dauer], ['--zyklen', o.zyklen]]) if (v != null && !(v > 0)) { console.error(`✘ ${n} muss größer 0 sein`); process.exit(2) }
   return o
 }
 
 const say = (t) => console.log(`\n\x1b[1m▸ ${t}\x1b[0m`)
+const aufgabe = (t) => console.log(`\n\x07  ┌─ AUFGABE ${'─'.repeat(50)}\n  │ ${t}\n  └${'─'.repeat(60)}\n`)
 const ok = (t) => console.log(`  ✔ ${t}`)
 const warn = (t) => console.log(`  ⚠ ${t}`)
 const fehl = (t) => console.log(`  ✘ ${t}`)
@@ -252,6 +260,7 @@ async function main() {
   const o = lies(process.argv.slice(2))
   const simulation = !!o.simulation
   const kurz = !!o.kurz
+  if (simulation && o.anzeige === 'pwa') { console.error('✘ --anzeige pwa ist nur am Gerät möglich (die Simulation hat keine installierte App)'); process.exit(2) }
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\..*/, '').replace('T', '_') // 20261220_143012
   const datum = `${stamp.slice(0, 4)}-${stamp.slice(4, 6)}-${stamp.slice(6, 8)}`
   const id = `pixel-${stamp}${simulation ? '-sim' : ''}`
@@ -306,7 +315,10 @@ async function main() {
   }
   const { chromium } = await import('@playwright/test')
   const gestartet = new Date().toISOString()
-  const lauf = { id, quelle: simulation ? 'simulation' : 'geraet', gestartet, beendet: null, geraet: null, build: null, parameter: { ...p, abschnitte: gewaehlt, kurz, simulation }, abschnitte: {}, handlungen: [], protokoll: [] }
+  // Netz-aus-Protokoll: Anfragen der Seite nach außen (nur Hostnamen), gefüllt vom Netzwächter.
+  const netz = { aktiv: false, versuche: 0, blockiert: 0, lokal: 0, hosts: [] }
+  const offlineS = o.offlineSekunden ?? (kurz ? 10 : 120)
+  const lauf = { id, quelle: simulation ? 'simulation' : 'geraet', gestartet, beendet: null, geraet: null, build: null, netz, anzeige: o.anzeige === 'pwa' ? 'installierte PWA' : 'Browser-Tab', parameter: { ...p, abschnitte: gewaehlt, kurz, simulation, anzeige: o.anzeige, offlineS }, abschnitte: {}, handlungen: [], protokoll: [] }
   for (const a of ABSCHNITTE) lauf.abschnitte[a] = { status: 'übersprungen', anmerkung: gewaehlt.includes(a) ? 'nicht gelaufen' : 'nicht gewählt' }
   let ctx = null
   let fertigGeschrieben = false
@@ -365,8 +377,11 @@ async function main() {
       if (rev.code !== 0) throw new Error(`adb reverse fehlgeschlagen: ${rev.err.trim() || rev.out.trim()}`)
       wiederherstellen.push(() => adb.lauf(['reverse', '--remove', `tcp:${o.port}`]))
       ok(`adb reverse tcp:${o.port} → Prüfbau (nur über das Kabel)`)
-      if (!o.ohneNeustart) { adb.shell('am force-stop com.android.chrome'); await warte(1500) }
-      adb.shell(`am start -a android.intent.action.VIEW -d http://localhost:${o.port}/ com.android.chrome`)
+      // Im PWA-Lauf wird Chrome nicht angefasst: die installierte App läuft unabhängig davon, der Betreiber öffnet sie.
+      if (o.anzeige !== 'pwa') {
+        if (!o.ohneNeustart) { adb.shell('am force-stop com.android.chrome'); await warte(1500) }
+        adb.shell(`am start -a android.intent.action.VIEW -d http://localhost:${o.port}/ com.android.chrome`)
+      }
       const fw = adb.lauf(['forward', `tcp:${o.cdpPort}`, 'localabstract:chrome_devtools_remote'])
       if (fw.code !== 0) throw new Error(`adb forward fehlgeschlagen: ${fw.err.trim()}`)
       wiederherstellen.push(() => adb.lauf(['forward', '--remove', `tcp:${o.cdpPort}`]))
@@ -389,12 +404,19 @@ async function main() {
       try { await context.grantPermissions(['camera'], { origin: srv.basis.replace('127.0.0.1', 'localhost') }) } catch { warn('Kamera-Erlaubnis nicht per Fernsteuerung setzbar – am Telefon einmal «Zulassen» tippen (wird angesagt).') }
     }
     await context.addInitScript(A.INIT_SKRIPT)
-    // Nichts verlässt den Rechner: weder Konto-Dienst noch Schriften (die App läuft mit einem Testkonto nur lokal).
-    try {
-      await context.route('**/*.supabase.co/**', (r) => r.abort())
-      await context.route('**fonts.g**', (r) => r.abort())
-    } catch { warn('Netzsperre für Konto-Dienst und Schriften nicht setzbar (Sync ist in der App ausgeschaltet).') }
-    try { page = await context.newPage() } catch { page = context.pages()[0] }
+    // Netzwächter: jede Anfrage der Seite nach außen wird abgewiesen und mit Hostnamen gezählt (Netz-aus-Protokoll).
+    // Die Seite selbst läuft lokal über adb reverse bzw. den Auslieferungsserver und braucht kein Netz.
+    await A.installiereNetzwaechter(context, netz)
+    if (netz.aktiv) ok('Netzwächter aktiv: Anfragen der Seite nach außen werden abgewiesen und gezählt')
+    else warn('Netzwächter nicht setzbar: Netzfreiheit wird in diesem Lauf nicht belegt')
+    if (o.anzeige === 'pwa') {
+      aufgabe('Installierte App öffnen: in Chrome ⋮ → «App installieren», danach die App vom Startbildschirm öffnen und in ihr bleiben. Das Skript sucht das Standalone-Fenster (bis 120 s).')
+      page = await A.findeInstallierteSeite(context, 120_000)
+      if (!page) throw new Error('Installierte App nicht gefunden (kein Standalone-Fenster per Fernsteuerung erreichbar). Ohne --anzeige pwa läuft der Browser-Tab-Lauf.')
+      ok('Installierte App gefunden (Standalone-Fenster)')
+    } else {
+      try { page = await context.newPage() } catch { page = context.pages()[0] }
+    }
     if (!page) throw new Error('Keine Seite im Browser')
     cdp = await context.newCDPSession(page)
     await cdp.send('Runtime.enable').catch(() => {})
@@ -409,10 +431,15 @@ async function main() {
     ctx = A.baueKontext({
       page, cdp, basis, simulation, adb, kurz, ohneFragen: !!o.ohneFragen || !process.stdin.isTTY,
       frage: frageTerminal, dauerS: p.dauerS, probeS: p.probeS, einlaufS: p.einlaufS, zyklen: p.zyklen, fensterS: p.fensterS, bewegungen: p.bewegungen,
+      netz, offlineS,
     })
     say('App vorbereiten')
     await A.vorbereiten(ctx)
     lauf.geraet = await A.geraetKennung(ctx)
+    // Die tatsächliche Anzeige aus der Laufzeit, nicht die Vorgabe. Passt sie nicht, gilt der Lauf als fehlerhaft.
+    lauf.anzeige = lauf.geraet.anzeige
+    if (o.anzeige === 'pwa' && lauf.anzeige !== 'installierte PWA') throw new Error('Gewählt war die installierte App, gemessen wird aber ein Browser-Tab. Lauf abgebrochen.')
+    if (o.anzeige !== 'pwa' && lauf.anzeige === 'installierte PWA') warn('Die Seite läuft als installierte App, der Lauf ist aber als Browser-Tab vorgesehen (--anzeige browser).')
     if (adb) {
       lauf.geraet.kennung = createHash('sha256').update(adb.seriennummer ?? '').digest('hex').slice(0, 10) // nicht die Seriennummer selbst
       if (vorpruefung?.chromeVer) lauf.geraet.chrome_paket = vorpruefung.chromeVer
@@ -433,6 +460,7 @@ async function main() {
     await lauf_('kamera_wechsel', 'Front- und Rückkamera', () => A.abschnittKameraWechsel(ctx))
     if (gewaehlt.includes('bewegung') && !p.bewegungen.length) lauf.abschnitte.bewegung = { status: 'übersprungen', anmerkung: '--bewegung nein' }
     else await lauf_('bewegung', 'Bewegung vor der Kamera (Aufgaben an den Betreiber)', () => A.abschnittBewegung(ctx))
+    await lauf_('offline', `Netz aus (Flugmodus, ${Math.round(offlineS)} s): Messung ohne Netz`, () => A.abschnittOffline(ctx))
     await lauf_('energie', 'Akku, CPU-Druck, Temperatur (von außen)', () => A.abschnittEnergie(ctx, lauf.abschnitte.dauerlauf))
     await lauf_('export', 'Export der App einsammeln', () => A.abschnittAppExport(ctx))
 

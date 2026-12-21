@@ -10,11 +10,52 @@
 // Jeder Abschnitt liefert { status: 'fertig' | 'fehlgeschlagen' | 'übersprungen', anmerkung, … } und wirft nie:
 // ein Fehler in einem Abschnitt beendet den Lauf nicht.
 
-import { dauerlaufKennzahlen, median } from './bericht.mjs'
-import { parseAkku, parsePssMb, parseThermalStatus } from './adb.mjs'
+import { bewerteOffline, beschleunigungAus, dauerlaufKennzahlen, drosselungAus, energieAus, median, stabilitaetAus } from './bericht.mjs'
+import { parseAkku, parseBatterystats, parseFlugmodus, parsePssMb, parseStrom, parseThermalStatus, parseWlan, uidName } from './adb.mjs'
 
 const warte = (ms) => new Promise((r) => setTimeout(r, ms))
 const jetzt = () => new Date().toISOString()
+
+/** Hosts, die als «lokal» gelten: die Seite läuft über adb reverse bzw. den eigenen Auslieferungsserver. */
+const LOKAL = ['127.0.0.1', 'localhost', '[::1]']
+
+/**
+ * Netzwächter (Netz-aus-Protokoll): jede Anfrage der Seite nach außen wird abgewiesen und nur mit Hostnamen gezählt.
+ * `netz` wird verändert und zurückgegeben. `aktiv: false`, wenn der Browser das Abfangen nicht zulässt.
+ */
+export async function installiereNetzwaechter(context, netz = {}) {
+  Object.assign(netz, { aktiv: false, versuche: 0, blockiert: 0, lokal: 0, hosts: netz.hosts ?? [] })
+  try {
+    await context.route('**/*', (route) => {
+      const url = new URL(route.request().url())
+      if (url.protocol === 'data:' || url.protocol === 'blob:' || LOKAL.includes(url.hostname)) {
+        netz.lokal++
+        return route.continue()
+      }
+      netz.versuche++
+      netz.blockiert++
+      if (!netz.hosts.includes(url.hostname) && netz.hosts.length < 20) netz.hosts.push(url.hostname)
+      return route.abort()
+    })
+    netz.aktiv = true
+  } catch {
+    netz.aktiv = false
+  }
+  return netz
+}
+
+/** Installierte App (Standalone-Fenster) unter den Seiten des Browsers suchen. Gibt null zurück, wenn keine kommt. */
+export async function findeInstallierteSeite(context, ms = 120_000) {
+  const t0 = Date.now()
+  while (Date.now() - t0 < ms) {
+    for (const pg of context.pages()) {
+      const alleinstehend = await pg.evaluate(() => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true).catch(() => false)
+      if (alleinstehend) return pg
+    }
+    await warte(2000)
+  }
+  return null
+}
 
 /** Läuft in jeder Seite vor dem App-Code: Downloads abfangen, CPU-Druck mitschreiben, WebGL-Kontexte merken. */
 export const INIT_SKRIPT = `(() => {
@@ -172,7 +213,8 @@ export async function geraetKennung(ctx) {
       const ext = gl && gl.getExtension('WEBGL_debug_renderer_info')
       gpu = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl ? 'WebGL ohne Kennung' : null
     } catch {}
-    return { ua, model: hi.model || null, platformVersion: hi.platformVersion || null, chrome: (hi.fullVersionList || []).find((b) => /Chrome|Chromium/.test(b.brand) && !/Not/.test(b.brand))?.version ?? (/Chrome\/([\d.]+)/.exec(ua) ?? [])[1] ?? null, kerne: navigator.hardwareConcurrency ?? null, speicherGb: navigator.deviceMemory ?? null, gpu, bildschirm: `${screen.width}x${screen.height}`, dpr: window.devicePixelRatio }
+    const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true
+    return { standalone, ua, model: hi.model || null, platformVersion: hi.platformVersion || null, chrome: (hi.fullVersionList || []).find((b) => /Chrome|Chromium/.test(b.brand) && !/Not/.test(b.brand))?.version ?? (/Chrome\/([\d.]+)/.exec(ua) ?? [])[1] ?? null, kerne: navigator.hardwareConcurrency ?? null, speicherGb: navigator.deviceMemory ?? null, gpu, bildschirm: `${screen.width}x${screen.height}`, dpr: window.devicePixelRatio }
   })
   const k = {
     modell: seite.model || (ctx.simulation ? 'Simulation (Chromium ohne Gerät)' : null),
@@ -184,6 +226,8 @@ export async function geraetKennung(ctx) {
     gpu: seite.gpu,
     bildschirm: seite.bildschirm,
     dpr: seite.dpr,
+    // Getrennt ausweisen: Browser-Tab und installierte App (Standalone-Fenster) werden nie vermischt.
+    anzeige: seite.standalone ? 'installierte PWA' : 'Browser-Tab',
   }
   if (adb && !ctx.simulation) {
     const prop = (p) => adb.shell(`getprop ${p}`).out.trim() || null
@@ -297,7 +341,7 @@ export async function abschnittGpuAusfall(ctx) {
 // ---------------------------------------------------------------------------
 // Abschnitt: Dauerlauf (Bildrate und Speicher über mehrere Minuten, Telefon unbewegt)
 
-async function probeSpeicher(ctx, t) {
+async function probeSpeicher(ctx, t, nr = 0) {
   const { page } = ctx
   await sendeCdp(ctx, 'HeapProfiler.collectGarbage')
   const h = await sendeCdp(ctx, 'Runtime.getHeapUsage')
@@ -309,9 +353,19 @@ async function probeSpeicher(ctx, t) {
   })
   const m = /([\d.,]+)\s*[^\d·]*·\s*([\d.,]+)\s*ms/.exec(live.stats)
   const zahl = (s) => (s == null ? null : Number(String(s).replace(',', '.')))
+  // Werte von außen (nur am Gerät): Strom und Spannung je Probe; PSS alle 30 s, Temperatur und Thermalstatus alle 60 s.
   let pss = null
-  if (ctx.adb && !ctx.simulation && Math.round(t) % 30 < ctx.probeS) {
-    pss = parsePssMb(ctx.adb.shell('dumpsys meminfo com.android.chrome', { timeout: 20_000 }).out)
+  let strom = { stromMa: null, spannungV: null }
+  let thermal = null
+  let tempC = null
+  if (ctx.adb && !ctx.simulation) {
+    const alle = (sek) => Math.max(1, Math.round(sek / ctx.probeS))
+    strom = parseStrom(ctx.adb.shell('cat /sys/class/power_supply/battery/current_now /sys/class/power_supply/battery/voltage_now 2>/dev/null').out)
+    if (nr % alle(30) === 0) pss = parsePssMb(ctx.adb.shell('dumpsys meminfo com.android.chrome', { timeout: 20_000 }).out)
+    if (nr % alle(60) === 0) {
+      thermal = parseThermalStatus(ctx.adb.shell('dumpsys thermalservice', { timeout: 20_000 }).out)
+      tempC = parseAkku(ctx.adb.shell('dumpsys battery').out).tempC
+    }
   }
   return {
     t,
@@ -324,6 +378,10 @@ async function probeSpeicher(ctx, t) {
     zaehlung: live.zaehlung === '' ? null : Number(live.zaehlung),
     druck: live.druck,
     pssMb: pss,
+    stromMa: strom.stromMa,
+    spannungV: strom.spannungV,
+    thermal,
+    tempC,
   }
 }
 
@@ -334,6 +392,11 @@ export async function abschnittDauerlauf(ctx) {
   try {
     await oeffneProtokoll(ctx)
     const akkuVor = ctx.adb && !ctx.simulation ? parseAkku(ctx.adb.shell('dumpsys battery').out) : null
+    // Batteriestatistik ab hier zählen lassen (Android: dumpsys batterystats --reset; ohne Root).
+    if (ctx.adb && !ctx.simulation) {
+      const r = ctx.adb.shell('dumpsys batterystats --reset', { timeout: 30_000 })
+      if (r.code !== 0) ctx.log('warn', 'Batteriestatistik ließ sich nicht zurücksetzen: Energie wird nicht aus der Statistik gelesen')
+    }
     ctx.aufforderung(`Telefon FEST hinstellen (Stativ oder angelehnt), Kamera auf einen ruhigen Raum, NIEMAND im Bild, Telefon nicht berühren. Dauerlauf ${Math.round(dauerS / 60 * 10) / 10} Minuten – hier gibt es nichts zu tun außer warten.`)
     await ctx.countdown(ctx.kurz ? 3 : 15, 'Start')
     await waehleSchritt(page, 'camera_basic')
@@ -347,25 +410,44 @@ export async function abschnittDauerlauf(ctx) {
     let n = 0
     while ((Date.now() - t0) / 1000 < dauerS) {
       const t = (Date.now() - t0) / 1000
-      proben.push(await probeSpeicher(ctx, t))
+      proben.push(await probeSpeicher(ctx, t, n))
       n++
       if (n % 12 === 0) console.log(`    … Dauerlauf ${Math.round(t)} von ${dauerS} s · Heap ${proben.at(-1).heapMb} MB · ${proben.at(-1).fps ?? '–'} B/s`)
       const rest = ctx.probeS * 1000 - ((Date.now() - t0) % (ctx.probeS * 1000))
       await warte(Math.min(rest, Math.max(0, dauerS * 1000 - (Date.now() - t0))))
     }
-    proben.push(await probeSpeicher(ctx, (Date.now() - t0) / 1000))
+    proben.push(await probeSpeicher(ctx, (Date.now() - t0) / 1000, n))
     await schliesseKamera(page)
     await page.getByTestId('guided-detail').waitFor()
     const akkuNach = ctx.adb && !ctx.simulation ? parseAkku(ctx.adb.shell('dumpsys battery').out) : null
+    const bsBenutzer = ctx.adb && !ctx.simulation ? uidName(ctx.adb.shell('dumpsys package com.android.chrome', { timeout: 30_000 }).out) : null
+    const bs = ctx.adb && !ctx.simulation ? parseBatterystats(ctx.adb.shell('dumpsys batterystats', { timeout: 60_000 }).out, bsBenutzer) : null
     const k = dauerlaufKennzahlen(proben, ctx.einlaufS)
     ctx.log('ok', `Dauerlauf: ${k.dauerS} s, Median ${k.fps.median ?? '–'} B/s, Heap-Steigung ${k.heap.mbJeMin ?? '–'} MB/min (${k.heap.n} Proben)`)
     // Telemetrie des gespeicherten (abgebrochenen) Durchgangs
     const lauf = await leseSpeicher(page, 'kydon.pruefmodus.v1')
     const durchgang = (lauf?.runs ?? lauf ?? []).at?.(-1) ?? null
+    const ladend = akkuNach?.ladend ?? akkuVor?.ladend ?? null
+    const tm = durchgang?.telemetry ?? {}
+    const temps = proben.map((p) => p.tempC).filter((v) => typeof v === 'number')
+    const fehlerCodes = (tm.errors ?? []).map((e) => e.code)
+    const zusatz = {
+      latenz: { median: tm.latencyMs?.median ?? null, p95: tm.latencyMs?.p95 ?? null },
+      verarbeitungMedian: tm.procMs?.median ?? null,
+      verarbeitungMax: tm.procMs?.max ?? null,
+      temperatur: { min: temps.length ? Math.min(...temps) : null, max: temps.length ? Math.max(...temps) : null },
+      drosselung: drosselungAus(proben, ctx.einlaufS),
+      stabilitaet: stabilitaetAus(proben, ctx.einlaufS, fehlerCodes),
+      energie: energieAus(proben, bs, ladend),
+      beschleunigung: beschleunigungAus({ delegate: durchgang?.pipeline?.pose?.delegate ?? null, gpuError: durchgang?.pipeline?.pose?.gpuError ?? null, rueckfaelle: fehlerCodes.filter((c) => c === 'fallback').length }),
+      benutzer: bsBenutzer,
+    }
+    ctx.log('info', `Zusatz: Drosselung ${zusatz.drosselung.anzeichen}; Lücken ${zusatz.stabilitaet.luecken}; Rechenweg ${zusatz.beschleunigung.tatsaechlich ?? '?'}`)
     return {
       status: 'fertig',
       anmerkung: `Aufstellhilfe übersprungen («trotzdem starten»), Zählung ohne Person; ${proben.length} Proben alle ${ctx.probeS} s`,
-      kennzahlen: k,
+      kennzahlen: { ...k, drosselung: zusatz.drosselung, stabilitaet: zusatz.stabilitaet, latenz: zusatz.latenz, temperatur: zusatz.temperatur, thermalMax: zusatz.drosselung.thermalMax },
+      zusatz,
       proben,
       akku: { vor: akkuVor, nach: akkuNach },
       durchgang: durchgang && { id: durchgang.id, modell: durchgang.pipeline?.pose?.model ?? null, rechenweg: durchgang.pipeline?.pose?.delegate ?? null, inferenz_fps: durchgang.telemetry?.inferenceFps ?? null, kamera_fps: durchgang.telemetry?.cameraFps ?? null, verworfen_anteil: durchgang.telemetry?.droppedShare ?? null, verarbeitet_ms: durchgang.telemetry?.procMs ?? null },
@@ -517,6 +599,83 @@ export async function abschnittBewegung(ctx) {
   for (const [i, def] of wahl.entries()) schritte.push(await bewegungsschritt(ctx, def, i === 0))
   const fertig = schritte.filter((s) => s.status === 'fertig').length
   return { status: schritte.length && fertig === schritte.length ? 'fertig' : schritte.length ? 'fehlgeschlagen' : 'übersprungen', anmerkung: `${fertig} von ${schritte.length} Übungen`, schritte }
+}
+
+// ---------------------------------------------------------------------------
+// Abschnitt: Netz aus (Flugmodus). Die Seite läuft über das Kabel (adb reverse) und braucht kein Netz.
+// Ablauf: Betreiber schaltet den Flugmodus ein (Prüfung über adb, nicht über Angaben), die Kamera zählt ein
+// Fenster lang, der Netzwächter zählt alle Anfragen nach außen, dann schaltet der Betreiber den Flugmodus aus.
+
+const flugmodusStand = (ctx) => (ctx.adb && !ctx.simulation ? parseFlugmodus(ctx.adb.shell('settings get global airplane_mode_on').out) : null)
+const wlanStand = (ctx) => (ctx.adb && !ctx.simulation ? parseWlan(ctx.adb.shell('dumpsys wifi', { timeout: 30_000 }).out) : null)
+
+async function warteAuf(ms, pruefe) {
+  const t0 = Date.now()
+  while (Date.now() - t0 < ms) {
+    if (await pruefe()) return true
+    await warte(3000)
+  }
+  return false
+}
+
+export async function abschnittOffline(ctx) {
+  const { page } = ctx
+  const netz = ctx.netz ?? { aktiv: false, versuche: 0, blockiert: 0, hosts: [] }
+  if (ctx.simulation || !ctx.adb) return { status: 'übersprungen', anmerkung: 'nur am Gerät: in der Simulation gibt es keinen Flugmodus zu schalten' }
+  const vorher = flugmodusStand(ctx)
+  if (vorher === true) ctx.log('warn', 'Flugmodus war schon an, bevor der Abschnitt begann')
+  try {
+    ctx.aufforderung('Flugmodus EINSCHALTEN (oben wischen → Flugmodus antippen). Die Messung läuft danach über das Kabel weiter. Sonst nichts tun.')
+    const an = await warteAuf(90_000, async () => flugmodusStand(ctx) === true)
+    if (!an) return { status: 'übersprungen', anmerkung: 'Flugmodus nicht eingeschaltet (90 s gewartet)', bewertung: { status: 'übersprungen', grund: 'Flugmodus wurde nicht eingeschaltet' } }
+    const wlanNachFlugmodus = wlanStand(ctx)
+    const versuchVor = netz.versuche
+    const blockVor = netz.blockiert
+    await oeffneProtokoll(ctx)
+    await waehleSchritt(page, 'camera_basic')
+    await page.getByTestId('guided-action').click()
+    await page.getByTestId('devicecheck-go').click()
+    const fehler = await warteAufAufstellhilfe(ctx)
+    if (fehler) throw new Error(fehler)
+    await page.getByTestId('camera-start-anyway').click()
+    await page.getByTestId('camera-count').waitFor({ timeout: 30_000 })
+    const proben = []
+    const dauerS = ctx.offlineS ?? 120
+    const t0 = Date.now()
+    while ((Date.now() - t0) / 1000 < dauerS) {
+      proben.push(await probeSpeicher(ctx, (Date.now() - t0) / 1000, proben.length))
+      await warte(Math.min(ctx.probeS * 1000, Math.max(0, dauerS * 1000 - (Date.now() - t0))))
+    }
+    await schliesseKamera(page)
+    await page.getByTestId('guided-detail').waitFor()
+    const versucheImFenster = netz.versuche - versuchVor
+    const blockiertImFenster = netz.blockiert - blockVor
+    ctx.aufforderung('Flugmodus wieder AUSSCHALTEN.')
+    const aus = await warteAuf(90_000, async () => flugmodusStand(ctx) === false)
+    const fps = proben.map((p) => p.fps).filter((v) => typeof v === 'number')
+    const bewertung = bewerteOffline({ flugmodusAn: an, flugmodusAus: aus, netzWaechter: netz.aktiv, fpsProben: fps, versucheImFenster, blockiertImFenster })
+    ctx.log(bewertung.status === 'fertig' ? 'ok' : 'warn', `Netz aus: ${bewertung.grund}`)
+    return {
+      status: bewertung.status,
+      anmerkung: bewertung.grund,
+      bewertung,
+      ergebnis: {
+        fpsMedian: median(fps),
+        proben: fps.length,
+        versucheImFenster,
+        blockiertImFenster,
+        hosts: [...netz.hosts],
+        flugmodusVorher: vorher,
+        wlanNachFlugmodus,
+        flugmodusAus: aus,
+      },
+    }
+  } catch (e) {
+    ctx.log('fehler', `Netz aus: ${e.message}`)
+    await page.getByRole('button', { name: 'Kamera schließen' }).click({ timeout: 3000 }).catch(() => {})
+    if (flugmodusStand(ctx) === true) ctx.aufforderung('Flugmodus wieder AUSSCHALTEN (Abbruch im Netz-aus-Abschnitt).')
+    return { status: 'fehlgeschlagen', anmerkung: String(e.message).slice(0, 300), bewertung: { status: 'fehlgeschlagen', grund: String(e.message).slice(0, 200) } }
+  }
 }
 
 // ---------------------------------------------------------------------------
