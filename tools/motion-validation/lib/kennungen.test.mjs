@@ -8,8 +8,9 @@ import { tmpdir } from 'node:os'
 import { join, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
-  anonymisiere, baueZuordnung, KENNUNG_MUSTER, ladeOderAnlegen, mischen, neueKennung, zuordnungsPfad,
+  anonymisiere, baueZuordnung, KENNUNG_MUSTER, ladeOderAnlegen, mischen, neueKennung,
 } from './kennungen.mjs'
+import { zuordnungsPfad } from './zuordnung-gate.mjs'
 
 const HIER = dirname(fileURLToPath(import.meta.url))
 const DOKU = resolve(HIER, '..', '..', '..', 'docs', 'r13', 'datensaetze.json')
