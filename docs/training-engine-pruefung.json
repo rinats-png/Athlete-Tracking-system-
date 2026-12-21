@@ -1,0 +1,995 @@
+{
+  "stand": "2026-12-21",
+  "basis": "kydon-redesign 30ded73",
+  "anzahl": 37,
+  "regeln": [
+    {
+      "id": "MR_K4",
+      "name": "Kraftausdauer & RSA",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Buchheit & Laursen 2013, Sports Med 43:313–338 (Part I)",
+          "doi": "10.1007/s40279-013-0029-x",
+          "crossref": "bestätigt",
+          "crossref_meta": "High-Intensity Interval Training, Solutions to the Programming Puzzle | Buchheit,Laursen | 2013 | Sports Medicine",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Buchheit & Laursen 2013 ist narrative Übersicht; die Meta-Analyse Thurlow 2024 (nicht im Register) meint Sprints ≤ 10 s mit ≤ 60 s Pause. Regel beschreibt 20–45 s Arbeit: keine eigene Dosis-Wirkungs-Arbeit.",
+      "technische_pruefung": {
+        "maschinell": "Planpositionen gegen work_s, distance_m, rpe; Pause/%1RM gegen rest_s; nur angezeigt: rounds",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/library.spec.ts:78, tests/library.spec.ts:121, tests/library.spec.ts:365, tests/sportwissenschaft-r12.spec.ts:61, tests/sportwissenschaft-r12.spec.ts:77"
+      },
+      "entscheidung": "Fachperson: Regel auf Wiederholungssprints (≤ 10 s) umformulieren oder Kraftausdauer-Intervalle neu belegen.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_K6",
+      "name": "Tapering / Peaking",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Bosquet et al. 2007, Med Sci Sports Exerc 39(8):1358–1365 (Meta)",
+          "doi": "10.1249/mss.0b013e31806010e0",
+          "crossref": "bestätigt",
+          "crossref_meta": "Effects of Tapering on Performance | BOSQUET,MONTPETIT | 2007 | Medicine &amp; Science in Spor",
+          "fulltext_geprueft": false
+        },
+        {
+          "cite": "Wang, Wang, Gao & Zhong 2023, PLOS ONE 18(5):e0282838 (Meta Tapering)",
+          "doi": "10.1371/journal.pone.0282838",
+          "crossref": "bestätigt",
+          "crossref_meta": "Effects of tapering on performance in endurance athletes: A systematic review and meta-ana | Wang,Wang | 2023 | PLOS ONE",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Bosquet 2007 (Meta) und Wang 2023 (Meta, Taper) stützen Umfang −41 bis −60 %, 7–21 Tage bei gehaltener Intensität (Ausdauer). RPE 3–6 widerspricht «Intensität halten». Abstand zur letzten schweren Einheit: 7–10 Tage (K6) gegen 72–96 h (L7).",
+      "technische_pruefung": {
+        "maschinell": "Taper-/Entlastungswochen: RPE-Obergrenze (Umfang nur bei Plänen mit MR_TS5); nur angezeigt: volume_reduction_pct, intensity, frequency, duration_days, rpe",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/library.spec.ts:137"
+      },
+      "entscheidung": "Fachperson: RPE-Obergrenze klären; Abstand vereinheitlichen und belegen.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_H1",
+      "name": "Metcon / Conditioning",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Feito et al. 2018, Sports (Basel) 6(3):76",
+          "doi": "10.3390/sports6030076",
+          "crossref": "bestätigt",
+          "crossref_meta": "High-Intensity Functional Training (HIFT): Definition and Research Implications for Improv | Feito,Heinrich | 2018 | Sports",
+          "fulltext_geprueft": false
+        },
+        {
+          "cite": "Villarroel López & Juárez Santos-García 2025, J Funct Morphol Kinesiol 10(4):365",
+          "doi": "10.3390/jfmk10040365",
+          "crossref": "bestätigt",
+          "crossref_meta": "High Intensity Functional Training in Hybrid Competitions: A Scoping Review of Performance | Villarroel López,Juárez Santos-García | 2025 | Journal of Functional Morpholo",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Feito 2018 (HIFT-Definition) und Villarroel López 2025 (Scoping-Review Hybrid) stützen die Methode, nicht die Dosis (5–20 Wdh., 2–6 Sätze, RPE 6–8, 60–180 s Pause). Dosis = Praxisfestlegung.",
+      "technische_pruefung": {
+        "maschinell": "Planpositionen gegen reps, distance_m, sets, rpe; Pause/%1RM gegen rest_s",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/library.spec.ts:78, tests/library.spec.ts:121, tests/library.spec.ts:365, tests/sportwissenschaft-r12.spec.ts:77"
+      },
+      "entscheidung": "Fachperson: Dosisgrenzen als Praxisregel bestätigen oder ändern; Quelle ist Methodenbeleg.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_H2",
+      "name": "Concurrent-/Hybrid-Periodisierung",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Robineau et al. 2016, J Strength Cond Res 30(3):672–683",
+          "doi": "10.1519/JSC.0000000000000798",
+          "crossref": "bestätigt",
+          "crossref_meta": "Specific Training Effects of Concurrent Aerobic and Strength Exercises Depend on Recovery  | Robineau,Babault | 2016 | Journal of Strength and Condit",
+          "fulltext_geprueft": false
+        },
+        {
+          "cite": "Eddens et al. 2018, Sports Med 48(1):177–188",
+          "doi": "10.1007/s40279-017-0784-1",
+          "crossref": "bestätigt",
+          "crossref_meta": "The Role of Intra-Session Exercise Sequence in the Interference Effect: A Systematic Revie | Eddens,van Someren | 2017 | Sports Medicine",
+          "fulltext_geprueft": false
+        },
+        {
+          "cite": "Held et al. 2026, Sports Med 56(6):1489–1512",
+          "doi": "10.1007/s40279-026-02401-y",
+          "crossref": "bestätigt",
+          "crossref_meta": "Maximizing Adaptations in Concurrent Training: An Umbrella Review of Meta-analyses | Held,Wolf | 2026 | Sports Medicine",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Robineau 2016 (RCT): Kraftzuwachs bei 0 h Abstand geringer; Autoren raten zu ≥ 6 h. Eddens 2018 (Meta): Kraft vor Ausdauer günstiger. Held 2026 (Umbrella): keine eindeutige Reihenfolgewirkung. Regel formuliert die Reihenfolge als Pflicht.",
+      "technische_pruefung": {
+        "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/sportwissenschaft-r12.spec.ts:77"
+      },
+      "entscheidung": "Vorschlag (Audit): Reihenfolge als «bevorzugt» statt Pflicht formulieren; Fachperson entscheidet.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_H3",
+      "name": "Stations-Kraftausdauer",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [],
+      "quelle_hinweis": "Keine Quelle im Register",
+      "pruefstatus": "zurückgestellt",
+      "befund": "Keine tragende Quelle. Brandt 2025 (HYROX-Belastungsanalyse an 11 Freizeitathleten) beschreibt die Anforderung, nicht die Wirkung eines Stationstrainings. Dosis ist reine Praxisableitung.",
+      "technische_pruefung": {
+        "maschinell": "Planpositionen gegen reps, distance_m, sets, rpe; Pause/%1RM gegen rest_s",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/library.spec.ts:78, tests/library.spec.ts:121, tests/library.spec.ts:365, tests/sportwissenschaft-r12.spec.ts:91"
+      },
+      "entscheidung": "Vorschlag: ausblenden oder Positionen auf MR_H1 führen; betrifft 40 Positionen in PLN_HYROX_BASE_8W. Nur Vorschau.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_H4",
+      "name": "GPP-Grundgerüst",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Garber et al. 2011, Med Sci Sports Exerc 43(7):1334–1359",
+          "doi": "10.1249/MSS.0b013e318213fefb",
+          "crossref": "bestätigt",
+          "crossref_meta": "Quantity and Quality of Exercise for Developing and Maintaining Cardiorespiratory, Musculo | Garber,Blissmer | 2011 | Medicine &amp; Science in Spor",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Garber 2011 (ACSM-Positionspapier) stützt Kraft an 2–3 Tagen/Woche und Beweglichkeit an ≥ 2 Tagen. Wiederholungen, Sätze, RPE und Pausen stehen nicht im Abstract; Leitlinien-Tabellen nicht gegengelesen.",
+      "technische_pruefung": {
+        "maschinell": "Planpositionen gegen reps, sets, rpe, distance_m; Pause/%1RM gegen rest_s",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/library.spec.ts:78, tests/library.spec.ts:121, tests/library.spec.ts:365, tests/sportwissenschaft-r12.spec.ts:77"
+      },
+      "entscheidung": "Dosistabellen der Leitlinie im Volltext prüfen; Häufigkeit 3–5/Woche als Obergrenze begründen.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_L1",
+      "name": "Grundlagenausdauer & Long Runs",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Seiler 2010, Int J Sports Physiol Perform 5(3):276–291 (TID Best Practice)",
+          "doi": "10.1123/ijspp.5.3.276",
+          "crossref": "bestätigt",
+          "crossref_meta": "What is Best Practice for Training Intensity and Duration Distribution in Endurance Athlet | Seiler | 2010 | International Journal of Sport",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Seiler 2010 stützt das Prinzip (viel Umfang bei niedriger Intensität). Zahlen 60–75 % HFmax, 25–120 min und Long-Run-Anteil 25–35 % stehen nicht im Abstract; der Long-Run-Anteil hat keine Quelle.",
+      "technische_pruefung": {
+        "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67"
+      },
+      "entscheidung": "Quelle für Intensitätsbereich und Long-Run-Anteil nachreichen oder streichen.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_L2",
+      "name": "Schwellentraining LT1/LT2",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Seiler 2010, Int J Sports Physiol Perform 5(3):276–291 (TID Best Practice)",
+          "doi": "10.1123/ijspp.5.3.276",
+          "crossref": "bestätigt",
+          "crossref_meta": "What is Best Practice for Training Intensity and Duration Distribution in Endurance Athlet | Seiler | 2010 | International Journal of Sport",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Seiler 2010 stützt Schwellenanteil als Teil der Verteilung, nicht die Dosis (3–10 km bzw. 15–40 min, RPE 7–8). Abbruch bei «Drift > 5 %» ohne Quelle.",
+      "technische_pruefung": {
+        "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67"
+      },
+      "entscheidung": "Quelle für Abbruchkriterium (Herzfrequenz oder Tempo) klären.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_L3",
+      "name": "VO2max-Intervalle",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Helgerud et al. 2007, Med Sci Sports Exerc 39(4):665–671",
+          "doi": "10.1249/mss.0b013e3180304570",
+          "crossref": "bestätigt",
+          "crossref_meta": "Aerobic High-Intensity Intervals Improve V˙O2max More Than Moderate Training | HELGERUD,HØYDAL | 2007 | Medicine &amp; Science in Spor",
+          "fulltext_geprueft": false
+        },
+        {
+          "cite": "Buchheit & Laursen 2013, Sports Med 43:313–338 (Part I)",
+          "doi": "10.1007/s40279-013-0029-x",
+          "crossref": "bestätigt",
+          "crossref_meta": "High-Intensity Interval Training, Solutions to the Programming Puzzle | Buchheit,Laursen | 2013 | Sports Medicine",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Helgerud 2007 (RCT) stützt 4 × 4 min bei hoher aerober Intensität. Regel verlangt «vollständige Pausen»; in der Quelle sind die Pausen aktiv (3 min bei ~70 % HFmax). Helgerud steuert über Herzfrequenz, Regel über RPE 9–10.",
+      "technische_pruefung": {
+        "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/sportwissenschaft-r12.spec.ts:61, tests/sportwissenschaft-r12.spec.ts:77"
+      },
+      "entscheidung": "Fachperson: «vollständige Pausen» durch aktive Pausen ersetzen; Steuerung (RPE oder HF) festlegen.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_L6",
+      "name": "Krafttraining für Läufer",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Rønnestad & Mujika 2014, Scand J Med Sci Sports 24(4):603–612 (Review Krafttraining für Läufer/Radfahrer)",
+          "doi": "10.1111/sms.12104",
+          "crossref": "bestätigt",
+          "crossref_meta": "Optimizing strength training for running and cycling endurance performance: A review | Rønnestad,Mujika | 2013 | Scandinavian Journal of Medici",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Rønnestad & Mujika 2014 (Übersicht) stützen schweres und explosives Krafttraining für Ausdauersportler. Regel (5–15 Wdh., 2–4 Sätze, RPE 5–8) beschreibt eher Kraftausdauer. Regel gilt für keine Position (Übungen laufen unter MR_TS19/MR_TS28).",
+      "technische_pruefung": {
+        "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67"
+      },
+      "entscheidung": "Fachperson: Regel auf schweres Training ausrichten oder ausblenden.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_L7",
+      "name": "Tapering & Pacing",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Bosquet et al. 2007, Med Sci Sports Exerc 39(8):1358–1365 (Meta)",
+          "doi": "10.1249/mss.0b013e31806010e0",
+          "crossref": "bestätigt",
+          "crossref_meta": "Effects of Tapering on Performance | BOSQUET,MONTPETIT | 2007 | Medicine &amp; Science in Spor",
+          "fulltext_geprueft": false
+        },
+        {
+          "cite": "Wang, Wang, Gao & Zhong 2023, PLOS ONE 18(5):e0282838 (Meta Tapering)",
+          "doi": "10.1371/journal.pone.0282838",
+          "crossref": "bestätigt",
+          "crossref_meta": "Effects of tapering on performance in endurance athletes: A systematic review and meta-ana | Wang,Wang | 2023 | PLOS ONE",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Dieselbe Dosis wie MR_K6 (Bosquet 2007, Wang 2023): gleiche RPE- und Abstandsprobleme. «Pacing» im Namen ist durch keine Dosis oder Quelle gedeckt.",
+      "technische_pruefung": {
+        "maschinell": "Taper-/Entlastungswochen: RPE-Obergrenze (Umfang nur bei Plänen mit MR_TS5); nur angezeigt: volume_reduction_pct, intensity, frequency, duration_days, rpe",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/library.spec.ts:137"
+      },
+      "entscheidung": "Wie MR_K6; «Pacing» streichen oder belegen.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_TS1",
+      "name": "Lineare Periodisierung",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Rhea & Alderman 2004, Res Q Exerc Sport 75:413–422 (Meta Periodisierung)",
+          "doi": "10.1080/02701367.2004.10609174",
+          "crossref": "bestätigt",
+          "crossref_meta": "A Meta-Analysis of Periodized versus Nonperiodized Strength and Power Training Programs | Rhea,Alderman | 2004 | Research Quarterly for Exercis",
+          "fulltext_geprueft": false
+        },
+        {
+          "cite": "Moesgaard et al. 2022, Sports Med 52(7):1647–1666",
+          "doi": "10.1007/s40279-021-01636-1",
+          "crossref": "bestätigt",
+          "crossref_meta": "Effects of Periodization on Strength and Muscle Hypertrophy in Volume-Equated Resistance T | Moesgaard,Beck | 2022 | Sports Medicine",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Rhea & Alderman 2004 (Meta) zeigt Vorteil periodisierter Programme, nicht volumengleich. Moesgaard 2022 (Meta, volumengleich): periodisiert > nicht periodisiert für 1RM. Wochensteigerung +2,5–5 % steht in keiner Quelle. Reichweite 295 Positionen in 7 Plänen.",
+      "technische_pruefung": {
+        "maschinell": "Planpositionen gegen reps, sets, rpe, holds_s; Pause/%1RM gegen intensity_pct_1rm, rest_s",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/library.spec.ts:78, tests/library.spec.ts:121, tests/library.spec.ts:365, tests/sportwissenschaft-r12.spec.ts:77"
+      },
+      "entscheidung": "Fachperson: Progressionsschritte als Praxisregel akzeptieren oder belegen.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_TS2",
+      "name": "Blockperiodisierung",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Rhea & Alderman 2004, Res Q Exerc Sport 75:413–422 (Meta Periodisierung)",
+          "doi": "10.1080/02701367.2004.10609174",
+          "crossref": "bestätigt",
+          "crossref_meta": "A Meta-Analysis of Periodized versus Nonperiodized Strength and Power Training Programs | Rhea,Alderman | 2004 | Research Quarterly for Exercis",
+          "fulltext_geprueft": false
+        },
+        {
+          "cite": "Issurin 2010, Sports Med 40(3):189–206",
+          "doi": "10.2165/11319770-000000000-00000",
+          "crossref": "bestätigt",
+          "crossref_meta": "New Horizons for the Methodology and Physiology of Training Periodization | Issurin | 2010 | Sports Medicine",
+          "fulltext_geprueft": false
+        },
+        {
+          "cite": "Issurin 2016, Sports Med 46(3):329–338",
+          "doi": "10.1007/s40279-015-0425-5",
+          "crossref": "bestätigt",
+          "crossref_meta": "Benefits and Limitations of Block Periodized Training Approaches to Athletes’ Preparation: | Issurin | 2015 | Sports Medicine",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Rhea & Alderman 2004 untersucht keine Blockperiodisierung. Issurin 2010 und 2016 (narrative Übersichten) beschreiben das Blockmodell; Autor ist Modellurheber. Blocklänge 2–6 Wochen ist Modellannahme.",
+      "technische_pruefung": {
+        "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/sportwissenschaft-r12.spec.ts:77"
+      },
+      "entscheidung": "Fachperson: Ausreichend für Orientierungsregel? Autorenbezug kennzeichnen.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_TS3",
+      "name": "Undulierende Periodisierung (WUP/DUP)",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Rhea & Alderman 2004, Res Q Exerc Sport 75:413–422 (Meta Periodisierung)",
+          "doi": "10.1080/02701367.2004.10609174",
+          "crossref": "bestätigt",
+          "crossref_meta": "A Meta-Analysis of Periodized versus Nonperiodized Strength and Power Training Programs | Rhea,Alderman | 2004 | Research Quarterly for Exercis",
+          "fulltext_geprueft": false
+        },
+        {
+          "cite": "Moesgaard et al. 2022, Sports Med 52(7):1647–1666",
+          "doi": "10.1007/s40279-021-01636-1",
+          "crossref": "bestätigt",
+          "crossref_meta": "Effects of Periodization on Strength and Muscle Hypertrophy in Volume-Equated Resistance T | Moesgaard,Beck | 2022 | Sports Medicine",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Moesgaard 2022 (Subgruppe): undulierend > linear für 1RM nur bei Trainierten; Hypertrophie ohne Unterschied. Prozentbereiche (75–85 %, 65–72 %) stehen nicht in der Quelle. Kein Vorteil für Einsteiger belegt.",
+      "technische_pruefung": {
+        "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/sportwissenschaft-r12.spec.ts:77"
+      },
+      "entscheidung": "Regel auf Trainierte beschränken; Prozentbereiche belegen oder als Praxis kennzeichnen.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_TS5",
+      "name": "Deload / Plateau-Management",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [],
+      "quelle_hinweis": "Keine Quelle im Register",
+      "pruefstatus": "zurückgestellt",
+      "befund": "Keine Wirksamkeitsquelle für feste Deload-Wochen. Coleman 2024 (RCT) betrifft eine Trainingspause, nicht die reduzierte Woche und findet geringere Kraftzuwächse. Rogerson 2024 (Befragung) ist Praxisbeschreibung. Bereich «30–50 %» unklar; quality_cutoff widerspricht der Notiz.",
+      "technische_pruefung": {
+        "maschinell": "Entlastungswochen: RPE-Obergrenze und Umfangsanteil; nur angezeigt: volume_share_of_normal, intensity_pct_1rm, rpe, frequency",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/library.spec.ts:137, tests/sportwissenschaft-r12.spec.ts:91, tests/sportwissenschaft-r12.spec.ts:99"
+      },
+      "entscheidung": "Vorschlag: Rogerson 2024 als Praxisbeleg eintragen, Bereich klären; bis dahin nur Vorschau.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_TS7",
+      "name": "HIIT / SIT",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Buchheit & Laursen 2013, Sports Med 43:313–338 (Part I)",
+          "doi": "10.1007/s40279-013-0029-x",
+          "crossref": "bestätigt",
+          "crossref_meta": "High-Intensity Interval Training, Solutions to the Programming Puzzle | Buchheit,Laursen | 2013 | Sports Medicine",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Buchheit & Laursen 2013 (narrative Übersicht) beschreibt HIIT- und SIT-Formate mit 30–240 s. Höchstzahl 2 Einheiten/Woche und 48 h Abstand sind Praxis.",
+      "technische_pruefung": {
+        "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/sportwissenschaft-r12.spec.ts:61, tests/sportwissenschaft-r12.spec.ts:77"
+      },
+      "entscheidung": "Fachperson: Praxisgrenzen als solche kennzeichnen.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_TS8",
+      "name": "Maximalkrafttraining",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Rhea et al. 2003, Med Sci Sports Exerc 35:456–464 (Meta Dosis-Wirkung Kraft)",
+          "doi": "10.1249/01.MSS.0000053727.63505.D4",
+          "crossref": "bestätigt",
+          "crossref_meta": "A Meta-analysis to Determine the Dose Response for Strength Development | RHEA,ALVAR | 2003 | Medicine &amp; Science in Spor",
+          "fulltext_geprueft": false
+        },
+        {
+          "cite": "Ralston et al. 2017, Sports Med 47(12):2585–2601 (Meta Satzvolumen/Kraft)",
+          "doi": "10.1007/s40279-017-0762-7",
+          "crossref": "bestätigt",
+          "crossref_meta": "The Effect of Weekly Set Volume on Strength Gain: A Meta-Analysis | Ralston,Kilgore | 2017 | Sports Medicine",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Rhea 2003 (Meta): größte Zuwächse bei 60 % 1RM (Untrainierte) bzw. 80 % (Trainierte), 4 Sätze, 2–3 Tage/Woche. Ralston 2017: mehr Wochensätze, mehr Kraft. Regel setzt 85–95 % 1RM, über den Spitzenwerten der Quelle.",
+      "technische_pruefung": {
+        "maschinell": "Planpositionen gegen reps, sets, rpe; Pause/%1RM gegen intensity_pct_1rm, rest_s",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/library.spec.ts:78, tests/library.spec.ts:121, tests/library.spec.ts:365"
+      },
+      "entscheidung": "Fachperson: 85–95 % 1RM für Maximalkraftblöcke begründen oder Untergrenze senken.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_TS9",
+      "name": "Schnellkraft / Explosivkraft",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Pareja-Blanco et al. 2017, Scand J Med Sci Sports 27(7):724–735",
+          "doi": "10.1111/sms.12678",
+          "crossref": "bestätigt",
+          "crossref_meta": "Effects of velocity loss during resistance training on athletic performance, strength gain | Pareja‐Blanco,Rodríguez‐Rosell | 2016 | Scandinavian Journal of Medici",
+          "fulltext_geprueft": false
+        },
+        {
+          "cite": "Jukic et al. 2023, Sports Med 53(1):177–214",
+          "doi": "10.1007/s40279-022-01754-4",
+          "crossref": "bestätigt",
+          "crossref_meta": "The Acute and Chronic Effects of Implementing Velocity Loss Thresholds During Resistance T | Jukic,Castilla | 2022 | Sports Medicine",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Pareja-Blanco (RCT, VL20 gegen VL40) und Jukic 2023 (Meta): niedrigere Geschwindigkeitsverlust-Schwellen günstiger für Sprung und Sprint, höhere für Hypertrophie. Feste 10 %-Grenze nur mit Geschwindigkeitsmessung anwendbar.",
+      "technische_pruefung": {
+        "maschinell": "Planpositionen gegen reps, sets, rpe, distance_m, work_s; nur angezeigt: contacts_per_session",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/library.spec.ts:78, tests/library.spec.ts:365, tests/sportwissenschaft-r12.spec.ts:77"
+      },
+      "entscheidung": "Fachperson: Grenzwert 10 % oder 20 % aus Quelle ableiten; Abbruch ohne Messgerät festlegen.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_TS11",
+      "name": "Kraftausdauer",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "ACSM 2009, Med Sci Sports Exerc 41(3):687–708",
+          "doi": "10.1249/MSS.0b013e3181915670",
+          "crossref": "bestätigt",
+          "crossref_meta": "Progression Models in Resistance Training for Healthy Adults |  | 2009 | Medicine &amp; Science in Spor",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "geprüft mit Quelle",
+      "befund": "ACSM 2009 (Konsensus, lokale Muskelausdauer): 40–60 % 1RM, mehr als 15 Wiederholungen, kurze Pausen. Dosis der Regel (40–60 %, 12–20 Wdh., 30–60 s) passt. Der Evidenzhinweis der Regel («aus Ausdauer- und HIIT-Literatur abgeleitet») passt nicht und ist zu korrigieren.",
+      "technische_pruefung": {
+        "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/sportwissenschaft-r12.spec.ts:77"
+      },
+      "entscheidung": "Quellenprüfung bestanden (Abstract-Ebene). Evidenzhinweis-Text korrigieren; Freigabe nur durch Fachperson.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_TS13",
+      "name": "Drop Sets",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Sødal et al. 2023, Sports Med Open 9:66",
+          "doi": "10.1186/s40798-023-00620-5",
+          "crossref": "bestätigt",
+          "crossref_meta": "Effects of Drop Sets on Skeletal Muscle Hypertrophy: A Systematic Review and Meta-analysis | Sødal,Kristiansen | 2023 | Sports Medicine - Open",
+          "fulltext_geprueft": false
+        },
+        {
+          "cite": "Angleri et al. 2017, Eur J Appl Physiol 117(2):359–369",
+          "doi": "10.1007/s00421-016-3529-1",
+          "crossref": "bestätigt",
+          "crossref_meta": "Crescent pyramid and drop-set systems do not promote greater strength gains, muscle hypert | Angleri,Ugrinowitsch | 2017 | European Journal of Applied Ph",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Sødal 2023 (Meta) und Angleri 2017 (RCT): Drop Sets ohne Vorteil gegenüber normalen Sätzen bei gleichem Volumen, aber zeitsparend. Absenkung 20–25 % steht in keiner Quelle.",
+      "technische_pruefung": {
+        "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/sportwissenschaft-r12.spec.ts:99, tests/sportwissenschaft-r12.spec.ts:77"
+      },
+      "entscheidung": "Fachperson: Absenkung streichen oder belegen; Regel als Zeitspar-Option einordnen.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_TS14",
+      "name": "Rest-Pause",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Prestes et al. 2019, J Strength Cond Res 33 Suppl 1:S113–S121",
+          "doi": "10.1519/JSC.0000000000001923",
+          "crossref": "bestätigt",
+          "crossref_meta": "Strength and Muscular Adaptations After 6 Weeks of Rest-Pause vs. Traditional Multiple-Set | Prestes,A. Tibana | 2019 | Journal of Strength and Condit",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Prestes 2019 (Einzelstudie, 18 Trainierte, 6 Wochen): gleiche Kraftzuwächse wie klassische Sätze, mehr lokale Kraftausdauer. Pausenlänge 10–20 s nicht am Volltext geprüft.",
+      "technische_pruefung": {
+        "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/sportwissenschaft-r12.spec.ts:77"
+      },
+      "entscheidung": "Volltext zu Pausen prüfen; Evidenzstufe «Einzelstudie» beibehalten.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_TS15",
+      "name": "Supersätze",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Zhang et al. 2025, Sports Med 55(4):953–975",
+          "doi": "10.1007/s40279-025-02176-8",
+          "crossref": "bestätigt",
+          "crossref_meta": "Superset Versus Traditional Resistance Training Prescriptions: A Systematic Review and Met | Zhang,Weakley | 2025 | Sports Medicine",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Zhang 2025 (Meta): Supersätze ähnliche Wiederholungen und Volumen in kürzerer Zeit; antagonistische Paarung erhält Volumen besser. Stützt «antagonistisch bevorzugt». Wiederholungs- und Satzangaben nicht geprüft.",
+      "technische_pruefung": {
+        "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/sportwissenschaft-r12.spec.ts:99, tests/sportwissenschaft-r12.spec.ts:77"
+      },
+      "entscheidung": "Fachperson: Dosisangaben gegen Quelle prüfen.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_TS16",
+      "name": "Pyramidentraining",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Angleri et al. 2017, Eur J Appl Physiol 117(2):359–369",
+          "doi": "10.1007/s00421-016-3529-1",
+          "crossref": "bestätigt",
+          "crossref_meta": "Crescent pyramid and drop-set systems do not promote greater strength gains, muscle hypert | Angleri,Ugrinowitsch | 2017 | European Journal of Applied Ph",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Angleri 2017 (RCT): aufsteigende Pyramide ohne größere Zuwächse als klassische Sätze bei gleichem Volumen. Stützt «Gesamtvolumen einhalten», nicht eine Überlegenheit der Pyramide.",
+      "technische_pruefung": {
+        "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/sportwissenschaft-r12.spec.ts:77"
+      },
+      "entscheidung": "Fachperson: Regel auf Volumenerhalt beschränken.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_TS19",
+      "name": "Hypertrophie-Programmierung",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Schoenfeld, Ogborn & Krieger 2017, J Sports Sci 35(11):1073–1082 (Meta)",
+          "doi": "10.1080/02640414.2016.1210197",
+          "crossref": "bestätigt",
+          "crossref_meta": "Dose-response relationship between weekly resistance training volume and increases in musc | Schoenfeld,Ogborn | 2016 | Journal of Sports Sciences",
+          "fulltext_geprueft": false
+        },
+        {
+          "cite": "Grgic et al. 2018, Sports Med 48(5):1207–1220 (Meta Frequenz/Kraft)",
+          "doi": "10.1007/s40279-018-0872-x",
+          "crossref": "bestätigt",
+          "crossref_meta": "Effect of Resistance Training Frequency on Gains in Muscular Strength: A Systematic Review | Grgic,Schoenfeld | 2018 | Sports Medicine",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Schoenfeld 2017 (Meta): mehr Wochensätze, mehr Hypertrophie; 10+ Sätze je Muskel tendenziell am wirksamsten. Grgic 2018 zur Frequenz. Obergrenze 20 Sätze und 6–30 Wdh. stehen nicht im Abstract. Größte Reichweite: 930 Positionen in 14 Plänen.",
+      "technische_pruefung": {
+        "maschinell": "Planpositionen gegen reps, sets, rpe, holds_s; nur angezeigt: hard_sets_per_muscle_week",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/library.spec.ts:78, tests/library.spec.ts:365"
+      },
+      "entscheidung": "Fachperson: Quelle für Wiederholungsbereich und Obergrenze ergänzen. Hohe Tragweite beachten.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_TS21",
+      "name": "Autoregulation / RPE",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Scott et al. 2016, Sports Med 46(5):687–698 (RPE-Monitoring)",
+          "doi": "10.1007/s40279-015-0454-0",
+          "crossref": "bestätigt",
+          "crossref_meta": "Training Monitoring for Resistance Exercise: Theory and Applications | Scott,Duthie | 2016 | Sports Medicine",
+          "fulltext_geprueft": false
+        },
+        {
+          "cite": "Helms et al. 2018, Front Physiol 9:247",
+          "doi": "10.3389/fphys.2018.00247",
+          "crossref": "bestätigt",
+          "crossref_meta": "RPE vs. Percentage 1RM Loading in Periodized Programs Matched for Sets and Repetitions | Helms,Byrnes | 2018 | Frontiers in Physiology",
+          "fulltext_geprueft": false
+        },
+        {
+          "cite": "Zourdos et al. 2016, J Strength Cond Res 30(1):267–275",
+          "doi": "10.1519/JSC.0000000000001049",
+          "crossref": "bestätigt",
+          "crossref_meta": "Novel Resistance Training–Specific Rating of Perceived Exertion Scale Measuring Repetition | Zourdos,Klemp | 2016 | Journal of Strength and Condit",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Scott 2016 ist Übersicht zum Belastungsmonitoring. Helms 2018 (RCT, 21 Männer): RPE- und %1RM-Steuerung beide wirksam. Zourdos 2016: RIR-basierte RPE-Skala. Deckel RPE 7–8 ist Praxis.",
+      "technische_pruefung": {
+        "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/sportwissenschaft-r12.spec.ts:77"
+      },
+      "entscheidung": "Fachperson: Deckel als Praxisregel kennzeichnen.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_TS22",
+      "name": "Polarized Training (80/20)",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Stöggl & Sperlich 2014, Front Physiol 5:33",
+          "doi": "10.3389/fphys.2014.00033",
+          "crossref": "bestätigt",
+          "crossref_meta": "Polarized training has greater impact on key endurance variables than threshold, high inte | Stöggl,Sperlich | 2014 | Frontiers in Physiology",
+          "fulltext_geprueft": false
+        },
+        {
+          "cite": "Silva Oliveira et al. 2024, Sports Med 54(8):2071–2095 (Systematic Review/Meta)",
+          "doi": "10.1007/s40279-024-02034-z",
+          "crossref": "bestätigt",
+          "crossref_meta": "Comparison of Polarized Versus Other Types of Endurance Training Intensity Distribution on | Silva Oliveira,Boppre | 2024 | Sports Medicine",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "geprüft mit Quelle",
+      "befund": "Stöggl & Sperlich 2014 (Intervention) und Silva Oliveira 2024 (Meta): polarisierte Verteilung mit den größten Verbesserungen, vor allem bei VO2peak. Regel nennt sich «Orientierung, kein Dogma»; das passt zur Quellenlage.",
+      "technische_pruefung": {
+        "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/sportwissenschaft-r12.spec.ts:77"
+      },
+      "entscheidung": "Quellenprüfung bestanden (Abstract-Ebene). Zonen-Grenzen je Methode bei Fachperson bestätigen; Freigabe nur durch Fachperson.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_TS23",
+      "name": "Norwegian 4×4",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Helgerud et al. 2007, Med Sci Sports Exerc 39(4):665–671",
+          "doi": "10.1249/mss.0b013e3180304570",
+          "crossref": "bestätigt",
+          "crossref_meta": "Aerobic High-Intensity Intervals Improve V˙O2max More Than Moderate Training | HELGERUD,HØYDAL | 2007 | Medicine &amp; Science in Spor",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "geprüft mit Quelle",
+      "befund": "Helgerud 2007 (RCT): 4 × 4 min bei 90–95 % HFmax mit 3 min aktiver Pause steigert VO2max stärker als Dauer- und Schwellentraining. Dosis entspricht der Quelle; Regel deckelt bei 1–2 Einheiten/Woche (Quelle: 3, vorsichtiger).",
+      "technische_pruefung": {
+        "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67"
+      },
+      "entscheidung": "Quellenprüfung bestanden (Abstract-Ebene, Volltext nicht geprüft). Freigabe nur durch Fachperson.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_TS25",
+      "name": "Priming",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [],
+      "quelle_hinweis": "Keine Quelle im Register",
+      "pruefstatus": "zurückgestellt",
+      "befund": "Harrison 2019 (Übersicht) widerspricht: Priming wirkt 1–48 h nach dem Reiz; wirksam sind ≥ 85 % 1RM oder ballistische Übungen mit geringer Last. Regel setzt 55–70 % 1RM und 24–72 h. Keine Quelle im Register.",
+      "technische_pruefung": {
+        "maschinell": "Planpositionen gegen reps, sets, rpe; Pause/%1RM gegen intensity_pct_1rm; nur angezeigt: timing_h_before_event",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/library.spec.ts:78, tests/library.spec.ts:121, tests/library.spec.ts:365, tests/sportwissenschaft-r12.spec.ts:91"
+      },
+      "entscheidung": "Vorschlag: ausblenden oder Dosis aus Harrison 2019 neu ableiten (Fachperson). Nur Vorschau.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_TS27",
+      "name": "Mobility",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Garber et al. 2011, Med Sci Sports Exerc 43(7):1334–1359",
+          "doi": "10.1249/MSS.0b013e318213fefb",
+          "crossref": "bestätigt",
+          "crossref_meta": "Quantity and Quality of Exercise for Developing and Maintaining Cardiorespiratory, Musculo | Garber,Blissmer | 2011 | Medicine &amp; Science in Spor",
+          "fulltext_geprueft": false
+        },
+        {
+          "cite": "Konrad et al. 2024, J Sport Health Sci 13(2):186–194",
+          "doi": "10.1016/j.jshs.2023.06.002",
+          "crossref": "bestätigt",
+          "crossref_meta": "Chronic effects of stretching on range of motion with consideration of potential moderatin | Konrad,Alizadeh | 2024 | Journal of Sport and Health Sc",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "geprüft mit Quelle",
+      "befund": "Garber 2011 (ACSM): Beweglichkeit ≥ 2 Tage/Woche, etwa 60 s je Übung. Konrad 2024 (Meta): chronisches Dehnen vergrößert den Bewegungsumfang. Regel (20–90 s, 1–4 Sätze, 2–5 Tage/Woche) liegt im Rahmen.",
+      "technische_pruefung": {
+        "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/sportwissenschaft-r12.spec.ts:77"
+      },
+      "entscheidung": "Quellenprüfung bestanden (Abstract-Ebene). Freigabe nur durch Fachperson.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_TS28",
+      "name": "Core-/Rumpftraining",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Saeterbakken et al. 2022, Sports Med 52(7):1599–1622",
+          "doi": "10.1007/s40279-021-01637-0",
+          "crossref": "bestätigt",
+          "crossref_meta": "The Effects of Trunk Muscle Training on Physical Fitness and Sport-Specific Performance in | Saeterbakken,Stien | 2022 | Sports Medicine",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Saeterbakken 2022 (Meta): Rumpftraining verbessert Fitness und sportartspezifische Leistung; mehr als 18 und kürzere Einheiten (≤ 30 min) wirksamer. Dosisgrenzen sind Praxis. Hohe Tragweite: 235 Positionen in 15 Plänen.",
+      "technische_pruefung": {
+        "maschinell": "Planpositionen gegen reps, holds_s, distance_m, sets, rpe; Pause/%1RM gegen rest_s",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/library.spec.ts:78, tests/library.spec.ts:121, tests/library.spec.ts:365, tests/sportwissenschaft-r12.spec.ts:77"
+      },
+      "entscheidung": "Fachperson: Dosisgrenzen als Praxis akzeptieren oder an die Quelle anpassen.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_TS29",
+      "name": "Recovery-Modalitäten",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Hirshkowitz et al. 2015, Sleep Health 1(1):40–43",
+          "doi": "10.1016/j.sleh.2014.12.010",
+          "crossref": "bestätigt",
+          "crossref_meta": "National Sleep Foundation’s sleep time duration recommendations: methodology and results s | Hirshkowitz,Whiton | 2015 | Sleep Health",
+          "fulltext_geprueft": false
+        },
+        {
+          "cite": "Morton et al. 2018, Br J Sports Med 52(6):376–384",
+          "doi": "10.1136/bjsports-2017-097608",
+          "crossref": "bestätigt",
+          "crossref_meta": "A systematic review, meta-analysis and meta-regression of the effect of protein supplement | Morton,Murphy | 2017 | British Journal of Sports Medi",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Hirshkowitz 2015 (Konsens): 7–9 h Schlaf für Erwachsene. Morton 2018 (Meta): über etwa 1,6 g/kg/Tag kein weiterer Zuwachs an fettfreier Masse. Obergrenze 2,2 g/kg steht nicht im Abstract.",
+      "technische_pruefung": {
+        "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/sportwissenschaft-r12.spec.ts:77"
+      },
+      "entscheidung": "Fachperson: Obergrenze 2,2 g/kg belegen oder streichen.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_TS26",
+      "name": "Maintenance-Dosis (Erhaltungsminimum)",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Spiering et al. 2021, J Strength Cond Res 35(5):1449–1458",
+          "doi": "10.1519/JSC.0000000000003964",
+          "crossref": "bestätigt",
+          "crossref_meta": "Maintaining Physical Performance: The Minimal Dose of Exercise Needed to Preserve Enduranc | Spiering,Mujika | 2021 | Journal of Strength &amp; Cond",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Spiering 2021 (narrative Übersicht): Ausdauer bleibt bis 15 Wochen bei 2 Einheiten/Woche oder −33 bis −66 % Umfang, Kraft bis 32 Wochen. Regel (Umfangsanteil 0,3–0,5 = −50 bis −70 %) liegt am unteren Ende außerhalb der Quelle. Für Athleten wenig Daten.",
+      "technische_pruefung": {
+        "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/sportwissenschaft-r12.spec.ts:77"
+      },
+      "entscheidung": "Fachperson: Umfangsanteil auf 0,34–0,67 anpassen oder begründen.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_K1",
+      "name": "HIIT / SIT (kampfsportspezifisch)",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Buchheit & Laursen 2013, Sports Med 43:313–338 (Part I)",
+          "doi": "10.1007/s40279-013-0029-x",
+          "crossref": "bestätigt",
+          "crossref_meta": "High-Intensity Interval Training, Solutions to the Programming Puzzle | Buchheit,Laursen | 2013 | Sports Medicine",
+          "fulltext_geprueft": false
+        },
+        {
+          "cite": "Helgerud et al. 2007, Med Sci Sports Exerc 39(4):665–671",
+          "doi": "10.1249/mss.0b013e3180304570",
+          "crossref": "bestätigt",
+          "crossref_meta": "Aerobic High-Intensity Intervals Improve V˙O2max More Than Moderate Training | HELGERUD,HØYDAL | 2007 | Medicine &amp; Science in Spor",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Helgerud 2007 (RCT) und Buchheit & Laursen 2013 (Übersicht) stützen HIIT allgemein. Rundenintervalle im Kampfsport sind übertragen (RELATED). 48 h Abstand zu hartem Sparring ist Praxis.",
+      "technische_pruefung": {
+        "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/sportwissenschaft-r12.spec.ts:61, tests/sportwissenschaft-r12.spec.ts:77"
+      },
+      "entscheidung": "Fachperson: Übertragung auf Kampfsport bestätigen; Abstand als Praxisregel kennzeichnen.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_K2",
+      "name": "Maximalkrafttraining (Kampfsport)",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Rhea et al. 2003, Med Sci Sports Exerc 35:456–464 (Meta Dosis-Wirkung Kraft)",
+          "doi": "10.1249/01.MSS.0000053727.63505.D4",
+          "crossref": "bestätigt",
+          "crossref_meta": "A Meta-analysis to Determine the Dose Response for Strength Development | RHEA,ALVAR | 2003 | Medicine &amp; Science in Spor",
+          "fulltext_geprueft": false
+        },
+        {
+          "cite": "Ralston et al. 2017, Sports Med 47(12):2585–2601 (Meta Satzvolumen/Kraft)",
+          "doi": "10.1007/s40279-017-0762-7",
+          "crossref": "bestätigt",
+          "crossref_meta": "The Effect of Weekly Set Volume on Strength Gain: A Meta-Analysis | Ralston,Kilgore | 2017 | Sports Medicine",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Rhea 2003 (Meta) nennt 80 % 1RM als Spitze für Trainierte; Ralston 2017 stützt Satzvolumen. Regel setzt 85–92 % 1RM, also über der Quelle. Abstand ≥ 6 h ist Praxis.",
+      "technische_pruefung": {
+        "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67"
+      },
+      "entscheidung": "Intensitätsbereich fachlich begründen oder Untergrenze senken; Robineau 2016 für den Abstand ergänzen.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_K3",
+      "name": "Schnellkraft / Reaktivkraft",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Ojeda-Aravena et al. 2023, Sports (Basel) 11(2):33",
+          "doi": "10.3390/sports11020033",
+          "crossref": "bestätigt",
+          "crossref_meta": "A Systematic Review with Meta-Analysis on the Effects of Plyometric-Jump Training on the P | Ojeda-Aravena,Herrera-Valenzuela | 2023 | Sports",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Ojeda-Aravena 2023 (Meta, GRADE niedrig–mittel): 2–3 Einheiten/Woche untersucht, Regel nennt 1–2. Stichproben überwiegend männlich und unter 18 J.",
+      "technische_pruefung": {
+        "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/sportwissenschaft-r12.spec.ts:77"
+      },
+      "entscheidung": "Häufigkeit auf 2–3 anheben oder 1–2 als Erhaltungsdosis begründen.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_K5",
+      "name": "Aerobe Basis (Kampfsport, niedrig dosiert)",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Seiler 2010, Int J Sports Physiol Perform 5(3):276–291 (TID Best Practice)",
+          "doi": "10.1123/ijspp.5.3.276",
+          "crossref": "bestätigt",
+          "crossref_meta": "What is Best Practice for Training Intensity and Duration Distribution in Endurance Athlet | Seiler | 2010 | International Journal of Sport",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Seiler 2010 stützt den Wert aerober Grundlage, nicht die kampfsportspezifische Dosis (60–75 % HFmax, 20–60 min, 2–3/Woche). Übertragung aus Ausdauer.",
+      "technische_pruefung": {
+        "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67"
+      },
+      "entscheidung": "Übertragung bestätigen oder Dosis aus Kampfsportquelle ableiten.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    },
+    {
+      "id": "MR_K8",
+      "name": "Concurrent Training / Einheiten-Integration",
+      "registerstatus": "DRAFT_UNREVIEWED",
+      "quellen": [
+        {
+          "cite": "Robineau et al. 2016, J Strength Cond Res 30(3):672–683",
+          "doi": "10.1519/JSC.0000000000000798",
+          "crossref": "bestätigt",
+          "crossref_meta": "Specific Training Effects of Concurrent Aerobic and Strength Exercises Depend on Recovery  | Robineau,Babault | 2016 | Journal of Strength and Condit",
+          "fulltext_geprueft": false
+        },
+        {
+          "cite": "Eddens et al. 2018, Sports Med 48(1):177–188",
+          "doi": "10.1007/s40279-017-0784-1",
+          "crossref": "bestätigt",
+          "crossref_meta": "The Role of Intra-Session Exercise Sequence in the Interference Effect: A Systematic Revie | Eddens,van Someren | 2017 | Sports Medicine",
+          "fulltext_geprueft": false
+        },
+        {
+          "cite": "Held et al. 2026, Sports Med 56(6):1489–1512",
+          "doi": "10.1007/s40279-026-02401-y",
+          "crossref": "bestätigt",
+          "crossref_meta": "Maximizing Adaptations in Concurrent Training: An Umbrella Review of Meta-analyses | Held,Wolf | 2026 | Sports Medicine",
+          "fulltext_geprueft": false
+        }
+      ],
+      "quelle_hinweis": "",
+      "pruefstatus": "offen",
+      "befund": "Wie MR_H2: Robineau 2016 (≥ 6 h), Eddens 2018 (Reihenfolge), Held 2026 (keine signifikante Reihenfolgewirkung).",
+      "technische_pruefung": {
+        "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
+        "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/sportwissenschaft-r12.spec.ts:77"
+      },
+      "entscheidung": "Wie MR_H2.",
+      "review_status_nach_pruefung": "DRAFT_UNREVIEWED"
+    }
+  ]
+}

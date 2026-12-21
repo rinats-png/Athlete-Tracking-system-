@@ -23,7 +23,7 @@ Belege: `docs/r13/entscheidungen-2026-12-21.md`, Marktanalyse auf Zweig `researc
 - Pixel 10 Pro XL / ThinkPad P15 unter WSL2 (Startskript): offen, Agent läuft; ohne Gerät nicht gemessen.
 - Marktanalyse M1: Pakete A, B, C, D1, D2, E, F, G, H liegen auf dem Research-Zweig. Fehlt: Pakete I–Q, Auswertung 01–22, PDF/HTML/ZIP, Empfehlung. Lücken: keine Zahlungsbereitschaft gemessen, D1 nur 76 statt 100 Anbieter, F nicht repräsentativ (90 Beiträge), Reddit und Google Play nicht erreichbar.
 - Ungeklärt in H: Stripe-Gebühr-Schwelle, Google-Play-Abosatz über 1 Mio. USD, EU-Schwelle 10.000 € nur über Ausschnitt geprüft.
-- Auslieferungsbau setzt `VITE_TRAINING_PLAN = "preview"` (netlify.toml), alle 37 Methodenregeln sind DRAFT_UNREVIEWED: Widerspruch zu `.env.example`, Betreiber zu klären.
+- Trainingsplan in der Auslieferung: `netlify.toml` setzt weiter `preview`. Der Vorschlag, auf `off` zu stellen (Zuweisung ebenfalls aus), wartet auf Entscheidung des Inhabers. Die 37 Methodenregeln sind geprüft auf Quelle, nicht fachlich freigegeben: 4 mit Quelle bestätigt, 30 offen, 3 zurückgestellt (`docs/training-engine-pruefung.md`). Offen: Fachperson benennen; Betreiber entscheidet über die zurückgestellten Regeln H3, TS5, TS25 und die Wiedereinschaltung.
 - Historie nicht umgeschrieben: frühere Commits enthalten Pseudonym-Schlüssel, eine Admin-Adresse und Pfade `/home/user/`.
 
 ## Beschlossen (eine Zeile: was und warum)

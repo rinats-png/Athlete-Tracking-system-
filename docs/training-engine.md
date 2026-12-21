@@ -70,6 +70,8 @@ Pro Regel: stimmt die Quelle mit der Aussage überein, passt die Population, sin
 
 **Schalter:** `VITE_TRAINING_PLAN=preview` zeigt `/plan` mit ungeprüften Regeln, jede Einheit als «Ungeprüft» gekennzeichnet. Ohne den Schalter ist der Bildschirm aus und nicht in «Mehr» verlinkt. Produktiv bleibt er aus, bis eine fachkundige Person Regeln geprüft hat.
 
+**Stand 21. Dezember 2026:** Die Auslieferung (`netlify.toml`) setzt weiter `VITE_TRAINING_PLAN=preview` (Testphase laut Entscheidung des Inhabers vom 5. Oktober 2026). `.env.example` und diese Seite verlangen für die Produktion kein `preview`, solange Regeln ungeprüft sind. Der Vorschlag, auf `off` zu stellen (samt `VITE_PLAN_ASSIGN=off`), ist offen und wartet auf den Inhaber. Grundlage: die Prüfung aller 37 Methodenregeln in [training-engine-pruefung.md](training-engine-pruefung.md), keine ist `REVIEWED`. Zurücknahme der Entscheidung nur durch den Inhaber nach fachlicher Freigabe.
+
 ## Pilot Hybrid (Etappe 9d)
 
 **Zuordnung:** die Disziplinen `hyrox` und `hybrid` gehören zur Sportfamilie `hybrid`. Die fünf Regeln aus 9c gelten auch hier, mit der Spezifität, die die Recherche nennt: 4 × 4 und wiederholte Sprints nur übertragen (`EXTRAPOLATED`), Kraft und Power allgemein (`GENERAL`). Plyometrie gilt nur für Kampfsport.
