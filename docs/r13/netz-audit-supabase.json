@@ -1,0 +1,199 @@
+{
+ "format": "kydon.netzaudit.supabase",
+ "version": 1,
+ "stand": "2026-12-21",
+ "basis": "kydon-redesign 30ded73",
+ "befund": {
+  "quelle_sim": {
+   "sim/2026-12-21_094029": 22,
+   "sim2/2026-12-21_094441": 42
+  },
+  "nur_host_protokolliert": true,
+  "nach_aenderung_offizieller_lauf": {
+   "lauf": "2026-12-21_105944_simulation",
+   "anfragen_nach_aussen": 0,
+   "lokal": 548
+  }
+ },
+ "spalten": [
+  "nr",
+  "endpunkt",
+  "ausloeser",
+  "zeitpunkt",
+  "wiederholung",
+  "abhaengigkeit",
+  "technisch_noetig_messung",
+  "status"
+ ],
+ "tabelle": [
+  {
+   "nr": "R01",
+   "endpunkt": "GET /auth/v1/user (+OPTIONS)",
+   "ausloeser": "checkAdmin (src/lib/supabase/analyticsAdmin.ts:18) <- useIsAdmin <- AdminBar (src/routes/AppShell.tsx)",
+   "zeitpunkt": "Einhängen der App-Hülle; Anmelde-Ereignisse",
+   "wiederholung": "je Einhängen 2 Abrufe (beobachtet)",
+   "abhaengigkeit": "Konto-Sitzung; keine Einwilligung",
+   "technisch_noetig_messung": "nein",
+   "status": "beobachtet; Prüfseite nach Änderung 0"
+  },
+  {
+   "nr": "R02",
+   "endpunkt": "GET /auth/v1/user",
+   "ausloeser": "currentUser (src/lib/supabase/auth.ts:188) <- SyncPanel, PricingScreen, JoinTeamScreen",
+   "zeitpunkt": "Profil öffnen",
+   "wiederholung": "1-2 je Bildschirm",
+   "abhaengigkeit": "Konto-Sitzung",
+   "technisch_noetig_messung": "nein",
+   "status": "beobachtet"
+  },
+  {
+   "nr": "R03",
+   "endpunkt": "POST /rest/v1/rpc/push_my_athletes",
+   "ausloeser": "myLinkedAthletes (src/lib/push.ts:281) <- CoachPushPanel, ProfileScreen.tsx:539 ohne Rollenprüfung",
+   "zeitpunkt": "Profil öffnen",
+   "wiederholung": "1 je Profil-Öffnen",
+   "abhaengigkeit": "Konto-Sitzung",
+   "technisch_noetig_messung": "nein (nur Trainer)",
+   "status": "beobachtet; Rollenprüfung offen"
+  },
+  {
+   "nr": "R04",
+   "endpunkt": "POST /functions/v1/track (sendBeacon)",
+   "ausloeser": "trackEvent (src/lib/analytics.ts:144) <- trackSessionStart, page_leave (src/features/shared/usePageTracking.ts)",
+   "zeitpunkt": "Sitzungsstart, Seitenwechsel",
+   "wiederholung": "keine (Beacon)",
+   "abhaengigkeit": "Einwilligung erteilt",
+   "technisch_noetig_messung": "nein",
+   "status": "beobachtet nur mit Einwilligung; Prüfseite 0"
+  },
+  {
+   "nr": "R05",
+   "endpunkt": "GET/POST athlete_documents, athlete_series, accounts, health_entries, health_shares, shared_checkins",
+   "ausloeser": "syncOnce (src/lib/supabase/sync.ts) <- useAutoSync <- AppShell",
+   "zeitpunkt": "2 s nach Start, 12 s nach Änderung, Netz zurück, 5 min Rückkehr",
+   "wiederholung": "auslöser-gesteuert",
+   "abhaengigkeit": "Abgleich an, gültige Sitzung",
+   "technisch_noetig_messung": "nein (Sicherung)",
+   "status": "statisch; nicht beobachtet"
+  },
+  {
+   "nr": "R06",
+   "endpunkt": "functions/v1/push; push_due, push_agenda, push_training, push_subscriptions, push_prefs",
+   "ausloeser": "syncPushDue/Agenda/Training (src/lib/push.ts) <- usePushDueSync, useTrainingReminders",
+   "zeitpunkt": "Terminänderung",
+   "wiederholung": "ereignisgesteuert",
+   "abhaengigkeit": "Push an, Konto",
+   "technisch_noetig_messung": "nein",
+   "status": "statisch; nicht beobachtet"
+  },
+  {
+   "nr": "R07",
+   "endpunkt": "calendar_feeds; functions/v1/calendar-feed",
+   "ausloeser": "refreshCalendarFeed <- useCalendarFeedRefresh",
+   "zeitpunkt": "Planänderung, höchstens 1x je Minute",
+   "wiederholung": "wait-Schleife mit Frist",
+   "abhaengigkeit": "Abo, Konto, Netz",
+   "technisch_noetig_messung": "nein",
+   "status": "statisch; nicht beobachtet"
+  },
+  {
+   "nr": "R08",
+   "endpunkt": "entitlements (select); rpc/my_coach_plan_grant",
+   "ausloeser": "refreshBillingState (src/lib/billing.ts:108) <- BillingProvider (src/App.tsx:348)",
+   "zeitpunkt": "Start, nur mit Abrechnung an",
+   "wiederholung": "1x je Aufruf",
+   "abhaengigkeit": "Abrechnung an (im Prüfbau aus)",
+   "technisch_noetig_messung": "nein",
+   "status": "statisch; Prüfbau aus"
+  },
+  {
+   "nr": "R09",
+   "endpunkt": "rpc/my_coach_status",
+   "ausloeser": "fetchCoachStatus (src/lib/coachStatus.ts:118) <- BillingProvider",
+   "zeitpunkt": "zusammen mit R08",
+   "wiederholung": "1x je Aufruf",
+   "abhaengigkeit": "Trainerrolle und Abrechnung an",
+   "technisch_noetig_messung": "nein",
+   "status": "statisch; nicht beobachtet"
+  },
+  {
+   "nr": "R10",
+   "endpunkt": "POST auth/v1/token (Erneuerung)",
+   "ausloeser": "Sitzungsaktualisierung (autoRefreshToken) in src/lib/supabase/client.ts",
+   "zeitpunkt": "kurz vor Ablauf; Zeitgeber 30 s",
+   "wiederholung": "keine Schleife",
+   "abhaengigkeit": "Konto-Sitzung",
+   "technisch_noetig_messung": "nein",
+   "status": "statisch; auf Prüfseite angehalten"
+  },
+  {
+   "nr": "R11",
+   "endpunkt": "auth/v1/signup, token (password), recover, PUT user",
+   "ausloeser": "src/lib/supabase/auth.ts",
+   "zeitpunkt": "Nutzeraktion",
+   "wiederholung": "Bremse nach Fehlversuchen (throttle.ts)",
+   "abhaengigkeit": "Nutzeraktion",
+   "technisch_noetig_messung": "nicht nötig",
+   "status": "statisch"
+  },
+  {
+   "nr": "R12",
+   "endpunkt": "functions/v1/delete-account, create-checkout, billing-portal, phrase",
+   "ausloeser": "auth.ts:259, billing.ts:170,195, phrase.ts:32",
+   "zeitpunkt": "Nutzeraktion; phrase nur mit KI-Einwilligung",
+   "wiederholung": "keine",
+   "abhaengigkeit": "Nutzeraktion, Einwilligung",
+   "technisch_noetig_messung": "nein",
+   "status": "statisch"
+  },
+  {
+   "nr": "R13",
+   "endpunkt": "accounts (DPA, Schlüssel), ai_consents, sensitive_consents, shared_checkins, coach_athlete_links, Teamfunktionen",
+   "ausloeser": "dpa.ts, healthSync.ts, aiConsent.ts, sensitiveConsent.ts, checkinShare.ts, planAssign.ts",
+   "zeitpunkt": "Nutzer- oder Trainerfunktion",
+   "wiederholung": "keine",
+   "abhaengigkeit": "Konto, Einwilligung",
+   "technisch_noetig_messung": "nein",
+   "status": "statisch"
+  },
+  {
+   "nr": "R14",
+   "endpunkt": "world.openfoodfacts.org; geocoding-api.open-meteo.com; api.open-meteo.com (Dritte, nicht Supabase)",
+   "ausloeser": "src/lib/openFoodFacts.ts, src/lib/openMeteo.ts",
+   "zeitpunkt": "Nutzeraktion (Suche, Wetter)",
+   "wiederholung": "Abbruch bei Wechsel",
+   "abhaengigkeit": "keine",
+   "technisch_noetig_messung": "nein",
+   "status": "statisch; nicht im Messlauf"
+  },
+  {
+   "nr": "R15",
+   "endpunkt": "Service Worker (Vorladen, Push)",
+   "ausloeser": "src/lib/pwaUpdate.ts, public/push-sw.js",
+   "zeitpunkt": "Installation, Versionswechsel",
+   "wiederholung": "keine",
+   "abhaengigkeit": "—",
+   "technisch_noetig_messung": "nur lokal",
+   "status": "beobachtet: keine fremden Anfragen (SW in Reproduktion aus, siehe Offen 1)"
+  },
+  {
+   "nr": "R16",
+   "endpunkt": "Schriften",
+   "ausloeser": "Inter vom eigenen Ursprung (assets/inter-latin-wght-*.woff2)",
+   "zeitpunkt": "Start",
+   "wiederholung": "—",
+   "abhaengigkeit": "—",
+   "technisch_noetig_messung": "—",
+   "status": "beobachtet: keine Fremdschrift"
+  }
+ ],
+ "protokoll": "netzprotokoll-vorher-nachher.json",
+ "offen": [
+  "Service-Worker-Widerspruch Simulation gegen Reproduktion",
+  "CoachPushPanel ohne Rollenprüfung",
+  "Abgleich standardmäßig an (Betreiber)",
+  "echter Abgleich mit gültigem Konto nicht beobachtet",
+  "Abrechnung eingeschaltet nicht geprüft",
+  "Flugmodus am Gerät"
+ ]
+}

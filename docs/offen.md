@@ -227,7 +227,7 @@ Integriert in `research/kydon-marktanalyse-m1` (gepusht, Stand 710e765): M1 Pake
 | Zyklus-Ruhe `0b3c31c39a78` (F1): Schwellenentscheidung | Betreiber |
 | H-Modell: Kündigungsrate 5 % gegen 57 % (RevenueCat) und CAC 365 € gegen Herleitung ~48 USD klären; SOM in L hängt daran | Betreiber / offen |
 | Im Auslieferungsbau: Trainingsbereich auf `preview` mit 37 ungeprüften Regeln (`.env.example` verbietet das); Gesundheitsmodule G01–G07 erreichbar (Doktrin §25); Landingpage Termin-Pass 69 € ohne Bau | Betreiber, Prüfung nötig |
-| Pixel-App sendet während Messung 22 Anfragen an den Konto-Dienst, obwohl Abgleich im Profil aus ist (Netzprotokoll) | Befund, nicht geändert, Prüfung nötig |
+| Pixel-App sendet während Messung 22 Anfragen an den Konto-Dienst, obwohl Abgleich im Profil aus ist (Netzprotokoll) | Auf der Prüfseite behoben: lokaler Messbetrieb sperrt Konto-Dienst, Zählung und Sitzungserneuerung (`src/lib/supabase/client.ts`); offizieller Lauf 0 Anfragen. Offen: Widerspruch Service Worker (Reproduktion gegen Lauf), `CoachPushPanel` für Athleten ohne Rollenprüfung (`docs/r13/netz-audit-supabase.md`) | Betreiber (Rollenprüfung), Prüfung (Service Worker) |
 | Pixel-Auswertungskonstanten (Mindestablesungen 6, Drosselung 0,8, Thermalstufe 2) | Betreiber |
 | RTMPose-L: Prüfsumme nicht im Katalog; echter Lauf mit `--mit-gross` bricht ab | Betreiber |
 | Echtgerät (Pixel 10 Pro XL, ThinkPad P15): physische Messung, Checkliste `docs/r13/pixel-messpaket-checkliste.md` | extern, nicht simuliert |
