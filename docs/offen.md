@@ -212,3 +212,23 @@ Entscheidung des Auftraggebers: echtes Abo (die Zeile «webcal-Abo: echtes Abo �
 | Datenschutzerklärung, Abschnitt «Kalender-Abo» (de/en) freigeben | Text steht in `src/features/legal/texts.ts`, Freigabe des Auftraggebers |
 | An echten Kalendern prüfen (Apple, Google «Per URL», Outlook): Laden, Aktualisieren, neutrale Titel, Uhrzeit mit TZID | nach dem Ausliefern |
 | R13-L Betreiberfragen (zurückgestellt bis zur Entscheidung): Lizenz lokaler Bildmodelle für Produkteinsatz (Apache-2.0: Qwen3-VL, Gemma 4, InternVL3.5, SmolVLM u. a.; eingeschränkt: Qwen2.5-VL-3B, Gemma 3, LFM2.5-VL, moondream3); DSGVO-Status von Skeletten/Winkelverläufen (Personen aus Bewegungsmustern zu 86–89 % zuordenbar); ob Entwicklungsumgebung für eigene Athletenaufnahmen zulässig ist; Schulterbreite mit normalisieren; erstes Modell auf dem Lenovo (Vorschlag automatisch nach GPU: Qwen3-VL 8B/4B/2B) | Betreiber |
+
+## Stand 21.12. (Speicher, Worktrees, Auftrag Forschung und Marktanalyse)
+
+Speicher: `/` von 69 GB belegt (377 MB frei) auf 49 GB belegt (21 GB frei). Worktrees: 34 entfernt, 1 übrig. Neun eigenständige Dateien gesichert unter `/home/user/kydon-daten/_sicherung/worktrees-2026-12-21/`. Eine Diagnosedatei (`_diagnose2.spec.ts`, Snapshot c-4b23ecd) ist beim Aufräumen verloren gegangen (Diagnose, kein Produktcode, nicht wiederherstellbar).
+
+Integriert in `kydon-redesign` (gepusht, Stand 7406147): Zählabweichungs-Fallvergleich (429c7cc), Lenovo-Trockenlauf (146a812), Pixel-Messpaket mit Netz-aus, getrennter Anzeige, Dauerlauf (b6f27ab). Tests: Zählabweichung 12/12, Messpaket 16/16, Modellprüfung 11/11, Lint grün.
+
+Integriert in `research/kydon-marktanalyse-m1` (gepusht, Stand 710e765): M1 Pakete I, J, K, L, M. Offen: N (Ausgabe) und Q (Quellenprüfung), erst nach den Entscheidungen D01–D15.
+
+| Was | Stand |
+|---|---|
+| Schutzbericht: Verwerfung `ec553c872134` (F3) sichtprüfen, Verwerfungsvermerk ja/nein | Betreiber |
+| Zyklus-Ruhe `0b3c31c39a78` (F1): Schwellenentscheidung | Betreiber |
+| H-Modell: Kündigungsrate 5 % gegen 57 % (RevenueCat) und CAC 365 € gegen Herleitung ~48 USD klären; SOM in L hängt daran | Betreiber / offen |
+| Im Auslieferungsbau: Trainingsbereich auf `preview` mit 37 ungeprüften Regeln (`.env.example` verbietet das); Gesundheitsmodule G01–G07 erreichbar (Doktrin §25); Landingpage Termin-Pass 69 € ohne Bau | Betreiber, Prüfung nötig |
+| Pixel-App sendet während Messung 22 Anfragen an den Konto-Dienst, obwohl Abgleich im Profil aus ist (Netzprotokoll) | Befund, nicht geändert, Prüfung nötig |
+| Pixel-Auswertungskonstanten (Mindestablesungen 6, Drosselung 0,8, Thermalstufe 2) | Betreiber |
+| RTMPose-L: Prüfsumme nicht im Katalog; echter Lauf mit `--mit-gross` bricht ab | Betreiber |
+| Echtgerät (Pixel 10 Pro XL, ThinkPad P15): physische Messung, Checkliste `docs/r13/pixel-messpaket-checkliste.md` | extern, nicht simuliert |
+| Impressum-Betreiberfelder leer; Art.-9-Frage; Dritte im Bild; Modellrechte | Betreiber / Juristen |
