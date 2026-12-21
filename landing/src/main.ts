@@ -179,13 +179,28 @@ function sync() {
   }
 }
 
+/** Folgeclip erst nach dem Laden der Seite vorladen, damit er den ersten Eindruck nicht bremst. */
+let warm = false
+function prefetchNext() {
+  if (!warm) return
+  const next = (current + 1) % 4
+  ensureSource(next)
+  videos[next].preload = 'auto'
+}
+const startWarm = () => {
+  if (warm) return
+  warm = true
+  prefetchNext()
+}
+if (document.readyState === 'complete') window.setTimeout(startWarm, 3000)
+else window.addEventListener('load', () => window.setTimeout(startWarm, 3000), { once: true })
+
 function show(index: number) {
   const old = current
   current = (index + 4) % 4
   ensureSource(current)
-  ensureSource((current + 1) % 4)
   if (videos[current].error) markBroken(current)
-  videos[(current + 1) % 4].preload = 'auto'
+  prefetchNext()
   frames.forEach((f, i) => {
     const active = i === current
     f.classList.toggle('active', active)

@@ -270,6 +270,6 @@ Integriert in `research/kydon-marktanalyse-m1` (gepusht, Stand 710e765): M1 Pake
 
 ## Stand 21.12. — Website-Redesign W1 (Branch kydon-website-light)
 
-- **Erledigt:** Dunkelmodus der Website entfernt (`14ed7a3`). Entwicklungsabhängigkeiten gepinnt. Vorher-Bestand in `docs/website-redesign-w1/STAND.md`.
-- **Offen:** QR-Infrastruktur, gestalterischer Neubau der dunklen Abschnitte, Testsuite (Firefox und WebKit fehlen lokal), Lighthouse, axe, Designreviews.
-- **Wartet auf dich:** endgültige öffentliche Domain (für Druckfreigabe der QR-Codes). Keine Druckdatei ohne sie.
+- **Erledigt:** freigegebene Referenz (`68eefcc`) umgesetzt, acht Sprachen, Merch nur „Coming soon“, Tests grün (142), axe grün, Lighthouse Mobil 0,99 / Desktop 1 (alle Kategorien 100). Einzelheiten und Abweichungen: `docs/website-redesign-w1/STAND.md`.
+- **Offen:** weitere Reviewer-Runden, Videoschleife im H.264-Browser, langsames Netz, robots/sitemap/canonical/hreflang, QR-Druckhinweise.
+- **Wartet auf dich:** öffentliche Domain (QR-Druckfreigabe, canonical); Altersgrenze 16 oder 18 (Text „ab 18“ der Referenz derzeit neutralisiert); Tarifname „Auswahltest“ oder „Einstellungstest“; Lizenz der Pexels-Videos; kein Merge nach `main`.
