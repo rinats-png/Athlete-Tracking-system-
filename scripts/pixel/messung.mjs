@@ -18,6 +18,7 @@ import { spawn, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { createInterface } from 'node:readline'
+import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { alsCsv, alsMarkdown, alsModelleBericht, baueBericht } from './lib/bericht.mjs'
@@ -26,7 +27,8 @@ import * as A from './lib/ablauf.mjs'
 
 const HIER = path.dirname(fileURLToPath(import.meta.url))
 const REPO = path.resolve(HIER, '../..')
-const DATEN = process.env.KYDON_DATEN || '/home/user/kydon-daten'
+// Wie scripts/pixel/start.sh: /home/user/kydon-daten, wo es diesen Benutzer gibt; sonst ~/kydon-daten (Lenovo).
+const DATEN = process.env.KYDON_DATEN || (existsSync('/home/user') ? '/home/user/kydon-daten' : path.join(os.homedir(), 'kydon-daten'))
 const warte = (ms) => new Promise((r) => setTimeout(r, ms))
 
 const ABSCHNITTE = ['leistungstest', 'gpu_ausfall', 'dauerlauf', 'zyklen', 'kamera_wechsel', 'bewegung', 'energie', 'export']
@@ -221,6 +223,10 @@ async function stelleServerBereit(o) {
     if (!(await warteAufServer(o.url, 10_000))) throw new Error(`Server unter ${o.url} antwortet nicht`)
     const html = await (await fetch(`${o.url}/`)).text()
     return { basis: o.url, distHash: createHash('sha256').update(html).digest('hex').slice(0, 12), dist: null }
+  }
+  // Läuft auf dem Port schon ein Server, antwortete er statt des eigenen – die Messung liefe gegen einen fremden Bau.
+  if (await warteAufServer(`http://127.0.0.1:${o.port}`, 1000)) {
+    throw new Error(`Port ${o.port} ist schon belegt (anderer Server läuft). Erst beenden oder --port <N> nehmen; sonst misst der Ablauf gegen einen fremden Bau.`)
   }
   const dist = o.dist ?? path.join(process.env.HOME || '/tmp', '.cache', 'kydon-pixel', 'dist')
   if (!o.keinBau) {
