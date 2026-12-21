@@ -254,3 +254,16 @@ Integriert in `research/kydon-marktanalyse-m1` (gepusht, Stand 710e765): M1 Pake
 - **Erledigt:** Audit G01–G07 in `docs/gesundheit-audit.md` und `.json`. Gewichtstrend-Signal aus über `GEWICHTSTREND_SIGNAL_AKTIV`. Termin-Pass aus dem Verkauf über `TERMIN_PASS_IM_VERKAUF`, Katalog bleibt.
 - **Wartet auf dich:** Zuordnung G01–G07 zu §25 bestätigen (im Repo fehlen die Kennungen). Quellen G01, G03 b am Primärtext prüfen. Zielwert-Panel sichtbar ohne Termin-Pass?
 - **Offen, D05:** Server-Sperre für `athlete_termin` in `create-checkout` (Edge Function, Deploy nötig).
+
+## Stand 21.12. — Finanzmodell M1 mit organischem Wachstum (Forschungsbranch)
+
+- **Erledigt:** Finanzmodell v2 nutzt jetzt die organischen Registrierungen (Schalter niedrig / mittel / hoch, Standard mittel). Der 300-Registrierungen-Wert bleibt als Vergleich, ohne Quelle. Der Faktor 0,98 der ChatGPT-Vorlage ist entfernt. Zahler der Vorlage stimmen exakt. Die Umsatzabweichung von etwa 2 % ist ungeklärt und im Bericht ausgewiesen. Stand `research/kydon-marktanalyse-m1` c445b5c.
+- **Kernzahlen (DE, schlank, 0 € Werbung, Organik mittel):** Jahr 1 34 Registrierungen, Zahler 0,33, Nettoumsatz 14 €, operatives Ergebnis −6.831 €. Jahr 5 Zahler 0,61, Nettoumsatz 55 €, Ergebnis −6.803 €. Kein Break-even im Horizont. Umsatzschwellen 1.000 bis 100.000 € pro Monat in keinem Organik-Szenario erreicht.
+- **Wartet auf dich:** Konversionskette widerspricht sich. Finanzmodell: aktiv 35 % × 3 % ≈ 1,05 % je Registrierung, Kündigung 5,3 %. Organik-Modell: Testabo 15 % × Trial-zu-Bezahl 39,9 % ≈ 6 % je Registrierung, Kündigung 10 %. Entscheidung, welche Kette gilt, und Belege für Konversion und Kündigung.
+- **Wartet auf dich:** Preise. Das Repo nennt Plus 49 €, Pro 99 €, Elite 199 € jährlich. Die Vorlage nennt 7,99 € und 59,99 €. Welcher Stand gilt?
+- **Wartet auf dich:** Im Organik-Modell sind 0 € Werbung im Basisfall. Bestätigen, dass Drittkosten (KI/API 50 €, Video 30 €) als Zusatzkosten gelten.
+- **Offen:** DACH und International sind Platzhalter (Reichweitenfaktor 1,0). Umsatz INT = DE. Segmente Coach, Personal Trainer, Studio, Verein haben Platzhalteranteile. Steuern (AT/CH/OSS) und Steuerrücklage sind nicht modelliert.
+- **Offen:** 90-Tage-Test vor dem Start mit eigenen Messwerten, Abbruchkriterien vorab festlegen. Ohne Messwerte ist die Reichweite nicht belegt.
+- **Offen (Quellen):** K05 (57 % als erste Verlängerung, nicht Monatskündigung) und K03 (CAC 365 € gegen 60 € gegen ~48 USD) am Original prüfen; FX-Kurs bestätigen.
+- **Offen (Paket N):** Ausgabe mit Dashboard, HTML, PDF, ZIP, Quellenindex und Empfehlungen. Die 22 Auswertungen brauchen deine Bestätigung (`docs/marktanalyse/m1/paket/N-plan.md`).
+- **Hinweis:** Commit-Trailer ohne Modellnamen, weil `CLAUDE.md` das verlangt.
