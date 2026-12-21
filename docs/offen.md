@@ -213,6 +213,18 @@ Entscheidung des Auftraggebers: echtes Abo (die Zeile «webcal-Abo: echtes Abo �
 | An echten Kalendern prüfen (Apple, Google «Per URL», Outlook): Laden, Aktualisieren, neutrale Titel, Uhrzeit mit TZID | nach dem Ausliefern |
 | R13-L Betreiberfragen (zurückgestellt bis zur Entscheidung): Lizenz lokaler Bildmodelle für Produkteinsatz (Apache-2.0: Qwen3-VL, Gemma 4, InternVL3.5, SmolVLM u. a.; eingeschränkt: Qwen2.5-VL-3B, Gemma 3, LFM2.5-VL, moondream3); DSGVO-Status von Skeletten/Winkelverläufen (Personen aus Bewegungsmustern zu 86–89 % zuordenbar); ob Entwicklungsumgebung für eigene Athletenaufnahmen zulässig ist; Schulterbreite mit normalisieren; erstes Modell auf dem Lenovo (Vorschlag automatisch nach GPU: Qwen3-VL 8B/4B/2B) | Betreiber |
 
+## Stand 21.12. — Rechts-, Markt- und PWA-Vorbereitung (D08, D10–D13, D15)
+
+Belege: `docs/rechtsfragen-strukturiert.md`, `docs/markt-altersgrenze.md`, `docs/r13/lokale-verarbeitung-pruefung.md`, `docs/markt-reihenfolge.md`, `docs/pwa-vollendung.md`, `docs/native-vorbereitung.md`, `docs/r13/testgruppe-neu-vorbereitung.md`. Keine Rechtstexte geändert, keine Rechtsfreigabe.
+
+- Altersgrenze: Registrierung fragt kein Alter; Onboarding verlangt Geburtsdatum ohne Untergrenze; Einwilligungen und Rechtstexte nennen 16, Gesundheitsbereich und Trainer-Minderjährigenschutz 18. Betreiber entscheidet 16 oder 18 (Betreiber / Juristen).
+- Zielmarkt: D12 (DE, dann DACH) steht im Widerspruch zu `docs/prd.md` und `docs/kydon-gesamtumfang.md` (DACH zuerst). Betreiber bestätigt.
+- Konto: `CLAUDE.md` sagt «Konto Pflicht», `docs/store-weg.md` sagt «ohne Konto benutzbar». Betreiber klärt.
+- Lokale Videoverarbeitung (D11): kein Upload- und kein Speicherpfad für Videos gefunden. Offen: Rohdaten-Schalter der Prüfmodus-Messung legt Körperpunkte lokal ab (max. 1 MB), Text ergänzen (Juristen); Fotosynchronisation auf Verschlüsselung prüfen.
+- PWA (D13): Manifest, Service Worker und Symbole im Build verifiziert. Offen: Installationshinweis (8 Sprachen), Manifest `id` und Screenshots, Offline-Abdeckung je Messart, Update-Prüffall, iOS-Gerätetest (Speicherlöschung, Startbild). Liste in `docs/pwa-vollendung.md` §2.
+- Native (D13): Apple 99 USD und 30 %/15 % Provision, Google 25 USD belegt. Übrige Kosten und Google-Testpflicht sind unbelegt (U). Betreiber: Firmenkonto, Abrechnung in der App, Gerätetermin.
+- Testgruppe A ist als «vorzeitig ausgewertet – keine unabhängige Endbewertung» geführt (`docs/offen.md`, `docs/r13/vorfall-testgruppe-a.md`, `docs/r13/testgruppe-neu-vorbereitung.md`). Offen: Kennzeichnung in `docs/r13/personenlisten.md` und `docs/r13/verwechslungsmatrix-real.md` (nicht geöffnet, Betreiber oder Stelle mit Zugriff). Neue Testgruppe: Protokoll steht, Personen fehlen (Betreiber).
+
 ## Stand 21.12. (Speicher, Worktrees, Auftrag Forschung und Marktanalyse)
 
 Speicher: `/` von 69 GB belegt (377 MB frei) auf 49 GB belegt (21 GB frei). Worktrees: 34 entfernt, 1 übrig. Neun eigenständige Dateien gesichert unter `/home/user/kydon-daten/_sicherung/worktrees-2026-12-21/`. Eine Diagnosedatei (`_diagnose2.spec.ts`, Snapshot c-4b23ecd) ist beim Aufräumen verloren gegangen (Diagnose, kein Produktcode, nicht wiederherstellbar).
