@@ -95,11 +95,16 @@ groesse_ok() { # <url> → Größe per Kopfabfrage prüfen (Weiterleitungen folg
   [ "${n:-0}" -gt 0 ] || kydon_warn "Größe unbekannt (keine Kopfangabe): $1"
 }
 hole() { # <url> <ziel> <sha256>  – ohne festgeschriebene Prüfsumme wird nichts geladen
+  # Rückgabe: 0 = bereit/geladen, 2 = im Trockenlauf übersprungen (keine Prüfsumme; kein Fehler)
   local url="$1" ziel="$2" sha="$3"
-  kydon_lauf mkdir -p "$(dirname "$ziel")"
   if ! echo "$sha" | grep -Eq '^[0-9a-f]{64}$'; then
+    if [ "$KYDON_DRY_RUN" = "1" ]; then
+      printf '  (trocken) übersprungen: %s – keine SHA-256 im Katalog, beim Abruf festschreiben; nicht geladen\n' "$(basename "$ziel")"
+      return 2
+    fi
     kydon_fehler "keine festgeschriebene SHA-256 für $(basename "$ziel") im Katalog – nicht geladen"; exit 1
   fi
+  kydon_lauf mkdir -p "$(dirname "$ziel")"
   if [ -f "$ziel" ] && echo "$sha  $ziel" | sha256sum -c --status 2>/dev/null; then kydon_log "geprüft: $(basename "$ziel")"; return 0; fi
   if [ "$KYDON_DRY_RUN" = "1" ]; then printf '  (trocken) curl -fL %s → %s (SHA-256 %s)\n' "$url" "$ziel" "$sha"; return 0; fi
   groesse_ok "$url"
@@ -146,7 +151,9 @@ entpacke() { # <zip> <onnx-sha|leer>: nur end2end.onnx und JSON nach rtmlib/onnx
 }
 while IFS='|' read -r URL ZIEL SHA ART; do
   [ -n "$URL" ] || continue
-  hole "$URL" "$ZIEL" "$SHA"
+  rc=0; hole "$URL" "$ZIEL" "$SHA" || rc=$?
+  [ "$rc" = 2 ] && continue # Trockenlauf: nicht festgeschrieben → übersprungen, kein Entpacken
+  [ "$rc" = 0 ] || exit 1
   case "$ART" in
     zip:*) entpacke "$ZIEL" "${ART#zip:}" ;;
     tflite:*) # nur die .tflite-Datei aus dem Zip (LiteHRNet, Qualcomm AI Hub), Prüfsumme danach
