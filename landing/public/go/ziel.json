@@ -1,0 +1,5 @@
+{
+  "_hinweis": "Weiterleitungsziele für die QR-Kampagnenroute /go. Diese Datei kann nach dem Veröffentlichen geändert werden, ohne die QR-Codes neu zu drucken. Leer lassen = Ziel noch nicht festgelegt; die Seite zeigt dann nur den Weg zur Website und keinen App-Knopf. Nur https-Adressen werden übernommen.",
+  "app": "",
+  "web": "../"
+}

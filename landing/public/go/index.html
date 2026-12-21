@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta name="robots" content="noindex" />
+    <title>KYDON</title>
+    <meta name="description" content="KYDON — performance diagnostics for athletes and coaches." />
+    <meta name="theme-color" content="#F6F4F0" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <style>
+      :root { color-scheme: light; --sand: #F6F4F0; --pearl: #FBFAF7; --ink: #0F172A; --ink-2: #3E4648; --ink-3: #52595E; --line: #DDDAD4; --action: linear-gradient(142deg, #5DAF62, #A1D157); --action-ink: #0F2619; --accent: #13542C; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; background: var(--sand); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+      body { min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+      main { flex: 1; width: 100%; max-width: 480px; margin: 0 auto; padding: 40px 20px 32px; display: flex; flex-direction: column; gap: 22px; }
+      .lockup { display: flex; align-items: center; gap: 12px; }
+      .lockup img { display: block; height: auto; }
+      .lockup .signet { width: 40px; }
+      .lockup .word { height: 26px; width: auto; }
+      h1 { margin: 12px 0 0; font-size: clamp(28px, 8vw, 40px); line-height: 1.08; letter-spacing: -0.02em; font-weight: 650; }
+      h1 .accent { color: var(--accent); }
+      p { margin: 0; color: var(--ink-2); font-size: 17px; line-height: 1.5; }
+      .panel { background: var(--pearl); border: 1px solid var(--line); border-radius: 24px; padding: 20px; display: grid; gap: 12px; }
+      .btn { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: 17px; text-decoration: none; color: var(--ink); border: 1px solid var(--line); background: var(--pearl); }
+      .btn--primary { background: var(--action); color: var(--action-ink); border-color: transparent; }
+      .btn:focus-visible { outline: 3px solid #15532F; outline-offset: 3px; }
+      .hint { font-size: 14px; color: var(--ink-3); }
+      [hidden] { display: none !important; }
+      @media (prefers-reduced-motion: no-preference) { .btn { transition: transform 160ms ease; } .btn:active { transform: scale(0.98); } }
+      @media (forced-colors: active) { .btn { border: 1px solid ButtonText; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="lockup" aria-label="KYDON">
+        <img class="signet" src="../brand/17b/signet.svg" alt="" width="194" height="156" />
+        <img class="word" src="../brand/17b/wortmarke.svg" alt="KYDON" width="192" height="64" />
+      </div>
+      <h1 id="claim">A new era of <span class="accent">performance diagnostics</span></h1>
+      <p id="lead"></p>
+      <div class="panel">
+        <a id="app" class="btn btn--primary" href="#" hidden></a>
+        <p id="app-fehlt" class="hint" hidden></p>
+        <a id="web" class="btn" href="../">KYDON</a>
+      </div>
+      <p class="hint" id="kurz"></p>
+    </main>
+    <script>
+      // Kampagnenseite /go: keine Weiterleitung, keine Drittanbieter, keine Zähler.
+      // Nur utm_*-Parameter werden an die eigenen Links angehängt (Werte eng begrenzt).
+      (function () {
+        var T = {
+          en: { h: 'A new era of <span class="accent">performance diagnostics</span>', lead: 'Field tests with protocol, references with a source, and plans that end with a re-test.', app: 'Open the app', more: 'Explore KYDON', fehlt: 'The app address is not set yet.', kurz: 'No download needed to start. Account in a minute.' },
+          de: { h: 'Verstehe deine Leistung. <span class="accent">Trainiere gezielter.</span>', lead: 'Feldtests mit Protokoll, Referenzen mit Quelle und Pläne, die mit einem Retest enden.', app: 'Zur App', more: 'KYDON entdecken', fehlt: 'Die App-Adresse ist noch nicht festgelegt.', kurz: 'Zum Start kein Download nötig. Konto in einer Minute.' },
+          fr: { h: 'Une nouvelle ère du <span class="accent">diagnostic de performance</span>', lead: 'Tests de terrain avec protocole, références sourcées et plans qui se terminent par un nouveau test.', app: "Ouvrir l'application", more: 'Découvrir KYDON', fehlt: "L'adresse de l'application n'est pas encore définie.", kurz: "Pas de téléchargement nécessaire pour commencer. Compte en une minute." },
+          es: { h: 'Una nueva era de <span class="accent">diagnóstico de rendimiento</span>', lead: 'Pruebas de campo con protocolo, referencias con fuente y planes que terminan con una nueva prueba.', app: 'Abrir la app', more: 'Descubrir KYDON', fehlt: 'La dirección de la app aún no está definida.', kurz: 'Para empezar no hace falta descargar nada. Cuenta en un minuto.' },
+          nl: { h: 'Een nieuw tijdperk van <span class="accent">prestatiediagnostiek</span>', lead: 'Veldtests met protocol, referenties met bron en plannen die eindigen met een hertest.', app: 'Open de app', more: 'Ontdek KYDON', fehlt: 'Het adres van de app is nog niet vastgelegd.', kurz: 'Om te starten hoef je niets te downloaden. Account in een minuut.' },
+          da: { h: 'En ny æra for <span class="accent">performance-diagnostik</span>', lead: 'Feltests med protokol, referencer med kilde og planer, der ender med en retest.', app: 'Åbn appen', more: 'Udforsk KYDON', fehlt: 'App-adressen er endnu ikke fastlagt.', kurz: 'Du skal ikke downloade noget for at starte. Konto på et minut.' },
+          nb: { h: 'En ny æra for <span class="accent">prestasjonsdiagnostikk</span>', lead: 'Feltester med protokoll, referanser med kilde og planer som avsluttes med en retest.', app: 'Åpne appen', more: 'Utforsk KYDON', fehlt: 'Adressen til appen er ikke fastsatt ennå.', kurz: 'Du trenger ikke laste ned noe for å starte. Konto på ett minutt.' },
+          sv: { h: 'En ny era av <span class="accent">prestationsdiagnostik</span>', lead: 'Fälttester med protokoll, referenser med källa och planer som avslutas med ett retest.', app: 'Öppna appen', more: 'Utforska KYDON', fehlt: 'Appens adress är ännu inte fastställd.', kurz: 'Du behöver inte ladda ner något för att börja. Konto på en minut.' }
+        };
+        var codes = ['en', 'de', 'fr', 'es', 'nl', 'da', 'nb', 'sv'];
+        var want = new URLSearchParams(location.search).get('lang');
+        var lang = codes.indexOf(want) >= 0 ? want : ((navigator.language || 'en').slice(0, 2));
+        if (codes.indexOf(lang) < 0) lang = 'en';
+        var t = T[lang];
+        document.documentElement.lang = lang;
+        document.getElementById('claim').innerHTML = t.h;
+        document.getElementById('lead').textContent = t.lead;
+        document.getElementById('web').textContent = t.more;
+        document.getElementById('app-fehlt').textContent = t.fehlt;
+        document.getElementById('kurz').textContent = t.kurz;
+
+        var utm = [];
+        new URLSearchParams(location.search).forEach(function (v, k) {
+          if (/^utm_[a-z_]{1,30}$/.test(k) && /^[A-Za-z0-9_.-]{1,64}$/.test(v)) utm.push([k, v]);
+        });
+        function withUtm(href) {
+          var u = new URL(href, location.href);
+          utm.forEach(function (p) { u.searchParams.set(p[0], p[1]); });
+          return u.href;
+        }
+        var web = document.getElementById('web');
+        web.href = withUtm('../');
+
+        fetch('ziel.json', { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : {}; })
+          .catch(function () { return {}; })
+          .then(function (z) {
+            var app = typeof z.app === 'string' ? z.app.trim() : '';
+            var ok = false;
+            try { ok = app !== '' && new URL(app).protocol === 'https:'; } catch (e) { ok = false; }
+            var el = document.getElementById('app');
+            if (ok) {
+              el.href = withUtm(app);
+              el.textContent = t.app;
+              el.hidden = false;
+            } else {
+              document.getElementById('app-fehlt').hidden = false;
+            }
+          });
+      })();
+    </script>
+  </body>
+</html>

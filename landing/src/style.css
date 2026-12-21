@@ -232,6 +232,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 }
 .lang-select svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; flex: none; }
 .lang-select select {
+  min-height: 44px; min-width: 44px; box-sizing: border-box;
   appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: inherit;
   font-family: var(--font-body); font-size: 14px; padding: 0 14px 0 0; cursor: pointer;
   background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
@@ -342,7 +343,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .film__frame video { width: 100%; height: auto; }
 .film__note { margin-top: 14px; color: var(--ink-muted); font-size: 15px; max-width: 720px; }
 
-/* --- Training (immer dunkel) -------------------------------------------------- */
+/* --- Training: Gestaltung ausstehend (Vorbereitung, siehe docs/website-redesign-w1) --- */
 .training {
   margin: 104px auto 0; max-width: 1400px; margin-inline: clamp(8px, 2.2vw, 32px); padding: 88px 0 96px; color: var(--ink);
   border-radius: 40px 160px 40px 40px / 40px 112px 40px 40px; overflow: hidden;
@@ -374,7 +375,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .why-box__text { margin-top: 6px; font-size: 15px; }
 .why-box__note { margin-top: 8px; font-size: 13px; color: var(--ink-secondary); }
 
-/* --- Leitstand (gezeichnet, immer dunkel) ------------------------------------ */
+/* --- Leitstand: Gestaltung ausstehend (Vorbereitung, siehe docs/website-redesign-w1) --- */
 .dash { color: var(--ink); border-radius: var(--radius) 56px var(--radius) var(--radius); overflow: hidden; }
 .dash__bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--surface-sunken); }
 .dash__bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
@@ -509,7 +510,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .site-footer__brand { display: flex; gap: 14px; align-items: center; }
 .site-footer .brand__word { height: 20px; }
 .site-footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
-.site-footer nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.site-footer nav a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; text-decoration: none; }
 .site-footer nav a:hover { color: var(--ink); text-decoration: underline; }
 
 /* --- Einblenden (aus bei reduzierter Bewegung) --------------------------------- */
@@ -599,4 +600,4 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   .device { width: 216px; height: 444px; }
 }
 
-/* Bilder je Erscheinungsbild (Sportmotive hell/dunkel): beide im Markup, eines sichtbar. */
+/* Sportmotive: nur die helle Fassung (keine dunklen Varianten). */
