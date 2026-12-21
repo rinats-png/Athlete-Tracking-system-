@@ -2,7 +2,11 @@
 # R13.20-H: Modellvergleich (MediaPipe lite/full/heavy, MoveNet, RTMPose) auf dem Lenovo ThinkPad P15 Gen 2
 # (WSL2, Ubuntu 24.04) einrichten.
 #
-#   bash scripts/r13/modelle-setup-wsl2.sh [--dry-run] [--daten DIR] [--gpu auto|ja|nein] [--mit-gross]
+#   bash scripts/r13/modelle-setup-wsl2.sh [--dry-run] [--laden] [--daten DIR] [--gpu auto|ja|nein] [--mit-gross]
+#
+# Nachladesperre (R13.21-R, Betreiberentscheidung 21.12.2026 §4): OHNE --laden lädt dieses Skript nichts
+# (Abbruch mit Hinweis, Exit 3). --dry-run zeigt nur den Plan. Jede Datei braucht eine festgeschriebene
+# SHA-256 im Katalog; fehlt sie, wird nicht geladen (kein Erstabruf-Vertrauen).
 #
 # Voraussetzung: scripts/r13/setup-wsl2.sh (R13-W) wurde ausgeführt (Node, Chromium für Playwright, uv, Manifeste).
 # Was passiert (idempotent; nur im Benutzerkonto, kein sudo):
@@ -14,7 +18,7 @@
 #      altpose/gewichte.json geprüft; falsche Prüfsumme → Datei gelöscht, Abbruch. Vor jedem Abruf Größe per
 #      Kopfabfrage prüfen (Obergrenze 120 MB je Datei). Keine Repositories, kein Git-LFS, keine Massendownloads
 #      (entscheidungen-api-recherche.md §4). RTMPose: aus dem Zip nur end2end.onnx und JSON (keine Bilder).
-#      --mit-gross: zusätzlich RTMPose-l (105 MB; Prüfsumme beim ersten Abruf in SHA256SUMS festgeschrieben)
+#      --mit-gross: zusätzlich RTMPose-l (105 MB). Ohne festgeschriebene Prüfsumme im Katalog wird sie NICHT geladen.
 #   4. $KYDON_DATEN/_umgebung-modelle.env (von modelle-lauf.sh gelesen)
 #
 # Lizenzlage (Einzelheiten docs/r13/r13-20-modelle.md): MediaPipe und MoveNet Apache-2.0; RTMPose/YOLOX-Gewichte
@@ -24,18 +28,25 @@
 set -euo pipefail
 HIER="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$HIER/../.." && pwd)"
-GPU_WAHL="auto"; MIT_GROSS=0
+GPU_WAHL="auto"; MIT_GROSS=0; LADEN=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --dry-run|--trocken) export KYDON_DRY_RUN=1 ;;
+    --laden) LADEN=1 ;;
     --daten) export KYDON_DATEN="$2"; shift ;;
     --gpu) GPU_WAHL="$2"; shift ;;
     --mit-gross) MIT_GROSS=1 ;;
-    -h|--hilfe|--help) sed -n '2,22p' "$0"; exit 0 ;;
+    -h|--hilfe|--help) sed -n '2,30p' "$0"; exit 0 ;;
     *) echo "Unbekannte Option: $1" >&2; exit 2 ;;
   esac
   shift
 done
+# Nachladesperre: ohne ausdrückliches --laden keine Abrufe (auch kein venv, keine Zips).
+if [ "$LADEN" != "1" ] && [ "${KYDON_DRY_RUN:-0}" != "1" ]; then
+  echo "Abgebrochen: Modellgewichte werden nur mit --laden geladen (Nachladesperre, R13.21-R §4)." >&2
+  echo "Vorschau ohne Abruf: bash scripts/r13/modelle-setup-wsl2.sh --dry-run" >&2
+  exit 3
+fi
 # shellcheck source=lib-umgebung.sh
 source "$HIER/lib-umgebung.sh"
 MV="$REPO/tools/motion-validation"
@@ -83,19 +94,16 @@ groesse_ok() { # <url> → Größe per Kopfabfrage prüfen (Weiterleitungen folg
   if [ "${n:-0}" -gt "$MAX_BYTES" ]; then kydon_fehler "zu groß ($n B > $MAX_BYTES): $1"; return 1; fi
   [ "${n:-0}" -gt 0 ] || kydon_warn "Größe unbekannt (keine Kopfangabe): $1"
 }
-hole() { # <url> <ziel> <sha256|erst>
-  local url="$1" ziel="$2" sha="$3" summen
-  summen="$(dirname "$ziel")/SHA256SUMS"
+hole() { # <url> <ziel> <sha256>  – ohne festgeschriebene Prüfsumme wird nichts geladen
+  local url="$1" ziel="$2" sha="$3"
   kydon_lauf mkdir -p "$(dirname "$ziel")"
-  if [ "$sha" = "erst" ]; then sha="$(grep " $(basename "$ziel")\$" "$summen" 2>/dev/null | cut -d' ' -f1 || true)"; fi
-  if [ -n "$sha" ] && [ -f "$ziel" ] && echo "$sha  $ziel" | sha256sum -c --status 2>/dev/null; then kydon_log "geprüft: $(basename "$ziel")"; return 0; fi
-  if [ "$KYDON_DRY_RUN" = "1" ]; then printf '  (trocken) curl -fL %s → %s (SHA-256 %s)\n' "$url" "$ziel" "${sha:-beim Abruf festschreiben}"; return 0; fi
+  if ! echo "$sha" | grep -Eq '^[0-9a-f]{64}$'; then
+    kydon_fehler "keine festgeschriebene SHA-256 für $(basename "$ziel") im Katalog – nicht geladen"; exit 1
+  fi
+  if [ -f "$ziel" ] && echo "$sha  $ziel" | sha256sum -c --status 2>/dev/null; then kydon_log "geprüft: $(basename "$ziel")"; return 0; fi
+  if [ "$KYDON_DRY_RUN" = "1" ]; then printf '  (trocken) curl -fL %s → %s (SHA-256 %s)\n' "$url" "$ziel" "$sha"; return 0; fi
   groesse_ok "$url"
   curl -fL --retry 3 --max-filesize "$MAX_BYTES" -o "$ziel.teil" "$url"
-  if [ -z "$sha" ]; then
-    sha="$(sha256sum "$ziel.teil" | cut -d' ' -f1)"; echo "$sha  $(basename "$ziel")" >> "$summen"
-    kydon_warn "Prüfsumme beim ersten Abruf festgeschrieben: $(basename "$ziel") $sha"
-  fi
   if ! echo "$sha  $ziel.teil" | sha256sum -c --status; then rm -f "$ziel.teil"; kydon_fehler "Prüfsumme falsch: $url"; exit 1; fi
   mv "$ziel.teil" "$ziel"; kydon_log "geladen und geprüft: $(basename "$ziel")"
 }
@@ -119,7 +127,8 @@ for m in kat['modelle']:
         print(f"{d['url']}|{mod}/litehrnet/zip/{z}|{d['zipSha256']}|tflite:{d['sha256']}")
     elif i == 'rtmpose-l-halpe26' and gross:
         d = m['dateien'][0]; z = d['url'].rsplit('/', 1)[1]
-        print(f"{d['url']}|{mod}/rtmlib/zip/{z}|erst|zip:")
+        # Keine Prüfsumme im Katalog: hole() bricht ab, RTMPose-l wird nicht geladen.
+        print(f"{d['url']}|{mod}/rtmlib/zip/{z}|nicht-festgeschrieben|zip:")
 for n in ('rtmpose-s-halpe26', 'rtmpose-m-halpe26', 'yolox-tiny-humanart'):
     g = gw[n]; z = g['url'].rsplit('/', 1)[1]
     print(f"{g['url']}|{mod}/rtmlib/zip/{z}|{g['zipSha256']}|zip:{g['onnxSha256']}")
