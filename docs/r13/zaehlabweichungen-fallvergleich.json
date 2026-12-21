@@ -1,0 +1,1249 @@
+{
+ "format": "kydon.zaehlabweichung.fallvergleich.v1",
+ "erstellt": "2026-12-21T09:38:26Z",
+ "datensatz": "mydeadlift",
+ "gruppe": "entwicklung",
+ "n_videos": 131,
+ "zaehlcode": {
+  "jetzt": [
+   "4e5e00df7fc5c8d2d07c098f7db20c5adb343fba879ea45dabd6e48e87058ccf"
+  ],
+  "r13_21c": "d88cc53b1ca12966",
+  "s0": "algo 1.0.0, Commit a1698bb (gesichert, _sicherung/2026-12-20)"
+ },
+ "modellSha256": {
+  "movenet-thunder": "41641538679ec79b07d4101e591dda47d098c09af29607674b2a40b8a3798dd3",
+  "movenet-lightning": "0fac2226112d0371903ca86e3853cec24ef603a0b2f96f589b180f0ebdd135ab"
+ },
+ "summen": {
+  "mediapipe_lite_131": {
+   "S0_mp": 103,
+   "R13_21C_mp": 103,
+   "R13_21C_schwelle_0_30": 106,
+   "JETZT_mp_r13p": 102,
+   "JETZT_mp_neulauf": 102,
+   "JETZT_schwelle_r13p": 105,
+   "berichtet_r13_20": {
+    "mp": 103,
+    "schwelle": 107
+   }
+  },
+  "movenet_stichprobe_30": {
+   "thunder_schwelle_jetzt": 21,
+   "lightning_schwelle_jetzt": 20,
+   "thunder_roh_jetzt": 13,
+   "lightning_roh_jetzt": 8,
+   "thunder_skaliert_jetzt": 21,
+   "lightning_skaliert_jetzt": 20,
+   "berichtet_r13_20": {
+    "thunder_schwelle": 22,
+    "lightning_schwelle": 21,
+    "quelle": "docs/r13/r13-20-modelle.md §3 (S0-Stand)"
+   }
+  }
+ },
+ "erwartung_movenet_einzelfaelle": {
+  "F1": {
+   "video": "0b3c31c39a78",
+   "modell": "MoveNet Thunder",
+   "erwartung": 1,
+   "quelle": "S0 1.0.0 (belege.json F1)"
+  },
+  "F2": {
+   "video": "6828b5542b93",
+   "modell": "MoveNet Lightning",
+   "erwartung": 1,
+   "quelle": "S0 1.0.0 (belege.json F2)"
+  }
+ },
+ "zeilen_mediapipe_abweichend": [
+  {
+   "video": "ec553c87213451d79f66ae04ebdfd4378ec847fafe8d9023238d902f8eee40e9",
+   "kurz": "ec553c872134",
+   "person": "S01",
+   "kategorie": "GB",
+   "faelle": [
+    "F3"
+   ],
+   "erwartung": {
+    "sichtbarkeit": 1,
+    "quelle": "S0 1.0.0 (a1698bb, gesichert)",
+    "schwelle": 1,
+    "schwelleQuelle": "R13.21C mp-schwelle-0.30 (d88cc53b1ca12966); Summe dort 106, berichtet 107"
+   },
+   "vorhersage": {
+    "S0": {
+     "wdh": 1,
+     "grund": null
+    },
+    "R13.21C mp": {
+     "wdh": 1,
+     "grund": null
+    },
+    "JETZT mp (r13p)": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    },
+    "JETZT mp (Neulauf)": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    },
+    "R13.21C schwelle0.30": {
+     "wdh": 1,
+     "grund": null
+    },
+    "JETZT schwelle (r13p)": {
+     "wdh": 1,
+     "grund": null
+    },
+    "JETZT schwelle (Neulauf)": {
+     "wdh": 1,
+     "grund": null
+    }
+   }
+  },
+  {
+   "video": "6dde140dca0666771f4e6e6f3b6056c76028d132a2f8c207b3feb2cc73519b0c",
+   "kurz": "6dde140dca06",
+   "person": "S02",
+   "kategorie": "GB",
+   "faelle": [],
+   "erwartung": {
+    "sichtbarkeit": 1,
+    "quelle": "S0 1.0.0 (a1698bb, gesichert)",
+    "schwelle": 2,
+    "schwelleQuelle": "R13.21C mp-schwelle-0.30 (d88cc53b1ca12966); Summe dort 106, berichtet 107"
+   },
+   "vorhersage": {
+    "S0": {
+     "wdh": 1,
+     "grund": null
+    },
+    "R13.21C mp": {
+     "wdh": 1,
+     "grund": null
+    },
+    "JETZT mp (r13p)": {
+     "wdh": 1,
+     "grund": null
+    },
+    "JETZT mp (Neulauf)": {
+     "wdh": 1,
+     "grund": null
+    },
+    "R13.21C schwelle0.30": {
+     "wdh": 2,
+     "grund": null
+    },
+    "JETZT schwelle (r13p)": {
+     "wdh": 0,
+     "grund": "Regel: hipDominant; Pose: view"
+    },
+    "JETZT schwelle (Neulauf)": {
+     "wdh": 0,
+     "grund": "Regel: hipDominant; Pose: view"
+    }
+   }
+  },
+  {
+   "video": "ee280eb86030bb1a80074665986f77b3102a70bc21f4ff72557435e236fdb22e",
+   "kurz": "ee280eb86030",
+   "person": "S03",
+   "kategorie": "GB",
+   "faelle": [],
+   "erwartung": {
+    "sichtbarkeit": 0,
+    "quelle": "S0 1.0.0 (a1698bb, gesichert)",
+    "schwelle": 1,
+    "schwelleQuelle": "R13.21C mp-schwelle-0.30 (d88cc53b1ca12966); Summe dort 106, berichtet 107"
+   },
+   "vorhersage": {
+    "S0": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "R13.21C mp": {
+     "wdh": 0,
+     "grund": "Regel/Pose: unassessable:occluded"
+    },
+    "JETZT mp (r13p)": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "JETZT mp (Neulauf)": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "R13.21C schwelle0.30": {
+     "wdh": 1,
+     "grund": null
+    },
+    "JETZT schwelle (r13p)": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "JETZT schwelle (Neulauf)": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    }
+   }
+  }
+ ],
+ "zeilen_movenet_stichprobe": [
+  {
+   "video": "00ac077b0468064837f37d627867d975c4d89923da1879a9c23d61449eb807db",
+   "kurz": "00ac077b0468",
+   "person": "S01",
+   "kategorie": "GB",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 1,
+     "grund": null
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 1,
+     "grund": null
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   }
+  },
+  {
+   "video": "06e9aef46c600d81d356ed9835a27cc5fe80c0991fb14195349dcaa791bd4a6c",
+   "kurz": "06e9aef46c60",
+   "person": "S03",
+   "kategorie": "PB",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    },
+    "schwelle": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    },
+    "skaliert": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    },
+    "schwelle": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    },
+    "skaliert": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    }
+   }
+  },
+  {
+   "video": "074baeb48c4908d2e58e3b237b221b22c8526aa66500be22635ef4a508d4187f",
+   "kurz": "074baeb48c49",
+   "person": "S06",
+   "kategorie": "GB",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 1,
+     "grund": null
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   }
+  },
+  {
+   "video": "08ffa24afec24a1c672123eeb119b8edbbad39213feaf6b9bfb48508fd2fd4c9",
+   "kurz": "08ffa24afec2",
+   "person": "S05",
+   "kategorie": "LLK",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 1,
+     "grund": null
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   }
+  },
+  {
+   "video": "0b3c31c39a78162d1d4d208b821b56b9fb5bb9fceeeaaeb69da93cec6be4a9c4",
+   "kurz": "0b3c31c39a78",
+   "person": "S03",
+   "kategorie": "LLK",
+   "faelle": [
+    "F1"
+   ],
+   "Thunder": {
+    "roh": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    },
+    "schwelle": {
+     "wdh": 0,
+     "grund": "Pose: unstable"
+    },
+    "skaliert": {
+     "wdh": 0,
+     "grund": "Pose: unstable"
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    },
+    "schwelle": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "skaliert": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    }
+   }
+  },
+  {
+   "video": "2626f3a5837acfcb83abc9a24e71d6c74634abb33b16ac01e4048cfd1696eccc",
+   "kurz": "2626f3a5837a",
+   "person": "S06",
+   "kategorie": "LLK",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    },
+    "skaliert": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    }
+   }
+  },
+  {
+   "video": "39aeec7761a9f364586adac019aea5baaecaca9dbdb50115af33901867f0a101",
+   "kurz": "39aeec7761a9",
+   "person": "S06",
+   "kategorie": "PB",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   }
+  },
+  {
+   "video": "3d134d7269ba9b0f8c0bce67acb47786943ac42c6bd12c50cecf868a82510dea",
+   "kurz": "3d134d7269ba",
+   "person": "S05",
+   "kategorie": "LLK",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 0,
+     "grund": "Regel: hipDominant"
+    },
+    "skaliert": {
+     "wdh": 0,
+     "grund": "Regel: hipDominant"
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   }
+  },
+  {
+   "video": "3f06bfef1ff29520247c2b82bdd659912f1e3740cdd872c7968e4afe7d6ff0aa",
+   "kurz": "3f06bfef1ff2",
+   "person": "S03",
+   "kategorie": "GB",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: lowVisibility"
+    },
+    "schwelle": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "skaliert": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    },
+    "schwelle": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    },
+    "skaliert": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    }
+   }
+  },
+  {
+   "video": "4d7e1baa5bb8f7a63871323a098c556bdb005bcb4f20f514c979835dace71b25",
+   "kurz": "4d7e1baa5bb8",
+   "person": "S02",
+   "kategorie": "GB",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   }
+  },
+  {
+   "video": "67b900c9f3318c7386f767f654c209af828e9cf2c33dec352467b7272a33da7d",
+   "kurz": "67b900c9f331",
+   "person": "S06",
+   "kategorie": "LLK",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    },
+    "schwelle": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    },
+    "skaliert": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 0,
+     "grund": "Regel: hipDominant"
+    },
+    "skaliert": {
+     "wdh": 0,
+     "grund": "Regel: hipDominant"
+    }
+   }
+  },
+  {
+   "video": "6828b5542b936345297ed84db8fe9178d0f3a048a04f0833d040ac4e0ac301c1",
+   "kurz": "6828b5542b93",
+   "person": "S01",
+   "kategorie": "PB",
+   "faelle": [
+    "F2"
+   ],
+   "Thunder": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "skaliert": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    }
+   }
+  },
+  {
+   "video": "70a8fb4381db788ee54bbb84dde040140ad0185d722b2c1521f3c6a48b5d08cd",
+   "kurz": "70a8fb4381db",
+   "person": "S05",
+   "kategorie": "PB",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 1,
+     "grund": null
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 1,
+     "grund": null
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   }
+  },
+  {
+   "video": "7ac3bca2a6e804a45d908a9fef5e40a559ed048942f817401ad7a08ac9997f8b",
+   "kurz": "7ac3bca2a6e8",
+   "person": "S01",
+   "kategorie": "GB",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 1,
+     "grund": null
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   }
+  },
+  {
+   "video": "7da951a09535756dd752a1daa888373db250111215d26a4e765c55ed66afc750",
+   "kurz": "7da951a09535",
+   "person": "S05",
+   "kategorie": "GB",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 1,
+     "grund": null
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   }
+  },
+  {
+   "video": "857677d8d287deac6d971ea646ae9c4926c493c0b899bf38a6e71b25b89af41b",
+   "kurz": "857677d8d287",
+   "person": "S03",
+   "kategorie": "LLK",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    },
+    "schwelle": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "skaliert": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    },
+    "schwelle": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    },
+    "skaliert": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    }
+   }
+  },
+  {
+   "video": "8dfec5debe05cf65baf34b11b5cc23e5f572b2b17925623dea37c76aeb32ce17",
+   "kurz": "8dfec5debe05",
+   "person": "S03",
+   "kategorie": "GB",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    },
+    "schwelle": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "skaliert": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    }
+   }
+  },
+  {
+   "video": "94582cc8bf8b49fa47e013fc382ca81186acf030528dfd810236919c20403ba2",
+   "kurz": "94582cc8bf8b",
+   "person": "S02",
+   "kategorie": "GB",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 1,
+     "grund": null
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   }
+  },
+  {
+   "video": "9e362d3b817603bfc61ff48be0eec11724e2c7787c42a199bb772312d707a3b1",
+   "kurz": "9e362d3b8176",
+   "person": "S06",
+   "kategorie": "PB",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 1,
+     "grund": null
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "skaliert": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    }
+   }
+  },
+  {
+   "video": "a04df2ea15ddfe848810c70620a9ff063425b83532bdc2fb3f25c4564373d367",
+   "kurz": "a04df2ea15dd",
+   "person": "S05",
+   "kategorie": "GB",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 1,
+     "grund": null
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 1,
+     "grund": null
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   }
+  },
+  {
+   "video": "b2f20a3cb166552c77abb4b487dec2435221de2071d294396525f42abbcf10b0",
+   "kurz": "b2f20a3cb166",
+   "person": "S03",
+   "kategorie": "PB",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    },
+    "schwelle": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    },
+    "skaliert": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    },
+    "schwelle": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    },
+    "skaliert": {
+     "wdh": 0,
+     "grund": "kein Eintrag im Zählprotokoll"
+    }
+   }
+  },
+  {
+   "video": "baebf494ff56eeef0d20b3e766016bc146a2ebad91c3c08bb6b77613eaf362a5",
+   "kurz": "baebf494ff56",
+   "person": "S05",
+   "kategorie": "PB",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 1,
+     "grund": null
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 1,
+     "grund": null
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   }
+  },
+  {
+   "video": "c28d7db2f05512c6c92033ae480ba0622b61d3f325707aa083aaf8ad95ca1230",
+   "kurz": "c28d7db2f055",
+   "person": "S06",
+   "kategorie": "GB",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 1,
+     "grund": null
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   }
+  },
+  {
+   "video": "cb548369f291b2567b81462f344000aa4c6b6443c8a32073597b95fb67723a3a",
+   "kurz": "cb548369f291",
+   "person": "S02",
+   "kategorie": "GB",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 1,
+     "grund": null
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   }
+  },
+  {
+   "video": "d6de1c5e619b0f3f77438a576788c528173d06b1d4eb64013d1bfde82a356bd0",
+   "kurz": "d6de1c5e619b",
+   "person": "S01",
+   "kategorie": "LLK",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Regel: hipDominant"
+    },
+    "schwelle": {
+     "wdh": 0,
+     "grund": "Regel: hipDominant"
+    },
+    "skaliert": {
+     "wdh": 0,
+     "grund": "Regel: hipDominant"
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   }
+  },
+  {
+   "video": "e2180a562ab86dde91e5afe219cbc529339ca65dc0a7fa7d176ae925611c6f35",
+   "kurz": "e2180a562ab8",
+   "person": "S01",
+   "kategorie": "PB",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 1,
+     "grund": null
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   }
+  },
+  {
+   "video": "e261715bc33d72e4cadb31ff87e5bf14fb31c5dc1e724b0f72e2030da2e5af4f",
+   "kurz": "e261715bc33d",
+   "person": "S02",
+   "kategorie": "GB",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 1,
+     "grund": null
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   }
+  },
+  {
+   "video": "eabde52da6e5bd473bd679f604befbf7fb6c0a1d5c3fb291cc90f6fc54da3fe4",
+   "kurz": "eabde52da6e5",
+   "person": "S02",
+   "kategorie": "GB",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 1,
+     "grund": null
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   }
+  },
+  {
+   "video": "ef591c1c45054b4f713aa3ecd0d98c147e8ddb287a23e39d833b374686f1cc61",
+   "kurz": "ef591c1c4505",
+   "person": "S01",
+   "kategorie": "LLK",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 0,
+     "grund": "Regel: hipDominant"
+    },
+    "skaliert": {
+     "wdh": 0,
+     "grund": "Regel: hipDominant"
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 1,
+     "grund": null
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   }
+  },
+  {
+   "video": "fe52dc59ddf08bbc047747f33275d84d6866f6d77a9651cbc4f8ffbcb79878a9",
+   "kurz": "fe52dc59ddf0",
+   "person": "S02",
+   "kategorie": "GB",
+   "faelle": [],
+   "Thunder": {
+    "roh": {
+     "wdh": 1,
+     "grund": null
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   },
+   "Lightning": {
+    "roh": {
+     "wdh": 0,
+     "grund": "Pose: occluded"
+    },
+    "schwelle": {
+     "wdh": 1,
+     "grund": null
+    },
+    "skaliert": {
+     "wdh": 1,
+     "grund": null
+    }
+   }
+  }
+ ],
+ "hinweis": "Erwartungswert S0 je Video nur für MediaPipe lite (gesicherte Ergebnisse) und für F1/F2 belegt. Die übrigen MoveNet-Altwerte sind nur als Summe (22/21) berichtet, nicht je Video gespeichert."
+}

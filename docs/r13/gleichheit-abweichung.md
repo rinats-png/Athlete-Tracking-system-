@@ -21,7 +21,11 @@ Prüffall: `tests/motionValidation/gleichheit.spec.ts`, «Reale Ergebnisse: gesp
 | `MOTION_ALGO_VERSION` in Datei | `1.0.0` | `1.3.0` (1.2.0 R13.22-S, 1.3.0 R13.22-T) |
 | Erkennungsmodell | MediaPipe Pose lite, CPU, 480 px | unverändert (gleiche Modelldatei) |
 | Erkennungsschlüssel | `…a9e14c5c…` (vor 14:36) | geändert, weil `src/lib/pose.ts` bzw. `seite/main.ts` nach der letzten Extraktion geändert wurden (`a0bd0e8`) |
-| `CALIBRATION_ALGO` / `REFERENCE_ALGO` | `kydon-biomech-cal-2` / `kydon-refreps-2` | unverändert |
+| `CALIBRATION_ALGO` / `REFERENCE_ALGO` | `kydon-biomech-cal-1` / keine REFERENCE-Kennung (Stand `a1698bb`) | `kydon-biomech-cal-2` / `kydon-refreps-2` (ab `0fb48a5`, R12.19f) |
+
+**Korrektur (21.12.):** Die frühere Zeile „CALIBRATION_ALGO / REFERENCE_ALGO unverändert“ war falsch. Der Wechsel cal-1 → cal-2 und refreps (keine Kennung) → refreps-2 liegt zwischen `a1698bb` und `0fb48a5`. Belege: `tools/motion-validation/zaehlabweichung/belege.json`, `staende` S0 und S1.
+
+**Zählcode-Stände:** Die Versionsnummer `1.2.0` steht für zwei verschiedene Stände (`4b23ecd` Zyklus-Ruhe, `4343aa2` Teilwiederholungsschutz, beide Pfad `appLandmarks`). Zählerstände werden deshalb mit dem Code-Hash gekennzeichnet (Zählcode der Läufe in `r13-20h`: `4e5e00df…`). Siehe `docs/r13/zaehlabweichungen-fallvergleich.md` §1.
 
 **Eingabedaten:** dieselben 131 Entwicklungsvideos (gleiches Manifest, gleiche Dateien). Die Rohpunkte sind nach der Neuextraktion
 bitgenau gleich wie vorher (größte Abweichung je Landmarke: 0). Die Erkennung hat sich also nicht verändert; nur der Schlüssel
@@ -35,7 +39,8 @@ Auswertung mit der neuen Vorverarbeitung. Die Abweichung ist der Wechsel der Vor
 heutigen Zähler.
 
 **Geänderte Gelenkkoordinaten (belegt, je Video gemessen):** Die Vorverarbeitung ändert nur Knie und Fuß (Landmarken 25–32).
-Schulter, Hüfte, Ellbogen und Handgelenk bleiben exakt gleich. Größte Verschiebung in normierten Einheiten:
+Schulter, Hüfte, Ellbogen und Handgelenk haben exakt gleiche **Koordinaten**. Für die **Sichtbarkeit** gilt das nicht: Die
+Segmentprüfung verwirft genau diese Punkte im Fall `ec553c872134` (Korrektur 21.12., siehe `zaehlabweichungen.md` §4b). Größte Verschiebung in normierten Einheiten:
 
 | Video (Anfang) | Knie (25/26) | Knöchel/Fuß (27–32) |
 |---|---|---|
