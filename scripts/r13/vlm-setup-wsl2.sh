@@ -21,10 +21,11 @@
 set -euo pipefail
 HIER="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-MODELL="auto"; LAUFZEIT="llamacpp"; MIT_BUILD=1
+MODELL="auto"; LAUFZEIT="llamacpp"; MIT_BUILD=1; LADEN=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --dry-run|--trocken) export KYDON_DRY_RUN=1 ;;
+    --laden) LADEN=1 ;;
     --modell) MODELL="$2"; shift ;;
     --laufzeit) LAUFZEIT="$2"; shift ;;
     --daten) export KYDON_DATEN="$2"; shift ;;
@@ -34,6 +35,12 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
+# Nachladesperre (R13.21-R §4): ohne ausdrückliches --laden keine Gewichte-Abrufe von Hugging Face.
+if [ "$LADEN" != "1" ] && [ "${KYDON_DRY_RUN:-0}" != "1" ]; then
+  echo "Abgebrochen: VLM-Gewichte werden nur mit --laden geladen (Nachladesperre, R13.21-R §4)." >&2
+  echo "Vorschau ohne Abruf: bash scripts/r13/vlm-setup-wsl2.sh --dry-run" >&2
+  exit 3
+fi
 # shellcheck source=lib-umgebung.sh
 source "$HIER/lib-umgebung.sh"
 
@@ -51,8 +58,8 @@ katalog() {
     smolvlm2-500m) echo "ggml-org/SmolVLM2-500M-Video-Instruct-GGUF|ccd7aae53bcb1997355c2f094959e72b3642ce17|SmolVLM2-500M-Video-Instruct-Q8_0.gguf|6f67b8036b2469fcd71728702720c6b51aebd759b78137a8120733b4d66438bc|mmproj-SmolVLM2-500M-Video-Instruct-Q8_0.gguf|921dc7e259f308e5b027111fa185efcbf33db13f6e35749ddf7f5cdb60ef520b|apache-2.0" ;;
     qwen3vl-2b) echo "Qwen/Qwen3-VL-2B-Instruct-GGUF|52d6c8ffea26cc873ac5ad116f8631268d7eb503|Qwen3VL-2B-Instruct-Q4_K_M.gguf|089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae|mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf|f9a68fabba69c3b81e153367b2c7521030b0fa8bb0de400c9599c8e6725f9c82|apache-2.0" ;;
     qwen3vl-4b|qwen3vl-8b|gemma4-e2b)
-      # Prüfsummen für diese Größen werden beim ersten Lauf aus der HF-API geholt und in $MODELLE_DIR/<repo>/SHA256SUMS
-      # festgeschrieben (Vertrauen beim ersten Abruf); danach wird gegen diese Datei geprüft.
+      # Noch ohne festgeschriebene Prüfsumme («api»): hole() bricht ab. Vor dem Lenovo-Lauf die LFS-SHA-256 aus der
+      # HF-Metadaten-API in diese Zeilen eintragen (nur Metadaten, keine Gewichte).
       case "$1" in
         qwen3vl-4b) echo "Qwen/Qwen3-VL-4B-Instruct-GGUF|main|Qwen3VL-4B-Instruct-Q4_K_M.gguf|api|mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf|api|apache-2.0" ;;
         qwen3vl-8b) echo "Qwen/Qwen3-VL-8B-Instruct-GGUF|main|Qwen3VL-8B-Instruct-Q4_K_M.gguf|api|mmproj-Qwen3VL-8B-Instruct-Q8_0.gguf|api|apache-2.0" ;;
@@ -131,27 +138,14 @@ if [ "$LAUFZEIT" = "ollama" ] || [ "$LAUFZEIT" = "beide" ]; then
 fi
 
 # 4. Gewichte mit Prüfsumme
-api_sha() { # <repo> <datei> → LFS-SHA-256 aus der HF-API
-  python3 - "$1" "$2" <<'PY'
-import json, sys, urllib.request
-repo, datei = sys.argv[1], sys.argv[2]
-with urllib.request.urlopen(f"https://huggingface.co/api/models/{repo}?blobs=true", timeout=30) as r:
-    d = json.load(r)
-for s in d.get("siblings", []):
-    if s["rfilename"] == datei and s.get("lfs"):
-        print(s["lfs"]["sha256"]); break
-PY
-}
-hole() { # <datei> <sha|api>
-  local datei="$1" sha="$2" ziel="$MODELLE_DIR/$REPO/$1" summen="$MODELLE_DIR/$REPO/SHA256SUMS"
+# Keine Prüfsumme aus der HF-API beim ersten Abruf (kein Vertrauen beim Erstabruf, R13.21-R §4):
+# jede Datei braucht eine im Skript festgeschriebene SHA-256 (64 Hex-Zeichen). Fehlt sie: nicht laden.
+hole() { # <datei> <sha256>
+  local datei="$1" sha="$2" ziel="$MODELLE_DIR/$REPO/$1"
   kydon_lauf mkdir -p "$MODELLE_DIR/$REPO"
-  if [ "$sha" = "api" ]; then
-    sha="$(grep " $datei\$" "$summen" 2>/dev/null | cut -d' ' -f1 || true)"
-    if [ -z "$sha" ]; then
-      if [ "$KYDON_DRY_RUN" = "1" ]; then sha="(aus HF-API beim echten Lauf)"
-      else sha="$(api_sha "$REPO" "$datei")"; [ -n "$sha" ] || { kydon_fehler "keine Prüfsumme für $datei"; exit 1; }
-        echo "$sha  $datei" >> "$summen"; fi
-    fi
+  if ! echo "$sha" | grep -Eq '^[0-9a-f]{64}$'; then
+    if [ "$KYDON_DRY_RUN" = "1" ]; then kydon_warn "(trocken) $datei: keine festgeschriebene SHA-256 – beim echten Lauf nicht geladen"; return 0; fi
+    kydon_fehler "keine festgeschriebene SHA-256 für $datei – Modell nicht geladen (Prüfsumme vorher im Katalog eintragen)"; exit 1
   fi
   if [ -f "$ziel" ] && echo "$sha  $ziel" | sha256sum -c --status 2>/dev/null; then kydon_log "Gewicht geprüft: $datei"; return 0; fi
   kydon_lauf curl -fL -C - --retry 3 -o "$ziel" "https://huggingface.co/$REPO/resolve/$REV/$datei"
