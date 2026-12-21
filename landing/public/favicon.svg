@@ -1,15 +1,2 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- KYDON Vier-Kachel-Marke (R8, docs/redesign.md «Logo»): vier gerundete,
-       schräg gestellte Kacheln, die rechte obere als Akzent. Hell Graphit mit
-       Grün, dunkel Silber mit Champagner. Geometrie wie BrandMark.tsx. -->
-  <style>
-    .k { fill: #2A2E35; } .a { fill: #16A34A; }
-    @media (prefers-color-scheme: dark) { .k { fill: #C9CDD2; } .a { fill: #E6D8BE; } }
-  </style>
-  <g transform="translate(2.65 0) skewX(-17)">
-    <rect class="k" x="7.6" y="6" width="10" height="9.6" rx="3.4" />
-    <rect class="a" x="19.1" y="6" width="10" height="9.6" rx="3.4" />
-    <rect class="k" x="7.6" y="17.1" width="10" height="9.6" rx="3.4" />
-    <rect class="k" x="19.1" y="17.1" width="10" height="9.6" rx="3.4" />
-  </g>
-</svg>
+<!-- KYDON Motion 17B: Signet, unverändert aus public/brand/17b/signet.svg, quadratisch ausgeschnitten. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="143 46 194 194"><g transform="translate(240 143) scale(1.26)" fill="#16A34A" color="#16A34A"><circle cx="-72" cy="-6.931440851358868" r="4"/><circle cx="-48" cy="6.868187025204481" r="6"/><circle cx="-24" cy="-2.45885549535436" r="9"/><circle cx="0" cy="-28.143954999843476" r="10.6"/><circle cx="24" cy="-51.54749355556387" r="9"/><circle cx="48" cy="-55.685576789220434" r="6"/><circle cx="72" cy="-37.55520716772652" r="4"/><circle cx="-72" cy="18.068559148641132" r="4"/><circle cx="-48" cy="31.86818702520448" r="6"/><circle cx="-24" cy="22.54114450464564" r="9"/><circle cx="0" cy="-3.1439549998434777" r="10.6"/><circle cx="24" cy="-26.547493555563868" r="9"/><circle cx="48" cy="-30.68557678922043" r="6"/><circle cx="72" cy="-12.555207167726524" r="4"/><circle cx="-72" cy="43.06855914864113" r="4"/><circle cx="-48" cy="56.86818702520448" r="6"/><circle cx="-24" cy="47.541144504645644" r="9"/><circle cx="0" cy="21.856045000156524" r="10.6"/><circle cx="24" cy="-1.547493555563868" r="9"/><circle cx="48" cy="-5.6855767892204305" r="6"/><circle cx="72" cy="12.444792832273476" r="4"/></g></svg>

@@ -213,10 +213,9 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .site-header__bar { height: 72px; display: flex; align-items: center; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-height: 44px; }
 /* Dieselbe Vier-Kachel-Marke wie App (BrandMark.tsx) und favicon.svg (R8). */
-.brand__mark { display: grid; place-items: center; width: 32px; height: 32px; }
-.brand__mark svg { width: 32px; height: 32px; fill: var(--logo); }
-.brand__mark svg .a { fill: var(--logo-accent); }
-.brand__name { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; font-size: 21px; letter-spacing: 0.2em; }
+.brand__signet { display: block; width: 32px; height: auto; }
+.brand__word { display: block; height: 22px; width: auto; }
+.hero__logo { display: block; height: 72px; width: auto; margin: 0 0 22px; }
 .site-nav { display: flex; gap: 2px; flex: 1; }
 .site-nav a {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: var(--radius-pill);
@@ -508,7 +507,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-secondary);
 }
 .site-footer__brand { display: flex; gap: 14px; align-items: center; }
-.site-footer .brand__name { font-size: 20px; color: var(--ink); }
+.site-footer .brand__word { height: 20px; }
 .site-footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
 .site-footer nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .site-footer nav a:hover { color: var(--ink); text-decoration: underline; }
@@ -583,7 +582,8 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   .site-footer { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 560px) {
-  .brand__name { font-size: 19px; }
+  .brand__word { height: 19px; }
+  .hero__logo { height: 60px; }
   .lang-select { padding: 0 8px; }
   .lang-select svg { display: none; }
   .only-wide { display: none; }

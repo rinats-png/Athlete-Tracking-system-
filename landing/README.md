@@ -69,3 +69,10 @@ ein anderes Seitenverhältnis braucht `width`/`height` im Markup und
 Kein eigenes Testpaket. Geprüft wird mit Playwright gegen `dist/`
 (Bildschirmaufnahmen 1440 und 390 px, hell und dunkel; Kontrast, Überlauf,
 Alternativtexte, Bedienelemente ≥ 44 px, Tastaturreihenfolge).
+
+## Marke KYDON Motion 17B
+
+- Originale: `landing/brand/17b/` (unverändert). Verbindlich für die Website: `logo.svg` (gestapelt, Hero), `signet.svg` (Zeichen), `wortmarke.svg` (Schriftzug). Quelle: `landing/public/brand/17b/`.
+- Kopfzeile und Fußzeile: Signet und Wortmarke nebeneinander, Seitenverhältnis erhalten, kein Schriftersatz. Der zugängliche Name steht einmal pro Lockup.
+- Favicon: `public/favicon.svg` aus dem unveränderten Signet, quadratisch ausgeschnitten. Touch-Icon `public/apple-touch-icon.png` (180 px) und Social-Bild `public/og-image.png` (1200 × 630) aus den Originaldateien gerendert.
+- Social-Preview braucht eine absolute Adresse. Die endgültige Domain ist noch offen: beim Bauen `VITE_SITE_URL=https://…` setzen. Ohne Angabe entfallen `og:image`, `og:url` und `twitter:image` (Warnung im Build).
