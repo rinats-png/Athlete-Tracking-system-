@@ -12,6 +12,7 @@ import sys
 import openpyxl
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
+from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.workbook.defined_name import DefinedName
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -92,9 +93,48 @@ PCT = "0.0%"
 EUR = "#,##0.00"
 block_title("1 Einmalkosten und Organik")
 gl("einmal", "Einmalkosten gesamt", P.PARAM["einmal"], "€", "A/H", "Paket H: Recht 1.500 €, Apple 90 €, Google 23 € (Platzhalter für Rechts-/Kontogebühren).", EUR)
-gl("o1", "Organische Registrierungen, Monat 1 (gesamt, vor Marktfaktor)", P.PARAM["o1"], "Nutzer", "CG", "ChatGPT: 300 im ersten Monat. Nicht belegt.")
-gl("g_org", "Wachstum organische Registrierungen je Monat", P.PARAM["g_org"], "%", "E", "Korrigiert 0 %: kein Kanalbeleg (annahmen-pruefung.csv: U). ChatGPT 4 %, H 1,5 % (beide U) als Sensitivität. Wachstum nur g_tage Monate.", PCT)
-gl("g_tage", "Dauer des Organik-Wachstums", P.PARAM["g_tage"], "Monate", "E", "Kostenlose Reichweite nicht unbegrenzt: danach flach.")
+# Organik-Schalter: Werte je Szenario stehen nebeneinander; Spalte G übernimmt das gewählte Szenario.
+ws.cell(r, 2, "Organik-Szenario (Schalter: niedrig / mittel / hoch / vergleich300)").font = BOLD
+c_sch = ws.cell(r, 3, P.SZENARIO_ORG)
+c_sch.fill = FILL_IN
+REF["org_schalter"] = f"Eingaben!$C${r}"
+ws.cell(r, 4, "Auswahl")
+ws.cell(r, 5, "Schalter")
+ws.cell(r, 9, "Organik-Modell (Branch research/kydon-marktanalyse-m1, docs/marktanalyse/m1/modell/organisch/). Mittel = Basisfall. vergleich300 ist eine Annahme ohne Quelle (ChatGPT-Vorlage).")
+dv = DataValidation(type="list", formula1='"niedrig,mittel,hoch,vergleich300"', allow_blank=False)
+ws.add_data_validation(dv)
+dv.add(c_sch)
+r += 1
+ws.cell(r, 2, "Parameter je Szenario")
+for i, sz in enumerate(P.SZENARIEN_ORG):
+    cc = ws.cell(r, 3 + i, sz); cc.font = BOLD; cc.fill = FILL_HEAD
+gcell = ws.cell(r, 7, "gewählt"); gcell.font = BOLD; gcell.fill = FILL_HEAD
+ws.cell(r, 9, "Quelle je Zeile unten.")
+hdr_org = r
+r += 1
+ORG_ZEILEN = [
+    ("o1", "Organische Registrierungen, Monat 1 (gesamt, vor Marktfaktor)", "Nutzer", "0.000",
+     "Organik-Modell: 43 Veröffentlichungen x Views x 0,6 x Profilquote x Linkquote x 0,25 x 0,70. Vergleich300: ChatGPT-Vorlage, nicht belegt."),
+    ("g_org", "Wachstum organische Registrierungen je Monat", "%", PCT,
+     "Organik-Modell: 0 / 1 / 2 % je Monat (Views-Wachstum). Vergleich300 ohne Wachstum. CG 4 % und H 1,5 % nur als Sensitivität."),
+    ("g_tage", "Dauer des Organik-Wachstums", "Monate", "0",
+     "Organik-Modell: 11 Wachstumsschritte (Monate 1-12), danach flach. Vergleich300: 24."),
+]
+for name, label, unit, fmt, quelle in ORG_ZEILEN:
+    ws.cell(r, 1, name)
+    ws.cell(r, 2, label)
+    werte = P.PARAM_ORG
+    for i, sz in enumerate(P.SZENARIEN_ORG):
+        cc = ws.cell(r, 3 + i, werte[sz][name])
+        cc.fill = FILL_IN
+        cc.number_format = fmt
+    gf = ws.cell(r, 7, f"=INDEX(C{r}:F{r},1,MATCH({REF['org_schalter']},$C${hdr_org}:$F${hdr_org},0))")
+    gf.fill = FILL_CALC
+    gf.number_format = fmt
+    ws.cell(r, 8, unit)
+    ws.cell(r, 9, quelle)
+    REF[name] = f"Eingaben!$G${r}"
+    r += 1
 gl("omax", "Obergrenze organische Registrierungen je Monat", P.PARAM["omax"], "Nutzer", "E", "Sättigungsregel als Platzhalter; mit diesem Wert nicht bindend.")
 block_title("2 Funnel")
 gl("inst", "Installationen je Registrierung", P.PARAM["inst"], "Verhältnis", "E", "Annahme 1:1 (keine Daten).")
@@ -259,9 +299,10 @@ gl("cg_kauf", "ChatGPT Kaufquote aller Registrierungen", 0.05, "%", "CG", "ChatG
 gl("cg_ann", "ChatGPT Anteil Jahresabos", 0.40, "%", "CG", "ChatGPT: 40 %.", PCT)
 gl("cg_churn", "ChatGPT Kündigung Monatsabos", 0.15, "%", "CG", "ChatGPT: 15 %.", PCT)
 gl("cg_ren", "ChatGPT Verlängerung Jahresabos", 0.35, "%", "CG", "ChatGPT: 35 %.", PCT)
-gl("cg_vat", "ChatGPT Umsatzsteuer (netto gerechnet)", 0.19, "%", "H/E", "Ohne Angabe bei ChatGPT. Gegenrechnung mit 19 % ergibt exakt Faktor 0,98 (siehe CG_Nachrechnung).", PCT)
-gl("cg_abzug", "ChatGPT nicht begründeter Umsatzabzug", 0.98, "Faktor", "CG", "Die Vorlage liefert Umsätze = 0,98 x Netto-Umsatz. Herkunft des Faktors nicht angegeben.", "0.00")
+gl("cg_vat", "ChatGPT Umsatzsteuer (netto gerechnet)", 0.19, "%", "H/E", "Ohne Angabe bei ChatGPT. Netto-Umsatz = Brutto / 1,19 (deutsche Umsatzsteuer, Annahme).", PCT)
+gl("cg_abzug", "ChatGPT Umsatzabzug (Faktor, entfernt)", 1.0, "Faktor", "CG", "Früher 0,98 angesetzt. Entfernt: Herkunft in der Vorlage nicht begründet. Die Vorlage-Umsätze liegen dadurch rund 2 % unter der Nachrechnung (Restabweichung, siehe CG_Nachrechnung).", "0.00")
 gl("cg_ptot", "Marketing ChatGPT je Monat", 500, "€", "CG", "ChatGPT: 500 € monatlich.", "#,##0")
+gl("cg_o1", "ChatGPT: organische Registrierungen Monat 1 (eigene Vorlage)", 300, "Nutzer", "CG", "ChatGPT-Vorlage: 300 organische Registrierungen im ersten Monat. Nicht belegt; nur für die Nachrechnung der Vorlage (nicht Basis des KYDON-Modells).")
 gl("cg_g", "ChatGPT Wachstum Gesamtregistrierungen je Monat", 0.04, "%", "CG", "ChatGPT: 4 % je Monat auf Gesamtregistrierungen (nur für Nachrechnung; Korrektur siehe g_org).", PCT)
 r += 1
 block_title("11 Regel für Gesamtrechnung")
@@ -577,7 +618,7 @@ cg = wb.create_sheet("CG_Nachrechnung")
 cg["A1"] = "ChatGPT-Basismodell nachgerechnet (Formeln; Parameter in Eingaben Block 10)"
 cg["A1"].font = Font(bold=True, size=12)
 ch = ["Monat", "Jahr", "Gesamtregistrierungen (Organik+Werbung)", "Neue Zahler (Kaufquote)", "Jahres-Starts",
-      "Monatsabos Bestand", "Jahresabos aktiv", "Zahler gesamt", "Umsatz netto (ratierlich x 0,98)"]
+      "Monatsabos Bestand", "Jahresabos aktiv", "Zahler gesamt", "Umsatz netto (ratierlich, ohne Abzug)"]
 for i, h in enumerate(ch):
     c = cg.cell(3, 1 + i, h); c.font = BOLD; c.fill = FILL_HEAD; c.alignment = Alignment(wrap_text=True)
     cg.column_dimensions[get_column_letter(1 + i)].width = 17
@@ -588,7 +629,7 @@ for t in range(1, 61):
     prev = rr - 1
     cg.cell(rr, 1, t)
     cg.cell(rr, 2, f"=ROUNDUP(A{rr}/12,0)")
-    cg.cell(rr, 3, f"=({REF['o1']}+{REF['cg_ptot']}/{REF['cpr']})*(1+{REF['cg_g']})^(A{rr}-1)")
+    cg.cell(rr, 3, f"=({REF['cg_o1']}+{REF['cg_ptot']}/{REF['cpr']})*(1+{REF['cg_g']})^(A{rr}-1)")
     cg.cell(rr, 4, f"=C{rr}*{REF['cg_kauf']}")
     if t > 12:
         cg.cell(rr, 5, f"=D{rr}*{REF['cg_ann']}+{REF['cg_ren']}*E{rr-12}")
@@ -672,10 +713,10 @@ VROWS = [
     ("ChatGPT-Basismodell (Vorlage)", "Vorlage, ungeprüft", "Privat, Basis", 500, 248, 1954, 8704, 97111, 23352, None, None,
      "Zahler und Umsatz nachgerechnet; OE nicht reproduzierbar (Kosten fehlen)"),
     ("ChatGPT-Basismodell nachgerechnet (Excel)", "CG_Nachrechnung", "Privat, Basis", 500, "='CG_Nachrechnung'!L4", "='CG_Nachrechnung'!L8",
-     "='CG_Nachrechnung'!M4", "='CG_Nachrechnung'!M8", None, None, None, "Exakt, Umsatz mit 0,98-Faktor"),
+     "='CG_Nachrechnung'!M4", "='CG_Nachrechnung'!M8", None, None, None, "Zahler exakt; Umsatz ohne Abzug rund 2 % über Vorlage (ungeklärt)"),
     ("Ursprüngliche Analyse H (Paket H, Realistisch, 2.500 €)", "H.md, cached Werte", "Privat, Realistisch", 2500, 64, 232,
      None, None, None, 175014, None, "Zahler M60 232; OE M60 -2.653 € (aus H; Monatsmodell in H, nicht reproduziert in v2)"),
-    ("KORRIGIERTE BASIS (Deutschland, schlank, 0 € Werbung, organisch)", "v2 Formeln", "DE, schlank", 0, f"='DE_S_0'!{LET['Z']}{ROW0+12}",
+    ("KORRIGIERTE BASIS (Deutschland, schlank, 0 € Werbung, Organik laut Schalter Eingaben)", "v2 Formeln", "DE, schlank", 0, f"='DE_S_0'!{LET['Z']}{ROW0+12}",
      f"='DE_S_0'!{LET['Z']}{ROW0+60}", f"=Gitter!E{4+SHEET_NAMES.index('DE_S_0')}", f"=Gitter!F{4+SHEET_NAMES.index('DE_S_0')}",
      f"=Gitter!H{4+SHEET_NAMES.index('DE_S_0')}", f"=Gitter!J{4+SHEET_NAMES.index('DE_S_0')}", f"=Gitter!L{4+SHEET_NAMES.index('DE_S_0')}",
      "Basisfall: organisch, ohne Werbung. Vorläufig: Kaufquote, Organik, Kündigung nicht quellengeprüft"),
@@ -716,6 +757,8 @@ TEXT = [
     "Eigenarbeitszeit ist getrennt ausgewiesen und fließt nicht in Ergebnis oder Liquidität.",
     "Marketing: Regel senkt bezahlte Werbung auf null, wenn CAC > LTV x Schwelle über N Monate (Regel in Eingaben).",
     "Kostenlose Reichweite: Organik wächst nur N Monate und ist durch eine Obergrenze begrenzt.",
+    "Organik-Schalter (Eingaben, Block 1): niedrig / mittel / hoch aus dem Organik-Modell; vergleich300 nur als Vergleich (Annahme ohne Quelle).",
+    "Der 0,98-Faktor der ChatGPT-Vorlage ist entfernt (nicht begründet). Restabweichung Umsatz rund 2 %, Zahler stimmen überein.",
     "Segmente: Privat (Funnel mit werblichen Registrierungen); Coach, Personal Trainer, Studio, Verein (B2B, nur organisch).",
     "Ein Athlet zählt genau einmal, im Segment des Zahlers. B2B-Athleten werden nur über die Athletenzahl bei variablen Kosten berücksichtigt.",
     "",
@@ -744,6 +787,24 @@ for i, h in enumerate(sh_h):
     se.column_dimensions[get_column_letter(1 + i)].width = 17
 se.column_dimensions["A"].width = 44
 se.row_dimensions[4].height = 45
+# Organik-Szenarien (statisch, je Szenario ohne Marketing, DE, Schlank)
+org_r0 = 5 + len(PY["sensitivitaet"]) + 2
+se.cell(org_r0, 1, "Organik-Szenarien (Python-Lauf, DE, Schlank, 0 € Werbung; statisch)").font = BOLD
+org_h = ["Szenario", "Reg. Monat 1 (Jahr 1 Summe)", "Zahler Monat 12", "Zahler Monat 60", "Netto Jahr 1", "Netto Jahr 5", "OE Jahr 5", "Liquidität 120 M.", "Break-even"]
+for i, h in enumerate(org_h):
+    c = se.cell(org_r0 + 1, 1 + i, h); c.font = BOLD; c.fill = FILL_HEAD; c.alignment = Alignment(wrap_text=True)
+se.row_dimensions[org_r0 + 1].height = 45
+for ri, sz in enumerate(P.SZENARIEN_ORG):
+    k = PY["organik"][sz]
+    rr = org_r0 + 2 + ri
+    vals = [sz, k["jahre"][0]["registrierungen"], k["jahre"][0]["zahler_ende"], k["zahler_m60"],
+            k["jahre"][0]["umsatz_netto"], k["jahre"][4]["umsatz_netto"], k["jahre"][4]["oe"],
+            k["liq_120"], k["break_even_monat"] if k["break_even_monat"] else "nicht im Horizont"]
+    for i, v in enumerate(vals):
+        c = se.cell(rr, 1 + i, v)
+        if isinstance(v, (int, float)):
+            c.number_format = "#,##0.00" if i in (2, 3) else "#,##0"
+
 for ri, z in enumerate(PY["sensitivitaet"]):
     rr = 5 + ri
     se.cell(rr, 1, z["fall"])

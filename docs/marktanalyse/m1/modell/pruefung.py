@@ -28,10 +28,10 @@ SCHWELLEN = [1000, 2500, 5000, 10000, 25000, 50000, 100000]
 PARAM = {
     # Einmalkosten (Recht 1.500, Apple 90, Google 23)
     "einmal": 1613.0,
-    # Organisches Wachstum und Obergrenze
-    "o1": 300.0,               # organische Registrierungen Monat 1 (gesamt)
-    "g_org": 0.0,              # Wachstum je Monat (korrigiert: kein Kanalbeleg; CG 4 %, H 1,5 % als Sensitivität)
-    "g_tage": 24,              # Wachstumsphase in Monaten, danach flach
+    # Organisches Wachstum und Obergrenze: werden aus PARAM_ORG[SZENARIO_ORG] gesetzt (siehe unten)
+    "o1": None,                # organische Registrierungen Monat 1 (gesamt)
+    "g_org": None,             # Wachstum je Monat
+    "g_tage": None,            # Wachstumsphase in Monaten, danach flach
     "omax": 5000.0,            # Sättigungsgrenze organisch je Monat (nicht bindend)
     # Funnel
     "inst": 1.0,               # Installationen je Registrierung
@@ -63,6 +63,23 @@ PARAM = {
     "konv_privat_pm": None,    # wird aus aktiv x konv gerechnet
 }
 
+# Organik-Szenarien (Block 1). Quelle: Organik-Modell, Branch research/kydon-marktanalyse-m1,
+# docs/marktanalyse/m1/modell/organisch/ (organisch-rechnung.py, SZ-Tabelle).
+# o1 = 43 Veröffentlichungen x V x 0,6 (Einmalzählung) x p x c x 0,25 (Installation) x 0,70 (Registrierung).
+#   niedrig: V 300,  p 1,0 %, c 1,5 %  -> 0,203 Reg./Monat
+#   mittel:  V 1.200, p 2,0 %, c 2,5 % -> 2,709 Reg./Monat, Wachstum 1 %/Monat in 11 Schritten (Monate 1-12), dann flach
+#   hoch:    V 4.000, p 2,5 %, c 3,0 % -> 13,545 Reg./Monat, Wachstum 2 %/Monat in 11 Schritten, dann flach
+# vergleich300: Vergleichsannahme ohne Quelle (ChatGPT-Vorlage: 300 im ersten Monat), kein Wachstum
+SZENARIEN_ORG = ["niedrig", "mittel", "hoch", "vergleich300"]
+SZENARIO_ORG = "mittel"   # Basisfall
+PARAM_ORG = {
+    "niedrig":     {"o1": 0.203175, "g_org": 0.00, "g_tage": 11},
+    "mittel":      {"o1": 2.709,    "g_org": 0.01, "g_tage": 11},
+    "hoch":        {"o1": 13.545,   "g_org": 0.02, "g_tage": 11},
+    "vergleich300": {"o1": 300.0,   "g_org": 0.00, "g_tage": 24},
+}
+PARAM.update(PARAM_ORG[SZENARIO_ORG])
+
 # Markt-Szenarien (Spalten DE, DACH, INT)
 PARAM_MARKT = {
     "reich": {"DE": 1.0, "DACH": 1.0, "INT": 1.0},          # Reichweitenfaktor (neutral, keine Marktdaten)
@@ -93,8 +110,8 @@ PARAM_SEG = {
 
 # Quelle je Parameter (Kurzform, siehe Eingaben-Blatt)
 PARAM_QUELLE = {
-    "o1": "CG 300 organisch im Monat 1 (ungeprüft)",
-    "g_org": "Korrigiert 0 %: kein Kanalbeleg (Prüfung U). CG 4 %, H 1,5 % als Sensitivität; Wachstum nach 24 Monaten flach",
+    "o1": "Organik-Modell (Branch 4fe737d), Szenario-Schalter; Vergleich 300 nur als Annahme ohne Quelle",
+    "g_org": "Organik-Modell: 0 % (niedrig), 1 % (mittel), 2 % (hoch) je Monat in 11 Schritten; CG 4 % und H 1,5 % nur Sensitivität",
     "aktiv": "H 35 % (Platzhalter in H)",
     "inakt": "E Platzhalter",
     "konv_privat": "H: 3 % aktiv->zahlend (ungeprüft); CG-Ansatz 5 % der Registrierungen als Vergleich",
@@ -291,8 +308,8 @@ def kennzahlen(res):
     return out
 
 
-def chatgpt_basis(haircut=0.98, months=60):
-    """ChatGPT-Basismodell nachgerechnet. Zahler wie dort, Umsatz mit gemessenem Faktor 0,98."""
+def chatgpt_basis(haircut=1.0, months=60):
+    """ChatGPT-Basismodell nachgerechnet. Zahler wie dort; Umsatz ohne Abzug (Faktor 0,98 entfernt: nicht begründet)."""
     pm, py, churn, ren, kauf, ann, vat = 7.99, 59.99, 0.15, 0.35, 0.05, 0.40, 0.19
     M = [0.0] * (months + 1); J = [0.0] * (months + 1); S = [0.0] * (months + 1)
     rows = []
@@ -332,10 +349,14 @@ def sensitivitaet():
         ("Kündigung 5 % (H)", {}, {"churn": [0.05, 0, 0, 0, 0]}),
         ("Verlängerung 35 % (CG, oberes Viertel)", {}, {"rho": [0.35, 0.8, 0.8, 0.8, 0.8]}),
         ("Kaufquote 5 % der Registrierungen (CG)", {"aktiv": 1.0}, {"konv": [0.05, 0.05, 0.05, 0.02, 0.01]}),
-        ("Organik +1,5 %/Monat (H)", {"g_org": 0.015}, {}),
-        ("Organik +4 %/Monat (CG)", {"g_org": 0.04}, {}),
+        ("Organik niedrig (Szenario)", PARAM_ORG["niedrig"], {}),
+        ("Organik hoch (Szenario)", PARAM_ORG["hoch"], {}),
+        ("Vergleich 300 Registrierungen/Monat (Annahme ohne Quelle)", PARAM_ORG["vergleich300"], {}),
+        ("Konversion nach Organik-Modell (17,1 % aktiv→zahlend, ca. 6 % je Registrierung)", {}, {"konv": [0.171, 0.05, 0.05, 0.02, 0.01]}),
+        ("Kündigung 10 % (Organik-Modell)", {}, {"churn": [0.10, 0, 0, 0, 0]}),
+        ("Organik +1,5 %/Monat (H, Sensitivität)", {"g_org": 0.015}, {}),
+        ("Organik +4 %/Monat (CG, Sensitivität)", {"g_org": 0.04}, {}),
         ("Jahresabo-Anteil 40 % (CG)", {}, {"aj": [0.4, 1.0, 1.0, 1.0, 1.0]}),
-        ("Organik dauerhaft niedriger (100 Registrierungen/Monat)", {"o1": 100.0}, {}),
         ("Regel aus (Marketing bleibt konstant)", {"regel_aktiv": 0}, {}),
     ]
     out = []
@@ -369,7 +390,9 @@ def main():
     cg = chatgpt_basis()
     lauf = lauf_alle()
     sens = sensitivitaet()
+    organik = {sz: kennzahlen(simulate("DE", "SCHLANK", 0, overrides=PARAM_ORG[sz])) for sz in SZENARIEN_ORG}
     ergebnis = {"chatgpt_nachgerechnet": cg, "szenarien": lauf, "sensitivitaet": sens,
+                "organik": organik, "organik_basis": SZENARIO_ORG,
                 "parameter": {"PARAM": PARAM, "PARAM_MARKT": PARAM_MARKT,
                               "PARAM_MODELL": PARAM_MODELL, "PARAM_SEG": PARAM_SEG}}
     pfad = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ergebnis-python.json")
@@ -385,6 +408,12 @@ def main():
                   round(r["jahre"][4]["umsatz_netto"]), "OE J5", round(r["jahre"][4]["oe"]),
                   "Liq60", round(r["liq_60"]), "BE", r["break_even_monat"])
     if "--bericht" in sys.argv:
+        for sz in SZENARIEN_ORG:
+            k = organik[sz]
+            print("Organik", sz, "Jahr1 Umsatz", round(k["jahre"][0]["umsatz_netto"], 1),
+                  "Zahler M12", round(k["jahre"][0]["zahler_ende"], 2), "Zahler M60", round(k["zahler_m60"], 2),
+                  "Jahr5 Umsatz", round(k["jahre"][4]["umsatz_netto"], 1), "OE J5", round(k["jahre"][4]["oe"]),
+                  "Liq120", round(k["liq_120"]), "BE", k["break_even_monat"])
         for z in sens:
             print(z["fall"], [round(z[f"ums5_{m}"]) for m in (0, 500, 2500)], [round(z[f"oe5_{m}"]) for m in (0, 500, 2500)], [round(z[f"liq60_{m}"]) for m in (0, 500, 2500)], [z[f"be_{m}"] for m in (0, 500, 2500)])
     print("geschrieben:", pfad)
