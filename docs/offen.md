@@ -267,3 +267,9 @@ Integriert in `research/kydon-marktanalyse-m1` (gepusht, Stand 710e765): M1 Pake
 - **Offen (Quellen):** K05 (57 % als erste Verlängerung, nicht Monatskündigung) und K03 (CAC 365 € gegen 60 € gegen ~48 USD) am Original prüfen; FX-Kurs bestätigen.
 - **Offen (Paket N):** Ausgabe mit Dashboard, HTML, PDF, ZIP, Quellenindex und Empfehlungen. Die 22 Auswertungen brauchen deine Bestätigung (`docs/marktanalyse/m1/paket/N-plan.md`).
 - **Hinweis:** Commit-Trailer ohne Modellnamen, weil `CLAUDE.md` das verlangt.
+
+## Stand 21.12. — Website-Redesign W1 (Branch kydon-website-light)
+
+- **Erledigt:** Dunkelmodus der Website entfernt (`14ed7a3`). Entwicklungsabhängigkeiten gepinnt. Vorher-Bestand in `docs/website-redesign-w1/STAND.md`.
+- **Offen:** QR-Infrastruktur, gestalterischer Neubau der dunklen Abschnitte, Testsuite (Firefox und WebKit fehlen lokal), Lighthouse, axe, Designreviews.
+- **Wartet auf dich:** endgültige öffentliche Domain (für Druckfreigabe der QR-Codes). Keine Druckdatei ohne sie.
