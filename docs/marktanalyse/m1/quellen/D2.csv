@@ -1,0 +1,85 @@
+id;titel;url;veroeffentlicht;abgerufen;geo;methodik;einschraenkung;stufe;verwendet_in
+S01;Kemtai Produktübersicht (itechguides);https://www.itechguides.com/products/kemtai/;U (Listing-Stand laut Quelle 20.09.2026);2026-12-21;global;Websuche-Auszug;Preise widersprüchlich, Seite nicht vollständig gelesen;C;D2 2.1 Nr.1, T01
+S79;Kemtai Review (Laptop Mag);https://www.laptopmag.com/reviews/kemtai-adaptive-home-exercise-platform;U;2026-12-21;US;Websuche-Auszug;frühere Version, Preisangabe kostenlos veraltet;C;D2 2.1 Nr.1
+S02;KinesteX GitHub-Organisation;https://www.github.com/KinesteX/.github;U;2026-12-21;global;Anbieter-Repository (Auszug);Herstellerangabe 90 Prozent ohne Datensatz;D;D2 2.1 Nr.2, Abschn. 5
+S03;KinesteX App Store Eintrag;https://apps.apple.com/app/id6447740100;U;2026-12-21;global;Store-Auszug;Marketing;D;D2 2.1 Nr.2
+S04;SencyAI App Store (US);https://apps.apple.com/us/app/id6474115996;U;2026-12-21;US;Store-Auszug;Herstellerangaben, Versionsangaben je Store uneinheitlich;D;D2 2.1 Nr.3, T03
+S05;QuickPose iOS SDK (GitHub);https://www.github.com/quickpose/quickpose-ios-sdk;U;2026-12-21;global;Repository-Auszug;Schlüssel an Bundle-ID gebunden;D;D2 2.1 Nr.4
+S06;QuickPose Drittseite (eliteai.tools);https://eliteai.tools/tool/quickpose;U;2026-12-21;global;Drittseite (Auszug);nicht unabhängig geprüft;C;D2 2.1 Nr.4, T04
+S07;GymCam App Store Eintrag;https://apps.apple.com/app/id6683298464;U;2026-12-21;global;Store-Auszug;wenig Bewertungen, keine unabhängigen Tests;D;D2 2.1 Nr.5, T09
+S08;Move.ai Preisseite;https://www.move.ai/pricing;U;2026-12-21;global;Anbieterseite (Auszug);Pro und Live auf Anfrage;D;D2 2.1 Nr.16, T05
+S09;Move.ai Hilfeartikel Preise Move Pro;https://help.move.ai/en/articles/8965777-how-does-pricing-work-for-move-pro;U;2026-12-21;global;Hilfeseite (Auszug);keine Tarifwerte im Auszug;D;D2 2.1 Nr.16
+S10;CG Channel: Move.ai entfernt Monatsabo;https://www.cgchannel.com/2023/07/move-ai-removes-monthly-pricing;2023-07-11;2026-12-21;global;Fachpresse;Stand 2023;C;D2 2.1 Nr.16
+S11;Stanford News: OpenCap;https://news.stanford.edu/2023/10/19/sophisticated-human-biomechanics-smartphone-video/;2023-10-19;2026-12-21;US;Hochschulmeldung;Pressetext ohne Fehlerwerte;A;D2 2.1 Nr.17, Abschn. 5, T06
+S12;OpenCap, PLOS Computational Biology (PMC10586693);https://pmc.ncbi.nlm.nih.gov/articles/PMC10586693;2023;2026-12-21;global;Peer-reviewed Studie (Metadaten, Auszug);Fehlerwerte in dieser Runde nicht extrahiert;A;D2 2.1 Nr.17, Abschn. 5
+S13;Pose2Sim, Sensors 2021 (PMC8512754);https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8512754/;2021;2026-12-21;global;Peer-reviewed Studie (Auszug);Zahlen nicht extrahiert;A;D2 2.1 Nr.19, T07
+S14;Sports2D GitHub-Repository;https://www.github.com/davidpagnon/Sports2D;U;2026-12-21;global;Repository-Auszug;2D nur Sagittal/Frontal;D;D2 2.1 Nr.18, T07
+S15;Pose2Sim PyPI-Paket;https://pypi.org/project/pose2sim/;U;2026-12-21;global;Paketseite (Auszug);Versionsstand im Auszug;D;D2 2.1 Nr.18-19, T07
+S16;Form Coach App Store Eintrag;https://apps.apple.com/app/id6770110788;U;2026-12-21;global;Store-Auszug;Zuordnung Name zu ID nicht eindeutig bestätigt;D;D2 2.1 Nr.6, T08
+S17;FormCoach Lift Safe and Smart App Store;https://apps.apple.com/app/id6754677989;U;2026-12-21;global;Store-Auszug;Marketing;D;D2 2.5 Nr.61, T08
+S19;Strive AI App Store;https://apps.apple.com/app/id1507079785;U;2026-12-21;global;Store-Auszug;Marketing;D;D2 2.5 Nr.62, T08
+S20;Firefly App Store;https://apps.apple.com/app/id6464440707;U;2026-12-21;global;Store-Auszug;Preise Stand Store;D;D2 2.5 Nr.60, T08
+S21;RepForm App Store;https://apps.apple.com/app/id6762106039;U;2026-12-21;global;Store-Auszug;Marketing;D;D2 2.5 Nr.63, T08
+S22;Barbell-Velocity-Apps Validitätsstudie, PLoS One 2024 (PMC11575817);https://pmc.ncbi.nlm.nih.gov/articles/PMC11575817;2024-11-19;2026-12-21;global;Peer-reviewed Studie, 20 Powerlifter, 589 Wiederholungen, Vicon als Gold-Standard, Auszug per Abruf gelesen;Stichprobe klein, günstige Bedingungen, ältere App-Versionen, ML-Bankdrücken klein;A;D2 2.2 Nr.22,24,25, 2.2 Nr.72-73, Abschn. 4.2, 5
+S23;Qwik VBT App Store (US);https://apps.apple.com/us/app/id1660094818;U;2026-12-21;US;Store-Auszug;Eigenangabe wissenschaftlich validiert;D;D2 2.2 Nr.25, T13
+S24;Spleeft VBT App Store;https://apps.apple.com/app/spleeft-velocitybasedtraining/id1606893985;U;2026-12-21;global;Store-Auszug;Preise nicht genau;D;D2 2.2 Nr.23, T14
+S25;My Jump Lab App Store (US);https://apps.apple.com/us/app/id1554077178;U;2026-12-21;US;Store-Auszug;aktuelle Preise nicht belegt;D;D2 2.2 Nr.20
+S26;Metric Preisseite;https://www.metric.coach/pricing;U;2026-12-21;global;Anbieterseite (Auszug);regionale Preisunterschiede;D;D2 2.2 Nr.24, T12
+S27;Metric Lift Artikel (Metric Pro);https://www.metric.coach/articles/metric-vbt-pro-barbell-velocity-tracking-app;U;2026-12-21;global;Anbieterartikel (Auszug);Marketing;D;D2 2.2 Nr.24, Abschn. 7
+S28;Vitruve App Store (US);https://apps.apple.com/us/app/-/id6535689778;U;2026-12-21;US;Store-Auszug;Preise je Store;D;D2 2.2 Nr.26
+S29;Simplifaster Vitruve Encoder (Händler);https://store.simplifaster.com/product/vitruve-encoder/;U;2026-12-21;US;Händlerseite (Auszug);Händlerpreise, nicht Hersteller;C;D2 2.2 Nr.26, T16
+S30;Vitruve Teams-Abo (Herstellershop);https://shop.vitruve.fit/products/suscripcion-teams;U;2026-12-21;global;Herstellershop (Auszug);Preis abhängig von Encodern;D;D2 2.2 Nr.26
+S31;VALD Pressemeldung: Übernahme GymAware;https://valdperformance.com/news/vald-acquires-gymaware-bringing-the-gold-standard-in-velocity-based-training-into-the-worlds-leading-performance-technology-ecosystem;2026-08;2026-12-21;global;Herstellerpressemeldung des Käufers;Käufer-Sicht, Konditionen nicht veröffentlicht;D;D2 2.2 Nr.27, 32, T17
+S32;Dealroom: VALD übernimmt GymAware;https://dealroom.co/news/146443-vald-acquires-gymaware-to-connect-testing-and-training/;2026-08-10;2026-12-21;global;Investorendatenbank (Auszug);Datum im Auszug uneinheitlich;C;D2 2.2 Nr.27
+S33;Signalbase: GymAware acquired by VALD;https://www.trysignalbase.com/news/acquisitions/gymaware-acquired-by-vald-acquisition;2026-08-11;2026-12-21;global;Übernahme-Datenbank (Auszug);Datum weicht ab;C;D2 2.2 Nr.27
+S34;VALD Pressemeldung: Übernahme BridgeAthletic;https://valdperformance.com/news/vald-acquires-bridgeathletic-creating-the-worlds-most-advanced-performance-technology-platform;U;2026-12-21;global;Herstellerpressemeldung des Käufers;Käufer-Sicht;D;D2 2.2 Nr.32, 2.5 Nr.76
+S35;WHOOP: Übernahme PUSH;https://www.whoop.com/ae/en/thelocker/acquires-push-velocity-based-training-solution/;2021-09-02;2026-12-21;global;Herstellerblog;Käufer-Sicht;D;D2 2.2 Nr.29
+S36;TechCrunch: PUSH Crowdfunding 2013;https://techcrunch.com/2013/10/09/push-looks-to-crowdfund-a-pro-grade-activity-tracker-for-athletes-for-real-workout-metrics;2013-10-09;2026-12-21;US;Fachpresse (historisch);veraltete Preise;C;D2 2.2 Nr.29
+S37;Simplifaster Hawkin Dual Force Plate;https://store.simplifaster.com/product/hawkin-dynamics-dual-force-plate-high-school-pricing;U;2026-12-21;US;Händlerseite (Auszug);Preis Händler;C;D2 2.2 Nr.33
+S38;Hawkin Capture App Store (iPad);https://apps.apple.com/app/id6751210273;U;2026-12-21;global;Store-Auszug;Companion-App;D;D2 2.2 Nr.33
+S39;Hawkin Dynamics Produktseite;https://www.hawkindynamics.com/hd-force-plates;U;2026-12-21;global;Herstellerseite (Auszug);undatiert;D;D2 2.2 Nr.33
+S40;OVR Performance Buyer's Guide Force Plates;https://ovrperformance.com/blogs/news/force-plate-buyers-guide;U;2026-12-21;global;Wettbewerber-Ratgeber;Teilweise geschätzte Preise;C;D2 2.2 Nr.34
+S41;VALD Pricing-Modell;https://valdperformance.com/vald-pricing-model;U;2026-12-21;global;Herstellerseite;Herstellerangabe;D;D2 2.2 Nr.32, T17
+S42;Kinovea Release 2025.2;https://www.kinovea.org/download/releases/2025.2.html;2026-03;2026-12-21;global;Primärquelle Projekt;Open Source;A;D2 2.1 Nr.14
+S43;Kinovea Download-Seite;https://kinovea.org/download/;2026-03-21;2026-12-21;global;Primärquelle Projekt;Open Source;A;D2 2.1 Nr.14
+S44;TrustRadius Dartfish Preise;https://www.trustradius.com/products/dartfish/pricing;U;2026-12-21;global;Bewertungsplattform (Auszug);Preise widersprüchlich;C;D2 2.1 Nr.11
+S45;Toolradar DeepMotion Preise;https://toolradar.com/tools/deepmotion/pricing;U;2026-12-21;global;Drittseite (Auszug);Preise widersprüchlich;C;D2 2.1 Nr.15
+S46;Fierce Healthcare: Sword kauft Kaia Health;https://www.fiercehealthcare.com/ai-and-machine-learning/sword-health-buys-kaia-health-285m-deal-expand-its-footprint-us-germany;2026-01-28;2026-12-21;US;Fachpresse (Auszug);Deal-Angaben aus Berichterstattung;C;D2 2.1 Nr.8, 2.5 Nr.78
+S47;TrustRadius OnForm Preise (Drittseite);https://tr-web.dev.trustradius.com/products/onform/pricing;U;2026-12-21;global;Drittseite (Auszug);Preisstände uneinheitlich;C;D2 2.1 Nr.9
+S48;G2 CoachNow Preise;https://g2.com/products/coachnow/pricing;U;2026-12-21;global;Bewertungsplattform (Auszug);Drittangabe;C;D2 2.1 Nr.10
+S49;Hudl Club-Preisseite Basketball (Kontrolle);https://www.hudl.com/pricing/club/basketball;U;2026-12-21;global;Herstellerseite (Auszug);betrifft nicht Hudl Technique;D;D2 2.1 Nr.13
+S50;Strava Preisseite;https://strava.com/pricing;U;2026-12-21;global;Herstellerseite (Auszug);Preise nach Land;D;D2 2.3 Nr.37, T19
+S51;Runners World ZA: Strava Preisklarstellung;https://www.runnersworld.co.za/news/strava-clarifies-subscription-price-changes-in-formal-statement;2023;2026-12-21;global;Fachpresse (Auszug);älterer Vorgang;C;D2 2.3 Nr.37
+S52;TrainingPeaks Preisseite;https://www.trainingpeaks.com/pricing;U;2026-12-21;global;Herstellerseite (Auszug);Snapshot undatiert;D;D2 2.3 Nr.39, T20
+S53;Garmin Newsroom: Übernahme TrainingPeaks und TrainHeroic;https://www.garmin.com/it-IT/newsroom/acquisizione-trainingpeaks-trainheroic/;2026-07-22;2026-12-21;global;Herstellerpressemeldung des Käufers;Käufer-Sicht, Konditionen nicht genannt;A;D2 2.3 Nr.39, 2.5 Nr.77, Abschn. 7
+S54;Slowtwitch: Garmin kauft TrainingPeaks und TrainHeroic;https://slowtwitch.com/industry/garmin-buys-trainingpeaks-and-trainheroic/;2026-07;2026-12-21;global;Fachpresse (Auszug);Einzelquelle;C;D2 2.3 Nr.39
+S55;the5krunner: Runna Preise und Änderungen;https://the5krunner.com/2026/10/14/is-runna-free/;2026-10-14;2026-12-21;global;Fachportal (Auszug);mehrere Quellen widersprechen sich;C;D2 2.3 Nr.40, T18
+S56;Stryd 5.0 Ankündigung (Stryd-Blog);https://blog.stryd.com/2025/10/07/introducing-stryd-5-0-stryd-duo-5-0-and-stryd-adaptive-training/;2025-10-07;2026-12-21;global;Herstellerblog;Stand Ankündigung;D;D2 2.3 Nr.45, T21
+S57;Runalyze Preisseite;https://runalyze.com/pricing;U;2026-12-21;global;Herstellerseite (Auszug);Premium-Preis aus Blog-Beitrag undatiert;D;D2 2.3 Nr.46
+S58;Intervals.icu Preisseite und Über-Seite;https://www.intervals.icu/pricing;U;2026-12-21;global;Herstellerseite (Auszug);Projektangabe;D;D2 2.3 Nr.47
+S59;adidas Running App Store (DE/international);https://apps.apple.com/app/id336599882;U;2026-12-21;global;Store-Auszug;Preis U;D;D2 2.3 Nr.41, Abschn. 7
+S60;Google Support: Google Health und Health Connect;https://support.google.com/googlehealth/answer/17068213;U;2026-12-21;global;Herstellerseite (nur Auszug);Fitbit-API-Datum aus Auszug, nicht vollständig gelesen;D;D2 2.4 Nr.53, Abschn. 1, Abschn. 7
+S61;Best Buy Oura Ring 5 (Membership-Angabe);https://www.bestbuy.com/product/oura-ring-5-smart-ring-size-before-you-buy-with-or5-sizing-kit-size-6-gold-2026/CT296X7JYW;2026;2026-12-21;US;Händlerseite (Auszug);Händlerangabe;C;D2 2.4 Nr.51
+S62;Notebookcheck: Oura verteidigt Paywall;https://www.notebookcheck.net/Oura-defends-subscription-paywall-of-the-Oura-Ring-4.1218222.0.html;U;2026-12-21;global;Fachportal (Auszug);Ring 4 bezogen;C;D2 2.4 Nr.51
+S63;WHOOP Membership-Seite (US);https://whoop.com/us/en/membership/;U;2026-12-21;US;Herstellerseite (Auszug);Preise regional verschieden;D;D2 2.4 Nr.50, T22
+S64;T3: Garmin kündigt Connect+ an;https://www.t3.com/active/fitness-trackers/garmin-connect-plus-announcement-2703;2025-03;2026-12-21;global;Fachportal (Auszug);Launch-Stand 2025;C;D2 2.3 Nr.38, T24
+S65;Polar: Fitness Program auf iOS und USA;https://www.polar.com/en/media-room/polar-expands-fitness-program-ios-and-us-market;U;2026-12-21;global;Herstellerpressemeldung;Preis 9,99 Euro;D;D2 2.3 Nr.44, T25
+S66;Apple Fitness+ App-Store-Eintrag;https://apps.apple.com/app/id1208224953;U;2026-12-21;global;Store-Auszug (nur Existenz);Preisangabe aus Leitfaden nicht eindeutig zugeordnet;C;D2 2.4 Nr.52
+S68;the5krunner: Velocity AI Sensor (Schlagzeile);https://the5krunner.com/2026/11/05/quick-read-velocity-ai-sensor/;2026-11-05;2026-12-21;global;Fachportal (nur Schlagzeile gelesen);Inhalt nicht gelesen;C;D2 2.5 Nr.71
+S69;UNSW Investment-Portfolio: VueMotion;https://www.unsw.edu.au/research/partner-with-us/investment-portfolio/vuemotion;U;2026-12-21;AU;Hochschulportfolio (Auszug);Stufe Seed laut Portfolio;A;D2 2.5 Nr.65
+S70;Irish Times: Ausgründung Sportverletzungen (KineMo);https://www.irishtimes.com/business/innovation/2026/07/09/university-spin-out-seeks-to-transform-sports-injury-assessment/;2026-07-09;2026-12-21;IE;Fachpresse (Auszug);Zuordnung KineMo aus Suchauszug;C;D2 2.5 Nr.66
+S71;AthleTech News: Kinotek 2 Mio. USD;https://athletechnews.com/kinotek-2-million-funding-movement-analytics/;2026-01;2026-12-21;US;Fachpresse (Auszug);Einzelquelle;C;D2 2.5 Nr.67
+S72;AthleTech News: Model Health;https://athletechnews.com/model-health-1m-smartphones-into-movement-analysis-tools/;2025-09;2026-12-21;BE/US;Fachpresse (Auszug);Einzelquelle;C;D2 2.5 Nr.68
+S73;Duke Capital Partners: DANNCE.AI;https://dukecapitalpartners.duke.edu/news/dannce-ai-raises-2-6-million-launches-to-provide-clinicians-and-drug-developers-an-ai-biomarkers-platform-to-characterize-drug-effects-and-optimize-neurological-care/;U;2026-12-21;US;Hochschul-Investorennews (Auszug);Datum U;C;D2 2.5 Nr.69
+S74;CB Insights: 3motionAI Finanzierung;https://www.cbinsights.com/company/3motionai/financials;2025-01-30;2026-12-21;global;Datenbank (Auszug);Betrag U;C;D2 2.5 Nr.70
+S75;SPLYZA Motion App Store;https://apps.apple.com/us/app/-/id1550889336;U;2026-12-21;US;Store-Auszug;Marketing;D;D2 2.5 Nr.64
+S76;AthleTech News: Kabata setzt Preis für KI-Hanteln;https://athletechnews.com/kabata-sets-price-for-ai-powered-dumbbells/;U;2026-12-21;global;Fachpresse (Auszug);Betrag im Auszug nicht eindeutig;C;D2 2.5 Nr.74
+S77;TechRadar: Technogym KI-Hanteln;https://techradar.com/health-fitness/technogyms-mega-expensive-ai-powered-dumbbells-might-be-my-pick-for-the-hottest-fitness-product-of-the-year;U;2026-12-21;global;Fachportal (Auszug);Meinungsartikel;C;D2 2.5 Nr.75
+S80;UCD: Output Sports Finanzierung 4,47 Mio. EUR;https://www.ucd.ie/newsandopinion/news/2025/january/30/ucdspin-outoutputsportsraises447minfunding;2025-01-30;2026-12-21;IE;Hochschulmeldung;Finanzierungsangabe;C;D2 2.2 Nr.28
+S81;UCD: Clubforce und Output Sports Partnerschaft;https://www.ucd.ie/innovation/news-and-events/latest-news/clubforce-output-sports-strategic-partnership/name,591655,en.html;U;2026-12-21;IE;Hochschulmeldung;Partner-Meldung;C;D2 2.2 Nr.28, 3.4
+S82;Movella: Output Sports Integration;https://www.movella.com/resources/output-sports-integrates-biomechanical-data-in-movellas-athlete-performance-management-platform;2023-05-16;2026-12-21;global;Herstellerpressemeldung (Partner, 2023);veraltet;C;D2 2.2 Nr.28
+S83;Simplifaster ForceDecks (Händler);https://store.simplifaster.com/?p=29488;U;2026-12-21;US;Händlerseite (Auszug);Preisspanne unerklärt;C;D2 2.2 Nr.34
+S91;TechRepublic: Google Health 5.0;https://www.techrepublic.com/article/news-google-health-fitbit-app-ai-coach-widget/;U;2026-12-21;global;Fachportal (Auszug);Release-Details nicht geprüft;C;D2 2.4 Nr.53
+S93;Garmin SEC Form 10-Q (Ereignis Nachtrag 20.07.2026);https://www.sec.gov/Archives/edgar/data/0001121788/000119312526322114/grmn-20260627.htm;2026-06-27;2026-12-21;US;Regulatorische Pflichtmeldung (Auszug);Ereignis-Hinweis, Auszug;A;D2 2.3 Nr.39, Abschn. 7
+S94;Wareable Archiv Januar 2026 (Polar × Motorola);https://www.wareable.com/archive/2026/01;2026-01;2026-12-21;global;Fachportal-Archiv (Auszug);Einzelquelle;C;D2 3.4
+S95;ABI Research: New Entrants Shake Up Screenless Wearables;https://www.abiresearch.com/market-research/insight/7788041-new-entrants-shake-up-screenless-wearables?hsLang=en;U;2026-12-21;global;Marktforschung (Auszug);Marktbericht, Details nicht gelesen;B;D2 2.4 Nr.59
