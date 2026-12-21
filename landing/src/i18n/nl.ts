@@ -144,7 +144,7 @@ export const nl: Dict = {
   'w.tier.term': 'Streefwaarden en een printklaar rapport als eenmalige aankoop.',
   'w.tier.coach': 'Grouptests en rapporten. Uitbreidingen voor grotere teams.',
   'w.merch.eyebrow': 'KYDON Merch',
-  'w.merch.status': 'Binnenkort',
+  'w.merch.status': '<em>Binnenkort</em>',
   'w.faq.eyebrow': 'FAQ',
   'w.faq.t1': 'Nog',
   'w.faq.t2': '<em>vragen?</em>',

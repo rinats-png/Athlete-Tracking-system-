@@ -178,6 +178,7 @@ em {
 }
 
 p {
+  max-width: 455px;
   color: var(--ink-2);
   line-height: 1.55;
   font-size: 18px;
@@ -186,6 +187,10 @@ p {
 }
 
 .lead {
+  max-width: 670px;
+}
+
+.block > .wrap > p {
   max-width: 670px;
 }
 
@@ -494,12 +499,11 @@ ol.steps li::before {
   font-size: 14px;
   color: #58615b;
   padding: 12px 0;
-  border-bottom: 2px solid transparent;
+  border-bottom: 2px solid #1d372220;
 }
 
 .controls button[aria-pressed='true'] {
   color: #156438;
-  border-color: #198048;
 }
 
 .controls button[data-scene]::after {
@@ -783,6 +787,10 @@ ol.steps li::before {
 
 .coach .glass {
   min-height: 250px;
+}
+
+.coach .brand--small {
+  min-height: 28px;
 }
 
 .coach .brand--small .brand__word {
@@ -1131,7 +1139,8 @@ dialog::backdrop {
     padding: 20px;
   }
 
-  .week {
+  .week,
+  .coach {
     padding: 5%;
   }
 
@@ -1231,27 +1240,6 @@ dialog::backdrop {
   .site-nav {
     gap: 17px;
   }
-
-  .hero__copy {
-    height: auto;
-  }
-
-  .hero__lead {
-    max-width: 345px;
-    font-size: 17px;
-  }
-
-  .hero__title {
-    font-size: 5.9vw;
-  }
-
-  .hero .actions {
-    gap: 14px;
-  }
-
-  .hero .actions .btn {
-    padding: 14px 17px;
-  }
 }
 
 @media (max-width: 560px) {
@@ -1331,12 +1319,17 @@ dialog::backdrop {
 
   .hero .actions {
     margin-top: 22px;
-    font-size: 14px;
-    gap: 18px;
+    font-size: clamp(12px, 3.55vw, 16px);
+    gap: 14px;
   }
 
   .hero .actions .btn {
-    font-size: 14px;
+    padding: 14px 15px;
+    font-size: inherit;
+  }
+
+  .hero .actions .btn b {
+    margin-left: 5px;
   }
 
   .reel {

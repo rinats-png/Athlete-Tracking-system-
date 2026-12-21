@@ -147,7 +147,7 @@ export const en = {
   'w.tier.term': 'Target values and a print-ready report as a one-time purchase.',
   'w.tier.coach': 'Group tests and reports. Extensions for larger teams.',
   'w.merch.eyebrow': 'KYDON Merch',
-  'w.merch.status': 'Coming soon',
+  'w.merch.status': 'Coming <em>soon</em>',
   'w.faq.eyebrow': 'FAQ',
   'w.faq.t1': 'Still',
   'w.faq.t2': '<em>questions?</em>',

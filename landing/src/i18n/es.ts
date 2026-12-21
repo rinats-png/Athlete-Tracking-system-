@@ -144,7 +144,7 @@ export const es: Dict = {
   'w.tier.term': 'Valores objetivo e informe listo para imprimir como compra única.',
   'w.tier.coach': 'Pruebas e informes de grupo. Ampliaciones para equipos grandes.',
   'w.merch.eyebrow': 'KYDON Merch',
-  'w.merch.status': 'Próximamente',
+  'w.merch.status': '<em>Próximamente</em>',
   'w.faq.eyebrow': 'FAQ',
   'w.faq.t1': '¿Todavía',
   'w.faq.t2': '<em>tienes preguntas?</em>',

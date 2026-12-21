@@ -144,7 +144,7 @@ export const fr: Dict = {
   'w.tier.term': 'Valeurs cibles et rapport prêt à imprimer, en achat unique.',
   'w.tier.coach': 'Tests et rapports de groupe. Extensions pour les grandes équipes.',
   'w.merch.eyebrow': 'KYDON Merch',
-  'w.merch.status': 'Bientôt disponible',
+  'w.merch.status': 'Bientôt <em>disponible</em>',
   'w.faq.eyebrow': 'FAQ',
   'w.faq.t1': 'Encore',
   'w.faq.t2': '<em>des questions ?</em>',

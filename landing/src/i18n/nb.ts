@@ -144,7 +144,7 @@ export const nb: Dict = {
   'w.tier.term': 'Målverdier og en utskriftsklar rapport som engangskjøp.',
   'w.tier.coach': 'Gruppetester og rapporter. Utvidelser for større lag.',
   'w.merch.eyebrow': 'KYDON Merch',
-  'w.merch.status': 'Kommer snart',
+  'w.merch.status': 'Kommer <em>snart</em>',
   'w.faq.eyebrow': 'FAQ',
   'w.faq.t1': 'Fortsatt',
   'w.faq.t2': '<em>spørsmål?</em>',

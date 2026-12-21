@@ -144,7 +144,7 @@ export const de: Dict = {
   'w.tier.term': 'Zielwerte und druckfertiger Bericht als Einzelkauf.',
   'w.tier.coach': 'Gruppentests und Berichte. Erweiterungen für größere Teams.',
   'w.merch.eyebrow': 'KYDON Merch',
-  'w.merch.status': 'Coming soon',
+  'w.merch.status': 'Coming <em>soon</em>',
   'w.faq.eyebrow': 'FAQ',
   'w.faq.t1': 'Noch',
   'w.faq.t2': '<em>Fragen?</em>',
