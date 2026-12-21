@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { ATHLETE_PLANS, COACH_TIERS, FREE_CORE, athletePlan, coachTier, productOfPlan } from '../src/data/pricing'
-import { accessFor, activeProducts, canUse, smallestPlanWith, type Entitlement } from '../src/domain/entitlement'
+import { accessFor, activeProducts, canUse, coachGrantAfterRead, smallestPlanWith, type Entitlement } from '../src/domain/entitlement'
 import { productOf, priceEnvName, signForTest, statusOf, verifyStripeSignature } from '../supabase/functions/_shared/stripe'
 import { openGuest } from './helpers'
 
@@ -68,6 +68,34 @@ test.describe('Zugriff aus Freischaltungen', () => {
     expect(canUse('trainingLog', termin)).toBe(true)
     expect(canUse('nutrition', termin)).toBe(false)
     expect(canUse('nutrition', accessFor('athlete', [ent('athlete_pro')]))).toBe(true)
+  })
+
+  test('Termin geht nicht verloren, wenn daneben Pro oder Elite läuft', () => {
+    // Termin bringt Zielwerte und Report, die Pro und Elite nicht enthalten.
+    // Die höchste Stufe allein darf sie nicht wegnehmen: jedes bezahlte
+    // Merkmal bleibt, solange irgendeine Freischaltung es trägt.
+    const proAndTermin = accessFor('athlete', [ent('athlete_pro'), ent('athlete_termin')])
+    expect(proAndTermin.athletePlan).toBe('pro')
+    expect(canUse('targetStandards', proAndTermin)).toBe(true)
+    expect(canUse('reportPdf', proAndTermin)).toBe(true)
+    expect(canUse('nutrition', proAndTermin)).toBe(true)
+    const eliteAndTermin = accessFor('athlete', [ent('athlete_elite'), ent('athlete_termin')])
+    expect(canUse('targetStandards', eliteAndTermin)).toBe(true)
+    expect(canUse('health', eliteAndTermin)).toBe(true)
+    // Ohne Termin bleibt es bei der höchsten Stufe: Pro enthält kein Zielwert-Merkmal.
+    expect(canUse('targetStandards', accessFor('athlete', [ent('athlete_pro')]))).toBe(false)
+    // Ein abgelaufenes Termin-Ereignis trägt nicht, auch nicht neben Pro.
+    expect(canUse('targetStandards', accessFor('athlete', [ent('athlete_pro'), ent('athlete_termin', 'canceled')]))).toBe(false)
+  })
+
+  test('ein fehlgeschlagenes Abfragen des Trainer-Zuschusses löscht ihn nicht', () => {
+    // Ein Funkloch beim Holen der Freischaltungen ist keine Kündigung. Dasselbe
+    // gilt für den Zuschuss: nur eine Antwort des Servers ändert ihn.
+    expect(coachGrantAfterRead(true, { data: null, error: { message: 'net' } })).toBe(true)
+    expect(coachGrantAfterRead(false, { data: null, error: { message: 'net' } })).toBe(false)
+    expect(coachGrantAfterRead(true, { data: true, error: null })).toBe(true)
+    expect(coachGrantAfterRead(true, { data: false, error: null })).toBe(false)
+    expect(coachGrantAfterRead(false, { data: null, error: null })).toBe(false)
   })
 
   test('der Trainer-Zuschuss gibt Plus, nicht Pro', () => {

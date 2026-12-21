@@ -1,0 +1,196 @@
+{
+  "auftrag": "D05",
+  "titel": "Bezahlweg-Prüfung: Bezahlschranken, Stripe, Tarifgrenzen, serverseitige Berechtigungen",
+  "stand": "2026-12-21",
+  "basis": { "zweig": "kydon-redesign", "kopf": "30ded73" },
+  "bericht": "docs/billing-audit.md",
+  "grenzen": [
+    "Kein Aufruf von Stripe, keine Schlüssel, keine Deployments, keine Migrationen, keine RLS-Änderung.",
+    "Edge Functions nicht geändert; Serverbefunde sind Vorschläge.",
+    "Stripe-Verhalten aus Code und Prüffällen gelesen, nicht gegen die Live-API geprüft."
+  ],
+  "befunde": [
+    {
+      "id": "F01",
+      "schwere": "hoch",
+      "titel": "Termin-Merkmale fallen weg, sobald Pro oder Elite daneben läuft",
+      "orte": ["src/domain/entitlement.ts", "src/data/pricing.ts:314"],
+      "risiko": "Bezahlte Merkmale (targetStandards, reportPdf) werden einem zahlenden Kunden genommen.",
+      "status": "korrigiert",
+      "korrektur": "Access.athleteOwned; canUse prüft alle laufenden Athletenstufen.",
+      "pruefung": "tests/billing.spec.ts: Termin geht nicht verloren …"
+    },
+    {
+      "id": "F02",
+      "schwere": "hoch",
+      "titel": "Doppelkauf: zweites Abo wird bezahlt, aber nicht freigeschaltet und nicht beendet",
+      "orte": ["supabase/functions/stripe-webhook/index.ts:137", "supabase/functions/create-checkout/index.ts:74", "supabase/functions/delete-account/index.ts:121"],
+      "risiko": "Abbuchung ohne Zugriff; nach Kontolöschung läuft das Abo weiter.",
+      "status": "vorgeschlagen (Server)",
+      "empfehlung": "Stripe-Abos des Kunden vor der Kasse abfragen; Idempotency-Key; überzähliges Abo bei superseded beenden (Betreiber B1)."
+    },
+    {
+      "id": "F03",
+      "schwere": "mittel",
+      "titel": "Hochstufung hebt Vormerkung vor der Zahlung auf und schreibt sie bei Fehlschlag nicht zurück",
+      "orte": ["supabase/functions/change-plan/index.ts:207-217"],
+      "risiko": "Stripe hat keine Herabstufung mehr, die App zeigt sie weiter als vorgemerkt.",
+      "status": "vorgeschlagen (Server)",
+      "empfehlung": "Im Fehlerpfad scheduled_product auf null setzen und Kunden informieren."
+    },
+    {
+      "id": "F04",
+      "schwere": "mittel",
+      "titel": "Hochstufung scheitert bei Karten mit Zusatzprüfung (SCA) ohne Ausweg",
+      "orte": ["supabase/functions/_shared/stripe.ts:192", "supabase/functions/change-plan/index.ts:216"],
+      "risiko": "Kasse gesperrt (use_change_plan), Wechsel scheitert; kein Weg zur höheren Stufe.",
+      "status": "vorgeschlagen (Server) und Betreiberentscheidung",
+      "empfehlung": "Weg über Kasse oder bezahlbare Rechnung mit Bestätigungslink (B9)."
+    },
+    {
+      "id": "F05",
+      "schwere": "mittel",
+      "titel": "Keine Idempotenz bei Stripe-Schreibaufrufen",
+      "orte": ["supabase/functions/_shared/stripe.ts:96-105", "supabase/functions/create-checkout/index.ts:126-127", "supabase/functions/change-plan/index.ts:211"],
+      "risiko": "Doppelklick oder Netzwiederholung erzeugt zwei Kassen.",
+      "status": "vorgeschlagen (Server)",
+      "empfehlung": "Idempotency-Key in stripePost, befüllt aus Nutzer, Aktion, Stufe."
+    },
+    {
+      "id": "F06",
+      "schwere": "mittel",
+      "titel": "Erstattungen und Rückbuchungen werden nicht verarbeitet",
+      "orte": ["supabase/functions/_shared/stripe.ts:354-382"],
+      "risiko": "Erstatteter Termin bleibt unbefristet aktiv.",
+      "status": "vorgeschlagen (Server) und Betreiberentscheidung",
+      "empfehlung": "charge.refunded und charge.dispute.* auswerten (B5)."
+    },
+    {
+      "id": "F07",
+      "schwere": "mittel",
+      "titel": "Eigene Testdefinitionen: RLS verlangt exakt Coach Pro",
+      "orte": ["supabase/migrations/20260829120600_rls.sql:215-222"],
+      "risiko": "Coach Start, Team und Club werden ausgesperrt, Club obwohl über Pro. Latent: kein Client-Schreibpfad heute.",
+      "status": "Betreiber- und RLS-Entscheidung, nicht geändert",
+      "empfehlung": "Policy auf has_coach_plan umstellen, mit Migration und Prüffall (B6)."
+    },
+    {
+      "id": "F08",
+      "schwere": "mittel",
+      "titel": "Automatische Hochstufung ohne Betrag im Moment der Buchung",
+      "orte": ["src/features/billing/BillingProvider.tsx:85-101", "supabase/migrations/20260925110000_teams.sql (set_auto_upgrade)"],
+      "risiko": "Mehrzahlung ohne Bestätigung im Moment der Buchung.",
+      "status": "Betreiberentscheidung, nicht geändert",
+      "empfehlung": "Schalttext mit Betrag und Folgen; Vorschau oder Nachricht (B4)."
+    },
+    {
+      "id": "F09",
+      "schwere": "mittel",
+      "titel": "Zahlungsverzug sperrt sofort",
+      "orte": ["src/domain/entitlement.ts (activeProducts)", "supabase/migrations/20260829120500_commerce_and_reports.sql:41", "supabase/functions/phrase/index.ts:72"],
+      "risiko": "Fehlgeschlagene Verlängerung nimmt sofort alle Merkmale.",
+      "status": "Betreiberentscheidung",
+      "empfehlung": "Karenz festlegen (B2)."
+    },
+    {
+      "id": "F10",
+      "schwere": "mittel",
+      "titel": "Trainer-Zuschuss wurde beim Abruf-Fehler auf «nein» gesetzt",
+      "orte": ["src/lib/billing.ts (refreshBillingState)"],
+      "risiko": "Ein Funkaussetzer nimmt einem Athleten Plus.",
+      "status": "korrigiert",
+      "korrektur": "coachGrantAfterRead in src/domain/entitlement.ts; bei Fehler bleibt der bisherige Stand.",
+      "pruefung": "tests/billing.spec.ts: ein fehlgeschlagenes Abfragen …"
+    },
+    {
+      "id": "F11",
+      "schwere": "mittel",
+      "titel": "Probezeit ist nicht eingerichtet",
+      "orte": ["supabase/functions/create-checkout/index.ts:98-117"],
+      "risiko": "trialing wird gelesen, aber nie erzeugt.",
+      "status": "Betreiberentscheidung",
+      "empfehlung": "Ja oder nein; Länge und Stufen festlegen (B3)."
+    },
+    {
+      "id": "F12",
+      "schwere": "niedrig",
+      "titel": "Trainer-Zuschuss ohne Frist, wenn das Gerät offline bleibt",
+      "orte": ["src/domain/entitlement.ts (athletePlansOwned, athletePlanOf)"],
+      "risiko": "Zuschuss bleibt nach Kündigung des Trainers, solange kein Abruf stattfindet.",
+      "status": "Betreiberentscheidung, nicht geändert",
+      "empfehlung": "An checkedAt binden wie die Abos (B8)."
+    },
+    {
+      "id": "F13",
+      "schwere": "niedrig",
+      "titel": "Abo-Löschung ohne Zeile ändert nichts",
+      "orte": ["supabase/functions/stripe-webhook/index.ts:95"],
+      "risiko": "Zeile bleibt aktiv bis zum Laufzeitende.",
+      "status": "vorgeschlagen (Server)",
+      "empfehlung": "Bei deleted über Abo-Kennung auf canceled setzen."
+    },
+    {
+      "id": "F14",
+      "schwere": "niedrig",
+      "titel": "Kündigung zum Periodenende ist in der App nicht sichtbar",
+      "orte": ["supabase/functions/_shared/stripe.ts:393-418"],
+      "risiko": "Kein Hinweis auf die Kündigung bis zum Ende der Laufzeit.",
+      "status": "vorgeschlagen (Server und Client)",
+      "empfehlung": "cancel_at_period_end lesen und anzeigen."
+    },
+    {
+      "id": "F15",
+      "schwere": "niedrig",
+      "titel": "billing-portal im Live-Audit als nicht erreichbar geführt",
+      "orte": ["docs/live-audit.md:128"],
+      "risiko": "Abo-Verwaltung nicht erreichbar, falls der Stand stimmt. Der Code prüft das Token selbst.",
+      "status": "Betreiber- und Deploy-Entscheidung",
+      "empfehlung": "Deploy-Stand prüfen (B10)."
+    },
+    {
+      "id": "F16",
+      "schwere": "info",
+      "titel": "Schranken sind überwiegend Client-Schranken",
+      "orte": ["src/App.tsx (12 Gate-Routen)", "src/features/billing/Gate.tsx"],
+      "risiko": "Ein Gerät kann die Anzeige umgehen; serverseitig erzwungen sind nur Berichte, KI-Texte und Teams.",
+      "status": "Betreiberentscheidung",
+      "empfehlung": "Entscheiden, welche Merkmale der Server erzwingt (B7)."
+    },
+    {
+      "id": "F17",
+      "schwere": "info",
+      "titel": "Trainer-Zählgrenze wirkt nur im Client",
+      "orte": ["src/domain/upgrade.ts", "src/features/coach/KioskScreen.tsx", "src/features/coach/GroupTestScreen.tsx", "src/features/tests/TestRunScreen.tsx"],
+      "risiko": "Der Server zählt, sperrt aber nicht. Gewollt nach Regel 8.",
+      "status": "Betreiberentscheidung, gewollt",
+      "empfehlung": "Keine Änderung."
+    },
+    {
+      "id": "F18",
+      "schwere": "info",
+      "titel": "Freischaltung kann nicht vom Gerät gesetzt werden (positiv geprüft)",
+      "orte": ["supabase/migrations/20260829120600_rls.sql:284", "supabase/migrations/20261013110000_revoke_truncate_delete.sql"],
+      "risiko": "keines; geprüft.",
+      "status": "geprüft",
+      "empfehlung": "Keine Änderung."
+    }
+  ],
+  "betreiberentscheidungen": [
+    { "id": "B1", "frage": "Doppelkauf: überzähliges Abo automatisch beenden? Mit oder ohne Erstattung? Wer informiert den Kunden?", "befund": "F02" },
+    { "id": "B2", "frage": "Zahlungsverzug: gibt es eine Karenz, und wie lange?", "befund": "F09" },
+    { "id": "B3", "frage": "Probezeit: ja oder nein; Länge und Stufen?", "befund": "F11" },
+    { "id": "B4", "frage": "Automatische Hochstufung: Wortlaut, Vorschau oder Nachricht (Rechtstext).", "befund": "F08" },
+    { "id": "B5", "frage": "Erstattung und Rückbuchung: Regel für den Zugriff.", "befund": "F06" },
+    { "id": "B6", "frage": "RLS test_definitions_insert_own auf has_coach_plan umstellen (Rückfrage nötig).", "befund": "F07" },
+    { "id": "B7", "frage": "Welche Merkmale erzwingt der Server, welche bleiben Darstellung?", "befund": "F16, F17" },
+    { "id": "B8", "frage": "Frist des Trainer-Zuschusses offline.", "befund": "F12" },
+    { "id": "B9", "frage": "Weg für Hochstufung mit Zusatzprüfung (SCA).", "befund": "F04" },
+    { "id": "B10", "frage": "Deploy-Stand billing-portal und der Serververbesserungen prüfen.", "befund": "F15, F02, F03, F05, F06, F13, F14" },
+    { "id": "B11", "frage": "VITE_BILLING: In netlify.toml nicht gesetzt, Bezahlweg im Auslieferungsbau aus. Wann an?", "befund": "–" }
+  ],
+  "korrekturen": [
+    { "datei": "src/domain/entitlement.ts", "aenderung": "athleteOwned, athletePlansOwned, Merkmalsprüfung über alle laufenden Athletenstufen, coachGrantAfterRead" },
+    { "datei": "src/lib/billing.ts", "aenderung": "refreshBillingState nutzt coachGrantAfterRead" },
+    { "datei": "tests/billing.spec.ts", "aenderung": "zwei Prüffälle (F01, F10)" }
+  ]
+}

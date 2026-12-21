@@ -1,5 +1,5 @@
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase/client'
-import { billingModeFrom, type Entitlement } from '@/domain/entitlement'
+import { billingModeFrom, coachGrantAfterRead, type Entitlement } from '@/domain/entitlement'
 import type { AthletePlanId, CoachTierId, EntitlementProduct } from '@/data/pricing'
 import { trackEvent } from '@/lib/analytics'
 
@@ -113,10 +113,11 @@ export async function refreshBillingState(): Promise<BillingState | null> {
   if (!auth.user) return null
   const { data, error } = await supabase.from('entitlements').select('product, status, current_period_end')
   if (error) return null
-  const { data: grant } = await supabase.rpc('my_coach_plan_grant')
+  const grant = await supabase.rpc('my_coach_plan_grant')
   const state: BillingState = {
     entitlements: (data ?? []).map(parseEntitlement).filter((e): e is Entitlement => e != null),
-    coachGrant: grant === true,
+    // Schlägt nur der Zuschuss-Abruf fehl, bleibt der bisherige Stand (domain/entitlement).
+    coachGrant: coachGrantAfterRead(readBillingState().coachGrant, grant),
     checkedAt: new Date().toISOString(),
   }
   writeBillingState(state)

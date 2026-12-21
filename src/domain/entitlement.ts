@@ -128,8 +128,24 @@ export function coachTierOf(products: ReadonlySet<EntitlementProduct>, teamTier:
 
 export interface Access {
   role: 'athlete' | 'coach'
+  /** Die höchste Athletenstufe — für die Anzeige. */
   athletePlan: AthletePlanId
+  /**
+   * Alle Athletenstufen, die gerade tragen (auch die höchste). Merkmale gelten,
+   * wenn IRGENDEINE davon sie enthält: Termin hat Zielwerte und Report, die Pro
+   * nicht hat — wer beides hat, darf beides nutzen.
+   */
+  athleteOwned: AthletePlanId[]
   coachTier: CoachTierId
+}
+
+/** Alle Athletenstufen, die aus den aktiven Produkten (und dem Zuschuss) folgen. */
+export function athletePlansOwned(products: ReadonlySet<EntitlementProduct>, coachGrant = false): AthletePlanId[] {
+  const out: AthletePlanId[] = coachGrant ? ['plus'] : []
+  for (const plan of ATHLETE_PLANS) {
+    if (plan.product && products.has(plan.product) && !out.includes(plan.id)) out.push(plan.id)
+  }
+  return out
 }
 
 export function accessFor(
@@ -141,7 +157,24 @@ export function accessFor(
   checkedAt: string | null = null,
 ): Access {
   const products = activeProducts(entitlements, now, checkedAt)
-  return { role, athletePlan: athletePlanOf(products, coachGrant), coachTier: coachTierOf(products, teamTier) }
+  return {
+    role,
+    athletePlan: athletePlanOf(products, coachGrant),
+    athleteOwned: athletePlansOwned(products, coachGrant),
+    coachTier: coachTierOf(products, teamTier),
+  }
+}
+
+/**
+ * Der Trainer-Zuschuss nach einem Abruf vom Server.
+ *
+ * Antwortet der Server nicht sauber (Fehler, kein Wert), bleibt der bisherige
+ * Stand — sonst verlöre ein Athlet Plus durch einen Funkaussetzer. Nur eine
+ * eindeutige Antwort ändert den Zuschuss.
+ */
+export function coachGrantAfterRead(previous: boolean, result: { data: unknown; error: unknown }): boolean {
+  if (result.error) return previous
+  return result.data === true
 }
 
 /**
@@ -159,7 +192,8 @@ export function canUse(feature: PlanFeature, access: Access): boolean {
     if (tier.features.includes(feature)) return true
     return tier.yearlyEur != null && FULL_DEPTH.includes(feature)
   }
-  return athletePlan(access.athletePlan).features.includes(feature)
+  const owned = access.athleteOwned.length ? access.athleteOwned : [access.athletePlan]
+  return owned.some((id) => athletePlan(id).features.includes(feature))
 }
 
 /**

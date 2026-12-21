@@ -7,6 +7,10 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 21. Dezember 2026
 
+## Stand 21.12. — Bezahlweg-Prüfung D05
+
+Beleg: `docs/billing-audit.md`, `docs/billing-audit.json`. Korrigiert: Termin bleibt neben Pro/Elite nutzbar (F01), Trainer-Zuschuss bleibt bei Abruf-Fehler (F10). Vorgeschlagen, nicht umgesetzt (Edge Functions): Doppelkauf ohne Freischaltung und ohne Beendigung (F02, zuerst), Vormerkung bei Fehlschlag der Hochstufung (F03), Idempotenz (F05), Erstattungen (F06). Betreiber: B1–B11 im Bericht; Karenz bei Zahlungsverzug, Probezeit, Wortlaut der Auto-Hochstufung und RLS `test_definitions_insert_own` (nur nach Rückfrage).
+
 ## Stand 21.12. — Auftrag R13 (Entscheidungen des Betreibers) und Marktanalyse M1
 
 Belege: `docs/r13/entscheidungen-2026-12-21.md`, Marktanalyse auf Zweig `research/kydon-marktanalyse-m1` (`docs/marktanalyse/m1/`).
