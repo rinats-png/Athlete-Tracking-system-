@@ -21,6 +21,9 @@ scripts/pixel/pixel-messung.sh --pruefen      # 1. Vorprüfung, misst nichts, ä
 scripts/pixel/pixel-messung.sh                # 2. die ganze Messung (rund 40 Minuten)
 ```
 
+Gemeinsamer Startbefehl für alle Schritte (Einrichten, USB, Vorschau, Kamera, Modelle, Leistung, Export, Zusammenfassung):
+`scripts/pixel/start.sh hilfe`; Schritt für Schritt: [pixel-lenovo-anleitung.md](pixel-lenovo-anleitung.md).
+
 Wer vorher ohne Telefon sehen will, dass alles läuft: `scripts/pixel/pixel-messung.sh --simulation --kurz`
 (rund 3 Minuten, Chromium mit künstlicher Kamera, Bericht trägt den Stempel **«Simulation, kein Gerät»**).
 
@@ -247,3 +250,101 @@ Geprüft in der Entwicklungsumgebung (Prüffall `tests/pixelAblauf.spec.ts`, ohn
 Nur zur Einordnung, **nicht vorbereitet, nicht freigegeben**: Weg B (Adresse im Netz, z. B. HTTPS-Tunnel) und Weg C (echte
 Bereitstellung der Prüfversion) würden die App für andere Geräte (iPhone) erreichbar machen, haben aber Datenschutz-
 und Kostenfolgen und brauchen eine **gesonderte Freigabe**. Bis dahin: nur dieser Weg A.
+
+---
+
+## 11. Prüfung 21.12. (R13.22-P, Befund)
+
+Auftrag: Implementierung vollständig prüfen, Simulationslauf ohne Telefon, gemeinsamer Startbefehl für den Lenovo,
+Prüffall dafür. **Alles hier ist Simulation oder Attrappe. Kein Messwert vom Pixel.**
+
+### Vorher – Nachher
+
+| | Vorher (Stand 854400e) | Nachher (dieser Branch) |
+|---|---|---|
+| Startbefehl | zwei Skripte (`pixel-messung.sh`, `start-pixel-test.sh`), kein gemeinsamer Ablauf für alle Schritte | `scripts/pixel/start.sh` mit neun Befehlen und Trockenlauf |
+| Zusammenfassung | nur `bericht.md` | zusätzlich `zusammenfassung.md` mit offenen Punkten (`lib/zusammenfassung.mjs`) |
+| Prüffälle | `tests/pixelAblauf.spec.ts`: 9 Fälle | + `tests/pixelStartskript.spec.ts`: 22 Fälle |
+| Anleitung | `pixel-pruefung.md` (Ablauf), `r12/pixel-test-anleitung.md` (Hand) | + `pixel-lenovo-anleitung.md` (Schritt für Schritt, Lenovo) |
+| Datenordner ohne `/home/user` | fest auf `/home/user/kydon-daten` | `KYDON_DATEN`, sonst `~/kydon-daten`, wenn `/home/user` fehlt |
+
+### Befund je Teilfunktion
+
+| Teilfunktion | Befund | Geprüft wie | Ohne Gerät belegt? |
+|---|---|---|---|
+| Vorprüfung `--pruefen` | Ohne adb: Exit 3, Hinweis, nichts verändert. | Lauf hier | ja |
+| adb-Suche (`KYDON_ADB`, `adb`, `adb.exe`, Windows-Orte) | vorhanden; nimmt das adb, das ein Gerät sieht | Attrappe (`pixelAblauf`, `pixelStartskript`) | nur Attrappe |
+| Gerätezustände: nicht autorisiert, offline, mehrere, Seriennummer | in `start.sh` mit Attrappe geprüft; in `messung.mjs` gleiche Logik, nicht im Prüffall abgedeckt | `pixelStartskript` | nur Attrappe |
+| Modell, Chrome-Version, Bildschirm, Akku, Temperatur | Auswertung der Ausgaben an Beispieltexten geprüft; kein Gerätewert je gelesen | Parser-Tests | nein |
+| `adb reverse`/`forward`, Wachhalten, Rücknahme | Aufrufe und Rücknahme protokolliert | Attrappe | nein: Wirkung am Telefon ungeprüft |
+| Chrome Remote Debugging (`connectOverCDP`) | nur an lokalem Chromium | Attrappe | nein: Android-Chrome nie gesehen |
+| Prüfbau und Auslieferung | Bau und Server laufen; Header wie bei der Auslieferung | Simulation | ja |
+| Leistungstest (Modell × Rechenweg) | Simulation: fertig, Vorschlag lite · CPU · 640 × 480 | Simulation | nur Simulation |
+| GPU-Ausfall-Probe | Simulation: 1 WebGL-Kontext verloren, Rückfall auf CPU bestätigt. Nachbildung, kein echter Treiberfehler. | Simulation | nur Nachbildung |
+| Dauerlauf (Bildrate, JS-Heap) | Simulation: 16 Proben (verkürzt). Die Auswertung ist geprüft, die Werte nicht. | Simulation, Auswertungstests | Auswertung ja, Werte nein |
+| Öffnen/Schließen | Simulation: 3 von 3 Zyklen | Simulation | nur Simulation |
+| Front-/Rückkamera | Simulation: nur eine Kamera, als Warnung gemeldet | Simulation | nein |
+| Bewegungszählung | Simulation: keine Person im Bild, erkannt 0. Der Abschnitt meldet trotzdem «fertig»; die Begründung steht im Bericht. | Simulation | nein |
+| Akku, CPU-Druck, Temperatur | Schnittstellen laufen; Gerätewerte nicht | Simulation | nein |
+| Export (JSON/CSV der App) | Simulation: beide Dateien vorhanden | Simulation | ja |
+| Auswertung der Ziele (≥ 20 B/s, Speicher ≤ 0,25 MB/min) | in allen drei Zuständen geprüft (erreicht, nicht erreicht, nicht gemessen). Konstanten sind Vorschlag, siehe unten. | Prüffall | Logik ja, Werte nein |
+| Dashboard-Begleitdatei | Dashboard liest den Bericht ohne Änderung | Prüffall | ja |
+| Zusammenfassung (neu) | Offene Punkte, Aufgaben, nächster Schritt; Simulation bleibt «nicht gemessen» | Prüffall | ja |
+| Export (neu) | Repository wird als Ziel abgelehnt (Exit 2); Prüfsummen | Prüffall | ja |
+
+### Simulationslauf
+
+- Befehl: `scripts/pixel/pixel-messung.sh --simulation --kurz --ausgabe <Ordner> --ohne-fragen`. Ergebnis: **Exit 0**, etwa 2 Minuten 15 Sekunden.
+- Warnungen (erwartbar): «Kamerawechsel: nur eine Kamera» und «Kniebeugen: erkannt 0, keine Person im Bild».
+- Beide Ziele «nicht gemessen» mit Grund «Simulation, kein Gerät». Das ist richtig so.
+- Nicht ausgeführt: der volle Lauf mit Dauer von 6 Minuten (nur `--kurz`).
+
+### Testergebnisse
+
+| Prüfung | Ergebnis |
+|---|---|
+| `npm run lint` (Typprüfung) | bestanden |
+| `scripts/pixel/start.sh alles --trocken` | Exit 0, ruft kein adb auf |
+| `tests/pixelAblauf.spec.ts` (9 Fälle, Prüfbau mit künstlicher Kamera), erster Lauf | 9 bestanden |
+| `tests/pixelAblauf.spec.ts`, zweiter Lauf zusammen mit dem Startskript-Test | **8 bestanden, 1 fehlgeschlagen**: „Gerätepfad mit adb-Attrappe“ findet „Demo ansehen“ nicht (Timeout). Wiederholt reproduzierbar, auch allein. Nicht behoben, Prüffall nicht abgeschwächt. |
+| `tests/pixelStartskript.spec.ts` (22 Fälle) | 22 bestanden |
+
+Eingrenzung des fehlgeschlagenen Falls (Handprobe mit CDP-Chromium gegen den Prüfbau): Ohne Zusatzeinstellungen besteht der Ablauf.
+Mit Kamera-Erlaubnis und Blockade von `*.supabase.co` schlägt er fehl. Nur die Blockade der Schriftdomäne oder nur die
+Kamera-Erlaubnis allein läuft durch. Die App zeigt dann die englische Startseite statt der deutschen Oberfläche, obwohl
+die Sprache im Speicher steht. Vermutung: Die App wertet fehlgeschlagene Supabase-Anfragen beim Start anders aus. Ob der
+Fehler im Prüffall oder in der App liegt, ist offen. Für den Lenovo-Test ist das ohne Belang, weil dort echte Netzwerkanfragen laufen.
+Offener Punkt für den Entwickler: Prüffall so anpassen, dass die Supabase-Anfragen nicht blockiert werden, oder die App-Reaktion untersuchen.
+| `scanSecrets.mjs` | keine Zugangsdaten gefunden |
+| Vollständige Software-Testsuite | **nicht gelaufen** (nicht Teil dieses Auftrags) |
+
+### Befunde
+
+1. **Behoben:** `messung.mjs` und der Startbefehl setzten den Datenordner fest auf `/home/user/kydon-daten`. Auf dem Lenovo
+   gibt es diesen Ordner meist nicht. Jetzt gilt: `KYDON_DATEN`, sonst `/home/user/kydon-daten` wenn vorhanden, sonst `~/kydon-daten`.
+   Auf diesem Rechner bleibt der Standard gleich.
+2. **Behoben:** Läuft auf dem Port schon ein Server, antwortete er statt des eigenen Baus, und die Messung lief gegen
+   einen fremden Bau (Verletzung der Übereinstimmung von App und Prüfstand). `messung.mjs` bricht jetzt vor dem Bau mit
+   «Port … ist schon belegt» ab; Prüffall «Port-Schutz der Messung». Offen bleibt die Regel: Handablauf
+   (`start-pixel-test.sh`), `vorschau` und `leistung` nutzen alle Port 4173 und dürfen nicht gleichzeitig laufen.
+3. **Offen:** `scripts/pixel/install-wsl.sh` ruft `sudo apt-get` ohne Rückfrage auf. Das ist ein bestehendes Skript, das der
+   Nutzer bewusst startet. Der Startbefehl ruft es nicht auf. Die Entscheidung, ob es Rückfragen bekommen soll, liegt beim Betreiber.
+4. **Doppelt:** Die Gerätelogik steht in `messung.mjs` und in `start.sh`. Beide sind gleich, aber getrennt gepflegt.
+5. **Gerätepfad:** `adb.exe` unter WSL2 und der Modus «mirrored» sind nie gelaufen. Die Anleitung beschreibt sie, geprüft ist nichts davon.
+6. **Status-Aussage:** Der Satz «Smartphone-Vorbereitung nicht begonnen» steht im Repository nicht wörtlich. `docs/offen.md`
+   (Zeile zu R13.22-P) führt die Vorbereitung als vorhanden. Diese Prüfung bestätigt das: Implementierung und Anleitung
+   sind vorhanden. Gemessen wurde am Gerät noch nichts.
+
+### Auswertungskonstanten (Vorschlag, nicht festgelegt)
+
+Der Code nennt sie als `AUSWERTUNG` in `scripts/pixel/lib/bericht.mjs`, mit dem Hinweis «Festlegung der Auswertung».
+Sie gelten erst nach Entscheidung des Betreibers:
+
+- Bildrate: 20 Bilder/s, Median im Dauerlauf
+- Speicher: obere 95-%-Grenze der Steigung ≤ 0,25 MB/min
+- Dauerlauf mindestens 300 s; die ersten 60 s gelten als Einlauf
+
+### Noch am Gerät zu prüfen
+
+Siehe [pixel-lenovo-anleitung.md](pixel-lenovo-anleitung.md). Kurz: `einrichten`, `usb` (mit WSL2-Netzwerk «mirrored»),
+`vorschau --nur-bau`, `kamera` (Sichtprüfung), `leistung`, `export`, `zusammenfassung`. Erst `--trocken`, dann echt.
