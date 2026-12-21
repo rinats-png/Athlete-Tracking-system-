@@ -133,6 +133,7 @@ button {
   align-items: center;
   gap: 12px;
   margin: 0;
+  line-height: 1.25;
   color: var(--green-eyebrow);
   font-size: 12px;
   text-transform: uppercase;
@@ -280,6 +281,7 @@ ol.steps li::before {
 
 .brand--small {
   gap: 7px;
+  min-height: 0;
 }
 
 .brand--small .brand__signet {
@@ -588,7 +590,9 @@ ol.steps li::before {
 .strip a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  /* Tippfläche ≥ 44 px, ohne die Zeile zu verlängern */
+  padding: 13px 0;
+  margin: -13px 0;
   color: var(--green-link);
   font-weight: 700;
   font-size: 15px;
@@ -755,20 +759,35 @@ ol.steps li::before {
 .graph input[type='range'] {
   accent-color: #197744;
   width: 100%;
-  margin: 26px 0 14px;
+  display: block;
+  margin: 12px 0 0;
+  padding: 14px 0;
+  height: 44px;
   cursor: pointer;
-  min-height: 44px;
 }
 
 #verdict {
   display: block;
-  min-height: 1.4em;
+  min-height: 20px;
 }
 
 /* ---------- Leitstand ---------- */
 
+.coach {
+  position: relative;
+  overflow: hidden;
+  border-radius: 34px;
+  padding: 9% 8%;
+  background: linear-gradient(150deg, #ded6c9, #c4d6c6);
+}
+
 .coach .glass {
   min-height: 250px;
+}
+
+.coach .brand--small .brand__word {
+  width: 67px;
+  margin-top: 0.7px;
 }
 
 .switch {
@@ -869,6 +888,10 @@ ol.steps li::before {
   border-top: 1px solid #212c251e;
 }
 
+.free .btn {
+  margin-top: 18px;
+}
+
 .tier b {
   font-size: 21px;
   letter-spacing: -0.045em;
@@ -876,6 +899,7 @@ ol.steps li::before {
 
 .tier p {
   margin: 0;
+  font-size: 16px;
 }
 
 /* ---------- Merch (nur Status) ---------- */
@@ -891,16 +915,15 @@ ol.steps li::before {
 /* ---------- FAQ ---------- */
 
 details {
-  padding: 22px 0;
   border-top: 1px solid #212c251e;
 }
 
+/* Abstand liegt auf der Zeile selbst: die ganze Fläche ist Tippziel (≥ 44 px) */
 summary {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  min-height: 44px;
-  align-items: center;
+  padding: 22px 0;
   cursor: pointer;
   font-size: 19px;
   font-weight: bold;
@@ -922,7 +945,11 @@ details[open] summary::after {
 
 details p {
   font-size: 16px;
-  margin: 7px 0 0;
+  margin: -15px 0 22px;
+}
+
+#fragen .split {
+  align-items: start;
 }
 
 /* ---------- Abschluss ---------- */
@@ -981,31 +1008,32 @@ details p {
 /* ---------- Fuß ---------- */
 
 .site-footer {
-  display: grid;
-  gap: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
   padding: 64px 0;
   font-size: 15px;
+  line-height: 1.25;
 }
 
-.site-footer__claim {
-  margin: 0;
-  font-size: 14px;
+.site-footer__nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 34px;
 }
 
 .site-footer__legal {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 22px;
+  display: grid;
+  gap: 14px;
 }
 
-.site-footer__legal a,
-.site-footer__legal button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+/* Tippfläche ≥ 44 px, ohne die Zeilenabstände der Referenz zu ändern */
+.site-footer a:not(.brand),
+.site-footer button {
+  justify-self: start;
   min-width: 44px;
-  color: var(--green-link);
-  font-weight: 700;
+  padding: 13px 0;
+  margin: -13px 0;
 }
 
 dialog {
@@ -1392,14 +1420,15 @@ dialog::backdrop {
   }
 
   .week,
-  .coach .glass,
+  .coach,
   .graph,
   .free,
   .closing__inner {
     border-radius: 22px;
   }
 
-  .week {
+  .week,
+  .coach {
     padding: 14px;
   }
 
@@ -1475,9 +1504,18 @@ dialog::backdrop {
   }
 
   .site-footer {
-    gap: 14px;
+    flex-wrap: wrap;
+    gap: 22px;
     padding: 40px 0;
     font-size: 13px;
+  }
+
+  .site-footer > .brand {
+    width: 100%;
+  }
+
+  .site-footer__nav {
+    gap: 12px 17px;
   }
 
   .site-nav.open {
@@ -1493,6 +1531,29 @@ dialog::backdrop {
   .frame,
   .sports img {
     transition: none;
+  }
+}
+
+/* Schmale Bildschirme: Schaltfläche optisch 40 px wie in der Referenz, Tippfläche 44 px */
+@media (max-width: 760px) {
+  .block .btn,
+  .closing .btn {
+    position: relative;
+    isolation: isolate;
+    background: none;
+    padding: 10px 15px;
+    font-size: 13px;
+    margin: 16px 0 -2px;
+  }
+
+  .block .btn::before,
+  .closing .btn::before {
+    content: '';
+    position: absolute;
+    inset: 2px 0;
+    z-index: -1;
+    border-radius: 60px;
+    background: var(--action);
   }
 }
 
