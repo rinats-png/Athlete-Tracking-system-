@@ -1,0 +1,50 @@
+id;titel;url;veroeffentlicht;abgerufen;geo;methodik;einschraenkung;stufe;verwendet_in
+S01;Hevy – Preisvergleich;https://www.hevyapp.com/hevy-pricing-comparison/;U;21.12.2026;global;Herstellerseite, Preisangaben;Anbieterangabe, Preise je Region verschieden;D;Hevy
+S02;Hevy Help – Pro-Abo;https://help.hevyapp.com/hc/en-us/articles/35119778922263-Hevy-Pro-Subscription-How-to-get-Pro-and-What-Does-It-Include;U;21.12.2026;global;Hilfeseite des Anbieters;Anbieterangabe;D;Hevy
+S03;Hevy – App Store-Seite;https://apps.apple.com/app/id1458862350;U;21.12.2026;mehrere Storefronts;Store-Listing;Preise regionsabhängig, Bewertungszahlen nicht erfasst;D;Hevy
+S04;Hevy – Launch-Pressemitteilung (Berlin, 16.11.2019);https://www.hevyapp.com/launch-press-release/;16.11.2019;21.12.2026;global;Herstellerpressemitteilung;Gründungsdatum laut Hersteller;D;Hevy
+S05;Hevy – Umsatzbericht (obj.ca);https://obj.ca/fitness-app-entrepreneur-pumped-by-hevys-progress-to-2m-in-annual-revenue;U;21.12.2026;global;Presseartikel mit Gründerangabe;Jahresumsatz nicht unabhängig geprüft;C;Hevy
+S06;SensAI – Preisvergleich Fitness-Apps 2026;https://www.sensai.fit/blog/fitness-app-pricing-free-tier-comparison;2026;21.12.2026;global;Wettbewerber-Blog;Herausgeber verkauft eigene App;C;Hevy, Strong, Fitbod
+S07;Alpha Progression – Startseite;https://alphaprogression.com/en;U;21.12.2026;global;Herstellerseite;Anbieterangabe;D;Alpha Progression
+S08;Alpha Progression – App Store-Seite;https://apps.apple.com/us/app/gym-workout-alpha-progression/id1462277793;U;21.12.2026;US;Store-Listing;Monats-/Jahrespreis US;D;Alpha Progression
+S09;Fitbod – App Store-Seite;https://apps.apple.com/us/app/fitbod-gym-fitness-planner/id1041517543;U;21.12.2026;mehrere Storefronts;Store-Listing;Preise stark schwankend je Storefront;D;Fitbod
+S10;Trainerize – Preise (Capterra);https://www.capterra.com/p/140262/Trainerize/pricing/;2026;21.12.2026;global;Bewertungsportal;Vendor-Angaben widersprüchlich;C;Trainerize
+S11;ABC Trainerize – Preise (G2);https://www.g2.com/products/abc-trainerize/pricing;U;21.12.2026;global;Bewertungsportal;widerspricht S10 bei Gratis-Stufe;C;Trainerize
+S12;JEFIT – Elite-Seite;https://www.jefit.com/elite;U;21.12.2026;global;Herstellerseite;Anbieterangabe;D;JEFIT
+S13;JEFIT – App Store-Seite;https://apps.apple.com/us/app/id449810000;U;21.12.2026;US;Store-Listing;Jahrespreis laut Store;D;JEFIT
+S14;JuggernautAI – App Store-Seite;https://apps.apple.com/us/app/-/id1515756471;U;21.12.2026;US;Store-Listing;Monatspreis US;D;JuggernautAI
+S15;JuggernautAI – Aggregator (aigearbase);https://aigearbase.com/tool/juggernautai;U;21.12.2026;global;Verzeichnis;Drittangabe;C;JuggernautAI
+S16;JuggernautAI – Aggregator (subger);https://subger.com/en/service/juggernaut-ai;U;21.12.2026;global;Preisaggregator;Eigene Angabe: nicht Live-Preis;E;JuggernautAI
+S17;RP Hypertrophy – App Store-Seite;https://apps.apple.com/us/app/rp-hypertrophy/id1555614554;U;21.12.2026;mehrere Storefronts;Store-Listing;Versionen 2025/2026 gemischt;D;RP Hypertrophy
+S18;Caliber – App Store-Seite;https://apps.apple.com/us/app/caliber/id1482405410;U;21.12.2026;US;Store-Listing;Preise je Storefront;D;Caliber
+S19;BarBend – Caliber-Test;https://barbend.com/caliber-fitness-app-review/;2026;21.12.2026;US;Fachmagazin-Test;Einzelne Testperson;C;Caliber
+S20;TechCrunch – Caliber Seed 2,2 Mio. USD;https://techcrunch.com/2020/10/13/caliber-with-2-2-million-in-seed-funding-launches-a-fitness-coaching-platform;13.10.2020;21.12.2026;US;Presseberichterstattung zu Finanzierung;Beträge laut Meldung;C;Caliber
+S21;Dr. Muscle – App Store-Seite;https://apps.apple.com/us/app/id1073943857;U;21.12.2026;US, CA;Store-Listing;Monats- und Jahrespreis je Storefront;D;Dr. Muscle
+S22;Dr. Muscle – Gratis-Plan;https://dr-muscle.com/free-plan/;U;21.12.2026;global;Herstellerseite;Anbieterangabe;D;Dr. Muscle
+S23;Gymverse – App Store-Seite;https://apps.apple.com/us/app/gymverse-gym-workout-planner/id1048454034;U;21.12.2026;US;Store-Listing;In-App-Käufe ohne klare Abrechnungsperiode;D;Gymverse
+S24;HotelGyms – Gymverse-Test;https://www.hotelgyms.com/blog/gymverse-fitness-app-review;U;21.12.2026;global;Drittmeinung;Preisangaben möglicherweise veraltet;C;Gymverse
+S25;TechCrunch – Future Series B 24 Mio. USD;https://techcrunch.com/?p=2061587;U;21.12.2026;US;Presseberichterstattung;Datum nicht bestätigt;C;Future
+S26;PRNewswire – Future Series A 8,5 Mio. USD (Kleiner Perkins);https://prnewswire.com/news-releases/future-raises-8-5m-in-series-a-funding-led-by-kleiner-perkins-to-digitize-the-personal-training-experience-300855734.html;U;21.12.2026;US;Pressemitteilung;Beträge laut Pressemitteilung;B;Future
+S27;Everfit – Preise (Capterra);https://capterra.com/p/202837/Everfit/pricing/;2026;21.12.2026;global;Bewertungsportal;Vendor-Angaben uneinheitlich;C;Everfit
+S28;Trainerize – Everfit-Vergleich;https://www.trainerize.com/blog/everfit-review/;U;21.12.2026;global;Wettbewerber-Blog;Konkurrent verfasst Text;D;Everfit, Trainerize
+S29;TrainHeroic – Preisseite;https://trainheroic.com/?p=153;U;21.12.2026;global;Herstellerseite;Anbieterangabe;D;TrainHeroic
+S30;FitBudd – TrainHeroic-Kosten;https://www.fitbudd.com/post/how-much-does-trainheroic-costs;U;21.12.2026;global;Drittblog;Höhere Stufen nur Drittangabe;C;TrainHeroic
+S31;TrueCoach – Preise (Capterra);https://www.capterra.com/p/155784/truecoach/pricing/;U;21.12.2026;global;Bewertungsportal;Preise uneinheitlich;C;TrueCoach
+S32;G2 – TrueCoach/Xplor Preise;https://www.g2.com/products/truecoach/pricing;U;21.12.2026;global;Bewertungsportal;Eigentümer Xplor Technologies laut G2;C;TrueCoach
+S33;Subger – Freeletics Übersicht;https://subger.com/en/service/freeletics;U;21.12.2026;global;Preisaggregator;Fehler auf Seite erkennbar;E;Freeletics
+S34;Trustpilot – Freeletics;https://www.trustpilot.com/review/freeletics.com;U;21.12.2026;global;Nutzerbewertungen;Einzelberichte, keine Repräsentativität;C;Freeletics
+S35;Welcome to the Jungle – EGYM;https://app.welcometothejungle.com/companies/EGYM;U;21.12.2026;global;Arbeitgeberprofil;Finanzdaten dort Drittangabe;C;EGYM
+S36;EGYM – Series G 200 Mio. USD;https://egym.com/us/series-g-200-million-dollars;09.2024;21.12.2026;global;Pressemitteilung;Herstellerangabe;B;EGYM
+S37;Capterra – Virtuagym;https://www.capterra.co.uk/software/132191/virtuagym;U;21.12.2026;global;Bewertungsportal;Preis ohne Abrechnungsperiode;C;Virtuagym
+S38;CB Insights – Virtuagym;https://www.cbinsights.com/company/virtuagym;U;21.12.2026;global;Datenbank;Gründungsjahr Drittangabe;C;Virtuagym
+S39;Magicline – Über uns;https://www.magicline.com/en/about-magicline;U;21.12.2026;DE;Herstellerseite;Marktposition Herstelleraussage;D;Magicline
+S40;Sport Alliance – Magicline Launch;https://sportalliance.com/en/press/sport-alliance-launches-magicline-worldwide;U;21.12.2026;global;Pressemitteilung;Herstelleraussage;D;Magicline
+S41;Dealroom – Deload Seed;https://dealroom.co/news/166194-uvu-linked-startup-deload-raises-seed-round-for-ai-personal-training-pla/;10.2026;21.12.2026;US;Finanzierungsmeldung;Betrag nicht genannt;C;Neue Anbieter
+S42;FITT Insider – VEYR £1 Mio.;https://insider.fitt.co/press-release/ai-powered-fitness-app-veyr-launches-1-million-funding-round-to-build-the-future-of-personalised-training/;27.07.2026;21.12.2026;UK;Pressemitteilung;Herstellerangabe;D;Neue Anbieter
+S43;AthleTech News – Stamina Seed 2 Mio. USD;https://athletechnews.com/triathlon-training-app-stamina-raises-2-million-backed-by-olympic-champion/;18.11.2026;21.12.2026;UK;Fachmeldung;Herstellerangabe;C;Neue Anbieter
+S44;BetaKit – Train Fitness 2,5 Mio. USD;https://betakit.com/train-fitness-closes-2-5-million-usd-to-expand-automatic-workout-tracking-app-for-strength-training.md;U;21.12.2026;CA;Fachmeldung;Datum nicht bestätigt;C;Train Fitness
+S45;TechCrunch – Freeletics Series B 2020;https://techcrunch.com/2020/09/23/ai-powered-fitness-app-freeletics-scores-25m-series-b;23.09.2020;21.12.2026;global;Presseberichterstattung;Beträge laut Meldung;C;Freeletics
+S46;TechCrunch – CoPilot 6,3 Mio. USD;https://techcrunch.com/2023/10/04/copilot-app-pairs-users-with-one-on-one-remote-fitness-coaches-raises-6-3m;04.10.2023;21.12.2026;US;Presseberichterstattung;Status 2026 nicht geprüft;C;Neue Anbieter
+S47;Refresh Miami – Altis Seed 10,5 Mio. USD;https://refreshmiami.com/news/altis-of-fort-lauderdale-an-ai-powered-personal-trainer-closes-10-5m-seed-round/;U;21.12.2026;US;Fachmeldung;Datum und Betrag widersprüchlich;C;Neue Anbieter
+S48;Seedtable – Personal-Training-Startups 2026;https://seedtable.com/best-personal-training-startups;2026;21.12.2026;global;Listing;Auswahlkriterien unklar;C;Neue Anbieter
+S49;Capterra – Hevy Coach Preise;https://www.capterra.com/p/10015732/Hevy-Coach/pricing/;2026;21.12.2026;global;Bewertungsportal;Preis nicht ausgelesen;C;Hevy
