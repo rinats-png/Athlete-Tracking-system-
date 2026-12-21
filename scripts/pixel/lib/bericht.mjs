@@ -29,6 +29,12 @@ export const AUSWERTUNG = {
    * «nicht erreicht» – auch wenn Wachstum nur nicht ausgeschlossen ist (der Grund sagt es).
    */
   speicherToleranzMbMin: 0.25,
+  /** Netz-aus-Lauf: mindestens so viele Bildraten-Ablesungen bei Flugmodus, sonst «fehlgeschlagen». */
+  offlineMinProben: 6,
+  /** Drosselung (Indiz): Bildrate im letzten Drittel unter diesem Anteil des ersten Drittels. */
+  drosselungSchwelle: 0.8,
+  /** Android-Thermalstatus (0 keiner … 6 Abschaltung): ab dieser Stufe gilt der Abfall als auffällig. */
+  thermalAuffaellig: 2,
 }
 
 const zahl = (v) => typeof v === 'number' && Number.isFinite(v)
@@ -168,6 +174,115 @@ export function bewerteZiele(lauf) {
 }
 
 // ---------------------------------------------------------------------------
+// Zusatzauswertung (R13.22-P, Erweiterung): Drosselung, Stabilität, Energie, Beschleunigung, Netz-aus.
+// Alle Funktionen sind rein. Fehlt eine Eingabe, steht «nicht bewertbar» bzw. «nicht gemessen», nie ein Schätzwert.
+
+/** Drosselung als Indiz: Bildrate im letzten Drittel gegen das erste Drittel (nach dem Einlauf). */
+export function drosselungAus(proben, einlaufS = AUSWERTUNG.speicherEinlaufS) {
+  const nach = proben.filter((p) => p.t >= einlaufS && zahl(p.fps))
+  const thermal = proben.map((p) => p.thermal).filter(zahl)
+  const thermalMax = thermal.length ? Math.max(...thermal) : null
+  const thermalText = thermalMax == null ? 'Temperaturstatus nicht gelesen' : `höchster Temperaturstatus ${thermalMax}`
+  if (nach.length < 6) return { verhaeltnis: null, thermalMax, anzeichen: 'nicht bewertbar', grund: `zu wenig Bildraten-Ablesungen nach dem Einlauf (${nach.length} von mindestens 6)` }
+  const t0 = nach[0].t
+  const t1 = nach[nach.length - 1].t
+  const drittel = (t1 - t0) / 3
+  const m1 = median(nach.filter((p) => p.t < t0 + drittel).map((p) => p.fps))
+  const m2 = median(nach.filter((p) => p.t >= t1 - drittel).map((p) => p.fps))
+  if (!m1 || m2 == null) return { verhaeltnis: null, thermalMax, anzeichen: 'nicht bewertbar', grund: 'erstes Drittel ohne Bildrate' }
+  const verhaeltnis = runde(m2 / m1, 2)
+  if (verhaeltnis >= AUSWERTUNG.drosselungSchwelle) {
+    return { verhaeltnis, thermalMax, anzeichen: 'kein Abfall erkennbar', grund: `Verhältnis letztes zu erstem Drittel ${verhaeltnis}; ${thermalText}` }
+  }
+  const warm = thermalMax != null && thermalMax >= AUSWERTUNG.thermalAuffaellig
+  return {
+    verhaeltnis,
+    thermalMax,
+    anzeichen: warm ? 'Abfall bei erhöhtem Temperaturstatus (Drosselung wahrscheinlich)' : 'Abfall ohne erhöhten Temperaturstatus (Ursache offen)',
+    grund: `Verhältnis ${verhaeltnis}; ${thermalText}. Indiz, kein Nachweis einer Drosselung`,
+  }
+}
+
+/** Stabilität über die Dauer: Lücken in der Bildrate (Proben ohne Wert) und Fehlermeldungen der App. */
+export function stabilitaetAus(proben, einlaufS = AUSWERTUNG.speicherEinlaufS, fehlerCodes = []) {
+  const nach = proben.filter((p) => p.t >= einlaufS)
+  let luecken = 0
+  let laengste = 0
+  let lauf = 0
+  for (const p of nach) {
+    if (zahl(p.fps)) {
+      if (lauf > 0) luecken++
+      lauf = 0
+    } else {
+      lauf++
+      laengste = Math.max(laengste, lauf)
+    }
+  }
+  if (lauf > 0) luecken++
+  return {
+    proben: nach.length,
+    lueckenProben: nach.filter((p) => !zahl(p.fps)).length,
+    luecken,
+    laengsteLueckeProben: laengste,
+    fehler: fehlerCodes.length,
+    fehlerCodes: [...new Set(fehlerCodes)],
+  }
+}
+
+/**
+ * Energie, soweit von außen lesbar. `bs` = batterystats-Werte (seit Zurücksetzen), `ladend` = Gerät hing am Kabel.
+ * Am Kabel ist kein Verbrauch ablesbar: dann steht «verwertbar: false» und der Grund.
+ */
+export function energieAus(proben, bs, ladend) {
+  const strom = proben.map((p) => p.stromMa).filter(zahl)
+  const leistung = proben.filter((p) => zahl(p.stromMa) && zahl(p.spannungV)).map((p) => Math.abs(p.stromMa) * p.spannungV)
+  const verwertbar = ladend !== true
+  let grund = ''
+  if (!verwertbar) grund = 'am Kabel: Stromwerte zeigen Laden, nicht Verbrauch; mAh der Statistik nur als Richtwert'
+  else if (!strom.length) grund = 'Strom nicht lesbar (/sys/class/power_supply nicht freigegeben)'
+  return {
+    stromMedianMa: strom.length ? runde(median(strom), 1) : null,
+    stromProben: strom.length,
+    leistungMedianMw: leistung.length ? runde(median(leistung), 0) : null,
+    chromeMah: bs?.mahApp ?? null,
+    gesamtMah: bs?.mahGesamt ?? null,
+    verwertbar,
+    grund,
+  }
+}
+
+/** Tatsächlich verwendeter Rechenweg aus der Laufzeit der App (letzter Durchgang), nicht aus der Vorgabe. */
+export function beschleunigungAus(durchgang) {
+  if (!durchgang?.delegate) return { tatsaechlich: null, art: 'Laufzeit der App', grund: 'kein Durchgang mit Rechenweg gespeichert' }
+  const rueckfaelle = durchgang.rueckfaelle ?? 0
+  const tatsaechlich = durchgang.delegate === 'GPU' ? 'GPU' : 'CPU'
+  let grund = 'Erkennung lief auf der CPU (laut App gewählt)'
+  if (tatsaechlich === 'GPU') grund = 'Erkennung lief auf der GPU (laut App am Ende des Durchgangs)'
+  if (tatsaechlich === 'CPU' && rueckfaelle > 0) {
+    grund = `Rückfall von GPU auf CPU (${rueckfaelle} Meldung(en) «fallback»${durchgang.gpuError ? `; Grund: ${String(durchgang.gpuError).slice(0, 120)}` : ''})`
+  }
+  return { tatsaechlich, art: 'Laufzeit der App', grund }
+}
+
+/**
+ * Netz-aus-Lauf: war der Flugmodus an, hat die Kamera ohne Netz Bilder gezählt, und hat der Netzwächter
+ * alle Anfragen der Seite nach außen abgewiesen? `o`: { flugmodusAn, flugmodusAus, netzWaechter, fpsProben, versucheImFenster, blockiertImFenster }.
+ */
+export function bewerteOffline(o) {
+  if (!o.flugmodusAn) return { status: 'übersprungen', grund: 'Flugmodus wurde nicht eingeschaltet' }
+  if (!o.netzWaechter) return { status: 'nicht bestätigt', grund: 'Netzwächter nicht setzbar: Netzfreiheit ist nicht belegt' }
+  const proben = (o.fpsProben ?? []).filter(zahl)
+  if (proben.length < AUSWERTUNG.offlineMinProben) {
+    return { status: 'fehlgeschlagen', grund: `Kamera ohne Netz zu wenig Bildraten-Ablesungen (${proben.length} von mindestens ${AUSWERTUNG.offlineMinProben})` }
+  }
+  const aus = o.flugmodusAus ? '' : '; Flugmodus nach dem Lauf nicht bestätigt'
+  return {
+    status: 'fertig',
+    grund: `Median ${runde(median(proben), 1)} B/s über ${proben.length} Ablesungen bei Flugmodus; Anfragen der Seite nach außen im Fenster: ${o.versucheImFenster ?? 0}, davon ${o.blockiertImFenster ?? 0} vom Netzwächter abgewiesen${aus}`,
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Flache Messwertliste (Grundlage von CSV und Dashboard)
 
 /** Aus den Abschnitten die einzelnen Messwerte: { abschnitt, kennzahl, wert, einheit, n, hinweis }. */
@@ -222,6 +337,30 @@ export function messwerteAus(b) {
   }
   const g = b.abschnitte.gpu_ausfall
   if (g?.ergebnis) add('gpu_ausfall', 'rueckfall_auf_cpu', g.ergebnis.rueckfallAufCpu ? 1 : 0, '', null, 'WebGL gesperrt (Nachbildung), kein echter GPU-Verlust')
+  const z = dl?.zusatz
+  if (z) {
+    add('dauerlauf', 'latenz_median', runde(z.latenz?.median, 1), 'ms', null, 'App-Telemetrie: Aufnahme bis Ende der Verarbeitung')
+    add('dauerlauf', 'latenz_p95', runde(z.latenz?.p95, 1), 'ms')
+    add('dauerlauf', 'verarbeitung_max', runde(z.verarbeitungMax, 1), 'ms', null, 'App-Telemetrie: Zeit je Bild im Durchgang')
+    add('dauerlauf', 'drosselung_verhaeltnis', z.drosselung?.verhaeltnis, 'Verhältnis', null, z.drosselung?.anzeichen)
+    add('dauerlauf', 'temperatur_min', z.temperatur?.min, '°C', null, 'von außen (adb), nur mit Kabel')
+    add('dauerlauf', 'temperatur_max', z.temperatur?.max, '°C', null, 'von außen (adb), nur mit Kabel')
+    add('dauerlauf', 'thermal_max', z.drosselung?.thermalMax, 'Stufe 0–6', null, 'Android-Thermalstatus (dumpsys thermalservice)')
+    add('dauerlauf', 'bildluecken', z.stabilitaet?.luecken, 'Lücken', null, `längste Lücke ${z.stabilitaet?.laengsteLueckeProben ?? '–'} Proben`)
+    add('dauerlauf', 'app_fehlermeldungen', z.stabilitaet?.fehler, 'Meldungen', null, (z.stabilitaet?.fehlerCodes ?? []).join(', '))
+    add('energie', 'strom_median', z.energie?.stromMedianMa, 'mA', z.energie?.stromProben, z.energie?.grund)
+    add('energie', 'leistung_median', z.energie?.leistungMedianMw, 'mW', null, z.energie?.verwertbar ? 'aus Strom × Spannung, nur ohne Kabel verwertbar' : 'am Kabel: nicht verwertbar')
+    add('energie', 'chrome_mah', z.energie?.chromeMah, 'mAh', null, 'Android-Batteriestatistik seit Zurücksetzen (dumpsys batterystats)')
+    add('energie', 'gesamt_mah', z.energie?.gesamtMah, 'mAh', null, 'Android-Batteriestatistik, alle Verbraucher')
+    add('beschleunigung', 'tatsaechlich', z.beschleunigung?.tatsaechlich, '', null, z.beschleunigung?.grund)
+  }
+  const off = b.abschnitte.offline
+  if (off?.ergebnis) {
+    add('offline', 'fps_median', off.ergebnis.fpsMedian, 'B/s', off.ergebnis.proben, off.bewertung?.grund)
+    add('offline', 'abgewiesene_anfragen', off.ergebnis.blockiertImFenster, 'Anfragen', null, 'Netzwächter: Seite nach außen, nur Hostnamen')
+  }
+  add('lauf', 'anzeige', b.anzeige ?? 'Browser-Tab', '', null, 'Browser-Tab und installierte PWA werden getrennt ausgewiesen')
+  if (b.netz) add('netz', 'versuche_nach_aussen', b.netz.versuche, 'Anfragen', null, b.netz.aktiv ? `abgewiesen: ${b.netz.blockiert}; Hosts: ${(b.netz.hosts ?? []).join(', ') || 'keine'}` : 'Netzwächter nicht gesetzt')
   return m
 }
 
@@ -278,7 +417,8 @@ export function alsMarkdown(b) {
   L.push(`- Zeit: ${b.gestartet} bis ${b.beendet ?? 'unvollständig'}`)
   const g = b.geraet ?? {}
   L.push(`- Gerät: ${g.modell ?? 'unbekannt'} · Android ${g.android ?? '?'} · Chrome ${g.chrome ?? '?'} · GPU ${g.gpu ?? '?'}`)
-  L.push(`- App: ${b.build?.app_version ?? '?'} · Commit ${b.build?.git ?? '?'}${b.build?.git_unsauber ? ' (mit lokalen Änderungen)' : ''} · Bau-Hash ${b.build?.dist_hash ?? '?'}`, '')
+  L.push(`- App: ${b.build?.app_version ?? '?'} · Commit ${b.build?.git ?? '?'}${b.build?.git_unsauber ? ' (mit lokalen Änderungen)' : ''} · Bau-Hash ${b.build?.dist_hash ?? '?'}`)
+  L.push(`- Anzeige: ${b.anzeige ?? 'Browser-Tab'} (getrennt von der installierten PWA; siehe Kennzeichnung oben)`, '')
   L.push('## Entwicklungsziele', '', '| Ziel | Wert | Status | Begründung |', '|---|---|---|---|')
   for (const z of b.ziele) L.push(`| ${z.text} | ${z.wert == null ? '–' : `${z.wert} ${z.einheit}`} | **${z.status}** | ${z.grund || ''} |`)
   L.push('', '## Abschnitte', '', '| Abschnitt | Stand | Anmerkung |', '|---|---|---|')
@@ -304,6 +444,32 @@ export function alsMarkdown(b) {
     L.push('', '## Aufforderungen an den Betreiber (Zeitmarken)', '')
     for (const h of b.handlungen) L.push(`${h.nr}. ${h.zeit} – ${h.text}`)
   }
+  const z = b.abschnitte.dauerlauf?.zusatz
+  if (z) {
+    L.push('', '## Energie, Temperatur und Stabilität (Dauerlauf)', '')
+    L.push(`- Latenz (Aufnahme bis Ende der Verarbeitung, App-Telemetrie): Median ${fmt(z.latenz?.median)} ms, P95 ${fmt(z.latenz?.p95)} ms. Verarbeitung je Bild: Median ${fmt(z.verarbeitungMedian)} ms, Maximum ${fmt(z.verarbeitungMax)} ms.`)
+    L.push(`- Temperatur (Akku, adb): ${z.temperatur?.min == null ? 'nicht gelesen' : `${fmt(z.temperatur.min)} bis ${fmt(z.temperatur.max)} °C`}. Thermalstatus: ${z.drosselung?.thermalMax ?? 'nicht gelesen'}.`)
+    L.push(`- Drosselung: ${z.drosselung?.anzeichen ?? 'nicht bewertet'}. ${z.drosselung?.grund ?? ''}`)
+    L.push(`- Stabilität: ${z.stabilitaet?.luecken ?? '–'} Lücke(n) in der Bildrate (${z.stabilitaet?.lueckenProben ?? '–'} Proben ohne Wert, längste ${z.stabilitaet?.laengsteLueckeProben ?? '–'}); App-Meldungen: ${z.stabilitaet?.fehler ?? '–'}${(z.stabilitaet?.fehlerCodes ?? []).length ? ` (${z.stabilitaet.fehlerCodes.join(', ')})` : ''}.`)
+    L.push(`- Energie: ${z.energie?.grund || 'ohne Kabel verwertbar'}. Strom median ${z.energie?.stromMedianMa == null ? 'nicht gelesen' : `${fmt(z.energie.stromMedianMa, 1)} mA`}, Leistung median ${z.energie?.leistungMedianMw == null ? 'nicht gelesen' : `${fmt(z.energie.leistungMedianMw, 0)} mW`}. Android-Statistik: Chrome ${z.energie?.chromeMah == null ? 'nicht gelesen' : `${fmt(z.energie.chromeMah, 2)} mAh`}, gesamt ${z.energie?.gesamtMah == null ? 'nicht gelesen' : `${fmt(z.energie.gesamtMah, 2)} mAh`}.`)
+    L.push('- Speicher: siehe Dauerlauf oben (nur JS-Heap der Seite; PSS des Chrome-Prozesses per adb, Abstand 30 s).')
+  }
+  const be = z?.beschleunigung
+  if (be) L.push('', '## Hardwarebeschleunigung (Laufzeit)', '', `- Tatsächlich verwendet: **${be.tatsaechlich ?? 'nicht gelesen'}**. ${be.grund}`, '- Die Leistungstest-Zeilen oben zeigen nur den angeforderten Rechenweg («Weg»), nicht den verwendeten.')
+  const off = b.abschnitte.offline
+  if (off && off.status !== 'übersprungen') {
+    L.push('', '## Netz aus (Offline-Lauf)', '', `- Stand: **${off.status}**. ${off.bewertung?.grund ?? off.anmerkung ?? ''}`)
+  }
+  if (b.netz) {
+    L.push('', '## Netzprotokoll der Seite', '')
+    L.push(b.netz.aktiv ? `- Anfragen der Seite nach außen: ${b.netz.versuche} (alle abgewiesen). Hosts (nur Namen): ${(b.netz.hosts ?? []).join(', ') || 'keine'}. Lokale Anfragen: ${b.netz.lokal ?? 0}.` : '- Netzwächter nicht gesetzt: keine Aussage über Netzverkehr der Seite.')
+    L.push('- Erfasst nur Anfragen der Seite. Hintergrunddienste von Chrome und Android sind nicht erfasst.')
+  }
+  L.push('', '## Nicht von außen messbar (Stand dieses Laufs)', '')
+  L.push('- Temperatur des Prozessors/der Grafik (nur Akku und Thermalstatus lesbar), Taktfrequenzen, Speicher der Erkennungslaufzeit (WebAssembly).')
+  L.push('- Energie ohne Kabel: der Lauf hängt am Kabel; Entladewerte brauchen einen zweiten Lauf ohne Kabel (von Hand).')
+  L.push('- Netzverkehr des Betriebssystems und von Chrome (Hintergrund): nicht erfasst.')
+  L.push('- Die Werte gelten für dieses Gerät und diese Chrome-Fassung; kein Nachweis für andere Telefone.')
   L.push('', '## Grenzen dieser Messung', '', '- Bildrate und Speicher gelten für dieses eine Gerät, diese Chrome-Fassung, diese Umgebung (Kabel, Raum, Akkustand).', '- Der JS-Heap enthält nicht den Speicher der Erkennungslaufzeit (WebAssembly) und der Grafik; der Chrome-Gesamtwert (PSS) kommt nur mit adb, ungeprüft auf dem Gerät.', '- Temperatur liefert der Browser nicht; die Werte von adb gibt es nur bei Kabel, und das lädt das Gerät.', '- Die Zählung bei Bewegung beruht auf der Zahl, die der Betreiber nennt; ohne Antwort gilt die Vorgabe (so gekennzeichnet).', '- Keine wissenschaftliche Validierung; kein Nachweis für andere Personen, Telefone oder Perspektiven.', '')
   return L.join('\n')
 }
@@ -328,7 +494,7 @@ export function alsModelleBericht(b) {
   if (k) {
     eintraege.push({
       verfahren: 'mediapipe-lite-gpu (Zählung, Dauerlauf)',
-      perspektive: 'Dauerlauf Kamerazählung',
+      perspektive: `Dauerlauf Kamerazählung (${b.anzeige ?? 'Browser-Tab'})`,
       fps_erreicht: k.fps.median ?? undefined,
       ms_bild: k.msBild.median ?? undefined,
       ms_bild_p95: k.msBild.p95 ?? undefined,

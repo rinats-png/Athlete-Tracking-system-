@@ -91,6 +91,56 @@ export function parseVersionName(text) {
   return m ? m[1] : null
 }
 
+/** `settings get global airplane_mode_on` → true (Flugmodus an) | false | null (nicht lesbar). */
+export function parseFlugmodus(text) {
+  const t = String(text ?? '').trim()
+  return t === '1' ? true : t === '0' ? false : null
+}
+
+/** `dumpsys wifi` → WLAN an (true) / aus (false), sofern die Zeile «Wi-Fi is …» vorkommt. */
+export function parseWlan(text) {
+  const m = /Wi-Fi is (enabled|disabled)/i.exec(String(text ?? ''))
+  return m ? m[1].toLowerCase() === 'enabled' : null
+}
+
+/**
+ * `cat current_now voltage_now` aus /sys/class/power_supply/battery (µA, µV) → { stromMa, spannungV }.
+ * Vorzeichen wie vom Gerät geliefert (Entladen ist je Gerät unterschiedlich gepolt). Fehlt eine Datei, steht null.
+ */
+export function parseStrom(text) {
+  const z = String(text ?? '').replace(/\r/g, '').split('\n').map((s) => s.trim()).filter(Boolean).map(Number)
+  const [ua, uv] = z
+  return {
+    stromMa: Number.isFinite(ua) ? Math.round(ua / 100) / 10 : null,
+    spannungV: Number.isFinite(uv) ? Math.round(uv / 1000) / 1000 : null,
+  }
+}
+
+/** `dumpsys package <paket>` → Name des Benutzers im Batteriebericht (userId=10123 → «u0a123»). */
+export function uidName(text) {
+  const m = /userId=(\d+)/.exec(String(text ?? ''))
+  if (!m) return null
+  const uid = Number(m[1])
+  const benutzer = Math.floor(uid / 100000)
+  const app = (uid % 100000) - 10000
+  return app >= 0 ? `u${benutzer}a${app}` : null
+}
+
+/**
+ * `dumpsys batterystats` → mAh dieses Benutzers («Uid u0a123: 1.23») und Summe («Computed drain: …»).
+ * Die Statistik zählt seit dem letzten `dumpsys batterystats --reset`. Am Kabel nicht als Verbrauch lesbar.
+ */
+export function parseBatterystats(text, benutzer) {
+  const t = String(text ?? '')
+  const esc = String(benutzer ?? '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const app = benutzer ? new RegExp(`Uid ${esc}:\\s*([\\d.]+)`).exec(t) : null
+  const gesamt = /Computed drain:\s*([\d.]+)/.exec(t)
+  return {
+    mahApp: app ? Number(app[1]) : null,
+    mahGesamt: gesamt ? Number(gesamt[1]) : null,
+  }
+}
+
 /** `dumpsys power` → Bildschirm an (Awake) und Sperrbildschirm sichtbar, soweit erkennbar. */
 export function parseBildschirm(power, fenster = '') {
   const awake = /mWakefulness=Awake/i.test(power) ? true : /mWakefulness=(Asleep|Dozing)/i.test(power) ? false : null
