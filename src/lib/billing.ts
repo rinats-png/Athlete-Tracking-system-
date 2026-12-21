@@ -1,6 +1,6 @@
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase/client'
 import { billingModeFrom, coachGrantAfterRead, type Entitlement } from '@/domain/entitlement'
-import type { AthletePlanId, CoachTierId, EntitlementProduct } from '@/data/pricing'
+import { TERMIN_PASS_IM_VERKAUF, type AthletePlanId, type CoachTierId, type EntitlementProduct } from '@/data/pricing'
 import { trackEvent } from '@/lib/analytics'
 
 /**
@@ -161,6 +161,8 @@ export async function startCheckout(
   plan: AthletePlanId | CoachTierId,
   interval: CheckoutInterval,
 ): Promise<CheckoutOutcome | { ok: false; reason: CheckoutRefusal }> {
+  // Der Termin-Pass ist nicht im Verkauf (D04): kein Kassenaufruf, auch nicht aus einem alten Bildschirm.
+  if (plan === 'termin' && !TERMIN_PASS_IM_VERKAUF) return { ok: false, reason: 'unavailable' }
   if (!isSupabaseConfigured()) return { ok: false, reason: 'not_configured' }
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, reason: 'offline' }

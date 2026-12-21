@@ -10,6 +10,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import {
   ATHLETE_PLANS,
   COACH_TIERS,
+  verkaufsPlaene,
   FREE_CORE,
   INSTITUTION_PROFILES,
   athletesMeasuredInWindow,
@@ -109,7 +110,7 @@ export function PricingScreen() {
         {t('pricing.athleteIntro')}
       </p>
       <div className="grid gap-4 sm:grid-cols-2">
-        {ATHLETE_PLANS.filter((plan) => plan.billing !== 'free').map((plan) => (
+        {verkaufsPlaene().filter((plan) => plan.billing !== 'free').map((plan) => (
           <AthletePlanCard
             key={plan.id}
             plan={plan}

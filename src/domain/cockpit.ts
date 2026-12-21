@@ -44,6 +44,16 @@ export interface CockpitThresholds {
   minCompletenessPct: number
 }
 
+/**
+ * Gewichtstrend als Signal? (Betreiberentscheidung D02.)
+ *
+ * `false`: Das Signal «Gewicht ändert sich schnell» erscheint nicht. Die
+ * Schwelle von 1 % je Woche ist ein Startwert aus v4 ohne Quelle (Regel 6),
+ * und eine Warnung über Körpergewichtsveränderungen ist im Gesundheitsbereich
+ * eine Einstufung. Der Gewichtsverlauf bleibt im Tagebuch sichtbar.
+ */
+export const GEWICHTSTREND_SIGNAL_AKTIV = false
+
 /** Die Vorgaben aus v4, Blatt Athleten-Profil — Startwerte, keine Wahrheiten. */
 export const DEFAULT_THRESHOLDS: CockpitThresholds = {
   sleepDropPct: 15,
@@ -116,7 +126,7 @@ export function cockpitSignals(
 
   const trend = weightTrend(diary, today)
   const weight = rollingMean(diary, 'weightKg', today, RECENT_DAYS)
-  if (trend != null && weight.mean) {
+  if (GEWICHTSTREND_SIGNAL_AKTIV && trend != null && weight.mean) {
     const pct = (trend / weight.mean) * 100
     if (Math.abs(pct) > thresholds.weightChangePctWeek) {
       out.push({ key: 'weight_change_fast', values: { kg: trend, pct, limit: thresholds.weightChangePctWeek } })

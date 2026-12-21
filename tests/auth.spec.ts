@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { plansForRole, planBelongsToRole } from '../src/features/auth/account'
-import { ATHLETE_PLANS, COACH_TIERS } from '../src/data/pricing'
+import { COACH_TIERS, TERMIN_PASS_IM_VERKAUF, verkaufsPlaene } from '../src/data/pricing'
 import { openColdStart, stubAuth } from './helpers'
 
 /**
@@ -120,7 +120,9 @@ test.describe('Registrierung', () => {
 
 test.describe('Stufen und Rollen', () => {
   test('jede Rolle sieht nur ihre eigenen Stufen', () => {
-    expect(plansForRole('athlete').map((p) => p.id)).toEqual(ATHLETE_PLANS.map((b) => b.id))
+    // Der Termin-Pass ist nicht im aktiven Verkauf (D04): er fehlt bei der Wahl, solange der Schalter aus ist.
+    expect(plansForRole('athlete').map((p) => p.id)).toEqual(verkaufsPlaene().map((b) => b.id))
+    expect(plansForRole('athlete').map((p) => p.id).includes('termin')).toBe(TERMIN_PASS_IM_VERKAUF)
     expect(plansForRole('coach').map((p) => p.id)).toEqual(COACH_TIERS.map((t) => t.id))
   })
 

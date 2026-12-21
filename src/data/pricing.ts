@@ -327,6 +327,22 @@ export const ATHLETE_PLANS: readonly AthletePlan[] = [
  */
 export const TERMIN_NAMES_NO_OUTCOME = true
 
+/**
+ * Termin-Pass im aktiven Verkaufsangebot? (Betreiberentscheidung D04.)
+ *
+ * `false`: Die Stufe bleibt im Katalog — Rang, Freischaltungen, Prüffälle und
+ * Bestandszugänge bleiben unverändert. Sie wird aber weder auf der Preisseite
+ * noch bei der Registrierung angeboten, und der Kauf wird im Client nicht
+ * angestossen (startCheckout). Auf `true` gesetzt stellt sich das Angebot
+ * wieder her, ohne dass Code verloren geht.
+ */
+export const TERMIN_PASS_IM_VERKAUF = false
+
+/** Die Stufen, die heute gekauft werden können. Die Grundlage für jede Verkaufsfläche. */
+export function verkaufsPlaene(): AthletePlan[] {
+  return ATHLETE_PLANS.filter((plan) => plan.id !== 'termin' || TERMIN_PASS_IM_VERKAUF)
+}
+
 export function athletePlan(id: AthletePlanId): AthletePlan {
   return ATHLETE_PLANS.find((plan) => plan.id === id)!
 }

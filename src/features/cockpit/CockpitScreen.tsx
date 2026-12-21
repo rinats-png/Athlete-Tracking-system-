@@ -7,7 +7,7 @@ import { RangeField } from '@/components/ui/RangeField'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { cockpitOverview, cockpitSignals, decisionEffect, overdueDecisions, type Signal } from '@/domain/cockpit'
+import { cockpitOverview, cockpitSignals, decisionEffect, GEWICHTSTREND_SIGNAL_AKTIV, overdueDecisions, type Signal } from '@/domain/cockpit'
 import { localDay } from '@/domain/diary'
 import { exerciseByKey } from '@/data/exercises'
 import { getTest } from '@/data/testCatalog'
@@ -264,7 +264,9 @@ export function CockpitScreen() {
           <RangeField label={t('cockpit.thresholds.sleepDropPct')} value={cockpit.sleepDropPct} onChange={(v) => saveCockpit({ sleepDropPct: v })} min={5} max={40} step={1} unit="%" />
           <RangeField label={t('cockpit.thresholds.energyDropPct')} value={cockpit.energyDropPct} onChange={(v) => saveCockpit({ energyDropPct: v })} min={5} max={40} step={1} unit="%" />
           <RangeField label={t('cockpit.thresholds.stressRisePct')} value={cockpit.stressRisePct} onChange={(v) => saveCockpit({ stressRisePct: v })} min={5} max={60} step={1} unit="%" />
-          <RangeField label={t('cockpit.thresholds.weightChangePctWeek')} value={cockpit.weightChangePctWeek} onChange={(v) => saveCockpit({ weightChangePctWeek: v })} min={0.25} max={3} step={0.25} unit="%" />
+          {GEWICHTSTREND_SIGNAL_AKTIV && (
+            <RangeField label={t('cockpit.thresholds.weightChangePctWeek')} value={cockpit.weightChangePctWeek} onChange={(v) => saveCockpit({ weightChangePctWeek: v })} min={0.25} max={3} step={0.25} unit="%" />
+          )}
           <RangeField label={t('cockpit.thresholds.adherenceBelow')} value={cockpit.adherenceBelow} onChange={(v) => saveCockpit({ adherenceBelow: v })} min={2} max={5} step={0.5} unit="/5" />
           <RangeField label={t('cockpit.thresholds.minCompletenessPct')} value={cockpit.minCompletenessPct} onChange={(v) => saveCockpit({ minCompletenessPct: v })} min={30} max={100} step={5} unit="%" />
         </div>
