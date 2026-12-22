@@ -1262,17 +1262,39 @@ test.describe('Formelregister gegen Verlaufsrechnungen', () => {
     expect(text('readiness_band')).toMatch(/Mindest|Untergrenze/)
   })
 
-  test('B-78 e1RM-Blockvergleich 28 gegen 28 Tage', () => {
+  test('B-78 e1RM-Blockvergleich 28 gegen 28 Tage, Unterschied erst über der eigenen Schwankung', () => {
     const w = (i: number, kg: number) => ({ day: day(i), exercises: [{ exerciseKey: 'x', sets: [{ weightKg: kg, reps: 5, rir: 1, kind: 'work' }] }] }) as never
-    for (let k = 0; k < 100; k++) {
-      const [a, b, c, e] = [num(60, 120), num(60, 120), num(60, 120), num(60, 120)]
-      const r = blockCompare([w(0, a), w(27, b), w(28, c), w(55, e)], 'x', day(55))
-      const delta = (c + e) / (a + b) - 1
-      near(r.deltaPercent, delta * 100, 1e-9)
-      expect(r.verdict).toBe(Math.abs(delta) < 0.01 ? 'unchanged' : delta > 0 ? 'up' : 'down')
+    const epley = (kg: number) => kg * (1 + 6 / 30)
+    // Vier frühere Tage: t(3) = 3,182; t(2,25) zwischen t(2) = 4,303 und t(3), linear in 1/df.
+    const t3 = 3.182
+    const t225 = 4.303 + ((1 / 2 - 1 / 2.25) / (1 / 2 - 1 / 3)) * (3.182 - 4.303)
+    const seen = new Set<string>()
+    for (let k = 0; k < 200; k++) {
+      const base = num(60, 120)
+      const p = [1, 2, 3, 4].map(() => epley(base * num(0.98, 1.02)))
+      const c = [1, 2].map(() => epley(base * num(0.85, 1.15)))
+      // Tag 0 bis 27 früher, 28 bis 55 jetzt; Tag −1 (56 Tage her) und 56 (nach dem Stichtag) zählen nicht.
+      const r = blockCompare([w(-1, 500), w(0, p[0] / 1.2), w(9, p[1] / 1.2), w(18, p[2] / 1.2), w(27, p[3] / 1.2), w(28, c[0] / 1.2), w(55, c[1] / 1.2), w(56, 500)], 'x', day(55))
+      const prev = (p[0] + p[1] + p[2] + p[3]) / 4
+      const cur = (c[0] + c[1]) / 2
+      near(r.previous, prev, 1e-9)
+      near(r.current, cur, 1e-9)
+      near(r.deltaPercent, (cur / prev - 1) * 100, 1e-9)
+      const steps = Math.sqrt(((p[1] - p[0]) ** 2 + (p[2] - p[1]) ** 2 + (p[3] - p[2]) ** 2) / 6)
+      const spread = Math.sqrt(p.reduce((a, v) => a + (v - prev) ** 2, 0) / 3)
+      const limit = Math.max(Math.max(t225 * steps, t3 * spread) * Math.sqrt(1 / 2 + 1 / 4), prev / 30)
+      const d = cur - prev
+      if (Math.abs(Math.abs(d) - limit) < 0.002 * limit) continue
+      const want = Math.abs(d) < limit ? 'within_noise' : d > 0 ? 'up' : 'down'
+      seen.add(want)
+      expect(r.verdict).toBe(want)
     }
-    expect(blockCompare([w(30, 100), w(55, 100)], 'x', day(55)).verdict).toBe('insufficient')
-    expect(text('e1rm_block_compare')).toContain('unter 1 %')
+    expect(seen.size).toBe(3)
+    // Drei frühere Tage reichen nicht, ein jüngster auch nicht.
+    expect(blockCompare([w(0, 100), w(9, 100), w(18, 100), w(28, 100), w(55, 100)], 'x', day(55)).verdict).toBe('insufficient')
+    expect(blockCompare([w(0, 100), w(9, 100), w(18, 100), w(27, 100), w(55, 100)], 'x', day(55)).verdict).toBe('insufficient')
+    expect(text('e1rm_block_compare')).toContain('mindestens eine Wiederholung')
+    expect(text('e1rm_block_compare')).not.toContain('unter 1 %')
   })
 
   test('B-79 Texte der normierten Werte, D′, Standardfehler, Sinclair, Watt', () => {
