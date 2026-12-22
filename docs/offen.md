@@ -32,7 +32,13 @@ Verzeichnis, Regeln und Prüfung: `docs/forschung/referenzdb/README.md`. OpenPow
 | Concept2, World Aquatics, World Athletics, HYROX: gesperrt ohne schriftliche Zustimmung | Entscheidung des Nutzers |
 | Mindestzahlen für die Anzeige (bis dahin: Median und Quartile ab 120, P10/P90 ab 400 Personen) | Entscheidung des Nutzers |
 | Pflichtfeld Bahnlänge bei `swim_50m`, `swim_100m`, `swim_400m`; Mittelwert aus drei Sprüngen beim CMJ | Sitzung Referenzen |
-| Suche nach weiteren offenen Datensätzen, Beispieldaten der Projekte | Sitzung Referenzdatenbank (läuft) |
+| NHANES, NNYFS (Griffkraft, Unterarmstütz, geschätzte VO2max): Nutzung bedeutet Zustimmung zur Nutzungsvereinbarung der US-Behörde. Ebenso Canada Fitness Survey 1981. Nichts gerechnet, geladene Dateien gelöscht | Entscheidung des Nutzers |
+| KiGGS/DEGS Laktat Rad (OSF u8h9b): beste gefundene Quelle für Laktatschwellen, aber ohne Lizenz; bräuchte eine Anfrage | Entscheidung des Nutzers |
+| Schweizer Läufe 1999–2019 (Artikel CC BY): Zeiten stammen von Zeitmessfirmen, deren Rechte offen sind | Entscheidung des Nutzers |
+| Mendeley- und Dryad-Datensätze, die sich nur im Browser laden lassen (Liste: Verzeichnis, «nicht erreichbar») | Mensch lädt von Hand |
+| 1,5-Meilen-Lauf (USA) und 20-m-Shuttle-Run (Barcelona): doppelt gerechnet, unabhängige Prüfung steht aus | Sitzung Referenzdatenbank (läuft) |
+| Kraft-, Sprung- und Sprintdaten aus der Suche: Protokollvergleich, dann Regeln festlegen und rechnen | Sitzung Referenzdatenbank (läuft) |
+| Eigene Varianten nötig: Shuttle-Run in FitnessGram-Fassung, Yo-Yo IR1 für Kinder über 16 m | Entscheidung des Nutzers |
 
 ## Stand 22.12. — Forschung Welle 2: Messvarianten (Zweig `cloud/s-wissenschaft-ad`)
 
