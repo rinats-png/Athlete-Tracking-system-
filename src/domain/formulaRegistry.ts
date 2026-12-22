@@ -371,7 +371,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'speed_reserve_ratio',
     source: 'published',
-    formula: 'ASR = MSS − MAS; SRR = MSS / MAS (MSS aus dem fliegenden 20-m-Sprint, MAS aus dem 5-Minuten-Lauf)',
+    formula: 'ASR = MSS − MAS; SRR = MSS / MAS (als MSS dient die mittlere Geschwindigkeit des fliegenden 20-m-Sprints, MAS aus dem 5-Minuten-Lauf)',
     reference: 'Sandford et al. (2019, 2021)',
     note: 'Nur die Zahlen. Publizierte Profilgrenzen gelten nur für männliche Elite-Mittelstreckler; Fasertypen lassen sich daraus nicht ableiten.',
   },

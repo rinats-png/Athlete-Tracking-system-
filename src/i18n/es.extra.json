@@ -4799,7 +4799,9 @@
       "motionEntries": "Análisis de movimiento",
       "calibrations": "Calibraciones de la cámara",
       "referenceReps": "Repeticiones de referencia propias"
-    }
+    },
+    "trimmed_one": "Se redujeron a 250 las jornadas de pruebas con más de 250 participantes: {{count}}.",
+    "trimmed_other": "Se redujeron a 250 las jornadas de pruebas con más de 250 participantes: {{count}}."
   },
   "sync": {
     "title": "Sincronización con la cuenta",

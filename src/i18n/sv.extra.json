@@ -4799,7 +4799,9 @@
       "motionEntries": "Rörelseanalyser",
       "calibrations": "Kamerakalibreringar",
       "referenceReps": "Egna referensrepetitioner"
-    }
+    },
+    "trimmed_one": "Testdagar med fler än 250 deltagare har kortats till 250: {{count}}.",
+    "trimmed_other": "Testdagar med fler än 250 deltagare har kortats till 250: {{count}}."
   },
   "sync": {
     "title": "Synkning med kontot",

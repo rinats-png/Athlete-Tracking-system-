@@ -4799,7 +4799,9 @@
       "motionEntries": "Bewegingsanalyses",
       "calibrations": "Camerakalibraties",
       "referenceReps": "Eigen referentieherhalingen"
-    }
+    },
+    "trimmed_one": "Testdagen met meer dan 250 deelnemers zijn ingekort tot 250: {{count}}.",
+    "trimmed_other": "Testdagen met meer dan 250 deelnemers zijn ingekort tot 250: {{count}}."
   },
   "sync": {
     "title": "Synchronisatie met je account",
