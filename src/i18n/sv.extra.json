@@ -998,7 +998,7 @@
     },
     "balance": "Balans",
     "balanceHint": "Gap mellan starkaste och svagaste mätta axel.",
-    "balanceTooFew": "Det kräver minst två belagda axlar.",
+    "balanceTooFew": "Det kräver minst två axlar med mätvärden.",
     "strongest": "Starkaste axel",
     "weakest": "Svagaste axel",
     "spread": "Gap",

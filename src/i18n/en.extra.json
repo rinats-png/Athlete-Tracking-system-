@@ -998,7 +998,7 @@
     },
     "balance": "Balance",
     "balanceHint": "Gap between the strongest and weakest measured axis.",
-    "balanceTooFew": "This needs at least two evidenced axes.",
+    "balanceTooFew": "This needs at least two axes with measured values.",
     "strongest": "Strongest axis",
     "weakest": "Weakest axis",
     "spread": "Gap",
