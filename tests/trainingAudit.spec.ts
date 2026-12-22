@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs'
 import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
 import type { StoredTrainingBlock, StoredWorkout } from '../src/lib/store/localStore'
 import { materializePlan } from '../src/domain/library'
+import { applyAdjustment, applySubstitution, canRevert, proposeAdjustment, revertLast } from '../src/domain/adaptation'
+import { diaryKindOfSession, ERGOMETER_IDS } from '../src/domain/activeWorkout'
 import { customSession, type FreePick } from '../src/domain/freeSession'
 import { exportPlan, importPlan, planFileLosses } from '../src/domain/planFile'
 import { saveAsTemplate } from '../src/domain/planLibrary'
@@ -331,5 +333,73 @@ test.describe('T11: Import beachtet die Phase der Regel', () => {
     expect(taper.report).toMatchObject({ fromRules: 0, unknownRules: 1 })
     const build = importPlan(file('BUILD'), ctx)
     expect(build.ok && build.block.sessions[0].kind).toBe('rule')
+  })
+})
+
+test.describe('T12: ein zweites «Rückgängig» wendet nichts wieder an', () => {
+  test('Rücknahmen gehen rückwärts durch den Verlauf und enden beim Ausgangsplan', () => {
+    const p = index.plans.find((x) => x.plan_id === 'PLN_STR_BASE_8W')!
+    const start = materializePlan(p, weeksOf(p.plan_id), index, exercises, { id: 'b', startDay: '2026-10-26', now: NOW, disciplineId: null })
+    let b = applyAdjustment(start, proposeAdjustment(start, -10, index.methodRules, '2026-10-26'), { id: 'a1', now: NOW, source: 'manual' })
+    const once = b.sessions
+    expect(once).not.toEqual(start.sessions)
+    // Zweiter Schritt an einer anderen Stellgröße (Sätze).
+    b = applyAdjustment(b, proposeAdjustment(b, -20, index.methodRules, '2026-10-26'), { id: 'a2', now: NOW, source: 'manual' })
+    expect(b.sessions).not.toEqual(once)
+    b = revertLast(b, { now: NOW })
+    expect(b.sessions).toEqual(once)
+    b = revertLast(b, { now: NOW })
+    expect(b.sessions).toEqual(start.sessions)
+    expect(canRevert(b)).toBe(false)
+    expect(revertLast(b, { now: NOW })).toBe(b)
+  })
+
+  test('die Rücknahme eines Übungsersatzes steht mit 0 % im Verlauf', () => {
+    const p = index.plans.find((x) => x.plan_id === 'PLN_STR_BASE_8W')!
+    const start = materializePlan(p, weeksOf(p.plan_id), index, exercises, { id: 'b', startDay: '2026-10-26', now: NOW, disciplineId: null })
+    const first = start.sessions[0].blocks[0]
+    if (first.type !== 'library_exercise') throw new Error('keine Übung')
+    const swapped = applySubstitution(start, { from: first.exerciseId, fromName: first.name, to: BENCH, toName: 'Bankdrücken' }, { id: 's1', now: NOW, today: '2026-10-26' })
+    const back = revertLast(swapped, { now: NOW })
+    expect(back.sessions[0].blocks[0]).toMatchObject({ exerciseId: first.exerciseId })
+    expect(back.adjustments.at(-1)!.intentPct).toBe(0)
+  })
+
+  test('Bildschirm: nach der letzten Rücknahme ist der Knopf weg', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
+    const p = index.plans.find((x) => x.plan_id === 'PLN_STR_BASE_8W')!
+    const start = materializePlan(p, weeksOf(p.plan_id), index, exercises, { id: 'b', startDay: mondayOf(today()), now: new Date().toISOString(), disciplineId: null })
+    const changed = applyAdjustment(start, proposeAdjustment(start, -10, index.methodRules, mondayOf(today())), { id: 'a1', now: new Date().toISOString(), source: 'manual' })
+    await seed(page, { blocks: [changed] })
+    await page.goto('/plan/block', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('adjust-revert').click()
+    await expect(page.getByTestId('adjust-history')).toBeVisible()
+    await expect(page.getByTestId('adjust-revert')).toHaveCount(0)
+  })
+})
+
+test.describe('T13: freie Ausdauereinheit', () => {
+  test('nur Ergometer ist Ausdauer, jede Mischung bleibt Kraft', () => {
+    expect(diaryKindOfSession(customSession('a', 'Rudern', [pick(ROWER, 3, '5 min')]))).toBe('endurance')
+    expect(diaryKindOfSession(customSession('a', 'Gemischt', [pick(ROWER), pick(SQUAT)]))).toBe('strength')
+    expect(diaryKindOfSession(customSession('a', 'Kraft', [pick(SQUAT)]))).toBe('strength')
+    // Die Liste der Ergometer ist die der Übungsdatenbank.
+    expect([...ERGOMETER_IDS].sort()).toEqual(exercises.filter((e) => e.parameters.includes('pace_optional')).map((e) => e.id).sort())
+  })
+
+  test('Bildschirm: eine Ruder-Einheit steht als Ausdauer im Tagebuch', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
+    await seed(page, {})
+    await page.goto('/plan/frei/neu', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('free-search').fill('Ruderergometer')
+    await page.getByTestId(`free-add-${ROWER}`).click()
+    await page.getByTestId('free-build-start').click()
+    await page.getByTestId('setlog-stage-close').click()
+    await page.getByTestId('free-minutes').fill('30')
+    await page.getByTestId('free-rpe-5').click()
+    await page.getByTestId('free-save').click()
+    await expect(page.getByTestId('workout-summary')).toBeVisible()
+    const diary = (await athlete(page)).diary as { sessions: { kind: string }[] }[]
+    expect(diary.flatMap((e) => e.sessions).at(-1)!.kind).toBe('endurance')
   })
 })
