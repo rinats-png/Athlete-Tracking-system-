@@ -1245,7 +1245,16 @@
       "withdraw": "Withdraw",
       "confirm": "This permanently deletes {{count}} entries in this category. An export beforehand is your only copy.",
       "confirmYes": "Withdraw and delete",
-      "local": "This data stays on your device. It only reaches the second copy end-to-end encrypted with your phrase — without the phrase none of it leaves this device. Your export contains it in full."
+      "local": "This data stays on your device. It only reaches the second copy end-to-end encrypted with your phrase — without the phrase none of it leaves this device. Your export contains it in full.",
+      "open": {
+        "state": "Unclear whether it still applies",
+        "question": "The app does not know whether this consent still applies: there was a withdrawal on another device, a new phrase or data from a file. Until you say so, none of it is shown, transferred or shared.",
+        "count": "{{category}}, entries affected on this device: {{count}}. “No” deletes them permanently.",
+        "none": "There are no entries for it on this device.",
+        "keep": "Yes, it applies",
+        "drop": "No, delete",
+        "no": "No"
+      }
     },
     "categories": {
       "lab": "Laboratory values",
@@ -1500,8 +1509,13 @@
         "not_signed_in": "Not signed in.",
         "no_envelope": "Your key pair could not be created.",
         "no_coach_key": "This coach’s key is not reachable.",
-        "failed": "That did not work."
-      }
+        "failed": "That did not work.",
+        "changed": "The consent for this category has changed, perhaps on another device. Nothing was shared."
+      },
+      "ended": "{{category}} to {{coach}}: the app withdrew this share because it is unclear whether the consent behind it still applies. You can share it again.",
+      "endedSeen": "Understood",
+      "elsewhere": "Other shares from this account",
+      "unknownPerson": "Person not on this device"
     },
     "shared": {
       "eyebrow": "Coach area",

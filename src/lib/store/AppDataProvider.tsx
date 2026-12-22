@@ -71,7 +71,8 @@ import { hasErrors, valueIssues } from '@/domain/validation'
 import { AUDIT_LIMIT, emptyAthlete, type DiaryOptionalField } from './schema'
 import { isRepeatSave } from '@/domain/kiosk'
 import { isEmptyEntry } from '@/domain/diary'
-import { changeHealth, isWithdrawn } from '@/domain/health'
+import { changeHealth, newWithdrawals, withoutHeld } from '@/domain/health'
+import { keepMemory } from '@/lib/supabase/healthMemory'
 import { noteRetraction } from '@/lib/supabase/shareRetraction'
 import { cleanBounds, type OwnBounds } from '@/domain/ownAdaptation'
 import { cleanMaxAgeSettings, type MaxAgeSettings } from '@/domain/testMaxAge'
@@ -792,6 +793,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         // Was eine Handlung gelöscht hat, bekommt hier seine Löschmarke. Der
         // Abgleich und das Zurückspielen bringen ihre Marken selbst mit (`plain`).
         next = markDeletions(now, next)
+        // Was dieses Gerät über Einwilligungen und Widerrufe weiss, überlebt den Bestand (`healthMemory.ts`).
+        if (mode !== 'demo') next = keepMemory(now, next)
       }
       storeRef.current = next
       setStore(next)
@@ -851,6 +854,9 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
   // Messdatum. Schreiben, Abgleich und Export nehmen weiter den Bestand.
   const athletesView = useMemo(() => store.athletes.map(athleteAtMeasurementAge), [store.athletes])
   const activeView = athleteAtMeasurementAge(active)
+  // Und nicht, wofür unklar ist, ob die Einwilligung noch gilt: danach fragt die Einwilligungsseite.
+  const ownHealth = store.athletes.find((a) => a.id === store.activeAthleteId)?.health
+  const shownHealth = useMemo(() => ownHealth && withoutHeld(ownHealth), [ownHealth])
   // Beim Zeichnen, nicht danach: ein Bildschirm kann sofort beim Öffnen eine Einheit beginnen.
   workoutPerson(active.id)
 
@@ -1390,7 +1396,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         })
       },
       nutrition: store.athletes.find((a) => a.id === store.activeAthleteId)?.nutrition ?? { pal: 1.55, weightRateBand: null },
-      health: store.athletes.find((a) => a.id === store.activeAthleteId)?.health ?? { consents: [], labs: [], symptoms: [], cycle: [], selfImage: [], meds: [], photos: [], trainingKcalPerDay: null, updatedAt: null },
+      health: shownHealth ?? { consents: [], labs: [], symptoms: [], cycle: [], selfImage: [], meds: [], photos: [], trainingKcalPerDay: null, updatedAt: null },
       updateHealth: (fn) => {
         const current = aimed()
         // Der Zeitstempel wird HIER gesetzt, an der einen Stelle, durch die
@@ -1403,8 +1409,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         commitStore({ ...current, athletes: current.athletes.map((a) => (a === before ? { ...a, health } : a)) })
         // Was der Trainer von einer widerrufenen Kategorie hat, muss auch weg.
         if (mode === 'demo' || !accepts(before.id)) return
-        const open = new Set(before.health.consents.filter((c) => !isWithdrawn(c)).map((c) => c.category))
-        for (const c of health.consents) if (isWithdrawn(c) && open.has(c.category)) noteRetraction(before.id, c.category)
+        for (const category of newWithdrawals(before.health, health)) noteRetraction(before.id, category)
       },
       peakWeeks: store.athletes.find((a) => a.id === store.activeAthleteId)?.peakWeeks ?? [],
       savePeakWeek: (week) => {
@@ -1905,7 +1910,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       storageBlocked,
     }),
-    [mode, data, stored, open, store, gone, refusedGone, settle, screenOpened, setGone, aimed, accepts, traineeOf, athletesView, active.id, active.focuses, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, loadReport, recoveredAt, foreign, refused, foreignNow, refuse, refusing, latest],
+    [mode, data, stored, open, store, gone, refusedGone, settle, screenOpened, setGone, aimed, accepts, traineeOf, athletesView, active.id, active.focuses, shownHealth, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, loadReport, recoveredAt, foreign, refused, foreignNow, refuse, refusing, latest],
   )
 
   // Die Zählung hängt an den Aktionen, nicht an den Bildschirmen — siehe

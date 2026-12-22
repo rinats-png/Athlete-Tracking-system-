@@ -1245,7 +1245,16 @@
       "withdraw": "Widerrufen",
       "confirm": "Damit werden {{count}} Einträge dieser Kategorie endgültig gelöscht. Der Export vorher ist deine einzige Kopie.",
       "confirmYes": "Widerrufen und löschen",
-      "local": "Diese Daten bleiben auf deinem Gerät. In die Zweitschrift gehen sie nur Ende-zu-Ende-verschlüsselt mit deiner Phrase — ohne Phrase verlässt nichts davon dieses Gerät. Dein Export enthält sie vollständig."
+      "local": "Diese Daten bleiben auf deinem Gerät. In die Zweitschrift gehen sie nur Ende-zu-Ende-verschlüsselt mit deiner Phrase — ohne Phrase verlässt nichts davon dieses Gerät. Dein Export enthält sie vollständig.",
+      "open": {
+        "state": "Unklar, ob sie noch gilt",
+        "question": "Ob diese Einwilligung noch gilt, weiss die App nicht: Es gab einen Widerruf auf einem anderen Gerät, eine neue Phrase oder einen Stand aus einer Datei. Bis du es sagst, wird nichts davon angezeigt, übertragen oder freigegeben.",
+        "count": "{{category}}, betroffene Einträge auf diesem Gerät: {{count}}. «Nein» löscht sie endgültig.",
+        "none": "Auf diesem Gerät liegen dazu keine Einträge.",
+        "keep": "Ja, sie gilt",
+        "drop": "Nein, löschen",
+        "no": "Nein"
+      }
     },
     "categories": {
       "lab": "Laborwerte",
@@ -1500,8 +1509,13 @@
         "not_signed_in": "Nicht angemeldet.",
         "no_envelope": "Dein Schlüsselpaar liess sich nicht anlegen.",
         "no_coach_key": "Der Schlüssel dieses Trainers ist nicht erreichbar.",
-        "failed": "Hat nicht geklappt."
-      }
+        "failed": "Hat nicht geklappt.",
+        "changed": "Die Einwilligung für diese Kategorie hat sich geändert, vielleicht auf einem anderen Gerät. Es wurde nichts freigegeben."
+      },
+      "ended": "{{category}} an {{coach}}: Die App hat diese Freigabe zurückgezogen, weil unklar ist, ob die Einwilligung dahinter noch gilt. Du kannst neu freigeben.",
+      "endedSeen": "Verstanden",
+      "elsewhere": "Weitere Freigaben dieses Kontos",
+      "unknownPerson": "Person nicht auf diesem Gerät"
     },
     "shared": {
       "eyebrow": "Trainerbereich",

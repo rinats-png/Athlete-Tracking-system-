@@ -1,7 +1,7 @@
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import { isBlankPlaceholder } from '@/lib/store/placeholder'
 import { emptyAthlete } from '@/lib/store/schema'
-import { takenBack, withdrawnLists } from './health'
+import { fromFile, takenBack, withdrawnLists } from './health'
 import { ATHLETE_FIELDS, LIST_AREAS, entriesOf, fieldsOf, hashOf, isFieldArea, listOf, markKey, twinKey, valueOf, withList, type Entry, type FieldArea, type ListArea } from './syncRecords'
 
 /**
@@ -12,7 +12,9 @@ import { ATHLETE_FIELDS, LIST_AREAS, entriesOf, fieldsOf, hashOf, isFieldArea, l
  * jemand ausdrücklich auswählt. Tage, Körperwerte, Profil und Pläne werden
  * dabei ergänzt: später Dazugekommenes bleibt, von der Sicherung kommen ihre
  * Angaben. Einwilligungen kommen für vorhandene Athleten nie aus einer Datei,
- * und zu einer widerrufenen Gesundheitskategorie bietet sie nichts an.
+ * und zu einer widerrufenen Gesundheitskategorie bietet sie nichts an. Kommt ein
+ * ganzer Athlet zurück, sind seine Einwilligungen unklar, bis das Gerät sie
+ * wiedererkennt oder der Mensch antwortet: die Datei kann älter sein als ein Widerruf.
  *
  * Die Löschmarken führt der Speicher nach (`markDeletions`): was hier wieder
  * auftaucht, gilt damit auch für andere Geräte als ausdrücklich zurückgeholt.
@@ -257,8 +259,9 @@ export function applyRestore(current: StoredData, backup: StoredData, plan: Rest
   const base = persons ? { ...current, athletes: current.athletes.filter((a) => !isEmpty(a)) } : current
   const stamped = (i: RestoreItem): Entry => {
     const health = current.athletes.find((a) => a.id === i.athleteId)?.health
-    const value = health && i.area !== 'person' ? takenBack(health, i.area, i.result, at) : i.result
-    return i.state !== 'new' && i.area !== 'person' && typeof value.updatedAt === 'string' ? { ...value, updatedAt: at } : value
+    if (i.area === 'person') return { ...i.result, health: fromFile((i.result as unknown as StoredAthlete).health) }
+    const value = health ? takenBack(health, i.area, i.result, at) : i.result
+    return i.state !== 'new' && typeof value.updatedAt === 'string' ? { ...value, updatedAt: at } : value
   }
   let data = keepOneRunning(base, setAll(base, chosen.map((i) => ({ athleteId: i.athleteId, area: i.area, id: i.id, value: stamped(i) }))))
   if (plan.fresh) data = { ...data, role: backup.role, branding: backup.branding, lastExportAt: backup.lastExportAt }

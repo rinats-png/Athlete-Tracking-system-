@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { grantConsent, withdrawConsent } from '../src/domain/health'
+import { changeHealth, grantConsent, withdrawConsent } from '../src/domain/health'
 import { decryptJson, deriveKey, newSalt, type HealthKeys } from '../src/lib/health/crypto'
 import type { StoredAthlete, StoredData, StoredLabEntry } from '../src/lib/store/localStore'
 import { TRAINER, USER } from './syncServer'
@@ -40,7 +40,7 @@ const both = async (g: Geraet) => {
   await docs(g)
   await health(g)
 }
-const change = (g: Geraet, fn: (h: StoredAthlete['health']) => StoredAthlete['health']) => g.edit('b2', (a) => ({ health: { ...fn(a.health), updatedAt: now() } }))
+const change = (g: Geraet, fn: (h: StoredAthlete['health']) => StoredAthlete['health']) => g.edit('b2', (a) => ({ health: changeHealth(a.health, fn, now()) }))
 const labsOf = (g: Geraet, id = 'b2') => (g.athlete(id)?.health.labs ?? []).map((l) => l.id).sort()
 /** Was von einer Person auf dem Server lesbar ist; der Vermerk über Widerrufe zählt nicht als Inhalt. */
 async function readable(server: KernServer, id = 'b2') {
@@ -50,6 +50,15 @@ async function readable(server: KernServer, id = 'b2') {
     if (!r.deleted_at || (d != null && (e !== 'meta' || d.trainingKcalPerDay != null))) out.push(`${e}${r.deleted_at ? ' vermerkt' : ''}`)
   }
   return out.sort()
+}
+/**
+ * Ohne Phrase ist nicht zu erkennen, welche Zeile die Einwilligungen trägt: ein solches Gerät vermerkt alle als gelöscht,
+ * und das nächste mit Phrase räumt ihr Chiffrat. Keine lebt mehr, entfernt ist noch keine.
+ */
+const nurVermerkt = async (server: KernServer) => {
+  const da = await readable(server)
+  expect(da.length).toBeGreaterThan(0)
+  expect(da.filter((e) => !e.endsWith('vermerkt'))).toEqual([])
 }
 /** Ein Gerät mit Phrase; `ohne`: noch nicht entsperrt. */
 async function geraet(server: KernServer, data: StoredData | null, ohne = false) {
@@ -73,7 +82,10 @@ for (const ohne of [false, true]) {
     if (ohne) delete a.fenster.__schluessel
     a.removeAthlete('b2')
     await docs(a)
-    expect(await readable(server)).toEqual([])
+    if (ohne) {
+      await nurVermerkt(server)
+      expect((await readable(server, 'athlete-1')).length, 'Ada bleibt').toBe(2)
+    } else expect(await readable(server)).toEqual([])
     for (const g of [b, a, b]) await both(g)
     expect(b.athlete('b2')).toBeUndefined()
     expect(await readable(server)).toEqual([])
@@ -102,6 +114,10 @@ test('schon früher gelöscht, von einer Fassung, die ihre Zeilen stehen liess: 
     const g = wer === 'das löschende Gerät' ? await a.neuGeladen() : await geraet(server, null, wer === 'ein neues ohne Phrase')
     if (wer === 'nur die Gesundheitsschicht') await health(g)
     else await docs(g)
+    if (wer === 'ein neues ohne Phrase') {
+      await nurVermerkt(server)
+      await docs(await geraet(server, null))
+    }
     expect(await readable(server), wer).toEqual([])
     expect((await readable(server, 'athlete-1')).length, wer).toBe(2)
   }
@@ -181,7 +197,8 @@ for (const migration of [false, true]) {
       a.removeAthlete('b2')
       await docs(a)
       await docs(b)
-      expect(await readable(server)).toEqual([])
+      if (ohne) await nurVermerkt(server)
+      else expect(await readable(server)).toEqual([])
       const c = wer.includes('nichts weiss') ? await geraet(server, null) : a
       if (c !== a) await docs(c)
       c.bringBack(saved)
@@ -204,6 +221,8 @@ for (const what of ['offline', 'lost', 500] as const) {
   test(`Fehler an irgendeiner Anfrage (${what}): beim nächsten Start ist geräumt, und der Widerruf bleibt bekannt`, async () => {
     const lauf = async (n: number | null) => {
       const { server, a } = await pair()
+      const saved = structuredClone(a.athlete('b2')!)
+      saved.health.labs.push(lab('l0'))
       change(a, (h) => withdrawConsent(h, 'lab', now()))
       await both(a)
       a.removeAthlete('b2')
@@ -211,19 +230,19 @@ for (const what of ['offline', 'lost', 500] as const) {
       a.plan = (i) => (i === n ? what : undefined)
       await a.sync()
       a.plan = null
-      return { server, a }
+      return { server, a, saved }
     }
     const asked = (await lauf(null)).a.n
     expect(asked).toBeGreaterThan(8)
     for (let n = 0; n < asked; n++) {
-      const { server, a } = await lauf(n)
+      const { server, a, saved } = await lauf(n)
       const again = await a.neuGeladen()
       await docs(again)
       expect(await readable(server), `Anfrage ${n + 1}`).toEqual([])
       expect(server.health.filter((r) => r.athlete_id === 'b2' && r.deleted_at).length, `Anfrage ${n + 1}`).toBeGreaterThan(0)
       const c = await geraet(server, null)
       await docs(c)
-      c.bringBack({ ...bea(), health: { ...bea().health, labs: [lab('l0'), lab('l1')] } })
+      c.bringBack(saved)
       await both(c)
       await both(c)
       expect(labsOf(c), `Anfrage ${n + 1}`).toEqual([])

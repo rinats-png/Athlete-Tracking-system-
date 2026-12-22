@@ -10,7 +10,7 @@ import { hasConsent } from '@/domain/health'
 import { staleShares } from '@/lib/health/share'
 import { keyState } from '@/lib/supabase/healthSync'
 import { ensureEnvelope, myCoaches, ownShares, revokeShare, shareCategory, type CoachRow, type OwnShare } from '@/lib/supabase/healthShare'
-import { retractShares } from '@/lib/supabase/shareRetraction'
+import { dismissEnded, endedShares, retractShares } from '@/lib/supabase/shareRetraction'
 import { HEALTH_CATEGORIES, type HealthCategory } from '@/lib/store/schema'
 
 /**
@@ -28,7 +28,8 @@ import { HEALTH_CATEGORIES, type HealthCategory } from '@/lib/store/schema'
  *      freigibt, nicht danach.
  *   3. **Nur was eingewilligt ist.** Eine Kategorie ohne Einwilligung lässt
  *      sich nicht freigeben. Eine Freigabe, die noch läuft, steht trotzdem
- *      da: was ein anderer lesen kann, lässt sich hier immer zurückziehen.
+ *      da: was ein anderer lesen kann, lässt sich hier immer zurückziehen,
+ *      auch das einer Person, die es auf diesem Gerät nicht mehr gibt.
  *
  * OHNE PHRASE KEINE FREIGABE: sie braucht den privaten Schlüssel dieses
  * Kontos, und der liegt in der Phrase eingewickelt. Der Entzug braucht sie
@@ -37,13 +38,13 @@ import { HEALTH_CATEGORIES, type HealthCategory } from '@/lib/store/schema'
 export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { activeAthleteId, health, syncTarget, mode } = useAppData()
+  const { activeAthleteId, athletes, health, syncTarget, mode } = useAppData()
   const [ready, setReady] = useState<'checking' | 'locked' | 'ready' | 'off'>('checking')
   const [coaches, setCoaches] = useState<CoachRow[]>([])
   const [shares, setShares] = useState<OwnShare[]>([])
   const [busy, setBusy] = useState('')
   const [error, setError] = useState<string | null>(null)
-  const [asking, setAsking] = useState<string | null>(null)
+  const [ended, setEnded] = useState(endedShares)
 
   const athleteId = activeAthleteId
   const granted = revokeOnly ? [] : HEALTH_CATEGORIES.filter((c) => hasConsent(health, c))
@@ -58,8 +59,12 @@ export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
     // beim ersten Mal, wo es gebraucht wird, nicht auf Vorrat.
     const envelope = state.state === 'unlocked' && !revokeOnly ? await ensureEnvelope(state.key) : null
     setCoaches(await myCoaches())
-    setShares(await ownShares())
+    await refresh()
     setReady(envelope ? 'ready' : 'locked')
+  }
+  const refresh = async () => {
+    setShares(await ownShares())
+    setEnded(endedShares())
   }
   useEffect(() => {
     void load()
@@ -67,15 +72,14 @@ export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
   }, [])
   // Nach einem Widerruf geht die Freigabe von selbst; die Liste zeigt, was danach noch läuft.
   const { consents } = health
-  const [seen] = useState(consents)
   useEffect(() => {
-    if (consents === seen || mode === 'demo') return
-    void retractShares(syncTarget.read).then(async () => setShares(await ownShares()))
-  }, [consents, seen, mode, syncTarget])
+    if (mode !== 'demo') void retractShares(syncTarget.read).then(refresh)
+  }, [consents, mode, syncTarget])
 
   if (ready === 'off') return null
   const running = shares.filter((s) => s.athleteId === athleteId)
-  if (revokeOnly && running.length === 0) return null
+  const elsewhere = shares.filter((s) => s.athleteId !== athleteId)
+  if (revokeOnly && shares.length === 0) return null
 
   const stale = new Set(
     staleShares(
@@ -95,24 +99,44 @@ export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
     setError(null)
     const outcome = await shareCategory(athleteId, category, health, coachId)
     if (!outcome.ok) setError(t(`health.share.error.${outcome.reason}`))
-    else setShares(await ownShares())
+    await refresh()
     setBusy('')
   }
 
-  const take = async (coachId: string, category: HealthCategory) => {
-    setBusy(`${coachId}:${category}`)
+  const take = async (share: OwnShare) => {
+    setBusy(`${share.coachId}:${share.category}`)
     setError(null)
-    if (!(await revokeShare(athleteId, category, coachId))) setError(t('health.share.error.failed'))
-    else setShares(await ownShares())
-    setAsking(null)
+    if (!(await revokeShare(share.athleteId, share.category, share.coachId))) setError(t('health.share.error.failed'))
+    else await refresh()
     setBusy('')
   }
+  const coachName = (id: string) => coaches.find((c) => c.coachId === id)?.displayName || t('health.share.unnamedCoach')
 
   return (
     <Panel data-testid="health-share">
       <PanelHeader title={t('health.share.title')} subtitle={t('health.share.subtitle')} />
       <div className="px-4 py-3 text-[13px] leading-relaxed">
         <p className="max-w-[62ch] text-ink-secondary">{t('health.share.intro')}</p>
+
+        {ended
+          .filter((e) => e.athleteId === athleteId)
+          .map((e) => (
+            <div key={`${e.coachId}:${e.category}`} role="status" className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px]" data-testid={`share-ended-${e.category}`}>
+              <p className="max-w-[62ch]">{t('health.share.ended', { category: t(`health.categories.${e.category}`), coach: coachName(e.coachId) })}</p>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="mt-2"
+                onClick={() => {
+                  dismissEnded(e.athleteId, e.category, e.coachId)
+                  setEnded(endedShares())
+                }}
+              >
+                {t('health.share.endedSeen')}
+              </Button>
+            </div>
+          ))}
 
         {ready === 'checking' && <p className="mt-3 text-ink-muted">{t('health.share.checking')}</p>}
 
@@ -158,27 +182,13 @@ export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
                                 {t('health.share.refresh')}
                               </Button>
                             )}
-                            <Button type="button" variant="ghost" size="sm" disabled={busy === key} onClick={() => setAsking(key)}>
-                              <ShieldOff size={14} aria-hidden />
-                              {t('health.share.revoke')}
-                            </Button>
+                            <Revoke disabled={busy === key} onRevoke={() => take(share)} />
                           </>
                         ) : (
                           <Button type="button" variant="primary" size="sm" disabled={busy === key} onClick={() => void give(coach.coachId, category)}>
                             <Share2 size={14} aria-hidden />
                             {t('health.share.give')}
                           </Button>
-                        )}
-                        {asking === key && (
-                          <div role="alert" className="w-full border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed">
-                            <p className="max-w-[62ch]">{t('health.share.revokeWarning')}</p>
-                            <Button type="button" variant="primary" size="sm" className="mt-2" onClick={() => void take(coach.coachId, category)}>
-                              {t('health.share.revokeYes')}
-                            </Button>
-                            <Button type="button" variant="ghost" size="sm" className="mt-2" onClick={() => setAsking(null)}>
-                              {t('actions.cancel')}
-                            </Button>
-                          </div>
                         )}
                       </li>
                     )
@@ -188,6 +198,23 @@ export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
             </div>
             )
           })}
+
+        {elsewhere.length > 0 && (
+          <div className="mt-4 border-t border-line pt-3" data-testid="share-elsewhere">
+            <p className="label-tag">{t('health.share.elsewhere')}</p>
+            <ul className="mt-2 space-y-2">
+              {elsewhere.map((share) => (
+                <li key={`${share.athleteId}:${share.coachId}:${share.category}`} className="flex flex-wrap items-center gap-x-3 gap-y-1" data-testid={`share-row-${share.category}`}>
+                  <span className="min-w-[12rem]">{t(`health.categories.${share.category}`)}</span>
+                  <span className="text-[12px] text-ink-muted">
+                    {[athletes.find((a) => a.id === share.athleteId)?.name || t('health.share.unknownPerson'), coachName(share.coachId), t('health.share.since', { date: formatDate(share.updatedAt, locale) })].join(' · ')}
+                  </span>
+                  <Revoke disabled={busy === `${share.coachId}:${share.category}`} onRevoke={() => take(share)} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {error && (
           <p role="alert" className="mt-3 text-[12px] text-warning">
@@ -200,5 +227,30 @@ export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
         </p>
       </div>
     </Panel>
+  )
+}
+
+/** Zurückziehen, mit der Rückfrage davor. */
+function Revoke({ disabled, onRevoke }: { disabled: boolean; onRevoke: () => Promise<void> }) {
+  const { t } = useTranslation()
+  const [asking, setAsking] = useState(false)
+  return (
+    <>
+      <Button type="button" variant="ghost" size="sm" disabled={disabled} onClick={() => setAsking(true)}>
+        <ShieldOff size={14} aria-hidden />
+        {t('health.share.revoke')}
+      </Button>
+      {asking && (
+        <div role="alert" className="w-full border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed">
+          <p className="max-w-[62ch]">{t('health.share.revokeWarning')}</p>
+          <Button type="button" variant="primary" size="sm" className="mt-2" onClick={() => void onRevoke().then(() => setAsking(false))}>
+            {t('health.share.revokeYes')}
+          </Button>
+          <Button type="button" variant="ghost" size="sm" className="mt-2" onClick={() => setAsking(false)}>
+            {t('actions.cancel')}
+          </Button>
+        </div>
+      )}
+    </>
   )
 }

@@ -1245,7 +1245,16 @@
       "withdraw": "Tilbagekald",
       "confirm": "Dermed slettes {{count}} poster i denne kategori endeligt. Eksporten forinden er din eneste kopi.",
       "confirmYes": "Tilbagekald og slet",
-      "local": "Disse data bliver på din enhed. De når kun frem til andenkopien totalsikret krypteret med din frase — uden frasen forlader intet af det denne enhed. Din eksport indeholder dem fuldstændigt."
+      "local": "Disse data bliver på din enhed. De når kun frem til andenkopien totalsikret krypteret med din frase — uden frasen forlader intet af det denne enhed. Din eksport indeholder dem fuldstændigt.",
+      "open": {
+        "state": "Uklart, om det stadig gælder",
+        "question": "Appen ved ikke, om samtykket stadig gælder: der har været en tilbagekaldelse på en anden enhed, en ny frase eller data fra en fil. Indtil du siger til, bliver intet af det vist, overført eller delt.",
+        "count": "{{category}}, berørte poster på denne enhed: {{count}}. »Nej« sletter dem endeligt.",
+        "none": "Der ligger ingen poster om det på denne enhed.",
+        "keep": "Ja, det gælder",
+        "drop": "Nej, slet",
+        "no": "Nej"
+      }
     },
     "categories": {
       "lab": "Laboratorieværdier",
@@ -1500,8 +1509,13 @@
         "not_signed_in": "Ikke logget ind.",
         "no_envelope": "Dit nøglepar kunne ikke oprettes.",
         "no_coach_key": "Denne træners nøgle kan ikke nås.",
-        "failed": "Det virkede ikke."
-      }
+        "failed": "Det virkede ikke.",
+        "changed": "Samtykket til denne kategori er ændret, måske på en anden enhed. Intet blev delt."
+      },
+      "ended": "{{category}} til {{coach}}: appen har trukket delingen tilbage, fordi det er uklart, om samtykket bag den stadig gælder. Du kan dele igen.",
+      "endedSeen": "Forstået",
+      "elsewhere": "Andre delinger fra denne konto",
+      "unknownPerson": "Personen findes ikke på denne enhed"
     },
     "shared": {
       "eyebrow": "Trænerområde",

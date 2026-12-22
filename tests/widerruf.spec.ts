@@ -15,11 +15,13 @@ const T = (d: number) => `2026-12-${String(d).padStart(2, '0')}T08:00:00.000Z`
 const lab = (id: string): StoredLabEntry => ({ id, day: '2026-12-01', marker: 'ferritin', value: 48, unit: 'µg/l', refLow: 30, refHigh: 400, lab: 'Labor', time: '07:40', fasting: true, trainingDayBefore: false, cyclePhase: null, infection: false, note: '', createdAt: T(1), updatedAt: T(1) })
 const symptom = (id: string) => ({ id, day: '2026-12-01', symptom: 'injury', severity: 2, note: '', createdAt: T(1), updatedAt: T(1) }) as unknown as StoredSymptomEntry
 
-function person(): StoredAthlete {
+/** Immer dieselbe Person: eine zweite Einwilligung wäre eine andere Zusage. */
+const PERSON = ((): StoredAthlete => {
   const a = { ...emptyAthlete('p1'), name: 'Testperson' }
   const health = grantConsent(grantConsent(a.health, 'lab', T(1)), 'symptoms', T(1))
   return { ...a, health: { ...health, labs: [lab('l1')], symptoms: [symptom('s1')] } }
-}
+})()
+const person = () => structuredClone(PERSON)
 const withdrawn = (a: StoredAthlete, at = T(10)): StoredAthlete => ({ ...a, health: withdrawConsent(a.health, 'lab', at) })
 const store = (a: StoredAthlete): StoredData => ({ ...emptyData(), athletes: [a], activeAthleteId: a.id })
 

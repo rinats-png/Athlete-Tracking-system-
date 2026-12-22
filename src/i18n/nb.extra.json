@@ -1245,7 +1245,16 @@
       "withdraw": "Trekk tilbake",
       "confirm": "Dermed slettes {{count}} oppføringer i denne kategorien endelig. Eksporten på forhånd er din eneste kopi.",
       "confirmYes": "Trekk tilbake og slett",
-      "local": "Disse dataene blir på enheten din. De når andrekopien bare ende-til-ende-kryptert med frasen din — uten frasen forlater ingenting av det denne enheten. Eksporten din inneholder dem fullstendig."
+      "local": "Disse dataene blir på enheten din. De når andrekopien bare ende-til-ende-kryptert med frasen din — uten frasen forlater ingenting av det denne enheten. Eksporten din inneholder dem fullstendig.",
+      "open": {
+        "state": "Uklart om det fortsatt gjelder",
+        "question": "Appen vet ikke om samtykket fortsatt gjelder: det har vært en tilbaketrekking på en annen enhet, en ny frase eller data fra en fil. Til du sier ifra, blir ingenting av det vist, overført eller delt.",
+        "count": "{{category}}, berørte oppføringer på denne enheten: {{count}}. «Nei» sletter dem endelig.",
+        "none": "Det ligger ingen oppføringer om det på denne enheten.",
+        "keep": "Ja, det gjelder",
+        "drop": "Nei, slett",
+        "no": "Nei"
+      }
     },
     "categories": {
       "lab": "Laboratorieverdier",
@@ -1500,8 +1509,13 @@
         "not_signed_in": "Ikke innlogget.",
         "no_envelope": "Nøkkelparet ditt kunne ikke opprettes.",
         "no_coach_key": "Nøkkelen til denne treneren er ikke tilgjengelig.",
-        "failed": "Det gikk ikke."
-      }
+        "failed": "Det gikk ikke.",
+        "changed": "Samtykket for denne kategorien er endret, kanskje på en annen enhet. Ingenting ble delt."
+      },
+      "ended": "{{category}} til {{coach}}: appen har trukket delingen tilbake fordi det er uklart om samtykket bak den fortsatt gjelder. Du kan dele på nytt.",
+      "endedSeen": "Forstått",
+      "elsewhere": "Andre delinger fra denne kontoen",
+      "unknownPerson": "Personen finnes ikke på denne enheten"
     },
     "shared": {
       "eyebrow": "Trenerområde",
