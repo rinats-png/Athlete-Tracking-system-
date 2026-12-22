@@ -128,12 +128,44 @@ Per SQL gesät wurden Freischaltung (Teamstufe) und Einladung, weil beides sonst
 - Die falsche Uhr ist im Browser nachgestellt; mehrere Tage offline sind gestellte Uhrzeiten, keine gewartete Zeit.
 - Über die Schnittstelle statt die Oberfläche: Teamaustritt in 19 (dieser Bau zeigt das Teamfeld ohne Abrechnung nicht), Entfernen eines
   Mitglieds, die zusätzlichen Athleten in 20b bis 20d und die Einwilligung in 20d.
-- **Gegenprobe auf dem alten Bau `cf8b9c1`:** 18 (Fehler 500) schlägt dort an, Schlaf und Stress verschwinden aus der Datenbank. 17 und 19
-  scheitern dort schon am Aufbau; dass sie den ursprünglichen Fehler erkennen würden, ist nicht belegt.
-- Nicht geprüft: Altdokumente, der eigene verschlüsselte Weg der Gesundheitseinträge, Edge Functions (liefen nicht), Push, mehr als drei Geräte.
+- **Gegenprobe:** 18 (Fehler 500) schlägt auf dem alten Bau `cf8b9c1` an, Schlaf und Stress verschwinden aus der Datenbank. 17 und 19
+  scheiterten dort schon am Aufbau. Nachgeholt an zwei absichtlich verfälschten Fassungen von `74b35733` (je ein Lauf): 17 wird rot, weil
+  der Beitritt des Trainers Ruhepuls, Körperfett und Schlaf des Inhabers entfernt; 19 wird rot, weil gewechselt wird, bevor das Eigene
+  gesendet ist.
+- Nicht geprüft: Altdokumente, Edge Functions (liefen nicht), Push, mehr als drei Geräte.
 - 01 bis 16 stammen aus einem Gesamtlauf (25 von 25), 15 danach einzeln wiederholt. 17 bis 22 sind Einzelläufe auf demselben Bau. 19, 20b und
   22 liefen mehrfach: 19 und 22 nach Fehlern **im Prüfskript**, 20b wurde umgebaut, nachdem der erste Lauf den Fehler aus 20c zeigte.
 - Echte Geräte und die Produktionsumgebung sind nicht Teil dieser Prüfung.
+
+## Nachtrag: Bruchfälle, zweites Konto, Gesundheitsschicht
+
+Dateien `bruch-widerruf`, `bruch-abmelden`, `gesundheit`. Ergebnisse je Stand: `ABGLEICH-REGRESSION.md`.
+
+**Schritte von W3** (Widerruf, dann Kontowechsel, während geräumt wird):
+
+1. Einwilligen, messen, Ruhepuls und Schlaf eintragen, abgleichen.
+2. Widerrufen; den Lauf bei seinem ersten Schreiben anhalten, im zweiten Fall beim ersten Lesen danach.
+3. «Abmelden», ein zweites Konto anmelden oder «Abmelden und Gerät leeren». Dann den angehaltenen Lauf freigeben.
+4. Konto A wieder anmelden, **auf einem geleerten Gerät den Einstieg abschliessen**, zwei Abgleiche abwarten.
+5. Im Konto A steht nichts Gesundheitsnahes mehr, im zweiten Konto nichts von A.
+
+Ohne abgeschlossenen Einstieg läuft kein Abgleich. Folge: Wer widerruft und das Gerät leert, dessen Angaben bleiben im Konto, bis sich
+wieder ein Gerät anmeldet und eingerichtet ist.
+
+**Gesundheitsschicht (`/gesundheit`, Tabelle `health_entries`), Fälle G1 bis G8.** Am Stand `cb6e54de` sind alle neun Fälle in zwei Läufen rot:
+
+| Fall | Beobachtet |
+|---|---|
+| G1, G2, G4 einzelner Befund gelöscht | Zeile bleibt lebend auf dem Server; Gerät 1 holt ihn sich zurück; ein neues Gerät bekommt ihn; auch nach Ab- und Anmelden |
+| G3 Gerät 2 widerruft, Gerät 1 löscht | Befunde bleiben auf Server und Gerät 1, obwohl der Widerruf dort angekommen ist |
+| G5 Widerruf, während das andere Gerät zwischen Lesen und Schreiben steht | Widerruf verloren, alle Befunde wieder da |
+| G5b dasselbe ohne Widerruf | der in der Lücke gesendete Befund kommt auf dem anderen Gerät nie an |
+| G6 Widerruf und neue Einwilligung vor dem Abgleich | alte Befunde bleiben auf dem Server |
+| G7 Geräteuhr eine Stunde nach, G8 Widerruf während des eigenen Laufs | auf dem Server bleibt «erteilt» |
+
+Ursachen: Löschvermerke werden nur für Zeilen gebildet, die vorher gar nicht geholt wurden; der erste Abgleich eines Geräts stempelt alle
+Zeilen neu; gemerkt wird der neueste Zeitstempel des Servers statt des gelesenen; Geräteuhr und Serverzeit werden verglichen; ein
+ankommender Widerruf räumt die Kategorie nicht.
 
 ## Wiederholen
 
