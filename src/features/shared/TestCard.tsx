@@ -66,7 +66,7 @@ export function TestCard({
         : 'measured'
 
   return (
-    <article className={cn('panel flex flex-col', className)}>
+    <article className={cn('panel flex min-w-0 flex-col hyphens-auto [overflow-wrap:anywhere]', className)}>
       <div className="flex items-start justify-between gap-3 px-4 pt-3">
         <div className="min-w-0">
           <span className="label-tag">

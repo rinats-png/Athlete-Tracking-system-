@@ -256,7 +256,7 @@ export function BottomNav({
       aria-label={t('nav.primary')}
       style={visualInset > 0 ? { bottom: visualInset } : undefined}
       data-visual-inset={visualInset || undefined}
-      className={cn('no-print fixed inset-x-0 bottom-0 z-40 pb-[calc(env(safe-area-inset-bottom)+12px)] lg:hidden', labelled ? 'px-[max(8px,env(safe-area-inset-left))]' : 'px-[max(14px,env(safe-area-inset-left))]')}
+      className={cn('no-print fixed inset-x-0 bottom-0 z-40 [html:has(&)]:scroll-pb-[calc(env(safe-area-inset-bottom)+96px)] lg:[html:has(&)]:scroll-pb-0 pb-[calc(env(safe-area-inset-bottom)+12px)] lg:hidden', labelled ? 'px-[max(8px,env(safe-area-inset-left))]' : 'px-[max(14px,env(safe-area-inset-left))]')}
     >
       <div data-testid="nav-dock" className={cn('nav-glass mx-auto flex h-[68px] max-w-md items-center rounded-pill', labelled ? 'px-1.5' : 'px-2')}>
         <ul className="flex w-full items-center">

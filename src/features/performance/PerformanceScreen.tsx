@@ -46,10 +46,11 @@ export function PerformanceScreen() {
     <div data-testid="performance-screen">
       <ScreenHeader eyebrow={pick(discipline?.name, locale) ?? t('performance.eyebrow')} title={t('performance.title')} intro={t('performance.intro')} />
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Panel float data-testid="perf-basis">
           <PanelHeader
             title={t('performance.basis.title')}
+            className="flex-wrap"
             action={
               <span className={cn('inline-flex items-center gap-1.5 rounded-pill bg-accent-quiet px-3 py-1 text-[12px] font-medium', confidenceTone(today.confidence.level))} data-testid="perf-confidence">
                 <ShieldCheck size={14} aria-hidden />
@@ -91,8 +92,8 @@ export function PerformanceScreen() {
           <ul className="px-4 pb-3">
             {today.dimensions.map((d) => (
               <li key={d.axisId} className="border-t border-line py-3 first:border-t-0" data-testid={`dim-${d.axisId}`}>
-                <div className="flex items-baseline justify-between gap-3">
-                  <span className="text-[15px] font-medium">{axisLabel(d.axisId, t, locale)}</span>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                  <span className="min-w-0 text-[15px] font-medium hyphens-auto [overflow-wrap:anywhere]">{axisLabel(d.axisId, t, locale)}</span>
                   {d.status === 'referenced' ? (
                     <span className="readout text-[18px]">P{Math.round(d.score ?? 0)}</span>
                   ) : (
