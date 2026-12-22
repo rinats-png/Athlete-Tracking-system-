@@ -5,7 +5,7 @@ Die Einordnung stammt von einer KI. **Eine fachliche Freigabe durch einen Mensch
 
 | Nr. | Klasse | Herkunft | Quelle | Gelesen | Was eingebaut ist |
 |---|---|---|---|---|---|
-| 12 · Tempoverlust mit Schlitten | configurable | keine | keine | — | Rechner bei der Übung Schlittensprint: zwei Zeiten über dieselbe Strecke, Verlust in Prozent. Keine Zielzone, kein Lastvorschlag, nichts gespeichert. Die frühere Spanne «10–25 %» im Übungstext ist gestrichen. |
+| 12 · Tempoverlust mit Schlitten | configurable (Entscheid offen, siehe unten) | keine | keine | — | Rechner bei der Übung Schlittensprint: zwei Zeiten über dieselbe Strecke, Verlust in Prozent. Keine Zielzone, kein Lastvorschlag, nichts gespeichert. Die frühere Spanne «10–25 %» im Übungstext ist gestrichen. |
 | 13 · Richtungswechsel je Bein | studied | teils | [Bishop 2019](https://doi.org/10.3390/sports7010029), [Bishop 2022](https://doi.org/10.1519/JSC.0000000000003567) | V, A | Test `agility_505` ohne Norm. Messverfahren, keine Trainingsform. Seitenunterschied nur gegen die eigene Schwankung. |
 | 71 · Stütz an Ringen | practice | keine | [Kozin 2021](https://pubmed.ncbi.nlm.nih.gov/34846050/) prüft nur ein Mischprogramm | A | Eine Übung ohne Dosis und ohne Wirkungsaussage. |
 | 80 · Adduktoren, Hebelstufen | studied | teils | [Harøy 2019](https://doi.org/10.1136/bjsports-2017-098937), [Polglass 2019](https://doi.org/10.1136/bmjsem-2019-000570) | A, V | Drei benannte Stufen vom kurzen zum langen Hebel, eigener Wortlaut. Die Stufen der Studien sind nicht übernommen. |
