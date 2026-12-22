@@ -1,3 +1,4 @@
+import { defaultRestS } from '@/lib/workoutPrefs'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Camera, Check, Copy, Maximize2, Minus, Plus, Repeat2, Trash2, X } from 'lucide-react'
@@ -130,7 +131,6 @@ const focusFields = (fields: SetField[]): SetField[] => {
 
 const LEGACY_FIELDS: SetField[] = ['weightKg', 'reps', 'rir']
 /** Pause, wenn der Plan keine nennt (freies Training): änderbar mit ±15 s. */
-const DEFAULT_REST_S = 90
 
 const loggable = (p: Part) => p.type === 'library_exercise' || p.type === 'strength' || p.type === 'exercise'
 const plannedSets = (p: Part) => (p.type === 'library_exercise' || p.type === 'strength' || p.type === 'exercise' ? (p.sets ?? 1) : 1)
@@ -371,7 +371,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       const list = r[i].map((row, k) => (k === n ? { ...row, done: !row.done } : row))
       return { ...r, [i]: was ? list : carryForward(list, n) }
     })
-    const rest = restOf(p) ?? DEFAULT_REST_S
+    const rest = restOf(p) ?? defaultRestS()
     // Im Supersatz geht es ohne Pause zur nächsten Übung der Runde.
     const roundDone = (() => {
       const c = counts(next)

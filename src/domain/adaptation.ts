@@ -151,9 +151,31 @@ export function applyAdjustment(block: StoredTrainingBlock, p: Proposal, meta: {
   return { ...block, sessions, planVersion: toVersion, adjustments: [...block.adjustments, entry].slice(-40), updatedAt: meta.now }
 }
 
-/** Macht die letzte Anpassung rückgängig (Änderungsliste rückwärts); die Rücknahme ist selbst eine neue Version. */
+/** Ob `b` genau die Rücknahme von `a` ist: dieselben Stellen, Werte vertauscht. */
+function undoes(b: ValidatedPlanAdjustment, a: ValidatedPlanAdjustment): boolean {
+  if (a.changes.length !== b.changes.length) return false
+  const key = (c: Change, from: string, to: string) => `${c.sessionId}|${c.part}|${c.field}|${from}|${to}`
+  const done = new Set(a.changes.map((c) => key(c, c.from, c.to)))
+  return b.changes.every((c) => done.has(key(c, c.to, c.from)))
+}
+
+/**
+ * Die letzte noch wirksame Anpassung. Eine Rücknahme hebt ihre Anpassung auf,
+ * sonst wendete ein zweites «Rückgängig» sie wieder an.
+ */
+export function revertible(block: StoredTrainingBlock): ValidatedPlanAdjustment | null {
+  const stack: ValidatedPlanAdjustment[] = []
+  for (const a of block.adjustments) {
+    const top = stack[stack.length - 1]
+    if (top && undoes(a, top)) stack.pop()
+    else stack.push(a)
+  }
+  return stack[stack.length - 1] ?? null
+}
+
+/** Macht die letzte wirksame Anpassung rückgängig; die Rücknahme ist selbst eine neue Version. */
 export function revertLast(block: StoredTrainingBlock, meta: { id: string; now: string }): StoredTrainingBlock {
-  const last = block.adjustments[block.adjustments.length - 1]
+  const last = revertible(block)
   if (!last) return block
   const inverse: Proposal = { pct: (-last.intentPct || 10) as IntentPct, changes: last.changes.map((c) => ({ ...c, from: c.to, to: c.from })), atLimit: 0, blocked: false }
   return applyAdjustment(block, inverse, { ...meta, source: 'manual' })

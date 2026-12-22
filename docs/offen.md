@@ -28,7 +28,7 @@ T1–T11 aus `docs/sprint/AUDIT-TRAINING.md` behoben, Regressionsfälle in `test
 | Bibliothekspläne lassen sich nicht exportieren, als Vorlage speichern oder zuweisen (abgelehnt mit Begründung): die Plandatei kennt weder Konditionsteile noch Zeit/Strecke, Pause und RPE. Dateiformat erweitern? | Entwicklung (läuft) |
 | Früher aus Bibliotheksplänen gespeicherte Vorlagen und offene Zuweisungen bleiben verfälscht (neu anlegen bzw. zurückziehen) | Entwurf (Sitzung Training, läuft) |
 | Import: eine für den Empfänger nicht zulässige Regel wird weiterhin eine eigene Einheit ohne Übungen (im Bericht gezählt) | Produktentscheidung |
-| T12 (zweites «Rückgängig»), T13 (freie Ausdauer als «Kraft») und die Lücken F1–F5 aus dem Audit | Entwicklung |
+| Aus dem Audit offen: F2 (Vorgabe in Zeit oder Strecke im eigenen Plan; braucht Schemaänderung), F4 (Übung für Kraftteile der Ableitung wählen), F5 (Uhr für Sprintwiederholungen und Sprünge). Pause je Übung im eigenen Plan ebenfalls nur mit Schemaänderung (heute Geräte-Vorgabe im Profil) | Entwicklung |
 
 ## Stand 22.12. 13:35 — Cloud-Sprint (Bericht: `docs/sprint/berichte/2026-12-22_1300.md`)
 

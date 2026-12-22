@@ -817,7 +817,10 @@
       "voiceF": "Voz femenina",
       "voiceM": "Voz masculina",
       "voiceSystem": "Voz del dispositivo",
-      "voiceHint": "Las voces femenina y masculina están integradas en la app y suenan igual en cualquier dispositivo. Lo que no cubren lo dice la voz del dispositivo."
+      "voiceHint": "Las voces femenina y masculina están integradas en la app y suenan igual en cualquier dispositivo. Lo que no cubren lo dice la voz del dispositivo.",
+      "rest": "Descanso entre series",
+      "restOff": "Sin cronómetro de descanso",
+      "restHint": "Se aplica cuando la sesión no indica su propio descanso. Solo en este dispositivo."
     }
   },
   "assessments": {
@@ -4625,7 +4628,11 @@
     "lost": "Aquí no hay ninguna sesión elegida. Elige una en «Empezar entrenamiento».",
     "noSlot": "Entrenamiento libre: cuenta como entrenamiento, pero no marca ninguna fecha del plan.",
     "save": "Guardar en el registro",
-    "defaultTitle": "Entrenamiento de fuerza libre"
+    "defaultTitle": "Entrenamiento de fuerza libre",
+    "addOwn": "Añadir «{{name}}» como ejercicio propio",
+    "rest": "Descanso tras la serie",
+    "restDefault": "Descanso: predeterminado",
+    "restN": "{{s}} s de descanso"
   },
   "aiConsent": {
     "title": "Consentimiento: que un modelo de lenguaje redacte textos",

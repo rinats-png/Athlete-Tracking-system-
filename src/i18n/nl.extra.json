@@ -817,7 +817,10 @@
       "voiceF": "Vrouwenstem",
       "voiceM": "Mannenstem",
       "voiceSystem": "Stem van het apparaat",
-      "voiceHint": "De vrouwen- en mannenstem zijn in de app ingebouwd en klinken op elk apparaat hetzelfde. Wat ze niet dekken, spreekt de stem van het apparaat uit."
+      "voiceHint": "De vrouwen- en mannenstem zijn in de app ingebouwd en klinken op elk apparaat hetzelfde. Wat ze niet dekken, spreekt de stem van het apparaat uit.",
+      "rest": "Rust tussen sets",
+      "restOff": "Geen rusttimer",
+      "restHint": "Geldt als de training zelf geen rust aangeeft. Alleen op dit apparaat."
     }
   },
   "assessments": {
@@ -4625,7 +4628,11 @@
     "lost": "Hier is geen training gekozen. Kies er een onder ‘Training starten’.",
     "noSlot": "Vrije training: telt als training, maar vinkt geen datum in het plan af.",
     "save": "Opslaan in het trainingslog",
-    "defaultTitle": "Vrije krachttraining"
+    "defaultTitle": "Vrije krachttraining",
+    "addOwn": "‘{{name}}’ als eigen oefening toevoegen",
+    "rest": "Rust na de set",
+    "restDefault": "Rust: standaard",
+    "restN": "{{s}} s rust"
   },
   "aiConsent": {
     "title": "Toestemming: teksten laten formuleren door een taalmodel",

@@ -817,7 +817,10 @@
       "voiceF": "Kvinnestemme",
       "voiceM": "Mannsstemme",
       "voiceSystem": "Enhetens stemme",
-      "voiceHint": "Kvinne- og mannsstemmen er bygget inn i appen og høres likt ut på alle enheter. Det de ikke dekker, leses opp av enhetens stemme."
+      "voiceHint": "Kvinne- og mannsstemmen er bygget inn i appen og høres likt ut på alle enheter. Det de ikke dekker, leses opp av enhetens stemme.",
+      "rest": "Pause mellom sett",
+      "restOff": "Ingen pauseklokke",
+      "restHint": "Gjelder der økten ikke selv angir en pause. Bare på denne enheten."
     }
   },
   "assessments": {
@@ -4625,7 +4628,11 @@
     "lost": "Ingen økt er valgt her. Velg en under «Start trening».",
     "noSlot": "Fri trening: teller som trening, men krysser ikke av noen dato i planen.",
     "save": "Lagre i treningsloggen",
-    "defaultTitle": "Fri styrketrening"
+    "defaultTitle": "Fri styrketrening",
+    "addOwn": "Legg til «{{name}}» som egen øvelse",
+    "rest": "Pause etter settet",
+    "restDefault": "Pause: standard",
+    "restN": "{{s}} s pause"
   },
   "aiConsent": {
     "title": "Samtykke: la en språkmodell formulere tekster",

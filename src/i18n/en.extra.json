@@ -817,7 +817,10 @@
       "voiceF": "Female voice",
       "voiceM": "Male voice",
       "voiceSystem": "Device voice",
-      "voiceHint": "The female and male voices are built into the app and sound the same on every device. Anything they do not cover is spoken by the device voice."
+      "voiceHint": "The female and male voices are built into the app and sound the same on every device. Anything they do not cover is spoken by the device voice.",
+      "rest": "Rest between sets",
+      "restOff": "No rest timer",
+      "restHint": "Applies where the session sets no rest of its own. This device only."
     }
   },
   "assessments": {
@@ -4625,7 +4628,11 @@
     "lost": "No session is selected here. Pick one under “Start training”.",
     "noSlot": "Free training: counts as training but does not tick off a plan date.",
     "save": "Save to training log",
-    "defaultTitle": "Free strength training"
+    "defaultTitle": "Free strength training",
+    "addOwn": "Add “{{name}}” as your own exercise",
+    "rest": "Rest after each set",
+    "restDefault": "Rest: default",
+    "restN": "{{s}} s rest"
   },
   "aiConsent": {
     "title": "Consent: have texts phrased by a language model",
