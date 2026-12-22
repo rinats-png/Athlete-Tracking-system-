@@ -123,14 +123,19 @@ export function e1rmHistory(workouts: StoredWorkout[], exerciseKey: string): Tre
     .filter((p): p is TrendPoint => p.value != null)
 }
 
+/** Beruht der Bestwert nur auf Sätzen ohne Angabe der Reserve? Dann ist mit 0 gerechnet. */
+export function bestWithoutReserve(sets: Pick<StoredWorkoutSet, 'weightKg' | 'reps' | 'rir'>[], best: number): boolean {
+  return sets.filter((s) => e1rm(s) === best).every((s) => s.rir == null)
+}
+
 /**
  * Alle Übungen mit belasteten Sätzen, mit bestem e1RM und Anzahl Einheiten.
  * Körpergewichtsübungen ohne Zusatzlast stehen nicht hier — sie haben
  * keinen Bestwert, nur Sätze. Ebenso Sätze über 10 Wdh + RIR: ihr e1RM
  * wäre eine Extrapolation (siehe E1RM_RELIABLE_MAX_REPS).
  */
-export function exerciseSummary(workouts: StoredWorkout[]): { exerciseKey: string; customName: string; best: number; sessions: number }[] {
-  const map = new Map<string, { customName: string; best: number; sessions: number }>()
+export function exerciseSummary(workouts: StoredWorkout[]): { exerciseKey: string; customName: string; best: number; sessions: number; noReserve: boolean }[] {
+  const map = new Map<string, { customName: string; best: number; sessions: number; noReserve: boolean }>()
   for (const w of workouts) {
     const seen = new Set<string>()
     for (const ex of w.exercises) {
@@ -139,9 +144,11 @@ export function exerciseSummary(workouts: StoredWorkout[]): { exerciseKey: strin
       const key = ex.exerciseKey === 'custom' ? `custom:${ex.customName}` : ex.exerciseKey
       const best = Math.max(...loaded.map(e1rm))
       const current = map.get(key)
+      const noReserve = bestWithoutReserve(loaded, best)
       map.set(key, {
         customName: ex.customName,
         best: Math.max(current?.best ?? 0, best),
+        noReserve: current && current.best > best ? current.noReserve : current && current.best === best ? current.noReserve && noReserve : noReserve,
         sessions: (current?.sessions ?? 0) + (seen.has(key) ? 0 : 1),
       })
       seen.add(key)

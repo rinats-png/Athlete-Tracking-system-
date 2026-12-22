@@ -1,3 +1,5 @@
+import { parseWorkoutExport } from '../src/domain/workoutImport'
+import { exerciseSummary } from '../src/domain/training'
 import { workoutSetSchema } from '../src/lib/store/schema'
 import { expect, test } from '@playwright/test'
 
@@ -2545,4 +2547,13 @@ test('M-C12: «mehr als 5 in Reserve» übersteht das Schema, eine ältere App b
   // Die ältere Fassung kennt das Feld nicht: sie übergeht es und behält den Satz.
   const old = workoutSetSchema.omit({ rirOver5: true }).parse(set)
   expect(old).toMatchObject({ id: 's1', weightKg: 100, reps: 5, rir: null })
+})
+
+test('M-C12: Import mit RPE unter 5 heisst «mehr als 5 in Reserve»; fehlende Reserve ist als Annahme markiert', () => {
+  const csv = ['"Date","Workout Name","Duration","Exercise Name","Set Order","Weight","Reps","Distance","Seconds","Notes","Workout Notes","RPE"',
+    '"2026-12-01 10:00:00","A","1h","Squat (Barbell)","1","100","5","0","0","","","3"'].join('\n')
+  expect(parseWorkoutExport(csv)!.workouts[0].exercises[0].sets[0]).toMatchObject({ rir: null, rirOver5: true })
+  const w = (rir: number | null) => ({ id: `w${rir}`, day: '2026-12-01', exercises: [{ id: 'e', exerciseKey: 'back_squat', customName: '', sets: [{ id: 's', weightKg: 100, reps: 5, rir }] }] }) as never
+  expect(exerciseSummary([w(null)])[0].noReserve).toBe(true)
+  expect(exerciseSummary([w(0)])[0].noReserve).toBe(false)
 })

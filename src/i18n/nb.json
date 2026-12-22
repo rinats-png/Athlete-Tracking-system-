@@ -1253,6 +1253,7 @@
       "newSet": "Tomt sett",
       "e1rmUnsure": "(usikker over 10 rep + RIR, ikke en rekord)",
       "rirOver5": "Mer enn 5 i reserve: ingen e1RM-anslag",
+      "noReserve": "Reserve ikke oppgitt, beregnet til grensen",
       "duration": "Varighet",
       "rpe": "Anstrengelse (RPE 1–10)",
       "toDiary": "Går inn i dagens dagbok som økt med {{load}} AU.",

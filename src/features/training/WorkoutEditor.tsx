@@ -216,7 +216,7 @@ export function WorkoutEditor({
                     <TapScale
                       label={`${t('training.editor.set')} ${i + 1}: RIR`}
                       value={set.rir}
-                      onChange={(v) => patchSet(ex.id, set.id, { rir: v, rirOver5: undefined })}
+                      onChange={(v) => patchSet(ex.id, set.id, v == null ? { rir: v } : { rir: v, rirOver5: undefined })}
                       min={0}
                       max={5}
                     />
@@ -228,6 +228,7 @@ export function WorkoutEditor({
                           <>
                             e1RM {formatNumber(est, locale, 1)} kg
                             {!e1rmReliable(set) && <span className="ml-1 text-ink-muted">{t('training.editor.e1rmUnsure')}</span>}
+                            {set.rir == null && <span className="ml-1 text-ink-muted" data-testid="set-no-reserve">{t('training.editor.noReserve')}</span>}
                             <span className="ml-2 text-ink-muted">{formatNumber(setVolume(set), locale, 0)} kg·Wdh</span>
                           </>
                         ) : (

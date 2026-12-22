@@ -24,7 +24,7 @@
  * Rein: kein React, kein Speicher, keine Uhr.
  */
 import { judgeSeries, type ChangeJudgement } from '@/domain/change'
-import { e1rm, e1rmReliable, isWorkSet } from '@/domain/training'
+import { bestWithoutReserve, e1rm, e1rmReliable, isWorkSet } from '@/domain/training'
 import type { SetLogEntry } from '@/domain/setLog'
 import type { StoredWorkout } from '@/lib/store/localStore'
 
@@ -44,6 +44,8 @@ export interface ExerciseSummary {
   /** Urteil; null ohne Vorwert. */
   verdict: ChangeJudgement | null
   detectablePercent: number | null
+  /** Der e1RM beruht auf Sätzen ohne Angabe der Reserve. */
+  noReserve?: boolean
   /** Einheiten dieser Übung, diese eingeschlossen. */
   points: number
   /** So viele Einheiten fehlen bis zu einem Urteil. */
@@ -65,12 +67,13 @@ export function exerciseKeyOf(exerciseId: string | null, name: string, legacyOf:
 const workoutKey = (e: StoredWorkout['exercises'][number]) => (e.exerciseKey && e.exerciseKey !== 'custom' ? `l:${e.exerciseKey}` : `n:${e.customName.trim().toLowerCase()}`)
 
 /** Wert einer Übung in einer Einheit: bester e1RM (mit Gewicht) oder Wiederholungen gesamt. */
-function valueOf(sets: { weightKg: number | null; reps: number | null; rir: number | null; rirOver5?: boolean }[]): { metric: SummaryMetric; value: number } | null {
+function valueOf(sets: { weightKg: number | null; reps: number | null; rir: number | null; rirOver5?: boolean }[]): { metric: SummaryMetric; value: number; noReserve?: boolean } | null {
   // Dieselbe Grenze wie Trainingslog und Bestwerte: Wdh + RIR ≤ 10 (R11.4).
   const loaded = sets.filter((s) => s.weightKg != null && s.weightKg > 0 && s.reps != null && e1rmReliable(s))
   if (loaded.length > 0) {
-    const best = Math.max(...loaded.map((s) => e1rm({ weightKg: s.weightKg as number, reps: s.reps as number, rir: s.rir })))
-    return { metric: 'e1rm', value: Math.round(best * 10) / 10 }
+    const sets1 = loaded.map((s) => ({ weightKg: s.weightKg as number, reps: s.reps as number, rir: s.rir }))
+    const best = Math.max(...sets1.map(e1rm))
+    return { metric: 'e1rm', value: Math.round(best * 10) / 10, noReserve: bestWithoutReserve(sets1, best) }
   }
   const reps = sets.reduce((sum, s) => sum + (s.reps != null && s.reps > 0 ? s.reps : 0), 0)
   return reps > 0 ? { metric: 'reps', value: reps } : null
@@ -106,6 +109,7 @@ export function summarizeSession(sets: SetLogEntry[], history: StoredWorkout[], 
       volumeKg: Math.round(list.reduce((sum, s) => sum + (s.weightKg ?? 0) * (s.reps ?? 0), 0)),
       metric: now.metric,
       value: now.value,
+      noReserve: now.noReserve,
       previous,
       changePercent: judged?.changePercent ?? null,
       verdict: judged?.verdict ?? null,

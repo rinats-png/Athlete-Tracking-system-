@@ -1253,6 +1253,7 @@
       "newSet": "Série vide",
       "e1rmUnsure": "(incertain au-delà de 10 rép. + RIR, pas un record)",
       "rirOver5": "Plus de 5 en réserve : pas d’estimation d’e1RM",
+      "noReserve": "Réserve non indiquée, calculé jusqu’à la limite",
       "duration": "Durée",
       "rpe": "Effort (RPE 1–10)",
       "toDiary": "Entre dans le journal de ce jour comme séance de {{load}} AU.",
