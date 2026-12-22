@@ -1252,6 +1252,8 @@
       "repeatSet": "Repetir serie",
       "newSet": "Serie vacía",
       "e1rmUnsure": "(poco fiable por encima de 10 rep. + RIR, no cuenta como mejor marca)",
+      "rirOver5": "Más de 5 en reserva: sin estimación de e1RM",
+      "noReserve": "Reserva no indicada, calculado hasta el límite",
       "duration": "Duración",
       "rpe": "Esfuerzo (RPE 1–10)",
       "toDiary": "Entra en el diario de ese día como sesión de {{load}} AU.",
