@@ -11,7 +11,7 @@ import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { CRITICAL_SPEED_FORMULA, CRITICAL_SPEED_SOURCE, criticalSpeed, criticalSpeedIssue, moduleReadout, type MetricReadout } from '@/domain/sportModule'
+import { CRITICAL_SPEED_SOURCE, criticalSpeed, criticalSpeedIssue, moduleReadout, type MetricReadout } from '@/domain/sportModule'
 import type { SportCategoryId } from '@/data/sportProfiles'
 import { eurReadout, speedReserveReadout } from '@/domain/combinedMetrics'
 import { csIntensityDomains } from '@/domain/fieldPhysiology'
@@ -123,7 +123,7 @@ export function SportModuleScreen() {
               </p>
             )}
             <p className="mt-2 max-w-[62ch] text-[12px] leading-relaxed text-ink-muted">
-              {CRITICAL_SPEED_FORMULA} — {CRITICAL_SPEED_SOURCE}
+              {t('formulaText.critical_speed_m_s.formula')} — {CRITICAL_SPEED_SOURCE}
               {domains && <> · {formulaFor('cs_intensity_domains')?.reference}</>}
             </p>
           </div>

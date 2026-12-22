@@ -684,7 +684,7 @@ export function ReportScreen() {
             {usedFormulas.map((f) => (
               <li key={f.metricKey}>
                 <span className="font-semibold text-ink">{t(`metrics.${f.metricKey}`)}</span>{' '}
-                — {f.formula}.{' '}
+                — {t(`formulaText.${f.metricKey}.formula`, { defaultValue: f.formula })}.{' '}
                 {f.reference
                   ? t('report.formulaSource', { source: f.reference })
                   : t('report.formulaProvisional')}

@@ -7394,5 +7394,47 @@
     "note": "Compared only with your own measurements. The test does not say where a difference comes from.",
     "open_past": "Difference {{difference}}. Whether that is more than day-to-day form is open: there were too few comparable measurements before it.",
     "reversed": "On average in your earlier measurements it was the other side."
+  },
+  "formulaText": {
+    "one_rm_kg": {
+      "formula": "Load × (1 + repetitions / 30); a single repetition is the load itself. In the training log, repetitions plus RIR count",
+      "note": "Scatter grows with the number of repetitions. Reynolds et al. (2006): at most ten repetitions for linear equations. The test input allows at most ten; in the training log, sets of more than ten repetitions plus RIR do not count as a best value. The limit of ten has only been shown for chest press and leg press; the app applies it to other exercises too."
+    },
+    "fight_endurance_score": {
+      "formula": "Mean of two partial values (0–100): lowest SJFT or SWFT index and smallest drop across repeated actions",
+      "note": "To be replaced by a validated measure of combat-specific fatigue resistance. The SJFT index alone is supported; combining it with the drop across repetitions is not."
+    },
+    "fatigue_index_percent": {
+      "formula": "Circuit 4 × 30 s: (first − last set) / first × 100. Sprint and power tests: (best − worst or last value) / best × 100. Striking and repetition tests: first 30 s against the rest per 30 s. No value if performance increases",
+      "note": "The calculation itself is common in the sprint literature, but first against last set repeats poorly (Glaister et al. 2004, on sprints); what counts as a notable drop is set here and needs reference values per sport."
+    },
+    "load_spike": {
+      "formula": "Weekly load (sRPE, 7 days) more than 30 % above the mean weekly load of the preceding weeks (last four, at least two of them). Only weeks in which all seven days are known are compared (a rest day is an entry without a session; no entry and sessions without RPE are unknown). If the current day is still open, the week ends yesterday",
+      "note": "Session load itself is published (Foster 1998/2001). The threshold of 30 % is set by this app for the «check your load» hint; it is not a limit for injury risk, and no such limit is established."
+    },
+    "durability_retention_pct": {
+      "formula": "fatigued / fresh performance × 100 (set 4 / set 1, last / best sprint, throw rate C / A, fresh 5 km pace / brick pace, HYROX runs 1–2 / 7–8, combat last / first round)",
+      "note": "The ratio is common; which change is detectable comes from your own scatter (the same threshold as for typical error), never smaller than one reading step of the two measurements. A published measurement error per test is missing."
+    },
+    "fuel_sport_carbs_g_per_kg": {
+      "formula": "Carbohydrate per day by discipline. Endurance: running 5–10 km 5–8, marathon/ultra 6–10, cycling 5–12, swimming 5–8, short triathlon 5–10, long 6–12, rowing 5–8 g per kg. Combat sports, fencing and team sports have their own ranges in the rules",
+      "note": "Working ranges of the Master Specification Fuel Management v2.0, transferred from the consensus papers to the discipline and not checked against the primary text. Each rule carries its evidence record; without a rule the app shows nothing."
+    },
+    "load_monotony": {
+      "formula": "Session load = duration (min) × session RPE; monotony = mean of daily loads / standard deviation over 7 days (all seven days, otherwise no value); strain = weekly load × monotony",
+      "note": "The diary needs all seven days with an entry and complete RPE: a missing day is not a rest day; a rest day is an entry without a session. The running analysis uses heart-rate based load and counts days without activity as 0. KYDON rule, not scientifically reviewed: if the days vary by less than 5 % of the mean, there is no value. Standard deviation with n; the source does not specify this. Foster gives no general limits, only individually recognisable ones."
+    },
+    "acute_chronic_ratio": {
+      "formula": "Diary: mean of the last 7 days / mean of the last 28 days (coupled), only when all 28 days are known (a rest day is an entry without a session; no entry or a session without RPE is unknown); if the current day is still open, the window ends yesterday. Runs: load of the last 7 days / weekly average of the 28 days before (uncoupled), from 35 days after the first run",
+      "note": "Descriptive only, without a corridor and without a traffic light. Impellizzeri et al. (2020): no evidence that steering the ratio prevents injuries; the coupled form produces spurious correlations (Lolli 2019). The two versions in the product are not the same number."
+    },
+    "readiness_band": {
+      "formula": "Latest value against median and MAD × 1.4826 of the last 28 days; outside from |z| > 1; from seven values, the latest at most 2 days old; the scatter has a lower limit per measure; weekly load against the rolling weekly sums of days 7 to 34 back",
+      "note": "The robust scale is standard statistics; |z| > 1 and the window length are set by this app. For HRV the literature recommends log-transformed RMSSD and a rolling 7-day mean instead of the single value (Plews et al. 2012, 2013); a version based on that would be closer to the literature, but it would not be validated either."
+    },
+    "critical_speed_m_s": {
+      "formula": "Slope of the line distance = CS · time + D′ over at least two maximal runs of 2–15 min each; in the 3-minute test: mean speed of the last 30 s",
+      "note": "Validity: estimation error against the treadmill 0.14 m/s (Galbraith 2014), not a measurement error between test days. On average CS lies about 8 % above MLSS (Nixon et al. 2021) and is not the same. Runs under 2 min or over 15 min do not count, nor do runs recognised as not maximal. From two runs it is an approximation without estimation error. If the result is below 70 % of the pace of the longest run, there is no value (limit set by KYDON, provisional). D′ is the intercept of the same line. Repeatability according to Galbraith: CV 0.4 % (10 runners)."
+    }
   }
 }

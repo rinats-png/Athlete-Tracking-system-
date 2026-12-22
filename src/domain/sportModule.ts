@@ -86,7 +86,6 @@ export function moduleReadout(results: StoredResult[], category: SportCategoryId
 
 /** Quelle des Modells hinter {@link criticalSpeed}. */
 export const CRITICAL_SPEED_SOURCE = 'Monod & Scherrer 1965; Hughson, Orok & Staudt 1984'
-export const CRITICAL_SPEED_FORMULA = 'd = CS · t + D′ — aus maximalen Läufen verschiedener Dauer, je Strecke der jüngste'
 
 export interface CriticalSpeed {
   /** Meter je Sekunde. */

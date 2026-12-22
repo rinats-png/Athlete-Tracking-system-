@@ -7394,5 +7394,47 @@
     "note": "Alleen vergeleken met je eigen metingen. Waar een verschil vandaan komt, zegt de test niet.",
     "open_past": "Verschil {{difference}}. Of dat meer is dan je dagvorm, blijft open: ervoor waren er te weinig vergelijkbare metingen.",
     "reversed": "Gemiddeld was het in je eerdere metingen de andere kant."
+  },
+  "formulaText": {
+    "one_rm_kg": {
+      "formula": "Last × (1 + herhalingen / 30); één herhaling is de last zelf. In het trainingslog tellen herhalingen plus RIR",
+      "note": "De spreiding neemt toe met het aantal herhalingen. Reynolds et al. (2006): hoogstens tien herhalingen voor lineaire vergelijkingen. De testinvoer staat hoogstens tien toe; in het trainingslog tellen sets van meer dan tien herhalingen plus RIR niet als beste waarde. De grens van tien is alleen voor borstpers en beenpers aangetoond; de app past haar ook op andere oefeningen toe."
+    },
+    "fight_endurance_score": {
+      "formula": "Gemiddelde van twee deelwaarden (0–100): laagste SJFT- of SWFT-index en kleinste terugval over herhaalde acties",
+      "note": "Te vervangen door een gevalideerde maat voor vermoeidheidsweerstand in de gevechtssport. De SJFT-index alleen is onderbouwd; de verrekening met de terugval over herhalingen niet."
+    },
+    "fatigue_index_percent": {
+      "formula": "Circuit 4 × 30 s: (eerste − laatste set) / eerste × 100. Sprint- en vermogenstests: (beste − slechtste of laatste waarde) / beste × 100. Slag- en herhalingstests: de eerste 30 s tegenover de rest per 30 s. Bij toename geen waarde",
+      "note": "De berekening zelf is gebruikelijk in de sprintliteratuur, maar eerste tegenover laatste set is slecht herhaalbaar (Glaister et al. 2004, bij sprints); wat als opvallende terugval geldt, is hier vastgesteld en vraagt referentiewaarden per sport."
+    },
+    "load_spike": {
+      "formula": "Weekbelasting (sRPE, 7 dagen) meer dan 30 % boven de gemiddelde weekbelasting van de weken ervoor (laatste vier, minstens twee daarvan). Alleen weken waarin alle zeven dagen bekend zijn, worden vergeleken (een rustdag is een invoer zonder training; geen invoer en trainingen zonder RPE zijn onbekend). Is de huidige dag nog open, dan eindigt de week gisteren",
+      "note": "De sessiebelasting zelf is gepubliceerd (Foster 1998/2001). De drempel van 30 % is een vaststelling van deze app voor de hint «bekijk je belasting», geen grens voor blessurerisico — zo’n grens is niet aangetoond."
+    },
+    "durability_retention_pct": {
+      "formula": "vermoeide / frisse prestatie × 100 (set 4 / set 1, laatste / beste sprint, worpfrequentie C / A, fris 5-km-tempo / brick-tempo, HYROX lopen 1–2 / 7–8, gevecht laatste / eerste ronde)",
+      "note": "Het quotiënt is gebruikelijk; welke verandering herkenbaar is, volgt uit je eigen spreiding (dezelfde drempel als bij de typische meetfout), nooit kleiner dan één afleesstap van de twee metingen. Een gepubliceerde meetfout per test ontbreekt."
+    },
+    "fuel_sport_carbs_g_per_kg": {
+      "formula": "Koolhydraten per dag naar discipline. Duursport: lopen 5–10 km 5–8, marathon/ultra 6–10, fietsen 5–12, zwemmen 5–8, triatlon kort 5–10, lang 6–12, roeien 5–8 g per kg. Voor vechtsport, schermen en teamsport gelden eigen marges in de regels",
+      "note": "Werkmarges uit de Master-specificatie Fuel Management v2.0, uit de consensusartikelen naar de discipline overgezet en niet aan de primaire tekst getoetst. Elke regel draagt haar bewijsobject; zonder regel toont de app niets."
+    },
+    "load_monotony": {
+      "formula": "Sessiebelasting = duur (min) × sessie-RPE; monotonie = gemiddelde van de dagbelastingen / standaarddeviatie over 7 dagen (alle zeven dagen, anders geen waarde); strain = weekbelasting × monotonie",
+      "note": "Het dagboek vraagt alle zeven dagen met invoer en volledige RPE: een ontbrekende dag is geen rustdag, een rustdag is een invoer zonder training. De loopanalyse gebruikt de op hartslag gebaseerde belasting en telt dagen zonder activiteit als 0. KYDON-regel, niet wetenschappelijk getoetst: variëren de dagen minder dan 5 % van het gemiddelde, dan is er geen waarde. Standaarddeviatie met n; de bron legt dat niet vast. Foster noemt geen algemene grenzen, alleen individueel herkenbare."
+    },
+    "acute_chronic_ratio": {
+      "formula": "Dagboek: gemiddelde van de laatste 7 dagen / gemiddelde van de laatste 28 dagen (gekoppeld), alleen als alle 28 dagen bekend zijn (een rustdag is een invoer zonder training; geen invoer of een training zonder RPE is onbekend); is de huidige dag nog open, dan eindigt het venster gisteren. Lopen: belasting van de laatste 7 dagen / weekgemiddelde van de 28 dagen ervoor (ontkoppeld), vanaf 35 dagen na de eerste loop",
+      "note": "Alleen beschrijvend, zonder bandbreedte en zonder stoplicht. Impellizzeri et al. (2020): geen bewijs dat sturen op het quotiënt blessures voorkomt; de gekoppelde vorm levert schijncorrelaties op (Lolli 2019). De twee versies in het product zijn niet hetzelfde getal."
+    },
+    "readiness_band": {
+      "formula": "Laatste waarde tegenover mediaan en MAD × 1,4826 van de laatste 28 dagen; erbuiten vanaf |z| > 1; vanaf zeven waarden, de laatste hoogstens 2 dagen oud; de spreiding heeft per grootheid een ondergrens; weekbelasting tegenover de voortschrijdende weeksommen van dag 7 tot 34 terug",
+      "note": "De robuuste maat is statistische standaard; |z| > 1 en de vensterlengte zijn vaststellingen van deze app. Voor HRV raadt de literatuur het gelogaritmeerde RMSSD en een voortschrijdend 7-daags gemiddelde aan in plaats van de losse waarde (Plews et al. 2012, 2013); een versie daarnaar zou dichter bij de literatuur liggen, maar evenmin gevalideerd zijn."
+    },
+    "critical_speed_m_s": {
+      "formula": "Helling van de lijn afstand = CS · tijd + D′ over minstens twee maximale lopen van elk 2–15 min; in de 3-minutentest: gemiddelde snelheid van de laatste 30 s",
+      "note": "Geldigheid: schattingsfout tegenover de loopband 0,14 m/s (Galbraith 2014), geen meetfout tussen testdagen. CS ligt gemiddeld ongeveer 8 % boven MLSS (Nixon et al. 2021) en is niet hetzelfde. Lopen onder 2 min of boven 15 min tellen niet, evenmin als niet maximaal herkende lopen. Uit twee lopen is het een benadering zonder schattingsfout. Ligt het resultaat onder 70 % van het tempo van de langste loop, dan is er geen waarde (grens door KYDON vastgesteld, voorlopig). D′ is het snijpunt van dezelfde lijn. Herhaalbaarheid volgens Galbraith: CV 0,4 % (10 lopers)."
+    }
   }
 }

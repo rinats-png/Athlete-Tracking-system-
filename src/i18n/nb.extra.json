@@ -7394,5 +7394,47 @@
     "note": "Det sammenlignes bare med dine egne målinger. Testen sier ikke hvor en forskjell kommer fra.",
     "open_past": "Forskjell {{difference}}. Om det er mer enn dagsformen, er åpent: Det var for få sammenlignbare målinger før den.",
     "reversed": "I snitt var det den andre siden i dine tidligere målinger."
+  },
+  "formulaText": {
+    "one_rm_kg": {
+      "formula": "Belastning × (1 + repetisjoner / 30); én repetisjon er selve belastningen. I treningsloggen teller repetisjoner pluss RIR",
+      "note": "Spredningen øker med antall repetisjoner. Reynolds et al. (2006): høyst ti repetisjoner for lineære ligninger. Testinntastingen tillater høyst ti; i treningsloggen teller ikke sett over ti repetisjoner pluss RIR som bestenotering. Grensen på ti er bare vist for brystpress og beinpress; appen bruker den også på andre øvelser."
+    },
+    "fight_endurance_score": {
+      "formula": "Gjennomsnitt av to delverdier (0–100): laveste SJFT- eller SWFT-indeks og minste fall over gjentatte aksjoner",
+      "note": "Skal erstattes av et validert mål for kampnær utmattelsesmotstand. SJFT-indeksen alene er belagt; sammenregningen med fallet over repetisjoner er det ikke."
+    },
+    "fatigue_index_percent": {
+      "formula": "Sirkel 4 × 30 s: (første − siste sett) / første × 100. Sprint- og effekttester: (beste − dårligste eller siste verdi) / beste × 100. Slag- og repetisjonstester: de første 30 s mot resten per 30 s. Ved økning ingen verdi",
+      "note": "Selve beregningen er vanlig i sprintlitteraturen, men første mot siste sett lar seg dårlig gjenta (Glaister et al. 2004, på sprint); hva som regnes som et påfallende fall, er satt her og krever referanseverdier per idrett."
+    },
+    "load_spike": {
+      "formula": "Ukesbelastning (sRPE, 7 dager) mer enn 30 % over gjennomsnittlig ukesbelastning i ukene før (de siste fire, minst to av dem). Bare uker der alle sju dager er kjent, sammenlignes (en hviledag er en oppføring uten økt; ingen oppføring og økter uten RPE er ukjente). Er dagen i dag fortsatt åpen, slutter uken i går",
+      "note": "Selve øktbelastningen er publisert (Foster 1998/2001). Terskelen på 30 % er satt av denne appen for hintet «se på belastningen», ikke en grense for skaderisiko — en slik grense er ikke påvist."
+    },
+    "durability_retention_pct": {
+      "formula": "sliten / uthvilt prestasjon × 100 (sett 4 / sett 1, siste / beste sprint, kastfrekvens C / A, uthvilt 5-km-fart / brick-fart, HYROX løp 1–2 / 7–8, kamp siste / første runde)",
+      "note": "Forholdstallet er vanlig; hvilken endring som kan oppdages, kommer fra din egen spredning (samme terskel som ved typisk målefeil), aldri mindre enn ett avlesningstrinn for de to målingene. En publisert målefeil per test mangler."
+    },
+    "fuel_sport_carbs_g_per_kg": {
+      "formula": "Karbohydrat per dag etter disiplin. Utholdenhet: løp 5–10 km 5–8, maraton/ultra 6–10, sykkel 5–12, svømming 5–8, triatlon kort 5–10, lang 6–12, roing 5–8 g per kg. For kampsport, fekting og lagidrett gjelder egne intervaller i reglene",
+      "note": "Arbeidsintervaller fra Master-spesifikasjonen Fuel Management v2.0, overført fra konsensusartiklene til disiplinen og ikke kontrollert mot primærteksten. Hver regel har sitt evidensobjekt; uten regel viser appen ingenting."
+    },
+    "load_monotony": {
+      "formula": "Øktbelastning = varighet (min) × økt-RPE; monotoni = gjennomsnitt av dagsbelastningene / standardavvik over 7 dager (alle sju dager, ellers ingen verdi); strain = ukesbelastning × monotoni",
+      "note": "Dagboken krever alle sju dager med oppføring og fullstendig RPE: en manglende dag er ikke en hviledag, en hviledag er en oppføring uten økt. Løpsanalysen bruker pulsbasert belastning og teller dager uten aktivitet som 0. KYDON-regel, ikke vitenskapelig vurdert: varierer dagene med mindre enn 5 % av gjennomsnittet, finnes det ingen verdi. Standardavvik med n; kilden fastsetter ikke dette. Foster oppgir ingen generelle grenser, bare individuelt gjenkjennelige."
+    },
+    "acute_chronic_ratio": {
+      "formula": "Dagbok: gjennomsnitt av de siste 7 dagene / gjennomsnitt av de siste 28 dagene (koblet), bare når alle 28 dager er kjent (en hviledag er en oppføring uten økt; ingen oppføring eller en økt uten RPE er ukjent); er dagen i dag fortsatt åpen, slutter vinduet i går. Løp: belastningen de siste 7 dagene / ukesnittet for de 28 dagene før (frakoblet), fra 35 dager etter første løp",
+      "note": "Bare beskrivende, uten korridor og uten trafikklys. Impellizzeri et al. (2020): ingen belegg for at styring av forholdstallet forebygger skader; den koblede formen gir skinnkorrelasjoner (Lolli 2019). De to utgavene i produktet er ikke samme tall."
+    },
+    "readiness_band": {
+      "formula": "Siste verdi mot median og MAD × 1,4826 for de siste 28 dagene; utenfor fra |z| > 1; fra sju verdier, den siste høyst 2 dager gammel; spredningen har en nedre grense per størrelse; ukesbelastning mot de glidende ukessummene for dag 7 til 34 tilbake",
+      "note": "Den robuste skalaen er statistisk standard; |z| > 1 og vinduslengden er satt av denne appen. For HRV anbefaler litteraturen logaritmert RMSSD og et glidende 7-dagers gjennomsnitt i stedet for enkeltverdien (Plews et al. 2012, 2013); en utgave etter det ville ligge nærmere litteraturen, men heller ikke være validert."
+    },
+    "critical_speed_m_s": {
+      "formula": "Stigningen til linjen distanse = CS · tid + D′ over minst to maksimale løp på 2–15 min hver; i 3-minutterstesten: gjennomsnittsfarten de siste 30 s",
+      "note": "Gyldighet: estimeringsfeil mot tredemøllen 0,14 m/s (Galbraith 2014), ikke en målefeil mellom testdager. CS ligger i snitt rundt 8 % over MLSS (Nixon et al. 2021) og er ikke det samme. Løp under 2 min eller over 15 min teller ikke, og heller ikke løp som vurderes som ikke maksimale. Ut fra to løp er det en tilnærming uten estimeringsfeil. Ligger resultatet under 70 % av farten i det lengste løpet, finnes det ingen verdi (grense satt av KYDON, foreløpig). D′ er skjæringspunktet for samme linje. Gjentakbarhet ifølge Galbraith: CV 0,4 % (10 løpere)."
+    }
   }
 }
