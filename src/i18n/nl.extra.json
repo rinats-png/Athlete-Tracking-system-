@@ -6558,9 +6558,9 @@
     "isPaused": "Dit plan is gepauzeerd. Alle trainingen zijn bewaard."
   },
   "planSuspect": {
-    "title": "Dit plan is onvolledig",
+    "title": "Dit plan is waarschijnlijk onvolledig",
     "conditioning": "Duurdeel ontbreekt in: {{sessions}}",
     "dose": "Een waarde met eenheid of bereik werd een aantal herhalingen – {{items}}",
-    "action": "De oorzaak was een eerdere fout bij het opslaan. Er is niets verwijderd. Maak het plan opnieuw aan vanuit de bibliotheek."
+    "action": "Ook rusttijden en inspanningsdoelen kunnen ontbreken. De oorzaak was een eerdere fout bij het opslaan. Er is niets verwijderd. Maak het plan opnieuw aan vanuit de bibliotheek."
   }
 }

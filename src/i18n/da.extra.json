@@ -6558,9 +6558,9 @@
     "isPaused": "Denne plan er på pause. Alle pas er bevaret."
   },
   "planSuspect": {
-    "title": "Denne plan er ufuldstændig",
+    "title": "Denne plan er sandsynligvis ufuldstændig",
     "conditioning": "Udholdenhedsdelen mangler i: {{sessions}}",
     "dose": "En værdi med enhed eller interval blev til et antal gentagelser – {{items}}",
-    "action": "Årsagen var en tidligere fejl ved lagring. Intet er slettet. Opret planen igen fra biblioteket."
+    "action": "Pauser og anstrengelsesmål kan også mangle. Årsagen var en tidligere fejl ved lagring. Intet er slettet. Opret planen igen fra biblioteket."
   }
 }
