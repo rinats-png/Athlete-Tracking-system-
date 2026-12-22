@@ -1,19 +1,20 @@
 # Mathematische Gesamtprüfung
 
-Stand 22.12.2026, Prüfstand `cloud/integration` `eebf016d`: 306 von 306 Prüffällen wie erwartet (nachgerechnet auf `4f2df7c3`, danach wiederholt). Prüfer: KI-Sitzung «Unabhängige Abnahme»,
+Stand 22.12.2026, Prüfstand `cloud/integration` `eebf016d`: alle Prüffälle wie erwartet (Teile A bis D auf `4f2df7c3` nachgerechnet und danach wiederholt, Teil E direkt). Prüfer: KI-Sitzung «Unabhängige Abnahme»,
 hat nichts davon gebaut. **Keine menschliche Fachprüfung.** Am Produktcode wurde nichts geändert.
 
 ## Ergebnis
 
-**303 von 317 Rechenwegen unabhängig nachgerechnet: 269 stimmen, 34 weichen ab. 14 sind offen.**
+**326 von 342 Rechenwegen unabhängig nachgerechnet: 289 stimmen, 37 weichen ab. 16 sind offen.**
 
 | Teil | Bereich | Wege | geprüft | abweichend | offen | Prüffälle |
 |---|---|---|---|---|---|---|
-| A | Bewertung und Statistik | 76 | 71 | 5 | 0 | `tests/mathematik-a.spec.ts` |
+| A | Bewertung und Statistik | 77 | 71 | 6 | 0 | `tests/mathematik-a.spec.ts` |
 | B | Kennzahlen aus Testeingaben | 100 | 91 | 7 | 2 | `tests/mathematik-b.spec.ts` |
 | C | Belastung, Erholung, Lauf, Ernährung, Training | 80 | 62 | 15 | 3 | `tests/mathematik-c.spec.ts` |
 | D | Import, Uhr, Übersicht, Geometrie | 61 | 45 | 7 | 9 | `tests/mathematik-d.spec.ts` |
-| | **Summe** | **317** | **269** | **34** | **14** | |
+| E | Satzformen, neue Uhrformen, Kampfrunde, Wiedereinstieg | 24 | 20 | 2 | 2 | `tests/mathematik-e.spec.ts` |
+| | **Summe** | **342** | **289** | **37** | **16** | |
 
 **Was das heisst und was nicht:**
 
@@ -21,7 +22,6 @@ hat nichts davon gebaut. **Keine menschliche Fachprüfung.** Am Produktcode wurd
 - Bei «Regel der App» ist nur belegt, dass der Code die beschriebene Regel richtig rechnet, nicht dass die Regel fachlich richtig ist. Ob die Formeln der Literatur entsprechen, steht in [formeln.md](../forschung/formeln/formeln.md); dort als Abweichung Geführtes gilt weiter, auch wenn der Weg hier «geprüft» heisst (Beispiel: Laufbelastung Nr. 18).
 - Ein abweichender Grenzfall ist als eigener Weg gezählt, damit er nicht im geprüften Hauptweg verschwindet.
 - Mehrfach erfasste Wege zählen einmal (31 Einträge aus Teil B entfallen, sie stehen in A, C oder D). Bilderkennung ist je Bereich ein offener Eintrag, keine Zahl einzelner Formeln.
-- **Noch nicht aufgenommen:** die seit `4f2df7c3` neu hinzugekommenen Rechenwege in `setFormats.ts`, `superset.ts`, `fightLog.ts`, `returnToTraining.ts`, `clockResult.ts` und die neuen Uhrformen in `workoutClock.ts` (Blöcke, Auslaufen, Leiter, auf Zeit). Sie sind in der Zahl nicht enthalten.
 - Wirksamkeit: In jedem Teil wurden Sollwerte absichtlich verfälscht (z. B. n statt n−1, Epley 31 statt 30, 1,96 statt t); die zugehörigen Fälle wurden rot. Verfälscht wurde die Nachrechnung, nicht der Produktcode.
 - Abweichungen stehen als `test.fail(true, 'Mangel M-…')` und werden von selbst rot, sobald sie behoben sind.
 
@@ -47,6 +47,8 @@ Alle am Code nachgeprüft. «Bekannt» heisst: steht schon in formeln.md und ist
 | M-C02 | Akut/chronisch: Tage vor Beginn des Tagebuchs zählen als Ruhe (bekannt, Nr. 30) | 14 gleiche Tage: 2,0 · 1,0 | `diary.ts:147` |
 | M-C06 | HRV: Ist der erste Schlag ein Ausreisser, verwirft die Regel alle folgenden (bekannt, Nr. 36) | 1 von 91 gültig · 90 | `hrv.ts:114` |
 | M-C14 | Laufprognose nennt nur den stärksten Lauf; eine Grenze der Spanne stammt aus einem anderen, bis 365 Tage alten Lauf | 2550 s aus altem Lauf · 2502 s | `runMetrics.ts:142` |
+| M-A06 | Vergleich mit dem eigenen Durchschnitt erscheint zu früh (LEISTUNGSBEWERTUNG.md Nr. 4: ab der fünften Messung) | ab der dritten · ab der fünften | `performanceAssessment.ts:223, 239` |
+| M-E02 | Supersatz aus drei Übungen, die mittlere wieder gelöst: Vor der letzten Runde schickt die App ohne Pause zur gelösten Übung | dritter Satz von Übung 1, dann Übung 2 · dann Übung 3 | `superset.ts` `nextPart` |
 | M-A05 | Grösster Hebel: gezählt werden verschiedene Tests, genannt werden Messungen; die Belegstufe hängt daran | 5 Cooper-Tests: 1, «schwach» · 5 | `requirementGap.ts:95` |
 | M-D05, M-D06, M-D07, M-C15 | Unsicherheitsbänder der Videoanalyse rechnen bei wenigen Wiederholungen mit 1,96 statt mit der t-Verteilung; Unterschiede gelten zu früh als echt. `gaitProfile.ts` macht es richtig | n = 3: ±4,5° · ±9,9°; Abdeckung des Streuungsanteils 83 % · 95 % | `motionRecord.ts:241, 275, 464`, `gait.ts:1016, 1035` |
 | M-B39 | Tippfehler: erste 30 s grösser als die Gesamtzahl | Ermüdungsindex 100 % · keine Zahl | `testDeriveShared.ts:31` |
@@ -71,11 +73,8 @@ Alle am Code nachgeprüft. «Bekannt» heisst: steht schon in formeln.md und ist
 | M-C07 | Abgelehnte HRV-Messung zeigt trotzdem einen Ruhepuls; gespeichert wird er nicht (bekannt, Nr. 36) | `hrv.ts:136` |
 | M-C08 | «Monotonie 0», wenn sie nicht berechenbar ist (bekannt, Nr. 29) | `runFinding.ts:119` |
 | M-C09 | Pulszonen über 365 Tage, Text sagt 12 Wochen (bekannt, Nr. 21) | `runMetrics.ts:492` |
+| M-E01 | Übung mit der davor verbinden, obwohl sie schon mit der danach verbunden ist: Die untere fällt ohne Hinweis aus dem Supersatz. In den Unterlagen steht dazu keine Regel; Erwartung ist unsere Auslegung | `superset.ts` `toggleSupersetWithPrevious` |
 | M-D03 | RPE 9,5 aus einem Import wird Reserve 1 statt 0 | `workoutImport.ts:204, 245` |
-
-## Für den Betreiber
-
-- Vergleich mit dem eigenen Durchschnitt: Die App zeigt ihn ab der dritten Messung, ein Urteil erst ab der fünften. LEISTUNGSBEWERTUNG.md nennt in Nr. 4 «ab der fünften», in Nr. 6 keine Grenze. Was gilt?
 
 ## Hinweise ohne Mangelstatus
 
@@ -83,6 +82,10 @@ Alle am Code nachgeprüft. «Bekannt» heisst: steht schon in formeln.md und ist
 - Ein Wert genau bei −1 Standardabweichung (15,87 %) gilt als «schwach», weil die Schwelle 15,9 ist.
 - CSV-Import: Die Einheit der Distanz gilt für die ganze Spalte; Schwimmzeilen in Metern neben Läufen in Kilometern wären um den Faktor 1000 falsch. Aus dem Code gelesen, nicht nachgestellt.
 - «Tempo bei gleichem Puls» bleibt leer, wenn alle Läufe ab 4,9 km gleich schnell sind, weil dann alle als Rennen gelten. Beobachtet, nicht als Mangel gewertet.
+
+- EMOM ohne einen einzigen Haken zählt alle abgelaufenen Minuten als Runden; der Kopfkommentar von `workoutClock.ts` sagt, sie zählten nur angetippt.
+- `SetLogger.tsx` zählt erledigte Aufwärmsätze beim Wechsel im Supersatz mit; hat nur eine Übung welche, kann die Reihenfolge verrutschen. Nur gelesen, nicht nachgestellt.
+- «Wiedereinstieg» ist nur als Rechenlogik geprüft, es gibt keine Oberfläche.
 
 ## Alle Rechenwege
 
@@ -161,6 +164,7 @@ Alle am Code nachgeprüft. «Bekannt» heisst: steht schon in formeln.md und ist
 | A-72 | Kennzahlen beim Messalter (IFT, Beep) | `domain/measurementAge.ts:36` | Buchheit- bzw. Léger-Formel | formeln.md Nr. 41 und Nr. 1; Léger 1988, doi 10.1080/02640418808729800 | 300 Werte · ohne Geburtsdatum, gespeicherter Stand bleibt | geprüft |
 | A-73 | Höchstalter einer Messung | `domain/testMaxAge.ts:41` | 14–730 Tage, Vorrang Test/Produkt/Standard | Regel der App | 300 Werte · leer, NaN, Infinity | geprüft |
 | A-80 | Vergleichsliste: eigene Messungen (letzte, Ausgangswert, Schnitt, Bestleistung, Verlauf) | `domain/performanceAssessment.ts:211` | je Vergleich eigener Vergleichswert, ohne die beurteilte Messung | docs/entscheidungen/LEISTUNGSBEWERTUNG.md Nr. 1–6 | eigene Regel, 500 Reihen (1–9 Messungen): Vergleichswert, Differenz, %, Urteil, Verlauf · 1. und 2. Messung, beide Richtungen, Bestleistung ohne Urteil | geprüft |
+| A-80c | eigener Durchschnitt: ab welcher Messung | `domain/performanceAssessment.ts:211` | Mittel der vier vorherigen, ab der fünften Messung | docs/entscheidungen/LEISTUNGSBEWERTUNG.md Nr. 4 | Reihen mit 3, 4 und 5 Messungen · 3 und 4 Messungen: App zeigt ihn schon | **abweichend** M-A06 |
 | A-80b | Vergleichsliste: Referenzgruppe, Sportart, Organisation | `domain/performanceAssessment.ts:229` | Gruppe nach eigener Disziplin / Kategorie T / Rest | docs/entscheidungen/LEISTUNGSBEWERTUNG.md Nr. 6 | 200 Fälle mit drei künstlichen Gruppen, Perzentil selbst integriert · keine Gruppe, keine Sportart | geprüft |
 | A-81 | Urteil bei Gerätewechsel (stark gerätegebunden) | `domain/change.ts:393` | anderes Gerät im Vergleichswert → kein Urteil; Bericht fällt auf die letzte Messung zurück | docs/entscheidungen/LEISTUNGSBEWERTUNG.md Nr. 4 (Messbedingungen); Regel der App | 300 Reihen · Schreibweise des Geräts, Wechsel nur im Mittel | geprüft |
 | A-81b | gerätekritische Tests: nur dasselbe Gerät | `domain/change.ts:316` | Reihe und Streuung nur vom Gerät der jüngsten Messung | Regel der App | 200 Reihen mit zweitem Gerät · fremdes Gerät mit grosser Streuung | geprüft |
@@ -422,6 +426,35 @@ Alle am Code nachgeprüft. «Bekannt» heisst: steht schon in formeln.md und ist
 | D-61 | Ausführungshinweise | `domain/feedback/` | - | - | - | offen: Erkennung aus Bildern: ohne Referenzaufnahmen mit bekanntem Ergebnis gibt es keinen unabhängigen Sollwert |
 | D-74 | Merkmale der Biomechanik | `domain/biomech/compute.ts` | - | - | - | offen: Erkennung aus Bildern: ohne Referenzaufnahmen mit bekanntem Ergebnis gibt es keinen unabhängigen Sollwert |
 | D-75 | Kamera, Bildqualität, Verzögerung | `lib/camera/` | - | - | - | offen: Erkennung aus Bildern: ohne Referenzaufnahmen mit bekanntem Ergebnis gibt es keinen unabhängigen Sollwert |
+
+### Teil E: Satzformen, neue Uhrformen, Kampfrunde, Wiedereinstieg
+
+| Nr. | Rechenweg | Datei | Formel | Quelle | Nachrechnung · Grenzfälle | Ergebnis |
+|---|---|---|---|---|---|---|
+| E-01 | Last des Reduktionssatzes | `domain/setFormats.ts:44` | größte 2,5-kg-Stufe ≤ Anteil·Last, min 2,5, max Last | Regel der App | ganzzahlig, 3202 Werte · 0, unter 2,5 kg | geprüft |
+| E-02 | Satzformen: Wiederholungen, Pausen, Anteile | `data/setFormats.ts:23` | 10×10, 5×10, 3×(3×2), 80/60 %, 12-10-8 | docs/training/QUELLENPRUEFUNG-METHODEN.md (Schemata und Pausen sind laut data/setFormats.ts eigene Wahl) | 7 Formen, Summen · — | geprüft |
+| E-03 | Satzform anwenden | `domain/setFormats.ts:68` | erledigte bleiben; Rest ab (erledigt mod Schritte); ≤ 20 | Regel der App | 600 Stände · volle Durchgänge, Deckel 20 | geprüft |
+| E-04 | Satzform lösen und Last weitergeben | `domain/setFormats.ts:113` | nur Last wandert; Anteil von voller Last | Regel der App | 300 Lasten · Reduktionssatz | geprüft |
+| E-05 | Summe «x von y Wiederholungen» | `domain/setFormats.ts:131` | Σ erledigte; Σ Ziele oder leer | Regel der App | 1000 Stände · leer, Aufwärmen, offenes Ziel | geprüft |
+| E-06 | Supersatz: Reihenfolge und Pause (zusammenstehende Gruppen) | `domain/superset.ts:73` | Runde für Runde, Pause nach der Runde | docs/trainingsbibliothek.md «Supersatz» | 1500 Einheiten, eigener Rundenlauf · ungleiche Satzzahl | geprüft |
+| E-07 | Supersatz verbinden und lösen | `domain/superset.ts:38` | Gruppen ab zwei Übungen | Regel der App | 7 Fälle · erste Übung, unbekannte Einheit | geprüft |
+| E-08 | Verbinden nach oben bei bestehendem Paar | `domain/superset.ts:54` | drei verbundene Übungen | Regel der App: «mit vorheriger verbinden» | 1 Fall · Paar darunter | **abweichend** M-E01 |
+| E-09 | Freies Training: Paare und Entfernen | `domain/freeSession.ts:32` | zusammenhängende Ketten | Regel der App | alle Muster bis 8 Übungen (>3000) · erste Übung, Kettenkopf | geprüft |
+| E-10 | Kampfrunde: Seite, Aktionen, Masse, Notiz | `domain/fightLog.ts:59` | ungerade links; Summe; Runden bis 12 | Regel der App | 500 Zählverläufe · Grenzen 5/250 kg, Runde 0 | geprüft |
+| E-11 | Freigabestand je Aufgabe | `domain/returnToTraining.ts:59` | sechs Regeln | docs/training/ENTWURF-WIEDEREINSTIEG.md | 5000 Zufallspläne · gleicher Tag, leere Funktion | geprüft |
+| E-12 | Reaktion eintragen | `domain/returnToTraining.ts:71` | nur anhalten, spätester Tag | docs/training/ENTWURF-WIEDEREINSTIEG.md | 16 Fälle · früheres Datum | geprüft |
+| E-13 | Uhr mit Blöcken, Blockpause, Auslaufen | `domain/workoutClock.ts:155` | Phasenfolge je Sekunde | Regel der App | 150 Vorgaben, jede Sekunde · Blockpause 0, ohne Auslaufen | geprüft |
+| E-14 | Grenzen der neuen Felder, Stufen lesen | `domain/workoutClock.ts:128` | CLOCK_LIMITS | Regel der App | 3 Vorgaben, 3 Eingaben · NaN, 0, über Maximum | geprüft |
+| E-15 | Angetippte Schritte und Abschluss-Wiederholungen | `domain/workoutClock.ts:196` | Stationen nacheinander; je Seite ×2 | Regel der App | 3000 Verläufe, Tipp für Tipp · ohne Stufen, fertig | geprüft |
+| E-16 | Geschaffte Runden, offene Minuten, Strecke | `domain/clockResult.ts:29` | fertige Arbeitsphasen − übersprungene; Haken; Runden·Meter | Regel der App | 1500 Stände auf eigener Zeitachse · Vorlauf, fertig, ohne Uhrstand | geprüft |
+| E-17 | Uhrformate: Zahlen und Gesamtzeit | `data/clockFormats.ts:39` | Vorlauf + Arbeit + Pausen | docs/training/QUELLENPRUEFUNG-METHODEN.md, ABGLEICH-METHODEN.md | 18 Formate, Zeiten von Hand · Blöcke | geprüft |
+| E-18 | Beweglichkeit: Einteilung und Hinweise | `data/mobility.ts:46` | Zuordnung nach Muster und Disziplin | src/data/library/exerciseRegistry.json | 10 Übungen, 7 Abfragen · ohne Muster/Sportart | geprüft |
+| E-19 | Athlet der Einheit, Plan-Notiz, Fehlzuordnung | `domain/activeWorkout.ts:226` | Kennung plan:<id> · Notiz | Regel der App | feste Fälle · 200 Zeichen, s1 gegen s10 | geprüft |
+| E-20 | Nachholen nach Blockende; neuer Block | `domain/trainingBlock.ts:245` | Blockende + 14 Tage | Regel der App | 46 Tage · Tag 27/28 | geprüft |
+| E-21 | Widerruf-Listen, Testtag-Grenze, Satzfelder | `domain/healthLists.ts:17` | 6 Kategorien; 250 Personen; Satzform behält Ziel | Regel der App | feste Fälle · Grenze 250 | geprüft |
+| E-22 | Supersatz nach Lösen der mittleren Übung | `domain/superset.ts:74` | Paar wechselt ab, Pause nach der Runde | docs/trainingsbibliothek.md «Supersatz» | 1 Fall (3 × 3 Sätze) · nicht benachbartes Paar | **abweichend** M-E02 |
+| E-23 | Uhr: trainierte Zeit, Tagebuchminuten, Zeit-Notiz «auf Zeit» | `features/workout/ClockScreen.tsx:110` | - | - | nicht gerechnet · - | offen: Steckt in der Komponente, nicht als reine Funktion erreichbar. |
+| E-24 | Vergessene Einheit bei Trainer mit mehreren Athleten | `features/workout/saveForgotten.ts:17` | - | - | nicht gerechnet · - | offen: Braucht Speicher und Sprachdaten; nur gelesen. |
 
 ### Registertexte
 

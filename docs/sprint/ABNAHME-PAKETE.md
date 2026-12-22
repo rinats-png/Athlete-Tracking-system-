@@ -124,7 +124,7 @@ A10-1 bis A10-8, A11-1, A11-3 und A11-4 bleiben behoben. Alle übrigen Mängel b
 
 ### Abnahmefälle K-001 bis K-050 (Auftrag 05, Paket H)
 
-Eigene Prüffälle mit eigenen Zahlen, Stand `a89c6753`; `abnahme-k-faelle`, sonst genannt. Das Forschungspaket liegt ausserhalb des Repositorys.
+Eigene Prüffälle mit eigenen Zahlen, Stand `a89c6753`, Uhrfälle `eebf016d`; `abnahme-k-faelle`, sonst genannt. Das Forschungspaket liegt ausserhalb des Repositorys.
 «Gegenbeispiel hält» heisst: Es gibt noch keine geprüfte Vergleichsgruppe, und die App ordnet darum nichts zu. Der eigentliche Vergleich ist damit nicht geprüft.
 
 | Fall | Stand |
@@ -136,10 +136,10 @@ Eigene Prüffälle mit eigenen Zahlen, Stand `a89c6753`; `abnahme-k-faelle`, son
 | K-027 | **Mangel K-027-1**. Eine 30-s-Fassung gibt es nicht |
 | K-030 | grün: Der Ringertest vergibt keine Stufe; die Tabelle gilt für die Puppe, die App misst am Partner |
 | K-032 | **Mangel K-032-1** |
-| K-034 | 600 s + 540 s = 1140 s grün; zusätzliche aktive Erholung noch nicht umgesetzt |
+| K-034 | 600 s + 540 s = 1140 s grün; Auslaufen als eigene Phase grün auf `eebf016d` |
 | K-036 | grün, Sperren im Browser nachgebildet, nicht am Telefon |
-| K-038 | Abbruch behält die geschafften Runden. K-038-1 behoben auf `eebf016d`. Verpasste Minute kenntlich machen: noch nicht umgesetzt |
-| K-039 | Summe und Runden grün; aktuelle Übung getrennt aufbewahren: noch nicht umgesetzt |
+| K-038 | Abbruch behält die geschafften Runden. K-038-1 behoben auf `eebf016d`. Verpasste Minuten nennt der Abschluss, grün auf `eebf016d`; im gespeicherten Eintrag stehen sie nicht mehr |
+| K-039 | Summe, Runden und Folge der Wiederholungen grün auf `eebf016d`; die Übung, bei der abgebrochen wurde, steht nicht im Eintrag |
 | K-041 | **Mangel K-041-1** |
 | K-042 | bis 250 über A13 geprüft, ohne Netz grün, keine Nullen; Wiederanmeldung nicht geprüft |
 | K-043 | übertragen wird nichts. **Mangel K-043-1**, wartet auf eine Entscheidung des Betreibers (`docs/offen.md`) |
@@ -147,7 +147,25 @@ Eigene Prüffälle mit eigenen Zahlen, Stand `a89c6753`; `abnahme-k-faelle`, son
 | K-048 | Altersregel grün über A02; **verletzt durch A05-1**: die Einstufung der Kindergriffkraft springt am Geburtstag |
 | K-050 | grün auf `ee2c1156`: K-050-1 und K-050-2 behoben. Eigene Gegenprobe: jede der 12 Quellen einzeln zurückgezogen, gesperrt sind genau ihre Einträge, zusammen 175 von 175; eine unlesbare Referenzdatei bricht den Lauf ab. Ohne Netz geprüft |
 | K-004, 006, 009, 013, 014, 018, 022, 033 | Gegenbeispiel hält. Bahnlänge, Lage, Wettkampfstatus und Versuchszahl erfasst die App nicht, sie kann sie also nicht einzeln nachfordern |
-| K-001 bis 003, 005, 007, 008, 011, 012, 016, 017, 019 bis 021, 023, 024, 028, 029, 035, 040, 044, 045 | noch nicht umgesetzt: Vergleichsgruppe, Test oder Funktion fehlt |
+| K-028, 035, 040 | grün auf `eebf016d` (`abnahme-k-uhr`), eigene Zahlen bis zum gespeicherten Eintrag. K-028 nur als Uhr, einen eigenen Test dafür gibt es nicht |
+| K-044, 045 | nur Rechenlogik grün (`abnahme-k-uhr`); keine Oberfläche, für Athleten also nicht umgesetzt |
+| K-001 bis 003, 005, 007, 008, 011, 012, 016, 017, 019 bis 021, 023, 024, 029 | noch nicht umgesetzt, Einordnung unten |
+
+#### Was für die nicht umgesetzten Fälle fehlt
+
+Von den früher 21 Fällen sind drei inzwischen grün, zwei halb da, **16 fehlen ganz**. Zuständig ist nur genannt, wer in `docs/offen.md` steht.
+
+| Fall | Fehlt | Einordnung |
+|---|---|---|
+| K-001, 002, 003, 005 | Vergleichstabellen Schwimmen (Kurzbahn, nach Alter) | wartet auf Betreiber: Nutzung der ungeklärten Tabellen ist vorerst untersagt, die Lizenzanfrage liegt ungesendet bereit; freie Alternativen sucht die Sitzung Leistungsdaten |
+| K-007, 008 | Bahnlänge und Wettkampfstatus bei der Schwimmzeit, Wendenzahl je Becken | Produktlücke. Bahnlänge: Sitzung Referenzen. Wettkampfstatus: niemandem zugeteilt |
+| K-011, 012 | Vergleichstabellen Gewichtheben | wartet auf Betreiber (Rechtefrage) |
+| K-015 (Rest), 016, 017, 019 | Sprint aus kumulierten Zeiten (20 und 40 m) mit Prüfung der Reihenfolge; dazu Vergleichswerte 20–40 m | Produktlücke, niemandem zugeteilt |
+| K-020, 021 | Vergleichswerte exzentrische Adduktion mit Regel für die schwächere Seite | Datenlücke, niemandem zugeteilt |
+| K-023 | Sprintzeiten aus Andrašić 2021 mit sichtbarem Widerspruch in n | Forschung, nach Freigabe der Reihenfolge |
+| K-024 | 10-km-Tabelle Männer (Brasilien) | Datenlücke, niemandem zugeteilt |
+| K-029 | 30 s gerade Schläge als eigener Test neben den 60 s | Produktlücke, niemandem zugeteilt |
+| K-044, 045 | Oberfläche und Speicherort für den Wiedereinstieg | wartet auf Betreiber, rechtliche Prüfung und Fachperson |
 
 ### Mängel und Nachstellen
 
