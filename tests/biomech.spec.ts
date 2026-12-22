@@ -5,7 +5,12 @@ import {
   BIOMECH_FEATURES,
   BIOMECH_SOURCES,
   FEATURE_BY_ID,
+  featureRelease,
   featuresForRule,
+  featureStatus,
+  FEATURE_FAMILIES,
+  FRONT_RATIO_HIGH,
+  repFeaturesFor,
   PRIORITY_EXERCISES,
   setObservations,
   startBiomech,
@@ -14,7 +19,8 @@ import {
   collectNewReps,
   type RepFeatures,
 } from '../src/domain/biomech'
-import { counterSummary } from '../src/domain/repCounter'
+import { detectHints, inputFromCounter } from '../src/domain/feedback'
+import { cameraVelocityLoss, counterSummary } from '../src/domain/repCounter'
 import { between, standing, type Movement, type Pose } from './motionModelsSynth'
 import { FRONT, MOVES, perform, reasonOf, SIDE, truthAt, valueOf, yawCam, type Cam, type Run, type Truth } from './biomechSynth'
 
@@ -336,8 +342,12 @@ test.describe('Seitenvergleich', () => {
   })
 
   test('Kniebeuge von vorn: Knie zur Mitte und Hüftverschiebung', () => {
-    const run = perform('back_squat', 'back_squat', { cam: ORTHO_FRONT, mods: { kneeIn: [0.05, 0.05], hipShift: 0.06 } })
-    expectWithin(run, [chk('knee_sep', 'turn', (t) => t.kneeSep), chk('hip_shift', 'turnMinusStart', (t) => t.hipLateral), chk('pelvis_tilt', 'turn', (t) => t.pelvisTilt)], 'Front, Knie innen')
+    const mods = { kneeIn: [0.05, 0.05] as [number, number], hipShift: 0.06 }
+    const run = perform('back_squat', 'back_squat', { cam: ORTHO_FRONT, mods })
+    expectWithin(run, [chk('knee_sep', 'turn', (t) => t.kneeSep), chk('pelvis_tilt', 'turn', (t) => t.pelvisTilt)], 'Front, Knie innen')
+    // Hüftverschiebung: ohne eigene Schulterbreite kein Wert (nr 40); gegen die
+    // Wahrheit geprüft wird sie mit Frontkalibrierung (biomechCalibration.spec.ts)
+    expect(reasonOf(run.features[1], 'hip_shift')).toBe('view')
     const plain = perform('back_squat', 'back_squat', { cam: ORTHO_FRONT })
     const a = valueOf(plain.features[1], 'knee_sep')
     const b = valueOf(run.features[1], 'knee_sep')
@@ -348,6 +358,74 @@ test.describe('Seitenvergleich', () => {
     const run = perform('back_squat', 'back_squat', { cam: ORTHO_FRONT })
     expect(reasonOf(run.features[1], 'knee_fppa')).toBe('calibration')
     expect(reasonOf(run.features[1], 'knee_fppa_diff')).toBe('calibration')
+  })
+})
+
+// --- Frontansicht schräg (Schwellen nr 40) -----------------------------------------------
+
+test.describe('Schräge Frontaufnahme ohne Kalibrierung (Schwellen nr 40)', () => {
+  const PULLS = ['pull_up', 'lat_pulldown']
+  const ELBOW = ['elbow_flex_turn_lr', 'elbow_flex_diff']
+
+  test('Annahme Schulterbreite/Rumpf: oberes Ende der Spanne der künstlichen Körper', () => {
+    expect(FRONT_RATIO_HIGH).toBe(1.06)
+  })
+
+  test('Klimmzug und Latzug symmetrisch, gedreht aufgenommen: kein Hinweis «links und rechts verschieden»', () => {
+    const falsch: string[] = []
+    for (const ex of PULLS)
+      for (const body of ['mittel', 'langbeinig', 'kompakt'] as const)
+        for (const yaw of [70, 100, 110, 120]) {
+          const run = perform(ex, ex, { body, cam: { ...yawCam(yaw), distance: Infinity }, n: 6 })
+          expect(run.reps.length, `${ex} ${body} ${yaw}`).toBeGreaterThanOrEqual(3)
+          const shown = repFeaturesFor(run.features, ex, 'nutzer')
+          const d = detectHints({ ...inputFromCounter(run.counter, cameraVelocityLoss(run.counter)), repFeatures: shown, observations: setObservations(shown, 'setStart'), families: FEATURE_FAMILIES })
+          if (d.candidates.some((c) => c.id === 'obs.sideDiff')) falsch.push(`${ex} ${body} ${yaw}`)
+        }
+    expect(falsch).toEqual([])
+  })
+
+  // Oben nicht ganz gestreckt, Ellbogen vor dem Körper: beide Arme gleich.
+  test('Schulterdrücken: symmetrisch, nicht durchgestreckt, schräg gefilmt — kein Hinweis auf einen Seitenunterschied', () => {
+    const falsch: string[] = []
+    for (const [name, upper] of [['fast gestreckt', { e: 158, phi: 60 }], ['Ellbogen vorn', { e: 140, phi: 75 }]] as const)
+      for (const body of ['mittel', 'langbeinig', 'kompakt'] as const)
+        for (const yaw of [65, 70, 110, 115]) {
+          const top = { upper, fore: { e: 178, phi: 20 } }
+          const move: Movement = { ...MOVES.shoulder_press, pose: between(standing({ arms: [PRESS_START, PRESS_START] } as Partial<Pose>), standing({ arms: [top, top] } as Partial<Pose>)) }
+          const run = perform('shoulder_press', move, { body, cam: { ...yawCam(yaw), distance: Infinity } })
+          expect(run.reps.length, `${name} ${body} ${yaw}`).toBeGreaterThanOrEqual(3)
+          const shown = repFeaturesFor(run.features, 'shoulder_press', 'nutzer')
+          const d = detectHints({ ...inputFromCounter(run.counter, cameraVelocityLoss(run.counter)), repFeatures: shown, observations: setObservations(shown, 'setStart'), families: FEATURE_FAMILIES })
+          if (d.candidates.some((c) => c.id === 'obs.sideDiff')) falsch.push(`${name} ${body} ${yaw}`)
+        }
+    expect(falsch).toEqual([])
+  })
+
+  test('Seitenvergleich am Ellbogen gesperrt: nur Prüfmodus, ohne erfundene Abweichungszahl', () => {
+    for (const ex of [...PULLS, 'shoulder_press'])
+      for (const id of [...ELBOW, 'elbow_flex_diff.cal']) {
+        expect(featureStatus(id, ex), `${ex} ${id}`).toBe('nurPruefmodus')
+        expect(featureRelease(id.replace('.cal', ''), ex)).toBeNull()
+      }
+    const run = perform('pull_up', 'pull_up', { cam: ORTHO_FRONT })
+    // Wert oder Auslassungsgrund: im Prüfmodus beides, in der Nutzeransicht keines
+    const ids = (a: 'nutzer' | 'pruefmodus') => {
+      const r = repFeaturesFor(run.features, 'pull_up', a)[1]
+      return [...r.features, ...r.unavailable].map((f) => f.id)
+    }
+    for (const id of ELBOW) {
+      expect(ids('pruefmodus')).toContain(id)
+      expect(ids('nutzer')).not.toContain(id)
+    }
+  })
+
+  test('gemeinsamer Hinweis zur eigenen Regel in allen 8 Sprachen', () => {
+    for (const lang of ['de', 'en', 'es', 'fr', 'nl', 'sv', 'da', 'nb']) {
+      const d = JSON.parse(readFileSync(`src/i18n/${lang}.extra.json`, 'utf8'))
+      expect(d.feedback.sum.ruleNote, lang).toContain('KYDON')
+    }
+    expect(readFileSync('src/features/workout/feedback/SetFeedbackSummary.tsx', 'utf8')).toContain("t('feedback.sum.ruleNote')")
   })
 })
 

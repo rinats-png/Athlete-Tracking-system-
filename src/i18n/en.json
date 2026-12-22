@@ -409,7 +409,7 @@
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relative strength",
-    "sinclair_points": "Sinclair points",
+    "sinclair_points": "Sinclair estimate (single lift, 2021–2024 factors)",
     "avg_pace_s_per_500m": "Pace per 500 m",
     "avg_power_w": "Avg power",
     "watts_per_kg": "Watts per kg",
@@ -515,7 +515,8 @@
     "deviceRequired": "For this test the result depends on the device. Record what was used — otherwise the value is not comparable later.",
     "notANumber": "Not a clear number – e.g. {{example}}",
     "date": "Please enter a valid date",
-    "choice": "Please choose one of the options"
+    "choice": "Please choose one of the options",
+    "flightPerJump": "More than 1 s of flight per jump is not possible. Please check jump count and flight time."
   },
   "attempts": {
     "title": "Attempts",
@@ -540,7 +541,8 @@
       "line_missed": "Invalid: line missed",
       "equipment": "Invalid: equipment",
       "other": "Invalid: other reason"
-    }
+    },
+    "hintSides": "Each row is one attempt per side (attempt 1, 2, 3). The best or the mean counts for each side, and all attempts are kept. If only one side is invalid, leave its field empty."
   },
   "quality": {
     "status": {
