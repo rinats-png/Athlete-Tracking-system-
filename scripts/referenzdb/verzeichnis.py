@@ -85,7 +85,11 @@ def zaehler(eintraege):
                 return sum((x.get('perzentile') or {}).get(str(p), x.get(f'p{p}')) is not None for x in g)
             tests = ', '.join(f'`{t}`' for t in sorted({x['test'] for x in g if x['test']})) or 'keine'
             aus.append(f'| [{w}](werte/{w}) | {d["art"]} | {len(g)} | {mit(50)} | {mit(25)} | {mit(10)} | {sum("zurueck_grund" in x and x["zurueck_grund"] is None for x in g)} | {tests} | {e["geprueft_von"]} |')
-    aus += ['', '«Übergeben» heisst: nach Prüfung ohne Zurückstellungsgrund und mit mindestens 120 Personen. Nur diese Gruppen gelten als verwertbar.']
+    aus += ['', '«Übergeben» heisst: nach Prüfung ohne Zurückstellungsgrund. Wie viel gezeigt werden darf, sagt `hausvorschlag` je Gruppe:', '',
+            '| Personen | Stufe | übergebene Gruppen |', '|---|---|---|']
+    frei = Counter(x['hausvorschlag'] for e in eintraege for w in e['werte'] for x in json.loads((ORT / 'werte' / w).read_text('utf-8'))['gruppen']
+                   if x.get('zurueck_grund', '') is None)
+    aus += [f'| {n} | `{s}` | {frei[s]} |' for n, s in (('30–49', 'orientierung'), ('50–119', 'median'), ('120–199', 'quartile'), ('200–399', 'p10p90'), ('ab 400', 'p5p95'))]
     aus += ['', 'Einträge, Zeilen, Personen, Gruppen und Tests sind verschiedene Dinge und werden nicht addiert.', '',
             '### Alle Einträge', '', '| Nr. | Quelle | Lizenz | Entscheidung | Grund |', '|---|---|---|---|---|']
     for e in eintraege:
