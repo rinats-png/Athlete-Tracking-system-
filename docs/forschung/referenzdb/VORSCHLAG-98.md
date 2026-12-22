@@ -21,6 +21,13 @@ Platz 8: Gruppengrössen aus den Codes der Datei; das Baseballteam zählte die S
 
 Alle Quellen CC BY 4.0, Platz 6 CC0.
 
+## Nachtrag nach der Rechnung
+
+- **`run_1000m` entfällt.** In allen Blättern beider Quellen fehlen Zeiten mit 10, 20, 30, 40 und 50 Sekunden vollständig, 1 bis 5 Sekunden sind mehr als doppelt so häufig wie üblich.
+  Vermutlich wurde aus 4:10 beim Speichern 4:01. Das ist nicht rückrechenbar und betrifft auch die 800 m der Frauen.
+- **`ruffier_dickson_test` entfällt vorerst.** Nach Alter getrennt bleiben 37 Männer von 18 bis 29 Jahren; das halbe Intervall liegt über 15 % der Mitte.
+- 5 km, 10 km und Marathon: gerechnet, unabhängige Prüfung läuft.
+
 ## Empfehlung
 
 1. Plätze 1 bis 4 rechnen: erst Nachtrag im Statistikplan, dann zwei getrennte Rechnungen und unabhängige Prüfung. Anzeige nur mit Herkunftssatz («Studierende im Pflichttest», «selbst angegebene Rennzeiten»).

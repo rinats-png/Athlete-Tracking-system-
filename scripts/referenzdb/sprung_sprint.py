@@ -8,6 +8,8 @@ import spss
 PMC = 'https://pmc-oa-opendata.s3.amazonaws.com/'
 VARIANTE = 'KYDON führt diese Messvariante nicht.'
 KLUMPEN_FEHLT = 'Die Intervalle sind zu schmal, weil Schule oder Verein in der Datei fehlt.'
+SEKUNDEN_FEHLEN = ('Fehler in der Quelle: Zeiten mit 10, 20, 30, 40 oder 50 Sekunden kommen nie vor, 1 bis 5 Sekunden mehr als doppelt so oft wie üblich. '
+                   'Vermutlich wurde aus 4:10 beim Speichern 4:01; nicht rückrechenbar.')
 KEIN_LEISTUNGSSPORT = 'Kein Vergleich für Kampfsportler oder Leistungssportler.'
 SCHRITT = {'cm': 0.1, 'm': 0.01, 's': 0.01, 'kg': 0.1}
 MEHRERE = []
@@ -286,7 +288,7 @@ def studierende_china(ordner, d, r):
     def zeiten(blatt, jahr):
         return [w for a, w in laeufe[blatt] if a == jahr and w is not None and 140 <= w <= 600]
     for jahr in range(18, 23):
-        x = r.gruppe('run_1000m', zeiten('Y2019', jahr), ge='m', alter=(jahr, jahr), einheit='s', schritt=1, kennzahl='zeit', besser='niedrig', grund=None,
+        x = r.gruppe('run_1000m', zeiten('Y2019', jahr), ge='m', alter=(jahr, jahr), einheit='s', schritt=1, kennzahl='zeit', besser='niedrig', grund=SEKUNDEN_FEHLEN,
                      bedingungen=['Studierende in China, Pflichttest, keine Sportler.', 'Gemessen im Oktober 2019; in ganzen Sekunden.',
                                   'Die Intervalle sind zu schmal, weil der Kurs in der Datei fehlt.', KEIN_LEISTUNGSSPORT])
         for blatt in ('Y2020', 'Y2021'):
