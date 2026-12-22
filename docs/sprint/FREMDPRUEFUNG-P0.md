@@ -1,5 +1,7 @@
 # Fremdprüfung P0: Abgleich und Kontotrennung
 
+> **«Kennung je Zusage», gemessen an `69ebc18d`:** E1 bis E9, G1 bis G11, W3, P2, P3 und P10 sind am nachgestellten Server nicht mehr nachstellbar. Drei neue Funde (U2, U4, U5), alle mittel. Insgesamt offen: 21, davon zwei schwere (Z2, Z10). Weiter nicht abgenommen. Einzelheiten ganz am Ende.
+
 > **T3 und T5, gemessen an `432744e0`:** beide behoben. Drei neue Funde (K1, K2, K9), keiner davon schwer. Insgesamt offen: 30, davon drei schwere (Z2, Z10, E2). Einzelheiten ganz am Ende.
 
 > **Gelöschte Person (G9 im Bau), gemessen an `26c1cce9`:** Das Räumen hält. Drei neue Funde betreffen das Gedächtnis für Widerrufe (P2, P3, P10). Insgesamt offen: 29, davon fünf schwere. Einzelheiten ganz am Ende.
@@ -357,3 +359,37 @@ In K1 ist der Abbruch nachgestellt, indem IndexedDB ab der Bestätigung nicht me
 K9 hat keinen eigenen Prüffall. Er zeigt sich im mitgelieferten Fall `sync-abmelden.spec.ts` («Check-in, Profil, Athlet löschen und Plan»), der deshalb schwankt: zwei von fünf Läufen rot, am Stand davor vier von fünf. Mit einer Sekunde Pause nach dem Check-in waren acht von acht grün. Die Pause gehört nicht in den Fall, sie verdeckte den Fehler.
 
 Die übrigen mitgelieferten Fälle (`konto-loeschen`, `ausgehend`, `schranke`, `sync-abmelden`, `gesundheit-person`) waren in einem Lauf grün.
+
+## «Kennung je Zusage» an `69ebc18d`
+
+Prüffälle: `tests/fremdpruefung-umbau.spec.ts` (U). Die ältere App ist nicht nachgeahmt: `tests/altKern.ts` bündelt ihren eigenen Quelltext (`fcb5f5c8`, der Stand auf `main`) und lässt ihn gegen denselben nachgestellten Server laufen. Alle U-Fälle je dreimal, jedes Mal gleich.
+
+**Behoben (je dreimal grün):** E1 bis E9, G1 bis G11, W3, P2, P3, P10. Damit ist E2, der schwere Fund, nicht mehr nachstellbar. P10 ist nur mit nachgestelltem Auslöser geprüft; die Migration lief hier in keiner Datenbank.
+
+**Weiter rot:** W4 und W8 (je dreimal), dazu in einem Lauf FP5, FP10, FP14, FP15, Z1, Z2, Z7, Z8, Z10, Z13, T1, T4, K1, K2 und zehn der elf Schreibweisen in T8. Der Umbau beansprucht keinen davon.
+
+| Fund | Schwere | Was geschieht | Ursache |
+|---|---|---|---|
+| U4 | mittel | A widerruft. B weiss es noch nicht und nimmt eine Athletendatei derselben Person auf; sie bekommt eine neue Kennung. Nach dem Abgleich ist die Person selbst geräumt, an der Kopie gilt die widerrufene Zusage weiter, und die widerrufenen Laborwerte stehen unter der Kopie wieder am Server. **Heilt nicht** durch weiteres Abgleichen | `recognised` erkennt die Zusage aus der Datei wieder und fragt deshalb nicht nach. Der spätere Widerruf steht nur bei der ersten Kennung (`src/domain/healthConsent.ts`, `src/lib/store/handover.ts`) |
+| U5 | mittel | Laborwerte aus einer alten Sicherung in eine Person ohne Einwilligung zurückgeholt: Sie gehen ins Konto. Die Bildschirme zeigen sie nicht | Ein Eintrag ohne Kennung einer Zusage zählt als gültig, wenn es gar keine Einwilligungszeile gibt (`entryStanding`); `applyRestore` prüft es nicht (`src/domain/restore.ts`) |
+| U2 | mittel, nur mit älterer App | Das neue Gerät widerruft, seine Uhr geht eine Stunde vor. Die ältere App kennt den Widerruf, willigt danach neu ein und erfasst einen Wert. Beim nächsten Abgleich ist der Wert auf beiden Geräten und am Server weg, ohne Nachfrage | Zusagen der älteren Fassung werden nach der Uhrzeit beurteilt; der Kopfkommentar nennt das als Regel. Die Nachfrage, die es für Unklares gibt, kommt hier nicht. Geht stattdessen die Uhr der älteren App nach, bleibt der Wert dort liegen, fehlt aber am Server und auf dem neuen Gerät |
+
+**Geht Zurückgehaltenes hinaus?** Gefunden wurde kein Weg:
+
+- Trainerfreigabe, Athletendatei und Abgleich: Neben einem gültigen Eintrag bekommen sie nur den gültigen (U6).
+- 28 Seiten, darunter Bericht, Einseiter, Fragen, Suche und Trainerseiten: Zurückgehaltenes ist nirgends zu sehen und steht in keiner Anfrage im Klartext. Die Gegenprobe, ein gültiger Wert, ist zu sehen (U9).
+- Eine Frage an KYDON abgeschickt und eine echte Push-Nachricht ausgelöst wurde nicht. Laut Quelltext lesen beide die Gesundheitslisten nicht.
+- Zweite App-Fassung: Sie benutzt Unklares nicht, und nach «behalten» ist auf allen Geräten alles da (U3). Widerruft sie selbst, gilt die Zusage auf dem neuen Gerät nicht weiter, und die Freigabe endet (U1).
+- «Behalten», «verwerfen» und die beendete Freigabe in der App: die mitgelieferten Fälle in `zusage.spec.ts`, ein Lauf, grün.
+
+**Zufallsläufe (U7):** 60 feste Abläufe mit drei Geräten der neuen Fassung, jede Uhr bis zu zwei Stunden falsch, je 22 Schritte. Widerrufenes war am Ende überall weg, Gültiges überall da, alle Geräte einig, und keine Freigabe stand ohne geltende Einwilligung. Die ersten Fassungen dieser Läufe waren rot, weil die Buchführung des Prüffalls falsch war (doppelte Kennung; «verwerfen» nicht als Widerruf gezählt), nicht die App.
+
+**Beobachtungen, keine Funde:**
+
+- Der Gesamtexport im Profil enthält zurückgehaltene Einträge. Er ist die eigene Sicherung; ob das so sein soll, entscheidet der Betreiber.
+- Die Abschrift für den Trainer enthält je Eintrag die Kennung der Zusage, also ihren Zeitpunkt. Der Trainer braucht sie nicht.
+- Geht die Uhr der älteren App nach, schickt sie ihren eigenen Widerruf nie ab: Sie hält ihn für längst gesendet. Das kann die neue Fassung nicht beheben. Es spricht dafür, ältere Fassungen bald abzulösen.
+
+**Mitgelieferte Fälle:** 248 in einem Lauf grün (`zusage`, `gesundheit-person`, `freigabe-entzug`, `sync-gesundheit`, `ausgehend`, `health-share`, `widerruf`, `handover`, `konto-loeschen`, `abgleich*`).
+
+**Nicht geprüft:** echter Server, Zugriffsregeln der Datenbank, Migration in einer Datenbank, Fotos, Zufallsläufe mit gemischten Fassungen.

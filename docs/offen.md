@@ -9,17 +9,16 @@ Stand: 22. Dezember 2026
 
 ## Stand 22.12., nachts — Fremdprüfung P0 (`docs/sprint/FREMDPRUEFUNG-P0.md`)
 
-Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die laufende Einheit (FP6, FP9, FP12, FP13) sind behoben. Paket B (Widerruf der Gesundheitsangaben) geprüft an `686e7b45`. Tor und Schranke geprüft an `92a348e4`: FP1 bis FP4 und FP11 sind behoben, fünf neue Funde. Entzug der Freigaben geprüft an `15001be0`: W1, W2 und W7 sind behoben, elf neue Funde. Kontolöschung und Athletendatei geprüft an `432744e0`: T3 und T5 sind behoben, drei neue Funde. 30 Funde sind offen, drei davon schwer, je mit rotem Prüffall in `tests/fremdpruefung-loeschen.spec.ts`, `tests/fremdpruefung-person.spec.ts`, `tests/fremdpruefung-zusage.spec.ts`, `tests/fremdpruefung-entzug.spec.ts`, `tests/fremdpruefung-tor.spec.ts`, `tests/fremdpruefung-p0.spec.ts`, `tests/fremdpruefung-zuordnung.spec.ts` oder `tests/fremdpruefung-widerruf.spec.ts`. **Keine Abnahme.**
+Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die laufende Einheit (FP6, FP9, FP12, FP13) sind behoben. Paket B (Widerruf der Gesundheitsangaben) geprüft an `686e7b45`. Tor und Schranke geprüft an `92a348e4`: FP1 bis FP4 und FP11 sind behoben, fünf neue Funde. Entzug der Freigaben geprüft an `15001be0`: W1, W2 und W7 sind behoben, elf neue Funde. Kontolöschung und Athletendatei geprüft an `432744e0`: T3 und T5 sind behoben, drei neue Funde. Umbau der Einwilligungen geprüft an `69ebc18d`: E1 bis E9, G1 bis G11, W3, P2, P3 und P10 sind behoben, drei neue Funde. 21 Funde sind offen, zwei davon schwer, bis auf K9 je mit rotem Prüffall in `tests/fremdpruefung-umbau.spec.ts`, `tests/fremdpruefung-loeschen.spec.ts`, `tests/fremdpruefung-tor.spec.ts`, `tests/fremdpruefung-p0.spec.ts`, `tests/fremdpruefung-zuordnung.spec.ts` oder `tests/fremdpruefung-widerruf.spec.ts`. **Keine Abnahme.**
 
 | Was | Wartet auf |
 |---|---|
-| Schwer: Gibt ein Gerät, das vom Widerruf noch nichts weiss, den alten Befund frei und wird danach neu eingewilligt, bleibt die Abschrift beim Trainer (E2) | Entwicklung |
-| Mittel: Legt ein Gerät, das den Widerruf nicht kennt, eine neue Phrase an, bringt ein lange ausgeschaltetes Gerät widerrufene Einträge ins Konto zurück (G4) | Entwicklung |
-| Mittel: Widerrufen, Person gelöscht, aus alter Sicherung zurückgeholt: die Einwilligung gilt wieder, wenn über 90 Tage vergangen sind (P2) oder ein Gerät ohne Phrase gelöscht hat (P3) | Entwicklung |
-| Mittel: Die Migration `20261222150000_health_person_tombstone.sql` löscht den Widerruf mit, wenn das löschende Gerät ihn noch nicht kennt (P10). Bis das behoben ist: nicht einspielen | Entwicklung |
-| Ein Gerät hat eingewilligt, ohne einen Widerruf auf einem anderen zu kennen; die Reihenfolge ist nicht feststellbar. Nachfragen und bis dahin nur auf dem Gerät halten (so plant es die steuernde Sitzung), oder gilt immer der Widerruf? | Betreiber |
-| Mittel: Falsche Uhr löscht eine neue Freigabe oder neue Angaben; ältere App-Fassung macht W1 wieder möglich; Freigabe eines früheren Profils ist nicht zurückziehbar (E1, E8, E7, E9) | Entwicklung |
-| Leicht: Alter Vermerk löscht eine neue Freigabe; Freigabe, die beim Widerruf unterwegs war, bleibt bis zum nächsten Öffnen (E3, E6) | Entwicklung |
+| Mittel: Widerrufene Laborwerte kommen über die Kopie einer Person aus ihrer Athletendatei zurück ins Konto, wenn das Gerät den Widerruf noch nicht kennt (U4) | Entwicklung |
+| Mittel: Laborwerte aus einer alten Sicherung gehen ins Konto, auch wenn für die Person keine Einwilligung besteht (U5) | Entwicklung |
+| Mittel: Geht die Uhr beim Widerruf vor, löscht die neue App ohne Nachfrage, was eine ältere App danach mit neuer Einwilligung erfasst hat (U2) | Entwicklung |
+| Die Migration `20261222150000_health_person_tombstone.sql` in einer echten Datenbank prüfen, bevor sie eingespielt wird (P10 ist nur am nachgestellten Server behoben) | Echtprüfung |
+| Unklare Reihenfolge von Einwilligung und Widerruf: gebaut ist die Nachfrage, bis dahin bleibt alles auf dem Gerät. So lassen? | Betreiber |
+| Der Gesamtexport im Profil enthält auch Einträge, deren Einwilligung noch unklar ist. So lassen? | Betreiber |
 | Mittel: Schliesst das Fenster mitten im Kontolöschen, bleiben Zweitschrift, Sicherungen und Gesundheitsschlüssel des gelöschten Kontos auf dem Gerät liegen (K1) | Entwicklung |
 | Mittel: Hat der Server das Konto gelöscht und die Antwort ging verloren, meldet die App «Bitte neu anmelden». Das geht nicht mehr, und die Daten bleiben auf dem Gerät (K2) | Entwicklung |
 | Leicht: Eine Eingabe vor fremdem Bestand geht verloren, wenn die Seite unmittelbar danach neu lädt oder schliesst (K9) | Entwicklung |
@@ -28,7 +27,7 @@ Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die l
 | Leicht: Die Suche nach Schreibaufrufen ohne Tor übersieht andere Schreibweisen wie `supabase?.from` (T8) | Entwicklung |
 | Das Freitextfeld «Einschränkungen» wird auch ohne Einwilligung in gesundheitsnahe Angaben abgeglichen. Gehört es auf diese Liste? | Betreiber |
 | Schwer: Bei «Beides» stellt ein Bereichswechsel in einem zweiten Fenster das erste von selbst um; der offene Wert landet im eigenen Profil (Z10) | Entwicklung |
-| Mittel: Alte Einträge eines Geräts mit vorgehender Uhr kommen nach neuer Zusage zurück; Schreiben mit altem Schlüssel während «Neue Phrase»; Laborwerte bleiben in der Sicherung vor einer Wiederherstellung (W3, W4, W8) | Entwicklung |
+| Mittel: Schreiben mit altem Schlüssel während «Neue Phrase»; Laborwerte bleiben in der Sicherung vor einer Wiederherstellung (W4, W8) | Entwicklung |
 | Die Zyklusphase am Laborbefund wird ohne Zyklus-Einwilligung erfasst und mit freigegeben. Gehört sie zur Kategorie Zyklus? | Betreiber |
 | Schwer: Nach «Weiter» im Hinweis steht der Wert der gelöschten Person noch im Feld und geht beim Speichern an die nächste (Z2) | Entwicklung |
 | Mittel: Nach dem Neuladen fehlt der Hinweis auf die gelöschte Person, und ihr getippter Wert im Gruppentest ist still weg (Z1, Z8) | Entwicklung |
