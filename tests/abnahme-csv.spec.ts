@@ -55,8 +55,7 @@ test.describe('A11 Fachlogik', () => {
         const read = cells[0][0]
         expect(FORMULA.test(read), JSON.stringify(s)).toBe(false)
         // Was das Programm anzeigt, trägt den Schutz; der eigene Import nimmt ihn wieder ab.
-        const guarded = FORMULA.test(s) ? `'${s}` : s
-        expect(stripGuards(read), `${JSON.stringify(s)} Runde ${round + 1}`).toBe(stripGuards(guarded))
+        expect(stripGuards(read), `${JSON.stringify(s)} Runde ${round + 1}`).toBe(s)
         value = stripGuards(read)
       }
     }
@@ -259,4 +258,13 @@ test('Langformat: die Messvariante kommt beim Wiedereinlesen mit, Unbekanntes wi
   )!
   const rows = previewImport(table, suggestRoles(table.headers)).rows
   expect(rows.map((r) => r.variants)).toEqual([{ posture: 1 }, undefined])
+})
+
+test('A11-5: eigene Apostrophe vor einem Formelzeichen bleiben erhalten', () => {
+  for (const value of ["'=schon", "''+x", "' =a", '=a', "'kein Zeichen"]) {
+    const field = escapeField(value)
+    const bare = field.startsWith('"') ? field.slice(1, -1).replace(/""/g, '"') : field
+    expect(stripGuards(bare), value).toBe(value)
+    if (/^'*\s*[=+\-@]/.test(value)) expect(bare.startsWith("'"), value).toBe(true)
+  }
 })
