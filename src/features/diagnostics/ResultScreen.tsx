@@ -605,7 +605,7 @@ function ChangeBlock({ result, change, missing }: { result: StoredResult; change
     <div className="border-t border-line px-4 py-3">
       <span className="label-tag">{t('change.title')}</span>
       <p className="mt-1 flex items-baseline gap-2">
-        <span className={`readout text-[22px] tabular-nums ${tone}`}>{signed}</span>
+        <span className={`readout text-[22px] whitespace-nowrap tabular-nums ${tone}`}>{signed}</span>
         <span className="text-[12px] text-ink-muted">
           {t('change.sincePrevious', { days: change.daysSincePrevious ?? 0 })}
         </span>

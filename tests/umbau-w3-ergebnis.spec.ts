@@ -1,6 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
 import { getTest, TEST_CATALOG } from '../src/data/testCatalog'
-import { REFERENCES } from '../src/data/references'
 import { lookupCandidate } from '../src/domain/benchmark'
 import { meaningLines, nextStep, paceFigure, reclassification } from '../src/domain/meaning'
 import { rateResult } from '../src/domain/rating'
@@ -40,7 +39,10 @@ async function seed(page: Page, results: StoredResult[], disciplineId: string | 
   const data = emptyData()
   Object.assign(data.athletes[0].profile, { onboardingCompletedAt: '2026-01-01T00:00:00.000Z', sex: 'male', birthDate: '1998-01-01', disciplineId })
   data.athletes[0].results = results
-  await page.evaluate((store) => localStorage.setItem('kydon.data.v1', JSON.stringify(store)), data)
+  await page.evaluate((store) => {
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+    localStorage.setItem('kydon.mode', 'guest')
+  }, data)
 }
 const open = async (page: Page, r: StoredResult) => {
   await page.goto(`/ergebnis/${r.id}`, { waitUntil: 'domcontentloaded' })
@@ -109,17 +111,10 @@ test('5: Modellperzentil mit ≈ und Hinweis, publiziertes ohne, nie 0 oder 100'
   await open(page, extreme)
   await expect(page.getByTestId('result-standing')).not.toHaveText(/Perzentil (0|100)\b/)
 
-  // Publizierte Stützstellen (sofern im Bestand): kein ≈, keine Modellkennzeichnung.
-  const published = REFERENCES.find((e) => e.method === 'percentiles' && e.values && e.sex !== 'female' && getTest(e.testSlug))
-  if (published) {
-    const test_ = getTest(published.testSlug)!
-    const value = published.values![Math.floor(published.values!.length / 2)]
-    const r = result(published.testSlug, {}, { metrics: { [published.metricKey]: value }, score: value, ageYears: published.ageMin })
-    const hit = rateResult(r, { sex: 'male', birthDate: null, disciplineIds: published.disciplineIds ?? [] }).comparison
-    if (hit?.entry.method === 'percentiles') {
-      expect(meaningLines({ result: r, rating: rateResult(r, { sex: 'male', birthDate: null, disciplineIds: published.disciplineIds ?? [] }), results: [r], locale: 'de', nextInput: input(null, [r]) })[0].key, test_.slug).toBe('percentile')
-    }
-  }
+  // Publiziertes Perzentil: der Bestand hat derzeit keine Stützstellen-Gruppe, daher nachgestellt.
+  const rating = rateResult(model, context(['mma']))
+  const published = { ...rating, comparison: { ...rating.comparison!, entry: { ...rating.comparison!.entry, method: 'percentiles' as const } } }
+  expect(meaningLines({ result: model, rating: published, results: [model], locale: 'de', nextInput: input('mma', [model]) })[0].key).toBe('percentile')
 })
 
 test('6: Ergebnisansicht und CSV nennen dieselbe Regel', async ({ page }) => {
