@@ -53,19 +53,19 @@ Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Aufteilung: `docs/spr
 
 ## Stand 22.12. — Gegenprüfung der Referenzdatenbank, Zwischenstand (Zweig `cloud/s-wissenschaft-ad`)
 
-Ergebnis in `docs/forschung/referenzdb/GEGENPRUEFUNG.md` (KI-Prüfung, keine Freigabe). Schwimmen und Sprunghöhe stimmen in der Nachrechnung.
+Ergebnis in `docs/forschung/referenzdb/GEGENPRUEFUNG.md` (KI-Prüfung, keine Freigabe). Schwimmen, Sprunghöhe, Kraftdreikampf und Sportstudierende stimmen in der Nachrechnung.
 
 | Offen | Wartet auf |
 |---|---|
 | Sprintwerte mit ungeklärten Rechten stehen noch in der Historie von `cloud/r-daten-leistung` (Commit `49ebd65`). Vor einem Merge klären, wie sie draussen bleiben | Entscheidung des Nutzers |
 | Schwimmen und HYROX: Artikel frei, Ausgangsdaten aus Ranglisten mit ungeklärten Bedingungen. Beide Fälle gleich entscheiden | Entscheidung des Nutzers |
-| `PROTOKOLLE.md`: Zeile mit einer einzelnen Personenkennung kürzen; Mindestzahl für den Median von 50 auf 120 prüfen | Datensitzung Leistung |
-| Kraftdreikampf und Bewegungsdaten vergleichen, sobald deren Werte vorliegen | Wissenschaft 1 |
+| Gruppen mit 20 bis 29 Personen (Illinois, Ruffier-Dickson, drei wartende Kampfsportdateien): zeigen oder nicht? | Entscheidung des Nutzers |
+| Kraftdreikampf ist nachgerechnet und haltbar; vor der Anzeige muss die App Wettkampf, Ausrüstungsklasse und Dopingwertung abfragen | Sitzung Referenzen |
 
 ## Stand 22.12. — Abgleich der Zweitrecherche, Arbeitspaket A (Zweig `cloud/s-wissenschaft-ad`)
 
-Ergebnis in `docs/forschung/welle2/abgleich-zweitrecherche-a.md` (35 Tests, KI-Lesung, kein Einbau). Zusätzlich auswertbar würden zwei Tests,
-nur als eigene Variante und Orientierung: Illinois (Nachwuchsfussball) und Ruffier-Dickson (sitzend).
+Ergebnis in `docs/forschung/welle2/abgleich-zweitrecherche-a.md` (35 Tests, KI-Lesung, kein Einbau). Kein Test wird sicher
+zusätzlich auswertbar: Illinois (Nachwuchsfussball) und Ruffier-Dickson (sitzend) sind zurückgestellt, weil alle Gruppen unter 30 Personen haben.
 
 | Offen | Wartet auf |
 |---|---|

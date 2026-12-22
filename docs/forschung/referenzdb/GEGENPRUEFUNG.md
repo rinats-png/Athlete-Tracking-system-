@@ -1,6 +1,6 @@
 # Unabhängige Gegenprüfung der Referenzdatenbank
 
-Zwischenstand 22.12.2026. Geprüft: Leistungsdaten `fb36b36`, Bewegung `30b7c10`. KI-Prüfung durch eine Sitzung, die an keiner der beiden Rechnungen
+Stand 22.12.2026, zweite Fassung. Geprüft: Leistungsdaten `fb36b36` und `53ba0d1`, Bewegung `63a431a`. KI-Prüfung durch eine Sitzung, die an keiner der beiden Rechnungen
 beteiligt war. **Keine menschliche Fachprüfung, keine Freigabe.** Die Rechnungen beruhen auf neu geladenen Originaldateien und eigenen Skripten.
 Deren Skripte wurden nicht gelesen, ihre Werte erst nach der eigenen Rechnung verglichen. Rohdaten liegen ausserhalb des Repositorys.
 
@@ -19,21 +19,27 @@ Deren Skripte wurden nicht gelesen, ihre Werte erst nach der eigenen Rechnung ve
 | Jugendfussball | Gruppengrössen 16 und 14 stimmen | **verwerfen** | zu klein, Geschlecht und Alter fehlen; die Datei enthält keine Werte und kann entfallen |
 | Sprint 40 m | nicht nachgerechnet | **verwerfen**, bis die Rechte geklärt sind | siehe Befund 1 |
 | Stufentests Dublin | nicht gerechnet | Ausschluss **richtig** | Nutzungsvorbehalt im Beschreibungstext bestätigt |
-| Kraftdreikampf (OpenPowerlifting) | noch keine Werte zum Vergleich; eigene Rechnung liegt vor | **vorläufig haltbar** als Wettkampffeld | siehe unten |
-| Bewegung (Sprunglandungen, Sportstudierende, Y-Balance) | noch keine Werte veröffentlicht | offen | nur die Rechenregeln geprüft |
+| Kraftdreikampf, übergeben: Raw, ab 20 Jahren, ab 120 Personen (704 Gruppen) | stimmt | **haltbar** als Wettkampffeld | gleiche Zahlen aus unabhängiger Rechnung; P10 und P90 erst ab 400 Personen zeigen |
+| Kraftdreikampf, zurückgehalten: unter 20 Jahren, Stützausrüstung, kleine Gruppen | stimmt | Zurückhalten **richtig** | das Alter fehlt dort vor allem bei Schwächeren, siehe unten |
+| Sportstudierende Valencia, Männer (128), CMJ | stimmt | **haltbar** als Variante «Kontaktmatte», P25 bis P75 | nur Sportstudierende; zwei Versuche statt drei |
+| Sportstudierende Valencia, Männer, Squat Jump | stimmt | **nur Orientierung** | Hocke 4 s gehalten, die App kennt nur 2 oder 3 s |
+| Sportstudierende Valencia, Männer, Rumpfstrecker | stimmt | **nur Orientierung** | unklar, welcher der zwei Versuche zählt; P25 unsicher (38 bis 60 s) |
+| Sportstudierende Valencia, Frauen (28) | Gruppengrösse stimmt | **verwerfen** | zu klein, richtig ohne Werte |
+| Sprunglandungen, Y-Balance | keine Werte veröffentlicht | Zurückhalten **richtig** | 10 bis 12 Personen je Gruppe bzw. falsche Spalte möglich |
+| Wartende Kampfsportgruppen (20 bis 29 Personen) | nicht am Original geprüft | offen | Entscheid des Betreibers; vier Gruppen (Judo, Ringen) tragen dort `direkt`, das sollte vor einem Einbau geprüft werden |
 
-Kein Wert ist `direkt` mit einem Test der App vergleichbar. Das sehen die Datensitzungen ebenso.
+Kein geprüfter Wert ist `direkt` mit einem Test der App vergleichbar.
 
 ## Befunde, nach Dringlichkeit
 
 1. **Sprintwerte stehen weiter öffentlich in der Historie.** Der Plan sagt, sie stünden nicht mehr im Repository. Gelöscht sind sie nur in der neuesten Fassung;
    im früheren Commit `49ebd65` desselben Zweigs ist die Datei samt den Gruppen Sport × Geschlecht weiter abrufbar. Ein Merge brächte diese Historie in den
    gemeinsamen Zweig. Entfernen ginge nur durch Umschreiben der Historie, was in dieser Phase verboten ist. Das muss der Betreiber entscheiden.
-2. **Einzelperson in `PROTOKOLLE.md`.** Abschnitt 1, Zeile «Datenfehler», nennt eine Kennung mit Sportart, Geschlecht und Messwert. Der Artikel warnt gerade davor, dass
+2. **Einzelperson in `PROTOKOLLE.md`** (in `53ba0d1` behoben, in der Historie noch enthalten)**.** Abschnitt 1, Zeile «Datenfehler», nennt eine Kennung mit Sportart, Geschlecht und Messwert. Der Artikel warnt gerade davor, dass
    einzelne Personen erkennbar sein könnten. Vorschlag: nur «eine Zeile mit unmöglicher Zeit ausgeschlossen».
 3. **Rechte an den Schwimmdaten.** Der Artikel und seine Zusatzdatei sind frei (CC BY 4.0), die Ausgangsdaten stammen aber aus einer Ranglisten-Datenbank mit ungeklärten
    Bedingungen. Das ist dieselbe Lage wie bei HYROX. Beide Fälle sollten gleich entschieden werden.
-4. **Median ab 50 Personen ist zu grosszügig.** Nach der eigenen Formel kann der angezeigte Median dann in Wahrheit zwischen dem 36. und 64. Perzentil liegen, während für
+4. **Median ab 50 Personen ist zu grosszügig** (seither auf 120 festgelegt)**.** Nach der eigenen Formel kann der angezeigte Median dann in Wahrheit zwischen dem 36. und 64. Perzentil liegen, während für
    P25 und P75 nur 8 Punkte erlaubt sind. Vorschlag: 120 auch für den Median, darunter nur als «Orientierung» mit Intervall. Betroffen sind beide CMJ-Gruppen.
 5. **Bestwert gegen Mittel beim Sprung.** Die App wertet den besten von drei Sprüngen, die Quelle das Mittel. Der Bestwert liegt nie darunter, ein Athlet stünde also zu gut da.
    Vor einer Anzeige muss die App das Mittel und das Verfahren der Sprunghöhe speichern.
@@ -67,6 +73,30 @@ Kein Wert ist `direkt` mit einem Test der App vergleichbar. Das sehen die Datens
 - **CMJ:** alle verglichenen Gruppengrössen und Mediane der Sprunghöhe gleich, Intervalle bis auf höchstens 0,1 cm (eigene 4000 Ziehungen). Keine doppelte Person nach Alter, Geschlecht und Gewicht.
 - **Lizenzen am Original:** CMJ und Jugendfussball CC BY 4.0, Beschreibungstexte ohne Vorbehalt. Schwimmen CC BY 4.0 im Artikel. Sprint: im DOI-Verzeichnis CC0,
   im Artikel dagegen «cannot be shared»; die Ablage selbst war nicht erreichbar. OpenPowerlifting: gemeinfrei, Nennung erbeten (Lizenzdatei im Archiv).
+
+## Vergleich Kraftdreikampf
+
+Die Tabelle im nächsten Abschnitt stand vor der Veröffentlichung der Datensitzung fest (Commit `5bc60ec`) und wurde nicht angepasst.
+
+| Vergleich | Gruppen | Perzentile | Abweichungen |
+|---|---|---|---|
+| Vorabrechnung, Hauptwertung (geprüft, Raw, Dreikampf), auch nach Gewichtsklasse | 960 | 5154 | 18, alle Gruppengrössen gleich |
+| Vorabrechnung, nicht als geprüft vermerkt, nur Geschlecht × Alter | 96 | 600 | 2, alle Gruppengrössen gleich |
+| Nachträglich: alle Wertungen, mit der Regel «bei zwei Einträgen am selben Tag zählt die höhere Last» | 1760 | 8596 | 1, eine Rundungsgrenze (3,2448 gegen 3,25) in einer nicht übergebenen Gruppe |
+
+Die 20 Abweichungen hatten eine Ursache: Der Plan liess offen, was bei zwei Einträgen am selben Tag zählt. Die Datensitzung hat das in Nachtrag 4 ergänzt; mit dieser Regel
+verschwinden sie. Die dritte Zeile ist deshalb eine Gegenprobe, keine blinde Rechnung.
+
+**Fehlendes Alter, eigene Probe** (geprüft, Raw, Dreikampf, Kniebeuge je Körpergewicht, Median mit gegen ohne Altersangabe): offene Klasse Männer 2,27 gegen 2,23, Frauen 1,71 gegen 1,67;
+Jahrgangsklasse 14 bis 18 Männer 2,09 gegen 1,95, Frauen 1,54 gegen 1,45. Bei Erwachsenen ist die Wirkung auf das ganze Feld gering, bei Jugendlichen deutlich. Das stützt die Grenze bei 20 Jahren.
+
+**Auflage für den Einbau:** 110 der 704 übergebenen Einträge haben weniger als 400 Personen und enthalten trotzdem P10 und P90. Das Feld `hausvorschlag` steht dort richtig auf `quartile`.
+Der Einbau muss dieses Feld auswerten, sonst erscheinen Werte, die nach der Festlegung nicht gezeigt werden sollen.
+
+## Vergleich Sportstudierende Valencia
+
+Blind nach `PLAN-BEWEGUNG.md` gerechnet, erst danach verglichen (der Plan nannte allerdings schon den Median des Rumpfstreckers): alle neun Perzentile gleich, Intervalle bis auf 2 s und 0,1 cm. Keine doppelte Zeile, BMI und
+Elastizitätsindex passen zu den Einzelwerten. Lizenz CC BY 4.0 in Archiv und Datenartikel, kein Vorbehalt im Beschreibungstext. Bei der Haltezeit enden 47 von 156 Werten auf 0, es wurde also teils gerundet.
 
 ## Kraftdreikampf: eigene Werte, bevor die Datensitzung ihre veröffentlicht
 
@@ -105,7 +135,6 @@ Die App fragt weder Wettkampf noch Ausrüstungsklasse ab. Bis dahin sind auch ha
 
 ## Noch offen
 
-1. Vergleich beim Kraftdreikampf und bei den Bewegungsdaten, sobald deren Werte vorliegen.
-2. Gewichtsklassen im Einzelnen und Last je Körpergewicht: gerechnet, noch nicht verglichen.
-3. Verzeichnisse (`verzeichnis.json`, `verzeichnis-bewegung.json`) lagen noch nicht vor.
-4. Protokollangaben zu Sprung und Schwimmen nur stichprobenweise am Original geprüft.
+1. Sprint: Rechte und Historie, Entscheid des Betreibers.
+2. Wartende Kampfsportgruppen und die beiden Verzeichnisse sind nicht am Original geprüft.
+3. Protokollangaben zu Sprung und Schwimmen nur stichprobenweise am Original geprüft.
