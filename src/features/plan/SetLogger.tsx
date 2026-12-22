@@ -242,13 +242,13 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
 
   const byId = useMemo(() => new Map((exercises ?? []).map((e) => [e.id, e])), [exercises])
   const groups = useMemo(() => supersetGroups(session.blocks), [session.blocks])
-  /** Offene und erledigte Sätze je Position, für Abwechseln und Pause im Supersatz. */
+  /** Offene Sätze und erledigte Arbeitssätze je Position, für Abwechseln und Pause im Supersatz. Aufwärmsätze verschieben die Runden nicht. */
   const counts = (r: Record<number, Row[]>) => {
     const open: Record<number, number> = {}
     const done: Record<number, number> = {}
     for (const [k, list] of Object.entries(r)) {
       open[Number(k)] = list.filter((x) => !x.done).length
-      done[Number(k)] = list.filter((x) => x.done).length
+      done[Number(k)] = list.filter((x) => x.done && x.kind !== 'warmup').length
     }
     return { open, done }
   }
