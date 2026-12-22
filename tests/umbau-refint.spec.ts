@@ -288,7 +288,7 @@ test('Stempel: gleich, neu berechnet oder ohne Nachweis', () => {
 test('die neuen Texte stehen in allen 8 Sprachen', () => {
   for (const lang of ['de', 'en', 'fr', 'es', 'sv', 'da', 'nb', 'nl']) {
     const dict = JSON.parse(readFileSync(new URL(`../src/i18n/${lang}.json`, import.meta.url), 'utf-8'))
-    for (const gap of ['orientation_only', 'comparison_locked', 'license_pending']) {
+    for (const gap of ['orientation_only', 'comparison_locked', 'license_pending', 'reference_withdrawn']) {
       expect(dict.rating.gap[gap]?.length ?? 0, `${lang} ${gap}`).toBeGreaterThan(40)
     }
     expect(dict.rating.orientationPercentile, lang).toContain('{{percentile}}')

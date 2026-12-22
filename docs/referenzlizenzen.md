@@ -23,31 +23,12 @@ Tabellenschutz) und **Sekundärquellen**, deren Herkunft nicht nachvollziehbar i
 
 ## Offene Fälle
 
-### Ganze Tabellen aus nicht offenen Veröffentlichungen (`published_table`)
+Keine. Von den Altvergleichen ist nur ein Eintrag aktiv, der noch nicht gegen
+die Primärquelle geprüft ist:
 
-| Quelle | Tests |
-|---|---|
-| Cooper 1968, JAMA — Originalnormen des 12-Minuten-Laufs | cooper_12min |
-
-Vorschlag: beim Herausgeber anfragen oder durch eine zweitgelesene, offen
-lizenzierte Quelle ersetzen. Die Cooper-Normen sind noch nicht zweitgelesen.
-
-### Unklare Herkunft (`unclear`)
-
-| Quelle | Tests |
-|---|---|
-| CSS-Stufentabelle, verbreitete Einteilung im Schwimmsport | swim_css_test |
-| Franchini et al., Arch Budo 2011 · Sportdiagnostik-Referenzhandbuch (Ausgangstabelle + ClinicalTrials.gov) | gi_grip_hang |
-| MMA physiologische Profile · Sportdiagnostik-Referenzhandbuch (Ausgangstabelle + ClinicalTrials.gov) | mehrere (VO2max u. a.) |
-| Regionale Kaderstudien · Sportdiagnostik-Referenzhandbuch (Ausgangstabelle + ClinicalTrials.gov) | mehrere (VO2max u. a.) |
-| Regionale Studien (u. a. Bumi Siliwangi) | mehrere (VO2max u. a.) |
-| SMI-Kaderstudie Pencak Silat (UNJA Repository 2025) | mehrere (VO2max u. a.) |
-| Taekwondo physiological profile · Sportdiagnostik-Referenzhandbuch (Ausgangstabelle + ClinicalTrials.gov) | mehrere (VO2max u. a.) |
-
-Vorschlag: für jeden Eintrag die Primärarbeit heraussuchen. Einträge aus dem
-«Sportdiagnostik-Referenzhandbuch» gehen auf eine Ausgangstabelle zurück,
-deren Quellen nicht einzeln belegt sind. Findet sich keine Primärarbeit,
-fliegt der Eintrag — «keine Referenzwerte ohne Quelle» (CLAUDE.md, Regel 6).
+| Quelle | Tests | Stand |
+|---|---|---|
+| Fitness Assessment of Fencers | grip_strength (Fechten, Männer) | Arbeit über Europe PMC nicht gefunden (22.12.2026); weder bestätigt noch widerlegt |
 
 ## Nach der Zweitlesung entfernt (22.12.2026)
 
@@ -67,6 +48,49 @@ Referenzbasis nur noch als Fundstelle ohne Zahlen geführt
 | Allgemeine 30-m-Sprintnormen (brianmac) | Nutzung ungeklärt, keine Grundgesamtheit | keiner |
 | Coggan/Allen-Kategoriegrenzen (Zwift) | Praxisstandard, keine Leistungsnorm | keiner |
 
+## Altvergleiche zurückgezogen (22.12.2026)
+
+31 Einträge vergleichen nicht mehr. Sie stehen ohne Zahlen mit ihren
+früheren Regelkennungen in `src/data/referencesWithdrawn.ts`; gespeicherte
+Ergebnisse bleiben unverändert, ihre Regel gilt als «zurückgezogen», und der
+Vergleich mit sich selbst läuft weiter. Zurück ins Produkt kommt ein Wert nur
+über die zweitgelesene Referenzbasis, passend nach Alter, Geschlecht und Gruppe.
+Dieselben Zahlen sind auch aus den Bewertungstexten der Testbibliothek entfernt.
+
+| Tests | Quelle | Grund | Befund |
+|---|---|---|---|
+| hand_release_push_up | US Army, Army Fitness Test Score Tables, Stand 1. Juni 2025 | Quellenprüfung | Der Höchstwert gilt nur für einzelne Altersklassen und Spalten der Tabelle, geführt war er für alle von 17 bis 60. |
+| sprint_drag_carry | US Army, Army Fitness Test Score Tables, Stand 1. Juni 2025 | Quellenprüfung | Der Höchstwert gilt nur für einzelne Altersklassen und Spalten der Tabelle, geführt war er für alle von 17 bis 60. |
+| plank_hold | US Army, Army Fitness Test Score Tables, Stand 1. Juni 2025 | Quellenprüfung | Der Höchstwert gilt nur für einzelne Altersklassen und Spalten der Tabelle, geführt war er für alle von 17 bis 60. |
+| run_2_mile | US Army, Army Fitness Test Score Tables, Stand 1. Juni 2025 | Quellenprüfung | Der Höchstwert gilt nur für einzelne Altersklassen und Spalten der Tabelle, geführt war er für alle von 17 bis 60. |
+| countermovement_jump | Yánez et al. 2026, J Hum Sport Exerc 21(2):641–652 | Lizenz | War «Kirk (UCLan)» zugeschrieben. CC BY-NC-SA, n = 10, Hände an der Hüfte. |
+| squat_jump | Yánez et al. 2026, J Hum Sport Exerc 21(2):641–652 | Lizenz | War «Kirk (UCLan)» zugeschrieben. CC BY-NC-SA, n = 10, Hände an der Hüfte. |
+| pull_up_max_reps | Yánez et al. 2026, J Hum Sport Exerc 21(2):641–652 | Lizenz | CC BY-NC-SA, n = 10. Die untere Bandgrenze steht nicht in der Quelle; dort zählen halbe Wiederholungen. |
+| vo2max_ergospirometry, cooper_12min, beep_test_20m | Yánez et al. 2026, J Hum Sport Exerc 21(2):641–652 | Lizenz | CC BY-NC-SA, n = 10. Nicht gemessen, sondern mit der ACSM-Gleichung aus der Laufgeschwindigkeit gerechnet; geführt war der Wert als Spiroergometrie. |
+| vo2max_ergospirometry, cooper_12min, beep_test_20m | Schick et al. 2010, Biology of Sport, zitiert nach Spanias et al. 2019 | Quellenprüfung | Primärarbeit nicht gelesen; laut Sekundärquelle Amateure, nicht «Wettkampfathleten». |
+| gi_grip_hang | Diaz-Lara et al. 2016, zitiert nach Andreato et al. 2017, Sports Med Open 3:9 | Quellenprüfung | Placebobedingung eines Koffeinversuchs; Alter und Ju-Jutsu nicht belegt. |
+| gi_grip_hang | Follmer et al. 2015, zitiert nach Andreato et al. 2017, Sports Med Open 3:9 | Quellenprüfung | Original nicht gelesen; Alter und Ju-Jutsu nicht belegt. |
+| gi_grip_hang | Franchini, Miarka, Matheus et al. 2011, Arch Budo 7(1):1–4 | Quellenprüfung | Original nicht gelesen. Der Wert der Nationalmannschaft steht nur in einer Übersicht, dort mit einer anderen Quellenangabe; der Wert der Regionalliga ist unbelegt. |
+| grip_hang_time | Diaz-Lara et al. 2016, Eur J Sport Sci | Protokoll | Die Quelle greift Stoff, die App misst den Hang an der Stange. |
+| sprint_10m | Cinarli et al. 2025, BMC Sports Sci Med Rehabil | Lizenz | CC BY-NC-ND; anderer Startabstand als in der App. |
+| cooper_12min | Cooper 1968, JAMA 203:201–204 | Quellenprüfung | Die Stufen sind in der Originalarbeit nicht belegt; Webseiten nennen einander widersprechende Fassungen. |
+| ramp_test_bike | Gough et al. 2025, J Sci Cycling 14(1):6 | Quellenprüfung | Der geführte Wert steht nicht in der Quelle; sie nennt eine andere Spitzenleistung und nur Radsportler. |
+| swim_css_test | keine Fundstelle gefunden | Quellenprüfung | Keine Primärquelle gefunden. |
+| vo2max_ergospirometry, cooper_12min, beep_test_20m | Srivastava et al. 2024, VO2max in Athletes and Nonathletes | Quellenprüfung | Junge Kontrollgruppe einer Hochschule auf dem Fahrradergometer; geführt war sie für alle Erwachsenen bis 120 Jahre und für geschätzte Feldtestwerte. |
+| vo2max_ergospirometry, cooper_12min, beep_test_20m | Srivastava et al. 2024, VO2max in Athletes and Nonathletes | Quellenprüfung | Junge Kontrollgruppe einer Hochschule auf dem Fahrradergometer; geführt war sie für alle Erwachsenen bis 120 Jahre und für geschätzte Feldtestwerte. |
+| vo2max_ergospirometry, cooper_12min, beep_test_20m | Dugas et al. 2023, Sports 11(12):235 | Quellenprüfung | Gemischter Mittelwert von Läuferinnen und Läufern; daraus folgt kein Perzentil für Mann oder Frau. |
+| vo2max_ergospirometry, cooper_12min, beep_test_20m | Franchini et al. 2011, Sports Med | Quellenprüfung | Die Bandgrenzen und die Stufe «Elite» sind nicht belegt. |
+| vo2max_ergospirometry, cooper_12min, beep_test_20m | Andreato et al. 2017, Sports Med Open 3:9 | Quellenprüfung | Die Spanne stammt aus Einzelstudien; laut Quelle trennt die VO2max die Leistungsniveaus nicht. |
+| vo2max_ergospirometry, cooper_12min, beep_test_20m | Kusnaedi et al. 2024, Bumi Siliwangi Pencak Silat Club | Quellenprüfung | Männliche Jugendliche eines Klubs, mit dem Beep-Test geschätzt; geführt war der Wert für alle ab 16. |
+| vo2max_ergospirometry, cooper_12min, beep_test_20m | keine Fundstelle gefunden | Quellenprüfung | Quelle nicht auffindbar. |
+| vo2max_ergospirometry, cooper_12min, beep_test_20m | Hagan et al. 1987, Br J Sports Med 21(1):3 | Lizenz | Keine offene Lizenz; das Alter der Gruppe war nicht berücksichtigt. |
+| vo2max_ergospirometry, cooper_12min, beep_test_20m | Gough et al. 2025, J Sci Cycling 14(1):6 | Quellenprüfung | Gemessen an erwachsenen Radsportlern im Labor; Alter, Bahn, MTB, Gravel und geschätzte Feldtestwerte sind nicht belegt. |
+| vo2max_ergospirometry, cooper_12min, beep_test_20m | El-Ashker & Nasr 2012, zitiert nach Kirk 2014, MSc-Thesis, University of Central Lancashire, Abschnitt 2.2.2 | Quellenprüfung | Nur Sekundärzitat im Literaturteil, keine eigene Messung. |
+| vo2max_ergospirometry, cooper_12min, beep_test_20m | zitiert nach Kirk 2014, MSc-Thesis, University of Central Lancashire, Abschnitt 2.2.2 | Quellenprüfung | Nur Sekundärzitat im Literaturteil (über Schick et al. 2010), Primärarbeit unbekannt. |
+| vo2max_ergospirometry, cooper_12min, beep_test_20m | Wheeler et al. 2012, zitiert nach Kirk 2014, MSc-Thesis, University of Central Lancashire, Abschnitt 2.2.2 | Quellenprüfung | Nur Sekundärzitat im Literaturteil, Primärarbeit nicht gelesen. |
+| vo2max_ergospirometry, cooper_12min, beep_test_20m | Chaabene et al. 2015, Asian J Sports Med | Lizenz | CC BY-NC; die Gruppe war nicht rein männlich. |
+| grip_strength | Andreato et al. 2017, Sports Med Open 3:9 | Quellenprüfung | Der geführte Wert samt Gruppengrösse steht nicht in Tabelle 4 der genannten Quelle. |
+
 ## Geklärt
 
 ### Zweitgelesene Referenzbasis (`cc_by`)
@@ -81,41 +105,11 @@ damit an jedem Vergleich.
 | Sterkowicz-Przybycień, Fukuda & Franchini 2019, CC BY | special_judo_fitness_test | Stufe, Männer Junioren 18–20 und Senioren 21+ |
 | Marković et al. 2022, J Hum Kinet, CC BY 4.0 | special_wrestling_fitness_test | gesperrt (Protokoll) |
 
-### Offen lizenziert (`open_access`)
-
-| Quelle | Tests |
-|---|---|
-| Chaabene et al., KSAT-Validierung (PMC4594135) | mehrere (VO2max u. a.) |
-| Diaz-Lara, Gi-Griffausdauer (Systematic Review PMC5306420) | gi_grip_hang |
-| Gi-Griffausdauer, Blau- bis Schwarzgurt (Systematic Review PMC5306420) | gi_grip_hang |
-| Griffkraft erfahrener BJJ-Athleten (Systematic Review, PMC5306420) | grip_strength |
-
-### Gemeinfrei (`public_domain`)
-
-| Quelle | Tests |
-|---|---|
-| US Army Fitness Test, offizieller Standard ab Juni 2025 | hand_release_push_up, plank_hold, run_2_mile, sprint_drag_carry |
-
 ### Einzelne Kennwerte, zitiert (`published_values`)
 
 | Quelle | Tests |
 |---|---|
-| Anthropometric/Physiological Profile Elite MMA | mehrere (VO2max u. a.) |
-| Anthropometric/Physiological Profile Elite MMA, Chin-up-Test | pull_up_max_reps |
-| Fitness Assessment of Fencers | grip_strength |
-| Franchini et al. 2011, Arch Budo — Judogi-Griffausdauer | gi_grip_hang |
-| Kirk, MMA-Elitekohorte (UCLan) | countermovement_jump, squat_jump |
-| Kirk, Querschnittsvergleich VO2max im Kampfsport (UCLan) | mehrere (VO2max u. a.) |
-| Marathon Performance in Female Distance Runners | mehrere (VO2max u. a.) |
-| Maximal Strength/Sprint/Jump Study, Photozellen | sprint_10m |
-| Reliability/Validity FTP20 | ramp_test_bike |
-| Review Physical/Physiological Characteristics Judo | mehrere (VO2max u. a.) |
-| Review-Zitat aus Primärstudie, Gi Grip Endurance | grip_hang_time |
-| Schick et al. 2010, MMA-Athleten | mehrere (VO2max u. a.) |
-| Systematic Review BJJ | mehrere (VO2max u. a.) |
-| VO2max Athletes vs Nonathletes (Kontrollgruppe) | mehrere (VO2max u. a.) |
-| VO2max-Schätzungsvergleich, aktive gesunde Erwachsene | mehrere (VO2max u. a.) |
-| Wheeler et al. 2012, Elite-Taekwondo | mehrere (VO2max u. a.) |
+| Fitness Assessment of Fencers (noch nicht zweitgelesen) | grip_strength |
 
 ## Pflege
 
@@ -123,3 +117,7 @@ Jede neue Referenzquelle braucht ein `license`. Der Typ erzwingt es; der
 Prüffall `tests/referenceLicense.spec.ts` stellt zusätzlich sicher, dass jede
 Quelle mit `published_table` oder `unclear` hier unter «Offene Fälle» steht
 und jede `cc_by`-Quelle ihre Namensnennung mit Lizenz trägt.
+
+Wird ein Wert zurückgezogen, kommt er mit Grund, Befund und alter
+Regelkennung nach `referencesWithdrawn.ts`. `npm run check:refbase` prüft,
+dass dort keine Zahl stehen bleibt und keine Kennung zugleich aktiv ist.

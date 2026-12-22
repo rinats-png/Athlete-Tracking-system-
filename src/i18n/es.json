@@ -1000,7 +1000,8 @@
       "median_only": "La fuente indica solo la mediana del grupo, sin dispersión — eso muestra una distancia, no un nivel.",
       "orientation_only": "La fuente mide con un protocolo distinto al de la app. Por eso su percentil se muestra solo como orientación, con una nota sobre el protocolo — no da lugar a un nivel.",
       "comparison_locked": "Existe una norma publicada para este test, pero su protocolo difiere del de la app — una comparación no sería válida. El valor sigue siendo comparable contigo mismo.",
-      "license_pending": "Existe una norma publicada para este grupo, pero su uso no está aclarado — no se muestra. El valor sigue siendo comparable contigo mismo."
+      "license_pending": "Existe una norma publicada para este grupo, pero su uso no está aclarado — no se muestra. El valor sigue siendo comparable contigo mismo.",
+      "reference_withdrawn": "El valor de comparación anterior de este test se ha retirado: la revisión de la fuente no lo confirmó para este grupo. El valor sigue siendo comparable contigo mismo."
     },
     "basisPercentile": "desde el percentil {{percentile}} frente a {{group}}",
     "basisBand": "desde la banda «{{band}}» de la fuente, frente a {{group}}",

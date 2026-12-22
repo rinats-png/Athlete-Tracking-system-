@@ -49,8 +49,9 @@ Quelle: «Standardisierte Testbibliothek für die App», Protokollversion 1.0, 1
   ausdrücklich verbietet, sie zu mischen. Der FMS ist der Beobachtungswert `fms_total` (ohne
   Bild: sieben Bewegungsmuster, keine Bewertung erfunden). Sit-and-Reach steht doppelt im
   Dokument und ist ein Beobachtungswert.
-- **AFT (Tactical):** Die Quellenanker («Maximalwert 350 lb», «61 Reps», «13:25») stehen als
-  Kohortenwerte im Abschnitt «Bewertung»; das 3RM-Kreuzheben ist ein eigener Test ohne
+- **AFT (Tactical):** Die Quellenanker («Maximalwert 350 lb», «61 Reps», «13:25») sind seit dem
+  22.12.2026 entfernt: Laut Tabelle des Heeres gelten sie nur für einzelne Altersklassen und
+  Spalten (`docs/referenzlizenzen.md`). Das 3RM-Kreuzheben ist ein eigener Test ohne
   1RM-Umrechnung.
 - **Welle 5:** DOMS, WBGT und SmO₂ sind vorhandene Beobachtungswerte und bekommen ihre Vorschrift;
   der Ruheenergieverbrauch (indirekte Kalorimetrie) ist ein neuer. Nicht übernommen: Kreatinkinase

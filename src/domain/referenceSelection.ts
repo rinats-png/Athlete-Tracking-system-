@@ -2,7 +2,7 @@ import { getTest, type TestDefinition } from '@/data/testCatalog'
 import { ageAt } from '@/domain/age'
 import { compareToReferences, REFERENCES, withheldFor, type ReferenceComparison } from '@/data/references'
 import { directionOf } from '@/data/metricDirection'
-import { REFERENCE_VERSION, type ReferenceEntry } from '@/data/referenceModel'
+import { REFERENCE_VERSION, type ReferenceEntry, type WithheldReference } from '@/data/referenceModel'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { ScoringDirection, Sex } from '@/types/domain'
 
@@ -121,10 +121,17 @@ export type ExclusionReason = 'sex_unknown' | 'age_unknown' | 'sex_mismatch' | '
  *   orientation_only    nur ein Perzentil zur Orientierung (Protokoll weicht ab)
  *   comparison_locked   belegte Norm, Fremdvergleich gesperrt (Protokoll weicht ab)
  *   license_pending     belegte Norm, Nutzung nicht geklärt (etwa CC BY-NC)
+ *   reference_withdrawn der frühere Vergleichswert ist zurückgezogen (Quellenprüfung)
  */
 export type RatingGap =
   | 'no_value' | 'no_sex' | 'no_age' | 'no_reference' | 'anchor_only' | 'median_only'
-  | 'orientation_only' | 'comparison_locked' | 'license_pending'
+  | 'orientation_only' | 'comparison_locked' | 'license_pending' | 'reference_withdrawn'
+
+const WITHHELD_GAP: Record<WithheldReference['reason'], RatingGap> = {
+  protocol: 'comparison_locked',
+  license: 'license_pending',
+  review: 'reference_withdrawn',
+}
 
 export interface Candidate {
   ruleId: string
@@ -280,7 +287,7 @@ export function selectReferences(
     if (all.some((c) => c.comparison.entry.orientationOnly)) gap = 'orientation_only'
     else if (all.length) gap = all[0].comparison.entry.method === 'median' ? 'median_only' : 'anchor_only'
     else if (!keys.length) gap = 'no_value'
-    else if (withheld) gap = withheld.reason === 'protocol' ? 'comparison_locked' : 'license_pending'
+    else if (withheld) gap = WITHHELD_GAP[withheld.reason]
     else if (excluded.sex_unknown) gap = 'no_sex'
     else if (excluded.age_unknown) gap = 'no_age'
     else gap = 'no_reference'

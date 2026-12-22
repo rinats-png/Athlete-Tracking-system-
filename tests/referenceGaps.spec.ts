@@ -58,9 +58,6 @@ test.describe('Am Test sichtbar', () => {
     await openDemo(page)
     await page.goto('/tests/beep_test_20m/details', { waitUntil: 'domcontentloaded' })
 
-    // Der Beep-Test lässt sich über die abgeleitete VO2max bereits
-    // einordnen — die Lücke im Test SELBST bleibt davon unberührt und muss
-    // trotzdem dastehen.
     await expect(page.getByText('Bekannte Lücke').first()).toBeVisible()
     const link = page.getByRole('link', { name: /doi:10\.1136/ })
     await expect(link).toHaveAttribute('href', 'https://doi.org/10.1136/bjsports-2016-095987')
@@ -76,28 +73,7 @@ test.describe('Am Test sichtbar', () => {
   })
 })
 
-test.describe('Referenzen aus dem Referenzhandbuch', () => {
-  test('jede übernommene Zeile trägt eine Zahl, eine Gruppe und eine Quelle', async () => {
-    const { HANDBOOK_REFERENCES } = await import('../src/data/referencesHandbook')
-    expect(HANDBOOK_REFERENCES.length).toBeGreaterThan(0)
-
-    for (const entry of HANDBOOK_REFERENCES) {
-      const label = entry.cohortLabel.de
-      expect(label.length, label).toBeGreaterThan(10)
-      expect(entry.source.study.length, label).toBeGreaterThan(20)
-
-      // Eine Zeile ohne Zahl ordnet niemanden ein. Das Handbuch schreibt an
-      // solche Zeilen selbst «keine Norm» — sie gehören nicht hierher.
-      const hasNumber =
-        entry.mean != null ||
-        entry.median != null ||
-        entry.anchor != null ||
-        (entry.bands?.length ?? 0) > 0 ||
-        (entry.values?.length ?? 0) > 0
-      expect(hasNumber, label).toBe(true)
-    }
-  })
-
+test.describe('Entfernte Handbuch- und Praxiswerte', () => {
   test('der SWFT ist gesperrt — und die Sperre steht mit Grund als Lücke', async () => {
     const { REFERENCES, REFERENCE_GAPS, WITHHELD_REFERENCES } = await import('../src/data/references')
 

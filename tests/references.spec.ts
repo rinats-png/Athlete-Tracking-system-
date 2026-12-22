@@ -5,6 +5,7 @@ import {
   REFERENCE_GAPS,
   compareToReferences,
 } from "../src/data/references";
+import { withReference } from "./referenceFixture";
 
 /**
  * Referenzwerte ordnen einen Menschen ein. Ein Fehler hier erzeugt keine
@@ -18,41 +19,42 @@ test.describe("Vergleich mit Referenzwerten", () => {
   });
 
   test("die Athletenkohorte greift nur bei der passenden Disziplin", () => {
-    const mitMma = compareToReferences("cooper_12min", "vo2max_ml_kg_min", 60, "higher_is_better", "male", 28, "mma");
-    const mitMarathon = compareToReferences("cooper_12min", "vo2max_ml_kg_min", 60, "higher_is_better", "male", 28, "marathon");
-    expect(mitMma.some((c) => c.entry.cohortLabel.de.includes("MMA"))).toBe(true);
-    // Ein MMA-Wert darf einem Marathonläufer nicht als Massstab untergeschoben werden.
-    expect(mitMarathon.some((c) => c.entry.cohortLabel.de.includes("MMA"))).toBe(false);
+    const mitFechten = compareToReferences("grip_strength", "gripKg", 43, "higher_is_better", "male", 28, "fencing");
+    const mitMarathon = compareToReferences("grip_strength", "gripKg", 43, "higher_is_better", "male", 28, "marathon");
+    expect(mitFechten.some((c) => c.entry.cohort === "athlete")).toBe(true);
+    // Ein Fechtwert darf einem Marathonläufer nicht als Massstab untergeschoben werden.
+    expect(mitMarathon.some((c) => c.entry.cohort === "athlete")).toBe(false);
   });
 
   test("ohne Disziplin bleiben nur Bevölkerungswerte", () => {
-    const ohne = compareToReferences("cooper_12min", "vo2max_ml_kg_min", 50, "higher_is_better", "male", 30, null);
+    const ohne = compareToReferences("grip_strength", "gripKg", 50, "higher_is_better", "male", 30, null);
     expect(ohne.length).toBeGreaterThan(0);
     expect(ohne.every((c) => c.entry.cohort === "population")).toBe(true);
   });
 
   test("Perzentil und SD-Abstand stimmen überein", () => {
-    // Kontrollgruppe Männer: 34,17 ± 2,75. Genau der Mittelwert = 50. Perzentil.
-    const amMittel = compareToReferences("cooper_12min", "vo2max_ml_kg_min", 34.17, "higher_is_better", "male", 30, null)
-      .find((c) => c.entry.cohortLabel.de.includes("Kontrollgruppe"))!;
-    expect(amMittel.sdFromMean).toBeCloseTo(0, 5);
-    expect(amMittel.percentile).toBeCloseTo(50, 0);
-
-    // Eine Standardabweichung darüber ≈ 84. Perzentil.
-    const eineSd = compareToReferences("cooper_12min", "vo2max_ml_kg_min", 34.17 + 2.75, "higher_is_better", "male", 30, null)
-      .find((c) => c.entry.cohortLabel.de.includes("Kontrollgruppe"))!;
-    expect(eineSd.sdFromMean).toBeCloseTo(1, 5);
-    expect(eineSd.percentile).toBeGreaterThan(83);
-    expect(eineSd.percentile).toBeLessThan(85);
+    withReference({ testSlug: "*", metricKey: "vo2max_ml_kg_min", method: "mean_sd", mean: 50, sd: 5 }, (entry) => {
+      const bei = (wert: number) =>
+        compareToReferences("cooper_12min", "vo2max_ml_kg_min", wert, "higher_is_better", "male", 30, "mma")
+          .find((c) => c.entry === entry)!;
+      // Genau der Mittelwert = 50. Perzentil.
+      expect(bei(50).sdFromMean).toBeCloseTo(0, 5);
+      expect(bei(50).percentile).toBeCloseTo(50, 0);
+      // Eine Standardabweichung darüber ≈ 84. Perzentil.
+      expect(bei(55).sdFromMean).toBeCloseTo(1, 5);
+      expect(bei(55).percentile).toBeGreaterThan(83);
+      expect(bei(55).percentile).toBeLessThan(85);
+    });
   });
 
   test("bei «kleiner ist besser» zeigt ein kleinerer Wert nach oben", () => {
-    // Karate-Sprint: 1,97 ± 0,06 s. Schneller heisst besser.
-    const schnell = compareToReferences("sprint_10m", "durationSeconds", 1.91, "lower_is_better", "male", 25, "karate")[0];
-    const langsam = compareToReferences("sprint_10m", "durationSeconds", 2.03, "lower_is_better", "male", 25, "karate")[0];
-    expect(schnell.sdFromMean).toBeCloseTo(1, 5);
-    expect(langsam.sdFromMean).toBeCloseTo(-1, 5);
-    expect(schnell.percentile!).toBeGreaterThan(langsam.percentile!);
+    withReference({ testSlug: "sprint_10m", metricKey: "durationSeconds", method: "mean_sd", mean: 2, sd: 0.1 }, () => {
+      const schnell = compareToReferences("sprint_10m", "durationSeconds", 1.9, "lower_is_better", "male", 25, "mma")[0];
+      const langsam = compareToReferences("sprint_10m", "durationSeconds", 2.1, "lower_is_better", "male", 25, "mma")[0];
+      expect(schnell.sdFromMean).toBeCloseTo(1, 5);
+      expect(langsam.sdFromMean).toBeCloseTo(-1, 5);
+      expect(schnell.percentile!).toBeGreaterThan(langsam.percentile!);
+    });
   });
 
   test("Klassifikationen liefern eine Stufe und kein erfundenes Perzentil", () => {
@@ -67,21 +69,18 @@ test.describe("Vergleich mit Referenzwerten", () => {
   });
 
   test("ein Bezugswert zeigt den Abstand, nicht einen Rang", () => {
-    // Die Griffkraft-Gipfel (Dodds) sind durch Perzentile ersetzt; Bezugswerte
-    // gibt es weiter, etwa die Höchstwerte des US Army Fitness Test.
-    const anchor = REFERENCES.find((e) => e.method === "anchor")!;
-    expect(anchor, "mindestens ein Bezugswert").toBeTruthy();
-    const value = anchor.anchor! * 0.9;
-    const c = compareToReferences(
-      anchor.testSlug, anchor.metricKey, value, "higher_is_better",
-      anchor.sex === "all" ? "male" : anchor.sex, anchor.ageMin, anchor.disciplineIds?.[0] ?? null,
-    ).find((x) => x.entry === anchor)!;
-    expect(c.percentOfAnchor).toBeCloseTo(90, 5);
-    expect(c.percentile).toBeNull();
+    // Der Bestand führt derzeit keinen Bezugswert; die Methode bleibt.
+    withReference({ testSlug: "hand_release_push_up", metricKey: "reps", method: "anchor", anchor: 50 }, (entry) => {
+      const c = compareToReferences("hand_release_push_up", "reps", 45, "higher_is_better", "male", 25, "mma")
+        .find((x) => x.entry === entry)!;
+      expect(c.percentOfAnchor).toBeCloseTo(90, 5);
+      expect(c.percentile).toBeNull();
+    });
   });
 
   test("das Geschlecht wird nicht übergangen", () => {
-    const frau = compareToReferences("cooper_12min", "vo2max_ml_kg_min", 40, "higher_is_better", "female", 30, null);
+    const frau = compareToReferences("grip_strength", "gripKg", 30, "higher_is_better", "female", 30, "fencing");
+    expect(frau.length).toBeGreaterThan(0);
     expect(frau.some((c) => c.entry.sex === "male")).toBe(false);
   });
 });
