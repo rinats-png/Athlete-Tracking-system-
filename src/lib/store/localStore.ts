@@ -231,6 +231,15 @@ function emptyReport(): LoadReport {
   return { migratedFrom: null, fromNewerVersion: false, rejected: [], quarantine: [] }
 }
 
+/** Der gespeicherte Text, wie er jetzt dasteht — zum Erkennen fremder Schreibvorgänge. */
+export function readRaw(): string | null {
+  try {
+    return localStorage.getItem(STORAGE_KEY)
+  } catch {
+    return null
+  }
+}
+
 export function saveData(data: StoredData): boolean {
   // Ein Bestand aus einer neueren Fassung wird nicht überschrieben (s. o.).
   if (writeLocked) return false
