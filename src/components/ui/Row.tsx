@@ -59,7 +59,7 @@ export function RowGroup({ title, children, className, testId, action, flat = fa
   return (
     <section className={cn('min-w-0', className)} data-testid={testId}>
       {(title || action) && (
-        <div className={cn('mb-2 flex items-baseline justify-between gap-3', !flat && 'px-1')}>
+        <div className={cn('mb-2 flex items-baseline justify-between gap-3', !flat && 'mt-1')}>
           {title && <h2 className="section-title">{title}</h2>}
           {action}
         </div>

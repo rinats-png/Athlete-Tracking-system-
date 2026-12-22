@@ -27,7 +27,7 @@ import { formatResultValue } from '@/lib/resultView'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { cn } from '@/lib/utils'
 import { ScoreSummary } from '@/features/shared/ScoreSummary'
-import { PerformanceOrb } from '@/components/signature/PerformanceOrb'
+import { RadarProfile } from '@/components/charts/RadarProfile'
 import { ValueCard } from '@/components/signature/ValueCard'
 import { NextTestCard } from '@/components/signature/NextTestCard'
 import { performanceScore } from '@/domain/performanceScore'
@@ -104,16 +104,9 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
           .map((a) => ({ axisId: a.axisId, score: a.score as number }))
   const score = useMemo(() => performanceScore(axes), [axes])
   const gap = useMemo(() => requirementGap(axes, profile.disciplineId), [axes, profile.disciplineId])
-  /**
-   * Die drei Achsen für die Wertkarten: belegte zuerst, stärkste oben.
-   * Eine unbelegte Achse steht nur dann in der Reihe, wenn es nicht genug
-   * belegte gibt — und sie sagt dann auch, dass sie unbelegt ist.
-   */
-  const topAxes = useMemo(
-    () =>
-      [...axes]
-        .sort((a, b) => (b.score ?? -1) - (a.score ?? -1))
-        .slice(0, 3),
+  /** Wertkarten: nur belegte Achsen, stärkste zuerst. Eigene Werte ohne Vergleich stehen unter «Letzte Ergebnisse». */
+  const ratedAxes = useMemo(
+    () => axes.flatMap((a) => (a.score == null ? [] : [{ axisId: a.axisId, score: a.score }])).sort((a, b) => b.score - a.score).slice(0, 3),
     [axes],
   )
   const latestResults = data.results.filter((r) => r.score != null).slice(0, 5)
@@ -189,31 +182,27 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
       )}
 
       {/*
-       * Das Leistungsprofil als Orb — der eine Blickfang (Datenfarbe Reihe 1).
-       * Darunter die drei bestbelegten Achsen als Wertkarten auf gemeinsamer
-       * Grundlinie (Vorlage: Kanten an gemeinsamen Achsen, kein Versatz).
+       * Leistungsprofil: nur belegte Achsen bekommen eine Länge, unbelegte sind
+       * schraffiert; ohne jede belegte Achse steht Text statt einer Form.
        */}
-      <section className="rise mb-4">
-        <div style={{ ['--accent' as string]: 'var(--series-1)', ['--accent-glow' as string]: 'color-mix(in srgb, var(--series-1) 60%, var(--plane))' }}>
-          <PerformanceOrb axes={axes} score={score} />
-        </div>
-
-        <ul className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
-          {topAxes.map((axis, i) => (
+      <Panel className="rise mb-4" data-testid="overview-profile">
+        <RadarProfile axes={axes} mode="population" locale={locale} />
+        <div className="border-t border-line"><ScoreSummary score={score} axes={axes} /></div>
+      </Panel>
+      {ratedAxes.length > 0 && (
+        <ul className="mb-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-2 sm:gap-3">
+          {ratedAxes.map((axis, i) => (
             <li key={axis.axisId}>
               <ValueCard
                 className="rise"
                 style={{ ['--rise-delay' as string]: `${150 + i * 90}ms` }}
                 label={axisLabel(axis.axisId, t, locale)}
-                value={axis.score == null ? '—' : formatNumber(axis.score, locale, 0)}
-                delta={axis.score == null ? t('overview.axisNoRatingShort') : undefined}
+                value={formatNumber(axis.score, locale, 0)}
               />
             </li>
           ))}
         </ul>
-
-        <ScoreSummary score={score} axes={axes} />
-      </section>
+      )}
 
       {next && nextTest && (
         <NextTestCard

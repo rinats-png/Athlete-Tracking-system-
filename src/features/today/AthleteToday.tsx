@@ -275,7 +275,7 @@ function TodayWithData() {
             testId="today-gap"
             lead={<RowThumb><TrendingUp aria-hidden /></RowThumb>}
             title={today.gap ? axisLabel(today.gap.axisId, t, locale) : t('athleteToday.gap.title')}
-            sub={today.gap ? `${t('athleteToday.gap.title')} · ${t('look.today.percentile', { score: Math.round(today.gap.score ?? 0) })}` : t('athleteToday.gap.title')}
+            sub={today.gap ? `${t('athleteToday.gap.title')} · ${t('look.today.percentile', { score: Math.round(today.gap.score ?? 0) })}` : undefined}
           >
             <p className="max-w-[60ch] text-[14px] leading-relaxed text-ink-secondary">{today.gap ? t('athleteToday.gap.body', { score: Math.round(today.gap.score ?? 0) }) : t('athleteToday.gap.none')}</p>
             <Link to="/performance" className="mt-2 inline-flex min-h-11 items-center rounded-pill bg-surface-raised px-4 text-[14px] font-semibold">{t('athleteToday.gap.open')}</Link>

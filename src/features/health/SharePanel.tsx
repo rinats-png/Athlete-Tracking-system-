@@ -133,7 +133,7 @@ export function SharePanel() {
                     const key = `${coach.coachId}:${category}`
                     return (
                       <li key={category} className="flex flex-wrap items-center gap-x-3 gap-y-1" data-testid={`share-row-${category}`}>
-                        <span className="min-w-[12rem]">{t(`health.categories.${category}`)}</span>
+                        <span className="min-w-0 basis-48">{t(`health.categories.${category}`)}</span>
                         {share ? (
                           <>
                             <span className="text-[12px] text-ink-muted">{t('health.share.since', { date: formatDate(share.updatedAt, locale) })}</span>

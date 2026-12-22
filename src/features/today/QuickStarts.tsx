@@ -23,7 +23,7 @@ export function QuickStarts({ className = '' }: { className?: string }) {
   return (
     <section aria-label={t('quickStart.title')} className={className} data-testid="quick-starts">
       <p className="section-title mb-2.5">{t('quickStart.title')}</p>
-      <ul className="grid grid-cols-5 gap-2">
+      <ul className="grid grid-cols-5 gap-2 max-[359px]:grid-cols-6 max-[359px]:[&>li]:col-span-2 max-[359px]:[&>li:nth-child(n+4)]:col-span-3">
         {ITEMS.map(({ key, to, icon: Icon }) => (
           <li key={key}>
             <Link to={to} data-testid={`quick-${key}`} className="flex min-h-[76px] flex-col items-center justify-center gap-1.5 panel !rounded-[18px] px-1 py-2.5 text-center text-[12px] leading-tight font-semibold hyphens-auto [overflow-wrap:anywhere]">

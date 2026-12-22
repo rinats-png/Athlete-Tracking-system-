@@ -39,7 +39,7 @@ export function WelcomeScreen({ onEnter }: { onEnter: (mode: 'own' | 'demo') => 
   ] as const
 
   return (
-    <div className="relative isolate min-h-dvh overflow-x-clip text-ink">
+    <main className="relative isolate min-h-dvh overflow-x-clip text-ink">
       <Atmosphere />
 
       <div className="mx-auto max-w-5xl px-[var(--k-gutter)] lg:px-10">
@@ -210,6 +210,6 @@ export function WelcomeScreen({ onEnter }: { onEnter: (mode: 'own' | 'demo') => 
           </div>
         </footer>
       </div>
-    </div>
+    </main>
   )
 }

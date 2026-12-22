@@ -62,7 +62,7 @@ export function ImprintScreen() {
         <dl className="divide-y divide-line">
           {rows.map((row) => (
             <div key={row.label} className="flex flex-wrap gap-x-4 gap-y-1 px-4 py-3 text-[13px]">
-              <dt className="label-tag min-w-[12rem]">{row.label}</dt>
+              <dt className="label-tag w-full sm:w-48">{row.label}</dt>
               <dd className={row.value ? '' : 'text-warning'}>
                 {row.value || t('legal.imprint.missing')}
               </dd>

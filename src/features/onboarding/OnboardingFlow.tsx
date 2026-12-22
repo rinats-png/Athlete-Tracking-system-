@@ -222,7 +222,7 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
   }
 
   return (
-    <div className="relative isolate mx-auto flex min-h-dvh max-w-2xl flex-col overflow-x-clip px-[var(--k-gutter)] pt-[max(1.75rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6">
+    <main className="relative isolate mx-auto flex min-h-dvh max-w-2xl flex-col overflow-x-clip px-[var(--k-gutter)] pt-[max(1.75rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6">
       <Atmosphere className="h-[300px]" />
       <header className="shrink-0 pb-2">
         <div className="flex items-center gap-3">
@@ -367,7 +367,7 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
           )}
         </div>
       </footer>
-    </div>
+    </main>
   )
 }
 
@@ -622,7 +622,7 @@ function PlanStep({
   }
 
   return (
-    <div className="relative isolate mx-auto flex min-h-dvh max-w-2xl flex-col overflow-x-clip px-[var(--k-gutter)] pt-[max(1.75rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6">
+    <main className="relative isolate mx-auto flex min-h-dvh max-w-2xl flex-col overflow-x-clip px-[var(--k-gutter)] pt-[max(1.75rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6">
       <Atmosphere className="h-[300px]" />
       <header className="shrink-0 pb-2">
         <span className="label-tag">{t('onboarding.result.eyebrow')}</span>
@@ -689,6 +689,6 @@ function PlanStep({
           )}
         </div>
       </footer>
-    </div>
+    </main>
   )
 }

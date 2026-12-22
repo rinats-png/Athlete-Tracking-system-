@@ -280,7 +280,7 @@ export function ProfileScreen() {
                         {formatDate(entry.measuredOn, locale)}
                       </span>
                       <span className="readout">
-                        {entry.bodyWeightKg} kg
+                        {formatNumber(entry.bodyWeightKg, locale, 1)} kg
                         {entry.bodyFatPercent != null && ` · ${formatNumber(entry.bodyFatPercent, locale, 1)} %`}
                       </span>
                     </li>

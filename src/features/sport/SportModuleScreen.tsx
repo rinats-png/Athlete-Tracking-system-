@@ -193,7 +193,7 @@ export function SportModuleScreen() {
     if (metric.latest == null) {
       return (
         <div className="flex flex-wrap items-baseline gap-x-3">
-          <span className="min-w-[12rem]">{name}</span>
+          <span className="min-w-0 basis-48">{name}</span>
           {/* Nicht gemessen ist nicht schwach — und keine Null. */}
           <span className="text-[13px] text-ink-muted" data-testid={`unmeasured-${metric.key}`}>
             {t('sportModule.notMeasured')}
@@ -207,7 +207,7 @@ export function SportModuleScreen() {
 
     return (
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="min-w-[12rem]">{name}</span>
+        <span className="min-w-0 basis-48">{name}</span>
         <span className="readout text-[20px] tabular-nums">{formatNumber(metric.latest, locale, metric.digits)}</span>
         {metric.change != null && metric.previousAt && (
           // Die Differenz mit Vorzeichen. Keine Farbe, kein Pfeil, kein
