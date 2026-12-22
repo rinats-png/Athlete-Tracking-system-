@@ -232,11 +232,11 @@ export function PlanTemplateFitScreen() {
           <div className="grid grid-cols-2 gap-3">
             <label className="block text-[13px]">
               <span className="label-tag">{t('tpl.fit.start')}</span>
-              <input type="date" value={startDay} onChange={(e) => setStartDay(e.target.value)} data-testid="fit-start" className="mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]" />
+              <input type="date" value={startDay} onChange={(e) => setStartDay(e.target.value)} data-testid="fit-start" className="mt-1.5 block min-h-11 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
             </label>
             <label className="block text-[13px]">
               <span className="label-tag">{t('tpl.fit.event')}</span>
-              <input type="date" value={eventDay} onChange={(e) => setEventDay(e.target.value)} data-testid="fit-event" className="mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]" />
+              <input type="date" value={eventDay} onChange={(e) => setEventDay(e.target.value)} data-testid="fit-event" className="mt-1.5 block min-h-11 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
             </label>
           </div>
           {fit.tooShort && <p className="text-[13px] text-accent-text" data-testid="fit-tooshort">{t('tpl.fit.tooShort', { weeks: tpl.weeks })}</p>}

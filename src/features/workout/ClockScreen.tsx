@@ -245,7 +245,7 @@ export function ClockScreen() {
           value={spec[k] ?? CLOCK_LIMITS[k].min}
           onChange={(e) => setField(k, Number(e.target.value))}
           data-testid={`clock-${k}`}
-          className="mt-1.5 block min-h-12 w-full rounded-md border border-line bg-surface px-3 text-[18px]"
+          className="mt-1.5 block min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[18px]"
         />
         {seconds && <span className="mt-1 block text-[12px] text-ink-muted">{formatClock(spec[k] ?? 0)}</span>}
       </label>
@@ -276,7 +276,7 @@ export function ClockScreen() {
           {isTapped(spec.kind) && (
             <label className="col-span-2 block text-[13px]">
               <span className="label-tag">{t(spec.kind === 'ladder' ? 'workout.clock.steps' : 'workout.clock.stations')}</span>
-              <input value={stepsText} inputMode="text" maxLength={80} placeholder="5, 7, 8" onChange={(e) => setStepsText(e.target.value)} data-testid="clock-steps" className="mt-1.5 block min-h-12 w-full rounded-md border border-line bg-surface px-3 text-[18px]" />
+              <input value={stepsText} inputMode="text" maxLength={80} placeholder="5, 7, 8" onChange={(e) => setStepsText(e.target.value)} data-testid="clock-steps" className="mt-1.5 block min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[18px]" />
             </label>
           )}
           {spec.kind === 'ladder' && (

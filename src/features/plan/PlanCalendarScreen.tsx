@@ -398,14 +398,14 @@ export function PlanCalendarScreen() {
             {picked && !picked.done && !series && !block.rotation && (
               <label className="flex flex-wrap items-center gap-2 text-[13px]">
                 <span className="label-tag">{t('cal.time.occurrence')}</span>
-                <input type="time" value={timeDraft ?? picked.time ?? ''} onChange={(e) => { setTimeDraft(e.target.value); setError(null) }} data-testid="cal-time-input" className="min-h-11 rounded-md border border-line bg-surface px-3 text-[16px]" />
+                <input type="time" value={timeDraft ?? picked.time ?? ''} onChange={(e) => { setTimeDraft(e.target.value); setError(null) }} data-testid="cal-time-input" className="min-h-11 rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
                 {(timeDraft ?? picked.time ?? '') !== '' && <button type="button" onClick={() => setTimeDraft('')} data-testid="cal-time-clear" className="min-h-11 px-2 text-[12px] text-ink-secondary underline underline-offset-2">{t('cal.time.clear')}</button>}
               </label>
             )}
             {picked && target != null && series && (
               <label className="block text-[13px]">
                 <span className="label-tag">{t('block.reason')}</span>
-                <input value={reason} maxLength={200} onChange={(e) => setReason(e.target.value)} data-testid="cal-reason" className="mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]" />
+                <input value={reason} maxLength={200} onChange={(e) => setReason(e.target.value)} data-testid="cal-reason" className="mt-1.5 block min-h-11 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
               </label>
             )}
             <div className="flex flex-wrap gap-2">

@@ -150,7 +150,7 @@ export function BlockScreen() {
               {!readOnly && !s.removed && (
                 <label className="mt-1 flex flex-wrap items-center gap-2 text-[12px] text-ink-secondary">
                   <span>{t('cal.remind.sessionTime')}</span>
-                  <input type="time" value={s.time ?? ''} onChange={(e) => { const r = setSessionTime(block, s.id, e.target.value === '' ? null : e.target.value, new Date().toISOString()); if (r.ok) saveTrainingBlock(r.block) }} data-testid={`block-session-time-${s.id}`} className="min-h-11 rounded-md border border-line bg-surface px-2 text-[16px]" />
+                  <input type="time" value={s.time ?? ''} onChange={(e) => { const r = setSessionTime(block, s.id, e.target.value === '' ? null : e.target.value, new Date().toISOString()); if (r.ok) saveTrainingBlock(r.block) }} data-testid={`block-session-time-${s.id}`} className="min-h-11 rounded-[12px] border border-line-strong bg-surface-raised px-2 text-[16px]" />
                   {!s.time && <span>{block.defaultTime ? t('cal.remind.inheritAt', { time: block.defaultTime }) : t('cal.time.none')}</span>}
                 </label>
               )}
@@ -167,7 +167,7 @@ export function BlockScreen() {
                 <div className="mt-2 space-y-2" data-testid="block-edit">
                   <label className="block text-[13px]">
                     <span className="label-tag">{t('block.newDay')}</span>
-                    <select value={day} onChange={(e) => setDay(Number(e.target.value))} data-testid="block-edit-day" className="mt-1.5 block min-h-11 rounded-md border border-line bg-surface px-3 text-[16px]">
+                    <select value={day} onChange={(e) => setDay(Number(e.target.value))} data-testid="block-edit-day" className="mt-1.5 block min-h-11 rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]">
                       {[1, 2, 3, 4, 5, 6, 7].map((n) => (
                         <option key={n} value={n}>{t(`plan.day.${n}`)}</option>
                       ))}
@@ -175,7 +175,7 @@ export function BlockScreen() {
                   </label>
                   <label className="block text-[13px]">
                     <span className="label-tag">{t('block.reason')}</span>
-                    <input type="text" maxLength={200} value={reason} onChange={(e) => setReason(e.target.value)} data-testid="block-edit-reason" className="mt-1.5 min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]" />
+                    <input type="text" maxLength={200} value={reason} onChange={(e) => setReason(e.target.value)} data-testid="block-edit-reason" className="mt-1.5 min-h-11 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
                   </label>
                   {error && <p className="text-[12px] text-red-600" data-testid="block-edit-error">{t(`block.error.${error}`)}</p>}
                   <div className="flex flex-wrap gap-2">

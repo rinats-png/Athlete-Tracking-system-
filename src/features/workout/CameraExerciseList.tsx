@@ -49,7 +49,7 @@ export function CameraExerciseList({ onPick, limit = 40 }: { onPick: (e: Countab
     <>
       <label className="mt-4 block text-[13px]">
         <span className="label-tag">{t('free.search')}</span>
-        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} data-testid="camera-search" className="mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]" />
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} data-testid="camera-search" className="mt-1.5 block min-h-11 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
       </label>
       {!countable && <p className="mt-3 text-[14px] text-ink-secondary">{t('lib.loading')}</p>}
       <ul className="mt-3 divide-y divide-line rounded-2xl bg-surface">

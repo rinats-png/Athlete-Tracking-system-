@@ -163,7 +163,7 @@ export function WorkoutEditor({
                         aria-label={`${t('training.editor.set')} ${i + 1}: ${t('training.editor.weight')}`}
                         value={set.weightKg}
                         onValue={(x) => patchSet(ex.id, set.id, { weightKg: x == null ? null : Math.min(1000, Math.max(0, x)) })}
-                        className="readout mt-1 min-h-11 w-full border border-line bg-surface px-2 text-[16px]"
+                        className="readout mt-1 min-h-11 w-full rounded-[12px] border border-line-strong bg-surface-raised px-2 text-[16px]"
                       />
                     </label>
                     <div className="text-[12px]">
@@ -209,7 +209,7 @@ export function WorkoutEditor({
                             const v = Math.max(1, Math.round(Number(e.target.value) || 1))
                             patchSet(ex.id, set.id, modeOf(set) === 'time' ? { durationS: Math.min(36000, v) } : { distanceM: Math.min(100000, v) })
                           }}
-                          className="readout mt-1 min-h-11 w-full border border-line bg-surface px-2 text-[16px]"
+                          className="readout mt-1 min-h-11 w-full rounded-[12px] border border-line-strong bg-surface-raised px-2 text-[16px]"
                         />
                       )}
                     </div>

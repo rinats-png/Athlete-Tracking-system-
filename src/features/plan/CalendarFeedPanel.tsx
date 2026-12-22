@@ -134,7 +134,7 @@ export function CalendarFeedPanel({ block }: { block: StoredTrainingBlock | null
               <>
                 <label className="block text-[13px]">
                   <span className="label-tag">{t('calFeed.address')}</span>
-                  <input readOnly value={urls.https} onFocus={(e) => e.currentTarget.select()} data-testid="cal-feed-url" className="mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 font-mono text-[12px]" />
+                  <input readOnly value={urls.https} onFocus={(e) => e.currentTarget.select()} data-testid="cal-feed-url" className="mt-1.5 block min-h-11 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 font-mono text-[12px]" />
                 </label>
                 <div className="flex flex-wrap gap-2">
                   <a href={urls.webcal} data-testid="cal-feed-open" className={cn(btn, 'border-accent font-semibold text-accent-text')}>

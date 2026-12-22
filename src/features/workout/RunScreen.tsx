@@ -222,7 +222,7 @@ export function RunScreen() {
     const field = (k: keyof RunIntervalSpec, label: string) => (
       <label className="block text-[13px]">
         <span className="label-tag">{label}</span>
-        <input type="number" inputMode="numeric" min={RUN_LIMITS[k].min} max={RUN_LIMITS[k].max} value={spec[k]} onChange={(e) => setSpec((s) => ({ ...s, [k]: Number(e.target.value) }))} data-testid={`run-${k}`} className="mt-1.5 block min-h-12 w-full rounded-md border border-line bg-surface px-3 text-[18px]" />
+        <input type="number" inputMode="numeric" min={RUN_LIMITS[k].min} max={RUN_LIMITS[k].max} value={spec[k]} onChange={(e) => setSpec((s) => ({ ...s, [k]: Number(e.target.value) }))} data-testid={`run-${k}`} className="mt-1.5 block min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[18px]" />
       </label>
     )
     return (
