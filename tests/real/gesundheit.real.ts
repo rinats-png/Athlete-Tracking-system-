@@ -250,6 +250,21 @@ test('G6 Widerruf und neue Einwilligung vor dem nächsten Abgleich: die alten Be
   expect.soft(neues, 'ein neues Gerät bekommt keinen alten Befund').toEqual({ befunde: [], erlaubt: true })
 })
 
+test('G6b wie G6 mit einem zweiten Gerät, das die alten Befunde noch trägt: es bringt sie nicht zurück', async ({ browser }) => {
+  const { k, eins, zwei, phrase } = await zweiGeraete(browser, 'g6b')
+  await laborWiderrufen(eins)
+  await eins.page.getByTestId('consent-lab').getByRole('button', { name: 'Einwilligen' }).click()
+  await expect.poll(() => laborErlaubt(eins)).toBe(true)
+  await befund(eins, 61, '2026-11-02')
+  await schichtAbgleichen(eins, phrase)
+  for (const g of [zwei, eins, zwei]) await schichtAbgleichen(g, phrase)
+  const ende = { server: lebende(k), eins: await befunde(eins), zwei: await befunde(zwei) }
+  const neues = await neuesGeraet(browser, k, phrase)
+  festhalten('g6b', { ende, neues, zeilen: zeilen(k) })
+  expect.soft(ende, 'Einwilligungen und nur der nach der neuen Einwilligung eingetragene Befund').toEqual({ server: 2, eins: [61], zwei: [61] })
+  expect.soft(neues, 'ein neues Gerät bekommt keinen alten Befund').toEqual({ befunde: [61], erlaubt: true })
+})
+
 test('G7 die Geräteuhr geht eine Stunde nach: der Widerruf kommt trotzdem auf dem Server an', async ({ browser }) => {
   const { k, eins, phrase } = await einGeraet(browser, 'g7')
   await uhrStellen(eins, -3_600_000)

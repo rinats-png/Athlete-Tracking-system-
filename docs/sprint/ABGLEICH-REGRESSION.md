@@ -22,6 +22,10 @@ Echter lokaler Stack, Migration `20261222130000_consent_cleared.sql` zweimal ein
 B3 war zuerst rot, weil der Prüffall auf einen Bildschirmwechsel wartete, den die App absichtlich verhindert;
 gezählt sind die Läufe nach der Berichtigung. Auf `cb6e54de` nicht geprüft: Betrieb ohne die Spalte.
 
+**Am Stand `454a270f` zusätzlich nachgewiesen, je 2 Läufe rot:** `zuordnung` Z1 (offene Messung für Bea, ein anderes Gerät
+löscht Bea: der Wert steht danach bei Ada, auf dem Gerät und im Konto) und `gesundheit` G6b (Widerruf und neue Einwilligung
+mit zweitem Gerät: die alten Befunde kommen überall zurück).
+
 ## Stand vor den Korrekturen
 
 Aufruf (Umgebung siehe `ABGLEICH-REAL.md`):
