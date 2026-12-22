@@ -7374,5 +7374,16 @@
       "observedRule": "Regla de KYDON, sin revisión científica: Estimación aproximada con 7700 kcal por kg de cambio de peso. El agua, poca grasa corporal o comidas sin registrar pueden desviarla mucho.",
       "palRule": "Regla de KYDON, sin revisión científica: Los cinco niveles son una clasificación aproximada. Si entrenas mucho, tus necesidades pueden ser bastante mayores."
     }
+  },
+  "sides": {
+    "title": "Izquierda y derecha",
+    "left": "Giro sobre la pierna izquierda",
+    "right": "Giro sobre la pierna derecha",
+    "left_slower": "Con la izquierda tardas {{difference}} más. Es más que tu variación habitual (demostrado a partir de {{limit}}).",
+    "right_slower": "Con la derecha tardas {{difference}} más. Es más que tu variación habitual (demostrado a partir de {{limit}}).",
+    "within_noise": "Diferencia de {{difference}}, dentro de tu variación habitual (demostrado a partir de {{limit}}). No está demostrado que un lado sea más lento.",
+    "open_one": "Diferencia de {{difference}}. Aún no se sabe si es más que la forma del día. Tras {{count}} medición más en otro día se podrá estimar.",
+    "open_other": "Diferencia de {{difference}}. Aún no se sabe si es más que la forma del día. Tras {{count}} mediciones más en días distintos se podrá estimar.",
+    "note": "Solo se compara con tus propias mediciones. La prueba no dice de dónde viene una diferencia."
   }
 }

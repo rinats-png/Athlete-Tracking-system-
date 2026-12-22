@@ -2215,5 +2215,12 @@
   "Time in min:s. The app does not calculate AFT points.": "Tiempo en min:s. La app no calcula puntos AFT.",
   "Use only current official AFT rules.": "Usa solo las reglas AFT oficiales actuales.",
   "Load in kg. The app does not calculate AFT points.": "Carga en kg. La app no calcula puntos AFT.",
-  "Peak torque in Nm and, if applicable, flexor/extensor ratio. The app has no norm for this.": "Par máximo en Nm y, en su caso, relación flexores/extensores. La app no tiene una norma para esto."
+  "Peak torque in Nm and, if applicable, flexor/extensor ratio. The app has no norm for this.": "Par máximo en Nm y, en su caso, relación flexores/extensores. La app no tiene una norma para esto.",
+  "505 change of direction (each leg)": "505, cambio de dirección (por pierna)",
+  "One sprint with a single 180° turn, once off the left leg and once off the right. Shows how fast you brake, turn and accelerate again.": "Un sprint con un giro de 180°, una vez sobre la pierna izquierda y otra sobre la derecha. Muestra lo rápido que frenas, giras y vuelves a acelerar.",
+  "Sprint 15 m straight ahead, turn 180° and sprint back. The clock runs from the 10 m mark until you cross that mark again: 5 m out, 5 m back. “Left” means you brake and turn on the left leg. Two attempts per leg.": "Esprinta 15 m en línea recta, gira 180° y vuelve esprintando. El tiempo corre desde la marca de 10 m hasta que la cruzas de nuevo: 5 m de ida, 5 m de vuelta. «Izquierda» significa que frenas y giras sobre la pierna izquierda. Dos intentos por pierna.",
+  "Set three marks in one line: start at 0 m, timing mark at 10 m, turning line at 15 m. Timing takes place at the 10 m mark.": "Coloca tres marcas en línea: salida a 0 m, marca de cronometraje a 10 m, línea de giro a 15 m. El cronometraje se hace en la marca de 10 m.",
+  "Two attempts per turning leg with at least 90 seconds rest. The fastest valid one per side counts; the result is the slower side.": "Dos intentos por pierna de giro con al menos 90 segundos de descanso. Cuenta el intento válido más rápido de cada lado; el resultado es el lado más lento.",
+  "The turning foot is on or behind the turning line, and the turn is made on the intended leg. Otherwise the attempt is invalid.": "El pie que gira está sobre la línea de giro o detrás de ella, y el giro se hace sobre la pierna prevista. Si no, el intento no es válido.",
+  "505": "505"
 }

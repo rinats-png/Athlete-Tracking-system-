@@ -2215,5 +2215,12 @@
   "Time in min:s. The app does not calculate AFT points.": "Tijd in min:s. De app berekent geen AFT-punten.",
   "Use only current official AFT rules.": "Gebruik alleen de actuele officiële AFT-regels.",
   "Load in kg. The app does not calculate AFT points.": "Gewicht in kg. De app berekent geen AFT-punten.",
-  "Peak torque in Nm and, if applicable, flexor/extensor ratio. The app has no norm for this.": "Piekkoppel in Nm en eventueel de verhouding flexoren/extensoren. De app heeft hiervoor geen norm."
+  "Peak torque in Nm and, if applicable, flexor/extensor ratio. The app has no norm for this.": "Piekkoppel in Nm en eventueel de verhouding flexoren/extensoren. De app heeft hiervoor geen norm.",
+  "505 change of direction (each leg)": "505-richtingsverandering (per been)",
+  "One sprint with a single 180° turn, once off the left leg and once off the right. Shows how fast you brake, turn and accelerate again.": "Een sprint met één draai van 180°, één keer op het linkerbeen en één keer op het rechterbeen. Laat zien hoe snel je afremt, draait en weer versnelt.",
+  "Sprint 15 m straight ahead, turn 180° and sprint back. The clock runs from the 10 m mark until you cross that mark again: 5 m out, 5 m back. “Left” means you brake and turn on the left leg. Two attempts per leg.": "Sprint 15 m rechtdoor, draai 180° en sprint terug. De tijd loopt vanaf de markering op 10 m tot je die markering weer passeert: 5 m heen, 5 m terug. ‘Links’ betekent: je remt en draait op het linkerbeen. Twee pogingen per been.",
+  "Set three marks in one line: start at 0 m, timing mark at 10 m, turning line at 15 m. Timing takes place at the 10 m mark.": "Zet drie markeringen op één lijn: start op 0 m, tijdmarkering op 10 m, keerlijn op 15 m. De tijd wordt gemeten bij de markering op 10 m.",
+  "Two attempts per turning leg with at least 90 seconds rest. The fastest valid one per side counts; the result is the slower side.": "Twee pogingen per draaibeen met minstens 90 seconden rust. Per kant telt de snelste geldige; het resultaat is de langzaamste kant.",
+  "The turning foot is on or behind the turning line, and the turn is made on the intended leg. Otherwise the attempt is invalid.": "De draaiende voet staat op of achter de keerlijn, en er wordt op het bedoelde been gedraaid. Anders is de poging ongeldig.",
+  "505": "505"
 }

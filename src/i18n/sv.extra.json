@@ -7374,5 +7374,16 @@
       "observedRule": "KYDON-regel, inte vetenskapligt granskad: Grov uppskattning med 7700 kcal per kg viktförändring. Vatten, lite kroppsfett eller saknade måltider kan förskjuta den kraftigt.",
       "palRule": "KYDON-regel, inte vetenskapligt granskad: De fem nivåerna är en grov indelning. Vid mycket träning kan ditt behov vara klart högre."
     }
+  },
+  "sides": {
+    "title": "Vänster och höger",
+    "left": "Vändning på vänster ben",
+    "right": "Vändning på höger ben",
+    "left_slower": "På vänster är du {{difference}} långsammare. Det är mer än din vanliga variation (belagt från {{limit}}).",
+    "right_slower": "På höger är du {{difference}} långsammare. Det är mer än din vanliga variation (belagt från {{limit}}).",
+    "within_noise": "Skillnad {{difference}}, inom din vanliga variation (belagt från {{limit}}). Det är inte belagt att ena sidan är långsammare.",
+    "open_one": "Skillnad {{difference}}. Om det är mer än dagsformen är öppet. Efter {{count}} mätning till en annan dag går det att uppskatta.",
+    "open_other": "Skillnad {{difference}}. Om det är mer än dagsformen är öppet. Efter {{count}} mätningar till på olika dagar går det att uppskatta.",
+    "note": "Jämförs bara med dina egna mätningar. Testet säger inte varifrån en skillnad kommer."
   }
 }

@@ -395,7 +395,6 @@
     "squat10RmKg": "Kniebeuge 10RM",
     "press10RmKg": "Drücken 10RM",
     "hrEndBpm": "Puls am Ende",
-    "hrAfter1min": "Puls nach 1 min",
     "hrAfter60Bpm": "Puls nach 60 s",
     "successfulAttempts": "Gelungene Versuche",
     "posture": "Körperhaltung",
@@ -403,7 +402,9 @@
     "takeOff": "Absprung",
     "punchType": "Schlagart",
     "bodySide": "Körperseite",
-    "pullGrip": "Griff"
+    "pullGrip": "Griff",
+    "turnLeftS": "Zeit, Wende links",
+    "turnRightS": "Zeit, Wende rechts"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -493,7 +494,19 @@
     "run_taper_projection": "Formprognose im Tapering",
     "lactate_threshold_4mmol": "Laktatschwelle 4 mmol/l",
     "readiness_band": "Bereitschaft gegen das eigene Band",
-    "e1rm_block_compare": "e1RM-Blockvergleich"
+    "e1rm_block_compare": "e1RM-Blockvergleich",
+    "reps": "Wiederholungen",
+    "durationSeconds": "Zeit",
+    "peakForceN": "Spitzenkraft",
+    "reboundHeightCm": "Sprunghöhe",
+    "hopDistanceCm": "Sprungweite, schwächere Seite (cm)",
+    "limbSymmetryIndex": "Schwächere Seite in % der stärkeren",
+    "meanSprintTimeS": "Mittlere Sprintzeit (s)",
+    "rsaDecrementPercent": "Leistungsabfall über die Sprints (%)",
+    "total5RmKg": "Summe der drei 5RM (kg)",
+    "hrDropBpm": "Pulsabfall (bpm)",
+    "total3RmKg": "Summe der drei 3RM (kg)",
+    "total10RmKg": "Summe der drei 10RM (kg)"
   },
   "categoriesShort": {
     "endurance": "Ausdauer",

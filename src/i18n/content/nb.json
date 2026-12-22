@@ -2215,5 +2215,12 @@
   "Time in min:s. The app does not calculate AFT points.": "Tid i min:s. Appen beregner ikke AFT-poeng.",
   "Use only current official AFT rules.": "Bruk bare gjeldende offisielle AFT-regler.",
   "Load in kg. The app does not calculate AFT points.": "Vekt i kg. Appen beregner ikke AFT-poeng.",
-  "Peak torque in Nm and, if applicable, flexor/extensor ratio. The app has no norm for this.": "Peak torque i Nm og eventuelt forholdet mellom fleksorer og ekstensorer. Appen har ingen norm for dette."
+  "Peak torque in Nm and, if applicable, flexor/extensor ratio. The app has no norm for this.": "Peak torque i Nm og eventuelt forholdet mellom fleksorer og ekstensorer. Appen har ingen norm for dette.",
+  "505 change of direction (each leg)": "505-retningsendring (per bein)",
+  "One sprint with a single 180° turn, once off the left leg and once off the right. Shows how fast you brake, turn and accelerate again.": "En sprint med én vending på 180°, én gang på venstre bein og én gang på høyre. Viser hvor raskt du bremser, vender og akselererer igjen.",
+  "Sprint 15 m straight ahead, turn 180° and sprint back. The clock runs from the 10 m mark until you cross that mark again: 5 m out, 5 m back. “Left” means you brake and turn on the left leg. Two attempts per leg.": "Sprint 15 m rett fram, vend 180° og sprint tilbake. Tiden går fra merket ved 10 m til du passerer det igjen: 5 m fram, 5 m tilbake. «Venstre» betyr at du bremser og vender på venstre bein. To forsøk per bein.",
+  "Set three marks in one line: start at 0 m, timing mark at 10 m, turning line at 15 m. Timing takes place at the 10 m mark.": "Sett tre merker på én linje: start ved 0 m, tidsmerke ved 10 m, vendelinje ved 15 m. Tiden tas ved 10 m-merket.",
+  "Two attempts per turning leg with at least 90 seconds rest. The fastest valid one per side counts; the result is the slower side.": "To forsøk per vendebein med minst 90 sekunders pause. På hver side teller det raskeste gyldige; resultatet er den tregeste siden.",
+  "The turning foot is on or behind the turning line, and the turn is made on the intended leg. Otherwise the attempt is invalid.": "Foten som vender, står på eller bak vendelinjen, og vendingen gjøres på det planlagte beinet. Ellers er forsøket ugyldig.",
+  "505": "505"
 }
