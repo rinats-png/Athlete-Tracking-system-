@@ -171,6 +171,14 @@ Zweite Runde, gezielt zum Personenwechsel (`tests/abnahme-personenwechsel.spec.t
 | Übrige Bildschirme mit angefangener Eingabe | **neu PW-1, PW-2, PW-3**; alle drei schon auf `7e108656`, also kein Rückschritt |
 | K-041-1 | **zurückgenommen als schwerer Mangel**: Mein Fall gab dem eigenen Profil einen Namen; ein benanntes führt die App bewusst als Athleten (`isOwnProfile`). Ohne Namen, wie die App es anlegt, fehlt es in allen zehn Traineransichten und zählt nicht mit. Offen als Frage an den Betreiber, ob das auch für ein benanntes gelten soll (N3: «nie als Athlet») |
 
+### Schutzregeln auf `bffee9b0` (cloud/s-schutz-2, noch nicht in cloud/integration)
+
+`abnahme-schutzregeln`: 40 von 40 grün im Browser, nur Chromium. A17-1 dort **behoben**. S14 angepasst: Der automatische Vorschlag «etwas schwerer»
+ist entfernt, das deckt CLAUDE.md, Regel 11 (keine Steigerung ohne Quelle); die Betreiberfrage dazu bleibt offen. Der Fall verlangt jetzt für alle
+Rückmeldungen, mit und ohne Schmerz und Einwilligung, nie einen Vorschlag nach oben und weiter die Rücknahme. A17-1 verlangt jetzt ausdrücklich,
+dass der Befund erscheint; vorher wäre er ohne Befund still grün geworden. Beide Fälle sind auf cloud/integration `754a089a` rot, bis
+cloud/s-schutz-2 eingemischt ist. Die übrigen Änderungen des Zweigs sind nicht geprüft.
+
 ### A17 Schutzregeln
 
 **Nicht abnahmefähig** (geringer Mangel A17-1; Nachweis fehlt: Firefox, WebKit). KI-Prüfung; die in `vorschlaege.md` verlangte Fachprüfung fehlt weiter.
