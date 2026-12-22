@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { escapeField } from '../src/lib/export/csv'
-import { parseCsv } from '../src/lib/csvImport'
+import { parseCsv, previewImport, suggestRoles } from '../src/lib/csvImport'
 import { protocolToCsv, runsToCsv, type DeviceCheckRun } from '../src/lib/camera/deviceCheck'
 import { openDemo, openGuest } from './helpers'
 
@@ -194,7 +194,6 @@ test.describe('A11 Oberfläche', () => {
   })
 
   test('die eigene Bericht-CSV wird beim Einlesen ohne Handzuordnung erkannt', async ({ page }) => {
-    test.fail(true, 'Mangel A11-3: suggestRoles erkennt performed_at und das Langformat (test_slug/primary_value) nicht')
     await openGuest(page)
     await importCsv(page, SOURCE, { Datum: 'date', Weitsprung: BJ })
     await applyImport(page)
@@ -204,7 +203,6 @@ test.describe('A11 Oberfläche', () => {
   })
 
   test('Notizen eines Ergebnisses überstehen Export und Wiedereinlesen', async ({ page }) => {
-    test.fail(true, 'Mangel A11-4: der CSV-Import übernimmt keine Notizen, nur den Importvermerk (CsvImportScreen.tsx apply)')
     await openGuest(page)
     await importCsv(page, SOURCE, { Datum: 'date', Weitsprung: BJ })
     await applyImport(page)
@@ -217,7 +215,6 @@ test.describe('A11 Oberfläche', () => {
   })
 
   test('Tabelle mit Zeilenumbruch in einer Zelle: kein Wert geht verloren', async ({ page }) => {
-    test.fail(true, 'Mangel A11-1: parseCsv trennt Zeilen vor den Anführungszeichen (lib/csvImport.ts)')
     await openGuest(page)
     const csv = 'Datum;Weitsprung;Notiz;Weitsprung 2\n01.05.2026;2,35;"Zeile 1\nZeile 2";2,5\n'
     await importCsv(page, csv, { Datum: 'date', Weitsprung: BJ, 'Weitsprung 2': BJ })
@@ -240,4 +237,18 @@ test.describe('A11 Oberfläche', () => {
     expect(t.rows.map((r) => r.note)).toContain(`'${note}`)
     expect(t.rows.flatMap((r) => Object.values(r)).filter((c) => FORMULA.test(c))).toEqual([])
   })
+})
+
+test('Lesen: Anführungszeichen mitten im Text oder ohne Gegenstück verschluckt keine Zeilen', () => {
+  expect(parseCsv('a;b\r\n5" Hantel;1\r\n"offen;2\r\nx;3')!.rows).toEqual([['5" Hantel', '1'], ['"offen', '2'], ['x', '3']])
+})
+
+test('Langformat: die Messvariante kommt beim Wiedereinlesen mit, Unbekanntes wird nicht geraten', () => {
+  const table = parseCsv(
+    'test_slug,performed_at,primary_value,measurement_variant\n' +
+      'grip_strength,2026-03-01,45,posture=seated;bodySide=left\n' +
+      'grip_strength,2026-03-02,46,posture=liegend;unsinn=1\n',
+  )!
+  const rows = previewImport(table, suggestRoles(table.headers)).rows
+  expect(rows.map((r) => r.variants)).toEqual([{ posture: 1 }, undefined])
 })
