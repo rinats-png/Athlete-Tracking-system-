@@ -1,4 +1,5 @@
 import type { StoredAthlete, StoredCycleEntry, StoredLabEntry, StoredMedEntry, StoredPeakWeek, StoredPhotoEntry, StoredSelfImageEntry, StoredSymptomEntry } from '@/lib/store/localStore'
+import type { HealthCategory } from '@/lib/store/schema'
 
 /**
  * Der verschlüsselte Abgleich der Gesundheitsschicht — die reine Logik.
@@ -128,6 +129,35 @@ const LIST_OF: Record<Exclude<HealthKind, 'meta' | 'peak'>, ListKey> = {
   photo: 'photos',
 }
 
+const CATEGORY_OF: Record<Exclude<HealthKind, 'meta' | 'peak'>, HealthCategory> = {
+  lab: 'lab',
+  symptom: 'symptoms',
+  cycle: 'cycle',
+  self: 'selfImage',
+  med: 'meds',
+  photo: 'photos',
+}
+
+const isWithdrawn = (health: StoredAthlete['health'], category: HealthCategory): boolean => health.consents.some((c) => c.category === category && c.withdrawnAt != null)
+
+/** Ob ein Datensatz zu einer widerrufenen Kategorie gehört. */
+export function isWithdrawnEntry(health: StoredAthlete['health'], entryId: string): boolean {
+  const p = parts(entryId)
+  return p != null && p.kind !== 'meta' && p.kind !== 'peak' && isWithdrawn(health, CATEGORY_OF[p.kind])
+}
+
+type Consent = StoredAthlete['health']['consents'][number]
+/** Je Kategorie gilt der jüngere Schritt; bei Gleichstand der Widerruf. */
+function mergeConsents(mine: Consent[], theirs: Consent[]): Consent[] {
+  const step = (c: Consent) => c.withdrawnAt ?? c.grantedAt ?? ''
+  const out = new Map(mine.map((c) => [c.category, c]))
+  for (const c of theirs) {
+    const own = out.get(c.category)
+    if (!own || step(c) > step(own) || (step(c) === step(own) && own.withdrawnAt == null)) out.set(c.category, c)
+  }
+  return [...out.values()]
+}
+
 type AnyEntry = StoredLabEntry | StoredSymptomEntry | StoredCycleEntry | StoredSelfImageEntry | StoredMedEntry | StoredPhotoEntry
 
 /**
@@ -136,6 +166,10 @@ type AnyEntry = StoredLabEntry | StoredSymptomEntry | StoredCycleEntry | StoredS
  *   Grabstein            → der Eintrag verschwindet lokal
  *   unbekannter Eintrag  → kommt dazu
  *   bekannter Eintrag    → der jüngere gewinnt; bei Gleichstand der lokale
+ *
+ *   Einwilligung         → der jüngere Schritt gilt; nach einem Widerruf
+ *                          kommt kein Eintrag der Kategorie herein, und was
+ *                          noch da ist, geht
  *
  * Gibt denselben Athleten zurück, wenn nichts zu tun war.
  */
@@ -152,13 +186,9 @@ export function mergeHealth(athlete: StoredAthlete, incoming: IncomingHealth[]):
       if (row.deleted) continue
       const meta = row.data as { consents?: unknown; trainingKcalPerDay?: unknown; updatedAt?: unknown } | null
       if (!meta || typeof meta !== 'object' || !Array.isArray(meta.consents)) continue
-      // Der Zeitstempel des fremden Standes steckt im Datensatz selbst nicht
-      // — er kommt aus der Zeile. Deshalb gewinnt hier schlicht das, was der
-      // Server seit dem letzten Abgleich neu hat: aeltere Staende werden gar
-      // nicht erst geholt.
       health = {
         ...health,
-        consents: meta.consents as typeof health.consents,
+        consents: mergeConsents(health.consents, meta.consents as Consent[]),
         trainingKcalPerDay: typeof meta.trainingKcalPerDay === 'number' ? meta.trainingKcalPerDay : null,
       }
       changed += 1
@@ -205,6 +235,13 @@ export function mergeHealth(athlete: StoredAthlete, incoming: IncomingHealth[]):
       health = { ...health, [listKey]: list.map((e, i) => (i === index ? entry : e)) }
       changed += 1
     }
+  }
+
+  // Zum Schluss, weil die Einwilligung auch nach den Einträgen stehen kann.
+  for (const kind of Object.keys(CATEGORY_OF) as (keyof typeof CATEGORY_OF)[]) {
+    if (!isWithdrawn(health, CATEGORY_OF[kind]) || health[LIST_OF[kind]].length === 0) continue
+    health = { ...health, [LIST_OF[kind]]: [] }
+    changed += 1
   }
 
   if (changed === 0) return { athlete, changed }
