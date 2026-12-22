@@ -10,7 +10,7 @@ import type { StoredAssessment, StoredResult } from '@/lib/store/localStore'
 import type { DueTest } from '@/domain/reminders'
 import type { GoalKey } from '@/lib/store/schema'
 import type { Sex } from '@/types/domain'
-import { ratingContextOf } from '@/domain/referenceSelection'
+import { exclusionOf, ratingContextOf } from '@/domain/referenceSelection'
 
 /**
  * Der nächste sinnvolle Test (Konzept §25).
@@ -128,7 +128,8 @@ export function diagnosticFocus(assessments: StoredAssessment[], results: Stored
 export function nextTests(input: NextTestInput, asOf: Date = new Date()): NextTestSuggestion[] {
   const discipline = input.disciplineId ? disciplineById(input.disciplineId) : undefined
   const scored = input.results.filter((r) => r.score != null)
-  const age = ageFromBirthDate(input.birthDate, asOf)
+  const context = ratingContextOf(input)
+  const subject = { sex: context.sex, ageYears: ageFromBirthDate(input.birthDate, asOf), disciplineIds: context.disciplineIds }
 
   // Kandidaten: Tests der Hauptsportart, dazu die universellen.
   const pool = new Map<string, { role: 'sport' | 'universal'; core: boolean }>()
@@ -140,7 +141,7 @@ export function nextTests(input: NextTestInput, asOf: Date = new Date()): NextTe
   }
 
   // Die Achse mit dem grössten offenen Bedarf: leer vor schwach belegt.
-  const axes = radarProfile(scored, 'population', asOf, input.disciplineId, ratingContextOf(input))
+  const axes = radarProfile(scored, 'population', asOf, input.disciplineId, context)
   const weakest =
     axes.find((a) => !a.hasData) ??
     [...axes].filter((a) => a.score != null).sort((a, b) => (a.score ?? 0) - (b.score ?? 0))[0] ??
@@ -187,15 +188,8 @@ export function nextTests(input: NextTestInput, asOf: Date = new Date()): NextTe
       weakAxisId = weakest.axisId
     }
     if (
-      referencesForTest(test).some(
-        (entry) =>
-          (entry.sex === 'all' || entry.sex === input.sex) &&
-          (age == null || (age >= entry.ageMin && age <= entry.ageMax)) &&
-          (!entry.disciplineIds ||
-            [input.disciplineId, ...input.additionalDisciplineIds].some(
-              (id) => id != null && entry.disciplineIds!.includes(id),
-            )),
-      )
+      // Dieselbe Passregel wie am Ergebnis: ohne Alter keine altersgebundene Gruppe.
+      referencesForTest(test).some((entry) => exclusionOf(entry, subject) == null)
     ) {
       reasons.push('reference')
       score += WEIGHT.reference
