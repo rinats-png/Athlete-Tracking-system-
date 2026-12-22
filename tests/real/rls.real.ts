@@ -239,3 +239,54 @@ test('Trainer und Athlet: nur mit Zustimmung, sofort widerruflich', async () => 
   const wieder = await anfrage(trainer.token, 'PATCH', link, { status: 'active' })
   pruefen('V20 Trainer hebt den Widerruf auf', `${kurz(wieder)}, Datenbank ${status()?.status}`, status()?.status !== 'active')
 })
+
+test('Rolle «Beides» (20261222120000): nur für sich selbst, ohne Freigabe', async () => {
+  const anmeldung = async (name: string, data: object) => {
+    const email = `${name}.${Date.now().toString(36)}@pruef.test`
+    const res = await anfrage(null, 'POST', '/auth/v1/signup', { email, password: `Pruef-${Math.random().toString(36).slice(2)}-1`, data: { display_name: name, plan_id: '', ...data } })
+    const body = res.body as { access_token: string; user: { id: string } }
+    return { id: body.user.id, token: body.access_token }
+  }
+  const zeile = (id: string) => sql<{ role: string; self_testing: boolean }>(`select role, self_testing from public.accounts where id = '${id}'`)[0]
+  const setzen = (token: string | null, id: string, body: object) => anfrage(token, 'PATCH', `/rest/v1/accounts?id=eq.${id}`, body)
+
+  const beides = await anmeldung('rls-beides', { role: 'coach', self_testing: true })
+  pruefen('S1 Registrierung mit «Beides»', zeile(beides.id), zeile(beides.id).role === 'coach' && zeile(beides.id).self_testing)
+  const athlet = await anmeldung('rls-solo', { role: 'athlete', self_testing: true })
+  pruefen('S2 Athletenkonto kann sich nicht als «Beides» registrieren', zeile(athlet.id), zeile(athlet.id).role === 'athlete' && !zeile(athlet.id).self_testing)
+  const nurSo = await setzen(athlet.token, athlet.id, { self_testing: true })
+  pruefen('S3 «Beides» ohne Trainerrolle: von der Datenbank abgelehnt', `${kurz(nurSo)}, Datenbank ${zeile(athlet.id).self_testing}`, nurSo.status >= 400 && !zeile(athlet.id).self_testing)
+  const wechsel = await setzen(athlet.token, athlet.id, { role: 'coach', self_testing: true })
+  pruefen('S4 das eigene Konto umstellen', kurz(wechsel), wechsel.status === 200 && zeile(athlet.id).self_testing)
+  const lesen = await anfrage(athlet.token, 'GET', `/rest/v1/accounts?id=eq.${beides.id}`)
+  pruefen('S5 fremde Rolle lesen', kurz(lesen), leer(lesen))
+  for (const [wer, token] of [['fremdes Konto', athlet.token], ['ohne Anmeldung', null]] as const) {
+    const aendern = await setzen(token, beides.id, { self_testing: false })
+    pruefen(`S6 ${wer} stellt die Rolle um`, `${kurz(aendern)}, Datenbank ${zeile(beides.id).self_testing}`, ohneWirkung(aendern) && zeile(beides.id).self_testing)
+    const zaehlen = await rpc(token, 'pool_measured_count', { p_owner: beides.id, p_since: '2026-01-01T00:00:00Z' })
+    pruefen(`S7 ${wer} ruft die Stufenzählung auf`, kurz(zaehlen), verweigert(zaehlen))
+  }
+  const rollen = sql(`select 1 from public.entitlements where user_id in ('${beides.id}', '${athlet.id}')`)
+  pruefen('S8 «Beides» schaltet nichts frei', rollen.length, rollen.length === 0)
+
+  // Das eigene Profil zählt nicht als betreuter Athlet, eine namenlose Sportlerin ohne `isSelf` schon.
+  const messung = [{ id: 'r', score: 1, performedAt: new Date(Date.now() - 3_600_000).toISOString() }]
+  for (const [id, document] of [['athlete-1', { id: 'athlete-1', name: '', isSelf: true, results: messung }], ['p2', { id: 'p2', name: 'Anna', isSelf: false, results: messung }], ['p3', { id: 'p3', name: '', isSelf: false, results: messung }]] as const)
+    expect((await anfrage(beides.token, 'POST', '/rest/v1/athlete_documents', { ...dok(beides.id, id), document })).status).toBe(201)
+  const anzahl = () => sql<{ n: number }>(`select public.pool_measured_count('${beides.id}', now() - interval '1 day') n`)[0].n
+  const mit = anzahl()
+  await setzen(beides.token, beides.id, { self_testing: false })
+  const ohne = anzahl()
+  pruefen('S9 Stufenzählung: mit «Beides» ohne das eigene Profil, sonst mit', { mit, ohne }, mit === 2 && ohne === 3)
+
+  // Im Team: das Mitglied sieht den Bestand des Inhabers, aber nicht dessen Konto oder Rolle.
+  await setzen(beides.token, beides.id, { self_testing: true })
+  ausfuehren(`insert into public.entitlements (user_id, product, status, source, started_at) values ('${beides.id}', 'coach_team', 'active', 'pruefung', now())`)
+  await rpc(beides.token, 'create_team', { p_name: 'Pruefteam' })
+  const code = (await rpc(beides.token, 'create_team_invite')).body as string
+  await rpc(athlet.token, 'accept_team_invite', { p_token: code })
+  const bestandLesen = await anfrage(athlet.token, 'GET', `/rest/v1/athlete_documents?owner_id=eq.${beides.id}&select=athlete_id`)
+  const kontoLesen = await anfrage(athlet.token, 'GET', `/rest/v1/accounts?id=eq.${beides.id}`)
+  const kontoAendern = await setzen(athlet.token, beides.id, { self_testing: false })
+  pruefen('S10 Teammitglied: Bestand ja, Kontozeile und Rolle nein', `${zeilen(bestandLesen)} Dokumente, ${kurz(kontoLesen)}, ${kurz(kontoAendern)}`, zeilen(bestandLesen) === 3 && leer(kontoLesen) && ohneWirkung(kontoAendern) && zeile(beides.id).self_testing)
+})

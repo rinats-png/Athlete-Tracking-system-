@@ -2015,7 +2015,7 @@
       "largestShare": "Grösster Zeitanteil: {{station}} — eine Beschreibung, noch kein Befund.",
       "share": "{{pct}} % der Gesamtzeit",
       "vsMedian": "dein Median {{median}}, {{delta}} %",
-      "method": "Der Median stammt aus deinen früheren Simulationen. Ein Urteil gibt es ab vier früheren Simulationen: dann ist bekannt, wie stark eine Station bei dir von Mal zu Mal schwankt (× 1,96·√2, mindestens 3 %)."
+      "method": "Der Median stammt aus deinen früheren Simulationen. Ein Urteil gibt es ab vier früheren Simulationen: dann ist bekannt, wie stark eine Station bei dir von Mal zu Mal schwankt (× 1,96·√2, mindestens 3 %). Diese Schwelle ist eine Festlegung der App."
     },
     "combat": {
       "title": "Kampfsport-Runden",
@@ -4408,7 +4408,8 @@
       "So": "So"
     },
     "retest": "Retest am Ende",
-    "errorNote": "Messfehler (noch ohne belegte Quelle; bis dahin keine Bewertung «besser/schlechter»):",
+    "errorNote": "Das kann das Ergebnis verzerren:",
+    "noTypicalError": "Für diesen Test gibt es keinen belegten Messfehler.",
     "rules": "Regeln hinter dem Plan",
     "rulesNote": "Jede Dosis muss in den Grenzen dieser Methodenregeln liegen – auch nach jeder Anpassung. Alle Regeln sind noch fachlich ungeprüft.",
     "cutoff": "Abbruch",

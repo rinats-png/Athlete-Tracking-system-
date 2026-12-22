@@ -2015,7 +2015,7 @@
       "largestShare": "Largest share of time: {{station}} — a description, not yet a finding.",
       "share": "{{pct}} % of total time",
       "vsMedian": "your median {{median}}, {{delta}} %",
-      "method": "The median comes from your earlier simulations. A verdict is given from four earlier simulations: by then it is known how much a station varies for you from one time to the next (× 1.96·√2, at least 3 %)."
+      "method": "The median comes from your earlier simulations. A verdict is given from four earlier simulations: by then it is known how much a station varies for you from one time to the next (× 1.96·√2, at least 3 %). This threshold is a choice made by the app."
     },
     "combat": {
       "title": "Combat sports rounds",
@@ -4408,7 +4408,8 @@
       "So": "Sun"
     },
     "retest": "Retest at the end",
-    "errorNote": "Measurement error (no cited source yet; until then no \"better/worse\" verdict):",
+    "errorNote": "What can distort the result:",
+    "noTypicalError": "There is no sourced measurement error for this test.",
     "rules": "Rules behind the plan",
     "rulesNote": "Every dose must stay within these method rules – also after every adjustment. All rules are still awaiting expert review.",
     "cutoff": "Stop when",
