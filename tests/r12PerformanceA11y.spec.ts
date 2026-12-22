@@ -93,6 +93,9 @@ test.describe('R12.16 Bewegungsbildschirme: Barrierefreiheit', () => {
     await openDemo(page)
     await page.route('**/assets/RunAnalysisScreen-*.js', (route) => route.abort())
     await page.goto('/training/laufanalyse', { waitUntil: 'domcontentloaded' })
+    // Die erste Fehleransicht lädt sofort einmal selbst neu (RouteError). Geprüft
+    // wird die bleibende danach, sonst bricht das Neuladen die Prüfung mittendrin ab.
+    await page.waitForFunction(() => (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming).type === 'reload', undefined, { timeout: 20_000 })
     await expect(page.getByTestId('route-error')).toBeVisible({ timeout: 20_000 })
     await pruefen(page, 'Fehleransicht')
   })

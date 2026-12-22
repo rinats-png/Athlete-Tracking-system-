@@ -45,7 +45,7 @@ export function AreaScreen() {
           {own.length === 0 ? (
             <p className="text-[13px] text-ink-secondary">{t('diag.noneInArea')}</p>
           ) : (
-            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
               {own.map((test) => (
                 <TestCard key={test.slug} slug={test.slug} results={data.results} context={context} reminders={reminders} />
               ))}
@@ -56,7 +56,7 @@ export function AreaScreen() {
 
       <section>
         <h2 className="label-tag mb-2">{t('diag.allInArea')}</h2>
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
           {rest.map((test) => (
             <TestCard key={test.slug} slug={test.slug} results={data.results} context={context} reminders={reminders} />
           ))}

@@ -96,9 +96,9 @@ export function WeeklyReportScreen() {
     <div data-testid="weekly-report">
       <ScreenHeader eyebrow={t('weeklyReport.eyebrow')} title={t('weeklyReport.title')} intro={t('weeklyReport.intro')} image={AREA_IMAGES.testDay} />
       <div className="mb-4 flex flex-wrap items-end gap-3 print:hidden">
-        <label className="text-[13px]">
+        <label className="max-w-full min-w-0 text-[13px]">
           <span className="label-tag">{t('weeklyReport.athlete')}</span>
-          <select data-testid="report-athlete" value={athlete.id} onChange={(e) => { setId(e.target.value); setChecked(false); setCopied(false) }} className="mt-1.5 block min-h-11 rounded-md border border-line bg-surface px-3 text-[16px]">
+          <select data-testid="report-athlete" value={athlete.id} onChange={(e) => { setId(e.target.value); setChecked(false); setCopied(false) }} className="mt-1.5 block min-h-11 max-w-full rounded-md border border-line bg-surface px-3 text-[16px]">
             {active.map((a) => (
               <option key={a.id} value={a.id}>
                 {nameOf(a.id)}

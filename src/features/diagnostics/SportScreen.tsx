@@ -175,7 +175,7 @@ export function SportScreen() {
       <section className="mt-6">
         <h2 className="label-tag">{t('sport.recommended')}</h2>
         <p className="mb-2 text-[12px] text-ink-muted">{t('sport.recommendedHint')}</p>
-        <div className="grid gap-3 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
           {recommended.map((suggestion) => (
             <TestCard
               key={suggestion.slug}
@@ -201,7 +201,7 @@ export function SportScreen() {
             />
           </div>
         </div>
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
           {allTests.map((test) => (
             <TestCard
               key={test.slug}

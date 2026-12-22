@@ -289,13 +289,6 @@ export const CSV_COLUMNS = [
   'perspective_stage',
 ] as const
 
-/**
- * Zahlen bleiben Zahlen: `escapeField` setzt vor ein führendes «-» einen
- * Apostroph (Schutz vor Formeln in Excel) — für eine Fehlzählung von −1 wäre
- * das eine Zeichenkette. Endliche Zahlen sind keine Formel und gehen direkt.
- */
-const cell = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? String(v) : escapeField(v))
-
 /** Ladestand in ganzen Prozent; null ohne Messung. */
 const batteryPct = (b: BatterySnapshot | null | undefined) => (b?.level != null && Number.isFinite(b.level) ? Math.round(b.level * 100) : null)
 
@@ -397,7 +390,7 @@ export function runsToCsv(runs: readonly DeviceCheckRun[]): string {
       view_changes: tm.evaluation?.viewChanges ?? '',
       perspective_stage: tm.evaluation?.stage ?? '',
     }
-    return CSV_COLUMNS.map((c) => cell(cells[c])).join(',')
+    return CSV_COLUMNS.map((c) => escapeField(cells[c])).join(',')
   })
   // CRLF wie der übrige CSV-Export (Excel unter Windows).
   return [CSV_COLUMNS.join(','), ...rows].join('\r\n')
@@ -537,7 +530,7 @@ export function protocolToCsv(p: DeviceProtocol): string {
       pressure_states: en ? (en.pressureStates ?? (en.pressure === 'unavailable' ? 'unavailable' : '')) : '',
       pressure_max: en?.pressureMax ?? '',
     }
-    return PROTOCOL_CSV_COLUMNS.map((c) => cell(cells[c])).join(',')
+    return PROTOCOL_CSV_COLUMNS.map((c) => escapeField(cells[c])).join(',')
   })
   return [PROTOCOL_CSV_COLUMNS.join(','), ...rows].join('\r\n')
 }
