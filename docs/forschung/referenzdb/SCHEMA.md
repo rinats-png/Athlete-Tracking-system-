@@ -57,6 +57,7 @@ Zähler werden aus den Verzeichnissen berechnet. Zeilen, Personen, Messungen, Gr
 | `zusammengerechnet` | nur wenn wir n, Mittel und SD aus zwei Teilgruppen derselben Quelle zusammengerechnet haben: Liste der gedruckten Teilgruppen. Die Anzeige muss das nennen |
 | `zurueck_grund` | `null`: nach der unabhängigen Prüfung übergeben. Sonst der Grund, warum die Gruppe nicht angezeigt werden soll |
 | `mittel`, `sd` | nur bei `publiziert`, wenn die Quelle keine Perzentile nennt; `p5` … `p95` bleiben dann `null` und werden nie daraus berechnet |
+| `weitere_perzentile` | nur bei `publiziert`: gedruckte Perzentile ausserhalb der festen Felder, z. B. `{ "30": …, "70": … }` |
 | `fundstelle`, `lesestand` | nur bei `publiziert`: Tabelle oder Seite; `eins` oder `zwei` unabhängige Lesungen |
 
 Modellierte Tabellen verwenden statt `p5` … `p95` das Feld `perzentile` (`{ "1": …, "99": … }`) und `perzentil_richtung` (`hoch_ist_besser` oder `rohwert`).
