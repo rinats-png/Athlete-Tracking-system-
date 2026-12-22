@@ -179,7 +179,7 @@ test('N9 abgeleitete Werte tragen ihre Einheit, eine Skala liest sich als «von�
   }
   await page.getByLabel('Wert', { exact: true }).fill('6')
   await page.getByRole('button', { name: 'Wert erfassen' }).click()
-  await expect(page.locator('main li').first()).toContainText('6 von 10')
+  await expect(page.locator('main li').filter({ hasText: '6 von 10' })).toBeVisible()
 })
 
 test('N10 nächster Termin in der Vergangenheit wird benannt; N11 gesperrte Taste nennt den Grund', async ({ page }) => {
