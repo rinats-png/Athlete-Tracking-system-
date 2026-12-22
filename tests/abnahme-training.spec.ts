@@ -8,7 +8,7 @@ import { addDays, addExercise, addOwnSession, createOwnBlock, mondayOf, moveOccu
 import { TRAINING_RULES } from '../src/data/trainingRules'
 import { exportPlan } from '../src/domain/planFile'
 import { blocksFor, familyOfDiscipline } from '../src/domain/trainingPlan'
-import { openDemo, PLAN_ON, PLAN_OFF_REASON, readDict } from './helpers'
+import { openDemo, PLAN_ON, PLAN_OFF_REASON } from './helpers'
 
 /**
  * Unabhängige Abnahme A10: Trainingsfehler T1 bis T11 (Auftrag F.7,
@@ -25,7 +25,6 @@ const today = () => new Date().toISOString().slice(0, 10)
 const weekday = (d: string) => ((new Date(`${d}T00:00:00Z`).getUTCDay() + 6) % 7) + 1
 const SQUAT = 'EX_STR_BAR_001_KNIEBEUGE'
 const BENCH = 'EX_STR_BAR_005_BANKDRUCKEN'
-const LANGS = ['de', 'en', 'fr', 'es', 'nl', 'da', 'nb', 'sv']
 const SHOTS = '/tmp/claude-0/s/479909395648/scratchpad/bilder/A10'
 const pick = (exerciseId: string, sets = 3, reps: string | null = '5'): FreePick => ({ exerciseId, name: exercises.find((e) => e.id === exerciseId)!.name, sets, reps })
 
@@ -322,7 +321,6 @@ test.describe('A10 Oberfläche', () => {
 
     for (const gapMs of [0, 120]) {
       test(`Freie Einheit: Doppeltipp (${gapMs} ms) auf Speichern ergibt genau eine Tagebuch-Einheit`, async ({ page }) => {
-        test.fail(gapMs === 0, 'Mangel A10-3: logFreeSession hat keinen Doppelschutz (FreeTraining.tsx save)')
         await seed(page)
         await buildFree(page, 'Doppel', [SQUAT])
         await page.getByTestId('setlog-0-0-reps').fill('5')
@@ -389,7 +387,6 @@ test.describe('A10 Oberfläche', () => {
   })
 
   test('T8 im Bibliotheksplan «Basiskraft 8 Wochen»: Unterarmstütz «30 s» hat ein Sekundenfeld mit 30 und landet im Trainingslog', async ({ page }) => {
-    test.fail(true, 'Mangel A10-2: Übungen mit «reps_or_time» haben kein Sekundenfeld; die Vorgabe wird verworfen (library.ts setFieldsFor)')
     const p = index.plans.find((x) => x.plan_id === 'PLN_STR_BASE_8W')!
     const block = materializePlan(p, weeksOf(p.plan_id), index, exercises, { id: 'b-bib', startDay: mondayOf(today()), now: new Date().toISOString(), disciplineId: null })
     const first = block.sessions[0]
@@ -461,7 +458,6 @@ test.describe('A10 Oberfläche', () => {
     })
 
     test('Einstellungsblatt «Training starten»: Vorgabe stammt vom Arbeitssatz, nicht vom Drop-Satz', async ({ page }) => {
-      test.fail(true, 'Mangel A10-1: startFlow.ts nimmt das Gewicht des letzten Nicht-Aufwärmsatzes (Drop-Satz)')
       await seed(page, { blocks: [block()], workouts: history() })
       await go(page, '/plan/heute')
       await page.getByTestId('player-go').click()
@@ -474,7 +470,7 @@ test.describe('A10 Oberfläche', () => {
     })
   })
 
-  test('T13 (nur Feststellung): freie Rudereinheit wird als «strength» gebucht', async ({ page }) => {
+  test('T13: freie Rudereinheit wird als Ausdauer gebucht', async ({ page }) => {
     const rower = exercises.find((e) => e.id === 'EX_COND_119_RUDERERGOMETER')!
     await seed(page)
     await buildFree(page, 'Rudern', [rower.id])
@@ -484,7 +480,7 @@ test.describe('A10 Oberfläche', () => {
     await expect(page.getByTestId('workout-summary')).toBeVisible()
     const [d] = await diarySessions(page)
     test.info().annotations.push({ type: 'IST', description: `kind=${d.kind}` })
-    expect(d.kind).toBe('strength')
+    expect(d.kind).toBe('endurance')
   })
 })
 
@@ -525,13 +521,13 @@ function ruleBlock(): StoredTrainingBlock {
 test.describe('A10 T6', () => {
   test.skip(!PLAN_ON, PLAN_OFF_REASON)
 
-  test('alle Bibliothekspläne: Export, Vorlage und Zuweisung lehnen über die Oberfläche ab', async ({ page }) => {
+  test('alle Bibliothekspläne: Datei aus der Oberfläche liest sich verlustfrei wieder ein, Vorlage und Zuweisung sind frei', async ({ page }) => {
     test.setTimeout(300_000)
-    const calls = await signedIn(page, { links: [{ athlete_id: 'ath-1', display_name: 'A' }] })
+    await signedIn(page, { links: [{ athlete_id: 'ath-1', display_name: 'A' }] })
     await seed(page)
-    let downloads = 0
-    page.on('download', () => downloads++)
     expect(index.plans.length).toBe(16)
+    // Was der Plan vorgibt, ohne die beim Einlesen neu vergebenen Kennungen.
+    const content = (b: StoredTrainingBlock) => b.sessions.map((s) => ({ day: s.day, weekFrom: s.weekFrom, weekTo: s.weekTo, kind: s.kind, title: s.title, intent: s.primaryIntent, blocks: s.blocks })).map((s) => JSON.stringify(s)).sort()
     for (const p of index.plans) {
       const block = materializePlan(p, weeksOf(p.plan_id), index, exercises, { id: `b-${p.plan_id}`.slice(0, 60), startDay: mondayOf(today()), now: new Date().toISOString(), disciplineId: null })
       await page.evaluate((b) => {
@@ -541,20 +537,26 @@ test.describe('A10 T6', () => {
         localStorage.setItem('kydon.data.v1', JSON.stringify(d))
       }, block)
       await go(page, '/plan/block')
+      const before = content((await athlete(page)).trainingBlocks[0])
+      const download = page.waitForEvent('download')
       await page.getByTestId('plan-export').click()
-      await expect(page.getByTestId('plan-export-loss'), p.plan_id).toBeVisible()
+      const path = (await (await download).path())!
       await page.getByTestId('save-template-open').click()
       await page.getByTestId('save-template-name').fill('V')
       await page.getByTestId('save-template-confirm').click()
-      await expect(page.getByTestId('save-template-message'), p.plan_id).toContainText('Verlustfrei')
-      expect((await athlete(page)).planTemplates, p.plan_id).toEqual([])
+      await expect.poll(async () => (await athlete(page)).planTemplates.length, p.plan_id).toBe(1)
       await go(page, '/plan/zuweisen')
-      await expect(page.getByTestId('assign-loss'), p.plan_id).toBeVisible()
-      await page.getByTestId('assign-consent').check()
-      await expect(page.getByTestId('assign-send'), p.plan_id).toBeDisabled()
+      await expect(page.getByTestId('assign-loss'), p.plan_id).toHaveCount(0)
+      await page.evaluate(() => {
+        const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+        d.athletes[0].trainingBlocks = []
+        localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+      })
+      await go(page, '/plan/eigen')
+      await page.getByTestId('plan-import-input').setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: readFileSync(path) })
+      await expect.poll(async () => (await athlete(page)).trainingBlocks.length, p.plan_id).toBe(1)
+      expect(content((await athlete(page)).trainingBlocks[0]), p.plan_id).toEqual(before)
     }
-    expect(downloads).toBe(0)
-    expect(calls.filter((u) => u.includes('offer_plan_assignment'))).toEqual([])
   })
 
   test('Gegenprobe: eigener Plan mit Katalog- und eigener Übung — Vorlage trägt alles, Kennung bleibt', async ({ page }) => {
@@ -581,7 +583,6 @@ test.describe('A10 T6', () => {
   })
 
   for (const [label, discipline] of [['ohne Sportart', null], ['gleiche Sportart, Trainingsjahre nicht erfasst', 'hyrox']] as const) test(`Zuweisung eines Regelplans (${label}): keine leeren Einheiten`, async ({ page }) => {
-    test.fail(true, 'Mangel A10-4: importPlan legt unzulässige Regel-Einheiten als leere eigene Einheiten an; PlanOffersPanel meldet nichts')
     const payload = JSON.parse(exportPlan(ruleBlock()))
     await signedIn(page, { offers: [{ id: AID, athlete_id: 'ath-1', name: 'Vom Trainer', status: 'offered', share_done: false, share_results: false, share_hr: false, created_at: NOW, payload }] })
     await seed(page)
@@ -594,13 +595,22 @@ test.describe('A10 T6', () => {
     await go(page, '/plan')
     await page.getByTestId(`offer-open-${AID}`).click()
     await page.screenshot({ path: `${SHOTS}/t6-angebot.png`, fullPage: true })
+    // Behoben durch Sperre mit Erklärung: solange Einheiten leer ankämen, ist «Annehmen» aus.
+    await expect(page.getByTestId('offer-empty')).toContainText(/Einheiten kämen leer an.*Prüfe Sportart und Trainingsjahre im Profil/)
+    await expect(page.getByTestId(`offer-accept-${AID}`)).toBeDisabled()
+    expect((await athlete(page)).trainingBlocks).toHaveLength(0)
+    // Mit den Angaben kommt der Plan vollständig an.
+    await page.evaluate(() => {
+      const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      d.athletes[0].profile.disciplineId = 'hyrox'
+      d.athletes[0].profile.trainingAgeYears = 5
+      localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+    })
+    await go(page, '/plan')
+    await page.getByTestId(`offer-open-${AID}`).click()
     await page.getByTestId(`offer-accept-${AID}`).click()
     await expect.poll(async () => (await athlete(page)).trainingBlocks.length).toBe(1)
-    await go(page, '/plan/block')
-    await page.screenshot({ path: `${SHOTS}/t6-angenommen.png`, fullPage: true })
-    const sessions = (await athlete(page)).trainingBlocks[0].sessions
-    test.info().annotations.push({ type: 'IST', description: JSON.stringify(sessions.map((x: { kind: string; blocks: unknown[] }) => [x.kind, x.blocks.length])) })
-    for (const x of sessions) expect(x.blocks.length).toBeGreaterThan(0)
+    for (const x of (await athlete(page)).trainingBlocks[0].sessions) expect(x.blocks.length).toBeGreaterThan(0)
   })
 
   /* ---------- T11: Regel und Phase beim Import ---------- */
@@ -633,7 +643,7 @@ test.describe('A10 T6', () => {
     expect(checked).toBeGreaterThanOrEqual(75)
   })
 
-  test('T12 (nur Feststellung): zweites «Rückgängig» wendet die Anpassung wieder an', async ({ page }) => {
+  test('T12: «Rückgängig» stellt den alten Stand her und lässt sich nicht ein zweites Mal auslösen', async ({ page }) => {
     const p = index.plans.find((x) => x.plan_id === 'PLN_STR_BASE_8W')!
     const block = materializePlan(p, weeksOf(p.plan_id), index, exercises, { id: 'b-t12', startDay: mondayOf(today()), now: new Date().toISOString(), disciplineId: null })
     await seed(page, { blocks: [block] })
@@ -646,8 +656,7 @@ test.describe('A10 T6', () => {
     expect(reduced).not.toBe(start)
     await page.getByTestId('adjust-revert').click()
     expect(await rpe()).toBe(start)
-    await page.getByTestId('adjust-revert').click()
-    test.info().annotations.push({ type: 'IST', description: `nach zweitem Rückgängig wieder angepasst: ${(await rpe()) === reduced}` })
+    await expect(page.getByTestId('adjust-revert')).toHaveCount(0)
   })
 })
 
@@ -712,7 +721,6 @@ test.describe('A10 F.7', () => {
   })
 
   test('ungültiger Gewichtstext: Satz zählt nicht als erfasst', async ({ page }) => {
-    test.fail(true, 'Mangel A10-5: ungültiger Text wird als «leer» behandelt und der Satz abgehakt (DecimalInput.tsx, SetLogger.tsx tick)')
     await seed(page)
     await buildFree(page, 'Ungültig', [SQUAT])
     await page.getByTestId('setlog-0-0-weightKg').fill('1,2,3')
@@ -826,35 +834,6 @@ test.describe('A10 Oberflächenbedingungen', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('kydon.workout.startCard', 'on'))
   })
-  const libraryBlock = () => {
-    const p = index.plans.find((x) => x.plan_id === 'PLN_HYROX_BASE_8W')!
-    return materializePlan(p, weeksOf(p.plan_id), index, exercises, { id: 'b-bib', startDay: mondayOf(today()), now: new Date().toISOString(), disciplineId: 'hyrox' })
-  }
-
-  for (const theme of ['light', 'dark'])
-    test(`Verlusthinweis in 8 Sprachen bei 320 px, ${theme}: übersetzt, nichts läuft über`, async ({ page }) => {
-      test.setTimeout(120_000)
-      await page.setViewportSize({ width: 320, height: 720 })
-      await seed(page, { blocks: [libraryBlock()] })
-      const texts = new Set<string>()
-      for (const lang of LANGS) {
-        const loss = (readDict(lang) as { file: { loss: Record<string, string> } }).file.loss
-        await page.evaluate(([l, t]) => { localStorage.setItem('kydon.locale', l); localStorage.setItem('kydon.theme', t) }, [lang, theme])
-        await go(page, '/plan/block')
-        await page.getByTestId('plan-export').click()
-        const note = page.getByTestId('plan-export-loss')
-        await expect(note).toContainText(loss.intro)
-        await expect(note).toContainText(loss.conditioning)
-        expect(await note.textContent()).not.toContain('file.loss')
-        texts.add((await note.textContent())!)
-        const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
-        expect(over, lang).toBeLessThanOrEqual(0)
-        await note.scrollIntoViewIfNeeded()
-        if (lang === 'de' || lang === 'fr') await page.screenshot({ path: `${SHOTS}/t6-verlust-${lang}-${theme}-320.png` })
-      }
-      expect(texts.size).toBe(8)
-    })
-
   for (const theme of ['light', 'dark'])
     test(`Satz-Log mit Ersatz und Auswahl bei 320 px, ${theme}: kein Überlauf`, async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 720 })
@@ -874,7 +853,6 @@ test.describe('A10 Oberflächenbedingungen', () => {
     })
 
   test('Satz-Log: langer Übungsname schiebt die Seite bei 320 px nicht seitwärts', async ({ page }) => {
-    test.fail(true, 'Mangel A10-6: setlog-focus-name (30 px) bricht lange Wörter nicht um (SetLogger.tsx)')
     const goblet = exercises.find((e) => e.name === 'Goblet Squat (Kurzhantel/Kettlebell)')!
     await page.setViewportSize({ width: 320, height: 720 })
     await seed(page, { blocks: [todayBlock({ id: 's-a', title: 'Einheit A', picks: [pick(goblet.id)] })] })
@@ -928,7 +906,6 @@ test.describe('A10 Rand der Korrekturen', () => {
   })
 
   test('nicht abgehakte Eingabe der Einheit A übersteht Wechsel zu B und Neuladen', async ({ page }) => {
-    test.fail(true, 'Mangel A10-7: nur das Satz-Log der gezeigten Einheit wird festgehalten (SessionPlayerScreen.tsx units-Ref)')
     await seed(page, { blocks: [todayBlock({ id: 's-a', title: 'Einheit A', picks: [pick(SQUAT)] }, { id: 's-b', title: 'Einheit B', picks: [pick(BENCH)] })] })
     await go(page, '/plan/heute')
     await unit(page, 'Einheit A').click()
@@ -941,7 +918,6 @@ test.describe('A10 Rand der Korrekturen', () => {
   })
 
   test('Korrektur im Trainingslog gilt auch für die Planerledigung («zuletzt», Sicherung)', async ({ page }) => {
-    test.fail(true, 'Mangel A10-8: saveWorkout ändert die Sätze der Erledigung nicht (AppDataProvider.tsx)')
     await seed(page, { blocks: [todayBlock({ id: 's-a', title: 'Einheit A', picks: [pick(SQUAT)] })] })
     await go(page, '/plan/heute')
     await page.getByTestId('setlog-0-0-weightKg').fill('100')
@@ -964,7 +940,6 @@ test.describe('A10 Doppeltipp bei langsamem Nachladen', () => {
   test.use({ serviceWorkers: 'block' })
 
   test('Freie Einheit: zweiter Tipp nach 400 ms, während die Abschlussansicht lädt, bucht nicht doppelt', async ({ page }) => {
-    test.fail(true, 'Mangel A10-3: logFreeSession hat keinen Doppelschutz (FreeTraining.tsx save)')
     await page.addInitScript(() => localStorage.setItem('kydon.workout.startCard', 'on'))
     await page.route('**/assets/WorkoutSummaryScreen*.js', async (route) => {
       await new Promise((done) => setTimeout(done, 2000))

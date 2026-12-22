@@ -206,11 +206,18 @@ export function GroupTestScreen() {
               onChange={(e) => {
                 // Wer nach dem Eintippen das Datum berichtigt, behält die Werte.
                 const next = `${slug}|${e.target.value}`
-                if (filled > 0 && Object.keys(readDraft(next)).length === 0) {
-                  writeDraft(next, entries)
+                if (Object.keys(readDraft(next)).length > 0) {
+                  // Der andere Tag hat eigene Werte: dann gelten auch dessen Verfahren und Variante.
+                  const meta = readMeta(next)
+                  setMethodState(meta.method)
+                  setVariantState(meta.variant)
+                } else {
                   writeMeta(next, { method, variant })
-                  setDraft({ key: next, values: entries })
-                  dropDraft(draftKey)
+                  if (filled > 0) {
+                    writeDraft(next, entries)
+                    setDraft({ key: next, values: entries })
+                    dropDraft(draftKey)
+                  }
                 }
                 setDay(e.target.value)
                 setWritten(null)

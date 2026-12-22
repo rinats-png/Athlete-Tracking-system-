@@ -171,7 +171,7 @@
   "personen": 206,
   "messungen_verwertbar": 206,
   "entscheidung": "geladen_nicht_verwendet",
-  "grund": "Alle Gruppen unter 120 Personen (Basketball: 97 Männer, 54 Frauen). Nur eigene Variante: Mittel aus drei Sprüngen statt des höchsten.",
+  "grund": "Die Quelle nennt das Mittel aus drei Sprüngen, KYDON wertet den besten. Basketball: 97 Männer, 54 Frauen; nach der Zahl wäre ein Median zulässig, sobald die App das Mittel aus drei Sprüngen führt.",
   "tests": [
    "countermovement_jump"
   ],
