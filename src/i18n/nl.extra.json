@@ -1084,6 +1084,9 @@
     "recalculated": "Beoordeling opnieuw berekend: sinds het opslaan (referentiestand {{version}}) is de vergelijkingsbasis veranderd (nu {{current}}). Je gemeten waarde is ongewijzigd.",
     "withdrawn": "De referentieregel van toen (referentiestand {{version}}) wordt niet meer gebruikt. Wat hier staat, volgt de huidige stand ({{current}}). Je meetwaarde is ongewijzigd.",
     "formerGroup": "Toen vergeleken met: {{group}}.",
+    "ageRecalculated": "{{metric}}: opnieuw berekend met de leeftijd op de meetdatum ({{age}} jaar). Opgeslagen is {{value}}.",
+    "ageAdded": "{{metric}}: berekend met de leeftijd op de meetdatum ({{age}} jaar). Bij het opslaan was er geen waarde.",
+    "ageNoEstimate": "{{metric}}: voor de leeftijd op de meetdatum ({{age}} jaar) is er geen schatting. Opgeslagen is {{value}}.",
     "targetLineClose": "Voor “{{level}}” vereist deze referentie {{value}}. Het verschil met jouw waarde is kleiner dan de weergegeven nauwkeurigheid."
   },
   "reminders": {

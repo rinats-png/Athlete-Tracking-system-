@@ -1084,6 +1084,9 @@
     "recalculated": "Classement recalculé : depuis l’enregistrement (état des références {{version}}), la base de comparaison a changé (aujourd’hui {{current}}). Ta valeur mesurée est inchangée.",
     "withdrawn": "La règle de référence d'alors (état des références {{version}}) n'est plus utilisée. Ce qui figure ici suit l'état actuel ({{current}}). Ta valeur mesurée est inchangée.",
     "formerGroup": "Comparé à l'époque avec : {{group}}.",
+    "ageRecalculated": "{{metric}} : recalculé avec l’âge à la date de la mesure ({{age}} ans). La valeur enregistrée est {{value}}.",
+    "ageAdded": "{{metric}} : calculé avec l’âge à la date de la mesure ({{age}} ans). Aucune valeur n’existait à l’enregistrement.",
+    "ageNoEstimate": "{{metric}} : aucune estimation pour l’âge à la date de la mesure ({{age}} ans). La valeur enregistrée est {{value}}.",
     "targetLineClose": "Pour « {{level}} », cette référence demande {{value}}. L'écart avec ta valeur est plus petit que la précision affichée."
   },
   "reminders": {

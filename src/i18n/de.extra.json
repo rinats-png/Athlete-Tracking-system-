@@ -1084,6 +1084,9 @@
     "recalculated": "Einordnung neu berechnet: Seit dem Speichern (Referenzstand {{version}}) hat sich die Vergleichsgrundlage geändert (heute {{current}}). Dein Messwert ist unverändert.",
     "withdrawn": "Die Referenzregel von damals (Referenzstand {{version}}) wird nicht mehr verwendet. Was hier steht, folgt dem heutigen Stand ({{current}}). Dein Messwert ist unverändert.",
     "formerGroup": "Damals verglichen mit: {{group}}.",
+    "ageRecalculated": "{{metric}}: mit dem Alter am Messdatum ({{age}} Jahre) neu berechnet. Gespeichert ist {{value}}.",
+    "ageAdded": "{{metric}}: mit dem Alter am Messdatum ({{age}} Jahre) berechnet. Beim Speichern gab es keinen Wert.",
+    "ageNoEstimate": "{{metric}}: für das Alter am Messdatum ({{age}} Jahre) gibt es keine Schätzung. Gespeichert ist {{value}}.",
     "targetLineClose": "Für «{{level}}» verlangt diese Referenz {{value}}. Der Abstand zu deinem Wert ist kleiner als die angezeigte Genauigkeit."
   },
   "reminders": {

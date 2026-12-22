@@ -1084,6 +1084,9 @@
     "recalculated": "Vurderingen er genberegnet: siden værdien blev gemt (referencestand {{version}}), er sammenligningsgrundlaget ændret (nu {{current}}). Din målte værdi er uændret.",
     "withdrawn": "Den daværende referenceregel (referencestand {{version}}) bruges ikke længere. Det, der står her, følger den aktuelle stand ({{current}}). Din måleværdi er uændret.",
     "formerGroup": "Dengang sammenlignet med: {{group}}.",
+    "ageRecalculated": "{{metric}}: genberegnet med alderen på måledatoen ({{age}} år). Den gemte værdi er {{value}}.",
+    "ageAdded": "{{metric}}: beregnet med alderen på måledatoen ({{age}} år). Der fandtes ingen værdi, da det blev gemt.",
+    "ageNoEstimate": "{{metric}}: der er intet estimat for alderen på måledatoen ({{age}} år). Den gemte værdi er {{value}}.",
     "targetLineClose": "For “{{level}}” kræver denne reference {{value}}. Afstanden til din værdi er mindre end den viste nøjagtighed."
   },
   "reminders": {

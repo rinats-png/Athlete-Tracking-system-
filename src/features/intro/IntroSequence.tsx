@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { athleteAtMeasurementAge } from '@/domain/measurementAge'
 import { useTranslation } from 'react-i18next'
 import { Atmosphere } from '@/features/auth/Atmosphere'
 import { BrandMark } from '@/components/kydon/BrandMark'
@@ -70,7 +71,7 @@ export function IntroSequence({ onDone }: { onDone: () => void }) {
    */
   const scenes = useMemo(() => {
     const { data } = loadData()
-    const athlete = data.athletes.find((a) => a.id === data.activeAthleteId) ?? data.athletes[0]
+    const athlete = athleteAtMeasurementAge(data.athletes.find((a) => a.id === data.activeAthleteId) ?? data.athletes[0])
     return introScenes(athlete.results, ratingContextOf(athlete.profile), locale, (r) =>
       formatResultValue(r, locale, athlete.profile.unitSystem),
     )
